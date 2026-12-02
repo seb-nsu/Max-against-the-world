@@ -56,6 +56,9 @@ func _process(delta: float) -> void:
 		_opa_umhergehen(delta)
 
 
+var _opa_umgeleitet := false
+
+
 func _opa_umhergehen(delta: float) -> void:
 	if Spiel.testmodus or not has_character("Opa") or not is_instance_valid(C.Opa):
 		return
@@ -64,9 +67,17 @@ func _opa_umhergehen(delta: float) -> void:
 	los = los or (is_instance_valid(C.player) and C.player.is_talking)
 	if los:
 		_opa_ruhe = 0.0
-		if _opa_geht:
-			C.Opa.stop_walking()
+		if _opa_geht and not _opa_umgeleitet:
+			# R5-P-11: Nicht mitten im Weg anhalten (Opa stand sonst vor Pixel und Max), sondern den
+			# nächsten festen Platz fertig ansteuern.
+			_opa_umgeleitet = true
+			var naechster: Vector2 = OPA_PLAETZE[0]
+			for p: Vector2 in OPA_PLAETZE:
+				if p.distance_to(C.Opa.position) < naechster.distance_to(C.Opa.position):
+					naechster = p
+			C.Opa.walk_to(naechster)
 		return
+	_opa_umgeleitet = false
 	if _opa_geht:
 		return
 	_opa_ruhe += delta
@@ -616,20 +627,49 @@ static func wunsch_eintragen(n: int) -> void:
 
 ## Gemalte Effekte auf der Werkbank (PF-B08 Verwandlung, PF-B11 Staubwolke): Sie laufen neben der
 ## Erzählzeile her, die Szene wartet nicht auf sie.
-const WERKBANK_ABLAGE := Vector2(120, 152)
+const WERKBANK_ABLAGE := Vector2(118, 180)   # auf der Werkbankplatte vorn (vorher 152: schwebte vor der Wand)
 
 
+## R5-AN-69: Glitzer und Plopp doppelt so groß direkt am Mitbringsel; danach wirkt es papieren.
 func _verwandlung_zeigen() -> void:
-	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_verwandlung.png", 3, WERKBANK_ABLAGE, 5.0)
+	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_verwandlung.png", 3, WERKBANK_ABLAGE, 5.0, 50, 0.25, 2.0)
+	if is_instance_valid(_mitbringsel_bild):
+		var t := _mitbringsel_bild.create_tween()
+		t.tween_interval(0.4)
+		t.tween_property(_mitbringsel_bild, "modulate", Color(1.3, 1.25, 1.1, 1.0), 0.2)
+		t.parallel().tween_property(_mitbringsel_bild, "scale", Vector2(0.75, 0.75), 0.2)
 
 
 func _staubwolke_zeigen() -> void:
-	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_staubwolke.png", 5, WERKBANK_ABLAGE, 6.0)
+	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_staubwolke.png", 5, WERKBANK_ABLAGE, 6.0, 50, 0.25, 2.0)
+
+
+## Opa trägt das Mitbringsel zur Werkbank und stellt es neben den Eierkarton (R5-AN-69, R5-W2-34).
+var _mitbringsel_bild: Sprite2D
 
 
 func _mitbringsel_abgeben(nr: int) -> void:
-	await Spiel.abgeben(Bauplan.gegenstand_script_name(MITBRINGSEL[nr]))
+	if Zustand.ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr):
+		return
+	var sn := Bauplan.gegenstand_script_name(MITBRINGSEL[nr])
+	var item = I.get_item_instance(sn)
+	var bild: Texture2D = item.texture if is_instance_valid(item) else null
+	await Spiel.abgeben(sn)
 	Zustand.setze("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr)
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or bild == null:
+		return
+	await C.Opa.walk_to(OPA_WERKBANK)
+	C.Opa.schauen_zu(WERKBANK_ABLAGE.x)
+	if C.Opa.hat_animation("benutzen"):
+		await C.Opa.geste("benutzen")
+	_mitbringsel_bild = Sprite2D.new()
+	_mitbringsel_bild.texture = bild
+	_mitbringsel_bild.centered = true
+	_mitbringsel_bild.offset = Vector2(0, -bild.get_height() / 2.0)
+	_mitbringsel_bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_mitbringsel_bild.position = WERKBANK_ABLAGE
+	_mitbringsel_bild.z_index = 40
+	add_child(_mitbringsel_bild)
 
 
 func zs_drehknopf(nr: int) -> void:

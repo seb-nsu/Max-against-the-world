@@ -189,7 +189,7 @@ static func rauchwolke(raum: Node, ort: Vector2, groesse := 34.0) -> void:
 ## selbst auf. Im Testmodus und beim Überspringen nichts. Gibt false zurück, wenn das Bild fehlt (dann
 ## kann der Aufrufer auf den alten Effekt zurückfallen).
 static func bildfolge(raum: Node, pfad: String, bilder: int, ort: Vector2, fps := 10.0, z := 50,
-		ausblenden := 0.25) -> bool:
+		ausblenden := 0.25, skala := 1.0) -> bool:
 	if not ResourceLoader.exists(pfad):
 		return false
 	if not is_instance_valid(raum) or PopochiuUtils.e.cutscene_skipped or Spiel.testmodus:
@@ -201,6 +201,7 @@ static func bildfolge(raum: Node, pfad: String, bilder: int, ort: Vector2, fps :
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sp.offset = Vector2(-roundf(sp.texture.get_width() / float(bilder) / 2.0), -sp.texture.get_height())
 	sp.position = ort.round()
+	sp.scale = Vector2(skala, skala)
 	sp.z_index = z
 	raum.add_child(sp)
 	var t := sp.create_tween()

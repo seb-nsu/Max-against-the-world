@@ -880,8 +880,19 @@ func _aufheben_geste(prop: PopochiuProp, daten: Dictionary) -> void:
 	if not m is CQFigur or CQFigur.gesten_aus() or ist_pixel():
 		return
 	var zeile: String = daten.nehmen.get("zeile", "") if daten.get("nehmen") else ""
-	if not zeile.is_empty() and CQGestenEinsatz.hat_zeile(zeile):
+	# Bringt die Zeile selbst eine Greif-Geste mit, verschwindet das Prop, wenn die Hand dort ist, nicht
+	# erst nach dem Text (R5-AN-54, die Dose lag sonst 8 s weiter im Karton). Eine reine Redegeste
+	# (talk_hand) ersetzt das Greifen nicht.
+	var e: Array = CQGestenEinsatz.zeilen_eintrag(zeile) if not zeile.is_empty() else []
+	if e.size() >= 2 and String(e[1]) in ["aufheben", "benutzen"]:
+		if m.hat_animation(String(e[1])):
+			var halb: float = (m.get_node("AnimationPlayer") as AnimationPlayer).get_animation(String(e[1])).length * 0.5
+			get_tree().create_timer(halb + 0.05).timeout.connect(func():
+				if is_instance_valid(prop):
+					prop.hide())
 		return
+	if e.size() >= 2 and not String(e[1]).begins_with("talk") and String(e[0]) == "MAX":
+		return   # eine andere eigene Geste der Zeile (zeigen, hochhalten): nicht doppelt
 	var r: Array = prop.bauplan().get("rect", []) if prop.has_method("bauplan") else []
 	# Das Prop liegt mit seiner Mitte auf position (Größe aus dem Bauplan)
 	var unten := prop.global_position.y + (float(r[3]) / 2.0 if r.size() == 4 else 0.0)
@@ -1309,7 +1320,8 @@ func prolog_beenden() -> void:
 	Klang.musik("zappomat")
 	if not testmodus:
 		# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	prolog_beendet.emit()
 	await welt_beginnen("welt-1")
 
@@ -1319,6 +1331,11 @@ func prolog_beenden() -> void:
 ## und die Wahlfächer aus dem letzten Zwischenspiel (Wert TASCHE); der
 ## Dosenöffner bleibt auf dem Dachboden (raetsel/prolog-und-welt-1.md, Was auf dem Dachboden
 ## bleibt). Der erste Raum ist der erste Raum der Welt-Tabelle.
+## Nach der Kreisblende (R5-AN-78) ist das Bild schon schwarz: der Raumwechsel blendet dann nicht noch
+## einmal aus, sonst blitzt die alte Szene kurz wieder auf.
+var _nach_blende := false
+
+
 func welt_beginnen(ab: String) -> void:
 	var mit := ["Reisetasche", PIXEL_FELD]
 	mit.append_array(CQReisetasche.PFLICHT)
@@ -1337,7 +1354,8 @@ func welt_beginnen(ab: String) -> void:
 			await geben(Bauplan.gegenstand_script_name(g.id))
 	herkunft_raum = ""
 	var erster: Dictionary = Bauplan.welten.get(ab, {}).get("raeume", [{}])[0]
-	await R.goto_room(Bauplan.raum_script_name(erster.get("id", "")))
+	await R.goto_room(Bauplan.raum_script_name(erster.get("id", "")), not _nach_blende)
+	_nach_blende = false
 
 
 ## Ist der Abschnitt in Godot gebaut? Die Raumdaten (Bauplan) können vor den Szenen da sein;
@@ -1358,7 +1376,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	Klang.geraeusch("werbeblock_start")
 	Klang.musik("werbeblock")
 	if not testmodus:
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1367,7 +1386,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	herkunft_raum = ""
 	while not E.in_room:  # ein laufender Raumwechsel würde goto_room verschlucken
 		await get_tree().process_frame
-	await R.goto_room(Bauplan.raum_script_name("dachboden"))
+	await R.goto_room(Bauplan.raum_script_name("dachboden"), not _nach_blende)
+	_nach_blende = false
 
 
 ## Finale nach Welt 4 (skript/zwischenspiele-und-finale.md, Abschnitt 4): zurück auf den
@@ -1377,7 +1397,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 func finale_beginnen() -> void:
 	Klang.jingle("welt_geschafft")
 	if not testmodus:
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1387,7 +1408,8 @@ func finale_beginnen() -> void:
 	herkunft_raum = ""
 	while not E.in_room:  # ein laufender Raumwechsel würde goto_room verschlucken
 		await get_tree().process_frame
-	await R.goto_room(Bauplan.raum_script_name("dachboden"))
+	await R.goto_room(Bauplan.raum_script_name("dachboden"), not _nach_blende)
+	_nach_blende = false
 
 
 ## Auswahl ohne Gesprächsfigur (Wünsche am Brunnen, Passwort an der Geheimtür): Popochius

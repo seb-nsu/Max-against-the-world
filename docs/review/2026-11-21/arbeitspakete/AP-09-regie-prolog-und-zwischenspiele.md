@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -77,3 +77,11 @@ Die Szenen im Prolog und in den Zwischenspielen sind lange Standbilder: „Opas 
 - [Prolog, Kandidaten und Funde](../bericht/01-prolog.md)
 - [Weltübergreifend M-04, M-05](../bericht/09-weltuebergreifend.md)
 - Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
+
+## Umsetzung Teil 1 (2. Dezember 2026)
+
+- **Greifen** (R5-AN-54): Das Prop verschwindet zur Hälfte der Greif-Geste, auch wenn die Zeile selbst `aufheben` oder `benutzen` mitbringt. Eine reine Redegeste (`talk_hand`) ersetzt das Greifen nicht mehr.
+- **Opa vor P1** (R5-P-11): Beginnt eine Szene, während Opa umhergeht, läuft er bis zum nächsten festen Platz weiter, statt mitten im Weg anzuhalten.
+- **Welt-Ende** (R5-AN-78): Die Kreisblende schließt sich (`PLAY_MODE.OUT`, vorher `IN` = öffnen), danach wechselt der Raum ohne zweite Blende. Kein Aufblitzen der alten Szene mehr. Gilt auch für das Prolog-Ende und das Finale.
+- **Zwischenspiel 2 und 3** (R5-AN-69, Teil von R5-W2-34): Opa geht mit dem Mitbringsel zur Werkbank, es steht danach auf der Platte; Glitzer und Staubwolke doppelt so groß direkt daran, danach wirkt der Sack heller und kleiner. Max geht nach dem Herauspurzeln neben Opa (AP-05).
+- **Noch offen:** „Opas Auftrag“ und Zwischenspiel 1 mit mehr Bewegung füllen oder kürzen (R5-P-27, R5-P-30, Rest R5-W2-34; Kürzen nur mit Sebastian), Werbeblock als Bild (R5-W1-37), Pixel niest (Bild fehlt), Hinknien und Fressen (wartet auf AP-06/AP-07).

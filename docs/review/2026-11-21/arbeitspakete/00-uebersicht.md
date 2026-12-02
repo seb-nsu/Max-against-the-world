@@ -53,7 +53,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | offen |
 | [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | offen |
 | [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | offen |
-| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | offen |
+| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | in Arbeit (Teil 1 in PR #52) |
 | [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | offen |
 | [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | offen |
 | [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | offen |
