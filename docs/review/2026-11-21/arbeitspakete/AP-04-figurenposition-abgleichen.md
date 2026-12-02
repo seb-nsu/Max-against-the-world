@@ -1,0 +1,78 @@
+[← Übersicht](00-uebersicht.md)
+
+# AP-04 Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete)
+
+| | |
+| --- | --- |
+| **Status** | offen |
+| **Thread / PR** | – |
+| **Priorität** | Prio 1 (Animationen und Grafik) |
+| **Welle** | 1 (klein, vor AP-09 bis AP-12) |
+| **Aufwand** | klein bis mittel (4 bis 6 h mit Test) |
+| **Kosten** | 0 € |
+| **Funde** | 9 (2 kritisch, 6 wichtig, 1 kosmetisch) |
+
+## Auftrag zum Einfügen in einen neuen Thread
+
+> Setze Arbeitspaket AP-04 aus `docs/review/2026-11-21/arbeitspakete/AP-04-figurenposition-abgleichen.md` um. Lies vorher `CLAUDE.md` und die dort genannten Dokumente, dann diese Datei ganz und die verlinkten Kapitel des Reviews vom 21.11. Prüfe zuerst unter „Zulieferungen“, ob alles da ist, und nenne mir, was fehlt. Arbeite auf einem neuen Branch, ein PR je abgeschlossenem Teil. Trage Status, Thread und PR oben in dieser Datei und in `00-uebersicht.md` nach.
+
+## Ziel
+
+Gehört inhaltlich zu den Fehlern, steht aber hier vorn, weil jede Regie-Arbeit Figuren laufen lässt und neu hinstellt. Popochius gepufferte Position wird bei `position =` und in `Spiel.figur_hier()` nicht abgeglichen; die Figur springt nach dem nächsten Animationsbild zurück. Das sperrt Welt 2 (Leonidas, Archimedes) und Weg A in Welt 1 (Rotkäppchen). Ohne diese Hilfsfunktion würde jede neue Szene der Regie-Pakete denselben Fehler wieder einbauen.
+
+## Funde
+
+| ID | Priorität | Kurz | Kapitel |
+| --- | --- | --- | --- |
+| R5-W2-24 | **kritisch** | Nach Wettkampftag 1 ist Leonidas weg, und ohne ihn ist der Diskus-Fall (R7) nicht lösbar. | [03-welt-2](../bericht/03-welt-2.md) |
+| R5-W2-28 | **kritisch** | Nach dem Heureka steht Archimedes für immer außerhalb der Werkstatt; der Entwurf für Ciceros Grabstein (R10a) ist nicht zu bekommen. | [03-welt-2](../bericht/03-welt-2.md) |
+| GD-W1-K1 | wichtig | Bestätigt mit echtem Stand ab Prolog-Ende. | [02-welt-1](../bericht/02-welt-1.md) |
+| R5-W2-39 | wichtig | Hermes steht nach dem Finaltag bei (865, 305) statt an seinem Marker (420, 292). | [03-welt-2](../bericht/03-welt-2.md) |
+| R5-W2-40 | wichtig | Der Fährmann rückt bei jeder Abfahrt 50 px weiter nach links und bleibt dort. | [03-welt-2](../bericht/03-welt-2.md) |
+| R5-W1-11 | wichtig | Beim zweiten Betreten des Zauberstab-Ladens stand Pixel bei (769, 267), der Raum ist 640 px breit: Der Kater ist nicht zu sehen und bleibt dort. Erst nach Wechsel zu … | [02-welt-1](../bericht/02-welt-1.md) |
+| R5-W2-32 | wichtig | Im Sphinx-Raum steht Pixel außerhalb des Bildes. | [03-welt-2](../bericht/03-welt-2.md) |
+| R5-W2-08 | wichtig | Nach dem Götter-Duell liegt Sobek im Sand unter dem Fährmann. | [03-welt-2](../bericht/03-welt-2.md) |
+| R5-W1-41 | kosmetisch | Nach R7 ist Waldemar aus der Welt verschwunden. | [02-welt-1](../bericht/02-welt-1.md) |
+
+## Was zu tun ist
+
+1. Eine Hilfsfunktion, die Position und Puffer zusammen setzt und einen laufenden Gang vorher anhält (Herleitung im Kapitel Welt 2, Abschnitt „Ursache der Blocker“).
+2. Alle Stellen aus der Liste in diesem Abschnitt umstellen (`welt_1.gd`, `welt_2.gd`, Raum-Skripte, `Spiel.figur_hier()`).
+3. Beim Betreten eines Raums Figuren mit festem Platz immer auf ihren Platz setzen (Leonidas, Archimedes, Hermes, Fährmann, Pixel im Sphinx-Raum, Sobek).
+4. Waldemar nach R7 auf die Brücke zurück statt aus der Welt nehmen (R5-W1-41, `room_zauberwald.gd` Z. 63).
+5. Prüfung: nach jeder Szene im Anspieltest melden, wenn eine Figur außerhalb von 0 bis Raumbreite steht.
+
+## Zulieferungen
+
+**Von Sebastian**
+
+- Keine.
+
+**Aus anderen Paketen**
+
+- Liefert an [AP-05](AP-05-standpunkte-und-hingehen.md) und [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) bis [AP-12](AP-12-regie-welt-3.md) die Hilfsfunktion; diese Pakete benutzen nur noch sie statt `position =`.
+
+**Von außen (Werkzeuge, Quellen, Kosten)**
+
+- keine
+
+## Dateien, die dieses Paket ändert
+
+`game/skripte/spiel.gd`, `welt_1.gd`, `welt_2.gd`, Raum-Skripte unter `game/game/rooms/`, Anspieltests
+
+## Fertig, wenn
+
+- Mit echten Klicks (Fernsteuerung aus `werkzeuge/`): Leonidas nach Tag 1 und Archimedes nach dem Heureka stehen im Raum, Rotkäppchen im Zauberwald; Kontrollpunkte aus `kontrollpunkte/welt-2/liste.md`.
+- Neue Prüfung schlägt bei einer absichtlich falsch gestellten Figur an.
+- `alles_pruefen.py` grün.
+- `python3 tools/alles_pruefen.py` grün, Lessons-Erkenntnisse in `docs/lessons-learned.md`, Status hier und in der Übersicht nachgetragen.
+
+## Achtung
+
+- `_rennen_der_anderen()` in `welt_2.gd` ist zugleich die Stelle von R5-AN-63 ([AP-11](AP-11-regie-welt-2.md)); hier nur die Position reparieren, das Timing macht [AP-11](AP-11-regie-welt-2.md).
+
+## Belege und Quellen
+
+- [Welt 2, Ursache der Blocker](../bericht/03-welt-2.md)
+- [Weltübergreifend, Muster M-01](../bericht/09-weltuebergreifend.md)
+- Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
