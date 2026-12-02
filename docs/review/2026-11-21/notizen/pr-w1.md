@@ -1,8 +1,10 @@
 # pr-w1: Welt-Prüfer Welt 1 „Schwurbelstein“ (Fortsetzung in der Cloud, ab 25.11.2026)
 
-**Stand: Teil 1 fertig (25.11.2026); Teil 2 (Nachprüfung, ganz unten) in Arbeit.**
+**Stand: Teil 1 fertig (25.11.2026); Teil 2 (Nachprüfung, ganz unten, Abschnitte T2.0 bis T2.7) fertig (2.12.2026).**
 
-**Zahlen:** 56 Funde, davon 3 kritisch, 27 wichtig, 26 kosmetisch. Neu (R5-W1-…): 37 (1 kritisch, 19 wichtig, 17 kosmetisch). Mit alter ID bestätigt oder weiterhin offen (GD-W1-…, GD-W2-03, W1-13, W1-20): 19 (2 kritisch, 8 wichtig, 9 kosmetisch).
+**Zahlen (nach Teil 2):** 61 Funde, davon 3 kritisch, 30 wichtig, 28 kosmetisch. Neu (R5-W1-…): 42 (1 kritisch, 22 wichtig, 19 kosmetisch); davon aus Teil 2: R5-W1-41 (kosmetisch), -42, -43, -44 (wichtig), -45 (kosmetisch), siehe T2.0. Mit alter ID bestätigt oder weiterhin offen (GD-W1-…, GD-W2-03, W1-13, W1-20): 19 (2 kritisch, 8 wichtig, 9 kosmetisch). Stand nach Teil 1: 56 Funde (3, 27, 26).
+
+**Frühere Funde (17.11. und 14.11., 74 Nummern, T2.1):** behoben 36, teilweise behoben 12, weiterhin offen 14, nicht nachgeprüft 1, nicht mein Umfang 11.
 
 **Kritisch:**
 - GD-W1-K1: Rotkäppchen steht außerhalb des Zauberwalds, Weg A von R10 ist nicht lösbar (im Spiel bestätigt; die Welt bleibt über Weg B lösbar).
@@ -318,6 +320,8 @@ Nicht gemessen: Ankunftsszene (W1-01), Gespräche mit Lesezeit je Raum.
 
 ## Nicht geprüft
 
+**Nachtrag 2.12.:** Die meisten Punkte dieses Abschnitts sind in Teil 2 nachgeholt (Pfote alle Stufen: T2.2; Englisch: T2.3; Speichern/Laden: T2.4; Thronsaal ohne R7, andere Reihenfolge, Ankunftsszene: T2.5). Was danach noch offen ist, steht in T2.7.
+
 - **Englische Fassung:** keine Nahansicht und kein Gespräch auf Englisch angesehen.
 - **Pfote:** Stufe 1 für R1a bis R8 je einmal gehört, Stufe 2 nur für R4b, R7, R8 und R10, Stufe 3 nur für R10. Für R6b, R9 und R11 bis R13 kein Hinweis gehört. Ab dem Turm gibt die Pfote ohnehin nur R10-Hinweise (R5-W1-01), R11 bis R13 sind deshalb gar nicht prüfbar.
 - **Sackgassen:** nicht systematisch jede Reihenfolge. Geprüft: R1c auf zwei Wegen, Weg B mit und ohne abgegebenen Leuchttrank, Geheimtür ohne „Mo“, Rücksprünge (GD-W2-03). Nicht gespielt: Thronsaal ohne gelöstes R7 (aus dem Code, `room_thronsaal.gd` Z. 40: die Socke wirkt auf Moderwort nur nach R7; ob man ohne R7 dorthin kommt und was das Spiel dann sagt, ist offen, die Pfote hilft dort wegen R5-W1-01 nicht), R7 ohne Socke, Bohne vor Brunnen, Taverne in anderer Reihenfolge, Speichern mitten in einer Rätselkette über F5/F9 (außer dem einen Fall in R5-W1-34).
@@ -354,7 +358,7 @@ Nicht gemessen: Ankunftsszene (W1-01), Gespräche mit Lesezeit je Raum.
 
 ## Teil 2: Nachprüfung (Auftrag vom 25.11., zweiter Durchgang)
 
-Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protokolle der Befehlsfolgen liegen unter `/home/user/lauf/b2/` (nicht im Repo), Auszüge unter `belege/pr-w1/t2_*`.
+Stand: fertig (2.12.2026); was nicht mehr ging, steht in T2.7. Ein Godot-Prozess (Lauf `pr-w1-haupt`, mehrfach neu gestartet; für Variante A und die Lade-Proben frische Prozesse), am Ende gestoppt. Protokolle der Befehlsfolgen liegen unter `/home/user/lauf/b2/` (nicht im Repo), Auszüge unter `belege/pr-w1/t2_*`.
 
 ### T2.0 Neue Funde aus Teil 2
 
@@ -367,12 +371,15 @@ Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protoko
 | R5-W1-01 (genauer belegt) | bergwerk bis thronsaal | wichtig | Hinweise | An acht Ständen nach R10 zeigt die Pfote auf R10 statt auf den Schritt, der dran ist; sie wechselt erst, wenn der Spieler einen Gegenstand des richtigen Schritts anfasst oder im Notizbuch ein Ziel anklickt. Für R11b (Besen) geht nur das Notizbuch. Einzelheiten und Ursache in T2.2. | T2.2 | T2.2 |
 | GD-W1-06 (Nachtrag) | Notizbuch | wichtig | Hinweise | Das Ziel „Den Goblins Licht und Unterschrift bringen“ steht im Turmkeller weiter auf der Seite „Ziele“, obwohl R10 gelöst ist (gleiche Ursache wie R5-W1-01). Die Ziele sind anklickbar und steuern die Pfote; das Spiel sagt das nirgends. | `belege/pr-w1/t2_notizbuch_ziele_sind_knoepfe.png` | siehe T2.2 |
 | R5-W1-39 (Nachtrag) | alle | kosmetisch | Zurufe | Nach `stand holen` spricht Pixel Zurufe anderer Räume und Abschnitte, teils mehrfach im selben Augenblick: im Luftschloss `P0_DACH_PIX_1230_2`, `W1_THRO_PIX_0720_2`, `W2_ZURU_PIX_0010_2`; im Zauberwald dreimal `W1_DORF_PIX_1320_2`/`1330_2`. Nur beim Laden über die Fernsteuerung gesehen (Platz 12), nicht über das Lade-Menü. | Protokolle `m1`, `m2`, `m3`, `m4` unter `/home/user/lauf/b2/` (Zeile direkt nach „GELADEN Platz 12“) | Zuruf-Zeitgeber und laufende Zurufe beim Laden zurücksetzen. |
+| R5-W1-44 | trollbruecke, schmiede (nach dem Laden eines älteren Stands in derselben Sitzung) | wichtig (Familie GD-W2-03, dort kritisch) | Speichern/Laden / Figuren | **Nach dem Laden eines älteren Stands steht Waldemar außerhalb der Brücke, R4c ist dann nicht lösbar.** Ablauf: Welt 1 in einem Prozess durchgespielt (Variante A, R7 gelöst), dann im selben Prozess den Stand nach R1 geladen (`stand holen w07`, Fernsteuerung, Platz 12; dieselbe Ladefunktion wie das Menü, über das Menü selbst nicht wiederholt). Auf der Brücke steht Waldemar bei Raum (700, 168), der Raum ist 640 px breit; er ist nicht zu sehen und nicht anklickbar. R3, R4a und R4b gehen noch, für R4c (Eimer auf Waldemar) und R7 (Option 0290) fehlt er. Im selben Stand: Der Schmied hat keine Gesprächsoptionen mehr („I've asked all the fun questions…“ `SYS_PLA_MAX_0040`, `W1_ABS_SCH_0150`), obwohl in diesem Stand nie mit ihm gesprochen wurde, und der Krug in der Schmiede ist unsichtbar (GD-W2-03). Ursache vermutet, aus dem Code: Position und Gesprächsverlauf der Figuren bleiben aus der laufenden Sitzung stehen, das Laden setzt nur zurück, was im Stand steht; Waldemar ist nach R7 nach rechts aus dem Bild gelaufen und wird in `welt_1.gd` (`figuren_anwenden`) nicht neu aufgestellt. | `belege/pr-w1/t2_varianten_protokoll.txt` (Abschnitt „Variante B“: `Waldemar bei Raum (700,168) … (Raumbreite 640)`, `FEHLER Objekt waldemar liegt außerhalb des Bildes`, Schmied-Zeilen, `Objekt krug ist unsichtbar`) | Beim Laden alle Figuren der Welt an ihren Platz laut Zustand stellen (auch Waldemar), Gesprächsverläufe und Sichtbarkeit aus dem Stand neu setzen. Test: Welt durchspielen, frühen Stand laden, jede Figur muss im Bild stehen und ihr Gespräch von vorn beginnen. |
+| R5-W1-45 | klassenzimmer (Nahansicht Zeugnis), abstellkammern; nur Englisch | kosmetisch | Texte / Nahansicht | Im englischen Zeugnis-Bild steht „Report · Moderwort, Year 1“, und `W1_SMAU_ZEL_0825` sagt „Moderwort is up there“; überall sonst heißt der Lord englisch „Mouldword“. Dazu liest Max die Mutti-Zeile anders vor, als sie im Bild steht („For my little Mo-Cuddles, so proud!“ gegen „For my Mo-Cuddles, proud!“). Das Passwort-Rätsel bleibt lösbar (T2.3). | `belege/pr-w1/t2_en_nahansichten_welt1.jpg` (unten rechts); `belege/pr-w1/t2_varianten_protokoll.txt` (Zeile `W1_SMAU_ZEL_0825`) | Bild und Zeile 0825 auf „Mouldword“ ändern, Vorlesezeile an das Bild angleichen (meldet `tx-a` wohl ebenfalls, hier im Spiel gesehen). |
+| GD-W1-04 (Nachtrag) | dorfplatz (Brunnen), abstellkammern (Geheimtür) | wichtig (unverändert) | Zurufe / Bedienung | Ein Zuruf von Pixel startet, während ein Auswahlmenü offen ist, und verschluckt den Klick auf die Option: Am Brunnen kam statt des Wunsches `W1_DORF_PIX_1320_2`, an der Geheimtür statt „Mo“ `W1_SMAU_PIX_0810_2`. Das Menü blieb offen, der zweite Klick ging. Zweimal in einem Durchlauf (Variante A). | `belege/pr-w1/t2_varianten_protokoll.txt`, Zeilen 550,2/550,3 und 2027,7/2028,3 | Keine Zurufe, solange ein Auswahlmenü offen ist. |
 
 ### T2.1 Frühere Funde, Stand heute, vollständig
 
 Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 oder alle Welten betreffen. „Im Spiel“ heißt: mit echten Klicks im laufenden Spiel nachgestellt. „Aus den Dateien“ heißt: nur durch Lesen von Code, Daten oder Messwerten geklärt, im Spiel nicht zu sehen oder nicht eigens nachgestellt. Die Tabelle „Frühere Funde, Stand heute“ weiter oben bleibt stehen; hier steht jede Nummer genau einmal, mit dem heutigen Stand.
 
-**Zahlen (74 Nummern, Stand dieses Abschnitts):** behoben 34, teilweise behoben 12, weiterhin offen 14, im Spiel noch offen 3, nicht mein Umfang 11 (Prolog, Doku, Werkzeug, Textrollen).
+**Zahlen (74 Nummern, Endstand):** behoben 36, teilweise behoben 12, weiterhin offen 14, nicht nachgeprüft 1, nicht mein Umfang 11 (Prolog, Doku, Werkzeug, Textrollen).
 
 #### Review vom 17.11. (`docs/review/2026-11-17/bericht.md`)
 
@@ -428,11 +435,11 @@ Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 ode
 | 7 | Minka am Kamin statt am Topf | behoben | Minka bei (192, 292) unter dem Topf | im Spiel |
 | 8 | Ankunftsposen (Haarfarbe, Kopf), Toadi rennt nicht | behoben, soweit der Film es zeigt | Film `filme/ankunft` (Tempo 1, 2 Bilder/s): Max liegt, kniet und steht mit denselben Haar- und Hoodie-Farben; Toadi kommt von rechts gelaufen (Position wechselt von Bild zu Bild). Die halbe Sekunde zwischen den Posen fängt ein Film mit 2 Bildern/s nicht ein | im Spiel (Film) |
 | 9 | Toadi liest sich als Kind mit Zauberhut | teilweise behoben | Die Kappe hat Streifen und Lamellen; in Spielgröße (Skala 0,4 auf dem Dorfplatz) lese ich sie weiter als spitzen Hut. Mein Urteil aus Fotos und dem Pilz-Film, keine Messung | im Spiel (Fotos) |
-| 10 | Lange Sprechtexte wachsen hinter die Porträts | noch offen | – | im Spiel |
+| 10 | Lange Sprechtexte wachsen hinter die Porträts | behoben, soweit geprüft | Die längsten Zeilen (143 bis 145 Zeichen, englisch) stehen als vier Zeilen vollständig im Bild, nichts liegt hinter Porträt oder Leiste (`belege/pr-w1/t2_en_lange_zeilen_und_menues.jpg`); vier Zeilen geprüft, nicht alle | im Spiel |
 | 11 | Gesprächsmenü zeigt nicht alle Optionen | weiterhin offen (Fund 11) | GD-W1-01 | im Spiel |
 | 13 | Flasche nicht zurückstellbar | behoben | `W1_HOGG_MAX_0945`, `0946` | im Spiel |
 | 14 | Maklerin vor der Kritzelei | behoben | Kritzelei vor R9 anklickbar; Pixel zeigt danach darauf (`W1_LUFT_PIX_0485`) | im Spiel |
-| 15 | Thronsaal ohne Pollen betretbar | noch offen (braucht einen Durchlauf ohne R7, siehe T2.5); aus dem Code: `W1_SMAU_ZEL_0825`, `0826` sind eingebaut | – | im Spiel |
+| 15 | Thronsaal ohne Pollen betretbar | behoben | Ohne R7 hält Zeldina Max an der Geheimtür auf (`W1_SMAU_ZEL_0825`, `PIX_0826`), kein Raumwechsel; vor R12 `W1_SMAU_MAX_0820` (T2.5, `belege/pr-w1/t2_varianten_protokoll.txt`) | im Spiel |
 | 16 | Ei-Klickfläche 12 × 12, Huhn-Klick | behoben | Ei 20 × 20, 36 von 36; Klick aufs Huhn wirkt wie Klick aufs Ei | im Spiel |
 | 17 | Besen patrouillieren nicht | behoben, mit Folgefund | Besen fegen und biegen ab (Film `filme/besen`); in Kammer 1 fehlen sie im Bild (W1-20, R5-W1-27) | im Spiel |
 | 18 | Beschriebene Bewegung ist ein Sprung | teilweise behoben | Humbert, Minka, Berta, Ring, Rauchwolke, Maklerin: gebaut. Rotkäppchen fährt ohne Karren vor und steht hinter der XXL-Ziege (R5-W1-40) | im Spiel (Filme) |
@@ -444,7 +451,7 @@ Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 ode
 | 24 | Max läuft in sein Gegenüber | weiterhin offen (Fund 24) | R5-W1-04 (fünf Stellen) | im Spiel |
 | 25 | Text und Bild widersprechen sich | teilweise behoben | Kessel, Etiketten, Krug, Zeugnis passen. Offen: Im Bergwerk zitiert `W1_BERG_MAX_0025` ein Streikschild, die Schilder an der Wand sind leere Tafeln | im Spiel (Fotos) |
 | 26 | Taverne beim Start nicht im Bild, Schild leer | teilweise behoben | Taverne beim Start im Bild; das Tavernenschild ist weiter leer | im Spiel (Fotos) |
-| 27 | Pixel: Sitzen und Stehen verschieden, landet auf Berta | noch offen (Film in der Taverne steht aus) | – | im Spiel |
+| 27 | Pixel: Sitzen und Stehen verschieden, landet auf Berta | nicht nachgeprüft (kein Film in der Taverne gemacht, T2.7) | – | – |
 | 28 | Textmuster („junger Mann“) | nicht mein Umfang (Textrollen, `tx-a`) | – | – |
 | 29 | Notizbuch als Graubox | behoben | gemalte Seite mit Spiralbindung (`belege/pr-w1/GD-W1-06_notizbuch_ziele_und_regeln_nur_ueberschriften.png`); Inhalt siehe GD-W1-06 | im Spiel |
 | 31 | Sehr kleine Klickflächen | behoben in Welt 1 | Brückenausgang 50 breit, Zahnstocher 20 × 20, Lerntagebuch im Spiel 20 × 20 (Layout siehe X-04) | im Spiel |
@@ -513,7 +520,34 @@ Vorschlag: `status()` für R10a und R10b auf „geloest“ setzen, sobald der Sa
 
 ### T2.3 Englisch im Spiel
 
-(folgt)
+Umgestellt im Spiel: Hauptmenü → „4 Optionen“ → Reiter „Spiel“ → Sprache → „English“ → „Back“ (`status`: „Sprache en“). Danach die ganze Welt 1 auf Englisch durchgespielt (Variante A, T2.5; frischer Prozess, ab `prolog_ende`, echte Klicks) und einzelne Zeilen von Kontrollpunkten aus fotografiert.
+
+**Nebenbefund beim Umstellen:** Das Optionsmenü springt nach der Sprachwahl auf den Reiter „Audio“ zurück, und das Hauptmenü bleibt deutsch („1 Fortsetzen“ …), bis man es neu öffnet (von `pr-p` als R5-P-02 gemeldet, hier bestätigt).
+
+**Nahansichten (alle vier von Welt 1, `foto … voll`):** `belege/pr-w1/t2_en_nahansichten_welt1.jpg`
+
+| Nahansicht | Lesbar? | Abgeschnitten? | Passt zum Rätsel? |
+| --- | --- | --- | --- |
+| Märchen-Satzung („Fairy Tale Statutes“) | ja, mit denselben Schwächen der Schrift wie deutsch (R5-W1-06): „Borrowed“ liest sich „Gorrowed“, „Eat me“ fast „Cat me“, die Überschrift ist eng gesetzt | nein | ja: §1 klein, mittel, groß; §2 die drei Sätze; §3 „The troll goes into the water.“ |
+| Kritzelei im Luftschloss | ja: „…-Teddy was here.“ | nein | ja, „Teddy“ ist der vierte Passwort-Teil |
+| Alwins Hinweiszettel | ja; Verse als Fließtext mit zufälligen Umbrüchen wie deutsch | nein | ja: Ränder nicht, die Großen sind Zwillinge, Fischöl rechts vom Trank → Flasche 3, so gelöst |
+| Moderworts Zeugnis | ja; Note 5 liest sich „S“, „Broom flying“ wie „Groom flying“ | nein; die Mutti-Zeile „For my Mo-Cuddles, proud!“ steht im Rahmen (deutsch läuft sie über) | ja, aber: **im Bild steht „Report · Moderwort, Year 1“, der Lord heißt englisch sonst „Mouldword“** (R5-W1-45) |
+
+**Gespräche mit Auswahlmenü, je Raum eines auf Englisch geöffnet** (`optionen` und Foto): Dorfplatz (Toadi, 5 Optionen), Taverne (Humbert 5, Gollo 4), Laden (Stabmacher), Schmiede (Schmied 4), Brücke (Waldemar 6), Klassenzimmer (Alwin), Luftschloss (Zeldina 5, Maklerin 3), Bergwerk (Grimmzahn 5), Abstellkammern (Geheimtür 4), dazu der Brunnen (3 Wünsche). Keine Option ist in der Breite abgeschnitten; die längste („I might have a property for you. Brochure attached.“) passt in eine Zeile. Das Menü zeigt englisch denselben Fehler wie deutsch (GD-W1-01): Bei 3, 4 und 5 Optionen ist eine Zeile halb verdeckt oder erst nach Rollen sichtbar, am Brunnen wieder die richtige. Wasserschloss, Zauberwald, Turmkeller und Thronsaal haben kein Gespräch mit Menü.
+
+**Die längsten englischen Zeilen (aus `tx-a`, R5-TX-38), in der Sprechblase fotografiert** (`belege/pr-w1/t2_en_lange_zeilen_und_menues.jpg`):
+- `W1_HINT_PIX_0910` (143 Zeichen): vier Zeilen, vollständig, nichts läuft aus dem Bild.
+- `W1_HINT_PIX_0621` (144): vier Zeilen, vollständig; die Blase beginnt 4 px vom linken Bildrand.
+- `W1_SMAU_ZEL_0825` und `W1_SMAU_PIX_0826` (die nachgetragenen Zeilen): drei Zeilen, vollständig; `0826` endet knapp am rechten Bildrand.
+- `W1_HINT_PIX_0730` (145) und `0930` (145): im Spiel gehört, nicht fertig getippt fotografiert. `W1_HOGG_ALW_0342`, `W1_HOGG_ALW_0610`, `ZS1_DACH_MAX_0420`: nicht fotografiert.
+- Kein Überlauf gesehen. Was auffällt, gilt deutsch genauso: Pixels vierzeilige Blasen liegen mitten im Bild über den Köpfen der anderen Figuren (Luftschloss: über Max, Zeldina und der Maklerin).
+
+**Rätsel, deren Lösung an einem Wort hängt, auf Englisch gespielt:**
+- **R5, Brunnen (R5-TX-18):** Drei Wünsche: „Unlimited pizza.“, „That Pixel shuts up for once.“, „Something that wants to go far.“ Gelöst mit dem dritten: „Granted. No returns, no exchanges.“, Bohne. **Lösbar: ja**, zwei Antworten sind erkennbar Gags. **Fair: nur durch Ausschluss.** „Go far“ zeigt nicht nach oben; dass daraus eine Ranke zum Luftschloss wird, ergibt sich englisch nicht aus dem Wunsch. Pfote Stufe 3 nennt den Wortlaut („wish for ‚something that wants to go far‘“), führt also trotzdem hin. Den Vorschlag von `tx-a` („Something that aims high.“) unterstütze ich.
+- **R11a und R13, Passwort (R5-TX-33):** englisch „Mo-Cuddles-Pudding-Teddy“. Alle vier Fundstellen passen zusammen: Zeldina („Mo“), Zeugnis („Mo-Cuddles“), Goblin-Lied („Cuddles-Pudding“), Wand („…-Teddy“); Pixel fasst zusammen („Mo-Cuddles. Cuddles-Pudding. The puzzle is coming together“). Geheimtür mit den vier Optionen gelöst („… Giggle. Correct. Mummy?“), Thronsaal mit `W1_THRO_MAX_0350` „Mo-Cuddles-Pudding-Teddy.“ gelöst. **Lösbar und fair: ja.** Der Namensfehler stört das Rätsel nicht (beide Namen beginnen mit „Mo“), fällt aber auf: `W1_SMAU_ZEL_0825` sagt englisch „Moderwort is up there“, das Zeugnis-Bild auch, alle anderen Zeilen „Mouldword“. Die Optionen an der Tür stehen auch englisch schon in Lösungsreihenfolge (R5-W1-29).
+- Kleiner Bruch: Max liest das Zeugnis vor als „For my little Mo-Cuddles, so proud!“ (`W1_HOGG_MAX_0830`), im Bild steht „For my Mo-Cuddles, proud!“.
+
+**Urteil:** Welt 1 ist auf Englisch vollständig durchspielbar (R1 bis R13, Zwischenspiel erreicht), keine Nahansicht ist abgeschnitten, kein Menü und keine geprüfte Blase läuft über.
 
 ### T2.4 Speichern und Laden mitten in den Ketten
 
@@ -553,7 +587,28 @@ Nicht geprüft: Speichern mitten in einem laufenden Gespräch oder einer Szene (
 
 Beleg: `belege/pr-w1/W1-01_ankunft_tempo1_lesen_protokoll.txt`. Die Lesedauer je Zeile setzt die Fernsteuerung (Modus `lesen`); ein schneller Leser ist früher durch, mit Esc lässt sich die Szene überspringen (14.11. Fund 23, behoben). Urteil: W1-01 weiterhin offen, die Szene ist so lang wie am 17.11. gemessen (damals 27 Zeilen, „gut 3 Minuten“).
 
-**Reihenfolgen und Varianten:** (folgt)
+**Reihenfolgen und Varianten:**
+
+Beleg für alles Folgende: `belege/pr-w1/t2_varianten_protokoll.txt` (Auszug aus den Läufen `va1` bis `va10` und `vb1`: Raumwechsel, gewählte Optionen, gelöste Schritte, Pfote). Stände dazu: `va01_nach_R1` bis `va11_thronsaal` im Lauf `/home/user/lauf/pr-w1-haupt/staende/`.
+
+| Durchlauf | Reihenfolge | Ergebnis |
+| --- | --- | --- |
+| Teil 1 (deutsch) | R1 → R2 → R5 → R8 → R3 → R4 → R7 → R6 → R9 → R10b → R11b → R12 → R11a → R13 | durchgespielt, siehe Rätselübersicht oben |
+| **Variante A** (englisch, frischer Prozess, ab `prolog_ende`, echte Klicks) | R1 → **R5 → R8 → R9** (Luftschloss vor Laden, Brücke und Schule) → R2 → R3 → R4 → R6 → R10b → R11b → R11a → R12 → **R7 erst danach** → R13 → Dachboden | **vollständig durchgespielt**, rund 2650 Spielsekunden (Tempo 4). Keine Sackgasse, kein Schritt verlangte etwas, das noch nicht da war. |
+| **Variante B** (ab `w07`, Brücke zuerst) | R1 → R3 → R4a → R4b, noch vor R2, R5, R8 | **nur ein Teil.** R3, R4a und R4b gehen vor allem anderen. R4c ging nicht, weil Waldemar nach dem Laden außerhalb der Brücke stand (R5-W1-44, Ladefehler, nicht die Reihenfolge). Im verschmutzten Prozess nicht weitergespielt. |
+
+**Thronsaal ohne R7 (14.11. Fund 15), in Variante A im Spiel geprüft:**
+- R11a gelöst, R12 offen, Klick auf die offene Geheimtür: Max bleibt stehen, `W1_SMAU_MAX_0820` „Egg first. Grandpa's note didn't say anything about a Dark Lord.“
+- R12 gelöst, R7 offen, Klick auf die Geheimtür: Zeldina hält ihn auf (`W1_SMAU_ZEL_0825` „… I'm not going in without flowers.“), Pixel legt nach (`W1_SMAU_PIX_0826`, Busch im Zauberwald). Kein Raumwechsel.
+- Die Pfote gibt an dieser Stelle die drei Stufen zu R7 (`0710`, `0720`, `0730`); das passt.
+- Danach zurück zur Brücke, Waldemar gefragt (Option 0290), R7 im Zauberwald gelöst, zurück in den Turm, Thronsaal betretbar, R13 gelöst.
+- **Urteil: Der Thronsaal ist ohne Pollen nicht betretbar, Fund 15 ist behoben.** Der Rückweg (Abstellkammern → Turmkeller → Bergwerk → Zauberwald → Brücke und wieder hin) sind acht Raumwechsel; das ist lang, aber die Zeilen sagen klar, wohin.
+
+**Pfote in der anderen Reihenfolge (Variante A):** Dorfplatz nach R1 → R5 (richtig). Luftschloss → R9 (richtig). Abstellkammern mit offenem R7 → R7 (richtig, auch schon bevor die Tür ihn verlangt). **Thronsaal, R13 offen → R10, Stufe 1** („The goblins want light and a signature…“): derselbe Fehler wie R5-W1-01, also unabhängig von der Reihenfolge.
+
+**Nebenbefund:** Zweimal hat ein Zuruf von Pixel den Klick auf eine Auswahl verschluckt (Brunnen: `W1_DORF_PIX_1320_2`; Geheimtür: `W1_SMAU_PIX_0810_2`); das Menü blieb offen, der zweite Klick ging (GD-W1-04, Nachtrag in T2.0).
+
+**Nicht gespielt:** eine zweite vollständige, deutlich andere Reihenfolge (verlangt waren mindestens zwei). Variante B ist nur bis R4b belegt. Nicht geprüft sind damit vor allem: R6 vor R3/R4, R7 vor R5, Weg A von R10 (ohnehin gesperrt durch GD-W1-K1).
 
 ### T2.6 Figuren außerhalb des Raums
 
@@ -574,11 +629,21 @@ Geprüft mit `status` (Zeile „Figuren im Raum“ mit Raumkoordinaten und „Ra
 Ergebnis: In Welt 1 steht außer Rotkäppchen (bekannt, kritisch) keine Nebenfigur außerhalb der Raumbreite. Das Muster aus Welt 2 (Figur läuft aus dem Bild und behält die Position) trifft in Welt 1 nur Rotkäppchen. Zwei verwandte Fälle:
 - **Pixel** steht nach Raumwechseln regelmäßig weit weg von Max, einmal außerhalb des Raums (Laden, x 770 bei Breite 640), einmal in der Luft (Laden, (172, 189)), einmal im Tavernenfenster (Dorfplatz, (104, 188)). Ursache und Belege unter R5-W1-11 in T2.0. Pixel wird gebraucht (R1a, R3, R4b, R11b), lässt sich nach dem Wechsel aber per Bodenklick zurückholen; keine Sackgasse gesehen.
 - **Waldemar** verschwindet nach R7 ganz (R5-W1-41), wird aber nicht mehr gebraucht.
+- **Waldemar nach dem Laden:** Wird nach gelöstem R7 in derselben Sitzung ein älterer Stand geladen, steht er auf der Brücke bei (700, 168), also 60 px rechts außerhalb des 640 px breiten Raums, und **wird dort für R4c und R7 gebraucht** (R5-W1-44 in T2.0). Das ist der einzige Fall in Welt 1 neben Rotkäppchen, in dem eine gebrauchte Figur außerhalb steht; er tritt nur nach dem Laden auf, nicht im geraden Durchlauf.
 
 Noch offen: Ob der schwebende Pixel im Laden (172, 189) nach dem Wechsel loslaufen kann, habe ich nicht geklickt; aus (769, 267) ging es in Teil 1.
 
 ### T2.7 Nicht geprüft (Teil 2)
 
-(wird am Ende nachgeführt) Stand jetzt noch offen: T2.3 Englisch, T2.4 Speichern und Laden, T2.5 Reihenfolgen und Ankunftsszene, aus T2.1 die Nummern W1-01 und 14.11. Fund 8, 10, 15, 27.
+Ehrlicher Rest nach Teil 2. Alles Übrige aus dem Auftrag ist oben belegt.
 
-TEIL 2 IN ARBEIT
+- **Reihenfolgen:** Verlangt waren mindestens zwei weitere, deutlich andere Reihenfolgen. Gespielt ist eine vollständig (Variante A), die zweite nur bis R4b (Variante B, vom Ladefehler R5-W1-44 gestoppt). Nicht gespielt: R6 vor R3/R4, R7 vor R5, R7 ohne Socke, Weg A von R10 (gesperrt durch GD-W1-K1).
+- **Frühere Funde:** 14.11. Fund 27 (Pixel sitzt und steht verschieden, landet auf Berta) nicht nachgeprüft, kein Film in der Taverne. Fund 10 nur an vier langen Zeilen geprüft, Fund 8 nur mit einem Film in 2 Bildern/s (Übergänge zwischen den Ankunftsposen nicht beurteilbar).
+- **Englisch:** `W1_HOGG_ALW_0342`, `W1_HOGG_ALW_0610` und `ZS1_DACH_MAX_0420` nicht in der Blase fotografiert; `W1_HINT_PIX_0730` und `0930` gehört, aber nicht fertig getippt fotografiert. Zwischenspiel 1 und Welt-Ende auf Englisch nur bis zur Ankunft auf dem Dachboden gespielt. Je Raum ein Menü geöffnet, nicht jedes Gespräch.
+- **Speichern und Laden:** Nicht geprüft: F5 mitten in einem Gespräch oder einer Szene, „Fortsetzen“ im Hauptmenü, R5-W1-34 nicht neu nachgestellt (Stand Teil 1). R5-W1-44 nur über `stand holen` der Fernsteuerung gesehen, nicht über das Lade-Menü wiederholt; ob auch andere Gespräche als das des Schmieds danach leer sind, ist offen. Nach Programmneustart wurden die sechs Plätze nacheinander im selben Prozess geladen; als erstes Laden nach einem Start sind nur Platz 1 (R1) und Platz 5 (R13) geprüft, bei den übrigen ist der Besitz-Vergleich von R5-W1-43 überlagert (der Zustand stimmte überall).
+- **Figuren:** Ob der schwebende Pixel im Laden bei (172, 189) nach dem Wechsel loslaufen kann, nicht geklickt.
+- **Pfote:** R10 Weg A ist wegen GD-W1-K1 nicht spielbar, der Hinweis dazu ist nur gehört, nicht ausgeführt. Die Pfote in anderer Reihenfolge ist nur an vier Stellen von Variante A abgerufen.
+- **Ton:** in der Cloud nicht prüfbar.
+- **Ursachen:** Wo „aus dem Code“ oder „vermutet“ steht (R5-W1-11, -41, -43, -44), ist die Wirkung im Spiel gesehen, die Ursache aber nur gelesen, nicht durch einen Versuch bestätigt.
+
+FERTIG
