@@ -1,6 +1,6 @@
 {
  "bild": [
-  104,
+  112,
   203
  ],
  "animationen": {
@@ -21,7 +21,98 @@
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "geraet": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "lesen": {
+   "von": 11,
+   "bilder": 3,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "taste_geben": {
+   "von": 14,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "brille": {
+   "von": 17,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (fbi_agent) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (fbi_agent) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

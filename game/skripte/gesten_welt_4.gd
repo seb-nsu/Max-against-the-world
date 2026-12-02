@@ -1,0 +1,104 @@
+extends RefCounted
+## Gesten der Welt 4 (Aufbau und Arten wie in gesten_einsatz.gd, das diese Tabellen einliest):
+##   ZEILE   Zeilen-ID → [Kürzel der Figur, Bewegung, Art (vor, mit, statt_talk, bleibt, halten,
+##           halten_mit), Sekunden bei halten]
+##   RUHE    Figur-ID → [{geste, raum, abschnitt, nach, vor, schalter}]
+##   WARTEN  Figur-ID → [{gesten, abstand: [min, max], halten, raum, abschnitt, nach, vor, schalter}]
+## Zugeordnet nach den Regie-Angaben in docs/skript/welt-4.md. Die Bewegungen kommen aus den
+## Posenbögen W4-P06 bis W4-P29 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
+## Max und Pixel stehen in gesten_einsatz.gd. Fledermann hat reden_finger und laken_werfen nur
+## kopfüber (Kapitolis); in anderen Räumen wird die Geste still übergangen.
+
+const ZEILE := {
+	# Glücksrad (Rätsel 1, Bonusrunde)
+	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],          # Mikro vor Max' Gesicht
+	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],         # Preisschild am Ärmel baumelt
+	"W4_GLUE_GER_0050": ["GER", "rad_drehen", "vor"],          # dreht das Rad an
+	"W4_GLUE_GER_0180": ["GER", "praesentieren", "mit"],       # Preis-Podest dreht sich
+	"W4_GLUE_GER_0220": ["GER", "blister", "mit"],             # hält die Blisterpackung ins Licht
+	"W4_GLUE_GER_0270": ["GER", "winken", "mit"],
+	"W4_GLUE_GER_0390": ["GER", "laecheln_einfrieren", "halten_mit", 2.5],
+	"W4_BONU_GER_0160": ["GER", "eigenwerbung", "mit"],        # Selbstwerbung, Schleife
+	"W4_BONU_GER_0170": ["GER", "eigenwerbung", "mit"],
+	"W4_BONU_GER_0180": ["GER", "eigenwerbung", "mit"],
+	"W4_BONU_GER_0210": ["GER", "praesentieren", "mit"],       # Preis-Podest, Konfetti
+	# Sitcom-Küche (Rätsel 2, 3)
+	"W4_SIT_SMU_0010": ["SMU", "reden_huefte", "mit"],
+	"W4_SIT_SOH_0040": ["SOH", "zeigen", "mit"],               # zeigt auf Max
+	"W4_SIT_SMU_0050": ["SMU", "augen_verdrehen", "mit"],
+	"W4_SIT_VAT_0070": ["VAT", "dose_umklammern", "mit"],      # drückt die Keksdose fester
+	"W4_SIT_SOH_0440": ["SOH", "arme_verschraenken", "mit"],
+	"W4_SIT_KOM_0510": ["KOM", "umsehen", "mit"],              # sieht sich um, Zigarre
+	"W4_SIT_VAT_0520": ["VAT", "aufspringen", "mit"],          # springt auf
+	"W4_SIT_SMU_0530": ["SMU", "lachen", "mit"],               # LAC, Applaus
+	"W4_SIT_KOM_0540": ["KOM", "reden_finger", "mit"],         # Finger erhoben
+	"W4_SIT_SOH_0560": ["SOH", "schulterzucken", "mit"],
+	"W4_SIT_VAT_0570": ["VAT", "arme_hoch", "mit"],            # reißt die Arme hoch, die Dose fliegt
+	# Savanne und Verhör (Rätsel 4)
+	"W4_SAV_ERZ_0010": ["ERZ", "fluestern", "statt_talk"],     # flüsternd, hinter dem Busch
+	"W4_SAV_ERZ_0045": ["ERZ", "fluestern", "statt_talk"],
+	"W4_SAV_KOM_0050": ["KOM", "seufzen", "mit"],              # seufzt, kaut auf der Zigarre
+	"W4_SAV_ERZ_0460": ["ERZ", "fluestern", "statt_talk"],
+	"W4_VERH_KOM_0020": ["KOM", "notieren", "mit"],            # ins Notizbuch
+	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "mit"],     # Pixel stibitzt das Drehbuch
+	"W4_VERH_ERZ_0240": ["ERZ", "drehbuch_zurueck", "mit"],
+	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],        # klappt das Notizbuch zu
+	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],           # die Hyäne wird abgeführt
+	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],         # gibt die Taste Rückspulen
+	# Spukhaus-Halle (Rätsel 8)
+	"W4_HALL_AGE_0330": ["AGE", "geraet", "mit"],              # richtet das Gerät auf Max
+	"W4_HALL_AGE_0430": ["AGE", "lesen", "mit"],               # liest, Taschenlampe zittert
+	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "vor"],         # gibt die Taste Untertitel
+	"W4_HALL_AGE_0470": ["AGE", "brille", "mit"],              # Sonnenbrille erkannt
+	# Kapitolis, Fondue-Fabrik, Werbespot (Rätsel 10, 11)
+	"W4_KAPI_SIE_0090": ["SIE", "gaehnen", "mit"],             # schwebt heran, gähnt
+	"W4_KAPI_FLE_0100": ["FLE", "reden_finger", "mit"],        # kopfüber an der Laterne
+	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],
+	"W4_KAPI_SIE_0240": ["SIE", "zurueckschweben", "mit"],     # schwebt einen Meter zurück
+	"W4_KAPI_FLE_0350": ["FLE", "laken_werfen", "vor"],
+	"W4_KAPI_WIL_0410": ["WIL", "seil_werfen", "vor"],
+	"W4_FABR_WIL_0300": ["WIL", "zeigen", "mit"],              # zeigt auf die Sprechblase über Max
+	"W4_FABR_SIE_0320": ["SIE", "salutieren", "mit"],          # salutiert, gähnt
+	"W4_WERB_SIE_0340": ["SIE", "gaehnen", "mit"],
+	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],
+	"W4_WERB_WER_0060": ["WER", "handy_nehmen", "mit"],        # nimmt Max' Handy, gibt es zurück
+	"W4_WERB_WER_0120": ["WER", "sprung", "vor"],              # springt vom Podest
+	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "vor"],         # Bananenschale
+	"W4_WERB_WER_0170": ["WER", "aufkleber_polieren", "mit"],  # grinst, unverletzt im Angebot
+	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],      # hält sich die Nase, rennt weg
+	"W4_WERB_NAR_0230": ["WER", "amboss", "vor"],              # Amboss knapp daneben, blinzelt
+	# Empfang (Rätsel 12)
+	"W4_EMPF_SIC_0180": ["SIC", "seitschritt", "mit"],         # beide treten vor den Aufzug
+	# Zappmanns Studio (Finale): sitzt ab dem Archivband auf dem Sofa, gehalten bis zum Aufstehen
+	"W4_STUD_ZAP_0030": ["ZAP", "sofa_klopfen", "mit"],
+	"W4_STUD_ZAP_0050": ["ZAP", "arme_ausbreiten", "mit"],
+	"W4_STUD_ZAP_0180": ["ZAP", "publikum", "mit"],            # redet ins Publikum
+	"W4_STUD_ZAP_0210": ["ZAP", "monitorwand", "mit"],         # zeigt auf die Monitorwand
+	"W4_STUD_NAR_0230": ["ZAP", "hinsetzen", "bleibt"],        # Archivband: er sinkt aufs Sofa
+	"W4_STUD_ZAP_0240": ["ZAP", "starren", "bleibt"],          # starrt auf das Bild
+	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "bleibt"],   # sitzt und sagt nichts
+	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "bleibt"],   # steht halb auf
+	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "bleibt"],   # Aufgeben
+	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "bleibt"],    # hält Max die Goldene hin
+	"W4_STUD_ZAP_0410": ["ZAP", "aufstehen", "vor"],           # steht langsam auf
+}
+
+const RUHE := {
+	"troedel_experte": [{geste = "schaetzen", raum = "gluecksrad"}],
+	"fabrikarbeiter": [{geste = "hebel", raum = "fondue_fabrik"}],      # Dauerschleife (W4_FABR_NAR_0020)
+	"empfangsdame": [{geste = "kaugummi", raum = "empfang"}],
+	"junger_zappmann": [{geste = "puppenspiel", raum = "zappmanns_studio"}],   # Archivband
+	"wettkandidat": [{geste = "buntstift", raum = "zappmanns_studio"}],
+}
+
+const WARTEN := {
+	"gerd_glueck": [{gesten = ["praesentieren", "preisschild"], raum = "gluecksrad", abstand = [15.0, 30.0]}],
+	"sitcom_vater": [{gesten = ["dose_streicheln"], raum = "sitcom_kueche", abstand = [15.0, 35.0]}],
+	"sitcom_mutter": [{gesten = ["augen_verdrehen"], raum = "sitcom_kueche", abstand = [20.0, 40.0]}],
+	"sitcom_sohn": [{gesten = ["arme_verschraenken", "schulterzucken"], raum = "sitcom_kueche", abstand = [20.0, 40.0]}],
+	"kommissar": [{gesten = ["notieren", "umsehen"], abstand = [20.0, 40.0]}],
+	"fbi_agent": [{gesten = ["geraet"], raum = "spukhaus_halle", abstand = [20.0, 40.0]}],
+	"super_siegfried": [{gesten = ["gaehnen"], abstand = [20.0, 40.0]}],
+	"wonder_wilma": [{gesten = ["seil_schwingen"], raum = "kapitolis", abstand = [20.0, 40.0]}],
+	"dr_werbepause": [{gesten = ["megafon", "aufkleber_polieren"], raum = "werbespot_set", abstand = [15.0, 30.0]}],
+}

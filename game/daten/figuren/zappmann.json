@@ -1,6 +1,6 @@
 {
  "bild": [
-  132,
+  196,
   211
  ],
  "animationen": {
@@ -21,7 +21,191 @@
    "bilder": 4,
    "ms": 137,
    "schleife": true
+  },
+  "arme_ausbreiten": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "sofa_klopfen": {
+   "von": 10,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "publikum": {
+   "von": 12,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "monitorwand": {
+   "von": 14,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "hinsetzen": {
+   "von": 16,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "starren": {
+   "von": 19,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "halb_aufstehen": {
+   "von": 22,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  "gesicht_haende": {
+   "von": 26,
+   "bilder": 3,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "fernbedienung": {
+   "von": 29,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "aufstehen": {
+   "von": 32,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (zappmann) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

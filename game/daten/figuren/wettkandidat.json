@@ -1,6 +1,6 @@
 {
  "bild": [
-  66,
+  84,
   191
  ],
  "animationen": {
@@ -21,7 +21,41 @@
    "bilder": 4,
    "ms": 143,
    "schleife": true
+  },
+  "buntstift": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (wettkandidat) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (wettkandidat) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

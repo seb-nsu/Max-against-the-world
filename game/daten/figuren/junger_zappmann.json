@@ -1,6 +1,6 @@
 {
  "bild": [
-  82,
+  94,
   191
  ],
  "animationen": {
@@ -21,7 +21,33 @@
    "bilder": 4,
    "ms": 154,
    "schleife": true
+  },
+  "puppenspiel": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 160,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (junger_zappmann) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (junger_zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

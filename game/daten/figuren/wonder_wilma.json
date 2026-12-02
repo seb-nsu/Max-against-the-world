@@ -1,7 +1,7 @@
 {
  "bild": [
-  120,
-  198
+  196,
+  223
  ],
  "animationen": {
   "idle": {
@@ -21,7 +21,77 @@
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "seil_schwingen": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "seil_werfen": {
+   "von": 10,
+   "bilder": 3,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "zeigen": {
+   "von": 13,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "joggen": {
+   "von": 15,
+   "bilder": 2,
+   "ms": 160,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (wonder_wilma) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

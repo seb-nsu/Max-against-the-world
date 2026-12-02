@@ -21,7 +21,41 @@
    "bilder": 4,
    "ms": 150,
    "schleife": true
+  },
+  "reden_finger": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "laken_werfen": {
+   "von": 10,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (fledermann_kopfueber) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (fledermann_kopfueber) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

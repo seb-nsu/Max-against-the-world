@@ -1,6 +1,6 @@
 {
  "bild": [
-  94,
+  150,
   199
  ],
  "animationen": {
@@ -21,7 +21,30 @@
    "bilder": 4,
    "ms": 153,
    "schleife": true
+  },
+  "hebel": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": true,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (fabrikarbeiter) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (fabrikarbeiter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

@@ -1,0 +1,51 @@
+# Welt-4-Posen- und Halbposenbögen -> Streifen <arbeit>/<figur>/bewegungen/<figur>_<quelle>.png (R plus alle Posen).
+# Aufruf: W4_ARBEIT=<arbeit> F=<ordner mit freigestellten Bögen> bash tools/grafik_w4/posen_quellen.txt
+# Spalten: figur quelle bogen posen [weitere Optionen von bew_w4.py]. Mit --nehmen zählt die Folge nur die genommenen.
+# --oben S: Gemini zeichnet Köpfe in Posenbögen größer als im Stand; Kopf und Schultern auf S, Gesamthöhe bleibt
+# (S = 1 / Kopfbreite Pose zu Stand, gemessen über alle Posen, Median). Zappmann sitzend: --hoehe aus der Haarbreite.
+B="--dick 0 --linien 0.4 --saett 1.3 --probe"
+r(){ id=$1; q=$2; bog=$3; n=$4; shift 4; m=$n
+  for x in "$@"; do case $prev in --nehmen) m=$(echo "$x" | tr ',' '\n' | wc -l);; esac; prev=$x; done; prev=
+  folge="R"; for i in $(seq 1 $m); do folge="$folge,$i"; done; echo "== $id $q"
+  python3 tools/grafik_w4/bew_w4.py $id $q "$F/$bog.png" --posen $n --folge "$folge" $B "$@" 2>&1 | tail -1; }
+r max q01 W4-P01_max_fernbedienung 4
+r max q02 W4-P02_max_lichtroehre 4
+r max q03 W4-P03_max_fabrik 4 --ref-pose 3
+r max_kaesemann q04 W4-P04_kaesemann 4 --sprite max
+r pixel q05a W4-P05a_pixel 3
+r pixel q05b W4-P05b_pixel 1 --hoehe 80
+r gerd_glueck q06 W4-P06_gerd_glueck 4 --oben 0.90
+r gerd_glueck q07 W4-P07_gerd_glueck_2 4 --oben 0.91
+r gerd_glueck z06 W4-P06_gerd_glueck_zw 4 --streng --oben 0.94
+r gerd_glueck z07 W4-P07_gerd_glueck_2_zw 4 --streng --oben 0.91
+r troedel_experte q08 W4-P08_troedel_experte 2
+r sitcom_vater q09 W4-P09_sitcom_vater 4
+r sitcom_vater q10 W4-P10_sitcom_vater_2 3 --oben 0.91
+r sitcom_vater z09 W4-P09_sitcom_vater_zw 3 --oben 0.91
+r sitcom_vater z10 W4-P10_sitcom_vater_2_zw 3 --oben 0.92
+r sitcom_mutter q11 W4-P11_sitcom_mutter 3 --oben 0.90
+r sitcom_mutter z11 W4-P11_sitcom_mutter_zw 2 --oben 0.88
+r sitcom_sohn q12 W4-P12_sitcom_sohn 3 --oben 0.92
+r sitcom_sohn z12 W4-P12_sitcom_sohn_zw 3 --oben 0.92
+r kommissar q13 W4-P13_kommissar 4 --oben 0.82
+r kommissar q14 W4-P14_kommissar_2 4 --nehmen 1,2,3 --oben 0.86
+r kommissar z13 W4-P13_kommissar_zw 4 --oben 0.83
+r erzaehler q15 W4-P15_erzaehler 3
+r fbi_agent q16 W4-P16_fbi_agent 4
+r fbi_agent z16 W4-P16_fbi_agent_zw 4
+r super_siegfried q17 W4-P17_super_siegfried 3
+r fledermann_kopfueber q18 W4-P18_fledermann 3 --anker rumpf
+r wonder_wilma q19 W4-P19_wonder_wilma 4 --streng
+r dr_werbepause q20 W4-P20_dr_werbepause 5 --nehmen 1,2,3,5 --bodenreste
+r dr_werbepause q21 W4-P21_dr_werbepause_2 4 --bodenreste
+r dr_werbepause z20 W4-P20_dr_werbepause_zw 3
+r fabrikarbeiter q22 W4-P22_fabrikarbeiter 2
+r empfangsdame q23 W4-P23_empfangsdame 3
+r sicherheitsmann q24 W4-P24_sicherheitsmann 2
+r zappmann q25 W4-P25_zappmann 4
+r zappmann q26a W4-P26a_zappmann_2_ohne_sofa 2 --hoehe 176
+r zappmann q26b W4-P26b_zappmann_2_ohne_sofa 2 --hoehe 175
+r zappmann q27 W4-P27_zappmann_3_ohne_sofa 2 --hoehe 180
+r zappmann q27s W4-P27_zappmann_3_ohne_sofa 2 --ref-pose 2 --oben 0.86   # Stehbild in voller Höhe (Hinsetzen, Aufstehen)
+r junger_zappmann q28 W4-P28_junger_zappmann 2
+r wettkandidat q29 W4-P29_wettkandidat 2
