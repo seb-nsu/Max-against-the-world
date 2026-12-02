@@ -188,7 +188,7 @@ func gefegt() -> void:
 	await Spiel.sagen("NAR", "W1_TURM_NAR_0160")
 	await Spiel.sagen("PIX", "W1_TURM_PIX_0170" if n == 1 else "W1_TURM_PIX_0180")
 	if has_marker("VonBergwerk"):
-		C.Max.position = get_marker_position("VonBergwerk")
+		Spiel.hinstellen(C.Max, get_marker_position("VonBergwerk"))
 
 
 ## Bewegung „max_wegfegen“ (W1-B29): Max ist mit dem Besen im Bild gemalt. Für die Dauer der Bewegung

@@ -510,7 +510,7 @@ func _katze_schleife() -> void:
 		var k: PopochiuCharacter = C.get_runtime_character("SchwarzeKatze")
 		if not is_instance_valid(k) or not k.is_inside_tree():
 			break
-		k.position = Vector2(KATZE_WEG[0], KATZE_WEG[2])
+		Spiel.hinstellen(k, Vector2(KATZE_WEG[0], KATZE_WEG[2]))
 		k.update_scale()
 		k.face_left()
 		k.play_animation("walk")
@@ -519,6 +519,7 @@ func _katze_schleife() -> void:
 		await tw.finished
 		if not is_instance_valid(k):
 			break
+		k.sync_buffered_position()   # AP-04: sonst springt die Katze beim nächsten Bild an den Start zurück
 		k._play_idle()
 		await Spiel.get_tree().create_timer(20.0).timeout
 	_katze_laeuft = false

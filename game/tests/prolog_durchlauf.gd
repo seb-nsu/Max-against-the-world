@@ -1206,6 +1206,9 @@ func _warte_auf_raum(sn: String) -> void:
 	_pruefe(ok, "Raum %s erreicht" % sn)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [sn, draussen])
 
 
 func _ansehen(obj: Node, zeile: String) -> void:

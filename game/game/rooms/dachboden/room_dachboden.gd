@@ -100,7 +100,7 @@ func _on_zustand_geaendert(_name: String) -> void:
 func _raum_betreten(erster_besuch: bool) -> void:
 	_erster_besuch = erster_besuch
 	if zwischenspiel() > 0 and has_marker("Fernseher"):
-		C.player.position = get_marker_position("Fernseher")  # aus dem Bildschirm gepurzelt
+		Spiel.hinstellen(C.player, get_marker_position("Fernseher"))  # aus dem Bildschirm gepurzelt
 		partner_aufstellen(true)
 
 
@@ -129,7 +129,7 @@ func _zustand_anwenden() -> void:
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
 	if is_instance_valid(C.Pixel) and has_character("Pixel") and zwischenspiel() == 0:
-		C.Pixel.position = PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL
+		Spiel.hinstellen(C.Pixel, PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL)
 	_pixel_ruhe()
 
 

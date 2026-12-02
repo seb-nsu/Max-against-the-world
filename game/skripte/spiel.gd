@@ -406,7 +406,7 @@ func z(kuerzel: String, zeile: String) -> Callable:
 func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 	if an:
 		R.current.add_character(c)
-		c.position = Vector2(E.width / 2.0, 140)
+		hinstellen(c, Vector2(E.width / 2.0, 140))
 		c.modulate.a = 0.0
 		c.clickable = false
 	else:
@@ -1001,14 +1001,42 @@ func figur_hier(sn: String, an: bool, pos := Vector2.INF) -> void:
 	if not is_instance_valid(c):
 		return
 	var da := R.current.has_character(sn)
+	# AP-04: Popochiu setzt die Figur bei jedem Bildwechsel auf ihre gemerkte Position zurück. Beim
+	# Herausnehmen die Merkung löschen, beim Hinstellen neu setzen, sonst springt die Figur zurück.
 	if an and not da:
 		if c.is_inside_tree():
 			c.get_parent().remove_child(c)
+		c.reset_buffered_position()
 		R.current.add_character(c)
 		if pos != Vector2.INF:
-			c.position = pos
+			hinstellen(c, pos)
+	elif an and pos != Vector2.INF:
+		hinstellen(c, pos)
 	elif not an and da:
 		R.current.remove_character(c)
+		c.reset_buffered_position()
+
+
+## Figur an pos stellen, ohne dass Popochiu sie zurücksetzt (AP-04).
+func hinstellen(c: PopochiuCharacter, pos: Vector2) -> void:
+	if c is CQFigur:
+		c.hinstellen(pos)
+	else:
+		c.position = pos
+		c.sync_buffered_position()
+
+
+## Figuren im aktuellen Raum, die außerhalb des Raums stehen (AP-04, Prüfung in den Anspiel-Tests).
+func figuren_ausserhalb() -> Array[String]:
+	var out: Array[String] = []
+	if not is_instance_valid(R.current):
+		return out
+	var breite := float(R.current.width) if R.current.width > 0 else 640.0
+	for c in R.current.get_characters():
+		# nur seitlich und unten: über dem Bild hängen Figuren gewollt, bevor sie hereinfallen (Dorfplatz)
+		if c.visible and (c.position.x < -20.0 or c.position.x > breite + 20.0 or c.position.y > 380.0):
+			out.append("%s bei %s (Raum %s)" % [c.script_name, c.position, R.current.script_name])
+	return out
 
 
 #endregion

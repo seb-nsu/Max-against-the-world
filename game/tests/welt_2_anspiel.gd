@@ -265,6 +265,9 @@ func _warte_auf_raum(rid: String) -> void:
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:

@@ -10,4 +10,4 @@ func _on_click() -> void:
 	if C.player != C.Pixel:
 		await super()
 		return
-	C.Pixel.position = R.current.get_marker_position("Balken")
+	Spiel.hinstellen(C.Pixel, R.current.get_marker_position("Balken"))

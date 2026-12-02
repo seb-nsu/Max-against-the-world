@@ -23,7 +23,7 @@ func _zustand_anwenden() -> void:
 	Spiel.figur_hier("Humbert", not humbert_im_keller())
 	# Berta flieht vor Max' Lautenspiel auf den Dachbalken (TAV 1590) und bleibt dort
 	if Zustand.ist("W1_BERTA_WEG") and has_character("Huhn") and has_marker("HuhnBalken"):
-		C.Huhn.position = get_marker_position("HuhnBalken")
+		Spiel.hinstellen(C.Huhn, get_marker_position("HuhnBalken"))
 
 
 func humbert_im_keller() -> bool:
@@ -36,7 +36,7 @@ func _nach_uebergang() -> void:
 	if not _erster_besuch:
 		# Spielt Max, sitzt Pixel wieder auf seinem Balken (Zuruf 1630 „Pixel auf dem Balken“)
 		if C.player == C.Max and Zustand.ist("W1_WECHSEL_FREI") and has_character("Pixel"):
-			C.Pixel.position = get_marker_position("Balken")
+			Spiel.hinstellen(C.Pixel, get_marker_position("Balken"))
 		return
 	_erster_besuch = false
 	await Spiel.szene([
@@ -68,8 +68,7 @@ func _pixel_auf_den_balken() -> void:
 		await C.Pixel.springen_zu(oben, 12.0, 0.28)
 		C.Pixel.idle_animation = "idle"
 		C.Pixel._play_idle()
-	C.Pixel.position = oben
-	C.Pixel.sync_buffered_position()
+	Spiel.hinstellen(C.Pixel, oben)
 	Zustand.setze("W1_WECHSEL_FREI")
 
 

@@ -266,7 +266,7 @@ func einsaugen(ziel: Vector2, dauer := 0.6) -> void:
 ## (etwa „joggen“ bei Hermes, „barfuss“ bei Max), sonst „walk“.
 func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus or not is_inside_tree():
-		position = ziel
+		hinstellen(ziel)
 		return
 	# Gangart der Figur (walk_animation: Sondergänge wie „joggen“ oder „gehen“ der Ziegen), mit
 	# Richtung (walk_d nach vorn, walk_u nach hinten). Hat die Figur gar keinen Gang, gleitet sie
@@ -289,10 +289,28 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
 	else:
 		schauen_zu(ziel.x)
 	var t := create_tween()
+	_lauf_tween = t
 	t.tween_property(self, "position", ziel, maxf(0.2, position.distance_to(ziel) / tempo))
 	await t.finished
+	if _lauf_tween == t:
+		_lauf_tween = null
+		sync_buffered_position()
+		_play_idle()
+
+
+## Stellt die Figur sofort an pos (AP-04, R5-W2-37 bis 41). Popochiu merkt sich die Position zusätzlich
+## in _buffered_position und setzt sie bei jedem Bildwechsel zurück; ein bloßes position = springt darum
+## zurück. Ein laufendes laufen_zu wird beendet (wer darauf wartet, läuft weiter), ein Popochiu-Weg
+## angehalten.
+func hinstellen(pos: Vector2) -> void:
+	if is_instance_valid(_lauf_tween) and _lauf_tween.is_running():
+		var t := _lauf_tween
+		_lauf_tween = null
+		t.custom_step(1e6)
+	if is_moving:
+		stop_walking()
+	position = pos
 	sync_buffered_position()
-	_play_idle()
 
 
 ## Blendet die Figur aus (Abgang durch eine Tür) und nimmt sie aus dem Raum.
@@ -577,6 +595,7 @@ var geste_gehalten := false
 var _geste_nr := 0
 var _geste_unterbrechbar := false
 var _rede_ersatz := ""
+var _lauf_tween: Tween
 
 
 ## Gesten aus: Testmodus (Bildvergleich, Durchspieltests) oder übersprungene Szene.

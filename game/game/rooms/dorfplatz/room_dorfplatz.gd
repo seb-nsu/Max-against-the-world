@@ -61,11 +61,11 @@ func _nach_uebergang() -> void:
 		C.Max.get_node("Sprite2D").position.x = 0.0
 	_pixel_haltung("idle")
 	if _ziel_max != Vector2.ZERO:
-		C.Max.position = _ziel_max
+		Spiel.hinstellen(C.Max, _ziel_max)
 	if _ziel_pix != Vector2.ZERO and has_character("Pixel"):
-		C.Pixel.position = _ziel_pix
+		Spiel.hinstellen(C.Pixel, _ziel_pix)
 	if _toadi_ziel != Vector2.ZERO and has_character("Toadi"):
-		C.Toadi.position = _toadi_ziel
+		Spiel.hinstellen(C.Toadi, _toadi_ziel)
 	# Der Weg zum Turm kommt als Zuruf, wenn Max zum ersten Mal irgendwo hingegangen ist
 	# (Review 17.11., W1-01: die Ankunft war 27 Zeilen lang bis zum ersten Klick)
 	Zustand.setze("W1_ANK_NACHTRAG")
@@ -83,15 +83,15 @@ func _landung_vorbereiten() -> void:
 	if not is_instance_valid(C.Max):
 		return
 	_ziel_max = C.Max.position
-	C.Max.position = _ziel_max + Vector2(0, -400)
+	Spiel.hinstellen(C.Max, _ziel_max + Vector2(0, -400))
 	_max_pose(POSE_LIEGT)
 	if is_instance_valid(C.Pixel) and has_character("Pixel"):
 		_ziel_pix = C.Pixel.position
-		C.Pixel.position = _ziel_pix + Vector2(0, -400)
+		Spiel.hinstellen(C.Pixel, _ziel_pix + Vector2(0, -400))
 		_pixel_haltung("stehen")   # landet auf allen vier Pfoten
 	if has_character("Toadi"):
 		_toadi_ziel = C.Toadi.position
-		C.Toadi.position = Vector2(minf(width - 20.0, _ziel_max.x + 420.0), _toadi_ziel.y)
+		Spiel.hinstellen(C.Toadi, Vector2(minf(width - 20.0, _ziel_max.x + 420.0), _toadi_ziel.y))
 
 
 func _landung() -> void:
@@ -99,9 +99,9 @@ func _landung() -> void:
 		return
 	if E.cutscene_skipped:
 		# Überspringen: sofort an Ort und Stelle, ohne auf Fall und Kamerawackeln zu warten
-		C.Max.position = _ziel_max
+		Spiel.hinstellen(C.Max, _ziel_max)
 		if _ziel_pix != Vector2.ZERO and is_instance_valid(C.Pixel):
-			C.Pixel.position = _ziel_pix
+			Spiel.hinstellen(C.Pixel, _ziel_pix)
 		return
 	# Max fällt mit der Bewegung „fallen“ und bleibt liegen (Kapuze überm Gesicht), bis er sich
 	# aufsetzt; ohne die Bewegung bleibt es bei der Liegepose aus dem Posenbogen.
@@ -115,6 +115,10 @@ func _landung() -> void:
 	if _ziel_pix != Vector2.ZERO:
 		t.parallel().tween_property(C.Pixel, "position", _ziel_pix, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await t.finished
+	# AP-04: Popochiu merkt sich sonst die Startstelle über dem Bild und setzt beim nächsten Bildwechsel zurück
+	Spiel.hinstellen(C.Max, _ziel_max)
+	if _ziel_pix != Vector2.ZERO and is_instance_valid(C.Pixel):
+		Spiel.hinstellen(C.Pixel, _ziel_pix)
 	if is_instance_valid(E.camera):
 		var k := create_tween()
 		for d in [Vector2(0, 3), Vector2(0, -2), Vector2(0, 1), Vector2.ZERO]:
@@ -151,7 +155,7 @@ func _toadi_rennt_herbei() -> void:
 	var ap := C.Toadi.get_node("AnimationPlayer") as AnimationPlayer
 	var t := create_tween()
 	t.tween_method(func(k: float):
-		C.Toadi.position = _toadi_start.lerp(_toadi_ziel, k)
+		Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
 		if ap.current_animation != "walk" and ap.has_animation("walk"):
 			ap.play("walk")
 		ap.speed_scale = 2.0, 0.0, 1.0, 1.3)
@@ -169,7 +173,7 @@ func _toadi_rennt_herbei() -> void:
 
 func _max_dreht_sich_um() -> void:
 	if has_character("Toadi") and _toadi_ziel != Vector2.ZERO:
-		C.Toadi.position = _toadi_ziel
+		Spiel.hinstellen(C.Toadi, _toadi_ziel)
 		# „dreht sich um“ (0110): Max schaut nach links; die Bewegung „wenden“ dreht ihn über die
 		# Vorderansicht, gespiegelt also von links nach rechts zu Toadi.
 		var bild := C.Max.get_node_or_null("Sprite2D") as Sprite2D

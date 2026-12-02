@@ -46,10 +46,13 @@ func _zustand_anwenden() -> void:
 		n = 0
 	for i in n:
 		if has_character(REIHE[i]):
-			C.get_character(REIHE[i]).position = get_marker_position("BrueckeMitte") + Vector2(-48 + 48 * i, 0)
+			Spiel.hinstellen(C.get_character(REIHE[i]), get_marker_position("BrueckeMitte") + Vector2(-48 + 48 * i, 0))
 	# Waldemar ist zum Singen im Zauberwald, bis die Rosen offen sind (Review 17.11., Niesrosen)
 	if Zustand.ist("W1_WALDEMAR_SINGT") and not Zustand.geloest("R7"):
 		Spiel.figur_hier("Waldemar", false)
+	# Nach den Rosen (R7) ist er wieder auf seiner Brücke (AP-04, R5-W1-41)
+	if Zustand.geloest("R7") and not has_character("Waldemar") and layout_platz("Waldemar") != Vector2.INF:
+		Spiel.figur_hier("Waldemar", true, layout_platz("Waldemar"))
 	if not Zustand.geloest("R3") and Zustand.ist("W1_PIXEL_IM_FELL") \
 			and has_character("SchmiedeZiege") and has_character("XxlZiege"):
 		Zustand.loese("R3")

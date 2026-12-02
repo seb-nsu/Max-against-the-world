@@ -169,9 +169,9 @@ func _on_room_entered() -> void:
 	Telemetrie.raum_betreten(raum_id())
 	Zustand.besuche(raum_id())
 	if not Spiel.herkunft_raum.is_empty() and has_marker("Von" + Spiel.herkunft_raum):
-		C.player.position = get_marker_position("Von" + Spiel.herkunft_raum)
+		Spiel.hinstellen(C.player, get_marker_position("Von" + Spiel.herkunft_raum))
 	elif erster_besuch and has_marker("Start"):
-		C.player.position = get_marker_position("Start")
+		Spiel.hinstellen(C.player, get_marker_position("Start"))
 	partner_aufstellen(true)
 	_zustand_anwenden()
 	tiefe_anwenden()
@@ -749,7 +749,7 @@ func partner_aufstellen(neben_spieler := false) -> void:
 	if not has_character(partner.script_name):
 		Spiel.figur_hier(partner.script_name, true, pos)
 	elif neben_spieler:
-		partner.position = pos
+		Spiel.hinstellen(partner, pos)
 
 
 ## Bild, Sichtbarkeit und Positionen aus Schaltern und Werten ableiten (nie speichern).
@@ -767,7 +767,35 @@ func _zustand_anwenden() -> void:
 	if regeln:
 		regeln.figuren_anwenden(self)
 	Spiel.regel_wert("zustand_anwenden", self)  # Welt 2 ff.: Begleiter, Figuren, Props
+	figuren_einrenken()
 	ruhe_anwenden()
+
+
+## Platz einer Figur laut Raumplan (daten/raeume/*.json, figuren[].pos), sonst Vector2.INF.
+func layout_platz(sn: String) -> Vector2:
+	for f in bauplan().get("figuren", []):
+		if f is Dictionary and str(f.get("script_name", "")) == sn and f.get("pos") is Array \
+				and (f.pos as Array).size() >= 2:
+			return Vector2(float(f.pos[0]), float(f.pos[1]))
+	return Vector2.INF
+
+
+## AP-04: Steht eine Figur außerhalb des Raums (alter Spielstand, Lauf aus dem Bild ohne Rückweg),
+## kommt sie an ihren Platz laut Raumplan; der Begleiter neben die Spielfigur.
+func figuren_einrenken() -> void:
+	var breite := float(width) if width > 0 else 640.0
+	for c in get_characters():
+		if not c is PopochiuCharacter or c == C.player:
+			continue
+		var p: Vector2 = c.position
+		if p.x >= 0.0 and p.x <= breite and p.y >= 0.0 and p.y <= 380.0:
+			continue
+		var platz := layout_platz(c.script_name)
+		if platz == Vector2.INF and is_instance_valid(C.player) and c.script_name in ["Max", "Pixel"]:
+			var x := C.player.position.x + (-45.0 if C.player.position.x > breite / 2.0 else 45.0)
+			platz = Vector2(x, C.player.position.y)
+		if platz != Vector2.INF:
+			Spiel.hinstellen(c, platz)
 
 
 ## Ruhe-Schleifen aus CQGestenEinsatz.RUHE (Humbert poliert, Grimmzahn protestiert, solange R10

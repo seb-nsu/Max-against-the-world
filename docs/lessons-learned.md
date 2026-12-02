@@ -97,6 +97,11 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Flache Bilder sehen „heller“ aus, ohne andere Farben zu haben.** Smaugis `schniefen` nutzte nur Farben des Stands, aber ohne Schatten und dunkle Kontur. Abhilfe: Schattenfarbe des Stands dorthin übertragen, wo die Pose gleich ist; wo sie abweicht (Kopf), entstehen sonst Geisterbilder.
 - **Mundlänge aus derselben Datei, die spielt.** Popochius Sprach-Cues waren nie belegt, der Mund richtete sich darum nie nach der Aufnahme. Jetzt fragt `_mund_schliessen` `Klang.stimme_zu()`; ein Test mit einer stillen WAV-Datei bekannter Länge prüft das (Achtung: `AudioStreamWAV` ist ohne Angabe 8 Bit, die Länge verdoppelt sich sonst).
 
+### Nachtrag 2.12. (AP-04): Figuren springen zurück
+
+- **Nie `position =` auf eine Figur.** Popochiu merkt sich jede Figur zusätzlich in `_buffered_position` und setzt sie bei jedem Bildwechsel dorthin zurück. Immer `Spiel.hinstellen(figur, pos)` (oder `CQFigur.hinstellen`). Ein Tween auf `position` ist während des Laufs sicher, weil er jedes Bild neu schreibt; danach braucht es den Abgleich, sonst springt die Figur beim nächsten Bild an den Start.
+- **Testmodus darf den Fehler nicht verstecken.** `laufen_zu` sprang im Test nur auf das Ziel und ließ den Puffer leer; darum sah kein Test die Blocker. Jetzt nutzt auch der Testmodus `hinstellen`, und jeder Anspieltest meldet Figuren außerhalb des Raums.
+
 ### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
 
 - **Die Schrittweite gehört zum Gang, nicht zum Aufruf.** `tools/schritt.py` misst je Gang-Sheet, wie weit der Standfuß in einem Zyklus wandert, und schreibt `schritt_px` in die Figurendaten. `CQFigur` lässt die Beine dann so schnell laufen, wie die Figur sich bewegt, begrenzt auf das 0,6- bis 1,6-fache. Ein falsches Tempo in einem `laufen_zu` rutscht deshalb weniger, und eine ungenaue Messung verzerrt die Bewegung nicht.

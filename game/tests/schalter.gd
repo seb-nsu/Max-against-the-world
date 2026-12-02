@@ -165,6 +165,28 @@ func _durchlauf(einst) -> void:
 	var p_mitte: Vector2 = mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, 0.5)
 	_pruefe(is_equal_approx(p_mitte.y, 200.0) and is_equal_approx(p_mitte.x, 100.0), "Flugbahn: Scheitel in der Mitte")
 
+	print("Figuren-Position (AP-04)")
+	var opa = root.get_node("C").get_character("Opa")
+	S.figur_hier("Opa", true, Vector2(200, 300))
+	# wie nach einem echten laufen_zu aus dem Bild: Position und Puffer draußen
+	opa.position = Vector2(900, 300)
+	opa.sync_buffered_position()
+	_pruefe(S.figuren_ausserhalb().size() == 1, "Prüfung meldet eine Figur außerhalb des Raums")
+	S.figur_hier("Opa", false)
+	S.figur_hier("Opa", true, Vector2(300, 300))
+	opa.update_position()   # das macht Popochiu bei jedem Bildwechsel
+	_pruefe(opa.position == Vector2(300, 300), "Nach Heraus- und Hereinnehmen bleibt die Figur am neuen Platz (%s)" % [opa.position])
+	opa.position = Vector2(900, 300)
+	opa.sync_buffered_position()
+	opa.hinstellen(Vector2(250, 300))
+	opa.update_position()
+	_pruefe(opa.position == Vector2(250, 300), "hinstellen hält auch nach dem nächsten Bild (%s)" % [opa.position])
+	S.figur_hier("Opa", true, Vector2(220, 300))
+	opa.update_position()
+	_pruefe(opa.position == Vector2(220, 300) and S.figuren_ausserhalb().is_empty(),
+		"figur_hier mit Platz versetzt auch eine Figur, die schon da ist")
+	S.figur_hier("Opa", false)
+
 	print("Bildschirmwackeln")
 	var fremd := []
 	for z in F.WACKELN:

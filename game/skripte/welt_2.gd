@@ -234,7 +234,7 @@ func _figur_laeuft(sn: String, von: Vector2, nach: Vector2, tempo: float, anim: 
 	var f = C.get_character(sn)
 	if f == null or not f.has_method("laufen_zu"):
 		return
-	f.position = von
+	Spiel.hinstellen(f, von)
 	# Während des Laufs keine Klicks: sonst lief Max los und in die nächste Szene hinein
 	# (Review 17.11., W2-05)
 	G.block()
@@ -380,7 +380,17 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		var pos := Vector2.INF
 		if plan[sn] and not raum.has_character(sn) and raum.has_marker(marker):
 			pos = raum.get_marker_position(marker)
+		# Sobek liegt nach dem Götter-Duell wieder an seinem Platz, nicht unter dem Fährmann (R5-W2-08)
+		if sn == "Sobek" and plan[sn] and not sobek_folgt() and raum.has_marker(marker):
+			pos = raum.get_marker_position(marker)
 		Spiel.figur_hier(sn, plan[sn], pos)
+	# Der Fährmann steht an jedem Steg an seinem Platz; die Schritte zum Stegende vor der Abfahrt
+	# bleiben sonst als neue Stelle gespeichert (AP-04, R5-W2-40)
+	if raum.has_character("Faehrmann"):
+		var platz := raum.layout_platz("Faehrmann")
+		var fae: PopochiuCharacter = C.get_character("Faehrmann")
+		if platz != Vector2.INF and not fae.is_moving:
+			Spiel.hinstellen(fae, platz)
 	# Sobek kriecht Pixel hinterher (2b, Gefolge); an Land mit eigenem Bild (grafik/figuren/sobek_land.png)
 	if raum.has_character("Sobek"):
 		var sobek: Node = C.get_character("Sobek")
@@ -391,7 +401,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		# hinter Pixel, mit Abstand: das Land-Bild ist rund 230 Pixel lang, der Fußpunkt liegt in der Mitte
 		# Steht Pixel nah am linken Rand, kriecht Sobek rechts von ihm (Review 17.11., W2-16)
 		var seite := -150.0 if C.Pixel.position.x - 150.0 >= 60.0 else 150.0
-		C.get_character("Sobek").position = C.Pixel.position + Vector2(seite, 5)
+		Spiel.hinstellen(C.get_character("Sobek"), C.Pixel.position + Vector2(seite, 5))
 	# Die Sandale hängt erst nach Tag 1 auf der Säule und nur, bis Pixel sie holt (Review 17.11., W2-26)
 	if rid == "agora" and raum.has_node("Hotspots/SandaleAufDerSaeule"):
 		raum.get_node("Hotspots/SandaleAufDerSaeule").visible = Zustand.geloest("R12") and not Zustand.geloest("R6a")
@@ -1254,7 +1264,7 @@ func _rennen_der_anderen() -> void:
 	if leo:
 		# links aus dem Bild, „falsch abgebogen“; zur Siegerehrung steht er wieder an seinem Platz
 		await leo.laufen_zu(Vector2(-80, leo.position.y), 260.0, "losrennen")
-		leo.position = leo_start
+		Spiel.hinstellen(leo, leo_start)   # AP-04, R5-W2-24: mit Abgleich, sonst zurück auf −80
 		leo.schauen_zu(leo_start.x - 100.0)
 	G.unblock()
 

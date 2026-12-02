@@ -66,7 +66,7 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		if da and not raum.has_character(sn):
 			Spiel.figur_hier(sn, true, pos)
 		elif da and (f or (sn in ABNEHMER and raum.has_marker("Abnehmer"))):
-			C.get_character(sn).position = pos
+			Spiel.hinstellen(C.get_character(sn), pos)
 		elif not da:
 			Spiel.figur_hier(sn, false)
 		# Jede anwesende Figur bekommt einen eigenen Platz (Review 17.11., W1-10: Zeldina und die
