@@ -361,6 +361,7 @@ Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protoko
 | ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
 | --- | --- | --- | --- | --- | --- | --- |
 | R5-W1-11 (erweitert, Ursache gefunden) | alle Räume mit Ausgang, zu dem Max hinläuft (gesehen: Dorfplatz, Zauberwald, Zauberstab-Laden) | wichtig | Positionierung / Technik | **Pixel läuft im neuen Raum zu dem Punkt weiter, zu dem er im alten Raum unterwegs war.** Geht Max durch einen Ausgang, während Pixel ihm noch nachläuft, läuft Pixel im neuen Raum in gerader Linie zu den alten Koordinaten, quer durch die Kulisse. Brücke → Dorfplatz: Max steht bei (1235, 252) still; Pixel läuft von (1005, 240) über (624, 215) nach (104, 188), das sind die Koordinaten des Brückenausgangs. Er bleibt 1130 px von Max entfernt im Fenster der Taverne stehen (Skala 0,29) und folgt nicht mehr, auch als Max den ganzen Platz abläuft. Geht Max von dort in den Laden, behält Pixel die Koordinaten und schwebt bei (172, 189) vor dem Regal; in Teil 1 stand er aus demselben Grund bei (770, 267) außerhalb des 640 px breiten Ladens. Im Zauberwald dasselbe (Max (20, 268), Pixel bei (551, 222)). Das Spiel bleibt lösbar: Nach dem Wechsel zu Pixel holt ein Bodenklick ihn zurück (in Teil 1 gesehen, von (769, 267) aus; vom schwebenden Platz aus noch offen). Ursache vermutet, aus dem Code: `_partner_folgen()` in `cq_raum.gd` startet `partner.walk_to(...)`, der Lauf wird beim Raumwechsel nicht abgebrochen; `partner_aufstellen()` versetzt eine schon vorhandene Figur nur mit `neben_spieler`. Danach liegt Pixel abseits des Laufbereichs, und die Folge-Regel lässt ihn dort („Sitzt der Partner abseits des Laufbereichs, bleibt er dort“). | `belege/pr-w1/R5-W1-11_pixel_laeuft_im_neuen_raum_zum_alten_ziel.png` (links Pixel im Tavernenfenster, rechts schwebend im Laden, unten auf dem Weg dorthin); `belege/pr-w1/R5-W1-11_pixel_altes_ziel_protokoll.txt`; Befehle: `stand holen w25_nach_R7`, `klick 20 220`, `klick 300 172`, `klick 25 188`, dann `status` nach 0, 8, 18, 30 s (Tempo 1); weiter `klick 25 188` → Laden, `status` | Beim Raumwechsel den Lauf des Partners abbrechen und ihn immer neben die aktive Figur stellen (`partner_aufstellen(true)` nach dem Setzen der Ankunftsposition). Test: durch jeden Ausgang gehen, während Pixel noch läuft, danach Abstand Max–Pixel unter 60 px. |
+| R5-W1-43 | alle (Speichern und Laden) | wichtig (mit GD-W2-03 zusammen kritisch) | Speichern/Laden | **Das zweite Laden in einer Sitzung vereinigt die Inventare.** Nach einem Programmstart stimmt nur das erste Laden. Bei jedem weiteren Laden über das Pausemenü kommen die Gegenstände des neuen Stands dazu, die des vorher geladenen Stands bleiben. Nachgestellt mit echten Menüklicks: Programm starten, Hauptmenü → Laden → Platz 5 (Thronsaal, mitten in R13), dann Esc → Laden → Platz 1 (Taverne, mitten in R1): Max steht in der Taverne vor Gollo und trägt Kochlöffel-Zauberstab, Socke, Zeugnis, Tarifvertrag und das Drachenei; der Vorleger in der Taverne ist unsichtbar. Umgekehrt (erst ein früher, dann ein später Stand) kommen verbrauchte Dinge zurück: Bestellzettel, Steckbrief, Ei, Krug, Leuchtpilz, im Zwischenspiel das abgegebene Drachenei. Die Leiste hat dann 14 bis 17 Gegenstände, das Pixel-Feld liegt unter dem Porträt (GD-W1-03). Der falsche Besitz wandert mit dem nächsten automatischen Speichern in die Spielstände. Gegenstände, die in der laufenden Sitzung aufgehoben wurden, entfernt das Laden dagegen richtig (F5/F9, T2.4). Ursache vermutet, aus dem Protokoll: Beim zweiten Laden erscheinen nur „INVENTAR +“-Zeilen, kein „INVENTAR −“; Popochiu leert vor dem Laden offenbar nur, was in dieser Sitzung per Aufheben ins Inventar kam, nicht was ein früheres Laden hineingelegt hat. Gleiche Familie wie GD-W2-03. | `belege/pr-w1/R5-W1-43_taverne_R1_mit_drachenei_im_inventar.png`, `belege/pr-w1/R5-W1-43_zweites_laden_inventar_vereinigt_protokoll.txt`; Befehle: `fs start`, `knopf "3   Laden"`, `klick 313 120`, `inv`, `taste esc`, `knopf "Laden"`, `klick 119 65`, `inv` | Vor jedem Laden alle Inventare vollständig leeren (auch geladene Gegenstände) und die „aufgehoben“-Marken aus dem Stand neu setzen; damit wäre auch GD-W2-03 erledigt. Test: zwei verschiedene Stände nacheinander laden, Besitz muss dem zweiten Stand entsprechen. |
 | R5-W1-41 | trollbruecke, zauberwald | kosmetisch | Figuren | **Nach R7 ist Waldemar aus der Welt verschwunden.** Nach seinem Lied steht er weder im Zauberwald noch auf der Brücke; dort steht nur noch die XXL-Ziege. Gebraucht wird er danach nicht mehr (R4 und R7 sind gelöst), aber die Brücke ohne ihren Troll sieht nach Fehler aus, und sein Gespräch ist weg. Aus dem Code: `room_zauberwald.gd` Z. 63 nimmt ihn am Ende der Szene aus dem Raum (`Spiel.figur_hier("Waldemar", false)`), `room_trollbruecke.gd` Z. 50–52 nimmt ihn nur heraus, solange er singt; zurückgestellt wird er nirgends. Das Gespräch rechnet mit ihm (`dialog_waldemar.gd` Z. 11–12 blendet Option 0290 nach R7 aus), gewollt ist das Verschwinden also nicht. | `belege/pr-w1/R5-W1-41_bruecke_nach_R7_ohne_waldemar.png`; `stand holen w25_nach_R7`, `status` (Zauberwald: Max, Pixel, Rotkäppchen), `klick 20 220`, `status` (Brücke: Max, Pixel, XxlZiege); ebenso im Verlauf von Teil 1, Zeilen 5420 und 7279 | Beim Betreten der Brücke Waldemar an seinen Platz stellen, wenn R7 gelöst ist; eine Zeile nach dem Auftritt („Ich übe. Für den Abspann.“). |
 | R5-W1-42 | luftschloss | wichtig | Hinweise / Rätsel | **Der Lösungshinweis zu R9 funktioniert wörtlich nicht.** Stufe 3 der Pfote sagt: „Zeig der Maklerin Moderworts Steckbrief und preis ihr den Turm an.“ Wer den Steckbrief auf die Maklerin zieht, bekommt die Ersatzzeile „Ich lass die Finger davon. Zumindest die meisten.“ (`SYS_ERS_MAX_0230`), der Steckbrief bleibt im Inventar. Gelöst wird R9 nur über die Gesprächsoption 0470 („Ich hätte da ein Objekt.“). Gleiches Muster wie früher bei Gollo (14.11., Fund 6), dort sind inzwischen beide Wege gebaut. | Stand `w31_luft_maklerin_frei`: `klick inv:steckbrief`, `klick @maklerin` → `ERSATZZEILE (MAX) SYS_ERS_MAX_0230`; Hinweis `W1_HINT_PIX_0930` im Protokoll `belege/pr-w1/t2_pfote_alle_stufen_protokoll.txt` | Steckbrief auf die Maklerin löst dasselbe aus wie Option 0470. |
 | R5-W1-01 (genauer belegt) | bergwerk bis thronsaal | wichtig | Hinweise | An acht Ständen nach R10 zeigt die Pfote auf R10 statt auf den Schritt, der dran ist; sie wechselt erst, wenn der Spieler einen Gegenstand des richtigen Schritts anfasst oder im Notizbuch ein Ziel anklickt. Für R11b (Besen) geht nur das Notizbuch. Einzelheiten und Ursache in T2.2. | T2.2 | T2.2 |
@@ -371,13 +372,13 @@ Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protoko
 
 Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 oder alle Welten betreffen. „Im Spiel“ heißt: mit echten Klicks im laufenden Spiel nachgestellt. „Aus den Dateien“ heißt: nur durch Lesen von Code, Daten oder Messwerten geklärt, im Spiel nicht zu sehen oder nicht eigens nachgestellt. Die Tabelle „Frühere Funde, Stand heute“ weiter oben bleibt stehen; hier steht jede Nummer genau einmal, mit dem heutigen Stand.
 
-**Zahlen (74 Nummern, Stand dieses Abschnitts):** behoben 33, teilweise behoben 12, weiterhin offen 13, im Spiel noch offen 5, nicht mein Umfang 11 (Prolog, Doku, Werkzeug, Textrollen).
+**Zahlen (74 Nummern, Stand dieses Abschnitts):** behoben 34, teilweise behoben 12, weiterhin offen 14, im Spiel noch offen 3, nicht mein Umfang 11 (Prolog, Doku, Werkzeug, Textrollen).
 
 #### Review vom 17.11. (`docs/review/2026-11-17/bericht.md`)
 
 | Alte ID | Kurz | Stand heute | Nachweis | Wie geklärt |
 | --- | --- | --- | --- | --- |
-| W1-01 | Ankunftsszene zu lang (27 Zeilen, gut 3 Minuten) | noch offen (Messung in Tempo 1 steht aus, siehe T2.5) | – | im Spiel |
+| W1-01 | Ankunftsszene zu lang (27 Zeilen, gut 3 Minuten) | weiterhin offen (W1-01) | In Tempo 1 mit `textmodus lesen` gemessen: vom Raumwechsel auf den Dorfplatz bis zum ersten freien Klick 192 s (3 min 12 s), 28 Sprechblasen, dazwischen Opas Zettel als Nahansicht. Davor läuft der Abschied auf dem Dachboden 89 s; vom Dreh am Knopf bis zum ersten Klick in Welt 1 vergehen 281 s ohne Eingabe. `belege/pr-w1/W1-01_ankunft_tempo1_lesen_protokoll.txt` | im Spiel |
 | W1-02 | Tür des Ring-Ladens ohne Benutzen-Zeile | weiterhin offen (W1-02) | Klick gibt Ersatzzeile, siehe R5-W1-07 | im Spiel |
 | W1-03 | Bestellzettel nur aus einer Richtung | behoben | `ZIEL @bestellzettel`: 36 von 36 Probestellen | im Spiel |
 | W1-04 | Humbert nur an 9 % anklickbar, Fischsuppe | behoben | Humbert 32 und 36 von 36 (zwei Standorte), Fischsuppe 36 von 36 | im Spiel |
@@ -425,7 +426,7 @@ Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 ode
 | 5 | Waldemar vor Wasserschloss und Ausgang | behoben | Waldemar (395, 168); Ausgang zum Wasserschloss 36 von 36 | im Spiel |
 | 6 | Gollo-Rätsel nur über Ziehen | behoben | Option 0785 löst R1c | im Spiel |
 | 7 | Minka am Kamin statt am Topf | behoben | Minka bei (192, 292) unter dem Topf | im Spiel |
-| 8 | Ankunftsposen (Haarfarbe, Kopf), Toadi rennt nicht | noch offen (Film der Ankunft steht aus) | – | im Spiel |
+| 8 | Ankunftsposen (Haarfarbe, Kopf), Toadi rennt nicht | behoben, soweit der Film es zeigt | Film `filme/ankunft` (Tempo 1, 2 Bilder/s): Max liegt, kniet und steht mit denselben Haar- und Hoodie-Farben; Toadi kommt von rechts gelaufen (Position wechselt von Bild zu Bild). Die halbe Sekunde zwischen den Posen fängt ein Film mit 2 Bildern/s nicht ein | im Spiel (Film) |
 | 9 | Toadi liest sich als Kind mit Zauberhut | teilweise behoben | Die Kappe hat Streifen und Lamellen; in Spielgröße (Skala 0,4 auf dem Dorfplatz) lese ich sie weiter als spitzen Hut. Mein Urteil aus Fotos und dem Pilz-Film, keine Messung | im Spiel (Fotos) |
 | 10 | Lange Sprechtexte wachsen hinter die Porträts | noch offen | – | im Spiel |
 | 11 | Gesprächsmenü zeigt nicht alle Optionen | weiterhin offen (Fund 11) | GD-W1-01 | im Spiel |
@@ -516,11 +517,43 @@ Vorschlag: `status()` für R10a und R10b auf „geloest“ setzen, sobald der Sa
 
 ### T2.4 Speichern und Laden mitten in den Ketten
 
-(folgt)
+Geprüft mit den echten Tasten und Menüs des Spiels: `taste f5`, `taste f9`, Pausemenü (Esc → „Speichern“ → Platz → „Zurück“ → „Weiterspielen“; Esc → „Laden“ → Platz) und Hauptmenü („3 Laden“ → Platz) nach `fs stop`/`fs start`. Verglichen wurden `status` (Raum, Figuren, offene Schritte, Schalter, Werte), `objekte` und `inv` (Besitz) vor dem Speichern und nach dem Laden. Vollständiger Vergleich: `belege/pr-w1/t2_speichern_laden_vergleich.txt`.
+
+| Stelle | Stand | Zwischen Speichern und Laden getan | F5 → F9 (dieselbe Sitzung) | Pausemenü Laden (dieselbe Sitzung) | Hauptmenü Laden nach Programmneustart |
+| --- | --- | --- | --- | --- | --- |
+| mitten in R1 (R1a, R1b gelöst) | `w05`, Platz 1 | Dose auf Gollo (R1c gelöst, + Goldmünze, + Käsefondue) | gleich | gleich | gleich; Ei und Vorleger wieder sichtbar (waren in der Sitzung davor durch GD-W2-03 unsichtbar) |
+| mitten in R4 (R4a, R4b gelöst) | `w20`, Platz 2 | Eimer auf Waldemar (R4c) | gleich | gleich | Zustand gleich, **Inventar falsch: + Bestellzettel** |
+| mitten in R7 (Waldemar singt) | `w24`, Platz 3 | in den Zauberwald, Lied, R7 gelöst | gleich (zurück auf der Brücke, R7 offen) | gleich | Zustand gleich, **Inventar falsch: + Bestellzettel** |
+| mitten in R10 (Leuchttrank abgegeben, Tarifvertrag in der Tasche) | `w33` + Leuchttrank auf Grimmzahn, Platz 4 | Wechsel zu Pixel, laufen | gleich | gleich | Zustand gleich, **Inventar falsch: + Bestellzettel, Steckbrief, Ei, Krug, Leuchtpilz** |
+| mitten in R13 (geniest) | `w41`, Platz 5 | Kochlöffel auf Moderwort | gleich | gleich | Zustand gleich, **Inventar falsch: dieselben fünf zusätzlich** |
+| mitten im Zwischenspiel 1 (vor dem Packen) | `w43`, Platz 6 | Drehknopf, gepackt, „Fertig gepackt“ | gleich | gleich | Zustand gleich, **Inventar falsch: dazu das Drachenei** |
+
+„gleich“ heißt: `status`, `objekte` und Besitz stimmen überein. Abweichungen ohne Folgen: Folgende Figuren (Zeldina im Bergwerk, Pixel an der Brücke) stehen nach dem Laden einige Dutzend Pixel woanders, weil ihr Platz neu berechnet wird; die Leiste rückt um 15 px.
+
+**Urteil:**
+- **In derselben Sitzung** stellen F5/F9 und das Pausemenü an allen sechs Stellen den Stand richtig wieder her, solange zwischen Speichern und Laden kein Gegenstand vom Boden aufgehoben wird.
+- **Wird dazwischen etwas aufgehoben, greift GD-W2-03**, jetzt auch mit den echten Tasten belegt (frischer Prozess, `stand holen w00_anfang`, F5, Eimer nehmen, F9): Der Eimer ist danach unsichtbar und nicht im Inventar, `klick @eimer` → „Objekt eimer ist unsichtbar“. Ohne Eimer sind R4c und R8 nicht lösbar. Beleg: `belege/pr-w1/GD-W2-03_echtes_F5_F9_eimer_weg_protokoll.txt`. GD-W2-03 bleibt kritisch.
+- **Nach Programmneustart** ist das erste Laden richtig (Platz 1). **Jedes weitere Laden in derselben Sitzung behält alle Gegenstände der vorher geladenen Stände** (neuer Fund R5-W1-43, T2.0). In der Tabelle wurden die Plätze 1 bis 6 nacheinander geladen; die Zusatz-Gegenstände stammen jeweils aus den früher geladenen Plätzen.
+- R5-W1-34 (Gespräche ohne Optionen nach Neustart) habe ich hier nicht erneut geprüft; die Szenen „Gegenstand auf Figur“ (Dose auf Gollo, Kochlöffel auf Moderwort) laufen nach Neustart und Laden.
+- Speichern im Pausemenü: belegte Plätze verlangen einen zweiten Klick („Belegt. Noch mal klicken zum Überschreiben.“). Gut gelöst.
+
+Nicht geprüft: Speichern mitten in einem laufenden Gespräch oder einer Szene (F5 dort), Laden über „Fortsetzen“.
 
 ### T2.5 Reihenfolgen und Varianten, Ankunftsszene
 
-(folgt)
+**Ankunftsszene von Welt 1 (W1-01), Tempo 1, `textmodus lesen`:** Stand `p11_kalender_gesehen` (Prolog, Dachboden), Klick auf den Drehknopf.
+
+| Abschnitt | Spielzeit | Dauer |
+| --- | --- | --- |
+| Klick auf den Drehknopf bis Raumwechsel (Abschied auf dem Dachboden, 13 Sprechblasen) | 34,5 bis 123,3 | 89 s |
+| Raumwechsel Dorfplatz bis Nahansicht „Opas Zettel“ (10 Sprechblasen, Sturz, Aufstehen) | 123,3 bis 194,7 | 71 s |
+| Nahansicht geschlossen bis erster freier Klick (18 Sprechblasen, Toadi kommt) | 195,7 bis 315,3 | 120 s |
+| **Ankunftsszene gesamt (Dorfplatz bis frei)** | 123,3 bis 315,3 | **192 s, 28 Sprechblasen** |
+| Vom Dreh am Knopf bis zum ersten Klick in Welt 1 | | 281 s (4 min 41 s) ohne Eingabe |
+
+Beleg: `belege/pr-w1/W1-01_ankunft_tempo1_lesen_protokoll.txt`. Die Lesedauer je Zeile setzt die Fernsteuerung (Modus `lesen`); ein schneller Leser ist früher durch, mit Esc lässt sich die Szene überspringen (14.11. Fund 23, behoben). Urteil: W1-01 weiterhin offen, die Szene ist so lang wie am 17.11. gemessen (damals 27 Zeilen, „gut 3 Minuten“).
+
+**Reihenfolgen und Varianten:** (folgt)
 
 ### T2.6 Figuren außerhalb des Raums
 

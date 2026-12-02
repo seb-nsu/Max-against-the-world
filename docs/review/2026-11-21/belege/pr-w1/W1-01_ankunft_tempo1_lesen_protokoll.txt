@@ -1,0 +1,85 @@
+> textmodus klick
+> tempo 4
+> stand holen p11_kalender_gesehen
+[   30.2] RAUM dachboden (vorher -)
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 2.8 s
+> warte
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> tempo 1
+> textmodus lesen
+> marke
+> film an ankunft 2
+> klick @drehknopf
+[   37.8] SAGT P0_DACH_MAX_0670 | MAX: Kanal 3. Da wären wir.
+[   39.6] SAGT P0_DACH_OPA_0690 | OPA: Halt! Halt, halt! Erst die Tasche!
+[   42.4] SAGT P0_DACH_OPA_0810 | OPA: Meine Reisetasche. Notizbuch und Thunfisch reisen immer mit, das ist das Pflichtfach. Alles andere entscheidest
+[   56.5] SAGT P0_DACH_PIX_0820 | PIX: Der Thunfisch ist die erste vernünftige Entscheidung, die heute in diesem Haus getroffen wurde.
+[   64.2] SAGT P0_DACH_OPA_0830 | OPA: Und das hier liest du erst, wenn du drüben bist. Versprochen?
+[   71.7] SAGT P0_DACH_MAX_0840 | MAX: Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Spoiler, den es gibt.
+[   78.5] SAGT P0_DACH_OPA_0845 | OPA: Drüben vergeht die Zeit anders als hier. Hier vergeht sie normal. Also beeil dich trotzdem.
+[   85.9] SAGT P0_DACH_PIX_0850 | PIX: Ich möchte zu Protokoll geben, dass ich Reisen hasse.
+[   90.3] SAGT P0_DACH_PIX_0850_2 | PIX: Zeitreisen hasse ich noch mehr, weil man danach nie weiß, wann es Frühstück gibt.
+[   96.9] SAGT P0_DACH_PIX_0850_3 | PIX: Und Fernsehreisen hasse ich, glaube ich, am allermeisten. Ich habe nur noch keine gemacht.
+[  104.2] SAGT P0_DACH_OPA_0860 | OPA: Viel Glück! Und bring das Ei heil zurück! Und lies den Zettel erst drüben, hörst du?
+[  111.0] SAGT P0_DACH_MAX_0870 | MAX: Moment, hab ich jetzt eigentlich zugestimmt? Ich glaub nicht, dass ich zugestimmt hab –
+[  118.0] SAGT P0_DACH_PIX_0880 | PIX: Miiiaaau!
+[  123.3] RAUM dorfplatz (vorher dachboden)
+[  125.5] SAGT W1_ANK_MAX_0010 | MAX: Au.
+[  126.8] SAGT W1_ANK_PIX_0020 | PIX: Ich bin, wie es sich für einen Kater gehört, auf allen vier Pfoten gelandet. Du bist auf dem Gesicht gelandet.
+[  135.7] SAGT W1_ANK_PIX_0020_2 | PIX: Jeder, wie er kann, junger Mann. Ich urteile nicht, ich stelle nur fest.
+[  142.1] SAGT W1_ANK_MAX_0030 | MAX: Wo sind wir überhaupt? Und warum riecht es hier so nach Stall?
+[  148.6] SAGT W1_ANK_PIX_0040 | PIX: Auf Kanal 3, wenn ich den Drehknopf richtig gelesen habe, und ich lese Drehknöpfe grundsätzlich richtig.
+[  157.0] SAGT W1_ANK_PIX_0040_2 | PIX: Es riecht nach Stroh, nach Bier und nach Leuten, die „Wohlan“ sagen, ohne dabei rot zu werden.
+[  165.7] SAGT W1_ANK_MAX_0050 | MAX: Fantasy also. Die Staffel hab ich übersprungen, weil die erste Folge fast nur aus Landkarten bestand.
+[  173.8] SAGT W1_ANK_PIX_0051 | PIX: Dann holst du sie eben jetzt nach. Live. Außerdem wollte dein Großvater, dass du seinen Zettel liest.
+[  182.0] SAGT W1_ANK_PIX_0051_2 | PIX: Er sagte ausdrücklich: erst, wenn ihr drüben seid. Ich sehe mich um und stelle fest: Wir sind drüben.
+[  190.1] SAGT W1_ANK_MAX_0060 | MAX: Stimmt. Dann darf ich ihn jetzt ja ganz offiziell lesen.
+[  194.7] ZUSTAND NAHANSICHT_opas_zettel
+LAGE ueberlagerung:nahansicht | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 160.7 s
+> zeit
+Spielzeit seit Marke: 160.7 s (gesamt 195.2 s, Tempo 1.0)
+> warte
+LAGE ueberlagerung:nahansicht | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.4 s
+> zeit
+Spielzeit seit Marke: 161.1 s (gesamt 195.6 s, Tempo 1.0)
+> status
+LAGE ueberlagerung:nahansicht | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: -
+> knoepfe
+> knopf X
+[  195.7] SAGT W1_ANK_OPA_0070 | OPA: „Das Ei muss ganz bleiben. Alles hängt davon ab.“
+LAGE text | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.6 s
+> zeit
+Spielzeit seit Marke: 161.7 s (gesamt 196.3 s, Tempo 1.0)
+> warte
+[  200.2] SAGT W1_ANK_MAX_0080 | MAX: Opa vertraut mir ein Ei an. Der Mann kennt mich doch.
+[  204.5] SAGT W1_ANK_PIX_0090 | PIX: Er hat es zweimal unterstrichen. Das tut dein Großvater nur, wenn er Angst hat.
+[  210.9] SAGT W1_ANK_PIX_0090_2 | PIX: Oder Hunger. Nach meiner Erfahrung meistens beides, und meistens kurz vor dem Abendessen.
+[  218.1] SAGT W1_ANK_TOA_0100 | TOA: Hilfe! Hilfe! Ein Held! Da ist ein Held!
+[  222.3] SAGT W1_ANK_MAX_0110 | MAX: Wo? Ich seh keinen.
+[  224.8] SAGT W1_ANK_TOA_0120 | TOA: Du! Du siehst aus wie einer! Also, fast. An der Haltung arbeiten wir noch, aber die Grundform stimmt!
+[  232.9] SAGT W1_ANK_MAX_0121 | MAX: Ich hab keine Haltung. Ich hab einen Hoodie.
+[  236.6] SAGT W1_ANK_TOA_0130 | TOA: Egal! Prinzessin Zeldina ist entführt worden! Vom Dunklen Lord! Auf Burg Brösel ist sie nicht, da hab ich scho
+[  246.6] SAGT W1_ANK_MAX_0140 | MAX: Tut mir leid, ich bin wegen eines Eis hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab
+[  255.7] SAGT W1_ANK_TOA_0150 | TOA: Ein Ei? Der Dunkle Lord hat alles, was es gibt. Dein Ei bestimmt auch. Er wohnt im Dunklen Turm, da hinten, wo e
+[  265.9] SAGT W1_ANK_PIX_0160 | PIX: Ein Turm, der sich selbst Dunkler Turm nennt. Das ist ungefähr so unauffällig wie mein Napf, auf dem groß „
+[  275.6] SAGT W1_ANK_PIX_0160_2 | PIX: Ich habe den Napf trotzdem gern. Den Turm vermutlich nicht.
+[  280.4] SAGT W1_ANK_MAX_0210 | MAX: Müssen wir da wirklich mitmachen? Ich wollte eigentlich nur ein Ei holen und wieder heim.
+[  287.6] SAGT W1_ANK_PIX_0220 | PIX: Du hast beim Einsaugen zugestimmt, ich war dabei und habe es gesehen.
+[  293.3] SAGT W1_ANK_PIX_0220_2 | PIX: Und die Reihenfolge ist ganz einfach: erst das Ei, dann das Sofa. Alles andere ist Beiwerk.
+[  300.7] SAGT W1_ANK_MAX_0230 | MAX: Und warum gehst du dann als Erstes in die Kneipe?
+[  304.8] SAGT W1_ANK_PIX_0240 | PIX: Ich gehe dorthin, wo es nach Käse riecht. Dass das zufällig die Kneipe ist, ist nicht meine Schuld, sondern di
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 119.0 s
+> zeit
+Spielzeit seit Marke: 280.8 s (gesamt 315.3 s, Tempo 1.0)
+> status
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: -
+> warte
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.4 s
+> zeit
+Spielzeit seit Marke: 281.2 s (gesamt 315.7 s, Tempo 1.0)
+> status
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: -
+> knoepfe
+> film aus
