@@ -6,10 +6,10 @@
 | --- | --- | --- | --- | --- | --- |
 | Gang/Fortbewegung | 59 | 34 | 19 | 6 | 0 |
 | Geste (einmalig) | 192 | 40 | 145 | 7 | 0 |
-| Reden | 85 | 31 | 40 | 9 | 5 |
+| Reden | 85 | 32 | 39 | 9 | 5 |
 | Schleife (Ruhe, Arbeit) | 50 | 18 | 26 | 6 | 0 |
 | Stehen | 81 | 54 | 22 | 0 | 5 |
-| **Summe** | **467** | **177** | **252** | **28** | **10** |
+| **Summe** | **467** | **178** | **251** | **28** | **10** |
 
 ## Ambiente (nur genutzte Streifen)
 
@@ -26,8 +26,8 @@
 | welt-1 | 120 | 69 | 39 | 12 | 0 |
 | welt-2 | 142 | 50 | 82 | 8 | 2 |
 | welt-3 | 125 | 33 | 84 | 0 | 8 |
-| übergreifend | 80 | 25 | 47 | 8 | 0 |
-| **Summe** | **467** | **177** | **252** | **28** | **10** |
+| übergreifend | 80 | 26 | 46 | 8 | 0 |
+| **Summe** | **467** | **178** | **251** | **28** | **10** |
 
 ## Altfassungen (nicht im Spiel)
 
@@ -40,15 +40,15 @@
 
 ## Woher das Urteil stammt
 
-- Regel aus Messwerten: 412
-- Sichtprüfung am Kontaktbogen (überschreibt die Regel): 96
+- Regel aus Messwerten: 411
+- Sichtprüfung am Kontaktbogen (überschreibt die Regel): 97
 
 ## Schwach (Figuren)
 
 | Abschnitt | Figur | Animation | Art | Schwäche | Aufruf |
 | --- | --- | --- | --- | --- | --- |
 | übergreifend | max | `hinsetzen` | Geste (einmalig) | Bild 0→1: Zeichnung wechselt zur Dreiviertel-Ansicht, Kiste taucht auf (Schritt 3,2-fach); laut Skript sitzt er auf dem Hebel | genutzt |
-| übergreifend | max | `diskus` | Geste (einmalig) | Sprung von Hocke (Bild 2–4) zu Ausfallschritt (5–9), größter Schritt 5,9-fach | genutzt |
+| übergreifend | max | `diskus` | Geste (einmalig) | vom Stand in die Hocke ohne Zwischenbild: Schritt Bild 1→2 ist 5,9-fach; zweiter Sprung Hocke → Ausfallschritt | genutzt |
 | übergreifend | pixel | `talk_alt` | Altfassung | kein Mund: Bilder gleich; Altfassung, nicht im Spiel | Altfassung (ungenutzt) |
 | übergreifend | pixel | `aufstehen` | Geste (einmalig) | sieben verschieden große Zeichnungen, Höhe schwankt 42,6 % | genutzt |
 | übergreifend | pixel | `aufwachen` | Geste (einmalig) | 3 Bilder, eingerollt → stehend ohne Zwischenpose (pr-p, Kandidaten) | genutzt |

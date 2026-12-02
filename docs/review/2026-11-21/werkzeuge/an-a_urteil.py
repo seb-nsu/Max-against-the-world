@@ -51,13 +51,13 @@ SICHT = {
     ("max", "benutzen"): (BRAUCHBAR, "größter Schritt 2,7-fach"),
     ("max", "wackeln"): (BRAUCHBAR, "größter Schritt 4,8-fach"),
     ("max", "speer"): (BRAUCHBAR, "größter Schritt 3,8-fach (Wurf)"),
-    ("max", "diskus"): (SCHWACH, "Sprung von Hocke (Bild 2–4) zu Ausfallschritt (5–9), größter Schritt 5,9-fach"),
+    ("max", "diskus"): (SCHWACH, "vom Stand in die Hocke ohne Zwischenbild: Schritt Bild 1→2 ist 5,9-fach; zweiter Sprung Hocke → Ausfallschritt"),
     ("max", "hinsetzen"): (SCHWACH, "Bild 0→1: Zeichnung wechselt zur Dreiviertel-Ansicht, Kiste taucht auf (Schritt 3,2-fach); laut Skript sitzt er auf dem Hebel"),
     ("max", "bohne"): (BRAUCHBAR, "eigene Zeichnung (Dreiviertel-Ansicht), Einstieg nicht aus dem Stand"),
     ("max", "fallen"): (BRAUCHBAR, "eigene Zeichnung, Einstieg nicht aus dem Stand"),
     ("max", "melken"): (BRAUCHBAR, "eigene Zeichnung mit gemalter Ziege, 26 % kleiner als der Stand, Einstieg nicht aus dem Stand"),
     ("max", "katapult"): (BRAUCHBAR, "Bilder 4–13 fast gleiche Flugpose, 6 px über der Fußlinie (gewollt), größter Schritt 3,2-fach"),
-    ("max", "heisser_sand"): (BRAUCHBAR, "eigene Zeichnung; Hüpfen 6 px (gewollt)"),
+    ("max", "heisser_sand"): (BRAUCHBAR, "Hüpfen 6 px (gewollt), größter Schritt 2,3-fach"),
     ("max", "schulterzucken"): (BRAUCHBAR, "Bild 3 weicht in der Zeichnung ab"),
     ("max", "kochloeffel"): (RUND, "Einstieg nicht aus dem Stand"),
     ("max", "zeitlupe"): (RUND, ""), ("max", "vom_sofa_aufstehen"): (RUND, ""), ("max", "vom_boden_aufstehen"): (RUND, ""),
@@ -83,6 +83,7 @@ SICHT = {
     # Opa
     ("opa", "idle"): (RUND, "ein Schritt (Blinzeln) 7,4-mal so groß wie die Atembilder"),
     ("opa", "walk"): (RUND, "kleine Schritte; Tempo im Spiel prüfen"),
+    ("opa", "talk"): (RUND, "Rede-Schleife mit Armen, 9 Bilder, 19,7 % der Fläche"),
     ("opa", "werkbank"): (RUND, ""), ("opa", "panik"): (RUND, "berührt in 4 Bildern den Zellenrand"),
     # Welt 1
     ("toadi", "walk"): (BRAUCHBAR, "Rennzyklus, Fußlinie schwankt 6 px, 12 % kleiner als der Stand (A-04)"),
