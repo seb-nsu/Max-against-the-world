@@ -175,20 +175,10 @@
    ]
   },
   "talk": {
-   "von": 29,
-   "bilder": 3,
+   "von": 35,
+   "bilder": 4,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
-   ]
+   "schleife": true
   },
   "staken": {
    "von": 32,
@@ -214,6 +204,22 @@
     0,
     0,
     0
+   ]
+  },
+  "reden_pose": {
+   "von": 29,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
    ]
   }
  }

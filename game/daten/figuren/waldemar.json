@@ -65,6 +65,34 @@
    ]
   },
   "talk": {
+   "von": 36,
+   "bilder": 4,
+   "ms": 150,
+   "schleife": true
+  },
+  "regelbuch": {
+   "von": 31,
+   "bilder": 5,
+   "ms": 120,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "reden_pose": {
    "von": 25,
    "bilder": 6,
    "ms": 110,
@@ -96,28 +124,6 @@
     5,
     5,
     5
-   ]
-  },
-  "regelbuch": {
-   "von": 31,
-   "bilder": 5,
-   "ms": 120,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    4
    ]
   }
  }

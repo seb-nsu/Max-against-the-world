@@ -79,22 +79,10 @@
    ]
   },
   "talk": {
-   "von": 12,
-   "bilder": 2,
+   "von": 22,
+   "bilder": 4,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
-   ]
+   "schleife": true
   },
   "stempel_anhauchen": {
    "von": 14,
@@ -178,6 +166,24 @@
     0,
     0,
     0
+   ]
+  },
+  "reden_pose": {
+   "von": 12,
+   "bilder": 2,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
    ]
   }
  }

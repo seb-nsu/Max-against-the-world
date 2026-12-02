@@ -68,22 +68,10 @@
    ]
   },
   "talk": {
-   "von": 12,
-   "bilder": 3,
+   "von": 19,
+   "bilder": 4,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    2,
-    1
-   ]
+   "schleife": true
   },
   "schild_richten": {
    "von": 15,
@@ -145,6 +133,24 @@
     0,
     0,
     0
+   ]
+  },
+  "reden_pose": {
+   "von": 12,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1
    ]
   }
  }

@@ -108,20 +108,10 @@
    ]
   },
   "talk": {
-   "von": 17,
-   "bilder": 3,
+   "von": 27,
+   "bilder": 4,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
-   ]
+   "schleife": true
   },
   "ruehren": {
    "von": 20,
@@ -178,6 +168,22 @@
     4,
     0,
     0
+   ]
+  },
+  "reden_pose": {
+   "von": 17,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
    ]
   }
  }

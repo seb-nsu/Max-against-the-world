@@ -90,22 +90,10 @@
    ]
   },
   "talk": {
-   "von": 14,
-   "bilder": 3,
+   "von": 19,
+   "bilder": 4,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    2,
-    1
-   ]
+   "schleife": true
   },
   "schulterzucken": {
    "von": 17,
@@ -130,6 +118,24 @@
     0,
     0,
     0
+   ]
+  },
+  "reden_pose": {
+   "von": 14,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1
    ]
   }
  }

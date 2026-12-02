@@ -43,6 +43,12 @@
    ]
   },
   "talk": {
+   "von": 32,
+   "bilder": 4,
+   "ms": 150,
+   "schleife": true
+  },
+  "reden_pose": {
    "von": 26,
    "bilder": 6,
    "ms": 110,

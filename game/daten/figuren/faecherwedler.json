@@ -105,6 +105,12 @@
    ]
   },
   "talk": {
+   "von": 22,
+   "bilder": 4,
+   "ms": 150,
+   "schleife": true
+  },
+  "reden_pose": {
    "von": 19,
    "bilder": 3,
    "ms": 150,
