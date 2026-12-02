@@ -1,0 +1,61 @@
+> knopf "3   Laden"
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick 313 120
+[    7.8] INVENTAR + thunfischdose (Max)
+[    7.8] INVENTAR + PixelFeld (Max)
+[    7.8] INVENTAR + reisetasche (Max)
+[    7.8] INVENTAR + notizbuch (Max)
+[    7.8] INVENTAR + opas_zettel (Max)
+[    7.8] INVENTAR + eimer (Max)
+[    7.8] INVENTAR + kochloeffel (Max)
+[    7.8] INVENTAR + socke (Max)
+[    7.8] INVENTAR + ziegenfell_vorleger (Max)
+[    7.8] INVENTAR + zeugnis (Max)
+[    7.8] INVENTAR + tarifvertrag (Max)
+[    7.8] INVENTAR + drachenei (Max)
+[    7.8] GELADEN Platz 5
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 6.1 s
+> status
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: -
+> inv
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, kochloeffel, socke, ziegenfell_vorleger, zeugnis, tarifvertrag, drachenei
+  Besitz Pixel: -
+> taste esc
+LAGE pause | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> knopf "Laden"
+LAGE pause | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 2.3 s
+> klick 119 65
+[   26.2] INVENTAR + bestellzettel (Max)
+[   26.2] INVENTAR + steckbrief (Max)
+[   26.2] GELADEN Platz 1
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 4.4 s
+> status
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: -
+> objekte
+  @ziegenfell_vorleger  Prop  „Ziegenfell-Vorleger“  x 424–596, y 231–280 (unsichtbar)
+> inv
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, kochloeffel, socke, ziegenfell_vorleger, zeugnis, tarifvertrag, drachenei, bestellzettel, steckbrief
+  Besitz Pixel: -
+> foto t2_inventar_nach_zweitem_laden
+> klick inv:zeugnis
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: zeugnis | Dauer 1.6 s
+> klick @gollo
+[   54.3] INVENTAR + goldmuenze (Max)
+[   65.9] INVENTAR + kaesefondue (Max)
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 37.7 s
+> rklick inv:drachenei
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 3.5 s
+
+#### Nach Neustart: Plätze 1 bis 6 nacheinander über die Menüs geladen (Besitz nach jedem Laden)
+[    7.8] GELADEN Platz 1
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief
+[   26.7] GELADEN Platz 2
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief, ei, kochloeffel, socke, krug
+[   45.1] GELADEN Platz 3
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief, ei, kochloeffel, socke, krug, ziegenfell_vorleger, leuchtpilz
+[   64.7] GELADEN Platz 4
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief, ei, kochloeffel, socke, krug, ziegenfell_vorleger, leuchtpilz, zeugnis, tarifvertrag
+[   84.4] GELADEN Platz 5
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief, ei, kochloeffel, socke, krug, ziegenfell_vorleger, leuchtpilz, zeugnis, tarifvertrag, drachenei
+[  104.3] GELADEN Platz 6
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, opas_zettel, eimer, bestellzettel, steckbrief, ei, kochloeffel, socke, krug, ziegenfell_vorleger, leuchtpilz, zeugnis, tarifvertrag, drachenei

@@ -1,0 +1,159 @@
+> warte
+[ 2865.8] SAGT W1_HOGG_PIX_0920_2 | PIX: Ich fühle mich gleichzeitig geschmeichelt und bedroht, und das ist bei mir ein seltener Zustand.
+[ 2865.8] SAGT W1_HOGG_PIX_0910_2 | PIX: Du könntest ruhig mitmachen. Wenigstens beim Summen.
+[ 2865.8] SAGT W1_HOGG_PIX_0920_2 | PIX: Ich fühle mich gleichzeitig geschmeichelt und bedroht, und das ist bei mir ein seltener Zustand.
+[ 2865.8] SAGT W1_HOGG_PIX_0910_2 | PIX: Du könntest ruhig mitmachen. Wenigstens beim Summen.
+[ 2865.8] SAGT W1_HOGG_PIX_0920_2 | PIX: Ich fühle mich gleichzeitig geschmeichelt und bedroht, und das ist bei mir ein seltener Zustand.
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 5.7 s
+> klick @ausgang_dorfplatz
+ZIEL @ausgang_dorfplatz (Ausgang „Dorfplatz Unterbrösel“), Klickfläche im Bild x 12–74, y 72–227; gewinnt an 36 von 36 Probestellen
+KLICK (43,149) auf: ausgang_dorfplatz „Dorfplatz Unterbrösel“
+[ 2880.6] RAUM dorfplatz (vorher klassenzimmer)
+[ 2882.0] GESPEICHERT Platz 15
+LAGE frei | Raum dorfplatz | Max (618,258) Skala 0.38 | Kamera x=298 | Hand: - | Dauer 13.3 s
+> warte
+LAGE frei | Raum dorfplatz | Max (618,258) Skala 0.38 | Kamera x=298 | Hand: - | Dauer 1.4 s
+> klick @bohnenranke
+ZIEL @bohnenranke (Ausgang „Bohnenranke“), Klickfläche im Bild x 447–527, y 20–240; gewinnt an 21 von 36 Probestellen (sonst: luftschloss 12, brunnen 3)
+KLICK (487,130) auf: bohnenranke „Bohnenranke“
+[ 2895.6] ZUSTAND BESUCHT_luftschloss
+[ 2896.1] RAUM luftschloss (vorher dorfplatz)
+[ 2897.5] GESPEICHERT Platz 16
+[ 2897.5] SAGT W1_LUFT_MAX_0010 | MAX: Ich bin oben und steh auf einer Wolke. Mein Physiklehrer würde jetzt weinen, und zwar zu Recht.
+[ 2899.1] SAGT W1_LUFT_PIX_0020 | PIX: Weich, kühl, und sie trägt. Ich bleibe hier, bis mich jemand wieder hinunterträgt.
+[ 2900.9] SAGT W1_LUFT_PIX_0020_2 | PIX: Und damit das klar ist: Mit jemand meine ich dich.
+[ 2903.0] SAGT W1_LUFT_MAK_0030 | MAK: Besichtigung läuft! Drei Monatsmieten Provision, in Drachengold, sonst keine Schlüssel. Nächster!
+LAGE frei | Raum luftschloss | Max (210,270) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 21.3 s
+> warte
+LAGE frei | Raum luftschloss | Max (210,270) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> warte
+LAGE frei | Raum luftschloss | Max (210,270) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 2908.8] LÄUFT zum Zeiger, Raumpunkt (630,290)
+LAGE frei | Raum luftschloss | Max (630,290) Skala 0.83 | Kamera x=310 | Hand: - | Dauer 4.9 s
+> warte
+LAGE frei | Raum luftschloss | Max (630,290) Skala 0.83 | Kamera x=310 | Hand: - | Dauer 1.4 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 2915.2] LÄUFT zum Zeiger, Raumpunkt (940,290)
+LAGE frei | Raum luftschloss | Max (939,290) Skala 0.83 | Kamera x=620 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum luftschloss | Max (939,290) Skala 0.83 | Kamera x=620 | Hand: - | Dauer 1.4 s
+> klick @zeldina
+ZIEL @zeldina (Figur „Zeldina“), Klickfläche im Bild x 371–408, y 117–268; gewinnt an 36 von 36 Probestellen
+KLICK (390,192) auf: zeldina „Zeldina“
+[ 2927.8] GESPRÄCH beginnt: Zeldina
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 9.2 s
+> warte
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.8 s
+> option 0280
+[ 2931.4] OPTION [0280] „Was ist mit der Maklerin?“ angeklickt bei (316,338)
+[ 2931.8] SAGT W1_LUFT_MAX_0280 | MAX: Was ist mit der Maklerin?
+[ 2933.3] SAGT W1_LUFT_ZEL_0290 | ZEL: Will Provision in Drachengold. Ich hab Kronen, keine Drachen. Und sie lässt nicht mit sich reden. Glaub mir, ich bin bei sechs Monatsmieten.
+[ 2934.8] SAGT W1_LUFT_PIX_0300 | PIX: Das geht uns nichts an. Wir wollen ein Ei. Nur ein Ei.
+[ 2936.8] SAGT W1_LUFT_PIX_0300_2 | PIX: Die Wohnungssuche fremder Leute ist das Langweiligste, was ich kenne, und ich kenne Regen.
+[ 2938.7] SAGT W1_LUFT_MAX_0310 | MAX: Ja. … Trotzdem.
+[ 2939.6] ZUSTAND W1_MAKLERIN_FREI = true
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 10.0 s
+> warte
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.6 s
+> option 0320
+[ 2943.0] OPTION [0320] „Später.“ angeklickt bei (320,311)
+[ 2943.4] SAGT W1_LUFT_MAX_0320 | MAX: Später.
+[ 2944.0] SAGT W1_LUFT_ZEL_0330 | ZEL: Ich bin hier. Zwischen Karton und Klemmbrett.
+[ 2946.0] GESPRÄCH endet: Zeldina
+LAGE frei | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick @maklerin
+ZIEL @maklerin (Figur „Maklerin“), Klickfläche im Bild x 306–343, y 111–262; gewinnt an 35 von 36 Probestellen (sonst: pixel 1)
+KLICK (325,186) auf: maklerin „Maklerin“
+[ 2957.3] GESPRÄCH beginnt: Maklerin
+LAGE menue | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 9.5 s
+> warte
+LAGE menue | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.3 s
+> option 0470
+[ 2961.1] OPTION [0470] „Ich hätte da ein Objekt. Exposé liegt bei.“ angeklickt bei (316,347) nach 2 Rollschritten
+[ 2961.5] SAGT W1_LUFT_MAX_0470 | MAX: Ich hätte da ein Objekt. Exposé liegt bei.
+[ 2963.3] SAGT W1_LUFT_MAX_0480 | MAX: Dunkler Turm. Sieben Stockwerke, Turmlage, Eigentümer bald verhandlungsbereit.
+[ 2965.3] SAGT W1_LUFT_MAK_0490 | MAK: Sieben Stockwerke … Turmlage … „Gesucht“. Das heißt: motivierter Verkäufer.
+[ 2967.0] SAGT W1_LUFT_MAK_0500 | MAK: Das ist die Provision meines Lebens. Besichtigung vertagt! Ich muss einem Lord ein Angebot machen!
+[ 2970.1] SAGT W1_LUFT_NAR_0510 | NAR: Pixel öffnet den Mund. Es kommt nichts. Zum ersten Mal.
+[ 2974.7] SAGT W1_LUFT_MAX_0520 | MAX: Pixel?
+[ 2975.5] SAGT W1_LUFT_PIX_0530 | PIX: …
+[ 2976.7] SAGT W1_LUFT_ZEL_0540 | ZEL: Du hast gerade meinen Entführer an eine Maklerin verkauft.
+[ 2978.5] SAGT W1_LUFT_MAX_0550 | MAX: Vermittelt.
+[ 2979.4] SAGT W1_LUFT_ZEL_0560 | ZEL: Ich komme mit. Jemand, der so verhandelt, braucht jemanden, der trägt. Ich hab Übung.
+[ 2983.4] SAGT W1_LUFT_MAX_0570 | MAX: Moment. Wenn die Maklerin Moderwort den Turm abschwatzt … wird der Turm frei.
+[ 2983.7] SAGT W1_LUFT_ZEL_0580 | ZEL: Sieben Stockwerke. Turmlage. Ich hab's gehört.
+[ 2985.5] SAGT W1_LUFT_PIX_0590 | PIX: Ich habe mich wieder gefasst. Das war ein Schock, ein echter Schock.
+[ 2987.2] SAGT W1_LUFT_PIX_0590_2 | PIX: Ich brauche Thunfisch, und zwar sofort. Ausschließlich zur Stabilisierung meines Kreislaufs.
+[ 2988.7] SAGT W1_LUFT_TOA_0600 | TOA: Danke, Max! Aber die Prinzessin ist in einem anderen …
+[ 2990.5] SAGT W1_LUFT_ZEL_0610 | ZEL: Toadi. Ich stehe hier.
+[ 2991.4] SAGT W1_LUFT_TOA_0620 | TOA: … Schloss. Hoheit! Gefunden! Ich habe dich gefunden!
+[ 2993.2] SAGT W1_LUFT_ZEL_0630 | ZEL: Du bist mir nachgerannt.
+[ 2994.1] SAGT W1_LUFT_TOA_0640 | TOA: Das ist Finden mit Anlauf.
+[ 2995.8] SAGT W1_LUFT_PIX_0485 | PIX: Wo die Maklerin stand, hat jemand an die Wand gekritzelt. Mit Kreide.
+[ 2997.7] SAGT W1_LUFT_PIX_0485_2 | PIX: Sieh dir das an, bevor wir gehen. Ich spüre, dass es wichtig ist, und mein Gespür irrt nur bei Staubsaugern.
+[ 2999.6] ZUSTAND W1_R09_GELOEST = true
+[ 2999.6] ZUSTAND W1_ZELDINA_FOLGT = true
+[ 2999.6] INVENTAR - steckbrief (Max)
+[ 3000.7] SAGT W1_LUFT_PIX_0485 | PIX: Wo die Maklerin stand, hat jemand an die Wand gekritzelt. Mit Kreide.
+[ 3002.5] SAGT W1_LUFT_PIX_0485_2 | PIX: Sieh dir das an, bevor wir gehen. Ich spüre, dass es wichtig ist, und mein Gespür irrt nur bei Staubsaugern.
+[ 3004.6] GESPRÄCH endet: Maklerin
+LAGE frei | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 46.2 s
+> warte
+LAGE frei | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> warte
+LAGE frei | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> rklick @kritzelei
+ZIEL @kritzelei (Hotspot „Kritzelei“), Klickfläche im Bild x 226–288, y 138–192; gewinnt an 36 von 36 Probestellen
+RKLICK (257,165) auf: kritzelei „Kritzelei“
+[ 3016.3] ZUSTAND NAHANSICHT_luftschloss_kritzelei
+LAGE ueberlagerung:nahansicht | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 10.1 s
+> warte
+LAGE ueberlagerung:nahansicht | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 2.2 s
+> knopf X
+KLICK Knopf „X“ bei (618,19)
+[ 3021.4] SAGT W1_LUFT_MAX_0060 | MAX: Kinderschrift mit Kreide: „…-Bärchen war hier.“ Der Anfang ist weggewischt.
+LAGE text | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 2.4 s
+> warte
+LAGE frei | Raum luftschloss | Max (1006,262) Skala 0.75 | Kamera x=640 | Hand: - | Dauer 2.9 s
+> klick @zeldina
+ZIEL @zeldina (Figur „Zeldina“), Klickfläche im Bild x 351–388, y 117–268; gewinnt an 36 von 36 Probestellen
+KLICK (370,192) auf: zeldina „Zeldina“
+[ 3033.8] GESPRÄCH beginnt: Zeldina
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 9.4 s
+> warte
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.9 s
+> option 0710
+[ 3038.0] OPTION [0710] „Was weißt du über Moderwort?“ angeklickt bei (316,304) nach 1 Rollschritten
+[ 3038.3] SAGT W1_LUFT_MAX_0710 | MAX: Was weißt du über Moderwort?
+[ 3039.7] SAGT W1_LUFT_ZEL_0720 | ZEL: Alle nennen ihn Moderwort. Seine Mutter nicht. Die hatte einen Spitznamen für ihn, vier Teile, furchtbar.
+[ 3041.5] SAGT W1_LUFT_ZEL_0720_2 | ZEL: Ich weiß nur, dass er mit „Mo“ anfängt. Es ist das Passwort zu seiner Geheimtür. Er ist ein sehr schlechter Dunkler Lord.
+[ 3043.4] SAGT W1_LUFT_MAX_0870 | MAX: Vier Teile? Wie lang ist das denn?
+[ 3045.2] SAGT W1_LUFT_ZEL_0880 | ZEL: Lang genug, dass seine Mutter mittendrin Luft holen musste. Vor der ganzen Schulklasse.
+[ 3047.0] ZUSTAND W1_PASSWORT_MO = true
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 11.7 s
+> warte
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.9 s
+> option 0750
+[ 3051.0] OPTION [0750] „Kennst du die Goblins?“ angeklickt bei (320,277)
+[ 3051.3] SAGT W1_LUFT_MAX_0750 | MAX: Kennst du die Goblins?
+[ 3052.8] SAGT W1_LUFT_ZEL_0760 | ZEL: Grimmzahn? Streikt seit Jahren. Will eigentlich nur einen Posten mit Schlüsselbund. Ein Turm bräuchte einen Hausmeister. Nur so ein Gedanke.
+[ 3054.6] SAGT W1_LUFT_MAX_0890 | MAX: Du meinst, ich soll ihm einen Job anbieten?
+[ 3056.2] SAGT W1_LUFT_ZEL_0900 | ZEL: Ich meine gar nichts. Ich mache nur Andeutungen. Das ist billiger als Meinungen.
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 8.9 s
+> warte
+LAGE menue | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 1.6 s
+> option 0770
+[ 3061.5] OPTION [0770] „Gehen wir.“ angeklickt bei (320,304)
+[ 3061.9] SAGT W1_LUFT_MAX_0770 | MAX: Gehen wir.
+[ 3062.4] SAGT W1_LUFT_ZEL_0780 | ZEL: Du vorne. Ich trage.
+[ 3063.4] GESPRÄCH endet: Zeldina
+LAGE frei | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | Dauer 3.7 s
+> warte
+LAGE frei | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | Dauer 1.3 s
+> stand sichern l07_nach_R9
+KONTROLLPUNKT l07_nach_R9 gesichert (Raum luftschloss, über Spielstand.speichern auf Platz 12)

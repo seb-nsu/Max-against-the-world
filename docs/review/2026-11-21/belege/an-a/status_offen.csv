@@ -1,0 +1,13 @@
+id,titel,art,gebaut,im_spiel,offen
+PF-B04,Oma: Treppe steigen,Bewegung,oma_treppe_steigen,nicht eingebaut,Bewegung fertig; Oma hat noch kein Spiel-Sprite
+PF-B05,Mutter: Liste lesen,Bewegung,mutter_liste_lesen,nicht eingebaut,Bewegung fertig; Mutter hat noch kein Spiel-Sprite
+PF-B06,Zeldina: Zauberstab einsetzen,Bewegung,zeldina_zauberstab_einsetzen,nicht eingebaut,"Bewegung fertig; Zeldina trägt im Finale einen Umhang, braucht ein eigenes Finale-Sprite"
+PF-B07,Roboter-Hausmeister: Ofentür halten,Bewegung,hausmeister_ofentuer_halten,nicht eingebaut,Bewegung fertig; Roboter-Hausmeister hat noch kein Spiel-Sprite
+PF-B09,Effekt: Maschine läuft,Effekt,nein,nicht eingebaut,Streifen fertig; der Hintergrund Dachboden (Finale) mit der Maschine fehlt noch
+PF-B10,Effekt: Teig-Schwall,Effekt,nein,nicht eingebaut,Streifen fertig; der Hintergrund Dachboden (Finale) mit der Maschine fehlt noch
+W1-B88,Kerze: Brennen,lebendiger Hintergrund,nein,nicht eingebaut,"Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop"
+W2-P17,Publikum,Figuren-Pose (Posenbogen),publikum_einschlafen,nicht eingebaut,Bewegung fertig; Publikum hat noch kein Spiel-Sprite
+W3-F21,Max in der Pfütze,Figur,Stand-Sprite welt3/stand/max_pfuetze (+ max_pfuetze_kater_springt).png,nicht eingebaut,"Ankunftsszene (`W3_ANK_NAR_0010`: Max sitzt in einer Pfütze, Pixel auf seinem Kopf) zeigt das Bild nicht; Einhängen offen (Claude)"
+W3-P30,Morphäus 3,Posenbogen,ja: welt3/bewegungen/morphaeus_kater_halten,"gebaut, bewusst zurückgestellt","endet mit dem Kater im Arm, während Pixel als Figur daneben steht; braucht Pixel-Ausblenden in der Szene (Entscheidung offen, `grafik_fundstellen.py`)"
+W3-B36,Testkammer 3: Tür und Lautsprecher,Bewegung,ja: effekte/fertig/W3-B36_lautsprecher (Lage in der JSON),"gebaut, bewusst zurückgestellt","schmollender Lautsprecher (`KAM3_MUT_0130`): Ausschnitt der ersten Kammer 3, braucht einen Neubau auf `w3_bg_testkammer_3_v02` (Claude)"
+W3-G06,"Locher (1×2, Szenen-Sprites für das Zeitlupen-Ausweichen im Büroturm, kein Inventar)",Gegenstände,"ja: welt3/gegenstaende/sprites/szene: locher, konfetti",nicht eingebaut,"Klon wirft per Geste `werfen`; ein fliegender Locher und Konfetti als eigenes Sprite fehlen in der Szene (offen, Claude)"

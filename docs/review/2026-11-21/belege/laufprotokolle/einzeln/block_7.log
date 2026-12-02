@@ -1,0 +1,185 @@
+> warte
+LAGE frei | Raum luftschloss | Max (967,267) Skala 0.77 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick 10 290
+KLICK (10,290) auf: nichts (freie Fläche)
+[ 3095.1] LÄUFT zum Zeiger, Raumpunkt (650,290)
+LAGE frei | Raum luftschloss | Max (649,289) Skala 0.83 | Kamera x=330 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum luftschloss | Max (649,289) Skala 0.83 | Kamera x=330 | Hand: - | Dauer 1.2 s
+> klick 10 290
+KLICK (10,290) auf: nichts (freie Fläche)
+[ 3100.2] LÄUFT zum Zeiger, Raumpunkt (339,290)
+LAGE frei | Raum luftschloss | Max (339,290) Skala 0.83 | Kamera x=20 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum luftschloss | Max (339,290) Skala 0.83 | Kamera x=20 | Hand: - | Dauer 1.1 s
+> klick 10 290
+KLICK (10,290) auf: nichts (freie Fläche)
+[ 3105.2] LÄUFT zum Zeiger, Raumpunkt (29,290)
+LAGE frei | Raum luftschloss | Max (150,262) Skala 0.75 | Kamera x=0 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum luftschloss | Max (150,262) Skala 0.75 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick @rankenende
+ZIEL @rankenende (Ausgang „Rankenende“), Klickfläche im Bild x 20–150, y 10–260; gewinnt an 31 von 36 Probestellen (sonst: Oberfläche @TextureButton@15 2, Oberfläche @TextureButton@16 3)
+KLICK (85,135) auf: rankenende „Rankenende“
+[ 3119.6] RAUM dorfplatz (vorher luftschloss)
+[ 3120.7] GESPEICHERT Platz 14
+LAGE frei | Raum dorfplatz | Max (785,264) Skala 0.40 | Kamera x=465 | Hand: - | Dauer 12.6 s
+> warte
+LAGE frei | Raum dorfplatz | Max (785,264) Skala 0.40 | Kamera x=465 | Hand: - | Dauer 1.4 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 3123.9] LÄUFT zum Zeiger, Raumpunkt (1095,290)
+LAGE frei | Raum dorfplatz | Max (1095,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum dorfplatz | Max (1095,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 1.4 s
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 525–640, y 150–228; gewinnt an 32 von 36 Probestellen (sonst: zeldina 4)
+KLICK (582,189) auf: waldweg „Waldweg“
+[ 3140.1] RAUM trollbruecke (vorher dorfplatz)
+[ 3141.3] GESPEICHERT Platz 15
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 13.3 s
+> warte
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 590–640, y 170–250; gewinnt an 36 von 36 Probestellen
+KLICK (615,210) auf: waldweg „Waldweg“
+[ 3160.8] RAUM zauberwald (vorher trollbruecke)
+[ 3162.1] GESPEICHERT Platz 16
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 19.3 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick 630 300
+KLICK (630,300) auf: nichts (freie Fläche)
+[ 3165.8] LÄUFT zum Zeiger, Raumpunkt (630,300)
+LAGE frei | Raum zauberwald | Max (629,300) Skala 0.78 | Kamera x=310 | Hand: - | Dauer 7.0 s
+> warte
+LAGE frei | Raum zauberwald | Max (629,300) Skala 0.78 | Kamera x=310 | Hand: - | Dauer 1.4 s
+> klick 630 300
+KLICK (630,300) auf: nichts (freie Fläche)
+[ 3174.1] LÄUFT zum Zeiger, Raumpunkt (939,300)
+LAGE frei | Raum zauberwald | Max (939,299) Skala 0.78 | Kamera x=426 | Hand: - | Dauer 4.2 s
+> warte
+LAGE frei | Raum zauberwald | Max (939,299) Skala 0.78 | Kamera x=426 | Hand: - | Dauer 1.2 s
+> klick @stolleneingang
+ZIEL @stolleneingang (Ausgang „Stolleneingang“), Klickfläche im Bild x 503–603, y 105–230; gewinnt an 36 von 36 Probestellen
+KLICK (553,167) auf: stolleneingang „Stolleneingang“
+[ 3188.4] RAUM bergwerk (vorher zauberwald)
+[ 3189.7] GESPEICHERT Platz 14
+LAGE frei | Raum bergwerk | Max (60,250) Skala 0.70 | Kamera x=0 | Hand: - | Dauer 12.0 s
+> warte
+LAGE frei | Raum bergwerk | Max (60,250) Skala 0.70 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[ 3192.9] LÄUFT zum Zeiger, Raumpunkt (630,330)
+LAGE frei | Raum bergwerk | Max (630,330) Skala 0.92 | Kamera x=310 | Hand: - | Dauer 6.3 s
+> warte
+LAGE frei | Raum bergwerk | Max (630,330) Skala 0.92 | Kamera x=310 | Hand: - | Dauer 1.1 s
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[ 3200.3] LÄUFT zum Zeiger, Raumpunkt (940,330)
+LAGE frei | Raum bergwerk | Max (940,330) Skala 0.92 | Kamera x=620 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum bergwerk | Max (940,330) Skala 0.92 | Kamera x=620 | Hand: - | Dauer 1.3 s
+> klick @grimmzahn
+ZIEL @grimmzahn (Figur „Grimmzahn“), Klickfläche im Bild x 323–356, y 180–290; gewinnt an 36 von 36 Probestellen
+KLICK (339,235) auf: grimmzahn „Grimmzahn“
+[ 3213.1] GESPRÄCH beginnt: Grimmzahn
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 9.3 s
+> warte
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 0390
+[ 3216.6] OPTION [0390] „Wie wär's mit einem Posten als Hausmeister im Dunklen Turm?“ angeklickt bei (316,338)
+[ 3217.1] SAGT W1_BERG_MAX_0390 | MAX: Wie wär's mit einem Posten als Hausmeister im Dunklen Turm?
+[ 3218.9] SAGT W1_BERG_GRI_0400 | GRI: Hausmeister? Mit Schlüsselbund? Eigenem Keller? … Wer bürgt?
+[ 3220.6] SAGT W1_BERG_ZEL_0410 | ZEL: Ich. Der Turm wird demnächst neu vergeben. Ich hätte gern jemanden, der sich über alles beschwert. Das hält die Mieter wach.
+[ 3222.9] SAGT W1_BERG_GRI_0420 | GRI: Angenommen! Streik ausgesetzt! Für mich. Die anderen streiken weiter, aber leiser.
+[ 3224.8] ZUSTAND W1_R10_B_GELOEST = true
+[ 3224.8] ZUSTAND W1_GRIMMZAHN_FOLGT = true
+[ 3224.8] SAGT W1_BERG_GRI_0610 | GRI: Zur Feier des Tages: das Arbeitslied! Schilder hoch!
+[ 3226.8] SAGT W1_BERG_GO1_0620 | GO1: Hau den Stein, hau den Stein! Knuddel-Puddi, hau den Stein!
+[ 3228.6] SAGT W1_BERG_GO1_0630 | GO1: Dunkel war's und keiner lacht, Knuddel-Puddi hat's gebracht!
+[ 3230.2] SAGT W1_BERG_MAX_0640 | MAX: Knuddel-Puddi?
+[ 3231.0] SAGT W1_BERG_GRI_0650 | GRI: Der Herr vom Turm. Hat als Schüler mal das Bergwerk besucht, und seine Mutti hat ihn so gerufen. Vor allen.
+[ 3232.8] SAGT W1_BERG_GRI_0650_2 | GRI: Wir singen das seit zwanzig Jahren. Es ist unser bestes Lied.
+[ 3234.3] SAGT W1_BERG_PIX_0660 | PIX: Mo-Knuddel. Knuddel-Puddi. Das Puzzle setzt sich zusammen,
+[ 3236.4] SAGT W1_BERG_PIX_0660_2 | PIX: und es ist noch peinlicher, als ich zu hoffen gewagt hatte.
+[ 3238.0] SAGT W1_BERG_MAX_0670 | MAX: Das ist kein Passwort mehr. Das ist eine ganze Kindheit.
+[ 3239.9] SAGT W1_BERG_GRI_0680 | GRI: Die Rune-Tür. Führt in den Keller des Turms. Wir haben sie nie benutzt. Zu dunkel.
+[ 3241.7] SAGT W1_BERG_MAX_0690 | MAX: Jetzt nicht mehr.
+[ 3242.5] SAGT W1_BERG_ZEL_0700 | ZEL: Ein Keller. Trocken? Dann nehme ich ihn.
+[ 3244.3] GESPRÄCH endet: Grimmzahn
+LAGE frei | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | Dauer 29.2 s
+> warte
+LAGE frei | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | Dauer 1.6 s
+> warte
+LAGE frei | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | Dauer 1.3 s
+> klick @rune_tuer
+ZIEL @rune_tuer (Ausgang „Rune-Tür“), Klickfläche im Bild x 482–562, y 85–235; gewinnt an 36 von 36 Probestellen
+KLICK (522,160) auf: rune_tuer „Rune-Tür“
+[ 3259.4] ZUSTAND BESUCHT_turmkeller
+[ 3259.9] RAUM turmkeller (vorher bergwerk)
+[ 3261.1] GESPEICHERT Platz 15
+[ 3261.1] SAGT W1_TURM_MAX_0010 | MAX: Der Keller vom Dunklen Turm, violett und feucht, und drei Besen fegen hier in Mustern rum. Ein Bildschirmschoner mit Aggressionen.
+[ 3263.0] SAGT W1_TURM_PIX_0020 | PIX: Besen. Drei Stück, und alle verzaubert. Ich kenne diesen Blick.
+[ 3265.1] SAGT W1_TURM_PIX_0020_2 | PIX: Der Besen in der Schule hatte ihn auch, kurz bevor er mich durch das halbe Klassenzimmer gejagt hat.
+[ 3267.1] SAGT W1_TURM_ZEL_0030 | ZEL: Ein Hausmeister hätte hier nicht geschadet.
+[ 3268.9] SAGT W1_TURM_GRI_0040 | GRI: Ich fange an, wenn die Besen weg sind. Steht im Vertrag. Den ich mir gerade ausdenke.
+LAGE frei | Raum turmkeller | Max (110,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 24.0 s
+> warte
+LAGE frei | Raum turmkeller | Max (110,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> warte
+LAGE frei | Raum turmkeller | Max (110,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[ 3275.8] FIGUR jetzt Pixel
+[ 3275.8] SAGT W1_WECH_PIX_0030 | PIX: Pfoten statt Hände. Du wirst merken, dass das ein Aufstieg ist.
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @kreuzung_1
+ZIEL @kreuzung_1 (Hotspot „Kreuzung“), Klickfläche im Bild x 287–327, y 247–267; gewinnt an 36 von 36 Probestellen
+KLICK (307,257) auf: kreuzung_1 „Kreuzung“
+[ 3288.7] ZUSTAND W1_KREUZUNG_1 = true
+[ 3290.5] SAGT W1_TURM_PIX_0200 | PIX: Schüttel.
+[ 3291.1] SAGT W1_TURM_PIX_0200_2 | PIX: Das war ein Pfund Fell. Ich fühle mich nackt und gleichzeitig sehr produktiv.
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 14.0 s
+> warte
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @kreuzung_2
+ZIEL @kreuzung_2 (Hotspot „Kreuzung“), Klickfläche im Bild x 397–437, y 247–267; gewinnt an 36 von 36 Probestellen
+KLICK (417,257) auf: kreuzung_2 „Kreuzung“
+[ 3305.2] ZUSTAND W1_KREUZUNG_2 = true
+[ 3307.1] SAGT W1_TURM_PIX_0210 | PIX: Noch einmal. Mein Winterfell geht für diese Aufgabe komplett drauf,
+[ 3307.6] SAGT W1_TURM_PIX_0210_2 | PIX: und ich hatte für den Winter große Pläne mit ihm. Hauptsächlich auf der Heizung.
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 14.7 s
+> warte
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @kreuzung_3
+ZIEL @kreuzung_3 (Hotspot „Kreuzung“), Klickfläche im Bild x 351–391, y 231–249; gewinnt an 36 von 36 Probestellen
+KLICK (371,240) auf: kreuzung_3 „Kreuzung“
+[ 3321.2] ZUSTAND W1_KREUZUNG_3 = true
+[ 3323.1] SAGT W1_TURM_PIX_0220 | PIX: Die letzte Spur. Wenn dein Großvater fragt, warum ich kahl bin,
+[ 3323.8] SAGT W1_TURM_PIX_0220_2 | PIX: dann sagst du ihm: Weltrettung. Und dass er mir dafür einen Lachs schuldet.
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 15.1 s
+> warte
+LAGE frei | Raum turmkeller | Pixel (155,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> portraet max
+KLICK Porträt max (28,28)
+[ 3330.1] FIGUR jetzt Max
+[ 3330.1] SAGT W1_WECH_MAX_0050 | MAX: Okay, Hände. Die hab ich vermisst.
+LAGE frei | Raum turmkeller | Max (110,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 4.3 s
+> warte
+LAGE frei | Raum turmkeller | Max (110,268) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @kammertuer
+ZIEL @kammertuer (Ausgang „Kammertür“), Klickfläche im Bild x 505–610, y 100–225; gewinnt an 36 von 36 Probestellen
+KLICK (557,162) auf: kammertuer „Kammertür“
+[ 3348.2] SAGT W1_TURM_MAX_0240 | MAX: Tür zu. Drei Besen in einer Kammer voller Staub, die kommen da so schnell nicht wieder raus. Wollen sie auch gar nicht.
+[ 3349.5] ZUSTAND W1_R11_B_GELOEST = true
+[ 3349.5] SAGT W1_TURM_PIX_0250 | PIX: Ich höre sie fegen, und sie fegen glücklich.
+[ 3351.1] SAGT W1_TURM_PIX_0250_2 | PIX: Es ist das Einzige, was sie können, und sie dürfen es den ganzen Tag tun. Ich beneide sie ein wenig.
+[ 3353.1] SAGT W1_TURM_ZEL_0260 | ZEL: Treppe frei. Ich geh vor, ich hab den Karton.
+LAGE frei | Raum turmkeller | Max (555,239) Skala 0.74 | Kamera x=0 | Hand: - | Dauer 20.7 s
+> warte
+LAGE frei | Raum turmkeller | Max (555,239) Skala 0.74 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> stand sichern l08_nach_R11b
+KONTROLLPUNKT l08_nach_R11b gesichert (Raum turmkeller, über Spielstand.speichern auf Platz 12)

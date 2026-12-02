@@ -1,0 +1,1105 @@
+> stand holen welt1_ende
+KONTROLLPUNKT welt1_ende geladen
+[    1.7] ZUSTAND BESUCHT_wohnzimmer
+[    3.0] INVENTAR + thunfischdose (Max)
+[    3.0] INVENTAR + PixelFeld (Max)
+[    3.0] INVENTAR + notizbuch (Max)
+[    3.0] INVENTAR + socke (Max)
+[    3.0] INVENTAR + kochloeffel (Max)
+[    3.0] INVENTAR + dosenoeffner (Max)
+[    3.0] INVENTAR + handy (Max)
+[    3.0] INVENTAR + kaugummi (Max)
+[    3.0] INVENTAR + kugelschreiber (Max)
+[    3.0] ZUSTAND *
+[    3.0] GELADEN Platz 12
+[    5.7] RAUM nil_delta (vorher -)
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 0.0 s
+> textmodus lesen
+Textmodus: lesen
+> warte
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 0.4 s
+> klick @faehrmann
+ZIEL @faehrmann (Figur „Fährmann“), Klickfläche im Bild x 132–177, y 121–302; gewinnt an 36 von 36 Probestellen
+KLICK (155,211) auf: faehrmann „Fährmann“
+[    8.8] GESPRÄCH beginnt: Faehrmann
+[    8.8] SAGT W2_NIL_MAX_0250 | MAX: Ich würde gern mitfahren.
+[   10.8] SAGT W2_NIL_FAE_0260 | FAE: Ein Obolus. Eine Münze. Unter die Zunge oder in die Hand. Die Zunge ist mir lieber, dann redet keiner.
+[   19.1] SAGT W2_NIL_MAX_0270 | MAX: Ich hab einen Kaugummi und ein Handy. Das stirbt bei drei Prozent. Es hat drei Prozent.
+[   26.1] SAGT W2_NIL_FAE_0280 | FAE: Der Fluss nimmt keine Kaugummis. Der Fluss nimmt Münzen, seit viertausend Jahren, und zwar ohne Preiserhöhung.
+[   35.0] ZUSTAND W2_BAUSTEINE = ["stirbt"]
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 29.0 s
+> warte
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 0.4 s
+> option 0360
+[   36.0] OPTION [0360] „Dann warte ich halt.“ angeklickt bei (316,348) nach 1 Rollschritten
+[   36.1] SAGT W2_NIL_MAX_0360 | MAX: Dann warte ich halt.
+[   37.8] SAGT W2_NIL_FAE_0370 | FAE: Der Fluss wartet mit dir. Der Fluss hat Zeit, mehr als jeder andere hier.
+[   43.7] GESPRÄCH endet: Faehrmann
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 8.3 s
+> tempo 4
+Tempo: 4.0
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[   45.2] FIGUR jetzt Pixel
+LAGE frei | Raum nil_delta | Pixel (350,303) Skala 0.92 | Kamera x=30 | Hand: - | Dauer 1.5 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (350,303) Skala 0.92 | Kamera x=30 | Hand: - | Dauer 0.9 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x -30–129, y 205–280; gewinnt an 26 von 31 Probestellen (sonst: faehrtafel 5)
+KLICK (49,242) auf: faehre „Fähre“
+[   54.5] SAGT W2_NIL_MAX_0400 | MAX: Dann nimm halt Pixel als Fahrkarte.
+[   57.5] SAGT W2_NIL_FAE_0410 | FAE: Das Krokodil verneigt sich. Das Krokodil hat sich noch nie verneigt, nicht ein einziges Mal, nicht mal vor mir.
+[   66.8] SAGT W2_NIL_FAE_0420 | FAE: Ein Gott. Ein echter Katzengott, auf meiner Fähre. Götter fahren bei mir frei, und ihre Diener selbstverständlich auch.
+[   76.7] SAGT W2_NIL_MAX_0430 | MAX: Moment. Diener?
+[   78.6] SAGT W2_NIL_PIX_0440 | PIX: Heiliger Diener, wenn ich bitten darf. Wenn wir das schon machen, dann machen wir es richtig.
+[   86.5] SAGT W2_NIL_PIX_0440_2 | PIX: Du trägst ab sofort mein Kissen. Es gibt zwar noch kein Kissen, aber das ist ein Problem,
+[   93.9] SAGT W2_NIL_PIX_0440_3 | PIX: das ein guter Diener ganz von selbst löst, ohne dass man ihn darauf hinweisen muss.
+[  100.9] SAGT W2_NIL_MAX_0450 | MAX: Ich bin jetzt offiziell das Zubehör eines Katers. Das schreib ich ganz bestimmt nicht in meinen Lebenslauf.
+[  109.8] SAGT W2_NIL_FAE_0460 | FAE: Wohin soll's gehen, Erhabener? Und du, Diener, setzt dich bitte nach hinten.
+[  116.2] ZUSTAND W2_R01_GELOEST = true
+[  116.2] FIGUR jetzt Max
+[  116.2] ZUSTAND W2_FLUSSKARTE_OFFEN = true
+[  116.2] SAGT W2_FAHR_PIX_0020 | PIX: Flussaufwärts wird alles jünger, sagt die Karte. Ich bleibe trotzdem genau so, wie ich bin.
+[  123.8] SAGT W2_FAHR_PIX_0020_2 | PIX: Man verbessert nichts, was bereits vollkommen ist. Das gilt für Thunfisch und für mich.
+[  131.2] SAGT W2_FAHR_MAX_0010 | MAX: Drei Haltestellen, eine Linie, kein Umsteigen. Ehrlich, das ist der beste Nahverkehr, den ich je gesehen habe.
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 94.4 s
+> warte
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.2 s
+> option "Doch nicht"
+[  143.9] OPTION [2] „Doch nicht“ angeklickt bei (316,347) nach 2 Rollschritten
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 2.4 s
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> rklick inv:handy
+GEGENSTAND handy „Handy“ in der Leiste bei (360,24)
+RKLICK (360,24) auf: Oberfläche Gegenstand Handy
+[  147.5] SAGT W2_INV_MAX_0010 | MAX: Drei Prozent. Es klingelt noch, falls mich jemand erreichen will. Will bloß keiner, weil hier seit viertausend Jahren kein Netz ist.
+[  158.3] SAGT W2_INV_MAX_0020 | MAX: Die Taschenlampe geht noch, einmal und kurz. Danach ist das Handy ein sehr teurer Stein.
+[  165.8] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt"]
+[  165.8] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt", "leuchtet"]
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 20.7 s
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick 620 320
+KLICK (620,320) auf: nichts (freie Fläche)
+[  168.3] LÄUFT zum Zeiger, Raumpunkt (620,320)
+LAGE frei | Raum nil_delta | Max (620,320) Skala 0.95 | Kamera x=300 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum nil_delta | Max (620,320) Skala 0.95 | Kamera x=300 | Hand: - | Dauer 1.1 s
+> klick 620 320
+KLICK (620,320) auf: nichts (freie Fläche)
+[  173.0] LÄUFT zum Zeiger, Raumpunkt (920,320)
+LAGE frei | Raum nil_delta | Max (920,320) Skala 0.95 | Kamera x=600 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum nil_delta | Max (920,320) Skala 0.95 | Kamera x=600 | Hand: - | Dauer 1.2 s
+> klick @sandweg
+ZIEL @sandweg (Ausgang „Sandweg“), Klickfläche im Bild x 630–680, y 250–356; gewinnt an 5 von 5 Probestellen
+KLICK (633,260) auf: sandweg „Sandweg“
+[  182.8] RAUM thronsaal_ramses (vorher nil_delta)
+[  182.8] ZUSTAND BESUCHT_thronsaal_ramses
+[  184.3] GESPEICHERT Platz 14
+[  184.3] ZUSTAND W2_BESUCHT_THRONSAAL_RAMSES = true
+[  184.3] SAGT W2_THRO_MAX_0010 | MAX: Ein Thron, drei Stufen und ein Mann mit zwei Zeptern. Der kann sich nicht mal entscheiden, welche Hand er benutzt.
+[  194.2] SAGT W2_THRO_RAM_0020 | RAM: Wer ist das? Ein Besucher? Oder ein Bittsteller? Oder … etwa beides? Oh nein. Das ist zu viel.
+[  202.2] SAGT W2_THRO_HOF_0030 | HOF: Fsssch.
+[  203.9] SAGT W2_THRO_PIX_0040 | PIX: Da liegt eine Katze auf einem Kissen. Auf MEINEM Kissen.
+[  208.7] SAGT W2_THRO_PIX_0040_2 | PIX: Ich habe dieses Kissen bis eben noch nie gesehen, aber ich weiß, dass es meins ist. Das spürt man.
+[  216.9] SAGT W2_THRO_SCH_0050 | SCH: Der Pharao empfängt nur schriftlich, in Hieroglyphen. Alles andere liest er nicht, also kann er nicht, also will er nicht.
+[  227.0] SAGT W2_THRO_SCH_0050_2 | SCH: Das hab ich jetzt nicht gesagt.
+[  229.8] SAGT W2_THRO_MAX_0060 | MAX: Ein Pharao, der nur Bilder liest, und ein Kater, der Eintritt verlangt. Das wird ein langer Nachmittag.
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 62.4 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick @schreiber
+ZIEL @schreiber (Figur „Schreiber“), Klickfläche im Bild x 287–322, y 193–300; gewinnt an 33 von 36 Probestellen (sonst: pixel 3)
+KLICK (305,246) auf: schreiber „Schreiber“
+[  249.3] GESPRÄCH beginnt: Schreiber
+[  249.3] SAGT W2_HIER_MAX_0010 | MAX: Ich muss mit dem Pharao reden.
+[  252.0] SAGT W2_HIER_SCH_0020 | SCH: Dann schreib ihm. Vier Zeichen, ein Satz. Hier ist die Bildtafel mit sechzehn Kacheln. Mehr Zeichen hat der Pharao nie gelernt.
+[  262.5] INVENTAR + bildtafel (Max)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 24.7 s
+> warte
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0100
+[  267.7] OPTION [0100] „Ich überlege noch.“ angeklickt bei (320,311)
+[  268.0] SAGT W2_HIER_MAX_0100 | MAX: Ich überlege noch.
+[  269.9] SAGT W2_HIER_SCH_0110 | SCH: Überleg schnell. Der Pharao überlegt nämlich auch, und zwar seit elf Jahren.
+[  276.4] GESPRÄCH endet: Schreiber
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 10.0 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> rklick @inschrift
+ZIEL @inschrift (Hotspot „Inschrift“), Klickfläche im Bild x 440–525, y 80–225; gewinnt an 36 von 36 Probestellen
+RKLICK (482,152) auf: inschrift „Inschrift“
+[  284.8] SAGT W2_THRO_PIX_0290 | PIX: Eine Grammatik, in der das Essen ein Mund ist.
+[  288.7] SAGT W2_THRO_PIX_0290_2 | PIX: Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt.
+[  294.6] ZUSTAND NAHANSICHT_hieroglyphen_grammatik
+LAGE ueberlagerung:nahansicht | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 17.8 s
+> knopf X
+KLICK Knopf „X“ bei (618,19)
+[  297.0] SAGT W2_THRO_MAX_0280 | MAX: Erst, wer handelt. Dann, wem er dient. Dann, wen er bittet. Zuletzt die Tat als Körperteil: Ohr für Gehör, Mund für Brot, Hand für Gold.
+LAGE text | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> warte
+[  309.1] SAGT W2_THRO_PIX_0290 | PIX: Eine Grammatik, in der das Essen ein Mund ist.
+[  313.1] SAGT W2_THRO_PIX_0290_2 | PIX: Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt.
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 21.2 s
+> klick inv:bildtafel
+GEGENSTAND bildtafel „Bildtafel“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Bildtafel
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | Dauer 0.8 s
+> klick @schreiber
+ZIEL @schreiber (Figur „Schreiber“), Klickfläche im Bild x 287–322, y 193–300; gewinnt an 36 von 36 Probestellen
+KLICK (305,246) auf: schreiber „Schreiber“
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 6.5 s
+> option "Mann"
+[  327.0] OPTION [0] „Mann“ angeklickt bei (316,260)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 1.3 s
+> option "Katze"
+[  328.3] OPTION [1] „Katze“ angeklickt bei (316,277)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 1.2 s
+> option "Pharao"
+[  329.6] OPTION [2] „Pharao“ angeklickt bei (316,294)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 1.3 s
+> option "Ohr"
+[  330.9] OPTION [3] „Ohr“ angeklickt bei (316,311)
+[  331.2] SAGT W2_HIER_MAX_0250 | MAX: Mann, Katze, Pharao, Ohr: „Diener der Katze bittet den Pharao um Gehör.“ Das stimmt sogar. Leider.
+[  342.5] SAGT W2_HIER_SCH_0260 | SCH: Grammatisch sauber, inhaltlich seltsam. Ich trag's rein.
+[  347.0] SAGT W2_HIER_PIX_0270 | PIX: „Diener der Katze.“ Ich möchte, dass das auf deinem Hoodie steht, junger Mann.
+[  353.5] SAGT W2_HIER_PIX_0270_2 | PIX: In Gold, auf dem Rücken, damit es jeder lesen kann, der hinter dir hergeht. Also ich.
+[  360.6] SAGT W2_HIER_SCH_0280 | SCH: Der Pharao hat gelesen. Also, ich hab gelesen, und er hat genickt. Er empfängt euch, sobald der Kater euch durchlässt. Viel Glück.
+[  371.2] ZUSTAND W2_R02_A_GELOEST = true
+[  371.2] INVENTAR - bildtafel (Max)
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 42.5 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 0.9 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[  374.4] LÄUFT zum Zeiger, Raumpunkt (5,330)
+LAGE frei | Raum thronsaal_ramses | Max (8,330) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 2.8 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (8,330) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 10–100, y 100–290; gewinnt an 36 von 36 Probestellen
+KLICK (55,195) auf: ausgang_nil_delta „Nil-Delta“
+[  386.3] RAUM nil_delta (vorher thronsaal_ramses)
+[  387.6] GESPEICHERT Platz 15
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 10.7 s
+> warte
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.0 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[  390.2] FIGUR jetzt Pixel
+LAGE frei | Raum nil_delta | Pixel (1175,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.3 s
+> klick 20 320
+KLICK (20,320) auf: nichts (freie Fläche)
+[  391.4] LÄUFT zum Zeiger, Raumpunkt (660,320)
+LAGE frei | Raum nil_delta | Pixel (660,320) Skala 0.95 | Kamera x=340 | Hand: - | Dauer 6.1 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (660,320) Skala 0.95 | Kamera x=340 | Hand: - | Dauer 1.2 s
+> klick 20 320
+KLICK (20,320) auf: nichts (freie Fläche)
+[  398.8] LÄUFT zum Zeiger, Raumpunkt (360,320)
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 1.1 s
+> klick @sobek
+ZIEL @sobek (Figur „Sobek“), Klickfläche im Bild x 255–289, y 194–240; gewinnt an 36 von 36 Probestellen
+KLICK (272,217) auf: sobek „Sobek“
+[  410.0] SAGT W2_INV_PIX_0080 | PIX: Ein Krokodil, das sich vor mir verneigt. Das ist das erste vernünftige Reptil, das ich kenne.
+[  417.8] SAGT W2_INV_PIX_0080_2 | PIX: Zugegeben, es ist auch das einzige. Aber es setzt einen sehr hohen Maßstab.
+[  424.2] ZUSTAND W2_SOBEK_FOLGT = true
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 21.9 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 1.1 s
+> portraet max
+KLICK Porträt max (28,28)
+[  427.0] FIGUR jetzt Max
+LAGE frei | Raum nil_delta | Max (434,320) Skala 0.95 | Kamera x=114 | Hand: - | Dauer 1.6 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[  428.4] LÄUFT zum Zeiger, Raumpunkt (744,320)
+LAGE frei | Raum nil_delta | Max (744,320) Skala 0.95 | Kamera x=424 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum nil_delta | Max (744,320) Skala 0.95 | Kamera x=424 | Hand: - | Dauer 1.0 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[  432.7] LÄUFT zum Zeiger, Raumpunkt (1054,320)
+LAGE frei | Raum nil_delta | Max (1054,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 3.2 s
+> warte
+LAGE frei | Raum nil_delta | Max (1054,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 0.9 s
+> klick @sandweg
+ZIEL @sandweg (Ausgang „Sandweg“), Klickfläche im Bild x 590–640, y 250–356; gewinnt an 36 von 36 Probestellen
+KLICK (615,303) auf: sandweg „Sandweg“
+[  445.6] RAUM thronsaal_ramses (vorher nil_delta)
+[  446.8] GESPEICHERT Platz 16
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 11.4 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[  449.5] FIGUR jetzt Pixel
+LAGE frei | Raum thronsaal_ramses | Pixel (105,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick 620 330
+KLICK (620,330) auf: nichts (freie Fläche)
+[  450.8] LÄUFT zum Zeiger, Raumpunkt (620,330)
+LAGE frei | Raum thronsaal_ramses | Pixel (620,330) Skala 0.94 | Kamera x=300 | Hand: - | Dauer 6.1 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (620,330) Skala 0.94 | Kamera x=300 | Hand: - | Dauer 1.2 s
+> klick 620 330
+KLICK (620,330) auf: nichts (freie Fläche)
+[  458.1] LÄUFT zum Zeiger, Raumpunkt (920,330)
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 1.3 s
+> klick @hofkater
+ZIEL @hofkater (Figur „Hofkater“), Klickfläche im Bild x 152–187, y 238–298; gewinnt an 36 von 36 Probestellen
+KLICK (170,268) auf: hofkater „Hofkater“
+[  469.2] SAGT W2_DUEL_PIX_0040 | PIX: Verzeihung. Du sitzt auf meinem Kissen.
+[  472.6] SAGT W2_DUEL_HOF_0050 | HOF: Ich sitze auf dem Kissen des Hofes. Du bist eine Hauskatze mit Elektronik am Hals.
+[  479.5] SAGT W2_DUEL_PIX_0060 | PIX: Ich bin ein Gott, du Sofakissenbewohner. Das Krokodil hat sich vor mir verneigt, der Fährmann hat sich verneigt,
+[  488.9] SAGT W2_DUEL_PIX_0060_2 | PIX: und ein Grashalm am Ufer hat sich, wenn ich mich recht erinnere, ebenfalls verneigt. Es war windstill.
+[  497.4] SAGT W2_DUEL_HOF_0070 | HOF: Ein Gott hat eine Opfergabe, ein Gefolge und ein Wunder. Ich habe eine Opfergabe und ein Gefolge. Du hast einen Jungen mit Sand im Schuh.
+[  509.9] SAGT W2_DUEL_PIX_0080 | PIX: Dann zählen wir Verbeugungen, hier und jetzt, vor dem Thron. Wer mehr bekommt, bekommt das Kissen.
+[  517.8] SAGT W2_DUEL_PIX_0080_2 | PIX: Und das Ohr.
+[  519.6] SAGT W2_DUEL_PIX_0080_3 | PIX: Ich meine, den Ohrring. Ich meine, das Kissen. Du hast genau verstanden, was ich meine.
+[  526.9] SAGT W2_DUEL_MAX_0090 | MAX: Ein Duell zwischen zwei Katern um ein Kissen. Ich hab schon Realityshows gesehen, bei denen es um weniger ging, aber nicht viele.
+[  537.6] SAGT W2_DUEL_MAX_0100 | MAX: Opfergabe, Gefolge, Wunder. Drei Sachen. Opa würde sagen, das ist eine Einkaufsliste.
+[  544.8] ZUSTAND W2_DUELL = true
+[  544.8] SAGT W2_DUEL_MAX_0170 | MAX: Sobek kriecht durch den Thronsaal, immer hinter Pixel her. Ein sehr langer, sehr grüner Fan.
+[  552.5] SAGT W2_DUEL_HOF_0180 | HOF: Ein Krokodil. Als Gefolge. Das ist … das ist unfair. Das ist einfach nur unfair.
+[  559.3] SAGT W2_DUEL_PIX_0190 | PIX: Das, mein Lieber, ist ein Gefolge mit Zähnen.
+[  563.3] SAGT W2_DUEL_PIX_0190_2 | PIX: Deine Wedler haben Wedel. Mein Gefolge hat zweiundsechzig Zähne und eine sehr kurze Geduld. Ich habe nachgezählt.
+[  572.6] SAGT W2_DUEL_SOB_0200 | SOB: (glückliches Schnauben)
+[  574.8] ZUSTAND W2_DUELL_GEFOLGE = true
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 112.8 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 1.0 s
+> portraet max
+KLICK Porträt max (28,28)
+[  577.4] FIGUR jetzt Max
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 1.6 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 1.1 s
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: Oberfläche Gegenstand Thunfischdose
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: thunfischdose | Dauer 2.5 s
+> klick @hofkater
+ZIEL @hofkater (Figur „Hofkater“), Klickfläche im Bild x 236–270, y 238–298; gewinnt an 36 von 36 Probestellen
+KLICK (253,268) auf: hofkater „Hofkater“
+[  588.4] SAGT W2_DUEL_MAX_0130 | MAX: Hier, bitte schön. Eine Dose, silbern, glänzend und leer. Unsere Opfergabe.
+[  594.6] SAGT W2_DUEL_HOF_0140 | HOF: Leer.
+[  596.3] SAGT W2_DUEL_PIX_0150 | PIX: Leer ist eine Frage der Haltung. Sie glänzt, mein Lieber.
+[  601.3] SAGT W2_DUEL_PIX_0150_2 | PIX: Deine Datteln dagegen glänzen nicht. Sie kleben bloß, und Kleben ist keine Ausstrahlung.
+[  608.8] SAGT W2_DUEL_PIX_0160 | PIX: Der Gott behält seine Opfergabe selbstverständlich. Das ist ein göttliches Vorrecht, und ich nehme es sehr ernst.
+[  618.4] ZUSTAND W2_DUELL_OPFER = true
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 37.3 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 1.1 s
+> klick inv:kaugummi
+GEGENSTAND kaugummi „Kaugummi“ in der Leiste bei (399,24)
+KLICK (399,24) auf: Oberfläche Gegenstand Kaugummi
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: kaugummi | Dauer 2.5 s
+> klick inv:kaugummi
+GEGENSTAND kaugummi „Kaugummi“ in der Leiste bei (399,24)
+KLICK (399,24) auf: Oberfläche Gegenstand Kaugummi
+[  623.5] SAGT W2_DUEL_MAX_0220 | MAX: Okay. Ein Wunder, bitte sehr.
+[  626.4] SAGT W2_DUEL_NAR_0230 | NAR: Max kaut. Eine rosa Blase wächst, löst sich, steigt auf und schwebt leuchtend unter die Decke.
+[  633.7] SAGT W2_DUEL_HOF_0240 | HOF: Eine kleine Sonne. Rosa. Sie schwebt. Ich … ich habe keine Sonne.
+[  639.1] INVENTAR - kaugummi (Max)
+[  640.2] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt", "leuchtet", "sonne"]
+[  640.2] SAGT W2_DUEL_RAM_0270 | RAM: Ein Wunder! Oder ein Unfall! Oder … nein. Ein Wunder. Ich habe mich entschieden. Fast.
+[  647.5] ZUSTAND W2_DUELL_WUNDER = true
+[  647.5] SAGT W2_DUEL_NAR_0280 | NAR: Schreiber, Fächerwedler, Diener und Sobek verneigen sich vor Pixel. Der Hofkater zählt nach. Dreimal.
+[  658.3] SAGT W2_DUEL_HOF_0290 | HOF: Drei zu zwei. Ich gratuliere nicht, ich gehe. Das Kissen ist sowieso durchgelegen.
+[  665.3] SAGT W2_DUEL_PIX_0300 | PIX: Hat er eben gesagt, es sei durchgelegen?
+[  668.9] SAGT W2_DUEL_PIX_0300_2 | PIX: Es ist nicht durchgelegen. Es ist perfekt, es hat genau die richtige Kuhle, und es ist meins.
+[  676.7] SAGT W2_DUEL_PIX_0300_3 | PIX: Ich bin ein Gott. Götter liegen nicht durch. Sie liegen ein.
+[  681.7] SAGT W2_DUEL_MAX_0310 | MAX: Drei zu zwei. Der Grashalm hätte den Unterschied gemacht.
+[  686.6] SAGT W2_DUEL_PIX_0320 | PIX: Ich möchte etwas festhalten: Ab heute kein Dosenfutter mehr. Götter essen frisch.
+[  693.5] SAGT W2_DUEL_PIX_0320_2 | PIX: Mit einer Ausnahme, und zwar Thunfisch. Thunfisch ist immer eine Ausnahme.
+[  699.8] SAGT W2_DUEL_PIX_0320_3 | PIX: Das ist kein Widerspruch. Das ist Theologie.
+[  703.9] ZUSTAND W2_R02_B_GELOEST = true
+[  703.9] SAGT W2_AUDI_RAM_0010 | RAM: Der Diener der Katze. Und die Katze. Tretet näher. Oder bleibt stehen. Nein, näher. Ja. Genau da.
+[  712.2] SAGT W2_AUDI_MAX_0020 | MAX: Hi. Ich bräuchte den Goldenen Sack Pharaonenkorn, bitte.
+[  717.1] SAGT W2_AUDI_RAM_0030 | RAM: Den Sack? Mein Volk würde mich auslachen. Es lacht mich schon aus. Es sagt, ich könne mich nicht entscheiden.
+[  726.2] SAGT W2_AUDI_RAM_0030_2 | RAM: Das ist … teilweise … möglicherweise …
+[  729.7] SAGT W2_AUDI_PIX_0040 | PIX: Er ist mit dem Satz noch nicht fertig.
+[  733.2] SAGT W2_AUDI_PIX_0040_2 | PIX: Ich hole mir in der Zwischenzeit etwas aus der Küche und komme wieder, bevor er beim Verb angekommen ist.
+[  742.0] SAGT W2_AUDI_RAM_0050 | RAM: Wahr! Teilweise wahr. Ich brauche Ansehen, und Ansehen bekommt man nur durch einen Sieg. In Olympia, im Fünfkampf. Alle fünf.
+[  752.3] SAGT W2_AUDI_MAX_0060 | MAX: Ich soll also Sport machen. Fünf verschiedene Sorten.
+[  756.9] SAGT W2_AUDI_RAM_0070 | RAM: Du gewinnst für Ägypten, mein Volk jubelt, und ich gebe dir den Sack. Vielleicht. Nein. Ganz sicher. Vermutlich.
+[  766.4] SAGT W2_AUDI_MAX_0080 | MAX: Ich hab noch nie was gewonnen, bei dem man schwitzen muss.
+[  771.4] SAGT W2_AUDI_PIX_0090 | PIX: Er hat noch nie etwas gewonnen, Punkt.
+[  774.9] SAGT W2_AUDI_PIX_0090_2 | PIX: Ausgenommen einen Streit mit dem Router, und selbst den hat der Router gewonnen.
+[  781.6] SAGT W2_AUDI_MAX_0095 | MAX: Der Router hat geschummelt. Der hat einfach aufgehört zu blinken, als ich recht hatte.
+[  788.9] SAGT W2_AUDI_RAM_0100 | RAM: Die Spiele beginnen, sobald du einen Startpass hast. Den gibt es in Olympia, im Büro. Glaube ich. Oder doch nicht. Ich weiß es nicht.
+[  799.7] SAGT W2_AUDI_MAX_0110 | MAX: Sport. Freiwillig. Die spinnen, die Griechen.
+[  803.7] ZUSTAND W2_AUDIENZ = true
+[  803.9] ZEITÜBERSCHREITUNG nach 180 Spielsekunden: in_room=true playing_queue=false in_szene=0 G.blocked=false dialog=- clicked=- laeuft=false zuletzt gesagt=W2_AUDI_MAX_0110
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 180.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (836,330) Skala 0.94 | Kamera x=517 | Hand: - | Dauer 1.4 s
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[  806.7] LÄUFT zum Zeiger, Raumpunkt (1146,330)
+LAGE frei | Raum thronsaal_ramses | Max (1146,330) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (1146,330) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.1 s
+> klick @tuer_zur_kueche
+ZIEL @tuer_zur_kueche (Ausgang „Tür zur Küche“), Klickfläche im Bild x 555–635, y 80–300; gewinnt an 36 von 36 Probestellen
+KLICK (595,190) auf: tuer_zur_kueche „Tür zur Küche“
+[  819.5] ZUSTAND BESUCHT_palastkueche
+[  819.9] RAUM palastkueche (vorher thronsaal_ramses)
+[  821.1] GESPEICHERT Platz 14
+[  821.1] ZUSTAND W2_BESUCHT_PALASTKUECHE = true
+[  821.1] SAGT W2_KUCH_PIX_0010 | PIX: Brot. Zwiebeln. Datteln. Fett. Rauch.
+[  824.7] SAGT W2_KUCH_PIX_0010_2 | PIX: Ich bin zu Hause. Ich war zwar noch nie in meinem Leben hier,
+[  829.9] SAGT W2_KUCH_PIX_0010_3 | PIX: aber genau so muss es sich anfühlen, wenn man nach einer langen Reise endlich heimkehrt.
+LAGE frei | Raum palastkueche | Max (70,290) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 27.2 s
+> warte
+LAGE frei | Raum palastkueche | Max (70,290) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> klick @nebet
+ZIEL @nebet (Figur „Nebet“), Klickfläche im Bild x 388–427, y 105–262; gewinnt an 36 von 36 Probestellen
+KLICK (408,183) auf: nebet „Nebet“
+[  847.7] GESPRÄCH beginnt: Nebet
+[  847.7] SAGT W2_KUCH_MAX_0140 | MAX: Hallo. Ich bräuchte etwas Öl, wenn das geht.
+[  851.4] SAGT W2_KUCH_NEB_0150 | NEB: Jeder braucht Öl! Der Pharao braucht Öl, die Wedler brauchen Öl, und der Kater braucht Öl, wenn man ihn ansieht.
+[  860.7] SAGT W2_KUCH_NEB_0150_2 | NEB: Was gibst du mir dafür?
+LAGE menue | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 25.1 s
+> warte
+LAGE menue | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0250
+[  865.9] OPTION [0250] „Ich komm wieder.“ angeklickt bei (320,328)
+[  866.2] SAGT W2_KUCH_MAX_0250 | MAX: Ich komm wieder.
+[  868.2] SAGT W2_KUCH_NEB_0260 | NEB: Dann komm mit etwas Neuem. Oder gar nicht.
+[  872.0] GESPRÄCH endet: Nebet
+LAGE frei | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 7.6 s
+> warte
+LAGE frei | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> klick @brot
+ZIEL @brot (Prop „Brot“), Klickfläche im Bild x 245–280, y 158–175; gewinnt an 36 von 36 Probestellen
+KLICK (262,166) auf: brot „Brot“
+[  882.6] SAGT W2_KUCH_MAX_0330 | MAX: Ein Fladen. Flach, rund, warm. Pixel hat schon zweimal draufgeguckt.
+[  888.4] INVENTAR + brot (Max)
+LAGE frei | Raum palastkueche | Max (262,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 17.5 s
+> warte
+LAGE frei | Raum palastkueche | Max (262,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @datteln
+ZIEL @datteln (Prop „Datteln“), Klickfläche im Bild x 330–362, y 158–173; gewinnt an 36 von 36 Probestellen
+KLICK (346,165) auf: datteln „Datteln“
+[  901.0] SAGT W2_KUCH_MAX_0340 | MAX: Datteln, klebrig, süß und voller Kerne. Die Natur hat Süßigkeiten erfunden und vergessen, die Kerne rauszunehmen.
+[  910.4] INVENTAR + datteln (Max)
+LAGE frei | Raum palastkueche | Max (345,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 21.1 s
+> warte
+LAGE frei | Raum palastkueche | Max (345,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @zwiebel
+ZIEL @zwiebel (Prop „Zwiebel“), Klickfläche im Bild x 298–326, y 160–176; gewinnt an 36 von 36 Probestellen
+KLICK (312,168) auf: zwiebel „Zwiebel“
+[  924.8] SAGT W2_KUCH_MAX_0350 | MAX: Eine Zwiebel. Die einzige Zutat, die sich wehrt.
+[  929.0] INVENTAR + zwiebel (Max)
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 17.3 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:datteln
+GEGENSTAND datteln „Datteln“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Datteln
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: datteln | Dauer 2.9 s
+> klick inv:brot
+GEGENSTAND brot „Brot“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Brot
+[  937.6] SAGT W2_KUCH_MAX_0360 | MAX: Brot mit Datteln. Das sieht aus wie ein Fehler, den jemand mit voller Absicht gemacht hat.
+[  945.6] INVENTAR - brot (Max)
+[  946.5] INVENTAR - datteln (Max)
+[  947.7] ZUSTAND W2_FLADEN = mit Datteln
+[  947.7] INVENTAR + fladen (Max)
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 10.4 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.3 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick inv:zwiebel
+GEGENSTAND zwiebel „Zwiebel“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Zwiebel
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: zwiebel | Dauer 3.3 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Fladen
+[  958.2] SAGT W2_KUCH_MAX_0370 | MAX: Und Zwiebeln obendrauf. Pixel sagt, das ist Kunst. Pixel frisst allerdings auch Spinnen.
+[  965.9] INVENTAR - zwiebel (Max)
+[  967.0] ZUSTAND W2_FLADEN = roh
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 10.6 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.9 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Fladen
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: fladen | Dauer 3.3 s
+> klick @lehmoefen
+ZIEL @lehmoefen (Hotspot „Lehmöfen“), Klickfläche im Bild x 100–240, y 155–230; gewinnt an 36 von 36 Probestellen
+KLICK (170,192) auf: lehmoefen „Lehmöfen“
+[  987.8] SAGT W2_KUCH_MAX_0380 | MAX: Ab in den Ofen. Und jetzt warten, ohne Fortschrittsbalken und ohne Ahnung, wie lange.
+[  994.9] SAGT W2_KUCH_PIX_0390 | PIX: Es knackt. Hörst du das? Das ist Kruste, die gerade entsteht.
+[ 1000.4] SAGT W2_KUCH_PIX_0390_2 | PIX: Es ist das schönste Geräusch der Welt, gleich nach dem Geräusch eines Dosenöffners.
+[ 1007.5] ZUSTAND W2_FLADEN = mit Kruste
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 30.5 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.7 s
+> warte
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Fladen
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: fladen | Dauer 3.2 s
+> klick @nebet
+ZIEL @nebet (Figur „Nebet“), Klickfläche im Bild x 388–427, y 105–262; gewinnt an 36 von 36 Probestellen
+KLICK (408,183) auf: nebet „Nebet“
+[ 1027.6] SAGT W2_KUCH_MAX_0400 | MAX: Hier, bitte. Ein Dattel-Zwiebel-Fladen nach einem Rezept vom Kater.
+[ 1036.4] SAGT W2_KUCH_NEB_0410 | NEB: Süß, scharf und knusprig. Und das Rezept ist von einer Katze! Das ist Fusion in Reinform. Der ganze Krug gehört dir.
+[ 1045.7] SAGT W2_KUCH_PIX_0420 | PIX: Ich bekomme nichts davon ab? Nicht einmal einen Krümel? Ich habe es erfunden.
+[ 1052.4] SAGT W2_KUCH_PIX_0420_2 | PIX: Das ist Diebstahl geistigen Eigentums. Mit Kruste.
+[ 1057.2] INVENTAR - fladen (Max)
+[ 1058.3] INVENTAR + olivenoel (Max)
+[ 1060.8] ZUSTAND W2_R04_GELOEST = true
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 42.4 s
+> warte
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @ausgang_thronsaal
+ZIEL @ausgang_thronsaal (Ausgang „Thronsaal“), Klickfläche im Bild x 0–80, y 70–230; gewinnt an 36 von 36 Probestellen
+KLICK (40,150) auf: ausgang_thronsaal „Thronsaal“
+[ 1094.3] RAUM thronsaal_ramses (vorher palastkueche)
+[ 1095.6] GESPEICHERT Platz 15
+LAGE frei | Raum thronsaal_ramses | Max (1220,320) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 13.0 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (1220,320) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1098.6] LÄUFT zum Zeiger, Raumpunkt (645,330)
+LAGE frei | Raum thronsaal_ramses | Max (645,330) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 5.6 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (645,330) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 1.5 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1105.8] LÄUFT zum Zeiger, Raumpunkt (330,330)
+LAGE frei | Raum thronsaal_ramses | Max (330,330) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 4.2 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (330,330) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 1.4 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1111.3] LÄUFT zum Zeiger, Raumpunkt (15,330)
+LAGE frei | Raum thronsaal_ramses | Max (14,329) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (14,329) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 10–100, y 100–290; gewinnt an 36 von 36 Probestellen
+KLICK (55,195) auf: ausgang_nil_delta „Nil-Delta“
+[ 1125.7] RAUM nil_delta (vorher thronsaal_ramses)
+[ 1126.8] GESPEICHERT Platz 16
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 13.1 s
+> warte
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.4 s
+> klick @duenenpfad
+ZIEL @duenenpfad (Ausgang „Dünenpfad“), Klickfläche im Bild x 450–570, y 110–200; gewinnt an 36 von 36 Probestellen
+KLICK (510,155) auf: duenenpfad „Dünenpfad“
+[ 1139.3] ZUSTAND BESUCHT_sphinx
+[ 1139.6] RAUM sphinx (vorher nil_delta)
+[ 1140.7] GESPEICHERT Platz 14
+LAGE frei | Raum sphinx | Max (50,300) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 12.5 s
+> warte
+LAGE frei | Raum sphinx | Max (50,300) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick @sphinx_figur
+ZIEL @sphinx_figur (Figur „Sphinx“), Klickfläche im Bild x 424–630, y 19–229; gewinnt an 34 von 36 Probestellen (sonst: nase 1, Oberfläche @TextureButton@17 1)
+KLICK (527,124) auf: sphinx_figur „Sphinx“
+[ 1154.5] GESPRÄCH beginnt: SphinxFigur
+[ 1154.5] SAGT W2_SPHX_MAX_0130 | MAX: Hallo. Du bist die Sphinx, oder?
+[ 1157.4] SAGT W2_SPHX_SPH_0140 | SPH: Ich bin die Sphinx. Ich stelle Rätsel. Stellte. Seit dreihundert Jahren fällt mir keins mehr ein.
+[ 1165.9] SAGT W2_SPHX_SPH_0140_2 | SPH: Und das mit den vier Beinen kennen inzwischen alle.
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 28.2 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.4 s
+> option 0250
+[ 1174.3] OPTION [0250] „Ich stell dir ein Rätsel.“ angeklickt bei (316,347) nach 1 Rollschritten
+[ 1174.6] SAGT W2_SPHX_MAX_0250 | MAX: Ich stell dir ein Rätsel.
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 5.0 s
+> option "Handy"
+[ 1178.9] OPTION [0] „Handy“ angeklickt bei (320,260)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.1 s
+> option 1
+[ 1181.1] OPTION [0] „„Es stirbt bei drei Prozent““ angeklickt bei (320,260)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 1
+[ 1183.0] OPTION [0] „„Es klingelt, wenn jemand dich will““ angeklickt bei (320,260)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 2.2 s
+> option 1
+[ 1185.2] OPTION [0] „„Es leuchtet im Dunkeln, aber nur kurz““ angeklickt bei (320,287)
+[ 1185.8] SAGT W2_SPHX_SPH_0450 | SPH: Es klingelt, es leuchtet, es stirbt bei drei Prozent. Ein Tier? Ein Stern? Ein kranker Stern? Ich … ich weiß es nicht.
+[ 1195.7] SAGT W2_SPHX_SPH_0480 | SPH: Dreihundert Jahre, und dann schlägt mich ein Junge im Hoodie. Nimm die Rolle. Nimm sie, bevor ich weine. Stein weint schlecht.
+[ 1206.3] INVENTAR + schriftrolle (Max)
+[ 1208.7] ZUSTAND W2_R08_GELOEST = true
+[ 1208.7] ZUSTAND W2_KONTER = [1, 2, 3]
+[ 1208.7] SAGT W2_SPHX_MAX_0490 | MAX: Ein Handy.
+[ 1210.3] SAGT W2_SPHX_SPH_0520 | SPH: Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf.
+[ 1218.6] SAGT W2_SPHX_PIX_0530 | PIX: Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. Oder mit Kaugummi.
+[ 1226.9] SAGT W2_SPHX_PIX_0530_2 | PIX: Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 49.4 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 1.5 s
+> option 0230
+[ 1236.1] OPTION [0230] „Ich überleg mir was.“ angeklickt bei (320,328)
+[ 1236.5] SAGT W2_SPHX_MAX_0230 | MAX: Ich überleg mir was.
+[ 1238.8] SAGT W2_SPHX_SPH_0240 | SPH: Das sagen alle, und dann kommen sie nie wieder. Ich warte trotzdem. Ich bin aus Stein, ich kann nichts anderes.
+[ 1248.2] GESPRÄCH endet: SphinxFigur
+LAGE frei | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 13.8 s
+> warte
+LAGE frei | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 0–50, y 140–280; gewinnt an 36 von 36 Probestellen
+KLICK (25,210) auf: ausgang_nil_delta „Nil-Delta“
+[ 1263.7] RAUM nil_delta (vorher sphinx)
+[ 1264.9] GESPEICHERT Platz 15
+LAGE frei | Raum nil_delta | Max (1150,268) Skala 0.87 | Kamera x=640 | Hand: - | Dauer 15.5 s
+> warte
+LAGE frei | Raum nil_delta | Max (1150,268) Skala 0.87 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1268.4] LÄUFT zum Zeiger, Raumpunkt (645,320)
+LAGE frei | Raum nil_delta | Max (645,320) Skala 0.95 | Kamera x=325 | Hand: - | Dauer 4.9 s
+> warte
+LAGE frei | Raum nil_delta | Max (645,320) Skala 0.95 | Kamera x=325 | Hand: - | Dauer 1.9 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1275.2] LÄUFT zum Zeiger, Raumpunkt (330,320)
+LAGE frei | Raum nil_delta | Max (330,319) Skala 0.95 | Kamera x=10 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum nil_delta | Max (330,319) Skala 0.95 | Kamera x=10 | Hand: - | Dauer 1.6 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1280.6] LÄUFT zum Zeiger, Raumpunkt (15,320)
+LAGE frei | Raum nil_delta | Max (15,320) Skala 0.95 | Kamera x=0 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum nil_delta | Max (15,320) Skala 0.95 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–160, y 205–280; gewinnt an 31 von 36 Probestellen (sonst: faehrtafel 5)
+KLICK (80,242) auf: faehre „Fähre“
+[ 1293.4] ZUSTAND W2_FLUSSKARTE_ZWEITES = true
+[ 1293.4] SAGT W2_FAHR_MAX_0015 | MAX: Ägypten, Olympia, Syrakus. Die Linie heißt bestimmt „Zeitreise-Express“. Oder ganz langweilig „Linie 1“.
+LAGE menue | Raum nil_delta | Max (120,300) Skala 0.92 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 19.0 s
+> option "Fährsteg Olympia"
+[ 1304.3] OPTION [0] „Fährsteg Olympia“ angeklickt bei (316,321)
+[ 1305.7] ZUSTAND W2_ZEITLOS_HANDY = true
+[ 1305.7] ZUSTAND W2_FAHRT_OLYMPIA = true
+[ 1308.0] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 1313.3] SAGT W2_FAHR_PIX_0070 | PIX: Ich hasse Zeitreisen, das habe ich deinem Großvater bereits mitgeteilt.
+[ 1319.7] SAGT W2_FAHR_PIX_0070_2 | PIX: Zeitreisen auf dem Wasser hasse ich noch mehr, weil Wasser grundsätzlich nass ist.
+[ 1326.8] SAGT W2_FAHR_PIX_0070_3 | PIX: Und Zeitreisen auf dem Wasser mit Krokodil hasse ich am allermeisten. Glaube ich. Er sieht mich so ergeben an.
+[ 1336.2] SAGT W2_FAHR_SOB_0080 | SOB: (zufriedenes Grollen)
+[ 1338.5] SAGT W2_FAHR_MAX_0240 | MAX: Das Handy bleibt bei drei Prozent. Nicht mal viertausend Jahre kriegen das Ding geladen.
+[ 1345.9] SAGT W2_FAHR_FAE_0040 | FAE: Hundertzwölf Jahre bis Olympia. Für euch zwei sind es zwei Minuten. Die Rechnung macht der Fluss, nicht ich.
+[ 1355.0] SAGT W2_FAHR_FAE_0280 | FAE: Olympia. Aussteigen, wer Sport mag. Ich bleib sitzen.
+[ 1359.8] ZUSTAND W2_FAEHRE_STEG = faehrsteg_olympia
+[ 1359.8] ZUSTAND W2_FAHRTEN = 1
+[ 1361.2] ZUSTAND BESUCHT_faehrsteg_olympia
+[ 1361.5] RAUM faehrsteg_olympia (vorher nil_delta)
+[ 1362.8] GESPEICHERT Platz 16
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 60.4 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @weg_zur_agora
+ZIEL @weg_zur_agora (Ausgang „Weg zur Agora“), Klickfläche im Bild x 560–640, y 110–260; gewinnt an 36 von 36 Probestellen
+KLICK (600,185) auf: weg_zur_agora „Weg zur Agora“
+[ 1378.9] ZUSTAND BESUCHT_agora
+[ 1379.4] RAUM agora (vorher faehrsteg_olympia)
+[ 1380.5] GESPEICHERT Platz 14
+[ 1380.5] ZUSTAND W2_BESUCHT_AGORA = true
+[ 1380.5] SAGT W2_AGOR_MAX_0010 | MAX: Ein Marktplatz, auf dem alle gleichzeitig reden und keiner zuhört. Ich bin quasi in einem Kommentarbereich gelandet.
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 26.2 s
+> warte
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.7 s
+> klick @menge
+ZIEL @menge (Hotspot „Menge“), Klickfläche im Bild x -40–300, y 180–240; gewinnt an 10 von 31 Probestellen (sonst: cicero 5, rednerpult 11, hohe_saeule_mit_adler 5)
+KLICK (32,186) auf: menge „Menge“
+[ 1405.3] GESPRÄCH beginnt: Grieche
+[ 1405.3] SAGT W2_AGOR_MAX_0390 | MAX: Was ist denn hier los?
+[ 1407.3] SAGT W2_AGOR_GRI_0400 | GRI: Die Römer! Überall Römer! Sie fotografieren unsere Säulen mit Wachstafeln und fragen, wo das Kolosseum ist!
+[ 1416.5] SAGT W2_AGOR_GRI_0400_2 | GRI: Und was haben wir von denen? Nichts!
+[ 1419.9] SAGT W2_AGOR_GRI_0410 | GRI: Na gut, den Kalender. Und die Fußbodenheizung. Und den Beton. Und die Post.
+[ 1426.6] SAGT W2_AGOR_GRI_0410_2 | GRI: Aber sonst? Was haben wir von denen, außer Kalender, Fußbodenheizung, Beton und Post?
+[ 1434.2] ZUSTAND W2_KONTER = [1, 2, 3, 4]
+LAGE menue | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 42.4 s
+> warte
+LAGE menue | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 1.7 s
+> option 0420
+[ 1438.4] OPTION [0420] „Wie haltet ihr Cicero aus?“ angeklickt bei (320,287)
+[ 1438.9] SAGT UI_OPT_W2_AGOR_GRI_0420 | W2: Wie haltet ihr Cicero aus?
+[ 1441.4] SAGT W2_AGOR_GRI_0420 | GRI: Und wenn einer von denen redet, dann redet er. Stundenlang.
+[ 1446.9] SAGT W2_AGOR_GRI_0420_2 | GRI: Da hilft nur eins: fragen, ob er auch mal Luft holt. Das bringt sie aus dem Takt.
+[ 1454.0] SAGT W2_AGOR_MAX_0650 | MAX: Fragen, ob er auch mal Luft holt. Merk ich mir.
+[ 1458.4] SAGT W2_AGOR_GRI_0660 | GRI: Aber frag nicht zu laut, sonst hält er eine Rede übers Atmen.
+[ 1463.9] ZUSTAND W2_KONTER = [1, 2, 3, 4, 5]
+[ 1463.9] ZUSTAND W2_R09_GELOEST = true
+LAGE menue | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 27.7 s
+> warte
+LAGE menue | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 2.2 s
+> option 0430
+[ 1468.3] OPTION [0430] „Danke für das Gespräch.“ angeklickt bei (320,321)
+[ 1468.7] SAGT W2_AGOR_MAX_0430 | MAX: Danke für das Gespräch.
+[ 1471.2] SAGT W2_AGOR_GRI_0440 | GRI: Und jetzt sag bloß nicht, du bist Römer. Du siehst nicht aus wie ein Römer. Du siehst aus wie jemand, der zu lange drinnen war.
+[ 1481.8] GESPRÄCH endet: Grieche
+LAGE frei | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | Dauer 15.9 s
+> warte
+LAGE frei | Raum agora | Max (770,300) Skala 0.90 | Kamera x=450 | Hand: - | Dauer 1.5 s
+> klick @cicero
+ZIEL @cicero (Figur „Cicero“), Klickfläche im Bild x 291–332, y 66–233; gewinnt an 36 von 36 Probestellen
+KLICK (312,149) auf: cicero „Cicero“
+[ 1494.7] GESPRÄCH beginnt: Cicero
+[ 1494.7] SAGT W2_AGOR_MAX_0230 | MAX: Entschuldigung. Bist du Cicero?
+[ 1499.8] SAGT W2_AGOR_CIC_0240 | CIC: Ich bin Marcus Tullius Cicero. Und bevor du fragst: Ja, ich halte eine Rede, nein, sie ist nicht zu Ende, und ja, du darfst zuhören.
+[ 1510.2] SAGT W2_AGOR_CIC_0240_2 | CIC: Das dürfen alle.
+LAGE menue | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 28.6 s
+> warte
+LAGE menue | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.6 s
+> option 0250
+[ 1515.9] OPTION [0250] „Trittst du auch beim Ringen an?“ angeklickt bei (316,304)
+[ 1516.3] SAGT W2_AGOR_MAX_0250 | MAX: Trittst du auch beim Ringen an?
+[ 1519.2] SAGT W2_AGOR_CIC_0260 | CIC: Beim Rede-Ringen, gewiss. Aber erst, wenn ich gefunden habe, weswegen ich hier bin: das Grab des Archimedes.
+[ 1528.5] SAGT W2_AGOR_CIC_0260_2 | CIC: Ein Grab von genau hundertsiebenunddreißig Jahren, nicht ein Jahr jünger.
+[ 1534.9] SAGT W2_AGOR_MAX_0600 | MAX: Woher weißt du denn so genau, wie alt es ist?
+[ 1538.9] SAGT W2_AGOR_CIC_0610 | CIC: Ich habe es ausgerechnet. Dreimal, mit einer Rede dazwischen. Jedes Mal kamen hundertsiebenunddreißig Jahre heraus. Und eine Erkältung.
+[ 1550.0] ZUSTAND W2_CICERO_FORDERUNG = true
+LAGE menue | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 36.5 s
+> warte
+LAGE menue | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 0340
+[ 1554.4] OPTION [0340] „Ich geh dann mal.“ angeklickt bei (320,311)
+[ 1554.9] SAGT W2_AGOR_MAX_0340 | MAX: Ich geh dann mal.
+[ 1557.0] SAGT W2_AGOR_CIC_0350 | CIC: Wie lange noch, Junge, willst du meine Geduld missbrauchen? Also geh. Ich rede weiter. Ich rede immer weiter.
+[ 1566.2] GESPRÄCH endet: Cicero
+LAGE frei | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | Dauer 13.6 s
+> warte
+LAGE frei | Raum agora | Max (762,270) Skala 0.85 | Kamera x=442 | Hand: - | Dauer 1.5 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1569.7] LÄUFT zum Zeiger, Raumpunkt (447,320)
+LAGE frei | Raum agora | Max (447,320) Skala 0.94 | Kamera x=127 | Hand: - | Dauer 4.3 s
+> warte
+LAGE frei | Raum agora | Max (447,320) Skala 0.94 | Kamera x=127 | Hand: - | Dauer 1.6 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[ 1575.8] FIGUR jetzt Pixel
+LAGE frei | Raum agora | Pixel (535,313) Skala 0.93 | Kamera x=216 | Hand: - | Dauer 2.1 s
+> klick @tonne
+ZIEL @tonne (Hotspot „Tonne“), Klickfläche im Bild x 209–319, y 258–308; gewinnt an 10 von 36 Probestellen (sonst: philosoph 16, max 10)
+KLICK (295,263) auf: tonne „Tonne“
+[ 1585.6] SAGT W2_AGOR_PIX_0480 | PIX: Eine Tonne. Dunkel, eng, und sie riecht nach Mensch.
+[ 1590.1] SAGT W2_AGOR_PIX_0480_2 | PIX: Ich gehe da jetzt hinein, und ich möchte betonen, dass ich es nicht gern tue.
+[ 1596.8] SAGT W2_AGOR_PIX_0480_3 | PIX: Ich tue es, weil dieser Mann Dinge sagt, die ich unbedingt lernen möchte.
+[ 1603.2] SAGT W2_AGOR_PHI_0490 | PHI: Eine Katze! Endlich jemand, der nichts will und nichts tut! Komm rein. Ich zeig dir, wie man Menschen beleidigt. Lektion eins: Augenkontakt.
+[ 1614.2] SAGT W2_AGOR_NAR_0500 | NAR: Aus der Tonne dringt Geschimpfe, dann Gelächter, dann Geschimpfe. Nach einer Weile kommt Pixel heraus, mit sehr hoch getragenem Kopf.
+[ 1622.0] SAGT W2_AGOR_PIX_0510 | PIX: Ich habe zwei Dinge gelernt.
+[ 1624.5] SAGT W2_AGOR_PIX_0510_2 | PIX: Erstens: „Du redest wie einer, der sich selbst zuhört, weil es sonst keiner tut.“
+[ 1631.5] SAGT W2_AGOR_PIX_0510_3 | PIX: Zweitens: „Deine Toga hat mehr Falten als dein Argument.“ Ich bin bereit für alles.
+[ 1638.8] SAGT W2_AGOR_MAX_0520 | MAX: Ein Kater kommt aus einer Tonne und ist noch arroganter als vorher. Ich wusste nicht, dass das überhaupt geht.
+[ 1648.4] SAGT W2_AGOR_PHI_0530 | PHI: Die Katze versteht mehr als du! Die Katze versteht mehr als Cicero! Und jetzt: aus der Sonne!
+[ 1656.3] ZUSTAND W2_KONTER = [1, 2, 3, 4, 5, 6, 7]
+LAGE frei | Raum agora | Pixel (535,313) Skala 0.93 | Kamera x=216 | Hand: - | Dauer 80.7 s
+> warte
+LAGE frei | Raum agora | Pixel (535,313) Skala 0.93 | Kamera x=216 | Hand: - | Dauer 1.6 s
+> portraet max
+KLICK Porträt max (28,28)
+[ 1660.2] FIGUR jetzt Max
+LAGE frei | Raum agora | Max (447,320) Skala 0.94 | Kamera x=127 | Hand: - | Dauer 1.9 s
+> klick @tuer_zum_startbuero
+ZIEL @tuer_zum_startbuero (Ausgang „Startbüro“), Klickfläche im Bild x 263–313, y 175–260; gewinnt an 36 von 36 Probestellen
+KLICK (288,217) auf: tuer_zum_startbuero „Startbüro“
+[ 1671.3] ZUSTAND BESUCHT_startbuero
+[ 1671.6] RAUM startbuero (vorher agora)
+[ 1672.8] GESPEICHERT Platz 15
+[ 1672.8] ZUSTAND W2_BESUCHT_STARTBUERO = true
+[ 1672.8] SAGT W2_BUER_MAX_0010 | MAX: Zwei Schalter, ein Berg Formulare und eine Bank voller Leute, die aussehen, als wären sie hier geboren. Eindeutig ein Amt.
+[ 1683.1] SAGT W2_BUER_PIX_0020 | PIX: Staub, Langeweile und Sonnenstrahlen. Das ist, mit Verlaub, ein vollkommener Schlafplatz.
+[ 1690.8] SAGT W2_BUER_PIX_0020_2 | PIX: Ich verstehe die Leute auf der Bank. Ich beneide sie sogar ein wenig.
+LAGE frei | Raum startbuero | Max (110,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 37.2 s
+> warte
+LAGE frei | Raum startbuero | Max (110,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @leeres_formular
+ZIEL @leeres_formular (Prop „Leeres Formular“), Klickfläche im Bild x 570–600, y 255–275; gewinnt an 36 von 36 Probestellen
+KLICK (585,265) auf: leeres_formular „Leeres Formular“
+[ 1713.3] SAGT W2_BUER_MAX_0060 | MAX: Ein leeres Formular, ganz unten im Stapel. Das ist das einzige, das noch keiner ausgefüllt hat.
+[ 1721.3] INVENTAR + leeres_formular (Max)
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 24.8 s
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick inv:kugelschreiber
+GEGENSTAND kugelschreiber „Kugelschreiber“ in der Leiste bei (399,24)
+KLICK (399,24) auf: staub „Staub“, Oberfläche Gegenstand Kugelschreiber
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: kugelschreiber | Dauer 2.8 s
+> klick inv:leeres_formular
+GEGENSTAND leeres_formular „Leeres Formular“ in der Leiste bei (516,24)
+KLICK (516,24) auf: staub „Staub“, Oberfläche Gegenstand LeeresFormular
+[ 1730.3] SAGT W2_BUER_MAX_0370 | MAX: Ein Formular und ein Kugelschreiber, der ohne Tintenfass schreibt. Ich schreib jetzt ein Rundschreiben, von oben. Oben bin jetzt ich.
+[ 1741.3] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt", "leuchtet", "sonne", "schreibt"]
+[ 1741.3] SAGT W2_BUER_MAX_0380 | MAX: „Rundschreiben. Ab sofort gibt es Startpass und Bürgerschein nur gegen Passierschein Vier-Strich-Ypsilon.“
+[ 1750.5] ZUSTAND W2_RUNDSCHREIBEN = mit Kugelschreiber
+[ 1750.5] INVENTAR + rundschreiben (Max)
+[ 1752.7] ZUSTAND W2_R03_A_GELOEST = true
+[ 1752.7] INVENTAR - kugelschreiber (Max)
+[ 1753.9] INVENTAR - leeres_formular (Max)
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 24.3 s
+> warte 4
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 5.7 s
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:rundschreiben
+GEGENSTAND rundschreiben „Rundschreiben“ in der Leiste bei (462,24)
+KLICK (462,24) auf: staub „Staub“, Oberfläche Gegenstand Rundschreiben
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: rundschreiben | Dauer 3.6 s
+> klick @beamter_1
+ZIEL @beamter_1 (Figur „Beamter 1“), Klickfläche im Bild x 239–271, y 95–213; gewinnt an 36 von 36 Probestellen
+KLICK (255,154) auf: beamter_1 „Beamter 1“
+[ 1772.3] SAGT W2_BUER_MAX_0450 | MAX: Hier. Ein neues Rundschreiben, von oben.
+[ 1776.1] SAGT W2_BUER_BE2_0460 | BE2: Ein Rundschreiben. Ein neues. Es gilt sofort. Es verlangt … einen Passierschein Vier-Strich-Ypsilon.
+[ 1789.5] SAGT W2_BUER_BE1_0470 | BE1: Den gibt es nicht.
+[ 1791.5] SAGT W2_BUER_BE2_0480 | BE2: Den gibt es nicht! Aber wir müssen ihn verlangen! Wir müssen etwas verlangen, das es nicht gibt! Das ist … das ist das Ende!
+[ 1801.9] SAGT W2_BUER_BE1_0490 | BE1: Stempel alles. Alles! Startpass, Bürgerschein, Passierschein. Damit er geht. Damit er nie wiederkommt.
+[ 1810.6] SAGT W2_BUER_NAR_0500 | NAR: Beamter 2 stempelt. Tische, Rollen, die Bank, den Mann mit dem Bart. Dann Max' Formular. Dreimal.
+[ 1822.4] SAGT W2_BUER_BE2_0510 | BE2: Startpass. Bürgerschein. Passierschein Vier-Strich-Ypsilon, hiermit erfunden und sofort ungültig. Und jetzt geh. Bitte.
+[ 1832.4] INVENTAR - rundschreiben (Max)
+[ 1833.6] INVENTAR + startpass (Max)
+[ 1836.2] ZUSTAND W2_R03_B_GELOEST = true
+[ 1836.2] ZUSTAND W2_HERMES_IM_BUERO = true
+[ 1838.2] SAGT W2_BUER_MAX_0600 | MAX: Hermes, hast du zufällig Schuhe für den Lauf?
+[ 1842.1] SAGT W2_BUER_HER_0610 | HER: Meine Sandalen? Klar, nimm sie! Die wollen sowieso immer weg. Schnür sie gut, sonst sind sie vor dir im Ziel. Oder in Ägypten.
+[ 1852.6] INVENTAR + sandalen (Max)
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 91.7 s
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick inv:olivenoel
+GEGENSTAND olivenoel „Olivenöl“ in der Leiste bei (384,24)
+KLICK (384,24) auf: staub „Staub“, Oberfläche Gegenstand Olivenoel
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: olivenoel | Dauer 3.2 s
+> klick inv:sandalen
+GEGENSTAND sandalen „Geflügelte Sandalen“ in der Leiste bei (501,24)
+KLICK (501,24) auf: staub „Staub“, Oberfläche Gegenstand Sandalen
+[ 1861.3] SAGT W2_BUER_MAX_0630 | MAX: Ein Schluck Öl auf die Riemen. Jetzt sitzen sie, hoffentlich bis ins Ziel.
+[ 1868.1] SAGT W2_BUER_PIX_0640 | PIX: Du ölst Schuhe. Ich öle mich nie, und bin trotzdem geschmeidig.
+[ 1873.8] SAGT W2_BUER_PIX_0640_2 | PIX: Das nennt man Veranlagung. Man hat sie, oder man hat Olivenöl.
+[ 1879.6] ZUSTAND W2_SANDALEN_GEOELT = true
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 20.6 s
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> klick @ausgang_agora
+ZIEL @ausgang_agora (Ausgang „Agora“), Klickfläche im Bild x 55–120, y 40–215; gewinnt an 36 von 36 Probestellen
+KLICK (87,127) auf: ausgang_agora „Agora“
+[ 1898.3] RAUM agora (vorher startbuero)
+[ 1899.7] GESPEICHERT Platz 16
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 15.5 s
+> warte
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 2.0 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1903.5] LÄUFT zum Zeiger, Raumpunkt (726,320)
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 1.5 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1909.0] LÄUFT zum Zeiger, Raumpunkt (1036,320)
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 2.2 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1915.2] LÄUFT zum Zeiger, Raumpunkt (1270,320)
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.2 s
+> warte
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick @weg_zum_faehrsteg
+ZIEL @weg_zum_faehrsteg (Ausgang „Weg zum Fährsteg“), Klickfläche im Bild x 590–640, y 180–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,230) auf: weg_zum_faehrsteg „Weg zum Fährsteg“
+[ 1929.6] RAUM faehrsteg_olympia (vorher agora)
+[ 1930.9] GESPEICHERT Platz 14
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 13.0 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–100, y 240–300; gewinnt an 36 von 36 Probestellen
+KLICK (50,270) auf: faehre „Fähre“
+LAGE menue | Raum faehrsteg_olympia | Max (89,299) Skala 0.91 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 12.8 s
+> option "Hafen Syrakus"
+[ 1946.9] OPTION [1] „Hafen Syrakus“ angeklickt bei (316,338)
+[ 1948.1] ZUSTAND W2_ZEITLOS_THUNFISCHDOSE = true
+[ 1948.1] ZUSTAND W2_FAHRT_SYRAKUS = true
+[ 1950.4] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 1955.7] SAGT W2_FAHR_PIX_0260 | PIX: Die Dose altert nicht, selbstverständlich nicht. Sie ist zeitlos, genau wie ich.
+[ 1962.5] SAGT W2_FAHR_PIX_0260_2 | PIX: Wir zwei haben eine Menge gemeinsam, wenn man davon absieht, dass sie leer ist und ich nicht.
+[ 1970.6] SAGT W2_FAHR_FAE_0050 | FAE: Fünfundzwanzig Jahre bis Syrakus. Eine kurze Strecke, für einen Stein gerade mal ein Nickerchen.
+[ 1979.0] SAGT W2_FAHR_FAE_0290 | FAE: Syrakus, Ende der Strecke. Dahinter kommt nur noch Meer, und das Meer nimmt keine Katzen.
+[ 1986.8] ZUSTAND W2_FAEHRE_STEG = hafen_syrakus
+[ 1986.8] ZUSTAND W2_FAHRTEN = 2
+[ 1988.3] ZUSTAND BESUCHT_hafen_syrakus
+[ 1988.7] RAUM hafen_syrakus (vorher faehrsteg_olympia)
+[ 1989.9] GESPEICHERT Platz 15
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 45.0 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte 3
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 4.5 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @gasse_zur_werkstatt
+ZIEL @gasse_zur_werkstatt (Ausgang „Gasse zur Werkstatt“), Klickfläche im Bild x 520–640, y 110–240; gewinnt an 36 von 36 Probestellen
+KLICK (580,175) auf: gasse_zur_werkstatt „Gasse zur Werkstatt“
+[ 2010.6] ZUSTAND BESUCHT_werkstatt
+[ 2011.1] RAUM werkstatt (vorher hafen_syrakus)
+[ 2012.5] GESPEICHERT Platz 16
+[ 2012.5] ZUSTAND W2_BESUCHT_WERKSTATT = true
+[ 2012.5] SAGT W2_WERK_MAX_0010 | MAX: Zahnräder, Hebel, Spiegel und eine Badewanne. Wenn Opa hier wohnen würde, käme er nie wieder raus. Er hätte sogar Meerblick.
+[ 2023.1] SAGT W2_WERK_PIX_0020 | PIX: Es riecht nach Tinte, Schweiß und Genie.
+[ 2026.8] SAGT W2_WERK_PIX_0020_2 | PIX: Zwei dieser drei Gerüche mag ich nicht, und ich überlasse es deiner Fantasie, welche.
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 36.7 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> warte 2
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @hieron
+ZIEL @hieron (Figur „Hieron“), Klickfläche im Bild x 84–135, y 139–345; gewinnt an 36 von 36 Probestellen
+KLICK (110,242) auf: hieron „Hieron“
+[ 2052.9] GESPRÄCH beginnt: Hieron
+[ 2052.9] SAGT W2_WERK_MAX_0450 | MAX: Ihr seid der König?
+[ 2054.9] SAGT W2_WERK_HIE_0460 | HIE: Ich bin Hieron. Ich habe einen Goldschmied, eine Krone und einen Verdacht. Und einen Erfinder, der badet, statt zu rechnen.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 25.1 s
+> option 0470
+[ 2067.5] OPTION [0470] „Darf ich die Krone mal sehen?“ angeklickt bei (320,270)
+[ 2068.0] SAGT W2_WERK_MAX_0470 | MAX: Darf ich die Krone mal sehen?
+[ 2070.8] SAGT W2_WERK_HIE_0480 | HIE: Hier, die Krone und der Barren, beide gleich schwer.
+[ 2075.4] SAGT W2_WERK_HIE_0480_2 | HIE: Beweis mir, dass sie nicht aus reinem Gold ist. Oder dass sie es ist. Mir reicht ein Beweis.
+[ 2083.5] SAGT W2_WERK_MAX_0610 | MAX: Gleich schwer heißt also nicht automatisch gleich echt.
+[ 2088.3] SAGT W2_WERK_HIE_0620 | HIE: Genau. Dann erklär mir das bitte. Ich verstehe es nämlich auch nicht, und ich bin der König.
+[ 2096.3] INVENTAR + krone (Max)
+[ 2098.9] INVENTAR + goldbarren (Max)
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 35.8 s
+> option 0490
+[ 2103.4] OPTION [0490] „Warum setzt du sie nicht einfach auf?“ angeklickt bei (316,338)
+[ 2103.8] SAGT W2_WERK_MAX_0490 | MAX: Warum setzt du sie nicht einfach auf?
+[ 2107.6] SAGT W2_WERK_HIE_0500 | HIE: Eine falsche Krone tragen? Dann bin ich ein falscher König.
+[ 2113.0] SAGT W2_WERK_HIE_0500_2 | HIE: Dann kann ich gleich nach Ägypten gehen, zu dem, der sich nicht entscheiden kann.
+[ 2120.2] SAGT W2_WERK_MAX_0630 | MAX: Ramses? Der überlegt seit elf Jahren, wie er heißen will.
+[ 2125.2] SAGT W2_WERK_HIE_0640 | HIE: Siehst du. So endet man ohne echte Krone.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 27.8 s
+> option 0510
+[ 2131.2] OPTION [0510] „Ich seh mir das an.“ angeklickt bei (320,304)
+[ 2131.6] SAGT W2_WERK_MAX_0510 | MAX: Ich seh mir das an.
+[ 2134.1] SAGT W2_WERK_HIE_0520 | HIE: Sieh schnell hin. Ich stehe hier schon seit dem Frühstück.
+[ 2139.3] GESPRÄCH endet: Hieron
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 10.2 s
+> warte
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @messbecher
+ZIEL @messbecher (Prop „Messbecher“), Klickfläche im Bild x 240–264, y 150–168; gewinnt an 36 von 36 Probestellen
+KLICK (252,159) auf: messbecher „Messbecher“
+[ 2152.6] SAGT W2_WERK_MAX_0120 | MAX: Messbecher. Eingepackt.
+[ 2154.6] INVENTAR + messbecher (Max)
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 16.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:krone
+GEGENSTAND krone „Krone“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand Krone
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: krone | Dauer 3.0 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2177.7] SAGT W2_KRON_MAX_0070 | MAX: Die Krone ins Wasser. Es schwappt über, und Archimedes zuckt zusammen.
+[ 2183.5] ZUSTAND W2_GETAUCHT = krone
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 17.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.7 s
+> klick inv:messbecher
+GEGENSTAND messbecher „Messbecher“ in der Leiste bei (579,24)
+KLICK (579,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 3.1 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2202.2] SAGT W2_KRON_MAX_0080 | MAX: Ich fang das Wasser auf. Zwei Striche.
+[ 2205.5] ZUSTAND W2_KRONE_GEMESSEN = true
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 14.4 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.6 s
+> klick inv:goldbarren
+GEGENSTAND goldbarren „Goldbarren“ in der Leiste bei (540,24)
+KLICK (540,24) auf: Oberfläche Gegenstand Goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: goldbarren | Dauer 3.1 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2225.0] SAGT W2_KRON_MAX_0090 | MAX: Jetzt der Barren ins Wasser. Es schwappt, aber weniger.
+[ 2229.7] ZUSTAND W2_GETAUCHT = goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 16.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.4 s
+> klick inv:messbecher
+GEGENSTAND messbecher „Messbecher“ in der Leiste bei (579,24)
+KLICK (579,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 3.5 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2247.5] SAGT W2_KRON_MAX_0100 | MAX: Ein Strich. Nur einer.
+[ 2249.7] ZUSTAND W2_BARREN_GEMESSEN = true
+[ 2249.7] SAGT W2_KRON_MAX_0110 | MAX: Gleich schwer, aber die Krone macht mehr nass. Sie ist größer, als sie sein dürfte, also steckt was Leichteres als Gold drin.
+[ 2260.5] SAGT W2_KRON_MAX_0110_2 | MAX: Heißt: gefälscht.
+[ 2262.5] SAGT W2_KRON_ARC_0120 | ARC: Mehr Wasser! Gleiches Gewicht! Größeres Volumen! Leichteres Metall! Falsche Krone! Ich … ich …
+[ 2274.3] SAGT W2_KRON_ARC_0130 | ARC: HEUREKA!
+[ 2278.2] SAGT W2_KRON_HIE_0140 | HIE: Er hat es wieder getan. Jedes Mal dasselbe. Die halbe Stadt kennt ihn nur so.
+[ 2284.8] SAGT W2_KRON_PIX_0150 | PIX: Er rennt nackt durch Syrakus und schreit ein einziges Wort.
+[ 2290.0] SAGT W2_KRON_PIX_0150_2 | PIX: Und DU bist bloß der Diener einer Katze.
+[ 2293.8] SAGT W2_KRON_PIX_0150_3 | PIX: Ich finde, im Vergleich kommst du sehr gut weg. Das solltest du öfter bedenken.
+[ 2300.6] SAGT W2_KRON_MAX_0160 | MAX: Also: gefälscht, das steht fest. Kann ich jetzt endlich trainieren?
+[ 2306.3] SAGT W2_KRON_HIE_0170 | HIE: Gefälscht. Gut. Also, nicht gut. Aber gut zu wissen. Der Goldschmied bekommt Besuch.
+[ 2313.7] SAGT W2_KRON_HIE_0170_2 | HIE: Archimedes gehört dir, sobald er zurück ist. Und angezogen.
+[ 2318.9] INVENTAR - krone (Max)
+[ 2320.1] INVENTAR - goldbarren (Max)
+[ 2321.1] ZUSTAND W2_R05_GELOEST = true
+[ 2321.1] SAGT W2_TRAI_ARC_0010 | ARC: So! Angezogen! Größtenteils! Der Hebel ist fertig. Du setzt dich vorne hin, ich lege hinten Gewicht rein, und dann fliegst du.
+[ 2331.6] SAGT W2_TRAI_MAX_0020 | MAX: Ich … fliege.
+[ 2333.6] SAGT W2_TRAI_ARC_0030 | ARC: Gib mir einen festen Punkt, und ich hebe die Welt aus den Angeln. Du bist kleiner als die Welt. Das wird leicht.
+[ 2345.2] SAGT W2_TRAI_MAX_0040 | MAX: Muss das sein?
+[ 2349.7] SAGT W2_TRAI_NAR_0050 | NAR: Der Hebel schnellt hoch. Max landet zwei Meter weiter im Sand, mit dem Gesicht zuerst.
+[ 2356.1] SAGT W2_TRAI_PIX_0060 | PIX: Zwei Meter. Ein Hase springt weiter. Ein Hase, der keine Lust hat.
+[ 2361.8] SAGT W2_TRAI_ARC_0070 | ARC: Zu wenig Gewicht! Mehr! Noch mal!
+[ 2364.9] SAGT W2_TRAI_MAX_0080 | MAX: Okay. Aber nur, weil ich eh schon im Sand liege.
+[ 2372.0] SAGT W2_TRAI_NAR_0090 | NAR: Der Hebel schnellt hoch. Max fliegt in einem sauberen Bogen und landet auf den Füßen. Fast.
+[ 2379.1] SAGT W2_TRAI_ARC_0100 | ARC: Besser! Der Winkel! Der Winkel war fast richtig! Noch …
+[ 2385.4] SAGT W2_TRAI_MAX_0110 | MAX: Noch mal.
+[ 2386.9] SAGT W2_TRAI_PIX_0120 | PIX: Verzeihung. Was hast du da gerade gesagt?
+[ 2393.4] SAGT W2_TRAI_MAX_0130 | MAX: Noch mal. Der Winkel war fast richtig.
+[ 2397.9] SAGT W2_TRAI_PIX_0140 | PIX: Er hat „noch mal“ gesagt. Freiwillig. Beim Sport.
+[ 2402.0] SAGT W2_TRAI_PIX_0140_2 | PIX: Ich kenne diesen Jungen seit vierzehn Jahren, und ich habe ihn auf jedem Sofa dieses Hauses liegen sehen.
+[ 2410.9] SAGT W2_TRAI_PIX_0140_3 | PIX: Er hat noch nie „noch mal“ gesagt. Nicht einmal beim Nachtisch.
+[ 2419.2] SAGT W2_TRAI_NAR_0150 | NAR: Max fliegt. Landet. Steht.
+[ 2421.2] SAGT W2_TRAI_ARC_0160 | ARC: Perfekt! Also: gut. Also: brauchbar. Der Hebel kommt mit nach Olympia, und du bist mein Schüler.
+[ 2427.7] ZEITÜBERSCHREITUNG nach 180 Spielsekunden: in_room=true playing_queue=true in_szene=1 G.blocked=false dialog=- clicked=badewanne laeuft=false zuletzt gesagt=W2_TRAI_ARC_0160
+LAGE text | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 188.5 s
+> warte 8
+LAGE text | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 9.4 s
+> warte
+[ 2445.0] SAGT W2_TRAI_ARC_0160_2 | ARC: Ich hatte nie einen Schüler. Du bist der erste. Enttäusch mich nicht.
+[ 2451.0] SAGT W2_TRAI_MAX_0170 | MAX: Ich hab gerade dreimal freiwillig Sport gemacht. Das erzähl ich niemandem.
+[ 2457.4] SAGT W2_TRAI_PIX_0180 | PIX: Ich erzähle es allen. Und zwar zuerst dem Krokodil, weil es so schön zuhört.
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 29.3 s
+> warte
+[ 2535.6] SAGT W2_ZURU_PIX_0060_2 | PIX: Das sind trotzdem zwei mehr als du, und ich zähle sehr großzügig.
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 13.9 s
+> klick @ausgang_hafen
+ZIEL @ausgang_hafen (Ausgang „Hafen“), Klickfläche im Bild x 590–640, y 40–280; gewinnt an 35 von 36 Probestellen (sonst: essigkrug 1)
+KLICK (615,160) auf: ausgang_hafen „Hafen“
+[ 2554.6] RAUM hafen_syrakus (vorher werkstatt)
+[ 2556.1] GESPEICHERT Platz 14
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 14.8 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–170, y 165–205; gewinnt an 25 von 36 Probestellen (sonst: sanduhr_syrakus 11)
+KLICK (12,169) auf: faehre „Fähre“
+LAGE menue | Raum hafen_syrakus | Max (100,249) Skala 0.81 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 12.5 s
+> option "Fährsteg Olympia"
+[ 2571.7] OPTION [1] „Fährsteg Olympia“ angeklickt bei (316,338)
+[ 2573.1] ZUSTAND W2_ZEITLOS_OLIVENOEL = true
+[ 2573.1] ZUSTAND W2_FAHRT_AUFWAERTS = true
+[ 2575.4] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 2580.7] SAGT W2_FAHR_MAX_0270 | MAX: Das Öl bleibt Öl. Kein Sanduhr-Symbol. Der Zeit ist es egal.
+[ 2586.1] SAGT W2_FAHR_MAX_0060 | MAX: Die Sanduhr läuft rückwärts. Wir spulen gerade zurück, und außer dem Sand merkt das keiner.
+[ 2593.8] SAGT W2_FAHR_FAE_0280 | FAE: Olympia. Aussteigen, wer Sport mag. Ich bleib sitzen.
+[ 2598.5] ZUSTAND W2_FAEHRE_STEG = faehrsteg_olympia
+[ 2598.5] ZUSTAND W2_FAHRTEN = 3
+[ 2600.5] RAUM faehrsteg_olympia (vorher hafen_syrakus)
+[ 2601.6] GESPEICHERT Platz 15
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 31.9 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte 3
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 4.2 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @weg_zur_agora
+ZIEL @weg_zur_agora (Ausgang „Weg zur Agora“), Klickfläche im Bild x 560–640, y 110–260; gewinnt an 36 von 36 Probestellen
+KLICK (600,185) auf: weg_zur_agora „Weg zur Agora“
+[ 2622.5] RAUM agora (vorher faehrsteg_olympia)
+[ 2623.5] GESPEICHERT Platz 16
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 14.5 s
+> warte
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.7 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 2627.2] LÄUFT zum Zeiger, Raumpunkt (645,320)
+LAGE frei | Raum agora | Max (645,320) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 5.4 s
+> warte
+LAGE frei | Raum agora | Max (645,320) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 1.3 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 2633.9] LÄUFT zum Zeiger, Raumpunkt (330,320)
+LAGE frei | Raum agora | Max (330,320) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum agora | Max (330,320) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 1.8 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 2639.5] LÄUFT zum Zeiger, Raumpunkt (15,320)
+LAGE frei | Raum agora | Max (15,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum agora | Max (15,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @bogen_zum_stadion
+ZIEL @bogen_zum_stadion (Ausgang „Bogen zum Stadion“), Klickfläche im Bild x 70–180, y 80–270; gewinnt an 36 von 36 Probestellen
+KLICK (125,175) auf: bogen_zum_stadion „Bogen zum Stadion“
+[ 2653.8] ZUSTAND BESUCHT_stadion
+[ 2654.3] RAUM stadion (vorher agora)
+[ 2655.4] GESPEICHERT Platz 14
+[ 2655.4] ZUSTAND W2_BESUCHT_STADION = true
+[ 2655.4] SAGT W2_STAD_MAX_0010 | MAX: Ein Stadion. Hier schwitzen Leute mit Absicht. Und nennen das Freizeit.
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 19.0 s
+> warte
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.6 s
+> warte 3
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 4.8 s
+> warte
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick @startlinie
+ZIEL @startlinie (Hotspot „Startlinie“), Klickfläche im Bild x 422–442, y 200–240; gewinnt an 36 von 36 Probestellen
+KLICK (432,220) auf: startlinie „Startlinie“
+[ 2679.6] ZUSTAND W2_TAG1_LAEUFT = true
+[ 2679.6] SAGT W2_TAG1_RAM_0010 | RAM: Die Spiele sind eröffnet! Oder sie beginnen! Oder … fangt einfach an!
+[ 2685.4] SAGT W2_TAG1_LEO_0020 | LEO: MARATHON!
+[ 2687.2] SAGT W2_TAG1_MAX_0030 | MAX: Das ist der Stadionlauf. Einmal geradeaus.
+[ 2691.2] SAGT W2_TAG1_LEO_0040 | LEO: MARATHOOON!
+[ 2693.1] SAGT W2_TAG1_MAX_0050 | MAX: Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn.
+[ 2701.1] SAGT W2_TAG1_NAR_0060 | NAR: Max läuft. Die Schildkröte neben der Bahn läuft auch. Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn.
+[ 2709.1] SAGT W2_TAG1_PIX_0070 | PIX: Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass so etwas unmöglich ist.
+[ 2717.1] SAGT W2_TAG1_PIX_0070_2 | PIX: Der Philosoph hat Max nicht gekannt.
+[ 2720.4] SAGT W2_TAG1_NAR_0080 | NAR: Max überquert die Ziellinie. Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora.
+[ 2728.4] SAGT W2_TAG1_MAX_0090 | MAX: Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's.
+[ 2740.0] SAGT W2_TAG1_RAM_0140 | RAM: Er ist angekommen! Das zählt! Oder? Es zählt. Ich habe entschieden, dass es zählt. Weiter!
+[ 2747.6] SAGT W2_TAG1_LEO_0150 | LEO: WO IST DAS ZIEL? ICH BIN IN SYRAKUS! HIER IST EIN NASSER MANN!
+[ 2753.1] SAGT W2_TAG1_MAX_0160 | MAX: Hermes' Sandalen sind weg, eine davon Richtung Agora. Ich hab so das Gefühl, da seh ich sie wieder.
+[ 2761.5] SAGT W2_TAG1_PIX_0170 | PIX: Jetzt kommt der Hebel. Du setzt dich hin, ich lege nichts hinein, und du fliegst nirgendwohin.
+[ 2769.7] SAGT W2_TAG1_PIX_0170_2 | PIX: So stelle ich mir Sport vor. Er ist kurz, er ist ruhig, und keiner schwitzt.
+[ 2776.2] SAGT W2_HEBL_ARC_0010 | ARC: Gewicht hinten, Junge vorne, dazwischen der Winkel. Drei Dinge. Mehr ist Physik nie.
+[ 2783.4] INVENTAR - sandalen (Max)
+[ 2784.4] ZUSTAND W2_LAUF_GEOELT = true
+[ 2784.4] ZUSTAND W2_KORB = []
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 114.5 s
+> warte 5
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 6.4 s
+> warte
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> ende
+Fernsteuerung beendet.

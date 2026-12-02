@@ -1,0 +1,210 @@
+> warte
+[ 1976.4] SAGT W1_BRUE_PIX_1120_2 | PIX: Wer heimlich Musik hört, der singt auch heimlich. Das ist bei Trollen nicht anders als bei Katern.
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 2.6 s
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 590–640, y 170–250; gewinnt an 36 von 36 Probestellen
+KLICK (615,210) auf: waldweg „Waldweg“
+[ 1989.9] RAUM zauberwald (vorher trollbruecke)
+[ 1989.9] ZUSTAND BESUCHT_zauberwald
+[ 1991.5] GESPEICHERT Platz 15
+[ 1991.5] SAGT W1_WALD_ROT_0740 | ROT: Lieferung? Nein? Schade. Ich steh hier, bis die Goblins ihren Ketchup abholen. Das kann dauern, die streiken.
+[ 1992.9] SAGT W1_WALD_MAX_0750 | MAX: Die Goblins streiken?
+[ 1994.1] SAGT W1_WALD_ROT_0760 | ROT: Unten im Bergwerk. Sie wollen Licht und einen Vertrag. Ich will nur meine Kisten loswerden.
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 18.3 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 1998.1] LÄUFT zum Zeiger, Raumpunkt (630,290)
+LAGE frei | Raum zauberwald | Max (630,290) Skala 0.75 | Kamera x=310 | Hand: - | Dauer 6.8 s
+> warte
+LAGE frei | Raum zauberwald | Max (630,290) Skala 0.75 | Kamera x=310 | Hand: - | Dauer 1.1 s
+> klick @leuchtpilze
+ZIEL @leuchtpilze (Hotspot „Leuchtpilze“), Klickfläche im Bild x 189–329, y 215–260; gewinnt an 33 von 36 Probestellen (sonst: leuchtpilz 3)
+KLICK (259,237) auf: leuchtpilze „Leuchtpilze“
+[ 2014.1] SAGT W1_WALD_MAX_0030 | MAX: Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“.
+[ 2015.3] SAGT W1_WALD_PIX_0040 | PIX: Nicht essen. Ich sage das zu mir selbst, und zwar laut.
+[ 2016.7] SAGT W1_WALD_PIX_0040_2 | PIX: Es hilft ein bisschen. Nicht viel, aber ein bisschen.
+[ 2018.0] INVENTAR + leuchtpilz (Max)
+LAGE frei | Raum zauberwald | Max (574,268) Skala 0.67 | Kamera x=254 | Hand: - | Dauer 16.0 s
+> warte
+LAGE frei | Raum zauberwald | Max (574,268) Skala 0.67 | Kamera x=254 | Hand: - | Dauer 1.4 s
+> klick @niesrosen
+ZIEL @niesrosen (Hotspot „Niesrosen“), Klickfläche im Bild x 419–499, y 212–252; gewinnt an 36 von 36 Probestellen
+KLICK (459,232) auf: niesrosen „Niesrosen“
+[ 2030.7] SAGT W1_WALD_MAX_0420 | MAX: La. … Nein. Eine Rose hat sich weggedreht.
+[ 2031.7] SAGT W1_WALD_PIX_0430 | PIX: Du singst wie ein Modem. Ich meine das als Kompliment.
+[ 2033.1] SAGT W1_WALD_PIX_0430_2 | PIX: An das Modem. Die Dinger hatten wenigstens Rhythmus.
+LAGE frei | Raum zauberwald | Max (714,266) Skala 0.66 | Kamera x=394 | Hand: - | Dauer 12.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (714,266) Skala 0.66 | Kamera x=394 | Hand: - | Dauer 1.1 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 2037.0] LÄUFT zum Zeiger, Raumpunkt (1024,290)
+LAGE frei | Raum zauberwald | Max (1024,290) Skala 0.75 | Kamera x=426 | Hand: - | Dauer 4.3 s
+> warte
+LAGE frei | Raum zauberwald | Max (1024,290) Skala 0.75 | Kamera x=426 | Hand: - | Dauer 0.9 s
+> klick @stolleneingang
+ZIEL @stolleneingang (Ausgang „Stolleneingang“), Klickfläche im Bild x 503–603, y 105–230; gewinnt an 36 von 36 Probestellen
+KLICK (553,167) auf: stolleneingang „Stolleneingang“
+[ 2050.5] ZUSTAND BESUCHT_bergwerk
+[ 2050.7] RAUM bergwerk (vorher zauberwald)
+[ 2052.0] GESPEICHERT Platz 16
+[ 2052.0] SAGT W1_BERG_GRI_0010 | GRI: STREIK! Keiner kommt durch! Nicht mal du, Langer!
+LAGE frei | Raum bergwerk | Max (60,250) Skala 0.70 | Kamera x=0 | Hand: - | Dauer 12.6 s
+> warte
+LAGE frei | Raum bergwerk | Max (60,250) Skala 0.70 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[ 2055.6] LÄUFT zum Zeiger, Raumpunkt (630,330)
+LAGE frei | Raum bergwerk | Max (630,330) Skala 0.92 | Kamera x=310 | Hand: - | Dauer 5.9 s
+> warte
+LAGE frei | Raum bergwerk | Max (630,330) Skala 0.92 | Kamera x=310 | Hand: - | Dauer 0.9 s
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[ 2062.2] LÄUFT zum Zeiger, Raumpunkt (940,330)
+LAGE frei | Raum bergwerk | Max (940,330) Skala 0.92 | Kamera x=620 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum bergwerk | Max (940,330) Skala 0.92 | Kamera x=620 | Hand: - | Dauer 1.2 s
+> klick @grimmzahn
+ZIEL @grimmzahn (Figur „Grimmzahn“), Klickfläche im Bild x 323–356, y 180–290; gewinnt an 36 von 36 Probestellen
+KLICK (339,235) auf: grimmzahn „Grimmzahn“
+[ 2073.2] GESPRÄCH beginnt: Grimmzahn
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 8.2 s
+> warte
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.3 s
+> option 0310
+[ 2076.1] OPTION [0310] „Warum streikt ihr?“ angeklickt bei (316,304)
+[ 2076.5] SAGT W1_BERG_MAX_0310 | MAX: Warum streikt ihr?
+[ 2077.0] SAGT W1_BERG_GRI_0320 | GRI: Bessere Fackeln! Unsere leuchten wie nasse Kerzen! Weißt du, wie oft ich im Dunkeln den Daumen getroffen habe?
+[ 2078.6] SAGT W1_BERG_GRI_0320_2 | GRI: Ich habe keinen mehr!
+[ 2079.9] SAGT W1_BERG_MAX_0321 | MAX: Und warum besorgt ihr euch keine besseren?
+[ 2081.3] SAGT W1_BERG_GRI_0322 | GRI: Der Herr vom Turm liefert keine. Er sagt, Dunkelheit gehört zum Konzept. Er selbst wohnt ganz oben, wo die Sonne scheint.
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 7.8 s
+> warte
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0330
+[ 2085.1] OPTION [0330] „Was wollt ihr genau?“ angeklickt bei (320,260)
+[ 2085.4] SAGT W1_BERG_MAX_0330 | MAX: Was wollt ihr genau?
+[ 2086.4] SAGT W1_BERG_GRI_0340 | GRI: Licht. Und einen Tarifvertrag. Schriftlich. Unterschrieben mit Blut. Wir sind traditionell.
+[ 2087.8] SAGT W1_BERG_MAX_0350 | MAX: Blut.
+[ 2088.5] SAGT W1_BERG_GRI_0360 | GRI: Oder etwas, das so aussieht. Wir sind traditionell, nicht genau.
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 6.3 s
+> warte
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0370
+[ 2092.6] OPTION [0370] „Wie komm ich durch?“ angeklickt bei (320,287)
+[ 2093.0] SAGT W1_BERG_MAX_0370 | MAX: Wie komm ich durch?
+[ 2093.7] SAGT W1_BERG_GRI_0380 | GRI: Gar nicht. Oder du gibst uns Licht und unterschreibst. Oder du machst mir ein besseres Angebot. Ich bin Gewerkschafter, keine Mauer.
+[ 2095.1] SAGT W1_BERG_MAX_0830 | MAX: Was für ein Angebot?
+[ 2095.9] SAGT W1_BERG_GRI_0840 | GRI: Eins mit Zukunft. Und mit Schlüsseln. Ein Goblin ohne Schlüssel steht vor jeder Tür wie ein Kunde.
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 6.2 s
+> warte
+LAGE menue | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0430
+[ 2100.1] OPTION [0430] „Bis dann.“ angeklickt bei (320,304)
+[ 2100.3] SAGT W1_BERG_MAX_0430 | MAX: Bis dann.
+[ 2100.9] SAGT W1_BERG_GRI_0440 | GRI: Geh. Der Streik bleibt. Der Streik bleibt immer. Außer, jemand bringt Licht.
+[ 2102.2] GESPRÄCH endet: Grimmzahn
+LAGE frei | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | Dauer 3.5 s
+> warte
+LAGE frei | Raum bergwerk | Max (915,290) Skala 0.81 | Kamera x=596 | Hand: - | Dauer 0.9 s
+> klick 10 330
+KLICK (10,330) auf: nichts (freie Fläche)
+[ 2104.6] LÄUFT zum Zeiger, Raumpunkt (605,330)
+LAGE frei | Raum bergwerk | Max (605,329) Skala 0.92 | Kamera x=286 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum bergwerk | Max (605,329) Skala 0.92 | Kamera x=286 | Hand: - | Dauer 1.2 s
+> klick 10 330
+KLICK (10,330) auf: nichts (freie Fläche)
+[ 2109.3] LÄUFT zum Zeiger, Raumpunkt (295,330)
+LAGE frei | Raum bergwerk | Max (295,330) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 3.1 s
+> warte
+LAGE frei | Raum bergwerk | Max (295,330) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick 10 330
+KLICK (10,330) auf: nichts (freie Fläche)
+[ 2113.5] LÄUFT zum Zeiger, Raumpunkt (10,330)
+LAGE frei | Raum bergwerk | Max (9,330) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum bergwerk | Max (9,330) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick @ausgang_zauberwald
+ZIEL @ausgang_zauberwald (Ausgang „Zauberwald“), Klickfläche im Bild x 10–120, y 70–220; gewinnt an 36 von 36 Probestellen
+KLICK (65,145) auf: ausgang_zauberwald „Zauberwald“
+[ 2126.7] RAUM zauberwald (vorher bergwerk)
+[ 2128.1] GESPEICHERT Platz 14
+LAGE frei | Raum zauberwald | Max (994,245) Skala 0.58 | Kamera x=426 | Hand: - | Dauer 11.3 s
+> warte
+LAGE frei | Raum zauberwald | Max (994,245) Skala 0.58 | Kamera x=426 | Hand: - | Dauer 0.8 s
+> klick 10 280
+KLICK (10,280) auf: alter_baum „Alter Baum“
+[ 2136.3] ERSATZZEILE (MAX) SYS_ERS_MAX_0080
+[ 2136.3] SAGT SYS_ERS_MAX_0080 | MAX: Hab ich mal in einer Serie gesehen. Die wurde danach abgesetzt.
+LAGE frei | Raum zauberwald | Max (420,280) Skala 0.71 | Kamera x=100 | Hand: - | Dauer 8.5 s
+> warte
+LAGE frei | Raum zauberwald | Max (420,280) Skala 0.71 | Kamera x=100 | Hand: - | Dauer 1.0 s
+> klick 10 280
+KLICK (10,280) auf: nichts (freie Fläche)
+[ 2139.7] LÄUFT zum Zeiger, Raumpunkt (110,280)
+LAGE frei | Raum zauberwald | Max (110,280) Skala 0.71 | Kamera x=0 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum zauberwald | Max (110,280) Skala 0.71 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick 10 280
+KLICK (10,280) auf: ausgang_trollbruecke „Troll-Brücke“
+[ 2147.6] RAUM trollbruecke (vorher zauberwald)
+[ 2148.9] GESPEICHERT Platz 15
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 5.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> klick @ausgang_trollbruecke
+FEHLER kein Objekt „ausgang_trollbruecke“ im Raum trollbruecke (Befehl objekte zeigt alle)
+> warte
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> klick @waldemar
+ZIEL @waldemar (Figur „Waldemar“), Klickfläche im Bild x 381–408, y 60–168; gewinnt an 36 von 36 Probestellen
+KLICK (395,114) auf: waldemar „Waldemar“
+[ 2161.4] GESPRÄCH beginnt: Waldemar
+LAGE menue | Raum trollbruecke | Max (417,168) Skala 0.40 | Kamera x=0 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 10.7 s
+> warte
+LAGE menue | Raum trollbruecke | Max (417,168) Skala 0.40 | Kamera x=0 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 1.0 s
+> option 0290
+[ 2163.6] OPTION [0290] „Würdest du für mich singen?“ angeklickt bei (316,338)
+[ 2163.9] SAGT W1_BRUE_MAX_0290 | MAX: Würdest du für mich singen?
+[ 2165.2] SAGT W1_BRUE_WAL_0300 | WAL: Hier? Vor der Brücke? Niemals. Die Akustik. Im Wald, zwischen den Pilzen, da trägt der Ton.
+[ 2166.5] SAGT W1_BRUE_WAL_0300_2 | WAL: Komm. Bevor ich es mir anders überlege.
+[ 2167.7] SAGT W1_BRUE_MAX_1280 | MAX: Also im Wald schon?
+[ 2168.7] SAGT W1_BRUE_WAL_1290 | WAL: Vielleicht. Wenn keiner zuhört. Und wenn doch, dann bitte mit Applaus.
+[ 2170.0] ZUSTAND W1_WALDEMAR_SINGT = true
+[ 2170.0] GESPRÄCH endet: Waldemar
+LAGE frei | Raum trollbruecke | Max (417,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 10.5 s
+> warte
+LAGE frei | Raum trollbruecke | Max (417,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.8 s
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 590–640, y 170–250; gewinnt an 36 von 36 Probestellen
+KLICK (615,210) auf: waldweg „Waldweg“
+[ 2185.7] RAUM zauberwald (vorher trollbruecke)
+[ 2186.8] GESPEICHERT Platz 16
+[ 2186.8] SAGT W1_WALD_WAL_0460 | WAL: Hier. Zwischen den Pilzen. Sieht jemand zu?
+[ 2188.1] SAGT W1_WALD_MAX_0470 | MAX: Nur ich, ein Kater, ein Pilzdiener, eine Lieferantin und ein Busch voller Rosen.
+[ 2189.4] SAGT W1_WALD_WAL_0480 | WAL: Also niemand. Gut.
+[ 2190.0] SAGT W1_WALD_WAL_0490 | WAL: Ich steh an meiner Brücke, seit vierzig Jahren schon … ich prüfe jede Lücke, in jedem Paragraf-o-on …
+[ 2191.2] SAGT W1_WALD_WAL_0500 | WAL: … doch heute Nacht, da sag ich: WAAASSEEER!
+[ 2192.2] SAGT W1_WALD_NAR_0510 | NAR: Die Rosen öffnen sich eine nach der anderen. Eine rosa Wolke steigt auf.
+[ 2198.0] SAGT W1_WALD_MAX_0520 | MAX: Socke auf, Pollen rein.
+[ 2199.1] ZUSTAND W1_R07_GELOEST = true
+[ 2199.1] ZUSTAND W1_WALDEMAR_ABSPANN = true
+[ 2199.1] SAGT W1_WALD_MAX_0530 | MAX: Die Socke sortiert schon: „Pollen, Kategorie: Niesen.“ Danke, Socke.
+[ 2200.4] SAGT W1_WALD_PIX_0540 | PIX: Hatschi.
+[ 2200.8] SAGT W1_WALD_PIX_0540_2 | PIX: Das war nicht ich. Das war die Natur. Durch mich.
+[ 2201.8] SAGT W1_WALD_WAL_0550 | WAL: War es … gut? Sei ehrlich. Paragraf 12: Kritik muss konstruktiv sein.
+[ 2203.0] SAGT W1_WALD_MAX_0560 | MAX: Die Rosen sind aufgegangen, Rotkäppchen klatscht, und Toadi weint. Fünf Körbe, Waldemar.
+[ 2204.1] SAGT W1_WALD_MAX_0570 | MAX: Und du kriegst deinen Auftritt, ganz am Ende. Ich hab gute Beziehungen zum Abspann.
+[ 2205.2] SAGT W1_WALD_WAL_0580 | WAL: Im Abspann! Mit Scheinwerfer? … Ich nehme auch eine Fackel.
+[ 2206.4] SAGT W1_WALD_PIX_0590 | PIX: Du hast einem Troll einen Auftritt versprochen, über den du nicht das Geringste zu bestimmen hast.
+[ 2207.5] SAGT W1_WALD_PIX_0590_2 | PIX: Das ist entweder sehr mutig, oder es ist Fernsehen. Meistens ist es Fernsehen.
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 35.2 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.9 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> stand sichern l05_nach_R7
+KONTROLLPUNKT l05_nach_R7 gesichert (Raum zauberwald, über Spielstand.speichern auf Platz 12)

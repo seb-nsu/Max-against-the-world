@@ -1,0 +1,269 @@
+> warte
+LAGE frei | Raum turmkeller | Max (555,239) Skala 0.74 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @treppe_nach_oben
+ZIEL @treppe_nach_oben (Ausgang „Wendeltreppe“), Klickfläche im Bild x 280–365, y 0–215; gewinnt an 29 von 36 Probestellen (sonst: Inventarleiste klappt auf 7)
+KLICK (322,107) auf: treppe_nach_oben „Wendeltreppe“
+[ 3452.2] ZUSTAND BESUCHT_abstellkammern
+[ 3452.6] RAUM abstellkammern (vorher turmkeller)
+[ 3454.1] GESPEICHERT Platz 16
+[ 3454.1] SAGT W1_SMAU_SMA_0010 | SMA: Nicht anfassen! Das … das ist alles noch gut.
+[ 3456.1] SAGT W1_SMAU_MAX_0020 | MAX: Ein Drache mit Kopftuch, der vor einem Haufen Gerümpel sitzt. Das hab ich mir anders vorgestellt.
+[ 3458.1] SAGT W1_SMAU_SMA_0030 | SMA: Seit die Besen da sind, finde ich alles. Das ist noch schlimmer.
+[ 3460.3] SAGT W1_SMAU_HUM_0040 | HUM: Fondue-Lieferung für eine Einweihung! Wer hat bestellt?
+[ 3462.6] SAGT W1_SMAU_ZEL_0050 | ZEL: Ich. Vorsichtshalber.
+[ 3463.9] SAGT W1_SMAU_GRI_0060 | GRI: Ich besichtige meinen Arbeitsplatz. Es ist eine Katastrophe. Ich liebe sie.
+LAGE frei | Raum abstellkammern | Max (130,300) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 25.0 s
+> warte
+LAGE frei | Raum abstellkammern | Max (130,300) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> warte
+LAGE frei | Raum abstellkammern | Max (130,300) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @schwerter_buendel
+ZIEL @schwerter_buendel (Prop „Schwerter-Bündel“), Klickfläche im Bild x 98–138, y 167–207; gewinnt an 36 von 36 Probestellen
+KLICK (118,187) auf: schwerter_buendel „Schwerter-Bündel“
+[ 3483.8] SAGT W1_SMAU_SMA_0510 | SMA: Macht dich das glücklich?
+[ 3485.5] SAGT W1_SMAU_MAX_0520 | MAX: Mich nicht. Aber ich kenne da jemanden.
+[ 3487.3] INVENTAR + schwerter_buendel (Max)
+LAGE frei | Raum abstellkammern | Max (150,251) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 19.8 s
+> warte
+LAGE frei | Raum abstellkammern | Max (150,251) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick inv:schwerter_buendel
+GEGENSTAND schwerter_buendel „Schwerter-Bündel“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand SchwerterBuendel
+LAGE frei | Raum abstellkammern | Max (150,251) Skala 0.80 | Kamera x=0 | Hand: schwerter_buendel | Dauer 3.4 s
+> klick @humbert
+ZIEL @humbert (Figur „Humbert“), Klickfläche im Bild x 216–263, y 136–324; gewinnt an 25 von 36 Probestellen (sonst: schwert_im_stein 10, fackel_buendel 1)
+KLICK (240,230) auf: humbert „Humbert“
+[ 3509.0] SAGT W1_SMAU_HUM_0530 | HUM: Schwerter! Ohne Namen! Ihr armen Dinger. Du heißt Ingrid. Du Ingrid die Zweite. Und du … Gerhard der Dritte.
+[ 3510.5] SAGT W1_SMAU_SMA_0540 | SMA: Sie haben jetzt Namen. Das macht mich … glücklich. Ist das erlaubt?
+[ 3512.4] INVENTAR - schwerter_buendel (Max)
+[ 3513.5] ZUSTAND W1_R12_SCHWERTER = true
+LAGE frei | Raum abstellkammern | Max (188,323) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 18.9 s
+> warte
+LAGE frei | Raum abstellkammern | Max (188,323) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> klick @fackel_buendel
+ZIEL @fackel_buendel (Prop „Fackel-Bündel“), Klickfläche im Bild x 190–221, y 186–226; gewinnt an 36 von 36 Probestellen
+KLICK (205,206) auf: fackel_buendel „Fackel-Bündel“
+[ 3528.4] SAGT W1_SMAU_SMA_0510 | SMA: Macht dich das glücklich?
+[ 3529.9] SAGT W1_SMAU_MAX_0520 | MAX: Mich nicht. Aber ich kenne da jemanden.
+[ 3532.1] INVENTAR + fackel_buendel (Max)
+LAGE frei | Raum abstellkammern | Max (204,252) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 19.2 s
+> warte
+LAGE frei | Raum abstellkammern | Max (204,252) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick inv:fackel_buendel
+GEGENSTAND fackel_buendel „Fackel-Bündel“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand FackelBuendel
+LAGE frei | Raum abstellkammern | Max (204,252) Skala 0.80 | Kamera x=0 | Hand: fackel_buendel | Dauer 3.3 s
+> klick @grimmzahn
+ZIEL @grimmzahn (Figur „Grimmzahn“), Klickfläche im Bild x 293–330, y 198–324; gewinnt an 36 von 36 Probestellen
+KLICK (312,261) auf: grimmzahn „Grimmzahn“
+[ 3552.7] SAGT W1_SMAU_GRI_0550 | GRI: Fackeln! Ausgebrannt, aber dick! Die tränken wir in irgendwas, egal, es sind FACKELN!
+[ 3554.6] SAGT W1_SMAU_SMA_0560 | SMA: Macht dich das glücklich?
+[ 3555.6] SAGT W1_SMAU_GRI_0570 | GRI: Nein. Aber zufrieden. Für einen Goblin ist das dasselbe.
+[ 3557.8] INVENTAR - fackel_buendel (Max)
+[ 3558.9] ZUSTAND W1_R12_FACKELN = true
+LAGE frei | Raum abstellkammern | Max (260,324) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 19.7 s
+> warte
+LAGE frei | Raum abstellkammern | Max (260,324) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> klick @kronleuchter
+ZIEL @kronleuchter (Prop „Kronleuchter“), Klickfläche im Bild x 292–348, y 8–63; gewinnt an 29 von 36 Probestellen (sonst: Inventarleiste klappt auf 7)
+KLICK (320,35) auf: kronleuchter „Kronleuchter“
+[ 3572.6] SAGT W1_SMAU_SMA_0510 | SMA: Macht dich das glücklich?
+[ 3574.3] SAGT W1_SMAU_MAX_0520 | MAX: Mich nicht. Aber ich kenne da jemanden.
+[ 3576.4] INVENTAR + kronleuchter (Max)
+LAGE frei | Raum abstellkammern | Max (319,250) Skala 0.79 | Kamera x=0 | Hand: - | Dauer 17.8 s
+> warte
+LAGE frei | Raum abstellkammern | Max (319,250) Skala 0.79 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick inv:kronleuchter
+GEGENSTAND kronleuchter „Kronleuchter“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand Kronleuchter
+LAGE frei | Raum abstellkammern | Max (319,250) Skala 0.79 | Kamera x=0 | Hand: kronleuchter | Dauer 3.5 s
+> klick @zeldina
+ZIEL @zeldina (Figur „Zeldina“), Klickfläche im Bild x 361–406, y 141–324; gewinnt an 36 von 36 Probestellen
+KLICK (384,232) auf: zeldina „Zeldina“
+[ 3598.6] SAGT W1_SMAU_ZEL_0580 | ZEL: Der. Genau der. Über den Esstisch, den ich noch nicht habe.
+[ 3600.7] SAGT W1_SMAU_SMA_0590 | SMA: Macht dich das glücklich?
+[ 3602.0] SAGT W1_SMAU_ZEL_0600 | ZEL: Sehr.
+[ 3603.0] INVENTAR - kronleuchter (Max)
+[ 3604.1] ZUSTAND W1_R12_KRONLEUCHTER = true
+[ 3604.1] SAGT W1_SMAU_SMA_0610 | SMA: Dann … nehmt. Ich habe Platz. Ich sehe Boden. Ich habe seit Jahren keinen Boden gesehen.
+[ 3606.1] SAGT W1_SMAU_SMA_0620 | SMA: Nimm das Ei. Es war nie meins. Es hat nur hier gelegen, und ich hab es gewärmt. Das ist das Einzige, was ich kann.
+[ 3608.1] INVENTAR + drachenei (Max)
+[ 3610.9] ZUSTAND W1_R12_GELOEST = true
+[ 3610.9] SAGT W1_SMAU_MAX_0630 | MAX: Ich pass drauf auf. Opa sagt, es muss ganz bleiben, alles hängt davon ab. Ich weiß bloß immer noch nicht, was eigentlich.
+[ 3612.7] SAGT W1_SMAU_PIX_0640 | PIX: Ein Ei, von einem Drachen gewärmt.
+[ 3613.9] SAGT W1_SMAU_PIX_0640_2 | PIX: Wenn das nicht weich wird, dann wird überhaupt nichts mehr weich auf dieser Welt.
+[ 3615.9] SAGT W1_SMAU_MAX_0645 | MAX: Ich hab das Ei. Ich könnte jetzt gehen.
+[ 3618.0] SAGT W1_SMAU_MAX_0645_2 | MAX: … Zeldina hat immer noch keine Wohnung.
+LAGE frei | Raum abstellkammern | Max (332,324) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 35.8 s
+> warte
+LAGE frei | Raum abstellkammern | Max (332,324) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte
+LAGE frei | Raum abstellkammern | Max (332,324) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick @geheimtuer
+ZIEL @geheimtuer (Ausgang „Geheimtür“), Klickfläche im Bild x 508–570, y 82–222; gewinnt an 36 von 36 Probestellen
+KLICK (539,152) auf: geheimtuer „Geheimtür“
+[ 3636.2] SAGT W1_SMAU_TUE_0710 | TUE: Passwort, bitte. Kicher.
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 15.3 s
+> warte
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.7 s
+> option 1
+[ 3642.2] OPTION [0] „Mo“ angeklickt bei (316,304)
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 2.8 s
+> warte
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 1
+[ 3646.9] OPTION [0] „Knuddel“ angeklickt bei (320,260)
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 2.6 s
+> warte
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 2.1 s
+> option 1
+[ 3651.6] OPTION [0] „Puddi“ angeklickt bei (320,287)
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 2.2 s
+> warte
+LAGE menue | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 1.8 s
+> option 1
+[ 3655.5] OPTION [0] „Bärchen“ angeklickt bei (320,321)
+[ 3656.0] SAGT W1_SMAU_MAX_0760 | MAX: Mo-Knuddel-Puddi-Bärchen.
+[ 3658.0] SAGT W1_SMAU_TUE_0770 | TUE: … Kicher. Richtig. Mama?
+[ 3659.1] ZUSTAND W1_R11_A_GELOEST = true
+[ 3659.1] SAGT W1_SMAU_PIX_0780 | PIX: Die Tür hat „Mama“ gesagt.
+[ 3660.1] SAGT W1_SMAU_PIX_0780_2 | PIX: Ich brauche einen Moment. Vielleicht auch zwei.
+[ 3662.0] SAGT W1_SMAU_ZEL_0790 | ZEL: Sieben Stockwerke, und die Tür hat einen Mutterkomplex. Ich nehme ihn trotzdem.
+LAGE frei | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 10.4 s
+> warte
+LAGE frei | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> warte
+LAGE frei | Raum abstellkammern | Max (540,240) Skala 0.77 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> stand sichern l09_nach_R12_R11a
+KONTROLLPUNKT l09_nach_R12_R11a gesichert (Raum abstellkammern, über Spielstand.speichern auf Platz 12)
+> klick @geheimtuer
+ZIEL @geheimtuer (Ausgang „Geheimtür“), Klickfläche im Bild x 508–570, y 82–222; gewinnt an 36 von 36 Probestellen
+KLICK (539,152) auf: geheimtuer „Geheimtür“
+[ 3678.8] ZUSTAND BESUCHT_thronsaal
+[ 3679.1] RAUM thronsaal (vorher abstellkammern)
+[ 3680.4] GESPEICHERT Platz 14
+[ 3680.4] SAGT W1_THRO_MOD_0010 | MOD: Wer wagt es … hatschi … meinen Thronsaal zu betreten?
+[ 3682.3] SAGT W1_THRO_MAX_0020 | MAX: Ich. Wegen eines Eis. Das hab ich aber schon.
+[ 3684.2] SAGT W1_THRO_MOD_0030 | MOD: Dann … warum bist du hier?
+[ 3685.3] SAGT W1_THRO_ZEL_0040 | ZEL: Wegen der Wohnung.
+[ 3689.2] SAGT W1_THRO_MOD_0050 | MOD: DIE MAKLERIN! Sie war schon hier! Sie hat Fotos gemacht! Vom Schlafzimmer!
+[ 3689.5] SAGT W1_THRO_MAX_0060 | MAX: Er zaubert, und ich hab einen Kochlöffel. Das ist kein fairer Kampf. Für ihn.
+LAGE frei | Raum thronsaal | Max (120,290) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 23.2 s
+> warte
+LAGE frei | Raum thronsaal | Max (120,290) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> warte
+LAGE frei | Raum thronsaal | Max (120,290) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick inv:socke
+GEGENSTAND socke „Sortierende Socke“ in der Leiste bei (345,24)
+KLICK (345,24) auf: Oberfläche Gegenstand Socke
+LAGE frei | Raum thronsaal | Max (120,290) Skala 0.87 | Kamera x=0 | Hand: socke | Dauer 2.9 s
+> klick @moderwort
+ZIEL @moderwort (Figur „Moderwort“), Klickfläche im Bild x 378–421, y 119–296; gewinnt an 36 von 36 Probestellen
+KLICK (400,207) auf: moderwort „Moderwort“
+[ 3707.9] SAGT W1_THRO_MAX_0240 | MAX: Socke auf.
+[ 3711.2] SAGT W1_THRO_MOD_0250 | MOD: Was … was ist das … nein … NEIN … HAAATSCHIIII!
+[ 3711.5] ZUSTAND W1_MOD_GENIEST = true
+[ 3711.5] SAGT W1_THRO_ZEL_0260 | ZEL: Gefangen! Toadi wirft mir ständig Sachen zu, ich hab Übung.
+[ 3713.8] SAGT W1_THRO_MOD_0270 | MOD: Mein Stab! Gib ihn … hatschi … zurück! Ich bin wehrlos! Ich bin ein Dunkler Lord und ich bin WEHRLOS!
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 19.2 s
+> warte
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick inv:kochloeffel
+GEGENSTAND kochloeffel „Kochlöffel-Zauberstab“ in der Leiste bei (306,24)
+KLICK (306,24) auf: Oberfläche Gegenstand Kochloeffel
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: kochloeffel | Dauer 3.5 s
+> klick @moderwort
+ZIEL @moderwort (Figur „Moderwort“), Klickfläche im Bild x 378–421, y 119–296; gewinnt an 36 von 36 Probestellen
+KLICK (400,207) auf: moderwort „Moderwort“
+[ 3730.7] SAGT W1_THRO_MAX_0280 | MAX: Hier. Ersatz.
+[ 3731.3] INVENTAR - kochloeffel (Max)
+[ 3732.5] SAGT W1_THRO_MOD_0290 | MOD: Du wagst es … FLUCH DER EWIGEN FINSTERNIS!
+[ 3734.8] SAGT W1_THRO_MOD_0300 | MOD: Käse?
+[ 3735.3] SAGT W1_THRO_MAX_0310 | MAX: Fondue-Rückstände. Der Löffel hat eben Geschmack.
+[ 3737.4] SAGT W1_THRO_MOD_0320 | MOD: FLUCH DER TAUSEND …
+[ 3738.7] SAGT W1_THRO_PIX_0330 | PIX: Er flucht Käse. Ich wechsle die Seite, ich stehe jetzt neben ihm.
+[ 3741.0] SAGT W1_THRO_PIX_0330_2 | PIX: Nur wegen des Käses, wohlgemerkt. Meine Loyalität ist unerschütterlich, aber sie hat Hunger.
+[ 3742.9] SAGT W1_THRO_MOD_0340 | MOD: Ich höre nicht auf! Ich bin der Schrecken von Schwurbelstein! Ich bin … hatschi …
+[ 3745.0] ZUSTAND W1_MOD_KAESE = true
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 24.0 s
+> warte
+LAGE frei | Raum thronsaal | Max (351,296) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @moderwort
+ZIEL @moderwort (Figur „Moderwort“), Klickfläche im Bild x 378–421, y 119–296; gewinnt an 36 von 36 Probestellen
+KLICK (400,207) auf: moderwort „Moderwort“
+[ 3755.1] SAGT W1_THRO_MAX_0350 | MAX: Mo-Knuddel-Puddi-Bärchen.
+[ 3756.5] SAGT W1_THRO_MOD_0360 | MOD: … Wer hat dir das gesagt?
+[ 3757.5] SAGT W1_THRO_MAX_0370 | MAX: Deine Mutti. Die Goblins. Eine Wand. Und eine Tür, die „Mama“ sagt.
+[ 3759.4] SAGT W1_THRO_MOD_0380 | MOD: Ich wollte nur, dass mich einer ernst nimmt. Einmal. Ohne zu niesen.
+[ 3761.0] SAGT W1_THRO_ZEL_0390 | ZEL: Dann geh zurück zur Schule. Alwin nimmt jeden. Steht am Wegweiser.
+[ 3763.0] SAGT W1_THRO_MOD_0400 | MOD: Hoggelwarz … für Durchgefallene. … Ja. Ja, das bin ich.
+[ 3764.8] SAGT W1_THRO_MOD_0410 | MOD: Damit kann ich nur Käse.
+[ 3765.8] INVENTAR + kochloeffel (Max)
+[ 3768.2] ZUSTAND W1_R13_GELOEST = true
+[ 3768.2] SAGT W1_THRO_MAX_0420 | MAX: Ich auch. Aber ich hab Übung.
+[ 3769.8] SAGT W1_THRO_ZEL_0510 | ZEL: Sieben Stockwerke, Turmlage, Eigentümer verhandlungsbereit. Ich nehme ihn. Ohne Maklerin.
+[ 3771.6] SAGT W1_THRO_MOD_0520 | MOD: Und die Maklerin kriegt keine Provision?
+[ 3773.2] SAGT W1_THRO_ZEL_0530 | ZEL: Die kriegt Smaugis Teekannen. Alle dreihundert.
+[ 3775.2] SAGT W1_THRO_TOA_0540 | TOA: Danke, Max! Aber die Prinzessin ist in … da ist sie. Sie ist hier. Hoheit, du bist in diesem Schloss!
+[ 3777.0] SAGT W1_THRO_ZEL_0550 | ZEL: Endlich.
+[ 3777.8] SAGT W1_THRO_ZEL_0620 | ZEL: Wenn ihr oben Hilfe braucht: Ich hab jetzt einen Zauberstab und keinen Umzug mehr. Ruft an.
+[ 3779.2] SAGT W1_THRO_MOD_0630 | MOD: Erstes Jahr, zweiter Anlauf. Hatschi. Diesmal mit Taschentüchern.
+[ 3781.1] SAGT W1_THRO_PIX_0560 | PIX: Du hast diese ganze Welt geschafft, ohne eine einzige meiner Lösungen.
+[ 3783.1] SAGT W1_THRO_PIX_0560_2 | PIX: Das war eben fast ein Lob. Streich es aus dem Protokoll.
+[ 3785.2] SAGT W1_THRO_MAX_0580 | MAX: Ich hab das Ei, und auf dem Zettel steht: „Alles hängt davon ab.“ Also nichts wie zurück.
+[ 3787.5] SAGT W1_THRO_PIX_0590 | PIX: Zurück durch den Fernseher. Ich hasse Fernsehreisen.
+[ 3789.5] SAGT W1_THRO_PIX_0590_2 | PIX: Ich habe es gesagt, ich sage es wieder, und ich werde es immer sagen, auch wenn keiner zuhört. Gerade dann.
+[ 3791.5] SAGT W1_THRO_MAX_0600 | MAX: Opa hat gesagt, zurück holt uns der Werbeblock.
+[ 3793.4] SAGT W1_THRO_PIX_0610 | PIX: Dann bitte einen mit Essen.
+[ 3794.3] GESPEICHERT Platz 15
+[ 3796.4] ZUSTAND ZWISCHENSPIEL = 1
+[ 3798.1] RAUM dachboden (vorher thronsaal)
+[ 3799.3] SAGT ZS1_DACH_NAR_0010 | NAR: Werbeblock: Milchglas, Kuh, leeres Preisschild, Blitz. Fünf Sekunden, dann Rauschen.
+[ 3806.0] SAGT ZS1_DACH_PIX_0020 | PIX: Milch. Fünf Sekunden lang nichts als Milch, ein Glas und eine Kuh.
+[ 3807.4] SAGT ZS1_DACH_PIX_0020_2 | PIX: Und niemand in diesem Haushalt fragt sich, warum. Niemand außer mir, wie üblich.
+[ 3809.0] SAGT ZS1_DACH_MAX_0030 | MAX: Welche Milch? Ich hab nur Rauschen gesehen und dann den Boden. Der kam übrigens ziemlich schnell näher.
+[ 3810.8] SAGT ZS1_DACH_PIX_0040 | PIX: Ihr Menschen seht nie die Werbung, immer nur das Programm.
+[ 3812.7] SAGT ZS1_DACH_PIX_0040_2 | PIX: Das ist, wenn ich das anmerken darf, euer ganzes Problem als Spezies. Eins von mehreren.
+[ 3814.9] SAGT ZS1_DACH_OPA_0050 | OPA: Max! Das Ei! Du hast das Ei! Ist es ganz? Sag mir, dass es ganz ist, ich kann nicht hinsehen!
+[ 3816.5] SAGT ZS1_DACH_MAX_0060 | MAX: Es ist ganz. Ich übrigens auch, falls das jemanden interessiert. Drei Tage Mittelalter, und keiner fragt nach mir.
+[ 3818.1] SAGT ZS1_DACH_OPA_0070 | OPA: Natürlich interessiert mich das! Beides interessiert mich! Nur eben in dieser Reihenfolge.
+[ 3820.1] INVENTAR - drachenei (Max)
+[ 3821.3] ZUSTAND ZS1_EI_ABGEGEBEN = true
+[ 3821.3] SAGT ZS1_DACH_MAX_0072 | MAX: Der Drache hat ein bisschen geweint, als ich's mitgenommen hab. Jetzt trägt er Kopftuch und räumt auf. Lange Geschichte.
+[ 3823.0] SAGT ZS1_DACH_OPA_0074 | OPA: Drachen weinen immer, das ist die Luftfeuchtigkeit da drüben. Erzähl mir alles! Nein, warte. Erst das Ei.
+[ 3824.7] SAGT ZS1_DACH_OPA_0080 | OPA: Der Eierkarton! Modell Spezialzwecke, sechsfach gepolstert. Den hab ich extra für heute aufgehoben.
+[ 3826.7] SAGT ZS1_DACH_MAX_0090 | MAX: Opa, das ist ein Eierkarton. Da waren mal Eier drin. Ganz normale Eier aus dem Supermarkt.
+[ 3828.4] SAGT ZS1_DACH_OPA_0100 | OPA: Für Spezialzwecke. Steht doch drauf. Hab ich selbst draufgeschrieben, also stimmt es.
+[ 3829.9] SAGT ZS1_DACH_NAR_0110 | NAR: Opa legt das Ei in den Karton. Glitzer, ein leises Plopp. Das Ei sieht plötzlich sehr nach Ei aus.
+[ 3837.5] SAGT ZS1_DACH_MAX_0120 | MAX: Komisch. Drüben war es größer. Und goldener. Und es hatte Schuppen, ich schwör's, ich hab es durch den halben Turm getragen.
+[ 3838.9] SAGT ZS1_DACH_OPA_0130 | OPA: Rückverwandlungsschwund. Völlig normal. Drüben ist alles ein bisschen größer, das macht das Fernsehen.
+[ 3840.3] SAGT ZS1_DACH_MAX_0132 | MAX: Rückverwandlungsschwund. Okay. Klingt jedenfalls so, als hätte das schon mal jemand nachgemessen.
+[ 3842.1] SAGT ZS1_DACH_PIX_0140 | PIX: Gestern noch Bio-Freiland mit eigenem Drachen als Wachpersonal. Heute ein Eierkarton.
+[ 3843.8] SAGT ZS1_DACH_PIX_0140_2 | PIX: Ich sage nichts. Ich bin nur ein Kater.
+[ 3845.7] SAGT ZS1_DACH_PIX_0140_3 | PIX: Ein Kater allerdings, das sei angemerkt, mit zwei sehr guten Augen.
+[ 3848.1] SAGT ZS1_DACH_MAX_0142 | MAX: Ich hab auch Augen. Und die sehen ein Ei in einem Eierkarton, sonst gar nichts.
+[ 3849.8] SAGT ZS1_DACH_MAX_0150 | MAX: Okay. Ein Ding ist da, drei fehlen noch. Dann wär ein Viertel vom Passwort jetzt doch nur fair, oder?
+[ 3851.8] SAGT ZS1_DACH_OPA_0160 | OPA: Fair! Weißt du, was fair ist? Der Zapp-O-Mat! Er wählt den Kanal nicht nach Laune, sondern nach Frequenz!
+[ 3853.7] SAGT ZS1_DACH_OPA_0170 | OPA: 1962 hat man geglaubt, Fernsehen kommt aus der Steckdose. Ich habe bewiesen, dass es auch zurückgeht!
+[ 3855.8] SAGT ZS1_DACH_OPA_0170_2 | OPA: Die Antenne, Modell Kleiderbügel, ist nur das Empfangsorgan. Das Sendeorgan bist du!
+[ 3857.8] SAGT ZS1_DACH_MAX_0180 | MAX: Hast du das verstanden? Ich glaub, das war ein Nein. Ein sehr langes Nein mit Jahreszahl.
+[ 3859.9] SAGT ZS1_DACH_PIX_0190 | PIX: Das war ein Nein mit Fußnoten. Dein Großvater ist ein Vortrag auf zwei Beinen.
+[ 3861.9] SAGT ZS1_DACH_PIX_0190_2 | PIX: Ich höre ihm seit vierzehn Jahren zu, meistens im Schlaf, und habe noch nie das Ende erlebt.
+[ 3863.6] SAGT ZS1_DACH_MAX_0192 | MAX: Ich hab da drüben übrigens einen Dunklen Lord zurück in die Schule geschickt, Opa. Mit einem Kochlöffel.
+[ 3865.5] SAGT ZS1_DACH_OPA_0194 | OPA: Siehst du! Und das ganz ohne WLAN. Stell dir vor, was du mit WLAN alles nicht geschafft hättest.
+[ 3867.2] SAGT ZS1_DACH_OPA_0200 | OPA: Vier Dinge, ein Passwort. Ehrenwort eines Wissenschaftlers. Und jetzt: Kanal 7!
+[ 3869.1] SAGT ZS1_DACH_MAX_0202 | MAX: Jetzt sofort? Ich bin gerade erst gelandet. Meine Schuhe sind gefühlt noch im Mittelalter.
+[ 3871.0] SAGT ZS1_DACH_OPA_0204 | OPA: Erst wird gepackt, dann gedreht. Dreh am Knopf, wenn du so weit bist, und die Tasche steht bereit.
+[ 3872.9] SAGT ZS1_DACH_PIX_0210 | PIX: Einen Moment, bitte. Bevor hier irgendjemand an irgendetwas dreht: das Notizbuch.
+[ 3875.2] SAGT ZS1_DACH_PIX_0220 | PIX: Notizbuch, Seite 3, wie angekündigt: ein Ei, weich, zum Frühstück. Ganz oben.
+[ 3877.2] SAGT ZS1_DACH_PIX_0220_2 | PIX: Nicht dieses Ei, um Himmels willen. Dieses Ei hat eine Vorgeschichte und einen Drachen als Mutter.
+[ 3879.2] SAGT ZS1_DACH_MAX_0230 | MAX: Du hast die Liste wirklich angefangen. Ich dachte, das war ein Witz.
+[ 3881.1] SAGT ZS1_DACH_PIX_0240 | PIX: Jeder braucht eine Liste. Deine ist leer, meine hat Ziele.
+[ 3882.9] SAGT ZS1_DACH_PIX_0240_2 | PIX: Ziel eins: weich. Ziel zwei kommt noch, ich lasse mich da nicht hetzen. Gute Listen wachsen langsam, wie ein ordentlicher Bauch.
+[ 3885.2] ZUSTAND EINKAUFSLISTE = 1
+[ 3885.2] GESPEICHERT Platz 16
+LAGE frei | Raum dachboden | Max (365,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 139.4 s
+> warte
+LAGE frei | Raum dachboden | Max (365,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte
+LAGE frei | Raum dachboden | Max (365,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 1.4 s
