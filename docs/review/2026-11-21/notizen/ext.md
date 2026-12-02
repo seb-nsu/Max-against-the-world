@@ -443,6 +443,47 @@ Ausgang: Sind 1 bis 4 erfüllt, entstehen die 30 Schleifen lokal (geschätzt 30 
 | `docs/04-audio.md` berichtigen (MIT statt Apache-2.0; Referenz-Audio trägt keine Melodie; BPM/Tonart in Felder; Indie-Grenze bei ElevenLabs Music; Stable Audio 3 aufnehmen) | 0,5 h | 0 € | verhindert falsche Credits und einen Plan, der technisch nicht aufgeht |
 | Leitmotiv und Jingles von Hand (MIDI, ein Instrument je Welt) | 3–5 h | 0 € | das Einzige, was das Spiel musikalisch zusammenhält; kein Modell liefert das |
 
+## 5. Nachtrag 2.12.: ozz-animation
+
+Sebastians Nachtrag vom 30.11.: https://github.com/guillaumeblanc/ozz-animation prüfen, ob es bei den Animationen weiterhilft. Geschrieben von der zusammenführenden Sitzung, nicht vom Prüfer `ext`. Gelesen: `README.md`, `CHANGES.md`, `LICENSE.md` des Repos (Stand `master`, abgerufen 2.12.); nichts gebaut, nichts ausprobiert.
+
+### 5.1 Was es ist
+
+- Eine **C++-Bibliothek für 3D-Skelettanimation zur Laufzeit**: Skelett und Clips laden, zu einem Zeitpunkt auswerten (Sampling), mehrere Clips mischen (Blending), Zwei-Knochen-IK, Skinning-Mathematik. README wörtlich: „open source c++ 3d skeletal animation library and toolset“, „renderer-agnostic and game-engine agnostic“.
+- Dazu Kommandozeilen-Werkzeuge `gltf2ozz` und `fbx2ozz`, die glTF/FBX in ozz-eigene Binärdateien (Skelett, Clip) umwandeln, mit Kompression und Keyframe-Reduktion.
+- Seit 0.16.0 **Root-Motion-Extraktion** (die Vorwärtsbewegung der Figur wird aus dem Clip herausgerechnet und als eigene Spur abgelegt). Aktuell 0.17.0; die Beispiele nutzen seitdem die „Quaternius Universal Animation Library“.
+- Lizenz MIT, also für ein öffentliches Repo unkritisch. C++17, Build mit CMake.
+- **Was es nicht ist:** kein Editor, kein Zeichen- oder Rig-Werkzeug, keine 2D- oder Sprite-Funktion, kein Godot-Plugin. Eine Suche nach einer Godot-Anbindung ergab nichts (gefunden wurde nur eine für Defold); nicht abschließend geprüft.
+
+### 5.2 Passt es zu Couch Quest?
+
+Couch Quest spielt **vorab gerechnete Einzelbilder** ab (`AnimatedSprite2D`, 8 Bilder je Gang, 640×360). Zur Laufzeit gibt es kein Skelett, das man auswerten oder mischen könnte. Die Bewegung entsteht vorher: Meshy-Clip, Winkel je Knochen in Blender auslesen, Teile-Rig in Python (`tools/figur.py`) setzt die gemalten Teile, Ausgabe als Sheet.
+
+| Wo könnte ozz ansetzen? | Urteil | Begründung |
+|---|---|---|
+| **Im Spiel** (Laufzeit, statt Sprites) | nein | Bräuchte eine eigene C++-Erweiterung (GDExtension) und ein Skelett je Figur zur Laufzeit. Godot hat für 2D-Skelette schon `Skeleton2D`/`AnimationPlayer`; das Projekt hat sich bewusst für fertige Bilder entschieden (Pixel-Raster bleibt sauber, kein Schmieren beim Drehen). ozz löst ein Problem, das hier nicht besteht (viele 3D-Figuren schnell auswerten). |
+| **In der Pipeline** als Winkelquelle (statt Blender) | möglich, aber Umweg | `gltf2ozz` plus ein kleines C++-Programm könnte die Knochenwinkel je Bild ausgeben. Dasselbe leistet Blender heute, und ohne PC ginge es einfacher mit Python (`bpy` ohne Oberfläche oder eine glTF-Bibliothek wie `pygltflib`/`trimesh`), also in derselben Sprache wie das Teile-Rig. Ein C++-Build nur dafür wäre der dritte Werkzeugkasten für eine Aufgabe. |
+| **Root Motion** gegen rutschende Füße | Idee ja, Werkzeug nein | Die Schrittweite je Zyklus aus dem Clip zu lesen und daraus das Lauftempo im Spiel abzuleiten, behebt genau die Funde „Füße rutschen“ (Hermes-Joggen AN-10, Hinken AN-08, dazu die Lauftempo-Funde der Welt-Prüfer). Dafür reicht aber eine Zeile Rechnung: Weg der Hüfte (oder der Standfuß-Strecke) über einen Zyklus, geteilt durch die Zyklusdauer. Das kann das vorhandene Blender-Auslesen mitliefern. |
+| **Mischen/Überblenden** zwischen Bewegungen | nein | Bei 8-Bild-Sprites gibt es nichts zu mischen; Übergänge (Stehen → Gehen, Gehen → Greifen) müssen als eigene Bilder oder per harter Umschaltung auf einem passenden Bild gelöst werden. |
+| **IK** (Hand greift an Gegenstand) | nein | Greifen ist im Spiel eine feste Pose je Höhe; bei Figuren von 100 bis 290 px Höhe mit handgemalten Teilen bringt gerechnete IK keinen sichtbaren Gewinn. |
+| **Vierbeiner** (Pixel, Ziegen) | nein | ozz bringt keine Clips mit. Die Winkelquelle für Vierbeiner bleibt die Meshy-Bibliothek (Kapitel 1). |
+
+### 5.3 Was sich aus dem Fund trotzdem mitnehmen lässt
+
+1. **Quaternius Universal Animation Library als zweite freie Winkelquelle für Menschen.** Über die ozz-Beispiele gefunden. Lizenz laut itch.io- und OpenGameArt-Seite CC0 („Free to use in personal, educational and commercial projects“), also auch im öffentlichen Repo ablegbar, anders als die meisten itch.io-Pakete aus Kapitel 1. Kostenlose Standard-Fassung mit 45 Clips (Angabe OpenGameArt), „120+“ in den bezahlten Fassungen (Pro ab 9,99 $, Source mit `.blend` ab 14,99 $); Bewegung in acht Richtungen, Joggen, Sprinten, Schieben, Kriechen, Schwimmen, Sitzen, Gesten. Nur Zweibeiner. Nutzen: Sondergänge und Gesten, für die der Meshy-Clip nicht passt, ohne Meshy-Credits. **Nicht bestätigt:** Dateiformat in den Paketen, ob ein normaler Gehzyklus („walk“) in der kostenlosen Fassung steckt, ob die Clips auf der Stelle laufen oder mit Vorwärtsbewegung. Ein Kauf ist nicht nötig, um das zu prüfen (Standard-Fassung ist frei); heruntergeladen wurde nichts.
+2. **Schrittweite aus dem Clip statt nach Augenmaß.** Siehe Tabelle, Zeile Root Motion. Vorschlag: Das Rig-Skript schreibt je Gang die Strecke pro Zyklus in die Figuren-JSON, und `laufen_zu` leitet daraus das Tempo ab (oder die Prüfung meldet, wenn eingestelltes Tempo und Schrittweite um mehr als etwa 15 % auseinanderliegen). Das ist eine Änderung am eigenen Werkzeug, kein neues Programm.
+3. **Winkel-Auslesen ohne PC.** Die Lessons Learned führen Blender als „muss auf dem PC laufen“. Das Auslesen der Knochenwinkel aus einem GLB geht auch ohne Oberfläche in der Cloud (Python). Das hängt mit dem Workflow-Fund zusammen, dass Rig- und Prüfskripte nur auf dem PC liegen. Nicht ausprobiert.
+
+### 5.4 Empfehlung
+
+**Nicht einführen.** ozz-animation ist gut gemacht und frei, aber für 3D-Spiele mit eigener C++-Engine gedacht. Für ein 2D-Spiel mit fertigen Einzelbildern in Godot bringt es weder im Spiel noch in der Pipeline etwas, das Blender plus das vorhandene Python-Rig nicht einfacher können. Aufwand bei Einführung: geschätzt 1 bis 2 Tage (Build, Auslese-Programm, Anbindung an das Rig) ohne sichtbare Verbesserung einer einzigen Animation. Aufwand für die zwei mitgenommenen Ideen: Schrittweite ins Rig-Skript etwa 2 bis 3 Stunden, Quaternius-Clips sichten etwa 1 Stunde, beides 0 €.
+
+Die Schwächen, die das Review an den Animationen findet (Ruckeln an der Schleifennaht, rutschende Füße, fehlende Übergänge, steife Vierbeiner), liegen an Bildzahl, Schleifenschluss, Tempo-Abstimmung und gemalten Posen. Daran ändert eine Laufzeit-Bibliothek für Skelette nichts.
+
+**Kein Fund**, nur Einschätzung. Für `docs/quellen.md` (Vorschlag, Datei nicht geändert): Zeile „ozz-animation, geprüft 2.12., nicht passend (3D-Laufzeit, C++); Idee Root Motion → Schrittweite übernommen“ und Zeile „Quaternius Universal Animation Library, CC0, freie Winkelquelle für Zweibeiner, noch nicht gesichtet“.
+
+**Quellen (abgerufen 2.12.2026):** https://github.com/guillaumeblanc/ozz-animation · https://raw.githubusercontent.com/guillaumeblanc/ozz-animation/master/README.md · …/CHANGES.md · …/LICENSE.md · https://quaternius.itch.io/universal-animation-library · https://opengameart.org/content/universal-animation-library · https://forum.defold.com/t/ozz-animation-in-defold/78137 (nur als Suchtreffer gesehen). Das Veröffentlichungsdatum von 0.17.0 ließ sich nicht abrufen (GitHub-Seite gesperrt); die Seiten von Quaternius wurden über ein zusammenfassendes Abrufwerkzeug gelesen.
+
 ## Funde im Überblick
 
 Format des gemeinsamen Auftrags. R5-EXT-01 und -02 stehen ausführlich in Kapitel 3.1.
