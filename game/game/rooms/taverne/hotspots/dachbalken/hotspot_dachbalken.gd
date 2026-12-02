@@ -11,3 +11,9 @@ func _on_click() -> void:
 		await super()
 		return
 	Spiel.hinstellen(C.Pixel, R.current.get_marker_position("Balken"))
+
+
+## Pixel klickt den Balken an: er springt hinauf, statt erst zum Gehe-Punkt darunter zu laufen
+## (AP-05 lässt Pixel sonst zu jedem Hotspot hingehen).
+func _pixel_benutzt() -> void:
+	await _on_click()

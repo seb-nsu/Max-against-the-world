@@ -237,6 +237,8 @@ agora:
     R13: res://grafik/hintergruende/w2_bg_agora_ohne_arme_v01.png      # nach dem Finaltag: Sandale weg, Statue ohne Arme
   tiefe: 0.85
   laufbereich: [[8, 270], [1272, 270], [1272, 356], [8, 356]]
+  figur_skala:                 # Cicero steht hinten auf der Tribüne: kleiner, das Pult verdeckt ihn bis zur Hüfte (Sebastian, 02.12.2026)
+    cicero: 0.8
   marker:
     start: [1215, 310]
     von_faehrsteg_olympia: [1215, 310]
@@ -244,7 +246,7 @@ agora:
     von_startbuero: [416, 300]
     abwurf: [900, 315]
   figuren:
-    cicero: [762, 233]             # auf der Rednertribüne hinter dem Pult (Pult als Vordergrund)
+    cicero: [760, 239]             # auf der Rednertribüne hinter dem Pult (Pult als Vordergrund)
     tiro: [840, 300]
     tourist: [1040, 308]
     touristin: [1100, 308]

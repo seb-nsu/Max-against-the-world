@@ -2380,6 +2380,9 @@
     ]
    },
    "tiefe": 0.85,
+   "figur_skala": {
+    "cicero": 0.8
+   },
    "vordergrund": {
     "heuhaufen": {
      "bild": "res://grafik/props/heuhaufen.png",
@@ -2455,8 +2458,8 @@
      "id": "cicero",
      "script_name": "Cicero",
      "pos": [
-      762,
-      233
+      760,
+      239
      ]
     },
     {

@@ -302,6 +302,7 @@ def baue(abschnitt):
             **({"tiefe": float(lay["tiefe"])} if "tiefe" in lay else {}),
             **({"skala": float(lay["skala"])} if "skala" in lay else {}),
             **({"tiefe_oben_y": float(lay["tiefe_oben_y"])} if "tiefe_oben_y" in lay else {}),
+            **({"figur_skala": {k: float(v) for k, v in lay["figur_skala"].items()}} if lay.get("figur_skala") else {}),
             **({"stufen": lay["stufen"]} if lay.get("stufen") else {}),
             **({"ambiente": lay["ambiente"]} if lay.get("ambiente") else {}),
             **({"vordergrund": lay["vordergrund"]} if lay.get("vordergrund") else {}),

@@ -102,6 +102,12 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Nie `position =` auf eine Figur.** Popochiu merkt sich jede Figur zusätzlich in `_buffered_position` und setzt sie bei jedem Bildwechsel dorthin zurück. Immer `Spiel.hinstellen(figur, pos)` (oder `CQFigur.hinstellen`). Ein Tween auf `position` ist während des Laufs sicher, weil er jedes Bild neu schreibt; danach braucht es den Abgleich, sonst springt die Figur beim nächsten Bild an den Start.
 - **Testmodus darf den Fehler nicht verstecken.** `laufen_zu` sprang im Test nur auf das Ziel und ließ den Puffer leer; darum sah kein Test die Blocker. Jetzt nutzt auch der Testmodus `hinstellen`, und jeder Anspieltest meldet Figuren außerhalb des Raums.
 
+### Nachtrag 2.12. (AP-05): Standplätze
+
+- **Ein Ausschnitt aus dem Hintergrund als Vordergrund muss genau freigestellt sein.** Im Pult vor Cicero steckten Himmel, Bäume und Menge; über der Figur sahen die wie Löcher aus („blinde Flecken“). Nach jedem Vordergrund-Teil die Figur dahinter vergrößert ansehen, besonders an den Rändern.
+- **Standplätze per Test prüfen, nicht per Auge.** `Spiel.standplatz_probleme` simuliert das Ansprechen jeder Figur von links und rechts. Die Liste der Funde war kurz und genau (Nudelbude, Turmkeller, Agora), die anderen Fälle (Figuren hinter Tresen) waren gewollt.
+- **Neues Hingehen bricht Sonderfälle.** Pixel sprang auf den Balken nur, solange er nicht erst zum Hotspot lief; der Test im echten Modus (`--echt`) hat das gefunden, der Testmodus nicht. Sonderziele (`Balken`) überschreiben `_pixel_benutzt`.
+
 ### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
 
 - **Die Schrittweite gehört zum Gang, nicht zum Aufruf.** `tools/schritt.py` misst je Gang-Sheet, wie weit der Standfuß in einem Zyklus wandert, und schreibt `schritt_px` in die Figurendaten. `CQFigur` lässt die Beine dann so schnell laufen, wie die Figur sich bewegt, begrenzt auf das 0,6- bis 1,6-fache. Ein falsches Tempo in einem `laufen_zu` rutscht deshalb weniger, und eine ungenaue Messung verzerrt die Bewegung nicht.

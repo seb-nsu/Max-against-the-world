@@ -219,6 +219,12 @@ func _nach_uebergang() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
+	# AP-05 (R5-AN-51, R5-P-12): Max stellt sich mit Abstand zu Opa und schaut ihn an, Opa schaut zurück
+	if is_instance_valid(C.Opa) and has_character("Opa"):
+		await Spiel.hingehen(C.Opa)
+		if C.player.has_method("schauen_zu"):
+			C.player.schauen_zu(C.Opa.global_position.x)
+		C.Opa.schauen_zu(C.player.global_position.x)
 	await Spiel.szene([
 		Spiel.z("OPA", "P0_DACH_OPA_0010"),
 		Spiel.z("MAX", "P0_DACH_MAX_0020"),

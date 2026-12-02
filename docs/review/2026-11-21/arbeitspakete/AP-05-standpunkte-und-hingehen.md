@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -91,3 +91,11 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 - [Weltübergreifend, Muster M-06 und M-07](../bericht/09-weltuebergreifend.md)
 - [Animationen, Durchgang B](../bericht/06-animationen.md)
 - Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
+
+## Umsetzung Teil 1 (2. Dezember 2026)
+
+- **Hingehen zu Figuren** (`Spiel.hinpunkt`): Abstand aus den Breiten beider Figuren, mindestens 90 Pixel (skaliert). Geht es auf der eigenen Seite nicht, dann auf der anderen (R5-P-28: links von Pixel endet der Boden, Max stand mitten auf ihm). Plätze in einer dritten Figur fallen weg; Partner und Tiere zählen nicht, sie laufen mit. Steht hinter einem Tresen niemand frei, weicht Max seitlich aus (R5-AN-70, Nudelbude: nicht mehr im weinenden Mann).
+- **Prüfung in allen Anspieltests** (`Spiel.standplatz_probleme`): in jedem Raum keine zwei Figuren am selben Platz, und von links und rechts kommend steht der Spieler in keiner anderen Figur. Läuft in Prolog bis Welt 1, Welt 2, 3, 4 und Finale.
+- **Prolog:** Max schaut Opa beim Auftrag an, Opa zurück (R5-AN-51); Dose und Tasse hält Max mit der Geste `benutzen` vor Pixel (R5-P-28).
+- **Cicero** (Sebastian, 2.12.): hinter dem Pult, kleiner (Layout `figur_skala`), das Pult verdeckt ihn bis zur Hüfte. Im Pult-Ausschnitt `rednerpult_vorn.png` steckten Himmel, Bäume und Menge; freigestellt.
+- **Noch offen:** R5-AN-53 (Toadi), R5-AN-55 (Pixel auf Minka), R5-AN-68 (Finaltag-Würfe), R5-P-22 (Treppenhaus), R5-P-23 (vor dem Zapp-O-Mat), R5-W1-30, GD-W1-10, R5-W2-10, R5-W3-17, R5-W1-16, Gehe-Punkte im Layout.

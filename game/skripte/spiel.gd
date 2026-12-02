@@ -756,19 +756,7 @@ func _zeiger_flaeche(obj: PopochiuClickable) -> float:
 func hingehen(ziel: PopochiuClickable) -> void:
 	if testmodus or not is_instance_valid(C.player) or not C.player.is_inside_tree():
 		return
-	var punkt := ziel.to_global(ziel.walk_to_point)
-	# Zu einer Figur geht man nicht hinein, sondern stellt sich etwa 55 Pixel seitlich vor sie, auf
-	# die Seite, von der man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel).
-	if ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0:
-		var seite := -1.0 if C.player.global_position.x < ziel.global_position.x else 1.0
-		var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
-		# AP-05 (M-06): Abstand aus den Breiten beider Figuren, damit niemand im anderen steht
-		var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
-		for abstand in [maxf(55.0 * s, noetig), maxf(45.0 * s, noetig * 0.85), 40.0 * s]:
-			var p := ziel.global_position + Vector2(seite * abstand, 0)
-			if not R.current.get_navigation_path(C.player.global_position, p).is_empty() and R.current.get_navigation_path(C.player.global_position, p)[-1].distance_to(p) < 4.0:
-				punkt = p
-				break
+	var punkt := hinpunkt(ziel, C.player.global_position)
 	if R.current.get_navigation_path(C.player.global_position, punkt).is_empty():
 		# Ohne Weg bliebe walk_to() hängen (Popochiu 2.2.1 wartet dann ewig): nicht laufen.
 		push_warning("Kein Weg von %s nach %s (%s)" % [C.player.global_position, punkt, ziel.name])
@@ -776,6 +764,73 @@ func hingehen(ziel: PopochiuClickable) -> void:
 	await C.player.walk_to(punkt)
 	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(ziel.global_position.x)
+
+
+## Punkt, an den sich der Spieler von „von“ aus zu „ziel“ stellt (auch für den Test figuren_abstand).
+## Zu einer Figur geht man nicht hinein, sondern stellt sich seitlich vor sie, auf die Seite, von der
+## man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel). AP-05 (M-06): Abstand aus
+## den Breiten beider Figuren; geht es auf der eigenen Seite nicht (R5-P-28: links von Pixel endet
+## der Boden), dann auf der anderen. Plätze in einer dritten Figur fallen weg.
+func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
+	var punkt := ziel.to_global(ziel.walk_to_point)
+	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
+		return punkt
+	var seite := -1.0 if von.x < ziel.global_position.x else 1.0
+	var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
+	var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
+	var notfall := Vector2.INF
+	for sx in [seite, -seite]:
+		for abstand in [maxf(90.0 * s, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
+			var p: Vector2 = ziel.global_position + Vector2(sx * abstand, 0)
+			var weg: PackedVector2Array = R.current.get_navigation_path(von, p)
+			if weg.is_empty() or weg[-1].distance_to(p) >= 4.0:
+				continue
+			if figur_im_weg(p, [ziel, C.player] + mitlaeufer()) == null:
+				return p
+			if notfall == Vector2.INF:
+				notfall = p
+	if notfall != Vector2.INF:
+		return notfall
+	# Kein Platz neben der Figur (sie sitzt hinter einem Tresen, auf dem Sofa, auf einem Podest):
+	# walk_to läuft dann bis zum nächsten Punkt des Laufbereichs, und genau der zählt.
+	var weg: PackedVector2Array = R.current.get_navigation_path(von, punkt)
+	if weg.is_empty():
+		return punkt
+	# Steht dort schon jemand (R5-AN-70: vor Herrn Vier sitzt der weinende Mann), seitlich ausweichen.
+	var ende: Vector2 = weg[-1]
+	var ausser := [ziel, C.player] + mitlaeufer()
+	if figur_im_weg(ende, ausser) == null:
+		return ende
+	for dx in [-30.0, 30.0, -45.0, 45.0, -60.0, 60.0, -80.0, 80.0]:
+		var q := ende + Vector2(dx, 0)
+		var w2: PackedVector2Array = R.current.get_navigation_path(von, q)
+		if not w2.is_empty() and w2[-1].distance_to(q) < 4.0 and figur_im_weg(q, ausser) == null:
+			return q
+	return ende
+
+
+## Figuren, die mitlaufen und darum kein festes Hindernis sind: der Partner (Max oder Pixel) und
+## Tiere (Sobek, Ziegen, Kater).
+func mitlaeufer() -> Array:
+	if not is_instance_valid(R.current):
+		return []
+	return R.current.get_characters().filter(func(c): return c.script_name in ["Max", "Pixel"] \
+		or (c.has_method("bauplan") and c.bauplan().get("tier", false)))
+
+
+## Steht an „p“ schon eine Figur (außer den genannten)? Gilt als belegt, wenn die Füße weniger als
+## 60 Prozent der gemeinsamen halben Breite und weniger als 16 Pixel in der Tiefe auseinander sind.
+func figur_im_weg(p: Vector2, ausser: Array) -> PopochiuCharacter:
+	if not is_instance_valid(R.current):
+		return null
+	var breite := _figur_breite(C.player) if is_instance_valid(C.player) else 50.0
+	for c in R.current.get_characters():
+		if c in ausser or not c.visible:
+			continue
+		var d: Vector2 = c.global_position - p
+		if absf(d.y) < 16.0 and absf(d.x) < (breite + _figur_breite(c)) * 0.3:
+			return c
+	return null
 
 
 ## Breite der Klickfläche einer Figur im Raum (mit Skalierung); ohne Klickfläche 50 Pixel.
@@ -1052,6 +1107,34 @@ func figuren_ausserhalb() -> Array[String]:
 		# nur seitlich und unten: über dem Bild hängen Figuren gewollt, bevor sie hereinfallen (Dorfplatz)
 		if c.visible and (c.position.x < -20.0 or c.position.x > breite + 20.0 or c.position.y > 380.0):
 			out.append("%s bei %s (Raum %s)" % [c.script_name, c.position, R.current.script_name])
+	return out
+
+
+## AP-05 (M-06): Standplätze im aktuellen Raum. Meldet zwei Figuren am selben Platz und Plätze, an die
+## sich der Spieler beim Ansprechen in eine andere Figur stellen würde (von links und von rechts).
+func standplatz_probleme() -> Array[String]:
+	var out: Array[String] = []
+	if not is_instance_valid(R.current) or not is_instance_valid(C.player) or not C.player.is_inside_tree():
+		return out
+	var figuren: Array = R.current.get_characters().filter(func(c): return c.visible and c != C.player)
+	for i in figuren.size():
+		for k in range(i + 1, figuren.size()):
+			var a: PopochiuCharacter = figuren[i]
+			var b: PopochiuCharacter = figuren[k]
+			if a.global_position.distance_to(b.global_position) < 6.0:
+				out.append("%s und %s am selben Platz %s (Raum %s)" % [a.script_name, b.script_name,
+					a.global_position, R.current.script_name])
+	var mit := mitlaeufer()
+	for c in figuren:
+		if not c.clickable or c in mit:
+			continue
+		for sx in [-1.0, 1.0]:
+			var von: Vector2 = c.global_position + Vector2(sx * 400.0, 0)
+			var p := hinpunkt(c, von)
+			var andere := figur_im_weg(p, [c, C.player] + mit)
+			if andere != null:
+				out.append("Zu %s von %s: Spieler stünde in %s bei %s (Raum %s)" % [c.script_name,
+					"links" if sx < 0 else "rechts", andere.script_name, p, R.current.script_name])
 	return out
 
 

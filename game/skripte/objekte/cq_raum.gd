@@ -49,10 +49,24 @@ func tiefe_anwenden() -> void:
 	if Engine.is_editor_hint():
 		return
 	var ys: Array = bauplan().get("laufbereich", []).map(func(p): return float(p[1]))
+	var eigene: Dictionary = bauplan().get("figur_skala", {})
 	for c in get_characters():
 		var chr := c as PopochiuCharacter
 		if chr == null:
 			continue
+		# Layout „figur_skala: {cicero: 0.8}“: feste Größe für eine Figur abseits des Laufbereichs
+		# (Cicero hinten auf der Tribüne). Popochiu setzt bei jedem Bild default_scale.
+		var eigen = eigene.get(String(chr.script_name).to_snake_case(), null)
+		if eigen != null:
+			chr.ignore_region_scaling = true
+			chr.default_scale = Vector2(float(eigen), float(eigen))
+			chr.set_meta("figur_skala", true)
+			chr.update_scale()
+			continue
+		if chr.has_meta("figur_skala"):
+			chr.remove_meta("figur_skala")
+			chr.ignore_region_scaling = false
+			chr.default_scale = Vector2.ONE
 		if not tiefe_aktiv() or ys.is_empty():
 			if not chr.scaling_region.is_empty():
 				chr.scaling_region = {}
