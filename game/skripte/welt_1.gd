@@ -83,9 +83,15 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		C.Pixel.modulate = FELL_FARBE if fell and not eigenes_bild else Color.WHITE
 
 
+## R5-W1-30: Die Abnehmer stehen nicht in einer Reihe vor Smaugi, sondern verteilt: Humbert
+## vorn links (nicht am Eingang, dort steht Max), Grimmzahn und Zeldina rechts gestaffelt. Smaugi,
+## Schwert und Goldhaufen bleiben frei.
+const ABNEHMER_PLAETZE := [Vector2(245, 342), Vector2(520, 300), Vector2(600, 338)]
+
+
 static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 	if sn in ABNEHMER and raum.has_method("has_marker") and raum.has_marker("Abnehmer"):
-		return raum.get_marker_position("Abnehmer") + Vector2(72 * ABNEHMER.find(sn), 0)
+		return ABNEHMER_PLAETZE[ABNEHMER.find(sn)]
 	if raum.has_method("has_marker") and raum.has_marker("Ziegen"):
 		return raum.get_marker_position("Ziegen") + Vector2(48 * i, 0)
 	var basis: Vector2 = C.Max.position if is_instance_valid(C.Max) else Vector2(320, 320)

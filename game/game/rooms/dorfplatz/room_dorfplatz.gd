@@ -90,7 +90,12 @@ func _landung_vorbereiten() -> void:
 		Spiel.hinstellen(C.Pixel, _ziel_pix + Vector2(0, -400))
 		_pixel_haltung("stehen")   # landet auf allen vier Pfoten
 	if has_character("Toadi"):
-		_toadi_ziel = C.Toadi.position
+		# R5-AN-53: Toadi rennt bis auf rund 80 Pixel an Max heran (nicht nur an den Bildrand) und
+		# stellt sich nicht in Pixel, der neben Max landet.
+		var ziel_x := _ziel_max.x + 85.0
+		if _ziel_pix != Vector2.ZERO and absf(_ziel_pix.x - ziel_x) < 35.0:
+			ziel_x = _ziel_pix.x + 45.0
+		_toadi_ziel = Vector2(ziel_x, _ziel_max.y - 4.0)
 		Spiel.hinstellen(C.Toadi, Vector2(minf(width - 20.0, _ziel_max.x + 420.0), _toadi_ziel.y))
 
 

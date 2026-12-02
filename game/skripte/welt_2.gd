@@ -1746,7 +1746,27 @@ func gegenstand_sockel(_obj, iid) -> bool:
 #endregion
 
 #region Finaltag (R13): Speer, Diskus, Rede-Ringen ##################################################
+## R5-AN-68: Speer und Diskus fliegen nicht in Leonidas. Steht er näher als 150 Pixel an Max, tritt
+## er zurück, und Max wirft von ihm weg.
+func _wurfbahn_frei() -> void:
+	if not is_instance_valid(R.current) or not R.current.has_character("Leonidas") or not is_instance_valid(C.player):
+		return
+	var leo: PopochiuCharacter = C.get_character("Leonidas")
+	var dx := leo.global_position.x - C.player.global_position.x
+	if absf(dx) < 150.0:
+		var ziel := Vector2(C.player.global_position.x + signf(dx if dx != 0.0 else -1.0) * 150.0, leo.global_position.y)
+		ziel.x = clampf(ziel.x, 30.0, float(R.current.width) - 30.0)
+		if leo is CQFigur:
+			await leo.laufen_zu(ziel, 70.0)
+		else:
+			Spiel.hinstellen(leo, ziel)
+		if leo.has_method("schauen_zu"):
+			leo.schauen_zu(C.player.global_position.x)
+	if C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.player.global_position.x - signf(leo.global_position.x - C.player.global_position.x) * 100.0)
+
 func _finaltag() -> void:
+	await _wurfbahn_frei()
 	var bestochen := Zustand.geloest("R6b")
 	var speer := ["W2_FINA_RAM_0010", "W2_FINA_MAX_0020"]
 	if bestochen:

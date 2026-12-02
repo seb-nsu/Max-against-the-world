@@ -572,6 +572,7 @@ func angekommen(nr: int) -> bool:
 
 
 func zs_ankunft(nr: int) -> void:
+	await _vom_bildschirm_weg()
 	var schritte := []
 	for z in ZS_ANKUNFT[nr]:
 		if z == "@":
@@ -590,6 +591,21 @@ func zs_ankunft(nr: int) -> void:
 	await _mitbringsel_abgeben(nr)  # falls übersprungen
 	wunsch_eintragen(nr)
 	Spielstand.autospeichern()
+
+
+## R5-P-23: Nach dem Herauspurzeln steht Max nicht mitten vor dem Zapp-O-Mat, sondern geht rechts
+## neben Opa (mit Abstand), beide schauen sich an.
+func _vom_bildschirm_weg() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or not is_instance_valid(C.player):
+		return
+	var ziel := C.Opa.position + Vector2(90.0 * absf(C.Opa.scale.x), 0.0)
+	var weg := get_navigation_path(C.player.position, ziel)
+	if weg.is_empty() or weg[-1].distance_to(ziel) > 4.0:
+		return
+	await C.player.walk_to(ziel)
+	if C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.Opa.position.x)
+	C.Opa.schauen_zu(C.player.position.x)
 
 
 ## Pixels Einkaufsliste (Notizbuch Seite 3): ein Wunsch je Rückkehr, der vierte (Milch) in Welt 4.

@@ -19,3 +19,22 @@ func _on_room_exited() -> void:
 		if "walk_speed_override" in c:
 			c.walk_speed_override = 0.0
 		c.animation_prefix = ""
+
+
+## R5-P-22: Wer vom Dachboden herunterkommt, stand unter der Luke und war nur mit den Beinen im
+## Bild. Er geht jetzt ein paar Stufen herunter, bis er ganz zu sehen ist.
+const UNTER_DER_LUKE := Vector2(440, 150)
+var _von_oben := false
+
+
+func _raum_betreten(_erster_besuch: bool) -> void:
+	_von_oben = Spiel.herkunft_raum == "Dachboden"
+
+
+func _nach_uebergang() -> void:
+	if not _von_oben or Spiel.testmodus or not is_instance_valid(C.player):
+		return
+	_von_oben = false
+	if get_navigation_path(C.player.position, UNTER_DER_LUKE).is_empty():
+		return
+	await C.player.walk_to(UNTER_DER_LUKE)

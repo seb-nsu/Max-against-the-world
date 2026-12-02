@@ -122,6 +122,9 @@ func _pixel_umgarnt_minka() -> void:
 	C.Minka.visible = false
 	await C.Pixel.geste("minka_umgarnen")
 	C.Minka.visible = true
+	# R5-AN-55: Danach sitzt Pixel neben Minka, nicht auf ihr, und schaut sie an
+	await C.Pixel.laufen_zu(Vector2(m.x - 46.0 * absf(C.Pixel.scale.x), m.y + 2.0), 50.0)
+	C.Pixel.schauen_zu(m.x)
 
 
 ## Minka steht auf und geht zur Tür hinaus (0980 „folgt Pixel nach draußen“), Review Fund 18.
