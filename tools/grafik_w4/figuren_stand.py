@@ -51,7 +51,7 @@ BLAETTER = {
     "nashorn": ("6bvhao6bvhao6bvh", "breite", 201),             # F14
     "flamingo": ("lszvlhlszvlhlszv", "hoehe", 81),              # F15
     "geier": ("wrm1frwrm1frwrm1", "hoehe", 101),                # F13, samt Ast
-    "gepard_liegt": ("rds7nards7nards7", "breite", 120),        # F12, zweite Pose
+    "gepard_liegt": ("rds7nards7nards7", "breite", 162),        # F12, zweite Pose; Kopf so groß wie im Sitzen
     "gepard": ("rds7nards7nards72", "hoehe", 101),              # F12, sitzt
     "hyaene": ("2sek2k2sek2k2sek", "hoehe", 115),               # F11
     "loewe_krone": ("nxgn2anxgn2anxgn", "hoehe", 175),          # F10, steht mit Krone (Maßstab wie liegend)

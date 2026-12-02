@@ -9,7 +9,14 @@ transparenter Hintergrund, b00.png …). Hier:
 3. einen Umriss in der dunkelsten Sprite-Farbe ziehen,
 4. mit tools/grafik_w3/figuren_einbau.py als Gang (Fußlinie, mittig) in game/grafik/figuren/<id>.png einbauen.
 
-Aufruf: python3 tools/grafik_w4/tier_meshy.py <render-ordner> <figur> <animation> <maßstab> <bilder> <ms> [variante …]
+Gemalte Fassung (--gemalt): Gemini malt jedes Bild im Stil des Konzeptblatts nach, Meshy liefert nur die Beinstellung
+(docs/grafik/welt-4.md, „Tiere über Meshy“). Dann liegen gemalt_1.png … auf Magenta im Ordner; die Farben stimmen schon,
+deshalb nur Runden auf die Sprite-Palette. Gemini setzt das Tier nicht immer an dieselbe Stelle: jedes Bild wird an der
+Mitte von Rumpf und Kopf (obere 60 %) ausgerichtet.
+
+--gemalt-gleich bringt dabei alle Bilder auf dieselbe Höhe (Gang mit Pfoten am Boden und Ohren oben, Hyäne).
+
+Aufruf: python3 tools/grafik_w4/tier_meshy.py [--gemalt|--gemalt-gleich] <ordner> <figur> <animation> <maßstab> <bilder> <ms> [variante …]
 Beispiel (Gepard-Sprint): python3 tools/grafik_w4/tier_meshy.py <meshy>/gepard/leopard_rennen/seite gepard rennen 0.33 8 60 gepard_liegt
 """
 import json
@@ -35,14 +42,21 @@ def sprite_pixel(namen):
     return np.concatenate(px).astype(float)
 
 
-def verpixeln(pfad, box, s, ref, pal, umriss):
-    im = Image.open(pfad).convert("RGBA").crop(box)
+def magenta_frei(pfad):
+    a = np.asarray(Image.open(pfad).convert("RGBA")).copy()
+    r, g, b = (a[..., k].astype(int) for k in range(3))
+    a[..., 3] = np.where((r > 150) & (b > 150) & (g < 120) & (np.abs(r - b) < 70), 0, 255)
+    return Image.fromarray(a)
+
+
+def verpixeln(pfad, box, s, ref, pal, umriss, angleichen=True):
+    im = (magenta_frei(pfad) if not angleichen else Image.open(pfad).convert("RGBA")).crop(box)
     w, h = round(im.width * s), round(im.height * s)
     a = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float)
     al = a[..., 3] > 110
     o = a[..., :3]
     rgb = o.copy()
-    for k in range(3):
+    for k in range(3 if angleichen else 0):
         v = rgb[..., k][al]
         rang = np.argsort(np.argsort(v)) / max(len(v) - 1, 1)
         rgb[..., k][al] = np.quantile(ref[:, k], rang)
@@ -66,21 +80,48 @@ def verpixeln(pfad, box, s, ref, pal, umriss):
 
 
 def main():
-    ordner, fig, anim, s, n, ms = Path(sys.argv[1]), sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
-    ref = sprite_pixel([fig] + sys.argv[7:])
+    arg = sys.argv[1:]
+    gemalt = arg[0] in ("--gemalt", "--gemalt-gleich")
+    gleich = arg[0] == "--gemalt-gleich"   # Gemini malt das Tier je Bild etwas größer oder kleiner: auf gleiche Höhe
+    if gemalt:
+        arg = arg[1:]
+    ordner, fig, anim, s, n, ms = Path(arg[0]), arg[1], arg[2], float(arg[3]), int(arg[4]), int(arg[5])
+    ref = sprite_pixel([fig] + arg[6:])
     pal = np.unique(ref, axis=0)
     umriss = pal[np.argmin(pal.sum(1))]
-    pfade = [ordner / f"b{i:02d}.png" for i in range(n)]
-    bs = [Image.open(p).getbbox() for p in pfade]
-    box = (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
-    bilder = [verpixeln(p, box, s, ref, pal, umriss) for p in pfade]
-    H = max(b.shape[0] for b in bilder)
-    W = max(b.shape[1] for b in bilder)
-    zellen = []
-    for b in bilder:
-        z = np.zeros((H, W, 4), np.uint8)
-        z[H - b.shape[0]:, :b.shape[1]] = b
-        zellen.append(z)
+    if gemalt:
+        pfade = [ordner / f"gemalt_{i + 1}.png" for i in range(n)]
+        boxen = [magenta_frei(p).getbbox() for p in pfade]
+        hoehen = [b[3] - b[1] for b in boxen]
+        faktor = [float(np.median(hoehen)) / h if gleich else 1.0 for h in hoehen]
+        bilder = [verpixeln(p, b, s * f, ref, pal, umriss, False) for p, b, f in zip(pfade, boxen, faktor)]
+        mitte = []
+        for b in bilder:
+            m = b[..., 3] > 0
+            ys, xs = np.nonzero(m[:int(m.shape[0] * 0.6)])
+            mitte.append((xs.mean(), ys.mean()))
+        links = max(mx for mx, _ in mitte)
+        oben = max(my for _, my in mitte)
+        W = int(np.ceil(links + max(b.shape[1] - mx for b, (mx, _) in zip(bilder, mitte)))) + 2
+        H = int(np.ceil(oben + max(b.shape[0] - my for b, (_, my) in zip(bilder, mitte)))) + 2
+        zellen = []
+        for b, (mx, my) in zip(bilder, mitte):
+            z = np.zeros((H, W, 4), np.uint8)
+            x0, y0 = int(round(links - mx)), int(round(oben - my))
+            z[y0:y0 + b.shape[0], x0:x0 + b.shape[1]] = b
+            zellen.append(z)
+    else:
+        pfade = [ordner / f"b{i:02d}.png" for i in range(n)]
+        bs = [Image.open(p).getbbox() for p in pfade]
+        box = (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
+        bilder = [verpixeln(p, box, s, ref, pal, umriss) for p in pfade]
+        H = max(b.shape[0] for b in bilder)
+        W = max(b.shape[1] for b in bilder)
+        zellen = []
+        for b in bilder:
+            z = np.zeros((H, W, 4), np.uint8)
+            z[H - b.shape[0]:, :b.shape[1]] = b
+            zellen.append(z)
     tmp = Path(tempfile.mkdtemp())
     png = tmp / f"{fig}_{anim}.png"
     Image.fromarray(np.concatenate(zellen, 1)).save(png)
@@ -93,7 +134,7 @@ def main():
     pfad = WURZEL / "game" / "daten" / "figuren" / f"{fig}.json"
     daten = json.loads(pfad.read_text(encoding="utf-8"))
     daten["quelle"] = (f"tools/grafik_w4/reden_ruhe.py ({fig}), {anim} aus dem Meshy-Clip mit tools/grafik_w4/tier_meshy.py "
-                       f"(Maßstab {s})")
+                       f"({'von Gemini nachgemalt, ' if gemalt else ''}Maßstab {s})")
     pfad.write_text(json.dumps(daten, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(bericht))
 

@@ -968,18 +968,20 @@ func benutzen_gepard(_obj, _x) -> bool:
 	return true
 
 
-## Sprint aus dem Meshy-Clip (tools/grafik_w4/tier_meshy.py): rechts aus dem Bild, eine Runde später von links
-## zurück an den alten Platz; dort liegt er dann (Variante gepard_liegt über _bildvarianten).
+## Sprint (Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt; tools/grafik_w4/tier_meshy.py): weg von Max
+## links aus dem Bild, ohne andere Tiere zu kreuzen; kommt zurück und liegt dann an seinem Platz
+## (Variante gepard_liegt über _bildvarianten).
 func _gepard_sprint() -> void:
 	var g = C.get_character("Gepard")
 	if not g is CQFigur or not g.is_inside_tree() or not g.hat_animation("rennen"):
 		return
 	var platz: Vector2 = g.position
-	await g.laufen_zu(Vector2(1400, platz.y), 420.0, "rennen")
-	g.position = Vector2(-120, platz.y)
+	await g.laufen_zu(Vector2(-140, platz.y + 10.0), 380.0, "rennen")
+	g.position = Vector2(-140, platz.y + 6.0)
 	if not Spiel.testmodus:
-		await g.get_tree().create_timer(1.0).timeout
-	await g.laufen_zu(platz, 300.0, "rennen")
+		await g.get_tree().create_timer(1.5).timeout
+	await g.laufen_zu(platz, 340.0, "rennen")
+	g.schauen_zu(platz.x + 100.0)
 
 
 func pixel_gepard(_obj, _x) -> bool:
@@ -1055,13 +1057,15 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	return true
 
 
-## Die Hyäne wird abgeführt (VERH_HYA_0400): Gang aus dem Meshy-Clip (tools/grafik_w4/tier_meshy.py), links
-## aus dem Bild, dann ist sie weg (Abgang ohne Rückfall in den Stand).
+## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
+## (tools/grafik_w4/tier_meshy.py). Erst nach vorn an den Bildrand, dann links hinaus, damit sie nicht über den
+## liegenden Geparden läuft; danach ist sie weg (Abgang ohne Rückfall in den Stand).
 func _hyaene_abgang() -> void:
 	var h = C.get_character("Hyaene")
 	if not h is CQFigur or not h.is_inside_tree():
 		return
-	await h.laufen_zu(Vector2(-100, h.position.y), 90.0)
+	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 70.0)
+	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
 	Spiel.figur_hier("Hyaene", false)
 
 
