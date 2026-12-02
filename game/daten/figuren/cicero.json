@@ -130,10 +130,22 @@
    ]
   },
   "talk": {
-   "von": 22,
-   "bilder": 4,
+   "von": 17,
+   "bilder": 2,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "toga_zupfen": {
    "von": 19,
@@ -174,24 +186,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 17,
-   "bilder": 2,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
    ]
   }
  }

@@ -138,12 +138,6 @@
    ]
   },
   "talk": {
-   "von": 20,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "reden_pose": {
    "von": 17,
    "bilder": 3,
    "ms": 150,

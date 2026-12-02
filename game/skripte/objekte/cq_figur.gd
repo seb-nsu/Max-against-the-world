@@ -180,6 +180,86 @@ func springen_zu(ziel: Vector2, bogen := 30.0, dauer := 0.42) -> void:
 	await t.finished
 
 
+## Flugbahn für Würfe, Katapult und Geschosse (AP-03, für die Regie-Pakete; Review 21.11., Kapitel 1.7):
+## knoten fliegt in dauer Sekunden auf einer Parabel nach ziel; hoehe = Scheitel über der höheren der
+## beiden Stellen; drehung = ganze Umdrehungen im Flug (0 = ohne Drehen). Leicht beschleunigt am Ende
+## (Schwerkraft). Beim Überspringen oder im Testmodus sofort am Ziel. Geht für Figuren und Requisiten.
+static func flugbahn(knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6, drehung := 0.0) -> void:
+	if not is_instance_valid(knoten):
+		return
+	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus:
+		knoten.position = ziel
+		if knoten is PopochiuCharacter:
+			(knoten as PopochiuCharacter).sync_buffered_position()
+		return
+	var start := knoten.position
+	var winkel := knoten.rotation
+	var spitze := minf(start.y, ziel.y) - hoehe
+	var t := knoten.create_tween()
+	t.tween_method(func(k: float):
+		knoten.position = flugpunkt(start, ziel, spitze, k)
+		if drehung != 0.0:
+			knoten.rotation = winkel + TAU * drehung * k
+		if knoten is PopochiuCharacter:
+			(knoten as PopochiuCharacter).sync_buffered_position(), 0.0, 1.0, dauer) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	if drehung != 0.0:
+		knoten.rotation = winkel
+
+
+## Punkt der Parabel durch start, Scheitelhöhe spitze (y) und ziel bei k (0 bis 1).
+static func flugpunkt(start: Vector2, ziel: Vector2, spitze: float, k: float) -> Vector2:
+	var mitte := 2.0 * spitze - (start.y + ziel.y) / 2.0
+	return Vector2(lerpf(start.x, ziel.x, k),
+		(1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * mitte + k * k * ziel.y)
+
+
+## Die Figur selbst fliegt (Katapult, Rauswurf): Bild der Bewegung anim, wenn sie es hat.
+func fliegen_zu(ziel: Vector2, hoehe := 60.0, dauer := 0.8, drehung := 0.0, anim := "") -> void:
+	if not anim.is_empty() and hat_animation(anim) and not gesten_aus():
+		play_animation(anim)
+	schauen_zu(ziel.x)
+	await flugbahn(self, ziel, hoehe, dauer, drehung)
+	_play_idle()
+
+
+## Strecken und Stauchen des Bilds (Squash and Stretch, Kapitel 1.7): faktor ist die Größe am Höhepunkt
+## (x, y), danach federt das Bild zurück. Der Fußpunkt bleibt stehen, weil das Bild unten verankert ist.
+func strecken(faktor := Vector2(0.85, 1.2), dauer := 0.25) -> void:
+	var bild := get_node_or_null("Sprite2D") as Node2D
+	if bild == null or gesten_aus():
+		return
+	var t := create_tween()
+	t.tween_property(bild, "scale", faktor, dauer * 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(bild, "scale", Vector2.ONE, dauer * 0.6).set_trans(Tween.TRANS_ELASTIC) \
+		.set_ease(Tween.EASE_OUT)
+	await t.finished
+
+
+## Einsaugen (Zapp-O-Mat, Portal): Die Figur wird schmal und lang, rutscht zu ziel und verschwindet.
+## Danach unsichtbar mit normaler Größe; sichtbar machen ist Sache der Szene.
+func einsaugen(ziel: Vector2, dauer := 0.6) -> void:
+	var bild := get_node_or_null("Sprite2D") as Node2D
+	if gesten_aus() or bild == null:
+		position = ziel
+		sync_buffered_position()
+		visible = false
+		return
+	var t := create_tween()
+	t.tween_property(bild, "scale", Vector2(0.55, 1.35), dauer * 0.35).set_trans(Tween.TRANS_QUAD)
+	t.parallel().tween_method(func(p: Vector2):
+		position = p
+		sync_buffered_position(), position, ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(bild, "scale", Vector2(0.05, 1.6), dauer).set_delay(dauer * 0.35) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(bild, "modulate:a", 0.0, dauer * 0.3).set_delay(dauer * 0.7)
+	await t.finished
+	visible = false
+	bild.scale = Vector2.ONE
+	bild.modulate.a = 1.0
+
+
 ## Läuft mit Gehzyklus zu ziel, ohne Wegfindung (hinter den Tresen, aus dem Bild, über Stellen
 ## außerhalb des Laufbereichs). tempo in Pixeln je Sekunde. Beim Überspringen sofort dort.
 ## Für Szenen, in denen das Skript eine Bewegung beschreibt (Review Fund 18). anim: eigene Lauf-Animation
@@ -204,6 +284,8 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
 		schauen_zu(ziel.x)
 		_play_walk(ziel)
 		walk_animation = vorher
+		# Beine im Takt des Wegs (AP-03, R5-AN-09): eigener Faktor statt des Raum-Faktors aus _play_walk
+		_gang_tempo(_bein_faktor(gang, tempo))
 	else:
 		schauen_zu(ziel.x)
 	var t := create_tween()
@@ -304,6 +386,8 @@ func grafik_laden(variante := "") -> bool:
 		anim.length = folge.size() * dauer
 		anim.loop_mode = Animation.LOOP_LINEAR if a.get("schleife", true) else Animation.LOOP_NONE
 		lib.add_animation(name, anim)
+		if a.has("schritt_px"):
+			anim.set_meta("schritt_px", float(a.schritt_px))
 	# Nach vorn und nach hinten (gesten-regie.md, Gehvarianten): Popochiu sucht die Richtungsendungen
 	# vor dem Namen ohne Endung, darum braucht es dann auch walk_r und walk_l, sonst liefe die Figur
 	# seitwärts mit walk_d. Vorn und hinten gilt nur bei fast senkrechten Wegen (67,5 bis 112,5 Grad).
@@ -639,7 +723,25 @@ func _play_idle() -> void:
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
+	var vorher := current_animation
 	super()
+	_ruhe_versetzen(vorher)
+
+
+## Ruhe nicht im Gleichtakt (AP-03, Review 21.11., R5-AN-57): Beginnt die Ruhe-Schleife neu, startet sie
+## an einer Stelle, die aus dem Namen der Figur folgt (fest, damit Bildvergleiche gleich bleiben). So wechseln
+## Minka und Berta in der Taverne nicht mehr gleichzeitig ihre Bilder.
+func _ruhe_versetzen(vorher: String) -> void:
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.is_playing() or ap.current_animation == vorher:
+		return
+	var a := ap.get_animation(ap.current_animation)
+	if a == null or a.loop_mode == Animation.LOOP_NONE or a.length <= 0.0:
+		return
+	if not ap.current_animation.begins_with(idle_animation):
+		return
+	var anteil := float(absi(hash(objekt_id())) % 1000) / 1000.0
+	ap.seek(a.length * anteil, true)
 
 
 func _play_talk() -> void:
@@ -655,7 +757,34 @@ func _play_walk(target_pos: Vector2) -> void:
 		geste_laeuft = false
 		geste_gehalten = false
 	super(target_pos)
-	_gang_tempo(float(get_meta("gang_tempo", 1.0)))
+	_gang_tempo(_bein_faktor(walk_animation, current_walk_speed))
+
+
+## Schrittweite und Lauftempo (AP-03, Review 21.11., R5-AN-09): tools/schritt.py schreibt je Gang
+## „schritt_px“ (Strecke des Standfußes je Zyklus) in die Figurendaten. Bewegt sich die Figur mit tempo
+## Pixeln je Sekunde, laufen die Beine mit tempo / (schritt_px × Größe / Zyklusdauer), damit der Standfuß
+## am Boden bleibt; begrenzt auf BEINE_MIN bis BEINE_MAX, damit eine ungenaue Messung die Bewegung nicht
+## verzerrt. Ohne schritt_px gilt wie bisher der Ausgleich der Raum-„skala“ (CQRaum.tiefe_anwenden).
+const BEINE_MIN := 0.6
+const BEINE_MAX := 1.6
+
+
+## Natürliches Tempo eines Gangs in Pixeln je Sekunde bei der aktuellen Größe (0, wenn unbekannt).
+func gang_tempo_natuerlich(gang := "walk") -> float:
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.has_animation(gang):
+		return 0.0
+	var a := ap.get_animation(gang)
+	if not a.has_meta("schritt_px") or a.length <= 0.0:
+		return 0.0
+	return float(a.get_meta("schritt_px")) * absf(scale.x) / a.length
+
+
+func _bein_faktor(gang: String, tempo: float) -> float:
+	var natuerlich := gang_tempo_natuerlich(gang)
+	if natuerlich <= 0.0 or tempo <= 0.0:
+		return float(get_meta("gang_tempo", 1.0))
+	return clampf(tempo / natuerlich, BEINE_MIN, BEINE_MAX)
 
 
 ## Läuft die Figur im Raum schneller als ihre Größe (CQRaum.tiefe_anwenden, Raum-„skala“), laufen

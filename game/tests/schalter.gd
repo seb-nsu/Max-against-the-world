@@ -148,6 +148,23 @@ func _durchlauf(einst) -> void:
 	S.testmodus = true
 	K.probe_stimmen.clear()
 
+	print("Gang und Ruhe (AP-03)")
+	var mf = S.figur("MAX")
+	var skala := absf(mf.scale.x)
+	var natur: float = mf.gang_tempo_natuerlich("walk")
+	_pruefe(absf(natur / skala - 150.0) < 8.0, "Max: Schrittweite passt zu 150 px/s bei Größe 1 (%.0f)" % (natur / skala))
+	_pruefe(is_equal_approx(mf._bein_faktor("walk", natur), 1.0)
+		and is_equal_approx(mf._bein_faktor("walk", natur * 0.2), mf.BEINE_MIN)
+		and is_equal_approx(mf._bein_faktor("walk", natur * 1.3), 1.3),
+		"Beine laufen im Takt des Wegs, begrenzt")
+	mf.play_animation("talk")
+	mf._play_idle()
+	var ap: AnimationPlayer = mf.get_node("AnimationPlayer")
+	var soll: float = ap.get_animation(ap.current_animation).length * float(absi(hash(mf.objekt_id())) % 1000) / 1000.0
+	_pruefe(absf(ap.current_animation_position - soll) < 0.02, "Ruhe beginnt an der Stelle aus dem Namen (%.2f s)" % soll)
+	var p_mitte: Vector2 = mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, 0.5)
+	_pruefe(is_equal_approx(p_mitte.y, 200.0) and is_equal_approx(p_mitte.x, 100.0), "Flugbahn: Scheitel in der Mitte")
+
 	print("Bildschirmwackeln")
 	var fremd := []
 	for z in F.WACKELN:

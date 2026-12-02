@@ -525,8 +525,9 @@ func _katze_schleife() -> void:
 
 
 ## Nach dem Hexenschuss hinkt Max bis zum Ende der Welt (Hand am Rücken, W3-B47), mit eigenem Tempo: die Bilder
-## laufen 85 ms (figuren_einbau.py), der Körper 90 statt 150 px/s, sonst rutschen die Füße (W3-R08-04)
-const HINKEN_TEMPO := 90.0
+## laufen 85 ms (figuren_einbau.py), der Körper 75 statt 150 px/s (W3-R08-04). Der Schritt passt zu 59 px/s
+## (tools/schritt.py); die Beine laufen dafür 1,27-fach (CQFigur._bein_faktor, AP-03, R5-AN-09; vorher 90 px/s)
+const HINKEN_TEMPO := 75.0
 
 
 func _max_gang(hinkt := true) -> void:

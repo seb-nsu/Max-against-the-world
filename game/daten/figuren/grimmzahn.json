@@ -14,7 +14,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 45,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "protest": {
    "von": 16,

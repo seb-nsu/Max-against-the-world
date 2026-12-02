@@ -547,7 +547,8 @@ func fahren(ziel: String) -> void:
 	# Der Fährmann geht die paar Schritte zum Stegende (Animation „walk“)
 	var fae = C.get_character("Faehrmann")
 	if fae != null and fae.has_method("laufen_zu") and fae.is_inside_tree() and fae.visible:
-		await fae.laufen_zu(Vector2(maxf(30.0, fae.position.x - 50.0), fae.position.y), 45.0)
+		# 70 px/s: langsamer rutschen die Füße, auch mit den Beinen auf 0,6 (AP-03, R5-AN-09; vorher 45)
+		await fae.laufen_zu(Vector2(maxf(30.0, fae.position.x - 50.0), fae.position.y), 70.0)
 	var zeilen := ["W2_FAHR_FAE_0030"]
 	var fahrten := int(Zustand.wert("W2_FAHRTEN", 0))
 	if fahrten == 0:

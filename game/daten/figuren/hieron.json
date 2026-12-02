@@ -79,10 +79,20 @@
    ]
   },
   "talk": {
-   "von": 23,
-   "bilder": 4,
+   "von": 14,
+   "bilder": 3,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
+   ]
   },
   "ungeduld": {
    "von": 17,
@@ -133,22 +143,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 14,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
    ]
   }
  }

@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 45,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 56
   },
   "kochbuch": {
    "von": 16,
@@ -47,18 +48,6 @@
    ]
   },
   "talk": {
-   "von": 38,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "ruehren": {
-   "von": 30,
-   "bilder": 8,
-   "ms": 140,
-   "schleife": true
-  },
-  "reden_pose": {
    "von": 22,
    "bilder": 8,
    "ms": 150,
@@ -75,6 +64,12 @@
     6,
     7
    ]
+  },
+  "ruehren": {
+   "von": 30,
+   "bilder": 8,
+   "ms": 140,
+   "schleife": true
   }
  }
 }

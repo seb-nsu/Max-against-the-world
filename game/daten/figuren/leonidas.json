@@ -108,7 +108,8 @@
    "von": 17,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 208
   },
   "pfeife_drehen": {
    "von": 25,
@@ -142,12 +143,6 @@
    ]
   },
   "talk": {
-   "von": 30,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "reden_pose": {
    "von": 28,
    "bilder": 2,
    "ms": 150,

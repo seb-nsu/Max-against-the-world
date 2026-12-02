@@ -88,10 +88,20 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 
 ### Nachtrag 2.12. (AP-02): Mund statt Pose
 
+- **Abgelehnt, und warum:** Der Mund-Umbau aus `talk_alt` hat die Zahlen verbessert (bewegte Fläche 0,1 bis 18 % statt bis 107 %), Sebastian gefiel er aber nicht besser, und der Mund passte nicht. Bei vielen Figuren ist der Mund schon im Standbild offen, und `talk_alt` ist eine neu gezeichnete Kopfreihe ohne geschlossenen Mund. **Erst das Ruhebild prüfen: Ist der Mund zu?** Wenn nicht, hilft kein Umsetzen, dann braucht es gezeichnete Mundstellungen. Und eine kleine Messzahl ist kein Ersatz für das vergrößerte Bild und das GIF im Raum, bevor es Sebastian sieht.
+
 - **Mund-Schleifen lagen schon im Sheet.** 32 Figuren der Welten 1 und 2 redeten mit Ganzkörper-Posen (46 bis 107 % der Fläche bewegt), obwohl `talk_alt` eine Mund-Schleife hatte. `tools/reden_mund.py` setzt nur die Stelle, an der sich die `talk_alt`-Bilder unterscheiden, auf das Ruhebild: jetzt 0,1 bis 18 %. Das alte Reden bleibt als `reden_pose` und kommt über `tools/reden_gesten.py` an jede fünfte Zeile (Ausrufe zuerst), wie Max' Regel vom 17.11.
 - **„Wo sich die Bilder unterscheiden“ reicht nicht, wenn die Quelle Bild für Bild neu gezeichnet ist.** Bei Philosoph (Fass wackelt), Smaugi (Naht im zweiten Bild), Archimedes, Waldemar und Fächerwedler war die Fläche fast die ganze Figur. Dort ein festes Mundfeld setzen und jedes Bild für sich ausrichten. Vorher immer die erkannte Fläche je Figur ausgeben lassen und die großen ansehen.
 - **Flache Bilder sehen „heller“ aus, ohne andere Farben zu haben.** Smaugis `schniefen` nutzte nur Farben des Stands, aber ohne Schatten und dunkle Kontur. Abhilfe: Schattenfarbe des Stands dorthin übertragen, wo die Pose gleich ist; wo sie abweicht (Kopf), entstehen sonst Geisterbilder.
 - **Mundlänge aus derselben Datei, die spielt.** Popochius Sprach-Cues waren nie belegt, der Mund richtete sich darum nie nach der Aufnahme. Jetzt fragt `_mund_schliessen` `Klang.stimme_zu()`; ein Test mit einer stillen WAV-Datei bekannter Länge prüft das (Achtung: `AudioStreamWAV` ist ohne Angabe 8 Bit, die Länge verdoppelt sich sonst).
+
+### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
+
+- **Die Schrittweite gehört zum Gang, nicht zum Aufruf.** `tools/schritt.py` misst je Gang-Sheet, wie weit der Standfuß in einem Zyklus wandert, und schreibt `schritt_px` in die Figurendaten. `CQFigur` lässt die Beine dann so schnell laufen, wie die Figur sich bewegt, begrenzt auf das 0,6- bis 1,6-fache. Ein falsches Tempo in einem `laufen_zu` rutscht deshalb weniger, und eine ungenaue Messung verzerrt die Bewegung nicht.
+- **Eine Geschwindigkeit für den ganzen Zyklus suchen, nicht je Bildwechsel.** Die Messung je Bildwechsel lag bei Max 20 % daneben, weil Fußwechsel und Ausreißer mitzählten. Die beste gemeinsame Verschiebung des Bodenbands über alle Bildwechsel traf Max (150 px/s) und den Hexenschuss-Gang (59 px/s) so, wie der Review sie im Spiel bestätigt hatte. Wo die Messung nicht greift (Opa mit 12 Bildern, Rennen mit Flugphase, Tiere), steht ein fester Wert mit Grund in `FEST`.
+- **Gemalte Vierbeiner-Gänge laufen oft auf der Stelle.** Bei Minka wandern die Pfoten im Bild nicht nach hinten, deshalb rutscht sie bei jedem Tempo. Das lässt sich nicht mit Zahlen beheben, nur mit einem neuen Gang (AP-06).
+- **Werkzeuge, die Figurendaten neu schreiben** (`ein_kater.py`, `figur.py`, `gesten_einbau.py`), lassen `schritt_px` weg. Danach `python3 tools/alles_pruefen.py --erzeugen`, dann schreibt `schritt.py` den Wert wieder.
+- **Ruhe-Schleifen nicht im Gleichtakt:** Der Startpunkt kommt aus dem Namen der Figur. Er ist fest, also bleiben Bildvergleiche reproduzierbar, und keine zwei Figuren wechseln gleichzeitig.
 
 ## 2. Wie wird eine saubere Struktur gehalten?
 

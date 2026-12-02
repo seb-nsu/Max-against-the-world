@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 96
   },
   "bart_kratzen": {
    "von": 16,
@@ -175,10 +176,20 @@
    ]
   },
   "talk": {
-   "von": 35,
-   "bilder": 4,
+   "von": 29,
+   "bilder": 3,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
+   ]
   },
   "staken": {
    "von": 32,
@@ -204,22 +215,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 29,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
    ]
   }
  }

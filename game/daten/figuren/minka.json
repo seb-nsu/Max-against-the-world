@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 16,
    "ms": 66,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 45
   },
   "putzen": {
    "von": 24,

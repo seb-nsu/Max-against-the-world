@@ -52,10 +52,20 @@
    ]
   },
   "talk": {
-   "von": 20,
-   "bilder": 4,
+   "von": 10,
+   "bilder": 3,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
+   ]
   },
   "schreiben": {
    "von": 13,
@@ -161,22 +171,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 10,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
    ]
   }
  }

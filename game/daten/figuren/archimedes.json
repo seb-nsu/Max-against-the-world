@@ -83,10 +83,22 @@
    ]
   },
   "talk": {
-   "von": 18,
-   "bilder": 4,
+   "von": 12,
+   "bilder": 2,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "zirkel": {
    "von": 14,
@@ -133,24 +145,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 12,
-   "bilder": 2,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
    ]
   }
  }

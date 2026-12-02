@@ -55,10 +55,21 @@
    ]
   },
   "talk": {
-   "von": 31,
+   "von": 18,
    "bilder": 4,
-   "ms": 150,
-   "schleife": true
+   "ms": 130,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
   },
   "schniefen": {
    "von": 22,
@@ -109,23 +120,6 @@
     4,
     5,
     5
-   ]
-  },
-  "reden_pose": {
-   "von": 18,
-   "bilder": 4,
-   "ms": 130,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    3,
-    3
    ]
   }
  }

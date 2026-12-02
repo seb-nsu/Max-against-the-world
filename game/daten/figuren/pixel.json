@@ -369,7 +369,8 @@
    "von": 109,
    "bilder": 8,
    "ms": 30,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 24
   },
   "hebel": {
    "von": 117,
@@ -420,7 +421,8 @@
     1,
     2,
     1
-   ]
+   ],
+   "schritt_px": 36
   },
   "morse": {
    "von": 125,

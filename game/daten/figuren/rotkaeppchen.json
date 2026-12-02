@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 96
   },
   "pakete": {
    "von": 16,
@@ -46,12 +47,6 @@
    ]
   },
   "talk": {
-   "von": 26,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "reden_pose": {
    "von": 20,
    "bilder": 6,
    "ms": 110,

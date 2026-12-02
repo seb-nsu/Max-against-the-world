@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 75,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 144
   },
   "joggen_posen": {
    "von": 16,
@@ -29,10 +30,20 @@
    "schleife": true
   },
   "talk": {
-   "von": 26,
-   "bilder": 4,
+   "von": 20,
+   "bilder": 3,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
+   ]
   },
   "tasche": {
    "von": 23,
@@ -63,22 +74,6 @@
     0,
     0,
     0
-   ]
-  },
-  "reden_pose": {
-   "von": 20,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
    ]
   }
  }

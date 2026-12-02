@@ -98,7 +98,8 @@
    "von": 16,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 56
   },
   "hausschuh": {
    "von": 24,

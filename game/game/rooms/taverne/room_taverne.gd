@@ -142,7 +142,8 @@ func r1b_loesen() -> void:
 	await Spiel.sagen("HUM", "W1_TAV_HUM_0600")
 	# Humbert geht wirklich zur Kellertür hinter dem Tresen (Review Fund 18)
 	if has_character("Humbert"):
-		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 60.0)
+		# 100 px/s passt zu seinem Schritt (AP-03, R5-AN-09; vorher 60, Beine doppelt so schnell wie der Weg)
+		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 100.0)
 		await C.Humbert.geste("keller")   # W1-B05: geht durch die Kellertür, Bewegung im Bild
 		await C.Humbert.ausblenden_und_weg()
 	Zustand.loese("R1b")
