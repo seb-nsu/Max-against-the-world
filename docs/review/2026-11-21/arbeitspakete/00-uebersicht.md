@@ -44,7 +44,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | in Arbeit (Teil 1 PR offen) |
+| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | PR offen |
 | [AP-01](AP-01-pixel-ein-kater.md) | Pixel: ein Kater statt zwei (Reden, Ruhe, Gesten aus einer Zeichnung) | 1 | 3 | 0 | 0 € | PR offen |
 | [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | offen |
 | [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | offen |

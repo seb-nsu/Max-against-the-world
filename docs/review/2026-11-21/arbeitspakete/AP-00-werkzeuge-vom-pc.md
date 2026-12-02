@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 Lauf-Rig und Prüfung: PR offen; Teil 2 Sicherung und Shot-Liste offen) |
-| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“ |
+| **Status** | PR offen (#52); Sebastian richtet die geplante Aufgabe für die Sicherung ein |
+| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | klein bis mittel (2 bis 4 h, davon 1 h mit Sebastian am PC) |
