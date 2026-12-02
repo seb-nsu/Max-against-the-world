@@ -72,6 +72,10 @@ const PANELS := ["panel_schurke_lacht", "panel_held_springt", "panel_explosion",
 ## Einzelbilder der Fabrik (R10c): falsche Bilder enden in Gags
 const EINZELBILD_FALSCH := {0: ["W4_FABR_NAR_0190", "W4_FABR_MAX_0200"], 1: ["W4_FABR_NAR_0210", "W4_FABR_MAX_0220"],
 	3: ["W4_FABR_NAR_0230", "W4_FABR_MAX_0240"]}
+## Max' Pose zu jedem Einzelbild (tools/grafik_w4/max_posen_w4.py aus dem Bogen W4-P03): abgeprallt, kopfüber am
+## Hebel, in Folie; Bild drei endet mit dem Herausklettern aus dem Bottich (FABR_MAX_0280)
+const EINZELBILD_POSE := {0: "res://grafik/figuren/max_posen/fabrik_1.png", 1: "res://grafik/figuren/max_posen/fabrik_2.png",
+	3: "res://grafik/figuren/max_posen/fabrik_3.png", 2: "res://grafik/figuren/max_posen/fabrik_4.png"}
 
 ## Gags der Tasten je Raum (allein benutzt) und je Figur (auf die Figur gezogen)
 const TASTE_RAUM := {
@@ -1242,6 +1246,12 @@ func gegenstand_bottiche(_obj, iid) -> bool:
 	return false
 
 
+## Max zeigt eine Einzelpose (leer: zurück zum Sprite)
+func _max_pose(bild: String) -> void:
+	if C.player is CQFigur:
+		await C.player.pose_zeigen(bild, 0.15)
+
+
 ## Rückspulen in der Fabrik hält den Unfall an vier Einzelbildern an; Bild drei ist der offene
 ## Bottich (R10c).
 func _einzelbilder() -> void:
@@ -1249,7 +1259,8 @@ func _einzelbilder() -> void:
 	var wahl := await Spiel.auswahl(["UI_OBJ_EINZELBILD_1", "UI_OBJ_EINZELBILD_2", "UI_OBJ_EINZELBILD_3",
 		"UI_OBJ_EINZELBILD_4"])
 	if EINZELBILD_FALSCH.has(wahl):
-		await _szene(EINZELBILD_FALSCH[wahl] + ["W4_FABR_PIX_0250"])
+		var f: Array = EINZELBILD_FALSCH[wahl]
+		await _szene([f[0], _max_pose.bind(EINZELBILD_POSE[wahl]), f[1], _max_pose.bind(""), "W4_FABR_PIX_0250"])
 		return
 	if wahl != 2:
 		return
@@ -1259,7 +1270,8 @@ func _einzelbilder() -> void:
 	if not (_hat("bettlaken") and _g("R10b")):
 		await _sag("W4_FABR_MAX_0370")
 		return
-	await _szene(["W4_FABR_MAX_0260", "W4_FABR_NAR_0270", "W4_FABR_MAX_0280", "W4_FABR_PIX_0290",
+	await _szene(["W4_FABR_MAX_0260", "W4_FABR_NAR_0270", _max_pose.bind(EINZELBILD_POSE[2]), "W4_FABR_MAX_0280",
+		_max_pose.bind(""), "W4_FABR_PIX_0290",
 		"W4_FABR_WIL_0300", "W4_FABR_MAX_0310", "W4_FABR_SIE_0320", "W4_FABR_FLE_0330", "W4_FABR_MAX_0340",
 		"W4_FABR_PIX_0350"])
 	Zustand.loese("R10c")
