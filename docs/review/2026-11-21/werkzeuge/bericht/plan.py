@@ -441,8 +441,7 @@ def bauen(B):
         sammel.append(f"Hauptfund: **{d['haupt']}** ({prio}). Bestätigt durch: {', '.join(d['weitere'])}.\n")
         zeilen = [f for i in d["weitere"] for f in nach_id.get(i, []) if f in alle_ausgelagert]
         sammel.append(B.fundtabelle(zeilen))
-    muster = ["## Muster: gleiche Ursache oder Bauart an mehreren Stellen\n",
-              "| Muster | Worum es geht | Funde |", "| --- | --- | --- |"]
+    muster = ["| Muster | Worum es geht | Funde |", "| --- | --- | --- |"]
     for mid, d in MUSTER.items():
         vorhanden = [i for i in d["ids"] if i in nach_id]
         fehlen = [i for i in d["ids"] if i not in nach_id]

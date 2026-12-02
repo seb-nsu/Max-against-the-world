@@ -69,8 +69,6 @@ In allen diesen Szenen stehen die Figuren auf einem Fleck. Die Regel, die die Pr
 
 Die folgende Tabelle ordnet die Funde nach gemeinsamer Ursache oder Bauart. Die Zeilen selbst stehen bei ihrer Welt und tragen dort den Verweis auf das Muster.
 
-## Muster: gleiche Ursache oder Bauart an mehreren Stellen
-
 | Muster | Worum es geht | Funde |
 | --- | --- | --- |
 | M-01 | Figuren stehen nach einer Szene außerhalb des Raums oder am falschen Platz | GD-W1-K1, R5-W2-24, R5-W2-28, R5-W2-39, R5-W2-40, R5-W1-11, R5-W2-32 |
