@@ -124,7 +124,7 @@ def fundzeile(f, kurzverweis=None):
     beschr = d.get("Beschreibung") or d.get("Befund") or ""
     vorschlag = d.get("Vorschlag", "")
     for extra in f.get("nachtraege", []):
-        beschr += " **Nachtrag (zweiter Durchgang):** " + (extra["spalten"].get("Beschreibung") or "")
+        beschr += " **Nachtrag (zweiter Durchgang):** " + (extra["spalten"].get("Beschreibung") or extra["spalten"].get("Befund") or "")
         b2 = extra["spalten"].get("Beleg", "")
         if b2 and b2 not in d.get("Beleg", ""):
             d = dict(d, Beleg=d.get("Beleg", "") + "; " + b2)

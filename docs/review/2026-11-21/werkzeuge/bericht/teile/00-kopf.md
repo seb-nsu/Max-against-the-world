@@ -2,7 +2,7 @@
 
 **Geprüfter Stand:** `main` auf Commit `04c5a79f` (nach PR #46). An Code, Grafik, Texten und an `docs/lessons-learned.md` ist nichts geändert. Neu im Repo sind nur dieser Bericht, die Notizen der Prüfer, Belege, Kontrollpunkte und die Prüfwerkzeuge unter `docs/review/2026-11-21/`.
 
-**Wie geprüft:** Godot 4.7.2 in einem Linux-Container, Bild über Software-Rendering, ohne Ton. Gespielt wurde über eine Fernsteuerung, die dem Spiel echte Maus- und Tastenereignisse schickt, ohne Testmodus. Kein Rätsel wurde im Code ausgelöst. Jeder Abschnitt hat einen Lösungsweg als Befehlsdatei und Kontrollpunkte als echte Spielstände (`kontrollpunkte/`), damit sich jeder Fund nachstellen lässt.
+**Wie geprüft:** Godot 4.7.2 in einem Linux-Container, Bild über Software-Rendering, ohne Ton. Gespielt wurde über eine Fernsteuerung, die dem Spiel echte Maus- und Tastenereignisse schickt, ohne Testmodus. Kein Rätsel wurde im Code ausgelöst. Jeder Abschnitt hat einen Lösungsweg als Befehlsdatei und Kontrollpunkte als echte Spielstände (`kontrollpunkte/`), damit sich die Funde nachstellen lassen. Für Welt 2 endet die Befehlsdatei nach Wettkampftag 1; der Rest steht als Schritt-Tabelle mit Kontrollpunkten im Kapitel Welt 2.
 
 **Wer geprüft hat:** ein Prüfer je Abschnitt (Prolog mit Menüs und Zwischenspielen, Welt 1, Welt 2, Welt 3), zwei Text-Prüfer, je einer für Welt 4, Workflow und externe Quellen, zwei für die Animationen. Die Rollen stammen aus `msitarzewski/agency-agents`; je Welt sind Durchspieler, Level-Designer, Game-Designer, Technical Artist und Gameplay-Scripter in einem Durchgang zusammengelegt. Der Reality-Check am Schluss hat den fertigen Bericht gegen die Belege gelesen.
 

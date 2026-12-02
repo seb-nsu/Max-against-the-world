@@ -1,9 +1,9 @@
 ### Das Wichtigste in zehn Sätzen
 
-1. **Der Prolog und Welt 3 lassen sich mit echten Klicks in einem Zug durchspielen, Welt 1 nur über einen der zwei Wege von Rätsel 10, Welt 2 gar nicht.** In Welt 2 enden drei voneinander unabhängige Fehler jeden Durchlauf nach Wettkampftag 1; mit drei benannten Umgehungen ging es bis in Welt 3, dahinter liegt kein weiterer Blocker.
+1. **Der Prolog und Welt 3 lassen sich mit echten Klicks in einem Zug durchspielen, Welt 1 nur über einen der zwei Wege von Rätsel 10, Welt 2 gar nicht.** In Welt 2 endet jeder Durchlauf nach Wettkampftag 1, weil zwei Figuren außerhalb ihres Raums stehen (R5-W2-24, R5-W2-28); dahinter sperrt die Inventarleiste den Paraden-Plan aus, sobald Max 18 Gegenstände trägt (R5-W2-17). Mit drei benannten Umgehungen ging es bis in Welt 3, dahinter liegt kein weiterer Blocker.
 2. **Speichern und Laden ist die größte Baustelle.** Sieben Fehler, vier davon kritisch: Nach Beenden und Fortsetzen hängen schon geführte Gespräche (R5-W1-34), nach dem Laden eines älteren Stands fehlen Gegenstände (R5-P-01) und Gesprächsoptionen (R5-W2-06), verbrauchte Gegenstände liegen wieder da (R5-P-19), das zweite Laden in einer Sitzung vereinigt die Inventare (R5-W1-43), eine Figur steht danach außerhalb ihres Raums (R5-W1-44), und wer in der Schluss-Szene von Welt 3 beendet, kann die Welt nie abschließen (R5-W3-22). Das trifft keinen Sonderfall, sondern jeden, der das Spiel an zwei Abenden spielt.
-3. **Drei der Blocker haben eine gemeinsame Ursache, und eine Stelle im Code behebt sie.** Rotkäppchen, Leonidas und Archimedes stehen nach einer Szene außerhalb ihres Raums, weil Popochiu eine zweite, gepufferte Position führt und `Spiel.figur_hier()` sie nicht abgleicht (Muster M-01, Herleitung im Kapitel Welt 2).
-4. **Die Inventarleiste kann nicht blättern.** Ab etwa 16 Gegenständen liegt der neueste unter der Pfote, ab 19 außerhalb des Bildes (R5-W2-17). In Welt 2 kommt man mit dem echten Inventar aus Welt 1 zwangsläufig dorthin.
+3. **Drei dieser Fehler haben eine gemeinsame Ursache.** Leonidas, Archimedes und Rotkäppchen stehen nach einer Szene außerhalb ihres Raums, weil Popochiu eine zweite, gepufferte Position führt und weder `Spiel.figur_hier()` noch die direkte Zuweisung in `welt_2.gd` sie abgleicht (Muster M-01, Herleitung im Kapitel Welt 2). Für Leonidas und Archimedes ist der Ablauf im Spiel gemessen, für Rotkäppchen aus dem Code gelesen. Eine Hilfsfunktion, die Position und Puffer zusammen setzt, würde nach der Herleitung fast alle Stellen beheben; ausprobiert ist das nicht, weil nichts geändert werden sollte.
+4. **Die Inventarleiste kann nicht blättern.** Ab 15 Gegenständen liegt der neueste unter der Pfote, ab 18 außerhalb des Bildes (R5-W2-17). Mit dem echten Inventar aus Welt 1 trägt Max nach dem Finaltag von Welt 2 mindestens 16; wer dazu ein Kür-Rätsel löst, kommt nicht mehr an den Paraden-Plan.
 5. **Die automatischen Tests sind grün, weil kein Test spielt.** Sie rufen die Funktionen hinter dem Klick im Testmodus auf; Zeiger, Überdeckung, Hingehen, Menüs, Wartezeiten und Spielstände laufen in der CI nie. Dort lagen alle kritischen Funde. Die Fernsteuerung und die Lösungswege dieses Reviews sind die Grundlage für einen Klick-Durchspieltest (Kapitel Workflow).
 6. **Die Rätsel sind fair, aber mehrere lösen sich von selbst.** An fünf Stellen steht die Lösung im Auswahlmenü in Lösungsreihenfolge (M-03), Testkammer 1 öffnet sich beim Tausch ohne den zweiten Schritt, und die Hilfe-Pfote kennt an vielen Stellen den Stand nicht (M-09).
 7. **Die Inszenierung trägt die Texte nicht.** Wendepunkte spielen als Standbild oder außerhalb des Bildes: die Gesangsnummer am Zauberwald, der Finaltag im Stadion, Opas Nachricht in Welt 3, das Déjà-vu (M-05). Dazu kommen Szenen von drei bis fast sieben Minuten ohne Eingabe (M-04).
@@ -20,14 +20,14 @@
 | Zwischenspiele 1 bis 3 | ja | Zwischenspiel 2 und 3 beim Prüfer des Prologs nur per Schnellstart; im Spielfluss von den Welt-Prüfern gespielt |
 | Welt 2 | **nein** | R5-W2-24 (Leonidas), R5-W2-28 (Archimedes), R5-W2-17 (Inventarleiste); mit drei benannten Umgehungen bis in Welt 3 gespielt, dahinter kein weiterer Blocker |
 | Welt 3 | ja, zweimal bis in Welt 4, 17 Sackgassen-Proben ohne Befund | R5-W3-22, wenn man in der Schluss-Szene beendet |
-| Welt 4 | nicht gebaut; im Entwurf zwei Gespräche ohne Ausstieg | R5-W4-11, im laufenden Spiel an der Stichprobe bestätigt |
+| Welt 4 | nur als Text geprüft (im Spiel als Graubox mit Platzhaltern vorhanden); zwei Gespräche ohne Ausstieg | R5-W4-11, im laufenden Spiel an der Stichprobe bestätigt |
 
 ### Empfohlene Reihenfolge für die Behebung
 
 1. Figuren-Position abgleichen (`Spiel.figur_hier()` und die direkten `position =` auf Figuren): behebt GD-W1-K1, R5-W2-24, R5-W2-28 und macht Welt 2 erst wieder prüfbar.
 2. Speichern und Laden: Sichtbarkeit der Gegenstände an gespeicherte Schalter hängen (R5-P-01, R5-P-19), Gespräche nach dem Laden neu aufbauen (R5-W1-34, R5-W2-06), Schluss-Szene von Welt 3 an den Zustand hängen (R5-W3-22).
 3. Inventarleiste blättern lassen oder verbrauchte Reste früher entfernen (R5-W2-17).
-4. Danach Welt 2 ab Wettkampftag 1 ohne Umgehung noch einmal durchspielen. Mit Umgehung ist der Rest der Welt gespielt und ohne weiteren Blocker; der Lösungsweg dafür liegt vor.
+4. Danach Welt 2 ab Wettkampftag 1 ohne Umgehung noch einmal durchspielen. Mit Umgehung ist der Rest der Welt gespielt und ohne weiteren Blocker; Kontrollpunkte und Schritt-Tabellen dafür stehen im Kapitel Welt 2.
 5. Klick-Durchspieltest aus den Lösungswegen dieses Reviews bauen, mit Speichern und Laden an jedem Kontrollpunkt, damit diese Fehlerklassen nicht wiederkommen.
 6. Erst dann die Oberfläche (Gesprächsmenü, Zeigertext, Notizbuch), die Inszenierung der Schlüsselszenen und die Textrunde.
 

@@ -57,7 +57,7 @@ Für Welt 4 heißt das: Die Breite (neun offene Schritte, sieben Sender im Menü
 
 | Stelle | Dauer ohne Eingabe (Tempo 1, Lesetempo) | Fund |
 | --- | --- | --- |
-| Prolog bis zum gelösten ersten Rätsel | rund 7,5 min Szenen bei drei kleinen Rätseln | R5-P-27 |
+| Prolog bis zum gelösten ersten Rätsel | rund 6,5 min Szenen (mit den Zeilen beim Nehmen und Benutzen 7,5 min) bei drei kleinen Rätseln | R5-P-27 |
 | Dreh am Knopf bis zum ersten Klick in Welt 1 | 4 min 41 s | R5-P-30, W1-01 |
 | Ankunft im Zwischenspiel 1 | 5 min 10 s | R5-P-30 |
 | Ankunft im Zwischenspiel 2 | 3 min 15 s | R5-W2-34 |
