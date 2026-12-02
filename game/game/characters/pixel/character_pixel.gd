@@ -105,8 +105,21 @@ func _play_talk() -> void:
 		return
 	if idle_animation == "schlafen":
 		play_animation("schlafen")
+	elif _steht() and talk_animation == "talk" and hat_animation("talk_stehen"):
+		# Review 21.11., R5-AN-52: Steht Pixel, redet er im Stehen weiter, statt für jeden Satz
+		# in die Sitzhaltung zu springen.
+		_gang_tempo(1.0)
+		play_animation("talk_stehen")
 	else:
 		super()
+
+
+## Steht Pixel gerade (Ruhe „stehen“ von der Szene gesetzt oder automatisch, solange er nicht sitzt)?
+func _steht() -> bool:
+	if idle_animation == "stehen":
+		return true
+	return (idle_animation == "idle" and _automatisch() and not _sitzt and not _abseits()
+		and hat_animation("stehen"))
 
 
 ## Vor P1 schläft Pixel: Benutzen (0220), nach zwei Versuchen kommentiert Opa (0230).

@@ -79,6 +79,13 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 
 ---
 
+### Nachtrag 2.12. (AP-01): eine Figur, eine Zeichnung
+
+- **Ruhe, Reden und Gesten aus demselben Bild.** Pixel hatte eine alte Ruhe (schräg von hinten) und ein neues Reden (seitlich): 91,6 % der Fläche wechselten bei jedem Satz. Billigster Weg war kein neues Bild, sondern das erste Redebild zur Ruhe zu machen und daraus per Code Atmen, Blinzeln, Ohr und Mund zu bauen (`tools/figuren/pixel/ein_kater.py`). Jetzt 0,2 %.
+- **Gesten auf die Ruhe schieben.** Gesten im selben Stil lagen 2 bis 9 px versetzt zur Ruhe, weil sie beim Einbau am alten Ruhebild ausgerichtet wurden. Waagrecht verschieben (Fußlinie fest) und erstes und letztes Bild = Ruhebild.
+- **Reden in der Haltung, in der die Figur gerade ist.** Steht Pixel, redet er mit `talk_stehen`; vorher sprang er für jeden Satz ins Sitzen (7 Wechsel in 90 s, im Film nachher keiner mehr).
+- Umbauten eines fertigen Sheets immer aus einer eingefrorenen Kopie (`sheet_vor_ap01.png`) rechnen, damit das Skript beliebig oft laufen kann.
+
 ## 2. Wie wird eine saubere Struktur gehalten?
 
 - **Besitzerregel aus `00-aufbau.md` gilt auch für Grafik-Listen.** Es gab zeitweise `welt-2-offen.md`, `welt-1-offen.md`, `00-offen-prolog-welt-1-welt-2.md`, eine ältere Kopie auf Sebastians Rechner und ein Artifact mit „benötigten Bildern“. Sebastian: „ein reines Chaos, wo welche Prompts stehen.“ Künftig: **eine** Gesamtliste je Abschnitt (Vorbild `grafik/status-alle-shots.md`), andere Listen verweisen nur darauf.
