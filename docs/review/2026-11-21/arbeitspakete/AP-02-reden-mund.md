@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | PR offen (Stichprobe und Entscheidung Stufe 1 bei Sebastian) |
+| **Status** | PR offen (Stichprobe bei Sebastian; Stufe 1 kommt mit der Vertonung, Entscheidung 2.12.) |
 | **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
