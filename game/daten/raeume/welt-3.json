@@ -1371,7 +1371,9 @@
    "hintergrund_nach": {
     "W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_v02.png",
     "R13": "res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png",
-    "R13+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png"
+    "R13+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png",
+    "W3_KAFFEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png",
+    "W3_KAFFEE+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png"
    },
    "figuren": [
     {
@@ -1410,7 +1412,7 @@
      "id": "opa",
      "script_name": "Opa",
      "pos": [
-      1180,
+      1170,
       334
      ]
     },
@@ -1418,7 +1420,7 @@
      "id": "piepsi",
      "script_name": "Piepsi",
      "pos": [
-      1245,
+      1170,
       336
      ]
     }

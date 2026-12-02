@@ -1634,7 +1634,9 @@ func benutzen_kalles_tasse(_obj, _x) -> bool:
 		await _sag("W3_PIEP_MAX_0270")
 		return true
 	_r13_laeuft = true
-	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
+	# R5-W3-24: Pixel geht an den Tisch, die Tasse kippt sichtbar (Kaffee-Hintergrund ab NAR 0030)
+	await _pixel_an_den_tisch()
+	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
 		"W3_PIEP_NAR_0050", "W3_PIEP_PIE_0060", "W3_PIEP_PIX_0070", "W3_PIEP_KAL_0080",
 		"W3_PIEP_PIX_0090", "W3_PIEP_PIE_0100", _hologramm_an, "W3_PIEP_PIX_0110", "W3_PIEP_OPA_0120",
 		"W3_PIEP_OPA_0130", _hologramm_aus, "W3_PIEP_MAX_0140", "W3_PIEP_PIX_0150", "W3_PIEP_MAX_0160",
@@ -2360,6 +2362,34 @@ func _rollen(h: CQFigur) -> void:
 	if is_instance_valid(h):
 		h.get_node("Sprite2D").visible = true
 	_hausmeister_rollt = false
+
+
+const TASSE_GEHE := Vector2(1068, 330)
+
+
+func _pixel_an_den_tisch() -> void:
+	var pix := C.get_character("Pixel") as CQFigur
+	if Spiel.testmodus or pix == null or not pix.is_inside_tree() or pix.position.distance_to(TASSE_GEHE) < 30.0:
+		return
+	await pix.laufen_zu(TASSE_GEHE, 120.0)
+	pix.schauen_zu(TASSE_GEHE.x + 20.0)
+
+
+## Schalter W3_KAFFEE wechselt den Hintergrund auf „Kaffee am Boden“ (Layout hintergrund_nach); das
+## alte Bild blendet darüber aus, statt hart zu springen.
+func _kaffee_kippt() -> void:
+	var raum := R.current
+	if is_instance_valid(raum) and raum.has_node("Props/Background") and not Spiel.testmodus \
+			and not E.cutscene_skipped:
+		var bg: Node = raum.get_node("Props/Background")
+		var alt := bg.duplicate(0) as CanvasItem
+		if alt:
+			bg.get_parent().add_child(alt)
+			bg.get_parent().move_child(alt, bg.get_index() + 1)
+			var t := alt.create_tween()
+			t.tween_property(alt, "modulate:a", 0.0, 1.2)
+			t.tween_callback(alt.queue_free)
+	Zustand.setze("W3_KAFFEE")
 
 
 # --- Basis, R13: Piepsi spielt Opas Hologramm ab (PIEP_PIE_0100 bis OPA_0130, W3-07) ---

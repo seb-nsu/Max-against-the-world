@@ -110,6 +110,8 @@ widerstandsbasis:
     W3_SCHNEE: res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_v02.png          # W3-R03b, Fenster offen
     R13: res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png                # Kaffee am Boden (gemalt)
     R13+W3_SCHNEE: res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png
+    W3_KAFFEE: res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png          # schon während der Szene (R5-W3-24)
+    W3_KAFFEE+W3_SCHNEE: res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png
   licht: "#ccd0e0"
   skala: 1.0
   tiefe: 0.80                 # Hinterkante y 305 vor Kapseln und Pult
@@ -131,8 +133,8 @@ widerstandsbasis:
     rebell: [962, 336]               # vor dem Großrechner; Handtuch und Tisch mit Tasse bleiben frei, nicht vor dem Stromkasten (W3-R03-02)
     kalle: [900, 312]                # am Steuerpult
     hausmeister: [600, 338]
-    opa: [1180, 334]                 # Hologramm aus Piepsi
-    piepsi: [1245, 336]              # die leere Ecke rechts
+    opa: [1170, 334]                 # Hologramm aus Piepsi
+    piepsi: [1170, 336]              # rechte Ecke, ganz im Bild (R5-W3-24; vorher 1245, halb abgeschnitten)
   hotspots:
     kapseln: {rect: [315, 208, 233, 90], gehe: [460, 322]}
     max_kapsel: {rect: [237, 208, 80, 90], gehe: [277, 322]}
