@@ -5,7 +5,7 @@ extends RefCounted
 ##   RUHE    Figur-ID → [{geste, raum, abschnitt, nach, vor, schalter}]
 ##   WARTEN  Figur-ID → [{gesten, abstand: [min, max], halten, raum, abschnitt, nach, vor, schalter}]
 ## Zugeordnet nach den Regie-Angaben in docs/skript/welt-4.md. Die Bewegungen kommen aus den
-## Posenbögen W4-P01, W4-P02 und W4-P06 bis W4-P29 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
+## Posenbögen W4-P01, W4-P02, W4-P06 bis W4-P29 und den Tierbögen W4-T01 bis T06 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
 ## Max und Pixel stehen in gesten_einsatz.gd. Fledermann hat reden_finger und laken_werfen nur
 ## kopfüber (Kapitolis); in anderen Räumen wird die Geste still übergangen.
 
@@ -56,7 +56,16 @@ const ZEILE := {
 	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],        # klappt das Notizbuch zu
 	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],           # die Hyäne wird abgeführt
 	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],         # gibt die Taste Rückspulen
+	# Tiere der Savanne (Bögen W4-T01 bis T06)
+	"W4_SAV_LOE_0060": ["LOE", "schnauben", "mit"],            # GRRROAAAR, schmollt (vor der Krone)
+	"W4_SAV_LOE_0130": ["LOE", "augen_rollen", "mit"],
+	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],            # der vordere tuschelt, dann „oh!“
+	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],           # frisch eingecremte Glatze
+	"W4_VERH_HYA_0350": ["HYA", "lachen", "mit"],              # Pfoten vors Maul, platzt, rollt auf den Rücken, Krone fällt
 	# Spukhaus-Halle (Rätsel 8)
+	# Spukhaus-Keller: Geister
+	"W4_KELL_GST_0020": ["GST", "erschrecken", "mit"],         # einer erschrickt vor Max
+	"W4_KELL_GST_0290": ["GST", "fliehen", "mit"],             # fliehen in Panik
 	"W4_HALL_AGE_0330": ["AGE", "geraet", "mit"],              # richtet das Gerät auf Max
 	"W4_HALL_AGE_0430": ["AGE", "lesen", "mit"],               # liest, Taschenlampe zittert
 	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "vor"],         # gibt die Taste Untertitel
@@ -99,6 +108,7 @@ const RUHE := {
 	"empfangsdame": [{geste = "kaugummi", raum = "empfang"}],
 	"junger_zappmann": [{geste = "puppenspiel", raum = "zappmanns_studio"}],   # Archivband
 	"wettkandidat": [{geste = "buntstift", raum = "zappmanns_studio"}],
+	"nashorn": [{geste = "schnarchen", raum = "savanne"}],              # schläft (W4_SAV_NAS_0400)
 }
 
 const WARTEN := {
@@ -111,4 +121,7 @@ const WARTEN := {
 	"super_siegfried": [{gesten = ["gaehnen"], abstand = [20.0, 40.0]}],
 	"wonder_wilma": [{gesten = ["seil_schwingen"], raum = "kapitolis", abstand = [20.0, 40.0]}],
 	"dr_werbepause": [{gesten = ["megafon", "aufkleber_polieren"], raum = "werbespot_set", abstand = [15.0, 30.0]}],
+	"flamingos": [{gesten = ["tuscheln"], abstand = [15.0, 35.0]}],
+	"geier": [{gesten = ["eincremen"], abstand = [15.0, 35.0]}],
+	"loewe": [{gesten = ["schnauben", "augen_rollen"], raum = "savanne", vor = "R4", abstand = [20.0, 40.0]}],
 }

@@ -1,6 +1,6 @@
 {
  "bild": [
-  270,
+  294,
   167
  ],
  "animationen": {
@@ -21,7 +21,40 @@
    "bilder": 4,
    "ms": 141,
    "schleife": true
+  },
+  "schnauben": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "augen_rollen": {
+   "von": 10,
+   "bilder": 2,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (loewe) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (loewe) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

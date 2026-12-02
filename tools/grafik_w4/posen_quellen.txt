@@ -49,3 +49,12 @@ r zappmann q27 W4-P27_zappmann_3_ohne_sofa 2 --hoehe 180
 r zappmann q27s W4-P27_zappmann_3_ohne_sofa 2 --ref-pose 2 --oben 0.86   # Stehbild in voller Höhe (Hinsetzen, Aufstehen)
 r junger_zappmann q28 W4-P28_junger_zappmann 2
 r wettkandidat q29 W4-P29_wettkandidat 2
+# Tier-Gesten (Bögen W4-T01 bis T06, je Tier ein Bogen im Chat des Konzeptblatts). Flamingos: Gemini malt einen,
+# das Sprite zeigt drei; flamingo_gruppe.py setzt die Posen beim vorderen rechten Flamingo ein.
+r nashorn t01 W4-T01_nashorn 2 --ref-pose 1
+r flamingos t02 W4-T02_flamingo 2 --ref-pose 2 --streng
+python3 tools/grafik_w4/flamingo_gruppe.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}"
+r geier t03 W4-T03_geier 2 --ref-pose 1
+r loewe t04 W4-T04_loewe 2
+r geist t05 W4-T05_geist 3 --ref-pose 1
+r hyaene t06 W4-T06_hyaene 4 --ref-pose 2

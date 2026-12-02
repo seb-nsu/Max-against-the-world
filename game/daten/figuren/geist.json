@@ -1,6 +1,6 @@
 {
  "bild": [
-  68,
+  90,
   85
  ],
  "animationen": {
@@ -21,7 +21,44 @@
    "bilder": 4,
    "ms": 157,
    "schleife": true
+  },
+  "erschrecken": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "fliehen": {
+   "von": 10,
+   "bilder": 3,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (geist) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (geist) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }
