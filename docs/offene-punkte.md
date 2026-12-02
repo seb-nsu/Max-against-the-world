@@ -144,9 +144,9 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 ### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
 
 - **Gollo `ringschachtel`** (AP-02, Kandidat Durchgang B): Die Ruhe-Schleife in der Taverne bewegt den ganzen Körper (Ducken bis zur Hocke). Nur Kopf und Arme zu bewegen braucht neu gemalte Bilder; per Code nicht sauber machbar. Mit dem Aseprite- oder Gemini-Durchgang.
-- **Reden mit dem Mund in Welt 1 und 2** (R5-AN-11 bis 13): Der Umbau aus `talk_alt` wurde am 2.12. zurückgenommen (Sebastian: gefällt nicht besser, Mund passt nicht). Viele Standbilder haben den Mund schon offen. Nötig sind gezeichnete Mundstellungen (zu, halb, offen) je Figur; von Hand oder als Gemini-Variante. Entscheidung bei Sebastian.
+- **Reden mit dem Mund in Welt 1 und 2** (R5-AN-11 bis 13): Der Umbau aus `talk_alt` wurde am 2.12. zurückgenommen. Neu: Mundstufen von Hand (`tools/mund_hand.py`), bisher Cicero, Tiro, Brian. Offen: Feinschliff der drei Münder in Aseprite (Sebastian, 2.12.), danach die anderen Figuren nach demselben Muster (Ruhebild zuerst auf „Mund zu“ prüfen).
 - **Stufe 1 der Lippensynchronisierung** (Review 21.11., Kapitel 3.4 der externen Quellen): Mund nach der Lautstärke-Kurve jeder Aufnahme (`mund: {zu, halb, weit}` je Figur). Vorbereitet ist nur die Länge. Sebastian (2. Dezember 2026): kommt mit der Vertonung, nicht vorher.
-- **Erneuter Lauf von `tools/gesten_einbau.py`** für eine der 32 Figuren aus `tools/reden_mund.py` legt die Mund-Schleife wieder als `talk_alt` ab; danach `tools/reden_mund.py <figur>` laufen lassen.
+- **Erneuter Lauf von `tools/gesten_einbau.py`** für Cicero, Tiro oder Brian überschreibt `idle` und `talk`; danach `tools/mund_hand.py <figur>` laufen lassen. `tools/reden_mund.py` nicht mehr auf Sheets anwenden.
 
 ## Welt 3 nach dem Review (21. November 2026)
 

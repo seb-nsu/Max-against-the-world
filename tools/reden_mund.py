@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Reden mit dem Mund statt mit Ganzkörper-Posen (AP-02, Review 21.11.: R5-AN-11, R5-AN-12, R5-AN-13).
 
+ZURÜCKGENOMMEN (Sebastian 2.12.): Nicht mehr für Sheets laufen lassen. Neuer Weg: tools/mund_hand.py (Mundstufen
+von Hand). laden(), speichern(), bilder() und verschiebung() nutzen andere Werkzeuge weiter.
+
 In Welt 1 und 2 redeten viele Menschen über den Wechsel ganzer Posen (`talk`), die Mund-Schleife lag
 ungenutzt als `talk_alt` im Sheet. Dieses Werkzeug baut je Figur ein neues `talk` aus dem Ruhebild:
 

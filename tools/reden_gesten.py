@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Redegesten für Welt 1 und 2 auswählen (AP-02, Review 21.11.: R5-AN-11).
+"""Redegesten für Welt 1 und 2 auswählen (AP-02, Review 21.11.: R5-AN-11; Sebastian 2.12.: „mir fehlten die
+Animationen beim Reden“, „denk auch an die anderen Figuren“).
 
-Seit tools/reden_mund.py reden die Menschen der Welten 1 und 2 mit dem Mund; das alte Ganzkörper-Reden liegt als
-`reden_pose` im Sheet. Wie bei Max (gesten-regie.md, Regel vom 17.11.) und in Welt 3 (W3-09) kommt die Geste nur
-gezielt: grob jede fünfte Zeile einer Figur, bevorzugt Ausrufe („!“), dann die längsten Sätze, nie zwei Zeilen
-derselben Figur direkt hintereinander, nie eine Zeile, die schon eine Geste hat.
+Jede Figur mit Einträgen in REDEGESTEN bekommt grob jede dritte Zeile eine Geste, abwechselnd aus ihrer Liste.
+Bevorzugt Ausrufe („!“), dann die längsten Sätze, nie zwei Zeilen derselben Figur direkt hintereinander, nie eine
+Zeile, die schon eine Geste von Hand hat. `reden_pose` (altes Posen-Reden der Figuren mit Mund von Hand,
+tools/mund_hand.py) läuft statt talk, alle anderen Gesten laufen mit dem Satz und gehen danach ins Reden zurück.
 
 Das Werkzeug schreibt den Block zwischen `# <reden_pose>` und `# </reden_pose>` in der Tabelle ZEILE von
 game/skripte/gesten_welt_1.gd und gesten_welt_2.gd neu; der Rest der Tabellen bleibt Handarbeit.
@@ -21,7 +22,45 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 SPIEL = WURZEL / "game"
-ANTEIL = 5          # jede fünfte Zeile
+ANTEIL = 3          # jede dritte Zeile
+
+# Gesten, die beim Reden passen (ohne Requisiten-Arbeit wie Rühren, Stempeln, Staken). Reihenfolge = Wechsel.
+REDEGESTEN = {
+    # Welt 1
+    "alwin": ["kochbuch"],
+    "goblin_1": ["pickel"],
+    "goblin_2": ["gaehnen"],
+    "humbert": ["polieren"],
+    "schmied": ["schweiss_abwischen"],
+    "smaugi": ["schniefen"],
+    "stabmacher": ["mustern"],
+    "toadi": ["haende_ringen", "auf_max_zeigen"],
+    "waldemar": ["regelbuch"],
+    # Welt 2
+    "aegypter": ["schulterzucken", "klatschen"],
+    "archimedes": ["gruebeln", "kopf_kratzen"],
+    "beamter_1": ["gaehnen"],
+    "beamter_2": ["haare_richten"],
+    "brian": ["reden_pose", "abwehren", "reden_pose", "seufzen"],
+    "cicero": ["reden_pose", "rede", "reden_pose", "raeuspern", "toga_zupfen"],
+    "faecherwedler": ["arm_ausschuetteln"],
+    "faehrmann": ["bart_kratzen"],
+    "hermes": ["tasche"],
+    "hieron": ["bart_streichen", "ungeduld", "finger_trommeln"],
+    "leonidas": ["bruellen", "pfeife_drehen"],
+    "maklerin": ["notieren"],
+    "moderwort": ["zaubern", "nase_putzen"],
+    "nebet": ["abschmecken"],
+    "philosoph": ["schimpfen", "bart_kratzen"],
+    "ramses": ["zepter_wiegen", "unentschlossen", "kopftuch"],
+    "schreiber": ["stift_kauen"],
+    "steinmetz": ["stirn_wischen"],
+    "tiro": ["reden_pose", "umsehen", "reden_pose", "tafel_glaetten"],
+    "tourist": ["hut_faecheln", "stirn_wischen"],
+    "touristin": ["faecheln_mustern"],
+    "zeremonienmeister": ["ankuendigen", "federkrone"],
+}
+ART = {"reden_pose": "statt_talk", "schniefen": "statt_talk"}  # sonst "mit"
 ANFANG, ENDE = "\t# <reden_pose>", "\t# </reden_pose>"
 WELTEN = {"welt-1": ("W1_", "gesten_welt_1.gd"), "welt-2": ("W2_", "gesten_welt_2.gd")}
 
@@ -50,11 +89,15 @@ def auswahl(ab, praefix, tx, belegt):
             continue
         fid = figuren[m.group(2)]
         pfad = SPIEL / f"daten/figuren/{fid}.json"
-        if not pfad.exists() or "reden_pose" not in json.loads(pfad.read_text())["animationen"]:
+        if fid not in REDEGESTEN or not pfad.exists():
             continue
-        je_figur.setdefault(m.group(2), []).append(key)
+        da = json.loads(pfad.read_text(encoding="utf-8"))["animationen"]
+        gesten = [g for g in REDEGESTEN[fid] if g in da]
+        if not gesten:
+            continue
+        je_figur.setdefault(m.group(2), (gesten, []))[1].append(key)
     gewaehlt = []
-    for kz, keys in sorted(je_figur.items()):
+    for kz, (gesten, keys) in sorted(je_figur.items()):
         keys.sort()
         ziel = max(1, math.ceil(len(keys) / ANTEIL))
         frei = [k for k in keys if k not in belegt]
@@ -70,15 +113,15 @@ def auswahl(ab, praefix, tx, belegt):
             wahl.append(k)
             if len(wahl) >= ziel:
                 break
-        gewaehlt += [(k, kz, text(k)) for k in sorted(wahl)]
+        gewaehlt += [(k, kz, gesten[i % len(gesten)], text(k)) for i, k in enumerate(sorted(wahl))]
     return gewaehlt
 
 
 def block(gewaehlt):
     zeilen = [ANFANG + " Redegesten aus tools/reden_gesten.py (AP-02), nicht von Hand ändern"]
-    for k, kz, t in gewaehlt:
+    for k, kz, g, t in gewaehlt:
         kurz = t if len(t) <= 40 else t[:39] + "…"
-        zeilen.append(f'\t"{k}": ["{kz}", "reden_pose", "statt_talk"],  # {kurz}')
+        zeilen.append(f'\t"{k}": ["{kz}", "{g}", "{ART.get(g, "mit")}"],  # {kurz}')
     zeilen.append(ENDE)
     return "\n".join(zeilen)
 
@@ -101,7 +144,7 @@ def main():
                 fehler += 1
             else:
                 p.write_text(neu, encoding="utf-8")
-        print(f"{datei}: {neu_block.count('reden_pose')} Redegesten")
+        print(f"{datei}: {neu_block.count(chr(10)) - 1} Redegesten")
     return 1 if fehler else 0
 
 

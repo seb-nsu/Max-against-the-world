@@ -27,8 +27,18 @@ extends RefCounted
 ## Pixel über alle Welten. Im Testmodus und in übersprungenen Szenen spielt nichts davon
 ## (CQFigur.gesten_aus()).
 
-const WELTEN := [preload("res://skripte/gesten_welt_1.gd"), preload("res://skripte/gesten_welt_2.gd"),
-	preload("res://skripte/gesten_welt_3.gd")]
+## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
+const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
+	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd"]
+static var WELTEN: Array = _welten_laden()
+
+
+static func _welten_laden() -> Array:
+	var out := []
+	for p in WELTEN_PFADE:
+		if ResourceLoader.exists(p):
+			out.append(load(p))
+	return out
 ## Standardabstand der Warte-Gesten in Sekunden
 const ABSTAND := [15.0, 45.0]
 ## Frühestens so viele Sekunden nach dem letzten Satz im Raum

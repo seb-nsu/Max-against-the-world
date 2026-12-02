@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | teilweise: Code-Teil fertig (PR #52), Mund-Umbau von Sebastian abgelehnt, neuer Weg in Klärung |
+| **Status** | PR offen (#52): Code-Teil fertig, Mund von Hand für Cicero, Tiro, Brian, Redegesten für 31 Figuren; Feinschliff der Münder in Aseprite |
 | **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
@@ -74,6 +74,11 @@ In Welt 2 reden alle 21 Menschen über den Wechsel ganzer Posen statt über den 
 
 ## Umsetzung (2. Dezember 2026)
 
+- **Neuer Weg (Sebastian, 2.12.: Option „Mund von Hand, erst 3 Figuren“, „optimiere es dann im Aseprite-Paket“, „denk auch an die anderen Figuren“):**
+  - `tools/mund_hand.py` setzt für Cicero, Tiro und Brian drei Mundstufen (zu, halb, offen) Pixel für Pixel. Alle Ruhebilder haben jetzt den Mund zu (Cicero stand mit offenem Mund da). `talk` sind 6 Bilder aus Ruhebild 0 und 1 (leichtes Atmen) mit wechselnder Mundstufe, 110 ms, unregelmäßige Folge. Das alte Posen-Reden bleibt als `reden_pose`, die gemalten Ruhebilder als `ruhe_gemalt` (Quelle für erneute Läufe).
+  - `tools/reden_gesten.py` gibt jetzt 31 Figuren der Welten 1 und 2 eine Geste an grob jeder dritten Zeile (76 in Welt 1, 102 in Welt 2), abwechselnd aus einer Liste je Figur (`REDEGESTEN`, nur Gesten ohne Requisiten-Arbeit). `reden_pose` und Smaugis `schniefen` laufen statt talk, alle anderen mit dem Satz, danach redet die Figur weiter.
+  - Die übrigen Figuren reden weiter mit ihren Posen; Münder für sie folgen nach Sebastians Urteil über die drei.
+  - Beleg: `/mnt/project-files/prio1/ap02_mund_von_hand_agora.gif` (Agora, erst Ruhe, dann reden Cicero, Tiro, Brian nacheinander).
 - **Zurückgenommen (Sebastian, 2.12.: „gefallen mir nicht besser, und der Mund passt auch nicht“):** Der Mund-Umbau unten ist wieder raus, Welt 1 und 2 reden wie vorher mit den Posen. Grund: Bei vielen Figuren (Cicero und andere) ist der Mund schon im Standbild offen, und `talk_alt` ist Bild für Bild neu gezeichnet. Der Kopf wackelt dadurch, und einen geschlossenen Mund gibt es nie. Neuer Weg: Münder gezielt zeichnen (von Hand oder als Gemini-Variante, nur die Mundstelle einsetzen). Entscheidung bei Sebastian. `tools/reden_mund.py` und `tools/reden_gesten.py` bleiben für später im Repo; der Redegesten-Block ist leer, solange keine Figur `reden_pose` hat.
 - *(zurückgenommen)* R5-AN-11, R5-AN-12, R5-AN-13: `tools/reden_mund.py` baut `talk` für 32 Figuren aus dem Ruhebild plus Mund aus `talk_alt`; altes Reden als `reden_pose`. Bewegte Fläche beim Reden vorher 24 bis 107 %, nachher 0,1 bis 18 % (`belege/an-a/reden_nach_ap02.csv`, gemessen mit `an-a_messen.py`). Philosophs Fass bleibt stehen (0,5 %). Tiro und Zeremonienmeister reden von der Seite.
 - *(zurückgenommen)* Redegesten: `tools/reden_gesten.py` wählt 51 Zeilen in Welt 1 und 67 in Welt 2 (`reden_pose`, `statt_talk`), läuft in `alles_pruefen.py` und der CI mit `--pruefen`.
