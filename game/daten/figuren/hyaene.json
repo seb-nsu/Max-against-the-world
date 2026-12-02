@@ -1,6 +1,6 @@
 {
  "bild": [
-  62,
+  146,
   117
  ],
  "animationen": {
@@ -21,7 +21,13 @@
    "bilder": 4,
    "ms": 154,
    "schleife": true
+  },
+  "walk": {
+   "von": 8,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (hyaene) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/reden_ruhe.py (hyaene), walk aus dem Meshy-Clip mit tools/grafik_w4/tier_meshy.py (Maßstab 0.31)"
 }

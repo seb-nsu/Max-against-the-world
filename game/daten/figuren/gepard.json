@@ -1,6 +1,6 @@
 {
  "bild": [
-  58,
+  156,
   103
  ],
  "animationen": {
@@ -21,7 +21,13 @@
    "bilder": 4,
    "ms": 141,
    "schleife": true
+  },
+  "rennen": {
+   "von": 8,
+   "bilder": 8,
+   "ms": 60,
+   "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/reden_ruhe.py (gepard) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+ "quelle": "tools/grafik_w4/reden_ruhe.py (gepard), rennen aus dem Meshy-Clip mit tools/grafik_w4/tier_meshy.py (Maßstab 0.33)"
 }

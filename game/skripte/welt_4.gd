@@ -426,7 +426,7 @@ func _bildvarianten(rid: String) -> void:
 	_variante("Fledermann", "fledermann_kopfueber" if rid == "kapitolis" else "")
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
-	_variante("Gepard", "gepard_liegt" if _g("R4b") else "")
+	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) >= 3 and not _g("R13"):
 		_zappmann_sitzt(true)
 
@@ -958,11 +958,28 @@ func benutzen_gepard(_obj, _x) -> bool:
 	if Zustand.ist("W4_GEPARD_LIEGT"):
 		await _sag("W4_VERH_GEP_0140")
 	else:
-		await _szene(["W4_VERH_GEP_0120", "W4_VERH_MAX_0130"])
+		await _sag("W4_VERH_GEP_0120")
+		await _gepard_sprint()
+		await _sag("W4_VERH_MAX_0130")
 		Zustand.setze("W4_GEPARD_LIEGT")
+		_bildvarianten(_raum_id())
 		if _einmal("W4_ERZAEHLER_GEPARD"):
 			await _sag("W4_VERH_ERZ_0090")
 	return true
+
+
+## Sprint aus dem Meshy-Clip (tools/grafik_w4/tier_meshy.py): rechts aus dem Bild, eine Runde später von links
+## zurück an den alten Platz; dort liegt er dann (Variante gepard_liegt über _bildvarianten).
+func _gepard_sprint() -> void:
+	var g = C.get_character("Gepard")
+	if not g is CQFigur or not g.is_inside_tree() or not g.hat_animation("rennen"):
+		return
+	var platz: Vector2 = g.position
+	await g.laufen_zu(Vector2(1400, platz.y), 420.0, "rennen")
+	g.position = Vector2(-120, platz.y)
+	if not Spiel.testmodus:
+		await g.get_tree().create_timer(1.0).timeout
+	await g.laufen_zu(platz, 300.0, "rennen")
 
 
 func pixel_gepard(_obj, _x) -> bool:
@@ -1030,12 +1047,22 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 		await _sag("W4_VERH_HYA_0440")
 		return true
 	await _szene(["W4_VERH_MAX_0340", "W4_VERH_HYA_0350", "W4_VERH_NAR_0360", "W4_VERH_LOE_0370",
-		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", "W4_VERH_KOM_0410",
+		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", _hyaene_abgang, "W4_VERH_KOM_0410",
 		_geben.bind("taste_rueckspulen"), "W4_VERH_MAX_0420", "W4_VERH_ERZ_0430"])
 	await _geben("taste_rueckspulen")
 	Zustand.loese("R4")
 	_bildvarianten(_raum_id())
 	return true
+
+
+## Die Hyäne wird abgeführt (VERH_HYA_0400): Gang aus dem Meshy-Clip (tools/grafik_w4/tier_meshy.py), links
+## aus dem Bild, dann ist sie weg (Abgang ohne Rückfall in den Stand).
+func _hyaene_abgang() -> void:
+	var h = C.get_character("Hyaene")
+	if not h is CQFigur or not h.is_inside_tree():
+		return
+	await h.laufen_zu(Vector2(-100, h.position.y), 90.0)
+	Spiel.figur_hier("Hyaene", false)
 
 
 func gegenstand_geier(_obj, iid) -> bool:
