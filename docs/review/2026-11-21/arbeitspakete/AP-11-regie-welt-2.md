@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | groß (3 bis 4 Tage) |
@@ -74,6 +74,16 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
 ## Achtung
 
 - `welt_2.gd` ändern auch [AP-04](AP-04-figurenposition-abgleichen.md), [AP-15](AP-15-speichern-und-laden.md) (R5-RC-01) und [AP-19](AP-19-zeilen-passend-zum-zustand.md); Reihenfolge absprechen.
+
+## Umsetzung Teil 1 (Nacht 02./03.12., ohne Textänderung)
+
+- **Stadionlauf (R5-W2-25, R5-AN-63):** `_tag_1()` läuft als eine Szene. Leonidas rennt bei „MARATHON!“ los (vor `W2_TAG1_LEO_0020`, nicht erst nach der Erzählung), Max und die Schildkröte laufen gleichzeitig die Bahn entlang; die Schildkröte bekommt ihr Tempo so, dass beide zugleich ankommen. Leonidas kommt am Ende zurück.
+- **Finaltag (R5-W2-41):** neuer Schalter `W2_FINALTAG`; Ramses, Fächerwedler, Archimedes und Cicero stehen ab Beginn im Stadion (`_wettkampf()`, Cicero-Plan). Steht Max auf dem Platz einer dazukommenden Figur, rückt sie zur Seite.
+- **Würfe (R5-W2-42):** `_mit_wuerfen()` setzt vor die Wurfzeilen einen Flug des Gegenstands (Bogen mit Drehung, Bild aus `grafik/gegenstaende/`, Richtung nach Max' Blick). Der Speer hat noch kein Bild und bleibt bei der Wurfgeste.
+- **Kamera (GD-W2-06):** über die Sprecher-Kamera aus AP-10 Teil 2 (`Spiel._sprecher_zeigen`, unsichtbare Sprecher werden übergangen).
+- Tests: `welt_2_anspiel.gd` 108/0, `alles_pruefen` grün.
+
+**Offen für Teil 2:** Parade und Abschied (R5-W2-51), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Steinmetz-Stein (R5-W2-03), Sobek als Gefolge (R5-W2-09), ungenutzte Gesten (R5-AN-14), Speer-Bild.
 
 ## Belege und Quellen
 

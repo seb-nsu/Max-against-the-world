@@ -346,7 +346,7 @@ func _bedingung_text(text: String) -> Variant:
 
 
 func _wettkampf() -> bool:
-	return Zustand.ist("W2_TAG1_LAEUFT") or Zustand.geloest("R13")
+	return Zustand.ist("W2_TAG1_LAEUFT") or Zustand.ist("W2_FINALTAG") or Zustand.geloest("R13")
 
 
 #endregion
@@ -366,7 +366,9 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"Ramses": (rid == "thronsaal_ramses" and not tag) or (rid == "stadion" and tag),
 		"Faecherwedler": (rid == "thronsaal_ramses" and not tag) or (rid == "stadion" and tag),
 		"Archimedes": (rid == "werkstatt" and not tag) or (rid == "stadion" and tag),
-		"Cicero": (rid == "agora" and not Zustand.geloest("R13")) or (rid == "stadion" and Zustand.geloest("R13")),
+		# R5-W2-41: Cicero steht schon beim Finaltag (Ringen) im Stadion, nicht erst danach
+		"Cicero": (rid == "agora" and not Zustand.geloest("R13") and not Zustand.ist("W2_FINALTAG"))
+			or (rid == "stadion" and (Zustand.geloest("R13") or Zustand.ist("W2_FINALTAG"))),
 		"Hermes": (rid == "startbuero" and Zustand.ist("W2_HERMES_IM_BUERO") and not Zustand.geloest("R12"))
 			or (rid == "stadion" and (Zustand.geloest("R12") and not Zustand.geloest("R7") or Zustand.geloest("R13"))),
 		"Brian": rid == "agora" and not Zustand.geloest("R6a"),
@@ -1225,26 +1227,21 @@ func _tag_1() -> void:
 	Zustand.setze("W2_TAG1_LAEUFT")
 	Spiel.regel_wert("zustand_anwenden", R.current)
 	var geoelt := Zustand.ist("W2_SANDALEN_GEOELT")
-	var lauf := ["W2_TAG1_RAM_0010", "W2_TAG1_LEO_0020", "W2_TAG1_MAX_0030", "W2_TAG1_LEO_0040"]
+	var z := func(id: String) -> Callable: return Spiel.z(id.split("_")[2], id)
+	# R5-AN-63, R5-W2-25: Leonidas rennt bei „MARATHON!“ los, nicht nach der ganzen Erzählung, und Max
+	# läuft die Bahn entlang, während der Erzähler den Lauf beschreibt.
+	var lauf := [z.call("W2_TAG1_RAM_0010"), _leonidas_los, z.call("W2_TAG1_LEO_0020"),
+		z.call("W2_TAG1_MAX_0030"), z.call("W2_TAG1_LEO_0040")]
 	if geoelt:
-		lauf += ["W2_TAG1_MAX_0050", "W2_TAG1_NAR_0060", "W2_TAG1_PIX_0070", "W2_TAG1_NAR_0080",
-			"W2_TAG1_MAX_0090"]
+		lauf += [z.call("W2_TAG1_MAX_0050"), _bahn_los.bind("walk", 190.0), z.call("W2_TAG1_NAR_0060"),
+			z.call("W2_TAG1_PIX_0070"), _bahn_ende, z.call("W2_TAG1_NAR_0080"), z.call("W2_TAG1_MAX_0090")]
 	else:
-		lauf += ["W2_TAG1_NAR_0100", "W2_TAG1_MAX_0110"]
-	await _szene(lauf)
-	await _rennen_der_anderen()
-	if not geoelt and is_instance_valid(C.Max) and C.Max.has_method("laufen_zu"):
-		# Barfuß über den heißen Sand (Animation „barfuss“), die Bahn entlang nach links
-		var p: Vector2 = C.Max.position
-		G.block()
-		await C.Max.laufen_zu(Vector2(maxf(120.0, p.x - 520.0), p.y), 150.0, "barfuss")
-		G.unblock()
-	lauf = []
-	if not geoelt:
-		lauf += ["W2_TAG1_NAR_0060", "W2_TAG1_PIX_0120", "W2_TAG1_MAX_0130"]
-	lauf += ["W2_TAG1_RAM_0140", "W2_TAG1_LEO_0150", "W2_TAG1_MAX_0160", "W2_TAG1_PIX_0170",
-		"W2_HEBL_ARC_0010"]
-	await _szene(lauf)
+		lauf += [z.call("W2_TAG1_NAR_0100"), z.call("W2_TAG1_MAX_0110"), _bahn_los.bind("barfuss", 150.0),
+			z.call("W2_TAG1_NAR_0060"), _bahn_ende, z.call("W2_TAG1_PIX_0120"), z.call("W2_TAG1_MAX_0130")]
+	lauf += [z.call("W2_TAG1_RAM_0140"), z.call("W2_TAG1_LEO_0150"), z.call("W2_TAG1_MAX_0160"),
+		z.call("W2_TAG1_PIX_0170"), z.call("W2_HEBL_ARC_0010")]
+	await Spiel.szene(lauf)
+	_leonidas_zurueck()   # falls übersprungen
 	await _abgeben("sandalen")
 	Zustand.setze("W2_LAUF_GEOELT", geoelt)
 	Zustand.setze_wert("W2_KORB", [])
@@ -1252,21 +1249,69 @@ func _tag_1() -> void:
 
 ## Tag 1: Leonidas rennt los und biegt falsch ab (LEO 0020), die Schildkröte kriecht an allen vorbei
 ## (NAR 0060). Die Bewegungen waren gebaut, aber nie aufgerufen (Review 17.11., W2-38).
-func _rennen_der_anderen() -> void:
+var _leo_start := Vector2.ZERO
+var _bahn_laeuft := 0
+
+
+func _leonidas_los() -> void:
+	if not is_instance_valid(R.current) or not R.current.has_character("Leonidas"):
+		return
+	var leo := C.get_character("Leonidas") as CQFigur
+	_leo_start = leo.position
+	_leo_rennt(leo)
+
+
+func _leo_rennt(leo: CQFigur) -> void:
+	# links aus dem Bild, „falsch abgebogen“; zur Siegerehrung (RAM 0140) steht er wieder an seinem Platz
+	await leo.laufen_zu(Vector2(-80, leo.position.y), 260.0, "losrennen")
+	if is_instance_valid(leo) and _leo_start != Vector2.ZERO:
+		leo.visible = false
+
+
+func _leonidas_zurueck() -> void:
+	if _leo_start == Vector2.ZERO or not is_instance_valid(R.current) or not R.current.has_character("Leonidas"):
+		return
+	var leo := C.get_character("Leonidas") as CQFigur
+	Spiel.hinstellen(leo, _leo_start)   # AP-04, R5-W2-24: mit Abgleich, sonst zurück auf −80
+	leo.visible = true
+	leo.schauen_zu(_leo_start.x - 100.0)
+	_leo_start = Vector2.ZERO
+
+
+## Max und die Schildkröte laufen gleichzeitig die Bahn entlang nach links (Kamera folgt Max); die
+## Erzählzeile läuft dabei. _bahn_ende wartet, bis beide angekommen sind, und holt Leonidas zurück.
+func _bahn_los(gang: String, tempo: float) -> void:
 	if not is_instance_valid(R.current):
 		return
-	G.block()
-	var leo: CQFigur = C.get_character("Leonidas") if R.current.has_character("Leonidas") else null
 	var kroete: CQFigur = C.get_character("Schildkroete") if R.current.has_character("Schildkroete") else null
-	var leo_start := leo.position if leo else Vector2.ZERO
+	_bahn_laeuft = 0
+	if not is_instance_valid(C.Max):
+		return
+	var p: Vector2 = C.Max.position
+	var ziel := Vector2(maxf(120.0, p.x - 520.0), p.y)
+	_bahn_laeuft += 1
+	_laeuft_und_fertig(C.Max, ziel, tempo, gang)
 	if kroete:
-		kroete.laufen_zu(kroete.position + Vector2(-260, 0), 70.0, "rennen")
-	if leo:
-		# links aus dem Bild, „falsch abgebogen“; zur Siegerehrung steht er wieder an seinem Platz
-		await leo.laufen_zu(Vector2(-80, leo.position.y), 260.0, "losrennen")
-		Spiel.hinstellen(leo, leo_start)   # AP-04, R5-W2-24: mit Abgleich, sonst zurück auf −80
-		leo.schauen_zu(leo_start.x - 100.0)
-	G.unblock()
+		# kommt zur selben Zeit an wie Max (sie überholt ihn, er sie, sie ihn)
+		var k_ziel := Vector2(ziel.x + 50.0, kroete.position.y)
+		var dauer := maxf(0.5, p.distance_to(ziel) / tempo)
+		_bahn_laeuft += 1
+		_laeuft_und_fertig(kroete, k_ziel, clampf(kroete.position.distance_to(k_ziel) / dauer, 60.0, 420.0), "rennen")
+
+
+func _laeuft_und_fertig(f: CQFigur, ziel: Vector2, tempo: float, gang: String) -> void:
+	await f.laufen_zu(ziel, tempo, gang)
+	_bahn_laeuft -= 1
+
+
+func _bahn_ende() -> void:
+	while _bahn_laeuft > 0 and not E.cutscene_skipped and not Spiel.testmodus:
+		await get_tree().process_frame
+	_leonidas_zurueck()
+
+
+func get_tree() -> SceneTree:
+	return Engine.get_main_loop() as SceneTree
 
 
 ## Hebel-Minispiel: Gegenstände (und Pixel) in den Korb, dann abspringen.
@@ -1765,25 +1810,45 @@ func _wurfbahn_frei() -> void:
 	if C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(C.player.global_position.x - signf(leo.global_position.x - C.player.global_position.x) * 100.0)
 
+## Wer zum Finaltag dazukommt, steht an seinem Raum-Platz; steht Max gerade dort, rückt die Figur
+## zur Seite statt in ihm zu stehen.
+func _zuschauer_nicht_auf_max() -> void:
+	if not is_instance_valid(R.current) or not is_instance_valid(C.player):
+		return
+	var px := C.player.global_position.x
+	for sn in ["Archimedes", "Cicero", "Ramses", "Faecherwedler"]:
+		if not R.current.has_character(sn):
+			continue
+		var f: PopochiuCharacter = C.get_character(sn)
+		var dx := f.global_position.x - px
+		if absf(dx) < 50.0:
+			var x := px + (70.0 if dx >= 0.0 or px < 80.0 else -70.0)
+			Spiel.hinstellen(f, Vector2(clampf(x, 30.0, float(R.current.width) - 30.0), f.global_position.y))
+
+
 func _finaltag() -> void:
+	# R5-W2-41: Ramses, die Fächerwedler, Archimedes und Cicero sind beim Finaltag im Stadion
+	Zustand.setze("W2_FINALTAG")
+	Spiel.regel_wert("zustand_anwenden", R.current)
+	_zuschauer_nicht_auf_max()
 	await _wurfbahn_frei()
 	var bestochen := Zustand.geloest("R6b")
 	var speer := ["W2_FINA_RAM_0010", "W2_FINA_MAX_0020"]
 	if bestochen:
-		speer += ["W2_FINA_FAW_0030", "W2_FINA_NAR_0040", "W2_FINA_LEO_0050", "W2_FINA_MAX_0060"]
+		speer += ["W2_FINA_FAW_0030", "@speer", "W2_FINA_NAR_0040", "W2_FINA_LEO_0050", "W2_FINA_MAX_0060"]
 	else:
-		speer += ["W2_FINA_NAR_0070", "W2_FINA_LEO_0050", "W2_FINA_MAX_0080"]
-	speer += ["W2_FINA_PIX_0090", "W2_FINA_RAM_0100", "W2_FINA_MAX_0110", "W2_FINA_NAR_0120",
+		speer += ["@speer", "W2_FINA_NAR_0070", "W2_FINA_LEO_0050", "W2_FINA_MAX_0080"]
+	speer += ["W2_FINA_PIX_0090", "W2_FINA_RAM_0100", "W2_FINA_MAX_0110", "@pharaonenteller", "W2_FINA_NAR_0120",
 		"W2_FINA_MAX_0130", "W2_FINA_PIX_0140", "W2_FINA_MAX_0150"]
-	await _szene(speer)
+	await Spiel.szene(_mit_wuerfen(speer))
 	# Nasen-Diskus: Wurfgegenstand wählen
 	var geraete: Array = WURFGERAETE.filter(func(g): return _hat(g))
 	var wahl := 0
 	if geraete.size() > 1:
 		wahl = maxi(0, await Spiel.auswahl(geraete.map(func(g): return "UI_OBJ_" + g.to_upper())))
 	var geraet: String = geraete[wahl] if not geraete.is_empty() else "schallplatte"
-	await _szene([{"diskus": "W2_FINA_NAR_0160", "wurfscheibe": "W2_FINA_NAR_0160",
-		"pharaonenteller": "W2_FINA_NAR_0170", "schallplatte": "W2_FINA_NAR_0180"}[geraet], "W2_FINA_RAM_0190"])
+	await Spiel.szene(_mit_wuerfen(["@" + geraet, {"diskus": "W2_FINA_NAR_0160", "wurfscheibe": "W2_FINA_NAR_0160",
+		"pharaonenteller": "W2_FINA_NAR_0170", "schallplatte": "W2_FINA_NAR_0180"}[geraet], "W2_FINA_RAM_0190"]))
 	var nachsicht := await _rede_ringen()
 	Zustand.loese("R13")  # setzt alle Schalter von R13; die Bestleistungen danach richtig
 	Zustand.setze("W2_SPEER_BESTLEISTUNG", bestochen)
@@ -1797,6 +1862,50 @@ func _finaltag() -> void:
 	# Parade: das Volk will Brot und Spiele
 	await _szene(["W2_PARA_VOL_0010", "W2_PARA_VOL_0020", "W2_PARA_RAM_0030", "W2_PARA_ZER_0040"])
 	await _geben("paraden_plan")
+
+
+## R5-W2-42: Würfe sichtbar. „@bild“ vor einer Zeile startet den Flug des Gegenstands (Bild aus
+## grafik/gegenstaende), während Max' Wurfgeste („vor“ in gesten_welt_2.gd) läuft; ohne Bild (Speer)
+## bleibt es bei der Geste.
+func _mit_wuerfen(zeilen: Array) -> Array:
+	var schritte := []
+	for z: String in zeilen:
+		if z.begins_with("@"):
+			schritte.append(_wurf_fliegt.bind(z.substr(1)))
+		else:
+			schritte.append(Spiel.z(z.split("_")[2], z))
+	return schritte
+
+
+func _wurf_fliegt(bild: String) -> void:
+	var pfad := "res://grafik/gegenstaende/%s.png" % bild
+	if Spiel.testmodus or E.cutscene_skipped or not ResourceLoader.exists(pfad) or not is_instance_valid(C.Max) \
+			or not is_instance_valid(R.current):
+		return
+	_flug(load(pfad), C.Max)
+
+
+func _flug(tex: Texture2D, werfer: Node2D) -> void:
+	await get_tree().create_timer(0.75).timeout   # bis zum Abwurf in der Geste (Bild 8 von 11 bis 12)
+	if not is_instance_valid(werfer) or not is_instance_valid(R.current):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.scale = Vector2.ONE * clampf(28.0 / maxf(tex.get_width(), 1.0), 0.2, 1.0)
+	sp.z_index = 60
+	var spr := werfer.get_node_or_null("Sprite2D") as Sprite2D
+	var richtung := -1.0 if (spr and spr.flip_h) else 1.0
+	var start: Vector2 = werfer.position + Vector2(18.0 * richtung, -70.0)
+	sp.position = start
+	R.current.add_child(sp)
+	var ziel := start + Vector2(420.0 * richtung, -40.0)
+	var t := sp.create_tween().set_parallel()
+	t.tween_method(func(k: float): sp.position = start.lerp(ziel, k) + Vector2(0, -90.0 * sin(PI * k)), 0.0, 1.0, 1.3)
+	t.tween_property(sp, "rotation", TAU * 2.0 * richtung, 1.3)
+	t.tween_property(sp, "scale", sp.scale * 0.5, 1.3)
+	await t.finished
+	sp.queue_free()
 
 
 ## Rede-Ringen (Regeln: skripte/minispiele/rede_ringen.gd, Spielfläche:

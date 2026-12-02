@@ -286,7 +286,8 @@ var _kamera_geliehen := false
 
 
 func _sprecher_zeigen(c: Node2D) -> void:
-	if not is_instance_valid(E.camera) or not is_instance_valid(R.current) or not c.is_inside_tree():
+	if not is_instance_valid(E.camera) or not is_instance_valid(R.current) or not c.is_inside_tree() \
+			or not c.visible:
 		return
 	var breite := float(R.current.width)
 	if breite <= 640.0:
