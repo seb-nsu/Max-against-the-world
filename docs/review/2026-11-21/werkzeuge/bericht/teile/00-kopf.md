@@ -6,7 +6,7 @@
 
 **Wer geprüft hat:** ein Prüfer je Abschnitt (Prolog mit Menüs und Zwischenspielen, Welt 1, Welt 2, Welt 3), zwei Text-Prüfer, je einer für Welt 4, Workflow und externe Quellen, zwei für die Animationen. Die Rollen stammen aus `msitarzewski/agency-agents`; je Welt sind Durchspieler, Level-Designer, Game-Designer, Technical Artist und Gameplay-Scripter in einem Durchgang zusammengelegt. Der Reality-Check am Schluss hat den fertigen Bericht gegen die Belege gelesen.
 
-**Was dieser Bericht nicht abdeckt:** Ton, Musik und Sprachausgabe, Controller, die Windows-Fassung auf dem PC, Vollbild und Skalierung. Welt 2 ist hinter Wettkampftag 1 nur mit einer eng begrenzten Umgehung geprüft (zwei Figuren von Hand an ihren Soll-Platz gestellt); diese Funde sind im Kapitel Welt 2 gekennzeichnet. Was sonst je Abschnitt offen blieb, steht dort unter „Nicht geprüft“.
+**Was dieser Bericht nicht abdeckt:** Ton, Musik und Sprachausgabe, Controller, die Windows-Fassung auf dem PC, Vollbild und Skalierung. Welt 2 ist hinter Wettkampftag 1 nur mit drei benannten Umgehungen geprüft (zwei Figuren von Hand an ihren Soll-Platz gestellt, die Inventarleiste für wenige Klicks verschoben); diese Funde sind im Kapitel Welt 2 gekennzeichnet. Was sonst je Abschnitt offen blieb, steht dort unter „Nicht geprüft“.
 
 **Aufbau:** Diese Datei enthält die Zusammenfassung, alle kritischen Funde und die Zahlen. Die Kapitel liegen als eigene Dateien in `bericht/`, weil der ganze Bericht in einer Datei zu groß für die Anzeige auf GitHub wäre. Jeder Fund hat Priorität, Kategorie, Beschreibung, Beleg und Vorschlag. Belegpfade gelten ab `docs/review/2026-11-21/`.
 

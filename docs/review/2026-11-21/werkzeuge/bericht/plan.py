@@ -13,6 +13,10 @@ DOPPELT = {
              "haupt": "R5-W2-17", "weitere": ["GD-W1-03", "R5-W2-30"]},
     "S-05": {"titel": "Rechtsklick auf das Notizbuch gibt eine Ablehnungszeile",
              "haupt": "R5-P-05", "weitere": ["GD-W1-05"]},
+    "S-06": {"titel": "Ein laufender Zuruf schluckt den nächsten Klick",
+             "haupt": "R5-P-08", "weitere": ["GD-W1-04"]},
+    "S-07": {"titel": "Die Reisetasche liegt selbst als packbarer Gegenstand im Pack-Fenster",
+             "haupt": "R5-P-20", "weitere": ["R5-W1-33"]},
 }
 
 # Muster: verschiedene Stellen mit derselben Ursache oder Bauart. Die Zeilen bleiben im Raum,
@@ -23,12 +27,12 @@ MUSTER = {
     "M-02": {"titel": "Speichern und Laden stellt nicht den ganzen Zustand wieder her",
              "ids": ["R5-P-01", "R5-P-19", "R5-W1-34", "R5-W2-06", "R5-W3-22", "R5-W1-39"]},
     "M-03": {"titel": "Die Lösung steht im Auswahlmenü in Lösungsreihenfolge",
-             "ids": ["R5-W1-29", "GD-W2-07", "R5-W2-11", "R5-W3-04", "R5-W3-05"]},
+             "ids": ["R5-W1-29", "GD-W2-07", "R5-W2-11", "R5-W2-50", "R5-W3-04", "R5-W3-05"]},
     "M-04": {"titel": "Lange Szenen ohne Eingabe und ohne Bewegung",
              "ids": ["R5-P-27", "R5-P-30", "R5-W2-34", "R5-W3-25"]},
     "M-05": {"titel": "Handlung steht nur im Text, im Bild bewegt sich nichts",
              "ids": ["R5-W1-17", "R5-W1-27", "R5-W1-36", "R5-W1-37", "R5-W1-40", "R5-W2-22", "R5-W2-25",
-                     "R5-W2-29", "R5-W2-42", "R5-W3-24", "R5-W3-26", "R5-W3-07", "R5-P-24"]},
+                     "R5-W2-29", "R5-W2-42", "R5-W2-51", "R5-W3-24", "R5-W3-26", "R5-W3-07", "R5-P-24"]},
     "M-06": {"titel": "Figuren stehen beim Reden ineinander",
              "ids": ["R5-P-12", "R5-P-23", "R5-P-28", "R5-W1-04", "GD-W2-05", "R5-W2-10", "R5-W3-17"]},
     "M-07": {"titel": "Übergaben und Aktionen aus der Ferne (kein Hingehen mit Gegenstand in der Hand)",
@@ -83,7 +87,8 @@ WELTEN = {
         "fest": {"R5-W1-04": "Übergreifend (alle Räume)", "R5-W1-05": "Übergreifend (alle Räume)",
                  "R5-W1-03": "Übergreifend (alle Räume)", "R5-W1-02": "Übergreifend (alle Räume)",
                  "R5-W1-11": "Übergreifend (alle Räume)", "R5-W1-39": "Übergreifend (alle Räume)",
-                 "R5-W1-37": "Welt-Ende und Zwischenspiel 1", "R5-W1-34": "Übergreifend (alle Räume)"},
+                 "R5-W1-37": "Welt-Ende und Zwischenspiel 1", "R5-W1-34": "Übergreifend (alle Räume)",
+                 "GD-W1-K1": "Zauberwald und Wasserschloss"},
         "h3_regel": [],
     },
     "welt2": {
@@ -116,6 +121,7 @@ WELTEN = {
             ("Unterstadt, Straße", ["unterstadt"]),
             ("Apothekengasse", ["apothekengasse"]),
             ("Stadtstraße (Simulation)", ["stadtstrasse"]),
+            ("Küche der Orakel-Oma", ["kueche"]),
             ("Widerstandsbasis", ["widerstandsbasis"]),
             ("Kühlung", ["kuehlung"]),
             ("Laboreingang", ["laboreingang"]),
@@ -191,8 +197,11 @@ def _welt(B, schluessel, bloecke_vor, bloecke_nach):
     for titel, _ in w["regeln"]:
         liste = raeume.pop(titel, [])
         text.append(f"### {titel}\n")
-        text.append(f"{B.zahlensatz(liste)}.\n" if liste else "")
-        text.append(B.fundtabelle(liste, verweis))
+        if liste:
+            text.append(f"{B.zahlensatz(liste)}.\n")
+            text.append(B.fundtabelle(liste, verweis))
+        else:
+            text.append("*Keine eigenen Funde in diesem Raum. Die übergreifenden Funde gelten auch hier.*\n")
     for rest, liste in raeume.items():
         B.MELDUNGEN.append(f"Raum ohne Regel: {rest}")
         text.append(f"### {rest}\n")
@@ -239,7 +248,7 @@ def bauen(B):
         A("pr-p", "Zwischenspiel 1 (Dachboden nach Welt 1)", ebene=3, ohne_funde=True),
         A("pr-p", "Zwischenspiele 2 und 3", ebene=3, ohne_funde=True),
         A("pr-p", "Animationen", neu="Animationen im Prolog (Sicht des Welt-Prüfers)"),
-        T("01-prolog-animationen.md"),
+        A("an-b", "Prolog", neu="Animationen: alle im Spiel gesehenen (Prolog, Animations-Durchgang)", fehlt_ok=True),
         A("pr-p", "Zeitmessungen"),
         A("pr-p", "Frühere Funde, Stand heute"),
         A("pr-p", "Nicht bestätigt"),
@@ -262,7 +271,7 @@ def bauen(B):
         A("pr-w1", "T2.5", neu="Reihenfolgen und Varianten, Ankunftsszene", fehlt_ok=True),
         A("pr-w1", "T2.6", neu="Figuren außerhalb des Raums", fehlt_ok=True),
         A("pr-w1", "Animationen", neu="Animationen in Welt 1 (Sicht des Welt-Prüfers)"),
-        T("02-welt1-animationen.md"),
+        A("an-b", "Welt 1", neu="Animationen: alle im Spiel gesehenen (Welt 1, Animations-Durchgang)", fehlt_ok=True),
         A("pr-w1", "Zeitmessungen"),
         A("pr-w1", "T2.1", neu="Frühere Funde, Stand heute", fehlt_ok=True)
         or A("pr-w1", "Frühere Funde, Stand heute"),
@@ -282,13 +291,11 @@ def bauen(B):
         A("pr-w2", "Hauptfrage"),
         A("pr-w2", "A. Ursache der Blocker", neu="Ursache der Blocker R5-W2-24 und R5-W2-28 (und von GD-W1-K1)", fehlt_ok=True),
         A("pr-w2", "B. Die Umgehung", neu="Der Lauf mit Umgehung", ohne_funde=True, fehlt_ok=True),
-        A("pr-w2", "C.", fehlt_ok=True, ohne_funde=True),
-        A("pr-w2", "D.", fehlt_ok=True, ohne_funde=True),
         A("pr-w2", "Rätselübersicht des Klickwegs", neu="Rätselübersicht (Klickweg)"),
     ], [
         A("pr-w2", "Weltübergreifende Funde, in Welt 2"),
         A("pr-w2", "Animationen", neu="Animationen in Welt 2 (Sicht des Welt-Prüfers)"),
-        T("03-welt2-animationen.md"),
+        A("an-b", "Welt 2", neu="Animationen: alle im Spiel gesehenen (Welt 2, Animations-Durchgang)", fehlt_ok=True),
         A("pr-w2", "Zeitmessungen"),
         A("pr-w2", "Frühere Funde, Stand heute"),
         A("pr-w2", "Nicht bestätigt"),
@@ -315,7 +322,7 @@ def bauen(B):
         A("pr-w3", "Lauf vom Stand"),
         A("pr-w3", "Weltübergreifende Funde, in Welt 3"),
         A("pr-w3", "Animationen", neu="Animationen in Welt 3 (Sicht des Welt-Prüfers)"),
-        T("04-welt3-animationen.md"),
+        A("an-b", "Welt 3", neu="Animationen: alle im Spiel gesehenen (Welt 3, Animations-Durchgang)", fehlt_ok=True),
         A("pr-w3", "Zeitmessungen"),
         A("pr-w3", "Frühere Funde, Stand heute"),
         A("pr-w3", "Nicht bestätigt"),
