@@ -576,8 +576,8 @@ func nach_uebergang_buero_50(_raum, _x) -> bool:
 		if not CQFigur.gesten_aus():
 			Spiel.figur_hier("Klon", false)   # kommt erst aus dem Kopierer (W3-B10)
 		await _szene(["W3_TURM_SCH_0010", "W3_TURM_MAX_0020", "W3_TURM_SCH_0030", _kopie_steigt_aus, "W3_TURM_SCH_0040",
-			"W3_TURM_KLO_0050", "W3_TURM_MAX_0060", "W3_TURM_KLO_0070", "W3_TURM_NAR_0080",
-			"W3_TURM_MAX_0090", "W3_TURM_MAX_0100"])
+			"W3_TURM_KLO_0050", "W3_TURM_MAX_0060", "W3_TURM_KLO_0070", _zeitlupe_beugen, "W3_TURM_NAR_0080",
+			_zeitlupe_aufrichten, "W3_TURM_MAX_0090", "W3_TURM_MAX_0100"])
 		Zustand.setze("W3_HEXENSCHUSS")
 		await _szene([_klon_hausschuh, "W3_TURM_SCH_0110", "W3_TURM_KLO_0120", "W3_TURM_MAX_0130"])
 	await _zurueckgesetzt()
@@ -815,7 +815,7 @@ func _automat() -> bool:
 	if Spiel.ist_pixel():
 		# Pixel läuft auf eigene Faust einmal vorbei: zählt nicht, Max sieht den Unterschied
 		if Zustand.ist("W3_SYMPTOM_BEKANNT") and not Zustand.ist("W3_PIXEL_DOPPELT") and not Zustand.geloest("R3a"):
-			await _sag("W3_APO_PIX_0180")
+			await _szene([_pixel_vorbei.bind(false), "W3_APO_PIX_0180", _pixel_zurueck])
 			Zustand.setze("W3_PIXEL_EINMAL")
 			return true
 		return false
@@ -861,6 +861,81 @@ func _pastillen_hinweis() -> void:
 	await _sag("W3_APO_PIX_0920")
 
 
+## R5-AN-72: Max biegt sich zurück (Bild 0 bis 4 von „zeitlupe“) und bleibt so hängen, solange der
+## Erzähler die Zeitlupe beschreibt; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
+## im Kreuz auf (Bild 5 bis 9).
+func _zeitlupe_beugen() -> void:
+	if is_instance_valid(C.Max) and C.Max is CQFigur:
+		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+
+
+func _zeitlupe_aufrichten() -> void:
+	if is_instance_valid(C.Max) and C.Max is CQFigur:
+		(C.Max as CQFigur).geste("zeitlupe", false, "", 5)
+
+
+## Der Weg am Automaten vorbei (Layout apothekengasse: Automat bei x 572 bis 708).
+const DEJAVU_WEG := [Vector2(520, 322), Vector2(760, 322)]
+var _dejavu_laeuft := false
+
+
+func _dejavu_aktiv() -> bool:
+	return not Spiel.testmodus and not E.cutscene_skipped and is_instance_valid(R.current) \
+		and R.current.has_character("Pixel") and _raum_id() == "apothekengasse"
+
+
+## Startet den Gang und kehrt sofort zurück; Pixel spricht im Gehen.
+func _pixel_vorbei(flackern: bool) -> void:
+	if not _dejavu_aktiv():
+		return
+	await Spiel.kamera_zu(640.0, 120.0)   # Automat in die Bildmitte
+	_dejavu_gang(C.get_character("Pixel") as CQFigur, flackern)
+
+
+func _dejavu_gang(pix: CQFigur, flackern: bool) -> void:
+	if pix == null:
+		return
+	while _dejavu_laeuft:
+		await Spiel.get_tree().process_frame
+	_dejavu_laeuft = true
+	await pix.laufen_zu(DEJAVU_WEG[0], 120.0)
+	if flackern:
+		_linse_flackert()
+	await pix.laufen_zu(DEJAVU_WEG[1], 55.0)   # würdevoll langsam
+	_dejavu_laeuft = false
+
+
+func _pixel_zurueck() -> void:
+	if not _dejavu_aktiv():
+		return
+	while _dejavu_laeuft:
+		await Spiel.get_tree().process_frame
+	if is_instance_valid(C.Max):
+		var pix := C.get_character("Pixel") as CQFigur
+		var ziel: Vector2 = C.Max.position + Vector2(-50 if C.Max.position.x > 100 else 50, 4)
+		await pix.laufen_zu(ziel, 120.0)
+		pix.schauen_zu(C.Max.position.x)
+
+
+## Die Linse des Automaten flackert zweimal (die Maschine erkennt das Déjà-vu).
+func _linse_flackert() -> void:
+	var blitz := ColorRect.new()
+	blitz.position = Vector2(600, 150)
+	blitz.size = Vector2(80, 70)
+	blitz.color = Color(0.6, 1.0, 0.9, 0.0)
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	blitz.material = mat
+	blitz.z_index = 40
+	R.current.add_child(blitz)
+	var t := blitz.create_tween()
+	for i in 2:
+		t.tween_property(blitz, "color:a", 0.55, 0.06)
+		t.tween_property(blitz, "color:a", 0.0, 0.18)
+		t.tween_interval(0.12)
+	t.tween_callback(blitz.queue_free)
+
+
 ## Pixel soll zweimal gleich am Automaten vorbeigehen (erst nach Morphäus' Hinweis).
 func benutzen_pixel(_obj, _x) -> bool:
 	if _raum_id() != "apothekengasse" or not Zustand.ist("W3_SYMPTOM_BEKANNT") or Zustand.geloest("R3a"):
@@ -868,8 +943,10 @@ func benutzen_pixel(_obj, _x) -> bool:
 	if Zustand.ist("W3_PIXEL_DOPPELT"):
 		await _sag("W3_APO_PIX_0210")
 		return true
-	await _szene(["W3_APO_MAX_0160", "W3_APO_PIX_0170", "W3_APO_PIX_0180", "W3_APO_PIX_0190",
-		"W3_APO_PIX_0200"])
+	# R5-W3-26: Das Déjà-vu ist zu sehen. Pixel läuft zu 0180 und 0190 je einmal auf demselben Weg
+	# am Automaten vorbei; beim zweiten Mal flackert die Linse.
+	await _szene(["W3_APO_MAX_0160", "W3_APO_PIX_0170", _pixel_vorbei.bind(false), "W3_APO_PIX_0180",
+		_pixel_vorbei.bind(true), "W3_APO_PIX_0190", _pixel_zurueck, "W3_APO_PIX_0200"])
 	Zustand.setze("W3_PIXEL_DOPPELT")
 	return true
 

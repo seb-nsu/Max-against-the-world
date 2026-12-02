@@ -292,8 +292,18 @@ func _sprecher_zeigen(c: Node2D) -> void:
 	var breite := float(R.current.width)
 	if breite <= 640.0:
 		return
-	var x := c.global_position.x
-	if absf(x - E.camera.get_screen_center_position().x) < 290.0:
+	await kamera_zu(c.global_position.x, 290.0)
+
+
+## Schwenkt die Kamera zu Raum-x (Mitte), wenn x weiter als ab_abstand von der Bildmitte liegt; nach der
+## Szene oder wenn der Spieler spricht, kehrt sie über kamera_zurueck() zu ihm zurück.
+func kamera_zu(x: float, ab_abstand := 0.0) -> void:
+	if not is_instance_valid(E.camera) or not is_instance_valid(R.current):
+		return
+	var breite := float(R.current.width)
+	if breite <= 640.0:
+		return
+	if absf(x - E.camera.get_screen_center_position().x) < maxf(ab_abstand, 1.0):
 		return
 	C.camera_owner = null
 	_kamera_geliehen = true
