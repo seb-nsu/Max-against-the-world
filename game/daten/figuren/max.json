@@ -1082,6 +1082,66 @@
     0,
     0
    ]
+  },
+  "lichtroehre_schwingen": {
+   "von": 313,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ]
+  },
+  "lichtroehre_heben": {
+   "von": 317,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "haende_ansehen": {
+   "von": 319,
+   "bilder": 2,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  },
  "spalten": 58,

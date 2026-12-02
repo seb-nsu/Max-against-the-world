@@ -5,7 +5,7 @@ extends RefCounted
 ##   RUHE    Figur-ID → [{geste, raum, abschnitt, nach, vor, schalter}]
 ##   WARTEN  Figur-ID → [{gesten, abstand: [min, max], halten, raum, abschnitt, nach, vor, schalter}]
 ## Zugeordnet nach den Regie-Angaben in docs/skript/welt-4.md. Die Bewegungen kommen aus den
-## Posenbögen W4-P06 bis W4-P29 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
+## Posenbögen W4-P01, W4-P02 und W4-P06 bis W4-P29 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
 ## Max und Pixel stehen in gesten_einsatz.gd. Fledermann hat reden_finger und laken_werfen nur
 ## kopfüber (Kapitolis); in anderen Räumen wird die Geste still übergangen.
 
@@ -15,6 +15,12 @@ const ZEILE := {
 	"W4_FERN_MAX_0270": ["MAX", "fernbedienung_schuetteln", "mit"],   # im Studio geht Umschalten nicht
 	"W4_WERB_MAX_0040": ["MAX", "erstarren", "mit"],                  # Countdown: kann sich nicht bewegen
 	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "vor"],                   # Sendersuchlauf
+	# Max mit der Lichtröhre (Bogen W4-P02)
+	"W4_GLUE_MAX_0540": ["MAX", "lichtroehre_heben", "mit"],         # summt, außerhalb des Comic-Kanals
+	"W4_SAV_MAX_0440": ["MAX", "lichtroehre_heben", "mit"],          # leuchtet nur ein bisschen
+	"W4_FRIE_MAX_0380": ["MAX", "lichtroehre_heben", "mit"],         # leuchtet im Nebel
+	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "vor"],     # WRRUMM im Comic-Kanal
+	"W4_KAPI_MAX_0010": ["MAX", "haende_ansehen", "mit"],            # betrachtet seine Hände
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],          # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],         # Preisschild am Ärmel baumelt

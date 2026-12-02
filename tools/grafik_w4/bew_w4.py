@@ -63,6 +63,8 @@ ap.add_argument("--oben", default="", help="optional: S[,T] Kopf und Schultern (
                 "auf S verkleinern, Rumpf und Beine strecken, Gesamthöhe bleibt (Gemini zeichnet Köpfe größer als im Stand)")
 ap.add_argument("--haar", default="", help="optional: VON:NACH[:ANTEIL] flache Flächen der Farbe VON im oberen ANTEIL der Pose "
                 "(Standard 0,25) umfärben, dünne Konturen derselben Farbe bleiben (Max: schwarzes Haar im Bogen, braun im Stand)")
+ap.add_argument("--zusatzfarben", default="", help="optional: Farben, die das Sprite nicht hat, zur Palette dazu "
+                "(Gegenstände im Bogen, etwa die leuchtende Lichtröhre: e4f8ff,b4e4f6,7cc4e4)")
 ap.add_argument("--neu-hoehe", type=int, help="optional: Figur ohne Spiel-Sprite (Platzhalter), Zielhöhe in Pixeln; Endesga-Palette, kein R")
 a = ap.parse_args()
 
@@ -82,6 +84,8 @@ aus = tuple(int(v) for v in a.ausschnitt.split(",")) if a.ausschnitt else None
 # Spielpalette und Kontur aus dem Idle-Bild
 arbeit = ARBEIT / a.id / "bewegungen"; arbeit.mkdir(parents=True, exist_ok=True)
 pal = np.unique(ref[ref[..., 3] > 0][:, :3], axis=0)
+if a.zusatzfarben:
+    pal = np.unique(np.concatenate([pal, [[int(f[i:i + 2], 16) for i in (0, 2, 4)] for f in a.zusatzfarben.split(",")]]), axis=0)
 palpfad = arbeit / f"_{sid}_palette.hex"
 palpfad.write_text(chr(10).join("#%02x%02x%02x" % tuple(c) for c in pal), encoding="utf-8")
 al = ref[..., 3] > 0
@@ -207,6 +211,19 @@ print("Spielfigur hoch", ref_h, "-> --hoehe", H)
 bilder = figur.zyklus(a.bogen, H, a.spiegeln, aus, palette=str(palpfad), konturfarbe=kontur,
                       farben=a.farben, anzahl=a.posen, angleichen=a.angleichen)
 bilder = [bilder[i] for i in nehmen]
+if a.zusatzfarben:
+    # Zusatzfarben nur für den Gegenstand: kleine Flecken (Augenweiß, Lichtpunkte) bekommen die nächste Sprite-Farbe
+    from scipy import ndimage
+    zus = np.array([[int(f[i:i + 2], 16) for i in (0, 2, 4)] for f in a.zusatzfarben.split(",")])
+    eigen = np.unique(ref[ref[..., 3] > 0][:, :3], axis=0).astype(int)
+    for b in bilder:
+        m = (b[..., :3][..., None, :] == zus[None, None]).all(-1).any(-1) & (b[..., 3] > 0)
+        lab, nn = ndimage.label(m, np.ones((3, 3)))
+        for j in range(1, nn + 1):
+            st = lab == j
+            if st.sum() <= 20:
+                px = b[st][:, :3].astype(int)
+                b[st, :3] = eigen[((px[:, None] - eigen[None]) ** 2).sum(-1).argmin(1)]
 if a.bodenreste:
     from scipy import ndimage
     for b in bilder:
@@ -216,6 +233,12 @@ if a.bodenreste:
             unten_ = np.nonzero((b[..., 3] > 0).any(1))[0].max()
             if ((hoch <= 4 and breit >= 2 * hoch and (lab == j).sum() < 200) or (lab == j).sum() <= 4) and sl[0].stop > unten_ - 6:
                 b[lab == j] = 0
+        # Bodenlinie, die an den Schuhen hängt: in den untersten zwei Zeilen Pixel ohne Figur darüber
+        al_ = b[..., 3] > 0
+        unten_ = np.nonzero(al_.any(1))[0].max()
+        for y in range(unten_ - 6, unten_ + 1):
+            unter = al_[y + 1] if y + 1 < al_.shape[0] else np.zeros_like(al_[y])
+            b[y, al_[y] & ~al_[y - 1] & ~unter] = 0   # ein Pixel hohe Striche zwischen und neben den Schuhen
 if a.kragen:
     from scipy import ndimage
     v, n = a.kragen.split(":")
