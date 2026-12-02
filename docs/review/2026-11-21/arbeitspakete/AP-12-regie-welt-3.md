@@ -1,0 +1,75 @@
+[← Übersicht](00-uebersicht.md)
+
+# AP-12 Szenen-Regie Welt 3
+
+| | |
+| --- | --- |
+| **Status** | offen |
+| **Thread / PR** | – |
+| **Priorität** | Prio 1 (Animationen und Grafik) |
+| **Welle** | 3 |
+| **Aufwand** | mittel (1 bis 2 Tage) |
+| **Kosten** | 0 € für den Einbau; Bilder aus AP-07/AP-08 |
+| **Funde** | 6 (0 kritisch, 6 wichtig, 0 kosmetisch) |
+
+## Auftrag zum Einfügen in einen neuen Thread
+
+> Setze Arbeitspaket AP-12 aus `docs/review/2026-11-21/arbeitspakete/AP-12-regie-welt-3.md` um. Lies vorher `CLAUDE.md` und die dort genannten Dokumente, dann diese Datei ganz und die verlinkten Kapitel des Reviews vom 21.11. Prüfe zuerst unter „Zulieferungen“, ob alles da ist, und nenne mir, was fehlt. Arbeite auf einem neuen Branch, ein PR je abgeschlossenem Teil. Trage Status, Thread und PR oben in dieser Datei und in `00-uebersicht.md` nach.
+
+## Ziel
+
+Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das Déjà-vu, um das sich Rätsel 3a dreht, und Opas Nachricht. Vom Klick auf die Energiezelle bis zum nächsten eigenen Klick vergehen 6:40 Minuten.
+
+## Funde
+
+| ID | Priorität | Kurz | Kapitel |
+| --- | --- | --- | --- |
+| R5-AN-64 | wichtig | Die Geste „fängt Pixel auf“ läuft an Morphäus' Standplatz, 200 px links von Pixel. Pixel bleibt neben Max sitzen, wird weder gefangen noch getragen, kommentiert aber, … | [06-animationen](../bericht/06-animationen.md) |
+| R5-AN-71 | wichtig | In beiden Kammern kommt die Wirkung des Tauschs als harter Bildwechsel nach dem ganzen Text. Kammer 2: Der Laser ist noch rot, als Max sagt, er gehe hindurch; Max geht … | [06-animationen](../bericht/06-animationen.md) |
+| R5-AN-72 | wichtig | Die Zeitlupen-Pose ist vorbei, bevor der Text sie beschreibt. Die Geste läuft als „vor“ in 3 s ab und endet im aufrechten Stand; danach liest man 12 s lang, dass Max … | [06-animationen](../bericht/06-animationen.md) |
+| R5-W3-24 | wichtig | Opas Nachricht, der Wendepunkt der Welt, spielt am Bildrand und ohne Bild. | [04-welt-3](../bericht/04-welt-3.md) |
+| R5-W3-25 | wichtig | Vom Klick auf die Energiezelle bis zum nächsten eigenen Klick vergehen 6 min 40 s. | [04-welt-3](../bericht/04-welt-3.md) |
+| R5-W3-26 | wichtig | Das Déjà-vu, um das sich Rätsel 3a dreht, ist nicht zu sehen. | [04-welt-3](../bericht/04-welt-3.md) |
+
+## Was zu tun ist
+
+1. Déjà-vu: Pixel geht mit `walk` zweimal auf gleichem Weg am Automaten vorbei (R5-W3-26, 0 neue Bilder).
+2. Morphäus geht zu Pixel, fängt ihn dort, hält ihn (eine Pose „hält Kater“) (R5-AN-64).
+3. Opas Nachricht: Piepsi in die Bildmitte, Opa als Hologramm aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) (R5-W3-24).
+4. Testkammern 2 und 3: Wirkung des Tauschs mit dem Text statt als harter Bildwechsel danach, Max geht durch den Laser, Bernd mit `davonschweben` (R5-AN-71). Zeitlupe im Büro: Pose hält, solange der Text sie beschreibt (Geste nicht als „vor“) (R5-AN-72).
+5. Schluss-Strecke (R5-W3-25) teilen oder mit Bewegung füllen; M.U.T.T.I. Abschalten während der Erzählerzeile (Bilder aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md)), Hausmeister-Abgang hinter Max entlang (Gang aus [AP-07](AP-07-menschen-gesten-meshy-rig.md)).
+
+## Zulieferungen
+
+**Von Sebastian**
+
+- Abnahme: GIF der Szenen.
+- Zustimmung, falls Zeilen der Schluss-Strecke gekürzt werden.
+
+**Aus anderen Paketen**
+
+- [AP-04](AP-04-figurenposition-abgleichen.md), [AP-05](AP-05-standpunkte-und-hingehen.md), Bilder aus [AP-07](AP-07-menschen-gesten-meshy-rig.md) und [AP-08](AP-08-effekte-und-fehlende-bewegungen.md).
+- [AP-15](AP-15-speichern-und-laden.md) behebt R5-W3-22 (Schluss-Szene nach dem Laden); beide ändern die Schluss-Szene, deshalb nacheinander.
+
+**Von außen (Werkzeuge, Quellen, Kosten)**
+
+- keine
+
+## Dateien, die dieses Paket ändert
+
+`game/skripte/welt_3.gd`, Raum-Skripte Welt 3, `gesten_welt_3.gd`
+
+## Fertig, wenn
+
+- Welt 3 mit echten Klicks bis Welt 4 gespielt.
+- GIFs Déjà-vu, Morphäus, Opas Nachricht abgenommen.
+- `python3 tools/alles_pruefen.py` grün, Lessons-Erkenntnisse in `docs/lessons-learned.md`, Status hier und in der Übersicht nachgetragen.
+
+## Achtung
+
+- keine
+
+## Belege und Quellen
+
+- [Welt 3, Animationen und Kandidaten](../bericht/04-welt-3.md)
+- Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
