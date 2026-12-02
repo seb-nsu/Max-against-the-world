@@ -29,6 +29,9 @@ func _waldemar_geht() -> void:
 		return
 	var w: CQFigur = C.get_character("Waldemar")
 	await Spiel.szene([
-		func(): await w.laufen_zu(Vector2(700, w.position.y), 90.0),
+		# R5-AN-79: erst bis zum Brückenende, dann den Weg hinunter zum Waldweg, nicht durch die Luft
+		func(): await w.laufen_zu(Vector2(430, 170), 90.0),
+		func(): await w.laufen_zu(Vector2(530, 203), 90.0),
+		func(): await w.laufen_zu(Vector2(615, 228), 90.0),
 		func(): Spiel.figur_hier("Waldemar", false),
 	])

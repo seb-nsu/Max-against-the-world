@@ -146,8 +146,7 @@ func r1b_loesen() -> void:
 	if has_character("Humbert"):
 		# 100 px/s passt zu seinem Schritt (AP-03, R5-AN-09; vorher 60, Beine doppelt so schnell wie der Weg)
 		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 100.0)
-		await C.Humbert.geste("keller")   # W1-B05: geht durch die Kellertür, Bewegung im Bild
-		await C.Humbert.ausblenden_und_weg()
+		await C.Humbert.geste_und_weg("keller")   # W1-B05: geht durch die Kellertür; weg mit dem letzten Bild
 	Zustand.loese("R1b")
 	_zustand_anwenden()
 	if minka_da:
@@ -165,6 +164,7 @@ func _keiner_guckt() -> void:
 
 ## R1c: das Rätselspiel mit Gollo, Humbert kommt zurück (1120–1330). Aufgerufen von Gollo.
 func r1c_loesen(mit_frage := true) -> void:
+	await _max_rechts_von_gollo()
 	await Spiel.szene(([Spiel.z("MAX", "W1_TAV_MAX_1120")] if mit_frage else []) + [
 		Spiel.z("GOL", "W1_TAV_GOL_1130"),
 		Spiel.z("GOL", "W1_TAV_GOL_1140"),
@@ -182,6 +182,7 @@ func r1c_loesen(mit_frage := true) -> void:
 		Spiel.z("NAR", "W1_TAV_NAR_1240"),
 		Zustand.loese.bind("R1c"),
 		_zustand_anwenden,
+		_humbert_kommt_hoch,
 		Spiel.z("HUM", "W1_TAV_HUM_1250"),
 		Spiel.z("HUM", "W1_TAV_HUM_1260"),
 		Spiel.z("HUM", "W1_TAV_HUM_1270"),
@@ -202,6 +203,33 @@ func r1c_loesen(mit_frage := true) -> void:
 
 ## Gollo wirft den Ring im Bogen in den Fondue-Topf; dort zischt eine kleine Dampfwolke
 ## (Review Fund 18; vorher geschah an dieser Stelle nichts).
+## R5-AN-56 (b): Humbert kommt aus dem Keller, die Geste „keller“ rückwärts, statt einfach dazustehen.
+func _humbert_kommt_hoch() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Humbert") or CQFigur.gesten_aus():
+		return
+	var ap := C.Humbert.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.has_animation("keller"):
+		return
+	C.Humbert.geste_laeuft = true
+	ap.play_backwards("keller")
+	await ap.animation_finished
+	C.Humbert.geste_laeuft = false
+	C.Humbert._play_idle()
+
+
+## R5-AN-56: Für den Ringwurf steht Max rechts neben Gollo, nicht zwischen Kamera und Topf.
+func _max_rechts_von_gollo() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo") or not is_instance_valid(C.player):
+		return
+	var ziel := C.Gollo.position + Vector2(90.0 * absf(C.Gollo.scale.x), 0.0)
+	var weg := get_navigation_path(C.player.position, ziel)
+	if weg.is_empty() or weg[-1].distance_to(ziel) > 4.0:
+		return
+	await C.player.walk_to(ziel)
+	if C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.Gollo.position.x)
+
+
 func _ring_fliegt() -> void:
 	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo"):
 		return

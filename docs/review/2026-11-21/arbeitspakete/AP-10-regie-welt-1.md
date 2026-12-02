@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | mittel bis groß (2 bis 3 Tage) |
@@ -84,3 +84,13 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - [Welt 1, Animationen und Kandidaten](../bericht/02-welt-1.md)
 - [Animationen, Durchgang B](../bericht/06-animationen.md)
 - Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
+
+## Umsetzung Teil 1 (2. Dezember 2026)
+
+- **Humbert** (R5-AN-73, R5-AN-56b): verschwindet mit dem letzten Bild von `keller` (`CQFigur.geste_und_weg`), ohne Geisterbild; nach R1c kommt er mit `keller` rückwärts wieder hoch.
+- **Ringwurf** (R5-AN-56a): Max stellt sich rechts neben Gollo, der Ring fliegt frei in den Topf.
+- **Bohnenranke** (R5-AN-59): Max tritt vom Rankenfuß zurück, die Ranke wächst während des Erzählsatzes. Sie war sofort da, weil das Lösen von R8 den Raumzustand neu anwendet und die versteckte Ranke wieder einschaltete; jetzt über die Deckkraft versteckt.
+- **Waldemar** (R5-AN-79): geht über drei Wegpunkte den Weg hinunter zum Waldweg statt durch die Luft.
+- **Zeugnis** (R5-W1-22): erst nach Alwins Satz im Inventar.
+- **Kreuzungen** (R5-AN-77a): Pixel geht zur Kreuzung, bevor er sich schüttelt.
+- **Noch offen:** Ziegen über die Brücke (R5-AN-58), Lieferszene (R5-W1-40, R5-AN-75), Ziege in der Geste doppelt (R5-AN-76), Gesangsnummer (R5-W1-17), Besen (R5-W1-27, R5-AN-77b/c), Finale (R5-W1-36), Figuren außerhalb des Bildes (R5-W1-05), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b).

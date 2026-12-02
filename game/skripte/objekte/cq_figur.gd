@@ -618,6 +618,19 @@ func geste(anim: String, warten := true, danach := "", ab_bild := -1, bis_bild :
 	await _geste_spielen(anim, -1.0, warten, danach, ab_bild, bis_bild)
 
 
+## Abgang mit einer Geste, deren letztes Bild leer ist (Humbert in den Keller): die Figur verschwindet
+## mit dem letzten Bild und schaltet nicht erst zurück auf die Ruhepose (R5-AN-73, Geisterbild).
+func geste_und_weg(anim: String) -> void:
+	if hat_animation(anim) and not gesten_aus() and is_inside_tree():
+		var ap := get_node("AnimationPlayer") as AnimationPlayer
+		var dauer := ap.get_animation(anim).length
+		geste(anim, false)
+		await get_tree().create_timer(maxf(0.0, dauer - 0.02)).timeout
+	visible = false
+	Spiel.figur_hier(String(script_name), false)
+	visible = true   # aus dem Raum genommen; beim nächsten Auftritt wieder sichtbar
+
+
 ## Eine Schleife (Melken, Fußbad, Werkbank) für eine feste Zeit, danach Ruhe (oder danach, wie oben).
 func geste_halten(anim: String, sekunden: float, warten := true, danach := "") -> void:
 	await _geste_spielen(anim, sekunden, warten, danach)
