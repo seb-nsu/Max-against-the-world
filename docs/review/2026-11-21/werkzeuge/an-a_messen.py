@@ -344,7 +344,7 @@ def main():
 
     felder = list(max(zeilen, key=len).keys())
     with open(ZIEL / "messwerte.csv", "w", newline="", encoding="utf-8") as fh:
-        wr = csv.DictWriter(fh, fieldnames=felder)
+        wr = csv.DictWriter(fh, fieldnames=felder, extrasaction="ignore")
         wr.writeheader()
         wr.writerows(zeilen)
     with open(ZIEL / "messwerte_bilder.csv", "w", newline="", encoding="utf-8") as fh:

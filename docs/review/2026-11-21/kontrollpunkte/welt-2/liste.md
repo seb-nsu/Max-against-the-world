@@ -54,3 +54,20 @@ Lauf `pr-w2-c`: frischer Prozess, `stand holen welt1_ende`, Lösungsweg Blöcke 
 | `w2c_13u_alle_vier_befragt_R6b` | sphinx | + R6a, R6b, R10a (Grabstein im Inventar), alle vier befragt | 18 Teile (Grabstein nur über x 636–639 anklickbar) | Klickweg |
 | `w2c_17u_vor_finaltag` | stadion | + R10b, R7 (Tiro angeklagt, Diskus); einmal falsch angeklagt (Sphinx) | 18 Teile | Klickweg |
 | `w2c_18u_nach_R13_plan_ausserhalb` | stadion | + R13 (Finaltag, Fünfkampf). **Paraden-Plan bei x 702 außerhalb des Bildes, R11a mit echten Klicks nicht startbar (R5-W2-17)**; Hermes steht falsch bei (865, 305) | 20 Teile | Klickweg |
+
+## Endstand hinter den Blockern (Lauf e, 2.12.2026)
+
+Lauf `pr-w2-e`: frischer Prozess, `stand holen c_18u_nach_R13_plan_ausserhalb` (= `w2c_18u…`), dann echte Klicks bis Welt 3.
+
+| Name | Raum | Gelöst / Zustand | Inventar Max | Entstanden |
+| --- | --- | --- | --- | --- |
+| `w2e_02u_nach_R11a` | stadion | + R11a (Parade geplant, Brennspiegel dabei), Essigkrug ist Wein | 22 Teile | Klickweg, Leiste verschoben (siehe unten) |
+| `w2e_03u_zs2_ankunft_im_spielfluss` | dachboden | Welt 2 ganz gelöst (R11b, `W2_GESCHAFFT`), Zwischenspiel 2: Ankunftsszene gelaufen, Goldener Sack abgegeben, vor dem Packen | 20 Teile | Wein auf Ramses, Szene im Lesetempo |
+| **`welt2_ende_umgangen`** | unterstadt_strasse | **Erster freier Moment in Welt 3, im Spielfluss erreicht.** Alle Rätsel von Welt 2 gelöst (R1 bis R13, R6a/R6b, alle fünf Bestleistungen, Wunderdinge: Handy abgegeben). Gepackt: Olivenöl, Sandale | thunfischdose, PixelFeld, notizbuch, kochloeffel, olivenoel, sandale | „Fertig gepackt“, Drehknopf |
+
+**Unterschied zu `welt2_ende`:** Gleicher Raum und gleiches Inventar. `welt2_ende` kam über `start zs 2` aus einem Stand, in dem R7, R10, R11 und R13 offen waren. `welt2_ende_umgangen` ist ein durchgespielter Stand: Die Schalter `W2_R07`, `W2_R10_A/B`, `W2_R11_A/B`, `W2_FINALTAG_GELOEST`, `W2_GESCHAFFT`, die Bestleistungen Speer, Diskus und Ringen und `ZS2_MITBRINGSEL_ABGEGEBEN` sind gesetzt; der Olivenkranz liegt in der Fundkiste.
+
+**Umgehungen in diesem Stand (genau diese drei, sonst nur echte Klicks):**
+1. Archimedes zurückgestellt (R5-W2-28): `lies [C.get_character("Archimedes").set("position", Vector2(300,300)), C.get_character("Archimedes").sync_buffered_position()]`, einmal.
+2. Leonidas zurückgestellt (R5-W2-24): `lies [C.get_character("Leonidas").set("position", Vector2(960,300)), C.get_character("Leonidas").sync_buffered_position()]`, einmal.
+3. Inventarleiste verschoben (R5-W2-17), nur für die Klicks auf Paraden-Plan und Essigkrug, die sonst außerhalb des Bildes liegen: `lies T._leiste_finden().box.set_position(Vector2(-200, 0))` bei aufgeklappter Leiste, danach echter Klick auf den Gegenstand. Hält nur bis zum nächsten Zuklappen. Nichts am Spielzustand gesetzt.

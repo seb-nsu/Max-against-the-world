@@ -82,13 +82,19 @@ def main():
         bilder = [bild(i) for i in idx]
         if a.skala != 1:
             bilder = [b.resize((b.width * a.skala, b.height * a.skala), Image.NEAREST) for b in bilder]
-        farben = 48
+        farben = 64
         jedes = 1
         while True:
             bb = bilder[::jedes]
-            pal = [im.quantize(colors=farben, method=Image.MEDIANCUT, dither=Image.NONE) for im in bb]
+            # eine gemeinsame Palette aus einigen Bildern, damit unveränderte Flächen gleich bleiben (kleine Datei)
+            probe = bb[:: max(1, len(bb) // 6)][:6]
+            mosaik = Image.new("RGB", (probe[0].width * len(probe), probe[0].height))
+            for k, im in enumerate(probe):
+                mosaik.paste(im, (k * im.width, 0))
+            palette = mosaik.quantize(colors=farben, method=Image.MEDIANCUT, dither=Image.NONE)
+            pal = [im.quantize(palette=palette, dither=Image.NONE) for im in bb]
             pal[0].save(a.gif, save_all=True, append_images=pal[1:], duration=int(1000 * a.jedes * jedes / fps),
-                        loop=0, optimize=True)
+                        loop=0, optimize=False)
             kb = os.path.getsize(a.gif) / 1024
             if kb <= a.max_kb or (farben <= 16 and jedes >= 3):
                 break
