@@ -1,0 +1,113 @@
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/humbert_gang.json",
+ "zyklus": [
+  0,
+  25
+ ],
+ "bilder": 8,
+ "huefte": [
+  58,
+  120
+ ],
+ "huefte_fern_dx": -8,
+ "ober": {
+  "zeilen": [
+   140,
+   160
+  ],
+  "spalten": [
+   28,
+   48
+  ],
+  "laenge": 34
+ },
+ "unter": {
+  "zeilen": [
+   158,
+   183
+  ],
+  "spalten": [
+   28,
+   48
+  ],
+  "laenge": 28
+ },
+ "schuh": {
+  "zeilen": [
+   181,
+   203
+  ],
+  "spalten": [
+   58,
+   96
+  ],
+  "gelenk": [
+   67,
+   182
+  ]
+ },
+ "rumpf_bis": 169,
+ "loeschen": [
+  [
+   150,
+   169,
+   25,
+   47
+  ]
+ ],
+ "zentrieren": "voll",
+ "ausschlag": 0.8,
+ "fuss_faktor": 0.6,
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 90,
+ "bein_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   24,
+   20,
+   37
+  ]
+ ],
+ "schuh_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   24,
+   20,
+   37
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 17,
+ "dicke_unter": 15,
+ "dicke_saum": 16,
+ "gesaess": {
+  "zone": [
+   110,
+   150,
+   25,
+   47
+  ],
+  "mitte": [
+   46,
+   118
+  ],
+  "radien": [
+   22,
+   25
+  ]
+ }
+}

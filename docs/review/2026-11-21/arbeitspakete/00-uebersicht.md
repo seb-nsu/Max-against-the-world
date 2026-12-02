@@ -17,6 +17,8 @@ Grundlage ist der [Bericht](../bericht.md) (gemergt mit PR #50, Commit `c741a512
 
 ## Reihenfolge
 
+**Stand 2.12.:** Sebastian hat entschieden, dass ein Thread („Prio-1-Animationen und Grafik umsetzen“) alle Prio-1-Pakete AP-00 bis AP-14 nacheinander umsetzt. Welt-4-Bilder und der Vierbeiner-Weg über den Gepard bleiben im Welt-4-Thread (PR #48). Die Stränge unten geben weiter die Reihenfolge vor.
+
 Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads gleichzeitig, weil Sebastian die Bilder liefert und abnimmt. Deshalb sind die Prio-1-Pakete in drei Stränge geordnet. Ein Strang ist ein Thread, der seine Pakete nacheinander abarbeitet. Pakete, die dieselben Dateien ändern, liegen im selben Strang.
 
 | Welle | Strang A: Animation im Code | Strang B: Bilder über Meshy und Gemini | Strang C: Positionen und Grafik |
@@ -42,7 +44,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | offen |
+| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | in Arbeit |
 | [AP-01](AP-01-pixel-ein-kater.md) | Pixel: ein Kater statt zwei (Reden, Ruhe, Gesten aus einer Zeichnung) | 1 | 3 | 0 | 0 € | offen |
 | [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | offen |
 | [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | offen |

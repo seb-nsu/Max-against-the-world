@@ -1,0 +1,148 @@
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/walking_woman.json",
+ "zyklus": [
+  0,
+  23
+ ],
+ "bilder": 8,
+ "huefte": [
+  50,
+  122
+ ],
+ "huefte_fern_dx": -4,
+ "ober": {
+  "zeilen": [
+   150,
+   168
+  ],
+  "spalten": [
+   44,
+   56
+  ],
+  "laenge": 36
+ },
+ "unter": {
+  "zeilen": [
+   171,
+   190
+  ],
+  "spalten": [
+   40,
+   60
+  ],
+  "laenge": 29
+ },
+ "schuh": {
+  "zeilen": [
+   186,
+   198
+  ],
+  "spalten": [
+   39,
+   77
+  ],
+  "gelenk": [
+   49,
+   187
+  ]
+ },
+ "rumpf_bis": 198,
+ "loeschen": [
+  [
+   168,
+   198,
+   39,
+   58
+  ],
+  [
+   181,
+   198,
+   58,
+   80
+  ]
+ ],
+ "hinter_beinen": {
+  "zone": [
+   140,
+   198,
+   30,
+   70
+  ],
+  "farben": [
+   [
+    38,
+    43,
+    68
+   ]
+  ]
+ },
+ "ausschlag": 0.7,
+ "schwingen": {
+  "ab": 125,
+  "px": 3,
+  "je_zyklus": 2
+ },
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 60,
+ "bein_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   115,
+   62,
+   57
+  ],
+  [
+   24,
+   20,
+   37
+  ],
+  [
+   6,
+   4,
+   3
+  ]
+ ],
+ "ober_farben": [
+  [
+   38,
+   43,
+   68
+  ]
+ ],
+ "schuh_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   115,
+   62,
+   57
+  ],
+  [
+   24,
+   20,
+   37
+  ],
+  [
+   6,
+   4,
+   3
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 10,
+ "dicke_unter": 10,
+ "dicke_saum": 10
+}

@@ -1,0 +1,101 @@
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/hermes_joggen.json",
+ "zyklus": [
+  22,
+  40
+ ],
+ "bilder": 8,
+ "huefte": [
+  60,
+  110
+ ],
+ "huefte_fern_dx": -5,
+ "ober": {
+  "zeilen": [
+   126,
+   143
+  ],
+  "spalten": [
+   46,
+   61
+  ],
+  "laenge": 34
+ },
+ "unter": {
+  "achse": [
+   [
+    76,
+    143
+   ],
+   [
+    66,
+    175
+   ]
+  ],
+  "breite": 11,
+  "laenge": 33
+ },
+ "schuh": {
+  "zeilen": [
+   172,
+   191
+  ],
+  "spalten": [
+   57,
+   85
+  ],
+  "gelenk": [
+   66,
+   175
+  ]
+ },
+ "rumpf_bis": 124,
+ "beinfarbe": [
+  194,
+  133,
+  105
+ ],
+ "beinzone": [
+  117,
+  124
+ ],
+ "bob": "huefte",
+ "fuss_faktor": 0.6,
+ "px_pro_s": 120,
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 75,
+ "bob_faktor": 0.7,
+ "bein_farben": [
+  [
+   232,
+   183,
+   150
+  ],
+  [
+   194,
+   133,
+   105
+  ]
+ ],
+ "schuh_farben": [
+  [
+   232,
+   183,
+   150
+  ],
+  [
+   194,
+   133,
+   105
+  ]
+ ],
+ "umriss": [
+  24,
+  20,
+  37
+ ],
+ "dicke_ober": 12,
+ "dicke_unter": 9
+}
