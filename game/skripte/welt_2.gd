@@ -2021,16 +2021,111 @@ func gegenstand_ramses(_obj, iid) -> bool:
 	return true
 
 
+## Parade (R5-W2-51): nur Bewegung, keine Zeile. Übersprungen oder im Test passiert nichts.
+var _kissen: Sprite2D
+var _pixel_boden := Vector2.ZERO
+
+
+func _parade_aktiv() -> bool:
+	return not Spiel.testmodus and not E.cutscene_skipped and is_instance_valid(R.current)
+
+
+func _parade_los() -> void:
+	if not _parade_aktiv():
+		return
+	var breite := float(R.current.width)
+	if R.current.has_character("Hermes"):
+		var her := C.get_character("Hermes") as CQFigur
+		if her:
+			_hermes_runde(her, breite)
+	if R.current.has_character("Pixel") and ResourceLoader.exists(KISSEN):
+		_pixel_schwebt(C.get_character("Pixel"), breite)
+
+
+func _hermes_runde(her: CQFigur, breite: float) -> void:
+	var start := her.position
+	her.hinstellen(Vector2(-40.0, start.y + 12.0))
+	await her.laufen_zu(Vector2(breite + 40.0, start.y + 12.0), 125.0, "joggen")
+	if is_instance_valid(her):
+		her.hinstellen(start)
+		her.schauen_zu(C.player.global_position.x if is_instance_valid(C.player) else start.x - 10.0)
+
+
+const KISSEN := "res://grafik/props/pixel_kissen.png"
+
+
+func _pixel_schwebt(pix: Node2D, breite: float) -> void:
+	# Pixel schwebt vorn auf der Laufbahn an Max heran und bleibt neben ihm
+	_pixel_boden = pix.position
+	var mx: float = C.get_character("Max").position.x if R.current.has_character("Max") else breite / 2.0
+	var seite := -1.0 if mx > 300.0 else 1.0
+	var start := Vector2(clampf(mx + seite * 260.0, 30.0, breite - 30.0), 318.0)
+	var ziel := Vector2(clampf(mx + seite * 55.0, 30.0, breite - 30.0), 318.0)
+	_kissen = Sprite2D.new()
+	_kissen.texture = load(KISSEN)
+	_kissen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_kissen.position = Vector2(0, -6)
+	pix.add_child(_kissen)
+	Spiel.hinstellen(pix, start)
+	var spr := pix.get_node_or_null("Sprite2D") as Sprite2D
+	if spr:
+		spr.flip_h = ziel.x < start.x
+	_pixel_boden = ziel
+	var t := pix.create_tween()
+	t.tween_method(func(k: float):
+		if is_instance_valid(pix):
+			pix.position = Vector2(lerpf(start.x, ziel.x, k), ziel.y - 18.0 * minf(k * 6.0, 1.0)
+				+ 2.5 * sin(k * TAU * 4.0))
+			if pix.has_method("sync_buffered_position"):
+				pix.sync_buffered_position(), 0.0, 1.0, 7.0)
+
+
+func _parade_ende() -> void:
+	if is_instance_valid(_kissen):
+		var pix := _kissen.get_parent() as Node2D
+		_kissen.queue_free()
+		if is_instance_valid(pix) and _pixel_boden != Vector2.ZERO:
+			Spiel.hinstellen(pix, Vector2(pix.position.x, _pixel_boden.y))
+	_kissen = null
+	_pixel_boden = Vector2.ZERO
+
+
+func _lichtkegel() -> void:
+	if not _parade_aktiv() or not R.current.has_character("Max"):
+		return
+	var kegel := Polygon2D.new()
+	var quelle: Vector2 = C.get_character("Max").position + Vector2(0, -70)
+	kegel.polygon = PackedVector2Array([Vector2.ZERO, Vector2(-60, -230), Vector2(60, -230)])
+	kegel.vertex_colors = PackedColorArray([Color(1, 1, 0.92, 0.6), Color(1, 1, 0.92, 0.0), Color(1, 1, 0.92, 0.0)])
+	kegel.modulate.a = 0.0
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	kegel.material = mat
+	kegel.position = quelle
+	kegel.z_index = 50
+	kegel.rotation = -0.9
+	R.current.add_child(kegel)
+	var t := kegel.create_tween()
+	t.tween_property(kegel, "modulate:a", 1.0, 0.3)
+	t.tween_property(kegel, "rotation", 0.9, 2.4).set_trans(Tween.TRANS_SINE)
+	t.tween_property(kegel, "modulate:a", 0.0, 0.2)   # „Das Handy piept einmal und wird schwarz.“
+	t.tween_callback(kegel.queue_free)
+
+
 ## Parade, Goldener Sack, Abschied und Übergang ins Zwischenspiel 2
 func _abschluss() -> void:
 	var alle_drei := _hat("handy") and _hat("kaugummi") and _hat("kugelschreiber")
-	var zeilen := ["W2_PARA_NAR_0220", "W2_PARA_VOL_0230"]
+	# R5-W2-51: Die Parade ist zu sehen: Hermes rennt über die Bahn, Pixel schwebt auf seinem Kissen
+	# hinterher (NAR 0220), der Lichtkegel des Handys streift über die Ränge (NAR 0250).
+	var z := func(id: String) -> Callable: return Spiel.z(id.split("_")[2], id)
+	var zeilen := [_parade_los, z.call("W2_PARA_NAR_0220"), z.call("W2_PARA_VOL_0230")]
 	if _hat("handy"):
-		zeilen += ["W2_PARA_MAX_0240", "W2_PARA_NAR_0250"]
+		zeilen += [z.call("W2_PARA_MAX_0240"), _lichtkegel, z.call("W2_PARA_NAR_0250")]
 	if alle_drei:
-		zeilen.append("W2_PARA_PIX_0260")
-	zeilen.append("W2_PARA_RAM_0270")
-	await _szene(zeilen)
+		zeilen.append(z.call("W2_PARA_PIX_0260"))
+	zeilen.append(z.call("W2_PARA_RAM_0270"))
+	await Spiel.szene(zeilen)
+	_parade_ende()
 	Zustand.setze("W2_WUNDERDINGE_BEHALTEN", alle_drei)
 	if _hat("handy"):
 		await _abgeben("handy")

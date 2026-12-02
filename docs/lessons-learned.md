@@ -541,3 +541,7 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Neue Hintergründe mit Blender-Rohbau als Vorlage:** Laser, Spalt, Farbfelder und Fahrbahn stehen jetzt dort, wo das Rätsel sie braucht; übrig blieb kleine Nacharbeit (Türrahmen in der Basis, Tasse an der Tischkante, Einhorn). Die Raumgröße für Figuren über `skala` 1,0 vorn und die Tiefe aus dem Rohbau, Max an der Glastür nachgemessen.
 - **Code-Sicht zweistufig:** Jedes Paar aus zwei Dingen kostet einen Versuch, auch ohne Pointe; kostenlos sind nur Wörter am selben Ding und das Zurücktauschen. So bleibt die Lösung ein Rätsel und ist nicht durchprobierbar.
 - **Texte in zwei Stufen:** erst Bild-Texte, Längen und fehlende Zeilen, dann KI-Klang in einem eigenen Commit mit Vorher/Nachher-Liste und den Spalten „erhalten?“ und „leichter?“. Vier Vorschläge mussten abgeschwächt werden, weil sie Hinweise deutlicher gemacht hätten.
+
+## Figuren in Szenen bewegen: nie bloß `position =` (AP-11, 03.12.)
+
+Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie beim nächsten Bildwechsel zurück. Wer eine Figur per Tween bewegt (Pixel schwebt auf dem Kissen), ruft danach `sync_buffered_position()` oder gleich `Spiel.hinstellen`; sonst springt die Figur ein paar Sekunden später an ihren alten Platz. Neue PNGs unter `game/grafik/` brauchen vor der Probe einen `godot --headless --import`, sonst meldet `ResourceLoader.exists` sie als fehlend und Vordergrund-Teile erscheinen still nicht.
