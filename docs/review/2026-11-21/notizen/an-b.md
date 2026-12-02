@@ -78,6 +78,21 @@ Nicht erneut gefilmt, weil `pr-w1` sie in Tempo 1 belegt hat und sich nichts and
 | R5-AN-59 | Dorfplatz | Bohnenranke, R8 | wichtig | Animation / Timing | Die Ranke wächst nicht: Sie ist 0,3 s nach Max' „oder –“ vollständig da (Filmbild 135), wackelt 1,5 s und steht. Der Erzählersatz, der das Wachsen beschreibt, erscheint erst 1,6 s später über der fertigen Ranke. Max steht dabei im Rankenfuß. | `belege/an-b/w1_dorf_r8_giessen_ranke_steht_schlagartig.gif` (Film `r8`, Bilder 129–168); `stand holen w11_bohne_gepflanzt`, `klick inv:eimer`, `klick @erdfleck` | Ranke von unten nach oben aufdecken (Ausschnitt im Code über 0,8 bis 1 s, kein neues Bild nötig), Erzählzeile gleichzeitig starten, Max vorher zwei Schritte zurück. |
 | R5-AN-60 | Abstellkammern | Smaugi `schniefen` | kosmetisch | Animation / Grafik | Die drei Bilder von `schniefen` (Redebewegung der Zeilen `W1_SMAU_SMA_0380`, `0540`, `0610`) sind deutlich heller und weniger gesättigt als `idle` und `talk`. Bei jedem Wechsel in die Geste und zurück springt die Farbe der ganzen, 250 px hohen Figur. | `belege/an-b/w1_kammern_smaugi_schniefen_heller.gif` (Film `smaugi`, Bilder 604–656); `stand holen w36_kammern_anfang`, `klick @schwerter_buendel`, `klick inv:schwerter_buendel`, `klick @humbert` | Die drei Bilder auf die Palette des Stands umrechnen (gleiche Farbtabelle wie `idle`). |
 
+## Welt 2
+
+### Szenenliste Welt 2
+
+| Nr. | Raum | Auslöser (Stand) | Figur, Animation | Art | Kommt sie, sitzt sie? | Ablauf im Spiel | Urteil / Fund |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W2-01 | Nil-Delta | Ankunft aus Zwischenspiel 1 (echter Übergang), dann 20 s nichts tun und Bodenklicks quer | Max `walk`, Pixel `walk`, Fährmann `idle` (stützt sich auf die Stake), Sobek im Wasser | Gang, Ruhe-Schleifen | Ankunft ohne Lande-Animation (wie W1-12). Fährmann wippt im 4×320-ms-Takt, Sobek hebt und senkt sich mit etwa 2 s Periode | Max-Gang mit Kamera gleichmäßig, Pixel trabt hinterher und setzt sich; keine Naht in den Schleifen | Gang rund, Fährmann rund, Sobek rund (Filme `nil_ruhe`, `nil_gang`) |
+| W2-02 | Thronsaal Ramses | 16 s nichts tun bei Kamera 0 und am rechten Ende (`w2_02_thron_anfang`) | Schreiber `idle`, Ramses `idle`, Hofkater `schwanz_zucken`, Fächerwedler `faecheln` | Ruhe-Schleifen | Schreiber senkt in 16 s nur leicht den Kopf, geschrieben wird nicht. Ramses atmet im 4×320-ms-Takt. Der Schwanz des Hofkaters zuckt regelmäßig. Der Fächerwedler schwingt den Fächer in drei Bildern zu 120 ms von Kopfhöhe bis zum Boden, also rund 100 px Weg je Bild | Fächer springt statt zu schwingen, er steht außerdem etwa 100 px neben Ramses und fächelt ins Leere | Schreiber brauchbar, Ramses rund, Hofkater rund, Fächerwedler **schwach: R5-AN-61**; `belege/an-b/w2_thron_faecherwedler_drei_bilder_ruckt.gif` |
+
+### Funde Welt 2
+
+| ID | Raum | Figur/Objekt, Animation | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R5-AN-61 | Thronsaal Ramses | Fächerwedler `faecheln` | wichtig | Animation ruckt | Dauerschleife aus drei Bildern zu 120 ms. Der Fächer legt zwischen zwei Bildern jeweils etwa ein Drittel des Wegs von Kopfhöhe bis zum Boden zurück; das Auge sieht drei Standbilder im Wechsel, kein Schwingen. Die Schleife läuft die ganze Zeit im Bild und ist die auffälligste Bewegung im Raum. | `belege/an-b/w2_thron_faecherwedler_drei_bilder_ruckt.gif` (Film `thron_rechts`); `stand holen w2_02_thron_anfang`, nach rechts laufen, zusehen | Sechs bis acht Bilder mit Zwischenstellungen und kleinerem Ausschlag (Fächer zwischen Kopf- und Schulterhöhe), an den Umkehrpunkten je ein Bild länger halten; den Fächerwedler näher an den Thron stellen. |
+
 ## Werkzeug
 
 - `werkzeuge/an-b_film.py`: Zeitprüfung eines Films (Bildabstände aus den Änderungszeiten), Kontaktbogen mit Bildnummern (`--bogen`, `--alle`, `--box`), GIF-Ausschnitt mit Größengrenze (`--gif`, `--max-kb`).
