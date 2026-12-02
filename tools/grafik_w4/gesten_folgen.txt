@@ -1,6 +1,7 @@
 # Welt-4-Gesten aus Posenbogen (q..) und Halbposen-Bogen (z..), Format wie tools/grafik_w3/folgen_phase2.txt:
 # id|bewegung|ms|schleife (S/-)|anker (fuss/rumpf/oben)|quellen|folge
 # R = Stand (erstes Idle-Bild des Spiel-Sprites), P/Z/… = Bilder der Quell-Streifen in ihrer Reihenfolge.
+# P3^12 = Bild P3 um 12 Pixel angehoben (Sprung).
 # Gesten enden im Stand, außer sie bleiben stehen (Art „bleibt“ in gesten_welt_4.gd).
 gerd_glueck|reden_arme|120|-|fuss|P=q06,Z=z06|R*2,Z1*2,P1*8,Z1*2,R*2
 gerd_glueck|rad_drehen|120|-|fuss|P=q06,Z=z06|R*2,Z2*2,P2*8,Z2*2,R*2
@@ -12,7 +13,7 @@ gerd_glueck|eigenwerbung|120|-|fuss|P=q07,Z=z07|R*2,Z3*2,P3*8,Z3*2,R*2
 gerd_glueck|praesentieren|120|-|fuss|P=q07,Z=z07|R*2,Z4*2,P4*8,Z4*2,R*2
 troedel_experte|schaetzen|150|S|fuss|P=q08|R*8,P1*10,P2*6,R*8
 sitcom_vater|dose_umklammern|120|-|fuss|P=q09|R*2,P1*8,R*2
-sitcom_vater|aufspringen|100|-|fuss|P=q09,Z=z09|R,Z1*2,P2*5,Z1*2,R*2
+sitcom_vater|aufspringen|100|-|fuss|P=q09,Z=z09|R,Z1*2,P2^12*2,P2^5,P2*2,Z1*2,R*2
 sitcom_vater|arme_hoch|110|-|fuss|P=q09,Z=z09|R,Z2*2,Z3,P3*6
 sitcom_vater|dose_streicheln|140|-|fuss|P=q09|R*2,P4*10,R*2
 sitcom_mutter|reden_huefte|120|-|fuss|P=q11|R*2,P1*8,R*2
@@ -46,7 +47,7 @@ wonder_wilma|zeigen|120|-|fuss|P=q19|R*2,P3*10,R*2
 wonder_wilma|joggen|160|-|fuss|P=q19|R,P4,R,P4,R,P4,R
 dr_werbepause|megafon|120|-|fuss|P=q20,Z=z20|R*2,Z1*2,P1*8,Z1*2,R*2
 dr_werbepause|handy_nehmen|110|-|fuss|P=q20,Z=z20|R*2,Z2*2,P2*8,Z2*2,R*2
-dr_werbepause|sprung|100|-|fuss|P=q20,Z=z20|R,Z3*3,P3*4,Z3*2,R*2
+dr_werbepause|sprung|100|-|fuss|P=q20,Z=z20|R,Z3*3,P3^16*2,P3^7*2,Z3*2,R*2
 dr_werbepause|aufkleber_polieren|150|-|fuss|P=q20|R*2,P4*10,R*2
 dr_werbepause|ausrutschen|100|-|fuss|P=q21|R,P1*4,P2*12
 dr_werbepause|gestank_flucht|100|-|fuss|P=q21|R,P3*6
@@ -64,5 +65,6 @@ zappmann|halb_aufstehen|110|-|fuss|S=q26b,A=q26a|A1*2,A2*8,S2*2
 zappmann|gesicht_haende|140|-|fuss|S=q26b|S2*2,S1*14
 zappmann|fernbedienung|130|-|fuss|S=q26b,X=q27|S1*2,X1*12
 zappmann|aufstehen|130|-|fuss|X=q27,Y=q27s|X1*3,Y2*4,R*2
+zappmann|sitzen|200|S|fuss|S=q26b|S2
 junger_zappmann|puppenspiel|160|S|fuss|P=q28|R*4,P1*6,R*2,P2*6
 wettkandidat|buntstift|150|S|fuss|P=q29|R*6,P1*8,R*2,P2*6,R*4

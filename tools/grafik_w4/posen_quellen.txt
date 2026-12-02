@@ -33,7 +33,7 @@ r kommissar z13 W4-P13_kommissar_zw 4 --oben 0.83
 r erzaehler q15 W4-P15_erzaehler 3
 r fbi_agent q16 W4-P16_fbi_agent 4
 r fbi_agent z16 W4-P16_fbi_agent_zw 4
-r super_siegfried q17 W4-P17_super_siegfried 3
+r super_siegfried q17 W4-P17_super_siegfried 3 --farbtausch cb7232:a67158:-26   # Socken braun wie im Stand
 r fledermann_kopfueber q18 W4-P18_fledermann 3 --anker rumpf
 r wonder_wilma q19 W4-P19_wonder_wilma 4 --streng
 r dr_werbepause q20 W4-P20_dr_werbepause 5 --nehmen 1,2,3,5 --bodenreste

@@ -205,6 +205,15 @@
     0,
     0
    ]
+  },
+  "sitzen": {
+   "von": 35,
+   "bilder": 2,
+   "ms": 200,
+   "schleife": true,
+   "folge": [
+    1
+   ]
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"

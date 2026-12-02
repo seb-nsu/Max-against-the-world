@@ -69,18 +69,17 @@ const ZEILE := {
 	"W4_WERB_NAR_0230": ["WER", "amboss", "vor"],              # Amboss knapp daneben, blinzelt
 	# Empfang (Rätsel 12)
 	"W4_EMPF_SIC_0180": ["SIC", "seitschritt", "mit"],         # beide treten vor den Aufzug
-	# Zappmanns Studio (Finale): sitzt ab dem Archivband auf dem Sofa, gehalten bis zum Aufstehen
+	# Zappmanns Studio (Finale). Ab dem Archivband sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt:
+	# Ruhe und Reden als Sitzbild); hinsetzen und aufstehen spielt welt_4.gd selbst.
 	"W4_STUD_ZAP_0030": ["ZAP", "sofa_klopfen", "mit"],
 	"W4_STUD_ZAP_0050": ["ZAP", "arme_ausbreiten", "mit"],
 	"W4_STUD_ZAP_0180": ["ZAP", "publikum", "mit"],            # redet ins Publikum
 	"W4_STUD_ZAP_0210": ["ZAP", "monitorwand", "mit"],         # zeigt auf die Monitorwand
-	"W4_STUD_NAR_0230": ["ZAP", "hinsetzen", "bleibt"],        # Archivband: er sinkt aufs Sofa
-	"W4_STUD_ZAP_0240": ["ZAP", "starren", "bleibt"],          # starrt auf das Bild
-	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "bleibt"],   # sitzt und sagt nichts
-	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "bleibt"],   # steht halb auf
-	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "bleibt"],   # Aufgeben
-	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "bleibt"],    # hält Max die Goldene hin
-	"W4_STUD_ZAP_0410": ["ZAP", "aufstehen", "vor"],           # steht langsam auf
+	"W4_STUD_ZAP_0240": ["ZAP", "starren", "mit"],             # starrt auf das Bild
+	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "vor"],      # sitzt und sagt nichts
+	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "mit"],      # steht halb auf
+	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "vor"],      # Aufgeben
+	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],       # hält Max die Goldene hin
 }
 
 const RUHE := {

@@ -29,10 +29,11 @@ SPEZ = Path(__file__).with_name("gesten_folgen.txt")
 # gebaut, damit sie fußgenau zum Stand liegen (die Lage sucht figuren_einbau über den Stand), danach fällt dieses
 # erste Bild aus der Abspielfolge; das erste Bild wird nicht gegen den Stand geprüft.
 NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("zappmann", "halb_aufstehen"),
-                       ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen")}
+                       ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen"),
+                       ("zappmann", "sitzen")}
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
-                        "gesicht_haende", "starren", "amboss", "ausrutschen"}
+                        "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen"}
 
 
 def zuschnitt(b):
@@ -75,17 +76,19 @@ def folge_bauen(arbeit, ziel, zeile):
     for t in folge.split(","):
         k, n = (t.strip().split("*") + ["1"])[:2]
         folge_l += [k] * int(n)
-    benutzt = {k: teile[k] for k in dict.fromkeys(folge_l)}
+    # P3^12: Pose P3 um 12 Pixel angehoben (Sprung), sonst stehen alle Bilder auf der Fußlinie
+    hub = {k: int(k.split("^")[1]) if "^" in k else 0 for k in folge_l}
+    benutzt = {k: teile[k.split("^")[0]] for k in dict.fromkeys(folge_l)}
     ax = {k: anker(c, art) for k, c in benutzt.items()}
     links = max(ax.values())
     rechts = max(c.shape[1] - ax[k] for k, c in benutzt.items())
     W = int(np.ceil(links + rechts)) + 8
-    H = max(c.shape[0] for c in benutzt.values()) + 4
+    H = max(c.shape[0] + hub[k] for k, c in benutzt.items()) + 4
     fertig = {}
     for k, c in benutzt.items():
         f = np.zeros((H, W, 4), np.uint8)
         x = int(round(4 + links - ax[k]))
-        y = 2 if art == "oben" else H - 2 - c.shape[0]
+        y = 2 if art == "oben" else H - 2 - c.shape[0] - hub[k]
         f[y:y + c.shape[0], x:x + c.shape[1]] = c
         fertig[k] = f
     ziel.mkdir(parents=True, exist_ok=True)

@@ -155,6 +155,8 @@ const SPAEHEN := {"gluecksrad": "W4_RAU_PIX_0070", "sitcom_kueche": "W4_RAU_PIX_
 	"empfang": "W4_RAU_PIX_0130"}
 
 ## Spielfläche des Zombie-Tanzes (Regeln in skripte/minispiele/zombie_tanz.gd)
+## Zappmann sitzt im Kampf ab dem Archivband auf dem Goldenen Sofa (rechter Platz), bis er aufgibt.
+const ZAPP_SOFA := Vector2(365, 288)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
 ## Zahl der Fehlversuche beim Zombie-Tanz (nur im Raum)
 var _tanz_fehler := 0
@@ -425,6 +427,31 @@ func _bildvarianten(rid: String) -> void:
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
 	_variante("Gepard", "gepard_liegt" if _g("R4b") else "")
+	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) >= 3 and not _g("R13"):
+		_zappmann_sitzt(true)
+
+
+## Zappmann aufs Sofa (Ruhe und Reden als Sitzbild) oder wieder auf die Beine; mit Geste hinsetzen/aufstehen.
+func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
+	var c = C.get_character("Zappmann")
+	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation("sitzen"):
+		return
+	if sitzt:
+		c.position = ZAPP_SOFA
+		c.update_scale()
+		c.talk_animation = "sitzen"
+		if mit_geste:
+			await c.geste("hinsetzen", true, "sitzen")
+		else:
+			c.idle_animation = "sitzen"
+			c._play_idle()
+	else:
+		c.talk_animation = "talk"
+		if mit_geste:
+			await c.geste("aufstehen", true, "idle")
+		else:
+			c.idle_animation = "idle"
+			c._play_idle()
 
 
 ## Figur sn auf eine Bildvariante setzen (leer = ihr normales Blatt), nur wenn sie im Raum steht.
@@ -1379,7 +1406,8 @@ func _kampf(t: String) -> void:
 			elif schritt < 2:
 				await _sag("W4_STUD_MAX_0560")
 			elif schritt == 2:
-				await _szene(["W4_STUD_NAR_0230", "W4_STUD_ZAP_0240", "W4_STUD_MAX_0250", "W4_STUD_NAR_0260"])
+				await _szene([_zappmann_sitzt.bind(true, true), "W4_STUD_NAR_0230", "W4_STUD_ZAP_0240",
+					"W4_STUD_MAX_0250", "W4_STUD_NAR_0260"])
 				Zustand.setze_wert("W4_KAMPF", 3)
 			else:
 				await Spiel.ersatz()
@@ -1411,7 +1439,7 @@ func _kampf(t: String) -> void:
 func _sieg() -> void:
 	var zeilen := ["W4_STUD_ZAP_0340", "W4_STUD_MAX_0350", "W4_STUD_NAR_0360", "W4_STUD_ZAP_0370",
 		"W4_STUD_MAX_0380", "W4_STUD_ZAP_0390", "W4_STUD_MAX_0400", _geben.bind("goldene_fernbedienung"),
-		"W4_STUD_ZAP_0410", "W4_STUD_PIX_0420"]
+		_zappmann_sitzt.bind(false, true), "W4_STUD_ZAP_0410", "W4_STUD_PIX_0420"]
 	if not _hinweis_stufe_3():
 		zeilen.append("W4_STUD_PIX_0440")
 	zeilen.append("W4_STUD_PIX_0450")

@@ -66,7 +66,7 @@
   },
   "sprung": {
    "von": 14,
-   "bilder": 3,
+   "bilder": 4,
    "ms": 100,
    "schleife": false,
    "folge": [
@@ -76,8 +76,8 @@
     1,
     2,
     2,
-    2,
-    2,
+    3,
+    3,
     1,
     1,
     0,
@@ -85,7 +85,7 @@
    ]
   },
   "aufkleber_polieren": {
-   "von": 17,
+   "von": 18,
    "bilder": 2,
    "ms": 150,
    "schleife": false,
@@ -101,7 +101,7 @@
    ]
   },
   "ausrutschen": {
-   "von": 19,
+   "von": 20,
    "bilder": 3,
    "ms": 100,
    "schleife": false,
@@ -126,7 +126,7 @@
    ]
   },
   "gestank_flucht": {
-   "von": 22,
+   "von": 23,
    "bilder": 2,
    "ms": 100,
    "schleife": false,
@@ -141,7 +141,7 @@
    ]
   },
   "amboss": {
-   "von": 24,
+   "von": 25,
    "bilder": 2,
    "ms": 100,
    "schleife": false,
