@@ -73,9 +73,10 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 
 - **Déjà-vu (R5-W3-26):** Pixel läuft zu `W3_APO_PIX_0180` und `0190` je einmal auf demselben Weg am Automaten vorbei (`DEJAVU_WEG` in `welt_3.gd`), die Kamera fährt dafür zum Automaten (`Spiel.kamera_zu`, neu), beim zweiten Gang flackert die Linse; danach geht Pixel zu Max zurück. Auch der Einzelgang (Pixel klickt den Automaten) ist zu sehen. GIF `ap12_dejavu.gif`.
 - **Zeitlupe (R5-AN-72):** Max biegt sich zurück (Bild 0 bis 4) und hält die Pose während der ganzen Erzählerzeile; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand im Kreuz auf (Bild 5 bis 9). Der Eintrag „vor“ in `gesten_welt_3.gd` ist dafür entfallen. GIF `ap12_zeitlupe.gif`.
+- **Morphäus fängt Pixel (R5-AN-64):** Morphäus geht von der Seite, auf der Max nicht steht, zu Pixel, spielt dort `kater_halten` (der fertige, bisher zurückgestellte Bogen W3-P30) und hält den Kater bis zur Blende; Pixel ist dafür ausgeblendet und spricht aus Morphäus' Armen. Nach dem Ebenenwechsel ist Pixel wieder sichtbar. `fangen` ist damit zurückgestellt. GIF `ap12_morphaeus_faengt_pixel.gif`.
 - Tests: `welt_3_anspiel.gd` 201/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Morphäus fängt Pixel (R5-AN-64), Opas Nachricht (R5-W3-24), Kammern 2 und 3 (R5-AN-71), Schluss-Strecke (R5-W3-25).
+**Offen für Teil 2:** Opas Nachricht (R5-W3-24), Kammern 2 und 3 (R5-AN-71), Schluss-Strecke (R5-W3-25).
 
 ## Belege und Quellen
 

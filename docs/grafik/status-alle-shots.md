@@ -13,8 +13,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 1 | 88 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 1 | 98 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 126 | 3 | 0 | 2 | 2 | 133 |
-| **gesamt** | **351** | **3** | **0** | **2** | **10** | **366** |
+| Welt 3 (W3) | 127 | 3 | 0 | 1 | 2 | 133 |
+| **gesamt** | **352** | **3** | **0** | **1** | **10** | **366** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -339,7 +339,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-P27 | Bernd | Posenbogen | welt3/posen/W3-P27_bernd.png | ja: welt3/bewegungen/bernd_davonschweben | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Gesten auf der Fußlinie des Stands (AP-06) |
 | W3-P28 | Piepsi | Posenbogen | welt3/posen/W3-P28_piepsi.png | ja: welt3/bewegungen/piepsi_hochfahren, _piepen | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | `fahren` nach Rätsel 13 (AP-05) |
 | W3-P29 | Opa als Hologramm | Posenbogen | welt3/posen/W3-P29_opa_hologramm.png | ja: welt3/bewegungen/opa_hologramm_flehen | eingebaut, in main (PR #46) | Hologramm-Szene in Rätsel 13 (AP-05) |
-| W3-P30 | Morphäus 3 | Posenbogen | welt3/posen/zusatz/morphaeus_haelt_kater.png | ja: welt3/bewegungen/morphaeus_kater_halten | gebaut, bewusst zurückgestellt | endet mit dem Kater im Arm, während Pixel als Figur daneben steht; braucht Pixel-Ausblenden in der Szene (Entscheidung offen, `grafik_fundstellen.py`) |
+| W3-P30 | Morphäus 3 | Posenbogen | welt3/posen/zusatz/morphaeus_haelt_kater.png | ja: welt3/bewegungen/morphaeus_kater_halten | eingebaut, auf Zweig (PR #52) | AP-12: Morphäus geht zu Pixel, fängt ihn, Pixel wird ausgeblendet (`welt_3.gd` `_morphaeus_faengt_pixel`); `fangen` dafür zurückgestellt |
 | W3-P31 | Max Labor | Posenbogen | welt3/posen/zusatz/max_portalgeraet.png | ja: welt3/bewegungen/max_portalgeraet | eingebaut, in main (PR #43) |  |
 | W3-P32 | Detektiv Deckert 2 | Posenbogen | welt3/posen/zusatz/W3-P32_deckert_regen_zaehlen.png | ja: welt3/bewegungen/deckert_regen_zaehlen (Ruhe-Schleife) | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Gesten auf der Fußlinie des Stands (AP-06) |
 | W3-B01 | Schwarze Katze: Zweimal vorbeilaufen | Bewegung | welt3/katze/W3-B01_katze_f1 bis f8 (Gemini gemalt, Beinstellung aus dem Blender-Render) | ja: welt3/bewegungen/schwarze_katze_gehen, 8 Bilder | eingebaut, in main (PR #43) | die Figur `schwarze_katze` läuft per `welt_3.gd`; der Effekt `w3_schwarze_katze_gehen` ist doppelt und zurückgestellt |

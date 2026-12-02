@@ -960,14 +960,55 @@ func benutzen_inventar_blaue_pastille(_obj, _x) -> bool:
 
 
 func benutzen_inventar_rote_pastille(_obj, _x) -> bool:
-	await _szene(["W3_APO_MAX_0580", "W3_APO_PIX_0590", "W3_APO_MAX_0600", "W3_APO_MOR_0610",
-		"W3_APO_PIX_0620", "W3_APO_AUT_0630"])
+	# R5-AN-64: Morphäus geht zu Pixel, fängt ihn dort (kater_halten, endet mit dem Kater im Arm) und
+	# hält ihn bis zur Blende.
+	await _szene(["W3_APO_MAX_0580", "W3_APO_PIX_0590", "W3_APO_MAX_0600", _morphaeus_faengt_pixel,
+		"W3_APO_MOR_0610", "W3_APO_PIX_0620", "W3_APO_AUT_0630"])
 	await _abgeben("rote_pastille")
 	# Die Wahl ist gefallen: Die blaue bleibt beim Automaten (Review 20.11., W3-R02-03)
 	await _abgeben("blaue_pastille")
 	Zustand.loese("R3b")
 	await _einschlafen("stadtstrasse")
+	_pixel_wieder_frei()
 	return true
+
+
+var _pixel_gefangen := false
+
+
+func _morphaeus_faengt_pixel() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(R.current) \
+			or not R.current.has_character("Morphaeus") or not R.current.has_character("Pixel"):
+		return
+	var mor := C.get_character("Morphaeus") as CQFigur
+	var pix := C.get_character("Pixel") as CQFigur
+	if mor == null or pix == null or not mor.hat_animation("kater_halten"):
+		return
+	# von der Seite, auf der Max nicht steht, damit Morphäus nicht in Max landet
+	var von_links := mor.position.x < pix.position.x
+	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 90.0:
+		von_links = C.Max.position.x > pix.position.x
+	var ziel := pix.position + Vector2(-46.0 if von_links else 46.0, 4.0)
+	await mor.laufen_zu(ziel, 80.0)
+	mor.schauen_zu(pix.position.x)
+	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
+	await Spiel.get_tree().create_timer(1.08).timeout   # Bild 4: der Kater ist im Arm
+	if is_instance_valid(pix):
+		pix.visible = false
+		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))   # Pixels Sätze kommen aus Morphäus' Armen
+		_pixel_gefangen = true
+
+
+func _pixel_wieder_frei() -> void:
+	if not _pixel_gefangen:
+		return
+	_pixel_gefangen = false
+	var pix := C.get_character("Pixel")
+	if is_instance_valid(pix):
+		pix.visible = true
+	var mor := C.get_character("Morphaeus") as CQFigur
+	if is_instance_valid(mor):
+		mor.geste_ende()
 #endregion
 
 #region Ebenenwechsel: Wecker, Terminal, Kapsel #####################################################

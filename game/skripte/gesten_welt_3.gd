@@ -35,7 +35,7 @@ const ZEILE := {
 	"W3_APO_MOR_0440": ["MOR", "schulterzucken", "mit"],
 	"W3_APO_MAX_0570": ["MAX", "pastille", "vor"],            # sieht auf die rote Pastille
 	"W3_APO_MAX_0600": ["MAX", "schlucken", "vor"],
-	"W3_APO_MOR_0610": ["MOR", "fangen", "vor"],              # fängt Pixel auf
+	# W3_APO_MOR_0610 (fängt Pixel auf): in welt_3.gd mit kater_halten bei Pixel (R5-AN-64)
 	"W3_SOFA_PIX_0520": ["PIX", "ohrfeige", "vor"],           # Pixel springt ins Traumbild, erste Ohrfeige (W3-07)
 	"W3_SOFA_PIX_0540": ["PIX", "ohrfeige", "vor"],           # zweite Ohrfeige
 	# Tür und Schmidt (Rätsel 5)
