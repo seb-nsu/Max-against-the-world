@@ -80,6 +80,11 @@ Gehört inhaltlich zu den Fehlern, steht aber hier vorn, weil jede Regie-Arbeit 
 - **Waldemar** (R5-W1-41): nach R7 wieder auf der Troll-Brücke an seinem Platz.
 - **Prüfung:** `Spiel.figuren_ausserhalb()` meldet Figuren außerhalb von 0 bis Raumbreite; die Anspiel-Tests (Prolog, Welt 2 bis 4, Finale) prüfen das bei jedem Raum. `tests/schalter.gd` prüft den Ablauf von R5-W2-28 nachgestellt (Puffer draußen, heraus, mit Platz herein, nächstes Bild) und dass die Prüfung bei einer falsch gestellten Figur anschlägt.
 
+- **Nachweis mit echten Klicks** (Fernsteuerung ohne Testmodus, Linux, 2.12.):
+  - Von `w2b_05_vor_tag1` aus Wettkampftag 1 gespielt (Startlinie, Hebel mit Pixel, Abspringen): R12 gelöst, Leonidas danach und 5 s später bei (960, 300), Puffer gleich, Hermes an seinem Marker (420, 292). Vorher stand Leonidas hier bei x −80.
+  - Alte Stände repariert: `w2b_07_nach_tag1_leonidas_weg` lädt mit Leonidas bei (960, 300), `w2b_10_werkstatt_archimedes_weg` mit Archimedes bei (300, 300).
+  - Der Heureka-Weg selbst ließ sich mit echten Klicks nicht spielen: In `w2_26_vor_R5_21_teile` liegen Krone und Goldbarren außerhalb der Leiste (R5-W2-17, AP-16). Der Ablauf ist in `tests/schalter.gd` nachgestellt. Rotkäppchen im Zauberwald ist nicht nachgespielt.
+
 ## Belege und Quellen
 
 - [Welt 2, Ursache der Blocker](../bericht/03-welt-2.md)

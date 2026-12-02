@@ -4,7 +4,7 @@ Animationen beim Reden“, „denk auch an die anderen Figuren“).
 
 Jede Figur mit Einträgen in REDEGESTEN bekommt grob jede dritte Zeile eine Geste, abwechselnd aus ihrer Liste.
 Bevorzugt Ausrufe („!“), dann die längsten Sätze, nie zwei Zeilen derselben Figur direkt hintereinander, nie eine
-Zeile, die schon eine Geste von Hand hat. `reden_pose` (altes Posen-Reden der Figuren mit Mund von Hand,
+Zeile, die schon eine Geste von Hand hat. `reden_pose` (altes Posen-Reden der Figuren mit Mund von Hand, steht bei ihnen vorn,
 tools/mund_hand.py) läuft statt talk, alle anderen Gesten laufen mit dem Satz und gehen danach ins Reden zurück.
 
 Das Werkzeug schreibt den Block zwischen `# <reden_pose>` und `# </reden_pose>` in der Tabelle ZEILE von
@@ -28,37 +28,39 @@ ANTEIL = 3          # jede dritte Zeile
 REDEGESTEN = {
     # Welt 1
     "alwin": ["kochbuch"],
-    "goblin_1": ["pickel"],
-    "goblin_2": ["gaehnen"],
-    "humbert": ["polieren"],
-    "schmied": ["schweiss_abwischen"],
+    "goblin_1": ["reden_pose", "pickel"],
+    "goblin_2": ["reden_pose", "gaehnen"],
+    "humbert": ["reden_pose", "polieren"],
+    "schmied": ["reden_pose", "schweiss_abwischen"],
     "smaugi": ["schniefen"],
     "stabmacher": ["mustern"],
     "toadi": ["haende_ringen", "auf_max_zeigen"],
     "waldemar": ["regelbuch"],
     # Welt 2
-    "aegypter": ["schulterzucken", "klatschen"],
+    "aegypter": ["reden_pose", "schulterzucken", "klatschen"],
     "archimedes": ["gruebeln", "kopf_kratzen"],
-    "beamter_1": ["gaehnen"],
-    "beamter_2": ["haare_richten"],
+    "beamter_1": ["reden_pose", "gaehnen"],
+    "beamter_2": ["reden_pose", "haare_richten"],
     "brian": ["reden_pose", "abwehren", "reden_pose", "seufzen"],
     "cicero": ["reden_pose", "rede", "reden_pose", "raeuspern", "toga_zupfen"],
     "faecherwedler": ["arm_ausschuetteln"],
     "faehrmann": ["bart_kratzen"],
-    "hermes": ["tasche"],
+    "hermes": ["reden_pose", "tasche"],
     "hieron": ["bart_streichen", "ungeduld", "finger_trommeln"],
     "leonidas": ["bruellen", "pfeife_drehen"],
     "maklerin": ["notieren"],
     "moderwort": ["zaubern", "nase_putzen"],
-    "nebet": ["abschmecken"],
+    "nebet": ["reden_pose", "abschmecken"],
     "philosoph": ["schimpfen", "bart_kratzen"],
     "ramses": ["zepter_wiegen", "unentschlossen", "kopftuch"],
-    "schreiber": ["stift_kauen"],
+    "schreiber": ["reden_pose", "stift_kauen"],
     "steinmetz": ["stirn_wischen"],
     "tiro": ["reden_pose", "umsehen", "reden_pose", "tafel_glaetten"],
-    "tourist": ["hut_faecheln", "stirn_wischen"],
-    "touristin": ["faecheln_mustern"],
-    "zeremonienmeister": ["ankuendigen", "federkrone"],
+    "tourist": ["reden_pose", "hut_faecheln", "stirn_wischen"],
+    "touristin": ["reden_pose", "faecheln_mustern"],
+    "zeremonienmeister": ["reden_pose", "ankuendigen", "federkrone"],
+    "zeldina": ["reden_pose"],
+    "strassenmusiker": ["reden_pose"],
 }
 ART = {"reden_pose": "statt_talk", "schniefen": "statt_talk"}  # sonst "mit"
 ANFANG, ENDE = "\t# <reden_pose>", "\t# </reden_pose>"

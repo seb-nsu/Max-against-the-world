@@ -68,7 +68,94 @@ def _brian():
     return {"feld": (60, 20, 84, 40), "zu": zu, "halb": halb, "offen": offen}
 
 
-MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian()}
+ZAHN = (240, 236, 226, 255)
+
+
+def _feld(x, y):
+    return (x - 14, y - 12, x + 14, y + 12)
+
+
+def _nach_strich(y, a, b, zaehne=False):
+    """Halb und offen unter einem geschlossenen Mundstrich (Zeile y, x a bis b) aus dem Ruhebild."""
+    halb, offen = {}, {}
+    for x in range(a, b + 1):
+        ende = x in (a, b) and b - a >= 3
+        halb[(x, y + 1)] = DUNKEL if ende else INNEN
+        offen[(x, y + 1)] = DUNKEL if ende else (ZAHN if zaehne else INNEN)
+        offen[(x, y + 2)] = DUNKEL if ende else INNEN
+    for x in range(a + 1, b):
+        offen[(x, y + 3)] = DUNKEL
+    return {"feld": _feld((a + b) // 2, y), "zu": {}, "halb": halb, "offen": offen}
+
+
+# Figuren mit geschlossenem Mundstrich im Ruhebild: (Zeile, x von, x bis), gefunden mit dunkler Linie nahe
+# einer Augenschätzung, Vorschau geprüft (2.12.)
+STRICHE = {"aegypter": (26, 54, 57), "beamter_1": (28, 54, 57),
+           "beamter_2": (32, 87, 91), "goblin_1": (33, 70, 73), "goblin_2": (51, 52, 57),
+           "schmied": (61, 143, 148), "tourist": (40, 60, 63), "zeremonienmeister": (51, 68, 72)}
+
+
+def _hermes():
+    haut = (232, 183, 150, 255)
+    # Ruhebild: offenes Grinsen mit Zähnen (Zeilen 38–41) = offen
+    zu = {(x, 38): haut for x in range(88, 93)}
+    zu.update(_zeile(39, 87, 92, DUNKEL)); zu.update({(x, 40): haut for x in range(88, 92)})
+    halb = dict(zu); halb.update({(89, 40): INNEN, (90, 40): INNEN, (91, 40): INNEN, (88, 40): DUNKEL})
+    return {"feld": _feld(88, 40), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _humbert():
+    # Mund unter der Schnurrbartspitze, Profil nach rechts (Kante x 130)
+    halb = _zeile(38, 123, 128, DUNKEL)
+    offen = dict(_zeile(38, 122, 129, DUNKEL)); offen.update(_zeile(39, 123, 128, INNEN))
+    offen.update(_zeile(40, 124, 127, DUNKEL))
+    return {"feld": _feld(124, 38), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _nebet():
+    halb = dict(_zeile(36, 79, 81, DUNKEL)); halb.update(_zeile(37, 80, 81, INNEN))
+    offen = dict(_zeile(36, 79, 81, DUNKEL)); offen[(79, 37)] = DUNKEL; offen.update(_zeile(37, 80, 81, INNEN))
+    offen.update(_zeile(38, 80, 81, DUNKEL))
+    return {"feld": _feld(80, 37), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _schreiber():
+    halb = _zeile(55, 82, 84, INNEN)
+    offen = dict(_zeile(55, 82, 84, INNEN)); offen.update(_zeile(56, 82, 84, INNEN))
+    offen.update({(81, 55): DUNKEL, (81, 56): DUNKEL}); offen.update(_zeile(57, 82, 84, DUNKEL))
+    return {"feld": _feld(84, 55), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _zeldina():
+    halb = _zeile(43, 105, 107, DUNKEL)
+    offen = dict(_zeile(43, 104, 107, DUNKEL)); offen.update(_zeile(44, 105, 107, INNEN))
+    offen.update(_zeile(45, 105, 106, DUNKEL))
+    return {"feld": _feld(105, 44), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _touristin():
+    lippe = (194, 133, 105, 255)
+    zu = dict(_zeile(29, 80, 82, lippe)); zu.update(_zeile(30, 80, 82, DUNKEL))
+    halb = dict(zu); halb.update(_zeile(31, 81, 82, INNEN))
+    offen = dict(_zeile(29, 80, 82, DUNKEL)); offen.update(_zeile(30, 80, 82, INNEN))
+    offen.update(_zeile(31, 81, 82, DUNKEL))
+    return {"feld": _feld(81, 30), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _strassenmusiker():
+    halb = _zeile(32, 50, 52, DUNKEL)
+    offen = dict(_zeile(32, 50, 52, DUNKEL)); offen.update(_zeile(33, 51, 52, INNEN))
+    offen.update(_zeile(34, 51, 52, DUNKEL))
+    return {"feld": _feld(51, 32), "zu": {}, "halb": halb, "offen": offen}
+
+
+MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
+           "nebet": _nebet(), "schreiber": _schreiber(), "zeldina": _zeldina(), "touristin": _touristin(),
+           "strassenmusiker": _strassenmusiker()}
+MUENDER.update({f: _nach_strich(*v) for f, v in STRICHE.items()})
+# Noch ohne Mund (Mund im Bart oder Ruhebild mit offenem Mund, braucht Zeichnen in Aseprite): alwin, archimedes,
+# faecherwedler, faehrmann, hieron, leonidas, maklerin, moderwort, philosoph, ramses, rotkaeppchen, smaugi,
+# steinmetz, waldemar
 
 # Reden: (Ruhebild, Stufe) je Zelle, dann die Folge in Bildern zu MS Millisekunden
 ZELLEN = [(0, "zu"), (0, "halb"), (0, "offen"), (1, "zu"), (1, "halb"), (1, "offen")]
