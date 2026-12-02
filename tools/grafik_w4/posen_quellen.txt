@@ -58,3 +58,7 @@ r geier t03 W4-T03_geier 2 --ref-pose 1
 r loewe t04 W4-T04_loewe 2
 r geist t05 W4-T05_geist 3 --ref-pose 1
 r hyaene t06 W4-T06_hyaene 4 --ref-pose 2
+# Löwe springt und setzt die Krone auf (VERH_LOE_0370), Maßstab wie loewe_krone (175 hoch, Pose 4 mit Krone),
+# Krone und Maul aus loewe_krone als Zusatzfarben. Zombie steigt aus dem Grab (Rückspulen auf dem Friedhof).
+r loewe t07 W4-T07_loewe_sprung 4 --hoehe 175 --zusatzfarben e1a759,b58357,f6dc6a,a22633,f4f0e9 --farben 28
+r zombie t08 W4-T08_zombie_grab 4 --ref-pose 4 --bodenreste --farben 20

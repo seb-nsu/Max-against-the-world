@@ -9,8 +9,9 @@ extends SceneTree
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
 const SAVANNE := [["LOE", "schnauben"], ["LOE", "augen_rollen"], ["HYA", "lachen"], ["FLA", "tuscheln"],
-		["GEI", "eincremen"], ["NAS", "schnarchen"]]
+		["GEI", "eincremen"], ["NAS", "schnarchen"], ["LOE", "sprung_krone"]]
 const KELLER := [["GST", "erschrecken"], ["GST", "fliehen"]]
+const FRIEDHOF := [["ZOM", "ins_grab"], ["ZOM", "aufstehen"]]
 var aus := ""
 var laeuft := false
 
@@ -32,11 +33,11 @@ func _lauf() -> void:
 	S.welt_beginnen("welt-4")
 	await _warte_bis(func(): return S.in_szene == 0 and _raum_id() not in ["", "wohnzimmer"], 30.0)
 	S.in_szene = 0
-	for raum in ["savanne", "spukhaus_keller"]:
+	for raum in ["savanne", "spukhaus_keller", "friedhof"]:
 		S.testmodus = true
 		await _gehe(raum)
 		S.testmodus = false   # sonst überspringt geste() die Animation
-		for g in (SAVANNE if raum == "savanne" else KELLER):
+		for g in {"savanne": SAVANNE, "spukhaus_keller": KELLER, "friedhof": FRIEDHOF}[raum]:
 			var f = S.figur(g[0])
 			if f == null or not f.hat_animation(g[1]):
 				print("FEHLT ", g)
