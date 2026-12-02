@@ -41,3 +41,16 @@ Alle Stände stammen aus dem Lauf `pr-w2-haupt`: Anfang ist `kontrollpunkte/welt
 | `w2b_12_drei_befragt_haufen` | sphinx | Lauf B, weitester erreichbarer Stand: + R6b (Feigen beim Fächerwedler), Opas Papyrus, Tiro und Sphinx befragt, „Haufen“ vom Steinmetz (ohne Entwurf). Offen und nicht lösbar: R7 (Leonidas fehlt), R10a (Archimedes fehlt) | 18 Teile | Klickweg |
 | `w2b_zs2_gepackt` | dachboden | Zwischenspiel 2 (über `start zs 2` aus `w2b_12…` begonnen): Ankunftsszene gelaufen, Tasche gepackt (Olivenöl, Sandale), vor dem Drehknopf | thunfischdose, notizbuch, kochloeffel, olivenoel, sandale + Reste aus Welt 2 (startpass, messbecher, brians_schild, feigensetzling, opas_papyrus, haufen), die erst beim Drehen verschwinden | „Fertig gepackt“ |
 | **`welt2_ende`** | unterstadt_strasse | **Erster freier Moment in Welt 3. ACHTUNG, kein voller Endstand:** Welt 2 ist mit echten Klicks nicht zu beenden (R5-W2-17, -24, -28). Dieser Stand ist echt gespielt bis nach Tag 1 (R1–R6b, R8, R9, R12 gelöst; R7, R10, R11, R13 offen), dann `start zs 2`, Zwischenspiel 2 mit echten Klicks (Tasche: Olivenöl und Sandale), Drehknopf. Für Welt 3 stimmt das Inventar (thunfischdose, PixelFeld, notizbuch, kochloeffel, olivenoel, sandale; Fundkiste: Reisetasche, Eimer, Ziegenfell-Vorleger, Zeugnis, Socke, Dosenöffner, Handy, Schriftrolle, Schallplatte, Wurfscheibe), die Schalter von Welt 2 nicht (kein goldener Sack, `W2_R07`, `W2_R10`, `W2_R11`, `W2_R13` nicht gelöst) | 6 Teile | `start zs 2`, Reisetasche, Drehknopf |
+
+## Lauf c (Teil 2, ab 25.11. abends): hinter umgangenem Blocker (R5-W2-24/-28)
+
+Lauf `pr-w2-c`: frischer Prozess, `stand holen welt1_ende`, Lösungsweg Blöcke 1 bis 6 mit echten Klicks. **Umgehung, sonst nichts:** Archimedes und Leonidas je einmal mit `lies` an ihren Soll-Platz gestellt (Befehle in `notizen/pr-w2.md`, Teil 2 B). Alle Stände mit `u` im Namen tragen diese Umgehung; die richtige Position ist im Raumzustand gespeichert und bleibt nach Laden und Neustart. Wegen R5-W1-34 hängen nach Neustart und Laden die Gespräche mit Figuren, mit denen schon geredet wurde (hier: Fährmann, Schreiber, Nebet, Sphinx, Cicero, Grieche, Hieron, Leonidas; ab `w2c_13u` auch Archimedes).
+
+| Name | Raum | Gelöst / Zustand | Inventar Max | Entstanden |
+| --- | --- | --- | --- | --- |
+| `w2c_05u_archimedes_zurueckgestellt` | werkstatt | R1–R5, R8, R9 gelöst; Archimedes steht wieder bei (300, 300) | 12 Teile | nach der Trainingsszene, Umgehung Archimedes |
+| `w2c_07u_leonidas_zurueckgestellt` | stadion | + R12 (Tag 1, alle Bestleistungen, Schallplatte und Wurfscheibe); Leonidas wieder bei (960, 300) | 13 Teile | Umgehung Leonidas |
+| `w2c_08u_leonidas_hermes_befragt` | stadion | + Leonidas und Hermes befragt | 13 Teile | Klickweg |
+| `w2c_13u_alle_vier_befragt_R6b` | sphinx | + R6a, R6b, R10a (Grabstein im Inventar), alle vier befragt | 18 Teile (Grabstein nur über x 636–639 anklickbar) | Klickweg |
+| `w2c_17u_vor_finaltag` | stadion | + R10b, R7 (Tiro angeklagt, Diskus); einmal falsch angeklagt (Sphinx) | 18 Teile | Klickweg |
+| `w2c_18u_nach_R13_plan_ausserhalb` | stadion | + R13 (Finaltag, Fünfkampf). **Paraden-Plan bei x 702 außerhalb des Bildes, R11a mit echten Klicks nicht startbar (R5-W2-17)**; Hermes steht falsch bei (865, 305) | 20 Teile | Klickweg |
