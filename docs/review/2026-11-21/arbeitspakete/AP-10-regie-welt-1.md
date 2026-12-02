@@ -93,4 +93,5 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - **Waldemar** (R5-AN-79): geht über drei Wegpunkte den Weg hinunter zum Waldweg statt durch die Luft.
 - **Zeugnis** (R5-W1-22): erst nach Alwins Satz im Inventar.
 - **Kreuzungen** (R5-AN-77a): Pixel geht zur Kreuzung, bevor er sich schüttelt.
-- **Noch offen:** Ziegen über die Brücke (R5-AN-58), Lieferszene (R5-W1-40, R5-AN-75), Ziege in der Geste doppelt (R5-AN-76), Gesangsnummer (R5-W1-17), Besen (R5-W1-27, R5-AN-77b/c), Finale (R5-W1-36), Figuren außerhalb des Bildes (R5-W1-05), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b).
+- **Ziegen über die Brücke** (R5-AN-58): jede geht mit ihrem Gang auf die Brücke, die Plätze liegen nebeneinander, die XXL-Ziege bleibt am linken Brückenkopf.
+- **Noch offen:** Lieferszene (R5-W1-40, R5-AN-75), Ziege in der Geste doppelt (R5-AN-76), Gesangsnummer (R5-W1-17), Besen (R5-W1-27, R5-AN-77b/c), Finale (R5-W1-36), Figuren außerhalb des Bildes (R5-W1-05), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b).
