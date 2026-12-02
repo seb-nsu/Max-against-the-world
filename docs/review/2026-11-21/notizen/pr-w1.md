@@ -358,15 +358,157 @@ Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protoko
 
 ### T2.0 Neue Funde aus Teil 2
 
-(folgt)
+| ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
+| --- | --- | --- | --- | --- | --- | --- |
+| R5-W1-11 (erweitert, Ursache gefunden) | alle Räume mit Ausgang, zu dem Max hinläuft (gesehen: Dorfplatz, Zauberwald, Zauberstab-Laden) | wichtig | Positionierung / Technik | **Pixel läuft im neuen Raum zu dem Punkt weiter, zu dem er im alten Raum unterwegs war.** Geht Max durch einen Ausgang, während Pixel ihm noch nachläuft, läuft Pixel im neuen Raum in gerader Linie zu den alten Koordinaten, quer durch die Kulisse. Brücke → Dorfplatz: Max steht bei (1235, 252) still; Pixel läuft von (1005, 240) über (624, 215) nach (104, 188), das sind die Koordinaten des Brückenausgangs. Er bleibt 1130 px von Max entfernt im Fenster der Taverne stehen (Skala 0,29) und folgt nicht mehr, auch als Max den ganzen Platz abläuft. Geht Max von dort in den Laden, behält Pixel die Koordinaten und schwebt bei (172, 189) vor dem Regal; in Teil 1 stand er aus demselben Grund bei (770, 267) außerhalb des 640 px breiten Ladens. Im Zauberwald dasselbe (Max (20, 268), Pixel bei (551, 222)). Das Spiel bleibt lösbar: Nach dem Wechsel zu Pixel holt ein Bodenklick ihn zurück (in Teil 1 gesehen, von (769, 267) aus; vom schwebenden Platz aus noch offen). Ursache vermutet, aus dem Code: `_partner_folgen()` in `cq_raum.gd` startet `partner.walk_to(...)`, der Lauf wird beim Raumwechsel nicht abgebrochen; `partner_aufstellen()` versetzt eine schon vorhandene Figur nur mit `neben_spieler`. Danach liegt Pixel abseits des Laufbereichs, und die Folge-Regel lässt ihn dort („Sitzt der Partner abseits des Laufbereichs, bleibt er dort“). | `belege/pr-w1/R5-W1-11_pixel_laeuft_im_neuen_raum_zum_alten_ziel.png` (links Pixel im Tavernenfenster, rechts schwebend im Laden, unten auf dem Weg dorthin); `belege/pr-w1/R5-W1-11_pixel_altes_ziel_protokoll.txt`; Befehle: `stand holen w25_nach_R7`, `klick 20 220`, `klick 300 172`, `klick 25 188`, dann `status` nach 0, 8, 18, 30 s (Tempo 1); weiter `klick 25 188` → Laden, `status` | Beim Raumwechsel den Lauf des Partners abbrechen und ihn immer neben die aktive Figur stellen (`partner_aufstellen(true)` nach dem Setzen der Ankunftsposition). Test: durch jeden Ausgang gehen, während Pixel noch läuft, danach Abstand Max–Pixel unter 60 px. |
+| R5-W1-41 | trollbruecke, zauberwald | kosmetisch | Figuren | **Nach R7 ist Waldemar aus der Welt verschwunden.** Nach seinem Lied steht er weder im Zauberwald noch auf der Brücke; dort steht nur noch die XXL-Ziege. Gebraucht wird er danach nicht mehr (R4 und R7 sind gelöst), aber die Brücke ohne ihren Troll sieht nach Fehler aus, und sein Gespräch ist weg. Aus dem Code: `room_zauberwald.gd` Z. 63 nimmt ihn am Ende der Szene aus dem Raum (`Spiel.figur_hier("Waldemar", false)`), `room_trollbruecke.gd` Z. 50–52 nimmt ihn nur heraus, solange er singt; zurückgestellt wird er nirgends. Das Gespräch rechnet mit ihm (`dialog_waldemar.gd` Z. 11–12 blendet Option 0290 nach R7 aus), gewollt ist das Verschwinden also nicht. | `belege/pr-w1/R5-W1-41_bruecke_nach_R7_ohne_waldemar.png`; `stand holen w25_nach_R7`, `status` (Zauberwald: Max, Pixel, Rotkäppchen), `klick 20 220`, `status` (Brücke: Max, Pixel, XxlZiege); ebenso im Verlauf von Teil 1, Zeilen 5420 und 7279 | Beim Betreten der Brücke Waldemar an seinen Platz stellen, wenn R7 gelöst ist; eine Zeile nach dem Auftritt („Ich übe. Für den Abspann.“). |
+| R5-W1-42 | luftschloss | wichtig | Hinweise / Rätsel | **Der Lösungshinweis zu R9 funktioniert wörtlich nicht.** Stufe 3 der Pfote sagt: „Zeig der Maklerin Moderworts Steckbrief und preis ihr den Turm an.“ Wer den Steckbrief auf die Maklerin zieht, bekommt die Ersatzzeile „Ich lass die Finger davon. Zumindest die meisten.“ (`SYS_ERS_MAX_0230`), der Steckbrief bleibt im Inventar. Gelöst wird R9 nur über die Gesprächsoption 0470 („Ich hätte da ein Objekt.“). Gleiches Muster wie früher bei Gollo (14.11., Fund 6), dort sind inzwischen beide Wege gebaut. | Stand `w31_luft_maklerin_frei`: `klick inv:steckbrief`, `klick @maklerin` → `ERSATZZEILE (MAX) SYS_ERS_MAX_0230`; Hinweis `W1_HINT_PIX_0930` im Protokoll `belege/pr-w1/t2_pfote_alle_stufen_protokoll.txt` | Steckbrief auf die Maklerin löst dasselbe aus wie Option 0470. |
+| R5-W1-01 (genauer belegt) | bergwerk bis thronsaal | wichtig | Hinweise | An acht Ständen nach R10 zeigt die Pfote auf R10 statt auf den Schritt, der dran ist; sie wechselt erst, wenn der Spieler einen Gegenstand des richtigen Schritts anfasst oder im Notizbuch ein Ziel anklickt. Für R11b (Besen) geht nur das Notizbuch. Einzelheiten und Ursache in T2.2. | T2.2 | T2.2 |
+| GD-W1-06 (Nachtrag) | Notizbuch | wichtig | Hinweise | Das Ziel „Den Goblins Licht und Unterschrift bringen“ steht im Turmkeller weiter auf der Seite „Ziele“, obwohl R10 gelöst ist (gleiche Ursache wie R5-W1-01). Die Ziele sind anklickbar und steuern die Pfote; das Spiel sagt das nirgends. | `belege/pr-w1/t2_notizbuch_ziele_sind_knoepfe.png` | siehe T2.2 |
+| R5-W1-39 (Nachtrag) | alle | kosmetisch | Zurufe | Nach `stand holen` spricht Pixel Zurufe anderer Räume und Abschnitte, teils mehrfach im selben Augenblick: im Luftschloss `P0_DACH_PIX_1230_2`, `W1_THRO_PIX_0720_2`, `W2_ZURU_PIX_0010_2`; im Zauberwald dreimal `W1_DORF_PIX_1320_2`/`1330_2`. Nur beim Laden über die Fernsteuerung gesehen (Platz 12), nicht über das Lade-Menü. | Protokolle `m1`, `m2`, `m3`, `m4` unter `/home/user/lauf/b2/` (Zeile direkt nach „GELADEN Platz 12“) | Zuruf-Zeitgeber und laufende Zurufe beim Laden zurücksetzen. |
 
 ### T2.1 Frühere Funde, Stand heute, vollständig
 
-(folgt)
+Vollständige Liste aller Funde aus den beiden früheren Reviews, die Welt 1 oder alle Welten betreffen. „Im Spiel“ heißt: mit echten Klicks im laufenden Spiel nachgestellt. „Aus den Dateien“ heißt: nur durch Lesen von Code, Daten oder Messwerten geklärt, im Spiel nicht zu sehen oder nicht eigens nachgestellt. Die Tabelle „Frühere Funde, Stand heute“ weiter oben bleibt stehen; hier steht jede Nummer genau einmal, mit dem heutigen Stand.
+
+**Zahlen (74 Nummern, Stand dieses Abschnitts):** behoben 33, teilweise behoben 12, weiterhin offen 13, im Spiel noch offen 5, nicht mein Umfang 11 (Prolog, Doku, Werkzeug, Textrollen).
+
+#### Review vom 17.11. (`docs/review/2026-11-17/bericht.md`)
+
+| Alte ID | Kurz | Stand heute | Nachweis | Wie geklärt |
+| --- | --- | --- | --- | --- |
+| W1-01 | Ankunftsszene zu lang (27 Zeilen, gut 3 Minuten) | noch offen (Messung in Tempo 1 steht aus, siehe T2.5) | – | im Spiel |
+| W1-02 | Tür des Ring-Ladens ohne Benutzen-Zeile | weiterhin offen (W1-02) | Klick gibt Ersatzzeile, siehe R5-W1-07 | im Spiel |
+| W1-03 | Bestellzettel nur aus einer Richtung | behoben | `ZIEL @bestellzettel`: 36 von 36 Probestellen | im Spiel |
+| W1-04 | Humbert nur an 9 % anklickbar, Fischsuppe | behoben | Humbert 32 und 36 von 36 (zwei Standorte), Fischsuppe 36 von 36 | im Spiel |
+| W1-05 | Gollo redet mit anderem Körper | behoben | `talk` 144 px gegen Stand 143–144 px (`animationen_welt1_messwerte_animationen.csv`); in den Fotos der Taverne beim Reden kein Sprung | aus den Dateien, Fotos |
+| W1-06 | Max melkt die Ziege nicht | behoben | Film `filme/melken`, Bilder 19–27: Bewegung `melken` läuft; Fußlinie der Bildfolge jetzt 0 px Versatz | im Spiel |
+| W1-07 | Regale 70 %, Zollstock aus einer Richtung | Zollstock behoben; Regale unverändert, weiterhin offen (W1-07), unkritisch | `ZIEL @zollstock` 36 von 36; `ZIEL @regale` 26 von 36 Probestellen (72 %, die übrigen 10 gehen an die Leiter davor, die ein eigener Hotspot ist). Stand `w08`, `rklick @regale` | im Spiel |
+| W1-08 | Toadi vor der einzigen Tür im Klassenzimmer | behoben | `status`: Toadi bei (470, 262), Ausgang frei | im Spiel |
+| W1-09 | Max als Pilz gleitet | behoben nach den Dateien | eigener Gang `max_pilz walk`; im Spiel läuft Max als Pilz nicht (Film `filme/pilz`) | aus den Dateien |
+| W1-10 | Zeldina steckt in der XXL-Ziege | behoben | Brücke: Zeldina (158, 196), XXL-Ziege (338, 178); Folgefund R5-W1-12 (Zeldina vor dem Schild) | im Spiel |
+| W1-11 | Hotspot „Brücke“ auf dem Laufweg | behoben | Stand `w21`, `klick 315 182` → „LÄUFT zum Zeiger“, keine Ersatzzeile | im Spiel |
+| W1-12 | Alter Baum sperrt Laufklicks | weiterhin offen (W1-12) | Klick gibt Ersatzzeile, siehe R5-W1-07 | im Spiel |
+| W1-13 | Max läuft durch den Springbrunnen | weiterhin offen (W1-13) | `belege/pr-w1/W1-13_luftschloss_max_steht_im_brunnen.png` | im Spiel |
+| W1-14 | Blatt vor Max' Gesicht im Luftschloss | behoben | Foto beim Betreten: Gesicht frei | im Spiel |
+| W1-15 | Naht im Luftschloss bei x 640 | teilweise behoben, Rest weiterhin offen (W1-15) | Die Mauer endet bei Raum-x 640 jetzt an einem Pfeiler mit Kugel und liest sich als Bauteil. Der Boden hat weiter zwei Muster: links blasse, schräge Fugen, rechts dunklere, gerade; genau auf der Naht läuft eine senkrechte Fuge. `belege/pr-w1/W1-15_luftschloss_naht_bei_x640_pfeiler_und_fugen.png` (Stand `w31`, Max bei x 499) | im Spiel |
+| W1-16 | Grimmzahns Schild wechselt beim Reden, 18,5 % größer | behoben | `talk` 134–136 px gegen Stand 134–135 px; Fotos Bergwerk: Schild beim Reden mit Kritzeln | aus den Dateien, Fotos |
+| W1-17 | Goblins auf einer Bodenlinie | weiterhin offen (W1-17) | `status` Bergwerk: alle bei y 285–292 | im Spiel |
+| W1-18 | Goblin 1 hinter der Kaffeemaschine | behoben | Goblin gewinnt gegen die Kaffeemaschine; 22 von 36, Rest an Pixel davor | im Spiel |
+| W1-19 | Pixel legt keine Haare | behoben | Film `filme/besen`, Bilder 385–470 | im Spiel |
+| W1-20 | Hotspot „Besen“ auf leerem Boden | weiterhin offen (W1-20) | `belege/pr-w1/R5-W1_kammer1_keine_besen_sichtbar.png` | im Spiel |
+| W1-21 | Rundbogen neben der Geheimtür ohne Klickfläche | weiterhin offen (W1-21) | `objekte` Abstellkammern: rechts nur „Geheimtür“ | im Spiel |
+| W1-22 | Schwerter-Bündel nur aus einer Richtung (17 %) | behoben | `ZIEL @schwerter_buendel`: 36 von 36 Probestellen | im Spiel |
+| W1-23 | Waldemar steht auf der Brüstung | behoben | `status`: Waldemar bei (395, 168), auf der Lauffläche | im Spiel |
+| X-01 | Bei Überdeckung gewinnt das falsche Objekt | behoben in Welt 1 | `spiel.gd` `_zeiger_flaeche()` nimmt jetzt die Klickfläche (`InteractionPolygon`) auch bei Figuren; alle Einzelfälle (W1-03, -04, -07, -18, -22) gewinnen heute. Rest: Pixel gewinnt gegen Goblin 1 (14 von 36), Humbert verliert in den Abstellkammern 11 von 36 an „Schwert im Stein“ und Fackel-Bündel | Code gelesen, Trefferquoten im Spiel |
+| X-02 | Raumlicht fehlt in 23 von 28 Räumen | weitgehend behoben in Welt 1 | `licht` steht jetzt für 9 von 14 Räumen von Welt 1 im Layout (neu: Taverne, Schmiede, Laden, Abstellkammer 1). Im Spiel: `lies C.Max.modulate` im Laden (0,86 / 0,82 / 0,89), in der Taverne (0,94 / 0,85 / 0,74), im Klassenzimmer (1 / 1 / 1, ohne Tönung). Ohne Eintrag: Dorfplatz, Brücke, Wasserschloss, Luftschloss (Tageslicht, unauffällig) und das Klassenzimmer | Daten gelesen, im Spiel |
+| X-03 | Lauftempo hängt an der Tiefenskala | teilweise behoben, Rest weiterhin offen (X-03) | `cq_raum.gd` Z. 50–84 gleicht die Raum-Skala aus (`walk_speed_override = walk_speed / vorn`), die Tiefe wirkt aber weiter. Gemessen in Tempo 1 auf dem Dorfplatz: hinten (y 254, Skala 0,37) 281 px in 3,7 s = 76 px/s; Mitte (y 300, Skala 0,53) 464 px in 4,9 s = 95 px/s; vorn (y 330, Skala 0,63) 281 px in 2,6 s = 108 px/s. Klassenzimmer vorn (Skala 0,94) 600 px in 4,7 s = 128 px/s. Am 17.11. waren es hinten 43 px/s. Der Weg Taverne bis Waldweg dauert in der Mitte jetzt rund 12 s (vorher hochgerechnet 15 s) | Code gelesen, im Spiel gemessen |
+| X-04 | Szene und Layout laufen auseinander | teilweise behoben, eine Stelle weiterhin offen (X-04) | Ei, Zahnstocher, Schwerter-Bündel stimmen in Layout und Spiel (20 × 20, 40 × 40). Lerntagebuch: Layout und JSON 18 × 16, im Spiel 20 × 20 | nur Dateien gelesen und mit `objekte` verglichen |
+| X-05 | Erzähltexte höchstens 5 s | behoben | `spiel.gd` `_erzaehlen()`: `clampf(Länge / 13, 1.6, 8.0)`; längste NAR-Zeile von Welt 1 (122 Zeichen) steht 8 s. Im Film der Lieferszene gelesen, ohne Hetze | Code gelesen, Film |
+| X-06 | Ausgänge schmaler als 50 px | behoben in Welt 1 | alle Ausgänge von Welt 1 in `objekte` 50 px oder breiter (z. B. Brücke → Dorfplatz x 0–50, Laden x 590–640) | Daten gelesen, im Spiel |
+| X-07 | Klickflächen unter der Leistenzone | weiterhin offen (X-07) | Dachbalken der Taverne, R5-W1-38 | im Spiel |
+| X-08 | Rechtsklick auf Pixel und Ausgänge ohne Zeile | weiterhin offen (X-08) | Pixel anklicken oder ansehen: Ersatzzeile (R5-W1-07) | im Spiel |
+| A-01 | Reden oder Ruhe als andere Zeichnung (Gollo, Grimmzahn, XXL-Ziege) | behoben | Gollo und Grimmzahn siehe W1-05, W1-16; XXL-Ziege: `kauen` wird nicht mehr als Ruhe-Schleife gespielt, sie steht in Seitenansicht (Filme Fußbad, Lieferung) | Dateien, Filme |
+| A-02 | (im Bericht vom 17.11. gibt es keine Zeile A-02) | – | – | – |
+| A-03 | Bewegungen stehen über der Fußlinie | teilweise behoben | Max `melken` 0 px (vorher 6), XXL `kauen` nicht mehr im Einsatz. Offen: Toadi `walk` 6 px, Schmied `schweiss_abwischen` 4 px, Waldemar `regelbuch` 3 px | nur Messwerte (`animationen_welt1_messwerte_animationen.csv`) |
+| A-04 | Größenabweichung über 5 % | weiterhin offen (A-04) | Toadi `walk` 12 %, Zeldina `kiste_schwert` 21,9 %, Goblin 2 `gaehnen` 20 %, Schmied `haemmern` 12,9 % | nur Messwerte |
+| A-05 | Atem-Schleife zuckt am Schleifenende | behoben für Max | Max `idle` Naht 0,0, `gehen_hinten` 1,8-fach (vorher 4,5 und 3,6); Opa gehört zum Prolog | nur Messwerte |
+| A-06 | Gang aus Standbildern (Berta, Zauberbesen, Smaugi) | weiterhin offen (A-06) | `animationen_welt1_inventar.csv`; im Besen-Film gleiten die Besen | Dateien, Film |
+| A-07 | Altfassungen in den Sheets | weiterhin offen (A-07) | `talk_alt` und Ähnliches weiter im Sheet | nur Dateien |
+| A-08 | Doku hinkt hinterher | teilweise behoben | `gesten-regie.md` Z. 225 nennt weiter „4 × 110 ms“ (JSON: 8 × 60 ms); „auf Zweig eingebaut“ steht nicht mehr in `status-alle-shots.md` | nur Dateien |
+
+#### Review vom 14.11. (`docs/pruefung/review-prolog-welt-1-ergebnis.md`; `review-welt-1.md` enthält nur den Auftrag, keine eigenen Funde)
+
+| Nr. | Kurz | Stand heute | Nachweis | Wie geklärt |
+| --- | --- | --- | --- | --- |
+| 1, 2, 3, 4, 12, 30, 32 | Opa, Max-Gang, Nahansichten Prolog, Textkontrast, Treppe, Max' Auge | nicht mein Umfang (Prolog, bei `pr-p`) | – | – |
+| 5 | Waldemar vor Wasserschloss und Ausgang | behoben | Waldemar (395, 168); Ausgang zum Wasserschloss 36 von 36 | im Spiel |
+| 6 | Gollo-Rätsel nur über Ziehen | behoben | Option 0785 löst R1c | im Spiel |
+| 7 | Minka am Kamin statt am Topf | behoben | Minka bei (192, 292) unter dem Topf | im Spiel |
+| 8 | Ankunftsposen (Haarfarbe, Kopf), Toadi rennt nicht | noch offen (Film der Ankunft steht aus) | – | im Spiel |
+| 9 | Toadi liest sich als Kind mit Zauberhut | teilweise behoben | Die Kappe hat Streifen und Lamellen; in Spielgröße (Skala 0,4 auf dem Dorfplatz) lese ich sie weiter als spitzen Hut. Mein Urteil aus Fotos und dem Pilz-Film, keine Messung | im Spiel (Fotos) |
+| 10 | Lange Sprechtexte wachsen hinter die Porträts | noch offen | – | im Spiel |
+| 11 | Gesprächsmenü zeigt nicht alle Optionen | weiterhin offen (Fund 11) | GD-W1-01 | im Spiel |
+| 13 | Flasche nicht zurückstellbar | behoben | `W1_HOGG_MAX_0945`, `0946` | im Spiel |
+| 14 | Maklerin vor der Kritzelei | behoben | Kritzelei vor R9 anklickbar; Pixel zeigt danach darauf (`W1_LUFT_PIX_0485`) | im Spiel |
+| 15 | Thronsaal ohne Pollen betretbar | noch offen (braucht einen Durchlauf ohne R7, siehe T2.5); aus dem Code: `W1_SMAU_ZEL_0825`, `0826` sind eingebaut | – | im Spiel |
+| 16 | Ei-Klickfläche 12 × 12, Huhn-Klick | behoben | Ei 20 × 20, 36 von 36; Klick aufs Huhn wirkt wie Klick aufs Ei | im Spiel |
+| 17 | Besen patrouillieren nicht | behoben, mit Folgefund | Besen fegen und biegen ab (Film `filme/besen`); in Kammer 1 fehlen sie im Bild (W1-20, R5-W1-27) | im Spiel |
+| 18 | Beschriebene Bewegung ist ein Sprung | teilweise behoben | Humbert, Minka, Berta, Ring, Rauchwolke, Maklerin: gebaut. Rotkäppchen fährt ohne Karren vor und steht hinter der XXL-Ziege (R5-W1-40) | im Spiel (Filme) |
+| 19 | „In welchem Schloss?“ ohne Bezug | behoben | Zeile `W1_HOGG_ALW_0360` nennt das andere Schloss | im Spiel |
+| 20 | Smaugi knallrot, Grimmzahns Schild weiß, kein Raumlicht | behoben | Schild Pergament mit Kritzeln, Smaugi gedämpft, Figuren in Bergwerk und Turm getönt (Fotos) | im Spiel (Fotos) |
+| 21 | Leuchtpilze nicht nehmbar | behoben | Klick auf die Gruppe nimmt einen Pilz | im Spiel |
+| 22 | Bildvergleich schlägt fehl | nicht mein Umfang (Testwerkzeug) | – | – |
+| 23 | Überspringen der Ankunft dauert 8,7 s | behoben | Esc überspringt, Zustand danach richtig | im Spiel |
+| 24 | Max läuft in sein Gegenüber | weiterhin offen (Fund 24) | R5-W1-04 (fünf Stellen) | im Spiel |
+| 25 | Text und Bild widersprechen sich | teilweise behoben | Kessel, Etiketten, Krug, Zeugnis passen. Offen: Im Bergwerk zitiert `W1_BERG_MAX_0025` ein Streikschild, die Schilder an der Wand sind leere Tafeln | im Spiel (Fotos) |
+| 26 | Taverne beim Start nicht im Bild, Schild leer | teilweise behoben | Taverne beim Start im Bild; das Tavernenschild ist weiter leer | im Spiel (Fotos) |
+| 27 | Pixel: Sitzen und Stehen verschieden, landet auf Berta | noch offen (Film in der Taverne steht aus) | – | im Spiel |
+| 28 | Textmuster („junger Mann“) | nicht mein Umfang (Textrollen, `tx-a`) | – | – |
+| 29 | Notizbuch als Graubox | behoben | gemalte Seite mit Spiralbindung (`belege/pr-w1/GD-W1-06_notizbuch_ziele_und_regeln_nur_ueberschriften.png`); Inhalt siehe GD-W1-06 | im Spiel |
+| 31 | Sehr kleine Klickflächen | behoben in Welt 1 | Brückenausgang 50 breit, Zahnstocher 20 × 20, Lerntagebuch im Spiel 20 × 20 (Layout siehe X-04) | im Spiel |
+| 33 | Luftschloss: verschiedene Fugen an der Naht | teilweise behoben, Rest weiterhin offen (Fund 33) | siehe W1-15 | im Spiel |
+| 34 | Verbrauchte Dinge bleiben im Inventar | behoben | Steckbrief geht an die Maklerin, Hinweiszettel verschwindet mit dem Trank; Eimer, Vorleger, Zeugnis wandern im Zwischenspiel in die Fundkiste | im Spiel |
+| 35, 36 | Rätseldoku, erster Import | nicht mein Umfang (Doku, Technik) | – | – |
 
 ### T2.2 Hilfe-Pfote, alle drei Stufen je Schritt
 
-(folgt)
+Abgerufen im laufenden Spiel von den Kontrollpunkten aus: `stand holen X`, `pfote`, 31 Spielsekunden warten, `pfote`, 61 Spielsekunden warten, `pfote` (die Wartezeiten stehen in `hinweise.gd`: Stufe 2 frühestens 30 s nach Stufe 1, Stufe 3 frühestens 60 s nach Stufe 2). Wo ein Stand Stufe 1 schon verbraucht hatte, stammt Stufe 1 aus dem Verlauf von Teil 1. Vollständiger Auszug: `belege/pr-w1/t2_pfote_alle_stufen_protokoll.txt`.
+
+**Ergebnis: Alle 20 Schritte mit eigenen Hinweisen haben drei Stufen, alle 60 Zeilen wurden im Spiel gehört.** Die Stufen steigern sich sauber (Richtung, Mittel, Lösung), Stufe 3 nennt überall die Lösung, die im Spiel auch funktioniert, mit zwei Ausnahmen (R9, R10, siehe Tabelle).
+
+| Schritt | Stand | Stufe 1 | Stufe 2 | Stufe 3 | Passt zur Lösung? |
+| --- | --- | --- | --- | --- | --- |
+| R1a | `w02` | `W1_HINT_PIX_0111` | `0121` | `0131` „Wechsel zu mir und sprich mit Minka.“ | ja |
+| R1b | `w04` | `0112` | `0122` (Weinkarte) | `0132` „Bestell den Jahrgang Schicksalsberg.“ | ja |
+| R1c | `w05` | `0113` | `0123` | `0133` „Zieh die Thunfischdose auf Gollo.“ | ja; den zweiten Weg (Gesprächsoption 0785) nennt sie nicht |
+| R2 | `w08` | `0210` | `0220` | `0230` „Schmier Käse auf den Löffel.“ | ja |
+| R3 | `w16` | `0310` | `0320` | `0330` | ja |
+| R4a | `w17` | `0411` | `0421` | `0431` | ja (Stufe 1 kennt den Teilstand nicht, R5-W1-03) |
+| R4b | `w18` | `0412` | `0422` | `0432` | ja |
+| R4c | `w20` | `0413` | `0423` | `0433` „Hol mit dem Eimer Wasser aus dem Brunnen …“ | ja |
+| R5 | `w09` | `0510` | `0520` | `0530` „… ‚etwas, das hoch hinaus will‘ wünschen.“ | ja, wörtlich die Option |
+| R6a | `w26` | `0611` | `0621` | `0631` | ja (Stufe 1 nennt das Rezept, bevor Alwin es verrät, R5-W1-03) |
+| R6b | `w29` | `0612` | `0622` | `0632` „Flasche drei.“ | ja |
+| R7 | `w22` | `0710` | `0720` | `0730` | ja |
+| R8 | `w10` | `0810` | `0820` | `0830` | ja |
+| R9 | `w31` | `0910` | `0920` | `0930` „Zeig der Maklerin Moderworts Steckbrief …“ | **nein, wörtlich befolgt geht es nicht:** Steckbrief auf die Maklerin gibt die Ersatzzeile `SYS_ERS_MAX_0230` („Ich lass die Finger davon.“); gelöst wird R9 nur über die Gesprächsoption 0470 (R5-W1-42) |
+| R10 | `w33` | `1010` | `1020` | `1030` | Weg B ja; Weg A („Vertrag mit Ketchup“) geht wegen GD-W1-K1 nicht, die Pfote nennt ihn trotzdem zuerst |
+| R11b | Turmkeller vor R11b (`w34`, Rune-Tür) | `1112` | `1122` | `1132` „Wechsel zu mir und klick die drei Kreuzungen an … du machst die Tür zu.“ | ja; **nur erreichbar, nachdem im Notizbuch das Ziel „Die Besen loswerden“ angeklickt wurde** |
+| R11a | `w36` | `1111` „… Schau ins Notizbuch, nicht in die Luft.“ | `1121` | `1131` „Mo-Knuddel-Puddi-Bärchen.“ | ja; **nur nach Rechtsklick aufs Zeugnis (oder Notizbuch-Ziel)**. Stufe 1 schickt ins Notizbuch, dort stehen die Passwort-Teile nicht (GD-W1-06) |
+| R12 | `w36` | `1210` | `1220` | `1230` | ja; **nur nach Klick auf ein Bündel oder den Kronleuchter** |
+| R13 | `w40` | `1310` | `1320` | `1330` „Socke auf Moderwort, Kochlöffel auf Moderwort, dann sprich ihn mit dem Spitznamen an.“ | ja; **nur nach Klick auf Socke oder Kochlöffel** |
+| nichts offen | `w13` | `W1_HINT_PIX_0010` (dreimal dieselbe Zeile) | – | – | R5-W1-02 |
+| Zwischenspiel 1 | `w43` | `ZS1_HINT_PIX_0010` „Tasche packen, Knopf drehen.“ | – | – | ja |
+
+**Befund R5-W1-01 genau belegt: An diesen Ständen zeigt die Pfote auf einen Schritt, der nicht dran ist** (jeweils `pfote` direkt nach dem Laden, ohne vorher etwas anzufassen; R10 ist an allen diesen Ständen über Weg B gelöst):
+
+| Stand | Raum | Offen laut `status` | Was dran ist | Die Pfote sagt |
+| --- | --- | --- | --- | --- |
+| `w34_nach_R10b` | bergwerk | R10a | durch die Rune-Tür gehen | R10, Stufe 1 bis 3 (`1010`, `1020`, `1030`) |
+| `w34` + Rune-Tür | turmkeller | R10a, R11b | R11b (Besen) | R10 (`1020`); auch nach Klick auf eine Kreuzung weiter R10 |
+| `w35_nach_R11b` | turmkeller | R10a | Wendeltreppe hoch | R10 (`1030`), und die Pfote leuchtet |
+| `w36_kammern_anfang` | abstellkammern | R10a, R11a, R12 | R12 und R11a | R10 (`1030`, dreimal) |
+| `w38_nach_R12` | abstellkammern | R10a, R11a | R11a (Geheimtür) | R10 (`1030`, dreimal) |
+| `w39_nach_R11a` | abstellkammern | R10a | durch die Geheimtür | R10 (`1030`, dreimal) |
+| `w40_thronsaal_anfang` | thronsaal | R10a, R13 | R13 | R10 (`1030`, dreimal) |
+| `w41_R13_geniest`, `w42_R13_kaese` | thronsaal | R10a, R13 | R13 (zweiter und dritter Teil) | R10 (`1030`, dreimal) |
+
+Kein falscher Schritt an allen Ständen davor: `w02` bis `w33` zeigen jeweils auf einen Schritt, der wirklich offen ist; bei zwei offenen Schritten nimmt die Pfote den mit der kleineren Nummer (`w08`: R2 vor R5; `w17`: R4a vor R4b; `w31`: R9 vor R10).
+
+**Was den Befund mildert (neu in Teil 2):** Sobald der Spieler einen Gegenstand des richtigen Schritts anfasst oder im Notizbuch auf der Seite „Ziele“ einen Eintrag anklickt, wechselt die Pfote dorthin und gibt alle drei Stufen:
+- `w36`, Rechtsklick aufs Zeugnis in der Leiste → `lies Z.letzter_schritt` = R11a → Pfote R11a Stufe 1 bis 3.
+- `w36`, Rechtsklick aufs Schwerter-Bündel → R12 Stufe 1 bis 3.
+- `w40`, Rechtsklick auf die Socke → R13 Stufe 1 bis 3.
+- Turmkeller, Notizbuch öffnen, Eintrag „Die Besen loswerden“ anklicken (wird zu „> Die Besen loswerden“) → `lies Z.notizbuch_ziel` = R11b → Pfote R11b Stufe 1 bis 3. Für R11b ist das der einzige Weg, weil der Schritt in den Daten keine Gegenstände hat (`daten/hinweise/welt-1.json`: `objekte: []`); der Klick auf eine Kreuzung ändert nichts.
+
+Dass die Einträge im Notizbuch Knöpfe sind, sagt das Spiel nirgends; sie sehen aus wie Textzeilen (`belege/pr-w1/t2_notizbuch_ziele_sind_knoepfe.png`). Wer nicht weiterweiß und deshalb gerade nichts anfasst, bekommt im ganzen Turm zuerst den R10-Hinweis. Die Einstufung „wichtig“ bleibt.
+
+**Ursache, aus dem Code gelesen** (`skripte/hinweise.gd` Z. 47–74, `daten/hinweise/welt-1.json`): R10a und R10b sind zwei freiwillige Wege mit je eigenem Schalter. Nach Weg B bleibt R10a „offen“ (sein Schalter `W1_R10_A_GELOEST` fällt nie), und `zeilen_schritt("R10a")` liefert die Zeilen des Sammelschritts R10. Sortiert wird nur nach Nummer (für Welt 1 gibt es keine Regel `hinweis_rang`, die den Raum berücksichtigt; Welt 3 hat eine), also steht R10 vor R11a, R11b, R12, R13. Dasselbe gilt umgekehrt: Wer Weg A löst (wenn GD-W1-K1 behoben ist), behält R10b offen, sobald R9 gelöst ist.
+
+Vorschlag: `status()` für R10a und R10b auf „geloest“ setzen, sobald der Sammelschritt R10 gelöst ist; für Welt 1 eine Regel `hinweis_rang` wie in Welt 3 (Schritt im aktuellen Raum zuerst); im Notizbuch die Ziele als Knöpfe kenntlich machen („Tippe auf ein Ziel, dann hilft Pixel dabei“).
+
+**Andere Reihenfolge:** siehe T2.5 (dort an jedem Zwischenstand der Varianten `pfote` und `status` verglichen).
 
 ### T2.3 Englisch im Spiel
 
@@ -382,10 +524,28 @@ Stand: in Arbeit. Ein Godot-Prozess (Lauf `pr-w1-haupt`, nach Neustart). Protoko
 
 ### T2.6 Figuren außerhalb des Raums
 
-(folgt)
+Geprüft mit `status` (Zeile „Figuren im Raum“ mit Raumkoordinaten und „Raumbreite“) nach jeder Szene, in der eine Figur aus dem Bild läuft, dazu ein Durchlauf über alle 192 `status`-Ausgaben aus Teil 1 und Teil 2 (jede Figur mit x unter 0 oder über der Raumbreite).
+
+| Szene | Stand | Raum danach | Figuren laut `status` | Jemand außerhalb? | Wird er gebraucht? |
+| --- | --- | --- | --- | --- | --- |
+| R1 (Minka geht, Humbert im Keller, Berta flattert) | `w06` | taverne (640) | Gollo (282), Huhn (363), Humbert (170), Max, Pixel | nein; Minka ist aus dem Raum genommen | nein |
+| R3, Lieferung | `w14` | dorfplatz (1280) | Max, Pixel, SchmiedeZiege (1180), Toadi (720), XxlZiege (1228) | auf dem Dorfplatz nein. **Rotkäppchen steht danach im Zauberwald bei (1270, 290), der Raum ist 1066 px breit** | **ja, für R10 Weg A (GD-W1-K1, kritisch, unverändert)** |
+| R4c, Fußbad; R6, Melken | `w21`, `w28` | trollbruecke, schmiede (640) | alle innerhalb | nein | – |
+| R7, Waldemars Lied | `w25` | zauberwald (1066), danach Brücke | Zauberwald: Max, Pixel, Rotkäppchen (1270). Brücke: Max, Pixel, XxlZiege | **Waldemar ist in keinem Raum mehr** (R5-W1-41) | nein |
+| R9 (Maklerin springt ab, Toadi) | `w32` | luftschloss (1280) | Max, Pixel, Zeldina (918) | nein; Maklerin entfernt, Toadi war nie im Raum (R5-W1-05) | nein |
+| R11b, Besen | `w35` | turmkeller (640) | Grimmzahn (423), Max, Pixel, Zeldina (467) | nein | – |
+| R12 | `w38` | abstellkammern (640) | Grimmzahn (312), Humbert (240), Max, Pixel, Smaugi (360), Zeldina (384) | nein | – |
+| R13, Thronsaal | `w42`, `w43` | thronsaal, dann dachboden (640) | Thronsaal: Max, Moderwort (400), Pixel, Zeldina (263). Dachboden: Max, Opa (459), Pixel | nein | – |
+| Welt-Ende, Ankunft Welt 2 | `welt1_ende` | nil_delta (1280) | Fährmann (235), Max, Pixel, Sobek (312), Steinmetz (790) | nein | – |
+
+Ergebnis: In Welt 1 steht außer Rotkäppchen (bekannt, kritisch) keine Nebenfigur außerhalb der Raumbreite. Das Muster aus Welt 2 (Figur läuft aus dem Bild und behält die Position) trifft in Welt 1 nur Rotkäppchen. Zwei verwandte Fälle:
+- **Pixel** steht nach Raumwechseln regelmäßig weit weg von Max, einmal außerhalb des Raums (Laden, x 770 bei Breite 640), einmal in der Luft (Laden, (172, 189)), einmal im Tavernenfenster (Dorfplatz, (104, 188)). Ursache und Belege unter R5-W1-11 in T2.0. Pixel wird gebraucht (R1a, R3, R4b, R11b), lässt sich nach dem Wechsel aber per Bodenklick zurückholen; keine Sackgasse gesehen.
+- **Waldemar** verschwindet nach R7 ganz (R5-W1-41), wird aber nicht mehr gebraucht.
+
+Noch offen: Ob der schwebende Pixel im Laden (172, 189) nach dem Wechsel loslaufen kann, habe ich nicht geklickt; aus (769, 267) ging es in Teil 1.
 
 ### T2.7 Nicht geprüft (Teil 2)
 
-(folgt)
+(wird am Ende nachgeführt) Stand jetzt noch offen: T2.3 Englisch, T2.4 Speichern und Laden, T2.5 Reihenfolgen und Ankunftsszene, aus T2.1 die Nummern W1-01 und 14.11. Fund 8, 10, 15, 27.
 
 TEIL 2 IN ARBEIT
