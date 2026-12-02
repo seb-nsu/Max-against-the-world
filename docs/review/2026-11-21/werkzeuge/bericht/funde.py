@@ -51,7 +51,9 @@ def lesen(kuerzel):
             continue
         d = dict(zip(kopf, z))
         prio_roh = d.get("Priorität", "")
-        prio = "kritisch" if "kritisch" in prio_roh else "wichtig" if "wichtig" in prio_roh else "kosmetisch" if "kosmetisch" in prio_roh else prio_roh
+        # das zuerst genannte Wort gilt ("wichtig (mit X zusammen kritisch)" ist wichtig)
+        treffer = sorted((prio_roh.find(w), w) for w in ("kritisch", "wichtig", "kosmetisch") if w in prio_roh)
+        prio = treffer[0][1] if treffer else prio_roh
         funde.append({
             "id": m.group(1), "notiz": kuerzel, "zeile": nr, "h2": h2, "h3": h3,
             "kopf": kopf, "zellen": z, "prio": prio, "spalten": d,

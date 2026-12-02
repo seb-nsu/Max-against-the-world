@@ -25,7 +25,7 @@ MUSTER = {
     "M-01": {"titel": "Figuren stehen nach einer Szene außerhalb des Raums oder am falschen Platz",
              "ids": ["GD-W1-K1", "R5-W2-24", "R5-W2-28", "R5-W2-39", "R5-W2-40", "R5-W1-11", "R5-W2-32"]},
     "M-02": {"titel": "Speichern und Laden stellt nicht den ganzen Zustand wieder her",
-             "ids": ["R5-P-01", "R5-P-19", "R5-W1-34", "R5-W2-06", "R5-W3-22", "R5-W1-39"]},
+             "ids": ["R5-P-01", "R5-P-19", "R5-W1-34", "R5-W2-06", "R5-W3-22", "R5-W1-39", "R5-W1-43", "R5-W1-44"]},
     "M-03": {"titel": "Die Lösung steht im Auswahlmenü in Lösungsreihenfolge",
              "ids": ["R5-W1-29", "GD-W2-07", "R5-W2-11", "R5-W2-50", "R5-W3-04", "R5-W3-05"]},
     "M-04": {"titel": "Lange Szenen ohne Eingabe und ohne Bewegung",
