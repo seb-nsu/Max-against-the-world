@@ -10,6 +10,11 @@ extends RefCounted
 ## kopfüber (Kapitolis); in anderen Räumen wird die Geste still übergangen.
 
 const ZEILE := {
+	# Max mit der Fernbedienung (Bogen W4-P01)
+	"W4_FERN_NAR_0060": ["MAX", "fernbedienung_druecken", "vor"],     # Umschalt-Effekt, jedes Mal
+	"W4_FERN_MAX_0270": ["MAX", "fernbedienung_schuetteln", "mit"],   # im Studio geht Umschalten nicht
+	"W4_WERB_MAX_0040": ["MAX", "erstarren", "mit"],                  # Countdown: kann sich nicht bewegen
+	"W4_EMPF_NAR_0010": ["MAX", "suchlauf", "vor"],                   # Sendersuchlauf
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],          # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],         # Preisschild am Ärmel baumelt

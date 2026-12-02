@@ -33,7 +33,7 @@ NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("z
                        ("zappmann", "sitzen")}
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
-                        "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen"}
+                        "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen", "erstarren"}
 
 
 def zuschnitt(b):
