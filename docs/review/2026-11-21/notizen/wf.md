@@ -83,6 +83,8 @@ Reihenfolge: S1 und S2 sofort (zusammen rund 12–16 h), S3 für Prolog und Welt
 
 Am Code geprüft und mit einem eigenen Skript gemessen (`werkzeuge/godot/_r5_wf_zeiger.gd`; Ergebnisse in `belege/wf/zeiger_*.txt`). Der echte Zeiger stand während der Messung bei Bildschirmpunkt (1541, 1139); `root.get_mouse_position()` meldete im Spielbild (−1486, −620), also weit außerhalb des Fensters.
 
+> **Nachtrag der Leitung, 2.12.:** Die Dateien unter `belege/wf/` stammen aus der Messung auf dem PC und waren nicht mit gesichert worden. Sie sind am 2.12. in der Cloud (Linux, virtuelle Anzeige) mit denselben Werkzeugen neu erzeugt. `testwege.tsv` ist Zahl für Zahl gleich. Die Zeiger-Messungen zeigen dasselbe Bild (A zehnmal leer, B zehnmal Fernseher, E Klick kommt im Normaltakt an, Welt 3 verlässt das Wohnzimmer mit Schnell-Einstellungen in 15 s nicht, mit Normaltakt nach 1,1 s). Abweichend von der PC-Messung: Der echte Zeiger steht in der Cloud bei (960, 540), und die Lesefolge C war im abgelegten Linux-Lauf im Normaltakt 20 von 20 richtig (PC: 19, 20 und 19). Neu gesehen und nicht weiter verfolgt: Mit Schnell-Einstellungen kam der Klick aus Versuch E unter Linux nicht an (`zeiger_prolog_schnell.txt`, letzte E-Zeile).
+
 | Messung | Ergebnis | Beleg |
 | --- | --- | --- |
 | A: ein Bewegungsereignis auf den Fernseher, dann zehn Physik-Runden ohne weiteres Ereignis, je Runde `E.hovered` gelesen | zehnmal „–“: Schon eine Runde nach dem Ereignis führt Popochiu kein Objekt mehr, weil Godot dann selbst ein Bewegungsereignis am echten Zeiger erzeugt | `belege/wf/zeiger_prolog_normal.txt`, Zeile A |
