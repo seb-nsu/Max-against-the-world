@@ -7,13 +7,19 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 300,
-   "schleife": true
+   "ms": 336,
+   "schleife": true,
+   "folge": [
+    3,
+    0,
+    1,
+    2
+   ]
   },
   "talk": {
    "von": 4,
    "bilder": 4,
-   "ms": 160,
+   "ms": 170,
    "schleife": true
   }
  },

@@ -15,6 +15,7 @@ Schwebende bewegen Kopf oder Körper).
 import json
 import subprocess
 import sys
+import zlib
 from collections import Counter
 from pathlib import Path
 
@@ -159,6 +160,20 @@ def luecken_fuellen(streifen, sp, n, rand=8):
     Image.fromarray(a, "RGBA").save(streifen)
 
 
+def takt(fid, name, b):
+    """Eigener Takt je Figur (Review 02.12., R5-AN-57: mit 4 × 320 ms für alle atmet ein voller Raum im Gleichtakt).
+    Die Ruhe bekommt je Figur eine feste, aus dem Namen abgeleitete Bilddauer (bis ±15 %) und beginnt an einer
+    anderen Stelle der Schleife; das Reden schwankt um ±10 %. Fest statt zufällig, damit die Bildschirm-Referenzen
+    gleich bleiben."""
+    h = zlib.crc32(fid.encode())
+    if name == "idle":
+        n = b["bilder"]
+        start = h % n
+        return {"ms": round(b["ms"] * (0.85 + 0.3 * ((h >> 8) % 11) / 10)),
+                "folge": [(start + i) % n for i in range(n)]}
+    return {"ms": round(b["ms"] * (0.9 + 0.2 * ((h >> 16) % 6) / 5))}
+
+
 def main():
     ARB.mkdir(parents=True, exist_ok=True)
     for fid, d in F.items():
@@ -172,7 +187,8 @@ def main():
                         "--vorschau", "4"], check=True, capture_output=True)
         for name, b in rig["bewegungen"].items():
             luecken_fuellen(ARB / f"{fid}_{name}.png", sp, b["bilder"])
-        spez = {"animationen": {name: {"streifen": f"{fid}_{name}.png", "bilder": b["bilder"], "ms": b["ms"], "schleife": True}
+        spez = {"animationen": {name: {"streifen": f"{fid}_{name}.png", "bilder": b["bilder"], "schleife": True,
+                                       **takt(fid, name, b)}
                                 for name, b in rig["bewegungen"].items()}}
         sp_pfad = ARB / f"{fid}_spez.json"
         sp_pfad.write_text(json.dumps(spez, ensure_ascii=False), encoding="utf-8")
