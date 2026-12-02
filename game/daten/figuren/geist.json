@@ -1,6 +1,6 @@
 {
  "bild": [
-  90,
+  98,
   85
  ],
  "animationen": {
@@ -58,6 +58,12 @@
     2,
     2
    ]
+  },
+  "flucht": {
+   "von": 13,
+   "bilder": 2,
+   "ms": 90,
+   "schleife": true
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (geist) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"

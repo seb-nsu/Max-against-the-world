@@ -54,8 +54,8 @@ BLAETTER = {
     "gepard_liegt": ("rds7nards7nards7", "breite", 162),        # F12, zweite Pose; Kopf so groß wie im Sitzen
     "gepard": ("rds7nards7nards72", "hoehe", 101),              # F12, sitzt
     "hyaene": ("2sek2k2sek2k2sek", "hoehe", 115),               # F11
-    "loewe_krone": ("nxgn2anxgn2anxgn", "hoehe", 175),          # F10, steht mit Krone (Maßstab wie liegend)
-    "loewe": ("nxgn2anxgn2anxgn2", "breite", 201),              # F10, liegt und schmollt
+    "loewe_krone": ("nxgn2anxgn2anxgn", "hoehe", 203),          # F10, steht mit Krone; Kopf so groß wie im Liegen
+    "loewe": ("nxgn2anxgn2anxgn2", "breite", 161),              # F10, liegt und schmollt (Kopf wie im Stehen)
     "erzaehler_ohne_drehbuch": ("hz946vhz946vhz94", "hoehe", 150),  # F09, hockend (196 stehend)
     "erzaehler": ("hz946vhz946vhz942", "hoehe", 150),
     "kommissar": ("3pqzkl3pqzkl3pqz", "hoehe", 196),            # F08

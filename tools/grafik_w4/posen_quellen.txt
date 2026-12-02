@@ -50,15 +50,20 @@ r zappmann q27s W4-P27_zappmann_3_ohne_sofa 2 --ref-pose 2 --oben 0.86   # Stehb
 r junger_zappmann q28 W4-P28_junger_zappmann 2
 r wettkandidat q29 W4-P29_wettkandidat 2
 # Tier-Gesten (Bögen W4-T01 bis T06, je Tier ein Bogen im Chat des Konzeptblatts). Flamingos: Gemini malt einen,
-# das Sprite zeigt drei; flamingo_gruppe.py setzt die Posen beim vorderen rechten Flamingo ein.
+# das Sprite zeigt drei; flamingo_gruppe.py setzt die Gruppe aus dem einzelnen Stand-Flamingo und den Posen neu zusammen
+# (FL = einzelner Flamingo aus figuren_stand.py, <arbeit>/stand/flamingo.png).
 r nashorn t01 W4-T01_nashorn 2 --ref-pose 1
-r flamingos t02 W4-T02_flamingo 2 --ref-pose 2 --streng
-python3 tools/grafik_w4/flamingo_gruppe.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}"
+r flamingos t02 W4-T02_flamingo 2 --hoehe 81 --streng
+python3 tools/grafik_w4/flamingo_gruppe.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}" "$FL"
 r geier t03 W4-T03_geier 2 --ref-pose 1
 r loewe t04 W4-T04_loewe 2
 r geist t05 W4-T05_geist 3 --ref-pose 1
-r hyaene t06 W4-T06_hyaene 4 --ref-pose 2
-# Löwe springt und setzt die Krone auf (VERH_LOE_0370), Maßstab wie loewe_krone (175 hoch, Pose 4 mit Krone),
-# Krone und Maul aus loewe_krone als Zusatzfarben. Zombie steigt aus dem Grab (Rückspulen auf dem Friedhof).
-r loewe t07 W4-T07_loewe_sprung 4 --hoehe 175 --zusatzfarben e1a759,b58357,f6dc6a,a22633,f4f0e9 --farben 28
+r geist t05f W4-T05_geist 3 --ref-pose 1 --spiegel-pose 3   # Flucht-Pose nach rechts (welt_4.gd spiegelt beim Wegschweben)
+python3 tools/grafik_w4/krone_silber.py "$F/W4-T06_hyaene.png" "$F/W4-T06_hyaene_silber.png" 1280 390 1365 472
+r hyaene t06 W4-T06_hyaene_silber 4 --ref-pose 2 --zusatzfarben aca5ac,655d64,cad6e7
+# Löwe springt und setzt die Krone auf (VERH_LOE_0370), Maßstab wie loewe_krone (203 hoch, Pose 4 mit Krone),
+# Krone silbern wie im Konzept (krone_silber.py), Krone und Maul aus loewe_krone als Zusatzfarben.
+# Zombie steigt aus dem Grab (Rückspulen auf dem Friedhof).
+python3 tools/grafik_w4/krone_silber.py "$F/W4-T07_loewe_sprung.png" "$F/W4-T07_loewe_sprung_silber.png"
+r loewe t07 W4-T07_loewe_sprung_silber 4 --hoehe 203 --zusatzfarben aca5ac,655d64,cad6e7,a22633,f4f0e9 --farben 28
 r zombie t08 W4-T08_zombie_grab 4 --ref-pose 4 --bodenreste --farben 20

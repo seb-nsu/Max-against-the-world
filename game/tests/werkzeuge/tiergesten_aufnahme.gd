@@ -10,7 +10,7 @@ extends SceneTree
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
 const SAVANNE := [["LOE", "schnauben"], ["LOE", "augen_rollen"], ["HYA", "lachen"], ["FLA", "tuscheln"],
 		["GEI", "eincremen"], ["NAS", "schnarchen"], ["LOE", "sprung_krone"]]
-const KELLER := [["GST", "erschrecken"], ["GST", "fliehen"]]
+const KELLER := [["GST", "erschrecken"], ["GST", "fliehen"], ["GST", "flucht"]]
 const FRIEDHOF := [["ZOM", "ins_grab"], ["ZOM", "aufstehen"]]
 var aus := ""
 var laeuft := false
@@ -46,7 +46,10 @@ func _lauf() -> void:
 			for i in 20:
 				await process_frame
 			_aufnehmen("%s_%s" % [g[0].to_lower(), g[1]], 12.0)
-			await f.geste(g[1])
+			if g[1] == "flucht":   # Wegschweben wie in welt_4.gd (_geist_flucht)
+				await S.regeln()._geist_flucht()
+			else:
+				await f.geste(g[1])
 			await create_timer(0.3).timeout
 			laeuft = false
 			await create_timer(0.2).timeout

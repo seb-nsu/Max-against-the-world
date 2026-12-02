@@ -377,6 +377,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"Kommissar": (rid == "savanne" and not im_sitcom) or (rid == "sitcom_kueche" and im_sitcom),
 		"SitcomVater": (rid == "sitcom_kueche" and not _g("R6")) or (rid == "spukhaus_keller" and _g("R6")),
 		"Hyaene": rid == "savanne" and not _g("R4"),
+		"Geist": rid == "spukhaus_keller" and not _g("R6"),   # flieht bei KELL_GST_0290
 		"SuperSiegfried": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"Fledermann": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"WonderWilma": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
@@ -1153,10 +1154,21 @@ func _zombies_zurueck() -> void:
 func _genre_tuer() -> void:
 	await _szene(["W4_KELL_MAX_0210", "W4_KELL_NAR_0220", "W4_KELL_MAX_0230", "W4_KELL_SOH_0240",
 		"W4_KELL_SMU_0250", "W4_KELL_MAX_0260", "W4_KELL_NAR_0270", "W4_KELL_VAT_0280", "W4_KELL_GST_0290",
-		"W4_KELL_MAX_0300", "W4_KELL_VAT_0310", "W4_KELL_MAX_0320", "W4_KELL_VAT_0330"])
+		_geist_flucht, "W4_KELL_MAX_0300", "W4_KELL_VAT_0310", "W4_KELL_MAX_0320", "W4_KELL_VAT_0330"])
 	Zustand.loese("R6")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
+
+
+## Der Geist flieht (KELL_GST_0290) von Max weg durch die Wand und bleibt danach fort (Flucht-Pose aus
+## Bogen W4-T05, Schleife „flucht“).
+func _geist_flucht() -> void:
+	var g = C.get_character("Geist")
+	if not g is CQFigur or not g.is_inside_tree():
+		return
+	var ziel_x := -80.0 if C.player.position.x > g.position.x else 720.0
+	await g.laufen_zu(Vector2(ziel_x, g.position.y - 20.0), 260.0, "flucht")
+	Spiel.figur_hier("Geist", false)
 
 
 ## Laken im Keller: nur ein Gag, das echte Bettlaken wirft der Fledermann.
