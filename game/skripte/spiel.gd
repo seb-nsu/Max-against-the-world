@@ -244,7 +244,13 @@ func sagen(kuerzel: String, zeile: String) -> void:
 		Klang.zeile(kuerzel, b, tr(b))
 		if not blase_zeigen(zeile, b):
 			ohne_text.append(b)
+			# Mund bewegt sich auch ohne Sprechblase (Review 21.11., R5-EXT-02)
+			var redner: CQFigur = c if c is CQFigur and c.is_inside_tree() else null
+			if redner:
+				redner.mund_ohne_text()
 			await Klang.stimme_abwarten()
+			if is_instance_valid(redner):
+				redner.mund_ohne_text_ende()
 			continue
 		if is_instance_valid(quelle):
 			await _objekt_sagt(kuerzel, quelle, blasen_text(zeile, b))

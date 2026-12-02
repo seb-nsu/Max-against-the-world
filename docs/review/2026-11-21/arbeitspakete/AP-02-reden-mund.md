@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | PR offen (Stichprobe und Entscheidung Stufe 1 bei Sebastian) |
+| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -71,6 +71,16 @@ In Welt 2 reden alle 21 Menschen über den Wechsel ganzer Posen statt über den 
 
 - Rede-Gesten-Tabellen werden in `tools/` erzeugt; nicht von Hand in `game/daten/` ändern.
 - Screenshot-Referenzen betroffener Räume unter Linux neu aufnehmen.
+
+## Umsetzung (2. Dezember 2026)
+
+- R5-AN-11, R5-AN-12, R5-AN-13: `tools/reden_mund.py` baut `talk` für 32 Figuren aus dem Ruhebild plus Mund aus `talk_alt`; altes Reden als `reden_pose`. Bewegte Fläche beim Reden vorher 24 bis 107 %, nachher 0,1 bis 18 % (`belege/an-a/reden_nach_ap02.csv`, gemessen mit `an-a_messen.py`). Philosophs Fass bleibt stehen (0,5 %). Tiro und Zeremonienmeister reden von der Seite.
+- Redegesten: `tools/reden_gesten.py` wählt 51 Zeilen in Welt 1 und 67 in Welt 2 (`reden_pose`, `statt_talk`), läuft in `alles_pruefen.py` und der CI mit `--pruefen`.
+- R5-EXT-01: `CQFigur._mund_schliessen` nimmt die Länge aus `Klang.stimme_zu()`. R5-EXT-02: bei „Untertitel aus“ bewegt die Figur den Mund, solange die Aufnahme läuft (`mund_ohne_text`). Beides in `game/tests/schalter.gd` geprüft.
+- R5-AN-60: `tools/figuren/smaugi/schniefen_schatten.py` gibt den flachen Schniefen-Bildern die Schatten des Stands.
+- R5-AN-17: Die schwarze Katze spricht im Skript nicht und bekommt bewusst keinen Mund. Piepsi hat keinen Mund; bei seinen Piep-Zeilen 0100 und 0240 läuft `piepen` als Redebewegung (0060 und 0170 hatten schon eine Geste).
+- Offen (`offene-punkte.md`, „Reste aus AP-02“): Gollo `ringschachtel`, Smaugis kleiner Mund, Stufe 1.
+- Ohne Mund-Umbau: Opa, Toadi, Stabmacher, Hofkater, Sobek (Gründe im Kopf von `tools/reden_mund.py`).
 
 ## Belege und Quellen
 

@@ -46,7 +46,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | --- | --- | --- | ---: | ---: | --- | --- |
 | [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | PR offen |
 | [AP-01](AP-01-pixel-ein-kater.md) | Pixel: ein Kater statt zwei (Reden, Ruhe, Gesten aus einer Zeichnung) | 1 | 3 | 0 | 0 € | PR offen |
-| [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | offen |
+| [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | PR offen |
 | [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | offen |
 | [AP-04](AP-04-figurenposition-abgleichen.md) | Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete) | 1 (klein, vor AP-09 bis AP-12) | 9 | **2** | 0 € | offen |
 | [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | offen |

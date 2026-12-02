@@ -135,11 +135,18 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 | Toadi, Ankunft in Welt 1 | Wartet rechts außerhalb des Bildes und gleitet bei „Hilfe! Hilfe! Ein Held!“ (0100) zu seinem Platz; Max schaut erst nach links und dreht sich bei 0110 zu ihm um (Sebastian, 13. November 2026) | Rennen (8 Bilder, steht in `grafik/welt-1.md`), Keuchen (0120), Zeigen auf Max (fehlt noch in der Animationstabelle) |
 | Opa | Ein Standbild für alle Bewegungen, Atmen und Reden per Rig, Gehen per Code | Eigene Posen, Gang |
 | Pixel | Sitzen, Schlafpose, Gehen auf vier Beinen per Code (Stand- und Schwungphase); Aufstehen nur als Überblendung, weil eine Aufsteh-Animation fehlt (Sebastian, 12. November 2026) | Aufstehen und Hinlegen als echte Animation, Gang prüfen |
-| Lippen | Mund bewegt sich nur so lange, wie der Satz geschätzt dauert; mit Aufnahmen nach deren Länge | Mit Vertonung abgleichen |
+| Lippen | Mund bewegt sich so lange, wie der Satz geschätzt dauert; mit Aufnahme genau so lange wie die Datei (`Klang.stimme_zu`), auch bei „Untertitel aus“ (AP-02, R5-EXT-01/02, Test in `schalter.gd`) | Stufe 1 (Mund nach Lautstärke je Aufnahme) mit der Vertonung, siehe unten |
 | Zapp-O-Mat | Sieben Zustände als Bildreihe | Übergänge prüfen |
 | Humbert, Gollo, Zauberstabmacher, Minka, Toadi, Alwin, Schmied, Rotkäppchen, Waldemar, Grimmzahn, Goblin 1 und 2 | Atmen (4 Bilder) und Reden mit Kopfnicken (4 Bilder) per Rig aus dem Standbild; Gehen = Atmen. **Minka (15. November 2026): Gehen aus 16 gemalten Bildern (8 Schlüsselbilder, 8 Zwischenbilder, je von Gemini, nahe/ferne Beine getauscht), 66 ms je Bild; Quelle `E:\Game Engine\Grafiken\assets\runde2\W1-B42_minka_gehen_g_kombi.png`. Später verbessern: Bild 10 hat graue Hüften, Bewegung noch leicht ruckig.** | Mund beim Reden, echtes Gehen (Humbert in den Keller), Szenen-Animationen |
 | Huhn, Schwan, Schmiede-Ziege, XXL-Ziege, Pixel als Ziege | Atmen per Rig, Reden als Kopfwippen um einen Pixel (Drehen gab bei Tieren Nähte); Gehen = Atmen; Pixel im Ziegenfell lädt jetzt sein eigenes Bild (`welt_1.gd`, `CQFigur.grafik_laden(variante)`) | Gehen auf vier Beinen für die Ziegen und Pixel als Ziege; das Huhn sitzt mit eigenem Korb, der Korb im Taverne-Hintergrund ist doppelt |
 | Übrige Figuren (Welt 1 bis 4) | Noch Platzhalter; jede neue Figur bekommt beim Einbau dasselbe Grundpaket (Atmen, Reden) | Animationen von Grund auf |
+
+### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
+
+- **Gollo `ringschachtel`** (AP-02, Kandidat Durchgang B): Die Ruhe-Schleife in der Taverne bewegt den ganzen Körper (Ducken bis zur Hocke). Nur Kopf und Arme zu bewegen braucht neu gemalte Bilder; per Code nicht sauber machbar. Mit dem Aseprite- oder Gemini-Durchgang.
+- **Smaugi redet fast ohne Mund** (R5-AN-11): Ihr `talk_alt` zeigt in allen Bildern dasselbe kleine „o“; der neue Mund-Talk ändert nur 0,1 % der Fläche. Bei ihren Schniefen-Zeilen läuft `schniefen`. Für mehr Mund braucht sie zwei gemalte Mundbilder (halb, offen).
+- **Stufe 1 der Lippensynchronisierung** (Review 21.11., Kapitel 3.4 der externen Quellen): Mund nach der Lautstärke-Kurve jeder Aufnahme (`mund: {zu, halb, weit}` je Figur). Vorbereitet ist nur die Länge; die Kurve lohnt erst mit echten Aufnahmen. Entscheidung bei Sebastian.
+- **Erneuter Lauf von `tools/gesten_einbau.py`** für eine der 32 Figuren aus `tools/reden_mund.py` legt die Mund-Schleife wieder als `talk_alt` ab; danach `tools/reden_mund.py <figur>` laufen lassen.
 
 ## Welt 3 nach dem Review (21. November 2026)
 

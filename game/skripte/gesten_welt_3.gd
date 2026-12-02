@@ -76,7 +76,9 @@ const ZEILE := {
 	"W3_PIEP_KAL_0040": ["KAL", "entsetzt", "mit"],           # starrt auf die Pfütze
 	"W3_PIEP_NAR_0050": ["PIE", "hochfahren", "vor"],
 	"W3_PIEP_PIE_0060": ["PIE", "piepen", "mit"],
+	"W3_PIEP_PIE_0100": ["PIE", "piepen", "statt_talk"],     # Piepsi hat keinen Mund: Piepen ist sein Reden (R5-AN-17)
 	"W3_PIEP_PIE_0170": ["PIE", "drucken", "vor"],
+	"W3_PIEP_PIE_0240": ["PIE", "piepen", "statt_talk"],
 	"W3_PIEP_KAL_0190": ["KAL", "tabelle", "vor"],            # sortiert dreimal um
 	"W3_PIEP_KAL_0210": ["KAL", "fluestern", "statt_talk"],
 	"W3_ENDE_KAL_0030": ["KAL", "jubel", "mit"],              # am Terminal, aufgeregt

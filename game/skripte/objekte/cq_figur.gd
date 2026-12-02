@@ -14,7 +14,8 @@ extends PopochiuCharacter
 
 
 ## Ohne Sprachaufnahme bewegt sich der Mund so lange, wie der Satz gesprochen etwa dauert; danach
-## steht die Figur still, bis der Text weggeklickt ist. Mit Aufnahme bestimmt deren Länge.
+## steht die Figur still, bis der Text weggeklickt ist. Mit Aufnahme bestimmt deren Länge
+## (Klang.stimme_zu, dieselbe Datei, die Klang.zeile abspielt; Review 21.11., R5-EXT-01).
 const ZEICHEN_JE_SEKUNDE := 14.0
 const REDEN_MINDESTENS := 0.6
 
@@ -40,7 +41,7 @@ func say(dialog: String, params: Variant = null) -> void:
 	if not Engine.is_editor_hint() and self != C.player and is_instance_valid(C.player) 			and C.player.get_parent() == get_parent() and blick_fest.is_empty():
 		schauen_zu(C.player.global_position.x)
 	if not Engine.is_editor_hint() and is_inside_tree() and not PopochiuUtils.e.cutscene_skipped:
-		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)))
+		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)), dialog)
 	# Eine Warte-Geste (Kulisse) bricht ab, sobald die Figur spricht
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
@@ -62,13 +63,35 @@ static func redezeit(text: String) -> float:
 	return maxf(REDEN_MINDESTENS, rein.strip_edges().length() / ZEICHEN_JE_SEKUNDE)
 
 
-func _mund_schliessen(nr: int, sekunden: float) -> void:
-	var vo := _get_vo_cue(emotion)
-	var cue = PopochiuUtils.a.get(vo) if not vo.is_empty() else null
-	if cue and cue.audio:
-		sekunden = cue.audio.get_length()  # eingesprochen: so lange wie die Aufnahme
+func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
+	var aufnahme: AudioStream = Klang.stimme_zu(schluessel) if not schluessel.is_empty() else null
+	if aufnahme != null and aufnahme.get_length() > 0.0:
+		sekunden = aufnahme.get_length()  # eingesprochen: so lange wie die Aufnahme
 	await get_tree().create_timer(sekunden).timeout
 	if nr == _satz_nr and is_talking and is_instance_valid(self):
+		_play_idle()
+
+
+## Untertitel aus und Aufnahme vorhanden: Es gibt keine Sprechblase (also kein say()), die Figur
+## bewegt trotzdem den Mund, solange die Aufnahme läuft (Review 21.11., R5-EXT-02). Spiel.sagen ruft
+## mund_ohne_text() vor Klang.stimme_abwarten() und mund_ohne_text_ende() danach.
+var redet_ohne_text := false
+
+
+func mund_ohne_text() -> void:
+	_satz_nr += 1
+	if self != C.player and is_instance_valid(C.player) and C.player.get_parent() == get_parent() \
+			and blick_fest.is_empty():
+		schauen_zu(C.player.global_position.x)
+	if geste_laeuft and _geste_unterbrechbar:
+		geste_ende()
+	redet_ohne_text = true
+	_play_talk()
+
+
+func mund_ohne_text_ende() -> void:
+	redet_ohne_text = false
+	if is_instance_valid(self) and not is_talking and not is_moving and not geste_laeuft:
 		_play_idle()
 
 

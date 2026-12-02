@@ -86,6 +86,13 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Reden in der Haltung, in der die Figur gerade ist.** Steht Pixel, redet er mit `talk_stehen`; vorher sprang er für jeden Satz ins Sitzen (7 Wechsel in 90 s, im Film nachher keiner mehr).
 - Umbauten eines fertigen Sheets immer aus einer eingefrorenen Kopie (`sheet_vor_ap01.png`) rechnen, damit das Skript beliebig oft laufen kann.
 
+### Nachtrag 2.12. (AP-02): Mund statt Pose
+
+- **Mund-Schleifen lagen schon im Sheet.** 32 Figuren der Welten 1 und 2 redeten mit Ganzkörper-Posen (46 bis 107 % der Fläche bewegt), obwohl `talk_alt` eine Mund-Schleife hatte. `tools/reden_mund.py` setzt nur die Stelle, an der sich die `talk_alt`-Bilder unterscheiden, auf das Ruhebild: jetzt 0,1 bis 18 %. Das alte Reden bleibt als `reden_pose` und kommt über `tools/reden_gesten.py` an jede fünfte Zeile (Ausrufe zuerst), wie Max' Regel vom 17.11.
+- **„Wo sich die Bilder unterscheiden“ reicht nicht, wenn die Quelle Bild für Bild neu gezeichnet ist.** Bei Philosoph (Fass wackelt), Smaugi (Naht im zweiten Bild), Archimedes, Waldemar und Fächerwedler war die Fläche fast die ganze Figur. Dort ein festes Mundfeld setzen und jedes Bild für sich ausrichten. Vorher immer die erkannte Fläche je Figur ausgeben lassen und die großen ansehen.
+- **Flache Bilder sehen „heller“ aus, ohne andere Farben zu haben.** Smaugis `schniefen` nutzte nur Farben des Stands, aber ohne Schatten und dunkle Kontur. Abhilfe: Schattenfarbe des Stands dorthin übertragen, wo die Pose gleich ist; wo sie abweicht (Kopf), entstehen sonst Geisterbilder.
+- **Mundlänge aus derselben Datei, die spielt.** Popochius Sprach-Cues waren nie belegt, der Mund richtete sich darum nie nach der Aufnahme. Jetzt fragt `_mund_schliessen` `Klang.stimme_zu()`; ein Test mit einer stillen WAV-Datei bekannter Länge prüft das (Achtung: `AudioStreamWAV` ist ohne Angabe 8 Bit, die Länge verdoppelt sich sonst).
+
 ## 2. Wie wird eine saubere Struktur gehalten?
 
 - **Besitzerregel aus `00-aufbau.md` gilt auch für Grafik-Listen.** Es gab zeitweise `welt-2-offen.md`, `welt-1-offen.md`, `00-offen-prolog-welt-1-welt-2.md`, eine ältere Kopie auf Sebastians Rechner und ein Artifact mit „benötigten Bildern“. Sebastian: „ein reines Chaos, wo welche Prompts stehen.“ Künftig: **eine** Gesamtliste je Abschnitt (Vorbild `grafik/status-alle-shots.md`), andere Listen verweisen nur darauf.

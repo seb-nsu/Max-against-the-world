@@ -93,15 +93,37 @@ func _durchlauf(einst) -> void:
 	S.ohne_text.clear()
 	var blase := _blase()
 	var gezeigt := [false]
-	var merker := func(): gezeigt[0] = gezeigt[0] or blase.modulate.a > 0.0
+	var redet := [false]
+	var max_figur = S.figur("MAX")
+	var merker := func():
+		gezeigt[0] = gezeigt[0] or blase.modulate.a > 0.0
+		redet[0] = redet[0] or (is_instance_valid(max_figur) and max_figur.redet_ohne_text
+			and max_figur.current_animation == max_figur.talk_animation)
 	process_frame.connect(merker)
 	await S.sagen("MAX", ZEILE)
 	process_frame.disconnect(merker)
 	_pruefe(S.ohne_text == [ZEILE] and not gezeigt[0], "Untertitel aus: Die Zeile läuft ohne Sprechblase")
+	_pruefe(redet[0],
+		"Untertitel aus: Max bewegt trotzdem den Mund (R5-EXT-02)")
+	_pruefe(is_instance_valid(max_figur) and not max_figur.redet_ohne_text,
+		"Danach steht Max wieder still")
 	_pruefe(not K._stimme.playing, "Danach ist die Aufnahme zu Ende")
 	einst.setze("untertitel", true)
 	var text: String = await _echte_blase(S, "MAX", ZEILE)
 	_pruefe(text == tr(ZEILE) and S.ohne_text == [ZEILE], "Untertitel an: Der Text steht in der Sprechblase")
+	# R5-EXT-01: Der Mund läuft so lange wie die Aufnahme, nicht so lange wie die geschätzte Redezeit
+	var lang := AudioStreamWAV.new()
+	lang.mix_rate = 22050
+	lang.format = AudioStreamWAV.FORMAT_16_BITS
+	var sekunden: float = maxf(1.0, max_figur.redezeit(tr(ZEILE)) - 2.0)  # kürzer als geschätzt
+	var stille := PackedByteArray()
+	stille.resize(int(lang.mix_rate * sekunden) * 2)
+	lang.data = stille
+	K.probe_stimmen[ZEILE] = lang
+	var dauer: float = await _mund_dauer(S, max_figur, "MAX", ZEILE)
+	_pruefe(absf(dauer - sekunden) < 0.25,
+		"Mund läuft so lange wie die Aufnahme (%.2f s, Aufnahme %.2f s) (R5-EXT-01)" % [dauer, sekunden])
+	K.probe_stimmen[ZEILE] = probe
 
 	print("Farbenblind-Hilfe")
 	_pruefe(F.mit_sprecher("Opa", "Hallo.") == "Hallo." and F.farbsymbol("rot") == ""
@@ -165,6 +187,25 @@ func _echte_blase(S, kuerzel: String, zeile: String) -> String:
 	await _warte_bis(func(): return fertig[0], 5.0)
 	_pruefe(fertig[0], "Sprechblase „%s“ lässt sich wegklicken" % zeile)
 	return text
+
+
+## Wie lange bewegt die Figur bei einer echten Sprechblase den Mund? Danach wie ein Klick weiter.
+func _mund_dauer(S, figur, kuerzel: String, zeile: String) -> float:
+	var blase := _blase()
+	var fertig := [false]
+	var lauf := func():
+		await S.sagen(kuerzel, zeile)
+		fertig[0] = true
+	lauf.call()
+	await _warte_bis(func(): return figur.current_animation == figur.talk_animation, 5.0)
+	var start := Time.get_ticks_msec()
+	await _warte_bis(func(): return figur.current_animation != figur.talk_animation, 10.0)
+	var dauer := (Time.get_ticks_msec() - start) / 1000.0
+	blase.stop()
+	await create_timer(0.3).timeout
+	blase.disappear()
+	await _warte_bis(func(): return fertig[0], 5.0)
+	return dauer
 
 
 ## Popochius Sprechblase über der Figur
