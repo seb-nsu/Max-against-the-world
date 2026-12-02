@@ -81,9 +81,10 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
 - **Finaltag (R5-W2-41):** neuer Schalter `W2_FINALTAG`; Ramses, Fächerwedler, Archimedes und Cicero stehen ab Beginn im Stadion (`_wettkampf()`, Cicero-Plan). Steht Max auf dem Platz einer dazukommenden Figur, rückt sie zur Seite.
 - **Würfe (R5-W2-42):** `_mit_wuerfen()` setzt vor die Wurfzeilen einen Flug des Gegenstands (Bogen mit Drehung, Bild aus `grafik/gegenstaende/`, Richtung nach Max' Blick). Der Speer hat noch kein Bild und bleibt bei der Wurfgeste.
 - **Kamera (GD-W2-06):** über die Sprecher-Kamera aus AP-10 Teil 2 (`Spiel._sprecher_zeigen`, unsichtbare Sprecher werden übergangen).
+- **Steinmetz (R5-W2-03):** Steinblock als Vordergrund-Teil vor ihm (`grafik/props/steinblock_steinmetz.png`, Layout `nil_delta.vordergrund.steinblock`); der Meißel trifft die obere Ecke. Quelle: ein Gemini-Bild (Nano Banana 2.1, 1K, etwa 0,04 $) mit dem Raum-Ausschnitt als Stilvorlage, Original `E:\Game Engine\Grafiken\assets\props\steinblock_steinmetz_v01.png`; Magenta freigestellt, auf 58×104 verkleinert, 24 Farben.
 - Tests: `welt_2_anspiel.gd` 108/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Parade und Abschied (R5-W2-51), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Steinmetz-Stein (R5-W2-03), Sobek als Gefolge (R5-W2-09), ungenutzte Gesten (R5-AN-14), Speer-Bild.
+**Offen für Teil 2:** Parade und Abschied (R5-W2-51), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Sobek als Gefolge (R5-W2-09; die vorgeschlagene Zeile „Komm mit …“ ist eine Textänderung und wartet auf Sebastian), ungenutzte Gesten (R5-AN-14), Speer-Bild.
 
 ## Belege und Quellen
 

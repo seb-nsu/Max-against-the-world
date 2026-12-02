@@ -63,6 +63,7 @@ nil_delta:
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [75, 222], skala: 0.85, schatten: false}   # Krokodil-Fähre im Wasser hinter dem Steg (Seile abgeschnitten, sonst über der Tafel)
     bauplan: {bild: res://grafik/props/bauplan_pyramide.png, pos: [980, 247], schatten: false}
+    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 264}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
   alias:
     papyrus_aus_dem_schilf: papyrusblatt
     weizenfeld: weizenfeld_mit_handabdruck

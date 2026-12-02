@@ -107,6 +107,16 @@
       247
      ],
      "schatten": false
+    },
+    "steinblock": {
+     "bild": "res://grafik/props/steinblock_steinmetz.png",
+     "rect": [
+      684,
+      162,
+      58,
+      104
+     ],
+     "baseline": 264
     }
    },
    "effekte": [
