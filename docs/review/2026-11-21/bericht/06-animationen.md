@@ -7,7 +7,7 @@
 Sebastians Vorgabe: nicht nur Einbau und Sinn prüfen, sondern auch, ob eine Animation ruckelt, rund läuft oder sonstige Schwächen hat, und zwar bei allen Arten, nicht nur beim Gehen. Dafür gab es zwei eigene Durchgänge neben den Welt-Prüfern:
 
 - **Durchgang A** liest den Bestand aus den Dateien: jede Animation jeder Figur mit Bildzahl, Dauer, Schleifennaht (letztes gegen erstes Bild), Sprüngen zwischen den Bildern und Größenwechseln.
-- **Durchgang B** sieht Animationen im laufenden Spiel in Spieltempo an, als Film und in Zeitlupe: Einbau, Tempo gegen Schrittweite, Übergänge, Blickrichtung, und ob sie an der richtigen Stelle der Handlung läuft. Er hat 49 Szenen mit 86 Animationen aller Arten geschafft, nicht alle; was offen blieb, steht unter „Nicht geprüft (Durchgang B)“.
+- **Durchgang B** sieht Animationen im laufenden Spiel in Spieltempo an, als Film und in Zeitlupe: Einbau, Tempo gegen Schrittweite, Übergänge, Blickrichtung, und ob sie an der richtigen Stelle der Handlung läuft. In zwei Teilen hat er 79 Szenen mit 129 Animationen aller Arten gesehen, darunter die Schlüsselszenen jeder Welt (Ankunft, Rätsel-Handlungen, Welt-Ende, Zwischenspiele). Der kleine Rest steht unter „Nicht geprüft (Durchgang B)“.
 
 Was die Welt-Prüfer zu den Animationen ihrer Welt notiert haben, steht in den Kapiteln der Welten im Abschnitt „Animationen“. Was fertige Pakete und Werkzeuge von außen bringen könnten, steht im Kapitel [Externe Quellen und Werkzeuge](12-externe-quellen.md).
 
@@ -28,7 +28,7 @@ Was die Welt-Prüfer zu den Animationen ihrer Welt notiert haben, steht in den K
 
 Ambiente, 93 genutzte Streifen: 79 laufen rund, 12 sind brauchbar, einer ist schwach, einer ein Standbild.
 
-**Wie das zu lesen ist:** „Brauchbar“ heißt bei den Gesten meist: zwei bis vier Posenbilder (Stand, Zwischenpose, Pose) ohne weiche Übergänge. Das trifft 145 von 192 Gesten. Sie ruckeln nicht im engen Sinn, sie schalten um. Die Gänge der Menschen aus Meshy-Clip und Teile-Rig laufen rund; schwach sind die Gänge, die aus Stand-Bildern gebaut sind, und die der Tiere. Durchgang A sieht nur Einzelbilder und Messwerte; ob etwas im Spieltempo wirklich ruckelt oder rutscht, hat Durchgang B für 86 Animationen am laufenden Spiel entschieden.
+**Wie das zu lesen ist:** „Brauchbar“ heißt bei den Gesten meist: zwei bis vier Posenbilder (Stand, Zwischenpose, Pose) ohne weiche Übergänge. Das trifft 145 von 192 Gesten. Sie ruckeln nicht im engen Sinn, sie schalten um. Die Gänge der Menschen aus Meshy-Clip und Teile-Rig laufen rund; schwach sind die Gänge, die aus Stand-Bildern gebaut sind, und die der Tiere. Durchgang A sieht nur Einzelbilder und Messwerte; ob etwas im Spieltempo wirklich ruckelt oder rutscht, hat Durchgang B für 129 Animationen am laufenden Spiel entschieden.
 
 **Die wichtigsten Funde aus den Dateien:**
 
@@ -41,29 +41,33 @@ Ambiente, 93 genutzte Streifen: 79 laufen rund, 12 sind brauchbar, einer ist sch
 
 Die Rangliste weiter unten nennt die zwanzig Animationen, deren Verbesserung am meisten bringt, mit dem, was jeweils gebraucht wird. Mehrere der vorderen Plätze brauchen keine neue Grafik: Pixels Reden und Stehen aus einem Bild, das Reden in Welt 2 über die vorhandene Mund-Schleife, die Gang-Tempi über Zahlen im Code, und die fertigen, nie gerufenen Bewegungen einsetzen.
 
-**Urteil im laufenden Spiel (Durchgang B), 86 Animationen in 49 Szenen:**
+**Urteil im laufenden Spiel (Durchgang B), 129 Animationen in 79 Szenen:**
 
 | Art | geprüft | läuft rund | brauchbar | schwach |
 | --- | ---: | ---: | ---: | ---: |
-| Gang und Lauf | 16 | 9 | 5 | 2 |
-| Stehen, Ruhe-Schleifen | 20 | 15 | 4 | 1 |
-| Reden | 10 | 4 | 2 | 4 |
-| Gesten, Posenfolgen | 19 | 10 | 5 | 4 |
-| Sonderbewegungen (Sprung, Fall, Abschalten) | 4 | 1 | 2 | 1 |
-| Verwandlungen, Effekte | 9 | 7 | 0 | 2 |
-| Bewegte Requisiten | 2 | 2 | 0 | 0 |
-| Zwischensequenzen, Übergänge | 6 | 1 | 2 | 3 |
-| **Summe** | **86** | **49** | **20** | **17** |
+| Gang und Lauf | 22 | 13 | 6 | 3 |
+| Stehen, Ruhe-Schleifen | 26 | 19 | 5 | 2 |
+| Reden | 11 | 4 | 2 | 5 |
+| Gesten, Posenfolgen | 37 | 17 | 8 | 12 |
+| Sonderbewegungen (Sprung, Fall, Abschalten) | 6 | 1 | 2 | 3 |
+| Verwandlungen, Effekte | 14 | 8 | 0 | 6 |
+| Bewegte Requisiten | 4 | 3 | 1 | 0 |
+| Zwischensequenzen, Übergänge | 9 | 1 | 3 | 5 |
+| **Summe** | **129** | **66** | **27** | **36** |
+
+„Schwach“ heißt hier: fällt beim Spielen auf. Bei 25 der 36 liegt es am Einbau (Ort, Zeitpunkt, Verdeckung) und nicht an den Bildern.
 
 **Was Durchgang B zu Sebastians Fragen sagt:**
 
-- **Ruckeln:** Das Spiel selbst ruckelt nicht; Gänge, Kamerafahrten und Tweens laufen in Zeitlupe gleichmäßig. Ruck entsteht an zwei Stellen: bei zu wenigen Bildern (Fächerwedler mit drei Bildern, R5-AN-61; Pixels Aufwachen und Sprung; das Abschalten von M.U.T.T.I. in einer halben Sekunde, R5-AN-66) und bei hartem Zustandswechsel (Ziegen und Bohnenranke stehen von einem Bild zum nächsten da, R5-AN-58, R5-AN-59).
+- **Ruckeln:** Das Spiel selbst ruckelt nicht; Gänge, Kamerafahrten und Tweens laufen in Zeitlupe gleichmäßig, auch in den nachgeholten Szenen. Ruck entsteht an zwei Stellen: bei zu wenigen Bildern (Fächerwedler mit drei Bildern, R5-AN-61; Pixels Aufwachen und Sprung; das Abschalten von M.U.T.T.I. in einer halben Sekunde, R5-AN-66; der Goblin mit der Spitzhacke) und bei hartem Zustandswechsel (Ziegen und Bohnenranke stehen von einem Bild zum nächsten da, R5-AN-58, R5-AN-59; Bernd und das Schloss in Kammer 3, R5-AN-71).
 - **Rundlauf:** Keine Schleife mit sichtbarer Naht. Die Ruhe-Schleifen aller Nebenfiguren laufen aber im selben Takt, in vollen Räumen atmet der ganze Raum gleichzeitig (R5-AN-57).
-- **Rutschende Füße:** Bei Max, Opa, Pixel, Hofkater, Leonidas und dem Klon passen Schritt und Weg. Der Fährmann gleitet leicht (R5-AN-62), der Hausmeister in Welt 3 gleitet ganz ohne Schritte durch Max hindurch (R5-AN-65). Fünf Verdachtsfälle aus Durchgang A sind im Spiel nicht nachgeprüft (Humbert, Waldemar, Rotkäppchen, XXL-Ziege, Minka).
-- **Übergänge:** Stand, Geste, Stand ist bei Max sauber. Die auffälligste Schwäche im Spiel ist Pixels Wechsel zwischen Reden und Ruhe (R5-AN-52). In Welt 2 wirkt das Reden über Posenwechsel als Umschalten, nicht als Sprechen (bestätigt R5-AN-11).
-- **Einbau:** Neun der 17 schwachen Stellen liegen am Einbau und nicht an den Bildern: Die Bewegung läuft am falschen Ort, zur falschen Zeit oder verdeckt. Max steht in „Opas Auftrag“ 130 Sekunden mit dem Rücken zu Opa (R5-AN-51), Leonidas und die Schildkröte rennen erst los, wenn der Stadionlauf vorbei ist (R5-AN-63), der Ringwurf spielt hinter Max (R5-AN-56), Morphäus fängt 200 px neben Pixel ins Leere (R5-AN-64).
+- **Rutschende Füße:** Bei Max, Opa, Pixel, Hofkater, Leonidas, dem Klon und Rotkäppchen passen Schritt und Weg. Minka gleitet sichtbar (R5-AN-74, bestätigt R5-AN-07 und R5-AN-09), Waldemar trippelt und geht beim Abgang frei in der Luft (R5-AN-79), der Fährmann gleitet leicht (R5-AN-62), der Hausmeister in Welt 3 gleitet ganz ohne Schritte durch Max hindurch (R5-AN-65). Der Verdacht aus Durchgang A gegen die XXL-Ziege hat sich im Spiel nicht bestätigt, bei Humbert ist der Weg zu kurz für ein Urteil.
+- **Übergänge:** Stand, Geste, Stand ist bei Max sauber. Die auffälligste Schwäche im Spiel ist Pixels Wechsel zwischen Reden und Ruhe (R5-AN-52). In Welt 2 wirkt das Reden über Posenwechsel als Umschalten, nicht als Sprechen (bestätigt R5-AN-11). Humbert und Minka springen vor dem Verschwinden für einen Moment in die Ruhepose zurück (R5-AN-73, R5-AN-74).
+- **Zeitpunkt:** Das häufigste Muster der nachgeholten Szenen: Die Geste läuft vor der Zeile ab, und während der Text die Bewegung beschreibt, steht die Figur schon wieder (Melken, R5-AN-76; Zeitlupe im Turm, R5-AN-72; Pixels Haare, R5-AN-77). Umgekehrt wechselt in den Kammern 2 und 3 und im Kern das Bild erst nach dem ganzen Text (R5-AN-71).
+- **Ort und Verdeckung:** Max steht in „Opas Auftrag“ 130 Sekunden mit dem Rücken zu Opa (R5-AN-51), Leonidas und die Schildkröte rennen erst los, wenn der Stadionlauf vorbei ist (R5-AN-63), der Ringwurf spielt hinter Max (R5-AN-56), Speer und Diskus am Finaltag gehen in Leonidas hinein, ein Geschoss fliegt nicht (R5-AN-68), beim Melken stehen zwei Ziegen übereinander (R5-AN-76), und die Effekte der Belohnungsszene im Zwischenspiel laufen 30 px groß am Bildrand, wo niemand hinsieht (R5-AN-69).
+- **Übergänge zwischen den Welten:** Die Kreisblende am Welt-Ende öffnet sich auf die Szene, die man gerade verlässt, statt sich zu schließen (R5-AN-78, in allen drei Welten).
 
-R5-AN-52 und R5-AN-62 bestätigen im Spiel, was Durchgang A an den Dateien gemessen hat (R5-AN-01, R5-AN-09); sie sind als eigene Kennungen geführt, weil sie den Einbau beschreiben.
+R5-AN-52, R5-AN-62 und R5-AN-74 bestätigen im Spiel, was Durchgang A an den Dateien gemessen hat (R5-AN-01, R5-AN-07, R5-AN-09); sie sind als eigene Kennungen geführt, weil sie den Einbau beschreiben.
 
 ## Das Gesamtbild aus den Welt-Durchgängen
 
@@ -388,32 +392,37 @@ Außer Konkurrenz, weil es keine Grafik braucht: die fertigen, nie gerufenen Bew
 - Ab der Agora (Welt 2) war der Container schneller: Filme in Tempo 1 mit 12 Bildern/s hatten dort gleichmäßige Abstände (Median 0,093 bis 0,095 s, höchstens zwei Ausreißer je Film). Gesprächs- und Rätselszenen sind ab da in Tempo 1 gefilmt, Gänge weiter in Zeitlupe.
 - Je Szene ein Kontaktbogen aus Einzelbildern (angesehen) und, wo es etwas zu zeigen gibt, ein GIF als Ausschnitt unter `belege/an-b/`.
 - Urteil je Animation: **rund** (gleichmäßig, keine Sprünge, Übergänge sauber), **brauchbar** (läuft, kleine Schwäche, fällt beim Spielen kaum auf), **schwach** (fällt auf; mit GIF belegt).
+- **Teil 2:** Gesprächs- und Rätselszenen in Tempo 1 mit 12 Bildern/s, Gänge in Zeitlupe (0,25 oder 0,5). Ausgangslagen sind die Kontrollpunkte der Welt-Prüfer; wo ein Gespräch nach dem Laden hängt (R5-W1-34), wurde vom letzten Stand davor mit echten Klicks hingespielt (Taverne ab `w01`, Brücke ab `w15`/`w23`). Im Code ausgelöst wurde nichts außer der dritten Umgehung von `pr-w2` (Inventarleiste verschieben, damit ein Gegenstand außerhalb der Leiste anklickbar wird): zweimal für den Messbecher (W2-11), einmal für den Essigkrug (W2-13). Die Stände `c_…u` von `pr-w2` enthalten dessen Umgehungen 1 und 2 (Archimedes und Leonidas versetzt) bereits.
+- In den Zeilen von Teil 2 steht getrennt, wie die Bilder laufen und wie der Einbau wirkt (zum Beispiel „Geste brauchbar; Einbau schwach“). In die Zählung je Art geht wie in Teil 1 die Wirkung im Spiel ein.
 
 ### Ergebnis über alle Welten
 
-49 Szenen im laufenden Spiel angesehen (Prolog 17, Welt 1 12, Welt 2 10, Welt 3 10), darin 86 einzelne Animationen mit Urteil.
+79 Szenen im laufenden Spiel angesehen (Prolog 17, Welt 1 25, Welt 2 17, Welt 3 20; davon 30 in Teil 2), darin 129 einzelne Animationen mit Urteil.
 
 #### Zählung je Art
 
 | Art | geprüft | rund | brauchbar | schwach | Schwach sind |
 | --- | --- | --- | --- | --- | --- |
-| Gang und Lauf | 16 | 9 | 5 | 2 | Ziegen über die Brücke (springen statt gehen), Abgang des Hausmeisters (gleitet) |
-| Stehen, Ruhe-Schleifen | 20 | 15 | 4 | 1 | Fächerwedler `faecheln` |
-| Reden | 10 | 4 | 2 | 4 | Pixel (sitzt/steht im Wechsel), Smaugi `schniefen` (Farbe), Ramses (zwei Posen, kein Mund), Philosoph (Fass flackert) |
-| Gesten, Posenfolgen | 19 | 10 | 5 | 4 | Pixel `aufwachen`, Toadi `auf_max_zeigen` (zu klein, am Rand), Gollo `ring_werfen` (verdeckt), Morphäus `fangen` (ins Leere) |
-| Sonderbewegungen (Sprung, Fall, Schweben, Abschalten) | 4 | 1 | 2 | 1 | Pixel `springen` auf die Werkbank |
-| Verwandlungen, Effekte | 9 | 7 | 0 | 2 | Bohnenranke (steht schlagartig), Ziegen-Verwandlung |
-| Bewegte Requisiten | 2 | 2 | 0 | 0 | – |
-| Zwischensequenzen, Übergänge | 6 | 1 | 2 | 3 | die drei Abreisen durch den Zapp-O-Mat |
-| **Summe** | **86** | **49** | **20** | **17** | |
+| Gang und Lauf | 22 | 13 | 6 | 3 | Ziegen über die Brücke (springen statt gehen), Abgang des Hausmeisters (gleitet), Minka (läuft unter dem Fell durch, Pfoten rutschen) |
+| Stehen, Ruhe-Schleifen | 26 | 19 | 5 | 2 | Fächerwedler `faecheln`, Goblin 1 `pickel` (zwei Posen) |
+| Reden | 11 | 4 | 2 | 5 | Pixel (sitzt/steht im Wechsel), Smaugi `schniefen` (Farbe), Ramses (zwei Posen, kein Mund), Philosoph (Fass flackert), Sphinx (redet ohne Bewegung) |
+| Gesten, Posenfolgen | 37 | 17 | 8 | 12 | Pixel `aufwachen`, Toadi `auf_max_zeigen` (zu klein, am Rand), Gollo `ring_werfen` (verdeckt), Morphäus `fangen` (ins Leere); Teil 2: Max `speer` und `diskus` (in Leonidas hinein, kein Geschoss), Beamter `stempeln` (verdeckt), Waldemar `fussbad` (verdeckt), Waldemar `musical` (außerhalb des Bildes), Max `melken` (zwei Ziegen), Pixel `haare` (fern der Kreuzung), Minka `putzen` (andere Zeichnung) |
+| Sonderbewegungen (Sprung, Fall, Schweben, Abschalten) | 6 | 1 | 2 | 3 | Pixel `springen` auf die Werkbank, Max `katapult` (Flug auf der Stelle), Max `zeitlupe` (vorbei vor dem Text) |
+| Verwandlungen, Effekte | 14 | 8 | 0 | 6 | Bohnenranke (steht schlagartig), Ziegen-Verwandlung, `effekt_verwandlung` und `effekt_staubwolke` im Zwischenspiel (30 px, abseits), Bernd und Schloss in Kammer 3 (weg in einem Bild), Energiezelle (glüht, während der Text sie kalt nennt) |
+| Bewegte Requisiten | 4 | 3 | 1 | 0 | – |
+| Zwischensequenzen, Übergänge | 9 | 1 | 3 | 5 | die drei Abreisen durch den Zapp-O-Mat, Kreisblende am Welt-Ende (öffnet statt zu schließen), Humberts Abgang (Geisterbild) |
+| **Summe** | **129** | **66** | **27** | **36** | |
 
-Gezählt ist je Figur und Animation einmal, auch wenn sie in mehreren Räumen lief (Max `walk` zählt einmal). „Schwach“ heißt hier: fällt beim Spielen auf. Bei neun der 17 liegt es am Einbau (Ort, Zeitpunkt, Verdeckung) und nicht an den Bildern.
+Gezählt ist je Figur und Animation einmal, auch wenn sie in mehreren Räumen lief (Max `walk` zählt einmal). „Schwach“ heißt hier: fällt beim Spielen auf. Bei 25 der 36 liegt es am Einbau (Ort, Zeitpunkt, Verdeckung) und nicht an den Bildern; in Teil 2 sind es 16 von 19. Teil 1 allein: 86 geprüft, 49 rund, 20 brauchbar, 17 schwach. Teil 2 allein: 43 geprüft, 17 rund, 7 brauchbar, 19 schwach. Teil 2 fällt schlechter aus, weil er die Rätsel-Auflösungen und Welt-Enden enthält, also die Stellen mit dem meisten Erzähltext.
+
+Jedes „schwach“ hat ein GIF unter `belege/an-b/`, mit einer Ausnahme: Die Sphinx hat keine Redebewegung, dort gibt es nichts Bewegtes zu zeigen (Film `sphinx2` im Lauf-Ordner).
 
 #### Ruckeln
 
 - **Das Spiel selbst ruckelt nicht.** In Zeitlupe gefilmt laufen Gänge, Kamerafahrten und Tweens gleichmäßig (Kamera am Dorfplatz 4 bis 5 px je Bild bei 25 Bildern/s, ohne Ausreißer). Wo ein Film stockte, lag es an der Aufnahme (Abschnitt „Wie geprüft wurde“).
 - **Ruck kommt aus zu wenigen Bildern.** Fächerwedler (3 Bilder für einen Weg von Kopf bis Boden), Pixel `aufwachen` (3 Bilder, Körper pumpt), Pixel `springen` (zwei Hopser), M.U.T.T.I. `herunterfahren` (3 Bilder in 0,5 s).
-- **Ruck kommt aus hartem Zustandswechsel.** Ziegen und Bohnenranke stehen von einem Bild zum nächsten da; Humbert taucht hinter der Theke auf.
+- **Ruck kommt aus hartem Zustandswechsel.** Ziegen und Bohnenranke stehen von einem Bild zum nächsten da; Humbert taucht hinter der Theke auf. Teil 2: Bernd und das Schloss in Kammer 3, die Trainingskiste, Rotkäppchens XXL-Ziege (springt 110 px und zurück), die Begleiter im Turmkeller (330 px in einem Bild), `melken` und `pastille` (Schnitt in die Pose und zurück).
+- **Teil 2 bestätigt:** Auch in den nachgeholten Szenen ruckelt kein Gang und keine Schleife von sich aus. Goblin 1 `pickel` ist die einzige neue Schleife, die als Zucken wirkt (zwei Haltungen ohne Zwischenbild).
 
 #### Rundlauf der Schleifen
 
@@ -425,7 +434,8 @@ Gezählt ist je Figur und Animation einmal, auch wenn sie in mehreren Räumen li
 - Max, Opa, Pixel, Hofkater, Leonidas, Klon: Schritt und Weg passen.
 - Leichtes Gleiten: Fährmann vor der Abfahrt (R5-AN-62, bestätigt `R5-AN-09` für ihn), Max mit Hexenschuss (kleine Schritte bei 72 px/s).
 - Gar keine Schritte: Hausmeister beim Abgang (R5-AN-65).
-- Im Spiel nicht nachgeprüft aus der Liste von `an-a`: Humbert zur Kellertür, Waldemar, Rotkäppchen, XXL-Ziege, Minka (siehe „Nicht geprüft“).
+- **Liste von `an-a` im Spiel (Teil 2, Zeitlupe):** Die Rechnung dort gilt für Skala 1. Dorfplatz und Brücke zeichnen die Figuren mit 0,4 bis 0,5, dadurch schrumpft der Schritt mit und der Fehler wird kleiner. Rotkäppchen (90 und 110 px/s): Füße halten. XXL-Ziege: kein Rutschen zu erkennen, Beine kurz und dunkel. Waldemar: Beine etwa anderthalbmal zu schnell, liest sich als Trippeln (R5-AN-79). Humbert: Der Weg ist 20 px lang, zwei Bilder Rückenansicht, kein Urteil möglich. Minka: gleitet sichtbar, die Pfoten rutschen je Schritt um etwa eine halbe Körperlänge, dazu rosa Randpixel (bestätigt `R5-AN-07`, `R5-AN-09`).
+- Besen im Turmkeller: Weg und Wiegen passen, die beste bewegte Schleife der Welt 1.
 
 #### Übergänge zwischen Animationen
 
@@ -433,6 +443,9 @@ Gezählt ist je Figur und Animation einmal, auch wenn sie in mehreren Räumen li
 - **Stand ↔ Reden bei Pixel** ist die auffälligste Schwäche im ganzen Spiel, weil sie in jeder Szene vorkommt: Er sitzt beim Reden und steht in der Ruhe, bei jedem Zeilenwechsel springt die Figur (R5-AN-52, bestätigt `R5-AN-01`).
 - **Reden als Posenwechsel** in Welt 2 (Ramses, Philosoph; laut `an-a` alle 21 Menschen): wirkt als Umschalten, nicht als Sprechen (bestätigt `R5-AN-11`, `R5-AN-12`).
 - **Geste vor der Zeile:** Gesten der Art „vor“ laufen ab, dann kommt der Text. Bei kurzen Gesten gut (Niesen, Schuss-Pose). Wo der Text die Bewegung beschreibt, ist die Bewegung schon vorbei (M.U.T.T.I., Greifen: R5-AN-54, -66).
+- **Geste vor der Zeile, Teil 2:** Dasselbe Muster bei `melken` (1 s, danach 19 s Text im Stand, R5-AN-76), `haare` (R5-AN-77), `zeitlupe` (R5-AN-72), `pastille` (W3-20) und bei den Zustandswechseln in den Kammern 2 und 3 und im Kern (erst der Text, dann das Bild, R5-AN-71). Umgekehrt beschreibt der Erzähler in der Lieferszene die Ankunft 10 s, bevor sie beginnt (R5-AN-75).
+- **Geste endet, Figur kehrt in den Stand zurück, dann erst verschwindet sie:** Humbert nach `keller` und Minka an der Tür stehen für einen Moment wieder in der Ruhepose und werden so ausgeblendet (R5-AN-73, -74).
+- **Gemalte Zweitfigur in der Geste:** `minka_umgarnen` blendet die Raum-Minka aus (richtig), `melken` lässt die Raum-Ziege stehen (zwei Ziegen, R5-AN-76), Alwins `ruehren` bringt einen zweiten Kessel mit (`R5-W1-21`).
 - **Abbruch durch Klick:** In Kammer 1 mit schnellem Wegklicken geprüft: Die Schuss-Pose läuft trotzdem ganz, das Portal öffnet und schließt in 1,2 s, alle Figuren stehen danach im Stand, nichts bleibt hängen. Die Taste Esc bricht eine laufende Szene nicht ab (keine Wirkung, auch kein Menü).
 
 #### Blickrichtung und Platz
@@ -441,16 +454,20 @@ Gezählt ist je Figur und Animation einmal, auch wenn sie in mehreren Räumen li
 - Figuren stehen ineinander oder verdecken einander: Pixel auf Minka (R5-AN-55), Fährmann in Max (R5-AN-62), drei Figuren in der Basis (W3-06), Gollo hinter Max (R5-AN-56).
 - Bewegung am Bildrand oder außerhalb: Toadi (R5-AN-53), Piepsi (`R5-W3-24`), Ramses beim ersten Betreten (`GD-W2-06`).
 
+- **Teil 2, das häufigste Muster: Die Szene spielt hinter einer anderen Figur oder außerhalb des Bildes.** Max' Gesprächsplatz hinter Vordergrundfiguren (Nudelbude, Mensch-Test, R5-AN-70); Fußbad, Waldemars Gespräch und Rotkäppchen hinter der XXL-Ziege (GD-W1-10, R5-AN-75); Minka unter dem Fell (R5-AN-74); Goblin 1 hinter Max und Pixel; Waldemars Lied 800 px rechts außerhalb (R5-W1-17); Speer und Diskus in Leonidas hinein (R5-AN-68).
+- **Wirkung nicht dort, wo geklickt wurde:** Pixel schüttelt sich 150 bis 260 px neben der Kreuzung (R5-AN-77), die Verwandlung im Zwischenspiel spielt 250 px neben den Figuren (R5-AN-69).
+
 #### Was gut ist
 
 - Der Gang von Max in allen Räumen und Größen, auch mit Kamerafahrt und auf der Treppe.
 - Tätigkeits-Schleifen und kurze Rätsel-Gesten: Sie kommen zur richtigen Zeile, sind auf den ersten Blick lesbar und enden im Stand.
 - Effekte mit Tween: Portal, Bernd, Code-Sicht, Fernseh-Wirbel.
 - Welt 3 hat die lebendigsten Räume (Regen, Dampf, Autos, Musiker).
+- Teil 2: Archimedes' Heureka-Sprung, Max steigt aus der Kapsel, Morphäus tritt hinter der Säule hervor, `minka_umgarnen`, Humberts `keller` (bis auf das Ende), die fegenden Besen, Max `gaehnen`.
 
 ### Alle Funde aus Durchgang B
 
-Alle eigenen Funde in einer Tabelle. Priorität: kein kritischer, 12 wichtige, 4 kosmetische.
+Alle eigenen Funde in einer Tabelle. Priorität: kein kritischer, 24 wichtige, 5 kosmetische (Teil 1: R5-AN-51 bis 66; Teil 2: R5-AN-67 bis 79).
 
 | ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -470,6 +487,19 @@ Alle eigenen Funde in einer Tabelle. Priorität: kein kritischer, 12 wichtige, 4
 | R5-AN-64 | Apothekengasse | wichtig | Positionierung / Animation | **Morphäus `fangen`:** Die Geste „fängt Pixel auf“ läuft an Morphäus' Standplatz, 200 px links von Pixel. Pixel bleibt neben Max sitzen, wird weder gefangen noch getragen, kommentiert aber, dass er getragen wird. Die Geste wirkt wie ein Stolpern. | [`belege/an-b/w3_gasse_morphaeus_faengt_ins_leere.gif`](../belege/an-b/w3_gasse_morphaeus_faengt_ins_leere.gif) (Film `gasse`, Bilder 1684–1740); `stand holen w3_05_gasse_anfang`, Déjà-vu lösen, rote Pastille auf sich selbst | Morphäus vorher mit `walk` zu Pixel schicken, Geste dort spielen, Pixel danach ausblenden und Morphäus in einer Pose „hält den Kater“ (1 Bild) stehen lassen, bis die Blende kommt. |
 | R5-AN-65 | Laboreingang | kosmetisch | Animation | **Modell 08/15, Abgang:** Der Hausmeister verlässt den Raum ohne Gang-Animation: Er gleitet in der Standpose nach links und fährt dabei durch Max hindurch. | [`belege/an-b/w3_eingang_hausmeister_gleitet_durch_max.gif`](../belege/an-b/w3_eingang_hausmeister_gleitet_durch_max.gif) (Film `hausm`, Bilder 390–428) | Gang mit 6 bis 8 Bildern (schwere Roboterschritte) oder sichtbar Rollen statt Stiefel; Weg hinter Max entlang legen. |
 | R5-AN-66 | Kern | wichtig | Animation, Timing | **M.U.T.T.I. `herunterfahren`:** Das Abschalten der Gegenspielerin dauert eine halbe Sekunde und läuft vor dem Erzählertext. Was der Text beschreibt (Auge wird dunkel, Antennen sinken, langer Dampfseufzer, sinkt in sich zusammen), ist in drei schnellen Bildern vorbei, Dampf gibt es nicht. | [`belege/an-b/w3_kern_mutti_faehrt_herunter_sehr_kurz.gif`](../belege/an-b/w3_kern_mutti_faehrt_herunter_sehr_kurz.gif) (Film `kern`, Bilder 735–800; Bewegung in den Bildern 757–763) | 8 bis 10 Bilder über etwa 2,5 s: Auge flackert und erlischt, Antennen sinken nacheinander, Kopf sackt, Dampf als eigener Effekt (4 Bilder). Geste „mit“ der Erzählerzeile `W3_KERN_NAR_0210` statt davor. |
+| R5-AN-67 | Werkstatt | wichtig | Animation, Positionierung | **Max `hinsetzen`, `katapult` im Training:** Die Trainings-Szene zeigt dreimal dasselbe: Max wechselt am Standplatz neben der Wanne in eine Dreiviertel-Figur, unter ihm erscheint eine rote Kiste (gehört zum Streifen `hinsetzen`), dann zappelt er zehn Bilder barfuß auf der Stelle und springt zurück in den Stand mit Schuhen. Kein Hebel unter ihm, kein Flugbogen, keine Landung; die drei Würfe unterscheiden sich im Text (Gesicht im Sand, fast auf den Füßen, steht), im Bild nicht. | [`belege/an-b/w2_werkstatt_training_kiste_taucht_auf_flug_auf_der_stelle.gif`](../belege/an-b/w2_werkstatt_training_kiste_taucht_auf_flug_auf_der_stelle.gif) (Film `heureka`, Bilder 1664–1742; Wiederholungen bei 1934 und 2421); `stand holen w2_26_vor_R5_21_teile`, vier Gegenstände auf die Badewanne | Max vorher zum Wurfhebel schicken und dort sitzen lassen (Kiste aus dem Streifen nehmen). Den Flug als Tween im Bogen bis in den Sand führen, `katapult` nur als Flugpose; Schuhe in den Flugbildern ergänzen. Drei Landungen: liegend (vorhandenes `fallen`), stolpernd, stehend. |
+| R5-AN-68 | Stadion, Finaltag | wichtig | Positionierung, Animation | **Max `speer`, `diskus`:** Die beiden einzigen Bewegungen des Finaltags laufen in Leonidas hinein: Max steht an der Startlinie 90 px vor ihm und wirft nach links, Speer und Arm überdecken die Brust von Leonidas. Kein Geschoss verlässt die Hand, der Speer ist nach der Pose einfach weg. Die Diskus-Folge beginnt mit einem Sprung in eine andere Zeichnung (Hocke von vorn). Ergänzt `R5-W2-42`. | [`belege/an-b/w2_final_speerwurf_in_leonidas_kein_speer_fliegt.gif`](../belege/an-b/w2_final_speerwurf_in_leonidas_kein_speer_fliegt.gif) (Film `final`, Bilder 282–314), [`belege/an-b/w2_final_diskus_pose_springt_in_die_hocke.gif`](../belege/an-b/w2_final_diskus_pose_springt_in_die_hocke.gif) (Bilder 668–696); `stand holen w2c_17u_vor_finaltag`, `klick @startlinie` | Leonidas für die Würfe zwei Schritte zurück oder Max an einen Wurfplatz mit freier Bahn stellen. Speer und Diskus als Prop mit Tween im Bogen aus dem Bild (je 1 Bild). Für `diskus` ein Übergangsbild aus dem Stand. |
+| R5-AN-69 | Dachboden (Zwischenspiel 2; derselbe Code für alle Zwischenspiele) | wichtig | Positionierung, Animation | **`effekt_verwandlung`, `effekt_staubwolke`:** Die Belohnungsszene „Opa stellt den Sack neben den Eierkarton. Glitzer, Plopp“ hat zwei gemalte Effekte, die niemand sieht: Sie laufen bei (120, 152) auf der Werkbank am linken Rand, sind rund 30 px groß und dauern unter einer Sekunde. Opa, Max und Pixel stehen 250 px rechts davon und rühren sich nicht; kein Sack wird getragen oder abgestellt. `pr-w2` hat in 3 Minuten keine Bewegung bemerkt. | [`belege/an-b/zs2_dach_verwandlung_klein_in_der_ecke.gif`](../belege/an-b/zs2_dach_verwandlung_klein_in_der_ecke.gif) (Film `parade`, Bilder 1600–1660; Funkenring 1631–1639, Staubwolke 1794–1799); `stand holen w2e_02u_nach_R11a`, Wein auf Ramses, Szene abwarten | Opa mit `walk` zur Werkbank schicken, den Sack als Prop abstellen (zwei Fassungen: golden, Papier), Effekt doppelt so groß direkt am Prop, Pixel mit Nies-Geste (2 Bilder). Die Bausteine sind da, es fehlen Gang und Prop. |
+| R5-AN-70 | Unterstadt, Straße | wichtig | Positionierung | **Max, Gesprächsplätze an Nudelbude und Vordach:** An den beiden ersten Pflicht-Stationen der Welt läuft Max an einen Platz hinter einer Vordergrundfigur. Nudelbude (R2): Er steht bei (246, 302) hinter dem weinenden Mann und vor Herrn Vier, man sieht nur Kopf und Schuhe, der Koch ist verdeckt. Mensch-Test (R1b): Er steht bei (862, 292) vollständig hinter der Frau mit Regenschirm; Deckerts `stempeln` und Max' `stempel_ansehen` spielen unsichtbar. Zusammen rund vier Minuten Gespräch ohne sichtbare Hauptfigur. | [`belege/an-b/w3_nudelbude_max_verschwindet_hinter_dem_weinenden_mann.gif`](../belege/an-b/w3_nudelbude_max_verschwindet_hinter_dem_weinenden_mann.gif) (Film `w3a`, Bilder 624–700), [`belege/an-b/w3_strasse_menschtest_max_hinter_der_frau_im_regenmantel.gif`](../belege/an-b/w3_strasse_menschtest_max_hinter_der_frau_im_regenmantel.gif) (Film `deckert`, Bilder 1000–1112); `stand holen w3_00_anfang`, `klick @herr_vier`, später `klick @deckert` | Gesprächsplätze vor die Vordergrundfiguren legen: an der Bude rechts neben den weinenden Mann (etwa x 300, y 318), bei Deckert links vor ihn (etwa x 790, y 310), mit Blick zur Figur. Danach `stempeln` im Raum ansehen. |
+| R5-AN-71 | Testkammern 2 und 3 | wichtig | Timing, Animation | **Laser, Tür, Bernd:** In beiden Kammern kommt die Wirkung des Tauschs als harter Bildwechsel nach dem ganzen Text. Kammer 2: Der Laser ist noch rot, als Max sagt, er gehe hindurch; Max geht nicht hindurch. Kammer 3: Schloss, Türflügel und Bernd wechseln im selben Bild, Bernd verschwindet ohne das `davonschweben`, das er in Kammer 1 hat, das Huhn fällt nicht. `pr-w3` hat den späten Wechsel in Kammer 3 gemeldet (Liste Nr. 17); neu sind Kammer 2 und das fehlende Schweben. | [`belege/an-b/w3_kammer3_bernd_und_schloss_verschwinden_in_einem_bild.gif`](../belege/an-b/w3_kammer3_bernd_und_schloss_verschwinden_in_einem_bild.gif) (Film `kam2`, Bilder 1996–2030; Laserwechsel bei Bild 739); `stand holen w3_28_kammer2_anfang`, Lösungsweg Block 11 | Wechsel an die Erzählerzeile hängen: Laser bei `W3_KAM2_NAR_0090`, dann Max mit `walk` durch den Laser; Tür bei `W3_KAM3_NAR_0100`, Bernd mit `davonschweben` bei `W3_KAM3_NAR_0150`. Kein neues Bild nötig. |
+| R5-AN-72 | Büro im 50. Stock | wichtig | Timing | **Max `zeitlupe`:** Die Zeitlupen-Pose ist vorbei, bevor der Text sie beschreibt. Die Geste läuft als „vor“ in 3 s ab und endet im aufrechten Stand; danach liest man 12 s lang, dass Max sich in Zeitlupe nach hinten biegt und in der Pose hängen bleibt, und sieht ihn gerade stehen. Die Pointe „Ich komm nicht mehr hoch“ sagt ein aufrecht stehender Max. Der Locher fehlt weiter (bei `pr-w3` als G06 offen). | [`belege/an-b/w3_turm_zeitlupe_pose_vorbei_bevor_der_text_kommt.gif`](../belege/an-b/w3_turm_zeitlupe_pose_vorbei_bevor_der_text_kommt.gif) (Film `zeitlupe`, Bilder 474–600; Pose 482–514, Erzähler ab etwa 540); `stand holen w3_19_vor_turm`, `klick @ausgang_buero_50` | Geste „mit“ der Erzählerzeile, Bilddauer verdreifachen (das ist die Zeitlupe) und das tiefste Bild mit `geste_halten` stehen lassen, bis `W3_TURM_MAX_0100` vorbei ist; dann erst in die Hexenschuss-Haltung. Locher als Prop mit Tween über Max hinweg. Kein neues Figurenbild nötig. |
+| R5-AN-73 | Taverne | wichtig | Animation / Ablauf | **Humbert, Abgang in den Keller (R1b):** Nach der Geste `keller` (Humbert sinkt hinter der Theke weg, letztes Bild leer) schaltet die Figur zurück auf die Ruhepose und wird erst dann ausgeblendet (`room_taverne.gd` Z. 146 f.: `geste("keller")`, danach `ausblenden_und_weg()`). Im Spiel: Humbert ist 0,25 s verschwunden, steht dann in voller Größe mit Krug und Tuch wieder hinter der Theke und löst sich 0,35 s lang auf. Der sauber gemalte Abgang wird durch ein Geisterbild entwertet. Dasselbe Muster bei Minka (R5-AN-74). | [`belege/an-b/w1_tav_humbert_keller_taucht_wieder_auf_und_blendet_aus.gif`](../belege/an-b/w1_tav_humbert_keller_taucht_wieder_auf_und_blendet_aus.gif) (Film `humbert`, Bilder 300–364, Spieltempo) | Nach `keller` nicht ausblenden, sondern die Figur sofort wegnehmen (`Spiel.figur_hier("Humbert", false)`), oder das letzte Bild der Geste halten, bis die Figur weg ist. |
+| R5-AN-74 | Taverne | wichtig | Positionierung / Animation | **Minka `walk`, Abgang (R1a):** (a) Minka läuft hinter Pixel hervor, der auf ihrem Platz sitzt (R5-AN-55). (b) Der zweite Wegabschnitt zur Tür (`_minka_geht_hinaus`, Z. 135) führt hinter dem Ziegenfell-Vorleger (Prop, x 424–596, y 231–280) durch: 1,2 s lang ragen nur Schwanzspitze und Ohren über das Fell. (c) An der Tür springt sie vom Gang nach rechts in die Sitzpose nach links und blendet so aus. (d) Im Gang rutschen die Pfoten (R5-AN-09), rosa Randpixel (R5-AN-07). | [`belege/an-b/w1_tav_minka_laeuft_unter_dem_fell_durch.gif`](../belege/an-b/w1_tav_minka_laeuft_unter_dem_fell_durch.gif) (Film `minka2`, Zeitlupe 0,25) | (a) siehe R5-AN-55. (b) Weg vor dem Fell führen (y 300 bis zur Tür) oder Minka auf dem Weg über das Fell zeichnen (Fell als Bodenfläche, Grundlinie oben). (c) Im Gang ausblenden, nicht in der Sitzpose. |
+| R5-AN-75 | Dorfplatz | wichtig | Positionierung / Animation | **Rotkäppchen, XXL-Ziege, Lieferszene R3:** Ergänzt R5-W1-40 um den Ablauf. (a) Die Ziege läuft herein (Gang vorhanden, 2,4 s), aber 48 px hinter und eine Ebene vor Rotkäppchen: die 150 px breite Ziege deckt sie vom ersten Bild an zu. (b) Die Erzählzeile `W1_DORF_NAR_0920` beschreibt die Ankunft, bevor sich etwas bewegt (10 s Standbild). (c) Beim Abgang läuft Rotkäppchen hinter der Ziege durch und erscheint erst an deren Hinterteil. (d) Sobald sie weg ist, springt die XXL-Ziege für 0,25 s rund 110 px nach rechts und wieder zurück (nach `_zustand_anwenden()`, `room_dorfplatz.gd` Z. 281). | [`belege/an-b/w1_dorf_lieferung_ziege_laeuft_ueber_rotkaeppchen.gif`](../belege/an-b/w1_dorf_lieferung_ziege_laeuft_ueber_rotkaeppchen.gif), [`belege/an-b/w1_dorf_lieferung_abgang_hinter_der_ziege_ziege_springt.gif`](../belege/an-b/w1_dorf_lieferung_abgang_hinter_der_ziege_ziege_springt.gif) (Film `liefer`, Bilder 280–345 und 1138–1180, Spieltempo); `stand holen w13_vor_bestellung`, `klick inv:bestellzettel`, `klick @dorfbrett` | Ziege 150 px rechts von Rotkäppchen und eine Ebene dahinter anhalten lassen; Ankunft mit der Erzählzeile starten; Rotkäppchen vor der Ziege (y größer) abgehen lassen; den Platzwechsel der Ziege nach der Szene mit `laufen_zu` oder gar nicht ausführen. |
+| R5-AN-76 | Schmiede | wichtig | Animation / Timing | **Max `melken` (R6):** (a) Die Geste enthält eine gemalte Ziege, die Schmiede-Ziege im Raum wird nicht ausgeblendet: Während der Geste stehen zwei Ziegen 12 px versetzt übereinander, mit zwei Köpfen. Bei `minka_umgarnen` ist dasselbe richtig gelöst (Raumfigur für die Dauer unsichtbar). (b) Die Geste ist als „vor“ eingetragen (`gesten_einsatz.gd` Z. 88) und nach 1,0 s vorbei; Max' zwei Zeilen über das Melken und das „MÄÄÄH“ laufen danach 19 s im Stand. (c) Harter Schnitt vom Gehen in die Hocke und zurück; am Ende steht Max in der Ziege. | [`belege/an-b/w1_schmiede_melken_zwei_ziegen_harter_schnitt.gif`](../belege/an-b/w1_schmiede_melken_zwei_ziegen_harter_schnitt.gif) (Film `melken`, Bilder 34–80, Tempo 1); `stand holen w27_kessel_ei_pilz`, zur Schmiede, `klick inv:krug`, `klick @schmiede_ziege` | Schmiede-Ziege für die Dauer der Geste ausblenden (wie Minka in `room_taverne.gd` Z. 123–125); Geste mit der Zeile 0440 spielen und bis nach dem „MÄÄÄH“ wiederholen; Max' Platz 20 px rechts der Ziege. |
+| R5-AN-77 | Turmkeller | wichtig | Animation / Positionierung | **Pixel `haare`, Besen, Auflösung R11b:** Ergänzt R5-W1-27. (a) Pixel legt die Haarspur nicht an der Kreuzung: `_pixel_benutzt()` der Kreuzungen ruft `kreuzung_pixel` ohne Hingehen (`hotspot_kreuzung_1.gd` Z. 13 f.), Pixel schüttelt sich an seinem Stehplatz 150 bis 260 px entfernt, und auf der Kreuzung bleibt kein Büschel. Der Spieler klickt eine Stelle an und sieht dort keine Wirkung. (b) Die Geste läuft vor der Zeile „Schüttel.“ und ist dreimal gleich. (c) Kein Besen biegt sichtbar ab; nach „Tür zu“ fegen alle drei weiter, dann verschwinden sie in einem Bild, im selben Bild springen Zeldina, Grimmzahn und Pixel 330 px zur Tür. | [`belege/an-b/w1_turmkeller_pixel_schuettelt_sich_fern_der_kreuzung.gif`](../belege/an-b/w1_turmkeller_pixel_schuettelt_sich_fern_der_kreuzung.gif) (Film `besen`, Bilder 540–600), [`belege/an-b/w1_turmkeller_tuer_zu_besen_fegen_weiter.gif`](../belege/an-b/w1_turmkeller_tuer_zu_besen_fegen_weiter.gif) (Bilder 1225–1300); `stand holen w34_nach_R10b`, `klick @rune_tuer`, `portraet pixel`, `klick @kreuzung_1` | Pixel mit `laufen_zu` auf die Kreuzung schicken, dort `haare`, Büschel als Prop liegen lassen; den Besen der Route mit dem vorhandenen `haarspur` zur Kammer abbiegen und hineinlaufen lassen, bevor Max die Tür schließt; Begleiter zur Tür gehen lassen. |
+| R5-AN-78 | Thronsaal, Stadion, Straße (Welt-Ende 1 bis 3) | wichtig | Animation / Übergang | **Blende `tunnel` am Welt-Ende:** Am Ende jeder Welt ruft `Spiel.zwischenspiel_beginnen()` `T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)` (`spiel.gd` Z. 1228). Im Spiel: harter Schnitt auf Schwarz, dann öffnet sich der Kreis 1 s lang auf die Szene, die man gerade verlässt (alle stehen unverändert da), 0,7 s später Schwarzblende und Raumwechsel. Der Moment, der die Welt abschließt, wirkt wie ein Flackern. Gemessen in Welt 1 (Film `ende1`, Bilder 1143–1170), Welt 2 (Film `parade`, Bilder 1071–1100) und Welt 3 (Film `ende3c`, Bilder 964–993): dreimal dieselbe Helligkeitskurve 0 → voll → 0. | [`belege/an-b/w1_ende_kreisblende_oeffnet_sich_auf_die_alte_szene.gif`](../belege/an-b/w1_ende_kreisblende_oeffnet_sich_auf_die_alte_szene.gif); `stand holen w42_R13_kaese`, `klick @moderwort` | Blende in Schließrichtung spielen (`PLAY_MODE.OUT`) und schwarz bleiben, bis der Dachboden geladen ist; dort mit dem Kreis öffnen. Gilt auch für `finale_beginnen()` (Z. 1247). |
+| R5-AN-79 | Troll-Brücke | kosmetisch | Animation / Positionierung | **Waldemar `walk`, Abgang zum Wald (R7):** `_waldemar_geht()` (`dialog_waldemar.gd`) schickt ihn nach `Vector2(700, w.position.y)`: gleiche Höhe wie auf der Brücke. Rechts der Brücke liegt der Weg tiefer (Ausgang Waldweg y 170–250), Waldemar geht deshalb 2,6 s frei in der Luft, die Füße vor Wiese und Baumkronen. Der Abgang startet erst nach der letzten Gesprächszeile, obwohl er zwei Zeilen vorher „Komm.“ sagt, und die Beine trippeln (R5-AN-09). | [`belege/an-b/w1_bruecke_waldemar_geht_durch_die_luft_ab.gif`](../belege/an-b/w1_bruecke_waldemar_geht_durch_die_luft_ab.gif) (Film `waldemar`, Bilder 368–428, Spieltempo); Option 0290 an der Brücke | Zwei Wegpunkte: erst zum Brückenende, dann den Weg hinunter zum Ausgang Waldweg (615, 228); Abgang mit der Zeile `W1_BRUE_WAL_0300_2` starten; Bilddauer des Gangs auf 70 ms. |
 
 Die Szenenlisten je Welt stehen in den Kapiteln der Welten im Abschnitt „Animationen“.
 
@@ -492,8 +522,14 @@ Rang nach Wirkung: wie oft die Stelle kommt und wie sehr die Szene davon lebt.
 | 11 | **Übergaben** (Reisetasche und Zettel im Prolog, Ring bei Gollo, Verneigen des Gefolges) | nur Text | Opa `geben`; Ring als Prop im Bogen; Verneigen je Figur | 3 Bilder Opa, 1 Prop, je 2 Bilder Verneigen |
 | 12 | **Fahrt der Fähre** (Welt 2, jede Fahrt) | Gespräch am Ufer, harter Raumwechsel | Fähre als Prop gleitet 2 s aus dem Bild | 1 Prop |
 | 13 | **Humberts Rückkehr** (Welt 1, R5-AN-56) | taucht hinter der Theke auf | `keller` rückwärts, wie in Entscheidung 6 vorgesehen | 0 |
+| 14 | **Waldemars Lied** (Welt 1, R7, `R5-W1-17`; Teil 2) | 89 s Text am Waldeingang, Waldemar, Rosen und Publikum außerhalb des Bildes | Max zu den Niesrosen gehen lassen oder die Kamera dorthin fahren; `musical` ist vorhanden | 0; Rosen und Pollenwolke 4 bis 6 Bilder |
+| 15 | **Auflösung der Besen** (Welt 1, R11b, R5-AN-77; Teil 2) | Pixel schüttelt sich am Stehplatz, Besen fegen nach „Tür zu“ weiter | Pixel zur Kreuzung, Büschel als Prop, Besen mit `haarspur` in die Kammer | 1 Prop Haarbüschel |
+| 16 | **Speer und Diskus fliegen** (Welt 2, R5-AN-68; Teil 2) | Wurf-Pose in Leonidas hinein, nichts fliegt | Speer und Diskus als Prop im Bogen, Max 150 px von Leonidas | 2 Props |
+| 17 | **Training am Katapult** (Welt 2, R5-AN-67; Teil 2) | Kiste taucht auf, Max fliegt auf der Stelle, dreimal gleich | Flugbahn mit Tween über das Becken, drei Weiten | 0 |
+| 18 | **Welt-Ende** (alle Welten; Teil 2) | Parade, Abschied in der Basis, Telefonzelle, Werbeblock: nur Text; Kreisblende öffnet auf die alte Szene (R5-AN-78) | Blende in Schließrichtung; je Welt ein Bild für den Schluss (Werbeblock als Standbild, Max in der Telefonzelle) | 1 bis 3 Bilder je Welt |
+| 19 | **Ankunft im Zwischenspiel** (dreimal; Teil 2) | Standbild, 5 min Gespräch; Ei, Mehlsack, Batterie werden nur genannt (`R5-P-24`) | Max landet (vorhandenes `fallen`), Opa nimmt das Ding entgegen (`geben`), Ding als Prop auf der Werkbank | 3 Props |
 
-Sieben der dreizehn brauchen kein oder fast kein neues Bild, nur den Aufruf vorhandener Animationen an der richtigen Zeile.
+Zehn der neunzehn brauchen kein oder fast kein neues Bild, nur den Aufruf vorhandener Animationen an der richtigen Zeile und am richtigen Ort.
 
 ### Frühere Animations-Funde im Spiel, Stand heute
 
@@ -509,6 +545,9 @@ Sieben der dreizehn brauchen kein oder fast kein neues Bild, nur den Aufruf vorh
 | W3-NS-02 Pixel gleitet | nicht mehr zu sehen, Trab passt zum Weg | W1-03, W2-06 |
 | W3-09 Mund-Schleife mit Redegeste | laut `an-a` in Welt 3 umgesetzt; in Welt 2 im Spiel als Posenwechsel gesehen (`R5-AN-11`) | W2-03, W2-07 |
 | A-06 Gänge aus vier Stand-Bildern (Huhn, Schwan, Smaugi, Besen) | im Spiel nicht nachgeprüft | – |
+| 17.11. W1-06 Max melkt nicht | Geste wird gespielt, aber mit zwei Ziegen und vor dem Text (R5-AN-76) | W1-19 |
+| 17.11. W1-19 Pixel legt keine Haare | Geste wird gespielt, aber am Stehplatz statt an der Kreuzung (R5-AN-77) | W1-20 |
+| Fund 18 (17.11.) Humbert und Minka gehen sichtbar ab | gebaut; beide Abgänge enden mit einem Sprung in die Ruhepose (R5-AN-73, -74) | W1-13, W1-14 |
 
 ### Gut gelöst (im Spiel gesehen)
 
@@ -526,6 +565,10 @@ Sieben der dreizehn brauchen kein oder fast kein neues Bild, nur den Aufruf vorh
 | Straße in der Unterstadt | Musiker, Deckert, Regen, Dampf: lebendig ohne Unruhe | [`belege/an-b/w3_strasse_vordach_musiker_deckert_regen_gut.gif`](../belege/an-b/w3_strasse_vordach_musiker_deckert_regen_gut.gif) |
 | Portal in Kammer 1 | wächst und schrumpft weich | [`belege/an-b/w3_kammer1_portal_oeffnet_und_schliesst_gut.gif`](../belege/an-b/w3_kammer1_portal_oeffnet_und_schliesst_gut.gif) |
 | Bernd schwebt weg | dreht sich, wird durchscheinend, steigt | [`belege/an-b/w3_kammer1_bernd_schwebt_weg_gut.gif`](../belege/an-b/w3_kammer1_bernd_schwebt_weg_gut.gif) |
+| Archimedes ruft Heureka (Teil 2) | Sprung aus der Wanne und Lauf in einem Zug | [`belege/an-b/w2_werkstatt_heureka_sprung_und_lauf_gut.gif`](../belege/an-b/w2_werkstatt_heureka_sprung_und_lauf_gut.gif) |
+| Morphäus tritt hinter der Säule hervor (Teil 2) | Auftritt mit Gang, zur richtigen Zeile | [`belege/an-b/w3_nudelbude_morphaeus_tritt_hinter_der_saeule_hervor_gut.gif`](../belege/an-b/w3_nudelbude_morphaeus_tritt_hinter_der_saeule_hervor_gut.gif) |
+| Max steigt aus der Kapsel (Teil 2) | fünf Posen in 3 s, genau zur Erzählerzeile | [`belege/an-b/w3_basis_max_steigt_aus_der_kapsel_gut.gif`](../belege/an-b/w3_basis_max_steigt_aus_der_kapsel_gut.gif) |
+| Max gähnt (Teil 2) | Warte-Geste mit Zwischenbildern, sauber zurück in den Stand | [`belege/an-b/w1_tav_max_gaehnen_gut.gif`](../belege/an-b/w1_tav_max_gaehnen_gut.gif) |
 
 ### Kandidaten für bessere Animationen (Durchgang B)
 
@@ -545,16 +588,24 @@ Für `ext` und `an-x`: vorhandene Animationen, die mit mehr oder anderen Bildern
 | M.U.T.T.I. `herunterfahren` | 3 Bilder in 0,5 s | 8 bis 10 Bilder und Dampf |
 | Max `hexenschuss_gehen` | leichtes Gleiten | Tempo auf etwa 55 px/s senken oder Schritt weiter zeichnen |
 | Fährmann `walk` | Füße rutschen bei 45 px/s | Bilddauer von 95 auf etwa 160 ms |
+| Goblin 1 `pickel` (Teil 2) | zwei Haltungen im Wechsel | 6 Bilder: ausholen, Schlag, Rückfedern |
+| Minka `walk`, `putzen` (Teil 2) | Gang gleitet, rosa Rand; Putz-Bilder zeigen eine andere Katze | Gang auf 8 Bilder × 90 ms, Rand säubern; `putzen` in Blickrichtung und Farbe des Stands |
+| Max `melken` (Teil 2) | 1 s, ein Durchgang | Schleife „Armzug“ 4 Bilder, ohne gemalte Ziege oder mit ausgeblendeter Raum-Ziege |
+| Max `speer`, `diskus` (Teil 2) | Pose endet in der Hocke, nichts fliegt | je 2 Bilder Ausschwung, Geschoss als Prop |
+| Max `pastille`, `zeitlupe` (Teil 2) | gehaltene Einzelpose, Schnitt rein und raus | je 2 Übergangsbilder, mit der Zeile spielen |
+| `effekt_verwandlung`, `effekt_staubwolke` (Teil 2) | 30 px groß | auf Figurengröße (80 bis 100 px) und an den Ort des Dings |
 
 ### Nicht geprüft (Durchgang B)
 
-- **Welt 1:** R7 Waldemars Lied, R11b Besen und Haare, Alwin `ruehren`, R4c Fußbad, R3 Lieferszene, Welt-Ende und Werbeblock, Humberts Gang zur Kellertür, Melken (der Stand `w13` erlaubt es nicht), Ankunftsszene im Zwischenspiel 1. Dafür gelten die Belege von `pr-w1` und `pr-p`.
-- **Welt 2:** Heureka und Training (Messbecher in den Ständen vor dem Heureka nicht anklickbar, `R5-W2-17`), Hebel-Minispiel, Pixels Kletterpartie, Sphinx, Hafen Syrakus, Finaltag, Parade, Ankunft im Zwischenspiel 2. Nebets `probieren` zweimal verfehlt (Aufnahmefehler). Ciceros, Leonidas' und Archimedes' Reden nicht einzeln gefilmt.
-- **Welt 3:** Kammern 2 und 3, Welt-Ende ab der Energiezelle, Zwischenspiel 3, R1a/R1b bei Deckert, R2 Nudelbude, Aufwachen in der Kapsel, Zeitlupe und Ente im Turm, R7a/R7b.
-- **Gang gegen Tempo** aus der Liste von `an-a`: nur Fährmann, Pixel, Opa, Schwarze Katze und Hexenschuss-Gang gesehen; Humbert, Waldemar, Rotkäppchen, XXL-Ziege, Minka offen.
-- **Weitere Punkte von `an-a`:** Max `hinsetzen` mit Kiste, `melken` mit zweiter Ziege, `katapult`, `diskus`, Goblin 1 `pickel`, Minkas Blickrichtung, Max `gehen_vorn`/`gehen_hinten`, kurze Welt-3-Gesten (`handy`, `pastille`, `tasche`): nicht im Spiel gesehen.
+Stand nach Teil 2. Was in Teil 1 hier stand und jetzt geprüft ist, steht in den Szenenlisten (W1-13 bis W1-25, W2-11 bis W2-17, W3-11 bis W3-20).
+
+- **Welt 1:** Humberts Gang als Gang (der Weg ist nur 20 px lang), Bertas `plustern` (in 70 s nicht erkennbar), Toadis Warte-Geste `haende_ringen`. Waldemars `musical` und `fussbad` sind im Spiel nicht zu sehen (außerhalb des Bildes, hinter der Ziege) und deshalb nur als Einbau beurteilt, nicht als Bildfolge.
+- **Welt 2:** Rede-Ringen und Hebel-Minispiel bestehen aus Platzhaltern, Pixels Kletterpartie und die Parade haben kein Bild: bestätigt, aber ohne Urteil über eine Animation. Hafen Syrakus nicht gefilmt. Nebets `probieren` zweimal verfehlt (Aufnahmefehler). Ciceros, Leonidas' und Archimedes' Reden nicht einzeln gefilmt.
+- **Welt 3:** Die Ente am Terminal kam auf dem Lösungsweg nicht vor. Max `handy` in der Ankunft der Welt 3 nicht gefilmt (im Prolog gesehen). Max `tasche` (vor `W3_BAS_MAX_0060`): im Film `wecker` ist zwischen den beiden Zeilen kein Posenwechsel zu sehen; ob die Geste dort ausfällt oder der Film sie verfehlt hat, ist offen.
+- **Weitere Punkte von `an-a`:** Max `gehen_vorn`/`gehen_hinten` nicht eigens geprüft. Gänge aus Stand-Bildern (Huhn, Schwan, Smaugi, alt A-06) nicht gesehen.
 - **Abbruch:** nur eine Szene mit schnellem Wegklicken und Esc geprüft (Kammer 1). Ein Klick mitten im Gang (Richtungswechsel) ließ sich mit der Fernsteuerung nicht setzen, weil `klick` erst nach dem Gang zurückkehrt.
-- **Seltene Warte-Gesten** (kommen nach 20 bis 45 s): nur Max `kopf_kratzen` und Opa gesehen; Minka `putzen`, Berta `plustern` und die Warte-Gesten der Welten 2 und 3 nicht abgewartet.
+- **Seltene Warte-Gesten:** gesehen sind Max `kopf_kratzen` und `gaehnen`, Opa, Pixel `putzen`, Minka `putzen`. Nicht abgewartet: Max `ruecken_halten` (Welt 3), Pixel `schwanz_zucken` einzeln, die Warte-Gesten der Nebenfiguren in Welt 2 und 3.
+- **Stände:** Szenen hinter einem schon geführten Gespräch lassen sich nach einem Neustart nicht direkt laden (R5-W1-34); sie wurden von einem früheren Stand aus hingespielt. Nach dem Laden in derselben Sitzung kann die Lage der Figuren vom geraden Durchlauf abweichen (zum Beispiel wo Max nach einem Gespräch steht).
 - **Ton:** Der Container läuft ohne Ton; ob Bewegung und Geräusch zusammenfallen, ist nicht geprüft.
 
 ## Kandidaten für bessere Animationen (aus den Welt-Durchgängen)

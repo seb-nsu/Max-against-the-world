@@ -180,3 +180,7 @@ Siehe „Abgleich“ unten.
 5. **Ruheschleifen versetzen.** Jeder Figur einen zufälligen Startversatz oder eine leicht andere Bilddauer geben, sonst atmet der Raum im Takt.
 6. **Reden und Ruhe einer Figur müssen dieselbe Grundhaltung haben** (Pixel sitzt/steht, Posen-Reden in Welt 2).
 7. **Eine Abgangs- oder Auftritts-Regel:** Figuren kommen und gehen mit Gang, nie durch Erscheinen (Humbert, Ziegen) und nie durch Gleiten (Hausmeister).
+8. **Jede Rätsel-Auflösung einmal mit allen Begleitern im Raum filmen.** Fußbad, Lieferszene und Waldemars Gespräch sind fertig gebaut und spielen hinter der XXL-Ziege; im leeren Raum fällt das nicht auf (Teil 2).
+9. **Nach einer Geste, die mit „Figur ist weg“ endet, nicht in den Stand zurückschalten.** Sonst steht die Figur für einen Moment wieder da (Humbert, Minka). Regel: letztes Bild halten, dann wegnehmen.
+10. **Gesten mit gemalter Zweitfigur brauchen das Ausblenden der Raumfigur** (`minka_umgarnen` als Vorbild, `melken` als Gegenbeispiel).
+11. **Blenden auf Richtung prüfen:** Am Welt-Ende öffnet der Kreis, statt zu schließen. Ein Einzelbild-Bogen der Blende zeigt das sofort, im laufenden Bild liest man es leicht falsch (ist mir in Teil 2 selbst zweimal passiert).
