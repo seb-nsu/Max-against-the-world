@@ -12,6 +12,7 @@ git add -- "$R/notizen/$K"*.md 2>/dev/null || true
 [ -d "$R/belege/$K" ] && git add -- "$R/belege/$K"
 [ -d "$R/kontrollpunkte" ] && git add -- "$R/kontrollpunkte"
 git add -- "$R/werkzeuge" 2>/dev/null || true
+if [ "$K" = "bericht" ]; then git add -- "$R/bericht.md" "$R/bericht" 2>/dev/null || true; fi
 if git diff --cached --quiet; then echo "nichts zu sichern"; exit 0; fi
 git commit -q -m "Review 21.11. ($K): $N
 
