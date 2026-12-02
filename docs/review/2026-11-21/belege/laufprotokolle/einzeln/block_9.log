@@ -1,0 +1,110 @@
+> warte
+[ 3932.1] SAGT P0_DACH_PIX_1230_2 | PIX: und es wäre eine Sünde, diese Haltung für etwas so Gewöhnliches wie Hilfe aufzugeben.
+LAGE frei | Raum dachboden | Max (365,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 4.7 s
+> stand sichern l10_zs1
+KONTROLLPUNKT l10_zs1 gesichert (Raum dachboden, über Spielstand.speichern auf Platz 12)
+> klick @drehknopf
+ZIEL @drehknopf (Hotspot „Drehknopf“), Klickfläche im Bild x 400–418, y 159–185; gewinnt an 36 von 36 Probestellen
+KLICK (409,172) auf: drehknopf „Drehknopf“
+[ 3943.4] SAGT ZS1_DACH_OPA_0510 | OPA: Zwei Wahlfächer, nicht mehr. Die Tasche hat Prinzipien, und die hab ich ihr beigebracht.
+[ 3944.9] SAGT ZS1_DACH_MAX_0512 | MAX: Zwei? Ich hab ungefähr ein halbes Mittelalter in den Hosentaschen.
+[ 3946.6] SAGT ZS1_DACH_OPA_0514 | OPA: Der Rest kommt in die Fundkiste. Ich werfe nichts weg. Nie.
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 15.1 s
+> warte
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick 283 165
+KLICK (283,165) auf: drehknopf „Drehknopf“, Oberfläche @Panel@5435 (Panel)
+[ 3952.7] SAGT ZS1_DACH_PIX_0540 | PIX: Die Socke sortiert alles, was man ihr gibt.
+[ 3954.6] SAGT ZS1_DACH_PIX_0540_2 | PIX: Wo es Beamte gibt, gibt es Stapel, und wo es Stapel gibt, ist so eine Socke Gold wert. Ich kenne mich mit Wäschekörben aus.
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 7.0 s
+> warte
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick 115 165
+KLICK (115,165) auf: Oberfläche @Panel@5452 (Panel)
+[ 3961.7] SAGT ZS1_DACH_PIX_0580 | PIX: Ein Dosenöffner. Er kurbelt und braucht keinen Strom.
+[ 3963.9] SAGT ZS1_DACH_PIX_0580_2 | PIX: Merk dir das gut. Irgendwann braucht alles Strom, und dann sitzt man vor einer vollen Dose und weint.
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 6.5 s
+> warte
+LAGE ueberlagerung:reisetasche | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> knopf "Fertig gepackt"
+KLICK Knopf „Fertig gepackt“ bei (452,84)
+[ 3970.1] SAGT ZS1_DACH_PIX_0620 | PIX: Volle Tasche, leere Pfoten. Ich trage ohnehin nichts, das ist eine Frage des Standes.
+LAGE text | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 2.1 s
+> warte
+[ 3973.2] INVENTAR - reisetasche (Max)
+[ 3974.4] INVENTAR - eimer (Max)
+[ 3975.4] INVENTAR - ziegenfell_vorleger (Max)
+[ 3976.5] INVENTAR - leuchttrank (Max)
+[ 3977.6] INVENTAR - zeugnis (Max)
+[ 3978.8] INVENTAR + dosenoeffner (Max)
+[ 3981.4] ZUSTAND FUNDKISTE = ["Reisetasche", "Eimer", "ZiegenfellVorleger", "Leuchttrank", "Zeugnis"]
+[ 3981.4] ZUSTAND TASCHE = ["Socke", "Dosenoeffner"]
+[ 3981.4] ZUSTAND ZS1_GEPACKT = true
+[ 3981.4] SAGT ZS1_DACH_OPA_0630 | OPA: Diesmal kein Zettel. Ich hab vorgearbeitet. Drüben wartet die Post auf dich.
+[ 3983.1] SAGT ZS1_DACH_MAX_0640 | MAX: Moment. Du hast mir Post in die Antike geschickt? Wie soll das denn bitte gehen?
+[ 3984.9] SAGT ZS1_DACH_OPA_0650 | OPA: Per Boten. Der kommt zu spät, aber er kommt. Kanal 7, Max! Und wenn du Ramses siehst: Er soll sich entscheiden!
+[ 3986.7] GESPEICHERT Platz 14
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 17.2 s
+> warte
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> klick @drehknopf
+ZIEL @drehknopf (Hotspot „Drehknopf“), Klickfläche im Bild x 400–418, y 159–185; gewinnt an 36 von 36 Probestellen
+KLICK (409,172) auf: drehknopf „Drehknopf“
+[ 3997.5] SAGT ZS1_DACH_MAX_0660 | MAX: Kanal 7.
+[ 3998.0] SAGT ZS1_DACH_PIX_0670 | PIX: Erst Reisen durch den Fernseher, jetzt auch noch durch die Zeit. Ich habe es erwähnt, und ich erwähne es auf jedem Kanal.
+[ 3999.7] SAGT ZS1_DACH_PIX_0670_2 | PIX: Zeitreisen bekommen mir nicht. Danach weiß mein Magen nie, ob gerade Frühstück ist.
+[ 4001.7] INVENTAR - opas_zettel (Max)
+[ 4002.8] INVENTAR + handy (Max)
+[ 4005.3] INVENTAR + kaugummi (Max)
+[ 4007.9] INVENTAR + kugelschreiber (Max)
+[ 4012.2] RAUM nil_delta (vorher dachboden)
+[ 4012.2] ZUSTAND BESUCHT_nil_delta
+[ 4013.9] ZUSTAND W2_ANKUNFT = true
+[ 4013.9] ZUSTAND W2_WECHSEL_FREI = true
+[ 4013.9] SAGT W2_NIL_MAX_0010 | MAX: Sand. Im Schuh, im Hoodie und, wie ich gerade merke, auch im Ladeanschluss. Super.
+[ 4015.2] SAGT W2_NIL_PIX_0020 | PIX: Ich bin auf dem Kopf gelandet, und zwar auf deinem. Ich danke dir, er war weicher, als ich befürchtet hatte.
+[ 4016.5] SAGT W2_NIL_MAX_0030 | MAX: Kanal 7. Ich bin in einer Doku gelandet, bei der man nicht vorspulen kann. Und die Hitze ist leider echt.
+[ 4018.6] SAGT W2_NIL_PIX_0040 | PIX: Heiß, trocken, und weit und breit keine Dose. Und trotzdem kommt mir das alles seltsam vertraut vor.
+[ 4020.5] SAGT W2_NIL_PIX_0040_2 | PIX: Ich war schon einmal hier, junger Mann, vor etwa viertausend Jahren. Man hat mich angebetet.
+[ 4022.4] SAGT W2_NIL_PIX_0040_3 | PIX: Ich sehe keinen Grund, warum man damit aufhören sollte.
+[ 4024.3] SAGT W2_NIL_MAX_0050 | MAX: Du warst nie hier. Du warst ja nicht mal im Garten, weil du Gras an den Pfoten eklig findest.
+[ 4026.2] SAGT W2_NIL_PIX_0060 | PIX: Meine Vorfahren waren hier, und das zählt. Bei Katzen erbt man den Ruhm gleich mit.
+[ 4027.8] SAGT W2_NIL_PIX_0060_2 | PIX: Blut ist dicker als Dosenlake, wie meine Großmutter zu sagen pflegte. Sie hat übrigens nie Dosenlake getrunken.
+[ 4029.5] SAGT W2_NIL_MAX_0070 | MAX: Ähm. Die Pyramide da hinten steht auf der Spitze.
+[ 4031.3] SAGT W2_NIL_PIX_0080 | PIX: Das ist dir also aufgefallen. Beachtlich, wirklich. Direkt nach dem Sand und noch vor dem Handy.
+[ 4033.2] SAGT W2_NIL_MAX_0090 | MAX: Okay. Ein Pharao, ein goldener Sack, und dann zurück aufs Sofa. Wie schwer kann das schon sein.
+[ 4034.8] SAGT W2_NIL_PIX_0100 | PIX: Genau das hast du in Schwurbelstein auch gesagt. Vor dem Troll. Und vor der Ziege.
+[ 4036.4] SAGT W2_NIL_MAX_0105 | MAX: Die Ziege hat angefangen. Das sag ich jedem, der fragt.
+[ 4038.1] SAGT W2_NIL_NAR_0110 | NAR: Im Wasser neben dem Steg hebt ein Krokodil den Kopf, sieht Pixel und senkt ihn langsam wieder. Sehr langsam.
+[ 4046.2] SAGT W2_NIL_PIX_0120 | PIX: Siehst du? Es fängt schon an. Ich habe ein Gespür für so etwas.
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 59.6 s
+> warte
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 1.7 s
+> warte
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 1.1 s
+> stand sichern l11_welt2_anfang
+KONTROLLPUNKT l11_welt2_anfang gesichert (Raum nil_delta, über Spielstand.speichern auf Platz 12)
+> status
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: -
+Abschnitt welt-2 | Spielzeit 4729 s | Sprache de | Textmodus klick | Tempo 4.0
+Figuren im Raum: Faehrmann bei Raum (235,302) Bild-x 155, Skala 0.92; Sobek bei Raum (312,240) Bild-x 232, Skala 0.85; Steinmetz bei Raum (790,268) Bild-x 710, Skala 0.87; Max bei Raum (400,310) Bild-x 320, Skala 0.93; Pixel bei Raum (445,310) Bild-x 365, Skala 0.93
+Raumbreite 1280 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R1
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_GRIMMZAHN_FOLGT, W1_KESSEL_EI, W1_KESSEL_MILCH, W1_KESSEL_PILZ, W1_KREUZUNG_1, W1_KREUZUNG_2, W1_KREUZUNG_3, W1_MAKLERIN_FREI, W1_MELK_SCHWUR, W1_MOD_GENIEST, W1_MOD_KAESE, W1_PASSWORT_MO, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R06_A_GELOEST, W1_R06_B_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_R09_GELOEST, W1_R10_B_GELOEST, W1_R11_A_GELOEST, W1_R11_B_GELOEST, W1_R12_FACKELN, W1_R12_GELOEST, W1_R12_KRONLEUCHTER, W1_R12_SCHWERTER, W1_R13_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZELDINA_FOLGT, W1_ZIEGE_FOLGT, W2_ANKUNFT, W2_WECHSEL_FREI, ZS1_EI_ABGEGEBEN, ZS1_GEPACKT
+Werte: W1_TAVERNE_WECHSEL=2, W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_ZIE_VERSUCHE=2, W1_R4B_XXL_VERSUCHE=2, W1_FLASCHE=0, ZWISCHENSPIEL=1, EINKAUFSLISTE=1, FUNDKISTE=["Reisetasche", "Eimer", "ZiegenfellVorleger", "Leuchttrank", "Zeugnis"], TASCHE=["Socke", "Dosenoeffner"]
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (72,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (111,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (150,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (189,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (228,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (267,24) 36x36
+  inv:handy  „Handy“  bei (306,24) 36x36
+  inv:kaugummi  „Kaugummi“  bei (345,24) 36x36
+  inv:kugelschreiber  „Kugelschreiber“  bei (384,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, kaugummi, kugelschreiber
+  Besitz Pixel: -
+  In der Hand: -

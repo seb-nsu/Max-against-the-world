@@ -119,8 +119,20 @@ def _zelle(text):
     return text.replace("\n", " ").strip()
 
 
+def _spalte(d, *anfaenge):
+    """Wert der ersten Spalte, deren Name mit einem der Anfänge beginnt (Tabellen der Prüfer heißen leicht verschieden)."""
+    for a in anfaenge:
+        for k, v in d.items():
+            if k.startswith(a):
+                return v
+    return ""
+
+
 def fundzeile(f, kurzverweis=None):
-    d = f["spalten"]
+    d = dict(f["spalten"])
+    d.setdefault("Raum", _spalte(d, "Raum", "Kette", "Figur"))
+    d.setdefault("Beleg", _spalte(d, "Beleg"))
+    d.setdefault("Beschreibung", _spalte(d, "Beschreibung", "Befund"))
     beschr = d.get("Beschreibung") or d.get("Befund") or ""
     vorschlag = d.get("Vorschlag", "")
     for extra in f.get("nachtraege", []):
@@ -137,6 +149,9 @@ def fundzeile(f, kurzverweis=None):
     prio_text = f"**{prio}**" if prio == "kritisch" else prio
     if "Vorbehalt" in d.get("Priorität", ""):
         prio_text += ", unter Vorbehalt"
+    m = re.search(r"\((im Reality-Check[^)]*)\)", d.get("Priorität", ""))
+    if m:
+        prio_text += f" ({m.group(1)})"
     ident = f"**{f['id']}**" if prio == "kritisch" else f["id"]
     zellen = [ident, d.get("Raum", d.get("Raum/Kette", "")), prio_text, d.get("Kategorie", ""),
               beschr, d.get("Beleg", d.get("Beleg (Datei)", "")), vorschlag]

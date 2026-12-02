@@ -1,0 +1,158 @@
+> warte
+[ 1284.2] SAGT W2_ZURU_PIX_0100_2 | PIX: Genau wie Fähren. Und Öfen. Und, wenn ich das anmerken darf, Dosenöffner.
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 5.4 s
+> klick @ausgang_agora
+ZIEL @ausgang_agora (Ausgang „Agora“), Klickfläche im Bild x 55–120, y 40–215; gewinnt an 36 von 36 Probestellen
+KLICK (87,127) auf: ausgang_agora „Agora“
+[ 1303.3] RAUM agora (vorher startbuero)
+[ 1304.7] GESPEICHERT Platz 16
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 18.1 s
+> warte
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 1.9 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1309.1] LÄUFT zum Zeiger, Raumpunkt (726,320)
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 1.9 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1314.9] LÄUFT zum Zeiger, Raumpunkt (1036,320)
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1321.0] LÄUFT zum Zeiger, Raumpunkt (1270,320)
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 2.4 s
+> klick @weg_zum_faehrsteg
+ZIEL @weg_zum_faehrsteg (Ausgang „Weg zum Fährsteg“), Klickfläche im Bild x 590–640, y 180–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,230) auf: weg_zum_faehrsteg „Weg zum Fährsteg“
+[ 1338.3] RAUM faehrsteg_olympia (vorher agora)
+[ 1339.5] GESPEICHERT Platz 14
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 14.9 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–100, y 240–300; gewinnt an 36 von 36 Probestellen
+KLICK (50,270) auf: faehre „Fähre“
+LAGE menue | Raum faehrsteg_olympia | Max (89,299) Skala 0.91 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 13.7 s
+> option "Hafen Syrakus"
+[ 1356.9] OPTION [1] „Hafen Syrakus“ angeklickt bei (316,338)
+[ 1358.3] ZUSTAND W2_ZEITLOS_THUNFISCHDOSE = true
+[ 1358.3] ZUSTAND W2_FAHRT_SYRAKUS = true
+[ 1360.5] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 1362.1] SAGT W2_FAHR_PIX_0260 | PIX: Die Dose altert nicht, selbstverständlich nicht. Sie ist zeitlos, genau wie ich.
+[ 1364.5] SAGT W2_FAHR_PIX_0260_2 | PIX: Wir zwei haben eine Menge gemeinsam, wenn man davon absieht, dass sie leer ist und ich nicht.
+[ 1366.6] SAGT W2_FAHR_FAE_0050 | FAE: Fünfundzwanzig Jahre bis Syrakus. Eine kurze Strecke, für einen Stein gerade mal ein Nickerchen.
+[ 1368.7] SAGT W2_FAHR_FAE_0290 | FAE: Syrakus, Ende der Strecke. Dahinter kommt nur noch Meer, und das Meer nimmt keine Katzen.
+[ 1370.5] ZUSTAND W2_FAEHRE_STEG = hafen_syrakus
+[ 1370.5] ZUSTAND W2_FAHRTEN = 2
+[ 1371.8] ZUSTAND BESUCHT_hafen_syrakus
+[ 1372.1] RAUM hafen_syrakus (vorher faehrsteg_olympia)
+[ 1373.3] GESPEICHERT Platz 15
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 18.2 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> warte 3
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 4.7 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick @gasse_zur_werkstatt
+ZIEL @gasse_zur_werkstatt (Ausgang „Gasse zur Werkstatt“), Klickfläche im Bild x 520–640, y 110–240; gewinnt an 36 von 36 Probestellen
+KLICK (580,175) auf: gasse_zur_werkstatt „Gasse zur Werkstatt“
+[ 1394.8] ZUSTAND BESUCHT_werkstatt
+[ 1395.3] RAUM werkstatt (vorher hafen_syrakus)
+[ 1396.5] GESPEICHERT Platz 16
+[ 1396.5] ZUSTAND W2_BESUCHT_WERKSTATT = true
+[ 1396.5] SAGT W2_WERK_MAX_0010 | MAX: Zahnräder, Hebel, Spiegel und eine Badewanne. Wenn Opa hier wohnen würde, käme er nie wieder raus. Er hätte sogar Meerblick.
+[ 1398.6] SAGT W2_WERK_PIX_0020 | PIX: Es riecht nach Tinte, Schweiß und Genie.
+[ 1400.5] SAGT W2_WERK_PIX_0020_2 | PIX: Zwei dieser drei Gerüche mag ich nicht, und ich überlasse es deiner Fantasie, welche.
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 21.2 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> warte 2
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @hieron
+ZIEL @hieron (Figur „Hieron“), Klickfläche im Bild x 84–135, y 139–345; gewinnt an 36 von 36 Probestellen
+KLICK (110,242) auf: hieron „Hieron“
+[ 1423.9] GESPRÄCH beginnt: Hieron
+[ 1423.9] SAGT W2_WERK_MAX_0450 | MAX: Ihr seid der König?
+[ 1424.7] SAGT W2_WERK_HIE_0460 | HIE: Ich bin Hieron. Ich habe einen Goldschmied, eine Krone und einen Verdacht. Und einen Erfinder, der badet, statt zu rechnen.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 17.2 s
+> option 0470
+[ 1429.4] OPTION [0470] „Darf ich die Krone mal sehen?“ angeklickt bei (320,270)
+[ 1430.1] SAGT W2_WERK_MAX_0470 | MAX: Darf ich die Krone mal sehen?
+[ 1431.5] SAGT W2_WERK_HIE_0480 | HIE: Hier, die Krone und der Barren, beide gleich schwer.
+[ 1433.6] SAGT W2_WERK_HIE_0480_2 | HIE: Beweis mir, dass sie nicht aus reinem Gold ist. Oder dass sie es ist. Mir reicht ein Beweis.
+[ 1435.9] SAGT W2_WERK_MAX_0610 | MAX: Gleich schwer heißt also nicht automatisch gleich echt.
+[ 1438.1] SAGT W2_WERK_HIE_0620 | HIE: Genau. Dann erklär mir das bitte. Ich verstehe es nämlich auch nicht, und ich bin der König.
+[ 1440.6] INVENTAR + krone (Max)
+[ 1443.1] INVENTAR + goldbarren (Max)
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 18.2 s
+> option 0490
+[ 1447.5] OPTION [0490] „Warum setzt du sie nicht einfach auf?“ angeklickt bei (316,338)
+[ 1448.1] SAGT W2_WERK_MAX_0490 | MAX: Warum setzt du sie nicht einfach auf?
+[ 1449.9] SAGT W2_WERK_HIE_0500 | HIE: Eine falsche Krone tragen? Dann bin ich ein falscher König.
+[ 1451.9] SAGT W2_WERK_HIE_0500_2 | HIE: Dann kann ich gleich nach Ägypten gehen, zu dem, der sich nicht entscheiden kann.
+[ 1454.1] SAGT W2_WERK_MAX_0630 | MAX: Ramses? Der überlegt seit elf Jahren, wie er heißen will.
+[ 1455.9] SAGT W2_WERK_HIE_0640 | HIE: Siehst du. So endet man ohne echte Krone.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 12.9 s
+> option 0510
+[ 1460.4] OPTION [0510] „Ich seh mir das an.“ angeklickt bei (320,304)
+[ 1460.8] SAGT W2_WERK_MAX_0510 | MAX: Ich seh mir das an.
+[ 1461.7] SAGT W2_WERK_HIE_0520 | HIE: Sieh schnell hin. Ich stehe hier schon seit dem Frühstück.
+[ 1463.8] GESPRÄCH endet: Hieron
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 5.7 s
+> warte
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @messbecher
+ZIEL @messbecher (Prop „Messbecher“), Klickfläche im Bild x 240–264, y 150–168; gewinnt an 36 von 36 Probestellen
+KLICK (252,159) auf: messbecher „Messbecher“
+[ 1478.2] SAGT W2_WERK_MAX_0120 | MAX: Messbecher. Eingepackt.
+[ 1480.0] INVENTAR + messbecher (Max)
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 16.6 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 4.9 s
+> warte
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick inv:krone
+GEGENSTAND krone „Krone“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand Krone
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: krone | Dauer 3.6 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 1504.2] SAGT W2_KRON_MAX_0070 | MAX: Die Krone ins Wasser. Es schwappt über, und Archimedes zuckt zusammen.
+[ 1505.8] ZUSTAND W2_GETAUCHT = krone
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 13.3 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 5.0 s
+> klick inv:messbecher
+GEGENSTAND messbecher „Messbecher“ in der Leiste bei (579,24)
+KLICK (579,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 2.9 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 1524.4] SAGT W2_KRON_MAX_0080 | MAX: Ich fang das Wasser auf. Zwei Striche.
+[ 1526.3] ZUSTAND W2_KRONE_GEMESSEN = true
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 12.7 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.6 s
+> klick inv:goldbarren
+GEGENSTAND goldbarren „Goldbarren“ in der Leiste bei (540,24)
+KLICK (540,24) auf: Oberfläche Gegenstand Goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: goldbarren | Dauer 3.6 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 1546.4] SAGT W2_KRON_MAX_0090 | MAX: Jetzt der Barren ins Wasser. Es schwappt, aber weniger.
+[ 1548.4] ZUSTAND W2_GETAUCHT = goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 14.5 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.8 s

@@ -4,7 +4,7 @@
 
 ## Gesamturteil
 
-Der Humor trägt. Die Text-Prüfer haben gut 5900 deutsche Zeilen des gebauten Spiels gelesen und dazu die 1261 Zeilen von Welt 4; in keinem Abschnitt gibt es einen kritischen Textfund. Die Figuren sind an ihrer Sprechweise zu erkennen, die Pointen kommen aus der Lage und aus Gegenständen, und die Running Gags werden über vier Welten gesteigert und bezahlt. Welt 3 ist textlich die sauberste Welt, Zwischenspiel 1 bis 3 haben die besten Dialoge.
+Der Humor trägt. Die Text-Prüfer haben gut 5900 deutsche Zeilen des gebauten Spiels gelesen und dazu die 1261 Zeilen von Welt 4; in keinem Abschnitt gibt es einen kritischen Textfund. Die Figuren sind an ihrer Sprechweise zu erkennen, die Pointen kommen aus der Lage und aus Gegenständen, und die Running Gags werden über vier Welten gesteigert und bezahlt. Welt 3 ist textlich die sauberste Welt, Zwischenspiel 1 bis 3 haben die besten Dialoge im Umfang des ersten Text-Prüfers (Prolog, Zwischenspiele, Welt 1).
 
 **Was den Humor im Spiel schwächt, liegt meist nicht am Text:**
 

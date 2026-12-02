@@ -72,10 +72,10 @@ Die folgende Tabelle ordnet die Funde nach gemeinsamer Ursache oder Bauart. Die 
 | Muster | Worum es geht | Funde |
 | --- | --- | --- |
 | M-01 | Figuren stehen nach einer Szene außerhalb des Raums oder am falschen Platz | GD-W1-K1, R5-W2-24, R5-W2-28, R5-W2-39, R5-W2-40, R5-W1-11, R5-W2-32 |
-| M-02 | Speichern und Laden stellt nicht den ganzen Zustand wieder her | R5-P-01, R5-P-19, R5-W1-34, R5-W2-06, R5-W3-22, R5-W1-39, R5-W1-43, R5-W1-44 |
+| M-02 | Speichern und Laden stellt nicht den ganzen Zustand wieder her | R5-P-01, R5-P-19, R5-W1-34, R5-W2-06, R5-RC-01, R5-W3-22, R5-W1-39, R5-W1-43, R5-W1-44 |
 | M-03 | Die Lösung steht im Auswahlmenü in Lösungsreihenfolge | R5-W1-29, GD-W2-07, R5-W2-11, R5-W2-50, R5-W3-04, R5-W3-05 |
 | M-04 | Lange Szenen ohne Eingabe und ohne Bewegung | R5-P-27, R5-P-30, R5-W2-34, R5-W3-25 |
-| M-05 | Handlung steht nur im Text, im Bild bewegt sich nichts | R5-W1-17, R5-W1-27, R5-W1-36, R5-W1-37, R5-W1-40, R5-W2-22, R5-W2-25, R5-W2-29, R5-W2-42, R5-W2-51, R5-W3-24, R5-W3-26, R5-W3-07, R5-P-24 |
+| M-05 | Handlung steht nur im Text, im Bild bewegt sich nichts | R5-W1-17, R5-W1-27, R5-W1-36, R5-W1-37, R5-W1-40, R5-W2-25, R5-W2-29, R5-W2-42, R5-W2-51, R5-W3-24, R5-W3-26, R5-W3-07, R5-P-24 |
 | M-06 | Figuren stehen beim Reden ineinander | R5-P-12, R5-P-23, R5-P-28, R5-W1-04, GD-W2-05, R5-W2-10, R5-W3-17 |
 | M-07 | Übergaben und Aktionen aus der Ferne (kein Hingehen mit Gegenstand in der Hand) | R5-W2-16, R5-W2-27, R5-W2-49, R5-W3-03, R5-W3-12 |
 | M-08 | Ablehnungszeilen aus dem Ersatzpool an Rätselobjekten und Pflichtstellen | GD-P-03, GD-P-07, R5-P-21, R5-P-26, R5-W1-07, R5-W1-31, R5-W2-47, R5-W3-16, R5-W3-23, GD-W3-04 |
@@ -86,8 +86,8 @@ Die folgende Tabelle ordnet die Funde nach gemeinsamer Ursache oder Bauart. Die 
 **Was daraus folgt:**
 
 - **M-01** hat eine Ursache und eine Korrektur. Die Herleitung steht im Kapitel Welt 2, Abschnitt „Ursache der Blocker“: Nach `laufen_zu` steht Popochius gepufferte Position auf dem Laufziel; `Spiel.figur_hier()` setzt danach nur `position`, und das nächste Animationsbild stellt die Figur wieder auf den Puffer. Vier Stellen im Projekt machen den Abgleich schon richtig. Vorschlag: eine Funktion `CQFigur.hinstellen(pos)`, die Position und Puffer zusammen setzt, und ein Prüflauf ohne Testmodus, der nach jeder Szene meldet, wenn eine Figur außerhalb der Raumbreite steht.
-- **M-02** ist keine einzelne Ursache, sondern eine Lücke: Was nicht in `Zustand` gespeichert ist, überlebt das Laden nicht oder falsch. Betroffen sind Popochius Merkmal `ever_collected` (R5-P-01, R5-P-19), der Aufbau der Gespräche (R5-W1-34), benutzte Einmal-Optionen (R5-W2-06), der Fortschritt innerhalb einer Schluss-Szene (R5-W3-22), die Zuruf-Warteschlange (R5-W1-39), das Inventar eines vorher geladenen Stands (R5-W1-43) und die Position und der Gesprächsverlauf von Figuren aus der laufenden Sitzung (R5-W1-44). Die vorhandenen Tests laden immer den eben gespeicherten Stand in derselben Sitzung und vergleichen den Zustand mit sich selbst. Drei Proben fehlen: speichern, Programm neu starten, laden; in laufender Sitzung einen älteren Stand laden; und zwei verschiedene Stände nacheinander laden.
-- **M-03** ist eine Entscheidung im Menübau. Abhilfe an allen fünf Stellen gleich: Zeilen mischen, nach jeder Wahl die benutzte Zeile entfernen oder die Auswahl zweistufig machen.
+- **M-02** ist keine einzelne Ursache, sondern eine Lücke: Was nicht in `Zustand` gespeichert ist, überlebt das Laden nicht oder falsch. Betroffen sind Popochius Merkmal `ever_collected` (R5-P-01, R5-P-19), der Aufbau der Gespräche (R5-W1-34), benutzte Einmal-Optionen (R5-W2-06), der Fortschritt innerhalb einer Schluss-Szene (R5-W3-22), die Zuruf-Warteschlange (R5-W1-39), das Inventar eines vorher geladenen Stands (R5-W1-43), der Zahlentyp in Listen (R5-RC-01: Zahlen kommen nach dem Laden als Kommazahlen zurück, Vergleiche mit ganzen Zahlen schlagen fehl) und die Position und der Gesprächsverlauf von Figuren aus der laufenden Sitzung (R5-W1-44). Die vorhandenen Tests laden immer den eben gespeicherten Stand in derselben Sitzung und vergleichen den Zustand mit sich selbst. Drei Proben fehlen: speichern, Programm neu starten, laden; in laufender Sitzung einen älteren Stand laden; und zwei verschiedene Stände nacheinander laden.
+- **M-03** ist eine Entscheidung im Menübau. Sechs Stellen, an vier davon steht die Lösung in Lösungsreihenfolge (bei R5-W2-11 in Sammelreihenfolge; R5-W2-11 und R5-W3-05 sind kosmetisch). Abhilfe überall gleich: Zeilen mischen, nach jeder Wahl die benutzte Zeile entfernen oder die Auswahl zweistufig machen.
 - **M-04 und M-05** gehören zusammen und sind der größte Hebel für den Eindruck des Spiels. Viele dieser Stellen brauchen keine neue Grafik: Die Animationen sind vorhanden und werden in der Szene nicht benutzt (Opas `walk`, `werkbank`, `panik` in der Auftrag-Szene; Pixels Trab beim Déjà-vu).
 - **M-06 und M-07** sind zwei Seiten derselben Lücke: Es gibt keine festen Standpunkte. Wo Max steht, hängt davon ab, woher er kommt, und mit einem Gegenstand in der Hand geht er gar nicht hin. Vorschlag: je ansprechbarer Figur ein Gehe-Punkt mit Abstand und Blickrichtung im Bauplan, und derselbe Weg für „Gegenstand auf Figur“ wie für das Ansprechen.
 - **M-08** lässt sich automatisch finden: Die Fernsteuerung meldet jede Zeile aus dem Ersatzpool. Ein Lauf „jedes Objekt in jedem Zustand einmal ansehen und benutzen“ liefert die Liste; für Welt 3 liegt er vor (Kapitel Welt 3, Abtast-Lauf).
@@ -145,7 +145,7 @@ Hauptfund: **R5-P-05** (kosmetisch). Bestätigt durch: GD-W1-05.
 
 ### S-06: Ein laufender Zuruf schluckt den nächsten Klick
 
-Hauptfund: **R5-P-08** (kosmetisch). Bestätigt durch: GD-W1-04.
+Hauptfund: **R5-P-08** (wichtig). Bestätigt durch: GD-W1-04.
 
 | ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -158,3 +158,11 @@ Hauptfund: **R5-P-20** (wichtig). Bestätigt durch: R5-W1-33.
 | ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
 | --- | --- | --- | --- | --- | --- | --- |
 | R5-W1-33 | dachboden (ZS1, Packen) | kosmetisch | Sonstiges (Oberfläche) | Unter „Daneben liegt“ steht „Opas Reisetasche“ selbst als packbarer Gegenstand (Pixel dazu: Ersatzzeile `SYS_ERS_PIX_0130`). Der Zeiger ist im Pack-Fenster eine Sanduhr. Opas Zettel und der Tarifvertrag stehen nicht in der Liste und verschwinden erst beim Drehen. | Bild wie oben; Verlauf 9272, 9389–9390 | Reisetasche aus der Liste nehmen, normalen Zeiger zeigen. |
+
+### S-08: Archimedes bleibt nach dem Heureka außerhalb der Werkstatt
+
+Hauptfund: **R5-W2-28** (kritisch). Bestätigt durch: R5-W2-22.
+
+| ID | Raum | Priorität | Kategorie | Beschreibung | Beleg | Vorschlag |
+| --- | --- | --- | --- | --- | --- | --- |
+| R5-W2-22 | werkstatt | wichtig | Animation, Positionierung | **Die Trainings-Szene nach dem Heureka findet ohne Archimedes und ohne Hebel statt.** Archimedes rennt hinaus (gut: eigene Posen, Arme hoch, Lauf nach rechts) und bleibt bei Raum (720,300) außerhalb des Bildes. Er spricht danach elf Zeilen („So! Angezogen! … ich lege hinten Gewicht rein“, „Besser! Der Winkel!“) von außerhalb; im Bild sind nur Hieron, Max und Pixel. Max „fliegt“ dreimal an derselben Stelle neben der Badewanne: Sitz-Pose auf einer Kiste, dann eine Sprung-Pose in Richtung Hieron, der Hebel steht unbenutzt in der Raummitte. Die drei Flüge (Sand, sauberer Bogen, Landung) erzählt nur der Erzähler. Nach der Szene steht Archimedes weiter bei (720,300). | [`belege/pr-w2/werk_heureka_und_training_ohne_archimedes_max_fliegt_neben_der_wanne.png`](../belege/pr-w2/werk_heureka_und_training_ohne_archimedes_max_fliegt_neben_der_wanne.png) (Bild 60: Heureka; 195 und 365: „Flug“ neben der Wanne); Film `r5_heureka` (548 Bilder, Tempo 1); `status` danach: „Archimedes bei Raum (720,300)“ | Archimedes vor `W2_TRAI_ARC_0010` wieder hereinlaufen lassen; Max zum Hebel stellen und den Flug als Bogen über dem Hebel zeigen (drei Weiten). |

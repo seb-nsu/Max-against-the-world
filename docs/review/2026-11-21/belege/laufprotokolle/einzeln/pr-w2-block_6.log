@@ -1,0 +1,103 @@
+> warte
+[ 1613.7] SAGT W2_ZURU_PIX_0060_2 | PIX: Das sind trotzdem zwei mehr als du, und ich zähle sehr großzügig.
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 5.9 s
+> klick @ausgang_hafen
+ZIEL @ausgang_hafen (Ausgang „Hafen“), Klickfläche im Bild x 590–640, y 40–280; gewinnt an 35 von 36 Probestellen (sonst: essigkrug 1)
+KLICK (615,160) auf: ausgang_hafen „Hafen“
+[ 1630.7] RAUM hafen_syrakus (vorher werkstatt)
+[ 1632.0] GESPEICHERT Platz 15
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 16.3 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–170, y 165–205; gewinnt an 25 von 36 Probestellen (sonst: sanduhr_syrakus 11)
+KLICK (12,169) auf: faehre „Fähre“
+LAGE menue | Raum hafen_syrakus | Max (100,249) Skala 0.81 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 12.9 s
+> option "Fährsteg Olympia"
+[ 1648.3] OPTION [1] „Fährsteg Olympia“ angeklickt bei (316,338)
+[ 1649.7] ZUSTAND W2_ZEITLOS_OLIVENOEL = true
+[ 1649.7] ZUSTAND W2_FAHRT_AUFWAERTS = true
+[ 1651.9] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 1653.6] SAGT W2_FAHR_MAX_0270 | MAX: Das Öl bleibt Öl. Kein Sanduhr-Symbol. Der Zeit ist es egal.
+[ 1655.4] SAGT W2_FAHR_MAX_0060 | MAX: Die Sanduhr läuft rückwärts. Wir spulen gerade zurück, und außer dem Sand merkt das keiner.
+[ 1657.0] SAGT W2_FAHR_FAE_0280 | FAE: Olympia. Aussteigen, wer Sport mag. Ich bleib sitzen.
+[ 1658.6] ZUSTAND W2_FAEHRE_STEG = faehrsteg_olympia
+[ 1658.6] ZUSTAND W2_FAHRTEN = 3
+[ 1660.1] RAUM faehrsteg_olympia (vorher hafen_syrakus)
+[ 1661.2] GESPEICHERT Platz 16
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 14.8 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> warte 3
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 4.4 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (230,315) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @weg_zur_agora
+ZIEL @weg_zur_agora (Ausgang „Weg zur Agora“), Klickfläche im Bild x 560–640, y 110–260; gewinnt an 36 von 36 Probestellen
+KLICK (600,185) auf: weg_zur_agora „Weg zur Agora“
+[ 1682.7] RAUM agora (vorher faehrsteg_olympia)
+[ 1684.0] GESPEICHERT Platz 14
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 15.3 s
+> warte
+LAGE frei | Raum agora | Max (1215,310) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.7 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1687.7] LÄUFT zum Zeiger, Raumpunkt (645,320)
+LAGE frei | Raum agora | Max (645,320) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 5.9 s
+> warte
+LAGE frei | Raum agora | Max (645,320) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 1.4 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1694.9] LÄUFT zum Zeiger, Raumpunkt (330,320)
+LAGE frei | Raum agora | Max (330,320) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum agora | Max (330,320) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 1.8 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+[ 1700.5] LÄUFT zum Zeiger, Raumpunkt (15,320)
+LAGE frei | Raum agora | Max (15,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum agora | Max (15,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @bogen_zum_stadion
+ZIEL @bogen_zum_stadion (Ausgang „Bogen zum Stadion“), Klickfläche im Bild x 70–180, y 80–270; gewinnt an 36 von 36 Probestellen
+KLICK (125,175) auf: bogen_zum_stadion „Bogen zum Stadion“
+[ 1715.1] ZUSTAND BESUCHT_stadion
+[ 1715.6] RAUM stadion (vorher agora)
+[ 1716.9] GESPEICHERT Platz 15
+[ 1716.9] ZUSTAND W2_BESUCHT_STADION = true
+[ 1716.9] SAGT W2_STAD_MAX_0010 | MAX: Ein Stadion. Hier schwitzen Leute mit Absicht. Und nennen das Freizeit.
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 14.5 s
+> warte
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.7 s
+> warte 3
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 4.7 s
+> warte
+LAGE frei | Raum stadion | Max (1200,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.1 s
+> klick @startlinie
+ZIEL @startlinie (Hotspot „Startlinie“), Klickfläche im Bild x 422–442, y 200–240; gewinnt an 36 von 36 Probestellen
+KLICK (432,220) auf: startlinie „Startlinie“
+[ 1736.0] ZUSTAND W2_TAG1_LAEUFT = true
+[ 1736.0] SAGT W2_TAG1_RAM_0010 | RAM: Die Spiele sind eröffnet! Oder sie beginnen! Oder … fangt einfach an!
+[ 1737.9] SAGT W2_TAG1_LEO_0020 | LEO: MARATHON!
+[ 1739.1] SAGT W2_TAG1_MAX_0030 | MAX: Das ist der Stadionlauf. Einmal geradeaus.
+[ 1741.4] SAGT W2_TAG1_LEO_0040 | LEO: MARATHOOON!
+[ 1742.6] SAGT W2_TAG1_MAX_0050 | MAX: Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn.
+[ 1744.8] SAGT W2_TAG1_NAR_0060 | NAR: Max läuft. Die Schildkröte neben der Bahn läuft auch. Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn.
+[ 1752.8] SAGT W2_TAG1_PIX_0070 | PIX: Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass so etwas unmöglich ist.
+[ 1754.4] SAGT W2_TAG1_PIX_0070_2 | PIX: Der Philosoph hat Max nicht gekannt.
+[ 1756.4] SAGT W2_TAG1_NAR_0080 | NAR: Max überquert die Ziellinie. Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora.
+[ 1764.3] SAGT W2_TAG1_MAX_0090 | MAX: Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's.
+[ 1769.9] SAGT W2_TAG1_RAM_0140 | RAM: Er ist angekommen! Das zählt! Oder? Es zählt. Ich habe entschieden, dass es zählt. Weiter!
+[ 1771.4] SAGT W2_TAG1_LEO_0150 | LEO: WO IST DAS ZIEL? ICH BIN IN SYRAKUS! HIER IST EIN NASSER MANN!
+[ 1773.5] SAGT W2_TAG1_MAX_0160 | MAX: Hermes' Sandalen sind weg, eine davon Richtung Agora. Ich hab so das Gefühl, da seh ich sie wieder.
+[ 1775.6] SAGT W2_TAG1_PIX_0170 | PIX: Jetzt kommt der Hebel. Du setzt dich hin, ich lege nichts hinein, und du fliegst nirgendwohin.
+[ 1777.5] SAGT W2_TAG1_PIX_0170_2 | PIX: So stelle ich mir Sport vor. Er ist kurz, er ist ruhig, und keiner schwitzt.
+[ 1779.8] SAGT W2_HEBL_ARC_0010 | ARC: Gewicht hinten, Junge vorne, dazwischen der Winkel. Drei Dinge. Mehr ist Physik nie.
+[ 1781.8] INVENTAR - sandalen (Max)
+[ 1782.9] ZUSTAND W2_LAUF_GEOELT = true
+[ 1782.9] ZUSTAND W2_KORB = []
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 56.7 s
+> warte 5
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 6.7 s
+> warte
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.6 s

@@ -1,0 +1,229 @@
+> klick @schreiber
+ZIEL @schreiber (Figur „Schreiber“), Klickfläche im Bild x 287–322, y 193–300; gewinnt an 36 von 36 Probestellen
+KLICK (305,246) auf: schreiber „Schreiber“
+[  143.4] GESPRÄCH beginnt: Schreiber
+[  143.4] SAGT W2_HIER_MAX_0010 | MAX: Ich muss mit dem Pharao reden.
+[  144.8] SAGT W2_HIER_SCH_0020 | SCH: Dann schreib ihm. Vier Zeichen, ein Satz. Hier ist die Bildtafel mit sechzehn Kacheln. Mehr Zeichen hat der Pharao nie gelernt.
+[  146.8] INVENTAR + bildtafel (Max)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 17.9 s
+> warte
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.6 s
+> option 0100
+[  153.1] OPTION [0100] „Ich überlege noch.“ angeklickt bei (320,311)
+[  153.5] SAGT W2_HIER_MAX_0100 | MAX: Ich überlege noch.
+[  154.5] SAGT W2_HIER_SCH_0110 | SCH: Überleg schnell. Der Pharao überlegt nämlich auch, und zwar seit elf Jahren.
+[  156.7] GESPRÄCH endet: Schreiber
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 5.9 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> rklick @inschrift
+ZIEL @inschrift (Hotspot „Inschrift“), Klickfläche im Bild x 440–525, y 80–225; gewinnt an 36 von 36 Probestellen
+RKLICK (482,152) auf: inschrift „Inschrift“
+[  169.5] SAGT W2_THRO_PIX_0290 | PIX: Eine Grammatik, in der das Essen ein Mund ist.
+[  171.3] SAGT W2_THRO_PIX_0290_2 | PIX: Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt.
+[  173.6] ZUSTAND NAHANSICHT_hieroglyphen_grammatik
+LAGE ueberlagerung:nahansicht | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 16.0 s
+> knopf X
+KLICK Knopf „X“ bei (618,19)
+[  177.6] SAGT W2_THRO_MAX_0280 | MAX: Erst, wer handelt. Dann, wem er dient. Dann, wen er bittet. Zuletzt die Tat als Körperteil: Ohr für Gehör, Mund für Brot, Hand für Gold.
+LAGE text | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> warte
+[  180.8] SAGT W2_THRO_PIX_0290 | PIX: Eine Grammatik, in der das Essen ein Mund ist.
+[  183.0] SAGT W2_THRO_PIX_0290_2 | PIX: Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt.
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 7.7 s
+> klick inv:bildtafel
+GEGENSTAND bildtafel „Bildtafel“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Bildtafel
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | Dauer 2.4 s
+> klick @schreiber
+ZIEL @schreiber (Figur „Schreiber“), Klickfläche im Bild x 287–322, y 193–300; gewinnt an 36 von 36 Probestellen
+KLICK (305,246) auf: schreiber „Schreiber“
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 10.0 s
+> option "Mann"
+[  199.4] OPTION [0] „Mann“ angeklickt bei (316,260)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 2.5 s
+> option "Katze"
+[  201.8] OPTION [1] „Katze“ angeklickt bei (316,277)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 2.7 s
+> option "Pharao"
+[  204.5] OPTION [2] „Pharao“ angeklickt bei (316,294)
+LAGE menue | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: bildtafel | 16 Optionen (Befehl optionen) | Dauer 3.2 s
+> option "Ohr"
+[  207.7] OPTION [3] „Ohr“ angeklickt bei (316,311)
+[  208.0] SAGT W2_HIER_MAX_0250 | MAX: Mann, Katze, Pharao, Ohr: „Diener der Katze bittet den Pharao um Gehör.“ Das stimmt sogar. Leider.
+[  213.2] SAGT W2_HIER_SCH_0260 | SCH: Grammatisch sauber, inhaltlich seltsam. Ich trag's rein.
+[  213.7] SAGT W2_HIER_PIX_0270 | PIX: „Diener der Katze.“ Ich möchte, dass das auf deinem Hoodie steht, junger Mann.
+[  215.9] SAGT W2_HIER_PIX_0270_2 | PIX: In Gold, auf dem Rücken, damit es jeder lesen kann, der hinter dir hergeht. Also ich.
+[  218.7] SAGT W2_HIER_SCH_0280 | SCH: Der Pharao hat gelesen. Also, ich hab gelesen, und er hat genickt. Er empfängt euch, sobald der Kater euch durchlässt. Viel Glück.
+[  220.7] ZUSTAND W2_R02_A_GELOEST = true
+[  220.7] INVENTAR - bildtafel (Max)
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 16.2 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (257,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[  226.2] LÄUFT zum Zeiger, Raumpunkt (5,330)
+LAGE frei | Raum thronsaal_ramses | Max (8,330) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 3.5 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (8,330) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 10–100, y 100–290; gewinnt an 36 von 36 Probestellen
+KLICK (55,195) auf: ausgang_nil_delta „Nil-Delta“
+[  241.5] RAUM nil_delta (vorher thronsaal_ramses)
+[  242.7] GESPEICHERT Platz 15
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 13.4 s
+> warte
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.9 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[  246.6] FIGUR jetzt Pixel
+LAGE frei | Raum nil_delta | Pixel (1175,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.7 s
+> klick 20 320
+KLICK (20,320) auf: nichts (freie Fläche)
+[  248.2] LÄUFT zum Zeiger, Raumpunkt (660,320)
+LAGE frei | Raum nil_delta | Pixel (660,320) Skala 0.95 | Kamera x=340 | Hand: - | Dauer 6.9 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (660,320) Skala 0.95 | Kamera x=340 | Hand: - | Dauer 1.5 s
+> klick 20 320
+KLICK (20,320) auf: nichts (freie Fläche)
+[  256.5] LÄUFT zum Zeiger, Raumpunkt (360,320)
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 1.9 s
+> klick @sobek
+ZIEL @sobek (Figur „Sobek“), Klickfläche im Bild x 255–289, y 194–240; gewinnt an 36 von 36 Probestellen
+KLICK (272,217) auf: sobek „Sobek“
+[  271.3] SAGT W2_INV_PIX_0080 | PIX: Ein Krokodil, das sich vor mir verneigt. Das ist das erste vernünftige Reptil, das ich kenne.
+[  273.7] SAGT W2_INV_PIX_0080_2 | PIX: Zugegeben, es ist auch das einzige. Aber es setzt einen sehr hohen Maßstab.
+[  276.0] ZUSTAND W2_SOBEK_FOLGT = true
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 15.2 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (359,320) Skala 0.95 | Kamera x=40 | Hand: - | Dauer 1.9 s
+> portraet max
+KLICK Porträt max (28,28)
+[  280.4] FIGUR jetzt Max
+LAGE frei | Raum nil_delta | Max (413,320) Skala 0.95 | Kamera x=93 | Hand: - | Dauer 2.7 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[  283.0] LÄUFT zum Zeiger, Raumpunkt (723,320)
+LAGE frei | Raum nil_delta | Max (723,320) Skala 0.95 | Kamera x=403 | Hand: - | Dauer 3.7 s
+> warte
+LAGE frei | Raum nil_delta | Max (723,320) Skala 0.95 | Kamera x=403 | Hand: - | Dauer 1.7 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[  288.3] LÄUFT zum Zeiger, Raumpunkt (1033,320)
+LAGE frei | Raum nil_delta | Max (1033,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum nil_delta | Max (1033,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick @sandweg
+ZIEL @sandweg (Ausgang „Sandweg“), Klickfläche im Bild x 590–640, y 250–356; gewinnt an 36 von 36 Probestellen
+KLICK (615,303) auf: sandweg „Sandweg“
+[  305.0] RAUM thronsaal_ramses (vorher nil_delta)
+[  306.1] GESPEICHERT Platz 16
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 14.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[  310.1] FIGUR jetzt Pixel
+LAGE frei | Raum thronsaal_ramses | Pixel (105,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 2.2 s
+> klick 620 330
+KLICK (620,330) auf: nichts (freie Fläche)
+[  312.1] LÄUFT zum Zeiger, Raumpunkt (620,330)
+LAGE frei | Raum thronsaal_ramses | Pixel (620,330) Skala 0.94 | Kamera x=300 | Hand: - | Dauer 7.2 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (620,330) Skala 0.94 | Kamera x=300 | Hand: - | Dauer 2.0 s
+> klick 620 330
+KLICK (620,330) auf: nichts (freie Fläche)
+[  321.3] LÄUFT zum Zeiger, Raumpunkt (920,330)
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 4.9 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 2.2 s
+> klick @hofkater
+ZIEL @hofkater (Figur „Hofkater“), Klickfläche im Bild x 152–187, y 238–298; gewinnt an 36 von 36 Probestellen
+KLICK (170,268) auf: hofkater „Hofkater“
+[  337.7] SAGT W2_DUEL_PIX_0040 | PIX: Verzeihung. Du sitzt auf meinem Kissen.
+[  339.7] SAGT W2_DUEL_HOF_0050 | HOF: Ich sitze auf dem Kissen des Hofes. Du bist eine Hauskatze mit Elektronik am Hals.
+[  342.3] SAGT W2_DUEL_PIX_0060 | PIX: Ich bin ein Gott, du Sofakissenbewohner. Das Krokodil hat sich vor mir verneigt, der Fährmann hat sich verneigt,
+[  344.4] SAGT W2_DUEL_PIX_0060_2 | PIX: und ein Grashalm am Ufer hat sich, wenn ich mich recht erinnere, ebenfalls verneigt. Es war windstill.
+[  346.6] SAGT W2_DUEL_HOF_0070 | HOF: Ein Gott hat eine Opfergabe, ein Gefolge und ein Wunder. Ich habe eine Opfergabe und ein Gefolge. Du hast einen Jungen mit Sand im Schuh.
+[  350.1] SAGT W2_DUEL_PIX_0080 | PIX: Dann zählen wir Verbeugungen, hier und jetzt, vor dem Thron. Wer mehr bekommt, bekommt das Kissen.
+[  350.5] SAGT W2_DUEL_PIX_0080_2 | PIX: Und das Ohr.
+[  351.5] SAGT W2_DUEL_PIX_0080_3 | PIX: Ich meine, den Ohrring. Ich meine, das Kissen. Du hast genau verstanden, was ich meine.
+[  353.8] SAGT W2_DUEL_MAX_0090 | MAX: Ein Duell zwischen zwei Katern um ein Kissen. Ich hab schon Realityshows gesehen, bei denen es um weniger ging, aber nicht viele.
+[  356.1] SAGT W2_DUEL_MAX_0100 | MAX: Opfergabe, Gefolge, Wunder. Drei Sachen. Opa würde sagen, das ist eine Einkaufsliste.
+[  358.3] ZUSTAND W2_DUELL = true
+[  358.3] SAGT W2_DUEL_MAX_0170 | MAX: Sobek kriecht durch den Thronsaal, immer hinter Pixel her. Ein sehr langer, sehr grüner Fan.
+[  360.5] SAGT W2_DUEL_HOF_0180 | HOF: Ein Krokodil. Als Gefolge. Das ist … das ist unfair. Das ist einfach nur unfair.
+[  362.6] SAGT W2_DUEL_PIX_0190 | PIX: Das, mein Lieber, ist ein Gefolge mit Zähnen.
+[  365.0] SAGT W2_DUEL_PIX_0190_2 | PIX: Deine Wedler haben Wedel. Mein Gefolge hat zweiundsechzig Zähne und eine sehr kurze Geduld. Ich habe nachgezählt.
+[  367.3] SAGT W2_DUEL_SOB_0200 | SOB: (glückliches Schnauben)
+[  368.5] ZUSTAND W2_DUELL_GEFOLGE = true
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 42.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Pixel (920,330) Skala 0.94 | Kamera x=600 | Hand: - | Dauer 1.7 s
+> portraet max
+KLICK Porträt max (28,28)
+[  373.1] FIGUR jetzt Max
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 2.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 1.8 s
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: Oberfläche Gegenstand Thunfischdose
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: thunfischdose | Dauer 3.4 s
+> klick @hofkater
+ZIEL @hofkater (Figur „Hofkater“), Klickfläche im Bild x 242–277, y 238–298; gewinnt an 36 von 36 Probestellen
+KLICK (260,268) auf: hofkater „Hofkater“
+[  389.0] SAGT W2_DUEL_MAX_0130 | MAX: Hier, bitte schön. Eine Dose, silbern, glänzend und leer. Unsere Opfergabe.
+[  391.3] SAGT W2_DUEL_HOF_0140 | HOF: Leer.
+[  392.4] SAGT W2_DUEL_PIX_0150 | PIX: Leer ist eine Frage der Haltung. Sie glänzt, mein Lieber.
+[  394.5] SAGT W2_DUEL_PIX_0150_2 | PIX: Deine Datteln dagegen glänzen nicht. Sie kleben bloß, und Kleben ist keine Ausstrahlung.
+[  396.9] SAGT W2_DUEL_PIX_0160 | PIX: Der Gott behält seine Opfergabe selbstverständlich. Das ist ein göttliches Vorrecht, und ich nehme es sehr ernst.
+[  399.5] ZUSTAND W2_DUELL_OPFER = true
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 21.2 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 1.6 s
+> klick inv:kaugummi
+GEGENSTAND kaugummi „Kaugummi“ in der Leiste bei (399,24)
+KLICK (399,24) auf: Oberfläche Gegenstand Kaugummi
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: kaugummi | Dauer 3.3 s
+> klick inv:kaugummi
+GEGENSTAND kaugummi „Kaugummi“ in der Leiste bei (399,24)
+KLICK (399,24) auf: Oberfläche Gegenstand Kaugummi
+[  407.0] SAGT W2_DUEL_MAX_0220 | MAX: Okay. Ein Wunder, bitte sehr.
+[  408.6] SAGT W2_DUEL_NAR_0230 | NAR: Max kaut. Eine rosa Blase wächst, löst sich, steigt auf und schwebt leuchtend unter die Decke.
+[  415.7] SAGT W2_DUEL_HOF_0240 | HOF: Eine kleine Sonne. Rosa. Sie schwebt. Ich … ich habe keine Sonne.
+[  417.4] INVENTAR - kaugummi (Max)
+[  418.6] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt", "leuchtet", "sonne"]
+[  418.6] SAGT W2_DUEL_RAM_0270 | RAM: Ein Wunder! Oder ein Unfall! Oder … nein. Ein Wunder. Ich habe mich entschieden. Fast.
+[  420.2] ZUSTAND W2_DUELL_WUNDER = true
+[  420.2] SAGT W2_DUEL_NAR_0280 | NAR: Schreiber, Fächerwedler, Diener und Sobek verneigen sich vor Pixel. Der Hofkater zählt nach. Dreimal.
+[  431.0] SAGT W2_DUEL_HOF_0290 | HOF: Drei zu zwei. Ich gratuliere nicht, ich gehe. Das Kissen ist sowieso durchgelegen.
+[  432.5] SAGT W2_DUEL_PIX_0300 | PIX: Hat er eben gesagt, es sei durchgelegen?
+[  434.3] SAGT W2_DUEL_PIX_0300_2 | PIX: Es ist nicht durchgelegen. Es ist perfekt, es hat genau die richtige Kuhle, und es ist meins.
+[  436.6] SAGT W2_DUEL_PIX_0300_3 | PIX: Ich bin ein Gott. Götter liegen nicht durch. Sie liegen ein.
+[  438.9] SAGT W2_DUEL_MAX_0310 | MAX: Drei zu zwei. Der Grashalm hätte den Unterschied gemacht.
+[  440.4] SAGT W2_DUEL_PIX_0320 | PIX: Ich möchte etwas festhalten: Ab heute kein Dosenfutter mehr. Götter essen frisch.
+[  442.8] SAGT W2_DUEL_PIX_0320_2 | PIX: Mit einer Ausnahme, und zwar Thunfisch. Thunfisch ist immer eine Ausnahme.
+[  445.5] SAGT W2_DUEL_PIX_0320_3 | PIX: Das ist kein Widerspruch. Das ist Theologie.
+[  447.5] ZUSTAND W2_R02_B_GELOEST = true
+[  447.5] SAGT W2_AUDI_RAM_0010 | RAM: Der Diener der Katze. Und die Katze. Tretet näher. Oder bleibt stehen. Nein, näher. Ja. Genau da.
+[  449.5] SAGT W2_AUDI_MAX_0020 | MAX: Hi. Ich bräuchte den Goldenen Sack Pharaonenkorn, bitte.
+[  451.7] SAGT W2_AUDI_RAM_0030 | RAM: Den Sack? Mein Volk würde mich auslachen. Es lacht mich schon aus. Es sagt, ich könne mich nicht entscheiden.
+[  454.2] SAGT W2_AUDI_RAM_0030_2 | RAM: Das ist … teilweise … möglicherweise …
+[  456.2] SAGT W2_AUDI_PIX_0040 | PIX: Er ist mit dem Satz noch nicht fertig.
+[  457.4] SAGT W2_AUDI_PIX_0040_2 | PIX: Ich hole mir in der Zwischenzeit etwas aus der Küche und komme wieder, bevor er beim Verb angekommen ist.
+[  459.8] SAGT W2_AUDI_RAM_0050 | RAM: Wahr! Teilweise wahr. Ich brauche Ansehen, und Ansehen bekommt man nur durch einen Sieg. In Olympia, im Fünfkampf. Alle fünf.
+[  461.9] SAGT W2_AUDI_MAX_0060 | MAX: Ich soll also Sport machen. Fünf verschiedene Sorten.
+[  464.6] SAGT W2_AUDI_RAM_0070 | RAM: Du gewinnst für Ägypten, mein Volk jubelt, und ich gebe dir den Sack. Vielleicht. Nein. Ganz sicher. Vermutlich.
+[  467.0] SAGT W2_AUDI_MAX_0080 | MAX: Ich hab noch nie was gewonnen, bei dem man schwitzen muss.
+[  468.8] SAGT W2_AUDI_PIX_0090 | PIX: Er hat noch nie etwas gewonnen, Punkt.
+[  470.9] SAGT W2_AUDI_PIX_0090_2 | PIX: Ausgenommen einen Streit mit dem Router, und selbst den hat der Router gewonnen.
+[  473.3] SAGT W2_AUDI_MAX_0095 | MAX: Der Router hat geschummelt. Der hat einfach aufgehört zu blinken, als ich recht hatte.
+[  475.4] SAGT W2_AUDI_RAM_0100 | RAM: Die Spiele beginnen, sobald du einen Startpass hast. Den gibt es in Olympia, im Büro. Glaube ich. Oder doch nicht. Ich weiß es nicht.
+[  477.4] SAGT W2_AUDI_MAX_0110 | MAX: Sport. Freiwillig. Die spinnen, die Griechen.
+[  479.3] ZUSTAND W2_AUDIENZ = true
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 74.3 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (829,330) Skala 0.94 | Kamera x=510 | Hand: - | Dauer 1.9 s

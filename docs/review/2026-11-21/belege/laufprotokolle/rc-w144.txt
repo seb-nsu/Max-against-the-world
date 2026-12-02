@@ -1,0 +1,331 @@
+> knopf Verstanden
+KLICK Knopf „Verstanden“ bei (482,259)
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 1.7 s
+> stand holen w15_bruecke_erstmals
+KONTROLLPUNKT w15_bruecke_erstmals geladen
+[   13.2] ZUSTAND BESUCHT_wohnzimmer
+[   14.6] INVENTAR + thunfischdose (Max)
+[   14.6] INVENTAR + PixelFeld (Max)
+[   14.6] INVENTAR + reisetasche (Max)
+[   14.6] INVENTAR + notizbuch (Max)
+[   14.6] INVENTAR + opas_zettel (Max)
+[   14.6] INVENTAR + eimer (Max)
+[   14.6] INVENTAR + steckbrief (Max)
+[   14.6] INVENTAR + ziegenfell_vorleger (Max)
+[   14.6] INVENTAR + ei (Max)
+[   14.6] INVENTAR + kochloeffel (Max)
+[   14.6] INVENTAR + socke (Max)
+[   14.6] INVENTAR + krug (Max)
+[   14.6] ZUSTAND *
+[   14.6] GELADEN Platz 12
+[   18.0] RAUM trollbruecke (vorher -)
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 0.9 s
+> tempo 1
+Tempo: 1.0
+> klick @waldemar
+ZIEL @waldemar (Figur „Waldemar“), Klickfläche im Bild x 381–408, y 60–168; gewinnt an 36 von 36 Probestellen
+KLICK (395,114) auf: waldemar „Waldemar“
+[   26.4] GESPRÄCH beginnt: Waldemar
+[   26.4] SAGT W1_BRUE_MAX_0190 | MAX: Da sitzt ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen.
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 7.6 s
+> warte
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 0.4 s
+> optionen
+Optionen im Gespräch Waldemar:
+  1  [0210]  „Lass mich rüber.“
+  2  [0230]  „Welches Märchen?“
+  3  [0250]  „Was läuft da unten?“
+  4  [0270]  „Du kannst wirklich nicht schwimmen?“
+  5  [0310] (erst nach Rollen sichtbar)  „Bis dann.“
+> option 0310
+[   30.7] OPTION [0310] „Bis dann.“ angeklickt bei (316,347) nach 1 Rollschritten
+[   30.8] SAGT W1_BRUE_MAX_0310 | MAX: Bis dann.
+[   31.2] SAGT W1_BRUE_WAL_0320 | WAL: Auf Wiedersehen. Paragraf 7: Höflichkeit ist Pflicht. Ich halte mich daran. Auch wenn es schwerfällt.
+[   31.6] GESPRÄCH endet: Waldemar
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> stand holen w24_waldemar_singt
+KONTROLLPUNKT w24_waldemar_singt geladen
+[   32.8] INVENTAR + leuchtpilz (Max)
+[   32.8] ZUSTAND *
+[   32.8] GELADEN Platz 12
+[   35.4] RAUM trollbruecke (vorher -)
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> tempo 1
+Tempo: 1.0
+> lies C.get_character("Waldemar").position
+= (395.0, 168.0)
+> lies Z.geloest("R7")
+= false
+> taste f5
+[   36.1] GESPEICHERT Platz 13
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.6 s
+> warte
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> klick @waldemar
+FEHLER kein Objekt „waldemar“ im Raum trollbruecke (Befehl objekte zeigt alle)
+> warte
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> optionen
+Keine Gesprächs- oder Auswahlzeilen offen.
+> objekte
+Objekte im Raum trollbruecke (Kamera x=0). Bildkoordinaten der Klickfläche:
+  @background  Prop  „Troll-Brücke“  x 0–0, y 0–0 (nicht anklickbar) (außerhalb des Bildes)
+  @wildblumen  Hotspot  „Wildblumen“  x 0–90, y 300–360
+  @ausgang_dorfplatz  Ausgang  „Dorfplatz Unterbrösel“  x 0–50, y 165–210
+  @schild  Hotspot  „Schild“  x 88–168, y 100–180
+  @bruecke  Hotspot  „Brücke“  x 150–480, y 160–205
+  @bach  Hotspot  „Bach“  x 210–440, y 285–360
+  @notenblaetter  Hotspot  „Notenblätter“  x 240–280, y 248–266
+  @grammophon  Hotspot  „Grammophon“  x 252–280, y 214–250
+  @pixel  Figur  „Pixel“  x 311–344, y 152–168
+  @xxl_ziege  Figur  „XXL-Ziege“  x 325–350, y 76–178
+  @max  Figur  „Max“  x 363–382, y 92–168 (Spielfigur)
+  @weg_zum_wasserschloss  Ausgang  „Weg zum Wasserschloss“  x 410–510, y 105–165
+  @waldweg  Ausgang  „Waldweg“  x 590–640, y 170–250
+> lies C.get_character("Waldemar").visible
+= true
+> lies C.get_character("Waldemar").clickable
+= true
+> status
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 5464 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (373,168) Bild-x 373, Skala 0.40; Pixel bei Raum (328,168) Bild-x 328, Skala 0.40; XxlZiege bei Raum (338,178) Bild-x 338, Skala 0.43
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R7
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 590–640, y 170–250; gewinnt an 36 von 36 Probestellen
+KLICK (615,210) auf: waldweg „Waldweg“
+[   69.0] RAUM zauberwald (vorher trollbruecke)
+[   70.3] GESPEICHERT Platz 14
+[   70.3] SAGT W1_WALD_WAL_0460 | WAL: Hier. Zwischen den Pilzen. Sieht jemand zu?
+[   70.7] SAGT W1_WALD_MAX_0470 | MAX: Nur ich, ein Kater, ein Pilzdiener, eine Lieferantin und ein Busch voller Rosen.
+[   71.2] SAGT W1_WALD_WAL_0480 | WAL: Also niemand. Gut.
+[   71.5] SAGT W1_WALD_WAL_0490 | WAL: Ich steh an meiner Brücke, seit vierzig Jahren schon … ich prüfe jede Lücke, in jedem Paragraf-o-on …
+[   72.0] SAGT W1_WALD_WAL_0500 | WAL: … doch heute Nacht, da sag ich: WAAASSEEER!
+[   72.4] SAGT W1_WALD_NAR_0510 | NAR: Die Rosen öffnen sich eine nach der anderen. Eine rosa Wolke steigt auf.
+[   78.1] SAGT W1_WALD_MAX_0520 | MAX: Socke auf, Pollen rein.
+[   78.5] ZUSTAND W1_R07_GELOEST = true
+[   78.5] ZUSTAND W1_WALDEMAR_ABSPANN = true
+[   78.5] SAGT W1_WALD_MAX_0530 | MAX: Die Socke sortiert schon: „Pollen, Kategorie: Niesen.“ Danke, Socke.
+[   78.9] SAGT W1_WALD_PIX_0540 | PIX: Hatschi.
+[   79.3] SAGT W1_WALD_PIX_0540_2 | PIX: Das war nicht ich. Das war die Natur. Durch mich.
+[   79.6] SAGT W1_WALD_WAL_0550 | WAL: War es … gut? Sei ehrlich. Paragraf 12: Kritik muss konstruktiv sein.
+[   80.0] SAGT W1_WALD_MAX_0560 | MAX: Die Rosen sind aufgegangen, Rotkäppchen klatscht, und Toadi weint. Fünf Körbe, Waldemar.
+[   80.4] SAGT W1_WALD_MAX_0570 | MAX: Und du kriegst deinen Auftritt, ganz am Ende. Ich hab gute Beziehungen zum Abspann.
+[   80.8] SAGT W1_WALD_WAL_0580 | WAL: Im Abspann! Mit Scheinwerfer? … Ich nehme auch eine Fackel.
+[   81.2] SAGT W1_WALD_PIX_0590 | PIX: Du hast einem Troll einen Auftritt versprochen, über den du nicht das Geringste zu bestimmen hast.
+[   81.6] SAGT W1_WALD_PIX_0590_2 | PIX: Das ist entweder sehr mutig, oder es ist Fernsehen. Meistens ist es Fernsehen.
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 19.9 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> status
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 5500 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (20,268) Bild-x 20, Skala 0.67; Pixel bei Raum (539,219) Bild-x 539, Skala 0.50; Rotkaeppchen bei Raum (1270,290) Bild-x 1270, Skala 0.75
+Raumbreite 1066 px
+Pfote: aktiv
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> lies Z.geloest("R7")
+= true
+> lies C.get_character("Waldemar").position
+= (824.0, 300.0)
+> klick 10 280
+KLICK (10,280) auf: ausgang_trollbruecke „Troll-Brücke“
+[   93.1] RAUM trollbruecke (vorher zauberwald)
+[   94.3] GESPEICHERT Platz 15
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 3.2 s
+> warte
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> status
+LAGE frei | Raum trollbruecke | Max (615,228) Skala 0.59 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 5510 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (615,228) Bild-x 615, Skala 0.59; Pixel bei Raum (570,228) Bild-x 570, Skala 0.59; XxlZiege bei Raum (338,178) Bild-x 338, Skala 0.43
+Raumbreite 640 px
+Pfote: aktiv
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> taste f9
+[   99.4] INVENTAR - thunfischdose (Max)
+[   99.4] INVENTAR - PixelFeld (Max)
+[   99.5] INVENTAR - reisetasche (Max)
+[   99.5] INVENTAR - notizbuch (Max)
+[   99.5] INVENTAR - opas_zettel (Max)
+[   99.5] INVENTAR - eimer (Max)
+[   99.6] INVENTAR - steckbrief (Max)
+[   99.6] INVENTAR - ziegenfell_vorleger (Max)
+[   99.6] INVENTAR - ei (Max)
+[   99.7] INVENTAR - kochloeffel (Max)
+[   99.7] INVENTAR - socke (Max)
+[   99.7] INVENTAR - krug (Max)
+[   99.8] INVENTAR - leuchtpilz (Max)
+[   99.8] INVENTAR + thunfischdose (Max)
+[   99.8] INVENTAR + PixelFeld (Max)
+[   99.8] INVENTAR + reisetasche (Max)
+[   99.8] INVENTAR + notizbuch (Max)
+[   99.8] INVENTAR + opas_zettel (Max)
+[   99.8] INVENTAR + eimer (Max)
+[   99.8] INVENTAR + steckbrief (Max)
+[   99.8] INVENTAR + ziegenfell_vorleger (Max)
+[   99.8] INVENTAR + ei (Max)
+[   99.8] INVENTAR + kochloeffel (Max)
+[   99.8] INVENTAR + socke (Max)
+[   99.8] INVENTAR + krug (Max)
+[   99.8] INVENTAR + leuchtpilz (Max)
+[   99.8] ZUSTAND *
+[   99.8] GELADEN Platz 13
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 3.3 s
+> warte
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> lies Z.geloest("R7")
+= false
+> lies Z.ist("W1_WALDEMAR_SINGT")
+= true
+> status
+LAGE frei | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 5456 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (373,168) Bild-x 373, Skala 0.40; Pixel bei Raum (328,168) Bild-x 328, Skala 0.40; XxlZiege bei Raum (338,178) Bild-x 338, Skala 0.43
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R7
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 590–640, y 170–250; gewinnt an 36 von 36 Probestellen
+KLICK (615,210) auf: waldweg „Waldweg“
+[  112.4] RAUM zauberwald (vorher trollbruecke)
+[  113.7] GESPEICHERT Platz 16
+[  113.7] SAGT W1_WALD_WAL_0460 | WAL: Hier. Zwischen den Pilzen. Sieht jemand zu?
+[  114.2] SAGT W1_WALD_MAX_0470 | MAX: Nur ich, ein Kater, ein Pilzdiener, eine Lieferantin und ein Busch voller Rosen.
+[  114.6] SAGT W1_WALD_WAL_0480 | WAL: Also niemand. Gut.
+[  115.0] SAGT W1_WALD_WAL_0490 | WAL: Ich steh an meiner Brücke, seit vierzig Jahren schon … ich prüfe jede Lücke, in jedem Paragraf-o-on …
+[  115.4] SAGT W1_WALD_WAL_0500 | WAL: … doch heute Nacht, da sag ich: WAAASSEEER!
+[  115.8] SAGT W1_WALD_NAR_0510 | NAR: Die Rosen öffnen sich eine nach der anderen. Eine rosa Wolke steigt auf.
+[  121.5] SAGT W1_WALD_MAX_0520 | MAX: Socke auf, Pollen rein.
+[  121.9] ZUSTAND W1_R07_GELOEST = true
+[  121.9] ZUSTAND W1_WALDEMAR_ABSPANN = true
+[  121.9] SAGT W1_WALD_MAX_0530 | MAX: Die Socke sortiert schon: „Pollen, Kategorie: Niesen.“ Danke, Socke.
+[  122.3] SAGT W1_WALD_PIX_0540 | PIX: Hatschi.
+[  122.7] SAGT W1_WALD_PIX_0540_2 | PIX: Das war nicht ich. Das war die Natur. Durch mich.
+[  123.0] SAGT W1_WALD_WAL_0550 | WAL: War es … gut? Sei ehrlich. Paragraf 12: Kritik muss konstruktiv sein.
+[  123.4] SAGT W1_WALD_MAX_0560 | MAX: Die Rosen sind aufgegangen, Rotkäppchen klatscht, und Toadi weint. Fünf Körbe, Waldemar.
+[  123.8] SAGT W1_WALD_MAX_0570 | MAX: Und du kriegst deinen Auftritt, ganz am Ende. Ich hab gute Beziehungen zum Abspann.
+[  124.2] SAGT W1_WALD_WAL_0580 | WAL: Im Abspann! Mit Scheinwerfer? … Ich nehme auch eine Fackel.
+[  124.6] SAGT W1_WALD_PIX_0590 | PIX: Du hast einem Troll einen Auftritt versprochen, über den du nicht das Geringste zu bestimmen hast.
+[  125.0] SAGT W1_WALD_PIX_0590_2 | PIX: Das ist entweder sehr mutig, oder es ist Fernsehen. Meistens ist es Fernsehen.
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 19.8 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> lies Z.geloest("R7")
+= true
+> status
+LAGE frei | Raum zauberwald | Max (20,268) Skala 0.67 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 5477 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (20,268) Bild-x 20, Skala 0.67; Pixel bei Raum (452,190) Bild-x 452, Skala 0.50; Rotkaeppchen bei Raum (1270,290) Bild-x 1270, Skala 0.75
+Raumbreite 1066 px
+Pfote: aktiv
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> foto R5-W1-44_nach_f9_r7_im_wald_erneut
+FOTO /home/user/lauf/rc-w144/fotos/R5-W1-44_nach_f9_r7_im_wald_erneut.png (640x360)
+> lies C.get_character("Waldemar").position
+= (824.0, 300.0)
+> stand holen w21_nach_R4
+KONTROLLPUNKT w21_nach_R4 geladen
+[  133.8] INVENTAR - thunfischdose (Max)
+[  133.9] INVENTAR - PixelFeld (Max)
+[  134.0] INVENTAR - reisetasche (Max)
+[  134.0] INVENTAR - notizbuch (Max)
+[  134.0] INVENTAR - opas_zettel (Max)
+[  134.1] INVENTAR - eimer (Max)
+[  134.1] INVENTAR - steckbrief (Max)
+[  134.1] INVENTAR - ziegenfell_vorleger (Max)
+[  134.2] INVENTAR - ei (Max)
+[  134.2] INVENTAR - kochloeffel (Max)
+[  134.2] INVENTAR - socke (Max)
+[  134.3] INVENTAR - krug (Max)
+[  134.3] INVENTAR - leuchtpilz (Max)
+[  134.3] INVENTAR + thunfischdose (Max)
+[  134.3] INVENTAR + PixelFeld (Max)
+[  134.3] INVENTAR + reisetasche (Max)
+[  134.3] INVENTAR + notizbuch (Max)
+[  134.3] INVENTAR + opas_zettel (Max)
+[  134.3] INVENTAR + eimer (Max)
+[  134.3] INVENTAR + steckbrief (Max)
+[  134.3] INVENTAR + ei (Max)
+[  134.3] INVENTAR + kochloeffel (Max)
+[  134.3] INVENTAR + socke (Max)
+[  134.3] INVENTAR + krug (Max)
+[  134.3] INVENTAR + ziegenfell_vorleger (Max)
+[  134.3] ZUSTAND *
+[  134.3] GELADEN Platz 12
+[  136.9] RAUM trollbruecke (vorher -)
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> status
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 4551 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Max bei Raum (355,172) Bild-x 355, Skala 0.41; Pixel bei Raum (310,172) Bild-x 310, Skala 0.41; Waldemar bei Raum (395,168) Bild-x 395, Skala 0.40; XxlZiege bei Raum (338,178) Bild-x 338, Skala 0.43
+Raumbreite 640 px
+Pfote: aktiv
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R08_GELOEST, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> lies C.get_character("Waldemar").position
+= (395.0, 168.0)
+> lies C.get_character("Waldemar")._buffered_position
+= <null>
+> klick @waldemar
+ZIEL @waldemar (Figur „Waldemar“), Klickfläche im Bild x 381–408, y 60–168; gewinnt an 36 von 36 Probestellen
+KLICK (395,114) auf: waldemar „Waldemar“
+[  140.1] GESPRÄCH beginnt: Waldemar
+LAGE menue | Raum trollbruecke | Max (373,168) Skala 0.40 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.5 s
+> optionen
+Optionen im Gespräch Waldemar:
+  1  [0210] (schon gewählt)  „Lass mich rüber.“
+  2  [0230] (schon gewählt)  „Welches Märchen?“
+  3  [0270] (schon gewählt)  „Du kannst wirklich nicht schwimmen?“
+  4  [0310] (schon gewählt) (erst nach Rollen sichtbar)  „Bis dann.“
+> foto R5-W1-44_w21_nach_R7_geladen_waldemar_da
+FOTO /home/user/lauf/rc-w144/fotos/R5-W1-44_w21_nach_R7_geladen_waldemar_da.png (640x360)
+> ende
+Fernsteuerung beendet.

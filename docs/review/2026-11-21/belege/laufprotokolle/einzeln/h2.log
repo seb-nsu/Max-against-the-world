@@ -1,0 +1,344 @@
+> textmodus klick
+Textmodus: klick
+> tempo 4
+Tempo: 4.0
+> stand holen w27_kessel_ei_pilz
+KONTROLLPUNKT w27_kessel_ei_pilz geladen
+[ 1285.5] INVENTAR - ei (Max)
+[ 1285.7] INVENTAR - krug (Max)
+[ 1285.9] INVENTAR - thunfischdose (Max)
+[ 1286.1] INVENTAR - PixelFeld (Max)
+[ 1286.4] INVENTAR - reisetasche (Max)
+[ 1286.5] INVENTAR - notizbuch (Max)
+[ 1286.7] INVENTAR - opas_zettel (Max)
+[ 1286.9] INVENTAR - eimer (Max)
+[ 1287.1] INVENTAR - steckbrief (Max)
+[ 1287.2] INVENTAR - kochloeffel (Max)
+[ 1287.4] INVENTAR - socke (Max)
+[ 1287.5] INVENTAR - ziegenfell_vorleger (Max)
+[ 1287.6] INVENTAR + thunfischdose (Max)
+[ 1287.6] INVENTAR + PixelFeld (Max)
+[ 1287.6] INVENTAR + reisetasche (Max)
+[ 1287.6] INVENTAR + notizbuch (Max)
+[ 1287.6] INVENTAR + opas_zettel (Max)
+[ 1287.6] INVENTAR + eimer (Max)
+[ 1287.6] INVENTAR + steckbrief (Max)
+[ 1287.6] INVENTAR + kochloeffel (Max)
+[ 1287.6] INVENTAR + socke (Max)
+[ 1287.6] INVENTAR + krug (Max)
+[ 1287.6] INVENTAR + ziegenfell_vorleger (Max)
+[ 1287.6] INVENTAR + hinweiszettel (Max)
+[ 1287.6] ZUSTAND *
+[ 1287.6] GELADEN Platz 12
+[ 1291.3] RAUM klassenzimmer (vorher -)
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 3.5 s
+> klick 40 150
+KLICK (40,150) auf: ausgang_dorfplatz „Dorfplatz Unterbrösel“
+[ 1299.6] RAUM dorfplatz (vorher klassenzimmer)
+[ 1300.6] GESPEICHERT Platz 16
+LAGE frei | Raum dorfplatz | Max (618,258) Skala 0.38 | Kamera x=298 | Hand: - | Dauer 6.4 s
+> warte
+LAGE frei | Raum dorfplatz | Max (618,258) Skala 0.38 | Kamera x=298 | Hand: - | Dauer 1.4 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 1304.1] LÄUFT zum Zeiger, Raumpunkt (928,290)
+LAGE frei | Raum dorfplatz | Max (927,289) Skala 0.49 | Kamera x=608 | Hand: - | Dauer 5.2 s
+> warte
+LAGE frei | Raum dorfplatz | Max (927,289) Skala 0.49 | Kamera x=608 | Hand: - | Dauer 1.6 s
+> klick 630 290
+KLICK (630,290) auf: nichts (freie Fläche)
+[ 1310.9] LÄUFT zum Zeiger, Raumpunkt (1237,290)
+LAGE frei | Raum dorfplatz | Max (1237,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 4.5 s
+> warte
+LAGE frei | Raum dorfplatz | Max (1237,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 1.4 s
+> klick 435 156
+KLICK (435,156) auf: schmiede_von_aussen „Schmiede“
+[ 1320.5] RAUM schmiede (vorher dorfplatz)
+[ 1321.8] GESPEICHERT Platz 14
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 6.9 s
+> warte
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> status
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 6107 s | Sprache de | Textmodus klick | Tempo 4.0
+Figuren im Raum: Max bei Raum (600,262) Bild-x 600, Skala 0.87; Pixel bei Raum (555,262) Bild-x 555, Skala 0.87; Schmied bei Raum (330,242) Bild-x 330, Skala 0.84; SchmiedeZiege bei Raum (432,307) Bild-x 432, Skala 0.93
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R6a
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_KESSEL_EI, W1_KESSEL_PILZ, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2
+> tempo 1
+Tempo: 1.0
+> textmodus lesen
+Textmodus: lesen
+> marke
+Marke gesetzt bei Spielzeit 1324.9 s
+> film an melken 8
+FILM läuft: melken mit 8.0 Bildern je Sekunde, Tempo 1
+> klick inv:krug
+GEGENSTAND krug „Krug“ in der Leiste bei (488,24)
+KLICK (488,24) auf: Oberfläche Gegenstand Krug
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: krug | Dauer 1.6 s
+> klick 432 265
+KLICK (432,265) auf: schmiede_ziege „Schmiede-Ziege“
+[ 1328.9] SAGT W1_SCHM_MAX_0440 | MAX: Okay. Milch. Von einer Ziege, mit meinen eigenen Händen. Ich hab immer gedacht, so was passiert nur anderen Leuten.
+[ 1338.2] SAGT W1_SCHM_ZIE_0450 | ZIE: MÄÄÄH.
+[ 1339.8] ZUSTAND W1_MELK_SCHWUR = true
+[ 1339.8] SAGT W1_SCHM_MAX_0460 | MAX: Fertig, ein ganzer Krug. Ich schwöre hiermit feierlich, diese Ziege nie wieder zu melken. Nie, nie wieder.
+[ 1348.5] SAGT W1_SCHM_PIX_0470 | PIX: Sie schwört dasselbe, allerdings mit deutlich mehr Schimpfwörtern.
+[ 1354.0] SAGT W1_SCHM_PIX_0470_2 | PIX: Ziegisch hat erstaunlich viele davon. Ich habe drei neue gelernt und hebe sie für deinen Großvater auf.
+[ 1362.4] SAGT W1_SCHM_SCH_0480 | SCH: Ich habe das gesehen. Ich werde es nie vergessen. Leider.
+LAGE frei | Raum schmiede | Max (483,307) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 41.4 s
+> warte 6
+LAGE frei | Raum schmiede | Max (483,307) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 6.5 s
+> zeit
+Spielzeit seit Marke: 49.6 s (gesamt 1374.5 s, Tempo 1.0)
+> film aus
+FILM aus: 328 Bilder in /home/user/lauf/pr-w1-haupt/filme/melken/ (GIF mit gif_bauen.py)
+> textmodus klick
+Textmodus: klick
+> tempo 4
+Tempo: 4.0
+> stand holen w20_vor_R4c
+KONTROLLPUNKT w20_vor_R4c geladen
+[ 1374.5] INVENTAR - thunfischdose (Max)
+[ 1374.6] INVENTAR - PixelFeld (Max)
+[ 1374.8] INVENTAR - reisetasche (Max)
+[ 1375.0] INVENTAR - notizbuch (Max)
+[ 1375.2] INVENTAR - opas_zettel (Max)
+[ 1375.4] INVENTAR - eimer (Max)
+[ 1375.6] INVENTAR - steckbrief (Max)
+[ 1375.7] INVENTAR - kochloeffel (Max)
+[ 1375.9] INVENTAR - socke (Max)
+[ 1376.1] INVENTAR - krug (Max)
+[ 1376.3] INVENTAR - ziegenfell_vorleger (Max)
+[ 1376.4] INVENTAR - hinweiszettel (Max)
+[ 1376.6] INVENTAR + thunfischdose (Max)
+[ 1376.6] INVENTAR + PixelFeld (Max)
+[ 1376.6] INVENTAR + reisetasche (Max)
+[ 1376.6] INVENTAR + notizbuch (Max)
+[ 1376.6] INVENTAR + opas_zettel (Max)
+[ 1376.6] INVENTAR + eimer (Max)
+[ 1376.6] INVENTAR + steckbrief (Max)
+[ 1376.6] INVENTAR + ei (Max)
+[ 1376.6] INVENTAR + kochloeffel (Max)
+[ 1376.6] INVENTAR + socke (Max)
+[ 1376.6] INVENTAR + krug (Max)
+[ 1376.6] ZUSTAND *
+[ 1376.6] GELADEN Platz 12
+[ 1380.1] RAUM trollbruecke (vorher -)
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 3.1 s
+> tempo 1
+Tempo: 1.0
+> textmodus lesen
+Textmodus: lesen
+> marke
+Marke gesetzt bei Spielzeit 1384.2 s
+> film an fussbad 6
+FILM läuft: fussbad mit 6.0 Bildern je Sekunde, Tempo 1
+> klick inv:eimer
+GEGENSTAND eimer „Eimer mit Wasser“ in der Leiste bei (332,24)
+KLICK (332,24) auf: Oberfläche Gegenstand Eimer
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: eimer | Dauer 1.5 s
+> klick 395 114
+KLICK (395,114) auf: waldemar „Waldemar“
+[ 1391.2] SAGT W1_BRUE_MAX_0950 | MAX: Waldemar. Da steht „Wasser“. Nicht Fluss, nicht Bach, einfach nur Wasser.
+[ 1400.3] SAGT W1_BRUE_WAL_0960 | WAL: Ein Eimer. Mit Wasser. … Das ist Wasser im Sinne der Satzung. Ich gehe hinein. Mit den Füßen.
+[ 1407.8] SAGT W1_BRUE_WAL_0970 | WAL: Regel erfüllt. Ahhh.
+[ 1409.7] SAGT W1_BRUE_MAX_0980 | MAX: Fußbad. Zählt.
+[ 1411.4] SAGT W1_BRUE_PIX_0990 | PIX: Die Füße im Eimer und das Gesicht eines Mannes, der zum ersten Mal seit vierzig Jahren Urlaub hat.
+[ 1419.4] SAGT W1_BRUE_PIX_0990_2 | PIX: Ich kenne diesen Blick. Ich sehe ihn jeden Morgen im Spiegel, kurz nach dem Frühstück.
+[ 1426.4] SAGT W1_BRUE_WAL_1000 | WAL: Die Brücke ist frei. Und: Paragraf 14b. Leihgaben sind zurückzugeben.
+[ 1432.1] ZUSTAND W1_EIMER = leer
+[ 1432.1] SAGT W1_BRUE_PIX_1010 | PIX: Darf ich den Teppich jetzt bitte ausziehen?
+[ 1435.6] SAGT W1_BRUE_MAX_1020 | MAX: Behalt ihn noch kurz an. Vielleicht gibt's ja eine Fortsetzung.
+[ 1440.9] SAGT W1_BRUE_PIX_1030 | PIX: Ich hasse Fortsetzungen.
+[ 1443.0] ZUSTAND W1_PIXEL_IM_FELL = false
+[ 1443.0] INVENTAR + ziegenfell_vorleger (Max)
+[ 1445.5] ZUSTAND W1_R04_C_GELOEST = true
+[ 1445.5] ZUSTAND W1_ZIEGEN_FOLGEN = false
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 60.3 s
+> warte 10
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 10.5 s
+> zeit
+Spielzeit seit Marke: 72.3 s (gesamt 1456.5 s, Tempo 1.0)
+> film aus
+FILM aus: 381 Bilder in /home/user/lauf/pr-w1-haupt/filme/fussbad/ (GIF mit gif_bauen.py)
+> textmodus klick
+Textmodus: klick
+> tempo 4
+Tempo: 4.0
+> stand holen w13_vor_bestellung
+KONTROLLPUNKT w13_vor_bestellung geladen
+[ 1456.5] INVENTAR - thunfischdose (Max)
+[ 1456.7] INVENTAR - PixelFeld (Max)
+[ 1456.9] INVENTAR - reisetasche (Max)
+[ 1457.1] INVENTAR - notizbuch (Max)
+[ 1457.3] INVENTAR - opas_zettel (Max)
+[ 1457.6] INVENTAR - eimer (Max)
+[ 1457.8] INVENTAR - steckbrief (Max)
+[ 1458.0] INVENTAR - ei (Max)
+[ 1458.2] INVENTAR - kochloeffel (Max)
+[ 1458.4] INVENTAR - socke (Max)
+[ 1458.6] INVENTAR - krug (Max)
+[ 1458.7] INVENTAR - ziegenfell_vorleger (Max)
+[ 1458.9] INVENTAR + thunfischdose (Max)
+[ 1458.9] INVENTAR + PixelFeld (Max)
+[ 1458.9] INVENTAR + reisetasche (Max)
+[ 1458.9] INVENTAR + notizbuch (Max)
+[ 1458.9] INVENTAR + opas_zettel (Max)
+[ 1458.9] INVENTAR + eimer (Max)
+[ 1458.9] INVENTAR + bestellzettel (Max)
+[ 1458.9] INVENTAR + steckbrief (Max)
+[ 1458.9] INVENTAR + ziegenfell_vorleger (Max)
+[ 1458.9] INVENTAR + ei (Max)
+[ 1458.9] INVENTAR + kochloeffel (Max)
+[ 1458.9] INVENTAR + socke (Max)
+[ 1458.9] INVENTAR + krug (Max)
+[ 1458.9] ZUSTAND *
+[ 1458.9] GELADEN Platz 12
+[ 1462.5] RAUM dorfplatz (vorher -)
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: - | Dauer 3.6 s
+> tempo 1
+Tempo: 1.0
+> textmodus lesen
+Textmodus: lesen
+> marke
+Marke gesetzt bei Spielzeit 1467.4 s
+> film an lieferung 6
+FILM läuft: lieferung mit 6.0 Bildern je Sekunde, Tempo 1
+> klick inv:bestellzettel
+GEGENSTAND bestellzettel „Bestellzettel“ in der Leiste bei (137,24)
+KLICK (137,24) auf: Oberfläche Gegenstand Bestellzettel
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: bestellzettel | Dauer 1.5 s
+> klick @dorfbrett
+ZIEL @dorfbrett (Hotspot „Dorfbrett“), Klickfläche im Bild x 282–362, y 133–226; gewinnt an 36 von 36 Probestellen
+KLICK (322,179) auf: dorfbrett „Dorfbrett“
+[ 1473.4] INVENTAR - bestellzettel (Max)
+[ 1474.4] SAGT W1_DORF_MAX_0910 | MAX: „Eine Ziege, Größe: mittel.“ Abschicken.
+[ 1477.8] SAGT W1_DORF_NAR_0920 | NAR: Ein Fahrradhupen-Geräusch. Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes.
+[ 1485.9] ZUSTAND W1_XXL_GELIEFERT = true
+[ 1488.5] SAGT W1_DORF_ROT_0930 | ROT: Lieferung für … Max? Eine Ziege, Größe mittel. Mittel war leider aus, ich hab dir XXL mitgebracht. Da wächst du schon noch rein.
+[ 1498.9] SAGT W1_DORF_XXL_0940 | XXL: Mäh.
+[ 1500.4] SAGT W1_DORF_MAX_0950 | MAX: Das ist keine Ziege. Das ist ein Sofa mit Hörnern.
+[ 1504.6] SAGT W1_DORF_ROT_0960 | ROT: Unterschrift hier. Und hier. Rückgabe ausgeschlossen, die passt nicht mehr in den Karren.
+[ 1511.9] SAGT W1_DORF_PIX_0970 | PIX: Zehn Minuten Lieferzeit, und das aus einem anderen Wald.
+[ 1516.5] SAGT W1_DORF_PIX_0970_2 | PIX: Dein Pizzadienst schafft das nicht einmal mit Rückenwind, und der muss bloß zwei Straßen weit fahren.
+[ 1524.8] SAGT W1_DORF_ROT_0980 | ROT: Trinkgeld wäre lieb. Oma hat große Zähne, das heißt gar nichts, aber die Zahnarztrechnung ist echt.
+[ 1534.9] SAGT W1_DORF_MAX_1010 | MAX: Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird.
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 74.8 s
+> warte 10
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 10.8 s
+> zeit
+Spielzeit seit Marke: 87.1 s (gesamt 1554.6 s, Tempo 1.0)
+> film aus
+FILM aus: 461 Bilder in /home/user/lauf/pr-w1-haupt/filme/lieferung/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: -
+Abschnitt welt-1 | Spielzeit 3462 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Max bei Raum (962,250) Bild-x 322, Skala 0.36; Pixel bei Raum (1030,258) Bild-x 390, Skala 0.38; SchmiedeZiege bei Raum (1180,300) Bild-x 540, Skala 0.53; Toadi bei Raum (720,300) Bild-x 80, Skala 0.53; XxlZiege bei Raum (1088,294) Bild-x 448, Skala 0.51
+Raumbreite 1280 px
+Pfote: aktiv
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R05_GELOEST, W1_R08_GELOEST, W1_TAV_KEINER_GUCKT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_TAVERNE_WECHSEL=2
+> textmodus klick
+Textmodus: klick
+> tempo 4
+Tempo: 4.0
+> stand holen w29_nach_R6a
+KONTROLLPUNKT w29_nach_R6a geladen
+[ 1554.6] INVENTAR - thunfischdose (Max)
+[ 1554.9] INVENTAR - PixelFeld (Max)
+[ 1555.2] INVENTAR - reisetasche (Max)
+[ 1555.4] INVENTAR - notizbuch (Max)
+[ 1555.6] INVENTAR - opas_zettel (Max)
+[ 1555.9] INVENTAR - eimer (Max)
+[ 1556.1] INVENTAR - steckbrief (Max)
+[ 1556.3] INVENTAR - ziegenfell_vorleger (Max)
+[ 1556.5] INVENTAR - ei (Max)
+[ 1556.7] INVENTAR - kochloeffel (Max)
+[ 1556.8] INVENTAR - socke (Max)
+[ 1556.9] INVENTAR - krug (Max)
+[ 1557.1] INVENTAR + thunfischdose (Max)
+[ 1557.1] INVENTAR + PixelFeld (Max)
+[ 1557.1] INVENTAR + reisetasche (Max)
+[ 1557.1] INVENTAR + notizbuch (Max)
+[ 1557.1] INVENTAR + opas_zettel (Max)
+[ 1557.1] INVENTAR + eimer (Max)
+[ 1557.1] INVENTAR + steckbrief (Max)
+[ 1557.1] INVENTAR + kochloeffel (Max)
+[ 1557.1] INVENTAR + socke (Max)
+[ 1557.1] INVENTAR + ziegenfell_vorleger (Max)
+[ 1557.1] INVENTAR + hinweiszettel (Max)
+[ 1557.1] ZUSTAND *
+[ 1557.1] GELADEN Platz 12
+[ 1561.4] RAUM klassenzimmer (vorher -)
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 3.4 s
+> klick 410 125
+KLICK (410,125) auf: flasche_1 „Flasche 1“
+[ 1568.4] ZUSTAND W1_FLASCHE = 1
+[ 1568.4] INVENTAR + flasche (Max)
+[ 1571.2] SAGT W1_HOGG_MAX_0930 | MAX: Eine Flasche, deren Etikett lügt. Ob das mutig ist oder dumm, entscheidet gleich der Kessel.
+LAGE frei | Raum klassenzimmer | Max (440,245) Skala 0.75 | Kamera x=0 | Hand: - | Dauer 8.5 s
+> warte
+LAGE frei | Raum klassenzimmer | Max (440,245) Skala 0.75 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> tempo 1
+Tempo: 1.0
+> textmodus lesen
+Textmodus: lesen
+> marke
+Marke gesetzt bei Spielzeit 1576.1 s
+> film an pilz 8
+FILM läuft: pilz mit 8.0 Bildern je Sekunde, Tempo 1
+> klick inv:flasche
+GEGENSTAND flasche „Fläschchen“ in der Leiste bei (527,24)
+KLICK (527,24) auf: Oberfläche Gegenstand Flasche
+LAGE frei | Raum klassenzimmer | Max (440,245) Skala 0.75 | Kamera x=0 | Hand: flasche | Dauer 1.6 s
+> klick 196 200
+KLICK (196,200) auf: kessel „Kessel“
+[ 1580.1] SAGT W1_HOGG_MAX_0710 | MAX: Rein damit.
+[ 1581.9] SAGT W1_HOGG_MAX_0720 | MAX: Ich bin ein Pilz. Ich fühl mich irgendwie … bodenständig.
+[ 1586.5] SAGT W1_HOGG_TOA_0730 | TOA: Familie?
+[ 1588.1] SAGT W1_HOGG_PIX_0740 | PIX: Ein Pilz mit Hoodie. Ich mache kein Foto davon, weil ich keine Hände habe.
+[ 1594.1] SAGT W1_HOGG_PIX_0740_2 | PIX: Das ist mein einziger Grund. Merk dir das.
+[ 1597.6] SAGT W1_HOGG_ALW_0750 | ALW: Falsche Flasche. Keine Sorge, das wächst sich raus. Meistens nach oben.
+[ 1603.8] INVENTAR - flasche (Max)
+[ 1604.9] ZUSTAND W1_FLASCHE = 0
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 27.8 s
+> warte 8
+LAGE frei | Raum klassenzimmer | Max (195,249) Skala 0.76 | Kamera x=0 | Hand: - | Dauer 8.5 s
+> klick 420 300
+KLICK (420,300) auf: nichts (freie Fläche)
+[ 1614.1] LÄUFT zum Zeiger, Raumpunkt (420,300)
+LAGE frei | Raum klassenzimmer | Max (420,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> warte 4
+LAGE frei | Raum klassenzimmer | Max (420,300) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 4.5 s
+> zeit
+Spielzeit seit Marke: 44.9 s (gesamt 1621.0 s, Tempo 1.0)
+> film aus
+FILM aus: 303 Bilder in /home/user/lauf/pr-w1-haupt/filme/pilz/ (GIF mit gif_bauen.py)
+> textmodus klick
+Textmodus: klick
+> tempo 4
+Tempo: 4.0
+> status
+LAGE frei | Raum klassenzimmer | Max (420,300) Skala 0.87 | Kamera x=0 | Hand: -
+Abschnitt welt-1 | Spielzeit 7201 s | Sprache de | Textmodus klick | Tempo 4.0
+Figuren im Raum: Alwin bei Raum (248,245) Bild-x 248, Skala 0.75; Max bei Raum (420,300) Bild-x 420, Skala 0.87; Pixel bei Raum (375,300) Bild-x 375, Skala 0.87; Toadi bei Raum (470,262) Bild-x 470, Skala 0.79
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R6b
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_KESSEL_EI, W1_KESSEL_MILCH, W1_KESSEL_PILZ, W1_MELK_SCHWUR, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R06_A_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZIEGE_FOLGT
+Werte: W1_EIMER=leer, W1_FLASCHE=0, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_TAVERNE_WECHSEL=2

@@ -1,0 +1,336 @@
+> warte
+LAGE frei | Raum dorfplatz | Max (869,279) Skala 0.46 | Kamera x=550 | Hand: - | Dauer 1.7 s
+> klick 600 290
+KLICK (600,290) auf: nichts (freie Fläche)
+[ 1289.1] LÄUFT zum Zeiger, Raumpunkt (1149,290)
+LAGE frei | Raum dorfplatz | Max (1149,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 4.2 s
+> warte
+LAGE frei | Raum dorfplatz | Max (1149,290) Skala 0.49 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> klick @schmiede_von_aussen
+ZIEL @schmiede_von_aussen (Ausgang „Schmiede“), Klickfläche im Bild x 352–518, y 71–242; gewinnt an 36 von 36 Probestellen
+KLICK (435,156) auf: schmiede_von_aussen „Schmiede“
+[ 1304.8] ZUSTAND BESUCHT_schmiede
+[ 1305.3] RAUM schmiede (vorher dorfplatz)
+[ 1306.7] GESPEICHERT Platz 15
+[ 1306.7] SAGT W1_SCHM_SCH_0710 | SCH: Kundschaft! Pfannen, Töpfe, Kellen. Schwerter hab ich keine mehr. Frag die Ziege.
+[ 1309.1] SAGT W1_SCHM_MAX_0720 | MAX: Die Ziege hat deine Schwerter?
+[ 1311.5] SAGT W1_SCHM_SCH_0730 | SCH: Im Bauch. Frag nicht weiter, sonst werd ich traurig. Ich bin eh schon kurz davor.
+[ 1313.6] SAGT W1_SCHM_ZIE_0740 | ZIE: Mäh.
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 22.7 s
+> warte
+LAGE frei | Raum schmiede | Max (600,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.2 s
+> klick @schmied
+ZIEL @schmied (Figur „Schmied“), Klickfläche im Bild x 309–350, y 73–242; gewinnt an 36 von 36 Probestellen
+KLICK (330,157) auf: schmied „Schmied“
+[ 1328.9] GESPRÄCH beginnt: Schmied
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 12.6 s
+> warte
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.2 s
+> option 0210
+[ 1333.9] OPTION [0210] „Warum schmiedest du Pfannen?“ angeklickt bei (320,260)
+[ 1334.4] SAGT W1_SCHM_MAX_0210 | MAX: Warum schmiedest du Pfannen?
+[ 1336.2] SAGT W1_SCHM_SCH_0220 | SCH: Seit die Ziege hier wohnt, frisst sie jede Klinge. Pfannen frisst sie nicht. Also Pfannen. Das ist Marktwirtschaft.
+[ 1339.2] SAGT W1_SCHM_MAX_0221 | MAX: Hast du mal versucht, sie wegzuschicken?
+[ 1340.7] SAGT W1_SCHM_SCH_0222 | SCH: Dreimal. Sie kam jedes Mal zurück. Mit einem Schwert im Maul. Mit meinem.
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 11.6 s
+> warte
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.8 s
+> option 0230
+[ 1347.3] OPTION [0230] „Gehört die Ziege dir?“ angeklickt bei (320,260)
+[ 1347.8] SAGT W1_SCHM_MAX_0230 | MAX: Gehört die Ziege dir?
+[ 1348.7] SAGT W1_SCHM_SCH_0240 | SCH: Die Ziege gehört niemandem. Sie ist eines Morgens aufgetaucht. Wie Schulden.
+[ 1350.9] SAGT W1_SCHM_MAX_0750 | MAX: Und wenn du sie verkaufst?
+[ 1351.9] SAGT W1_SCHM_SCH_0760 | SCH: Hab ich versucht. Sie war schneller wieder da als ich. Seitdem nenne ich sie Kollegin.
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 10.0 s
+> warte
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 0250
+[ 1359.3] OPTION [0250] „Was ist das für ein Schwert in ihrem Maul?“ angeklickt bei (320,260)
+[ 1359.8] SAGT W1_SCHM_MAX_0250 | MAX: Was ist das für ein Schwert in ihrem Maul?
+[ 1361.5] SAGT W1_SCHM_SCH_0260 | SCH: Das war Ingrid. Humbert wollte sie für seine Sammlung. Jetzt ist sie Ziegenfutter. Sag ihm nichts, er hängt an Namen.
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 7.3 s
+> warte
+LAGE menue | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 2.1 s
+> option 0310
+[ 1368.7] OPTION [0310] „Bis dann.“ angeklickt bei (320,304)
+[ 1369.2] SAGT W1_SCHM_MAX_0310 | MAX: Bis dann.
+[ 1370.1] SAGT W1_SCHM_SCH_0320 | SCH: Geh mit Gott. Oder mit der Ziege. Hauptsache, sie geht.
+[ 1372.5] GESPRÄCH endet: Schmied
+LAGE frei | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | Dauer 6.3 s
+> warte
+LAGE frei | Raum schmiede | Max (376,241) Skala 0.84 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @schmiede_ziege
+ZIEL @schmiede_ziege (Figur „Schmiede-Ziege“), Klickfläche im Bild x 451–488, y 214–300; gewinnt an 24 von 36 Probestellen (sonst: pixel 12)
+KLICK (470,257) auf: schmiede_ziege „Schmiede-Ziege“
+[ 1385.8] SAGT W1_SCHM_MAX_0270 | MAX: Kann ich die Ziege haben?
+[ 1387.4] SAGT W1_SCHM_SCH_0280 | SCH: Du willst sie? Nimm sie! Nimm sie mit! Ich schmiede dir ein Denkmal! Aus Blech, aber ein Denkmal!
+[ 1389.8] SAGT W1_SCHM_ZIE_0290 | ZIE: Mäh.
+[ 1391.2] SAGT W1_SCHM_PIX_0300 | PIX: Eine Ziege, und sie folgt uns. Ich habe ein ganzes Jahr gebraucht, um deinem Großvater freiwillig zu folgen.
+[ 1393.8] SAGT W1_SCHM_PIX_0300_2 | PIX: Sie schafft das in einer Sekunde. Das ist keine Treue, das ist Anbiederung.
+[ 1396.7] ZUSTAND W1_ZIEGE_FOLGT = true
+LAGE frei | Raum schmiede | Max (419,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 22.1 s
+> warte
+LAGE frei | Raum schmiede | Max (419,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick @krug
+ZIEL @krug (Prop „Krug“), Klickfläche im Bild x 548–567, y 190–216; gewinnt an 36 von 36 Probestellen
+KLICK (557,203) auf: krug „Krug“
+[ 1413.3] SAGT W1_SCHM_MAX_0090 | MAX: Den Krug leih ich mir mal aus.
+[ 1415.1] SAGT W1_SCHM_SCH_0100 | SCH: Nimm. Nimm alles. Nur nicht die Hoffnung, die habe ich selbst nicht mehr.
+[ 1417.4] INVENTAR + krug (Max)
+LAGE frei | Raum schmiede | Max (540,235) Skala 0.83 | Kamera x=0 | Hand: - | Dauer 20.9 s
+> warte
+LAGE frei | Raum schmiede | Max (540,235) Skala 0.83 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @ausgang_dorfplatz
+ZIEL @ausgang_dorfplatz (Ausgang „Dorfplatz Unterbrösel“), Klickfläche im Bild x 580–640, y 60–230; gewinnt an 36 von 36 Probestellen
+KLICK (610,145) auf: ausgang_dorfplatz „Dorfplatz Unterbrösel“
+[ 1435.5] RAUM dorfplatz (vorher schmiede)
+[ 1436.6] GESPEICHERT Platz 16
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: - | Dauer 15.5 s
+> warte
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: - | Dauer 2.1 s
+> klick inv:bestellzettel
+GEGENSTAND bestellzettel „Bestellzettel“ in der Leiste bei (326,24)
+KLICK (326,24) auf: Oberfläche Gegenstand Bestellzettel
+LAGE frei | Raum dorfplatz | Max (1075,258) Skala 0.38 | Kamera x=640 | Hand: bestellzettel | Dauer 3.8 s
+> klick @dorfbrett
+ZIEL @dorfbrett (Hotspot „Dorfbrett“), Klickfläche im Bild x 282–362, y 133–226; gewinnt an 36 von 36 Probestellen
+KLICK (322,179) auf: dorfbrett „Dorfbrett“
+[ 1454.6] INVENTAR - bestellzettel (Max)
+[ 1456.0] SAGT W1_DORF_MAX_0910 | MAX: „Eine Ziege, Größe: mittel.“ Abschicken.
+[ 1457.5] SAGT W1_DORF_NAR_0920 | NAR: Ein Fahrradhupen-Geräusch. Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes.
+[ 1465.5] ZUSTAND W1_XXL_GELIEFERT = true
+[ 1468.1] SAGT W1_DORF_ROT_0930 | ROT: Lieferung für … Max? Eine Ziege, Größe mittel. Mittel war leider aus, ich hab dir XXL mitgebracht. Da wächst du schon noch rein.
+[ 1470.3] SAGT W1_DORF_XXL_0940 | XXL: Mäh.
+[ 1471.4] SAGT W1_DORF_MAX_0950 | MAX: Das ist keine Ziege. Das ist ein Sofa mit Hörnern.
+[ 1473.5] SAGT W1_DORF_ROT_0960 | ROT: Unterschrift hier. Und hier. Rückgabe ausgeschlossen, die passt nicht mehr in den Karren.
+[ 1476.0] SAGT W1_DORF_PIX_0970 | PIX: Zehn Minuten Lieferzeit, und das aus einem anderen Wald.
+[ 1477.9] SAGT W1_DORF_PIX_0970_2 | PIX: Dein Pizzadienst schafft das nicht einmal mit Rückenwind, und der muss bloß zwei Straßen weit fahren.
+[ 1480.5] SAGT W1_DORF_ROT_0980 | ROT: Trinkgeld wäre lieb. Oma hat große Zähne, das heißt gar nichts, aber die Zahnarztrechnung ist echt.
+[ 1485.1] SAGT W1_DORF_MAX_1010 | MAX: Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird.
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 44.6 s
+> warte
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 1.8 s
+> warte
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 1.9 s
+> klick @waldweg
+ZIEL @waldweg (Ausgang „Waldweg“), Klickfläche im Bild x 525–640, y 150–228; gewinnt an 36 von 36 Probestellen
+KLICK (582,189) auf: waldweg „Waldweg“
+[ 1506.0] ZUSTAND BESUCHT_trollbruecke
+[ 1506.6] RAUM trollbruecke (vorher dorfplatz)
+[ 1507.8] GESPEICHERT Platz 14
+[ 1507.8] SAGT W1_BRUE_WAL_1210 | WAL: Halt. Laut Satzung wird hier jeder angehalten. Du bist angehalten.
+[ 1509.5] SAGT W1_BRUE_MAX_1220 | MAX: Ich hab die Brücke doch noch gar nicht betreten.
+[ 1512.2] SAGT W1_BRUE_WAL_1230 | WAL: Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Ich lese es dir nicht vor, ich bin Troll, kein Vorleser.
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 23.3 s
+> warte
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> rklick @schild
+ZIEL @schild (Hotspot „Schild“), Klickfläche im Bild x 88–168, y 100–180; gewinnt an 22 von 36 Probestellen (sonst: xxl_ziege 10, schmiede_ziege 4)
+RKLICK (128,140) auf: schild „Schild“
+[ 1526.6] SAGT W1_BRUE_MAX_0030 | MAX: Ein Schild mit mehr Paragrafen als mein Handyvertrag. Die Märchen-Satzung.
+[ 1528.5] ZUSTAND NAHANSICHT_maerchen_satzung
+LAGE ueberlagerung:nahansicht | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 14.0 s
+> warte
+LAGE ueberlagerung:nahansicht | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 2.7 s
+> knopf X
+KLICK Knopf „X“ bei (618,19)
+[ 1536.0] SAGT W1_BRUE_WAL_0040 | WAL: Paragraf 1: Drei Ziegenböcke überqueren die Brücke, der kleine zuerst, dann der mittlere, dann der große.
+LAGE text | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 3.4 s
+> warte
+[ 1540.6] SAGT W1_BRUE_WAL_0050 | WAL: Paragraf 2: Jeder Bock spricht seinen Satz. Der Kleine: „Friss mich nicht, mein Bruder ist fetter.“
+[ 1542.9] SAGT W1_BRUE_WAL_0050_2 | WAL: Der Mittlere: „Friss mich nicht, mein Bruder ist noch fetter.“ Der Große: „Friss mich doch, wenn du dich traust.“
+[ 1545.3] SAGT W1_BRUE_WAL_0060 | WAL: Paragraf 3: Der Troll geht ins Wasser. Paragraf 14b: Leihgaben sind zurückzugeben.
+[ 1547.1] SAGT W1_BRUE_MAX_0070 | MAX: „Der Troll geht ins Wasser.“ Steht da wirklich so. Von Reinfallen steht da nichts, und von einem Fluss auch nicht.
+LAGE frei | Raum trollbruecke | Max (20,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 13.1 s
+> klick @waldemar
+ZIEL @waldemar (Figur „Waldemar“), Klickfläche im Bild x 381–408, y 60–168; gewinnt an 36 von 36 Probestellen
+KLICK (395,114) auf: waldemar „Waldemar“
+[ 1565.5] GESPRÄCH beginnt: Waldemar
+[ 1565.5] SAGT W1_BRUE_MAX_0190 | MAX: Da sitzt ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen.
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 19.3 s
+> warte
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.6 s
+> option 0230
+[ 1573.4] OPTION [0230] „Welches Märchen?“ angeklickt bei (316,304)
+[ 1573.8] SAGT W1_BRUE_MAX_0230 | MAX: Welches Märchen?
+[ 1574.6] SAGT W1_BRUE_WAL_0240 | WAL: Das mit den drei Ziegenböcken. Klein, mittel, groß, jeder sagt seinen Satz, und am Ende gehe ich ins Wasser.
+[ 1577.3] SAGT W1_BRUE_WAL_0240_2 | WAL: Das ist der Teil, den ich … nun. Ich kann nicht schwimmen. Aber Regel ist Regel.
+[ 1579.7] SAGT W1_BRUE_MAX_1240 | MAX: Und das findest du gut?
+[ 1580.7] SAGT W1_BRUE_WAL_1250 | WAL: Gut nicht. Aber es steht so in der Satzung. Ohne Satzung wäre ich nur ein großer Mann unter einer Brücke.
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 13.1 s
+> warte
+LAGE menue | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.2 s
+> option 0310
+[ 1588.7] OPTION [0310] „Bis dann.“ angeklickt bei (320,328)
+[ 1589.3] SAGT W1_BRUE_MAX_0310 | MAX: Bis dann.
+[ 1590.2] SAGT W1_BRUE_WAL_0320 | WAL: Auf Wiedersehen. Paragraf 7: Höflichkeit ist Pflicht. Ich halte mich daran. Auch wenn es schwerfällt.
+[ 1592.0] GESPRÄCH endet: Waldemar
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 5.5 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:ziegenfell_vorleger
+GEGENSTAND ziegenfell_vorleger „Ziegenfell-Vorleger“ in der Leiste bei (365,24)
+KLICK (365,24) auf: Oberfläche Gegenstand ZiegenfellVorleger
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: ziegenfell_vorleger | Dauer 3.5 s
+> klick @pixel
+ZIEL @pixel (Figur „Pixel“), Klickfläche im Bild x 238–271, y 156–172; gewinnt an 36 von 36 Probestellen
+KLICK (254,164) auf: pixel „Pixel“
+[ 1610.1] INVENTAR - ziegenfell_vorleger (Max)
+[ 1613.0] SAGT W1_BRUE_PIX_0410 | PIX: Nein.
+[ 1613.7] SAGT W1_BRUE_PIX_0410_2 | PIX: Nein.
+[ 1615.0] SAGT W1_BRUE_PIX_0410_3 | PIX: … Gut. Aber ich will das Fell danach brennen sehen.
+[ 1616.9] SAGT W1_BRUE_MAX_0420 | MAX: Du bist die kleine Ziege.
+[ 1618.0] ZUSTAND W1_PIXEL_IM_FELL = true
+[ 1618.0] ZUSTAND W1_R03_GELOEST = true
+[ 1618.0] ZUSTAND W1_ZIEGEN_FOLGEN = true
+[ 1618.0] SAGT W1_BRUE_PIX_0430 | PIX: Ich bin die kleine Ziege. Sag es niemandem, nicht einmal deinem Großvater.
+[ 1620.0] SAGT W1_BRUE_PIX_0430_2 | PIX: Besonders nicht deinem Großvater. Er würde es aufschreiben, und er schreibt alles in Großbuchstaben.
+[ 1621.9] SAGT W1_BRUE_WAL_0440 | WAL: Das ist eine Katze in einem Teppich.
+[ 1623.5] SAGT W1_BRUE_MAX_0450 | MAX: Steht irgendwo, dass es keine sein darf?
+[ 1627.1] SAGT W1_BRUE_WAL_0460 | WAL: … Ich prüfe.
+[ 1628.6] SAGT W1_BRUE_WAL_0460_2 | WAL: Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen.
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 33.7 s
+> warte
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> stand sichern l03_nach_R3
+KONTROLLPUNKT l03_nach_R3 gesichert (Raum trollbruecke, über Spielstand.speichern auf Platz 12)
+> klick @pixel
+ZIEL @pixel (Figur „Pixel“), Klickfläche im Bild x 238–271, y 156–172; gewinnt an 36 von 36 Probestellen
+KLICK (254,164) auf: pixel „Pixel“
+[ 1643.4] ZUSTAND W1_R4A_REIHE = 1
+[ 1643.4] SAGT W1_BRUE_PIX_0500 | PIX: Ich gehe. Auf allen vieren. In einem Teppich.
+[ 1645.8] SAGT W1_BRUE_PIX_0500_2 | PIX: Wenn das irgendjemand filmt, wechsle ich den Haushalt, und zwar noch heute.
+[ 1648.7] SAGT W1_BRUE_WAL_0510 | WAL: Der Kleine. Korrekt. Und der Satz?
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 17.9 s
+> warte
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 2.3 s
+> klick @schmiede_ziege
+ZIEL @schmiede_ziege (Figur „Schmiede-Ziege“), Klickfläche im Bild x 100–119, y 150–196; gewinnt an 36 von 36 Probestellen
+KLICK (110,173) auf: schmiede_ziege „Schmiede-Ziege“
+[ 1666.9] ZUSTAND W1_R4A_REIHE = 2
+[ 1666.9] SAGT W1_BRUE_WAL_0520 | WAL: Der Mittlere. Korrekt. Und der Satz?
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 15.6 s
+> warte
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 2.3 s
+> klick @xxl_ziege
+ZIEL @xxl_ziege (Figur „XXL-Ziege“), Klickfläche im Bild x 143–172, y 80–196; gewinnt an 36 von 36 Probestellen
+KLICK (158,138) auf: xxl_ziege „XXL-Ziege“
+[ 1684.3] ZUSTAND W1_R4A_REIHE = 3
+[ 1684.3] SAGT W1_BRUE_WAL_0530 | WAL: Der Große. Korrekt. Ich werde ein wenig nervös. Und der Satz?
+[ 1687.1] ZUSTAND W1_R04_A_GELOEST = true
+[ 1687.1] SAGT W1_BRUE_ZIE_0610 | ZIE: Mäh.
+[ 1688.4] SAGT W1_BRUE_WAL_0620 | WAL: Das ist kein Satz. Das ist ein Laut. Paragraf zwei verlangt den Satz. Auf Ziegisch meinetwegen, aber den Satz.
+[ 1691.1] SAGT W1_BRUE_MAX_0630 | MAX: Die sprechen aber nur Ziegisch. Und für Ziegisch hab ich nicht mal eine App.
+[ 1693.7] SAGT W1_BRUE_PIX_0640 | PIX: Ich spreche fließend Ziegisch. Das hat mir meine Großmutter beigebracht, eine Stallkatze von hohem Rang.
+[ 1696.4] SAGT W1_BRUE_PIX_0640_2 | PIX: Lies den Text vor, ich übersetze. Meistens richtig.
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 29.6 s
+> warte
+LAGE frei | Raum trollbruecke | Max (277,172) Skala 0.42 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick @schild
+ZIEL @schild (Hotspot „Schild“), Klickfläche im Bild x 88–168, y 100–180; gewinnt an 36 von 36 Probestellen
+KLICK (128,140) auf: schild „Schild“
+[ 1719.0] SAGT W1_BRUE_MAX_0650 | MAX: „Friss mich nicht, mein Bruder ist fetter.“ „Friss mich nicht, mein Bruder ist noch fetter.“
+[ 1722.1] SAGT W1_BRUE_MAX_0650_2 | MAX: „Friss mich doch, wenn du dich traust.“ Vorgelesen. Zufrieden?
+[ 1725.6] ZUSTAND W1_SATZUNG_VORGELESEN = true
+[ 1725.6] SAGT W1_BRUE_PIX_0660 | PIX: Mäh. Friss mich nicht, mein Bruder ist fetter.
+[ 1727.4] SAGT W1_BRUE_PIX_0660_2 | PIX: Ich sage das als Katze, und es war trotzdem zutiefst demütigend. Ich habe nicht einmal einen Bruder.
+[ 1730.3] SAGT W1_BRUE_WAL_0670 | WAL: Akzeptiert. Mit Vorbehalt. Weiter.
+LAGE frei | Raum trollbruecke | Max (130,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 28.6 s
+> warte
+LAGE frei | Raum trollbruecke | Max (130,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> knopf X
+KLICK Knopf „@TextureButton@15“ bei (28,28)
+LAGE frei | Raum trollbruecke | Max (130,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> warte
+LAGE frei | Raum trollbruecke | Max (130,192) Skala 0.48 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[ 1739.6] FIGUR jetzt Pixel
+[ 1739.6] SAGT W1_WECH_PIX_0010 | PIX: Ich übernehme. Versuch, in der Zwischenzeit nichts Wichtiges zu verpassen.
+LAGE frei | Raum trollbruecke | Pixel (175,188) Skala 0.46 | Kamera x=0 | Hand: - | Dauer 5.0 s
+> warte
+LAGE frei | Raum trollbruecke | Pixel (175,188) Skala 0.46 | Kamera x=0 | Hand: - | Dauer 2.6 s
+> klick @schmiede_ziege
+ZIEL @schmiede_ziege (Figur „Schmiede-Ziege“), Klickfläche im Bild x 281–298, y 137–178; gewinnt an 36 von 36 Probestellen
+KLICK (290,157) auf: schmiede_ziege „Schmiede-Ziege“
+[ 1758.8] ZUSTAND W1_R4B_ZIE_VERSUCHE = 1
+[ 1758.8] SAGT W1_BRUE_PIX_0680 | PIX: Mä-mäh, määh mäh.
+[ 1759.6] SAGT W1_BRUE_ZIE_0690 | ZIE: MÄH!
+[ 1760.8] SAGT W1_BRUE_WAL_0700 | WAL: Sie sagte: „Friss das Buch, der Troll ist fetter!“ Das ist nicht der Text! Und das ist mein Buch!
+[ 1763.6] SAGT W1_BRUE_PIX_0710 | PIX: Ziegisch hat Dialekte. Ich spreche Hochziegisch, sie offenbar Schmiedeziegisch, und ein Vokal macht den ganzen Unterschied.
+[ 1766.5] SAGT W1_BRUE_PIX_0710_2 | PIX: Noch einmal. Langsam, und diesmal mit weniger Buch.
+LAGE frei | Raum trollbruecke | Pixel (266,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 24.4 s
+> warte
+LAGE frei | Raum trollbruecke | Pixel (266,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 2.1 s
+> klick @schmiede_ziege
+ZIEL @schmiede_ziege (Figur „Schmiede-Ziege“), Klickfläche im Bild x 281–298, y 137–178; gewinnt an 36 von 36 Probestellen
+KLICK (290,157) auf: schmiede_ziege „Schmiede-Ziege“
+[ 1784.5] ZUSTAND W1_R4B_ZIE_VERSUCHE = 2
+[ 1784.5] SAGT W1_BRUE_PIX_0720 | PIX: Mä-mäh, määh mä-äh.
+[ 1785.9] SAGT W1_BRUE_ZIE_0730 | ZIE: Mäh mäh, määh mäh mäh.
+[ 1787.2] SAGT W1_BRUE_WAL_0740 | WAL: „Friss mich nicht, mein Bruder ist noch fetter.“ Korrekt. Wortlaut eingehalten.
+LAGE frei | Raum trollbruecke | Pixel (266,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 19.5 s
+> warte
+LAGE frei | Raum trollbruecke | Pixel (266,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @xxl_ziege
+ZIEL @xxl_ziege (Figur „XXL-Ziege“), Klickfläche im Bild x 325–350, y 76–178; gewinnt an 36 von 36 Probestellen
+KLICK (338,127) auf: xxl_ziege „XXL-Ziege“
+[ 1805.2] ZUSTAND W1_R4B_XXL_VERSUCHE = 1
+[ 1805.2] SAGT W1_BRUE_PIX_0750 | PIX: Määh. Mäh mäh määäh.
+[ 1806.2] SAGT W1_BRUE_XXL_0760 | XXL: Määäh.
+[ 1807.6] SAGT W1_BRUE_WAL_0770 | WAL: Sie sagte: „Friss mich doch, ich mach ein Nickerchen.“ Das ist keine Drohung! Das ist eine Mittagspause!
+[ 1810.5] SAGT W1_BRUE_PIX_0780 | PIX: Lieferziegisch. Da klingt alles nach Feierabend.
+[ 1813.3] SAGT W1_BRUE_PIX_0780_2 | PIX: Noch einmal, und diesmal mit Betonung. Ich gebe ihr den Ton vor.
+LAGE frei | Raum trollbruecke | Pixel (314,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 25.2 s
+> warte
+LAGE frei | Raum trollbruecke | Pixel (314,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 2.9 s
+> klick @xxl_ziege
+ZIEL @xxl_ziege (Figur „XXL-Ziege“), Klickfläche im Bild x 325–350, y 76–178; gewinnt an 36 von 36 Probestellen
+KLICK (338,127) auf: xxl_ziege „XXL-Ziege“
+[ 1831.8] ZUSTAND W1_R4B_XXL_VERSUCHE = 2
+[ 1831.8] SAGT W1_BRUE_PIX_0790 | PIX: MÄÄH. Mäh mäh mäh MÄH.
+[ 1832.7] SAGT W1_BRUE_XXL_0800 | XXL: MÄÄÄÄH.
+[ 1833.6] SAGT W1_BRUE_WAL_0810 | WAL: „Friss mich doch, wenn du dich traust.“ Korrekt. Und ich traue mich nicht. Das steht nicht im Text, das ist privat.
+[ 1836.6] SAGT W1_BRUE_MAX_0820 | MAX: Drei Ziegen, drei Sätze. Das war mehr Textarbeit als in meiner ganzen bisherigen Schulzeit zusammen.
+[ 1838.9] ZUSTAND W1_R04_B_GELOEST = true
+[ 1838.9] SAGT W1_BRUE_WAL_0910 | WAL: Und nun … Paragraf drei. Der Troll geht ins Wasser.
+[ 1841.5] SAGT W1_BRUE_WAL_0920 | WAL: Ich … kann nicht. Ich stehe hier seit vierzig Jahren und ich kann nicht.
+LAGE frei | Raum trollbruecke | Pixel (314,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 23.2 s
+> warte
+LAGE frei | Raum trollbruecke | Pixel (314,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> portraet max
+KLICK Porträt max (28,28)
+[ 1848.0] FIGUR jetzt Max
+[ 1848.0] SAGT W1_WECH_MAX_0060 | MAX: Ich hab mich ohne mich irgendwie komisch gefühlt.
+LAGE frei | Raum trollbruecke | Max (269,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 4.2 s
+> warte
+LAGE frei | Raum trollbruecke | Max (269,178) Skala 0.43 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:eimer
+GEGENSTAND eimer „Eimer mit Wasser“ in der Leiste bei (287,24)
+KLICK (287,24) auf: Oberfläche Gegenstand Eimer
+LAGE frei | Raum trollbruecke | Max (269,178) Skala 0.43 | Kamera x=0 | Hand: eimer | Dauer 4.5 s
+> klick @waldemar
+ZIEL @waldemar (Figur „Waldemar“), Klickfläche im Bild x 381–408, y 60–168; gewinnt an 36 von 36 Probestellen
+KLICK (395,114) auf: waldemar „Waldemar“
+[ 1868.0] SAGT W1_BRUE_MAX_0950 | MAX: Waldemar. Da steht „Wasser“. Nicht Fluss, nicht Bach, einfach nur Wasser.
+[ 1873.5] SAGT W1_BRUE_WAL_0960 | WAL: Ein Eimer. Mit Wasser. … Das ist Wasser im Sinne der Satzung. Ich gehe hinein. Mit den Füßen.
+[ 1874.1] SAGT W1_BRUE_WAL_0970 | WAL: Regel erfüllt. Ahhh.
+[ 1875.3] SAGT W1_BRUE_MAX_0980 | MAX: Fußbad. Zählt.
+[ 1876.2] SAGT W1_BRUE_PIX_0990 | PIX: Die Füße im Eimer und das Gesicht eines Mannes, der zum ersten Mal seit vierzig Jahren Urlaub hat.
+[ 1877.8] SAGT W1_BRUE_PIX_0990_2 | PIX: Ich kenne diesen Blick. Ich sehe ihn jeden Morgen im Spiegel, kurz nach dem Frühstück.
+[ 1880.3] SAGT W1_BRUE_WAL_1000 | WAL: Die Brücke ist frei. Und: Paragraf 14b. Leihgaben sind zurückzugeben.
+[ 1882.9] ZUSTAND W1_EIMER = leer
+[ 1882.9] SAGT W1_BRUE_PIX_1010 | PIX: Darf ich den Teppich jetzt bitte ausziehen?
+[ 1884.6] SAGT W1_BRUE_MAX_1020 | MAX: Behalt ihn noch kurz an. Vielleicht gibt's ja eine Fortsetzung.
+[ 1886.9] SAGT W1_BRUE_PIX_1030 | PIX: Ich hasse Fortsetzungen.
+[ 1888.3] ZUSTAND W1_PIXEL_IM_FELL = false
+[ 1888.3] INVENTAR + ziegenfell_vorleger (Max)
+[ 1891.1] ZUSTAND W1_R04_C_GELOEST = true
+[ 1891.1] ZUSTAND W1_ZIEGEN_FOLGEN = false
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 36.7 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 2.8 s
+> warte
+LAGE frei | Raum trollbruecke | Max (355,172) Skala 0.41 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> stand sichern l04_nach_R4
+KONTROLLPUNKT l04_nach_R4 gesichert (Raum trollbruecke, über Spielstand.speichern auf Platz 12)

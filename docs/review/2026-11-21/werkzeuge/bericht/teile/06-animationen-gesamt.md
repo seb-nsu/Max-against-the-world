@@ -28,7 +28,7 @@ Ambiente, 93 genutzte Streifen: 79 laufen rund, 12 sind brauchbar, einer ist sch
 
 **Die wichtigsten Funde aus den Dateien:**
 
-1. **R5-AN-01:** Pixel ist beim Reden eine andere Zeichnung als im Sitzen. Bei jedem Satz wechselt der Kater sichtbar den Stil. Das ist die am häufigsten gezeigte Schwäche des Spiels, weil Pixel in jeder Szene redet.
+1. **R5-AN-01:** Pixel ist beim Reden eine andere Zeichnung als im Sitzen. Bei jedem Satz wechselt der Kater sichtbar den Stil. Das betrifft eine Figur, die in jedem Abschnitt spricht; gemessen ist es an den Dateien.
 2. **R5-AN-11:** In Welt 2 reden alle 21 Menschen über den Wechsel ganzer Posen statt über den Mund, fünf davon zwischen nur zwei Bildern. Die Mund-Schleife liegt noch als `talk_alt` im Bogen; die Behebung ist reine Datenarbeit.
 3. **R5-AN-02:** Pixels Übergänge zwischen Sitzen und Stehen haben bis zu 43 % Größensprung und keine Zwischenposen.
 4. **R5-AN-07:** Minkas Gang hat rosa Randpixel, und Stand und Gang blicken in verschiedene Richtungen.
@@ -47,6 +47,5 @@ Die Rangliste weiter unten nennt die zwanzig Animationen, deren Verbesserung am 
 - Figuren, die ins Leere arbeiten (der Steinmetz meißelt ohne Stein, R5-W2-03).
 - Abreise und Ankunft zwischen den Welten als bloße Kreisblende; niemand wird eingesaugt.
 - Übergaben ohne Bewegung: Gegenstände wechseln nur im Text den Besitzer.
-- Rutschende Füße bei Sondergängen (Hermes joggt auf der Stelle, R5-W2-27).
 
 Die Tabellen „Kandidaten für bessere Animationen“ am Ende dieses Kapitels nennen je Stelle, was stört und was gebraucht würde.

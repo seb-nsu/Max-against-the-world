@@ -1,0 +1,209 @@
+> knopf Verstanden
+KLICK Knopf „Verstanden“ bei (482,259)
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 1.3 s
+> stand holen w2_26_vor_R5_21_teile
+KONTROLLPUNKT w2_26_vor_R5_21_teile geladen
+[    3.0] ZUSTAND BESUCHT_wohnzimmer
+[    4.4] INVENTAR + thunfischdose (Max)
+[    4.4] INVENTAR + PixelFeld (Max)
+[    4.4] INVENTAR + notizbuch (Max)
+[    4.4] INVENTAR + socke (Max)
+[    4.4] INVENTAR + kochloeffel (Max)
+[    4.4] INVENTAR + dosenoeffner (Max)
+[    4.4] INVENTAR + handy (Max)
+[    4.4] INVENTAR + papyrusblatt (Max)
+[    4.4] INVENTAR + traubensaft (Max)
+[    4.4] INVENTAR + pharaonenteller (Max)
+[    4.4] INVENTAR + schriftrolle (Max)
+[    4.4] INVENTAR + startpass (Max)
+[    4.4] INVENTAR + sandalen (Max)
+[    4.4] INVENTAR + opas_papyrus (Max)
+[    4.4] INVENTAR + olivenoel (Max)
+[    4.4] INVENTAR + krone (Max)
+[    4.4] INVENTAR + goldbarren (Max)
+[    4.4] INVENTAR + waage (Max)
+[    4.4] INVENTAR + messbecher (Max)
+[    4.4] INVENTAR + brennspiegel (Max)
+[    4.4] INVENTAR + essigkrug (Max)
+[    4.4] ZUSTAND *
+[    4.4] GELADEN Platz 12
+[    7.8] RAUM werkstatt (vorher -)
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 0.9 s
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (-58,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (-19,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (20,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (59,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (98,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (137,24) 36x36
+  inv:handy  „Handy“  bei (176,24) 36x36
+  inv:papyrusblatt  „Papyrusblatt“  bei (215,24) 36x36
+  inv:traubensaft  „Traubensaft“  bei (254,24) 36x36
+  inv:pharaonenteller  „Pharaonenteller“  bei (293,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (332,24) 36x36
+  inv:startpass  „Startpass“  bei (371,24) 36x36
+  inv:sandalen  „Geflügelte Sandalen“  bei (410,24) 36x36
+  inv:opas_papyrus  „Opas Papyrus“  bei (449,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (488,24) 36x36
+  inv:krone  „Krone“  bei (527,24) 36x36
+  inv:goldbarren  „Goldbarren“  bei (566,24) 36x36
+  inv:waage  „Waage“  bei (605,24) 36x36
+  inv:messbecher  „Messbecher“  bei (644,24) 36x36
+  inv:brennspiegel  „Brennspiegel“  bei (683,24) 36x36
+  inv:essigkrug  „Essigkrug“  bei (722,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, papyrusblatt, traubensaft, pharaonenteller, schriftrolle, startpass, sandalen, opas_papyrus, olivenoel, krone, goldbarren, waage, messbecher, brennspiegel, essigkrug
+  Besitz Pixel: -
+  In der Hand: -
+> foto w217_a_leiste_21
+FOTO /home/user/lauf/rc-inv/fotos/w217_a_leiste_21.png (640x360)
+> rad 400 24 runter 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 0.9 s
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (-58,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (-19,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (20,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (59,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (98,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (137,24) 36x36
+  inv:handy  „Handy“  bei (176,24) 36x36
+  inv:papyrusblatt  „Papyrusblatt“  bei (215,24) 36x36
+  inv:traubensaft  „Traubensaft“  bei (254,24) 36x36
+  inv:pharaonenteller  „Pharaonenteller“  bei (293,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (332,24) 36x36
+  inv:startpass  „Startpass“  bei (371,24) 36x36
+  inv:sandalen  „Geflügelte Sandalen“  bei (410,24) 36x36
+  inv:opas_papyrus  „Opas Papyrus“  bei (449,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (488,24) 36x36
+  inv:krone  „Krone“  bei (527,24) 36x36
+  inv:goldbarren  „Goldbarren“  bei (566,24) 36x36
+  inv:waage  „Waage“  bei (605,24) 36x36
+  inv:messbecher  „Messbecher“  bei (644,24) 36x36
+  inv:brennspiegel  „Brennspiegel“  bei (683,24) 36x36
+  inv:essigkrug  „Essigkrug“  bei (722,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, papyrusblatt, traubensaft, pharaonenteller, schriftrolle, startpass, sandalen, opas_papyrus, olivenoel, krone, goldbarren, waage, messbecher, brennspiegel, essigkrug
+  Besitz Pixel: -
+  In der Hand: -
+> maus 638 24
+ZEIGER (638,24) über: Oberfläche Gegenstand Messbecher
+> maus 630 24
+ZEIGER (630,24) über: Oberfläche @TextureButton@17 (TextureButton)
+> maus 600 24
+ZEIGER (600,24) über: Oberfläche @TextureButton@17 (TextureButton)
+> klick inv:messbecher
+FEHLER Gegenstand messbecher liegt außerhalb des sichtbaren Teils der Leiste (bei x 644)
+> maus 634 24
+ZEIGER (634,24) über: Oberfläche @TextureButton@17 (TextureButton)
+> maus 635 24
+ZEIGER (635,24) über: Oberfläche @TextureButton@17 (TextureButton)
+> maus 636 24
+ZEIGER (636,24) über: Oberfläche Gegenstand Messbecher
+> maus 637 24
+ZEIGER (637,24) über: Oberfläche Gegenstand Messbecher
+> maus 639 24
+ZEIGER (639,24) über: Oberfläche Gegenstand Messbecher
+> klick 638 24
+KLICK (638,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 1.1 s
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (-58,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (-19,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (20,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (59,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (98,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (137,24) 36x36
+  inv:handy  „Handy“  bei (176,24) 36x36
+  inv:papyrusblatt  „Papyrusblatt“  bei (215,24) 36x36
+  inv:traubensaft  „Traubensaft“  bei (254,24) 36x36
+  inv:pharaonenteller  „Pharaonenteller“  bei (293,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (332,24) 36x36
+  inv:startpass  „Startpass“  bei (371,24) 36x36
+  inv:sandalen  „Geflügelte Sandalen“  bei (410,24) 36x36
+  inv:opas_papyrus  „Opas Papyrus“  bei (449,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (488,24) 36x36
+  inv:krone  „Krone“  bei (527,24) 36x36
+  inv:goldbarren  „Goldbarren“  bei (566,24) 36x36
+  inv:waage  „Waage“  bei (605,24) 36x36
+  inv:messbecher  „Messbecher“  bei (644,24) 36x36
+  inv:brennspiegel  „Brennspiegel“  bei (683,24) 36x36
+  inv:essigkrug  „Essigkrug“  bei (722,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, papyrusblatt, traubensaft, pharaonenteller, schriftrolle, startpass, sandalen, opas_papyrus, olivenoel, krone, goldbarren, waage, messbecher, brennspiegel, essigkrug
+  Besitz Pixel: -
+  In der Hand: messbecher
+> foto w217_b_messbecher_in_hand
+FOTO /home/user/lauf/rc-inv/fotos/w217_b_messbecher_in_hand.png (640x360)
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 23 von 36 Probestellen (sonst: hieron 11, werkbank 2)
+KLICK (20,212) auf: badewanne „Badewanne“
+[   50.8] SAGT W2_KRON_MAX_0250 | MAX: Der Messbecher ist leer. Ich muss erst was eintauchen und dann messen. Reihenfolge, wie in einem Tutorial.
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 8.7 s
+> ende
+Fernsteuerung beendet.
+> stand holen w2c_18u_nach_R13_plan_ausserhalb
+KONTROLLPUNKT w2c_18u_nach_R13_plan_ausserhalb geladen
+[    2.5] ZUSTAND BESUCHT_wohnzimmer
+[    4.0] INVENTAR + thunfischdose (Max)
+[    4.0] INVENTAR + PixelFeld (Max)
+[    4.0] INVENTAR + notizbuch (Max)
+[    4.0] INVENTAR + socke (Max)
+[    4.0] INVENTAR + kochloeffel (Max)
+[    4.0] INVENTAR + dosenoeffner (Max)
+[    4.0] INVENTAR + handy (Max)
+[    4.0] INVENTAR + olivenoel (Max)
+[    4.0] INVENTAR + schriftrolle (Max)
+[    4.0] INVENTAR + startpass (Max)
+[    4.0] INVENTAR + messbecher (Max)
+[    4.0] INVENTAR + schallplatte (Max)
+[    4.0] INVENTAR + wurfscheibe (Max)
+[    4.0] INVENTAR + sandale (Max)
+[    4.0] INVENTAR + brians_schild (Max)
+[    4.0] INVENTAR + feigensetzling (Max)
+[    4.0] INVENTAR + opas_papyrus (Max)
+[    4.0] INVENTAR + diskus (Max)
+[    4.0] INVENTAR + olivenkranz (Max)
+[    4.0] INVENTAR + paraden_plan (Max)
+[    4.0] ZUSTAND *
+[    4.0] GELADEN Platz 12
+[    7.7] RAUM stadion (vorher -)
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum stadion | Max (1050,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 0.9 s
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (-38,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (0,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (39,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (78,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (117,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (156,24) 36x36
+  inv:handy  „Handy“  bei (195,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (234,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (273,24) 36x36
+  inv:startpass  „Startpass“  bei (312,24) 36x36
+  inv:messbecher  „Messbecher“  bei (351,24) 36x36
+  inv:schallplatte  „Schallplatte“  bei (390,24) 36x36
+  inv:wurfscheibe  „Wurfscheibe“  bei (429,24) 36x36
+  inv:sandale  „Geflügelte Sandale“  bei (468,24) 36x36
+  inv:brians_schild  „Brians Schild“  bei (507,24) 36x36
+  inv:feigensetzling  „Feigensetzling“  bei (546,24) 36x36
+  inv:opas_papyrus  „Opas Papyrus“  bei (585,24) 36x36
+  inv:diskus  „Diskus“  bei (624,24) 36x36
+  inv:olivenkranz  „Olivenkranz“  bei (663,24) 36x36
+  inv:paraden_plan  „Paraden-Plan“  bei (702,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, olivenoel, schriftrolle, startpass, messbecher, schallplatte, wurfscheibe, sandale, brians_schild, feigensetzling, opas_papyrus, diskus, olivenkranz, paraden_plan
+  Besitz Pixel: -
+  In der Hand: -
+> foto w217_c_leiste_nach_R13
+FOTO /home/user/lauf/rc-inv/fotos/w217_c_leiste_nach_R13.png (640x360)
+> klick inv:paraden_plan
+FEHLER Gegenstand paraden_plan liegt außerhalb des sichtbaren Teils der Leiste (bei x 702)
+> maus 639 24
+ZEIGER (639,24) über: Oberfläche Gegenstand Diskus
+> maus 636 24
+ZEIGER (636,24) über: Oberfläche Gegenstand Diskus
+> ende
+Fernsteuerung beendet.

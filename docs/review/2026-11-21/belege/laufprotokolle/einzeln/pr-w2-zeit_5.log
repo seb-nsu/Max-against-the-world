@@ -1,0 +1,207 @@
+> warte
+LAGE frei | Raum startbuero | Max (560,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> klick @ausgang_agora
+ZIEL @ausgang_agora (Ausgang „Agora“), Klickfläche im Bild x 55–120, y 40–215; gewinnt an 36 von 36 Probestellen
+KLICK (87,127) auf: ausgang_agora „Agora“
+[ 1898.3] RAUM agora (vorher startbuero)
+[ 1899.7] GESPEICHERT Platz 16
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 15.5 s
+> warte
+LAGE frei | Raum agora | Max (416,300) Skala 0.90 | Kamera x=96 | Hand: - | Dauer 2.0 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1903.5] LÄUFT zum Zeiger, Raumpunkt (726,320)
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum agora | Max (726,320) Skala 0.94 | Kamera x=406 | Hand: - | Dauer 1.5 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1909.0] LÄUFT zum Zeiger, Raumpunkt (1036,320)
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum agora | Max (1036,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 2.2 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[ 1915.2] LÄUFT zum Zeiger, Raumpunkt (1270,320)
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.2 s
+> warte
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick @weg_zum_faehrsteg
+ZIEL @weg_zum_faehrsteg (Ausgang „Weg zum Fährsteg“), Klickfläche im Bild x 590–640, y 180–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,230) auf: weg_zum_faehrsteg „Weg zum Fährsteg“
+[ 1929.6] RAUM faehrsteg_olympia (vorher agora)
+[ 1930.9] GESPEICHERT Platz 14
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 13.0 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–100, y 240–300; gewinnt an 36 von 36 Probestellen
+KLICK (50,270) auf: faehre „Fähre“
+LAGE menue | Raum faehrsteg_olympia | Max (89,299) Skala 0.91 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 12.8 s
+> option "Hafen Syrakus"
+[ 1946.9] OPTION [1] „Hafen Syrakus“ angeklickt bei (316,338)
+[ 1948.1] ZUSTAND W2_ZEITLOS_THUNFISCHDOSE = true
+[ 1948.1] ZUSTAND W2_FAHRT_SYRAKUS = true
+[ 1950.4] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[ 1955.7] SAGT W2_FAHR_PIX_0260 | PIX: Die Dose altert nicht, selbstverständlich nicht. Sie ist zeitlos, genau wie ich.
+[ 1962.5] SAGT W2_FAHR_PIX_0260_2 | PIX: Wir zwei haben eine Menge gemeinsam, wenn man davon absieht, dass sie leer ist und ich nicht.
+[ 1970.6] SAGT W2_FAHR_FAE_0050 | FAE: Fünfundzwanzig Jahre bis Syrakus. Eine kurze Strecke, für einen Stein gerade mal ein Nickerchen.
+[ 1979.0] SAGT W2_FAHR_FAE_0290 | FAE: Syrakus, Ende der Strecke. Dahinter kommt nur noch Meer, und das Meer nimmt keine Katzen.
+[ 1986.8] ZUSTAND W2_FAEHRE_STEG = hafen_syrakus
+[ 1986.8] ZUSTAND W2_FAHRTEN = 2
+[ 1988.3] ZUSTAND BESUCHT_hafen_syrakus
+[ 1988.7] RAUM hafen_syrakus (vorher faehrsteg_olympia)
+[ 1989.9] GESPEICHERT Platz 15
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 45.0 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte 3
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 4.5 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @gasse_zur_werkstatt
+ZIEL @gasse_zur_werkstatt (Ausgang „Gasse zur Werkstatt“), Klickfläche im Bild x 520–640, y 110–240; gewinnt an 36 von 36 Probestellen
+KLICK (580,175) auf: gasse_zur_werkstatt „Gasse zur Werkstatt“
+[ 2010.6] ZUSTAND BESUCHT_werkstatt
+[ 2011.1] RAUM werkstatt (vorher hafen_syrakus)
+[ 2012.5] GESPEICHERT Platz 16
+[ 2012.5] ZUSTAND W2_BESUCHT_WERKSTATT = true
+[ 2012.5] SAGT W2_WERK_MAX_0010 | MAX: Zahnräder, Hebel, Spiegel und eine Badewanne. Wenn Opa hier wohnen würde, käme er nie wieder raus. Er hätte sogar Meerblick.
+[ 2023.1] SAGT W2_WERK_PIX_0020 | PIX: Es riecht nach Tinte, Schweiß und Genie.
+[ 2026.8] SAGT W2_WERK_PIX_0020_2 | PIX: Zwei dieser drei Gerüche mag ich nicht, und ich überlasse es deiner Fantasie, welche.
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 36.7 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> warte 2
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @hieron
+ZIEL @hieron (Figur „Hieron“), Klickfläche im Bild x 84–135, y 139–345; gewinnt an 36 von 36 Probestellen
+KLICK (110,242) auf: hieron „Hieron“
+[ 2052.9] GESPRÄCH beginnt: Hieron
+[ 2052.9] SAGT W2_WERK_MAX_0450 | MAX: Ihr seid der König?
+[ 2054.9] SAGT W2_WERK_HIE_0460 | HIE: Ich bin Hieron. Ich habe einen Goldschmied, eine Krone und einen Verdacht. Und einen Erfinder, der badet, statt zu rechnen.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 25.1 s
+> option 0470
+[ 2067.5] OPTION [0470] „Darf ich die Krone mal sehen?“ angeklickt bei (320,270)
+[ 2068.0] SAGT W2_WERK_MAX_0470 | MAX: Darf ich die Krone mal sehen?
+[ 2070.8] SAGT W2_WERK_HIE_0480 | HIE: Hier, die Krone und der Barren, beide gleich schwer.
+[ 2075.4] SAGT W2_WERK_HIE_0480_2 | HIE: Beweis mir, dass sie nicht aus reinem Gold ist. Oder dass sie es ist. Mir reicht ein Beweis.
+[ 2083.5] SAGT W2_WERK_MAX_0610 | MAX: Gleich schwer heißt also nicht automatisch gleich echt.
+[ 2088.3] SAGT W2_WERK_HIE_0620 | HIE: Genau. Dann erklär mir das bitte. Ich verstehe es nämlich auch nicht, und ich bin der König.
+[ 2096.3] INVENTAR + krone (Max)
+[ 2098.9] INVENTAR + goldbarren (Max)
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 35.8 s
+> option 0490
+[ 2103.4] OPTION [0490] „Warum setzt du sie nicht einfach auf?“ angeklickt bei (316,338)
+[ 2103.8] SAGT W2_WERK_MAX_0490 | MAX: Warum setzt du sie nicht einfach auf?
+[ 2107.6] SAGT W2_WERK_HIE_0500 | HIE: Eine falsche Krone tragen? Dann bin ich ein falscher König.
+[ 2113.0] SAGT W2_WERK_HIE_0500_2 | HIE: Dann kann ich gleich nach Ägypten gehen, zu dem, der sich nicht entscheiden kann.
+[ 2120.2] SAGT W2_WERK_MAX_0630 | MAX: Ramses? Der überlegt seit elf Jahren, wie er heißen will.
+[ 2125.2] SAGT W2_WERK_HIE_0640 | HIE: Siehst du. So endet man ohne echte Krone.
+LAGE menue | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 27.8 s
+> option 0510
+[ 2131.2] OPTION [0510] „Ich seh mir das an.“ angeklickt bei (320,304)
+[ 2131.6] SAGT W2_WERK_MAX_0510 | MAX: Ich seh mir das an.
+[ 2134.1] SAGT W2_WERK_HIE_0520 | HIE: Sieh schnell hin. Ich stehe hier schon seit dem Frühstück.
+[ 2139.3] GESPRÄCH endet: Hieron
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 10.2 s
+> warte
+LAGE frei | Raum werkstatt | Max (163,345) Skala 0.98 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @messbecher
+ZIEL @messbecher (Prop „Messbecher“), Klickfläche im Bild x 240–264, y 150–168; gewinnt an 36 von 36 Probestellen
+KLICK (252,159) auf: messbecher „Messbecher“
+[ 2152.6] SAGT W2_WERK_MAX_0120 | MAX: Messbecher. Eingepackt.
+[ 2154.6] INVENTAR + messbecher (Max)
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 16.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 4.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:krone
+GEGENSTAND krone „Krone“ in der Leiste bei (501,24)
+KLICK (501,24) auf: Oberfläche Gegenstand Krone
+LAGE frei | Raum werkstatt | Max (249,270) Skala 0.85 | Kamera x=0 | Hand: krone | Dauer 3.0 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2177.7] SAGT W2_KRON_MAX_0070 | MAX: Die Krone ins Wasser. Es schwappt über, und Archimedes zuckt zusammen.
+[ 2183.5] ZUSTAND W2_GETAUCHT = krone
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 17.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.7 s
+> klick inv:messbecher
+GEGENSTAND messbecher „Messbecher“ in der Leiste bei (579,24)
+KLICK (579,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 3.1 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2202.2] SAGT W2_KRON_MAX_0080 | MAX: Ich fang das Wasser auf. Zwei Striche.
+[ 2205.5] ZUSTAND W2_KRONE_GEMESSEN = true
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 14.4 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.6 s
+> klick inv:goldbarren
+GEGENSTAND goldbarren „Goldbarren“ in der Leiste bei (540,24)
+KLICK (540,24) auf: Oberfläche Gegenstand Goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: goldbarren | Dauer 3.1 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2225.0] SAGT W2_KRON_MAX_0090 | MAX: Jetzt der Barren ins Wasser. Es schwappt, aber weniger.
+[ 2229.7] ZUSTAND W2_GETAUCHT = goldbarren
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 16.1 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 4.4 s
+> klick inv:messbecher
+GEGENSTAND messbecher „Messbecher“ in der Leiste bei (579,24)
+KLICK (579,24) auf: Oberfläche Gegenstand Messbecher
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: messbecher | Dauer 3.5 s
+> klick @badewanne
+ZIEL @badewanne (Hotspot „Badewanne“), Klickfläche im Bild x 8–188, y 200–320; gewinnt an 22 von 36 Probestellen (sonst: hieron 11, werkbank 2, pixel 1)
+KLICK (20,212) auf: badewanne „Badewanne“
+[ 2247.5] SAGT W2_KRON_MAX_0100 | MAX: Ein Strich. Nur einer.
+[ 2249.7] ZUSTAND W2_BARREN_GEMESSEN = true
+[ 2249.7] SAGT W2_KRON_MAX_0110 | MAX: Gleich schwer, aber die Krone macht mehr nass. Sie ist größer, als sie sein dürfte, also steckt was Leichteres als Gold drin.
+[ 2260.5] SAGT W2_KRON_MAX_0110_2 | MAX: Heißt: gefälscht.
+[ 2262.5] SAGT W2_KRON_ARC_0120 | ARC: Mehr Wasser! Gleiches Gewicht! Größeres Volumen! Leichteres Metall! Falsche Krone! Ich … ich …
+[ 2274.3] SAGT W2_KRON_ARC_0130 | ARC: HEUREKA!
+[ 2278.2] SAGT W2_KRON_HIE_0140 | HIE: Er hat es wieder getan. Jedes Mal dasselbe. Die halbe Stadt kennt ihn nur so.
+[ 2284.8] SAGT W2_KRON_PIX_0150 | PIX: Er rennt nackt durch Syrakus und schreit ein einziges Wort.
+[ 2290.0] SAGT W2_KRON_PIX_0150_2 | PIX: Und DU bist bloß der Diener einer Katze.
+[ 2293.8] SAGT W2_KRON_PIX_0150_3 | PIX: Ich finde, im Vergleich kommst du sehr gut weg. Das solltest du öfter bedenken.
+[ 2300.6] SAGT W2_KRON_MAX_0160 | MAX: Also: gefälscht, das steht fest. Kann ich jetzt endlich trainieren?
+[ 2306.3] SAGT W2_KRON_HIE_0170 | HIE: Gefälscht. Gut. Also, nicht gut. Aber gut zu wissen. Der Goldschmied bekommt Besuch.
+[ 2313.7] SAGT W2_KRON_HIE_0170_2 | HIE: Archimedes gehört dir, sobald er zurück ist. Und angezogen.
+[ 2318.9] INVENTAR - krone (Max)
+[ 2320.1] INVENTAR - goldbarren (Max)
+[ 2321.1] ZUSTAND W2_R05_GELOEST = true
+[ 2321.1] SAGT W2_TRAI_ARC_0010 | ARC: So! Angezogen! Größtenteils! Der Hebel ist fertig. Du setzt dich vorne hin, ich lege hinten Gewicht rein, und dann fliegst du.
+[ 2331.6] SAGT W2_TRAI_MAX_0020 | MAX: Ich … fliege.
+[ 2333.6] SAGT W2_TRAI_ARC_0030 | ARC: Gib mir einen festen Punkt, und ich hebe die Welt aus den Angeln. Du bist kleiner als die Welt. Das wird leicht.
+[ 2345.2] SAGT W2_TRAI_MAX_0040 | MAX: Muss das sein?
+[ 2349.7] SAGT W2_TRAI_NAR_0050 | NAR: Der Hebel schnellt hoch. Max landet zwei Meter weiter im Sand, mit dem Gesicht zuerst.
+[ 2356.1] SAGT W2_TRAI_PIX_0060 | PIX: Zwei Meter. Ein Hase springt weiter. Ein Hase, der keine Lust hat.
+[ 2361.8] SAGT W2_TRAI_ARC_0070 | ARC: Zu wenig Gewicht! Mehr! Noch mal!
+[ 2364.9] SAGT W2_TRAI_MAX_0080 | MAX: Okay. Aber nur, weil ich eh schon im Sand liege.
+[ 2372.0] SAGT W2_TRAI_NAR_0090 | NAR: Der Hebel schnellt hoch. Max fliegt in einem sauberen Bogen und landet auf den Füßen. Fast.
+[ 2379.1] SAGT W2_TRAI_ARC_0100 | ARC: Besser! Der Winkel! Der Winkel war fast richtig! Noch …
+[ 2385.4] SAGT W2_TRAI_MAX_0110 | MAX: Noch mal.
+[ 2386.9] SAGT W2_TRAI_PIX_0120 | PIX: Verzeihung. Was hast du da gerade gesagt?
+[ 2393.4] SAGT W2_TRAI_MAX_0130 | MAX: Noch mal. Der Winkel war fast richtig.
+[ 2397.9] SAGT W2_TRAI_PIX_0140 | PIX: Er hat „noch mal“ gesagt. Freiwillig. Beim Sport.
+[ 2402.0] SAGT W2_TRAI_PIX_0140_2 | PIX: Ich kenne diesen Jungen seit vierzehn Jahren, und ich habe ihn auf jedem Sofa dieses Hauses liegen sehen.
+[ 2410.9] SAGT W2_TRAI_PIX_0140_3 | PIX: Er hat noch nie „noch mal“ gesagt. Nicht einmal beim Nachtisch.
+[ 2419.2] SAGT W2_TRAI_NAR_0150 | NAR: Max fliegt. Landet. Steht.
+[ 2421.2] SAGT W2_TRAI_ARC_0160 | ARC: Perfekt! Also: gut. Also: brauchbar. Der Hebel kommt mit nach Olympia, und du bist mein Schüler.
+[ 2427.7] ZEITÜBERSCHREITUNG nach 180 Spielsekunden: in_room=true playing_queue=true in_szene=1 G.blocked=false dialog=- clicked=badewanne laeuft=false zuletzt gesagt=W2_TRAI_ARC_0160
+LAGE text | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 188.5 s
+> warte 8
+LAGE text | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 9.4 s
+> warte
+[ 2445.0] SAGT W2_TRAI_ARC_0160_2 | ARC: Ich hatte nie einen Schüler. Du bist der erste. Enttäusch mich nicht.
+[ 2451.0] SAGT W2_TRAI_MAX_0170 | MAX: Ich hab gerade dreimal freiwillig Sport gemacht. Das erzähl ich niemandem.
+[ 2457.4] SAGT W2_TRAI_PIX_0180 | PIX: Ich erzähle es allen. Und zwar zuerst dem Krokodil, weil es so schön zuhört.
+LAGE frei | Raum werkstatt | Max (210,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 29.3 s

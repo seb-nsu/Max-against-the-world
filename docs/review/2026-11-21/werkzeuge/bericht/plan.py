@@ -17,6 +17,8 @@ DOPPELT = {
              "haupt": "R5-P-08", "weitere": ["GD-W1-04"]},
     "S-07": {"titel": "Die Reisetasche liegt selbst als packbarer Gegenstand im Pack-Fenster",
              "haupt": "R5-P-20", "weitere": ["R5-W1-33"]},
+    "S-08": {"titel": "Archimedes bleibt nach dem Heureka außerhalb der Werkstatt",
+             "haupt": "R5-W2-28", "weitere": ["R5-W2-22"]},
 }
 
 # Muster: verschiedene Stellen mit derselben Ursache oder Bauart. Die Zeilen bleiben im Raum,
@@ -25,13 +27,13 @@ MUSTER = {
     "M-01": {"titel": "Figuren stehen nach einer Szene außerhalb des Raums oder am falschen Platz",
              "ids": ["GD-W1-K1", "R5-W2-24", "R5-W2-28", "R5-W2-39", "R5-W2-40", "R5-W1-11", "R5-W2-32"]},
     "M-02": {"titel": "Speichern und Laden stellt nicht den ganzen Zustand wieder her",
-             "ids": ["R5-P-01", "R5-P-19", "R5-W1-34", "R5-W2-06", "R5-W3-22", "R5-W1-39", "R5-W1-43", "R5-W1-44"]},
+             "ids": ["R5-P-01", "R5-P-19", "R5-W1-34", "R5-W2-06", "R5-RC-01", "R5-W3-22", "R5-W1-39", "R5-W1-43", "R5-W1-44"]},
     "M-03": {"titel": "Die Lösung steht im Auswahlmenü in Lösungsreihenfolge",
              "ids": ["R5-W1-29", "GD-W2-07", "R5-W2-11", "R5-W2-50", "R5-W3-04", "R5-W3-05"]},
     "M-04": {"titel": "Lange Szenen ohne Eingabe und ohne Bewegung",
              "ids": ["R5-P-27", "R5-P-30", "R5-W2-34", "R5-W3-25"]},
     "M-05": {"titel": "Handlung steht nur im Text, im Bild bewegt sich nichts",
-             "ids": ["R5-W1-17", "R5-W1-27", "R5-W1-36", "R5-W1-37", "R5-W1-40", "R5-W2-22", "R5-W2-25",
+             "ids": ["R5-W1-17", "R5-W1-27", "R5-W1-36", "R5-W1-37", "R5-W1-40", "R5-W2-25",
                      "R5-W2-29", "R5-W2-42", "R5-W2-51", "R5-W3-24", "R5-W3-26", "R5-W3-07", "R5-P-24"]},
     "M-06": {"titel": "Figuren stehen beim Reden ineinander",
              "ids": ["R5-P-12", "R5-P-23", "R5-P-28", "R5-W1-04", "GD-W2-05", "R5-W2-10", "R5-W3-17"]},
@@ -67,7 +69,7 @@ WELTEN = {
         "h3_regel": [("Zwischenspiel", "Zwischenspiele 1 bis 3 (Dachboden)")],
     },
     "welt1": {
-        "notiz": "pr-w1", "datei": "bericht/02-welt-1.md", "titel": "Welt 1 „Mittelerde-Märchenland“",
+        "notiz": "pr-w1", "datei": "bericht/02-welt-1.md", "titel": "Welt 1 „Schwurbelstein“",
         "regeln": [
             ("Übergreifend (alle Räume)", ["alle", "viele", "nahansichten", "notizbuch", "bergwerk bis"]),
             ("Dorfplatz", ["dorfplatz"]),
@@ -92,7 +94,7 @@ WELTEN = {
         "h3_regel": [],
     },
     "welt2": {
-        "notiz": "pr-w2", "datei": "bericht/03-welt-2.md", "titel": "Welt 2 „Antike“",
+        "notiz": "pr-w2", "datei": "bericht/03-welt-2.md", "titel": "Welt 2 „Antikodonien“",
         "regeln": [
             ("Übergreifend (Oberfläche, Inventar, Notizbuch, Speichern und Laden)", ["alle"]),
             ("Nil-Delta", ["nil_delta"]),
@@ -555,6 +557,8 @@ def bauen(B):
         "## Zahlen\n",
         "\n".join(kopfzeilen) + "\n",
         T("00-zahlen-anmerkung.md"),
+        "## Reality-Check\n",
+        T("00-reality-check.md"),
         "## Inhalt\n",
         inhalt + "\n",
         T("00-schluss.md"),

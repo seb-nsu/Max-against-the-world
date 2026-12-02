@@ -1,6 +1,6 @@
 ## Gesamturteil
 
-**Die Dialoge klingen nicht nach KI.** Geprüft wurde mit dem Katalog von `humanizer-de` und den Couch-Quest-eigenen Regeln, Zeile für Zeile, deutsch und englisch nebeneinander.
+**Die Dialoge klingen nicht nach KI.** Geprüft wurde mit dem Katalog von `humanizer-de` und den Couch-Quest-eigenen Regeln, für Prolog bis Welt 3 Zeile für Zeile, deutsch und englisch nebeneinander, für Welt 4 deutsch Zeile für Zeile und englisch in Stichproben.
 
 | Abschnitt | Zeilen | KI-Klang | Auffälligstes Muster |
 | --- | --- | --- | --- |

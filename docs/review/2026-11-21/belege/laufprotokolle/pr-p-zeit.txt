@@ -1,0 +1,478 @@
+> knopf Verstanden
+KLICK Knopf „Verstanden“ bei (482,259)
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 0.5 s
+> textmodus nie
+Textmodus: nie
+> knopf "Neues Spiel"
+KLICK Knopf „2   Neues Spiel“ bei (481,161)
+[    2.1] RAUM wohnzimmer (vorher -)
+[    2.1] ZUSTAND BESUCHT_wohnzimmer
+[    3.5] SAGT P0_WOHN_MAX_0002 | MAX: Ich bin Max, und ich bin gerade zu Besuch bei Opa. Opa ist Erfinder.
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: - | Dauer 2.1 s
+> status
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 0 s | Sprache de | Textmodus nie | Tempo 1.0
+Figuren im Raum: Max bei Raum (320,350) Bild-x 320, Skala 0.99
+Raumbreite 640 px
+Pfote: aus
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: 
+Werte: 
+> foto z1_vor_esc
+FOTO /home/user/lauf/pr-p-zeit/fotos/z1_vor_esc.png (640x360)
+> taste esc
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: - | Dauer 0.6 s
+> warte 2
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> foto z1_2s_nach_esc
+FOTO /home/user/lauf/pr-p-zeit/fotos/z1_2s_nach_esc.png (640x360)
+> lies E.cutscene_skipped
+= true
+> taste esc
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: - | Dauer 0.6 s
+> warte 2
+LAGE text | Raum wohnzimmer | Max (320,350) Skala 0.99 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> foto z1_4s_nach_esc
+FOTO /home/user/lauf/pr-p-zeit/fotos/z1_4s_nach_esc.png (640x360)
+> maus 300 300
+ZEIGER (300,300) über: nichts (freie Fläche)
+> weiter
+[   10.3] SAGT P0_WOHN_MAX_0002_2 | MAX: Bei ihm zu Hause funktioniert deshalb alles ein bisschen anders, und das meiste funktioniert gar nicht.
+[   10.3] SAGT P0_WOHN_MAX_0004 | MAX: Mir ist das egal, solange das Sofa hält und das WLAN läuft.
+[   10.4] SAGT P0_WOHN_MAX_0006 | MAX: Das Sofa hält.
+[   10.4] SAGT P0_WOHN_MAX_0010 | MAX: Ein Balken. Ich hab das Handy schon ans Fenster gehalten, über den Kopf und unters Kissen. Ein einziger Balken.
+[   10.4] SAGT P0_WOHN_MAX_0020 | MAX: Und ich bin ziemlich sicher, dass der auch bloß zur Deko da ist.
+[   10.5] SAGT P0_WOHN_OPA_0030 | OPA: Maaax! Komm mal rauf! Ich brauch dich für die Wissenschaft!
+[   10.5] SAGT P0_WOHN_MAX_0040 | MAX: Kann die Wissenschaft nicht runterkommen? Ich hab gerade die perfekte Liegeposition gefunden.
+[   10.5] SAGT P0_WOHN_OPA_0042 | OPA: Die Wissenschaft hat Knie, Junge! Alte Knie!
+[   10.6] SAGT P0_WOHN_MAX_0044 | MAX: Und ich hab einen Balken. Wir leiden beide.
+LAGE beschaeftigt | Raum wohnzimmer | Max (187,330) Skala 0.95 | Kamera x=0 | Hand: - | Dauer 0.3 s
+> warte 3
+[   10.6] SAGT P0_WOHN_OPA_0050 | OPA: Apropos Balken: Das neue WLAN-Passwort liegt hier oben. Auf einem Zettel. Direkt neben mir.
+[   10.6] SAGT P0_WOHN_MAX_0060 | MAX: …
+[   10.6] SAGT P0_WOHN_MAX_0070 | MAX: Okay. Das ist Erpressung. Ziemlich gute Erpressung, muss ich zugeben.
+[   11.0] GESPEICHERT Platz 14
+LAGE frei | Raum wohnzimmer | Max (187,330) Skala 0.95 | Kamera x=0 | Hand: - | Dauer 3.4 s
+> status
+LAGE frei | Raum wohnzimmer | Max (187,330) Skala 0.95 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 11 s | Sprache de | Textmodus nie | Tempo 1.0
+Figuren im Raum: Max bei Raum (187,330) Bild-x 187, Skala 0.95
+Raumbreite 640 px
+Pfote: aus
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: 
+Werte: 
+> foto z1_nach_esc_weiter
+FOTO /home/user/lauf/pr-p-zeit/fotos/z1_nach_esc_weiter.png (640x360)
+> objekte
+Objekte im Raum wohnzimmer (Kamera x=0). Bildkoordinaten der Klickfläche:
+  @background  Prop  „Wohnzimmer“  x 0–0, y 0–0 (nicht anklickbar) (außerhalb des Bildes)
+  @schrank  Hotspot  „Schrank“  x 10–125, y 80–170
+  @sofa  Hotspot  „Sofa“  x 40–238, y 167–312
+  @girlande  Hotspot  „Girlande“  x 133–506, y 11–38 (unsichtbar)
+  @max  Figur  „Max“  x 164–209, y 151–330 (Spielfigur)
+  @stehlampe  Hotspot  „Stehlampe“  x 177–225, y 95–200
+  @familienfoto  Hotspot  „Familienfoto“  x 237–332, y 75–175
+  @zeitung  Hotspot  „Zeitung“  x 270–345, y 220–248
+  @teetasse  Prop  „Teetasse“  x 300–318, y 227–240
+  @kuchen  Hotspot  „Kuchen“  x 318–361, y 192–232 (unsichtbar)
+  @leerer_platz_auf_dem_couchtisch  Hotspot  „Leerer Platz auf dem Couchtisch“  x 340–374, y 238–252
+  @geschenke  Hotspot  „Geschenke“  x 395–430, y 268–297 (unsichtbar)
+  @fernseher  Hotspot  „Fernseher“  x 440–545, y 142–277
+  @ausgang_treppenhaus  Ausgang  „Treppenhaus“  x 558–635, y 42–300
+> textmodus lesen
+Textmodus: lesen
+> film an nehmen_tasse 8
+FILM läuft: nehmen_tasse mit 8.0 Bildern je Sekunde, Tempo 1
+> klick @teetasse
+ZIEL @teetasse (Prop „Teetasse“), Klickfläche im Bild x 300–318, y 227–240; gewinnt an 36 von 36 Probestellen
+KLICK (309,233) auf: teetasse „Teetasse“
+[   40.7] SAGT P0_WOHN_MAX_0180 | MAX: Kalten Tee trinke ich nicht, das ist eins meiner wenigen Prinzipien. Aber die Tasse nehm ich mit, Opa hat sie sowieso längst vergessen.
+[   51.2] INVENTAR + teetasse (Max)
+LAGE frei | Raum wohnzimmer | Max (310,318) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 17.5 s
+> film aus
+FILM aus: 124 Bilder in /home/user/lauf/pr-p-zeit/filme/nehmen_tasse/ (GIF mit gif_bauen.py)
+> klick @ausgang_treppenhaus
+ZIEL @ausgang_treppenhaus (Ausgang „Treppenhaus“), Klickfläche im Bild x 558–635, y 42–300; gewinnt an 36 von 36 Probestellen
+KLICK (596,171) auf: ausgang_treppenhaus „Treppenhaus“
+[   59.2] RAUM treppenhaus (vorher wohnzimmer)
+[   59.3] ZUSTAND BESUCHT_treppenhaus
+[   60.6] GESPEICHERT Platz 15
+LAGE frei | Raum treppenhaus | Max (55,310) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 7.0 s
+> warte
+LAGE frei | Raum treppenhaus | Max (55,310) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film an nehmen_dose 8
+FILM läuft: nehmen_dose mit 8.0 Bildern je Sekunde, Tempo 1
+> klick @thunfischdose
+ZIEL @thunfischdose (Prop „Thunfischdose“), Klickfläche im Bild x 424–440, y 239–252; gewinnt an 36 von 36 Probestellen
+KLICK (432,245) auf: thunfischdose „Thunfischdose“
+[   67.0] SAGT P0_TREP_MAX_0190 | MAX: Aus dem offenen Karton guckt eine Dose Thunfisch, und sie ist nicht mal abgelaufen.
+[   73.7] SAGT P0_TREP_MAX_0190_2 | MAX: Opa hortet Notproviant für den Weltuntergang. Also vermutlich für heute.
+[   79.6] INVENTAR + thunfischdose (Max)
+LAGE frei | Raum treppenhaus | Max (379,330) Skala 0.95 | Kamera x=0 | Hand: - | Dauer 21.0 s
+> film aus
+FILM aus: 146 Bilder in /home/user/lauf/pr-p-zeit/filme/nehmen_dose/ (GIF mit gif_bauen.py)
+> film an auftrag 4
+FILM läuft: auftrag mit 4.0 Bildern je Sekunde, Tempo 1
+> klick @ausgang_dachboden
+ZIEL @ausgang_dachboden (Ausgang „Dachboden“), Klickfläche im Bild x 395–625, y 0–45; gewinnt an 12 von 36 Probestellen (sonst: Inventarleiste klappt auf 22, Oberfläche @TextureButton@17 2)
+KLICK (411,31) auf: ausgang_dachboden „Dachboden“
+[   90.2] RAUM dachboden (vorher treppenhaus)
+[   90.2] ZUSTAND BESUCHT_dachboden
+[   91.6] GESPEICHERT Platz 16
+[   91.6] SAGT P0_DACH_OPA_0010 | OPA: Max! Da bist du ja endlich! Die Menschheit steht am Abgrund, und du kommst in Socken!
+[   98.5] SAGT P0_DACH_MAX_0020 | MAX: Hi, Opa. Ich bin wegen des Passworts hier, nur damit das von Anfang an klar ist.
+[  105.0] SAGT P0_DACH_OPA_0030 | OPA: Passwörter sind was für Leute, die eine Zukunft haben. Und so, wie es gerade aussieht, haben wir vielleicht keine mehr.
+[  114.7] SAGT P0_DACH_OPA_0040 | OPA: Darf ich vorstellen: der Zapp-O-Mat 3000! Jeder Kanal ist eine eigene Welt. Einmal drehen, und du bist drüben.
+[  123.6] SAGT P0_DACH_MAX_0050 | MAX: Opa. Das ist ein Fernseher.
+[  125.9] SAGT P0_DACH_OPA_0060 | OPA: Das ist ein Fernseher, durch den man durchgehen kann. Zu einem Flugzeug sagst du ja auch nicht Bus.
+[  133.9] SAGT P0_DACH_OPA_0070 | OPA: Ich brauche vier Dinge. Erstens ein Drachenei. Zweitens einen goldenen Sack Pharaonenkorn.
+[  141.3] SAGT P0_DACH_OPA_0080 | OPA: Drittens eine ewige Energiezelle. Und viertens die Goldene Fernbedienung. Genau in der Reihenfolge.
+[  149.4] SAGT P0_DACH_MAX_0085 | MAX: Und wofür genau braucht man das alles zusammen?
+[  153.3] SAGT P0_DACH_OPA_0090 | OPA: Damit heute Abend nicht die Welt untergeht. Zumindest nicht meine.
+[  158.7] SAGT P0_DACH_MAX_0100 | MAX: Das klingt nach einer Serie, die nach der dritten Staffel hätte aufhören sollen.
+[  165.2] SAGT P0_DACH_OPA_0110 | OPA: Vier Dinge, dann kriegst du das Passwort. Ehrenwort eines Wissenschaftlers. Ich unterschreib's dir auch.
+[  173.6] SAGT P0_DACH_MAX_0120 | MAX: Gegenvorschlag: Für jedes Ding krieg ich ein Viertel vom Passwort. Dann hab ich zwischendurch wenigstens was davon.
+[  182.9] SAGT P0_DACH_OPA_0130 | OPA: Mit einem Viertel Passwort kommst du genauso weit ins Internet wie mit gar keinem. Erst die vier Dinge, dann alles.
+[  192.2] SAGT P0_DACH_OPA_0140 | OPA: Ach, übrigens, hast du irgendwo meine Fernbedienung gesehen? Die normale, nicht die goldene.
+[  199.7] SAGT P0_DACH_MAX_0150 | MAX: Nein. Seit wann ist die denn weg?
+[  202.5] SAGT P0_DACH_OPA_0155 | OPA: Seit heute Morgen. Oder seit Dienstag. Wenn man erfindet, vergeht die Zeit hier oben irgendwie anders.
+[  210.7] SAGT P0_DACH_OPA_0160 | OPA: Egal! Erst mal muss der Kater vom Kabel. Der Kater, Modell Pixel, Baujahr unbekannt. Er liegt auf meinem Strom.
+LAGE frei | Raum dachboden | Max (527,315) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 137.8 s
+> warte
+LAGE frei | Raum dachboden | Max (527,315) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film aus
+FILM aus: 518 Bilder in /home/user/lauf/pr-p-zeit/filme/auftrag/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dachboden | Max (527,315) Skala 0.94 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 212 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Pixel bei Raum (262,272) Bild-x 262, Skala 0.89; Opa bei Raum (460,322) Bild-x 460, Skala 0.95; Max bei Raum (527,315) Bild-x 527, Skala 0.94
+Raumbreite 640 px
+Pfote: aus
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P1
+Gesetzte Schalter: 
+Werte: 
+> film an nehmen_oeffner 8
+FILM läuft: nehmen_oeffner mit 8.0 Bildern je Sekunde, Tempo 1
+> klick @dosenoeffner
+ZIEL @dosenoeffner (Prop „Dosenöffner“), Klickfläche im Bild x 213–235, y 178–189; gewinnt an 36 von 36 Probestellen
+KLICK (224,183) auf: dosenoeffner „Dosenöffner“
+[  227.9] SAGT P0_DACH_MAX_0260 | MAX: Auf der Werkbank liegt ein Dosenöffner zum Kurbeln, zwischen einer halben Zahnbürste und einem halben Regenschirm. Der ist wenigstens ganz.
+[  238.5] INVENTAR + dosenoeffner (Max)
+LAGE frei | Raum dachboden | Max (252,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 20.7 s
+> film aus
+FILM aus: 143 Bilder in /home/user/lauf/pr-p-zeit/filme/nehmen_oeffner/ (GIF mit gif_bauen.py)
+> klick inv:dosenoeffner
+GEGENSTAND dosenoeffner „Dosenöffner“ in der Leiste bei (204,24)
+KLICK (204,24) auf: Oberfläche Gegenstand Dosenoeffner
+LAGE frei | Raum dachboden | Max (252,256) Skala 0.86 | Kamera x=0 | Hand: dosenoeffner | Dauer 1.2 s
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: Oberfläche Gegenstand Thunfischdose
+[  242.7] SAGT P0_DACH_MAX_0280 | MAX: Und … Zisch.
+[  244.3] ZUSTAND P0_DOSE_OFFEN = true
+[  244.3] SAGT P0_DACH_MAX_0282 | MAX: Puh, das riecht man bestimmt durchs ganze Haus. Wenn Pixel davon nicht wach wird, muss ich ihm die Dose wohl unter die Nase halten.
+LAGE frei | Raum dachboden | Max (252,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 12.5 s
+> warte
+LAGE frei | Raum dachboden | Max (252,256) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film an wecken 5
+FILM läuft: wecken mit 5.0 Bildern je Sekunde, Tempo 1
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: Oberfläche Gegenstand Thunfischdose
+LAGE frei | Raum dachboden | Max (252,256) Skala 0.86 | Kamera x=0 | Hand: thunfischdose | Dauer 0.6 s
+> klick @pixel
+ZIEL @pixel (Figur „Pixel“), Klickfläche im Bild x 226–297, y 236–272; gewinnt an 36 von 36 Probestellen
+KLICK (262,254) auf: pixel „Pixel“
+[  258.2] SAGT P0_DACH_MAX_0285 | MAX: Hey, Pixel. Riech mal, was ich hier hab.
+[  261.5] ZUSTAND P0_PIXEL_GEWECKT = true
+[  264.9] SAGT P0_DACH_NAR_0290 | NAR: Pixel hebt die Nase. Ein Auge geht auf. Dann das zweite.
+[  269.4] SAGT P0_DACH_OPA_0300 | OPA: Ah, er lebt! Warte, ich schalte ihm den Lautsprecher ein.
+[  274.0] SAGT P0_DACH_PIX_0310 | PIX: Wer. Hat. Mich. Geweckt.
+[  276.0] SAGT P0_DACH_PIX_0320 | PIX: Ich lag auf dem einzigen warmen Kabel dieses Dachbodens, einem Platz, den ich mir über Jahre erarbeitet habe.
+[  284.9] SAGT P0_DACH_PIX_0320_2 | PIX: Und ich war mitten in einem Traum von einem Lachs, der größer war als ich und sich trotzdem nicht gewehrt hat.
+[  293.8] SAGT P0_DACH_PIX_0320_3 | PIX: So einen Traum bekommt man nicht zweimal, junger Mann.
+[  298.2] SAGT P0_DACH_MAX_0330 | MAX: Moment mal. Der redet?
+[  300.1] SAGT P0_DACH_PIX_0340 | PIX: Der redet seit Jahren. Es hat ihm bisher bloß niemand zugehört, und das trage ich keinem nach. Fast keinem.
+[  308.8] SAGT P0_DACH_PIX_0340_2 | PIX: Aber genug von mir. Ist das Thunfisch in Lake oder in Öl?
+[  313.5] SAGT P0_DACH_MAX_0350 | MAX: In Lake. Steht drauf.
+[  315.3] SAGT P0_DACH_PIX_0360 | PIX: In Lake. Natürlich. Man serviert einem Kater meines Ranges Fisch in Salzwasser, als wäre er ein gewöhnlicher Hafenkater.
+[  325.0] SAGT P0_DACH_PIX_0360_2 | PIX: Und dann auch noch aus der Dose. Aus dem Blech esse ich nicht, das liegt unter meinem Niveau.
+[  332.6] SAGT P0_DACH_MAX_0362 | MAX: Du hast eben noch auf einem Stromkabel geschlafen.
+[  336.7] SAGT P0_DACH_PIX_0364 | PIX: Auf einem warmen Stromkabel, das ist ein Unterschied. Ich esse von Porzellan oder gar nicht.
+[  344.1] SAGT P0_DACH_PIX_0364_2 | PIX: Weck mich wieder, wenn angerichtet ist.
+[  349.4] SAGT P0_DACH_OPA_0366 | OPA: Porzellan? Das gute Geschirr hab ich vor Jahren zu Isolatoren umgebaut. Bis auf ein einziges Stück, und das rück ich nicht raus.
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 104.0 s
+> warte
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film aus
+FILM aus: 491 Bilder in /home/user/lauf/pr-p-zeit/filme/wecken/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 352 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Pixel bei Raum (262,272) Bild-x 262, Skala 0.89; Opa bei Raum (460,322) Bild-x 460, Skala 0.95; Max bei Raum (262,262) Bild-x 262, Skala 0.87
+Raumbreite 640 px
+Pfote: aus
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P1
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_PIXEL_GEWECKT
+Werte: 
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: Oberfläche Gegenstand Thunfischdose
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: thunfischdose | Dauer 1.3 s
+> klick inv:teetasse
+GEGENSTAND teetasse „Teetasse“ in der Leiste bei (126,24)
+KLICK (126,24) auf: Oberfläche Gegenstand Teetasse
+[  361.9] SAGT P0_INV_MAX_0072 | MAX: Thunfisch zum kalten Tee. Das ist jetzt entweder ein Napf oder das schlimmste Getränk der Welt.
+[  369.6] ZUSTAND P0_TASSE_GEFUELLT = true
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 8.2 s
+> warte
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film an servieren 5
+FILM läuft: servieren mit 5.0 Bildern je Sekunde, Tempo 1
+> klick inv:teetasse
+GEGENSTAND teetasse „Teetasse“ in der Leiste bei (126,24)
+KLICK (126,24) auf: dachfenster „Dachfenster“, Oberfläche Gegenstand Teetasse
+LAGE frei | Raum dachboden | Max (262,262) Skala 0.87 | Kamera x=0 | Hand: teetasse | Dauer 0.6 s
+> klick @pixel
+ZIEL @pixel (Figur „Pixel“), Klickfläche im Bild x 226–297, y 236–272; gewinnt an 36 von 36 Probestellen
+KLICK (262,254) auf: pixel „Pixel“
+[  373.4] INVENTAR - teetasse (Max)
+[  377.8] SAGT P0_DACH_MAX_0367 | MAX: Bitte sehr: Thunfisch an kaltem Tee, serviert in Opas Teetasse.
+[  382.9] SAGT P0_DACH_PIX_0368 | PIX: Fisch an Schwarztee, in Porzellan mit Goldrand. So serviert man einem Kater.
+[  389.2] SAGT P0_DACH_PIX_0368_2 | PIX: Gib her, bevor ich es mir anders überlege.
+[  392.7] SAGT P0_DACH_OPA_0369 | OPA: Meine Teetasse! Die mit dem Goldrand, aus der trinke ich seit dreißig Jahren meinen Nachmittagstee!
+[  400.7] SAGT P0_DACH_OPA_0369_2 | OPA: Die spül ich dreimal. Mindestens.
+[  404.9] ZUSTAND P0_P1_GELOEST = true
+[  404.9] SAGT P0_DACH_OPA_0370 | OPA: Er ist wach! Wunderbar. Pixel kommt mit dir, Max. Er kennt jede Sendung, die je gelaufen ist, und er kennt alle Antworten.
+[  414.7] SAGT P0_DACH_PIX_0380 | PIX: Ich kenne tatsächlich alle Antworten. Ich gebe sie nur ungern heraus, denn Wissen sollte man, genau wie Thunfisch, nicht verschwenden.
+[  425.2] SAGT P0_DACH_PIX_0380_2 | PIX: Wer also festhängt, darf meine Pfote drücken. Höflich, bitte. Und nicht zu oft.
+[  431.6] SAGT P0_DACH_MAX_0390 | MAX: Ein Kater mit eingebauter Hilfefunktion. Ich hab schon Schlimmeres heruntergeladen.
+[  438.3] INVENTAR + PixelFeld (Max)
+LAGE frei | Raum dachboden | Max (310,272) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 70.2 s
+> warte
+LAGE frei | Raum dachboden | Max (310,272) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film aus
+FILM aus: 332 Bilder in /home/user/lauf/pr-p-zeit/filme/servieren/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dachboden | Max (310,272) Skala 0.89 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 433 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Pixel bei Raum (175,195) Bild-x 175, Skala 0.85; Opa bei Raum (460,322) Bild-x 460, Skala 0.95; Max bei Raum (310,272) Bild-x 310, Skala 0.89
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P2
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT
+Werte: 
+> film an nehmen_buegel 8
+FILM läuft: nehmen_buegel mit 8.0 Bildern je Sekunde, Tempo 1
+> klick @drahtkleiderbuegel
+ZIEL @drahtkleiderbuegel (Prop „Drahtkleiderbügel“), Klickfläche im Bild x 602–632, y 174–208; gewinnt an 36 von 36 Probestellen
+KLICK (617,191) auf: drahtkleiderbuegel „Drahtkleiderbügel“
+[  447.9] SAGT P0_DACH_MAX_0460 | MAX: Ein Kleiderbügel aus Draht, ganz ohne Hemd. Er sieht ein bisschen traurig aus.
+[  454.2] INVENTAR + drahtkleiderbuegel (Max)
+LAGE frei | Raum dachboden | Max (600,290) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 15.6 s
+> film aus
+FILM aus: 111 Bilder in /home/user/lauf/pr-p-zeit/filme/nehmen_buegel/ (GIF mit gif_bauen.py)
+> film an p2 5
+FILM läuft: p2 mit 5.0 Bildern je Sekunde, Tempo 1
+> klick inv:drahtkleiderbuegel
+GEGENSTAND drahtkleiderbuegel „Drahtkleiderbügel“ in der Leiste bei (243,24)
+KLICK (243,24) auf: Oberfläche Gegenstand Drahtkleiderbuegel
+LAGE frei | Raum dachboden | Max (600,290) Skala 0.91 | Kamera x=0 | Hand: drahtkleiderbuegel | Dauer 1.2 s
+> klick @zapp_o_mat
+ZIEL @zapp_o_mat (Prop „Zapp-O-Mat 3000“), Klickfläche im Bild x 318–423, y 141–253; gewinnt an 34 von 36 Probestellen (sonst: drehknopf 2)
+KLICK (370,197) auf: zapp_o_mat „Zapp-O-Mat 3000“
+[  462.8] INVENTAR - drahtkleiderbuegel (Max)
+[  463.9] SAGT P0_DACH_MAX_0470 | MAX: Wenn ich den hier knicke und da biege … Jetzt sieht er aus wie ein Hase, der Empfang hat. Mehr muss eine Antenne ja nicht können.
+[  475.3] SAGT P0_DACH_MAX_0480 | MAX: So, die Antenne sitzt. Damit bin ich ab heute Techniker.
+[  479.8] SAGT P0_DACH_PIX_0490 | PIX: Früher war das ein ehrbarer Beruf. Techniker kamen mit Koffer und Krawatte ins Haus, und man bot ihnen Kekse an.
+[  488.9] SAGT P0_DACH_PIX_0490_2 | PIX: Ich biete dir nichts an. Nur damit du Bescheid weißt.
+[  493.2] ZUSTAND P0_P2_GELOEST = true
+[  493.2] SAGT P0_DACH_OPA_0500 | OPA: Das Bild ist da! Jetzt brauchen wir bloß noch den richtigen Kanal. Welcher war das noch gleich?
+[  502.1] SAGT P0_DACH_OPA_0610 | OPA: Ich hab ihn mir aufgeschrieben, ganz bestimmt. Irgendwo, wo ich jeden Tag hingucke.
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 50.8 s
+> warte
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film aus
+FILM aus: 245 Bilder in /home/user/lauf/pr-p-zeit/filme/p2/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 501 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Pixel bei Raum (175,195) Bild-x 175, Skala 0.85; Opa bei Raum (460,322) Bild-x 460, Skala 0.95; Max bei Raum (365,257) Bild-x 365, Skala 0.86
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P3
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT
+Werte: 
+> film an kanal4 5
+FILM läuft: kanal4 mit 5.0 Bildern je Sekunde, Tempo 1
+> klick @drehknopf
+ZIEL @drehknopf (Hotspot „Drehknopf“), Klickfläche im Bild x 400–418, y 159–185; gewinnt an 36 von 36 Probestellen
+KLICK (409,172) auf: drehknopf „Drehknopf“
+[  511.9] SAGT P0_DACH_MAX_0680 | MAX: Kanal 4. Bunte Streifen und ein Pfeifton. Das Langweiligste, was ich heute gesehen hab. Und ich hab Opas Zeitung gesehen.
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 12.4 s
+> warte
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.4 s
+> film aus
+FILM aus: 60 Bilder in /home/user/lauf/pr-p-zeit/filme/kanal4/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 514 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Pixel bei Raum (175,195) Bild-x 175, Skala 0.85; Opa bei Raum (460,322) Bild-x 460, Skala 0.95; Max bei Raum (395,257) Bild-x 395, Skala 0.86
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P3
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT
+Werte: 
+> warte 3
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 3.5 s
+> textmodus lesen
+Textmodus: lesen
+> stand holen p11_kalender_gesehen
+KONTROLLPUNKT p11_kalender_gesehen geladen
+[    6.1] ZUSTAND BESUCHT_wohnzimmer
+[    7.4] INVENTAR + thunfischdose (Max)
+[    7.4] INVENTAR + dosenoeffner (Max)
+[    7.4] INVENTAR + PixelFeld (Max)
+[    7.4] ZUSTAND *
+[    7.4] GELADEN Platz 12
+[   10.2] RAUM dachboden (vorher -)
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 0.7 s
+> status
+LAGE frei | Raum dachboden | Max (365,257) Skala 0.86 | Kamera x=0 | Hand: -
+Abschnitt prolog | Spielzeit 578 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Max bei Raum (365,257) Bild-x 365, Skala 0.86; Opa bei Raum (459,322) Bild-x 459, Skala 0.95; Pixel bei Raum (175,195) Bild-x 175, Skala 0.85
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): P3
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT
+Werte: 
+> objekte
+Objekte im Raum dachboden (Kamera x=0). Bildkoordinaten der Klickfläche:
+  @background  Prop  „Dachboden“  x 0–0, y 0–0 (nicht anklickbar) (außerhalb des Bildes)
+  @umzugskartons  Hotspot  „Umzugskartons“  x 0–60, y 135–280
+  @kiste_mit_fernbedienungen  Hotspot  „Kiste mit Fernbedienungen“  x 57–155, y 267–350
+  @werkbank  Hotspot  „Werkbank“  x 60–250, y 145–200
+  @dachfenster  Hotspot  „Dachfenster“  x 65–135, y 10–65
+  @werkzeugkiste  Hotspot  „Werkzeugkiste“  x 97–165, y 220–278
+  @plattenspieler  Hotspot  „Plattenspieler“  x 122–166, y 92–130
+  @pixel  Figur  „Pixel“  x 140–209, y 161–195
+  @fundkiste  Hotspot  „Fundkiste“  x 152–222, y 207–255 (unsichtbar)
+  @toaster  Hotspot  „Toaster“  x 170–205, y 105–130
+  @kochbuch  Hotspot  „Kochbuch“  x 212–236, y 90–130
+  @dosenoeffner  Prop  „Dosenöffner“  x 213–235, y 178–189 (unsichtbar)
+  @steckdose  Hotspot  „Steckdose“  x 256–270, y 199–218
+  @poster  Hotspot  „Poster“  x 262–322, y 72–152
+  @lampe  Hotspot  „Lampe“  x 300–352, y 30–63 (unsichtbar)
+  @druckmesser  Hotspot  „Druckmesser“  x 301–322, y 128–149 (unsichtbar)
+  @zapp_o_mat  Prop  „Zapp-O-Mat 3000“  x 318–423, y 141–253
+  @maschine  Hotspot  „Maschine“  x 325–405, y 104–224 (unsichtbar)
+  @fassungen  Hotspot  „Fassungen“  x 325–405, y 83–102 (unsichtbar)
+  @ofentuer  Hotspot  „Ofentür“  x 341–385, y 176–216 (unsichtbar)
+  @max  Figur  „Max“  x 344–385, y 93–257 (Spielfigur)
+  @empfaenger  Hotspot  „Empfänger“  x 349–389, y 59–80 (unsichtbar)
+  @ausgestopfter_fisch  Hotspot  „Ausgestopfter Fisch“  x 355–435, y 77–115
+  @drehknopf  Hotspot  „Drehknopf“  x 400–418, y 159–185
+  @opa  Figur  „Opa“  x 436–483, y 130–322
+  @bodenluke  Ausgang  „Bodenluke“  x 442–615, y 280–330
+  @ohrensessel  Hotspot  „Ohrensessel“  x 452–520, y 152–252
+  @kalender  Hotspot  „Kalender“  x 459–505, y 97–146
+  @opas_staubsauger_prototyp  Hotspot  „Opas Staubsauger-Prototyp“  x 520–578, y 160–275
+  @kleiderschrank  Hotspot  „Kleiderschrank“  x 578–640, y 65–280
+  @drahtkleiderbuegel  Prop  „Drahtkleiderbügel“  x 602–632, y 174–208
+> film an p3 5
+FILM läuft: p3 mit 5.0 Bildern je Sekunde, Tempo 1
+> klick @drehknopf
+ZIEL @drehknopf (Hotspot „Drehknopf“), Klickfläche im Bild x 400–418, y 159–185; gewinnt an 36 von 36 Probestellen
+KLICK (409,172) auf: drehknopf „Drehknopf“
+[   16.8] SAGT P0_DACH_MAX_0670 | MAX: Kanal 3. Da wären wir.
+[   18.8] ZUSTAND P0_P3_GELOEST = true
+[   18.8] SAGT P0_DACH_OPA_0690 | OPA: Halt! Halt, halt! Erst die Tasche!
+[   21.8] SAGT P0_DACH_OPA_0810 | OPA: Meine Reisetasche. Notizbuch und Thunfisch reisen immer mit, das ist das Pflichtfach. Alles andere entscheidest du.
+[   31.3] INVENTAR + reisetasche (Max)
+[   33.8] INVENTAR + notizbuch (Max)
+[   36.5] SAGT P0_DACH_PIX_0820 | PIX: Der Thunfisch ist die erste vernünftige Entscheidung, die heute in diesem Haus getroffen wurde.
+[   44.4] SAGT P0_DACH_OPA_0830 | OPA: Und das hier liest du erst, wenn du drüben bist. Versprochen?
+[   49.5] INVENTAR + opas_zettel (Max)
+[   52.0] SAGT P0_DACH_MAX_0840 | MAX: Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Spoiler, den es gibt.
+[   59.0] SAGT P0_DACH_OPA_0845 | OPA: Drüben vergeht die Zeit anders als hier. Hier vergeht sie normal. Also beeil dich trotzdem.
+[   66.4] SAGT P0_DACH_PIX_0850 | PIX: Ich möchte zu Protokoll geben, dass ich Reisen hasse.
+[   70.9] SAGT P0_DACH_PIX_0850_2 | PIX: Zeitreisen hasse ich noch mehr, weil man danach nie weiß, wann es Frühstück gibt.
+[   77.5] SAGT P0_DACH_PIX_0850_3 | PIX: Und Fernsehreisen hasse ich, glaube ich, am allermeisten. Ich habe nur noch keine gemacht.
+[   84.9] SAGT P0_DACH_OPA_0860 | OPA: Viel Glück! Und bring das Ei heil zurück! Und lies den Zettel erst drüben, hörst du?
+[   91.9] SAGT P0_DACH_MAX_0870 | MAX: Moment, hab ich jetzt eigentlich zugestimmt? Ich glaub nicht, dass ich zugestimmt hab –
+[   99.0] SAGT P0_DACH_PIX_0880 | PIX: Miiiaaau!
+[  100.7] GESPEICHERT Platz 14
+[  102.4] INVENTAR - dosenoeffner (Max)
+[  104.5] RAUM dorfplatz (vorher dachboden)
+[  104.5] ZUSTAND BESUCHT_dorfplatz
+[  106.7] SAGT W1_ANK_MAX_0010 | MAX: Au.
+[  108.1] SAGT W1_ANK_PIX_0020 | PIX: Ich bin, wie es sich für einen Kater gehört, auf allen vier Pfoten gelandet. Du bist auf dem Gesicht gelandet.
+[  117.1] SAGT W1_ANK_PIX_0020_2 | PIX: Jeder, wie er kann, junger Mann. Ich urteile nicht, ich stelle nur fest.
+[  123.7] SAGT W1_ANK_MAX_0030 | MAX: Wo sind wir überhaupt? Und warum riecht es hier so nach Stall?
+[  130.3] SAGT W1_ANK_PIX_0040 | PIX: Auf Kanal 3, wenn ich den Drehknopf richtig gelesen habe, und ich lese Drehknöpfe grundsätzlich richtig.
+[  138.7] SAGT W1_ANK_PIX_0040_2 | PIX: Es riecht nach Stroh, nach Bier und nach Leuten, die „Wohlan“ sagen, ohne dabei rot zu werden.
+[  147.5] SAGT W1_ANK_MAX_0050 | MAX: Fantasy also. Die Staffel hab ich übersprungen, weil die erste Folge fast nur aus Landkarten bestand.
+[  155.7] SAGT W1_ANK_PIX_0051 | PIX: Dann holst du sie eben jetzt nach. Live. Außerdem wollte dein Großvater, dass du seinen Zettel liest.
+[  164.0] SAGT W1_ANK_PIX_0051_2 | PIX: Er sagte ausdrücklich: erst, wenn ihr drüben seid. Ich sehe mich um und stelle fest: Wir sind drüben.
+[  172.3] SAGT W1_ANK_MAX_0060 | MAX: Stimmt. Dann darf ich ihn jetzt ja ganz offiziell lesen.
+[  176.9] ZUSTAND NAHANSICHT_opas_zettel
+LAGE ueberlagerung:nahansicht | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 166.8 s
+> warte
+LAGE ueberlagerung:nahansicht | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.7 s
+> knoepfe
+Sichtbare Knöpfe:
+  „@TextureButton@15“  bei (28,28) 48x48
+  „@TextureButton@16“  bei (80,28) 48x48
+  „@TextureButton@17“  bei (612,28) 48x48
+  „X“  bei (618,19) 36x31
+> foto z3_tasche voll
+FOTO /home/user/lauf/pr-p-zeit/fotos/z3_tasche.png (1920x1080)
+> knopf X
+KLICK Knopf „X“ bei (618,19)
+[  179.1] SAGT W1_ANK_OPA_0070 | OPA: „Das Ei muss ganz bleiben. Alles hängt davon ab.“
+LAGE text | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 1.0 s
+> warte
+[  183.9] SAGT W1_ANK_MAX_0080 | MAX: Opa vertraut mir ein Ei an. Der Mann kennt mich doch.
+[  188.3] SAGT W1_ANK_PIX_0090 | PIX: Er hat es zweimal unterstrichen. Das tut dein Großvater nur, wenn er Angst hat.
+[  194.9] SAGT W1_ANK_PIX_0090_2 | PIX: Oder Hunger. Nach meiner Erfahrung meistens beides, und meistens kurz vor dem Abendessen.
+[  202.2] SAGT W1_ANK_TOA_0100 | TOA: Hilfe! Hilfe! Ein Held! Da ist ein Held!
+[  206.7] SAGT W1_ANK_MAX_0110 | MAX: Wo? Ich seh keinen.
+[  209.3] SAGT W1_ANK_TOA_0120 | TOA: Du! Du siehst aus wie einer! Also, fast. An der Haltung arbeiten wir noch, aber die Grundform stimmt!
+[  217.4] SAGT W1_ANK_MAX_0121 | MAX: Ich hab keine Haltung. Ich hab einen Hoodie.
+[  221.2] SAGT W1_ANK_TOA_0130 | TOA: Egal! Prinzessin Zeldina ist entführt worden! Vom Dunklen Lord! Auf Burg Brösel ist sie nicht, da hab ich schon nachgesehen!
+[  231.3] SAGT W1_ANK_MAX_0140 | MAX: Tut mir leid, ich bin wegen eines Eis hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab.
+[  240.5] SAGT W1_ANK_TOA_0150 | TOA: Ein Ei? Der Dunkle Lord hat alles, was es gibt. Dein Ei bestimmt auch. Er wohnt im Dunklen Turm, da hinten, wo es violett wird.
+[  250.9] SAGT W1_ANK_PIX_0160 | PIX: Ein Turm, der sich selbst Dunkler Turm nennt. Das ist ungefähr so unauffällig wie mein Napf, auf dem groß „Napf“ steht.
+[  260.6] SAGT W1_ANK_PIX_0160_2 | PIX: Ich habe den Napf trotzdem gern. Den Turm vermutlich nicht.
+[  265.4] SAGT W1_ANK_MAX_0210 | MAX: Müssen wir da wirklich mitmachen? Ich wollte eigentlich nur ein Ei holen und wieder heim.
+[  272.8] SAGT W1_ANK_PIX_0220 | PIX: Du hast beim Einsaugen zugestimmt, ich war dabei und habe es gesehen.
+[  278.6] SAGT W1_ANK_PIX_0220_2 | PIX: Und die Reihenfolge ist ganz einfach: erst das Ei, dann das Sofa. Alles andere ist Beiwerk.
+[  286.1] SAGT W1_ANK_MAX_0230 | MAX: Und warum gehst du dann als Erstes in die Kneipe?
+[  290.3] SAGT W1_ANK_PIX_0240 | PIX: Ich gehe dorthin, wo es nach Käse riecht. Dass das zufällig die Kneipe ist, ist nicht meine Schuld, sondern die der Kneipe.
+[  300.4] ZUSTAND W1_ANK_NACHTRAG = true
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 121.5 s
+> film aus
+FILM aus: 1257 Bilder in /home/user/lauf/pr-p-zeit/filme/p3/ (GIF mit gif_bauen.py)
+> status
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: -
+Abschnitt welt-1 | Spielzeit 866 s | Sprache de | Textmodus lesen | Tempo 1.0
+Figuren im Raum: Toadi bei Raum (720,300) Bild-x 610, Skala 0.53; Max bei Raum (430,320) Bild-x 320, Skala 0.59; Pixel bei Raum (365,320) Bild-x 255, Skala 0.59
+Raumbreite 1280 px
+Pfote: aktiv
+Wechsel möglich: false
+Offene Rätselschritte (laut Spiel): -
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_ANK_NACHTRAG
+Werte: 
+> ende
+Fernsteuerung beendet.
