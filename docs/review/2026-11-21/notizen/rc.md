@@ -6,11 +6,27 @@ Stand dieser Notiz: in Arbeit (Zwischenstand, wird laufend ergänzt).
 
 ## Korrekturen
 
-(folgt)
+(Zwischenstand als Arbeitsliste; die Tabelle in der verlangten Form folgt am Schluss.)
+
+- K-a `00-zusammenfassung.md` Satz 3 „eine Stelle im Code behebt sie“: übertrieben. `pr-w2.md` Teil 2 A sagt „eine Stelle behebt fast alles“ und nennt zusätzlich `welt_2.gd` Z. 1256 (Leonidas wird mit `leo.position = leo_start` gestellt, nicht über `figur_hier`; im Code gegengelesen). Keine Korrektur wurde ausprobiert; Rotkäppchen ist „nur gelesen“.
+- K-b Kritisch-Tabelle R5-W2-24: Zeile endet mit „Warum, ist nicht geklärt.“, die Zusammenfassung und `03-welt2-einordnung.md` sagen, die Ursache sei gefunden und gemessen (stimmt: `pr-w2.md` Z. 362–389, von mir nachgemessen). Die Fundzeile ist veraltet.
+- K-c Kritisch-Tabelle R5-W2-06: „Ob ein Programm-Neustart es heilt, wird noch geprüft.“ Laut `pr-w2.md` Z. 255 und 539 ist das nicht geprüft worden. Veralteter Satz.
+- K-d Kritisch-Tabelle R5-W2-17: Beschreibung endet mit leerem „**Nachtrag (zweiter Durchgang):**“, Vorschlag enthält das Bruchstück „wie in Teil 1: …“. Zahlen uneinheitlich: Titel „ab 15“, Zusammenfassung „ab etwa 16 … ab 19 außerhalb“; gemessen (pr-w2 Z. 503 und eigene Messung): ab 15 unter der Pfote, ab 18 ganz außerhalb.
+- K-e `00-zusammenfassung.md` Satz 4 „zwangsläufig“: übertrieben. `pr-w2.md` Z. 503: „Wer alles löst, bleibt hängen; durch kommt nur, wer Kür auslässt.“
+- K-f `00-zusammenfassung.md` Satz 1 „drei voneinander unabhängige Fehler [enden] jeden Durchlauf nach Wettkampftag 1“: Für die Leiste stimmt das nicht; sie blockiert erst R11a (Paraden-Plan) und nur ab 18 Teilen.
+- K-g R5-W4-11: Beleg-Spalte in der Kritisch-Tabelle leer, obwohl `belege/pr-w3/w4_sitcom_vater_menue_nur_eine_option_kein_ausstieg.png` und `…wilma…png` existieren (angesehen, tragen). Kapitel 05 widerspricht sich: Fundzeile „nicht gespielt“, „Nicht geprüft“: „nicht am laufenden Spiel bestätigt“, daneben der Abschnitt „im laufenden Spiel nachgestellt“.
+- K-h „Welt 4 ist nicht gebaut“ (Zusammenfassung, Tabelle, `05-welt4-einordnung.md`): ungenau. Welt 4 ist als Graubox mit Platzhalter-Grafik im Spiel und nach Welt 3 erreichbar (`pr-w3.md` Z. 291–305: R1 und R2 von Welt 4 mit echten Klicks gelöst; Bilder zeigen die Graubox). R5-W4-11 ist damit ein Fehler im laufenden Spiel, nicht nur im Entwurf.
+- K-i `00-kritisch-einleitung.md` „R5-P-01 ist in Welt 1, 2 und 3 unabhängig bestätigt“: Für Welt 2 trägt das nur die Notiz des ersten Anlaufs (`gd-w2.md`, Belege nicht im Repo). `pr-w2.md` Z. 196: „in Welt 2 nicht eigens nachgestellt“, Z. 255 unter „Nicht geprüft“.
+- K-j GD-W1-K1 „kritisch“: Grenzfall. Die Zeile selbst sagt „Weg B funktioniert, die Welt ist also durchspielbar“; `pr-w1.md` Z. 225: „keine Sackgasse durch GD-W1-K1“. Nach dem Maßstab „nicht abschließbar oder Fortschritt verloren“ ist das „wichtig“. Die Zusammenfassung zählt Rotkäppchen in Satz 3 zu „drei Blockern“.
+- K-k `00-zusammenfassung.md` Reihenfolge Punkt 4 „der Lösungsweg dafür liegt vor“ und `00-kopf.md` „Jeder Abschnitt hat einen Lösungsweg als Befehlsdatei“: `belege/pr-w2/loesungsweg.txt` endet nach Block 6 (Wettkampftag 1, Z. 265 „Ende des spielbaren Wegs“). Für den Teil hinter der Umgehung gibt es Kontrollpunkte und Schritt-Tabellen (`pr-w2.md` B1, B2), keine Befehlsdatei.
+- K-l `01-prolog-einordnung.md` und `09-weltuebergreifend.md` „rund siebeneinhalb Minuten“ Szenen bis zum gelösten ersten Rätsel: Die Zeittabelle in `pr-p.md` Z. 208–226 ergibt für die Szenen 74,8 + 137,8 + 104,0 + 70,2 = 386,8 s, also rund 6,5 min. 7,5 min kommen nur heraus, wenn man die Zeilen beim Nehmen und Benutzen (Tasse, Dose, Öffner, Öffnen, Füllen: 79,9 s) mitzählt.
+- K-m `02-welt1-einordnung.md` „… stimmt an sechs Stellen, solange man in derselben Sitzung den eben gespeicherten Stand lädt“: falsche Bedingung. `pr-w1.md` T2.4: „solange zwischen Speichern und Laden kein Gegenstand vom Boden aufgehoben wird“. R5-P-01 ist gerade F5, nehmen, F9.
+- K-n R5-P-09 „wichtig, unter Vorbehalt“: nur bei Tempo 4 gesehen (pr-p zweimal, pr-w2, pr-w3), in Tempo 1 an sieben Sitzungsanfängen nie. Für einen Spieler im Normaltempo nicht gezeigt; zählt in der Tabelle als „wichtig“.
+- K-o R5-W1-44 „wichtig“ gegen R5-W2-06 „kritisch“: gleiche Klasse (älteren Stand in derselben Sitzung laden, danach ein Pflicht-Rätsel unlösbar), beide nur über `stand holen` gesehen. Uneinheitlich eingestuft.
 
 ## Bestätigt
 
-(folgt)
+(Zwischenstand) Kritisch: R5-P-01, R5-W1-34, R5-W2-24, R5-W2-17 selbst nachgestellt; R5-W2-28, R5-W2-06, R5-W3-22, R5-W4-11 Belegbilder angesehen, tragen die Beschreibung. Wichtig, bisher ohne Beanstandung: GD-P-05, R5-P-10, R5-P-12, R5-P-19, R5-P-27, R5-P-02, R5-P-24, R5-P-15, R5-W1-01, R5-W1-08, R5-W1-17, R5-W1-29, R5-W1-06, R5-W1-43, R5-W1-20.
 
 ## Nachgestellt
 
