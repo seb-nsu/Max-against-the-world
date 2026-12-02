@@ -267,6 +267,15 @@ Nachtrag 27. November 2026 (zweiter Abgleich aller 111 Regie-Angaben): Die meist
 8. **Jeder Satz, der eine Bildänderung behauptet, hat eine Shot-ID** (M-05). Die Wendepunkte der Welt (Keksdose zerspringt, Amboss, Albtraum-Couch, Zappmann gibt auf, die fünf Kampfzustände) bekommen Bewegung, keine Standbilder mit Erzählertext; Szenen über 60 s ohne Eingabe brauchen mindestens einen Ortswechsel einer Figur (M-04).
 9. **Pixel in Welt 4:** wo er als Sprite steht und wo nur seine Stimme kommt, ist offen (R5-W4-17), ebenso das Rauschen als Raum oder als Zwischenbild beim Umschalten (R5-W4-16). Beides vor den Pixel-Posen entscheiden.
 
+Nachtrag aus dem Animations-Nachtrag des Reviews (R5-AN-67 bis 79, Endstand 02.12.):
+
+10. **Geste mit der Zeile, nicht davor.** Wo der Text die Bewegung beschreibt, läuft die Geste „mit“ der Zeile, und die tiefste Pose wird gehalten, bis die Zeile vorbei ist (Zeitlupe R5-AN-72, Melken R5-AN-76). Für Welt 4: Vater reißt die Arme hoch, Zappmann steht halb auf und hält die Fernbedienung hin, Siegfried schwebt zurück, die Wachen treten vor den Aufzug.
+11. **Abgang ohne Rückfall in den Stand.** Endet eine Geste mit „Figur ist weg“, wird das letzte Bild gehalten und die Figur dann weggenommen, nicht zurück in den Stand geschaltet (R5-AN-73). Für Welt 4: Gepard sprintet davon, Hyäne wird abgeführt, Dr. Werbepause flieht, Geister fliehen, Vater platzt durch die Tür.
+12. **Gemalte Zweitfigur heißt: Raumfigur ausblenden** (R5-AN-76). Für Welt 4: Kommissar mit Hyäne, Pixel auf Max' Schulter, Löwe setzt die Krone auf.
+13. **Geschosse und Requisiten fliegen als Tween** statt in der Pose zu verschwinden (R5-AN-67, R5-AN-68): Keksdose, Wilmas Lasso, Fledermanns Laken, Amboss, Bananenschale, Goldene Fernbedienung.
+14. **Wege über Wegpunkte, nie durch die Luft** (R5-AN-79), und jede Auflösung einmal mit allen Figuren im Raum filmen, nicht im leeren Raum (Lessons-Vorschlag 8 aus Teil 2).
+15. **Aufgabenteilung mit den Review-Paketen (02.12.):** Der Prio-1-Thread baut den Code auf `main` (Mund nach Aufnahme, Gang-Tempo, Ruhe-Versatz, Positions-Helfer, Standpunkte, Welt-Ende-Blende, Werkzeuge vom PC). Welt 4 übernimmt das per Merge und baut alle eigenen Bilder und Bewegungen selbst. Das Vierbeiner-Werkzeug entsteht einmal und wird von beiden genutzt (Paket AP-06).
+
 ### Lebendige Hintergründe
 
 Gleich mitplanen wie in Welt 3: Was in Godot geht (Licht, Nebel, Konfetti, Flackern, Wackeln), braucht keine Bilder; gemalte Bildfolgen stehen in der Tabelle darunter. Erst nach dem fertigen Hintergrund malen, was „Ausschnitt“ braucht.
