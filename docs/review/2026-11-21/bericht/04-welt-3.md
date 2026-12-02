@@ -415,6 +415,23 @@ Grundlage: 19 Bildfolgen im laufenden Spiel (`film an … 4`, Tempo 1, `textmodu
 | 10 | R9a | Kalle spricht aus dem Off | Kalle mit Trommel kurz ins Bild oder die Zeile als Funkspruch kennzeichnen | klein |
 | 11 | Turm: Locher, Konfetti | nur Text | G06 | Grafik offen |
 
+### Aus den Dateien: Welt 3 (Animations-Durchgang A)
+
+| ID | Figur/Objekt | Animation | Priorität | Kategorie | Beschreibung mit Messwert | Beleg | Vorschlag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R5-AN-15 | Ratte (Apothekengasse) | `w3_ratte` | kosmetisch | Ambiente, Ablauf | Der Streifen ist eine kleine Szene (rennt, sitzt, rennt, macht Männchen, sitzt, leeres Bild), wird aber als Schleife mit 11 Bildern/s über einen Weg von 143 px bei 60 px/s gespielt: In 2,4 s läuft die Folge gut viermal durch; die Ratte wechselt im Lauf die Pose und ist je Durchgang ein Bild lang (0,09 s) weg. | `boegen/ambiente_08.png`, `gif/ambiente_w3_ratte.gif`, `tools/layout/welt-3.yaml:88` | Für den Weg nur die zwei Renn-Bilder als Schleife (`bilder: 2` aus einem eigenen Streifen), Männchen als einmaliges Bild am Ziel. |
+| R5-AN-16 | Ambiente, Varianten | 26 abgelöste und 5 ungenutzte Streifen; `kalle_ohne_laptop`, `faecherwedler_gelb` | kosmetisch | Workflow | Im Spielordner liegen 26 Streifen, die durch `_v02` ersetzt sind, und 5 ohne Aufruf (`effekt_maschine`, `effekt_teig`, `kerze`, `w3_neonschild`, `w3_schwarze_katze_gehen`; die ersten drei warten laut Statusliste auf das Finale, die letzten zwei sind in `grafik_fundstellen.py` als ersetzt geführt). Zwei Figuren-Varianten lädt kein Skript. | `ambiente.csv` (Spalte `status`) | Abgelöste Fassungen aus `game/grafik/ambiente/` ins Archiv verschieben; eine Prüfung „Streifen ohne Fundstelle“ für alle Welten, nicht nur Welt 3. |
+| R5-AN-17 | Schwarze Katze, Piepsi | `idle`, `walk`; kein `talk` | kosmetisch | Zeichnung, Mund | Schwarze Katze: Der Stand ist ein einzelnes Bild in Schrittpose, der Gang ist grauer als der Stand (56 % der Farben kommen im Stand nicht vor). Sie ist nur im Lauf zu sehen, deshalb wenig sichtbar. Piepsi hat vier Textzeilen und keine Rede-Folge; zwei Zeilen tragen `piepen` und `drucken`, bei den anderen beiden bleibt er starr. | `boegen/schwarze_katze.png`, `boegen/piepsi.png` | Katze: Gang-Farben an den Stand angleichen. Piepsi: `piepen` als `talk` eintragen. |
+
+- **fehlt:** nichts, was der Code ruft. Nicht im Spiel laut Statusliste: W3-F21, W3-P30, W3-B36, W3-G06.
+- **ungenutzt (7):** Deckert `walk`, Schmidt `walk` (alt W3-17), `kalle_ohne_laptop` (Stand, Reden), `max_ente` (Stand, Reden; die Variante dient nur als Bildquelle für `watscheln`), Morphäus `kater_halten` (W3-P30, zurückgestellt).
+- **doppelt:** `w3_schwarze_katze_gehen` (Streifen) zur Figur `schwarze_katze`.
+- **ohne Mund:** niemand; alle Welt-3-Figuren reden mit Mund am Stand (3 bis 14 % der Fläche, alt W3-09 behoben). Vier Stimmen-Bögen ohne Bild (gewollt), Piepsi siehe oben.
+- **Gang passt nicht zum Tempo:** Klon 68–108 gegen 72 und Morphäus 91–95 gegen 80 passen; Schwarze Katze als Verdacht bei `an-b`.
+- **Allgemein:** 17 Bögen haben einen Stand aus zwei Bildern (Folge 0-1-1-0 × 320 ms) und Gesten aus drei Bildern (Stand, Zwischenpose, Pose). Das ist einheitlich und sauber auf einer Fußlinie, aber durchweg „brauchbar“, nicht „rund“: 84 von 125 Animationen. Die hellere Weste in Kalles Gesten (ΔRGB 17–18) ist weiterhin offen (alt W3-15).
+
+Die Funde zu Max, Pixel und Opa, die in allen Abschnitten gelten, und die Rangliste stehen im Kapitel [Animationen gesamt](06-animationen.md).
+
 ## Zeitmessungen (Tempo 1, `textmodus lesen`)
 
 Dauer ohne Eingriff des Spielers, aus `marke`/`zeit` oder aus der Bildzahl der Filme (4 Bilder je Sekunde).

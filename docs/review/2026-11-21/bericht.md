@@ -84,15 +84,14 @@ Neun verschiedene Fehler. Acht davon sind im laufenden Spiel mit echten Klicks g
 | Welt 2 | 61 | 4 | 30 | 27 |
 | Welt 3 | 31 | 1 | 16 | 14 |
 | Welt 4 (nur Text) | 34 | 1 | 16 | 17 |
+| Animationen | 21 | 0 | 11 | 10 |
 | Texte Prolog bis Welt 1 | 45 | 0 | 5 | 40 |
 | Texte Welt 2 und 3 | 49 | 0 | 3 | 46 |
 | Workflow | 19 | 0 | 13 | 6 |
 | Externe Quellen und Werkzeuge | 7 | 0 | 4 | 3 |
-| **Summe** | **336** | **10** | **129** | **197** |
+| **Summe** | **357** | **10** | **140** | **207** |
 
 Gezählt ist jede Kennung einmal, in dem Kapitel, in dem sie steht. Derselbe Fehler, den mehrere Prüfer unabhängig gemeldet haben, steht als Sammelfund im Kapitel Weltübergreifend und ist in der Zeile seiner Welt mitgezählt. Die Zahlen sagen deshalb etwas über die Menge der Arbeit, nicht über die Güte einer Welt: Welt 2 hat die meisten Funde, weil dort am meisten nachgestellt werden musste, und Welt 3 die wenigsten, weil sie gerade überarbeitet wurde.
-
-Die Funde der Animations-Durchgänge sind in der Tabelle nicht enthalten; sie stehen mit eigener Zählung im Kapitel Animationen gesamt.
 
 ## Inhalt
 

@@ -248,7 +248,10 @@ def bauen(B):
         A("pr-p", "Zwischenspiel 1 (Dachboden nach Welt 1)", ebene=3, ohne_funde=True),
         A("pr-p", "Zwischenspiele 2 und 3", ebene=3, ohne_funde=True),
         A("pr-p", "Animationen", neu="Animationen im Prolog (Sicht des Welt-Prüfers)"),
-        A("an-b", "Prolog", neu="Animationen: alle im Spiel gesehenen (Prolog, Animations-Durchgang)", fehlt_ok=True),
+        A("an-a", "Prolog", ebene=3, neu="Aus den Dateien: Prolog (Animations-Durchgang A)", fehlt_ok=True),
+        A("an-a", "Zwischenspiele", ebene=3, neu="Aus den Dateien: Zwischenspiele (Animations-Durchgang A)", fehlt_ok=True),
+        A("an-b", "Prolog", ebene=3, neu="Im laufenden Spiel: Prolog (Animations-Durchgang B)", fehlt_ok=True),
+        "Die Funde zu Max, Pixel und Opa, die in allen Abschnitten gelten, und die Rangliste stehen im Kapitel [Animationen gesamt](06-animationen.md).\n",
         A("pr-p", "Zeitmessungen"),
         A("pr-p", "Frühere Funde, Stand heute"),
         A("pr-p", "Nicht bestätigt"),
@@ -271,7 +274,9 @@ def bauen(B):
         A("pr-w1", "T2.5", neu="Reihenfolgen und Varianten, Ankunftsszene", fehlt_ok=True),
         A("pr-w1", "T2.6", neu="Figuren außerhalb des Raums", fehlt_ok=True),
         A("pr-w1", "Animationen", neu="Animationen in Welt 1 (Sicht des Welt-Prüfers)"),
-        A("an-b", "Welt 1", neu="Animationen: alle im Spiel gesehenen (Welt 1, Animations-Durchgang)", fehlt_ok=True),
+        A("an-a", "Welt 1", ebene=3, neu="Aus den Dateien: Welt 1 (Animations-Durchgang A)", fehlt_ok=True),
+        A("an-b", "Welt 1", ebene=3, neu="Im laufenden Spiel: Welt 1 (Animations-Durchgang B)", fehlt_ok=True),
+        "Die Funde zu Max, Pixel und Opa, die in allen Abschnitten gelten, und die Rangliste stehen im Kapitel [Animationen gesamt](06-animationen.md).\n",
         A("pr-w1", "Zeitmessungen"),
         A("pr-w1", "T2.1", neu="Frühere Funde, Stand heute", fehlt_ok=True)
         or A("pr-w1", "Frühere Funde, Stand heute"),
@@ -295,7 +300,9 @@ def bauen(B):
     ], [
         A("pr-w2", "Weltübergreifende Funde, in Welt 2"),
         A("pr-w2", "Animationen", neu="Animationen in Welt 2 (Sicht des Welt-Prüfers)"),
-        A("an-b", "Welt 2", neu="Animationen: alle im Spiel gesehenen (Welt 2, Animations-Durchgang)", fehlt_ok=True),
+        A("an-a", "Welt 2", ebene=3, neu="Aus den Dateien: Welt 2 (Animations-Durchgang A)", fehlt_ok=True),
+        A("an-b", "Welt 2", ebene=3, neu="Im laufenden Spiel: Welt 2 (Animations-Durchgang B)", fehlt_ok=True),
+        "Die Funde zu Max, Pixel und Opa, die in allen Abschnitten gelten, und die Rangliste stehen im Kapitel [Animationen gesamt](06-animationen.md).\n",
         A("pr-w2", "Zeitmessungen"),
         A("pr-w2", "Frühere Funde, Stand heute"),
         A("pr-w2", "Nicht bestätigt"),
@@ -322,7 +329,9 @@ def bauen(B):
         A("pr-w3", "Lauf vom Stand"),
         A("pr-w3", "Weltübergreifende Funde, in Welt 3"),
         A("pr-w3", "Animationen", neu="Animationen in Welt 3 (Sicht des Welt-Prüfers)"),
-        A("an-b", "Welt 3", neu="Animationen: alle im Spiel gesehenen (Welt 3, Animations-Durchgang)", fehlt_ok=True),
+        A("an-a", "Welt 3", ebene=3, neu="Aus den Dateien: Welt 3 (Animations-Durchgang A)", fehlt_ok=True),
+        A("an-b", "Welt 3", ebene=3, neu="Im laufenden Spiel: Welt 3 (Animations-Durchgang B)", fehlt_ok=True),
+        "Die Funde zu Max, Pixel und Opa, die in allen Abschnitten gelten, und die Rangliste stehen im Kapitel [Animationen gesamt](06-animationen.md).\n",
         A("pr-w3", "Zeitmessungen"),
         A("pr-w3", "Frühere Funde, Stand heute"),
         A("pr-w3", "Nicht bestätigt"),
@@ -362,7 +371,17 @@ def bauen(B):
         KOPF, "# Animationen gesamt\n",
         T("06-animationen-gesamt.md"),
         "## Durchgang A: Bestand und Ablauf aus den Dateien\n",
-        ganze_notiz(B, "an-a", ebene=3),
+        A("an-a", "Kurzfassung", ebene=3),
+        A("an-a", "A. Bestand", ebene=3, neu="Bestand"),
+        A("an-a", "B. Ablauf", ebene=3, neu="Ablauf, gemessen an den Bögen"),
+        A("an-a", "C. Sichtprüfung", ebene=3, neu="Sichtprüfung"),
+        A("an-a", "Übergreifend: Max, Pixel, Opa", ebene=3, neu="Funde zu Max, Pixel und Opa (gelten für alle Abschnitte)"),
+        "Die Funde je Welt stehen in den Kapiteln der Welten im Abschnitt „Animationen“.\n",
+        A("an-a", "Ambiente über alle Welten", ebene=3),
+        A("an-a", "Rangliste", ebene=3),
+        A("an-a", "Frühere Funde, Stand heute", ebene=3, neu="Frühere Animations-Funde, Stand heute"),
+        A("an-a", "Gut gelöst", ebene=3),
+        A("an-a", "Nicht geprüft", ebene=3),
         "## Durchgang B: Alle Animationen im laufenden Spiel\n",
         ganze_notiz(B, "an-b", ebene=3),
         "## Kandidaten für bessere Animationen (aus den Welt-Durchgängen)\n",
@@ -371,6 +390,8 @@ def bauen(B):
         A("pr-w2", "Kandidaten für bessere Animationen", ebene=3, neu="Welt 2"),
         A("pr-w3", "Kandidaten für bessere Animationen", ebene=3, neu="Welt 3"),
     ])
+
+    zahlen["Animationen"] = B.funde_einer_notiz("an-a") + B.funde_einer_notiz("an-b")
 
     # ---------------- Humor und Ton
     aus["bericht/07-humor-und-ton.md"] = "\n".join([

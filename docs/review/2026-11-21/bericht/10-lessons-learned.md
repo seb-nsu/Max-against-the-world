@@ -159,3 +159,14 @@ Siehe „Abgleich“ unten.
 2. **Lizenz und Bedienregeln eines Modells von der Modellkarte und dem Tutorial abschreiben, nicht aus Berichten Dritter.** Im Audio-Plan standen für ACE-Step eine falsche Lizenz und eine Funktion (Melodie über Referenz-Audio), die es nicht gibt. Beleg: R5-EXT-04, -05.
 3. **Fremde Assets: zuerst Größe und Lizenz gegen den eigenen Bestand halten.** Die Figuren sind 100–290 px hoch und gemalt; Pakete mit 20–64 px scheiden aus, bevor man sie ansieht. Und: Weitergabeverbot plus öffentliches Repo schließen sich aus. Beleg: Kapitel 1.2, 1.6.
 4. **Mundbewegung an die Tonquelle des Spiels binden, nicht an die der Engine.** Der Fehler R5-EXT-01 entstand, weil das Spiel ein eigenes Stimmen-System bekam und die Mundlogik beim Popochiu-Weg blieb; ein Test mit `probe_stimmen` hätte es gezeigt.
+
+### Animationen aus den Dateien
+
+- **Jede neue Animation gegen den Stand derselben Figur messen, nicht nur ansehen.** Drei Zahlen reichen als Prüfung im Bau: Einstieg (erstes Bild gegen Stand), Größe, Farbabstand. Pixels zwei Zeichenstile, Goblin 1 ohne Jacke und das Fass des Philosophen wären damit beim Einbau aufgefallen.
+- **Die Regel „Mund-Schleife behalten, Posen als `rede_geste`“ gilt für alle Welten.** Sie wurde nach W3-09 nur in Welt 3 nachgezogen. Solche Regeln gleich als Prüfung über alle Figuren laufen lassen (Reden: höchstens 30 % der Fläche ändern sich).
+- **Zu jedem Gang gehört eine Strecke je Folge.** Im JSON festhalten und Tempo oder `ms` daraus ableiten; sonst passt jeder zweite `laufen_zu`-Aufruf nicht zur Schrittfolge.
+- **Mitgemalte Gegenstände (Kiste, Ziege, Kessel, zweite Figur) gehören nicht in den Figuren-Streifen**, sondern als Prop in den Raum. Sonst stehen sie doppelt da oder tauchen mit der Geste auf.
+- **Blickrichtung prüfen:** jeder Bogen blickt nach rechts. Ein Spiegel-Vergleich des ersten Bilds jeder Folge gegen den Stand findet Ausreißer (Minka).
+- **Ein Streifen, der über einen Weg läuft, darf nur den Laufzyklus enthalten.** Posen-Szenen (Ratte) als eigene, einmalige Folge.
+- **Abgelöste Fassungen und Altfassungen aus dem Spielordner nehmen**, sobald die neue Fassung im Spiel ist; die Fundstellen-Prüfung für alle Welten laufen lassen.
+- **Kontaktbogen je Figur mit allen Animationen** (`an-a_boegen.py figuren`) ist die schnellste Sichtprüfung: Stilbrüche zwischen den Zeilen einer Figur sieht man dort sofort.
