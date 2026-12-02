@@ -67,3 +67,6 @@ r hyaene t06 W4-T06_hyaene_silber 4 --ref-pose 2 --zusatzfarben aca5ac,655d64,ca
 python3 tools/grafik_w4/krone_silber.py "$F/W4-T07_loewe_sprung.png" "$F/W4-T07_loewe_sprung_silber.png"
 r loewe t07 W4-T07_loewe_sprung_silber 4 --hoehe 203 --zusatzfarben aca5ac,655d64,cad6e7,a22633,f4f0e9 --farben 28
 r zombie t08 W4-T08_zombie_grab 4 --ref-pose 4 --bodenreste --farben 20
+# Gepard bremst nach dem Sprint, trabt aus und legt sich hin (W4-T09). Maßstab: Pose 4 so hoch wie gepard_liegt
+# (bew_w4.py --sprite gepard_liegt --ref-pose 4 meldet --hoehe 109); R bleibt der sitzende Gepard.
+r gepard t09 W4-T09_gepard_hinlegen 4 --hoehe 109 --bodenreste

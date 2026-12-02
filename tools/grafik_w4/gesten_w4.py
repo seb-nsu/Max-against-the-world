@@ -30,7 +30,7 @@ SPEZ = Path(__file__).with_name("gesten_folgen.txt")
 # erste Bild aus der Abspielfolge; das erste Bild wird nicht gegen den Stand geprüft.
 NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("zappmann", "halb_aufstehen"),
                        ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen"),
-                       ("zappmann", "sitzen"), ("zombie", "aufstehen")}
+                       ("zappmann", "sitzen"), ("zombie", "aufstehen"), ("gepard", "hinlegen")}
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
                         "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen", "erstarren",

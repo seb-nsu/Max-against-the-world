@@ -88,3 +88,4 @@ loewe|sprung_krone|100|-|fuss|P=t07|R*2,P2^24*2,P2^14*2,P2^4,P3*12,P4*6
 zombie|ins_grab|110|-|fuss|P=t08|R*2,P4*2,P3*3,P2*3,P1*4
 zombie|aufstehen|120|-|fuss|P=t08|P1*3,P2*4,P3*4,P4*5,R*2
 geist|flucht|90|S|fuss|P=t05f|P3^4,P3^6
+gepard|hinlegen|130|-|fuss|P=t09|P1*3,P2*4,P3*3,P4*2

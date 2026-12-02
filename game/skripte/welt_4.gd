@@ -974,7 +974,7 @@ func benutzen_gepard(_obj, _x) -> bool:
 
 
 ## Sprint (Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt; tools/grafik_w4/tier_meshy.py): weg von Max
-## links aus dem Bild, ohne andere Tiere zu kreuzen; kommt zurück und liegt dann an seinem Platz
+## links aus dem Bild, ohne andere Tiere zu kreuzen; kommt zurück, legt sich hin und liegt dann an seinem Platz
 ## (Variante gepard_liegt über _bildvarianten).
 func _gepard_sprint() -> void:
 	var g = C.get_character("Gepard")
@@ -987,6 +987,8 @@ func _gepard_sprint() -> void:
 		await g.get_tree().create_timer(1.5).timeout
 	await g.laufen_zu(platz, 340.0, "rennen")
 	g.schauen_zu(platz.x + 100.0)
+	# bremst, trabt aus und legt sich hin (Bogen W4-T09); bleibt liegen, bis die Variante gepard_liegt greift
+	await g.geste("hinlegen", true, g.GESTE_HALTEN)
 
 
 func pixel_gepard(_obj, _x) -> bool:
