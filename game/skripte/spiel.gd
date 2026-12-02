@@ -266,12 +266,55 @@ func sagen(kuerzel: String, zeile: String) -> void:
 		var gast := not c.is_inside_tree() and is_instance_valid(R.current)
 		if gast:
 			_stimme_aus_dem_off(c, true)
+		elif c == C.player:
+			await kamera_zurueck()
+		else:
+			await _sprecher_zeigen(c)
 		await c.say(blasen_text(zeile, b))
 		if gast:
 			_stimme_aus_dem_off(c, false)
 	spricht = ""
+	if in_szene == 0:
+		await kamera_zurueck()
 	if testmodus:
 		await get_tree().process_frame
+
+
+## R5-W1-05: Spricht eine Figur außerhalb des Bildes (Grimmzahn bei x 960, Kamera bei 0), schwenkt
+## die Kamera zu ihr und nach der Szene (oder wenn Max spricht) wieder zurück zu Max.
+var _kamera_geliehen := false
+
+
+func _sprecher_zeigen(c: Node2D) -> void:
+	if not is_instance_valid(E.camera) or not is_instance_valid(R.current) or not c.is_inside_tree():
+		return
+	var breite := float(R.current.width)
+	if breite <= 640.0:
+		return
+	var x := c.global_position.x
+	if absf(x - E.camera.get_screen_center_position().x) < 290.0:
+		return
+	C.camera_owner = null
+	_kamera_geliehen = true
+	var ziel := clampf(x, 320.0, breite - 320.0)
+	if E.cutscene_skipped:
+		E.camera.position.x = ziel
+		return
+	var t := create_tween()
+	t.tween_property(E.camera, "position:x", ziel, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+
+
+func kamera_zurueck() -> void:
+	if not _kamera_geliehen:
+		return
+	_kamera_geliehen = false
+	if is_instance_valid(C.player) and is_instance_valid(E.camera) and not E.cutscene_skipped:
+		var t := create_tween()
+		t.tween_property(E.camera, "position", C.player.get_buffered_position(), 0.5) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await t.finished
+	C.camera_owner = C.player
 
 
 ## Regiezeilen (NAR) als kurze Erzählzeile oben im Bild, ohne Klick: Was passiert, erfährt der
@@ -431,6 +474,8 @@ func szene(schritte: Array) -> void:
 	else:
 		await E.cutscene(schritte)
 	in_szene -= 1
+	if in_szene == 0:
+		await kamera_zurueck()
 	gesten_loesen()
 
 

@@ -262,9 +262,19 @@ func einsaugen(ziel: Vector2, dauer := 0.6) -> void:
 
 ## Läuft mit Gehzyklus zu ziel, ohne Wegfindung (hinter den Tresen, aus dem Bild, über Stellen
 ## außerhalb des Laufbereichs). tempo in Pixeln je Sekunde. Beim Überspringen sofort dort.
+## Geht Max los, während die Kamera bei einem anderen Sprecher steht (Spiel._sprecher_zeigen), folgt
+## sie ihm wieder.
+func walk(target_pos: Vector2) -> void:
+	if not Engine.is_editor_hint() and self == C.player:
+		Spiel.kamera_zurueck()
+	await super(target_pos)
+
+
 ## Für Szenen, in denen das Skript eine Bewegung beschreibt (Review Fund 18). anim: eigene Lauf-Animation
 ## (etwa „joggen“ bei Hermes, „barfuss“ bei Max), sonst „walk“.
 func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
+	if not Engine.is_editor_hint() and self == C.player:
+		Spiel.kamera_zurueck()
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus or not is_inside_tree():
 		hinstellen(ziel)
 		return

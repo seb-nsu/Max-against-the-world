@@ -94,4 +94,14 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - **Zeugnis** (R5-W1-22): erst nach Alwins Satz im Inventar.
 - **Kreuzungen** (R5-AN-77a): Pixel geht zur Kreuzung, bevor er sich schüttelt.
 - **Ziegen über die Brücke** (R5-AN-58): jede geht mit ihrem Gang auf die Brücke, die Plätze liegen nebeneinander, die XXL-Ziege bleibt am linken Brückenkopf.
-- **Noch offen:** Lieferszene (R5-W1-40, R5-AN-75), Ziege in der Geste doppelt (R5-AN-76), Gesangsnummer (R5-W1-17), Besen (R5-W1-27, R5-AN-77b/c), Finale (R5-W1-36), Figuren außerhalb des Bildes (R5-W1-05), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b).
+- **Noch offen:** siehe Teil 2.
+
+## Umsetzung Teil 2 (2./3. Dezember 2026)
+
+- **Melken** (R5-AN-76): Die Schmiede-Ziege ist während der Geste unsichtbar, weil die Geste sie selbst zeigt. Max melkt als Schleife über 0440 bis nach dem „MÄÄÄH“ (vorher eine Sekunde). Der Eintrag „vor“ in `gesten_einsatz.gd` entfällt.
+- **Lieferszene** (R5-W1-40, R5-AN-75): Rotkäppchen und die XXL-Ziege laufen mit der Erzählzeile 0920 herein, nicht danach. Die Ziege bleibt 125 px rechts und eine Ebene hinter Rotkäppchen stehen. Max geht ihnen entgegen, die Kamera folgt. Rotkäppchen geht vor der Ziege ab. Die Ziege geht danach zu ihrem Platz, statt zu springen.
+- **Besen** (R5-W1-27, R5-AN-77c): Nach jedem Haarbüschel folgt der Besen der Route sichtbar der Spur zur Kammertür und verschwindet darin. Wer schon drin ist, bleibt beim Wiederkommen weg. Nach „Tür zu“ gehen die Begleiter zu Max, statt zu springen (`Welt1.begleiter_hinlaufen`).
+- **Thronsaal-Finale** (R5-W1-36 a, b): Max stellt sich links vor Moderwort (x 290). Toadi stürmt vor 0540 durch den Eingang herein und keucht.
+- **Gesangsnummer** (R5-W1-17): Max geht vom Eingang zu den Niesrosen, die Kamera folgt. Waldemar steht neben dem Kürbisturm, Toadi steht als Zuschauer neben Rotkäppchen.
+- **Sprecher außerhalb des Bildes** (R5-W1-05): `Spiel.sagen` schwenkt die Kamera zum Sprecher, wenn er mehr als 290 px von der Bildmitte entfernt steht. Spricht Max oder geht er los, schwenkt sie zurück, spätestens am Ende der Szene. Das betrifft etwa Grimmzahns „STREIK!“, die Maklerin und Zeldinas „Ich.“.
+- **Noch offen:** Toadi im Luftschloss nach R9 (die Szene kommt aus dem Bauplan, Toadi spricht dort aus dem Off), Zeldinas Zauberstab als Prop (Bild fehlt, R5-W1-36 c), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b), Routen-Hotspots für Bodenklicks durchlässig machen (R5-W1-27, gehört zu AP-17).

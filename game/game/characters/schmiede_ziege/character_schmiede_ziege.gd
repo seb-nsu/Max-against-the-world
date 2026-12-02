@@ -51,8 +51,10 @@ func melken() -> void:
 		await Spiel.sagen("MAX", "W1_SCHM_MAX_0490")
 		return
 	var schritte := [
+		_melken_zeigen.bind(true),
 		Spiel.z("MAX", "W1_SCHM_MAX_0440"),
 		Spiel.z("ZIE", "W1_SCHM_ZIE_0450"),
+		_melken_zeigen.bind(false),
 		Zustand.setze.bind("W1_MELK_SCHWUR", true),
 		Spiel.z("MAX", "W1_SCHM_MAX_0460"),
 		Spiel.z("PIX", "W1_SCHM_PIX_0470"),
@@ -60,4 +62,22 @@ func melken() -> void:
 	if is_instance_valid(room) and room.has_character("Schmied"):
 		schritte.append(Spiel.z("SCH", "W1_SCHM_SCH_0480"))
 	await Spiel.szene(schritte)
+	_melken_zeigen(false)   # falls übersprungen
 	Zustand.setze("W1_MELK_SCHWUR")
+
+
+## R5-AN-76: Die Geste „melken“ enthält die Ziege. Die Raum-Ziege ist so lange unsichtbar (wie Minka
+## bei minka_umgarnen), und Max melkt über 0440 bis nach dem „MÄÄÄH“, statt nach einer Sekunde
+## aufzustehen.
+func _melken_zeigen(an: bool) -> void:
+	var m := C.player as CQFigur
+	if not an:
+		if is_instance_valid(m) and m.geste_laeuft:
+			m.geste_ende()
+		visible = true
+		return
+	if CQFigur.gesten_aus() or not is_instance_valid(m) or not m.hat_animation("melken"):
+		return
+	m.schauen_zu(position.x)
+	visible = false
+	m.geste_halten("melken", 120.0, false)

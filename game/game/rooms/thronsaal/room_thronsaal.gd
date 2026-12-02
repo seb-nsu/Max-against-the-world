@@ -114,9 +114,11 @@ func _r13_setzen() -> void:
 func abschluss() -> void:
 	var ohne_pfote := int(Zustand.stufe3_zaehler.get("welt-1", 0)) == 0
 	await Spiel.szene([
+		_max_vor_moderwort,
 		Spiel.z("ZEL", "W1_THRO_ZEL_0510"),
 		Spiel.z("MOD", "W1_THRO_MOD_0520"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0530"),
+		_toadi_stuermt_herein,
 		Spiel.z("TOA", "W1_THRO_TOA_0540"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0550"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0620"),
@@ -129,6 +131,36 @@ func abschluss() -> void:
 	])
 	Spielstand.autospeichern()
 	await Spiel.zwischenspiel_beginnen(1)
+
+
+## R5-W1-36 (a): Max steht nicht Nase an Nase in Moderwort, sondern links vor ihm.
+const MAX_FINALE := Vector2(290, 300)
+## (b): Toadi stürmt durch den Eingang links herein (Skript: „stürmt herein, Keuchen“), statt aus dem
+## Off zu sprechen.
+const TOADI_VON := Vector2(-40, 300)
+const TOADI_HIER := Vector2(180, 306)
+
+
+func _max_vor_moderwort() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(C.Max):
+		return
+	if C.Max.position.distance_to(MAX_FINALE) > 6.0:
+		await C.Max.walk_to(MAX_FINALE)
+	if has_character("Moderwort"):
+		C.Max.schauen_zu(C.Moderwort.position.x)
+
+
+func _toadi_stuermt_herein() -> void:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return
+	Spiel.figur_hier("Toadi", true, TOADI_VON)
+	if not has_character("Toadi"):
+		return
+	var t := C.get_character("Toadi") as CQFigur
+	await t.laufen_zu(TOADI_HIER, 150.0)
+	t.schauen_zu(TOADI_HIER.x + 100.0)
+	if t.hat_animation("keuchen"):
+		await t.geste("keuchen")
 
 
 ## Geladener Stand nach Rätsel 13 (Autospeicher „Ende Welt“): weiter ins Zwischenspiel.

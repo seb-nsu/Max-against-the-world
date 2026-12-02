@@ -114,6 +114,9 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Szenen mit automatisch weiterlaufendem Text aufnehmen:** `E.settings.auto_continue_text = true` im Probe-Skript, Bild alle 0,5 s; so sieht man in einer Minute, ob die beschriebene Handlung im Bild passiert.
 - **Lange Szenen teilen statt kürzen:** Ein Gegenstand, den der Spieler selbst übergibt (Mitbringsel auf Opa), ist die natürliche Pause. Der Rest kommt beim nächsten Ansprechen oder vor der nächsten Rätselhandlung (Drehknopf), sonst fehlt ein Hinweis. Für ältere Spielstände braucht jeder Teil einen eigenen Schalter, und „Rest offen“ gilt nur, wenn der neue Teil-1-Schalter gesetzt ist. So spielt ein alter Stand nichts doppelt.
 - **Inventarbilder sind für die Welt zu groß.** Das Drachenei als Inventarbild war auf der Werkbank so groß wie Opas Kopf. Wer ein Inventarbild in den Raum stellt, braucht eine Skala je Gegenstand (`MITBRINGSEL_SKALA`).
+- **Gesten, die eine zweite Figur mitmalen** (Max melkt mit gemalter Ziege), brauchen dasselbe wie `minka_umgarnen`: Die Raumfigur ist für die Dauer unsichtbar. Sonst stehen zwei Ziegen übereinander.
+- **Kamera zum Sprecher statt Stimme aus dem Off:** In breiten Räumen spricht eine Figur oft außerhalb des Bildes. `Spiel.sagen` schwenkt die Kamera hin und zurück, und `CQFigur.walk` gibt sie Max zurück, sobald er losgeht. Das braucht keine Änderung je Raum.
+- **Begleiter nach einer Szene hinlaufen lassen, nicht hinstellen:** `_zustand_anwenden()` stellt Begleiter an ihren Platz bei Max. Nach einer Szene, in der Max weit gegangen ist, springen sie sonst. `Welt1.begleiter_hinlaufen()` vorher aufrufen.
 
 ### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
 

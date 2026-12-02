@@ -257,8 +257,9 @@ func xxl_liefern() -> void:
 	await Spiel.abgeben("Bestellzettel")
 	await Spiel.szene([
 		Spiel.z("MAX", "W1_DORF_MAX_0910"),
+		_lieferung_los,   # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
 		Spiel.z("NAR", "W1_DORF_NAR_0920"),
-		_lieferung.bind(true),
+		_lieferung_da,
 		Spiel.z("ROT", "W1_DORF_ROT_0930"),
 		Spiel.z("XXL", "W1_DORF_XXL_0940"),
 		Spiel.z("MAX", "W1_DORF_MAX_0950"),
@@ -272,24 +273,79 @@ func xxl_liefern() -> void:
 		await Spiel.sagen("MAX", "W1_DORF_MAX_1010")
 
 
-func _lieferung(an: bool) -> void:
+## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
+## bleibt 125 px rechts von ihr und eine Ebene dahinter stehen, damit Rotkäppchen frei zu sehen ist.
+## Max geht ihnen entgegen (die Kamera folgt ihm), statt winzig am Dorfbrett zu warten.
+const ZIEGE_ABSTAND := Vector2(125, -6)   # bei 150 schnitt der Bildrand die Ziege an
+var _lieferung_laeuft := 0
+
+
+func _lieferung_los() -> void:
 	var pos := get_marker_position("Lieferung")
-	# Rotkäppchen kommt von rechts (Waldweg) und geht dorthin zurück (Review Fund 18)
 	var rechts := Vector2(width - 10.0, pos.y)
+	Spiel.figur_hier("Rotkaeppchen", true, rechts)
+	Spiel.figur_hier("XxlZiege", true, rechts + Vector2(ZIEGE_ABSTAND.x, ZIEGE_ABSTAND.y))
+	Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
+	if Spiel.testmodus or E.cutscene_skipped:
+		_lieferung_stellen()
+		return
+	_lieferung_laeuft = 0
+	for paar in [["Rotkaeppchen", pos], ["XxlZiege", pos + ZIEGE_ABSTAND]]:
+		if has_character(paar[0]):
+			_lieferung_laeuft += 1
+			_hin_und_fertig(C.get_character(paar[0]), paar[1])
+	if is_instance_valid(C.Max):
+		_lieferung_laeuft += 1
+		_hin_und_fertig(C.Max, Vector2(pos.x - 110.0, pos.y + 6.0))
+
+
+func _hin_und_fertig(f: PopochiuCharacter, ziel: Vector2) -> void:
+	await (f as CQFigur).laufen_zu(ziel, 95.0)
+	_lieferung_laeuft -= 1
+
+
+func _lieferung_da() -> void:
+	while _lieferung_laeuft > 0 and not E.cutscene_skipped:
+		await get_tree().process_frame
+	if E.cutscene_skipped:
+		_lieferung_stellen()
+	if is_instance_valid(C.Max) and C.Max.has_method("schauen_zu"):
+		C.Max.schauen_zu(get_marker_position("Lieferung").x)
+
+
+func _lieferung_stellen() -> void:
+	var pos := get_marker_position("Lieferung")
+	if has_character("Rotkaeppchen"):
+		Spiel.hinstellen(C.Rotkaeppchen, pos)
+	if has_character("XxlZiege"):
+		Spiel.hinstellen(C.XxlZiege, pos + ZIEGE_ABSTAND)
+
+
+func _lieferung(an: bool) -> void:
 	if an:
-		Spiel.figur_hier("Rotkaeppchen", true, rechts)
-		Spiel.figur_hier("XxlZiege", true, rechts + Vector2(48, 4))
-		Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
-		if has_character("XxlZiege"):
-			C.XxlZiege.laufen_zu(pos + Vector2(48, 4), 90.0)
-		if has_character("Rotkaeppchen"):
-			await C.Rotkaeppchen.laufen_zu(pos, 90.0)
-	elif has_character("Rotkaeppchen"):
-		await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
-		Spiel.figur_hier("Rotkaeppchen", false)
-		_zustand_anwenden()
-	else:
-		_zustand_anwenden()
+		_lieferung_los()
+		await _lieferung_da()
+		return
+	var pos := get_marker_position("Lieferung")
+	var rechts := Vector2(width - 10.0, pos.y + 16.0)
+	if has_character("Rotkaeppchen"):
+		if Spiel.testmodus or E.cutscene_skipped:
+			Spiel.figur_hier("Rotkaeppchen", false)
+		else:
+			# R5-AN-75 (c): vor der Ziege (y größer) zurück auf den Waldweg, nicht hinter ihr durch
+			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 110.0)
+			await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
+			Spiel.figur_hier("Rotkaeppchen", false)
+	# R5-AN-75 (d): Die Ziege geht zu ihrem Platz neben Max, statt beim Zustand-Anwenden zu springen
+	if has_character("XxlZiege") and not Spiel.testmodus and not E.cutscene_skipped:
+		var i := 1 if has_character("SchmiedeZiege") and Zustand.ist("W1_ZIEGE_FOLGT") else 0
+		var ziel: Vector2 = WELT_1._platz(self, i, "XxlZiege")
+		if C.XxlZiege.position.distance_to(ziel) > 4.0:
+			await C.XxlZiege.laufen_zu(ziel, 80.0)
+	_zustand_anwenden()
+
+
+const WELT_1 := preload("res://skripte/welt_1.gd")
 
 
 ## Zuruf nach dem ersten eigenen Gang (W1_ANK_NACHTRAG): Toadi erklärt den Weg zum Turm, den die

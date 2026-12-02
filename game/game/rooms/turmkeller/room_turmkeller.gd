@@ -128,14 +128,16 @@ func _process(delta: float) -> void:
 		var ort := _besen_ort(n, t)
 		var vorher := _besen_ort(n, t - 0.05)
 		if _abbiegen.has(n):
-			# hin zur Tür (1,2 s), kurz dort, zurück auf die Route (1,2 s)
+			# R5-W1-27: der Besen folgt der Haarspur zur Kammertür (2 s) und fegt hinein
 			var k := _besen_zeit - float(_abbiegen[n])
-			if k < 3.0:
-				var f := clampf(k / 1.2, 0.0, 1.0) if k < 1.6 else clampf((3.0 - k) / 1.2, 0.0, 1.0)
-				vorher = ort.lerp(KAMMERTUER, clampf(f - 0.04, 0.0, 1.0))
-				ort = ort.lerp(KAMMERTUER, f)
-			else:
-				_abbiegen.erase(n)
+			var f := clampf(k / 2.0, 0.0, 1.0)
+			vorher = ort.lerp(KAMMERTUER, clampf(f - 0.03, 0.0, 1.0))
+			ort = ort.lerp(KAMMERTUER, f)
+			sp.modulate.a = 1.0 - clampf((k - 2.0) / 0.4, 0.0, 1.0)   # in der Tür ausblenden
+			sp.visible = k < 2.4
+		elif Zustand.ist("W1_KREUZUNG_%d" % (n + 1)):
+			sp.visible = false   # ist schon in der Kammer
+			continue
 		sp.position = ort
 		var s := 0.55 + 0.3 * clampf((ort.y - 222.0) / 137.0, 0.0, 1.0)
 		sp.scale = Vector2(s, s)
@@ -171,7 +173,8 @@ func kreuzung_pixel(n: int) -> void:
 		return
 	var zeile: String = SPUR_ZEILEN[spuren()]
 	Zustand.setze("W1_KREUZUNG_%d" % n)
-	_abbiegen[n - 1] = _besen_zeit   # der Besen dieser Route biegt sichtbar zur Kammertür ab
+	if not Spiel.testmodus:
+		_abbiegen[n - 1] = _besen_zeit   # der Besen dieser Route folgt sichtbar der Spur zur Kammertür
 	await Spiel.sagen("PIX", zeile)
 
 
