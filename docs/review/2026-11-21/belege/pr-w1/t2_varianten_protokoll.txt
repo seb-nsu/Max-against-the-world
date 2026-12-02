@@ -1,0 +1,185 @@
+# Variante A (Englisch, frischer Prozess, ab prolog_ende): Reihenfolge der gelösten Schritte, gewählte Optionen, Schlüsselzeilen
+## va1
+KONTROLLPUNKT prolog_ende geladen
+[  104.4] RAUM dorfplatz (vorher -)
+[  112.4] OPTION [0610] „I have to keep going.“ angeklickt bei (316,347) nach 1 Rollschritten
+[  174.2] RAUM taverne (vorher dorfplatz)
+[  211.3] OPTION [0620] „What's with the cat?“ angeklickt bei (316,330)
+[  218.3] OPTION [0640] „Nothing else.“ angeklickt bei (320,311)
+[  264.7] ZUSTAND W1_R01_A_GELOEST = true
+[  281.6] OPTION [0750] „You like riddle games?“ angeklickt bei (316,338)
+[  289.4] OPTION [0790] „Bye, Gollo.“ angeklickt bei (320,311)
+[  302.7] OPTION [0570] „Do you have wine?“ angeklickt bei (316,338)
+[  312.7] OPTION [0590] „Then I'll have the Mount Doomsday.“ angeklickt bei (320,311)
+[  318.5] ZUSTAND W1_R01_B_GELOEST = true
+[  357.3] ZUSTAND W1_R01_C_GELOEST = true
+KONTROLLPUNKT va01_nach_R1 gesichert (Raum taverne, über Spielstand.speichern auf Platz 12)
+[  436.9] RAUM dorfplatz (vorher taverne)
+## va2
+## va3
+[  550.2] OPTION [2] „Something that wants to go far.“ angeklickt bei (316,347) nach 2 Rollschritten
+[  550.3] SAGT W1_DORF_PIX_1320_2 | PIX: I respect both, though the second one slightly more.
+FEHLER Gegenstand „zauberbohne“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+FEHLER Gegenstand „eimer“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+FEHLER Gegenstand „eimer“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+FEHLER Gegenstand „eimer“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+KONTROLLPUNKT va02_nach_R5_R8 gesichert (Raum dorfplatz, über Spielstand.speichern auf Platz 12)
+FEHLER Objekt bohnenranke ist unsichtbar
+[  592.5] HINWEIS Schritt R5, Stufe 1 (pfote)
+[  592.5] SAGT W1_HINT_PIX_0510 | PIX: The well wants gold. Toadi only has mushroom money, and you?
+[  593.7] SAGT W1_HINT_PIX_0510_2 | PIX: What do you actually have in your pockets, apart from crumbs and a phone with no signal?
+FEHLER kein Objekt „zeldina“ im Raum dorfplatz (Befehl objekte zeigt alle)
+FEHLER Option „0280“ nicht gefunden
+FEHLER Option „0320“ nicht gefunden
+FEHLER kein Objekt „maklerin“ im Raum dorfplatz (Befehl objekte zeigt alle)
+FEHLER Option „0470“ nicht gefunden
+FEHLER kein Objekt „kritzelei“ im Raum dorfplatz (Befehl objekte zeigt alle)
+FEHLER kein Objekt „zeldina“ im Raum dorfplatz (Befehl objekte zeigt alle)
+FEHLER Option „0710“ nicht gefunden
+FEHLER Option „0750“ nicht gefunden
+FEHLER Option „0770“ nicht gefunden
+KONTROLLPUNKT va03_nach_R9 gesichert (Raum dorfplatz, über Spielstand.speichern auf Platz 12)
+## va3b
+[  657.1] OPTION [2] „Something that wants to go far.“ angeklickt bei (316,347)
+[  657.4] SAGT W1_DORF_MAX_0840 | MAX: Something that wants to go far.
+[  658.2] SAGT W1_DORF_BRU_0850 | BRU: Something that wants to go far. Granted. No returns, no exchanges.
+[  662.5] ZUSTAND W1_R05_GELOEST = true
+[  707.5] ZUSTAND W1_R08_GELOEST = true
+KONTROLLPUNKT va02_nach_R5_R8 gesichert (Raum dorfplatz, über Spielstand.speichern auf Platz 12)
+[  745.8] RAUM luftschloss (vorher dorfplatz)
+[  754.0] HINWEIS Schritt R9, Stufe 1 (pfote)
+[  754.0] SAGT W1_HINT_PIX_0910 | PIX: The estate agent wants commission. Haggling gets you nowhere, pets get you surcharges. She wants to sell something. Give her something to sell.
+[  775.7] OPTION [0280] „What about the estate agent?“ angeklickt bei (320,311)
+[  782.2] OPTION [0320] „Later.“ angeklickt bei (316,348) nach 1 Rollschritten
+[  794.7] OPTION [0470] „I might have a property for you. Brochure attached.“ angeklickt bei (316,347) nach 2 Rollschritten
+[  819.0] ZUSTAND W1_R09_GELOEST = true
+[  844.6] OPTION [0710] „What do you know about Mouldword?“ angeklickt bei (316,304) nach 1 Rollschritten
+[  852.1] OPTION [0750] „Do you know the goblins?“ angeklickt bei (316,338)
+[  858.8] OPTION [0770] „Let's go.“ angeklickt bei (316,347) nach 3 Rollschritten
+KONTROLLPUNKT va03_nach_R9 gesichert (Raum luftschloss, über Spielstand.speichern auf Platz 12)
+## va4
+[  906.0] RAUM dorfplatz (vorher luftschloss)
+[  917.9] RAUM zauberstabladen (vorher dorfplatz)
+[  937.9] OPTION [0210] „I need a magic wand.“ angeklickt bei (316,287) nach 1 Rollschritten
+[  947.5] OPTION [0290] „I'll have another look around.“ angeklickt bei (316,348) nach 1 Rollschritten
+[  979.1] ZUSTAND W1_R02_GELOEST = true
+[  997.0] RAUM dorfplatz (vorher zauberstabladen)
+KONTROLLPUNKT va04_nach_R2 gesichert (Raum dorfplatz, über Spielstand.speichern auf Platz 12)
+## va5
+[ 1015.1] RAUM schmiede (vorher dorfplatz)
+[ 1035.2] OPTION [0210] „Why are you forging pans?“ angeklickt bei (316,287) nach 1 Rollschritten
+[ 1043.0] OPTION [0230] „Is the goat yours?“ angeklickt bei (320,260)
+[ 1050.3] OPTION [0250] „What's that sword in her mouth?“ angeklickt bei (320,260)
+[ 1055.0] OPTION [0310] „See you.“ angeklickt bei (320,304)
+[ 1098.7] RAUM dorfplatz (vorher schmiede)
+[ 1147.3] RAUM trollbruecke (vorher dorfplatz)
+[ 1183.6] OPTION [0230] „Which fairy tale?“ angeklickt bei (316,304)
+[ 1190.3] OPTION [0310] „See you.“ angeklickt bei (316,347) nach 1 Rollschritten
+[ 1208.2] ZUSTAND W1_R03_GELOEST = true
+KONTROLLPUNKT va05_nach_R3 gesichert (Raum trollbruecke, über Spielstand.speichern auf Platz 12)
+[ 1245.3] ZUSTAND W1_R04_A_GELOEST = true
+[ 1316.9] ZUSTAND W1_R04_B_GELOEST = true
+[ 1347.9] ZUSTAND W1_R04_C_GELOEST = true
+KONTROLLPUNKT va06_nach_R4 gesichert (Raum trollbruecke, über Spielstand.speichern auf Platz 12)
+## va6
+[ 1362.8] RAUM zauberwald (vorher trollbruecke)
+[ 1401.2] RAUM trollbruecke (vorher zauberwald)
+FEHLER kein Objekt „ausgang_trollbruecke“ im Raum trollbruecke (Befehl objekte zeigt alle)
+[ 1421.2] RAUM dorfplatz (vorher trollbruecke)
+[ 1447.8] RAUM klassenzimmer (vorher dorfplatz)
+[ 1478.0] OPTION [0310] „What do I have to do for the exam?“ angeklickt bei (316,287) nach 1 Rollschritten
+[ 1487.3] OPTION [0370] „What's the deal with the shelf?“ angeklickt bei (316,304)
+[ 1500.2] OPTION [0430] „See you later.“ angeklickt bei (316,347) nach 1 Rollschritten
+[ 1552.7] RAUM dorfplatz (vorher klassenzimmer)
+[ 1575.8] RAUM schmiede (vorher dorfplatz)
+[ 1607.8] RAUM dorfplatz (vorher schmiede)
+[ 1632.7] RAUM klassenzimmer (vorher dorfplatz)
+[ 1653.3] ZUSTAND W1_R06_A_GELOEST = true
+[ 1697.3] ZUSTAND W1_R06_B_GELOEST = true
+FEHLER Spiel ist beschäftigt (Szene, Gespräch): in_room=true playing_queue=true in_szene=1 G.blocked=false dialog=- clicked=kessel laeuft=false zuletzt gesagt=W1_HOGG_MAX_0830
+## va7
+KONTROLLPUNKT va07_nach_R6 gesichert (Raum klassenzimmer, über Spielstand.speichern auf Platz 12)
+[ 1763.7] RAUM dorfplatz (vorher klassenzimmer)
+[ 1781.9] RAUM trollbruecke (vorher dorfplatz)
+[ 1801.4] RAUM zauberwald (vorher trollbruecke)
+[ 1824.7] RAUM bergwerk (vorher zauberwald)
+[ 1848.7] OPTION [0390] „How about a job as caretaker of the Dark Tower?“ angeklickt bei (316,338)
+[ 1853.0] ZUSTAND W1_R10_B_GELOEST = true
+[ 1875.1] RAUM turmkeller (vorher bergwerk)
+[ 1939.0] ZUSTAND W1_R11_B_GELOEST = true
+KONTROLLPUNKT va08_nach_R11b gesichert (Raum turmkeller, über Spielstand.speichern auf Platz 12)
+[ 1954.2] RAUM abstellkammern (vorher turmkeller)
+## va8
+[ 2027.7] OPTION [0] „Mo“ angeklickt bei (316,304)
+[ 2028.3] SAGT W1_SMAU_PIX_0810_2 | PIX: Your grandmother does the same whenever visitors are announced.
+[ 2032.1] OPTION [0] „Mo“ angeklickt bei (316,304)
+[ 2034.7] OPTION [0] „Cuddles“ angeklickt bei (320,260)
+[ 2037.2] OPTION [0] „Pudding“ angeklickt bei (320,287)
+[ 2048.8] HINWEIS Schritt R7, Stufe 1 (pfote)
+[ 2048.8] SAGT W1_HINT_PIX_0710 | PIX: The roses only open for singing. You do not sing, and I do not sing in public.
+[ 2050.0] SAGT W1_HINT_PIX_0710_2 | PIX: So who sings around here in secret?
+FEHLER Gegenstand „schwerter_buendel“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+FEHLER Gegenstand „fackel_buendel“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+FEHLER Gegenstand „kronleuchter“ liegt nicht in der Leiste der aktiven Figur (Befehl inv)
+KONTROLLPUNKT va09_R11a_R12_ohne_R7 gesichert (Raum abstellkammern, über Spielstand.speichern auf Platz 12)
+[ 2122.9] HINWEIS Schritt R7, Stufe 2 (pfote)
+[ 2122.9] SAGT W1_HINT_PIX_0720 | PIX: There is music under the bridge. The troll does not just listen to it. Ask him. With the sock in your hand.
+## va8b
+[ 2159.9] OPTION [0] „Teddy“ angeklickt bei (320,321)
+[ 2160.2] SAGT W1_SMAU_MAX_0760 | MAX: Mo-Cuddles-Pudding-Teddy.
+[ 2162.4] ZUSTAND W1_R11_A_GELOEST = true
+[ 2177.0] SAGT W1_SMAU_MAX_0820 | MAX: Egg first. Grandpa's note didn't say anything about a Dark Lord.
+[ 2181.3] HINWEIS Schritt R7, Stufe 2, Wiederholung, Wartezeile (pfote)
+[ 2181.3] SAGT W1_HINT_PIX_9995 | PIX: I am still thinking. Here even thinking has statutes. Clause one: no pushing.
+[ 2183.3] SAGT W1_HINT_PIX_0720 | PIX: There is music under the bridge. The troll does not just listen to it. Ask him. With the sock in your hand.
+[ 2302.2] ZUSTAND W1_R12_GELOEST = true
+KONTROLLPUNKT va09_R11a_R12_ohne_R7 gesichert (Raum abstellkammern, über Spielstand.speichern auf Platz 12)
+[ 2320.9] SAGT W1_SMAU_ZEL_0825 | ZEL: Hold on. Moderwort is up there, and he sneezes at flowers. I'm not going in without flowers.
+[ 2326.2] SAGT W1_SMAU_PIX_0826 | PIX: Flowers that make you sneeze. There's a whole bush of them in the enchanted forest. Just a thought.
+[ 2332.4] HINWEIS Schritt R7, Stufe 3 (pfote)
+[ 2332.4] SAGT W1_HINT_PIX_0730 | PIX: Talk to Waldemar about singing, follow him into the forest, hold the sock into the pollen. And promise him the end credits, it costs you nothing.
+## va9
+[ 2449.2] RAUM zauberwald (vorher bergwerk)
+[ 2469.6] RAUM trollbruecke (vorher zauberwald)
+[ 2497.2] OPTION [0290] „Would you sing for me?“ angeklickt bei (320,328)
+[ 2519.9] RAUM zauberwald (vorher trollbruecke)
+[ 2531.7] ZUSTAND W1_R07_GELOEST = true
+KONTROLLPUNKT va10_nach_R7 gesichert (Raum zauberwald, über Spielstand.speichern auf Platz 12)
+## va10
+[ 2606.9] RAUM bergwerk (vorher zauberwald)
+[ 2631.4] RAUM turmkeller (vorher bergwerk)
+[ 2644.2] RAUM abstellkammern (vorher turmkeller)
+[ 2659.3] RAUM thronsaal (vorher abstellkammern)
+KONTROLLPUNKT va11_thronsaal gesichert (Raum thronsaal, über Spielstand.speichern auf Platz 12)
+[ 2672.3] HINWEIS Schritt R10, Stufe 1 (pfote)
+[ 2672.3] SAGT W1_HINT_PIX_1010 | PIX: The goblins want light and a signature. Or a career. Grimtooth can be bought, just not with money.
+[ 2720.8] SAGT W1_THRO_MAX_0350 | MAX: Mo-Cuddles-Pudding-Teddy.
+[ 2730.7] ZUSTAND W1_R13_GELOEST = true
+[ 2749.1] RAUM dachboden (vorher thronsaal)
+# Variante B (Teil): ab w07 im selben Prozess, Brücke zuerst
+[ 3508.5] RAUM schmiede (vorher dorfplatz)
+[ 3524.0] SAGT SYS_PLA_MAX_0040 | MAX: I've asked all the fun questions. I'm saving the serious ones for emergencies.
+[ 3525.0] SAGT W1_ABS_SCH_0150 | SCH: I've told you everything. Now I forge. The goat bleats. That's the division of labour.
+FEHLER keine Optionen offen (LAGE frei)
+FEHLER keine Optionen offen (LAGE frei)
+FEHLER keine Optionen offen (LAGE frei)
+FEHLER keine Optionen offen (LAGE frei)
+FEHLER Objekt krug ist unsichtbar
+[ 3557.2] RAUM dorfplatz (vorher schmiede)
+[ 3606.0] RAUM trollbruecke (vorher dorfplatz)
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)
+FEHLER Objekt waldemar liegt außerhalb des Bildes (Bild-x 686 bis 713, y 60 bis 168; Kamera x=0). Erst hinlaufen: Klick auf den Boden am Bildrand.
+FEHLER keine Optionen offen (LAGE frei)
+FEHLER keine Optionen offen (LAGE frei)
+[ 3649.6] ZUSTAND W1_R03_GELOEST = true
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)
+[ 3686.8] ZUSTAND W1_R04_A_GELOEST = true
+[ 3765.3] ZUSTAND W1_R04_B_GELOEST = true
+FEHLER Objekt waldemar liegt außerhalb des Bildes (Bild-x 686 bis 713, y 60 bis 168; Kamera x=0). Erst hinlaufen: Klick auf den Boden am Bildrand.
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)
+FEHLER kein Objekt „ausgang_trollbruecke“ im Raum trollbruecke (Befehl objekte zeigt alle)
+FEHLER Objekt waldemar liegt außerhalb des Bildes (Bild-x 686 bis 713, y 60 bis 168; Kamera x=0). Erst hinlaufen: Klick auf den Boden am Bildrand.
+FEHLER keine Optionen offen (LAGE frei)
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)
+Figuren im Raum: … Waldemar bei Raum (700,168) … (Raumbreite 640)

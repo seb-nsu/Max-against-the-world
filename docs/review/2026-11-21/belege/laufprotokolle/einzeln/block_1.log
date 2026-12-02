@@ -1,0 +1,291 @@
+> stand holen prolog_ende
+KONTROLLPUNKT prolog_ende geladen
+[    3.6] ZUSTAND BESUCHT_wohnzimmer
+[    5.0] INVENTAR + thunfischdose (Max)
+[    5.0] INVENTAR + PixelFeld (Max)
+[    5.0] INVENTAR + reisetasche (Max)
+[    5.0] INVENTAR + notizbuch (Max)
+[    5.0] INVENTAR + opas_zettel (Max)
+[    5.0] ZUSTAND *
+[    5.0] GELADEN Platz 12
+[    7.7] RAUM dorfplatz (vorher -)
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum dorfplatz | Max (430,320) Skala 0.59 | Kamera x=110 | Hand: - | Dauer 0.4 s
+> klick @toadi
+ZIEL @toadi (Figur „Toadi“), Klickfläche im Bild x 599–620, y 243–300; gewinnt an 36 von 36 Probestellen
+KLICK (610,271) auf: toadi „Toadi“
+[   12.4] GESPRÄCH beginnt: Toadi
+[   12.5] ZUSTAND W1_ANK_NACHTRAG = false
+[   12.5] SAGT W1_ANK_TOA_0165 | TOA: He, Held! Warte! Du weißt ja noch gar nicht, wie man zum Turm kommt!
+[   12.9] SAGT W1_ANK_MAX_0161 | MAX: Und wie kommt man da hin? Am liebsten ohne viel Laufen.
+[   13.3] SAGT W1_ANK_TOA_0170 | TOA: Über die Trollbrücke, durch den Zauberwald, dann durchs Bergwerk. Ich weiß das so genau, weil ich dreimal umkehren musste.
+[   13.7] SAGT W1_ANK_MAX_0180 | MAX: Und wie komm ich an dem Troll vorbei? Ich frag nur, weil Trolle in Spielen immer ziemlich viele Lebenspunkte haben.
+[   14.2] SAGT W1_ANK_TOA_0190 | TOA: Mit Regeln. Der Troll liebt Regeln. Ich hatte keine dabei, nur Panik.
+[   14.6] SAGT W1_ANK_TOA_0200 | TOA: Vielleicht ist sie auch da oben im Luftschloss. Aber da kommt man nur mit einer Bohnenranke hin. Und wer hat schon eine Bohnenranke.
+LAGE menue | Raum dorfplatz | Max (691,300) Skala 0.53 | Kamera x=371 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 7.0 s
+> warte
+LAGE menue | Raum dorfplatz | Max (691,300) Skala 0.53 | Kamera x=371 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 0.4 s
+> option 0610
+[   16.0] OPTION [0610] „Ich muss weiter.“ angeklickt bei (316,347) nach 1 Rollschritten
+[   16.0] SAGT W1_DORF_MAX_0610 | MAX: Ich muss weiter.
+[   16.4] SAGT W1_DORF_TOA_0620 | TOA: Ich warte hier! Oder ich renne dir nach! Ich kann auch beides!
+[   16.8] GESPRÄCH endet: Toadi
+LAGE frei | Raum dorfplatz | Max (691,300) Skala 0.53 | Kamera x=371 | Hand: - | Dauer 1.4 s
+> tempo 4
+Tempo: 4.0
+> warte
+LAGE frei | Raum dorfplatz | Max (691,300) Skala 0.53 | Kamera x=371 | Hand: - | Dauer 1.0 s
+> klick @eimer
+ZIEL @eimer (Prop „Eimer“), Klickfläche im Bild x 534–559, y 233–260; gewinnt an 36 von 36 Probestellen
+KLICK (547,246) auf: eimer „Eimer“
+[   28.2] SAGT W1_DORF_MAX_0350 | MAX: Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt.
+[   29.2] INVENTAR + eimer (Max)
+LAGE frei | Raum dorfplatz | Max (905,276) Skala 0.44 | Kamera x=585 | Hand: - | Dauer 14.6 s
+> warte
+LAGE frei | Raum dorfplatz | Max (905,276) Skala 0.44 | Kamera x=585 | Hand: - | Dauer 1.0 s
+> klick @bestellzettel
+ZIEL @bestellzettel (Prop „Bestellzettel“), Klickfläche im Bild x 356–377, y 161–199; gewinnt an 36 von 36 Probestellen
+KLICK (367,180) auf: bestellzettel „Bestellzettel“
+[   42.5] SAGT W1_DORF_MAX_0170 | MAX: Ein Bestellzettel. Den nehm ich mit, man weiß ja nie, wann man mal dringend eine Lieferung braucht.
+[   43.5] INVENTAR + bestellzettel (Max)
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 13.4 s
+> warte
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 0.7 s
+> klick @steckbrief
+ZIEL @steckbrief (Prop „Moderworts Steckbrief“), Klickfläche im Bild x 325–352, y 160–199; gewinnt an 36 von 36 Probestellen
+KLICK (338,179) auf: steckbrief „Moderworts Steckbrief“
+[   55.6] SAGT W1_DORF_MAX_0210 | MAX: Den nehm ich mit. Als Lesezeichen, oder falls ich mal jemandem drohen muss.
+[   56.8] INVENTAR + steckbrief (Max)
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 12.2 s
+> warte
+LAGE frei | Raum dorfplatz | Max (962,250) Skala 0.36 | Kamera x=640 | Hand: - | Dauer 1.0 s
+> klick 10 300
+KLICK (10,300) auf: nichts (freie Fläche)
+[   61.2] LÄUFT zum Zeiger, Raumpunkt (650,300)
+LAGE frei | Raum dorfplatz | Max (649,299) Skala 0.53 | Kamera x=330 | Hand: - | Dauer 4.4 s
+> warte
+LAGE frei | Raum dorfplatz | Max (649,299) Skala 0.53 | Kamera x=330 | Hand: - | Dauer 1.1 s
+> klick 10 300
+KLICK (10,300) auf: nichts (freie Fläche)
+[   66.7] LÄUFT zum Zeiger, Raumpunkt (339,300)
+LAGE frei | Raum dorfplatz | Max (339,299) Skala 0.53 | Kamera x=20 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum dorfplatz | Max (339,299) Skala 0.53 | Kamera x=20 | Hand: - | Dauer 1.0 s
+> klick @taverne_von_aussen
+ZIEL @taverne_von_aussen (Ausgang „Taverne“), Klickfläche im Bild x 118–172, y 158–278; gewinnt an 36 von 36 Probestellen
+KLICK (145,218) auf: taverne_von_aussen „Taverne“
+[   80.9] ZUSTAND BESUCHT_taverne
+[   81.4] RAUM taverne (vorher dorfplatz)
+[   82.8] GESPEICHERT Platz 14
+[   82.8] SAGT W1_TAV_HUM_0010 | HUM: Willkommen im Pony-Express! Setz dich, trink was, mach's dir gemütlich. Nur fass Gerhard nicht an.
+[   84.6] SAGT W1_TAV_MAX_0020 | MAX: Wer ist Gerhard? Dein Sohn?
+[   85.5] SAGT W1_TAV_HUM_0030 | HUM: Das Schwert über dem Kamin. Das, was so glänzt. Er mag keine Fremden, und die meisten Bekannten mag er auch nicht.
+[   87.3] SAGT W1_TAV_NAR_0040 | NAR: Pixel springt in einem Satz auf den Dachbalken. Sein Porträt oben links beginnt zu blinken.
+[   98.9] ZUSTAND W1_WECHSEL_FREI = true
+[   98.9] SAGT W1_TAV_PIX_0050 | PIX: Max. Hier oben. Klick mich an, dann zeige ich dir die Welt einmal von oben, so wie sie gemeint ist.
+[  100.4] SAGT W1_TAV_PIX_0050_2 | PIX: Ich beiße nur manchmal. Und meistens nur Leute, die es verdient haben.
+[  102.2] SAGT W1_TAV_MAX_0060 | MAX: Er sitzt auf einem Balken und gibt von da oben Anweisungen. Genau so hat er sich sein Leben immer vorgestellt.
+[  103.8] SAGT W1_TAV_GOL_0070 | GOL: Pssst. Die Katze da oben soll leise sein. Der Vulkan hört zu.
+LAGE frei | Raum taverne | Max (600,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 35.4 s
+> warte
+LAGE frei | Raum taverne | Max (600,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @humbert
+ZIEL @humbert (Figur „Humbert“), Klickfläche im Bild x 129–170, y 66–232; gewinnt an 32 von 36 Probestellen (sonst: fischsuppe 4)
+KLICK (150,149) auf: humbert „Humbert“
+[  117.9] GESPRÄCH beginnt: Humbert
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 11.3 s
+> warte
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0620
+[  120.9] OPTION [0620] „Was ist mit der Katze?“ angeklickt bei (316,330)
+[  121.4] SAGT W1_TAV_MAX_0620 | MAX: Was ist mit der Katze?
+[  123.1] SAGT W1_TAV_HUM_0630 | HUM: Minka? Bewacht den Topf. Seit der Sache mit dem Barden. Der hat den Käse als Haargel benutzt.
+[  125.0] SAGT W1_TAV_MAX_0631 | MAX: Als Haargel?
+[  125.8] SAGT W1_TAV_HUM_0632 | HUM: Er wollte Locken. Er kam zwei Wochen nicht mehr durch die Tür, weil er überall kleben blieb.
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 8.0 s
+> warte
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.5 s
+> option 0640
+[  130.4] OPTION [0640] „Nichts weiter.“ angeklickt bei (320,311)
+[  130.8] SAGT W1_TAV_MAX_0640 | MAX: Nichts weiter.
+[  131.3] SAGT W1_TAV_HUM_0650 | HUM: Dann trink was. Oder guck Gerhard an. Das machen die meisten.
+[  132.9] GESPRÄCH endet: Humbert
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[  135.6] FIGUR jetzt Pixel
+[  135.6] ZUSTAND W1_TAVERNE_WECHSEL = 1
+[  135.6] SAGT W1_TAV_PIX_0080 | PIX: Endlich sitzt jemand mit Übersicht am Steuer. Von hier oben sieht man einfach alles.
+[  137.5] SAGT W1_TAV_PIX_0080_2 | PIX: Vor allem den Käse. Ich möchte betonen, dass ich ihn nur beobachte. Vorerst.
+LAGE frei | Raum taverne | Pixel (330,50) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 5.4 s
+> warte
+LAGE frei | Raum taverne | Pixel (330,50) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @huhn
+ZIEL @huhn (Figur „Huhn“), Klickfläche im Bild x 347–379, y 142–180; gewinnt an 28 von 36 Probestellen (sonst: ei 8)
+KLICK (363,161) auf: huhn „Huhn“
+[  150.1] SAGT W1_TAV_HUH_1460 | HUH: Gack gack. Gaack.
+[  153.5] SAGT W1_TAV_PIX_1470 | PIX: Sie heißt Berta. Sie legt, seit sie denken kann, und sie denkt nicht viel.
+[  153.9] SAGT W1_TAV_PIX_1470_2 | PIX: Sie steht nur für eins auf: schlechte Musik. Beim letzten Barden ist sie bis auf den Dachbalken geflohen.
+[  155.8] ZUSTAND W1_BERTA_MUSIK = true
+LAGE frei | Raum taverne | Pixel (335,215) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 15.5 s
+> warte
+LAGE frei | Raum taverne | Pixel (335,215) Skala 0.80 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @minka
+ZIEL @minka (Figur „Minka“), Klickfläche im Bild x 173–210, y 236–292; gewinnt an 36 von 36 Probestellen
+KLICK (192,264) auf: minka „Minka“
+[  166.4] SAGT W1_TAV_MIN_0940 | MIN: Miau?
+[  170.6] SAGT W1_TAV_PIX_0950 | PIX: Madame. Ihr Fell hat die Farbe von Sahne, die noch nie etwas Falsches getan hat.
+[  171.7] SAGT W1_TAV_MIN_0960 | MIN: Mrrr.
+[  172.5] SAGT W1_TAV_PIX_0970 | PIX: Draußen steht ein Stall. Zwei Kokosnüsse, ein Platz an der Sonne, kein Wirt.
+[  174.1] SAGT W1_TAV_PIX_0970_2 | PIX: Darf ich vorausgehen? Nein. Darf ich hinterhergehen? Unbedingt.
+[  175.9] SAGT W1_TAV_MIN_0980 | MIN: Miau.
+[  181.2] ZUSTAND W1_R01_A_GELOEST = true
+[  181.2] SAGT W1_TAV_MAX_0990 | MAX: Ich versteh nur Miau, aber das war ein sehr überzeugtes Miau.
+[  182.7] SAGT W1_TAV_PIX_1000 | PIX: Sie sitzt jetzt im Stall und bewundert die Kokosnüsse. Sie hält sie für Pferde, und ich habe nicht widersprochen.
+LAGE frei | Raum taverne | Pixel (185,292) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 27.3 s
+> warte
+LAGE frei | Raum taverne | Pixel (185,292) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> portraet max
+KLICK Porträt max (28,28)
+[  187.6] FIGUR jetzt Max
+[  187.6] ZUSTAND W1_TAVERNE_WECHSEL = 2
+[  187.6] SAGT W1_TAV_MAX_0090 | MAX: Und zurück zu dem, der Taschen hat und nicht auf Balken schläft.
+LAGE frei | Raum taverne | Max (230,292) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum taverne | Max (230,292) Skala 0.91 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @gollo
+ZIEL @gollo (Figur „Gollo“), Klickfläche im Bild x 264–299, y 136–264; gewinnt an 36 von 36 Probestellen
+KLICK (282,200) auf: gollo „Gollo“
+[  198.7] GESPRÄCH beginnt: Gollo
+LAGE menue | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 8.4 s
+> warte
+LAGE menue | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.3 s
+> option 0750
+[  203.3] OPTION [0750] „Du spielst gern Rätselspiele?“ angeklickt bei (316,338)
+[  203.7] SAGT W1_TAV_MAX_0750 | MAX: Du spielst gern Rätselspiele?
+[  205.6] SAGT W1_TAV_GOL_0760 | GOL: Rätsel! Ja! Ich gewinne immer! Was hat einen Hals und keinen Kopf, einen Bauch und keinen Hunger?
+[  207.4] SAGT W1_TAV_MAX_0770 | MAX: Eine Flasche. Das steht in jedem Rätselbuch auf der ersten Seite.
+[  209.4] SAGT W1_TAV_GOL_0780 | GOL: Siehst du! Alle wissen alles! Ich verliere nur, wenn jemand etwas fragt, das niemand wissen kann. Und das passiert nie.
+LAGE menue | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 10.3 s
+> warte
+LAGE menue | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 0790
+[  215.6] OPTION [0790] „Tschüss, Gollo.“ angeklickt bei (320,311)
+[  216.2] SAGT W1_TAV_MAX_0790 | MAX: Tschüss, Gollo.
+[  217.4] SAGT W1_TAV_GOL_0800 | GOL: Geh nur. Alle gehen. Der Ring bleibt. Der Ring bleibt immer.
+[  220.5] GESPRÄCH endet: Gollo
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 8.2 s
+> warte
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> klick @humbert
+ZIEL @humbert (Figur „Humbert“), Klickfläche im Bild x 129–170, y 66–232; gewinnt an 32 von 36 Probestellen (sonst: fischsuppe 4)
+KLICK (150,149) auf: humbert „Humbert“
+[  239.1] GESPRÄCH beginnt: Humbert
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 15.6 s
+> warte
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 2.1 s
+> option 0570
+[  243.9] OPTION [0570] „Habt ihr Wein?“ angeklickt bei (316,338)
+[  244.4] SAGT W1_TAV_MAX_0570 | MAX: Habt ihr Wein?
+[  245.2] SAGT W1_TAV_HUM_0580 | HUM: Hauswein, Hauswein rot, Hauswein noch röter. Auf der Karte steht noch der Jahrgang Schicksalsberg.
+[  247.6] SAGT W1_TAV_HUM_0580_2 | HUM: Den hat noch nie jemand bestellt. Liegt ganz hinten im Keller, hinter den Rüben.
+[  251.1] SAGT W1_TAV_MAX_0581 | MAX: Hinter den Rüben. Das klingt nach einem längeren Ausflug.
+[  253.9] SAGT W1_TAV_HUM_0582 | HUM: Eine halbe Stunde, wenn die Rüben friedlich sind. Sonst länger.
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 16.0 s
+> warte
+LAGE menue | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.5 s
+> option 0590
+[  262.4] OPTION [0590] „Dann nehm ich den Schicksalsberg.“ angeklickt bei (320,311)
+[  263.3] SAGT W1_TAV_MAX_0590 | MAX: Dann nehm ich den Schicksalsberg.
+[  266.0] SAGT W1_TAV_HUM_0600 | HUM: Den Schicksalsberg. Wirklich? Jetzt? … Gut. Das dauert. Fass nichts an. Vor allem nicht Gerhard.
+[  271.0] ZUSTAND W1_R01_B_GELOEST = true
+[  271.0] ZUSTAND W1_TAV_KEINER_GUCKT = true
+[  271.0] SAGT W1_TAV_PIX_1105 | PIX: Madame ist draußen, der Wirt ist im Keller. Jetzt guckt keiner mehr.
+[  273.4] SAGT W1_TAV_PIX_1105_2 | PIX: Außer Gollo. Und sein Ring, sagt er.
+[  276.1] GESPRÄCH endet: Humbert
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 16.4 s
+> warte
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 2.2 s
+> klick inv:thunfischdose
+GEGENSTAND thunfischdose „Thunfischdose“ in der Leiste bei (165,24)
+KLICK (165,24) auf: dachbalken „Dachbalken“, Oberfläche Gegenstand Thunfischdose
+LAGE frei | Raum taverne | Max (203,299) Skala 0.92 | Kamera x=0 | Hand: thunfischdose | Dauer 4.3 s
+> klick @gollo
+ZIEL @gollo (Figur „Gollo“), Klickfläche im Bild x 264–299, y 136–264; gewinnt an 36 von 36 Probestellen
+KLICK (282,200) auf: gollo „Gollo“
+[  295.7] SAGT W1_TAV_MAX_1120 | MAX: Gollo. Ich hab ein Rätsel für dich: Was hab ich in meiner Tasche?
+[  298.3] SAGT W1_TAV_GOL_1130 | GOL: Das ist keine Frage! Das ist … gemein. Ich rate. Dreimal. Das sind die Regeln.
+[  300.9] SAGT W1_TAV_GOL_1140 | GOL: Ein Ring?
+[  301.8] SAGT W1_TAV_MAX_1150 | MAX: Nein.
+[  303.0] SAGT W1_TAV_GOL_1160 | GOL: Ein zweiter Ring? Ein besserer?
+[  304.5] SAGT W1_TAV_MAX_1170 | MAX: Auch nicht.
+[  305.8] SAGT W1_TAV_GOL_1180 | GOL: Hände! Du hast Hände in der Tasche! Das zählt!
+[  307.4] SAGT W1_TAV_MAX_1190 | MAX: Eine leere Dose Thunfisch. Früher in Lake.
+[  309.0] SAGT W1_TAV_PIX_1200 | PIX: Barbarisch. Aber zielführend.
+[  310.7] SAGT W1_TAV_GOL_1210 | GOL: Niemand hat eine Dose Thunfisch! Das kann man nicht wissen! Das ist Betrug!
+[  313.6] SAGT W1_TAV_GOL_1210_2 | GOL: Ich liebe es. Ich habe verloren. Endlich.
+[  316.7] SAGT W1_TAV_GOL_1220 | GOL: Er ist weg. Ich fühle mich … leicht. Hier, meine letzte Goldmünze. Ich brauche nichts mehr. Nur Schlaf. Jahrelang.
+[  318.5] INVENTAR + goldmuenze (Max)
+[  321.0] SAGT W1_TAV_MAX_1230 | MAX: Ein Ring im Käse. Ab jetzt ist das Fondue verflucht. Oder gewürzt, je nachdem, wen man fragt.
+[  323.5] SAGT W1_TAV_NAR_1240 | NAR: Humbert kommt staubig und ohne Flasche aus dem Keller.
+[  327.4] ZUSTAND W1_R01_C_GELOEST = true
+[  327.4] SAGT W1_TAV_HUM_1250 | HUM: Da war nur ein Etikett. Da war nie ein Wein. Dreihundert Jahre lang ein Etikett.
+[  330.1] SAGT W1_TAV_HUM_1260 | HUM: Moment. Was ist in meinem Topf?
+[  331.7] SAGT W1_TAV_HUM_1270 | HUM: … Das schmeckt nach Macht. Und nach Gruyère. Das ist der beste Käse meines Lebens.
+[  334.6] SAGT W1_TAV_HUM_1280 | HUM: Nimm ein Schälchen für den Weg. Und sag es niemandem, sonst kommen die Elfen und wollen Reservierungen.
+[  337.2] INVENTAR + kaesefondue (Max)
+[  339.5] SAGT W1_TAV_MAX_1290 | MAX: Käsefondue zum Mitnehmen. Ich wusste gar nicht, dass das geht.
+[  341.6] SAGT W1_TAV_PIX_1300 | PIX: Gib. Her. Ein Pfötchen voll, mehr verlange ich nicht.
+[  343.7] SAGT W1_TAV_PIX_1300_2 | PIX: Ich habe die Katze weggelockt, unter Einsatz meines Herzens, und daraus ergibt sich ein Anspruch.
+[  346.1] SAGT W1_TAV_MAX_1310 | MAX: Nein. Das brauchen wir bestimmt noch.
+[  347.6] SAGT W1_TAV_PIX_1320 | PIX: Du weißt doch noch gar nicht, wofür.
+[  348.9] SAGT W1_TAV_MAX_1330 | MAX: In Serien braucht man irgendwann alles. Vor allem das, was man vorher weggefuttert hat.
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 69.1 s
+> warte
+LAGE frei | Raum taverne | Max (247,264) Skala 0.87 | Kamera x=0 | Hand: - | Dauer 2.3 s
+> stand sichern l01_nach_R1
+KONTROLLPUNKT l01_nach_R1 gesichert (Raum taverne, über Spielstand.speichern auf Platz 12)
+> klick @laute_mit_muenzbecher
+ZIEL @laute_mit_muenzbecher (Hotspot „Laute“), Klickfläche im Bild x 300–334, y 174–232; gewinnt an 36 von 36 Probestellen
+KLICK (317,203) auf: laute_mit_muenzbecher „Laute“
+[  369.3] SAGT W1_TAV_MAX_1580 | MAX: Für Berta. Ein Lied, so schief, dass sich die Laute schämt.
+[  371.2] SAGT W1_TAV_NAR_1590 | NAR: Max schrammelt. Die Laute jault. Berta flattert empört auf den Dachbalken.
+[  378.6] ZUSTAND W1_BERTA_WEG = true
+[  378.6] SAGT W1_TAV_HUH_1600 | HUH: GAAACK!
+[  379.3] SAGT W1_TAV_PIX_1605 | PIX: Das war furchtbar.
+[  380.9] SAGT W1_TAV_PIX_1605_2 | PIX: Berta fand es auch furchtbar, und sonst hat Berta nur zu Körnern eine Meinung.
+LAGE frei | Raum taverne | Max (290,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 28.6 s
+> warte
+LAGE frei | Raum taverne | Max (290,250) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> klick @ziegenfell_vorleger
+ZIEL @ziegenfell_vorleger (Prop „Ziegenfell-Vorleger“), Klickfläche im Bild x 424–596, y 231–280; gewinnt an 36 von 36 Probestellen
+KLICK (510,255) auf: ziegenfell_vorleger „Ziegenfell-Vorleger“
+[  401.6] SAGT W1_TAV_MAX_1410 | MAX: Den nehm ich mit. Humbert sieht's nicht, der poliert.
+[  403.2] SAGT W1_TAV_PIX_1420 | PIX: Du nimmst einen Teppich mit. Ich will nicht wissen, warum.
+[  405.2] SAGT W1_TAV_PIX_1420_2 | PIX: Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne.
+[  408.1] INVENTAR + ziegenfell_vorleger (Max)
+LAGE frei | Raum taverne | Max (510,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 24.6 s
+> warte
+LAGE frei | Raum taverne | Max (510,300) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick @ei
+ZIEL @ei (Prop „Ei“), Klickfläche im Bild x 362–382, y 162–182; gewinnt an 36 von 36 Probestellen
+KLICK (372,172) auf: ei „Ei“
+[  427.0] SAGT W1_TAV_MAX_1430 | MAX: Ein Ei, noch warm. Berta zetert vom Dachbalken. Ich hab's verdient.
+[  429.0] SAGT W1_TAV_HUH_1440 | HUH: Gaaack.
+[  430.2] SAGT W1_TAV_PIX_1450 | PIX: Ein Ei. Weich gekocht. Zum Frühstück. Das kommt auf meine Liste.
+[  433.1] SAGT W1_TAV_PIX_1450_2 | PIX: Nicht dieses hier, wohlgemerkt, sondern ein eigenes. Ich teile meine Eier nicht mit Kesseln.
+[  435.6] INVENTAR + ei (Max)
+LAGE frei | Raum taverne | Max (362,239) Skala 0.84 | Kamera x=0 | Hand: - | Dauer 25.6 s
+> warte
+LAGE frei | Raum taverne | Max (362,239) Skala 0.84 | Kamera x=0 | Hand: - | Dauer 2.6 s
+> klick @ausgang_dorfplatz
+ZIEL @ausgang_dorfplatz (Ausgang „Dorfplatz Unterbrösel“), Klickfläche im Bild x 590–640, y 70–230; gewinnt an 36 von 36 Probestellen
+KLICK (615,150) auf: ausgang_dorfplatz „Dorfplatz Unterbrösel“
+[  457.2] RAUM dorfplatz (vorher taverne)
+[  458.7] GESPEICHERT Platz 15
+LAGE frei | Raum dorfplatz | Max (165,300) Skala 0.53 | Kamera x=0 | Hand: - | Dauer 18.1 s
+> warte
+LAGE frei | Raum dorfplatz | Max (165,300) Skala 0.53 | Kamera x=0 | Hand: - | Dauer 1.8 s

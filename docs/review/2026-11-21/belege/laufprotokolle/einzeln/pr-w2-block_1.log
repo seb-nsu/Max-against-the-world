@@ -1,0 +1,112 @@
+> stand holen welt1_ende
+KONTROLLPUNKT welt1_ende geladen
+[    1.8] ZUSTAND BESUCHT_wohnzimmer
+[    3.2] INVENTAR + thunfischdose (Max)
+[    3.2] INVENTAR + PixelFeld (Max)
+[    3.2] INVENTAR + notizbuch (Max)
+[    3.2] INVENTAR + socke (Max)
+[    3.2] INVENTAR + kochloeffel (Max)
+[    3.2] INVENTAR + dosenoeffner (Max)
+[    3.2] INVENTAR + handy (Max)
+[    3.2] INVENTAR + kaugummi (Max)
+[    3.2] INVENTAR + kugelschreiber (Max)
+[    3.2] ZUSTAND *
+[    3.2] GELADEN Platz 12
+[    5.8] RAUM nil_delta (vorher -)
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum nil_delta | Max (400,310) Skala 0.93 | Kamera x=80 | Hand: - | Dauer 0.4 s
+> klick @faehrmann
+ZIEL @faehrmann (Figur „Fährmann“), Klickfläche im Bild x 132–177, y 121–302; gewinnt an 36 von 36 Probestellen
+KLICK (155,211) auf: faehrmann „Fährmann“
+[    9.7] GESPRÄCH beginnt: Faehrmann
+[    9.7] SAGT W2_NIL_MAX_0250 | MAX: Ich würde gern mitfahren.
+[   10.2] SAGT W2_NIL_FAE_0260 | FAE: Ein Obolus. Eine Münze. Unter die Zunge oder in die Hand. Die Zunge ist mir lieber, dann redet keiner.
+[   10.9] SAGT W2_NIL_MAX_0270 | MAX: Ich hab einen Kaugummi und ein Handy. Das stirbt bei drei Prozent. Es hat drei Prozent.
+[   11.5] SAGT W2_NIL_FAE_0280 | FAE: Der Fluss nimmt keine Kaugummis. Der Fluss nimmt Münzen, seit viertausend Jahren, und zwar ohne Preiserhöhung.
+[   11.9] ZUSTAND W2_BAUSTEINE = ["stirbt"]
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 5.8 s
+> warte
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 0.4 s
+> option 0360
+[   13.0] OPTION [0360] „Dann warte ich halt.“ angeklickt bei (316,348) nach 1 Rollschritten
+[   13.1] SAGT W2_NIL_MAX_0360 | MAX: Dann warte ich halt.
+[   13.6] SAGT W2_NIL_FAE_0370 | FAE: Der Fluss wartet mit dir. Der Fluss hat Zeit, mehr als jeder andere hier.
+[   14.2] GESPRÄCH endet: Faehrmann
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> tempo 4
+Tempo: 4.0
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.1 s
+> portraet pixel
+KLICK Porträt pixel (80,28)
+[   16.2] FIGUR jetzt Pixel
+LAGE frei | Raum nil_delta | Pixel (330,302) Skala 0.92 | Kamera x=11 | Hand: - | Dauer 2.3 s
+> warte
+LAGE frei | Raum nil_delta | Pixel (330,302) Skala 0.92 | Kamera x=11 | Hand: - | Dauer 1.7 s
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x -10–149, y 205–280; gewinnt an 26 von 31 Probestellen (sonst: faehrtafel 5)
+KLICK (69,242) auf: faehre „Fähre“
+[   27.8] SAGT W2_NIL_MAX_0400 | MAX: Dann nimm halt Pixel als Fahrkarte.
+[   29.3] SAGT W2_NIL_FAE_0410 | FAE: Das Krokodil verneigt sich. Das Krokodil hat sich noch nie verneigt, nicht ein einziges Mal, nicht mal vor mir.
+[   31.1] SAGT W2_NIL_FAE_0420 | FAE: Ein Gott. Ein echter Katzengott, auf meiner Fähre. Götter fahren bei mir frei, und ihre Diener selbstverständlich auch.
+[   33.3] SAGT W2_NIL_MAX_0430 | MAX: Moment. Diener?
+[   34.3] SAGT W2_NIL_PIX_0440 | PIX: Heiliger Diener, wenn ich bitten darf. Wenn wir das schon machen, dann machen wir es richtig.
+[   36.4] SAGT W2_NIL_PIX_0440_2 | PIX: Du trägst ab sofort mein Kissen. Es gibt zwar noch kein Kissen, aber das ist ein Problem,
+[   38.7] SAGT W2_NIL_PIX_0440_3 | PIX: das ein guter Diener ganz von selbst löst, ohne dass man ihn darauf hinweisen muss.
+[   40.7] SAGT W2_NIL_MAX_0450 | MAX: Ich bin jetzt offiziell das Zubehör eines Katers. Das schreib ich ganz bestimmt nicht in meinen Lebenslauf.
+[   42.9] SAGT W2_NIL_FAE_0460 | FAE: Wohin soll's gehen, Erhabener? Und du, Diener, setzt dich bitte nach hinten.
+[   45.4] ZUSTAND W2_R01_GELOEST = true
+[   45.4] FIGUR jetzt Max
+[   45.4] ZUSTAND W2_FLUSSKARTE_OFFEN = true
+[   45.4] SAGT W2_FAHR_PIX_0020 | PIX: Flussaufwärts wird alles jünger, sagt die Karte. Ich bleibe trotzdem genau so, wie ich bin.
+[   47.6] SAGT W2_FAHR_PIX_0020_2 | PIX: Man verbessert nichts, was bereits vollkommen ist. Das gilt für Thunfisch und für mich.
+[   49.8] SAGT W2_FAHR_MAX_0010 | MAX: Drei Haltestellen, eine Linie, kein Umsteigen. Ehrlich, das ist der beste Nahverkehr, den ich je gesehen habe.
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 34.8 s
+> warte
+LAGE menue | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.8 s
+> option "Doch nicht"
+[   57.9] OPTION [2] „Doch nicht“ angeklickt bei (316,347) nach 2 Rollschritten
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 2.0 s
+> rklick inv:handy
+GEGENSTAND handy „Handy“ in der Leiste bei (360,24)
+RKLICK (360,24) auf: Oberfläche Gegenstand Handy
+[   64.0] SAGT W2_INV_MAX_0010 | MAX: Drei Prozent. Es klingelt noch, falls mich jemand erreichen will. Will bloß keiner, weil hier seit viertausend Jahren kein Netz ist.
+[   66.6] SAGT W2_INV_MAX_0020 | MAX: Die Taschenlampe geht noch, einmal und kurz. Danach ist das Handy ein sehr teurer Stein.
+[   69.7] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt"]
+[   69.7] ZUSTAND W2_BAUSTEINE = ["stirbt", "klingelt", "leuchtet"]
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 10.0 s
+> warte
+LAGE frei | Raum nil_delta | Max (285,302) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick 620 320
+KLICK (620,320) auf: nichts (freie Fläche)
+[   74.0] LÄUFT zum Zeiger, Raumpunkt (620,320)
+LAGE frei | Raum nil_delta | Max (620,320) Skala 0.95 | Kamera x=300 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum nil_delta | Max (620,320) Skala 0.95 | Kamera x=300 | Hand: - | Dauer 1.5 s
+> klick 620 320
+KLICK (620,320) auf: nichts (freie Fläche)
+[   79.5] LÄUFT zum Zeiger, Raumpunkt (920,320)
+LAGE frei | Raum nil_delta | Max (920,320) Skala 0.95 | Kamera x=600 | Hand: - | Dauer 4.1 s
+> warte
+LAGE frei | Raum nil_delta | Max (920,320) Skala 0.95 | Kamera x=600 | Hand: - | Dauer 1.4 s
+> klick @sandweg
+ZIEL @sandweg (Ausgang „Sandweg“), Klickfläche im Bild x 630–680, y 250–356; gewinnt an 5 von 5 Probestellen
+KLICK (633,260) auf: sandweg „Sandweg“
+[   90.2] ZUSTAND BESUCHT_thronsaal_ramses
+[   90.7] RAUM thronsaal_ramses (vorher nil_delta)
+[   91.8] GESPEICHERT Platz 14
+[   91.8] ZUSTAND W2_BESUCHT_THRONSAAL_RAMSES = true
+[   91.8] SAGT W2_THRO_MAX_0010 | MAX: Ein Thron, drei Stufen und ein Mann mit zwei Zeptern. Der kann sich nicht mal entscheiden, welche Hand er benutzt.
+[   94.0] SAGT W2_THRO_RAM_0020 | RAM: Wer ist das? Ein Besucher? Oder ein Bittsteller? Oder … etwa beides? Oh nein. Das ist zu viel.
+[   96.2] SAGT W2_THRO_HOF_0030 | HOF: Fsssch.
+[   97.4] SAGT W2_THRO_PIX_0040 | PIX: Da liegt eine Katze auf einem Kissen. Auf MEINEM Kissen.
+[   99.5] SAGT W2_THRO_PIX_0040_2 | PIX: Ich habe dieses Kissen bis eben noch nie gesehen, aber ich weiß, dass es meins ist. Das spürt man.
+[  101.9] SAGT W2_THRO_SCH_0050 | SCH: Der Pharao empfängt nur schriftlich, in Hieroglyphen. Alles andere liest er nicht, also kann er nicht, also will er nicht.
+[  104.3] SAGT W2_THRO_SCH_0050_2 | SCH: Das hab ich jetzt nicht gesagt.
+[  105.4] SAGT W2_THRO_MAX_0060 | MAX: Ein Pharao, der nur Bilder liest, und ein Kater, der Eintritt verlangt. Das wird ein langer Nachmittag.
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 25.0 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (60,320) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.6 s

@@ -1,0 +1,346 @@
+> knopf Verstanden
+KLICK Knopf „Verstanden“ bei (482,259)
+LAGE hauptmenue | Raum - | - | Kamera x=0 | Hand: - | Dauer 0.6 s
+> stand holen c_08u_leonidas_hermes_befragt
+KONTROLLPUNKT c_08u_leonidas_hermes_befragt geladen
+[    2.7] ZUSTAND BESUCHT_wohnzimmer
+[    4.1] INVENTAR + thunfischdose (Max)
+[    4.1] INVENTAR + PixelFeld (Max)
+[    4.1] INVENTAR + notizbuch (Max)
+[    4.1] INVENTAR + socke (Max)
+[    4.1] INVENTAR + kochloeffel (Max)
+[    4.1] INVENTAR + dosenoeffner (Max)
+[    4.1] INVENTAR + handy (Max)
+[    4.1] INVENTAR + olivenoel (Max)
+[    4.1] INVENTAR + schriftrolle (Max)
+[    4.1] INVENTAR + startpass (Max)
+[    4.1] INVENTAR + messbecher (Max)
+[    4.1] INVENTAR + schallplatte (Max)
+[    4.1] INVENTAR + wurfscheibe (Max)
+[    4.1] ZUSTAND *
+[    4.1] GELADEN Platz 12
+[    6.9] RAUM stadion (vorher -)
+LAGE frei | Raum stadion | Max (470,292) Skala 0.91 | Kamera x=150 | Hand: - | Dauer 0.0 s
+> warte
+LAGE frei | Raum stadion | Max (470,292) Skala 0.91 | Kamera x=150 | Hand: - | Dauer 0.5 s
+> status
+LAGE frei | Raum stadion | Max (470,292) Skala 0.91 | Kamera x=150 | Hand: -
+Abschnitt welt-2 | Spielzeit 13336 s | Sprache de | Textmodus klick | Tempo 1.0
+Figuren im Raum: Hermes bei Raum (420,292) Bild-x 269, Skala 0.91; Leonidas bei Raum (960,300) Bild-x 809, Skala 0.92; Max bei Raum (470,292) Bild-x 320, Skala 0.91; Pixel bei Raum (515,292) Bild-x 365, Skala 0.91; Schildkroete bei Raum (750,322) Bild-x 599, Skala 0.95
+Raumbreite 1280 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R6a, R7, R10a
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_GOBLIN_LICHT, W1_GRIMMZAHN_FOLGT, W1_KESSEL_EI, W1_KESSEL_MILCH, W1_KESSEL_PILZ, W1_KREUZUNG_1, W1_KREUZUNG_2, W1_KREUZUNG_3, W1_MAKLERIN_FREI, W1_MELK_SCHWUR, W1_MOD_GENIEST, W1_MOD_KAESE, W1_PASSWORT_MO, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R06_A_GELOEST, W1_R06_B_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_R09_GELOEST, W1_R10_B_GELOEST, W1_R11_A_GELOEST, W1_R11_B_GELOEST, W1_R12_FACKELN, W1_R12_GELOEST, W1_R12_KRONLEUCHTER, W1_R12_SCHWERTER, W1_R13_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZELDINA_FOLGT, W1_ZIEGE_FOLGT, W2_ANKUNFT, W2_AUDIENZ, W2_BARREN_GEMESSEN, W2_BESUCHT_AGORA, W2_BESUCHT_PALASTKUECHE, W2_BESUCHT_STADION, W2_BESUCHT_STARTBUERO, W2_BESUCHT_THRONSAAL_RAMSES, W2_BESUCHT_WERKSTATT, W2_CICERO_FORDERUNG, W2_DUELL, W2_DUELL_GEFOLGE, W2_DUELL_OPFER, W2_DUELL_WUNDER, W2_FAHRT_AUFWAERTS, W2_FAHRT_OLYMPIA, W2_FAHRT_SYRAKUS, W2_FLUSSKARTE_OFFEN, W2_FLUSSKARTE_ZWEITES, W2_HEBEL_BESTLEISTUNG, W2_HERMES_IM_BUERO, W2_KRONE_GEMESSEN, W2_LAUF_BESTLEISTUNG, W2_LAUF_GEOELT, W2_R01_GELOEST, W2_R02_A_GELOEST, W2_R02_B_GELOEST, W2_R03_A_GELOEST, W2_R03_B_GELOEST, W2_R04_GELOEST, W2_R05_GELOEST, W2_R08_GELOEST, W2_R09_GELOEST, W2_SANDALEN_GEOELT, W2_SOBEK_FOLGT, W2_TAG1_GELOEST, W2_VERHOERT_HERMES, W2_VERHOERT_LEONIDAS, W2_WECHSEL_FREI, W2_ZEITLOS_HANDY, W2_ZEITLOS_OLIVENOEL, W2_ZEITLOS_THUNFISCHDOSE, ZS1_EI_ABGEGEBEN, ZS1_GEPACKT
+Werte: EINKAUFSLISTE=1, FUNDKISTE=["Reisetasche", "Eimer", "ZiegenfellVorleger", "Zeugnis"], TASCHE=["Socke", "Dosenoeffner"], W1_EIMER=leer, W1_FLASCHE=0, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_SCHNUPPER=2, W1_TAVERNE_WECHSEL=2, W2_BAUSTEINE=["stirbt", "klingelt", "leuchtet", "sonne", "schreibt"], W2_FAEHRE_STEG=faehrsteg_olympia, W2_FAHRTEN=3, W2_FLADEN=mit Kruste, W2_GETAUCHT=goldbarren, W2_KONTER=[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], W2_KORB=[], W2_RUNDSCHREIBEN=mit Kugelschreiber, ZWISCHENSPIEL=1
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (98,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (137,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (176,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (215,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (254,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (293,24) 36x36
+  inv:handy  „Handy“  bei (332,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (371,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (410,24) 36x36
+  inv:startpass  „Startpass“  bei (449,24) 36x36
+  inv:messbecher  „Messbecher“  bei (488,24) 36x36
+  inv:schallplatte  „Schallplatte“  bei (527,24) 36x36
+  inv:wurfscheibe  „Wurfscheibe“  bei (566,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, olivenoel, schriftrolle, startpass, messbecher, schallplatte, wurfscheibe
+  Besitz Pixel: -
+  In der Hand: -
+> tempo 4
+Tempo: 4.0
+> klick 630 300
+KLICK (630,300) auf: laufbahn „Laufbahn“
+[   19.0] LÄUFT zum Zeiger, Raumpunkt (780,300)
+LAGE frei | Raum stadion | Max (780,300) Skala 0.92 | Kamera x=460 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum stadion | Max (780,300) Skala 0.92 | Kamera x=460 | Hand: - | Dauer 1.5 s
+> klick 630 300
+KLICK (630,300) auf: nichts (freie Fläche)
+[   24.1] LÄUFT zum Zeiger, Raumpunkt (1090,300)
+LAGE frei | Raum stadion | Max (1090,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum stadion | Max (1090,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.4 s
+> klick 630 300
+KLICK (630,300) auf: nichts (freie Fläche)
+[   29.3] LÄUFT zum Zeiger, Raumpunkt (1270,300)
+LAGE frei | Raum stadion | Max (1270,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 2.8 s
+> warte
+LAGE frei | Raum stadion | Max (1270,300) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> klick @ausgang_agora
+ZIEL @ausgang_agora (Ausgang „Agora“), Klickfläche im Bild x 590–640, y 140–280; gewinnt an 31 von 36 Probestellen (sonst: pixel 5)
+KLICK (615,210) auf: ausgang_agora „Agora“
+[   42.1] RAUM agora (vorher stadion)
+[   43.4] GESPEICHERT Platz 14
+[   43.4] ZUSTAND W2_SANDALE_GESEHEN = true
+[   43.4] SAGT W2_SAND_TOU_0020 | TOU: Die Sandale! Ein Zeichen! Folgt der Sandale!
+[   45.4] SAGT W2_SAND_GRI_0030 | GRI: Nein, der Schuh! Folgt dem Schuh! Es ist ein Schuh!
+[   47.1] SAGT W2_SAND_TOU_0040 | TOU: Es ist eine Sandale! Ketzer!
+[   48.9] SAGT W2_SAND_PIX_0050 | PIX: Sie streiten über das richtige Wort für Schuh.
+[   50.6] SAGT W2_SAND_PIX_0050_2 | PIX: Ich muss gestehen, dass ich Menschen noch nie so gut verstanden habe wie in diesem Augenblick.
+LAGE frei | Raum agora | Max (120,310) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 21.0 s
+> warte
+LAGE frei | Raum agora | Max (120,310) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> warte 2
+LAGE frei | Raum agora | Max (120,310) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 3.4 s
+> warte
+LAGE frei | Raum agora | Max (120,310) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[   60.7] LÄUFT zum Zeiger, Raumpunkt (630,320)
+LAGE frei | Raum agora | Max (630,320) Skala 0.94 | Kamera x=310 | Hand: - | Dauer 5.5 s
+> warte
+LAGE frei | Raum agora | Max (630,320) Skala 0.94 | Kamera x=310 | Hand: - | Dauer 1.5 s
+> klick @tiro
+ZIEL @tiro (Figur „Tiro“), Klickfläche im Bild x 510–549, y 140–300; gewinnt an 36 von 36 Probestellen
+KLICK (529,220) auf: tiro „Tiro“
+[   75.1] ZUSTAND W2_VERHOERT_TIRO = true
+[   75.1] SAGT W2_DISK_MAX_0120 | MAX: Tiro, wo warst du heute Nacht?
+[   79.0] SAGT W2_DISK_TIR_0130 | TIR: Ich war heute Nacht nicht im Stadion.
+[   80.1] SAGT W2_DISK_TIR_0140 | TIR: Hermes war es nicht. Der war zu spät, wie immer.
+LAGE frei | Raum agora | Max (630,320) Skala 0.94 | Kamera x=310 | Hand: - | Dauer 16.7 s
+> warte
+LAGE frei | Raum agora | Max (630,320) Skala 0.94 | Kamera x=310 | Hand: - | Dauer 1.7 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[   86.2] LÄUFT zum Zeiger, Raumpunkt (940,320)
+LAGE frei | Raum agora | Max (940,320) Skala 0.94 | Kamera x=620 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum agora | Max (940,320) Skala 0.94 | Kamera x=620 | Hand: - | Dauer 1.9 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[   91.8] LÄUFT zum Zeiger, Raumpunkt (1250,320)
+LAGE frei | Raum agora | Max (1250,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.8 s
+> warte
+LAGE frei | Raum agora | Max (1250,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.4 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[   96.9] LÄUFT zum Zeiger, Raumpunkt (1270,320)
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 2.2 s
+> warte
+LAGE frei | Raum agora | Max (1270,320) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.6 s
+> klick @weg_zum_faehrsteg
+ZIEL @weg_zum_faehrsteg (Ausgang „Weg zum Fährsteg“), Klickfläche im Bild x 590–640, y 180–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,230) auf: weg_zum_faehrsteg „Weg zum Fährsteg“
+[  110.5] RAUM faehrsteg_olympia (vorher agora)
+[  111.6] GESPEICHERT Platz 15
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 12.7 s
+> warte
+LAGE frei | Raum faehrsteg_olympia | Max (590,310) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> tempo 1
+Tempo: 1.0
+> klick @faehre
+ZIEL @faehre (Hotspot „Fähre“), Klickfläche im Bild x 0–100, y 240–300; gewinnt an 20 von 36 Probestellen (sonst: faehrmann 16)
+KLICK (7,246) auf: faehre „Fähre“
+LAGE menue | Raum faehrsteg_olympia | Max (89,299) Skala 0.91 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 5.9 s
+> optionen
+Optionen (Auswahl):
+  1  [0]  „Nil-Delta“
+  2  [1]  „Hafen Syrakus“
+  3  [2] (erst nach Rollen sichtbar)  „Doch nicht“
+> foto d_olympia_faehrmann_30
+FOTO /home/user/lauf/pr-w2-d/fotos/d_olympia_faehrmann_30.png (640x360)
+> option "Hafen Syrakus"
+[  127.1] OPTION [1] „Hafen Syrakus“ angeklickt bei (316,338)
+[  130.3] SAGT W2_FAHR_FAE_0030 | FAE: Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel.
+[  130.7] SAGT W2_FAHR_FAE_0290 | FAE: Syrakus, Ende der Strecke. Dahinter kommt nur noch Meer, und das Meer nimmt keine Katzen.
+[  131.2] ZUSTAND W2_FAEHRE_STEG = hafen_syrakus
+[  131.2] ZUSTAND W2_FAHRTEN = 4
+[  132.3] RAUM hafen_syrakus (vorher faehrsteg_olympia)
+[  133.7] GESPEICHERT Platz 16
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 7.0 s
+> tempo 4
+Tempo: 4.0
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> warte 3
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 4.4 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (300,295) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @gasse_zur_werkstatt
+ZIEL @gasse_zur_werkstatt (Ausgang „Gasse zur Werkstatt“), Klickfläche im Bild x 520–640, y 110–240; gewinnt an 36 von 36 Probestellen
+KLICK (580,175) auf: gasse_zur_werkstatt „Gasse zur Werkstatt“
+[  153.0] RAUM werkstatt (vorher hafen_syrakus)
+[  154.0] GESPEICHERT Platz 14
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 14.8 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.9 s
+> warte 2
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 4.0 s
+> warte
+LAGE frei | Raum werkstatt | Max (600,330) Skala 0.96 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> tempo 1
+Tempo: 1.0
+> klick @archimedes
+ZIEL @archimedes (Figur „Archimedes“), Klickfläche im Bild x 279–320, y 135–300; gewinnt an 36 von 36 Probestellen
+KLICK (300,217) auf: archimedes „Archimedes“
+[  167.6] GESPRÄCH beginnt: Archimedes
+[  167.6] SAGT W2_WERK_MAX_0310 | MAX: Bist du Archimedes?
+[  168.2] SAGT W2_WERK_ARC_0320 | ARC: Ja! Nein! Moment, ich rechne. Ja. Archimedes. Und du bist nass. Nein, das bin ich. Was willst du?
+LAGE menue | Raum werkstatt | Max (349,300) Skala 0.90 | Kamera x=0 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 5.9 s
+> optionen
+Optionen im Gespräch Archimedes:
+  1  [0330]  „Ich brauche einen Trainer für den Fünfkampf.“
+  2  [0350]  „Was ist mit der Krone?“
+  3  [0370]  „Warum sind deine Haare nass?“
+  4  [0390]  „Was macht die Wasserorgel?“
+  5  [0410]  „Ich bräuchte einen Entwurf für dein Grab.“
+  6  [0430] (erst nach Rollen sichtbar)  „Bis später.“
+> option 0410
+[  177.0] OPTION [0410] „Ich bräuchte einen Entwurf für dein Grab.“ angeklickt bei (316,338)
+[  177.2] SAGT W2_WERK_MAX_0410 | MAX: Ich bräuchte einen Entwurf für dein Grab.
+[  182.4] SAGT W2_WERK_ARC_0420 | ARC: Mein Grab? Ich lebe! Ich lebe sogar sehr!
+[  182.9] SAGT W2_WERK_ARC_0420_2 | ARC: Aber wenn schon, dann richtig: Kugel im Zylinder, zwei Drittel. Hier ist der Entwurf.
+[  183.4] SAGT W2_WERK_ARC_0420_3 | ARC: Lass ihn ordentlich meißeln. Ich schaue dann zu. Von oben. Also, von hier.
+[  183.9] INVENTAR + entwurf (Max)
+LAGE menue | Raum werkstatt | Max (349,300) Skala 0.90 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 9.9 s
+> option 0430
+[  187.1] OPTION [0430] „Bis später.“ angeklickt bei (316,347) nach 1 Rollschritten
+[  187.2] SAGT W2_WERK_MAX_0430 | MAX: Bis später.
+[  187.7] SAGT W2_WERK_ARC_0440 | ARC: Stör meine Kreise nicht! Also, ich hab gerade keine Kreise. Aber trotzdem.
+[  188.2] GESPRÄCH endet: Archimedes
+LAGE frei | Raum werkstatt | Max (349,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> tempo 4
+Tempo: 4.0
+> warte
+LAGE frei | Raum werkstatt | Max (349,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @essigkrug
+ZIEL @essigkrug (Prop „Essigkrug“), Klickfläche im Bild x 555–600, y 175–235; gewinnt an 36 von 36 Probestellen
+KLICK (577,205) auf: essigkrug „Essigkrug“
+[  200.6] SAGT W2_WERK_MAX_0150 | MAX: Ich nehm den Essig mit. Falls jemand Salat macht. Oder die Zeit zurückdreht.
+[  202.4] SAGT W2_WERK_ARC_0160 | ARC: Der Essig? Das war mal Wein, vor fünfundzwanzig Jahren. Ich hab ihn vergessen. Ich vergesse alles, was man nicht berechnen kann.
+[  204.7] INVENTAR + essigkrug (Max)
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 18.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> rklick inv:essigkrug
+GEGENSTAND essigkrug „Essigkrug“ in der Leiste bei (599,24)
+RKLICK (599,24) auf: Oberfläche @TextureButton@17 (TextureButton)
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 2.1 s
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (53,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (92,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (131,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (170,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (209,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (248,24) 36x36
+  inv:handy  „Handy“  bei (287,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (326,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (365,24) 36x36
+  inv:startpass  „Startpass“  bei (404,24) 36x36
+  inv:messbecher  „Messbecher“  bei (443,24) 36x36
+  inv:schallplatte  „Schallplatte“  bei (482,24) 36x36
+  inv:wurfscheibe  „Wurfscheibe“  bei (521,24) 36x36
+  inv:entwurf  „Entwurf“  bei (560,24) 36x36
+  inv:essigkrug  „Essigkrug“  bei (599,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, olivenoel, schriftrolle, startpass, messbecher, schallplatte, wurfscheibe, entwurf, essigkrug
+  Besitz Pixel: -
+  In der Hand: -
+> stand sichern d_01u_entwurf_essigkrug
+KONTROLLPUNKT d_01u_entwurf_essigkrug gesichert (Raum werkstatt, über Spielstand.speichern auf Platz 12)
+> warte 3
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 5.1 s
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @ausgang_hafen
+ZIEL @ausgang_hafen (Ausgang „Hafen“), Klickfläche im Bild x 590–640, y 40–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,160) auf: ausgang_hafen „Hafen“
+[  256.9] SAGT W2_ZURU_PIX_0100 | PIX: Da ist ein Ausgang. Ausgänge sind zum Benutzen da.
+[  262.3] SAGT W2_ZURU_PIX_0100_2 | PIX: Genau wie Fähren. Und Öfen. Und, wenn ich das anmerken darf, Dosenöffner.
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 12.5 s
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick @faehre
+FEHLER kein Objekt „faehre“ im Raum werkstatt (Befehl objekte zeigt alle)
+> option "Nil-Delta"
+FEHLER keine Optionen offen (LAGE frei)
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte 3
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 4.8 s
+> warte
+LAGE frei | Raum werkstatt | Max (560,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.8 s
+> klick 630 320
+KLICK (630,320) auf: nichts (freie Fläche)
+[  276.7] LÄUFT zum Zeiger, Raumpunkt (630,320)
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 2.5 s
+> warte
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.6 s
+> klick inv:entwurf
+GEGENSTAND entwurf „Entwurf“ in der Leiste bei (560,24)
+KLICK (560,24) auf: Oberfläche Gegenstand Entwurf
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: entwurf | Dauer 3.4 s
+> klick @steinmetz
+FEHLER kein Objekt „steinmetz“ im Raum werkstatt (Befehl objekte zeigt alle)
+> warte
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: entwurf | Dauer 1.6 s
+> lies Z.status("R10b","welt-2")
+= gesperrt
+> status
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: entwurf
+Abschnitt welt-2 | Spielzeit 13602 s | Sprache de | Textmodus klick | Tempo 4.0
+Figuren im Raum: Archimedes bei Raum (300,300) Bild-x 300, Skala 0.90; Hieron bei Raum (110,345) Bild-x 110, Skala 0.98; Max bei Raum (630,320) Bild-x 630, Skala 0.94; Pixel bei Raum (585,320) Bild-x 585, Skala 0.94
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R6a, R7, R10a
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_GOBLIN_LICHT, W1_GRIMMZAHN_FOLGT, W1_KESSEL_EI, W1_KESSEL_MILCH, W1_KESSEL_PILZ, W1_KREUZUNG_1, W1_KREUZUNG_2, W1_KREUZUNG_3, W1_MAKLERIN_FREI, W1_MELK_SCHWUR, W1_MOD_GENIEST, W1_MOD_KAESE, W1_PASSWORT_MO, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R06_A_GELOEST, W1_R06_B_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_R09_GELOEST, W1_R10_B_GELOEST, W1_R11_A_GELOEST, W1_R11_B_GELOEST, W1_R12_FACKELN, W1_R12_GELOEST, W1_R12_KRONLEUCHTER, W1_R12_SCHWERTER, W1_R13_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZELDINA_FOLGT, W1_ZIEGE_FOLGT, W2_ANKUNFT, W2_AUDIENZ, W2_BARREN_GEMESSEN, W2_BESUCHT_AGORA, W2_BESUCHT_PALASTKUECHE, W2_BESUCHT_STADION, W2_BESUCHT_STARTBUERO, W2_BESUCHT_THRONSAAL_RAMSES, W2_BESUCHT_WERKSTATT, W2_CICERO_FORDERUNG, W2_DUELL, W2_DUELL_GEFOLGE, W2_DUELL_OPFER, W2_DUELL_WUNDER, W2_FAHRT_AUFWAERTS, W2_FAHRT_OLYMPIA, W2_FAHRT_SYRAKUS, W2_FLUSSKARTE_OFFEN, W2_FLUSSKARTE_ZWEITES, W2_HEBEL_BESTLEISTUNG, W2_HERMES_IM_BUERO, W2_KRONE_GEMESSEN, W2_LAUF_BESTLEISTUNG, W2_LAUF_GEOELT, W2_R01_GELOEST, W2_R02_A_GELOEST, W2_R02_B_GELOEST, W2_R03_A_GELOEST, W2_R03_B_GELOEST, W2_R04_GELOEST, W2_R05_GELOEST, W2_R08_GELOEST, W2_R09_GELOEST, W2_SANDALEN_GEOELT, W2_SANDALE_GESEHEN, W2_SOBEK_FOLGT, W2_TAG1_GELOEST, W2_VERHOERT_HERMES, W2_VERHOERT_LEONIDAS, W2_VERHOERT_TIRO, W2_WECHSEL_FREI, W2_ZEITLOS_HANDY, W2_ZEITLOS_OLIVENOEL, W2_ZEITLOS_THUNFISCHDOSE, ZS1_EI_ABGEGEBEN, ZS1_GEPACKT
+Werte: EINKAUFSLISTE=1, FUNDKISTE=["Reisetasche", "Eimer", "ZiegenfellVorleger", "Zeugnis"], TASCHE=["Socke", "Dosenoeffner"], W1_EIMER=leer, W1_FLASCHE=0, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_SCHNUPPER=2, W1_TAVERNE_WECHSEL=2, W2_BAUSTEINE=["stirbt", "klingelt", "leuchtet", "sonne", "schreibt"], W2_FAEHRE_STEG=hafen_syrakus, W2_FAHRTEN=4, W2_FLADEN=mit Kruste, W2_GETAUCHT=goldbarren, W2_KONTER=[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], W2_KORB=[], W2_RUNDSCHREIBEN=mit Kugelschreiber, ZWISCHENSPIEL=1
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (53,24) 36x36
+  inv:thunfischdose  „Thunfischdose“  bei (92,24) 36x36
+  inv:notizbuch  „Notizbuch“  bei (131,24) 36x36
+  inv:socke  „Sortierende Socke“  bei (170,24) 36x36
+  inv:kochloeffel  „Kochlöffel-Zauberstab“  bei (209,24) 36x36
+  inv:dosenoeffner  „Dosenöffner“  bei (248,24) 36x36
+  inv:handy  „Handy“  bei (287,24) 36x36
+  inv:olivenoel  „Olivenöl“  bei (326,24) 36x36
+  inv:schriftrolle  „Schriftrolle“  bei (365,24) 36x36
+  inv:startpass  „Startpass“  bei (404,24) 36x36
+  inv:messbecher  „Messbecher“  bei (443,24) 36x36
+  inv:schallplatte  „Schallplatte“  bei (482,24) 36x36
+  inv:wurfscheibe  „Wurfscheibe“  bei (521,24) 36x36
+  inv:entwurf  „Entwurf“  bei (560,24) 36x36
+  inv:essigkrug  „Essigkrug“  bei (599,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, notizbuch, socke, kochloeffel, dosenoeffner, handy, olivenoel, schriftrolle, startpass, messbecher, schallplatte, wurfscheibe, entwurf, essigkrug
+  Besitz Pixel: -
+  In der Hand: entwurf
+> status
+LAGE text | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: entwurf
+Abschnitt welt-2 | Spielzeit 13653 s | Sprache de | Textmodus klick | Tempo 4.0
+Figuren im Raum: Archimedes bei Raum (300,300) Bild-x 300, Skala 0.90; Hieron bei Raum (110,345) Bild-x 110, Skala 0.98; Max bei Raum (630,320) Bild-x 630, Skala 0.94; Pixel bei Raum (585,320) Bild-x 585, Skala 0.94
+Raumbreite 640 px
+Pfote: aktiv, leuchtet
+Wechsel möglich: true
+Offene Rätselschritte (laut Spiel): R6a, R7, R10a
+Gesetzte Schalter: P0_DOSE_OFFEN, P0_P1_GELOEST, P0_P2_GELOEST, P0_P3_GELOEST, P0_PIXEL_GEWECKT, P0_TASSE_GEFUELLT, W1_BERTA_MUSIK, W1_BERTA_WEG, W1_BOHNE_GEPFLANZT, W1_GOBLIN_LICHT, W1_GRIMMZAHN_FOLGT, W1_KESSEL_EI, W1_KESSEL_MILCH, W1_KESSEL_PILZ, W1_KREUZUNG_1, W1_KREUZUNG_2, W1_KREUZUNG_3, W1_MAKLERIN_FREI, W1_MELK_SCHWUR, W1_MOD_GENIEST, W1_MOD_KAESE, W1_PASSWORT_MO, W1_R01_A_GELOEST, W1_R01_B_GELOEST, W1_R01_C_GELOEST, W1_R02_GELOEST, W1_R03_GELOEST, W1_R04_A_GELOEST, W1_R04_B_GELOEST, W1_R04_C_GELOEST, W1_R05_GELOEST, W1_R06_A_GELOEST, W1_R06_B_GELOEST, W1_R07_GELOEST, W1_R08_GELOEST, W1_R09_GELOEST, W1_R10_B_GELOEST, W1_R11_A_GELOEST, W1_R11_B_GELOEST, W1_R12_FACKELN, W1_R12_GELOEST, W1_R12_KRONLEUCHTER, W1_R12_SCHWERTER, W1_R13_GELOEST, W1_REZEPT_BEKANNT, W1_SATZUNG_VORGELESEN, W1_TAV_KEINER_GUCKT, W1_WALDEMAR_ABSPANN, W1_WALDEMAR_SINGT, W1_WECHSEL_FREI, W1_XXL_GELIEFERT, W1_ZELDINA_FOLGT, W1_ZIEGE_FOLGT, W2_ANKUNFT, W2_AUDIENZ, W2_BARREN_GEMESSEN, W2_BESUCHT_AGORA, W2_BESUCHT_PALASTKUECHE, W2_BESUCHT_STADION, W2_BESUCHT_STARTBUERO, W2_BESUCHT_THRONSAAL_RAMSES, W2_BESUCHT_WERKSTATT, W2_CICERO_FORDERUNG, W2_DUELL, W2_DUELL_GEFOLGE, W2_DUELL_OPFER, W2_DUELL_WUNDER, W2_FAHRT_AUFWAERTS, W2_FAHRT_OLYMPIA, W2_FAHRT_SYRAKUS, W2_FLUSSKARTE_OFFEN, W2_FLUSSKARTE_ZWEITES, W2_HEBEL_BESTLEISTUNG, W2_HERMES_IM_BUERO, W2_KRONE_GEMESSEN, W2_LAUF_BESTLEISTUNG, W2_LAUF_GEOELT, W2_R01_GELOEST, W2_R02_A_GELOEST, W2_R02_B_GELOEST, W2_R03_A_GELOEST, W2_R03_B_GELOEST, W2_R04_GELOEST, W2_R05_GELOEST, W2_R08_GELOEST, W2_R09_GELOEST, W2_SANDALEN_GEOELT, W2_SANDALE_GESEHEN, W2_SOBEK_FOLGT, W2_TAG1_GELOEST, W2_VERHOERT_HERMES, W2_VERHOERT_LEONIDAS, W2_VERHOERT_TIRO, W2_WECHSEL_FREI, W2_ZEITLOS_HANDY, W2_ZEITLOS_OLIVENOEL, W2_ZEITLOS_THUNFISCHDOSE, ZS1_EI_ABGEGEBEN, ZS1_GEPACKT
+Werte: EINKAUFSLISTE=1, FUNDKISTE=["Reisetasche", "Eimer", "ZiegenfellVorleger", "Zeugnis"], TASCHE=["Socke", "Dosenoeffner"], W1_EIMER=leer, W1_FLASCHE=0, W1_R4A_REIHE=3, W1_R4B_XXL_VERSUCHE=2, W1_R4B_ZIE_VERSUCHE=2, W1_SCHNUPPER=2, W1_TAVERNE_WECHSEL=2, W2_BAUSTEINE=["stirbt", "klingelt", "leuchtet", "sonne", "schreibt"], W2_FAEHRE_STEG=hafen_syrakus, W2_FAHRTEN=4, W2_FLADEN=mit Kruste, W2_GETAUCHT=goldbarren, W2_KONTER=[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], W2_KORB=[], W2_RUNDSCHREIBEN=mit Kugelschreiber, ZWISCHENSPIEL=1
+> warte
+[  337.2] SAGT W2_ZURU_PIX_0060_2 | PIX: Das sind trotzdem zwei mehr als du, und ich zähle sehr großzügig.
+LAGE frei | Raum werkstatt | Max (630,320) Skala 0.94 | Kamera x=0 | Hand: entwurf | Dauer 4.5 s
+> klick @ausgang_hafen
+ZIEL @ausgang_hafen (Ausgang „Hafen“), Klickfläche im Bild x 590–640, y 40–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,160) auf: ausgang_hafen „Hafen“
+[  348.7] ERSATZZEILE (MAX) SYS_ERS_MAX_0090
+[  348.7] SAGT SYS_ERS_MAX_0090 | MAX: Dafür gibt es bestimmt eine App. Nur hier halt nicht.
+LAGE frei | Raum werkstatt | Max (610,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 11.5 s
+> warte
+LAGE frei | Raum werkstatt | Max (610,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> warte
+LAGE frei | Raum werkstatt | Max (610,300) Skala 0.90 | Kamera x=0 | Hand: - | Dauer 1.4 s
+> klick @ausgang_hafen
+ZIEL @ausgang_hafen (Ausgang „Hafen“), Klickfläche im Bild x 590–640, y 40–280; gewinnt an 36 von 36 Probestellen
+KLICK (615,160) auf: ausgang_hafen „Hafen“
+[  365.6] RAUM hafen_syrakus (vorher werkstatt)
+[  366.9] GESPEICHERT Platz 15
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 12.3 s
+> warte
+LAGE frei | Raum hafen_syrakus | Max (580,270) Skala 0.85 | Kamera x=0 | Hand: - | Dauer 1.7 s

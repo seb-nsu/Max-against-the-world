@@ -1,0 +1,126 @@
+> klick 630 330
+KLICK (630,330) auf: nichts (freie Fläche)
+[  806.7] LÄUFT zum Zeiger, Raumpunkt (1146,330)
+LAGE frei | Raum thronsaal_ramses | Max (1146,330) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 3.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (1146,330) Skala 0.94 | Kamera x=640 | Hand: - | Dauer 1.1 s
+> klick @tuer_zur_kueche
+ZIEL @tuer_zur_kueche (Ausgang „Tür zur Küche“), Klickfläche im Bild x 555–635, y 80–300; gewinnt an 36 von 36 Probestellen
+KLICK (595,190) auf: tuer_zur_kueche „Tür zur Küche“
+[  819.5] ZUSTAND BESUCHT_palastkueche
+[  819.9] RAUM palastkueche (vorher thronsaal_ramses)
+[  821.1] GESPEICHERT Platz 14
+[  821.1] ZUSTAND W2_BESUCHT_PALASTKUECHE = true
+[  821.1] SAGT W2_KUCH_PIX_0010 | PIX: Brot. Zwiebeln. Datteln. Fett. Rauch.
+[  824.7] SAGT W2_KUCH_PIX_0010_2 | PIX: Ich bin zu Hause. Ich war zwar noch nie in meinem Leben hier,
+[  829.9] SAGT W2_KUCH_PIX_0010_3 | PIX: aber genau so muss es sich anfühlen, wenn man nach einer langen Reise endlich heimkehrt.
+LAGE frei | Raum palastkueche | Max (70,290) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 27.2 s
+> warte
+LAGE frei | Raum palastkueche | Max (70,290) Skala 0.92 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> klick @nebet
+ZIEL @nebet (Figur „Nebet“), Klickfläche im Bild x 388–427, y 105–262; gewinnt an 36 von 36 Probestellen
+KLICK (408,183) auf: nebet „Nebet“
+[  847.7] GESPRÄCH beginnt: Nebet
+[  847.7] SAGT W2_KUCH_MAX_0140 | MAX: Hallo. Ich bräuchte etwas Öl, wenn das geht.
+[  851.4] SAGT W2_KUCH_NEB_0150 | NEB: Jeder braucht Öl! Der Pharao braucht Öl, die Wedler brauchen Öl, und der Kater braucht Öl, wenn man ihn ansieht.
+[  860.7] SAGT W2_KUCH_NEB_0150_2 | NEB: Was gibst du mir dafür?
+LAGE menue | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 25.1 s
+> warte
+LAGE menue | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0250
+[  865.9] OPTION [0250] „Ich komm wieder.“ angeklickt bei (320,328)
+[  866.2] SAGT W2_KUCH_MAX_0250 | MAX: Ich komm wieder.
+[  868.2] SAGT W2_KUCH_NEB_0260 | NEB: Dann komm mit etwas Neuem. Oder gar nicht.
+[  872.0] GESPRÄCH endet: Nebet
+LAGE frei | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 7.6 s
+> warte
+LAGE frei | Raum palastkueche | Max (359,262) Skala 0.89 | Kamera x=0 | Hand: - | Dauer 1.0 s
+> klick @brot
+ZIEL @brot (Prop „Brot“), Klickfläche im Bild x 245–280, y 158–175; gewinnt an 36 von 36 Probestellen
+KLICK (262,166) auf: brot „Brot“
+[  882.6] SAGT W2_KUCH_MAX_0330 | MAX: Ein Fladen. Flach, rund, warm. Pixel hat schon zweimal draufgeguckt.
+[  888.4] INVENTAR + brot (Max)
+LAGE frei | Raum palastkueche | Max (262,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 17.5 s
+> warte
+LAGE frei | Raum palastkueche | Max (262,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.2 s
+> klick @datteln
+ZIEL @datteln (Prop „Datteln“), Klickfläche im Bild x 330–362, y 158–173; gewinnt an 36 von 36 Probestellen
+KLICK (346,165) auf: datteln „Datteln“
+[  901.0] SAGT W2_KUCH_MAX_0340 | MAX: Datteln, klebrig, süß und voller Kerne. Die Natur hat Süßigkeiten erfunden und vergessen, die Kerne rauszunehmen.
+[  910.4] INVENTAR + datteln (Max)
+LAGE frei | Raum palastkueche | Max (345,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 21.1 s
+> warte
+LAGE frei | Raum palastkueche | Max (345,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @zwiebel
+ZIEL @zwiebel (Prop „Zwiebel“), Klickfläche im Bild x 298–326, y 160–176; gewinnt an 36 von 36 Probestellen
+KLICK (312,168) auf: zwiebel „Zwiebel“
+[  924.8] SAGT W2_KUCH_MAX_0350 | MAX: Eine Zwiebel. Die einzige Zutat, die sich wehrt.
+[  929.0] INVENTAR + zwiebel (Max)
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 17.3 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:datteln
+GEGENSTAND datteln „Datteln“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Datteln
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: datteln | Dauer 2.9 s
+> klick inv:brot
+GEGENSTAND brot „Brot“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Brot
+[  937.6] SAGT W2_KUCH_MAX_0360 | MAX: Brot mit Datteln. Das sieht aus wie ein Fehler, den jemand mit voller Absicht gemacht hat.
+[  945.6] INVENTAR - brot (Max)
+[  946.5] INVENTAR - datteln (Max)
+[  947.7] ZUSTAND W2_FLADEN = mit Datteln
+[  947.7] INVENTAR + fladen (Max)
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 10.4 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.3 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick inv:zwiebel
+GEGENSTAND zwiebel „Zwiebel“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Zwiebel
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: zwiebel | Dauer 3.3 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (477,24)
+KLICK (477,24) auf: Oberfläche Gegenstand Fladen
+[  958.2] SAGT W2_KUCH_MAX_0370 | MAX: Und Zwiebeln obendrauf. Pixel sagt, das ist Kunst. Pixel frisst allerdings auch Spinnen.
+[  965.9] INVENTAR - zwiebel (Max)
+[  967.0] ZUSTAND W2_FLADEN = roh
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 10.6 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.9 s
+> warte
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Fladen
+LAGE frei | Raum palastkueche | Max (312,255) Skala 0.88 | Kamera x=0 | Hand: fladen | Dauer 3.3 s
+> klick @lehmoefen
+ZIEL @lehmoefen (Hotspot „Lehmöfen“), Klickfläche im Bild x 100–240, y 155–230; gewinnt an 36 von 36 Probestellen
+KLICK (170,192) auf: lehmoefen „Lehmöfen“
+[  987.8] SAGT W2_KUCH_MAX_0380 | MAX: Ab in den Ofen. Und jetzt warten, ohne Fortschrittsbalken und ohne Ahnung, wie lange.
+[  994.9] SAGT W2_KUCH_PIX_0390 | PIX: Es knackt. Hörst du das? Das ist Kruste, die gerade entsteht.
+[ 1000.4] SAGT W2_KUCH_PIX_0390_2 | PIX: Es ist das schönste Geräusch der Welt, gleich nach dem Geräusch eines Dosenöffners.
+[ 1007.5] ZUSTAND W2_FLADEN = mit Kruste
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 30.5 s
+> warte 4
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 5.7 s
+> warte
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick inv:fladen
+GEGENSTAND fladen „Fladen“ in der Leiste bei (438,24)
+KLICK (438,24) auf: Oberfläche Gegenstand Fladen
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: fladen | Dauer 3.2 s
+> klick @nebet
+ZIEL @nebet (Figur „Nebet“), Klickfläche im Bild x 388–427, y 105–262; gewinnt an 36 von 36 Probestellen
+KLICK (408,183) auf: nebet „Nebet“
+[ 1027.6] SAGT W2_KUCH_MAX_0400 | MAX: Hier, bitte. Ein Dattel-Zwiebel-Fladen nach einem Rezept vom Kater.
+[ 1036.4] SAGT W2_KUCH_NEB_0410 | NEB: Süß, scharf und knusprig. Und das Rezept ist von einer Katze! Das ist Fusion in Reinform. Der ganze Krug gehört dir.
+[ 1045.7] SAGT W2_KUCH_PIX_0420 | PIX: Ich bekomme nichts davon ab? Nicht einmal einen Krümel? Ich habe es erfunden.
+[ 1052.4] SAGT W2_KUCH_PIX_0420_2 | PIX: Das ist Diebstahl geistigen Eigentums. Mit Kruste.
+[ 1057.2] INVENTAR - fladen (Max)
+[ 1058.3] INVENTAR + olivenoel (Max)
+[ 1060.8] ZUSTAND W2_R04_GELOEST = true
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 42.4 s
+> warte
+LAGE frei | Raum palastkueche | Max (170,260) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 1.5 s

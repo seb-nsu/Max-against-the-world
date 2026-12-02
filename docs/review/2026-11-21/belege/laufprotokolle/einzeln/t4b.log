@@ -1,0 +1,139 @@
+> warte
+[ 1201.7] SAGT W2_ZURU_PIX_0040_2 | PIX: Das ist Folter. Folter mit Kruste. Ich werde das bei Gelegenheit melden.
+LAGE frei | Raum palastkueche | Max (262,255) Skala 0.88 | Kamera x=0 | Hand: - | Dauer 3.5 s
+> klick @ausgang_thronsaal
+ZIEL @ausgang_thronsaal (Ausgang „Thronsaal“), Klickfläche im Bild x 0–80, y 70–230; gewinnt an 36 von 36 Probestellen
+KLICK (40,150) auf: ausgang_thronsaal „Thronsaal“
+[ 1215.3] RAUM thronsaal_ramses (vorher palastkueche)
+[ 1216.6] GESPEICHERT Platz 15
+LAGE frei | Raum thronsaal_ramses | Max (1220,320) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 13.7 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (1220,320) Skala 0.92 | Kamera x=640 | Hand: - | Dauer 1.5 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1220.1] LÄUFT zum Zeiger, Raumpunkt (645,330)
+LAGE frei | Raum thronsaal_ramses | Max (645,330) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 5.5 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (645,330) Skala 0.94 | Kamera x=325 | Hand: - | Dauer 1.3 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1226.9] LÄUFT zum Zeiger, Raumpunkt (330,330)
+LAGE frei | Raum thronsaal_ramses | Max (330,330) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 3.6 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (330,330) Skala 0.94 | Kamera x=10 | Hand: - | Dauer 1.2 s
+> klick 5 330
+KLICK (5,330) auf: nichts (freie Fläche)
+[ 1231.8] LÄUFT zum Zeiger, Raumpunkt (15,330)
+LAGE frei | Raum thronsaal_ramses | Max (14,329) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 3.9 s
+> warte
+LAGE frei | Raum thronsaal_ramses | Max (14,329) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.3 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 10–100, y 100–290; gewinnt an 36 von 36 Probestellen
+KLICK (55,195) auf: ausgang_nil_delta „Nil-Delta“
+[ 1245.9] RAUM nil_delta (vorher thronsaal_ramses)
+[ 1247.2] GESPEICHERT Platz 16
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 12.7 s
+> warte
+LAGE frei | Raum nil_delta | Max (1220,320) Skala 0.95 | Kamera x=640 | Hand: - | Dauer 1.2 s
+> klick @duenenpfad
+ZIEL @duenenpfad (Ausgang „Dünenpfad“), Klickfläche im Bild x 450–570, y 110–200; gewinnt an 36 von 36 Probestellen
+KLICK (510,155) auf: duenenpfad „Dünenpfad“
+[ 1259.9] ZUSTAND BESUCHT_sphinx
+[ 1260.2] RAUM sphinx (vorher nil_delta)
+[ 1261.5] GESPEICHERT Platz 14
+LAGE frei | Raum sphinx | Max (50,300) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 12.5 s
+> warte
+LAGE frei | Raum sphinx | Max (50,300) Skala 0.93 | Kamera x=0 | Hand: - | Dauer 1.5 s
+> klick @sphinx_figur
+ZIEL @sphinx_figur (Figur „Sphinx“), Klickfläche im Bild x 424–630, y 19–229; gewinnt an 34 von 36 Probestellen (sonst: nase 1, Oberfläche @TextureButton@17 1)
+KLICK (527,124) auf: sphinx_figur „Sphinx“
+[ 1275.4] GESPRÄCH beginnt: SphinxFigur
+[ 1275.4] SAGT W2_SPHX_MAX_0130 | MAX: Hallo. Du bist die Sphinx, oder?
+[ 1276.9] SAGT W2_SPHX_SPH_0140 | SPH: Ich bin die Sphinx. Ich stelle Rätsel. Stellte. Seit dreihundert Jahren fällt mir keins mehr ein.
+[ 1278.4] SAGT W2_SPHX_SPH_0140_2 | SPH: Und das mit den vier Beinen kennen inzwischen alle.
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 16.8 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.5 s
+> option 0250
+[ 1302.7] OPTION [0250] „Ich stell dir ein Rätsel.“ angeklickt bei (316,-4) nach 40 Rollschritten
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 21.2 s
+> option "Handy"
+FEHLER Option „Handy“ nicht gefunden
+Optionen im Gespräch SphinxFigur:
+  1  [0150]  „Was ist das für eine Rolle da?“
+  2  [0170]  „Wie stelle ich dir ein Rätsel?“
+  3  [0190]  „Was hat am Morgen vier Beine …“
+  4  [0230]  „Ich überleg mir was.“
+  5  [0250] (erst nach Rollen sichtbar)  „Ich stell dir ein Rätsel.“
+> option 1
+[ 1304.1] OPTION [0150] „Was ist das für eine Rolle da?“ angeklickt bei (316,-72)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 1
+[ 1306.1] OPTION [0150] „Was ist das für eine Rolle da?“ angeklickt bei (316,-72)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.1 s
+> option 1
+[ 1308.2] OPTION [0150] „Was ist das für eine Rolle da?“ angeklickt bei (316,-72)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> option 0230
+[ 1311.4] OPTION [0230] „Ich überleg mir was.“ angeklickt bei (316,-21)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.6 s
+> klick @ausgang_nil_delta
+ZIEL @ausgang_nil_delta (Ausgang „Nil-Delta“), Klickfläche im Bild x 0–50, y 140–280; gewinnt an 36 von 36 Probestellen
+KLICK (25,210) auf: ausgang_nil_delta „Nil-Delta“
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 8.7 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.1 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.7 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.4 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.9 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.5 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.7 s
+> klick @faehre
+FEHLER kein Objekt „faehre“ im Raum sphinx (Befehl objekte zeigt alle)
+> option "Fährsteg Olympia"
+FEHLER Option „Fährsteg Olympia“ nicht gefunden
+Optionen im Gespräch SphinxFigur:
+  1  [0150]  „Was ist das für eine Rolle da?“
+  2  [0170]  „Wie stelle ich dir ein Rätsel?“
+  3  [0190]  „Was hat am Morgen vier Beine …“
+  4  [0230]  „Ich überleg mir was.“
+  5  [0250] (erst nach Rollen sichtbar)  „Ich stell dir ein Rätsel.“
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.3 s
+> klick @weg_zur_agora
+FEHLER kein Objekt „weg_zur_agora“ im Raum sphinx (Befehl objekte zeigt alle)
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.3 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.9 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.2 s
+> klick 5 320
+KLICK (5,320) auf: nichts (freie Fläche)
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.1 s
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.4 s
+> klick @tuer_zum_startbuero
+FEHLER kein Objekt „tuer_zum_startbuero“ im Raum sphinx (Befehl objekte zeigt alle)
+> warte
+LAGE menue | Raum sphinx | Max (513,241) Skala 0.85 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.6 s

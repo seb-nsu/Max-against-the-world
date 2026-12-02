@@ -1,0 +1,9 @@
+Test	Zeilen	ereignis(Maus/Taste)	knoten(on_click usw.)	menue(Gespraech)	menue(Inline)	direktdlg(waehlen)	regel(S.regel)	vorgabe(Auswahl)	zustand direkt	raum direkt	figur direkt	figur Portraet	pfote	speichern/laden	geloest-Pruefungen	_pruefe gesamt
+Prolog (prolog_durchlauf)	269	0	47	0	0	7	0	0	4	0	0	1	3	9	3	91
+Welt 1 + ZS1 (prolog_durchlauf)	627	0	174	0	0	14	0	18	0	0	10	0	2	34	25	215
+Welt 2 + ZS2 (welt_2_anspiel)	193	0	2	0	0	0	38	26	8	20	4	0	0	0	16	36
+Welt 3 + ZS3 (welt_3_anspiel)	298	27	82	10	19	0	0	0	4	1	0	10	1	0	20	82
+Welt 4 (welt_4_anspiel)	58	0	3	0	0	0	6	10	2	1	1	0	0	0	4	17
+Finale (finale_anspiel)	140	0	3	0	0	0	11	12	1	1	0	0	0	0	4	34
+Pfote (hinweise_welten)	128	0	0	0	0	0	0	0	10	2	0	0	0	2	0	17
+Ansehen (ansehen_zustand)	118	0	12	0	0	0	0	0	2	10	0	0	0	0	0	14
