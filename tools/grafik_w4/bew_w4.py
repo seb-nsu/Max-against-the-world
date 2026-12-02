@@ -65,6 +65,8 @@ ap.add_argument("--haar", default="", help="optional: VON:NACH[:ANTEIL] flache F
                 "(Standard 0,25) umfärben, dünne Konturen derselben Farbe bleiben (Max: schwarzes Haar im Bogen, braun im Stand)")
 ap.add_argument("--zusatzfarben", default="", help="optional: Farben, die das Sprite nicht hat, zur Palette dazu "
                 "(Gegenstände im Bogen, etwa die leuchtende Lichtröhre: e4f8ff,b4e4f6,7cc4e4)")
+ap.add_argument("--zusatz-min", type=int, default=20, help="optional: Flecken der Zusatzfarben bis zu so vielen Pixeln "
+                "bekommen die nächste Sprite-Farbe (Standard 20, Augenweiß); 0 behält alle (Käsetropfen)")
 ap.add_argument("--neu-hoehe", type=int, help="optional: Figur ohne Spiel-Sprite (Platzhalter), Zielhöhe in Pixeln; Endesga-Palette, kein R")
 a = ap.parse_args()
 
@@ -221,7 +223,7 @@ if a.zusatzfarben:
         lab, nn = ndimage.label(m, np.ones((3, 3)))
         for j in range(1, nn + 1):
             st = lab == j
-            if st.sum() <= 20:
+            if st.sum() <= a.zusatz_min:
                 px = b[st][:, :3].astype(int)
                 b[st, :3] = eigen[((px[:, None] - eigen[None]) ** 2).sum(-1).argmin(1)]
 if a.bodenreste:
