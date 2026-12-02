@@ -112,6 +112,8 @@ func _durchlauf() -> void:
 	await _warte_auf_raum("Dachboden")
 	await _warte_bis(func(): return _gesagt("P0_DACH_OPA_0160"), 10.0)
 	_pruefe(_gesagt("P0_DACH_OPA_0010"), "Szene Opas Auftrag beim ersten Betreten")
+	_pruefe(not _gesagt("P0_DACH_OPA_0070") and not _gesagt("P0_DACH_OPA_0140"),
+		"Opas Auftrag Teil 1: die vier Dinge und die Fernbedienung kommen später")
 	_pruefe(Z.status("P1") == "offen", "P1 offen nach Betreten des Dachbodens")
 	_pruefe(Z.status("P2") == "gesperrt", "P2 gesperrt vor P1")
 	_pruefe(Z.status("P3") == "gesperrt", "P3 gesperrt vor P2")
@@ -266,6 +268,10 @@ func _durchlauf() -> void:
 	_pruefe(_gesagt("P0_DACH_MAX_1000"), "Bodenluke nach P1 sagt 1000")
 	_pruefe(_raum_name() == "Dachboden", "Bodenluke nach P1 führt nicht hinaus")
 	_pruefe(_gesagt("P0_DACH_PIX_0380") and _gesagt("P0_DACH_MAX_0390"), "P1-Szene vollständig")
+	_pruefe(_gesagt("P0_DACH_OPA_0070") and _gesagt("P0_DACH_OPA_0130") and Z.ist("P0_AUFTRAG_2")
+		and not _gesagt("P0_DACH_OPA_0140"), "Opas Auftrag Teil 2 nach P1: die vier Dinge (0070–0130)")
+	await _c().get_character("Opa").on_click()
+	_pruefe(_gesagt("P0_DACH_OPA_0155") and Z.ist("P0_AUFTRAG_3"), "Teil 3 beim Ansprechen: die normale Fernbedienung (0140–0155)")
 	_pruefe(_item("Thunfischdose").zustand() == "leer", "Thunfischdose leer nach P1")
 	_pruefe(pixel.position == _raum().PIXEL_WERKBANK, "Pixel auf der Werkbank")
 	_pruefe(_raum().get_prop("ZappOMat").current_frame == 1, "Zapp-O-Mat rauscht nach P1")
@@ -905,10 +911,20 @@ func _welt_1_r5_bis_r13() -> void:
 
 	# --- Zwischenspiel 1: Dachboden ---
 	await _warte_auf_raum("Dachboden")
-	await _warte_bis(func(): return _gesagt("ZS1_DACH_PIX_0240"), 45.0)
+	await _warte_bis(func(): return Z.ist("ZS1_ANKUNFT"), 45.0)
 	_pruefe(Z.abschnitt == "finale" and int(Z.wert("ZWISCHENSPIEL", 0)) == 1, "Abschnitt finale, Zwischenspiel 1")
-	_pruefe(_gesagt("ZS1_DACH_OPA_0070") and Z.ist("ZS1_EI_ABGEGEBEN")
-		and not _i().is_item_in_inventory("Drachenei"), "ZS1: Opa nimmt das Ei (0010–0240)")
+	_pruefe(_gesagt("ZS1_DACH_OPA_0074") and not _gesagt("ZS1_DACH_OPA_0080")
+		and _i().is_item_in_inventory("Drachenei"), "ZS1 Teil 1: Ankunft bis „Erst das Ei“ (0010–0074)")
+	var opa1: PopochiuCharacter = _c().get_character("Opa")
+	_protokoll_leeren()
+	await _hotspot("Drehknopf").on_click()
+	_pruefe(_gesagt("ZS1_DACH_OPA_0074") and not Z.ist("ZS1_GEPACKT"), "Drehknopf vor dem Ei: Opa will erst das Ei")
+	await _benutze("Drachenei", opa1, "ZS1_DACH_MAX_0142")
+	_pruefe(Z.ist("ZS1_EI_ABGEGEBEN") and not _i().is_item_in_inventory("Drachenei") and not _gesagt("ZS1_DACH_MAX_0150"),
+		"ZS1 Teil 2: Max gibt Opa das Ei (0080–0142)")
+	await opa1.on_click()
+	_pruefe(_gesagt("ZS1_DACH_OPA_0204") and _gesagt("ZS1_DACH_PIX_0240") and Z.ist("ZS1_REST")
+		and int(Z.wert("EINKAUFSLISTE", 0)) == 1, "ZS1 Teile 3 und 4 beim Ansprechen (0150–0240)")
 	_pruefe(_i().is_item_in_inventory("Kochloeffel") and _i().is_item_in_inventory("Thunfischdose"),
 		"Inventar bleibt im Zwischenspiel")
 	_pruefe(_c().player.script_name == "Max", "Max ist aktiv")

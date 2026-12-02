@@ -59,6 +59,9 @@ const ZEILE := {
 	"P0_DACH_OPA_1140": ["OPA", "panik", "statt_talk"],       # „Nicht am Knopf drehen“
 	"P0_DACH_OPA_0610": ["OPA", "kopf_kratzen", "vor"],       # „Ich hab ihn mir aufgeschrieben“
 	"P0_DACH_OPA_1364": ["OPA", "kopf_kratzen", "vor"],       # weicht aus
+	"P0_DACH_OPA_0155": ["OPA", "kopf_kratzen", "vor"],       # „Oder seit Dienstag“
+	"ZS1_DACH_OPA_0160": ["OPA", "erklaeren", "statt_talk"],  # „Nach Frequenz!“
+	"ZS1_DACH_OPA_0170": ["OPA", "erklaeren", "statt_talk"],  # 1962
 	# Prolog: Max
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat

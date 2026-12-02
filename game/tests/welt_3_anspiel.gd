@@ -330,11 +330,13 @@ func _durchlauf() -> void:
 		_klick_ohne_warten("energiezelle")   # kalte Zelle nehmen
 	await _warte_bis(func(): return _raum_id() == "dachboden", 150.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(Z.geloest("R11", "welt-3") and Z.ist("ZS3_MITBRINGSEL_ABGEGEBEN"), "R11 Energiezelle, Welt 3 geschafft, Opa hat die Zelle")
+	_pruefe(Z.geloest("R11", "welt-3") and _hat("energiezelle"), "R11 Energiezelle, Welt 3 geschafft, Max hat die Zelle")
 	_pruefe(_gesagt("W3_ENDE_PIX_0022") and not _gesagt("W3_ENDE_PIX_0020"),
 		"Lösung A über die Kekse: Pixel sagt nicht „ich habe das Fenster“")
 
 	# Zwischenspiel 3: Ankunft, Packen, Kanal 999
+	await _warte_auf_raum("dachboden")
+	await _zwischenspiel_ankunft(3, "energiezelle")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 3, 60.0)
 	await _warte_auf_raum("dachboden")
 	_pruefe("atmo/w3_atmo" in klaenge and "atmo/laser" in klaenge, "Ton: Grundatmosphäre in Basis und Labor, Laser in Testkammer 2")
@@ -768,3 +770,20 @@ func _hotspot(id: String) -> PopochiuHotspot:
 		if h.has_method("objekt_id") and h.objekt_id() == id:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
+
+
+## Zwischenspiel-Ankunft in drei Teilen (AP-09): Teil 1 von selbst, dann das Mitbringsel auf Opa,
+## dann Opa ansprechen (Rest mit der Einkaufsliste).
+func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
+	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
+	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
+	var item = _i().get_item_instance(_sn(mitbringsel))
+	_i().active = item
+	await opa.on_item_used(item)
+	_i().active = null
+	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	await opa.on_click()
+	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

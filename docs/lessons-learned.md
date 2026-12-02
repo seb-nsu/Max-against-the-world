@@ -112,6 +112,8 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 
 - **Popochius `PLAY_MODE` heißt vom Bild aus gedacht:** `IN` öffnet die Szene, `OUT` deckt sie zu. Am Welt-Ende stand `IN`, darum öffnete sich der Kreis auf die alte Szene. Nach einer eigenen Blende `R.goto_room(raum, false)`, sonst blendet der Raumwechsel die alte Szene erst wieder ein.
 - **Szenen mit automatisch weiterlaufendem Text aufnehmen:** `E.settings.auto_continue_text = true` im Probe-Skript, Bild alle 0,5 s; so sieht man in einer Minute, ob die beschriebene Handlung im Bild passiert.
+- **Lange Szenen teilen statt kürzen:** Ein Gegenstand, den der Spieler selbst übergibt (Mitbringsel auf Opa), ist die natürliche Pause. Der Rest kommt beim nächsten Ansprechen oder vor der nächsten Rätselhandlung (Drehknopf), sonst fehlt ein Hinweis. Für ältere Spielstände braucht jeder Teil einen eigenen Schalter, und „Rest offen“ gilt nur, wenn der neue Teil-1-Schalter gesetzt ist. So spielt ein alter Stand nichts doppelt.
+- **Inventarbilder sind für die Welt zu groß.** Das Drachenei als Inventarbild war auf der Werkbank so groß wie Opas Kopf. Wer ein Inventarbild in den Raum stellt, braucht eine Skala je Gegenstand (`MITBRINGSEL_SKALA`).
 
 ### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
 
