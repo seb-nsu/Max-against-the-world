@@ -170,3 +170,13 @@ Siehe „Abgleich“ unten.
 - **Ein Streifen, der über einen Weg läuft, darf nur den Laufzyklus enthalten.** Posen-Szenen (Ratte) als eigene, einmalige Folge.
 - **Abgelöste Fassungen und Altfassungen aus dem Spielordner nehmen**, sobald die neue Fassung im Spiel ist; die Fundstellen-Prüfung für alle Welten laufen lassen.
 - **Kontaktbogen je Figur mit allen Animationen** (`an-a_boegen.py figuren`) ist die schnellste Sichtprüfung: Stilbrüche zwischen den Zeilen einer Figur sieht man dort sofort.
+
+### Animationen im Spiel
+
+1. **Flüssigkeit nur in Zeitlupe prüfen.** Eine Aufnahme in Tempo 1 zeigt auf einem langsamen Rechner das Ruckeln der Aufnahme. Mit `film an NAME 30` und danach `tempo 0.25` wird jedes Animationsbild erfasst; vorher die Bildabstände prüfen (`an-b_film.py`).
+2. **Jede Geste braucht einen Standpunkt.** Sechs der schwachen Stellen sind gute Bilder am falschen Ort (Toadi, Gollo, Morphäus, Fährmann, Pixel auf Minka, Piepsi). Vor dem Einbau einer Geste festlegen, wo beide Figuren stehen, und im Raum mit allen Figuren ansehen.
+3. **Eine Bewegung gehört an die Zeile, die sie beschreibt.** „vor“ nur für kurze Gesten der sprechenden Figur; wenn der Erzähler die Bewegung schildert, Geste „mit“ dieser Zeile (M.U.T.T.I., Leonidas, Portal, Ranke).
+4. **Erzählertext ohne Bild zuerst mit vorhandenen Animationen füllen.** Stadionlauf, Ziegen, Déjà-vu, Humbert brauchen kein neues Bild, nur `laufen_zu` mit dem vorhandenen Gang.
+5. **Ruheschleifen versetzen.** Jeder Figur einen zufälligen Startversatz oder eine leicht andere Bilddauer geben, sonst atmet der Raum im Takt.
+6. **Reden und Ruhe einer Figur müssen dieselbe Grundhaltung haben** (Pixel sitzt/steht, Posen-Reden in Welt 2).
+7. **Eine Abgangs- oder Auftritts-Regel:** Figuren kommen und gehen mit Gang, nie durch Erscheinen (Humbert, Ziegen) und nie durch Gleiten (Hausmeister).

@@ -50,13 +50,13 @@ def _ebene(zeile):
     return len(m.group(1)) if m else 0
 
 
-def abschnitt(kuerzel, titel, ebene=2, neu=None, ohne_funde=False, ohne_kopf=False, fehlt_ok=False):
+def abschnitt(kuerzel, titel, ebene=2, neu=None, ohne_funde=False, ohne_kopf=False, fehlt_ok=False, genau=False):
     """Abschnitt einer Notiz (Überschrift beginnt mit `titel`) mit verschobenen Überschriften."""
     zeilen = notiz(kuerzel)
     start = None
     for i, z in enumerate(zeilen):
         e = _ebene(z)
-        if e and z[e + 1:].strip().startswith(titel):
+        if e and (z[e + 1:].strip() == titel if genau else z[e + 1:].strip().startswith(titel)):
             start, basis = i, e
             break
     if start is None:

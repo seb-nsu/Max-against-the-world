@@ -24,7 +24,7 @@
 4. **Die Inventarleiste kann nicht blättern.** Ab 15 Gegenständen liegt der neueste unter der Pfote, ab 18 außerhalb des Bildes (R5-W2-17). Mit dem echten Inventar aus Welt 1 trägt Max nach dem Finaltag von Welt 2 mindestens 16; wer dazu ein Kür-Rätsel löst, kommt nicht mehr an den Paraden-Plan.
 5. **Die automatischen Tests sind grün, weil kein Test spielt.** Sie rufen die Funktionen hinter dem Klick im Testmodus auf; Zeiger, Überdeckung, Hingehen, Menüs, Wartezeiten und Spielstände laufen in der CI nie. Dort lagen alle kritischen Funde. Die Fernsteuerung und die Lösungswege dieses Reviews sind die Grundlage für einen Klick-Durchspieltest (Kapitel Workflow).
 6. **Die Rätsel sind fair, aber mehrere lösen sich von selbst.** An sechs Stellen steht die Lösung im Auswahlmenü, an vier davon in Lösungsreihenfolge (M-03), Testkammer 1 öffnet sich beim Tausch ohne den zweiten Schritt, und die Hilfe-Pfote kennt an vielen Stellen den Stand nicht (M-09).
-7. **Die Inszenierung trägt die Texte nicht.** Wendepunkte spielen als Standbild oder außerhalb des Bildes: die Gesangsnummer am Zauberwald, der Finaltag im Stadion, Opas Nachricht in Welt 3, das Déjà-vu (M-05). Dazu kommen Szenen von drei bis fast sieben Minuten ohne Eingabe (M-04).
+7. **Die Inszenierung trägt die Texte nicht.** Wendepunkte spielen als Standbild oder außerhalb des Bildes: die Gesangsnummer am Zauberwald, der Finaltag im Stadion, Opas Nachricht in Welt 3, das Déjà-vu (M-05). Dazu kommen Szenen von drei bis fast sieben Minuten ohne Eingabe (M-04). Die vorhandenen Animationen selbst ruckeln nicht und haben keine sichtbaren Nähte: Von 86 im laufenden Spiel geprüften sind 17 schwach, und bei neun davon liegt es am Einbau (falscher Ort, falscher Zeitpunkt, verdeckt). Am meisten fällt Pixel auf, der bei jedem Satz zwischen Sitzen und Stehen springt (R5-AN-52).
 8. **Die Dialoge klingen nicht nach KI.** Über alle Welten ist der Befund gering bis mittel; auffällig sind nicht einzelne Sätze, sondern Baupläne, die sich wiederholen (Pixels Dreierreihe beim Schnuppern, Max' „Ich X nicht …“, „entweder … oder“, die Superlativ-Bilanz). In Welt 2 und 3 sind je rund 2 % der Zeilen zum Umschreiben benannt. Von gut 90 geprüften Anspielungen und Filmzitaten passen alle bis auf zwei.
 9. **Welt 4 ist als Entwurf tragfähig, braucht vor dem Bau aber vier Entscheidungen:** zwei Gespräche ohne Ausstieg (R5-W4-11), der nie ausgesprochene Auftrag (ND-D-01), die Regel der Genre-Kette (R5-W4-05) und eine Bewegungsliste, die um den Faktor vier bis sechs zu kurz ist (R5-W4-14).
 10. **Bei den Werkzeugen lohnt sich wenig Neues.** Meshy kann inzwischen Vierbeiner und liefert damit eine Winkelquelle für Pixel und die Ziegen. Synfig, Audio2Face und ozz-animation bringen für dieses Spiel nichts; für den Mund reicht eine vorab berechnete Lautstärke-Kurve, für die Musik lohnt ein kleiner Versuch mit ACE-Step 1.5.
@@ -82,12 +82,12 @@ Acht verschiedene Fehler. Sieben davon sind im laufenden Spiel mit echten Klicks
 | Welt 2 | 61 | 4 | 29 | 28 |
 | Welt 3 | 31 | 1 | 16 | 14 |
 | Welt 4 (nur Text) | 34 | 1 | 16 | 17 |
-| Animationen | 28 | 0 | 16 | 12 |
+| Animationen | 33 | 0 | 20 | 13 |
 | Texte Prolog bis Welt 1 | 45 | 0 | 5 | 40 |
 | Texte Welt 2 und 3 | 49 | 0 | 3 | 46 |
 | Workflow | 19 | 0 | 13 | 6 |
 | Externe Quellen und Werkzeuge | 7 | 0 | 4 | 3 |
-| **Summe** | **366** | **8** | **147** | **211** |
+| **Summe** | **371** | **8** | **151** | **212** |
 
 Gezählt ist jede Kennung einmal, in dem Kapitel, in dem sie steht. Derselbe Fehler, den mehrere Prüfer unabhängig gemeldet haben, steht als Sammelfund im Kapitel Weltübergreifend und ist in der Zeile seiner Welt mitgezählt. Die Zahlen sagen deshalb etwas über die Menge der Arbeit, nicht über die Güte einer Welt: Welt 2 hat die meisten Funde, weil dort am meisten nachgestellt werden musste, und Welt 3 die wenigsten, weil sie gerade überarbeitet wurde. Fünf Einstufungen hat der Reality-Check geändert; sie sind in der Spalte Priorität vermerkt.
 
@@ -98,7 +98,7 @@ Zum Schluss hat ein eigener Prüfer den fertigen Bericht gegen Belege, Notizen u
 - **Geprüft:** alle kritischen Funde (Belege geöffnet, Ursache im Code gegengelesen), rund 60 wichtige Funde als Stichprobe quer über alle Kapitel, alle handgeschriebenen Teile Satz für Satz gegen die Notizen, 25 Zitate in `texte.csv`, die zusammengelegten Doppelfunde und Muster, die Vollständigkeit gegen den Auftrag.
 - **Selbst im Spiel nachgestellt** (sechs Läufe, echte Klicks und Tasten): R5-P-01, R5-W1-34, R5-W2-24 und R5-W2-17 treten genau so auf wie beschrieben. R5-W2-06 ist bestätigt, heilt aber nach einem Programm-Neustart. R5-W1-44 ließ sich auf dem kurzen Weg eines Spielers nicht nachstellen.
 - **Ergebnis:** 38 Korrekturen, alle eingearbeitet. Ein neuer kritischer Fund (R5-RC-01). Zwei Funde von kritisch auf wichtig gesetzt (GD-W1-K1, R5-W2-06), zwei von wichtig auf kosmetisch (R5-P-09, R5-W2-13), einer von kosmetisch auf wichtig (der Zuruf-Fehler R5-P-08, Sammelfund S-06). Mehrere Sätze der Zusammenfassung waren eine Stufe zu stark formuliert und sind berichtigt; veraltete Sätze in drei Fundzeilen sind ersetzt.
-- **Nicht vom Reality-Check geprüft:** die Animationen im laufenden Spiel (zweiter Animations-Durchgang, erst danach fertig geworden), die Netzquellen im Kapitel Externe Quellen (nur gegen die Notiz gelesen), R5-W2-28, R5-W3-22 und R5-W4-11 nur an Belegbildern und Code.
+- **Nicht vom Reality-Check geprüft:** die Animationen im laufenden Spiel (zweiter Animations-Durchgang, erst danach fertig geworden; dort hat die zusammenführende Sitzung nur geprüft, dass jeder Beleg vorhanden ist, und drei Filme als Bildfolge angesehen: R5-AN-52 und R5-AN-65 zeigen, was die Funde sagen), die Netzquellen im Kapitel Externe Quellen (nur gegen die Notiz gelesen), R5-W2-28, R5-W3-22 und R5-W4-11 nur an Belegbildern und Code.
 - **Urteil des Prüfers:** Der Bericht ist im Kern ehrlich; die nachgestellten kritischen Funde stimmen, die Zahlen stimmen fast alle mit den Notizen überein, die Lücken stehen in den Kapiteln unter „Nicht geprüft“. Mit den Korrekturen ist er als Grundlage für die Behebung tragfähig.
 
 ## Inhalt
