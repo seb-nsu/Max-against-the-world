@@ -1,0 +1,509 @@
+abschnitt,figur,animation,art,von,bilder,schritte,ms,dauer_s,schleife,aufruf_status,aufruf_art,fundstellen,vorgabe
+übergreifend,max,idle,Stehen,0,8,14,160,2.24,ja,genutzt,Code; Mechanik,Ruhe (Popochiu) | game/game/rooms/dorfplatz/room_dorfplatz.gd:62,"Grundpaket (Stehen, Reden, Gang)"
+übergreifend,max,walk,Gang/Fortbewegung,8,8,8,60,0.48,ja,genutzt,Code; Mechanik,"Gang: Spielfigur, walk_speed 150 (character_max.tscn:8) | game/skripte/welt_3.gd:537","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,max,walk_alt,Altfassung,16,8,8,110,0.88,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+übergreifend,max,treppe_walk,Gang/Fortbewegung,24,17,17,95,1.61,ja,genutzt,Code; Mechanik,Treppe über animation_prefix (cq_raum.gd:149) | game/skripte/objekte/cq_raum.gd:148,Gesten-Regie Z. 53
+übergreifend,max,barfuss,Gang/Fortbewegung,41,8,8,73,0.58,ja,genutzt,Code,game/skripte/welt_2.gd:1229,Gesten-Regie Z. 117
+übergreifend,max,aufheben,Geste (einmalig),49,7,11,110,1.21,nein,genutzt,Code,game/skripte/spiel.gd:812,Gesten-Regie Z. 230
+übergreifend,max,benutzen,Geste (einmalig),56,7,10,120,1.2,nein,genutzt,ZEILE 8× (vor 8); Code,game/skripte/gesten_einsatz.gd:54 P0_DACH_MAX_0480 | game/skripte/gesten_einsatz.gd:55 P0_DACH_MAX_0670 | game/skripte/gesten_einsatz.gd:69 W2_KRON_MAX_0040 | game/game/rooms/klassenzimmer/hotspots/kessel/hotspot_kessel.gd:44 | game/skripte/finale.gd:264,Gesten-Regie Z. 231
+übergreifend,max,bohne,Geste (einmalig),63,11,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_1.gd:14 W1_DORF_MAX_1140,Gesten-Regie Z. 65; Status W1-B09; Skript-Regie W1_DORF_MAX_1140
+übergreifend,max,fallen,Geste (einmalig),74,8,11,100,1.1,nein,genutzt,Code,game/game/rooms/dorfplatz/room_dorfplatz.gd:111 | game/game/rooms/dorfplatz/room_dorfplatz.gd:112 | game/game/rooms/dorfplatz/room_dorfplatz.gd:199,Gesten-Regie Z. 227
+übergreifend,max,gaehnen,Geste (einmalig),82,7,12,130,1.56,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_einsatz.gd:53 P0_WOHN_MAX_1220 | game/skripte/gesten_einsatz.gd:553,Gesten-Regie Z. 234
+übergreifend,max,hinsetzen,Geste (einmalig),89,9,18,110,1.98,nein,genutzt,ZEILE 2× (bleibt 2),game/skripte/gesten_einsatz.gd:66 W2_TRAI_MAX_0040 | game/skripte/gesten_einsatz.gd:67 W2_TRAI_MAX_0130,"Gesten-Regie Z. 236; Skript-Regie W2_TRAI_MAX_0040,W2_TRAI_MAX_0130"
+übergreifend,max,kochloeffel,Geste (einmalig),98,8,12,110,1.32,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_1.gd:21 W1_STAB_STA_0510 | game/skripte/gesten_welt_1.gd:22 W1_STAB_MAX_0590,Gesten-Regie Z. 66; Status W1-B07; Skript-Regie W1_STAB_MAX_0590
+übergreifend,max,kopf_kratzen,Geste (einmalig),106,7,17,110,1.87,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_einsatz.gd:57 W1_LUFT_MAX_0570 | game/skripte/gesten_einsatz.gd:553,Gesten-Regie Z. 233; Skript-Regie W1_LUFT_MAX_0570
+übergreifend,max,melken,"Schleife (Ruhe, Arbeit)",113,8,8,140,1.12,ja,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_einsatz.gd:88 W1_SCHM_MAX_0440,Gesten-Regie Z. 64; Status W1-B08; Skript-Regie W1_SCHM_MAX_0440
+übergreifend,max,schulterzucken,Geste (einmalig),121,5,11,120,1.32,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_einsatz.gd:58 W2_TAG1_MAX_0130,Gesten-Regie Z. 232
+übergreifend,max,vom_boden_aufstehen,Geste (einmalig),126,9,12,130,1.56,nein,genutzt,ZEILE 1× (vor 1); Code,game/skripte/gesten_einsatz.gd:68 W2_TRAI_MAX_0110 | game/game/rooms/dorfplatz/room_dorfplatz.gd:199 | game/game/rooms/dorfplatz/room_dorfplatz.gd:208 | game/game/rooms/dorfplatz/room_dorfplatz.gd:209,Gesten-Regie Z. 228
+übergreifend,max,vom_sofa_aufstehen,Geste (einmalig),135,9,15,120,1.8,nein,genutzt,Code,game/game/rooms/wohnzimmer/room_wohnzimmer.gd:148 | game/game/rooms/wohnzimmer/room_wohnzimmer.gd:178 | game/game/rooms/wohnzimmer/room_wohnzimmer.gd:189,Gesten-Regie Z. 52
+übergreifend,max,wenden,Geste (einmalig),144,6,8,110,0.88,nein,genutzt,Code,game/game/rooms/dorfplatz/room_dorfplatz.gd:178,Gesten-Regie Z. 229
+übergreifend,max,zeigen,Geste (einmalig),150,5,17,100,1.7,nein,genutzt,"ZEILE 8× (vor 7, mit 1); Code",game/skripte/gesten_einsatz.gd:59 W2_DISK_MAX_0210 | game/skripte/gesten_einsatz.gd:60 W2_DISK_MAX_0230 | game/skripte/gesten_einsatz.gd:61 W2_DISK_MAX_0250 | game/skripte/spiel.gd:449,"Gesten-Regie Z. 235; Skript-Regie W2_NIL_MAX_0400,FI_DACH_MAX_0050"
+übergreifend,max,diskus,Geste (einmalig),155,11,20,100,2.0,nein,genutzt,ZEILE 4× (vor 4),game/skripte/gesten_welt_2.gd:18 W2_FINA_NAR_0120 | game/skripte/gesten_welt_2.gd:20 W2_FINA_NAR_0160 | game/skripte/gesten_welt_2.gd:21 W2_FINA_NAR_0170,Gesten-Regie Z. 121; Status W2-P02
+übergreifend,max,gehen_hinten,Gang/Fortbewegung,166,8,8,60,0.48,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 226
+übergreifend,max,gehen_vorn,Gang/Fortbewegung,174,8,8,60,0.48,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 225
+übergreifend,max,wackeln,Geste (einmalig),182,7,21,100,2.1,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:19 W2_FINA_MAX_0130,Gesten-Regie Z. 122; Status W2-P02
+übergreifend,max,heisser_sand,Geste (einmalig),189,8,24,90,2.16,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_2.gd:12 W2_TAG1_MAX_0110,Gesten-Regie Z. 118; Status W2-P01; Skript-Regie W2_TAG1_MAX_0110
+übergreifend,max,katapult,Geste (einmalig),197,14,24,110,2.64,nein,genutzt,ZEILE 3× (vor 3),game/skripte/gesten_welt_2.gd:13 W2_TRAI_NAR_0050 | game/skripte/gesten_welt_2.gd:14 W2_TRAI_NAR_0090 | game/skripte/gesten_welt_2.gd:15 W2_TRAI_NAR_0150,"Gesten-Regie Z. 119; Status W2-P01; Skript-Regie W2_TRAI_NAR_0050,W2_TRAI_NAR_0090"
+übergreifend,max,speer,Geste (einmalig),211,12,21,100,2.1,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_2.gd:16 W2_FINA_NAR_0040 | game/skripte/gesten_welt_2.gd:17 W2_FINA_NAR_0070,Gesten-Regie Z. 120; Status W2-P02
+übergreifend,max,talk_hand,Reden,223,6,14,130,1.82,ja,genutzt,ZEILE 446× (statt_talk 446),game/skripte/gesten_einsatz.gd:98 P0_WOHN_MAX_0002 | game/skripte/gesten_einsatz.gd:99 P0_WOHN_MAX_0010 | game/skripte/gesten_einsatz.gd:100 P0_WOHN_MAX_0040,"Skript-Regie P0_WOHN_MAX_0070,W1_ANK_MAX_0030"
+übergreifend,max,talk,Reden,229,4,4,130,0.52,ja,genutzt,Mechanik,"Reden (Popochiu), 2806 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,max,code_sicht,Geste (einmalig),233,2,11,120,1.32,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:42 W3_TUER_MAX_0150,Skript-Regie W3_TUER_MAX_0150
+übergreifend,max,gedankentrick,Geste (einmalig),235,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:88 W3_EING_MAX_0160,Skript-Regie W3_EING_MAX_0160
+übergreifend,max,handy,Geste (einmalig),238,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:14 W3_ANK_MAX_0100,Status W3-P01
+übergreifend,max,hexenschuss,Geste (einmalig),241,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:54 W3_TURM_MAX_0090,Status W3-P01
+übergreifend,max,hexenschuss_gehen,Gang/Fortbewegung,244,8,8,85,0.68,ja,genutzt,Code,game/skripte/welt_3.gd:539 | game/skripte/welt_3.gd:540,ohne Vorgabe
+übergreifend,max,hochhalten,Geste (einmalig),252,3,15,120,1.8,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_3.gd:56 W3_TURM_MAX_0380 | game/skripte/gesten_welt_3.gd:83 W3_ENDE_MAX_0120,"Skript-Regie W3_TURM_MAX_0380,W3_ENDE_MAX_0120"
+übergreifend,max,kapsel_aufstehen,Geste (einmalig),255,5,19,120,2.28,nein,ungenutzt,,,Status W3-B48
+übergreifend,max,kapsel_aussteigen,Geste (einmalig),260,2,7,120,0.84,nein,genutzt,Code,game/skripte/welt_3.gd:394 | game/skripte/welt_3.gd:2492 | game/skripte/welt_3.gd:2503,Status W3-B48
+übergreifend,max,kapsel_einsteigen,Geste (einmalig),262,2,6,120,0.72,nein,genutzt,Code,game/skripte/welt_3.gd:2512 | game/skripte/welt_3.gd:2520,Status W3-B49
+übergreifend,max,kapsel_hinlegen,Geste (einmalig),264,5,19,120,2.28,nein,ungenutzt,,,Status W3-B49
+übergreifend,max,nudeln,Geste (einmalig),269,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:96 W3_SUPP_MAX_0110,ohne Vorgabe
+übergreifend,max,pastille,Geste (einmalig),272,2,11,120,1.32,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:36 W3_APO_MAX_0570,Status W3-P03
+übergreifend,max,portalgeraet,Geste (einmalig),274,3,20,110,2.2,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:100 W3_KAM1_NAR_0090,Status W3-P31
+übergreifend,max,regen_wischen,Geste (einmalig),277,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:13 W3_ANK_MAX_0020,Status W3-P01; Skript-Regie W3_ANK_MAX_0020
+übergreifend,max,ruecken_halten,Geste (einmalig),280,3,19,130,2.47,nein,genutzt,WARTEN,game/skripte/gesten_einsatz.gd:551,Status W3-P01
+übergreifend,max,schlucken,Geste (einmalig),283,3,12,120,1.44,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:37 W3_APO_MAX_0600,Skript-Regie W3_APO_MAX_0600
+übergreifend,max,stempel_ansehen,Geste (einmalig),286,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:31 W3_TEST_MAX_0320,Status W3-P01
+übergreifend,max,tasche,Geste (einmalig),289,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:70 W3_BAS_MAX_0060,Status W3-P04; Skript-Regie W3_BAS_MAX_0060
+übergreifend,max,tippen,Geste (einmalig),292,3,30,120,3.6,nein,genutzt,ZEILE 3× (mit 3),game/skripte/gesten_welt_3.gd:60 W3_TERM_MAX_0080 | game/skripte/gesten_welt_3.gd:61 W3_TERM_MAX_0120 | game/skripte/gesten_welt_3.gd:62 W3_TERM_MAX_0150,ohne Vorgabe
+übergreifend,max,zeitlupe,Geste (einmalig),295,10,48,120,5.76,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:53 W3_TURM_NAR_0080,Status W3-P02; Skript-Regie W3_TURM_NAR_0080
+übergreifend,opa,idle,Stehen,0,8,14,170,2.38,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+übergreifend,opa,talk_alt,Altfassung,8,4,4,140,0.56,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+übergreifend,opa,walk,Gang/Fortbewegung,12,12,12,120,1.44,ja,genutzt,Mechanik,"Gang: room_dachboden.gd:85 walk_to, walk_speed 55","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,opa,walk_alt,Altfassung,24,8,8,130,1.04,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+übergreifend,opa,erklaeren,"Schleife (Ruhe, Arbeit)",32,6,6,150,0.9,ja,genutzt,ZEILE 8× (statt_talk 8),game/skripte/gesten_einsatz.gd:39 P0_DACH_OPA_0030 | game/skripte/gesten_einsatz.gd:40 P0_DACH_OPA_0040 | game/skripte/gesten_einsatz.gd:41 P0_DACH_OPA_0060,"Gesten-Regie Z. 55; Status PF-B02; Skript-Regie P0_DACH_OPA_0040,ZS1_DACH_OPA_0100"
+übergreifend,opa,kopf_kratzen,Geste (einmalig),38,8,11,100,1.1,nein,genutzt,ZEILE 2× (vor 2); WARTEN,game/skripte/gesten_einsatz.gd:50 P0_DACH_OPA_0610 | game/skripte/gesten_einsatz.gd:51 P0_DACH_OPA_1364 | game/skripte/gesten_einsatz.gd:556,Gesten-Regie Z. 58; Status PF-B15
+übergreifend,opa,panik,"Schleife (Ruhe, Arbeit)",46,12,12,80,0.96,ja,genutzt,ZEILE 3× (statt_talk 3),game/skripte/gesten_einsatz.gd:47 P0_DACH_OPA_0690 | game/skripte/gesten_einsatz.gd:48 P0_DACH_OPA_1676 | game/skripte/gesten_einsatz.gd:49 P0_DACH_OPA_1140,Gesten-Regie Z. 56; Status PF-B03; Skript-Regie P0_DACH_OPA_0690
+übergreifend,opa,talk,Reden,58,9,9,140,1.26,ja,genutzt,Mechanik,"Reden (Popochiu), 159 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,opa,werkbank,"Schleife (Ruhe, Arbeit)",67,5,10,120,1.2,ja,genutzt,Code,game/game/rooms/dachboden/room_dachboden.gd:78 | game/game/rooms/dachboden/room_dachboden.gd:89,Gesten-Regie Z. 57; Status PF-B14
+übergreifend,pixel,idle,Stehen,0,6,6,450,2.7,ja,genutzt,Code; Mechanik,Ruhe (Popochiu) | game/game/characters/pixel/character_pixel.gd:27 | game/game/characters/pixel/character_pixel.gd:34 | game/game/characters/pixel/character_pixel.gd:71,"Grundpaket (Stehen, Reden, Gang)"
+übergreifend,pixel,schlafen,"Schleife (Ruhe, Arbeit)",6,4,4,550,2.2,ja,genutzt,Code,game/game/characters/pixel/character_pixel.gd:106 | game/game/characters/pixel/character_pixel.gd:107 | game/game/rooms/dachboden/room_dachboden.gd:147,Gesten-Regie Z. 237
+übergreifend,pixel,talk_alt,Altfassung,10,4,4,160,0.64,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+übergreifend,pixel,stehen,"Schleife (Ruhe, Arbeit)",14,8,8,300,2.4,ja,genutzt,Code,game/game/characters/pixel/character_pixel.gd:24 | game/game/characters/pixel/character_pixel.gd:29 | game/game/characters/pixel/character_pixel.gd:34,Gesten-Regie Z. 238
+übergreifend,pixel,aufstehen,Geste (einmalig),22,7,15,110,1.65,nein,genutzt,Code,game/game/characters/pixel/character_pixel.gd:86 | game/game/characters/pixel/character_pixel.gd:87,Gesten-Regie Z. 239
+übergreifend,pixel,aufwachen,Geste (einmalig),29,3,28,120,3.36,nein,genutzt,Code,game/game/rooms/dachboden/room_dachboden.gd:179 | game/game/rooms/dachboden/room_dachboden.gd:180,Gesten-Regie Z. 54; Status PF-B01
+übergreifend,pixel,fauchen,Geste (einmalig),32,5,11,120,1.32,nein,genutzt,ZEILE 5× (vor 5),game/skripte/gesten_einsatz.gd:83 W2_TRAI_PIX_0140 | game/skripte/gesten_einsatz.gd:84 W2_KRON_PIX_0220 | game/skripte/gesten_einsatz.gd:85 W2_DUEL_PIX_0080,Gesten-Regie Z. 245
+übergreifend,pixel,haare,Geste (einmalig),37,5,19,90,1.71,nein,genutzt,ZEILE 3× (vor 3),game/skripte/gesten_einsatz.gd:89 W1_TURM_PIX_0200 | game/skripte/gesten_einsatz.gd:90 W1_TURM_PIX_0210 | game/skripte/gesten_einsatz.gd:91 W1_TURM_PIX_0220,Gesten-Regie Z. 68; Status W1-B19; Skript-Regie W1_TURM_PIX_0200
+übergreifend,pixel,hinlegen,Geste (einmalig),42,6,17,120,2.04,nein,genutzt,Code,game/game/rooms/dachboden/room_dachboden.gd:188 | game/game/rooms/dachboden/room_dachboden.gd:189,Gesten-Regie Z. 240
+übergreifend,pixel,minka_umgarnen,Geste (einmalig),48,8,26,110,2.86,nein,genutzt,Code,game/game/rooms/taverne/room_taverne.gd:118 | game/game/rooms/taverne/room_taverne.gd:124,Gesten-Regie Z. 67; Status W1-B04
+übergreifend,pixel,ohrfeige,Geste (einmalig),56,4,11,110,1.21,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_3.gd:39 W3_SOFA_PIX_0520 | game/skripte/gesten_welt_3.gd:40 W3_SOFA_PIX_0540,Gesten-Regie Z. 249; Skript-Regie W3_SOFA_PIX_0520
+übergreifend,pixel,putzen,"Schleife (Ruhe, Arbeit)",60,6,13,140,1.82,ja,genutzt,WARTEN,game/skripte/gesten_einsatz.gd:555,Gesten-Regie Z. 244
+übergreifend,pixel,talk,Reden,66,4,9,160,1.44,ja,genutzt,Mechanik,"Reden (Popochiu), 2097 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,pixel,schnuppern,Geste (einmalig),70,4,12,130,1.56,nein,genutzt,ZEILE 6× (vor 6),game/skripte/gesten_einsatz.gd:76 W1_ANK_PIX_0040 | game/skripte/gesten_einsatz.gd:77 W2_DISK_PIX_0070 | game/skripte/gesten_einsatz.gd:78 W2_DISK_PIX_0110,Gesten-Regie Z. 242
+übergreifend,pixel,schwanz_zucken,"Schleife (Ruhe, Arbeit)",74,4,10,140,1.4,ja,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_einsatz.gd:82 W2_THRO_PIX_0040 | game/skripte/gesten_einsatz.gd:555 | game/skripte/gesten_einsatz.gd:555,Gesten-Regie Z. 243; Skript-Regie W2_THRO_PIX_0040
+übergreifend,pixel,springen,Geste (einmalig),78,7,11,110,1.21,nein,genutzt,Mechanik,springen_zu (cq_figur.gd:139),Gesten-Regie Z. 241
+übergreifend,pixel,tragen,Gang/Fortbewegung,85,8,8,100,0.8,ja,ungenutzt,,,Gesten-Regie Z. 248
+übergreifend,pixel,vom_schrank_fallen,Geste (einmalig),93,4,9,100,0.9,nein,ungenutzt,,,Gesten-Regie Z. 250
+übergreifend,pixel,gehen_hinten,Gang/Fortbewegung,97,8,8,70,0.56,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 247
+übergreifend,pixel,gehen_vorn,Gang/Fortbewegung,105,8,8,70,0.56,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 246
+übergreifend,pixel,walk,Gang/Fortbewegung,113,8,8,30,0.24,ja,genutzt,Mechanik,"Gang: Spielfigur/Begleiter, walk_speed 110 (character_pixel.tscn:9); room_taverne.gd:121 laufen_zu 60","Grundpaket (Stehen, Reden, Gang)"
+übergreifend,pixel,hebel,Geste (einmalig),121,2,9,120,1.08,nein,ungenutzt,,,ohne Vorgabe
+übergreifend,pixel,kabel,Geste (einmalig),123,3,14,120,1.68,nein,genutzt,ZEILE 5× (mit 5),game/skripte/gesten_welt_3.gd:64 W3_TERM_PIX_0220 | game/skripte/gesten_welt_3.gd:65 W3_TERM_PIX_0230 | game/skripte/gesten_welt_3.gd:66 W3_TERM_PIX_0240,Status W3-P06; Skript-Regie W3_TERM_PIX_0220
+übergreifend,pixel,kriechen,Gang/Fortbewegung,126,3,4,140,0.56,ja,ungenutzt,,,Status W3-B03
+übergreifend,pixel,morse,Geste (einmalig),129,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:63 W3_TERM_PIX_0130,Status W3-P06; Skript-Regie W3_TERM_PIX_0130
+übergreifend,pixel,schieben,Geste (einmalig),132,2,9,120,1.08,nein,ungenutzt,,,ohne Vorgabe
+übergreifend,pixel,tasse,Geste (einmalig),134,3,14,120,1.68,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:75 W3_PIEP_PIX_0010,Status W3-P07; Skript-Regie W3_PIEP_PIX_0010
+welt-1,alwin,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,alwin,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,alwin,walk,Gang/Fortbewegung,8,8,8,45,0.36,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,alwin,kochbuch,"Schleife (Ruhe, Arbeit)",16,6,16,120,1.92,ja,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_1.gd:25 W1_HOGG_ALW_0402 | game/skripte/gesten_welt_1.gd:72,Gesten-Regie Z. 91; Status W1-B83
+welt-1,alwin,talk,Reden,22,8,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 32 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,alwin,ruehren,"Schleife (Ruhe, Arbeit)",30,8,8,140,1.12,ja,genutzt,Code,game/game/rooms/klassenzimmer/room_klassenzimmer.gd:91 | game/game/rooms/klassenzimmer/room_klassenzimmer.gd:92,Gesten-Regie Z. 90; Status W1-B26
+welt-1,goblin_1,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,goblin_1,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,goblin_1,walk,Gang/Fortbewegung,8,8,8,40,0.32,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,goblin_1,pickel,"Schleife (Ruhe, Arbeit)",16,2,6,140,0.84,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:55,Gesten-Regie Z. 100; Status W1-B35
+welt-1,goblin_1,talk,Reden,18,2,13,110,1.43,ja,genutzt,Mechanik,"Reden (Popochiu), 4 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,goblin_2,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,goblin_2,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,goblin_2,walk,Gang/Fortbewegung,8,8,8,35,0.28,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,goblin_2,gaehnen,"Schleife (Ruhe, Arbeit)",16,4,20,120,2.4,ja,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:76,Gesten-Regie Z. 101; Status W1-B36
+welt-1,goblin_2,talk,Reden,20,4,13,130,1.69,ja,genutzt,Mechanik,"Reden (Popochiu), 2 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,gollo,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,gollo,walk,Gang/Fortbewegung,8,8,8,55,0.44,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,gollo,ring_werfen,Geste (einmalig),20,6,9,130,1.17,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_1.gd:18 W1_TAV_GOL_1210,Gesten-Regie Z. 74; Status W1-B06; Skript-Regie W1_TAV_GOL_1210
+welt-1,gollo,ringschachtel,"Schleife (Ruhe, Arbeit)",26,6,15,110,1.65,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:51,Gesten-Regie Z. 75; Status W1-B78
+welt-1,gollo,talk_geste,Reden,16,4,17,120,2.04,ja,ungenutzt,,,ohne Vorgabe
+welt-1,gollo,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 20 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,grimmzahn,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,grimmzahn,walk,Gang/Fortbewegung,8,8,8,45,0.36,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,grimmzahn,protest,"Schleife (Ruhe, Arbeit)",16,3,17,130,2.21,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:54,Gesten-Regie Z. 99; Status W1-B34
+welt-1,grimmzahn,talk_geste,Reden,19,5,21,110,2.31,ja,ungenutzt,,,ohne Vorgabe
+welt-1,grimmzahn,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 30 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,huhn,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,huhn,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 4 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,huhn,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,huhn,plustern,"Schleife (Ruhe, Arbeit)",12,3,14,140,1.96,ja,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_1.gd:19 W1_TAV_PIX_1470 | game/skripte/gesten_welt_1.gd:63,Gesten-Regie Z. 77; Status W1-B38
+welt-1,huhn,springen,Geste (einmalig),15,7,7,90,0.63,nein,genutzt,Mechanik,springen_zu (cq_figur.gd:139),ohne Vorgabe
+welt-1,humbert,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,humbert,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,humbert,walk,Gang/Fortbewegung,8,8,8,60,0.48,ja,genutzt,Mechanik,Gang: room_taverne.gd:145 laufen_zu 60,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,humbert,keller,Geste (einmalig),16,10,13,130,1.69,nein,genutzt,Code,game/game/rooms/taverne/room_taverne.gd:146,Gesten-Regie Z. 73; Status W1-B05
+welt-1,humbert,polieren,"Schleife (Ruhe, Arbeit)",26,7,8,150,1.2,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:50,Gesten-Regie Z. 72; Status W1-B30
+welt-1,humbert,talk,Reden,33,6,28,110,3.08,ja,genutzt,Mechanik,"Reden (Popochiu), 24 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,maklerin,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,maklerin,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,maklerin,walk,Gang/Fortbewegung,8,8,8,50,0.4,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,maklerin,notieren,"Schleife (Ruhe, Arbeit)",16,3,16,140,2.24,ja,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_1.gd:35 W1_LUFT_MAK_0420 | game/skripte/gesten_welt_1.gd:74,Gesten-Regie Z. 97; Status W1-B33
+welt-1,maklerin,talk,Reden,19,4,21,110,2.31,ja,genutzt,Mechanik,"Reden (Popochiu), 9 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,max_pilz,idle,Stehen,0,8,14,160,2.24,ja,genutzt,Code; Mechanik,Ruhe (Popochiu) | game/game/rooms/dorfplatz/room_dorfplatz.gd:62,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,max_pilz,walk,Gang/Fortbewegung,8,8,8,60,0.48,ja,genutzt,Code; Mechanik,"Gang: Spielfigur, walk_speed 150 (character_max.tscn:8) | game/skripte/welt_3.gd:537","Grundpaket (Stehen, Reden, Gang)"
+welt-1,max_pilz,talk,Reden,16,6,14,130,1.82,ja,genutzt,Mechanik,"Reden (Popochiu), 2806 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,max_pilz,gehen_vorn,Gang/Fortbewegung,22,8,8,60,0.48,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 225
+welt-1,max_pilz,gehen_hinten,Gang/Fortbewegung,30,8,8,60,0.48,ja,genutzt,Mechanik,als walk_d/walk_u (cq_figur.gd:308),Gesten-Regie Z. 226
+welt-1,minka,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,minka,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 4 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,minka,walk,Gang/Fortbewegung,8,16,16,66,1.06,ja,genutzt,Mechanik,Gang: room_taverne.gd:134/135 laufen_zu 80/110,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,minka,putzen,"Schleife (Ruhe, Arbeit)",24,3,16,140,2.24,ja,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:62,Gesten-Regie Z. 76; Status W1-B37
+welt-1,moderwort,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,moderwort,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,moderwort,walk,Gang/Fortbewegung,8,8,8,70,0.56,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,moderwort,nase_putzen,"Schleife (Ruhe, Arbeit)",16,5,13,120,1.56,ja,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:77,Gesten-Regie Z. 107; Status W1-B81
+welt-1,moderwort,niesen,Geste (einmalig),21,9,28,90,2.52,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_1.gd:46 W1_THRO_MOD_0250,Gesten-Regie Z. 106; Status W1-B21; Skript-Regie W1_THRO_MOD_0250
+welt-1,moderwort,talk,Reden,30,6,22,110,2.42,ja,genutzt,Mechanik,"Reden (Popochiu), 18 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,moderwort,zaubern,Geste (einmalig),36,4,21,120,2.52,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_1.gd:45 W1_THRO_MOD_0050,Gesten-Regie Z. 105; Status W1-B20; Skript-Regie W1_THRO_MOD_0050
+welt-1,pixel_ziege,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Code; Mechanik,Ruhe (Popochiu) | game/game/characters/pixel/character_pixel.gd:27 | game/game/characters/pixel/character_pixel.gd:34 | game/game/characters/pixel/character_pixel.gd:71,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,pixel_ziege,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 2097 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,pixel_ziege,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,genutzt,Mechanik,wird beim Laden durch „gehen“ ersetzt (cq_figur.gd:318),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,pixel_ziege,gehen,Gang/Fortbewegung,12,8,8,110,0.88,ja,genutzt,Mechanik,ersetzt walk (cq_figur.gd:318); kein Lauf-Aufruf für diese Figur gefunden,Gesten-Regie Z. 88; Status W1-B15
+welt-1,rotkaeppchen,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,rotkaeppchen,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,rotkaeppchen,walk,Gang/Fortbewegung,8,8,8,60,0.48,ja,genutzt,Mechanik,Gang: room_dorfplatz.gd:277/279 laufen_zu 90/110,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,rotkaeppchen,pakete,"Schleife (Ruhe, Arbeit)",16,4,15,120,1.8,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:53,Gesten-Regie Z. 96; Status W1-B32
+welt-1,rotkaeppchen,talk,Reden,20,6,24,110,2.64,ja,genutzt,Mechanik,"Reden (Popochiu), 17 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmied,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmied,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,schmied,walk,Gang/Fortbewegung,8,8,8,45,0.36,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmied,abschrecken,Geste (einmalig),16,6,10,130,1.3,nein,ungenutzt,,,Gesten-Regie Z. 82; Status W1-B46
+welt-1,schmied,blasebalg,"Schleife (Ruhe, Arbeit)",22,6,6,130,0.78,ja,ungenutzt,,,Gesten-Regie Z. 80; Status W1-B44
+welt-1,schmied,haemmern,"Schleife (Ruhe, Arbeit)",28,7,10,100,1.0,ja,genutzt,Code,game/game/rooms/schmiede/room_schmiede.gd:52 | game/game/rooms/schmiede/room_schmiede.gd:53 | game/game/rooms/schmiede/room_schmiede.gd:63,Gesten-Regie Z. 78; Status W1-B27
+welt-1,schmied,ins_feuer,Geste (einmalig),35,8,12,120,1.44,nein,ungenutzt,,,Gesten-Regie Z. 79; Status W1-B43
+welt-1,schmied,talk,Reden,43,8,9,150,1.35,ja,genutzt,Mechanik,"Reden (Popochiu), 14 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmied,schweiss_abwischen,Geste (einmalig),51,7,20,110,2.2,nein,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:69,Gesten-Regie Z. 83; Status W1-B84
+welt-1,schmied,zum_amboss,Geste (einmalig),58,8,11,120,1.32,nein,ungenutzt,,,Gesten-Regie Z. 81; Status W1-B45
+welt-1,schmiede_ziege,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmiede_ziege,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 7 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmiede_ziege,walk,Gang/Fortbewegung,8,12,12,100,1.2,ja,genutzt,Mechanik,wird beim Laden durch „gehen“ ersetzt (cq_figur.gd:318),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schmiede_ziege,drehen,Geste (einmalig),20,4,18,120,2.16,nein,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:70,Gesten-Regie Z. 85; Status W1-B39
+welt-1,schmiede_ziege,gehen,Gang/Fortbewegung,24,8,8,110,0.88,ja,genutzt,Mechanik,ersetzt walk (cq_figur.gd:318); kein Lauf-Aufruf für diese Figur gefunden,Gesten-Regie Z. 84; Status W1-B16
+welt-1,schwan,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schwan,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 1 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,schwan,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,schwan,fauchen,Geste (einmalig),12,3,18,120,2.16,nein,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:78,Gesten-Regie Z. 108; Status W1-B41
+welt-1,smaugi,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,smaugi,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,smaugi,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,smaugi,kram_hergeben,"Schleife (Ruhe, Arbeit)",12,6,24,120,2.88,ja,genutzt,ZEILE 4× (vor 4),game/skripte/gesten_welt_1.gd:38 W1_SMAU_SMA_0510 | game/skripte/gesten_welt_1.gd:39 W1_SMAU_HUM_0530 | game/skripte/gesten_welt_1.gd:40 W1_SMAU_GRI_0550,Gesten-Regie Z. 103; Status W1-B24; Skript-Regie W1_SMAU_HUM_0530
+welt-1,smaugi,talk,Reden,18,4,9,130,1.17,ja,genutzt,Mechanik,"Reden (Popochiu), 22 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,smaugi,schniefen,"Schleife (Ruhe, Arbeit)",22,3,19,130,2.47,ja,genutzt,ZEILE 3× (statt_talk 3),game/skripte/gesten_welt_1.gd:37 W1_SMAU_SMA_0380 | game/skripte/gesten_welt_1.gd:42 W1_SMAU_SMA_0540 | game/skripte/gesten_welt_1.gd:43 W1_SMAU_SMA_0610,Gesten-Regie Z. 104; Status W1-B25; Skript-Regie W1_SMAU_SMA_0610
+welt-1,smaugi,staubwedel,"Schleife (Ruhe, Arbeit)",25,6,16,110,1.76,ja,genutzt,RUHE,game/skripte/gesten_welt_1.gd:56,Gesten-Regie Z. 102; Status W1-B82
+welt-1,stabmacher,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,stabmacher,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,stabmacher,walk,Gang/Fortbewegung,8,8,8,58,0.46,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,stabmacher,mustern,"Schleife (Ruhe, Arbeit)",16,3,18,140,2.52,ja,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_1.gd:23 W1_STAB_STA_0710 | game/skripte/gesten_welt_1.gd:71,Gesten-Regie Z. 89; Status W1-B31
+welt-1,stabmacher,talk,Reden,19,9,9,140,1.26,ja,genutzt,Mechanik,"Reden (Popochiu), 21 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,toadi,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,toadi,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,toadi,walk,Gang/Fortbewegung,8,8,8,80,0.64,ja,genutzt,Code; Mechanik,"Gang: room_dorfplatz.gd:156 Tween 1,3 s, Beine doppelt so schnell | game/game/rooms/dorfplatz/room_dorfplatz.gd:155 | game/game/rooms/dorfplatz/room_dorfplatz.gd:156","Grundpaket (Stehen, Reden, Gang)"
+welt-1,toadi,auf_max_zeigen,Geste (einmalig),16,6,6,140,0.84,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_1.gd:13 W1_ANK_TOA_0120,Gesten-Regie Z. 69; Status W1-B03; Skript-Regie W1_ANK_TOA_0120
+welt-1,toadi,haende_ringen,"Schleife (Ruhe, Arbeit)",22,6,6,130,0.78,ja,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:60,Gesten-Regie Z. 71; Status W1-B77
+welt-1,toadi,keuchen,"Schleife (Ruhe, Arbeit)",28,4,4,180,0.72,ja,genutzt,ZEILE 1× (halten_mit 1); Code,game/skripte/gesten_welt_1.gd:16 W1_WASS_TOA_0020 | game/game/rooms/dorfplatz/room_dorfplatz.gd:165,Gesten-Regie Z. 70; Status W1-B02; Skript-Regie W1_WASS_TOA_0020
+welt-1,toadi,talk,Reden,32,8,8,150,1.2,ja,genutzt,Code; Mechanik,"Reden (Popochiu), 34 Textzeilen | game/game/rooms/dorfplatz/room_dorfplatz.gd:161","Grundpaket (Stehen, Reden, Gang)"
+welt-1,uebungsbesen,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,uebungsbesen,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), aber keine Textzeile mit diesem Sprecher","Grundpaket (Stehen, Reden, Gang)"
+welt-1,uebungsbesen,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,uebungsbesen,jagen,Gang/Fortbewegung,12,5,23,120,2.76,nein,genutzt,Code,game/game/rooms/klassenzimmer/room_klassenzimmer.gd:65,Gesten-Regie Z. 92; Status W1-B28
+welt-1,waldemar,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,waldemar,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,waldemar,walk,Gang/Fortbewegung,8,12,12,45,0.54,ja,genutzt,Mechanik,Gang: dialog_waldemar.gd:32 laufen_zu 90,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,waldemar,fussbad,"Schleife (Ruhe, Arbeit)",20,2,10,160,1.6,ja,genutzt,ZEILE 1× (halten 1),game/skripte/gesten_welt_1.gd:29 W1_BRUE_WAL_0960,Gesten-Regie Z. 94; Status W1-B13; Skript-Regie W1_BRUE_WAL_0960
+welt-1,waldemar,musical,"Schleife (Ruhe, Arbeit)",22,3,16,130,2.08,ja,genutzt,ZEILE 2× (statt_talk 2),game/skripte/gesten_welt_1.gd:32 W1_WALD_WAL_0490 | game/skripte/gesten_welt_1.gd:33 W1_WALD_WAL_0500,Gesten-Regie Z. 95; Status W1-B12; Skript-Regie W1_WALD_WAL_0500
+welt-1,waldemar,talk,Reden,25,6,26,110,2.86,ja,genutzt,Mechanik,"Reden (Popochiu), 61 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,waldemar,regelbuch,"Schleife (Ruhe, Arbeit)",31,5,14,120,1.68,ja,genutzt,ZEILE 2× (vor 2); WARTEN,game/skripte/gesten_welt_1.gd:27 W1_BRUE_WAL_0220 | game/skripte/gesten_welt_1.gd:28 W1_BRUE_WAL_0460 | game/skripte/gesten_welt_1.gd:73,Gesten-Regie Z. 93; Status W1-B80
+welt-1,xxl_ziege,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,xxl_ziege,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 4 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-1,xxl_ziege,walk,Gang/Fortbewegung,8,12,12,110,1.32,ja,genutzt,Mechanik,wird beim Laden durch „gehen“ ersetzt (cq_figur.gd:318),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,xxl_ziege,gehen,Gang/Fortbewegung,20,8,8,110,0.88,ja,genutzt,Mechanik,ersetzt walk (cq_figur.gd:318); room_dorfplatz.gd:275 laufen_zu 90,Gesten-Regie Z. 86; Status W1-B16
+welt-1,xxl_ziege,kauen,"Schleife (Ruhe, Arbeit)",28,2,8,220,1.76,ja,ungenutzt,,,Gesten-Regie Z. 87; Status W1-B40
+welt-1,zauberbesen,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,zauberbesen,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), aber keine Textzeile mit diesem Sprecher","Grundpaket (Stehen, Reden, Gang)"
+welt-1,zauberbesen,walk,Gang/Fortbewegung,8,4,4,200,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,zauberbesen,fegen,Gang/Fortbewegung,12,3,6,130,0.78,ja,genutzt,Code,game/game/rooms/turmkeller/room_turmkeller.gd:76,Gesten-Regie Z. 109; Status W1-B17
+welt-1,zauberbesen,haarspur,"Schleife (Ruhe, Arbeit)",15,3,8,110,0.88,ja,genutzt,Code,game/game/rooms/turmkeller/room_turmkeller.gd:77,Gesten-Regie Z. 110; Status W1-B18
+welt-1,zauberbesen,max_wegfegen,Geste (einmalig),18,8,22,100,2.2,nein,genutzt,Code,game/game/rooms/turmkeller/room_turmkeller.gd:201 | game/game/rooms/turmkeller/room_turmkeller.gd:203,Gesten-Regie Z. 111; Status W1-B29
+welt-1,zeldina,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-1,zeldina,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-1,zeldina,walk,Gang/Fortbewegung,8,8,8,60,0.48,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-1,zeldina,kiste_schwert,Geste (einmalig),16,10,12,130,1.56,nein,genutzt,WARTEN,game/skripte/gesten_welt_1.gd:75,Gesten-Regie Z. 98; Status W1-B79
+welt-1,zeldina,talk,Reden,26,6,21,110,2.31,ja,genutzt,Mechanik,"Reden (Popochiu), 57 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,aegypter,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,aegypter,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,aegypter,fuss_tippen,Geste (einmalig),8,3,26,120,3.12,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:84,Gesten-Regie Z. 125; Status W2-P61
+welt-2,aegypter,klatschen,Geste (einmalig),11,3,31,120,3.72,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_2.gd:66 W2_PARA_VOL_0230,Gesten-Regie Z. 123; Status W2-P25
+welt-2,aegypter,talk,Reden,14,3,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 3 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,aegypter,schulterzucken,Geste (einmalig),17,2,17,120,2.04,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:65 W2_PARA_VOL_0010,Gesten-Regie Z. 124; Status W2-P46
+welt-2,archimedes,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,archimedes,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,archimedes,gruebeln,Geste (einmalig),8,2,27,120,3.24,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:85 | game/skripte/gesten_welt_2.gd:85,Gesten-Regie Z. 127; Status W2-P32
+welt-2,archimedes,kopf_kratzen,Geste (einmalig),10,2,23,120,2.76,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:41 W2_KRON_ARC_0060 | game/skripte/gesten_welt_2.gd:85,Gesten-Regie Z. 128; Status W2-P32
+welt-2,archimedes,talk,Reden,12,2,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 57 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,archimedes,zirkel,Geste (einmalig),14,4,39,120,4.68,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:40 W2_WERK_ARC_0420 | game/skripte/gesten_welt_2.gd:85,Gesten-Regie Z. 126; Status W2-P53; Skript-Regie W2_WERK_ARC_0420
+welt-2,archimedes_handtuch,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,archimedes_handtuch,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 57 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,archimedes_handtuch,heureka,Gang/Fortbewegung,8,8,8,70,0.56,ja,genutzt,Code; Mechanik,Ersatzgang als walk (cq_figur.gd:322); welt_2.gd:1159 _figur_laeuft 170 | game/skripte/objekte/cq_figur.gd:239 | game/skripte/welt_2.gd:1159,Gesten-Regie Z. 130
+welt-2,archimedes_handtuch,heureka_posen,Geste (einmalig),16,4,31,120,3.72,nein,genutzt,Code,game/skripte/welt_2.gd:1157,Gesten-Regie Z. 129
+welt-2,beamter_1,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,beamter_1,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,beamter_1,eindoesen,Geste (einmalig),8,3,40,120,4.8,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:57 W2_BUER_BE1_0470 | game/skripte/gesten_welt_2.gd:87,Gesten-Regie Z. 131; Status W2-P22
+welt-2,beamter_1,gaehnen,Geste (einmalig),11,2,28,120,3.36,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:87,Gesten-Regie Z. 132; Status W2-P50
+welt-2,beamter_1,talk,Reden,13,3,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 13 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,beamter_2,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,beamter_2,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,beamter_2,brille_putzen,Geste (einmalig),8,2,25,120,3.0,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:59 W2_BUER_BE2_0240 | game/skripte/gesten_welt_2.gd:88,Gesten-Regie Z. 135; Status W2-P42
+welt-2,beamter_2,haare_richten,Geste (einmalig),10,2,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:88,Gesten-Regie Z. 136; Status W2-P42
+welt-2,beamter_2,talk,Reden,12,2,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 16 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,beamter_2,stempel_anhauchen,Geste (einmalig),14,3,31,120,3.72,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:88,Gesten-Regie Z. 134; Status W2-P59
+welt-2,beamter_2,stempeln,Geste (einmalig),17,5,37,120,4.44,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_2.gd:58 W2_BUER_BE1_0550 | game/skripte/gesten_welt_2.gd:60 W2_BUER_BE2_0510,"Gesten-Regie Z. 133; Status W2-P23; Skript-Regie W2_BUER_BE1_0550,W2_BUER_BE2_0510"
+welt-2,brian,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,brian,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,brian,abwehren,Geste (einmalig),8,4,43,120,5.16,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_2.gd:52 W2_SAND_BRI_0060,Gesten-Regie Z. 137; Status W2-P21
+welt-2,brian,talk,Reden,12,3,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 9 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,brian,schild_richten,Geste (einmalig),15,2,21,120,2.52,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:53 W2_SAND_BRI_0230 | game/skripte/gesten_welt_2.gd:90,Gesten-Regie Z. 138; Status W2-P38; Skript-Regie W2_SAND_BRI_0230
+welt-2,brian,seufzen,Geste (einmalig),17,2,25,120,3.0,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:90,Gesten-Regie Z. 139; Status W2-P38
+welt-2,cicero,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,cicero,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,cicero,armreif,Geste (einmalig),8,2,27,120,3.24,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:91 | game/skripte/gesten_welt_2.gd:93,Gesten-Regie Z. 143; Status W2-P34
+welt-2,cicero,raeuspern,Geste (einmalig),10,2,19,120,2.28,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:44 W2_AGOR_CIC_0240 | game/skripte/gesten_welt_2.gd:91,Gesten-Regie Z. 141; Status W2-P34
+welt-2,cicero,rede,Geste (einmalig),12,5,43,120,5.16,nein,genutzt,ZEILE 2× (vor 2); WARTEN,game/skripte/gesten_welt_2.gd:45 W2_RING_CIC_0010 | game/skripte/gesten_welt_2.gd:46 W2_PARA_CIC_0100 | game/skripte/gesten_welt_2.gd:91 | game/skripte/gesten_welt_2.gd:91,Gesten-Regie Z. 140; Status W2-P10
+welt-2,cicero,talk,Reden,17,2,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 33 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,cicero,toga_zupfen,Geste (einmalig),19,3,33,120,3.96,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:47 W2_GRAB_CIC_0190 | game/skripte/gesten_welt_2.gd:91,Gesten-Regie Z. 142; Status W2-P55
+welt-2,faecherwedler,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,faecherwedler,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,faecherwedler,arm_ausschuetteln,Geste (einmalig),8,5,31,120,3.72,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:94,Gesten-Regie Z. 145; Status W2-P60
+welt-2,faecherwedler,bauch,Geste (einmalig),13,3,23,120,2.76,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:32 W2_THRO_FAW_0160 | game/skripte/gesten_welt_2.gd:94,Gesten-Regie Z. 146; Status W2-P43
+welt-2,faecherwedler,faecheln,"Schleife (Ruhe, Arbeit)",16,3,10,120,1.2,ja,genutzt,RUHE,game/skripte/gesten_welt_2.gd:75,Gesten-Regie Z. 144; Status W2-P12
+welt-2,faecherwedler,talk,Reden,19,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 5 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,faecherwedler_gelb,idle,Stehen,0,4,4,320,1.28,ja,ungenutzt (Variante lädt kein Skript),Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,faecherwedler_gelb,talk,Reden,4,4,4,150,0.6,ja,ungenutzt (Variante lädt kein Skript),Mechanik,"Reden (Popochiu), 5 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,faehrmann,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,faehrmann,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,faehrmann,walk,Gang/Fortbewegung,8,8,8,95,0.76,ja,genutzt,Mechanik,Gang: welt_2.gd:550 laufen_zu 45,"Grundpaket (Stehen, Reden, Gang)"
+welt-2,faehrmann,bart_kratzen,Geste (einmalig),16,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:95,Gesten-Regie Z. 151; Status W2-P29
+welt-2,faehrmann,gaehnen,Geste (einmalig),19,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:95,Gesten-Regie Z. 149; Status W2-P29
+welt-2,faehrmann,gaehnen_stab,Geste (einmalig),22,3,41,120,4.92,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:95,Gesten-Regie Z. 150; Status W2-P54
+welt-2,faehrmann,muenze,Geste (einmalig),25,4,33,120,3.96,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_2.gd:24 W2_NIL_FAE_0490 | game/skripte/gesten_welt_2.gd:25 W2_NIL_MAX_0470,Gesten-Regie Z. 147; Status W2-P18
+welt-2,faehrmann,talk,Reden,29,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 22 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,faehrmann,staken,Geste (einmalig),32,3,18,120,2.16,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:26 W2_FAHR_FAE_0030,Gesten-Regie Z. 148; Status W2-P18
+welt-2,hermes,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,hermes,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,hermes,joggen,Gang/Fortbewegung,8,8,8,75,0.6,ja,genutzt,RUHE; Code; Mechanik,Ersatzgang als walk (cq_figur.gd:322); welt_2.gd:419/424/987 _figur_laeuft 125 | game/skripte/gesten_welt_2.gd:76 | game/skripte/objekte/cq_figur.gd:239 | game/skripte/welt_2.gd:419 | game/skripte/welt_2.gd:424,Gesten-Regie Z. 152; Status W2-P08
+welt-2,hermes,joggen_posen,"Schleife (Ruhe, Arbeit)",16,4,4,130,0.52,ja,ungenutzt,,,Gesten-Regie Z. 153
+welt-2,hermes,talk,Reden,20,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 17 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,hermes,tasche,Geste (einmalig),23,3,23,120,2.76,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_2.gd:27 W2_NIL_HER_0910 | game/skripte/gesten_welt_2.gd:69 W2_PARA_HER_0340,"Gesten-Regie Z. 154; Status W2-P37; Skript-Regie W2_NIL_HER_0910,W2_PARA_HER_0340"
+welt-2,hieron,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,hieron,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,hieron,bart_streichen,Geste (einmalig),8,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:96 | game/skripte/gesten_welt_2.gd:98,Gesten-Regie Z. 156; Status W2-P33
+welt-2,hieron,finger_trommeln,Geste (einmalig),11,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:96,Gesten-Regie Z. 157; Status W2-P33
+welt-2,hieron,talk,Reden,14,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 13 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,hieron,ungeduld,Geste (einmalig),17,6,43,120,5.16,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_2.gd:42 W2_WERK_HIE_0480,Gesten-Regie Z. 155; Status W2-P14; Skript-Regie W2_WERK_HIE_0480
+welt-2,hofkater,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,hofkater,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,hofkater,abziehen,Geste (einmalig),8,4,25,120,3.0,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:35 W2_DUEL_HOF_0290,Gesten-Regie Z. 160; Status W2-P05; Skript-Regie W2_DUEL_HOF_0290
+welt-2,hofkater,putzen,"Schleife (Ruhe, Arbeit)",12,7,22,120,2.64,ja,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:99,Gesten-Regie Z. 159; Status W2-B08
+welt-2,hofkater,talk,Reden,19,4,18,150,2.7,ja,genutzt,Mechanik,"Reden (Popochiu), 9 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,hofkater,schwanz_zucken,"Schleife (Ruhe, Arbeit)",23,4,9,120,1.08,ja,genutzt,RUHE,game/skripte/gesten_welt_2.gd:77,Gesten-Regie Z. 158; Status W2-B09
+welt-2,hofkater,weggehen,Gang/Fortbewegung,27,8,8,100,0.8,ja,genutzt,Code; Mechanik,Ersatzgang als walk (cq_figur.gd:322); welt_2.gd:852 laufen_zu 55 (walk = weggehen) | game/skripte/objekte/cq_figur.gd:239,Gesten-Regie Z. 161; Status W2-B02
+welt-2,leonidas,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,leonidas,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,leonidas,bruellen,Geste (einmalig),8,6,47,120,5.64,nein,genutzt,ZEILE 3× (mit 3),game/skripte/gesten_welt_2.gd:62 W2_STAD_LEO_0130 | game/skripte/gesten_welt_2.gd:63 W2_DISK_LEO_0010 | game/skripte/gesten_welt_2.gd:64 W2_FINA_LEO_0050,Gesten-Regie Z. 162; Status W2-P09
+welt-2,leonidas,dehnen,Geste (einmalig),14,3,25,120,3.0,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:100,Gesten-Regie Z. 164; Status W2-P36
+welt-2,leonidas,losrennen,Gang/Fortbewegung,17,8,8,100,0.8,ja,genutzt,Code; Mechanik,Ersatzgang als walk (cq_figur.gd:322); welt_2.gd:1255 laufen_zu 260 | game/skripte/objekte/cq_figur.gd:239,Gesten-Regie Z. 163; Status W2-B37
+welt-2,leonidas,pfeife_drehen,Geste (einmalig),25,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:100,Gesten-Regie Z. 165; Status W2-P36
+welt-2,leonidas,talk,Reden,28,2,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 21 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,nebet,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,nebet,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,nebet,abschmecken,Geste (einmalig),8,3,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:101,Gesten-Regie Z. 168; Status W2-P30
+welt-2,nebet,mehl_wischen,Geste (einmalig),11,3,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:101,Gesten-Regie Z. 170; Status W2-P30
+welt-2,nebet,probieren,Geste (einmalig),14,3,23,120,2.76,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_2.gd:37 W2_KUCH_NEB_0280 | game/skripte/gesten_welt_2.gd:38 W2_KUCH_NEB_0410,Gesten-Regie Z. 167; Status W2-P13; Skript-Regie W2_KUCH_NEB_0410
+welt-2,nebet,talk,Reden,17,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 19 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,nebet,ruehren,"Schleife (Ruhe, Arbeit)",20,2,8,130,1.04,ja,genutzt,RUHE,game/skripte/gesten_welt_2.gd:78,Gesten-Regie Z. 166; Status W2-P13
+welt-2,nebet,teig_kneten,Geste (einmalig),22,5,33,120,3.96,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:101,Gesten-Regie Z. 169; Status W2-P52
+welt-2,philosoph,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,philosoph,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,philosoph,bart_kratzen,Geste (einmalig),8,3,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:103,Gesten-Regie Z. 174; Status W2-P39
+welt-2,philosoph,laterne_putzen,Geste (einmalig),11,5,33,120,3.96,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:103,Gesten-Regie Z. 173; Status W2-P57
+welt-2,philosoph,laterne_spaehen,Geste (einmalig),16,3,23,120,2.76,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_2.gd:50 W2_AGOR_MAX_0450 | game/skripte/gesten_welt_2.gd:103,Gesten-Regie Z. 172; Status W2-P39
+welt-2,philosoph,talk,Reden,19,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 3 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,philosoph,schimpfen,Geste (einmalig),22,5,31,120,3.72,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_2.gd:48 W2_AGOR_PHI_0460 | game/skripte/gesten_welt_2.gd:49 W2_AGOR_PHI_0530,Gesten-Regie Z. 171; Status W2-P11
+welt-2,ramses,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,ramses,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,ramses,kopftuch,Geste (einmalig),8,2,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:105,Gesten-Regie Z. 178; Status W2-P28
+welt-2,ramses,talk,Reden,10,2,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 41 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,ramses,unentschlossen,Geste (einmalig),12,5,43,120,5.16,nein,genutzt,ZEILE 2× (mit 2); WARTEN,game/skripte/gesten_welt_2.gd:29 W2_THRO_RAM_0020 | game/skripte/gesten_welt_2.gd:30 W2_AUDI_RAM_0050 | game/skripte/gesten_welt_2.gd:105,Gesten-Regie Z. 175; Status W2-P03
+welt-2,ramses,zepter_tauschen,Geste (einmalig),17,5,35,120,4.2,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_2.gd:31 W2_THRO_RAM_0340 | game/skripte/gesten_welt_2.gd:105,Gesten-Regie Z. 176; Status W2-P51
+welt-2,ramses,zepter_wiegen,Geste (einmalig),22,2,25,120,3.0,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:105,Gesten-Regie Z. 177; Status W2-P28
+welt-2,schildkroete,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,schildkroete,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), aber keine Textzeile mit diesem Sprecher","Grundpaket (Stehen, Reden, Gang)"
+welt-2,schildkroete,kopf_einziehen,Geste (einmalig),8,7,24,120,2.88,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:107,Gesten-Regie Z. 181; Status W2-B10
+welt-2,schildkroete,laufen,Gang/Fortbewegung,15,8,8,110,0.88,ja,genutzt,Code; Mechanik,Ersatzgang als walk (cq_figur.gd:322); welt_2.gd:1252 laufen_zu 70 | game/skripte/objekte/cq_figur.gd:239,"Gesten-Regie Z. 179; Status W2-B03,W2-P06"
+welt-2,schildkroete,rennen,Gang/Fortbewegung,23,8,8,100,0.8,ja,genutzt,Code,game/skripte/welt_2.gd:1252,Gesten-Regie Z. 180; Status W2-B34
+welt-2,schreiber,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,schreiber,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,schreiber,einnicken,Geste (einmalig),8,2,27,120,3.24,nein,ungenutzt,,,Gesten-Regie Z. 184; Status W2-P31
+welt-2,schreiber,talk,Reden,10,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 27 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,schreiber,schreiben,Geste (einmalig),13,2,26,120,3.12,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:33 W2_HIER_SCH_0260,Gesten-Regie Z. 182; Status W2-P16
+welt-2,schreiber,stift_kauen,Geste (einmalig),15,2,23,120,2.76,nein,ungenutzt,,,Gesten-Regie Z. 183; Status W2-P31
+welt-2,schreiber,strecken_gaehnen,Geste (einmalig),17,3,33,120,3.96,nein,ungenutzt,,,Gesten-Regie Z. 185; Status W2-P16
+welt-2,sobek,idle_alt,Altfassung,0,4,4,320,1.28,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,sobek,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,sobek,faehre_ziehen,"Schleife (Ruhe, Arbeit)",8,7,7,110,0.77,ja,ungenutzt,,,Gesten-Regie Z. 186; Status W2-B05
+welt-2,sobek,talk,Reden,15,3,10,150,1.5,ja,genutzt,Mechanik,"Reden (Popochiu), 2 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,sobek,idle,Stehen,18,6,17,120,2.04,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,sobek_land,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,sobek_land,talk,Reden,4,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 2 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,sobek_land,gaehnen,Geste (einmalig),8,4,18,120,2.16,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:110,Gesten-Regie Z. 190; Status W2-B07
+welt-2,sobek_land,hut_zurechtruecken,Geste (einmalig),12,7,22,120,2.64,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_2.gd:34 W2_DUEL_SOB_0200 | game/skripte/gesten_welt_2.gd:110,Gesten-Regie Z. 191; Status W2-B33
+welt-2,sobek_land,kriechen,Gang/Fortbewegung,19,4,8,130,1.04,ja,genutzt,Mechanik,Ersatzgang als walk (cq_figur.gd:322),"Gesten-Regie Z. 188; Status W2-B01,W2-P04"
+welt-2,sobek_land,schwanz_wedeln,"Schleife (Ruhe, Arbeit)",23,6,20,120,2.4,ja,genutzt,RUHE,game/skripte/gesten_welt_2.gd:80,Gesten-Regie Z. 189; Status W2-B32
+welt-2,sobek_land,verbeugen,Geste (einmalig),29,5,24,120,2.88,nein,ungenutzt,,,"Gesten-Regie Z. 187; Status W2-B06,W2-P04"
+welt-2,sphinx_figur,idle,Stehen,0,1,1,500,0.5,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,sphinx_figur,talk,Reden,0,1,1,500,0.5,ja,genutzt,Mechanik,"Reden (Popochiu), 44 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,steinmetz,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,steinmetz,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,steinmetz,meisseln,"Schleife (Ruhe, Arbeit)",8,2,7,120,0.84,ja,genutzt,RUHE,game/skripte/gesten_welt_2.gd:79,Gesten-Regie Z. 192; Status W2-P19
+welt-2,steinmetz,talk,Reden,10,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 11 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,steinmetz,staub_pusten,Geste (einmalig),13,2,21,120,2.52,nein,genutzt,ZEILE 1× (vor 1); WARTEN,game/skripte/gesten_welt_2.gd:71 W2_GRAB_STM_0020 | game/skripte/gesten_welt_2.gd:111,Gesten-Regie Z. 193; Status W2-P45; Skript-Regie W2_GRAB_STM_0020
+welt-2,steinmetz,stirn_wischen,Geste (einmalig),15,2,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:111,Gesten-Regie Z. 194; Status W2-P19
+welt-2,strassenmusiker,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,strassenmusiker,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,strassenmusiker,lyra,Geste (einmalig),8,4,43,120,5.16,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:112 | game/skripte/gesten_welt_2.gd:112,Gesten-Regie Z. 195; Status W2-P26
+welt-2,strassenmusiker,talk,Reden,12,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), aber keine Textzeile mit diesem Sprecher","Grundpaket (Stehen, Reden, Gang)"
+welt-2,strassenmusiker,stimmen,Geste (einmalig),15,2,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:112,Gesten-Regie Z. 196; Status W2-P47
+welt-2,tiro,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,tiro,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,tiro,kritzeln,Geste (einmalig),8,2,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:113,Gesten-Regie Z. 198; Status W2-P35
+welt-2,tiro,talk,Reden,10,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 7 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,tiro,schreiben,Geste (einmalig),13,4,40,120,4.8,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:113 | game/skripte/gesten_welt_2.gd:113,Gesten-Regie Z. 197; Status W2-P15
+welt-2,tiro,tafel_glaetten,Geste (einmalig),17,3,33,120,3.96,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_2.gd:55 W2_DISK_TIR_0280 | game/skripte/gesten_welt_2.gd:113,Gesten-Regie Z. 200; Status W2-P56; Skript-Regie W2_DISK_TIR_0280
+welt-2,tiro,umsehen,Geste (einmalig),20,2,19,120,2.28,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_2.gd:54 W2_DISK_TIR_0130,Gesten-Regie Z. 199; Status W2-P35
+welt-2,tourist,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,tourist,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,tourist,hut_faecheln,Geste (einmalig),8,2,25,120,3.0,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:115,Gesten-Regie Z. 201; Status W2-P40
+welt-2,tourist,talk,Reden,10,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 5 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-2,tourist,stirn_wischen,Geste (einmalig),13,2,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:115,Gesten-Regie Z. 202; Status W2-P40
+welt-2,touristin,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,touristin,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,touristin,amphore,Geste (einmalig),8,2,23,120,2.76,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:116,Gesten-Regie Z. 205; Status W2-P41
+welt-2,touristin,brille_putzen,Geste (einmalig),10,3,33,120,3.96,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:116,Gesten-Regie Z. 204; Status W2-P58
+welt-2,touristin,faecheln_mustern,Geste (einmalig),13,4,41,120,4.92,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_2.gd:51 W2_AGOR_TOU_0140 | game/skripte/gesten_welt_2.gd:116,Gesten-Regie Z. 203; Status W2-P24
+welt-2,touristin,talk,Reden,17,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), aber keine Textzeile mit diesem Sprecher","Grundpaket (Stehen, Reden, Gang)"
+welt-2,zeremonienmeister,idle,Stehen,0,4,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-2,zeremonienmeister,talk_alt,Altfassung,4,4,4,150,0.6,ja,Altfassung (ungenutzt),,,ohne Vorgabe
+welt-2,zeremonienmeister,ankuendigen,Geste (einmalig),8,4,41,120,4.92,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_2.gd:67 W2_PARA_ZER_0040 | game/skripte/gesten_welt_2.gd:68 W2_PARA_ZER_0150,Gesten-Regie Z. 206; Status W2-P20; Skript-Regie W2_PARA_ZER_0040
+welt-2,zeremonienmeister,federkrone,Geste (einmalig),12,2,21,120,2.52,nein,genutzt,WARTEN,game/skripte/gesten_welt_2.gd:118,Gesten-Regie Z. 207; Status W2-P44
+welt-2,zeremonienmeister,talk,Reden,14,3,8,150,1.2,ja,genutzt,Mechanik,"Reden (Popochiu), 3 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-3,bernd,idle,Stehen,0,3,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,bernd,talk,Reden,3,3,4,160,0.64,ja,genutzt,Mechanik,"Reden (Popochiu), 3 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,bernd,davonschweben,Geste (einmalig),6,4,6,160,0.96,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:101 W3_KAM1_NAR_0460,"Status W3-B04,W3-P27; Skript-Regie W3_KAM1_NAR_0460"
+welt-3,deckert,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,deckert,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 26 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,deckert,walk,Gang/Fortbewegung,6,8,8,100,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-3,deckert,notieren,Geste (einmalig),14,7,28,120,3.36,nein,genutzt,ZEILE 3× (mit 3),game/skripte/gesten_welt_3.gd:27 W3_TEST_DEC_0100 | game/skripte/gesten_welt_3.gd:28 W3_TEST_DEC_0140 | game/skripte/gesten_welt_3.gd:29 W3_TEST_DEC_0210,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,deckert,rede_geste,Reden,21,3,16,120,1.92,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_3.gd:105 W3_TEST_DEC_0020 | game/skripte/gesten_welt_3.gd:106 W3_TEST_DEC_0050,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,deckert,regen_zaehlen,"Schleife (Ruhe, Arbeit)",24,4,26,160,4.16,ja,genutzt,RUHE,game/skripte/gesten_welt_3.gd:120,Status W3-P32
+welt-3,deckert,seitschritt,Geste (einmalig),28,2,8,120,0.96,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:32 W3_TEST_DEC_0330,Status W3-B47; Skript-Regie W3_TEST_DEC_0330
+welt-3,deckert,stempeln,Geste (einmalig),30,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:30 W3_TEST_DEC_0310,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,frau_regenschirm,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,frau_regenschirm,talk,Reden,2,4,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 1 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,frau_regenschirm,schimpfen,"Schleife (Ruhe, Arbeit)",6,5,13,140,1.82,ja,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_3.gd:15 W3_STR_FRA_0220 | game/skripte/gesten_welt_3.gd:134,"Status W3-B21,W3-P25"
+welt-3,hausmeister,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,hausmeister,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 30 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,hausmeister,arm_drehen,Geste (einmalig),6,5,6,160,0.96,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:90 W3_EING_MAX_0240,Status W3-B31
+welt-3,hausmeister,lesen,Geste (einmalig),11,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:89 W3_EING_HAU_0200,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,hausmeister,rede_geste,Reden,14,2,9,120,1.08,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_3.gd:112 W3_EING_HAU_0030 | game/skripte/gesten_welt_3.gd:113 W3_EING_HAU_0080,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,hausmeister,verbeugen,Geste (einmalig),16,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:85 W3_EING_HAU_0010,Skript-Regie W3_EING_HAU_0010
+welt-3,hausmeister,warten,Geste (einmalig),19,3,34,120,4.08,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:133,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,hausmeister,wischen,"Schleife (Ruhe, Arbeit)",22,3,4,160,0.64,ja,genutzt,ZEILE 1× (mit 1); RUHE,game/skripte/gesten_welt_3.gd:87 W3_EING_HAU_0150 | game/skripte/gesten_welt_3.gd:123,Status W3-B09; Skript-Regie W3_EING_HAU_0150
+welt-3,herr_vier,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,herr_vier,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 31 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,herr_vier,kopf_schuetteln,Geste (einmalig),6,4,8,100,0.8,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_3.gd:18 W3_NUD_VIE_0270 | game/skripte/gesten_welt_3.gd:128,Skript-Regie W3_NUD_VIE_0270
+welt-3,herr_vier,glueckskeks,Geste (einmalig),10,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:92 W3_SUPP_VIE_0020,Status W3-P18
+welt-3,herr_vier,haende_zeigen,Geste (einmalig),13,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:17 W3_NUD_VIE_0080,Skript-Regie W3_NUD_VIE_0080
+welt-3,herr_vier,karte_reichen,Geste (einmalig),16,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:98 W3_SUPP_VIE_0130,Skript-Regie W3_SUPP_VIE_0130
+welt-3,herr_vier,kochen_strahlend,Geste (einmalig),19,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:19 W3_NUD_VIE_0310,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,herr_vier,kochen_weinend,Geste (einmalig),22,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:94 W3_SUPP_VIE_0060,Skript-Regie W3_SUPP_VIE_0060
+welt-3,herr_vier,schale_hinstellen,Geste (einmalig),25,3,16,120,1.92,nein,genutzt,ZEILE 2× (vor 2),game/skripte/gesten_welt_3.gd:20 W3_NUD_VIE_0380 | game/skripte/gesten_welt_3.gd:95 W3_SUPP_VIE_0100,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,herr_vier,vier_finger,Geste (einmalig),28,3,27,120,3.24,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:128,Status W3-P17
+welt-3,herr_vier,zettel_lesen,Geste (einmalig),31,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:93 W3_SUPP_VIE_0030,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 49 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,entsetzt,Geste (einmalig),6,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:76 W3_PIEP_KAL_0040,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,fluestern,Geste (einmalig),9,3,15,120,1.8,nein,genutzt,ZEILE 2× (statt_talk 2),game/skripte/gesten_welt_3.gd:69 W3_BAS_KAL_0040 | game/skripte/gesten_welt_3.gd:81 W3_PIEP_KAL_0210,Status W3-P19
+welt-3,kalle,jubel,Geste (einmalig),12,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:82 W3_ENDE_KAL_0030,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,kabel,Geste (einmalig),15,5,27,120,3.24,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:73 W3_BAS_KAL_0160,Status W3-P20
+welt-3,kalle,lachen,Geste (einmalig),20,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_3.gd:71 W3_BAS_KAL_0110 | game/skripte/gesten_welt_3.gd:131,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,tabelle,Geste (einmalig),23,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:80 W3_PIEP_KAL_0190,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,tippen,Geste (einmalig),26,3,34,120,4.08,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:131 | game/skripte/gesten_welt_3.gd:131,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,kalle,zeigen,Geste (einmalig),29,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:72 W3_BAS_KAL_0150,Skript-Regie W3_BAS_KAL_0150
+welt-3,kalle_ohne_laptop,idle,Stehen,0,2,4,320,1.28,ja,ungenutzt (Variante lädt kein Skript),Mechanik,Ruhe (Popochiu),"Grundpaket (Stehen, Reden, Gang)"
+welt-3,kalle_ohne_laptop,talk,Reden,2,4,4,140,0.56,ja,ungenutzt (Variante lädt kein Skript),Mechanik,"Reden (Popochiu), 49 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-3,klon,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 7 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,walk,Gang/Fortbewegung,6,8,8,100,0.8,ja,genutzt,Mechanik,Gang: welt_3.gd:2131/2155 laufen_zu 72 × Größe,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,hausschuh,Geste (einmalig),14,3,13,120,1.56,nein,genutzt,Code,game/skripte/welt_3.gd:2143,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,treppe,Gang/Fortbewegung,17,8,8,110,0.88,ja,genutzt,Code,game/skripte/welt_3.gd:2158 | game/skripte/welt_3.gd:2159,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,umsehen,Geste (einmalig),25,2,22,120,2.64,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:132,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,klon,werfen,Geste (einmalig),27,6,23,120,2.76,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:52 W3_TURM_KLO_0070,Status W3-P14; Skript-Regie W3_TURM_KLO_0070
+welt-3,max_ente,idle,Stehen,0,2,4,320,1.28,ja,ungenutzt (Variante dient nur als Bildquelle für watscheln),Code; Mechanik,Ruhe (Popochiu) | game/game/rooms/dorfplatz/room_dorfplatz.gd:62,"Grundpaket (Stehen, Reden, Gang)"
+welt-3,max_ente,talk,Reden,2,3,4,150,0.6,ja,ungenutzt (Variante dient nur als Bildquelle für watscheln),Mechanik,"Reden (Popochiu), 2806 Textzeilen","Grundpaket (Stehen, Reden, Gang)"
+welt-3,max_ente,watscheln,Gang/Fortbewegung,5,5,8,140,1.12,ja,genutzt,Code,game/skripte/welt_3.gd:2384,"Status W3-B02,W3-P05"
+welt-3,morphaeus,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 23 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,nicken,Geste (einmalig),6,4,8,110,0.88,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:25 W3_NUD_MOR_0610,Skript-Regie W3_NUD_MOR_0610
+welt-3,morphaeus,brille_hochschieben,Geste (einmalig),10,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1); WARTEN,game/skripte/gesten_welt_3.gd:21 W3_NUD_MOR_0210 | game/skripte/gesten_welt_3.gd:129,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,fangen,Geste (einmalig),13,4,17,120,2.04,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:38 W3_APO_MOR_0610,Skript-Regie W3_APO_MOR_0610
+welt-3,morphaeus,walk,Gang/Fortbewegung,17,8,8,100,0.8,ja,genutzt,Mechanik,Gang: welt_3.gd:2196 laufen_zu 80 × Größe,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,haende_falten,Geste (einmalig),25,3,35,120,4.2,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:129,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,kater_halten,Geste (einmalig),28,5,29,120,3.48,nein,ungenutzt,,,Status W3-P30
+welt-3,morphaeus,kekse_reichen,Geste (einmalig),33,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:34 W3_APO_MOR_0420,Skript-Regie W3_APO_MOR_0420
+welt-3,morphaeus,leere_hand,Geste (einmalig),36,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:23 W3_NUD_MOR_0420,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,morphaeus,schild_umdrehen,Geste (einmalig),39,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:24 W3_NUD_MOR_0430,Status W3-P09; Skript-Regie W3_NUD_MOR_0430
+welt-3,morphaeus,schild_zeigen,Geste (einmalig),42,3,16,120,1.92,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:22 W3_NUD_MOR_0370,Status W3-P08; Skript-Regie W3_NUD_MOR_0370
+welt-3,morphaeus,schulterzucken,Geste (einmalig),45,3,16,120,1.92,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:35 W3_APO_MOR_0440,Skript-Regie W3_APO_MOR_0440
+welt-3,mutti,idle,Stehen,0,4,6,260,1.56,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,mutti,beleidigt,Geste (einmalig),4,2,20,120,2.4,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:135,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,mutti,herunterfahren,Geste (einmalig),6,3,8,150,1.2,nein,genutzt,ZEILE 1× (bleibt 1),game/skripte/gesten_welt_3.gd:103 W3_KERN_NAR_0210,Status W3-B08
+welt-3,mutti,talk,Reden,9,2,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 43 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,mutti_aus,idle,Stehen,0,2,2,600,1.2,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,opa_hologramm,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,opa_hologramm,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 159 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,opa_hologramm,flehen,"Schleife (Ruhe, Arbeit)",6,3,11,160,1.76,ja,genutzt,ZEILE 1× (halten_mit 1),game/skripte/gesten_welt_3.gd:114 W3_PIEP_OPA_0120,Status W3-P29; Skript-Regie W3_PIEP_OPA_0120
+welt-3,orakel_oma,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 32 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,haende_falten,Geste (einmalig),6,2,30,120,3.6,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:130,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,kehren,Geste (einmalig),8,5,30,120,3.6,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:49 W3_KUCH_ORA_0220,Status W3-P11
+welt-3,orakel_oma,ofen,Geste (einmalig),13,3,13,120,1.56,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:45 W3_KUCH_ORA_0010,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,rede_geste,Reden,16,2,9,120,1.08,nein,genutzt,ZEILE 2× (mit 2),game/skripte/gesten_welt_3.gd:110 W3_KUCH_ORA_0030 | game/skripte/gesten_welt_3.gd:111 W3_KUCH_ORA_0120,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,sparschwein,Geste (einmalig),18,3,12,120,1.44,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:48 W3_KUCH_ORA_0170,Skript-Regie W3_KUCH_ORA_0170
+welt-3,orakel_oma,stirn,Geste (einmalig),21,3,15,120,1.8,nein,genutzt,ZEILE 1× (halten_mit 1),game/skripte/gesten_welt_3.gd:47 W3_KUCH_ORA_0160,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,orakel_oma,zum_regal,Geste (einmalig),24,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:46 W3_KUCH_ORA_0050,Skript-Regie W3_KUCH_ORA_0050
+welt-3,pastillenautomat,idle,Stehen,0,1,1,500,0.5,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,pastillenautomat,talk,Reden,0,1,1,500,0.5,ja,genutzt,Mechanik,"Reden (Popochiu), 10 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,piepsi,idle,Stehen,0,1,1,320,0.32,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,piepsi,drucken,Geste (einmalig),1,4,6,140,0.84,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:79 W3_PIEP_PIE_0170,Status W3-B32
+welt-3,piepsi,fahren,Gang/Fortbewegung,5,3,4,110,0.44,ja,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:138,Status W3-B37
+welt-3,piepsi,hochfahren,Geste (einmalig),8,4,8,140,1.12,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:77 W3_PIEP_NAR_0050,"Status W3-B05,W3-P28; Skript-Regie W3_PIEP_NAR_0050"
+welt-3,piepsi,piepen,"Schleife (Ruhe, Arbeit)",12,2,4,160,0.64,ja,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:78 W3_PIEP_PIE_0060,Status W3-B06
+welt-3,portalgeraet_stimme,idle,Stehen,0,1,1,500,0.5,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,portalgeraet_stimme,talk,Reden,0,1,1,500,0.5,ja,genutzt,Mechanik,"Reden (Popochiu), 1 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,radio,idle,Stehen,0,1,1,500,0.5,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,radio,talk,Reden,0,1,1,500,0.5,ja,genutzt,Mechanik,"Reden (Popochiu), 2 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebell,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebell,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 1 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebell,essen,"Schleife (Ruhe, Arbeit)",6,3,16,150,2.4,ja,genutzt,RUHE,game/skripte/gesten_welt_3.gd:121,Status W3-P22
+welt-3,rebellin,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebellin,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 3 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebellin,essen,"Schleife (Ruhe, Arbeit)",6,3,14,150,2.1,ja,genutzt,RUHE,game/skripte/gesten_welt_3.gd:122,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,rebellin,karton,Geste (einmalig),9,2,11,120,1.32,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:74 W3_BAS_REB_0180,Status W3-P21
+welt-3,schmidt,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 30 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,akte,Geste (einmalig),6,2,11,120,1.32,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:58 W3_TURM_SCH_0450,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,brille_ab,Geste (einmalig),8,5,22,120,2.64,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:57 W3_TURM_SCH_0430,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,fliege,Geste (einmalig),13,3,15,120,1.8,nein,genutzt,WARTEN,game/skripte/gesten_welt_3.gd:137,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,walk,Gang/Fortbewegung,16,8,8,100,0.8,ja,ungenutzt (Figur läuft im Code nie),,,"Grundpaket (Stehen, Reden, Gang)"
+welt-3,schmidt,hausschuh,Geste (einmalig),24,3,13,120,1.56,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:55 W3_TURM_SCH_0110,Status W3-P13
+welt-3,schmidt,kopierer,Geste (einmalig),27,3,15,120,1.8,nein,genutzt,ZEILE 1× (vor 1),game/skripte/gesten_welt_3.gd:51 W3_TURM_SCH_0030,Skript-Regie W3_TURM_SCH_0030
+welt-3,schmidt,rede_geste,Reden,30,3,15,120,1.8,nein,genutzt,ZEILE 3× (mit 3),game/skripte/gesten_welt_3.gd:107 W3_TUER_SCH_0010 | game/skripte/gesten_welt_3.gd:108 W3_TUER_SCH_0080 | game/skripte/gesten_welt_3.gd:109 W3_TURM_SCH_0010,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt,stumm,Geste (einmalig),33,3,15,120,1.8,nein,genutzt,ZEILE 1× (mit 1),game/skripte/gesten_welt_3.gd:43 W3_TUER_SCH_0220,Skript-Regie W3_TUER_SCH_0220
+welt-3,schmidt_ohne_brille,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schmidt_ohne_brille,talk,Reden,2,4,4,140,0.56,ja,genutzt,Mechanik,"Reden (Popochiu), 30 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schwarze_katze,idle,Stehen,0,1,1,320,0.32,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,schwarze_katze,walk,Gang/Fortbewegung,1,8,8,110,0.88,ja,genutzt,Code; Mechanik,Gang: welt_3.gd:516 Tween 55 px/s | game/skripte/welt_3.gd:516,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,strassenmusiker_w3,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,strassenmusiker_w3,talk,Reden,2,3,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 1 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,strassenmusiker_w3,spielen,"Schleife (Ruhe, Arbeit)",5,7,16,150,2.4,ja,genutzt,RUHE,game/skripte/gesten_welt_3.gd:118,Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,tuer,idle,Stehen,0,1,1,500,0.5,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,tuer,talk,Reden,0,1,1,500,0.5,ja,genutzt,Mechanik,"Reden (Popochiu), 5 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,weinender_mann,idle,Stehen,0,2,4,320,1.28,ja,genutzt,Mechanik,Ruhe (Popochiu),Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,weinender_mann,talk,Reden,2,3,4,150,0.6,ja,genutzt,Mechanik,"Reden (Popochiu), 2 Textzeilen",Welt 3: Regie verweist auf gesten_welt_3.gd
+welt-3,weinender_mann,weinen,"Schleife (Ruhe, Arbeit)",5,4,14,160,2.24,ja,genutzt,ZEILE 1× (mit 1); RUHE,game/skripte/gesten_welt_3.gd:97 W3_SUPP_WEI_0120 | game/skripte/gesten_welt_3.gd:119,"Status W3-B20,W3-P24"
