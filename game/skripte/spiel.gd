@@ -762,8 +762,10 @@ func hingehen(ziel: PopochiuClickable) -> void:
 	if ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0:
 		var seite := -1.0 if C.player.global_position.x < ziel.global_position.x else 1.0
 		var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
-		for abstand in [55.0, 40.0]:
-			var p := ziel.global_position + Vector2(seite * abstand * s, 0)
+		# AP-05 (M-06): Abstand aus den Breiten beider Figuren, damit niemand im anderen steht
+		var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
+		for abstand in [maxf(55.0 * s, noetig), maxf(45.0 * s, noetig * 0.85), 40.0 * s]:
+			var p := ziel.global_position + Vector2(seite * abstand, 0)
 			if not R.current.get_navigation_path(C.player.global_position, p).is_empty() and R.current.get_navigation_path(C.player.global_position, p)[-1].distance_to(p) < 4.0:
 				punkt = p
 				break
@@ -774,6 +776,20 @@ func hingehen(ziel: PopochiuClickable) -> void:
 	await C.player.walk_to(punkt)
 	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(ziel.global_position.x)
+
+
+## Breite der Klickfläche einer Figur im Raum (mit Skalierung); ohne Klickfläche 50 Pixel.
+func _figur_breite(c: PopochiuCharacter) -> float:
+	var pn := c.get_node_or_null("InteractionPolygon") as CollisionPolygon2D
+	if pn == null or pn.polygon.is_empty():
+		return 50.0
+	var x0 := INF
+	var x1 := -INF
+	for p in pn.polygon:
+		var g: Vector2 = pn.global_transform * p
+		x0 = minf(x0, g.x)
+		x1 = maxf(x1, g.x)
+	return clampf(x1 - x0, 20.0, 160.0)
 
 
 ## Nehmen eines Props (Bauplan: „nehmen“, „gegenstand“). Ohne Gegenstand bleibt es bei der

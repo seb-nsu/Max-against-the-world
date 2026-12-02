@@ -463,6 +463,9 @@ func _klick() -> void:
 	if C.player != self and is_instance_valid(R.current) and R.current.has_method("figur_benutzt") \
 			and await R.current.call("figur_benutzt", self, null):
 		return
+	# AP-05 (M-07): erst zur Figur gehen, auch wenn eine Regel das Gespräch übernimmt (Verhör, Anklage)
+	if C.player != self and not bauplan().get("tier", false) and not Spiel.ist_pixel():
+		await Spiel.hingehen(self)
 	if C.player != self and await Spiel.regel("pixel" if Spiel.ist_pixel() else "benutzen", self):
 		return
 	if Spiel.ist_pixel() and C.player != self:
@@ -494,6 +497,9 @@ func _gegenstand_benutzt(item: PopochiuInventoryItem) -> void:
 			return
 		await _pixel_auf()
 		return
+	# AP-05 (M-07, R5-W2-16): Übergaben nicht aus der Ferne; erst hingehen, dann die Regel
+	if C.player != self:
+		await Spiel.hingehen(self)
 	if await Spiel.regel("gegenstand", self, item):
 		I.active = null
 		return

@@ -91,8 +91,8 @@ def _nach_strich(y, a, b, zaehne=False):
 # Figuren mit geschlossenem Mundstrich im Ruhebild: (Zeile, x von, x bis), gefunden mit dunkler Linie nahe
 # einer Augenschätzung, Vorschau geprüft (2.12.)
 STRICHE = {"aegypter": (26, 54, 57), "beamter_1": (28, 54, 57),
-           "beamter_2": (32, 87, 91), "goblin_1": (33, 70, 73), "goblin_2": (51, 52, 57),
-           "schmied": (61, 143, 148), "tourist": (40, 60, 63), "zeremonienmeister": (51, 68, 72)}
+           "beamter_2": (32, 87, 91), "goblin_2": (51, 52, 57),
+           "schmied": (61, 143, 148), "tourist": (40, 60, 63)}
 
 
 def _hermes():
@@ -120,38 +120,59 @@ def _nebet():
 
 
 def _schreiber():
-    halb = _zeile(55, 82, 84, INNEN)
-    offen = dict(_zeile(55, 82, 84, INNEN)); offen.update(_zeile(56, 82, 84, INNEN))
-    offen.update({(81, 55): DUNKEL, (81, 56): DUNKEL}); offen.update(_zeile(57, 82, 84, DUNKEL))
-    return {"feld": _feld(84, 55), "zu": {}, "halb": halb, "offen": offen}
+    # Mundstrich Zeile 58 (x 81–84) bis zur Profilkante x 85; darüber (Zeile 53/54) ist die Nase (Sebastian 2.12.)
+    halb = _zeile(59, 82, 84, INNEN)
+    offen = dict(_zeile(58, 81, 84, DUNKEL)); offen.update(_zeile(59, 81, 84, INNEN))
+    offen.update(_zeile(60, 82, 83, DUNKEL))
+    return {"feld": _feld(82, 58), "zu": {}, "halb": halb, "offen": offen}
 
 
 def _zeldina():
-    halb = _zeile(43, 105, 107, DUNKEL)
+    # Ruhebild ohne Mund: kurzer Strich unter der Lippe (109, 42), Profilkante x 108
+    zu = _zeile(43, 106, 107, DUNKEL)
+    halb = dict(_zeile(43, 105, 107, DUNKEL)); halb.update(_zeile(44, 106, 107, INNEN))
     offen = dict(_zeile(43, 104, 107, DUNKEL)); offen.update(_zeile(44, 105, 107, INNEN))
-    offen.update(_zeile(45, 105, 106, DUNKEL))
-    return {"feld": _feld(105, 44), "zu": {}, "halb": halb, "offen": offen}
+    offen.update(_zeile(45, 105, 107, INNEN)); offen.update(_zeile(46, 106, 107, DUNKEL))
+    return {"feld": _feld(105, 44), "zu": zu, "halb": halb, "offen": offen}
 
 
 def _touristin():
-    lippe = (194, 133, 105, 255)
-    zu = dict(_zeile(29, 80, 82, lippe)); zu.update(_zeile(30, 80, 82, DUNKEL))
-    halb = dict(zu); halb.update(_zeile(31, 81, 82, INNEN))
+    # Ruhebild: Mund zwei Zeilen offen (29/30, x 80–82); zu = Hautfarbe darüber, nur der Strich bleibt
+    haut = (232, 183, 150, 255)
+    zu = _zeile(29, 80, 82, haut)
+    halb = {}
     offen = dict(_zeile(29, 80, 82, DUNKEL)); offen.update(_zeile(30, 80, 82, INNEN))
-    offen.update(_zeile(31, 81, 82, DUNKEL))
+    offen.update(_zeile(31, 80, 82, DUNKEL))
     return {"feld": _feld(81, 30), "zu": zu, "halb": halb, "offen": offen}
 
 
 def _strassenmusiker():
-    halb = _zeile(32, 50, 52, DUNKEL)
-    offen = dict(_zeile(32, 50, 52, DUNKEL)); offen.update(_zeile(33, 51, 52, INNEN))
-    offen.update(_zeile(34, 51, 52, DUNKEL))
+    # Mundwinkel an der Profilkante (53, 32); offen klappt das Kinn eine Zeile nach unten
+    halb = dict(_zeile(32, 50, 53, DUNKEL)); halb.update(_zeile(33, 51, 52, INNEN))
+    offen = dict(_zeile(32, 49, 53, DUNKEL)); offen.update(_zeile(33, 50, 53, INNEN))
+    offen.update(_zeile(34, 50, 52, INNEN)); offen[(53, 34)] = DUNKEL
     return {"feld": _feld(51, 32), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _goblin_1():
+    # Mund unter der langen Nase: Strich Zeile 36 (x 70–72), Winkel (67–68, 37); Kante x 73
+    halb = _zeile(37, 70, 72, INNEN)
+    offen = dict(_zeile(37, 69, 72, INNEN)); offen.update(_zeile(38, 69, 70, INNEN))
+    offen.update(_zeile(39, 69, 71, DUNKEL))
+    return {"feld": _feld(70, 37), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _zeremonienmeister():
+    # Lippen stehen an der Profilkante vor (Zeilen 53–55, x 69–71); Mundstrich geht in Zeile 54 ins Gesicht
+    halb = _zeile(54, 67, 70, DUNKEL)
+    offen = dict(_zeile(54, 66, 70, DUNKEL)); offen.update(_zeile(55, 67, 70, INNEN))
+    offen.update(_zeile(56, 68, 70, DUNKEL))
+    return {"feld": _feld(68, 54), "zu": {}, "halb": halb, "offen": offen}
 
 
 MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
            "nebet": _nebet(), "schreiber": _schreiber(), "zeldina": _zeldina(), "touristin": _touristin(),
-           "strassenmusiker": _strassenmusiker()}
+           "strassenmusiker": _strassenmusiker(), "goblin_1": _goblin_1(), "zeremonienmeister": _zeremonienmeister()}
 MUENDER.update({f: _nach_strich(*v) for f, v in STRICHE.items()})
 # Noch ohne Mund (Mund im Bart oder Ruhebild mit offenem Mund, braucht Zeichnen in Aseprite): alwin, archimedes,
 # faecherwedler, faehrmann, hieron, leonidas, maklerin, moderwort, philosoph, ramses, rotkaeppchen, smaugi,
