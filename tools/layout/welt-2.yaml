@@ -180,7 +180,7 @@ sphinx:
     start: [50, 300]
     von_nil_delta: [50, 300]
   figuren:
-    sphinx_figur: [560, 240]
+    sphinx_figur: [560, 240]         # Gesprächsplatz im Sand vor den Vorderpfoten: walk_to_point (-160, 50) in der Szene (R5-W2-10)
   alias:
     sphinx: sphinx_figur
     nase_im_sand: nase

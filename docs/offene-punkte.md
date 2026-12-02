@@ -141,6 +141,13 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 | Huhn, Schwan, Schmiede-Ziege, XXL-Ziege, Pixel als Ziege | Atmen per Rig, Reden als Kopfwippen um einen Pixel (Drehen gab bei Tieren Nähte); Gehen = Atmen; Pixel im Ziegenfell lädt jetzt sein eigenes Bild (`welt_1.gd`, `CQFigur.grafik_laden(variante)`) | Gehen auf vier Beinen für die Ziegen und Pixel als Ziege; das Huhn sitzt mit eigenem Korb, der Korb im Taverne-Hintergrund ist doppelt |
 | Übrige Figuren (Welt 1 bis 4) | Noch Platzhalter; jede neue Figur bekommt beim Einbau dasselbe Grundpaket (Atmen, Reden) | Animationen von Grund auf |
 
+### Reste aus AP-05 (Standplätze, 2. Dezember 2026)
+
+- **XXL-Ziege als Begleiterin** (GD-W1-10): verdeckt in Schmiede, an der Brücke und auf dem Dorfplatz Wichtiges. Braucht je Raum einen eigenen Platz (Layout) und eine Regel, wann sie mitläuft. Tiere zählen in der Standplatz-Prüfung bewusst nicht mit.
+- **Kern und Testkammern** (R5-W3-17), **Zauberwald-Ankunft** (R5-W1-16), **Thronsaal Ramses** (GD-W2-10, Sobek nach dem Duell): mit der neuen Hingehen-Regel nicht mehr im Test auffällig, aber noch nicht im echten Klicklauf angesehen.
+- **Gehe-Punkte mit Blickrichtung im Layout** (Paket-Auftrag 1): heute gilt die allgemeine Regel aus `Spiel.hinpunkt`; feste Punkte nur bei Sphinx (`walk_to_point`) und Cicero (`figur_skala`).
+- **Finaltag:** fliegender Speer und Diskus-Übergang aus dem Stand (R5-AN-68, Rest) gehören zu AP-07/AP-08.
+
 ### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
 
 - **Gollo `ringschachtel`** (AP-02, Kandidat Durchgang B): Die Ruhe-Schleife in der Taverne bewegt den ganzen Körper (Ducken bis zur Hocke). Nur Kopf und Arme zu bewegen braucht neu gemalte Bilder; per Code nicht sauber machbar. Mit dem Aseprite- oder Gemini-Durchgang.
