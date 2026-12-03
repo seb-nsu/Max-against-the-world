@@ -75,9 +75,10 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 - **Zeitlupe (R5-AN-72):** Max biegt sich zurück (Bild 0 bis 4) und hält die Pose während der ganzen Erzählerzeile; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand im Kreuz auf (Bild 5 bis 9). Der Eintrag „vor“ in `gesten_welt_3.gd` ist dafür entfallen. GIF `ap12_zeitlupe.gif`.
 - **Morphäus fängt Pixel (R5-AN-64):** Morphäus geht von der Seite, auf der Max nicht steht, zu Pixel, spielt dort `kater_halten` (der fertige, bisher zurückgestellte Bogen W3-P30) und hält den Kater bis zur Blende; Pixel ist dafür ausgeblendet und spricht aus Morphäus' Armen. Nach dem Ebenenwechsel ist Pixel wieder sichtbar. `fangen` ist damit zurückgestellt. GIF `ap12_morphaeus_faengt_pixel.gif`.
 - **Opas Nachricht (R5-W3-24):** Piepsi steht bei x 1170 statt 1245 und ist damit ganz im Bild (Layout und Raumszene); Pixel geht vor seinem Satz an den Tisch; mit „Die Tasse kippt“ blendet der Hintergrund weich auf „Kaffee am Boden“ (neuer Schalter `W3_KAFFEE`, gleiche Bilder wie nach R13). Das Hologramm war schon gebaut (AP-08) und steht jetzt im Bild. GIF `ap12_opas_nachricht.gif`.
+- **Kammern 2 und 3 (R5-AN-71):** Der Laser wird mit `W3_KAM2_NAR_0090` matt (weiche Blende, Schalter `W3_LASER_MATT`), Max geht mit seinem Satz durch das Lasertor. In Kammer 3 springt die Tür mit `W3_KAM3_NAR_0100` auf (`W3_KAM3_TUER`, das Schlüsselloch redet dann nicht mehr), Bernd steigt mit `davonschweben` auf und blendet aus, das Huhn plumpst zu Boden und bleibt als Vordergrund liegen (`W3_KAM3_HUHN`). Ältere Spielstände mit R9d bekommen beide Schalter beim Betreten. GIFs `ap12_kammer2.gif`, `ap12_kammer3.gif`.
 - Tests: `welt_3_anspiel.gd` 201/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Max, Kalle und Rebell stehen in der Szene eng (R5-P-12, Positionen), Kammern 2 und 3 (R5-AN-71), Schluss-Strecke (R5-W3-25).
+**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen), Schluss-Strecke (R5-W3-25).
 
 ## Belege und Quellen
 

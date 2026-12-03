@@ -5702,7 +5702,8 @@
     }
    ],
    "hintergrund_nach": {
-    "R9c": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png"
+    "R9c": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png",
+    "W3_LASER_MATT": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png"
    },
    "figuren": [
     {
@@ -6063,6 +6064,17 @@
    },
    "tiefe": 0.75,
    "skala": 1.0,
+   "vordergrund": {
+    "huhn": {
+     "bild": "res://grafik/props/gummihuhn.png",
+     "pos": [
+      458,
+      306
+     ],
+     "nach": "W3_KAM3_HUHN",
+     "schatten": false
+    }
+   },
    "effekte": [
     {
      "art": "bild",
@@ -6096,11 +6108,12 @@
      ],
      "fps": 8,
      "spricht": "TUR",
-     "sonst": "R9d"
+     "sonst": "W3_KAM3_TUER"
     }
    ],
    "hintergrund_nach": {
-    "R9d": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png"
+    "R9d": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png",
+    "W3_KAM3_TUER": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png"
    },
    "figuren": [
     {

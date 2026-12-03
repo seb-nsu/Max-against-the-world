@@ -410,6 +410,7 @@ testkammer_2:
   hintergrund: res://grafik/hintergruende/w3_bg_testkammer_2_v02.png   # W3-R10 (Kritzelei ohne Schein-Schrift)
   hintergrund_nach:
     R9c: res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png   # W3-R10b, Laser harmlos
+    W3_LASER_MATT: res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png   # schon mit KAM2_NAR_0090 (R5-AN-71)
   skala: 1.0
   tiefe: 0.74
   effekte:
@@ -439,13 +440,14 @@ testkammer_3:
   hintergrund: res://grafik/hintergruende/w3_bg_testkammer_3_v02.png   # W3-R11
   hintergrund_nach:
     R9d: res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png   # W3-R11b, Tür offen
+    W3_KAM3_TUER: res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png   # schon mit KAM3_NAR_0100 (R5-AN-71)
   skala: 1.0
   tiefe: 0.75
   effekte:
     # W3-B43 runder Lautsprecher spricht, W3-B44 die Tür redet (Schlüsselloch), solange sie zu ist; AP-05 (W3-08)
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer3_v02.png, bilder: 4, pos: [344, 226], fps: 8, spricht: MUT}
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer3_v02.png, bilder: 4, pos: [344, 226], fps: 8, spricht: PIX}
-    - {art: bild, bild: res://grafik/ambiente/w3_tuer_kammer3_redet_v02.png, bilder: 5, pos: [473, 216], fps: 8, spricht: TUR, sonst: R9d}
+    - {art: bild, bild: res://grafik/ambiente/w3_tuer_kammer3_redet_v02.png, bilder: 5, pos: [473, 216], fps: 8, spricht: TUR, sonst: W3_KAM3_TUER}
   laufbereich: [[30, 294], [610, 294], [635, 356], [5, 356]]
   marker:
     start: [300, 338]
@@ -455,6 +457,8 @@ testkammer_3:
     tuer: [538, 210]                 # spricht über die Tür (unsichtbar)
     mutti: [342, 166]                # nur Stimme aus dem runden Wandlautsprecher
     bernd: [480, 290]                # im Spalt direkt vor der Tür (Rohbau)
+  vordergrund:
+    huhn: {bild: res://grafik/props/gummihuhn.png, pos: [458, 306], nach: W3_KAM3_HUHN, schatten: false}   # plumpst mit KAM3_NAR_0150 (R5-AN-71)
   hotspots:
     lautsprecher: {rect: [294, 118, 98, 96], gehe: [342, 304]}
   ausgaenge:

@@ -425,11 +425,16 @@ func _raum_betreten(raum: CQRaum) -> void:
 
 func _figuren_anwenden(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
+	if Zustand.geloest("R9d"):   # ältere Spielstände: Tür offen, Huhn am Boden (R5-AN-71)
+		for sch in ["W3_KAM3_TUER", "W3_KAM3_HUHN"]:
+			if not Zustand.ist(sch):
+				Zustand.setze(sch)
 	var plan := {
 		"Morphaeus": rid in ["unterstadt_strasse", "apothekengasse"] and Zustand.geloest("R2") and not Zustand.geloest("R3b"),
 		"Hausmeister": rid == "laboreingang" and not Zustand.geloest("R8"),
 		"Klon": rid == "buero_50" and not Zustand.geloest("R6b"),
-		"Bernd": (rid == "testkammer_1" and not Zustand.geloest("R9b")) or (rid == "testkammer_3" and not Zustand.geloest("R9d")),
+		"Bernd": (rid == "testkammer_1" and not Zustand.geloest("R9b")) or (rid == "testkammer_3" and not Zustand.geloest("R9d")
+			and not Zustand.ist("W3_KAM3_HUHN")),   # nach dem Huhn-Tausch davongeschwebt (R5-AN-71)
 		"Kalle": rid == "widerstandsbasis",
 		"Mutti": rid == "kern",       # in den Testkammern nur Stimme aus dem Lautsprecher
 		"Opa": _hologramm_laeuft,     # nur als Hologramm (R13) und als Stimme durch das Portal
@@ -1414,6 +1419,14 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 	var i := zeilen.find("W3_KAM1_NAR_0460")
 	if i >= 0:
 		zeilen.insert(i + 1, _bernd_zur_decke)   # „schwebt beleidigt zur Decke“ (W3-R09-02)
+	# R5-AN-71: Die Wirkung kommt mit der Erzählerzeile, nicht als harter Wechsel nach dem ganzen Text
+	for paar in [["W3_KAM2_NAR_0090", _hintergrund_blende.bind("W3_LASER_MATT", 0.8)],
+			["W3_KAM2_MAX_0100", _max_durch_den_laser],
+			["W3_KAM3_NAR_0100", _hintergrund_blende.bind("W3_KAM3_TUER", 0.6)],
+			["W3_KAM3_NAR_0150", _bernd_schwebt_davon]]:
+		var k := zeilen.find(paar[0])
+		if k >= 0:
+			zeilen.insert(k, paar[1])
 	await _szene(zeilen)
 	var l: String = t.get("loesung", "")
 	if l.is_empty():
@@ -2379,6 +2392,13 @@ func _pixel_an_den_tisch() -> void:
 ## alte Bild blendet darüber aus, statt hart zu springen.
 func _kaffee_kippt() -> void:
 	var raum := R.current
+	_hintergrund_blende("W3_KAFFEE")
+
+
+## Setzt einen Schalter, der über „hintergrund_nach“ das Raumbild wechselt, und blendet das alte Bild
+## darüber weich aus (R5-W3-24, R5-AN-71: Wirkung mit dem Text statt harter Wechsel danach).
+func _hintergrund_blende(schalter: String, dauer := 1.2) -> void:
+	var raum := R.current
 	if is_instance_valid(raum) and raum.has_node("Props/Background") and not Spiel.testmodus \
 			and not E.cutscene_skipped:
 		var bg: Node = raum.get_node("Props/Background")
@@ -2387,9 +2407,9 @@ func _kaffee_kippt() -> void:
 			bg.get_parent().add_child(alt)
 			bg.get_parent().move_child(alt, bg.get_index() + 1)
 			var t := alt.create_tween()
-			t.tween_property(alt, "modulate:a", 0.0, 1.2)
+			t.tween_property(alt, "modulate:a", 0.0, dauer)
 			t.tween_callback(alt.queue_free)
-	Zustand.setze("W3_KAFFEE")
+	Zustand.setze(schalter)
 
 
 # --- Basis, R13: Piepsi spielt Opas Hologramm ab (PIEP_PIE_0100 bis OPA_0130, W3-07) ---
@@ -2490,6 +2510,62 @@ func _bernd_zur_decke() -> void:
 		if is_instance_valid(b) and R.current.has_character("Bernd") and Zustand.geloest("R9b"):
 			Spiel.figur_hier("Bernd", false)
 		b.modulate.a = 1.0)
+
+
+# --- Kammer 2 und 3 (R5-AN-71) ---
+## Max geht durch den matten Laser zur Tür nach Kammer 3, während er es sagt.
+func _max_durch_den_laser() -> void:
+	if CQFigur.gesten_aus() or not C.Max is CQFigur or not C.Max.is_inside_tree():
+		return
+	(C.Max as CQFigur).laufen_zu(Vector2(598, 304), 80.0)   # hinter dem Lasertor (x 455 bis 570)
+
+
+## Bernd steigt mit „davonschweben“ aus dem Spalt, das Huhn plumpst zu Boden und bleibt dort liegen
+## (Vordergrund „huhn“ mit dem Schalter W3_KAM3_HUHN).
+func _bernd_schwebt_davon() -> void:
+	var b = C.get_character("Bernd")
+	if CQFigur.gesten_aus() or not b is CQFigur or not b.is_inside_tree():
+		Zustand.setze("W3_KAM3_HUHN")
+		return
+	var start: Vector2 = b.position
+	(b as CQFigur).geste("davonschweben", false, CQFigur.GESTE_HALTEN)
+	var t := b.create_tween().set_parallel()
+	t.tween_property(b, "position:y", start.y - 150.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_property(b, "modulate:a", 0.0, 2.4).set_ease(Tween.EASE_IN)
+	t.chain().tween_callback(func() -> void:
+		if is_instance_valid(b):
+			b.visible = false
+			b.modulate.a = 1.0
+			b.position = start
+			if b.has_method("sync_buffered_position"):
+				b.sync_buffered_position())
+	_huhn_faellt(start)
+
+
+func _huhn_faellt(bernd_pos: Vector2) -> void:
+	var pfad := "res://grafik/props/gummihuhn.png"
+	if not ResourceLoader.exists(pfad):
+		Zustand.setze("W3_KAM3_HUHN")
+		return
+	var h := Sprite2D.new()
+	h.texture = load(pfad)
+	h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	h.position = bernd_pos + Vector2(-10, -60)
+	h.z_index = 5
+	R.current.add_child(h)
+	var t := h.create_tween()
+	t.tween_property(h, "position", Vector2(HUHN_BODEN.x, HUHN_BODEN.y - 9.0), 0.45).set_ease(Tween.EASE_IN) \
+		.set_trans(Tween.TRANS_QUAD)
+	t.tween_property(h, "position:y", HUHN_BODEN.y - 14.0, 0.1)   # kleiner Hüpfer, es quietscht
+	t.tween_property(h, "position:y", HUHN_BODEN.y - 9.0, 0.1)
+	await t.finished
+	Zustand.setze("W3_KAM3_HUHN")
+	await Spiel.get_tree().process_frame
+	if is_instance_valid(h):
+		h.queue_free()
+
+
+const HUHN_BODEN := Vector2(458, 306)   # Fußpunkt, wie Vordergrund „huhn“ in tools/layout/welt-3.yaml
 
 
 # --- Basis, R7b: falsches Kabel, drüben im Büroturm ist Max kurz eine Ente (TERM_MAX_0260, W3-B11/B45) ---

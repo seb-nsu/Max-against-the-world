@@ -543,6 +543,9 @@ raetsel:
 
 # Schalter, die zu keinem Rätsel gehören (Graubox-Logik: skripte/welt_3.gd)
 weitere_schalter:
+  - W3_KAM3_HUHN               # Bernd davongeschwebt, Huhn liegt am Boden von Kammer 3 (R5-AN-71)
+  - W3_KAM3_TUER               # Tür von Kammer 3 offen (R5-AN-71)
+  - W3_LASER_MATT              # Laser in Kammer 2 matt (R5-AN-71)
   - W3_KAFFEE                  # Tasse gekippt, Kaffee am Boden (ab PIEP_NAR_0030, R5-W3-24; Hintergrund wie nach R13)
   - W3_OEL_WARNUNG             # Pixel hat vor der Übergabe der Telefonbuchseite ans Olivenöl erinnert (R8, einmal)
   - W3_PIXEL_AUF_LEITUNG       # beim ersten Aufwachen in der Basis (W3_BAS_KAL_0160)
