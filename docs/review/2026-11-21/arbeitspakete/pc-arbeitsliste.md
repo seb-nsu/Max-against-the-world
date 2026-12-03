@@ -77,6 +77,8 @@ Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der 
 
 ## Regeln dabei
 
+- Zum Schluss: Wenn PR #55 und die PC-Arbeit auf main sind und Prio 1 ganz abgeschlossen ist, dem Thread „Klick-Durchspieltest aufbauen“ Bescheid geben (er wartet darauf, Wunsch Sebastian 3.12.).
+
 - Läufe von Menschen: Meshy-Clip plus Teile-Rig aus dem gemalten Sprite, 8 Bilder, Prüfung „zwei Beine, keine
   Löcher“. Vierbeiner: Prüfung „vier Beine, eine Fußlinie“.
 - Posenbögen: höchstens vier Posen, Magenta-Hintergrund, Konzeptblatt als Vorlage, den Kater „the tomcat“ nennen.
