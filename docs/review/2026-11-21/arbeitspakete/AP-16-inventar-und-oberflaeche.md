@@ -64,6 +64,10 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
   Feldhöhe mit Rändern (letzte Zeile ganz zu sehen), jedes Menü beginnt oben.
   Beleg: `prio1/ap16_gespraechsmenue.png` (fünf, eine, drei Optionen).
 
+- **Reisetasche (R5-P-20, R5-W2-53):** Die Tasche liegt nicht mehr unter „Daneben liegt“ (`TASCHE_SELBST` in
+  `skripte/reisetasche.gd`). Die Auslage behält ihre Reihenfolge, Gepacktes hinterlässt ein leeres Feld
+  (`oberflaeche/reisetasche.gd`).
+
 Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
 
