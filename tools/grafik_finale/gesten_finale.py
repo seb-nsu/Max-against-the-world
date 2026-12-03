@@ -8,7 +8,7 @@ Ablauf wie in Welt 4 (tools/grafik_w4/gesten_w4.py):
 Zeldinas Gesten liegen auf ihrem Finale-Blatt zeldina_finale (Stand aus PF-F14, figuren_stand.py; Gang aus dem
 Lauf-Rig), nicht auf dem Welt-1-Blatt mit dem Umzugskarton.
 
-Aufruf: python3 tools/grafik_finale/gesten_finale.py <ordner mit den PF-Bögen> [arbeitsordner]
+Aufruf: python3 tools/grafik_finale/gesten_finale.py <ordner mit den PF-Bögen> [arbeitsordner] [quelle …]
 """
 import json
 import os
@@ -39,6 +39,7 @@ BOEGEN = [
     ("max", "p10", "PF-P10_max_gezogen", 2, MAX_HELL + ["--ref-pose", "1"]),
     ("pixel", "p09", "PF-P09_pixel_finale_v2", 1, ["--bodenreste"]),   # nur Pose 1; die liegende ist fürs Abspann-Foto
     ("pixel", "p11", "PF-P11_pixel_gezogen", 2, ["--ref-pose", "1"]),
+    ("pixel", "f15", "PF-F15_pixel_schrank", 1, ["--hoehe", "50"]),   # liegt auf dem Schrank; kein Stand im Bild, Höhe fest
 ]
 
 # Schuhe: figur → (Zeilen von unten, {Farbe im Bogen: Farbe im Stand})
@@ -75,13 +76,23 @@ def schuhe_nachziehen(stamm, figur):
 
 # Pixels Fell ist auf den Finale-Bögen fast weiß; bew_w4 hält große weiße Flächen für Karo-Reste und schneidet sie
 # heraus. Vorher auf das Hellgrau des Spiel-Sprites (c0cbdc) tönen.
-WEISS_TOENEN = {"p09", "p11"}
+WEISS_TOENEN = {"p09", "p11", "f15"}
+# PF-F15: die gemalte Schrankkante (Zeilen 492 bis 502) neben Pfote und Schwanz weg; unter dem Bauch bleibt sie Kontur
+SCHRANKKANTE = (492, 503)
 
 
-def weiss_toenen(pfad, ziel, rechts_weg=None):
+def weiss_toenen(pfad, ziel, rechts_weg=None, kante=None):
     a = np.asarray(Image.open(pfad).convert("RGB")).astype(float)
+    if kante:
+        y0, y1 = kante
+        mag = (a[..., 0] > 200) & (a[..., 1] < 80) & (a[..., 2] > 200)
+        frei = mag[y1] & mag[y0 - 4]   # weder Figur darunter noch darüber
+        a[y0:y1, frei] = (255, 0, 255)
     if rechts_weg:   # zweite Figur weg (sie ragt in den Rahmen der ersten und zerschneidet sie)
         a[:, rechts_weg:] = (255, 0, 255)
+    if kante:   # liegende Figur breiter als das halbe Blatt: figur.blatt_lesen hielte ihre Zeilen für Bodenlinien
+        rand = np.full((a.shape[0], a.shape[1] // 2 + 200, 3), (255, 0, 255), float)
+        a = np.concatenate([rand, a, rand], 1)
     hell = a.min(-1)
     weiss = (hell > 185) & (a.max(-1) - hell < 30)
     a[weiss] = a[weiss] * (np.array([192, 203, 220]) / 235.0)
@@ -93,18 +104,23 @@ def main():
     quelle = Path(sys.argv[1])
     arbeit = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-0/fin_posen")
     env = dict(os.environ, W4_ARBEIT=str(arbeit), GESTEN_SPEZ=str(Path(__file__).with_name("gesten_folgen.txt")))
+    nur = set(sys.argv[3:])   # optional: nur diese Quellen (etwa f15)
     for figur, q, bogen, n, extra in BOEGEN:
+        if nur and q not in nur:
+            continue
         folge = ",".join(["R"] + [str(i) for i in range(1, n + 1)])
         bogen_pfad = quelle / f"{bogen}.png"
         if q in WEISS_TOENEN:
             arbeit.mkdir(parents=True, exist_ok=True)
-            bogen_pfad = weiss_toenen(bogen_pfad, arbeit / f"{bogen}_getoent.png", 600 if q == "p09" else None)
+            bogen_pfad = weiss_toenen(bogen_pfad, arbeit / f"{bogen}_getoent.png", 600 if q == "p09" else None,
+                                     SCHRANKKANTE if q == "f15" else None)
         r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/bew_w4.py"), figur, q,
                             str(bogen_pfad), "--posen", str(n), "--folge", folge] + B + extra,
                            env=env, capture_output=True, text=True)
         print(figur, q, (r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1])
         schuhe_nachziehen(arbeit / figur / "bewegungen" / f"{figur}_{q}", figur)
-    r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/gesten_w4.py"), str(arbeit)],
+    figuren = sorted({f for f, q, *_ in BOEGEN if q in nur}) if nur else []
+    r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/gesten_w4.py"), str(arbeit)] + figuren,
                        env=env, capture_output=True, text=True)
     print(r.stdout[-3000:], r.stderr[-2000:])
 

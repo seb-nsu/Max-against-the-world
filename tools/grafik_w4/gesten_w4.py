@@ -32,11 +32,12 @@ SPEZ = Path(os.environ.get("GESTEN_SPEZ") or Path(__file__).with_name("gesten_fo
 NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("zappmann", "halb_aufstehen"),
                        ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen"),
                        ("zappmann", "sitzen"), ("zombie", "aufstehen"), ("gepard", "hinlegen"),
-                       ("max", "gezogen"), ("pixel", "gezogen")}   # Finale: Sog, beginnt schon schräg
+                       ("max", "gezogen"), ("pixel", "gezogen"),   # Finale: Sog, beginnt schon schräg
+                       ("pixel", "auf_schrank")}   # Finale: liegt auf dem Schrank (PF-F15)
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
                         "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen", "erstarren",
-                        "sprung_krone", "ins_grab"}
+                        "sprung_krone", "ins_grab", "auf_schrank"}
 
 
 def zuschnitt(b):

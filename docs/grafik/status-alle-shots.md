@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 46 | 4 | 0 | 0 | 17 | 67 |
+| Prolog und Finale (PF) | 47 | 4 | 0 | 0 | 16 | 67 |
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **439** | **7** | **0** | **1** | **120** | **567** |
+| **gesamt** | **440** | **7** | **0** | **1** | **119** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -57,7 +57,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-F12 | Opa mit Zündkapsel | Figur | quellen_031220/finale/PF-F12_opa_zuendkapsel.png | opa: zuendkapsel_hoch | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
 | PF-F13 | Oma mit Gabel | Figur | quellen_031220/finale/PF-F13_oma_gabel.png | oma: gabel | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
 | PF-F14 | Zeldina, Finale | Figur | quellen_031220/finale/PF-F14_zeldina_finale.png | zeldina_finale | eingebaut | Eigenes Blatt zeldina_finale (figuren_stand.py, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 8 Bilder, zwei Beine geprüft); finale.gd lädt es im Finale |
-| PF-F15 | Pixel auf dem Schrank | Figur | quellen_031220/finale/PF-F15_pixel_schrank.png | – | nicht eingebaut | Bild liegt vor; Startbild für vom_schrank_fallen im Wohnzimmer (FI_WOHN_NAR_0280), Szene noch ohne Pixel auf dem Schrank |
+| PF-F15 | Pixel auf dem Schrank | Figur | quellen_031220/finale/PF-F15_pixel_schrank.png | pixel/auf_schrank | eingebaut (PR #55) | Liegt ab FI_WOHN_NAR_0220 auf dem Schrank, fällt bei FI_WOHN_NAR_0320 mit vom_schrank_fallen vor das Sofa (finale.gd) |
 | PF-P01 | Oma | Posenbogen | quellen_031220/finale/PF-P01_oma.png | oma: arme_verschraenken, zeigefinger, haende_huefte, kuchen_schneiden | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
 | PF-P02 | Oma 2 | Posenbogen | quellen_031220/finale/PF-P02_oma2.png | oma: keks_beissen, massband | eingebaut, auf Zweig (PR #55) | Maßband erst für die Abspann-Fotos |
 | PF-P03 | Mutter | Posenbogen | quellen_031220/finale/PF-P03_mutter.png | mutter: erschrocken, durchatmen, zettel_hinhalten | eingebaut, auf Zweig (PR #55) | Pose 3 (bückt sich an einen Hocker aus dem Bogen) ausgelassen |

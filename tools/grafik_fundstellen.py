@@ -52,7 +52,6 @@ ZURUECKGESTELLT = {
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
     "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
                         "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",
-    "pixel/vom_schrank_fallen": "keine Regie-Stelle in Welt 3",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
     "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
     "deckert/walk": "Deckert geht im Skript nirgends hin",

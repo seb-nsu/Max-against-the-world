@@ -36,3 +36,4 @@ max|gezogen|110|-|fuss|P=p10|P1*6,P2^24*4
 # Pixel (PF-P09, PF-P11)
 pixel|entsetzt|120|-|fuss|P=p09|R*2,P1*10,R*2
 pixel|gezogen|110|-|fuss|P=p11|P1*6,P2^8*4
+pixel|auf_schrank|200|S|fuss|P=f15|P1*1

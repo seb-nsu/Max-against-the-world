@@ -22,6 +22,10 @@ const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links 
 const OFENFENSTER := Vector2(368, 234)   # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
 const MUTTER_TUER := Vector2(600, 305)
 const MUTTER_PLATZ := Vector2(399, 307)
+## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
+## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
+const PIXEL_SCHRANK := Vector2(34, 108)
+const PIXEL_TEPPICH := Vector2(150, 338)
 const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",
 	"FI_DACH_MAX_0050", "FI_DACH_OPA_0060", "FI_DACH_OPA_0070", "FI_DACH_NAR_0080", "FI_DACH_OPA_0090",
 	"FI_DACH_OPA_0100"]
@@ -753,6 +757,7 @@ func _mutter_kommt() -> void:
 	Zustand.setze("FI_MUTTER_DA")
 	var herein := _raum_id() == "wohnzimmer"
 	if herein:
+		_pixel_auf_schrank()
 		Spiel.figur_hier("Mutter", true, MUTTER_TUER)  # kommt durch die Tür rechts herein (FI_WOHN_NAR_0220)
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
@@ -762,13 +767,49 @@ func _mutter_kommt() -> void:
 			await m.laufen_zu(MUTTER_PLATZ, 85.0)
 	var z := ["FI_WOHN_NAR_0220", "FI_WOHN_MUT_0230", "FI_WOHN_MUT_0240", "FI_WOHN_NAR_0250",
 		"FI_WOHN_MUT_0260", "FI_WOHN_MUT_0270", "FI_WOHN_NAR_0280", "FI_WOHN_OPA_0290", "FI_WOHN_NAR_0300",
-		"FI_WOHN_MAX_0310", "FI_WOHN_NAR_0320", "FI_WOHN_PIX_0330", "FI_WOHN_OPA_0340", "FI_WOHN_MAX_0350",
+		"FI_WOHN_MAX_0310", _pixel_faellt, "FI_WOHN_NAR_0320", "FI_WOHN_PIX_0330", "FI_WOHN_OPA_0340", "FI_WOHN_MAX_0350",
 		"FI_WOHN_OMA_0360", "FI_WOHN_ZEL_0370", "FI_WOHN_MAX_0380"]
 	if Zustand.ist("W3_FREUND_0815"):
 		z.append("FI_WOHN_HAU_0390")
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
+	_pixel_faellt()   # falls die Szene übersprungen wurde
 	await _abspann_szene()
+
+
+## „Einen Kater auf dem Schrank“ (FI_WOHN_NAR_0220): Pixel liegt oben, Pfote und Schwanz hängen herunter.
+func _pixel_auf_schrank() -> void:
+	var p = Spiel.figur("PIX")
+	if not (p is CQFigur and p.is_inside_tree() and p.hat_animation("auf_schrank")):
+		return
+	p.geste_ende()
+	Spiel.hinstellen(p, PIXEL_SCHRANK)
+	p.schauen_zu(PIXEL_SCHRANK.x + 100.0)
+	p.geste("auf_schrank", false, CQFigur.GESTE_HALTEN)
+	_pixel_oben = true
+
+
+var _pixel_oben := false
+
+
+## FI_WOHN_NAR_0320: Pixel verfehlt das Sofa und landet auf dem Teppich.
+func _pixel_faellt() -> void:
+	if not _pixel_oben:
+		return
+	_pixel_oben = false
+	var p = Spiel.figur("PIX")
+	if not (p is CQFigur and p.is_inside_tree()):
+		return
+	p.geste_ende()
+	if CQFigur.gesten_aus() or not p.hat_animation("vom_schrank_fallen"):
+		Spiel.hinstellen(p, PIXEL_TEPPICH)
+		return
+	p.geste("vom_schrank_fallen", false)
+	var tw := p.create_tween()
+	tw.tween_property(p, "position", PIXEL_TEPPICH, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	Spiel.hinstellen(p, PIXEL_TEPPICH)   # Popochius gepufferte Lage nachziehen, sonst springt er zurück
+	await p.get_tree().create_timer(0.5).timeout
 
 
 ## Oma steigt durch die Bodenluke vorne rechts und geht ein paar Schritte in den Raum (FI_AUFL_NAR_0390).
