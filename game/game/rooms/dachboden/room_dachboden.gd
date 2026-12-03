@@ -21,6 +21,14 @@ const LICHT := [
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr2_v03.png",
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr3_v03.png",
 ]
+## Figuren machen die Lichtstimmung mit (R5-P-25): Verhältnis Boden Stimmung/Grundbild aus den vier Bildern,
+## gemessen über y 200–360, hoch 0,6 genommen (Figuren stehen vorn und bleiben lesbar).
+const FIGUREN_TOENUNG := [
+	Color(1.0, 1.0, 1.0),
+	Color(0.92, 0.91, 0.88),
+	Color(0.76, 0.73, 0.68),
+	Color(0.62, 0.58, 0.53),
+]
 
 var _erster_besuch := false
 ## Während der P2-Szene zeigt der Zapp-O-Mat kurz die Antenne
@@ -129,6 +137,7 @@ func _zustand_anwenden() -> void:
 	var grund := get_prop("Background")
 	if is_instance_valid(grund):
 		grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
+	_figuren_toenen(FIGUREN_TOENUNG[zwischenspiel()])
 	var fundkiste := get_hotspot("Fundkiste")
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
@@ -205,8 +214,21 @@ func _pixel_legt_sich_hin() -> void:
 ## Pixel ist eine Figur für alle Räume: beim Gehen wieder stehend, sonst schläft er im nächsten Raum weiter.
 func _on_room_exited() -> void:
 	super()
+	_figuren_toenen(Color.WHITE)
 	if is_instance_valid(C.Pixel) and C.Pixel.idle_animation != "idle":
 		C.Pixel.idle_animation = "idle"
+
+
+
+## Tönung auf das Sprite, nicht auf die Figur: Ein- und Ausblenden der Figur (modulate.a) bleibt unberührt.
+func _figuren_toenen(farbe: Color) -> void:
+	for c in get_characters():
+		var spr := c.get_node_or_null("Sprite2D") as Sprite2D
+		if spr:
+			spr.modulate = farbe
+	for c in [C.player, C.Pixel]:
+		if is_instance_valid(c) and c.get_node_or_null("Sprite2D"):
+			(c.get_node("Sprite2D") as Sprite2D).modulate = farbe
 
 
 func bild() -> int:
