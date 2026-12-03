@@ -80,5 +80,12 @@ static func auswahl(eintraege: Array, aktuell: Variant, groesse := 10) -> Option
 		o.set_item_metadata(i, eintraege[i][0])
 		if eintraege[i][0] == aktuell:
 			o.select(i)
-	o.get_popup().add_theme_font_size_override("font_size", Einstellungen.schrift(groesse))
+	var liste := o.get_popup()
+	liste.add_theme_font_size_override("font_size", Einstellungen.schrift(groesse))
+	# Review 21.11., R5-P-03: Die aufgeklappte Liste hatte keine deckende Fläche; die Knöpfe
+	# darunter schienen durch. Jetzt dunkle Fläche mit Rand, Zeile unter dem Zeiger hervorgehoben.
+	liste.transparent_bg = false
+	liste.add_theme_stylebox_override("panel", flaeche(DUNKEL, GELB, 1))
+	liste.add_theme_stylebox_override("hover", flaeche(AKTIV, AKTIV, 0))
+	liste.add_theme_color_override("font_hover_color", GELB)
 	return o
