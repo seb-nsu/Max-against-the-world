@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge braucht Text |
+| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge: Zeile W2_INV_PIX_0085 seit 03.12. da, sichtbares Kriechen fehlt |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |

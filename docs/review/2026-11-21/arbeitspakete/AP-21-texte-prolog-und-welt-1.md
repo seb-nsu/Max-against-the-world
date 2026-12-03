@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen; Textrunde, wartet auf Sebastian |
-| **Thread / PR** | – (Stand 03.12.) |
+| **Status** | erledigt (03.12.); alle 49 Funde umgesetzt oder schon erledigt, eine Zeile bleibt auf Sebastians Wunsch (`W1_DORF_MAX_0290`) |
+| **Thread / PR** | Thread „Review-Arbeitspakete“, Branch `claude/project-thread-rtrufp`; Vorschläge in `ap21/ap21-textvorschlaege.md` (Projektordner) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 6 |
 | **Aufwand** | mittel |

@@ -34,6 +34,8 @@ const ZEITLOS := {"handy": "W2_FAHR_MAX_0240", "kaugummi": "W2_FAHR_MAX_0250",
 const KACHELN := ["mann", "katze", "pharao", "ohr", "mund", "hand", "auge", "krokodil",
 	"skarabaeus", "haus", "vogel", "sonne", "wasser", "schlange", "lotus", "feder"]
 const BOTSCHAFT := ["mann", "katze", "pharao", "ohr"]
+## Kacheln, die ein Wesen zeigen (Felder 1 bis 3); Feld 4 ist die Bitte (R5-W2-04)
+const WESEN := ["mann", "katze", "pharao", "krokodil", "vogel", "schlange", "skarabaeus"]
 
 ## Sphinx (8): Bausteine je Wunderding und die Kommentare zum ersten falschen Baustein
 const BAUSTEINE := {
@@ -135,6 +137,10 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art in ["nach_option", "nach_einstieg"]:
 		var m := ("option_%s_%s" % [oid, iid]) if art == "nach_option" else "einstieg_" + oid
 		return bool(await call(m)) if has_method(m) else false
+	# GD-W2-08: Im Götter-Duell wirkt der Kaugummi auch auf Hofkater, Pixel, Max und Ramses (kauen)
+	if art == "gegenstand" and iid == "kaugummi" and oid in ["hofkater", "pixel", "max", "ramses"] \
+			and await benutzen_inventar_kaugummi(obj, null):
+		return true
 	var name := "%s_%s" % [art, oid]
 	if has_method(name):
 		return bool(await call(name, obj, iid))
@@ -154,6 +160,9 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return _zustand_gegenstand(_id(obj))
 		"bedingung_text":
 			return _bedingung_text(str(obj))
+		"hinweis_rang":
+			# R5-W2-33 (b): Die Pfote nimmt zuerst einen Schritt im Raum, in dem Max steht
+			return 0 if str(item) == _raum_id() else 1
 		"option_sichtbar":
 			var m := "sichtbar_%s_%s" % [_id(obj), item]
 			return call(m) if has_method(m) else null
@@ -446,8 +455,9 @@ func nach_uebergang_nil_delta(_raum, _x) -> bool:
 		await _figur_laeuft("Hermes", Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y), ziel, 125.0, "joggen")
 		await _szene(["W2_NIL_HER_0910", "W2_NIL_MAX_0920"])
 		await _geben("opas_papyrus")
-		await _szene(["W2_NIL_HER_0930", "W2_NIL_OPA_0940", "W2_NIL_MAX_0950", "W2_NIL_PIX_0960",
-			"W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"])
+		# R5-W2-19: Hat Max den Startpass schon, passt Hermes' Büro-Hinweis nicht mehr (0975 statt 0970–0990)
+		var schluss := ["W2_NIL_HER_0975"] if _hat("startpass") else ["W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"]
+		await _szene(["W2_NIL_HER_0930", "W2_NIL_OPA_0940", "W2_NIL_MAX_0950", "W2_NIL_PIX_0960"] + schluss)
 		await _figur_laeuft("Hermes", ziel, Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y), 125.0, "joggen")
 		Spiel.figur_hier("Hermes", false)
 		return true
@@ -544,8 +554,16 @@ func pixel_sobek(_obj, _x) -> bool:
 		await _sag("W2_NIL_PIX_0390")
 	elif not Zustand.geloest("R2b") and not Zustand.ist("W2_SOBEK_FOLGT"):
 		await _sag("W2_INV_PIX_0080")
+		# R5-W2-09 (Sebastian, 03.12.2026): Pixel ruft Sobek, und man sieht ihn aus dem Wasser kriechen.
+		await _sag("W2_INV_PIX_0085")
+		var sobek: PopochiuCharacter = C.get_character("Sobek")
+		var vorher: Vector2 = sobek.position if is_instance_valid(sobek) else Vector2.INF
 		Zustand.setze("W2_SOBEK_FOLGT")
 		Spiel.regel_wert("zustand_anwenden", R.current)
+		if vorher != Vector2.INF and is_instance_valid(sobek) and not Spiel.testmodus:
+			var ziel: Vector2 = sobek.position  # Platz hinter Pixel aus zustand_anwenden
+			Spiel.hinstellen(sobek, vorher)
+			await sobek.laufen_zu(ziel, 45.0, "kriechen")
 	else:
 		await _sag("W2_INV_PIX_0080")
 	return true
@@ -585,6 +603,11 @@ func fahren(ziel: String) -> void:
 		if _hat(id) and _einmal("W2_ZEITLOS_" + id.to_upper()):
 			zeilen.append(ZEITLOS[id])
 			break
+	if von == "nil_delta" and ziel == "hafen_syrakus" and _einmal("W2_FAHRT_DIREKT"):
+		# R5-W2-20: Direktfahrt, beide Strecken in einer Ansage (112 + 25 = 137)
+		zeilen.append("W2_FAHR_FAE_0045")
+		Zustand.setze("W2_FAHRT_OLYMPIA")
+		Zustand.setze("W2_FAHRT_SYRAKUS")
 	if von == "nil_delta" and ziel != "nil_delta" and _einmal("W2_FAHRT_OLYMPIA"):
 		zeilen.append("W2_FAHR_FAE_0040")
 	if ziel == "hafen_syrakus" and _einmal("W2_FAHRT_SYRAKUS"):
@@ -754,7 +777,11 @@ func botschaft_legen() -> void:
 		elif satz[3] == "mund" and satz.slice(0, 3) == BOTSCHAFT.slice(0, 3):
 			pointe = ["W2_HIER_SCH_0240"]
 	if pointe.is_empty():
-		pointe = ["W2_HIER_SCH_0125"]  # Restfall: sagt, wie die Grammatik geht (Review 17.11., W2-12)
+		# R5-W2-04: ohne eigene Pointe kein „Ich les es vor“, nur was falsch ist:
+		# Reihenfolge (drei Wesen, dann eine Sache) oder Inhalt
+		var ordnung: bool = satz.slice(0, 3).all(func(k): return k in WESEN) and not satz[3] in WESEN
+		await _sag("W2_HIER_SCH_0126" if ordnung else "W2_HIER_SCH_0125")
+		return
 	await _szene(["W2_HIER_SCH_0120"] + pointe)
 
 
@@ -895,7 +922,8 @@ func _audienz() -> void:
 ## Vor der Audienz empfängt Ramses nur schriftlich.
 func benutzen_ramses(_obj, _x) -> bool:
 	if not audienz():
-		await _sag("W2_THRO_SCH_0050")
+		# R5-W2-05: nach der Botschaft (R2a) antwortet Ramses selbst
+		await _sag("W2_THRO_RAM_0055" if Zustand.geloest("R2a") else "W2_THRO_SCH_0050")
 		return true
 	return false
 
@@ -1096,6 +1124,9 @@ func benutzen_oelkruege(_obj, _x) -> bool:
 func gegenstand_lehmoefen(_obj, iid) -> bool:
 	if iid == "pixel":
 		await _sag("W2_KUCH_PIX_0480")
+		return true
+	if iid == "fladen" and Zustand.wert("W2_FLADEN", "") == "mit Datteln":
+		await _sag("W2_KUCH_MAX_0385")  # GD-W2-12: ohne Zwiebel noch nicht nach Pixels Rezept
 		return true
 	if iid == "fladen" and Zustand.wert("W2_FLADEN", "") == "roh":
 		await _szene(["W2_KUCH_MAX_0380", "W2_KUCH_PIX_0390"])
@@ -1473,16 +1504,17 @@ func _hebel_sprung(feld, hebel: CQHebel) -> String:
 	fehler += 1
 	Zustand.setze_wert("W2_HEBEL_FEHLER", fehler)
 	Zustand.setze_wert("W2_KORB", [])
-	if fehler >= 2 and await _nachsicht("W2_HEBL_RAM_0270"):
+	if fehler >= 2 and await _nachsicht("W2_HEBL_RAM_0270", "W2_HEBL_MAX_0290"):
 		return "nachsicht"
 	return ""
 
 
 ## Ramses' großzügige Wertung nach zwei Fehlversuchen: true, wenn Max annimmt.
-func _nachsicht(zeile: String) -> bool:
+## „Weiter versuchen“ hat je Minispiel eine eigene Zeile (R5-W2-44: im Ringen gibt es keinen Winkel).
+func _nachsicht(zeile: String, weiter: String) -> bool:
 	await _sag(zeile)
-	var w := await Spiel.auswahl(["W2_HEBL_MAX_0280", "W2_HEBL_MAX_0290"])
-	await _sag("W2_HEBL_MAX_0280" if w == 0 else "W2_HEBL_MAX_0290")
+	var w := await Spiel.auswahl(["W2_HEBL_MAX_0280", weiter])
+	await _sag("W2_HEBL_MAX_0280" if w == 0 else weiter)
 	return w == 0
 
 
@@ -1546,6 +1578,7 @@ func gegenstand_faecherwedler(_obj, iid) -> bool:
 		"feigen":
 			if Zustand.geloest("R6b") or Zustand.geloest("R13"):
 				return false
+			await Spiel.hingehen(_obj)   # R5-W2-33 (c): Max geht zu den Wedlern
 			await _szene(["W2_SAND_MAX_0330", "W2_SAND_FAW_0340", "W2_SAND_PIX_0350"])
 			await _abgeben("feigen")
 			Zustand.loese("R6b")
@@ -1718,13 +1751,21 @@ func option_sphinx_figur_0250() -> bool:
 	if vorrat.size() < 3:
 		await _sag("W2_SPHX_SPH_0255")
 		return false
+	var gesammelt := vorrat.duplicate()
 	var gelegt := []
 	for n in 3:
-		var b := await Spiel.auswahl(vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper()))
-		if b < 0:
+		# R5-W2-11: gemischt (nicht in Sammelreihenfolge) und mit „Doch nicht“
+		var b := await Spiel.auswahl_gemischt(vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper())
+			+ ["UI_W2_DOCH_NICHT"], 0, vorrat.size())
+		if b < 0 or b >= vorrat.size():
 			return false
 		gelegt.append(vorrat[b])
 		vorrat.remove_at(b)
+	# R5-W2-11: Zwei passen, der dritte Baustein ist noch gar nicht gesammelt
+	var passend := gelegt.filter(func(x): return x in BAUSTEINE[wort]).size()
+	if passend == 2 and not BAUSTEINE[wort].all(func(x): return x in gesammelt):
+		await _sag("W2_SPHX_SPH_0375")
+		return false
 	for b in gelegt:
 		if not b in BAUSTEINE[wort]:
 			await _sag("W2_SPHX_SPH_" + SPHINX_FALSCH[wort][b])
@@ -1736,8 +1777,15 @@ func option_sphinx_figur_0250() -> bool:
 	await _geben("schriftrolle")
 	Zustand.loese("R8")
 	_konter([1, 2, 3])
-	await _szene(["W2_SPHX_MAX_" + SPHINX_RICHTIG[wort][1], "W2_SPHX_SPH_0520", "W2_SPHX_PIX_0530"])
+	# R5-W2-11: Pixel nennt das Ding, mit dem Max gelöst hat
+	var pix: String = {"handy": "W2_SPHX_PIX_0532", "kaugummi": "W2_SPHX_PIX_0534"}.get(wort, "W2_SPHX_PIX_0530")
+	await _szene(["W2_SPHX_MAX_" + SPHINX_RICHTIG[wort][1], "W2_SPHX_SPH_0520", pix])
 	return false
+
+
+## R5-W2-11: Nach der Lösung stellt Max kein Rätsel mehr.
+func sichtbar_sphinx_figur_0250() -> Variant:
+	return not Zustand.geloest("R8")
 
 
 ## Empfehlungsschreiben (Weg C): nach Rätsel 8, solange der Startpass noch fehlt
@@ -1818,7 +1866,15 @@ func sichtbar_archimedes_0410() -> Variant:
 ## Ohne Entwurf bestellt Max „irgendwas“ und bekommt einen zerbröselten Haufen (Gag).
 func benutzen_steinmetz(_obj, _x) -> bool:
 	if Zustand.ist("W2_CICERO_FORDERUNG") and not Zustand.geloest("R10a") and not _hat("entwurf") \
-			and _einmal("W2_HAUFEN_BESTELLT"):
+			and not Zustand.ist("W2_HAUFEN_BESTELLT"):
+		# R5-W2-33 (a): erst fragen, dann den Haufen bestellen
+		var w := await Spiel.auswahl(["W2_GRAB_MAX_0030", "W2_GRAB_MAX_0032"])
+		if w == 1:
+			await _szene(["W2_GRAB_MAX_0032", "W2_GRAB_STM_0034"])
+			return true
+		if w != 0:
+			return true
+		Zustand.setze("W2_HAUFEN_BESTELLT")
 		await _szene(["W2_GRAB_MAX_0030", "W2_GRAB_STM_0040"])
 		await _geben("haufen")
 		return true
@@ -2013,7 +2069,7 @@ func _rede_ringen() -> bool:
 		await feld.zeitraffer()
 		await _szene(["W2_RING_PIX_0200", "W2_RING_MAX_0210"])
 		await feld.zurueck()
-		if ringen.fehler == 2 and await _nachsicht("W2_RING_RAM_0220"):
+		if ringen.fehler == 2 and await _nachsicht("W2_RING_RAM_0220", "W2_RING_MAX_0225"):
 			nachsicht = true
 			break
 	Spiel.minispiel_schliessen()
@@ -2036,6 +2092,15 @@ func fuenfkampf() -> bool:
 
 #region Rätsel 11: Die Siegesparade und der Wein ###################################################
 func benutzen_inventar_paraden_plan(_obj, _x) -> bool:
+	await parade_planen()
+	return true
+
+
+## R5-W2-47: Ein Klick auf den Zeremonienmeister öffnet den Plan, solange die Parade offen ist.
+func benutzen_zeremonienmeister(_obj, _x) -> bool:
+	if Zustand.geloest("R11a") or _raum_id() != "stadion" or not _hat("paraden_plan"):
+		return false
+	await _sag("W2_PARA_MAX_0056")
 	await parade_planen()
 	return true
 

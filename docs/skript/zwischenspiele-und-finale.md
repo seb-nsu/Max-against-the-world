@@ -55,7 +55,7 @@ Ansehen auf dem Dachboden, Zustand später Nachmittag. Alle Prolog-Zeilen der un
 | ZS1\_DACH\_MAX\_0340 | Max | Der rote Kreis ist immer noch da. Und wenn ich Opa so ansehe, ist es immer noch kein Zahnarzttermin. | Ansehen: Kalender |
 | ZS1\_DACH\_MAX\_0345 | Max | Ich hab nachgezählt, wie viele Tage es noch bis zum Kreis sind. Es sind keine mehr. Opa weiß das, deshalb schwitzt er. | Ansehen: Kalender, zweites Mal |
 | ZS1\_DACH\_MAX\_0350 | Max | Kanal 3 läuft noch. Ich seh den Turm, und Zeldina hängt gerade Gardinen auf. Sieht aus, als wär sie angekommen. | Ansehen: Zapp-O-Mat |
-| ZS1\_DACH\_PIX\_0355 | Pixel | Sie misst die Gardinen mit dem Zollstock nach. Zweimal. // Wer zweimal misst, hat einmal zu lange auf einen Prinzen gewartet. Ich kenne das von Futterlieferungen. | Ansehen: Zapp-O-Mat, zweites Mal |
+| ZS1\_DACH\_PIX\_0355 | Pixel | Sie misst die Gardinen mit dem Zollstock nach. Zweimal. // So misst nur jemand, der zu lange auf einen Prinzen gewartet hat. Ich kenne das von Futterlieferungen. | Ansehen: Zapp-O-Mat, zweites Mal |
 | ZS1\_DACH\_PIX\_0360 | Pixel | Siebzehn Fernbedienungen, und dein Großvater fragt ausgerechnet dich, ob du seine gesehen hast. // Denk einmal darüber nach. Ich tue das schon länger, meistens nachts, auf genau dieser Kiste. | Ansehen: Kiste mit Fernbedienungen |
 | ZS1\_DACH\_PIX\_0365 | Pixel | Eine davon hat Bissspuren. Die sind nicht von mir. // Ich sage das nur vorsorglich, weil gleich jemand fragt. Es fragt immer jemand, und es trifft immer den Kater. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
 | ZS1\_DACH\_MAX\_0370 | Max | Der Sessel ist noch bequemer als heute Mittag. Er hat geübt. | Ansehen: Ohrensessel |
@@ -71,15 +71,15 @@ Gespräch mit Opa in der freien Phase (Regel wie im Prolog: Max stellt die Frage
 | ZS1\_DACH\_PIX\_0410 | Pixel | Wie ein Plan. Selbstverständlich. Wie denn auch sonst. | schnuppert Richtung Opa |
 | ZS1\_DACH\_MAX\_0430 | Max | Wie lange war ich eigentlich weg? | Option Opa |
 | ZS1\_DACH\_OPA\_0432 | Opa | Eine Folge. Mit Werbung. Drüben läuft die Zeit schneller, der Zapp-O-Mat spult vor. Deshalb merkt deine Mutter nichts. | zufrieden |
-| ZS1\_DACH\_MAX\_0434 | Max | Drüben waren es Tage, Opa. Das sagt mir keine Uhr, das sagen mir meine Füße. |  |
-| ZS1\_DACH\_PIX\_0436 | Pixel | Meine auch. Alle vier, und zwar im Chor. // Ich bin ein Wohnungskater. Meine Pfoten sind für Teppich gebaut, nicht für Burggräben und Ziegenpfade. |  |
+| ZS1\_DACH\_MAX\_0434 | Max | Drüben waren es Tage, Opa. Frag meine Füße. |  |
+| ZS1\_DACH\_PIX\_0436 | Pixel | Meine auch. Alle vier, und zwar im Chor. // Ich bin ein Wohnungskater. Meine Pfoten sind für Teppich gebaut, und drüben gab es drei Tage lang nur Burggraben und Ziegenpfad. |  |
 | ZS1\_DACH\_MAX\_0440 | Max | Was kommt auf Kanal 7? | Option Opa |
 | ZS1\_DACH\_OPA\_0442 | Opa | Die Antike! Pyramiden, Philosophen, Olympia. Und ein Pharao, der sich nicht entscheiden kann. | Finger erhoben |
 | ZS1\_DACH\_MAX\_0444 | Max | Wofür soll er sich denn entscheiden? |  |
 | ZS1\_DACH\_OPA\_0446 | Opa | Für irgendwas. Seit Jahren. Da unten wird alles in dreifacher Ausfertigung erledigt. Nimm was mit, das Ordnung schafft. | Hinweis auf die Sortierende Socke |
 | ZS1\_DACH\_MAX\_0450 | Max | Opa, der rote Kreis im Kalender. Da sind keine Tage mehr bis dahin. | Option Opa |
 | ZS1\_DACH\_OPA\_0452 | Opa | Ein Termin. Ein runder Termin. Deshalb ja auch der Kreis. Das ist doch völlig logisch. | schaut auf die Werkbank, nicht auf Max |
-| ZS1\_DACH\_PIX\_0454 | Pixel | Er riecht wieder nach Angst. Und wieder ein wenig nach Kuchen. // Zweimal dieselbe Ausrede, das ist bei deinem Großvater keine Lüge mehr, das ist schon Tradition. |  |
+| ZS1\_DACH\_PIX\_0454 | Pixel | Er riecht wieder nach Angst. Und wieder ein wenig nach Kuchen. // Zweimal dieselbe Ausrede. Beim dritten Mal trägt er sie als Feiertag in den Kalender ein. |  |
 | ZS1\_DACH\_MAX\_0460 | Max | Ich geh packen. | Option Opa, beendet das Gespräch |
 | ZS1\_DACH\_OPA\_0462 | Opa | Der Knopf wartet. Die Tasche auch, und die ist strenger als ich. | zeigt zum Drehknopf |
 
@@ -90,15 +90,27 @@ Fundkiste (neu am Kistenstapel, ab Zwischenspiel 1):
 | ZS1\_DACH\_MAX\_0420 | Max | Opas Fundkiste. Da kommt alles rein, was nicht in die Tasche passt. Opa wirft nichts weg, er nennt das sein Archiv. | Ansehen: Fundkiste; gilt in allen drei Zwischenspielen |
 | ZS1\_DACH\_MAX\_0425 | Max | Ganz unten liegt ein Zauberwürfel, halb gelöst, seit 1982. Opa sagt, das ist ein Langzeitprojekt. | Ansehen: Fundkiste, zweites Mal; gilt in allen drei Zwischenspielen |
 
+Freie Phase, gilt in allen drei Zwischenspielen (Review 21.11., R5-P-21 und R5-P-26, Sebastian 03.12.): statt der Prolog-Zeilen oder der Ersatzzeile.
+
+| ID | Sprecher | Text | Auslöser |
+| --- | --- | --- | --- |
+| ZS1\_DACH\_MAX\_0470 | Max | Pixel sitzt vor dem Fernseher und starrt aufs Bild. So aufmerksam guckt er sonst nur, wenn ich eine Dose öffne. | Ansehen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0472 | Max | Pixel will jetzt nicht gestreichelt werden. Er will, dass ich endlich packe. | Benutzen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0474 | Max | Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken auf den richtigen Kanal zwingen. | Ansehen: Opa; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0476 | Max | Der Drehknopf. Mein Ticket in die nächste Welt. Ohne gepackte Tasche lässt Opa mich aber nicht einsteigen. | Ansehen: Drehknopf; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0478 | Max | Ich wühl da nicht drin. Opa hat ein Ordnungssystem, und ich will nicht schuld sein, wenn es einstürzt. | Benutzen: Fundkiste; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0480 | Max | Ich lass das Licht an. Im Dunkeln pack ich garantiert die falsche Socke ein. | Benutzen: Lampe; Zwischenspiel 3 |
+| ZS1\_DACH\_PIX\_0485 | Pixel | Die Tasche packt sich nicht von allein. Ich hab's getestet: Ich hab mich danebengesetzt und gewartet. | Zuruf nach 45 Sekunden ohne Eingabe, sobald Opa ans Packen erinnert hat; statt der Prolog-Zurufe; gilt in allen drei Zwischenspielen |
+
 Reisetasche packen für Welt 2. Bildschirm Reisetasche (eigene Überlagerung aus den Spielsystemen, keine der 14 Nahansichten): Pflichtfach (Notizbuch, Thunfischdose, Kochlöffel) ist gefüllt, zwei Wahlfächer sind leer. Das Packen beginnt, sobald Max in der freien Phase den Drehknopf benutzt: Opa hält ihn auf und öffnet die Tasche (0510); nach dem Bestätigen folgen Opas Abschied und der zweite Dreh am Knopf (0660). So läuft es in allen drei Zwischenspielen. Daneben liegen alle Gegenstände, die Max aus Welt 1 noch hat, dazu der Dosenöffner aus dem Prolog, den Opa aufgehoben hat. Pixel kommentiert jeden beim Berühren; der Kommentar ist kryptisch, aber ehrlich. Was nicht eingepackt wird, legt Opa in die „Fundkiste“ auf dem Dachboden.
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | ZS1\_DACH\_OPA\_0510 | Opa | Zwei Wahlfächer, nicht mehr. Die Tasche hat Prinzipien, und die hab ich ihr beigebracht. | öffnet die Tasche, Bildschirm Reisetasche |
 | ZS1\_DACH\_MAX\_0512 | Max | Zwei? Ich hab ungefähr ein halbes Mittelalter in den Hosentaschen. |  |
-| ZS1\_DACH\_OPA\_0514 | Opa | Der Rest kommt in die Fundkiste. Ich werfe nichts weg. Nie. | klopft auf die Kiste am Kistenstapel |
+| ZS1\_DACH\_OPA\_0514 | Opa | Der Rest kommt in die Fundkiste. Ich werfe nichts weg. | klopft auf die Kiste am Kistenstapel; Max legt die Reste der Welt hinein (R5-W2-36) |
 | ZS1\_DACH\_PIX\_0520 | Pixel | Der Kochlöffel reist ab jetzt immer mit. Er hat sich das verdient, mehr als manche in diesem Raum. // Und er klebt übrigens noch. Ich habe es mit der Nase geprüft und bereue es. | Berühren: Kochlöffel (Pflichtfach); auch in Zwischenspiel 2 und 3 |
-| ZS1\_DACH\_PIX\_0530 | Pixel | Der Thunfisch bleibt. Das ist kein Gepäck, junger Mann, das ist mein Glaube, und über den wird nicht verhandelt. | Berühren: Thunfischdose (Pflichtfach); auch in Zwischenspiel 2 und 3 |
+| ZS1\_DACH\_PIX\_0530 | Pixel | Der Thunfisch bleibt. Über Gepäck lasse ich mit mir reden, junger Mann. Über meinen Glauben nicht. | Berühren: Thunfischdose (Pflichtfach); auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0535 | Pixel | Das Notizbuch. Darin steht meine Liste, und die reist mit, solange ich atme. Danach wird sie vorgelesen. | Berühren: Notizbuch (Pflichtfach); auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0540 | Pixel | Die Socke sortiert alles, was man ihr gibt. // Wo es Beamte gibt, gibt es Stapel, und wo es Stapel gibt, ist so eine Socke Gold wert. Ich kenne mich mit Wäschekörben aus. | Berühren: Sortierende Socke; auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0550 | Pixel | Ein Ziegenfell. Ich habe eine Zeit lang darin gelebt, und ich spreche nicht darüber. // Nur so viel: Wo es heiß ist, braucht so etwas kein Mensch. Und kein Kater. | Berühren: Ziegenfell-Vorleger; auch in Zwischenspiel 2 und 3 |
@@ -183,7 +195,7 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| ZS2\_DACH\_OPA\_0510 | Opa | Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg. Nie. | öffnet die Tasche, Bildschirm Reisetasche |
+| ZS2\_DACH\_OPA\_0510 | Opa | Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg. | öffnet die Tasche; Max legt die Reste der Welt in die Fundkiste (R5-W2-36), dann Bildschirm Reisetasche |
 | ZS2\_DACH\_PIX\_0520 | Pixel | Olivenöl. Für alles, was quietscht, auch für Blechköpfe. // Wo du hinfährst, quietscht vieles. Und manches, was dort quietscht, wäre für ein paar Tropfen sehr dankbar. | Berühren: Olivenöl |
 | ZS2\_DACH\_PIX\_0530 | Pixel | Eine geflügelte Sandale. Nur eine, die andere ist inzwischen ein Religionsgegenstand. // Leicht, flattert und hat Eigenschaften. Und Eigenschaften, so sagt man, kann man tauschen. | Berühren: Hermes' geflügelte Sandale; auch in Zwischenspiel 3 |
 | ZS2\_DACH\_PIX\_0540 | Pixel | Der Olivenkranz. Gold, das kein Gold ist, und damit passt er hervorragend zum Rest dieses Dachbodens. // Theoretisch essbar. Ich habe es probiert. Die Antwort ist nein. | Berühren: Olivenkranz; auch in Zwischenspiel 3 |
@@ -192,8 +204,8 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 | ZS2\_DACH\_PIX\_0570 | Pixel | Kaugummi. Ewiges Brot, sozusagen. In der Zukunft gilt so etwas vermutlich schon als Antiquität. | Berühren: Kaugummi; nur wenn in Welt 2 nicht verbraucht |
 | ZS2\_DACH\_PIX\_0580 | Pixel | Der Kugelschreiber. Beamte fürchten ihn. Maschinen vermutlich nicht, aber man weiß nie, wer dort Beamter ist. | Berühren: Kugelschreiber; nur wenn in Welt 2 nicht verbraucht |
 | ZS2\_DACH\_PIX\_0590 | Pixel | Der Diskus, oder was auch immer du da geworfen hast. Rund, flach, fliegt. // Wo du hinfährst, fliegt allerdings alles von selbst, sogar die Autos. Damit beeindruckst du dort niemanden. | Berühren: Diskus oder Ersatz; nur wenn behalten |
-| ZS2\_DACH\_PIX\_0592 | Pixel | Der Eimer. Wo du hinfährst, regnet es angeblich ohne Pause. // Ein einzelner Eimer gegen so viel Regen, das nenne ich Optimismus. Ich bewundere ihn und lasse ihn hier. | Berühren: Eimer; aus der Fundkiste |
-| ZS2\_DACH\_PIX\_0594 | Pixel | Der Leuchttrank leuchtet immer noch. // Wo du hinfährst, leuchtet jede Hauswand, und zwar in Farben, die es gar nicht gibt. Er würde dort nicht einmal auffallen. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
+| ZS2\_DACH\_PIX\_0592 | Pixel | Der Eimer. In der Zukunft soll es ohne Pause regnen. // Ein einzelner Eimer gegen so viel Regen. Ich bewundere seinen Mut und lasse ihn hier. | Berühren: Eimer; aus der Fundkiste |
+| ZS2\_DACH\_PIX\_0594 | Pixel | Der Leuchttrank leuchtet immer noch. // Die Zukunft leuchtet an jeder Hauswand, in Farben, die es gar nicht gibt. Daneben ist er eine Kerze am Mittag. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
 | ZS2\_DACH\_PIX\_0596 | Pixel | Ketchup. In der Zukunft ist vermutlich alles Soße, was man essen darf. // Dann fällt eine mehr nicht auf. Ich sehe darin weder Chance noch Problem, und das will bei Ketchup etwas heißen. | Berühren: Ketchup; aus der Fundkiste, nur Goblin-Weg B |
 | ZS2\_DACH\_MAX\_0600 | Max | Zwei Fächer. Ich will einen Rucksack mit Cloud, wo man alles reinlädt und nie wiederfindet. | Beim Versuch, ein drittes einzupacken |
 | ZS2\_DACH\_PIX\_0610 | Pixel | Gepackt. Ich habe nichts davon getragen und bin trotzdem vollkommen erschöpft. Mitgefühl ist anstrengend. | Bestätigen der Auswahl |
@@ -202,7 +214,7 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 | ZS2\_DACH\_OPA\_0640 | Opa | Ich hab … Prospekte gesehen. Kanal 42, Max! Und bring den Kern heil zurück! | zu schnell, zeigt auf den Drehknopf |
 | ZS2\_DACH\_PIX\_0650 | Pixel | „Prospekte.“ Er hat „Prospekte“ gesagt. // Ich lege das ab, ganz hinten in meinem Kopf, auf einen Stapel. Der Stapel heißt: Später. | zu Max |
 | ZS2\_DACH\_MAX\_0660 | Max | Kanal 42. | Benutzen: Drehknopf; Wirbel, Übergang Welt 3 |
-| ZS2\_DACH\_PIX\_0670 | Pixel | Die Zukunft. Dort gibt es vermutlich Dosenfutter aus dem Drucker. // Ich bin dagegen, und zwar jetzt schon, ohne es probiert zu haben. Das nennt man Prinzipien. | hinterher |
+| ZS2\_DACH\_PIX\_0670 | Pixel | Die Zukunft. Dort gibt es vermutlich Dosenfutter aus dem Drucker. // Ich bin dagegen, und zwar jetzt schon, ohne es probiert zu haben. Bei Dosenfutter bin ich konservativ. | hinterher |
 
 ## 3. Zwischenspiel 3: Rückkehr nach Welt 3 (Kanal 42)
 
@@ -274,19 +286,19 @@ Reisetasche packen für Welt 4. Neu sind die Dinge aus Welt 3. Omas Kekse liegen
 | ZS3\_DACH\_OPA\_0510 | Opa | Letztes Packen. Zwei Fächer. Danach brauchst du die Tasche nie wieder. Hoffe ich. Hab ich ausgerechnet. | öffnet die Tasche, Bildschirm Reisetasche |
 | ZS3\_DACH\_PIX\_0520 | Pixel | Die Sonnenbrille eines Mannes, der nie blinzelt. // Wo du hinfährst, tragen Leute so etwas, um dazuzugehören. Und dazuzugehören spart dort sehr viel Zeit. | Berühren: Agent Schmidts Sonnenbrille |
 | ZS3\_DACH\_PIX\_0530 | Pixel | Hundekuchen. In einer Kekstüte. Ich habe sie gesehen, als sie Kekse waren. // Ich werde das nie verwinden. // Alte Damen mögen Knuspriges. Irgendeine alte Dame. Irgendwann. | Berühren: Omas Kekse (Hundekuchen); Mimik entsetzt |
-| ZS3\_DACH\_PIX\_0540 | Pixel | Ein Portalgerät ohne Batterie. Es zeigt eine Sekunde lang Opas Wohnzimmer, wenn man es füttert. // Ich sage nicht, womit. Es steht praktisch daneben. | Berühren: Portalgerät |
+| ZS3\_DACH\_PIX\_0540 | Pixel | Ein Portalgerät ohne Batterie. Es zeigt eine Sekunde lang Opas Wohnzimmer, wenn man es füttert. // Das Futter liegt praktisch daneben. | Berühren: Portalgerät |
 | ZS3\_DACH\_PIX\_0550 | Pixel | Siebenundvierzig Mal Konner, Sahra. Ein Blechkopf hat sie alle besucht. Oder keine. // Papier reist gut. Wertlos, aber leicht. | Reserve, kommt nicht vor: Modell 08/15 nimmt die Telefonbuchseite in Welt 3 (R8) mit; ID bleibt vergeben |
 | ZS3\_DACH\_PIX\_0560 | Pixel | Eine Kaffeetasse, die man für das Original hält, und jeder Klon gehorcht ihr. // Im Fernsehen gibt es übrigens sehr viele Klone. Ich sage nur: Sitcom-Familien. | Berühren: Kaffeetasse |
 | ZS3\_DACH\_PIX\_0570 | Pixel | Schmidts Akte. Hier Papier, drüben Daten. „Abteilung Fürsorge und Verfolgung.“ // Behörden gibt es überall. Auch im Fernsehen. Besonders da. | Berühren: Schmidts Akte |
 | ZS3\_DACH\_PIX\_0580 | Pixel | Kalles Morse-Tabelle. Miau, Miau, Pause, Miau. // Wo du hinfährst, krabble ich durch das Rauschen. Ich brauche keine Tabelle. Du vielleicht. | Berühren: Morse-Tabelle |
 | ZS3\_DACH\_PIX\_0590 | Pixel | Das Olivenöl, beziehungsweise der Rest davon. Es hat seine Pflicht getan. // Ich würde es hierlassen. Hier oben quietscht bald einiges, glaub mir. | Berühren: Olivenöl; nur wenn noch im Inventar |
 | ZS3\_DACH\_PIX\_0591 | Pixel | Der Eimer. Im Fernsehen kippt so etwas immer von einer Tür auf einen Kopf. // Ich habe diese Sendungen studiert. Der Kopf ist jedes Mal der falsche. | Berühren: Eimer; aus der Fundkiste |
-| ZS3\_DACH\_PIX\_0592 | Pixel | Der Leuchttrank. Im Fernsehen leuchtet schon alles von allein, sogar die Zähne der Moderatoren. // Dagegen kommt er nicht an. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
+| ZS3\_DACH\_PIX\_0592 | Pixel | Der Leuchttrank. Gegen die Zähne eines Moderators hat er keine Chance. // Lass ihn hier. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
 | ZS3\_DACH\_PIX\_0593 | Pixel | Ketchup. Im Fernsehen ist das seit jeher Blut, das weiß jede Katze, die Krimis schaut. // Jedes Opfer dort riecht nach Pommes, und kein Kommissar sagt etwas. | Berühren: Ketchup; aus der Fundkiste, nur Goblin-Weg B |
-| ZS3\_DACH\_PIX\_0594 | Pixel | „Die sieben Antworten.“ Im Fernsehen reicht eine einzige, und die lautet: nach der Werbung. // Sieben wären dort Verschwendung. | Berühren: Schriftrolle „Die sieben Antworten“; aus der Fundkiste |
+| ZS3\_DACH\_PIX\_0594 | Pixel | „Die sieben Antworten.“ Drüben reicht eine einzige, und die lautet: nach der Werbung. // Sieben wären dort Verschwendung. | Berühren: Schriftrolle „Die sieben Antworten“; aus der Fundkiste |
 | ZS3\_DACH\_PIX\_0595 | Pixel | Dein Handy, immer noch drei Prozent. // Du willst einen kleinen Bildschirm in einen großen mitnehmen. Der große frisst den kleinen. // So ist das bei Bildschirmen, und bei Fischen übrigens auch. | Berühren: Handy; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
-| ZS3\_DACH\_PIX\_0596 | Pixel | Kaugummi. Im Fernsehen klebt so etwas unter jedem Stuhl, in jeder Sendung, seit Jahrzehnten. // Du würdest also nichts Neues beitragen. | Berühren: Kaugummi; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
-| ZS3\_DACH\_PIX\_0597 | Pixel | Der Kugelschreiber. Im Fernsehen unterschreibt man damit Verträge, die man vorher nicht gelesen hat. // Ich rate ab. Vom Lesen wie vom Unterschreiben. | Berühren: Kugelschreiber; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
+| ZS3\_DACH\_PIX\_0596 | Pixel | Kaugummi. Unter jedem Stuhl jeder Talkshow klebt seit Jahrzehnten welches. // Du würdest also nichts Neues beitragen. | Berühren: Kaugummi; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
+| ZS3\_DACH\_PIX\_0597 | Pixel | Der Kugelschreiber. Damit unterschreiben sie drüben Verträge, die keiner gelesen hat. // Ich rate ab. Vom Lesen wie vom Unterschreiben. | Berühren: Kugelschreiber; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
 | ZS3\_DACH\_PIX\_0598 | Pixel | Die Scheibe, was immer sie diesmal ist. Rund, flach, fliegt. // Im Fernsehen fliegen nur Torten, und die treffen immer. Dagegen bist du mit dem Ding ein Anfänger. | Berühren: Diskus oder Ersatz; aus der Fundkiste, nur wenn behalten |
 | ZS3\_DACH\_MAX\_0600 | Max | Zwei Fächer, letzte Welt. Die Tasche ist immer noch hart. Von mir kann man das nach drei Welten nicht mehr behaupten. | Beim Versuch, ein drittes einzupacken |
 | ZS3\_DACH\_PIX\_0610 | Pixel | Gepackt. Zum letzten Mal. // Ich spreche ein Gebet für die Tasche. Es ist kurz, sie hat ja auch nicht viel geleistet. | Bestätigen der Auswahl |
@@ -320,7 +332,7 @@ Szene. Kein Werbeblock: Die Goldene Fernbedienung bricht den Spot nach einer hal
 | FI\_DACH\_OPA\_0120 | Opa | Die Zündkapsel. Fertig geladen. | hält sie hoch wie ein Schwert |
 | FI\_DACH\_MAX\_0130 | Max | Das ist eine Fernbedienung. |  |
 | FI\_DACH\_OPA\_0140 | Opa | Zündkapsel. Mit Tasten. |  |
-| FI\_DACH\_MAX\_0150 | Max | Ich hab eine ganze Welt lang eine Fernbedienung durch die Gegend getragen und gedacht, das ist ein Artefakt. | sieht seine Hand an |
+| FI\_DACH\_MAX\_0150 | Max | Ich bin eine ganze Welt lang hinter einer Fernbedienung hergerannt und hab gedacht, das ist ein Artefakt. | sieht seine Hand an |
 | FI\_DACH\_PIX\_0160 | Pixel | Ei. Mehl. Batterie. Fernbedienung. // Auf Kanal 999 habe ich das schon einmal laut gesagt, und dann kam ein Amboss. // Jetzt sage ich es noch einmal, ganz leise. Ohne Amboss, wenn ich bitten darf. | sieht nach oben, sicherheitshalber |
 | FI\_DACH\_NAR\_0190 | – | Opa richtet die Zündkapsel auf den Empfänger und drückt. Die Maschine brummt an. Lampen blinken, Rauch steigt, die Nadel am Druckmesser wandert nach rechts. | Maschine startet, Licht flackert |
 | FI\_DACH\_OPA\_0200 | Opa | Es läuft! Es läuft! Zwölf Minuten, dann ist alles anders! | Erklären-Animation, glücklich |
@@ -535,8 +547,8 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_OPA\_0140 | Opa | Mehl. Type 405. Fein wie Staub. Das war wichtig, das mit dem Staub. |  |
 | FI\_AUFL\_MAX\_0150 | Max | Die Ewige Energiezelle. | Spieler wählt; freie Reihenfolge |
 | FI\_AUFL\_OPA\_0160 | Opa | Eine Batterie. AA. Für die Fernbedienung. Sie hält ewig, wenn man sie nicht benutzt. |  |
-| FI\_AUFL\_MAX\_0170 | Max | Und die Goldene Fernbedienung ist … | Spieler wählt; erst nach den drei anderen |
-| FI\_AUFL\_OPA\_0180 | Opa | Meine. Die ich seit Wochen suche. Ja. |  |
+| FI\_AUFL\_MAX\_0170 | Max | Und die Goldene Fernbedienung ist einfach die vom Wohnzimmertisch. | Spieler wählt; erst nach den drei anderen |
+| FI\_AUFL\_OPA\_0180 | Opa | Die ich seit Wochen suche. Ja. Ohne die geht der Ofen nicht an. |  |
 | FI\_AUFL\_NAR\_0190 | – | Niemand sagt etwas. Zeldina sieht die Decke an, als prüfe sie Feuchtigkeit. | Pause |
 | FI\_AUFL\_MAX\_0200 | Max | Ich war in vier Welten. Ich habe einen Troll ins Fußbad gestellt, einen Pharao zu einer Entscheidung gebracht … eine KI in den Wahnsinn geredet und einen Fernsehchef vom Sofa geholt. // Für einen Einkaufszettel. |  |
 | FI\_AUFL\_OPA\_0210 | Opa | Für einen Kuchen, Max. Das ist etwas ganz anderes. |  |
@@ -547,7 +559,7 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_PIX\_0260 | Pixel | Das zählt als Zensur. Ich habe bereits eine Beschwerde im Kopf, und sie ist ausgesprochen scharf formuliert. |  |
 | FI\_AUFL\_MAX\_0270 | Max | Und Zappmann? Du kennst ihn. Lange Geschichte, hast du geblinkt. Ich hab Zeit. |  |
 | FI\_AUFL\_OPA\_0280 | Opa | 1977. „Zappis Puppenstube.“ Ich war der Bastel-Onkel. Jeden Samstag. // In der letzten Folge habe ich live einen Backofen vorgeführt. Er ist explodiert. Live. Mit Teig. Auf Zappi. | leise, dann mit einem Rest Stolz |
-| FI\_AUFL\_OPA\_0290 | Opa | Zappmann durfte danach nie wieder vor eine Kamera. Und ich backe seitdem nur noch heimlich. Auf dem Dachboden. Mit Verriegelung. |  |
+| FI\_AUFL\_OPA\_0290 | Opa | Danach wollte ihn keiner mehr vor einer Kamera sehen. Da hat er sich eben einen eigenen Sender gebaut. // Und ich backe seitdem nur noch heimlich. Auf dem Dachboden. Mit Verriegelung. |  |
 | FI\_AUFL\_MAX\_0300 | Max | Deshalb die Reiseposter. Deshalb die Kiste mit den Fernbedienungen. Und deshalb „Vorheizen“. |  |
 | FI\_AUFL\_PIX\_0310 | Pixel | Deshalb „Prospekte“. Mein Stapel war richtig. Mein Stapel ist immer richtig, und heute Nacht schlafe ich darauf. |  |
 | FI\_AUFL\_MAX\_0320 | Max | Und wofür der Kuchen? Wofür der ganze Weltuntergang? | zeigt auf den Kalender |

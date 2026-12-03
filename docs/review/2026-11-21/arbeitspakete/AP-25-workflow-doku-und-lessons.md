@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #54 offen); Rest braucht Freigaben (Audio-Doku, Lessons, alte Zweige) |
-| **Thread / PR** | PR #54 (Stand 03.12.) |
+| **Status** | erledigt bis auf zwei Klicks von Sebastian (fünf gemergte Zweige löschen, „Automatically delete head branches“ einschalten) |
+| **Thread / PR** | PR #54 (Teil 1), Thread „AP-19 bis AP-25“ (Teil 2, 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | laufend |
 | **Aufwand** | klein je Punkt |
@@ -51,6 +51,21 @@ Was die Arbeit selbst langsamer oder riskanter macht: Review am Nutzungslimit, S
 - **WF-17:** Godot im Cache, Godot-Jobs übersprungen, wenn ein PR nur `docs/` oder `*.md` ändert (Job `aenderungen`).
 - **R5-AN-16, Teil:** 25 durch `_v02` ersetzte Streifen nach `archiv/grafik/ambiente/` (außerhalb des Spiels).
 - Offen: Audio-Doku, Lessons-Vorschläge, alte Zweige (Freigabe Sebastian), die 5 Streifen ohne Aufruf (warten aufs Finale).
+
+## Umsetzung Teil 2 (03.12., Entscheidungen 180 bis 191)
+
+Sebastian hat alle Empfehlungen freigegeben (Liste `ap25-entscheidungen.md` im Projektordner).
+
+- **180, 181, 190 (Lessons):** neuer Unterabschnitt „Testen und Durchspielen“ in Abschnitt 4 (drei Stufen, `d.waehlen()`, Testmodus, Speichern und Laden mit Aktion, Anfangsstand, Idealweg, `position =`, Schalter, Zeiger, Fenster). Regel 8 erweitert. Die datierten Anhänge (AP-11, AP-15, Nacht 03.12., AP-21) stehen jetzt in den passenden Abschnitten. Widersprüche bereinigt: strenge Prüfungen für alle gebauten Abschnitte (WF-18), `d.waehlen()`-Nachtrag korrigiert, Thread-Grenze gilt für Schreib-Threads, Prüfer in Wellen, Checkliste mit Rohbau, Anspieltest und Klick-Durchlauf, Einleitung aktualisiert, Blender läuft auch in der Cloud. Kleine Schritte und Belege in Abschnitt 2, lange Läufe in Abschnitt 3.
+- **180a (Prüfungen):** `pruefen.py` meldet `warp_mouse` außerhalb von `controller.gd` als Fehler, `d.waehlen(` in Durchspiel- und Anspieltests und Figuren-`position =` ohne Abgleich als Hinweis.
+- **181 (Schalter aus Abschnitt 13):** sieben Schalterwerte stehen jetzt als Tabelle in `tools/grafik_w3/liesmich.md`, die Lessons behalten die Erfahrung dahinter.
+- **182:** Welt-4-Lessons in Abschnitt 14, Ausnahmelisten-Regel in Abschnitt 4.
+- **183 bis 185 (`04-audio.md`):** ACE-Step MIT, Leitmotiv über Cover oder Audacity, ACE-Step-Prompt-Regeln (`[Instrumental]`, BPM und Tonart als Felder, Schleife von Hand), ElevenLabs-Indie-Grenze; dazu Zeilen in `entscheidungen.md`.
+- **186:** Quellen aus Kapitel 12 in `docs/quellen.md`.
+- **187:** `pruefen.py` warnt bei Dateien über 2 MB in neuen Review-Ordnern (Altbestand bis 21.11. ausgenommen).
+- **188:** `tools/ki_protokoll.py` (Status, Kosten, Freigabe, Nacharbeit, Ähnlichkeitsprüfung; `summe` meldet ab 70 %), Freigaben in `docs/ki-freigaben.csv`, Gemini-MCP schreibt darüber und protokolliert auch leere Antworten. Selbsttest in `alles_pruefen.py`.
+- **189:** Fünf Zweige stehen genau auf dem Stand ihres gemergten PRs (`project-thread-aicdiw` #51, `-me923s` #50, `-pmnx1g` #48, `-t4ti8o` #54, `-vsirgb` #56). Löschen ist aus der Cloud-Sitzung gesperrt (Proxy erlaubt kein Löschen von Zweigen); Sebastian löscht sie auf GitHub unter „Branches“ und schaltet „Automatically delete head branches“ ein.
+- **191:** `effekt_maschine`, `effekt_teig` und `kerze` stehen mit Grund in `WARTEN_AUF_FINALE` (`tools/grafik_fundstellen.py`); jede andere Effektdatei ohne Aufruf ist jetzt ein Fehler, auch außerhalb von Welt 3.
 
 ## Zulieferungen
 

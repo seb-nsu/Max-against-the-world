@@ -25,6 +25,7 @@ func _lauf() -> void:
 	_regeln_ringen()
 	_regeln_hebel()
 	_regeln_tanz()
+	_regeln_balken()
 	change_scene_to_file(STARTRAUM)
 	await _warte_bis(func(): return _e().in_room, 15.0)
 	_spiel().minispiel_von_hand = true
@@ -126,6 +127,23 @@ func _regeln_tanz() -> void:
 		and t.punkte == 0, "Tanz: Ein Schritt im Takt nimmt einen Punkt, nie unter null")
 	_pruefe(t.schritt(t.dauer() + 0.1) == "vorbei" and t.vorbei(t.dauer()), "Tanz: Nach der Runde zählt nichts mehr")
 	_pruefe(t.dauer() + klasse.EINZAEHLEN * t.abstand < 30.0, "Tanz: Eine Runde dauert unter 30 Sekunden")
+#endregion
+
+
+func _regeln_balken() -> void:
+	var klasse = load("res://skripte/minispiele/testbild_balken.gd")
+	var b = klasse.new()
+	var schon_richtig := 0
+	for i in b.anzahl():
+		if b.reihe[i] == i:
+			schon_richtig += 1
+	_pruefe(not b.fertig() and schon_richtig == 0, "Balken: Am Anfang steht kein Balken richtig")
+	for i in b.anzahl() - 1:
+		_pruefe(klasse.GRAU[i] > klasse.GRAU[i + 1], "Balken: Grauwert %d heller als %d" % [i, i + 1])
+	b.tauschen(0, 1)
+	_pruefe(b.reihe[0] == 0 and b.reihe[1] == 3, "Balken: Tauschen vertauscht zwei Plätze")
+	b.loesen()
+	_pruefe(b.fertig(), "Balken: sortiert von hell nach dunkel ist fertig")
 #endregion
 
 
@@ -327,7 +345,35 @@ func _tanz_im_spiel() -> void:
 	var klang = root.get_node("Klang")
 	_pruefe("geraeusch/takt" in klang.protokoll and "geraeusch/zombie" in klang.protokoll,
 		"Tanz: Taktschlag und Zombie-Geräusch werden aufgerufen")
+	await _balken_im_spiel()
 #endregion
+
+
+## Testbild-Balken (Review 21.11., R5-W4-08 c): Pixel tauscht per Knopf, „Fertig“ zu früh, dann sortiert.
+func _balken_im_spiel() -> void:
+	var S = _spiel()
+	var Z = _zustand()
+	await _warte_bis(func(): return S.in_szene == 0, 10.0)
+	_pruefe(S.figur_wechseln(false), "Balken: Wechsel zu Pixel")
+	S.regel("pixel", "balken")
+	_pruefe(await _warte_auf_zug(), "Balken: Spielfläche offen")
+	var feld = S.minispiel
+	_pruefe(feld.knoepfe.size() == 7, "Balken: sieben Balken als Knöpfe")
+	await _druecken(feld.fertig_knopf)
+	await _warte_bis(func(): return not is_instance_valid(S.minispiel) and S.in_szene == 0, 5.0)
+	_pruefe(_gesagt("W4_TEST_PIX_0300") and not Z.geloest("R1"), "Balken: zu früh fertig (0300), nicht gelöst")
+	S.regel("pixel", "balken")
+	await _warte_auf_zug()
+	feld = S.minispiel
+	for i in 7:
+		var j: int = feld.balken.reihe.find(i)
+		if j != i:
+			await _druecken(feld.knoepfe[i])
+			await _druecken(feld.knoepfe[j])
+	_pruefe(feld.balken.fertig(), "Balken: per Klick sortiert")
+	await _druecken(feld.fertig_knopf)
+	await _warte_bis(func(): return Z.geloest("R1") and S.in_szene == 0, 20.0)
+	_pruefe(Z.geloest("R1") and not is_instance_valid(S.minispiel), "Balken: R1 gelöst, Spielfläche zu")
 
 
 #region Hilfen #####################################################################################

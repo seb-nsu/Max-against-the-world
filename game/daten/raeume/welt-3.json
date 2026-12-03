@@ -869,7 +869,8 @@
         "W3_STR_MAX_0340"
        ]
       }
-     ]
+     ],
+     "gesperrt": "W3_STR_MAX_0345"
     }
    ],
    "zurufe": [
@@ -1496,6 +1497,16 @@
         "W3_BAS_PIX_0530",
         "W3_BAS_PIX_0530_2"
        ],
+       "bedingung_text": "Max schläft",
+       "figur": "PIX"
+      },
+      {
+       "zeile": "W3_BAS_PIX_0535",
+       "sprecher": "PIX",
+       "blasen": [
+        "W3_BAS_PIX_0535"
+       ],
+       "bedingung_text": "Max wach",
        "figur": "PIX"
       },
       {
@@ -1504,6 +1515,7 @@
        "blasen": [
         "W3_BAS_PIX_1060"
        ],
+       "bedingung_text": "Max schläft",
        "mal": 2,
        "figur": "PIX"
       }
@@ -5361,7 +5373,7 @@
      ],
      "gehe": [
       316,
-      338
+      318
      ],
      "ansehen": [
       {
@@ -5390,6 +5402,14 @@
        "bedingung_text": "vor dem Tausch"
       },
       {
+       "zeile": "W3_KAM1_MAX_0325",
+       "sprecher": "MAX",
+       "blasen": [
+        "W3_KAM1_MAX_0325"
+       ],
+       "bedingung_text": "nach dem Tausch"
+      },
+      {
        "zeile": "W3_KAM1_MAX_0340",
        "sprecher": "MAX",
        "blasen": [
@@ -5405,14 +5425,6 @@
          ]
         }
        ]
-      },
-      {
-       "zeile": "W3_KAM1_NAR_0460",
-       "sprecher": "NAR",
-       "blasen": [
-        "W3_KAM1_NAR_0460"
-       ],
-       "bedingung_text": "nach dem Tausch, Animation Bernd beleidigt, Jingle"
       }
      ]
     },
@@ -9113,6 +9125,23 @@
      ],
      "beendet": true,
      "bleibt": false
+    },
+    {
+     "id": "0624",
+     "frage": "W3_NUD_MAX_0624",
+     "antworten": [
+      {
+       "zeile": "W3_NUD_MOR_0626",
+       "sprecher": "MOR",
+       "blasen": [
+        "W3_NUD_MOR_0626"
+       ],
+       "regie": ""
+      }
+     ],
+     "beendet": true,
+     "bleibt": false,
+     "bedingung_text": "statt 0600, sobald der Mensch-Test bestanden ist (R1b)"
     }
    ],
    "erschoepft": [

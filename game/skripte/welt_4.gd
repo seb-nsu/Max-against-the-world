@@ -162,8 +162,11 @@ const SPAEHEN := {"gluecksrad": "W4_RAU_PIX_0070", "sitcom_kueche": "W4_RAU_PIX_
 ## Zappmann sitzt im Kampf ab dem Archivband auf dem Goldenen Sofa (rechter Platz), bis er aufgibt.
 const ZAPP_SOFA := Vector2(365, 288)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
+const BALKEN_FELD := preload("res://oberflaeche/minispiel_balken.gd")
 ## Zahl der Fehlversuche beim Zombie-Tanz (nur im Raum)
 var _tanz_fehler := 0
+## Verwandlungen von Käse und Banane beim Betreten, gesagt nach dem Übergang (R5-W4-12)
+var _genre_zeilen := []
 #endregion
 
 #region Verteiler ##################################################################################
@@ -183,6 +186,11 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art == "raum_betreten":
 		await _raum_betreten(obj)
 		return false
+	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
+		var zeilen := _genre_zeilen.duplicate()
+		_genre_zeilen.clear()
+		for z in zeilen:
+			await _sag(z)
 	# Tasten: allein benutzt auf den Sender, gezogen auf ein Objekt oder eine Figur
 	if art == "benutzen_inventar" and oid in TASTEN:
 		return await _taste(oid, "")
@@ -238,6 +246,31 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return false if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else null
 		"zeile_gehoert":
 			return _zeile_gehoert(str(item))
+		"hinweis_rang":
+			return _hinweis_rang(str(obj), str(item))
+		"hinweis_vorher":
+			return _hinweis_vorher(str(obj))
+	return null
+
+
+## Hilfe-Pfote nach Ort (Review 21.11., R5-W4-06): erst der Sender, in dem Max steht, dann
+## besuchte Sender, nie betretene zuletzt.
+func _hinweis_rang(_schritt: String, raum: String) -> int:
+	if raum == _raum_id():
+		return 0
+	return 1 if Zustand.war_in(raum) else 2
+
+
+## Brückenzeilen (R5-W4-06): Max steht an einer Stelle, die noch zu ist, und der nächste Schritt
+## liegt in einem anderen Sender. Statt kommentarlos woandershin zu zeigen, sagt Pixel das.
+func _hinweis_vorher(schritt: String) -> Variant:
+	if _hinweis_rang(schritt, str(Hinweise._schritt(schritt).get("raum", ""))) == 0:
+		return null
+	var hier := _raum_id()
+	if hier == "friedhof" and _g("R5a") and not _g("R5") and not _hat("taste_rueckspulen"):
+		return "W4_HINT_PIX_0910"
+	if hier == "spukhaus_keller" and not _g("R6") and not _hat("splitscreen_adapter"):
+		return "W4_HINT_PIX_0920"
 	return null
 
 
@@ -411,18 +444,56 @@ func _raum_betreten(raum: CQRaum) -> void:
 	if rid != "rauschen" and not Zustand.ist("W4_PIXEL_IM_RAUSCHEN"):
 		Zustand.setze_wert("W4_MAX_RAUM", rid)
 	# Genre-Logik: Max' Gegenstände nehmen das Genre des Senders an
-	match GENRE.get(rid, ""):
+	_genre_zeilen.append_array(_genre_anwenden(GENRE.get(rid, "")))
+
+
+## Käse und Banane nehmen das Genre an. Liefert die Zeilen zur Verwandlung, die einmal von selbst
+## fallen (Review 21.11., R5-W4-12: vorher nur über Schein-Klickflächen im Raum zu hören); beim
+## Betreten erst nach dem Übergang (_genre_zeilen), vorher sind die Figuren noch nicht da.
+func _genre_anwenden(genre: String) -> Array:
+	var zeilen := []
+	match genre:
 		"grusel":
 			if _hat("fondue_kaese") and _zustand_gegenstand("fondue_kaese") == "normal":
 				Zustand.setze_wert("W4_KAESE", "leuchtend")
+				zeilen.append("W4_FRIE_PIX_0400")
 			if _hat("bananenschale") and _zustand_gegenstand("bananenschale") == "frisch":
 				Zustand.setze_wert("W4_BANANE", "faulig")
+				zeilen.append("W4_FRIE_MAX_0390")
 		"comic":
 			if _hat("fondue_kaese") and _zustand_gegenstand("fondue_kaese") == "leuchtend":
 				Zustand.setze_wert("W4_KAESE", "Wunderkäse")
 				Zustand.loese("R10a")
+				zeilen.append("W4_KAPI_MAX_0630")
 			if _hat("bananenschale") and _zustand_gegenstand("bananenschale") == "faulig":
 				Zustand.setze_wert("W4_BANANE", "Stinkbombe")
+				zeilen.append("W4_KAPI_MAX_0620")
+	return zeilen
+
+
+## Käse und Banane im Inventar ansehen: die Zeile zum Zustand (R5-W4-12).
+func ansehen_inventar_fondue_kaese(_obj, _x) -> bool:
+	match _zustand_gegenstand("fondue_kaese"):
+		"leuchtend":
+			await _sag("W4_FRIE_PIX_0400")
+		"Wunderkäse":
+			await _sag("W4_KAPI_MAX_0630")
+		_:
+			if GENRE.get(_raum_id(), "") != "comic":
+				return false
+			await _sag("W4_KAPI_MAX_0640")
+	return true
+
+
+func ansehen_inventar_bananenschale(_obj, _x) -> bool:
+	match _zustand_gegenstand("bananenschale"):
+		"faulig":
+			await _sag("W4_FRIE_MAX_0390")
+		"Stinkbombe":
+			await _sag("W4_KAPI_MAX_0620")
+		_:
+			return false
+	return true
 
 
 ## Figuren mit zweitem Bild (tools/grafik_w4/figuren_stand.py): Fledermann hängt in Kapitolis am Laternenarm,
@@ -486,6 +557,7 @@ func nach_uebergang_testbild(_raum, _x) -> bool:
 		Zustand.setze("W4_WECHSEL_FREI")
 		await _szene(["W4_TEST_MAX_0010", "W4_TEST_PIX_0020", "W4_TEST_MAX_0030", "W4_TEST_PIX_0040",
 			"W4_TEST_MAX_0050", "W4_TEST_FLI_0060", "W4_TEST_MAX_0070", "W4_TEST_FLI_0075", "W4_TEST_FLI_0080", "W4_TEST_PIX_0090",
+			"W4_TEST_MAX_0092", "W4_TEST_FLI_0094", "W4_TEST_MAX_0096", "W4_TEST_FLI_0098",
 			"W4_TEST_FLI_0100", "W4_TEST_MAX_0110", "W4_TEST_FLI_0120", "W4_TEST_MAX_0130", "W4_TEST_PIX_0140"])
 		return true
 	return false
@@ -612,6 +684,8 @@ func _umschalten() -> void:
 	if ziel == "friedhof" and not _g("R5a"):
 		# Mitternachts-TV läuft nur um Mitternacht
 		await _szene(["W4_FRIE_MAX_0010", "W4_FRIE_PIX_0020"])
+		for z in _genre_anwenden("grusel"):  # R5-W4-05: die Pausentafel zählt als Mitternachts-TV
+			await _sag(z)
 		if _hat("taste_rueckspulen"):
 			await _sag("W4_FRIE_MAX_0030")
 		return
@@ -623,8 +697,9 @@ func _sender_wechseln(ziel: String, von := "") -> void:
 	if von == "sitcom_kueche" and Zustand.ist("W4_KOMMISSAR_IN_SITCOM"):
 		await _sag("W4_SIT_MAX_0660")
 		Zustand.setze("W4_KOMMISSAR_IN_SITCOM", false)
+	# R5-W4-01: nur wenn Max weiß, wen die Dose erwartet (Dose oder Vater gefragt)
 	if von == "savanne" and ziel == "sitcom_kueche" and Zustand.ist("W4_KOMMISSAR_FOLGT") \
-			and not _g("R3") and _hat("billig_fernbedienung"):
+			and Zustand.ist("W4_BESUCH_BEKANNT") and not _g("R3") and _hat("billig_fernbedienung"):
 		Zustand.setze("W4_KOMMISSAR_KOMMT")
 	Zustand.setze("W4_KOMMISSAR_FOLGT", false)
 	# Käsemann gibt es nur im Comic-Kanal (Entscheidung 26. Nov. 2026): beim ersten Verlassen Maske ab
@@ -833,9 +908,14 @@ func pixel_balken(_obj, _x) -> bool:
 		await _sag("W4_TEST_PIX_0380")
 		return true
 	await _sag("W4_TEST_PIX_0290")
-	var wahl := await Spiel.auswahl(["UI_W4_BALKEN_HELL_DUNKEL", "UI_W4_BALKEN_DUNKEL_HELL", "UI_W4_BALKEN_BUNT"])
-	if wahl != 0:
+	# Minispiel (Review 21.11., R5-W4-08 c): Pixel tauscht die Balken in Graustufen von Hand
+	var feld := Spiel.minispiel_oeffnen(BALKEN_FELD)
+	feld.zeigen(CQTestbildBalken.new())
+	var ergebnis: String = await feld.runde()
+	Spiel.minispiel_schliessen()
+	if ergebnis == "falsch":
 		await _sag("W4_TEST_PIX_0300")
+	if ergebnis != "fertig":
 		return true
 	await _szene(["W4_TEST_PIX_0310", "W4_TEST_NAR_0320", "W4_TEST_FLI_0330", "W4_TEST_MAX_0340",
 		"W4_TEST_GER_0350", "W4_TEST_MAX_0360", "W4_TEST_PIX_0370"])
@@ -904,6 +984,46 @@ func benutzen_inventar_lichtroehre_deluxe(_obj, _x) -> bool:
 		_:
 			await _sag("W4_GLUE_MAX_0540")
 	return true
+
+
+## Die Dose erwartet Besuch: ab jetzt kommt der Kommissar mit, wenn Max umschaltet (R5-W4-01).
+func benutzen_keksdose(_obj, _x) -> bool:
+	if not Spiel.ist_pixel():
+		Zustand.setze("W4_BESUCH_BEKANNT")
+	return false
+
+
+func option_sitcom_vater_0410() -> bool:
+	Zustand.setze("W4_BESUCH_BEKANNT")
+	return false
+
+
+## Aussagen des Kommissars: erst danach fragt Max die Zeugen (R5-W4-04).
+func option_kommissar_0010() -> bool:
+	Zustand.setze("W4_AUSSAGE_VERDAECHTIGE")
+	return false
+
+
+func option_kommissar_0030() -> bool:
+	Zustand.setze("W4_AUSSAGE_HYAENE")
+	return false
+
+
+func option_kommissar_0050() -> bool:
+	Zustand.setze("W4_AUSSAGE_GEIER")
+	return false
+
+
+func sichtbar_gerd_glueck_0330() -> bool:
+	return not _g("R4") and Zustand.ist("W4_AUSSAGE_GEIER")
+
+
+func sichtbar_sitcom_mutter_0320() -> bool:
+	return not _g("R4") and Zustand.ist("W4_AUSSAGE_HYAENE")
+
+
+func sichtbar_sitcom_mutter_0350() -> bool:
+	return not _g("R4") and Zustand.ist("W4_AUSSAGE_VERDAECHTIGE")
 
 
 ## Gerd über Zappmann: danach verrät die Untertitel-Taste, was er verschweigt.
@@ -1060,7 +1180,7 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 		await _sag("W4_VERH_HYA_0440")
 		return true
 	await _szene(["W4_VERH_MAX_0340", "W4_VERH_HYA_0350", "W4_VERH_NAR_0360", "W4_VERH_LOE_0370",
-		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", _hyaene_abgang, "W4_VERH_KOM_0410",
+		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", "W4_VERH_ERZ_0405", _hyaene_abgang, "W4_VERH_KOM_0410",
 		_geben.bind("taste_rueckspulen"), "W4_VERH_MAX_0420", "W4_VERH_ERZ_0430"])
 	await _geben("taste_rueckspulen")
 	Zustand.loese("R4")
@@ -1196,6 +1316,9 @@ func benutzen_lichterkette(_obj, _x) -> bool:
 		var offen := []
 		for i in NACHRICHTEN.size():
 			if i in gehoert or (i == 2 and not 1 in gehoert):
+				continue
+			# R5-W4-09: „Bis später“ erst nach den anderen fünf, dann ist VORHEIZEN das letzte Wort
+			if i == NACHRICHTEN.size() - 1 and gehoert.size() < NACHRICHTEN.size() - 1:
 				continue
 			offen.append(i)
 		if offen.is_empty():

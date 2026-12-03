@@ -37,9 +37,9 @@ const TAUSCHE := {
 		{"text": "UI_W3_TAUSCH_ORIGINAL_PFLANZE", "objekte": ["schmidt", "topfpflanzen"], "zeilen": ["W3_TURM_MAX_0520"]},
 	],
 	"testkammer_1": [
-		{"text": "UI_W3_TAUSCH_BERND_MAX", "objekte": ["bernd", "max"], "loesung": "R9b",
-			"zeilen": ["W3_KAM1_NAR_0440", "W3_KAM1_MAX_0450", "W3_KAM1_NAR_0460", "W3_KAM1_MAX_0470",
-				"W3_KAM1_PIX_0480", "W3_KAM1_MUT_0490"]},
+		# R5-W3-07: Der Tausch macht Max nur schwer; gelöst ist R9b erst auf dem Schalter
+		{"text": "UI_W3_TAUSCH_BERND_MAX", "objekte": ["bernd", "max"], "loesung": "max_schwer",
+			"zeilen": ["W3_KAM1_NAR_0440", "W3_KAM1_MAX_0450"]},
 		{"text": "UI_W3_TAUSCH_BERND_KUCHEN", "objekte": ["bernd", "pappkuchen"], "zeilen": ["W3_KAM1_MAX_0530"]},
 		{"text": "UI_W3_TAUSCH_BERND_EHRLICH", "objekte": ["bernd", "pappkuchen"], "zeilen": ["W3_KAM1_MAX_0540"]},
 		{"text": "UI_W3_TAUSCH_SCHALTER_MUEDE", "objekte": ["bodenschalter", "max"], "zeilen": ["W3_KAM1_MAX_0550"]},
@@ -152,6 +152,9 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art == "raum_betreten":
 		await _raum_betreten(obj)
 		return false
+	# GD-W3-04: Pastille auf Max oder auf den Automaten heißt schlucken (wie zweimal anklicken)
+	if art == "gegenstand" and iid in ["rote_pastille", "blaue_pastille"] and oid in ["max", "automat"]:
+		return bool(await call("benutzen_inventar_" + iid, obj, null))
 	# Erste Worte und Zwischenbemerkungen, bevor das Gespräch (oder die Code-Sicht) beginnt
 	if art == "benutzen" and not Spiel.ist_pixel() and obj is PopochiuCharacter:
 		await _vor_gespraech(oid)
@@ -190,7 +193,12 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 		"wechsel_getrennt":
 			return getrennt()
 		"wechsel_moeglich":
-			return true if getrennt() else null
+			# R5-W3-19: Vor dem ersten Aufwachen weiß Max nichts von der Basis; kein Blick dorthin
+			if getrennt():
+				return Zustand.ist("W3_ERSTES_AUFWACHEN")
+			return null
+		"wechsel_gesperrt":
+			return "W3_SIM_MAX_0065" if getrennt() and not Zustand.ist("W3_ERSTES_AUFWACHEN") else null
 		"pixel_ausgang":
 			# Pixel geht sonst durch keine Tür; Schacht und Kühlung sind seine (W3-01)
 			return _id(obj) == "ausgang_kuehlung" or _raum_id() == "kuehlung"
@@ -309,7 +317,8 @@ func _zustand_gegenstand(id: String) -> Variant:
 		"omas_kekse":
 			if Zustand.ist("W3_KEKSE_WARM"):
 				return "ofenwarm"
-			return "hundekuchen" if echt else "kalt"
+			# GD-W3-05: Hundekuchen erst, wenn Max einmal aufgewacht ist (vorher war er nie „drüben“)
+			return "hundekuchen" if echt and Zustand.ist("W3_ERSTES_AUFWACHEN") else "kalt"
 		"rezeptkarte":
 			return "glueckskeks" if echt else "rezeptkarte"
 		"schmidts_akte":
@@ -347,6 +356,8 @@ func _bedingung_text(text: String) -> Variant:
 			return Zustand.ist("W3_PORTAL_BENUTZT")
 		"Max wach":
 			return not getrennt()
+		"Max schläft":
+			return getrennt()
 		"vor der Lösung", "vor der Szene":
 			return not Zustand.geloest("R4") if _raum_id() == "kueche_orakel" else null
 		"nach der Szene":
@@ -434,6 +445,9 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tausch = {"raum": rid, "budget": BUDGET.get(rid, 0), "geloest": [], "fehl": false}
 	if rid in TAUSCHE and vorher.get("raum", "") != rid:
 		_tausch["zurueck"] = rid in _liste("W3_FEHLTAUSCHE") and not _raum_geloest()
+	# Kammer 1: Wer hinausgeht, ist danach wieder leicht (R5-W3-07)
+	if rid == "testkammer_1" and not Zustand.geloest("R9b"):
+		Zustand.setze("W3_MAX_SCHWER", false)
 	# Kammer 3 mit Hermes' Sandale: ein Tausch mehr
 	if rid == "testkammer_3" and (_hat("sandale") or _hat("sandalen")):
 		_tausch["budget"] = 3
@@ -811,6 +825,12 @@ func option_morphaeus_0600() -> bool:
 	return false
 
 
+## Kalle erzählt von der verlorenen Morse-Tabelle (0410): ab jetzt darf die Pfote sie nennen (R5-W3-10)
+func option_kalle_0400() -> bool:
+	Zustand.setze("W3_TABELLE_BEKANNT")
+	return false
+
+
 func option_morphaeus_0480() -> bool:
 	Zustand.setze("W3_SYMPTOM_BEKANNT")
 	return false
@@ -818,6 +838,15 @@ func option_morphaeus_0480() -> bool:
 
 func sichtbar_morphaeus_0480() -> Variant:
 	return _option_gewaehlt("Morphaeus", "0450")
+
+
+## GD-W3-02: Nach dem Mensch-Test (R1b) geht Max nicht mehr „zum Detektiv“, sondern in die Gasse.
+func sichtbar_morphaeus_0600() -> Variant:
+	return not Zustand.geloest("R1b")
+
+
+func sichtbar_morphaeus_0624() -> Variant:
+	return Zustand.geloest("R1b")
 
 
 func sichtbar_morphaeus_0550() -> Variant:
@@ -1207,6 +1236,9 @@ func _code_sicht(_oid: String) -> bool:
 		return false
 	if rid == "kern" and (not Zustand.geloest("R10") or Zustand.ist("W3_ZELLE_KALT")):
 		return false
+	# R5-W3-14: Kammer 1 erst nach M.U.T.T.I.s Vorstellung von Bernd; nach dem Tausch fehlt nur der Schalter
+	if rid == "testkammer_1" and (not Zustand.ist("W3_BERND_VORGESTELLT") or Zustand.ist("W3_MAX_SCHWER")):
+		return false
 	if _code_offen:
 		return true   # zweiter Klick, während die Code-Sicht schon offen ist
 	if _tausch.get("budget", 0) <= 0:
@@ -1237,7 +1269,7 @@ func _code_sicht(_oid: String) -> bool:
 		Telemetrie.auswahl("%s:%s ↔ %s:%s" % [a.oid, a.wort, b.oid, b.wort], 0)
 		_code_sicht_weg()
 		var t := _code_tausch(rid, a, b)
-		await _tauschen(rid, t if not t.is_empty() else {"zeilen": ["W3_TUER_MAX_0390"]})
+		await _tauschen(rid, t if not t.is_empty() else {"zeilen": ["W3_TUER_MAX_0390"], "objekte": [a.oid, b.oid]})
 		break
 	_code_offen = false
 	_code_frisch = false
@@ -1438,6 +1470,8 @@ func _code_sicht_weg() -> void:
 
 
 func _tauschen(rid: String, t: Dictionary) -> void:
+	if rid == "testkammer_3":
+		t = _kammer3_tausch(t)
 	_tausch.budget = int(_tausch.budget) - 1
 	Klang.geraeusch("glitch")  # jeder Tausch ist ein Fehler im Bild
 	var zeilen: Array = t.zeilen.duplicate()
@@ -1455,6 +1489,9 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 	await _szene(zeilen)
 	var l: String = t.get("loesung", "")
 	if l.is_empty():
+		_tausch["fehl"] = true
+		_tausch["fehl_objekte"] = _tausch.get("fehl_objekte", []) + t.get("objekte", [])
+		_tausch["fehl_paare"] = _tausch.get("fehl_paare", []) + [t.get("text", "")]
 		var fehl := _liste("W3_FEHLTAUSCHE")
 		if not rid in fehl:
 			fehl.append(rid)
@@ -1466,8 +1503,8 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 				_loese("R5")
 			"R6a":
 				_loese("R6a")
-			"R9b":
-				_loese("R9b")
+			"max_schwer":
+				Zustand.setze("W3_MAX_SCHWER")
 			"R9c":
 				_loese("R9c", ["W3_REGEL_3"])
 			"tuer", "bernd":
@@ -1478,9 +1515,35 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 			"kern":
 				Zustand.setze("W3_KEKSE_WARM")
 				Zustand.setze("W3_ZELLE_KALT")
-	if _tausch.budget <= 0 and not _raum_geloest() and not (rid == "kern" and Zustand.ist("W3_ZELLE_KALT")):
+	if _tausch.budget <= 0 and not _raum_geloest() and not (rid == "kern" and Zustand.ist("W3_ZELLE_KALT")) \
+			and not (rid == "testkammer_1" and Zustand.ist("W3_MAX_SCHWER")):
 		await _szene(BUDGET_LEER.get(rid, []))
 #endregion
+
+## R5-W3-15: In Kammer 3 erzählen die Zeilen, was wirklich geschieht, nicht nur das Wortpaar.
+## Hat ein Fehltausch eines der beiden Dinge schon verändert, trifft der Lösungstausch nicht mehr:
+## Er zählt als Fehltausch (nach „verschlossen ↔ schwer“ wird die schwere Tür leicht, 0245).
+## Wird Bernd vor der Tür getauscht, redet die Tür noch nicht (0165 statt 0160).
+func _kammer3_tausch(t: Dictionary) -> Dictionary:
+	var l: String = t.get("loesung", "")
+	if l.is_empty():
+		return t
+	if l == "bernd" and "UI_W3_TAUSCH_TUER_BERND" in _tausch.get("fehl_paare", []):
+		return {"zeilen": ["W3_KAM3_MAX_0245"], "objekte": t.objekte}
+	for oid in t.objekte:
+		if oid in _tausch.get("fehl_objekte", []):
+			return {"zeilen": ["W3_TUER_MAX_0390"], "objekte": t.objekte}
+	if l == "bernd" and not "tuer" in _tausch.get("geloest", []):
+		var neu := t.duplicate()
+		neu.zeilen = ["W3_KAM3_NAR_0150", "W3_KAM3_MAX_0165"]
+		return neu
+	if l == "tuer" and "bernd" in _tausch.get("geloest", []):
+		# Bernd ist schon weg: Erst jetzt ist das ganze Chaos beisammen (0160 nach den Tür-Zeilen)
+		var neu := t.duplicate()
+		neu.zeilen = t.zeilen + ["W3_KAM3_MAX_0160"]
+		return neu
+	return t
+
 
 #region Rätsel 4: Das Sparschwein des Orakels #####################################################
 func sichtbar_orakel_oma_0150() -> Variant:
@@ -1594,6 +1657,7 @@ func _turm_terminal() -> bool:
 	if _einmal("W3_TERMINAL_TURM"):
 		await _szene(["W3_TERM_MAX_0050", "W3_TERM_KAL_0060", "W3_TERM_KAL_0070", "W3_TERM_MAX_0080"])
 		if not _hat("morse_tabelle"):
+			Zustand.setze("W3_TABELLE_BEKANNT")
 			await _szene(["W3_TERM_KAL_0100", "W3_TERM_MAX_0110"])
 		return true
 	if Zustand.geloest("R7a"):
@@ -1614,6 +1678,7 @@ func gegenstand_terminal(_obj, iid) -> bool:
 			return true
 		"farbcode_zettel":
 			if not _hat("morse_tabelle"):
+				Zustand.setze("W3_TABELLE_BEKANNT")
 				await _szene(["W3_TERM_KAL_0100", "W3_TERM_MAX_0110"])
 				return true
 			await _szene(["W3_TERM_KAL_0090", "W3_TERM_MAX_0120"])
@@ -1675,11 +1740,14 @@ func benutzen_kalles_tasse(_obj, _x) -> bool:
 	_r13_laeuft = true
 	# R5-W3-24: Pixel geht an den Tisch, die Tasse kippt sichtbar (Kaffee-Hintergrund ab NAR 0030)
 	await _pixel_an_den_tisch()
-	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
+	var szene := ["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
 		"W3_PIEP_NAR_0050", "W3_PIEP_PIE_0060", "W3_PIEP_PIX_0070", "W3_PIEP_KAL_0080",
 		"W3_PIEP_PIX_0090", "W3_PIEP_PIE_0100", _hologramm_an, "W3_PIEP_PIX_0110", "W3_PIEP_OPA_0120",
 		"W3_PIEP_OPA_0130", _hologramm_aus, "W3_PIEP_MAX_0140", "W3_PIEP_PIX_0150", "W3_PIEP_MAX_0160",
-		"W3_PIEP_PIE_0170", "W3_PIEP_PIX_0180", "W3_PIEP_KAL_0190"])
+		"W3_PIEP_PIE_0170", "W3_PIEP_PIX_0180", "W3_PIEP_KAL_0190"]
+	if getrennt():
+		szene.erase("W3_PIEP_MAX_0140")   # R5-W3-13: Max ist drüben und hat Opa nicht gesehen
+	await _szene(szene)
 	_hologramm_aus()
 	await _geben("morse_tabelle")  # in Max' Inventar, auch wenn er in der Kapsel liegt
 	await _szene(["W3_PIEP_PIX_0200", "W3_PIEP_KAL_0210"])
@@ -1800,7 +1868,12 @@ func benutzen_inventar_portalgeraet(_obj, _x) -> bool:
 func benutzen_bodenschalter(_obj, _x) -> bool:
 	if Zustand.geloest("R9b"):
 		return false
-	if not Zustand.ist("W3_CODE_SICHT"):
+	if Zustand.ist("W3_MAX_SCHWER"):
+		# R5-W3-07: Max steht schwer auf dem Schalter (hingegangen ist er schon), erst jetzt geht die Tür auf
+		_loese("R9b")   # vorher: _bernd_zur_decke blendet Bernd nur nach R9b aus
+		await _szene(["W3_KAM1_NAR_0460", _bernd_zur_decke, "W3_KAM1_MAX_0470", "W3_KAM1_PIX_0480", "W3_KAM1_MUT_0490"])
+		return true
+	if not Zustand.ist("W3_CODE_SICHT") or not Zustand.ist("W3_BERND_VORGESTELLT"):
 		await _sag("W3_KAM1_MAX_0320")
 		return true
 	return await _code_sicht("bodenschalter")
@@ -2025,7 +2098,11 @@ func _mutti_kammer() -> bool:
 
 
 ## Kammer 2 verlassen, nachdem der Laser quietscht: M.U.T.T.I. lobt, Max fragt doch.
+## Solange der Laser tödlich ist, sagt Max, warum nicht (R5-W3-16).
 func ausgang_ausgang_testkammer_3(_obj, _x) -> bool:
+	if _raum_id() == "testkammer_2" and not Zustand.geloest("R9c"):
+		await _sag("W3_KAM2_MAX_0030")
+		return true
 	if _raum_id() == "testkammer_2" and Zustand.geloest("R9c") and _einmal("W3_KAM2_VERLASSEN"):
 		await _szene(["W3_KAM2_MUT_0250", "W3_KAM2_MAX_0260", "W3_KAM2_MUT_0270"])
 		if _hat("gummihuhn"):
@@ -2034,7 +2111,13 @@ func ausgang_ausgang_testkammer_3(_obj, _x) -> bool:
 
 
 ## Kammer 3 verlassen: M.U.T.T.I. merkt, dass ihr Lautsprecher-Tausch mit dem Raum endet.
+## Vor der Lösung: eigene Zeile statt Ersatzzeile (R5-W3-16).
 func ausgang_ausgang_kern(_obj, _x) -> bool:
+	if _raum_id() == "testkammer_3" and not Zustand.geloest("R9d"):
+		var geloest: Array = _tausch.get("geloest", [])
+		await _sag("W3_KAM3_MAX_0345" if "bernd" in geloest else "W3_KAM3_MAX_0055" if "tuer" in geloest
+			else "W3_KAM3_MAX_0060")
+		return true
 	if _raum_id() == "testkammer_3" and Zustand.geloest("R9d") and _einmal("W3_KAM3_VERLASSEN"):
 		await _sag("W3_KAM3_MUT_0180")
 	return false
@@ -2072,6 +2155,21 @@ func ansehen_telefonbuch_in_der_zelle(obj, _x) -> bool:
 		await obj.ansehen()
 	await Spiel.nahansicht_zeigen("telefonbuchseite")
 	await _sag("W3_STR_MAX_0070")
+	Zustand.setze("W3_TELEFONBUCH_GELESEN")
+	return true
+
+
+## R5-W3-23 (Sebastian, 03.12.2026): Benutzen des Telefonbuchs nimmt die Seite, wie der Klick aufs
+## Eselsohr. Wer das Buch nie angesehen hat, sieht vorher die Seite mit den Konners (0070).
+func benutzen_telefonbuch_in_der_zelle(_obj, _x) -> bool:
+	var seite: Node = R.current.get_prop("Telefonbuchseite") if is_instance_valid(R.current) else null
+	if not is_instance_valid(seite) or not seite.visible:
+		return false
+	if _einmal("W3_TELEFONBUCH_GELESEN"):
+		await Spiel.hingehen(seite)
+		await Spiel.nahansicht_zeigen("telefonbuchseite")
+		await _sag("W3_STR_MAX_0070")
+	await Spiel.nehmen(seite, seite.bauplan())
 	return true
 
 
@@ -2815,8 +2913,11 @@ func _ebene_von(raum: String) -> String:
 	return "realitaet"
 
 
-## Vor den Stufen von R10: fehlt eine Regel, sagt die Pfote dasselbe wie Pixel am Lautsprecher (W3-R12-02).
+## Vor den Stufen: Max im Turm festgesetzt (R5-W3-10); bei R10: fehlt eine Regel, sagt die Pfote dasselbe wie Pixel am Lautsprecher (W3-R12-02).
 func _hinweis_vorher(schritt: String) -> Variant:
+	# R5-W3-10: Max sitzt im Turm fest, der Schritt geht nur woanders: zu Pixel wechseln
+	if not Spiel.ist_pixel() and _hinweis_rang(schritt, str(Hinweise._schritt(schritt).get("raum", ""))) == 3:
+		return "W3_HINT_PIX_0100"
 	if schritt != "R10" or _regeln() >= 3:
 		return null
 	var z := _regel_fehlt_zeile()
@@ -2826,7 +2927,8 @@ func _hinweis_vorher(schritt: String) -> Variant:
 ## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer
 const WEGWEISER := [["R1b", "apothekengasse", "W3_HINT_PIX_0020"], ["R5", "buero_50", "W3_HINT_PIX_0030"],
 	["R3b", "kueche_orakel", "W3_HINT_PIX_0040"], ["start", "laboreingang", "W3_HINT_PIX_0050"],
-	["R9a", "testkammer_1", "W3_HINT_PIX_0060"]]
+	["R9a", "testkammer_1", "W3_HINT_PIX_0060"], ["R9b", "testkammer_2", "W3_HINT_PIX_0070"],
+	["R9c", "testkammer_3", "W3_HINT_PIX_0080"], ["R9d", "kern", "W3_HINT_PIX_0090"]]
 
 
 ## Nichts offen, weil der nächste Pflichtschritt in einem noch nie betretenen Raum liegt: ein Satz, der

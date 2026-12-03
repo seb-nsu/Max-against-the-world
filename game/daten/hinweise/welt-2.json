@@ -203,7 +203,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W2_HINT_PIX_0410"
+     "zeile": "W2_HINT_PIX_0410",
+     "bedingung": "nur W2_R03_B_GELOEST"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W2_HINT_PIX_0415",
+     "bedingung": "ohne W2_R03_B_GELOEST"
     },
     {
      "stufe": 2,
@@ -211,7 +217,13 @@
     },
     {
      "stufe": 3,
-     "zeile": "W2_HINT_PIX_0430"
+     "zeile": "W2_HINT_PIX_0430",
+     "bedingung": "nur W2_R03_B_GELOEST"
+    },
+    {
+     "stufe": 3,
+     "zeile": "W2_HINT_PIX_0435",
+     "bedingung": "ohne W2_R03_B_GELOEST"
     }
    ]
   },

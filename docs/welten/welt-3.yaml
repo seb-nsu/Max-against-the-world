@@ -543,6 +543,11 @@ raetsel:
 
 # Schalter, die zu keinem Rätsel gehören (Graubox-Logik: skripte/welt_3.gd)
 weitere_schalter:
+  - W3_BERND_VORGESTELLT       # M.U.T.T.I. hat Bernd vorgestellt; erst danach Code-Sicht in Kammer 1 (R5-W3-14)
+  - W3_MAX_SCHWER              # Kammer 1: Max ist nach dem Tausch schwer, steht aber noch nicht auf dem Schalter (R5-W3-07)
+  - W3_ERSTES_AUFWACHEN        # Max ist einmal in der Basis aufgewacht: ab jetzt Hundekuchen und Figurenwechsel aus der Simulation (GD-W3-05, R5-W3-19)
+  - W3_TABELLE_BEKANNT         # Spieler weiß von Kalles verlorener Morse-Tabelle (Terminal 0100 oder Kalle 0410); Pfote R13 Stufe 1 (R5-W3-10)
+  - W3_TELEFONBUCH_GELESEN    # Max hat die Konner-Seite im Telefonbuch gesehen (0070); Benutzen zeigt sie sonst vorher (R5-W3-23)
   - W3_KAM3_HUHN               # Bernd davongeschwebt, Huhn liegt am Boden von Kammer 3 (R5-AN-71)
   - W3_KAM3_TUER               # Tür von Kammer 3 offen (R5-AN-71)
   - W3_LASER_MATT              # Laser in Kammer 2 matt (R5-AN-71)

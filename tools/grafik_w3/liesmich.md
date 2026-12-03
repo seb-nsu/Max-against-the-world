@@ -67,3 +67,16 @@ bei Figuren mit Mund-Schleife (reden_ruhe) `talk` und nennt die Armgeste aus dem
 kürzt gehaltene Zielposen auf etwa 0,6 s (W3-18, Ausnahmen in `HALTEN_AUSNAHMEN`) und kennt abweichende Bilddauern
 (`MS`, Max hinkt mit 85 ms). Aufruf wie oben mit `welt3\korrektur_20-11\quelle` als Quelle (alle Figuren auf einmal).
 Prüfung „Grafikdatei ohne Fundstelle“: `tools/grafik_fundstellen.py` (in `alles_pruefen.py` und CI).
+
+## Schalter aus den Lessons (aus `docs/lessons-learned.md` Abschnitt 13 hierher verschoben, 03.12.)
+
+| Fall | Schalter |
+| --- | --- |
+| Welt-3-Figuren ohne Endesga-Zwang (dunkelgraue Hosen werden sonst grün) | `tools/figur.py … --palette keine` |
+| Entfärbung bei echtem Rosa und Lila abschalten | `magenta_frei.py … ohne` |
+| Posen wie das Stand-Sprite (Linienverstärkung 0,4) | `bew.py --linien 0.4 --dick 0` (mit `--dick=-1` zu dick) |
+| Gemini malt mehr Posen als bestellt | `--posen 6 --nehmen 1,3,4,6` |
+| Figuren mit kleinen bunten Details | `--farben 24` |
+| Max: rote Schuhe nach `--hist` zurücktauschen | `bew_w3.py --farbtausch 733e39:e43b44:-14,e8b796:ffffff:-14` (nur unterste 14 Zeilen) |
+| Pixel-Posen am Spiel-Sprite ausrichten, Augen auf Bernstein | `--ref-pose <Sitzpose>`, `--kragen e43b44:e43b44` |
+

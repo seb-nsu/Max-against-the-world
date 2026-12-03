@@ -162,7 +162,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W1_HINT_PIX_0310"
+     "zeile": "W1_HINT_PIX_0315",
+     "bedingung": "nur W1_ERSTE_ZIEGE"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W1_HINT_PIX_0310",
+     "bedingung": "ohne W1_ERSTE_ZIEGE"
     },
     {
      "stufe": 2,
@@ -210,7 +216,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W1_HINT_PIX_0411"
+     "zeile": "W1_HINT_PIX_0414",
+     "bedingung": "nur W1_SATZUNG_GELESEN"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W1_HINT_PIX_0411",
+     "bedingung": "ohne W1_SATZUNG_GELESEN"
     },
     {
      "stufe": 2,
@@ -239,7 +251,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W1_HINT_PIX_0412"
+     "zeile": "W1_HINT_PIX_0412",
+     "bedingung": "nur W1_SATZUNG_VORGELESEN"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W1_HINT_PIX_0415",
+     "bedingung": "ohne W1_SATZUNG_VORGELESEN"
     },
     {
      "stufe": 2,
@@ -357,7 +375,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W1_HINT_PIX_0611"
+     "zeile": "W1_HINT_PIX_0611",
+     "bedingung": "nur W1_REZEPT_BEKANNT"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W1_HINT_PIX_0614",
+     "bedingung": "ohne W1_REZEPT_BEKANNT"
     },
     {
      "stufe": 2,

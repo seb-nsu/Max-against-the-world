@@ -593,7 +593,7 @@ def pruefe_nahansichten(alle):
 
 # Werte, die über die Abschnitte hinweg gelten (Zwischenspiele, Reisetasche, Finale) und deshalb
 # kein Präfix tragen. Neue Namen gehören nicht hierher, sondern bekommen ein Präfix.
-SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "EINKAUFSLISTE", "FINALE"}
+SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "FUNDKISTE_OBENAUF", "EINKAUFSLISTE", "FINALE"}
 
 
 def pruefe_code_schalter(alle):
@@ -659,8 +659,7 @@ def pruefe_englisch(alle_ids):
 # Gespräche, die ohne „beendet das Gespräch“ auskommen, weil die Figur nach jeder Option selbst
 # geht (`_nach_option` liefert true). Alle übrigen brauchen eine beendende Option, sonst hing das
 # Spiel nach der letzten Wahl in einem leeren Menü (Review 17.11., Fund W2-29, Hermes).
-GESPRAECHE_OHNE_ABSCHIED = {"maklerin", "sitcom_vater", "sitcom_sohn", "fbi_agent",
-                            "fledermann", "wonder_wilma"}
+GESPRAECHE_OHNE_ABSCHIED = {"maklerin"}
 
 
 def pruefe_gespraeche():
@@ -675,6 +674,67 @@ def pruefe_gespraeche():
             if not any(o.get("beendet") for o in g.get("optionen", [])):
                 F(f"daten/raeume/{datei.name}", f"Gespräch {g['id']} hat keine Option, die das Gespräch beendet")
 
+
+# --------------------------------------------------------------------------
+# 6b. Regeln aus den Lessons, die ein Skript prüfen kann (AP-25, 03.12., Entscheidung 180a)
+# --------------------------------------------------------------------------
+
+# warp_mouse versetzt den echten Zeiger des Betriebssystems; Werkzeuge und Tests senden stattdessen
+# Mausereignisse (lessons-learned.md, „Testen und Durchspielen“). Erlaubt nur hier, mit Grund:
+WARP_MOUSE_ERLAUBT = {
+    "game/skripte/controller.gd": "Gamepad-Steuerung: der Zeiger ist die Maus und wird absichtlich bewegt",
+}
+# d.waehlen() prüft die Sichtbarkeit einer Option nicht; in Durchspiel- und Anspieltests Gespräche über das
+# Menü führen. Bis die vorhandenen Tests umgestellt sind (AP-24), nur Hinweis.
+DURCHSPIELTESTS = ("*durchlauf*.gd", "*anspiel*.gd")
+# Figuren nie mit bloßem position = setzen (Popochiu setzt die gepufferte Position zurück). Gemeldet wird
+# als Hinweis, wenn in den drei Folgezeilen kein sync_buffered_position/reset_buffered_position steht.
+FIGUR_POSITION = re.compile(r"\b(c|C\.\w+|figur|fig|char|charakter)\.position\s*=(?!=)")
+
+
+def pruefe_code_regeln():
+    spiel = ROOT / "game"
+    for datei in sorted(spiel.rglob("*.gd")):
+        rel = datei.relative_to(ROOT).as_posix()
+        if "/addons/" in rel:
+            continue
+        zeilen = datei.read_text(encoding="utf-8", errors="replace").splitlines()
+        for i, z in enumerate(zeilen, 1):
+            code = z.split("#", 1)[0]
+            if "warp_mouse" in code and rel not in WARP_MOUSE_ERLAUBT:
+                F(f"{rel}:{i}", "warp_mouse versetzt den echten Zeiger; Mausereignisse senden (Lessons, Testen)")
+            if FIGUR_POSITION.search(code) and "/tests/" not in rel:
+                folge = " ".join(zeilen[i:i + 3])
+                if "buffered_position" not in folge:
+                    H(f"{rel}:{i}", "Figur mit position = gesetzt ohne sync_buffered_position; Spiel.hinstellen nehmen")
+    for muster in DURCHSPIELTESTS:
+        for datei in sorted((spiel / "tests").glob(muster)):
+            rel = datei.relative_to(ROOT).as_posix()
+            for i, z in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if "waehlen(" in z.split("#", 1)[0] and "func " not in z:
+                    H(f"{rel}:{i}", "d.waehlen() prüft die Sichtbarkeit nicht; Gespräch über Menü und Abschied führen")
+    for rel in WARP_MOUSE_ERLAUBT:
+        if not (ROOT / rel).exists():
+            W(rel, "steht in WARP_MOUSE_ERLAUBT, gibt es aber nicht mehr (Liste aktuell halten)")
+
+
+# Review-Belege bleiben klein (WF-07, Entscheidung 187): neue Dateien über 2 MB gehören auf den Zweig
+# „belege“. Reviews bis 21.11. liegen schon in der Git-Geschichte und bleiben, wo sie sind.
+BELEG_GRENZE = 2 * 1024 * 1024
+BELEG_ALTBESTAND = {"2026-11-15", "2026-11-17", "2026-11-20", "2026-11-21"}
+
+
+def pruefe_belege():
+    wurzel = ROOT / "docs" / "review"
+    if not wurzel.is_dir():
+        return
+    for review in sorted(wurzel.iterdir()):
+        if not review.is_dir() or review.name in BELEG_ALTBESTAND:
+            continue
+        for datei in review.rglob("*"):
+            if datei.is_file() and datei.stat().st_size > BELEG_GRENZE:
+                W(datei.relative_to(ROOT).as_posix(),
+                  f"{datei.stat().st_size // 1024 // 1024} MB; Belege über 2 MB auf den Zweig „belege“ (WF-07)")
 
 # --------------------------------------------------------------------------
 # 7. Raumszenen gegen Bauplan und Bilder (Review 20.11., W3-R02-01 und W3-12)
@@ -828,6 +888,8 @@ def main():
     pruefe_code_schalter(alle)
     pruefe_englisch(alle_ids)
     pruefe_gespraeche()
+    pruefe_code_regeln()
+    pruefe_belege()
     pruefe_raumszenen()
     import importlib.util
     spec = importlib.util.spec_from_file_location("diagramme", Path(__file__).with_name("diagramme.py"))

@@ -8,12 +8,14 @@ Aufgebaut wie die Grafik-Dateien: erst die Werkzeuge, dann Regeln für Prompts, 
 | --- | --- | --- | --- |
 | Sprachausgabe (Dialoge) | ElevenLabs, Voice Design | Starter 6 $/Monat zum Testen, für die Gesamtproduktion etwa vier Monate Pro (rund 400 $, Rechnung unter „Sprachausgabe“) | Beste deutsche Betonung, Stimmen per Beschreibung erfinden, kommerzielle Rechte ab Starter |
 | Geräusche (SFX) | ElevenLabs Sound Effects | im selben Abo | Geräusch per Satz beschreiben, mehrere Varianten pro Klick |
-| Musik, Cloud | ElevenLabs Music | im selben Abo | Mit lizenzierter Musik trainiert, Spiele ausdrücklich erlaubt; verbietet Künstlernamen im Prompt, passt also zur Parodie-Regel |
-| Musik, lokal | ACE-Step 1.5 in ComfyUI Desktop | kostenlos | Apache-2.0-Lizenz (beim Download prüfen und so in die Credits eintragen), laut AMD läuft es unter Windows auf Radeon über ComfyUI Desktop (Vorlage „ACE Step 1.5 Turbo AIO“); ideal zum Ausprobieren vieler Varianten |
+| Musik, Cloud | ElevenLabs Music | im selben Abo | Mit lizenzierter Musik trainiert; verbietet Künstlernamen im Prompt, passt also zur Parodie-Regel. Spiele nur als „Indie Game“ (siehe unten, Music Terms vom 09.10.2026) |
+| Musik, lokal | ACE-Step 1.5 in ComfyUI Desktop | kostenlos | MIT-Lizenz für Code und Gewichte, die Modellkarte erlaubt kommerzielle Nutzung der Musik (geprüft 03.12.2026; am Tag der Erzeugung Lizenztext und Modellkarte neben die Musik legen und so in die Credits eintragen), laut AMD läuft es unter Windows auf Radeon über ComfyUI Desktop (Vorlage „ACE Step 1.5 Turbo AIO“); ideal zum Ausprobieren vieler Varianten |
 | Nachbearbeitung | Audacity | kostenlos | Loops schneiden, Lautstärke angleichen, Stille entfernen, Effekte wie Telefon- oder Radio-Klang |
 | Ergänzung | CC0-Sammlungen (z. B. Kenney, freesound.org mit CC0-Filter) | kostenlos | Klicks, Schritte und UI-Geräusche gibt es fertig und in guter Qualität |
 
 **Mein Vorschlag:** Ein ElevenLabs-Abo deckt Stimmen, Geräusche und Musik ab. ACE-Step lokal nimmst du für Musik-Experimente, die viele Versuche brauchen. Suno nicht verwenden: Dort laufen noch Klagen der Plattenfirmen, und Udio erlaubt keine Downloads mehr (Stand November 2026; vor der Steam-Seite neu prüfen und das Datum hier nachtragen).
+
+**ElevenLabs Music: Grenze für Spiele (Music Terms vom 09.10.2026, geprüft 03.12.2026):** Alle Self-Serve-Pläne nehmen „Studio Games“ aus. Erlaubt ist ein „Indie Game“: weniger als 500.000 $ Umsatz mit dem Spiel seit dem ersten Release, und der Entwickler hat im letzten Geschäftsjahr weniger als 1 Mio. $ Umsatz mit allen Spielen zusammen. Wird ein Spiel größer, bleiben 60 Tage für den Enterprise-Plan, sonst muss die Musik aus dem Spiel; vorher verkaufte Kopien bleiben unberührt. Es gilt der Plan zum Zeitpunkt der Erzeugung, eine spätere Kündigung nimmt die Rechte an fertigen Stücken nicht zurück. Der kostenlose Plan erlaubt keine Downloads und verlangt Namensnennung, deshalb Musik nur mit bezahltem Plan erzeugen (Starter reicht, 30 Minuten Download im Monat). Für Couch Quest ändert das heute nichts. Bedingungen vom Erzeugungstag neben die Musik legen.
 
 **Fertige Musik als Ergänzung (geprüft am 11. November 2026):** Lizenzfreie Sammlungen wie das Humble-Bundle „The Complete Works“ enthalten nur Musik, keine Geräusche und keine Stimmen. Sie können Stücke liefern, für die sich ein eigenes Erzeugen nicht lohnt. Vor dem Kauf prüfen: Erlaubt die Lizenz ein verkauftes Spiel? Lassen sich die Stücke als Schleife schneiden? Jedes übernommene Stück kommt mit Quelle und Lizenz in die Credits. Die Leitmotive je Welt und die drei gesungenen Stücke mit Rätselfunktion bleiben eigene Stücke. Entschieden ist der Kauf nicht (`offene-punkte.md`, P13).
 
@@ -49,13 +51,15 @@ Das Audio-Gerüst steht (`game/skripte/klang.gd`, Autoload „Klang“): Jede St
 
 **Musik-Baustein (an jedes Raum-Stück anhängen):** `instrumental, no vocals, seamless loop, retro game soundtrack, warm and clean mix, 90 seconds`
 
+**Bei ACE-Step anders (Review 21.11., R5-EXT-05):** Der Baustein gilt für ElevenLabs. Bei ACE-Step steht im Prompt `[Instrumental]`, BPM und Tonart kommen in die eigenen Felder (nicht „in C major“ in den Text, Abweichung etwa ±2 BPM), und „seamless loop“ bewirkt keine Schleife: Die Naht wird von Hand geschnitten (auf den Takt, Überblendung oder Repaint).
+
 **Ausnahmen:** Nicht anhängen bei Stücken, die kein Loop sind: `zappomat` (4 Sekunden), `werbeblock` (5 Sekunden), `abspann` (endet auf einer Kadenz) und alle Jingles. Dort steht die Dauer im Prompt, dahinter nur `instrumental, no vocals, retro game soundtrack, warm and clean mix`.
 
 **Leitmotiv:** Das Titelthema ist eine kurze, pfeifbare Melodie. Jede Welt spielt sie in ihrem Stil an, damit alles zusammengehört. Ein Text-Prompt kann eine Melodie nicht weitergeben: Jedes Stück würde fünf andere Töne erfinden. Deshalb sind die fünf Töne hier festgelegt und kommen nachträglich in jedes Stück.
 
 - **Die fünf Töne (Vorschlag, bitte prüfen):** g′ – c″ – e″ – d″ – c″ in C-Dur, also Quinte von unten, Grundton, Terz, Sekunde, Grundton. Rhythmus: kurz, kurz, lang, kurz, lang (zwei Achtel, Viertel, Achtel, Halbe). Bei 110 BPM dauert das rund zwei Sekunden.
 - **Ablegen:** einmal als Pfeif-Aufnahme und einmal als MIDI-Datei speichern, beide neben den Musikdateien.
-- **Einsetzen:** Das Titelthema wird um diese Töne gebaut (bei ACE-Step die Aufnahme als Referenz-Audio mitgeben, sonst so lange erzeugen, bis ein Stück die Töne trägt, oder sie in Audacity darüberlegen). In jedes Welt-Stück kommen die fünf Töne einmal nachträglich in Audacity, an einer ruhigen Stelle und im Instrument der Welt (MIDI mit passendem Klang oder neu eingespielt).
+- **Einsetzen:** Das Titelthema wird um diese Töne gebaut (bei ACE-Step die Aufnahme über die Cover-Aufgabe in den Stil setzen, sonst so lange erzeugen, bis ein Stück die Töne trägt, oder sie in Audacity darüberlegen; Referenz-Audio überträgt bei ACE-Step nur Klangfarbe und Stimmung, keine Melodie). In jedes Welt-Stück kommen die fünf Töne einmal nachträglich in Audacity, an einer ruhigen Stelle und im Instrument der Welt (MIDI mit passendem Klang oder neu eingespielt).
 - **Tonart:** Damit das ohne Umstimmen passt, bekommt jedes Welt-Stück hinter dem Prompt den Zusatz „in C major“, die düsteren Stücke „in A minor“. Der Zusatz steht vor dem Musik-Baustein. Der frühere Zusatz „quotes the short cheerful five-note whistled motif of the main theme once“ entfällt.
 
 ## Musik

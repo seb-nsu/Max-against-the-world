@@ -143,7 +143,10 @@ func _durchlauf() -> void:
 	var pixel: PopochiuCharacter = _c().get_character("Pixel")
 	await pixel.on_click()
 	await pixel.on_click()
-	_pruefe(_gesagt("P0_DACH_MAX_0220") and _gesagt("P0_DACH_OPA_0230"), "Pixel wecken 0220, Opa 0230")
+	_pruefe(_gesagt("P0_DACH_MAX_0220") and _gesagt("P0_DACH_MAX_0222") and _gesagt("P0_DACH_OPA_0230"),
+		"Pixel wecken 0220, 0222 (R5-P-14), Opa 0230")
+	await pixel.on_click()
+	_pruefe(_gesagt("P0_DACH_MAX_0224"), "Pixel wecken, dritter Versuch: Hinweis aufs Futter (0224)")
 
 	# Gegenstände nehmen: Dosenöffner hängt an der Werkbank, die Dose liegt im Karton unter der Treppe
 	await _nehmen("Dosenoeffner", "P0_DACH_MAX_0260")
@@ -156,6 +159,11 @@ func _durchlauf() -> void:
 	_pruefe(_gesagt("P0_DACH_MAX_1020"), "Bodenluke vor P1 sagt 1020")
 	_pruefe(_raum_name() == "Treppenhaus", "Bodenluke vor P1 führt ins Treppenhaus")
 	_pruefe(_raum().get_prop("Thunfischdose").visible, "Thunfischdose liegt im Karton unter der Treppe (Treppenhaus)")
+	# GD-P-06: Ausgang ansehen nennt das Ziel (GD-P-03)
+	_protokoll_leeren()
+	await _hotspot("AusgangDachboden").on_right_click()
+	_pruefe(_spiel().protokoll.any(func(b): return b.contains("Dachboden") or b.contains("Attic")),
+		"Ausgang ansehen nennt das Ziel (GD-P-03): %s" % [_spiel().protokoll])
 	await _nehmen("Thunfischdose", "P0_TREP_MAX_0190")
 	_pruefe(not _raum().get_prop("Thunfischdose").visible, "Prop Thunfischdose weg")
 	await _rundreise("Treppenhaus, Thunfischdose genommen")
@@ -186,6 +194,10 @@ func _durchlauf() -> void:
 	await _benutze("Thunfischdose", pixel, "P0_DACH_MAX_0270")
 	await _benutze("Drahtkleiderbuegel", pixel, "P0_DACH_MAX_1110")
 	await _ansehen(_raum().get_prop("ZappOMat"), "P0_DACH_MAX_0400")
+	# GD-P-07: Ansehen-Zeilen vor P1 und für Opa, Drehknopf vor P2
+	await _ansehen(_hotspot("KisteMitFernbedienungen"), "P0_DACH_MAX_0918")
+	await _ansehen(_hotspot("Drehknopf"), "P0_DACH_MAX_0692")
+	await _ansehen(_c().get_character("Opa"), "P0_DACH_MAX_0846")
 	await _hotspot("Drehknopf").on_click()
 	_pruefe(_gesagt("P0_DACH_OPA_1140"), "Drehknopf vor P2: Opa 1140")
 
@@ -198,7 +210,7 @@ func _durchlauf() -> void:
 	_pruefe(pixel.position == pixel_schlafplatz and not H.pfote_aktiv(), "Pixel schläft weiter, Pfote bleibt aus")
 	_pruefe(_raum().get_prop("ZappOMat").current_frame == 0, "Zapp-O-Mat bleibt aus, solange Pixel schläft")
 	await _ansehen_item("Thunfischdose", "P0_INV_MAX_0016")
-	await _benutze("Thunfischdose", _c().get_character("Opa"), "P0_DACH_OPA_1160")
+	await _benutze("Thunfischdose", _c().get_character("Opa"), "P0_DACH_OPA_1165")
 	# Dosenöffner noch einmal auf die offene Dose: Ersatzzeile
 	vorher_n = _spiel().protokoll.size()
 	await _item("Thunfischdose").on_item_used(_item("Dosenoeffner"))
@@ -292,7 +304,9 @@ func _durchlauf() -> void:
 	_pruefe(_gesagt("P0_HINT_PIX_9995") and _gesagt("P0_HINT_PIX_0210"), "Wartezeile 9995 und Wiederholung")
 	Z.spielzeit += 30.0
 	await H.pfote_geklickt()
-	_pruefe(_gesagt("P0_HINT_PIX_0220") and H.stufe("P2") == 2, "Pfote Stufe 2 nach 30 s")
+	# R5-P-16: Liegt der Bügel schon in der Tasche, nennt Stufe 2 nicht den Schrank (0225 statt 0220)
+	var stufe_2 := "P0_HINT_PIX_0225" if _i().is_item_in_inventory("Drahtkleiderbuegel") else "P0_HINT_PIX_0220"
+	_pruefe(_gesagt(stufe_2) and H.stufe("P2") == 2, "Pfote Stufe 2 nach 30 s (%s)" % stufe_2)
 
 	# Pixel-Feld der Inventarleiste auf den Zapp-O-Mat (1120); das Porträt wechselt nur
 	_pruefe(_i().is_item_in_inventory("PixelFeld"), "Pixel-Feld nach P1 in der Leiste")
@@ -367,6 +381,7 @@ func _welt_1() -> void:
 	await _rundreise("W1 Ankunft")
 
 	# Eimer, Bestellzettel; Eimer am Brunnen füllen
+	await _ansehen(_raum().get_prop("Eimer"), "W1_DORF_MAX_0348")  # R5-W1-10: eigenes Ansehen
 	await _nehmen("Eimer", "W1_DORF_MAX_0350")
 	await _nehmen("Bestellzettel", "W1_DORF_MAX_0170")
 	await _benutze("Eimer", _hotspot("Brunnen"), "W1_DORF_MAX_0360")
@@ -431,6 +446,9 @@ func _welt_1() -> void:
 	_pruefe(not _raum().has_character("Humbert"), "Humbert im Keller")
 	_pruefe(Z.status("R1c") == "offen", "R1c offen")
 	await _rundreise("nach R1b")
+	_protokoll_leeren()
+	await _hotspot("FondueTopf").on_click()
+	_pruefe(_gesagt("W1_TAV_MAX_0925"), "GD-W1-09: Fondue-Topf nach R1a und R1b zeigt auf Gollo (0925)")
 
 	# R1c: Thunfischdose auf Gollo
 	var gollo: PopochiuCharacter = _c().get_character("Gollo")
@@ -474,11 +492,28 @@ func _welt_1() -> void:
 
 	# --- Dorfplatz: Ziege 2 ---
 	await _benutze("Bestellzettel", _hotspot("Dorfbrett"), "W1_DORF_MAX_0910")
-	_pruefe(_gesagt("W1_DORF_ROT_0980") and _gesagt("W1_DORF_MAX_1010"), "Lieferung 0910–0980 und 1010")
+	# R5-W1-10: Vor dem ersten Gang zur Brücke weiß Max nichts von drei Ziegen (1012 statt 1010)
+	_pruefe(_gesagt("W1_DORF_ROT_0980") and _gesagt("W1_DORF_MAX_1012") and not _gesagt("W1_DORF_MAX_1010")
+		and not Z.war_in("trollbruecke"), "Lieferung 0910–0980 und 1012 (Brücke noch unbekannt)")
 	_pruefe(_raum().has_character("XxlZiege") and not _raum().has_character("Rotkaeppchen"),
 		"XXL-Ziege da, Rotkäppchen wieder weg")
 	_pruefe(not _i().is_item_in_inventory("Bestellzettel"), "Bestellzettel verbraucht")
 	await _rundreise("zwei Ziegen")
+	# GD-W1-07, -08, -15: falsche Versuche mit eigener Zeile
+	var xxl: PopochiuCharacter = _c().get_character("XxlZiege")
+	await _ansehen(xxl, "W1_DORF_MAX_1015")
+	_protokoll_leeren()
+	await xxl.on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0102") and not _gesagt("W1_WECH_MAX_0100"), "Ziege ansprechen: 0102 statt Miau")
+	await _benutze("Eimer", _hotspot("Erdfleck"), "W1_DORF_MAX_1105")
+	await _benutze("ZiegenfellVorleger", _c().get_character("Pixel"), "W1_BRUE_MAX_0465")
+	_protokoll_leeren()
+	_i().active = _item("ZiegenfellVorleger")
+	await _item("PixelFeld").on_item_used(_item("ZiegenfellVorleger"))
+	_i().active = null
+	_pruefe(_gesagt("W1_BRUE_MAX_0465") and _c().player.script_name == "Max"
+		and _i().is_item_in_inventory("ZiegenfellVorleger"), "Fell aufs Pixel-Feld abseits der Brücke: 0465")
+	await _benutze("ZiegenfellVorleger", xxl, "W1_BRUE_MAX_0467")
 	_pruefe(_raum().has_character("SchmiedeZiege") and _raum().has_character("XxlZiege"),
 		"beide Ziegen nach Laden da")
 
@@ -509,6 +544,11 @@ func _welt_1() -> void:
 	await _c().get_character("XxlZiege").on_click()
 	_pruefe(Z.geloest("R4a") and _gesagt("W1_BRUE_PIX_0640"), "R4a gelöst (0530, 0610–0640)")
 
+	# GD-W1-12: Pixel spricht eine Ziege an, bevor vorgelesen ist
+	_pruefe(S.figur_wechseln() and S.ist_pixel(), "Wechsel zu Pixel vor dem Vorlesen")
+	await _c().get_character("SchmiedeZiege").on_click()
+	_pruefe(_gesagt("W1_BRUE_PIX_0670") and not _gesagt("W1_BRUE_PIX_0680"), "Pixel vor dem Vorlesen: erst den Text (0670)")
+	_pruefe(S.figur_wechseln() and not S.ist_pixel(), "Wechsel zurück zu Max vor dem Vorlesen")
 	# R4b: vorlesen, Pixel übersetzt
 	await _hotspot("Schild").on_click()
 	_pruefe(Z.ist("W1_SATZUNG_VORGELESEN") and _gesagt("W1_BRUE_WAL_0670"), "Satzung vorgelesen (0650–0670)")
@@ -533,6 +573,11 @@ func _welt_1() -> void:
 	_pruefe(_item("Eimer").zustand() == "leer" and _i().is_item_in_inventory("ZiegenfellVorleger"),
 		"Eimer leer zurück, Vorleger zurück")
 	_pruefe(not Z.ist("W1_PIXEL_IM_FELL") and not Z.ist("W1_ZIEGEN_FOLGEN"), "Fell ab, Begleiter-Schalter aus")
+	var wal_d = _dialog("Waldemar")
+	wal_d.sichtbarkeit_anpassen()
+	_pruefe(not wal_d.option_sichtbar("0210") and not wal_d.option_sichtbar("0230")
+		and not wal_d.option_sichtbar("0270") and wal_d.option_sichtbar("0310"),
+		"GD-W1-14: nach R4 keine Fragen mehr nach dem Weg über die Brücke")
 	_pruefe(not _raum().has_character("SchmiedeZiege") and _raum().has_character("XxlZiege"),
 		"Schmiede-Ziege geht heim, XXL-Ziege bleibt an der Brücke")
 	_pruefe(H.schritt_waehlen() == "R5", "nach R4: Pfote wählt R5 (Goldmünze, Dorfplatz)")
@@ -548,6 +593,9 @@ func _welt_1() -> void:
 	await _gehe("WegZumWasserschloss", "Wasserschloss")
 	await _warte_bis(func(): return _gesagt("W1_WASS_PIX_0050"), 10.0)
 	_pruefe(_gesagt("W1_WASS_TOA_0020"), "Wasserschloss-Szene")
+	_protokoll_leeren()
+	await _c().get_character("Schwan").on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0104"), "GD-W1-08: Schwan ansprechen (0104)")
 	await _gehe("AusgangTrollbruecke", "Trollbruecke")
 	await _gehe("Waldweg", "Zauberwald")
 	await _welt_1_r5_bis_r13()
@@ -569,7 +617,7 @@ func _welt_1_r5_bis_r13() -> void:
 	await rot_d.waehlen("0230")
 	_pruefe(Z.ist("W1_KETCHUP_FREI") and _gesagt("W1_WALD_ROT_0240"), "Rotkäppchen erlaubt den Ketchup (0230/0240)")
 	await _nehmen("Ketchup", "W1_WALD_MAX_0110")
-	await _nehmen("Leuchtpilz", "W1_WALD_MAX_0030")
+	await _nehmen("Leuchtpilz", "W1_WALD_MAX_0032")  # R5-W1-15: Rezept noch unbekannt
 	await _benutze("Socke", _hotspot("Niesrosen"), "W1_WALD_MAX_0410")
 	await _hotspot("Niesrosen").on_click()
 	_pruefe(_gesagt("W1_WALD_MAX_0420") and _gesagt("W1_WALD_PIX_0430"), "Max singt, Rosen bleiben zu")
@@ -637,6 +685,7 @@ func _welt_1_r5_bis_r13() -> void:
 	# --- Rätsel 6a: Ei, Krug, Rezept ---
 	await _gehe("TaverneVonAussen", "Taverne")
 	# Berta sitzt auf dem Ei: erst hacken, dann Pixel übersetzen lassen, dann die Laute
+	await _ansehen(_raum().get_prop("Ei"), "W1_TAV_MAX_1422")  # R5-W1-13: Berta sitzt drauf
 	await _nehmen_ohne("Ei", "W1_TAV_MAX_1425")
 	_pruefe(_gesagt("W1_TAV_PIX_1427") and not _i().is_item_in_inventory("Ei"), "Berta hackt, Pixels Tipp (1425–1427)")
 	await _hotspot("LauteMitMuenzbecher").on_click()
@@ -650,6 +699,7 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_c().get_character("Huhn").position.y < 100, "Berta sitzt auf dem Dachbalken")
 	await _rundreise("Berta auf dem Balken")
 	_pruefe(_c().get_character("Huhn").position.y < 100, "Berta nach Laden auf dem Balken")
+	await _ansehen(_raum().get_prop("Ei"), "W1_TAV_MAX_1423")  # Berta auf dem Dachbalken
 	await _nehmen("Ei", "W1_TAV_MAX_1430")
 	await _gehe("AusgangDorfplatz", "Dorfplatz")
 	await _gehe("SchmiedeVonAussen", "Schmiede")
@@ -670,6 +720,16 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_i().is_item_in_inventory("Hinweiszettel"), "Alwins Hinweiszettel (0380)")
 	await _ansehen_item("Hinweiszettel", "W1_HOGG_ALW_0610")
 	_pruefe("hinweiszettel" in Z.nahansichten and _gesagt("W1_HOGG_MAX_0630"), "Hinweiszettel als Nahansicht")
+	# R5-W1-07 (AP-19 Teil D): Max zu Flaschen, Kessel vor dem Brauen, Pixel
+	await _ansehen(_hotspot("Flasche1"), "W1_HOGG_MAX_0147")
+	_protokoll_leeren()
+	await _hotspot("Kessel").on_click()
+	_pruefe(_gesagt("W1_HOGG_MAX_0137"), "Kessel vor dem Brauen (0137)")
+	var pix_w1: PopochiuCharacter = _c().get_character("Pixel")
+	_protokoll_leeren()
+	await pix_w1.on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0108"), "Pixel anklicken in Welt 1 (0108)")
+	await _ansehen(pix_w1, "W1_WECH_MAX_0106")
 	await _hotspot("Flasche4").on_click()
 	_pruefe(_i().is_item_in_inventory("Flasche") and int(Z.wert("W1_FLASCHE", 0)) == 4
 		and _gesagt("W1_HOGG_MAX_0930"), "Flasche 4 genommen (0930)")
@@ -749,7 +809,7 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(Z.ist("W1_MAKLERIN_FREI") and _gesagt("W1_LUFT_MAX_0310"), "Entwicklungsmoment (0310)")
 	var mak_d = _dialog("Maklerin")
 	weiter = await mak_d.waehlen("0410")
-	_pruefe(not weiter and _gesagt("W1_LUFT_ZEL_0430"), "Feilschen: falsch, Gespräch endet")
+	_pruefe(weiter and _gesagt("W1_LUFT_ZEL_0430"), "Feilschen: falsch, das Menü bleibt offen (R5-W1-25)")
 	await _rundreise("R9 halb")
 	_pruefe(mak_d.option_sichtbar("0470"), "Exposé-Option mit Steckbrief")
 	# R5-W1-42: Steckbrief auf die Maklerin löst wie Option 0470; R5-W1-23: Pixels Hinweis nur einmal
@@ -765,6 +825,15 @@ func _welt_1_r5_bis_r13() -> void:
 	await _rundreise("nach R9")
 	await _gehe("Rankenende", "Dorfplatz")
 	_pruefe(_raum().has_character("Zeldina"), "Zeldina folgt auf den Dorfplatz")
+	# R5-W1-12: unterwegs eigene Zeilen, Toadi hält auf dem Dorfplatz die Stellung
+	var zel: PopochiuCharacter = _c().get_character("Zeldina")
+	await _ansehen(zel, "W1_ABS_MAX_0012")
+	if _raum().has_character("Toadi"):
+		_protokoll_leeren()
+		await _dialog("Toadi").einstieg()
+		_pruefe(_gesagt("W1_ABS_TOA_0025") and Z.ist("W1_TOADI_STELLUNG"), "Toadi bleibt auf dem Dorfplatz (0025)")
+	else:
+		_pruefe(false, "Toadi steht nach R9 auf dem Dorfplatz")
 
 	# --- Rätsel 10: Bergwerk, Weg A und Weg B ---
 	await _gehe("Waldweg", "Trollbruecke")
@@ -842,6 +911,9 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_gesagt("W1_TURM_MAX_0300"), "Abstellkammer 1 (0300)")
 	await _ansehen(_hotspot("Besen"), "W1_TURM_MAX_0310")
 	await _ansehen(_hotspot("Kram"), "W1_TURM_MAX_0330")
+	_protokoll_leeren()
+	await _hotspot("Kram").on_click()
+	_pruefe(_gesagt("W1_TURM_MAX_0337"), "Kram benutzen (0337)")
 	await _gehe("AusgangTurmkeller", "Turmkeller")
 
 	# --- Rätsel 11a und 12: Smaugis Abstellkammern ---
@@ -892,9 +964,15 @@ func _welt_1_r5_bis_r13() -> void:
 	await _warte_bis(func(): return _gesagt("W1_THRO_MAX_0060"), 10.0)
 	_pruefe(_gesagt("W1_THRO_ZEL_0040"), "Thronsaal: Ankunft (0010–0060)")
 	var mod: PopochiuCharacter = _c().get_character("Moderwort")
+	_protokoll_leeren()
+	await mod.on_click()
+	_pruefe(_gesagt("W1_THRO_MAX_0195"), "R5-W1-31: Moderwort vor dem Niesen (0195)")
 	await _benutze("Kochloeffel", mod, "W1_THRO_MOD_0210")
 	await _benutze("Socke", mod, "W1_THRO_MOD_0250")
 	_pruefe(Z.ist("W1_MOD_GENIEST"), "Moderwort niest (0240–0270)")
+	_protokoll_leeren()
+	await mod.on_click()
+	_pruefe(_gesagt("W1_THRO_MOD_0197"), "R5-W1-31: Moderwort nach dem Niesen (0197)")
 	await _rundreise("R13 halb")
 	await _benutze("Kochloeffel", mod, "W1_THRO_MOD_0290")
 	_pruefe(Z.ist("W1_MOD_KAESE") and not _i().is_item_in_inventory("Kochloeffel"), "Käse-Flüche (0280–0340)")
@@ -947,6 +1025,21 @@ func _welt_1_r5_bis_r13() -> void:
 	await _ansehen(_hotspot("Werkbank"), "ZS1_DACH_MAX_0315")
 	await _ansehen(_hotspot("Werkbank"), "ZS1_DACH_MAX_0322")
 	_pruefe(_gesagt("ZS1_DACH_PIX_0324"), "Ei auf der Werkbank, drittes Ansehen: Pixel folgt (0324)")
+	# R5-P-21, R5-P-26: eigene Zeilen der freien Phase statt Prolog- oder Ersatzzeilen
+	var pixel_zs: PopochiuCharacter = _c().get_character("Pixel")
+	await _ansehen(pixel_zs, "ZS1_DACH_MAX_0470")
+	_protokoll_leeren()
+	await pixel_zs.on_click()
+	_pruefe(_gesagt("ZS1_DACH_MAX_0472"), "Pixel anklicken im Zwischenspiel: 0472")
+	await _ansehen(opa1, "ZS1_DACH_MAX_0474")
+	await _ansehen(_hotspot("Drehknopf"), "ZS1_DACH_MAX_0476")
+	_protokoll_leeren()
+	await _hotspot("Fundkiste").on_click()
+	_pruefe(_gesagt("ZS1_DACH_MAX_0478"), "Fundkiste benutzen im Zwischenspiel: 0478")
+	_protokoll_leeren()
+	await _spiel()._zuruf()
+	_pruefe(_gesagt("ZS1_DACH_PIX_0485") and not _gesagt("P0_DACH_PIX_1230"),
+		"Zuruf im Zwischenspiel: 0485 statt „liegen geblieben“")
 	var opa_zs = _dialog("Opa")
 	opa_zs.sichtbarkeit_anpassen()
 	_pruefe(opa_zs.option_sichtbar("zs1_0380") and not opa_zs.option_sichtbar("1310"),

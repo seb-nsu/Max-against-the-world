@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://buedn7hnm0glj" path="res://game/rooms/palastkueche/hotspots/oelkruege/hotspot_oelkruege.tscn" id="15_uxp8y"]
 [ext_resource type="PackedScene" uid="uid://cco7asq6yeols" path="res://game/rooms/palastkueche/hotspots/leere_amphoren/hotspot_leere_amphoren.tscn" id="16_gsno8"]
 [ext_resource type="PackedScene" uid="uid://cjh6aw2jyqtdc" path="res://game/rooms/palastkueche/hotspots/knoblauch_und_kraeuter/hotspot_knoblauch_und_kraeuter.tscn" id="17_4by7y"]
-[ext_resource type="PackedScene" uid="uid://cotp4ne0veu5m" path="res://game/rooms/palastkueche/hotspots/traubensaft_amphore/hotspot_traubensaft_amphore.tscn" id="18_2u5gr"]
 [ext_resource type="PackedScene" uid="uid://b2j4hm44lwisf" path="res://game/rooms/palastkueche/hotspots/dampf/hotspot_dampf.tscn" id="19_idmat"]
 [ext_resource type="PackedScene" uid="uid://u107f51r5eq6" path="res://game/rooms/palastkueche/hotspots/ausgang_thronsaal/hotspot_ausgang_thronsaal.tscn" id="20_v0sp3"]
 [ext_resource type="PackedScene" uid="uid://bbfa0hsq0cm82" path="res://game/rooms/palastkueche/markers/start/marker_start.tscn" id="21_5aot7"]
@@ -109,13 +108,6 @@ description = "UI_OBJ_KNOBLAUCH_UND_KRAEUTER"
 baseline = 30
 walk_to_point = Vector2(-5, 165)
 interaction_polygon = PackedVector2Array(-55, -30, 55, -30, 55, 30, -55, 30)
-
-[node name="TraubensaftAmphore" parent="Hotspots" unique_id=136018638 instance=ExtResource("18_2u5gr")]
-position = Vector2(514.5, 183)
-description = "UI_OBJ_TRAUBENSAFT_AMPHORE"
-baseline = 35
-walk_to_point = Vector2(0.5, 72)
-interaction_polygon = PackedVector2Array(-22.5, -35, 22.5, -35, 22.5, 35, -22.5, 35)
 
 [node name="Dampf" parent="Hotspots" unique_id=392909080 instance=ExtResource("19_idmat")]
 position = Vector2(170, 125)

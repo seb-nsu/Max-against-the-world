@@ -69,7 +69,7 @@ unterstadt_strasse:
   props:
     telefonbuchseite: {rect: [476, 184, 18, 12], gehe: [500, 306]}
   ausgaenge:
-    widerstandsbasis: {rect: [605, 182, 95, 86], gehe: [652, 288]}
+    widerstandsbasis: {rect: [605, 182, 95, 86], gehe: [652, 288], gesperrt: W3_STR_MAX_0345}   # R5-W3-16
     apothekengasse: {rect: [905, 60, 95, 230], gehe: [957, 270]}
     laboreingang: {rect: [1050, 100, 222, 196], gehe: [1180, 306]}
 apothekengasse:
@@ -401,7 +401,7 @@ testkammer_1:
     halterung: {rect: [196, 136, 34, 48], gehe: [212, 306], nach: W3_PORTAL_GENOMMEN}
     portalgeraet_in_der_halterung: {rect: [196, 136, 34, 48], gehe: [212, 306], vor: W3_PORTAL_GENOMMEN}
     eingang: {rect: [66, 102, 96, 180], gehe: [113, 300], name: Eingang}   # offene Eingangstür links (W3-R05-03)
-    bodenschalter: {rect: [270, 290, 92, 36], gehe: [316, 338], boden: true}
+    bodenschalter: {rect: [270, 290, 92, 36], gehe: [316, 318], boden: true}   # R5-W3-07: Max steht auf dem Schalter
     pappkuchen: {rect: [526, 248, 48, 58], gehe: [520, 322]}
   ausgaenge:
     testkammer_2: {rect: [397, 103, 152, 180], gehe: [470, 300]}

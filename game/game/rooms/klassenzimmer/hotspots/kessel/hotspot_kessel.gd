@@ -22,7 +22,11 @@ func zutaten_drin() -> bool:
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
 	var sn := item.script_name
-	if ZUTATEN.has(sn) and not (sn == "Krug" and item.call("zustand") != "mit_ziegenmilch"):
+	if sn == "Krug" and item.call("zustand") != "mit_ziegenmilch":
+		await Spiel.hingehen(self)
+		await Spiel.sagen("MAX", "W1_HOGG_MAX_0525")  # R5-W1-20: leer, kein falscher Erfolg
+		return
+	if ZUTATEN.has(sn):
 		await Spiel.hingehen(self)
 		await zutat(sn)
 		return

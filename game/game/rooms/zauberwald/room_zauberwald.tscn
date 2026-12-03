@@ -61,6 +61,7 @@ interaction_polygon = PackedVector2Array(-5.5, -15, 5.5, -15, 5.5, 15, -5.5, 15)
 position = Vector2(415, 180)
 texture = ExtResource("10_1qs3w")
 description = "UI_OBJ_ALTER_BAUM"
+clickable = false
 baseline = 180
 walk_to_point = Vector2(5, 100)
 

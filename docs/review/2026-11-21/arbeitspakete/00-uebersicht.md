@@ -59,7 +59,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | offen; wartet auf Bilder oder Meshy (Kosten) |
 | [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder: Werbeblock, Pixel niest, Hinknien/Fressen (AP-06/07) |
 | [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | Teil erledigt (Teil 1 bis 3; Toadi im Luftschloss 3.12.); Rest wartet auf den PC: Zauberstab, Gänge für Auftritte, Minka |
-| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1 und 2: Abschied, Training, gelber Wedler, Hermes, Schreiber); Rest: Kletterpartie (PC), Sobek als Gefolge (Text-Thread) |
+| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1 und 2: Abschied, Training, gelber Wedler, Hermes, Schreiber); Rest: Kletterpartie (PC); Sobek als Gefolge: Zeile vom Text-Thread, Kriechen im Code 3.12. |
 | [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
 | [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | Teil erledigt (2 Punkte, PR #52 gemergt); Rest wartet auf neue Bilder von Sebastian |
 | [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen); Schrift, Malstil Welt 2 und Englisch im Zeugnis über den PC bzw. den Text-Thread |
@@ -68,17 +68,17 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | fast erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Hauptmenü ohne Neustart bewusst nicht umgesetzt |
-| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest braucht Texte oder Rätselumbau |
-| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | fast erledigt (Teil 1 und 2, PR #52 gemergt); Telefonbuchseite braucht Zeilen |
-| [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt; Steckbrief auf Maklerin im PR #54); Rest braucht Texte (Ziele, Hinweise je Teilstand) |
-| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | Teil erledigt (Teil 1, PR #54 offen); Rest braucht eigene Zeilen |
-| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | Teil erledigt (Mischen, PR #54 offen); Rest braucht Texte und Rätselumbau |
-| [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
-| [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
-| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | Teil erledigt (Sicherheitsnetz, PR #54 offen); Rest braucht Sebastians Entscheidungen zu Welt 4 |
-| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest offen: Klick-Durchspieltest, Anfangsstände, Gespräche in Tests |
-| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | Teil erledigt (PR #54 offen); Rest braucht Freigaben (Audio-Doku, Lessons, alte Zweige) |
+| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | erledigt bis auf R5-W1-44 (Waldemar nach dem Laden, an den Klicktest übergeben); Neustart mit Startoptionen (R5-P-07 b) am 03.12. |
+| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | erledigt bis auf R5-W2-18 (Hand verliert Gegenstand, an den Klicktest übergeben); Textreste am 03.12. |
+| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | erledigt (Telefonbuchseite am 03.12.) |
+| [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | erledigt (Ziele und Hinweise am 03.12.) |
+| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | erledigt (PR #54 und Branch claude/project-thread-rtrufp, 03.12.) |
+| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | erledigt bis auf R5-W2-33 (d), Hand beim Raumwechsel (an den Klicktest übergeben) |
+| [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | erledigt (03.12.) |
+| [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | erledigt (03.12.) |
+| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | erledigt (03.12.) |
+| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | Teil erledigt (PR #52, #54); Rest im Thread „Klick-Durchspieltest aufbauen“ nach Prio 1 |
+| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | erledigt (03.12.); offen nur Zweige löschen und Auto-Löschen einschalten (Sebastian) |
 
 ## Kosten
 

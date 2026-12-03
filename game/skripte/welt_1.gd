@@ -56,6 +56,9 @@ static func heimat(sn: String) -> Array:
 
 
 static func figuren_anwenden(raum: PopochiuRoom) -> void:
+	# GD-W1-11: Die Pfote zählt ab der ersten Ziege nicht mehr „null“ (auch für alte Spielstände)
+	if (Zustand.ist("W1_ZIEGE_FOLGT") or Zustand.ist("W1_XXL_GELIEFERT")) and not Zustand.ist("W1_ERSTE_ZIEGE"):
+		Zustand.setze("W1_ERSTE_ZIEGE")
 	var i := 0
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
 		var f := folgt(sn)
@@ -73,6 +76,10 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		# XXL-Ziege standen beide auf Platz 0 an der Brücke)
 		if da:
 			i += 1
+	# R5-W1-12 (Sebastian, 03.12.2026): Nach R9 hält Toadi auf dem Dorfplatz die Stellung, im
+	# Klassenzimmer steht er dann nicht mehr (keine vierte Figur hinter Max)
+	if Zustand.geloest("R9") and raum.script_name == "Klassenzimmer" and raum.has_character("Toadi"):
+		Spiel.figur_hier("Toadi", false)
 	if is_instance_valid(C.Pixel):
 		# Pixel im Ziegenfell: eigenes Bild, wenn es eins gibt (grafik/figuren/pixel_ziege.png), sonst Fellfarbe
 		var fell := Zustand.ist("W1_PIXEL_IM_FELL")
@@ -134,7 +141,53 @@ static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 	if art == "hinweis_vorher" and obj == "R11a":
 		return passwort_fehlt()
+	if art == "hinweis_wegweiser":
+		return _hinweis_wegweiser()
+	if art == "notizbuch_zusatz":
+		return passwort_teile()
+	if art == "bedingung_text":
+		return _bedingung_text(str(obj))
 	return null
+
+
+## Bedingungen in Worten aus dem Skript (Ansehen-Zeilen, AP-19); null, wenn unbekannt.
+func _bedingung_text(text: String) -> Variant:
+	match text:
+		"solange Berta draufsitzt":
+			return not Zustand.ist("W1_BERTA_WEG")
+		"Berta auf dem Dachbalken":
+			return Zustand.ist("W1_BERTA_WEG")
+	return null
+
+
+## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer (R5-W1-02, Sebastian 03.12.2026)
+const WEGWEISER := [["start", "taverne", "W1_HINT_PIX_0020"], ["R4", "zauberwald", "W1_HINT_PIX_0030"],
+	["R8", "luftschloss", "W1_HINT_PIX_0040"], ["R9", "bergwerk", "W1_HINT_PIX_0050"],
+	["R10", "turmkeller", "W1_HINT_PIX_0060"]]
+
+
+## „Nichts offen“, weil der nächste Schritt in einem noch nie betretenen Raum liegt: ein Satz, der den
+## Ort nennt. Sonst null (dann W1_HINT_PIX_0010).
+static func _hinweis_wegweiser() -> Variant:
+	for w in WEGWEISER:
+		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
+			return w[2]
+	return null
+
+
+## Notizbuch, Seite 2: gefundene Passwort-Teile unter eigener Überschrift (GD-W1-06, Sebastian
+## 03.12.2026). Gleiche Bedingungen wie passwort_fehlt; zusammengesetzt wird nichts.
+static func passwort_teile() -> Array:
+	var teile := []
+	if Zustand.ist("W1_PASSWORT_MO"):
+		teile.append("·UI_NB_PW_MO")
+	if "zeugnis" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_KNUDDEL")
+	if Zustand.geloest("R10"):
+		teile.append("·UI_NB_PW_PUDDI")
+	if "luftschloss_kritzelei" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_BAERCHEN")
+	return ["UI_NB_PASSWORT"] + teile if not teile.is_empty() else []
 
 
 ## Zeile zum ersten fehlenden Passwort-Teil (Reihenfolge des Passworts), "" wenn alle da sind.

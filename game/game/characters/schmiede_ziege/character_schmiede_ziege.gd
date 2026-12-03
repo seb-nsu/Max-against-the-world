@@ -8,7 +8,7 @@ var state: Data = load("res://game/characters/schmiede_ziege/character_schmiede_
 
 
 ## Max benutzt die Ziege: wie „Kann ich die Ziege haben?“ beim Schmied (0270–0300), solange sie
-## noch in der Schmiede wohnt; sonst versteht Max nur Miau (WECH).
+## noch in der Schmiede wohnt; sonst kaut sie nur weiter (0102).
 func _on_click() -> void:
 	if not Zustand.ist("W1_ZIEGE_FOLGT") and room.has_character("Schmied"):
 		await Spiel.hingehen(self)
@@ -25,6 +25,9 @@ func _on_click() -> void:
 		])
 		Zustand.setze("W1_ZIEGE_FOLGT")
 		room._zustand_anwenden()
+		return
+	if C.player != self and not Spiel.ist_pixel():
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0102")   # GD-W1-08: statt „Miau? Miau.“
 		return
 	await super()
 

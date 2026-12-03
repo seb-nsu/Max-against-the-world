@@ -15,7 +15,8 @@ func _nach_option(id: String) -> bool:
 		# Pixels Hinweis auf die Kreidekritzelei (W1_LUFT_PIX_0485, Review Fund 14) steht schon als
 		# letzte Antwort der Option im Bauplan; der zweite Aufruf hier ließ ihn doppelt sagen
 		# (Review 21.11., R5-W1-23).
-	return true
+		return true
+	return false  # R5-W1-25: nach einer falschen Antwort bleibt das Menü offen
 
 
 ## Bei 0470 springt die Maklerin direkt nach ihrer Zeile 0500 mit dem Schirm von der Wolke, nicht

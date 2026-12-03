@@ -86,7 +86,11 @@ func moderwort_reden() -> void:
 		await Spiel.ersatz()  # 0630 gehört seit G25 in den Abschluss
 		return
 	if not Zustand.ist("W1_MOD_KAESE"):
-		await Spiel.ersatz()
+		# R5-W1-31: je Phase eine Zeile statt der Ersatzzeile (erst der Stab, dann der Löffel)
+		if Zustand.ist("W1_MOD_GENIEST"):
+			await Spiel.sagen("MOD", "W1_THRO_MOD_0197")
+		else:
+			await Spiel.sagen("MAX", "W1_THRO_MAX_0195")
 		return
 	await Spiel.szene([
 		Spiel.z("MAX", "W1_THRO_MAX_0350"),

@@ -385,6 +385,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0256",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0256"
+       ]
+      }
      ]
     },
     {
@@ -416,6 +425,15 @@
         "W1_DORF_MAX_0245"
        ],
        "mal": 2
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0247",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0247"
+       ]
       }
      ]
     },
@@ -623,6 +641,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0157",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0157"
+       ]
+      }
      ]
     }
    ],
@@ -643,7 +670,15 @@
      ],
      "textur": "res://grafik/props/eimer.png",
      "gegenstand": "eimer",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W1_DORF_MAX_0348",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0348"
+       ]
+      }
+     ],
      "nehmen": {
       "zeile": "W1_DORF_MAX_0350",
       "sprecher": "MAX",
@@ -1531,6 +1566,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_TAV_MAX_0167",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_0167"
+       ]
+      }
      ]
     },
     {
@@ -1859,7 +1903,24 @@
      ],
      "textur": "res://grafik/props/ei.png",
      "gegenstand": "ei",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W1_TAV_MAX_1422",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_1422"
+       ],
+       "bedingung_text": "solange Berta draufsitzt"
+      },
+      {
+       "zeile": "W1_TAV_MAX_1423",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_1423"
+       ],
+       "bedingung_text": "Berta auf dem Dachbalken"
+      }
+     ],
      "nehmen": {
       "zeile": "W1_TAV_MAX_1430",
       "sprecher": "MAX",
@@ -2218,6 +2279,15 @@
         "W1_SCHM_PIX_0130_2"
        ],
        "figur": "PIX"
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_SCHM_MAX_0047",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_SCHM_MAX_0047"
+       ]
       }
      ]
     }
@@ -3354,6 +3424,16 @@
         "W1_HOGG_PIX_0220_2"
        ],
        "figur": "PIX"
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_HOGG_MAX_0137",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_HOGG_MAX_0137"
+       ],
+       "bedingung_text": "vor dem Brauen"
       }
      ],
      "gegenstand_auf": [
@@ -5061,6 +5141,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_WALD_MAX_0087",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_WALD_MAX_0087"
+       ]
+      }
      ]
     },
     {
@@ -6010,6 +6099,15 @@
         "W1_BERG_MAX_0025"
        ],
        "mal": 2
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_BERG_MAX_0027",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_BERG_MAX_0027"
+       ]
       }
      ]
     },
@@ -7063,6 +7161,21 @@
        "mal": 2,
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_SMAU_MAX_0087",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_SMAU_MAX_0087"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R12"
+        }
+       ]
+      }
      ]
     },
     {
@@ -7925,6 +8038,14 @@
    "tier": false,
    "ansehen": [
     {
+     "zeile": "W1_DORF_MAX_0257",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_DORF_MAX_0257"
+     ],
+     "raum": "dorfplatz"
+    },
+    {
      "zeile": "W1_HOGG_MAX_0210",
      "sprecher": "MAX",
      "blasen": [
@@ -8323,7 +8444,17 @@
     }
    ],
    "pixel_redet": [],
-   "gegenstand_auf": [],
+   "gegenstand_auf": [
+    {
+     "zeile": "W1_STAB_MAX_0097",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_STAB_MAX_0097"
+     ],
+     "gegenstand": "kaesefondue",
+     "raum": "zauberstabladen"
+    }
+   ],
    "benutzen": []
   },
   {
@@ -9005,7 +9136,24 @@
     "trollbruecke"
    ],
    "tier": true,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W1_DORF_MAX_1015",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_DORF_MAX_1015"
+     ],
+     "raum": "dorfplatz"
+    },
+    {
+     "zeile": "W1_BRUE_MAX_1047",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_BRUE_MAX_1047"
+     ],
+     "raum": "trollbruecke"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [
     {
@@ -11112,7 +11260,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0230",
@@ -11145,7 +11299,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0250",
@@ -11226,7 +11386,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0290",
@@ -12109,6 +12275,14 @@
         "W1_BERG_GRI_0420"
        ],
        "regie": "Weg B gewählt; weiter mit 0610"
+      },
+      {
+       "zeile": "W1_BERG_GRI_0425",
+       "sprecher": "GRI",
+       "blasen": [
+        "W1_BERG_GRI_0425"
+       ],
+       "regie": "Weg B, nur wenn Max den leeren Tarifvertrag noch hat (Weg A angefangen); Max gibt ihn zurück (R5-W1-26)"
       }
      ],
      "beendet": false,

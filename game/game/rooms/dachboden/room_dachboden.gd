@@ -141,6 +141,7 @@ func _zustand_anwenden() -> void:
 	var fundkiste := get_hotspot("Fundkiste")
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
+	_fundkiste_obenauf()
 	var lampe := get_hotspot("Lampe")
 	if is_instance_valid(lampe):
 		lampe.visible = zwischenspiel() >= 3 or Zustand.ist("FINALE")  # Opa knipst sie in Zwischenspiel 3 an
@@ -489,6 +490,7 @@ func zs1_drehknopf() -> void:
 			Spiel.z("MAX", "ZS1_DACH_MAX_0512"),
 			Spiel.z("OPA", "ZS1_DACH_OPA_0514"),
 		])
+		await _reste_in_die_fundkiste()
 		await Spiel.reisetasche_packen(1)
 		Zustand.setze("ZS1_GEPACKT")
 		await Spiel.szene([
@@ -604,6 +606,7 @@ const ZS2_ANSEHEN := {
 	zapp_o_mat = [["MAX", "ZS2_DACH_MAX_0370", 1], ["MAX", "ZS2_DACH_MAX_0375", 2]],
 	kiste_mit_fernbedienungen = [["PIX", "ZS2_DACH_PIX_0390", 1], ["PIX", "ZS2_DACH_PIX_0395", 2]],
 	ohrensessel = [["MAX", "ZS2_DACH_MAX_0400", 1], ["MAX", "ZS2_DACH_MAX_0405", 2]],
+	fundkiste = [["MAX", "ZS1_DACH_MAX_0420", 1], ["MAX", "ZS1_DACH_MAX_0425", 2]],   # gilt in allen drei Zwischenspielen (R5-P-21)
 }
 const ZS3_ANSEHEN := {
 	werkbank = [["MAX", "ZS3_DACH_MAX_0310", 1], ["MAX", "ZS3_DACH_MAX_0315", 2, "ZS3_DACH_PIX_0320"]],
@@ -613,6 +616,7 @@ const ZS3_ANSEHEN := {
 	ohrensessel = [["MAX", "ZS3_DACH_MAX_0420", 1], ["MAX", "ZS3_DACH_MAX_0425", 2]],
 	kochbuch = [["MAX", "ZS3_DACH_MAX_0430", 1], ["MAX", "ZS3_DACH_MAX_0435", 2, "ZS3_DACH_PIX_0440"]],
 	lampe = [["MAX", "ZS3_DACH_MAX_0410", 1], ["PIX", "ZS3_DACH_PIX_0415", 2]],
+	fundkiste = [["MAX", "ZS1_DACH_MAX_0420", 1], ["MAX", "ZS1_DACH_MAX_0425", 2]],
 }
 ## Zapp-O-Mat in Zwischenspiel 3: Kanal 42 zeigt Modell 08/15, je nachdem, ob Max ihm geholfen hat
 const ZS3_ZAPP_FREUND := [["MAX", "ZS3_DACH_MAX_0390", 1], ["MAX", "ZS3_DACH_MAX_0395", 2]]
@@ -831,6 +835,7 @@ func zs_drehknopf(nr: int) -> void:
 	var d: Dictionary = ZS_DREHKNOPF[nr]
 	if not Zustand.ist("ZS%d_GEPACKT" % nr):
 		await _zeilen(d.tasche)
+		await _reste_in_die_fundkiste()
 		await Spiel.reisetasche_packen(nr)
 		Zustand.setze("ZS%d_GEPACKT" % nr)
 		await _zeilen(d.abschied)
@@ -841,6 +846,62 @@ func zs_drehknopf(nr: int) -> void:
 		await Spiel.welt_beginnen(d.welt)
 	else:
 		Spiel.ausbau_ende(d.ende)
+
+
+## R5-W2-36, R5-W1-26 (Sebastian, 03.12.2026): Reste der Welt, die nicht mitreisen (Startpass,
+## Messbecher, leerer Tarifvertrag …), verschwinden nicht still. Zu Opas Satz „Was nicht mitkommt,
+## kommt in die Fundkiste“ legt Max sie sichtbar hinein; ein paar liegen danach obenauf.
+func _reste_in_die_fundkiste() -> void:
+	var reste: Array[String] = []
+	for sn: String in C.Max.inventory.keys():
+		if sn in CQReisetasche.PFLICHT or sn == CQReisetasche.TASCHE_SELBST or sn == Spiel.PIXEL_FELD \
+				or Bauplan.gegenstand(sn).get("reist_mit", false):
+			continue
+		reste.append(sn)
+	if reste.is_empty():
+		return
+	var kiste := get_hotspot("Fundkiste")
+	if not Spiel.testmodus and C.player == C.Max and is_instance_valid(kiste):
+		await C.Max.laufen_zu(FUNDKISTE_GEHE)
+		C.Max.schauen_zu(kiste.global_position.x)
+		await Spiel.max_geste("benutzen")
+	for sn in reste:
+		await Spiel.abgeben(sn)
+	Klang.geraeusch("inventar")
+	var oben: Array = Zustand.wert("FUNDKISTE_OBENAUF", [])
+	oben = (reste + oben).slice(0, 3)
+	Zustand.setze_wert("FUNDKISTE_OBENAUF", oben)
+	_fundkiste_obenauf()
+
+
+## Gehe-Punkt der Fundkiste (tools/layout/prolog.yaml, dachboden.hotspots.fundkiste)
+const FUNDKISTE_GEHE := Vector2(255, 258)
+## Oberkante der Kiste im Bild (Rechteck 152, 207, 70 × 48)
+const FUNDKISTE_OBEN: Array[Vector2] = [Vector2(166, 206), Vector2(187, 204), Vector2(208, 206)]
+
+
+func _fundkiste_obenauf() -> void:
+	var alt := get_node_or_null("FundkisteObenauf")
+	if alt:
+		alt.free()
+	var oben: Array = Zustand.wert("FUNDKISTE_OBENAUF", [])
+	if oben.is_empty() or not (zwischenspiel() > 0 or Zustand.ist("FINALE")):
+		return
+	var knoten := Node2D.new()
+	knoten.name = "FundkisteObenauf"
+	add_child(knoten)
+	for i in oben.size():
+		var gegenstand: PopochiuInventoryItem = I.get_item_instance(str(oben[i]))
+		if not is_instance_valid(gegenstand) or gegenstand.texture == null:
+			continue
+		var bild := Sprite2D.new()
+		bild.texture = gegenstand.texture
+		bild.scale = Vector2(0.5, 0.5)
+		bild.offset = Vector2(0, -bild.texture.get_height() / 2.0)
+		bild.position = FUNDKISTE_OBEN[i]
+		bild.rotation_degrees = [-12.0, 6.0, 15.0][i]
+		bild.z_index = 1
+		knoten.add_child(bild)
 
 
 func _zeilen(zeilen: Array) -> void:
