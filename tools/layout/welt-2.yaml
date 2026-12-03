@@ -296,6 +296,9 @@ startbuero:
     start: [110, 250]
     von_agora: [110, 250]
     hermes: [220, 290]
+  figur_skala:                 # Beamte stehen hinten hinter dem Schalter, waren größer als Max vorn (R5-W2-15): etwa 15 % unter der Tiefe dort
+    beamter_1: 0.68
+    beamter_2: 0.68
   figuren:
     beamter_1: [255, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
     beamter_2: [392, 214]          # hinter dem rechten Schalter
@@ -415,6 +418,8 @@ werkstatt:
   marker:
     start: [600, 330]
     von_hafen_syrakus: [600, 330]
+  figur_skala:                 # Hieron war rund 206 px hoch, Max daneben rund 160 (R5-W2-23); jetzt etwa 170
+    hieron: 0.8
   figuren:
     archimedes: [300, 300]
     hieron: [110, 345]   # vorn links an der Wanne, nicht im Durchgang zur Tür (Review 17.11., W2-41)             # rechts, damit der Wurfhebel unter dem Fenster frei bleibt

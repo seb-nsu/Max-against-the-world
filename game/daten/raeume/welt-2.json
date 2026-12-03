@@ -3039,6 +3039,10 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "beamter_1": 0.68,
+    "beamter_2": 0.68
+   },
    "vordergrund": {
     "schalter_links": {
      "bild": "res://grafik/props/schalter_links_vorn.png",
@@ -4395,6 +4399,9 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "hieron": 0.8
+   },
    "vordergrund": {
     "wurfhebel": {
      "bild": "res://grafik/props/wurfhebel.png",
