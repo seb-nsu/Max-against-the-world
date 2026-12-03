@@ -386,6 +386,8 @@ P0_DACH_MAX_0210,Pixel's lying on the power cable. He's unerringly picked the wa
 P0_DACH_MAX_0212,"Pixel's sitting on the workbench, digesting. He does it with an astonishing amount of dignity."
 P0_DACH_MAX_0213,He's purring in his sleep. Or growling. With Pixel I've never been able to hear the difference.
 P0_DACH_MAX_0220,"I can't lift him. He weighs about as much as a full moving box, and he's holding on to the cable."
+P0_DACH_MAX_0222,"I pull again. He gets heavier while I do it. I think he does that on purpose."
+P0_DACH_MAX_0224,"Pulling won't do it. Pixel only gets up for one thing, and it smells of fish."
 P0_DACH_MAX_0240,"Grandpa's toolbox: screwdrivers, wire and a roll of peppermints. Grandpa has a system all of his own."
 P0_DACH_MAX_0245,"Under the wire there's a note: ""Tools for emergencies. And for Pixel."" I think that means the same thing."
 P0_DACH_MAX_0260,"There's a crank tin opener lying on the workbench, between half a toothbrush and half an umbrella. At least this one is whole."
@@ -521,6 +523,7 @@ P0_DACH_OPA_0860,"Good luck! And bring the egg back in one piece! And don't read
 P0_DACH_OPA_1140,Don't turn the dial before there's a picture! The ad break is for the way back.
 P0_DACH_OPA_1140_2,Five seconds of adverts and you're back here. Nobody knows why.
 P0_DACH_OPA_1160,"Not for me, thanks. I've already had tea. Some time this week."
+P0_DACH_OPA_1165,"That's for Pixel. If I eat his food, he'll sleep on my face next week."
 P0_DACH_OPA_1320,"A TV that sends you to wherever the programme is set. The ad break brings you back, and please don't ask me why."
 P0_DACH_OPA_1324,"With arguments. He understands exactly one, and I always keep some in the house for emergencies."
 P0_DACH_OPA_1324_2,"Emergency rations, lad. In the boxes under the stairs, where else."
@@ -662,6 +665,7 @@ P0_TREP_MAX_0180,"I'm not opening any. When Grandpa puts something under the sta
 P0_TREP_MAX_0185,"I nudged one, and something inside said ""Hello"". I'm just going to keep walking like normal."
 P0_TREP_MAX_0190,"There's a tin of tuna poking out of the open box, and it's not even out of date."
 P0_TREP_MAX_0190_2,Grandpa stockpiles rations for the end of the world. So probably for today.
+P0_TREP_MAX_0195,"Grandpa's emergency rations. The apocalypse will have to manage without tuna today."
 P0_TREP_OPA_0126,Hands off the umbrella!
 P0_WOHN_MAX_0002,"I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"So everything at his place works a bit differently, and most of it doesn't work at all."

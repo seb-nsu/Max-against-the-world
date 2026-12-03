@@ -260,8 +260,8 @@ func blasen(zeile: String) -> Array[String]:
 ## NAR-Zeilen sind Regie ohne Text: es gibt nur eine kurze Pause für die Animation.
 ## Mit der Zeile beginnen ihre Geräusche (Klang.zeilen_klang), ihr Wackeln (CQEffekte) und ihre
 ## Geste (CQGestenEinsatz.ZEILE: vor, mit oder statt der Redebewegung).
-func sagen(kuerzel: String, zeile: String) -> void:
-	if tr(zeile) == zeile:
+func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
+	if tr(zeile) == zeile and not freier_text:
 		push_error("Zeile %s fehlt in texte.csv" % zeile)
 	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)

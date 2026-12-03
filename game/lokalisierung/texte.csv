@@ -54,6 +54,7 @@ UI_NB_FAEHRE_1,"Was wächst, gärt oder verwittert, reist mit der Zeit.","Whatev
 UI_NB_FAEHRE_2,"Was du selbst pflückst, bleibt.",What you pick yourself stays as it is.
 UI_NB_FAEHRE_3,Der Rest ist der Zeit egal.,Time doesn't care about the rest.
 UI_NB_PASSWORT,Passwort-Teile,Password pieces
+UI_AUSGANG_ANSEHEN,Da geht's lang: {ziel}.,That way: {ziel}.
 UI_NB_PW_MO,Mo (Zeldina),Mo (Zeldina)
 UI_NB_PW_KNUDDEL,Mo-Knuddel (Zeugnis),Mo-Cuddles (school report)
 UI_NB_PW_PUDDI,Knuddel-Puddi (Goblin-Lied),Cuddles-Pudding (goblin song)
@@ -1109,6 +1110,7 @@ P0_TREP_MAX_0180,"Ich mach keine auf. Was Opa unter die Treppe stellt, hat meist
 P0_TREP_MAX_0185,"Ich hab gegen eine gestupst, und drinnen hat etwas „Hallo“ gesagt. Ich geh jetzt einfach ganz normal weiter.","I nudged one, and something inside said ""Hello"". I'm just going to keep walking like normal."
 P0_TREP_MAX_0190,"Aus dem offenen Karton guckt eine Dose Thunfisch, und sie ist nicht mal abgelaufen.","There's a tin of tuna poking out of the open box, and it's not even out of date."
 P0_TREP_MAX_0190_2,Opa hortet Notproviant für den Weltuntergang. Also vermutlich für heute.,Grandpa stockpiles rations for the end of the world. So probably for today.
+P0_TREP_MAX_0195,Opas Notproviant. Der Weltuntergang muss heute ohne Thunfisch auskommen.,Grandpa's emergency rations. The apocalypse will have to manage without tuna today.
 P0_DACH_OPA_0010,"Max! Da bist du ja endlich! Die Menschheit steht am Abgrund, und du kommst in Socken!","Max! There you are at last! Humanity stands at the abyss, and you turn up in socks!"
 P0_DACH_MAX_0020,"Hi, Opa. Ich bin wegen des Passworts hier, nur damit das von Anfang an klar ist.","Hi, Grandpa. I'm here for the password, just so that's clear from the start."
 P0_DACH_OPA_0030,"Passwörter sind was für Leute, die eine Zukunft haben. Und so, wie es gerade aussieht, haben wir vielleicht keine mehr.","Passwords are for people with a future. And the way things look right now, we might not have one any more."
@@ -1174,6 +1176,8 @@ P0_DACH_MAX_0213,Er schnurrt im Schlaf. Oder er knurrt. Bei Pixel hab ich den Un
 P0_DACH_PIX_0215,"Wenn du mich noch einmal so ansiehst, fange ich an zu schnurren.","If you look at me like that one more time, I shall begin to purr."
 P0_DACH_PIX_0215_2,Das ist eine Drohung.,That is a threat.
 P0_DACH_MAX_0220,"Ich krieg ihn nicht hoch. Er wiegt ungefähr so viel wie ein voller Umzugskarton, und er hält sich am Kabel fest.","I can't lift him. He weighs about as much as a full moving box, and he's holding on to the cable."
+P0_DACH_MAX_0222,"Ich zieh noch mal. Er wird dabei schwerer. Ich glaube, das macht er absichtlich.",I pull again. He gets heavier while I do it. I think he does that on purpose.
+P0_DACH_MAX_0224,"Mit Ziehen wird das nichts. Pixel steht nur für eine Sache auf, und die riecht nach Fisch.","Pulling won't do it. Pixel only gets up for one thing, and it smells of fish."
 P0_DACH_OPA_0230,Den kriegst du so nicht weg. Der Kater schläft wie ein Stein. Wie ein sehr beleidigter Stein.,You won't shift him like that. That cat sleeps like a rock. Like a very offended rock.
 P0_DACH_MAX_0240,"Opas Werkzeugkiste: Schraubenzieher, Draht und eine Rolle Pfefferminz. Opa hat ein ganz eigenes System.","Grandpa's toolbox: screwdrivers, wire and a roll of peppermints. Grandpa has a system all of his own."
 P0_DACH_MAX_0245,"Unter dem Draht liegt ein Zettel: „Werkzeug für Notfälle. Und für Pixel.“ Ich glaube, das meint dasselbe.","Under the wire there's a note: ""Tools for emergencies. And for Pixel."" I think that means the same thing."
@@ -1321,6 +1325,7 @@ P0_DACH_OPA_1140,"Nicht am Knopf drehen, bevor das Bild da ist! Der Werbeblock i
 P0_DACH_OPA_1140_2,"Fünf Sekunden Werbung, und schon bist du wieder hier. Keiner weiß, warum.",Five seconds of adverts and you're back here. Nobody knows why.
 P0_DACH_MAX_1150,"Erst Strom, dann Empfang. Und für Strom muss der Kater vom Kabel.","Power first, then reception. And for power, the cat has to get off the cable."
 P0_DACH_OPA_1160,"Für mich nicht, danke. Ich hatte schon Tee. Irgendwann diese Woche.","Not for me, thanks. I've already had tea. Some time this week."
+P0_DACH_OPA_1165,"Die ist für Pixel. Wenn ich ihm das Futter wegesse, schläft er nächste Woche auf meinem Gesicht.","That's for Pixel. If I eat his food, he'll sleep on my face next week."
 P0_DACH_PIX_1170,"Ich schlafe, und zwar genau so lange, bis angerichtet ist. In Porzellan.","I am asleep, and I shall stay asleep exactly until dinner is served. In china."
 P0_DACH_MAX_1180,Eine Tasse kalter Tee macht auf Pixel keinen Eindruck. Auf mich ehrlich gesagt auch nicht.,"A cup of cold tea doesn't impress Pixel. Doesn't impress me either, to be honest."
 P0_WOHN_OPA_1210,"Max! Bist du noch da, oder bist du schon eingeschlafen?","Max! Are you still there, or have you fallen asleep already?"

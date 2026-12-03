@@ -143,7 +143,10 @@ func _durchlauf() -> void:
 	var pixel: PopochiuCharacter = _c().get_character("Pixel")
 	await pixel.on_click()
 	await pixel.on_click()
-	_pruefe(_gesagt("P0_DACH_MAX_0220") and _gesagt("P0_DACH_OPA_0230"), "Pixel wecken 0220, Opa 0230")
+	_pruefe(_gesagt("P0_DACH_MAX_0220") and _gesagt("P0_DACH_MAX_0222") and _gesagt("P0_DACH_OPA_0230"),
+		"Pixel wecken 0220, 0222 (R5-P-14), Opa 0230")
+	await pixel.on_click()
+	_pruefe(_gesagt("P0_DACH_MAX_0224"), "Pixel wecken, dritter Versuch: Hinweis aufs Futter (0224)")
 
 	# Gegenstände nehmen: Dosenöffner hängt an der Werkbank, die Dose liegt im Karton unter der Treppe
 	await _nehmen("Dosenoeffner", "P0_DACH_MAX_0260")
@@ -156,6 +159,11 @@ func _durchlauf() -> void:
 	_pruefe(_gesagt("P0_DACH_MAX_1020"), "Bodenluke vor P1 sagt 1020")
 	_pruefe(_raum_name() == "Treppenhaus", "Bodenluke vor P1 führt ins Treppenhaus")
 	_pruefe(_raum().get_prop("Thunfischdose").visible, "Thunfischdose liegt im Karton unter der Treppe (Treppenhaus)")
+	# GD-P-06: Ausgang ansehen nennt das Ziel (GD-P-03)
+	_protokoll_leeren()
+	await _hotspot("AusgangDachboden").on_right_click()
+	_pruefe(_spiel().protokoll.any(func(b): return b.contains("Dachboden") or b.contains("Attic")),
+		"Ausgang ansehen nennt das Ziel (GD-P-03): %s" % [_spiel().protokoll])
 	await _nehmen("Thunfischdose", "P0_TREP_MAX_0190")
 	_pruefe(not _raum().get_prop("Thunfischdose").visible, "Prop Thunfischdose weg")
 	await _rundreise("Treppenhaus, Thunfischdose genommen")
@@ -198,7 +206,7 @@ func _durchlauf() -> void:
 	_pruefe(pixel.position == pixel_schlafplatz and not H.pfote_aktiv(), "Pixel schläft weiter, Pfote bleibt aus")
 	_pruefe(_raum().get_prop("ZappOMat").current_frame == 0, "Zapp-O-Mat bleibt aus, solange Pixel schläft")
 	await _ansehen_item("Thunfischdose", "P0_INV_MAX_0016")
-	await _benutze("Thunfischdose", _c().get_character("Opa"), "P0_DACH_OPA_1160")
+	await _benutze("Thunfischdose", _c().get_character("Opa"), "P0_DACH_OPA_1165")
 	# Dosenöffner noch einmal auf die offene Dose: Ersatzzeile
 	vorher_n = _spiel().protokoll.size()
 	await _item("Thunfischdose").on_item_used(_item("Dosenoeffner"))

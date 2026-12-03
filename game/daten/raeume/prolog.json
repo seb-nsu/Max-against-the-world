@@ -2645,7 +2645,17 @@
    "ansehen": [],
    "pixel_auf": [],
    "pixel_redet": [],
-   "gegenstand_auf": [],
+   "gegenstand_auf": [
+    {
+     "zeile": "P0_DACH_OPA_1160",
+     "sprecher": "OPA",
+     "blasen": [
+      "P0_DACH_OPA_1160"
+     ],
+     "gegenstand": "teetasse",
+     "raum": "dachboden"
+    }
+   ],
    "benutzen": []
   }
  ],

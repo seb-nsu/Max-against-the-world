@@ -134,7 +134,8 @@ func _on_click() -> void:
 	await Spiel.hingehen(self)
 	var n: int = int(Zustand.wert("P0_PIXEL_WECKVERSUCHE", 0)) + 1
 	Zustand.setze_wert("P0_PIXEL_WECKVERSUCHE", n)
-	await Spiel.sagen("MAX", "P0_DACH_MAX_0220")
+	# R5-P-14 (Sebastian, 03.12.2026): jeder Versuch eine eigene Zeile, der dritte zeigt aufs Futter
+	await Spiel.sagen("MAX", ["P0_DACH_MAX_0220", "P0_DACH_MAX_0222", "P0_DACH_MAX_0224"][clampi(n - 1, 0, 2)])
 	if n == 2:
 		await Spiel.sagen("OPA", "P0_DACH_OPA_0230")
 

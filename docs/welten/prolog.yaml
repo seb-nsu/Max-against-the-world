@@ -7,6 +7,7 @@ weitere_schalter:             # Hilfsschalter und -werte ohne eigenes Rätsel (0
   - P0_SCHNEE_GESEHEN         # erstes Ansehen des rauschenden Zapp-O-Mat gespielt (0420–0440)
   - P0_PIXEL_WECKVERSUCHE     # Wert: Zahl der Weckversuche vor P1 (Opa kommentiert beim zweiten)
   - P0_DRAHTKLEIDERBUEGEL     # Wert: gerade oder antenne
+  - P0_LAMPENZETTEL          # Max hat den Zettel an der Stehlampe beim Benutzen vorgelesen (GD-P-04)
   - P0_DOSE_OFFEN             # Max hat die Thunfischdose geöffnet (0280); Pixel wacht erst auf, wenn er sie ihm hinhält
   - P0_PIXEL_GEWECKT          # Pixel hat an der offenen Dose gerochen und sie abgelehnt (0285–0366); er will Porzellan
   - P0_AUFTRAG_2             # Opas Auftrag Teil 2 gespielt (0070–0130, nach P1; Szene geteilt, AP-09)

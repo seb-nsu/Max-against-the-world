@@ -108,6 +108,7 @@ Durchgang zwischen Wohnzimmer und Dachboden, mehrere Ansehen-Objekte und die Tre
 | P0\_TREP\_MAX\_0180 | Max | Ich mach keine auf. Was Opa unter die Treppe stellt, hat meistens einen guten Grund, da zu bleiben. | Benutzen: Kisten |
 | P0\_TREP\_MAX\_0185 | Max | Ich hab gegen eine gestupst, und drinnen hat etwas „Hallo“ gesagt. Ich geh jetzt einfach ganz normal weiter. | Benutzen: Kisten, zweites Mal |
 | P0\_TREP\_MAX\_0190 | Max | Aus dem offenen Karton guckt eine Dose Thunfisch, und sie ist nicht mal abgelaufen. // Opa hortet Notproviant für den Weltuntergang. Also vermutlich für heute. | Nehmen: Thunfischdose |
+| P0\_TREP\_MAX\_0195 | Max | Opas Notproviant. Der Weltuntergang muss heute ohne Thunfisch auskommen. | statt 0190, wenn die Dose schon angesehen ist (prop_thunfischdose.gd) |
 
 ## 2. Dachboden: Opas Auftrag
 
@@ -183,6 +184,8 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | P0\_DACH\_MAX\_0213 | Max | Er schnurrt im Schlaf. Oder er knurrt. Bei Pixel hab ich den Unterschied noch nie gehört. | Ansehen: Pixel, zweites Mal; vor P1 |
 | P0\_DACH\_PIX\_0215 | Pixel | Wenn du mich noch einmal so ansiehst, fange ich an zu schnurren. // Das ist eine Drohung. | Ansehen: Pixel, zweites Mal; nach P1 |
 | P0\_DACH\_MAX\_0220 | Max | Ich krieg ihn nicht hoch. Er wiegt ungefähr so viel wie ein voller Umzugskarton, und er hält sich am Kabel fest. | Benutzen: Pixel |
+| P0\_DACH\_MAX\_0222 | Max | Ich zieh noch mal. Er wird dabei schwerer. Ich glaube, das macht er absichtlich. | Pixel wecken, zweiter Versuch (character_pixel.gd) |
+| P0\_DACH\_MAX\_0224 | Max | Mit Ziehen wird das nichts. Pixel steht nur für eine Sache auf, und die riecht nach Fisch. | Pixel wecken, dritter Versuch (character_pixel.gd) |
 | P0\_DACH\_OPA\_0230 | Opa | Den kriegst du so nicht weg. Der Kater schläft wie ein Stein. Wie ein sehr beleidigter Stein. | nach zwei Versuchen |
 | P0\_DACH\_MAX\_0240 | Max | Opas Werkzeugkiste: Schraubenzieher, Draht und eine Rolle Pfefferminz. Opa hat ein ganz eigenes System. | Ansehen: Werkzeugkiste |
 | P0\_DACH\_MAX\_0245 | Max | Unter dem Draht liegt ein Zettel: „Werkzeug für Notfälle. Und für Pixel.“ Ich glaube, das meint dasselbe. | Ansehen: Werkzeugkiste, zweites Mal |
@@ -350,7 +353,8 @@ Linksklick auf Deko-Objekte: eigene Zeilen statt Ersatzzeilen, ohne Fehler-Jingl
 | P0\_DACH\_MAX\_1130 | Max | Der Dosenöffner passt nicht in den Fernseher. Ich hab's ausprobiert, damit du es nicht musst. | Dosenöffner auf Zapp-O-Mat |
 | P0\_DACH\_OPA\_1140 | Opa | Nicht am Knopf drehen, bevor das Bild da ist! Der Werbeblock ist für den Rückweg. // Fünf Sekunden Werbung, und schon bist du wieder hier. Keiner weiß, warum. | Drehknopf vor P2 |
 | P0\_DACH\_MAX\_1150 | Max | Erst Strom, dann Empfang. Und für Strom muss der Kater vom Kabel. | Drahtkleiderbügel oder Antenne auf Zapp-O-Mat vor P1 |
-| P0\_DACH\_OPA\_1160 | Opa | Für mich nicht, danke. Ich hatte schon Tee. Irgendwann diese Woche. | Offene Thunfischdose auf Opa |
+| P0\_DACH\_OPA\_1160 | Opa | Für mich nicht, danke. Ich hatte schon Tee. Irgendwann diese Woche. | Teetasse auf Opa |
+| P0\_DACH\_OPA\_1165 | Opa | Die ist für Pixel. Wenn ich ihm das Futter wegesse, schläft er nächste Woche auf meinem Gesicht. | Offene Thunfischdose auf Opa, vor P1 |
 | P0\_DACH\_PIX\_1170 | Pixel | Ich schlafe, und zwar genau so lange, bis angerichtet ist. In Porzellan. | Offene Thunfischdose auf Pixel; nach dem Wecken |
 | P0\_DACH\_MAX\_1180 | Max | Eine Tasse kalter Tee macht auf Pixel keinen Eindruck. Auf mich ehrlich gesagt auch nicht. | Teetasse mit kaltem Tee auf Pixel |
 
