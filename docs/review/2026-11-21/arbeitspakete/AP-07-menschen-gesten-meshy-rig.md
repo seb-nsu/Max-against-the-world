@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | groß, in Teilen (je Animation 1 bis 3 h) |
@@ -40,6 +40,22 @@
 5. Hausmeister (Modell 08/15) Abgang: Gang 6 bis 8 Bilder (schwere Roboterschritte) oder sichtbares Rollen (R5-AN-65). Den Weg hinter Max legt [AP-12](AP-12-regie-welt-3.md).
 6. Ohne eigene ID aus der Rangliste: Max `gehen_vorn`/`gehen_hinten` 8 Bilder (Rang 12, alt A-05), 13 Welt-3-Gesten mit 2 bis 3 Bildern je 1 bis 2 Zwischenbilder (Rang 15), Waldemar `musical` 8 bis 12 Bilder aus einem Tanzclip (Rang 10) und `fussbad` (Rang 16), Max Hinknien zur Katze (Clip `Kneel_on_One_Knee_and_Stand`, Bedarf B9), Opa Zeige-Geste und `geben` (Kandidaten Prolog).
 7. Zuerst eine Liste mit Reihenfolge und Credits je Zeile machen und Sebastian freigeben lassen; dann in kleinen PRs (je drei bis fünf Animationen).
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **Goblin 1 `pickel` (Punkt 3, R5-AN-08):** neu aus einem Gemini-Posenbogen (im Chat aus Stand-Bild und alter
+  Pickel-Pose, Magenta, vier Posen; `E:/Game Engine/Grafiken/assets/bewegungen/goblin_1_pickel_posen_v01.png`).
+  Drei Posen eingebaut: Pickel auf der Schulter, Ausholen, Schlag in die Hocke; Folge 4× Schulter, Ausholen,
+  4× Schlag, Ausholen bei 120 ms. Die vierte Pose (über dem Kopf) ist verzeichnet und bleibt draußen.
+  Gleicher Maßstab wie der Stand (115 px), Stiefel auf der Linie des Stands. Werkzeug:
+  `tools/grafik_w1/goblin_1_pickel.py`; die zwei alten Bilder sind aus dem Sheet entfernt.
+  Kosten: 1 Gemini-Bild (etwa 0,04 $), keine Meshy-Credits. Belege: `prio1/ap07_goblin1_pickel.gif`,
+  `prio1/ap07_goblin1_pickel_raum.gif`.
+- **Hausmeister-Abgang (Punkt 5):** Weg hinter Max ist in AP-12 gelegt; eigener Gang fehlt noch.
+
+Offen: Punkte 1, 2, 4, 6 und der Hausmeister-Gang. Sie brauchen Meshy-Clips und das Lauf-Rig auf dem PC
+(Blender), das in der Cloud nicht läuft. Goblin 1: Die neuen Bilder sind etwas schmaler als der Stand und die
+Stiefel dunkler; beim Aseprite-Durchgang angleichen.
 
 ## Zulieferungen
 

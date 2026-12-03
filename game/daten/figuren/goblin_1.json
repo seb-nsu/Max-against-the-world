@@ -24,21 +24,25 @@
    "schritt_px": 24
   },
   "pickel": {
-   "von": 16,
-   "bilder": 2,
-   "ms": 140,
+   "von": 28,
+   "bilder": 3,
+   "ms": 120,
    "schleife": true,
    "folge": [
     0,
     0,
     0,
+    0,
     1,
-    1,
+    2,
+    2,
+    2,
+    2,
     1
    ]
   },
   "talk": {
-   "von": 24,
+   "von": 22,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -66,13 +70,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 18,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 18,
+   "von": 16,
    "bilder": 2,
    "ms": 110,
    "schleife": true,
