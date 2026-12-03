@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | PR offen (#52): Code-Teil fertig, Mund von Hand für 18 Figuren, Redegesten für 31 Figuren; 13 Münder und Feinschliff im Aseprite-Durchgang |
-| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
+| **Status** | Teil erledigt (PR #52 gemergt); Rest wartet auf den Aseprite-Durchgang: 14 Münder, Feinschliff, Gollo, Stufe 1 mit der Vertonung |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | mittel (1 bis 2 Tage) |

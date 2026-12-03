@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR) |
-| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
+| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge braucht Text |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | groß (3 bis 4 Tage) |

@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #54) |
-| **Thread / PR** | – |
+| **Status** | Teil erledigt (Sicherheitsnetz, PR #54 offen); Rest braucht Sebastians Entscheidungen zu Welt 4 |
+| **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) |
 | **Aufwand** | mittel |

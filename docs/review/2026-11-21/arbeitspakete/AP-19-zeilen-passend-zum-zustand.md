@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #54) |
-| **Thread / PR** | – |
+| **Status** | Teil erledigt (Teil 1, PR #54 offen); Rest braucht eigene Zeilen |
+| **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |
 | **Aufwand** | mittel bis groß (viele kleine Stellen) |

@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | PR offen (#52); Sebastian richtet die geplante Aufgabe für die Sicherung ein |
-| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 |
+| **Status** | erledigt (PR #52 gemergt); Sicherung als geplante Aufgabe richtet Sebastian ein |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | klein bis mittel (2 bis 4 h, davon 1 h mit Sebastian am PC) |

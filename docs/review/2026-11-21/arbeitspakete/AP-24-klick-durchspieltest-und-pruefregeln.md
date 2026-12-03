@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest offen: Klick-Durchspieltest, Anfangsstände, Gespräche in Tests |
+| **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |
 | **Aufwand** | groß (2 bis 4 Tage) |

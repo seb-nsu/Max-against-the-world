@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | offen; wartet auf Bilder oder Meshy (Kosten) |
+| **Thread / PR** | – (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel bis groß |

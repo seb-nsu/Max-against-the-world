@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | Teil erledigt (PR #52 gemergt); Rest wartet auf Meshy-Clips und Lauf-Rig am PC |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | groß, in Teilen (je Animation 1 bis 3 h) |

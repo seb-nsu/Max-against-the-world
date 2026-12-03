@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #54) |
-| **Thread / PR** | – |
+| **Status** | Teil erledigt (PR #54 offen); Rest braucht Freigaben (Audio-Doku, Lessons, alte Zweige) |
+| **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | laufend |
 | **Aufwand** | klein je Punkt |

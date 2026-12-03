@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Punkte 4 und 5 im PR #52) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | Teil erledigt (Punkte 4 und 5, PR #52 gemergt); Rest braucht Texte im Bild und eine Stilentscheidung |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel |

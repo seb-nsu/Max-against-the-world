@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | offen; Textrunde, wartet auf Sebastian |
+| **Thread / PR** | – (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 6 |
 | **Aufwand** | mittel |

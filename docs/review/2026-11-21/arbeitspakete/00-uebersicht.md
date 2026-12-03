@@ -17,6 +17,8 @@ Grundlage ist der [Bericht](../bericht.md) (gemergt mit PR #50, Commit `c741a512
 
 ## Reihenfolge
 
+**Stand 3.12. früh:** PR #52 (Prio 1 und erste Teile von Prio 2) und PR #48 (Welt 4) sind gemergt, PR #54 (restliche Software- und Grafikteile aus AP-15 bis AP-25, ohne Texte) ist offen. Was noch fehlt, hängt fast überall an Texten, Bildern, Meshy-Läufen am PC oder einer Entscheidung von Sebastian; der Status je Paket nennt es.
+
 **Stand 2.12.:** Sebastian hat entschieden, dass ein Thread („Prio-1-Animationen und Grafik umsetzen“) alle Prio-1-Pakete AP-00 bis AP-14 nacheinander umsetzt. Welt-4-Bilder und der Vierbeiner-Weg über den Gepard bleiben im Welt-4-Thread (PR #48). Die Stränge unten geben weiter die Reihenfolge vor.
 
 Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads gleichzeitig, weil Sebastian die Bilder liefert und abnimmt. Deshalb sind die Prio-1-Pakete in drei Stränge geordnet. Ein Strang ist ein Thread, der seine Pakete nacheinander abarbeitet. Pakete, die dieselben Dateien ändern, liegen im selben Strang.
@@ -44,37 +46,37 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | PR offen |
-| [AP-01](AP-01-pixel-ein-kater.md) | Pixel: ein Kater statt zwei (Reden, Ruhe, Gesten aus einer Zeichnung) | 1 | 3 | 0 | 0 € | PR offen |
-| [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | PR offen (Mund von Hand: 18 Figuren) |
-| [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | PR offen |
-| [AP-04](AP-04-figurenposition-abgleichen.md) | Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete) | 1 (klein, vor AP-09 bis AP-12) | 9 | **2** | 0 € | PR offen |
-| [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | in Arbeit (Teil 1 in PR #52) |
-| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | offen |
-| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | in Arbeit (Teil 1 im PR #52) |
-| [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | offen |
-| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | in Arbeit (Teil 1 und 2 in PR #52) |
-| [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | in Arbeit (Teil 1 und 2 in PR #52) |
-| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | in Arbeit (Teil 1 in PR #52) |
-| [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | in Arbeit (Teil 1 in PR #52) |
-| [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | in Arbeit (2 kleine Punkte im PR #52) |
-| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | in Arbeit (Punkte 4, 5 im PR #52) |
+| [AP-00](AP-00-werkzeuge-vom-pc.md) | Animations-Werkzeuge vom PC ins Repo, Originale sichern | 1 | 3 | 0 | 0 € | erledigt (PR #52 gemergt); Sicherung als geplante Aufgabe richtet Sebastian ein |
+| [AP-01](AP-01-pixel-ein-kater.md) | Pixel: ein Kater statt zwei (Reden, Ruhe, Gesten aus einer Zeichnung) | 1 | 3 | 0 | 0 € | erledigt (PR #52 gemergt) |
+| [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | Teil erledigt (PR #52 gemergt); Rest wartet auf den Aseprite-Durchgang: 14 Münder, Feinschliff, Gollo, Stufe 1 mit der Vertonung |
+| [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | erledigt (PR #52 gemergt) |
+| [AP-04](AP-04-figurenposition-abgleichen.md) | Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete) | 1 (klein, vor AP-09 bis AP-12) | 9 | **2** | 0 € | erledigt (PR #52 gemergt) |
+| [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | Teil erledigt (PR #52 gemergt); Rest offen: XXL-Ziege, Kern, Verhör/Anklage aus der Ferne, Gehe-Punkte im Layout |
+| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | offen; wartet auf Meshy-Läufe über Sebastians PC |
+| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | Teil erledigt (PR #52 gemergt); Rest wartet auf Meshy-Clips und Lauf-Rig am PC |
+| [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | offen; wartet auf Bilder oder Meshy (Kosten) |
+| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder: Werbeblock, Pixel niest, Hinknien/Fressen (AP-06/07) |
+| [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder und Gänge (Zauberstab, Auftritte, Minka) und einen Platz für Toadi |
+| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge braucht Text |
+| [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Positionen in der R13-Szene; Abschied kürzen braucht Text |
+| [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | Teil erledigt (2 Punkte, PR #52 gemergt); Rest wartet auf neue Bilder von Sebastian |
+| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, PR #52 gemergt); Rest braucht Texte im Bild und eine Stilentscheidung |
 
 ## Prio 2: alle weiteren Punkte
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
-| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
-| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | in Arbeit (Teil 1 im PR #54, Rest braucht Texte) |
-| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | in Arbeit (Mischen im PR #54, Rest braucht Texte) |
-| [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen |
-| [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen |
-| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | in Arbeit (Sicherheitsnetz im PR #54, Rest Entscheidungen) |
-| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
-| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | in Arbeit (Teil 1 im PR #54) |
+| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | fast erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Hauptmenü ohne Neustart bewusst nicht umgesetzt |
+| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest braucht Texte oder Rätselumbau |
+| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | fast erledigt (Teil 1 und 2, PR #52 gemergt); Telefonbuchseite braucht Zeilen |
+| [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt; Steckbrief auf Maklerin im PR #54); Rest braucht Texte (Ziele, Hinweise je Teilstand) |
+| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | Teil erledigt (Teil 1, PR #54 offen); Rest braucht eigene Zeilen |
+| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | Teil erledigt (Mischen, PR #54 offen); Rest braucht Texte und Rätselumbau |
+| [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
+| [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
+| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | Teil erledigt (Sicherheitsnetz, PR #54 offen); Rest braucht Sebastians Entscheidungen zu Welt 4 |
+| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest offen: Klick-Durchspieltest, Anfangsstände, Gespräche in Tests |
+| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | Teil erledigt (PR #54 offen); Rest braucht Freigaben (Audio-Doku, Lessons, alte Zweige) |
 
 ## Kosten
 
