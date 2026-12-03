@@ -3008,6 +3008,10 @@
      "nach": "W3_NACHT"
     }
    },
+   "licht": "#f2f6f0",
+   "licht_nach": {
+    "W3_NACHT": "#9eb0bc"
+   },
    "effekte": [
     {
      "art": "bild",
@@ -3103,7 +3107,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3125,7 +3130,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3147,7 +3153,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3876,6 +3883,7 @@
    },
    "tiefe": 0.72,
    "skala": 1.0,
+   "licht": "#f6f2e8",
    "effekte": [
     {
      "art": "flackern",
@@ -4581,6 +4589,7 @@
    "tiefe": 0.39,
    "skala": 1.0,
    "tiefe_oben_y": 200.0,
+   "licht": "#eef0f6",
    "effekte": [
     {
      "art": "bild",
@@ -5233,6 +5242,7 @@
    },
    "tiefe": 0.74,
    "skala": 1.0,
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -5689,6 +5699,7 @@
    },
    "tiefe": 0.74,
    "skala": 1.0,
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -6087,6 +6098,7 @@
      "schatten": false
     }
    },
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -6319,6 +6331,7 @@
    },
    "tiefe": 0.77,
    "skala": 1.0,
+   "licht": "#eceef6",
    "effekte": [
     {
      "art": "bild",

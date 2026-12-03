@@ -213,6 +213,9 @@ stadtstrasse:
   hintergrund: res://grafik/hintergruende/w3_bg_stadtstrasse_v02.png   # W3-R06, Panorama (Nachttisch als Vordergrundteil ausgeschnitten)
   hintergrund_nach:
     W3_NACHT: res://grafik/hintergruende/w3_bg_stadtstrasse_nacht_v02.png   # W3-R06b, eigenes Vollbild (Pixel stellt den Strom der Kapsel kurz ab)
+  licht: "#f2f6f0"             # Simulation bei Tag: kaum getönt, nur nicht reinweiß (W3-7, 03.12.)
+  licht_nach:
+    W3_NACHT: "#9eb0bc"          # Nacht nach Pixels Stromkasten: Figuren, Autos und Vögel nicht mehr taghell (W3-06)
   # Max geht über den Zebrastreifen bis vor die Glastür (y 247): dort gut 100 px (Sebastian, 20.11.)
   skala: 1.0
   tiefe: 0.565
@@ -227,9 +230,9 @@ stadtstrasse:
     - {art: bild, bild: res://grafik/ambiente/w3_glastuer_redet_v02.png, bilder: 4, pos: [1032, 206], fps: 8, spricht: TUR, sonst: W3_NACHT}   # W3-B34
     - {art: bild, bild: res://grafik/ambiente/w3_glastuer_redet_nacht_v02.png, bilder: 4, pos: [1035, 206], fps: 8, spricht: TUR, wenn: W3_NACHT}
     # W3-B54 Autos im Takt auf der Fahrbahn (y 262–298), drei Kopien, hinter den Figuren
-    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 1.0, pause: [0.5, 0.5]}
-    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 8.33, pause: [0.5, 0.5]}
-    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 15.67, pause: [0.5, 0.5]}
+    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 1.0, pause: [0.5, 0.5], licht: true}
+    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 8.33, pause: [0.5, 0.5], licht: true}
+    - {art: bild, bild: res://grafik/ambiente/w3_auto_im_takt.png, bilder: 4, weg: [[-170, 294], [1290, 294]], tempo: 60, fps: 11, start: 15.67, pause: [0.5, 0.5], licht: true}
     # Passanten im Gleichschritt auf dem Gehweg drüben, aus der Glastür nach links
     - {art: bild, bild: res://grafik/ambiente/w3_passant_gehen.png, bilder: 8, weg: [[980, 256], [-80, 256]], tempo: 30, fps: 10, skala: 0.62, start: 6.0, pause: [14, 14]}
     - {art: bild, bild: res://grafik/ambiente/w3_passant_gehen.png, bilder: 8, weg: [[1030, 256], [-30, 256]], tempo: 30, fps: 10, skala: 0.62, start: 6.0, pause: [14, 14]}
@@ -298,6 +301,7 @@ kueche_orakel:
   hintergrund: res://grafik/hintergruende/w3_bg_kueche_orakel_v02.png   # W3-R07 (drittes Glas ergänzt)
   hintergrund_nach:
     R4: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # W3-R07b, Sparschwein zerbrochen
+  licht: "#f6f2e8"             # Simulation, warmes Küchenlicht (unter der Bildschirm-Toleranz) (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.72                 # Hinterkante y 285 an der Wand
   effekte:
@@ -337,6 +341,7 @@ buero_50:
   alias: {akte: schmidts_akte, kaffeetasse_auf_klone: klone}
   farbe: '#9aa8b8'
   hintergrund: res://grafik/hintergruende/w3_bg_buero_50_v02.png   # W3-R08, Panorama (Entscheidung Sebastian: 1280 breit)
+  licht: "#eef0f6"             # Simulation, kaltes Büro-Neon (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.39                 # ab y 200 (hinten im Flur), damit Schmidt dort klein ist; im Vorraum (y 296) etwa 0,77
   tiefe_oben_y: 200
@@ -375,6 +380,7 @@ testkammer_1:
   hintergrund: res://grafik/hintergruende/w3_bg_testkammer_1_v02.png   # W3-R09
   hintergrund_nach:
     R9b: res://grafik/hintergruende/w3_bg_testkammer_1_offen_v02.png   # W3-R09b, Ausgangstür offen
+  licht: "#eceff6"             # Labor, klinisch kühl (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.74
   effekte:
@@ -412,6 +418,7 @@ testkammer_2:
   hintergrund_nach:
     R9c: res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png   # W3-R10b, Laser harmlos
     W3_LASER_MATT: res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png   # schon mit KAM2_NAR_0090 (R5-AN-71)
+  licht: "#eceff6"             # Labor (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.74
   effekte:
@@ -442,6 +449,7 @@ testkammer_3:
   hintergrund_nach:
     R9d: res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png   # W3-R11b, Tür offen
     W3_KAM3_TUER: res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png   # schon mit KAM3_NAR_0100 (R5-AN-71)
+  licht: "#eceff6"             # Labor (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.75
   effekte:
@@ -471,6 +479,7 @@ kern:
   hintergrund_nach:
     W3_ZELLE_KALT: res://grafik/hintergruende/w3_bg_kern_vereist_v02.png   # W3-R12b
     R11: res://grafik/hintergruende/w3_bg_kern_sockel_leer_v02.png          # W3-R12c, Zelle genommen
+  licht: "#eceef6"             # Labor (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.77
   effekte:

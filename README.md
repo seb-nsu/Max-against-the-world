@@ -69,6 +69,8 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 - `python3 tools/skript_export.py` erzeugt die Godot-Übersetzungsdatei `game/lokalisierung/texte.csv` sowie `export/skript-voll.csv` und `export/audio-zeilen.csv`.
 - `python3 tools/spieldaten.py` erzeugt `game/daten/` (Welt-Tabellen als JSON, Hinweis-Dateien der Hilfe-Pfote).
 - Frischer Checkout: Der allererste Godot-Import (`godot --headless --path game --import`) meldet „Failed to create an autoload … not compiling“ und fehlende Übersetzungsdateien. Das ist harmlos; ab dem zweiten Start ist die Ausgabe sauber.
+- `python3 tools/alles_pruefen.py` führt alle Prüfungen der CI aus (mit `--erzeugen` werden die erzeugten Dateien vorher neu geschrieben).
+- `python3 tools/ki_protokoll.py summe` zeigt die KI-Kosten je Freigabe und meldet ab 70 % der Grenze.
 - GitHub Actions (`.github/workflows/pruefen.yml`) führt alle Prüfungen bei jedem Push aus.
 - `tools/gemini_bild_mcp.py`: MCP-Server, der Bilder mit Gemini erzeugt und jeden Aufruf protokolliert (braucht `GEMINI_API_KEY`).
 - `python3 tools/export.py [Ordner]` fasst alles in sieben Dateien zusammen (Konzept, Grafik, Rätsel, Skript, Audio, Produktion, offene Punkte), Standardordner `export/`.
