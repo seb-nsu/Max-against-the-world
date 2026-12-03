@@ -47,6 +47,23 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 | R5-W3-12 | kosmetisch | Pixel kippt den Eimer aus 300 px Entfernung: Er bleibt am Schacht stehen (150, 320), der Eimer steht bei x 456–502 und liegt danach um. Ein zweiter Klick auf den … | [04-welt-3](../bericht/04-welt-3.md) |
 | R5-W3-17 | kosmetisch | Im Kern spielt alles vom Eingang aus: Max bleibt bei (120, 316) stehen, während er M.U.T.T.I. (455, 300) die drei Regeln vorhält, die Zelle „fast berührt“ … | [04-welt-3](../bericht/04-welt-3.md) |
 
+## Umsetzung Teil 4 (3.12. Tag, PR folgt)
+
+- **XXL-Ziege (GD-W1-10, Entscheidung Sebastian 3.12.: feste Randplätze, eine Ebene hinter Max):** eigener
+  Platz (Marker `xxl`) an der Hinterkante des Laufbereichs am Bildrand: Brücke rechts hinter dem Weg (592/207),
+  Dorfplatz links (45/298). Max steht davor; Schild, Brücke, Fußbad und der Schmiede-Eingang bleiben frei
+  (`welt_1.gd` `_platz`). Beleg: `prio1/ap05_xxl_ziege_randplaetze.png`.
+- **Kammer 3 (R5-W3-17):** Bernd bekommt einen Gesprächsplatz links vor ihm (`walk_to_point`); Max stellt sich
+  daneben statt hinein. Beleg: `prio1/ap05_kammer3_max_neben_bernd.png`.
+- **Kern, Verhör, Anklage, Übergaben (R5-W3-17, R5-W2-27a, R5-W2-49, R5-W3-03):** seit Teil 1 geht Max vor jeder
+  Regel und jedem Gegenstand auf eine Figur hin; im Kern nachgemessen (Max geht zu M.U.T.T.I. und zur Zelle).
+- **Thronsaal (GD-W2-10):** Sobek sucht als Gefolge einen Platz, an dem er vor keiner Figur liegt; der Partner
+  (Pixel oder Max) stellt sich nicht mehr in eine andere Figur, auch nicht in Tiere (`CQRaum.partner_platz`).
+  Beleg: `prio1/ap05_thronsaal_sobek_frei.png`.
+- **Pixel im Zauberwald (R5-W1-16):** nicht nachgestellt; beim Betreten stellt `partner_aufstellen` Pixel
+  neben Max.
+- Offen: Gehe-Punkte mit Blickrichtung im Layout als eigenes Feld (bisher `walk_to_point` in der Raumszene).
+
 ## Was zu tun ist
 
 1. Je ansprechbarer Figur ein Gehe-Punkt mit Abstand (mindestens eine Figurbreite) und Blickrichtung im Layout (`tools/layout/*.yaml`), Regel 7 aus PR #48 übernehmen.

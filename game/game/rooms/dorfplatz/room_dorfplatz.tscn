@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://bxt7ur8pufb5m" path="res://game/rooms/dorfplatz/markers/ziegen/marker_ziegen.tscn" id="31_27qsc"]
 [ext_resource type="PackedScene" uid="uid://d4ca8qud2d3r2" path="res://game/rooms/dorfplatz/markers/lieferung/marker_lieferung.tscn" id="32_64w01"]
 [ext_resource type="PackedScene" uid="uid://cpjd1c4lcm6c6" path="res://game/characters/toadi/character_toadi.tscn" id="33_dmfdc"]
+[ext_resource type="PackedScene" uid="uid://dxjr4jy7hp2re" path="res://game/rooms/dorfplatz/markers/xxl/marker_xxl.tscn" id="33_tndmc"]
 
 [node name="RoomDorfplatz" type="Node2D" unique_id=1922022875]
 script = ExtResource("1_v2h0e")
@@ -208,6 +209,9 @@ position = Vector2(1180, 300)
 
 [node name="Lieferung" parent="Markers" unique_id=1879190510 instance=ExtResource("32_64w01")]
 position = Vector2(1040, 290)
+
+[node name="Xxl" parent="Markers" unique_id=551244644 instance=ExtResource("33_tndmc")]
+position = Vector2(45, 298)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1644468311]
 

@@ -1,0 +1,62 @@
+[← Übersicht](00-uebersicht.md)
+
+# Arbeitsliste für die nächste PC-Sitzung (Rest von AP-00 bis AP-14)
+
+Stand 3. Dezember 2026. Diese Liste wird abgearbeitet, sobald Sebastians PC verbunden ist, vor jeder anderen
+Arbeit. Gemini (Werkzeug `gemini-bild`), Meshy und das Lauf-Rig laufen nur über den PC.
+
+Freigabe (Sebastian, 2.12.): bis 300 Meshy-Credits und 5 $ Gemini, 10 % mehr ebenfalls. Bei 70 % (210 Credits,
+3,50 $) melden. Kontostand Meshy bei Start der Nacht: 1.247 Credits; verbraucht bisher: 0 Credits, etwa 0,20 $.
+
+**AP-06 Freigabe (Sebastian, 3.12. 08:03, wörtlich): „Freigabe AP-06 Komplett mit 180 Credits“.** Umfang: das
+ganze Paket (Pixel-Gang, Sitzen/Stehen, Aufstehen, Hinlegen, Minka, Ziegen, Hofkater). Meldung bei 126 Credits,
+Kontostand vor dem ersten Aufruf nennen. Nur dieser Thread macht AP-06.
+
+**Gemini-API-Bilder (Sebastian, 3.12. 08:17, wörtlich): „Freigabe Gemini-API Bilder: bis 3 $“.** Meldung bei
+2,10 $. Bilder, die sonst Sebastian im Gemini-Chat machen müsste, notfalls selbst über die API, mit den vorhandenen
+Prompts, Bildern und Vorlagen als Basis: Werbeblock (PF-G10, Prompts in
+`/mnt/project-files/textdurchgang/werbeblock-prompts.md`), Malstil Welt 2 angleichen (Fährsteg Olympia, Hafen
+Syrakus, Startbüro: weich ohne Konturen wie Nil-Delta; zuerst `tools/angleichen.py`-Weg, sonst Gemini),
+AP-13-Platzhalter. Das Gemini-Werkzeug läuft nur über den PC.
+
+Stückpreise: Meshy-Clip auf vorhandenes Rig 3 Credits, Bewegung nach Text 13 Credits, neues Rig etwa 20
+Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
+
+## Reihenfolge
+
+| Nr. | Paket | Was | Werkzeug | Credits / $ (Schätzung) |
+| --- | --- | --- | --- | --- |
+| 0 | AP-00 | Sicherung prüfen (Sebastian, 3.12.): gibt es die geplante Aufgabe „Couch Quest Sicherung“ (`schtasks /query /tn "Couch Quest Sicherung"`), steht etwas in `E:\Claude\Backup\sicherung.log`, liegt die Kopie von `E:\Game Engine\Grafiken` in `E:\Claude\Backup\Grafiken`? Danach AP-00 in der Übersicht auf das Ergebnis setzen. Hinweis „Quelle und Ziel auf E:“ hat Sebastian zur Kenntnis genommen, erledigt. | Shell auf dem PC | 0 |
+| 1 | AP-06 | Pixel-Gang aus dem Meshy-Katzenclip (Versuch), GIF alt/neu | Meshy-Clip, Rig falls nötig | 3 bis 25 Credits |
+| 2 | AP-06 | Pixel Sitzen ↔ Stehen (5 bis 6 Bilder), dann `aufstehen`, `hinlegen`, `schnuppern`, `aufwachen`, `springen` | Meshy-Clips | 5 × 3 = 15 Credits |
+| 3 | AP-06 | Minka: Gang säubern, Putzen | Meshy-Clips | 2 × 3 = 6 Credits |
+| 4 | AP-06 | Ziegen (Kuh- oder Hirsch-Clip): saubere Fußlinie, XXL-Ziege ohne Schwanken; Hofkater, Pixel im Fell | Meshy-Clips, Rig | 20 + 4 × 3 = 32 Credits |
+| 5 | AP-07 | Max `hinsetzen` (Clip `Stand_to_Sit_Transition_M`), Kiste aus dem Streifen; Training (R5-AN-67) | Meshy-Clip, Lauf-Rig | 3 Credits |
+| 6 | AP-07 | Max `diskus` Zwischenbilder; erste/letzte Bilder von `bohne`, `fallen`, `melken`, `katapult`, `kochloeffel` | Lauf-Rig | 0 bis 15 Credits |
+| 7 | AP-07 | Fächerwedler `faecheln` 6 bis 8 Bilder | Meshy-Clip | 3 Credits |
+| 8 | AP-07 | Hausmeister (Modell 08/15) Gang, schwere Roboterschritte | Meshy-Clip oder Text | 3 bis 13 Credits |
+| 9 | AP-07 | Max `gehen_vorn`/`gehen_hinten` 8 Bilder; Waldemar `musical` und `fussbad`; Max hinknien zur Katze (`Kneel`) | Meshy-Clips | 4 × 3 = 12 Credits |
+| 10 | AP-07 | 13 Welt-3-Gesten je 1 bis 2 Zwischenbilder | Lauf-Rig | 0 Credits |
+| 11 | AP-08 | Einsaug-Wirbel Zapp-O-Mat (6 Bilder), Landung Max mit Pixel auf dem Kopf (Pose + 3 Bilder) | Gemini | 4 Bilder ≈ 0,25 $ |
+| 12 | AP-08 | Kaugummiblase (6 + 3), M.U.T.T.I. abschalten (8 bis 10 + 4 Dampf), Hologramm (4), Sandalen (2), Ring, Fähre | Gemini | 8 Bilder ≈ 0,50 $ |
+| 13 | AP-08 | Ratte Renn-Schleife (2), Smaugi Rauch/Atem, Wasser (Schwan, Brunnen, Fußbad), Besen, Huhn Berta | Gemini | 6 Bilder ≈ 0,40 $ |
+| 14 | AP-09 | Werbeblock-Bild (R5-W1-37), Pixel niest | Gemini | 2 Bilder ≈ 0,15 $ |
+| 15 | AP-10 | Zeldinas Zauberstab als Prop, Gänge für Auftritte (R5-AN-10) | Gemini, vorhandene Gänge | 1 Bild ≈ 0,07 $ |
+| 16 | AP-11 | Pixels Kletterpartie zur Sandale (R5-W2-29): Sprung-Posen, Sandale als Prop | Gemini-Posenbogen | 1 bis 2 Bilder ≈ 0,15 $ |
+| 17 | AP-13 | Pack-Fenster (Dosenöffner, vier Welt-2-Teile), Hebel-Minispiel, Rede-Ringen, Flusskarte | Gemini | 8 Bilder ≈ 0,50 $ |
+| 18 | AP-13 | Abstellkammer: drei Besen, Schild; Tavernenschild, Aufsteller; ein Kessel; Portalgerät in der Halterung; Werkbank-Varianten | Gemini (im selben Chat aus dem Grundbild) | 8 Bilder ≈ 0,50 $ |
+| 19 | AP-14 | Nahansichten-Schrift (R5-W1-06, R5-W2-38): Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S, in jeder Größe (Probe 3.12.). In `tools/nahansichten_*_schrift.py` auf `nunito-extrabold.ttf` umstellen, Größen prüfen, alle Nahansichten DE/EN neu erzeugen (Quellbilder liegen auf E:). Englisches Zeugnis (R5-W1-45, ok von Sebastian) kommt aus dem Text-PR des anderen Threads. | Python auf dem PC | 0 |
+
+Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der Freigabe.
+
+## Regeln dabei
+
+- Läufe von Menschen: Meshy-Clip plus Teile-Rig aus dem gemalten Sprite, 8 Bilder, Prüfung „zwei Beine, keine
+  Löcher“. Vierbeiner: Prüfung „vier Beine, eine Fußlinie“.
+- Posenbögen: höchstens vier Posen, Magenta-Hintergrund, Konzeptblatt als Vorlage, den Kater „the tomcat“ nennen.
+- Vor dem Zeigen: gegen Stand-Sprite und im Raum mit allen Figuren prüfen, GIF in Spieltempo.
+- Nach jedem Block (etwa drei bis fünf Animationen) committen und pushen, Kontostand hier nachtragen.
+
+## Ohne PC erledigt am 3.12. (Tag)
+
+Siehe die „Umsetzung“-Abschnitte in AP-05, AP-11 und AP-12.

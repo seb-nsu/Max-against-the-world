@@ -104,4 +104,12 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - **Thronsaal-Finale** (R5-W1-36 a, b): Max stellt sich links vor Moderwort (x 290). Toadi stürmt vor 0540 durch den Eingang herein und keucht.
 - **Gesangsnummer** (R5-W1-17): Max geht vom Eingang zu den Niesrosen, die Kamera folgt. Waldemar steht neben dem Kürbisturm, Toadi steht als Zuschauer neben Rotkäppchen.
 - **Sprecher außerhalb des Bildes** (R5-W1-05): `Spiel.sagen` schwenkt die Kamera zum Sprecher, wenn er mehr als 290 px von der Bildmitte entfernt steht. Spricht Max oder geht er los, schwenkt sie zurück, spätestens am Ende der Szene. Das betrifft etwa Grimmzahns „STREIK!“, die Maklerin und Zeldinas „Ich.“.
-- **Noch offen:** Toadi im Luftschloss nach R9 (die Szene kommt aus dem Bauplan, Toadi spricht dort aus dem Off), Zeldinas Zauberstab als Prop (Bild fehlt, R5-W1-36 c), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b), Routen-Hotspots für Bodenklicks durchlässig machen (R5-W1-27, gehört zu AP-17).
+- **Noch offen:** Zeldinas Zauberstab als Prop (Bild fehlt, R5-W1-36 c), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b), Routen-Hotspots für Bodenklicks durchlässig machen (R5-W1-27, gehört zu AP-17).
+
+## Umsetzung Teil 3 (3. Dezember 2026, Tag)
+
+- **Toadi im Luftschloss nach R9:** Vor `W1_LUFT_TOA_0600` („stürmt keuchend von der Ranke“) rennt Toadi vom
+  Rankenende links ins Bild, keucht und bleibt links neben Max stehen; nach dem Gespräch läuft er zurück zur
+  Ranke und blendet aus (`dialog_maklerin.gd`, `_toadi_kommt`, `_toadi_geht`). Beleg:
+  `prio1/ap10_toadi_luftschloss.gif`.
+- Weiter offen (PC): Zeldinas Zauberstab als Prop, Gänge für Auftritte (R5-AN-10), siehe `pc-arbeitsliste.md`.

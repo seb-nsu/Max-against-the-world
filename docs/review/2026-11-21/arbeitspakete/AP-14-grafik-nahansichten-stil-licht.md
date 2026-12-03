@@ -54,6 +54,14 @@ Schrift in Nahansichten ist bei B, Z und 5 nicht lesbar; englische Fassungen hab
 Offen: Punkte 1 bis 3 (Schrift der Nahansichten neu erzeugen ändert Texte im Bild, Stilfrage Welt 2 braucht
 Sebastian).
 
+## Umsetzung Teil 2 (3.12. Tag, PR folgt)
+
+- **Punkt 2, Code-Sicht im Büro (R5-W3-06):** Rückt eine Wortreihe an den Bildrand, weil ihr Objekt außerhalb
+  des Bildausschnitts steht, steht ihr Name davor („Schmidt: Original Hausschuhe“). Beleg:
+  `prio1/ap14_codesicht_namen_am_rand.png`.
+- Offen: Punkt 1 (Schrift der Nahansichten; B, Z und 5 brauchen eine andere Schrift oder Größe, das ändert
+  alle Nahansicht-Bilder und gehört zu Sebastians Stilfrage), Punkt 3 (Stilentscheidung Welt 2).
+
 ## Zulieferungen
 
 **Von Sebastian**

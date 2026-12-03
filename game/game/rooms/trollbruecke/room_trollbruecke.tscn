@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dfyhfl3wpdu2h" path="res://game/rooms/trollbruecke/markers/ziegen/marker_ziegen.tscn" id="18_n6alj"]
 [ext_resource type="PackedScene" uid="uid://da6yfywysr6vo" path="res://game/rooms/trollbruecke/markers/bruecke_mitte/marker_bruecke_mitte.tscn" id="19_flpg0"]
 [ext_resource type="PackedScene" uid="uid://dq6ix14gemjl5" path="res://game/rooms/trollbruecke/markers/wasser/marker_wasser.tscn" id="20_v1i3g"]
+[ext_resource type="PackedScene" uid="uid://dcgbxttj3a8h6" path="res://game/rooms/trollbruecke/markers/xxl/marker_xxl.tscn" id="21_ejwgi"]
 [ext_resource type="PackedScene" uid="uid://da0xc0ank66kg" path="res://game/characters/waldemar/character_waldemar.tscn" id="21_uuubw"]
 
 [node name="RoomTrollbruecke" type="Node2D" unique_id=313624830]
@@ -131,6 +132,9 @@ position = Vector2(290, 178)
 
 [node name="Wasser" parent="Markers" unique_id=1658568463 instance=ExtResource("20_v1i3g")]
 position = Vector2(320, 330)
+
+[node name="Xxl" parent="Markers" unique_id=2072775370 instance=ExtResource("21_ejwgi")]
+position = Vector2(592, 207)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1488514382]
 

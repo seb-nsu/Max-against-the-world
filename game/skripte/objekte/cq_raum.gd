@@ -389,11 +389,28 @@ func _partner_folgen(delta: float) -> void:
 	if weg.is_empty() or weg[0].distance_to(partner.position) > 4.0:
 		return
 	var seite := -1.0 if partner.position.x < C.player.position.x else 1.0
-	var ziel := C.player.position + Vector2(seite * FOLGEN_ABSTAND, 0)
+	var ziel := partner_platz(partner, seite, partner.position)
 	var hin := get_navigation_path(partner.position, ziel)
 	if hin.is_empty():
 		return
 	partner.walk_to(hin[-1])
+
+
+## Platz neben der aktiven Figur für den Partner: zuerst auf der bevorzugten Seite, dann weiter weg
+## oder auf der anderen Seite, wenn dort schon eine Figur steht (Review 21.11., GD-W2-10: Pixel stand
+## im Hofkater). Ohne freien Platz der erste Vorschlag.
+func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
+	var basis := C.player.position
+	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
+	for sx in [seite, -seite]:
+		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0]:
+			var p := basis + Vector2(sx * abstand, 0)
+			var weg := get_navigation_path(von, p)
+			if weg.is_empty() or weg[-1].distance_to(p) > 4.0:
+				continue
+			if Spiel.figur_im_weg(p, [C.player, partner]) == null:
+				return p
+	return erster
 
 
 ## Lebendige Hintergründe (P16, Review): kleine Schleifen über gemalten Stellen. Layout „effekte“:
@@ -410,7 +427,9 @@ func _partner_folgen(delta: float) -> void:
 ## Props/<an> zu sehen ist), wenn/sonst (nur solange die Bedingung gilt bzw. nicht gilt; Rätsel-ID,
 ## Schalter, „A+B“ wie bei hintergrund_nach oder „A|B“ für eins von beiden), spricht (nur solange
 ## die Figur mit diesem Kürzel spricht, zum Beispiel TUR), skala (Größe wie Figuren an dieser Stelle),
-## start (Sekunden bis zum ersten Lauf statt zufällig; gleiche Werte laufen im Gleichschritt).
+## start (Sekunden bis zum ersten Lauf statt zufällig; gleiche Werte laufen im Gleichschritt),
+## nur (nur die ersten n Bilder des Streifens, zum Beispiel „idle“ aus einem Figurenbogen) und figur
+## (nimmt das Raumlicht der Figuren an, für Figuren als Kulisse).
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -509,6 +528,9 @@ func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sp.z_index = int(e.get("z", 0))
 	sp.modulate.a = float(e.get("deckung", 1.0))
+	if e.get("figur", false) and bauplan().has("licht"):
+		var l := Color(String(bauplan().licht))
+		sp.modulate = Color(l.r, l.g, l.b, sp.modulate.a)
 	sp.flip_h = e.get("spiegeln", false)
 	sp.scale = Vector2.ONE * float(e.get("skala", 1.0))   # Figuren als Kulisse in Raumgröße
 	get_node("Props").add_child(sp)
@@ -619,7 +641,7 @@ func _bildfolge_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: floa
 		sp.flip_h = sin(w) > 0.0   # Vorderseite in Flugrichtung
 		sp.frame = int(z.bild) % n
 	elif schleife:
-		sp.frame = int(z.bild) % n
+		sp.frame = int(z.bild) % mini(n, int(e.get("nur", n)))
 	else:
 		sp.frame = mini(int(z.bild), n - 1)
 		fertig = z.bild >= n
@@ -758,8 +780,9 @@ func partner_aufstellen(neben_spieler := false) -> void:
 		if has_character(partner.script_name):
 			Spiel.figur_hier(partner.script_name, false)
 		return
-	var x := C.player.position.x + (-45.0 if C.player.position.x > width / 2.0 else 45.0)   # 45 statt 20: Pixel stand Max auf den Beinen (Review Fund 24)
-	var pos := Vector2(x, C.player.position.y)
+	# 45 statt 20: Pixel stand Max auf den Beinen (Review Fund 24); frei von anderen Figuren (GD-W2-10)
+	var seite := -1.0 if C.player.position.x > width / 2.0 else 1.0
+	var pos := partner_platz(partner, seite, C.player.position)
 	if not has_character(partner.script_name):
 		Spiel.figur_hier(partner.script_name, true, pos)
 	elif neben_spieler:

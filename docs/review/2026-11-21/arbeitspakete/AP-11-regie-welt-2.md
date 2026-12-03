@@ -45,6 +45,22 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
 5. Die fertigen, nie gerufenen Bewegungen einsetzen: Schreiber-Gesten, Hermes `joggen_posen`, gelber Fächerwedler (R5-AN-14), Sobeks `verbeugen` und `faehre_ziehen` (AN-17/W2-04).
 6. Kaugummiblase und Fähre aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) einhängen.
 
+## Umsetzung Teil 2 (3.12. Tag, PR folgt)
+
+- **Abschied (R5-W2-51, Rest):** Max geht zu Ramses (Hingehen vor Gegenstand, AP-05), gibt Wein und Handy mit
+  der Geste `benutzen` und hält den Goldenen Sack hoch (`hochhalten`), Blick zu Ramses.
+- **Training (R5-AN-67):** Max geht vor jedem Wurf an den Wurfhebel und fliegt im Bogen (Tween mit `katapult`)
+  zu drei verschiedenen Landeplätzen: Wurf 1 kurz mit `fallen`, Wurf 2 weit mit `wackeln`, Wurf 3 steht
+  (`welt_2.gd` `_zum_hebel`, `_katapult_flug`). Beleg: `prio1/ap11_training_flug.gif`. Die rote Kiste und die
+  fehlenden Schuhe im Streifen `katapult`/`hinsetzen` bleiben für AP-07 (PC).
+- **Ungenutzte Gesten (R5-AN-14, Sebastian 3.12.):** Die Warte-Gesten des Schreibers (`einnicken`,
+  `stift_kauen`, `strecken_gaehnen`) laufen im Thronsaal. Der gelbe Fächerwedler steht als zweiter Wedler links
+  neben Ramses (Layout-Effekt mit dem Idle-Teil seines Bogens, Raumlicht wie die Figuren, ohne Text), der blaue
+  bleibt rechts. Beleg: `prio1/ap11_gelber_faecherwedler.png`. Hermes: auf der Stelle `joggen_posen`, über
+  Strecke `joggen` („Beide: Stelle und Strecke“).
+- Offen: Pixels Kletterpartie (R5-W2-29, braucht Posen und ein Sandalen-Bild, siehe `pc-arbeitsliste.md`),
+  Sobek als Gefolge (Text im anderen Thread), Speer-Bild.
+
 ## Zulieferungen
 
 **Von Sebastian**

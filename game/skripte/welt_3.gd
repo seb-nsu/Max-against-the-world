@@ -574,6 +574,9 @@ func _max_gang(hinkt := true) -> void:
 
 #region Ankunft und Räume ##########################################################################
 func nach_uebergang_unterstadt_strasse(_raum, _x) -> bool:
+	if _telefon_wartet():
+		_telefonzelle_klingelt()   # läuft nebenher, Max ist frei
+		return true
 	if _einmal("W3_ANKUNFT"):
 		Zustand.setze("W3_WECHSEL_FREI")
 		await _szene(["W3_ANK_NAR_0010", "W3_ANK_MAX_0020", "W3_ANK_PIX_0030", "W3_ANK_MAX_0040",
@@ -1392,7 +1395,7 @@ func _code_sicht_zeigen(rid: String, am_rand := false) -> void:
 		for w: Dictionary in reihen[oid]:
 			eintraege.append({"oid": oid, "wort": w.wort, "aktiv": aktiv})
 			_code_woerter.append(w)
-		_code_wahl.reihe(eintraege, ort, praefix)
+		_code_wahl.reihe(eintraege, ort, praefix, str(namen.get(oid, reihen[oid][0].get("name", ""))))
 	_code_wahl.anordnen(raum.width if "width" in raum else 640.0)
 
 
@@ -2829,6 +2832,8 @@ const WEGWEISER := [["R1b", "apothekengasse", "W3_HINT_PIX_0020"], ["R5", "buero
 ## Nichts offen, weil der nächste Pflichtschritt in einem noch nie betretenen Raum liegt: ein Satz, der
 ## den Ort nennt (W3-05). Sonst null (dann die eigene „nichts offen“-Zeile).
 func _hinweis_wegweiser() -> Variant:
+	if _telefon_wartet():
+		return "W3_ENDE_PIX_0110"   # die Zelle klingelt für Max (R5-W3-25)
 	for w in WEGWEISER:
 		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
 			return w[2]
@@ -2857,7 +2862,7 @@ var _ende_laeuft := false
 
 
 func nach_laden_widerstandsbasis(_raum, _x) -> bool:
-	if not Zustand.geloest("R11") or _ende_laeuft:
+	if not Zustand.geloest("R11") or _ende_laeuft or Zustand.ist("W3_ENDE_ABSCHIED"):
 		return false
 	_ende_laeuft = true
 	await _abschluss_basis()
@@ -2867,8 +2872,9 @@ func nach_laden_widerstandsbasis(_raum, _x) -> bool:
 func nach_laden_unterstadt_strasse(_raum, _x) -> bool:
 	if not Zustand.geloest("R11") or _ende_laeuft:
 		return false
-	_ende_laeuft = true
-	await _abschluss_strasse()
+	# Ältere Stände (vor der Teilung) mitten in der Straßenszene: Abschied war schon, die Zelle klingelt
+	Zustand.setze("W3_ENDE_ABSCHIED")
+	await _telefonzelle_klingelt()
 	return true
 
 
@@ -2881,13 +2887,43 @@ func _abschluss_basis() -> void:
 	if not _hinweis_stufe_3():
 		zeilen.append("W3_ENDE_PIX_0080")
 	await _szene(zeilen)
-	Spiel.herkunft_raum = ""
-	await Spiel.raum_wechseln_und_warten(Bauplan.raum_script_name("unterstadt_strasse"))
+	# R5-W3-25 (Sebastian 3.12.): geteilt statt gekürzt. Nach dem Abschied ist man frei; auf der
+	# Straße klingelt die Telefonzelle (0090), Max geht selbst hin und hebt ab (0100–0140).
+	Zustand.setze("W3_ENDE_ABSCHIED")
+	_ende_laeuft = false
+	Spielstand.autospeichern()
+
+
+## Abschied gesehen, Telefonzelle noch nicht abgehoben
+func _telefon_wartet() -> bool:
+	return Zustand.ist("W3_ENDE_ABSCHIED") and not Zustand.ist("W3_ENDE_ABGEHOBEN")
+
+
+## Straße nach dem Abschied: einmal die Erzählerzeile 0090, dann klingelt die Zelle immer wieder,
+## bis Max abhebt oder die Straße verlässt.
+func _telefonzelle_klingelt() -> void:
+	if not _telefon_wartet():
+		return
+	if _einmal("W3_ENDE_KLINGELN_GEHOERT"):
+		await _szene(["W3_ENDE_NAR_0090"])
+	var raum := R.current
+	while not Spiel.testmodus and _telefon_wartet() and is_instance_valid(raum) and R.current == raum:
+		await Spiel.get_tree().create_timer(6.0).timeout
+		if _telefon_wartet() and is_instance_valid(raum) and R.current == raum and Spiel.in_szene == 0:
+			Klang.geraeusch("telefonzelle")
+
+
+func benutzen_telefonzelle(_obj, _x) -> bool:
+	if not _telefon_wartet() or Spiel.ist_pixel():
+		return false
+	_ende_laeuft = true
+	Zustand.setze("W3_ENDE_ABGEHOBEN")
 	await _abschluss_strasse()
+	return true
 
 
 func _abschluss_strasse() -> void:
-	await _szene(["W3_ENDE_NAR_0090", "W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
+	await _szene(["W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
 		"W3_ENDE_PIX_0130", "W3_ENDE_DEC_0140"])
 	_max_gang(false)
 	await Spiel.zwischenspiel_beginnen(3)

@@ -93,7 +93,9 @@ func _kasten(grund: Color, rand: Color) -> StyleBoxFlat:
 
 ## Eine Reihe über einem Objekt. eintraege: [{oid, wort, aktiv}], anker: Oberkante (Mitte) des
 ## Objekts in Weltkoordinaten, praefix: Name vor den Wörtern (Gegenstand in der Tasche).
-func reihe(eintraege: Array, anker: Vector2, praefix := "") -> void:
+## name: Name des Objekts; er erscheint vor den Wörtern, sobald die Reihe an den Bildrand rückt und
+## ihr Objekt nicht zu sehen ist (Review 21.11., R5-W3-06: drei namenlose Zeilen am Rand im Büro).
+func reihe(eintraege: Array, anker: Vector2, praefix := "", name := "") -> void:
 	var box := HBoxContainer.new()
 	box.add_theme_constant_override("separation", 2)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -104,6 +106,11 @@ func reihe(eintraege: Array, anker: Vector2, praefix := "") -> void:
 	box.add_child(links)
 	if not praefix.is_empty():
 		box.add_child(_etikett(praefix + ":"))
+	var name_l: Label = null
+	if praefix.is_empty() and not name.is_empty():
+		name_l = _etikett(name + ":")
+		name_l.visible = false
+		box.add_child(name_l)
 	for e: Dictionary in eintraege:
 		var b := Button.new()
 		b.text = e.wort
@@ -132,7 +139,7 @@ func reihe(eintraege: Array, anker: Vector2, praefix := "") -> void:
 	box.reset_size()
 	var groesse := box.get_combined_minimum_size()
 	_reihen.append({"knoten": box, "welt": anker - Vector2(groesse.x / 2.0, groesse.y), "groesse": groesse,
-		"links": links, "rechts": rechts})
+		"links": links, "rechts": rechts, "name": name_l})
 
 
 func _etikett(text: String) -> Label:
@@ -169,6 +176,11 @@ func _process(_delta: float) -> void:
 		var rechts := am_rand and not links and pos.x + g.x > sicht.x - 2.0
 		r.links.modulate.a = 1.0 if links else 0.0
 		r.rechts.modulate.a = 1.0 if rechts else 0.0
+		if r.name != null and r.name.visible != (links or rechts):
+			r.name.visible = links or rechts
+			r.knoten.reset_size()
+		if r.name != null:
+			g = r.knoten.get_combined_minimum_size()
 		if links or rechts:
 			pos.x = clampf(pos.x, 2.0, sicht.x - g.x - 2.0)
 		pos.y = maxf(pos.y, 2.0)

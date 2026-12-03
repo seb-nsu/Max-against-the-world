@@ -66,6 +66,7 @@ dorfplatz:
     von_klassenzimmer: [618, 258]
     von_trollbruecke: [1235, 252]
     ziegen: [1180, 300]           # dort warten die Ziegen, wenn sie Max folgen
+    xxl: [45, 298]                # XXL-Ziege am linken Rand, an der Hinterkante: hinter Max, Schmiede frei (GD-W1-10, Entscheidung Sebastian 3.12.)
     lieferung: [1040, 290]        # Rotkäppchen hält mit dem Karren
   figuren:
     toadi: [720, 300]
@@ -298,6 +299,7 @@ trollbruecke:
     von_zauberwald: [615, 228]
     von_wasserschloss: [488, 196]
     ziegen: [110, 196]            # Dorfende der Brücke: hier warten die Ziegen
+    xxl: [592, 207]               # XXL-Ziege am rechten Rand hinter dem Weg: Schild, Brücke und Fußbad frei (GD-W1-10, Entscheidung Sebastian 3.12.)
     bruecke_mitte: [290, 178]
     wasser: [320, 330]           # Waldemar im Fußbad
   figuren:

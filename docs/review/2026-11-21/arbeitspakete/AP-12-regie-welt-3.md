@@ -39,6 +39,20 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 4. Testkammern 2 und 3: Wirkung des Tauschs mit dem Text statt als harter Bildwechsel danach, Max geht durch den Laser, Bernd mit `davonschweben` (R5-AN-71). Zeitlupe im Büro: Pose hält, solange der Text sie beschreibt (Geste nicht als „vor“) (R5-AN-72).
 5. Schluss-Strecke (R5-W3-25) teilen oder mit Bewegung füllen; M.U.T.T.I. Abschalten während der Erzählerzeile (Bilder aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md)), Hausmeister-Abgang hinter Max entlang (Gang aus [AP-07](AP-07-menschen-gesten-meshy-rig.md)).
 
+## Umsetzung Teil 2 (3.12. Tag, PR folgt)
+
+- **R13-Szene (Positionen):** Pixel geht seit Teil 1 an den Tisch; Max stellt sich beim Hingehen zu Kalle oder
+  zum Rebellen nicht mehr in sie (nachgemessen von links und rechts). Der Partner meidet beim Folgen andere
+  Figuren (AP-05 Teil 4).
+- **Welt-Ende geteilt statt gekürzt (R5-W3-25, Sebastian 3.12.):** Nach dem Abschied in der Basis (0010 bis
+  0080) ist man frei, der Stand wird gespeichert. Auf der Straße sagt der Erzähler 0090, die Telefonzelle klingelt
+  alle sechs Sekunden, die Pfote schickt hin (`W3_ENDE_PIX_0110`), und erst Benutzen der Zelle spielt 0100 bis 0140.
+  Kein Satz fällt weg. Ältere Stände, die in der Basis oder auf der Straße mitten im Ende gespeichert sind,
+  laufen weiter (`nach_laden_*`). Geprüft in `welt_3_anspiel.gd`.
+- **Gesehene Szenen überspringen (R5-W3-25):** Welche Zeilen schon einmal liefen, steht spielstandübergreifend in
+  `user://gesehen.json`. Beginnt eine Szene mit einer gesehenen Zeile, erscheint unten rechts ein Knopf „»»“, der
+  wie Esc die ganze Szene überspringt (`Spiel.szene_ueberspringen`). Ohne neuen Text.
+
 ## Zulieferungen
 
 **Von Sebastian**

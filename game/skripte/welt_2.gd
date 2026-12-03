@@ -214,7 +214,7 @@ func _sag(zeile: String) -> void:
 func _szene(zeilen: Array) -> void:
 	var schritte := []
 	for z in zeilen:
-		schritte.append(Spiel.z(z.split("_")[2], z))
+		schritte.append(z if z is Callable else Spiel.z(z.split("_")[2], z))
 	await Spiel.szene(schritte)
 
 
@@ -409,7 +409,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		# hinter Pixel, mit Abstand: das Land-Bild ist rund 230 Pixel lang, der Fußpunkt liegt in der Mitte
 		# Steht Pixel nah am linken Rand, kriecht Sobek rechts von ihm (Review 17.11., W2-16)
 		var seite := -150.0 if C.Pixel.position.x - 150.0 >= 60.0 else 150.0
-		Spiel.hinstellen(C.get_character("Sobek"), C.Pixel.position + Vector2(seite, 5))
+		Spiel.hinstellen(C.get_character("Sobek"), _sobek_platz(raum, seite))
 	# Die Sandale hängt erst nach Tag 1 auf der Säule und nur, bis Pixel sie holt (Review 17.11., W2-26)
 	if rid == "agora" and raum.has_node("Hotspots/SandaleAufDerSaeule"):
 		raum.get_node("Hotspots/SandaleAufDerSaeule").visible = Zustand.geloest("R12") and not Zustand.geloest("R6a")
@@ -1190,11 +1190,56 @@ func _heureka() -> void:
 	await _abgeben("goldbarren")
 	Zustand.loese("R5")
 	# Trainings-Szene: dreimal am Hebel, beim dritten Mal „Noch mal.“
-	await _szene(["W2_TRAI_ARC_0010", "W2_TRAI_MAX_0020", "W2_TRAI_ARC_0030", "W2_TRAI_MAX_0040",
-		"W2_TRAI_NAR_0050", "W2_TRAI_PIX_0060", "W2_TRAI_ARC_0070", "W2_TRAI_MAX_0080",
-		"W2_TRAI_NAR_0090", "W2_TRAI_ARC_0100", "W2_TRAI_MAX_0110", "W2_TRAI_PIX_0120",
-		"W2_TRAI_MAX_0130", "W2_TRAI_PIX_0140", "W2_TRAI_NAR_0150", "W2_TRAI_ARC_0160",
+	# R5-AN-67: Max setzt sich an den Wurfhebel und fliegt jedes Mal sichtbar im Bogen; die drei Würfe
+	# unterscheiden sich wie im Text (Gesicht im Sand, fast auf den Füßen, steht)
+	await _szene(["W2_TRAI_ARC_0010", "W2_TRAI_MAX_0020", "W2_TRAI_ARC_0030", _zum_hebel, "W2_TRAI_MAX_0040",
+		_katapult_flug.bind(1), "W2_TRAI_NAR_0050", "W2_TRAI_PIX_0060", "W2_TRAI_ARC_0070", "W2_TRAI_MAX_0080",
+		_zum_hebel, _katapult_flug.bind(2), "W2_TRAI_NAR_0090", "W2_TRAI_ARC_0100", "W2_TRAI_MAX_0110", "W2_TRAI_PIX_0120",
+		"W2_TRAI_MAX_0130", "W2_TRAI_PIX_0140", _zum_hebel, _katapult_flug.bind(3), "W2_TRAI_NAR_0150", "W2_TRAI_ARC_0160",
 		"W2_TRAI_MAX_0170", "W2_TRAI_PIX_0180"])
+
+
+## Platz auf dem Wurfhebel (Layout: Hebel bei x 440, Laufziel 445/290)
+const HEBEL_SITZ := Vector2(420, 296)
+## Landeplätze der drei Würfe: kurz (zwei Meter), weiter Bogen, sauber
+const FLUG_ZIEL := [Vector2(495, 346), Vector2(540, 350), Vector2(528, 348)]   # vorn, vor Pixel
+const FLUG_HOEHE := [40.0, 110.0, 95.0]
+
+
+func _zum_hebel() -> void:
+	var mx := C.get_character("Max") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or not mx.is_inside_tree():
+		return
+	if mx.position.distance_to(HEBEL_SITZ) > 6.0:
+		await mx.laufen_zu(HEBEL_SITZ, 110.0)
+	mx.schauen_zu(HEBEL_SITZ.x + 100.0)
+
+
+## Ein Wurf: Max fliegt mit der Katapult-Geste im Bogen vom Hebel zum Landeplatz. Wurf 1 endet mit dem
+## Gesicht im Sand (fallen), Wurf 2 fast auf den Füßen (wackeln), Wurf 3 steht.
+func _katapult_flug(nr: int) -> void:
+	var mx := C.get_character("Max") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or not mx.is_inside_tree():
+		return
+	var start := mx.position
+	var ziel: Vector2 = FLUG_ZIEL[nr - 1]
+	var hoehe: float = FLUG_HOEHE[nr - 1]
+	Klang.geraeusch("hebel")
+	mx.geste("katapult", false)
+	var t := mx.create_tween()
+	t.tween_method(func(k: float):
+		if is_instance_valid(mx):
+			mx.position = start.lerp(ziel, k) + Vector2(0, -hoehe * 4.0 * k * (1.0 - k))
+			if mx.has_method("sync_buffered_position"):
+				mx.sync_buffered_position(), 0.0, 1.0, 0.45 + hoehe / 300.0).set_trans(Tween.TRANS_LINEAR)
+	await t.finished
+	match nr:
+		1:
+			await mx.geste("fallen")
+		2:
+			await mx.geste("wackeln")
+		_:
+			pass
 
 
 #endregion
@@ -2035,6 +2080,7 @@ func gegenstand_ramses(_obj, iid) -> bool:
 	match z:
 		"Wein":
 			await _szene(["W2_PARA_MAX_0170", "W2_PARA_RAM_0180"])
+			await Spiel.max_geste("benutzen")   # R5-W2-51: der Wein geht sichtbar über
 			await _abgeben(iid)
 			Zustand.loese("R11b")
 			await _abschluss()
@@ -2151,9 +2197,14 @@ func _abschluss() -> void:
 	await Spiel.szene(zeilen)
 	_parade_ende()
 	Zustand.setze("W2_WUNDERDINGE_BEHALTEN", alle_drei)
+	# R5-W2-51: Handy und Sack wechseln sichtbar die Hand, Max schaut dabei zu Ramses
+	if R.current.has_character("Ramses") and C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.get_character("Ramses").position.x)
 	if _hat("handy"):
+		await Spiel.max_geste("benutzen")
 		await _abgeben("handy")
 	await _geben("goldener_sack")
+	await Spiel.max_geste("hochhalten")
 	zeilen = ["W2_PARA_PIX_0300", "W2_PARA_MAX_0310", "W2_PARA_PIX_0320"]
 	if int(Zustand.stufe3_zaehler.get("welt-2", 0)) == 0:
 		zeilen.append("W2_PARA_PIX_0330")
@@ -2164,3 +2215,25 @@ func _abschluss() -> void:
 
 
 #endregion
+
+
+## Platz für den kriechenden Sobek bei Pixel, ohne vor einer anderen Figur zu liegen (Review 21.11.,
+## GD-W2-10: im Thronsaal lag er quer vor dem Schreiber). Erst die übliche Seite, dann weiter weg,
+## dann die andere Seite; ohne freien Platz die übliche.
+func _sobek_platz(raum: PopochiuRoom, seite: float) -> Vector2:
+	var basis: Vector2 = C.Pixel.position + Vector2(0, 5)
+	for dx in [seite, -seite, seite * 1.6, -seite * 1.6, seite * 2.4, -seite * 2.4, seite * 3.2]:
+		var p: Vector2 = basis + Vector2(dx, 0)
+		if p.x < 60.0 or p.x > raum.width - 60.0:
+			continue
+		var frei := true
+		for c in raum.get_characters():
+			if c.script_name in ["Max", "Pixel", "Sobek"] or not c.visible:
+				continue
+			if absf(c.position.y - p.y) < 40.0 and absf(c.position.x - p.x) < 115.0 + Spiel._figur_breite(c) / 2.0:
+				frei = false
+				break
+		if frei:
+			return p
+	return basis + Vector2(seite, 0)
+

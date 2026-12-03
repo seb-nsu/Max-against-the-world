@@ -29,6 +29,10 @@ func antworten(id: String) -> Array:
 		out.append(a)
 		if a.zeile == "W1_LUFT_MAK_0500":
 			out.append({"sprecher": "_SPRUNG", "zeile": ""})
+		# AP-10: Toadi rennt über die Ranke herein, bevor er spricht („Du bist mir nachgerannt“),
+		# statt aus dem Off zu reden
+		if out.size() >= 2 and out[-1].zeile == "W1_LUFT_TOA_0600":
+			out.insert(out.size() - 1, {"sprecher": "_TOADI", "zeile": ""})
 	return out
 
 
@@ -43,8 +47,11 @@ func waehlen(id: String) -> bool:
 	for a in await antworten(id):
 		if a.sprecher == "_SPRUNG":
 			await _sprung()
+		elif a.sprecher == "_TOADI":
+			await _toadi_kommt()
 		else:
 			await Spiel.sagen(a.sprecher, a.zeile)
+	_toadi_geht()
 	return not await _nach_option(id)
 
 
@@ -53,3 +60,40 @@ func _sprung() -> void:
 	if is_instance_valid(mak) and mak.is_inside_tree() and mak.has_method("springen_zu"):
 		await mak.springen_zu(mak.position + Vector2(70, 40), 30.0, 0.5)
 		await mak.ausblenden_und_weg(0.3)
+
+
+## AP-10 (R5-AN-10): Toadi kommt vom Rankenende links ins Bild gerannt, keucht und bleibt links neben
+## Max stehen. Er startet knapp außerhalb des Bildausschnitts, damit der Lauf nicht Sekunden dauert.
+func _toadi_kommt() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current) or not is_instance_valid(C.player):
+		return
+	var mx := C.player.position
+	var von := Vector2(maxf(155.0, mx.x - 340.0), clampf(mx.y, 266.0, 320.0))
+	Spiel.figur_hier("Toadi", true, von)
+	if not R.current.has_character("Toadi"):
+		return
+	var t := C.get_character("Toadi") as CQFigur
+	var ziel := Vector2(mx.x - 90.0, mx.y + 4.0)
+	for dx in [90.0, 130.0, 170.0]:
+		var p := Vector2(mx.x - dx, mx.y + 4.0)
+		if Spiel.figur_im_weg(p, [t]) == null:
+			ziel = p
+			break
+	await t.laufen_zu(ziel, 150.0)
+	t.schauen_zu(mx.x)
+	if t.hat_animation("keuchen"):
+		await t.geste("keuchen")
+
+
+## Nach dem Gespräch läuft Toadi wieder zur Ranke hinab (er gehört auf den Dorfplatz); am Bildrand
+## blendet er aus. Läuft nebenher, damit Max sofort wieder spielbar ist.
+func _toadi_geht() -> void:
+	if not is_instance_valid(R.current) or not R.current.has_character("Toadi"):
+		return
+	var t := C.get_character("Toadi") as CQFigur
+	if CQFigur.gesten_aus():
+		Spiel.figur_hier("Toadi", false)
+		return
+	await t.laufen_zu(Vector2(maxf(155.0, t.position.x - 260.0), t.position.y), 120.0)
+	if is_instance_valid(t) and t.is_inside_tree():
+		await t.ausblenden_und_weg(0.3)

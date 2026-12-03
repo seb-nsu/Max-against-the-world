@@ -89,6 +89,9 @@ thronsaal_ramses:
   licht: "#f2e2cc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/fackel.png, bilder: 8, pos: [1170, 126], fps: 9}   # W1-B70
+    # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text,
+    # steht (idle, die ersten 4 von 8 Bildern des Figurenbogens), der blaue bleibt rechts
+    - {art: bild, bild: res://grafik/figuren/faecherwedler_gelb.png, bilder: 8, nur: 4, fps: 3, pos: [842, 284], skala: 0.87, figur: true}
   hintergrund: res://grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png
   tiefe: 0.85
   laufbereich: [[8, 292], [1272, 292], [1272, 356], [8, 356]]

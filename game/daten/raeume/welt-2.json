@@ -708,6 +708,19 @@
       126
      ],
      "fps": 9
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/figuren/faecherwedler_gelb.png",
+     "bilder": 8,
+     "nur": 4,
+     "fps": 3,
+     "pos": [
+      842,
+      284
+     ],
+     "skala": 0.87,
+     "figur": true
     }
    ],
    "figuren": [

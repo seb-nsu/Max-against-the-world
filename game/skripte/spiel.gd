@@ -248,6 +248,7 @@ func sagen(kuerzel: String, zeile: String) -> void:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
 		protokoll.append(b)
 		zeile_gesagt.emit(b)
+		_zeile_gesehen(b)
 		if testmodus:
 			continue
 		if kuerzel == "NAR":
@@ -505,6 +506,8 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 ## Mit Esc überspringbar (Popochiu E.cutscene), Speichern wartet bis zum Ende.
 func szene(schritte: Array) -> void:
 	in_szene += 1
+	if in_szene == 1:
+		_szene_erste_zeile = true
 	G.show_hover_text("")   # R5-P-29
 	if testmodus:
 		for s in schritte:
@@ -513,8 +516,81 @@ func szene(schritte: Array) -> void:
 		await E.cutscene(schritte)
 	in_szene -= 1
 	if in_szene == 0:
+		_ueberspringen_zeigen(false)
+		_gesehen_speichern()
 		await kamera_zurueck()
 	gesten_loesen()
+
+
+## Gesehene Szenen überspringen (R5-W3-25, Sebastian 3.12.): Welche Zeilen der Spieler schon gesehen
+## hat, steht spielstandübergreifend in user://gesehen.json. Beginnt eine Szene mit einer gesehenen
+## Zeile (älteren Stand geladen, zweiter Durchgang), erscheint unten rechts ein Knopf „»»“; er
+## überspringt die Szene wie Esc. Ohne neuen Text. Im Testmodus aus.
+const GESEHEN_DATEI := "user://gesehen.json"
+var _gesehen := {}
+var _gesehen_geladen := false
+var _gesehen_geaendert := false
+var _szene_erste_zeile := false
+var _ueberspringen_knopf: Button
+
+
+func _zeile_gesehen(zeile: String) -> void:
+	if testmodus or in_szene == 0:
+		return
+	if not _gesehen_geladen:
+		_gesehen_geladen = true
+		var f := FileAccess.open(GESEHEN_DATEI, FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_gesehen = d
+	if _szene_erste_zeile:
+		_szene_erste_zeile = false
+		if _gesehen.has(zeile):
+			_ueberspringen_zeigen(true)
+	if not _gesehen.has(zeile):
+		_gesehen[zeile] = 1
+		_gesehen_geaendert = true
+
+
+func _gesehen_speichern() -> void:
+	if not _gesehen_geaendert:
+		return
+	_gesehen_geaendert = false
+	var f := FileAccess.open(GESEHEN_DATEI, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_gesehen))
+
+
+func _ueberspringen_zeigen(an: bool) -> void:
+	if not an:
+		if is_instance_valid(_ueberspringen_knopf):
+			_ueberspringen_knopf.visible = false
+		return
+	if not is_instance_valid(_ueberspringen_knopf):
+		_ueberspringen_knopf = Button.new()
+		_ueberspringen_knopf.text = "»»"
+		_ueberspringen_knopf.focus_mode = Control.FOCUS_NONE
+		_ueberspringen_knopf.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		_ueberspringen_knopf.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
+		_ueberspringen_knopf.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_ueberspringen_knopf.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_ueberspringen_knopf.pressed.connect(szene_ueberspringen)
+		var ebene := CanvasLayer.new()
+		ebene.layer = 120
+		add_child(ebene)
+		ebene.add_child(_ueberspringen_knopf)
+	_ueberspringen_knopf.visible = true
+
+
+## Wie Esc: Popochiu bricht die Szene ab, die stehende Zeile schließt sich (R5-P-15).
+func szene_ueberspringen() -> void:
+	_ueberspringen_zeigen(false)
+	for gedrueckt in [true, false]:
+		var ev := InputEventAction.new()
+		ev.action = "popochiu-skip"
+		ev.pressed = gedrueckt
+		Input.parse_input_event(ev)
 
 
 ## Gehaltene Gesten (Max sitzt auf dem Hebel, liegt nach dem Fall) enden spätestens mit der Szene.
