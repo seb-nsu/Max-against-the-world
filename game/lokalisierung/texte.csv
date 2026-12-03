@@ -2231,6 +2231,7 @@ W1_BRUE_MAX_1020,Behalt ihn noch kurz an. Vielleicht gibt's ja eine Fortsetzung.
 W1_BRUE_PIX_1030,Ich hasse Fortsetzungen.,I hate sequels.
 W1_BRUE_MAX_1040,"Der Troll badet, und die Brücke ist frei. Ich geh jetzt einfach drüber, wie ein ganz normaler Mensch.","The troll's having a bath, and the bridge is free. I'm just going to walk across, like a completely normal person."
 W1_BRUE_MAX_1045,Er planscht und singt dabei leise vor sich hin. Die Fliege liegt neben dem Eimer.,He's splashing about and singing quietly to himself. His bow tie's lying next to the bucket.
+W1_BRUE_MAX_1047,"Die XXL-Ziege steht da, als gehöre ihr die Brücke. Waldemar widerspricht ihr lieber nicht.",The XXL goat stands there like she owns the bridge. Waldemar wisely doesn't argue.
 W1_BRUE_WAL_1050,Noch ein Eimer? Paragraf drei ist erfüllt. Mehr Wasser wäre Luxus. Ich nehme ihn trotzdem. Nein. Regel ist Regel.,Another bucket? Clause three is fulfilled. More water would be a luxury. I'll take it anyway. No. Rules are rules.
 W1_BRUE_WAL_1060,"Wasser? Jetzt schon? Das Bad ist Paragraf drei. Erst das Märchen, dann das Bad. Und keine deiner Ziegen hat bisher einen ganzen Satz gesagt.","Water? Already? The bath is clause three. First the fairy tale, then the bath. And none of your goats has said a full line yet."
 W1_BRUE_WAL_1070,"Finger weg von meinem Bach. Paragraf elf: Wasser bleibt, wo es wohnt. Hol dir eigenes.",Hands off my stream. Clause eleven: water stays where it lives. Get your own.
@@ -2741,6 +2742,8 @@ W1_THRO_PIX_0180_2,"Das ist weniger ein Dunkler Lord, als ein Dunkler Schnupfen.
 W1_THRO_PIX_0185,"Er niest leiser, wenn man ihn ansieht.",He sneezes more quietly when you look at him.
 W1_THRO_PIX_0185_2,Das ist Angst. Lords nennen es Höflichkeit.,That is fear. Lords call it politeness.
 W1_THRO_MOD_0190,Eine Katze! Katzenhaare! Hatschi! Weg mit … hatschi … dem Vieh!,A cat! Cat hair! Atchoo! Get that … atchoo … beast away!
+W1_THRO_MAX_0195,"Solange er mit dem Stab rumfuchtelt, red ich nicht mit ihm. Das Ding muss erst weg.","As long as he's waving that wand around, I'm not talking to him. That thing has to go first."
+W1_THRO_MOD_0197,Gib mir meinen Stab zurück! Ohne den bin ich bloß ein Mann mit … hatschi … Taschentuch.,Give me back my wand! Without it I'm just a man with a … achoo … hanky.
 W1_THRO_MOD_0210,Ein Kochlöffel? Ich habe einen echten Stab! Zittere! Hat… hatschi.,A wooden spoon? I have a real staff! Tremble! Atch… atchoo.
 W1_THRO_MOD_0220,Fisch? Ich bin allergisch. Gegen alles. Hatschi.,Fish? I'm allergic. To everything. Atchoo.
 W1_THRO_MAX_0230,"Wasser hilft nicht gegen Dunkle Lords. Gegen Trolle schon, aber das ist eine andere Geschichte.","Water doesn't help against Dark Lords. Against trolls, sure, but that's another story."
@@ -2842,6 +2845,9 @@ W1_INV_PIX_0175,"Ich habe es noch einmal angesehen. Es ist ein Ei, und zwar ein 
 W1_INV_PIX_0175_2,"Ich bleibe bei meiner Meinung zur Zubereitung: zweieinhalb Minuten, und keine Sekunde länger.","I stand by my opinion on how to cook it: two and a half minutes, and not a second longer."
 W1_ABS_ZEL_0010,Wir haben alles besprochen. Ich muss packen. Eine Prinzessin zieht nicht einfach um. Sie zieht mit Stil um.,We've talked everything through. I have to pack. A princess doesn't just move. She moves with style.
 W1_ABS_ZEL_0020,Wenn du mich retten willst: Trag einen Karton. Sonst: später.,If you want to rescue me: carry a box. Otherwise: later.
+W1_ABS_MAX_0012,Zeldina trägt ihren Karton durchs ganze Märchen und beschwert sich kein einziges Mal. Ich wär nach zwei Räumen fertig.,Zeldina carries her box through the whole fairy tale without a single complaint. I'd be done after two rooms.
+W1_ABS_ZEL_0015,"Geh ruhig vor. Ich trag, du redest, so haben wir's ausgemacht.","Go on ahead. I carry, you talk, that was the deal."
+W1_ABS_TOA_0025,"Die Prinzessin ist bei dir in guten Händen. Ich halte hier unten die Stellung. Einer muss ja winken, wenn ihr zurückkommt.",The princess is in good hands with you. I'll hold the fort down here. Someone has to wave when you come back.
 W1_ABS_WAL_0030,"Paragraf neunzehn: Ein Gespräch endet, wenn alles gesagt ist. Es ist alles gesagt. Bitte weitergehen.",Clause nineteen: A conversation ends when everything has been said. Everything has been said. Please move along.
 W1_ABS_WAL_0040,Ich habe keine Fragen und keine Antworten mehr. Nur noch Musicals. Die singe ich allein.,I have no more questions and no more answers. Only musicals. I sing those alone.
 W1_ABS_HUM_0050,"Mehr weiß ich nicht, Junge. Und was ich weiß, hat schon einen Namen. Wie meine Schwerter.","That's all I know, lad. And what I know already has a name. Like my swords."

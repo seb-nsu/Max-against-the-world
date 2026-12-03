@@ -824,6 +824,7 @@ Rätsel 4c, ins Wasser: Waldemar muss laut Paragraf 3 ins Wasser. Der Eimer vom 
 | W1\_BRUE\_PIX\_1030 | Pixel | Ich hasse Fortsetzungen. | Pixel legt das Fell ab; Vorleger zurück ins Inventar |
 | W1\_BRUE\_MAX\_1040 | Max | Der Troll badet, und die Brücke ist frei. Ich geh jetzt einfach drüber, wie ein ganz normaler Mensch. | Ansehen: Brücke; nach R4 |
 | W1\_BRUE\_MAX\_1045 | Max | Er planscht und singt dabei leise vor sich hin. Die Fliege liegt neben dem Eimer. | Ansehen: Brücke, zweites Mal; nach R4 |
+| W1\_BRUE\_MAX\_1047 | Max | Die XXL-Ziege steht da, als gehöre ihr die Brücke. Waldemar widerspricht ihr lieber nicht. | Ansehen: XXL-Ziege |
 | W1\_BRUE\_WAL\_1050 | Waldemar | Noch ein Eimer? Paragraf drei ist erfüllt. Mehr Wasser wäre Luxus. Ich nehme ihn trotzdem. Nein. Regel ist Regel. | Eimer mit Wasser auf Waldemar; nach R4 |
 | W1\_BRUE\_WAL\_1060 | Waldemar | Wasser? Jetzt schon? Das Bad ist Paragraf drei. Erst das Märchen, dann das Bad. Und keine deiner Ziegen hat bisher einen ganzen Satz gesagt. | Eimer mit Wasser auf Waldemar; vor R4b |
 | W1\_BRUE\_WAL\_1070 | Waldemar | Finger weg von meinem Bach. Paragraf elf: Wasser bleibt, wo es wohnt. Hol dir eigenes. | leerer Eimer auf Bach |
@@ -1390,6 +1391,8 @@ Rätsel 13, das Bossduell, und die letzten Zeilen in Schwurbelstein. Die Rückke
 | W1\_THRO\_PIX\_0180 | Pixel | Pollenstaub, Taschentücher und Selbstmitleid. // Das ist weniger ein Dunkler Lord, als ein Dunkler Schnupfen. Mit Thron. | Ansehen: Moderwort, Pixel |
 | W1\_THRO\_PIX\_0185 | Pixel | Er niest leiser, wenn man ihn ansieht. // Das ist Angst. Lords nennen es Höflichkeit. | Ansehen: Moderwort, Pixel, zweites Mal |
 | W1\_THRO\_MOD\_0190 | Moderwort | Eine Katze! Katzenhaare! Hatschi! Weg mit … hatschi … dem Vieh! | Pixel auf Moderwort |
+| W1\_THRO\_MAX\_0195 | Max | Solange er mit dem Stab rumfuchtelt, red ich nicht mit ihm. Das Ding muss erst weg. | Max spricht Moderwort an, vor dem Niesen |
+| W1\_THRO\_MOD\_0197 | Moderwort | Gib mir meinen Stab zurück! Ohne den bin ich bloß ein Mann mit … hatschi … Taschentuch. | Max spricht Moderwort an, nach dem Niesen, vor dem Kochlöffel |
 
 Das Duell. Reihenfolge: Pollen-Socke, dann Kochlöffel, dann der Spitzname im Gespräch.
 
@@ -1507,6 +1510,9 @@ Ein Klick auf die Figur, wenn im Gesprächsmenü nur noch „Tschüss“ übrig 
 | --- | --- | --- | --- |
 | W1\_ABS\_ZEL\_0010 | Zeldina | Wir haben alles besprochen. Ich muss packen. Eine Prinzessin zieht nicht einfach um. Sie zieht mit Stil um. | Reden: Zeldina, Gespräch erschöpft |
 | W1\_ABS\_ZEL\_0020 | Zeldina | Wenn du mich retten willst: Trag einen Karton. Sonst: später. | Reden: Zeldina, Gespräch erschöpft |
+| W1\_ABS\_MAX\_0012 | Max | Zeldina trägt ihren Karton durchs ganze Märchen und beschwert sich kein einziges Mal. Ich wär nach zwei Räumen fertig. | Zeldina ansehen unterwegs, nach R9, außerhalb des Luftschlosses |
+| W1\_ABS\_ZEL\_0015 | Zeldina | Geh ruhig vor. Ich trag, du redest, so haben wir's ausgemacht. | Zeldina ansprechen unterwegs, Gespräch erschöpft, außerhalb des Luftschlosses |
+| W1\_ABS\_TOA\_0025 | Toadi | Die Prinzessin ist bei dir in guten Händen. Ich halte hier unten die Stellung. Einer muss ja winken, wenn ihr zurückkommt. | Toadi ansprechen nach R9, einmal; Toadi bleibt ab R9 auf dem Dorfplatz |
 | W1\_ABS\_WAL\_0030 | Waldemar | Paragraf neunzehn: Ein Gespräch endet, wenn alles gesagt ist. Es ist alles gesagt. Bitte weitergehen. | Reden: Waldemar, Gespräch erschöpft |
 | W1\_ABS\_WAL\_0040 | Waldemar | Ich habe keine Fragen und keine Antworten mehr. Nur noch Musicals. Die singe ich allein. | Reden: Waldemar, Gespräch erschöpft |
 | W1\_ABS\_HUM\_0050 | Humbert | Mehr weiß ich nicht, Junge. Und was ich weiß, hat schon einen Namen. Wie meine Schwerter. | Reden: Humbert, Gespräch erschöpft |

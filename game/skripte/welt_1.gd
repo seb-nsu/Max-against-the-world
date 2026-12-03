@@ -76,6 +76,10 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		# XXL-Ziege standen beide auf Platz 0 an der Brücke)
 		if da:
 			i += 1
+	# R5-W1-12 (Sebastian, 03.12.2026): Nach R9 hält Toadi auf dem Dorfplatz die Stellung, im
+	# Klassenzimmer steht er dann nicht mehr (keine vierte Figur hinter Max)
+	if Zustand.geloest("R9") and raum.script_name == "Klassenzimmer" and raum.has_character("Toadi"):
+		Spiel.figur_hier("Toadi", false)
 	if is_instance_valid(C.Pixel):
 		# Pixel im Ziegenfell: eigenes Bild, wenn es eins gibt (grafik/figuren/pixel_ziege.png), sonst Fellfarbe
 		var fell := Zustand.ist("W1_PIXEL_IM_FELL")

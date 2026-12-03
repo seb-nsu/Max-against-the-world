@@ -855,6 +855,9 @@ W1_ABS_WAL_0030,Clause nineteen: A conversation ends when everything has been sa
 W1_ABS_WAL_0040,I have no more questions and no more answers. Only musicals. I sing those alone.
 W1_ABS_ZEL_0010,We've talked everything through. I have to pack. A princess doesn't just move. She moves with style.
 W1_ABS_ZEL_0020,If you want to rescue me: carry a box. Otherwise: later.
+W1_ABS_MAX_0012,"Zeldina carries her box through the whole fairy tale without a single complaint. I'd be done after two rooms."
+W1_ABS_ZEL_0015,"Go on ahead. I carry, you talk, that was the deal."
+W1_ABS_TOA_0025,"The princess is in good hands with you. I'll hold the fort down here. Someone has to wave when you come back."
 W1_ANK_MAX_0010,Ow.
 W1_ANK_MAX_0030,"Where are we, anyway? And why does it smell so much like a barn?"
 W1_ANK_MAX_0050,"Fantasy, then. I skipped that season, because the first episode was basically just maps."
@@ -1017,6 +1020,7 @@ W1_BRUE_MAX_0980,Footbath. Counts.
 W1_BRUE_MAX_1020,Keep it on a bit longer. Maybe there's a sequel.
 W1_BRUE_MAX_1040,"The troll's having a bath, and the bridge is free. I'm just going to walk across, like a completely normal person."
 W1_BRUE_MAX_1045,He's splashing about and singing quietly to himself. His bow tie's lying next to the bucket.
+W1_BRUE_MAX_1047,"The XXL goat stands there like she owns the bridge. Waldemar wisely doesn't argue."
 W1_BRUE_MAX_1220,I haven't even set foot on the bridge yet.
 W1_BRUE_MAX_1240,And you're fine with that?
 W1_BRUE_MAX_1260,Then change the statutes.
@@ -2049,6 +2053,8 @@ W1_THRO_MOD_0010,Who dares … atchoo … enter my throne room?
 W1_THRO_MOD_0030,Then … why are you here?
 W1_THRO_MOD_0050,THE ESTATE AGENT! She's already been here! She took photos! Of the bedroom!
 W1_THRO_MOD_0190,A cat! Cat hair! Atchoo! Get that … atchoo … beast away!
+W1_THRO_MAX_0195,"As long as he's waving that wand around, I'm not talking to him. That thing has to go first."
+W1_THRO_MOD_0197,"Give me back my wand! Without it I'm just a man with a … achoo … hanky."
 W1_THRO_MOD_0210,A wooden spoon? I have a real staff! Tremble! Atch… atchoo.
 W1_THRO_MOD_0220,Fish? I'm allergic. To everything. Atchoo.
 W1_THRO_MOD_0250,What … what is that … no … NO … AAATCHOOOO!

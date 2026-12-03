@@ -815,6 +815,15 @@ func _welt_1_r5_bis_r13() -> void:
 	await _rundreise("nach R9")
 	await _gehe("Rankenende", "Dorfplatz")
 	_pruefe(_raum().has_character("Zeldina"), "Zeldina folgt auf den Dorfplatz")
+	# R5-W1-12: unterwegs eigene Zeilen, Toadi hält auf dem Dorfplatz die Stellung
+	var zel: PopochiuCharacter = _c().get_character("Zeldina")
+	await _ansehen(zel, "W1_ABS_MAX_0012")
+	if _raum().has_character("Toadi"):
+		_protokoll_leeren()
+		await _dialog("Toadi").einstieg()
+		_pruefe(_gesagt("W1_ABS_TOA_0025") and Z.ist("W1_TOADI_STELLUNG"), "Toadi bleibt auf dem Dorfplatz (0025)")
+	else:
+		_pruefe(false, "Toadi steht nach R9 auf dem Dorfplatz")
 
 	# --- Rätsel 10: Bergwerk, Weg A und Weg B ---
 	await _gehe("Waldweg", "Trollbruecke")
@@ -942,9 +951,15 @@ func _welt_1_r5_bis_r13() -> void:
 	await _warte_bis(func(): return _gesagt("W1_THRO_MAX_0060"), 10.0)
 	_pruefe(_gesagt("W1_THRO_ZEL_0040"), "Thronsaal: Ankunft (0010–0060)")
 	var mod: PopochiuCharacter = _c().get_character("Moderwort")
+	_protokoll_leeren()
+	await mod.on_click()
+	_pruefe(_gesagt("W1_THRO_MAX_0195"), "R5-W1-31: Moderwort vor dem Niesen (0195)")
 	await _benutze("Kochloeffel", mod, "W1_THRO_MOD_0210")
 	await _benutze("Socke", mod, "W1_THRO_MOD_0250")
 	_pruefe(Z.ist("W1_MOD_GENIEST"), "Moderwort niest (0240–0270)")
+	_protokoll_leeren()
+	await mod.on_click()
+	_pruefe(_gesagt("W1_THRO_MOD_0197"), "R5-W1-31: Moderwort nach dem Niesen (0197)")
 	await _rundreise("R13 halb")
 	await _benutze("Kochloeffel", mod, "W1_THRO_MOD_0290")
 	_pruefe(Z.ist("W1_MOD_KAESE") and not _i().is_item_in_inventory("Kochloeffel"), "Käse-Flüche (0280–0340)")

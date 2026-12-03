@@ -9030,6 +9030,14 @@
       "W1_DORF_MAX_1015"
      ],
      "raum": "dorfplatz"
+    },
+    {
+     "zeile": "W1_BRUE_MAX_1047",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_BRUE_MAX_1047"
+     ],
+     "raum": "trollbruecke"
     }
    ],
    "pixel_auf": [],
