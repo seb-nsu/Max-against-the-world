@@ -26,7 +26,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 110,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 176
   },
   "lachen": {
    "von": 16,

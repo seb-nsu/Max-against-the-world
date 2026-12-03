@@ -90,7 +90,8 @@
     0,
     1,
     0
-   ]
+   ],
+   "schritt_px": 84
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
