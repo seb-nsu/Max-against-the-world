@@ -2362,12 +2362,19 @@ func _rollen(h: CQFigur) -> void:
 	_schleife(sp, 9.0)
 	h.get_node("Sprite2D").visible = false   # die Figur bleibt für die Blase (0220 im Abgehen)
 	var dauer := absf(h.position.x - ROLLEN_ZIEL_X) / 75.0
+	# R5-AN-65: Steht Max auf dem Weg, rollt er hinter ihm vorbei statt durch ihn hindurch
+	var start := h.position
+	var bahn_y := start.y
+	if is_instance_valid(C.Max) and C.Max.is_inside_tree() and C.Max.position.x < start.x \
+			and absf(C.Max.position.y - start.y) < 24.0:
+		bahn_y = maxf(C.Max.position.y - 18.0, 292.0)
 	var t := h.create_tween()
 	t.tween_method(func(x: float) -> void:
+		var y := lerpf(start.y, bahn_y, clampf((start.x - x) / 40.0, 0.0, 1.0))
 		if is_instance_valid(h):
-			h.position.x = x
+			h.position = Vector2(x, y)
 		if is_instance_valid(sp):
-			sp.position.x = roundf(x)
+			sp.position = Vector2(roundf(x), roundf(y))
 			sp.modulate.a = clampf((x - ROLLEN_ZIEL_X) / 60.0, 0.0, 1.0), h.position.x, ROLLEN_ZIEL_X, dauer)
 	await t.finished
 	if is_instance_valid(sp):
