@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
 | **Aufwand** | mittel |
@@ -51,6 +51,16 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
 3. Esc überspringt sofort (R5-P-15), Zeigertext nach dem Klick weg (R5-P-29), Hotspot-Anzeige ohne Überdeckung (R5-P-17), Laden-Seite passt ins Bild (R5-P-04), Aufklapplisten mit Hintergrund (R5-P-03), Doppelklick auf „Verstanden“ beendet nicht das Spiel (GD-P-01), Hand verliert den Gegenstand nicht (R5-W2-18).
 4. Sprache: Menü nach Sprachwechsel neu (R5-P-02), Tastennamen deutsch (R5-P-06), „Use … with UI_OBJ_PIXEL“ (GD-P-02), Option mit unbekanntem Sprecher (R5-W2-13).
 5. Reisetasche: Tasche nicht in sich selbst packen (R5-P-20), Liste rückt nicht nach (R5-W2-53).
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **Leiste blättert (R5-W2-17):** `simple_click_bar_custom.gd`: Passen die Gegenstände nicht zwischen Porträts
+  und Pfote, zeigt die Leiste einen Ausschnitt mit Pfeilen links und rechts; Mausrad über der Leiste blättert
+  auch. Das Pixel-Feld bleibt links stehen, ein neuer Gegenstand holt den Ausschnitt ans Ende.
+  Beleg: `prio1/ap16_leiste_blaettern.png` (22 Gegenstände, oben Ende, unten Anfang).
+
+Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
+Rätselabläufe und bleibt für einen eigenen Teil.
 
 ## Zulieferungen
 
