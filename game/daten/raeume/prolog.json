@@ -1274,6 +1274,18 @@
     },
     {
      "art": "bild",
+     "bild": "res://grafik/ambiente/finale_dampf.png",
+     "bilder": 4,
+     "pos": [
+      366,
+      72
+     ],
+     "fps": 5,
+     "wenn": "FI_HEIMKEHR",
+     "sonst": "F1d"
+    },
+    {
+     "art": "bild",
      "bild": "res://grafik/ambiente/finale_loeffel_tuer.png",
      "pos": [
       324,

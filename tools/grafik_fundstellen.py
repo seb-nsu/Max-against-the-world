@@ -63,8 +63,7 @@ ZURUECKGESTELLT = {
 # Effekte außerhalb von Welt 3 ohne Aufruf (R5-AN-16, AP-25 Entscheidung 191): warten auf das Finale bzw. ein
 # Prop. Sobald eine Datei eine Fundstelle hat, meldet die Prüfung das; jede neue Datei ohne Aufruf ist ein Fehler.
 WARTEN_AUF_FINALE = {
-    "effekt_maschine": "PF-B09, Dachboden-Hintergrund mit der Maschine (Finale) fehlt noch",
-    "effekt_teig": "PF-B10, wie effekt_maschine",
+    "effekt_maschine": "PF-B09, im Spiel nur die Dampfwolken daraus (finale_dampf, tools/grafik_finale/effekte.py)",
     "kerze": "W1-B88, in keinem Raum ist eine Kerze gemalt; braucht erst ein Kerzen-Prop",
 }
 

@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 47 | 4 | 0 | 0 | 16 | 67 |
+| Prolog und Finale (PF) | 49 | 4 | 0 | 0 | 14 | 67 |
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **440** | **7** | **0** | **1** | **119** | **567** |
+| **gesamt** | **442** | **7** | **0** | **1** | **117** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -30,8 +30,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | runde2/PF-B06_zeldina_zauberstab.png | zeldina_zauberstab_einsetzen | nicht eingebaut | Bogen zeigt den alten Umhang; nach PF-F14 (Kleid wie im Spiel, 3.12.) neu aus dem Finale-Blatt |
 | PF-B07 | Roboter-Hausmeister: Ofentür halten | Bewegung | runde2/PF-B07_roboter_ofentuer.png | hausmeister_ofentuer_halten | nicht eingebaut | Bewegung fertig; Roboter-Hausmeister hat noch kein Spiel-Sprite |
 | PF-B08 | Gegenwart-Effekt: Verwandlung | Effekt | nacht/PF-B08_effekt_verwandlung.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
-| PF-B09 | Effekt: Maschine läuft | Effekt | runde2/ambiente/PF-B09_effekt_maschine.png | nein | nicht eingebaut | Streifen fertig; der Hintergrund Dachboden (Finale) mit der Maschine fehlt noch |
-| PF-B10 | Effekt: Teig-Schwall | Effekt | runde2/ambiente/PF-B10_effekt_teig.png | nein | nicht eingebaut | Streifen fertig; der Hintergrund Dachboden (Finale) mit der Maschine fehlt noch |
+| PF-B09 | Effekt: Maschine läuft | Effekt | runde2/ambiente/PF-B09_effekt_maschine.png | finale_dampf | eingebaut (PR #55) | Nur die Dampfwolken, warm getönt, aus dem Schlot, solange die Maschine läuft (effekte.py dampf); die Lämpchen-Reihe passt nicht zu den gemalten Lampen |
+| PF-B10 | Effekt: Teig-Schwall | Effekt | runde2/ambiente/PF-B10_effekt_teig.png | effekt_teig | eingebaut (PR #55) | Trifft Max ins Gesicht bei FI_RAET_NAR_0350, zusammen mit seiner Geste teig_gesicht (finale.gd _teig_schwall) |
 | PF-B11 | Effekt: Staubwolke | Effekt | nacht/PF-B11_effekt_staubwolke.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | PF-B12 | Opa: Gehen | Bewegung | runde2/PF-B12_opa_gehen_c.png | nein | in main: opa: walk (Bein-Rig) |  |
 | PF-B13 | Opa: Reden | Bewegung | runde2/PF-B13_opa_reden.png | opa_reden | eingebaut, in main (PR #30) |  |

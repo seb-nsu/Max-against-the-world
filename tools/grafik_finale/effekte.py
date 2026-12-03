@@ -100,7 +100,25 @@ LAMPE_R = (7.0, 8.5)
 LAMPE_UNTEN = 287
 
 
+def dampf():
+    """PF-B09: nur die Dampfwolken aus effekt_maschine (die Lämpchen-Reihe unten passt nicht zu den gemalten
+    Lampen der Maschine). Steigt aus dem Schlot links neben der Schüssel."""
+    a = np.asarray(Image.open(ZIEL / "effekt_maschine.png").convert("RGBA"))[:DAMPF_HOEHE].copy()
+    for von, nach in DAMPF_FARBEN.items():   # kaltes Blauweiß auf das warme Grau des gemalten Rauchs
+        m = (a[..., :3] == von).all(-1) & (a[..., 3] > 0)
+        a[m, :3] = nach
+    a[..., 3] = np.where(a[..., 3] > 0, 200, 0)   # etwas durchscheinend, der gemalte Rauch bleibt sichtbar
+    return a
+
+
+DAMPF_HOEHE = 62   # ab Zeile 62 die Lämpchen-Reihen
+DAMPF_FARBEN = {(255, 255, 255): (196, 182, 160), (192, 203, 220): (171, 156, 135),
+                (139, 155, 180): (140, 122, 108), (90, 105, 136): (111, 92, 88)}
+
+
 def main():
+    Image.fromarray(dampf(), "RGBA").save(ZIEL / "finale_dampf.png")
+    print("finale_dampf 4 Bilder")
     Image.fromarray(lukenlampe(), "RGBA").save(ZIEL / "finale_lukenlampe.png")
     print("finale_lukenlampe 2 Bilder", LAMPE[2], "x", LAMPE[3])
     if len(sys.argv) < 2:

@@ -647,6 +647,12 @@ func ansehen_inventar_energiezelle(_obj, _x) -> bool:
 	return true
 
 
+## PF-B10: der Teig schießt aus der Ofentür, die nichts mehr hält, und trifft Max ins Gesicht (FI_RAET_NAR_0350)
+func _teig_schwall() -> void:
+	if is_instance_valid(C.Max):
+		Spiel.effekt_einmal("effekt_teig", 6, C.Max.global_position + Vector2(0, -150) * C.Max.scale.y, 10.0)
+
+
 ## Schritt D: Zündkapsel auf den Empfänger, die rote Taste heißt Stopp.
 func gegenstand_empfaenger(_obj, iid) -> bool:
 	match iid:
@@ -666,7 +672,7 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 				return true
 			await _sag("FI_RAET_OPA_0270")
 			if not _g("F1b"):
-				await _szene(["FI_RAET_NAR_0350", "FI_RAET_MAX_0360", "FI_RAET_PIX_0370", "FI_RAET_OPA_0380"])
+				await _szene([_teig_schwall, "FI_RAET_NAR_0350", "FI_RAET_MAX_0360", "FI_RAET_PIX_0370", "FI_RAET_OPA_0380"])
 				return true
 			await _sag("FI_RAET_MAX_0280")
 			Zustand.loese("F1d")
