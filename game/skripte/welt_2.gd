@@ -409,7 +409,16 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		# hinter Pixel, mit Abstand: das Land-Bild ist rund 230 Pixel lang, der Fußpunkt liegt in der Mitte
 		# Steht Pixel nah am linken Rand, kriecht Sobek rechts von ihm (Review 17.11., W2-16)
 		var seite := -150.0 if C.Pixel.position.x - 150.0 >= 60.0 else 150.0
-		Spiel.hinstellen(C.get_character("Sobek"), _sobek_platz(raum, seite))
+		var ziel := _sobek_platz(raum, seite)
+		var sob: PopochiuCharacter = C.get_character("Sobek")
+		# Sichtbar hinterherkriechen (R5-W2-09): ein Stück weiter hinten anfangen und mit dem
+		# vorhandenen Gang „kriechen“ (sobek_land) aufschließen; ohne Platz nach hinten nur hinstellen
+		var start := ziel + Vector2(signf(seite) * 120.0, 0)
+		if Spiel.testmodus or start.x < 60.0 or start.x > raum.width - 60.0 or not sob.has_method("laufen_zu"):
+			Spiel.hinstellen(sob, ziel)
+		else:
+			Spiel.hinstellen(sob, start)
+			sob.call("laufen_zu", ziel, 45.0, "kriechen")
 	# Die Sandale hängt erst nach Tag 1 auf der Säule und nur, bis Pixel sie holt (Review 17.11., W2-26)
 	if rid == "agora" and raum.has_node("Hotspots/SandaleAufDerSaeule"):
 		raum.get_node("Hotspots/SandaleAufDerSaeule").visible = Zustand.geloest("R12") and not Zustand.geloest("R6a")

@@ -69,8 +69,9 @@ Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 | 26 | Welt 4 | Tasten-Effekte (W4-B41 bis B46: Umschalten, Pause, Rückspulen, Stumm, Sendersuchlauf, Kanal 999), Max Comic-Look (B40), Flimmer (B01 bis B03), Pixel-Sternchen (B15), soweit nicht schon als Code gebaut | Code, Gemini nur wo nötig | bis 0,70 $ |
 | 27 | Welt 4 | Fertige Bilder einbauen: Raum W4-R14 (Rückblende), Max auf dem Testbild (F04), Käsemann (F30), Comic-Panels (G05), Requisiten (G09), Deko (G10), Nahansichten Messingschild (N02) und Pausentafel (N03) | Code | 0 |
 | 28 | Rest | W1 Kerze als Prop (B88), W2 Publikum-Sprite (P17), W3 Locher und Konfetti (G06), W3 Lautsprecher Kammer 3 neu (B36), W3 Max in der Pfütze einhängen (F21), Finale-Effekte Maschine und Teig (PF-B09/B10) nach dem Finale-Dachboden | Gemini, Code | 4 bis 6 Bilder, bis 0,45 $ (Finale-Teil in den 10 $) |
-| 29 | AP-11 | Sobek kriecht an Land hinter Pixel her (R5-W2-09, Zeile W2_INV_PIX_0085 aus dem Text-Thread; heute nur hingestellt in welt_2.gd, Bild sobek_land): Kriech-Gang als Bildstreifen aus sobek_land, Prüfung „vier Beine, eine Fußlinie“ | Gemini (im selben Chat aus dem Grundbild) | 2 Bilder ≈ 0,15 $ aus den 9 $ |
+| 29 | AP-11 | ~~Sobek kriecht an Land hinter Pixel her~~ erledigt ohne PC (3.12.): Der Gang `kriechen` in sobek_land gab es schon; beim Betreten eines Raums startet Sobek jetzt 120 px weiter hinten und kriecht zu seinem Platz (welt_2.gd, Beweis `/mnt/project-files/prio1/ap11_sobek_kriecht.gif`) | Code | 0 |
 | 30 | Welt 4 | Testbild-Rätsel 1: eigene Balken-Bilder für das Balken-Minispiel (oberflaeche/minispiel_balken.gd, heute graue Knöpfe). Nicht nötig, nur wenn Budget übrig | Gemini | 1 Bild ≈ 0,07 $ aus den 7 $ |
+| 31 | Welt 3 | Pixel schläft auf dem Handtuch auf dem Dachboden, Zwischenspiel 3 (W3-N-05, offene-punkte W3-10, bisher ohne Shot-ID und ohne Prompt): Prompt nach 00-stil-und-werkzeuge.md selbst schreiben, Bild aus dem Dachboden-Grundbild bzw. Pixel-Stand | Gemini | 1 bis 2 Bilder ≈ 0,15 $ aus den 7 $ |
 
 Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der Freigabe.
 
