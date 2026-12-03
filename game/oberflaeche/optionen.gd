@@ -114,6 +114,7 @@ func _spiel(g: GridContainer) -> void:
 	_wahl(g, "UI_OPT_TEXT_WEITER", "text_auto", [[false, "UI_OPT_PER_KLICK"], [true, "UI_OPT_AUTOMATISCH"]])
 	_schalter(g, "UI_OPT_UNTERTITEL", "untertitel")
 	_schalter(g, "UI_OPT_BRABBEL", "brabbel")
+	_schalter(g, "UI_OPT_STEUERHILFE", "steuerung_hinweis")
 
 
 func _steuerung(g: GridContainer) -> void:

@@ -70,6 +70,7 @@ func _lauf() -> void:
 	await _loeschen()
 	await _controller(spiel)
 	await _errungenschaften(erg)
+	await _steuerhilfe(spiel, einst)
 
 	print("")
 	print("Prüfungen: %d, Fehler: %d" % [_pruefungen, fehler.size()])
@@ -101,6 +102,8 @@ func _einstellungen(einst) -> void:
 	pruefe(einst.wert("musik") == 70 and einst.schrift(10) == roundi(10 * einst._aufloesung), "Zurücksetzen")
 	pruefe(einst.taste("cq_figur_wechseln") == KEY_TAB, "Zurücksetzen: Tab wieder Figur wechseln")
 	pruefe(einst.taste("cq_pause") == KEY_ESCAPE, "Pause auf Esc")
+	pruefe(einst.taste("cq_schnellspeichern") == KEY_F6 and einst.taste("cq_schnellladen") == KEY_F9,
+		"Schnellspeichern F6, Schnellladen F9 (U4: F5 startet im Editor)")
 	pruefe(InputMap.has_action("cq_reiter_vor") and _pad_taste("cq_pause", JOY_BUTTON_START)
 		and _pad_taste("cq_figur_wechseln", JOY_BUTTON_LEFT_SHOULDER),
 		"Controller-Tasten auch nach dem Zurücksetzen")
@@ -415,6 +418,39 @@ func _errungenschaften(erg) -> void:
 		"Errungenschaften bleiben über Spielstände (Datei)")
 	erg.freischalten("GIBT_ES_NICHT")
 	pruefe(erg.anzahl_frei() == 6, "unbekannte ID wird ignoriert")
+
+
+## Steuerungshilfe nach dem Einstieg (UX-Review U5): Maus- und Gamepad-Fassung, Tasten aus der
+## Belegung, „Nicht mehr zeigen“ schaltet die Einstellung ab, im Testmodus erscheint sie nicht.
+func _steuerhilfe(spiel, einst) -> void:
+	print("Steuerungshilfe")
+	var tafel_skript = load("res://oberflaeche/steuerung_hinweis.gd")
+	einst.setze("steuerung_hinweis", true)
+	var ohne := Node.new()
+	root.add_child(ohne)
+	await tafel_skript.zeigen(ohne)
+	pruefe(ohne.get_child_count() == 0, "Testmodus: keine Steuerungshilfe")
+	ohne.queue_free()
+	for pad in [false, true]:
+		var tafel = tafel_skript.new()
+		tafel.gamepad = pad
+		root.add_child(tafel)
+		await _warten()
+		var zeilen: Array = tafel.zeilen()
+		pruefe(zeilen.size() == 7, "Steuerungshilfe %s: sieben Zeilen" % ("Gamepad" if pad else "Maus"))
+		for z in zeilen:
+			pruefe(not str(z[0]).begins_with("UI_") and not str(z[1]).begins_with("UI_"),
+				"Steuerungshilfe: Text übersetzt (%s)" % str(z))
+		if not pad:
+			pruefe(zeilen[4][0] != "–" and zeilen[6][0] != "–", "Steuerungshilfe: Tasten aus der Belegung")
+			tafel.schliessen()
+			pruefe(einst.wert("steuerung_hinweis") == true, "ohne Haken bleibt die Steuerungshilfe an")
+		else:
+			tafel._nicht_mehr.button_pressed = true
+			tafel.schliessen()
+			pruefe(einst.wert("steuerung_hinweis") == false, "„Nicht mehr zeigen“ schaltet sie ab")
+		await _warten()
+	einst.setze("steuerung_hinweis", true)
 
 
 func _pad_taste(aktion: String, knopf: JoyButton) -> bool:

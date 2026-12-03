@@ -195,6 +195,15 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 | W4-G6 | Gepard als Probelauf für alle Tiere: erst wenn der Sprint im Raum passt, die übrigen fünf Tierarten | Claude nach dem Figurenblatt | `grafik/status-alle-shots.md` |
 | W4-G7 | Comic-Shader für Max, Pixel und Käsemann im Comic-Kanal (Kontur und Rasterpunkte) gibt es noch nicht | Claude beim Einbau | `game/` |
 
+## UX-Review (27. November 2026)
+
+U1 bis U5 sind am 3. Dezember 2026 erledigt (Browser-Link und Abschnitt „Spielen“ in der README, Schreibweise „worlds“, Schnellspeichern auf F6, Steuerungshilfe zu Spielbeginn; Entscheidungen in `entscheidungen.md`). Offen bleibt nur:
+
+| Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
+| --- | --- | --- | --- |
+| U2a | Das GitHub-Repository heißt noch „Max-against-the-world“. Eine Umbenennung auf „worlds“ ändert die Adresse des Web-Builds (GitHub leitet nur das Repository weiter, nicht die Pages-Seite) | Sebastian entscheidet, ob und wann | `README.md` |
+| U5a | Steuerungshilfe einmal am Bildschirm ansehen (Maus und Gamepad, große Schrift) | Sebastian beim nächsten Anspielen | `05-spielsysteme.md` (UI) |
+
 ## Automatisierung
 
 Alle sechzehn Ideen sind in `03-produktion.md` (Abschnitt Automatisierung) mit Nutzen, Aufwand und Stufe beschrieben. Hier stehen nur die, an denen noch etwas offen ist. Erledigt und deshalb gestrichen: A13 (`tools/pruefen.py`), A14 (`tools/spieldaten.py`) und A16 (`game/tests/bildschirm_vergleich.gd`). Die Dokument-Prüfung deckt auch den Dokument-Teil von A2 ab.
