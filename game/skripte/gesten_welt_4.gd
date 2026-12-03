@@ -6,7 +6,7 @@ extends RefCounted
 ##   WARTEN  Figur-ID → [{gesten, abstand: [min, max], halten, raum, abschnitt, nach, vor, schalter}]
 ## Zugeordnet nach den Regie-Angaben in docs/skript/welt-4.md. Die Bewegungen kommen aus den
 ## Posenbögen W4-P01, W4-P02, W4-P06 bis W4-P29 und den Tierbögen W4-T01 bis T06 (tools/grafik_w4/gesten_w4.py, Folgen in gesten_folgen.txt).
-## Max und Pixel stehen in gesten_einsatz.gd. Fledermann hat reden_finger und laken_werfen nur
+## Max und Pixel stehen in gesten_einsatz.gd; Pixels Welt-4-Posen (Bögen W4-P05a/b) hier unten. Fledermann hat reden_finger und laken_werfen nur
 ## kopfüber (Kapitolis); in anderen Räumen wird die Geste still übergangen.
 
 const ZEILE := {
@@ -21,6 +21,11 @@ const ZEILE := {
 	"W4_FRIE_MAX_0380": ["MAX", "lichtroehre_heben", "mit"],         # leuchtet im Nebel
 	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "vor"],     # WRRUMM im Comic-Kanal
 	"W4_KAPI_MAX_0010": ["MAX", "haende_ansehen", "mit"],            # betrachtet seine Hände
+	# Pixel (Bögen W4-P05a, W4-P05b; Farben an das Grundblatt angeglichen, pixel_farben_nach.py)
+	"W4_KAPI_PIX_0030": ["PIX", "kerzengerade", "mit"],             # sitzt kerzengerade und zählt auf
+	"W4_VERH_PIX_0200": ["PIX", "drehbuch_stibitzen", "mit"],       # nimmt das Drehbuch ins Maul
+	"W4_STUD_PIX_0120": ["PIX", "hoodie_ziehen", "mit"],            # zieht Max am Hoodie aus dem Sofa
+	"W4_FABR_PIX_0350": ["PIX", "heldenpose", "mit"],               # macht die Heldenpose nach
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],          # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],         # Preisschild am Ärmel baumelt

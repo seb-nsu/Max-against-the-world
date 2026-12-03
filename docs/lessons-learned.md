@@ -587,3 +587,6 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
 - Kostümvarianten einer Figur (Käsemann) lassen sich ohne neue Bögen als Überlagerung auf den fertigen Bildsatz legen
   (`tools/grafik_w4/kaesemann.py`). Vorteil: Lauf, Gesten und Mund bleiben deckungsgleich. Nachteil: neue Posen des
   Kostüms brauchen trotzdem einen eigenen Bogen.
+- Kleine Farbflächen (Augen, Halsband) gehen beim Farbabgleich eines Posenbogens leicht auf eine Nachbarfarbe
+  über, und `--zusatzfarben` hilft nicht, wenn die Farbe schon in der Sprite-Palette ist. Verlässlich war: im Bogen
+  vorher auf die reinen Zielfarben setzen und nach dem Abgleich nach Lage nachordnen (Pixel W4-P05).

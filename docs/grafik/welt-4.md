@@ -395,6 +395,9 @@ Baustein POSENBOGEN, das fertige Konzeptblatt der Figur anhängen (bei Max sein 
 
 **Käsemann (3. Dezember 2026):** Ohne Gemini (PC aus) als Überlagerung auf Max' ganzem Bildsatz gebaut: `tools/grafik_w4/kaesemann.py` legt auf jedes der 321 Bilder von `max.png` eine gelbe Augenmaske mit Löchern (Höhe aus dem Augenweiß) und einen weißen Umhang hinter den Rücken (23 bis 74 % der Höhe, Saum leicht wehend in den Laufbildern). Ergebnis `max_kaesemann.png` mit gleichem json, damit Lauf, Gesten und Reden unverändert funktionieren. Eingesetzt per `_variante` in `welt_4.gd`: nur im Comic-Kanal ab R10, bis Max ihn zum ersten Mal verlässt (`W4_KAESEMANN_ABGELEGT`). Die Pose-Gesten aus dem Konzeptblatt (Fäuste in die Hüften, Umhang abnehmen) fehlen noch und brauchen einen Posenbogen.
 
+**Pixel Welt 4 (3. Dezember 2026):** Die Bögen W4-P05a und P05b sind auf Pixels neues Grundblatt aus AP-01 umgerechnet. Beim Farbabgleich landeten Augen und Halsband auf dem Ohren-Rosa; `pixel_halsband.py` setzt deshalb vorher Halsband, Augen und Ohren im Bogen auf die reinen Grundblatt-Farben, `pixel_farben_nach.py` ordnet Rosa und Rot danach nach Lage zu (oben und kleine Flächen Rosa, sonst Halsband-Rot). Der Hoodie-Bogen war zu groß (`--hoehe 56` statt 80). Eingebaut in `gesten_welt_4.gd`: `kerzengerade` (KAPI_PIX_0030), `drehbuch_stibitzen` (VERH_PIX_0200), `hoodie_ziehen` (STUD_PIX_0120), `heldenpose` (FABR_PIX_0350). Die Gesten hängt `gesten_w4.py pixel` an `pixel.png` an; wer das Blatt mit `tools/figuren/pixel/ein_kater.py` neu baut, muss danach `gesten_w4.py <arbeit> pixel` wieder laufen lassen. Prüfung im Raum: `tests/werkzeuge/pixel_aufnahme_w4.gd`.
+
+
 
 ### Minispiele und Benutzeroberfläche
 

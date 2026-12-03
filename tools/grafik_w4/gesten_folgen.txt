@@ -89,3 +89,7 @@ zombie|ins_grab|110|-|fuss|P=t08|R*2,P6,P5,P4*2,P3*3,P2*3,P1*4
 zombie|aufstehen|120|-|fuss|P=t08|P1*3,P2*4,P3*4,P4*5,P5*2,P6*2,R*2
 geist|flucht|90|S|fuss|P=t05f|P3^4,P3^6
 gepard|hinlegen|130|-|fuss|P=t09|P1*3,P2*4,P3*3,P4*2
+pixel|kerzengerade|120|-|fuss|P=q05a|R*2,P1*14,R*2
+pixel|drehbuch_stibitzen|110|-|fuss|P=q05a|R*2,P2*14,R*2
+pixel|heldenpose|120|-|fuss|P=q05a|R*2,P3*14,R*2
+pixel|hoodie_ziehen|110|-|fuss|P=q05b|R*2,P1*16,R*2

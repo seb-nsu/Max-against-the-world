@@ -13,8 +13,11 @@ r max q02 W4-P02_max_lichtroehre 4 --haar 262b44:733e39 --farbtausch 5a6988:3a44
 r max q03 W4-P03_max_fabrik 4 --ref-pose 3 --haar 181425:733e39:0.3 --haut 205-235:124e89 --farbtausch 5a6988:3a4466 --zusatzfarben f6dc6a,e2b83a,b8862a,f4f4f8 --farben 28 --bodenreste
 r max q03g W4-P03_max_fabrik 4 --ref-pose 3 --haar 181425:733e39:0.3 --haut 205-235:124e89 --farbtausch 5a6988:3a4466 --zusatzfarben f6dc6a,e2b83a,b8862a,f4f4f8 --farben 64 --zusatz-min 0 --bodenreste   # nur Pose 4 (Käse): mit 28 Farben verschwindet das Käsegelb in der Haut
 r max_kaesemann q04 W4-P04_kaesemann 4 --sprite max
-r pixel q05a W4-P05a_pixel 3
-r pixel q05b W4-P05b_pixel 1 --hoehe 80
+# Pixel: Halsband vorher auf ff0044 (pixel_halsband.py), Augen auf feae34; Größe wie das Grundblatt aus #52
+for b in W4-P05a_pixel W4-P05b_pixel; do python3 tools/grafik_w4/pixel_halsband.py "$F/$b.png" "$F/${b}_rot.png"; done
+r pixel q05a W4-P05a_pixel_rot 3
+r pixel q05b W4-P05b_pixel_rot 1 --hoehe 56
+python3 tools/grafik_w4/pixel_farben_nach.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}" q05a q05b
 r gerd_glueck q06 W4-P06_gerd_glueck 4 --oben 0.90
 r gerd_glueck q07 W4-P07_gerd_glueck_2 4 --oben 0.91
 r gerd_glueck z06 W4-P06_gerd_glueck_zw 4 --streng --oben 0.94
