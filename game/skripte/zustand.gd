@@ -175,6 +175,12 @@ func status(id: String, ab := "") -> String:
 	var bis: String = VERPASST.get(ab, {}).get(id, "")
 	if not bis.is_empty() and geloest(bis, ab):
 		return "gesperrt"
+	# Weg-Alternativen (R10a/R10b unter „benoetigt_eins_von“): Ist das Ober-Rätsel über einen anderen
+	# Weg gelöst, braucht es diesen Weg nicht mehr; sonst bliebe die Pfote darauf stehen (Review 21.11.,
+	# R5-W1-01)
+	for o in alle_raetsel(ab):
+		if id in o.get("benoetigt_eins_von", []) and geloest(o.id, ab):
+			return "gesperrt"
 	for v in r.get("benoetigt", []):
 		if not _voraussetzung(v, ab):
 			return "gesperrt"

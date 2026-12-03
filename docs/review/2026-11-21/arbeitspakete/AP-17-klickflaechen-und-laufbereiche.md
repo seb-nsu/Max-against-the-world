@@ -51,8 +51,16 @@ Klickflächen, die zu klein sind, unter der Leiste liegen oder von anderen über
 - **Laser nach R9c (R5-W3-08):** `welt_3.gd` `_laser_flaeche`: danach nur noch der linke Pfosten.
 - Belege: `prio1/ap17_*.png`.
 
-Offen: Treppe im Prolog (GD-P-05, Ablauf statt Fläche), Telefonbuchseite (R5-W3-23, braucht Zeilen),
-Prüfung aller Welten in `pruefen.py`.
+## Umsetzung Teil 2 (Nacht 02./03.12., PR #52)
+
+- **Treppe im Prolog (GD-P-05):** Linksklick auf die Treppe gibt an den Ausgang „Dachboden“ weiter
+  (`hotspot_treppe.gd`): Max steigt hinauf, Sperren und Raumwechsel macht der Ausgang. Der Rechtsklick sagt
+  weiter die Ansehen-Zeile. Die beiden Benutzen-Zeilen `P0_TREP_MAX_0060`/`0065` werden damit nicht mehr
+  gesagt; sie bleiben im Text (keine Textänderung in der Nacht), Entfernen gehört in die Textrunde AP-21.
+- **Prüfung aller Welten:** mit AP-24 Teil 1 (WF-11), für Prolog bis Welt 2 und Welt 4 als Hinweis.
+
+Offen: Telefonbuchseite (R5-W3-23, braucht Zeilen); die 24 Flächen, die `pruefen.py --hinweise` unter der
+Leiste oben meldet, einzeln ansehen.
 
 ## Zulieferungen
 

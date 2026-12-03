@@ -6,8 +6,8 @@ extends CQHotspot
 
 
 ## Schon beim ersten Ansehen (0620, gleich danach 0630) öffnet sich die Nahansicht; ab dann
-## kennt Max die Nummer. Die Lösung von P3 steht nicht hinter einem zweiten Klick.
+## kennt Max die Nummer. Die Lösung von P3 steht nicht hinter einem zweiten Klick. Auch jedes
+## spätere Ansehen öffnet sie, weil die Pfote bei P3 genau dorthin schickt (Review 21.11., GD-P-08).
 func _on_right_click() -> void:
-	var zeile := await ansehen()
-	if zeile == "P0_DACH_MAX_0620":
-		await Spiel.nahansicht_zeigen("kalender")
+	await ansehen()
+	await Spiel.nahansicht_zeigen("kalender")
