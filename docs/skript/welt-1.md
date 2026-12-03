@@ -157,7 +157,7 @@ Rätsel 3, zweite Ziege: Max heftet den Bestellzettel ans Dorfbrett, Rotkäppche
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
 | W1\_DORF\_MAX\_0910 | Max | „Eine Ziege, Größe: mittel.“ Abschicken. | Bestellzettel auf Dorfbrett; pinnt ihn an |
-| W1\_DORF\_NAR\_0920 | – | Ein Fahrradhupen-Geräusch. Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes. | Szene ohne Text |
+| W1\_DORF\_NAR\_0920 | – | Ein Fahrradhupen-Geräusch. // Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes. | Szene ohne Text |
 | W1\_DORF\_ROT\_0930 | Rotkäppchen | Lieferung für … Max? Eine Ziege, Größe mittel. Mittel war leider aus, ich hab dir XXL mitgebracht. Da wächst du schon noch rein. | winkt |
 | W1\_DORF\_XXL\_0940 | XXL-Ziege | Mäh. | sehr tief |
 | W1\_DORF\_MAX\_0950 | Max | Das ist keine Ziege. Das ist ein Sofa mit Hörnern. |  |

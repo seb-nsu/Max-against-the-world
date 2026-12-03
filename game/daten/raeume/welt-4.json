@@ -114,7 +114,8 @@
        "zeile": "W4_TEST_MAX_0210",
        "sprecher": "MAX",
        "blasen": [
-        "W4_TEST_MAX_0210"
+        "W4_TEST_MAX_0210",
+        "W4_TEST_MAX_0210_2"
        ]
       },
       {
@@ -1695,7 +1696,8 @@
          "zeile": "W4_SAV_ERZ_0200",
          "sprecher": "ERZ",
          "blasen": [
-          "W4_SAV_ERZ_0200"
+          "W4_SAV_ERZ_0200",
+          "W4_SAV_ERZ_0200_2"
          ],
          "bedingung_text": "ins Notizbuch"
         },
@@ -1737,7 +1739,8 @@
          "zeile": "W4_SAV_ERZ_0230",
          "sprecher": "ERZ",
          "blasen": [
-          "W4_SAV_ERZ_0230"
+          "W4_SAV_ERZ_0230",
+          "W4_SAV_ERZ_0230_2"
          ]
         },
         {
@@ -2654,7 +2657,8 @@
        "sprecher": "PIX",
        "blasen": [
         "W4_KELL_PIX_0070",
-        "W4_KELL_PIX_0070_2"
+        "W4_KELL_PIX_0070_2",
+        "W4_KELL_PIX_0070_3"
        ]
       },
       {
@@ -4549,7 +4553,8 @@
        "zeile": "W4_WERB_NAR_0230",
        "sprecher": "NAR",
        "blasen": [
-        "W4_WERB_NAR_0230"
+        "W4_WERB_NAR_0230",
+        "W4_WERB_NAR_0230_2"
        ],
        "gegenstand": "amboss",
        "folge": [
@@ -4583,7 +4588,8 @@
        "zeile": "W4_WERB_MAX_0260",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0260"
+        "W4_WERB_MAX_0260",
+        "W4_WERB_MAX_0260_2"
        ]
       },
       {
@@ -4615,14 +4621,16 @@
        "zeile": "W4_WERB_MAX_0270",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0270"
+        "W4_WERB_MAX_0270",
+        "W4_WERB_MAX_0270_2"
        ]
       },
       {
        "zeile": "W4_WERB_MAX_0275",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0275"
+        "W4_WERB_MAX_0275",
+        "W4_WERB_MAX_0275_2"
        ],
        "mal": 2
       }
@@ -4654,7 +4662,8 @@
        "zeile": "W4_WERB_MAX_0285",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0285"
+        "W4_WERB_MAX_0285",
+        "W4_WERB_MAX_0285_2"
        ],
        "mal": 2
       }
@@ -4711,7 +4720,8 @@
        "zeile": "W4_WERB_MAX_0300",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0300"
+        "W4_WERB_MAX_0300",
+        "W4_WERB_MAX_0300_2"
        ]
       },
       {
@@ -4743,7 +4753,8 @@
        "zeile": "W4_WERB_MAX_0400",
        "sprecher": "MAX",
        "blasen": [
-        "W4_WERB_MAX_0400"
+        "W4_WERB_MAX_0400",
+        "W4_WERB_MAX_0400_2"
        ]
       },
       {
@@ -4981,7 +4992,8 @@
       "zeile": "W4_WERB_MAX_0220",
       "sprecher": "MAX",
       "blasen": [
-       "W4_WERB_MAX_0220"
+       "W4_WERB_MAX_0220",
+       "W4_WERB_MAX_0220_2"
       ],
       "bedingung_text": "nach 0360 (lag unter den Panels)"
      }
@@ -6521,7 +6533,8 @@
      "zeile": "W4_SAV_MAX_0310",
      "sprecher": "MAX",
      "blasen": [
-      "W4_SAV_MAX_0310"
+      "W4_SAV_MAX_0310",
+      "W4_SAV_MAX_0310_2"
      ],
      "raum": "savanne"
     },
@@ -6939,7 +6952,8 @@
      "zeile": "W4_WERB_MAX_0460",
      "sprecher": "MAX",
      "blasen": [
-      "W4_WERB_MAX_0460"
+      "W4_WERB_MAX_0460",
+      "W4_WERB_MAX_0460_2"
      ],
      "raum": "werbespot_set"
     },
@@ -7564,7 +7578,8 @@
        "zeile": "W4_GLUE_GER_0340",
        "sprecher": "GER",
        "blasen": [
-        "W4_GLUE_GER_0340"
+        "W4_GLUE_GER_0340",
+        "W4_GLUE_GER_0340_2"
        ],
        "regie": "Alibi Geier bestätigt, ins Notizbuch"
       },
@@ -7719,7 +7734,8 @@
        "zeile": "W4_SIT_SMU_0360",
        "sprecher": "SMU",
        "blasen": [
-        "W4_SIT_SMU_0360"
+        "W4_SIT_SMU_0360",
+        "W4_SIT_SMU_0360_2"
        ],
        "regie": "LAC"
       },
@@ -7840,7 +7856,8 @@
        "zeile": "W4_SIT_VAT_0420",
        "sprecher": "VAT",
        "blasen": [
-        "W4_SIT_VAT_0420"
+        "W4_SIT_VAT_0420",
+        "W4_SIT_VAT_0420_2"
        ],
        "regie": "Hinweis R3"
       },
@@ -8000,7 +8017,8 @@
        "zeile": "W4_VERH_KOM_0020",
        "sprecher": "KOM",
        "blasen": [
-        "W4_VERH_KOM_0020"
+        "W4_VERH_KOM_0020",
+        "W4_VERH_KOM_0020_2"
        ],
        "regie": "ins Notizbuch"
       },
@@ -8032,7 +8050,8 @@
        "zeile": "W4_VERH_KOM_0040",
        "sprecher": "KOM",
        "blasen": [
-        "W4_VERH_KOM_0040"
+        "W4_VERH_KOM_0040",
+        "W4_VERH_KOM_0040_2"
        ],
        "regie": "Hinweis R4a"
       },
@@ -8564,7 +8583,8 @@
        "zeile": "W4_KAPI_MAX_0420",
        "sprecher": "MAX",
        "blasen": [
-        "W4_KAPI_MAX_0420"
+        "W4_KAPI_MAX_0420",
+        "W4_KAPI_MAX_0420_2"
        ],
        "regie": "im Seil, monoton"
       },
@@ -8589,7 +8609,8 @@
        "zeile": "W4_KAPI_WIL_0450",
        "sprecher": "WIL",
        "blasen": [
-        "W4_KAPI_WIL_0450"
+        "W4_KAPI_WIL_0450",
+        "W4_KAPI_WIL_0450_2"
        ],
        "regie": "Hinweis R10c"
       },
@@ -8621,7 +8642,8 @@
        "zeile": "W4_KAPI_WIL_0470",
        "sprecher": "WIL",
        "blasen": [
-        "W4_KAPI_WIL_0470"
+        "W4_KAPI_WIL_0470",
+        "W4_KAPI_WIL_0470_2"
        ],
        "regie": ""
       },
