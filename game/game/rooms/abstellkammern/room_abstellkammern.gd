@@ -128,7 +128,7 @@ func geheimtuer() -> void:
 	var uebrig := PASSWORT_TEILE.duplicate()
 	var folge: Array = []
 	while not uebrig.is_empty():
-		var wahl := await Spiel.auswahl(uebrig)
+		var wahl := await Spiel.auswahl_gemischt(uebrig)  # R5-W1-29: nicht in Lösungsreihenfolge
 		if wahl < 0 or wahl >= uebrig.size():
 			return  # abgebrochen
 		folge.append(uebrig.pop_at(wahl))

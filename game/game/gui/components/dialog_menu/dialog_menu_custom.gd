@@ -73,3 +73,34 @@ func _hoehe_anpassen() -> void:
 	var rand := stil.get_margin(SIDE_TOP) + stil.get_margin(SIDE_BOTTOM) + 1.0 if stil else 0.0
 	panel_container.size.y = minf(hoehe + rand, float(max_height))
 	panel_container.position.y = PopochiuUtils.e.height - panel_container.size.y
+
+
+## Sicherheitsnetz (Review 21.11., R5-W4-11, wirkt auf alle Welten): Ein Rechtsklick, solange die
+## Auswahl offen ist, beendet das Gespräch, auch wenn es keine „Tschüss“-Option (mehr) gibt. Bei
+## einer Auswahl ohne Gespräch (Spiel.auswahl: Kacheln, Buchsen, Paraden …) bricht er sie ab, wie
+## „Doch nicht“ (Rückgabe -1). Kein neuer Text: das Gespräch endet ohne Abschiedszeile.
+var _inline := false
+
+
+func _create_inline_options(opts: Array) -> void:
+	_inline = true
+	super(opts)
+
+
+func _input(event: InputEvent) -> void:
+	if not visible or PopochiuUtils.get_click_button_index(event) != MOUSE_BUTTON_RIGHT:
+		return
+	get_viewport().set_input_as_handled()
+	var inline := _inline
+	_inline = false
+	PopochiuUtils.g.unblock()
+	hide()
+	if inline:
+		PopochiuUtils.d.option_selected.emit(null)
+	elif is_instance_valid(PopochiuUtils.d.current_dialog):
+		PopochiuUtils.d.current_dialog.stop()
+
+
+func _on_option_clicked(opt: PopochiuDialogOption) -> void:
+	_inline = false
+	super(opt)

@@ -2,7 +2,7 @@
 
 Feste Fassungen der Review-Skripte vom 20.11. mit dem Abschnitt als Parameter. Sie laufen nicht in der CI: `pruefen.yml` und `testbuild.yml` rufen ihre Tests einzeln mit Namen auf, und der Export schließt `tests/*` aus. Persönliche Arbeitskopien heißen `game/tests/_*.gd` und sind in `.gitignore`.
 
-Beide brauchen ein Fenster (nicht `--headless`); aus dem Checkout starten, das Fenster liegt außerhalb des Bildschirms:
+Beide brauchen ein Fenster (nicht `--headless`); aus dem Checkout starten. Damit das Fenster wirklich außerhalb des Bildschirms bleibt, die Umgebungsvariable `CQ_FENSTER=aus` setzen (Review 21.11., WF-09): Ohne sie setzt `Einstellungen._fenster_anwenden()` Größe und Lage beim Start neu, und `--position` wirkt nicht. In PowerShell `$env:CQ_FENSTER="aus"`, unter Linux `CQ_FENSTER=aus godot …`.
 
 ```
 godot --path game --position 6000,3000 -s res://tests/werkzeuge/raumaufnahme.gd -- welt-3 [AUSGABE] [ende|varianten|code] [nur=raum,raum]
