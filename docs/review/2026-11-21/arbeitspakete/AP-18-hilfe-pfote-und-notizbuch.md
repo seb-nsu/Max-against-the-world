@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #52 gemergt; Steckbrief auf Maklerin im PR #54); Rest braucht Texte (Ziele, Hinweise je Teilstand) |
+| **Status** | erledigt (Ziele und Hinweise am 03.12.) |
 | **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |
@@ -62,6 +62,10 @@ Die Pfote kennt Inventar und Teilstand nicht, bleibt auf erledigten Rätseln ste
 2. Notizbuch Welt 2 mit Zielen und Regeln, ohne Textschlüssel, Zeilen nicht abgeschnitten.
 3. Zwischen den Testkammern und nach R5 in Welt 3 einen Hinweis.
 4. Prüfung: für jeden Kontrollpunkt Stufe 1 bis 3 abfragen (Fernsteuerung, [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md)).
+
+## Umsetzung Teil 3 (03.12., Thread „Text- und Entscheidungspunkte durchgehen“)
+
+Die Textreste aus der Nacht sind umgesetzt (Commits auf `claude/project-thread-rtrufp`): Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz `UI_BENUTZEN_MIT` (GD-P-02), Reste in Opas Fundkiste und Vertragsrückgabe (R5-W2-36, R5-W1-26), Telefonbuch benutzen nimmt die Seite (R5-W3-23), Notizbuch-Ziele Welt 2 und 3 (R5-W2-31), Hinweise je Teilstand (R5-P-16, R5-W1-02, R5-W1-03, GD-W1-11, GD-W1-12, GD-W2-11, R5-W3-10, R5-W3-18), Leertexte im Notizbuch (R5-P-05b), Neustart mit Startoptionen (R5-P-07 b). Nicht nachgestellte Fehler (R5-W1-44, R5-W2-18) liegen beim Klick-Durchspieltest.
 
 ## Zulieferungen
 

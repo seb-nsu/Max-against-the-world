@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest offen: Klick-Durchspieltest, Anfangsstände, Gespräche in Tests |
+| **Status** | Teil erledigt (PR #52, #54); Rest im Thread „Klick-Durchspieltest aufbauen“ nach Prio 1 |
 | **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | fast erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Hauptmenü ohne Neustart bewusst nicht umgesetzt |
+| **Status** | erledigt bis auf R5-W1-44 (Waldemar nach dem Laden, an den Klicktest übergeben); Neustart mit Startoptionen (R5-P-07 b) am 03.12. |
 | **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (vor allen weiteren Prio-2-Paketen) |
@@ -70,6 +70,10 @@ Neustart); das Welt-3-Ende ist nur im Code und als Methodenprüfung getestet, ni
 - Nicht geändert: R5-P-07 (Hauptmenü ohne Neustart). Der Neustart ist der einzige sichere Weg zu einem ganz
   frischen Popochiu-Zustand; ohne echten Klicklauf wäre ein Umbau riskanter als der kosmetische Fund.
   R5-W1-44 weiter nicht nachgestellt (AP-04 stellt Figuren außerhalb des Raums zurück).
+
+## Umsetzung Teil 3 (03.12., Thread „Text- und Entscheidungspunkte durchgehen“)
+
+Die Textreste aus der Nacht sind umgesetzt (Commits auf `claude/project-thread-rtrufp`): Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz `UI_BENUTZEN_MIT` (GD-P-02), Reste in Opas Fundkiste und Vertragsrückgabe (R5-W2-36, R5-W1-26), Telefonbuch benutzen nimmt die Seite (R5-W3-23), Notizbuch-Ziele Welt 2 und 3 (R5-W2-31), Hinweise je Teilstand (R5-P-16, R5-W1-02, R5-W1-03, GD-W1-11, GD-W1-12, GD-W2-11, R5-W3-10, R5-W3-18), Leertexte im Notizbuch (R5-P-05b), Neustart mit Startoptionen (R5-P-07 b). Nicht nachgestellte Fehler (R5-W1-44, R5-W2-18) liegen beim Klick-Durchspieltest.
 
 ## Zulieferungen
 

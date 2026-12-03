@@ -1,6 +1,6 @@
 # Lessons Learned
 
-Gesammelt aus der Arbeit an Prolog, Welt 1 und Welt 2 (6. bis 17. November 2026, Abschnitt 11 aus dem Review vom 17. November), ergänzt um Welt 3 und die Umsetzung des Reviews vom 20. November (bis 21. November 2026). Das Dokument soll Welt 3, Welt 4 und das Finale schneller machen: Was hat funktioniert, wo hat es mehrere Runden gebraucht, und wie sparen wir uns die beim nächsten Mal.
+Gesammelt aus der Arbeit an Prolog, Welt 1 und Welt 2 (6. bis 17. November 2026, Abschnitt 11 aus dem Review vom 17. November), ergänzt um Welt 3 und die Umsetzung des Reviews vom 20. November (bis 21. November 2026). Welt 3 und Welt 4 sind gebaut, ergänzt bis zum Review vom 21. November (Umsetzung 3. Dezember 2026). Das Dokument soll das Finale und spätere Arbeiten schneller machen: Was hat funktioniert, wo hat es mehrere Runden gebraucht, und wie sparen wir uns die beim nächsten Mal.
 
 Die verbindlichen Regeln für Stil, Bausteine und Prompts stehen weiterhin in `grafik/00-stil-und-werkzeuge.md`, Entscheidungen in `entscheidungen.md`. Hier steht das Warum und die Arbeitsweise. Schalter und Aufrufe einzelner Werkzeuge gehören in deren `liesmich.md` (zum Beispiel `tools/grafik_w3/liesmich.md`, `game/tests/werkzeuge/liesmich.md`), nicht hierher.
 
@@ -13,7 +13,7 @@ Die verbindlichen Regeln für Stil, Bausteine und Prompts stehen weiterhin in `g
 5. **Posenbögen mit festen Spalten.** Höchstens vier Posen, jede in eigener Spalte, mindestens eine Kopfbreite Magenta dazwischen, Vorlage ist immer das saubere Konzeptblatt.
 6. **Varianten im selben Chat aus dem Grundbild.** Zweite Fassungen (Tür offen, Nase ab) und Korrekturen per Maske, und beim Einbau nur die geänderte Stelle ins Grundbild setzen. **Vor jedem Einbau in einen bestehenden Raum dessen aktuellen Zustand und die Perspektive des Gegenstands prüfen** (feste Regel, Sebastian 21.11., Abschnitt 4).
 7. **Breite Räume als ein Panorama.** Ein fertiges Bild im selben Chat auf 32:9 verbreitern lassen statt zwei Hälften einzeln zu erzeugen.
-8. **Vor der Abgabe selbst so schauen wie Sebastian.** Figuren über den Hintergrund legen, Einzelbilder vergrößert prüfen, GIF in Spieltempo ansehen.
+8. **Vor der Abgabe selbst so schauen wie Sebastian.** Figuren über den Hintergrund legen, Einzelbilder vergrößert prüfen, GIF in Spieltempo ansehen, und jede Welt vor dem Melden mit echten Klicks durchspielen, mit Speichern und Laden (Abschnitt 4, „Testen und Durchspielen“).
 9. **Kosten vorher nennen und ehrlich zählen.** Budgetgrenze vor jedem Stapel, echte Kosten inklusive Wiederholungen und Vorlagen.
 10. **Screenshot-Referenzen nur unter Linux aufnehmen**, vor jedem Push pullen, große Quellbögen nie nach main.
 
@@ -138,6 +138,9 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Originale aufheben.** Gemini-Bilder in voller Größe unter `E:\Game Engine\Grafiken\assets\…`, 3D-Modelle und Rigs unter `…\Grafiken\3d\<figur>`, Aufgaben-IDs in einer Textdatei. Nie aus Screenshots arbeiten.
 - **Große Quellbögen bleiben außerhalb von main.** PRs mit Quellmaterial (Nacht-Einbau: 330 MB) per Squash mergen.
 - **Fertiges schnell nach main.** Lange liegende Branches haben mehrfach zu Doppelarbeit und „welche Prompts gelten?“ geführt. Sobald etwas geprüft ist: PR, CI grün, merge, lokalen Ordner nachziehen.
+- **Ein PR je Arbeitspaket, lange Arbeiten zwischendurch pushen** (WF-01, WF-06, 03.12.). Das Review vom 21.11. lief ins Nutzungslimit, als fast nichts gesichert war, und die Umsetzung landete als Sammel-PR mit 944 Dateien. Review und Umsetzung kommen in getrennte PRs. Squash nur, wenn Quellmaterial im Zweig lag.
+- **Review-Belege bleiben klein und außerhalb von main** (WF-07, 03.12.). Belege machten 71 % des Repos aus. Künftig liegen sie auf dem Zweig `belege`; auf main kommen nur Belege, auf die der Bericht verweist, GIFs als Ausschnitt, keine erzeugbaren Grundaufnahmen. `alles_pruefen.py` meldet neue Dateien über 2 MB unter `docs/review/`.
+- **Gemergte Zweige löschen.** In den Repository-Einstellungen „Automatically delete head branches“ einschalten; Zweige mit offenem PR bleiben.
 
 ---
 
@@ -159,6 +162,8 @@ Regeln für parallele Threads:
 5. **Vor jedem Push pullen** und main einmischen.
 6. Ein dritter Thread lohnt sich nur für klar abgegrenzte Arbeit (Review, Audio, ein Fehler). Mehr als drei bringt nichts, weil Sebastian die Bilder liefert und abnimmt und damit der Engpass ist.
 7. **Arbeitspakete parallel im selben Checkout** (Welt-3-Review, 21.11.): Jedes Paket ändert nur seine eigenen Dateien und committet nicht selbst; was eine Datei eines anderen Pakets bräuchte, wird gemeldet statt geändert.
+8. **Die Grenze von drei gilt für Threads, die dieselben Dateien schreiben**, nicht für Prüfer. Prüfer laufen in Wellen von höchstens sechs (17 gleichzeitige Prüfer liefen am 21.11. ins Nutzungslimit). Jeder Prüfer legt seine Notiz als erste Handlung an und sichert sie nach jedem Block; Kontrollpunkte und Lösungswege kommen ins Repo, nicht auf einen Rechner.
+9. **Lange Läufe** (voller Testlauf, Klick-Durchlauf, Builds über 10 Minuten) laufen auf Sebastians PC, wenn er an ist (abends, Wochenende), sonst in der Cloud. Die GitHub-Actions-Minuten sind aufgebraucht (03.12.), ein grüner Check auf GitHub ist dann kein Beleg.
 
 ---
 
@@ -173,7 +178,7 @@ Regeln für parallele Threads:
 5. Gegenstände, die Max mitnimmt, als eigene Sprites ausschneiden und die Stelle übermalen (Aseprite-Skript im Batch-Modus).
 6. Laufbereich, Klickflächen, Ausgänge und Figurenplätze **am fertigen Bild** vermessen, nicht an der Skizze. Klickflächen, die einen Zustand zeigen (Pfütze, Scherben, Datenanschluss, Brille), bekommen dieselbe Bedingung wie das Bild (20.11.). Größen auch gegen Möbel messen: Max ist etwa 1,75 m, Tischplatte etwa Hüfthöhe, Tür etwa 1,2 × Max; `skala` 1,0 vorn und die Tiefe aus dem Rohbau (Welt 3, 21.11.).
 7. Figuren über das Bild legen und je Raum prüfen: Steht jemand vor dem Pult oder im Weg? Stimmt die Blickrichtung? Verdeckt eine Figur einen Gegenstand? Passt die Größe zum gemalten Publikum?
-8. Bildschirmfoto des Raums, Test der Welt (zum Beispiel `welt_2_anspiel`), pushen. Den vollen Durchspieltest und `pruefen.py` lässt die CI beim PR laufen; lokal reichen Bildschirmfoto und Welt-Test, solange keine Spiellogik geändert wird (Sebastians Entscheidung vom 13. November).
+8. Bildschirmfoto des Raums, Test der Welt, pushen. Den vollen Durchspieltest und `pruefen.py` lässt die CI beim PR laufen; lokal reichen Bildschirmfoto und Welt-Test, solange keine Spiellogik geändert wird (Sebastians Entscheidung vom 13. November). Über Klickflächen und Figurenplätze sagt nur ein Test etwas, der klickt (Stufe 3, siehe „Testen und Durchspielen“); ein Regeltest wie `welt_2_anspiel` reicht dafür nicht.
 
 ### Bild in einen bestehenden Raum einsetzen (feste Regel, Sebastian 21. November 2026)
 
@@ -214,11 +219,38 @@ Effekte und Varianten (21. November 2026):
 - Eine rote CI auf main zuerst auf fremde Änderungen prüfen: Die Taverne-Abweichung in PR #21 kam aus main, nicht aus Welt 2.
 - `.import`-Dateien und `game/project.godot` aus Sebastians Arbeitskopie nie mitcommitten.
 - **Referenzen im selben Grafik-PR erneuern** (Workflow auf dem PR-Zweig, Übersicht alt/neu ansehen, gewollt geänderte Räume im PR nennen). Ein über einen Tag roter main ist ein Stopp-Signal (Welt 3: 66 Stunden rot, 20.11.).
-- **Eine Warnung in `pruefen.py` bricht `alles_pruefen.py` ab.** Neue strenge Prüfungen deshalb erst für den bearbeiteten Abschnitt einschalten und den Rest als Hinweis melden (Längen: `LAENGE_STRENG_PRAEFIX`, 21.11.).
+- **Eine Warnung in `pruefen.py` bricht `alles_pruefen.py` ab.** Neue Prüfungen gelten für alle gebauten Abschnitte (Abschnitt 11). In fremden Abschnitten melden sie zuerst als Hinweis (`H`, mit `--hinweise` ansehen), bis die Funde dort behoben sind; dann werden sie streng (Längen: `LAENGE_STRENG_PRAEFIX`, 21.11.).
+- **Ausnahmelisten in Prüfskripten brauchen einen Grund und einen Test** (Review 21.11., R5-W4-11). Jede Ausnahme bekommt eine Zeile Begründung im Skript und einen Testfall, der zeigt, dass es trotzdem geht (zum Beispiel wie man aus einem Gespräch ohne Abschied herauskommt).
 - **Nach `--erzeugen` Godot neu starten**: Ein laufendes Godot liest erzeugte Daten nur beim Start. Neue Effekt-PNGs vorher headless importieren (`--headless --path game --import`), sonst lädt es die alte Fassung.
 - **Python `write_text` schreibt unter Windows CRLF**; für erzeugte Dateien `newline="\n"` setzen.
 - **Eigene Prüfskripte, die im Wohnzimmer starten:** Die Prolog-Szene bricht beim `welt_beginnen` ab und lässt `Spiel.in_szene` hochgezählt, und Max' Sofa-Pose bleibt hängen (Hauptbild aus). `Spiel.in_szene` auf 0 setzen, Kinder „Pose*“ entfernen, Sprite sichtbar und Alpha 1 (in `raumaufnahme.gd` seit 21.11.).
-- **Das Zeigerraster kommt in Welt 3 nicht über das Wohnzimmer hinaus** (mit unbegrenzten FPS hängt es). Ersatz bis zur Reparatur: Abdeckung aus den Aufnahme-JSONs rechnen (`docs/review/2026-11-20/belege/umsetzung/ap04_abdeckung.tsv`).
+- **Das Zeigerraster kam in Welt 3 nicht über das Wohnzimmer hinaus.** Ursache: Schnell-Einstellungen (unbegrenzte Bildrate, 1000 Physik-Runden) beim Laden von Welt oder Raum. Sie gelten nur rund um die Messung (siehe „Testen und Durchspielen“). Die Abdeckung aus den Aufnahme-JSONs (`docs/review/2026-11-20/belege/umsetzung/ap04_abdeckung.tsv`) kennt keine Überdeckung durch die Oberfläche und ist kein Ersatz.
+
+### Testen und Durchspielen (Review 21.11., umgesetzt 03.12.)
+
+Alle kritischen Funde der Reviews lagen beim Durchspielen, nicht in der Grafik. Deshalb gilt:
+
+- **Ein Durchspieltest klickt.** „Echter Klickweg“ hat drei Stufen: (1) Regel direkt (`S.regel`), (2) Funktion hinter dem Klick (`on_click()`, Menü-Funktion), (3) Mausereignis an einer Bildstelle ohne Testmodus. Stufe 2 findet falsch verdrahtete Regeln und fehlende Optionen. Überdeckte Klickflächen, Hänger und Ladefehler findet nur Stufe 3.
+- **`d.waehlen()` testet kein Gespräch**, weil es die Sichtbarkeit nicht prüft. Gespräche im Test über Start, Menü und sichtbare Optionen führen und über den Abschied verlassen. `pruefen.py` meldet `d.waehlen(` in Durchspieltests als Hinweis.
+- **Der Testmodus ist ein anderes Spiel.** Er schaltet Wege, Sprechblasen, Sperren, Überlagerungen, Uhr und Effekte ab (64 Stellen am 21.11.). Jede Aussage „getestet“ nennt, ob mit oder ohne Testmodus.
+- **Speichern und Laden gehört in jeden Abschnittstest**, mit einer Aktion zwischen Speichern und Laden (etwas nehmen, lösen, Raum wechseln) und mit Blick in den Raum: genommene Dinge, Figuren, Varianten, Gesprächsoptionen. 43 Rundreisen ohne Aktion dazwischen haben den Ladefehler bei genommenen Gegenständen nicht gesehen. Zwei Proben je Abschnitt: speichern, neu starten, laden; und in laufender Sitzung einen älteren Stand laden.
+- **Fester Anfangsstand je Abschnitt, auf dem Klickweg erzeugt**, für Tests, Werkzeuge und Reviews. `welt_beginnen()` allein ist kein Weltanfang, und Gegenstände legt kein Test von Hand ins Inventar.
+- **Ein Test auf dem Idealweg beweist nur, dass es einen Weg gibt.** Zu jedem Rätselschritt die naheliegenden anderen Wege mitprüfen (Gegenstand auf Figur, auf Objekt, auf sich selbst) und den Stufe-3-Hinweis wörtlich nachspielen.
+- **Vor dem Grafikeinbau einer Welt deckt ihr Anspieltest alle Rätselschritte ab** (Welt 4 hatte 4 von 28). Die Lösungswege eines Klick-Reviews werden als Befehlsdatei abgelegt und als Regressionstest weiterverwendet.
+- **Figuren nie mit `position =` setzen**, sondern über `Spiel.hinstellen` oder mit `sync_buffered_position()` danach (siehe Abschnitt 10). `pruefen.py` meldet `position =` an Figuren in Szenen-Skripten als Hinweis.
+- **Was man im Raum sieht, hängt an gespeicherten Schaltern**, nie an Merkern der Engine, die das Laden nicht überleben. Zwischen einem gelösten Rätsel und seiner Szene wird nicht automatisch gespeichert; Schluss-Szenen hängen am Zustand und starten nach dem Laden neu.
+- **Auswahlmenüs mischen** (die Lösung ist nie „von oben nach unten“), und **jede Enthüllung bekommt einen Schalter**, an dem Optionen, Figurenwechsel und Zurufe hängen.
+- **Zeiger:** Godot bindet Zeigerabfragen an den Zeiger des Betriebssystems; `hovered` gilt nur für die Physik-Runde direkt nach dem eigenen Ereignis. Werkzeuge senden in jeder Runde ein Ereignis oder lesen sofort. Nie `warp_mouse` (`pruefen.py` lässt es nur in `controller.gd` für die Gamepad-Steuerung zu). Schnell-Einstellungen (unbegrenzte Bildrate, viele Physik-Runden) nur rund um die Messung, nie beim Laden von Welt oder Raum.
+- **Das Spiel stellt sein Fenster beim Start selbst in die Bildschirmmitte**, `--position` reicht nicht. Werkzeuge setzen `CQ_FENSTER=aus`.
+- Test-Hilfen dürfen kein unsichtbares Objekt als Treffer liefern. Der Rückfall in `_objekt()` (Welt-3-Test) hat eine falsche Prüfung grün gehalten: Sie erwartete das Sparschwein nach R4, das dort längst ausgeblendet ist (AP-24, WF-05).
+
+### Speichern und Laden (AP-15, 03.12.)
+
+- Popochius `ever_collected` wird nicht gespeichert und nie zurückgesetzt. Alles, was nach dem Laden stimmen muss, gehört in den eigenen `Zustand` (dort jetzt `genommen`).
+- Popochiu speichert `_has_done_init` der Gespräche mit. Im frischen Prozess baut `build_options()` dann nichts auf, das Gespräch hängt. Gespräche deshalb selbst laden (`CQSaveLoad._gespraeche_laden`) und vorher alle auf Anfang setzen, sonst bleiben Optionen aus der laufenden Sitzung gewählt.
+- JSON liefert Zahlen als float, auch in Listen: `5 in [5.0]` ist in GDScript falsch. Beim Laden rekursiv umwandeln.
+- Szenen, die über mehrere Räume laufen, brauchen einen Wiedereinstieg über `nach_laden_<raum>`, weil beim Raumwechsel automatisch gespeichert wird.
+- `alles_pruefen.py` lädt die GDScript-Dateien nicht: Ein Parse-Fehler (z. B. `const X := PackedVector2Array([...])`, kein konstanter Ausdruck) fällt erst im Godot-Test auf. Nach Änderungen an `skripte/welt_*.gd` den Anspiel-Test der Welt laufen lassen.
 
 ### Sebastians lokaler Ordner
 
@@ -233,7 +265,7 @@ Nach jedem Merge den lokalen Ordner per `git pull --ff-only` nachziehen. Nie res
 | **Gemini-Chat** | Hintergründe, Konzeptblätter, Panoramen, Varianten. Viele Runden und Korrekturen im selben Chat | Sebastian, Prompts von Claude |
 | **Gemini-API** (`gemini-bild`-MCP auf dem PC) | Stapel ohne Tageslimit, Nano Banana 2.1, etwa 0,05 $ je Bild in 2K, real eher 0,07 $ mit Vorlagen und Wiederholungen | Claude, nur mit Budget |
 | **Meshy** (MCP) | 3D-Modell und Rig für Menschen (etwa 20 Credits), Bibliotheks-Clips (3 Credits), Bewegung nach Text (13 Credits), **Bilder mit Nano Banana 2.1 für 4 Credits** | Claude, Freigabe per Text |
-| **Blender** (MCP) | Clips abspielen, Knochenwinkel auslesen, Seitenansicht rendern. Muss auf dem PC laufen | Claude |
+| **Blender** (MCP) | Clips abspielen, Knochenwinkel auslesen, Seitenansicht rendern. Auf dem PC über MCP, für Rohbau und Winkel auch in der Cloud (`pip install bpy`, Abschnitt 14) | Claude |
 | **Aseprite** (MCP, Lua im Batch) | Ausschneiden, Übermalen, Nachfärben, Paletten, Nachpixeln einzelner Bilder | Claude, Sebastian bei Bedarf |
 | **Python-Werkzeuge** (`tools/figur.py`, `pixelieren.py`, `prompts_zusammensetzen.py`) | Freistellen, Umrechnen, Teile-Rig, Prompt-Dateien erzeugen | Claude |
 | **Godot** | Einbau, Ambiente-Ebene, Tests, Bildschirmfotos | Claude, Feinjustage (z. B. Kleiderbügel) auch Sebastian |
@@ -352,7 +384,7 @@ Dauer: Der Einbau der 24 neuen Welt-3-Hintergründe (AP-09) brauchte rund 2,6 St
 5. **Bei 70 % der Grenze anhalten und melden**, nicht erst am Ende.
 6. **Wiederverwendung zuerst prüfen** (vorhandene Rigs, Clips, Modelle). Das hat bei Meshy mehrere hundert Credits gespart und hätte die hohen Schätzungen erspart.
 7. **Jede Schätzung mit Bandbreite und Annahmen nennen** („bei zwei Versuchen je Bild“), damit Sebastian sieht, woran sie hängt.
-8. **Das KI-Protokoll erfasst jede Erzeugung** (Chat, API, Meshy, leere Antworten) mit Status und Kosten (20.11.).
+8. **Das KI-Protokoll erfasst jede Erzeugung** (Chat, API, Meshy, leere Antworten) mit Status und Kosten (20.11.). Seit 03.12. als Werkzeug gebaut: `tools/ki_protokoll.py eintragen` für Chat und Meshy, `summe` für den Stand je Freigabe; jede neue Freigabe kommt mit Wortlaut in `docs/ki-freigaben.csv`.
 9. **Werkzeuge, die Geld kosten, nehmen ohne Angabe das günstige Modell** (Gemini-MCP seit 20.11. `gemini-nano-banana-2.1`).
 
 ---
@@ -407,13 +439,22 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 - Pixel folgt Max ab Welt 1 (ab 110 px Abstand), sitzt erst nach etwa 12 Sekunden Leerlauf, und auf erhöhten Plätzen bleibt er oben. Neue Räume mit erhöhten Plätzen dort eintragen.
 - Gegenstände nie einfach erscheinen lassen: Pixel springt sichtbar auf Werkbank und Dachbalken. Die Sprungfunktion wiederverwenden.
 - Überlagerungen am Sprite des Hintergrunds ausrichten, nicht am Prop-Knoten: Popochiu setzt den Knoten auf y 0 und das Sprite auf y 180 (Code-Sicht lag 180 px zu hoch, 20.11.).
-- Nach dem Versetzen einer Figur `sync_buffered_position()` aufrufen, sonst springt sie ans Ende des vorigen Laufs zurück (Lauftests, Kapsel).
+- Nach dem Versetzen einer Figur `sync_buffered_position()` aufrufen oder gleich `Spiel.hinstellen`, sonst springt sie ans Ende des vorigen Laufs zurück (Lauftests, Kapsel). Popochiu merkt sich die Position in `_buffered_position` und setzt sie beim nächsten Bildwechsel zurück; nach einem Tween (Pixel schwebt auf dem Kissen) springt die Figur Sekunden später an den alten Platz (AP-11, 03.12.).
+- Neue PNGs unter `game/grafik/` brauchen vor der Probe `godot --headless --import`, sonst meldet `ResourceLoader.exists` sie als fehlend und Vordergrund-Teile fehlen still (AP-11).
 - Figur in ein Überlagerungsbild übernehmen (Pixel im Traumbild der blauen Pastille): `scaling_region` leeren, `default_scale` setzen, nach jeder Position `sync_buffered_position()`, danach alles zurücksetzen (21.11.).
 - Figuren, die in mehreren Welten vorkommen (Opa als Hologramm): Varianten und Endlos-Tweens selbst beenden (21.11.).
 - `HBoxContainer` ordnet Knöpfe erst ein Bild später; Lage danach lesen. Etiketten, die kurz verschwinden sollen (Pfeile der Code-Sicht), per Alpha ausblenden statt `visible`, sonst springt die Anordnung.
 - Gesten, die einen Zustand ändern (Brille ab, Herunterfahren), laden danach eine Folgevariante (`schmidt_ohne_brille`, `mutti_aus`), sonst springt die Figur zurück.
 - `tools/alles_pruefen.py` findet keine GDScript-Fehler in `game/skripte/welt_*.gd`. Nach Änderungen dort mindestens `tests/regeln_laden.gd` laufen lassen (wenige Sekunden). Typische Falle: `var x := liste.all(...)` hat keinen festen Typ, also `var x: bool =` schreiben (03.12.).
 - Skripttabelle: Ein Auslöser ohne Doppelpunkt in einem „Ansehen“-Abschnitt wird zum Hotspot-Namen (aus „Max sieht eine der sechs Flaschen an“ wurde ein neuer Hotspot). Für Zeilen, die nur der Code spricht, einen Doppelpunkt setzen („Flaschen 1 bis 6: …“) und keine Klammern verwenden (03.12.).
+
+**Oberfläche und Zurufe (Nacht 03.12.)**
+
+- **Popochius fest englische Sätze abfangen, nicht im Addon ändern:** „Use A with B“ entsteht in `simple_click_gui.gd`. Die eigene Zeigertext-Komponente (`hover_text_custom.gd`) zerlegt den Satz und übersetzt beide Namen einzeln.
+- **Ein Zuruf darf keinen Klick schlucken.** Popochius Sprechblase nimmt jeden Klick (`accept_event`). Für Zurufe lässt `dialog_overhead_custom.gd` den Klick durch und beendet den Zuruf; die zweite Hälfte entfällt. Solange ein Zuruf läuft, zählt die Ruhe nicht weiter, sonst stapeln sie sich.
+- **Klassen, die Testskripte laden, nicht über Autoload-Namen gehen lassen.** `CQSaveLoad` mit `Spiel.…` brach in `-s`-Skripten mit „Identifier not found: Spiel“; über `root.get_node_or_null("Spiel")` geht es.
+- **Auswahllisten mit Lösung:** `Spiel.auswahl_gemischt()` mischt je Sitzung fest (nie in Ausgangsreihenfolge) und gibt den Index der Ausgangsliste zurück; Tests mit `vorgabe_auswahl` bleiben gültig.
+- **Godot läuft auch in der Cloud:** Godot 4.7.2 von GitHub laden, `--import`, dann Tests headless und Bildschirmfotos mit `xvfb-run … --rendering-driver opengl3`. `CQ_FENSTER=aus` hält Werkzeug-Fenster vom Bildschirm fern.
 
 ### Was Sebastian sich wünscht (wiederkehrend)
 
@@ -423,16 +464,17 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 - Klare Aussage, was noch offen ist, ohne Nachfragen.
 - Kurze Antworten mit dem Ergebnis zuerst.
 
-### Checkliste für Welt 3, Welt 4 und das Finale
+### Checkliste für das Finale und neue Abschnitte
 
-1. Handskizze je Raum (für Welt 3 und 4 gibt es bisher nur automatische Raster), Motive mit dem Spiel abgleichen, Räume mit vielen Figuren gleich als Breitbild planen.
+1. Handskizze oder Blender-Rohbau je Raum (Welt 3 und 4 haben Rohbauten, siehe Abschnitt 14), Motive mit dem Spiel abgleichen, Räume mit vielen Figuren gleich als Breitbild planen.
 2. Statusliste aller IDs der Welt anlegen, mit Zuständigkeit je Zeile.
 3. Konzeptblätter aller Figuren (Gemini), für sitzende Figuren zusätzlich eine 3D-Vorlage.
 4. Meshy-Rigs für alle Menschen in einem Stapel, Läufe sofort per Teile-Rig.
 5. Posenbögen für Gesten mit Gegenstand und alle Tiere, über Meshy, mit Budgetgrenze.
 6. Hintergründe malt Sebastian im Chat, Varianten im selben Chat, breite Räume als Panorama.
 7. Einbau mit Figuren-Prüfung je Raum, Ambiente-Ebene gleich mitplanen.
-8. Detailprüfung aller Einzelbilder, dann ein Review mit frischem Blick (wie das Fable-Review für Prolog und Welt 1 mit 36 Funden), dann Fix-Runde.
+8. Anspieltest, der alle Rätselschritte abdeckt, schon vor dem Grafikeinbau; danach Klick-Durchlauf (Stufe 3) mit Speichern und Laden.
+9. Detailprüfung aller Einzelbilder, dann ein Review mit frischem Blick (wie das Fable-Review für Prolog und Welt 1 mit 36 Funden), dann Fix-Runde.
 
 ## 11. Aus dem Review vom 17. November 2026
 
@@ -440,7 +482,7 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 
 **Prüfen, bevor eine Welt als fertig gilt**
 
-- Jede Welt bekommt einen Klick-Durchlauf im echten Spiel: jedes Gespräch bis zum Ende, jeden Hotspot links und rechts, jede Ankunftsstelle ansehen. Der Regeltest (`welt_2_anspiel`) umgeht Räume und Klickflächen; der einzige Hänger des Spiels (Hermes-Gespräch ohne Abschied) fiel nur beim Klicken auf. **Nachtrag 20.11.:** Auch der automatische Anspieltest löst die Schritte über den echten Weg aus (`on_click()` mit der richtigen Spielfigur, `d.waehlen()`), nicht über `S.regel(...)`; beide Sackgassen von Welt 3 waren im grünen Regeltest unsichtbar. Jeden Stufe-3-Hinweis wörtlich als Schritt nachspielen. `welt_3_anspiel` ist umgestellt, Welt 1 und 2 stehen in `offene-punkte.md`.
+- Jede Welt bekommt einen Klick-Durchlauf im echten Spiel: jedes Gespräch bis zum Ende, jeden Hotspot links und rechts, jede Ankunftsstelle ansehen. Der Regeltest (`welt_2_anspiel`) umgeht Räume und Klickflächen; der einzige Hänger des Spiels (Hermes-Gespräch ohne Abschied) fiel nur beim Klicken auf. **Nachtrag 20.11., korrigiert 03.12.:** Auch der automatische Anspieltest löst die Schritte über den Klickweg aus, nicht über `S.regel(...)`; beide Sackgassen von Welt 3 waren im grünen Regeltest unsichtbar. `on_click()` ist dabei nur Stufe 2, und Gespräche laufen über Menü und sichtbare Optionen, nicht über `d.waehlen()` (siehe Abschnitt 4, „Testen und Durchspielen“). Jeden Stufe-3-Hinweis wörtlich als Schritt nachspielen. `welt_3_anspiel` ist umgestellt, Welt 1 und 2 stehen in `offene-punkte.md`.
 - Jedes Gespräch braucht eine Option, die es beendet. `pruefen.py` prüft das jetzt; `CQDialog` beendet ein Gespräch zusätzlich selbst, wenn keine Option mehr sichtbar ist.
 - Optionen, die ein Rätsel starten, das man nicht beim ersten Mal lösen muss, brauchen „(bleibt)“; eine Sichtbarkeitsregel reicht nicht, weil `option_sichtbar()` zuerst `used` prüft (Mensch-Test, 20.11.).
 - Pflichträtsel gegen allgemeine Rückwege prüfen: Ein Rückweg wie „Kapsel schütteln“ machte Rätsel 7 und 13 still freiwillig (20.11., jetzt gesperrt).
@@ -474,7 +516,9 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 - Fertige PRs nicht stapeln, gemergte Zweige löschen, festhalten, welche Sitzung `gh` und welche Werkzeuge hat (die PC-Sitzung hat kein `gh`).
 - `.import`-Dateien: Eingecheckt werden sie mit dem Asset; was ein lokaler Import an bestehenden `.import`-Dateien ändert, wird nicht mitcommittet.
 
-## 12. Externe Skript-Reviews (19. November 2026)
+## 12. Texte und Skript-Reviews
+
+### Externe Skript-Reviews (19. November 2026)
 
 - Ein prüfendes Modell ohne `01-konzept.md` hält etwa die Hälfte der Absichten für Fehler (Running Gags, Milch-Spots, Verwandlungen zwischen den Ebenen). Jeden Befund deshalb erst gegen den echten Skripttext und das Konzept prüfen, dann sortieren: übernehmen, anders lösen, verwerfen. Die IDs im Review stimmen nicht immer (BRUE statt WALD).
 - Die Ersatzzeilen des Modells sind oft schwächer und streichen eine Pointe, einen Rückruf oder die Regel, die ein Rätsel braucht. Eigene Zeilen schreiben und jede Änderung im Zusammenhang gegenlesen.
@@ -482,14 +526,27 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 - Zählen statt schätzen: `grep` über die Pixel-Zeilen zeigte „junger Mann“ 76-mal. Wiederkehrende Formeln gehören ins Konzept mit einer Obergrenze.
 - Bei jeder Zeile, die einen Zustand behauptet („ich habe das Fenster“, „nimmt Max' Handy“), prüfen, ob der Zustand auf allen Wegen gilt; sonst eine zweite Fassung mit Bedingung und einen Test dazu.
 
+### Textrunden: Humanizer wirklich laufen lassen und Verluste vorher nennen (AP-21, 03.12.)
+
+- Textvorschläge nur „nach den Humanizer-Regeln“ zu schreiben reicht nicht. Sebastian will den Skill tatsächlich aufgerufen sehen, auch zum Erzeugen von Varianten, nicht nur zum Prüfen.
+- Jede neue Zeile gegen die alte lesen und vor dem Zeigen nennen, was dünner wird. Beim Ausdünnen von Bauplänen gehen sonst kleine Pointen mit: Selbstironie („Oder gerade erfunden“), Wortspiele, die an einem gestrichenen Wort hängen („Schweinsleder“ zu „im Griff“), Seitenhiebe („hat nichts zu sagen“).
+- Vor jeder Textrunde die Fundzeilen aus `game/lokalisierung/texte.csv` ziehen, nicht aus dem Review. Seit dem Review waren einzelne Zeilen schon geändert (`W1_BRUE_WAL_1230`, `W1_TAV_PIX_0390`, „Mouldword“).
+- Bei Rätseltexten gegen den Bildauftrag prüfen (`docs/grafik/welt-N.md`). So ließ sich die Etiketten-Frage aus dem 14.11. sofort klären: Die Flaschen haben laut Auftrag keine Etiketten.
+- Die vielen Änderungen am besten als Liste „Schlüssel je Blase → DE, EN“ in einem Skript eintragen. Beim Zurückschreiben von `ui.csv` mit `csv.writer` ändert sich sonst die Anführung einzelner Zeilen; das vor dem Commit im Diff prüfen.
+- Review-Vorschläge nicht blind übernehmen: In AP-22 hätten sechs der Review-Fassungen eine Anspielung oder einen Rückruf gekostet (Pisa, Matrix, Hundekuchen …) und eine den Rätselhinweis verraten. Je Vorschlag eine Zeile „Erhalten:“ zu schreiben macht das sichtbar, und Sebastian kann mit „Empfehlungen mit Erhalten“ antworten.
+- Auch Rätsel-Vorschläge auf „wird es leichter?“ lesen: In AP-23 hätten zwei Review-Fassungen den Kommissar als Lösung vorgesagt (eine „Kommen Sie mit?“-Option, eine Zeile über jemanden, „der gleich wieder gehen will“). Die eigene Fassung behält Flimmers Regel als einzigen Weg und schaltet nur die Voraussetzung (Besuch bekannt) davor.
+- Wenn eine Welt nach dem Review gebaut wird: vor dem Entscheidungsblock in `docs/entscheidungen.md` und `docs/grafik/welt-N.md` nachsehen, was der Grafik-Thread schon entschieden hat (R5-W4-13 bis -17 waren seit 26.11. erledigt), und nur die Folgen für Text und Code abfragen.
+
 ## 13. Welt 3, Phase 1 (20. November 2026)
 
+Die Schalter und Werte zu diesen Punkten stehen in `tools/grafik_w3/liesmich.md` (Abschnitt „Schalter aus den Lessons“).
+
 - **Konzeptblätter mit breiten Figuren** (Schild, Mantel, Schirm über die halbe Bildbreite) schneidet `tools/figur.py sprite` falsch zu: Die Bodenlinien-Erkennung hält den Oberkörper für eine Linie. Vorher mit `tools/grafik_w3/magenta_frei.py` freistellen und seitlich polstern.
-- **Endesga-Zwang macht dunkelgraue Hosen grün.** Für Welt-3-Figuren `--palette keine`; die Farben bleiben nah am Konzept.
-- **Durchscheinendes auf Magenta** (Poncho, Tropfen, Dampf, Hologramm) hat einen Rosastich; vor dem Umrechnen entfärben, aber nur bei solchen Figuren: Die Entfärbung trifft auch echtes Rosa und Lila (Lockenwickler, Plüschpantoffeln, lila Haare). `magenta_frei.py … ohne` schaltet sie ab.
-- **Posen und Stand gleich umrechnen.** Das Stand-Sprite entsteht mit Linienverstärkung 0,4; `bew.py` braucht dann `--linien 0.4 --dick 0`, sonst zerfallen Innenlinien in Striche (mit `--dick=-1` werden sie zu dick).
+- **Endesga-Zwang macht dunkelgraue Hosen grün.** Figuren ohne feste Palette umrechnen, die Farben bleiben nah am Konzept.
+- **Durchscheinendes auf Magenta** (Poncho, Tropfen, Dampf, Hologramm) hat einen Rosastich; vor dem Umrechnen entfärben, aber nur bei solchen Figuren: Die Entfärbung trifft auch echtes Rosa und Lila (Lockenwickler, Plüschpantoffeln, lila Haare). Die Entfärbung lässt sich je Figur abschalten.
+- **Posen und Stand gleich umrechnen.** Posen brauchen dieselbe Linienverstärkung wie das Stand-Sprite, sonst zerfallen Innenlinien in Striche oder werden zu dick.
 - **Max-Posenbögen nicht mit dem alten Max-Konzept (`concepts/w0_concept_max.png`) bestellen**: dunkle Haare, anderer Strich. Besser das saubere Welt-2-Blatt `3d\max\bewegungen\_kopf_kratzen_bogen_sauber.png` anhängen und „never black hair“ dazuschreiben.
-- **Gemini malt bei kleinen Figuren gern mehr Posen als bestellt** (sechs statt vier, Zwischenpose doppelt). Mit `--posen 6 --nehmen 1,3,4,6` die richtigen auswählen statt neu zu bestellen.
+- **Gemini malt bei kleinen Figuren gern mehr Posen als bestellt** (sechs statt vier, Zwischenpose doppelt). Die richtigen auswählen statt neu zu bestellen.
 - **Läufe brauchen keine neuen Meshy-Credits**: Max' Gang-Winkel (`gang2_arme.json`) passten für Morphäus und Deckert besser als `walking_2_inplace` (dort schwingt das hintere Bein weit, das vordere kaum nach vorn).
 - **Gerenderte Tiere wirken steif** (Sebastian zur schwarzen Katze). Besser: Blender liefert nur die Beinstellung je Bild, Gemini malt jedes Bild einzeln im Stil des Konzeptblatts nach („redraw the cat from the first image in exactly the pose of the second“). Nur Konzeptblatt und Posenvorlage anhängen: Mit einem fertigen Laufbild als dritter Vorlage kopiert Gemini dieses fünfmal. Danach alle Bilder an der Rumpflänge auf einen Maßstab bringen (`tools/grafik_w3/katze_gemalt.py`).
 - **Gesten brauchen Halbposen.** Stand direkt neben Zielpose springt. Je Posenbogen ein Zwischenbogen „halfway between the neutral pose and the target pose, clearly less extreme“ mit Konzeptblatt und Posenbogen als Vorlage; etwa drei von vier Halbposen taugen, die übrigen liegen nahe an der Zielpose. Folge Stand, Halbpose ×2, Pose, Halbpose ×2, Stand (`tools/grafik_w3/folgen_mit_zwischenbildern.py`).
@@ -498,11 +555,11 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 
 ### Phase 2 (20. November 2026)
 
-- **12 Farben sind zu wenig** für Figuren mit kleinen bunten Details (M.U.T.T.I.s Auge und Blumen, Pixels Augen, rosa Pantoffeln): Sie gehen in Weiß und Grau auf. Für Welt 3 `--farben 24`.
-- **Helligkeitsangleich bei Max (`--hist`) färbt die roten Schuhe braun.** `bew_w3.py --farbtausch 733e39:e43b44:-14,e8b796:ffffff:-14` tauscht nur in den untersten 14 Zeilen zurück.
+- **12 Farben sind zu wenig** für Figuren mit kleinen bunten Details (M.U.T.T.I.s Auge und Blumen, Pixels Augen, rosa Pantoffeln): Sie gehen in Weiß und Grau auf. Für Welt 3 24 Farben.
+- **Helligkeitsangleich bei Max färbt die roten Schuhe braun.** Farben nur im Fußbereich zurücktauschen.
 - **Halbposen-Bögen lohnen sich nur bei großen Bewegungen.** Bei Gesten nahe am Stand (Kalle 1, Hausmeister, Max Basis) hat Gemini meist die Zielposen kopiert. Max-Bögen liefern oft von selbst Zwischenposen (5 bis 6 Figuren statt 4), die man direkt nutzen kann.
 - **Gemini verweigert manche harmlosen Bögen** (Hausmeister-Arm im Kreis: zweimal leere Antwort). Dasselbe Modell über Meshy (4 Credits) hat es sofort gemalt.
-- **Pixel-Posen am Spiel-Sprite ausrichten**: Mit der Median-Höhe wurden die Posen 25 % zu groß. `--ref-pose` auf eine Sitzpose setzen; rot gewordene Augen mit `--kragen e43b44:e43b44` auf Bernstein.
+- **Pixel-Posen am Spiel-Sprite ausrichten**: Mit der Median-Höhe wurden die Posen 25 % zu groß. Eine Sitzpose als Bezug nehmen; rot gewordene Augen auf Bernstein zurücksetzen.
 - **Parallele Gemini-Aufrufe** brachen bei Netzschwankungen ab (Zeitüberschreitung, DNS). Eine Zeitüberschreitung kann trotzdem ein Bild speichern: vor dem Wiederholen Datei und `ki_protokoll.csv` prüfen.
 - **Raumabhängige Effekte erst nach dem Hintergrund**: 13 Bewegungen (Nudeltopf, Kopierer, Automat …) brauchen den fertigen Raumausschnitt und bleiben bis dahin offen.
 - **Gegenstände ausschneiden:** `figur.py gegenstaende` setzt ein gleichmäßiges Raster voraus. Gemini verteilt die Dinge aber frei, und lose Teile (Dampf, Scherben, Konfetti, Uhrgewichte) zerfallen. `tools/grafik_w3/gegenstaende_schneiden.py` trennt Zeilen und Spalten über Lücken in der Projektion; dicht stehende Dinge brauchen eine kleinere Spaltenlücke (Labor: 4).
@@ -561,54 +618,16 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Gesten Welt 4 aus Posenbögen (2.12.):** Gemini zeichnet Köpfe auf Posenbögen größer als auf dem Konzeptblatt (bis 22 %), Skalieren über die Höhe allein reicht deshalb nicht. Kopfbreite je Pose gegen den Stand messen (Band 3 bis 10 % der Standhöhe ab Oberkante, Median über alle Posen, Ausreißer durch erhobene Arme ignorieren) und mit `bew_w4.py --oben S` nur Kopf und Schultern verkleinern; Gesamthöhe und Füße bleiben. Für Sitzposen ohne Bezugshöhe die Haarbreite nehmen. Halbposen-Bögen: Bei kleinen Bewegungen kopiert Gemini oft einfach die Zielpose (vier von elf Bögen), dann ohne Zwischenbild bauen. Bodenlinien unter den Füßen vor dem Ausschneiden entfernen, sonst verbinden sie die Posen oder ein Podest gilt als Pose.
 - **Tiere aus Meshy-Vierbeiner-Clips (2.12.):** Den Render nicht direkt verpixeln: Der Gepard wirkte wie eine Gazelle, weil das 3D-Modell aus einer stehenden Gemini-Vorlage mit langem Hals stammt. Meshy liefert nur die Beinstellung, Gemini malt jedes Bild mit dem Konzeptblatt nach (wie bei der Katze in Welt 3), Körperbau im Prompt beschreiben. Laufweg und Tiefe im echten Raum aufnehmen (`tierlauf_aufnahme.gd`), nicht im zusammengesetzten GIF: Erst dort fiel auf, dass der Gepard auf dem Felsfuß saß, die Hyäne über ihn lief und das Liegebild kleiner war als das Laufbild. Erster Versuch: Der verpixelte Render sieht erst nach dem Farbangleich wie die gemalte Figur aus: je Kanal Histogramm an die Sprite-Pixel angleichen, dann auf die Sprite-Palette runden (`tools/grafik_w4/tier_meshy.py`). Ohne Angleich wurde der Gepard rotbraun und matt. Alle Bilder eines Clips mit einem gemeinsamen Ausschnitt verkleinern, sonst geht das Auf und Ab des Körpers verloren. Meshy-Aufgaben (Rigs, Modelle) verfallen nach 3 Tagen; gleich nach dem Riggen alle Clips laden, die man brauchen könnte. Der Vierbeiner-Rig läuft nur über die API, und die PC-Sitzung startet kostenpflichtige Schritte nur mit Sebastians wörtlicher Freigabe im Thread, nicht mit einer weitergeleiteten.
 - **Tier-Gesten aus Posenbögen (2.12.):** Bei Tieren reichen zwei bis vier Posen je Bogen, Konzeptblatt als Vorlage im selben Chat. Gruppen-Sprites (drei Flamingos) nicht als Gruppe malen lassen: eine Figur malen und beim vorderen Tier der Gruppe einsetzen (`flamingo_gruppe.py`), das hinterste lässt sich nicht freilegen. `geste()` spielt im Testmodus nichts ab; für Aufnahmen `testmodus` nach dem Raumwechsel ausschalten. Zweite Posen einer Figur (liegend und stehend) über die Kopfgröße abgleichen, nicht über Höhe oder Breite des ganzen Körpers: Der Löwe lag mit 201 Pixel Breite und stand mit 175 Pixel Höhe, sein Kopf war liegend anderthalbmal so groß. Gegenstandsfarben (Krone) gegen das Konzeptblatt prüfen, Gemini malt Kronen gern golden.
+- Kostümvarianten einer Figur (Käsemann) lassen sich ohne neue Bögen als Überlagerung auf den fertigen Bildsatz legen (`tools/grafik_w4/kaesemann.py`). Vorteil: Lauf, Gesten und Mund bleiben deckungsgleich. Nachteil: neue Posen des Kostüms brauchen trotzdem einen eigenen Bogen.
+- Kleine Farbflächen (Augen, Halsband) gehen beim Farbabgleich eines Posenbogens leicht auf eine Nachbarfarbe über, und `--zusatzfarben` hilft nicht, wenn die Farbe schon in der Sprite-Palette ist. Verlässlich war: im Bogen vorher auf die reinen Zielfarben setzen und nach dem Abgleich nach Lage nachordnen (Pixel W4-P05).
 
-## Figuren in Szenen bewegen: nie bloß `position =` (AP-11, 03.12.)
+### Aus dem Review vom 21. November 2026 (Welt 4)
 
-Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie beim nächsten Bildwechsel zurück. Wer eine Figur per Tween bewegt (Pixel schwebt auf dem Kissen), ruft danach `sync_buffered_position()` oder gleich `Spiel.hinstellen`; sonst springt die Figur ein paar Sekunden später an ihren alten Platz. Neue PNGs unter `game/grafik/` brauchen vor der Probe einen `godot --headless --import`, sonst meldet `ResourceLoader.exists` sie als fehlend und Vordergrund-Teile erscheinen still nicht.
-
-## Speichern und Laden: nichts aus Popochius Laufzeit-Merkern ableiten (AP-15, 03.12.)
-
-- Popochius `ever_collected` wird nicht gespeichert und nie zurückgesetzt. Alles, was nach dem Laden stimmen
-  muss, gehört in den eigenen `Zustand` (dort jetzt `genommen`).
-- Popochiu speichert `_has_done_init` der Gespräche mit. Im frischen Prozess baut `build_options()` dann nichts
-  auf, das Gespräch hängt. Gespräche deshalb selbst laden (`CQSaveLoad._gespraeche_laden`) und vorher alle auf
-  Anfang setzen, sonst bleiben Optionen aus der laufenden Sitzung gewählt.
-- JSON liefert Zahlen als float, auch in Listen: `5 in [5.0]` ist in GDScript falsch. Beim Laden rekursiv
-  umwandeln.
-- Szenen, die über mehrere Räume laufen, brauchen einen Wiedereinstieg über `nach_laden_<raum>`, weil beim
-  Raumwechsel automatisch gespeichert wird.
-- `alles_pruefen.py` lädt die GDScript-Dateien nicht: Ein Parse-Fehler (z. B. `const X := PackedVector2Array([...])`,
-  kein konstanter Ausdruck) fällt erst im Godot-Test auf. Nach Änderungen an `skripte/welt_*.gd` den Anspiel-Test
-  der Welt laufen lassen.
-
-- Test-Hilfen dürfen kein unsichtbares Objekt als Treffer liefern. Der Rückfall in `_objekt()` (Welt-3-Test) hat
-  eine falsche Prüfung grün gehalten: Sie erwartete das Sparschwein nach R4, das dort längst ausgeblendet ist
-  (AP-24, WF-05).
-- `alles_pruefen.py` zählt Warnungen aus `pruefen.py` als Fehler. Eine neue Prüfregel für ältere Abschnitte erst
-  als Hinweis (`H`) einführen und mit `--hinweise` ansehen, sonst wird die CI rot (AP-24, WF-11).
-- Kostümvarianten einer Figur (Käsemann) lassen sich ohne neue Bögen als Überlagerung auf den fertigen Bildsatz legen
-  (`tools/grafik_w4/kaesemann.py`). Vorteil: Lauf, Gesten und Mund bleiben deckungsgleich. Nachteil: neue Posen des
-  Kostüms brauchen trotzdem einen eigenen Bogen.
-- Kleine Farbflächen (Augen, Halsband) gehen beim Farbabgleich eines Posenbogens leicht auf eine Nachbarfarbe
-  über, und `--zusatzfarben` hilft nicht, wenn die Farbe schon in der Sprite-Palette ist. Verlässlich war: im Bogen
-  vorher auf die reinen Zielfarben setzen und nach dem Abgleich nach Lage nachordnen (Pixel W4-P05).
-
-
-## Nacht 03.12.: Oberfläche und Zurufe ohne Textänderung
-
-- **Popochius fest englische Sätze abfangen, nicht im Addon ändern:** „Use A with B“ entsteht in `simple_click_gui.gd`. Die eigene Zeigertext-Komponente (`hover_text_custom.gd`) zerlegt den Satz und übersetzt beide Namen einzeln.
-- **Ein Zuruf darf keinen Klick schlucken.** Popochius Sprechblase nimmt jeden Klick (`accept_event`). Für Zurufe lässt `dialog_overhead_custom.gd` den Klick durch und beendet den Zuruf; die zweite Hälfte entfällt. Solange ein Zuruf läuft, zählt die Ruhe nicht weiter, sonst stapeln sie sich.
-- **Klassen, die Testskripte laden, nicht über Autoload-Namen gehen lassen.** `CQSaveLoad` mit `Spiel.…` brach in `-s`-Skripten mit „Identifier not found: Spiel“; über `root.get_node_or_null("Spiel")` geht es.
-- **Auswahllisten mit Lösung:** `Spiel.auswahl_gemischt()` mischt je Sitzung fest (nie in Ausgangsreihenfolge) und gibt den Index der Ausgangsliste zurück; Tests mit `vorgabe_auswahl` bleiben gültig.
-- **Godot läuft auch in der Cloud:** Godot 4.7.2 von GitHub laden, `--import`, dann Tests headless und Bildschirmfotos mit `xvfb-run … --rendering-driver opengl3`. `CQ_FENSTER=aus` hält Werkzeug-Fenster vom Bildschirm fern.
-
-## Textrunden: Humanizer wirklich laufen lassen und Verluste vorher nennen (AP-21, 03.12.)
-
-- Textvorschläge nur „nach den Humanizer-Regeln“ zu schreiben reicht nicht. Sebastian will den Skill tatsächlich aufgerufen sehen, auch zum Erzeugen von Varianten, nicht nur zum Prüfen.
-- Jede neue Zeile gegen die alte lesen und vor dem Zeigen nennen, was dünner wird. Beim Ausdünnen von Bauplänen gehen sonst kleine Pointen mit: Selbstironie („Oder gerade erfunden“), Wortspiele, die an einem gestrichenen Wort hängen („Schweinsleder“ zu „im Griff“), Seitenhiebe („hat nichts zu sagen“).
-- Vor jeder Textrunde die Fundzeilen aus `game/lokalisierung/texte.csv` ziehen, nicht aus dem Review. Seit dem Review waren einzelne Zeilen schon geändert (`W1_BRUE_WAL_1230`, `W1_TAV_PIX_0390`, „Mouldword“).
-- Bei Rätseltexten gegen den Bildauftrag prüfen (`docs/grafik/welt-N.md`). So ließ sich die Etiketten-Frage aus dem 14.11. sofort klären: Die Flaschen haben laut Auftrag keine Etiketten.
-- Die vielen Änderungen am besten als Liste „Schlüssel je Blase → DE, EN“ in einem Skript eintragen. Beim Zurückschreiben von `ui.csv` mit `csv.writer` ändert sich sonst die Anführung einzelner Zeilen; das vor dem Commit im Diff prüfen.
-- Review-Vorschläge nicht blind übernehmen: In AP-22 hätten sechs der Review-Fassungen eine Anspielung oder einen Rückruf gekostet (Pisa, Matrix, Hundekuchen …) und eine den Rätselhinweis verraten. Je Vorschlag eine Zeile „Erhalten:“ zu schreiben macht das sichtbar, und Sebastian kann mit „Empfehlungen mit Erhalten“ antworten.
-- Auch Rätsel-Vorschläge auf „wird es leichter?“ lesen: In AP-23 hätten zwei Review-Fassungen den Kommissar als Lösung vorgesagt (eine „Kommen Sie mit?“-Option, eine Zeile über jemanden, „der gleich wieder gehen will“). Die eigene Fassung behält Flimmers Regel als einzigen Weg und schaltet nur die Voraussetzung (Besuch bekannt) davor.
-- Wenn eine Welt nach dem Review gebaut wird: vor dem Entscheidungsblock in `docs/entscheidungen.md` und `docs/grafik/welt-N.md` nachsehen, was der Grafik-Thread schon entschieden hat (R5-W4-13 bis -17 waren seit 26.11. erledigt), und nur die Folgen für Text und Code abfragen.
+- **Offene Welten brauchen eine Rangfolge für die Pfote.** Sind mehr als drei Schritte gleichzeitig offen, wählt die Hilfe den Schritt, der zum Ort passt (`hinweis_rang` wie in Welt 3 und 4).
+- **Was ein späteres Rätsel abfragt, hängt nicht an einer Figur, die verschwindet** („Fräulein Pokerface“ hing an der Hyäne). Beim Entwurf jede Quizfrage gegen den spätesten möglichen Zeitpunkt prüfen.
+- **Hinweistexte erst schreiben, wenn die Bedienung feststeht.** Drei Welt-4-Hinweise beschrieben eine Bedienung, die der Entwurf anders löst.
+- **Rätsel-Dokument und Code nach jedem Umbau gegeneinander lesen**, mit einer Tabelle „Bedingung laut Dokument / Bedingung im Code“.
+- **Wo der Begleiter steht, gehört in den Skriptkopf:** eine Zeile je Raum, Sprite, nur Stimme oder gar nicht.
+- **Baupläne zählen, bevor ein Skript fertig ist.** Ein Zählskript über wiederkehrende Satzbaupläne („kein X, das ist Y“, „entweder … oder“, „Sogar …“, „trotzdem“) zeigt in Sekunden, wo ein Muster über 1 % der Zeilen liegt; es gehört vor jeden Textdurchgang.
+- **Ein Dauerwitz braucht ein geplantes Ende** (Vorbild `BONU_GER_0230` in Welt 4).
+- Gruppengespräche bleiben einzelne Gespräche mit je eigenem Abschied (AP-23), kein gemeinsames Datenformat.

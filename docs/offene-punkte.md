@@ -157,14 +157,11 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 
 In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nur, was ohne neue oder geänderte Zeile geht (Stand je Paket unter „Umsetzung“ in der Paket-Datei). Offen, weil eine neue oder geänderte Zeile nötig ist:
 
-- **AP-16:** Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz statt „A » B“ (GD-P-02, braucht `UI_BENUTZEN_MIT`), Gegenstände früher aus dem Besitz nehmen (R5-W2-36, R5-W1-26, berührt Rätselabläufe).
-- **AP-17:** Telefonbuchseite (R5-W3-23).
-- **AP-18:** Ziele-Texte `UI_ZIEL_W2_*`/`UI_ZIEL_W3_*` (R5-W2-31, R5-W2-01), Hinweise je Teilstand und Inventar (R5-P-16, R5-W1-03, GD-W1-11, GD-W1-12, R5-W2-37, GD-W2-11), Pfote zwischen den Kammern und nach R5 (R5-W3-10, R5-W3-18), Leertexte je Notizbuch-Seite (R5-P-05b).
-- **AP-19:** erledigt (03.12.).
-- **AP-20:** erledigt bis auf R5-W2-33 (d): Ein Gegenstand in der Hand geht beim Raumwechsel verloren, Ursache noch unklar.
-- **AP-21, AP-22:** ganz (Textrunden).
+- **AP-15 bis AP-18:** Textreste am 03.12. erledigt. R5-W1-44 (Waldemar nach dem Laden) und R5-W2-18 (Hand verliert Gegenstand) gehen an den Klick-Durchspieltest.
+- **AP-19, AP-20:** erledigt; R5-W2-33 (d) (Gegenstand in der Hand geht beim Raumwechsel verloren) geht an den Klick-Durchspieltest.
+- **AP-21, AP-22:** erledigt (03.12.).
 - **AP-23:** erledigt (03.12.). Beim Welt-4-Einbau nachsehen: Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen.
-- **AP-25:** Audio-Doku (R5-EXT-04 bis -06) und Lessons-Vorschläge aus Kapitel 10 brauchen Sebastians Freigabe; alte Zweige löschen (WF-16) ist nicht umkehrbar und bleibt bei Sebastian.
+- **AP-25:** erledigt am 03.12. Offen bei Sebastian: fünf gemergte Zweige löschen (Liste in der AP-25-Datei) und „Automatically delete head branches“ einschalten.
 
 ## Welt 3 nach dem Review (21. November 2026)
 

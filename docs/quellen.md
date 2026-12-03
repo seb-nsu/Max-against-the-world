@@ -39,7 +39,7 @@ Bild zu 3D, automatisches Rig für Zweibeiner, über 500 Bewegungen. Kosten bei 
 ### Blender-MCP
 https://github.com/ahujasid/blender-mcp (Paket heißt inzwischen `mcp-for-blender`)
 
-Damit steuert Claude Blender: Clips abspielen, Knochenwinkel auslesen, rendern. Blender muss auf dem PC laufen. Kann selbst Bild zu 3D über Hunyuan3D oder Hyper3D, aber ohne Rig und Bewegungen.
+Damit steuert Claude Blender: Clips abspielen, Knochenwinkel auslesen, rendern. Das MCP braucht Blender auf dem PC; Rohbau und Winkel gehen auch in der Cloud mit `pip install bpy` (Lessons, Abschnitt 14). Kann selbst Bild zu 3D über Hunyuan3D oder Hyper3D, aber ohne Rig und Bewegungen.
 
 ### Mixamo
 Inoffizielles MCP: https://glama.ai/mcp/servers/V1xel/mixamo-mcp
@@ -78,3 +78,34 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - **Endesga 32**: Standardpalette in `tools/figur.py --palette endesga` und Zusatzpalette in `tools/ambiente.py` für Farben, die ein Raum nicht hat.
 - **Popochiu 2.2.1** (Godot-Addon, Commit `7c5eb869`): Grundlage für Räume, Figuren, Dialoge; für den Web-Export an fünf Stellen gepatcht (PR #38, Kommentar „Couch Quest:“).
 - **Godot-Doku zum Web-Export ohne Threads**: Grundlage für `web.yml` (GitHub Pages ohne besondere Server-Header).
+
+### Nachgetragen aus dem Review vom 21. November 2026 (Kapitel 12, übernommen 03.12.)
+
+**Vierbeiner-Gänge**
+- Slynyrd, Pixelblog 25 „Motion Cycles“: https://slynyrd.com/blog/2020/1/23/pixelblog-25-motion-cycles. Vierbeiner-Gang in 8 Bildern, je Seite ein Beinpaar wie ein Zweibeiner, das Hinterbein folgt dem Vorderbein.
+- Cathy Feraday Miller, „Animating Four-Legged Beasts“: https://gamedeveloper.com/art/animating-four-legged-beasts. Fußfolge hinten links, vorn links, hinten rechts, vorn rechts. Grundlage für eine spätere Prüfung der Schrittfolge.
+- Powerhoof, Gang für „The Drifter“: https://www.powerhoof.com/?p=975. Becken, Brust und Schädel auf eigenen Ebenen; Zwischenbilder nur an den langsamen Stellen.
+- Slynyrd, Pixelblog 50 „Human Walk Cycle“: https://slynyrd.com/blog/2024/5/24/pixelblog-50-human-walk-cycle (gefunden, noch nicht gelesen).
+- Meshy: riggt inzwischen Vierbeiner (`animation_type: quadruped`, 127 Clips), siehe oben; in Welt 4 mit dem Gepard genutzt.
+
+**CC0-Vorlagen (nur als Vorlage, nicht eingebaut)**
+- Pet Cats Pack, LuizMelo (CC0): https://luizmelo.itch.io/pet-cat-pack. Strecken und Aufwachen.
+- Fire Smoke Animations, Reactorcore (CC0): https://opengameart.org/content/fire-smoke-animations. Erste Wahl für Feuer und Rauch, über `ambiente.py` auf die Raum-Palette bringen.
+- Cat sprites, Shepardskin (CC0): https://opengameart.org/content/cat-sprites. Schrittfolge und Rennen.
+
+**Mund und Lippen (für später, Entscheidung „Mund nach Lautstärke erst mit der Vertonung“)**
+- Rhubarb Lip Sync 1.14.0 (MIT): https://github.com/DanielSWolf/rhubarb-lip-sync. Mundformen A bis F und X aus Tonaufnahmen; `phonetic` für Deutsch.
+- Baked Lipsync (Godot-Addon, MIT): https://godotengine.org/asset-library/asset/3629. Backt Rhubarb-Daten in Ressourcen.
+- ElevenLabs „convert with timestamps“: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps.md. Zeitmarken je Buchstabe, daraus ließe sich die Mundstufe ableiten.
+
+**Musik**
+- ACE-Step 1.5 (MIT, Ausgaben kommerziell nutzbar): https://huggingface.co/ACE-Step/acestep-v15-base. Prompt-Regeln in `04-audio.md`.
+- Stable Audio 3 (Stability AI Community License, über 1 Mio. $ Jahresumsatz Enterprise): https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models. Alternative, nicht genutzt.
+- ElevenLabs Music Terms (09.10.2026): https://elevenlabs.io/eleven-music-model-specific-terms. Indie-Grenze, siehe `04-audio.md`.
+
+**Veröffentlichung**
+- Steam-Inhaltsumfrage: https://partner.steamgames.com/doc/gettingstarted/contentsurvey. Wortlaut der KI-Offenlegung („Pre-Generated“), vor der Steam-Seite neu lesen.
+
+**Geprüft und verworfen**
+- Synfig Studio: bringt gegenüber dem eigenen Teile-Rig nichts und erzeugt Zwischenfarben außerhalb der Palette.
+- NVIDIA Audio2Face: für 3D-Gesichter, läuft nicht auf der Radeon im PC; für einen Mund von 2 bis 3 Pixeln reicht eine Lautstärke-Kurve.

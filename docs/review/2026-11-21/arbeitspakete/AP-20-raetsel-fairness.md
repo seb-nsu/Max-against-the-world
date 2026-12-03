@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | erledigt bis auf R5-W2-33 (d) (03.12., Branch claude/project-thread-rtrufp) |
+| **Status** | erledigt bis auf R5-W2-33 (d), Hand beim Raumwechsel (an den Klicktest übergeben) |
 | **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 (Entscheidung Sebastian) |
