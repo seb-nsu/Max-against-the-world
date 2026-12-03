@@ -30,7 +30,8 @@ const FINALE_BILD := [
 const FINALE_TOENUNG := Color(0.86, 0.84, 0.92)
 ## Im Finale steht die Maschine, wo der Zapp-O-Mat stand: er rollt nach links vor die Werkbank
 ## („Empty floor space left of the machine beside the workbench“, grafik/02-prolog-und-finale.md).
-const ZAPP_FINALE_DX := -126.0
+## Etwas nach vorn, damit sein Kabel auf der gemalten Kabelschlaufe am Boden endet (Sebastian, 03.12.).
+const ZAPP_FINALE_VERSATZ := Vector2(-118, 27)
 var _zapp_grund := Vector2.INF
 var _knopf_grund := Vector2.INF
 ## Figuren machen die Lichtstimmung mit (R5-P-25): Verhältnis Boden Stimmung/Grundbild aus den vier Bildern,
@@ -154,6 +155,8 @@ func _zustand_anwenden() -> void:
 			grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
 	_figuren_toenen(FINALE_TOENUNG if Zustand.ist("FINALE") else FIGUREN_TOENUNG[zwischenspiel()])
 	_zapp_finale(Zustand.ist("FINALE"))
+	# Nach dem Prolog längst benutzt: der Kleiderbügel ist die Antenne (P2)
+	_prop_zeigen("Drahtkleiderbuegel", not prolog_vorbei())
 	var fisch := get_hotspot("AusgestopfterFisch")
 	if is_instance_valid(fisch):
 		fisch.visible = not Zustand.ist("FINALE")  # hinter der Maschine
@@ -182,7 +185,7 @@ func _zapp_finale(an: bool) -> void:
 		_zapp_grund = zapp.position
 		if is_instance_valid(knopf):
 			_knopf_grund = knopf.position
-	var dx := Vector2(ZAPP_FINALE_DX if an else 0.0, 0)
+	var dx := ZAPP_FINALE_VERSATZ if an else Vector2.ZERO
 	zapp.position = _zapp_grund + dx
 	if is_instance_valid(knopf):
 		knopf.position = _knopf_grund + dx
@@ -556,6 +559,27 @@ const ZS1_ANSEHEN := {
 	ohrensessel = [["MAX", "ZS1_DACH_MAX_0370", 1], ["MAX", "ZS1_DACH_MAX_0375", 2]],
 	fundkiste = [["MAX", "ZS1_DACH_MAX_0420", 1], ["MAX", "ZS1_DACH_MAX_0425", 2]],
 }
+
+
+## Was der Zapp-O-Mat zeigt (grafik/02-prolog-und-finale.md, Bildschirm-Einblendungen): Rückkehr 1
+## Kanal 3, Rückkehr 2 Kanal 7, Rückkehr 3 Kanal 42 (mit oder ohne Modell 08/15), im Finale vor dem
+## Hilferuf das leere Studio von Kanal 999, im Prolog nach P2 der falsche Kanal 4.
+func senderbild_beim_ansehen(objekt: String) -> Array:
+	if objekt != "zapp_o_mat":
+		return []
+	if Zustand.ist("FINALE"):
+		return [] if Zustand.ist("FI_HILFERUF") else ["kanal999_sofa"]
+	match zwischenspiel():
+		1:
+			return ["kanal3_rueckkehr"]
+		2:
+			return ["kanal7_rueckkehr_1", "kanal7_rueckkehr_2"]
+		3:
+			var f := "mit" if Zustand.ist("W3_FREUND_0815") else "ohne"
+			return ["kanal42_%s_freund_1" % f, "kanal42_%s_freund_2" % f]
+	if Zustand.geloest("P2", "prolog") and not Zustand.geloest("P3", "prolog"):
+		return ["kanal4_testbild"]
+	return []
 
 
 func ansehen_zusatz(objekt: String) -> Array:

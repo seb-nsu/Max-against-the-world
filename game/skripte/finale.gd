@@ -18,7 +18,7 @@ extends RefCounted
 ## (Fernbedienung auf Opa, Schalter FI_UEBERGABE_OFFEN), danach läuft HEIMKEHR_NACH.
 const OMA_LUKE := Vector2(606, 338)
 const OMA_DACHBODEN := Vector2(578, 318)
-const ZAPP_VORN := Vector2(239, 262)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
+const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
 const MUTTER_TUER := Vector2(600, 305)
 const MUTTER_PLATZ := Vector2(399, 307)
 const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",
@@ -429,7 +429,16 @@ func _hilferuf() -> void:
 				schritte.append(_kommt.bind("FI_ROBOTER_DA"))
 			else:
 				schritte.append(zeile)
+		# Bildschirm-Einblendung, solange gerufen wird; wer herauskommt, steht danach im Raum
+		var bild := {"3": "kanal3_hilferuf", "7": "kanal7_hilferuf", "999": "kanal999_hilferuf",
+			"42": "kanal42_hilferuf_mit" if robo else "kanal42_hilferuf_ohne"}[k] as String
+		Spiel.senderbild([bild + "_1", bild + "_2"])
+		for i in schritte.size():
+			if schritte[i] is Callable:
+				schritte.insert(i, Spiel.senderbild_weg)
+				break
 		await _szene(schritte)
+		Spiel.senderbild_weg()
 		var l := _liste("FI_KANAELE")
 		l.append(k)
 		Zustand.setze_wert("FI_KANAELE", l)
@@ -757,7 +766,10 @@ func _oma_durch_luke() -> void:
 
 ## Max dreht im Vorbeigehen am Zapp-O-Mat, dann der Supermarkt.
 func _abspann_szene() -> void:
-	await _szene(["FI_ABSP_NAR_0010", "FI_ABSP_TOA_0020", "FI_ABSP_MAX_0030", "FI_ABSP_PIX_0040"])
+	# Toadi meldet sich aus dem Supermarkt (Bildschirm-Einblendung, Kanal 3)
+	await _szene(["FI_ABSP_NAR_0010", Spiel.senderbild_schritt(["toadi_supermarkt"]), "FI_ABSP_TOA_0020",
+		Spiel.senderbild_weg, "FI_ABSP_MAX_0030", "FI_ABSP_PIX_0040"])
+	Spiel.senderbild_weg()
 	Spiel.herkunft_raum = ""
 	await R.goto_room(Bauplan.raum_script_name("supermarkt"))
 

@@ -1348,6 +1348,32 @@ func standplatz_probleme() -> Array[String]:
 #endregion
 
 #region Überlagerungen und Meldungen ###############################################################
+## Bildschirm-Einblendung zeigen (CQSenderbild), bis senderbild_weg() kommt. Ein neues Bild ersetzt das alte.
+## Gibt es keins der Bilder, passiert nichts.
+var _senderbild: CQSenderbild = null
+
+
+func senderbild(namen: Array, takt_ms := 600.0) -> void:
+	senderbild_weg()
+	var s := CQSenderbild.new(namen, takt_ms)
+	if s.leer():
+		s.free()
+		return
+	_senderbild = s
+	add_child(s)
+
+
+func senderbild_weg() -> void:
+	if is_instance_valid(_senderbild):
+		_senderbild.queue_free()
+	_senderbild = null
+
+
+## Für Szenenlisten: Callable, das das Senderbild zeigt (Spiel.szene nimmt Callables als Schritte).
+func senderbild_schritt(namen: Array) -> Callable:
+	return func() -> void: senderbild(namen)
+
+
 func nahansicht_zeigen(id: String) -> void:
 	Zustand.nahansicht_gesehen(id)
 	# Beim Überspringen keine Nahansicht mitten in die übersprungene Szene (Review Fund 23); was

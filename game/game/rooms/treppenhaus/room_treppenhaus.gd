@@ -9,6 +9,12 @@ const Data := preload('room_treppenhaus_state.gd')
 var state: Data = load("res://game/rooms/treppenhaus/room_treppenhaus.tres")
 
 
+## Die Thunfischdose ist nach dem Prolog benutzt (P1).
+func _zustand_anwenden() -> void:
+	super()
+	_prop_zeigen("Thunfischdose", not prolog_vorbei())
+
+
 ## Stufen-Versatz (CQRaum.stufen_anwenden) beim Verlassen zurücknehmen, die Figuren gehen mit.
 func _on_room_exited() -> void:
 	super()

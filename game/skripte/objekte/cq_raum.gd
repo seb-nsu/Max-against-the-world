@@ -697,6 +697,27 @@ func _schatten_unter(knoten: Node2D, breite: float, y_unten: float) -> void:
 	knoten.move_child(sh, 0)
 
 
+## Prop ein- oder ausblenden, ohne ihn zu löschen (Gegenstände, die in einem späteren Abschnitt
+## längst benutzt sind, etwa Thunfischdose und Teetasse im Finale).
+## Nur ausblenden: ob ein Prop sonst zu sehen ist (schon genommen?), entscheidet der übrige Zustand.
+func _prop_zeigen(name: String, an: bool) -> void:
+	var p := get_prop(name)
+	if is_instance_valid(p) and not an:
+		p.visible = false
+		if "clickable" in p:
+			p.clickable = false
+
+
+## Was ein Bildschirm im Raum beim Ansehen zeigt (Namen aus grafik/einblendungen/, zwei = Schleife).
+func senderbild_beim_ansehen(_objekt: String) -> Array:
+	return []
+
+
+## Nach dem Prolog sind Thunfischdose, Teetasse und Kleiderbügel benutzt (P1, P2 brauchen sie).
+func prolog_vorbei() -> bool:
+	return Zustand.abschnitt != "prolog" or Zustand.ist("FINALE")
+
+
 ## Props mit „schatten: true“ im Layout bekommen einen Kontaktschatten unter ihr Bild.
 func props_schatten() -> void:
 	for p in get_props():
