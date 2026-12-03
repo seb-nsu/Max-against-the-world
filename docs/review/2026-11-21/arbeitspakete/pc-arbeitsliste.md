@@ -30,6 +30,9 @@ Gilt für die Zeilen 20 bis 24. Meldung bei 175 Credits.
 Finale-Bilder (rund 56, Prompts in PR #56, zuerst PF-F06 Oma, PF-F07 Mutter, PF-F14 Zeldina Finale für Zeile 23).
 Getrennt von den 9 $ für AP-08 bis AP-14. Meldung bei 7 $.
 
+**Freigabe (Sebastian, 3.12. 13:28, wörtlich): „Freigabe Gemini-API Welt 4 Effekte und Reste bis 7 $“.** Für die
+Zeilen 25 bis 28. Meldung bei 4,90 $.
+
 Stückpreise: Meshy-Clip auf vorhandenes Rig 3 Credits, Bewegung nach Text 13 Credits, neues Rig etwa 20
 Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 
