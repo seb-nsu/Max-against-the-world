@@ -35,7 +35,7 @@ Konfiguration (Pfade relativ zur Konfiguration), Beispiele unter tools/lauf_rig/
     als Seitenansicht aus einem Muster (Spitze nach rechts) statt ihn aus dem Stand zu schneiden, wenn der Stand die
     Füße schräg oder übereinander zeigt;
   "arm": {"zone": [y0, y1, x0, x1], "farben": […] oder weglassen (alles in der Zone), "fuellen": […],
-    "faktor": f} lässt Unterarm und Hand mit dem Armwinkel des Clips ("nah_arm") pendeln: die Zone wird ab ihrer
+    "fuellen_bis": y (optional), "faktor": f} lässt Unterarm und Hand mit dem Armwinkel des Clips ("nah_arm") pendeln: die Zone wird ab ihrer
     Oberkante geschert (unten am weitesten), frei werdende Pixel bekommen die nächste "fuellen"-Farbe.
 Schrittweite: schritt_px in der Ausgabe von pruefung.txt (Strecke des Standfußes je Zyklus) für AP-03.
 """
@@ -250,6 +250,8 @@ def arm_schwingen(rumpf_bild, t_):
     out = rumpf_bild.copy()
     if ARM_FUELL is not None:
         out[ARM_M] = ARM_FUELL[ARM_M]
+        if "fuellen_bis" in AR:              # darunter liegt nichts (Beine eigene Ebene): durchsichtig
+            out[AR["fuellen_bis"]:][ARM_M[AR["fuellen_bis"]:]] = 0
     else:
         out[ARM_M] = 0
     ys, xs = np.nonzero(ARM_M)

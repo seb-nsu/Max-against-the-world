@@ -217,14 +217,14 @@
    "posen": [
     {},
     {
-     "kopf": 0.035,
+     "kopf": 0.0,
      "auflage": "offen"
     },
     {
      "auflage": "halb"
     },
     {
-     "kopf": -0.021,
+     "kopf": -0.0,
      "auflage": "offen"
     }
    ]

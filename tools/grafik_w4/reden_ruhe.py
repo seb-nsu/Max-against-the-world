@@ -59,8 +59,8 @@ F = {
     "geier":            dict(hals=42, kx=(24, 52), mund=None, huefte=0.70, art="kopf"),
     "nashorn":          dict(hals=84, kx=(150, 198), mund=None, huefte=0.75, art="kopf", gelenk=(150, 50)),
     # Finale (tools/grafik_finale/figuren_stand.py, 03.12.)
-    "oma":              dict(hals=44, kx=(22, 56), mund=(47, 40, 4), huefte=0.56, art="mund"),
-    "mutter":           dict(hals=36, kx=(16, 54), mund=(43, 30, 4), huefte=0.56, art="mund"),
+    "oma":              dict(hals=44, kx=(22, 56), mund=(47, 40, 4), huefte=0.56, art="mund", kopf_ruhig=True),
+    "mutter":           dict(hals=36, kx=(16, 54), mund=(43, 30, 4), huefte=0.56, art="mund", kopf_ruhig=True),
     "flimmer":          dict(art="schweben"),
     "geist":            dict(art="schweben"),
     "flamingos":        dict(art="schweben"),
@@ -129,8 +129,10 @@ def rig_bauen(fid, sp, d):
     rig["bewegungen"]["idle"] = {"bilder": 4, "ms": 320, "posen": [{}, {"koerper": {"dy": 1}}, {"koerper": {"dy": 1}}, {}]}
     if art == "mund":
         rig["auflagen"] = {"halb": mund_auflage(*d["mund"], 1), "offen": mund_auflage(*d["mund"], 2)}
+        # kopf_ruhig: nur der Mund bewegt sich (Sebastian 03.12.: beim Reden wackelte das obere Haar der Mutter)
+        ka = 0.0 if d.get("kopf_ruhig") else a
         rig["bewegungen"]["talk"] = {"bilder": 4, "ms": 140, "posen": [
-            {}, {"kopf": a, "auflage": "offen"}, {"auflage": "halb"}, {"kopf": -a * 0.6, "auflage": "offen"}]}
+            {}, {"kopf": ka, "auflage": "offen"}, {"auflage": "halb"}, {"kopf": -ka * 0.6, "auflage": "offen"}]}
     elif art == "schliessen":
         rig["auflagen"] = {"halb": schliessen_auflage(sp, *d["mund"], 1), "zu": schliessen_auflage(sp, *d["mund"], 2)}
         # Ruhe-Schleife mit Gähnen (docs/grafik/welt-4.md: „Siegfried gähnt“): erst geschlossen atmen, dann gähnen
