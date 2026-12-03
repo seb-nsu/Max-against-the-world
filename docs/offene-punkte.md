@@ -163,7 +163,7 @@ In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nu
 - **AP-19:** erledigt (03.12.).
 - **AP-20:** erledigt bis auf R5-W2-33 (d): Ein Gegenstand in der Hand geht beim Raumwechsel verloren, Ursache noch unklar.
 - **AP-21, AP-22:** ganz (Textrunden).
-- **AP-23:** Rätsel- und Handlungsentscheidungen Welt 4 (R5-W4-01 bis -10, ND-D-01 bis -05) und die Textfunde; Welt 4 wird gerade in PR #48 gebaut. Als Sicherheitsnetz beendet jetzt ein Rechtsklick jedes Gespräch.
+- **AP-23:** erledigt (03.12.). Beim Welt-4-Einbau nachsehen: Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen.
 - **AP-25:** Audio-Doku (R5-EXT-04 bis -06) und Lessons-Vorschläge aus Kapitel 10 brauchen Sebastians Freigabe; alte Zweige löschen (WF-16) ist nicht umkehrbar und bleibt bei Sebastian.
 
 ## Welt 3 nach dem Review (21. November 2026)

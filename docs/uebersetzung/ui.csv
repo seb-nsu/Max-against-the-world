@@ -990,6 +990,9 @@ UI_W4_BALKEN_DUNKEL_HELL,Von dunkel nach hell sortieren,Sort from dark to light
 UI_W4_BALKEN_BUNT,Nach Farben sortieren,Sort by colour
 UI_W4_TANZ_TAKT,Im Takt,On the beat
 UI_W4_TANZ_GEGEN,Gegen den Takt,Off the beat
+UI_MS_BALKEN_TITEL,Testbild-Balken,Test Card Bars
+UI_MS_BALKEN_FERTIG,Fertig,Done
+UI_MS_BALKEN_HILFE,"Einen Balken auf einen anderen ziehen oder beide nacheinander anklicken, dann tauschen sie den Platz.","Drag one bar onto another, or click both in turn, and they swap places."
 UI_MS_TANZ_TITEL,Zombie-Tanz,Zombie Dance
 UI_MS_TANZ_HILFE,"Tritt zwischen zwei Schlägen auf: Klick, Leertaste oder A.","Step between two beats: click, space bar or A."
 UI_MS_TANZ_ZAEHLER,Durcheinander,Confusion

@@ -90,6 +90,24 @@ func _durchlauf() -> void:
 	await S.geben("FondueKaese")
 	S.regel("raum_betreten", _raum(), false)
 	_pruefe(Z.wert("W4_KAESE") == "leuchtend", "Käse im Grusel-Sender leuchtend")
+	# Review 21.11., R5-W4-12: die Verwandlung fällt nach dem Übergang einmal von selbst
+	await S.regel("nach_uebergang", _raum())
+	_pruefe(_gesagt("W4_FRIE_PIX_0400"), "Verwandlung des Käses gesagt (FRIE_PIX_0400)")
+
+	# R5-W4-06: Pfote nach Ort, Brückenzeile an den Zombies ohne Rückspulen
+	_pruefe(S.regel_wert("hinweis_rang", "R5b", "friedhof") == 0, "Pfote: Sender hier zuerst")
+	_pruefe(S.regel_wert("hinweis_rang", "R3", "sitcom_kueche") == 1, "Pfote: besuchter Sender danach")
+	_pruefe(S.regel_wert("hinweis_rang", "R10", "kapitolis") == 2, "Pfote: nie betretener Sender zuletzt")
+	_pruefe(S.regel_wert("hinweis_vorher", "R3") == "W4_HINT_PIX_0910", "Brückenzeile an den Zombies (0910)")
+
+	# R5-W4-04: Alibi-Fragen erst nach der Aussage des Kommissars
+	_pruefe(S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == false, "Gerd 0330 vor der Aussage verborgen")
+	await S.regel("nach_option", "kommissar", "0050")
+	_pruefe(S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == true, "Gerd 0330 nach der Aussage zum Geier")
+	# R5-W4-01: ohne bekannten Besuch folgt der Kommissar nicht
+	_pruefe(not Z.ist("W4_BESUCH_BEKANNT"), "Besuch noch unbekannt")
+	await S.regel("nach_option", "sitcom_vater", "0410")
+	_pruefe(Z.ist("W4_BESUCH_BEKANNT"), "Besuch bekannt nach Vater 0410")
 
 
 #region Hilfen #####################################################################################

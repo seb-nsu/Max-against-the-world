@@ -663,6 +663,10 @@ weitere_schalter:
   - W4_ALLE_KANAELE            # alle Einträge der Programmzeitschrift gefunden (Errungenschaft Zapp-Meister)
   - W4_FOLGE_2015_GELESEN      # 20:15-Folge in der Zeitschrift gelesen: Fondue (R4a)
   - W4_MUTTER_FONDUE           # Sitcom-Mutter hat das Fondue bestätigt (R4a), auch vor dem Lesen der Zeitschrift
+  - W4_BESUCH_BEKANNT          # Max weiß, wen die Keksdose erwartet (Dose benutzt oder Vater gefragt); erst dann folgt der Kommissar (R5-W4-01)
+  - W4_AUSSAGE_VERDAECHTIGE    # Kommissar hat die Verdächtigen genannt (Option 0010), danach Mutter 0350 (R5-W4-04)
+  - W4_AUSSAGE_HYAENE          # Kommissar hat die Aussage der Hyäne wiedergegeben (0030), danach Mutter 0320
+  - W4_AUSSAGE_GEIER           # Kommissar hat das Alibi des Geiers genannt (0050), danach Gerd 0330
   - W4_KOMMISSAR_FOLGT         # Max hat gerade mit dem Kommissar geredet; Umschalten nimmt ihn mit (R3)
   - W4_KOMMISSAR_KOMMT         # Kommissar kommt mit in die Sitcom-Küche (R3 beginnt)
   - W4_KOMMISSAR_IN_SITCOM     # Kommissar steht nach R3 in der Küche, bis Max umschaltet

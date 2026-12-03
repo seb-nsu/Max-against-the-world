@@ -18,6 +18,10 @@ Szene. Der Wirbel spuckt Max zwischen sieben riesige Farbbalken, die schief durc
 | W4\_TEST\_FLI\_0075 | Flimmer | Bildfehler? Bild-STÖRUNG, bitte! Mit Persönlichkeit! Einen Fehler macht man, eine Störung ist man! |  |
 | W4\_TEST\_FLI\_0080 | Flimmer | Flimmer! Testbild-Männchen, Kanal null bis unendlich. Ich wohne im Schnee zwischen den Sendern. Schöne Gegend, wenig Nachbarn. |  |
 | W4\_TEST\_PIX\_0090 | Pixel | Endlich jemand, durch den man durchgucken kann. // Das ist ein Kompliment, Herr Flimmer. Substanz hinterlässt nur Haare auf dem Sofa. | mustert Flimmer |
+| W4\_TEST\_MAX\_0092 | Max | Wir suchen Kanal 999. |  |
+| W4\_TEST\_FLI\_0094 | Flimmer | Neun-neun-neun! Da sendet der Chef. Zappmann. Der hat was Goldenes, das ihm nicht gehört, und einen Sender, der in keinem Programm steht. | Auftrag der Welt (Review 21.11., ND-D-01) |
+| W4\_TEST\_MAX\_0096 | Max | Und wie kommt man zu einem Sender, den keiner findet? |  |
+| W4\_TEST\_FLI\_0098 | Flimmer | Mit Tasten-Tasten! Die liegen überall rum. Überall, nur nicht da, wo man sie braucht! | flackert |
 | W4\_TEST\_FLI\_0100 | Flimmer | Ihr wollt raus? Dann muss das Bild stehen. Die Balken sind durcheinander, und solange die durcheinander sind, kommt kein Sender rein. |  |
 | W4\_TEST\_MAX\_0110 | Max | Und in welcher Reihenfolge sollen die stehen? |  |
 | W4\_TEST\_FLI\_0120 | Flimmer | In der richtigen! Hell nach dunkel, ganz einfach. Also einfach für Leute, die keine Farben sehen. Ich sehe nur Rauschen. Du siehst zu viel. | kichert, flackert |
@@ -48,7 +52,7 @@ Rätsel 1, Ansehen und Benutzen. Als Max sind die Balken bunt und ohne erkennbar
 | W4\_TEST\_MAX\_0340 | Max | Welcher Mann mit den Zähnen? |  |
 | W4\_TEST\_GER\_0350 | Gerd Glück (aus dem Off) | WILLKOMMEN bei Glücksrad-Shopping! Unser nächster Kandidat kommt direkt aus … dem Testbild? Egal! Applaus! | Bild wischt ins Studio |
 | W4\_TEST\_MAX\_0360 | Max | Ich hab noch nie freiwillig eine Gameshow geguckt, und jetzt bin ich in einer drin. Karma hat offenbar eine Programmzeitschrift. | wird ins Studio gezogen |
-| W4\_TEST\_PIX\_0370 | Pixel | Ich warte im Schnee, wenn es recht ist. Dort ist es ruhiger, und niemand hält mir ein Mikrofon vors Gesicht. // Ruf, wenn es etwas zu essen gibt. Oder wenn du verlierst, das wäre auch unterhaltsam. | springt ins Rauschen |
+| W4\_TEST\_PIX\_0370 | Pixel | Geh du vor. Ich bleibe hinter dir, da hält mir niemand ein Mikrofon vors Gesicht. // Sag Bescheid, wenn es etwas zu essen gibt. Oder wenn du verlierst, das wäre auch unterhaltsam. | springt ins Rauschen |
 | W4\_TEST\_PIX\_0380 | Pixel | Die Balken stehen, also bitte nicht anfassen. Das war Arbeit, und Arbeit ist mir heilig, solange sie vorbei ist. | Benutzen: Balken; nach R1 |
 
 ## 2. Rauschen zwischen den Sendern: Pixel und Flimmer
@@ -87,7 +91,7 @@ Das Rauschen ist Pixels Revier. Er kriecht mit Flimmer durch den Schnee, späht 
 | W4\_RAU\_PIX\_0255 | Pixel | Hingeschickt und nie angekommen. So funktioniert bei Max der Einkauf, junger Herr Flimmer. Ich warte seit Wochen. |  |
 | W4\_RAU\_PIX\_0260 | Pixel | Wer ist dieser Zappmann? | Reden: Flimmer, Option 2 |
 | W4\_RAU\_FLI\_0270 | Flimmer | Der Chef. Von allem. Er sitzt auf Kanal 999 und schaut zu. Immer. Ich hab ihn nie aufstehen sehen. Nie-nie-nie. | Stottern stärker |
-| W4\_RAU\_PIX\_0280 | Pixel | Jemand, der nie aufsteht. Max, das ist dein Endgegner, und zwar in mehr als einem Sinn. // Ich sage das mit aller Liebe, die ich aufbringen kann. Also mit wenig. | nach 0270 |
+| W4\_RAU\_PIX\_0280 | Pixel | Jemand, der nie aufsteht. Max, ihr werdet euch blendend verstehen. // Ich sage das mit aller Liebe, die ich aufbringen kann. Also mit wenig. | nach 0270 |
 | W4\_RAU\_PIX\_0290 | Pixel | Wie komme ich hier raus? | Reden: Flimmer, Option 3 |
 | W4\_RAU\_FLI\_0300 | Flimmer | Einfach in einen Sender fallen. Die Wände sind weich. Alles hier ist weich, außer dem Programm. |  |
 | W4\_RAU\_PIX\_0310 | Pixel | Ich gehe wieder. Max braucht mich, er weiß es nur noch nicht. Das ist bei ihm der Normalzustand. | Reden: Flimmer, beendet das Gespräch |
@@ -115,7 +119,7 @@ Szene. Max steht auf dem Kandidatenpodest, Gerd Glück dreht das Rad. Drei Frage
 | W4\_GLUE\_MAX\_0100 | Max | Das hätte ich googeln können, wenn ich hier Netz hätte. Hätte, hätte. | nach einer falschen Antwort |
 | W4\_GLUE\_GER\_0110 | Gerd Glück | Frage zwei, Kategorie Antike! Wer verneigte sich auf der Fähre vor dem Kater? A: Der Pharao. B: Das Krokodil. C: Niemand, nie, warum auch. | Quiz-Panel |
 | W4\_GLUE\_MAX\_0120 | Max | Das Krokodil. Pixel erzählt das heute noch jedem, der nicht schnell genug weggeht. | Antwort B, richtig |
-| W4\_GLUE\_PIX\_0130 | Pixel (aus dem Rauschen) | Sobek hatte Stil. Das war das einzige Mal in drei Welten, dass jemand angemessen auf mich reagiert hat. // Ich denke oft an ihn. Meistens vor dem Einschlafen, also ständig. | nach 0120, aus dem Schnee am Bildrand |
+| W4\_GLUE\_PIX\_0130 | Pixel | Sobek hatte Stil. Das war das einzige Mal in drei Welten, dass jemand angemessen auf mich reagiert hat. // Ich denke oft an ihn. Meistens vor dem Einschlafen, also ständig. | nach 0120, aus dem Schnee am Bildrand |
 | W4\_GLUE\_GER\_0140 | Gerd Glück | Nein-nein-nein! Aber das Rad verzeiht alles, außer Langeweile! Noch einmal! | Antwort A oder C, falsch |
 | W4\_GLUE\_GER\_0150 | Gerd Glück | Frage drei, Kategorie Zukunft! Was durfte man beim Nudelkoch Herrn Vier bestellen? A: Alles. B: Nichts. C: Vier. | Quiz-Panel |
 | W4\_GLUE\_MAX\_0160 | Max | Vier. Man konnte da nur Vier bestellen. Die Nudeln waren trotzdem richtig gut. | Antwort C, richtig |
@@ -128,7 +132,7 @@ Szene. Max steht auf dem Kandidatenpodest, Gerd Glück dreht das Rad. Drei Frage
 | W4\_GLUE\_MAX\_0230 | Max | Trostpreis? Ich hab alles richtig beantwortet. Wofür genau werde ich getröstet? |  |
 | W4\_GLUE\_GER\_0240 | Gerd Glück | Der Trost gilt für den Hauptgewinn! Denn, Max … dein Hauptgewinn ist in einer anderen Sendung! | grinst breit, Zahnblitz |
 | W4\_GLUE\_MAX\_0250 | Max | Natürlich ist er das. |  |
-| W4\_GLUE\_PIX\_0260 | Pixel (aus dem Rauschen) | Vier Welten, und jedes Mal derselbe Satz. // Ich muss gestehen, ich fühle mich langsam zu Hause. Das ist das Schlimmste, was man über eine Gameshow sagen kann. | aus dem Schnee |
+| W4\_GLUE\_PIX\_0260 | Pixel | Vier Welten, und jedes Mal derselbe Satz. // Ich muss gestehen, ich fühle mich langsam zu Hause. Das ist das Schlimmste, was man über eine Gameshow sagen kann. | aus dem Schnee |
 | W4\_GLUE\_GER\_0270 | Gerd Glück | Kommen Sie wieder! Die Bonusrunde wartet! Nur für kurze Zeit, also immer! | winkt; Umschalten jetzt frei |
 
 Gespräch mit Gerd Glück (nach R2, außerhalb der Bonusrunde) und Ansehen im Studio.
@@ -139,7 +143,7 @@ Gespräch mit Gerd Glück (nach R2, außerhalb der Bonusrunde) und Ansehen im St
 | W4\_GLUE\_GER\_0320 | Gerd Glück | Den Hauptgewinn! Ein Gerät, das zwei Sender gleichzeitig zeigt! Für Menschen, die sich nicht entscheiden können! Also alle! |  |
 | W4\_GLUE\_MAX\_0580 | Max | Und was muss ich dafür tun? |  |
 | W4\_GLUE\_GER\_0590 | Gerd Glück | Fragen beantworten! Über die anderen Sender! Wer viel fernsieht, gewinnt! Endlich zahlt sich das aus! |  |
-| W4\_GLUE\_MAX\_0330 | Max | Wer war gestern um Viertel nach acht hier? | Option Gerd (bleibt); während R4 offen |
+| W4\_GLUE\_MAX\_0330 | Max | Wer war gestern um Viertel nach acht hier? | Option Gerd (bleibt); während R4 offen, nach der Aussage des Kommissars zum Geier |
 | W4\_GLUE\_GER\_0340 | Gerd Glück | Der Geier! Live! Er warb für Geier-Gold-Hautcreme, und die Kopfhaut glänzte bis in die letzte Reihe! Ich war fast neidisch. Fast! | Alibi Geier bestätigt, ins Notizbuch |
 | W4\_GLUE\_MAX\_0350 | Max | Ein Geier mit Werbevertrag. Ich hab nicht mal Follower, und der hat einen Sponsor. | nach 0340 |
 | W4\_GLUE\_MAX\_0360 | Max | Was kostet das Preisschild an Ihrem Ärmel? | Option Gerd |
@@ -158,11 +162,11 @@ Gespräch mit Gerd Glück (nach R2, außerhalb der Bonusrunde) und Ansehen im St
 | W4\_GLUE\_MAX\_0440 | Max | Das Moderationspult. Glitzer, ein großer Knopf und drei Kaffeeflecken. Alles, was ein Moderator zum Überleben braucht. | Ansehen: Moderationspult |
 | W4\_GLUE\_MAX\_0445 | Max | Unter dem Pult klebt ein Zettel: „Immer lächeln. Auch innen.“ Gerd hat das wörtlich genommen. | Ansehen: Moderationspult, zweites Mal |
 | W4\_GLUE\_MAX\_0450 | Max | Ein Toaster, eine Kreuzfahrt und noch ein Toaster. Bei der Auswahl muss man sich echt konzentrieren. | Ansehen: Gestapelte Preise |
-| W4\_GLUE\_MAX\_0455 | Max | Die Kreuzfahrt ist nur ein Foto von einem Schiff, auf Pappe geklebt. Der Toaster dagegen ist echt. Das sagt viel über diese Sendung. | Ansehen: Gestapelte Preise, zweites Mal |
-| W4\_GLUE\_PIX\_0460 | Pixel | So ist das Leben: Das Große ist Kulisse, und das Kleine macht Krümel. // Ich persönlich bevorzuge die Krümel. | Ansehen: Preise, drittes Mal |
-| W4\_GLUE\_MAX\_0470 | Max | Eine Leuchtschrift ohne Nummer. Man soll anrufen, aber keiner sagt, wo. Das ist ehrlicher als jede Hotline. | Ansehen: Telefon-Leuchtschrift |
+| W4\_GLUE\_MAX\_0455 | Max | Die Kreuzfahrt ist nur ein Foto von einem Schiff, auf Pappe geklebt. Der Toaster dagegen ist echt. // Ich weiß jetzt, was hier öfter gewonnen wird. | Ansehen: Gestapelte Preise, zweites Mal |
+| W4\_GLUE\_PIX\_0460 | Pixel | Das Große ist hier Pappe, und das Kleine macht Krümel. // Ich persönlich bevorzuge die Krümel. | Ansehen: Preise, drittes Mal |
+| W4\_GLUE\_MAX\_0470 | Max | Eine Leuchtschrift ohne Nummer. Man soll anrufen, aber keiner sagt, wo. Immerhin hängt man so nicht in der Warteschleife. | Ansehen: Telefon-Leuchtschrift |
 | W4\_GLUE\_MAX\_0475 | Max | „Rufen Sie jetzt an!“ Die Leuchtschrift blinkt hektischer, wenn ich hinsehe. Sie spürt Kundschaft. | Ansehen: Telefon-Leuchtschrift, zweites Mal |
-| W4\_GLUE\_MAX\_0480 | Max | Das Publikum sitzt im Dunkeln. Entweder sind die alle sehr leise, oder Gerd klatscht selbst. | Ansehen: Publikum |
+| W4\_GLUE\_MAX\_0480 | Max | Das Publikum sitzt im Dunkeln und ist sehr leise. Ich glaub, Gerd klatscht selbst. | Ansehen: Publikum |
 | W4\_GLUE\_MAX\_0485 | Max | Jemand im Publikum hustet. Ein Einziger. Ich bin erleichtert, dass da überhaupt jemand sitzt. | Ansehen: Publikum, zweites Mal |
 | W4\_GLUE\_MAX\_0490 | Max | Ein Mann mit Lupe, der Dinge schätzt. Gerade schätzt er mich, und er guckt nicht begeistert. | Ansehen: Trödel-Experte |
 | W4\_GLUE\_MAX\_0495 | Max | Er hat meinen Turnschuh angesehen und „unverkäuflich“ gemurmelt. Ich weiß nicht, ob das ein Kompliment war. | Ansehen: Trödel-Experte, zweites Mal |
@@ -209,7 +213,7 @@ Ansehen und Benutzen der beiden Werkzeuge der Welt. Die Programmzeitschrift ist 
 | W4\_FERN\_MAX\_0135 | Max | Zwei Bilder auf einem Schirm. Endlich kann ich gleichzeitig spielen und so tun, als würde ich zuhören. | Ansehen: Splitscreen-Adapter, zweites Mal |
 | W4\_FERN\_MAX\_0140 | Max | Das bringt hier nichts. Der Adapter braucht zwei Sender, die nebeneinander Sinn ergeben, und das ist fast nie der Fall. | Benutzen: Splitscreen-Adapter, außerhalb von Keller und Studio |
 | W4\_FERN\_MAX\_0150 | Max | Eine Programmzeitschrift. Fünf Sender, eine Woche, ein Eselsohr. Opa hat genau so eine auf dem Klo liegen, seit Jahren dieselbe. | Ansehen: Programmzeitschrift |
-| W4\_FERN\_PIX\_0160 | Pixel | Die Programmzeitschrift. Früher hat man damit geplant, wann man auf dem Sofa sitzt, mit Kugelschreiber und Kringeln. // Heute sitzt man einfach, ohne Plan. Man nennt das Fortschritt. Ich nenne es Verwahrlosung. | Ansehen: Programmzeitschrift, zweites Mal; Kaskade |
+| W4\_FERN\_PIX\_0160 | Pixel | Die Programmzeitschrift. Früher hat man damit geplant, wann man auf dem Sofa sitzt, mit Kugelschreiber und Kringeln. // Heute sitzt man einfach, ohne Plan. Dein Großvater hat wenigstens noch Kringel gemalt, bevor er eingeschlafen ist. | Ansehen: Programmzeitschrift, zweites Mal; Kaskade |
 | W4\_FERN\_MAX\_0170 | Max | Zwanzig Uhr fünfzehn: „Die Küche brennt, Folge 112: Fondue-Abend“. Um Viertel nach acht gab es also Käse. Nicht Lasagne. | Programmzeitschrift: 20:15-Folge angeklickt; ins Notizbuch |
 | W4\_FERN\_MAX\_0180 | Max | Null Uhr: „Mitternachts-TV: Friedhofs-Funk“, ein Musikvideo mit Zombies. Klingt ungefähr nach dem, was mir mein Handy um Mitternacht vorschlägt. | Programmzeitschrift: Mitternachtsvideo angeklickt |
 | W4\_FERN\_MAX\_0190 | Max | „Werbung: Dr. Werbepause präsentiert den Couch-Magnet 3000“. Da fühl ich mich persönlich angesprochen. | Programmzeitschrift: Werbespot angeklickt |
@@ -237,7 +241,7 @@ Szene beim ersten Umschalten in die Sitcom. Die Familie kocht live, die Lachkons
 | W4\_SIT\_MAX\_0060 | Max | Ich bin nur auf der Durchreise. Ich such eine Taste, dann bin ich auch schon wieder weg. |  |
 | W4\_SIT\_VAT\_0070 | Sitcom-Vater | In meiner Küche gibt es keine Tasten. Nur Kekse. Und die gehören mir. | drückt die Keksdose fester; LAC |
 | W4\_SIT\_MAX\_0080 | Max | Ein erwachsener Mann umarmt eine Keksdose. Ich war bei Drachen, Pharaonen und Robotern. Das hier ist seltsamer. |  |
-| W4\_SIT\_PIX\_0090 | Pixel (aus dem Rauschen) | Diese Lacher kommen vom Band, wenn ich das anmerken darf. Früher hat man echte Leute dafür bezahlt. // Dann hat man gemerkt, dass Leute teurer sind als Bänder und öfter aufs Klo müssen. // Ich persönlich lache nie. Ich lasse lachen. | Kaskade |
+| W4\_SIT\_PIX\_0090 | Pixel | Diese Lacher kommen vom Band, wenn ich das anmerken darf. Früher hat man echte Leute dafür bezahlt. // Dann hat man gemerkt, dass Leute teurer sind als Bänder und öfter aufs Klo müssen. // Ich persönlich lache nie. Ich lasse lachen. | Kaskade |
 
 Ansehen, Benutzen und Gespräche in der Küche.
 
@@ -245,13 +249,13 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | --- | --- | --- | --- |
 | W4\_SIT\_MAX\_0110 | Max | Die Lachkonserve. Ein Kasten mit rotem Knopf, der über alles lacht. Sogar über mich, und ich hab noch gar nichts gemacht. | Ansehen: Lachkonserven-Maschine |
 | W4\_SIT\_MAX\_0115 | Max | Ich drück nicht auf den Knopf. Aber ich bin mir sicher, wenn ich jetzt stolpere, lacht der Kasten ganz von allein. | Ansehen: Lachkonserven-Maschine, zweites Mal |
-| W4\_SIT\_MAX\_0120 | Max | Ich drück drauf, und alle lachen. Ich hab nicht mal was gesagt. Das ist das beste Publikum meines Lebens. | Benutzen: Lachkonserven-Maschine |
-| W4\_SIT\_PIX\_0130 | Pixel | Ein Publikum aus Pappe, das nicht klatscht, nicht hustet und nicht widerspricht. // Endlich ein Publikum auf meinem Niveau. Ich würde gern für sie auftreten, aber ich trete grundsätzlich nicht auf. | Ansehen: Pappe-Publikum |
+| W4\_SIT\_MAX\_0120 | Max | Ich drück drauf, und alle lachen. Ich hab nicht mal was gesagt. So ein Publikum hätte ich gern mal beim Referat. | Benutzen: Lachkonserven-Maschine |
+| W4\_SIT\_PIX\_0130 | Pixel | Ein Publikum aus Pappe, das nicht klatscht, nicht hustet und nicht widerspricht. // Ein Publikum auf meinem Niveau. Ich würde gern für sie auftreten, aber ich trete grundsätzlich nicht auf. | Ansehen: Pappe-Publikum |
 | W4\_SIT\_MAX\_0140 | Max | Pappfiguren in der ersten Reihe. Die lachen nicht. Das übernimmt das Band, die sind nur zum Sitzen da. | Ansehen: Pappe-Publikum, zweites Mal |
 | W4\_SIT\_MAX\_0150 | Max | Eine Keksdose in Form eines Huhns. Der Vater hält sie wie ein Baby. Ein Baby mit Deckel. | Ansehen: Keksdose |
 | W4\_SIT\_MAX\_0155 | Max | Die Huhn-Dose hat ein Gesicht, und es guckt besorgt. Sie ahnt, was auf sie zukommt. | Ansehen: Keksdose, zweites Mal |
-| W4\_SIT\_VAT\_0160 | Sitcom-Vater | Finger weg! Die Dose geht nur auf, wenn Besuch kommt. Richtiger Besuch. Mit Krawatte. | Benutzen: Keksdose; LAC |
-| W4\_SIT\_MAX\_0170 | Max | Besuch mit Krawatte. Wo krieg ich um diese Uhrzeit jemanden mit Krawatte her? Ich kenn nicht mal jemanden mit Hemd. | nach 0160 |
+| W4\_SIT\_VAT\_0160 | Sitcom-Vater | Finger weg! Die Dose geht nur auf, wenn Besuch kommt. Richtiger Besuch. Mit Mantel und Krawatte. | Benutzen: Keksdose; LAC |
+| W4\_SIT\_MAX\_0170 | Max | Mantel und Krawatte. Wo krieg ich um diese Uhrzeit so jemanden her? Ich kenn nicht mal jemanden mit Hemd. | nach 0160 |
 | W4\_SIT\_MAX\_0180 | Max | Die Küchentür. Rundes Fenster, helles Holz, und alle paar Sekunden platzt jemand rein. Sie ist der eigentliche Star der Serie. | Ansehen: Küchentür |
 | W4\_SIT\_MAX\_0185 | Max | Die Tür schwingt noch nach. Jemand ist gerade reingekommen, wieder raus und wieder rein, weil er die Pointe vergessen hat. | Ansehen: Küchentür, zweites Mal |
 | W4\_SIT\_MAX\_0190 | Max | Die kann ich nicht tragen. Die ist größer als ich und hat mehr Auftritte. | Nehmen: Küchentür |
@@ -275,10 +279,10 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_MAX\_0305 | Max | Er hat die Füße in den Pantoffeln und den Blick auf der Tür. Er wartet darauf, dass seine Frau ihn anschreit, und meistens klappt das. | Ansehen: Sitcom-Vater, zweites Mal |
 | W4\_SIT\_MAX\_0310 | Max | Der Sohn. Kappe falsch rum, Hose zu weit, Sprüche zu laut. Ich will lieber gar nicht wissen, wie ich auf andere Leute wirke. | Ansehen: Sitcom-Sohn |
 | W4\_SIT\_MAX\_0315 | Max | Er sagt „cool“ zu allem, auch zu Suppe. Das ist sein kompletter Text für die Staffel. | Ansehen: Sitcom-Sohn, zweites Mal |
-| W4\_SIT\_MAX\_0320 | Max | Was habt ihr gestern um Viertel nach acht gekocht? | Option Mutter (bleibt); während R4 offen |
+| W4\_SIT\_MAX\_0320 | Max | Was habt ihr gestern um Viertel nach acht gekocht? | Option Mutter (bleibt); während R4 offen, nach der Aussage des Kommissars zur Hyäne |
 | W4\_SIT\_SMU\_0330 | Sitcom-Mutter | Fondue! Folge 112! Wer behauptet, es war Lasagne, hat die Folge nicht gesehen. Oder keinen Geschmack. | LAC; Alibi Hyäne widerlegt, ins Notizbuch |
 | W4\_SIT\_VAT\_0340 | Sitcom-Vater | Lasagne gab es in Folge 87. Da ist der Ofen explodiert. Wir reden nicht über Folge 87. | LAC, Applaus |
-| W4\_SIT\_MAX\_0350 | Max | Hat jemand von euch gestern Abend gelacht? | Option Mutter (bleibt); während R4 offen |
+| W4\_SIT\_MAX\_0350 | Max | Hat jemand von euch gestern Abend gelacht? | Option Mutter (bleibt); während R4 offen, nach der Aussage des Kommissars zu den Verdächtigen |
 | W4\_SIT\_SMU\_0360 | Sitcom-Mutter | Alle lachen. Immer. Außer der gefleckten Dame in Reihe drei. Die sitzt da sonst wie beim Zahnarzt. Gestern war ihr Platz leer. | LAC |
 | W4\_SIT\_MAX\_0670 | Max | Gefleckt und todernst. Ich glaube, die kenne ich irgendwoher. |  |
 | W4\_SIT\_MAX\_0370 | Max | Warum ist die Tür so laut? | Option Mutter |
@@ -293,6 +297,8 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_VAT\_0420 | Sitcom-Vater | Mein neuer Chef wollte mal vorbeischauen. Irgendwann. Ich habe ihn nie gesehen. Ich weiß nur: Er trägt Mantel. Und Krawatte, nehme ich an. Chefs tragen so was. | Hinweis R3; LAC |
 | W4\_SIT\_MAX\_0720 | Max | Mantel. Okay, merk ich mir. Das grenzt es ja schon mal auf die halbe Stadt ein. |  |
 | W4\_SIT\_VAT\_0730 | Sitcom-Vater | Wenn du ihn triffst, sag ihm, er soll klingeln. Unsere Tür ist laut genug. |  |
+| W4\_SIT\_MAX\_0780 | Max | Ich lass Sie mal mit Ihren Keksen allein. | Option Vater, beendet das Gespräch |
+| W4\_SIT\_VAT\_0790 | Sitcom-Vater | Gut. Die Kekse werden schon unruhig. | LAC |
 | W4\_SIT\_MAX\_0430 | Max | Was kann man hier essen? | Option Sohn |
 | W4\_SIT\_SOH\_0440 | Sitcom-Sohn | Fondue. Seit 112 Folgen. Ich träume von Pizza. Mein Vertrag verbietet Pizza. | LAC |
 | W4\_SIT\_MAX\_0740 | Max | Was hat dein Vertrag gegen Pizza? |  |
@@ -301,10 +307,12 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_SOH\_0460 | Sitcom-Sohn | Nirgendwohin. Dahinter ist Wand. Man geht raus, wartet und kommt wieder rein. Das ist Schauspiel. | LAC |
 | W4\_SIT\_MAX\_0760 | Max | Klingt ziemlich anstrengend. |  |
 | W4\_SIT\_SOH\_0770 | Sitcom-Sohn | In Folge 80 bin ich einfach draußen geblieben. Keiner hat es gemerkt. Das war meine beste Folge. |  |
+| W4\_SIT\_MAX\_0800 | Max | Bis dann. | Option Sohn, beendet das Gespräch |
+| W4\_SIT\_SOH\_0810 | Sitcom-Sohn | Cool. | LAC |
 | W4\_SIT\_MAX\_0470 | Max | Ich muss weiter. | Option Mutter, beendet das Gespräch |
 | W4\_SIT\_SMU\_0480 | Sitcom-Mutter | Dann nimm wenigstens Käse mit. Alle nehmen Käse mit. | LAC |
 
-Rätsel 3: Max schaltet aus der Savanne um, während der Kommissar mit ihm spricht; der Kommissar kommt mit.
+Rätsel 3: Max redet in der Savanne mit dem Kommissar und schaltet gleich danach in die Küche; der Kommissar kommt mit, sobald Max weiß, wen die Dose erwartet (Dose benutzt oder Vater nach Besuch gefragt; Review 21.11., R5-W4-01).
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
@@ -342,7 +350,7 @@ Szene beim ersten Umschalten. Goldene Abendsonne, ein Löwe schmollt auf dem Fel
 | W4\_SAV\_KOM\_0070 | Kommissar | Der Geschädigte. Er sagt das seit gestern. Ich verstehe kein Wort. Ich verstehe hier überhaupt niemanden. Vier Verdächtige, vier Alibis, null Beweise. |  |
 | W4\_SAV\_MAX\_0080 | Max | Vier Verdächtige, ein Abend und ein Mann im Mantel. Das ist jeder Krimi, den Opa sonntags guckt, und er schläft bei allen nach zehn Minuten ein. |  |
 | W4\_SAV\_KOM\_0090 | Kommissar | Wenn Sie helfen wollen: Alibis prüfen. Und wenn Sie eine Katze kennen, bringen Sie sie mit. Die Großen reden nur mit ihresgleichen. | Hinweis auf Pixel |
-| W4\_SAV\_PIX\_0100 | Pixel (aus dem Rauschen) | Ich habe das gehört, Herr Kommissar. // Ich überlege noch, ob ich mich geschmeichelt fühlen soll, oder ob „die Großen“ eine Anspielung auf mein Gewicht war. |  |
+| W4\_SAV\_PIX\_0100 | Pixel | Ich habe das gehört, Herr Kommissar. // Ich überlege noch, ob ich mich geschmeichelt fühlen soll, oder ob „die Großen“ eine Anspielung auf mein Gewicht war. |  |
 
 Ansehen und Benutzen in der Savanne.
 
@@ -364,7 +372,7 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0190 | Max | Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo. | Benutzen: Wasserloch |
 | W4\_SAV\_ERZ\_0200 | Erzähler | Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste. Die Flamingos haben alles gesehen. Sie sehen immer alles. | nach 0190; Hinweis R4b, ins Notizbuch |
 | W4\_SAV\_MAX\_0210 | Max | Er kommentiert, wie ich trinke. Als Nächstes bewertet er bestimmt meinen Gang, und das wird nicht gut ausgehen. | nach 0200 |
-| W4\_SAV\_MAX\_0220 | Max | Ich leg mich kurz in die Sonne. Das ist keine Faulheit, das ist Recherche. | Benutzen: Sonnenplatz am Felsen |
+| W4\_SAV\_MAX\_0220 | Max | Ich leg mich kurz in die Sonne. Rein dienstlich. Der Kommissar steht ja auch nur rum. | Benutzen: Sonnenplatz am Felsen |
 | W4\_SAV\_ERZ\_0230 | Erzähler | Das Männchen ruht. Wie das Nashorn am anderen Ende der Savanne. Dieses schlief gestern den ganzen Abend, wie es in meinem Drehbuch steht. Seite 14. | nach 0220; Hinweis R4c |
 | W4\_SAV\_MAX\_0240 | Max | Er hat ein Drehbuch. Der Erzähler einer Naturdoku hat ein Drehbuch! Hier ist nichts echt, nicht mal die Natur. | nach 0230 |
 | W4\_SAV\_MAX\_0250 | Max | Akazien, oben flach wie Tische. Die Giraffen hätten hier den besten Platz, aber es ist keine einzige da. Budget, vermute ich. | Ansehen: Akazien |
@@ -393,7 +401,7 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_PIX\_0385 | Pixel | Er schläft im Stehen, und das ist alles? // Ich schlafe im Liegen, im Sitzen, auf dem Rücken, in Kartons und auf deinem Gesicht. // Neben mir ist dieses Nashorn ein blutiger Amateur. | Ansehen: Nashorn, zweites Mal |
 | W4\_SAV\_MAX\_0390 | Max | Hallo? Nashorn? | Reden: Nashorn |
 | W4\_SAV\_NAS\_0400 | Nashorn | Chrrrr. | schläft weiter, der Vogel sieht Max an |
-| W4\_SAV\_MAX\_0410 | Max | Das ist das ehrlichste Alibi, das ich je gehört habe. |  |
+| W4\_SAV\_MAX\_0410 | Max | Schnarchen als Alibi. Das nehm ich ihm ab. |  |
 | W4\_SAV\_MAX\_0420 | Max | Drei Flamingos auf je einem Bein. Sie reden nicht mit mir, sie reden über mich, und zwar ziemlich laut. | Ansehen: Flamingos |
 | W4\_SAV\_MAX\_0425 | Max | Einer hat gerade das Bein gewechselt, und jetzt tuscheln die anderen beiden über ihn. Er tut mir leid. | Ansehen: Flamingos, zweites Mal |
 | W4\_SAV\_MAX\_0430 | Max | Oranger Himmel, goldene Stunde. In dem Licht sieht wirklich jeder gut aus, sogar der Geier. | Ansehen: Himmel |
@@ -415,7 +423,7 @@ Vier Alibis. Gepard und Nashorn prüft Pixel, Geier und Hyäne prüft Max über 
 | W4\_VERH\_MAX\_0030 | Max | Was hat die Hyäne genau gesagt? | Option Kommissar (bleibt) |
 | W4\_VERH\_KOM\_0040 | Kommissar | Sie habe um 20:15 gesehen, wie die Sitcom-Familie Lasagne kocht. Ich habe keine Ahnung, was die Familie kocht. Ich koche nicht. Ich ermittle. | Hinweis R4a |
 | W4\_VERH\_MAX\_0510 | Max | Dann frag ich mal in der Sitcom nach, was die da wirklich gekocht haben. |  |
-| W4\_VERH\_KOM\_0520 | Kommissar | Tu das. Ich gehe nicht in Sitcoms. Dort lacht man über mich, und keiner sagt mir, warum. |  |
+| W4\_VERH\_KOM\_0520 | Kommissar | Tu das. Ich gehe nicht in Sitcoms. Dort lacht man über mich, und keiner sagt mir, warum. Außer, eine Spur führt hinein. Dann muss ich. |  |
 | W4\_VERH\_MAX\_0050 | Max | Wo war der Geier? | Option Kommissar (bleibt) |
 | W4\_VERH\_KOM\_0060 | Kommissar | Im Werbeblock. Live. Bei einem Mann mit sehr vielen Zähnen. Ich war noch nicht dort. Ich traue Leuten mit so vielen Zähnen nicht. | Hinweis R4d |
 | W4\_VERH\_MAX\_0530 | Max | Der mit den Zähnen heißt Gerd Glück. Den kenn ich leider schon. |  |
@@ -457,6 +465,7 @@ Vier Alibis. Gepard und Nashorn prüft Pixel, Geier und Hyäne prüft Max über 
 | W4\_VERH\_PIX\_0380 | Pixel | Er sagt: Danke, kleine Katze. Ich habe ihn nicht korrigiert, das „klein“ verzeihe ich Königen. // Dann sagt er noch etwas über den Menschen, das ich aus Rücksicht nicht übersetze. Es ging um Futter. | übersetzt für Max |
 | W4\_VERH\_KOM\_0390 | Kommissar | Die Hyäne. Natürlich. Zu ernst, um ehrlich zu sein. Ich hätte da noch eine Frage, aber ausnahmsweise nicht. | klappt das Notizbuch zu |
 | W4\_VERH\_HYA\_0400 | Hyäne | Es war so eine schöne Krone. Und so ein schlechter Witz. Fondue! HAHA. | wird abgeführt, lacht weiter |
+| W4\_VERH\_ERZ\_0405 | Erzähler | Fräulein Pokerface lacht. Zum ersten Mal seit drei Staffeln. Die Savanne hält den Atem an. | flüsternd; Antwort für die Bonusrunde (R9), ins Notizbuch |
 | W4\_VERH\_KOM\_0410 | Kommissar | Fundsache. Lag im Beweismittelbeutel neben einem Knochen. Eine Taste mit zwei Pfeilen. Ich brauche nichts, was rückwärts geht. Ich lebe rückwärts. | gibt die Taste Rückspulen |
 | W4\_VERH\_MAX\_0420 | Max | Rückspulen. Opa macht das mit seinen Geschichten, jedes Mal ein bisschen anders. Jetzt kann ich es mit allem. |  |
 | W4\_VERH\_ERZ\_0430 | Erzähler | Die Savanne ist wieder im Gleichgewicht. Das Männchen hat gejagt und gewonnen. Es wird jetzt vermutlich schlafen. Sechzehn Stunden. | Abschluss R4 |
@@ -477,11 +486,11 @@ Außerhalb von Mitternacht zeigt der Sender eine Pausentafel mit schlafendem Gei
 | W4\_FRIE\_MAX\_0030 | Max | In der Programmzeitschrift steht: Mitternacht. Ich muss also nicht warten, ich muss nur blättern. | nach 0010, Rückspulen im Inventar |
 | W4\_FRIE\_NAR\_0040 | – | Nebel, Vollmond, eine Tanzfläche aus Leuchtfliesen zwischen Gräbern. Synthesizer setzen ein. Sechs Zombies tanzen im Gleichschritt und versperren den Weg zum Gittertor. | Ankunft um Mitternacht |
 | W4\_FRIE\_MAX\_0050 | Max | Tanzende Tote in Senfanzügen. Das ist das Musikvideo, das Opa immer nachtanzt, wenn er denkt, dass keiner guckt. |  |
-| W4\_FRIE\_PIX\_0060 | Pixel (aus dem Rauschen) | Sie tanzen besser als du. // Und bevor du dich freust: Das ist kein Kompliment für die Toten. |  |
+| W4\_FRIE\_PIX\_0060 | Pixel | Sie tanzen besser als du. // Und bevor du dich freust: Das ist kein Kompliment für die Toten. |  |
 | W4\_FRIE\_MAX\_0070 | Max | Der Weg zum Tor führt über die Tanzfläche, mitten durch die Choreo. Wer da durchläuft, ist danach Backgroundtänzer. | Ansehen: Gittertor hinter der Tanzfläche |
-| W4\_FRIE\_MAX\_0075 | Max | Das Tor knarrt im Takt der Musik. Selbst die Scharniere sind hier choreografiert. | Ansehen: Gittertor hinter der Tanzfläche, zweites Mal |
+| W4\_FRIE\_MAX\_0075 | Max | Das Tor knarrt im Takt der Musik. Auf zwei und vier. | Ansehen: Gittertor hinter der Tanzfläche, zweites Mal |
 | W4\_FRIE\_ZOM\_0080 | Zombie | Uuuuh. | Max betritt die Tanzfläche; die Zombies schieben ihn im Takt zurück |
-| W4\_FRIE\_MAX\_0090 | Max | Sie schieben mich zurück. Im Takt. Das ist der höflichste Rauswurf meines Lebens. | nach 0080 |
+| W4\_FRIE\_MAX\_0090 | Max | Sie schieben mich zurück. Im Takt. Einer verbeugt sich dabei. | nach 0080 |
 | W4\_FRIE\_MAX\_0100 | Max | Sechs Zombies im selben Takt. Wenn die alle gleichzeitig aufstehen, kann man sie vielleicht auch alle gleichzeitig durcheinanderbringen. | Ansehen: Zombies |
 | W4\_FRIE\_MAX\_0105 | Max | Einer trägt eine rote Jacke mit sehr vielen Reißverschlüssen und tanzt besser als alle anderen. Der weiß genau, dass er die Hauptrolle hat. | Ansehen: Zombies, zweites Mal |
 | W4\_FRIE\_MAX\_0110 | Max | Leuchtfliesen, jede in einer anderen Farbe. Die Tanzfläche ist ziemlich cool, wenn man ignoriert, dass sie auf einem Friedhof liegt. | Ansehen: Leuchtfliesen |
@@ -502,13 +511,13 @@ Außerhalb von Mitternacht zeigt der Sender eine Pausentafel mit schlafendem Gei
 | W4\_FRIE\_MAX\_0190 | Max | Hinter dem Tor geht ein Weg runter zu einem Haus. Jedes Musikvideo endet offenbar in einem Haus, das man besser nicht betritt. | Ansehen: Gittertor, drittes Mal |
 | W4\_FRIE\_MAX\_0200 | Max | Zurück! Die Zombies laufen rückwärts in ihre Gräber, die Erde hüpft hinterher, und das Lied läuft rückwärts. Klingt besser so. | Rückspulen auf dem Friedhof, während der Refrain läuft |
 | W4\_FRIE\_MAX\_0210 | Max | Kurz vor dem Refrain. Alle liegen, und gleich stehen alle gleichzeitig auf. Das ist meine Chance. | nach 0200; Zombies in Startposition |
-| W4\_FRIE\_PIX\_0220 | Pixel (aus dem Rauschen) | Sie stehen jetzt alle im selben Takt auf. Wenn du gegen den Takt tanzt, stolpern sie übereinander. // Ich habe das einmal mit drei Mäusen und einem Staubsauger gemacht. Lange Geschichte, und die Mäuse reden nicht mehr mit mir. | nach 0210; Kaskade; Hinweis R5b |
+| W4\_FRIE\_PIX\_0220 | Pixel | Sie stehen jetzt alle im selben Takt auf. Wenn du gegen den Takt tanzt, stolpern sie übereinander. // Ich habe das einmal mit drei Mäusen und einem Staubsauger gemacht. Lange Geschichte, und die Mäuse reden nicht mehr mit mir. | nach 0210; Kaskade; Hinweis R5b |
 | W4\_FRIE\_MAX\_0230 | Max | Zu früh. Die liegen alle noch im Grab, da gibt es nichts zu verwirren. | Rückspulen, während die Zombies schon liegen |
 | W4\_FRIE\_MAX\_0240 | Max | Ich tanze, freiwillig und gegen den Takt. Wenn das jemand filmt, wandere ich aus. | Betreten der Tanzfläche in Startposition, Minispiel beginnt |
 | W4\_FRIE\_ZOM\_0250 | Zombie | Uh? Uuuh! | Zombies geraten aus dem Takt, stoßen zusammen |
 | W4\_FRIE\_MAX\_0260 | Max | Der Linke ist in den Rechten gelaufen, der Rechte in den Baum, und die Discokugel wackelt. Ich bin ein Naturtalent im Falschmachen. | Minispiel gewonnen |
-| W4\_FRIE\_PIX\_0270 | Pixel (aus dem Rauschen) | Sie liegen übereinander wie ein Haufen Wäsche, und der Weg ist frei. // Und du hast getanzt. Ich werde das nie wieder erwähnen. Höchstens jeden Tag. | nach 0260 |
-| W4\_FRIE\_MAX\_0280 | Max | Ich war im Takt, und das ist hier genau falsch. Das ist das erste Mal in meinem Leben, dass im Takt sein falsch ist. | Minispiel verloren, erstes Mal |
+| W4\_FRIE\_PIX\_0270 | Pixel | Sie liegen übereinander wie ein Haufen Wäsche, und der Weg ist frei. // Und du hast getanzt. Ich werde das nie wieder erwähnen. Höchstens jeden Tag. | nach 0260 |
+| W4\_FRIE\_MAX\_0280 | Max | Ich war im Takt. Ausgerechnet. Einmal treff ich ihn, und dann ist es falsch. | Minispiel verloren, erstes Mal |
 | W4\_FRIE\_MAX\_0290 | Max | Noch mal. Die Zombies haben Geduld, die haben ja auch sonst nichts zu tun. | Minispiel verloren, zweites Mal |
 | W4\_FRIE\_FLI\_0300 | Flimmer | Hey-hey. Soll ich die Zombies ausknipsen? Ich kann das. Ich sitze an der Leitung. Keiner muss es erfahren. | nach dem zweiten Fehlversuch; Nachsichtsregel |
 | W4\_FRIE\_MAX\_0310 | Max | Ja. Ich hab keinen Stolz mehr, ich hab nur noch Sneaker. | Flimmer-Angebot angenommen |
@@ -592,7 +601,7 @@ In der Halle hängt die Lichterkette mit Buchstaben; auf der anderen Seite sitzt
 | W4\_HALL\_PIX\_0020 | Pixel | Die Kette hat eben geblinkt, dreimal, ohne erkennbaren Grund. // Dinge, die ohne Grund blinken, wollen etwas. Das ist bei Lichterketten nicht anders als bei Katzen. | nach 0010 |
 | W4\_HALL\_MAX\_0030 | Max | Sechsundzwanzig Glühbirnen, und auf jeder steht ein Buchstabe. Eine Tastatur für Leute, die keinen Strom haben. Also für Geister. | Ansehen: Lichterkette |
 | W4\_HALL\_MAX\_0035 | Max | Ein paar Birnen sind noch warm. Da hat vorhin wohl schon jemand eine Nachricht von drüben geschickt. | Ansehen: Lichterkette, zweites Mal |
-| W4\_HALL\_MAX\_0040 | Max | Ich tippe. Also, ich berühre Glühbirnen. Das ist das langsamste Chatten meines Lebens. | Benutzen: Lichterkette; öffnet die Nachrichten-Auswahl |
+| W4\_HALL\_MAX\_0040 | Max | Ich tippe. Also, ich berühre Glühbirnen. Opa sieht jetzt bestimmt drei Pünktchen. | Benutzen: Lichterkette; öffnet die Nachrichten-Auswahl |
 | W4\_HALL\_MAX\_0050 | Max | H-A-L-L-O. | Nachricht 1 |
 | W4\_HALL\_OPA\_0060 | Opa (Lichterkette) | MAX? BIST DU DAS? MEINE LAMPEN SPINNEN. | Birnen flackern; Opas Stimme leise aus dem Wohnzimmer |
 | W4\_HALL\_MAX\_0070 | Max | Opa. Er schreibt mir über Glühbirnen. Das ist das erste Mal, dass er überhaupt auf eine Nachricht antwortet. |  |
@@ -613,9 +622,9 @@ In der Halle hängt die Lichterkette mit Buchstaben; auf der anderen Seite sitzt
 | W4\_HALL\_MAX\_0220 | Max | B-I-S S-P-A-E-T-E-R. | Nachricht 6, beendet das Gespräch |
 | W4\_HALL\_OPA\_0230 | Opa (Lichterkette) | VORHEIZEN. | ein Wort, dann Dunkelheit |
 | W4\_HALL\_MAX\_0240 | Max | Vorheizen. Er heizt irgendwas vor: eine Maschine, die Welt oder mich. Jedenfalls hat der Weltuntergang jetzt einen Vorlauf. | ins Notizbuch: VORHEIZEN |
-| W4\_HALL\_PIX\_0250 | Pixel | Vorheizen. Hm. // Vorheizen tut man doch eigentlich nur, wenn man … nein. Nein, das würde er nicht tun. // Doch, er würde. Ich sage nichts. Ich bin ein Grab, ein flauschiges. | Kaskade; Pixel-Andeutung |
+| W4\_HALL\_PIX\_0250 | Pixel | Vorheizen. Hm. // Ich hatte gehofft, ich irre mich. Ich irre mich nie, aber gehofft hatte ich es. // Ich sage nichts. Ich bin ein Grab, ein flauschiges. | Kaskade; Pixel-Andeutung |
 | W4\_HALL\_MAX\_0260 | Max | Die Kette ist still. Er hat aufgelegt, also, ausgeknipst. | Benutzen: Lichterkette nach R7 |
-| W4\_HALL\_MAX\_0270 | Max | Eine große Treppe nach oben, mit Spinnweben als Geländer. Da oben wohnt niemand, da oben wohnt nur Dramatik. | Ansehen: Treppe nach oben |
+| W4\_HALL\_MAX\_0270 | Max | Große Treppe, Spinnweben als Geländer. Oben brennt kein Licht. Die Treppe ist nur da, damit jemand langsam runterkommen kann. | Ansehen: Treppe nach oben |
 | W4\_HALL\_MAX\_0275 | Max | Auf der dritten Stufe sitzt ein Geist und macht gar nichts. Er sitzt da einfach rum, als Stimmungsdeko. | Ansehen: Treppe nach oben, zweites Mal |
 | W4\_HALL\_MAX\_0280 | Max | Die Stufen knarren nicht mal. Sie seufzen. | Benutzen: Treppe nach oben |
 | W4\_HALL\_MAX\_0290 | Max | Vergilbte Tapete mit Muster. Das Muster war mal Blumen, jetzt ist es eher Angst. | Ansehen: Tapete |
@@ -641,6 +650,8 @@ In der Halle hängt die Lichterkette mit Buchstaben; auf der anderen Seite sitzt
 | W4\_HALL\_AGE\_0410 | FBI-Agent | Geister sind ein Schwindel. Außerirdische sind real. Ich habe Prinzipien. |  |
 | W4\_HALL\_MAX\_0590 | Max | Und die Lichterkette da? Die blinkt doch ziemlich gezielt. |  |
 | W4\_HALL\_AGE\_0600 | FBI-Agent | Lichter blinken. Das ist Physik, kein Kontakt. Ich habe stundenlang draufgestarrt. Es war sehr schön, aber es war Physik. |  |
+| W4\_HALL\_MAX\_0610 | Max | Ich seh mich mal um. | Option Agent, beendet das Gespräch |
+| W4\_HALL\_AGE\_0620 | FBI-Agent | Tun Sie das. Fassen Sie nichts an. Alles hier ist Beweis. |  |
 | W4\_HALL\_MAX\_0420 | Max | Ich hab Kontakt mit der anderen Seite, über eine Lichterkette. Hier, ich hab sogar mitgeschrieben. | Notizbuch (Opas Nachrichten) auf FBI-Agent; nach R7 |
 | W4\_HALL\_AGE\_0430 | FBI-Agent | Buchstaben. Über Lampen. Aus einer anderen Dimension. „VORHEIZEN“. Das ist ein Code. Das ist DER Code. Ich wusste es. | liest, Taschenlampe zittert |
 | W4\_HALL\_MAX\_0440 | Max | Das ist mein Opa. |  |
@@ -680,11 +691,11 @@ Drei Fragen über andere Sender. Max darf jederzeit umschalten und nachsehen; Ge
 | W4\_BONU\_GER\_0170 | Gerd Glück | Gerd Glück! Mit diesem Lächeln seit 1988 am Rad! Buchen Sie mich für Hochzeiten, Scheidungen, Beerdigungen! | Selbstwerbung, Schleife |
 | W4\_BONU\_GER\_0180 | Gerd Glück | Gerd Glück, der Mann, der Preise verliest, als hätte er sie selbst gebaut! Hat er nicht! Aber fast! | Selbstwerbung, Schleife |
 | W4\_BONU\_GER\_0190 | Gerd Glück | Sie sind zurück! Wo waren wir? Egal! Bei mir! Weiter! | Rückkehr während der Bonusrunde |
-| W4\_BONU\_PIX\_0200 | Pixel (aus dem Rauschen) | Er hat die ganze Zeit über sich geredet, mit niemandem, ohne Pause. // Er ist der Kater unter den Menschen. Ich meine das als höchste Anerkennung, und es ärgert mich trotzdem. | nach 0190 |
+| W4\_BONU\_PIX\_0200 | Pixel | Er hat die ganze Zeit über sich geredet, mit niemandem, ohne Pause. // Er ist der Kater unter den Menschen. Ich meine das als höchste Anerkennung, und es ärgert mich trotzdem. | nach 0190 |
 | W4\_BONU\_GER\_0210 | Gerd Glück | DREI VON DREI! Der Hauptgewinn! Endlich! In DIESER Sendung! Der Splitscreen-Adapter! Zwei Sender, ein Bild, kein Streit mehr auf dem Sofa! | Preis-Podest dreht, Konfetti |
 | W4\_BONU\_MAX\_0220 | Max | Zwei Sender gleichzeitig. Opa und Oma hätten das gebraucht, dann wäre der Sonntagabend friedlich gewesen. | nimmt den Adapter |
 | W4\_BONU\_GER\_0230 | Gerd Glück | Und damit ist Ihr Hauptgewinn NICHT mehr in einer anderen Sendung! Ich wiederhole: NICHT! Das sagt man hier selten! | Zahnblitz |
-| W4\_BONU\_PIX\_0240 | Pixel (aus dem Rauschen) | Der Satz wurde gerade zurückgenommen. Zum ersten Mal in vier Welten. // Ich brauche einen Moment. Vielleicht auch ein Kissen und eine Decke. |  |
+| W4\_BONU\_PIX\_0240 | Pixel | Der Satz wurde gerade zurückgenommen. Zum ersten Mal in vier Welten. // Ich brauche einen Moment. Vielleicht auch ein Kissen und eine Decke. |  |
 | W4\_BONU\_GER\_0250 | Gerd Glück | Bleiben Sie dran! Nach der Bonusrunde ist vor der Bonusrunde! Also nicht, aber das sagt man so! | Abschluss R9 |
 | W4\_BONU\_GER\_0260 | Gerd Glück | Die Bonusrunde braucht Vorbereitung! Sehen Sie sich um! In der Küche, in der Savanne, in der Werbung! Dann reden wir! | Option Bonusrunde ohne Voraussetzungen |
 | W4\_BONU\_MAX\_0270 | Max | Er will, dass ich fernsehe, bevor ich fernsehen darf. Das ist dann wohl das Vorprogramm. | nach 0260 |
@@ -700,10 +711,10 @@ Szene beim ersten Umschalten. Max bekommt dicke Konturen und Rasterpunkte. Pixel
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| W4\_KAPI\_MAX\_0010 | Max | Ich hab Umrisse, und zwar dicke. Und Punkte auf der Haut. Entweder bin ich gezeichnet, oder ich werde krank. | betrachtet seine Hände |
+| W4\_KAPI\_MAX\_0010 | Max | Ich hab Umrisse, und zwar dicke. Und Punkte auf der Haut. Bitte lass das Zeichnung sein und keine Windpocken. | betrachtet seine Hände |
 | W4\_KAPI\_PIX\_0020 | Pixel | Steht dir. Zum ersten Mal sieht es so aus, als hätte sich bei dir jemand etwas gedacht. | ebenfalls comichaft |
-| W4\_KAPI\_PIX\_0030 | Pixel | Wo wir gerade beim Denken sind: Ich zähle mal, was dein Opa bestellt hat. Ei. Mehl. Batterie. Fernbedienung … | setzt sich kerzengerade |
-| W4\_KAPI\_PIX\_0040 | Pixel | Moment mal. | Augen weit |
+| W4\_KAPI\_PIX\_0030 | Pixel | Wo wir gerade beim Denken sind: Wir sind bei vier, und ich hatte dir etwas versprochen. Ei. Mehl. Batterie. Fernbedienung … | setzt sich kerzengerade |
+| W4\_KAPI\_PIX\_0040 | Pixel | Max, dein Großvater backt einen – | Augen weit |
 | W4\_KAPI\_NAR\_0050 | – | Ein Amboss fällt vom Himmel. Direkt auf Pixel. KLONK. Sternchen kreisen. | Szene; der Amboss bleibt als Gegenstand liegen |
 | W4\_KAPI\_MAX\_0060 | Max | Pixel! |  |
 | W4\_KAPI\_PIX\_0070 | Pixel | Was wollte ich sagen? Egal. // Milch. Ich wollte Milch sagen, ganz sicher. Es war etwas Wichtiges, und das Wichtigste ist immer Milch. | wackelt, Sternchen |
@@ -738,6 +749,8 @@ Gespräche und Ansehen in Kapitolis.
 | W4\_KAPI\_FLE\_0330 | Fledermann | Ich habe Geld, einen Butler und siebenundvierzig Regenschirme. Zusammengenäht. Das ist eine Superkraft, wenn man reich genug ist. |  |
 | W4\_KAPI\_MAX\_0710 | Max | Und der Butler? |  |
 | W4\_KAPI\_FLE\_0720 | Fledermann | Hat gekündigt! Er wollte auch mal hängen! Ich habe ihm gesagt, das ist mein Ding! |  |
+| W4\_KAPI\_MAX\_0770 | Max | Ich lass Sie weiterhängen. | Option Fledermann, beendet das Gespräch |
+| W4\_KAPI\_FLE\_0780 | Fledermann | Danke! Noch zwei Jahre! |  |
 | W4\_KAPI\_MAX\_0340 | Max | Ich brauche einen Anzug. | Option Fledermann; nach 0130 |
 | W4\_KAPI\_FLE\_0350 | Fledermann | Mein erster Entwurf! Ein Bettlaken! Ich habe es nie getragen, es hatte zu wenig Schirme. Nimm es. Es ist gewaschen. Vermutlich. | wirft das Laken herunter |
 | W4\_KAPI\_MAX\_0360 | Max | Ein Bettlaken. Ich trag jetzt ein Bettlaken. Mein Image war nie besonders gut, aber es war wenigstens meins. | Nehmen: Bettlaken |
@@ -756,6 +769,8 @@ Gespräche und Ansehen in Kapitolis.
 | W4\_KAPI\_WIL\_0470 | Wonder-Wilma | Unser Schurke. Er unterbricht jede Szene mit Werbung. Mitten im Kampf: Zahnpasta. Mitten in der Rettung: Matratzen. Wir kommen nie zum Ende. |  |
 | W4\_KAPI\_MAX\_0750 | Max | Und wo steckt er jetzt? |  |
 | W4\_KAPI\_WIL\_0760 | Wonder-Wilma | Im Werbespot-Set, glaube ich. Er dreht einen Spot über sich selbst. Er ist sein bester Kunde. |  |
+| W4\_KAPI\_MAX\_0790 | Max | Ich geh dann mal. | Option Wilma, beendet das Gespräch |
+| W4\_KAPI\_WIL\_0800 | Wonder-Wilma | Geh nur. Und wenn unterwegs was auf dich drauffällt, halt still. So fangen hier Karrieren an. |  |
 | W4\_KAPI\_MAX\_0480 | Max | Ich sehe mich mal um. | Option Siegfried, beendet das Gespräch |
 | W4\_KAPI\_SIE\_0490 | Super-Siegfried | Mach das. Ich schlaf hier kurz. Im Schweben. |  |
 | W4\_KAPI\_MAX\_0500 | Max | „Nicht der Fledermann“. Also ganz eindeutig der Fledermann. | Ansehen: Umhänge-Schild „Nicht der Fledermann“ |
@@ -770,14 +785,14 @@ Gespräche und Ansehen in Kapitolis.
 | W4\_KAPI\_MAX\_0555 | Max | Der reiche Mann winkt mir von der Laterne. Er hat einen Umhang und viel zu viel Geld für einen, der da hängt. | Ansehen: Laterne, zweites Mal |
 | W4\_KAPI\_MAX\_0560 | Max | Ein Amboss. Er ist einfach aus dem Nichts gefallen und sieht ziemlich zufrieden damit aus. | Ansehen: Amboss |
 | W4\_KAPI\_MAX\_0565 | Max | Unten am Amboss steht der Name einer Firma. Ich hab das Gefühl, die liefert auch Raketen-Rollschuhe. | Ansehen: Amboss, zweites Mal |
-| W4\_KAPI\_MAX\_0570 | Max | Er wiegt nichts, Comic-Physik. Ich stecke einen Amboss ein, und das ist der seltsamste Satz meines Lebens. | Nehmen: Amboss |
+| W4\_KAPI\_MAX\_0570 | Max | Er wiegt nichts, Comic-Physik. Ich stecke einen Amboss ein. Den Satz erzähl ich zu Hause keinem. | Nehmen: Amboss |
 | W4\_KAPI\_PIX\_0580 | Pixel | Der Amboss bleibt im Inventar, ich weiß. // Mein Kopf erinnert sich an ihn, und zwar sehr lebhaft und in Form einer Beule. | Ansehen: Amboss im Inventar; Pixel |
 | W4\_KAPI\_PIX\_0585 | Pixel | Wenn ich ihn ansehe, wird mein Kopf flacher, zumindest in Gedanken. // Ich habe jetzt Erinnerungen in Pfannkuchenform. Das einzig Gute daran: Ich mag Pfannkuchen. | Ansehen: Amboss im Inventar, zweites Mal; Pixel |
 | W4\_KAPI\_MAX\_0590 | Max | WRRUMM. Eine riesige Blase, und die Helden weichen zurück. Die Lichtröhre ist hier ganz offiziell eine Waffe. | Benutzen: Lichtröhre im Comic-Kanal; WRRUMM-Blase |
 | W4\_KAPI\_PIX\_0600 | Pixel | Die Macht ist nicht mit dir. Aber das Marketing, und das ist heutzutage fast dasselbe. | nach 0590 |
 | W4\_KAPI\_MAX\_0610 | Max | Die Bananenschale ist hier knallgelb. Irgendwer wird darauf meterweit rutschen, und ich hoffe sehr, dass ich das nicht bin. | Ansehen: frische Bananenschale im Comic-Kanal |
 | W4\_KAPI\_MAX\_0615 | Max | Die Schale glänzt wie frisch gewachst. Hier rutscht man nicht aus, hier hebt man ab. | Ansehen: frische Bananenschale im Comic-Kanal, zweites Mal |
-| W4\_KAPI\_MAX\_0620 | Max | Die faule Banane hat sich verändert: grün, mit Zündschnur. Das ist keine Banane mehr, das ist ein Argument. | Ansehen: Bananenschale im Comic-Kanal, nach dem Grusel-Sender; Stinkbombe |
+| W4\_KAPI\_MAX\_0620 | Max | Die faule Banane hat sich verändert: grün, mit Zündschnur. Die werf ich nicht mal in den Biomüll. Der Biomüll hätte Angst. | Ansehen: Bananenschale im Comic-Kanal, nach dem Grusel-Sender; Stinkbombe |
 | W4\_KAPI\_MAX\_0625 | Max | Die Zündschnur zischt leise. Oder das ist der Geruch. Bei der Banane weiß man es nicht mehr. | Ansehen: Bananenschale im Comic-Kanal, nach dem Grusel-Sender, zweites Mal; Stinkbombe |
 | W4\_KAPI\_MAX\_0630 | Max | Der Käse glüht grün und funkelt: radioaktiver Wunderkäse. Ich sollte ihn nicht anfassen, und ich hab ihn in der Hosentasche. | Ansehen: Fondue-Käse im Comic-Kanal, nach dem Grusel-Sender |
 | W4\_KAPI\_MAX\_0635 | Max | Der Käse summt leise, als hätte er Kräfte. Und ich hab so ein mulmiges Gefühl im Bauch. Das sind die Nebenwirkungen. | Ansehen: Fondue-Käse im Comic-Kanal, nach dem Grusel-Sender, zweites Mal |
@@ -843,7 +858,7 @@ In der Fabrik läuft ein Unfall als Schleife. Rückspulen hält an vier festen E
 | W4\_FABR\_PIX\_0385 | Pixel | Leuchten kommt vom Dunkeln, und Funkeln kommt vom Leuchten. // Das ist Käse-Philosophie. Ich habe sie gerade erfunden und erwarte, dass sie an Schulen gelehrt wird. | Ansehen: normaler Käse in der Fabrik, zweites Mal; Hinweis R10a |
 | W4\_FABR\_MAX\_0390 | Max | Pause. Der Käse hängt in der Luft, der Arbeiter winkt eingefroren, und der Bottich bleibt zu. Anhalten ist eben nicht aussuchen. | Pause in der Fabrik |
 | W4\_FABR\_MAX\_0400 | Max | Stumm. Das Blubbern ist weg, aber der Unfall passiert trotzdem. Leise Unfälle sind die schlimmsten. | Stumm in der Fabrik |
-| W4\_FABR\_MAX\_0410 | Max | Der Amboss fällt in den Bottich, platsch. Ein Amboss in Käse, und das Problem bin trotzdem immer noch ich. | Amboss auf Bottich |
+| W4\_FABR\_MAX\_0410 | Max | Der Amboss fällt in den Bottich, platsch. Ein Amboss in Käse. Hilft auch nicht. Reinfallen muss schon ich. | Amboss auf Bottich |
 
 ## 14. Werbespot-Set: Dr. Werbepause (Rätsel 11)
 
@@ -944,7 +959,7 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | W4\_EMPF\_MAX\_0130 | Max | Dann warte ich auch. | Option Empfangsdame, beendet das Gespräch |
 | W4\_EMPF\_EMP\_0140 | Empfangsdame | Tun Sie das. Alle tun das. |  |
 | W4\_EMPF\_MAX\_0150 | Max | Untertitel: „Kaugummi ist alt. Code ist 1988. Wie immer. Wie sein Dienstantritt. Der Mann wechselt nie etwas. Nicht mal die Zahl.“ | Untertitel auf Empfangsdame; Code ins Notizbuch |
-| W4\_EMPF\_MAX\_0160 | Max | 1988. Sie hat es gedacht, und ich hab es gelesen. Das ist entweder Spionage oder Social Media. |  |
+| W4\_EMPF\_MAX\_0160 | Max | 1988. Sie hat es gedacht, und ich hab es gelesen. Auf Social Media machen die Leute das freiwillig. |  |
 | W4\_EMPF\_MAX\_0170 | Max | Ein Zahlenfeld mit goldenen Tasten. Ich tippe 1988. | Benutzen: Zahlenfeld mit Code |
 | W4\_EMPF\_SIC\_0180 | Sicherheitsmann | Halt. Kein Zutritt. Weder mit Code noch ohne. | beide treten vor den Aufzug |
 | W4\_EMPF\_MAX\_0190 | Max | Zwei Schränke mit Ohrstöpseln. Die bewegen sich erst, wenn ich mich bewege. Also muss ich sie anhalten, und dafür hab ich eine Taste. | Hinweis R12c |
@@ -953,9 +968,9 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | W4\_EMPF\_SIC\_0220 | Sicherheitsmann | Mhm. | Reden: Sicherheitsmann |
 | W4\_EMPF\_MAX\_0230 | Max | Untertitel beim Sicherheitsmann: „Mhm.“ Er denkt genau das, was er sagt. Beneidenswert. | Untertitel auf Sicherheitsmann |
 | W4\_EMPF\_MAX\_0240 | Max | Falscher Code. Das Feld piept, und die beiden Schränke gucken mich an, als hätte ich im Aufzug gefurzt. | Zahlenfeld mit falschem Code |
-| W4\_EMPF\_MAX\_0250 | Max | Ein Porträt in Gold: Zappmann mit Sonnenbrille. Messingschild: „Intendant seit 1988. Davor: siehe Kellerarchiv.“ Wer seine Vergangenheit in den Keller schreibt, hat Angst vor ihr. | Ansehen: Porträt; vor der Begegnung |
-| W4\_EMPF\_MAX\_0255 | Max | Die Sonnenbrille auf dem Bild glänzt mehr als das Gold. Selbst sein Porträt ist für Scheinwerfer gemacht. | Ansehen: Porträt, zweites Mal; vor der Begegnung |
-| W4\_EMPF\_PIX\_0260 | Pixel | Und wer sie auf Band hat, gewinnt. // Ich spreche aus Erfahrung. Ich habe einmal gesehen, wie dein Großvater tanzt, und seitdem bekomme ich doppelt Leckerli. | nach 0250 |
+| W4\_EMPF\_MAX\_0250 | Max | Ein Porträt in Gold: Zappmann mit Sonnenbrille. Messingschild: „Intendant seit 1988. Davor: siehe Kellerarchiv.“ // Sein Davor liegt also im Keller. Da würde ich meine Zeugnisse auch hintun. | Ansehen: Porträt; vor der Begegnung |
+| W4\_EMPF\_MAX\_0255 | Max | Die Sonnenbrille auf dem Bild glänzt mehr als das Gold. Der Maler hat den Scheinwerfer gleich mitgemalt. | Ansehen: Porträt, zweites Mal; vor der Begegnung |
+| W4\_EMPF\_PIX\_0260 | Pixel | Und wer so etwas auf Band hat, gewinnt. // Ich spreche aus Erfahrung. Ich habe einmal gesehen, wie dein Großvater tanzt, und seitdem bekomme ich doppelt Leckerli. | nach 0250 |
 | W4\_EMPF\_MAX\_0270 | Max | Ein kaputtes Radio. Das Fernsehen hat es erwischt, ganz klassischer Fall. | Ansehen: Kaputtes Radio |
 | W4\_EMPF\_MAX\_0275 | Max | Aus dem Radio kommt ein letzter Ton. Er klingt wie ein Lied über einen Videostar, der jemanden umgebracht hat. | Ansehen: Kaputtes Radio, zweites Mal |
 | W4\_EMPF\_PIX\_0280 | Pixel | Lauter Hits, die keiner mehr kennt. // Dein Großvater singt sie heute noch, laut und unter der Dusche. Ich habe mich daran gewöhnt, so wie man sich an Regen gewöhnt. | Ansehen: Wand mit goldenen Schallplatten |
@@ -992,7 +1007,7 @@ Kellerarchiv.
 | W4\_ARCH\_MAX\_0080 | Max | Zappis Puppenstube. Davon haben Opas Lampen erzählt: seine erste Sendung, die keiner gesehen hat. Die nehm ich mit. | Nehmen: Archivband; nach R7 |
 | W4\_ARCH\_MAX\_0090 | Max | Ein Band mit verblasstem Etikett, irgendwas mit P. Ich kenn keinen, der so heißt, also lass ich es, wo es ist. | Ansehen: Band in der Presse; vor R7 |
 | W4\_ARCH\_MAX\_0095 | Max | Das P auf dem Etikett ist verschnörkelt. Wer schreibt ein P mit so viel Mühe? Jemand, dem es wichtig war. | Ansehen: Band in der Presse, zweites Mal; vor R7 |
-| W4\_ARCH\_PIX\_0100 | Pixel | Wer die Vergangenheit eines Mannes in der Pfote hält, hat einen Trumpf. // Oder einen Bandsalat. Bei Kassetten weiß man das immer erst hinterher. | Archivband im Inventar |
+| W4\_ARCH\_PIX\_0100 | Pixel | Seine ganze Vergangenheit auf einer Kassette, und ich halte sie in der Pfote. Das ist ein Trumpf. // Oder einen Bandsalat. Bei Kassetten weiß man das immer erst hinterher. | Archivband im Inventar |
 | W4\_ARCH\_MAX\_0110 | Max | Pause. Die Wände stehen, und das Auge blinzelt nicht mehr. Das ist ein Standbild aus einem Film, den ich nie zu Ende geguckt hab. | Pause im Archiv |
 | W4\_ARCH\_MAX\_0120 | Max | Rückspulen. Die Wände fahren auseinander, die Bänder richten sich auf. Kurz sieht es aus, als bekäme alles eine zweite Staffel. Dann nicht mehr. | Rückspulen im Archiv |
 | W4\_ARCH\_MAX\_0130 | Max | Das Drehbuch des Erzählers in die Presse? Nein. Er kann es zwar auswendig, aber so grausam bin ich nicht. | Drehbuch auf Müllpresse |
@@ -1020,7 +1035,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_NAR\_0130 | – | Schnitt. Max steht wieder im Studio, Zappmann lächelt. Die Optionen erscheinen erneut. | nach dem Albtraum |
 | W4\_STUD\_ZAP\_0140 | Zappmann | Siehst du? Es tut gar nicht weh. Also? | nach dem Albtraum |
 | W4\_STUD\_ZAP\_0150 | Zappmann | Für immer. Das ist der Deal. Immer ist hier nicht lang. Immer ist nur bis zum Sendeschluss, und den habe ich abgeschafft. | nach Option 2; zurück zur Auswahl |
-| W4\_STUD\_MAX\_0160 | Max | Nein. Ich habe zwei Wochen lang Dinge getan. Ich habe eine Hyäne überführt und getanzt. // Ich bin gerade erst aufgestanden. Ich setz mich nicht wieder hin. | nach Option 3 |
+| W4\_STUD\_MAX\_0160 | Max | Nein. Ich hab in letzter Zeit Dinge getan. Ich habe eine Hyäne überführt und getanzt. // Ich bin gerade erst aufgestanden. Ich setz mich nicht wieder hin. | nach Option 3 |
 | W4\_STUD\_PIX\_0170 | Pixel | Das war fast eine Rede. Ich bin erschüttert. // Positiv erschüttert, aber hauptsächlich erschüttert. Ich brauche gleich ein Kissen. |  |
 | W4\_STUD\_ZAP\_0180 | Zappmann | Dann bleiben wir eben auf Sendung. LIVE! Die Zappmann-Show, ohne Pause, ohne Ende! | Band spielt, Kameras schwenken, Zappmann redet ins Publikum |
 | W4\_STUD\_MAX\_0190 | Max | Er hört nicht mehr zu. Er sendet. | Kampf beginnt; sichtbarer Grund: Live-Show läuft |
@@ -1028,7 +1043,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_ZAP\_0210 | Zappmann | Du hast meine Show angehalten. Das hat seit 1988 keiner gewagt. Weil ich der Einzige bin, der das darf. Der Einzige, der alles darf. Ich habe eine Karriere, Junge. Eine goldene. | prahlt, zeigt auf die Monitorwand mit seinen Erfolgen |
 | W4\_STUD\_MAX\_0220 | Max | Er prahlt mit seiner Karriere. Ich habe den Anfang davon in der Tasche. | sichtbarer Grund: Zappmann verweist auf seine Vergangenheit |
 | W4\_STUD\_NAR\_0230 | – | Bild-in-Bild: Links die Zappmann-Show, rechts läuft das Archivband. Ein junger Mann mit Topfschnitt und Handpuppe vor einer Pappsonne. „Zappis Puppenstube, 1977.“ | Archivband eingelegt, Schritt 2 |
-| W4\_STUD\_ZAP\_0240 | Zappmann | Wo hast du das her. Das war im Keller. Das war für immer im Keller. | starrt auf das Bild |
+| W4\_STUD\_ZAP\_0240 | Zappmann | Wo hast du das her. Das war im Keller. Seit dem Samstag mit dem Teig. Das war für immer im Keller. | starrt auf das Bild |
 | W4\_STUD\_MAX\_0250 | Max | Sie hatten eine Kindersendung mit Puppen, und keiner hat zugeguckt. Na und? Ich hätte zugeguckt. |  |
 | W4\_STUD\_NAR\_0260 | – | Das Applausband springt an, ohrenbetäubend. Zappmanns Antwort geht unter. | sichtbarer Grund: Applausband übertönt alles |
 | W4\_STUD\_MAX\_0270 | Max | Das Band klatscht alles weg. Er sagt was, und keiner hört es, vermutlich schon seit Jahren. Stumm. | Stumm auf das Applaus-Schild, Schritt 3 |
@@ -1042,11 +1057,11 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_MAX\_0350 | Max | Niemand soll zuschauen. Alle sollen alles gleichzeitig sehen. Dann weiß keiner mehr, was er gucken soll. Sendersuchlauf. | Sendersuchlauf, Schritt 5 |
 | W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände. | Szene: Aufgeben |
 | W4\_STUD\_ZAP\_0370 | Zappmann | Null. Niemand. Nicht mal ich. | leise |
-| W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch erst heute gelernt. |  |
+| W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt. |  |
 | W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, der Backofen ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |
 | W4\_STUD\_MAX\_0400 | Max | Der Backofen? | nimmt die Fernbedienung |
 | W4\_STUD\_ZAP\_0410 | Zappmann | Lange Geschichte. Frag ihn. | steht langsam auf |
-| W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich sage es nicht. Ich bin kein Spoiler, ich bin ein Kater. Wir wissen Dinge und schweigen dekorativ. | Kaskade; Pixel-Andeutung |
+| W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ. | Kaskade; Pixel-Andeutung |
 | W4\_STUD\_MAX\_0430 | Max | Die Goldene Fernbedienung. Eigentlich ist es Opas ganz normale, bloß hat sie jemand mit Gold angemalt. Und mit ziemlich viel Bedeutung. | Ansehen: Goldene Fernbedienung |
 | W4\_STUD\_MAX\_0435 | Max | Sie liegt warm in der Hand, als hätte sie jemand stundenlang festgehalten. Zappmann wahrscheinlich, ohne einmal loszulassen. | Ansehen: Goldene Fernbedienung, zweites Mal |
 | W4\_STUD\_PIX\_0440 | Pixel | Du hast bis zum Ende keinen einzigen Hinweis gebraucht. // Ich bin … beeindruckt. Das wird nicht wieder vorkommen, weder das Beeindrucktsein noch das Zugeben. | Abschluss R13; nur wenn Stufe 3 in Welt 4 nie genutzt wurde |
@@ -1064,7 +1079,7 @@ Falsche Tasten im Kampf (jede Reaktion sagt, was fehlt) und Ansehen im Studio.
 | W4\_STUD\_MAX\_0550 | Max | Bild-in-Bild, aber ohne Band. Rechts ist nur Schnee, und er lacht. Ich brauch etwas, das ihm peinlich ist. | Splitscreen-Adapter ohne Archivband |
 | W4\_STUD\_MAX\_0560 | Max | Der Adapter zeigt zwei Bilder, aber er prahlt ja noch gar nicht, er sendet nur. Es gibt noch nichts zu vergleichen. | Splitscreen-Adapter vor Schritt 1 |
 | W4\_STUD\_MAX\_0570 | Max | Stumm, während das Puppenbild läuft? Dann hör ich ja nicht, wie er leise wird. Der Applaus muss erst richtig laut werden. | Stumm vor Schritt 2 abgeschlossen |
-| W4\_STUD\_MAX\_0580 | Max | Pause. Die Show steht schon, er nicht. Jede Taste wirkt nur einmal pro Grund. | Pause nach Schritt 1 |
+| W4\_STUD\_MAX\_0580 | Max | Pause. Die Show steht schon, nur er nicht. Zweimal anhalten bringt nichts, ich brauch was anderes. | Pause nach Schritt 1 |
 | W4\_STUD\_MAX\_0590 | Max | Ein Moderationspult mit Kaffeetasse. Auf der Tasse steht „Bester Intendant“, und ich wette, die hat er sich selbst geschenkt. | Ansehen: Moderationspult |
 | W4\_STUD\_MAX\_0595 | Max | In der Tasse ist noch Kaffee, eiskalt. Er hat ihn stehen lassen, weil er gerade auf Sendung war, und er ist immer auf Sendung. | Ansehen: Moderationspult, zweites Mal |
 | W4\_STUD\_PIX\_0600 | Pixel | So sieht das also von außen aus, junger Mann. // Hundert Bildschirme, ein Sofa und niemand, der den Napf füllt. | Ansehen: Monitorwand |
@@ -1077,7 +1092,7 @@ Falsche Tasten im Kampf (jede Reaktion sagt, was fehlt) und Ansehen im Studio.
 | W4\_STUD\_MAX\_0645 | Max | Er hat bei „Dunkelgrün“ gezögert. Ich hab gesehen, wie er gelitten hat. Top, die Wette gilt nicht. | Ansehen: Wettkandidat, der Buntstifte am Geschmack erkennt, zweites Mal |
 | W4\_STUD\_WET\_0650 | Wettkandidat | Ocker. Nein. Siena. Nein, das ist … Fleischfarben. Ich bin mir sicher. | Reden: Wettkandidat, lutscht am Stift |
 | W4\_STUD\_MAX\_0660 | Max | Zappmann. Glitzersakko, Silberhaare, Sonnenbrille drinnen. Ein Mann, der aussieht wie eine Show und sich anfühlt wie eine Wiederholung. | Ansehen: Zappmann |
-| W4\_STUD\_MAX\_0665 | Max | Er grinst, als hätte er die Antwort schon, bevor ich frage. Ich frag gar nichts, und er grinst trotzdem. | Ansehen: Zappmann, zweites Mal |
+| W4\_STUD\_MAX\_0665 | Max | Er grinst, als hätte er die Antwort schon, bevor ich frage. Ich frag gar nichts. Er grinst weiter. | Ansehen: Zappmann, zweites Mal |
 | W4\_STUD\_MAX\_0670 | Max | Der Aufzug. Zurück nach unten geht es nur mit der Goldenen oder gar nicht. Zappmann hat die Ausgänge sehr sparsam geplant. | Ansehen: Aufzugtür im Studio |
 | W4\_STUD\_MAX\_0675 | Max | Neben der Tür ist ein Knopf mit „Notausgang“ drauf. Er ist aufgemalt, natürlich ist er aufgemalt. | Ansehen: Aufzugtür im Studio, zweites Mal |
 | W4\_STUD\_MAX\_0680 | Max | Der Amboss fällt hier nicht. Kein Comic, also keine Schwerkraft für Pointen. Er liegt einfach da und ist schwer. | Amboss auf Zappmann |
@@ -1137,7 +1152,7 @@ Pixel wird als Gegenstand auf eine Figur oder einen Gegenstand gezogen (eine Zei
 | W4\_PIXM\_PIX\_0160 | Pixel | Er hängt kopfüber und hat mir angeboten, es auch zu tun, gegen Geld. Seines. // Ich habe abgelehnt, junger Mann. Knapp. | Pixel auf Fledermann |
 | W4\_PIXM\_PIX\_0170 | Pixel | Das Seil der Wahrheit. Ich gebe zu: Ich mag Max. Ein bisschen. // Das Seil ist kaputt. Es muss kaputt sein, und wer etwas anderes behauptet, wird gekratzt. | Pixel auf Wonder-Wilma |
 | W4\_PIXM\_PIX\_0180 | Pixel | Er hat mir einen Aufkleber verpasst: „Nur heute.“ // Ich bin seit Jahren nur heute. Gestern interessiert mich nicht, und morgen gibt es nur, wenn es Futter gibt. | Pixel auf Dr. Werbepause |
-| W4\_PIXM\_PIX\_0190 | Pixel | Sie hat mich nicht angesehen und einfach weitergekaut. // Wir haben uns sofort verstanden. Endlich jemand mit Haltung. | Pixel auf Empfangsdame |
+| W4\_PIXM\_PIX\_0190 | Pixel | Sie hat mich nicht angesehen und einfach weitergekaut. // Wir haben uns sofort verstanden. Sie hat Haltung, ich habe Haltung, mehr braucht ein Gespräch nicht. | Pixel auf Empfangsdame |
 | W4\_PIXM\_PIX\_0200 | Pixel | Er hat mich hochgehoben, durchsucht und wieder abgestellt, ohne ein einziges Wort. // Ich fühle mich durchleuchtet und ein wenig geschmeichelt. Er hat sehr gründlich gesucht. | Pixel auf Sicherheitsmann |
 | W4\_PIXM\_PIX\_0210 | Pixel | Er hat mich auf das Sofa gesetzt. Es ist wirklich warm, und ich verstehe jetzt alles. // Max, hol mich hier runter. Sofort. Oder später. Später ist auch gut. | Pixel auf Zappmann |
 | W4\_PIXM\_PIX\_0220 | Pixel | Flimmer hat keinen Geruch, ich habe geschnuppert. Nichts. // Er ist das Einzige hier, das nicht nach Fernsehen riecht. Das macht ihn mir sympathisch. | Pixel auf Flimmer |
@@ -1191,14 +1206,14 @@ Ein Klick auf die Figur, wenn im Gesprächsmenü nur noch „Tschüss“ übrig 
 
 ## 19. Zurufe
 
-Pixel (aus dem Rauschen oder von der Schulter), Flimmer und die Sender kommentieren ungefragt, wenn der Spieler 45 Sekunden nichts tut. Zufällig gezogen, nie zweimal hintereinander.
+Pixel, Flimmer und die Sender kommentieren ungefragt, wenn der Spieler 45 Sekunden nichts tut. Zufällig gezogen, nie zweimal hintereinander.
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W4\_ZURF\_PIX\_0010 | Pixel | Die Balken warten, ich warte, und Flimmer wartet auch. // Einer von uns ist fürs Warten gebaut, und das bin ich. Ich kann das stundenlang, auf jeder Fensterbank der Welt. | Testbild |
 | W4\_ZURF\_FLI\_0020 | Flimmer | Noch da? Ich frage nur. Ich frage das alle. Keiner antwortet. | Testbild, Rauschen |
 | W4\_ZURF\_GER\_0030 | Gerd Glück | Nicht wegzappen! Oder doch! Aber mit Gefühl! | Glücksrad-Studio |
-| W4\_ZURF\_PIX\_0040 | Pixel | Er lächelt seit vier Minuten in dieselbe Richtung. // Entweder ist er ein Profi, oder er ist eingefroren. Bei ihm würde ich keins von beidem ausschließen. | Glücksrad-Studio |
+| W4\_ZURF\_PIX\_0040 | Pixel | Er lächelt seit vier Minuten in dieselbe Richtung. // Er blinzelt nicht. Das habe ich zuletzt bei einem ausgestopften Fuchs gesehen, und der hatte mehr Ausstrahlung. | Glücksrad-Studio |
 | W4\_ZURF\_NAR\_0050 | – | Die Lachkonserve lacht. Niemand hat etwas gesagt. | Sitcom, als Ton |
 | W4\_ZURF\_PIX\_0060 | Pixel | Das Band hat gerade über nichts gelacht. Vielleicht über dich. // Das wäre immerhin etwas, du hast nämlich noch nichts Lustiges gesagt. | Sitcom, nach 0050 |
 | W4\_ZURF\_VAT\_0070 | Sitcom-Vater | Ist das der Chef? Nein? Dann bleibt die Dose zu. | Sitcom; vor R3 |
@@ -1223,7 +1238,7 @@ Pixel (aus dem Rauschen oder von der Schulter), Flimmer und die Sender kommentie
 
 ## 20. Hinweise (Hilfe-Pfote)
 
-Drei Stufen je Rätselschritt, Pixel spricht aus dem Rauschen. Schritt-IDs nach dem Datenformat in `05-spielsysteme.md` (W4\_R04\_B usw.); die Hinweis-IDs laufen pro Schritt in Zehnerschritten, Stufe 1 bis 3 als drei aufeinanderfolgende Nummern. Nachgetragene Stufen und Schritte haben die Nummern ab 0520 und stehen bei ihrem Schritt. Schritte und Schalter stehen in Rätsel Welt 4 („Rätselschritte für Hinweise und Schalter“). Ohne offenen Schritt: W4\_HINT\_PIX\_9990.
+Drei Stufen je Rätselschritt, Pixel steht wie in den anderen Welten neben Max (Review 21.11., R5-W4-17). Schritt-IDs nach dem Datenformat in `05-spielsysteme.md` (W4\_R04\_B usw.); die Hinweis-IDs laufen pro Schritt in Zehnerschritten, Stufe 1 bis 3 als drei aufeinanderfolgende Nummern. Nachgetragene Stufen und Schritte haben die Nummern ab 0520 und stehen bei ihrem Schritt. Schritte und Schalter stehen in Rätsel Welt 4 („Rätselschritte für Hinweise und Schalter“). Ohne offenen Schritt: W4\_HINT\_PIX\_9990.
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
@@ -1235,7 +1250,7 @@ Drei Stufen je Rätselschritt, Pixel spricht aus dem Rauschen. Schritt-IDs nach 
 | W4\_HINT\_PIX\_0060 | Pixel | Gerhard, das Krokodil, Vier. In der Reihenfolge. Falsch antworten kostet nichts außer Würde. | W4\_R02, Stufe 3 |
 | W4\_HINT\_PIX\_0070 | Pixel | Die Dose geht nur auf, wenn Besuch kommt. Besuch mit Mantel. Kennst du jemanden mit Mantel? | W4\_R03, Stufe 1 |
 | W4\_HINT\_PIX\_0080 | Pixel | Wer mit dir redet, wenn du umschaltest, kommt mit. Jedenfalls, wer Spuren folgt. Flimmer hat das gesagt. Du hast genickt. | W4\_R03, Stufe 2 |
-| W4\_HINT\_PIX\_0090 | Pixel | Rede in der Savanne mit dem Kommissar und schalte mitten im Gespräch in die Küche. Der Rest ist Sitcom. | W4\_R03, Stufe 3 |
+| W4\_HINT\_PIX\_0090 | Pixel | Rede in der Savanne mit dem Kommissar und schalte gleich danach in die Küche. Aber erst, wenn du weißt, wen die Dose erwartet. | W4\_R03, Stufe 3 |
 | W4\_HINT\_PIX\_0100 | Pixel | Vier Alibis. Eins davon ist Fernsehen. Fernsehen kann man nachschlagen. Du hast eine Zeitschrift dafür. | W4\_R04\_A, Stufe 1 |
 | W4\_HINT\_PIX\_0110 | Pixel | Die Hyäne sagt Lasagne. Sieh in der Programmzeitschrift nach, was um 20:15 wirklich auf dem Tisch stand. Dann frag die Familie. | W4\_R04\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0120 | Pixel | Es war Fondue, Folge 112. Klick die Folge an, lass dir das von der Mutter bestätigen, und halte der Hyäne die Zeitschrift unter die Nase. Wenn alle anderen Alibis stehen. | W4\_R04\_A, Stufe 3 |
@@ -1259,15 +1274,15 @@ Drei Stufen je Rätselschritt, Pixel spricht aus dem Rauschen. Schritt-IDs nach 
 | W4\_HINT\_PIX\_0250 | Pixel | Nach zwei Fehlversuchen bietet Flimmer an, die Zombies abzuschalten. Niemand erfährt davon. Außer mir. Und ich erzähle es jedem. | W4\_R05\_B, Stufe 3 |
 | W4\_HINT\_PIX\_0260 | Pixel | Im Grusel geht keine Tür auf. In der Sitcom geht jede Tür auf. Die Tür ist das Problem, nicht das Schloss. | W4\_R06, Stufe 1 |
 | W4\_HINT\_PIX\_0270 | Pixel | Die Küchentür ist zu groß zum Mitnehmen. Aber zwei Bilder nebeneinander hätten einen gemeinsamen Rand. Der Hauptgewinn bei Gerd macht genau das. | W4\_R06, Stufe 2 |
-| W4\_HINT\_PIX\_0280 | Pixel | Hol den Splitscreen-Adapter aus der Bonusrunde, benutze ihn im Keller und schieb die Küchentür über den Bildrand. Dann kommt jemand rein und ruft etwas. Wie immer. | W4\_R06, Stufe 3 |
+| W4\_HINT\_PIX\_0280 | Pixel | Benutze den Splitscreen-Adapter im Keller und schieb die Küchentür über den Bildrand. // Dann kommt jemand rein und ruft etwas. Wie immer. | W4\_R06, Stufe 3 |
 | W4\_HINT\_PIX\_0290 | Pixel | Eine Lichterkette mit Buchstaben, die von allein blinkt. Jemand will reden. Rede zurück. Mit Birnen. | W4\_R07, Stufe 1 |
 | W4\_HINT\_PIX\_0300 | Pixel | Benutze die Kette und frag alles, was du fragen kannst. Vor allem nach dem Mann im Sakko. Dein Opa weiß mehr, als er sagt. Das ist seine Lieblingsbeschäftigung. | W4\_R07, Stufe 2 |
 | W4\_HINT\_PIX\_0540 | Pixel | Benutze die Kette und wähl jede Nachricht: Hallo, wer ist Zappmann, woher weißt du das. // Dann wie komme ich heim, alles okay, bis später. Das letzte Wort gehört ihm. | W4\_R07, Stufe 3 |
 | W4\_HINT\_PIX\_0310 | Pixel | Der Agent will Beweise für Kontakt mit der anderen Seite. Du hattest gerade welchen. Über eine Lichterkette. Mit Protokoll. | W4\_R08, Stufe 1 |
 | W4\_HINT\_PIX\_0320 | Pixel | Zeig dem Agenten die Nachrichten deines Opas aus dem Notizbuch. Oder setz die Sonnenbrille aus der Zukunft auf, falls du sie eingepackt hast. Dann bist du Kollege. | W4\_R08, Stufe 2 |
 | W4\_HINT\_PIX\_0550 | Pixel | Zieh das Notizbuch auf den Agenten, die Seite mit Opas Nachrichten. // Er hält das für Außerirdische und gibt dir die Taste Untertitel. | W4\_R08, Stufe 3 |
-| W4\_HINT\_PIX\_0330 | Pixel | Gerd fragt nach Dingen aus anderen Sendern. Du darfst zwischendurch nachsehen. Er wartet. Er redet solange über sich. | W4\_R09, Stufe 1 |
-| W4\_HINT\_PIX\_0340 | Pixel | Fondue steht in der Zeitschrift. Den Namen der Hyäne flüstert der Erzähler. Das Produkt steht auf Werbepauses Podest. Schalte hin, hör zu, komm zurück. | W4\_R09, Stufe 2 |
+| W4\_HINT\_PIX\_0330 | Pixel | Gerd fragt nach Dingen aus anderen Sendern. Du warst überall schon. Denk nach, bevor er wieder über sich redet. | W4\_R09, Stufe 1 |
+| W4\_HINT\_PIX\_0340 | Pixel | Fondue steht in der Zeitschrift. Wie der Erzähler die Hyäne nennt, steht in deinem Notizbuch. Das Produkt steht auf Werbepauses Podest. | W4\_R09, Stufe 2 |
 | W4\_HINT\_PIX\_0350 | Pixel | Fondue, Fräulein Pokerface, Couch-Magnet 3000. Und dann ist der Hauptgewinn tatsächlich in dieser Sendung. Ich habe es selbst nicht geglaubt. | W4\_R09, Stufe 3 |
 | W4\_HINT\_PIX\_0360 | Pixel | Jeder Held braucht einen Unfall. Dein Unfall braucht einen Käse, der mehr kann als schmelzen. | W4\_R10\_A, Stufe 1 |
 | W4\_HINT\_PIX\_0370 | Pixel | Trag den Käse in den Grusel-Sender, bis er leuchtet, und dann in den Comic, bis er funkelt. Gegenstände passen sich dem Programm an. Ich auch, aber ich gebe es nicht zu. | W4\_R10\_A, Stufe 2 |
@@ -1294,10 +1309,12 @@ Drei Stufen je Rätselschritt, Pixel spricht aus dem Rauschen. Schritt-IDs nach 
 | W4\_HINT\_PIX\_0670 | Pixel | Drück den Sendersuchlauf. Irgendwo, nur nicht in der Zentrale. Er findet, was sich versteckt. | W4\_R12\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0680 | Pixel | Sendersuchlauf drücken, Kanal 999 rastet ein. // Danach steht er angekreuzt in der Programmzeitschrift, falls du noch mal hinmusst. | W4\_R12\_A, Stufe 3 |
 | W4\_HINT\_PIX\_0470 | Pixel | Die Empfangsdame sagt den Code nicht. Sie denkt ihn. Du hast eine Taste, die Gedanken zeigt. Die Wachen stehen im Weg. Du hast eine Taste, die Dinge anhält. | W4\_R12\_B, Stufe 1 |
-| W4\_HINT\_PIX\_0480 | Pixel | Untertitel auf die Dame: 1988. Pause auf die beiden Schränke, Code tippen, einsteigen. Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
+| W4\_HINT\_PIX\_0480 | Pixel | Untertitel auf die Dame: 1988. Code tippen, dann kommen die beiden Schränke, und für die hast du Pause. // Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
 | W4\_HINT\_PIX\_0690 | Pixel | Untertitel auf die Empfangsdame, 1988 ins Zahlenfeld, Pause auf die Sicherheitsleute. // Und vorher das Band aus der Presse im Kellerarchiv. Ohne Band fahre ich nicht mit. | W4\_R12\_B, Stufe 3 |
 | W4\_HINT\_PIX\_0490 | Pixel | Das Sofa ist ein Angebot. // Du hast drei Welten lang gelernt, was man mit Angeboten macht, die zu gut klingen. Ich hoffe, wenigstens das ist hängen geblieben. | W4\_R13, Stufe 1 |
-| W4\_HINT\_PIX\_0500 | Pixel | Sag Nein. Zweimal, wenn es sein muss. Dann fängt er an zu senden, und du fängst an zu drücken. Jede Taste hat ihren Moment, und der Moment steht im Bild. Show läuft, er prahlt, Applaus dröhnt, er schweigt, Quote fällt. | W4\_R13, Stufe 2 |
+| W4\_HINT\_PIX\_0500 | Pixel | Sag Nein. Zweimal, wenn es sein muss. Dann fängt er an zu senden, und du fängst an zu drücken. // Jede Taste hat ihren Moment, und der Moment steht im Bild. Gerade läuft die Show, und er hört nicht zu. | W4\_R13, Stufe 2 |
 | W4\_HINT\_PIX\_0510 | Pixel | Pause, Adapter mit Band, Stumm, Untertitel, Sendersuchlauf. In der Reihenfolge. Falsche Tasten kosten nichts, außer dass er sich bedankt. | W4\_R13, Stufe 3 |
+| W4\_HINT\_PIX\_0910 | Pixel | Die Zombies kriegst du nur von vorn. Also von vorher. Dafür fehlt dir eine Taste, und die hat jemand, der Beweise sammelt. | Wegweiser: Brücke an den Zombies ohne Rückspulen (welt_4.gd, R5-W4-06) |
+| W4\_HINT\_PIX\_0920 | Pixel | Diese Tür geht von hier aus nicht auf. Merk sie dir. Von dieser Seite kriegt sie keiner auf. | Wegweiser: Brücke an der Kellertür ohne Adapter (welt_4.gd, R5-W4-06) |
 | W4\_HINT\_PIX\_9990 | Pixel | Nichts mehr offen. Du hast eine Fernbedienung, und Fernbedienungen sind zum Zappen da. Ich habe gesprochen. | kein offener Schritt |
 | W4\_HINT\_PIX\_9995 | Pixel | Ich denke noch nach. Im Rauschen sieht das aus wie Schnee, ist aber Denken. | Wartezeile, Stufe noch gesperrt |

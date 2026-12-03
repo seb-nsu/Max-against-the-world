@@ -28,7 +28,7 @@ FI_AUFL_MAX_0090,Grandpa. What kind of machine is that.
 FI_AUFL_MAX_0110,The dragon egg.
 FI_AUFL_MAX_0130,The pharaoh's grain.
 FI_AUFL_MAX_0150,The Eternal Energy Cell.
-FI_AUFL_MAX_0170,And the Golden Remote is …
+FI_AUFL_MAX_0170,And the Golden Remote is just the one off the living-room table.
 FI_AUFL_MAX_0200,"I've been to four worlds. I put a troll in a footbath, got a pharaoh to make a decision … talked an AI into madness and got a TV boss off his sofa."
 FI_AUFL_MAX_0200_2,For a shopping list.
 FI_AUFL_MAX_0220,And the remote? This afternoon you asked me whether I'd seen it.
@@ -61,13 +61,14 @@ FI_AUFL_OPA_0100,An … oven. A home-made one. With steam pressure and a mixer. 
 FI_AUFL_OPA_0120,An egg. Free-range.
 FI_AUFL_OPA_0140,"Flour. Type 405. Fine as dust. That was important, the dust thing."
 FI_AUFL_OPA_0160,A battery. AA. For the remote. It lasts forever if you don't use it.
-FI_AUFL_OPA_0180,Mine. The one I've been looking for for weeks. Yes.
+FI_AUFL_OPA_0180,The one I've been looking for for weeks. Yes. The oven won't start without it.
 FI_AUFL_OPA_0210,"For a cake, Max. That's something quite different."
 FI_AUFL_OPA_0230,I've been inside before. In the Zap-O-Matic. Once. To test it. Through every channel.
 FI_AUFL_OPA_0230_2,"On channel 999 it fell out of my pocket, right into Zappmann's studio. And I didn't want to admit where it was. Least of all in front of the cat."
 FI_AUFL_OPA_0280,"1977. ""Zappi's Dollhouse."" I was the crafts uncle. Every Saturday."
 FI_AUFL_OPA_0280_2,In the last episode I demonstrated an oven live. It exploded. Live. With dough. All over Zappi.
-FI_AUFL_OPA_0290,"Zappmann was never allowed in front of a camera again. And ever since, I only bake in secret. In the attic. With a safety lock."
+FI_AUFL_OPA_0290,"After that, nobody wanted him in front of a camera. So he built himself his own channel."
+FI_AUFL_OPA_0290_2,"And ever since, I only bake in secret. In the attic. With a safety lock."
 FI_AUFL_OPA_0330,The red circle. Today. Grandma's birthday.
 FI_AUFL_OPA_0330_2,"I forgot it. Until last night. And shopping … the queue at the till, the parking, the people. I had a television that leads into worlds. So."
 FI_AUFL_OPA_0350,I was efficient.
@@ -91,7 +92,7 @@ FI_AUFL_ZEL_0440,I'm only looking for a flat.
 FI_DACH_MAX_0030,"It's dark. Grandpa, it's got really dark."
 FI_DACH_MAX_0050,"Grandpa, what is that?"
 FI_DACH_MAX_0130,That's a remote control.
-FI_DACH_MAX_0150,I carried a remote around for a whole world and thought it was an artefact.
+FI_DACH_MAX_0150,I chased a remote through a whole world and thought it was an artefact.
 FI_DACH_MAX_0260,"Grandpa, Grandma's downstairs at the door, and we're locked up here with your work."
 FI_DACH_MAX_0280,Okay. That sounded a lot like a final boss.
 FI_DACH_NAR_0010,"The glass of milk appears, the cow takes a breath, and the screen cracks. The Golden Remote in Max's hand blinks once. Cut to the attic."
@@ -5190,7 +5191,7 @@ W4_ARCH_PIX_0020,That one has watched nothing but reruns since 1977.
 W4_ARCH_PIX_0020_2,"I know the feeling. Your grandpa watched the same film eleven times, and I sat next to him every single time."
 W4_ARCH_PIX_0025,It blinks in time with the credits. It has seen every episode and knows every ending.
 W4_ARCH_PIX_0025_2,"It will not give any away. I like this eye, it has manners."
-W4_ARCH_PIX_0100,"Whoever holds a man's past in their paw, holds a trump card."
+W4_ARCH_PIX_0100,"His entire past on one cassette, and I am holding it in my paw. That is a trump card."
 W4_ARCH_PIX_0100_2,Or a tangle of tape. With cassettes you only ever find out afterwards.
 W4_BONU_GER_0020,"THE BONUS ROUND! Three questions from the whole schedule! Whoever watches everything knows everything! And you, Max, have you watched everything?"
 W4_BONU_GER_0040,"Question one! What did the sitcom family cook in the 8:15 episode? A: Lasagne. B: Fondue. C: Nothing, the episode was cancelled."
@@ -5242,14 +5243,15 @@ W4_EMPF_MAX_0090,Who are the two gentlemen?
 W4_EMPF_MAX_0110,Do you like working here?
 W4_EMPF_MAX_0130,Then I'll wait too.
 W4_EMPF_MAX_0150,"Subtitles: ""Gum's gone stale. Code is 1988. As always. Like when he started. The man never changes anything. Not even the number."""
-W4_EMPF_MAX_0160,"1988. She thought it, and I read it. That's either espionage or social media."
+W4_EMPF_MAX_0160,"1988. She thought it, and I read it. On social media people do that voluntarily."
 W4_EMPF_MAX_0170,A keypad with golden buttons. I type 1988.
 W4_EMPF_MAX_0190,"Two men built like wardrobes, with earpieces. They only move once I move. So I have to freeze them, and I've got a button for that."
 W4_EMPF_MAX_0210,"They're standing still. They were standing still before too, but now it's authorised."
 W4_EMPF_MAX_0230,"Subtitles on the security man: ""Mhm."" He thinks exactly what he says. Enviable."
 W4_EMPF_MAX_0240,"Wrong code. The keypad beeps, and the two wardrobes look at me as if I'd farted in the lift."
-W4_EMPF_MAX_0250,"A portrait in gold: Zappmann in sunglasses. Brass plaque: ""Director general since 1988. Before that: see cellar archive."" Anyone who files their past in the cellar is afraid of it."
-W4_EMPF_MAX_0255,The sunglasses in the picture shine more than the gold. Even his portrait is made for spotlights.
+W4_EMPF_MAX_0250,"A portrait in gold: Zappmann in sunglasses. Brass plaque: ""Director general since 1988. Before that: see cellar archive."""
+W4_EMPF_MAX_0250_2,So his before is in the cellar. That's where I'd put my school reports too.
+W4_EMPF_MAX_0255,The sunglasses in the picture shine more than the gold. The painter painted the spotlight in as well.
 W4_EMPF_MAX_0270,"A broken radio. Television got it, classic case."
 W4_EMPF_MAX_0275,One last sound comes out of the radio. It sounds like a song about a video star who killed someone.
 W4_EMPF_MAX_0290,"A counter of black marble, cold and shiny. And behind it a woman who outdoes it on both counts."
@@ -5268,7 +5270,7 @@ W4_EMPF_NAR_0010,"Channel search: every channel flickers across the screen, then
 W4_EMPF_NAR_0200,Pause. Both security men freeze mid-step. Max walks between them.
 W4_EMPF_PIX_0030,It smells of carpet cleaner and power.
 W4_EMPF_PIX_0030_2,"I cannot stand either, and there is decidedly too much of both here."
-W4_EMPF_PIX_0260,And whoever has it on tape wins.
+W4_EMPF_PIX_0260,And whoever has that sort of thing on tape wins.
 W4_EMPF_PIX_0260_2,"I speak from experience. I once saw your grandfather dance, and I have been getting double treats ever since."
 W4_EMPF_PIX_0280,Nothing but hits nobody remembers.
 W4_EMPF_PIX_0280_2,"Your grandfather still sings them, loudly and in the shower. I have got used to it, the way one gets used to rain."
@@ -5317,7 +5319,7 @@ W4_FABR_MAX_0360,"The vat is open, but my cheese is just normal cheese. Whoever 
 W4_FABR_MAX_0370,Into the vat without a cape? Then I'm just a boy covered in cheese. And basically I was that before.
 W4_FABR_MAX_0390,"Pause. The cheese hangs in the air, the worker waves frozen, and the vat stays shut. Stopping isn't choosing."
 W4_FABR_MAX_0400,"Mute. The bubbling's gone, but the accident happens anyway. Quiet accidents are the worst."
-W4_FABR_MAX_0410,"The anvil falls into the vat, splash. An anvil in cheese, and the problem is still me."
+W4_FABR_MAX_0410,"The anvil falls into the vat, splash. An anvil in cheese. Doesn't help. It has to be me who falls in."
 W4_FABR_NAR_0020,"Loop: a worker waves, pulls the lever, the vat flips open, cheese splashes, the conveyor races. Then from the top."
 W4_FABR_NAR_0190,Max jumps off the catwalk and crashes onto the closed lid. BOING. He bounces back onto the catwalk.
 W4_FABR_NAR_0210,"Max grabs the lever, the lever grabs back. For a moment he hangs upside down like the Fledermann, then drops back onto the catwalk."
@@ -5378,7 +5380,7 @@ W4_FERN_PIX_0045_2,"I shall write to the manufacturer. You write, I dictate, and
 W4_FERN_PIX_0090,"Rewind. People used to do that with a pencil, in a cassette, turn by turn."
 W4_FERN_PIX_0090_2,"I watched, for hours, from your grandfather's lap. It was more exciting than anything that was on TV afterwards."
 W4_FERN_PIX_0160,"The TV guide. People used to plan when they would sit on the sofa with it, with a ballpoint pen and little circles."
-W4_FERN_PIX_0160_2,"Today you just sit, without a plan. They call that progress. I call it neglect."
+W4_FERN_PIX_0160_2,"Today you just sit, without a plan. Your grandfather at least drew little circles before he fell asleep."
 W4_FERN_PIX_0260,"That is plastic. Not even tuna plastic, if such a thing exists."
 W4_FERN_PIX_0260_2,I licked it briefly anyway. For scientific reasons.
 W4_FRIE_FLI_0300,Hey-hey. Shall I switch the zombies off? I can do that. I'm on the line. Nobody needs to know.
@@ -5387,8 +5389,8 @@ W4_FRIE_MAX_0010,"A sign: ""Back in a moment."" And in front of it a ghost is as
 W4_FRIE_MAX_0030,"The TV guide says: midnight. So I don't have to wait, I just have to flip pages."
 W4_FRIE_MAX_0050,Dancing dead in mustard suits. That's the music video Grandpa always dances along to when he thinks nobody's looking.
 W4_FRIE_MAX_0070,"The way to the gate goes across the dance floor, right through the choreo. Anyone who walks through ends up a backing dancer."
-W4_FRIE_MAX_0075,The gate creaks in time with the music. Even the hinges are choreographed here.
-W4_FRIE_MAX_0090,They push me back. In time. The politest throw-out of my life.
+W4_FRIE_MAX_0075,The gate creaks in time with the music. On two and four.
+W4_FRIE_MAX_0090,They push me back. In time. One of them bows while he does it.
 W4_FRIE_MAX_0100,"Six zombies in the same beat. If they all get up at the same time, maybe you can throw them all off at the same time too."
 W4_FRIE_MAX_0105,One is wearing a red jacket with loads of zips and dances better than all the others. He knows full well he's the lead.
 W4_FRIE_MAX_0110,"Light-up tiles, each a different colour. The dance floor's pretty cool, if you ignore that it's in a graveyard."
@@ -5410,7 +5412,7 @@ W4_FRIE_MAX_0210,"Just before the chorus. They're all lying down, and any moment
 W4_FRIE_MAX_0230,"Too early. They're all still in their graves, there's nothing to confuse."
 W4_FRIE_MAX_0240,"I'm dancing, voluntarily and against the beat. If anyone films this, I'm emigrating."
 W4_FRIE_MAX_0260,"The left one ran into the right one, the right one into the tree, and the disco ball is wobbling. I'm a natural at getting it wrong."
-W4_FRIE_MAX_0280,"I was on the beat, and that's exactly wrong here. First time in my life being on the beat is wrong."
+W4_FRIE_MAX_0280,"I was on the beat. Of all things. The one time I hit it, and it's wrong."
 W4_FRIE_MAX_0290,"Again. The zombies are patient, they've got nothing else to do anyway."
 W4_FRIE_MAX_0310,"Yes. I've got no pride left, only trainers."
 W4_FRIE_MAX_0320,"No, one more try. I want to be able to do this. I don't know what's going on with me either."
@@ -5488,10 +5490,11 @@ W4_GLUE_MAX_0430,"I'm not allowed to spin. Gerd says the wheel is part of the ho
 W4_GLUE_MAX_0440,"The host's desk. Glitter, a big button and three coffee stains. Everything a host needs to survive."
 W4_GLUE_MAX_0445,"There's a note stuck under the desk: ""Always smile. Inside too."" Gerd took that literally."
 W4_GLUE_MAX_0450,"A toaster, a cruise and another toaster. Choosing really takes concentration."
-W4_GLUE_MAX_0455,"The cruise is just a photo of a ship glued to cardboard. The toaster, on the other hand, is real. That says a lot about this show."
-W4_GLUE_MAX_0470,"A neon sign with no number. You're supposed to call, but nobody says where. That's more honest than any hotline."
+W4_GLUE_MAX_0455,"The cruise is just a photo of a ship glued to cardboard. The toaster, on the other hand, is real."
+W4_GLUE_MAX_0455_2,Now I know which one actually gets won.
+W4_GLUE_MAX_0470,"A neon sign with no number. You're supposed to call, but nobody says where. At least that way you're never on hold."
 W4_GLUE_MAX_0475,"""Call now!"" The sign blinks more frantically when I look at it. It senses a customer."
-W4_GLUE_MAX_0480,"The audience is sitting in the dark. Either they're all very quiet, or Gerd does the clapping himself."
+W4_GLUE_MAX_0480,The audience sits in the dark and is very quiet. I think Gerd does the clapping himself.
 W4_GLUE_MAX_0485,Someone in the audience coughs. Just one. I'm relieved there's anyone there at all.
 W4_GLUE_MAX_0490,"A man with a magnifying glass who values things. Right now he's valuing me, and he doesn't look thrilled."
 W4_GLUE_MAX_0495,"He looked at my trainer and muttered ""unsellable"". I don't know if that was a compliment."
@@ -5511,11 +5514,11 @@ W4_GLUE_PIX_0130,Sobek had style. That was the only time in three worlds that an
 W4_GLUE_PIX_0130_2,"I think of him often. Mostly before falling asleep, so constantly."
 W4_GLUE_PIX_0260,"Four worlds, and the same sentence every time."
 W4_GLUE_PIX_0260_2,"I must confess, I am slowly starting to feel at home. That is the worst thing you can say about a game show."
-W4_GLUE_PIX_0460,"That is life: the big things are scenery, and the small things make crumbs."
+W4_GLUE_PIX_0460,"The big things here are cardboard, and the small things make crumbs."
 W4_GLUE_PIX_0460_2,"Personally, I prefer the crumbs."
 W4_GLUE_PIX_0510,And the cat?
 W4_HALL_AGE_0330,Don't move. Are you from here? From this planet?
-W4_HALL_AGE_0350,They all say that. The truth is around here somewhere. I've mislaid the address. Show me proof and I'll believe anything you say.
+W4_HALL_AGE_0350,They all say that. The truth is out there. Somewhere. I've mislaid the address. Show me proof and I'll believe anything you say.
 W4_HALL_AGE_0370,Of them. Of the others. Of the voices from the other side. I've been trying to make contact with the other side for years.
 W4_HALL_AGE_0390,"My detector. It beeps at everything. Microwaves, cats, my colleague. My colleague doesn't believe me either."
 W4_HALL_AGE_0410,Ghosts are a hoax. Aliens are real. I have principles.
@@ -5530,7 +5533,7 @@ W4_HALL_AGE_0600,"Lights blink. That's physics, not contact. I stared at them fo
 W4_HALL_MAX_0010,"A hall with fog, cobwebs and a string of fairy lights with letters on them. Someone mixed up Christmas and Scrabble."
 W4_HALL_MAX_0030,"Twenty-six bulbs, and each one has a letter. A keyboard for people without electricity. So, for ghosts."
 W4_HALL_MAX_0035,A few bulbs are still warm. Someone must have sent a message from the other side earlier.
-W4_HALL_MAX_0040,"I'm typing. Well, I'm touching light bulbs. Slowest chat of my life."
+W4_HALL_MAX_0040,"I'm typing. Well, touching light bulbs. Grandpa's probably watching three little dots right now."
 W4_HALL_MAX_0050,H-E-L-L-O.
 W4_HALL_MAX_0070,Grandpa. He's texting me via light bulbs. That's the first time he's ever replied to a message at all.
 W4_HALL_MAX_0090,W-H-O I-S Z-A-P-P-M-A-N-N.
@@ -5544,7 +5547,7 @@ W4_HALL_MAX_0210,"I'm the one thing. That sounds either totally touching or like
 W4_HALL_MAX_0220,L-A-T-E-R.
 W4_HALL_MAX_0240,"Preheat. He's preheating something: a machine, the world or me. Either way, the end of the world now has a run-up."
 W4_HALL_MAX_0260,"The lights are silent. He's hung up. Well, switched off."
-W4_HALL_MAX_0270,"A grand staircase leading up, with cobwebs for a banister. Nobody lives up there, only drama lives up there."
+W4_HALL_MAX_0270,"Grand staircase, cobwebs for a banister. No light upstairs. The staircase is only there so someone can come down it slowly."
 W4_HALL_MAX_0275,"On the third step a ghost is sitting and doing nothing at all. It just sits there, as mood decoration."
 W4_HALL_MAX_0280,The steps don't even creak. They sigh.
 W4_HALL_MAX_0290,"Yellowed wallpaper with a pattern. The pattern used to be flowers, now it's more like fear."
@@ -5584,8 +5587,8 @@ W4_HALL_PIX_0150,Your grandfather knows the final boss personally and tells you 
 W4_HALL_PIX_0150_2,In my family that would be called a breach of trust.
 W4_HALL_PIX_0150_3,"Mind you, in my family we also bite, so do not take it too hard."
 W4_HALL_PIX_0250,Preheat. Hm.
-W4_HALL_PIX_0250_2,"One only preheats when one is about to … no. No, he would not do that."
-W4_HALL_PIX_0250_3,"Yes, he would. I am saying nothing. I am a vault, a fluffy one."
+W4_HALL_PIX_0250_2,"I had hoped I was wrong. I am never wrong, but I had hoped."
+W4_HALL_PIX_0250_3,"I am saying nothing. I am a vault, a fluffy one."
 W4_HINT_PIX_0010,"You see colours, I see order. That has always been the difference between us, and it is a big one."
 W4_HINT_PIX_0020,"Switch to me. Then the world finally looks the way it should: grey, calm and sortable."
 W4_HINT_PIX_0030,"As me: drag the bars from light to dark, light on the left, dark on the right. Then a channel comes in. Sadly the one with the teeth."
@@ -5595,7 +5598,7 @@ W4_HINT_PIX_0050,"Sword, crocodile, noodles. That is all I am saying. It is enou
 W4_HINT_PIX_0060,"Gerald, the crocodile, Four. In that order. A wrong answer costs nothing but dignity."
 W4_HINT_PIX_0070,The tin only opens when a visitor comes. A visitor in a coat. Know anyone in a coat?
 W4_HINT_PIX_0080,Whoever is talking to you when you switch channels comes along. At least someone who follows clues does. Flimmer said so. You nodded.
-W4_HINT_PIX_0090,Talk to the inspector on the savannah and switch to the kitchen in the middle of the conversation. The rest is sitcom.
+W4_HINT_PIX_0090,Talk to the inspector on the savannah and switch to the kitchen right after. But only once you know who the tin is waiting for.
 W4_HINT_PIX_0100,Four alibis. One of them is television. You can look television up. You have got a magazine for that.
 W4_HINT_PIX_0110,The hyena says lasagne. Check the TV guide for what was really on the table at 8:15. Then ask the family.
 W4_HINT_PIX_0120,"It was fondue, episode 112. Click the episode, get the mother to confirm it, and hold the magazine under the hyena's nose. Once all the other alibis stand."
@@ -5615,13 +5618,14 @@ W4_HINT_PIX_0240,"Rewind until just before the chorus, when they are all lying i
 W4_HINT_PIX_0250,"After two failed tries, Flimmer offers to switch the zombies off. Nobody will ever know. Except me. And I shall tell everyone."
 W4_HINT_PIX_0260,"In horror, no door ever opens. In a sitcom, every door opens. The door is the problem, not the lock."
 W4_HINT_PIX_0270,The kitchen door is too big to take with you. But two pictures side by side would share an edge. Gerd's main prize does exactly that.
-W4_HINT_PIX_0280,Get the split-screen adapter from the bonus round and use it in the cellar. Slide the kitchen door across the edge of the picture. Then someone comes in and shouts something. As always.
+W4_HINT_PIX_0280,Use the split-screen adapter in the cellar and slide the kitchen door across the edge of the picture.
+W4_HINT_PIX_0280_2,Then someone comes in and shouts something. As always.
 W4_HINT_PIX_0290,Fairy lights with letters that blink on their own. Someone wants to talk. Talk back. With bulbs.
 W4_HINT_PIX_0300,Use the lights and ask everything you can. Especially about the man in the jacket. Your grandpa knows more than he says. That is his favourite pastime.
 W4_HINT_PIX_0310,The agent wants proof of contact with the other side. You just had some. Through fairy lights. With a transcript.
 W4_HINT_PIX_0320,"Show the agent your grandpa's messages in the notebook. Or put on the sunglasses from the future, if you packed them. Then you are a colleague."
-W4_HINT_PIX_0330,Gerd asks about things from other channels. You are allowed to go and check in between. He will wait. He will talk about himself meanwhile.
-W4_HINT_PIX_0340,"Fondue is in the magazine. The narrator whispers the hyena's name. The product is on Dr. Adbreak's podium. Switch over, listen, come back."
+W4_HINT_PIX_0330,Gerd asks about things from other channels. You have been everywhere already. Think before he starts talking about himself again.
+W4_HINT_PIX_0340,Fondue is in the magazine. What the narrator calls the hyena is in your notebook. The product is on Dr. Adbreak's podium.
 W4_HINT_PIX_0350,"Fondue, Miss Poker Face, Couch Magnet 3000. And then the main prize really is in this show. I did not believe it myself."
 W4_HINT_PIX_0360,Every hero needs an accident. Your accident needs a cheese that can do more than melt.
 W4_HINT_PIX_0370,"Carry the cheese into the horror channel until it glows, then into the comic until it sparkles. Things adapt to the programme. So do I, but I do not admit it."
@@ -5635,10 +5639,12 @@ W4_HINT_PIX_0440,The clock in the corner moves on a minute from panel to panel. 
 W4_HINT_PIX_0450,The banana has to be on the ground before anything goes bang in the vat. And the villain can only laugh while he's still clean.
 W4_HINT_PIX_0460,The boss broadcasts on a channel that is not in any magazine. You find hidden channels with the button Dr. Adbreak lost.
 W4_HINT_PIX_0470,The receptionist will not say the code. She thinks it. You have a button that shows thoughts. The guards are in the way. You have a button that stops things.
-W4_HINT_PIX_0480,"Subtitles on the lady: 1988. Pause on the two wardrobes, type the code, get in. And first take the tape with puppets on it out of the compactor."
+W4_HINT_PIX_0480,"Subtitles on the lady: 1988. Type the code, then the two wardrobes come, and for them you have Pause."
+W4_HINT_PIX_0480_2,And first take the tape with puppets on it out of the compactor.
 W4_HINT_PIX_0490,The sofa is an offer.
 W4_HINT_PIX_0490_2,For three worlds you have learned what to do with offers that sound too good. I hope at least that stuck.
-W4_HINT_PIX_0500,"Say no. Twice, if you have to. Then he starts broadcasting and you start pressing. Every button has its moment, and the moment is in the picture. Show running, he brags, applause roars, he goes quiet, ratings drop."
+W4_HINT_PIX_0500,"Say no. Twice, if you have to. Then he starts broadcasting and you start pressing."
+W4_HINT_PIX_0500_2,"Every button has its moment, and the moment is in the picture. Right now the show is running, and he is not listening."
 W4_HINT_PIX_0510,"Pause, adapter with tape, Mute, Subtitles, Channel search. In that order. Wrong buttons cost nothing, except that he thanks you."
 W4_HINT_PIX_0520,"Lucky Wheel, question for Gerd: who was here yesterday at quarter past eight?"
 W4_HINT_PIX_0520_2,"He says: the vulture, live. Then it is in the notebook."
@@ -5687,7 +5693,7 @@ W4_KAPI_FLE_0330,"I have money, a butler and forty-seven umbrellas. Sewn togethe
 W4_KAPI_FLE_0350,"My first design! A bedsheet! I never wore it, it didn't have enough umbrellas. Take it. It's been washed. Probably."
 W4_KAPI_FLE_0700,In two years! Then I'll break even! After that I'll hang for fun!
 W4_KAPI_FLE_0720,Quit! He wanted to hang too! I told him that's my thing!
-W4_KAPI_MAX_0010,"I've got outlines, thick ones. And dots on my skin. Either I've been drawn, or I'm coming down with something."
+W4_KAPI_MAX_0010,"I've got outlines, thick ones. And dots on my skin. Please let that be drawing and not chickenpox."
 W4_KAPI_MAX_0060,Pixel!
 W4_KAPI_MAX_0080,"An anvil, from the sky. Of course. On this channel that's probably the weather."
 W4_KAPI_MAX_0120,I'm not a leader. I'm not even admin of our class group chat.
@@ -5717,11 +5723,11 @@ W4_KAPI_MAX_0550,The lamppost. A rich man is hanging from it. In other cities th
 W4_KAPI_MAX_0555,The rich man waves at me from the lamppost. He has a cape and far too much money for someone hanging there.
 W4_KAPI_MAX_0560,An anvil. It just fell out of nowhere and looks quite pleased about it.
 W4_KAPI_MAX_0565,There's a company name on the bottom of the anvil. I have a feeling they deliver rocket roller skates too.
-W4_KAPI_MAX_0570,"It weighs nothing, comic physics. I'm pocketing an anvil, and that's the weirdest sentence of my life."
+W4_KAPI_MAX_0570,"It weighs nothing, comic physics. I'm pocketing an anvil. Nobody at home is hearing that sentence."
 W4_KAPI_MAX_0590,"VRRROOM. A huge bubble, and the heroes step back. The light tube is officially a weapon here."
 W4_KAPI_MAX_0610,"The banana peel is bright yellow here. Someone's going to slide metres on it, and I really hope it isn't me."
 W4_KAPI_MAX_0615,"The peel shines like it's freshly waxed. You don't slip here, you take off."
-W4_KAPI_MAX_0620,"The rotten banana has changed: green, with a fuse. That's not a banana any more, that's an argument."
+W4_KAPI_MAX_0620,"The rotten banana has changed: green, with a fuse. I wouldn't even put it in the compost. The compost would be scared."
 W4_KAPI_MAX_0625,The fuse is hissing quietly. Or that's the smell. With this banana you can't tell any more.
 W4_KAPI_MAX_0630,"The cheese is glowing green and sparkling: radioactive wonder cheese. I shouldn't touch it, and it's in my trouser pocket."
 W4_KAPI_MAX_0635,"The cheese hums softly, as if it has powers. And I've got this queasy feeling in my stomach. Those are the side effects."
@@ -5736,8 +5742,8 @@ W4_KAPI_MAX_0730,And what was your accident?
 W4_KAPI_MAX_0750,And where is he now?
 W4_KAPI_NAR_0050,An anvil falls from the sky. Right onto Pixel. KLONK. Little stars circle.
 W4_KAPI_PIX_0020,Suits you. For the first time it looks as if someone actually gave you some thought.
-W4_KAPI_PIX_0030,Speaking of thought: let me count what your grandpa ordered. Egg. Flour. Battery. Remote …
-W4_KAPI_PIX_0040,Hang on a minute.
+W4_KAPI_PIX_0030,"Speaking of thought: we are at four, and I promised you something. Egg. Flour. Battery. Remote …"
+W4_KAPI_PIX_0040,"Max, your grandfather is baking a –"
 W4_KAPI_PIX_0070,What was I going to say? Never mind.
 W4_KAPI_PIX_0070_2,"Milk. I was going to say milk, definitely. It was something important, and the most important thing is always milk."
 W4_KAPI_PIX_0270,"I have never been up a tree, Mr Siegfried. I always wait until the tree comes to me."
@@ -5863,7 +5869,7 @@ W4_PIXM_PIX_0170_2,"The rope is broken. It must be broken, and anyone who says o
 W4_PIXM_PIX_0180,"He stuck a sticker on me: ""Today only."""
 W4_PIXM_PIX_0180_2,"I have been today only for years. Yesterday does not interest me, and tomorrow only exists if there is food."
 W4_PIXM_PIX_0190,She did not look at me and just kept chewing.
-W4_PIXM_PIX_0190_2,We understood each other immediately. Finally someone with poise.
+W4_PIXM_PIX_0190_2,"We understood each other immediately. She has poise, I have poise, a conversation needs nothing more."
 W4_PIXM_PIX_0200,"He picked me up, searched me and put me down again, without a single word."
 W4_PIXM_PIX_0200_2,I feel scanned and a little flattered. He searched very thoroughly.
 W4_PIXM_PIX_0210,"He put me on the sofa. It really is warm, and now I understand everything."
@@ -5928,7 +5934,7 @@ W4_RAU_PIX_0240,Milk. I want milk.
 W4_RAU_PIX_0240_2,"Just once, a single time on this whole journey, I would like a bowl of milk. Without having to save the world first."
 W4_RAU_PIX_0255,"Sent there and never arrived. That is how Max does the shopping, young Mr Flimmer. I have been waiting for weeks."
 W4_RAU_PIX_0260,Who is this Zappmann?
-W4_RAU_PIX_0280,"Someone who never gets up. Max, that is your final boss, in more ways than one."
+W4_RAU_PIX_0280,"Someone who never gets up. Max, the two of you will get on famously."
 W4_RAU_PIX_0280_2,I say that with all the love I can muster. Which is not much.
 W4_RAU_PIX_0290,How do I get out of here?
 W4_RAU_PIX_0310,"I am going back. Max needs me, he just does not know it yet. That is his natural state."
@@ -5965,7 +5971,7 @@ W4_SAV_MAX_0180,A watering hole with three flamingos whispering the whole time. 
 W4_SAV_MAX_0185,"The flamingos dip their beaks into the water, all at the same time. That looks very rehearsed."
 W4_SAV_MAX_0190,I take a sip. It definitely tastes of flamingo.
 W4_SAV_MAX_0210,"He's commenting on how I drink. Next he'll rate my walk, and that won't end well."
-W4_SAV_MAX_0220,"I'll lie in the sun for a bit. That's not laziness, that's research."
+W4_SAV_MAX_0220,I'll lie in the sun for a bit. Strictly on duty. The inspector's only standing around too.
 W4_SAV_MAX_0240,"He has a script. The narrator of a nature documentary has a script! Nothing here is real, not even nature."
 W4_SAV_MAX_0250,"Acacias, flat on top like tables. The giraffes would have the best seats here, but there isn't a single one. Budget, I guess."
 W4_SAV_MAX_0255,"There's a sign on one acacia: ""Giraffe from 8 pm"". It's not coming."
@@ -5987,7 +5993,7 @@ W4_SAV_MAX_0370,The vulture. He's creaming his bald head and admiring himself in
 W4_SAV_MAX_0375,He winks at his reflection. The reflection winks back. They're a couple.
 W4_SAV_MAX_0380,"The rhino sleeps standing up, with a bird on its horn. The bird is keeping watch. Or it's asleep too."
 W4_SAV_MAX_0390,Hello? Rhino?
-W4_SAV_MAX_0410,That's the most honest alibi I've ever heard.
+W4_SAV_MAX_0410,Snoring as an alibi. I'll buy that.
 W4_SAV_MAX_0420,"Three flamingos, each on one leg. They're not talking to me, they're talking about me, and pretty loudly."
 W4_SAV_MAX_0425,"One just switched legs, and now the other two are whispering about him. I feel sorry for him."
 W4_SAV_MAX_0430,"Orange sky, golden hour. In this light really everyone looks good, even the vulture."
@@ -6013,11 +6019,11 @@ W4_SIT_MAX_0060,"I'm just passing through. I'm looking for a button, and then I'
 W4_SIT_MAX_0080,"A grown man is hugging a biscuit tin. I've been with dragons, pharaohs and robots. This is stranger."
 W4_SIT_MAX_0110,"The laugh track. A box with a red button that laughs at everything. Even at me, and I haven't done anything yet."
 W4_SIT_MAX_0115,"I'm not pressing the button. But I'm sure if I trip now, the box will laugh all by itself."
-W4_SIT_MAX_0120,"I press it, and everyone laughs. I didn't even say anything. Best audience of my life."
+W4_SIT_MAX_0120,"I press it, and everyone laughs. I didn't even say anything. I'd love an audience like that for my class presentation."
 W4_SIT_MAX_0140,"Cardboard figures in the front row. They don't laugh. The tape does that, they're only there to sit."
 W4_SIT_MAX_0150,A biscuit tin shaped like a chicken. The dad holds it like a baby. A baby with a lid.
 W4_SIT_MAX_0155,"The chicken tin has a face, and it looks worried. It knows what's coming."
-W4_SIT_MAX_0170,Visitors with a tie. Where am I supposed to find someone with a tie at this hour? I don't even know anyone with a shirt.
+W4_SIT_MAX_0170,A coat and tie. Where am I supposed to find someone like that at this hour? I don't even know anyone with a shirt.
 W4_SIT_MAX_0180,"The kitchen door. Round window, light wood, and every few seconds someone bursts in. It's the real star of the show."
 W4_SIT_MAX_0185,"The door is still swinging. Someone just came in, went out and came back in, because they forgot the punchline."
 W4_SIT_MAX_0190,I can't carry that. It's bigger than me and has more appearances.
@@ -6060,7 +6066,7 @@ W4_SIT_PIX_0090,"These laughs come from a tape, if I may point that out. People 
 W4_SIT_PIX_0090_2,Then they realised humans cost more than tapes and need the loo more often.
 W4_SIT_PIX_0090_3,I personally never laugh. I have others laugh.
 W4_SIT_PIX_0130,"An audience of cardboard that does not clap, does not cough and does not argue."
-W4_SIT_PIX_0130_2,"Finally an audience on my level. I would love to perform for them, but I never perform, on principle."
+W4_SIT_PIX_0130_2,"An audience on my level. I would love to perform for them, but I never perform, on principle."
 W4_SIT_PIX_0215,Melted cheese. A meal that is already dead and still bubbles.
 W4_SIT_PIX_0215_2,"I am fascinated and disgusted at the same time, and that otherwise only happens to me with dog food."
 W4_SIT_PIX_0230,Cheese! Finally something edible in this inventory.
@@ -6083,7 +6089,7 @@ W4_SIT_SOH_0750,"The channel has a cheese sponsor. Pizza has too little cheese, 
 W4_SIT_SOH_0770,In episode 80 I just stayed outside. Nobody noticed. It was my best episode.
 W4_SIT_VAT_0020,"Fondue can't burn, it's already melted!"
 W4_SIT_VAT_0070,There are no buttons in my kitchen. Only biscuits. And they're mine.
-W4_SIT_VAT_0160,Hands off! The tin only opens when visitors come. Real visitors. With a tie.
+W4_SIT_VAT_0160,Hands off! The tin only opens when visitors come. Real visitors. In a coat and tie.
 W4_SIT_VAT_0340,Lasagne was episode 87. That's when the oven exploded. We don't talk about episode 87.
 W4_SIT_VAT_0400,"Biscuits. And things I hide from my wife. So, biscuits."
 W4_SIT_VAT_0420,"My new boss said he'd drop by. Some time. I've never seen him. All I know is: he wears a coat. And a tie, I assume. Bosses wear that sort of thing."
@@ -6102,7 +6108,7 @@ W4_STUD_MAX_0070,Sounds good.
 W4_STUD_MAX_0080,Forever?
 W4_STUD_MAX_0090,No.
 W4_STUD_MAX_0110,"I can't get up. I don't want to, either. That's the bad part."
-W4_STUD_MAX_0160,No. I've spent two weeks doing things. I exposed a hyena and I danced.
+W4_STUD_MAX_0160,No. I've been doing things lately. I exposed a hyena and I danced.
 W4_STUD_MAX_0160_2,I've only just got up. I'm not sitting back down.
 W4_STUD_MAX_0190,He's stopped listening. He's broadcasting.
 W4_STUD_MAX_0220,He's bragging about his career. I've got the start of it in my pocket.
@@ -6111,7 +6117,7 @@ W4_STUD_MAX_0270,"The tape is clapping everything away. He's saying something, a
 W4_STUD_MAX_0290,"He's silent, for the first time. I'd love to know what's going on in there right now."
 W4_STUD_MAX_0310,"I could have said that. I did, too, four worlds ago, on a different sofa."
 W4_STUD_MAX_0350,Nobody's supposed to watch. Everyone's supposed to see everything at once. Then nobody knows what to watch any more. Channel search.
-W4_STUD_MAX_0380,"You can get up. It's honestly not hard, I only learned it today myself."
+W4_STUD_MAX_0380,"You can get up. It's honestly not hard, I've only just learned it myself."
 W4_STUD_MAX_0400,The oven?
 W4_STUD_MAX_0430,"The Golden Remote. Really it's Grandpa's ordinary one, someone just painted it gold. And with quite a lot of meaning."
 W4_STUD_MAX_0435,"It feels warm in my hand, as if someone held on to it for hours. Zappmann, probably, without letting go once."
@@ -6122,7 +6128,7 @@ W4_STUD_MAX_0540,"All channels at once, but the show drowns everything out, and 
 W4_STUD_MAX_0550,"Picture-in-picture, but without a tape. On the right there's only snow, and he's laughing. I need something that embarrasses him."
 W4_STUD_MAX_0560,"The adapter shows two pictures, but he isn't even bragging yet, he's only broadcasting. There's nothing to compare yet."
 W4_STUD_MAX_0570,Mute while the puppet picture is showing? Then I won't hear him go quiet. The applause has to get really loud first.
-W4_STUD_MAX_0580,"Pause. The show's already stopped, he hasn't. Each button only works once per reason."
+W4_STUD_MAX_0580,"Pause. The show's already stopped, he hasn't. Stopping it twice won't help, I need something else."
 W4_STUD_MAX_0590,"A host's desk with a coffee mug. The mug says ""Best Director General"", and I bet he gave it to himself."
 W4_STUD_MAX_0595,"There's still coffee in the mug, ice cold. He left it because he was on air, and he's always on air."
 W4_STUD_MAX_0610,"A wall of little TVs, and each one's showing something different. At home I've got all that on one screen, and it's called the home page."
@@ -6133,7 +6139,7 @@ W4_STUD_MAX_0635,The ratings just went up by one. That's me. I feel used.
 W4_STUD_MAX_0640,A man who recognises crayons by taste. And I thought my hobby was embarrassing.
 W4_STUD_MAX_0645,"He hesitated at ""dark green"". I saw him suffer. Sorry, mate, bet's off."
 W4_STUD_MAX_0660,"Zappmann. Glitter jacket, silver hair, sunglasses indoors. A man who looks like a show and feels like a rerun."
-W4_STUD_MAX_0665,"He grins as if he had the answer before I even ask. I don't ask anything, and he grins anyway."
+W4_STUD_MAX_0665,He grins as if he had the answer before I even ask. I don't ask anything. He keeps grinning.
 W4_STUD_MAX_0670,"The lift. Getting back down only works with the Golden one, or not at all. Zappmann planned the exits very sparingly."
 W4_STUD_MAX_0675,"Next to the door there's a button saying ""Emergency exit"". It's painted on, of course it's painted on."
 W4_STUD_MAX_0680,"The anvil doesn't fall here. No comic, so no gravity for punchlines. It just lies there being heavy."
@@ -6155,7 +6161,7 @@ W4_STUD_PIX_0170,That was almost a speech. I am shaken.
 W4_STUD_PIX_0170_2,"Shaken in a good way, but mostly shaken. I shall need a cushion in a moment."
 W4_STUD_PIX_0320,I am not saying anything now. That is my contribution. It is bigger than it looks.
 W4_STUD_PIX_0420,"Egg, flour, battery, remote, oven, preheat."
-W4_STUD_PIX_0420_2,"I am not saying it. I am not a spoiler, I am a cat. We know things and keep quiet decoratively."
+W4_STUD_PIX_0420_2,I do not spoil things. Cats know things and keep quiet decoratively.
 W4_STUD_PIX_0440,You did not need a single hint right to the end.
 W4_STUD_PIX_0440_2,"I am … impressed. It will not happen again, neither the being impressed nor the admitting it."
 W4_STUD_PIX_0450,"Milk. Finally, milk. That goes on the list, right at the top, underlined twice."
@@ -6170,7 +6176,7 @@ W4_STUD_ZAP_0140,See? It doesn't hurt at all. So?
 W4_STUD_ZAP_0150,"Forever. That's the deal. Forever isn't long here. Forever only lasts until closedown, and I've abolished closedown."
 W4_STUD_ZAP_0180,"Then we'll just stay on air. LIVE! The Zappmann Show, no breaks, no ending!"
 W4_STUD_ZAP_0210,"You paused my show. Nobody's dared do that since 1988. Because I'm the only one allowed to. The only one allowed to do anything. I have a career, boy. A golden one."
-W4_STUD_ZAP_0240,Where did you get that. That was in the cellar. That was in the cellar forever.
+W4_STUD_ZAP_0240,Where did you get that. That was in the cellar. Ever since the Saturday with the dough. That was in the cellar forever.
 W4_STUD_ZAP_0300,I just never wanted to have to get up again. And now I'm sitting here alone.
 W4_STUD_ZAP_0340,"The ratings. They're falling. If nobody's watching, then I'm …"
 W4_STUD_ZAP_0370,Zero. Nobody. Not even me.
@@ -6244,8 +6250,8 @@ W4_TEST_PIX_0290,"That one. And that one. And the dark one right at the back, wh
 W4_TEST_PIX_0300,"Not yet. I can see a patch that is lighter than its neighbour, and I see such things."
 W4_TEST_PIX_0300_2,I have spent half my life watching specks of dust in the sunlight. I am a professional.
 W4_TEST_PIX_0310,"Done. Light to dark, sorted as neatly as my priorities: food, sleep, and then nothing for a long while."
-W4_TEST_PIX_0370,"I shall wait in the snow, if that is all right. It is quieter there, and nobody shoves a microphone in my face."
-W4_TEST_PIX_0370_2,"Call me when there is food. Or when you lose, that would be entertaining too."
+W4_TEST_PIX_0370,"You go first. I shall stay behind you, where nobody shoves a microphone in my face."
+W4_TEST_PIX_0370_2,"Tell me when there is food. Or when you lose, that would be entertaining too."
 W4_TEST_PIX_0380,"The bars are in place, so please do not touch them. That was work, and work is sacred to me, as long as it is over."
 W4_VERH_ERZ_0090,The cheetah reaches a hundred kilometres an hour in three seconds. After twenty seconds he is exhausted and needs a break. A long one.
 W4_VERH_ERZ_0210,"The cat approaches the script. The narrator does not notice, for the narrator is busy narrating. The narrator is … wait."
@@ -6269,7 +6275,7 @@ W4_VERH_KOM_0110,Me too. Same thing as yesterday. And the day before.
 W4_VERH_KOM_0390,"The hyena. Of course. Too serious to be honest. There's just one more thing, but for once, no."
 W4_VERH_KOM_0410,Lost property. Was in the evidence bag next to a bone. A button with two arrows. I don't need anything that goes backwards. I live backwards.
 W4_VERH_KOM_0500,Everyone has one. That's why they're all suspects. Only someone without one has nothing to hide. That's what it says in my notepad.
-W4_VERH_KOM_0520,Do that. I don't go into sitcoms. They laugh at me there and nobody tells me why.
+W4_VERH_KOM_0520,Do that. I don't go into sitcoms. They laugh at me there and nobody tells me why. Unless a trail leads in. Then I have to.
 W4_VERH_KOM_0540,I don't name names. I don't trust anyone. But yes.
 W4_VERH_LOE_0370,GROAAAR!
 W4_VERH_LOE_0480,Grrr. Roar. Grr.
@@ -6393,7 +6399,7 @@ W4_ZURF_NAR_0200,The accident happens. Again. Nobody is surprised.
 W4_ZURF_PIX_0010,"The bars are waiting, I am waiting, and Flimmer is waiting too."
 W4_ZURF_PIX_0010_2,"One of us is built for waiting, and it is me. I can do it for hours, on any windowsill in the world."
 W4_ZURF_PIX_0040,He has been smiling in the same direction for four minutes.
-W4_ZURF_PIX_0040_2,Either he is a professional or he is frozen. With him I would not rule out either.
+W4_ZURF_PIX_0040_2,"He does not blink. The last time I saw that was a stuffed fox, and the fox had more charisma."
 W4_ZURF_PIX_0060,The tape just laughed at nothing. Maybe at you.
 W4_ZURF_PIX_0060_2,"That would be something, at least, because you have not said anything funny yet."
 W4_ZURF_PIX_0100,The flamingos are talking about your shoes. And not nicely.
