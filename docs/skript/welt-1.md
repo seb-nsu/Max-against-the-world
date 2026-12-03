@@ -87,6 +87,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_PIX\_0340 | Pixel | Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch. // Genauer gesagt: Ich lasse sie hochhalten. Von dir. | Ansehen: Bohnenranke, Pixel; nach R8 |
 | W1\_DORF\_PIX\_0345 | Pixel | Ich habe gründlich nachgedacht und bin zu folgendem Ergebnis gekommen: Ich klettere immer noch nicht. // Aber ich zeige dir gern, wie man elegant zusieht, während andere klettern. Auch das ist eine Kunst. | Ansehen: Bohnenranke, Pixel, zweites Mal; nach R8 |
 | W1\_DORF\_MAX\_0348 | Max | Ein Holzeimer am Brunnenrand. Der hat schon eine Menge Wünsche hochgezogen. | Ansehen: Eimer |
+| W1\_DORF\_MAX\_1015 | Max | Eine Ziege in Übergröße. Wenn die sich hinlegt, ist der Dorfplatz voll. | Ansehen: XXL-Ziege |
 | W1\_DORF\_MAX\_0350 | Max | Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt. | Nehmen: Eimer |
 | W1\_DORF\_MAX\_0360 | Max | Eimer voll. Wasser aus einem Wunschbrunnen. Ich frag mich, ob das jetzt so was wie Premium-Wasser ist. | Eimer auf Brunnen |
 | W1\_DORF\_PIX\_0370 | Pixel | Wunschwasser. Ich wünsche mir hiermit, dass du es nicht über mich kippst. // Und sieh an, es funktioniert. Ich werde diesen Brunnen weiterempfehlen. | nach 0360 |
@@ -168,6 +169,7 @@ Rätsel 8, die Bohnenranke. Max pflanzt die Bohne in den Erdfleck und gießt mit
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
+| W1\_DORF\_MAX\_1105 | Max | Ich gieß doch keinen leeren Fleck. Erst muss da was rein, das wachsen will. | Eimer (leer oder voll) auf Erdfleck, bevor die Bohne drin ist |
 | W1\_DORF\_MAX\_1110 | Max | Bohne rein, Erde drauf. Ich war mal richtig gut in Bio, ungefähr eine Stunde lang. | Zauberbohne auf Erdfleck; Pflanz-Animation |
 | W1\_DORF\_PIX\_1120 | Pixel | Sie wartet auf Wasser, nicht auf Applaus. Ich weiß das, weil ich morgens vor meinem Napf genauso daliege. | Benutzen: gepflanzte Bohne ohne Wasser |
 | W1\_DORF\_MAX\_1130 | Max | Die soll wachsen, nicht schwimmen. | Zauberbohne auf Brunnen |
@@ -306,6 +308,7 @@ Rätsel 1a: Pixel umgarnt Minka. Der Spieler wechselt zu Pixel und redet mit der
 | --- | --- | --- | --- |
 | W1\_TAV\_MIN\_0910 | Minka | Chhh! | Max benutzt Minka oder Fondue-Topf; Minka faucht |
 | W1\_TAV\_MAX\_0920 | Max | Sie faucht. Das war ein Nein. Ein sehr deutliches. | nach 0910 |
+| W1\_TAV\_MAX\_0925 | Max | Freie Bahn zum Vulkan. Aber reinwerfen soll Gollo seinen Ring, nicht ich. | Benutzen: Fondue-Topf, wenn Minka und Humbert weg sind, vor R1 |
 | W1\_TAV\_PIX\_0930 | Pixel | An den Topf komme ich nicht, solange Madame dort sitzt. Und ich würde es auch niemals wagen. // Noch nicht, jedenfalls. Ein Kater weiß, wann er warten muss. | Pixel benutzt Fondue-Topf, Minka da |
 | W1\_TAV\_MIN\_0940 | Minka | Miau? | Pixel redet mit Minka |
 | W1\_TAV\_PIX\_0950 | Pixel | Madame. Ihr Fell hat die Farbe von Sahne, die noch nie etwas Falsches getan hat. | Umgarnen-Animation beginnt |
@@ -764,6 +767,8 @@ Rätsel 3, dritte Ziege: Der Ziegenfell-Vorleger kommt auf Pixel. Danach Rätsel
 | W1\_BRUE\_WAL\_0440 | Waldemar | Das ist eine Katze in einem Teppich. | mustert Pixel |
 | W1\_BRUE\_MAX\_0450 | Max | Steht irgendwo, dass es keine sein darf? |  |
 | W1\_BRUE\_WAL\_0460 | Waldemar | … Ich prüfe. // Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen. | blättert im Regelbuch |
+| W1\_BRUE\_MAX\_0465 | Max | Erst an der Brücke. Bis dahin hätte Pixel es dreimal abgeschüttelt. | Ziegenfell-Vorleger auf Pixel, nicht an der Troll-Brücke |
+| W1\_BRUE\_MAX\_0467 | Max | Die braucht kein Kostüm. Mir fehlt die kleine Ziege, nicht noch eine große. | Ziegenfell-Vorleger auf XXL-Ziege |
 | W1\_BRUE\_MAX\_0470 | Max | Ich hab zwei Ziegen und einen Kater. Der Troll will aber drei Ziegen, also fehlt mir entweder eine Ziege oder ein Teppich. | Benutzen: Ziege, bevor alle drei da sind |
 | W1\_BRUE\_WAL\_0480 | Waldemar | HALT! Paragraf eins! Der Kleine zuerst! Alle zurück auf Anfang! | falsche Ziege zuerst; Ziegen kehren um |
 | W1\_BRUE\_WAL\_0490 | Waldemar | HALT! Nach dem Kleinen der Mittlere! Nicht der Große! Das ist ein Märchen, keine Horde! | falsche Reihenfolge an zweiter Stelle |
@@ -1449,6 +1454,8 @@ Zeilen, die in jedem Raum von Welt 1 gelten: beim Wechsel zwischen Max und Pixel
 | W1\_WECH\_PIX\_0080 | Pixel | Türen und Pfoten. Du weißt, wie das endet, und ich weiß es auch. | Pixel benutzt eine Tür oder einen Hebel |
 | W1\_WECH\_MAX\_0090 | Max | Das ist Pixels Revier. Ich hab keine Krallen, nur Sneaker, und bei einem ist der Senkel offen. | Max benutzt Dachbalken, Regal oder Katzenklappe |
 | W1\_WECH\_MAX\_0100 | Max | Miau? Miau. Ich glaube, es hat Nein gesagt. Oder es hat Hunger. | Max redet mit einem Tier |
+| W1\_WECH\_MAX\_0102 | Max | Mäh? … Sie kaut einfach weiter. Für Ziegisch brauch ich Pixel. | Max spricht eine Ziege an (Schmiede-Ziege, XXL-Ziege) |
+| W1\_WECH\_MAX\_0104 | Max | Ich sag lieber nichts. Der sucht sowieso schon einen Schuldigen. | Max spricht den Schwan an |
 | W1\_WECH\_PIX\_0110 | Pixel | Ich rede nicht mit Menschen, ich lasse mich von ihnen kommentieren. // Wechsel zu Max, wenn du Wörter brauchst. Er hat welche, wenn auch keine besonders schönen. | Pixel redet mit einer Figur ohne eigene Pixel-Zeile |
 
 ## 15b. Inventar ansehen (INV)

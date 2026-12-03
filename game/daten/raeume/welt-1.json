@@ -9022,7 +9022,16 @@
     "trollbruecke"
    ],
    "tier": true,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W1_DORF_MAX_1015",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_DORF_MAX_1015"
+     ],
+     "raum": "dorfplatz"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [
     {

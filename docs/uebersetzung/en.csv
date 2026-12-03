@@ -1076,6 +1076,8 @@ W1_BRUE_WAL_0300_2,Come on. Before I change my mind.
 W1_BRUE_WAL_0320,Goodbye. Clause 7: Politeness is mandatory. I abide by it. Even when it's hard.
 W1_BRUE_WAL_0440,That's a cat in a rug.
 W1_BRUE_WAL_0460,… I'll check.
+W1_BRUE_MAX_0465,"Not until the bridge. He'd have shaken it off three times by then."
+W1_BRUE_MAX_0467,"She doesn't need a costume. I'm missing the small goat, not another big one."
 W1_BRUE_WAL_0460_2,No. Doesn't say so anywhere. Admitted. With a stomach ache.
 W1_BRUE_WAL_0480,STOP! Clause one! The little one first! Everyone back to the start!
 W1_BRUE_WAL_0490,"STOP! After the little one comes the middle one! Not the big one! This is a fairy tale, not a stampede!"
@@ -1176,6 +1178,7 @@ W1_DORF_MAX_0910,"""One goat, size: medium."" Send."
 W1_DORF_MAX_0950,That's not a goat. That's a sofa with horns.
 W1_DORF_MAX_1010,"Two goats. But the troll wants three, and I've got a feeling the third part's going to be unpleasant."
 W1_DORF_MAX_1012,"Two goats. Three days ago I didn't even have a hamster."
+W1_DORF_MAX_1105,"I'm not watering an empty patch. First something has to go in there that wants to grow."
 W1_DORF_MAX_1110,"Bean in, earth on top. I used to be really good at biology, for about an hour."
 W1_DORF_MAX_1130,"It's supposed to grow, not swim."
 W1_DORF_MAX_1140,"Water it. And now we wait three weeks, or –"
@@ -1202,6 +1205,7 @@ W1_DORF_PIX_0340_2,To be precise: I have it upheld. By you.
 W1_DORF_PIX_0345,I have thought about it thoroughly and reached the following conclusion: I still do not climb.
 W1_DORF_PIX_0345_2,"But I shall gladly show you how to watch elegantly while others climb. That, too, is an art."
 W1_DORF_MAX_0348,"A wooden bucket on the edge of the well. It's hauled up a lot of wishes."
+W1_DORF_MAX_1015,"A goat in extra large. If she lies down, the village square is full."
 W1_DORF_PIX_0370,Wish water. I hereby wish that you do not tip it over me.
 W1_DORF_PIX_0370_2,"And look at that, it works. I shall recommend this well."
 W1_DORF_PIX_0400,"I merely wished to taste it. Among professionals, that is called quality control."
@@ -1934,6 +1938,7 @@ W1_TAV_MAX_0770,A bottle. That's on page one of every riddle book.
 W1_TAV_MAX_0785,I've got a riddle for you: what have I got in my pocket?
 W1_TAV_MAX_0790,"Bye, Gollo."
 W1_TAV_MAX_0920,She's hissing. That was a no. A very clear one.
+W1_TAV_MAX_0925,"Clear path to the volcano. But Gollo's supposed to throw his ring in, not me."
 W1_TAV_MAX_0990,"I only understand meow, but that was a very convinced meow."
 W1_TAV_MAX_1120,Gollo. I've got a riddle for you: what have I got in my pocket?
 W1_TAV_MAX_1150,No.
@@ -2275,6 +2280,8 @@ W1_WECH_MAX_0050,"Okay, hands. Missed those."
 W1_WECH_MAX_0060,I felt kind of weird without me.
 W1_WECH_MAX_0090,"That's Pixel's territory. I don't have claws, just trainers, and one of my laces is undone."
 W1_WECH_MAX_0100,Meow? Meow. I think it said no. Or it's hungry.
+W1_WECH_MAX_0102,"Baa? … She just keeps chewing. For Goatish I need Pixel."
+W1_WECH_MAX_0104,"I'd better not say anything. He's already looking for someone to blame."
 W1_WECH_PIX_0010,I am taking over. Try not to miss anything important in the meantime.
 W1_WECH_PIX_0020,"Four paws, one brain and no inventory. I am ready. Always have been."
 W1_WECH_PIX_0030,Paws instead of hands. You will notice that it is a promotion.

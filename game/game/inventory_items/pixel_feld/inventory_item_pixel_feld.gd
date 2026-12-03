@@ -15,3 +15,18 @@ func _ansehen() -> void:
 		await (pixel as CQFigur)._on_right_click()
 		return
 	await super()
+
+
+## Ein Gegenstand auf das Pixel-Feld (oder das Feld auf einen Gegenstand) zählt wie der Gegenstand
+## auf Pixel im Raum, wo es dafür eine eigene Reaktion gibt (GD-W1-15: Ziegenfell-Vorleger).
+const WIE_AUF_PIXEL := ["ZiegenfellVorleger"]
+
+
+func _kombinieren(item: PopochiuInventoryItem) -> bool:
+	var pixel: Node = C.get_character("Pixel")
+	if not item.script_name in WIE_AUF_PIXEL or not pixel is CQFigur or not is_instance_valid(R.current) \
+			or not R.current.has_character("Pixel"):
+		return false
+	I.active = null
+	await (pixel as CQFigur).on_item_used(item)
+	return true

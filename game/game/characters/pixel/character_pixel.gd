@@ -142,6 +142,10 @@ func _on_click() -> void:
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
 	if Zustand.abschnitt != "prolog":
+		if item.script_name == "ZiegenfellVorleger":
+			# GD-W1-15: Das Fell kommt erst an der Brücke dran (dort regelt es der Raum)
+			await Spiel.sagen("MAX", "W1_BRUE_MAX_0465")
+			return
 		await super(item)
 		return
 	await Spiel.hingehen(self)

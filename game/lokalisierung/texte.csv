@@ -1577,6 +1577,7 @@ W1_DORF_PIX_0340_2,Genauer gesagt: Ich lasse sie hochhalten. Von dir.,To be prec
 W1_DORF_PIX_0345,Ich habe gründlich nachgedacht und bin zu folgendem Ergebnis gekommen: Ich klettere immer noch nicht.,I have thought about it thoroughly and reached the following conclusion: I still do not climb.
 W1_DORF_PIX_0345_2,"Aber ich zeige dir gern, wie man elegant zusieht, während andere klettern. Auch das ist eine Kunst.","But I shall gladly show you how to watch elegantly while others climb. That, too, is an art."
 W1_DORF_MAX_0348,Ein Holzeimer am Brunnenrand. Der hat schon eine Menge Wünsche hochgezogen.,A wooden bucket on the edge of the well. It's hauled up a lot of wishes.
+W1_DORF_MAX_1015,"Eine Ziege in Übergröße. Wenn die sich hinlegt, ist der Dorfplatz voll.","A goat in extra large. If she lies down, the village square is full."
 W1_DORF_MAX_0350,Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt.,A bucket by the well. I'll borrow it. The well nodded.
 W1_DORF_MAX_0360,"Eimer voll. Wasser aus einem Wunschbrunnen. Ich frag mich, ob das jetzt so was wie Premium-Wasser ist.",Bucket's full. Water from a wishing well. I wonder if that counts as premium water.
 W1_DORF_PIX_0370,"Wunschwasser. Ich wünsche mir hiermit, dass du es nicht über mich kippst.",Wish water. I hereby wish that you do not tip it over me.
@@ -1648,6 +1649,7 @@ W1_DORF_PIX_1000,"Sie sagt, sie hatte Lieferstress und möchte jetzt bitte nicht
 W1_DORF_PIX_1000_2,"Außerdem findet sie, du hast ein ehrliches Gesicht. Ziegen sind, das muss man leider sagen, miserable Menschenkenner.","Also, she thinks you have an honest face. Goats, sadly, are terrible judges of character."
 W1_DORF_MAX_1010,"Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird.","Two goats. But the troll wants three, and I've got a feeling the third part's going to be unpleasant."
 W1_DORF_MAX_1012,Zwei Ziegen. Vor drei Tagen hatte ich noch nicht mal einen Hamster.,Two goats. Three days ago I didn't even have a hamster.
+W1_DORF_MAX_1105,"Ich gieß doch keinen leeren Fleck. Erst muss da was rein, das wachsen will.",I'm not watering an empty patch. First something has to go in there that wants to grow.
 W1_DORF_MAX_1110,"Bohne rein, Erde drauf. Ich war mal richtig gut in Bio, ungefähr eine Stunde lang.","Bean in, earth on top. I used to be really good at biology, for about an hour."
 W1_DORF_PIX_1120,"Sie wartet auf Wasser, nicht auf Applaus. Ich weiß das, weil ich morgens vor meinem Napf genauso daliege.","It is waiting for water, not applause. I know, because that is exactly how I lie in front of my bowl in the morning."
 W1_DORF_MAX_1130,"Die soll wachsen, nicht schwimmen.","It's supposed to grow, not swim."
@@ -1770,6 +1772,7 @@ W1_TAV_MAX_0790,"Tschüss, Gollo.","Bye, Gollo."
 W1_TAV_GOL_0800,Geh nur. Alle gehen. Der Ring bleibt. Der Ring bleibt immer.,Go on. Everyone goes. The ring stays. The ring always stays.
 W1_TAV_MIN_0910,Chhh!,Hsss!
 W1_TAV_MAX_0920,Sie faucht. Das war ein Nein. Ein sehr deutliches.,She's hissing. That was a no. A very clear one.
+W1_TAV_MAX_0925,"Freie Bahn zum Vulkan. Aber reinwerfen soll Gollo seinen Ring, nicht ich.","Clear path to the volcano. But Gollo's supposed to throw his ring in, not me."
 W1_TAV_PIX_0930,"An den Topf komme ich nicht, solange Madame dort sitzt. Und ich würde es auch niemals wagen.",I cannot get to the pot while Madame is sitting there. And I would never dare.
 W1_TAV_PIX_0930_2,"Noch nicht, jedenfalls. Ein Kater weiß, wann er warten muss.","Not yet, anyway. A cat knows when to wait."
 W1_TAV_MIN_0940,Miau?,Meow?
@@ -2174,6 +2177,8 @@ W1_BRUE_WAL_0440,Das ist eine Katze in einem Teppich.,That's a cat in a rug.
 W1_BRUE_MAX_0450,"Steht irgendwo, dass es keine sein darf?",Does it say anywhere that it can't be?
 W1_BRUE_WAL_0460,… Ich prüfe.,… I'll check.
 W1_BRUE_WAL_0460_2,Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen.,No. Doesn't say so anywhere. Admitted. With a stomach ache.
+W1_BRUE_MAX_0465,Erst an der Brücke. Bis dahin hätte Pixel es dreimal abgeschüttelt.,Not until the bridge. He'd have shaken it off three times by then.
+W1_BRUE_MAX_0467,"Die braucht kein Kostüm. Mir fehlt die kleine Ziege, nicht noch eine große.","She doesn't need a costume. I'm missing the small goat, not another big one."
 W1_BRUE_MAX_0470,"Ich hab zwei Ziegen und einen Kater. Der Troll will aber drei Ziegen, also fehlt mir entweder eine Ziege oder ein Teppich.","I've got two goats and one cat. But the troll wants three goats, so I'm either missing a goat or a rug."
 W1_BRUE_WAL_0480,HALT! Paragraf eins! Der Kleine zuerst! Alle zurück auf Anfang!,STOP! Clause one! The little one first! Everyone back to the start!
 W1_BRUE_WAL_0490,"HALT! Nach dem Kleinen der Mittlere! Nicht der Große! Das ist ein Märchen, keine Horde!","STOP! After the little one comes the middle one! Not the big one! This is a fairy tale, not a stampede!"
@@ -2790,6 +2795,8 @@ W1_WECH_PIX_0070_2,Das hier ist zu groß für beides. Für das Maul und für die
 W1_WECH_PIX_0080,"Türen und Pfoten. Du weißt, wie das endet, und ich weiß es auch.","Doors and paws. You know how that ends, and so do I."
 W1_WECH_MAX_0090,"Das ist Pixels Revier. Ich hab keine Krallen, nur Sneaker, und bei einem ist der Senkel offen.","That's Pixel's territory. I don't have claws, just trainers, and one of my laces is undone."
 W1_WECH_MAX_0100,"Miau? Miau. Ich glaube, es hat Nein gesagt. Oder es hat Hunger.",Meow? Meow. I think it said no. Or it's hungry.
+W1_WECH_MAX_0102,Mäh? … Sie kaut einfach weiter. Für Ziegisch brauch ich Pixel.,Baa? … She just keeps chewing. For Goatish I need Pixel.
+W1_WECH_MAX_0104,Ich sag lieber nichts. Der sucht sowieso schon einen Schuldigen.,I'd better not say anything. He's already looking for someone to blame.
 W1_WECH_PIX_0110,"Ich rede nicht mit Menschen, ich lasse mich von ihnen kommentieren.","I do not talk to humans, I let them comment on me."
 W1_WECH_PIX_0110_2,"Wechsel zu Max, wenn du Wörter brauchst. Er hat welche, wenn auch keine besonders schönen.","Switch to Max if you need words. He has some, though not particularly beautiful ones."
 W1_INV_MAX_0010,Käsefondue in einer Schale. Es blubbert immer noch. In meiner Tasche. Die hat jetzt eine Betriebstemperatur.,Cheese fondue in a bowl. It's still bubbling. In my pocket. Which now has an operating temperature.

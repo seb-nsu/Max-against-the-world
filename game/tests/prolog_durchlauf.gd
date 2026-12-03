@@ -446,6 +446,9 @@ func _welt_1() -> void:
 	_pruefe(not _raum().has_character("Humbert"), "Humbert im Keller")
 	_pruefe(Z.status("R1c") == "offen", "R1c offen")
 	await _rundreise("nach R1b")
+	_protokoll_leeren()
+	await _hotspot("FondueTopf").on_click()
+	_pruefe(_gesagt("W1_TAV_MAX_0925"), "GD-W1-09: Fondue-Topf nach R1a und R1b zeigt auf Gollo (0925)")
 
 	# R1c: Thunfischdose auf Gollo
 	var gollo: PopochiuCharacter = _c().get_character("Gollo")
@@ -496,6 +499,21 @@ func _welt_1() -> void:
 		"XXL-Ziege da, Rotkäppchen wieder weg")
 	_pruefe(not _i().is_item_in_inventory("Bestellzettel"), "Bestellzettel verbraucht")
 	await _rundreise("zwei Ziegen")
+	# GD-W1-07, -08, -15: falsche Versuche mit eigener Zeile
+	var xxl: PopochiuCharacter = _c().get_character("XxlZiege")
+	await _ansehen(xxl, "W1_DORF_MAX_1015")
+	_protokoll_leeren()
+	await xxl.on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0102") and not _gesagt("W1_WECH_MAX_0100"), "Ziege ansprechen: 0102 statt Miau")
+	await _benutze("Eimer", _hotspot("Erdfleck"), "W1_DORF_MAX_1105")
+	await _benutze("ZiegenfellVorleger", _c().get_character("Pixel"), "W1_BRUE_MAX_0465")
+	_protokoll_leeren()
+	_i().active = _item("ZiegenfellVorleger")
+	await _item("PixelFeld").on_item_used(_item("ZiegenfellVorleger"))
+	_i().active = null
+	_pruefe(_gesagt("W1_BRUE_MAX_0465") and _c().player.script_name == "Max"
+		and _i().is_item_in_inventory("ZiegenfellVorleger"), "Fell aufs Pixel-Feld abseits der Brücke: 0465")
+	await _benutze("ZiegenfellVorleger", xxl, "W1_BRUE_MAX_0467")
 	_pruefe(_raum().has_character("SchmiedeZiege") and _raum().has_character("XxlZiege"),
 		"beide Ziegen nach Laden da")
 
@@ -575,6 +593,9 @@ func _welt_1() -> void:
 	await _gehe("WegZumWasserschloss", "Wasserschloss")
 	await _warte_bis(func(): return _gesagt("W1_WASS_PIX_0050"), 10.0)
 	_pruefe(_gesagt("W1_WASS_TOA_0020"), "Wasserschloss-Szene")
+	_protokoll_leeren()
+	await _c().get_character("Schwan").on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0104"), "GD-W1-08: Schwan ansprechen (0104)")
 	await _gehe("AusgangTrollbruecke", "Trollbruecke")
 	await _gehe("Waldweg", "Zauberwald")
 	await _welt_1_r5_bis_r13()
