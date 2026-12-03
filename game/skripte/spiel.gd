@@ -1355,6 +1355,17 @@ func _zuruf() -> void:
 		_zuruf_zeile = ""
 
 
+## Beim Laden (R5-W1-39): laufenden Zuruf beenden, Ruhe-Zeitgeber auf null.
+func zurufe_zuruecksetzen() -> void:
+	_ruhe = 0.0
+	if not zuruf_laeuft:
+		return
+	var sprecher := figur(spricht) if not spricht.is_empty() else null
+	zuruf_abbrechen()
+	if is_instance_valid(sprecher):
+		C.character_stopped_talking.emit(sprecher)
+
+
 ## Ein Klick während eines Zurufs (Review 21.11., R5-P-08): Der Zuruf endet sofort (auch eine
 ## zweite Hälfte kommt nicht mehr), und der Klick geht an den Raum weiter, statt nur den Text
 ## weiterzuschalten. Die Sprechblase ruft das auf (dialog_overhead_custom.gd).

@@ -235,6 +235,13 @@ func daten_sammeln(description := "") -> Dictionary:
 func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 	loaded_data = aus_json(loaded_data)
 	var player_data = loaded_data.get("player", {})
+	# R5-W1-39: Ein angefangener Zuruf aus dem alten Stand (auch aus einer anderen Welt) endet hier,
+	# seine zweite Hälfte kommt nach dem Laden nicht mehr.
+	# Über den Baum statt über den Autoload-Namen: Diese Klasse wird auch von Testskripten geladen,
+	# bevor die Autoloads stehen (sonst „Identifier not found: Spiel“).
+	var spiel := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Spiel")
+	if spiel:
+		spiel.zurufe_zuruecksetzen()
 	# Zweites Laden in einer Sitzung: Inventare erst leeren, sonst kommen die Gegenstände des
 	# neuen Stands zu denen des alten dazu (R5-W1-43).
 	_inventare_leeren(loaded_data.get("character_inventories", {}))
