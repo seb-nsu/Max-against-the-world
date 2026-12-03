@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR {PR}) |
 | **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
@@ -77,6 +77,18 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
 
 Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
+
+## Umsetzung Teil 2 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+
+- **Zeigertext mit Gegenstand (GD-P-02, R5-W1-35):** Popochius „Use A with B“ zeigt jetzt beide Namen übersetzt
+  als „A » B“ (`hover_text_custom.gd`, ohne neuen Text). Der ganze Satz braucht einen Texteintrag (offen).
+- **Laden-Seite (R5-P-04):** Bei 16 Plätzen werden die Kacheln flacher, alles passt über die Knöpfe; der volle
+  Ort steht als Tooltip. Beleg: Bildschirmfoto im PR.
+- **Aufklapplisten (R5-P-03):** deckende dunkle Fläche mit Rand (`menue_stil.gd`).
+- **Hotspot-Namen (R5-P-17):** am Rand eingerückt, Porträts und Pfote ausgespart, bei Überschneidung eine Zeile
+  versetzt (`hud.gd`, `HotspotNamen.platz`).
+- **R5-W2-13 geklärt:** Die Option wird von Max gesprochen; „W2“ als Sprecher war eine Anzeige der Fernsteuerung.
+- Offen: R5-P-06 (Tastennamen, Text), R5-W2-18 (nicht nachgestellt), verbrauchte Teile (R5-W2-36, R5-W1-26).
 
 ## Zulieferungen
 

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
+| **Status** | in Arbeit (Teil 1 im PR {PR}) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |
@@ -77,6 +77,19 @@ Zeilen, die nicht zum Stand passen (M-10), und Ablehnungszeilen aus dem Ersatzpo
 1. Je Stelle die Bedingung (`Z.besitzt`, `Z.geloest`) setzen oder eine eigene Zeile schreiben; neue Zeilen über das Skript in `docs/skript/` und die Werkzeuge, nie direkt in erzeugte Daten.
 2. Zurufe: nicht stapeln, keinen Klick schlucken (R5-P-08, R5-W2-21).
 3. Prüfung in `pruefen.py`: Rätselobjekte ohne eigene Ansehen-/Benutzen-Zeile melden (alle Welten, nicht nur Welt 3, WF-18).
+
+## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+
+- **Zurufe (R5-P-08, R5-W2-21):** Solange ein Zuruf läuft, zählt die Ruhe nicht weiter (keine Stapel). Ein Klick
+  während eines Zurufs beendet ihn und geht an den Raum weiter (`dialog_overhead_custom.gd`); die zweite Hälfte
+  entfällt. Im Dachboden mit echtem Rechtsklick geprüft.
+- **Zeilen an den Zustand gebunden, nur im Code:** Opas Option 1362 erst, wenn Pixel wach ist (R5-P-10); Pixels
+  Kritzelei-Hinweis nur einmal (R5-W1-23); Humberts 0570 nach R1b aus (GD-W1-02); Archimedes 0330/0350 nach R5 aus
+  (R5-W2-45); Archimedes' Folgezeilen in der Werkstatt nur, wenn er dort steht (R5-W2-52, Regel `folge_ok`);
+  Pixel auf den Philosophen wie auf die Tonne (R5-W2-14); Welt-3-Zurufe: „Er wischt im Kreis“ nur mit Hausmeister
+  (R5-W3-09), Pastillen-Zuruf erst mit Pastillen (GD-W3-06), Pixel in der Simulation erst auf der Leitung
+  (R5-W3-02), Regel `zuruf_ok`.
+- Offen: alle Stellen, die eine eigene Zeile brauchen (Liste in `docs/offene-punkte.md`).
 
 ## Zulieferungen
 

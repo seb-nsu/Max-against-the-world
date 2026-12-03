@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
+| **Status** | in Arbeit (Teil 1 im PR {PR}) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) |
@@ -65,6 +65,13 @@ Welt 4 ist als Entwurf tragfähig, braucht vor dem Bau aber Entscheidungen: zwei
 2. Rätsel R5-W4-01 bis -10 und Handlung ND-D-01 bis -05 als Entscheidungsliste an Sebastian, dann `docs/skript/welt-4.md` und `docs/raetsel/`.
 3. Textfunde R5-W4-18 bis -29 in derselben Runde.
 4. R5-W4-12 bis -17: nur nachsehen, ob PR #48 sie abschließt, und das hier vermerken.
+
+## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+
+- **Sicherheitsnetz (R5-W4-11, wirkt auf alle Welten):** Ein Rechtsklick bei offener Auswahl beendet das Gespräch,
+  auch ohne „Tschüss“-Option; bei einer Auswahl ohne Gespräch bricht er ab wie „Doch nicht“
+  (`dialog_menu_custom.gd`). Im Dachboden geprüft (Gespräch Opa, Auswahl).
+- Welt-4-Daten selbst nicht geändert, weil PR #48 sie gerade baut; die Entscheidungsliste bleibt bei Sebastian.
 
 ## Zulieferungen
 
