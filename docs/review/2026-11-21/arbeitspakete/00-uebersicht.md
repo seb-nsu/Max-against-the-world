@@ -66,7 +66,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | --- | --- | --- | ---: | ---: | --- | --- |
 | [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | in Arbeit (Teil 1 im PR #52) |
 | [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | offen |
+| [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
 | [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | offen |
 | [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | offen |
 | [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | offen |

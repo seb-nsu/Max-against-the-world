@@ -48,7 +48,7 @@ unterstadt_strasse:
     von_laboreingang: [1160, 316]
     von_widerstandsbasis: [652, 296]
   figuren:
-    herr_vier: [246, 284]            # hinter dem Tresen (Tresen samt Hockern als Vordergrund, baseline 299)
+    herr_vier: [208, 284]            # am Topf, nicht hinter dem weinenden Mann (GD-W3-03); hinter dem Tresen (Tresen samt Hockern als Vordergrund, baseline 299)
     weinender_mann: [262, 302]       # auf dem rechten Hocker vor seiner Suppe
     strassenmusiker_w3: [760, 292]   # Rohbau: freier Platz vor dem Pizza-Laden
     frau_regenschirm: [880, 338]     # vorn auf der Straße, nicht vor der Luke (W3-14)
@@ -278,6 +278,7 @@ stadtstrasse:
     gehweg:
       rect: [300, 330, 600, 24]
       gehe: [640, 344]
+      boden: true   # Linksklick läuft hin, Rechtsklick sieht an (R5-W3-01)
     # Sprechanlage neben der Glastür (Code-Sicht, AP-02: ansehen_sprechanlage in welt_3.gd)
     sprechanlage: {rect: [1020, 178, 24, 30], gehe: [1000, 252], name: Sprechanlage}
     sonne:

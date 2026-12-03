@@ -557,3 +557,7 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
   umwandeln.
 - Szenen, die über mehrere Räume laufen, brauchen einen Wiedereinstieg über `nach_laden_<raum>`, weil beim
   Raumwechsel automatisch gespeichert wird.
+- `alles_pruefen.py` lädt die GDScript-Dateien nicht: Ein Parse-Fehler (z. B. `const X := PackedVector2Array([...])`,
+  kein konstanter Ausdruck) fällt erst im Godot-Test auf. Nach Änderungen an `skripte/welt_*.gd` den Anspiel-Test
+  der Welt laufen lassen.
+

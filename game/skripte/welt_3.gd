@@ -425,6 +425,8 @@ func _raum_betreten(raum: CQRaum) -> void:
 
 func _figuren_anwenden(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
+	if rid == "testkammer_2":
+		_laser_flaeche(raum)
 	if Zustand.geloest("R9d"):   # ältere Spielstände: Tür offen, Huhn am Boden (R5-AN-71)
 		for sch in ["W3_KAM3_TUER", "W3_KAM3_HUHN"]:
 			if not Zustand.ist(sch):
@@ -2870,3 +2872,21 @@ func _abschluss_strasse() -> void:
 	await Spiel.zwischenspiel_beginnen(3)
 	_ende_laeuft = false
 #endregion
+
+
+## Nach R9c ist der Laser harmlos, lag aber weiter quer über der Tür zu Kammer 3: Wer auf die Tür
+## klickte, bekam meist die Laser-Zeile (R5-W3-08). Danach nur noch der linke Pfosten.
+const LASER_GANZ := [Vector2(-52, -46), Vector2(52, -46), Vector2(52, 46), Vector2(-52, 46)]
+const LASER_PFOSTEN := [Vector2(-52, -46), Vector2(-36, -46), Vector2(-36, 46), Vector2(-52, 46)]
+
+
+func _laser_flaeche(raum: CQRaum) -> void:
+	var laser := raum.get_hotspot("Laser")
+	if not is_instance_valid(laser):
+		return
+	var soll := PackedVector2Array(LASER_PFOSTEN if Zustand.geloest("R9c") else LASER_GANZ)
+	if laser.interaction_polygon != soll:
+		laser.interaction_polygon = soll
+		var form := laser.get_node_or_null("InteractionPolygon") as CollisionPolygon2D
+		if form:
+			form.polygon = soll

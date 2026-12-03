@@ -57,7 +57,7 @@ nil_delta:
     von_faehre: [130, 305]
     hermes: [485, 305]             # nahe am Ankunftsplatz von Max, damit man ihn hereinjoggen sieht
   figuren:
-    faehrmann: [235, 302]   # rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
+    faehrmann: [290, 302]   # rechts neben Tafel und Sanduhr, die Sanduhr bleibt anklickbar (GD-W2-04); rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
     sobek: [312, 240]
     steinmetz: [790, 268]
   vordergrund:
