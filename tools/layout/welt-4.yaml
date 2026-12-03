@@ -96,6 +96,8 @@ sitcom_kueche:
   tiefe: 0.9
   laufbereich: [[160, 284], [1110, 284], [1272, 300], [1272, 318], [8, 318], [8, 300]]
   wechsel: [gluecksrad, savanne, friedhof, kapitolis, werbespot_set, empfang]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_fonduetopf.png', bilder: 4, pos: [608, 214], fps: 6}   # W4-B18: Fondue-Topf blubbert
   marker:
     start: [640, 330]
     von_gluecksrad: [640, 330]
@@ -172,6 +174,9 @@ friedhof:
   tiefe: 0.8
   laufbereich: [[0, 296], [210, 284], [215, 270], [435, 270], [440, 284], [640, 296], [640, 358], [0, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, kapitolis, werbespot_set, empfang]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3}   # W4-B23: Leuchtfliesen
+    - {art: bild, bild: 'res://grafik/ambiente/w4_discokugel.png', bilder: 4, pos: [178, 114], fps: 6}   # W4-B24: Discokugel dreht
   marker:
     start: [320, 330]
     von_spukhaus_keller: [320, 276]
@@ -204,6 +209,9 @@ spukhaus_keller:
   skala: 0.85
   tiefe: 0.85
   laufbereich: [[180, 276], [410, 270], [560, 300], [640, 320], [640, 358], [0, 358], [0, 300], [90, 280]]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_roehrenfernseher.png', bilder: 4, pos: [323, 213], fps: 8}   # W4-B27: Röhrenfernseher rauscht
+    - {art: bild, bild: 'res://grafik/ambiente/w4_lampenflackern.png', bilder: 4, pos: [320, 84], fps: 5}   # W4-B47: Glühbirne flackert
   marker:
     start: [320, 330]
     von_friedhof: [470, 304]
@@ -294,6 +302,9 @@ fondue_fabrik:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[50, 250], [600, 250], [636, 290], [636, 356], [4, 356], [4, 290]]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [115, 169], fps: 4}   # W4-B30: Käse blubbert im linken Bottich
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
   marker:
     start: [320, 330]
     von_kapitolis: [600, 300]
@@ -363,6 +374,8 @@ empfang:
   tiefe: 0.85
   laufbereich: [[4, 290], [1276, 290], [1276, 358], [4, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_monitor.png', bilder: 4, pos: [293, 236], fps: 4}   # W4-B36: Monitor am Tresen flimmert
   marker:
     start: [640, 330]
     von_kellerarchiv: [1040, 300]

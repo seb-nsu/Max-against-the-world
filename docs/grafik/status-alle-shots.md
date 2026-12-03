@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
-| Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **442** | **7** | **0** | **1** | **117** | **567** |
+| Welt 4 (W4) | 57 | 1 | 0 | 0 | 80 | 138 |
+| **gesamt** | **449** | **8** | **0** | **1** | **109** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -580,26 +580,26 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B15 | Pixel: Sternchen nach dem Amboss | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B16 | Glücksrad: Rad dreht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |
 | W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B20 | Sitcom-Küche: Keksdose zerspringt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B21 | Savanne: Regenwolke über dem Schlagzeug | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B22 | Savanne: Krabbelkiste | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B23 | Musikvideo-Friedhof: Leuchtfliesen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B24 | Musikvideo-Friedhof: Discokugel | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B23 | Musikvideo-Friedhof: Leuchtfliesen | Bewegung | quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png | w4_leuchtfliesen (4 Bilder) | eingebaut (PR #55) | Schleife über der gemalten Tanzfläche |
+| W4-B24 | Musikvideo-Friedhof: Discokugel | Bewegung | quellen_031220/welt4/effekte/W4-B24_discokugel.png | w4_discokugel (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B25 | Musikvideo-Friedhof: Hände winken | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B26 | Musikvideo-Friedhof: Tor schwingt auf | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B27 | Spukhaus, Keller: Röhrenfernseher | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B27 | Spukhaus, Keller: Röhrenfernseher | Bewegung | quellen_031220/welt4/effekte/W4-B27_roehrenfernseher.png | w4_roehrenfernseher (4 Bilder) | eingebaut (PR #55) | Schleife, Rauschen |
 | W4-B28 | Spukhaus, Keller: Ketten fallen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B29 | Kapitolis: Amboss fällt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B30 | Fondue-Fabrik: Käse blubbert | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B30 | Fondue-Fabrik: Käse blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B30_kaese_blubbert.png | w4_kaese_blubbert (4 Bilder, nur Oberteil) | eingebaut (PR #55) | Schleife in beiden offenen Bottichen |
 | W4-B31 | Fondue-Fabrik: Laufband | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B32 | Fondue-Fabrik: Deckel springt auf | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B33 | Fondue-Fabrik: Käse-Platsch | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B34 | Werbespot-Set: Couch-Magnet brummt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B35 | Werbespot-Set: Stinkwolke | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B36 | Empfang: Monitor am Tresen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B37 | Zappmanns Studio: Monitorwand | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B36 | Empfang: Monitor am Tresen | Bewegung | quellen_031220/welt4/effekte/W4-B36_monitor.png | w4_monitor (4 Bilder) | eingebaut (PR #55) | Schleife |
+| W4-B37 | Zappmanns Studio: Monitorwand | Bewegung | quellen_031220/welt4/effekte/W4-B37_monitorwand.png | – | abgedeckt durch andere Grafik | Bogen hat zwei Reihen Monitore, die gemalte Wand drei; die Wand bleibt gemalt |
 | W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B39 | Zappmanns Studio: Quote fällt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B40 | Max: Comic-Look-Wechsel | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
@@ -609,7 +609,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B44 | Stumm: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B45 | Sendersuchlauf: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B46 | Kanal 999: Senderanzeige | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B47 | Lampenflackern: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B47 | Lampenflackern: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B47_lampenflackern.png | w4_lampenflackern (4 Bilder) | eingebaut (PR #55) | Glühbirne im Spukhaus-Keller flackert (Schleife) |
 | W4-B48 | WRRUMM-Blase: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B49 | Testbild: Balken rasten ein | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B50 | Rauschen: Geisterbilder | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |

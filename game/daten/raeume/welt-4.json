@@ -904,6 +904,18 @@
    },
    "tiefe": 0.9,
    "skala": 0.8,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_fonduetopf.png",
+     "bilder": 4,
+     "pos": [
+      608,
+      214
+     ],
+     "fps": 6
+    }
+   ],
    "hintergrund_nach": {
     "R3": "res://grafik/hintergruende/w4_bg_sitcom_kueche_scherben_v01.png",
     "R6": "res://grafik/hintergruende/w4_bg_sitcom_kueche_tuer_weg_v01.png",
@@ -2095,6 +2107,28 @@
    },
    "tiefe": 0.8,
    "skala": 0.85,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_leuchtfliesen.png",
+     "bilder": 4,
+     "pos": [
+      322,
+      273
+     ],
+     "fps": 3
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_discokugel.png",
+     "bilder": 4,
+     "pos": [
+      178,
+      114
+     ],
+     "fps": 6
+    }
+   ],
    "hintergrund_nach": {
     "W4_ZOMBIES_START": "res://grafik/hintergruende/w4_bg_friedhof_graeber_offen_v01.png",
     "R5b": "res://grafik/hintergruende/w4_bg_friedhof_tor_offen_v01.png"
@@ -2555,6 +2589,28 @@
    },
    "tiefe": 0.85,
    "skala": 0.85,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_roehrenfernseher.png",
+     "bilder": 4,
+     "pos": [
+      323,
+      213
+     ],
+     "fps": 8
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_lampenflackern.png",
+     "bilder": 4,
+     "pos": [
+      320,
+      84
+     ],
+     "fps": 5
+    }
+   ],
    "hintergrund_nach": {
     "R6": "res://grafik/hintergruende/w4_bg_spukhaus_keller_sitcomtuer_v01.png"
    },
@@ -3956,6 +4012,28 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_kaese_blubbert.png",
+     "bilder": 4,
+     "pos": [
+      115,
+      169
+     ],
+     "fps": 4
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_kaese_blubbert.png",
+     "bilder": 4,
+     "pos": [
+      187,
+      169
+     ],
+     "fps": 3
+    }
+   ],
    "hintergrund_nach": {
     "R10c": "res://grafik/hintergruende/w4_bg_fondue_fabrik_offen_v01.png"
    },
@@ -5078,6 +5156,18 @@
    },
    "tiefe": 0.85,
    "skala": 0.8,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_monitor.png",
+     "bilder": 4,
+     "pos": [
+      293,
+      236
+     ],
+     "fps": 4
+    }
+   ],
    "figuren": [
     {
      "id": "empfangsdame",

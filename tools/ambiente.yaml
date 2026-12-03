@@ -414,3 +414,53 @@ W2-B26:
 
 # Nil-Delta, Agora und Stadion sind seit dem Merge von PR #29 im Layout (welt-2.yaml). Die Zuschauer-
 # Streifen liegen in zwei Tribünenblöcken zwischen Treppen, damit die Ränder nicht auffallen.
+
+W4-B18:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B18_fonduetopf.png
+  ziel: w4_fonduetopf
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 4x1
+  breite: 46
+W4-B23:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png
+  ziel: w4_leuchtfliesen
+  raum: w4_bg_friedhof_v01.png
+  raster: 1x4
+  breite: 220
+  rosa: 999
+W4-B24:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B24_discokugel.png
+  ziel: w4_discokugel
+  raum: w4_bg_friedhof_v01.png
+  raster: 4x1
+  breite: 36
+W4-B27:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B27_roehrenfernseher.png
+  ziel: w4_roehrenfernseher
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 4x1
+  breite: 60
+W4-B30:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B30_kaese_blubbert.png
+  ziel: w4_kaese_blubbert
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 3x4
+  bilder:
+  - 1
+  - 4
+  - 7
+  - 10
+  breite: 112
+  unten: 120
+W4-B36:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B36_monitor.png
+  ziel: w4_monitor
+  raum: w4_bg_empfang_v01.png
+  raster: 4x1
+  breite: 84
+W4-B47:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B47_lampenflackern.png
+  ziel: w4_lampenflackern
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 4x1
+  hoehe: 40
