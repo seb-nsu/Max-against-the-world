@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 17 | 3 | 0 | 0 | 45 | 65 |
-| Welt 1 (W1) | 87 | 0 | 0 | 0 | 1 | 88 |
-| Welt 2 (W2) | 97 | 0 | 0 | 0 | 1 | 98 |
+| Prolog und Finale (PF) | 17 | 3 | 0 | 0 | 47 | 67 |
+| Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
+| Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 127 | 3 | 0 | 1 | 2 | 133 |
+| Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **410** | **6** | **0** | **1** | **137** | **554** |
+| **gesamt** | **410** | **6** | **0** | **1** | **150** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -87,6 +87,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
 | PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
 | PF-G15 | Abspann-Requisiten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-P10 | Max wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| PF-P11 | Pixel wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W1-B01 | Toadi: Rennen | Bewegung | nacht/W1-B01_toadi_rennen.png (+5 weitere) | nein | in main: toadi: walk (3D-Rig) |  |
 | W1-B02 | Toadi: Keuchen | Bewegung | nacht/W1-B02_toadi_keuchen.png | toadi_keuchen | eingebaut, in main (PR #30) |  |
 | W1-B03 | Toadi: Auf Max zeigen | Bewegung | nacht/W1-B03_toadi_zeigen.png | toadi_auf_max_zeigen | eingebaut, in main (PR #30) |  |
@@ -175,6 +177,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W1-B86 | Zauberwald: Eichhörnchen | lebendiger Hintergrund | runde2/ambiente/W1-B86_eichhoernchen.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B87 | Goblin-Bergwerk: Lore rollt | lebendiger Hintergrund | runde2/ambiente/W1-B87_lore.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | nein | nicht eingebaut | Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop |
+| W1-P01 | Pixel niest | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-P02 | Zeldina Thronsaal | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-B89 | Smaugi: Atem | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-B90 | Schwan: Wasserringe | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-B91 | Waldemar: Fußbad blubbert | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-G09 | Requisiten Welt 1 (1×3: Zauberstab, Ring, Kerze) | Gegenstände | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W2-B01 | Sobek, an Land: Kriechen | Bewegung | runde2/W2-B01_sobek_kriechen_a.png | sobek_land_kriechen | eingebaut, in main (PR #30) |  |
 | W2-B02 | Hofkater: Beleidigt weggehen | Bewegung | runde2/W2-B02_hofkater_gehen_a.png | hofkater_weggehen | eingebaut, in main (PR #30) |  |
 | W2-B03 | Schildkröte: Laufen | Bewegung | runde2/W2-B03_schildkroete_laufen_a.png | schildkroete_laufen | eingebaut, in main (PR #30) |  |
@@ -273,6 +281,10 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P59 | Beamter 2 | Figuren-Pose (Posenbogen) | runde2/W2-P59_beamter2.png | beamter_2_stempel_anhauchen | eingebaut, in main (PR #30) |  |
 | W2-P60 | Fächerwedler | Figuren-Pose (Posenbogen) | runde2/W2-P60_faecherwedler.png | faecherwedler_arm_ausschuetteln | eingebaut, in main (PR #30) |  |
 | W2-P61 | Ägypter aus dem Volk | Figuren-Pose (Posenbogen) | runde2/W2-P61_aegypter.png | aegypter_fuss_tippen | eingebaut, in main (PR #30) |  |
+| W2-P62 | Max Kaugummi | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-P63 | Pixel Kletterpartie | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-P64 | Max Landung | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-B38 | Kaugummiblase: Blase | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | WU-B01 | Max: Gehen | Bewegung | fehlt | nein | in main: max: walk |  |
 | WU-B02 | Max: Gehen nach vorn und nach hinten | Bewegung | nacht/WU-B02_max_gehen_hinten.png (+1 weitere) | max_gehen_hinten, max_gehen_vorn | eingebaut, in main (PR #30) |  |
 | WU-B03 | Max: Stehen | Bewegung | fehlt | nein | in main: max: idle |  |
@@ -459,6 +471,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-N03 | Kochbuch (Regel 2) | Nahansicht | welt3/nahansichten/W3-N03_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kochbuch.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N04 | Kritzelei (Regel 3) | Nahansicht | welt3/nahansichten/W3-N04_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kritzelei_kammer_2.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N05 | Morse-Tabelle (Rätsel 13) | Nahansicht | welt3/nahansichten/W3-N05_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/morse_tabelle.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
+| W3-B47 | M.U.T.T.I.: Dampfseufzer | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 
 ## Welt 4
 
