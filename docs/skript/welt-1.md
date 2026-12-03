@@ -1141,6 +1141,7 @@ Gespräch mit Grimmzahn:
 | W1\_BERG\_GRI\_0400 | Grimmzahn | Hausmeister? Mit Schlüsselbund? Eigenem Keller? … Wer bürgt? | misstrauisch |
 | W1\_BERG\_ZEL\_0410 | Zeldina | Ich. Der Turm wird demnächst neu vergeben. Ich hätte gern jemanden, der sich über alles beschwert. Das hält die Mieter wach. |  |
 | W1\_BERG\_GRI\_0420 | Grimmzahn | Angenommen! Streik ausgesetzt! Für mich. Die anderen streiken weiter, aber leiser. | Weg B gewählt; weiter mit 0610 |
+| W1\_BERG\_GRI\_0425 | Grimmzahn | Den Vertrag gib mal her. Ein Hausmeister braucht keinen Tarif. Ein Hausmeister hat einen Schlüsselbund. | Weg B, nur wenn Max den leeren Tarifvertrag noch hat (Weg A angefangen); Max gibt ihn zurück (R5-W1-26) |
 | W1\_BERG\_MAX\_0430 | Max | Bis dann. | Option Grimmzahn, beendet das Gespräch |
 | W1\_BERG\_GRI\_0440 | Grimmzahn | Geh. Der Streik bleibt. Der Streik bleibt immer. Außer, jemand bringt Licht. |  |
 

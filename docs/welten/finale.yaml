@@ -12,6 +12,7 @@ weitere_schalter:
   - ZS1_GEPACKT              # Reisetasche für Welt 2 gepackt (ZS1_DACH 0620), der nächste Dreh wählt Kanal 7
   - TASCHE                   # Wert: Gegenstände der zwei Wahlfächer aus dem letzten Packen (reisen in die nächste Welt mit)
   - FUNDKISTE                # Wert: was in Opas Fundkiste liegt; vor dem ersten Packen nur der Dosenöffner
+  - FUNDKISTE_OBENAUF        # Wert: bis zu drei Reste, die oben auf der Fundkiste liegen (R5-W2-36)
   - EINKAUFSLISTE            # Wert: Zahl der Wünsche Pixels auf Seite 3 des Notizbuchs (1 bis 3 in den Zwischenspielen, 4 in Welt 4)
   - FINALE                   # Finale läuft (Spiel.finale_beginnen); die Regeln in skripte/finale.gd greifen nur dann
   - FI_HEIMKEHR              # Heimkehr-Szene auf dem Dachboden gespielt (FI_DACH)

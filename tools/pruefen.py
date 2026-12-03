@@ -593,7 +593,7 @@ def pruefe_nahansichten(alle):
 
 # Werte, die über die Abschnitte hinweg gelten (Zwischenspiele, Reisetasche, Finale) und deshalb
 # kein Präfix tragen. Neue Namen gehören nicht hierher, sondern bekommen ein Präfix.
-SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "EINKAUFSLISTE", "FINALE"}
+SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "FUNDKISTE_OBENAUF", "EINKAUFSLISTE", "FINALE"}
 
 
 def pruefe_code_schalter(alle):

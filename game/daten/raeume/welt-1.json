@@ -12101,6 +12101,14 @@
         "W1_BERG_GRI_0420"
        ],
        "regie": "Weg B gewählt; weiter mit 0610"
+      },
+      {
+       "zeile": "W1_BERG_GRI_0425",
+       "sprecher": "GRI",
+       "blasen": [
+        "W1_BERG_GRI_0425"
+       ],
+       "regie": "Weg B, nur wenn Max den leeren Tarifvertrag noch hat (Weg A angefangen); Max gibt ihn zurück (R5-W1-26)"
       }
      ],
      "beendet": false,

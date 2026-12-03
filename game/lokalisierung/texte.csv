@@ -2439,6 +2439,7 @@ W1_BERG_MAX_0390,Wie wär's mit einem Posten als Hausmeister im Dunklen Turm?,Ho
 W1_BERG_GRI_0400,Hausmeister? Mit Schlüsselbund? Eigenem Keller? … Wer bürgt?,Caretaker? With a bunch of keys? My own cellar? … Who vouches for you?
 W1_BERG_ZEL_0410,"Ich. Der Turm wird demnächst neu vergeben. Ich hätte gern jemanden, der sich über alles beschwert. Das hält die Mieter wach.",I do. The tower is about to change hands. I'd like someone who complains about everything. It keeps the tenants alert.
 W1_BERG_GRI_0420,"Angenommen! Streik ausgesetzt! Für mich. Die anderen streiken weiter, aber leiser.","Deal! Strike suspended! For me. The others keep striking, just more quietly."
+W1_BERG_GRI_0425,Den Vertrag gib mal her. Ein Hausmeister braucht keinen Tarif. Ein Hausmeister hat einen Schlüsselbund.,Give me that agreement back. A caretaker doesn't need a pay deal. A caretaker has a bunch of keys.
 W1_BERG_MAX_0430,Bis dann.,See you.
 W1_BERG_GRI_0440,"Geh. Der Streik bleibt. Der Streik bleibt immer. Außer, jemand bringt Licht.",Go on. The strike stays. The strike always stays. Unless someone brings light.
 W1_BERG_MAX_0510,"Hier. Ein Trank, der leuchtet. Damit könnt ihr eure Fackeln füllen.",Here. A potion that glows. You can fill your torches with it.
@@ -6988,7 +6989,7 @@ ZS1_DACH_MAX_0420,"Opas Fundkiste. Da kommt alles rein, was nicht in die Tasche 
 ZS1_DACH_MAX_0425,"Ganz unten liegt ein Zauberwürfel, halb gelöst, seit 1982. Opa sagt, das ist ein Langzeitprojekt.","Right at the bottom there's a Rubik's cube, half solved, since 1982. Grandpa says it's a long-term project."
 ZS1_DACH_OPA_0510,"Zwei Wahlfächer, nicht mehr. Die Tasche hat Prinzipien, und die hab ich ihr beigebracht.","Two free pockets, no more. The bag has principles, and I taught it them."
 ZS1_DACH_MAX_0512,Zwei? Ich hab ungefähr ein halbes Mittelalter in den Hosentaschen.,Two? I've got about half the Middle Ages in my pockets.
-ZS1_DACH_OPA_0514,Der Rest kommt in die Fundkiste. Ich werfe nichts weg. Nie.,The rest goes in the lost-and-found box. I never throw anything away. Ever.
+ZS1_DACH_OPA_0514,Der Rest kommt in die Fundkiste. Ich werfe nichts weg.,The rest goes in the lost-and-found box. I never throw anything away.
 ZS1_DACH_PIX_0520,"Der Kochlöffel reist ab jetzt immer mit. Er hat sich das verdient, mehr als manche in diesem Raum.","The wooden spoon travels with us from now on. It has earned it, more than some in this room."
 ZS1_DACH_PIX_0520_2,Und er klebt übrigens noch. Ich habe es mit der Nase geprüft und bereue es.,"And it is still sticky, by the way. I checked with my nose, and I regret it."
 ZS1_DACH_PIX_0530,"Der Thunfisch bleibt. Das ist kein Gepäck, junger Mann, das ist mein Glaube, und über den wird nicht verhandelt.","The tuna stays. That is not luggage, young man, that is my faith, and my faith is not up for negotiation."
@@ -7072,7 +7073,7 @@ ZS2_DACH_MAX_0410,"Opa, warum muss das Korn „fein wie Staub“ sein?","Grandpa
 ZS2_DACH_OPA_0420,"Weil Klumpen alles ruinieren. Alles! Ein einziger Klumpen, und das ganze Werk fällt in sich zusammen!","Because lumps ruin everything. Everything! One single lump, and the whole work collapses!"
 ZS2_DACH_MAX_0430,"Das Werk. Das in sich zusammenfällt. Wenn es Klumpen hat. Opa, hörst du dir eigentlich manchmal selbst zu?","The work. That collapses. If it has lumps. Grandpa, do you ever actually listen to yourself?"
 ZS2_DACH_OPA_0440,"So ist Wissenschaft. Frag nicht weiter, du bringst mich nur durcheinander, und dann wird alles klumpig.","That's science. Stop asking, you're only confusing me, and then everything goes lumpy."
-ZS2_DACH_OPA_0510,"Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg. Nie.",The bag! Two compartments. Whatever doesn't come along goes in the lost-and-found box. I never throw anything away. Never.
+ZS2_DACH_OPA_0510,"Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg.",The bag! Two compartments. Whatever doesn't come along goes in the lost-and-found box. I never throw anything away.
 ZS2_DACH_PIX_0520,"Olivenöl. Für alles, was quietscht, auch für Blechköpfe.","Olive oil. For everything that squeaks, tin heads included."
 ZS2_DACH_PIX_0520_2,"Wo du hinfährst, quietscht vieles. Und manches, was dort quietscht, wäre für ein paar Tropfen sehr dankbar.",A lot of things squeak where you are going. And some of what squeaks there would be very grateful for a few drops.
 ZS2_DACH_PIX_0530,"Eine geflügelte Sandale. Nur eine, die andere ist inzwischen ein Religionsgegenstand.","A winged sandal. Just one, the other is a religious object by now."
