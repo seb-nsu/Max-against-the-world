@@ -52,6 +52,8 @@ func _lauf() -> void:
 		y = float(a[10])  # Fußlinie für Figuren, die vorher nicht im Raum standen
 	S.hinstellen(f, Vector2(x1, y))
 	S.testmodus = false
+	if root.get_node("R").current.has_method("_effekte_setzen"):
+		root.get_node("R").current._effekte_setzen()   # im Testmodus beim Betreten ausgelassen
 	for i in 10:
 		await process_frame
 	_aufnehmen(figur, 12.0)

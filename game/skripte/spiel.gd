@@ -1566,6 +1566,36 @@ func bedingung_text_ok(text: String) -> bool:
 
 #endregion
 
+## Einmaliger Effekt: Bildfolge aus grafik/ambiente/<name>.png (Bilder nebeneinander) mittig über einem Punkt des
+## aktuellen Raums, danach wieder weg (Finale: Sog, Aus dem Bildschirm, Ofenfenster). Im Testmodus nichts.
+func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> void:
+	if testmodus or not is_instance_valid(R.current) or not ResourceLoader.exists("res://grafik/ambiente/%s.png" % name):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/ambiente/%s.png" % name)
+	sp.hframes = bilder
+	sp.position = mitte.round()
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 50
+	R.current.add_child(sp)
+	for i in bilder:
+		if not is_instance_valid(sp):
+			return
+		sp.frame = i
+		await get_tree().create_timer(1.0 / fps).timeout
+	if is_instance_valid(sp):
+		sp.queue_free()
+
+
+## Mitte des Bildschirms am Zapp-O-Mat im aktuellen Raum (Prop-Mitte plus Versatz des Bildschirms im Bild)
+func zapp_bildschirm() -> Vector2:
+	if is_instance_valid(R.current) and R.current.has_method("get_prop"):
+		var z = R.current.get_prop("ZappOMat")
+		if is_instance_valid(z):
+			return z.position + Vector2(5, -1)
+	return Vector2(320, 180)
+
+
 #region Abschnitte #################################################################################
 ## Ende des Prologs: Max wird in den Fernseher gesaugt (Platzhalter-Übergang) und landet in
 ## Welt 1 auf dem Dorfplatz (Ankunft, skript/welt-1.md Abschnitt 1).
@@ -1573,6 +1603,7 @@ func prolog_beenden() -> void:
 	Klang.geraeusch("zappomat_sog")
 	Klang.musik("zappomat")
 	if not testmodus:
+		await effekt_einmal("finale_einsaugen", 8, zapp_bildschirm(), 11.0)   # PF-G05: Sog in den Bildschirm
 		# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
 		_nach_blende = true

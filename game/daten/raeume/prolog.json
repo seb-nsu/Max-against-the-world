@@ -66,6 +66,30 @@
    "licht_nach": {
     "FI_HEIMKEHR": "#bdb0b4"
    },
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_kerzen.png",
+     "bilder": 3,
+     "pos": [
+      304,
+      220
+     ],
+     "fps": 7,
+     "wenn": "F1d",
+     "sonst": "FI_KUCHEN_AN"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_kuchen_angeschnitten.png",
+     "bilder": 1,
+     "pos": [
+      305,
+      253
+     ],
+     "wenn": "FI_KUCHEN_AN"
+    }
+   ],
    "hintergrund_nach": {
     "FI_HEIMKEHR": "res://grafik/hintergruende/w0_bg_wohnzimmer_abend_v01.png",
     "F1d": "res://grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png"
@@ -1223,6 +1247,51 @@
     ]
    },
    "tiefe": 0.85,
+   "effekte": [
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_glimmen.png",
+     "bilder": 4,
+     "pos": [
+      486,
+      257
+     ],
+     "fps": 4,
+     "wenn": "FI_HEIMKEHR",
+     "sonst": "FI_ZELLE_IM_MAUL|F1c"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_loeffel_tuer.png",
+     "pos": [
+      324,
+      243
+     ],
+     "wenn": "F1b",
+     "sonst": "W3_FREUND_0815|F1d"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_loeffel_boden.png",
+     "pos": [
+      340,
+      279
+     ],
+     "wenn": "F1d",
+     "sonst": "W3_FREUND_0815"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_kuchenduft.png",
+     "bilder": 6,
+     "pos": [
+      370,
+      236
+     ],
+     "fps": 6,
+     "wenn": "F1d"
+    }
+   ],
    "figuren": [
     {
      "id": "pixel",

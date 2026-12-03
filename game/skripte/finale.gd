@@ -19,6 +19,7 @@ extends RefCounted
 const OMA_LUKE := Vector2(606, 338)
 const OMA_DACHBODEN := Vector2(578, 318)
 const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
+const OFENFENSTER := Vector2(368, 234)   # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
 const MUTTER_TUER := Vector2(600, 305)
 const MUTTER_PLATZ := Vector2(399, 307)
 const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",
@@ -466,7 +467,12 @@ func _kommt(schalter: String) -> void:
 	if not c is CQFigur or not c.is_inside_tree():
 		return
 	var platz: Vector2 = c.position
+	c.visible = false
+	Spiel.effekt_einmal("finale_aus_dem_bildschirm", 6, Spiel.zapp_bildschirm(), 9.0)   # PF-B16, Figur ab Bild 3
+	if not Spiel.testmodus:
+		await Spiel.get_tree().create_timer(0.25).timeout
 	Spiel.hinstellen(c, ZAPP_VORN)
+	c.visible = true
 	await c.laufen_zu(platz, 70.0)
 
 
@@ -646,6 +652,8 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 			await _szene(["FI_RAET_OPA_0250", "FI_RAET_NAR_0260"])
 			var wahl := await Spiel.auswahl(TASTEN)
 			if wahl >= 0 and wahl < TASTE_FEHL.size():
+				if wahl == 1:   # Programm: im Ofenfenster erscheint kurz ein Nachrichtensprecher aus Teig (PF-B17)
+					Spiel.effekt_einmal("finale_ofenfenster", 3, OFENFENSTER, 2.5)
 				await _szene(TASTE_FEHL[wahl])
 				return true
 			await _sag("FI_RAET_OPA_0270")
@@ -703,9 +711,14 @@ func nach_uebergang_wohnzimmer(_raum, _x) -> bool:
 	if Zustand.ist("FI_WOHN_ANKUNFT"):
 		return false
 	Zustand.setze("FI_WOHN_ANKUNFT")
-	await _szene(["FI_WOHN_NAR_0010", "FI_WOHN_OMA_0020", "FI_WOHN_OPA_0030", "FI_WOHN_OMA_0040",
+	await _szene(["FI_WOHN_NAR_0010", _kuchen_anschneiden, "FI_WOHN_OMA_0020", "FI_WOHN_OPA_0030", "FI_WOHN_OMA_0040",
 		"FI_WOHN_OPA_0050", "FI_WOHN_PIX_0060"])
 	return true
+
+
+## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
+func _kuchen_anschneiden() -> void:
+	Zustand.setze("FI_KUCHEN_AN")
 
 
 func benutzen_oma(_obj, _x) -> bool:

@@ -1,0 +1,92 @@
+"""Finale-Effekte aus den Gemini-Bögen (PF-G05, PF-B16 bis PF-B19) als Bildfolgen für game/grafik/ambiente/.
+
+Die Bögen liegen als eine Reihe gleich breiter Bilder auf Magenta. Je Bild: Magenta weich freistellen (Abstand zur
+Hintergrundfarbe, Lichtschlieren behalten ihren Rand als Halbtransparenz), auf die Zielgröße verkleinern, Farben
+auf 6 Stufen je Kanal runden. B19 (Zündkapsel glimmt) und B20 (Kerzen) sind im Bogen mit Holzbrett bzw. zu groß
+für die Stelle im Raum: das Glimmen wird hier als weicher Lichtfleck gerechnet, die Kerzen setzt
+tools/layout/prolog.yaml als finale_kerzen (Flammen von Hand, je ein bis zwei Pixel).
+
+Aufruf: python3 tools/grafik_finale/effekte.py <ordner mit den PF-Bögen>
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+WURZEL = Path(__file__).resolve().parents[2]
+ZIEL = WURZEL / "game" / "grafik" / "ambiente"
+
+# Quelle, Ziel, Bilder im Bogen, Zielgröße je Bild, nur runde Mitte (Ofenfenster)
+BOEGEN = [
+    ("PF-G05_einsaug_effekt.png", "finale_einsaugen", 8, 96, False),
+    ("PF-B16_aus_dem_bildschirm.png", "finale_aus_dem_bildschirm", 6, 96, False),
+    ("PF-B17_ofenfenster_zappt.png", "finale_ofenfenster", 3, 26, True),
+    ("PF-B18_kuchenduft.png", "finale_kuchenduft", 6, 40, False),
+]
+
+
+def freistellen(a):
+    rgb = a.astype(float)
+    rand = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    bg = np.median(rand, 0)
+    d = np.sqrt(((rgb - bg) ** 2).sum(-1))
+    alpha = np.clip((d - 40) / 80, 0, 1)
+    return rgb, alpha
+
+
+def bild(stueck, groesse, rund):
+    rgb, al = freistellen(stueck)
+    h, w = al.shape
+    s = min(h, w)
+    y0, x0 = (h - s) // 2, (w - s) // 2
+    rgb, al = rgb[y0:y0 + s, x0:x0 + s], al[y0:y0 + s, x0:x0 + s]
+    if rund:   # Ofenfenster: nur den Kreis im Fenster (Rahmen malt der Raum)
+        ys, xs = np.nonzero(al > 0.5)
+        cy, cx = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2
+        r = min(ys.max() - ys.min(), xs.max() - xs.min()) / 2 * 0.72
+        yy, xx = np.mgrid[0:s, 0:s]
+        al = np.where((yy - cy) ** 2 + (xx - cx) ** 2 <= r * r, 1.0, 0.0)
+        y0, x0 = int(cy - r), int(cx - r)
+        n = int(2 * r)
+        rgb, al = rgb[y0:y0 + n, x0:x0 + n], al[y0:y0 + n, x0:x0 + n]
+    else:      # runde Wirbel: zum Rand hin weich ausblenden (die Blitzbilder füllen sonst das ganze Quadrat)
+        n = al.shape[0]
+        yy, xx = np.mgrid[0:n, 0:n]
+        r = np.sqrt((yy - (n - 1) / 2) ** 2 + (xx - (n - 1) / 2) ** 2) / (n / 2)
+        al = al * np.clip((1.0 - r) / 0.55, 0, 1) ** 1.5
+    im = Image.fromarray(np.dstack([rgb, al * 255]).astype(np.uint8), "RGBA")
+    im = im.resize((groesse, groesse), Image.LANCZOS)
+    a = np.asarray(im).astype(float)
+    a[..., :3] = np.round(a[..., :3] / 51) * 51
+    a[..., 3] = np.where(a[..., 3] < 24, 0, a[..., 3])
+    return a.astype(np.uint8)
+
+
+def glimmen():
+    """B19: weicher oranger Lichtfleck 32×12, pulsiert in 4 Bildern."""
+    w, h = 32, 12
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.sqrt(((xx - (w - 1) / 2) / (w / 2)) ** 2 + ((yy - (h - 1) / 2) / (h / 2)) ** 2)
+    bilder = []
+    for stark in (0.35, 0.55, 0.7, 0.5):
+        al = np.clip(1 - d, 0, 1) ** 1.6 * stark * 255
+        rgb = np.zeros((h, w, 3)); rgb[...] = (255, 150, 60)
+        bilder.append(np.dstack([rgb, al]).astype(np.uint8))
+    return np.concatenate(bilder, 1)
+
+
+def main():
+    quelle = Path(sys.argv[1])
+    for datei, ziel, n, groesse, rund in BOEGEN:
+        a = np.asarray(Image.open(quelle / datei).convert("RGB"))
+        b = a.shape[1] // n
+        streifen = np.concatenate([bild(a[:, i * b:(i + 1) * b], groesse, rund) for i in range(n)], 1)
+        Image.fromarray(streifen, "RGBA").save(ZIEL / f"{ziel}.png")
+        print(ziel, n, "Bilder", groesse)
+    Image.fromarray(glimmen(), "RGBA").save(ZIEL / "finale_glimmen.png")
+    print("finale_glimmen 4 Bilder 32x12")
+
+
+if __name__ == "__main__":
+    main()
