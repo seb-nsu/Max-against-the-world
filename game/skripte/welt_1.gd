@@ -56,6 +56,9 @@ static func heimat(sn: String) -> Array:
 
 
 static func figuren_anwenden(raum: PopochiuRoom) -> void:
+	# GD-W1-11: Die Pfote zählt ab der ersten Ziege nicht mehr „null“ (auch für alte Spielstände)
+	if (Zustand.ist("W1_ZIEGE_FOLGT") or Zustand.ist("W1_XXL_GELIEFERT")) and not Zustand.ist("W1_ERSTE_ZIEGE"):
+		Zustand.setze("W1_ERSTE_ZIEGE")
 	var i := 0
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
 		var f := folgt(sn)

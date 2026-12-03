@@ -2158,6 +2158,7 @@ W1_BRUE_MAX_0650,"„Friss mich nicht, mein Bruder ist fetter.“ „Friss mich 
 W1_BRUE_MAX_0650_2,"„Friss mich doch, wenn du dich traust.“ Vorgelesen. Zufrieden?","""Eat me, then, if you dare."" Read out. Happy?"
 W1_BRUE_PIX_0660,"Mäh. Friss mich nicht, mein Bruder ist fetter.","Baa. Do not eat me, my brother is fatter."
 W1_BRUE_PIX_0660_2,"Ich sage das als Katze, und es war trotzdem zutiefst demütigend. Ich habe nicht einmal einen Bruder.","I say this as a cat, and it was still deeply humiliating. I do not even have a brother."
+W1_BRUE_PIX_0670,Ich spreche fließend Ziegisch. Aber was soll ich ihr sagen? Erst muss jemand ihren Text vorlesen.,I speak fluent Goatish. But what am I supposed to tell her? Someone has to read out her lines first.
 W1_BRUE_WAL_0670,Akzeptiert. Mit Vorbehalt. Weiter.,Accepted. With reservations. Next.
 W1_BRUE_PIX_0680,"Mä-mäh, määh mäh.","Ba-baa, baaa baa."
 W1_BRUE_ZIE_0690,MÄH!,BAA!
@@ -2840,13 +2841,18 @@ W1_HINT_PIX_0210_2,"Klingt für mich, als bräuchte der Stab einen guten Grund, 
 W1_HINT_PIX_0220,"In der Taverne gibt es etwas Klebriges. Es blubbert, und ich träume nachts davon.","There is something sticky in the tavern. It bubbles, and I dream about it at night."
 W1_HINT_PIX_0230,"Schmier Käse auf den Löffel. Ich bin ein Kater, kein Lösungsbuch.","Smear cheese on the spoon. I am a tomcat, not a walkthrough."
 W1_HINT_PIX_0310,"Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start.","The troll wants three goats, and we have none. That is, if I may say so, a poor start."
+W1_HINT_PIX_0315,"Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz.","The troll wants three goats, and we no longer have zero. I'm almost proud."
+W1_HINT_PIX_0315_2,"Zähl trotzdem nach. Drei ist mehr, als hier herumsteht.",Count anyway. Three is more than what's standing around here.
 W1_HINT_PIX_0320,"Eine Ziege frisst gerade beim Schmied, eine zweite kann man am Dorfbrett bestellen. Die dritte … bitte nicht.","One goat is eating at the blacksmith's, a second one can be ordered at the village board. The third … please no."
 W1_HINT_PIX_0330,Hol die Schmiede-Ziege.,Fetch the forge goat. Order the second with the form from the village board and give me the goatskin rug from the tavern.
 W1_HINT_PIX_0330_2,Bestell die zweite mit dem Zettel am Dorfbrett und gib mir den Ziegenfell-Vorleger aus der Taverne. Ich hasse alles daran.,I hate everything about this.
 W1_HINT_PIX_0411,Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz.,The troll is a stickler for rules. Read the bridge sign. All of it.
+W1_HINT_PIX_0414,"Der Troll ist ein Paragrafenreiter. Paragraf 1 hast du gelesen, er kennt ihn auswendig. Halt dich dran.","The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it."
 W1_HINT_PIX_0421,"Im Märchen läuft immer erst die Kleine, dann die Mittlere, dann die Große.","In the fairy tale it is always the little one first, then the middle one, then the big one."
 W1_HINT_PIX_0431,"Schick die Ziegen klein, mittel, groß über die Brücke. Ich bin die Kleine. Sag's niemandem.","Send the goats over the bridge little, middle, big. I am the little one. Do not tell anyone."
 W1_HINT_PIX_0412,Die Ziegen müssen ihren Text sagen. Sie sprechen nur Ziegisch. Ich übrigens fließend.,"The goats have to say their lines. They only speak Goatish. I am fluent, by the way."
+W1_HINT_PIX_0415,"Die Ziegen müssen ihren Text sagen. Welchen, steht auf dem Schild, und Ziegen lesen nicht.","The goats have to say their lines. Which ones is on the sign, and goats don't read."
+W1_HINT_PIX_0415_2,Lies ihn vor. Ich spreche übrigens fließend Ziegisch.,"Read it out. I speak fluent Goatish, by the way."
 W1_HINT_PIX_0422,"Lies den Text aus der Satzung vor, ich übersetze. Meistens richtig.","Read out the text from the statutes, I shall translate. Mostly correctly."
 W1_HINT_PIX_0432,"Lies die Satzung vor, dann wechsel zu mir und rede mit den Ziegen. Beim zweiten Mal übersetze ich ordentlich.","Read out the statutes, then switch to me and talk to the goats. The second time I shall translate properly."
 W1_HINT_PIX_0413,"Laut Satzung muss der Troll ins Wasser. Er kann nicht schwimmen. Lies genau, was da steht.",According to the statutes the troll has to go into the water. He cannot swim. Read exactly what it says.

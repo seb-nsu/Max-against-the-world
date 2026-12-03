@@ -1023,6 +1023,7 @@ W1_BRUE_PIX_0640,"I speak fluent Goatish. My grandmother taught me, a stable cat
 W1_BRUE_PIX_0640_2,"Read the text out, I shall translate. Mostly correctly."
 W1_BRUE_PIX_0660,"Baa. Do not eat me, my brother is fatter."
 W1_BRUE_PIX_0660_2,"I say this as a cat, and it was still deeply humiliating. I do not even have a brother."
+W1_BRUE_PIX_0670,"I speak fluent Goatish. But what am I supposed to tell her? Someone has to read out her lines first."
 W1_BRUE_PIX_0680,"Ba-baa, baaa baa."
 W1_BRUE_PIX_0710,"Goatish has dialects. I speak High Goatish, she apparently speaks Smithy Goatish, and one vowel makes all the difference."
 W1_BRUE_PIX_0710_2,"Once more. Slowly, and with less book this time."
@@ -1249,11 +1250,16 @@ W1_HINT_PIX_0210_2,Sounds to me as though the wand needs a good reason to stick 
 W1_HINT_PIX_0220,"There is something sticky in the tavern. It bubbles, and I dream about it at night."
 W1_HINT_PIX_0230,"Smear cheese on the spoon. I am a tomcat, not a walkthrough."
 W1_HINT_PIX_0310,"The troll wants three goats, and we have none. That is, if I may say so, a poor start."
+W1_HINT_PIX_0315,"The troll wants three goats, and we no longer have zero. I'm almost proud."
+W1_HINT_PIX_0315_2,"Count anyway. Three is more than what's standing around here."
 W1_HINT_PIX_0320,"One goat is eating at the blacksmith's, a second one can be ordered at the village board. The third … please no."
 W1_HINT_PIX_0330,Fetch the forge goat. Order the second with the form from the village board and give me the goatskin rug from the tavern.
 W1_HINT_PIX_0330_2,I hate everything about this.
 W1_HINT_PIX_0411,The troll is a stickler for rules. Read the bridge sign. All of it.
+W1_HINT_PIX_0414,"The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it."
 W1_HINT_PIX_0412,"The goats have to say their lines. They only speak Goatish. I am fluent, by the way."
+W1_HINT_PIX_0415,"The goats have to say their lines. Which ones is on the sign, and goats don't read."
+W1_HINT_PIX_0415_2,"Read it out. I speak fluent Goatish, by the way."
 W1_HINT_PIX_0413,According to the statutes the troll has to go into the water. He cannot swim. Read exactly what it says.
 W1_HINT_PIX_0421,"In the fairy tale it is always the little one first, then the middle one, then the big one."
 W1_HINT_PIX_0422,"Read out the text from the statutes, I shall translate. Mostly correctly."

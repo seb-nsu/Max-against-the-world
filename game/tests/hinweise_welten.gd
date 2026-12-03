@@ -78,6 +78,19 @@ func _durchlauf() -> void:
 	Z.setze("W3_TABELLE_BEKANNT")
 	_pruefe(H._zeile(r13, 1) == "W3_HINT_PIX_1410", "Welt 3, R13 mit Wissen um die Tabelle: Stufe 1 wie bisher")
 	Z.setze("W3_TABELLE_BEKANNT", false)
+	# GD-W1-11, R5-W1-03, GD-W1-12: Trollbrücke, Stufe 1 je nach Stand
+	Z.abschnitt = "welt-1"
+	var paare := [["R3", "W1_ERSTE_ZIEGE", "W1_HINT_PIX_0310", "W1_HINT_PIX_0315"],
+		["R4a", "W1_SATZUNG_GELESEN", "W1_HINT_PIX_0411", "W1_HINT_PIX_0414"],
+		["R4b", "W1_SATZUNG_VORGELESEN", "W1_HINT_PIX_0415", "W1_HINT_PIX_0412"]]
+	for p in paare:
+		var d: Dictionary = H._schritt(p[0])
+		var ohne: String = H._zeile(d, 1)
+		Z.setze(p[1])
+		var mit: String = H._zeile(d, 1)
+		Z.setze(p[1], false)
+		_pruefe(ohne == p[2] and mit == p[3], "Welt 1, %s Stufe 1: %s / %s" % [p[0], ohne, mit])
+	Z.abschnitt = abschnitt_vorher
 	Z.abschnitt = abschnitt_vorher
 
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.

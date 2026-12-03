@@ -93,6 +93,12 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 				await Spiel.hingehen(figur)
 				await _uebersetzen(sn)
 				return true
+			# GD-W1-12: Ziege ansprechen, bevor Max ihren Text vorgelesen hat
+			if sn in ["SchmiedeZiege", "XxlZiege"] and not Zustand.ist("W1_SATZUNG_VORGELESEN") \
+					and not Zustand.geloest("R4b"):
+				await Spiel.hingehen(figur)
+				await Spiel.sagen("PIX", "W1_BRUE_PIX_0670")
+				return true
 			return false
 		var ziege := sn in ["SchmiedeZiege", "XxlZiege"] or (sn == "Pixel" and Zustand.ist("W1_PIXEL_IM_FELL"))
 		if ziege and not Zustand.geloest("R4a"):

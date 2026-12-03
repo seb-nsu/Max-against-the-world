@@ -509,6 +509,11 @@ func _welt_1() -> void:
 	await _c().get_character("XxlZiege").on_click()
 	_pruefe(Z.geloest("R4a") and _gesagt("W1_BRUE_PIX_0640"), "R4a gelöst (0530, 0610–0640)")
 
+	# GD-W1-12: Pixel spricht eine Ziege an, bevor vorgelesen ist
+	_pruefe(S.figur_wechseln() and S.ist_pixel(), "Wechsel zu Pixel vor dem Vorlesen")
+	await _c().get_character("SchmiedeZiege").on_click()
+	_pruefe(_gesagt("W1_BRUE_PIX_0670") and not _gesagt("W1_BRUE_PIX_0680"), "Pixel vor dem Vorlesen: erst den Text (0670)")
+	_pruefe(S.figur_wechseln() and not S.ist_pixel(), "Wechsel zurück zu Max vor dem Vorlesen")
 	# R4b: vorlesen, Pixel übersetzt
 	await _hotspot("Schild").on_click()
 	_pruefe(Z.ist("W1_SATZUNG_VORGELESEN") and _gesagt("W1_BRUE_WAL_0670"), "Satzung vorgelesen (0650–0670)")

@@ -778,6 +778,7 @@ Rätsel 4b, Ziegisch: Max liest den Text aus der Satzung vor (Benutzen: Schild),
 | W1\_BRUE\_PIX\_0640 | Pixel | Ich spreche fließend Ziegisch. Das hat mir meine Großmutter beigebracht, eine Stallkatze von hohem Rang. // Lies den Text vor, ich übersetze. Meistens richtig. | Hinweis R4b |
 | W1\_BRUE\_MAX\_0650 | Max |  „Friss mich nicht, mein Bruder ist fetter.“ „Friss mich nicht, mein Bruder ist noch fetter.“ // „Friss mich doch, wenn du dich traust.“ Vorgelesen. Zufrieden?  | Benutzen: Schild, Vorlesen; schaltet Pixels Übersetzung frei |
 | W1\_BRUE\_PIX\_0660 | Pixel | Mäh. Friss mich nicht, mein Bruder ist fetter. // Ich sage das als Katze, und es war trotzdem zutiefst demütigend. Ich habe nicht einmal einen Bruder. | Pixel-Ziege spricht ihren Satz selbst |
+| W1\_BRUE\_PIX\_0670 | Pixel | Ich spreche fließend Ziegisch. Aber was soll ich ihr sagen? Erst muss jemand ihren Text vorlesen. | Pixel spricht eine Ziege an, bevor Max den Text vorgelesen hat (room_trollbruecke.gd) |
 | W1\_BRUE\_WAL\_0670 | Waldemar | Akzeptiert. Mit Vorbehalt. Weiter. | nach 0660 |
 | W1\_BRUE\_PIX\_0680 | Pixel | Mä-mäh, määh mäh. | Pixel redet mit Schmiede-Ziege, erster Versuch |
 | W1\_BRUE\_ZIE\_0690 | Schmiede-Ziege | MÄH! | stürmt auf Waldemar zu, beißt ins Regelbuch |
@@ -1536,13 +1537,16 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0210 | Pixel | Der Stabmacher sagt, der Stab wählt den Zauberer. // Klingt für mich, als bräuchte der Stab einen guten Grund, an dir hängen zu bleiben. Einen klebrigen Grund. | R2, Stufe 1 |
 | W1\_HINT\_PIX\_0220 | Pixel | In der Taverne gibt es etwas Klebriges. Es blubbert, und ich träume nachts davon. | R2, Stufe 2 |
 | W1\_HINT\_PIX\_0230 | Pixel | Schmier Käse auf den Löffel. Ich bin ein Kater, kein Lösungsbuch. | R2, Stufe 3 |
-| W1\_HINT\_PIX\_0310 | Pixel | Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start. | R3, Stufe 1 |
+| W1\_HINT\_PIX\_0310 | Pixel | Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start. | R3, Stufe 1; ohne W1\_ERSTE\_ZIEGE |
+| W1\_HINT\_PIX\_0315 | Pixel | Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz. // Zähl trotzdem nach. Drei ist mehr, als hier herumsteht. | R3, Stufe 1; nur W1\_ERSTE\_ZIEGE |
 | W1\_HINT\_PIX\_0320 | Pixel | Eine Ziege frisst gerade beim Schmied, eine zweite kann man am Dorfbrett bestellen. Die dritte … bitte nicht. | R3, Stufe 2 |
 | W1\_HINT\_PIX\_0330 | Pixel |  Hol die Schmiede-Ziege. // Bestell die zweite mit dem Zettel am Dorfbrett und gib mir den Ziegenfell-Vorleger aus der Taverne. Ich hasse alles daran.  | R3, Stufe 3 |
-| W1\_HINT\_PIX\_0411 | Pixel | Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz. | R4a, Stufe 1 |
+| W1\_HINT\_PIX\_0411 | Pixel | Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz. | R4a, Stufe 1; ohne W1\_SATZUNG\_GELESEN |
+| W1\_HINT\_PIX\_0414 | Pixel | Der Troll ist ein Paragrafenreiter. Paragraf 1 hast du gelesen, er kennt ihn auswendig. Halt dich dran. | R4a, Stufe 1; nur W1\_SATZUNG\_GELESEN |
 | W1\_HINT\_PIX\_0421 | Pixel | Im Märchen läuft immer erst die Kleine, dann die Mittlere, dann die Große. | R4a, Stufe 2 |
 | W1\_HINT\_PIX\_0431 | Pixel | Schick die Ziegen klein, mittel, groß über die Brücke. Ich bin die Kleine. Sag's niemandem. | R4a, Stufe 3 |
-| W1\_HINT\_PIX\_0412 | Pixel | Die Ziegen müssen ihren Text sagen. Sie sprechen nur Ziegisch. Ich übrigens fließend. | R4b, Stufe 1 |
+| W1\_HINT\_PIX\_0412 | Pixel | Die Ziegen müssen ihren Text sagen. Sie sprechen nur Ziegisch. Ich übrigens fließend. | R4b, Stufe 1; nur W1\_SATZUNG\_VORGELESEN |
+| W1\_HINT\_PIX\_0415 | Pixel | Die Ziegen müssen ihren Text sagen. Welchen, steht auf dem Schild, und Ziegen lesen nicht. // Lies ihn vor. Ich spreche übrigens fließend Ziegisch. | R4b, Stufe 1; ohne W1\_SATZUNG\_VORGELESEN |
 | W1\_HINT\_PIX\_0422 | Pixel | Lies den Text aus der Satzung vor, ich übersetze. Meistens richtig. | R4b, Stufe 2 |
 | W1\_HINT\_PIX\_0432 | Pixel | Lies die Satzung vor, dann wechsel zu mir und rede mit den Ziegen. Beim zweiten Mal übersetze ich ordentlich. | R4b, Stufe 3 |
 | W1\_HINT\_PIX\_0413 | Pixel | Laut Satzung muss der Troll ins Wasser. Er kann nicht schwimmen. Lies genau, was da steht. | R4c, Stufe 1 |

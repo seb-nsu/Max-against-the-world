@@ -12,6 +12,7 @@ func _on_right_click() -> void:
 	if Spiel.ist_pixel():
 		return
 	await Spiel.nahansicht_zeigen("maerchen_satzung")
+	Zustand.setze("W1_SATZUNG_GELESEN")   # Pfote R4a Stufe 1 (R5-W1-03)
 	if neu:
 		await Spiel.szene([
 			Spiel.z("WAL", "W1_BRUE_WAL_0040"),

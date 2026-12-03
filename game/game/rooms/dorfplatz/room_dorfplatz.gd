@@ -286,6 +286,7 @@ func _lieferung_los() -> void:
 	Spiel.figur_hier("Rotkaeppchen", true, rechts)
 	Spiel.figur_hier("XxlZiege", true, rechts + Vector2(ZIEGE_ABSTAND.x, ZIEGE_ABSTAND.y))
 	Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
+	Zustand.setze("W1_ERSTE_ZIEGE")
 	if Spiel.testmodus or E.cutscene_skipped:
 		_lieferung_stellen()
 		return
