@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 49 | 4 | 0 | 0 | 14 | 67 |
+| Prolog und Finale (PF) | 50 | 4 | 0 | 0 | 13 | 67 |
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **457** | **8** | **0** | **1** | **101** | **567** |
+| **gesamt** | **458** | **8** | **0** | **1** | **100** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -81,7 +81,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G07 | Kalenderkreis | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | direkt in die Lichtfassungen gemalt (tools/grafik_finale/kalender.py): ab ZS2 doppelt, ab ZS3 mit Ausrufezeichen; Gemini-Bogen passte nicht zum gemalten Kalender |
 | PF-G08 | Dachlampe | Gegenstände | – | – | abgedeckt durch andere Grafik (Lampe per tools/stimmung.py --lampe) |  |
 | PF-G09 | Fundkiste | Gegenstände | quellen_031220/finale/PF-G09_fundkiste.png | – | abgedeckt durch andere Grafik (Kiste voll ins Bild gemalt, Reste liegen obenauf als Inventarbilder, room_dachboden.gd `_fundkiste_obenauf`) |  |
-| PF-G10 | Werbeblock | Gegenstände | – | – | nicht eingebaut | drei Bilder, Prompts in /mnt/project-files/textdurchgang/werbeblock-prompts.md (AP-09) |
+| PF-G10 | Werbeblock | Gegenstände | quellen_031220/werbeblock/pf_g10_milch, _kuh, _preisschild | game/grafik/werbeblock (tools/grafik_finale/werbeblock.sh) | eingebaut (PR #55) | Spiel.werbeblock_zeigen(): je 1,6 s hinter der geschlossenen Blende, in jedem Zwischenspiel und vor dem Finale |
 | PF-G11 | Lukenriegel | Gegenstände | quellen_031220/finale/PF-G11_lukenriegel.png | finale_lukenlampe | eingebaut, auf Zweig (PR #55) | Riegel ist in beide Finale-Hintergründe gemalt (zu, offen); die Lampe blinkt bis F1d (tools/grafik_finale/effekte.py) |
 | PF-G12 | Lukenklappe offen | Gegenstände | quellen_031220/finale/PF-G12_lukenklappe_offen.png | – | nicht eingebaut | Bogen zeigt die Klappe von vorn, im Raum liegt sie flach im Boden; braucht eine Gemini-Bildbearbeitung des Finale-Hintergrunds (PC-Sitzung) |
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | aus dem Inventarbild verkleinert (tools/grafik_finale/loeffel.py): in der Ofentür, nach der Auflösung in der Teigpfütze |

@@ -1697,6 +1697,7 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
 		_nach_blende = true
+		await werbeblock_zeigen()
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1709,15 +1710,51 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	_nach_blende = false
 
 
+## Werbeblock (PF-G10): „Fünf Sekunden Werbung, und schon bist du wieder hier“ (P0_DACH_OPA_1140).
+## Milchglas, Kuh, Preisschild bildschirmfüllend hinter der geschlossenen Blende, dazwischen ein kurzer
+## Bildsprung mit Weiß (bei „Flackern reduzieren“ als weiche Blende). Bilder: tools/grafik_finale/werbeblock.sh.
+const WERBEBLOCK := ["res://grafik/werbeblock/pf_g10_milch.png", "res://grafik/werbeblock/pf_g10_kuh.png",
+	"res://grafik/werbeblock/pf_g10_preisschild.png"]
+
+
+func werbeblock_zeigen() -> void:
+	var ebene := CanvasLayer.new()
+	ebene.layer = 200
+	get_tree().root.add_child(ebene)
+	var bild := TextureRect.new()
+	bild.size = Vector2(640, 360)
+	bild.stretch_mode = TextureRect.STRETCH_SCALE
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ebene.add_child(bild)
+	var blitz := ColorRect.new()
+	blitz.size = Vector2(640, 360)
+	blitz.color = Color(1, 1, 1, 0)
+	ebene.add_child(blitz)
+	var hart := CQEffekte.flackern_erlaubt()
+	for pfad in WERBEBLOCK:
+		bild.texture = load(pfad)
+		blitz.color.a = 1.0
+		var tw := create_tween()
+		tw.tween_property(blitz, "color:a", 0.0, 0.08 if hart else 0.3)
+		await get_tree().create_timer(1.6).timeout
+	var aus := create_tween()
+	aus.tween_property(bild, "modulate", Color.BLACK, 0.25)
+	await aus.finished
+	ebene.queue_free()
+
+
 ## Finale nach Welt 4 (skript/zwischenspiele-und-finale.md, Abschnitt 4): zurück auf den
 ## Dachboden wie im Zwischenspiel, aber ohne Wert ZWISCHENSPIEL und mit Schalter FINALE; die
 ## Regeln stehen in skripte/finale.gd. Das Inventar bleibt (die Goldene Fernbedienung gibt Max in
 ## der Heimkehr-Szene ab).
 func finale_beginnen() -> void:
 	Klang.jingle("welt_geschafft")
+	Klang.geraeusch("werbeblock_start")
+	Klang.musik("werbeblock")
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
 		_nach_blende = true
+		await werbeblock_zeigen()
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
