@@ -47,7 +47,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_FAE\_0330 | Fährmann | Moment. Vor wem verneigt er sich da gerade? | sieht zu Pixel |
 | W2\_NIL\_MAX\_0340 | Max | Warum steht die Pyramide auf dem Kopf? | Option Fährmann |
 | W2\_NIL\_FAE\_0350 | Fährmann | Wegen dem Bauplan. Jemand hat ihn falsch herum hingelegt, und seit dreißig Jahren streiten sie sich, wer. |  |
-| W2\_NIL\_MAX\_1030 | Max | Und wer hat ihn falsch herum gehalten? |  |
+| W2\_NIL\_MAX\_1030 | Max | Und wer hat ihn falsch herum hingelegt? |  |
 | W2\_NIL\_FAE\_1040 | Fährmann | Das ist ja der Streit. Die Pyramide steht derweil da und hält still. Sie ist hier die Einzige mit Geduld. |  |
 | W2\_NIL\_PIX\_1050 | Pixel | Ich würde mich auch auf den Kopf stellen, wenn mich dreißig Jahre lang alle anstarren. // Ich würde mich danach allerdings hinlegen. Auf etwas Weiches. Und mich nie wieder bewegen. |  |
 | W2\_NIL\_MAX\_0360 | Max | Dann warte ich halt. | Option Fährmann, beendet das Gespräch |
@@ -65,7 +65,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0480 | Max | Das Handy als Pfand? Das ist mein letzter Beweis, dass es mich gibt. | Handy auf Fährmann |
 | W2\_NIL\_FAE\_0490 | Fährmann | Eine leere Dose. Die glänzt zwar wie Silber, ist aber keins. Ich bin alt, Junge, aber nicht blind. | Thunfischdose auf Fährmann |
 | W2\_NIL\_PIX\_0500 | Pixel | Die Dose bleibt bei mir. Sie hat für mich einen großen Erinnerungswert. // Sie erinnert mich nämlich an Thunfisch, und an Thunfisch erinnere ich mich gern und oft. | nach 0490 |
-| W2\_NIL\_MAX\_0510 | Max | Dem Krokodil den Kugelschreiber geben? Es hat keine Hände, nur ziemlich viele Meinungen. | Kugelschreiber auf Sobek |
+| W2\_NIL\_MAX\_0510 | Max | Dem Krokodil den Kugelschreiber geben? Es hat keine Hände. Und unterschreiben will es hier sowieso nichts. | Kugelschreiber auf Sobek |
 
 ## 3. Nil-Delta: Ansehen und Umgebung
 
@@ -131,7 +131,7 @@ Fahrt zwischen den Anlegestellen. Die Flusskarte zeigt Ägypten, Olympia und Syr
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W2\_FAHR\_MAX\_0010 | Max | Drei Haltestellen, eine Linie, kein Umsteigen. Ehrlich, das ist der beste Nahverkehr, den ich je gesehen habe. | Ansehen: Flusskarte |
+| W2\_FAHR\_MAX\_0010 | Max | Drei Haltestellen, eine Linie, kein Umsteigen. Das krieg sogar ich ohne App hin. | Ansehen: Flusskarte |
 | W2\_FAHR\_MAX\_0015 | Max | Ägypten, Olympia, Syrakus. Die Linie heißt bestimmt „Zeitreise-Express“. Oder ganz langweilig „Linie 1“. | Ansehen: Flusskarte, zweites Mal |
 | W2\_FAHR\_PIX\_0020 | Pixel | Flussaufwärts wird alles jünger, sagt die Karte. Ich bleibe trotzdem genau so, wie ich bin. // Man verbessert nichts, was bereits vollkommen ist. Das gilt für Thunfisch und für mich. | Flusskarte, erstes Öffnen |
 | W2\_FAHR\_FAE\_0030 | Fährmann | Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel. | jede Abfahrt |
@@ -177,7 +177,7 @@ Zwei Durchgangsräume, kein Rätsel. Am Hafen von Syrakus liegt der Tintenfisch 
 | W2\_STOL\_MAX\_0045 | Max | Der Sand läuft hier gemütlicher. Griechischer Sand hat offenbar keine Termine. | Ansehen: Sanduhr Olympia, zweites Mal |
 | W2\_STOL\_MAX\_0050 | Max | Dieselbe Tafel wie in Ägypten, mit denselben drei Zeilen. Der Fluss wiederholt sich gern. | Ansehen: Tafel Olympia |
 | W2\_STOL\_MAX\_0055 | Max | Ich hab Wort für Wort verglichen. Alles gleich, bis auf einen Kaffeefleck und eine Kritzelei darunter: „Hermes war hier. // Schneller als du.“ Typisch Götter. | Ansehen: Tafel Olympia, zweites Mal |
-| W2\_STOL\_MAX\_0060 | Max | Ein Steinweg den Hügel hoch zu weißen Säulen. Da oben brüllt jemand, also ist das entweder Sport oder Politik. | Ansehen: Weg zur Agora |
+| W2\_STOL\_MAX\_0060 | Max | Ein Steinweg den Hügel hoch zu weißen Säulen. Da oben brüllt jemand. Das wird Sport sein. Oder schon wieder Politik. | Ansehen: Weg zur Agora |
 | W2\_STOL\_MAX\_0065 | Max | Der Hügel ist steil. Wer da hochrennt, kommt oben entweder als Held an oder als Pfütze, und ich tippe bei mir auf Pfütze. | Ansehen: Weg zur Agora, zweites Mal |
 | W2\_HAFS\_MAX\_0010 | Max | Ein Hafen, dahinter das Meer, und dahinter kommt einfach gar nichts mehr. Hier hört die Zeit auf. | Ansehen: Meer |
 | W2\_HAFS\_PIX\_0020 | Pixel | Hier ist Sendeschluss, und du weißt nicht einmal, was das ist. // Früher kam nachts ein Testbild, und dann war Ruhe. // Eine zivilisierte Zeit. Ich vermisse sie jeden Abend gegen elf. | Ansehen: Meer, zweites Mal |

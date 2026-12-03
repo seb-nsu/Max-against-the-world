@@ -601,3 +601,11 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
 - **Klassen, die Testskripte laden, nicht über Autoload-Namen gehen lassen.** `CQSaveLoad` mit `Spiel.…` brach in `-s`-Skripten mit „Identifier not found: Spiel“; über `root.get_node_or_null("Spiel")` geht es.
 - **Auswahllisten mit Lösung:** `Spiel.auswahl_gemischt()` mischt je Sitzung fest (nie in Ausgangsreihenfolge) und gibt den Index der Ausgangsliste zurück; Tests mit `vorgabe_auswahl` bleiben gültig.
 - **Godot läuft auch in der Cloud:** Godot 4.7.2 von GitHub laden, `--import`, dann Tests headless und Bildschirmfotos mit `xvfb-run … --rendering-driver opengl3`. `CQ_FENSTER=aus` hält Werkzeug-Fenster vom Bildschirm fern.
+
+## Textrunden: Humanizer wirklich laufen lassen und Verluste vorher nennen (AP-21, 03.12.)
+
+- Textvorschläge nur „nach den Humanizer-Regeln“ zu schreiben reicht nicht. Sebastian will den Skill tatsächlich aufgerufen sehen, auch zum Erzeugen von Varianten, nicht nur zum Prüfen.
+- Jede neue Zeile gegen die alte lesen und vor dem Zeigen nennen, was dünner wird. Beim Ausdünnen von Bauplänen gehen sonst kleine Pointen mit: Selbstironie („Oder gerade erfunden“), Wortspiele, die an einem gestrichenen Wort hängen („Schweinsleder“ zu „im Griff“), Seitenhiebe („hat nichts zu sagen“).
+- Vor jeder Textrunde die Fundzeilen aus `game/lokalisierung/texte.csv` ziehen, nicht aus dem Review. Seit dem Review waren einzelne Zeilen schon geändert (`W1_BRUE_WAL_1230`, `W1_TAV_PIX_0390`, „Mouldword“).
+- Bei Rätseltexten gegen den Bildauftrag prüfen (`docs/grafik/welt-N.md`). So ließ sich die Etiketten-Frage aus dem 14.11. sofort klären: Die Flaschen haben laut Auftrag keine Etiketten.
+- Die vielen Änderungen am besten als Liste „Schlüssel je Blase → DE, EN“ in einem Skript eintragen. Beim Zurückschreiben von `ui.csv` mit `csv.writer` ändert sich sonst die Anführung einzelner Zeilen; das vor dem Commit im Diff prüfen.
