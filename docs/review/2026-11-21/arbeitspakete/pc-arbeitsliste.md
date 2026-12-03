@@ -60,3 +60,15 @@ Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der 
 ## Ohne PC erledigt am 3.12. (Tag)
 
 Siehe die „Umsetzung“-Abschnitte in AP-05, AP-11 und AP-12.
+
+## Budget-Abgleich (3.12., 08:50)
+
+Annahme: bis zu zwei Versuche je Bild oder Clip (Lessons: Schätzung mit Bandbreite), Gemini-Bild real etwa 0,07 $.
+
+| Bereich | Menge | Bedarf | Freigabe | reicht? |
+| --- | --- | --- | --- | --- |
+| AP-06 Meshy (Zeilen 1–4) | etwa 20 Clips + 1 Rig | 56–78 Credits, mit Wiederholung bis etwa 155 | 180 Credits | ja |
+| AP-07 Meshy (Zeilen 5–9) | etwa 8 Clips | 21–46 Credits, mit Wiederholung bis etwa 90 | keine | nein, Freigabe fehlt |
+| Gemini AP-09, AP-13, AP-14 | 4 + 16 + etwa 4 Bilder | 1,70 $, mit Wiederholung bis etwa 3,40 $ | 3 $ | knapp |
+| Gemini AP-08, AP-10, AP-11 | 18 + 1 + 2 Bilder | 1,50 $, mit Wiederholung bis etwa 2,90 $ | keine | nein, Freigabe fehlt |
+| AP-15 bis AP-25, AP-02 Rest | Code, Text, Aseprite | 0 € | – | ja |
