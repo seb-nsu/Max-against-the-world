@@ -32,6 +32,21 @@ const WACKELN := {
 	"FI_RAET_NAR_0350": [1.5, 0.4],   # die Ofentür fliegt auf
 }
 
+## Einmal-Effekte, die an einer Skriptzeile hängen (Spiel.sagen): Zeilen-ID → [Streifen unter
+## grafik/ambiente, Bilder, Ort, Bilder je Sekunde]. Ort ist die Mitte im Raum (Vector2) oder
+## [Kürzel, dx, dy] vom Fußpunkt dieser Figur aus. Bögen: tools/ambiente.yaml (W4-B…).
+const BILDER := {
+	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],     # W4-B20: die Keksdose zerspringt
+	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],       # W4-B28: die Ketten fallen
+	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],       # W4-B29: Amboss auf Pixel
+	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],      # W4-B29: neben Werbepause
+	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],    # W4-B35: grüne Schwaden
+	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],      # W4-B32: SPLASH im Bottich
+	"W4_STUD_NAR_0280": ["w4_stumm", 4, Vector2(320, 80), 5.0],        # W4-B44: Stille
+	"W4_STUD_NAR_0330": ["w4_quote", 6, Vector2(532, 238), 2.5],       # W4-B39: die Quote fällt
+	"W4_STUD_NAR_0360": ["w4_wrrumm", 4, Vector2(320, 140), 6.0],      # W4-B48: WRRUMM
+}
+
 ## Schriften des Spiels und die Zeichen, die ihnen fehlen (tools/symbolschrift.py baut die Datei)
 const SCHRIFTEN := ["res://schriften/nunito-extrabold.ttf", "res://schriften/pixelify-sans.ttf"]
 const SYMBOLSCHRIFT := "res://schriften/symbole.ttf"
@@ -53,6 +68,20 @@ static func wackeln(staerke := 1.0, dauer := 0.5) -> bool:
 		return false
 	E.camera.shake_bg(staerke, dauer)
 	return true
+
+
+## Einmal-Effekt zu einer Skriptzeile (Tabelle BILDER; Spiel.sagen ruft das zu Beginn jeder Zeile).
+static func zeilen_bild(zeile: String) -> void:
+	if not BILDER.has(zeile):
+		return
+	var e: Array = BILDER[zeile]
+	var ort = e[2]
+	if ort is Array:
+		var c = Spiel.figur(ort[0])
+		if not is_instance_valid(c) or not c.is_inside_tree():
+			return
+		ort = c.position + Vector2(ort[1], ort[2])
+	Spiel.effekt_einmal(e[0], e[1], ort, e[3])
 
 
 ## Wackeln zu einer Skriptzeile (Spiel.sagen ruft das zu Beginn jeder Zeile).

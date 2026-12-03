@@ -266,6 +266,7 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
+	CQEffekte.zeilen_bild(zeile)
 	await CQGestenEinsatz.zeile(zeile)
 	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
 	for b in blasen(zeile):

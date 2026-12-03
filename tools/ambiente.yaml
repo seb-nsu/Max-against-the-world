@@ -464,3 +464,58 @@ W4-B47:
   raum: w4_bg_spukhaus_keller_v01.png
   raster: 4x1
   hoehe: 40
+W4-B20:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B20_keksdose.png
+  ziel: w4_keksdose
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 60
+W4-B28:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B28_ketten.png
+  ziel: w4_ketten
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 6x1
+  anker: zelle
+  breite: 84
+W4-B29:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B29_amboss.png
+  ziel: w4_amboss
+  raum: w4_bg_kapitolis_v01.png
+  raster: 7x1
+  anker: zelle
+  hoehe: 150
+W4-B32:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B32_deckel.png
+  ziel: w4_deckel
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 6x1
+  breite: 106
+  anker: zelle
+W4-B35:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B35_stinkwolke.png
+  ziel: w4_stinkwolke
+  raum: w4_bg_werbespot_set_v01.png
+  raster: 6x1
+  anker: mitte
+  breite: 70
+W4-B39:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B39_quote.png
+  ziel: w4_quote
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 6x1
+  hoehe: 136
+W4-B44:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B44_stumm.png
+  ziel: w4_stumm
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 4x1
+  anker: mitte
+  breite: 60
+W4-B48:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B48_wrrumm.png
+  ziel: w4_wrrumm
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 4x1
+  anker: mitte
+  breite: 90
