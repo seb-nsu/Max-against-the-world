@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Mischen, PR #54 offen); Rest braucht Texte und Rätselumbau |
+| **Status** | erledigt bis auf R5-W2-33 (d) (03.12., Branch claude/project-thread-rtrufp) |
 | **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 (Entscheidung Sebastian) |
@@ -52,6 +52,17 @@ An sechs Stellen steht die Lösung im Auswahlmenü, an vier davon in Lösungsrei
   Paraden-Plan (R5-W2-50), Kabel (R5-W3-04) und den drei Regeln (R5-W3-05).
 - **Steckbrief auf die Maklerin** löst R9 wie Option 0470 (R5-W1-42, eigentlich AP-18), Test in `prolog_durchlauf.gd`.
 - Offen: Fehlversuche mit eigener Zeile und erzwungene Schritte (Texte, Rätselabläufe).
+
+## Umsetzung Teil 2 (03.12., Empfehlungen von Sebastian bestätigt)
+
+- Leerer Krug: eigene Zeile W1_HOGG_MAX_0525, kein falscher Erfolg (R5-W1-20).
+- Maklerin: nach falscher Antwort bleibt das Menü offen (R5-W1-25).
+- Kaugummi wirkt im Duell auch auf Hofkater, Pixel, Max, Ramses und das Pixel-Feld; Pfote Stufe 3 nennt die Bedienung (GD-W2-08).
+- Sphinx: Bausteine gemischt mit „Doch nicht“, Zeile 0375 für einen fehlenden Baustein, Pixels Zeile je Lösungswort (0530/0532/0534), Rätsel-Option nach R8 weg (R5-W2-11).
+- Steinmetz fragt ohne Entwurf nach (0032/0034), Pfote nimmt Schritte im eigenen Raum zuerst, Max geht zu den Fächerwedlern (R5-W2-33 a–c). Offen: (d) Hand beim Raumwechsel, Ursache unklar.
+- Pastille auf Max oder Automat wird geschluckt; Pfote Stufe 3 nennt die Bedienung (GD-W3-04).
+- Kammer 1: Code-Sicht erst nach Bernds Vorstellung, der Tausch macht Max nur schwer, gelöst auf dem Schalter, danach Zeile 0325 (R5-W3-07, R5-W3-14).
+- Rätsel 13 mit Max in der Simulation: ohne W3_PIEP_MAX_0140 (R5-W3-13).
 
 ## Zulieferungen
 

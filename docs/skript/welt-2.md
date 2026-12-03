@@ -514,6 +514,7 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_SPH\_0350 | Sphinx | Ein Kugelschreiber wird alle. Dann wirft man ihn weg, oder man kritzelt wie wild, bis er doch wieder geht. | Kugelschreiber plus Kaugummi-Baustein 1 |
 | W2\_SPHX\_SPH\_0360 | Sphinx | Ein Kugelschreiber klebt nicht unter dem Tisch. Er liegt darunter. Immer. | Kugelschreiber plus Kaugummi-Baustein 2 |
 | W2\_SPHX\_SPH\_0370 | Sphinx | Aus einem Kugelschreiber macht man keine Sonne. Man malt höchstens eine damit, auf Papier. | Kugelschreiber plus Kaugummi-Baustein 3 |
+| W2\_SPHX\_SPH\_0375 | Sphinx | Zwei davon passen. Für den dritten schau dir dein Wunderding noch einmal genauer an. | zwei Bausteine passen, der dritte ist noch nicht gesammelt (R5-W2-11) |
 | W2\_SPHX\_SPH\_0380 | Sphinx | Ein Handy wird alle. Du hast es selbst gesagt: drei Prozent. | Handy plus Kaugummi-Baustein 1 |
 | W2\_SPHX\_SPH\_0390 | Sphinx | Ein Handy klebt nicht unter dem Tisch. Es liegt auf dem Tisch, und alle starren drauf. | Handy plus Kaugummi-Baustein 2 |
 | W2\_SPHX\_SPH\_0400 | Sphinx | Aus einem Handy macht man keine Sonne. Man macht die Sonne damit heller, und das ist etwas anderes. | Handy plus Kaugummi-Baustein 3 |
@@ -529,7 +530,9 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_MAX\_0500 | Max | Ein Kaugummi. | Auflösung: Kaugummi |
 | W2\_SPHX\_MAX\_0510 | Max | Ein Kugelschreiber. | Auflösung: Kugelschreiber |
 | W2\_SPHX\_SPH\_0520 | Sphinx | Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf. | nach der Auflösung; Notizblock bekommt eine zweite Zeile |
-| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. Oder mit Kaugummi. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520 |
+| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kugelschreiber |
+| W2\_SPHX\_PIX\_0532 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Handy |
+| W2\_SPHX\_PIX\_0534 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kaugummi |
 | W2\_SPHX\_MAX\_0540 | Max | „Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte. | Ansehen: Schriftrolle im Inventar |
 | W2\_SPHX\_MAX\_0545 | Max | Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze. | Ansehen: Schriftrolle im Inventar, zweites Mal |
 | W2\_SPHX\_SPH\_0550 | Sphinx | Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle. | nach 0540, wenn Max bei der Sphinx steht |
@@ -1086,6 +1089,8 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_STM\_0020 | Steinmetz | Kugel im Zylinder. Schön, sauber, zwei Drittel steht hier. Das hauen wir. Komm in einer Stunde wieder. Also: jetzt. Wir sind schnell. | gibt den frischen Grabstein |
 | W2\_GRAB\_MAX\_0030 | Max | Einen Grabstein für Archimedes, bitte. Einfach … irgendwas. | Steinmetz bitten ohne Entwurf |
 | W2\_GRAB\_STM\_0040 | Steinmetz | Irgendwas. Gut. Irgendwas können wir. | hämmert; gibt einen zerbröselten Haufen |
+| W2\_GRAB\_MAX\_0032 | Max | Ich komm mit einem Plan wieder. | zweite Wahl beim Steinmetz ohne Entwurf (R5-W2-33) |
+| W2\_GRAB\_STM\_0034 | Steinmetz | Mach das. Pläne hauen wir am liebsten. | nach 0032 |
 | W2\_GRAB\_MAX\_0050 | Max | Ein Haufen Steine in einem Beutel. Das ist kein Grabstein, das ist Grabschotter. | Ansehen: zerbröselter Haufen |
 | W2\_GRAB\_MAX\_0055 | Max | Ich schüttel den Beutel, und er klappert. Grabsteine sollten nicht klappern. | Ansehen: zerbröselter Haufen, zweites Mal |
 | W2\_GRAB\_PIX\_0060 | Pixel | Du hast „irgendwas“ bestellt, und du hast „irgendwas“ bekommen. // Die Antike liefert ausgesprochen genau. Das sollte man sich für die nächste Bestellung merken. | nach 0050 |
@@ -1381,7 +1386,7 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_0231 | Pixel | Mann, Katze, Pharao, Ohr. Du dienst der Katze und bittest um Gehör. Ich habe nichts gegen diesen Satz. | R02a, Stufe 3 |
 | W2\_HINT\_PIX\_0212 | Pixel | Der Hofkater will drei Dinge sehen: Opfergabe, Gefolge, Wunder. Er selbst hat zwei. // Wir brauchen also drei. Ich habe es nachgerechnet, damit du es nicht musst. | R02b, Stufe 1 |
 | W2\_HINT\_PIX\_0222 | Pixel | Die Dose glänzt wie eine Opfergabe, und das Krokodil läuft mir ohnehin hinterher. // Fehlt nur noch ein Wunder. Etwas, das leuchtet oder schwebt. | R02b, Stufe 2 |
-| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann: Kaugummiblase. Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist. | R02b, Stufe 3 |
+| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann kau den Kaugummi. Klick ihn dafür in der Tasche zweimal an. // Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist. | R02b, Stufe 3 |
 | W2\_HINT\_PIX\_0311 | Pixel | Schalter eins will, was Schalter zwei hat, und umgekehrt. Ein Kreis. // Lies einmal, was dort an der Wand hängt. Es hängt da nicht zur Zierde. | R03a, Stufe 1 |
 | W2\_HINT\_PIX\_0321 | Pixel | Ein neues Rundschreiben gilt sofort. Und wer schreibt die Rundschreiben? Niemand weiß es. // Also kannst genauso gut du es sein. | R03a, Stufe 2 |
 | W2\_HINT\_PIX\_0331 | Pixel | Nimm ein Formular und den Kugelschreiber. Oder Papyrus vom Nil und Tinte vom Tintenfisch im Hafen. // Verlang etwas, das es nicht gibt. Sie stempeln alles, nur damit du gehst. | R03a, Stufe 3 |

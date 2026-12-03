@@ -942,6 +942,7 @@ Ebene: Labor (abgeschottete Simulation). Max wacht nach dem Hinlegen in der Kaps
 | W3\_KAM1\_MAX\_0310 | Max | Ein großer roter Knopf im Boden, der Gewicht will. Ich bin so ziemlich das Gegenteil von Gewicht, ich bin Sofa-Durchschnitt. | Ansehen: Bodenschalter |
 | W3\_KAM1\_MAX\_0315 | Max | Ich stell mich drauf und hüpfe. Nichts. Der Knopf hat eindeutig höhere Ansprüche als ich. | Ansehen: Bodenschalter, zweites Mal |
 | W3\_KAM1\_MAX\_0320 | Max | Ich stell mich drauf. Nichts. Für einen Bodenschalter bin ich Luft. | Benutzen: Bodenschalter, vor dem Tausch |
+| W3\_KAM1\_MAX\_0325 | Max | Der Schalter hat seine Arbeit getan. Die Tür ist offen, und Bernd schmollt an der Decke. | Benutzen: Bodenschalter, nach dem Tausch |
 | W3\_KAM1\_MAX\_0330 | Max | Bernd. Grauer Würfel, Wackelaugen, Smiley. Er schwebt. In der Code-Sicht steht: „schwer“. Ein schwebender Würfel ist schwer. Klar. | Ansehen: Bernd |
 | W3\_KAM1\_MAX\_0335 | Max | Auf seiner Seite ist ein Herz. Ich soll ihn bestimmt nicht liebhaben. Zu spät. | Ansehen: Bernd, zweites Mal |
 | W3\_KAM1\_MAX\_0340 | Max | Ich schieb ihn zum Schalter. Er schwebt zurück. Ich schieb ihn wieder. Er schwebt zurück. Bernd hat Prinzipien. | Benutzen: Bernd auf Bodenschalter, vor dem Tausch |
@@ -962,8 +963,8 @@ Ebene: Labor (abgeschottete Simulation). Max wacht nach dem Hinlegen in der Kaps
 | W3\_KAM1\_MAX\_0428 | Max | Ich geh einen Schritt ins Weiß. Nichts. Kein Boden, kein Flur. Ich geh lieber zurück, bevor das Weiß mich bemerkt. | Benutzen: Eingang |
 | W3\_KAM1\_MAX\_0430 | Max | An mir steht „leicht“, in grün. Ich nehm das mal als Kompliment, auch wenn's nur von einem Etikett kommt. | Code-Sicht: Max ansehen |
 | W3\_KAM1\_NAR\_0440 | – | Bernd steigt langsam auf. Max' Sneaker drücken Rillen in den Boden. | Code-Sicht: Lösung |
-| W3\_KAM1\_MAX\_0450 | Max | Oh. Ich bin … schwer. Meine Sneaker machen Rillen. So fühlt sich Bernd also die ganze Zeit. | geht zum Schalter |
-| W3\_KAM1\_NAR\_0460 | – | Klick. Die Tür gleitet auf. Bernd dreht sich weg und schwebt beleidigt zur Decke. | Benutzen: Bodenschalter, nach dem Tausch; Animation Bernd beleidigt; Jingle |
+| W3\_KAM1\_MAX\_0450 | Max | Oh. Ich bin … schwer. Meine Sneaker machen Rillen. So fühlt sich Bernd also die ganze Zeit. | nach dem Tausch; auf den Schalter stellt sich Max erst mit dem nächsten Klick |
+| W3\_KAM1\_NAR\_0460 | – | Klick. Die Tür gleitet auf. Bernd dreht sich weg und schwebt beleidigt zur Decke. | Max stellt sich nach dem Tausch schwer auf den Bodenschalter (R5-W3-07); Animation Bernd beleidigt; Jingle |
 | W3\_KAM1\_MAX\_0470 | Max | Bernd. Bernd, ich hab's nicht so gemeint. Ich brauchte nur dein Gewicht. … Das klang falsch. |  |
 | W3\_KAM1\_PIX\_0480 | Pixel (aus dem Lautsprecher) | Er ist weggeschwebt, nach einer einzigen Minute. Ich bleibe seit vierzehn Jahren an deiner Seite. // Und niemand, wirklich niemand, hat mir je nachgerufen. |  |
 | W3\_KAM1\_MUT\_0490 | M.U.T.T.I. | Sehr gut. Test bestanden. Das schaffst du nicht, aber ich glaube an dich. Das war für die nächste Kammer. Ich bin gern vorbereitet. |  |
@@ -1048,7 +1049,7 @@ Ebene: Labor. Bernd ist zurückgekommen und steht genau vor der Ausgangstür. Bu
 | W3\_KAM3\_MUT\_0130 | M.U.T.T.I. | … | Lautsprecher verschlossen, beleidigtes Knacken |
 | W3\_KAM3\_PIX\_0140 | Pixel (aus dem Lautsprecher) | Sie schweigt, und ich rede aus demselben Lautsprecher immer noch. Ich hatte nie Zweifel, wer von uns länger durchhält. |  |
 | W3\_KAM3\_NAR\_0150 | – | Bernd steigt auf und schwebt aus dem Spalt. Das Huhn plumpst zu Boden und quietscht. | Code-Sicht: zweiter Lösungsschritt; Jingle |
-| W3\_KAM3\_MAX\_0160 | Max | Bernd schwebt weg. Das Huhn liegt am Boden und quietscht. Die Tür redet. Es ist das schönste Chaos, das ich je verursacht hab. | Weg frei, nur wenn die Tür schon redet |
+| W3\_KAM3\_MAX\_0160 | Max | Bernd schwebt weg. Das Huhn liegt am Boden und quietscht. Die Tür redet. Es ist das schönste Chaos, das ich je verursacht hab. | Weg frei, nach dem zweiten Lösungstausch (auch wenn die Tür als Zweites getauscht wird) |
 | W3\_KAM3\_MAX\_0165 | Max | Bernd schwebt weg, und das Huhn liegt quietschend am Boden. Jetzt fehlt nur noch, dass die Tür aufgeht. | statt 0160, wenn Bernd vor der Tür getauscht wird |
 | W3\_KAM3\_TUR\_0170 | Die Tür | Gehen Sie ruhig! Ich erzähle dem Lautsprecher inzwischen von Ihnen! Er kann ja nichts sagen! Endlich hört mal jemand zu! | Benutzen: Tür, nach beiden Tauschen |
 | W3\_KAM3\_MUT\_0180 | M.U.T.T.I. | Du hast meine Tür zum Reden gebracht und mich zum Schweigen. Das stand so nicht im Test. Ich trage es trotzdem ein. Zu deinem Besten. | beim Verlassen; Lautsprecher-Tausch endet mit dem Raum |
@@ -1324,7 +1325,7 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_0330 | Pixel | Benutz mich hier in der Gasse, dann laufe ich zweimal gleich am Automaten vorbei. // Danach Automat benutzen, „Déjà-vu“ wählen. Ich will dafür Fisch. | R3a, Stufe 3 |
 | W3\_HINT\_PIX\_0340 | Pixel | Zwei Pastillen. Eine macht es bequem, eine macht es wahr. Du weißt, welche du nehmen würdest. Nimm die andere. | R3b Wahl, Stufe 1 |
 | W3\_HINT\_PIX\_0350 | Pixel | Die blaue führt aufs Sofa. Da warst du schon, sechzehn Jahre lang. // Vierzehn Jahre davon war ich dabei, und ich kann dir versichern: Es war nicht spannend. | R3b, Stufe 2 |
-| W3\_HINT\_PIX\_0360 | Pixel | Nimm die rote. Ich fange dich nicht auf. Das macht der Mann in der Strickjacke. | R3b, Stufe 3 |
+| W3\_HINT\_PIX\_0360 | Pixel | Nimm die rote. Zweimal in der Tasche anklicken, dann ist sie geschluckt. // Ich fange dich nicht auf. Das macht der Mann in der Strickjacke. | R3b, Stufe 3 |
 | W3\_HINT\_PIX\_0410 | Pixel (aus dem Küchenradio) | Die Oma weiß, dass du das Sparschwein zerschlägst. Sie sagt es dir ins Gesicht. // Benutze das. Alles, was einem ins Gesicht gesagt wird, kann man umdrehen. | R4 Sparschwein, Stufe 1 |
 | W3\_HINT\_PIX\_0420 | Pixel (aus dem Küchenradio) | Wenn etwas sowieso passiert, kann man es auch gleich hinter sich bringen. Sag ihr das. Höflich. Oma-höflich. | R4, Stufe 2 |
 | W3\_HINT\_PIX\_0430 | Pixel (aus dem Küchenradio) | Frag sie erst nach dem Sparschwein, dann sag: „Wenn ich es sowieso zerschlage, gib es mir gleich.“ // Sie seufzt und gibt es dir. Sie weiß es schon. | R4, Stufe 3 |

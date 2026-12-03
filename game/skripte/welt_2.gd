@@ -137,6 +137,10 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art in ["nach_option", "nach_einstieg"]:
 		var m := ("option_%s_%s" % [oid, iid]) if art == "nach_option" else "einstieg_" + oid
 		return bool(await call(m)) if has_method(m) else false
+	# GD-W2-08: Im Götter-Duell wirkt der Kaugummi auch auf Hofkater, Pixel, Max und Ramses (kauen)
+	if art == "gegenstand" and iid == "kaugummi" and oid in ["hofkater", "pixel", "max", "ramses"] \
+			and await benutzen_inventar_kaugummi(obj, null):
+		return true
 	var name := "%s_%s" % [art, oid]
 	if has_method(name):
 		return bool(await call(name, obj, iid))
@@ -156,6 +160,9 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return _zustand_gegenstand(_id(obj))
 		"bedingung_text":
 			return _bedingung_text(str(obj))
+		"hinweis_rang":
+			# R5-W2-33 (b): Die Pfote nimmt zuerst einen Schritt im Raum, in dem Max steht
+			return 0 if str(item) == _raum_id() else 1
 		"option_sichtbar":
 			var m := "sichtbar_%s_%s" % [_id(obj), item]
 			return call(m) if has_method(m) else null
@@ -1517,6 +1524,7 @@ func gegenstand_faecherwedler(_obj, iid) -> bool:
 		"feigen":
 			if Zustand.geloest("R6b") or Zustand.geloest("R13"):
 				return false
+			await Spiel.hingehen(_obj)   # R5-W2-33 (c): Max geht zu den Wedlern
 			await _szene(["W2_SAND_MAX_0330", "W2_SAND_FAW_0340", "W2_SAND_PIX_0350"])
 			await _abgeben("feigen")
 			Zustand.loese("R6b")
@@ -1689,13 +1697,21 @@ func option_sphinx_figur_0250() -> bool:
 	if vorrat.size() < 3:
 		await _sag("W2_SPHX_SPH_0255")
 		return false
+	var gesammelt := vorrat.duplicate()
 	var gelegt := []
 	for n in 3:
-		var b := await Spiel.auswahl(vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper()))
-		if b < 0:
+		# R5-W2-11: gemischt (nicht in Sammelreihenfolge) und mit „Doch nicht“
+		var b := await Spiel.auswahl_gemischt(vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper())
+			+ ["UI_W2_DOCH_NICHT"], 0, vorrat.size())
+		if b < 0 or b >= vorrat.size():
 			return false
 		gelegt.append(vorrat[b])
 		vorrat.remove_at(b)
+	# R5-W2-11: Zwei passen, der dritte Baustein ist noch gar nicht gesammelt
+	var passend := gelegt.filter(func(x): return x in BAUSTEINE[wort]).size()
+	if passend == 2 and not BAUSTEINE[wort].all(func(x): return x in gesammelt):
+		await _sag("W2_SPHX_SPH_0375")
+		return false
 	for b in gelegt:
 		if not b in BAUSTEINE[wort]:
 			await _sag("W2_SPHX_SPH_" + SPHINX_FALSCH[wort][b])
@@ -1707,8 +1723,15 @@ func option_sphinx_figur_0250() -> bool:
 	await _geben("schriftrolle")
 	Zustand.loese("R8")
 	_konter([1, 2, 3])
-	await _szene(["W2_SPHX_MAX_" + SPHINX_RICHTIG[wort][1], "W2_SPHX_SPH_0520", "W2_SPHX_PIX_0530"])
+	# R5-W2-11: Pixel nennt das Ding, mit dem Max gelöst hat
+	var pix: String = {"handy": "W2_SPHX_PIX_0532", "kaugummi": "W2_SPHX_PIX_0534"}.get(wort, "W2_SPHX_PIX_0530")
+	await _szene(["W2_SPHX_MAX_" + SPHINX_RICHTIG[wort][1], "W2_SPHX_SPH_0520", pix])
 	return false
+
+
+## R5-W2-11: Nach der Lösung stellt Max kein Rätsel mehr.
+func sichtbar_sphinx_figur_0250() -> Variant:
+	return not Zustand.geloest("R8")
 
 
 ## Empfehlungsschreiben (Weg C): nach Rätsel 8, solange der Startpass noch fehlt
@@ -1789,7 +1812,15 @@ func sichtbar_archimedes_0410() -> Variant:
 ## Ohne Entwurf bestellt Max „irgendwas“ und bekommt einen zerbröselten Haufen (Gag).
 func benutzen_steinmetz(_obj, _x) -> bool:
 	if Zustand.ist("W2_CICERO_FORDERUNG") and not Zustand.geloest("R10a") and not _hat("entwurf") \
-			and _einmal("W2_HAUFEN_BESTELLT"):
+			and not Zustand.ist("W2_HAUFEN_BESTELLT"):
+		# R5-W2-33 (a): erst fragen, dann den Haufen bestellen
+		var w := await Spiel.auswahl(["W2_GRAB_MAX_0030", "W2_GRAB_MAX_0032"])
+		if w == 1:
+			await _szene(["W2_GRAB_MAX_0032", "W2_GRAB_STM_0034"])
+			return true
+		if w != 0:
+			return true
+		Zustand.setze("W2_HAUFEN_BESTELLT")
 		await _szene(["W2_GRAB_MAX_0030", "W2_GRAB_STM_0040"])
 		await _geben("haufen")
 		return true

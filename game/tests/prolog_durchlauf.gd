@@ -809,7 +809,7 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(Z.ist("W1_MAKLERIN_FREI") and _gesagt("W1_LUFT_MAX_0310"), "Entwicklungsmoment (0310)")
 	var mak_d = _dialog("Maklerin")
 	weiter = await mak_d.waehlen("0410")
-	_pruefe(not weiter and _gesagt("W1_LUFT_ZEL_0430"), "Feilschen: falsch, Gespräch endet")
+	_pruefe(weiter and _gesagt("W1_LUFT_ZEL_0430"), "Feilschen: falsch, das Menü bleibt offen (R5-W1-25)")
 	await _rundreise("R9 halb")
 	_pruefe(mak_d.option_sichtbar("0470"), "Exposé-Option mit Steckbrief")
 	# R5-W1-42: Steckbrief auf die Maklerin löst wie Option 0470; R5-W1-23: Pixels Hinweis nur einmal

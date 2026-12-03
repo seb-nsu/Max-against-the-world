@@ -162,8 +162,8 @@ In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nu
 - **AP-16:** Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz statt „A » B“ (GD-P-02, braucht `UI_BENUTZEN_MIT`), Gegenstände früher aus dem Besitz nehmen (R5-W2-36, R5-W1-26, berührt Rätselabläufe).
 - **AP-17:** Telefonbuchseite (R5-W3-23).
 - **AP-18:** Ziele-Texte `UI_ZIEL_W2_*`/`UI_ZIEL_W3_*` (R5-W2-31, R5-W2-01), Hinweise je Teilstand und Inventar (R5-P-16, R5-W1-03, GD-W1-11, GD-W1-12, R5-W2-37, GD-W2-11), Pfote zwischen den Kammern und nach R5 (R5-W3-10, R5-W3-18), Leertexte je Notizbuch-Seite (R5-P-05b).
-- **AP-19:** alle Stellen, die eine eigene Zeile für den anderen Zustand brauchen (R5-P-14, R5-P-18, R5-P-21, R5-P-26, GD-P-03, GD-P-04, GD-P-06, GD-P-07, R5-W1-07, R5-W1-10, R5-W1-12 bis -15, GD-W1-07 bis -09, GD-W1-13 bis -15, R5-W1-31, R5-W2-04, -05, -19, -20, -44, -46, -47, GD-W2-09, GD-W2-12, GD-W3-02, GD-W3-05, R5-W3-11, R5-W3-15, R5-W3-16).
-- **AP-20:** Fehlversuche mit eigener Zeile, Schritte erzwingen (R5-W1-20, R5-W1-25, GD-W2-08, GD-W3-04, R5-W3-07, R5-W3-13, R5-W3-14, R5-W2-11, R5-W2-33). Gemischt sind die Listen schon.
+- **AP-19:** erledigt (03.12.).
+- **AP-20:** erledigt bis auf R5-W2-33 (d): Ein Gegenstand in der Hand geht beim Raumwechsel verloren, Ursache noch unklar.
 - **AP-21, AP-22:** ganz (Textrunden).
 - **AP-23:** Rätsel- und Handlungsentscheidungen Welt 4 (R5-W4-01 bis -10, ND-D-01 bis -05) und die Textfunde; Welt 4 wird gerade in PR #48 gebaut. Als Sicherheitsnetz beendet jetzt ein Rechtsklick jedes Gespräch.
 - **AP-25:** Audio-Doku (R5-EXT-04 bis -06) und Lessons-Vorschläge aus Kapitel 10 brauchen Sebastians Freigabe; alte Zweige löschen (WF-16) ist nicht umkehrbar und bleibt bei Sebastian.

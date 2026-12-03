@@ -70,8 +70,8 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest braucht Texte oder Rätselumbau |
 | [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | fast erledigt (Teil 1 und 2, PR #52 gemergt); Telefonbuchseite braucht Zeilen |
 | [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt; Steckbrief auf Maklerin im PR #54); Rest braucht Texte (Ziele, Hinweise je Teilstand) |
-| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | Teil erledigt (Teil 1, PR #54 offen); Rest braucht eigene Zeilen |
-| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | Teil erledigt (Mischen, PR #54 offen); Rest braucht Texte und Rätselumbau |
+| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | erledigt (PR #54 und Branch claude/project-thread-rtrufp, 03.12.) |
+| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | erledigt bis auf R5-W2-33 (d), Hand beim Raumwechsel (Branch claude/project-thread-rtrufp, 03.12.) |
 | [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
 | [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen; Textrunde, wartet auf Sebastian |
 | [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | Teil erledigt (Sicherheitsnetz, PR #54 offen); Rest braucht Sebastians Entscheidungen zu Welt 4 |

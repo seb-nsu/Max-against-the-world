@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #54 offen); Rest braucht eigene Zeilen |
+| **Status** | erledigt (03.12.): Teil 1 in PR #54, Texte und Rest auf Branch claude/project-thread-rtrufp, Zeilen mit Sebastian abgestimmt |
 | **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |

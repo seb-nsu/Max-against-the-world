@@ -401,7 +401,7 @@ testkammer_1:
     halterung: {rect: [196, 136, 34, 48], gehe: [212, 306], nach: W3_PORTAL_GENOMMEN}
     portalgeraet_in_der_halterung: {rect: [196, 136, 34, 48], gehe: [212, 306], vor: W3_PORTAL_GENOMMEN}
     eingang: {rect: [66, 102, 96, 180], gehe: [113, 300], name: Eingang}   # offene Eingangstür links (W3-R05-03)
-    bodenschalter: {rect: [270, 290, 92, 36], gehe: [316, 338], boden: true}
+    bodenschalter: {rect: [270, 290, 92, 36], gehe: [316, 318], boden: true}   # R5-W3-07: Max steht auf dem Schalter
     pappkuchen: {rect: [526, 248, 48, 58], gehe: [520, 322]}
   ausgaenge:
     testkammer_2: {rect: [397, 103, 152, 180], gehe: [470, 300]}

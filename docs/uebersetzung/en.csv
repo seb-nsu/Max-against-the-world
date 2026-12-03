@@ -1411,6 +1411,7 @@ W1_HOGG_MAX_0410,What's wrong with the broom?
 W1_HOGG_MAX_0430,See you later.
 W1_HOGG_MAX_0510,"Egg in. It bubbles yellow, like every pancake does."
 W1_HOGG_MAX_0520,Milk in. The whole jug.
+W1_HOGG_MAX_0525,"Empty. There's got to be milk in it first, or I'm just stirring hot air."
 W1_HOGG_MAX_0540,"Mushroom in, and now it's glowing. I made a pancake with built-in lighting."
 W1_HOGG_MAX_0560,"Cheese in, and it turns into a bake. I bet Alwin has rules against that. I think."
 W1_HOGG_MAX_0570,"Use the spoon for stirring? No, it's a magic wand now, there are expectations stuck to it. And cheese."
@@ -2741,6 +2742,7 @@ W2_GRAB_CIC_0190_2,"No: I must wrestle. Tomorrow, in the stadium. I shall compet
 W2_GRAB_CIC_0240,A heap. That's either very old or very badly made. I'd guess the latter.
 W2_GRAB_MAX_0010,"A gravestone for Archimedes, please. Here's the design."
 W2_GRAB_MAX_0030,"A gravestone for Archimedes, please. Just … anything."
+W2_GRAB_MAX_0032,I'll come back with a plan.
 W2_GRAB_MAX_0050,"A pile of stones in a bag. That's not a gravestone, that's grave gravel."
 W2_GRAB_MAX_0055,"I shake the bag, and it rattles. Gravestones shouldn't rattle."
 W2_GRAB_MAX_0080,"A fresh gravestone, white, sharp-edged, with a sphere in a cylinder. It looks like it was made yesterday, because it was made yesterday."
@@ -2772,6 +2774,7 @@ W2_GRAB_PIX_0200,This man has found a grave whose occupant is watching him do it
 W2_GRAB_PIX_0200_2,That is the saddest thing I have ever seen.
 W2_GRAB_PIX_0200_3,Right after an empty bowl. One never forgets that.
 W2_GRAB_STM_0020,"Sphere in a cylinder. Nice, clean, two thirds it says here. We'll carve that. Come back in an hour. Well: now. We're quick."
+W2_GRAB_STM_0034,Do that. Plans are what we like carving best.
 W2_GRAB_STM_0040,Something. Fine. We can do something.
 W2_GRAB_STM_0070,Again? With a plan this time? Plans are good. Except upside down.
 W2_HAFS_MAX_0010,"A harbour, the sea behind it, and behind that just nothing at all. This is where time stops."
@@ -2888,7 +2891,8 @@ W2_HINT_PIX_0221_2,And the ear stands for a hearing. A body part you rarely use 
 W2_HINT_PIX_0222,"The tin shines like an offering, and the crocodile follows me around anyway."
 W2_HINT_PIX_0222_2,All that is missing is a miracle. Something that glows or floats.
 W2_HINT_PIX_0231,"Man, cat, pharaoh, ear. You serve the cat and ask for an audience. I have nothing against that sentence."
-W2_HINT_PIX_0232,"Show the tin, fetch Sobek from the jetty, and then: bubble gum bubble. Or Archimedes' mirror in the sun, if the gum is gone."
+W2_HINT_PIX_0232,"Show the tin, fetch Sobek from the jetty, and then chew the gum. Click it twice in your pocket for that."
+W2_HINT_PIX_0232_2,"Or Archimedes' mirror in the sun, if the gum is gone."
 W2_HINT_PIX_0311,"Counter one wants what counter two has, and vice versa. A circle."
 W2_HINT_PIX_0311_2,Do read what is hanging on the wall there. It is not there for decoration.
 W2_HINT_PIX_0312,The officials only stamp what stands above all regulations.
@@ -3484,8 +3488,12 @@ W2_SPHX_PIX_0020_2,"And of all things, the wrong half is in charge of thinking, 
 W2_SPHX_PIX_0065,"The tracks lead there and back again, and the way back is noticeably faster."
 W2_SPHX_PIX_0065_2,That is a running pattern I deeply respect. I use it on vets.
 W2_SPHX_PIX_0440,She is right. That is the worst part.
-W2_SPHX_PIX_0530,"She has writer's block, and you solved it with a ballpoint pen. Or with chewing gum."
+W2_SPHX_PIX_0530,"She has writer's block, and you solved it with a ballpoint pen."
 W2_SPHX_PIX_0530_2,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0532,"She has writer's block, and you solved it with a phone with no signal."
+W2_SPHX_PIX_0532_2,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0534,"She has writer's block, and you solved it with chewing gum."
+W2_SPHX_PIX_0534_2,In any case without any discernible intelligence. It worked anyway.
 W2_SPHX_PIX_0580,"A sphinx. A relative of mine, distant. Very distant. With writing problems."
 W2_SPHX_PIX_0580_2,"We do not talk about her in the family, and I would ask you to respect that too."
 W2_SPHX_PIX_0610,A thing she does not know. That is your specialist subject.
@@ -3514,6 +3522,7 @@ W2_SPHX_SPH_0340,"A ballpoint pen doesn't die at three percent. It dies in the m
 W2_SPHX_SPH_0350,"A ballpoint pen runs out. Then you throw it away, or you scribble like mad until it works again after all."
 W2_SPHX_SPH_0360,A ballpoint pen doesn't stick under the table. It lies under it. Always.
 W2_SPHX_SPH_0370,"You can't make a sun out of a ballpoint pen. At most you can draw one with it, on paper."
+W2_SPHX_SPH_0375,"Two of them fit. For the third, take a closer look at your wonder thing."
 W2_SPHX_SPH_0380,A phone runs out. You said so yourself: three percent.
 W2_SPHX_SPH_0390,"A phone doesn't stick under the table. It lies on the table, and everybody stares at it."
 W2_SPHX_SPH_0400,"You can't make a sun out of a phone. You make the sun brighter with it, and that's something else."
@@ -4208,7 +4217,8 @@ W3_HINT_PIX_0330_2,"Then use the machine and choose ""déjà vu"". I want fish f
 W3_HINT_PIX_0340,"Two lozenges. One makes it comfortable, one makes it true. You know which one you would take. Take the other."
 W3_HINT_PIX_0350,"The blue one leads to the sofa. You have been there, for sixteen years."
 W3_HINT_PIX_0350_2,"I was there for fourteen of them, and I can assure you: it was not exciting."
-W3_HINT_PIX_0360,Take the red one. I will not catch you. The man in the cardigan does that.
+W3_HINT_PIX_0360,"Take the red one. Click it twice in your pocket, and it's swallowed."
+W3_HINT_PIX_0360_2,I will not catch you. The man in the cardigan does that.
 W3_HINT_PIX_0410,Granny knows you will smash the piggy bank. She says it to your face.
 W3_HINT_PIX_0410_2,Use that. Anything said to your face can be turned around.
 W3_HINT_PIX_0420,"If something is going to happen anyway, you might as well get it over with. Tell her that. Politely. Granny-politely."
@@ -4323,6 +4333,7 @@ W3_KAM1_MAX_0190,"Hi, Bernd."
 W3_KAM1_MAX_0310,"A big red button in the floor that wants weight. I'm pretty much the opposite of weight, I'm sofa average."
 W3_KAM1_MAX_0315,I stand on it and jump. Nothing. The button clearly has higher standards than I do.
 W3_KAM1_MAX_0320,I stand on it. Nothing. To a floor switch I'm thin air.
+W3_KAM1_MAX_0325,"The switch has done its job. The door's open, and Bernd is sulking up by the ceiling."
 W3_KAM1_MAX_0330,"Bernd. Grey cube, googly eyes, smiley. He floats. In code view it says ""heavy"". A floating cube is heavy. Sure."
 W3_KAM1_MAX_0335,There's a heart on his side. I'm probably not supposed to love him. Too late.
 W3_KAM1_MAX_0340,I push him to the switch. He floats back. I push him again. He floats back. Bernd has principles.

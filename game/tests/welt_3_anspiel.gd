@@ -271,6 +271,10 @@ func _durchlauf() -> void:
 	_inline = [1]
 	_klick_ohne_warten("terminal")
 	await _warte_auf_raum("testkammer_1")
+	# R5-W3-14: Vor Bernds Vorstellung öffnet Bernd keine Code-Sicht
+	await _klick("bernd")
+	_pruefe(_spiel().regeln()._code_wahl == null and _spiel().regeln()._tausch.budget == 2,
+		"Kammer 1: vor dem Portalgerät keine Code-Sicht (R5-W3-14)")
 	await _klick("portalgeraet_in_der_halterung")
 	await _inv_benutzen("portalgeraet")
 	_pruefe(_hat("portalgeraet") and Z.ist("W3_PORTAL_BENUTZT"), "Portalgerät")
@@ -291,7 +295,12 @@ func _durchlauf() -> void:
 	await _wechsel_zu("Max", "testkammer_1")
 	_pruefe(_gesagt("W3_KAM1_MUT_0560") and _spiel().regeln()._tausch.budget == 2, "Kammer 1: nach dem Wechsel zurückgesetzt")
 	await _code_sicht(func(): await _objekt("bernd").on_click(), ["bernd:schwer", "max:leicht"])
-	_pruefe(Z.geloest("R9b"), "R9b Kammer 1")
+	_pruefe(Z.ist("W3_MAX_SCHWER") and not Z.geloest("R9b") and _gesagt("W3_KAM1_MAX_0450")
+		and not _gesagt("W3_KAM1_NAR_0460"), "Kammer 1: Tausch macht Max nur schwer (R5-W3-07)")
+	await _klick("bodenschalter")
+	_pruefe(Z.geloest("R9b") and _gesagt("W3_KAM1_NAR_0460"), "R9b Kammer 1: Max auf dem Schalter")
+	await _klick("bodenschalter")
+	_pruefe(_gesagt("W3_KAM1_MAX_0325"), "Schalter nach der Lösung (0325)")
 	# Pixel holt Max aus dem Labor: Fenster bleibt offen, solange die Zelle drüben glüht (W3-R03-06)
 	await _wechsel_zu("Pixel", "widerstandsbasis")
 	await _klick("fenster")

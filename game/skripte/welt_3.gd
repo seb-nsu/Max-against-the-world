@@ -37,9 +37,9 @@ const TAUSCHE := {
 		{"text": "UI_W3_TAUSCH_ORIGINAL_PFLANZE", "objekte": ["schmidt", "topfpflanzen"], "zeilen": ["W3_TURM_MAX_0520"]},
 	],
 	"testkammer_1": [
-		{"text": "UI_W3_TAUSCH_BERND_MAX", "objekte": ["bernd", "max"], "loesung": "R9b",
-			"zeilen": ["W3_KAM1_NAR_0440", "W3_KAM1_MAX_0450", "W3_KAM1_NAR_0460", "W3_KAM1_MAX_0470",
-				"W3_KAM1_PIX_0480", "W3_KAM1_MUT_0490"]},
+		# R5-W3-07: Der Tausch macht Max nur schwer; gelöst ist R9b erst auf dem Schalter
+		{"text": "UI_W3_TAUSCH_BERND_MAX", "objekte": ["bernd", "max"], "loesung": "max_schwer",
+			"zeilen": ["W3_KAM1_NAR_0440", "W3_KAM1_MAX_0450"]},
 		{"text": "UI_W3_TAUSCH_BERND_KUCHEN", "objekte": ["bernd", "pappkuchen"], "zeilen": ["W3_KAM1_MAX_0530"]},
 		{"text": "UI_W3_TAUSCH_BERND_EHRLICH", "objekte": ["bernd", "pappkuchen"], "zeilen": ["W3_KAM1_MAX_0540"]},
 		{"text": "UI_W3_TAUSCH_SCHALTER_MUEDE", "objekte": ["bodenschalter", "max"], "zeilen": ["W3_KAM1_MAX_0550"]},
@@ -152,6 +152,9 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art == "raum_betreten":
 		await _raum_betreten(obj)
 		return false
+	# GD-W3-04: Pastille auf Max oder auf den Automaten heißt schlucken (wie zweimal anklicken)
+	if art == "gegenstand" and iid in ["rote_pastille", "blaue_pastille"] and oid in ["max", "automat"]:
+		return bool(await call("benutzen_inventar_" + iid, obj, null))
 	# Erste Worte und Zwischenbemerkungen, bevor das Gespräch (oder die Code-Sicht) beginnt
 	if art == "benutzen" and not Spiel.ist_pixel() and obj is PopochiuCharacter:
 		await _vor_gespraech(oid)
@@ -442,6 +445,9 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tausch = {"raum": rid, "budget": BUDGET.get(rid, 0), "geloest": [], "fehl": false}
 	if rid in TAUSCHE and vorher.get("raum", "") != rid:
 		_tausch["zurueck"] = rid in _liste("W3_FEHLTAUSCHE") and not _raum_geloest()
+	# Kammer 1: Wer hinausgeht, ist danach wieder leicht (R5-W3-07)
+	if rid == "testkammer_1" and not Zustand.geloest("R9b"):
+		Zustand.setze("W3_MAX_SCHWER", false)
 	# Kammer 3 mit Hermes' Sandale: ein Tausch mehr
 	if rid == "testkammer_3" and (_hat("sandale") or _hat("sandalen")):
 		_tausch["budget"] = 3
@@ -1227,6 +1233,9 @@ func _code_sicht(_oid: String) -> bool:
 		return false
 	if rid == "kern" and (not Zustand.geloest("R10") or Zustand.ist("W3_ZELLE_KALT")):
 		return false
+	# R5-W3-14: Kammer 1 erst nach M.U.T.T.I.s Vorstellung von Bernd; nach dem Tausch fehlt nur der Schalter
+	if rid == "testkammer_1" and (not Zustand.ist("W3_BERND_VORGESTELLT") or Zustand.ist("W3_MAX_SCHWER")):
+		return false
 	if _code_offen:
 		return true   # zweiter Klick, während die Code-Sicht schon offen ist
 	if _tausch.get("budget", 0) <= 0:
@@ -1491,8 +1500,8 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 				_loese("R5")
 			"R6a":
 				_loese("R6a")
-			"R9b":
-				_loese("R9b")
+			"max_schwer":
+				Zustand.setze("W3_MAX_SCHWER")
 			"R9c":
 				_loese("R9c", ["W3_REGEL_3"])
 			"tuer", "bernd":
@@ -1503,7 +1512,8 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 			"kern":
 				Zustand.setze("W3_KEKSE_WARM")
 				Zustand.setze("W3_ZELLE_KALT")
-	if _tausch.budget <= 0 and not _raum_geloest() and not (rid == "kern" and Zustand.ist("W3_ZELLE_KALT")):
+	if _tausch.budget <= 0 and not _raum_geloest() and not (rid == "kern" and Zustand.ist("W3_ZELLE_KALT")) \
+			and not (rid == "testkammer_1" and Zustand.ist("W3_MAX_SCHWER")):
 		await _szene(BUDGET_LEER.get(rid, []))
 #endregion
 
@@ -1523,6 +1533,11 @@ func _kammer3_tausch(t: Dictionary) -> Dictionary:
 	if l == "bernd" and not "tuer" in _tausch.get("geloest", []):
 		var neu := t.duplicate()
 		neu.zeilen = ["W3_KAM3_NAR_0150", "W3_KAM3_MAX_0165"]
+		return neu
+	if l == "tuer" and "bernd" in _tausch.get("geloest", []):
+		# Bernd ist schon weg: Erst jetzt ist das ganze Chaos beisammen (0160 nach den Tür-Zeilen)
+		var neu := t.duplicate()
+		neu.zeilen = t.zeilen + ["W3_KAM3_MAX_0160"]
 		return neu
 	return t
 
@@ -1722,11 +1737,14 @@ func benutzen_kalles_tasse(_obj, _x) -> bool:
 	_r13_laeuft = true
 	# R5-W3-24: Pixel geht an den Tisch, die Tasse kippt sichtbar (Kaffee-Hintergrund ab NAR 0030)
 	await _pixel_an_den_tisch()
-	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
+	var szene := ["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
 		"W3_PIEP_NAR_0050", "W3_PIEP_PIE_0060", "W3_PIEP_PIX_0070", "W3_PIEP_KAL_0080",
 		"W3_PIEP_PIX_0090", "W3_PIEP_PIE_0100", _hologramm_an, "W3_PIEP_PIX_0110", "W3_PIEP_OPA_0120",
 		"W3_PIEP_OPA_0130", _hologramm_aus, "W3_PIEP_MAX_0140", "W3_PIEP_PIX_0150", "W3_PIEP_MAX_0160",
-		"W3_PIEP_PIE_0170", "W3_PIEP_PIX_0180", "W3_PIEP_KAL_0190"])
+		"W3_PIEP_PIE_0170", "W3_PIEP_PIX_0180", "W3_PIEP_KAL_0190"]
+	if getrennt():
+		szene.erase("W3_PIEP_MAX_0140")   # R5-W3-13: Max ist drüben und hat Opa nicht gesehen
+	await _szene(szene)
 	_hologramm_aus()
 	await _geben("morse_tabelle")  # in Max' Inventar, auch wenn er in der Kapsel liegt
 	await _szene(["W3_PIEP_PIX_0200", "W3_PIEP_KAL_0210"])
@@ -1847,7 +1865,12 @@ func benutzen_inventar_portalgeraet(_obj, _x) -> bool:
 func benutzen_bodenschalter(_obj, _x) -> bool:
 	if Zustand.geloest("R9b"):
 		return false
-	if not Zustand.ist("W3_CODE_SICHT"):
+	if Zustand.ist("W3_MAX_SCHWER"):
+		# R5-W3-07: Max steht schwer auf dem Schalter (hingegangen ist er schon), erst jetzt geht die Tür auf
+		_loese("R9b")   # vorher: _bernd_zur_decke blendet Bernd nur nach R9b aus
+		await _szene(["W3_KAM1_NAR_0460", _bernd_zur_decke, "W3_KAM1_MAX_0470", "W3_KAM1_PIX_0480", "W3_KAM1_MUT_0490"])
+		return true
+	if not Zustand.ist("W3_CODE_SICHT") or not Zustand.ist("W3_BERND_VORGESTELLT"):
 		await _sag("W3_KAM1_MAX_0320")
 		return true
 	return await _code_sicht("bodenschalter")

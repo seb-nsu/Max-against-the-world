@@ -2065,6 +2065,7 @@ W1_HOGG_MAX_0510,"Ei rein. Es blubbert gelb, so wie bei jedem Pfannkuchen.","Egg
 W1_HOGG_MAX_0520,Milch rein. Der ganze Krug.,Milk in. The whole jug.
 W1_HOGG_PIX_0530,"Du hast die ganze Milch in einen Kessel gekippt, ohne einen einzigen Tropfen für den Kater.","You poured all the milk into a cauldron, without a single drop for the cat."
 W1_HOGG_PIX_0530_2,"Ich merke mir das. Lebenslang. Und Katzen haben, wie du weißt, neun davon.","I shall remember that. For life. And cats, as you know, have nine of those."
+W1_HOGG_MAX_0525,"Leer. Da muss erst Milch rein, sonst rühr ich nur heiße Luft.","Empty. There's got to be milk in it first, or I'm just stirring hot air."
 W1_HOGG_MAX_0540,"Pilz rein, und jetzt leuchtet es. Ich hab einen Pfannkuchen mit eingebauter Beleuchtung gemacht.","Mushroom in, and now it's glowing. I made a pancake with built-in lighting."
 W1_HOGG_ALW_0550,Nicht den Fisch! Das wäre eine Quiche!,Not the fish! That would be a quiche!
 W1_HOGG_MAX_0560,"Käse rein, und es wird ein Auflauf. Alwin hat bestimmt Regeln dagegen. Glaube ich zumindest.","Cheese in, and it turns into a bake. I bet Alwin has rules against that. I think."
@@ -3479,6 +3480,7 @@ W2_SPHX_SPH_0340,"Ein Kugelschreiber stirbt nicht bei drei Prozent. Er stirbt mi
 W2_SPHX_SPH_0350,"Ein Kugelschreiber wird alle. Dann wirft man ihn weg, oder man kritzelt wie wild, bis er doch wieder geht.","A ballpoint pen runs out. Then you throw it away, or you scribble like mad until it works again after all."
 W2_SPHX_SPH_0360,Ein Kugelschreiber klebt nicht unter dem Tisch. Er liegt darunter. Immer.,A ballpoint pen doesn't stick under the table. It lies under it. Always.
 W2_SPHX_SPH_0370,"Aus einem Kugelschreiber macht man keine Sonne. Man malt höchstens eine damit, auf Papier.","You can't make a sun out of a ballpoint pen. At most you can draw one with it, on paper."
+W2_SPHX_SPH_0375,Zwei davon passen. Für den dritten schau dir dein Wunderding noch einmal genauer an.,"Two of them fit. For the third, take a closer look at your wonder thing."
 W2_SPHX_SPH_0380,Ein Handy wird alle. Du hast es selbst gesagt: drei Prozent.,A phone runs out. You said so yourself: three percent.
 W2_SPHX_SPH_0390,"Ein Handy klebt nicht unter dem Tisch. Es liegt auf dem Tisch, und alle starren drauf.","A phone doesn't stick under the table. It lies on the table, and everybody stares at it."
 W2_SPHX_SPH_0400,"Aus einem Handy macht man keine Sonne. Man macht die Sonne damit heller, und das ist etwas anderes.","You can't make a sun out of a phone. You make the sun brighter with it, and that's something else."
@@ -3494,8 +3496,12 @@ W2_SPHX_MAX_0490,Ein Handy.,A phone.
 W2_SPHX_MAX_0500,Ein Kaugummi.,Chewing gum.
 W2_SPHX_MAX_0510,Ein Kugelschreiber.,A ballpoint pen.
 W2_SPHX_SPH_0520,Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf.,That doesn't exist. That doesn't exist yet! That's … unfair. That's genius. I'm writing it down.
-W2_SPHX_PIX_0530,"Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. Oder mit Kaugummi.","She has writer's block, and you solved it with a ballpoint pen. Or with chewing gum."
+W2_SPHX_PIX_0530,"Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst.","She has writer's block, and you solved it with a ballpoint pen."
 W2_SPHX_PIX_0530_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0532,"Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst.","She has writer's block, and you solved it with a phone with no signal."
+W2_SPHX_PIX_0532_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0534,"Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst.","She has writer's block, and you solved it with chewing gum."
+W2_SPHX_PIX_0534_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
 W2_SPHX_MAX_0540,"„Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte.","""The Seven Answers."" A scroll with a red ribbon. The first three answers are done, after that come four lots of three dots."
 W2_SPHX_MAX_0545,"Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze.","Four answers are still missing. The Sphinx will wait that long, and at waiting she's almost as good as a cat."
 W2_SPHX_SPH_0550,"Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle.","The last four … I never finished. Writer's block. Get the rest at the agora, everybody talks there."
@@ -4059,6 +4065,8 @@ W2_GRAB_MAX_0010,"Einen Grabstein für Archimedes, bitte. Hier ist der Entwurf."
 W2_GRAB_STM_0020,"Kugel im Zylinder. Schön, sauber, zwei Drittel steht hier. Das hauen wir. Komm in einer Stunde wieder. Also: jetzt. Wir sind schnell.","Sphere in a cylinder. Nice, clean, two thirds it says here. We'll carve that. Come back in an hour. Well: now. We're quick."
 W2_GRAB_MAX_0030,"Einen Grabstein für Archimedes, bitte. Einfach … irgendwas.","A gravestone for Archimedes, please. Just … anything."
 W2_GRAB_STM_0040,Irgendwas. Gut. Irgendwas können wir.,Something. Fine. We can do something.
+W2_GRAB_MAX_0032,Ich komm mit einem Plan wieder.,I'll come back with a plan.
+W2_GRAB_STM_0034,Mach das. Pläne hauen wir am liebsten.,Do that. Plans are what we like carving best.
 W2_GRAB_MAX_0050,"Ein Haufen Steine in einem Beutel. Das ist kein Grabstein, das ist Grabschotter.","A pile of stones in a bag. That's not a gravestone, that's grave gravel."
 W2_GRAB_MAX_0055,"Ich schüttel den Beutel, und er klappert. Grabsteine sollten nicht klappern.","I shake the bag, and it rattles. Gravestones shouldn't rattle."
 W2_GRAB_PIX_0060,"Du hast „irgendwas“ bestellt, und du hast „irgendwas“ bekommen.","You ordered ""anything"", and you got ""anything""."
@@ -4369,7 +4377,8 @@ W2_HINT_PIX_0212,"Der Hofkater will drei Dinge sehen: Opfergabe, Gefolge, Wunder
 W2_HINT_PIX_0212_2,"Wir brauchen also drei. Ich habe es nachgerechnet, damit du es nicht musst.",So we need three. I have done the maths so you do not have to.
 W2_HINT_PIX_0222,"Die Dose glänzt wie eine Opfergabe, und das Krokodil läuft mir ohnehin hinterher.","The tin shines like an offering, and the crocodile follows me around anyway."
 W2_HINT_PIX_0222_2,"Fehlt nur noch ein Wunder. Etwas, das leuchtet oder schwebt.",All that is missing is a miracle. Something that glows or floats.
-W2_HINT_PIX_0232,"Zeig die Dose, hol Sobek vom Steg, und dann: Kaugummiblase. Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist.","Show the tin, fetch Sobek from the jetty, and then: bubble gum bubble. Or Archimedes' mirror in the sun, if the gum is gone."
+W2_HINT_PIX_0232,"Zeig die Dose, hol Sobek vom Steg, und dann kau den Kaugummi. Klick ihn dafür in der Tasche zweimal an.","Show the tin, fetch Sobek from the jetty, and then chew the gum. Click it twice in your pocket for that."
+W2_HINT_PIX_0232_2,"Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist.","Or Archimedes' mirror in the sun, if the gum is gone."
 W2_HINT_PIX_0311,"Schalter eins will, was Schalter zwei hat, und umgekehrt. Ein Kreis.","Counter one wants what counter two has, and vice versa. A circle."
 W2_HINT_PIX_0311_2,"Lies einmal, was dort an der Wand hängt. Es hängt da nicht zur Zierde.",Do read what is hanging on the wall there. It is not there for decoration.
 W2_HINT_PIX_0321,Ein neues Rundschreiben gilt sofort. Und wer schreibt die Rundschreiben? Niemand weiß es.,A new circular takes effect immediately. And who writes the circulars? Nobody knows.
@@ -5362,6 +5371,7 @@ W3_KAM1_PIX_0200_2,Ich merke mir Dinge. Ich merke mir dieses Ding.,I remember th
 W3_KAM1_MAX_0310,"Ein großer roter Knopf im Boden, der Gewicht will. Ich bin so ziemlich das Gegenteil von Gewicht, ich bin Sofa-Durchschnitt.","A big red button in the floor that wants weight. I'm pretty much the opposite of weight, I'm sofa average."
 W3_KAM1_MAX_0315,Ich stell mich drauf und hüpfe. Nichts. Der Knopf hat eindeutig höhere Ansprüche als ich.,I stand on it and jump. Nothing. The button clearly has higher standards than I do.
 W3_KAM1_MAX_0320,Ich stell mich drauf. Nichts. Für einen Bodenschalter bin ich Luft.,I stand on it. Nothing. To a floor switch I'm thin air.
+W3_KAM1_MAX_0325,"Der Schalter hat seine Arbeit getan. Die Tür ist offen, und Bernd schmollt an der Decke.","The switch has done its job. The door's open, and Bernd is sulking up by the ceiling."
 W3_KAM1_MAX_0330,"Bernd. Grauer Würfel, Wackelaugen, Smiley. Er schwebt. In der Code-Sicht steht: „schwer“. Ein schwebender Würfel ist schwer. Klar.","Bernd. Grey cube, googly eyes, smiley. He floats. In code view it says ""heavy"". A floating cube is heavy. Sure."
 W3_KAM1_MAX_0335,Auf seiner Seite ist ein Herz. Ich soll ihn bestimmt nicht liebhaben. Zu spät.,There's a heart on his side. I'm probably not supposed to love him. Too late.
 W3_KAM1_MAX_0340,Ich schieb ihn zum Schalter. Er schwebt zurück. Ich schieb ihn wieder. Er schwebt zurück. Bernd hat Prinzipien.,I push him to the switch. He floats back. I push him again. He floats back. Bernd has principles.
@@ -5719,7 +5729,8 @@ W3_HINT_PIX_0330_2,"Danach Automat benutzen, „Déjà-vu“ wählen. Ich will d
 W3_HINT_PIX_0340,"Zwei Pastillen. Eine macht es bequem, eine macht es wahr. Du weißt, welche du nehmen würdest. Nimm die andere.","Two lozenges. One makes it comfortable, one makes it true. You know which one you would take. Take the other."
 W3_HINT_PIX_0350,"Die blaue führt aufs Sofa. Da warst du schon, sechzehn Jahre lang.","The blue one leads to the sofa. You have been there, for sixteen years."
 W3_HINT_PIX_0350_2,"Vierzehn Jahre davon war ich dabei, und ich kann dir versichern: Es war nicht spannend.","I was there for fourteen of them, and I can assure you: it was not exciting."
-W3_HINT_PIX_0360,Nimm die rote. Ich fange dich nicht auf. Das macht der Mann in der Strickjacke.,Take the red one. I will not catch you. The man in the cardigan does that.
+W3_HINT_PIX_0360,"Nimm die rote. Zweimal in der Tasche anklicken, dann ist sie geschluckt.","Take the red one. Click it twice in your pocket, and it's swallowed."
+W3_HINT_PIX_0360_2,Ich fange dich nicht auf. Das macht der Mann in der Strickjacke.,I will not catch you. The man in the cardigan does that.
 W3_HINT_PIX_0410,"Die Oma weiß, dass du das Sparschwein zerschlägst. Sie sagt es dir ins Gesicht.",Granny knows you will smash the piggy bank. She says it to your face.
 W3_HINT_PIX_0410_2,"Benutze das. Alles, was einem ins Gesicht gesagt wird, kann man umdrehen.",Use that. Anything said to your face can be turned around.
 W3_HINT_PIX_0420,"Wenn etwas sowieso passiert, kann man es auch gleich hinter sich bringen. Sag ihr das. Höflich. Oma-höflich.","If something is going to happen anyway, you might as well get it over with. Tell her that. Politely. Granny-politely."

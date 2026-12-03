@@ -20,7 +20,7 @@ func _ansehen() -> void:
 
 ## Ein Gegenstand auf das Pixel-Feld (oder das Feld auf einen Gegenstand) zählt wie der Gegenstand
 ## auf Pixel im Raum, wo es dafür eine eigene Reaktion gibt (GD-W1-15: Ziegenfell-Vorleger).
-const WIE_AUF_PIXEL := ["ZiegenfellVorleger"]
+const WIE_AUF_PIXEL := ["ZiegenfellVorleger", "Kaugummi"]  # Kaugummi: GD-W2-08 (Duell)
 
 
 func _kombinieren(item: PopochiuInventoryItem) -> bool:

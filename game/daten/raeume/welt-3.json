@@ -5373,7 +5373,7 @@
      ],
      "gehe": [
       316,
-      338
+      318
      ],
      "ansehen": [
       {
@@ -5402,6 +5402,14 @@
        "bedingung_text": "vor dem Tausch"
       },
       {
+       "zeile": "W3_KAM1_MAX_0325",
+       "sprecher": "MAX",
+       "blasen": [
+        "W3_KAM1_MAX_0325"
+       ],
+       "bedingung_text": "nach dem Tausch"
+      },
+      {
        "zeile": "W3_KAM1_MAX_0340",
        "sprecher": "MAX",
        "blasen": [
@@ -5417,14 +5425,6 @@
          ]
         }
        ]
-      },
-      {
-       "zeile": "W3_KAM1_NAR_0460",
-       "sprecher": "NAR",
-       "blasen": [
-        "W3_KAM1_NAR_0460"
-       ],
-       "bedingung_text": "nach dem Tausch, Animation Bernd beleidigt, Jingle"
       }
      ]
     },

@@ -650,6 +650,7 @@ Rätsel 6, Teil 1: die Zutaten. Reihenfolge egal. Nach der dritten Zutat verlang
 | W1\_HOGG\_MAX\_0510 | Max | Ei rein. Es blubbert gelb, so wie bei jedem Pfannkuchen. | Ei auf Kessel |
 | W1\_HOGG\_MAX\_0520 | Max | Milch rein. Der ganze Krug. | Ziegenmilch auf Kessel |
 | W1\_HOGG\_PIX\_0530 | Pixel | Du hast die ganze Milch in einen Kessel gekippt, ohne einen einzigen Tropfen für den Kater. // Ich merke mir das. Lebenslang. Und Katzen haben, wie du weißt, neun davon. | nach 0520 |
+| W1\_HOGG\_MAX\_0525 | Max | Leer. Da muss erst Milch rein, sonst rühr ich nur heiße Luft. | Max hält den leeren Krug über den Kessel |
 | W1\_HOGG\_MAX\_0540 | Max | Pilz rein, und jetzt leuchtet es. Ich hab einen Pfannkuchen mit eingebauter Beleuchtung gemacht. | Leuchtpilz auf Kessel |
 | W1\_HOGG\_ALW\_0550 | Alwin | Nicht den Fisch! Das wäre eine Quiche! | Thunfischdose auf Kessel |
 | W1\_HOGG\_MAX\_0560 | Max | Käse rein, und es wird ein Auflauf. Alwin hat bestimmt Regeln dagegen. Glaube ich zumindest. | Käsefondue auf Kessel |
