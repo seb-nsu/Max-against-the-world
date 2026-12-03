@@ -1,0 +1,168 @@
+{
+ "bild": [
+  394,
+  263
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 301,
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 154,
+   "schleife": true
+  },
+  "megafon": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "handy_nehmen": {
+   "von": 11,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "sprung": {
+   "von": 14,
+   "bilder": 4,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "aufkleber_polieren": {
+   "von": 18,
+   "bilder": 2,
+   "ms": 150,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "ausrutschen": {
+   "von": 20,
+   "bilder": 3,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "gestank_flucht": {
+   "von": 23,
+   "bilder": 2,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "amboss": {
+   "von": 25,
+   "bilder": 2,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (dr_werbepause) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

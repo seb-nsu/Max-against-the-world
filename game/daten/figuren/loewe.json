@@ -1,0 +1,93 @@
+{
+ "bild": [
+  244,
+  203
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 330,
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 141,
+   "schleife": true
+  },
+  "schnauben": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "augen_rollen": {
+   "von": 10,
+   "bilder": 2,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "sprung_krone": {
+   "von": 12,
+   "bilder": 6,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (loewe) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

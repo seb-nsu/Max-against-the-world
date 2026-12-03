@@ -1,0 +1,53 @@
+{
+ "bild": [
+  190,
+  109
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 310,
+   "schleife": true,
+   "folge": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 141,
+   "schleife": true
+  },
+  "rennen": {
+   "von": 8,
+   "bilder": 8,
+   "ms": 60,
+   "schleife": true
+  },
+  "hinlegen": {
+   "von": 16,
+   "bilder": 5,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (gepard) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

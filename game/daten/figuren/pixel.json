@@ -1,6 +1,6 @@
 {
  "bild": [
-  126,
+  164,
   103
  ],
  "animationen": {
@@ -499,7 +499,76 @@
     2,
     0
    ]
+  },
+  "kerzengerade": {
+   "von": 137,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "drehbuch_stibitzen": {
+   "von": 139,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "heldenpose": {
+   "von": 141,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "hoodie_ziehen": {
+   "von": 143,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  },
- "spalten": 130
+ "spalten": 99,
+ "quelle": "tools/grafik_w4/gesten_w4.py (pixel) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

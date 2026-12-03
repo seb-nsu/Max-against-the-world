@@ -26,6 +26,8 @@ const KANAL_FREI := {"gluecksrad": "R2", "sitcom_kueche": "R2", "savanne": "R2",
 ## Genre je Raum (Spukhaus gehört zum Mitternachts-TV, die Fabrik zum Comic-Kanal)
 const GENRE := {"friedhof": "grusel", "spukhaus_keller": "grusel", "spukhaus_halle": "grusel",
 	"kapitolis": "comic", "fondue_fabrik": "comic"}
+## Räume, in denen Max nach R10 als Käsemann zu sehen ist
+const COMIC_KANAL := ["kapitolis", "fondue_fabrik", "werbespot_set"]
 const SENDERZENTRALE := ["empfang", "kellerarchiv", "zappmanns_studio"]
 const TASTEN := ["taste_pause", "taste_rueckspulen", "taste_stumm", "taste_untertitel",
 	"taste_sendersuchlauf", "splitscreen_adapter"]
@@ -70,6 +72,10 @@ const PANELS := ["panel_schurke_lacht", "panel_held_springt", "panel_explosion",
 ## Einzelbilder der Fabrik (R10c): falsche Bilder enden in Gags
 const EINZELBILD_FALSCH := {0: ["W4_FABR_NAR_0190", "W4_FABR_MAX_0200"], 1: ["W4_FABR_NAR_0210", "W4_FABR_MAX_0220"],
 	3: ["W4_FABR_NAR_0230", "W4_FABR_MAX_0240"]}
+## Max' Pose zu jedem Einzelbild (tools/grafik_w4/max_posen_w4.py aus dem Bogen W4-P03): abgeprallt, kopfüber am
+## Hebel, in Folie; Bild drei endet mit dem Herausklettern aus dem Bottich (FABR_MAX_0280)
+const EINZELBILD_POSE := {0: "res://grafik/figuren/max_posen/fabrik_1.png", 1: "res://grafik/figuren/max_posen/fabrik_2.png",
+	3: "res://grafik/figuren/max_posen/fabrik_3.png", 2: "res://grafik/figuren/max_posen/fabrik_4.png"}
 
 ## Gags der Tasten je Raum (allein benutzt) und je Figur (auf die Figur gezogen)
 const TASTE_RAUM := {
@@ -153,6 +159,8 @@ const SPAEHEN := {"gluecksrad": "W4_RAU_PIX_0070", "sitcom_kueche": "W4_RAU_PIX_
 	"empfang": "W4_RAU_PIX_0130"}
 
 ## Spielfläche des Zombie-Tanzes (Regeln in skripte/minispiele/zombie_tanz.gd)
+## Zappmann sitzt im Kampf ab dem Archivband auf dem Goldenen Sofa (rechter Platz), bis er aufgibt.
+const ZAPP_SOFA := Vector2(365, 288)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
 ## Zahl der Fehlversuche beim Zombie-Tanz (nur im Raum)
 var _tanz_fehler := 0
@@ -369,6 +377,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"Kommissar": (rid == "savanne" and not im_sitcom) or (rid == "sitcom_kueche" and im_sitcom),
 		"SitcomVater": (rid == "sitcom_kueche" and not _g("R6")) or (rid == "spukhaus_keller" and _g("R6")),
 		"Hyaene": rid == "savanne" and not _g("R4"),
+		"Geist": rid == "spukhaus_keller" and not _g("R6"),   # flieht bei KELL_GST_0290
 		"SuperSiegfried": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"Fledermann": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"WonderWilma": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
@@ -398,6 +407,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 func _raum_betreten(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
 	_tanz_fehler = 0
+	_bildvarianten(rid)
 	if rid != "rauschen" and not Zustand.ist("W4_PIXEL_IM_RAUSCHEN"):
 		Zustand.setze_wert("W4_MAX_RAUM", rid)
 	# Genre-Logik: Max' Gegenstände nehmen das Genre des Senders an
@@ -413,6 +423,54 @@ func _raum_betreten(raum: CQRaum) -> void:
 				Zustand.loese("R10a")
 			if _hat("bananenschale") and _zustand_gegenstand("bananenschale") == "faulig":
 				Zustand.setze_wert("W4_BANANE", "Stinkbombe")
+
+
+## Figuren mit zweitem Bild (tools/grafik_w4/figuren_stand.py): Fledermann hängt in Kapitolis am Laternenarm,
+## der Vater sitzt im Spukhaus-Keller auf der Kiste, Löwe mit Krone nach dem Savannen-Fall, Gepard liegt nach dem Sprint.
+func _bildvarianten(rid: String) -> void:
+	_variante("Fledermann", "fledermann_kopfueber" if rid == "kapitolis" else "")
+	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
+	_variante("Loewe", "loewe_krone" if _g("R4") else "")
+	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
+	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
+	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
+	_variante("Max", "max_kaesemann" if rid in COMIC_KANAL and _g("R10")
+			and not Zustand.ist("W4_KAESEMANN_ABGELEGT") else "")
+	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) >= 3 and not _g("R13"):
+		_zappmann_sitzt(true)
+
+
+## Zappmann aufs Sofa (Ruhe und Reden als Sitzbild) oder wieder auf die Beine; mit Geste hinsetzen/aufstehen.
+func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
+	var c = C.get_character("Zappmann")
+	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation("sitzen"):
+		return
+	if sitzt:
+		c.position = ZAPP_SOFA
+		c.update_scale()
+		c.talk_animation = "sitzen"
+		if mit_geste:
+			await c.geste("hinsetzen", true, "sitzen")
+		else:
+			c.idle_animation = "sitzen"
+			c._play_idle()
+	else:
+		c.talk_animation = "talk"
+		if mit_geste:
+			await c.geste("aufstehen", true, "idle")
+		else:
+			c.idle_animation = "idle"
+			c._play_idle()
+
+
+## Figur sn auf eine Bildvariante setzen (leer = ihr normales Blatt), nur wenn sie im Raum steht.
+func _variante(sn: String, variante: String) -> void:
+	var c = C.get_character(sn)
+	if not c is CQFigur or not c.is_inside_tree():
+		return
+	var soll := variante if variante != c.objekt_id() else ""
+	if c.grafik_variante != soll:
+		c.grafik_laden(soll)
 
 
 ## Szene beim ersten Betreten (einmal je Raum)
@@ -569,6 +627,9 @@ func _sender_wechseln(ziel: String, von := "") -> void:
 			and not _g("R3") and _hat("billig_fernbedienung"):
 		Zustand.setze("W4_KOMMISSAR_KOMMT")
 	Zustand.setze("W4_KOMMISSAR_FOLGT", false)
+	# Käsemann gibt es nur im Comic-Kanal (Entscheidung 26. Nov. 2026): beim ersten Verlassen Maske ab
+	if von in COMIC_KANAL and not ziel in COMIC_KANAL and _g("R10") and _einmal("W4_KAESEMANN_ABGELEGT"):
+		await _sag("W4_FERN_MAX_0280")
 	Klang.geraeusch("umschalten")
 	await _sag("W4_FERN_NAR_0060")
 	I.active = null
@@ -906,11 +967,32 @@ func benutzen_gepard(_obj, _x) -> bool:
 	if Zustand.ist("W4_GEPARD_LIEGT"):
 		await _sag("W4_VERH_GEP_0140")
 	else:
-		await _szene(["W4_VERH_GEP_0120", "W4_VERH_MAX_0130"])
+		await _sag("W4_VERH_GEP_0120")
+		await _gepard_sprint()
+		await _sag("W4_VERH_MAX_0130")
 		Zustand.setze("W4_GEPARD_LIEGT")
+		_bildvarianten(_raum_id())
 		if _einmal("W4_ERZAEHLER_GEPARD"):
 			await _sag("W4_VERH_ERZ_0090")
 	return true
+
+
+## Sprint (Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt; tools/grafik_w4/tier_meshy.py): weg von Max
+## links aus dem Bild, ohne andere Tiere zu kreuzen; kommt zurück, legt sich hin und liegt dann an seinem Platz
+## (Variante gepard_liegt über _bildvarianten).
+func _gepard_sprint() -> void:
+	var g = C.get_character("Gepard")
+	if not g is CQFigur or not g.is_inside_tree() or not g.hat_animation("rennen"):
+		return
+	var platz: Vector2 = g.position
+	await g.laufen_zu(Vector2(-140, platz.y + 10.0), 380.0, "rennen")
+	g.position = Vector2(-140, platz.y + 6.0)
+	if not Spiel.testmodus:
+		await g.get_tree().create_timer(1.5).timeout
+	await g.laufen_zu(platz, 340.0, "rennen")
+	g.schauen_zu(platz.x + 100.0)
+	# bremst, trabt aus und legt sich hin (Bogen W4-T09); bleibt liegen, bis die Variante gepard_liegt greift
+	await g.geste("hinlegen", true, g.GESTE_HALTEN)
 
 
 func pixel_gepard(_obj, _x) -> bool:
@@ -926,6 +1008,7 @@ func benutzen_flamingos(_obj, _x) -> bool:
 	if Zustand.ist("W4_GEPARD_VERHOERT") and not _g("R4b"):
 		await _szene(["W4_VERH_FLA_0180", "W4_VERH_MAX_0190"])
 		Zustand.loese("R4b")
+		_bildvarianten(_raum_id())
 		return true
 	return false
 
@@ -977,11 +1060,24 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 		await _sag("W4_VERH_HYA_0440")
 		return true
 	await _szene(["W4_VERH_MAX_0340", "W4_VERH_HYA_0350", "W4_VERH_NAR_0360", "W4_VERH_LOE_0370",
-		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", "W4_VERH_KOM_0410",
+		"W4_VERH_PIX_0380", "W4_VERH_KOM_0390", "W4_VERH_HYA_0400", _hyaene_abgang, "W4_VERH_KOM_0410",
 		_geben.bind("taste_rueckspulen"), "W4_VERH_MAX_0420", "W4_VERH_ERZ_0430"])
 	await _geben("taste_rueckspulen")
 	Zustand.loese("R4")
+	_bildvarianten(_raum_id())
 	return true
+
+
+## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
+## (tools/grafik_w4/tier_meshy.py). Erst nach vorn an den Bildrand, dann links hinaus, damit sie nicht über den
+## liegenden Geparden läuft; danach ist sie weg (Abgang ohne Rückfall in den Stand).
+func _hyaene_abgang() -> void:
+	var h = C.get_character("Hyaene")
+	if not h is CQFigur or not h.is_inside_tree():
+		return
+	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 70.0)
+	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
+	Spiel.figur_hier("Hyaene", false)
 
 
 func gegenstand_geier(_obj, iid) -> bool:
@@ -1064,10 +1160,21 @@ func _zombies_zurueck() -> void:
 func _genre_tuer() -> void:
 	await _szene(["W4_KELL_MAX_0210", "W4_KELL_NAR_0220", "W4_KELL_MAX_0230", "W4_KELL_SOH_0240",
 		"W4_KELL_SMU_0250", "W4_KELL_MAX_0260", "W4_KELL_NAR_0270", "W4_KELL_VAT_0280", "W4_KELL_GST_0290",
-		"W4_KELL_MAX_0300", "W4_KELL_VAT_0310", "W4_KELL_MAX_0320", "W4_KELL_VAT_0330"])
+		_geist_flucht, "W4_KELL_MAX_0300", "W4_KELL_VAT_0310", "W4_KELL_MAX_0320", "W4_KELL_VAT_0330"])
 	Zustand.loese("R6")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
+
+
+## Der Geist flieht (KELL_GST_0290) von Max weg durch die Wand und bleibt danach fort (Flucht-Pose aus
+## Bogen W4-T05, Schleife „flucht“).
+func _geist_flucht() -> void:
+	var g = C.get_character("Geist")
+	if not g is CQFigur or not g.is_inside_tree():
+		return
+	var ziel_x := -80.0 if C.player.position.x > g.position.x else 720.0
+	await g.laufen_zu(Vector2(ziel_x, g.position.y - 20.0), 260.0, "flucht")
+	Spiel.figur_hier("Geist", false)
 
 
 ## Laken im Keller: nur ein Gag, das echte Bettlaken wirft der Fledermann.
@@ -1157,6 +1264,12 @@ func gegenstand_bottiche(_obj, iid) -> bool:
 	return false
 
 
+## Max zeigt eine Einzelpose (leer: zurück zum Sprite)
+func _max_pose(bild: String) -> void:
+	if C.player is CQFigur:
+		await C.player.pose_zeigen(bild, 0.15)
+
+
 ## Rückspulen in der Fabrik hält den Unfall an vier Einzelbildern an; Bild drei ist der offene
 ## Bottich (R10c).
 func _einzelbilder() -> void:
@@ -1164,7 +1277,8 @@ func _einzelbilder() -> void:
 	var wahl := await Spiel.auswahl(["UI_OBJ_EINZELBILD_1", "UI_OBJ_EINZELBILD_2", "UI_OBJ_EINZELBILD_3",
 		"UI_OBJ_EINZELBILD_4"])
 	if EINZELBILD_FALSCH.has(wahl):
-		await _szene(EINZELBILD_FALSCH[wahl] + ["W4_FABR_PIX_0250"])
+		var f: Array = EINZELBILD_FALSCH[wahl]
+		await _szene([f[0], _max_pose.bind(EINZELBILD_POSE[wahl]), f[1], _max_pose.bind(""), "W4_FABR_PIX_0250"])
 		return
 	if wahl != 2:
 		return
@@ -1174,11 +1288,13 @@ func _einzelbilder() -> void:
 	if not (_hat("bettlaken") and _g("R10b")):
 		await _sag("W4_FABR_MAX_0370")
 		return
-	await _szene(["W4_FABR_MAX_0260", "W4_FABR_NAR_0270", "W4_FABR_MAX_0280", "W4_FABR_PIX_0290",
+	await _szene(["W4_FABR_MAX_0260", "W4_FABR_NAR_0270", _max_pose.bind(EINZELBILD_POSE[2]), "W4_FABR_MAX_0280",
+		_max_pose.bind(""), "W4_FABR_PIX_0290",
 		"W4_FABR_WIL_0300", "W4_FABR_MAX_0310", "W4_FABR_SIE_0320", "W4_FABR_FLE_0330", "W4_FABR_MAX_0340",
 		"W4_FABR_PIX_0350"])
 	Zustand.loese("R10c")
 	Zustand.loese("R10")
+	_bildvarianten(_raum_id())   # jetzt Käsemann
 #endregion
 
 #region R11 Werbespot ##############################################################################
@@ -1352,7 +1468,8 @@ func _kampf(t: String) -> void:
 			elif schritt < 2:
 				await _sag("W4_STUD_MAX_0560")
 			elif schritt == 2:
-				await _szene(["W4_STUD_NAR_0230", "W4_STUD_ZAP_0240", "W4_STUD_MAX_0250", "W4_STUD_NAR_0260"])
+				await _szene([_zappmann_sitzt.bind(true, true), "W4_STUD_NAR_0230", "W4_STUD_ZAP_0240",
+					"W4_STUD_MAX_0250", "W4_STUD_NAR_0260"])
 				Zustand.setze_wert("W4_KAMPF", 3)
 			else:
 				await Spiel.ersatz()
@@ -1363,12 +1480,14 @@ func _kampf(t: String) -> void:
 				await _sag("W4_STUD_MAX_0570")
 			elif schritt == 3:
 				await _szene(["W4_STUD_MAX_0270", "W4_STUD_NAR_0280", "W4_STUD_MAX_0290"])
+				Zustand.setze("W4_APPLAUS_AUS")   # Hintergrund: Applaus-Schild aus
 				Zustand.setze_wert("W4_KAMPF", 4)
 			else:
 				await Spiel.ersatz()
 		"taste_untertitel":
 			if schritt == 4:
 				await _szene(["W4_STUD_ZAP_0300", "W4_STUD_MAX_0310", "W4_STUD_PIX_0320", "W4_STUD_NAR_0330"])
+				Zustand.setze("W4_QUOTE_ROT")     # Hintergrund: Quote eingebrochen
 				Zustand.setze_wert("W4_KAMPF", 5)
 			else:
 				await _sag("W4_STUD_MAX_0530")
@@ -1382,7 +1501,7 @@ func _kampf(t: String) -> void:
 func _sieg() -> void:
 	var zeilen := ["W4_STUD_ZAP_0340", "W4_STUD_MAX_0350", "W4_STUD_NAR_0360", "W4_STUD_ZAP_0370",
 		"W4_STUD_MAX_0380", "W4_STUD_ZAP_0390", "W4_STUD_MAX_0400", _geben.bind("goldene_fernbedienung"),
-		"W4_STUD_ZAP_0410", "W4_STUD_PIX_0420"]
+		_zappmann_sitzt.bind(false, true), "W4_STUD_ZAP_0410", "W4_STUD_PIX_0420"]
 	if not _hinweis_stufe_3():
 		zeilen.append("W4_STUD_PIX_0440")
 	zeilen.append("W4_STUD_PIX_0450")
