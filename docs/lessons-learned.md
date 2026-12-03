@@ -561,3 +561,8 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
   kein konstanter Ausdruck) fällt erst im Godot-Test auf. Nach Änderungen an `skripte/welt_*.gd` den Anspiel-Test
   der Welt laufen lassen.
 
+- Test-Hilfen dürfen kein unsichtbares Objekt als Treffer liefern. Der Rückfall in `_objekt()` (Welt-3-Test) hat
+  eine falsche Prüfung grün gehalten: Sie erwartete das Sparschwein nach R4, das dort längst ausgeblendet ist
+  (AP-24, WF-05).
+- `alles_pruefen.py` zählt Warnungen aus `pruefen.py` als Fehler. Eine neue Prüfregel für ältere Abschnitte erst
+  als Hinweis (`H`) einführen und mit `--hinweise` ansehen, sonst wird die CI rot (AP-24, WF-11).
