@@ -273,6 +273,7 @@ Diese Bewegungen haben keinen 3D-Clip und werden Bild für Bild gemalt. Bei Effe
 | Testkammer 3 | Tür redet | 9 | 4 | Schleife | EFFEKT, about 20x36: only the small control panel beside the exit door, matching the attached background crop: three tiny green lights blink in a speaking rhythm. 4 frames, loops |
 | Max | Verwandlung in die Ente | 7 | 6 | einmalig | EFFEKT, 96x200: a green digital glitch of square pixels flickering around a standing figure and dissolving, horizontal scan streaks. 6 frames, plays once, the game cross-fades Max and Max als Ente underneath |
 | Büroturm, 50. Stock | Terminal spricht | 7 | 4 | Schleife | EFFEKT, about 30x24: only the small green-screen terminal on the side table, matching the attached background crop: short green text lines scroll up and a cursor blinks while Pixel's hints appear. 4 frames, loops |
+| M.U.T.T.I. | Dampfseufzer | 11 | 4 | einmalig | EFFEKT, about 48x32: a long soft puff of white steam escaping sideways from a machine joint, curling and fading, transparent background. 4 frames, plays once (zur langen Fassung des Herunterfahrens, R5-AN-66, AP-08) |
 
 ### Posenbögen
 

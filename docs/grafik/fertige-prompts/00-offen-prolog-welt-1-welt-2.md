@@ -3760,11 +3760,11 @@ NEGATIVE: no characters, no boy Max, no boxes, tiles, frames or cell borders, no
 
 ### PF-G10: Werbeblock
 
-**Hinweis:** EFFEKT, 4 Bilder plus 1 Störbild, 640×360, ohne Farb-Baustein
+**Hinweis:** EFFEKT, 3 Bilder, 640×360, ohne Farb-Baustein
 
 ```text
 STYLE: Visual effect frames for a 2D game, frames side by side in one row, evenly spaced, frame count as given in the motif, every frame the same size with the effect centered, flat cel shading, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no frames or panels, no text.
-SUBJECT: Full-screen TV commercial frames, 640x360 each, cheap 1990s studio look, flat bright colors, no text: a tall glass of milk with a sparkle on a blue backdrop; a smiling black-and-white cartoon cow (not purple); a big blank price tag; a white flash. Fifth frame: the cow frame torn by horizontal glitch lines.
+SUBJECT: Full-screen TV commercial frames, cheap 1990s studio look, flat bright colors, no text, three pictures side by side on the same plain bright blue studio backdrop: a tall glass of milk with one big white sparkle at the rim; a smiling black-and-white cartoon cow (not purple), front view from the chest up, one hoof raised as if presenting something; a big blank bright yellow price tag with a red border and a string at the top.
 NEGATIVE: no characters, no boy Max, no boxes, tiles, frames or cell borders, no checkerboard, no ground shadow, no text, letters or numbers on any item, no extra items, no photorealism
 ```
 
@@ -4313,7 +4313,7 @@ NEGATIVE: no second character, no parts of the boy Max from the reference unless
 
 ```text
 STYLE: Character concept sheet in exactly the same style as the attached character sheet of the boy Max: same line weight, same flat cel shading, same light from upper left, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow. Exactly one character, full body, strict side view facing right, standing on a flat baseline, legs clearly visible. Draw only this new character: do not copy any heads, legs, shoes or other parts of the boy Max from the attached sheet into the image.
-SUBJECT: Zeldina: young athletic princess, short brown hair, freckles, a small golden crown tied on with string, rust-orange travel cape over a brown leather vest and a cream shirt, dark brown trousers, sturdy boots, no moving box; a black crooked wand in her right hand, standing upright, facing right, determined grin.
+SUBJECT: Zeldina: young athletic princess, short brown bob with freckles, a polished small golden tiara with a tiny red gem tied on under her chin with a piece of string, a deep teal princess gown with puffed sleeves and a fitted bodice with gold trim, the long skirt hitched up and knotted at one side above the knee, sturdy brown lace-up boots, white gloves; no moving box and no sword; a black crooked wand in her right hand, standing upright, facing right, determined grin.
 NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark
 ```
 
@@ -4369,7 +4369,7 @@ NEGATIVE: no second character, no parts of the boy Max from the reference unless
 ```text
 STYLE: Key pose sheet for a 2D game animation in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The key poses side by side in one row from left to right in the order of the action, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose. Solid flat magenta (#ff00ff) background filling the whole image.
 SUBJECT: the character exactly as on the attached character sheet: same face, head size, proportions, costume and colors, nothing redesigned.
-CHARACTER (appearance only, word for word from its sheet; ignore the pose in it): Zeldina: young athletic princess, short brown hair, freckles, a small golden crown tied on with string, rust-orange travel cape over a brown leather vest and a cream shirt, dark brown trousers, sturdy boots, no moving box; a black crooked wand in her right hand, standing upright, facing right, determined grin.
+CHARACTER (appearance only, word for word from its sheet; ignore the pose in it): Zeldina: young athletic princess, short brown bob with freckles, a polished small golden tiara with a tiny red gem tied on under her chin with a piece of string, a deep teal princess gown with puffed sleeves and a fitted bodice with gold trim, the long skirt hitched up and knotted at one side above the knee, sturdy brown lace-up boots, white gloves; no moving box and no sword; a black crooked wand in her right hand, standing upright, facing right, determined grin.
 ACTION (3 key poses of a 6-frame animation of about 0.6 s): (1) 0.0 s: Zeldina jams a black crooked wand into a door bolt and twists it; (2) 0.3 s: sparks fly; (3) 0.6 s: the bolt springs open.
 FRAMES: draw all 6 frames side by side, left to right, in the order they play: the key poses above at their times and evenly spaced in-between frames, so the motion reads smoothly; every frame differs visibly from its neighbours, no two frames identical.
 SPACING: divide the image into 6 equal columns, one frame per column, with a clear strip of empty magenta between neighbouring frames, at least as wide as the character's head; every part of a frame, including raised arms, tools, tongs, tails, capes and effects, stays completely inside its own column and never reaches into or overlaps the next frame. Draw the character smaller if needed to keep the gaps, the same size in every frame.

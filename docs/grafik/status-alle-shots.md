@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 9 | 0 | 0 | 0 | 6 | 15 |
-| Welt 1 (W1) | 87 | 0 | 0 | 0 | 1 | 88 |
-| Welt 2 (W2) | 97 | 0 | 0 | 0 | 1 | 98 |
+| Prolog und Finale (PF) | 17 | 3 | 0 | 0 | 47 | 67 |
+| Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
+| Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 127 | 3 | 0 | 1 | 2 | 133 |
+| Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **402** | **3** | **0** | **1** | **98** | **504** |
+| **gesamt** | **410** | **6** | **0** | **1** | **150** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -27,7 +27,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B03 | Opa: Panik | Bewegung | nacht/PF-B03_opa_panik.png | opa_panik | eingebaut, in main (PR #30) |  |
 | PF-B04 | Oma: Treppe steigen | Bewegung | runde2/PF-B04_oma_treppe.png (+1 weitere) | oma_treppe_steigen | nicht eingebaut | Bewegung fertig; Oma hat noch kein Spiel-Sprite |
 | PF-B05 | Mutter: Liste lesen | Bewegung | runde2/PF-B05_mutter_liste.png | mutter_liste_lesen | nicht eingebaut | Bewegung fertig; Mutter hat noch kein Spiel-Sprite |
-| PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | runde2/PF-B06_zeldina_zauberstab.png | zeldina_zauberstab_einsetzen | nicht eingebaut | Bewegung fertig; Zeldina trägt im Finale einen Umhang, braucht ein eigenes Finale-Sprite |
+| PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | runde2/PF-B06_zeldina_zauberstab.png | zeldina_zauberstab_einsetzen | nicht eingebaut | Bogen zeigt den alten Umhang; nach PF-F14 (Kleid wie im Spiel, 3.12.) neu aus dem Finale-Blatt |
 | PF-B07 | Roboter-Hausmeister: Ofentür halten | Bewegung | runde2/PF-B07_roboter_ofentuer.png | hausmeister_ofentuer_halten | nicht eingebaut | Bewegung fertig; Roboter-Hausmeister hat noch kein Spiel-Sprite |
 | PF-B08 | Gegenwart-Effekt: Verwandlung | Effekt | nacht/PF-B08_effekt_verwandlung.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | PF-B09 | Effekt: Maschine läuft | Effekt | runde2/ambiente/PF-B09_effekt_maschine.png | nein | nicht eingebaut | Streifen fertig; der Hintergrund Dachboden (Finale) mit der Maschine fehlt noch |
@@ -37,6 +37,58 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B13 | Opa: Reden | Bewegung | runde2/PF-B13_opa_reden.png | opa_reden | eingebaut, in main (PR #30) |  |
 | PF-B14 | Opa: An der Werkbank schrauben | Bewegung | runde2/PF-B14_opa_werkbank.png (+1 weitere) | opa_werkbank | eingebaut, in main (PR #30) |  |
 | PF-B15 | Opa: Kopf kratzen | Bewegung | fehlt | opa_kopf_kratzen | eingebaut, in main (PR #30) |  |
+| PF-R01 | Dachboden | Raum | w0_bg_dachboden_v03 mit drei Lichtstimmungen | – | eingebaut, in main |  |
+| PF-R02 | Dachboden, Finale | Raum | – | – | nicht eingebaut | fehlt; Bild-zu-Bild aus dem Dachboden (läuft, dann steht im selben Chat), Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-R03 | Wohnzimmer | Raum | w0_bg_wohnzimmer_v03 | – | eingebaut, in main |  |
+| PF-R04 | Wohnzimmer, Geburtstag | Raum | – | – | nicht eingebaut | fehlt; Bild-zu-Bild über „Wohnzimmer, Abend“, Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-R05 | Treppenhaus | Raum | w0_bg_treppenhaus_v02 | – | eingebaut, in main | Abend-Fassung fürs Finale fehlt (Bild-zu-Bild) |
+| PF-R06 | Supermarkt | Raum | – | – | nicht eingebaut | Platzhalter im Spiel; neues Konzeptbild, Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-F01 | Max | Figur | max.png | – | eingebaut, in main |  |
+| PF-F02 | Pixel | Figur | pixel.png | – | eingebaut, in main |  |
+| PF-F03 | Pixel, schlafend | Figur | pixel.png, Bewegung schlafen | – | abgedeckt durch andere Grafik (Bewegung schlafen) |  |
+| PF-F04 | Opa Konrad | Figur | opa.png | – | eingebaut, in main |  |
+| PF-F05 | Opa auf dem Sofa | Figur | – | – | nicht eingebaut | Welt 3/4-Szene; Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-F06 | Oma | Figur | – | – | nicht eingebaut | Platzhalter; zuerst, weil Meshy (PC-Liste Zeile 23) darauf wartet |
+| PF-F07 | Mutter | Figur | – | – | nicht eingebaut | Platzhalter; zuerst, weil Meshy (PC-Liste Zeile 23) darauf wartet |
+| PF-F08 | Max mit Drachenei | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
+| PF-F09 | Max mit Pharaonenkorn | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
+| PF-F10 | Max mit Energiezelle | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
+| PF-F11 | Max mit Goldener Fernbedienung | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-F12 | Opa mit Zündkapsel | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-F13 | Oma mit Gabel | Figur | – | – | nicht eingebaut | nach PF-F06, im selben Chat |
+| PF-F14 | Zeldina, Finale | Figur | – | – | nicht eingebaut | Prompt am 3.12. auf das Kleid aus dem Spiel umgestellt (kein Umhang); danach PF-B06 neu |
+| PF-F15 | Pixel auf dem Schrank | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-P01 | Oma | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P02 | Oma 2 | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P03 | Mutter | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P04 | Opa Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P05 | Opa Finale 2 | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P06 | Zeldina Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P07 | Roboter-Hausmeister | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P08 | Max Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P09 | Pixel Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-B16 | Effekt: Aus dem Bildschirm | Effekt | – | nein | – | Gemini-API oder Ambiente-Ebene |
+| PF-B17 | Effekt: Ofenfenster zappt | Effekt | – | nein | – | Gemini-API oder Ambiente-Ebene |
+| PF-B18 | Effekt: Kuchenduft | Effekt | – | nein | – | Gemini-API oder Ambiente-Ebene |
+| PF-B19 | Effekt: Zündkapsel glimmt | Effekt | – | nein | – | Gemini-API oder Ambiente-Ebene |
+| PF-B20 | Effekt: Kerzen | Effekt | – | nein | – | Gemini-API oder Ambiente-Ebene |
+| PF-G01 | Prolog (1×7) | Gegenstände | – | – | eingebaut, in main |  |
+| PF-G02 | Gegenwart (2×4) | Gegenstände | – | – | nicht eingebaut | im Spiel: Ei, Batterie, Omas Kekse; es fehlen Mehlsack, Einkaufsliste, WLAN-Zettel, Milchflasche, Kuchenstück |
+| PF-G03 | Deko Opas Haus (3×4) | Gegenstände | – | – | abgedeckt durch andere Grafik (ins Dachboden-Bild gemalt) |  |
+| PF-G04 | Zapp-O-Mat 3000 | Gegenstände | – | – | eingebaut, in main |  |
+| PF-G05 | Einsaug-Effekt | Gegenstände | – | – | nicht eingebaut | PC-Liste Zeile 11 (AP-08) |
+| PF-G06 | Werkbank-Ablage | Gegenstände | – | – | nicht eingebaut | R5-P-24 (AP-13): Mitbringsel liegen bisher als Inventarbild mit Skala dort; Prompt PF-G06 deckt Ei, Mehlsack, Zelle ab, PC-Liste Zeile 18 |
+| PF-G07 | Kalenderkreis | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G08 | Dachlampe | Gegenstände | – | – | abgedeckt durch andere Grafik (Lampe per tools/stimmung.py --lampe) |  |
+| PF-G09 | Fundkiste | Gegenstände | – | – | nicht eingebaut | Kiste ist ins Bild gemalt; Füllstände für „Reste sichtbar in der Fundkiste“ (AP-16) fehlen |
+| PF-G10 | Werbeblock | Gegenstände | – | – | nicht eingebaut | drei Bilder, Prompts in /mnt/project-files/textdurchgang/werbeblock-prompts.md (AP-09) |
+| PF-G11 | Lukenriegel | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G12 | Lukenklappe offen | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G15 | Abspann-Requisiten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-P10 | Max wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| PF-P11 | Pixel wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W1-B01 | Toadi: Rennen | Bewegung | nacht/W1-B01_toadi_rennen.png (+5 weitere) | nein | in main: toadi: walk (3D-Rig) |  |
 | W1-B02 | Toadi: Keuchen | Bewegung | nacht/W1-B02_toadi_keuchen.png | toadi_keuchen | eingebaut, in main (PR #30) |  |
 | W1-B03 | Toadi: Auf Max zeigen | Bewegung | nacht/W1-B03_toadi_zeigen.png | toadi_auf_max_zeigen | eingebaut, in main (PR #30) |  |
@@ -125,6 +177,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W1-B86 | Zauberwald: Eichhörnchen | lebendiger Hintergrund | runde2/ambiente/W1-B86_eichhoernchen.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B87 | Goblin-Bergwerk: Lore rollt | lebendiger Hintergrund | runde2/ambiente/W1-B87_lore.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | nein | nicht eingebaut | Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop |
+| W1-P01 | Pixel niest | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-P02 | Zeldina Thronsaal | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-B89 | Smaugi: Atem | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-B90 | Schwan: Wasserringe | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-B91 | Waldemar: Fußbad blubbert | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-G09 | Requisiten Welt 1 (1×3: Zauberstab, Ring, Kerze) | Gegenstände | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W2-B01 | Sobek, an Land: Kriechen | Bewegung | runde2/W2-B01_sobek_kriechen_a.png | sobek_land_kriechen | eingebaut, in main (PR #30) |  |
 | W2-B02 | Hofkater: Beleidigt weggehen | Bewegung | runde2/W2-B02_hofkater_gehen_a.png | hofkater_weggehen | eingebaut, in main (PR #30) |  |
 | W2-B03 | Schildkröte: Laufen | Bewegung | runde2/W2-B03_schildkroete_laufen_a.png | schildkroete_laufen | eingebaut, in main (PR #30) |  |
@@ -223,6 +281,10 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P59 | Beamter 2 | Figuren-Pose (Posenbogen) | runde2/W2-P59_beamter2.png | beamter_2_stempel_anhauchen | eingebaut, in main (PR #30) |  |
 | W2-P60 | Fächerwedler | Figuren-Pose (Posenbogen) | runde2/W2-P60_faecherwedler.png | faecherwedler_arm_ausschuetteln | eingebaut, in main (PR #30) |  |
 | W2-P61 | Ägypter aus dem Volk | Figuren-Pose (Posenbogen) | runde2/W2-P61_aegypter.png | aegypter_fuss_tippen | eingebaut, in main (PR #30) |  |
+| W2-P62 | Max Kaugummi | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-P63 | Pixel Kletterpartie | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-P64 | Max Landung | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-B38 | Kaugummiblase: Blase | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | WU-B01 | Max: Gehen | Bewegung | fehlt | nein | in main: max: walk |  |
 | WU-B02 | Max: Gehen nach vorn und nach hinten | Bewegung | nacht/WU-B02_max_gehen_hinten.png (+1 weitere) | max_gehen_hinten, max_gehen_vorn | eingebaut, in main (PR #30) |  |
 | WU-B03 | Max: Stehen | Bewegung | fehlt | nein | in main: max: idle |  |
@@ -409,6 +471,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-N03 | Kochbuch (Regel 2) | Nahansicht | welt3/nahansichten/W3-N03_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kochbuch.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N04 | Kritzelei (Regel 3) | Nahansicht | welt3/nahansichten/W3-N04_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kritzelei_kammer_2.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N05 | Morse-Tabelle (Rätsel 13) | Nahansicht | welt3/nahansichten/W3-N05_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/morse_tabelle.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
+| W3-B47 | M.U.T.T.I.: Dampfseufzer | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 
 ## Welt 4
 
