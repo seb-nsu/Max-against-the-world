@@ -1,9 +1,9 @@
 {
  "stand": "stand.png",
- "winkel": "../../clips/walking_woman.json",
+ "winkel": "../../clips/casual_walk.json",
  "zyklus": [
-  0,
-  23
+  19,
+  52
  ],
  "bilder": 8,
  "huefte": [
@@ -57,8 +57,8 @@
   ]
  ],
  "zentrieren": "voll",
- "ausschlag": 0.7,
- "fuss_faktor": 0.6,
+ "ausschlag": 0.75,
+ "fuss_faktor": 0.4,
  "fern_dunkel": 0.7,
  "bob": "huefte",
  "bob_faktor": 0.7,
@@ -103,29 +103,14 @@
    190
   ],
   [
-   20,
-   6,
-   6
+   150,
+   150,
+   165
   ],
   [
-   3,
-   3,
-   19
-  ],
-  [
-   34,
-   4,
-   31
-  ],
-  [
-   163,
-   156,
-   164
-  ],
-  [
-   38,
-   43,
-   68
+   120,
+   116,
+   128
   ]
  ],
  "umriss": [
@@ -138,15 +123,15 @@
  "dicke_saum": 10,
  "schuh_muster": {
   "zeilen": [
-   "...WWWWW..............",
-   "..WWWWWWWG............",
-   "..WWWWWWWWGG..........",
-   ".WWWNNWWWWWWGG........",
-   "WWWWWNNNWWWWWWWG......",
-   "WWWWWWWWWWWWWWWWWG....",
+   "....WWWWW.............",
+   "...WWWWWWWG...........",
+   "...WWWWWWWWLG.........",
+   "..WWWWWWWWLWLGG.......",
+   ".WWWWWWWWWWLWLWWG.....",
    "WWWWWWWWWWWWWWWWWWWG..",
-   "GGGGGGGGGGGGGGGGGGGGG.",
-   ".NNNNNNNNNNNNNNNNNNN.."
+   "WWWWWWWWWWWWWWWWWWWWG.",
+   "GGGGGGGGGGGGGGGGGGGGGG",
+   ".gggggggggggggggggggg."
   ],
   "farben": {
    "W": [
@@ -159,14 +144,19 @@
     178,
     190
    ],
-   "N": [
-    38,
-    43,
-    68
+   "L": [
+    150,
+    150,
+    165
+   ],
+   "g": [
+    120,
+    116,
+    128
    ]
   },
   "gelenk": [
-   5,
+   6,
    0
   ]
  },

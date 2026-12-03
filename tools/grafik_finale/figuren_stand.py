@@ -27,7 +27,15 @@ SCHUHE_BRAUN = {"oma": 172}
 BRAUN = {(83, 45, 79): (96, 60, 50), (108, 63, 99): (128, 86, 66), (46, 5, 34): (58, 32, 28)}
 # Der Mund geht beim Verkleinern verloren (Sebastian 03.12.: „Oma fehlt auch der Mund“): von Hand gesetzt,
 # Linie bis zum Profil mit Mundwinkel. Pixel (x, y, Farbe); reden_ruhe.py legt den offenen Mund an dieselbe Stelle.
-MUND = {"oma": [(x, 40, (16, 6, 13)) for x in range(47, 52)] + [(51, 39, (181, 132, 126))]}
+MUND = {"oma": [(x, 40, (16, 6, 13)) for x in range(47, 52)] + [(51, 39, (181, 132, 126))],
+        # Mutter (Sebastian 03.12.): der Mund war nur ein brauner Strich; jetzt ein dunkles Lächeln mit Winkel
+        "mutter": [(x, 30, (20, 6, 6)) for x in range(43, 48)] + [(42, 29, (20, 6, 6)), (48, 30, (204, 148, 135))]}
+
+# Mutters Turnschuhe kommen aus figur.py zerfasert (dunkle Schnürsenkel-Streifen, grüne Pixel in der Sohle).
+# Sie werden im Stand neu gezeichnet, aus demselben Muster wie im Lauf-Rig (tools/lauf_rig/figuren/mutter/konfig.json,
+# "schuh_muster"): ferner Schuh etwas höher und dunkler, naher Schuh davor. ab: ab dieser Zeile alles weg,
+# rechts_ab: darüber bis zu dieser Zeile nur rechts der Hose.
+SCHUH_STAND = {"mutter": dict(ab=187, rechts_ab=(181, 35), fern=(27, 183), nah=(20, 186), umriss=(38, 43, 68))}
 
 
 def magenta_weg(png):
@@ -64,6 +72,37 @@ def schuhe_braun(png, ab):
     Image.fromarray(a).save(png)
 
 
+def schuhe_zeichnen(png, fid, d):
+    import json
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    k = json.loads((WURZEL / "tools" / "lauf_rig" / "figuren" / fid / "konfig.json").read_text(encoding="utf-8"))
+    mu = k["schuh_muster"]
+    a = np.array(Image.open(png).convert("RGBA"))
+    a[d["ab"]:] = 0
+    y0, x0 = d["rechts_ab"]
+    a[y0:d["ab"], x0:] = 0
+    vorher = a[..., 3] > 0
+    for (sx, sy), hell in ((d["fern"], 0.82), (d["nah"], 1.0)):
+        neu = np.zeros_like(a)
+        for y, z in enumerate(mu["zeilen"]):
+            for x, c in enumerate(z):
+                if c in mu["farben"] and 0 <= sy + y < a.shape[0] and 0 <= sx + x < a.shape[1]:
+                    neu[sy + y, sx + x] = (*[int(v * hell) for v in mu["farben"][c]], 255)
+        m = neu[..., 3] > 0
+        ring = ndimage.binary_dilation(m) & ~m & ~vorher      # Kontur gegen Luft und gegen den fernen Schuh
+        a[m] = neu[m]
+        a[ring] = (*d["umriss"], 255)
+    # offene Kante der Hose über den Schuhen schließen
+    for y in range(y0, d["ab"]):
+        xs = np.nonzero(a[y, :, 3])[0]
+        hose = [x for x in xs if vorher[y, x]]
+        if hose and not (a[y, max(hose) + 1:, 3] > 0).any():
+            a[y, max(hose)] = (*d["umriss"], 255)
+    Image.fromarray(a).save(png)
+
+
 def mund_setzen(png, pixel):
     from PIL import Image
     im = Image.open(png).convert("RGBA")
@@ -87,6 +126,8 @@ def main():
             schuhe_weiss(ziel, SCHUHE_WEISS[fid])
         if fid in SCHUHE_BRAUN:
             schuhe_braun(ziel, SCHUHE_BRAUN[fid])
+        if fid in SCHUH_STAND:
+            schuhe_zeichnen(ziel, fid, SCHUH_STAND[fid])
         if fid in MUND:
             mund_setzen(ziel, MUND[fid])
         print(fid, ziel)

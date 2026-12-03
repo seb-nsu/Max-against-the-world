@@ -60,7 +60,7 @@ F = {
     "nashorn":          dict(hals=84, kx=(150, 198), mund=None, huefte=0.75, art="kopf", gelenk=(150, 50)),
     # Finale (tools/grafik_finale/figuren_stand.py, 03.12.)
     "oma":              dict(hals=44, kx=(22, 56), mund=(47, 40, 4), huefte=0.56, art="mund"),
-    "mutter":           dict(hals=36, kx=(16, 54), mund=(42, 30, 3), huefte=0.56, art="mund"),
+    "mutter":           dict(hals=36, kx=(16, 54), mund=(43, 30, 4), huefte=0.56, art="mund"),
     "flimmer":          dict(art="schweben"),
     "geist":            dict(art="schweben"),
     "flamingos":        dict(art="schweben"),
