@@ -79,10 +79,25 @@ MAX_ZEICHEN = 120
 MAX_BLASE = 140
 # Erzählzeilen (NAR) stehen höchstens 8 s oben im Bild (13 Zeichen je Sekunde): 100 Zeichen je Blase
 MAX_NAR = 100
-# Längen (Blasen, NAR, englische Spalte) brechen ab für Abschnitte, die schon gekürzt sind
-# (Review 20.11., W3-11); die übrigen melden sie als Hinweis, bis sie gekürzt sind.
-LAENGE_STRENG_ORTE = ("prolog", "welt-1", "welt-2", "welt-3")   # deutsche Blasen über MAX_BLASE
-LAENGE_STRENG_PRAEFIX = ("W3_", "ZS3_")                          # dazu NAR-Länge und englische Spalte
+# Längen (Blasen, NAR, englische Spalte) brechen in allen Abschnitten ab (Entscheidung 192, 03.12.: zu lange
+# Zeilen werden an einer natürlichen Pause in DE und EN gleich mit „//“ geteilt, nie gekürzt). Ausgenommen sind
+# nur Zeilen ohne solche Pause; sie bleiben lang und melden sich als Hinweis. Test: tools/pruefen.py --hinweise
+# zeigt genau diese Zeilen, und eine geteilte Ausnahme meldet sich als „steht in LAENGE_AUSNAHMEN“.
+_OHNE_PAUSE = "Entscheidung 192: keine Satzgrenze, an der DE und EN gleich passen; nicht kürzen"
+LAENGE_AUSNAHMEN = {k: _OHNE_PAUSE for k in (
+    "W1_HOGG_NAR_0010", "W2_FINA_NAR_0070", "W4_KELL_NAR_0270", "W4_FABR_NAR_0020", "W4_EMPF_NAR_0010",
+    "W4_STUD_NAR_0100", "W4_STUD_NAR_0360", "FI_RUF_NAR_0060", "FI_RUF_NAR_0180", "FI_ABSP_NAR_0100",
+    "FI_ABSP_NAR_0130")}
+_laenge_gemeldet = set()
+
+
+def laenge_melden(zid, ort, text):
+    zid = zid.replace("\\", "")
+    if zid in LAENGE_AUSNAHMEN:
+        _laenge_gemeldet.add(zid)
+        H(ort, text)
+    else:
+        W(ort, text)
 # Festgelegte Zahl der Nahansichten im ganzen Spiel (entscheidungen.md)
 NAHANSICHTEN_GESAMT = 15
 
@@ -392,11 +407,10 @@ def pruefe_skript(ab, d, codes, kuerzel, alle_ids):
                 # Blasen über 140 Zeichen werden fünfzeilig und wachsen hinter die Porträts
                 # (Review Prolog und Welt 1, Fund 10): mit „//“ teilen
                 if len(teil.strip()) > MAX_BLASE:
-                    streng = any(a in ort for a in LAENGE_STRENG_ORTE) or roh.startswith(LAENGE_STRENG_PRAEFIX)
-                    (W if streng else H)(ort, f"{roh}: Blase mit {len(teil.strip())} Zeichen (über {MAX_BLASE}), mit „//“ teilen")
+                    laenge_melden(roh, ort, f"{roh}: Blase mit {len(teil.strip())} Zeichen (über {MAX_BLASE}), mit „//“ teilen")
                 if kz == "NAR" and len(teil.strip()) > MAX_NAR:
-                    (W if roh.startswith(LAENGE_STRENG_PRAEFIX) else H)(
-                        ort, f"{roh}: Erzählzeile mit {len(teil.strip())} Zeichen (über {MAX_NAR}), kürzen oder mit „//“ teilen")
+                    laenge_melden(roh, ort, f"{roh}: Erzählzeile mit {len(teil.strip())} Zeichen (über {MAX_NAR}), "
+                                            f"mit „//“ teilen (nicht kürzen, Entscheidung 192)")
                 for satz in re.split(r"(?<=[.!?…“])\s+", teil.strip()):
                     if len(satz) > MAX_ZEICHEN:
                         W(ort, f"{roh}: Satz mit {len(satz)} Zeichen passt in keine Blase (über {MAX_ZEICHEN}, teilen)")
@@ -646,9 +660,8 @@ def pruefe_englisch(alle_ids):
         grenze = MAX_NAR if z["sprecher"] == "NAR" else MAX_BLASE
         for k in da:
             if len(en[k]) > grenze:
-                (W if z["id"].startswith(LAENGE_STRENG_PRAEFIX) else H)(
-                    rel, f"{k}: englische Blase mit {len(en[k])} Zeichen (über {grenze}), "
-                         f"im Deutschen und Englischen an derselben Stelle teilen oder kürzen")
+                laenge_melden(z["id"], rel, f"{k}: englische Blase mit {len(en[k])} Zeichen (über {grenze}), "
+                                            f"im Deutschen und Englischen an derselben Stelle mit „//“ teilen")
     for k, text in en.items():
         if "//" in text:
             F(rel, f"{k}: „//“ im englischen Text (Kaskade über tools/en_eintragen.py eintragen)")
@@ -887,6 +900,8 @@ def main():
     pruefe_nahansichten(alle)
     pruefe_code_schalter(alle)
     pruefe_englisch(alle_ids)
+    for zid in sorted(set(LAENGE_AUSNAHMEN) - _laenge_gemeldet):
+        W("tools/pruefen.py", f"{zid} steht in LAENGE_AUSNAHMEN, ist aber nicht mehr zu lang (Liste aktuell halten)")
     pruefe_gespraeche()
     pruefe_code_regeln()
     pruefe_belege()

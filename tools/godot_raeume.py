@@ -307,6 +307,7 @@ def baue(abschnitt):
             **({"ambiente": lay["ambiente"]} if lay.get("ambiente") else {}),
             **({"vordergrund": lay["vordergrund"]} if lay.get("vordergrund") else {}),
             **({"licht": lay["licht"]} if lay.get("licht") else {}),
+            **({"licht_nach": lay["licht_nach"]} if lay.get("licht_nach") else {}),
             **({"leuchten": lay["leuchten"]} if lay.get("leuchten") else {}),
             **({"effekte": lay["effekte"]} if lay.get("effekte") else {}),
             **({"hintergrund_nach": lay["hintergrund_nach"]} if lay.get("hintergrund_nach") else {}),

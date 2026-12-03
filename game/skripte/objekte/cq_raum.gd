@@ -98,19 +98,38 @@ func tiefe_anwenden() -> void:
 
 ## Raumlicht (Layout „licht: "#b9b4d0"“): Figuren nehmen die Tönung dunkler Räume an und leuchten
 ## nicht mehr gegen den Hintergrund (Review Fund 20). Nur die Farbe, die Deckkraft bleibt.
+## Licht je Zustand (Review 20.11., W3-06/W3-7): „licht_nach: {W3_NACHT: "#…"}“ wie hintergrund_nach,
+## die letzte zutreffende Fassung gilt. Mit getönt werden Bildfolgen mit „licht: true“ (Autos ohne
+## eigene Nachtfassung) und der lebendige Hintergrund (Vögel).
+func aktuelles_licht() -> Color:
+	var b := bauplan()
+	var l := Color(String(b.get("licht", "#ffffff")))
+	var nach: Dictionary = b.get("licht_nach", {})
+	for r: String in nach:
+		if _bedingung_erfuellt(r):
+			l = Color(String(nach[r]))
+	return l
+
+
 func licht_anwenden() -> void:
-	var l := Color(String(bauplan().licht))
+	var l := aktuelles_licht()
 	for c in get_characters():
 		var chr := c as Node2D
 		if chr:
 			chr.modulate = Color(l.r, l.g, l.b, chr.modulate.a)
+	for e in _effekte:
+		if e[0].get("licht", false) and is_instance_valid(e[1]):
+			e[1].modulate = Color(l.r, l.g, l.b, e[1].modulate.a)
+	var amb := get_node_or_null("Ambiente") as CanvasItem
+	if amb:
+		amb.modulate = Color(l.r, l.g, l.b, amb.modulate.a)
 
 
 func _process(_delta: float) -> void:
 	# Auch Figuren, die ohne Laufen versetzt werden (Marker, Szenen), bekommen ihre Größe
 	if tiefe_aktiv():
 		tiefe_anwenden()
-	if bauplan().has("licht") and not Engine.is_editor_hint():
+	if (bauplan().has("licht") or bauplan().has("licht_nach")) and not Engine.is_editor_hint():
 		licht_anwenden()
 	if not _effekte.is_empty():
 		_effekte_bewegen(_delta)

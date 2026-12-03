@@ -17,6 +17,8 @@ Grundlage ist der [Bericht](../bericht.md) (gemergt mit PR #50, Commit `c741a512
 
 ## Reihenfolge
 
+**Stand 3.12. nachmittags:** PR #54 und PR #57 (AP-15 bis AP-25 mit allen Entscheidungen 1 bis 191) sind gemergt, PR #58 (Reste der Welt-3-Liste vom 20.11., Entscheidungen 192 bis 194: lange Zeilen geteilt, Licht je Raum) folgt. Offene Grafik-, Posen- und Meshy-Arbeiten liegen im Prio-1-Thread, alles, was sich nur beim Durchspielen prüfen lässt, im Klick-Durchspieltest. Aus dem Review bleibt sonst nichts offen.
+
 **Stand 3.12. früh:** PR #52 (Prio 1 und erste Teile von Prio 2) und PR #48 (Welt 4) sind gemergt, PR #54 (restliche Software- und Grafikteile aus AP-15 bis AP-25, ohne Texte) ist offen. Was noch fehlt, hängt fast überall an Texten, Bildern, Meshy-Läufen am PC oder einer Entscheidung von Sebastian; der Status je Paket nennt es.
 
 **Stand 2.12.:** Sebastian hat entschieden, dass ein Thread („Prio-1-Animationen und Grafik umsetzen“) alle Prio-1-Pakete AP-00 bis AP-14 nacheinander umsetzt. Welt-4-Bilder und der Vierbeiner-Weg über den Gepard bleiben im Welt-4-Thread (PR #48). Die Stränge unten geben weiter die Reihenfolge vor.
