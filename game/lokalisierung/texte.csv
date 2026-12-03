@@ -45,6 +45,8 @@ UI_NOTIZBUCH_ZIELE,Ziele,Goals
 UI_NOTIZBUCH_REGELN,Regeln und Passwort-Teile,Rules and password pieces
 UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
 UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,Nothing is open right now.
+UI_NOTIZBUCH_LEER_REGELN,Noch keine Regeln notiert.,No rules noted yet.
+UI_NOTIZBUCH_LEER_EINKAUF,Thunfisch. Sonst noch nichts.,Tuna. Nothing else yet.
 UI_EINKAUF_1,"Ein Ei, weich, zum Frühstück","One egg, soft-boiled, for breakfast"
 UI_EINKAUF_2,"Irgendwas aus Mehl, mit Kruste","Something made of flour, with a crust"
 UI_EINKAUF_3,Batterien für den elektrischen Dosenöffner bei Oma,Batteries for Grandma's electric tin opener
@@ -1320,8 +1322,11 @@ P0_HINT_PIX_0210,Ein Fernseher ohne Antenne ist ungefähr so nützlich wie ein N
 P0_HINT_PIX_0210_2,"Man kann ihn ansehen, man kann ihn bedauern, aber satt wird davon niemand.","You can look at it, you can pity it, but nobody gets full from it."
 P0_HINT_PIX_0220,Im Schrank deines Großvaters hängt allerlei gebogener Draht. Er nennt das Garderobe.,There is all manner of bent wire hanging in your grandfather's wardrobe. He calls it clothing storage.
 P0_HINT_PIX_0220_2,Ich nenne es Material.,I call it material.
+P0_HINT_PIX_0225,"Der Draht in deiner Tasche hängt sonst Hemden auf. Für Fernseher taugt er auch, vor allem oben drauf.","The wire in your bag usually holds up shirts. It works for televisions too, especially on top."
 P0_HINT_PIX_0230,Nimm den Kleiderbügel aus dem Schrank und steck ihn oben auf den Fernseher.,Take the coat hanger out of the wardrobe and stick it on top of the television.
 P0_HINT_PIX_0230_2,"Ich würde es selbst tun, aber ich habe Pfoten und einen Ruf.","I would do it myself, but I have paws and a reputation."
+P0_HINT_PIX_0235,Steck den Kleiderbügel aus deiner Tasche oben auf den Fernseher.,Put the coat hanger from your bag on top of the TV.
+P0_HINT_PIX_0235_2,"Ich würde es selbst tun, aber ich habe Pfoten und einen Ruf.","I would do it myself, but I have paws and a reputation."
 P0_HINT_PIX_0310,"Dein Großvater schreibt sich alles irgendwohin, weil er sonst alles vergisst.","Your grandfather writes everything down somewhere, because otherwise he forgets everything."
 P0_HINT_PIX_0310_2,"Meistens an die Wand, gelegentlich auf mich.","Usually on the wall, occasionally on me."
 P0_HINT_PIX_0320,"Sieh dir den Kalender genauer an, und zwar nicht nur den roten Kreis.","Take a closer look at the calendar, and not just the red circle."

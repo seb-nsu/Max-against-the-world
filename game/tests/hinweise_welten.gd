@@ -96,6 +96,16 @@ func _durchlauf() -> void:
 	_pruefe(vor_rezept == "W1_HINT_PIX_0614" and H._zeile(r6a, 1) == "W1_HINT_PIX_0611",
 		"Welt 1, R6a Stufe 1: Zutaten erst nach dem Rezept (R5-W1-03)")
 	Z.setze("W1_REZEPT_BEKANNT", false)
+	# R5-P-16: Kleiderbügel schon in der Tasche, dann kein Schrank
+	Z.abschnitt = "prolog"
+	var p2: Dictionary = H._schritt("P2")
+	var ohne_buegel := [H._zeile(p2, 2), H._zeile(p2, 3)]
+	await S.geben("Drahtkleiderbuegel")
+	var mit_buegel := [H._zeile(p2, 2), H._zeile(p2, 3)]
+	await S.abgeben("Drahtkleiderbuegel")
+	_pruefe(ohne_buegel == ["P0_HINT_PIX_0220", "P0_HINT_PIX_0230"]
+		and mit_buegel == ["P0_HINT_PIX_0225", "P0_HINT_PIX_0235"], "Prolog P2: Stufe 2 und 3 kennen den Bügel in der Tasche %s %s" % [ohne_buegel, mit_buegel])
+	Z.abschnitt = "welt-1"
 	var w1 := load("res://skripte/welt_1.gd")
 	_pruefe(w1._hinweis_wegweiser() == "W1_HINT_PIX_0020", "Welt 1, nichts offen am Anfang: Wegweiser Taverne (R5-W1-02)")
 	Z.abschnitt = abschnitt_vorher

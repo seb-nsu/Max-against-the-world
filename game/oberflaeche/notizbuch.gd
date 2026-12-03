@@ -140,7 +140,8 @@ func zeigen() -> void:
 			eintraege.append(l)
 	if eintraege.is_empty():
 		var l := Label.new()
-		l.text = tr("UI_NOTIZBUCH_LEER")
+		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
+		l.text = tr(["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(seite, 0, 2)])
 		eintraege.append(l)
 	for e in eintraege:
 		if e is Label:

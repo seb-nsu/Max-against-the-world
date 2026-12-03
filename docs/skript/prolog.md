@@ -372,8 +372,10 @@ Ab P1 gibt Pixel die Hinweise über die Pfote (P1 selbst über Opa, Abschnitt 2b
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | P0\_HINT\_PIX\_0210 | Pixel | Ein Fernseher ohne Antenne ist ungefähr so nützlich wie ein Napf ohne Futter. // Man kann ihn ansehen, man kann ihn bedauern, aber satt wird davon niemand. | P2, Stufe 1 |
-| P0\_HINT\_PIX\_0220 | Pixel | Im Schrank deines Großvaters hängt allerlei gebogener Draht. Er nennt das Garderobe. // Ich nenne es Material. | P2, Stufe 2 |
-| P0\_HINT\_PIX\_0230 | Pixel | Nimm den Kleiderbügel aus dem Schrank und steck ihn oben auf den Fernseher. // Ich würde es selbst tun, aber ich habe Pfoten und einen Ruf. | P2, Stufe 3 |
+| P0\_HINT\_PIX\_0220 | Pixel | Im Schrank deines Großvaters hängt allerlei gebogener Draht. Er nennt das Garderobe. // Ich nenne es Material. | P2, Stufe 2; ohne HAT\_DRAHTKLEIDERBUEGEL |
+| P0\_HINT\_PIX\_0225 | Pixel | Der Draht in deiner Tasche hängt sonst Hemden auf. Für Fernseher taugt er auch, vor allem oben drauf. | P2, Stufe 2; nur HAT\_DRAHTKLEIDERBUEGEL |
+| P0\_HINT\_PIX\_0230 | Pixel | Nimm den Kleiderbügel aus dem Schrank und steck ihn oben auf den Fernseher. // Ich würde es selbst tun, aber ich habe Pfoten und einen Ruf. | P2, Stufe 3; ohne HAT\_DRAHTKLEIDERBUEGEL |
+| P0\_HINT\_PIX\_0235 | Pixel | Steck den Kleiderbügel aus deiner Tasche oben auf den Fernseher. // Ich würde es selbst tun, aber ich habe Pfoten und einen Ruf. | P2, Stufe 3; nur HAT\_DRAHTKLEIDERBUEGEL |
 | P0\_HINT\_PIX\_0310 | Pixel | Dein Großvater schreibt sich alles irgendwohin, weil er sonst alles vergisst. // Meistens an die Wand, gelegentlich auf mich. | P3, Stufe 1 |
 | P0\_HINT\_PIX\_0320 | Pixel | Sieh dir den Kalender genauer an, und zwar nicht nur den roten Kreis. // Der Kreis ist ein anderes Problem, und zwar seins. | P3, Stufe 2 |
 | P0\_HINT\_PIX\_0330 | Pixel | Auf dem Kalender steht die Kanalnummer. Stell sie am Drehknopf ein. So einfach ist das, und trotzdem musste ich es sagen. | P3, Stufe 3 |

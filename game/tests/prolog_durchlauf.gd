@@ -292,7 +292,9 @@ func _durchlauf() -> void:
 	_pruefe(_gesagt("P0_HINT_PIX_9995") and _gesagt("P0_HINT_PIX_0210"), "Wartezeile 9995 und Wiederholung")
 	Z.spielzeit += 30.0
 	await H.pfote_geklickt()
-	_pruefe(_gesagt("P0_HINT_PIX_0220") and H.stufe("P2") == 2, "Pfote Stufe 2 nach 30 s")
+	# R5-P-16: Liegt der Bügel schon in der Tasche, nennt Stufe 2 nicht den Schrank (0225 statt 0220)
+	var stufe_2 := "P0_HINT_PIX_0225" if _i().is_item_in_inventory("Drahtkleiderbuegel") else "P0_HINT_PIX_0220"
+	_pruefe(_gesagt(stufe_2) and H.stufe("P2") == 2, "Pfote Stufe 2 nach 30 s (%s)" % stufe_2)
 
 	# Pixel-Feld der Inventarleiste auf den Zapp-O-Mat (1120); das Porträt wechselt nur
 	_pruefe(_i().is_item_in_inventory("PixelFeld"), "Pixel-Feld nach P1 in der Leiste")
