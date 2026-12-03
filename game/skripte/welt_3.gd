@@ -2069,6 +2069,21 @@ func ansehen_telefonbuch_in_der_zelle(obj, _x) -> bool:
 		await obj.ansehen()
 	await Spiel.nahansicht_zeigen("telefonbuchseite")
 	await _sag("W3_STR_MAX_0070")
+	Zustand.setze("W3_TELEFONBUCH_GELESEN")
+	return true
+
+
+## R5-W3-23 (Sebastian, 03.12.2026): Benutzen des Telefonbuchs nimmt die Seite, wie der Klick aufs
+## Eselsohr. Wer das Buch nie angesehen hat, sieht vorher die Seite mit den Konners (0070).
+func benutzen_telefonbuch_in_der_zelle(_obj, _x) -> bool:
+	var seite: Node = R.current.get_prop("Telefonbuchseite") if is_instance_valid(R.current) else null
+	if not is_instance_valid(seite) or not seite.visible:
+		return false
+	if _einmal("W3_TELEFONBUCH_GELESEN"):
+		await Spiel.hingehen(seite)
+		await Spiel.nahansicht_zeigen("telefonbuchseite")
+		await _sag("W3_STR_MAX_0070")
+	await Spiel.nehmen(seite, seite.bauplan())
 	return true
 
 

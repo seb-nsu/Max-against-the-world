@@ -543,6 +543,7 @@ raetsel:
 
 # Schalter, die zu keinem Rätsel gehören (Graubox-Logik: skripte/welt_3.gd)
 weitere_schalter:
+  - W3_TELEFONBUCH_GELESEN    # Max hat die Konner-Seite im Telefonbuch gesehen (0070); Benutzen zeigt sie sonst vorher (R5-W3-23)
   - W3_KAM3_HUHN               # Bernd davongeschwebt, Huhn liegt am Boden von Kammer 3 (R5-AN-71)
   - W3_KAM3_TUER               # Tür von Kammer 3 offen (R5-AN-71)
   - W3_LASER_MATT              # Laser in Kammer 2 matt (R5-AN-71)

@@ -401,6 +401,7 @@ UI_TASTENAME_DOWN,Pfeil runter,Down
 UI_TASTENAME_LEFT,Pfeil links,Left
 UI_TASTENAME_RIGHT,Pfeil rechts,Right
 UI_TASTENAME_CAPSLOCK,Feststell,CapsLock
+UI_BENUTZEN_MIT,{a} benutzen mit {b},Use {a} with {b}
 UI_RAUM_NIL_DELTA,Nil-Delta,Nile delta
 UI_RAUM_THRONSAAL_RAMSES,Thronsaal,Throne room
 UI_RAUM_PALASTKUECHE,Palastküche,Palace kitchen

@@ -142,8 +142,13 @@ func _hauptmenue(spiel, einst) -> void:
 	TranslationServer.set_locale("de")
 	pruefe(opt_skript.tasten_text("Space") == "Leertaste" and opt_skript.tasten_text("Shift+S") == "Umschalt+S"
 		and opt_skript.tasten_text("F") == "F", "Tastennamen deutsch (R5-P-06)")
+	var zeiger := load("res://game/gui/components/hover_text/hover_text_custom.gd")
+	var satz: String = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
+	pruefe(satz == "Moderworts Zeugnis benutzen mit Moderwort", "Zeigertext als ganzer Satz (GD-P-02): " + satz)
 	TranslationServer.set_locale("en")
 	pruefe(opt_skript.tasten_text("Escape") == "Escape", "Tastennamen englisch unverändert")
+	satz = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
+	pruefe(satz == "Use Mouldword's school report with Mouldword", "Zeigertext englisch: " + satz)
 	TranslationServer.set_locale(sprache_vorher)
 	menue._hinweis_schliessen()
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
