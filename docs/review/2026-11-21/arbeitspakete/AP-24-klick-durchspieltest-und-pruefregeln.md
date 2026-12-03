@@ -37,7 +37,7 @@ Die Tests sind grün, weil kein Test spielt: Zeiger, Hingehen, Menüs, Wartezeit
 ## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
 
 - **WF-05 erledigt:** `_objekt()` im Welt-3-Test liefert nur noch sichtbare Objekte. Das deckte eine falsche Prüfung auf: Der Test erwartete nach R4 das Sparschwein, das seit W3-R03-01 ausgeblendet ist (Scherben liegen dort). Die Prüfung erwartet jetzt Scherben und Eieruhr und kein Sparschwein. Welt 3: 201 Prüfungen, 0 Fehler.
-- **WF-11 erledigt:** Die Klickflächen-Prüfung in `tools/pruefen.py` gilt für alle Abschnitte (als Warnung). Sie meldet 24 Flächen in Prolog, Welt 1 und Welt 2, die oben unter der Leiste beginnen (y < 24), darunter `ausgang_dachboden` im Treppenhaus (GD-P-05). Ob diese Flächen verkleinert werden, gehört zu AP-17 (Teil 2).
+- **WF-11 erledigt:** Die Klickflächen-Prüfung in `tools/pruefen.py` gilt für alle Abschnitte: in Welt 3 als Warnung, sonst als Hinweis (`python3 tools/pruefen.py --hinweise`), weil `alles_pruefen` Warnungen als Fehler zählt. Sie meldet 24 Flächen in Prolog, Welt 1 und Welt 2, die oben unter der Leiste beginnen (y < 24), darunter `ausgang_dachboden` im Treppenhaus (GD-P-05). Ob diese Flächen verkleinert werden, gehört zu AP-17 (Teil 2).
 - Offen: Klick-Durchspieltest mit der Fernsteuerung (WF-02), fester Anfangsstand je Abschnitt (WF-19), Gespräche in den Welt-1/2-Tests (WF-03/04), Zeigerposition aus dem Ereignis (WF-10), Zeigerraster (WF-08), Lessons-Widerspruch (WF-18).
 
 ## Was zu tun ist
