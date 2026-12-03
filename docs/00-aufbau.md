@@ -1,6 +1,6 @@
 # Aufbau der Dokumente: wer besitzt welche Information
 
-Stand 9. November 2026. Ab heute ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/pruefen.py`).
+Stand 9. November 2026. Ab heute ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
 
 Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, aber nur so, wie der Besitzer sie festlegt; bei einem Widerspruch gilt der Besitzer, und der Fehler wird in der anderen Datei korrigiert.
 
