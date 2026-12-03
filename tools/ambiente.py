@@ -163,7 +163,16 @@ def vordergrund(id_, e):
     rgb = np.asarray(Image.open(p).convert("RGB"))[y0:y1, x0:x1].astype(np.int32)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     blau = (b > r + 30) & (b >= g)
-    rgba = np.dstack([rgb.astype(np.uint8), np.where(blau, 0, 255).astype(np.uint8)])
+    deckend = ~blau
+    if e.get("maske_raum"):
+        # Neuer Malstil (Welt 2 v02, 03.12.): Himmel und Sonnenglanz sind blass statt blau. Deckend bleibt nur,
+        # was auch im alten Raum (gleicher Bildaufbau) nicht blau war, mit 2 Pixeln Spiel; blasse Pixel am Rand weg.
+        from scipy import ndimage
+        a = np.asarray(Image.open(HG / e["maske_raum"]).convert("RGB"))[y0:y1, x0:x1].astype(np.int32)
+        alt = ~((a[..., 2] > a[..., 0] + 30) & (a[..., 2] >= a[..., 1]))
+        blass = rgb.min(-1) > 175
+        deckend &= alt | (ndimage.binary_dilation(alt, iterations=2) & ~blass)
+    rgba = np.dstack([rgb.astype(np.uint8), np.where(deckend, 255, 0).astype(np.uint8)])
     ZIEL.mkdir(parents=True, exist_ok=True)
     Image.fromarray(rgba, "RGBA").save(ZIEL / f"{e['ziel']}.png")
     print(f"{id_}: {e['ziel']}.png  Vordergrund {x1 - x0}x{y1 - y0}")

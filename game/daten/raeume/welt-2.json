@@ -2026,7 +2026,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png",
    "farbe": "#8fae7a",
    "laufbereich": [
     [
@@ -2968,7 +2968,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v02.png",
    "farbe": "#a89a7c",
    "laufbereich": [
     [
@@ -3853,7 +3853,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png",
    "farbe": "#6f98b0",
    "laufbereich": [
     [

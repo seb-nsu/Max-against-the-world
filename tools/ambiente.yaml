@@ -389,7 +389,8 @@ W1-B23:
 # ---- Vordergrund-Ausschnitte: Steg, Pfähle und Sanduhr vor Booten und Schiffen
 hafen-vorn:
   art: vordergrund
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
+  maske_raum: w2_bg_hafen_syrakus_v01.png   # Malstil v02: Himmel blass, Umriss aus dem alten Raum
   ausschnitt: [0, 85, 340, 215]
   ziel: hafen_vor_dem_meer
 

@@ -202,7 +202,7 @@ faehrsteg_olympia:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/sanduhr_gross.png, bilder: 6, pos: [80, 150], fps: 6}   # W2-B21
     - {art: bild, bild: res://grafik/ambiente/ziege_grast.png, bilder: 6, pos: [345, 243], fps: 5}   # W2-B20
-  hintergrund: res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png
   tiefe: 0.85
   laufbereich: [[8, 262], [632, 262], [632, 356], [8, 356]]
   faehre: [nil_delta, hafen_syrakus]
@@ -291,7 +291,7 @@ startbuero:
   licht: "#f2ebdc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wartende.png, bilder: 8, pos: [52, 281], fps: 3}   # W2-B31
-  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v02.png
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
   marker:
@@ -379,7 +379,7 @@ hafen_syrakus:
     - {art: bild, bild: res://grafik/ambiente/tintenfisch.png, bilder: 6, pos: [268, 205], baseline: 206, an: Tintenfass, fps: 7}   # W2-B19, solange er im Netz hängt
   vordergrund:                  # Steg, Pfähle und Sanduhr vor Segelschiff und Ruderboot (Wasser und Himmel durchsichtig)
     vor_dem_meer: {bild: res://grafik/ambiente/hafen_vor_dem_meer.png, rect: [0, 85, 340, 130], baseline: 200}
-  hintergrund: res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png
   tiefe: 0.75
   laufbereich: [[8, 215], [560, 215], [575, 245], [620, 245], [632, 300], [632, 356], [8, 356]]
   faehre: [nil_delta, faehrsteg_olympia]
