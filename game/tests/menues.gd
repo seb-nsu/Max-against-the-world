@@ -137,6 +137,14 @@ func _hauptmenue(spiel, einst) -> void:
 	pruefe(rd >= 0 and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
 		and ad >= 0 and neu[ad + 1] == AudioServer.get_driver_name(),
 		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu])
+	var sprache_vorher := TranslationServer.get_locale()
+	var opt_skript := load("res://oberflaeche/optionen.gd")
+	TranslationServer.set_locale("de")
+	pruefe(opt_skript.tasten_text("Space") == "Leertaste" and opt_skript.tasten_text("Shift+S") == "Umschalt+S"
+		and opt_skript.tasten_text("F") == "F", "Tastennamen deutsch (R5-P-06)")
+	TranslationServer.set_locale("en")
+	pruefe(opt_skript.tasten_text("Escape") == "Escape", "Tastennamen englisch unverändert")
+	TranslationServer.set_locale(sprache_vorher)
 	menue._hinweis_schliessen()
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
 	var gesperrt := false

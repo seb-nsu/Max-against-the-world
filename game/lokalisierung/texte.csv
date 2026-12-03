@@ -384,6 +384,23 @@ UI_TASTE_HOTSPOTS_ZEIGEN,Hotspots zeigen,Show hotspots
 UI_TASTE_PAUSE,Pausemenü,Pause menu
 UI_TASTE_SCHNELLSPEICHERN,Schnellspeichern,Quicksave
 UI_TASTE_SCHNELLLADEN,Schnellladen,Quickload
+UI_TASTENAME_SPACE,Leertaste,Space
+UI_TASTENAME_SHIFT,Umschalt,Shift
+UI_TASTENAME_ESCAPE,Esc,Escape
+UI_TASTENAME_ENTER,Eingabe,Enter
+UI_TASTENAME_BACKSPACE,Rücktaste,Backspace
+UI_TASTENAME_CTRL,Strg,Ctrl
+UI_TASTENAME_DELETE,Entf,Delete
+UI_TASTENAME_INSERT,Einfg,Insert
+UI_TASTENAME_HOME,Pos1,Home
+UI_TASTENAME_END,Ende,End
+UI_TASTENAME_PAGEUP,Bild auf,PageUp
+UI_TASTENAME_PAGEDOWN,Bild ab,PageDown
+UI_TASTENAME_UP,Pfeil hoch,Up
+UI_TASTENAME_DOWN,Pfeil runter,Down
+UI_TASTENAME_LEFT,Pfeil links,Left
+UI_TASTENAME_RIGHT,Pfeil rechts,Right
+UI_TASTENAME_CAPSLOCK,Feststell,CapsLock
 UI_RAUM_NIL_DELTA,Nil-Delta,Nile delta
 UI_RAUM_THRONSAAL_RAMSES,Thronsaal,Throne room
 UI_RAUM_PALASTKUECHE,Palastküche,Palace kitchen
