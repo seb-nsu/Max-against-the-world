@@ -15,7 +15,35 @@ WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w4"))
 import figuren_stand as fs  # noqa: E402
 
-BLAETTER = {"oma": ("PF-F06_oma.png", 189), "mutter": ("PF-F07_mutter.png", 196)}
+BLAETTER = {"oma": ("PF-F06_oma_v2.png", 189), "mutter": ("PF-F07_mutter_v2.png", 196)}   # v2: Beine und Schuhe getrennt (Sebastian, 03.12.)
+
+
+# figur.py zieht das Weiß der Turnschuhe auf Hautfarbe (sah wie Sandalen aus): ab dieser Zeile Hauttöne
+# zurück auf Weiß und Hellgrau
+SCHUHE_WEISS = {"mutter": 182}
+
+
+def magenta_weg(png):
+    """Einzelne Magenta-Reste am Rand (JPEG-Vorlage) entfernen."""
+    import numpy as np
+    from PIL import Image
+    a = np.array(Image.open(png).convert("RGBA"))
+    m = (a[..., 0] > 150) & (a[..., 1] < 110) & (a[..., 2] > 150) & (a[..., 3] > 0)
+    a[m] = 0
+    Image.fromarray(a).save(png)
+
+
+def schuhe_weiss(png, ab):
+    import numpy as np
+    from PIL import Image
+    a = np.array(Image.open(png).convert("RGBA"))
+    unten = a[ab:]
+    r, g, b = (unten[..., i].astype(int) for i in range(3))
+    hell = (unten[..., 3] > 0) & (r > 200) & (g > 170) & (r - b > 40)
+    mittel = (unten[..., 3] > 0) & (r > 150) & (r < 200) & (r - b > 25) & ~hell
+    unten[hell, :3] = (236, 236, 240)
+    unten[mittel, :3] = (178, 178, 190)
+    Image.fromarray(a).save(png)
 
 
 def main():
@@ -28,6 +56,9 @@ def main():
         fs.frei_streng(quelle / datei, frei)
         subprocess.run([sys.executable, str(fs.FIGUR), "sprite", str(frei), str(ziel), "--hoehe", str(hoehe),
                         "--palette", "keine", "--kontur", "262b44"], check=True, capture_output=True)
+        magenta_weg(ziel)
+        if fid in SCHUHE_WEISS:
+            schuhe_weiss(ziel, SCHUHE_WEISS[fid])
         print(fid, ziel)
 
 
