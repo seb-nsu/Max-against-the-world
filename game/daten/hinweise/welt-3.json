@@ -593,15 +593,33 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W3_HINT_PIX_1210"
+     "zeile": "W3_HINT_PIX_1215",
+     "bedingung": "nur W3_ZELLE_KALT"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W3_HINT_PIX_1210",
+     "bedingung": "ohne W3_ZELLE_KALT"
     },
     {
      "stufe": 2,
-     "zeile": "W3_HINT_PIX_1220"
+     "zeile": "W3_HINT_PIX_1225",
+     "bedingung": "nur W3_ZELLE_KALT"
+    },
+    {
+     "stufe": 2,
+     "zeile": "W3_HINT_PIX_1220",
+     "bedingung": "ohne W3_ZELLE_KALT"
     },
     {
      "stufe": 3,
-     "zeile": "W3_HINT_PIX_1230"
+     "zeile": "W3_HINT_PIX_1235",
+     "bedingung": "nur W3_ZELLE_KALT"
+    },
+    {
+     "stufe": 3,
+     "zeile": "W3_HINT_PIX_1230",
+     "bedingung": "ohne W3_ZELLE_KALT"
     }
    ]
   },

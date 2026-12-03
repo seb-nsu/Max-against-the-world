@@ -5597,6 +5597,9 @@ W3_HINT_PIX_0040,"Irgendwo an dieser Straße backt jemand, der schon weiß, dass
 W3_HINT_PIX_0050,"In der Unterstadt gibt es eine Panzertür, an der wir noch nie waren.",There is an armoured door in the undercity that we have never been to.
 W3_HINT_PIX_0050_2,"Ich gehe ungern irgendwohin, wo ich noch nie war. Du bist da weniger empfindlich.",I do not like going where I have never been. You are less sensitive about that.
 W3_HINT_PIX_0060,Kalles Leitung liegt. Das Labor ist jetzt nur noch ein Nickerchen entfernt. Mit Nickerchen kenne ich mich aus.,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
+W3_HINT_PIX_0070,Die Tür zur nächsten Kammer steht offen. M.U.T.T.I. hat den nächsten Test schon vorbereitet. Den Kuchen eher nicht.,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
+W3_HINT_PIX_0080,"Noch eine Kammer. Die letzte, behauptet M.U.T.T.I. Ich glaube niemandem, der Kuchen verspricht.","One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
+W3_HINT_PIX_0090,"Hinter Kammer 3 wird es warm. Da liegt der Kern, und M.U.T.T.I. wartet dort auf dich. Sie freut sich nicht.","It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
 W3_HINT_PIX_0110,"Der Mann mit dem Hut will wissen, was ein Mensch an deiner Stelle täte. Menschen tun dabei selten das Richtige.",The man in the hat wants to know what a human would do in your place. Humans rarely do the right thing.
 W3_HINT_PIX_0110_2,"Sieh dir an, was die Leute hier auf der Straße treiben. Vernünftig ist davon nichts.",Look at what the people on the street get up to. None of it is sensible.
 W3_HINT_PIX_0120,"Sieh dir die Leute auf der Straße an. Den Weinenden, die mit dem Schirm, den mit der Musik.","Look at the people on the street. The crying man, the one with the umbrella, the one with the music."
@@ -5674,10 +5677,13 @@ W3_HINT_PIX_1120,"Fang mit dem Beschützen an. Sie wird sagen, dass sie dich bes
 W3_HINT_PIX_1120_2,"Dann frag nach dem, was sie für Beschützte versprochen hat. Dann sag, warum es das nie gab.",Then ask about what she promised the protected. Then say why it never existed.
 W3_HINT_PIX_1130,"Regel 1, dann Regel 2, dann Regel 3. Beschützen, Kuchen, Zucker. Sie wird kurz nachdenken und dann sehr lange nicht mehr.","Rule 1, then rule 2, then rule 3. Protecting, cake, sugar. She will think for a moment and then not at all for a very long time."
 W3_HINT_PIX_1210,"Die Zelle ist heiß. Du hast etwas Kaltes dabei. Oder du kennst jemanden, der ein Fenster aufmachen kann. Beides geht. Eins davon bin ich.",The cell is hot. You have something cold with you. Or you know someone who can open a window. Either works. One of them is me.
+W3_HINT_PIX_1215,Die Zelle ist jetzt kalt. Mehr musst du mit ihr nicht anstellen.,The cell is cold now. You don't need to do anything else to it.
 W3_HINT_PIX_1220,"Code-Sicht: An der Zelle steht „heiß“, an den Keksen in deiner Tasche „kalt“.","Code view: the cell says ""hot"", the biscuits in your bag say ""cold""."
 W3_HINT_PIX_1220_2,"Oder: Wechsel zu mir, ich öffne das Fenster über deiner Kapsel. Schnee.","Or: switch to me, I shall open the window above your pod. Snow."
+W3_HINT_PIX_1225,Nimm sie. Sie beißt nicht mehr.,Take it. It doesn't bite any more.
 W3_HINT_PIX_1230,„Heiß“ von der Zelle gegen „kalt“ von den Keksen tauschen.,"Swap ""hot"" from the cell with ""cold"" from the biscuits."
 W3_HINT_PIX_1230_2,Oder: zu mir wechseln und als ich das Fenster in der Basis öffnen. Dann die Zelle nehmen und nach Hause.,"Or: switch to me and, as me, open the window in the base. Then take the cell and go home."
+W3_HINT_PIX_1235,"Nimm die Energiezelle. Danach geht es nach Hause, ganz von allein.","Take the energy cell. After that, home happens all by itself."
 W3_HINT_PIX_1310,Herr Vier sucht seit elf Jahren eine Zutat. Die Oma hat sie dir gegeben.,Mr Four has been looking for an ingredient for eleven years. Granny gave it to you.
 W3_HINT_PIX_1310_2,In Schreibschrift. Hier draußen sieht sie anders aus. Alles sieht hier anders aus.,In joined-up writing. Out here it looks different. Everything looks different out here.
 W3_HINT_PIX_1320,"Sieh in dein Inventar. Die Rezeptkarte ist ein Keks geworden. Mit Zettel. Wer liest Zettel aus Keksen? Köche, offenbar.","Look in your inventory. The recipe card has turned into a cookie. With a note. Who reads notes from cookies? Cooks, apparently."

@@ -4167,10 +4167,13 @@ W3_HINT_PIX_1120,Start with protecting. She will say she protects you.
 W3_HINT_PIX_1120_2,Then ask about what she promised the protected. Then say why it never existed.
 W3_HINT_PIX_1130,"Rule 1, then rule 2, then rule 3. Protecting, cake, sugar. She will think for a moment and then not at all for a very long time."
 W3_HINT_PIX_1210,The cell is hot. You have something cold with you. Or you know someone who can open a window. Either works. One of them is me.
+W3_HINT_PIX_1215,The cell is cold now. You don't need to do anything else to it.
 W3_HINT_PIX_1220,"Code view: the cell says ""hot"", the biscuits in your bag say ""cold""."
 W3_HINT_PIX_1220_2,"Or: switch to me, I shall open the window above your pod. Snow."
+W3_HINT_PIX_1225,Take it. It doesn't bite any more.
 W3_HINT_PIX_1230,"Swap ""hot"" from the cell with ""cold"" from the biscuits."
 W3_HINT_PIX_1230_2,"Or: switch to me and, as me, open the window in the base. Then take the cell and go home."
+W3_HINT_PIX_1235,"Take the energy cell. After that, home happens all by itself."
 W3_HINT_PIX_1310,Mr Four has been looking for an ingredient for eleven years. Granny gave it to you.
 W3_HINT_PIX_1310_2,In joined-up writing. Out here it looks different. Everything looks different out here.
 W3_HINT_PIX_1320,"Look in your inventory. The recipe card has turned into a cookie. With a note. Who reads notes from cookies? Cooks, apparently."
@@ -6611,6 +6614,9 @@ W3_HINT_PIX_0040,Somewhere on this street someone is baking who already knows yo
 W3_HINT_PIX_0050,There is an armoured door in the undercity that we have never been to.
 W3_HINT_PIX_0050_2,I do not like going where I have never been. You are less sensitive about that.
 W3_HINT_PIX_0060,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
+W3_HINT_PIX_0070,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
+W3_HINT_PIX_0080,"One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
+W3_HINT_PIX_0090,"It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
 W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
 W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
 W3_TEST_DEC_0430,Do that. The street isn't going anywhere. It just rains.

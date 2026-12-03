@@ -2838,7 +2838,8 @@ func _hinweis_vorher(schritt: String) -> Variant:
 ## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer
 const WEGWEISER := [["R1b", "apothekengasse", "W3_HINT_PIX_0020"], ["R5", "buero_50", "W3_HINT_PIX_0030"],
 	["R3b", "kueche_orakel", "W3_HINT_PIX_0040"], ["start", "laboreingang", "W3_HINT_PIX_0050"],
-	["R9a", "testkammer_1", "W3_HINT_PIX_0060"]]
+	["R9a", "testkammer_1", "W3_HINT_PIX_0060"], ["R9b", "testkammer_2", "W3_HINT_PIX_0070"],
+	["R9c", "testkammer_3", "W3_HINT_PIX_0080"], ["R9d", "kern", "W3_HINT_PIX_0090"]]
 
 
 ## Nichts offen, weil der nächste Pflichtschritt in einem noch nie betretenen Raum liegt: ein Satz, der

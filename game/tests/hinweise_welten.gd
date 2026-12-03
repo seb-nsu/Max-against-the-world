@@ -63,6 +63,16 @@ func _durchlauf() -> void:
 	_pruefe(H._zeile(r4, 1) == "W2_HINT_PIX_0410" and H._zeile(r4, 3) == "W2_HINT_PIX_0430",
 		"Welt 2, Öl mit Sandalen: Stufe 1 und 3 wie bisher")
 	Z.setze("W2_R03_B_GELOEST", false)
+	# R5-W3-18: Ist die Energiezelle kalt, sagt die Pfote „nimm sie“ statt der Kühlwege.
+	var abschnitt_vorher: String = Z.abschnitt
+	Z.abschnitt = "welt-3"
+	var r11: Dictionary = H._schritt("R11")
+	_pruefe(H._zeile(r11, 2) == "W3_HINT_PIX_1220", "Welt 3, heiße Zelle: Stufe 2 nennt die Kühlwege")
+	Z.setze("W3_ZELLE_KALT")
+	_pruefe(H._zeile(r11, 1) == "W3_HINT_PIX_1215" and H._zeile(r11, 2) == "W3_HINT_PIX_1225"
+		and H._zeile(r11, 3) == "W3_HINT_PIX_1235", "Welt 3, kalte Zelle: Stufen 1 bis 3 „nimm sie“")
+	Z.setze("W3_ZELLE_KALT", false)
+	Z.abschnitt = abschnitt_vorher
 
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.
 	S.welt_beginnen("welt-4")
