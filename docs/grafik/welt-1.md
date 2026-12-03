@@ -97,6 +97,20 @@ Zu den Motiven: Jedes Motiv nennt links, Mitte und rechts in Bildrichtung, die A
 | Smaugis Abstellkammern | Aufgeräumte Fassung behält Goldhaufen und Nest aus der vollen Fassung; Kram-Haufen links ist gemalt, die drei Rätselstücke liegen als Sprites darüber | Das Ei liegt nach Rätsel 12 noch im Nest |
 | Thronsaal | Wie geplant, nachts; Lerntagebuch als Deko-Sprite auf dem Tisch | – |
 
+**Nachbesserungen per Bild-zu-Bild** (AP-13, 3. Dezember 2026): beim Einbau nur die geänderte Stelle ins Bild im Spiel setzen, alles andere bleibt.
+
+*Dorfplatz, Schilder*: Gemini-Original des Dorfplatzes hochladen, Ergebnis nur als Ausschnitt in `w1_bg_dorfplatz_v03.png` einsetzen (R5-W1-09)
+
+```text
+Edit this image. Keep the exact same scene: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style. Change only two small spots: on the blank hanging sign of the tavern paint a simple foaming beer mug; on the blank wooden A-frame sign in front of the ring shop paint a simple golden ring. Pictures only, no letters, no numbers, no text.
+```
+
+*Klassenzimmer, ein Kessel*: Gemini-Original des Klassenzimmers hochladen, Ergebnis nur als Ausschnitt in `w1_bg_klassenzimmer_v01.png` einsetzen (R5-W1-21: Alwin bringt seinen Kessel im Figurenbild mit)
+
+```text
+Edit this image. Keep the exact same room: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style and light. Change only one spot: remove the cauldron with the green brew and its fire and paint the bare stone floor and wall behind it, continuing the surrounding floor tiles and wall exactly. No people, no animals, no text.
+```
+
 ### Figuren
 
 Jede Figur als Referenzbild: genau eine Figur, ruhige Seitenansicht nach rechts, transparenter Hintergrund zum Freistellen. Blick nach links entsteht in Godot durch Spiegeln; besondere Posen stehen bei den Animationen. Die Höhe in Pixeln steht im Motiv, Farben sind pro Kleidungsstück genannt, damit sich die Figuren nebeneinander klar unterscheiden. Bei Max und Pixel steht der Steckbrief aus `00-stil-und-werkzeuge.md` wortgleich im Motiv. Parodiefiguren enden mit einer Abgrenzung „No …“, die das Vorbild ausschließt.
@@ -167,8 +181,18 @@ Alle mit dem Baustein GEGENSTÄNDE. Kochlöffel, Socke und Notizbuch stehen bei 
 | Sammelbild | Motiv |
 | --- | --- |
 | Deko Welt 1 (3×3) | 3x3 grid of look-only props at world-sprite scale, about 32 to 64 pixels each, left to right: two coconut halves; a holey red-and-white striped sock lying flat; a single glass slipper; a small grumpy coffee machine with a blank crossed-out sticker; a thin black diary with a skull on the cover; a small clay ocarina; a heavy smithing hammer with a wooden handle, lying on its side; a red-hot glowing horseshoe held in black iron tongs; a tiny student in a dark school robe sitting backwards on a flying broom, waving |
+| Requisiten Welt 1 (1×3, AP-08 bis AP-10) | 1x3 grid of scene props at world-sprite scale, about 16 to 48 pixels each, left to right: a black crooked magic wand with a small silver tip (Zeldinas Zauberstab im Thronsaal-Finale, fliegt von Moderwort zu ihr, R5-W1-36); a tiny plain golden ring (Gollo wirft ihn im Bogen, Rang 11 der fehlenden Animationen); a short white wax candle in a small brass holder with a drip of wax, wick unlit (Prop für die Kerzenflamme W1-B88 in Taverne und Turm) |
 
 Statue, Kürbisturm, Spiegel und Schwert im Stein sind Teil der Hintergründe; Laute, Drachen-Steckbrief und Grammophon sind schon in den fertigen Hintergründen von Taverne und Troll-Brücke gemalt und deshalb aus dem Sammelbild gestrichen (13. November 2026). Neu im Sammelbild: Hammer und glühendes Hufeisen für den hämmernden Schmied (der Hammer in seiner Hand wird dafür übermalt) und der rückwärts fliegende Schüler, der im Klassenzimmer ab und zu hinter dem Fenster vorbeifliegt (lebendiger Hintergrund, Witz W1\_HOGG\_MAX\_0165); er wird auf etwa 16 Pixel verkleinert.
+
+### Posenbögen
+
+Baustein POSENBOGEN, das fertige Konzeptblatt anhängen (bei Pixel den Kater „the tomcat“ nennen). Ergänzt am 3. Dezember 2026 für die Regie-Pakete AP-09 und AP-10.
+
+| Bogen | Vorlage | Posen | Wofür | Motiv |
+| --- | --- | --- | --- | --- |
+| Pixel niest | Pixels Figurenbogen | 3 | W1\_WALD\_PIX\_0540 (AP-09) | Three poses of the tomcat sitting: (1) nose wrinkled and twitching, eyes half closed, head tilted back, breathing in; (2) the sneeze: eyes squeezed shut, head jerked forward and down, ears flat, a tiny puff of mist in front of the nose; (3) blinking, dazed, one ear bent, embarrassed look |
+| Zeldina Thronsaal | Zeldinas Konzeptblatt | 2 | Stab fangen im Thronsaal-Finale (R5-W1-36, AP-10) | Two poses of the princess with the moving box under her left arm: (1) catching a black crooked wand out of the air high above her head with her right hand, eyes on the wand; (2) holding the wand up proudly in front of her chest, determined grin |
 
 ### Lebendige Hintergründe
 
@@ -284,3 +308,6 @@ Plan vom 15. November 2026 (Sebastian: Bäume im Wind, fließendes Wasser, Segel
 | Zauberwald | Eichhörnchen | Kulisse | 6 | einmalig | EFFEKT, about 24x32: a small red squirrel with a bushy tail on a tree trunk, seen from the side: it peeks out head first, freezes, twitches its tail twice, nibbles a nut held in both paws and scurries up out of the frame. 6 frames, plays once, the last frame is empty |
 | Goblin-Bergwerk | Lore rollt | Kulisse | 6 | Schleife | EFFEKT, about 48x32: a small rusty iron mine cart full of grey rocks rolling to the right on a rail, seen from the side, the spoked wheels turning, the cart rattling slightly so a pebble jumps on top. 6 frames, loops, the rail line stays at the same height, the game moves the cart |
 | Kerze | Brennen | Kulisse | 6 | Schleife | EFFEKT, about 8x16: a small candle flame for the candles in the tavern and the tower rooms: a yellow teardrop flame with an orange edge and a pale core sways gently, stretches up and shrinks a little. 6 frames, loops, the bottom of the flame stays at the same point |
+| Smaugi | Atem | Kulisse | 4 | Schleife | EFFEKT, about 32x24: two small grey smoke rings puffing from a dragon's nostrils, rising and fading, transparent background. 4 frames, loops (Ersatzweg, falls die CC0-Schleifen aus AP-08 nicht passen) |
+| Schwan | Wasserringe | Kulisse | 4 | Schleife | EFFEKT, about 64x16: soft concentric ripples spreading on calm lake water around a floating bird and fading at the edges, transparent background. 4 frames, loops (Ersatzweg wie oben) |
+| Waldemar | Fußbad blubbert | 4 | 4 | Schleife | EFFEKT, about 48x24: small bubbles and a thin wisp of steam rising from a wooden foot tub of warm water, transparent background. 4 frames, loops (Ersatzweg wie oben) |

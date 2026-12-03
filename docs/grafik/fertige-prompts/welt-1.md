@@ -16,7 +16,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-137 Shots, davon 96 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+143 Shots, davon 99 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -62,6 +62,8 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W1-F25 | Zauberbesen | im Spiel |
 | W1-F26 | Übungsbesen | im Spiel |
 | W1-F27 | Schwan | im Spiel |
+| W1-P01 | Pixel niest | – |
+| W1-P02 | Zeldina Thronsaal | – |
 | W1-B01 | Toadi: Rennen | offen |
 | W1-B02 | Toadi: Keuchen | offen |
 | W1-B03 | Toadi: Auf Max zeigen | offen |
@@ -150,6 +152,9 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W1-B86 | Zauberwald: Eichhörnchen | offen |
 | W1-B87 | Goblin-Bergwerk: Lore rollt | offen |
 | W1-B88 | Kerze: Brennen | offen |
+| W1-B89 | Smaugi: Atem | offen |
+| W1-B90 | Schwan: Wasserringe | offen |
+| W1-B91 | Waldemar: Fußbad blubbert | offen |
 | W1-G01 | Dorf und Taverne (3×3) | – |
 | W1-G02 | Zaubertrank (2×4) | – |
 | W1-G03 | Flaschen (1×6) | – |
@@ -158,6 +163,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W1-G06 | Niesrosen (1×2) | – |
 | W1-G07 | Smaugis Kram (3×3, Rätsel 12) | – |
 | W1-G08 | Deko Welt 1 (3×3) | – |
+| W1-G09 | Requisiten Welt 1 (1×3, AP-08 bis AP-10) | – |
 
 # Räume
 
@@ -389,6 +395,22 @@ SCENE: Oversized dark throne room at the very top of a wizard tower, night, 640x
 PALETTE: dusky fairy tale palette of violet, slate grey and pale green, flickering torch light, comically gloomy. Color anchors, approximate: violet #68386c, slate grey #5a6988, pale green #63c74d, torch orange #f77622, deep shadow #262b44.
 LAYOUT: Use the attached sketch only for the position and size of objects and exits, not for style, colors or text. Leave the orange marked spots empty.
 NEGATIVE: no characters, people or animals in the walkable area, no text, letters, numbers or logos, no faces or robot features on objects, no loose objects that can be picked up, no objects that are not described, no top-down, bird's-eye or fisheye view, no tilted floor, no photorealism, no 3D render, no blur, no watermark
+```
+
+# Fassungen per Bild-zu-Bild
+
+Das genannte Bild in Gemini hochladen (das große Original, nicht die 640er Pixel-Fassung), den Block dazu schicken, danach mit `tools/pixelieren.py` umwandeln. Bei einem Fehler im selben Chat mit einem kurzen Satz nachbessern. Prüfen: Alles steht noch an derselben Stelle, sonst passen die Klickflächen nicht mehr.
+
+**Dorfplatz, Schilder:** Gemini-Original des Dorfplatzes hochladen, Ergebnis nur als Ausschnitt in `w1_bg_dorfplatz_v03.png` einsetzen (R5-W1-09)
+
+```text
+Edit this image. Keep the exact same scene: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style. Change only two small spots: on the blank hanging sign of the tavern paint a simple foaming beer mug; on the blank wooden A-frame sign in front of the ring shop paint a simple golden ring. Pictures only, no letters, no numbers, no text.
+```
+
+**Klassenzimmer, ein Kessel:** Gemini-Original des Klassenzimmers hochladen, Ergebnis nur als Ausschnitt in `w1_bg_klassenzimmer_v01.png` einsetzen (R5-W1-21: Alwin bringt seinen Kessel im Figurenbild mit)
+
+```text
+Edit this image. Keep the exact same room: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style and light. Change only one spot: remove the cauldron with the green brew and its fire and paint the bare stone floor and wall behind it, continuing the surrounding floor tiles and wall exactly. No people, no animals, no text.
 ```
 
 # Figuren
@@ -722,6 +744,44 @@ NEGATIVE: no second character, no parts of the boy Max from the reference unless
 STYLE: Character concept sheet in exactly the same style as the attached character sheet of the boy Max: same line weight, same flat cel shading, same light from upper left, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow. Exactly one character, full body, strict side view facing right, standing on a flat baseline, legs clearly visible. Draw only this new character: do not copy any heads, legs, shoes or other parts of the boy Max from the attached sheet into the image.
 SUBJECT: A white swan floating on the water, about 43 percent of the boy Max's height, orange beak with a black knob, long neck in an S-curve, one eye narrowed. Facing right, suspicious look, a small ripple line at the waterline.
 NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark
+```
+
+# Posenbögen
+
+Je Bogen das angegebene Blatt anhängen (das fertige Konzeptbild der Figur aus Gemini, bei Max sein
+Figurenbogen) und den Block kopieren. Einzelne misslungene Posen mit Maske nachbessern, nicht neu
+erzeugen. Zwischenbilder baut Claude in Aseprite; Timing und Beine kommen aus dem 3D-Clip.
+
+## Pixel niest
+
+**Shot W1-P01**
+
+**Anhängen:** Pixels Figurenbogen · **Posen:** 3 · **Wofür:** W1\_WALD\_PIX\_0540 (AP-09)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: the tomcat exactly as on the attached character sheet, unchanged.
+CHARACTER LOCK (word for word; where SUBJECT or POSES say otherwise, they win): The tomcat, a chubby round cat about a third of Max's height when sitting, short legs, light silver-grey fur (#c0cbdc, shadow #8b9bb4, highlight #ffffff) with three darker blue-grey stripes on his back (#5a6988), white chest and four white paws (#ffffff), a very fluffy tail, a clearly visible notch torn out of his left ear, smug half-closed amber eyes (#feae34), pink nose and inner ears (#f6757a), a red collar (#e43b44, shadow #a22633) with a small round silver speaker on the front and a clearly visible turquoise light (#2ce8f5). Not orange, no tabby markings on the face, plain unmarked forehead, no heavy eyelids. Dark outline #262b44, never pure black.
+POSES (left to right): Three poses of the tomcat sitting: (1) nose wrinkled and twitching, eyes half closed, head tilted back, breathing in; (2) the sneeze: eyes squeezed shut, head jerked forward and down, ears flat, a tiny puff of mist in front of the nose; (3) blinking, dazed, one ear bent, embarrassed look.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
+```
+
+## Zeldina Thronsaal
+
+**Shot W1-P02**
+
+**Anhängen:** Zeldinas Konzeptblatt · **Posen:** 2 · **Wofür:** Stab fangen im Thronsaal-Finale (R5-W1-36, AP-10)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: the character exactly as on the attached character sheet: same face, head size, proportions, costume and colors, nothing redesigned.
+CHARACTER (appearance only, word for word from its sheet; ignore the pose in it): Young athletic princess, about 104 percent of the boy Max's height, clearly a princess at first glance but dressed for moving house. Short brown bob with freckles, a polished small golden tiara with a tiny red gem, tied on under her chin with a piece of string. A deep teal princess gown with puffed sleeves, a fitted bodice with gold trim and small pearl buttons, the long skirt hitched up and knotted at one side above the knee, showing sturdy brown lace-up boots. Pearl earrings, white gloves. A cardboard moving box under her left arm, a plain short sword lying across the top of the box. Standing upright and proud, facing right, determined grin. No long blond hair, no pink dress, no green tunic, no pointed ears.
+POSES (left to right): Two poses of the princess with the moving box under her left arm: (1) catching a black crooked wand out of the air high above her head with her right hand, eyes on the wand; (2) holding the wand up proudly in front of her chest, determined grin.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
 ```
 
 # Bewegungen
@@ -2438,6 +2498,54 @@ CAMERA: static, no zoom, no pan, the effect stays centered in every frame.
 NEGATIVE: no characters unless named, no background scene, no text, no frames or panels, no checkerboard, no motion blur, no speed lines
 ```
 
+## Smaugi: Atem
+
+**Shot W1-B89**
+
+**Anhängen:** nichts (Effekt) · **Bilder:** 4 · **Ablauf:** Schleife
+
+```text
+STYLE: Visual effect frames for a 2D game, frames side by side in one row, evenly spaced, frame count as given in the motif, every frame the same size with the effect centered, flat cel shading, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no frames or panels, no text.
+EFFECT: Two small grey smoke rings puffing from a dragon's nostrils, rising and fading, transparent background.
+FRAMES: 4 frames side by side, about 0.4 s at 10 frames per second, loops seamlessly: the last frame leads back into the first, each frame 32x24 pixels in the game.
+SPACING: divide the image into 4 equal columns, one frame per column, with a clear strip of empty magenta between neighbouring frames, at least as wide as the character's head; every part of a frame, including raised arms, tools, tongs, tails, capes and effects, stays completely inside its own column and never reaches into or overlaps the next frame. Draw the character smaller if needed to keep the gaps, the same size in every frame.
+END: no separate end frame, the loop closes.
+CAMERA: static, no zoom, no pan, the effect stays centered in every frame.
+NEGATIVE: no characters unless named, no background scene, no text, no frames or panels, no checkerboard, no motion blur, no speed lines
+```
+
+## Schwan: Wasserringe
+
+**Shot W1-B90**
+
+**Anhängen:** nichts (Effekt) · **Bilder:** 4 · **Ablauf:** Schleife
+
+```text
+STYLE: Visual effect frames for a 2D game, frames side by side in one row, evenly spaced, frame count as given in the motif, every frame the same size with the effect centered, flat cel shading, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no frames or panels, no text.
+EFFECT: Soft concentric ripples spreading on calm lake water around a floating bird and fading at the edges, transparent background.
+FRAMES: 4 frames side by side, about 0.4 s at 10 frames per second, loops seamlessly: the last frame leads back into the first, each frame 64x16 pixels in the game.
+SPACING: divide the image into 4 equal columns, one frame per column, with a clear strip of empty magenta between neighbouring frames, at least as wide as the character's head; every part of a frame, including raised arms, tools, tongs, tails, capes and effects, stays completely inside its own column and never reaches into or overlaps the next frame. Draw the character smaller if needed to keep the gaps, the same size in every frame.
+END: no separate end frame, the loop closes.
+CAMERA: static, no zoom, no pan, the effect stays centered in every frame.
+NEGATIVE: no characters unless named, no background scene, no text, no frames or panels, no checkerboard, no motion blur, no speed lines
+```
+
+## Waldemar: Fußbad blubbert
+
+**Shot W1-B91**
+
+**Anhängen:** nichts (Effekt) · **Bilder:** 4 · **Ablauf:** Schleife
+
+```text
+STYLE: Visual effect frames for a 2D game, frames side by side in one row, evenly spaced, frame count as given in the motif, every frame the same size with the effect centered, flat cel shading, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no frames or panels, no text.
+EFFECT: Small bubbles and a thin wisp of steam rising from a wooden foot tub of warm water, transparent background.
+FRAMES: 4 frames side by side, about 0.4 s at 10 frames per second, loops seamlessly: the last frame leads back into the first, each frame 48x24 pixels in the game.
+SPACING: divide the image into 4 equal columns, one frame per column, with a clear strip of empty magenta between neighbouring frames, at least as wide as the character's head; every part of a frame, including raised arms, tools, tongs, tails, capes and effects, stays completely inside its own column and never reaches into or overlaps the next frame. Draw the character smaller if needed to keep the gaps, the same size in every frame.
+END: no separate end frame, the loop closes.
+CAMERA: static, no zoom, no pan, the effect stays centered in every frame.
+NEGATIVE: no characters unless named, no background scene, no text, no frames or panels, no checkerboard, no motion blur, no speed lines
+```
+
 # Gegenstände
 
 Je Sammelbild den Block komplett in Gemini kopieren und Max' Konzeptblatt als Stilvorlage
@@ -2520,5 +2628,15 @@ NEGATIVE: no characters, no boy Max, no boxes, tiles, frames or cell borders, no
 ```text
 STYLE: Item sheet in exactly the same style as the attached character sheet of the boy Max: same line weight, same flat cel shading, light from upper left. Grid exactly as given in the motif, items in reading order left to right and top to bottom, each item complete and centered in its own invisible cell at the same scale, generous empty space between items, slight front-side view, items floating freely on a solid flat magenta (#ff00ff) background filling the whole image, no tiles, boxes, frames, panels or cell borders, no checkerboard, no ground shadow, no text, letters or numbers on any item. Do not draw the boy Max.
 SUBJECT: 3x3 grid of look-only props at world-sprite scale, about 32 to 64 pixels each, left to right: two coconut halves; a holey red-and-white striped sock lying flat; a single glass slipper; a small grumpy coffee machine with a blank crossed-out sticker; a thin black diary with a skull on the cover; a small clay ocarina; a heavy smithing hammer with a wooden handle, lying on its side; a red-hot glowing horseshoe held in black iron tongs; a tiny student in a dark school robe sitting backwards on a flying broom, waving.
+NEGATIVE: no characters, no boy Max, no boxes, tiles, frames or cell borders, no checkerboard, no ground shadow, no text, letters or numbers on any item, no extra items, no photorealism
+```
+
+## Requisiten Welt 1 (1×3, AP-08 bis AP-10)
+
+**Shot W1-G09**
+
+```text
+STYLE: Item sheet in exactly the same style as the attached character sheet of the boy Max: same line weight, same flat cel shading, light from upper left. Grid exactly as given in the motif, items in reading order left to right and top to bottom, each item complete and centered in its own invisible cell at the same scale, generous empty space between items, slight front-side view, items floating freely on a solid flat magenta (#ff00ff) background filling the whole image, no tiles, boxes, frames, panels or cell borders, no checkerboard, no ground shadow, no text, letters or numbers on any item. Do not draw the boy Max.
+SUBJECT: 1x3 grid of scene props at world-sprite scale, about 16 to 48 pixels each, left to right: a black crooked magic wand with a small silver tip; a tiny plain golden ring; a short white wax candle in a small brass holder with a drip of wax, wick unlit.
 NEGATIVE: no characters, no boy Max, no boxes, tiles, frames or cell borders, no checkerboard, no ground shadow, no text, letters or numbers on any item, no extra items, no photorealism
 ```
