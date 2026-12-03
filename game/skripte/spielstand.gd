@@ -3,7 +3,7 @@ extends Node
 ##
 ## | Art             | Wann                                  | Plätze                        |
 ## | Autospeicher    | jeder Raumwechsel, Anfang/Ende Welt   | 3, der älteste wird ersetzt   |
-## | Schnellspeicher | F5, Laden mit F9                      | 1                             |
+## | Schnellspeicher | F6, Laden mit F9                      | 1                             |
 ## | Manuell         | Pausemenü                             | 12                            |
 ##
 ## Während einer Zwischensequenz, eines Gesprächs oder eines Minispiels wird der Wunsch gemerkt

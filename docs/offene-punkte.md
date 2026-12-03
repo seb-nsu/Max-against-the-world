@@ -197,15 +197,12 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 
 ## UX-Review (27. November 2026)
 
-Aus der Durchsicht aller Repositories (Rolle UI/UX-Designer und Anwender). Ziel: Spielen ohne Installation, einfacher Einstieg. Sebastian hat diese Punkte an das Projekt übergeben.
+U1 bis U5 sind am 3. Dezember 2026 erledigt (Browser-Link und Abschnitt „Spielen“ in der README, Schreibweise „worlds“, Schnellspeichern auf F6, Steuerungshilfe zu Spielbeginn; Entscheidungen in `entscheidungen.md`). Offen bleibt nur:
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| U1 | Der Web-Build läuft unter https://seb-nsu.github.io/Max-against-the-world/, steht aber nur in `game/README.md`. Wer das Repository öffnet, findet ihn nicht | Claude: Link „Im Browser spielen“ in die erste Zeile der Haupt-README (wie bei Bitschmiede) | `README.md` |
-| U2 | Name uneinheitlich: Repository „Max against the world“, Titel „Couch Quest – Max against the worlds“ (mit „s“) | Sebastian entscheidet die Schreibweise; danach README, `project.godot` und Pages-Titel angleichen | `01-konzept.md` |
-| U3 | Die Haupt-README richtet sich nur an Autoren (Welt-Tabellen, Skripte); Spieler und Tester finden keine Steuerung | Claude: Abschnitt „Spielen“ mit der Steuerung aus `game/README.md` (Maus, Gamepad) in die Haupt-README | `README.md`, `05-spielsysteme.md` (UI) |
-| U4 | F5 ist im Godot-Editor „Starten“ und im Spiel „Schnellspeichern“; für Tester verwirrend | Sebastian entscheidet: andere Tasten (z. B. F6/F7) oder Hinweis im Pausemenü | `05-spielsysteme.md` (Speichern) |
-| U5 | Die Steuerung ist reich (Rechtsklick, Doppelklick, Pixel ziehen, Tab, Shift). Ein kurzes Einblenden beim ersten Spielen fehlt; bisher steht sie nur in der README | Claude: Hinweis-Overlay beim ersten Start im Prolog, abschaltbar, mit Gamepad-Variante; im Zusammenhang mit P9 (Hinweissystem) testen | `05-spielsysteme.md` (Hinweissystem, UI) |
+| U2a | Das GitHub-Repository heißt noch „Max-against-the-world“. Eine Umbenennung auf „worlds“ ändert die Adresse des Web-Builds (GitHub leitet nur das Repository weiter, nicht die Pages-Seite) | Sebastian entscheidet, ob und wann | `README.md` |
+| U5a | Steuerungshilfe einmal am Bildschirm ansehen (Maus und Gamepad, große Schrift) | Sebastian beim nächsten Anspielen | `05-spielsysteme.md` (UI) |
 
 ## Automatisierung
 

@@ -1036,6 +1036,28 @@ UI_OBJ_ZEITUNG,Zeitung,Newspaper
 UI_OBJ_REGENSCHIRM,Regenschirm,Umbrella
 UI_OBJ_MAENTEL,Mäntel,Coats
 UI_OBJ_STECKDOSE,Steckdose,Socket
+UI_OPT_STEUERHILFE,Steuerungshilfe zu Spielbeginn,Controls help at the start
+UI_STEUERHILFE_TITEL,So wird gespielt,How to play
+UI_STEUERHILFE_LINKSKLICK,Linksklick,Left click
+UI_STEUERHILFE_RECHTSKLICK,Rechtsklick,Right click
+UI_STEUERHILFE_DOPPELKLICK,Doppelklick auf Ausgang,Double-click an exit
+UI_STEUERHILFE_GEGENSTAND,Gegenstand oben anklicken,Click an item at the top
+UI_STEUERHILFE_PFOTE,Pfote oben rechts,Paw at the top right
+UI_STEUERHILFE_PAD_STICK,Linker Stick,Left stick
+UI_STEUERHILFE_PAD_KREUZ,Steuerkreuz,D-pad
+UI_STEUERHILFE_BENUTZEN,"Gehen, benutzen, nehmen, reden","Walk, use, take, talk"
+UI_STEUERHILFE_ANSEHEN,Ansehen,Look at
+UI_STEUERHILFE_ANSEHEN_PAD,"Ansehen, Gegenstand zurücklegen","Look at, put an item back"
+UI_STEUERHILFE_AUSGANG,Sofort in den nächsten Raum,Go straight to the next room
+UI_STEUERHILFE_ZIEL,dann aufs Ziel klicken (Rechtsklick legt ihn zurück),then click the target (right click puts it back)
+UI_STEUERHILFE_HOTSPOTS,"Halten: alles zeigen, was man anklicken kann",Hold: show everything you can click
+UI_STEUERHILFE_HILFE,"Hilfe, wenn du nicht weiterkommst",Help when you are stuck
+UI_STEUERHILFE_PFOTE_PAD,Hilfe-Pfote,Help paw
+UI_STEUERHILFE_PAUSE,"Pausemenü, Szene überspringen","Pause menu, skip a scene"
+UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
+UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot
+UI_STEUERHILFE_NICHT_MEHR,Nicht mehr zeigen,Don't show again
+UI_STEUERHILFE_LOS,Los geht's,Let's go
 P0_WOHN_MAX_0002,"Ich bin Max, und ich bin gerade zu Besuch bei Opa. Opa ist Erfinder.","I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"Bei ihm zu Hause funktioniert deshalb alles ein bisschen anders, und das meiste funktioniert gar nicht.","So everything at his place works a bit differently, and most of it doesn't work at all."
 P0_WOHN_MAX_0004,"Mir ist das egal, solange das Sofa hält und das WLAN läuft.","I don't mind, as long as the sofa holds up and the Wi-Fi works."

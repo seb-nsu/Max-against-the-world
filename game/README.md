@@ -24,7 +24,7 @@ ausgewählten Gegenstand noch einmal auf sich selbst klicken heißt „im Invent
 Zusatzreaktion, kein Rätsel hängt daran). Ganz links in der Inventarleiste liegt, sobald Pixel
 wach ist, das Pixel-Feld: wie ein Gegenstand auf ein Ziel ziehen, dann schnuppert oder redet
 Pixel dort. Klick aufs Pixel-Porträt oder Tab wechselt die Figur (ab der Taverne in Welt 1).
-Shift zeigt die Hotspots, F5 und F9 sind Schnellspeichern und -laden, N öffnet im Debug-Build
+Shift zeigt die Hotspots, F6 und F9 sind Schnellspeichern und -laden, N öffnet im Debug-Build
 das Notizbuch. Mit Gamepad oder Steam Deck: Stick bewegt den Zeiger, Steuerkreuz springt zum
 nächsten Hotspot, A benutzt, B sieht an, X zeigt die Hotspots, Y ist die Hilfe-Pfote, LB wechselt
 die Figur, RB springt ins Inventar, Start öffnet das Pausemenü (`skripte/controller.gd`).
@@ -130,7 +130,7 @@ Autoloads in `skripte/`:
 | `Zustand` | Schalter (Namen wie in den Welt-Tabellen) und Werte; leitet den Rätselstatus gesperrt, offen oder gelöst ab; wird mitgespeichert |
 | `Spiel` | Sprechen über Zeilen-IDs, Zwischensequenzen, Figurenwechsel, Nahansicht, Notizbuch, Zurufe, Ende des Prologs |
 | `Hinweise` | Hilfe-Pfote: Schrittwahl, Stufen, Wartezeiten 30 und 60 Sekunden, Wartezeile |
-| `Spielstand` | Autospeicher bei jedem Raumwechsel (3 Plätze), F5/F9, 12 manuelle Plätze, wartet mit dem Speichern bis eine Szene vorbei ist |
+| `Spielstand` | Autospeicher bei jedem Raumwechsel (3 Plätze), F6/F9, 12 manuelle Plätze, wartet mit dem Speichern bis eine Szene vorbei ist |
 | `Telemetrie` | anonymes Spielprotokoll, nur im Testbuild und nur mit Zustimmung (siehe Testbuild und Telemetrie) |
 | `Einstellungen` | Optionen in `user://settings.cfg`: Lautstärken je Bus, Fenster, VSync, Bildrate, Sprache, Texttempo, Tastenbelegung, Barrierefreiheit; gelten sofort |
 | `Klang` | Audio-Gerüst: Musik und Atmosphäre je Raum (Welt-Tabelle, Felder `musik`, `atmo`, `tupfer`), Jingles, Geräusche, Stimmen über IDs aus `audio/`; fehlende Dateien bleiben still oder spielen einen Platzhalter (`docs/04-audio.md`, Im Spiel). Wo welches Geräusch spielt, steht in `skripte/klang_einsatz.gd`: Tabellen je Skriptzeile, Objekt, Gegenstand, Laut einer Figur und Schritt je Raum |

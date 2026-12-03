@@ -38,6 +38,7 @@ const STANDARD := {
 	flackern_reduzieren = false, farbenblind = false,
 	brabbel = true,  # Brabbel-Laute statt Stille, solange es keine Stimmdateien gibt (P4)
 	platzhalter_klang = true,  # erzeugte Töne für Geräusche und Jingles ohne Datei
+	steuerung_hinweis = true,  # Steuerungshilfe nach dem Einstieg (U5, oberflaeche/steuerung_hinweis.gd)
 }
 
 var _werte := {}

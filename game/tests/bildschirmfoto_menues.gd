@@ -1,6 +1,7 @@
 extends SceneTree
 ## Bildschirmfotos der Menüs (nicht headless): Epilepsie-Hinweis, Hauptmenü, Optionen (Audio,
-## Anzeige, Steuerung, Barrierefreiheit), Pausemenü über dem Wohnzimmer, Speichern-Bildschirm, Löschmodus.
+## Anzeige, Steuerung, Barrierefreiheit), Pausemenü über dem Wohnzimmer, Speichern-Bildschirm, Löschmodus,
+## Steuerungshilfe (Maus und Gamepad).
 ##
 ## Aufruf (aus dem Ordner game/, unter Linux ohne Bildschirm mit xvfb-run):
 ##   xvfb-run -s "-screen 0 1920x1080x24" godot --path . --rendering-driver opengl3 \
@@ -26,6 +27,9 @@ func _lauf() -> void:
 	var ordner := "user://foto_menues/"
 	DirAccess.make_dir_recursive_absolute(ordner)
 	CQSaveLoad.ordner = ordner + "saves/"
+	# Alte Stände vom letzten Lauf weg, sonst fragt „Neues Spiel“ erst nach und das Spiel startet nicht
+	for alt in DirAccess.get_files_at(CQSaveLoad.ordner):
+		DirAccess.remove_absolute(CQSaveLoad.ordner + alt)
 	var einst = root.get_node("Einstellungen")
 	einst.datei = ordner + "settings.cfg"
 	DirAccess.remove_absolute(einst.datei)
@@ -71,6 +75,15 @@ func _lauf() -> void:
 	await _warte(0.3)
 	await _foto("menue_10_loeschen")
 	spiel.pause_schliessen()
+	await _warte(0.3)
+	# Steuerungshilfe über dem Wohnzimmer (UX-Review U5), Maus und Gamepad
+	for pad in [false, true]:
+		var tafel = load("res://oberflaeche/steuerung_hinweis.gd").new()
+		tafel.gamepad = pad
+		current_scene.add_child(tafel)
+		await _warte(0.5)
+		await _foto("menue_%d_steuerhilfe_%s" % [11 + int(pad), "gamepad" if pad else "maus"])
+		tafel.queue_free()
 	quit(0)
 
 

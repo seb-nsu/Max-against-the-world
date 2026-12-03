@@ -1,8 +1,40 @@
 # Couch Quest – Max against the worlds
 
+**[Im Browser spielen](https://seb-nsu.github.io/Max-against-the-world/)**: ohne Installation, aktueller Stand von `main`.
+
 2D-Point-and-Click-Adventure mit **Max**, einem 16-jährigen Couch-Potato, und **Pixel**, dem sprechenden Kater seines Opas. Über Opas Röhrenfernseher „Zapp-O-Mat 3000“ reisen die beiden durch vier Welten – Fantasy, Antike, Zukunft und eine Fernsehwelt –, um vier legendäre Gegenstände zu holen. Am Ende stellt sich heraus, wofür Opa sie wirklich braucht.
 
 **Technik:** Godot 4 mit Popochiu, Pixel-Art in 640×360; Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren und Gegenstände mit Retro Diffusion, Nacharbeit in Aseprite; Audio mit ElevenLabs und ACE-Step.
+
+## Spielen
+
+Im Browser unter https://seb-nsu.github.io/Max-against-the-world/ oder in Godot (Anleitung in [game/README.md](game/README.md)). Bei einem neuen Spiel zeigt eine Tafel nach dem Einstieg die Steuerung noch einmal.
+
+| Maus und Tastatur | Wirkung |
+| --- | --- |
+| Linksklick | Gehen, benutzen, nehmen, reden; Text weiter |
+| Rechtsklick | Ansehen |
+| Doppelklick auf einen Ausgang | Sofort in den nächsten Raum |
+| Gegenstand oben anklicken, dann das Ziel | Benutzen mit oder kombinieren; Rechtsklick legt ihn zurück |
+| Pixel-Feld links in der Inventarleiste (ab Welt 1) | Wie einen Gegenstand auf ein Ziel ziehen: Pixel schnuppert oder redet dort |
+| Tab oder Klick aufs Porträt | Zwischen Max und Pixel wechseln (ab der Taverne in Welt 1) |
+| Shift halten | Alle Hotspots zeigen |
+| Pfote oben rechts | Hilfe, wenn man nicht weiterkommt |
+| Leertaste, Eingabetaste | Text weiter |
+| Esc | Pausemenü, Zwischensequenz überspringen |
+| F6 / F9 | Schnellspeichern / Schnellladen |
+
+| Gamepad, Steam Deck | Wirkung |
+| --- | --- |
+| Linker Stick | Zeiger bewegen, rastet auf Hotspots ein |
+| Steuerkreuz | Zum nächsten Hotspot springen |
+| A / B | Benutzen / Ansehen, Gegenstand zurücklegen |
+| X | Hotspots zeigen |
+| Y | Hilfe-Pfote |
+| LB / RB | Figur wechseln / in die Inventarleiste und zurück |
+| Start | Pausemenü, Zwischensequenz überspringen |
+
+Tasten lassen sich in den Optionen (Reiter Steuerung) umlegen.
 
 ## Inhalt
 

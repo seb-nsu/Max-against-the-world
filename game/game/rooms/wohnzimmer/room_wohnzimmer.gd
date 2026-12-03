@@ -10,6 +10,8 @@ var state: Data = load("res://game/rooms/wohnzimmer/room_wohnzimmer.tres")
 
 var _intro := false
 
+const STEUERUNG_HINWEIS := preload("res://oberflaeche/steuerung_hinweis.gd")
+
 
 ## Geburtstagsdeko nur im Finale (skripte/finale.gd)
 func _zustand_anwenden() -> void:
@@ -220,6 +222,8 @@ func _nach_uebergang() -> void:
 	await _aufstehen()
 	# Autospeicher „Anfang Welt“ (05-spielsysteme.md, Speichern)
 	Spielstand.autospeichern()
+	# Steuerungshilfe, sobald Max steht und der Spieler übernimmt (UX-Review U5)
+	await STEUERUNG_HINWEIS.zeigen(self)
 
 
 ## Max redet auch im Liegen (Sebastian, 14. November 2026): Solange er spricht, geht der Mund im

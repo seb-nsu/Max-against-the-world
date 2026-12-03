@@ -9,6 +9,7 @@ Abkürzungen: W1 bis W4 = Welt 1 bis 4, R = Rätsel. „Nov. 2026“ heißt: in 
 | Entscheidung | Warum | Datum | Umgesetzt in |
 | --- | --- | --- | --- |
 | Titel: „Couch Quest – Max against the worlds“. | Websuche ohne Spiel gleichen Namens; Registersuche folgt | 9. Nov. 2026 | `01-konzept.md` (Überblick, Rechtscheck), `03-produktion.md` |
+| Schreibweise überall „Max against the worlds“ (mit „s“, UX-Review U2). Spieltitel, README und Fenstertitel des Web-Builds tragen ihn schon; nur der Name des GitHub-Repositorys weicht ab und bleibt vorerst, weil eine Umbenennung die Adresse des Web-Builds ändert. | Antwort Sebastian | 3. Dez. 2026 | `README.md`, `game/project.godot` |
 | Parodienamen bleiben im Spiel, nie in Titel, Store-Text, Tags, Trailer oder ersten Screenshots. | Markenrecht greift bei kennzeichenmäßiger Nutzung | 8. Nov. 2026 | `01-konzept.md` (Rechtscheck), `03-produktion.md` (Parodien) |
 | Jede Parodiefigur unterscheidet sich in mindestens zwei sichtbaren Merkmalen vom Vorbild; keine Vorbild-Namen in Prompts. | Parodie verlangt wahrnehmbare Unterschiede | 8. Nov. 2026 | `grafik/00-stil-und-werkzeuge.md` (Regeln), `01-konzept.md` |
 | Umbenannt: Albus → Alwin Grauwald, Hoggelwarts → Hoggelwarz, „Sahra Connor“ → Telefonbuch mit 47 Einträgen „Konner, Sahra“, Frisbee → Wurfscheibe, T-800 → Hausmeister Modell 08/15, Tatort → Tiertort; Toadi und Zeldina bleiben. | Namen zu nah an Marken oder echten Figurennamen | 8. Nov. 2026 (Tiertort, 08/15: Nov. 2026) | `01-konzept.md` (Rechtscheck) |
@@ -65,6 +66,7 @@ Abkürzungen: W1 bis W4 = Welt 1 bis 4, R = Rätsel. „Nov. 2026“ heißt: in 
 | Entscheidung | Warum | Datum | Umgesetzt in |
 | --- | --- | --- | --- |
 | Zwei-Klick-Steuerung ohne Verbenleiste (links tun, rechts ansehen), Grundlage Popochiu „Simple Click“. | Ganzes Bild bleibt frei; Bestätigung nach dem Test offen | 6. Nov. 2026 | `05-spielsysteme.md` (UI) |
+| Schnellspeichern auf F6 statt F5, Schnellladen bleibt F9 (UX-Review U4). Eine Steuerungshilfe erscheint bei neuem Spiel nach dem Einstieg, mit Gamepad-Fassung, abschaltbar (U5). | F5 startet im Godot-Editor das Spiel und verwirrte Tester; Steuerung stand bisher nur in der README. Antwort Sebastian | 3. Dez. 2026 | `05-spielsysteme.md` (UI), `game/project.godot`, `game/oberflaeche/steuerung_hinweis.gd` |
 | Hotspot-Anzeige auf Umschalt/Shift (halten); „Text weiter“ auf Leertaste, Eingabetaste und Linksklick. | Leertaste war doppelt belegt; Antwort Sebastian | 9. Nov. 2026 | `05-spielsysteme.md` (Steuerung, Optionen) |
 | Zwei Zeilen je Sprechblase als Regel, drei nur für einen einzelnen langen Satz (bis 120 Zeichen); längerer Text wird an Satzgrenzen auf Folgeblasen derselben ID verteilt; keine Zeile wurde dafür gekürzt. | Mit einem Blick lesbar; Antwort Sebastian | 9. Nov. 2026 | `05-spielsysteme.md` (Schreibregeln, Schrift) |
 | Schrift Nunito in voller Bildschirmauflösung über dem Pixelbild (wie Thimbleweed Park); Pixelify Sans für Titel; Inventarleiste in Gesprächen eingeklappt. | Pixelschrift in 320×180 nahm im Mockup zu viel Bildfläche ein; Antwort Sebastian | 9. Nov. 2026 | `05-spielsysteme.md` (Schrift, Bildschirmaufbau) |
