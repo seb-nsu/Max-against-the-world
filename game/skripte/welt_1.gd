@@ -136,6 +136,8 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 		return passwort_fehlt()
 	if art == "hinweis_wegweiser":
 		return _hinweis_wegweiser()
+	if art == "notizbuch_zusatz":
+		return passwort_teile()
 	return null
 
 
@@ -152,6 +154,21 @@ static func _hinweis_wegweiser() -> Variant:
 		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
 			return w[2]
 	return null
+
+
+## Notizbuch, Seite 2: gefundene Passwort-Teile unter eigener Überschrift (GD-W1-06, Sebastian
+## 03.12.2026). Gleiche Bedingungen wie passwort_fehlt; zusammengesetzt wird nichts.
+static func passwort_teile() -> Array:
+	var teile := []
+	if Zustand.ist("W1_PASSWORT_MO"):
+		teile.append("·UI_NB_PW_MO")
+	if "zeugnis" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_KNUDDEL")
+	if Zustand.geloest("R10"):
+		teile.append("·UI_NB_PW_PUDDI")
+	if "luftschloss_kritzelei" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_BAERCHEN")
+	return ["UI_NB_PASSWORT"] + teile if not teile.is_empty() else []
 
 
 ## Zeile zum ersten fehlenden Passwort-Teil (Reihenfolge des Passworts), "" wenn alle da sind.

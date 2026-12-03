@@ -107,6 +107,15 @@ func _durchlauf() -> void:
 		and mit_buegel == ["P0_HINT_PIX_0225", "P0_HINT_PIX_0235"], "Prolog P2: Stufe 2 und 3 kennen den Bügel in der Tasche %s %s" % [ohne_buegel, mit_buegel])
 	Z.abschnitt = "welt-1"
 	var w1 := load("res://skripte/welt_1.gd")
+	# GD-W1-06: Regeln in Kurzform und gefundene Passwort-Teile auf Seite 2
+	var nb := load("res://oberflaeche/notizbuch.gd")
+	Z.nahansichten.append("maerchen_satzung")
+	Z.setze("W1_PASSWORT_MO")
+	var seite_2: Array = nb.regeln()
+	_pruefe("·UI_NB_SATZUNG_1" in seite_2 and "UI_NB_PASSWORT" in seite_2 and "·UI_NB_PW_MO" in seite_2
+		and not "·UI_NB_PW_PUDDI" in seite_2, "Notizbuch Welt 1: Satzung und Passwort-Teil Mo %s" % [seite_2])
+	Z.nahansichten.erase("maerchen_satzung")
+	Z.setze("W1_PASSWORT_MO", false)
 	_pruefe(w1._hinweis_wegweiser() == "W1_HINT_PIX_0020", "Welt 1, nichts offen am Anfang: Wegweiser Taverne (R5-W1-02)")
 	Z.abschnitt = abschnitt_vorher
 	Z.abschnitt = abschnitt_vorher

@@ -47,6 +47,17 @@ UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
 UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,Nothing is open right now.
 UI_NOTIZBUCH_LEER_REGELN,Noch keine Regeln notiert.,No rules noted yet.
 UI_NOTIZBUCH_LEER_EINKAUF,Thunfisch. Sonst noch nichts.,Tuna. Nothing else yet.
+UI_NB_SATZUNG_1,"§ 1: klein, mittel, groß über die Brücke","Clause 1: little, middle, big across the bridge"
+UI_NB_SATZUNG_2,§ 2: Jeder Bock sagt seinen Satz,Clause 2: each billy goat says its line
+UI_NB_SATZUNG_3,§ 3: Der Troll geht ins Wasser,Clause 3: the troll goes into the water
+UI_NB_FAEHRE_1,"Was wächst, gärt oder verwittert, reist mit der Zeit.","Whatever grows, ferments or weathers travels with time."
+UI_NB_FAEHRE_2,"Was du selbst pflückst, bleibt.",What you pick yourself stays as it is.
+UI_NB_FAEHRE_3,Der Rest ist der Zeit egal.,Time doesn't care about the rest.
+UI_NB_PASSWORT,Passwort-Teile,Password pieces
+UI_NB_PW_MO,Mo (Zeldina),Mo (Zeldina)
+UI_NB_PW_KNUDDEL,Mo-Knuddel (Zeugnis),Mo-Cuddles (school report)
+UI_NB_PW_PUDDI,Knuddel-Puddi (Goblin-Lied),Cuddles-Pudding (goblin song)
+UI_NB_PW_BAERCHEN,…-Bärchen (Kritzelei),…-Teddy (scribble)
 UI_EINKAUF_1,"Ein Ei, weich, zum Frühstück","One egg, soft-boiled, for breakfast"
 UI_EINKAUF_2,"Irgendwas aus Mehl, mit Kruste","Something made of flour, with a crust"
 UI_EINKAUF_3,Batterien für den elektrischen Dosenöffner bei Oma,Batteries for Grandma's electric tin opener
