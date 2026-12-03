@@ -5600,6 +5600,7 @@ W3_HINT_PIX_0060,Kalles Leitung liegt. Das Labor ist jetzt nur noch ein Nickerch
 W3_HINT_PIX_0070,Die Tür zur nächsten Kammer steht offen. M.U.T.T.I. hat den nächsten Test schon vorbereitet. Den Kuchen eher nicht.,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
 W3_HINT_PIX_0080,"Noch eine Kammer. Die letzte, behauptet M.U.T.T.I. Ich glaube niemandem, der Kuchen verspricht.","One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
 W3_HINT_PIX_0090,"Hinter Kammer 3 wird es warm. Da liegt der Kern, und M.U.T.T.I. wartet dort auf dich. Sie freut sich nicht.","It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
+W3_HINT_PIX_0100,Von hier oben kommst du allein nicht weiter. Ich schon. Wechsel zu mir.,You won't get any further from up here on your own. I will. Switch to me.
 W3_HINT_PIX_0110,"Der Mann mit dem Hut will wissen, was ein Mensch an deiner Stelle täte. Menschen tun dabei selten das Richtige.",The man in the hat wants to know what a human would do in your place. Humans rarely do the right thing.
 W3_HINT_PIX_0110_2,"Sieh dir an, was die Leute hier auf der Straße treiben. Vernünftig ist davon nichts.",Look at what the people on the street get up to. None of it is sensible.
 W3_HINT_PIX_0120,"Sieh dir die Leute auf der Straße an. Den Weinenden, die mit dem Schirm, den mit der Musik.","Look at the people on the street. The crying man, the one with the umbrella, the one with the music."
@@ -5690,6 +5691,8 @@ W3_HINT_PIX_1320,"Sieh in dein Inventar. Die Rezeptkarte ist ein Keks geworden. 
 W3_HINT_PIX_1330,"Gib Herrn Vier den Glückskeks. Er bricht ihn auf, weint, kocht und gibt dir die Karte für die Panzertür. Alles in vier Minuten.","Give Mr Four the fortune cookie. He will break it open, cry, cook and give you the card for the armoured door. All in four minutes."
 W3_HINT_PIX_1410,"Kalle kann nichts übersetzen, weil er seine Tabelle verloren hat.",Kalle cannot translate anything because he lost his table.
 W3_HINT_PIX_1410_2,Der rostige Eimer in der Ecke hat eine Kopie. Er braucht nur einen Grund aufzuwachen.,The rusty bucket in the corner has a copy. He just needs a reason to wake up.
+W3_HINT_PIX_1415,"Der Mann mit dem Schraubenzieher heißt Kalle. Er übersetzt Miau, sagt er, aber nur mit seiner Tabelle, und die ist weg.","The man with the screwdriver is called Kalle. He translates meow, he says, but only with his table, and that's gone."
+W3_HINT_PIX_1415_2,Der rostige Eimer in der Ecke hat eine Kopie. Er braucht nur einen Grund aufzuwachen.,The rusty bucket in the corner has a copy. It just needs a reason to wake up.
 W3_HINT_PIX_1420,"Siehst du die Tasse am Tischrand? Siehst du den Eimer darunter? Siehst du mich? Ich bin eine Katze. Du siehst, worauf das hinausläuft.",See the mug at the edge of the table? See the bucket under it? See me? I am a cat. You can see where this is going.
 W3_HINT_PIX_1430,Wechsel zu mir und benutze Kalles Tasse. Sie fällt. Der Kaffee weckt Piepsi.,Switch to me and use Kalle's mug. It falls. The coffee wakes Piepsi.
 W3_HINT_PIX_1430_2,Piepsi druckt die Tabelle. Ich übernehme keine Verantwortung. Ich übernehme nie welche.,Piepsi prints the table. I take no responsibility. I never do.

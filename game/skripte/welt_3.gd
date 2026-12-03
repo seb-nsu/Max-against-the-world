@@ -808,6 +808,12 @@ func option_morphaeus_0600() -> bool:
 	return false
 
 
+## Kalle erzählt von der verlorenen Morse-Tabelle (0410): ab jetzt darf die Pfote sie nennen (R5-W3-10)
+func option_kalle_0400() -> bool:
+	Zustand.setze("W3_TABELLE_BEKANNT")
+	return false
+
+
 func option_morphaeus_0480() -> bool:
 	Zustand.setze("W3_SYMPTOM_BEKANNT")
 	return false
@@ -1591,6 +1597,7 @@ func _turm_terminal() -> bool:
 	if _einmal("W3_TERMINAL_TURM"):
 		await _szene(["W3_TERM_MAX_0050", "W3_TERM_KAL_0060", "W3_TERM_KAL_0070", "W3_TERM_MAX_0080"])
 		if not _hat("morse_tabelle"):
+			Zustand.setze("W3_TABELLE_BEKANNT")
 			await _szene(["W3_TERM_KAL_0100", "W3_TERM_MAX_0110"])
 		return true
 	if Zustand.geloest("R7a"):
@@ -1611,6 +1618,7 @@ func gegenstand_terminal(_obj, iid) -> bool:
 			return true
 		"farbcode_zettel":
 			if not _hat("morse_tabelle"):
+				Zustand.setze("W3_TABELLE_BEKANNT")
 				await _szene(["W3_TERM_KAL_0100", "W3_TERM_MAX_0110"])
 				return true
 			await _szene(["W3_TERM_KAL_0090", "W3_TERM_MAX_0120"])
@@ -2827,8 +2835,11 @@ func _ebene_von(raum: String) -> String:
 	return "realitaet"
 
 
-## Vor den Stufen von R10: fehlt eine Regel, sagt die Pfote dasselbe wie Pixel am Lautsprecher (W3-R12-02).
+## Vor den Stufen: Max im Turm festgesetzt (R5-W3-10); bei R10: fehlt eine Regel, sagt die Pfote dasselbe wie Pixel am Lautsprecher (W3-R12-02).
 func _hinweis_vorher(schritt: String) -> Variant:
+	# R5-W3-10: Max sitzt im Turm fest, der Schritt geht nur woanders: zu Pixel wechseln
+	if not Spiel.ist_pixel() and _hinweis_rang(schritt, str(Hinweise._schritt(schritt).get("raum", ""))) == 3:
+		return "W3_HINT_PIX_0100"
 	if schritt != "R10" or _regeln() >= 3:
 		return null
 	var z := _regel_fehlt_zeile()

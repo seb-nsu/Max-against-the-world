@@ -72,6 +72,12 @@ func _durchlauf() -> void:
 	_pruefe(H._zeile(r11, 1) == "W3_HINT_PIX_1215" and H._zeile(r11, 2) == "W3_HINT_PIX_1225"
 		and H._zeile(r11, 3) == "W3_HINT_PIX_1235", "Welt 3, kalte Zelle: Stufen 1 bis 3 „nimm sie“")
 	Z.setze("W3_ZELLE_KALT", false)
+	# R5-W3-10: Kalle und seine Tabelle erst nennen, wenn der Spieler davon weiß
+	var r13: Dictionary = H._schritt("R13")
+	_pruefe(H._zeile(r13, 1) == "W3_HINT_PIX_1415", "Welt 3, R13 ohne Wissen um die Tabelle: Stufe 1 stellt Kalle vor")
+	Z.setze("W3_TABELLE_BEKANNT")
+	_pruefe(H._zeile(r13, 1) == "W3_HINT_PIX_1410", "Welt 3, R13 mit Wissen um die Tabelle: Stufe 1 wie bisher")
+	Z.setze("W3_TABELLE_BEKANNT", false)
 	Z.abschnitt = abschnitt_vorher
 
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.

@@ -191,6 +191,9 @@ func _durchlauf() -> void:
 	await _klick("terminal")
 	_pruefe(_hat("farbcode_zettel") and not Z.geloest("R7a"), "Farbcode abgeschrieben, Kalle braucht die Tabelle")
 	_pruefe(H.schritt_waehlen() == "R13", "Pfote im Büroturm ohne Tabelle: R13 für Pixel (W3-04), gewählt: " + H.schritt_waehlen())
+	_pruefe(Z.ist("W3_TABELLE_BEKANNT"), "Kalles Nachricht am Terminal: Tabelle bekannt (R5-W3-10)")
+	_pruefe(_spiel().regel_wert("hinweis_vorher", "R12") == "W3_HINT_PIX_0100",
+		"Pfote im Büroturm: Schritt außer Reichweite, „Wechsel zu mir“ (R5-W3-10)")
 
 	# Pixel in der Basis, solange Max im Turm festsitzt (W3-01, W3-R08-02)
 	await _wechsel_zu("Pixel", "widerstandsbasis")

@@ -4180,6 +4180,8 @@ W3_HINT_PIX_1320,"Look in your inventory. The recipe card has turned into a cook
 W3_HINT_PIX_1330,"Give Mr Four the fortune cookie. He will break it open, cry, cook and give you the card for the armoured door. All in four minutes."
 W3_HINT_PIX_1410,Kalle cannot translate anything because he lost his table.
 W3_HINT_PIX_1410_2,The rusty bucket in the corner has a copy. He just needs a reason to wake up.
+W3_HINT_PIX_1415,"The man with the screwdriver is called Kalle. He translates meow, he says, but only with his table, and that's gone."
+W3_HINT_PIX_1415_2,The rusty bucket in the corner has a copy. It just needs a reason to wake up.
 W3_HINT_PIX_1420,See the mug at the edge of the table? See the bucket under it? See me? I am a cat. You can see where this is going.
 W3_HINT_PIX_1430,Switch to me and use Kalle's mug. It falls. The coffee wakes Piepsi.
 W3_HINT_PIX_1430_2,Piepsi prints the table. I take no responsibility. I never do.
@@ -6617,6 +6619,7 @@ W3_HINT_PIX_0060,Kalle's line is in place. The lab is now only a nap away. Naps 
 W3_HINT_PIX_0070,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
 W3_HINT_PIX_0080,"One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
 W3_HINT_PIX_0090,"It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
+W3_HINT_PIX_0100,"You won't get any further from up here on your own. I will. Switch to me."
 W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
 W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
 W3_TEST_DEC_0430,Do that. The street isn't going anywhere. It just rains.

@@ -676,7 +676,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W3_HINT_PIX_1410"
+     "zeile": "W3_HINT_PIX_1410",
+     "bedingung": "nur W3_TABELLE_BEKANNT"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W3_HINT_PIX_1415",
+     "bedingung": "ohne W3_TABELLE_BEKANNT"
     },
     {
      "stufe": 2,
