@@ -75,6 +75,16 @@ RIG_BEISPIEL = {
 
 # ---------------------------------------------------------------- Sprite
 
+def original_pruefen(quelle):
+    """Warnung, wenn ein Original kein PNG ist (Review 21.11., WF-14): JPEG verschmiert Kanten und Farben,
+    k-Centroid und Palette machen daraus Streupixel. Aus dem Gemini-Chat als PNG speichern."""
+    try:
+        fmt = Image.open(quelle).format
+    except Exception:
+        return
+    if fmt != "PNG":
+        print(f"WARNUNG: {quelle} ist {fmt or 'kein PNG'}; Originale bitte als PNG speichern (WF-14)", file=sys.stderr)
+
 def palette_holen(name):
     if name == "keine":
         return None
@@ -299,6 +309,7 @@ def laengster_lauf(maske):
 
 def blatt_lesen(quelle, ausschnitt=None, tol=40):
     """Blatt laden, Hintergrund und waagrechte Bodenlinien (über die halbe Breite) entfernen, Figuren finden."""
+    original_pruefen(quelle)
     rgba = np.asarray(Image.open(quelle).convert("RGBA"))
     if ausschnitt:
         x, y, b, h = ausschnitt
@@ -393,6 +404,7 @@ def gegenstaende(quelle, ausschnitt, spalten, zeilen, groesse, palette="endesga"
     bringen. Keine Bodenlinien-Suche wie bei Figuren (Untertassen und Bügel sind waagrecht).
     gemeinsam: alle Zellen mit demselben Rahmen und Maßstab (Zustandsreihe eines Objekts, etwa der
     Zapp-O-Mat mit und ohne Antenne), damit die Bilder als Einzelbilder eines Sheets zusammenpassen."""
+    original_pruefen(quelle)
     rgb = np.ascontiguousarray(np.asarray(Image.open(quelle).convert("RGB")))
     x, y, b, h = ausschnitt or (0, 0, rgb.shape[1], rgb.shape[0])
     zb, zh = b / spalten, h / zeilen

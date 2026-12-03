@@ -21,6 +21,7 @@ weitere_schalter:
   - W2_DUELL_OPFER           # Opfergabe gezählt (Thunfischdose)
   - W2_DUELL_GEFOLGE         # Gefolge gezählt (Sobek)
   - W2_DUELL_WUNDER          # Wunder gezählt (Kaugummi-Sonne oder Brennspiegel)
+  - W2_FINALTAG             # Finaltag läuft (Ramses, Fächerwedler, Cicero, Archimedes im Stadion)
   - W2_AUDIENZ               # Audienz bei Ramses gespielt (2a und 2b gelöst)
   - W2_HERMES_IM_BUERO       # Hermes steht im Startbüro (nach dem ersten Beamten-Gespräch)
   - W2_RUNDSCHREIBEN         # Wert: mit Kugelschreiber, mit Tinte oder gefunden (3a)

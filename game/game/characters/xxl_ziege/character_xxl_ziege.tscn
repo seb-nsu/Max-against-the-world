@@ -10,7 +10,7 @@ dialog_pos = Vector2(0, -240)
 script_name = "XxlZiege"
 description = "UI_OBJ_XXL_ZIEGE"
 cursor = 8
-interaction_polygon = PackedVector2Array(-29.5, -236, 29.5, -236, 29.5, 0, -29.5, 0)
+interaction_polygon = PackedVector2Array(-158, 0, -158, -168, -134, -193, -110, -204, -86, -208, -62, -203, -38, -212, -14, -222, 10, -227, 34, -225, 58, -233, 82, -236, 106, -235, 130, -236, 154, -228, 171, -176, 171, 0)
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=512901782]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -24,7 +24,7 @@ offset = Vector2(0, -118)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1065017174]
 visible = false
-polygon = PackedVector2Array(-29.5, -236, 29.5, -236, 29.5, 0, -29.5, 0)
+polygon = PackedVector2Array(-158, 0, -158, -168, -134, -193, -110, -204, -86, -208, -62, -203, -38, -212, -14, -222, 10, -227, 34, -225, 58, -233, 82, -236, 106, -235, 130, -236, 154, -228, 171, -176, 171, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1441003568]
 visible = false

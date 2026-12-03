@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | PR offen |
+| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | mittel (1 Tag) |
@@ -67,6 +67,17 @@ Füße rutschen, wo Tempo und Schrittfolge nicht zusammenpassen (sechs Verdachts
 
 - Fährmann: Dass er in Max hineinläuft (R5-AN-62) und bei jeder Abfahrt weiterwandert (R5-W2-40), behebt [AP-04](AP-04-figurenposition-abgleichen.md); hier nur das Rutschen.
 - Mit dem Welt-4-Thread abstimmen: Regel 4 „Lauftempo aus der Schrittweite“ dort ist dieselbe Regel.
+
+## Umsetzung (2. Dezember 2026)
+
+- **Schrittweite:** `tools/schritt.py` misst 37 Gänge und schreibt `schritt_px` in `game/daten/figuren/*.json`. Es läuft in `alles_pruefen.py` und in der CI (`--pruefen`) und meldet jedes `walk_speed`, das mehr als 15 % vom Schritt abweicht. Diese Hinweise sind Information: Die Beine gleichen es im Spiel aus.
+- **Im Code:** `CQFigur._bein_faktor` lässt die Beine bei `laufen_zu` und beim Gehen über Popochiu im Takt des Wegs laufen (0,6- bis 1,6-fach). `gang_tempo_natuerlich(gang)` liefert das passende Tempo für Regie-Code.
+- **Die sechs Fälle (R5-AN-09):** Fährmann 45 → 70 px/s, Beine auf 0,6, das sind etwa 160 ms je Bild wie vorgeschlagen. Humbert 60 → 100 px/s. Max mit Hexenschuss 90 → 75 px/s, Beine 1,27-fach. Waldemar (Brücke, Größe 0,4) und Rotkäppchen passen laut Messung schon. Die XXL-Ziege `gehen` lässt sich nicht messen und bleibt, wie sie ist. **Minka bleibt offen:** Ihr gemalter Gang läuft auf der Stelle und braucht einen neuen Gang (AP-06).
+- **R5-AN-57:** Die Ruhe beginnt an einer Stelle, die aus dem Namen der Figur folgt (`_ruhe_versetzen`).
+- **Helfer für die Regie-Pakete:** `CQFigur.flugbahn(knoten, ziel, hoehe, dauer, drehung)` (statisch, auch für Requisiten), `fliegen_zu()`, `strecken()` (Squash and Stretch) und `einsaugen()` (Zapp-O-Mat, Portal).
+- **Quellen:** Quaternius und ozz-animation in `docs/quellen.md`.
+- **Tests:** in `game/tests/schalter.gd` (Schritt von Max, Beinfaktor, Startpunkt der Ruhe, Scheitel der Flugbahn).
+- **R5-AN-62** (Fährmann läuft in Max): gehört zu AP-04.
 
 ## Belege und Quellen
 

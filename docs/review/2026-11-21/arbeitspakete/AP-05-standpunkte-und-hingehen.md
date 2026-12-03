@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -91,3 +91,13 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 - [Weltübergreifend, Muster M-06 und M-07](../bericht/09-weltuebergreifend.md)
 - [Animationen, Durchgang B](../bericht/06-animationen.md)
 - Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
+
+## Umsetzung Teil 1 (2. Dezember 2026)
+
+- **Hingehen zu Figuren** (`Spiel.hinpunkt`): Abstand aus den Breiten beider Figuren, mindestens 90 Pixel (skaliert). Geht es auf der eigenen Seite nicht, dann auf der anderen (R5-P-28: links von Pixel endet der Boden, Max stand mitten auf ihm). Plätze in einer dritten Figur fallen weg; Partner und Tiere zählen nicht, sie laufen mit. Steht hinter einem Tresen niemand frei, weicht Max seitlich aus (R5-AN-70, Nudelbude: nicht mehr im weinenden Mann).
+- **Prüfung in allen Anspieltests** (`Spiel.standplatz_probleme`): in jedem Raum keine zwei Figuren am selben Platz, und von links und rechts kommend steht der Spieler in keiner anderen Figur. Läuft in Prolog bis Welt 1, Welt 2, 3, 4 und Finale.
+- **Prolog:** Max schaut Opa beim Auftrag an, Opa zurück (R5-AN-51); Dose und Tasse hält Max mit der Geste `benutzen` vor Pixel (R5-P-28).
+- **Cicero** (Sebastian, 2.12.): hinter dem Pult, kleiner (Layout `figur_skala`), das Pult verdeckt ihn bis zur Hüfte. Im Pult-Ausschnitt `rednerpult_vorn.png` steckten Himmel, Bäume und Menge; freigestellt.
+- **Teil 2:** Toadi rennt bis auf rund 85 Pixel an Max heran (R5-AN-53). Pixel setzt sich nach dem Umgarnen neben Minka (R5-AN-55). Vor den Würfen am Finaltag tritt Leonidas auf 150 Pixel zurück, Max wirft von ihm weg (R5-AN-68; fliegender Speer und Diskus-Übergang bleiben für AP-07/AP-08). Aus der Luke kommend geht Max im Treppenhaus ein paar Stufen herunter (R5-P-22). Im Zwischenspiel geht Max vom Zapp-O-Mat weg rechts neben Opa (R5-P-23). Die Abnehmer in den Abstellkammern stehen verteilt statt in einer Reihe vor Smaugi (R5-W1-30).
+- **Sphinx** (R5-W2-10): Gesprächsplatz im Sand vor den Pfoten (`walk_to_point` der Figur).
+- **Noch offen:** GD-W1-10 (XXL-Ziege), R5-W3-17 (Kern vom Eingang), R5-W1-16, GD-W2-10, R5-W2-27/49 (Verhör und Anklage aus der Ferne), R5-W3-03, Gehe-Punkte mit Blickrichtung im Layout.

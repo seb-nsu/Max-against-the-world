@@ -235,6 +235,9 @@ func daten_sammeln(description := "") -> Dictionary:
 func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 	loaded_data = aus_json(loaded_data)
 	var player_data = loaded_data.get("player", {})
+	# Zweites Laden in einer Sitzung: Inventare erst leeren, sonst kommen die Gegenstände des
+	# neuen Stands zu denen des alten dazu (R5-W1-43).
+	_inventare_leeren(loaded_data.get("character_inventories", {}))
 	PopochiuUtils.i.is_restoring = true
 	var character_inventories = loaded_data.get("character_inventories", {})
 	if character_inventories is Dictionary and not character_inventories.is_empty():
@@ -246,9 +249,10 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 			_restore_inventory_entry(_ganzzahlig(entry))
 	PopochiuUtils.i.is_restoring = false
 
-	for type in ["rooms", "characters", "inventory_items", "dialogs"]:
+	for type in ["rooms", "characters", "inventory_items"]:
 		if loaded_data.has(type):
 			_load_state(type, loaded_data)
+	_gespraeche_laden(loaded_data.get("dialogs", {}))
 
 	if loaded_data.has("globals"):
 		for prop in loaded_data.globals:
@@ -258,6 +262,57 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 		if loaded_data.globals.has("custom_data") and PopochiuUtils.globals.has_method("on_load"):
 			PopochiuUtils.globals.on_load(loaded_data.globals.custom_data)
 	return loaded_data
+
+
+func _inventare_leeren(gespeichert: Variant) -> void:
+	var namen := {}
+	if PopochiuUtils.c.player:
+		namen[String(PopochiuUtils.c.player.script_name)] = true
+	if gespeichert is Dictionary:
+		for n in gespeichert:
+			namen[String(n)] = true
+	for n in ["Max", "Pixel"]:
+		namen[n] = true
+	for n in namen:
+		var figur: PopochiuCharacter = PopochiuUtils.c.get_character(n)
+		if is_instance_valid(figur):
+			PopochiuUtils.i.clean_inventory_bg(figur)
+
+
+## Gespräche laden (R5-W1-34, R5-W2-06):
+## - Alle Gespräche erst auf Anfang: Ein Gespräch, das im geladenen Stand noch nicht vorkommt, behält
+##   sonst die in dieser Sitzung gewählten Optionen (Rätseloptionen fehlen dann).
+## - _has_done_init nicht übernehmen und die Optionen aufbauen, bevor ihr Zustand geladen wird:
+##   Popochiu speichert _has_done_init mit; im frischen Prozess hatte das Gespräch dann keine Optionen.
+func _gespraeche_laden(gespeichert: Dictionary) -> void:
+	var neu := PopochiuDialogOption.new()
+	for path in PopochiuResources.get_section("dialogs"):
+		var gespraech := load(path) as PopochiuDialog
+		if gespraech == null:
+			continue
+		gespraech.build_options()
+		for opt in gespraech.options:
+			for prop in ["visible", "disabled", "used", "used_times"]:
+				if prop in opt and prop in neu:
+					opt.set(prop, neu.get(prop))
+	for id in gespeichert:
+		var pfad := str(PopochiuResources.get_data_value("dialogs", id, ""))
+		if pfad.is_empty():
+			continue
+		var state := load(pfad) as PopochiuDialog
+		var daten: Dictionary = gespeichert[id]
+		for p in daten:
+			if p in ["custom_data", "options", "_has_done_init"]:
+				continue
+			if state.get(p) is Array and state.get(p).is_typed():
+				state.get(p).assign(daten[p])
+				continue
+			state.set(p, daten[p])
+		state.build_options()
+		PopochiuUtils.d.trees[id] = state
+		_load_dialog_options(state, daten.get("options", {}))
+		if daten.has("custom_data") and state.has_method("on_load"):
+			state.on_load(daten.custom_data)
 
 
 ## Vektoren überleben JSON nicht (Popochiu speichert z. B. die Polygone der Laufbereiche als

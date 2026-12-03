@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Punkte 4 und 5 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel |
@@ -40,6 +40,19 @@ Schrift in Nahansichten ist bei B, Z und 5 nicht lesbar; englische Fassungen hab
 3. Zwei Malstile in Welt 2 (R5-W2-12): mit Sebastian entscheiden, welcher gilt, dann die abweichenden Räume über `tools/angleichen.py` oder neu im selben Chat.
 4. Figuren-Tönung je Lichtstimmung im Dachboden (R5-P-25), per Shader oder Modulate je Zwischenspiel.
 5. Beamter 2 und Hieron in der Größe an Max anpassen oder Tiefe richtig staffeln (R5-W2-15, R5-W2-23).
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **Punkt 4, Dachboden-Tönung (R5-P-25):** `room_dachboden.gd` tönt das Sprite von Max, Opa und Pixel je
+  Zwischenspiel (`FIGUREN_TOENUNG`: Verhältnis Boden Stimmung/Grundbild, hoch 0,6). Auf dem Sprite statt auf
+  der Figur, damit Ein- und Ausblenden unberührt bleibt; beim Verlassen zurück auf Weiß.
+  Beleg: `prio1/ap14_dachboden_toenung_zs3.png` (links vorher, rechts nachher).
+- **Punkt 5, Größen (R5-W2-15, R5-W2-23):** `figur_skala` im Layout: Beamte 1 und 2 im Büro 0,68, Hieron in
+  der Werkstatt 0,8. Beleg: `prio1/ap14_beamte_hieron_groesse.png`. Der Gesprächsplatz vor dem Schalter
+  (y um 270) ist nicht verlegt.
+
+Offen: Punkte 1 bis 3 (Schrift der Nahansichten neu erzeugen ändert Texte im Bild, Stilfrage Welt 2 braucht
+Sebastian).
 
 ## Zulieferungen
 

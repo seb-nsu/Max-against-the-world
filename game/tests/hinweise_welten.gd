@@ -95,6 +95,13 @@ func _durchlauf() -> void:
 	var zeilen_w1: Array = H.naechste_zeilen(schritt_w1)
 	_pruefe(offen_w1 and schritt_w1 == "R10" and zeilen_w1 == ["W1_HINT_PIX_1010"],
 		"Welt 1, Weg R10b offen: es gelten die Zeilen von R10 (%s, %s)" % [schritt_w1, zeilen_w1])
+	# Nach Weg B ist R10 gelöst; Weg A darf nicht mehr offen sein, sonst bleibt die Pfote auf R10 (R5-W1-01)
+	Z.setze("W1_R10_B_GELOEST")
+	Z.notizbuch_ziel = ""
+	_pruefe(Z.geloest("R10") and Z.status("R10a") != "offen" and not ("R10a" in Z.offene_schritte()),
+		"Welt 1 nach Weg B: R10a nicht mehr offen (%s)" % [Z.offene_schritte()])
+	_pruefe(H.schritt_waehlen() not in ["R10", "R10a", "R10b"], "Welt 1 nach Weg B: Pfote nicht mehr auf R10 (%s)" % H.schritt_waehlen())
+	Z.setze("W1_R10_B_GELOEST", false)
 
 	# Finale, Schritt B: Stufe 2 und 3 gibt es in zwei Fassungen, mit und ohne Modell 08/15.
 	Z.abschnitt = "finale"

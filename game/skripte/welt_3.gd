@@ -425,11 +425,18 @@ func _raum_betreten(raum: CQRaum) -> void:
 
 func _figuren_anwenden(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
+	if rid == "testkammer_2":
+		_laser_flaeche(raum)
+	if Zustand.geloest("R9d"):   # ältere Spielstände: Tür offen, Huhn am Boden (R5-AN-71)
+		for sch in ["W3_KAM3_TUER", "W3_KAM3_HUHN"]:
+			if not Zustand.ist(sch):
+				Zustand.setze(sch)
 	var plan := {
 		"Morphaeus": rid in ["unterstadt_strasse", "apothekengasse"] and Zustand.geloest("R2") and not Zustand.geloest("R3b"),
 		"Hausmeister": rid == "laboreingang" and not Zustand.geloest("R8"),
 		"Klon": rid == "buero_50" and not Zustand.geloest("R6b"),
-		"Bernd": (rid == "testkammer_1" and not Zustand.geloest("R9b")) or (rid == "testkammer_3" and not Zustand.geloest("R9d")),
+		"Bernd": (rid == "testkammer_1" and not Zustand.geloest("R9b")) or (rid == "testkammer_3" and not Zustand.geloest("R9d")
+			and not Zustand.ist("W3_KAM3_HUHN")),   # nach dem Huhn-Tausch davongeschwebt (R5-AN-71)
 		"Kalle": rid == "widerstandsbasis",
 		"Mutti": rid == "kern",       # in den Testkammern nur Stimme aus dem Lautsprecher
 		"Opa": _hologramm_laeuft,     # nur als Hologramm (R13) und als Stimme durch das Portal
@@ -510,7 +517,7 @@ func _katze_schleife() -> void:
 		var k: PopochiuCharacter = C.get_runtime_character("SchwarzeKatze")
 		if not is_instance_valid(k) or not k.is_inside_tree():
 			break
-		k.position = Vector2(KATZE_WEG[0], KATZE_WEG[2])
+		Spiel.hinstellen(k, Vector2(KATZE_WEG[0], KATZE_WEG[2]))
 		k.update_scale()
 		k.face_left()
 		k.play_animation("walk")
@@ -519,14 +526,16 @@ func _katze_schleife() -> void:
 		await tw.finished
 		if not is_instance_valid(k):
 			break
+		k.sync_buffered_position()   # AP-04: sonst springt die Katze beim nächsten Bild an den Start zurück
 		k._play_idle()
 		await Spiel.get_tree().create_timer(20.0).timeout
 	_katze_laeuft = false
 
 
 ## Nach dem Hexenschuss hinkt Max bis zum Ende der Welt (Hand am Rücken, W3-B47), mit eigenem Tempo: die Bilder
-## laufen 85 ms (figuren_einbau.py), der Körper 90 statt 150 px/s, sonst rutschen die Füße (W3-R08-04)
-const HINKEN_TEMPO := 90.0
+## laufen 85 ms (figuren_einbau.py), der Körper 75 statt 150 px/s (W3-R08-04). Der Schritt passt zu 59 px/s
+## (tools/schritt.py); die Beine laufen dafür 1,27-fach (CQFigur._bein_faktor, AP-03, R5-AN-09; vorher 90 px/s)
+const HINKEN_TEMPO := 75.0
 
 
 func _max_gang(hinkt := true) -> void:
@@ -574,8 +583,8 @@ func nach_uebergang_buero_50(_raum, _x) -> bool:
 		if not CQFigur.gesten_aus():
 			Spiel.figur_hier("Klon", false)   # kommt erst aus dem Kopierer (W3-B10)
 		await _szene(["W3_TURM_SCH_0010", "W3_TURM_MAX_0020", "W3_TURM_SCH_0030", _kopie_steigt_aus, "W3_TURM_SCH_0040",
-			"W3_TURM_KLO_0050", "W3_TURM_MAX_0060", "W3_TURM_KLO_0070", "W3_TURM_NAR_0080",
-			"W3_TURM_MAX_0090", "W3_TURM_MAX_0100"])
+			"W3_TURM_KLO_0050", "W3_TURM_MAX_0060", "W3_TURM_KLO_0070", _zeitlupe_beugen, "W3_TURM_NAR_0080",
+			_zeitlupe_aufrichten, "W3_TURM_MAX_0090", "W3_TURM_MAX_0100"])
 		Zustand.setze("W3_HEXENSCHUSS")
 		await _szene([_klon_hausschuh, "W3_TURM_SCH_0110", "W3_TURM_KLO_0120", "W3_TURM_MAX_0130"])
 	await _zurueckgesetzt()
@@ -813,7 +822,7 @@ func _automat() -> bool:
 	if Spiel.ist_pixel():
 		# Pixel läuft auf eigene Faust einmal vorbei: zählt nicht, Max sieht den Unterschied
 		if Zustand.ist("W3_SYMPTOM_BEKANNT") and not Zustand.ist("W3_PIXEL_DOPPELT") and not Zustand.geloest("R3a"):
-			await _sag("W3_APO_PIX_0180")
+			await _szene([_pixel_vorbei.bind(false), "W3_APO_PIX_0180", _pixel_zurueck])
 			Zustand.setze("W3_PIXEL_EINMAL")
 			return true
 		return false
@@ -859,6 +868,81 @@ func _pastillen_hinweis() -> void:
 	await _sag("W3_APO_PIX_0920")
 
 
+## R5-AN-72: Max biegt sich zurück (Bild 0 bis 4 von „zeitlupe“) und bleibt so hängen, solange der
+## Erzähler die Zeitlupe beschreibt; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
+## im Kreuz auf (Bild 5 bis 9).
+func _zeitlupe_beugen() -> void:
+	if is_instance_valid(C.Max) and C.Max is CQFigur:
+		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+
+
+func _zeitlupe_aufrichten() -> void:
+	if is_instance_valid(C.Max) and C.Max is CQFigur:
+		(C.Max as CQFigur).geste("zeitlupe", false, "", 5)
+
+
+## Der Weg am Automaten vorbei (Layout apothekengasse: Automat bei x 572 bis 708).
+const DEJAVU_WEG := [Vector2(520, 322), Vector2(760, 322)]
+var _dejavu_laeuft := false
+
+
+func _dejavu_aktiv() -> bool:
+	return not Spiel.testmodus and not E.cutscene_skipped and is_instance_valid(R.current) \
+		and R.current.has_character("Pixel") and _raum_id() == "apothekengasse"
+
+
+## Startet den Gang und kehrt sofort zurück; Pixel spricht im Gehen.
+func _pixel_vorbei(flackern: bool) -> void:
+	if not _dejavu_aktiv():
+		return
+	await Spiel.kamera_zu(640.0, 120.0)   # Automat in die Bildmitte
+	_dejavu_gang(C.get_character("Pixel") as CQFigur, flackern)
+
+
+func _dejavu_gang(pix: CQFigur, flackern: bool) -> void:
+	if pix == null:
+		return
+	while _dejavu_laeuft:
+		await Spiel.get_tree().process_frame
+	_dejavu_laeuft = true
+	await pix.laufen_zu(DEJAVU_WEG[0], 120.0)
+	if flackern:
+		_linse_flackert()
+	await pix.laufen_zu(DEJAVU_WEG[1], 55.0)   # würdevoll langsam
+	_dejavu_laeuft = false
+
+
+func _pixel_zurueck() -> void:
+	if not _dejavu_aktiv():
+		return
+	while _dejavu_laeuft:
+		await Spiel.get_tree().process_frame
+	if is_instance_valid(C.Max):
+		var pix := C.get_character("Pixel") as CQFigur
+		var ziel: Vector2 = C.Max.position + Vector2(-50 if C.Max.position.x > 100 else 50, 4)
+		await pix.laufen_zu(ziel, 120.0)
+		pix.schauen_zu(C.Max.position.x)
+
+
+## Die Linse des Automaten flackert zweimal (die Maschine erkennt das Déjà-vu).
+func _linse_flackert() -> void:
+	var blitz := ColorRect.new()
+	blitz.position = Vector2(600, 150)
+	blitz.size = Vector2(80, 70)
+	blitz.color = Color(0.6, 1.0, 0.9, 0.0)
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	blitz.material = mat
+	blitz.z_index = 40
+	R.current.add_child(blitz)
+	var t := blitz.create_tween()
+	for i in 2:
+		t.tween_property(blitz, "color:a", 0.55, 0.06)
+		t.tween_property(blitz, "color:a", 0.0, 0.18)
+		t.tween_interval(0.12)
+	t.tween_callback(blitz.queue_free)
+
+
 ## Pixel soll zweimal gleich am Automaten vorbeigehen (erst nach Morphäus' Hinweis).
 func benutzen_pixel(_obj, _x) -> bool:
 	if _raum_id() != "apothekengasse" or not Zustand.ist("W3_SYMPTOM_BEKANNT") or Zustand.geloest("R3a"):
@@ -866,8 +950,10 @@ func benutzen_pixel(_obj, _x) -> bool:
 	if Zustand.ist("W3_PIXEL_DOPPELT"):
 		await _sag("W3_APO_PIX_0210")
 		return true
-	await _szene(["W3_APO_MAX_0160", "W3_APO_PIX_0170", "W3_APO_PIX_0180", "W3_APO_PIX_0190",
-		"W3_APO_PIX_0200"])
+	# R5-W3-26: Das Déjà-vu ist zu sehen. Pixel läuft zu 0180 und 0190 je einmal auf demselben Weg
+	# am Automaten vorbei; beim zweiten Mal flackert die Linse.
+	await _szene(["W3_APO_MAX_0160", "W3_APO_PIX_0170", _pixel_vorbei.bind(false), "W3_APO_PIX_0180",
+		_pixel_vorbei.bind(true), "W3_APO_PIX_0190", _pixel_zurueck, "W3_APO_PIX_0200"])
 	Zustand.setze("W3_PIXEL_DOPPELT")
 	return true
 
@@ -881,14 +967,55 @@ func benutzen_inventar_blaue_pastille(_obj, _x) -> bool:
 
 
 func benutzen_inventar_rote_pastille(_obj, _x) -> bool:
-	await _szene(["W3_APO_MAX_0580", "W3_APO_PIX_0590", "W3_APO_MAX_0600", "W3_APO_MOR_0610",
-		"W3_APO_PIX_0620", "W3_APO_AUT_0630"])
+	# R5-AN-64: Morphäus geht zu Pixel, fängt ihn dort (kater_halten, endet mit dem Kater im Arm) und
+	# hält ihn bis zur Blende.
+	await _szene(["W3_APO_MAX_0580", "W3_APO_PIX_0590", "W3_APO_MAX_0600", _morphaeus_faengt_pixel,
+		"W3_APO_MOR_0610", "W3_APO_PIX_0620", "W3_APO_AUT_0630"])
 	await _abgeben("rote_pastille")
 	# Die Wahl ist gefallen: Die blaue bleibt beim Automaten (Review 20.11., W3-R02-03)
 	await _abgeben("blaue_pastille")
 	Zustand.loese("R3b")
 	await _einschlafen("stadtstrasse")
+	_pixel_wieder_frei()
 	return true
+
+
+var _pixel_gefangen := false
+
+
+func _morphaeus_faengt_pixel() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(R.current) \
+			or not R.current.has_character("Morphaeus") or not R.current.has_character("Pixel"):
+		return
+	var mor := C.get_character("Morphaeus") as CQFigur
+	var pix := C.get_character("Pixel") as CQFigur
+	if mor == null or pix == null or not mor.hat_animation("kater_halten"):
+		return
+	# von der Seite, auf der Max nicht steht, damit Morphäus nicht in Max landet
+	var von_links := mor.position.x < pix.position.x
+	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 90.0:
+		von_links = C.Max.position.x > pix.position.x
+	var ziel := pix.position + Vector2(-46.0 if von_links else 46.0, 4.0)
+	await mor.laufen_zu(ziel, 80.0)
+	mor.schauen_zu(pix.position.x)
+	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
+	await Spiel.get_tree().create_timer(1.08).timeout   # Bild 4: der Kater ist im Arm
+	if is_instance_valid(pix):
+		pix.visible = false
+		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))   # Pixels Sätze kommen aus Morphäus' Armen
+		_pixel_gefangen = true
+
+
+func _pixel_wieder_frei() -> void:
+	if not _pixel_gefangen:
+		return
+	_pixel_gefangen = false
+	var pix := C.get_character("Pixel")
+	if is_instance_valid(pix):
+		pix.visible = true
+	var mor := C.get_character("Morphaeus") as CQFigur
+	if is_instance_valid(mor):
+		mor.geste_ende()
 #endregion
 
 #region Ebenenwechsel: Wecker, Terminal, Kapsel #####################################################
@@ -1294,6 +1421,14 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 	var i := zeilen.find("W3_KAM1_NAR_0460")
 	if i >= 0:
 		zeilen.insert(i + 1, _bernd_zur_decke)   # „schwebt beleidigt zur Decke“ (W3-R09-02)
+	# R5-AN-71: Die Wirkung kommt mit der Erzählerzeile, nicht als harter Wechsel nach dem ganzen Text
+	for paar in [["W3_KAM2_NAR_0090", _hintergrund_blende.bind("W3_LASER_MATT", 0.8)],
+			["W3_KAM2_MAX_0100", _max_durch_den_laser],
+			["W3_KAM3_NAR_0100", _hintergrund_blende.bind("W3_KAM3_TUER", 0.6)],
+			["W3_KAM3_NAR_0150", _bernd_schwebt_davon]]:
+		var k := zeilen.find(paar[0])
+		if k >= 0:
+			zeilen.insert(k, paar[1])
 	await _szene(zeilen)
 	var l: String = t.get("loesung", "")
 	if l.is_empty():
@@ -1514,7 +1649,9 @@ func benutzen_kalles_tasse(_obj, _x) -> bool:
 		await _sag("W3_PIEP_MAX_0270")
 		return true
 	_r13_laeuft = true
-	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
+	# R5-W3-24: Pixel geht an den Tisch, die Tasse kippt sichtbar (Kaffee-Hintergrund ab NAR 0030)
+	await _pixel_an_den_tisch()
+	await _szene(["W3_PIEP_PIX_0010", "W3_PIEP_KAL_0020", _kaffee_kippt, "W3_PIEP_NAR_0030", "W3_PIEP_KAL_0040",
 		"W3_PIEP_NAR_0050", "W3_PIEP_PIE_0060", "W3_PIEP_PIX_0070", "W3_PIEP_KAL_0080",
 		"W3_PIEP_PIX_0090", "W3_PIEP_PIE_0100", _hologramm_an, "W3_PIEP_PIX_0110", "W3_PIEP_OPA_0120",
 		"W3_PIEP_OPA_0130", _hologramm_aus, "W3_PIEP_MAX_0140", "W3_PIEP_PIX_0150", "W3_PIEP_MAX_0160",
@@ -2227,12 +2364,19 @@ func _rollen(h: CQFigur) -> void:
 	_schleife(sp, 9.0)
 	h.get_node("Sprite2D").visible = false   # die Figur bleibt für die Blase (0220 im Abgehen)
 	var dauer := absf(h.position.x - ROLLEN_ZIEL_X) / 75.0
+	# R5-AN-65: Steht Max auf dem Weg, rollt er hinter ihm vorbei statt durch ihn hindurch
+	var start := h.position
+	var bahn_y := start.y
+	if is_instance_valid(C.Max) and C.Max.is_inside_tree() and C.Max.position.x < start.x \
+			and absf(C.Max.position.y - start.y) < 24.0:
+		bahn_y = maxf(C.Max.position.y - 18.0, 292.0)
 	var t := h.create_tween()
 	t.tween_method(func(x: float) -> void:
+		var y := lerpf(start.y, bahn_y, clampf((start.x - x) / 40.0, 0.0, 1.0))
 		if is_instance_valid(h):
-			h.position.x = x
+			h.position = Vector2(x, y)
 		if is_instance_valid(sp):
-			sp.position.x = roundf(x)
+			sp.position = Vector2(roundf(x), roundf(y))
 			sp.modulate.a = clampf((x - ROLLEN_ZIEL_X) / 60.0, 0.0, 1.0), h.position.x, ROLLEN_ZIEL_X, dauer)
 	await t.finished
 	if is_instance_valid(sp):
@@ -2240,6 +2384,41 @@ func _rollen(h: CQFigur) -> void:
 	if is_instance_valid(h):
 		h.get_node("Sprite2D").visible = true
 	_hausmeister_rollt = false
+
+
+const TASSE_GEHE := Vector2(1068, 330)
+
+
+func _pixel_an_den_tisch() -> void:
+	var pix := C.get_character("Pixel") as CQFigur
+	if Spiel.testmodus or pix == null or not pix.is_inside_tree() or pix.position.distance_to(TASSE_GEHE) < 30.0:
+		return
+	await pix.laufen_zu(TASSE_GEHE, 120.0)
+	pix.schauen_zu(TASSE_GEHE.x + 20.0)
+
+
+## Schalter W3_KAFFEE wechselt den Hintergrund auf „Kaffee am Boden“ (Layout hintergrund_nach); das
+## alte Bild blendet darüber aus, statt hart zu springen.
+func _kaffee_kippt() -> void:
+	var raum := R.current
+	_hintergrund_blende("W3_KAFFEE")
+
+
+## Setzt einen Schalter, der über „hintergrund_nach“ das Raumbild wechselt, und blendet das alte Bild
+## darüber weich aus (R5-W3-24, R5-AN-71: Wirkung mit dem Text statt harter Wechsel danach).
+func _hintergrund_blende(schalter: String, dauer := 1.2) -> void:
+	var raum := R.current
+	if is_instance_valid(raum) and raum.has_node("Props/Background") and not Spiel.testmodus \
+			and not E.cutscene_skipped:
+		var bg: Node = raum.get_node("Props/Background")
+		var alt := bg.duplicate(0) as CanvasItem
+		if alt:
+			bg.get_parent().add_child(alt)
+			bg.get_parent().move_child(alt, bg.get_index() + 1)
+			var t := alt.create_tween()
+			t.tween_property(alt, "modulate:a", 0.0, dauer)
+			t.tween_callback(alt.queue_free)
+	Zustand.setze(schalter)
 
 
 # --- Basis, R13: Piepsi spielt Opas Hologramm ab (PIEP_PIE_0100 bis OPA_0130, W3-07) ---
@@ -2340,6 +2519,62 @@ func _bernd_zur_decke() -> void:
 		if is_instance_valid(b) and R.current.has_character("Bernd") and Zustand.geloest("R9b"):
 			Spiel.figur_hier("Bernd", false)
 		b.modulate.a = 1.0)
+
+
+# --- Kammer 2 und 3 (R5-AN-71) ---
+## Max geht durch den matten Laser zur Tür nach Kammer 3, während er es sagt.
+func _max_durch_den_laser() -> void:
+	if CQFigur.gesten_aus() or not C.Max is CQFigur or not C.Max.is_inside_tree():
+		return
+	(C.Max as CQFigur).laufen_zu(Vector2(598, 304), 80.0)   # hinter dem Lasertor (x 455 bis 570)
+
+
+## Bernd steigt mit „davonschweben“ aus dem Spalt, das Huhn plumpst zu Boden und bleibt dort liegen
+## (Vordergrund „huhn“ mit dem Schalter W3_KAM3_HUHN).
+func _bernd_schwebt_davon() -> void:
+	var b = C.get_character("Bernd")
+	if CQFigur.gesten_aus() or not b is CQFigur or not b.is_inside_tree():
+		Zustand.setze("W3_KAM3_HUHN")
+		return
+	var start: Vector2 = b.position
+	(b as CQFigur).geste("davonschweben", false, CQFigur.GESTE_HALTEN)
+	var t := b.create_tween().set_parallel()
+	t.tween_property(b, "position:y", start.y - 150.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_property(b, "modulate:a", 0.0, 2.4).set_ease(Tween.EASE_IN)
+	t.chain().tween_callback(func() -> void:
+		if is_instance_valid(b):
+			b.visible = false
+			b.modulate.a = 1.0
+			b.position = start
+			if b.has_method("sync_buffered_position"):
+				b.sync_buffered_position())
+	_huhn_faellt(start)
+
+
+func _huhn_faellt(bernd_pos: Vector2) -> void:
+	var pfad := "res://grafik/props/gummihuhn.png"
+	if not ResourceLoader.exists(pfad):
+		Zustand.setze("W3_KAM3_HUHN")
+		return
+	var h := Sprite2D.new()
+	h.texture = load(pfad)
+	h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	h.position = bernd_pos + Vector2(-10, -60)
+	h.z_index = 5
+	R.current.add_child(h)
+	var t := h.create_tween()
+	t.tween_property(h, "position", Vector2(HUHN_BODEN.x, HUHN_BODEN.y - 9.0), 0.45).set_ease(Tween.EASE_IN) \
+		.set_trans(Tween.TRANS_QUAD)
+	t.tween_property(h, "position:y", HUHN_BODEN.y - 14.0, 0.1)   # kleiner Hüpfer, es quietscht
+	t.tween_property(h, "position:y", HUHN_BODEN.y - 9.0, 0.1)
+	await t.finished
+	Zustand.setze("W3_KAM3_HUHN")
+	await Spiel.get_tree().process_frame
+	if is_instance_valid(h):
+		h.queue_free()
+
+
+const HUHN_BODEN := Vector2(458, 306)   # Fußpunkt, wie Vordergrund „huhn“ in tools/layout/welt-3.yaml
 
 
 # --- Basis, R7b: falsches Kabel, drüben im Büroturm ist Max kurz eine Ente (TERM_MAX_0260, W3-B11/B45) ---
@@ -2589,7 +2824,34 @@ func _hinweis_stufe_3() -> bool:
 
 
 func _abschluss() -> void:
+	_ende_laeuft = true
 	await _aufwachen()
+	await _abschluss_basis()
+
+
+## Schluss-Szene am gespeicherten Zustand (R5-W3-22): Nach dem Wechsel in die Basis wird automatisch
+## gespeichert. Wer während der Szene beendet und fortsetzt, steht mit gelöstem R11 in der Basis
+## oder auf der Straße; dort geht es nach dem Laden weiter.
+var _ende_laeuft := false
+
+
+func nach_laden_widerstandsbasis(_raum, _x) -> bool:
+	if not Zustand.geloest("R11") or _ende_laeuft:
+		return false
+	_ende_laeuft = true
+	await _abschluss_basis()
+	return true
+
+
+func nach_laden_unterstadt_strasse(_raum, _x) -> bool:
+	if not Zustand.geloest("R11") or _ende_laeuft:
+		return false
+	_ende_laeuft = true
+	await _abschluss_strasse()
+	return true
+
+
+func _abschluss_basis() -> void:
 	# „Ich habe das Fenster“ nur bei Lösung B; über Omas Kekse (Lösung A) die zweite Fassung
 	var pixel := "W3_ENDE_PIX_0020" if Zustand.ist("W3_ZELLE_SCHNEE") else "W3_ENDE_PIX_0022"
 	var zeilen := ["W3_ENDE_NAR_0010", pixel, "W3_ENDE_KAL_0030", "W3_ENDE_REB_0050"]
@@ -2600,8 +2862,31 @@ func _abschluss() -> void:
 	await _szene(zeilen)
 	Spiel.herkunft_raum = ""
 	await Spiel.raum_wechseln_und_warten(Bauplan.raum_script_name("unterstadt_strasse"))
+	await _abschluss_strasse()
+
+
+func _abschluss_strasse() -> void:
 	await _szene(["W3_ENDE_NAR_0090", "W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
 		"W3_ENDE_PIX_0130", "W3_ENDE_DEC_0140"])
 	_max_gang(false)
 	await Spiel.zwischenspiel_beginnen(3)
+	_ende_laeuft = false
 #endregion
+
+
+## Nach R9c ist der Laser harmlos, lag aber weiter quer über der Tür zu Kammer 3: Wer auf die Tür
+## klickte, bekam meist die Laser-Zeile (R5-W3-08). Danach nur noch der linke Pfosten.
+const LASER_GANZ := [Vector2(-52, -46), Vector2(52, -46), Vector2(52, 46), Vector2(-52, 46)]
+const LASER_PFOSTEN := [Vector2(-52, -46), Vector2(-36, -46), Vector2(-36, 46), Vector2(-52, 46)]
+
+
+func _laser_flaeche(raum: CQRaum) -> void:
+	var laser := raum.get_hotspot("Laser")
+	if not is_instance_valid(laser):
+		return
+	var soll := PackedVector2Array(LASER_PFOSTEN if Zustand.geloest("R9c") else LASER_GANZ)
+	if laser.interaction_polygon != soll:
+		laser.interaction_polygon = soll
+		var form := laser.get_node_or_null("InteractionPolygon") as CollisionPolygon2D
+		if form:
+			form.polygon = soll

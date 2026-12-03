@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (zwei kleine Punkte im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 bis 2 (Sebastian liefert Bilder) |
 | **Aufwand** | mittel; Engpass sind die Bilder |
@@ -44,6 +44,17 @@ Platzhalter im Spiel (Pack-Fenster mit „Dos“-Feld, Hebel-Minispiel, Rede-Rin
 3. Hebel-Minispiel und Rede-Ringen als richtige Grafik (R5-W2-26, R5-W2-43); Flusskarte als Bild (R5-W2-02).
 4. Abstellkammer 1: drei Besen als Props, Schrift aufs Schild (W1-20). Tavernenschild und Aufsteller (R5-W1-09). Ein Kessel statt zwei im Klassenzimmer (R5-W1-21). Kritzelei erst nach der Maklerin sichtbar (R5-W1-24). Portalgerät in der Halterung (R5-W3-20).
 5. Werkbank in den Zwischenspielen so, wie die Texte sie beschreiben (R5-P-24): Varianten im selben Gemini-Chat aus dem Grundbild, beim Einbau nur die geänderte Stelle einsetzen.
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **Sonnenbrillen-Symbol (R5-W3-21):** heller Rand um das Gestell und ein Glanzlicht je Glas,
+  `tools/grafik_w3/sonnenbrille_rand.py`. Beleg: `prio1/ap13_sonnenbrille.png` (links alt, rechts neu).
+- **Kritzelei (R5-W1-24):** Die Maklerin steht jetzt vor der Kritzelei (x 900 statt 965, Layout und Raum-Szene)
+  und verdeckt sie bis Rätsel 9. Zeile und Nahansicht unverändert (Nahansicht spiegeln hieße die Schrift im
+  Bild spiegeln). Beleg: `prio1/ap13_maklerin_vor_kritzelei.png`.
+
+Offen: Punkte 1 bis 3 und 5 sowie Besen, Schilder, Kessel und Portalgerät aus Punkt 4 (brauchen neue Bilder
+aus Sebastians Gemini-Chat).
 
 ## Zulieferungen
 

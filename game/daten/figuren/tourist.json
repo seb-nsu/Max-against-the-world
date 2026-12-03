@@ -50,17 +50,29 @@
    ]
   },
   "talk": {
-   "von": 10,
-   "bilder": 3,
-   "ms": 150,
+   "von": 19,
+   "bilder": 6,
+   "ms": 110,
    "schleife": true,
    "folge": [
+    2,
+    1,
     0,
-    0,
-    0,
+    4,
+    5,
+    5,
+    4,
+    3,
     1,
     2,
     2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
     2,
     1
    ]
@@ -92,6 +104,28 @@
     0,
     0,
     0
+   ]
+  },
+  "ruhe_gemalt": {
+   "von": 15,
+   "bilder": 4,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 10,
+   "bilder": 3,
+   "ms": 150,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
    ]
   }
  }

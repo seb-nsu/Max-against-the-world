@@ -105,6 +105,9 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 
 
 func _pixel_benutzt() -> void:
+	# AP-05 (R5-W3-12): Spielt man Pixel, geht er erst hin (nicht aus 300 Pixeln Entfernung)
+	if Spiel.ist_pixel():
+		await Spiel.hingehen(self)
 	if await Spiel.regel("pixel", self):
 		return
 	for e in bauplan().get("ansehen", []):

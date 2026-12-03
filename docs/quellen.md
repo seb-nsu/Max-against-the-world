@@ -16,6 +16,18 @@ Kernaussagen, die wir übernommen haben:
 
 Umgesetzt in: Teile-Rig-Läufe aller Menschen (PR #28), `docs/lessons-learned.md` Abschnitt 1.
 
+### Quaternius: Universal Animation Library 1 und 2 (gesichtet 2.12.2026, AP-03)
+https://quaternius.com/packs/universalanimationlibrary.html, https://quaternius.com/packs/universalanimationlibrary2.html (auch auf itch.io und im Godot-Asset-Store)
+
+- CC0, auch kommerziell. Teil 1 (März 2025) hat über 120 Bewegungen, Teil 2 (Januar 2026) über 130. Die freie Fassung „Standard“ enthält einen Teil davon, wie viele steht nicht auf der Seite. Formate FBX, GLB und Blend, ein „universelles“ Menschen-Rig, das laut Seite für Retargeting taugt.
+- Teil 1: Gehen und Joggen in 8 Richtungen, Sprint, Schieben, Kriechen, Sitzen, Emotes. Teil 2: Nahkampf, Parkour, Farmarbeit, Angeln, Zombie-Gang.
+- **Für uns:** zweite freie Winkelquelle für Menschen neben Meshy. Ein GLB-Clip geht wie ein Meshy-Clip durch `tools/lauf_rig/winkel_aus_clip.py`, kostet aber keine Credits. Kandidaten sind Schieben (Max schiebt), Sitzen, Kriechen, Farmarbeit (Melken in Welt 1) und Angeln. Noch nichts eingebaut. Vor dem ersten Einsatz die Knochennamen gegen `winkel_aus_clip.py` prüfen und im Viewer der Seite nachsehen, welche Clips in der freien Fassung stecken.
+
+### ozz-animation (geprüft 2.12.2026, AP-03)
+https://guillaumeblanc.github.io/ozz-animation/
+
+Nicht passend: eine 3D-Laufzeit für Skelett-Animation in C++, wir zeichnen 2D-Sprites. **Übernommen ist die Idee „Root Motion“:** Ein Gang weiß, wie weit er je Zyklus kommt. `tools/schritt.py` misst diese Schrittweite (`schritt_px`) in jedem Gang-Sheet, und `CQFigur` lässt die Beine so schnell laufen, wie die Figur sich bewegt.
+
 ## Werkzeuge und Dienste
 
 ### Meshy

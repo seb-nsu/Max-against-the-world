@@ -154,8 +154,9 @@ func _durchlauf() -> void:
 	await _gespraech("OrakelOma", ["0110", "0130", "0150"])
 	await _ansehen("kochbuch")
 	_pruefe(Z.geloest("R4") and _hat("rezeptkarte") and Z.ist("W3_REGEL_2"), "R4 Sparschwein, Regel 2")
-	_pruefe(_objekt("sparschwein") != null and _objekt("eieruhr") != null and _objekt("vase") == null
-		and _objekt("wandtelefon") == null, "Küche: Sparschwein und Eieruhr statt Vase und Wandtelefon")
+	_pruefe(_objekt("scherben") != null and _objekt("eieruhr") != null and _objekt("sparschwein") == null
+		and _objekt("vase") == null and _objekt("wandtelefon") == null,
+		"Küche nach R4: Scherben und Eieruhr, kein Sparschwein, keine Vase und kein Wandtelefon")
 	# Omas Eieruhr weckt auch: Max wacht in der Kapsel auf und kommt über das Terminal in die Küche zurück.
 	_klick_ohne_warten("eieruhr")
 	await _warte_auf_raum("widerstandsbasis")
@@ -330,11 +331,13 @@ func _durchlauf() -> void:
 		_klick_ohne_warten("energiezelle")   # kalte Zelle nehmen
 	await _warte_bis(func(): return _raum_id() == "dachboden", 150.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(Z.geloest("R11", "welt-3") and Z.ist("ZS3_MITBRINGSEL_ABGEGEBEN"), "R11 Energiezelle, Welt 3 geschafft, Opa hat die Zelle")
+	_pruefe(Z.geloest("R11", "welt-3") and _hat("energiezelle"), "R11 Energiezelle, Welt 3 geschafft, Max hat die Zelle")
 	_pruefe(_gesagt("W3_ENDE_PIX_0022") and not _gesagt("W3_ENDE_PIX_0020"),
 		"Lösung A über die Kekse: Pixel sagt nicht „ich habe das Fenster“")
 
 	# Zwischenspiel 3: Ankunft, Packen, Kanal 999
+	await _warte_auf_raum("dachboden")
+	await _zwischenspiel_ankunft(3, "energiezelle")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 3, 60.0)
 	await _warte_auf_raum("dachboden")
 	_pruefe("atmo/w3_atmo" in klaenge and "atmo/laser" in klaenge, "Ton: Grundatmosphäre in Basis und Labor, Laser in Testkammer 2")
@@ -661,13 +664,11 @@ func _objekt(id: String) -> Node:
 	var r := _raum()
 	if r == null:
 		return null
-	var treffer: Node = null
+	# nur sichtbare Objekte: ein Klick auf ein ausgeblendetes Prop darf nicht als bestanden gelten (WF-05)
 	for o in r.get_hotspots() + r.get_props() + r.get_characters():
-		if o.has_method("objekt_id") and o.objekt_id() == id:
-			if o.visible:
-				return o
-			treffer = o
-	return treffer
+		if o.has_method("objekt_id") and o.objekt_id() == id and o.visible:
+			return o
+	return null
 
 
 func _inv(id: String) -> PopochiuInventoryItem:
@@ -709,6 +710,12 @@ func _warte_auf_raum(rid: String) -> void:
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	# AP-05: niemand steht in einer anderen Figur, auch nicht der Spieler beim Ansprechen
+	var standplaetze: Array = _spiel().standplatz_probleme()
+	_pruefe(standplaetze.is_empty(), "Standplätze im Raum %s %s" % [rid, standplaetze])
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:
@@ -762,3 +769,20 @@ func _hotspot(id: String) -> PopochiuHotspot:
 		if h.has_method("objekt_id") and h.objekt_id() == id:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
+
+
+## Zwischenspiel-Ankunft in drei Teilen (AP-09): Teil 1 von selbst, dann das Mitbringsel auf Opa,
+## dann Opa ansprechen (Rest mit der Einkaufsliste).
+func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
+	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
+	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
+	var item = _i().get_item_instance(_sn(mitbringsel))
+	_i().active = item
+	await opa.on_item_used(item)
+	_i().active = null
+	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	await opa.on_click()
+	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

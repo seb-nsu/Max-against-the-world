@@ -21,6 +21,14 @@ const LICHT := [
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr2_v03.png",
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr3_v03.png",
 ]
+## Figuren machen die Lichtstimmung mit (R5-P-25): Verhältnis Boden Stimmung/Grundbild aus den vier Bildern,
+## gemessen über y 200–360, hoch 0,6 genommen (Figuren stehen vorn und bleiben lesbar).
+const FIGUREN_TOENUNG := [
+	Color(1.0, 1.0, 1.0),
+	Color(0.92, 0.91, 0.88),
+	Color(0.76, 0.73, 0.68),
+	Color(0.62, 0.58, 0.53),
+]
 
 var _erster_besuch := false
 ## Während der P2-Szene zeigt der Zapp-O-Mat kurz die Antenne
@@ -56,6 +64,9 @@ func _process(delta: float) -> void:
 		_opa_umhergehen(delta)
 
 
+var _opa_umgeleitet := false
+
+
 func _opa_umhergehen(delta: float) -> void:
 	if Spiel.testmodus or not has_character("Opa") or not is_instance_valid(C.Opa):
 		return
@@ -64,9 +75,17 @@ func _opa_umhergehen(delta: float) -> void:
 	los = los or (is_instance_valid(C.player) and C.player.is_talking)
 	if los:
 		_opa_ruhe = 0.0
-		if _opa_geht:
-			C.Opa.stop_walking()
+		if _opa_geht and not _opa_umgeleitet:
+			# R5-P-11: Nicht mitten im Weg anhalten (Opa stand sonst vor Pixel und Max), sondern den
+			# nächsten festen Platz fertig ansteuern.
+			_opa_umgeleitet = true
+			var naechster: Vector2 = OPA_PLAETZE[0]
+			for p: Vector2 in OPA_PLAETZE:
+				if p.distance_to(C.Opa.position) < naechster.distance_to(C.Opa.position):
+					naechster = p
+			C.Opa.walk_to(naechster)
 		return
+	_opa_umgeleitet = false
 	if _opa_geht:
 		return
 	_opa_ruhe += delta
@@ -100,7 +119,7 @@ func _on_zustand_geaendert(_name: String) -> void:
 func _raum_betreten(erster_besuch: bool) -> void:
 	_erster_besuch = erster_besuch
 	if zwischenspiel() > 0 and has_marker("Fernseher"):
-		C.player.position = get_marker_position("Fernseher")  # aus dem Bildschirm gepurzelt
+		Spiel.hinstellen(C.player, get_marker_position("Fernseher"))  # aus dem Bildschirm gepurzelt
 		partner_aufstellen(true)
 
 
@@ -118,6 +137,7 @@ func _zustand_anwenden() -> void:
 	var grund := get_prop("Background")
 	if is_instance_valid(grund):
 		grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
+	_figuren_toenen(FIGUREN_TOENUNG[zwischenspiel()])
 	var fundkiste := get_hotspot("Fundkiste")
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
@@ -129,7 +149,7 @@ func _zustand_anwenden() -> void:
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
 	if is_instance_valid(C.Pixel) and has_character("Pixel") and zwischenspiel() == 0:
-		C.Pixel.position = PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL
+		Spiel.hinstellen(C.Pixel, PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL)
 	_pixel_ruhe()
 
 
@@ -194,8 +214,21 @@ func _pixel_legt_sich_hin() -> void:
 ## Pixel ist eine Figur für alle Räume: beim Gehen wieder stehend, sonst schläft er im nächsten Raum weiter.
 func _on_room_exited() -> void:
 	super()
+	_figuren_toenen(Color.WHITE)
 	if is_instance_valid(C.Pixel) and C.Pixel.idle_animation != "idle":
 		C.Pixel.idle_animation = "idle"
+
+
+
+## Tönung auf das Sprite, nicht auf die Figur: Ein- und Ausblenden der Figur (modulate.a) bleibt unberührt.
+func _figuren_toenen(farbe: Color) -> void:
+	for c in get_characters():
+		var spr := c.get_node_or_null("Sprite2D") as Sprite2D
+		if spr:
+			spr.modulate = farbe
+	for c in [C.player, C.Pixel]:
+		if is_instance_valid(c) and c.get_node_or_null("Sprite2D"):
+			(c.get_node("Sprite2D") as Sprite2D).modulate = farbe
 
 
 func bild() -> int:
@@ -210,42 +243,87 @@ func bild() -> int:
 
 ## Szene beim ersten Betreten: Opas Auftrag (skript/prolog.md, Abschnitt 2)
 func _nach_uebergang() -> void:
-	if zwischenspiel() == 1 and not Zustand.ist("ZS1_EI_ABGEGEBEN"):
-		await zs1_ankunft()
-		return
-	if zwischenspiel() > 1 and not angekommen(zwischenspiel()):
-		await zs_ankunft(zwischenspiel())
+	if zwischenspiel() > 0:
+		if braucht_ankunft(zwischenspiel()):
+			await zs_ankunft(zwischenspiel())
 		return
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("OPA", "P0_DACH_OPA_0010"),
-		Spiel.z("MAX", "P0_DACH_MAX_0020"),
-		Spiel.z("OPA", "P0_DACH_OPA_0030"),
-		Spiel.z("OPA", "P0_DACH_OPA_0040"),
-		Spiel.z("MAX", "P0_DACH_MAX_0050"),
-		Spiel.z("OPA", "P0_DACH_OPA_0060"),
-		Spiel.z("OPA", "P0_DACH_OPA_0070"),
-		Spiel.z("OPA", "P0_DACH_OPA_0080"),
-		Spiel.z("MAX", "P0_DACH_MAX_0085"),
-		Spiel.z("OPA", "P0_DACH_OPA_0090"),
-		Spiel.z("MAX", "P0_DACH_MAX_0100"),
-		Spiel.z("OPA", "P0_DACH_OPA_0110"),
-		Spiel.z("MAX", "P0_DACH_MAX_0120"),
-		Spiel.z("OPA", "P0_DACH_OPA_0130"),
-		Spiel.z("OPA", "P0_DACH_OPA_0140"),
-		Spiel.z("MAX", "P0_DACH_MAX_0150"),
-		Spiel.z("OPA", "P0_DACH_OPA_0155"),
-		Spiel.z("OPA", "P0_DACH_OPA_0160"),
-	])
+	# AP-05 (R5-AN-51, R5-P-12): Max stellt sich mit Abstand zu Opa und schaut ihn an, Opa schaut zurück
+	if is_instance_valid(C.Opa) and has_character("Opa"):
+		await Spiel.hingehen(C.Opa)
+		if C.player.has_method("schauen_zu"):
+			C.player.schauen_zu(C.Opa.global_position.x)
+		C.Opa.schauen_zu(C.player.global_position.x)
+	await _zeilen(AUFTRAG[0])
+
+
+## Opas Auftrag in drei Teilen (Sebastian, 02.12.2026, AP-09): beim Hochkommen nur Begrüßung,
+## Zapp-O-Mat und „erst muss der Kater vom Kabel“; die vier Dinge nach P1 (p1_loesen); die normale
+## Fernbedienung, wenn Max Opa danach anspricht (figur_benutzt). Kein Satz fällt weg.
+const AUFTRAG := [
+	["P0_DACH_OPA_0010", "P0_DACH_MAX_0020", "P0_DACH_OPA_0030", "P0_DACH_OPA_0040", "P0_DACH_MAX_0050",
+		"P0_DACH_OPA_0060", "P0_DACH_OPA_0160"],
+	["P0_DACH_OPA_0070", "P0_DACH_OPA_0080", "P0_DACH_MAX_0085", "P0_DACH_OPA_0090", "P0_DACH_MAX_0100",
+		"P0_DACH_OPA_0110", "P0_DACH_MAX_0120", "P0_DACH_OPA_0130"],
+	["P0_DACH_OPA_0140", "P0_DACH_MAX_0150", "P0_DACH_OPA_0155"],
+]
+
+
+## Teil 2 nach P1: Opa geht zur Werkbank, werkelt kurz, dreht sich zu Max und zählt die vier Dinge auf.
+func _auftrag_teil2() -> void:
+	if Zustand.ist("P0_AUFTRAG_2"):
+		return
+	await Spiel.szene([_opa_zur_werkbank] + AUFTRAG[1].map(func(z): return Spiel.z(z.split("_")[2], z)))
+	Zustand.setze("P0_AUFTRAG_2")
+
+
+func _opa_zur_werkbank() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or not is_instance_valid(C.Opa):
+		return
+	await C.Opa.walk_to(OPA_WERKBANK)
+	C.Opa.schauen_zu(OPA_WERKBANK.x - 40.0)
+	if C.Opa.hat_animation("werkbank"):
+		await C.Opa.geste_halten("werkbank", 1.6)
+	if is_instance_valid(C.player):
+		C.Opa.schauen_zu(C.player.position.x)
+		if C.player.has_method("schauen_zu"):
+			C.player.schauen_zu(C.Opa.position.x)
+
+
+## Klick oder Gegenstand auf Opa: Teil 3 des Auftrags, im Zwischenspiel Übergabe und Rest der Ankunft.
+func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> bool:
+	if figur.script_name != "Opa" or Spiel.ist_pixel():
+		return false
+	var nr := zwischenspiel()
+	if nr == 0:
+		if item != null or Zustand.abschnitt != "prolog" or not Zustand.ist("P0_AUFTRAG_2") \
+				or Zustand.ist("P0_AUFTRAG_3"):
+			return false
+		await Spiel.hingehen(figur)
+		await _zeilen(AUFTRAG[2])
+		Zustand.setze("P0_AUFTRAG_3")
+		return true
+	if not angekommen(nr):
+		if item != null and item.script_name != Bauplan.gegenstand_script_name(MITBRINGSEL[nr]):
+			return false
+		await Spiel.hingehen(figur)
+		if item == null:
+			await Spiel.sagen("OPA", ZS_TEILE[nr].mahnung)   # erst das Mitbringsel
+		else:
+			await zs_uebergabe(nr)
+		return true
+	if item == null and rest_offen(nr):
+		await Spiel.hingehen(figur)
+		await zs_rest(nr)
+		return true
+	return false
 
 
 ## Geladener Stand nach dem Ende des Prologs: wieder den Abschluss zeigen.
 func _nach_laden() -> void:
-	if zwischenspiel() == 1 and not Zustand.ist("ZS1_EI_ABGEGEBEN"):
-		await zs1_ankunft()
-	elif zwischenspiel() > 1 and not angekommen(zwischenspiel()):
+	if zwischenspiel() > 0 and braucht_ankunft(zwischenspiel()):
 		await zs_ankunft(zwischenspiel())
 	elif Zustand.abschnitt == "prolog" and Zustand.geloest("P3"):
 		await Spiel.prolog_beenden()
@@ -310,6 +388,7 @@ func p1_loesen() -> void:
 	])
 	# Falls die Szene übersprungen wurde
 	Zustand.loese("P1")
+	await _auftrag_teil2()
 	# Pixel ist wach: das Pixel-Feld erscheint in der Inventarleiste (05-spielsysteme.md, UI)
 	await Spiel.pixel_feld_pruefen()
 
@@ -398,59 +477,12 @@ func _bekommen(sn: String) -> void:
 
 
 #region Zwischenspiel 1 ############################################################################
-## Ankunft mit dem Drachenei (skript/zwischenspiele-und-finale.md, Abschnitt 1, 0010–0240).
-## Opa nimmt das Ei bei 0070; im Eierkarton wird es ein weißes Ei (0110).
-func zs1_ankunft() -> void:
-	await Spiel.szene([
-		Spiel.z("NAR", "ZS1_DACH_NAR_0010"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0020"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0030"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0040"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0050"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0060"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0070"),
-		_ei_abgeben,
-		Spiel.z("MAX", "ZS1_DACH_MAX_0072"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0074"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0080"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0090"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0100"),
-		_verwandlung_zeigen,
-		Spiel.z("NAR", "ZS1_DACH_NAR_0110"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0120"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0130"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0132"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0140"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0142"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0150"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0160"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0170"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0180"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0190"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0192"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0194"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0200"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0202"),
-		Spiel.z("OPA", "ZS1_DACH_OPA_0204"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0210"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0220"),
-		Spiel.z("MAX", "ZS1_DACH_MAX_0230"),
-		Spiel.z("PIX", "ZS1_DACH_PIX_0240"),
-	])
-	await _ei_abgeben()  # falls übersprungen
-	wunsch_eintragen(1)
-	Spielstand.autospeichern()
-
-
-func _ei_abgeben() -> void:
-	await Spiel.abgeben("Drachenei")
-	Zustand.setze("ZS1_EI_ABGEGEBEN")
-
-
 ## Drehknopf im Zwischenspiel 1: Beim ersten Mal hält Opa Max auf und öffnet die Reisetasche
 ## (0510–0514), nach dem Packen verabschiedet er sich (0630–0650). Der zweite Dreh wählt Kanal 7
 ## (0660, 0670) und schickt Max nach Welt 2.
 func zs1_drehknopf() -> void:
+	if not await _vor_dem_drehknopf(1):
+		return
 	if not Zustand.ist("ZS1_GEPACKT"):
 		await Spiel.szene([
 			Spiel.z("OPA", "ZS1_DACH_OPA_0510"),
@@ -494,8 +526,8 @@ func ansehen_zusatz(objekt: String) -> Array:
 	var tabelle: Dictionary = {1: ZS1_ANSEHEN, 2: ZS2_ANSEHEN, 3: ZS3_ANSEHEN}.get(zwischenspiel(), {})
 	if zwischenspiel() == 3 and objekt == "zapp_o_mat":
 		tabelle = {zapp_o_mat = ZS3_ZAPP_FREUND if Zustand.ist("W3_FREUND_0815") else ZS3_ZAPP_OHNE}
-	if not tabelle.has(objekt):
-		return []
+	if not tabelle.has(objekt) or (objekt == "werkbank" and not angekommen(zwischenspiel())):
+		return []   # die Werkbank-Zeilen handeln vom Mitbringsel, das erst noch kommt
 	var out := []
 	for z in tabelle[objekt]:
 		var e := {sprecher = z[0], zeile = z[1], mal = z[2]}
@@ -511,22 +543,48 @@ func ansehen_zusatz(objekt: String) -> Array:
 #region Zwischenspiele 2 und 3 #####################################################################
 ## Ankunft, freie Phase und Packen wie in Zwischenspiel 1 (skript/zwischenspiele-und-finale.md,
 ## Abschnitte 2 und 3). Opa nimmt das Mitbringsel der Welt an der markierten Stelle der Szene.
-const MITBRINGSEL := {2: "goldener_sack", 3: "energiezelle"}
-const ZS_ANKUNFT := {
-	2: ["ZS2_DACH_NAR_0010", "ZS2_DACH_PIX_0020", "ZS2_DACH_MAX_0030", "ZS2_DACH_OPA_0040",
-		"ZS2_DACH_MAX_0050", "ZS2_DACH_OPA_0060", "@", "ZS2_DACH_NAR_0070", "ZS2_DACH_OPA_0080",
-		"ZS2_DACH_NAR_0090", "ZS2_DACH_PIX_0100", "ZS2_DACH_MAX_0110", "ZS2_DACH_PIX_0120",
-		"ZS2_DACH_OPA_0130", "ZS2_DACH_MAX_0140", "ZS2_DACH_OPA_0150", "ZS2_DACH_MAX_0160",
-		"ZS2_DACH_NAR_0170", "ZS2_DACH_PIX_0180", "ZS2_DACH_OPA_0190", "ZS2_DACH_MAX_0200",
-		"ZS2_DACH_OPA_0210", "ZS2_DACH_MAX_0220", "ZS2_DACH_PIX_0230", "ZS2_DACH_MAX_0240",
-		"ZS2_DACH_PIX_0250"],
-	3: ["ZS3_DACH_NAR_0010", "ZS3_DACH_PIX_0020", "ZS3_DACH_MAX_0030", "ZS3_DACH_OPA_0040",
-		"ZS3_DACH_MAX_0050", "@", "ZS3_DACH_NAR_0060", "ZS3_DACH_OPA_0070", "ZS3_DACH_MAX_0080",
-		"ZS3_DACH_NAR_0090", "ZS3_DACH_MAX_0100", "ZS3_DACH_OPA_0110", "ZS3_DACH_MAX_0112",
-		"ZS3_DACH_PIX_0120",
-		"ZS3_DACH_NAR_0130", "ZS3_DACH_PIX_0140", "ZS3_DACH_OPA_0150", "ZS3_DACH_MAX_0160",
-		"ZS3_DACH_NAR_0170", "ZS3_DACH_OPA_0180", "ZS3_DACH_MAX_0190", "ZS3_DACH_OPA_0200",
-		"ZS3_DACH_PIX_0210", "ZS3_DACH_MAX_0220", "ZS3_DACH_PIX_0230"],
+const MITBRINGSEL := {1: "drachenei", 2: "goldener_sack", 3: "energiezelle"}
+## Das Inventarbild des Dracheneis ist so groß wie Opas Kopf; auf der Werkbank kleiner.
+const MITBRINGSEL_SKALA := {1: 0.55}
+## Ankunft in drei Teilen (Sebastian, 02.12.2026, AP-09, R5-W2-34), damit niemand fünf Minuten
+## zusieht: „ankunft“ bis Opa das Mitbringsel haben will; dann gibt Max es ihm selbst (Gegenstand auf
+## Opa, „uebergabe“, „@“ = Opa trägt es zur Werkbank); „rest“ läuft, wenn Max Opa wieder anspricht
+## oder am Drehknopf dreht. Kein Satz fällt weg. Glitzer und Staub hängen an den Erzählzeilen
+## (_zs_schritte). „mahnung“: Opa, solange er das Mitbringsel noch nicht hat.
+const ZS_TEILE := {
+	1: {
+		ankunft = ["ZS1_DACH_NAR_0010", "ZS1_DACH_PIX_0020", "ZS1_DACH_MAX_0030", "ZS1_DACH_PIX_0040",
+			"ZS1_DACH_OPA_0050", "ZS1_DACH_MAX_0060", "ZS1_DACH_OPA_0070", "ZS1_DACH_MAX_0072",
+			"ZS1_DACH_OPA_0074"],
+		uebergabe = ["@", "ZS1_DACH_OPA_0080", "ZS1_DACH_MAX_0090", "ZS1_DACH_OPA_0100", "ZS1_DACH_NAR_0110",
+			"ZS1_DACH_MAX_0120", "ZS1_DACH_OPA_0130", "ZS1_DACH_MAX_0132", "ZS1_DACH_PIX_0140",
+			"ZS1_DACH_MAX_0142"],
+		rest = ["ZS1_DACH_MAX_0150", "ZS1_DACH_OPA_0160", "ZS1_DACH_OPA_0170", "ZS1_DACH_MAX_0180",
+			"ZS1_DACH_PIX_0190", "ZS1_DACH_MAX_0192", "ZS1_DACH_OPA_0194", "ZS1_DACH_OPA_0200",
+			"ZS1_DACH_MAX_0202", "ZS1_DACH_OPA_0204", "ZS1_DACH_PIX_0210", "ZS1_DACH_PIX_0220",
+			"ZS1_DACH_MAX_0230", "ZS1_DACH_PIX_0240"],
+		mahnung = "ZS1_DACH_OPA_0074",
+	},
+	2: {
+		ankunft = ["ZS2_DACH_NAR_0010", "ZS2_DACH_PIX_0020", "ZS2_DACH_MAX_0030", "ZS2_DACH_OPA_0040",
+			"ZS2_DACH_MAX_0050", "ZS2_DACH_OPA_0060"],
+		uebergabe = ["@", "ZS2_DACH_NAR_0070", "ZS2_DACH_OPA_0080", "ZS2_DACH_NAR_0090", "ZS2_DACH_PIX_0100",
+			"ZS2_DACH_MAX_0110", "ZS2_DACH_PIX_0120", "ZS2_DACH_OPA_0130"],
+		rest = ["ZS2_DACH_MAX_0140", "ZS2_DACH_OPA_0150", "ZS2_DACH_MAX_0160", "ZS2_DACH_NAR_0170",
+			"ZS2_DACH_PIX_0180", "ZS2_DACH_OPA_0190", "ZS2_DACH_MAX_0200", "ZS2_DACH_OPA_0210",
+			"ZS2_DACH_MAX_0220", "ZS2_DACH_PIX_0230", "ZS2_DACH_MAX_0240", "ZS2_DACH_PIX_0250"],
+		mahnung = "ZS2_DACH_OPA_0040",
+	},
+	3: {
+		ankunft = ["ZS3_DACH_NAR_0010", "ZS3_DACH_PIX_0020", "ZS3_DACH_MAX_0030", "ZS3_DACH_OPA_0040",
+			"ZS3_DACH_MAX_0050"],
+		uebergabe = ["@", "ZS3_DACH_NAR_0060", "ZS3_DACH_OPA_0070", "ZS3_DACH_MAX_0080", "ZS3_DACH_NAR_0090",
+			"ZS3_DACH_MAX_0100", "ZS3_DACH_OPA_0110", "ZS3_DACH_MAX_0112", "ZS3_DACH_PIX_0120",
+			"ZS3_DACH_NAR_0130", "ZS3_DACH_PIX_0140", "ZS3_DACH_OPA_0150"],
+		rest = ["ZS3_DACH_MAX_0160", "ZS3_DACH_NAR_0170", "ZS3_DACH_OPA_0180", "ZS3_DACH_MAX_0190",
+			"ZS3_DACH_OPA_0200", "ZS3_DACH_PIX_0210", "ZS3_DACH_MAX_0220", "ZS3_DACH_PIX_0230"],
+		mahnung = "ZS3_DACH_OPA_0040",
+	},
 }
 ## Drehknopf: Opa öffnet die Tasche, verabschiedet sich nach dem Packen; der zweite Dreh wählt
 ## den nächsten Kanal.
@@ -562,28 +620,80 @@ const ZS3_ZAPP_OHNE := [["MAX", "ZS3_DACH_MAX_0400", 1], ["MAX", "ZS3_DACH_MAX_0
 
 
 func angekommen(nr: int) -> bool:
-	return Zustand.ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr)
+	return Zustand.ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) or (nr == 1 and Zustand.ist("ZS1_EI_ABGEGEBEN"))
+
+
+func braucht_ankunft(nr: int) -> bool:
+	return not Zustand.ist("ZS%d_ANKUNFT" % nr) and not angekommen(nr)
+
+
+## Ältere Spielstände (Ankunft am Stück) haben kein ZS…_ANKUNFT: dort ist nichts mehr offen.
+func rest_offen(nr: int) -> bool:
+	return Zustand.ist("ZS%d_ANKUNFT" % nr) and angekommen(nr) and not Zustand.ist("ZS%d_REST" % nr)
 
 
 func zs_ankunft(nr: int) -> void:
-	var schritte := []
-	for z in ZS_ANKUNFT[nr]:
-		if z == "@":
-			schritte.append(_mitbringsel_abgeben.bind(nr))
-		elif z in ["ZS2_DACH_NAR_0070", "ZS3_DACH_NAR_0060"]:
-			# Glitzer und Plopp beim Ablegen (Effekt Verwandlung)
-			schritte.append(_verwandlung_zeigen)
-			schritte.append(Spiel.z(z.split("_")[2], z))
-		elif z == "ZS2_DACH_NAR_0090":
-			# Opa klopft den Mehlsack ab, eine Staubwolke steigt auf
-			schritte.append(_staubwolke_zeigen)
-			schritte.append(Spiel.z(z.split("_")[2], z))
-		else:
-			schritte.append(Spiel.z(z.split("_")[2], z))
-	await Spiel.szene(schritte)
+	await _vom_bildschirm_weg()
+	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].ankunft))
+	Zustand.setze("ZS%d_ANKUNFT" % nr)
+	Spielstand.autospeichern()
+
+
+func zs_uebergabe(nr: int) -> void:
+	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].uebergabe))
 	await _mitbringsel_abgeben(nr)  # falls übersprungen
+	Spielstand.autospeichern()
+
+
+func zs_rest(nr: int) -> void:
+	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].rest))
+	Zustand.setze("ZS%d_REST" % nr)
 	wunsch_eintragen(nr)
 	Spielstand.autospeichern()
+
+
+## Vor Tasche und Kanal: erst das Mitbringsel, dann der Rest der Ankunft (wer gleich zum Knopf geht,
+## hört ihn vorher, sonst fehlt „Erst wird gepackt“). true: weiter am Drehknopf.
+func _vor_dem_drehknopf(nr: int) -> bool:
+	if not angekommen(nr):
+		await Spiel.sagen("OPA", ZS_TEILE[nr].mahnung)
+		return false
+	if rest_offen(nr):
+		await zs_rest(nr)
+	return true
+
+
+func _zs_schritte(nr: int, zeilen: Array) -> Array:
+	var schritte := []
+	for z in zeilen:
+		if z == "@":
+			schritte.append(_mitbringsel_abgeben.bind(nr))
+			continue
+		if z in ["ZS1_DACH_NAR_0110", "ZS2_DACH_NAR_0070", "ZS3_DACH_NAR_0060"]:
+			schritte.append(_verwandlung_zeigen)   # Glitzer und Plopp beim Ablegen
+		elif z == "ZS2_DACH_NAR_0090":
+			schritte.append(_staubwolke_zeigen)    # Opa klopft den Mehlsack ab
+		elif z == "ZS3_DACH_NAR_0090":
+			schritte.append(_zelle_in_die_kiste)   # R5-W3-25: Opa trägt die Zelle zur Kiste
+		elif z == "ZS3_DACH_NAR_0130":
+			schritte.append(_pixel_holt_die_zelle) # R5-W3-25: Pixels Kisten-Sprung als Bewegung
+		schritte.append(Spiel.z(z.split("_")[2], z))
+	return schritte
+
+
+## R5-P-23: Nach dem Herauspurzeln steht Max nicht mitten vor dem Zapp-O-Mat, sondern geht rechts
+## neben Opa (mit Abstand), beide schauen sich an.
+func _vom_bildschirm_weg() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or not is_instance_valid(C.player):
+		return
+	var ziel := C.Opa.position + Vector2(90.0 * absf(C.Opa.scale.x), 0.0)
+	var weg := get_navigation_path(C.player.position, ziel)
+	if weg.is_empty() or weg[-1].distance_to(ziel) > 4.0:
+		return
+	await C.player.walk_to(ziel)
+	if C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.Opa.position.x)
+	C.Opa.schauen_zu(C.player.position.x)
 
 
 ## Pixels Einkaufsliste (Notizbuch Seite 3): ein Wunsch je Rückkehr, der vierte (Milch) in Welt 4.
@@ -594,23 +704,130 @@ static func wunsch_eintragen(n: int) -> void:
 
 ## Gemalte Effekte auf der Werkbank (PF-B08 Verwandlung, PF-B11 Staubwolke): Sie laufen neben der
 ## Erzählzeile her, die Szene wartet nicht auf sie.
-const WERKBANK_ABLAGE := Vector2(120, 152)
+const WERKBANK_ABLAGE := Vector2(118, 180)   # auf der Werkbankplatte vorn (vorher 152: schwebte vor der Wand)
 
 
+## R5-AN-69: Glitzer und Plopp doppelt so groß direkt am Mitbringsel; danach wirkt es papieren.
 func _verwandlung_zeigen() -> void:
-	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_verwandlung.png", 3, WERKBANK_ABLAGE, 5.0)
+	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_verwandlung.png", 3, WERKBANK_ABLAGE, 5.0, 50, 0.25, 2.0)
+	if is_instance_valid(_mitbringsel_bild):
+		var t := _mitbringsel_bild.create_tween()
+		t.tween_interval(0.4)
+		t.tween_property(_mitbringsel_bild, "modulate", Color(1.3, 1.25, 1.1, 1.0), 0.2)
+		t.parallel().tween_property(_mitbringsel_bild, "scale", _mitbringsel_bild.scale * 0.75, 0.2)
 
 
 func _staubwolke_zeigen() -> void:
-	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_staubwolke.png", 5, WERKBANK_ABLAGE, 6.0)
+	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_staubwolke.png", 5, WERKBANK_ABLAGE, 6.0, 50, 0.25, 2.0)
+
+
+## Zwischenspiel 3 (R5-W3-25): Opa trägt die Zelle in die Kiste mit den Fernbedienungen, Pixel springt
+## hinein, wühlt und legt sie zurück auf die Werkbank. Beides läuft neben den Erzählerzeilen her.
+const KISTE_FERNBEDIENUNGEN := Vector2(104, 296)   # Öffnung der Kiste (Hotspot kiste_mit_fernbedienungen)
+const VOR_DER_KISTE := Vector2(168, 324)
+var _getragen_von: Node2D
+
+
+func _zelle_in_die_kiste() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or not is_instance_valid(_mitbringsel_bild):
+		return
+	_zelle_tragen()
+
+
+func _zelle_tragen() -> void:
+	var opa: PopochiuCharacter = C.Opa
+	var start := opa.position
+	_traegt(opa, Vector2(16, -84))   # in Brusthöhe
+	await opa.walk_to(VOR_DER_KISTE)
+	if not is_instance_valid(_mitbringsel_bild):
+		return
+	opa.schauen_zu(KISTE_FERNBEDIENUNGEN.x)
+	_getragen_von = null
+	var t := _mitbringsel_bild.create_tween()
+	t.tween_property(_mitbringsel_bild, "position", KISTE_FERNBEDIENUNGEN, 0.5).set_trans(Tween.TRANS_QUAD)
+	t.tween_callback(func(): _mitbringsel_bild.visible = false)
+	await t.finished
+	await opa.walk_to(start)
+	opa.schauen_zu(VOR_DER_KISTE.x)
+
+
+func _pixel_holt_die_zelle() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Pixel") or not is_instance_valid(_mitbringsel_bild):
+		return
+	_pixel_wuehlt()
+
+
+func _pixel_wuehlt() -> void:
+	var pix := C.get_character("Pixel") as CQFigur
+	if pix == null:
+		return
+	var start := pix.position
+	await pix.laufen_zu(VOR_DER_KISTE + Vector2(4, 2), 120.0)
+	pix.schauen_zu(KISTE_FERNBEDIENUNGEN.x)
+	if pix.hat_animation("springen"):
+		await pix.geste("springen")
+	pix.visible = false   # in der Kiste: er wühlt
+	await get_tree().create_timer(1.3).timeout
+	if not is_instance_valid(pix):
+		return
+	pix.visible = true
+	if is_instance_valid(_mitbringsel_bild):
+		_mitbringsel_bild.visible = true
+		_traegt(pix, Vector2(-14, -14))   # im Maul
+	await pix.laufen_zu(Vector2(OPA_WERKBANK.x - 50.0, OPA_WERKBANK.y + 6.0), 110.0)
+	pix.schauen_zu(WERKBANK_ABLAGE.x)
+	_getragen_von = null
+	if is_instance_valid(_mitbringsel_bild):
+		var t := _mitbringsel_bild.create_tween()
+		t.tween_property(_mitbringsel_bild, "position", WERKBANK_ABLAGE, 0.5).set_trans(Tween.TRANS_QUAD)
+	await get_tree().create_timer(0.6).timeout
+	await pix.laufen_zu(start, 110.0)
+
+
+## Das Mitbringsel-Bild folgt der Figur (Hand oder Maul), bis _getragen_von wechselt.
+func _traegt(figur: Node2D, versatz: Vector2) -> void:
+	_getragen_von = figur
+	while _getragen_von == figur and is_instance_valid(figur) and is_instance_valid(_mitbringsel_bild):
+		var spr := figur.get_node_or_null("Sprite2D") as Sprite2D
+		var v := Vector2(-versatz.x if spr and spr.flip_h else versatz.x, versatz.y) * absf(figur.scale.y)
+		_mitbringsel_bild.position = figur.position + v
+		await get_tree().process_frame
+
+
+## Opa trägt das Mitbringsel zur Werkbank und stellt es neben den Eierkarton (R5-AN-69, R5-W2-34).
+var _mitbringsel_bild: Sprite2D
 
 
 func _mitbringsel_abgeben(nr: int) -> void:
-	await Spiel.abgeben(Bauplan.gegenstand_script_name(MITBRINGSEL[nr]))
+	if angekommen(nr):
+		return
+	var sn := Bauplan.gegenstand_script_name(MITBRINGSEL[nr])
+	var item = I.get_item_instance(sn)
+	var bild: Texture2D = item.texture if is_instance_valid(item) else null
+	await Spiel.abgeben(sn)
 	Zustand.setze("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr)
+	if nr == 1:
+		Zustand.setze("ZS1_EI_ABGEGEBEN")   # älterer Name, steht in Spielständen und Tests
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or bild == null:
+		return
+	await C.Opa.walk_to(OPA_WERKBANK)
+	C.Opa.schauen_zu(WERKBANK_ABLAGE.x)
+	if C.Opa.hat_animation("benutzen"):
+		await C.Opa.geste("benutzen")
+	_mitbringsel_bild = Sprite2D.new()
+	_mitbringsel_bild.texture = bild
+	_mitbringsel_bild.centered = true
+	_mitbringsel_bild.offset = Vector2(0, -bild.get_height() / 2.0)
+	_mitbringsel_bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_mitbringsel_bild.position = WERKBANK_ABLAGE
+	_mitbringsel_bild.z_index = 40
+	_mitbringsel_bild.scale = Vector2.ONE * float(MITBRINGSEL_SKALA.get(nr, 1.0))
+	add_child(_mitbringsel_bild)
 
 
 func zs_drehknopf(nr: int) -> void:
+	if not await _vor_dem_drehknopf(nr):
+		return
 	var d: Dictionary = ZS_DREHKNOPF[nr]
 	if not Zustand.ist("ZS%d_GEPACKT" % nr):
 		await _zeilen(d.tasche)

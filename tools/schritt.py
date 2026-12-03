@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Schrittweite je Gang messen und in die Figurendaten schreiben (AP-03, Review 21.11.: R5-AN-09).
+
+Ein Gang im Sheet läuft auf der Stelle: Der Fuß, der am Boden steht, wandert von Bild zu Bild nach hinten. Die
+Strecke, die er in einem ganzen Zyklus zurücklegt, ist die Schrittweite (`schritt_px`). Läuft die Figur im Spiel
+mit `schritt_px / Zyklusdauer` Pixeln je Sekunde (bei Skala 1), bleiben die Füße am Boden stehen. Das ist die
+Idee „Root Motion“ aus ozz-animation (docs/quellen.md), ohne dessen Laufzeit.
+
+Messung: Das unterste Band der Figur (Bodenkontakt, 3 % der Höhe) wird je Bildwechsel um dieselbe Strecke nach
+hinten verschoben; gesucht ist die Strecke, bei der es über alle Bildwechsel am besten auf das jeweils nächste
+Bild passt (der Standfuß wandert gleichmäßig). Geprüft an Max: 150 px/s, wie im Spiel und im Review-GIF
+auf dem 20-px-Raster; Max mit Hexenschuss 59 px/s (Review: etwa 55).
+Wo die Messung nicht greift (Vierbeiner, deren Pfoten im Bild kaum nach hinten wandern), steht ein fester
+Wert mit Grund in FEST.
+
+`CQFigur` liest `schritt_px` und lässt die Beine so schnell laufen, wie die Figur sich bewegt
+(`_bein_faktor`); weicht ein Tempo zu stark ab, gleicht `laufen_zu` das Tempo an.
+
+Aufruf:  python3 tools/schritt.py            schritt_px in game/daten/figuren/*.json schreiben
+         python3 tools/schritt.py --pruefen  nur prüfen, ob die Werte aktuell sind; meldet dazu jedes
+                                             walk_speed (Popochiu-Gang), das um mehr als 15 % abweicht
+         python3 tools/schritt.py --liste    Tabelle aller Gänge
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+
+WURZEL = Path(__file__).resolve().parent.parent
+SPIEL = WURZEL / "game"
+sys.path.insert(0, str(WURZEL / "tools" / "lauf_rig"))
+import beine_pruefen as bp  # noqa: E402  (Sheets lesen, Gangnamen)
+
+GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kriechen")
+# (Figur, Gang) -> (Schrittweite in px je Zyklus, Grund)
+# Im Spiel geprüft (Review 21.11., Teil 2, GIFs auf dem 20-px-Raster in belege/an-a/gang/, Urteil „Füße
+# halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
+# (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
+FEST = {
+    ("opa", "walk"): (79, "im Spiel geprüft: 55 px/s, Füße halten (12 Bilder zu 120 ms)"),
+    ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
+    ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
+    ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
+    ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
+    ("minka", "walk"): (45, "Pfoten wandern im Bild nicht nach hinten (gemalter Gang); Wert aus belege/an-a/gaenge.csv"),
+    ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
+}
+GRENZE = 0.15
+
+
+def ist_gang(name):
+    return any(w in name for w in GANG_WORTE) and not name.endswith("_posen")
+
+
+def messen(d, im, name):
+    a = d["animationen"][name]
+    fr = bp.bilder(d, im, name)
+    folge = a.get("folge", list(range(len(fr))))
+    ms = [b[..., 3] > 0 for b in fr]
+    zeilen = [np.nonzero(m.any(1))[0] for m in ms if m.any()]
+    if not zeilen:
+        return 0
+    unten = max(z[-1] for z in zeilen)
+    hoehe = max(z[-1] - z[0] + 1 for z in zeilen)
+    band = max(2, int(round(hoehe * 0.03)))
+    breite, weit = ms[0].shape[1], int(hoehe * 0.3)
+    # Überdeckung des Bodenbands je Bildwechsel und Verschiebung dx (0 .. weit+1 px nach hinten)
+    tab = []
+    for i in range(len(folge)):
+        A = ms[folge[i]][unten - band + 1:unten + 1]
+        B = ms[folge[(i + 1) % len(folge)]][unten - band + 1:unten + 1]
+        zeile = []
+        for dx in range(weit + 2):
+            As = np.zeros_like(A)
+            As[:, :breite - dx] = A[:, dx:]
+            u = (As | B).sum()
+            zeile.append((As & B).sum() / u if u else 0.0)
+        tab.append(zeile)
+    tab = np.array(tab)
+    # Eine gleichmäßige Geschwindigkeit für alle Bildwechsel (Zehntelpixel), die am besten passt; Fußwechsel
+    # und Ausreißer zählen so nur anteilig
+    best = (-1.0, 0.0)
+    for z in range(weit * 10):
+        v = z / 10
+        f, r = int(v), v - int(v)
+        summe = float((tab[:, f] * (1 - r) + tab[:, f + 1] * r).sum())
+        if summe > best[0] + 1e-9:
+            best = (summe, v)
+    return int(round(best[1] * len(folge)))
+
+
+def zyklus(a):
+    return len(a.get("folge", range(int(a["bilder"])))) * int(a["ms"]) / 1000.0
+
+
+def alle():
+    """{fid: {gang: schritt_px}} für alle Figuren."""
+    out = {}
+    for p in sorted((SPIEL / "daten/figuren").glob("*.json")):
+        d, im = bp.sheet(p.stem)
+        werte = {}
+        for name in d["animationen"]:
+            if not ist_gang(name):
+                continue
+            if (p.stem, name) in FEST:
+                werte[name] = FEST[(p.stem, name)][0]
+            else:
+                s = messen(d, im, name)
+                if s:
+                    werte[name] = s
+        out[p.stem] = werte
+    return out
+
+
+def walk_speed(fid):
+    for t in (SPIEL / "game/characters").glob(f"*/character_{fid}.tscn"):
+        m = re.search(r"^walk_speed = ([\d.]+)", t.read_text(encoding="utf-8"), re.M)
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def main():
+    pruefen, liste = "--pruefen" in sys.argv, "--liste" in sys.argv
+    werte, fehler, hinweise = alle(), 0, []
+    for fid, gaenge in werte.items():
+        pfad = SPIEL / f"daten/figuren/{fid}.json"
+        d = json.loads(pfad.read_text(encoding="utf-8"))
+        neu = json.loads(json.dumps(d))
+        for name, a in neu["animationen"].items():
+            if name in gaenge:
+                a["schritt_px"] = gaenge[name]
+            else:
+                a.pop("schritt_px", None)
+        if neu != d:
+            if pruefen:
+                print(f"{fid}: schritt_px nicht aktuell (python3 tools/schritt.py)")
+                fehler += 1
+            else:
+                pfad.write_text(json.dumps(neu, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        A = neu["animationen"]
+        for name, s in gaenge.items():
+            natuerlich = s / zyklus(A[name])
+            if liste:
+                print(f"{fid:22} {name:18} {s:4d} px  {zyklus(A[name]):4.2f} s  {natuerlich:5.0f} px/s")
+        # Popochius Gang (walk, bei den Ziegen gehen) gegen walk_speed der Figur
+        haupt = "gehen" if "gehen" in gaenge and "gehen_vorn" not in A else "walk"
+        ws = walk_speed(fid)
+        if haupt in gaenge and ws:
+            natuerlich = gaenge[haupt] / zyklus(A[haupt])
+            if abs(ws / natuerlich - 1) > GRENZE:
+                hinweise.append(f"{fid} {haupt}: walk_speed {ws:.0f} px/s, Schritt passt zu {natuerlich:.0f} px/s "
+                                f"(Beine laufen mit {ws / natuerlich:.2f}-facher Geschwindigkeit)")
+    if pruefen or liste:
+        for h in hinweise:
+            print("Hinweis: " + h)
+    print(f"schritt_px für {sum(len(g) for g in werte.values())} Gänge"
+          + (", aktuell" if pruefen and not fehler else ""))
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

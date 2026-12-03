@@ -107,6 +107,16 @@
       247
      ],
      "schatten": false
+    },
+    "steinblock": {
+     "bild": "res://grafik/props/steinblock_steinmetz.png",
+     "rect": [
+      684,
+      162,
+      58,
+      104
+     ],
+     "baseline": 264
     }
    },
    "effekte": [
@@ -231,7 +241,7 @@
      "id": "faehrmann",
      "script_name": "Faehrmann",
      "pos": [
-      235,
+      290,
       302
      ]
     },
@@ -2380,6 +2390,9 @@
     ]
    },
    "tiefe": 0.85,
+   "figur_skala": {
+    "cicero": 0.8
+   },
    "vordergrund": {
     "heuhaufen": {
      "bild": "res://grafik/props/heuhaufen.png",
@@ -2455,8 +2468,8 @@
      "id": "cicero",
      "script_name": "Cicero",
      "pos": [
-      762,
-      233
+      760,
+      239
      ]
     },
     {
@@ -3026,6 +3039,10 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "beamter_1": 0.68,
+    "beamter_2": 0.68
+   },
    "vordergrund": {
     "schalter_links": {
      "bild": "res://grafik/props/schalter_links_vorn.png",
@@ -4382,6 +4399,9 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "hieron": 0.8
+   },
    "vordergrund": {
     "wurfhebel": {
      "bild": "res://grafik/props/wurfhebel.png",

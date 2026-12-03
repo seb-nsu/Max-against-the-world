@@ -135,11 +135,25 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 | Toadi, Ankunft in Welt 1 | Wartet rechts außerhalb des Bildes und gleitet bei „Hilfe! Hilfe! Ein Held!“ (0100) zu seinem Platz; Max schaut erst nach links und dreht sich bei 0110 zu ihm um (Sebastian, 13. November 2026) | Rennen (8 Bilder, steht in `grafik/welt-1.md`), Keuchen (0120), Zeigen auf Max (fehlt noch in der Animationstabelle) |
 | Opa | Ein Standbild für alle Bewegungen, Atmen und Reden per Rig, Gehen per Code | Eigene Posen, Gang |
 | Pixel | Sitzen, Schlafpose, Gehen auf vier Beinen per Code (Stand- und Schwungphase); Aufstehen nur als Überblendung, weil eine Aufsteh-Animation fehlt (Sebastian, 12. November 2026) | Aufstehen und Hinlegen als echte Animation, Gang prüfen |
-| Lippen | Mund bewegt sich nur so lange, wie der Satz geschätzt dauert; mit Aufnahmen nach deren Länge | Mit Vertonung abgleichen |
+| Lippen | Mund bewegt sich so lange, wie der Satz geschätzt dauert; mit Aufnahme genau so lange wie die Datei (`Klang.stimme_zu`), auch bei „Untertitel aus“ (AP-02, R5-EXT-01/02, Test in `schalter.gd`) | Stufe 1 (Mund nach Lautstärke je Aufnahme) mit der Vertonung, siehe unten |
 | Zapp-O-Mat | Sieben Zustände als Bildreihe | Übergänge prüfen |
 | Humbert, Gollo, Zauberstabmacher, Minka, Toadi, Alwin, Schmied, Rotkäppchen, Waldemar, Grimmzahn, Goblin 1 und 2 | Atmen (4 Bilder) und Reden mit Kopfnicken (4 Bilder) per Rig aus dem Standbild; Gehen = Atmen. **Minka (15. November 2026): Gehen aus 16 gemalten Bildern (8 Schlüsselbilder, 8 Zwischenbilder, je von Gemini, nahe/ferne Beine getauscht), 66 ms je Bild; Quelle `E:\Game Engine\Grafiken\assets\runde2\W1-B42_minka_gehen_g_kombi.png`. Später verbessern: Bild 10 hat graue Hüften, Bewegung noch leicht ruckig.** | Mund beim Reden, echtes Gehen (Humbert in den Keller), Szenen-Animationen |
 | Huhn, Schwan, Schmiede-Ziege, XXL-Ziege, Pixel als Ziege | Atmen per Rig, Reden als Kopfwippen um einen Pixel (Drehen gab bei Tieren Nähte); Gehen = Atmen; Pixel im Ziegenfell lädt jetzt sein eigenes Bild (`welt_1.gd`, `CQFigur.grafik_laden(variante)`) | Gehen auf vier Beinen für die Ziegen und Pixel als Ziege; das Huhn sitzt mit eigenem Korb, der Korb im Taverne-Hintergrund ist doppelt |
 | Übrige Figuren (Welt 1 bis 4) | Noch Platzhalter; jede neue Figur bekommt beim Einbau dasselbe Grundpaket (Atmen, Reden) | Animationen von Grund auf |
+
+### Reste aus AP-05 (Standplätze, 2. Dezember 2026)
+
+- **XXL-Ziege als Begleiterin** (GD-W1-10): verdeckt in Schmiede, an der Brücke und auf dem Dorfplatz Wichtiges. Braucht je Raum einen eigenen Platz (Layout) und eine Regel, wann sie mitläuft. Tiere zählen in der Standplatz-Prüfung bewusst nicht mit.
+- **Kern und Testkammern** (R5-W3-17), **Zauberwald-Ankunft** (R5-W1-16), **Thronsaal Ramses** (GD-W2-10, Sobek nach dem Duell): mit der neuen Hingehen-Regel nicht mehr im Test auffällig, aber noch nicht im echten Klicklauf angesehen.
+- **Gehe-Punkte mit Blickrichtung im Layout** (Paket-Auftrag 1): heute gilt die allgemeine Regel aus `Spiel.hinpunkt`; feste Punkte nur bei Sphinx (`walk_to_point`) und Cicero (`figur_skala`).
+- **Finaltag:** fliegender Speer und Diskus-Übergang aus dem Stand (R5-AN-68, Rest) gehören zu AP-07/AP-08.
+
+### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
+
+- **Gollo `ringschachtel`** (AP-02, Kandidat Durchgang B): Die Ruhe-Schleife in der Taverne bewegt den ganzen Körper (Ducken bis zur Hocke). Nur Kopf und Arme zu bewegen braucht neu gemalte Bilder; per Code nicht sauber machbar. Mit dem Aseprite- oder Gemini-Durchgang.
+- **Reden mit dem Mund in Welt 1 und 2** (R5-AN-11 bis 13): Der Umbau aus `talk_alt` wurde am 2.12. zurückgenommen. Neu: Mundstufen von Hand (`tools/mund_hand.py`) für 18 Figuren. Offen für den Aseprite-Durchgang (Sebastian, 2.12.): Feinschliff aller 18, und Münder zeichnen für Alwin, Archimedes, Fächerwedler, Fährmann, Hieron, Leonidas, Maklerin, Moderwort, Philosoph, Ramses, Rotkäppchen, Smaugi, Steinmetz, Waldemar (Mund im Bart oder im Ruhebild offen).
+- **Stufe 1 der Lippensynchronisierung** (Review 21.11., Kapitel 3.4 der externen Quellen): Mund nach der Lautstärke-Kurve jeder Aufnahme (`mund: {zu, halb, weit}` je Figur). Vorbereitet ist nur die Länge. Sebastian (2. Dezember 2026): kommt mit der Vertonung, nicht vorher.
+- **Erneuter Lauf von `tools/gesten_einbau.py`** für eine Figur aus `tools/mund_hand.py` überschreibt `idle` und `talk`; danach `tools/mund_hand.py <figur>` laufen lassen. `tools/reden_mund.py` nicht mehr auf Sheets anwenden.
 
 ## Welt 3 nach dem Review (21. November 2026)
 

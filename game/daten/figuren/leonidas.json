@@ -108,7 +108,8 @@
    "von": 17,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 208
   },
   "pfeife_drehen": {
    "von": 25,

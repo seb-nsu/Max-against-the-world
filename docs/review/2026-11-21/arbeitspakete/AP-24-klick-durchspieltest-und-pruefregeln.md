@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |
 | **Aufwand** | groß (2 bis 4 Tage) |
@@ -33,6 +33,12 @@ Die Tests sind grün, weil kein Test spielt: Zeiger, Hingehen, Menüs, Wartezeit
 | WF-19 | wichtig | Es gibt keinen festen Anfangsstand je Abschnitt. | [11-workflow](../bericht/11-workflow.md) |
 | WF-05 | kosmetisch | Die Hilfe `_objekt()` im Welt-3-Test gibt ein unsichtbares Objekt zurück, wenn kein sichtbares mit der ID da ist (`treffer = o`). Ein Klick auf ein ausgeblendetes Prop … | [11-workflow](../bericht/11-workflow.md) |
 | WF-18 | kosmetisch | Zwei Lessons widersprechen sich, und das Werkzeug folgt der schwächeren. | [11-workflow](../bericht/11-workflow.md) |
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **WF-05 erledigt:** `_objekt()` im Welt-3-Test liefert nur noch sichtbare Objekte. Das deckte eine falsche Prüfung auf: Der Test erwartete nach R4 das Sparschwein, das seit W3-R03-01 ausgeblendet ist (Scherben liegen dort). Die Prüfung erwartet jetzt Scherben und Eieruhr und kein Sparschwein. Welt 3: 201 Prüfungen, 0 Fehler.
+- **WF-11 erledigt:** Die Klickflächen-Prüfung in `tools/pruefen.py` gilt für alle Abschnitte: in Welt 3 als Warnung, sonst als Hinweis (`python3 tools/pruefen.py --hinweise`), weil `alles_pruefen` Warnungen als Fehler zählt. Sie meldet 24 Flächen in Prolog, Welt 1 und Welt 2, die oben unter der Leiste beginnen (y < 24), darunter `ausgang_dachboden` im Treppenhaus (GD-P-05). Ob diese Flächen verkleinert werden, gehört zu AP-17 (Teil 2).
+- Offen: Klick-Durchspieltest mit der Fernsteuerung (WF-02), fester Anfangsstand je Abschnitt (WF-19), Gespräche in den Welt-1/2-Tests (WF-03/04), Zeigerposition aus dem Ereignis (WF-10), Zeigerraster (WF-08), Lessons-Widerspruch (WF-18).
 
 ## Was zu tun ist
 

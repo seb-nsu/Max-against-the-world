@@ -1,0 +1,101 @@
+{
+ "stand": "stand_barfuss.png",
+ "winkel": "../../clips/max_barfuss.json",
+ "fuss_faktor": 0.6,
+ "zyklus": [
+  21,
+  55
+ ],
+ "bilder": 8,
+ "huefte": [
+  60,
+  121
+ ],
+ "huefte_fern_dx": -3,
+ "ober": {
+  "zeilen": [
+   138,
+   152
+  ],
+  "spalten": [
+   52,
+   70
+  ],
+  "laenge": 28
+ },
+ "unter": {
+  "zeilen": [
+   148,
+   170
+  ],
+  "spalten": [
+   49,
+   70
+  ],
+  "laenge": 22
+ },
+ "schuh": {
+  "zeilen": [
+   170,
+   187
+  ],
+  "spalten": [
+   50,
+   82
+  ],
+  "gelenk": [
+   59,
+   171
+  ]
+ },
+ "rumpf_bis": 138,
+ "beinfarbe": [
+  18,
+  78,
+  137
+ ],
+ "beinzone": [
+  116,
+  138
+ ],
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 73,
+ "px_pro_s": 150,
+ "bein_farben": [
+  [
+   18,
+   78,
+   137
+  ],
+  [
+   90,
+   105,
+   136
+  ]
+ ],
+ "schuh_farben": [
+  [
+   232,
+   183,
+   150
+  ],
+  [
+   194,
+   133,
+   105
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 13,
+ "dicke_unter": 12,
+ "schuh_umriss": [
+  115,
+  62,
+  57
+ ]
+}

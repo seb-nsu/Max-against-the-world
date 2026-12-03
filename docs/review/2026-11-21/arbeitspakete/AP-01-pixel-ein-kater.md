@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | PR offen (#52), Abnahme Sebastian ausstehend |
+| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |
 | **Aufwand** | klein bis mittel (3 bis 5 h) |
