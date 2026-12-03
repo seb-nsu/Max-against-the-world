@@ -266,6 +266,8 @@ func _process(delta: float) -> void:
 		C.player.stop_walking()
 		C.player.position = Vector2(grenze, clampf(p.y, 172.0, 186.0))
 		C.player.sync_buffered_position()
-		if _sperre_gesagt <= 0.0 and Spiel.in_szene == 0 and not Spiel.testmodus:
+		# GD-W1-13: Wer nur zu Waldemar geht (reden, etwas geben), hört die Sperr-Zeile nicht
+		if _sperre_gesagt <= 0.0 and Spiel.in_szene == 0 and not Spiel.testmodus \
+				and Spiel.hingehen_ziel != C.Waldemar:
 			_sperre_gesagt = 6.0
 			Spiel.sagen("MAX", "W1_BRUE_MAX_0190")

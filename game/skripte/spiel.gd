@@ -861,6 +861,11 @@ func _zeiger_flaeche(obj: PopochiuClickable) -> float:
 	return maxf(r.get_area(), 1.0)
 
 
+## Wohin der Spieler gerade über hingehen() läuft (Troll-Brücke: keine Sperr-Zeile, wenn Max nur
+## zu Waldemar geht, GD-W1-13); null sonst.
+var hingehen_ziel: Node = null
+
+
 func hingehen(ziel: PopochiuClickable) -> void:
 	if testmodus or not is_instance_valid(C.player) or not C.player.is_inside_tree():
 		return
@@ -869,7 +874,10 @@ func hingehen(ziel: PopochiuClickable) -> void:
 		# Ohne Weg bliebe walk_to() hängen (Popochiu 2.2.1 wartet dann ewig): nicht laufen.
 		push_warning("Kein Weg von %s nach %s (%s)" % [C.player.global_position, punkt, ziel.name])
 		return
+	hingehen_ziel = ziel
 	await C.player.walk_to(punkt)
+	if hingehen_ziel == ziel:
+		hingehen_ziel = null
 	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(ziel.global_position.x)
 

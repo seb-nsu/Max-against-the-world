@@ -138,6 +138,18 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 		return _hinweis_wegweiser()
 	if art == "notizbuch_zusatz":
 		return passwort_teile()
+	if art == "bedingung_text":
+		return _bedingung_text(str(obj))
+	return null
+
+
+## Bedingungen in Worten aus dem Skript (Ansehen-Zeilen, AP-19); null, wenn unbekannt.
+func _bedingung_text(text: String) -> Variant:
+	match text:
+		"solange Berta draufsitzt":
+			return not Zustand.ist("W1_BERTA_WEG")
+		"Berta auf dem Dachbalken":
+			return Zustand.ist("W1_BERTA_WEG")
 	return null
 
 

@@ -381,6 +381,7 @@ func _welt_1() -> void:
 	await _rundreise("W1 Ankunft")
 
 	# Eimer, Bestellzettel; Eimer am Brunnen füllen
+	await _ansehen(_raum().get_prop("Eimer"), "W1_DORF_MAX_0348")  # R5-W1-10: eigenes Ansehen
 	await _nehmen("Eimer", "W1_DORF_MAX_0350")
 	await _nehmen("Bestellzettel", "W1_DORF_MAX_0170")
 	await _benutze("Eimer", _hotspot("Brunnen"), "W1_DORF_MAX_0360")
@@ -488,7 +489,9 @@ func _welt_1() -> void:
 
 	# --- Dorfplatz: Ziege 2 ---
 	await _benutze("Bestellzettel", _hotspot("Dorfbrett"), "W1_DORF_MAX_0910")
-	_pruefe(_gesagt("W1_DORF_ROT_0980") and _gesagt("W1_DORF_MAX_1010"), "Lieferung 0910–0980 und 1010")
+	# R5-W1-10: Vor dem ersten Gang zur Brücke weiß Max nichts von drei Ziegen (1012 statt 1010)
+	_pruefe(_gesagt("W1_DORF_ROT_0980") and _gesagt("W1_DORF_MAX_1012") and not _gesagt("W1_DORF_MAX_1010")
+		and not Z.war_in("trollbruecke"), "Lieferung 0910–0980 und 1012 (Brücke noch unbekannt)")
 	_pruefe(_raum().has_character("XxlZiege") and not _raum().has_character("Rotkaeppchen"),
 		"XXL-Ziege da, Rotkäppchen wieder weg")
 	_pruefe(not _i().is_item_in_inventory("Bestellzettel"), "Bestellzettel verbraucht")
@@ -552,6 +555,11 @@ func _welt_1() -> void:
 	_pruefe(_item("Eimer").zustand() == "leer" and _i().is_item_in_inventory("ZiegenfellVorleger"),
 		"Eimer leer zurück, Vorleger zurück")
 	_pruefe(not Z.ist("W1_PIXEL_IM_FELL") and not Z.ist("W1_ZIEGEN_FOLGEN"), "Fell ab, Begleiter-Schalter aus")
+	var wal_d = _dialog("Waldemar")
+	wal_d.sichtbarkeit_anpassen()
+	_pruefe(not wal_d.option_sichtbar("0210") and not wal_d.option_sichtbar("0230")
+		and not wal_d.option_sichtbar("0270") and wal_d.option_sichtbar("0310"),
+		"GD-W1-14: nach R4 keine Fragen mehr nach dem Weg über die Brücke")
 	_pruefe(not _raum().has_character("SchmiedeZiege") and _raum().has_character("XxlZiege"),
 		"Schmiede-Ziege geht heim, XXL-Ziege bleibt an der Brücke")
 	_pruefe(H.schritt_waehlen() == "R5", "nach R4: Pfote wählt R5 (Goldmünze, Dorfplatz)")
@@ -588,7 +596,7 @@ func _welt_1_r5_bis_r13() -> void:
 	await rot_d.waehlen("0230")
 	_pruefe(Z.ist("W1_KETCHUP_FREI") and _gesagt("W1_WALD_ROT_0240"), "Rotkäppchen erlaubt den Ketchup (0230/0240)")
 	await _nehmen("Ketchup", "W1_WALD_MAX_0110")
-	await _nehmen("Leuchtpilz", "W1_WALD_MAX_0030")
+	await _nehmen("Leuchtpilz", "W1_WALD_MAX_0032")  # R5-W1-15: Rezept noch unbekannt
 	await _benutze("Socke", _hotspot("Niesrosen"), "W1_WALD_MAX_0410")
 	await _hotspot("Niesrosen").on_click()
 	_pruefe(_gesagt("W1_WALD_MAX_0420") and _gesagt("W1_WALD_PIX_0430"), "Max singt, Rosen bleiben zu")
@@ -656,6 +664,7 @@ func _welt_1_r5_bis_r13() -> void:
 	# --- Rätsel 6a: Ei, Krug, Rezept ---
 	await _gehe("TaverneVonAussen", "Taverne")
 	# Berta sitzt auf dem Ei: erst hacken, dann Pixel übersetzen lassen, dann die Laute
+	await _ansehen(_raum().get_prop("Ei"), "W1_TAV_MAX_1422")  # R5-W1-13: Berta sitzt drauf
 	await _nehmen_ohne("Ei", "W1_TAV_MAX_1425")
 	_pruefe(_gesagt("W1_TAV_PIX_1427") and not _i().is_item_in_inventory("Ei"), "Berta hackt, Pixels Tipp (1425–1427)")
 	await _hotspot("LauteMitMuenzbecher").on_click()
@@ -669,6 +678,7 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_c().get_character("Huhn").position.y < 100, "Berta sitzt auf dem Dachbalken")
 	await _rundreise("Berta auf dem Balken")
 	_pruefe(_c().get_character("Huhn").position.y < 100, "Berta nach Laden auf dem Balken")
+	await _ansehen(_raum().get_prop("Ei"), "W1_TAV_MAX_1423")  # Berta auf dem Dachbalken
 	await _nehmen("Ei", "W1_TAV_MAX_1430")
 	await _gehe("AusgangDorfplatz", "Dorfplatz")
 	await _gehe("SchmiedeVonAussen", "Schmiede")

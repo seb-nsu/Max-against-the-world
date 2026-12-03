@@ -86,6 +86,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_MAX\_0335 | Max | Ganz oben bewegt sich was. Hoffentlich nur ein Riese, der kurz Hallo sagen will und dann wieder geht. | Ansehen: Bohnenranke, zweites Mal; nach R8 |
 | W1\_DORF\_PIX\_0340 | Pixel | Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch. // Genauer gesagt: Ich lasse sie hochhalten. Von dir. | Ansehen: Bohnenranke, Pixel; nach R8 |
 | W1\_DORF\_PIX\_0345 | Pixel | Ich habe gründlich nachgedacht und bin zu folgendem Ergebnis gekommen: Ich klettere immer noch nicht. // Aber ich zeige dir gern, wie man elegant zusieht, während andere klettern. Auch das ist eine Kunst. | Ansehen: Bohnenranke, Pixel, zweites Mal; nach R8 |
+| W1\_DORF\_MAX\_0348 | Max | Ein Holzeimer am Brunnenrand. Der hat schon eine Menge Wünsche hochgezogen. | Ansehen: Eimer |
 | W1\_DORF\_MAX\_0350 | Max | Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt. | Nehmen: Eimer |
 | W1\_DORF\_MAX\_0360 | Max | Eimer voll. Wasser aus einem Wunschbrunnen. Ich frag mich, ob das jetzt so was wie Premium-Wasser ist. | Eimer auf Brunnen |
 | W1\_DORF\_PIX\_0370 | Pixel | Wunschwasser. Ich wünsche mir hiermit, dass du es nicht über mich kippst. // Und sieh an, es funktioniert. Ich werde diesen Brunnen weiterempfehlen. | nach 0360 |
@@ -160,7 +161,8 @@ Rätsel 3, zweite Ziege: Max heftet den Bestellzettel ans Dorfbrett, Rotkäppche
 | W1\_DORF\_ROT\_0980 | Rotkäppchen | Trinkgeld wäre lieb. Oma hat große Zähne, das heißt gar nichts, aber die Zahnarztrechnung ist echt. | fährt weg Richtung Wald |
 | W1\_DORF\_XXL\_0990 | XXL-Ziege | Määäh. | Pixel redet mit XXL-Ziege |
 | W1\_DORF\_PIX\_1000 | Pixel | Sie sagt, sie hatte Lieferstress und möchte jetzt bitte nicht angefasst werden. // Außerdem findet sie, du hast ein ehrliches Gesicht. Ziegen sind, das muss man leider sagen, miserable Menschenkenner. | Übersetzung |
-| W1\_DORF\_MAX\_1010 | Max | Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird. | nach Lieferung, wenn die Schmiede-Ziege schon dabei ist |
+| W1\_DORF\_MAX\_1010 | Max | Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird. | nach Lieferung, wenn die Schmiede-Ziege schon dabei ist und Max die Troll-Brücke kennt |
+| W1\_DORF\_MAX\_1012 | Max | Zwei Ziegen. Vor drei Tagen hatte ich noch nicht mal einen Hamster. | statt 1010, solange Max noch nie an der Troll-Brücke war (R5-W1-10) |
 
 Rätsel 8, die Bohnenranke. Max pflanzt die Bohne in den Erdfleck und gießt mit dem Eimer Brunnenwasser.
 
@@ -348,6 +350,8 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_1410 | Max | Den nehm ich mit. Humbert sieht's nicht, der poliert. | Nehmen: Ziegenfell-Vorleger |
 | W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. // Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne. | nach 1410 |
+| W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf Berta. Sie guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
+| W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
 | W1\_TAV\_HUH\_1426 | Huhn | Gack! | nach 1425 |
 | W1\_TAV\_PIX\_1427 | Pixel | Frag sie doch erst mal, was sie will. Ich übersetze, gegen Gebühr. // Die Gebühr ist Thunfisch. Das weißt du, und Berta ahnt es. | nach 1425, erstes Mal |
@@ -719,17 +723,17 @@ Rätsel 3 (dritte Ziege) und Rätsel 4 (a, b, c). Waldemar steht kerzengerade ne
 | W1\_BRUE\_MAX\_0170 | Max | Da geht's in den Wald, aber nur am Troll vorbei. Also eher noch nicht. | Ansehen: Waldweg; vor R4 |
 | W1\_BRUE\_MAX\_0175 | Max | Der Weg zeigt auf mich, und der Troll auch. Beide sagen „noch nicht“, nur einer davon lauter. | Ansehen: Waldweg, zweites Mal; vor R4 |
 | W1\_BRUE\_WAL\_0180 | Waldemar | Eine Katze. Paragraf 9: Katzen queren die Brücke jederzeit. Keine hat es je getan. Alle wollten das Ziegenritual sehen. | Pixel auf Waldemar |
-| W1\_BRUE\_MAX\_0190 | Max | Da sitzt ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen. | Benutzen: Brücke; vor R4 |
+| W1\_BRUE\_MAX\_0190 | Max | Da steht ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen. | Benutzen: Brücke; vor R4 |
 
 Gespräch mit Waldemar:
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| W1\_BRUE\_MAX\_0210 | Max | Lass mich rüber. | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0210 | Max | Lass mich rüber. | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0220 | Waldemar | Regel eins: Niemand überquert die Brücke, bevor das Märchen abgelaufen ist. Regel zwei: siehe Regel eins. Regel drei: Lies das Schild. | tippt aufs Regelbuch |
 | W1\_BRUE\_MAX\_0221 | Max | Und wenn ich einfach rüberlaufe? |  |
 | W1\_BRUE\_WAL\_0222 | Waldemar | Dann stelle ich mich in den Weg. Sehr höflich, aber sehr breit. | macht sich breit |
-| W1\_BRUE\_MAX\_0230 | Max | Welches Märchen? | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0230 | Max | Welches Märchen? | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0240 | Waldemar | Das mit den drei Ziegenböcken. Klein, mittel, groß, jeder sagt seinen Satz, und am Ende gehe ich ins Wasser. // Das ist der Teil, den ich … nun. Ich kann nicht schwimmen. Aber Regel ist Regel. | räuspert sich |
 | W1\_BRUE\_MAX\_1240 | Max | Und das findest du gut? |  |
 | W1\_BRUE\_WAL\_1250 | Waldemar | Gut nicht. Aber es steht so in der Satzung. Ohne Satzung wäre ich nur ein großer Mann unter einer Brücke. |  |
@@ -739,7 +743,7 @@ Gespräch mit Waldemar:
 | W1\_BRUE\_WAL\_0262 | Waldemar | Alle. Am liebsten das mit der Katze, die auf dem Dach singt. Ich weine jedes Mal. Laut Satzung nur innerlich. | flüstert |
 | W1\_BRUE\_MAX\_0264 | Max | Die Satzung regelt sogar, wo du weinen darfst? |  |
 | W1\_BRUE\_WAL\_0266 | Waldemar | Paragraf acht: Gefühle sind vorher anzumelden. Ich melde sie jedes Mal an, und jedes Mal lehne ich sie ab. |  |
-| W1\_BRUE\_MAX\_0270 | Max | Du kannst wirklich nicht schwimmen? | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0270 | Max | Du kannst wirklich nicht schwimmen? | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0280 | Waldemar | Ich sinke wie ein Paragraf. Aber die Satzung sagt Wasser, also Wasser. Ich bin Troll, kein Anwalt. Leider. | Hinweis R4c |
 | W1\_BRUE\_MAX\_1260 | Max | Dann ändere doch die Satzung. |  |
 | W1\_BRUE\_WAL\_1270 | Waldemar | Dafür brauche ich eine Versammlung. Die Versammlung bin ich. Ich bin nie beschlussfähig. |  |
@@ -825,7 +829,7 @@ Szene beim ersten Betreten der Troll-Brücke (einmalig):
 | --- | --- | --- | --- |
 | W1\_BRUE\_WAL\_1210 | Waldemar | Halt. Laut Satzung wird hier jeder angehalten. Du bist angehalten. | Szene, erstes Betreten; hebt die Hand |
 | W1\_BRUE\_MAX\_1220 | Max | Ich hab die Brücke doch noch gar nicht betreten. |  |
-| W1\_BRUE\_WAL\_1230 | Waldemar | Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Ich lese es dir nicht vor, ich bin Troll, kein Vorleser. | zeigt auf das Schild; Hinweis R4 |
+| W1\_BRUE\_WAL\_1230 | Waldemar | Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Geh hin, ich lese mit. Laut und mit Betonung, so will es die Satzung. | zeigt auf das Schild; Hinweis R4 |
 
 Zurufe an der Troll-Brücke (Pixel):
 
@@ -877,6 +881,7 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | W1\_WALD\_MAX\_0020 | Max | Kleine blaue Pilze, die leuchten. Nachtlicht für Zwerge. | Ansehen: Leuchtpilze |
 | W1\_WALD\_MAX\_0025 | Max | Sie leuchten heller, wenn ich flüstere. Ich hab „Hallo“ geflüstert, und jetzt hab ich Freunde. | Ansehen: Leuchtpilze, zweites Mal |
 | W1\_WALD\_MAX\_0030 | Max | Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“. | Nehmen: Leuchtpilz |
+| W1\_WALD\_MAX\_0032 | Max | Einer kommt mit. Im Zauberwald weiß man nie, wann man ein Nachtlicht braucht. | statt 0030, solange Max Alwins Rezept noch nicht kennt (R5-W1-15) |
 | W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. // Es hilft ein bisschen. Nicht viel, aber ein bisschen. | nach 0030 |
 | W1\_WALD\_MAX\_0050 | Max | Ein Busch voller rosa Rosen. Alle zu. Wie ein Chat, in dem keiner zuerst schreibt. | Ansehen: Niesrosen, geschlossen |
 | W1\_WALD\_MAX\_0055 | Max | Eine Rose zuckt, wenn ich hingucke. Sie ist kurz davor, so wie ich kurz vor einem Niesen. | Ansehen: Niesrosen, geschlossen, zweites Mal |

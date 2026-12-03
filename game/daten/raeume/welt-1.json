@@ -639,7 +639,15 @@
      ],
      "textur": "res://grafik/props/eimer.png",
      "gegenstand": "eimer",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W1_DORF_MAX_0348",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0348"
+       ]
+      }
+     ],
      "nehmen": {
       "zeile": "W1_DORF_MAX_0350",
       "sprecher": "MAX",
@@ -1855,7 +1863,24 @@
      ],
      "textur": "res://grafik/props/ei.png",
      "gegenstand": "ei",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W1_TAV_MAX_1422",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_1422"
+       ],
+       "bedingung_text": "solange Berta draufsitzt"
+      },
+      {
+       "zeile": "W1_TAV_MAX_1423",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_1423"
+       ],
+       "bedingung_text": "Berta auf dem Dachbalken"
+      }
+     ],
      "nehmen": {
       "zeile": "W1_TAV_MAX_1430",
       "sprecher": "MAX",
@@ -11104,7 +11129,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0230",
@@ -11137,7 +11168,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0250",
@@ -11218,7 +11255,13 @@
       }
      ],
      "beendet": false,
-     "bleibt": true
+     "bleibt": true,
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R4"
+      }
+     ]
     },
     {
      "id": "0290",

@@ -994,7 +994,7 @@ W1_BRUE_MAX_0150,"The troll. He's standing so straight it's like he swallowed a 
 W1_BRUE_MAX_0155,"He's straightening his bow tie, twice, even though nobody's looking. Except me. The man's a professional."
 W1_BRUE_MAX_0170,"That's the way into the forest, but only past the troll. So, not yet."
 W1_BRUE_MAX_0175,"The path's pointing at me, and so is the troll. Both are saying ""not yet"", one of them just louder."
-W1_BRUE_MAX_0190,"There's a troll sitting there with a rulebook. I'm not just walking across, that's definitely going to end with a clause."
+W1_BRUE_MAX_0190,"There's a troll standing there with a rulebook. I'm not just walking across, that's definitely going to end with a clause."
 W1_BRUE_MAX_0210,Let me across.
 W1_BRUE_MAX_0221,And what if I just run across?
 W1_BRUE_MAX_0230,Which fairy tale?
@@ -1098,7 +1098,7 @@ W1_BRUE_WAL_1050,Another bucket? Clause three is fulfilled. More water would be 
 W1_BRUE_WAL_1060,"Water? Already? The bath is clause three. First the fairy tale, then the bath. And none of your goats has said a full line yet."
 W1_BRUE_WAL_1070,Hands off my stream. Clause eleven: water stays where it lives. Get your own.
 W1_BRUE_WAL_1210,"Halt. According to the statutes, everyone is stopped here. You are stopped."
-W1_BRUE_WAL_1230,"Then you're stopped as a precaution. The sign over there explains everything. I won't read it out to you, I'm a troll, not an audiobook."
+W1_BRUE_WAL_1230,"Then you're stopped as a precaution. The sign over there explains everything. Go on, I'll read along. Out loud and with feeling, the charter insists."
 W1_BRUE_WAL_1250,Not fine. But it's in the statutes. Without the statutes I'd just be a big man under a bridge.
 W1_BRUE_WAL_1270,For that I need a general meeting. The general meeting is me. I never have a quorum.
 W1_BRUE_WAL_1290,"Maybe. If nobody's listening. And if somebody is, then with applause, please."
@@ -1175,6 +1175,7 @@ W1_DORF_MAX_0860,"A bean. I wish for something big, and I get vegetables."
 W1_DORF_MAX_0910,"""One goat, size: medium."" Send."
 W1_DORF_MAX_0950,That's not a goat. That's a sofa with horns.
 W1_DORF_MAX_1010,"Two goats. But the troll wants three, and I've got a feeling the third part's going to be unpleasant."
+W1_DORF_MAX_1012,"Two goats. Three days ago I didn't even have a hamster."
 W1_DORF_MAX_1110,"Bean in, earth on top. I used to be really good at biology, for about an hour."
 W1_DORF_MAX_1130,"It's supposed to grow, not swim."
 W1_DORF_MAX_1140,"Water it. And now we wait three weeks, or –"
@@ -1200,6 +1201,7 @@ W1_DORF_PIX_0340,"I do not climb. I am carried. It is an old tradition of my anc
 W1_DORF_PIX_0340_2,To be precise: I have it upheld. By you.
 W1_DORF_PIX_0345,I have thought about it thoroughly and reached the following conclusion: I still do not climb.
 W1_DORF_PIX_0345_2,"But I shall gladly show you how to watch elegantly while others climb. That, too, is an art."
+W1_DORF_MAX_0348,"A wooden bucket on the edge of the well. It's hauled up a lot of wishes."
 W1_DORF_PIX_0370,Wish water. I hereby wish that you do not tip it over me.
 W1_DORF_PIX_0370_2,"And look at that, it works. I shall recommend this well."
 W1_DORF_PIX_0400,"I merely wished to taste it. Among professionals, that is called quality control."
@@ -1998,6 +2000,8 @@ W1_TAV_PIX_1300_2,"I lured the cat away, at great risk to my heart, and that giv
 W1_TAV_PIX_1320,You do not even know what for yet.
 W1_TAV_PIX_1420,You are taking a rug with you. I do not want to know why.
 W1_TAV_PIX_1420_2,"That is to say, I already suspect, and I hate everything I suspect."
+W1_TAV_MAX_1422,"An egg, with Berta on top. She's glaring at me like I've already grabbed it."
+W1_TAV_MAX_1423,"An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_PIX_1427,"Why not ask her what she wants first? I translate, for a fee."
 W1_TAV_PIX_1427_2,"The fee is tuna. You know that, and Berta suspects it."
 W1_TAV_PIX_1450,An egg. Soft-boiled. For breakfast. That is going on my list.
@@ -2148,6 +2152,7 @@ W1_WALD_MAX_0015,"If I jump on one, I get bigger. Or I get a stomach ache. I'd r
 W1_WALD_MAX_0020,Little blue mushrooms that glow. Night lights for dwarves.
 W1_WALD_MAX_0025,"They glow brighter when I whisper. I whispered ""hi"", and now I've got friends."
 W1_WALD_MAX_0030,"One's enough. Alwin said ""one glow mushroom"", not ""a string of fairy lights""."
+W1_WALD_MAX_0032,"One's coming with me. In an enchanted forest you never know when you'll need a night-light."
 W1_WALD_MAX_0050,A bush full of pink roses. All closed. Like a chat where nobody wants to text first.
 W1_WALD_MAX_0055,"One rose twitches when I look at it. It's about to go, like me right before a sneeze."
 W1_WALD_MAX_0070,Open. And full of pollen. Anyone with hay fever would turn round immediately.

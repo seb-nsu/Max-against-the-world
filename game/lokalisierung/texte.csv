@@ -1576,6 +1576,7 @@ W1_DORF_PIX_0340,"Ich klettere nicht. Ich werde getragen. Das ist eine alte Trad
 W1_DORF_PIX_0340_2,Genauer gesagt: Ich lasse sie hochhalten. Von dir.,To be precise: I have it upheld. By you.
 W1_DORF_PIX_0345,Ich habe gründlich nachgedacht und bin zu folgendem Ergebnis gekommen: Ich klettere immer noch nicht.,I have thought about it thoroughly and reached the following conclusion: I still do not climb.
 W1_DORF_PIX_0345_2,"Aber ich zeige dir gern, wie man elegant zusieht, während andere klettern. Auch das ist eine Kunst.","But I shall gladly show you how to watch elegantly while others climb. That, too, is an art."
+W1_DORF_MAX_0348,Ein Holzeimer am Brunnenrand. Der hat schon eine Menge Wünsche hochgezogen.,A wooden bucket on the edge of the well. It's hauled up a lot of wishes.
 W1_DORF_MAX_0350,Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt.,A bucket by the well. I'll borrow it. The well nodded.
 W1_DORF_MAX_0360,"Eimer voll. Wasser aus einem Wunschbrunnen. Ich frag mich, ob das jetzt so was wie Premium-Wasser ist.",Bucket's full. Water from a wishing well. I wonder if that counts as premium water.
 W1_DORF_PIX_0370,"Wunschwasser. Ich wünsche mir hiermit, dass du es nicht über mich kippst.",Wish water. I hereby wish that you do not tip it over me.
@@ -1646,6 +1647,7 @@ W1_DORF_XXL_0990,Määäh.,Baaaa.
 W1_DORF_PIX_1000,"Sie sagt, sie hatte Lieferstress und möchte jetzt bitte nicht angefasst werden.","She says she has had delivery stress and would like not to be touched right now, please."
 W1_DORF_PIX_1000_2,"Außerdem findet sie, du hast ein ehrliches Gesicht. Ziegen sind, das muss man leider sagen, miserable Menschenkenner.","Also, she thinks you have an honest face. Goats, sadly, are terrible judges of character."
 W1_DORF_MAX_1010,"Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird.","Two goats. But the troll wants three, and I've got a feeling the third part's going to be unpleasant."
+W1_DORF_MAX_1012,Zwei Ziegen. Vor drei Tagen hatte ich noch nicht mal einen Hamster.,Two goats. Three days ago I didn't even have a hamster.
 W1_DORF_MAX_1110,"Bohne rein, Erde drauf. Ich war mal richtig gut in Bio, ungefähr eine Stunde lang.","Bean in, earth on top. I used to be really good at biology, for about an hour."
 W1_DORF_PIX_1120,"Sie wartet auf Wasser, nicht auf Applaus. Ich weiß das, weil ich morgens vor meinem Napf genauso daliege.","It is waiting for water, not applause. I know, because that is exactly how I lie in front of my bowl in the morning."
 W1_DORF_MAX_1130,"Die soll wachsen, nicht schwimmen.","It's supposed to grow, not swim."
@@ -1808,6 +1810,8 @@ W1_TAV_MAX_1330,"In Serien braucht man irgendwann alles. Vor allem das, was man 
 W1_TAV_MAX_1410,"Den nehm ich mit. Humbert sieht's nicht, der poliert.","I'll take that. Humbert won't notice, he's polishing."
 W1_TAV_PIX_1420,"Du nimmst einen Teppich mit. Ich will nicht wissen, warum.",You are taking a rug with you. I do not want to know why.
 W1_TAV_PIX_1420_2,"Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne.","That is to say, I already suspect, and I hate everything I suspect."
+W1_TAV_MAX_1422,"Ein Ei, und obendrauf Berta. Sie guckt mich an, als hätte ich schon zugegriffen.","An egg, with Berta on top. She's glaring at me like I've already grabbed it."
+W1_TAV_MAX_1423,"Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht.","An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_MAX_1425,"Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch.",I reach for the egg and the chicken pecks me. She sits on it like it's her savings account.
 W1_TAV_HUH_1426,Gack!,Bawk!
 W1_TAV_PIX_1427,"Frag sie doch erst mal, was sie will. Ich übersetze, gegen Gebühr.","Why not ask her what she wants first? I translate, for a fee."
@@ -2132,7 +2136,7 @@ W1_BRUE_PIX_0160_2,"Und zwar nach einer, von der er seiner Mutter noch nichts er
 W1_BRUE_MAX_0170,"Da geht's in den Wald, aber nur am Troll vorbei. Also eher noch nicht.","That's the way into the forest, but only past the troll. So, not yet."
 W1_BRUE_MAX_0175,"Der Weg zeigt auf mich, und der Troll auch. Beide sagen „noch nicht“, nur einer davon lauter.","The path's pointing at me, and so is the troll. Both are saying ""not yet"", one of them just louder."
 W1_BRUE_WAL_0180,Eine Katze. Paragraf 9: Katzen queren die Brücke jederzeit. Keine hat es je getan. Alle wollten das Ziegenritual sehen.,A cat. Clause 9: Cats may cross the bridge at any time. None ever has. They all wanted to see the goat ritual.
-W1_BRUE_MAX_0190,"Da sitzt ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen.","There's a troll sitting there with a rulebook. I'm not just walking across, that's definitely going to end with a clause."
+W1_BRUE_MAX_0190,"Da steht ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen.","There's a troll standing there with a rulebook. I'm not just walking across, that's definitely going to end with a clause."
 W1_BRUE_MAX_0210,Lass mich rüber.,Let me across.
 W1_BRUE_WAL_0220,"Regel eins: Niemand überquert die Brücke, bevor das Märchen abgelaufen ist. Regel zwei: siehe Regel eins. Regel drei: Lies das Schild.",Rule one: Nobody crosses the bridge before the fairy tale has run its course. Rule two: see rule one. Rule three: read the sign.
 W1_BRUE_MAX_0221,Und wenn ich einfach rüberlaufe?,And what if I just run across?
@@ -2227,7 +2231,7 @@ W1_BRUE_WAL_1060,"Wasser? Jetzt schon? Das Bad ist Paragraf drei. Erst das Märc
 W1_BRUE_WAL_1070,"Finger weg von meinem Bach. Paragraf elf: Wasser bleibt, wo es wohnt. Hol dir eigenes.",Hands off my stream. Clause eleven: water stays where it lives. Get your own.
 W1_BRUE_WAL_1210,Halt. Laut Satzung wird hier jeder angehalten. Du bist angehalten.,"Halt. According to the statutes, everyone is stopped here. You are stopped."
 W1_BRUE_MAX_1220,Ich hab die Brücke doch noch gar nicht betreten.,I haven't even set foot on the bridge yet.
-W1_BRUE_WAL_1230,"Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Ich lese es dir nicht vor, ich bin Troll, kein Vorleser.","Then you're stopped as a precaution. The sign over there explains everything. I won't read it out to you, I'm a troll, not an audiobook."
+W1_BRUE_WAL_1230,"Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Geh hin, ich lese mit. Laut und mit Betonung, so will es die Satzung.","Then you're stopped as a precaution. The sign over there explains everything. Go on, I'll read along. Out loud and with feeling, the charter insists."
 W1_BRUE_PIX_1110,"Der Troll steht so gerade, dass mir vom bloßen Zusehen der Rücken wehtut.",The troll stands so straight that my back hurts just from watching.
 W1_BRUE_PIX_1110_2,"Ich lege mich gleich hin, um das auszugleichen. Aus medizinischen Gründen.",I shall lie down shortly to compensate. For medical reasons.
 W1_BRUE_PIX_1120,"Unter der Brücke läuft Musik. Sehr leise, sehr heimlich und sehr schlecht versteckt.","There is music playing under the bridge. Very quietly, very secretly and very badly hidden."
@@ -2269,6 +2273,7 @@ W1_WALD_MAX_0015,"Wenn ich da draufspringe, werde ich größer. Oder ich krieg B
 W1_WALD_MAX_0020,"Kleine blaue Pilze, die leuchten. Nachtlicht für Zwerge.",Little blue mushrooms that glow. Night lights for dwarves.
 W1_WALD_MAX_0025,"Sie leuchten heller, wenn ich flüstere. Ich hab „Hallo“ geflüstert, und jetzt hab ich Freunde.","They glow brighter when I whisper. I whispered ""hi"", and now I've got friends."
 W1_WALD_MAX_0030,Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“.,"One's enough. Alwin said ""one glow mushroom"", not ""a string of fairy lights""."
+W1_WALD_MAX_0032,"Einer kommt mit. Im Zauberwald weiß man nie, wann man ein Nachtlicht braucht.",One's coming with me. In an enchanted forest you never know when you'll need a night-light.
 W1_WALD_PIX_0040,"Nicht essen. Ich sage das zu mir selbst, und zwar laut.","Do not eat. I am saying that to myself, out loud."
 W1_WALD_PIX_0040_2,"Es hilft ein bisschen. Nicht viel, aber ein bisschen.","It helps a little. Not much, but a little."
 W1_WALD_MAX_0050,"Ein Busch voller rosa Rosen. Alle zu. Wie ein Chat, in dem keiner zuerst schreibt.",A bush full of pink roses. All closed. Like a chat where nobody wants to text first.
