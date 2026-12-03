@@ -247,6 +247,44 @@ UI_ZIEL_W1_R11A,Das Passwort der Geheimtür,The secret door's password
 UI_ZIEL_W1_R11B,Die Besen loswerden,Get rid of the brooms
 UI_ZIEL_W1_R12,Smaugi das Ei abschwatzen,Talk Smaugi out of the egg
 UI_ZIEL_W1_R13,Lord Moderwort besiegen,Defeat Lord Mouldword
+UI_ZIEL_W2_R1,Über den Nil kommen,Get across the Nile
+UI_ZIEL_W2_R2A,Eine Audienz bei Ramses bekommen,Get an audience with Ramses
+UI_ZIEL_W2_R2B,Das Götter-Duell gegen den Hofkater gewinnen,Win the god duel against the court cat
+UI_ZIEL_W2_R3A,Die zwei Schalter im Startbüro austricksen,Outwit the two counters at the registration office
+UI_ZIEL_W2_R3B,Einen Startpass bekommen,Get a starting pass
+UI_ZIEL_W2_R4,Olivenöl besorgen,Get some olive oil
+UI_ZIEL_W2_R5,Archimedes bei der Krone helfen,Help Archimedes with the crown
+UI_ZIEL_W2_R12,Wettkampftag 1 überstehen,Get through competition day 1
+UI_ZIEL_W2_R6A,Die Sandale von der Säule holen,Get the sandal down from the column
+UI_ZIEL_W2_R6B,Frische Feigen für die Fächerwedler,Fresh figs for the fanners
+UI_ZIEL_W2_R7,Den Diskus-Dieb finden,Find the discus thief
+UI_ZIEL_W2_R8,Der Sphinx ein Rätsel liefern,Give the Sphinx a riddle
+UI_ZIEL_W2_R9,Konter gegen Cicero sammeln,Collect comebacks against Cicero
+UI_ZIEL_W2_R10A,Ein Grab für Archimedes besorgen,Get a tomb for Archimedes
+UI_ZIEL_W2_R10B,Den Grabstein alt genug machen,Make the gravestone old enough
+UI_ZIEL_W2_R13,Den Finaltag gewinnen,Win the final day
+UI_ZIEL_W2_R11A,Die Siegesparade ordnen,Arrange the victory parade
+UI_ZIEL_W2_R11B,Wein für Ramses auftreiben,Find wine for Ramses
+UI_ZIEL_W3_R1A,"Herausfinden, was ein Mensch hier täte",Find out what a human would do here
+UI_ZIEL_W3_R1B,Den Mensch-Test bestehen,Pass the human test
+UI_ZIEL_W3_R2,An der Nudelbude das Richtige bestellen,Order the right thing at the noodle stand
+UI_ZIEL_W3_R3A,Dem Automaten ein Symptom zeigen,Show the machine a symptom
+UI_ZIEL_W3_R3B,Eine Pastille wählen,Choose a lozenge
+UI_ZIEL_W3_R4,Das Sparschwein der Orakel-Oma bekommen,Get the Oracle Granny's piggy bank
+UI_ZIEL_W3_R5,Durch die verschlossene Tür kommen,Get through the locked door
+UI_ZIEL_W3_R6A,Das Original unter den Klonen finden,Find the original among the clones
+UI_ZIEL_W3_R6B,Die Klone loswerden,Get rid of the clones
+UI_ZIEL_W3_R7A,Einen Ausgang aus dem 50. Stock finden,Find a way out of the 50th floor
+UI_ZIEL_W3_R7B,Die Kabel umstecken (als Pixel),Replug the cables (as Pixel)
+UI_ZIEL_W3_R8,Dem Hausmeister bei seiner Suche helfen,Help the caretaker with his search
+UI_ZIEL_W3_R9A,Ins Labor kommen,Get into the lab
+UI_ZIEL_W3_R9B,Durch Kammer 1 kommen,Get through chamber 1
+UI_ZIEL_W3_R9C,Durch Kammer 2 kommen,Get through chamber 2
+UI_ZIEL_W3_R9D,Durch Kammer 3 kommen,Get through chamber 3
+UI_ZIEL_W3_R10,M.U.T.T.I. stoppen,Stop M.O.T.H.E.R.
+UI_ZIEL_W3_R11,An die Energiezelle kommen,Get hold of the energy cell
+UI_ZIEL_W3_R12,Herrn Vier die vierte Zutat bringen,Bring Mr Four the fourth ingredient
+UI_ZIEL_W3_R13,Kalles Morse-Tabelle wiederfinden,Find Kalle's Morse table again
 UI_PASSWORT_TEIL_MO,Mo,Mo
 UI_PASSWORT_TEIL_KNUDDEL,Knuddel,Cuddles
 UI_PASSWORT_TEIL_PUDDI,Puddi,Pudding

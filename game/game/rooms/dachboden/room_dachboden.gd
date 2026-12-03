@@ -852,7 +852,7 @@ func zs_drehknopf(nr: int) -> void:
 func _reste_in_die_fundkiste() -> void:
 	var reste: Array[String] = []
 	for sn: String in C.Max.inventory.keys():
-		if sn in CQReisetasche.PFLICHT or sn == CQReisetasche.TASCHE_SELBST \
+		if sn in CQReisetasche.PFLICHT or sn == CQReisetasche.TASCHE_SELBST or sn == Spiel.PIXEL_FELD \
 				or Bauplan.gegenstand(sn).get("reist_mit", false):
 			continue
 		reste.append(sn)
