@@ -23,6 +23,9 @@ AP-13-Platzhalter. Das Gemini-Werkzeug läuft nur über den PC.
 AP-14 bis 9 $“.** AP-07: Meldung bei 105 Credits. Gemini: 9 $ gesamt für AP-08 bis AP-14 (schließt die 3 $ von
 08:17 ein), Meldung bei 6,30 $.
 
+**Freigabe (Sebastian, 3.12. 10:27, wörtlich): „Freigabe Meshy Welt 4, Finale und Leonidas bis 250 Credits“.**
+Gilt für die Zeilen 20 bis 24. Meldung bei 175 Credits.
+
 Stückpreise: Meshy-Clip auf vorhandenes Rig 3 Credits, Bewegung nach Text 13 Credits, neues Rig etwa 20
 Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 
@@ -91,7 +94,7 @@ alle Figuren ohne Gang gegen die Stellen im Code, an denen sie laufen.
 | --- | --- | --- | --- |
 | AP-06 Vierbeiner (Zeilen 1–4) | 56–78 | bis 155 | 180, gedeckt |
 | AP-07 Menschen (Zeilen 5–9) | 21–46 | bis 90 | 150, gedeckt |
-| Welt 4 (Zeilen 20–22) | 64 | bis 170 (mit 40 Reserve) | keine |
-| Finale (Zeile 23) | 6 | bis 12 | keine |
-| Welt 2 Leonidas (Zeile 24) | 3 | bis 6 | keine |
+| Welt 4 (Zeilen 20–22) | 64 | bis 170 (mit 40 Reserve) | 250 gemeinsam mit Finale und Leonidas, gedeckt |
+| Finale (Zeile 23) | 6 | bis 12 | in den 250 |
+| Welt 2 Leonidas (Zeile 24) | 3 | bis 6 | in den 250 |
 | Prolog, Welt 1, Welt 3, Zwischenspiele | 0 (alle Gänge vorhanden) | – | – |
