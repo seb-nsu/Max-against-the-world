@@ -63,6 +63,13 @@
     ]
    },
    "tiefe": 0.85,
+   "licht_nach": {
+    "FI_HEIMKEHR": "#bdb0b4"
+   },
+   "hintergrund_nach": {
+    "FI_HEIMKEHR": "res://grafik/hintergruende/w0_bg_wohnzimmer_abend_v01.png",
+    "F1d": "res://grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png"
+   },
    "figuren": [],
    "hotspots": [
     {
@@ -70,13 +77,13 @@
      "script_name": "Kuchen",
      "name_key": "UI_OBJ_KUCHEN",
      "rect": [
-      318,
-      192,
-      43,
-      40
+      280,
+      212,
+      46,
+      42
      ],
      "gehe": [
-      340,
+      310,
       318
      ],
      "ansehen": [],
@@ -87,10 +94,10 @@
      "script_name": "Girlande",
      "name_key": "UI_OBJ_GIRLANDE",
      "rect": [
-      133,
-      11,
-      373,
-      27
+      25,
+      8,
+      480,
+      70
      ],
      "gehe": [
       320,
@@ -104,14 +111,14 @@
      "script_name": "Geschenke",
      "name_key": "UI_OBJ_GESCHENKE",
      "rect": [
-      395,
-      268,
-      35,
-      29
+      322,
+      200,
+      48,
+      36
      ],
      "gehe": [
-      420,
-      300
+      350,
+      318
      ],
      "ansehen": [],
      "versteckt": true
@@ -699,6 +706,12 @@
      ],
      "baseline": 283
     }
+   },
+   "licht_nach": {
+    "FI_HEIMKEHR": "#b3b8d6"
+   },
+   "hintergrund_nach": {
+    "FI_HEIMKEHR": "res://grafik/hintergruende/w0_bg_treppenhaus_abend_v01.png"
    },
    "figuren": [],
    "hotspots": [
@@ -1318,14 +1331,14 @@
      "script_name": "Maschine",
      "name_key": "UI_OBJ_MASCHINE",
      "rect": [
-      325,
-      104,
-      80,
-      120
+      295,
+      60,
+      150,
+      205
      ],
      "gehe": [
       365,
-      243
+      270
      ],
      "ansehen": []
     },
@@ -1334,14 +1347,14 @@
      "script_name": "Ofentuer",
      "name_key": "UI_OBJ_OFENTUER",
      "rect": [
-      341,
-      176,
-      44,
-      40
+      318,
+      205,
+      92,
+      55
      ],
      "gehe": [
       363,
-      243
+      270
      ],
      "ansehen": []
     },
@@ -1350,14 +1363,14 @@
      "script_name": "Druckmesser",
      "name_key": "UI_OBJ_DRUCKMESSER",
      "rect": [
-      301,
-      128,
-      21,
-      21
+      374,
+      117,
+      26,
+      26
      ],
      "gehe": [
-      333,
-      243
+      385,
+      270
      ],
      "ansehen": []
     },
@@ -1366,14 +1379,14 @@
      "script_name": "Fassungen",
      "name_key": "UI_OBJ_FASSUNGEN",
      "rect": [
-      325,
-      83,
-      80,
-      19
+      322,
+      146,
+      88,
+      36
      ],
      "gehe": [
       365,
-      243
+      270
      ],
      "ansehen": []
     },
@@ -1382,14 +1395,14 @@
      "script_name": "Empfaenger",
      "name_key": "UI_OBJ_EMPFAENGER",
      "rect": [
-      349,
-      59,
-      40,
-      21
+      378,
+      46,
+      44,
+      36
      ],
      "gehe": [
-      368,
-      243
+      400,
+      270
      ],
      "ansehen": []
     },

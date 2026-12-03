@@ -4,7 +4,7 @@
  "unter": {"zeilen": [152, 182], "spalten": [20, 45], "laenge": 40},
  "schuh": {"zeilen": [182, 196], "spalten": [34, 54], "gelenk": [37, 184]},
  "rumpf_bis": 105, "behalten_ohne_bein": [[105, 127, 24, 50]],
- "zentrieren": "voll", "ausschlag": 0.7, "fuss_faktor": 0.6, "fern_dunkel": 0.6,
+ "zentrieren": "voll", "ausschlag": 0.7, "fuss_faktor": 0.6, "fern_dunkel": 0.7, "bob": "huefte", "bob_faktor": 0.7,
  "rand": 16, "ms": 95,
  "bein_farben": [[49, 93, 128], [53, 60, 88], [3, 3, 17], [31, 36, 59]],
  "schuh_farben": [[247, 204, 175], [188, 149, 138], [9, 6, 5], [65, 39, 26], [28, 5, 11]],

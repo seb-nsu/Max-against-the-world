@@ -18,6 +18,11 @@ wohnzimmer:
   # Koordinaten aus dem Bild; übernommen mit --cq-layout=wohnzimmer. Hinter dem Couchtisch und hinter
   # dem Sofa ist kein Laufbereich (beide gehören zum Bild).
   hintergrund: res://grafik/hintergruende/w0_bg_wohnzimmer_v03.png
+  hintergrund_nach:                # Finale ab der Heimkehr (PF, Gemini aus dem Grundbild, gemeinsame Palette)
+    FI_HEIMKEHR: res://grafik/hintergruende/w0_bg_wohnzimmer_abend_v01.png        # Abend, Lampe an
+    F1d: res://grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png      # Kuchen, Girlande, Geschenke gemalt
+  licht_nach:
+    FI_HEIMKEHR: "#bdb0b4"
   tiefe: 0.85
   laufbereich: [[0, 357], [0, 320], [400, 314], [410, 284], [550, 282], [560, 300], [635, 300], [635, 357]]
   marker:
@@ -33,9 +38,9 @@ wohnzimmer:
     stehlampe: {rect: [177, 95, 48, 105], gehe: [200, 322]}
     zeitung: {rect: [270, 220, 75, 28], gehe: [310, 318]}
     # Finale (skripte/finale.gd): nur im Finale sichtbar; versteckt = nicht ins Platzhalterbild malen (verriete den Kuchen)
-    kuchen: {rect: [318, 192, 43, 40], gehe: [340, 318], name: Kuchen, versteckt: true}
-    girlande: {rect: [133, 11, 373, 27], gehe: [320, 320], name: Girlande, versteckt: true}
-    geschenke: {rect: [395, 268, 35, 29], gehe: [420, 300], name: Geschenke, versteckt: true}
+    kuchen: {rect: [280, 212, 46, 42], gehe: [310, 318], name: Kuchen, versteckt: true}   # im Geburtstagsbild gemalt
+    girlande: {rect: [25, 8, 480, 70], gehe: [320, 320], name: Girlande, versteckt: true}
+    geschenke: {rect: [322, 200, 48, 36], gehe: [350, 318], name: Geschenke, versteckt: true}
   props:
     teetasse: {rect: [300, 227, 18, 13], gehe: [310, 318]}   # Opas Teetasse auf dem Couchtisch, zum Mitnehmen
   ausgaenge:
@@ -47,6 +52,10 @@ treppenhaus:
   # aus dem Bild; übernommen mit --cq-layout=treppenhaus. Laufbereich: Flur vorne plus schmales Band
   # über die Stufen nach oben rechts.
   hintergrund: res://grafik/hintergruende/w0_bg_treppenhaus_v02.png
+  hintergrund_nach:
+    FI_HEIMKEHR: res://grafik/hintergruende/w0_bg_treppenhaus_abend_v01.png       # später Abend, Lampe an
+  licht_nach:
+    FI_HEIMKEHR: "#b3b8d6"
   tiefe: 0.85
   # Die Treppe liegt an der Rückwand: oberhalb der Flur-Hinterkante (y 282) bleibt die Größe bei 85 Prozent,
   # sonst schrumpfte Max beim Hochsteigen (Aseprite-Durchgang, 14. November 2026)
@@ -114,11 +123,12 @@ dachboden:
     opas_staubsauger_prototyp: {rect: [520, 160, 58, 115], gehe: [545, 285]}
     fundkiste: {rect: [152, 207, 70, 48], gehe: [255, 258], name: Fundkiste}   # erst ab Zwischenspiel 1 sichtbar
     # Finale (skripte/finale.gd): Opas Maschine an der Stelle des Zapp-O-Mat, nur im Finale sichtbar
-    maschine: {rect: [325, 104, 80, 120], gehe: [365, 243], name: Maschine, skizze: spaeter}
-    ofentuer: {rect: [341, 176, 44, 40], gehe: [363, 243], name: Ofentür, skizze: spaeter}
-    druckmesser: {rect: [301, 128, 21, 21], gehe: [333, 243], name: Druckmesser, skizze: spaeter}
-    fassungen: {rect: [325, 83, 80, 19], gehe: [365, 243], name: Fassungen, skizze: spaeter}
-    empfaenger: {rect: [349, 59, 40, 21], gehe: [368, 243], name: Empfänger, skizze: spaeter}
+    # Rechtecke aus w0_bg_dachboden_finale_v01.png (Maschine im Hintergrund gemalt)
+    maschine: {rect: [295, 60, 150, 205], gehe: [365, 270], name: Maschine}
+    ofentuer: {rect: [318, 205, 92, 55], gehe: [363, 270], name: Ofentür}
+    druckmesser: {rect: [374, 117, 26, 26], gehe: [385, 270], name: Druckmesser}
+    fassungen: {rect: [322, 146, 88, 36], gehe: [365, 270], name: Fassungen}
+    empfaenger: {rect: [378, 46, 44, 36], gehe: [400, 270], name: Empfänger}
     lampe: {rect: [300, 30, 52, 33], gehe: [326, 245], name: Lampe}   # Opas Arbeitslampe, ab Zwischenspiel 3 an
   ausgaenge:
     treppenhaus: {rect: [442, 280, 173, 50], gehe: [527, 307], name: Bodenluke, id: bodenluke}

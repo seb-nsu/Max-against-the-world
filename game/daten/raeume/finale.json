@@ -19,7 +19,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/platzhalter/raum_supermarkt.png",
+   "hintergrund": "res://grafik/hintergruende/w0_bg_supermarkt_v01.png",
    "farbe": "#6a7a8a",
    "laufbereich": [
     [
@@ -45,6 +45,7 @@
      320
     ]
    },
+   "licht": "#c8c0c8",
    "figuren": [],
    "hotspots": [
     {
@@ -52,14 +53,14 @@
      "script_name": "AutomatischeTuer",
      "name_key": "UI_OBJ_AUTOMATISCHE_TUER",
      "rect": [
-      400,
-      67,
-      133,
-      213
+      216,
+      115,
+      212,
+      143
      ],
      "gehe": [
-      467,
-      313
+      320,
+      300
      ],
      "ansehen": []
     },
@@ -68,14 +69,14 @@
      "script_name": "AufstellerMitMilchSonderangebot",
      "name_key": "UI_OBJ_AUFSTELLER_MIT_MILCH_SONDERANGEBOT",
      "rect": [
-      53,
-      160,
-      80,
-      107
+      200,
+      188,
+      60,
+      80
      ],
      "gehe": [
-      93,
-      313
+      230,
+      300
      ],
      "ansehen": [
       {
@@ -100,14 +101,14 @@
      "script_name": "MilchregalDurchDieTuer",
      "name_key": "UI_OBJ_MILCHREGAL_DURCH_DIE_TUER",
      "rect": [
-      267,
-      80,
-      107,
-      160
+      298,
+      150,
+      56,
+      70
      ],
      "gehe": [
-      320,
-      313
+      325,
+      300
      ],
      "ansehen": [
       {

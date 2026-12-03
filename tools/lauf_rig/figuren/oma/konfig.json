@@ -3,7 +3,7 @@
  "ober": {"zeilen": [152, 166], "spalten": [15, 38], "laenge": 38},
  "unter": {"zeilen": [152, 174], "spalten": [15, 38], "laenge": 26},
  "schuh": {"zeilen": [172, 189], "spalten": [30, 53], "gelenk": [34, 174]},
- "rumpf_bis": 152, "zentrieren": "voll", "ausschlag": 0.6, "fuss_faktor": 0.5, "fern_dunkel": 0.6,
+ "rumpf_bis": 152, "zentrieren": "voll", "ausschlag": 0.6, "fuss_faktor": 0.5, "fern_dunkel": 0.8, "bob": "huefte", "bob_faktor": 0.7,
  "rand": 16, "ms": 120,
  "bein_farben": [[242, 200, 170], [176, 129, 126]],
  "schuh_farben": [[53, 53, 54], [20, 5, 7], [5, 4, 7]],

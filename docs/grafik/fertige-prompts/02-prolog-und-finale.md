@@ -28,7 +28,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-67 Shots, davon 13 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+67 Shots, davon 12 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -38,7 +38,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | PF-R03 | Wohnzimmer | im Spiel |
 | PF-R04 | Wohnzimmer, Geburtstag | offen |
 | PF-R05 | Treppenhaus | im Spiel |
-| PF-R06 | Supermarkt | offen |
+| PF-R06 | Supermarkt | im Spiel |
 | PF-F01 | Max | im Spiel |
 | PF-F02 | Pixel | im Spiel |
 | PF-F03 | Pixel, schlafend | offen |

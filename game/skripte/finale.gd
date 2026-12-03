@@ -18,7 +18,7 @@ extends RefCounted
 ## (Fernbedienung auf Opa, Schalter FI_UEBERGABE_OFFEN), danach läuft HEIMKEHR_NACH.
 const OMA_LUKE := Vector2(606, 338)
 const OMA_DACHBODEN := Vector2(578, 318)
-const ZAPP_VORN := Vector2(365, 262)
+const ZAPP_VORN := Vector2(239, 262)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
 const MUTTER_TUER := Vector2(600, 305)
 const MUTTER_PLATZ := Vector2(399, 307)
 const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",

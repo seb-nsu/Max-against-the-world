@@ -21,6 +21,18 @@ const LICHT := [
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr2_v03.png",
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr3_v03.png",
 ]
+## Finale: Nacht, Lampe an, Opas Maschine an der Stelle des Zapp-O-Mat; nach dem letzten Rätsel (F1d)
+## steht sie still, die Ofentür ist offen (Gemini aus dem Grundbild, gemeinsame Palette).
+const FINALE_BILD := [
+	"res://grafik/hintergruende/w0_bg_dachboden_finale_v01.png",
+	"res://grafik/hintergruende/w0_bg_dachboden_finale2_v01.png",
+]
+const FINALE_TOENUNG := Color(0.86, 0.84, 0.92)
+## Im Finale steht die Maschine, wo der Zapp-O-Mat stand: er rollt nach links vor die Werkbank
+## („Empty floor space left of the machine beside the workbench“, grafik/02-prolog-und-finale.md).
+const ZAPP_FINALE_DX := -126.0
+var _zapp_grund := Vector2.INF
+var _knopf_grund := Vector2.INF
 ## Figuren machen die Lichtstimmung mit (R5-P-25): Verhältnis Boden Stimmung/Grundbild aus den vier Bildern,
 ## gemessen über y 200–360, hoch 0,6 genommen (Figuren stehen vorn und bleiben lesbar).
 const FIGUREN_TOENUNG := [
@@ -136,8 +148,15 @@ func _zustand_anwenden() -> void:
 		zapp.current_frame = bild()
 	var grund := get_prop("Background")
 	if is_instance_valid(grund):
-		grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
-	_figuren_toenen(FIGUREN_TOENUNG[zwischenspiel()])
+		if Zustand.ist("FINALE"):
+			grund.texture = load(FINALE_BILD[1 if Zustand.geloest("F1d") else 0])
+		else:
+			grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
+	_figuren_toenen(FINALE_TOENUNG if Zustand.ist("FINALE") else FIGUREN_TOENUNG[zwischenspiel()])
+	_zapp_finale(Zustand.ist("FINALE"))
+	var fisch := get_hotspot("AusgestopfterFisch")
+	if is_instance_valid(fisch):
+		fisch.visible = not Zustand.ist("FINALE")  # hinter der Maschine
 	var fundkiste := get_hotspot("Fundkiste")
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
@@ -152,6 +171,21 @@ func _zustand_anwenden() -> void:
 	if is_instance_valid(C.Pixel) and has_character("Pixel") and zwischenspiel() == 0:
 		Spiel.hinstellen(C.Pixel, PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL)
 	_pixel_ruhe()
+
+
+func _zapp_finale(an: bool) -> void:
+	var zapp := get_prop("ZappOMat")
+	var knopf := get_hotspot("Drehknopf")
+	if not is_instance_valid(zapp):
+		return
+	if _zapp_grund == Vector2.INF:
+		_zapp_grund = zapp.position
+		if is_instance_valid(knopf):
+			_knopf_grund = knopf.position
+	var dx := Vector2(ZAPP_FINALE_DX if an else 0.0, 0)
+	zapp.position = _zapp_grund + dx
+	if is_instance_valid(knopf):
+		knopf.position = _knopf_grund + dx
 
 
 ## Bis P1 liegt Pixel eingerollt auf dem Kabel (Bewegung „schlafen“ aus grafik/figuren/pixel.png).
