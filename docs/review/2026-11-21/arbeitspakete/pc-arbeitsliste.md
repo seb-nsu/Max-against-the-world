@@ -56,7 +56,7 @@ Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 | 20 | Welt 4 | Gänge über die Bibliothek: Kommissar (zur Küche, führt die Hyäne ab), Sitcom-Vater (durch die Tür), Wonder-Wilma, Dr. Werbepause (flieht), Sicherheitsmann (ein Schritt seitwärts), Zombie-Tanz und Schieben; Käsemann aus Max' Clip (0) | Meshy-Clips, Lauf-Rig | 7 × 3 = 21 Credits |
 | 21 | Welt 4 | Haltungsvorlagen für große Gesten (Swift-Clips, etwa 10: Gerd, Sitcom-Familie, FBI-Agent, Wilma, Zappmann) und Werbepauses Ausrutscher (Text zu Bewegung) | Meshy | 10 × 3 + 13 = 43 Credits |
 | 22 | Welt 4 | Reserve für zwei eigene Modelle, falls ein Bibliotheks-Skelett nicht passt | Meshy | 2 × 20 = 40 Credits |
-| 23 | Finale | Oma geht (Dachboden betreten, zur Treppe), Mutter kommt herein; Modell 08/15 nutzt den Hausmeister-Gang aus Zeile 8. Erst wenn die Spiel-Sprites von Oma und Mutter da sind (AP-13/Finale-Grafik) | Meshy-Clips, Lauf-Rig | 2 × 3 = 6 Credits |
+| 23 | Finale | Oma geht (Dachboden betreten, zur Treppe), Mutter kommt herein, Zeldina im Finale-Kostüm (Welt-1-Clip auf das neue Blatt); Modell 08/15 nutzt Grafik und Gang des Hausmeisters (Zeile 8). Vorher die Gemini-Blätter PF-F06 Oma, PF-F07 Mutter, PF-F14 Zeldina Finale (Prompts in PR #56, `02-prolog-und-finale.md`; rund 56 Finale-Bilder, etwa 8 $, liegen außerhalb der bisherigen Gemini-Freigaben) | Meshy-Clips, Lauf-Rig | 2 × 3 = 6 Credits |
 | 24 | Welt 2 | Leonidas hat keinen Gang: sein Schritt zurück vor dem Wurf (R5-AN-68, `_wurfbahn_frei`) bleibt heute stehen | Meshy-Clip, Lauf-Rig | 3 Credits |
 
 Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der Freigabe.
@@ -98,3 +98,8 @@ alle Figuren ohne Gang gegen die Stellen im Code, an denen sie laufen.
 | Finale (Zeile 23) | 6 | bis 12 | in den 250 |
 | Welt 2 Leonidas (Zeile 24) | 3 | bis 6 | in den 250 |
 | Prolog, Welt 1, Welt 3, Zwischenspiele | 0 (alle Gänge vorhanden) | – | – |
+
+Zuordnung der Prompts und Vorlagen je Zeile: `/mnt/project-files/prio1/prompt-zuordnung.md` (Thread „Grafik-Prompts
+und Vorlagen aktualisieren“, PR #56). Ohne Prompt bisher: AP-08 Zeilen 11 bis 13 außer Einsaug-Wirbel, Pixel niest,
+Kletterpartie (16), AP-13 Pack-Fenster, Hebel, Rede-Ringen, Besen, Schilder, Kessel, Portalgerät; diese Prompts
+schreibe ich vor dem Aufruf selbst nach `00-stil-und-werkzeuge.md`.
