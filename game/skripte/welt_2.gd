@@ -535,8 +535,16 @@ func pixel_sobek(_obj, _x) -> bool:
 		await _sag("W2_NIL_PIX_0390")
 	elif not Zustand.geloest("R2b") and not Zustand.ist("W2_SOBEK_FOLGT"):
 		await _sag("W2_INV_PIX_0080")
+		# R5-W2-09 (Sebastian, 03.12.2026): Pixel ruft Sobek, und man sieht ihn aus dem Wasser kriechen.
+		await _sag("W2_INV_PIX_0085")
+		var sobek: PopochiuCharacter = C.get_character("Sobek")
+		var vorher: Vector2 = sobek.position if is_instance_valid(sobek) else Vector2.INF
 		Zustand.setze("W2_SOBEK_FOLGT")
 		Spiel.regel_wert("zustand_anwenden", R.current)
+		if vorher != Vector2.INF and is_instance_valid(sobek) and not Spiel.testmodus:
+			var ziel: Vector2 = sobek.position  # Platz hinter Pixel aus zustand_anwenden
+			Spiel.hinstellen(sobek, vorher)
+			await sobek.laufen_zu(ziel, 45.0, "kriechen")
 	else:
 		await _sag("W2_INV_PIX_0080")
 	return true

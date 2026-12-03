@@ -2000,7 +2000,7 @@ W1_HOGG_NAR_0790,Der Kessel leuchtet gelb auf und beleuchtet das ganze Klassenzi
 W1_HOGG_ALW_0800,"Bestanden! Der Trank des Leuchtens! Abfüllen, mitnehmen, nicht trinken. Er schmeckt nach Pfannkuchen, und das verwirrt.","Passed! The Potion of Glowing! Bottle it, take it, don't drink it. It tastes of pancake, and that's confusing."
 W1_HOGG_MAX_0810,"Ein Trank, der leuchtet. Trinken würde ich ihn trotzdem nicht. Dann leuchte ich.",A potion that glows. I still wouldn't drink it. Then I'd glow.
 W1_HOGG_ALW_0820,"Und weil du bestanden hast, zeige ich dir, wie es nicht geht. Moderworts Zeugnis. Aus dem Archiv. Als Abschreckung.","And because you passed, I'll show you how not to do it. Mouldword's school report. From the archive. As a deterrent."
-W1_HOGG_MAX_0830,"„Kräuterkunde: ungenügend. Zaubertränke: ungenügend. Bosheit: befriedigend.“ Und eine Notiz: „Für meinen Mo-Knuddel, stolz!“","""Herbology: fail. Potions: fail. Malice: satisfactory."" And a note: ""For my little Mo-Cuddles, so proud!"""
+W1_HOGG_MAX_0830,"„Kräuterkunde: ungenügend. Zaubertränke: ungenügend. Bosheit: befriedigend.“ Und eine Notiz: „Für meinen Mo-Knuddel, stolz!“","""Herbology: fail. Potions: fail. Malice: satisfactory."" And a note: ""For my Mo-Cuddles, proud!"""
 W1_HOGG_PIX_0840,Mo-Knuddel. Das schreibt man sich auf.,Mo-Cuddles. One writes that down.
 W1_HOGG_PIX_0840_2,Das schreibt man sich unter die Pfote und liest es sich in schweren Stunden vor.,One writes it under one's paw and reads it to oneself in difficult hours.
 W1_HOGG_ALW_0850,"Seine Mutti hat es unterschrieben. Er hat es nie abgeholt. Ich glaube, genau deswegen.",His mummy signed it. He never collected it. I think that's exactly why.
@@ -2599,7 +2599,7 @@ W1_SMAU_MAX_0690,"Das Gold bleibt da. Ich will nicht der sein, der einen Drachen
 W1_SMAU_TUE_0710,"Passwort, bitte. Kicher.","Password, please. Giggle."
 W1_SMAU_TUE_0720,Unvollständig. Kicher. Such weiter.,Incomplete. Giggle. Keep looking.
 W1_SMAU_PIX_0721,"Uns fehlt der Anfang. Den Kosenamen, mit dem alles anfängt, kennt nur Zeldina.",We're missing the beginning. Only Zeldina knows the pet name it all starts with.
-W1_SMAU_PIX_0722,Uns fehlt ein Stück aus der Mitte. Moderworts altes Zeugnis müsste es verraten.,We're missing a piece from the middle. Moderwort's old school report should give it away.
+W1_SMAU_PIX_0722,Uns fehlt ein Stück aus der Mitte. Moderworts altes Zeugnis müsste es verraten.,We're missing a piece from the middle. Mouldword's old school report should give it away.
 W1_SMAU_PIX_0723,"Uns fehlt ein Kosename. Die Goblins singen ihn, wenn man sie lässt.","We're missing a pet name. The goblins sing it, if you let them."
 W1_SMAU_PIX_0724,Uns fehlt das Ende. Ich tippe auf die Kreidekritzelei an der Wand im Luftschloss.,We're missing the end. My guess is the chalk scribble on the wall at the castle in the air.
 W1_SMAU_TUE_0730,Kicher! Nein! Kicherkicher!,Giggle! No! Giggle-giggle!
@@ -2615,7 +2615,7 @@ W1_SMAU_PIX_0800_2,"Ich hatte sonst nichts zu tun, und du offenbar auch nicht.",
 W1_SMAU_PIX_0810,Die Besen fegen Smaugis Haufen zu Stapeln. Ordnung durch Terror.,The brooms are sweeping Smaugi's heap into piles. Order through terror.
 W1_SMAU_PIX_0810_2,"Deine Großmutter macht das auch, wenn sich Besuch angekündigt hat.",Your grandmother does the same whenever visitors are announced.
 W1_SMAU_MAX_0820,Erst das Ei. Von einem Dunklen Lord stand auf Opas Zettel nichts drauf.,Egg first. Grandpa's note didn't say anything about a Dark Lord.
-W1_SMAU_ZEL_0825,"Moment. Da oben sitzt Moderwort, und er niest bei Blumen. Ohne Blumen gehe ich da nicht rein.","Hold on. Moderwort is up there, and he sneezes at flowers. I'm not going in without flowers."
+W1_SMAU_ZEL_0825,"Moment. Da oben sitzt Moderwort, und er niest bei Blumen. Ohne Blumen gehe ich da nicht rein.","Hold on. Mouldword is up there, and he sneezes at flowers. I'm not going in without flowers."
 W1_SMAU_PIX_0826,"Blumen, bei denen man niest. Im Zauberwald steht ein ganzer Busch davon. Nur so ein Gedanke.",Flowers that make you sneeze. There's a whole bush of them in the enchanted forest. Just a thought.
 W1_THRO_MOD_0010,Wer wagt es … hatschi … meinen Thronsaal zu betreten?,Who dares … atchoo … enter my throne room?
 W1_THRO_MAX_0020,Ich. Wegen eines Eis. Das hab ich aber schon.,"Me. Because of an egg. Which I've already got, though."
@@ -4075,6 +4075,8 @@ W2_INV_PIX_0070,"Ein Pharao mit zwei Zeptern, der sich nicht entscheiden kann. I
 W2_INV_PIX_0070_2,Zum Beispiel jetzt: Ich gehe.,For example now: I am leaving.
 W2_INV_PIX_0080,"Ein Krokodil, das sich vor mir verneigt. Das ist das erste vernünftige Reptil, das ich kenne.",A crocodile that bows to me. That is the first sensible reptile I know.
 W2_INV_PIX_0080_2,"Zugegeben, es ist auch das einzige. Aber es setzt einen sehr hohen Maßstab.",Admittedly it is also the only one. But it sets a very high standard.
+W2_INV_PIX_0085,"Komm, Reptil. Ab heute bist du Gefolge.","Come, reptile. From today on, you are my entourage."
+W2_INV_PIX_0085_2,"Du kriechst hinter mir. Nicht neben mir, nicht vor mir. Hinter mir.","You crawl behind me. Not beside me, not in front of me. Behind me."
 W2_INV_PIX_0090,Der Fährmann riecht nach Fluss und Kleingeld.,The ferryman smells of river and small change.
 W2_INV_PIX_0090_2,"Er darf mich fahren, aber er darf mich unter keinen Umständen anfassen. Das habe ich ihm durch Blicke mitgeteilt.","He may ferry me, but under no circumstances may he touch me. I have told him so with my eyes."
 W2_INV_PIX_0100,Sie hat Mehl an den Händen und Datteln in der Schürze.,She has flour on her hands and dates in her apron.

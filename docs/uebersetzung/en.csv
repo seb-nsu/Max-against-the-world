@@ -1368,7 +1368,7 @@ W1_HOGG_MAX_0710,In it goes.
 W1_HOGG_MAX_0720,I'm a mushroom. I feel kind of … grounded.
 W1_HOGG_MAX_0770,"Bottle three. Not at the edge, not big, and the fish oil's right next to it on the right. Pixel, you lied."
 W1_HOGG_MAX_0810,A potion that glows. I still wouldn't drink it. Then I'd glow.
-W1_HOGG_MAX_0830,"""Herbology: fail. Potions: fail. Malice: satisfactory."" And a note: ""For my little Mo-Cuddles, so proud!"""
+W1_HOGG_MAX_0830,"""Herbology: fail. Potions: fail. Malice: satisfactory."" And a note: ""For my Mo-Cuddles, proud!"""
 W1_HOGG_MAX_0860,A school report with a pet name on it. That's worse than any class photo where you blinked.
 W1_HOGG_MAX_0870,"Glows in the dark, says so on the label anyway."
 W1_HOGG_MAX_0875,"I hold my hand over it, and it gets a bit brighter. Good enough for a night light, probably not for a Dark Lord."
@@ -1682,7 +1682,7 @@ W1_SMAU_PIX_0190_2,"that smells of adventure. I do not want to know where the ot
 W1_SMAU_PIX_0640,"An egg, warmed by a dragon."
 W1_SMAU_PIX_0640_2,"If that does not turn out soft, then nothing in this world will ever be soft again."
 W1_SMAU_PIX_0721,We're missing the beginning. Only Zeldina knows the pet name it all starts with.
-W1_SMAU_PIX_0722,We're missing a piece from the middle. Moderwort's old school report should give it away.
+W1_SMAU_PIX_0722,We're missing a piece from the middle. Mouldword's old school report should give it away.
 W1_SMAU_PIX_0723,"We're missing a pet name. The goblins sing it, if you let them."
 W1_SMAU_PIX_0724,We're missing the end. My guess is the chalk scribble on the wall at the castle in the air.
 W1_SMAU_PIX_0780,"The door said ""Mummy""."
@@ -1724,7 +1724,7 @@ W1_SMAU_ZEL_0580,That one. Exactly that one. Over the dining table I don't have 
 W1_SMAU_ZEL_0600,Very.
 W1_SMAU_ZEL_0660,Torches in a tower full of wood? No thanks. I have plans for this tower.
 W1_SMAU_ZEL_0790,"Seven floors, and the door has a mother complex. I'll take it anyway."
-W1_SMAU_ZEL_0825,"Hold on. Moderwort is up there, and he sneezes at flowers. I'm not going in without flowers."
+W1_SMAU_ZEL_0825,"Hold on. Mouldword is up there, and he sneezes at flowers. I'm not going in without flowers."
 W1_STAB_MAX_0010,"Shelves up to the ceiling, full of narrow boxes. Like a shoe shop for very thin people."
 W1_STAB_MAX_0015,One box is open and empty. That wand's probably already chosen its wizard. Hopefully not me.
 W1_STAB_MAX_0020,"A rolling ladder. In films somebody always glides across the shot on one of these, super elegantly. I'd glide out of the window."
@@ -2948,6 +2948,8 @@ W2_INV_PIX_0070,A pharaoh with two sceptres who cannot make up his mind. I have 
 W2_INV_PIX_0070_2,For example now: I am leaving.
 W2_INV_PIX_0080,A crocodile that bows to me. That is the first sensible reptile I know.
 W2_INV_PIX_0080_2,Admittedly it is also the only one. But it sets a very high standard.
+W2_INV_PIX_0085,"Come, reptile. From today on, you are my entourage."
+W2_INV_PIX_0085_2,"You crawl behind me. Not beside me, not in front of me. Behind me."
 W2_INV_PIX_0090,The ferryman smells of river and small change.
 W2_INV_PIX_0090_2,"He may ferry me, but under no circumstances may he touch me. I have told him so with my eyes."
 W2_INV_PIX_0100,She has flour on her hands and dates in her apron.

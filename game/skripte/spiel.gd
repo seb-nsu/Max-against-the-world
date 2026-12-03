@@ -197,8 +197,33 @@ func zum_hauptmenue() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.location.reload()")
 		return
-	OS.set_restart_on_exit(true, OS.get_cmdline_args())
+	OS.set_restart_on_exit(true, neustart_argumente())
 	get_tree().quit()
+
+
+## R5-P-07 (Sebastian, 03.12.2026: Möglichkeit b): `OS.get_cmdline_args()` enthält die Startoptionen der
+## Engine nicht (Grafik- und Audiotreiber) und auch nicht die eigenen Argumente nach `--`. Ohne sie lief
+## der Neustart mit anderen Treibern als der Start (etwa Vulkan statt opengl3). Darum hier mitgeben, was
+## gerade wirklich läuft.
+static func neustart_argumente() -> PackedStringArray:
+	var args := OS.get_cmdline_args()
+	var treiber := {
+		"--rendering-driver": RenderingServer.get_current_rendering_driver_name(),
+		"--rendering-method": RenderingServer.get_current_rendering_method(),
+		"--audio-driver": AudioServer.get_driver_name(),
+		"--display-driver": DisplayServer.get_name(),
+	}
+	for schalter: String in treiber:
+		var wert: String = treiber[schalter]
+		if wert.is_empty() or schalter in args:
+			continue
+		args.append(schalter)
+		args.append(wert)
+	var eigene := OS.get_cmdline_user_args()
+	if not eigene.is_empty():
+		args.append("--")
+		args.append_array(eigene)
+	return args
 
 
 #endregion

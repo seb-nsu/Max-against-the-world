@@ -131,6 +131,12 @@ func _hauptmenue(spiel, einst) -> void:
 	pruefe(menue != null and menue.scene_file_path == HAUPTMENUE, "Hauptmenü ist die Szene")
 	pruefe(menue.hinweis_offen(), "Epilepsie-Hinweis beim ersten Start")
 	pruefe(not spiel.hud.visible, "HUD im Menü aus")
+	var neu: PackedStringArray = spiel.neustart_argumente()
+	var rd := neu.find("--rendering-driver")
+	var ad := neu.find("--audio-driver")
+	pruefe(rd >= 0 and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
+		and ad >= 0 and neu[ad + 1] == AudioServer.get_driver_name(),
+		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu])
 	menue._hinweis_schliessen()
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
 	var gesperrt := false

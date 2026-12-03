@@ -57,7 +57,7 @@ TEXTE = {
                    "My shelf has never managed more, take it from me. ~ The fish oil that stinks stands just right of the potion, quite near. "
                    "The two giants are twins, filled up to the brim. And the ends of the shelf never hold what you're after, I fear. "
                    "That's all of my rhymes, so don't shed a tear."),
-        "zeugnis_titel": "Report  ·  Moderwort, Year 1",
+        "zeugnis_titel": "Report  ·  Mouldword, Year 1",
         "zeugnis_zeilen": [("Herbology", "6", "Broom flying", "5"), ("Potions", "6", "Transfiguration", "4"),
                            ("Malice", "3", "Punctuality", "1"), ("Sneezing", "1", "Participation", "5"),
                            ("Curses", "4", "Conduct", "1*")],
