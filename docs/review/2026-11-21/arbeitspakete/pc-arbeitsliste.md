@@ -50,6 +50,11 @@ Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 | 17 | AP-13 | Pack-Fenster (Dosenöffner, vier Welt-2-Teile), Hebel-Minispiel, Rede-Ringen, Flusskarte | Gemini | 8 Bilder ≈ 0,50 $ |
 | 18 | AP-13 | Abstellkammer: drei Besen, Schild; Tavernenschild, Aufsteller; ein Kessel; Portalgerät in der Halterung; Werkbank-Varianten | Gemini (im selben Chat aus dem Grundbild) | 8 Bilder ≈ 0,50 $ |
 | 19 | AP-14 | Nahansichten-Schrift (R5-W1-06, R5-W2-38): Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S, in jeder Größe (Probe 3.12.). In `tools/nahansichten_*_schrift.py` auf `nunito-extrabold.ttf` umstellen, Größen prüfen, alle Nahansichten DE/EN neu erzeugen (Quellbilder liegen auf E:). Englisches Zeugnis (R5-W1-45, ok von Sebastian) kommt aus dem Text-PR des anderen Threads. | Python auf dem PC | 0 |
+| 20 | Welt 4 | Gänge über die Bibliothek: Kommissar (zur Küche, führt die Hyäne ab), Sitcom-Vater (durch die Tür), Wonder-Wilma, Dr. Werbepause (flieht), Sicherheitsmann (ein Schritt seitwärts), Zombie-Tanz und Schieben; Käsemann aus Max' Clip (0) | Meshy-Clips, Lauf-Rig | 7 × 3 = 21 Credits |
+| 21 | Welt 4 | Haltungsvorlagen für große Gesten (Swift-Clips, etwa 10: Gerd, Sitcom-Familie, FBI-Agent, Wilma, Zappmann) und Werbepauses Ausrutscher (Text zu Bewegung) | Meshy | 10 × 3 + 13 = 43 Credits |
+| 22 | Welt 4 | Reserve für zwei eigene Modelle, falls ein Bibliotheks-Skelett nicht passt | Meshy | 2 × 20 = 40 Credits |
+| 23 | Finale | Oma geht (Dachboden betreten, zur Treppe), Mutter kommt herein; Modell 08/15 nutzt den Hausmeister-Gang aus Zeile 8. Erst wenn die Spiel-Sprites von Oma und Mutter da sind (AP-13/Finale-Grafik) | Meshy-Clips, Lauf-Rig | 2 × 3 = 6 Credits |
+| 24 | Welt 2 | Leonidas hat keinen Gang: sein Schritt zurück vor dem Wurf (R5-AN-68, `_wurfbahn_frei`) bleibt heute stehen | Meshy-Clip, Lauf-Rig | 3 Credits |
 
 Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der Freigabe.
 
@@ -76,3 +81,17 @@ Annahme: bis zu zwei Versuche je Bild oder Clip (Lessons: Schätzung mit Bandbre
 | Gemini AP-09, AP-13, AP-14 | 4 + 16 + etwa 4 Bilder | 1,70 $, mit Wiederholung bis etwa 3,40 $ | 3 $ | knapp |
 | Gemini AP-08, AP-10, AP-11 | 18 + 1 + 2 Bilder | 1,50 $, mit Wiederholung bis etwa 2,90 $ | keine | nein, Freigabe fehlt |
 | AP-15 bis AP-25, AP-02 Rest | Code, Text, Aseprite | 0 € | – | ja |
+
+### Meshy über alle Abschnitte (Sebastian 3.12., 10:20: „nimm alles was du von meshy brauchst in den prio 1 thread rein“)
+
+Geprüft: Shot-Liste (`docs/grafik/status-alle-shots.md`), Grafikpläne Prolog/Finale und Welt 1 bis 4, Arbeitspakete,
+alle Figuren ohne Gang gegen die Stellen im Code, an denen sie laufen.
+
+| Posten | Grundbedarf | mit Wiederholung/Reserve | Freigabe |
+| --- | --- | --- | --- |
+| AP-06 Vierbeiner (Zeilen 1–4) | 56–78 | bis 155 | 180, gedeckt |
+| AP-07 Menschen (Zeilen 5–9) | 21–46 | bis 90 | 150, gedeckt |
+| Welt 4 (Zeilen 20–22) | 64 | bis 170 (mit 40 Reserve) | keine |
+| Finale (Zeile 23) | 6 | bis 12 | keine |
+| Welt 2 Leonidas (Zeile 24) | 3 | bis 6 | keine |
+| Prolog, Welt 1, Welt 3, Zwischenspiele | 0 (alle Gänge vorhanden) | – | – |
