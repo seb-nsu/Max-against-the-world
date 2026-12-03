@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #54) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 (Entscheidung Sebastian) |
@@ -44,7 +44,7 @@ An sechs Stellen steht die Lösung im Auswahlmenü, an vier davon in Lösungsrei
 1. Je Rätsel einen Umbau-Vorschlag (Reihenfolge mischen, Fehlversuche mit eigener Zeile, Schritte erzwingen) als Liste an Sebastian.
 2. Nach Entscheidung umsetzen, `docs/raetsel/` zuerst, dann Code.
 
-## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **Entscheidung nach Empfehlung (Sebastian, 02.12.: „setze nach deinen Empfehlungen um“): mischen.**
   `Spiel.auswahl_gemischt()` zeigt die Einträge je Sitzung fest gemischt, nie in Lösungsreihenfolge, „Doch nicht“

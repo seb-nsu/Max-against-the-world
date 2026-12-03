@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
 | **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
@@ -78,7 +78,7 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
 Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
 
-## Umsetzung Teil 2 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **Zeigertext mit Gegenstand (GD-P-02, R5-W1-35):** Popochius „Use A with B“ zeigt jetzt beide Namen übersetzt
   als „A » B“ (`hover_text_custom.gd`, ohne neuen Text). Der ganze Satz braucht einen Texteintrag (offen).

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #54) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |
@@ -78,7 +78,7 @@ Zeilen, die nicht zum Stand passen (M-10), und Ablehnungszeilen aus dem Ersatzpo
 2. Zurufe: nicht stapeln, keinen Klick schlucken (R5-P-08, R5-W2-21).
 3. Prüfung in `pruefen.py`: Rätselobjekte ohne eigene Ansehen-/Benutzen-Zeile melden (alle Welten, nicht nur Welt 3, WF-18).
 
-## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **Zurufe (R5-P-08, R5-W2-21):** Solange ein Zuruf läuft, zählt die Ruhe nicht weiter (keine Stapel). Ein Klick
   während eines Zurufs beendet ihn und geht an den Raum weiter (`dialog_overhead_custom.gd`); die zweite Hälfte

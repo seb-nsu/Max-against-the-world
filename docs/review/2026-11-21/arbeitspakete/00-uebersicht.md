@@ -64,17 +64,17 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 
 | Paket | Inhalt | Welle | Funde | kritisch | Kosten | Status |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | in Arbeit (Teil 1 im PR #52) |
+| [AP-15](AP-15-speichern-und-laden.md) | Speichern und Laden stellt den ganzen Zustand wieder her | 4 (vor allen weiteren Prio-2-Paketen) | 10 | **4** | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
+| [AP-16](AP-16-inventar-und-oberflaeche.md) | Inventarleiste blättern, Menüs und Oberfläche | 4 | 19 | **1** | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
 | [AP-17](AP-17-klickflaechen-und-laufbereiche.md) | Klickflächen und Laufbereiche | 4 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
 | [AP-18](AP-18-hilfe-pfote-und-notizbuch.md) | Hilfe-Pfote und Notizbuch kennen den Stand | 5 | 17 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | offen |
-| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | offen |
+| [AP-19](AP-19-zeilen-passend-zum-zustand.md) | Zeilen passend zum Zustand, Ersatzpool, Zurufe | 5 | 47 | 0 | 0 € | in Arbeit (Teil 1 im PR #54, Rest braucht Texte) |
+| [AP-20](AP-20-raetsel-fairness.md) | Rätsel: Lösung nicht im Menü, nichts löst sich von selbst | 5 (Entscheidung Sebastian) | 14 | 0 | 0 € | in Arbeit (Mischen im PR #54, Rest braucht Texte) |
 | [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen |
 | [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen |
-| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | offen |
-| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
-| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | offen |
+| [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | in Arbeit (Sicherheitsnetz im PR #54, Rest Entscheidungen) |
+| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
+| [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | in Arbeit (Teil 1 im PR #54) |
 
 ## Kosten
 

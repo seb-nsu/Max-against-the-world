@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #54) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | laufend |
@@ -45,7 +45,7 @@ Was die Arbeit selbst langsamer oder riskanter macht: Review am Nutzungslimit, S
 5. `docs/04-audio.md`: ACE-Step-Lizenz MIT (R5-EXT-04), Leitmotiv-Plan (R5-EXT-05), ElevenLabs-Grenze (R5-EXT-06); ACE-Step-Versuch mit zwei Stücken als eigenes späteres Paket.
 6. Vorschläge für `docs/quellen.md` aus Kapitel 12 übernehmen.
 
-## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **WF-09:** `CQ_FENSTER=aus` (siehe AP-24), Liesmich der Werkzeuge nachgetragen.
 - **WF-17:** Godot im Cache, Godot-Jobs übersprungen, wenn ein PR nur `docs/` oder `*.md` ändert (Job `aenderungen`).

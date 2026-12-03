@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
 | **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |
@@ -48,7 +48,7 @@ Die Tests sind grün, weil kein Test spielt: Zeiger, Hingehen, Menüs, Wartezeit
 4. Zeigerposition aus dem Ereignis statt vom Betriebssystem (WF-10), Zeigerraster unabhängig von eigener Zeit (WF-08).
 5. Prüfregeln (Längen, Klickflächen) für alle gebauten Abschnitte, Lessons-Widerspruch auflösen (WF-11, WF-18).
 
-## Umsetzung Teil 2 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **WF-10, Teil:** Die Inventarleiste liest die Zeigerlage aus dem Ereignis; `bildschirmfoto.gd` bewegt den echten
   Mauszeiger nicht mehr. Die Stellen in Popochius Raum und im Boden-Hotspot bleiben (Addon nicht ändern).

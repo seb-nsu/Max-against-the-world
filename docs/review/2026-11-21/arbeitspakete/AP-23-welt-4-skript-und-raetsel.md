@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #54) |
 | **Thread / PR** | – |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) |
@@ -66,7 +66,7 @@ Welt 4 ist als Entwurf tragfähig, braucht vor dem Bau aber Entscheidungen: zwei
 3. Textfunde R5-W4-18 bis -29 in derselben Runde.
 4. R5-W4-12 bis -17: nur nachsehen, ob PR #48 sie abschließt, und das hier vermerken.
 
-## Umsetzung Teil 1 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **Sicherheitsnetz (R5-W4-11, wirkt auf alle Welten):** Ein Rechtsklick bei offener Auswahl beendet das Gespräch,
   auch ohne „Tschüss“-Option; bei einer Auswahl ohne Gespräch bricht er ab wie „Doch nicht“

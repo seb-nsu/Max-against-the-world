@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR {PR}) |
+| **Status** | in Arbeit (Teil 1 im PR #52, Teil 2 im PR #54) |
 | **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (vor allen weiteren Prio-2-Paketen) |
@@ -63,7 +63,7 @@ Vier der acht kritischen Funde: Gegenstände fehlen nach dem Laden eines ältere
 Offen: R5-W1-44 (Waldemar nach dem Laden; `CQRaum.figuren_einrenken()` aus AP-04 stellt Figuren außerhalb des Raums an ihren Layout-Platz zurück, das dürfte es beheben, nicht nachgestellt), R5-W1-39 (Pixel-Zurufe nach dem Laden), R5-P-07 (Hauptmenü ohne
 Neustart); das Welt-3-Ende ist nur im Code und als Methodenprüfung getestet, nicht mit einem echten Stand.
 
-## Umsetzung Teil 2 (Nacht 03.12., PR {PR}, nur Software und Grafik)
+## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)
 
 - **Zurufe beim Laden (R5-W1-39):** `CQSaveLoad.daten_anwenden()` beendet einen laufenden Zuruf und setzt den
   Ruhe-Zeitgeber zurück (`Spiel.zurufe_zuruecksetzen`); die zweite Hälfte eines alten Zurufs kommt nicht mehr.
