@@ -27,7 +27,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-138 Shots, davon 112 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+138 Shots, davon 111 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -76,7 +76,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W4-F27 | Zappmann | im Spiel |
 | W4-F28 | Junger Zappmann | im Spiel |
 | W4-F29 | Wettkandidat | im Spiel |
-| W4-F30 | Max als Käsemann | offen |
+| W4-F30 | Max als Käsemann | im Spiel |
 | W4-P01 | Max Fernbedienung | offen |
 | W4-P02 | Max Lichtröhre | offen |
 | W4-P03 | Max Fabrik | offen |

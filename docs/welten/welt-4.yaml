@@ -673,6 +673,7 @@ weitere_schalter:
   - W4_ZOMBIES_START           # Zombies nach Rückspulen in Startposition (R5b)
   - W4_NACHRICHTEN             # Wert: gehörte Nachrichten an der Lichterkette (R7)
   - W4_LAKEN_GEWORFEN          # Fledermann hat das Bettlaken heruntergeworfen (R10b)
+  - W4_KAESEMANN_ABGELEGT      # Max hat den Comic-Kanal nach R10 verlassen und die Käsemaske abgelegt (Käsemann-Blatt aus)
   - W4_KAESE                   # Wert: Zustand des Fondue-Käses (normal, leuchtend, Wunderkäse)
   - W4_BANANE                  # Wert: Zustand der Bananenschale (frisch, faulig, Stinkbombe)
   - W4_ANSEHEN_KAESE_FABRIK    # Wert: Ansehen des normalen Käses in der Fabrik

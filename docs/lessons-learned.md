@@ -584,3 +584,6 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
   (AP-24, WF-05).
 - `alles_pruefen.py` zählt Warnungen aus `pruefen.py` als Fehler. Eine neue Prüfregel für ältere Abschnitte erst
   als Hinweis (`H`) einführen und mit `--hinweise` ansehen, sonst wird die CI rot (AP-24, WF-11).
+- Kostümvarianten einer Figur (Käsemann) lassen sich ohne neue Bögen als Überlagerung auf den fertigen Bildsatz legen
+  (`tools/grafik_w4/kaesemann.py`). Vorteil: Lauf, Gesten und Mund bleiben deckungsgleich. Nachteil: neue Posen des
+  Kostüms brauchen trotzdem einen eigenen Bogen.

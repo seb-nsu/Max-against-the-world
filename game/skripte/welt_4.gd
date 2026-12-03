@@ -432,6 +432,10 @@ func _bildvarianten(rid: String) -> void:
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
+	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
+	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
+	_variante("Max", "max_kaesemann" if rid in COMIC_KANAL and _g("R10")
+			and not Zustand.ist("W4_KAESEMANN_ABGELEGT") else "")
 	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) >= 3 and not _g("R13"):
 		_zappmann_sitzt(true)
 
@@ -1290,6 +1294,7 @@ func _einzelbilder() -> void:
 		"W4_FABR_PIX_0350"])
 	Zustand.loese("R10c")
 	Zustand.loese("R10")
+	_bildvarianten(_raum_id())   # jetzt Käsemann
 #endregion
 
 #region R11 Werbespot ##############################################################################
