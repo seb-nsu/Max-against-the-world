@@ -68,6 +68,13 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
   `skripte/reisetasche.gd`). Die Auslage behält ihre Reihenfolge, Gepacktes hinterlässt ein leeres Feld
   (`oberflaeche/reisetasche.gd`).
 
+- **Esc überspringt sofort (R5-P-15):** `Spiel._input` schließt beim Überspringen die stehende Sprechblase,
+  Erzählzeilen brechen ab.
+- **Zeigertext (R5-P-29):** weg, sobald eine Szene beginnt oder jemand spricht.
+- **Doppelklick auf „Verstanden“ (GD-P-01):** danach 0,6 s keine Klicks im Hauptmenü.
+- **Sprachwechsel (R5-P-02):** Haupt- und Pausemenü übersetzen ihre Knöpfe beim Zurückkommen aus den Optionen
+  neu (Schlüssel als Meta, `texte_auffrischen`). Test in `tests/menues.gd`.
+
 Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
 

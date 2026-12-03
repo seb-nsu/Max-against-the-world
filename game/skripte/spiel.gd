@@ -82,6 +82,15 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton \
 			or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
 		_ruhe = 0.0
+	# Esc überspringt sofort: die stehende Sprechblase schließen, statt auf den nächsten Klick zu
+	# warten (R5-P-15). Popochiu setzt cutscene_skipped und blendet über; die Zeile hielt bisher an.
+	if event.is_action_released("popochiu-skip") and in_szene > 0 and not testmodus:
+		_zeile_abbrechen.call_deferred()
+
+
+func _zeile_abbrechen() -> void:
+	if E.cutscene_skipped and is_instance_valid(C.player):
+		C.character_stopped_talking.emit(C.player)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -224,6 +233,7 @@ func blasen(zeile: String) -> Array[String]:
 func sagen(kuerzel: String, zeile: String) -> void:
 	if tr(zeile) == zeile:
 		push_error("Zeile %s fehlt in texte.csv" % zeile)
+	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
 	await CQGestenEinsatz.zeile(zeile)
@@ -358,7 +368,10 @@ func _erzaehlen(text: String) -> void:
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
-	await get_tree().create_timer(clampf(text.length() / 13.0, 1.6, 8.0)).timeout
+	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
+	while rest > 0.0 and not E.cutscene_skipped:   # Esc bricht ab (R5-P-15)
+		await get_tree().process_frame
+		rest -= get_process_delta_time()
 	if is_instance_valid(l):
 		var t2 := create_tween()
 		t2.tween_property(l, "modulate:a", 0.0, 0.2)
@@ -481,6 +494,7 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 ## Mit Esc überspringbar (Popochiu E.cutscene), Speichern wartet bis zum Ende.
 func szene(schritte: Array) -> void:
 	in_szene += 1
+	G.show_hover_text("")   # R5-P-29
 	if testmodus:
 		for s in schritte:
 			await s.call()

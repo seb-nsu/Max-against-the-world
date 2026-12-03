@@ -30,6 +30,7 @@ func _ready() -> void:
 	var p := S.panel(Vector2(220, 53), Vector2(200, 253))
 	_haupt.add_child(p)
 	var titel := S.label(tr("UI_MENUE_PAUSE"), 12)
+	titel.set_meta("schluessel", "UI_MENUE_PAUSE")
 	titel.position = Vector2(13, 5)
 	p.add_child(titel)
 	var liste := VBoxContainer.new()
@@ -46,6 +47,7 @@ func _ready() -> void:
 	]
 	for e in eintraege:
 		var k := S.knopf(tr(e[0]))
+		k.set_meta("schluessel", e[0])
 		k.pressed.connect(e[1])
 		liste.add_child(k)
 	_hauptmenue_knopf = liste.get_child(liste.get_child_count() - 1)
@@ -74,6 +76,7 @@ func _unter_schliessen() -> void:
 		_unter.queue_free()
 	_unter = null
 	_haupt.show()
+	preload("res://oberflaeche/hauptmenue.gd").texte_auffrischen(_haupt)   # Sprachwechsel (R5-P-02)
 	(_haupt.get_child(0).get_child(1).get_child(0) as Button).grab_focus.call_deferred()
 
 
