@@ -19,7 +19,7 @@ Szene beim ersten Betreten. Max und Pixel purzeln aus dem Wirbel in den Sand am 
 | W2\_NIL\_MAX\_0090 | Max | Okay. Ein Pharao, ein goldener Sack, und dann zurück aufs Sofa. Wie schwer kann das schon sein. | steht auf, Hände in die Bauchtasche |
 | W2\_NIL\_PIX\_0100 | Pixel | Genau das hast du in Schwurbelstein auch gesagt. Vor dem Troll. Und vor der Ziege. | geht voraus Richtung Steg |
 | W2\_NIL\_MAX\_0105 | Max | Die Ziege hat angefangen. Das sag ich jedem, der fragt. |  |
-| W2\_NIL\_NAR\_0110 | – | Im Wasser neben dem Steg hebt ein Krokodil den Kopf, sieht Pixel und senkt ihn langsam wieder. Sehr langsam. | Sobek-Verbeugung, Animation ohne Text |
+| W2\_NIL\_NAR\_0110 | – | Im Wasser neben dem Steg hebt ein Krokodil den Kopf, sieht Pixel und senkt ihn langsam wieder. // Sehr langsam. | Sobek-Verbeugung, Animation ohne Text |
 | W2\_NIL\_PIX\_0120 | Pixel | Siehst du? Es fängt schon an. Ich habe ein Gespür für so etwas. |  |
 
 ## 2. Nil-Delta: Rätsel 1, die Krokodil-Fähre
@@ -325,10 +325,10 @@ Der Hofkater zweifelt Pixels Gottstatus an. Pixel fordert ihn heraus: Wer mehr V
 | W2\_DUEL\_NAR\_0230 | – | Max kaut. Eine rosa Blase wächst, löst sich, steigt auf und schwebt leuchtend unter die Decke. | Effekt Kaugummi-Sonne |
 | W2\_DUEL\_HOF\_0240 | Hofkater | Eine kleine Sonne. Rosa. Sie schwebt. Ich … ich habe keine Sonne. | starrt nach oben |
 | W2\_DUEL\_MAX\_0250 | Max | Hier. Ein Spiegel und die Sonne, und schon hab ich eine antike Taschenlampe. | Brennspiegel benutzen im Thronsaal; nur wenn der Kaugummi schon weg ist |
-| W2\_DUEL\_NAR\_0260 | – | Ein Lichtstrahl schießt vom Spiegel über die Säulen und endet in einem weißen Blitz. Der Hofkater fällt vom Kissen. | Effekt Brennspiegel |
+| W2\_DUEL\_NAR\_0260 | – | Ein Lichtstrahl schießt vom Spiegel über die Säulen und endet in einem weißen Blitz. // Der Hofkater fällt vom Kissen. | Effekt Brennspiegel |
 | W2\_DUEL\_PIX\_0265 | Pixel | Der teurere Trick. Aber du hast den Kaugummi noch. Klug, für einen Menschen. | Effekt Brennspiegel, Kaugummi noch in der Tasche |
 | W2\_DUEL\_RAM\_0270 | Ramses | Ein Wunder! Oder ein Unfall! Oder … nein. Ein Wunder. Ich habe mich entschieden. Fast. | vom Thron |
-| W2\_DUEL\_NAR\_0280 | – | Schreiber, Fächerwedler, Diener und Sobek verneigen sich vor Pixel. Der Hofkater zählt nach. Dreimal. | Wunder zählt; Duell entschieden |
+| W2\_DUEL\_NAR\_0280 | – | Schreiber, Fächerwedler, Diener und Sobek verneigen sich vor Pixel. // Der Hofkater zählt nach. Dreimal. | Wunder zählt; Duell entschieden |
 | W2\_DUEL\_HOF\_0290 | Hofkater | Drei zu zwei. Ich gratuliere nicht, ich gehe. Das Kissen ist sowieso durchgelegen. | steht auf, Schwanz hoch |
 | W2\_DUEL\_PIX\_0300 | Pixel | Hat er eben gesagt, es sei durchgelegen? // Es ist nicht durchgelegen. Es ist perfekt, es hat genau die richtige Kuhle, und es ist meins. // Ich bin ein Gott. Götter liegen nicht durch. Sie liegen ein. | springt aufs Kissen; Hofkater zieht beleidigt ab |
 | W2\_DUEL\_MAX\_0310 | Max | Drei zu zwei. Der Grashalm hätte den Unterschied gemacht. |  |
@@ -747,7 +747,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | W2\_BUER\_MAX\_0390 | Max | Tinte vom Tintenfisch auf Papyrus vom Nil, und ich schreib mit dem Finger. Das klebt mehr als jeder Touchscreen. | Tintenfass auf Papyrus |
 | W2\_BUER\_MAX\_0400 | Max | Dasselbe Rundschreiben, bloß blauer und mit Fingerabdruck. Amtlich genug. | Rundschreiben (Tinte) im Inventar |
 | W2\_BUER\_MAX\_0410 | Max | Die Socke. Sie sortiert alles, und zwar sofort. | Sortierende Socke auf Formularberg |
-| W2\_BUER\_NAR\_0420 | – | Die Socke wirbelt durch den Berg. Rollen fliegen, Staub steigt, Beamter 1 wacht kurz auf und schläft wieder ein. // Oben liegt ein einzelnes Rundschreiben, fertig geschrieben, nie abgegeben. | Animation |
+| W2\_BUER\_NAR\_0420 | – | Die Socke wirbelt durch den Berg. // Rollen fliegen, Staub steigt, Beamter 1 wacht kurz auf und schläft wieder ein. // Oben liegt ein einzelnes Rundschreiben, fertig geschrieben, nie abgegeben. | Animation |
 | W2\_BUER\_MAX\_0430 | Max | „Rundschreiben: Startpass nur gegen Passierschein Vier-Strich-Ypsilon.“ Jemand hatte vor mir dieselbe Idee und dann wohl keinen Mut mehr. | Rundschreiben gefunden; Socke zurück ins Inventar |
 | W2\_BUER\_PIX\_0440 | Pixel | Diese Socke hat in zehn Sekunden erledigt, was dieses Amt in vierhundert Jahren nicht geschafft hat. // Ich bin beinahe stolz. Auf eine Socke. So tief bin ich gesunken. |  |
 | W2\_BUER\_MAX\_0450 | Max | Hier. Ein neues Rundschreiben, von oben. | Rundschreiben auf Beamter 1 oder Beamter 2 |
@@ -755,7 +755,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | W2\_BUER\_BE1\_0470 | Beamter 1 | Den gibt es nicht. | hellwach |
 | W2\_BUER\_BE2\_0480 | Beamter 2 | Den gibt es nicht! Aber wir müssen ihn verlangen! Wir müssen etwas verlangen, das es nicht gibt! Das ist … das ist das Ende! | Panik |
 | W2\_BUER\_BE1\_0490 | Beamter 1 | Stempel alles. Alles! Startpass, Bürgerschein, Passierschein. Damit er geht. Damit er nie wiederkommt. |  |
-| W2\_BUER\_NAR\_0500 | – | Beamter 2 stempelt. Tische, Rollen, die Bank, den Mann mit dem Bart. Dann Max' Formular. Dreimal. | Animation Stempel |
+| W2\_BUER\_NAR\_0500 | – | Beamter 2 stempelt. Tische, Rollen, die Bank, den Mann mit dem Bart. // Dann Max' Formular. Dreimal. | Animation Stempel |
 | W2\_BUER\_BE2\_0510 | Beamter 2 | Startpass. Bürgerschein. Passierschein Vier-Strich-Ypsilon, hiermit erfunden und sofort ungültig. Und jetzt geh. Bitte. | gibt Startpass; Rätsel 3 gelöst |
 | W2\_BUER\_MAX\_0520 | Max | Ein Startpass, eine Wachstafel mit Siegel. Ich bin jetzt offiziell Grieche und Sportler, beides zum ersten Mal. | Ansehen: Startpass im Inventar |
 | W2\_BUER\_MAX\_0525 | Max | Mein Name steht drauf, falsch geschrieben, aber mit Siegel. Jetzt ist der falsche Name amtlich. | Ansehen: Startpass im Inventar, zweites Mal |
@@ -848,7 +848,7 @@ Marktplatz neben dem Stadion. Cicero redet am Pult vor römischen Touristen, Tir
 | W2\_AGOR\_MAX\_0470 | Max | Okay. Netter Mann, sehr direkt. Ich glaub, der kann uns helfen. Bloß nicht mir. |  |
 | W2\_AGOR\_PIX\_0480 | Pixel | In dieser Tonne wohnt ein Mensch. Man riecht ihn, bevor man ihn sieht. // Ich gehe da jetzt hinein, und ich möchte betonen, dass ich es nicht gern tue. // Ich tue es, weil dieser Mann Dinge sagt, die ich unbedingt lernen möchte. | Spielfigur Pixel: Tonne benutzen |
 | W2\_AGOR\_PHI\_0490 | Philosoph | Eine Katze! Endlich jemand, der nichts will und nichts tut! Komm rein. Ich zeig dir, wie man Menschen beleidigt. Lektion eins: Augenkontakt. | Pixel in der Tonne |
-| W2\_AGOR\_NAR\_0500 | – | Aus der Tonne dringt Geschimpfe, dann Gelächter, dann Geschimpfe. Nach einer Weile kommt Pixel heraus, mit sehr hoch getragenem Kopf. | Animation, Zeitraffer |
+| W2\_AGOR\_NAR\_0500 | – | Aus der Tonne dringt Geschimpfe, dann Gelächter, dann Geschimpfe. // Nach einer Weile kommt Pixel heraus, mit sehr hoch getragenem Kopf. | Animation, Zeitraffer |
 | W2\_AGOR\_PIX\_0510 | Pixel | Ich habe zwei Dinge gelernt. // Erstens: „Du redest wie einer, der sich selbst zuhört, weil es sonst keiner tut.“ // Zweitens: „Deine Toga hat mehr Falten als dein Argument.“ Ich bin bereit für alles. | Konter 6 und 7 ins Notizbuch |
 | W2\_AGOR\_MAX\_0520 | Max | Ein Kater kommt aus einer Tonne und ist noch arroganter als vorher. Ich wusste nicht, dass das überhaupt geht. |  |
 | W2\_AGOR\_PHI\_0530 | Philosoph | Die Katze versteht mehr als du! Die Katze versteht mehr als Cicero! Und jetzt: aus der Sonne! | nach 0520 |
@@ -895,7 +895,7 @@ Nach Tag 1 hängt eine von Hermes' Sandalen oben auf der Säule mit dem Adler. D
 | W2\_SAND\_BRI\_0230 | Brian | Endlich. Hier, das Schild. Es gehört jetzt dir. Ich fahr ans Meer. Ruf nicht an. Es gibt kein Telefon, und das ist auch gut so. | hängt Max das Schild um, geht |
 | W2\_SAND\_MAX\_0240 | Max | Ein Holzschild: „Ich bin nicht der Messias.“ Und auf der Rückseite steht: „Doch.“ Brian hatte mal Humor. Irgendwann. | Ansehen: Brians Schild im Inventar |
 | W2\_SAND\_MAX\_0245 | Max | Vorne Nein, hinten Doch. Brian hat sich zwölf Jahre lang nicht entschieden. | Ansehen: Brians Schild im Inventar, zweites Mal |
-| W2\_SAND\_NAR\_0250 | – | Die Menge drängt heran: ein Krug, ein Hut, ein Sack Oliven. Und ein kleiner Feigensetzling im Topf, den ein Kind Max in die Hand drückt. | Geschenke; Feigensetzling ins Inventar |
+| W2\_SAND\_NAR\_0250 | – | Die Menge drängt heran: ein Krug, ein Hut, ein Sack Oliven. // Und ein kleiner Feigensetzling im Topf, den ein Kind Max in die Hand drückt. | Geschenke; Feigensetzling ins Inventar |
 | W2\_SAND\_MAX\_0260 | Max | Ein Feigensetzling im Topf mit zwei Blättern. In zwanzig Jahren ist das vielleicht mal ein Snack. | Ansehen: Feigensetzling; Sanduhr-Symbol im Inventar |
 | W2\_SAND\_MAX\_0265 | Max | Zwei Blätter. Ich hab noch mal gezählt, immer noch zwei. | Ansehen: Feigensetzling, zweites Mal; Sanduhr-Symbol im Inventar |
 | W2\_SAND\_PIX\_0270 | Pixel | Zwanzig Jahre, oder eine Fährfahrt. Du hast die Tafel doch gelesen. // Ich habe sogar gesehen, wie du sie gelesen hast. Du hast dabei die Lippen bewegt. | nach 0260; Hinweis |
@@ -983,11 +983,11 @@ Szene. Beginnt, sobald Startpass (3) und Hebel (5) vorhanden sind und Max die St
 | W2\_TAG1\_MAX\_0030 | Max | Das ist der Stadionlauf. Einmal geradeaus. |  |
 | W2\_TAG1\_LEO\_0040 | Leonidas | MARATHOOON! | von weit weg, falsche Richtung |
 | W2\_TAG1\_MAX\_0050 | Max | Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn. | mit Öl; Max läuft, Sandalen flattern |
-| W2\_TAG1\_NAR\_0060 | – | Max läuft. Die Schildkröte neben der Bahn läuft auch. Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn. | Animation Schildkröte |
+| W2\_TAG1\_NAR\_0060 | – | Max läuft. Die Schildkröte neben der Bahn läuft auch. // Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn. | Animation Schildkröte |
 | W2\_TAG1\_PIX\_0070 | Pixel | Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass so etwas unmöglich ist. // Der Philosoph hat Max nicht gekannt. | von der Tribüne |
-| W2\_TAG1\_NAR\_0080 | – | Max überquert die Ziellinie. Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora. | mit Öl; Max läuft stolz ein |
+| W2\_TAG1\_NAR\_0080 | – | Max überquert die Ziellinie. // Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora. | mit Öl; Max läuft stolz ein |
 | W2\_TAG1\_MAX\_0090 | Max | Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's. | mit Öl |
-| W2\_TAG1\_NAR\_0100 | – | Die Riemen reißen am Start. Die Sandalen heben ab, eine Richtung Agora, eine Richtung Sonne. Max steht barfuß im heißen Sand. | ohne Öl |
+| W2\_TAG1\_NAR\_0100 | – | Die Riemen reißen am Start. Die Sandalen heben ab, eine Richtung Agora, eine Richtung Sonne. // Max steht barfuß im heißen Sand. | ohne Öl |
 | W2\_TAG1\_MAX\_0110 | Max | Heiß. Heiß. Heiß. Heiß! | ohne Öl; rennt barfuß auf Zehenspitzen |
 | W2\_TAG1\_PIX\_0120 | Pixel | Er läuft genau so, wie ich damals über die heiße Herdplatte gelaufen bin. // Mit dem einen Unterschied, dass ich aus der Erfahrung etwas gelernt habe. | ohne Öl |
 | W2\_TAG1\_MAX\_0130 | Max | Letzter, hinter der Schildkröte. Aber ich bin im Ziel, und das zählt. Sagt Ramses. Hoffentlich. | ohne Öl |
@@ -1024,14 +1024,14 @@ Max legt Gegenstände aus dem Inventar als Gegengewichte in den Korb und stellt 
 | W2\_HEBL\_PIX\_0200 | Pixel | Ich bin kein Gewicht, ich bin ein Gott. // Aber wenn es denn sein muss, dann bin ich eben ein sehr schweres und sehr beleidigtes Gewicht. // Und niemand erwähnt jemals wieder den Umzugskarton. | nach 0190 |
 | W2\_HEBL\_NAR\_0210 | – | Der Hebel klappt müde hoch. Max rutscht einen Meter und landet in der Sandgrube. | zu leicht |
 | W2\_HEBL\_MAX\_0220 | Max | Ich lieg in der Sandgrube, direkt vor dem Hebel. Das war kein Sprung, das war Umfallen mit Anlauf. | zu leicht |
-| W2\_HEBL\_NAR\_0230 | – | Der Hebel schnellt hoch. Max fliegt über die Ränge, über die Olivenbäume, und landet mit einem Platsch im Fluss. Der Fährmann treibt vorbei. | zu schwer, erste Variante |
+| W2\_HEBL\_NAR\_0230 | – | Der Hebel schnellt hoch. // Max fliegt über die Ränge, über die Olivenbäume, und landet mit einem Platsch im Fluss. // Der Fährmann treibt vorbei. | zu schwer, erste Variante |
 | W2\_HEBL\_MAX\_0240 | Max | Ich bin im Fluss gelandet und komplett nass. Der Fährmann hat gewinkt. Glaub ich. | zu schwer, Variante Fluss |
-| W2\_HEBL\_NAR\_0250 | – | Max fliegt über die Mauer, über den Markt und landet mitten auf dem Rednerpult. Cicero redet weiter. | zu schwer, Variante Agora |
+| W2\_HEBL\_NAR\_0250 | – | Max fliegt über die Mauer, über den Markt und landet mitten auf dem Rednerpult. // Cicero redet weiter. | zu schwer, Variante Agora |
 | W2\_HEBL\_CIC\_0260 | Cicero | … wie dieser junge Mann beweist, der soeben vom Himmel fiel: Das Schicksal unterbricht den Redner, aber niemals die Rede. | zu schwer, Variante Agora |
 | W2\_HEBL\_RAM\_0270 | Ramses | Zweimal daneben. Ich könnte großzügig werten. Soll ich? Ich soll. Oder du versuchst es noch mal. Beides. Eins davon. | nach zwei Fehlversuchen |
 | W2\_HEBL\_MAX\_0280 | Max | Großzügig klingt gut. Nehm ich. | Option: großzügig werten lassen |
 | W2\_HEBL\_MAX\_0290 | Max | Noch mal. Der Winkel war fast richtig. | Option: weiter versuchen |
-| W2\_HEBL\_NAR\_0300 | – | Der Hebel schnellt hoch. Max fliegt in einem sauberen Bogen über die Sandgrube und landet hinter der Markierung. Auf den Füßen. Fast. | richtiges Gewicht |
+| W2\_HEBL\_NAR\_0300 | – | Der Hebel schnellt hoch. // Max fliegt in einem sauberen Bogen über die Sandgrube und landet hinter der Markierung. // Auf den Füßen. Fast. | richtiges Gewicht |
 | W2\_HEBL\_ARC\_0310 | Archimedes | HEUREKA! Also: Gut gemacht. Das sage ich sonst nur zu mir selbst. | Sieg im Hebel |
 | W2\_HEBL\_RAM\_0320 | Ramses | Weit! Sehr weit! Mein Volk … sieht interessiert aus. Fast. Tag eins ist vorbei. Morgen das Finale. Oder übermorgen. Morgen. | Tag 1 beendet |
 | W2\_HEBL\_LEO\_0330 | Leonidas | ICH WÄRE WEITER GESPRUNGEN! WENN ICH DA GEWESEN WÄRE! ICH WAR IN SYRAKUS! | zurück, außer Atem |
@@ -1130,7 +1130,7 @@ Szenen. Der Finaltag beginnt, sobald Diskus oder Ersatz (7), Konter (9) und Grab
 | W2\_FINA\_RAM\_0010 | Ramses | Das Finale! Speer, Diskus, Ringen! In dieser Reihenfolge! Oder in einer anderen! In dieser! | Tribüne |
 | W2\_FINA\_MAX\_0020 | Max | Ein Speer, lang, spitz und schwer. Ich hab noch nie was geworfen, das länger war als ich. | nimmt den Speer |
 | W2\_FINA\_FAW\_0030 | Fächerwedler | Gleichmäßig! Links, rechts, links, rechts! Für die Feigen! | bestochen; wedeln im Takt |
-| W2\_FINA\_NAR\_0040 | – | Max wirft. Der Speer steigt, der Wind trägt ihn. Er spießt unterwegs Leonidas' Mittagsteller auf und bleibt genau im Olivenkranz stecken. | bestochen |
+| W2\_FINA\_NAR\_0040 | – | Max wirft. Der Speer steigt, der Wind trägt ihn. // Er spießt unterwegs Leonidas' Mittagsteller auf und bleibt genau im Olivenkranz stecken. | bestochen |
 | W2\_FINA\_LEO\_0050 | Leonidas | MEIN EINTOPF! | in jedem Fall |
 | W2\_FINA\_MAX\_0060 | Max | Mitten im Kranz. Mit Beilage. | bestochen |
 | W2\_FINA\_NAR\_0070 | – | Max wirft. Der Wind dreht, dreht wieder, der Speer spießt Leonidas' Teller auf und verschwindet im Kampfrichterzelt. // Das Zelt sackt zusammen. | nicht bestochen |
@@ -1138,7 +1138,7 @@ Szenen. Der Finaltag beginnt, sobald Diskus oder Ersatz (7), Konter (9) und Grab
 | W2\_FINA\_PIX\_0090 | Pixel | Du hast das Mittagessen eines Spartaners aufgespießt. // Das ist die mutigste Tat deines bisherigen Lebens, und sie war ein Versehen. Ich finde, das passt zu dir. | nach dem Speer |
 | W2\_FINA\_RAM\_0100 | Ramses | Gezählt! Irgendwie! Weiter zum Diskus! | nach dem Speer |
 | W2\_FINA\_MAX\_0110 | Max | Erst mal ein paar Probewürfe, zum Warmwerden. Was soll schon passieren. | Diskus-Szene beginnt |
-| W2\_FINA\_NAR\_0120 | – | Wurf eins: Der Teller segelt über den Fluss. In der Ferne fällt der Sphinx die Nase ab. Wurf zwei: Über die Agora. // Die Marmorfrau verliert beide Arme. Wurf drei: Der Glockenturm hinten neigt sich. Und bleibt so. | Gag-Folge, drei Schnitte; geworfen wird Leonidas' Mittagsteller vom Speer |
+| W2\_FINA\_NAR\_0120 | – | Wurf eins: Der Teller segelt über den Fluss. // In der Ferne fällt der Sphinx die Nase ab. Wurf zwei: Über die Agora. // Die Marmorfrau verliert beide Arme. // Wurf drei: Der Glockenturm hinten neigt sich. Und bleibt so. | Gag-Folge, drei Schnitte; geworfen wird Leonidas' Mittagsteller vom Speer |
 | W2\_FINA\_MAX\_0130 | Max | Das wird noch Probleme machen. Ich hab's ja gesagt. | nach 0120 |
 | W2\_FINA\_PIX\_0140 | Pixel | Drei Würfe, drei Wahrzeichen. Die Menschheit wird Jahrtausende brauchen, um das zu erklären. // Ich sage nichts dazu. Ich war nicht dabei, ich habe nichts gesehen, und ich kenne dich nicht. |  |
 | W2\_FINA\_MAX\_0150 | Max | Und jetzt der echte Wurf. Womit werf ich? | Auswahl Wurfgegenstand |
@@ -1176,7 +1176,7 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | W2\_RING\_MAX\_0210 | Max | Drei Stunden. Mein Bein ist eingeschlafen und hat geträumt. Noch mal. | nach dem Zeitraffer |
 | W2\_RING\_RAM\_0220 | Ramses | Zweimal eingeschlafen. Ich könnte großzügig werten, bevor er die vierte Rede anfängt. Soll ich? Ich soll. Oder du machst weiter. | nach zwei Fehlversuchen |
 | W2\_RING\_MAX\_0225 | Max | Noch mal. Cicero redet viel, aber irgendwann muss er Luft holen. | Option: weiter versuchen, im Rede-Ringen statt W2\_HEBL\_MAX\_0290 |
-| W2\_RING\_NAR\_0230 | – | Cicero steht mit dem Rücken an der Mauer, dann auf der Mauer, dann dahinter. Er redet noch, aber außerhalb der Grube. | fünfter Treffer |
+| W2\_RING\_NAR\_0230 | – | Cicero steht mit dem Rücken an der Mauer, dann auf der Mauer, dann dahinter. // Er redet noch, aber außerhalb der Grube. | fünfter Treffer |
 | W2\_RING\_CIC\_0240 | Cicero | Ich bin … außerhalb. Ich habe verloren. Ich werde eine Rede darüber halten, eine lange. Nicht hier. Ich verspreche es. Hier nicht. | Sieg |
 | W2\_RING\_MAX\_0250 | Max | Ich hab gerade gegen den berühmtesten Redner der Welt gewonnen. Mit Sätzen aus einer Tonne. |  |
 | W2\_RING\_PIX\_0260 | Pixel | Zwei dieser Sätze stammen von mir. Rechnerisch habe also ich gewonnen. // Du warst die Stimme, und ich war der Inhalt. So ist es bei uns beiden ja meistens. |  |
@@ -1217,10 +1217,10 @@ Ramses' Volk ist unbeeindruckt und will Brot und Spiele. Die Parade findet in Ol
 | W2\_PARA\_RAM\_0190 | Ramses | Essig. Du gibst mir Essig. Zu einer Parade. Das ist … ich weiß nicht, was das ist. Doch: falsch. | Essig auf Ramses |
 | W2\_PARA\_RAM\_0200 | Ramses | Traubensaft. Den hab ich selbst, zwei Krüge. Ich trinke ihn nicht, niemand trinkt ihn. Er ist einfach da. | Traubensaft auf Ramses |
 | W2\_PARA\_PIX\_0210 | Pixel | Er will Wein, er hat Saft, und in der Werkstatt steht Essig. Du musst nur in die richtige Richtung fahren. // Du hast die Sanduhr gesehen. Ich habe gesehen, wie du sie gesehen hast. | Hinweis nach 0190 oder 0200 |
-| W2\_PARA\_NAR\_0220 | – | Hermes rennt, das Volk strömt, der Spiegel wirft Mittagslicht über das Stadion. // Cicero hält eine kurze Rede, und dann schwebt Pixel auf seinem Kissen über die Laufbahn. Alle verneigen sich. Auch die Ägypter. | Parade läuft |
+| W2\_PARA\_NAR\_0220 | – | Hermes rennt, das Volk strömt, der Spiegel wirft Mittagslicht über das Stadion. // Cicero hält eine kurze Rede, und dann schwebt Pixel auf seinem Kissen über die Laufbahn. // Alle verneigen sich. Auch die Ägypter. | Parade läuft |
 | W2\_PARA\_VOL\_0230 | Ägypter | Ein Gott! Ein Katzengott! Und Wein! Und … Brot? Egal! Wein! | Volk jubelt |
 | W2\_PARA\_MAX\_0240 | Max | Und zum Schluss: drei Prozent Akku. Taschenlampe an. | Handy benutzen während der Parade; nur wenn noch vorhanden |
-| W2\_PARA\_NAR\_0250 | – | Ein weißer Lichtkegel streift über die Ränge. Das Handy piept einmal und wird schwarz. Die Menge hält den Atem an. | Handy verbraucht |
+| W2\_PARA\_NAR\_0250 | – | Ein weißer Lichtkegel streift über die Ränge. // Das Handy piept einmal und wird schwarz. Die Menge hält den Atem an. | Handy verbraucht |
 | W2\_PARA\_PIX\_0260 | Pixel | Du hast alle drei Wunderdinge behalten, bis ganz zum Schluss. // Das ist Faulheit. Sie hat sich diesmal gelohnt. // Gut gemacht. Ich sage es leise, damit es niemand hört. | Bonus-Gag: Handy, Kaugummi und Kugelschreiber noch vorhanden |
 | W2\_PARA\_RAM\_0270 | Ramses | Mein Volk jubelt. Mir! Also dem Kater. Also dir. Egal. Hier ist der Goldene Sack Pharaonenkorn. // Ich habe mich entschieden. Zum ersten Mal. Es fühlt sich … gut an. Glaube ich. | übergibt den Sack; Ziel der Welt |
 | W2\_PARA\_MAX\_0280 | Max | Ein goldener Sack, schwer und weich, mit Siegel. Der zweite von vier. Und ich hab dafür Sport gemacht. Mehr als im ganzen letzten Jahr. | Ansehen: Goldener Sack Pharaonenkorn |
