@@ -19,6 +19,10 @@ Prompts, Bildern und Vorlagen als Basis: Werbeblock (PF-G10, Prompts in
 Syrakus, Startbüro: weich ohne Konturen wie Nil-Delta; zuerst `tools/angleichen.py`-Weg, sonst Gemini),
 AP-13-Platzhalter. Das Gemini-Werkzeug läuft nur über den PC.
 
+**Freigabe (Sebastian, 3.12. 08:46, wörtlich): „Freigabe AP-07 mit 150 Credits und Gemini-API Bilder für AP-08 bis
+AP-14 bis 9 $“.** AP-07: Meldung bei 105 Credits. Gemini: 9 $ gesamt für AP-08 bis AP-14 (schließt die 3 $ von
+08:17 ein), Meldung bei 6,30 $.
+
 Stückpreise: Meshy-Clip auf vorhandenes Rig 3 Credits, Bewegung nach Text 13 Credits, neues Rig etwa 20
 Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 
