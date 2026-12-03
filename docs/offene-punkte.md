@@ -195,6 +195,18 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 | W4-G6 | Gepard als Probelauf für alle Tiere: erst wenn der Sprint im Raum passt, die übrigen fünf Tierarten | Claude nach dem Figurenblatt | `grafik/status-alle-shots.md` |
 | W4-G7 | Comic-Shader für Max, Pixel und Käsemann im Comic-Kanal (Kontur und Rasterpunkte) gibt es noch nicht | Claude beim Einbau | `game/` |
 
+## UX-Review (27. November 2026)
+
+Aus der Durchsicht aller Repositories (Rolle UI/UX-Designer und Anwender). Ziel: Spielen ohne Installation, einfacher Einstieg. Sebastian hat diese Punkte an das Projekt übergeben.
+
+| Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
+| --- | --- | --- | --- |
+| U1 | Der Web-Build läuft unter https://seb-nsu.github.io/Max-against-the-world/, steht aber nur in `game/README.md`. Wer das Repository öffnet, findet ihn nicht | Claude: Link „Im Browser spielen“ in die erste Zeile der Haupt-README (wie bei Bitschmiede) | `README.md` |
+| U2 | Name uneinheitlich: Repository „Max against the world“, Titel „Couch Quest – Max against the worlds“ (mit „s“) | Sebastian entscheidet die Schreibweise; danach README, `project.godot` und Pages-Titel angleichen | `01-konzept.md` |
+| U3 | Die Haupt-README richtet sich nur an Autoren (Welt-Tabellen, Skripte); Spieler und Tester finden keine Steuerung | Claude: Abschnitt „Spielen“ mit der Steuerung aus `game/README.md` (Maus, Gamepad) in die Haupt-README | `README.md`, `05-spielsysteme.md` (UI) |
+| U4 | F5 ist im Godot-Editor „Starten“ und im Spiel „Schnellspeichern“; für Tester verwirrend | Sebastian entscheidet: andere Tasten (z. B. F6/F7) oder Hinweis im Pausemenü | `05-spielsysteme.md` (Speichern) |
+| U5 | Die Steuerung ist reich (Rechtsklick, Doppelklick, Pixel ziehen, Tab, Shift). Ein kurzes Einblenden beim ersten Spielen fehlt; bisher steht sie nur in der README | Claude: Hinweis-Overlay beim ersten Start im Prolog, abschaltbar, mit Gamepad-Variante; im Zusammenhang mit P9 (Hinweissystem) testen | `05-spielsysteme.md` (Hinweissystem, UI) |
+
 ## Automatisierung
 
 Alle sechzehn Ideen sind in `03-produktion.md` (Abschnitt Automatisierung) mit Nutzen, Aufwand und Stufe beschrieben. Hier stehen nur die, an denen noch etwas offen ist. Erledigt und deshalb gestrichen: A13 (`tools/pruefen.py`), A14 (`tools/spieldaten.py`) und A16 (`game/tests/bildschirm_vergleich.gd`). Die Dokument-Prüfung deckt auch den Dokument-Teil von A2 ab.
