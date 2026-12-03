@@ -2842,7 +2842,7 @@ W1_HINT_PIX_0220,"In der Taverne gibt es etwas Klebriges. Es blubbert, und ich t
 W1_HINT_PIX_0230,"Schmier Käse auf den Löffel. Ich bin ein Kater, kein Lösungsbuch.","Smear cheese on the spoon. I am a tomcat, not a walkthrough."
 W1_HINT_PIX_0310,"Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start.","The troll wants three goats, and we have none. That is, if I may say so, a poor start."
 W1_HINT_PIX_0315,"Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz.","The troll wants three goats, and we no longer have zero. I'm almost proud."
-W1_HINT_PIX_0315_2,"Zähl trotzdem nach. Drei ist mehr, als hier herumsteht.",Count anyway. Three is more than what's standing around here.
+W1_HINT_PIX_0315_2,Zähl trotzdem nach. Ich komme auf weniger als drei.,Count anyway. I make it fewer than three.
 W1_HINT_PIX_0320,"Eine Ziege frisst gerade beim Schmied, eine zweite kann man am Dorfbrett bestellen. Die dritte … bitte nicht.","One goat is eating at the blacksmith's, a second one can be ordered at the village board. The third … please no."
 W1_HINT_PIX_0330,Hol die Schmiede-Ziege.,Fetch the forge goat. Order the second with the form from the village board and give me the goatskin rug from the tavern.
 W1_HINT_PIX_0330_2,Bestell die zweite mit dem Zettel am Dorfbrett und gib mir den Ziegenfell-Vorleger aus der Taverne. Ich hasse alles daran.,I hate everything about this.
@@ -2864,6 +2864,8 @@ W1_HINT_PIX_0520,"Gollos Münze gehört in den Brunnen. Und dann wünsch dir nic
 W1_HINT_PIX_0530,"Münze rein, „etwas, das hoch hinaus will“ wünschen. Nicht Pizza. Ich sage das unter Schmerzen.","Coin in, wish for ""something that wants to go far"". Not pizza. I say that in pain."
 W1_HINT_PIX_0611,"Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet.","Alwin wants egg, milk and a glow mushroom, so a pancake that glows."
 W1_HINT_PIX_0611_2,"Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch.","Ingredients have to be gathered. They do not come by themselves, I know that from the tuna."
+W1_HINT_PIX_0614,"Alwin will einen Pfannkuchen, der leuchtet. Was hineingehört, weiß nur er.",Alwin wants a pancake that glows. Only he knows what goes into it.
+W1_HINT_PIX_0614_2,"Frag ihn. Zauberer reden gern über Rezepte, fast so gern wie über sich.","Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0621,"Das Ei hat Berta in der Taverne, und die gibt es nicht her. Frag mich, was sie sagt. Pilz im Zauberwald, Milch bei Tieren mit Glöckchen.","Berta in the tavern has the egg, and she won't give it up. Ask me what she says. Mushroom in the enchanted forest, milk from animals with bells."
 W1_HINT_PIX_0631,"Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. Dann Krug aus der Schmiede, Ziege melken, alles in den Kessel.","Berta flees from bad music, so play her something on the lute. Then the jug from the forge, milk the goat, everything into the cauldron."
 W1_HINT_PIX_0612,"Sechs Flaschen, ein Zettel. Lies den Zettel. Zweimal.","Six bottles, one note. Read the note. Twice."
@@ -2872,7 +2874,7 @@ W1_HINT_PIX_0622,"Nicht am Rand. Nicht die Großen, die sind Zwillinge. Und das 
 W1_HINT_PIX_0632,"Flasche drei. Die dritte von links. Ich hätte vier gesagt, und ich hätte gelogen. Nimm drei.","Bottle three. The third from the left. I would have said four, and I would have been lying. Take three."
 W1_HINT_PIX_0710,"Die Rosen öffnen sich nur bei Gesang. Du singst nicht, und ich singe nicht öffentlich.","The roses only open for singing. You do not sing, and I do not sing in public."
 W1_HINT_PIX_0710_2,Wer singt hier also heimlich?,So who sings around here in secret?
-W1_HINT_PIX_0720,Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Mit der Socke in der Hand.,There is music under the bridge. The troll does not just listen to it. Ask him. With the sock in your hand.
+W1_HINT_PIX_0720,Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Und hab die Socke dabei.,There is music under the bridge. The troll does not just listen to it. Ask him. And have the sock on you.
 W1_HINT_PIX_0730,"Rede mit Waldemar übers Singen, folg ihm in den Wald, halt die Socke in die Pollen. Und versprich ihm den Abspann, das kostet dich nichts.","Talk to Waldemar about singing, follow him into the forest, hold the sock into the pollen. And promise him the end credits, it costs you nothing."
 W1_HINT_PIX_0810,Eine Bohne wächst nicht in der Tasche. Sie braucht Erde. Da ist ein Fleck Erde neben dem Brunnen. Zufall? Nein.,A bean will not grow in your pocket. It needs soil. There is a patch of soil next to the well. Coincidence? No.
 W1_HINT_PIX_0820,"Pflanzen und gießen. Zum Gießen braucht es den Eimer vom Brunnen. Mit Wasser drin, wenn man ihn hineinhält.","Plant and water. To water it you need the bucket from the well. With water in it, if you dip it in."
@@ -2900,6 +2902,12 @@ W1_HINT_PIX_1320,"Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. 
 W1_HINT_PIX_1330,"Socke auf Moderwort, Kochlöffel auf Moderwort, dann sprich ihn mit dem Spitznamen an. Und sieh dabei nicht mich an.","Sock on Mouldword, wooden spoon on Mouldword, then call him by his pet name. And do not look at me while you do it."
 W1_HINT_PIX_0010,"Gerade ist nichts offen. Geh irgendwohin, wo du noch nicht warst,","Nothing is open right now. Go somewhere you have not been yet,"
 W1_HINT_PIX_0010_2,"oder dorthin, wo es etwas zu essen gibt. Beides zählt, aber das Zweite zählt mehr.","or somewhere there is something to eat. Both count, but the second counts more."
+W1_HINT_PIX_0020,Wir sind hier fremd. Fremde fragen im Märchen immer zuerst in der Taverne.,"We're strangers here. In fairy tales, strangers always ask at the tavern first."
+W1_HINT_PIX_0020_2,Außerdem riecht es da nach Essen.,"Also, it smells of food in there."
+W1_HINT_PIX_0030,"Die Brücke ist frei. Dahinter fängt der Zauberwald an. Ich gehe da nicht gern rein, aber du hast ja mich.","The bridge is clear. The enchanted forest starts beyond it. I don't like going in there, but you've got me."
+W1_HINT_PIX_0040,"Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Kletter.","The beanstalk reaches the clouds. There's a castle up there, and princesses live in castles. Climb."
+W1_HINT_PIX_0050,"Hinter dem Zauberwald klopft und flucht es. Goblins. Goblins haben immer ein Problem, bei dem man ihnen helfen soll.",Something is knocking and swearing beyond the forest. Goblins. Goblins always have a problem someone is supposed to help with.
+W1_HINT_PIX_0060,"Das Bergwerk hat einen Hinterausgang, und der führt natürlich direkt unter den Dunklen Turm.","The mine has a back exit, and of course it leads right under the Dark Tower."
 W1_HINT_PIX_9995,Ich überlege noch. Hier hat sogar das Nachdenken eine Satzung. Paragraf eins: nicht drängeln.,I am still thinking. Here even thinking has statutes. Clause one: no pushing.
 W2_NIL_MAX_0010,"Sand. Im Schuh, im Hoodie und, wie ich gerade merke, auch im Ladeanschluss. Super.","Sand. In my shoe, in my hoodie and, as I've just noticed, in the charging port too. Great."
 W2_NIL_PIX_0020,"Ich bin auf dem Kopf gelandet, und zwar auf deinem. Ich danke dir, er war weicher, als ich befürchtet hatte.","I landed on a head, and it was yours. Thank you, it was softer than I had feared."
@@ -4301,13 +4309,13 @@ W2_HINT_PIX_0322_2,Eins von beiden reicht.,One of the two is enough.
 W2_HINT_PIX_0332,Gib das Rundschreiben oder das Empfehlungsschreiben der Sphinx am Schalter ab. Dann gibt es den Startpass. Und Hermes. Leider.,Hand in the circular or the Sphinx's letter of recommendation at the counter. Then you get the entry pass. And Hermes. Unfortunately.
 W2_HINT_PIX_0410,"Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche.","The sandals want to get away, and oil holds straps. There is oil in the kitchen."
 W2_HINT_PIX_0410_2,"Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat.","The cook wants something new for it, though. Something she has never tasted."
-W2_HINT_PIX_0415,"Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch nie geschadet.","Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt anyone."
+W2_HINT_PIX_0415,"Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch keinem Thunfisch geschadet.","Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt a tuna."
 W2_HINT_PIX_0415_2,"Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat.","The cook wants something new for it, though. Something she has never tasted."
 W2_HINT_PIX_0420,"Sie kocht Fusionsküche, also etwas, das es hier nicht gibt. Und du hast Dinge, die es hier nicht gibt.","She cooks fusion, so something that does not exist here. And you have things that do not exist here."
 W2_HINT_PIX_0420_2,Oder du fragst mich nach einem Rezept. Ich warte schon lange darauf.,Or you ask me for a recipe. I have been waiting a long time for that.
 W2_HINT_PIX_0430,"Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen.","Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you. Then oil on the sandals."
 W2_HINT_PIX_0435,"Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage.","Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you."
-W2_HINT_PIX_0435_2,Das Öl hebst du auf. Du wirst es brauchen.,Keep the oil. You'll need it.
+W2_HINT_PIX_0435_2,"Das Öl hebst du auf, bis du Sandalen hast, die weglaufen wollen.",Keep the oil until you have sandals that want to run away.
 W2_HINT_PIX_0510,"Krone und Barren wiegen gleich viel, die Waage sagt also nichts.","Crown and bar weigh the same, so the scales tell you nothing."
 W2_HINT_PIX_0510_2,"Aber Archimedes ärgert sich jedes Mal, wenn die Wanne überläuft. Was glaubst du, warum?",But Archimedes gets annoyed every time the tub overflows. Why do you think that is?
 W2_HINT_PIX_0520,"Gleich schwer, aber was größer ist, macht mehr nass.","Same weight, but whatever is bigger spills more water."
@@ -5604,9 +5612,9 @@ W3_HINT_PIX_0050,"In der Unterstadt gibt es eine Panzertür, an der wir noch nie
 W3_HINT_PIX_0050_2,"Ich gehe ungern irgendwohin, wo ich noch nie war. Du bist da weniger empfindlich.",I do not like going where I have never been. You are less sensitive about that.
 W3_HINT_PIX_0060,Kalles Leitung liegt. Das Labor ist jetzt nur noch ein Nickerchen entfernt. Mit Nickerchen kenne ich mich aus.,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
 W3_HINT_PIX_0070,Die Tür zur nächsten Kammer steht offen. M.U.T.T.I. hat den nächsten Test schon vorbereitet. Den Kuchen eher nicht.,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
-W3_HINT_PIX_0080,"Noch eine Kammer. Die letzte, behauptet M.U.T.T.I. Ich glaube niemandem, der Kuchen verspricht.","One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
+W3_HINT_PIX_0080,Noch eine Kammer. Laut M.U.T.T.I. die letzte. Ich zähle trotzdem mit.,"One more chamber. The last one, according to M.O.T.H.E.R. I'm counting anyway."
 W3_HINT_PIX_0090,"Hinter Kammer 3 wird es warm. Da liegt der Kern, und M.U.T.T.I. wartet dort auf dich. Sie freut sich nicht.","It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
-W3_HINT_PIX_0100,Von hier oben kommst du allein nicht weiter. Ich schon. Wechsel zu mir.,You won't get any further from up here on your own. I will. Switch to me.
+W3_HINT_PIX_0100,Aus dem Turm kommst du allein nicht raus. Ich stehe in der Basis direkt neben deiner Kapsel. Wechsel zu mir.,"You won't get out of the tower on your own. I'm in the base, right next to your pod. Switch to me."
 W3_HINT_PIX_0110,"Der Mann mit dem Hut will wissen, was ein Mensch an deiner Stelle täte. Menschen tun dabei selten das Richtige.",The man in the hat wants to know what a human would do in your place. Humans rarely do the right thing.
 W3_HINT_PIX_0110_2,"Sieh dir an, was die Leute hier auf der Straße treiben. Vernünftig ist davon nichts.",Look at what the people on the street get up to. None of it is sensible.
 W3_HINT_PIX_0120,"Sieh dir die Leute auf der Straße an. Den Weinenden, die mit dem Schirm, den mit der Musik.","Look at the people on the street. The crying man, the one with the umbrella, the one with the music."

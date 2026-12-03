@@ -375,7 +375,13 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "W1_HINT_PIX_0611"
+     "zeile": "W1_HINT_PIX_0611",
+     "bedingung": "nur W1_REZEPT_BEKANNT"
+    },
+    {
+     "stufe": 1,
+     "zeile": "W1_HINT_PIX_0614",
+     "bedingung": "ohne W1_REZEPT_BEKANNT"
     },
     {
      "stufe": 2,

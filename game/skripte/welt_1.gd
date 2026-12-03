@@ -134,6 +134,23 @@ static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 	if art == "hinweis_vorher" and obj == "R11a":
 		return passwort_fehlt()
+	if art == "hinweis_wegweiser":
+		return _hinweis_wegweiser()
+	return null
+
+
+## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer (R5-W1-02, Sebastian 03.12.2026)
+const WEGWEISER := [["start", "taverne", "W1_HINT_PIX_0020"], ["R4", "zauberwald", "W1_HINT_PIX_0030"],
+	["R8", "luftschloss", "W1_HINT_PIX_0040"], ["R9", "bergwerk", "W1_HINT_PIX_0050"],
+	["R10", "turmkeller", "W1_HINT_PIX_0060"]]
+
+
+## „Nichts offen“, weil der nächste Schritt in einem noch nie betretenen Raum liegt: ein Satz, der den
+## Ort nennt. Sonst null (dann W1_HINT_PIX_0010).
+static func _hinweis_wegweiser() -> Variant:
+	for w in WEGWEISER:
+		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
+			return w[2]
 	return null
 
 

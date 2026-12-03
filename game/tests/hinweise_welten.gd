@@ -90,6 +90,14 @@ func _durchlauf() -> void:
 		var mit: String = H._zeile(d, 1)
 		Z.setze(p[1], false)
 		_pruefe(ohne == p[2] and mit == p[3], "Welt 1, %s Stufe 1: %s / %s" % [p[0], ohne, mit])
+	var r6a: Dictionary = H._schritt("R6a")
+	var vor_rezept: String = H._zeile(r6a, 1)
+	Z.setze("W1_REZEPT_BEKANNT")
+	_pruefe(vor_rezept == "W1_HINT_PIX_0614" and H._zeile(r6a, 1) == "W1_HINT_PIX_0611",
+		"Welt 1, R6a Stufe 1: Zutaten erst nach dem Rezept (R5-W1-03)")
+	Z.setze("W1_REZEPT_BEKANNT", false)
+	var w1 := load("res://skripte/welt_1.gd")
+	_pruefe(w1._hinweis_wegweiser() == "W1_HINT_PIX_0020", "Welt 1, nichts offen am Anfang: Wegweiser Taverne (R5-W1-02)")
 	Z.abschnitt = abschnitt_vorher
 	Z.abschnitt = abschnitt_vorher
 

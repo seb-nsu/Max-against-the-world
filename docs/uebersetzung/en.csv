@@ -1233,6 +1233,12 @@ W1_DORF_XXL_0940,Baa.
 W1_DORF_XXL_0990,Baaaa.
 W1_HINT_PIX_0010,"Nothing is open right now. Go somewhere you have not been yet,"
 W1_HINT_PIX_0010_2,"or somewhere there is something to eat. Both count, but the second counts more."
+W1_HINT_PIX_0020,"We're strangers here. In fairy tales, strangers always ask at the tavern first."
+W1_HINT_PIX_0020_2,"Also, it smells of food in there."
+W1_HINT_PIX_0030,"The bridge is clear. The enchanted forest starts beyond it. I don't like going in there, but you've got me."
+W1_HINT_PIX_0040,"The beanstalk reaches the clouds. There's a castle up there, and princesses live in castles. Climb."
+W1_HINT_PIX_0050,"Something is knocking and swearing beyond the forest. Goblins. Goblins always have a problem someone is supposed to help with."
+W1_HINT_PIX_0060,"The mine has a back exit, and of course it leads right under the Dark Tower."
 W1_HINT_PIX_0111,The landlord's cat will not let you near the pot. She needs distracting.
 W1_HINT_PIX_0111_2,"Charming distracting. I name no names, but one of them begins with P."
 W1_HINT_PIX_0112,The landlord is stuck to that pot like I am to the radiator. He needs a reason to leave.
@@ -1251,7 +1257,7 @@ W1_HINT_PIX_0220,"There is something sticky in the tavern. It bubbles, and I dre
 W1_HINT_PIX_0230,"Smear cheese on the spoon. I am a tomcat, not a walkthrough."
 W1_HINT_PIX_0310,"The troll wants three goats, and we have none. That is, if I may say so, a poor start."
 W1_HINT_PIX_0315,"The troll wants three goats, and we no longer have zero. I'm almost proud."
-W1_HINT_PIX_0315_2,"Count anyway. Three is more than what's standing around here."
+W1_HINT_PIX_0315_2,"Count anyway. I make it fewer than three."
 W1_HINT_PIX_0320,"One goat is eating at the blacksmith's, a second one can be ordered at the village board. The third … please no."
 W1_HINT_PIX_0330,Fetch the forge goat. Order the second with the form from the village board and give me the goatskin rug from the tavern.
 W1_HINT_PIX_0330_2,I hate everything about this.
@@ -1273,6 +1279,8 @@ W1_HINT_PIX_0520,Gollo's coin belongs in the well. And then do not wish for anyt
 W1_HINT_PIX_0530,"Coin in, wish for ""something that wants to go far"". Not pizza. I say that in pain."
 W1_HINT_PIX_0611,"Alwin wants egg, milk and a glow mushroom, so a pancake that glows."
 W1_HINT_PIX_0611_2,"Ingredients have to be gathered. They do not come by themselves, I know that from the tuna."
+W1_HINT_PIX_0614,"Alwin wants a pancake that glows. Only he knows what goes into it."
+W1_HINT_PIX_0614_2,"Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0612,"Six bottles, one note. Read the note. Twice."
 W1_HINT_PIX_0612_2,"It rhymes, but it does not lie. Unlike certain noses I would rather not specify."
 W1_HINT_PIX_0621,"Berta in the tavern has the egg, and she won't give it up. Ask me what she says. Mushroom in the enchanted forest, milk from animals with bells."
@@ -1281,7 +1289,7 @@ W1_HINT_PIX_0631,"Berta flees from bad music, so play her something on the lute.
 W1_HINT_PIX_0632,"Bottle three. The third from the left. I would have said four, and I would have been lying. Take three."
 W1_HINT_PIX_0710,"The roses only open for singing. You do not sing, and I do not sing in public."
 W1_HINT_PIX_0710_2,So who sings around here in secret?
-W1_HINT_PIX_0720,There is music under the bridge. The troll does not just listen to it. Ask him. With the sock in your hand.
+W1_HINT_PIX_0720,There is music under the bridge. The troll does not just listen to it. Ask him. And have the sock on you.
 W1_HINT_PIX_0730,"Talk to Waldemar about singing, follow him into the forest, hold the sock into the pollen. And promise him the end credits, it costs you nothing."
 W1_HINT_PIX_0810,A bean will not grow in your pocket. It needs soil. There is a patch of soil next to the well. Coincidence? No.
 W1_HINT_PIX_0820,"Plant and water. To water it you need the bucket from the well. With water in it, if you dip it in."
@@ -2835,13 +2843,13 @@ W2_HINT_PIX_0331_2,Ask for something that does not exist. They will stamp anythi
 W2_HINT_PIX_0332,Hand in the circular or the Sphinx's letter of recommendation at the counter. Then you get the entry pass. And Hermes. Unfortunately.
 W2_HINT_PIX_0410,"The sandals want to get away, and oil holds straps. There is oil in the kitchen."
 W2_HINT_PIX_0410_2,"The cook wants something new for it, though. Something she has never tasted."
-W2_HINT_PIX_0415,"Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt anyone."
+W2_HINT_PIX_0415,"Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt a tuna."
 W2_HINT_PIX_0415_2,"The cook wants something new for it, though. Something she has never tasted."
 W2_HINT_PIX_0420,"She cooks fusion, so something that does not exist here. And you have things that do not exist here."
 W2_HINT_PIX_0420_2,Or you ask me for a recipe. I have been waiting a long time for that.
 W2_HINT_PIX_0430,"Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you. Then oil on the sandals."
 W2_HINT_PIX_0435,"Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you."
-W2_HINT_PIX_0435_2,"Keep the oil. You'll need it."
+W2_HINT_PIX_0435_2,Keep the oil until you have sandals that want to run away.
 W2_HINT_PIX_0510,"Crown and bar weigh the same, so the scales tell you nothing."
 W2_HINT_PIX_0510_2,But Archimedes gets annoyed every time the tub overflows. Why do you think that is?
 W2_HINT_PIX_0520,"Same weight, but whatever is bigger spills more water."
@@ -6623,9 +6631,9 @@ W3_HINT_PIX_0050,There is an armoured door in the undercity that we have never b
 W3_HINT_PIX_0050_2,I do not like going where I have never been. You are less sensitive about that.
 W3_HINT_PIX_0060,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
 W3_HINT_PIX_0070,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
-W3_HINT_PIX_0080,"One more chamber. The last one, M.O.T.H.E.R. claims. I never trust anyone who promises cake."
+W3_HINT_PIX_0080,"One more chamber. The last one, according to M.O.T.H.E.R. I'm counting anyway."
 W3_HINT_PIX_0090,"It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
-W3_HINT_PIX_0100,"You won't get any further from up here on your own. I will. Switch to me."
+W3_HINT_PIX_0100,"You won't get out of the tower on your own. I'm in the base, right next to your pod. Switch to me."
 W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
 W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
 W3_TEST_DEC_0430,Do that. The street isn't going anywhere. It just rains.

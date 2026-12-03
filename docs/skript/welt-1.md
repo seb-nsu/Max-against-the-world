@@ -1538,7 +1538,7 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0220 | Pixel | In der Taverne gibt es etwas Klebriges. Es blubbert, und ich träume nachts davon. | R2, Stufe 2 |
 | W1\_HINT\_PIX\_0230 | Pixel | Schmier Käse auf den Löffel. Ich bin ein Kater, kein Lösungsbuch. | R2, Stufe 3 |
 | W1\_HINT\_PIX\_0310 | Pixel | Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start. | R3, Stufe 1; ohne W1\_ERSTE\_ZIEGE |
-| W1\_HINT\_PIX\_0315 | Pixel | Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz. // Zähl trotzdem nach. Drei ist mehr, als hier herumsteht. | R3, Stufe 1; nur W1\_ERSTE\_ZIEGE |
+| W1\_HINT\_PIX\_0315 | Pixel | Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz. // Zähl trotzdem nach. Ich komme auf weniger als drei. | R3, Stufe 1; nur W1\_ERSTE\_ZIEGE |
 | W1\_HINT\_PIX\_0320 | Pixel | Eine Ziege frisst gerade beim Schmied, eine zweite kann man am Dorfbrett bestellen. Die dritte … bitte nicht. | R3, Stufe 2 |
 | W1\_HINT\_PIX\_0330 | Pixel |  Hol die Schmiede-Ziege. // Bestell die zweite mit dem Zettel am Dorfbrett und gib mir den Ziegenfell-Vorleger aus der Taverne. Ich hasse alles daran.  | R3, Stufe 3 |
 | W1\_HINT\_PIX\_0411 | Pixel | Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz. | R4a, Stufe 1; ohne W1\_SATZUNG\_GELESEN |
@@ -1555,14 +1555,15 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0510 | Pixel | Der Brunnen will Gold. Toadi hat nur Pilzgeld, und du? // Was hast du eigentlich in deinen Taschen, außer Krümeln und einem Handy ohne Netz? | R5, Stufe 1 |
 | W1\_HINT\_PIX\_0520 | Pixel | Gollos Münze gehört in den Brunnen. Und dann wünsch dir nichts, was ich bereuen würde. | R5, Stufe 2 |
 | W1\_HINT\_PIX\_0530 | Pixel | Münze rein, „etwas, das hoch hinaus will“ wünschen. Nicht Pizza. Ich sage das unter Schmerzen. | R5, Stufe 3 |
-| W1\_HINT\_PIX\_0611 | Pixel | Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet. // Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch. | R6 Teil 1, Stufe 1 |
+| W1\_HINT\_PIX\_0611 | Pixel | Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet. // Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch. | R6 Teil 1, Stufe 1; nur W1\_REZEPT\_BEKANNT |
+| W1\_HINT\_PIX\_0614 | Pixel | Alwin will einen Pfannkuchen, der leuchtet. Was hineingehört, weiß nur er. // Frag ihn. Zauberer reden gern über Rezepte, fast so gern wie über sich. | R6 Teil 1, Stufe 1; ohne W1\_REZEPT\_BEKANNT |
 | W1\_HINT\_PIX\_0621 | Pixel | Das Ei hat Berta in der Taverne, und die gibt es nicht her. Frag mich, was sie sagt. Pilz im Zauberwald, Milch bei Tieren mit Glöckchen. | R6 Teil 1, Stufe 2 |
 | W1\_HINT\_PIX\_0631 | Pixel | Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. Dann Krug aus der Schmiede, Ziege melken, alles in den Kessel. | R6 Teil 1, Stufe 3 |
 | W1\_HINT\_PIX\_0612 | Pixel | Sechs Flaschen, ein Zettel. Lies den Zettel. Zweimal. // Er reimt sich, aber er lügt nicht. Im Gegensatz zu gewissen Nasen, die ich nicht näher bezeichnen möchte. | R6 Teil 2, Stufe 1 |
 | W1\_HINT\_PIX\_0622 | Pixel | Nicht am Rand. Nicht die Großen, die sind Zwillinge. Und das Fischöl steht rechts neben dem Trank. Rechts von dir aus. | R6 Teil 2, Stufe 2 |
 | W1\_HINT\_PIX\_0632 | Pixel | Flasche drei. Die dritte von links. Ich hätte vier gesagt, und ich hätte gelogen. Nimm drei. | R6 Teil 2, Stufe 3 |
 | W1\_HINT\_PIX\_0710 | Pixel | Die Rosen öffnen sich nur bei Gesang. Du singst nicht, und ich singe nicht öffentlich. // Wer singt hier also heimlich? | R7, Stufe 1 |
-| W1\_HINT\_PIX\_0720 | Pixel | Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Mit der Socke in der Hand. | R7, Stufe 2 |
+| W1\_HINT\_PIX\_0720 | Pixel | Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Und hab die Socke dabei. | R7, Stufe 2 |
 | W1\_HINT\_PIX\_0730 | Pixel | Rede mit Waldemar übers Singen, folg ihm in den Wald, halt die Socke in die Pollen. Und versprich ihm den Abspann, das kostet dich nichts. | R7, Stufe 3 |
 | W1\_HINT\_PIX\_0810 | Pixel | Eine Bohne wächst nicht in der Tasche. Sie braucht Erde. Da ist ein Fleck Erde neben dem Brunnen. Zufall? Nein. | R8, Stufe 1 |
 | W1\_HINT\_PIX\_0820 | Pixel | Pflanzen und gießen. Zum Gießen braucht es den Eimer vom Brunnen. Mit Wasser drin, wenn man ihn hineinhält. | R8, Stufe 2 |
@@ -1586,4 +1587,9 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_1320 | Pixel | Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. Du hast einen Löffel, der mal Käse war. | R13, Stufe 2 |
 | W1\_HINT\_PIX\_1330 | Pixel | Socke auf Moderwort, Kochlöffel auf Moderwort, dann sprich ihn mit dem Spitznamen an. Und sieh dabei nicht mich an. | R13, Stufe 3 |
 | W1\_HINT\_PIX\_0010 | Pixel | Gerade ist nichts offen. Geh irgendwohin, wo du noch nicht warst, // oder dorthin, wo es etwas zu essen gibt. Beides zählt, aber das Zweite zählt mehr. | kein offener Schritt in Welt 1 |
+| W1\_HINT\_PIX\_0020 | Pixel | Wir sind hier fremd. Fremde fragen im Märchen immer zuerst in der Taverne. // Außerdem riecht es da nach Essen. | Wegweiser: Taverne noch nie betreten |
+| W1\_HINT\_PIX\_0030 | Pixel | Die Brücke ist frei. Dahinter fängt der Zauberwald an. Ich gehe da nicht gern rein, aber du hast ja mich. | Wegweiser: Zauberwald noch nie betreten, nach Rätsel 4 |
+| W1\_HINT\_PIX\_0040 | Pixel | Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Kletter. | Wegweiser: Luftschloss noch nie betreten, nach Rätsel 8 |
+| W1\_HINT\_PIX\_0050 | Pixel | Hinter dem Zauberwald klopft und flucht es. Goblins. Goblins haben immer ein Problem, bei dem man ihnen helfen soll. | Wegweiser: Bergwerk noch nie betreten, nach Rätsel 9 |
+| W1\_HINT\_PIX\_0060 | Pixel | Das Bergwerk hat einen Hinterausgang, und der führt natürlich direkt unter den Dunklen Turm. | Wegweiser: Turmkeller noch nie betreten, nach Rätsel 10 |
 | W1\_HINT\_PIX\_9995 | Pixel | Ich überlege noch. Hier hat sogar das Nachdenken eine Satzung. Paragraf eins: nicht drängeln. | Wartezeile, nächste Stufe noch gesperrt |
