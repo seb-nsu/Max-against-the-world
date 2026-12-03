@@ -55,6 +55,14 @@ func _durchlauf() -> void:
 	await _pfote()
 	_pruefe(_gesagt("W2_HINT_PIX_0130") and H.stufe("R1") == 3, "Welt 2, dritter Klick: Stufe 3")
 	_pruefe(int(Z.stufe3_zaehler.get("welt-2", 0)) == 1, "Welt 2: eine Stufe 3 gezählt")
+	# GD-W2-11: Vor den Sandalen (R3b) nennt die Pfote beim Öl keine Sandalen.
+	var r4: Dictionary = H._schritt("R4")
+	_pruefe(H._zeile(r4, 1) == "W2_HINT_PIX_0415" and H._zeile(r4, 3) == "W2_HINT_PIX_0435",
+		"Welt 2, Öl vor den Sandalen: Stufe 1 und 3 ohne Sandalen")
+	Z.setze("W2_R03_B_GELOEST")
+	_pruefe(H._zeile(r4, 1) == "W2_HINT_PIX_0410" and H._zeile(r4, 3) == "W2_HINT_PIX_0430",
+		"Welt 2, Öl mit Sandalen: Stufe 1 und 3 wie bisher")
+	Z.setze("W2_R03_B_GELOEST", false)
 
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.
 	S.welt_beginnen("welt-4")

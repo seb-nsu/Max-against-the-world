@@ -3284,6 +3284,7 @@ W2_KUCH_NEB_0120,"Den Saft kannst du haben. Der Pharao kann sich nicht zwischen 
 W2_KUCH_MAX_0130,"Dampf, überall. Hier kocht wenigstens jemand, der es wirklich kann, und nicht bloß für die Kamera.","Steam, everywhere. At least someone here actually knows how to cook, and not just for the camera."
 W2_KUCH_MAX_0135,Ich hab den Dampf eingeatmet. Jetzt bin ich zu ungefähr fünf Prozent Linseneintopf.,I breathed in the steam. Now I'm about five percent lentil stew.
 W2_KUCH_MAX_0140,"Hallo. Ich bräuchte etwas Öl, wenn das geht.","Hello. I could do with some oil, if that's okay."
+W2_KUCH_MAX_0145,"Hallo. Riecht gut hier. Nach Zwiebeln, Datteln und sehr viel Öl.","Hello. Smells good in here. Onions, dates and an awful lot of oil."
 W2_KUCH_NEB_0150,"Jeder braucht Öl! Der Pharao braucht Öl, die Wedler brauchen Öl, und der Kater braucht Öl, wenn man ihn ansieht.","Everybody needs oil! The pharaoh needs oil, the fanners need oil, and the cat needs oil if you so much as look at him."
 W2_KUCH_NEB_0150_2,Was gibst du mir dafür?,What'll you give me for it?
 W2_KUCH_MAX_0160,Was würdest du denn nehmen?,What would you take?
@@ -4294,9 +4295,13 @@ W2_HINT_PIX_0322_2,Eins von beiden reicht.,One of the two is enough.
 W2_HINT_PIX_0332,Gib das Rundschreiben oder das Empfehlungsschreiben der Sphinx am Schalter ab. Dann gibt es den Startpass. Und Hermes. Leider.,Hand in the circular or the Sphinx's letter of recommendation at the counter. Then you get the entry pass. And Hermes. Unfortunately.
 W2_HINT_PIX_0410,"Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche.","The sandals want to get away, and oil holds straps. There is oil in the kitchen."
 W2_HINT_PIX_0410_2,"Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat.","The cook wants something new for it, though. Something she has never tasted."
+W2_HINT_PIX_0415,"Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch nie geschadet.","Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt anyone."
+W2_HINT_PIX_0415_2,"Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat.","The cook wants something new for it, though. Something she has never tasted."
 W2_HINT_PIX_0420,"Sie kocht Fusionsküche, also etwas, das es hier nicht gibt. Und du hast Dinge, die es hier nicht gibt.","She cooks fusion, so something that does not exist here. And you have things that do not exist here."
 W2_HINT_PIX_0420_2,Oder du fragst mich nach einem Rezept. Ich warte schon lange darauf.,Or you ask me for a recipe. I have been waiting a long time for that.
 W2_HINT_PIX_0430,"Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen.","Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you. Then oil on the sandals."
+W2_HINT_PIX_0435,"Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage.","Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you."
+W2_HINT_PIX_0435_2,Das Öl hebst du auf. Du wirst es brauchen.,Keep the oil. You'll need it.
 W2_HINT_PIX_0510,"Krone und Barren wiegen gleich viel, die Waage sagt also nichts.","Crown and bar weigh the same, so the scales tell you nothing."
 W2_HINT_PIX_0510_2,"Aber Archimedes ärgert sich jedes Mal, wenn die Wanne überläuft. Was glaubst du, warum?",But Archimedes gets annoyed every time the tub overflows. Why do you think that is?
 W2_HINT_PIX_0520,"Gleich schwer, aber was größer ist, macht mehr nass.","Same weight, but whatever is bigger spills more water."

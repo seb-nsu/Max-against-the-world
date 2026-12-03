@@ -2829,9 +2829,13 @@ W2_HINT_PIX_0331_2,Ask for something that does not exist. They will stamp anythi
 W2_HINT_PIX_0332,Hand in the circular or the Sphinx's letter of recommendation at the counter. Then you get the entry pass. And Hermes. Unfortunately.
 W2_HINT_PIX_0410,"The sandals want to get away, and oil holds straps. There is oil in the kitchen."
 W2_HINT_PIX_0410_2,"The cook wants something new for it, though. Something she has never tasted."
+W2_HINT_PIX_0415,"Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt anyone."
+W2_HINT_PIX_0415_2,"The cook wants something new for it, though. Something she has never tasted."
 W2_HINT_PIX_0420,"She cooks fusion, so something that does not exist here. And you have things that do not exist here."
 W2_HINT_PIX_0420_2,Or you ask me for a recipe. I have been waiting a long time for that.
 W2_HINT_PIX_0430,"Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you. Then oil on the sandals."
+W2_HINT_PIX_0435,"Give her the chewing gum as eternal bread. Or bake bread with dates and onions in the oven, the way I tell you."
+W2_HINT_PIX_0435_2,"Keep the oil. You'll need it."
 W2_HINT_PIX_0510,"Crown and bar weigh the same, so the scales tell you nothing."
 W2_HINT_PIX_0510_2,But Archimedes gets annoyed every time the tub overflows. Why do you think that is?
 W2_HINT_PIX_0520,"Same weight, but whatever is bigger spills more water."
@@ -3042,6 +3046,7 @@ W2_KUCH_MAX_0110,I'll take the juice. In case someone's thirsty. Or needs wine i
 W2_KUCH_MAX_0130,"Steam, everywhere. At least someone here actually knows how to cook, and not just for the camera."
 W2_KUCH_MAX_0135,I breathed in the steam. Now I'm about five percent lentil stew.
 W2_KUCH_MAX_0140,"Hello. I could do with some oil, if that's okay."
+W2_KUCH_MAX_0145,"Hello. Smells good in here. Onions, dates and an awful lot of oil."
 W2_KUCH_MAX_0160,What would you take?
 W2_KUCH_MAX_0180,What is fusion cooking?
 W2_KUCH_MAX_0210,What do the fanners need oil for?

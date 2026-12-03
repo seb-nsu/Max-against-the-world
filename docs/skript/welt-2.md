@@ -408,6 +408,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0130 | Max | Dampf, überall. Hier kocht wenigstens jemand, der es wirklich kann, und nicht bloß für die Kamera. | Ansehen: Dampf |
 | W2\_KUCH\_MAX\_0135 | Max | Ich hab den Dampf eingeatmet. Jetzt bin ich zu ungefähr fünf Prozent Linseneintopf. | Ansehen: Dampf, zweites Mal |
 | W2\_KUCH\_MAX\_0140 | Max | Hallo. Ich bräuchte etwas Öl, wenn das geht. | Reden: Nebet, Einstieg |
+| W2\_KUCH\_MAX\_0145 | Max | Hallo. Riecht gut hier. Nach Zwiebeln, Datteln und sehr viel Öl. | statt 0140, solange Max die Sandalen noch nicht hat (dialog_nebet.gd) |
 | W2\_KUCH\_NEB\_0150 | Nebet | Jeder braucht Öl! Der Pharao braucht Öl, die Wedler brauchen Öl, und der Kater braucht Öl, wenn man ihn ansieht. // Was gibst du mir dafür? | rührt weiter |
 | W2\_KUCH\_MAX\_0160 | Max | Was würdest du denn nehmen? | Option Nebet |
 | W2\_KUCH\_NEB\_0170 | Nebet | Ein neues Gericht. Etwas, das es hier nicht gibt. Ich koche Fusionsküche: Ägypten trifft Griechenland trifft … irgendwas. // Aber mir fehlt das Irgendwas. |  |
@@ -1378,9 +1379,11 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_0312 | Pixel | Die Beamten stempeln nur, was über allen Vorschriften steht. // Ein neues Rundschreiben zum Beispiel. Oder einen Brief, den keiner versteht. | R03b, Stufe 1 |
 | W2\_HINT\_PIX\_0322 | Pixel | Ein Rundschreiben schreibst du selbst. Einen unverständlichen Brief schreibt dir die Sphinx, wenn du ihr Rätsel geschafft hast. // Eins von beiden reicht. | R03b, Stufe 2 |
 | W2\_HINT\_PIX\_0332 | Pixel | Gib das Rundschreiben oder das Empfehlungsschreiben der Sphinx am Schalter ab. Dann gibt es den Startpass. Und Hermes. Leider. | R03b, Stufe 3 |
-| W2\_HINT\_PIX\_0410 | Pixel | Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1 |
+| W2\_HINT\_PIX\_0410 | Pixel | Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1; nur W2\_R03\_B\_GELOEST |
+| W2\_HINT\_PIX\_0415 | Pixel | Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch nie geschadet. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1; ohne W2\_R03\_B\_GELOEST |
 | W2\_HINT\_PIX\_0420 | Pixel | Sie kocht Fusionsküche, also etwas, das es hier nicht gibt. Und du hast Dinge, die es hier nicht gibt. // Oder du fragst mich nach einem Rezept. Ich warte schon lange darauf. | R04, Stufe 2 |
-| W2\_HINT\_PIX\_0430 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen. | R04, Stufe 3 |
+| W2\_HINT\_PIX\_0430 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen. | R04, Stufe 3; nur W2\_R03\_B\_GELOEST |
+| W2\_HINT\_PIX\_0435 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. // Das Öl hebst du auf. Du wirst es brauchen. | R04, Stufe 3; ohne W2\_R03\_B\_GELOEST |
 | W2\_HINT\_PIX\_0510 | Pixel | Krone und Barren wiegen gleich viel, die Waage sagt also nichts. // Aber Archimedes ärgert sich jedes Mal, wenn die Wanne überläuft. Was glaubst du, warum? | R05, Stufe 1 |
 | W2\_HINT\_PIX\_0520 | Pixel | Gleich schwer, aber was größer ist, macht mehr nass. // Miss mit dem Becher, wie viel Wasser überläuft. Ich sehe dir dabei zu, aus sicherer Entfernung. | R05, Stufe 2 |
 | W2\_HINT\_PIX\_0530 | Pixel | Krone in die Wanne, Becher dran. Barren in die Wanne, Becher dran. // Mehr Wasser bei der Krone heißt: gefälscht. Dann sag es ihm. Er rennt dann. Nackt. | R05, Stufe 3 |
