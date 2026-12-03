@@ -776,7 +776,7 @@ func _zustand_anwenden() -> void:
 			var g: String = p.bauplan().get("gegenstand", "") if p.bauplan().get("gegenstand") else ""
 			if not g.is_empty():
 				var sn := Bauplan.gegenstand_script_name(g)
-				p.visible = not I.has_item_been_collected(sn)
+				p.visible = not Zustand.ist_genommen(sn)
 	var regeln = ABSCHNITT_REGELN.get(Zustand.abschnitt)
 	if regeln:
 		regeln.figuren_anwenden(self)

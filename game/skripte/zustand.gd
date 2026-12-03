@@ -37,6 +37,11 @@ var angesehen := {}
 ## Im Notizbuch gewähltes Ziel und zuletzt berührter Schritt (Hinweis-Regeln 2 und 3)
 var notizbuch_ziel := ""
 var letzter_schritt := ""
+## Gegenstände (script_name), die schon einmal im Inventar waren: Ihr Prop im Raum bleibt weg
+## (R5-P-01, R5-P-19). Popochius ever_collected wird nicht gespeichert und nie zurückgesetzt.
+## Alte Spielstände ohne diesen Eintrag: genommen_bekannt ist false, dann gilt ever_collected weiter.
+var genommen: Array = []
+var genommen_bekannt := true
 
 
 func _process(delta: float) -> void:
@@ -233,6 +238,7 @@ func speichern() -> Dictionary:
 		stufe3_zaehler = stufe3_zaehler.duplicate(),
 		notizbuch_ziel = notizbuch_ziel,
 		letzter_schritt = letzter_schritt,
+		genommen = genommen.duplicate(),
 	}
 
 
@@ -263,13 +269,36 @@ func laden(d: Dictionary) -> void:
 		stufe3_zaehler[k] = int(d.stufe3_zaehler[k])
 	notizbuch_ziel = d.get("notizbuch_ziel", "")
 	letzter_schritt = d.get("letzter_schritt", "")
+	genommen_bekannt = d.is_empty() or d.has("genommen")
+	genommen = d.get("genommen", []).duplicate()
 	geaendert.emit("*")
+
+
+## Gegenstand kam ins Inventar (Spiel verbindet I.item_added).
+func gegenstand_genommen(script_name: String) -> void:
+	if not script_name in genommen:
+		genommen.append(script_name)
+
+
+## Ob das Prop eines Gegenstands im Raum fehlen soll.
+func ist_genommen(script_name: String) -> bool:
+	if script_name in genommen or I.is_item_in_inventory(script_name):
+		return true
+	return not genommen_bekannt and I.has_item_been_collected(script_name)
 
 
 # JSON kennt nur float: ganze Zahlen kommen als ganze Zahlen zurück.
 func _ganzzahl_wenn_moeglich(v: Variant) -> Variant:
 	if v is float and v == floorf(v) and absf(v) < 1e15:
 		return int(v)
+	# auch in Listen und Tabellen: W2_KONTER [1.0, 2.0] ließ „5 in liste“ scheitern (R5-RC-01)
+	if v is Array:
+		return v.map(_ganzzahl_wenn_moeglich)
+	if v is Dictionary:
+		var out := {}
+		for k in v:
+			out[k] = _ganzzahl_wenn_moeglich(v[k])
+		return out
 	return v
 
 

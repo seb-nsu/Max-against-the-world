@@ -74,6 +74,8 @@ func _ready() -> void:
 	# ersten Raumwechsel auf die Spielauflösung. Das Spiel beginnt aber im Hauptmenü, der erste
 	# Raum kommt ohne Raumwechsel: Ohne diese Zeile sitzt er um 160×90 Pixel verschoben.
 	E.camera.restore_default_limits()
+	# Genommene Gegenstände im Zustand merken (gespeichert), statt Popochius ever_collected (R5-P-01)
+	I.item_added.connect(func(item, _figur): Zustand.gegenstand_genommen(String(item.script_name)))
 
 
 func _input(event: InputEvent) -> void:

@@ -2822,7 +2822,34 @@ func _hinweis_stufe_3() -> bool:
 
 
 func _abschluss() -> void:
+	_ende_laeuft = true
 	await _aufwachen()
+	await _abschluss_basis()
+
+
+## Schluss-Szene am gespeicherten Zustand (R5-W3-22): Nach dem Wechsel in die Basis wird automatisch
+## gespeichert. Wer während der Szene beendet und fortsetzt, steht mit gelöstem R11 in der Basis
+## oder auf der Straße; dort geht es nach dem Laden weiter.
+var _ende_laeuft := false
+
+
+func nach_laden_widerstandsbasis(_raum, _x) -> bool:
+	if not Zustand.geloest("R11") or _ende_laeuft:
+		return false
+	_ende_laeuft = true
+	await _abschluss_basis()
+	return true
+
+
+func nach_laden_unterstadt_strasse(_raum, _x) -> bool:
+	if not Zustand.geloest("R11") or _ende_laeuft:
+		return false
+	_ende_laeuft = true
+	await _abschluss_strasse()
+	return true
+
+
+func _abschluss_basis() -> void:
 	# „Ich habe das Fenster“ nur bei Lösung B; über Omas Kekse (Lösung A) die zweite Fassung
 	var pixel := "W3_ENDE_PIX_0020" if Zustand.ist("W3_ZELLE_SCHNEE") else "W3_ENDE_PIX_0022"
 	var zeilen := ["W3_ENDE_NAR_0010", pixel, "W3_ENDE_KAL_0030", "W3_ENDE_REB_0050"]
@@ -2833,8 +2860,13 @@ func _abschluss() -> void:
 	await _szene(zeilen)
 	Spiel.herkunft_raum = ""
 	await Spiel.raum_wechseln_und_warten(Bauplan.raum_script_name("unterstadt_strasse"))
+	await _abschluss_strasse()
+
+
+func _abschluss_strasse() -> void:
 	await _szene(["W3_ENDE_NAR_0090", "W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
 		"W3_ENDE_PIX_0130", "W3_ENDE_DEC_0140"])
 	_max_gang(false)
 	await Spiel.zwischenspiel_beginnen(3)
+	_ende_laeuft = false
 #endregion

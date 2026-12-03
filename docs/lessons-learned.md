@@ -545,3 +545,15 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 ## Figuren in Szenen bewegen: nie bloß `position =` (AP-11, 03.12.)
 
 Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie beim nächsten Bildwechsel zurück. Wer eine Figur per Tween bewegt (Pixel schwebt auf dem Kissen), ruft danach `sync_buffered_position()` oder gleich `Spiel.hinstellen`; sonst springt die Figur ein paar Sekunden später an ihren alten Platz. Neue PNGs unter `game/grafik/` brauchen vor der Probe einen `godot --headless --import`, sonst meldet `ResourceLoader.exists` sie als fehlend und Vordergrund-Teile erscheinen still nicht.
+
+## Speichern und Laden: nichts aus Popochius Laufzeit-Merkern ableiten (AP-15, 03.12.)
+
+- Popochius `ever_collected` wird nicht gespeichert und nie zurückgesetzt. Alles, was nach dem Laden stimmen
+  muss, gehört in den eigenen `Zustand` (dort jetzt `genommen`).
+- Popochiu speichert `_has_done_init` der Gespräche mit. Im frischen Prozess baut `build_options()` dann nichts
+  auf, das Gespräch hängt. Gespräche deshalb selbst laden (`CQSaveLoad._gespraeche_laden`) und vorher alle auf
+  Anfang setzen, sonst bleiben Optionen aus der laufenden Sitzung gewählt.
+- JSON liefert Zahlen als float, auch in Listen: `5 in [5.0]` ist in GDScript falsch. Beim Laden rekursiv
+  umwandeln.
+- Szenen, die über mehrere Räume laufen, brauchen einen Wiedereinstieg über `nach_laden_<raum>`, weil beim
+  Raumwechsel automatisch gespeichert wird.

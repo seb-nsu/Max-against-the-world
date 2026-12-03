@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (vor allen weiteren Prio-2-Paketen) |
 | **Aufwand** | mittel (1 bis 2 Tage mit Tests) |
@@ -42,6 +42,26 @@ Vier der acht kritischen Funde: Gegenstände fehlen nach dem Laden eines ältere
 3. Zahlen aus dem Spielstand als ganze Zahlen zurückholen; alle `in`/`has` auf Zahlenlisten prüfen (R5-RC-01).
 4. Schluss-Szene Welt 3 an den Zustand hängen (R5-W3-22). Zweites Laden vereinigt Inventare (R5-W1-43), Waldemar nach dem Laden (R5-W1-44), Pixel-Zeilen nach dem Laden (R5-W1-39), Hauptmenü ohne Neustart (R5-P-07).
 5. Tests: speichern, Gegenstand nehmen, **älteren** Stand laden; Prozess neu starten und jedes Gespräch öffnen; nach R8 speichern, laden, R9 lösen.
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **Gegenstände (R5-P-01, R5-P-19):** `Zustand.genommen` (gespeichert) merkt jeden Gegenstand, der ins Inventar
+  kam (`I.item_added` in `Spiel._ready`). `CQRaum._zustand_anwenden()` blendet Props nach
+  `Zustand.ist_genommen()` statt nach Popochius `ever_collected`. Alte Spielstände ohne den Eintrag fallen auf
+  `ever_collected` zurück.
+- **Zweites Laden (R5-W1-43):** `CQSaveLoad.daten_anwenden()` leert vorher die Inventare (Spieler, Max, Pixel und
+  alle Figuren aus dem Stand) mit `clean_inventory_bg`.
+- **Gespräche (R5-W1-34, R5-W2-06):** eigenes `_gespraeche_laden()`: alle Gespräche erst auf Anfang (Optionen
+  sichtbar, nicht gewählt), dann je gespeichertem Gespräch die Werte ohne `_has_done_init`, `build_options()`,
+  danach die Optionen.
+- **Zahlen (R5-RC-01):** `Zustand._ganzzahl_wenn_moeglich()` wandelt auch in Listen und Tabellen.
+- **Welt-3-Ende (R5-W3-22):** `welt_3.gd`: Schluss-Szene in `_abschluss_basis()` und `_abschluss_strasse()`
+  geteilt; `nach_laden_widerstandsbasis` und `nach_laden_unterstadt_strasse` setzen sie fort, wenn R11 gelöst ist.
+- **Test:** `tests/speichern_laden.gd` (16 Prüfungen, in der CI): älterer Stand, zweites Laden, Gespräch im
+  frischen Prozess, Gespräch ohne Eintrag im Stand, Zahlen in Listen.
+
+Offen: R5-W1-44 (Waldemar nach dem Laden), R5-W1-39 (Pixel-Zurufe nach dem Laden), R5-P-07 (Hauptmenü ohne
+Neustart); das Welt-3-Ende ist nur im Code und als Methodenprüfung getestet, nicht mit einem echten Stand.
 
 ## Zulieferungen
 
