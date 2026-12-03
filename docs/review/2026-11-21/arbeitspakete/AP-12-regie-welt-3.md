@@ -76,9 +76,10 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 - **Morphäus fängt Pixel (R5-AN-64):** Morphäus geht von der Seite, auf der Max nicht steht, zu Pixel, spielt dort `kater_halten` (der fertige, bisher zurückgestellte Bogen W3-P30) und hält den Kater bis zur Blende; Pixel ist dafür ausgeblendet und spricht aus Morphäus' Armen. Nach dem Ebenenwechsel ist Pixel wieder sichtbar. `fangen` ist damit zurückgestellt. GIF `ap12_morphaeus_faengt_pixel.gif`.
 - **Opas Nachricht (R5-W3-24):** Piepsi steht bei x 1170 statt 1245 und ist damit ganz im Bild (Layout und Raumszene); Pixel geht vor seinem Satz an den Tisch; mit „Die Tasse kippt“ blendet der Hintergrund weich auf „Kaffee am Boden“ (neuer Schalter `W3_KAFFEE`, gleiche Bilder wie nach R13). Das Hologramm war schon gebaut (AP-08) und steht jetzt im Bild. GIF `ap12_opas_nachricht.gif`.
 - **Kammern 2 und 3 (R5-AN-71):** Der Laser wird mit `W3_KAM2_NAR_0090` matt (weiche Blende, Schalter `W3_LASER_MATT`), Max geht mit seinem Satz durch das Lasertor. In Kammer 3 springt die Tür mit `W3_KAM3_NAR_0100` auf (`W3_KAM3_TUER`, das Schlüsselloch redet dann nicht mehr), Bernd steigt mit `davonschweben` auf und blendet aus, das Huhn plumpst zu Boden und bleibt als Vordergrund liegen (`W3_KAM3_HUHN`). Ältere Spielstände mit R9d bekommen beide Schalter beim Betreten. GIFs `ap12_kammer2.gif`, `ap12_kammer3.gif`.
-- Tests: `welt_3_anspiel.gd` 201/0, `alles_pruefen` grün.
+- **Schluss-Strecke (R5-W3-25, Teil):** Die Dachboden-Ankunft ist seit AP-09 Teil 2 in Ankunft, Übergabe (eigener Klick mit der Zelle) und Rest geteilt. Neu: Mit `ZS3_DACH_NAR_0090` trägt Opa die Zelle zur Kiste mit den Fernbedienungen und legt sie hinein; mit `ZS3_DACH_NAR_0130` läuft Pixel hin, springt hinein, wühlt, kommt mit der Zelle im Maul zurück und legt sie auf die Werkbank (`room_dachboden.gd`, `_zelle_tragen`, `_pixel_wuehlt`). GIF `ap12_zs3_zelle_kiste.gif`.
+- Tests: `welt_3_anspiel.gd` 201/0, `prolog_durchlauf.gd` 989/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen), Schluss-Strecke (R5-W3-25).
+**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
 
 ## Belege und Quellen
 

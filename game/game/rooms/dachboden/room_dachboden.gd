@@ -651,6 +651,10 @@ func _zs_schritte(nr: int, zeilen: Array) -> Array:
 			schritte.append(_verwandlung_zeigen)   # Glitzer und Plopp beim Ablegen
 		elif z == "ZS2_DACH_NAR_0090":
 			schritte.append(_staubwolke_zeigen)    # Opa klopft den Mehlsack ab
+		elif z == "ZS3_DACH_NAR_0090":
+			schritte.append(_zelle_in_die_kiste)   # R5-W3-25: Opa trägt die Zelle zur Kiste
+		elif z == "ZS3_DACH_NAR_0130":
+			schritte.append(_pixel_holt_die_zelle) # R5-W3-25: Pixels Kisten-Sprung als Bewegung
 		schritte.append(Spiel.z(z.split("_")[2], z))
 	return schritte
 
@@ -693,6 +697,79 @@ func _verwandlung_zeigen() -> void:
 
 func _staubwolke_zeigen() -> void:
 	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_staubwolke.png", 5, WERKBANK_ABLAGE, 6.0, 50, 0.25, 2.0)
+
+
+## Zwischenspiel 3 (R5-W3-25): Opa trägt die Zelle in die Kiste mit den Fernbedienungen, Pixel springt
+## hinein, wühlt und legt sie zurück auf die Werkbank. Beides läuft neben den Erzählerzeilen her.
+const KISTE_FERNBEDIENUNGEN := Vector2(104, 296)   # Öffnung der Kiste (Hotspot kiste_mit_fernbedienungen)
+const VOR_DER_KISTE := Vector2(168, 324)
+var _getragen_von: Node2D
+
+
+func _zelle_in_die_kiste() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Opa") or not is_instance_valid(_mitbringsel_bild):
+		return
+	_zelle_tragen()
+
+
+func _zelle_tragen() -> void:
+	var opa: PopochiuCharacter = C.Opa
+	var start := opa.position
+	_traegt(opa, Vector2(16, -84))   # in Brusthöhe
+	await opa.walk_to(VOR_DER_KISTE)
+	if not is_instance_valid(_mitbringsel_bild):
+		return
+	opa.schauen_zu(KISTE_FERNBEDIENUNGEN.x)
+	_getragen_von = null
+	var t := _mitbringsel_bild.create_tween()
+	t.tween_property(_mitbringsel_bild, "position", KISTE_FERNBEDIENUNGEN, 0.5).set_trans(Tween.TRANS_QUAD)
+	t.tween_callback(func(): _mitbringsel_bild.visible = false)
+	await t.finished
+	await opa.walk_to(start)
+	opa.schauen_zu(VOR_DER_KISTE.x)
+
+
+func _pixel_holt_die_zelle() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Pixel") or not is_instance_valid(_mitbringsel_bild):
+		return
+	_pixel_wuehlt()
+
+
+func _pixel_wuehlt() -> void:
+	var pix := C.get_character("Pixel") as CQFigur
+	if pix == null:
+		return
+	var start := pix.position
+	await pix.laufen_zu(VOR_DER_KISTE + Vector2(4, 2), 120.0)
+	pix.schauen_zu(KISTE_FERNBEDIENUNGEN.x)
+	if pix.hat_animation("springen"):
+		await pix.geste("springen")
+	pix.visible = false   # in der Kiste: er wühlt
+	await get_tree().create_timer(1.3).timeout
+	if not is_instance_valid(pix):
+		return
+	pix.visible = true
+	if is_instance_valid(_mitbringsel_bild):
+		_mitbringsel_bild.visible = true
+		_traegt(pix, Vector2(-14, -14))   # im Maul
+	await pix.laufen_zu(Vector2(OPA_WERKBANK.x - 50.0, OPA_WERKBANK.y + 6.0), 110.0)
+	pix.schauen_zu(WERKBANK_ABLAGE.x)
+	_getragen_von = null
+	if is_instance_valid(_mitbringsel_bild):
+		var t := _mitbringsel_bild.create_tween()
+		t.tween_property(_mitbringsel_bild, "position", WERKBANK_ABLAGE, 0.5).set_trans(Tween.TRANS_QUAD)
+	await get_tree().create_timer(0.6).timeout
+	await pix.laufen_zu(start, 110.0)
+
+
+## Das Mitbringsel-Bild folgt der Figur (Hand oder Maul), bis _getragen_von wechselt.
+func _traegt(figur: Node2D, versatz: Vector2) -> void:
+	_getragen_von = figur
+	while _getragen_von == figur and is_instance_valid(figur) and is_instance_valid(_mitbringsel_bild):
+		var spr := figur.get_node_or_null("Sprite2D") as Sprite2D
+		var v := Vector2(-versatz.x if spr and spr.flip_h else versatz.x, versatz.y) * absf(figur.scale.y)
+		_mitbringsel_bild.position = figur.position + v
+		await get_tree().process_frame
 
 
 ## Opa trägt das Mitbringsel zur Werkbank und stellt es neben den Eierkarton (R5-AN-69, R5-W2-34).
