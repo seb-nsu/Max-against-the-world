@@ -1541,9 +1541,10 @@ func auswahl(texte: Array) -> int:
 ## Lösungen standen im Menü in Lösungsreihenfolge). Die Rückgabe ist der Index in [texte], wie bei
 ## auswahl(). Dieselbe Liste erscheint in einer Sitzung immer gleich gemischt, damit Max nicht
 ## bei jedem Schritt neu suchen muss; nie in der Ausgangsreihenfolge. Vorgaben (Tests) beziehen
-## sich auf die Ausgangsreihenfolge.
+## und der Testmodus beziehen sich auf die Ausgangsreihenfolge.
 func auswahl_gemischt(texte: Array, von := 0, bis := -1) -> int:
-	if not vorgabe_auswahl.is_empty():
+	# Tests (Vorgabe oder Testmodus) wählen nach der Ausgangsreihenfolge
+	if not vorgabe_auswahl.is_empty() or testmodus:
 		return await auswahl(texte)
 	var reihe := mischreihe(texte, von, bis)
 	var w := await auswahl(reihe.map(func(i): return texte[i]))
