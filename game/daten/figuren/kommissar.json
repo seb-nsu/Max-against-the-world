@@ -151,7 +151,13 @@
     1,
     1
    ]
+  },
+  "walk": {
+   "von": 25,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 64
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (kommissar) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ }
 }

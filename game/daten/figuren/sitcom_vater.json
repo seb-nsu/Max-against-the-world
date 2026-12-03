@@ -92,7 +92,13 @@
     0,
     0
    ]
+  },
+  "walk": {
+   "von": 21,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true,
+   "schritt_px": 32
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (sitcom_vater) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ }
 }

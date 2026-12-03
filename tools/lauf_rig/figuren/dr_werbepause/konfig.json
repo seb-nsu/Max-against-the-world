@@ -1,0 +1,10 @@
+{"stand": "stand.png", "winkel": "../../clips/rennen_meshy.json", "zyklus": [0, 16], "bilder": 8,
+ "huefte": [199, 172], "huefte_fern_dx": -3,
+ "ober": {"zeilen": [180, 215], "spalten": [187, 211], "laenge": 40},
+ "unter": {"zeilen": [215, 252], "spalten": [187, 211], "laenge": 40},
+ "schuh": {"zeilen": [252, 263], "spalten": [186, 224], "gelenk": [197, 254]},
+ "rumpf_bis": 179, "zentrieren": "voll", "ausschlag": 0.8, "fuss_faktor": 0.5, "fern_dunkel": 0.6,
+ "rand": 20, "ms": 80,
+ "bein_farben": [[72, 77, 107], [28, 28, 46], [5, 4, 9], [13, 14, 14], [63, 129, 212], [103, 185, 107], [228, 66, 68], [241, 220, 98]],
+ "schuh_farben": [[5, 4, 9], [13, 14, 14], [28, 28, 46], [29, 5, 19], [38, 43, 68]],
+ "umriss": [38, 43, 68], "dicke_ober": 11, "dicke_unter": 10, "dicke_saum": 9}

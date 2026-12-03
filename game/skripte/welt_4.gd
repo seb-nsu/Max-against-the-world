@@ -1063,6 +1063,12 @@ func _besuch_r3() -> void:
 	Zustand.setze("W4_KOMMISSAR_IN_SITCOM")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
+	# Er kommt zur Küche herein (PC-Liste Zeile 20): vom rechten Bildrand an seinen Platz
+	var k = C.get_character("Kommissar")
+	if k is CQFigur and k.is_inside_tree():
+		var platz: Vector2 = k.position
+		k.hinstellen(Vector2(platz.x + 220.0, platz.y))
+		await k.laufen_zu(platz, 90.0)
 	await _szene(["W4_SIT_KOM_0510", "W4_SIT_VAT_0520", "W4_SIT_SMU_0530", "W4_SIT_KOM_0540",
 		"W4_SIT_VAT_0550", "W4_SIT_SOH_0560", "W4_SIT_VAT_0570", "W4_SIT_NAR_0580", "W4_SIT_MAX_0590",
 		_geben.bind("taste_pause"), "W4_SIT_KOM_0600", "W4_SIT_MAX_0610", "W4_SIT_KOM_0620",
@@ -1195,9 +1201,17 @@ func _hyaene_abgang() -> void:
 	var h = C.get_character("Hyaene")
 	if not h is CQFigur or not h.is_inside_tree():
 		return
+	# Der Kommissar geht hin und führt sie ab (PC-Liste Zeile 20): Gang aus dem Lauf-Rig, danach zurück an seinen Platz
+	var k = C.get_character("Kommissar")
+	var k_platz := Vector2.ZERO
+	if k is CQFigur and k.is_inside_tree() and k.visible:
+		k_platz = k.position
+		await k.laufen_zu(Vector2(h.position.x + 50.0, h.position.y), 90.0)
 	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 70.0)
 	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
 	Spiel.figur_hier("Hyaene", false)
+	if k_platz != Vector2.ZERO:
+		await k.laufen_zu(k_platz, 90.0)
 
 
 func gegenstand_geier(_obj, iid) -> bool:
@@ -1279,11 +1293,27 @@ func _zombies_zurueck() -> void:
 ## Die Küchentür kommt per Bild-in-Bild in den Keller (R6).
 func _genre_tuer() -> void:
 	await _szene(["W4_KELL_MAX_0210", "W4_KELL_NAR_0220", "W4_KELL_MAX_0230", "W4_KELL_SOH_0240",
-		"W4_KELL_SMU_0250", "W4_KELL_MAX_0260", "W4_KELL_NAR_0270", "W4_KELL_VAT_0280", "W4_KELL_GST_0290",
+		"W4_KELL_SMU_0250", "W4_KELL_MAX_0260", "W4_KELL_NAR_0270", _vater_kommt_herein, "W4_KELL_VAT_0280", "W4_KELL_GST_0290",
 		_geist_flucht, "W4_KELL_MAX_0300", "W4_KELL_VAT_0310", "W4_KELL_MAX_0320", "W4_KELL_VAT_0330"])
 	Zustand.loese("R6")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
+
+
+## Der Vater kommt durch die neue Tür die Stufen herunter (KELL_VAT_0280, PC-Liste Zeile 20): Gang aus dem
+## Lauf-Rig im normalen Bild, am Platz setzt er sich auf die Kiste (Variante sitcom_vater_kiste).
+func _vater_kommt_herein() -> void:
+	if not is_instance_valid(R.current) or _raum_id() != "spukhaus_keller":
+		return
+	var platz := Vector2(240, 300)
+	Spiel.figur_hier("SitcomVater", true, Vector2(105, 282))
+	var v = C.get_character("SitcomVater")
+	if not v is CQFigur or not v.is_inside_tree():
+		return
+	if v.grafik_variante != "":
+		v.grafik_laden("")
+	await v.laufen_zu(platz, 80.0)
+	_variante("SitcomVater", "sitcom_vater_kiste")
 
 
 ## Der Geist flieht (KELL_GST_0290) von Max weg durch die Wand und bleibt danach fort (Flucht-Pose aus
@@ -1433,7 +1463,7 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 			if not _g("R11b"):
 				await _sag("W4_WERB_MAX_0090")
 				return true
-			await _szene(["W4_WERB_MAX_0190", "W4_WERB_NAR_0200", "W4_WERB_WER_0210", "W4_WERB_WIL_0250"])
+			await _szene(["W4_WERB_MAX_0190", "W4_WERB_NAR_0200", "W4_WERB_WER_0210", _werbepause_flucht, "W4_WERB_WIL_0250"])
 			await _abgeben("bananenschale")
 			Zustand.loese("R11c")
 			if is_instance_valid(R.current):
@@ -1443,6 +1473,15 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 			await _szene(["W4_WERB_NAR_0230", "W4_WERB_MAX_0240"])
 			return true
 	return false
+
+
+## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
+func _werbepause_flucht() -> void:
+	var w = C.get_character("DrWerbepause")
+	if not w is CQFigur or not w.is_inside_tree():
+		return
+	await w.laufen_zu(Vector2(1400, w.position.y), 330.0, "rennen")
+	Spiel.figur_hier("DrWerbepause", false)
 
 
 func gegenstand_werbepause(obj, iid) -> bool:
