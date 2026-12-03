@@ -1587,6 +1587,37 @@ func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> vo
 		sp.queue_free()
 
 
+## Abreise durch den Zapp-O-Mat (AP-08, PF-P10, PF-P11, PF-G05): Max und Pixel stemmen sich gegen den Sog
+## (Geste „gezogen“), werden zum Bildschirm hin klein und verschwinden im Wirbel; dann schließt sich der
+## Kreis. Größe, Deckkraft und Ruhebild werden hinter der Blende zurückgesetzt.
+func _abreise() -> void:
+	var ziel := zapp_bildschirm()
+	var gesogen: Array = []
+	for c in [C.Max, C.get_character("Pixel")]:
+		if c is CQFigur and c.is_inside_tree() and c.visible:
+			gesogen.append([c, c.scale, c.modulate])
+			c.schauen_zu(ziel.x)
+			if c.hat_animation("gezogen"):
+				c.geste("gezogen", false, CQFigur.GESTE_HALTEN)
+	effekt_einmal("finale_einsaugen", 8, ziel, 11.0)   # PF-G05: Sog in den Bildschirm (läuft 0,7 s neben dem Sog)
+	await get_tree().create_timer(0.55).timeout
+	if not gesogen.is_empty():
+		var tw := create_tween().set_parallel()
+		for g in gesogen:
+			tw.tween_property(g[0], "position", ziel + Vector2(0, 30), 0.35).set_ease(Tween.EASE_IN)
+			tw.tween_property(g[0], "scale", g[1] * 0.15, 0.35).set_ease(Tween.EASE_IN)
+			tw.tween_property(g[0], "modulate:a", 0.0, 0.35).set_ease(Tween.EASE_IN)
+		await tw.finished
+	# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
+	await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+	_nach_blende = true
+	for g in gesogen:
+		if is_instance_valid(g[0]):
+			g[0].geste_ende()
+			g[0].scale = g[1]
+			g[0].modulate = g[2]
+
+
 ## Mitte des Bildschirms am Zapp-O-Mat im aktuellen Raum (Prop-Mitte plus Versatz des Bildschirms im Bild)
 func zapp_bildschirm() -> Vector2:
 	if is_instance_valid(R.current) and R.current.has_method("get_prop"):
@@ -1603,10 +1634,7 @@ func prolog_beenden() -> void:
 	Klang.geraeusch("zappomat_sog")
 	Klang.musik("zappomat")
 	if not testmodus:
-		await effekt_einmal("finale_einsaugen", 8, zapp_bildschirm(), 11.0)   # PF-G05: Sog in den Bildschirm
-		# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
-		_nach_blende = true
+		await _abreise()
 	prolog_beendet.emit()
 	await welt_beginnen("welt-1")
 
@@ -1622,6 +1650,11 @@ var _nach_blende := false
 
 
 func welt_beginnen(ab: String) -> void:
+	# Abreise aus dem Zwischenspiel: derselbe Sog wie am Ende des Prologs (AP-08)
+	if not testmodus and not _nach_blende and is_instance_valid(R.current) \
+			and R.current.script_name == Bauplan.raum_script_name("dachboden"):
+		Klang.geraeusch("zappomat_sog")
+		await _abreise()
 	var mit := ["Reisetasche", PIXEL_FELD]
 	mit.append_array(CQReisetasche.PFLICHT)
 	mit.append_array(Zustand.wert("TASCHE", []))

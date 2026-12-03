@@ -14,6 +14,7 @@ ersetzt nur die Gesten, die es selbst baut.
 Aufruf: python3 tools/grafik_w4/gesten_w4.py <arbeitsordner> [figur …]
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,13 +25,14 @@ WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w3"))
 import figuren_einbau as fe  # noqa: E402
 
-SPEZ = Path(__file__).with_name("gesten_folgen.txt")
+SPEZ = Path(os.environ.get("GESTEN_SPEZ") or Path(__file__).with_name("gesten_folgen.txt"))   # Finale: tools/grafik_finale/gesten_folgen.txt
 # Gesten, die nicht im Stand beginnen (sitzend, Schleifen am Hebel): Sie werden mit einem vorangestellten Stand
 # gebaut, damit sie fußgenau zum Stand liegen (die Lage sucht figuren_einbau über den Stand), danach fällt dieses
 # erste Bild aus der Abspielfolge; das erste Bild wird nicht gegen den Stand geprüft.
 NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("zappmann", "halb_aufstehen"),
                        ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen"),
-                       ("zappmann", "sitzen"), ("zombie", "aufstehen"), ("gepard", "hinlegen")}
+                       ("zappmann", "sitzen"), ("zombie", "aufstehen"), ("gepard", "hinlegen"),
+                       ("max", "gezogen"), ("pixel", "gezogen")}   # Finale: Sog, beginnt schon schräg
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
                         "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen", "erstarren",
@@ -128,8 +130,9 @@ def main():
             if (fig, name) in NICHT_AUS_DEM_STAND:
                 e = daten["animationen"][name]
                 e["folge"] = (e.get("folge") or list(range(e["bilder"])))[1:]
-        daten["quelle"] = (f"tools/grafik_w4/gesten_w4.py ({fig}) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, "
-                           "Folgen in tools/grafik_w4/gesten_folgen.txt")
+        if not os.environ.get("GESTEN_SPEZ"):   # Finale-Gesten kommen dazu, die Quelle des Blatts bleibt
+            daten["quelle"] = (f"tools/grafik_w4/gesten_w4.py ({fig}) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, "
+                               "Folgen in tools/grafik_w4/gesten_folgen.txt")
         pfad.write_text(json.dumps(daten, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(bericht))
 

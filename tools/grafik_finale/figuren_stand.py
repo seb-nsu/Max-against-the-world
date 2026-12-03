@@ -4,7 +4,7 @@ Wie tools/grafik_w4/figuren_stand.py: Magenta freistellen (streng, ohne Entfärb
 dann tools/figur.py sprite --palette keine --kontur 262b44 auf die Größe aus game/daten/raeume/finale.json.
 Danach baut tools/grafik_w4/reden_ruhe.py Ruhe und Reden (Einträge oma und mutter dort).
 
-Aufruf: python3 tools/grafik_finale/figuren_stand.py <ordner mit PF-F06_oma.png …> <arbeitsordner>
+Aufruf: python3 tools/grafik_finale/figuren_stand.py <ordner mit PF-F06_oma.png …> <arbeitsordner> [figur …]
 Ausgabe: <arbeit>/stand/<id>.png (auch als Quelle für reden_ruhe.py und das Lauf-Rig)
 """
 import subprocess
@@ -15,7 +15,8 @@ WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w4"))
 import figuren_stand as fs  # noqa: E402
 
-BLAETTER = {"oma": ("PF-F06_oma_v2.png", 189), "mutter": ("PF-F07_mutter_v2.png", 196)}   # v2: Beine und Schuhe getrennt (Sebastian, 03.12.)
+BLAETTER = {"oma": ("PF-F06_oma_v2.png", 189), "mutter": ("PF-F07_mutter_v2.png", 196),
+            "zeldina_finale": ("PF-F14_zeldina_finale.png", 196)}   # Kleid ohne Umzugskarton (03.12.)   # v2: Beine und Schuhe getrennt (Sebastian, 03.12.)
 
 
 # figur.py zieht das Weiß der Turnschuhe auf Hautfarbe (sah wie Sandalen aus): ab dieser Zeile Hauttöne
@@ -29,7 +30,9 @@ BRAUN = {(83, 45, 79): (96, 60, 50), (108, 63, 99): (128, 86, 66), (46, 5, 34): 
 # Linie bis zum Profil mit Mundwinkel. Pixel (x, y, Farbe); reden_ruhe.py legt den offenen Mund an dieselbe Stelle.
 MUND = {"oma": [(x, 40, (16, 6, 13)) for x in range(47, 52)] + [(51, 39, (181, 132, 126))],
         # Mutter (Sebastian 03.12.): der Mund war nur ein brauner Strich; jetzt ein dunkles Lächeln mit Winkel
-        "mutter": [(x, 30, (20, 6, 6)) for x in range(43, 48)] + [(42, 29, (20, 6, 6)), (48, 30, (204, 148, 135))]}
+        "mutter": [(x, 30, (20, 6, 6)) for x in range(43, 48)] + [(42, 29, (20, 6, 6)), (48, 30, (204, 148, 135))],
+        # Zeldina (Finale): entschlossenes Grinsen, Winkel hinten leicht hoch
+        "zeldina_finale": [(x, 35, (40, 16, 20)) for x in range(61, 65)] + [(60, 34, (40, 16, 20))]}
 
 # Mutters Turnschuhe kommen aus figur.py zerfasert (dunkle Schnürsenkel-Streifen, grüne Pixel in der Sohle).
 # Sie werden im Stand neu gezeichnet, aus demselben Muster wie im Lauf-Rig (tools/lauf_rig/figuren/mutter/konfig.json,
@@ -113,7 +116,10 @@ def mund_setzen(png, pixel):
 
 def main():
     quelle, arbeit = Path(sys.argv[1]), Path(sys.argv[2])
+    nur = set(sys.argv[3:])
     for fid, (datei, hoehe) in BLAETTER.items():
+        if nur and fid not in nur:
+            continue
         frei = arbeit / "frei" / f"{fid}.png"
         ziel = arbeit / "stand" / f"{fid}.png"
         frei.parent.mkdir(parents=True, exist_ok=True)

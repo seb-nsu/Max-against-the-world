@@ -1,6 +1,6 @@
 {
  "bild": [
-  76,
+  122,
   198
  ],
  "animationen": {
@@ -28,6 +28,56 @@
    "ms": 95,
    "schleife": true,
    "schritt_px": 80
+  },
+  "erschrocken": {
+   "von": 16,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "durchatmen": {
+   "von": 18,
+   "bilder": 2,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "zettel_hinhalten": {
+   "von": 20,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
  }
 }

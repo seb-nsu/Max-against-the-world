@@ -29,7 +29,7 @@ extends RefCounted
 
 ## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
 const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
-	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd"]
+	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd", "res://skripte/gesten_finale.gd"]
 static var WELTEN: Array = _welten_laden()
 
 

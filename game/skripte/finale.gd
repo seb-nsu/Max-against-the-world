@@ -288,6 +288,10 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		if plan[sn] and not raum.has_character(sn):
 			pos = raum.get_marker_position(sn) if raum.has_marker(sn) else Vector2(187 + 53 * plan.keys().find(sn), 307)
 		Spiel.figur_hier(sn, plan[sn], pos)
+	# Zeldina trägt im Finale Kleid und Zauberstab, nicht den Umzugskarton aus Welt 1 (PF-F14, Blatt zeldina_finale)
+	var zel = C.get_character("Zeldina")
+	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
+		zel.grafik_laden("zeldina_finale")
 #endregion
 
 #region Heimkehr und Stufe 1 #######################################################################

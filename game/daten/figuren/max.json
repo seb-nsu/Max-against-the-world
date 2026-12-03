@@ -1,6 +1,6 @@
 {
  "bild": [
-  280,
+  360,
   193
  ],
  "animationen": {
@@ -1147,8 +1147,75 @@
     0,
     0
    ]
+  },
+  "teig_gesicht": {
+   "von": 321,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "kopf_schuetteln": {
+   "von": 323,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "goldene_fernbedienung": {
+   "von": 325,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "gezogen": {
+   "von": 327,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  },
- "spalten": 58,
- "quelle": "tools/grafik_w4/gesten_w4.py (max) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "spalten": 45
 }

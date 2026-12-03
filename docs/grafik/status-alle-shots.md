@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 27 | 4 | 0 | 0 | 36 | 67 |
+| Prolog und Finale (PF) | 46 | 4 | 0 | 0 | 17 | 67 |
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **420** | **7** | **0** | **1** | **139** | **567** |
+| **gesamt** | **439** | **7** | **0** | **1** | **120** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -38,35 +38,35 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B14 | Opa: An der Werkbank schrauben | Bewegung | runde2/PF-B14_opa_werkbank.png (+1 weitere) | opa_werkbank | eingebaut, in main (PR #30) |  |
 | PF-B15 | Opa: Kopf kratzen | Bewegung | fehlt | opa_kopf_kratzen | eingebaut, in main (PR #30) |  |
 | PF-R01 | Dachboden | Raum | w0_bg_dachboden_v03 mit drei Lichtstimmungen | – | eingebaut, in main |  |
-| PF-R02 | Dachboden, Finale | Raum | – | – | nicht eingebaut | fehlt; Bild-zu-Bild aus dem Dachboden (läuft, dann steht im selben Chat), Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-R02 | Dachboden, Finale | Raum | w0_bg_dachboden_finale_v01, finale2_v01 | – | eingebaut (PR #55) | Maschine im Hintergrund gemalt; Kalenderkreis per kalender.py |
 | PF-R03 | Wohnzimmer | Raum | w0_bg_wohnzimmer_v03 | – | eingebaut, in main |  |
-| PF-R04 | Wohnzimmer, Geburtstag | Raum | – | – | nicht eingebaut | fehlt; Bild-zu-Bild über „Wohnzimmer, Abend“, Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-R05 | Treppenhaus | Raum | w0_bg_treppenhaus_v02 | – | eingebaut, in main | Abend-Fassung fürs Finale fehlt (Bild-zu-Bild) |
-| PF-R06 | Supermarkt | Raum | – | – | nicht eingebaut | Platzhalter im Spiel; neues Konzeptbild, Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-R04 | Wohnzimmer, Geburtstag | Raum | w0_bg_wohnzimmer_geburtstag_v01 | – | eingebaut (PR #55) | Kuchen, Girlande, Geschenke gemalt (prolog.yaml F1d) |
+| PF-R05 | Treppenhaus | Raum | w0_bg_treppenhaus_v02 | – | eingebaut, in main | Abend-Fassung w0_bg_treppenhaus_abend_v01 liegt vor (PR #55) |
+| PF-R06 | Supermarkt | Raum | w0_bg_supermarkt_v01 | – | eingebaut (PR #55) | ersetzt den Platzhalter (finale.yaml) |
 | PF-F01 | Max | Figur | max.png | – | eingebaut, in main |  |
 | PF-F02 | Pixel | Figur | pixel.png | – | eingebaut, in main |  |
 | PF-F03 | Pixel, schlafend | Figur | pixel.png, Bewegung schlafen | – | abgedeckt durch andere Grafik (Bewegung schlafen) |  |
 | PF-F04 | Opa Konrad | Figur | opa.png | – | eingebaut, in main |  |
 | PF-F05 | Opa auf dem Sofa | Figur | – | – | nicht eingebaut | Welt 3/4-Szene; Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-F06 | Oma | Figur | – | – | nicht eingebaut | Platzhalter; zuerst, weil Meshy (PC-Liste Zeile 23) darauf wartet |
-| PF-F07 | Mutter | Figur | – | – | nicht eingebaut | Platzhalter; zuerst, weil Meshy (PC-Liste Zeile 23) darauf wartet |
+| PF-F06 | Oma | Figur | quellen_031220/finale (Figurenblatt) | oma | eingebaut (PR #55) | Stand, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 7 Gesten |
+| PF-F07 | Mutter | Figur | quellen_031220/finale (Figurenblatt) | mutter | eingebaut (PR #55) | Stand, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 3 Gesten |
 | PF-F08 | Max mit Drachenei | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
 | PF-F09 | Max mit Pharaonenkorn | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
 | PF-F10 | Max mit Energiezelle | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
-| PF-F11 | Max mit Goldener Fernbedienung | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-F12 | Opa mit Zündkapsel | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-F13 | Oma mit Gabel | Figur | – | – | nicht eingebaut | nach PF-F06, im selben Chat |
-| PF-F14 | Zeldina, Finale | Figur | – | – | nicht eingebaut | Prompt am 3.12. auf das Kleid aus dem Spiel umgestellt (kein Umhang); danach PF-B06 neu |
-| PF-F15 | Pixel auf dem Schrank | Figur | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-P01 | Oma | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P02 | Oma 2 | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P03 | Mutter | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P04 | Opa Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P05 | Opa Finale 2 | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P06 | Zeldina Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-F11 | Max mit Goldener Fernbedienung | Figur | quellen_031220/finale/PF-F11_max_goldene_fernbedienung.png | max: goldene_fernbedienung | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
+| PF-F12 | Opa mit Zündkapsel | Figur | quellen_031220/finale/PF-F12_opa_zuendkapsel.png | opa: zuendkapsel_hoch | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
+| PF-F13 | Oma mit Gabel | Figur | quellen_031220/finale/PF-F13_oma_gabel.png | oma: gabel | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
+| PF-F14 | Zeldina, Finale | Figur | quellen_031220/finale/PF-F14_zeldina_finale.png | zeldina_finale | eingebaut | Eigenes Blatt zeldina_finale (figuren_stand.py, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 8 Bilder, zwei Beine geprüft); finale.gd lädt es im Finale |
+| PF-F15 | Pixel auf dem Schrank | Figur | quellen_031220/finale/PF-F15_pixel_schrank.png | – | nicht eingebaut | Bild liegt vor; Startbild für vom_schrank_fallen im Wohnzimmer (FI_WOHN_NAR_0280), Szene noch ohne Pixel auf dem Schrank |
+| PF-P01 | Oma | Posenbogen | quellen_031220/finale/PF-P01_oma.png | oma: arme_verschraenken, zeigefinger, haende_huefte, kuchen_schneiden | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
+| PF-P02 | Oma 2 | Posenbogen | quellen_031220/finale/PF-P02_oma2.png | oma: keks_beissen, massband | eingebaut, auf Zweig (PR #55) | Maßband erst für die Abspann-Fotos |
+| PF-P03 | Mutter | Posenbogen | quellen_031220/finale/PF-P03_mutter.png | mutter: erschrocken, durchatmen, zettel_hinhalten | eingebaut, auf Zweig (PR #55) | Pose 3 (bückt sich an einen Hocker aus dem Bogen) ausgelassen |
+| PF-P04 | Opa Finale | Posenbogen | quellen_031220/finale/PF-P04_opa_finale.png | opa: ei_einsetzen, batterie_einlegen, fernbedienung_zielen, suchen | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
+| PF-P05 | Opa Finale 2 | Posenbogen | quellen_031220/finale/PF-P05_opa_finale2.png | opa: klein, zettel_reichen, dirigieren, mehl_lachen | eingebaut, auf Zweig (PR #55) | dirigieren erst für die Abspann-Fotos |
+| PF-P06 | Zeldina Finale | Posenbogen | quellen_031220/finale/PF-P06_zeldina_finale.png | abstauben, decke_ansehen, kuchenteller, massband | eingebaut | Auf dem Blatt zeldina_finale; an FI_RUF_NAR_0060, FI_AUFL_NAR_0190, FI_WOHN_ZEL_0370 |
 | PF-P07 | Roboter-Hausmeister | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P08 | Max Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
-| PF-P09 | Pixel Finale | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P08 | Max Finale | Posenbogen | quellen_031220/finale/PF-P08_max_finale.png | max: teig_gesicht, kopf_schuetteln | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
+| PF-P09 | Pixel Finale | Posenbogen | quellen_031220/finale/PF-P09_pixel_finale_v2.png | pixel: entsetzt | eingebaut, auf Zweig (PR #55) | liegende Pose nur fürs Abspann-Foto 5 |
 | PF-B16 | Effekt: Aus dem Bildschirm | Effekt | quellen_031220/finale/PF-B16_aus_dem_bildschirm.png | finale_aus_dem_bildschirm | eingebaut, auf Zweig (PR #55) | Max kommt im Finale aus dem Zapp-O-Mat (finale.gd `_kommt`) |
 | PF-B17 | Effekt: Ofenfenster zappt | Effekt | quellen_031220/finale/PF-B17_ofenfenster_zappt.png | finale_ofenfenster | eingebaut, auf Zweig (PR #55) | Fehlversuch Taste Programm (FI_RAET_NAR_0310) |
 | PF-B18 | Effekt: Kuchenduft | Effekt | quellen_031220/finale/PF-B18_kuchenduft.png | finale_kuchenduft | eingebaut, auf Zweig (PR #55) | ab F1d aus der offenen Ofentür |
@@ -87,8 +87,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | aus dem Inventarbild verkleinert (tools/grafik_finale/loeffel.py): in der Ofentür, nach der Auflösung in der Teigpfütze |
 | PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | angeschnittener Kuchen ab FI_WOHN_NAR_0010; der ganze Kuchen mit Kerzen ist ins Wohnzimmer gemalt |
 | PF-G15 | Abspann-Requisiten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-P10 | Max wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| PF-P11 | Pixel wird gezogen | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| PF-P10 | Max wird gezogen | Posenbogen | quellen_031220/finale/PF-P10_max_gezogen.png | max: gezogen | eingebaut, auf Zweig (PR #55) | Abreise durch den Zapp-O-Mat (spiel.gd `_abreise`, Prolog und Zwischenspiele) |
+| PF-P11 | Pixel wird gezogen | Posenbogen | quellen_031220/finale/PF-P11_pixel_gezogen.png | pixel: gezogen | eingebaut, auf Zweig (PR #55) | Abreise durch den Zapp-O-Mat (spiel.gd `_abreise`) |
 | W1-B01 | Toadi: Rennen | Bewegung | nacht/W1-B01_toadi_rennen.png (+5 weitere) | nein | in main: toadi: walk (3D-Rig) |  |
 | W1-B02 | Toadi: Keuchen | Bewegung | nacht/W1-B02_toadi_keuchen.png | toadi_keuchen | eingebaut, in main (PR #30) |  |
 | W1-B03 | Toadi: Auf Max zeigen | Bewegung | nacht/W1-B03_toadi_zeigen.png | toadi_auf_max_zeigen | eingebaut, in main (PR #30) |  |

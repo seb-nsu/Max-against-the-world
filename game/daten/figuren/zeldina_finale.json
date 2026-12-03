@@ -1,0 +1,101 @@
+{
+ "bild": [
+  116,
+  198
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 310,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 126,
+   "schleife": true
+  },
+  "walk": {
+   "von": 8,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 56
+  },
+  "abstauben": {
+   "von": 16,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "decke_ansehen": {
+   "von": 18,
+   "bilder": 2,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "kuchenteller": {
+   "von": 20,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "massband": {
+   "von": 22,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

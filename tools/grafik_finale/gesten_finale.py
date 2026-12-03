@@ -1,0 +1,113 @@
+"""Finale-Gesten aus den Posenbögen PF-P01 bis PF-P11 und den Figurenbildern PF-F11 bis PF-F13 (eine Pose je Bild).
+
+Ablauf wie in Welt 4 (tools/grafik_w4/gesten_w4.py):
+1. Jeder Bogen wird mit tools/grafik_w4/bew_w4.py --probe auf das Spiel-Sprite umgerechnet (Streifen R plus Posen).
+2. Danach werden Schuhfarben unten im Bild nachgezogen (figur.py macht weiße Turnschuhe zu Haut und braune Schuhe
+   lila; Opas Pantoffeln und Max' Turnschuhe kommen braun heraus): nur in den untersten Zeilen jeder Pose.
+3. gesten_w4.py baut nach tools/grafik_finale/gesten_folgen.txt die Gesten in die Spielblätter.
+Zeldinas Gesten liegen auf ihrem Finale-Blatt zeldina_finale (Stand aus PF-F14, figuren_stand.py; Gang aus dem
+Lauf-Rig), nicht auf dem Welt-1-Blatt mit dem Umzugskarton.
+
+Aufruf: python3 tools/grafik_finale/gesten_finale.py <ordner mit den PF-Bögen> [arbeitsordner]
+"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+WURZEL = Path(__file__).resolve().parents[2]
+B = ["--dick", "0", "--linien", "0.4", "--saett", "1.3", "--probe"]
+MAX = ["--haar", "181425:733e39:0.3", "--farbtausch", "5a6988:3a4466,3a4466:262b44"]   # Hoodie eine Stufe dunkler, wie im Stand
+MAX_HELL = ["--haar", "181425:733e39:0.3", "--farbtausch", "5a6988:3a4466"]   # Jeans bleiben blau
+
+# figur, quelle, bogen, posen, weitere Optionen
+BOEGEN = [
+    ("oma", "p01", "PF-P01_oma", 4, []),
+    ("oma", "p02", "PF-P02_oma2", 3, []),
+    ("oma", "f13", "PF-F13_oma_gabel", 1, []),
+    ("mutter", "p03", "PF-P03_mutter", 4, []),
+    ("opa", "p04", "PF-P04_opa_finale", 4, ["--ref-pose", "1"]),
+    ("opa", "p05", "PF-P05_opa_finale2", 4, []),
+    ("opa", "f12", "PF-F12_opa_zuendkapsel", 1, []),
+    ("zeldina_finale", "p06", "PF-P06_zeldina_finale", 4, []),
+    ("max", "p08", "PF-P08_max_finale", 2, MAX),
+    ("max", "f11", "PF-F11_max_goldene_fernbedienung", 1, MAX),
+    ("max", "p10", "PF-P10_max_gezogen", 2, MAX_HELL + ["--ref-pose", "1"]),
+    ("pixel", "p09", "PF-P09_pixel_finale_v2", 1, ["--bodenreste"]),   # nur Pose 1; die liegende ist fürs Abspann-Foto
+    ("pixel", "p11", "PF-P11_pixel_gezogen", 2, ["--ref-pose", "1"]),
+]
+
+# Schuhe: figur → (Zeilen von unten, {Farbe im Bogen: Farbe im Stand})
+SCHUHE = {
+    "oma": (14, {"532d4f": "603c32", "2e0522": "3a201c"}),
+    "mutter": (14, {"f2c7ac": "ececf0", "e8b796": "c1c1c4", "c28569": "b2b2be"}),
+    "opa": (12, {"733e39": "a22633"}),
+    "max": (12, {"733e39": "e43b44"}),
+}
+
+
+def hex_rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def schuhe_nachziehen(stamm, figur):
+    if figur not in SCHUHE:
+        return
+    zeilen, tausch = SCHUHE[figur]
+    m = json.loads(Path(str(stamm) + ".json").read_text(encoding="utf-8"))
+    w = m["bild"][0]
+    a = np.asarray(Image.open(str(stamm) + ".png").convert("RGBA")).copy()
+    for i, key in enumerate(m["folge"]):
+        if key == "R":
+            continue
+        teil = a[:, i * w:(i + 1) * w]
+        ys = np.nonzero(teil[..., 3].any(1))[0]
+        unten = teil[max(0, ys.max() + 1 - zeilen):ys.max() + 1]
+        for von, nach in tausch.items():
+            treffer = (unten[..., :3] == hex_rgb(von)).all(-1) & (unten[..., 3] > 0)
+            unten[treffer, :3] = hex_rgb(nach)
+    Image.fromarray(a).save(str(stamm) + ".png")
+
+
+# Pixels Fell ist auf den Finale-Bögen fast weiß; bew_w4 hält große weiße Flächen für Karo-Reste und schneidet sie
+# heraus. Vorher auf das Hellgrau des Spiel-Sprites (c0cbdc) tönen.
+WEISS_TOENEN = {"p09", "p11"}
+
+
+def weiss_toenen(pfad, ziel, rechts_weg=None):
+    a = np.asarray(Image.open(pfad).convert("RGB")).astype(float)
+    if rechts_weg:   # zweite Figur weg (sie ragt in den Rahmen der ersten und zerschneidet sie)
+        a[:, rechts_weg:] = (255, 0, 255)
+    hell = a.min(-1)
+    weiss = (hell > 185) & (a.max(-1) - hell < 30)
+    a[weiss] = a[weiss] * (np.array([192, 203, 220]) / 235.0)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(ziel)
+    return ziel
+
+
+def main():
+    quelle = Path(sys.argv[1])
+    arbeit = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-0/fin_posen")
+    env = dict(os.environ, W4_ARBEIT=str(arbeit), GESTEN_SPEZ=str(Path(__file__).with_name("gesten_folgen.txt")))
+    for figur, q, bogen, n, extra in BOEGEN:
+        folge = ",".join(["R"] + [str(i) for i in range(1, n + 1)])
+        bogen_pfad = quelle / f"{bogen}.png"
+        if q in WEISS_TOENEN:
+            arbeit.mkdir(parents=True, exist_ok=True)
+            bogen_pfad = weiss_toenen(bogen_pfad, arbeit / f"{bogen}_getoent.png", 600 if q == "p09" else None)
+        r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/bew_w4.py"), figur, q,
+                            str(bogen_pfad), "--posen", str(n), "--folge", folge] + B + extra,
+                           env=env, capture_output=True, text=True)
+        print(figur, q, (r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1])
+        schuhe_nachziehen(arbeit / figur / "bewegungen" / f"{figur}_{q}", figur)
+    r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/gesten_w4.py"), str(arbeit)],
+                       env=env, capture_output=True, text=True)
+    print(r.stdout[-3000:], r.stderr[-2000:])
+
+
+if __name__ == "__main__":
+    main()

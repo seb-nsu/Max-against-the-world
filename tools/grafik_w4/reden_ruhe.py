@@ -61,6 +61,7 @@ F = {
     # Finale (tools/grafik_finale/figuren_stand.py, 03.12.)
     "oma":              dict(hals=44, kx=(22, 56), mund=(47, 40, 4), huefte=0.56, art="mund", kopf_ruhig=True),
     "mutter":           dict(hals=36, kx=(16, 54), mund=(43, 30, 4), huefte=0.56, art="mund", kopf_ruhig=True),
+    "zeldina_finale":   dict(hals=41, kx=(30, 70), mund=(61, 35, 4), huefte=0.56, art="mund", kopf_ruhig=True),
     "flimmer":          dict(art="schweben"),
     "geist":            dict(art="schweben"),
     "flamingos":        dict(art="schweben"),

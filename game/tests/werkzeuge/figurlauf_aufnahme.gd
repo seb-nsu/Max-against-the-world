@@ -57,7 +57,11 @@ func _lauf() -> void:
 	for i in 10:
 		await process_frame
 	_aufnehmen(figur, 12.0)
-	await f.laufen_zu(Vector2(x2, y), tempo, anim)
+	if x1 == x2:   # gleiche Stelle: die Bewegung „anim“ als Geste abspielen (Gesten in Spieltempo prüfen)
+		await create_timer(0.3).timeout
+		await f.geste(anim)
+	else:
+		await f.laufen_zu(Vector2(x2, y), tempo, anim)
 	await create_timer(0.4).timeout
 	laeuft = false
 	await create_timer(0.2).timeout

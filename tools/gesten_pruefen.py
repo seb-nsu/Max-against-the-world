@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft die Gesten-Tabellen (game/skripte/gesten_einsatz.gd, gesten_welt_1.gd bis gesten_welt_4.gd).
+"""Prüft die Gesten-Tabellen (game/skripte/gesten_einsatz.gd, gesten_welt_1.gd bis gesten_welt_4.gd, gesten_finale.gd).
 
 Für jede Zeile der Tabelle ZEILE: Gibt es die Zeilen-ID im Skript (lokalisierung/texte.csv), gibt es
 das Kürzel als Figur, und hat diese Figur (oder eine ihrer Bild-Varianten) die Bewegung? Für RUHE und
@@ -27,6 +27,7 @@ VARIANTEN = {
     "faecherwedler": ["faecherwedler_gelb"],
     "opa": ["opa_hologramm"],   # Welt 3: Hologramm aus Piepsi (welt_3.gd)
     "fledermann": ["fledermann_kopfueber"],   # Welt 4: kopfüber in Kapitolis (welt_4.gd)
+    "zeldina": ["zeldina_finale"],   # Finale: im Kleid (finale.gd)
 }
 TABELLEN = {
     "gesten_einsatz.gd": ["prolog", "finale", "welt-1", "welt-2", "welt-3", "welt-4"],
@@ -34,6 +35,7 @@ TABELLEN = {
     "gesten_welt_2.gd": ["welt-2"],
     "gesten_welt_3.gd": ["welt-3"],
     "gesten_welt_4.gd": ["welt-4"],
+    "gesten_finale.gd": ["prolog", "finale", "welt-1"],   # Dachboden und Wohnzimmer gehören zum Prolog; Zeldina (ZEL) ist in Welt 1 angelegt
 }
 
 

@@ -567,8 +567,41 @@
     0,
     0
    ]
+  },
+  "entsetzt": {
+   "von": 145,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "gezogen": {
+   "von": 147,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  },
- "spalten": 99,
- "quelle": "tools/grafik_w4/gesten_w4.py (pixel) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "spalten": 99
 }

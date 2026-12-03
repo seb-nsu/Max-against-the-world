@@ -28,7 +28,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-67 Shots, davon 12 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+67 Shots, davon 11 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -52,7 +52,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | PF-F11 | Max mit Goldener Fernbedienung | offen |
 | PF-F12 | Opa mit Zündkapsel | offen |
 | PF-F13 | Oma mit Gabel | offen |
-| PF-F14 | Zeldina, Finale | offen |
+| PF-F14 | Zeldina, Finale | im Spiel |
 | PF-F15 | Pixel auf dem Schrank | offen |
 | PF-P01 | Oma | – |
 | PF-P02 | Oma 2 | – |
