@@ -26,12 +26,20 @@ EINBAU = {
     "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen2.png", 8, 110, True)],
     # Stand schaut nach links: Rig auf dem gespiegelten Stand, Bilder einzeln zurückgespiegelt
     "dr_werbepause": [("rennen", LR / "dr_werbepause" / "rennen2_links.png", 8, 80, True)],
+    # Rollt auf Rädern (R5-AN-65): Roll-Streifen aus tools/grafik_w3/hausmeister_rollen.py als Gang
+    # Finale (PF-F06/F07): Oma mit „elderly shaky walk“, Mutter mit „walking woman“
+    "oma": [("walk", LR / "oma" / "gehen2.png", 8, 120, True)],
+    "mutter": [("walk", LR / "mutter" / "gehen2.png", 8, 95, True)],
+    "hausmeister": [("walk", WURZEL / "game/grafik/ambiente/w3_hausmeister_rollen.png", 6, 110, True)],
 }
+# Figuren, die nach dem Einbau das Blatt einer anderen Figur bekommen (Finale, PC-Liste Zeile 23:
+# Modell 08/15 nutzt Grafik und Gang des Hausmeisters)
+KOPIE = {"modell_0815": "hausmeister"}
 
 
 def main():
     nur = sys.argv[1:] or list(EINBAU)
-    for fig in nur:
+    for fig in [f for f in nur if f in EINBAU]:
         W, H, anims = fe.bestehendes_blatt(fig)
         with tempfile.TemporaryDirectory() as tmp:
             neue = []
@@ -43,6 +51,11 @@ def main():
             bericht = []
             fe.zusammensetzen(fig, W, H, anims, neue, bericht)
             print("\n".join(bericht))
+    for ziel, quelle in KOPIE.items():
+        if not sys.argv[1:] or quelle in nur or ziel in nur:
+            for teil in ("grafik/figuren/{}.png", "daten/figuren/{}.json"):
+                (fe.SPIEL / teil.format(ziel)).write_bytes((fe.SPIEL / teil.format(quelle)).read_bytes())
+            print(ziel, "= Blatt von", quelle)
 
 
 if __name__ == "__main__":

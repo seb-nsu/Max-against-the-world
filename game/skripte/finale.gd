@@ -16,6 +16,11 @@ extends RefCounted
 #region Konstanten ################################################################################
 ## Heimkehr bis Opa die Hand aufhält; dann gibt der Spieler ihm die Fernbedienung selbst
 ## (Fernbedienung auf Opa, Schalter FI_UEBERGABE_OFFEN), danach läuft HEIMKEHR_NACH.
+const OMA_LUKE := Vector2(606, 338)
+const OMA_DACHBODEN := Vector2(578, 318)
+const ZAPP_VORN := Vector2(365, 262)
+const MUTTER_TUER := Vector2(600, 305)
+const MUTTER_PLATZ := Vector2(399, 307)
 const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",
 	"FI_DACH_MAX_0050", "FI_DACH_OPA_0060", "FI_DACH_OPA_0070", "FI_DACH_NAR_0080", "FI_DACH_OPA_0090",
 	"FI_DACH_OPA_0100"]
@@ -440,8 +445,20 @@ func _hilferuf() -> void:
 
 func _kommt(schalter: String) -> void:
 	Zustand.setze(schalter)
-	if is_instance_valid(R.current):
-		_figuren_anwenden(R.current)
+	if not is_instance_valid(R.current):
+		return
+	var sn: String = {"FI_ZELDINA_DA": "Zeldina", "FI_ROBOTER_DA": "Modell0815"}.get(schalter, "")
+	var neu: bool = sn != "" and _raum_id() == "dachboden" and not R.current.has_character(sn)
+	_figuren_anwenden(R.current)
+	if not neu:
+		return
+	# aus dem Zapp-O-Mat heraus: vor dem Bildschirm auftauchen, dann an den eigenen Platz gehen (rollen)
+	var c = C.get_character(sn)
+	if not c is CQFigur or not c.is_inside_tree():
+		return
+	var platz: Vector2 = c.position
+	Spiel.hinstellen(c, ZAPP_VORN)
+	await c.laufen_zu(platz, 70.0)
 
 
 func _liste(name: String) -> Array:
@@ -656,7 +673,7 @@ func _aufloesung() -> void:
 	await Spiel.auswahl([AUFLOESUNG_FERNBEDIENUNG[0]])
 	await _szene(AUFLOESUNG_FERNBEDIENUNG)
 	var z: Array = AUFLOESUNG.duplicate()
-	z.append_array(["FI_AUFL_NAR_0390", "FI_AUFL_OMA_0400", "FI_AUFL_OPA_0410", "FI_AUFL_OMA_0420",
+	z.append_array(["FI_AUFL_NAR_0390", _oma_durch_luke, "FI_AUFL_OMA_0400", "FI_AUFL_OPA_0410", "FI_AUFL_OMA_0420",
 		"FI_AUFL_OMA_0430", "FI_AUFL_ZEL_0440", "FI_AUFL_OMA_0450"])
 	if robo:
 		z.append_array(["FI_AUFL_OMA_0460", "FI_AUFL_HAU_0470", "FI_AUFL_OMA_0480"])
@@ -708,8 +725,15 @@ func _mutter_kommt() -> void:
 	if Zustand.ist("FI_MUTTER_DA"):
 		return
 	Zustand.setze("FI_MUTTER_DA")
+	var herein := _raum_id() == "wohnzimmer"
+	if herein:
+		Spiel.figur_hier("Mutter", true, MUTTER_TUER)  # kommt durch die Tür rechts herein (FI_WOHN_NAR_0220)
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
+	if herein:
+		var m = C.get_character("Mutter")
+		if m is CQFigur and m.is_inside_tree():
+			await m.laufen_zu(MUTTER_PLATZ, 85.0)
 	var z := ["FI_WOHN_NAR_0220", "FI_WOHN_MUT_0230", "FI_WOHN_MUT_0240", "FI_WOHN_NAR_0250",
 		"FI_WOHN_MUT_0260", "FI_WOHN_MUT_0270", "FI_WOHN_NAR_0280", "FI_WOHN_OPA_0290", "FI_WOHN_NAR_0300",
 		"FI_WOHN_MAX_0310", "FI_WOHN_NAR_0320", "FI_WOHN_PIX_0330", "FI_WOHN_OPA_0340", "FI_WOHN_MAX_0350",
@@ -719,6 +743,16 @@ func _mutter_kommt() -> void:
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
 	await _abspann_szene()
+
+
+## Oma steigt durch die Bodenluke vorne rechts und geht ein paar Schritte in den Raum (FI_AUFL_NAR_0390).
+func _oma_durch_luke() -> void:
+	if _raum_id() != "dachboden":
+		return
+	Spiel.figur_hier("Oma", true, OMA_LUKE)
+	var o = C.get_character("Oma")
+	if o is CQFigur and o.is_inside_tree():
+		await o.laufen_zu(OMA_DACHBODEN, 55.0)
 
 
 ## Max dreht im Vorbeigehen am Zapp-O-Mat, dann der Supermarkt.

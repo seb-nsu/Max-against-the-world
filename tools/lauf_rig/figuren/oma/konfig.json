@@ -1,0 +1,11 @@
+{"stand": "stand.png", "winkel": "../../clips/oma_gang.json", "zyklus": [4, 68], "bilder": 8, "symmetrisch": true,
+ "huefte": [27, 112], "huefte_fern_dx": -4,
+ "ober": {"zeilen": [152, 166], "spalten": [15, 38], "laenge": 38},
+ "unter": {"zeilen": [152, 174], "spalten": [15, 38], "laenge": 26},
+ "schuh": {"zeilen": [172, 189], "spalten": [14, 52], "gelenk": [24, 175]},
+ "rumpf_bis": 152, "zentrieren": "voll", "ausschlag": 0.85, "fuss_faktor": 0.5, "fern_dunkel": 0.6,
+ "rand": 16, "ms": 120,
+ "bein_farben": [[242, 200, 170], [176, 129, 126]],
+ "schuh_farben": [[53, 53, 54], [20, 5, 7], [5, 4, 7]],
+ "umriss": [38, 43, 68], "dicke_ober": 10, "dicke_unter": 9, "dicke_saum": 8,
+ "schwingen": {"ab": 120, "px": 1, "je_zyklus": 2}}

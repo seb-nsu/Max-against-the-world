@@ -1,0 +1,11 @@
+{"stand": "stand.png", "winkel": "../../clips/walking_woman.json", "zyklus": [0, 23], "bilder": 8,
+ "huefte": [32, 104], "huefte_fern_dx": -4,
+ "ober": {"zeilen": [126, 152], "spalten": [20, 45], "laenge": 42},
+ "unter": {"zeilen": [152, 182], "spalten": [20, 45], "laenge": 40},
+ "schuh": {"zeilen": [182, 196], "spalten": [18, 55], "gelenk": [30, 186]},
+ "rumpf_bis": 105, "behalten_ohne_bein": [[105, 127, 24, 50]],
+ "zentrieren": "voll", "ausschlag": 0.8, "fuss_faktor": 0.6, "fern_dunkel": 0.6,
+ "rand": 16, "ms": 95,
+ "bein_farben": [[49, 93, 128], [53, 60, 88], [3, 3, 17], [31, 36, 59]],
+ "schuh_farben": [[247, 204, 175], [188, 149, 138], [9, 6, 5], [65, 39, 26], [28, 5, 11]],
+ "umriss": [38, 43, 68], "dicke_ober": 12, "dicke_unter": 10, "dicke_saum": 10}

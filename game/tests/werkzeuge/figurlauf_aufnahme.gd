@@ -2,7 +2,7 @@ extends SceneTree
 ## Werkzeug Figurenlauf-Aufnahme (kein CI-Test, Prio 1 03.12.): eine Figur in ihrem Raum läuft mit ihrer
 ## Gangart von x1 nach x2; alle 60 ms ein Bild des Kameraausschnitts. Für GIFs in Spieltempo vor dem Zeigen.
 ##   godot --path game --resolution 640x360 -s res://tests/werkzeuge/figurlauf_aufnahme.gd -- \
-##       AUSGABE WELT RAUM FIGUR X1 X2 [TEMPO] [ANIM] [SCHALTER,…] [VARIANTE]
+##       AUSGABE WELT RAUM FIGUR X1 X2 [TEMPO] [ANIM] [SCHALTER,…] [VARIANTE] [Y]
 ## SCHALTER sind Rätsel-IDs, die vorher als gelöst gelten (z. B. R6), oder Zustände mit „=“ (W4_X=1).
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
@@ -48,6 +48,8 @@ func _lauf() -> void:
 	if variante != "" and f.has_method("grafik_laden"):
 		f.grafik_laden("" if variante == "-" else variante)
 	var y: float = f.position.y
+	if a.size() > 10:
+		y = float(a[10])  # Fußlinie für Figuren, die vorher nicht im Raum standen
 	S.hinstellen(f, Vector2(x1, y))
 	S.testmodus = false
 	for i in 10:

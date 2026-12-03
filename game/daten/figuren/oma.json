@@ -1,0 +1,33 @@
+{
+ "bild": [
+  70,
+  191
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 368,
+   "schleife": true,
+   "folge": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 148,
+   "schleife": true
+  },
+  "walk": {
+   "von": 8,
+   "bilder": 8,
+   "ms": 120,
+   "schleife": true,
+   "schritt_px": 32
+  }
+ }
+}
