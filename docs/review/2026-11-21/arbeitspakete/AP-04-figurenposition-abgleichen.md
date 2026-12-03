@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | PR offen |
-| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
+| **Status** | erledigt (PR #52 gemergt) |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 (klein, vor AP-09 bis AP-12) |
 | **Aufwand** | klein bis mittel (4 bis 6 h mit Test) |

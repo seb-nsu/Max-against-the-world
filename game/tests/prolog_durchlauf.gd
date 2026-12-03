@@ -752,7 +752,11 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(not weiter and _gesagt("W1_LUFT_ZEL_0430"), "Feilschen: falsch, Gespräch endet")
 	await _rundreise("R9 halb")
 	_pruefe(mak_d.option_sichtbar("0470"), "Exposé-Option mit Steckbrief")
-	await mak_d.waehlen("0470")
+	# R5-W1-42: Steckbrief auf die Maklerin löst wie Option 0470; R5-W1-23: Pixels Hinweis nur einmal
+	_protokoll_leeren()
+	await mak.on_item_used(_item("Steckbrief"))
+	_pruefe(_gesagt("UI_OPT_W1_LUFT_MAX_0470") or _gesagt("W1_LUFT_MAK_0500"), "Steckbrief auf Maklerin wie 0470 (R5-W1-42)")
+	_pruefe(_spiel().protokoll.count("W1_LUFT_PIX_0485") == 1, "Kritzelei-Hinweis genau einmal (R5-W1-23)")
 	_pruefe(Z.geloest("R9") and Z.ist("W1_ZELDINA_FOLGT") and _gesagt("W1_LUFT_TOA_0640"), "R9 gelöst (0480–0640)")
 	_pruefe(not _raum().has_character("Maklerin"), "Maklerin weg")
 	_pruefe(zel_d.option_sichtbar("0710") and not zel_d.option_sichtbar("0210"), "Zeldina: Team-Fragen")

@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | Teil erledigt (Mischen, PR #54 offen); Rest braucht Texte und Rätselumbau |
+| **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 (Entscheidung Sebastian) |
 | **Aufwand** | mittel |
@@ -43,6 +43,15 @@ An sechs Stellen steht die Lösung im Auswahlmenü, an vier davon in Lösungsrei
 
 1. Je Rätsel einen Umbau-Vorschlag (Reihenfolge mischen, Fehlversuche mit eigener Zeile, Schritte erzwingen) als Liste an Sebastian.
 2. Nach Entscheidung umsetzen, `docs/raetsel/` zuerst, dann Code.
+
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
+
+- **Entscheidung nach Empfehlung (Sebastian, 02.12.: „setze nach deinen Empfehlungen um“): mischen.**
+  `Spiel.auswahl_gemischt()` zeigt die Einträge je Sitzung fest gemischt, nie in Lösungsreihenfolge, „Doch nicht“
+  bleibt unten. Eingesetzt bei Geheimtür (R5-W1-29), Kacheln (GD-W2-07, dazu „Doch nicht“ zum Abbrechen),
+  Paraden-Plan (R5-W2-50), Kabel (R5-W3-04) und den drei Regeln (R5-W3-05).
+- **Steckbrief auf die Maklerin** löst R9 wie Option 0470 (R5-W1-42, eigentlich AP-18), Test in `prolog_durchlauf.gd`.
+- Offen: Fehlversuche mit eigener Zeile und erzwungene Schritte (Texte, Rätselabläufe).
 
 ## Zulieferungen
 

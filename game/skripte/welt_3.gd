@@ -200,6 +200,26 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return _hinweis_vorher(str(obj))
 		"hinweis_wegweiser":
 			return _hinweis_wegweiser()
+		"zuruf_ok":
+			return _zuruf_ok(obj)
+	return null
+
+
+## Zurufe, die nur in einem bestimmten Zustand passen (Review 21.11., M-10). Nur Bedingungen im
+## Code, die Zeilen selbst bleiben unverändert. null: keine Einschränkung.
+func _zuruf_ok(zr: Dictionary) -> Variant:
+	var zeile := str(zr.get("zeile", ""))
+	# R5-W3-02: In der Simulation redet Pixel erst, wenn er „auf der Leitung“ ist
+	if str(zr.get("sprecher", "")) == "PIX" and ebene() == "simulation" \
+			and not Zustand.ist("W3_PIXEL_AUF_LEITUNG"):
+		return false
+	match zeile:
+		"W3_EING_PIX_0910":
+			# R5-W3-09: „Er wischt im Kreis“ nur, solange der Hausmeister da ist
+			return is_instance_valid(R.current) and R.current.has_character("Hausmeister")
+		"W3_APO_PIX_0920":
+			# GD-W3-06: „… auf die Pastillen starrst“ erst, wenn es die Pastillen gibt
+			return _hat("rote_pastille") or _hat("blaue_pastille")
 	return null
 
 
@@ -1613,8 +1633,9 @@ func _kabel_stecken() -> bool:
 		while true:
 			var frei := BUCHSEN.filter(func(b): return not b in gesteckt)
 			# Mit der Farbenblind-Hilfe steht das Zeichen der Buchse als Form davor (● ▲ ■)
-			var w := await Spiel.auswahl(BUCHSEN.map(func(b):
-				return CQEffekte.mit_farbsymbol(b, "UI_W3_BUCHSE_" + b.to_upper())) + ["UI_W2_DOCH_NICHT"])
+			var w := await Spiel.auswahl_gemischt(BUCHSEN.map(func(b):
+				return CQEffekte.mit_farbsymbol(b, "UI_W3_BUCHSE_" + b.to_upper())) + ["UI_W2_DOCH_NICHT"],
+				0, BUCHSEN.size())  # R5-W3-04: Buchsen gemischt, „Doch nicht“ bleibt unten
 			if w < 0 or w >= BUCHSEN.size():
 				return true
 			var b: String = BUCHSEN[w]
@@ -1842,7 +1863,7 @@ func _paradoxon() -> void:
 	while true:
 		var optionen := ["UI_W3_REGEL_1", "UI_W3_REGEL_2", "UI_W3_REGEL_3", "W3_KERN_MAX_0290",
 			"W3_KERN_MAX_0310", "UI_W2_DOCH_NICHT"]
-		var w := await Spiel.auswahl(optionen)
+		var w := await Spiel.auswahl_gemischt(optionen, 0, 3)  # R5-W3-05: Regeln nicht in Lösungsreihenfolge
 		if w < 0 or w == 5:
 			return
 		match w:

@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | Teil erledigt (PR #54 offen); Rest braucht Freigaben (Audio-Doku, Lessons, alte Zweige) |
+| **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | laufend |
 | **Aufwand** | klein je Punkt |
@@ -44,6 +44,13 @@ Was die Arbeit selbst langsamer oder riskanter macht: Review am Nutzungslimit, S
 4. Altfassungen und abgelöste Streifen aufräumen (R5-AN-16, alt A-07).
 5. `docs/04-audio.md`: ACE-Step-Lizenz MIT (R5-EXT-04), Leitmotiv-Plan (R5-EXT-05), ElevenLabs-Grenze (R5-EXT-06); ACE-Step-Versuch mit zwei Stücken als eigenes späteres Paket.
 6. Vorschläge für `docs/quellen.md` aus Kapitel 12 übernehmen.
+
+## Umsetzung Teil 1 (Nacht 03.12., PR #54, nur Software und Grafik)
+
+- **WF-09:** `CQ_FENSTER=aus` (siehe AP-24), Liesmich der Werkzeuge nachgetragen.
+- **WF-17:** Godot im Cache, Godot-Jobs übersprungen, wenn ein PR nur `docs/` oder `*.md` ändert (Job `aenderungen`).
+- **R5-AN-16, Teil:** 25 durch `_v02` ersetzte Streifen nach `archiv/grafik/ambiente/` (außerhalb des Spiels).
+- Offen: Audio-Doku, Lessons-Vorschläge, alte Zweige (Freigabe Sebastian), die 5 Streifen ohne Aufruf (warten aufs Finale).
 
 ## Zulieferungen
 

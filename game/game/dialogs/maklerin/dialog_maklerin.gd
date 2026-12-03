@@ -12,8 +12,9 @@ func _nach_option(id: String) -> bool:
 		Zustand.loese("R9")
 		await Spiel.abgeben("Steckbrief")   # die Maklerin nimmt das Exposé mit (Review Fund 34)
 		Spiel.figur_hier("Maklerin", false)
-		# Wo sie stand, ist jetzt die Kreidekritzelei frei: Pixel zeigt drauf (Review Fund 14)
-		await Spiel.sagen("PIX", "W1_LUFT_PIX_0485")
+		# Pixels Hinweis auf die Kreidekritzelei (W1_LUFT_PIX_0485, Review Fund 14) steht schon als
+		# letzte Antwort der Option im Bauplan; der zweite Aufruf hier ließ ihn doppelt sagen
+		# (Review 21.11., R5-W1-23).
 	return true
 
 

@@ -154,6 +154,14 @@ func _anwenden_eins(k: String) -> void:
 func _fenster_anwenden() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	# Review 21.11., WF-09: Werkzeuge und Prüfläufe starten mit CQ_FENSTER=aus. Dann bleibt das
+	# Fenster außerhalb des Bildschirms und nimmt keinen Fokus, wer am PC weiterarbeitet, stört die
+	# Messung nicht (und wird nicht gestört).
+	if fenster_aus():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)
+		DisplayServer.window_set_position(Vector2i(6000, 3000))
+		return
 	match str(wert("fenstermodus")):
 		"vollbild":
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
@@ -175,6 +183,10 @@ func _fenster_anwenden() -> void:
 				groesse -= basis
 			DisplayServer.window_set_size(groesse)
 			DisplayServer.window_set_position(flaeche.position + (flaeche.size - groesse) / 2)
+
+
+static func fenster_aus() -> bool:
+	return OS.get_environment("CQ_FENSTER").to_lower() in ["aus", "off", "0"]
 
 
 ## Schriftgröße in logischen Einheiten (×4 bei 1080p), mit „Große Schrift“ um ein Viertel größer.

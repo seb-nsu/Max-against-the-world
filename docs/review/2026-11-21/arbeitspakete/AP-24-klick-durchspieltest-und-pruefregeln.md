@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest offen: Klick-Durchspieltest, Anfangsstände, Gespräche in Tests |
+| **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |
 | **Aufwand** | groß (2 bis 4 Tage) |
@@ -47,6 +47,12 @@ Die Tests sind grün, weil kein Test spielt: Zeiger, Hingehen, Menüs, Wartezeit
 3. Welt-1- und Welt-2-Test führen Gespräche (WF-03, WF-04); `_objekt()` ohne unsichtbare Treffer (WF-05).
 4. Zeigerposition aus dem Ereignis statt vom Betriebssystem (WF-10), Zeigerraster unabhängig von eigener Zeit (WF-08).
 5. Prüfregeln (Längen, Klickflächen) für alle gebauten Abschnitte, Lessons-Widerspruch auflösen (WF-11, WF-18).
+
+## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)
+
+- **WF-10, Teil:** Die Inventarleiste liest die Zeigerlage aus dem Ereignis; `bildschirmfoto.gd` bewegt den echten
+  Mauszeiger nicht mehr. Die Stellen in Popochius Raum und im Boden-Hotspot bleiben (Addon nicht ändern).
+- **WF-09 (eigentlich AP-25):** `CQ_FENSTER=aus` hält das Fenster außerhalb des Bildschirms (`Einstellungen`).
 
 ## Zulieferungen
 

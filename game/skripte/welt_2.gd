@@ -162,6 +162,12 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return true
 		"notizbuch_zusatz":
 			return _verhoer_notizen()
+		"folge_ok":
+			# R5-W2-52: Archimedes kommentiert Brennspiegel und Essig nur, wenn er in der Werkstatt
+			# steht (nach R13 ist er im Stadion).
+			if str(obj.get("sprecher", "")) == "ARC" and is_instance_valid(R.current):
+				return R.current.has_character("Archimedes")
+			return null
 	return null
 
 
@@ -700,8 +706,10 @@ func botschaft_legen() -> void:
 		return
 	var satz := []
 	for feld in 4:
-		var w := await Spiel.auswahl(KACHELN.map(func(k): return "UI_W2_KACHEL_" + k.to_upper()))
-		if w < 0:
+		# GD-W2-07: Kacheln gemischt statt Lösung oben, dazu „Doch nicht“ zum Abbrechen
+		var w := await Spiel.auswahl_gemischt(KACHELN.map(func(k): return "UI_W2_KACHEL_" + k.to_upper())
+			+ ["UI_W2_DOCH_NICHT"], 0, KACHELN.size())
+		if w < 0 or w >= KACHELN.size():
 			return
 		satz.append(KACHELN[w])
 	if satz == BOTSCHAFT:
@@ -1709,6 +1717,12 @@ func benutzen_menge(_obj, _x) -> bool:
 	return false
 
 
+## Review 21.11., R5-W2-14: Der Philosoph sitzt in der Tonne; Pixel auf ihn zählt wie Pixel auf
+## die Tonne (die Tonne gewann nur an 10 von 36 Stellen gegen ihn).
+func pixel_philosoph(obj, x) -> bool:
+	return await pixel_tonne(obj, x)
+
+
 func pixel_tonne(_obj, _x) -> bool:
 	if not Spiel.ist_pixel() or 6 in _liste("W2_KONTER"):
 		return false
@@ -1730,6 +1744,16 @@ func option_archimedes_0410() -> bool:
 	if not _hat("entwurf") and not Zustand.geloest("R10a"):
 		await _geben("entwurf")
 	return false
+
+
+## Review 21.11., R5-W2-45: „Ich brauche einen Trainer“ (0330) und „Was ist mit der Krone?“ (0350)
+## passen nur, solange die Krone ungeprüft ist; danach hat Archimedes beides selbst erledigt.
+func sichtbar_archimedes_0330() -> Variant:
+	return false if Zustand.geloest("R5") else null
+
+
+func sichtbar_archimedes_0350() -> Variant:
+	return false if Zustand.geloest("R5") else null
 
 
 func sichtbar_archimedes_0410() -> Variant:
@@ -1976,7 +2000,7 @@ func parade_planen() -> void:
 	var frei := PARADE.duplicate()
 	var plan := []
 	for feld in 4:
-		var w := await Spiel.auswahl(frei.map(func(p): return PARADE_TEXT[p]))
+		var w := await Spiel.auswahl_gemischt(frei.map(func(p): return PARADE_TEXT[p]))  # R5-W2-50
 		if w < 0:
 			return
 		plan.append(frei[w])

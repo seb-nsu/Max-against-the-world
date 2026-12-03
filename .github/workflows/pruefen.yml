@@ -12,6 +12,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Review 21.11., WF-17: Reine Doku-PRs (nur docs/, *.md) brauchen keine Godot-Läufe. Die Godot-Jobs
+  # laufen trotzdem an und werden nur übersprungen, damit Pflichtprüfungen nicht hängen bleiben.
+  aenderungen:
+    runs-on: ubuntu-latest
+    outputs:
+      spiel: ${{ steps.pfade.outputs.spiel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pfade
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "spiel=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          geaendert=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          if echo "$geaendert" | grep -qvE '^docs/|\.md$'; then
+            echo "spiel=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "spiel=false" >> "$GITHUB_OUTPUT"
+          fi
+
   dokumente:
     runs-on: ubuntu-latest
     steps:
@@ -48,12 +70,21 @@ jobs:
         run: python3 tools/shot_status.py --pruefen
 
   godot:
+    needs: aenderungen
+    if: needs.aenderungen.outputs.spiel == 'true'
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION: "4.7.2"
     steps:
       - uses: actions/checkout@v4
+      - name: Godot aus dem Cache (WF-17)
+        id: godot_cache
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}
       - name: Godot laden
+        if: steps.godot_cache.outputs.cache-hit != 'true'
         run: |
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           unzip -q godot.zip
@@ -95,14 +126,24 @@ jobs:
 
   bildschirm:
     # Screenshot-Regressionstest (A16): jeder Raum gegen tests/bildschirm/referenz/
+    needs: aenderungen
+    if: needs.aenderungen.outputs.spiel == 'true'
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION: "4.7.2"
     steps:
       - uses: actions/checkout@v4
-      - name: Godot laden, Xvfb und Mesa
+      - name: Godot aus dem Cache (WF-17)
+        id: godot_cache
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}
+      - name: Xvfb und Mesa
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+      - name: Godot laden
+        if: steps.godot_cache.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           unzip -q godot.zip
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot

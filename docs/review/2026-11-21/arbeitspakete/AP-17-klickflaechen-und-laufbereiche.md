@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR #52) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | fast erledigt (Teil 1 und 2, PR #52 gemergt); Telefonbuchseite braucht Zeilen |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
 | **Aufwand** | mittel |

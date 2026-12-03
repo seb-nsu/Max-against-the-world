@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | offen; wartet auf Meshy-Läufe über Sebastians PC |
+| **Thread / PR** | – (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 (Versuch in Welle 1 möglich) |
 | **Aufwand** | Versuch 3 bis 4 h, danach 1 bis 2 h je Tier |

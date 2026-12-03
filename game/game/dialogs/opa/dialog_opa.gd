@@ -89,6 +89,10 @@ func option_sichtbar(id: String) -> bool:
 		return false
 	if id.begins_with("zs") and not id.begins_with("zs%d_" % _zwischenspiel()):
 		return false
+	# Review 21.11., R5-P-10: In 1362 (roter Kreis im Kalender) spricht Pixel. Vor dem Wecken (P1)
+	# nahm das die Pointe der Weck-Szene vorweg; die Option kommt erst, wenn Pixel wach ist.
+	if id == "1362" and not Spiel.pixel_wach():
+		return false
 	return super(id)
 
 

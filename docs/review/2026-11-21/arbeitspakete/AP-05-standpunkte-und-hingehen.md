@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR) |
-| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
+| **Status** | Teil erledigt (PR #52 gemergt); Rest offen: XXL-Ziege, Kern, Verhör/Anklage aus der Ferne, Gehe-Punkte im Layout |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
 | **Aufwand** | mittel (1 bis 2 Tage) |

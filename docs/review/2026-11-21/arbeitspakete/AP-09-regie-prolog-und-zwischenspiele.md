@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (Teil 1 im PR) |
-| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
+| **Status** | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder: Werbeblock, Pixel niest, Hinknien/Fressen (AP-06/07) |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | mittel (1 bis 2 Tage) |

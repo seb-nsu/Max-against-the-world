@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | in Arbeit (zwei kleine Punkte im PR #52) |
-| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
+| **Status** | Teil erledigt (2 Punkte, PR #52 gemergt); Rest wartet auf neue Bilder von Sebastian |
+| **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 bis 2 (Sebastian liefert Bilder) |
 | **Aufwand** | mittel; Engpass sind die Bilder |

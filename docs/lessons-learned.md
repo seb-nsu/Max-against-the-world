@@ -590,3 +590,12 @@ Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie be
 - Kleine Farbflächen (Augen, Halsband) gehen beim Farbabgleich eines Posenbogens leicht auf eine Nachbarfarbe
   über, und `--zusatzfarben` hilft nicht, wenn die Farbe schon in der Sprite-Palette ist. Verlässlich war: im Bogen
   vorher auf die reinen Zielfarben setzen und nach dem Abgleich nach Lage nachordnen (Pixel W4-P05).
+
+
+## Nacht 03.12.: Oberfläche und Zurufe ohne Textänderung
+
+- **Popochius fest englische Sätze abfangen, nicht im Addon ändern:** „Use A with B“ entsteht in `simple_click_gui.gd`. Die eigene Zeigertext-Komponente (`hover_text_custom.gd`) zerlegt den Satz und übersetzt beide Namen einzeln.
+- **Ein Zuruf darf keinen Klick schlucken.** Popochius Sprechblase nimmt jeden Klick (`accept_event`). Für Zurufe lässt `dialog_overhead_custom.gd` den Klick durch und beendet den Zuruf; die zweite Hälfte entfällt. Solange ein Zuruf läuft, zählt die Ruhe nicht weiter, sonst stapeln sie sich.
+- **Klassen, die Testskripte laden, nicht über Autoload-Namen gehen lassen.** `CQSaveLoad` mit `Spiel.…` brach in `-s`-Skripten mit „Identifier not found: Spiel“; über `root.get_node_or_null("Spiel")` geht es.
+- **Auswahllisten mit Lösung:** `Spiel.auswahl_gemischt()` mischt je Sitzung fest (nie in Ausgangsreihenfolge) und gibt den Index der Ausgangsliste zurück; Tests mit `vorgabe_auswahl` bleiben gültig.
+- **Godot läuft auch in der Cloud:** Godot 4.7.2 von GitHub laden, `--import`, dann Tests headless und Bildschirmfotos mit `xvfb-run … --rendering-driver opengl3`. `CQ_FENSTER=aus` hält Werkzeug-Fenster vom Bildschirm fern.

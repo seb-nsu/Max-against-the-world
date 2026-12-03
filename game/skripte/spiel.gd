@@ -61,6 +61,11 @@ var hud: CanvasLayer
 var _pause: CanvasLayer
 var _letzte_ersatz := {}
 var _letzter_zuruf := ""
+## Läuft gerade ein Zuruf (Pixel oder Max nach ZURUF_NACH s ohne Eingabe)? Solange zählt die Ruhe
+## nicht weiter, damit sich keine Zurufe stapeln (Review 21.11., R5-W2-21).
+var zuruf_laeuft := false
+var _zuruf_zeile := ""
+var _zuruf_abbruch := false
 var _ruhe := 0.0
 var _schritt_in := 0.0
 
@@ -122,7 +127,7 @@ func _process(delta: float) -> void:
 	_eigene_figur_durchlassen()
 	_schritte(delta)
 	if testmodus or not E.in_room or E.playing_queue or in_szene > 0 \
-			or is_instance_valid(D.current_dialog):
+			or is_instance_valid(D.current_dialog) or zuruf_laeuft:
 		_ruhe = 0.0
 		return
 	_ruhe += delta
@@ -237,7 +242,10 @@ func sagen(kuerzel: String, zeile: String) -> void:
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
 	await CQGestenEinsatz.zeile(zeile)
+	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
 	for b in blasen(zeile):
+		if ist_zuruf and _zuruf_abbruch:
+			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
 		protokoll.append(b)
 		zeile_gesagt.emit(b)
 		if testmodus:
@@ -462,6 +470,9 @@ func _objekt_sagt(kuerzel: String, quelle: PopochiuClickable, text: String, figu
 func sagen_eintrag(e: Dictionary) -> void:
 	await sagen(e.sprecher, e.zeile)
 	for f in e.get("folge", []):
+		# Die Regeln können eine Folgezeile auslassen, wenn ihr Sprecher nicht da ist (R5-W2-52)
+		if regel_wert("folge_ok", f) == false:
+			continue
 		await sagen(f.sprecher, f.zeile)
 
 
@@ -1326,7 +1337,8 @@ func _zuruf() -> void:
 	var raum := Bauplan.raum(R.current.script_name)
 	var moeglich := []
 	for zr in raum.get("zurufe", []):
-		if bedingung_ok(zr.get("bedingung", [])) and _bedingung_text_ok(zr.get("bedingung_text", "")):
+		if bedingung_ok(zr.get("bedingung", [])) and _bedingung_text_ok(zr.get("bedingung_text", "")) \
+				and regel_wert("zuruf_ok", zr) != false:
 			moeglich.append(zr)
 	if moeglich.size() > 1:
 		moeglich = moeglich.filter(func(zr): return zr.zeile != _letzter_zuruf)
@@ -1334,7 +1346,34 @@ func _zuruf() -> void:
 		return
 	var zr: Dictionary = moeglich.pick_random()
 	_letzter_zuruf = zr.zeile
+	zuruf_laeuft = true
+	_zuruf_zeile = zr.zeile
+	_zuruf_abbruch = false
 	await sagen(zr.sprecher, zr.zeile)
+	if _zuruf_zeile == zr.zeile:
+		zuruf_laeuft = false
+		_zuruf_zeile = ""
+
+
+## Beim Laden (R5-W1-39): laufenden Zuruf beenden, Ruhe-Zeitgeber auf null.
+func zurufe_zuruecksetzen() -> void:
+	_ruhe = 0.0
+	if not zuruf_laeuft:
+		return
+	var sprecher := figur(spricht) if not spricht.is_empty() else null
+	zuruf_abbrechen()
+	if is_instance_valid(sprecher):
+		C.character_stopped_talking.emit(sprecher)
+
+
+## Ein Klick während eines Zurufs (Review 21.11., R5-P-08): Der Zuruf endet sofort (auch eine
+## zweite Hälfte kommt nicht mehr), und der Klick geht an den Raum weiter, statt nur den Text
+## weiterzuschalten. Die Sprechblase ruft das auf (dialog_overhead_custom.gd).
+func zuruf_abbrechen() -> void:
+	if not zuruf_laeuft:
+		return
+	_zuruf_abbruch = true
+	zuruf_laeuft = false
 
 
 ## Bedingungen, die das Skript in Worten nennt (nicht „vor/nach Rätsel“). Gesprächsoptionen und
@@ -1496,6 +1535,42 @@ func auswahl(texte: Array) -> int:
 		index = int(opt.id) if is_instance_valid(opt) else -1
 	Telemetrie.auswahl(str(texte[index]) if index >= 0 and index < texte.size() else "", index)
 	return index
+
+
+## Wie auswahl(), aber die Einträge von [von] bis vor [bis] stehen gemischt (Review 21.11., M-03:
+## Lösungen standen im Menü in Lösungsreihenfolge). Die Rückgabe ist der Index in [texte], wie bei
+## auswahl(). Dieselbe Liste erscheint in einer Sitzung immer gleich gemischt, damit Max nicht
+## bei jedem Schritt neu suchen muss; nie in der Ausgangsreihenfolge. Vorgaben (Tests) beziehen
+## und der Testmodus beziehen sich auf die Ausgangsreihenfolge.
+func auswahl_gemischt(texte: Array, von := 0, bis := -1) -> int:
+	# Tests (Vorgabe oder Testmodus) wählen nach der Ausgangsreihenfolge
+	if not vorgabe_auswahl.is_empty() or testmodus:
+		return await auswahl(texte)
+	var reihe := mischreihe(texte, von, bis)
+	var w := await auswahl(reihe.map(func(i): return texte[i]))
+	return reihe[w] if w >= 0 and w < reihe.size() else -1
+
+
+var _misch_salz := randi()
+
+
+## Reihenfolge der Indizes für auswahl_gemischt(), getrennt für Tests.
+func mischreihe(texte: Array, von := 0, bis := -1) -> Array:
+	var ende := texte.size() if bis < 0 else mini(bis, texte.size())
+	var reihe: Array = range(texte.size())
+	var teil: Array = reihe.slice(von, ende)
+	if teil.size() < 2:
+		return reihe
+	var zufall := RandomNumberGenerator.new()
+	zufall.seed = hash(str(texte)) ^ _misch_salz
+	for i in range(teil.size() - 1, 0, -1):
+		var j := zufall.randi_range(0, i)
+		var t = teil[i]
+		teil[i] = teil[j]
+		teil[j] = t
+	if teil == reihe.slice(von, ende):
+		teil.push_back(teil.pop_front())  # nie die Lösungsreihenfolge
+	return reihe.slice(0, von) + teil + reihe.slice(ende)
 
 
 ## Ende des gebauten Teils (Graubox-Ausbaustand): Meldung, das Spiel läuft weiter.
