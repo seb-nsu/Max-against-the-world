@@ -1,7 +1,7 @@
 {
  "bild": [
   84,
-  198
+  199
  ],
  "animationen": {
   "idle": {
@@ -27,7 +27,7 @@
    "bilder": 8,
    "ms": 95,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 80
   }
  }
 }

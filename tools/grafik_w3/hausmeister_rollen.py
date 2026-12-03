@@ -27,6 +27,10 @@ for dy in (0, -1, -1, 0, -1, -1):
         f[:rad_ab + dy] = np.where(oben[-dy:, :, 3:4] > 0, oben[-dy:], f[:rad_ab + dy])
     else:
         f[:rad_ab] = oben
+    # Beim Wippen keine Lücke zwischen Hosensaum und Rädern (Sebastian, 03.12.): was im Stand deckt und
+    # durchs Anheben frei wird, aus dem Stand füllen
+    leer = (f[..., 3] == 0) & (st[..., 3] > 0)
+    f[leer] = st[leer]
     rad = st[rad_ab:]
     m = rad[..., 3] > 0
     f[rad_ab:][m] = rad[m]
