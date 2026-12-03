@@ -102,8 +102,11 @@ STAND = {
     "welt-1": "Welt 1 ist komplett erzeugt (Räume, Figuren, Gegenstände, Nahansichten). Offen sind nur "
               "Bewegungen, für die gemalte Schlüsselposen fehlen, etwa Hämmern (Schmied) und Rühren (Alwin). "
               "Alle anderen Blöcke dienen nur noch zum Nachbessern, dann mit dem Baustein MASKE.",
-    "02-prolog-und-finale": "Der Prolog ist erzeugt. Offen sind die Finale-Räume, die Figuren außer Max, "
-              "Pixel und Opa, die Bewegungen und ein Teil der Gegenstände.",
+    "02-prolog-und-finale": "Der Prolog und die Zwischenspiele sind im Spiel. Fürs Finale fehlt noch fast alles "
+              "(Abgleich mit dem Spiel am 3. Dezember 2026): die Räume Dachboden bei Nacht, Treppenhaus am Abend, "
+              "Wohnzimmer zum Geburtstag und der Supermarkt, die Figuren Oma, Mutter und Zeldina (Finale), alle "
+              "Bildschirm-Einblendungen, die Finale-Requisiten, die Posenbögen und die Abspann-Fotos. Reihenfolge "
+              "im nächsten Abschnitt.",
     "welt-2": "Offene Arbeit und Reihenfolge stehen in `welt-2-offen.md`; die Shotliste unten zeigt, was "
               "schon im Spiel ist.",
 }
@@ -152,6 +155,30 @@ REIHENFOLGE = {
         "Als PNG in voller Größe unter `E:\\Game Engine\\Grafiken\\assets` ablegen, Name mit der Nummer vorn "
         "(etwa `W4-F01_gerd_glueck.png`).", ""],
 }
+
+# Finale (3. Dezember 2026): Gemini-Bilder zuerst, weil die Meshy-Gänge (PC-Arbeitsliste Zeile 23) die
+# fertigen Figurenblätter brauchen.
+REIHENFOLGE["02-prolog-und-finale"] = [
+    "# Grundlagenbilder fürs Finale", "",
+    "Von oben nach unten, in Gemini (Chat oder API). Was Claude danach selbst macht: Posenbögen (PF-P) über die "
+    "Gemini-API mit dem fertigen Blatt als Vorlage, Gänge über Meshy und das Lauf-Rig (Tabelle „Bewegung im "
+    "Finale“ in `../02-prolog-und-finale.md`), Effekte, Einbau und Abspann-Fotos. Der Stand jeder Nummer steht in "
+    "`../status-alle-shots.md`, Abschnitt Prolog und Finale.", "",
+    "1. **Figurenblätter, weil Meshy darauf wartet:** PF-F06 Oma, PF-F07 Mutter, PF-F14 Zeldina (Finale; "
+    "Zeldina-Sprite aus Welt 1 anhängen). Gleich danach Zeile 23 der PC-Arbeitsliste (Oma, Mutter, Zeldina gehen).",
+    "2. **Räume per Bild-zu-Bild aus den Bildern im Spiel** (Abschnitt „Fassungen per Bild-zu-Bild“): Dachboden "
+    "Finale „Maschine läuft“, im selben Chat „Maschine steht“; Treppenhaus am späten Abend; Wohnzimmer am Abend, "
+    "im selben Chat Geburtstag. Danach PF-R06 Supermarkt als neues Konzeptbild.",
+    "3. **Figuren mit Gegenstand, je im Chat des Grundblatts:** PF-F11 Max mit Goldener Fernbedienung, PF-F12 "
+    "Opa mit Zündkapsel, PF-F13 Oma mit Gabel, PF-F15 Pixel auf dem Schrank.",
+    "4. **Gegenstände:** PF-G07 Kalenderkreis, PF-G08 Dachlampe, PF-G09 Fundkiste, PF-G10 Werbeblock (die drei "
+    "Einzelbilder), PF-G11 bis PF-G15 Lukenriegel, Lukenklappe, Kochlöffel im Ofen, Kuchen angeschnitten, "
+    "Abspann-Requisiten.",
+    "5. **Bildschirm-Einblendungen:** erst die vier Hilferufe des Finales und die Sofa-Szene auf Kanal 999, dann "
+    "die Rückkehr-Kanäle 3, 7 und 42 und der Wohnzimmer-Fernseher.", "",
+    "Als PNG in voller Größe unter `E:\\Game Engine\\Grafiken\\assets\\finale\\` ablegen, Name mit der Nummer vorn "
+    "(etwa `PF-F06_oma.png`; Einblendungen `PF-E_kanal3_finale_1.png`).", ""]
+
 
 # Vertical Slice, Welt 1 Rätsel 1 bis 4 (03-produktion.md, Stufe 2), in Arbeitsreihenfolge.
 # (Überschrift in welt-1.md, Anmerkung für die Liste)
@@ -442,6 +469,9 @@ def figur_suchen(name, motive):
     """Passende Zeile der Figuren-Tabelle zu einem Bewegungs- oder Posen-Namen, sonst None."""
     if name in motive:
         return motive[name]
+    basis = re.sub(r"\s+\d+$", "", name)   # zweiter Bogen derselben Figur („Oma 2“)
+    if basis in motive:
+        return motive[basis]
     woerter = [w for w in re.split(r"[\s,()-]+", name.lower()) if len(w) > 3]
     for kandidat, motiv in motive.items():
         k = kandidat.lower()
@@ -918,6 +948,58 @@ def kopf(name, titel, quelle, anleitung):
     return out
 
 
+BILD_ZU_BILD = re.compile(r"^\*(?P<titel>[^*\n]+)\*: (?P<anleitung>[^\n]+)\n\n```text\n(?P<prompt>.*?)\n```", re.M | re.S)
+
+
+def bild_zu_bild_bauen(text):
+    """Kursive Blöcke „*Titel*: Anleitung“ + Prompt (Lichtstimmungen, Varianten aus einem Bild im Spiel)."""
+    bloecke = list(BILD_ZU_BILD.finditer(text))
+    if not bloecke:
+        return []
+    out = ["# Fassungen per Bild-zu-Bild", "",
+           "Das genannte Bild in Gemini hochladen (das große Original, nicht die 640er Pixel-Fassung), den Block "
+           "dazu schicken, danach mit `tools/pixelieren.py` umwandeln. Bei einem Fehler im selben Chat mit einem "
+           "kurzen Satz nachbessern. Prüfen: Alles steht noch an derselben Stelle, sonst passen die Klickflächen "
+           "nicht mehr.", ""]
+    for m in bloecke:
+        out += [f"**{m['titel'].strip()}:** {m['anleitung'].strip()}", "", "```text", m["prompt"].strip(), "```", ""]
+    return out
+
+
+# Kanal → (Grafik-Datei, Farb-Schlüssel) für die Bildschirm-Einblendungen
+KANAL_FARBE = {"3": ("welt-1", ""), "7": ("welt-2", "Griechenland"), "42": ("welt-3", "Realität (Unterstadt)"),
+               "999": ("welt-4", "Glücksrad-Shopping")}
+
+
+def einblendungen_bauen(text):
+    kopf = "| Kanal | Anlass | Bilder | Anhängen | Motiv |"
+    if kopf not in text:
+        return []
+    baustein = textblock_nach(text, "**Baustein EINBLENDUNG:**")
+    out = ["# Bildschirm-Einblendungen", "",
+           "Je Bild den Block in Gemini kopieren und anhängen, was dabei steht. Umwandeln mit "
+           "`python3 tools/pixelieren.py original.png ziel.png 160 120`. Bei zwei Bildern das zweite im selben Chat "
+           "aus dem ersten (Block „Zweites Bild“).", ""]
+    for z in tabelle(text, kopf):
+        kanal, anlass, bilder, anhang, motiv = z[:5]
+        teile = re.split(r"\.\s*Second frame:\s*", ohne_anmerkungen(motiv), maxsplit=1)
+        haupt = teile[0].strip().rstrip(".")
+        zeilen = [f"STYLE: {baustein}", f"SUBJECT: {haupt}."]
+        if kanal in KANAL_FARBE:
+            datei, schluessel = KANAL_FARBE[kanal]
+            werte = farb_bausteine((GRAFIK / f"{datei}.md").read_text(encoding="utf-8"))
+            zeilen.append(f"PALETTE: {farbe_fuer(werte, schluessel, anlass, datei).rstrip('.')}.")
+        zeilen.append("NEGATIVE: no text, letters, numbers or logos, no TV set or frame around the picture, "
+                      "no full-body characters, no photorealism, no 3D render")
+        titel = f"Kanal {kanal}, {anlass}" if kanal[0].isdigit() else f"{kanal}, {anlass}"
+        out += [f"**{titel}** · **Bilder:** {bilder} · **Anhängen:** {anhang}", "",
+                "```text", "\n".join(zeilen), "```", ""]
+        if len(teile) > 1:
+            out += ["**Zweites Bild** (im selben Chat):", "", "```text",
+                    maske(teile[1].strip().rstrip("."), "raum"), "```", ""]
+    return out
+
+
 def datei_bauen(name, konzept, konzept_aussen, bausteine):
     text = (GRAFIK / f"{name}.md").read_text(encoding="utf-8")
     werte = farb_bausteine(text)
@@ -967,6 +1049,8 @@ def datei_bauen(name, konzept, konzept_aussen, bausteine):
                     "und Hintergrund), dann im selben Chat die rechte Hälfte, die nahtlos anschließt. Zusammensetzen",
                     "macht Claude.", ""]
         out += folgebloecke(folge)
+    out += bild_zu_bild_bauen(text)
+    out += einblendungen_bauen(text)
     out += figuren_bauen(text, bausteine)
     out += posen_bauen(text, bausteine)
     out += bewegungen_bauen(text, bausteine)

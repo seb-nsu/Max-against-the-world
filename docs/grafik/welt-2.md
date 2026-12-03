@@ -69,6 +69,26 @@ Zu den Motiven: Jedes Motiv nennt links, Mitte und rechts in Bildrichtung, die A
 | Agora | Griechenland | Drei Fassungen: vor Tag 1; nach Tag 1 mit Sandale auf der Adler-Säule; nach dem Finaltag ohne Sandale und mit armloser Statue | 1280×360, linke und rechte Hälfte einzeln erzeugen. Bogen zum Stadion am linken Rand, Venusstatue, freie Fläche für die Tonne des Philosophen, Säulenhalle mit Tür zum Startbüro, Rednerpult, hohe Säule mit Adler und freiem Boden davor (Heuhaufen), Marktstände, Wand für die Latein-Kritzelei (von Hand), Weg zum Fährsteg am rechten Rand, Menge mit römischen Touristen im Hintergrund. Eigene Sprites: Cicero, Tiro, Brian, Philosoph in der Tonne, Touristin und Tourist, Straßenmusiker, Sandale aus dem Sammelbild; Deko-Sprite Heuhaufen am Fuß der Säule | Busy ancient Greek marketplace next to a stadium at noon, wide 1280x360 scene built from two 640x360 halves that join seamlessly, with open ground between the landmarks. LEFT HALF, left to right: an arch toward the stadium at the left edge; a marble statue of a woman with both arms intact; open free ground; a shaded marble colonnade with a small wooden office door in its back wall; open ground. RIGHT HALF, left to right: a raised stone speaker's platform; a very tall column with a stone eagle on top and free ground at its foot; market stalls with fruit and pottery under striped awnings; a plaster wall with a few faint blank scratch marks; a path down toward the river leaving at the right edge. Background across both halves: a crowd of Greeks in white and pale blue and tourists in red togas and straw sun hats. Paved floor with gentle depth in the lower third kept clear. Bright noon light from upper left. Second version: identical, a golden winged sandal caught on top of the eagle column. Third version: identical to the first, but the statue has lost both arms |
 | Flusskarte | Ägypten | – | Reihenfolge der Anlegestellen flussabwärts: Ägypten, Olympia, Syrakus; drei klar getrennte Klickflächen. Namen und Jahreszahlen (112 und 25) von Hand | KARTE: illustrated map of one river flowing from the upper left to the lower right. Upper left: yellow desert with a small upside-down pyramid, a sphinx and a wooden dock. Middle: green olive hills with an oval stadium, white columns and a wooden dock. Lower right: a walled seaside city with a harbor where the river meets the sea. A tiny crocodile pulling a raft on the river. The three docks as clearly separated clickable spots, no text, no labels |
 
+**Malstil angleichen** (R5-W2-12, Entscheidung Sebastian 3. Dezember 2026: weich ohne Konturen wie im Nil-Delta). `tools/angleichen.py` gleicht nur kleine Sprites an die Umgebung an und hilft bei ganzen Hintergründen nicht; darum per Bild-zu-Bild in Gemini. Je Raum zwei Bilder hochladen: zuerst das Gemini-Original des Raums (`E:\Game Engine\Grafiken\assets`, nicht die 640er Fassung), dann das Original von `w2_bg_nil_delta_v01.png` als Stilvorlage. Ergebnis mit `tools/pixelieren.py` umwandeln und mit allen Figuren im Raum gegen die Klickflächen prüfen; nur der Stil ändert sich, nichts wandert.
+
+*Fährsteg Olympia, Malstil*: Original Fährsteg Olympia und Nil-Delta hochladen, Ergebnis als `w2_bg_faehrsteg_olympia_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, boat, path and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+*Hafen Syrakus, Malstil*: Original Hafen Syrakus und Nil-Delta hochladen, Ergebnis als `w2_bg_hafen_syrakus_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, ship, crate and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+*Startbüro, Malstil*: Original Startbüro und Nil-Delta hochladen, Ergebnis als `w2_bg_startbuero_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every piece of furniture, door, counter, bench and notice board in exactly the same place, size and shape, same light and same colors of every object; notices and scrolls stay blank. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
 ### Große Objekte
 
 | Objekt | Baustein | Motiv |

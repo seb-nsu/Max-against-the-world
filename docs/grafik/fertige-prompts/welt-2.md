@@ -415,6 +415,28 @@ PALETTE: warm desert palette of sand, ochre and gold, turquoise river water, har
 NEGATIVE: no characters, people or animals in the walkable area, no text, letters, numbers or logos, no faces or robot features on objects, no loose objects that can be picked up, no objects that are not described, no fisheye view, no photorealism, no 3D render, no blur, no watermark
 ```
 
+# Fassungen per Bild-zu-Bild
+
+Das genannte Bild in Gemini hochladen (das große Original, nicht die 640er Pixel-Fassung), den Block dazu schicken, danach mit `tools/pixelieren.py` umwandeln. Bei einem Fehler im selben Chat mit einem kurzen Satz nachbessern. Prüfen: Alles steht noch an derselben Stelle, sonst passen die Klickflächen nicht mehr.
+
+**Fährsteg Olympia, Malstil:** Original Fährsteg Olympia und Nil-Delta hochladen, Ergebnis als `w2_bg_faehrsteg_olympia_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, boat, path and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+**Hafen Syrakus, Malstil:** Original Hafen Syrakus und Nil-Delta hochladen, Ergebnis als `w2_bg_hafen_syrakus_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, ship, crate and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+**Startbüro, Malstil:** Original Startbüro und Nil-Delta hochladen, Ergebnis als `w2_bg_startbuero_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every piece of furniture, door, counter, bench and notice board in exactly the same place, size and shape, same light and same colors of every object; notices and scrolls stay blank. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
 # Figuren
 
 Je Figur den Block in Gemini kopieren und anhängen, was beim Block steht. Gebraucht wird nur die
