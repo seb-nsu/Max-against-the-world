@@ -59,6 +59,14 @@ ZURUECKGESTELLT = {
     "kalle_ohne_laptop/talk": "wie idle",
 }
 
+# Effekte außerhalb von Welt 3 ohne Aufruf (R5-AN-16, AP-25 Entscheidung 191): warten auf das Finale bzw. ein
+# Prop. Sobald eine Datei eine Fundstelle hat, meldet die Prüfung das; jede neue Datei ohne Aufruf ist ein Fehler.
+WARTEN_AUF_FINALE = {
+    "effekt_maschine": "PF-B09, Dachboden-Hintergrund mit der Maschine (Finale) fehlt noch",
+    "effekt_teig": "PF-B10, wie effekt_maschine",
+    "kerze": "W1-B88, in keinem Raum ist eine Kerze gemalt; braucht erst ein Kerzen-Prop",
+}
+
 
 def texte(muster):
     out = []
@@ -109,9 +117,26 @@ def main() -> int:
                 fehler.append(f"Bewegung {schluessel}: kein Aufruf in game/**/*.gd"
                               + ("" if geladen else " (die Variante lädt kein Skript)"))
 
+    for png in sorted((SPIEL / "grafik/ambiente").glob("*.png")):
+        stamm = png.stem
+        if stamm.startswith("w3_"):
+            continue
+        muster = re.compile(re.escape(stamm) + r"(?![a-z0-9_])")
+        da = bool(muster.search(layout) or muster.search(skripte))
+        if stamm in WARTEN_AUF_FINALE:
+            if da:
+                fehler.append(f"{stamm}: wartet laut WARTEN_AUF_FINALE, hat aber eine Fundstelle (Liste aktuell halten)")
+            else:
+                offen.append(stamm)
+        elif not da:
+            fehler.append(f"Effekt {png.name}: keine Fundstelle in tools/layout oder game/**/*.gd")
+    for stamm in WARTEN_AUF_FINALE:
+        if not (SPIEL / "grafik/ambiente" / f"{stamm}.png").exists():
+            fehler.append(f"{stamm}: steht in WARTEN_AUF_FINALE, die Datei gibt es nicht mehr")
+
     print(f"Welt 3: {len(abgeloest)} abgelöste Effektdateien (_v02 vorhanden), {len(offen)} bewusst zurückgestellt")
     for z in offen:
-        print(f"  zurückgestellt: {z} ({ZURUECKGESTELLT[z]})")
+        print(f"  zurückgestellt: {z} ({ZURUECKGESTELLT.get(z) or WARTEN_AUF_FINALE[z]})")
     for f in fehler:
         print("FEHLER", f)
     return 1 if fehler else 0

@@ -193,14 +193,21 @@ func _zeile(daten: Dictionary, s: int) -> String:
 	return ""
 
 
-## Bedingung einer Hinweiszeile aus dem Skript: „nur <Schalter>“ oder „ohne <Schalter>“
+## Bedingung einer Hinweiszeile aus dem Skript: „nur <Schalter>“ oder „ohne <Schalter>“ (auch HAT_<Gegenstand>)
 ## (tools/spieldaten.py lässt nichts anderes durch).
 func _bedingung_ok(text: String) -> bool:
 	if text.begins_with("nur "):
-		return Zustand.ist(text.trim_prefix("nur "))
+		return _gilt(text.trim_prefix("nur "))
 	if text.begins_with("ohne "):
-		return not Zustand.ist(text.trim_prefix("ohne "))
+		return not _gilt(text.trim_prefix("ohne "))
 	return true
+
+
+## Schalter, oder „HAT_<Gegenstand-ID>“: Max hat den Gegenstand im Inventar (R5-P-16).
+func _gilt(name: String) -> bool:
+	if name.begins_with("HAT_"):
+		return I.is_item_in_inventory(Bauplan.gegenstand_script_name(name.trim_prefix("HAT_").to_lower()))
+	return Zustand.ist(name)
 
 
 func _schritte() -> Array:

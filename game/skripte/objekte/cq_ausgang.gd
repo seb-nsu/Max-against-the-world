@@ -84,3 +84,16 @@ func _darf_gehen() -> bool:
 			await Spiel.sagen(zeile.split("_")[2], zeile)
 		return false
 	return true
+
+
+## GD-P-03 (Sebastian, 03.12.2026): Ansehen eines Ausgangs ohne eigene Zeile nennt das Ziel
+## („Da geht's lang: Treppenhaus.“) statt einer Ablehnungszeile.
+func _on_right_click() -> void:
+	if await Spiel.regel("ansehen", self):
+		return
+	var raum_key := "UI_RAUM_" + ziel().to_upper()
+	if not bauplan().get("ansehen", []).is_empty() or tr(raum_key) == raum_key:
+		await ansehen()
+		return
+	Hinweise.objekt_beruehrt(objekt_id())
+	await Spiel.sagen(Spiel.kuerzel_von(C.player), tr("UI_AUSGANG_ANSEHEN").format({ziel = tr(raum_key)}), true)

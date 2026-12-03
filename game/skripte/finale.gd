@@ -94,7 +94,7 @@ func _init() -> void:
 #region Verteiler ##################################################################################
 func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if not Zustand.ist("FINALE"):
-		return false  # Zwischenspiele: Raumskript des Dachbodens
+		return await _zwischenspiel(art, obj, item)  # sonst Raumskript des Dachbodens
 	var oid := _id(obj)
 	var iid = _id(item) if item is Object else item
 	if Zustand.ist("FI_UEBERGABE_OFFEN"):
@@ -114,6 +114,12 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 
 
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
+	if _zs_nr() > 0:
+		match art:
+			"zuruf_ok":
+				return not str(obj.get("zeile", "")).begins_with("P0_")  # Prolog-Zurufe passen nicht mehr
+			"zurufe_zusatz":
+				return [ZS_ZURUF] if _zs_packen_offen() else []
 	if art == "wechsel_frei":
 		# Zwischenspiele: kein Wechsel. Finale: ab dem Hilferuf bis zur roten Taste, Schritt C
 		# braucht Pixel unter dem Ohrensessel (raetsel/finale.md, „Lösbarkeit“).
@@ -161,6 +167,45 @@ func _id(o: Variant) -> String:
 	if o is Object and "script_name" in o:
 		return str(o.script_name).to_snake_case()
 	return str(o)
+#endregion
+
+#region Zwischenspiele ##############################################################################
+## Freie Phase, in allen drei Zwischenspielen gleich (skript/zwischenspiele-und-finale.md,
+## Abschnitt 1; Review 21.11., R5-P-21 und R5-P-26, Sebastian 03.12.2026): eigene Zeilen statt der
+## Prolog-Zeilen („verdaut auf der Werkbank“) oder der Ersatzzeile.
+const ZS_FREI := {
+	"ansehen_pixel": "ZS1_DACH_MAX_0470",
+	"benutzen_pixel": "ZS1_DACH_MAX_0472",
+	"ansehen_opa": "ZS1_DACH_MAX_0474",
+	"ansehen_drehknopf": "ZS1_DACH_MAX_0476",
+	"benutzen_fundkiste": "ZS1_DACH_MAX_0478",
+	"benutzen_lampe": "ZS1_DACH_MAX_0480",
+}
+## Pixels Zuruf, sobald Opa ans Packen erinnert hat (statt P0_DACH_PIX_1230 „liegen geblieben“)
+const ZS_ZURUF := {zeile = "ZS1_DACH_PIX_0485", sprecher = "PIX", blasen = ["ZS1_DACH_PIX_0485"]}
+
+
+## Laufendes Zwischenspiel (1 bis 3), sonst 0.
+func _zs_nr() -> int:
+	if _raum_id() != "dachboden" or not R.current.has_method("zwischenspiel"):
+		return 0
+	return int(R.current.call("zwischenspiel"))
+
+
+## Ankunft durch, nur das Packen fehlt noch.
+func _zs_packen_offen() -> bool:
+	var nr := _zs_nr()
+	return nr > 0 and bool(R.current.call("angekommen", nr)) and not bool(R.current.call("rest_offen", nr))
+
+
+func _zwischenspiel(art: String, obj: Variant, item: Variant) -> bool:
+	if _zs_nr() == 0 or item != null or Spiel.ist_pixel():
+		return false
+	var zeile: String = ZS_FREI.get("%s_%s" % [art, _id(obj)], "")
+	if zeile.is_empty():
+		return false
+	await _sag(zeile)
+	return true
 #endregion
 
 #region Hilfen #####################################################################################

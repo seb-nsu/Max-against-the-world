@@ -14,8 +14,6 @@ Stand 11. November 2026. Kennungen: S = zurückgestellte Punkte aus Gutachten 4,
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
-| P10 | Englisch: Pixel spricht ohne Kurzformen. Passt der Tonfall? | Sebastian liest ein paar Zeilen von Pixel in `uebersetzung/en.csv`; gefällt es nicht, stellt der Commit vor der Durchsicht den alten Tonfall wieder her | `05-spielsysteme.md` (Englische Fassung) |
-| P11 | `P0_WOHN_MAX_0355` verlangt „neun Buchstaben“, ZAPPOMAT hat acht, und Opa malt „für den neunten ein Kästchen dazu“ | Sebastian entscheidet den Wortlaut (aufgehen würde es mit „sieben“ und „für den achten“); danach Englisch nachziehen | `skript/prolog.md` |
 | P14 | Zeilenbudget: Das Skript hat 5.450 Zeilen bei einem Budget von etwa 5.000; bis auf Welt 3 liegt jeder Abschnitt darüber (Zahlen in `05-spielsysteme.md`, Umfang) | Sebastian: Budgets anheben oder kürzen. Wichtig für die Kosten der Vertonung (`04-audio.md`, Umfang) | `05-spielsysteme.md` (Umfang) |
 
 ## Vor der Steam-Seite auffrischen
@@ -159,14 +157,11 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 
 In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nur, was ohne neue oder geänderte Zeile geht (Stand je Paket unter „Umsetzung“ in der Paket-Datei). Offen, weil eine neue oder geänderte Zeile nötig ist:
 
-- **AP-16:** Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz statt „A » B“ (GD-P-02, braucht `UI_BENUTZEN_MIT`), Gegenstände früher aus dem Besitz nehmen (R5-W2-36, R5-W1-26, berührt Rätselabläufe).
-- **AP-17:** Telefonbuchseite (R5-W3-23).
-- **AP-18:** Ziele-Texte `UI_ZIEL_W2_*`/`UI_ZIEL_W3_*` (R5-W2-31, R5-W2-01), Hinweise je Teilstand und Inventar (R5-P-16, R5-W1-03, GD-W1-11, GD-W1-12, R5-W2-37, GD-W2-11), Pfote zwischen den Kammern und nach R5 (R5-W3-10, R5-W3-18), Leertexte je Notizbuch-Seite (R5-P-05b).
-- **AP-19:** alle Stellen, die eine eigene Zeile für den anderen Zustand brauchen (R5-P-14, R5-P-18, R5-P-21, R5-P-26, GD-P-03, GD-P-04, GD-P-06, GD-P-07, R5-W1-07, R5-W1-10, R5-W1-12 bis -15, GD-W1-07 bis -09, GD-W1-13 bis -15, R5-W1-31, R5-W2-04, -05, -19, -20, -44, -46, -47, GD-W2-09, GD-W2-12, GD-W3-02, GD-W3-05, R5-W3-11, R5-W3-15, R5-W3-16).
-- **AP-20:** Fehlversuche mit eigener Zeile, Schritte erzwingen (R5-W1-20, R5-W1-25, GD-W2-08, GD-W3-04, R5-W3-07, R5-W3-13, R5-W3-14, R5-W2-11, R5-W2-33). Gemischt sind die Listen schon.
-- **AP-21, AP-22:** ganz (Textrunden).
-- **AP-23:** Rätsel- und Handlungsentscheidungen Welt 4 (R5-W4-01 bis -10, ND-D-01 bis -05) und die Textfunde; Welt 4 wird gerade in PR #48 gebaut. Als Sicherheitsnetz beendet jetzt ein Rechtsklick jedes Gespräch.
-- **AP-25:** Audio-Doku (R5-EXT-04 bis -06) und Lessons-Vorschläge aus Kapitel 10 brauchen Sebastians Freigabe; alte Zweige löschen (WF-16) ist nicht umkehrbar und bleibt bei Sebastian.
+- **AP-15 bis AP-18:** Textreste am 03.12. erledigt. R5-W1-44 (Waldemar nach dem Laden) und R5-W2-18 (Hand verliert Gegenstand) gehen an den Klick-Durchspieltest.
+- **AP-19, AP-20:** erledigt; R5-W2-33 (d) (Gegenstand in der Hand geht beim Raumwechsel verloren) geht an den Klick-Durchspieltest.
+- **AP-21, AP-22:** erledigt (03.12.).
+- **AP-23:** erledigt (03.12.). Beim Welt-4-Einbau nachsehen: Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen.
+- **AP-25:** erledigt am 03.12. Offen bei Sebastian: fünf gemergte Zweige löschen (Liste in der AP-25-Datei) und „Automatically delete head branches“ einschalten.
 
 ## Welt 3 nach dem Review (21. November 2026)
 
@@ -174,8 +169,7 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| W3-1 | „Ich sage nichts“ steht in Welt 3 und Zwischenspiel 3 sechsmal (`W3_KUCH_PIX_0250_2`, `W3_ENDE_PIX_0020_2`, `0022_2`, `ZS3_DACH_PIX_0140_3`, `0480_2`, `0540_2`); die Humanizer-Regel erlaubt höchstens zwei je Welt | Sebastian wählt, welche bleiben (Vorschlag: `KUCH_PIX_0250_2` mit dem Kalender-Hinweis und `ZS3_DACH_PIX_0140_3`); Claude schreibt die übrigen neu, ohne die Hinweise auf das Finale zu verlieren, DE und EN | `skript/welt-3.md`, `skript/zwischenspiele-und-finale.md` |
-| W3-2 | KI-Klang-Prüfung für Prolog, Welt 1 und Welt 2 (wie `review/2026-11-20/notizen/skript-ki-klang.md`) | Claude: Zählung und Vorschläge in einer eigenen Runde, Vorher/Nachher mit den Spalten „erhalten?“ und „leichter?“, eigener Commit; Sebastian wählt | `skript/*.md` |
+| W3-1 | „Ich sage nichts“ steht in Welt 3 noch dreimal (`W3_KUCH_PIX_0250_2`, `W3_ENDE_PIX_0020_2`, `0022_2`); Zwischenspiel 3 hat seit AP-21 (03.12.) nur noch zwei (`ZS3_DACH_PIX_0140_3`, `0480_2`); die Humanizer-Regel erlaubt höchstens zwei je Welt | Sebastian wählt, welche bleiben (Vorschlag: `KUCH_PIX_0250_2` mit dem Kalender-Hinweis und `ZS3_DACH_PIX_0140_3`); Claude schreibt die übrigen neu, ohne die Hinweise auf das Finale zu verlieren, DE und EN | `skript/welt-3.md`, `skript/zwischenspiele-und-finale.md` |
 | W3-3 | 259 Zeilen über der Längengrenze außerhalb von Welt 3 und Zwischenspiel 3 (Welt 4, Finale, englische Spalten von Prolog bis Welt 2); `pruefen.py` meldet sie nur als Hinweis | Claude: je Abschnitt kürzen, danach den Abschnitt in `LAENGE_STRENG_PRAEFIX` (`tools/pruefen.py`) aufnehmen | `skript/*.md`, `uebersetzung/en.csv` |
 | W3-4 | Das Zeigerraster (`game/tests/werkzeuge/zeigerraster.gd`) kommt in Welt 3 nicht über das Wohnzimmer hinaus (mit unbegrenzten FPS hängt es, ohne ist es zu langsam); die Klickflächen der neuen Hintergründe sind nur über eine Abdeckungsrechnung aus den Aufnahme-JSONs geprüft | Claude: Werkzeug reparieren (Start wie in `raumaufnahme.gd`, `Spiel.in_szene` zurücksetzen), dann Welt 3 neu abtasten, auch mit Pixel | `game/tests/werkzeuge/` |
 | W3-5 | Lauftest für Pixel in der Kühlung fehlt: Im Testaufbau stand Pixel nicht im Raum; Gang und Größe dort (Skala 0,8) sind nicht gemessen | Claude: Laufweg mit Pixel als Spielfigur nachholen | `tools/layout/welt-3.yaml` |

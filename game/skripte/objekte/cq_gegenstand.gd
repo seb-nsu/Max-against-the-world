@@ -87,6 +87,8 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 		return
 	if item.script_name == Spiel.PIXEL_FELD:
 		I.active = null
+		if item.has_method("_kombinieren") and await item._kombinieren(self):
+			return
 		await Spiel.ersatz("PIX")
 		return
 	Hinweise.objekt_beruehrt(bauplan().get("id", ""))

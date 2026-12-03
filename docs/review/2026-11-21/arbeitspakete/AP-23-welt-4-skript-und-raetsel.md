@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Sicherheitsnetz, PR #54 offen); Rest braucht Sebastians Entscheidungen zu Welt 4 |
-| **Thread / PR** | PR #54 (Stand 03.12.) |
+| **Status** | erledigt (03.12.); Entscheidungen 135 bis 179 nach Empfehlung (Sebastian, 03.12.), Grafikfunde R5-W4-12 bis -17 im Welt-4-Thread (PR #48) |
+| **Thread / PR** | PR #54 (Sicherheitsnetz); Rest Thread „Review-Arbeitspakete“, Branch `claude/project-thread-rtrufp`; Liste in `ap21/ap23-entscheidungen.md` (Projektordner) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) |
 | **Aufwand** | mittel |
@@ -72,6 +72,14 @@ Welt 4 ist als Entwurf tragfähig, braucht vor dem Bau aber Entscheidungen: zwei
   auch ohne „Tschüss“-Option; bei einer Auswahl ohne Gespräch bricht er ab wie „Doch nicht“
   (`dialog_menu_custom.gd`). Im Dachboden geprüft (Gespräch Opa, Auswahl).
 - Welt-4-Daten selbst nicht geändert, weil PR #48 sie gerade baut; die Entscheidungsliste bleibt bei Sebastian.
+
+## Umsetzung Teil 2 (03.12., Entscheidungen 135 bis 179)
+
+- **R5-W4-11:** Vater, Sohn, Fledermann, Wilma und FBI-Agent haben je einen Abschied; `GESPRAECHE_OHNE_ABSCHIED` enthält nur noch die Maklerin (Welt 1). Das Sicherheitsnetz in `cq_dialog.gd` beendet ein Gespräch auch, wenn nur schon gewählte „(bleibt)“-Fragen übrig sind.
+- **Rätsel:** Kommissar folgt erst mit `W4_BESUCH_BEKANNT` (R5-W4-01); Dose sagt Mantel und Krawatte (-02); Erzähler nennt „Fräulein Pokerface“ in der Überführung (-03); Alibi-Fragen erst nach der Aussage des Kommissars (`sichtbar_…`, -04); Pausentafel verwandelt Käse und Banane (-05); Pfote nach Ort plus zwei Brückenzeilen (-06); Bonusrunde: nur Hinweis geändert (-07); drei Hinweise angepasst und Balken-Minispiel (`minispiel_balken.gd`, -08); Opas Abschied zuletzt (-09); Kampf-Hinweis Stufe 2 sagt nur den nächsten Moment (-10).
+- **Handlung:** Flimmer nennt Auftrag, Zappmann und Kanal 999 (ND-D-01/02); Finale verschiebt die Pointe auf „wozu braucht er sie“ (ND-D-03); Zappmanns eigener Sender und der Samstag mit dem Teig (ND-D-04); Pixel bei vier, Amboss schneidet ihm das Wort ab (ND-D-05); Pixel geht überall mit (R5-W4-17).
+- **Texte R5-W4-18 bis -29:** alle umgesetzt, mit Humanizer geprüft; Verluste stehen in der Entscheidungsliste.
+- **R5-W4-12 bis -16:** im Welt-4-Thread entschieden (26.11.) und mit PR #48 gemergt; hier nur die Zeilen am Gegenstand (Inventar-Ansehen nach Zustand, Verwandlung einmal von selbst gesagt).
 
 ## Zulieferungen
 

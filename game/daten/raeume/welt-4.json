@@ -625,7 +625,8 @@
        "zeile": "W4_GLUE_MAX_0455",
        "sprecher": "MAX",
        "blasen": [
-        "W4_GLUE_MAX_0455"
+        "W4_GLUE_MAX_0455",
+        "W4_GLUE_MAX_0455_2"
        ],
        "mal": 2
       },
@@ -5157,7 +5158,8 @@
        "zeile": "W4_EMPF_MAX_0250",
        "sprecher": "MAX",
        "blasen": [
-        "W4_EMPF_MAX_0250"
+        "W4_EMPF_MAX_0250",
+        "W4_EMPF_MAX_0250_2"
        ],
        "bedingung_text": "vor der Begegnung",
        "folge": [
@@ -7577,7 +7579,7 @@
      ],
      "beendet": false,
      "bleibt": true,
-     "bedingung_text": "während R4 offen"
+     "bedingung_text": "während R4 offen, nach der Aussage des Kommissars zum Geier"
     },
     {
      "id": "0360",
@@ -7707,7 +7709,7 @@
      ],
      "beendet": false,
      "bleibt": true,
-     "bedingung_text": "während R4 offen"
+     "bedingung_text": "während R4 offen, nach der Aussage des Kommissars zur Hyäne"
     },
     {
      "id": "0350",
@@ -7732,7 +7734,7 @@
      ],
      "beendet": false,
      "bleibt": true,
-     "bedingung_text": "während R4 offen"
+     "bedingung_text": "während R4 offen, nach der Aussage des Kommissars zu den Verdächtigen"
     },
     {
      "id": "0370",
@@ -7861,6 +7863,22 @@
      ],
      "beendet": false,
      "bleibt": true
+    },
+    {
+     "id": "0780",
+     "frage": "W4_SIT_MAX_0780",
+     "antworten": [
+      {
+       "zeile": "W4_SIT_VAT_0790",
+       "sprecher": "VAT",
+       "blasen": [
+        "W4_SIT_VAT_0790"
+       ],
+       "regie": "LAC"
+      }
+     ],
+     "beendet": true,
+     "bleibt": false
     }
    ],
    "erschoepft": [
@@ -7940,6 +7958,22 @@
       }
      ],
      "beendet": false,
+     "bleibt": false
+    },
+    {
+     "id": "0800",
+     "frage": "W4_SIT_MAX_0800",
+     "antworten": [
+      {
+       "zeile": "W4_SIT_SOH_0810",
+       "sprecher": "SOH",
+       "blasen": [
+        "W4_SIT_SOH_0810"
+       ],
+       "regie": "LAC"
+      }
+     ],
+     "beendet": true,
      "bleibt": false
     }
    ],
@@ -8205,6 +8239,22 @@
      ],
      "beendet": false,
      "bleibt": false
+    },
+    {
+     "id": "0610",
+     "frage": "W4_HALL_MAX_0610",
+     "antworten": [
+      {
+       "zeile": "W4_HALL_AGE_0620",
+       "sprecher": "AGE",
+       "blasen": [
+        "W4_HALL_AGE_0620"
+       ],
+       "regie": ""
+      }
+     ],
+     "beendet": true,
+     "bleibt": false
     }
    ],
    "einstieg": {
@@ -8429,6 +8479,22 @@
      "bleibt": false
     },
     {
+     "id": "0770",
+     "frage": "W4_KAPI_MAX_0770",
+     "antworten": [
+      {
+       "zeile": "W4_KAPI_FLE_0780",
+       "sprecher": "FLE",
+       "blasen": [
+        "W4_KAPI_FLE_0780"
+       ],
+       "regie": ""
+      }
+     ],
+     "beendet": true,
+     "bleibt": false
+    },
+    {
      "id": "0340",
      "frage": "W4_KAPI_MAX_0340",
      "antworten": [
@@ -8577,6 +8643,22 @@
       }
      ],
      "beendet": false,
+     "bleibt": false
+    },
+    {
+     "id": "0790",
+     "frage": "W4_KAPI_MAX_0790",
+     "antworten": [
+      {
+       "zeile": "W4_KAPI_WIL_0800",
+       "sprecher": "WIL",
+       "blasen": [
+        "W4_KAPI_WIL_0800"
+       ],
+       "regie": ""
+      }
+     ],
+     "beendet": true,
      "bleibt": false
     }
    ],

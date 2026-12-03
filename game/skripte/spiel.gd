@@ -197,8 +197,33 @@ func zum_hauptmenue() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.location.reload()")
 		return
-	OS.set_restart_on_exit(true, OS.get_cmdline_args())
+	OS.set_restart_on_exit(true, neustart_argumente())
 	get_tree().quit()
+
+
+## R5-P-07 (Sebastian, 03.12.2026: Möglichkeit b): `OS.get_cmdline_args()` enthält die Startoptionen der
+## Engine nicht (Grafik- und Audiotreiber) und auch nicht die eigenen Argumente nach `--`. Ohne sie lief
+## der Neustart mit anderen Treibern als der Start (etwa Vulkan statt opengl3). Darum hier mitgeben, was
+## gerade wirklich läuft.
+static func neustart_argumente() -> PackedStringArray:
+	var args := OS.get_cmdline_args()
+	var treiber := {
+		"--rendering-driver": RenderingServer.get_current_rendering_driver_name(),
+		"--rendering-method": RenderingServer.get_current_rendering_method(),
+		"--audio-driver": AudioServer.get_driver_name(),
+		"--display-driver": DisplayServer.get_name(),
+	}
+	for schalter: String in treiber:
+		var wert: String = treiber[schalter]
+		if wert.is_empty() or schalter in args:
+			continue
+		args.append(schalter)
+		args.append(wert)
+	var eigene := OS.get_cmdline_user_args()
+	if not eigene.is_empty():
+		args.append("--")
+		args.append_array(eigene)
+	return args
 
 
 #endregion
@@ -235,8 +260,8 @@ func blasen(zeile: String) -> Array[String]:
 ## NAR-Zeilen sind Regie ohne Text: es gibt nur eine kurze Pause für die Animation.
 ## Mit der Zeile beginnen ihre Geräusche (Klang.zeilen_klang), ihr Wackeln (CQEffekte) und ihre
 ## Geste (CQGestenEinsatz.ZEILE: vor, mit oder statt der Redebewegung).
-func sagen(kuerzel: String, zeile: String) -> void:
-	if tr(zeile) == zeile:
+func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
+	if tr(zeile) == zeile and not freier_text:
 		push_error("Zeile %s fehlt in texte.csv" % zeile)
 	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
@@ -836,6 +861,11 @@ func _zeiger_flaeche(obj: PopochiuClickable) -> float:
 	return maxf(r.get_area(), 1.0)
 
 
+## Wohin der Spieler gerade über hingehen() läuft (Troll-Brücke: keine Sperr-Zeile, wenn Max nur
+## zu Waldemar geht, GD-W1-13); null sonst.
+var hingehen_ziel: Node = null
+
+
 func hingehen(ziel: PopochiuClickable) -> void:
 	if testmodus or not is_instance_valid(C.player) or not C.player.is_inside_tree():
 		return
@@ -844,7 +874,10 @@ func hingehen(ziel: PopochiuClickable) -> void:
 		# Ohne Weg bliebe walk_to() hängen (Popochiu 2.2.1 wartet dann ewig): nicht laufen.
 		push_warning("Kein Weg von %s nach %s (%s)" % [C.player.global_position, punkt, ziel.name])
 		return
+	hingehen_ziel = ziel
 	await C.player.walk_to(punkt)
+	if hingehen_ziel == ziel:
+		hingehen_ziel = null
 	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(ziel.global_position.x)
 
@@ -1091,6 +1124,10 @@ func figur_wechseln(mit_zeile := true) -> bool:
 	if not wechsel_moeglich() or in_szene > 0 or E.playing_queue:
 		if in_szene == 0 and not E.playing_queue:
 			Klang.geraeusch("fehler")  # Wechsel geht hier nicht
+			# Die Regeln dürfen sagen, warum (Welt 3: vor dem ersten Aufwachen, R5-W3-19)
+			var grund = regel_wert("wechsel_gesperrt")
+			if grund is String and not grund.is_empty():
+				sagen.call_deferred(grund.split("_")[2], grund)
 		return false
 	if regel_wert("wechsel_getrennt") == true:
 		regel("figur_wechseln")  # Raumwechsel zur anderen Figur, läuft für sich weiter
@@ -1336,7 +1373,11 @@ func melden(schluessel: String) -> void:
 func _zuruf() -> void:
 	var raum := Bauplan.raum(R.current.script_name)
 	var moeglich := []
-	for zr in raum.get("zurufe", []):
+	var liste: Array = raum.get("zurufe", [])
+	var zusatz = regel_wert("zurufe_zusatz", R.current)   # Zurufe, die nur die Regeln kennen (Zwischenspiele)
+	if zusatz is Array:
+		liste = liste + zusatz
+	for zr in liste:
 		if bedingung_ok(zr.get("bedingung", [])) and _bedingung_text_ok(zr.get("bedingung_text", "")) \
 				and regel_wert("zuruf_ok", zr) != false:
 			moeglich.append(zr)

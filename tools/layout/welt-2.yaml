@@ -158,7 +158,6 @@ palastkueche:
     oelkruege: {rect: [380, 80, 175, 145], gehe: [460, 260], name: Ölkrüge}
     leere_amphoren: {rect: [540, 150, 55, 70], gehe: [565, 260], name: Leere Amphoren}
     knoblauch_und_kraeuter: {rect: [250, 65, 110, 60], gehe: [300, 260], name: Knoblauch und Kräuter}
-    traubensaft_amphore: {rect: [492, 148, 45, 70], gehe: [515, 255], name: Traubensaft-Amphore}
     dampf: {rect: [110, 80, 120, 90], gehe: [170, 260], name: Dampf}
   props:
     brot: {rect: [245, 158, 35, 17], gehe: [262, 255]}

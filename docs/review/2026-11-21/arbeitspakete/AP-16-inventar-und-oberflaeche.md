@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1 PR #52 gemergt, Teil 2 PR #54 offen); Rest braucht Texte oder Rätselumbau |
+| **Status** | erledigt bis auf R5-W2-18 (Hand verliert Gegenstand, an den Klicktest übergeben); Textreste am 03.12. |
 | **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
@@ -89,6 +89,10 @@ Rätselabläufe und bleibt für einen eigenen Teil.
   versetzt (`hud.gd`, `HotspotNamen.platz`).
 - **R5-W2-13 geklärt:** Die Option wird von Max gesprochen; „W2“ als Sprecher war eine Anzeige der Fernsteuerung.
 - Offen: R5-P-06 (Tastennamen, Text), R5-W2-18 (nicht nachgestellt), verbrauchte Teile (R5-W2-36, R5-W1-26).
+
+## Umsetzung Teil 3 (03.12., Thread „Text- und Entscheidungspunkte durchgehen“)
+
+Die Textreste aus der Nacht sind umgesetzt (Commits auf `claude/project-thread-rtrufp`): Tastennamen deutsch (R5-P-06), Zeigertext als ganzer Satz `UI_BENUTZEN_MIT` (GD-P-02), Reste in Opas Fundkiste und Vertragsrückgabe (R5-W2-36, R5-W1-26), Telefonbuch benutzen nimmt die Seite (R5-W3-23), Notizbuch-Ziele Welt 2 und 3 (R5-W2-31), Hinweise je Teilstand (R5-P-16, R5-W1-02, R5-W1-03, GD-W1-11, GD-W1-12, GD-W2-11, R5-W3-10, R5-W3-18), Leertexte im Notizbuch (R5-P-05b), Neustart mit Startoptionen (R5-P-07 b). Nicht nachgestellte Fehler (R5-W1-44, R5-W2-18) liegen beim Klick-Durchspieltest.
 
 ## Zulieferungen
 

@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen; Textrunde, wartet auf Sebastian |
-| **Thread / PR** | – (Stand 03.12.) |
+| **Status** | erledigt (03.12.); alle 45 Funde umgesetzt, an sechs Stellen mit eigener Fassung statt Review-Vorschlag, damit Anspielungen und Rückrufe erhalten bleiben |
+| **Thread / PR** | Thread „Review-Arbeitspakete“, Branch `claude/project-thread-rtrufp`; Vorschläge in `ap21/ap22-textvorschlaege.md` (Projektordner) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 6 |
 | **Aufwand** | mittel |

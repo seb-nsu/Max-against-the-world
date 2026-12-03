@@ -93,6 +93,12 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 				await Spiel.hingehen(figur)
 				await _uebersetzen(sn)
 				return true
+			# GD-W1-12: Ziege ansprechen, bevor Max ihren Text vorgelesen hat
+			if sn in ["SchmiedeZiege", "XxlZiege"] and not Zustand.ist("W1_SATZUNG_VORGELESEN") \
+					and not Zustand.geloest("R4b"):
+				await Spiel.hingehen(figur)
+				await Spiel.sagen("PIX", "W1_BRUE_PIX_0670")
+				return true
 			return false
 		var ziege := sn in ["SchmiedeZiege", "XxlZiege"] or (sn == "Pixel" and Zustand.ist("W1_PIXEL_IM_FELL"))
 		if ziege and not Zustand.geloest("R4a"):
@@ -260,6 +266,8 @@ func _process(delta: float) -> void:
 		C.player.stop_walking()
 		C.player.position = Vector2(grenze, clampf(p.y, 172.0, 186.0))
 		C.player.sync_buffered_position()
-		if _sperre_gesagt <= 0.0 and Spiel.in_szene == 0 and not Spiel.testmodus:
+		# GD-W1-13: Wer nur zu Waldemar geht (reden, etwas geben), hört die Sperr-Zeile nicht
+		if _sperre_gesagt <= 0.0 and Spiel.in_szene == 0 and not Spiel.testmodus \
+				and Spiel.hingehen_ziel != C.Waldemar:
 			_sperre_gesagt = 6.0
 			Spiel.sagen("MAX", "W1_BRUE_MAX_0190")

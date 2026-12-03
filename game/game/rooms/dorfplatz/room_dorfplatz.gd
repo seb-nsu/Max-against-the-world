@@ -270,7 +270,8 @@ func xxl_liefern() -> void:
 	])
 	_lieferung(false)
 	if Zustand.ist("W1_ZIEGE_FOLGT"):
-		await Spiel.sagen("MAX", "W1_DORF_MAX_1010")
+		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke
+		await Spiel.sagen("MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012")
 
 
 ## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
@@ -286,6 +287,7 @@ func _lieferung_los() -> void:
 	Spiel.figur_hier("Rotkaeppchen", true, rechts)
 	Spiel.figur_hier("XxlZiege", true, rechts + Vector2(ZIEGE_ABSTAND.x, ZIEGE_ABSTAND.y))
 	Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
+	Zustand.setze("W1_ERSTE_ZIEGE")
 	if Spiel.testmodus or E.cutscene_skipped:
 		_lieferung_stellen()
 		return

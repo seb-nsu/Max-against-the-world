@@ -92,3 +92,10 @@ func _zustand_anwenden() -> void:
 			C.Alwin.idle_animation = "ruehren"
 			if not C.Alwin.is_talking:
 				C.Alwin._play_idle()
+
+
+## R5-W1-07: Die sechs Flaschen haben nur Pixels Schnupper-Zeilen; Max sagt 0147.
+func ansehen_zusatz(objekt: String) -> Array:
+	if objekt.begins_with("flasche_"):
+		return [{sprecher = "MAX", zeile = "W1_HOGG_MAX_0147", mal = 1}]
+	return []

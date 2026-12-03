@@ -82,6 +82,14 @@ static func ziele() -> Array:
 
 ## Seite 2: Regeln aus Nahansichten, die im aktuellen Abschnitt angesehen wurden (Satzung …).
 ## Der Prolog trägt nichts ein (Kalender und Zettel sind keine Regeln).
+## Regeln in Kurzform unter ihrer Überschrift (GD-W1-06, R5-W2-01, Sebastian 03.12.2026).
+## Einträge mit „·“ vorn sind eingerückte Unterzeilen.
+const REGEL_ZEILEN := {
+	maerchen_satzung = ["·UI_NB_SATZUNG_1", "·UI_NB_SATZUNG_2", "·UI_NB_SATZUNG_3"],
+	faehrtafel = ["·UI_NB_FAEHRE_1", "·UI_NB_FAEHRE_2", "·UI_NB_FAEHRE_3"],
+}
+
+
 static func regeln() -> Array:
 	var out := []
 	if Zustand.abschnitt == "prolog":
@@ -89,6 +97,7 @@ static func regeln() -> Array:
 	for n in Bauplan.plaene.get(Zustand.abschnitt, {}).get("nahansichten", []):
 		if n.id in Zustand.nahansichten:
 			out.append(n.name_key)
+			out.append_array(REGEL_ZEILEN.get(n.id, []))
 	# Zusätzliche Einträge der Welt (Welt 2: Aussagen der Diskus-Verdächtigen, Review 17.11.)
 	var zusatz: Variant = Spiel.regel_wert("notizbuch_zusatz")
 	if zusatz is Array:
@@ -131,7 +140,7 @@ func zeigen() -> void:
 	elif seite == 1:
 		for key in regeln():
 			var l := Label.new()
-			l.text = "- " + tr(key)
+			l.text = ("    " + tr(key.trim_prefix("·"))) if key.begins_with("·") else "- " + tr(key)
 			eintraege.append(l)
 	else:
 		for key in einkaufsliste():
@@ -140,7 +149,8 @@ func zeigen() -> void:
 			eintraege.append(l)
 	if eintraege.is_empty():
 		var l := Label.new()
-		l.text = tr("UI_NOTIZBUCH_LEER")
+		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
+		l.text = tr(["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(seite, 0, 2)])
 		eintraege.append(l)
 	for e in eintraege:
 		if e is Label:

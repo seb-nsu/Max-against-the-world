@@ -22,6 +22,11 @@ STANDARD_MODELL = "gemini-nano-banana-2.1"  # Nano Banana 2.1, etwa 0,07 $ je Bi
 PRO_MODELL = "gemini-3-pro-image"  # Nano Banana Pro, ein Mehrfaches teurer
 BASIS = Path(os.environ.get("COUCHQUEST_ASSETS", Path(__file__).parent / "bilder"))
 PROTOKOLL = BASIS / "ki_protokoll.csv"
+# Stückpreis je Bild für das Protokoll (Review 21.11., WF-12): Nano Banana 2.1 real etwa 0,07 $ mit Vorlagen.
+# Pro hat keinen festen Wert hier; dann steht 0 im Protokoll und die Kosten werden von Hand nachgetragen.
+STUECKPREIS = {STANDARD_MODELL: 0.07}
+sys.path.insert(0, str(Path(__file__).parent))
+import ki_protokoll  # noqa: E402
 
 mcp = FastMCP("gemini-bild")
 _client = None
@@ -50,17 +55,12 @@ def _vorschau(daten: bytes, max_kante: int = 768) -> Image:
     return Image(data=puffer.getvalue(), format="png")
 
 
-def _protokoll(datei: Path, modell: str, prompt: str, referenzen: list[str]):
-    BASIS.mkdir(parents=True, exist_ok=True)
-    neu = not PROTOKOLL.exists()
-    with PROTOKOLL.open("a", encoding="utf-8") as f:
-        if neu:
-            f.write("Datum;Werkzeug und Modell;Prompt;Referenzen;Datei\n")
-        sauber = prompt.replace(";", ",").replace("\n", " ")
-        f.write(
-            f"{datetime.now():%Y-%m-%d %H:%M};Gemini {modell};{sauber};"
-            f"{', '.join(referenzen)};{datei}\n"
-        )
+def _protokoll(datei, modell: str, prompt: str, referenzen: list[str], status: str = "ok",
+               freigabe: str = "") -> list[str]:
+    """Schreibt die Zeile über tools/ki_protokoll.py (auch leere Antworten kosten) und gibt Meldungen zurück."""
+    return ki_protokoll.eintragen(f"Gemini {modell}", prompt, datei=str(datei), referenzen=referenzen,
+                                  status=status, kosten=STUECKPREIS.get(modell, 0.0), freigabe=freigabe,
+                                  protokoll=PROTOKOLL)
 
 
 @mcp.tool()
@@ -72,6 +72,7 @@ def bild_erzeugen(
     aufloesung: str = "1K",
     modell: str = STANDARD_MODELL,
     pro_erlaubt: bool = False,
+    freigabe: str = "",
 ) -> list:
     """Erzeugt ein Bild mit Gemini und speichert es als PNG.
 
@@ -84,6 +85,7 @@ def bild_erzeugen(
     modell: Standard gemini-nano-banana-2.1 (guenstig). Das teure Pro-Modell gemini-3-pro-image
             (Nano Banana Pro) nur zusammen mit pro_erlaubt=True.
     pro_erlaubt: muss ausdruecklich True sein, damit ein Pro-Modell laeuft (Kostenschutz).
+    freigabe: Kennung aus docs/ki-freigaben.csv, gegen die das Bild zaehlt (Meldung ab 70 %).
     """
     if "pro" in modell.lower() and not pro_erlaubt:
         return [
@@ -112,7 +114,9 @@ def bild_erzeugen(
             elif teil.text:
                 texte.append(teil.text)
     if bilddaten is None:
-        return [f"Kein Bild erhalten (Modell {modell}). Antwort des Modells: {' '.join(texte) or 'leer'}"]
+        meldungen = _protokoll("", modell, prompt, referenzen, status="leer", freigabe=freigabe)
+        return [f"Kein Bild erhalten (Modell {modell}). Antwort des Modells: {' '.join(texte) or 'leer'}"
+                + "".join(f"\nMELDUNG {m}" for m in meldungen)]
 
     ziel = BASIS / dateiname
     if ziel.suffix.lower() != ".png":
@@ -121,11 +125,13 @@ def bild_erzeugen(
     if ziel.exists():
         ziel = ziel.with_name(f"{ziel.stem}_{datetime.now():%H%M%S}.png")
     PILImage.open(io.BytesIO(bilddaten)).save(ziel, format="PNG")
-    _protokoll(ziel, modell, prompt, referenzen)
+    meldungen = _protokoll(ziel, modell, prompt, referenzen, freigabe=freigabe)
 
     info = f"Gespeichert: {ziel}\nModell: {modell}"
     if texte:
         info += f"\nHinweis des Modells: {' '.join(texte)}"
+    for m in meldungen:
+        info += f"\nMELDUNG {m}"
     return [info, _vorschau(bilddaten)]
 
 

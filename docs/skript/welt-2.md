@@ -31,7 +31,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0210 | Max | Eine Fähre aus Holz, gezogen von einem Krokodil. Die Sicherheitseinweisung lass ich mir lieber gar nicht erst erklären. | Ansehen: Fähre |
 | W2\_NIL\_PIX\_0215 | Pixel | Ein Boot mit eingebautem Krokodil. Endlich ein Verkehrsmittel, das versteht, dass man Respekt auch mit Zähnen ausdrücken kann. | Ansehen: Fähre, zweites Mal |
 | W2\_NIL\_MAX\_0220 | Max | Ein alter Mann mit einer Stange und einer offenen Hand. Die Hand hält er so, wie andere ein Kartenlesegerät hinhalten. | Ansehen: Fährmann |
-| W2\_NIL\_PIX\_0225 | Pixel | Früher hat man dem Fährmann eine Münze unter die Zunge gelegt, und zwar meistens, wenn man tot war. // Ich lege niemandem etwas unter die Zunge. Ich bin ein Kater und kein Sparschwein. | Ansehen: Fährmann, zweites Mal |
+| W2\_NIL\_PIX\_0225 | Pixel | Früher hat man dem Fährmann eine Münze unter die Zunge gelegt, und zwar meistens, wenn man tot war. // Ich lege niemandem etwas unter die Zunge. Dafür hat man Sparschweine erfunden. | Ansehen: Fährmann, zweites Mal |
 | W2\_NIL\_MAX\_0230 | Max | Das Krokodil trägt einen Hut aus Schilf und guckt genau so, wie ich im Matheunterricht gucke. | Ansehen: Sobek |
 | W2\_NIL\_PIX\_0240 | Pixel | Ein Teenager, ganz eindeutig. Man erkennt es am Augenrollen und, wenn ich das anmerken darf, am Hut. // Dieser Hut ist kein Kleidungsstück. Dieser Hut ist ein Hilfeschrei. | Ansehen: Sobek, zweites Mal |
 | W2\_NIL\_MAX\_0250 | Max | Ich würde gern mitfahren. | Reden: Fährmann, Einstieg |
@@ -47,7 +47,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_FAE\_0330 | Fährmann | Moment. Vor wem verneigt er sich da gerade? | sieht zu Pixel |
 | W2\_NIL\_MAX\_0340 | Max | Warum steht die Pyramide auf dem Kopf? | Option Fährmann |
 | W2\_NIL\_FAE\_0350 | Fährmann | Wegen dem Bauplan. Jemand hat ihn falsch herum hingelegt, und seit dreißig Jahren streiten sie sich, wer. |  |
-| W2\_NIL\_MAX\_1030 | Max | Und wer hat ihn falsch herum gehalten? |  |
+| W2\_NIL\_MAX\_1030 | Max | Und wer hat ihn falsch herum hingelegt? |  |
 | W2\_NIL\_FAE\_1040 | Fährmann | Das ist ja der Streit. Die Pyramide steht derweil da und hält still. Sie ist hier die Einzige mit Geduld. |  |
 | W2\_NIL\_PIX\_1050 | Pixel | Ich würde mich auch auf den Kopf stellen, wenn mich dreißig Jahre lang alle anstarren. // Ich würde mich danach allerdings hinlegen. Auf etwas Weiches. Und mich nie wieder bewegen. |  |
 | W2\_NIL\_MAX\_0360 | Max | Dann warte ich halt. | Option Fährmann, beendet das Gespräch |
@@ -65,7 +65,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0480 | Max | Das Handy als Pfand? Das ist mein letzter Beweis, dass es mich gibt. | Handy auf Fährmann |
 | W2\_NIL\_FAE\_0490 | Fährmann | Eine leere Dose. Die glänzt zwar wie Silber, ist aber keins. Ich bin alt, Junge, aber nicht blind. | Thunfischdose auf Fährmann |
 | W2\_NIL\_PIX\_0500 | Pixel | Die Dose bleibt bei mir. Sie hat für mich einen großen Erinnerungswert. // Sie erinnert mich nämlich an Thunfisch, und an Thunfisch erinnere ich mich gern und oft. | nach 0490 |
-| W2\_NIL\_MAX\_0510 | Max | Dem Krokodil den Kugelschreiber geben? Es hat keine Hände, nur ziemlich viele Meinungen. | Kugelschreiber auf Sobek |
+| W2\_NIL\_MAX\_0510 | Max | Dem Krokodil den Kugelschreiber geben? Es hat keine Hände. Und unterschreiben will es hier sowieso nichts. | Kugelschreiber auf Sobek |
 
 ## 3. Nil-Delta: Ansehen und Umgebung
 
@@ -84,7 +84,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_PIX\_0675 | Pixel | Schilf raschelt so verlockend, wenn man hineinspringt. Ich springe trotzdem nicht hinein. // Dort wohnen nämlich Krokodile mit Ambitionen, und ich habe für heute genug Verehrer. | Ansehen: Schilf, zweites Mal |
 | W2\_NIL\_MAX\_0680 | Max | Ein Blatt Papyrus. Leer. Das erste leere Blatt seit viertausend Jahren, und ich hab's. | Nehmen: Papyrus aus dem Schilf |
 | W2\_NIL\_MAX\_0690 | Max | Die Pyramide steht auf der Spitze und wackelt kein bisschen. Ich weiß nicht, ob ich beeindruckt sein soll oder Angst haben. | Ansehen: verkehrte Pyramide |
-| W2\_NIL\_PIX\_0700 | Pixel | Sie steht seit dreißig Jahren so, und sie steht immer noch. // Ein Architekt würde das Statik nennen. Ich nenne es Sturheit, und ich weiß, wovon ich rede. | Ansehen: verkehrte Pyramide, zweites Mal |
+| W2\_NIL\_PIX\_0700 | Pixel | Sie steht seit dreißig Jahren so, und sie steht immer noch. // Das hält nur aus Sturheit, und davon verstehe ich etwas. | Ansehen: verkehrte Pyramide, zweites Mal |
 | W2\_NIL\_MAX\_0710 | Max | Der Bauplan liegt im Feld, verkehrt herum. Keiner traut sich, ihn umzudrehen. | Ansehen: Bauplan, verkehrt herum gehalten |
 | W2\_NIL\_MAX\_0715 | Max | Ich leg den Kopf schief. Jetzt steht die Pyramide richtig, und ich steh falsch. | Ansehen: Bauplan, verkehrt herum gehalten, zweites Mal |
 | W2\_NIL\_MAX\_0720 | Max | Ein Pyramiden-Arbeiter. Er grinst ohne Zähne und mit Hammer, und das beruhigt mich nicht so richtig. | Ansehen: Steinmetz |
@@ -121,6 +121,7 @@ Szene, läuft beim ersten Betreten des Nil-Deltas nach der ersten Fährfahrt. He
 | W2\_NIL\_HER\_0970 | Hermes | Ich muss weiter, Termine! Und falls ihr nach Olympia wollt: Euer Startpass ist in einem anderen Büro. | rennt los, bleibt stehen |
 | W2\_NIL\_MAX\_0980 | Max | Ich hab doch noch gar keinen Startpass. |  |
 | W2\_NIL\_HER\_0990 | Hermes | Eben! | weg |
+| W2\_NIL\_HER\_0975 | Hermes | Ich muss weiter, Termine! Und euer Startpass … ach, den habt ihr schon. Dann vergesst, was ich nicht gesagt habe. | statt 0970 bis 0990, wenn Max den Startpass schon hat; rennt los |
 | W2\_NIL\_MAX\_1000 | Max | Opas Papyrus. „Fein wie Staub.“ Ich les das lieber nicht als Drohung. Am besten les ich es gar nicht. | Ansehen: Opas Papyrus im Inventar (keine Nahansicht) |
 | W2\_NIL\_MAX\_1005 | Max | Opas Handschrift ist auf Papyrus noch schlechter als auf Papier. Ich hätte ehrlich nicht gedacht, dass das geht. | Ansehen: Opas Papyrus im Inventar (keine Nahansicht), zweites Mal |
 
@@ -130,12 +131,13 @@ Fahrt zwischen den Anlegestellen. Die Flusskarte zeigt Ägypten, Olympia und Syr
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W2\_FAHR\_MAX\_0010 | Max | Drei Haltestellen, eine Linie, kein Umsteigen. Ehrlich, das ist der beste Nahverkehr, den ich je gesehen habe. | Ansehen: Flusskarte |
+| W2\_FAHR\_MAX\_0010 | Max | Drei Haltestellen, eine Linie, kein Umsteigen. Das krieg sogar ich ohne App hin. | Ansehen: Flusskarte |
 | W2\_FAHR\_MAX\_0015 | Max | Ägypten, Olympia, Syrakus. Die Linie heißt bestimmt „Zeitreise-Express“. Oder ganz langweilig „Linie 1“. | Ansehen: Flusskarte, zweites Mal |
 | W2\_FAHR\_PIX\_0020 | Pixel | Flussaufwärts wird alles jünger, sagt die Karte. Ich bleibe trotzdem genau so, wie ich bin. // Man verbessert nichts, was bereits vollkommen ist. Das gilt für Thunfisch und für mich. | Flusskarte, erstes Öffnen |
 | W2\_FAHR\_FAE\_0030 | Fährmann | Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel. | jede Abfahrt |
 | W2\_FAHR\_FAE\_0040 | Fährmann | Hundertzwölf Jahre bis Olympia. Für euch zwei sind es zwei Minuten. Die Rechnung macht der Fluss, nicht ich. | erste Fahrt Ägypten nach Olympia |
 | W2\_FAHR\_FAE\_0050 | Fährmann | Fünfundzwanzig Jahre bis Syrakus. Eine kurze Strecke, für einen Stein gerade mal ein Nickerchen. | erste Fahrt Olympia nach Syrakus |
+| W2\_FAHR\_FAE\_0045 | Fährmann | Hundertzwölf Jahre bis Olympia, aber da halten wir nicht. // Noch fünfundzwanzig bis Syrakus. Zusammen hundertsiebenunddreißig, der Fluss rechnet genau. | erste Direktfahrt Ägypten nach Syrakus, statt 0040 und 0050 |
 | W2\_FAHR\_MAX\_0060 | Max | Die Sanduhr läuft rückwärts. Wir spulen gerade zurück, und außer dem Sand merkt das keiner. | erste Fahrt flussaufwärts |
 | W2\_FAHR\_PIX\_0070 | Pixel | Ich hasse Zeitreisen, das habe ich deinem Großvater bereits mitgeteilt. // Zeitreisen auf dem Wasser hasse ich noch mehr, weil Wasser grundsätzlich nass ist. // Und Zeitreisen auf dem Wasser mit Krokodil hasse ich am allermeisten. Glaube ich. Er sieht mich so ergeben an. | erste Fahrt überhaupt |
 | W2\_FAHR\_SOB\_0080 | Sobek | (zufriedenes Grollen) | Pixel sieht Sobek an; Lautsprecher: „Übersetzung: Er findet dich okay.“ |
@@ -175,7 +177,7 @@ Zwei Durchgangsräume, kein Rätsel. Am Hafen von Syrakus liegt der Tintenfisch 
 | W2\_STOL\_MAX\_0045 | Max | Der Sand läuft hier gemütlicher. Griechischer Sand hat offenbar keine Termine. | Ansehen: Sanduhr Olympia, zweites Mal |
 | W2\_STOL\_MAX\_0050 | Max | Dieselbe Tafel wie in Ägypten, mit denselben drei Zeilen. Der Fluss wiederholt sich gern. | Ansehen: Tafel Olympia |
 | W2\_STOL\_MAX\_0055 | Max | Ich hab Wort für Wort verglichen. Alles gleich, bis auf einen Kaffeefleck und eine Kritzelei darunter: „Hermes war hier. // Schneller als du.“ Typisch Götter. | Ansehen: Tafel Olympia, zweites Mal |
-| W2\_STOL\_MAX\_0060 | Max | Ein Steinweg den Hügel hoch zu weißen Säulen. Da oben brüllt jemand, also ist das entweder Sport oder Politik. | Ansehen: Weg zur Agora |
+| W2\_STOL\_MAX\_0060 | Max | Ein Steinweg den Hügel hoch zu weißen Säulen. Da oben brüllt jemand. Das wird Sport sein. Oder schon wieder Politik. | Ansehen: Weg zur Agora |
 | W2\_STOL\_MAX\_0065 | Max | Der Hügel ist steil. Wer da hochrennt, kommt oben entweder als Held an oder als Pfütze, und ich tippe bei mir auf Pfütze. | Ansehen: Weg zur Agora, zweites Mal |
 | W2\_HAFS\_MAX\_0010 | Max | Ein Hafen, dahinter das Meer, und dahinter kommt einfach gar nichts mehr. Hier hört die Zeit auf. | Ansehen: Meer |
 | W2\_HAFS\_PIX\_0020 | Pixel | Hier ist Sendeschluss, und du weißt nicht einmal, was das ist. // Früher kam nachts ein Testbild, und dann war Ruhe. // Eine zivilisierte Zeit. Ich vermisse sie jeden Abend gegen elf. | Ansehen: Meer, zweites Mal |
@@ -203,6 +205,7 @@ Beim ersten Betreten sitzt Ramses auf dem Thron und sieht von einem Zepter zum a
 | W2\_THRO\_PIX\_0040 | Pixel | Da liegt eine Katze auf einem Kissen. Auf MEINEM Kissen. // Ich habe dieses Kissen bis eben noch nie gesehen, aber ich weiß, dass es meins ist. Das spürt man. | Schwanz zuckt |
 | W2\_THRO\_SCH\_0050 | Schreiber | Der Pharao empfängt nur schriftlich, in Hieroglyphen. Alles andere liest er nicht, also kann er nicht, also will er nicht. // Das hab ich jetzt nicht gesagt. | ohne aufzusehen |
 | W2\_THRO\_MAX\_0060 | Max | Ein Pharao, der nur Bilder liest, und ein Kater, der Eintritt verlangt. Das wird ein langer Nachmittag. |  |
+| W2\_THRO\_RAM\_0055 | Ramses | Deine Botschaft hat mich erreicht. Laut, mit Betonung. Erst der Kater, dann ich. Oder doch umgekehrt? Nein. Erst der Kater. | Max klickt Ramses an, nach der Botschaft R2a und vor der Audienz |
 
 Ansehen im Thronsaal:
 
@@ -233,14 +236,14 @@ Ansehen im Thronsaal:
 | W2\_THRO\_MAX\_0270 | Max | Eine Inschrift mit vier Feldern und darunter eine kleine Tabelle. Hier hat jemand die Spielregeln an die Wand gemeißelt. | Ansehen: Inschrift; öffnet Nahansicht |
 | W2\_THRO\_MAX\_0275 | Max | Vier Felder, eine Tabelle. Wer das gemeißelt hat, hatte Angst, es zu vergessen. | Ansehen: Inschrift, zweites Mal; öffnet Nahansicht |
 | W2\_THRO\_MAX\_0280 | Max | Erst, wer handelt. Dann, wem er dient. Dann, wen er bittet. Zuletzt die Tat als Körperteil: Ohr für Gehör, Mund für Brot, Hand für Gold. | Nahansicht Inschrift; Notizbuch Seite 2 |
-| W2\_THRO\_PIX\_0290 | Pixel | Eine Grammatik, in der das Essen ein Mund ist. // Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt. | Nahansicht Inschrift, nach dem Lesen |
+| W2\_THRO\_PIX\_0290 | Pixel | Eine Grammatik, in der das Essen ein Mund ist. // Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt. | Nahansicht Inschrift: nach dem ersten Lesen, vom Code gesprochen (GD-W2-09) |
 | W2\_THRO\_MAX\_0300 | Max | Eine hohe Tür. Dahinter klappert es, und es riecht nach Zwiebeln. Das ist die Küche. | Ansehen: Tür zur Küche |
 | W2\_THRO\_PIX\_0310 | Pixel | Zwiebeln, Brot, Datteln und Fett. Ich will dir nicht vorschreiben, wohin du gehst. // Aber wenn du nicht sofort da entlang gehst, gehe ich allein, und ich komme nicht wieder. | Ansehen: Tür zur Küche, zweites Mal |
 | W2\_THRO\_MAX\_0320 | Max | Ein goldener Teller neben dem Thron, leer. Das ist quasi ein Napf für Götter. | Ansehen: Pharaonenteller |
 | W2\_THRO\_PIX\_0325 | Pixel | Ein goldener Napf, und er ist leer. Das ist eine Einladung. // Eine, die hier offenbar keiner annimmt. Ich schon. Ich nehme Einladungen immer an. | Ansehen: Pharaonenteller, zweites Mal |
 | W2\_THRO\_MAX\_0330 | Max | Ich nehm den Teller mit. Falls irgendwer Gold in Scheibenform braucht. | Nehmen: Pharaonenteller; nach der Audienz |
 | W2\_THRO\_RAM\_0340 | Ramses | Der Teller? Nimm ihn. Oder nicht. Nein, nimm ihn. Oder … ach, er ist schon weg. Gut. Dann ist das entschieden. | nach 0330 |
-| W2\_THRO\_MAX\_0350 | Max | Fackeln und Sonnenstrahlen gleichzeitig. Das ist Stimmungsbeleuchtung, bevor es das Wort dafür gab. | Ansehen: Fackeln |
+| W2\_THRO\_MAX\_0350 | Max | Fackeln und Sonnenstrahlen gleichzeitig. Bei uns heißt das Stimmungsbeleuchtung und kostet extra. | Ansehen: Fackeln |
 | W2\_THRO\_MAX\_0355 | Max | Die Fackeln qualmen, die Sonne nicht. Hier ist die Sonne das modernere Licht. | Ansehen: Fackeln, zweites Mal |
 
 ## 8. Thronsaal: Rätsel 2a, die Hieroglyphen-Botschaft
@@ -267,8 +270,9 @@ Der Schreiber gibt die Bildtafel mit 16 Kacheln. Max legt vier Zeichen in die Fe
 | W2\_HIER\_SCH\_0360 | Schreiber | Die ganz besonders. Die betone ich am schönsten, und deshalb schreibt hier auch niemand Beleidigungen. |  |
 | W2\_HIER\_MAX\_0100 | Max | Ich überlege noch. | Option Schreiber, beendet das Gespräch |
 | W2\_HIER\_SCH\_0110 | Schreiber | Überleg schnell. Der Pharao überlegt nämlich auch, und zwar seit elf Jahren. |  |
-| W2\_HIER\_SCH\_0120 | Schreiber | Das liest sich … Moment. Soll ich das wirklich vorlesen? Na gut. Ich les es vor. | jede falsche Kombination, Grundzeile; danach eine der Pointen oder 0220 |
-| W2\_HIER\_SCH\_0125 | Schreiber | Es ergibt keinen Sinn. Wer handelt, wem er dient, wen er bittet, und zuletzt die Tat. In dieser Reihenfolge, bitte. | falsche Kombination ohne eigene Pointe, nach 0120 |
+| W2\_HIER\_SCH\_0120 | Schreiber | Das liest sich … Moment. Soll ich das wirklich vorlesen? Na gut. Ich les es vor. | falsche Kombination mit eigener Pointe, Grundzeile; danach die Pointe |
+| W2\_HIER\_SCH\_0125 | Schreiber | Das kann ich so nicht vorlesen. Erst wer schreibt, dann wem er dient, dann wen er bittet, und zum Schluss worum. // So will es die Grammatik, und die ist älter als ich. | falsche Kombination ohne eigene Pointe, Reihenfolge falsch (ohne 0120) |
+| W2\_HIER\_SCH\_0126 | Schreiber | Die Reihenfolge stimmt schon mal. Nur der Inhalt nicht. Überleg noch mal, wer hier wem dient. | falsche Kombination ohne eigene Pointe, drei Wesen und dann eine Sache (ohne 0120) |
 | W2\_HIER\_SCH\_0130 | Schreiber | „Krokodil, Diener der Katze, bittet den Pharao um Brot.“ Das Krokodil hat Hunger. Ich würde das ernst nehmen. | Krokodil, Katze, Pharao, Mund |
 | W2\_HIER\_SCH\_0140 | Schreiber | „Mann, Diener der Katze, bittet den Pharao um Gold.“ Um Gold? Das ist mutig. Falsch, aber mutig. | Mann, Katze, Pharao, Hand |
 | W2\_HIER\_SCH\_0150 | Schreiber | „Mann, Diener des Pharaos, bittet die Katze um Gehör.“ Das ist falsch herum. Aber der Kater nickt. | Mann, Pharao, Katze, Ohr |
@@ -401,13 +405,13 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0085 | Max | Die leeren Amphoren stehen ordentlich in einer Reihe. Hier hat jemand nach der Party sogar aufgeräumt. | Ansehen: Leere Amphoren, zweites Mal |
 | W2\_KUCH\_MAX\_0090 | Max | Knoblauch und Kräuter hängen von der Decke. Riecht gesund, deshalb halt ich lieber Abstand. | Ansehen: Knoblauch und Kräuter |
 | W2\_KUCH\_PIX\_0095 | Pixel | Knoblauch. Den rieche ich drei Räume weit, und zwar gegen den Wind. // Er ist der einzige Grund, warum ich nicht auf der Stelle hier einziehe. | Ansehen: Knoblauch und Kräuter, zweites Mal |
-| W2\_KUCH\_MAX\_0100 | Max | Eine Amphore mit Trauben drauf. Traubensaft, steht da. Zumindest noch. | Ansehen: Traubensaft-Amphore |
-| W2\_KUCH\_MAX\_0105 | Max | Traubensaft, der in hundert Jahren Wein wird. Und danach Essig. Er hat seine Zukunft quasi schon hinter sich. | Ansehen: Traubensaft-Amphore, zweites Mal |
+| W2\_KUCH\_MAX\_0100 | Max | Ein Krug Traubensaft. Noch kein Wein. Aber mit Geduld und ein paar Jahrhunderten wird das was. | Ansehen: Traubensaft |
 | W2\_KUCH\_MAX\_0110 | Max | Ich nehm den Saft mit. Falls jemand Durst hat. Oder in ein paar Jahrhunderten Wein braucht. | Nehmen: Traubensaft; Sanduhr-Symbol im Inventar |
 | W2\_KUCH\_NEB\_0120 | Nebet | Den Saft kannst du haben. Der Pharao kann sich nicht zwischen Saft und Wein entscheiden, also trinkt er Wasser. | nach 0110 |
 | W2\_KUCH\_MAX\_0130 | Max | Dampf, überall. Hier kocht wenigstens jemand, der es wirklich kann, und nicht bloß für die Kamera. | Ansehen: Dampf |
 | W2\_KUCH\_MAX\_0135 | Max | Ich hab den Dampf eingeatmet. Jetzt bin ich zu ungefähr fünf Prozent Linseneintopf. | Ansehen: Dampf, zweites Mal |
 | W2\_KUCH\_MAX\_0140 | Max | Hallo. Ich bräuchte etwas Öl, wenn das geht. | Reden: Nebet, Einstieg |
+| W2\_KUCH\_MAX\_0145 | Max | Hallo. Riecht gut hier. Nach Zwiebeln, Datteln und sehr viel Öl. | statt 0140, solange Max die Sandalen noch nicht hat (dialog_nebet.gd) |
 | W2\_KUCH\_NEB\_0150 | Nebet | Jeder braucht Öl! Der Pharao braucht Öl, die Wedler brauchen Öl, und der Kater braucht Öl, wenn man ihn ansieht. // Was gibst du mir dafür? | rührt weiter |
 | W2\_KUCH\_MAX\_0160 | Max | Was würdest du denn nehmen? | Option Nebet |
 | W2\_KUCH\_NEB\_0170 | Nebet | Ein neues Gericht. Etwas, das es hier nicht gibt. Ich koche Fusionsküche: Ägypten trifft Griechenland trifft … irgendwas. // Aber mir fehlt das Irgendwas. |  |
@@ -415,7 +419,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_NEB\_0500 | Nebet | Ananas? Das klingt wie ein Gott, den man besser nicht beleidigt. Ich schreib's mir auf, unter „vielleicht“. |  |
 | W2\_KUCH\_MAX\_0180 | Max | Was ist Fusionsküche? | Option Nebet |
 | W2\_KUCH\_NEB\_0190 | Nebet | Du nimmst zwei Dinge, die nichts miteinander zu tun haben, und steckst sie zusammen in einen Ofen. // So ist diese ganze Welt hier entstanden, Junge. Bei mir kann man das Ergebnis wenigstens essen. |  |
-| W2\_KUCH\_PIX\_0200 | Pixel | Ich mag diese Frau. Sie denkt in Öfen. // Das ist die einzige Art zu denken, die ich für wirklich zukunftsfähig halte. | nach 0190 |
+| W2\_KUCH\_PIX\_0200 | Pixel | Ich mag diese Frau. Sie denkt in Öfen. // Dein Großvater denkt in Schrauben. Davon ist noch niemand satt geworden. | nach 0190 |
 | W2\_KUCH\_MAX\_0210 | Max | Wofür brauchen die Fächerwedler Öl? | Option Nebet (bleibt) |
 | W2\_KUCH\_NEB\_0220 | Nebet | Für die Wedel, damit sie nicht knarren. Aber viel lieber hätten sie Feigen, frische Feigen. Sie reden von nichts anderem. | Hinweis Rätsel 6 |
 | W2\_KUCH\_MAX\_0510 | Max | Aber Feigen wachsen hier doch überall. |  |
@@ -438,6 +442,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0360 | Max | Brot mit Datteln. Das sieht aus wie ein Fehler, den jemand mit voller Absicht gemacht hat. | Brot mit Datteln kombinieren |
 | W2\_KUCH\_MAX\_0370 | Max | Und Zwiebeln obendrauf. Pixel sagt, das ist Kunst. Pixel frisst allerdings auch Spinnen. | Fladen mit Zwiebel kombinieren |
 | W2\_KUCH\_MAX\_0380 | Max | Ab in den Ofen. Und jetzt warten, ohne Fortschrittsbalken und ohne Ahnung, wie lange. | roher Fladen auf Lehmofen |
+| W2\_KUCH\_MAX\_0385 | Max | So ganz nach Rezept ist das noch nicht. Pixel guckt jedenfalls enttäuscht. | Max legt den Fladen mit Datteln, noch ohne Zwiebel, auf den Lehmofen |
 | W2\_KUCH\_PIX\_0390 | Pixel | Es knackt. Hörst du das? Das ist Kruste, die gerade entsteht. // Es ist das schönste Geräusch der Welt, gleich nach dem Geräusch eines Dosenöffners. | während des Backens |
 | W2\_KUCH\_MAX\_0400 | Max | Hier, bitte. Ein Dattel-Zwiebel-Fladen nach einem Rezept vom Kater. | Fladen mit Kruste auf Nebet |
 | W2\_KUCH\_NEB\_0410 | Nebet | Süß, scharf und knusprig. Und das Rezept ist von einer Katze! Das ist Fusion in Reinform. Der ganze Krug gehört dir. | gibt Olivenöl; Rätsel 4 gelöst |
@@ -509,6 +514,7 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_SPH\_0350 | Sphinx | Ein Kugelschreiber wird alle. Dann wirft man ihn weg, oder man kritzelt wie wild, bis er doch wieder geht. | Kugelschreiber plus Kaugummi-Baustein 1 |
 | W2\_SPHX\_SPH\_0360 | Sphinx | Ein Kugelschreiber klebt nicht unter dem Tisch. Er liegt darunter. Immer. | Kugelschreiber plus Kaugummi-Baustein 2 |
 | W2\_SPHX\_SPH\_0370 | Sphinx | Aus einem Kugelschreiber macht man keine Sonne. Man malt höchstens eine damit, auf Papier. | Kugelschreiber plus Kaugummi-Baustein 3 |
+| W2\_SPHX\_SPH\_0375 | Sphinx | Zwei davon passen. Für den dritten schau dir dein Wunderding noch einmal genauer an. | zwei Bausteine passen, der dritte ist noch nicht gesammelt (R5-W2-11) |
 | W2\_SPHX\_SPH\_0380 | Sphinx | Ein Handy wird alle. Du hast es selbst gesagt: drei Prozent. | Handy plus Kaugummi-Baustein 1 |
 | W2\_SPHX\_SPH\_0390 | Sphinx | Ein Handy klebt nicht unter dem Tisch. Es liegt auf dem Tisch, und alle starren drauf. | Handy plus Kaugummi-Baustein 2 |
 | W2\_SPHX\_SPH\_0400 | Sphinx | Aus einem Handy macht man keine Sonne. Man macht die Sonne damit heller, und das ist etwas anderes. | Handy plus Kaugummi-Baustein 3 |
@@ -518,13 +524,15 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_PIX\_0440 | Pixel | Sie hat recht. Das ist das Schlimmste daran. | nach jedem Fehlversuch, zufällig in jedem dritten Fall |
 | W2\_SPHX\_SPH\_0450 | Sphinx | Es klingelt, es leuchtet, es stirbt bei drei Prozent. Ein Tier? Ein Stern? Ein kranker Stern? Ich … ich weiß es nicht. | Handy mit drei Handy-Bausteinen |
 | W2\_SPHX\_SPH\_0460 | Sphinx | Es wird nie alle, es klebt, es wird eine Sonne. Brot? Harz? Ein klebriger Gott? Ich kenne es nicht. Ich kenne es nicht! | Kaugummi mit drei Kaugummi-Bausteinen |
-| W2\_SPHX\_SPH\_0470 | Sphinx | Es schreibt ohne Tinte, es klickt, es ist blau ohne Laune. Ein Käfer? Ein Beamter? Ich … nein. Nein. | Kugelschreiber mit drei Kugelschreiber-Bausteinen |
+| W2\_SPHX\_SPH\_0470 | Sphinx | Es schreibt ohne Tinte, es klickt, es ist blau und trotzdem nüchtern. Ein Käfer? Ein Beamter? Ich … nein. Nein. | Kugelschreiber mit drei Kugelschreiber-Bausteinen |
 | W2\_SPHX\_SPH\_0480 | Sphinx | Dreihundert Jahre, und dann schlägt mich ein Junge im Hoodie. Nimm die Rolle. Nimm sie, bevor ich weine. Stein weint schlecht. | gibt die Schriftrolle; Rätsel 8 gelöst; Konter 1 bis 3 ins Notizbuch |
 | W2\_SPHX\_MAX\_0490 | Max | Ein Handy. | Auflösung, je nach Wort: Handy |
 | W2\_SPHX\_MAX\_0500 | Max | Ein Kaugummi. | Auflösung: Kaugummi |
 | W2\_SPHX\_MAX\_0510 | Max | Ein Kugelschreiber. | Auflösung: Kugelschreiber |
 | W2\_SPHX\_SPH\_0520 | Sphinx | Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf. | nach der Auflösung; Notizblock bekommt eine zweite Zeile |
-| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. Oder mit Kaugummi. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520 |
+| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kugelschreiber |
+| W2\_SPHX\_PIX\_0532 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Handy |
+| W2\_SPHX\_PIX\_0534 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kaugummi |
 | W2\_SPHX\_MAX\_0540 | Max | „Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte. | Ansehen: Schriftrolle im Inventar |
 | W2\_SPHX\_MAX\_0545 | Max | Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze. | Ansehen: Schriftrolle im Inventar, zweites Mal |
 | W2\_SPHX\_SPH\_0550 | Sphinx | Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle. | nach 0540, wenn Max bei der Sphinx steht |
@@ -560,7 +568,7 @@ Archimedes steht an der Werkbank, König Hieron mit verschränkten Armen daneben
 | W2\_WERK\_MAX\_0135 | Max | Unter den Skizzen liegen noch mehr Skizzen. Er hat keinen Papierkorb, er hat Schichten. | Ansehen: Werkbank, zweites Mal |
 | W2\_WERK\_MAX\_0140 | Max | Ein großer Tonkrug mit saurem Gesicht drauf. Riecht nach Pommesbude, also nach uraltem Essig. | Ansehen: Essigkrug |
 | W2\_WERK\_MAX\_0145 | Max | Der Krug guckt sauer, und der Inhalt ist es auch. Die zwei passen gut zusammen. | Ansehen: Essigkrug, zweites Mal |
-| W2\_WERK\_MAX\_0150 | Max | Ich nehm den Essig mit. Falls jemand Salat macht. Oder die Zeit zurückdreht. | Nehmen: Essigkrug; Sanduhr-Symbol im Inventar |
+| W2\_WERK\_MAX\_0150 | Max | Essig, eingepackt. Mit Salat rechne ich hier nicht. Eher damit, dass jemand die Zeit zurückdreht. | Nehmen: Essigkrug; Sanduhr-Symbol im Inventar |
 | W2\_WERK\_ARC\_0160 | Archimedes | Der Essig? Das war mal Wein, vor fünfundzwanzig Jahren. Ich hab ihn vergessen. Ich vergesse alles, was man nicht berechnen kann. | nach 0150; Hinweis Rätsel 11 |
 | W2\_WERK\_MAX\_0170 | Max | Ein Holzhebel an einem Stein, zum Werfen. Hoffentlich von Steinen und nicht von mir. | Ansehen: Wurfhebel, vor dem Training |
 | W2\_WERK\_MAX\_0175 | Max | Ich zieh da nicht dran. Wer an einem Hebel zieht, ohne zu wissen wofür, fliegt. Das hab ich aus Zeichentrickfilmen. | Ansehen: Wurfhebel, vor dem Training, zweites Mal |
@@ -578,7 +586,7 @@ Archimedes steht an der Werkbank, König Hieron mit verschränkten Armen daneben
 | W2\_WERK\_MAX\_0275 | Max | Kugel im Zylinder. Die hat er bestimmt hundertmal gezeichnet. | Ansehen: Skizze Kugel und Zylinder, zweites Mal |
 | W2\_WERK\_ARC\_0280 | Archimedes | Mein Lieblingsbeweis! Die Kugel füllt zwei Drittel des Zylinders. Das will ich auf meinem Grab haben. Irgendwann. Nicht heute. | nach 0270 |
 | W2\_WERK\_MAX\_0290 | Max | Ein breites Fenster. Draußen Hafen, Möwen und Licht. Drinnen ein Mann, der nichts davon sieht. | Ansehen: Fenster |
-| W2\_WERK\_PIX\_0295 | Pixel | Möwen. Weiß, laut und unverschämt. // Wenn ich hier rauskomme, werden wir ein Gespräch unter Jägern führen. Es wird kurz sein. | Ansehen: Fenster, zweites Mal |
+| W2\_WERK\_PIX\_0295 | Pixel | Die Möwen hier sind unverschämt. Sie sehen mich an, als wäre ich der Fisch. // Wenn ich hier rauskomme, werden wir ein Gespräch unter Jägern führen. Es wird kurz sein. | Ansehen: Fenster, zweites Mal |
 | W2\_WERK\_MAX\_0300 | Max | Zahnräder, die ineinandergreifen. Jedes dreht das nächste. Das letzte dreht eine Kurbel für den Pfeffer. | Ansehen: Zahnräder |
 | W2\_WERK\_MAX\_0305 | Max | Wenn ich am kleinen drehe, dreht sich das große. Ganz langsam. | Ansehen: Zahnräder, zweites Mal |
 | W2\_WERK\_MAX\_0310 | Max | Bist du Archimedes? | Reden: Archimedes, Einstieg |
@@ -603,7 +611,7 @@ Archimedes steht an der Werkbank, König Hieron mit verschränkten Armen daneben
 | W2\_WERK\_ARC\_0420 | Archimedes | Mein Grab? Ich lebe! Ich lebe sogar sehr! // Aber wenn schon, dann richtig: Kugel im Zylinder, zwei Drittel. Hier ist der Entwurf. // Lass ihn ordentlich meißeln. Ich schaue dann zu. Von oben. Also, von hier. | gibt den Entwurf |
 | W2\_WERK\_MAX\_0430 | Max | Bis später. | Option Archimedes, beendet das Gespräch |
 | W2\_WERK\_ARC\_0440 | Archimedes | Stör meine Kreise nicht! Also, ich hab gerade keine Kreise. Aber trotzdem. |  |
-| W2\_WERK\_MAX\_0450 | Max | Ihr seid der König? | Reden: Hieron, Einstieg |
+| W2\_WERK\_MAX\_0450 | Max | Du bist der König? | Reden: Hieron, Einstieg |
 | W2\_WERK\_HIE\_0460 | Hieron | Ich bin Hieron. Ich habe einen Goldschmied, eine Krone und einen Verdacht. Und einen Erfinder, der badet, statt zu rechnen. | verschränkte Arme |
 | W2\_WERK\_MAX\_0470 | Max | Darf ich die Krone mal sehen? | Option Hieron (bleibt) |
 | W2\_WERK\_HIE\_0480 | Hieron | Hier, die Krone und der Barren, beide gleich schwer. // Beweis mir, dass sie nicht aus reinem Gold ist. Oder dass sie es ist. Mir reicht ein Beweis. | gibt Krone und Goldbarren |
@@ -673,7 +681,7 @@ Szene nach Rätsel 5. Archimedes kommt zurück, in ein Handtuch gewickelt, und b
 | W2\_TRAI\_PIX\_0140 | Pixel | Er hat „noch mal“ gesagt. Freiwillig. Beim Sport. // Ich kenne diesen Jungen seit vierzehn Jahren, und ich habe ihn auf jedem Sofa dieses Hauses liegen sehen. // Er hat noch nie „noch mal“ gesagt. Nicht einmal beim Nachtisch. | fassungslos, Schwanz gesträubt |
 | W2\_TRAI\_NAR\_0150 | – | Max fliegt. Landet. Steht. | Animation; Max' Haltung in dieser Szene etwas aufrechter |
 | W2\_TRAI\_ARC\_0160 | Archimedes | Perfekt! Also: gut. Also: brauchbar. Der Hebel kommt mit nach Olympia, und du bist mein Schüler. // Ich hatte nie einen Schüler. Du bist der erste. Enttäusch mich nicht. | Wurfhebel ins Stadion; Tag 1 vorbereitet |
-| W2\_TRAI\_MAX\_0170 | Max | Ich hab gerade dreimal freiwillig Sport gemacht. Das erzähl ich niemandem. |  |
+| W2\_TRAI\_MAX\_0170 | Max | Das bleibt unter uns. Das mit dem „Noch mal“. |  |
 | W2\_TRAI\_PIX\_0180 | Pixel | Ich erzähle es allen. Und zwar zuerst dem Krokodil, weil es so schön zuhört. |  |
 
 ## 16. Olympia, Startbüro: Rätsel 3, der Passierschein
@@ -684,7 +692,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | --- | --- | --- | --- |
 | W2\_BUER\_MAX\_0010 | Max | Zwei Schalter, ein Berg Formulare und eine Bank voller Leute, die aussehen, als wären sie hier geboren. Eindeutig ein Amt. | erstes Betreten |
 | W2\_BUER\_PIX\_0020 | Pixel | Staub, Langeweile und Sonnenstrahlen. Das ist, mit Verlaub, ein vollkommener Schlafplatz. // Ich verstehe die Leute auf der Bank. Ich beneide sie sogar ein wenig. | erstes Betreten, danach |
-| W2\_BUER\_MAX\_0030 | Max | Ein Beamter mit Glatze hinter einem Stapel Formulare. Er schläft mit offenen Augen, und das ist echt eine Fähigkeit. | Ansehen: Beamter 1 |
+| W2\_BUER\_MAX\_0030 | Max | Ein Beamter mit Glatze hinter einem Stapel Formulare. Er schläft mit offenen Augen. Das hab ich in Mathe zwei Jahre lang geübt. | Ansehen: Beamter 1 |
 | W2\_BUER\_MAX\_0035 | Max | Er hat gerade geblinzelt, ein einziges Mal. Das war seine Mittagspause. | Ansehen: Beamter 1, zweites Mal |
 | W2\_BUER\_MAX\_0040 | Max | Brille, Schnurrbart, Stempel. Der Stempel ist größer als sein Kopf und vermutlich auch wichtiger. | Ansehen: Beamter 2 |
 | W2\_BUER\_MAX\_0045 | Max | Wenn nichts vor ihm liegt, stempelt er in die Luft. Übung macht den Beamten. | Ansehen: Beamter 2, zweites Mal |
@@ -826,7 +834,7 @@ Marktplatz neben dem Stadion. Cicero redet am Pult vor römischen Touristen, Tir
 | W2\_AGOR\_CIC\_0350 | Cicero | Wie lange noch, Junge, willst du meine Geduld missbrauchen? Also geh. Ich rede weiter. Ich rede immer weiter. |  |
 | W2\_AGOR\_MAX\_0360 | Max | Was schreibst du da? | Reden: Tiro |
 | W2\_AGOR\_TIR\_0370 | Tiro | Alles, jedes Wort, in Kurzschrift. Die hab ich erfunden, weil er nie aufhört. Ich bräuchte nur … eine feste Unterlage. Eine runde. // Egal. Vergiss es. | räuspert sich; Hinweis Rätsel 7 |
-| W2\_AGOR\_TIR\_0380 | Tiro | Blau. Ein blauer Stift. Er schreibt und schreibt und hat trotzdem schlechte Laune, genau wie ich. | Kugelschreiber auf Tiro; Notizbuch: Baustein „blau ohne Laune“ |
+| W2\_AGOR\_TIR\_0380 | Tiro | Blau. Ein blauer Stift. Er schreibt und schreibt und bleibt trotzdem nüchtern. Davon kann ich nur träumen. | Kugelschreiber auf Tiro; Notizbuch: Baustein „blau ohne Laune“ |
 | W2\_AGOR\_MAX\_0390 | Max | Was ist denn hier los? | Reden: Grieche in der Menge, Einstieg |
 | W2\_AGOR\_GRI\_0400 | Grieche | Die Römer! Überall Römer! Sie fotografieren unsere Säulen mit Wachstafeln und fragen, wo das Kolosseum ist! // Und was haben wir von denen? Nichts! |  |
 | W2\_AGOR\_GRI\_0410 | Grieche | Na gut, den Kalender. Und die Fußbodenheizung. Und den Beton. Und die Post. // Aber sonst? Was haben wir von denen, außer Kalender, Fußbodenheizung, Beton und Post? | zweiter Grieche ruft dazwischen; Konter 4 ins Notizbuch: „Außer dem Kalender, der Fußbodenheizung und dem Beton?“ |
@@ -838,7 +846,7 @@ Marktplatz neben dem Stadion. Cicero redet am Pult vor römischen Touristen, Tir
 | W2\_AGOR\_MAX\_0450 | Max | Hallo? Alles okay da drin? | Reden: Philosoph |
 | W2\_AGOR\_PHI\_0460 | Philosoph | GEH MIR AUS DER SONNE! Du stehst im Licht wie ein Sack ohne Boden! Dein Hoodie hat mehr Verstand als du, und der ist aus Stoff! | schreit, Laterne schwankt |
 | W2\_AGOR\_MAX\_0470 | Max | Okay. Netter Mann, sehr direkt. Ich glaub, der kann uns helfen. Bloß nicht mir. |  |
-| W2\_AGOR\_PIX\_0480 | Pixel | Eine Tonne. Dunkel, eng, und sie riecht nach Mensch. // Ich gehe da jetzt hinein, und ich möchte betonen, dass ich es nicht gern tue. // Ich tue es, weil dieser Mann Dinge sagt, die ich unbedingt lernen möchte. | Spielfigur Pixel: Tonne benutzen |
+| W2\_AGOR\_PIX\_0480 | Pixel | In dieser Tonne wohnt ein Mensch. Man riecht ihn, bevor man ihn sieht. // Ich gehe da jetzt hinein, und ich möchte betonen, dass ich es nicht gern tue. // Ich tue es, weil dieser Mann Dinge sagt, die ich unbedingt lernen möchte. | Spielfigur Pixel: Tonne benutzen |
 | W2\_AGOR\_PHI\_0490 | Philosoph | Eine Katze! Endlich jemand, der nichts will und nichts tut! Komm rein. Ich zeig dir, wie man Menschen beleidigt. Lektion eins: Augenkontakt. | Pixel in der Tonne |
 | W2\_AGOR\_NAR\_0500 | – | Aus der Tonne dringt Geschimpfe, dann Gelächter, dann Geschimpfe. Nach einer Weile kommt Pixel heraus, mit sehr hoch getragenem Kopf. | Animation, Zeitraffer |
 | W2\_AGOR\_PIX\_0510 | Pixel | Ich habe zwei Dinge gelernt. // Erstens: „Du redest wie einer, der sich selbst zuhört, weil es sonst keiner tut.“ // Zweitens: „Deine Toga hat mehr Falten als dein Argument.“ Ich bin bereit für alles. | Konter 6 und 7 ins Notizbuch |
@@ -923,7 +931,7 @@ Laufbahn, Sandgrube, Kampfrichterzelt, Zuschauerränge, im Hintergrund der Glock
 | W2\_STAD\_MAX\_0050 | Max | Steinränge voller Leute, die schon jubeln, bevor überhaupt was passiert. Die haben alle Sonnenbrand und trotzdem gute Laune. | Ansehen: Zuschauerränge |
 | W2\_STAD\_PIX\_0060 | Pixel | Steinstufen in der Sonne. Warm, breit und leider hart. Sieben Punkte. // Ich verteile heute sehr großzügig Punkte. Das liegt an der Hitze, nicht an meiner Güte. | Ansehen: Zuschauerränge, zweites Mal |
 | W2\_STAD\_MAX\_0070 | Max | Ein weißer Glockenturm, weit hinten, kerzengerade. Noch. | Ansehen: Glockenturm, vor dem Finaltag |
-| W2\_STAD\_MAX\_0075 | Max | Der Turm steht kerzengerade. Ich hab das Gefühl, der wird später mal berühmt, und zwar aus den falschen Gründen. | Ansehen: Glockenturm, vor dem Finaltag, zweites Mal |
+| W2\_STAD\_MAX\_0075 | Max | Der Turm steht kerzengerade. Noch. Berühmt wird er später, aus den falschen Gründen. | Ansehen: Glockenturm, vor dem Finaltag, zweites Mal |
 | W2\_STAD\_MAX\_0080 | Max | Der Turm steht schief. Das war der Teller. Ich hoffe, keiner hat's gesehen. Alle haben's gesehen. | Ansehen: Glockenturm, nach dem Finaltag |
 | W2\_STAD\_MAX\_0085 | Max | Er neigt sich jedes Mal ein bisschen mehr, wenn ich hingucke. Also guck ich nicht mehr hin. | Ansehen: Glockenturm, nach dem Finaltag, zweites Mal |
 | W2\_STAD\_MAX\_0090 | Max | Eine Steintafel mit den Siegern. Lauter Namen mit „-os“ am Ende. | Ansehen: Siegerliste |
@@ -985,7 +993,7 @@ Szene. Beginnt, sobald Startpass (3) und Hebel (5) vorhanden sind und Max die St
 | W2\_TAG1\_MAX\_0130 | Max | Letzter, hinter der Schildkröte. Aber ich bin im Ziel, und das zählt. Sagt Ramses. Hoffentlich. | ohne Öl |
 | W2\_TAG1\_RAM\_0140 | Ramses | Er ist angekommen! Das zählt! Oder? Es zählt. Ich habe entschieden, dass es zählt. Weiter! | in jedem Fall; Lauf abgeschlossen |
 | W2\_TAG1\_LEO\_0150 | Leonidas | WO IST DAS ZIEL? ICH BIN IN SYRAKUS! HIER IST EIN NASSER MANN! | aus dem Off |
-| W2\_TAG1\_MAX\_0160 | Max | Hermes' Sandalen sind weg, eine davon Richtung Agora. Ich hab so das Gefühl, da seh ich sie wieder. | nach dem Lauf; Hinweis Rätsel 6 |
+| W2\_TAG1\_MAX\_0160 | Max | Hermes' Sandalen sind weg, eine davon Richtung Agora. Die seh ich wieder. | nach dem Lauf; Hinweis Rätsel 6 |
 | W2\_TAG1\_PIX\_0170 | Pixel | Jetzt kommt der Hebel. Du setzt dich hin, ich lege nichts hinein, und du fliegst nirgendwohin. // So stelle ich mir Sport vor. Er ist kurz, er ist ruhig, und keiner schwitzt. | Übergang zum Hebel-Minispiel |
 
 ## 21. Stadion, Tag 1: Minispiel Archimedes' Hebel
@@ -996,7 +1004,7 @@ Max legt Gegenstände aus dem Inventar als Gegengewichte in den Korb und stellt 
 | --- | --- | --- | --- |
 | W2\_HEBL\_ARC\_0010 | Archimedes | Gewicht hinten, Junge vorne, dazwischen der Winkel. Drei Dinge. Mehr ist Physik nie. | Start des Minispiels |
 | W2\_HEBL\_ARC\_0020 | Archimedes | Eine leere Dose. Die wiegt ungefähr so viel wie die Idee einer Dose. | Thunfischdose in den Korb |
-| W2\_HEBL\_PIX\_0030 | Pixel | Die Dose kommt da sofort wieder heraus. Sie ist kein Gewicht. // Sie ist ein Erbstück, und Erbstücke wirft man nicht durch die Luft. | nach 0020 |
+| W2\_HEBL\_PIX\_0030 | Pixel | Die Dose kommt da sofort wieder heraus. // Sie ist ein Erbstück, und Erbstücke wirft man nicht durch die Luft. | nach 0020 |
 | W2\_HEBL\_ARC\_0040 | Archimedes | Ein Buch mit Notizen. Wissen wiegt leider nichts. Das habe ich oft bedauert. | Notizbuch in den Korb |
 | W2\_HEBL\_ARC\_0050 | Archimedes | Ein Kochlöffel. Holz. Leicht. Klebt. Warum klebt er? | Kochlöffel in den Korb |
 | W2\_HEBL\_ARC\_0060 | Archimedes | Ein schwarzer Stein mit Riss. Drei Prozent von irgendwas. Und drei Prozent wiegen nichts. | Handy in den Korb |
@@ -1081,8 +1089,10 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_STM\_0020 | Steinmetz | Kugel im Zylinder. Schön, sauber, zwei Drittel steht hier. Das hauen wir. Komm in einer Stunde wieder. Also: jetzt. Wir sind schnell. | gibt den frischen Grabstein |
 | W2\_GRAB\_MAX\_0030 | Max | Einen Grabstein für Archimedes, bitte. Einfach … irgendwas. | Steinmetz bitten ohne Entwurf |
 | W2\_GRAB\_STM\_0040 | Steinmetz | Irgendwas. Gut. Irgendwas können wir. | hämmert; gibt einen zerbröselten Haufen |
+| W2\_GRAB\_MAX\_0032 | Max | Ich komm mit einem Plan wieder. | zweite Wahl beim Steinmetz ohne Entwurf (R5-W2-33) |
+| W2\_GRAB\_STM\_0034 | Steinmetz | Mach das. Pläne hauen wir am liebsten. | nach 0032 |
 | W2\_GRAB\_MAX\_0050 | Max | Ein Haufen Steine in einem Beutel. Das ist kein Grabstein, das ist Grabschotter. | Ansehen: zerbröselter Haufen |
-| W2\_GRAB\_MAX\_0055 | Max | Ich schüttel den Beutel, und er klappert. Grabsteine sollten nicht klappern. | Ansehen: zerbröselter Haufen, zweites Mal |
+| W2\_GRAB\_MAX\_0055 | Max | Ich schüttel den Beutel, und er klappert. Für Grabschotter ganz schön gesprächig. | Ansehen: zerbröselter Haufen, zweites Mal |
 | W2\_GRAB\_PIX\_0060 | Pixel | Du hast „irgendwas“ bestellt, und du hast „irgendwas“ bekommen. // Die Antike liefert ausgesprochen genau. Das sollte man sich für die nächste Bestellung merken. | nach 0050 |
 | W2\_GRAB\_STM\_0070 | Steinmetz | Noch mal? Diesmal mit Plan? Pläne sind gut. Außer verkehrt herum. | zweite Bestellung |
 | W2\_GRAB\_MAX\_0080 | Max | Ein frischer Grabstein, weiß, scharfkantig, mit Kugel im Zylinder. Der sieht aus wie gestern gemacht, weil er gestern gemacht wurde. | Ansehen: frischer Grabstein; Sanduhr-Symbol |
@@ -1093,12 +1103,13 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_PIX\_0115 | Pixel | Brombeeren. Für dich sind sie verboten, für mich sind sie uninteressant. // Das ist ein seltener Moment der Einigkeit zwischen uns. Wir sollten ihn feierlich begehen. | Ansehen: Brombeeren, zweites Mal |
 | W2\_GRAB\_MAX\_0120 | Max | Alte Grabsteine, halb im Grün versunken. Namen, die keiner mehr liest, wie Profile, die seit Jahren offline sind. | Ansehen: alte Grabsteine |
 | W2\_GRAB\_MAX\_0125 | Max | Auf einem steht nur „War nett“. Kürzer kann man ein Leben echt nicht zusammenfassen. | Ansehen: alte Grabsteine, zweites Mal |
-| W2\_GRAB\_MAX\_0130 | Max | Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein. | Ansehen: leerer Sockel |
-| W2\_GRAB\_MAX\_0135 | Max | Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt. | Ansehen: leerer Sockel, zweites Mal |
+| W2\_GRAB\_MAX\_0130 | Max | Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein. | Ansehen: leerer Sockel; vor R10b |
+| W2\_GRAB\_MAX\_0135 | Max | Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt. | Ansehen: leerer Sockel, zweites Mal; vor R10b |
+| W2\_GRAB\_MAX\_0137 | Max | Der Grabstein steht wieder auf seinem Sockel. Bemoost, aber den Namen kann man lesen. | Ansehen: leerer Sockel; nach R10b |
 | W2\_GRAB\_MAX\_0140 | Max | Zypressen. Sie zeigen alle nach oben. Ich hab nachgesehen. Da ist nichts. | Ansehen: Zypressen |
 | W2\_GRAB\_MAX\_0145 | Max | Die Zypressen wiegen sich im Takt. Die Zikaden geben ihn vor. | Ansehen: Zypressen, zweites Mal |
-| W2\_GRAB\_PIX\_0150 | Pixel | Zikaden. Sie machen den ganzen Tag dasselbe Geräusch und werden dafür von Dichtern gelobt. // Ich mache den ganzen Tag dasselbe Geräusch, und werde dafür aus dem Schlafzimmer getragen. | Ansehen: Zikaden oder Zuruf Grabhügel |
-| W2\_GRAB\_PIX\_0155 | Pixel | Die Zikaden haben eben eine Pause gemacht, eine ganze Sekunde lang. // Das war der schönste Moment, den ich bisher in Syrakus erleben durfte. | Ansehen: Zikaden oder Zuruf Grabhügel, zweites Mal |
+| W2\_GRAB\_PIX\_0150 | Pixel | Zikaden. Sie machen den ganzen Tag dasselbe Geräusch und werden dafür von Dichtern gelobt. // Ich mache den ganzen Tag dasselbe Geräusch und werde dafür aus dem Schlafzimmer getragen. | Ansehen: Zikaden oder Zuruf Grabhügel |
+| W2\_GRAB\_PIX\_0155 | Pixel | Die Zikaden haben eben eine Pause gemacht, eine ganze Sekunde lang. // Ich habe sie genossen. Ich hätte gern noch eine. | Ansehen: Zikaden oder Zuruf Grabhügel, zweites Mal |
 | W2\_GRAB\_MAX\_0160 | Max | Der Stein kommt auf den Sockel. Verwittert, moosig, hundertsiebenunddreißig Jahre alt und ganz frisch vom Nil. | verwitterter Grabstein auf Sockel |
 | W2\_GRAB\_CIC\_0170 | Cicero | Dort! Zwischen den Dornen! Kugel und Zylinder! Das Grab des Archimedes! Ich habe es gefunden! Ich! Nach hundertsiebenunddreißig Jahren! | stürmt herbei |
 | W2\_GRAB\_ARC\_0180 | Archimedes | Er hat ihn gefunden. Meinen Stein, den ich entworfen habe und den du bestellt hast. Ich stehe direkt daneben. Ich lebe. | neben Max, trocken |
@@ -1106,7 +1117,7 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_PIX\_0200 | Pixel | Dieser Mann hat ein Grab gefunden, dessen Bewohner ihm gerade dabei zusieht. // Das ist das Traurigste, was ich je gesehen habe. // Gleich nach einem leeren Napf. Den vergisst man nie. |  |
 | W2\_GRAB\_ARC\_0210 | Archimedes | Zwei Drittel. Er hat nicht mal die zwei Drittel gelobt. Hundertsiebenunddreißig Jahre, und keiner lobt die zwei Drittel. | nach 0200 |
 | W2\_GRAB\_MAX\_0215 | Max | Ich find die zwei Drittel gut. Ehrlich. Sehr sauber gerechnet. |  |
-| W2\_GRAB\_CIC\_0240 | Cicero | Ein Haufen. Das ist entweder sehr alt oder sehr schlecht gemacht. Ich tippe auf Letzteres. | zerbröselter Haufen auf Sockel |
+| W2\_GRAB\_CIC\_0240 | Cicero | Ein Haufen! Seit Jahren suche ich das Grab eines Genies, und man zeigt mir einen Haufen. Alt ist der nicht. Nur schlecht gemacht. | zerbröselter Haufen auf Sockel |
 | W2\_GRAB\_MAX\_0250 | Max | Den Entwurf auf den Sockel legen? Dann hat Cicero ein Grab aus Papier, und er würde es finden und vorlesen. | Entwurf auf Sockel |
 | W2\_GRAB\_MAX\_0260 | Max | Pixel auf den Sockel? Der würde sich hinlegen und als Statue durchgehen. Sogar als ziemlich gute. | Pixel auf Sockel |
 
@@ -1164,6 +1175,7 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | W2\_RING\_PIX\_0200 | Pixel | Ich habe geträumt. Von Stille. Von vollkommener, wunderbarer Stille. // Es war der schönste Traum seit dem mit dem Lachs, und der war wirklich außergewöhnlich. | nach dem Zeitraffer |
 | W2\_RING\_MAX\_0210 | Max | Drei Stunden. Mein Bein ist eingeschlafen und hat geträumt. Noch mal. | nach dem Zeitraffer |
 | W2\_RING\_RAM\_0220 | Ramses | Zweimal eingeschlafen. Ich könnte großzügig werten, bevor er die vierte Rede anfängt. Soll ich? Ich soll. Oder du machst weiter. | nach zwei Fehlversuchen |
+| W2\_RING\_MAX\_0225 | Max | Noch mal. Cicero redet viel, aber irgendwann muss er Luft holen. | Option: weiter versuchen, im Rede-Ringen statt W2\_HEBL\_MAX\_0290 |
 | W2\_RING\_NAR\_0230 | – | Cicero steht mit dem Rücken an der Mauer, dann auf der Mauer, dann dahinter. Er redet noch, aber außerhalb der Grube. | fünfter Treffer |
 | W2\_RING\_CIC\_0240 | Cicero | Ich bin … außerhalb. Ich habe verloren. Ich werde eine Rede darüber halten, eine lange. Nicht hier. Ich verspreche es. Hier nicht. | Sieg |
 | W2\_RING\_MAX\_0250 | Max | Ich hab gerade gegen den berühmtesten Redner der Welt gewonnen. Mit Sätzen aus einer Tonne. |  |
@@ -1185,6 +1197,9 @@ Ramses' Volk ist unbeeindruckt und will Brot und Spiele. Die Parade findet in Ol
 | W2\_PARA\_ZER\_0040 | Zeremonienmeister | Eine Parade hat eine Ordnung. Einladungen vor den Gästen, Spiegel brauchen Mittagssonne, Reden brauchen Zuhörer. // Und ein Gott kommt zuletzt, immer. Hier ist der Plan, vier Felder. Füll sie. | gibt den Paraden-Plan; Notizbuch Seite 2 |
 | W2\_PARA\_MAX\_0050 | Max | Vier Felder, vier Leute und eine Sonne über dem zweiten. Ein Stundenplan für eine Party. | Ansehen: Paraden-Plan |
 | W2\_PARA\_MAX\_0055 | Max | Die Sonne über Feld zwei ist mit Goldfarbe gemalt. Da hat jemand klare Prioritäten. | Ansehen: Paraden-Plan, zweites Mal |
+| W2\_PARA\_MAX\_0056 | Max | Der Plan! Vier Felder, und keins davon füllt sich von allein. | Max klickt den Zeremonienmeister an, solange die Parade nicht geplant ist; öffnet danach den Plan |
+| W2\_PARA\_MAX\_0057 | Max | Der Zeremonienmeister. Er hält die Feier zusammen wie andere ihre Hose: mit beiden Händen und viel Hoffnung. | Ansehen: Zeremonienmeister |
+| W2\_PARA\_MAX\_0058 | Max | Hermes. Flügel an den Schuhen und trotzdem immer zu spät. | Ansehen: Hermes |
 | W2\_PARA\_HER\_0060 | Hermes | Einladungen? Ich! Das kann ich! Zu spät, aber das kann ich! | Hermes in Feld 1 |
 | W2\_PARA\_HER\_0070 | Hermes | Die Einladungen nach den Gästen? Dann lade ich Leute ein, die schon da sind. Das ist sogar für mich zu spät. | Hermes in Feld 2 bis 4 |
 | W2\_PARA\_ARC\_0080 | Archimedes | Mittagssonne! Spiegel! Lichtstrahl über das ganze Stadion! Niemand verbrennt! Fast niemand! | Brennspiegel in Feld 2 |
@@ -1234,12 +1249,13 @@ Ansehen-Zeilen der Wunderdinge liefern die Rätsel-Bausteine für die Sphinx (Ab
 | W2\_INV\_MAX\_0060 | Max | Klick. Klick. Klick. Ich klicke, wenn ich nervös bin, und ich bin seit Schwurbelstein nervös. | Ansehen: Kugelschreiber, zweites Mal; Baustein „klickt, wenn man nervös ist“ |
 | W2\_INV\_PIX\_0070 | Pixel | Ein Pharao mit zwei Zeptern, der sich nicht entscheiden kann. Ich habe vier Pfoten und entscheide trotzdem schneller. // Zum Beispiel jetzt: Ich gehe. | Pixel auf Ramses |
 | W2\_INV\_PIX\_0080 | Pixel | Ein Krokodil, das sich vor mir verneigt. Das ist das erste vernünftige Reptil, das ich kenne. // Zugegeben, es ist auch das einzige. Aber es setzt einen sehr hohen Maßstab. | Pixel auf Sobek |
+| W2\_INV\_PIX\_0085 | Pixel | Komm, Reptil. Ab heute bist du Gefolge. // Du kriechst hinter mir. Nicht neben mir, nicht vor mir. Hinter mir. | nach 0080, nur beim ersten Mal (Sobek wird Gefolge, R2b); Sobek kriecht mit `kriechen` aus dem Wasser hinter Pixel her (R5-W2-09) |
 | W2\_INV\_PIX\_0090 | Pixel | Der Fährmann riecht nach Fluss und Kleingeld. // Er darf mich fahren, aber er darf mich unter keinen Umständen anfassen. Das habe ich ihm durch Blicke mitgeteilt. | Pixel auf Fährmann |
 | W2\_INV\_PIX\_0100 | Pixel | Sie hat Mehl an den Händen und Datteln in der Schürze. // Ich würde bei ihr einziehen. Heute noch. Ich würde nicht einmal meine Sachen holen. | Pixel auf Nebet |
 | W2\_INV\_PIX\_0110 | Pixel | Ein nasser Mann mit Zirkel, der gerade ausrechnet, wie viel Wasser ich verdränge. // Ich verdränge stattdessen ihn, und zwar jetzt sofort. Aus meiner Nähe. | Pixel auf Archimedes |
 | W2\_INV\_PIX\_0120 | Pixel | Er redet, und ich schlafe. Das ist unsere Beziehung. // Und ich muss sagen, sie funktioniert besser als die meisten, die ich kenne. | Pixel auf Cicero |
-| W2\_INV\_PIX\_0130 | Pixel | Er brüllt, und ich lege die Ohren an. Er brüllt lauter, und ich gewinne trotzdem. // Ich habe nämlich zwei Ohren, und er hat nur eine einzige Lautstärke. | Pixel auf Leonidas |
-| W2\_INV\_PIX\_0140 | Pixel | Flügel an den Füßen und trotzdem immer zu spät. // Ich habe keine Flügel, und bin trotzdem immer pünktlich. Zumindest zum Essen. | Pixel auf Hermes |
+| W2\_INV\_PIX\_0130 | Pixel | Er brüllt, und ich lege die Ohren an. Er brüllt lauter, und ich lege sie fester an. // Ich habe nämlich zwei Ohren, und er hat nur eine einzige Lautstärke. | Pixel auf Leonidas |
+| W2\_INV\_PIX\_0140 | Pixel | Flügel an den Füßen, und der Brief kommt am Donnerstag. // Ich habe keine Flügel und war noch nie zu spät. Jedenfalls nicht zum Essen. | Pixel auf Hermes |
 | W2\_INV\_PIX\_0150 | Pixel | Er riecht nach Tinte und schlechtem Gewissen. // Also, nach Tinte. Nur nach Tinte. Ganz sicher. Meine Nase irrt sich nie bei solchen Dingen. | Pixel auf Tiro |
 | W2\_INV\_PIX\_0160 | Pixel | Ein müder Mann, der nicht angebetet werden will. // Ich verstehe ihn nicht. Ich respektiere ihn auch nicht. Aber vor allem verstehe ich ihn nicht. | Pixel auf Brian |
 | W2\_INV\_PIX\_0170 | Pixel | Er hält seinen Stempel wie ein Zepter. Ich habe heute schon zwei Zepter gesehen. // Und seins ist, das muss man ihm lassen, das ehrlichere von allen. | Pixel auf Beamter 2 |
@@ -1345,11 +1361,11 @@ Pixel kommentiert ungefragt, wenn der Spieler 45 Sekunden nichts tut. Zufällig 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W2\_ZURU\_PIX\_0010 | Pixel | Der Fluss fließt, der Sand rieselt, und du stehst. // Zwei von drei Dingen hier bewegen sich, und ich muss dir leider sagen, welches nicht. | Nil-Delta oder Fährsteg |
-| W2\_ZURU\_PIX\_0020 | Pixel | Das Krokodil hat sich inzwischen dreimal vor mir verneigt. Du hast dich in derselben Zeit kein einziges Mal bewegt. // Lern vom Krokodil. Das sage ich nicht oft. | Nil-Delta |
+| W2\_ZURU\_PIX\_0020 | Pixel | Das Krokodil hat sich eben vor mir verneigt. Vor dir nicht. Es hält dich für Treibgut. // Beweg dich, sonst bleibt es dabei. | Nil-Delta |
 | W2\_ZURU\_PIX\_0030 | Pixel | Der Pharao hat sich in der Zeit, in der du hier herumstehst, für gar nichts entschieden. // Ihr zwei wärt ein wunderbares Team. Ihr würdet gemeinsam nie irgendwo ankommen. | Thronsaal |
 | W2\_ZURU\_PIX\_0040 | Pixel | Es riecht nach Brot. Es riecht seit fünf Minuten nach Brot, und du tust nichts. // Das ist Folter. Folter mit Kruste. Ich werde das bei Gelegenheit melden. | Palastküche |
 | W2\_ZURU\_PIX\_0050 | Pixel | Die Sphinx denkt nach, und du denkst nach. Einer von euch beiden ist aus Stein. // Ich bin mir, wenn ich euch so ansehe, nicht mehr ganz sicher, wer. | Sphinx |
-| W2\_ZURU\_PIX\_0060 | Pixel | Archimedes hat in dieser Zeit zwei Dinge erfunden. Eins davon war schlecht. // Das sind trotzdem zwei mehr als du, und ich zähle sehr großzügig. | Werkstatt |
+| W2\_ZURU\_PIX\_0060 | Pixel | Archimedes hat mich eben vermessen. Mit dem Zirkel. // Tu etwas, bevor er auf die Idee kommt, mich zu wiegen. | Werkstatt |
 | W2\_ZURU\_PIX\_0070 | Pixel | Die Bank ist gerade frei geworden. Setz dich doch. // Dann bist du wenigstens offiziell untätig, mit Nummer und allem, was dazugehört. | Startbüro |
 | W2\_ZURU\_PIX\_0080 | Pixel | Cicero hat seit deiner Ankunft nicht aufgehört zu reden. Du hast seit deiner Ankunft nicht angefangen. // Ich nenne das einen Gleichstand. | Agora |
 | W2\_ZURU\_PIX\_0090 | Pixel | Die Schildkröte ist gerade einmal ums ganze Stadion gelaufen. // Ich erwähne es nur. Ich ziehe keine Schlüsse. Das überlasse ich dir. | Stadion |
@@ -1370,16 +1386,18 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_0231 | Pixel | Mann, Katze, Pharao, Ohr. Du dienst der Katze und bittest um Gehör. Ich habe nichts gegen diesen Satz. | R02a, Stufe 3 |
 | W2\_HINT\_PIX\_0212 | Pixel | Der Hofkater will drei Dinge sehen: Opfergabe, Gefolge, Wunder. Er selbst hat zwei. // Wir brauchen also drei. Ich habe es nachgerechnet, damit du es nicht musst. | R02b, Stufe 1 |
 | W2\_HINT\_PIX\_0222 | Pixel | Die Dose glänzt wie eine Opfergabe, und das Krokodil läuft mir ohnehin hinterher. // Fehlt nur noch ein Wunder. Etwas, das leuchtet oder schwebt. | R02b, Stufe 2 |
-| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann: Kaugummiblase. Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist. | R02b, Stufe 3 |
+| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann kau den Kaugummi. Klick ihn dafür in der Tasche zweimal an. // Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist. | R02b, Stufe 3 |
 | W2\_HINT\_PIX\_0311 | Pixel | Schalter eins will, was Schalter zwei hat, und umgekehrt. Ein Kreis. // Lies einmal, was dort an der Wand hängt. Es hängt da nicht zur Zierde. | R03a, Stufe 1 |
 | W2\_HINT\_PIX\_0321 | Pixel | Ein neues Rundschreiben gilt sofort. Und wer schreibt die Rundschreiben? Niemand weiß es. // Also kannst genauso gut du es sein. | R03a, Stufe 2 |
 | W2\_HINT\_PIX\_0331 | Pixel | Nimm ein Formular und den Kugelschreiber. Oder Papyrus vom Nil und Tinte vom Tintenfisch im Hafen. // Verlang etwas, das es nicht gibt. Sie stempeln alles, nur damit du gehst. | R03a, Stufe 3 |
 | W2\_HINT\_PIX\_0312 | Pixel | Die Beamten stempeln nur, was über allen Vorschriften steht. // Ein neues Rundschreiben zum Beispiel. Oder einen Brief, den keiner versteht. | R03b, Stufe 1 |
 | W2\_HINT\_PIX\_0322 | Pixel | Ein Rundschreiben schreibst du selbst. Einen unverständlichen Brief schreibt dir die Sphinx, wenn du ihr Rätsel geschafft hast. // Eins von beiden reicht. | R03b, Stufe 2 |
 | W2\_HINT\_PIX\_0332 | Pixel | Gib das Rundschreiben oder das Empfehlungsschreiben der Sphinx am Schalter ab. Dann gibt es den Startpass. Und Hermes. Leider. | R03b, Stufe 3 |
-| W2\_HINT\_PIX\_0410 | Pixel | Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1 |
+| W2\_HINT\_PIX\_0410 | Pixel | Die Sandalen wollen weg, und Öl hält Riemen. Öl gibt es in der Küche. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1; nur W2\_R03\_B\_GELOEST |
+| W2\_HINT\_PIX\_0415 | Pixel | Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch keinem Thunfisch geschadet. // Die Köchin will dafür allerdings etwas Neues. Etwas, das sie noch nie gekostet hat. | R04, Stufe 1; ohne W2\_R03\_B\_GELOEST |
 | W2\_HINT\_PIX\_0420 | Pixel | Sie kocht Fusionsküche, also etwas, das es hier nicht gibt. Und du hast Dinge, die es hier nicht gibt. // Oder du fragst mich nach einem Rezept. Ich warte schon lange darauf. | R04, Stufe 2 |
-| W2\_HINT\_PIX\_0430 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen. | R04, Stufe 3 |
+| W2\_HINT\_PIX\_0430 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. Dann Öl auf die Sandalen. | R04, Stufe 3; nur W2\_R03\_B\_GELOEST |
+| W2\_HINT\_PIX\_0435 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. // Das Öl hebst du auf, bis du Sandalen hast, die weglaufen wollen. | R04, Stufe 3; ohne W2\_R03\_B\_GELOEST |
 | W2\_HINT\_PIX\_0510 | Pixel | Krone und Barren wiegen gleich viel, die Waage sagt also nichts. // Aber Archimedes ärgert sich jedes Mal, wenn die Wanne überläuft. Was glaubst du, warum? | R05, Stufe 1 |
 | W2\_HINT\_PIX\_0520 | Pixel | Gleich schwer, aber was größer ist, macht mehr nass. // Miss mit dem Becher, wie viel Wasser überläuft. Ich sehe dir dabei zu, aus sicherer Entfernung. | R05, Stufe 2 |
 | W2\_HINT\_PIX\_0530 | Pixel | Krone in die Wanne, Becher dran. Barren in die Wanne, Becher dran. // Mehr Wasser bei der Krone heißt: gefälscht. Dann sag es ihm. Er rennt dann. Nackt. | R05, Stufe 3 |

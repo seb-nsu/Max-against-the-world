@@ -20,6 +20,10 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await Spiel.sagen("MAX", "W1_DORF_MAX_1110")
 			await Spiel.abgeben("Zauberbohne")
 			Zustand.setze("W1_BOHNE_GEPFLANZT")
+		"Eimer" when not Zustand.ist("W1_BOHNE_GEPFLANZT") and not Zustand.geloest("R8"):
+			# GD-W1-07: erst die Bohne, dann gießen
+			await Spiel.hingehen(self)
+			await Spiel.sagen("MAX", "W1_DORF_MAX_1105")
 		"Eimer" when Zustand.ist("W1_BOHNE_GEPFLANZT"):
 			await Spiel.hingehen(self)
 			if Zustand.wert("W1_EIMER", "leer") != "mit_wasser":
