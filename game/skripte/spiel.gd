@@ -1361,7 +1361,11 @@ func melden(schluessel: String) -> void:
 func _zuruf() -> void:
 	var raum := Bauplan.raum(R.current.script_name)
 	var moeglich := []
-	for zr in raum.get("zurufe", []):
+	var liste: Array = raum.get("zurufe", [])
+	var zusatz = regel_wert("zurufe_zusatz", R.current)   # Zurufe, die nur die Regeln kennen (Zwischenspiele)
+	if zusatz is Array:
+		liste = liste + zusatz
+	for zr in liste:
 		if bedingung_ok(zr.get("bedingung", [])) and _bedingung_text_ok(zr.get("bedingung_text", "")) \
 				and regel_wert("zuruf_ok", zr) != false:
 			moeglich.append(zr)

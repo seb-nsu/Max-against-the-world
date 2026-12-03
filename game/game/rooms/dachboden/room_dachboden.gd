@@ -606,6 +606,7 @@ const ZS2_ANSEHEN := {
 	zapp_o_mat = [["MAX", "ZS2_DACH_MAX_0370", 1], ["MAX", "ZS2_DACH_MAX_0375", 2]],
 	kiste_mit_fernbedienungen = [["PIX", "ZS2_DACH_PIX_0390", 1], ["PIX", "ZS2_DACH_PIX_0395", 2]],
 	ohrensessel = [["MAX", "ZS2_DACH_MAX_0400", 1], ["MAX", "ZS2_DACH_MAX_0405", 2]],
+	fundkiste = [["MAX", "ZS1_DACH_MAX_0420", 1], ["MAX", "ZS1_DACH_MAX_0425", 2]],   # gilt in allen drei Zwischenspielen (R5-P-21)
 }
 const ZS3_ANSEHEN := {
 	werkbank = [["MAX", "ZS3_DACH_MAX_0310", 1], ["MAX", "ZS3_DACH_MAX_0315", 2, "ZS3_DACH_PIX_0320"]],
@@ -615,6 +616,7 @@ const ZS3_ANSEHEN := {
 	ohrensessel = [["MAX", "ZS3_DACH_MAX_0420", 1], ["MAX", "ZS3_DACH_MAX_0425", 2]],
 	kochbuch = [["MAX", "ZS3_DACH_MAX_0430", 1], ["MAX", "ZS3_DACH_MAX_0435", 2, "ZS3_DACH_PIX_0440"]],
 	lampe = [["MAX", "ZS3_DACH_MAX_0410", 1], ["PIX", "ZS3_DACH_PIX_0415", 2]],
+	fundkiste = [["MAX", "ZS1_DACH_MAX_0420", 1], ["MAX", "ZS1_DACH_MAX_0425", 2]],
 }
 ## Zapp-O-Mat in Zwischenspiel 3: Kanal 42 zeigt Modell 08/15, je nachdem, ob Max ihm geholfen hat
 const ZS3_ZAPP_FREUND := [["MAX", "ZS3_DACH_MAX_0390", 1], ["MAX", "ZS3_DACH_MAX_0395", 2]]

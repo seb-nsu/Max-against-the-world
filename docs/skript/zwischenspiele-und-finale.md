@@ -90,6 +90,18 @@ Fundkiste (neu am Kistenstapel, ab Zwischenspiel 1):
 | ZS1\_DACH\_MAX\_0420 | Max | Opas Fundkiste. Da kommt alles rein, was nicht in die Tasche passt. Opa wirft nichts weg, er nennt das sein Archiv. | Ansehen: Fundkiste; gilt in allen drei Zwischenspielen |
 | ZS1\_DACH\_MAX\_0425 | Max | Ganz unten liegt ein Zauberwürfel, halb gelöst, seit 1982. Opa sagt, das ist ein Langzeitprojekt. | Ansehen: Fundkiste, zweites Mal; gilt in allen drei Zwischenspielen |
 
+Freie Phase, gilt in allen drei Zwischenspielen (Review 21.11., R5-P-21 und R5-P-26, Sebastian 03.12.): statt der Prolog-Zeilen oder der Ersatzzeile.
+
+| ID | Sprecher | Text | Auslöser |
+| --- | --- | --- | --- |
+| ZS1\_DACH\_MAX\_0470 | Max | Pixel sitzt vor dem Fernseher und starrt aufs Bild. So aufmerksam guckt er sonst nur, wenn ich eine Dose öffne. | Ansehen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0472 | Max | Pixel will jetzt nicht gestreichelt werden. Er will, dass ich endlich packe. | Benutzen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0474 | Max | Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken auf den richtigen Kanal zwingen. | Ansehen: Opa; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0476 | Max | Der Drehknopf. Mein Ticket in die nächste Welt. Ohne gepackte Tasche lässt Opa mich aber nicht einsteigen. | Ansehen: Drehknopf; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0478 | Max | Ich wühl da nicht drin. Opa hat ein Ordnungssystem, und ich will nicht schuld sein, wenn es einstürzt. | Benutzen: Fundkiste; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0480 | Max | Ich lass das Licht an. Im Dunkeln pack ich garantiert die falsche Socke ein. | Benutzen: Lampe; Zwischenspiel 3 |
+| ZS1\_DACH\_PIX\_0485 | Pixel | Die Tasche packt sich nicht von allein. Ich hab's getestet: Ich hab mich danebengesetzt und gewartet. | Zuruf nach 45 Sekunden ohne Eingabe, sobald Opa ans Packen erinnert hat; statt der Prolog-Zurufe; gilt in allen drei Zwischenspielen |
+
 Reisetasche packen für Welt 2. Bildschirm Reisetasche (eigene Überlagerung aus den Spielsystemen, keine der 14 Nahansichten): Pflichtfach (Notizbuch, Thunfischdose, Kochlöffel) ist gefüllt, zwei Wahlfächer sind leer. Das Packen beginnt, sobald Max in der freien Phase den Drehknopf benutzt: Opa hält ihn auf und öffnet die Tasche (0510); nach dem Bestätigen folgen Opas Abschied und der zweite Dreh am Knopf (0660). So läuft es in allen drei Zwischenspielen. Daneben liegen alle Gegenstände, die Max aus Welt 1 noch hat, dazu der Dosenöffner aus dem Prolog, den Opa aufgehoben hat. Pixel kommentiert jeden beim Berühren; der Kommentar ist kryptisch, aber ehrlich. Was nicht eingepackt wird, legt Opa in die „Fundkiste“ auf dem Dachboden.
 
 | ID | Sprecher | Text | Auslöser |

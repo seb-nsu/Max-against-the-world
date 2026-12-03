@@ -966,6 +966,21 @@ func _welt_1_r5_bis_r13() -> void:
 	await _ansehen(_hotspot("Werkbank"), "ZS1_DACH_MAX_0315")
 	await _ansehen(_hotspot("Werkbank"), "ZS1_DACH_MAX_0322")
 	_pruefe(_gesagt("ZS1_DACH_PIX_0324"), "Ei auf der Werkbank, drittes Ansehen: Pixel folgt (0324)")
+	# R5-P-21, R5-P-26: eigene Zeilen der freien Phase statt Prolog- oder Ersatzzeilen
+	var pixel_zs: PopochiuCharacter = _c().get_character("Pixel")
+	await _ansehen(pixel_zs, "ZS1_DACH_MAX_0470")
+	_protokoll_leeren()
+	await pixel_zs.on_click()
+	_pruefe(_gesagt("ZS1_DACH_MAX_0472"), "Pixel anklicken im Zwischenspiel: 0472")
+	await _ansehen(opa1, "ZS1_DACH_MAX_0474")
+	await _ansehen(_hotspot("Drehknopf"), "ZS1_DACH_MAX_0476")
+	_protokoll_leeren()
+	await _hotspot("Fundkiste").on_click()
+	_pruefe(_gesagt("ZS1_DACH_MAX_0478"), "Fundkiste benutzen im Zwischenspiel: 0478")
+	_protokoll_leeren()
+	await _spiel()._zuruf()
+	_pruefe(_gesagt("ZS1_DACH_PIX_0485") and not _gesagt("P0_DACH_PIX_1230"),
+		"Zuruf im Zwischenspiel: 0485 statt „liegen geblieben“")
 	var opa_zs = _dialog("Opa")
 	opa_zs.sichtbarkeit_anpassen()
 	_pruefe(opa_zs.option_sichtbar("zs1_0380") and not opa_zs.option_sichtbar("1310"),
