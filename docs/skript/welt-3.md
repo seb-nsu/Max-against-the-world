@@ -72,6 +72,7 @@ Szene beim Eintritt aus Kanal 42. Max und Pixel landen in einer Pfütze vor der 
 | W3\_STR\_MAX\_0330 | Max | Die Telefonzelle klingelt wieder. Und ich hab das Gefühl, diesmal ist es für mich. | Ansehen: Telefonzelle; nach Rätsel 11, der Werbeblock klingelt |
 | W3\_STR\_MAX\_0335 | Max | Es klingelt. Mit Jingle. So klingelt nur einer, und der will mir Milch verkaufen. | Ansehen: Telefonzelle, zweites Mal; nach Rätsel 11, der Werbeblock klingelt |
 | W3\_STR\_MAX\_0340 | Max | Eine Stahlluke in der Mauer, einen Spalt offen. Dahinter liegt ein abgestürztes Schiff, und irgendwer wohnt da drin. | Ansehen: Ausgang Widerstandsbasis |
+| W3\_STR\_MAX\_0345 | Max | Der Spalt ist breit genug für meinen Arm. Für den Rest von mir braucht es eine Einladung. | Luke zur Widerstandsbasis benutzen, solange sie gesperrt ist (vor R3b) |
 | W3\_STR\_MAX\_0350 | Max | Pixel. Nass, beleidigt und trotzdem immer einen Schritt neben mir. Bei ihm ist das Zuneigung. | Ansehen: Pixel |
 | W3\_STR\_MAX\_0360 | Max | Eine Seite im Telefonbuch mit Eselsohr. Irgendwer hat hier schon mal was nachgeschlagen. | Ansehen: Telefonbuchseite |
 
@@ -162,6 +163,8 @@ Nach der Bestellung geht Morphäus zum Eingang der Apothekengasse und wartet dor
 | W3\_NUD\_MAX\_0600 | Max | Ich geh mal zum Detektiv. | Option Morphäus, beendet das Gespräch |
 | W3\_NUD\_MOR\_0610 | Morphäus | Antworte ihm nicht so, wie du denkst. Antworte so, wie die Leute hier es tun. Sieh dich um. | nickt zur Straße; Hinweis Rätsel 1 |
 | W3\_NUD\_MAX\_0620 | Max | Ein Typ in Strickjacke mit Pappschild sagt mir, ich soll unlogischer werden. Das krieg ich hin, glaub ich. | geht |
+| W3\_NUD\_MAX\_0624 | Max | Dann geh ich mal in die Gasse. | Option Morphäus, beendet das Gespräch; statt 0600, sobald der Mensch-Test bestanden ist (R1b) |
+| W3\_NUD\_MOR\_0626 | Morphäus | Ich bin vor dir da. Ich bin immer vor allen da. |  |
 
 ## 3. Rätsel 1: Der Mensch-Test
 
@@ -298,6 +301,7 @@ Szene beim ersten Eintritt in die Simulation. Ebene: Simulation. Max ist allein.
 | W3\_SIM\_MAX\_0040 | Max | Pixel? … Richtig. Keine Katzen hier. Nur eine, und die ist Kulisse. | sieht sich um, schwarze Katze läuft vorbei |
 | W3\_SIM\_MAX\_0050 | Max | Das ist das erste Mal seit drei Welten, dass keiner neben mir meckert. Und es ist … zu leise. | kurze Pause |
 | W3\_SIM\_MAX\_0060 | Max | Mitten auf dem Gehweg steht ein Nachttisch mit Radiowecker. // Dahinter ein Büroturm und ein Haus, aus dem es nach Keksen riecht. Ich guck mir das mal alles an. |  |
+| W3\_SIM\_MAX\_0065 | Max | Pixel ist bei Morphäus' Leuten. Hoffentlich haben die eine Heizung, sonst hör ich das noch wochenlang. | Pixels Porträt anklicken, solange Max noch nie aufgewacht ist; der Wechsel bleibt bis dahin gesperrt |
 
 ### Ansehen und Benutzen auf der Stadtstraße
 
@@ -686,7 +690,8 @@ Szene beim ersten Ebenenwechsel in die Realität, egal über welchen Wecker. Ebe
 | W3\_BAS\_MAX\_0515 | Max | In einer Kapsel liegt noch ein Kissen mit Abdruck. Wer immer da lag, hat sich nicht verabschiedet. | Ansehen: Kapseln, zweites Mal |
 | W3\_BAS\_MAX\_0520 | Max | Meine Kapsel. Da drin liegt mein Körper, während ich drüben bin. Ich lieg also da und guck mir beim Liegen zu. | Ansehen: Max' Kapsel |
 | W3\_BAS\_PIX\_0525 | Pixel | Dein Körper liegt da und lächelt, und ich sitze auf dem Deckel und passe auf. // Das ist Arbeit. Unbezahlte Arbeit. Ich erwähne es nur, damit es einmal erwähnt ist. | Ansehen: Max' Kapsel, zweites Mal |
-| W3\_BAS\_PIX\_0530 | Pixel | Er liegt da, lächelt und sabbert ein wenig. Ich habe ihn fotografiert. // Innerlich, natürlich. Für immer. Ich werde mir das Bild an schlechten Tagen ansehen. | Spielfigur Pixel: Ansehen Max in der Kapsel |
+| W3\_BAS\_PIX\_0530 | Pixel | Er liegt da, lächelt und sabbert ein wenig. Ich habe ihn fotografiert. // Innerlich, natürlich. Für immer. Ich werde mir das Bild an schlechten Tagen ansehen. | Spielfigur Pixel: Ansehen Max in der Kapsel; Max schläft |
+| W3\_BAS\_PIX\_0535 | Pixel | Die Kapsel ist leer und noch warm. Ich könnte mich hineinlegen, aber dann glaubt er, ich hätte ihn vermisst. | Spielfigur Pixel: Ansehen Max in der Kapsel; Max wach |
 | W3\_BAS\_PIX\_0540 | Pixel | Schütteln. Mit beiden Pfoten. Er wird aufwachen und so tun, als wäre er von allein aufgewacht. | Spielfigur Pixel: Benutzen Kapsel; weckt Max aus Simulation oder Labor |
 | W3\_BAS\_PIX\_0545 | Pixel | Er liegt zu tief im Turm, da kommt mein Schütteln nicht hin. // Fünfzig Stockwerke. Ich schüttle gründlich, aber nicht durch Beton. | Spielfigur Pixel: Benutzen Kapsel, solange Max im Büroturm festsitzt (vor Rätsel 7) |
 | W3\_BAS\_MAX\_0550 | Max | Ein Terminal mit grünem Bildschirm und einer Tastatur, auf der Pixel Platz hätte. Und hatte, sagt Kalle. | Ansehen: Terminal |
@@ -1043,7 +1048,8 @@ Ebene: Labor. Bernd ist zurückgekommen und steht genau vor der Ausgangstür. Bu
 | W3\_KAM3\_MUT\_0130 | M.U.T.T.I. | … | Lautsprecher verschlossen, beleidigtes Knacken |
 | W3\_KAM3\_PIX\_0140 | Pixel (aus dem Lautsprecher) | Sie schweigt, und ich rede aus demselben Lautsprecher immer noch. Ich hatte nie Zweifel, wer von uns länger durchhält. |  |
 | W3\_KAM3\_NAR\_0150 | – | Bernd steigt auf und schwebt aus dem Spalt. Das Huhn plumpst zu Boden und quietscht. | Code-Sicht: zweiter Lösungsschritt; Jingle |
-| W3\_KAM3\_MAX\_0160 | Max | Bernd schwebt weg. Das Huhn liegt am Boden und quietscht. Die Tür redet. Es ist das schönste Chaos, das ich je verursacht hab. | Weg frei |
+| W3\_KAM3\_MAX\_0160 | Max | Bernd schwebt weg. Das Huhn liegt am Boden und quietscht. Die Tür redet. Es ist das schönste Chaos, das ich je verursacht hab. | Weg frei, nur wenn die Tür schon redet |
+| W3\_KAM3\_MAX\_0165 | Max | Bernd schwebt weg, und das Huhn liegt quietschend am Boden. Jetzt fehlt nur noch, dass die Tür aufgeht. | statt 0160, wenn Bernd vor der Tür getauscht wird |
 | W3\_KAM3\_TUR\_0170 | Die Tür | Gehen Sie ruhig! Ich erzähle dem Lautsprecher inzwischen von Ihnen! Er kann ja nichts sagen! Endlich hört mal jemand zu! | Benutzen: Tür, nach beiden Tauschen |
 | W3\_KAM3\_MUT\_0180 | M.U.T.T.I. | Du hast meine Tür zum Reden gebracht und mich zum Schweigen. Das stand so nicht im Test. Ich trage es trotzdem ein. Zu deinem Besten. | beim Verlassen; Lautsprecher-Tausch endet mit dem Raum |
 | W3\_KAM3\_MAX\_0190 | Max | Die Tür ist jetzt schwer. Sie klemmt erst recht. Und Bernd ist verschlossen. | Code-Sicht: Fehltausch verschlossen ↔ schwer |
@@ -1052,6 +1058,7 @@ Ebene: Labor. Bernd ist zurückgekommen und steht genau vor der Ausgangstür. Bu
 | W3\_KAM3\_MAX\_0220 | Max | Bernd redet, und zwar über mich. Er ist enttäuscht. Der Lautsprecher ist schwer und kracht von der Wand. | Code-Sicht: Fehltausch gesprächig ↔ schwer |
 | W3\_KAM3\_BER\_0230 | Bernd | Du hast mich auf einen Schalter gestellt. Mich. Einen Begleiter. Ich war für Begleiten gebaut. Nicht für Schalten. | nach 0220; einzige Zeile, in der Bernd spricht |
 | W3\_KAM3\_MAX\_0240 | Max | Das Huhn ist verschlossen. Die Tür ist leicht und schwebt zehn Zentimeter über dem Boden. Zu. Bernd steht darunter. | Code-Sicht: Fehltausch verschlossen ↔ leicht |
+| W3\_KAM3\_MAX\_0245 | Max | Die Tür wird leicht und schwebt ein Stück hoch, das Huhn plumpst auf den Boden. Zu ist sie trotzdem, und Bernd steht immer noch davor. | Code-Sicht: schwer ↔ leicht nach dem Fehltausch verschlossen ↔ schwer (die Tür ist schwer); zählt als Fehltausch |
 | W3\_KAM3\_MAX\_0250 | Max | Zwei Tausche weg. Tür zu. Raus, rein, von vorn. Zumindest hab ich jetzt eine Liste, was nicht geht. | Code-Sicht: Budget aufgebraucht, nicht gelöst |
 | W3\_KAM3\_MUT\_0260 | M.U.T.T.I. | Zurücksetzen. Wie bei allen meinen Testpersonen. Du bist die erste, die beim dritten Mal lächelt. Das beunruhigt mich. | Kammer verlassen und erneut betreten |
 | W3\_KAM3\_MAX\_0270 | Max | Die Sandale an meinem Fuß zuckt. Ein dritter Tausch. Danke, Hermes. Du hast endlich mal was pünktlich geliefert. | Kammer 3 betreten mit Hermes' Sandale; Budget drei |
@@ -1064,6 +1071,7 @@ Ebene: Labor. Bernd ist zurückgekommen und steht genau vor der Ausgangstür. Bu
 | W3\_KAM3\_MAX\_0330 | Max | Eine Tür mit Schloss-Symbol. Kein Griff, keine Klinke, nicht mal ein Briefschlitz. Wer die gebaut hat, wollte keinen Besuch. | Ansehen: Tür; vor Rätsel 9d |
 | W3\_KAM3\_MAX\_0335 | Max | Die Tür steht offen und erzählt dem Lautsprecher von mir. Er kann nicht weg. Sie genießt das. | Ansehen: Tür; nach Rätsel 9d |
 | W3\_KAM3\_MAX\_0340 | Max | Zurück in Kammer zwei. Da wartet ein Laser, der quietscht. | Ansehen: Ausgang Testkammer 2 |
+| W3\_KAM3\_MAX\_0345 | Max | Da komm ich nicht durch. Die Tür ist zu, und eine Klinke hat ihr keiner gegönnt. | Ausgangstür benutzen vor Rätsel 9d, wenn schon getauscht wurde (sonst 0060) |
 
 ## 17. Kern von M.U.T.T.I.: Rätsel 10 und 11, Abschluss der Welt
 
@@ -1269,7 +1277,7 @@ Pixel wird als Gegenstand aus dem Inventar auf eine Figur oder einen Hotspot gez
 | W3\_BAS\_PIX\_1030 | Pixel | Werkzeuggürtel. Ich klettere dran hoch. Er sagt nichts. Die Sonnenbrille sagt auch nichts. Wir haben uns verstanden. | Pixel auf Rebell |
 | W3\_BAS\_PIX\_1040 | Pixel | Er piept. Ich schnurre. Wir reden eine Minute. Er hat Meinungen über Kalle, die ich nicht wiederholen werde. Aber sie sind richtig. | Pixel auf Piepsi, nach Rätsel 13 |
 | W3\_BAS\_PIX\_1050 | Pixel | Er riecht nach Rost und ein bisschen so, als warte er seit Jahren auf Kaffee. Schlecht gelaunt, würde ich sagen. Ich mag ihn jetzt schon. | Pixel auf Piepsi, vor Rätsel 13 |
-| W3\_BAS\_PIX\_1060 | Pixel | Die Kapsel riecht nach dir. Nach Hoodie, Regen und dem Rest der Suppe. Ich lege mich auf den Deckel. Warm. Gut. Bleib ruhig drüben. | Pixel auf Max' Kapsel, zweites Mal |
+| W3\_BAS\_PIX\_1060 | Pixel | Die Kapsel riecht nach dir. Nach Hoodie, Regen und dem Rest der Suppe. Ich lege mich auf den Deckel. Warm. Gut. Bleib ruhig drüben. | Pixel auf Max' Kapsel, zweites Mal; Max schläft |
 | W3\_BAS\_PIX\_1070 | Pixel | Tastatur. Warm. Genau so breit wie ich. Es wurde für mich gebaut, und jemand hat vergessen, es mir zu sagen. | Pixel auf Terminal |
 | W3\_BAS\_PIX\_1080 | Pixel | Pizzakarton, leer. Der Geruch ist noch da. Ein Karton, der nach Essen riecht und keins hat. Wie ein Versprechen von Max. | Pixel auf Pizzakartons |
 | W3\_BAS\_PIX\_1090 | Pixel | Ein Handtuch, trocken, Baumwolle. Ich wickle mich ein und komme nicht wieder heraus. // Ruf mich, wenn es Thunfisch gibt. Oder lass es, dann bleibe ich eben hier drin. | Pixel auf Handtuch |

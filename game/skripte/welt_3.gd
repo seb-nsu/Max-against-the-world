@@ -190,7 +190,12 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 		"wechsel_getrennt":
 			return getrennt()
 		"wechsel_moeglich":
-			return true if getrennt() else null
+			# R5-W3-19: Vor dem ersten Aufwachen weiß Max nichts von der Basis; kein Blick dorthin
+			if getrennt():
+				return Zustand.ist("W3_ERSTES_AUFWACHEN")
+			return null
+		"wechsel_gesperrt":
+			return "W3_SIM_MAX_0065" if getrennt() and not Zustand.ist("W3_ERSTES_AUFWACHEN") else null
 		"pixel_ausgang":
 			# Pixel geht sonst durch keine Tür; Schacht und Kühlung sind seine (W3-01)
 			return _id(obj) == "ausgang_kuehlung" or _raum_id() == "kuehlung"
@@ -309,7 +314,8 @@ func _zustand_gegenstand(id: String) -> Variant:
 		"omas_kekse":
 			if Zustand.ist("W3_KEKSE_WARM"):
 				return "ofenwarm"
-			return "hundekuchen" if echt else "kalt"
+			# GD-W3-05: Hundekuchen erst, wenn Max einmal aufgewacht ist (vorher war er nie „drüben“)
+			return "hundekuchen" if echt and Zustand.ist("W3_ERSTES_AUFWACHEN") else "kalt"
 		"rezeptkarte":
 			return "glueckskeks" if echt else "rezeptkarte"
 		"schmidts_akte":
@@ -347,6 +353,8 @@ func _bedingung_text(text: String) -> Variant:
 			return Zustand.ist("W3_PORTAL_BENUTZT")
 		"Max wach":
 			return not getrennt()
+		"Max schläft":
+			return getrennt()
 		"vor der Lösung", "vor der Szene":
 			return not Zustand.geloest("R4") if _raum_id() == "kueche_orakel" else null
 		"nach der Szene":
@@ -823,6 +831,15 @@ func sichtbar_morphaeus_0480() -> Variant:
 	return _option_gewaehlt("Morphaeus", "0450")
 
 
+## GD-W3-02: Nach dem Mensch-Test (R1b) geht Max nicht mehr „zum Detektiv“, sondern in die Gasse.
+func sichtbar_morphaeus_0600() -> Variant:
+	return not Zustand.geloest("R1b")
+
+
+func sichtbar_morphaeus_0624() -> Variant:
+	return Zustand.geloest("R1b")
+
+
 func sichtbar_morphaeus_0550() -> Variant:
 	return _option_gewaehlt("Morphaeus", "0450")
 
@@ -1240,7 +1257,7 @@ func _code_sicht(_oid: String) -> bool:
 		Telemetrie.auswahl("%s:%s ↔ %s:%s" % [a.oid, a.wort, b.oid, b.wort], 0)
 		_code_sicht_weg()
 		var t := _code_tausch(rid, a, b)
-		await _tauschen(rid, t if not t.is_empty() else {"zeilen": ["W3_TUER_MAX_0390"]})
+		await _tauschen(rid, t if not t.is_empty() else {"zeilen": ["W3_TUER_MAX_0390"], "objekte": [a.oid, b.oid]})
 		break
 	_code_offen = false
 	_code_frisch = false
@@ -1441,6 +1458,8 @@ func _code_sicht_weg() -> void:
 
 
 func _tauschen(rid: String, t: Dictionary) -> void:
+	if rid == "testkammer_3":
+		t = _kammer3_tausch(t)
 	_tausch.budget = int(_tausch.budget) - 1
 	Klang.geraeusch("glitch")  # jeder Tausch ist ein Fehler im Bild
 	var zeilen: Array = t.zeilen.duplicate()
@@ -1458,6 +1477,9 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 	await _szene(zeilen)
 	var l: String = t.get("loesung", "")
 	if l.is_empty():
+		_tausch["fehl"] = true
+		_tausch["fehl_objekte"] = _tausch.get("fehl_objekte", []) + t.get("objekte", [])
+		_tausch["fehl_paare"] = _tausch.get("fehl_paare", []) + [t.get("text", "")]
 		var fehl := _liste("W3_FEHLTAUSCHE")
 		if not rid in fehl:
 			fehl.append(rid)
@@ -1484,6 +1506,26 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 	if _tausch.budget <= 0 and not _raum_geloest() and not (rid == "kern" and Zustand.ist("W3_ZELLE_KALT")):
 		await _szene(BUDGET_LEER.get(rid, []))
 #endregion
+
+## R5-W3-15: In Kammer 3 erzählen die Zeilen, was wirklich geschieht, nicht nur das Wortpaar.
+## Hat ein Fehltausch eines der beiden Dinge schon verändert, trifft der Lösungstausch nicht mehr:
+## Er zählt als Fehltausch (nach „verschlossen ↔ schwer“ wird die schwere Tür leicht, 0245).
+## Wird Bernd vor der Tür getauscht, redet die Tür noch nicht (0165 statt 0160).
+func _kammer3_tausch(t: Dictionary) -> Dictionary:
+	var l: String = t.get("loesung", "")
+	if l.is_empty():
+		return t
+	if l == "bernd" and "UI_W3_TAUSCH_TUER_BERND" in _tausch.get("fehl_paare", []):
+		return {"zeilen": ["W3_KAM3_MAX_0245"], "objekte": t.objekte}
+	for oid in t.objekte:
+		if oid in _tausch.get("fehl_objekte", []):
+			return {"zeilen": ["W3_TUER_MAX_0390"], "objekte": t.objekte}
+	if l == "bernd" and not "tuer" in _tausch.get("geloest", []):
+		var neu := t.duplicate()
+		neu.zeilen = ["W3_KAM3_NAR_0150", "W3_KAM3_MAX_0165"]
+		return neu
+	return t
+
 
 #region Rätsel 4: Das Sparschwein des Orakels #####################################################
 func sichtbar_orakel_oma_0150() -> Variant:
@@ -2030,7 +2072,11 @@ func _mutti_kammer() -> bool:
 
 
 ## Kammer 2 verlassen, nachdem der Laser quietscht: M.U.T.T.I. lobt, Max fragt doch.
+## Solange der Laser tödlich ist, sagt Max, warum nicht (R5-W3-16).
 func ausgang_ausgang_testkammer_3(_obj, _x) -> bool:
+	if _raum_id() == "testkammer_2" and not Zustand.geloest("R9c"):
+		await _sag("W3_KAM2_MAX_0030")
+		return true
 	if _raum_id() == "testkammer_2" and Zustand.geloest("R9c") and _einmal("W3_KAM2_VERLASSEN"):
 		await _szene(["W3_KAM2_MUT_0250", "W3_KAM2_MAX_0260", "W3_KAM2_MUT_0270"])
 		if _hat("gummihuhn"):
@@ -2039,7 +2085,13 @@ func ausgang_ausgang_testkammer_3(_obj, _x) -> bool:
 
 
 ## Kammer 3 verlassen: M.U.T.T.I. merkt, dass ihr Lautsprecher-Tausch mit dem Raum endet.
+## Vor der Lösung: eigene Zeile statt Ersatzzeile (R5-W3-16).
 func ausgang_ausgang_kern(_obj, _x) -> bool:
+	if _raum_id() == "testkammer_3" and not Zustand.geloest("R9d"):
+		var geloest: Array = _tausch.get("geloest", [])
+		await _sag("W3_KAM3_MAX_0345" if "bernd" in geloest else "W3_KAM3_MAX_0055" if "tuer" in geloest
+			else "W3_KAM3_MAX_0060")
+		return true
 	if _raum_id() == "testkammer_3" and Zustand.geloest("R9d") and _einmal("W3_KAM3_VERLASSEN"):
 		await _sag("W3_KAM3_MUT_0180")
 	return false

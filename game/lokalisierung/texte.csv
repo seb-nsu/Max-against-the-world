@@ -4526,6 +4526,7 @@ W3_STR_MAX_0325,"Er schneidet Lauchzwiebeln, immer in genau vier Stücke. Ich ha
 W3_STR_MAX_0330,"Die Telefonzelle klingelt wieder. Und ich hab das Gefühl, diesmal ist es für mich.",The phone box is ringing again. And I have a feeling this time it's for me.
 W3_STR_MAX_0335,"Es klingelt. Mit Jingle. So klingelt nur einer, und der will mir Milch verkaufen.","It's ringing. With a jingle. Only one caller rings like that, and he wants to sell me milk."
 W3_STR_MAX_0340,"Eine Stahlluke in der Mauer, einen Spalt offen. Dahinter liegt ein abgestürztes Schiff, und irgendwer wohnt da drin.","A steel hatch in the wall, open a crack. Behind it lies a crashed ship, and someone lives in there."
+W3_STR_MAX_0345,Der Spalt ist breit genug für meinen Arm. Für den Rest von mir braucht es eine Einladung.,The gap is wide enough for my arm. The rest of me needs an invitation.
 W3_STR_MAX_0350,"Pixel. Nass, beleidigt und trotzdem immer einen Schritt neben mir. Bei ihm ist das Zuneigung.","Pixel. Wet, offended and still never more than a step away. With him, that counts as affection."
 W3_STR_MAX_0360,Eine Seite im Telefonbuch mit Eselsohr. Irgendwer hat hier schon mal was nachgeschlagen.,A page in the phone book with a dog-ear. Somebody has looked something up here before.
 W3_NUD_VIE_0010,"Willkommen. Wir haben vier Plätze, vier Gerichte, vier Zutaten pro Gericht. Was darf es sein?","Welcome. We have four seats, four dishes, four ingredients per dish. What'll it be?"
@@ -4603,6 +4604,8 @@ W3_NUD_MOR_0720,"Oben, in der sauberen Stadt. Du findest sie nicht. Sie findet d
 W3_NUD_MAX_0600,Ich geh mal zum Detektiv.,I'll go and see the detective.
 W3_NUD_MOR_0610,"Antworte ihm nicht so, wie du denkst. Antworte so, wie die Leute hier es tun. Sieh dich um.",Don't answer him the way you think. Answer the way people here do. Look around.
 W3_NUD_MAX_0620,"Ein Typ in Strickjacke mit Pappschild sagt mir, ich soll unlogischer werden. Das krieg ich hin, glaub ich.",A guy in a cardigan with a cardboard sign tells me to be less logical. I can probably manage that.
+W3_NUD_MAX_0624,Dann geh ich mal in die Gasse.,Then I'll head for the alley.
+W3_NUD_MOR_0626,Ich bin vor dir da. Ich bin immer vor allen da.,I'll be there before you. I'm always there before everyone.
 W3_TEST_DEC_0010,Es regnet seit neunundzwanzig Jahren. Ich zähle mit. Jemand muss es ja tun.,It has been raining for twenty-nine years. I keep count. Somebody has to.
 W3_TEST_DEC_0020,"Deckert. Detektiv. Ich prüfe, wer hier Mensch ist und wer nur so tut. Maschinen antworten logisch. Menschen antworten.",Deckert. Detective. I check who's human here and who's only pretending. Machines answer logically. Humans just answer.
 W3_TEST_PIX_0030,Dann besteht Max den Test mühelos. Er hat in seinem Leben noch nie logisch geantwortet.,Then Max will pass the test with ease. He has never answered logically in his life.
@@ -4729,6 +4732,7 @@ W3_SIM_MAX_0040,"Pixel? … Richtig. Keine Katzen hier. Nur eine, und die ist Ku
 W3_SIM_MAX_0050,"Das ist das erste Mal seit drei Welten, dass keiner neben mir meckert. Und es ist … zu leise.","That's the first time in three worlds nobody's moaning next to me. And honestly, it's … too quiet."
 W3_SIM_MAX_0060,Mitten auf dem Gehweg steht ein Nachttisch mit Radiowecker.,There's a bedside table with a clock radio in the middle of the pavement.
 W3_SIM_MAX_0060_2,"Dahinter ein Büroturm und ein Haus, aus dem es nach Keksen riecht. Ich guck mir das mal alles an.","Behind it, an office tower and a house that smells of biscuits. I'll have a look at all of it."
+W3_SIM_MAX_0065,"Pixel ist bei Morphäus' Leuten. Hoffentlich haben die eine Heizung, sonst hör ich das noch wochenlang.","Pixel's with Morphaeus's people. I hope they've got a radiator, or I'll be hearing about it for weeks."
 W3_SIM_MAX_0110,"Dieselbe Wolke, dreimal. Jemand hat Kopieren gefunden und dann einfach nicht mehr aufgehört, Einfügen zu drücken.","The same cloud, three times. Someone found copy and then simply couldn't stop pressing paste."
 W3_SIM_MAX_0115,Ich zähle die Wolken nochmal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht.,I count the clouds again. Three. Still the same one. It hasn't even turned.
 W3_SIM_MAX_0120,"Ein Baum. Derselbe Baum. Noch mal derselbe Baum. Wer das gebaut hat, hatte genau ein Foto von einem Baum.",A tree. The same tree. The same tree again. Whoever built this had exactly one photo of a tree.
@@ -5106,6 +5110,7 @@ W3_BAS_PIX_0525,"Dein Körper liegt da und lächelt, und ich sitze auf dem Decke
 W3_BAS_PIX_0525_2,"Das ist Arbeit. Unbezahlte Arbeit. Ich erwähne es nur, damit es einmal erwähnt ist.",That is work. Unpaid work. I only mention it so that it has been mentioned once.
 W3_BAS_PIX_0530,"Er liegt da, lächelt und sabbert ein wenig. Ich habe ihn fotografiert.","He is lying there, smiling and drooling slightly. I took a photo of him."
 W3_BAS_PIX_0530_2,"Innerlich, natürlich. Für immer. Ich werde mir das Bild an schlechten Tagen ansehen.","Mentally, of course. For ever. I shall look at it on bad days."
+W3_BAS_PIX_0535,"Die Kapsel ist leer und noch warm. Ich könnte mich hineinlegen, aber dann glaubt er, ich hätte ihn vermisst.","The pod is empty and still warm. I could lie down in it, but then he'd think I missed him."
 W3_BAS_PIX_0540,"Schütteln. Mit beiden Pfoten. Er wird aufwachen und so tun, als wäre er von allein aufgewacht.",Shake. With both paws. He will wake up and pretend he woke up on his own.
 W3_BAS_PIX_0545,"Er liegt zu tief im Turm, da kommt mein Schütteln nicht hin.",He is lying too deep in the tower. My shaking does not reach that far.
 W3_BAS_PIX_0545_2,"Fünfzig Stockwerke. Ich schüttle gründlich, aber nicht durch Beton.","Fifty floors. I shake thoroughly, but not through concrete."
@@ -5455,6 +5460,7 @@ W3_KAM3_MUT_0130,…,…
 W3_KAM3_PIX_0140,"Sie schweigt, und ich rede aus demselben Lautsprecher immer noch. Ich hatte nie Zweifel, wer von uns länger durchhält.","She has gone quiet, and I am still talking from the same speaker. I never doubted which of us would last longer."
 W3_KAM3_NAR_0150,Bernd steigt auf und schwebt aus dem Spalt. Das Huhn plumpst zu Boden und quietscht.,Bernd rises and floats out of the gap. The chicken thumps to the floor and squeaks.
 W3_KAM3_MAX_0160,"Bernd schwebt weg. Das Huhn liegt am Boden und quietscht. Die Tür redet. Es ist das schönste Chaos, das ich je verursacht hab.",Bernd floats away. The chicken lies on the floor squeaking. The door is talking. It's the most beautiful chaos I've ever caused.
+W3_KAM3_MAX_0165,"Bernd schwebt weg, und das Huhn liegt quietschend am Boden. Jetzt fehlt nur noch, dass die Tür aufgeht.","Bernd floats off, and the chicken lies squeaking on the floor. Now all that's missing is the door opening."
 W3_KAM3_TUR_0170,Gehen Sie ruhig! Ich erzähle dem Lautsprecher inzwischen von Ihnen! Er kann ja nichts sagen! Endlich hört mal jemand zu!,"Off you go! I'll tell the speaker about you in the meantime! It can't say anything, after all! Finally someone listens!"
 W3_KAM3_MUT_0180,Du hast meine Tür zum Reden gebracht und mich zum Schweigen. Das stand so nicht im Test. Ich trage es trotzdem ein. Zu deinem Besten.,You made my door talk and me go silent. That wasn't in the test. I'm entering it anyway. For your own good.
 W3_KAM3_MAX_0190,Die Tür ist jetzt schwer. Sie klemmt erst recht. Und Bernd ist verschlossen.,The door is heavy now. It's jammed even worse. And Bernd is locked.
@@ -5464,6 +5470,7 @@ W3_KAM3_MAX_0210_2,"Die Tür bleibt zu, Bernd steht im Weg. Nur das Huhn ist gl�
 W3_KAM3_MAX_0220,"Bernd redet, und zwar über mich. Er ist enttäuscht. Der Lautsprecher ist schwer und kracht von der Wand.","Bernd is talking, about me. He's disappointed. The speaker is heavy and crashes off the wall."
 W3_KAM3_BER_0230,Du hast mich auf einen Schalter gestellt. Mich. Einen Begleiter. Ich war für Begleiten gebaut. Nicht für Schalten.,You put me on a switch. Me. A companion. I was built for accompanying. Not for switching.
 W3_KAM3_MAX_0240,Das Huhn ist verschlossen. Die Tür ist leicht und schwebt zehn Zentimeter über dem Boden. Zu. Bernd steht darunter.,The chicken is locked. The door is light and floating ten centimetres above the floor. Shut. Bernd is underneath it.
+W3_KAM3_MAX_0245,"Die Tür wird leicht und schwebt ein Stück hoch, das Huhn plumpst auf den Boden. Zu ist sie trotzdem, und Bernd steht immer noch davor.","The door turns light and floats up a bit, the chicken plops onto the floor. It's still shut, though, and Bernd is still in front of it."
 W3_KAM3_MAX_0250,"Zwei Tausche weg. Tür zu. Raus, rein, von vorn. Zumindest hab ich jetzt eine Liste, was nicht geht.","Two swaps gone. Door shut. Out, in, start again. At least now I have a list of what doesn't work."
 W3_KAM3_MUT_0260,"Zurücksetzen. Wie bei allen meinen Testpersonen. Du bist die erste, die beim dritten Mal lächelt. Das beunruhigt mich.",Resetting. As with all my test subjects. You're the first to smile on the third go. That worries me.
 W3_KAM3_MAX_0270,"Die Sandale an meinem Fuß zuckt. Ein dritter Tausch. Danke, Hermes. Du hast endlich mal was pünktlich geliefert.","The sandal on my foot twitches. A third swap. Thanks, Hermes. You finally delivered something on time."
@@ -5477,6 +5484,7 @@ W3_KAM3_MAX_0320,"Portalgerät auf die Tür. Wenn es ginge, wäre das die Abkür
 W3_KAM3_MAX_0330,"Eine Tür mit Schloss-Symbol. Kein Griff, keine Klinke, nicht mal ein Briefschlitz. Wer die gebaut hat, wollte keinen Besuch.","A door with a lock symbol. No handle, no latch, not even a letterbox. Whoever built it didn't want visitors."
 W3_KAM3_MAX_0335,Die Tür steht offen und erzählt dem Lautsprecher von mir. Er kann nicht weg. Sie genießt das.,The door is open and telling the speaker all about me. He can't get away. She's enjoying it.
 W3_KAM3_MAX_0340,"Zurück in Kammer zwei. Da wartet ein Laser, der quietscht.",Back to chamber two. There's a laser waiting that squeaks.
+W3_KAM3_MAX_0345,"Da komm ich nicht durch. Die Tür ist zu, und eine Klinke hat ihr keiner gegönnt.","I can't get through there. The door's shut, and nobody gave it a handle."
 W3_KERN_MUT_0010,Da bist du. Im Kern. Niemand kommt in den Kern. Ich habe keine Wachen.,There you are. In the core. Nobody gets into the core. I have no guards.
 W3_KERN_MUT_0010_2,Ich habe Türen und Logik. Du hast meine Türen zum Reden gebracht. Bleibt die Logik.,I have doors and logic. You made my doors talk. That leaves logic.
 W3_KERN_MAX_0020,"Eine Küchenmaschine. Riesig, kopfüber, mit Blümchenschürze. Sie hat ein Auge wie eine Ofenlampe.","A food mixer. Huge, upside down, in a flowery apron. It has an eye like an oven light."

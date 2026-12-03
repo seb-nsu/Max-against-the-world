@@ -69,7 +69,7 @@ unterstadt_strasse:
   props:
     telefonbuchseite: {rect: [476, 184, 18, 12], gehe: [500, 306]}
   ausgaenge:
-    widerstandsbasis: {rect: [605, 182, 95, 86], gehe: [652, 288]}
+    widerstandsbasis: {rect: [605, 182, 95, 86], gehe: [652, 288], gesperrt: W3_STR_MAX_0345}   # R5-W3-16
     apothekengasse: {rect: [905, 60, 95, 230], gehe: [957, 270]}
     laboreingang: {rect: [1050, 100, 222, 196], gehe: [1180, 306]}
 apothekengasse:

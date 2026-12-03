@@ -1124,6 +1124,10 @@ func figur_wechseln(mit_zeile := true) -> bool:
 	if not wechsel_moeglich() or in_szene > 0 or E.playing_queue:
 		if in_szene == 0 and not E.playing_queue:
 			Klang.geraeusch("fehler")  # Wechsel geht hier nicht
+			# Die Regeln dürfen sagen, warum (Welt 3: vor dem ersten Aufwachen, R5-W3-19)
+			var grund = regel_wert("wechsel_gesperrt")
+			if grund is String and not grund.is_empty():
+				sagen.call_deferred(grund.split("_")[2], grund)
 		return false
 	if regel_wert("wechsel_getrennt") == true:
 		regel("figur_wechseln")  # Raumwechsel zur anderen Figur, läuft für sich weiter

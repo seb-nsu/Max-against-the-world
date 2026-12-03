@@ -3992,6 +3992,7 @@ W3_BAS_PIX_0525,"Your body lies there smiling, and I sit on the lid keeping watc
 W3_BAS_PIX_0525_2,That is work. Unpaid work. I only mention it so that it has been mentioned once.
 W3_BAS_PIX_0530,"He is lying there, smiling and drooling slightly. I took a photo of him."
 W3_BAS_PIX_0530_2,"Mentally, of course. For ever. I shall look at it on bad days."
+W3_BAS_PIX_0535,"The pod is empty and still warm. I could lie down in it, but then he'd think I missed him."
 W3_BAS_PIX_0540,Shake. With both paws. He will wake up and pretend he woke up on his own.
 W3_BAS_PIX_0545,He is lying too deep in the tower. My shaking does not reach that far.
 W3_BAS_PIX_0545_2,"Fifty floors. I shake thoroughly, but not through concrete."
@@ -4432,11 +4433,13 @@ W3_KAM3_MAX_0080,"A wall speaker the size of a window. It says ""talkative"", an
 W3_KAM3_MAX_0085,It talks even when I'm not looking. I look so it doesn't feel lonely. That was a mistake.
 W3_KAM3_MAX_0120,The doors in this world apparently have a network. And I'm the topic.
 W3_KAM3_MAX_0160,Bernd floats away. The chicken lies on the floor squeaking. The door is talking. It's the most beautiful chaos I've ever caused.
+W3_KAM3_MAX_0165,"Bernd floats off, and the chicken lies squeaking on the floor. Now all that's missing is the door opening."
 W3_KAM3_MAX_0190,The door is heavy now. It's jammed even worse. And Bernd is locked.
 W3_KAM3_MAX_0210,The chicken is talking. It's going on about its plinth. The speaker is light and floating against the ceiling.
 W3_KAM3_MAX_0210_2,"The door stays shut, Bernd's in the way. Only the chicken is happy."
 W3_KAM3_MAX_0220,"Bernd is talking, about me. He's disappointed. The speaker is heavy and crashes off the wall."
 W3_KAM3_MAX_0240,The chicken is locked. The door is light and floating ten centimetres above the floor. Shut. Bernd is underneath it.
+W3_KAM3_MAX_0245,"The door turns light and floats up a bit, the chicken plops onto the floor. It's still shut, though, and Bernd is still in front of it."
 W3_KAM3_MAX_0250,"Two swaps gone. Door shut. Out, in, start again. At least now I have a list of what doesn't work."
 W3_KAM3_MAX_0270,"The sandal on my foot twitches. A third swap. Thanks, Hermes. You finally delivered something on time."
 W3_KAM3_MAX_0290,The rubber chicken lies on the floor. Heavy. It's taken over from a cube and isn't complaining.
@@ -4446,6 +4449,7 @@ W3_KAM3_MAX_0320,"Portal device on the door. If that worked, it would be the sho
 W3_KAM3_MAX_0330,"A door with a lock symbol. No handle, no latch, not even a letterbox. Whoever built it didn't want visitors."
 W3_KAM3_MAX_0335,The door is open and telling the speaker all about me. He can't get away. She's enjoying it.
 W3_KAM3_MAX_0340,Back to chamber two. There's a laser waiting that squeaks.
+W3_KAM3_MAX_0345,"I can't get through there. The door's shut, and nobody gave it a handle."
 W3_KAM3_MUT_0010,Chamber three. The last one. The door is locked. I am talkative. Both are my right.
 W3_KAM3_MUT_0090,I heard you talking. To the cube. To the cat. To yourself. None of the three answers. I do. For your own good.
 W3_KAM3_MUT_0130,…
@@ -4660,6 +4664,7 @@ W3_NUD_MAX_0550,What about the cat? Is he coming with me?
 W3_NUD_MAX_0580,How do you know all this?
 W3_NUD_MAX_0600,I'll go and see the detective.
 W3_NUD_MAX_0620,A guy in a cardigan with a cardboard sign tells me to be less logical. I can probably manage that.
+W3_NUD_MAX_0624,Then I'll head for the alley.
 W3_NUD_MAX_0630,And if four people come who each only want three noodles?
 W3_NUD_MAX_0670,And what can you order?
 W3_NUD_MAX_0690,Which ingredient is missing?
@@ -4680,6 +4685,7 @@ W3_NUD_MOR_0530,"Half the city is lying in pods, dreaming of a city cleaner than
 W3_NUD_MOR_0560,"There are no cats over there. Just one, and that one's scenery. The cat stays here. I'll take him to the others. He'll complain."
 W3_NUD_MOR_0590,"An old lady told me. She knows everything in advance. Except the lottery numbers. Those, she says, would be unsporting."
 W3_NUD_MOR_0610,Don't answer him the way you think. Answer the way people here do. Look around.
+W3_NUD_MOR_0626,I'll be there before you. I'm always there before everyone.
 W3_NUD_MOR_0720,"Up there, in the clean city. You won't find her. She finds you, usually with biscuits."
 W3_NUD_PIX_0060,"I like him. He has principles, wrong ones, but very firm ones."
 W3_NUD_PIX_0060_2,"I prefer that to someone with the right principles who keeps changing them. I am naming no names, Max."
@@ -4755,6 +4761,7 @@ W3_SIM_MAX_0040,"Pixel? … Right. No cats here. Just one, and that one's scener
 W3_SIM_MAX_0050,"That's the first time in three worlds nobody's moaning next to me. And honestly, it's … too quiet."
 W3_SIM_MAX_0060,There's a bedside table with a clock radio in the middle of the pavement.
 W3_SIM_MAX_0060_2,"Behind it, an office tower and a house that smells of biscuits. I'll have a look at all of it."
+W3_SIM_MAX_0065,"Pixel's with Morphaeus's people. I hope they've got a radiator, or I'll be hearing about it for weeks."
 W3_SIM_MAX_0110,"The same cloud, three times. Someone found copy and then simply couldn't stop pressing paste."
 W3_SIM_MAX_0115,I count the clouds again. Three. Still the same one. It hasn't even turned.
 W3_SIM_MAX_0120,A tree. The same tree. The same tree again. Whoever built this had exactly one photo of a tree.
@@ -4848,6 +4855,7 @@ W3_STR_MAX_0325,"He cuts spring onions, always into exactly four pieces. I count
 W3_STR_MAX_0330,The phone box is ringing again. And I have a feeling this time it's for me.
 W3_STR_MAX_0335,"It's ringing. With a jingle. Only one caller rings like that, and he wants to sell me milk."
 W3_STR_MAX_0340,"A steel hatch in the wall, open a crack. Behind it lies a crashed ship, and someone lives in there."
+W3_STR_MAX_0345,The gap is wide enough for my arm. The rest of me needs an invitation.
 W3_STR_MAX_0350,"Pixel. Wet, offended and still never more than a step away. With him, that counts as affection."
 W3_STR_MAX_0360,A page in the phone book with a dog-ear. Somebody has looked something up here before.
 W3_STR_MUS_0170,Keep your money. Just stand here a moment. Nobody's done that down here in weeks.
