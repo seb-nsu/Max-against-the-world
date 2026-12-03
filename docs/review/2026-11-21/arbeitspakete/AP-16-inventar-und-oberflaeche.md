@@ -59,6 +59,11 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
   auch. Das Pixel-Feld bleibt links stehen, ein neuer Gegenstand holt den Ausschnitt ans Ende.
   Beleg: `prio1/ap16_leiste_blaettern.png` (22 Gegenstände, oben Ende, unten Anfang).
 
+- **Gesprächsmenü (R5-P-09, R5-P-13, R5-W2-07):** `dialog_menu_custom.gd` überschreibt `_create_options`: erst
+  leeren, dann füllen, Höhe und Lage erst nach dem Legen der Zeilen (kein fester 0,1-s-Wartewert mehr),
+  Feldhöhe mit Rändern (letzte Zeile ganz zu sehen), jedes Menü beginnt oben.
+  Beleg: `prio1/ap16_gespraechsmenue.png` (fünf, eine, drei Optionen).
+
 Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
 
