@@ -26,6 +26,10 @@ AP-14 bis 9 $“.** AP-07: Meldung bei 105 Credits. Gemini: 9 $ gesamt für AP-0
 **Freigabe (Sebastian, 3.12. 10:27, wörtlich): „Freigabe Meshy Welt 4, Finale und Leonidas bis 250 Credits“.**
 Gilt für die Zeilen 20 bis 24. Meldung bei 175 Credits.
 
+**Freigabe (Sebastian, 3.12. 13:26, wörtlich): „Freigabe Gemini-API Finale-Bilder bis 10 $“.** Für die
+Finale-Bilder (rund 56, Prompts in PR #56, zuerst PF-F06 Oma, PF-F07 Mutter, PF-F14 Zeldina Finale für Zeile 23).
+Getrennt von den 9 $ für AP-08 bis AP-14. Meldung bei 7 $.
+
 Stückpreise: Meshy-Clip auf vorhandenes Rig 3 Credits, Bewegung nach Text 13 Credits, neues Rig etwa 20
 Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 
