@@ -5,3 +5,13 @@ extends CQGegenstand
 
 const Data := preload('inventory_item_pixel_feld_state.gd')
 var state: Data = load("res://game/inventory_items/pixel_feld/inventory_item_pixel_feld.tres")
+
+
+## GD-P-07 (Sebastian, 03.12.2026): Ansehen des Pixel-Felds in der Leiste sagt dasselbe wie Ansehen
+## von Pixel im Raum (keine Ersatzzeile).
+func _ansehen() -> void:
+	var pixel: Node = C.get_character("Pixel")
+	if pixel is CQFigur and not (pixel as CQFigur).bauplan().get("ansehen", []).is_empty():
+		await (pixel as CQFigur)._on_right_click()
+		return
+	await super()

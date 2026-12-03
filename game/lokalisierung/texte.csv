@@ -1215,6 +1215,7 @@ P0_DACH_MAX_0400,"Der Zapp-O-Mat ist aus. Solange Pixel auf dem Kabel liegt, tra
 P0_DACH_MAX_0405,"Der Bildschirm ist schwarz, und ich sehe mein Spiegelbild. Es hat auch keinen Empfang.",The screen is black and I can see my reflection. It hasn't got a signal either.
 P0_DACH_MAX_0410,"Er ist an, aber er zeigt nichts. Es sieht aus, als hätte ein Ladebildschirm irgendwann einfach aufgegeben.","It's on, but it isn't showing anything. Looks like a loading screen that simply gave up at some point."
 P0_DACH_MAX_0415,"Ohne Antenne gibt's nur Schnee. Opa sagt was von „Modell Kleiderbügel“. Ich hoffe sehr, das war bildlich gemeint.","Without an aerial there's only snow. Grandpa says something about ""model coat hanger"". I really hope he meant that figuratively."
+P0_DACH_MAX_0418,"Antenne drauf, Bild da. Ein Fortschritt. Leider läuft gerade nichts, wofür sich das Aufstehen gelohnt hätte.","Antenna on, picture's there. Progress. Sadly, nothing on is worth having got up for."
 P0_DACH_PIX_0420,"Das nennt man Schnee, junger Mann. Früher, als das Fernsehen noch Anstand hatte, war nachts irgendwann Sendeschluss.","That is called snow, young man. In the old days, when television still had manners, the programmes ended at some point in the night."
 P0_DACH_PIX_0420_2,"Dann kam das Rauschen, und anständige Leute gingen schlafen. Ich habe stattdessen zugesehen. Stundenlang.","Then came the hiss, and decent people went to bed. I watched it instead. For hours."
 P0_DACH_MAX_0430,Moment. Das Programm war einfach … vorbei? Und dann kam nichts mehr? Mit Absicht?,Wait. The programmes just … ended? And then there was nothing? On purpose?
@@ -1232,12 +1233,16 @@ P0_DACH_MAX_0620,"Ein Kalender, und ein Tag ist dick rot eingekreist. Entweder e
 P0_DACH_MAX_0630,"Und daneben, ganz klein mit Bleistift: „K3 – Schwurbelstein“.","And next to it, very small, in pencil: ""Ch3 – Waffleton""."
 P0_DACH_MAX_0670,Kanal 3. Da wären wir.,Channel 3. Here we go.
 P0_DACH_MAX_0680,"Kanal 4. Bunte Streifen und ein Pfeifton. Das Langweiligste, was ich heute gesehen hab. Und ich hab Opas Zeitung gesehen.",Channel 4. Coloured stripes and a whistling tone. The most boring thing I've seen today. And I've seen Grandpa's newspaper.
+P0_DACH_MAX_0692,"Ein großer Drehknopf am Zapp-O-Mat. Solange der Kasten nichts zeigt, ist er nur Deko mit Rillen.","A big dial on the Zapp-O-Mat. As long as the box shows nothing, it's just decoration with grooves."
+P0_DACH_MAX_0694,"Der Kanalknopf. Jetzt, wo Bild da ist, könnte ich was einstellen.","The channel dial. Now that there's a picture, I could tune it."
+P0_DACH_MAX_0694_2,"Ich könnte durch alle Kanäle drehen. Oder ich finde raus, welcher gemeint ist.",I could go through every channel. Or I could find out which one is meant.
 P0_DACH_OPA_0690,"Halt! Halt, halt! Erst die Tasche!","Stop! Stop, stop! The bag first!"
 P0_DACH_OPA_0810,"Meine Reisetasche. Notizbuch und Thunfisch reisen immer mit, das ist das Pflichtfach. Alles andere entscheidest du.","My travel bag. The notebook and the tuna always travel with you, that's the mandatory pocket. Everything else is up to you."
 P0_DACH_PIX_0820,"Der Thunfisch ist die erste vernünftige Entscheidung, die heute in diesem Haus getroffen wurde.",The tuna is the first sensible decision anyone has made in this house today.
 P0_DACH_OPA_0830,"Und das hier liest du erst, wenn du drüben bist. Versprochen?",And you don't read this until you're over there. Promise?
 P0_DACH_MAX_0840,"Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Spoiler, den es gibt.","A note I'm not allowed to read. Grandpa, that's the meanest spoiler there is."
 P0_DACH_MAX_0842,Ich halte ihn gegen das Licht. Opa ruft: „Ich seh das!“ Er sieht es nicht.,"I hold it up to the light. Grandpa shouts: ""I can see that!"" He can't."
+P0_DACH_MAX_0846,"Opa. Er strahlt, als hätte er gerade das Rad erfunden. Daneben liegt schon der Bauplan für ein eckiges.",Grandpa. He's beaming as if he'd just invented the wheel. Next to him lies the blueprint for a square one.
 P0_DACH_OPA_0845,Drüben vergeht die Zeit anders als hier. Hier vergeht sie normal. Also beeil dich trotzdem.,Time passes differently over there. Here it passes normally. So hurry up anyway.
 P0_DACH_PIX_0850,"Ich möchte zu Protokoll geben, dass ich Reisen hasse.",I would like it on record that I hate travelling.
 P0_DACH_PIX_0850_2,"Zeitreisen hasse ich noch mehr, weil man danach nie weiß, wann es Frühstück gibt.","I hate time travel even more, because afterwards one never knows when breakfast is."
@@ -1247,6 +1252,7 @@ P0_DACH_MAX_0870,"Moment, hab ich jetzt eigentlich zugestimmt? Ich glaub nicht, 
 P0_DACH_PIX_0880,Miiiaaau!,Miiiaaaow!
 P0_DACH_MAX_0910,"Ein ausgestopfter Fisch, und auf dem Schild darunter steht „Testpilot“. Ich will die Geschichte dazu gar nicht hören.","A stuffed fish, and the sign underneath says ""Test pilot"". I really don't want to hear the story behind that."
 P0_DACH_MAX_0915,"Er trägt einen winzigen Schnorchel. Opa hat wirklich an alles gedacht, bloß nicht daran, was der Fisch davon hält.","It's wearing a tiny snorkel. Grandpa really did think of everything, except what the fish thought about it."
+P0_DACH_MAX_0918,"Eine Kiste voller Fernbedienungen. Opa wirft keine weg, auch wenn das Gerät dazu längst beim Sperrmüll ist.","A box full of remotes. Grandpa never throws one away, even when the device went to the tip years ago."
 P0_DACH_PIX_0920,Siebzehn Fernbedienungen liegen in dieser Kiste. Siebzehn.,There are seventeen remotes in this box. Seventeen.
 P0_DACH_PIX_0920_2,"Und wie es das Schicksal so will, ist die eine, die man braucht, nie darunter.","And as fate would have it, the one you need is never among them."
 P0_DACH_PIX_0925,"Ich habe nachgezählt, es sind immer noch siebzehn. Eine fehlt, und ich weiß sehr genau, welche.","I have counted again, and there are still seventeen. One is missing, and I know very well which."
@@ -1255,10 +1261,12 @@ P0_DACH_MAX_0930,"Ein Poster mit einer Pyramide und eins mit einer Neonstadt. En
 P0_DACH_MAX_0935,Am Rand hat Opa notiert: „Sonnencreme. Thunfisch. Max?“ Ich stehe also auf einer Packliste. Mit Fragezeichen.,"Grandpa's written in the margin: ""Sunscreen. Tuna. Max?"" So I'm on a packing list. With a question mark."
 P0_DACH_MAX_0940,Ein Toaster mit Propeller. Opa wollte das Frühstück ans Bett fliegen lassen. Es ist nie angekommen.,A toaster with a propeller. Grandpa wanted to fly breakfast to bed. It never arrived.
 P0_DACH_MAX_0942,"Am Propeller klebt noch ein Krümel. Der Toaster hat den Flug überlebt, der Toast leider nicht.","There's still a crumb stuck to the propeller. The toaster survived the flight. The toast, sadly, did not."
+P0_DACH_MAX_0943,"Opas Staubsauger-Prototyp. Er sieht aus, als würde er lieber Möbel einsaugen als Staub.",Grandpa's vacuum prototype. It looks like it would rather suck up furniture than dust.
 P0_DACH_PIX_0945,"Das ist der Staubsauger deines Großvaters. Er hat einmal mein Ohr angesaugt, ohne Vorwarnung und ohne sich danach zu entschuldigen.","That is your grandfather's vacuum cleaner. It once sucked up my ear, without warning and without apologising afterwards."
 P0_DACH_PIX_0945_2,"Seitdem gilt zwischen uns eine klare Abmachung: Er bleibt aus, und ich bleibe weg.","Since then there has been a clear agreement between us: it stays off, and I stay away."
 P0_DACH_PIX_0946,Er hat geblinzelt. Mit dem Schalter. Ich habe es genau gesehen.,It blinked. With its switch. I saw it quite clearly.
 P0_DACH_PIX_0946_2,"Wir werden darüber nicht weiter sprechen, und du wirst ihn auch nicht anfassen.","We shall not discuss this further, and you will not touch it either."
+P0_DACH_MAX_0948,"Opas Kochbuch. Fast jede Seite hat einen Fettfleck, eine hat ein Eselsohr.","Grandpa's cookbook. Nearly every page has a grease stain, one has a dog-ear."
 P0_DACH_PIX_0950,"Ein Eselsohr auf einer Seite voller Fettflecken. Ein Kater merkt sich so etwas, weil es meistens mit Sahne zu tun hat.","A dog-ear on a page full of grease stains. A cat remembers such things, because they usually involve cream."
 P0_DACH_PIX_0950_2,"Dein Großvater merkt es sich offenbar nicht, sonst bräuchte er kein Eselsohr.","Your grandfather evidently does not remember, or he would not need a dog-ear."
 P0_DACH_PIX_0955,"Neben dem Rezept stehen ein Datum und ein Herz, mit Bleistift gemalt.","Next to the recipe there is a date and a heart, drawn in pencil."

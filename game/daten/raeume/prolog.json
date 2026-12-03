@@ -1243,7 +1243,35 @@
       395,
       257
      ],
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "P0_DACH_MAX_0692",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0692"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "P2"
+        }
+       ]
+      },
+      {
+       "zeile": "P0_DACH_MAX_0694",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0694",
+        "P0_DACH_MAX_0694_2"
+       ],
+       "bedingung": [
+        {
+         "art": "nach",
+         "raetsel": "P2"
+        }
+       ]
+      }
+     ],
      "benutzen": [
       {
        "zeile": "P0_DACH_MAX_0670",
@@ -1594,6 +1622,19 @@
      ],
      "ansehen": [
       {
+       "zeile": "P0_DACH_MAX_0918",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0918"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "P1"
+        }
+       ]
+      },
+      {
        "zeile": "P0_DACH_PIX_0920",
        "sprecher": "PIX",
        "blasen": [
@@ -1764,6 +1805,19 @@
      ],
      "ansehen": [
       {
+       "zeile": "P0_DACH_MAX_0943",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0943"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "P1"
+        }
+       ]
+      },
+      {
        "zeile": "P0_DACH_PIX_0945",
        "sprecher": "PIX",
        "blasen": [
@@ -1826,6 +1880,19 @@
       256
      ],
      "ansehen": [
+      {
+       "zeile": "P0_DACH_MAX_0948",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0948"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "P1"
+        }
+       ]
+      },
       {
        "zeile": "P0_DACH_PIX_0950",
        "sprecher": "PIX",
@@ -2233,6 +2300,10 @@
         {
          "art": "nach",
          "raetsel": "P1"
+        },
+        {
+         "art": "vor",
+         "raetsel": "P2"
         }
        ]
       },
@@ -2246,9 +2317,26 @@
         {
          "art": "nach",
          "raetsel": "P1"
+        },
+        {
+         "art": "vor",
+         "raetsel": "P2"
         }
        ],
        "mal": 2
+      },
+      {
+       "zeile": "P0_DACH_MAX_0418",
+       "sprecher": "MAX",
+       "blasen": [
+        "P0_DACH_MAX_0418"
+       ],
+       "bedingung": [
+        {
+         "art": "nach",
+         "raetsel": "P2"
+        }
+       ]
       }
      ],
      "nehmen": null,
@@ -2642,7 +2730,16 @@
     "dachboden"
    ],
    "tier": false,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "P0_DACH_MAX_0846",
+     "sprecher": "MAX",
+     "blasen": [
+      "P0_DACH_MAX_0846"
+     ],
+     "raum": "dachboden"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [],
    "gegenstand_auf": [

@@ -404,6 +404,7 @@ P0_DACH_MAX_0400,"The Zap-O-Matic is off. As long as Pixel's lying on the cable,
 P0_DACH_MAX_0405,The screen is black and I can see my reflection. It hasn't got a signal either.
 P0_DACH_MAX_0410,"It's on, but it isn't showing anything. Looks like a loading screen that simply gave up at some point."
 P0_DACH_MAX_0415,"Without an aerial there's only snow. Grandpa says something about ""model coat hanger"". I really hope he meant that figuratively."
+P0_DACH_MAX_0418,"Antenna on, picture's there. Progress. Sadly, nothing on is worth having got up for."
 P0_DACH_MAX_0430,Wait. The programmes just … ended? And then there was nothing? On purpose?
 P0_DACH_MAX_0450,"Grandpa's wardrobe. Three cardigans, all brown, and every pocket has tools in it."
 P0_DACH_MAX_0455,"Right at the back there's a fourth one, a green one. He only wears it on special occasions, and so far there hasn't been one."
@@ -414,8 +415,12 @@ P0_DACH_MAX_0620,"A calendar, and one day is circled in thick red. Either a birt
 P0_DACH_MAX_0630,"And next to it, very small, in pencil: ""Ch3 – Waffleton""."
 P0_DACH_MAX_0670,Channel 3. Here we go.
 P0_DACH_MAX_0680,Channel 4. Coloured stripes and a whistling tone. The most boring thing I've seen today. And I've seen Grandpa's newspaper.
+P0_DACH_MAX_0692,"A big dial on the Zapp-O-Mat. As long as the box shows nothing, it's just decoration with grooves."
+P0_DACH_MAX_0694,"The channel dial. Now that there's a picture, I could tune it."
+P0_DACH_MAX_0694_2,I could go through every channel. Or I could find out which one is meant.
 P0_DACH_MAX_0840,"A note I'm not allowed to read. Grandpa, that's the meanest spoiler there is."
 P0_DACH_MAX_0842,"I hold it up to the light. Grandpa shouts: ""I can see that!"" He can't."
+P0_DACH_MAX_0846,"Grandpa. He's beaming as if he'd just invented the wheel. Next to him lies the blueprint for a square one."
 P0_DACH_MAX_0870,"Wait, did I actually agree to this? I don't think I agreed to this –"
 P0_DACH_MAX_0910,"A stuffed fish, and the sign underneath says ""Test pilot"". I really don't want to hear the story behind that."
 P0_DACH_MAX_0915,"It's wearing a tiny snorkel. Grandpa really did think of everything, except what the fish thought about it."
@@ -568,14 +573,17 @@ P0_DACH_PIX_0850,I would like it on record that I hate travelling.
 P0_DACH_PIX_0850_2,"I hate time travel even more, because afterwards one never knows when breakfast is."
 P0_DACH_PIX_0850_3,"And television travel, I believe, I shall hate most of all. I simply have not done any yet."
 P0_DACH_PIX_0880,Miiiaaaow!
+P0_DACH_MAX_0918,"A box full of remotes. Grandpa never throws one away, even when the device went to the tip years ago."
 P0_DACH_PIX_0920,There are seventeen remotes in this box. Seventeen.
 P0_DACH_PIX_0920_2,"And as fate would have it, the one you need is never among them."
 P0_DACH_PIX_0925,"I have counted again, and there are still seventeen. One is missing, and I know very well which."
 P0_DACH_PIX_0925_2,"I am simply not saying, because so far nobody has asked me politely."
+P0_DACH_MAX_0943,"Grandpa's vacuum prototype. It looks like it would rather suck up furniture than dust."
 P0_DACH_PIX_0945,"That is your grandfather's vacuum cleaner. It once sucked up my ear, without warning and without apologising afterwards."
 P0_DACH_PIX_0945_2,"Since then there has been a clear agreement between us: it stays off, and I stay away."
 P0_DACH_PIX_0946,It blinked. With its switch. I saw it quite clearly.
 P0_DACH_PIX_0946_2,"We shall not discuss this further, and you will not touch it either."
+P0_DACH_MAX_0948,"Grandpa's cookbook. Nearly every page has a grease stain, one has a dog-ear."
 P0_DACH_PIX_0950,"A dog-ear on a page full of grease stains. A cat remembers such things, because they usually involve cream."
 P0_DACH_PIX_0950_2,"Your grandfather evidently does not remember, or he would not need a dog-ear."
 P0_DACH_PIX_0955,"Next to the recipe there is a date and a heart, drawn in pencil."

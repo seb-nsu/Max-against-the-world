@@ -194,6 +194,10 @@ func _durchlauf() -> void:
 	await _benutze("Thunfischdose", pixel, "P0_DACH_MAX_0270")
 	await _benutze("Drahtkleiderbuegel", pixel, "P0_DACH_MAX_1110")
 	await _ansehen(_raum().get_prop("ZappOMat"), "P0_DACH_MAX_0400")
+	# GD-P-07: Ansehen-Zeilen vor P1 und für Opa, Drehknopf vor P2
+	await _ansehen(_hotspot("KisteMitFernbedienungen"), "P0_DACH_MAX_0918")
+	await _ansehen(_hotspot("Drehknopf"), "P0_DACH_MAX_0692")
+	await _ansehen(_c().get_character("Opa"), "P0_DACH_MAX_0846")
 	await _hotspot("Drehknopf").on_click()
 	_pruefe(_gesagt("P0_DACH_OPA_1140"), "Drehknopf vor P2: Opa 1140")
 

@@ -218,8 +218,9 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | --- | --- | --- | --- |
 | P0\_DACH\_MAX\_0400 | Max | Der Zapp-O-Mat ist aus. Solange Pixel auf dem Kabel liegt, traut sich Opa nicht, ihn einzuschalten. | Ansehen: Zapp-O-Mat; vor P1 |
 | P0\_DACH\_MAX\_0405 | Max | Der Bildschirm ist schwarz, und ich sehe mein Spiegelbild. Es hat auch keinen Empfang. | Ansehen: Zapp-O-Mat, zweites Mal; vor P1 |
-| P0\_DACH\_MAX\_0410 | Max | Er ist an, aber er zeigt nichts. Es sieht aus, als hätte ein Ladebildschirm irgendwann einfach aufgegeben. | Ansehen: Zapp-O-Mat (rauschend); nach P1 |
-| P0\_DACH\_MAX\_0415 | Max | Ohne Antenne gibt's nur Schnee. Opa sagt was von „Modell Kleiderbügel“. Ich hoffe sehr, das war bildlich gemeint. | Ansehen: Zapp-O-Mat (rauschend), zweites Mal; nach P1 |
+| P0\_DACH\_MAX\_0410 | Max | Er ist an, aber er zeigt nichts. Es sieht aus, als hätte ein Ladebildschirm irgendwann einfach aufgegeben. | Ansehen: Zapp-O-Mat (rauschend); nach P1, vor P2 |
+| P0\_DACH\_MAX\_0415 | Max | Ohne Antenne gibt's nur Schnee. Opa sagt was von „Modell Kleiderbügel“. Ich hoffe sehr, das war bildlich gemeint. | Ansehen: Zapp-O-Mat (rauschend), zweites Mal; nach P1, vor P2 |
+| P0\_DACH\_MAX\_0418 | Max | Antenne drauf, Bild da. Ein Fortschritt. Leider läuft gerade nichts, wofür sich das Aufstehen gelohnt hätte. | Ansehen: Zapp-O-Mat; nach P2 |
 | P0\_DACH\_PIX\_0420 | Pixel | Das nennt man Schnee, junger Mann. Früher, als das Fernsehen noch Anstand hatte, war nachts irgendwann Sendeschluss. // Dann kam das Rauschen, und anständige Leute gingen schlafen. Ich habe stattdessen zugesehen. Stundenlang. |  |
 | P0\_DACH\_MAX\_0430 | Max | Moment. Das Programm war einfach … vorbei? Und dann kam nichts mehr? Mit Absicht? |  |
 | P0\_DACH\_OPA\_0440 | Opa | Die Antenne fehlt! Mein Empfangsorgan, Modell Kleiderbügel. Ich hab sie verliehen. Oder irgendwo eingebaut. Eins von beiden. |  |
@@ -242,6 +243,8 @@ Opas Ausrede zum roten Kreis (1362 bis 1366) steht als Option im Gesprächsbaum,
 | P0\_DACH\_MAX\_0630 | Max | Und daneben, ganz klein mit Bleistift: „K3 – Schwurbelstein“. | nach 0620; öffnet die Nahansicht Kalender, Max kennt ab jetzt die Nummer |
 | P0\_DACH\_MAX\_0670 | Max | Kanal 3. Da wären wir. | Benutzen: Drehknopf; nach P2 und nach 0630, löst P3 |
 | P0\_DACH\_MAX\_0680 | Max | Kanal 4. Bunte Streifen und ein Pfeifton. Das Langweiligste, was ich heute gesehen hab. Und ich hab Opas Zeitung gesehen. | Benutzen: Drehknopf nach P2, bevor Max die Nummer kennt (Testbild Kanal 4) |
+| P0\_DACH\_MAX\_0692 | Max | Ein großer Drehknopf am Zapp-O-Mat. Solange der Kasten nichts zeigt, ist er nur Deko mit Rillen. | Ansehen: Drehknopf; vor P2 |
+| P0\_DACH\_MAX\_0694 | Max | Der Kanalknopf. Jetzt, wo Bild da ist, könnte ich was einstellen. // Ich könnte durch alle Kanäle drehen. Oder ich finde raus, welcher gemeint ist. | Ansehen: Drehknopf; nach P2 |
 | P0\_DACH\_OPA\_0690 | Opa | Halt! Halt, halt! Erst die Tasche! | Bildschirm zeigt den Wirbel |
 
 ## 6. Die Reisetasche
@@ -255,6 +258,7 @@ Kurze Szene, führt die Reisetasche ein. Im Prolog gibt es nur das Pflichtfach; 
 | P0\_DACH\_OPA\_0830 | Opa | Und das hier liest du erst, wenn du drüben bist. Versprochen? | steckt einen Zettel ein |
 | P0\_DACH\_MAX\_0840 | Max | Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Spoiler, den es gibt. | Ansehen: Opas Zettel |
 | P0\_DACH\_MAX\_0842 | Max | Ich halte ihn gegen das Licht. Opa ruft: „Ich seh das!“ Er sieht es nicht. | Ansehen: Opas Zettel, zweites Mal |
+| P0\_DACH\_MAX\_0846 | Max | Opa. Er strahlt, als hätte er gerade das Rad erfunden. Daneben liegt schon der Bauplan für ein eckiges. | Ansehen: Opa |
 | P0\_DACH\_OPA\_0845 | Opa | Drüben vergeht die Zeit anders als hier. Hier vergeht sie normal. Also beeil dich trotzdem. | ernst, dann grinst er |
 | P0\_DACH\_PIX\_0850 | Pixel | Ich möchte zu Protokoll geben, dass ich Reisen hasse. // Zeitreisen hasse ich noch mehr, weil man danach nie weiß, wann es Frühstück gibt. // Und Fernsehreisen hasse ich, glaube ich, am allermeisten. Ich habe nur noch keine gemacht. |  |
 | P0\_DACH\_OPA\_0860 | Opa | Viel Glück! Und bring das Ei heil zurück! Und lies den Zettel erst drüben, hörst du? | Max berührt den Bildschirm |
@@ -267,14 +271,17 @@ Kurze Szene, führt die Reisetasche ein. Im Prolog gibt es nur das Pflichtfach; 
 | --- | --- | --- | --- |
 | P0\_DACH\_MAX\_0910 | Max | Ein ausgestopfter Fisch, und auf dem Schild darunter steht „Testpilot“. Ich will die Geschichte dazu gar nicht hören. | Ansehen: Ausgestopfter Fisch |
 | P0\_DACH\_MAX\_0915 | Max | Er trägt einen winzigen Schnorchel. Opa hat wirklich an alles gedacht, bloß nicht daran, was der Fisch davon hält. | Ansehen: Ausgestopfter Fisch, zweites Mal |
+| P0\_DACH\_MAX\_0918 | Max | Eine Kiste voller Fernbedienungen. Opa wirft keine weg, auch wenn das Gerät dazu längst beim Sperrmüll ist. | Ansehen: Kiste mit Fernbedienungen; vor P1 |
 | P0\_DACH\_PIX\_0920 | Pixel | Siebzehn Fernbedienungen liegen in dieser Kiste. Siebzehn. // Und wie es das Schicksal so will, ist die eine, die man braucht, nie darunter. | Ansehen: Kiste mit Fernbedienungen; nach P1 |
 | P0\_DACH\_PIX\_0925 | Pixel | Ich habe nachgezählt, es sind immer noch siebzehn. Eine fehlt, und ich weiß sehr genau, welche. // Ich sage es nur nicht, weil mich bisher niemand höflich danach gefragt hat. | Ansehen: Kiste mit Fernbedienungen, zweites Mal; nach P1 |
 | P0\_DACH\_MAX\_0930 | Max | Ein Poster mit einer Pyramide und eins mit einer Neonstadt. Entweder hat Opa einen sehr breiten Geschmack, oder er hat Reisepläne. | Ansehen: Poster |
 | P0\_DACH\_MAX\_0935 | Max | Am Rand hat Opa notiert: „Sonnencreme. Thunfisch. Max?“ Ich stehe also auf einer Packliste. Mit Fragezeichen. | Ansehen: Poster, zweites Mal |
 | P0\_DACH\_MAX\_0940 | Max | Ein Toaster mit Propeller. Opa wollte das Frühstück ans Bett fliegen lassen. Es ist nie angekommen. | Ansehen: Toaster |
 | P0\_DACH\_MAX\_0942 | Max | Am Propeller klebt noch ein Krümel. Der Toaster hat den Flug überlebt, der Toast leider nicht. | Ansehen: Toaster, zweites Mal |
+| P0\_DACH\_MAX\_0943 | Max | Opas Staubsauger-Prototyp. Er sieht aus, als würde er lieber Möbel einsaugen als Staub. | Ansehen: Opas Staubsauger-Prototyp; vor P1 |
 | P0\_DACH\_PIX\_0945 | Pixel | Das ist der Staubsauger deines Großvaters. Er hat einmal mein Ohr angesaugt, ohne Vorwarnung und ohne sich danach zu entschuldigen. // Seitdem gilt zwischen uns eine klare Abmachung: Er bleibt aus, und ich bleibe weg. | Ansehen: Opas Staubsauger-Prototyp; nach P1 |
 | P0\_DACH\_PIX\_0946 | Pixel | Er hat geblinzelt. Mit dem Schalter. Ich habe es genau gesehen. // Wir werden darüber nicht weiter sprechen, und du wirst ihn auch nicht anfassen. | Ansehen: Opas Staubsauger-Prototyp, zweites Mal; nach P1 |
+| P0\_DACH\_MAX\_0948 | Max | Opas Kochbuch. Fast jede Seite hat einen Fettfleck, eine hat ein Eselsohr. | Ansehen: Kochbuch; vor P1 |
 | P0\_DACH\_PIX\_0950 | Pixel | Ein Eselsohr auf einer Seite voller Fettflecken. Ein Kater merkt sich so etwas, weil es meistens mit Sahne zu tun hat. // Dein Großvater merkt es sich offenbar nicht, sonst bräuchte er kein Eselsohr. | Ansehen: Kochbuch; nach P1 |
 | P0\_DACH\_PIX\_0955 | Pixel | Neben dem Rezept stehen ein Datum und ein Herz, mit Bleistift gemalt. // Und darunter, sehr klein und sehr zittrig: „Nicht wieder vergessen.“ Ich finde das rührend. Und verdächtig. | Ansehen: Kochbuch, zweites Mal; nach P1 |
 | P0\_DACH\_MAX\_0960 | Max | Eine Platte: „Schlager für Erfinder, Folge 3“. Das heißt, irgendwo gibt es noch zwei, die schlimmer sind. | Ansehen: Plattenspieler |
