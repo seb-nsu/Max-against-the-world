@@ -466,7 +466,7 @@ luftschloss:
     start: [210, 270]
     von_dorfplatz: [210, 270]
   figuren:
-    maklerin: [965, 262]
+    maklerin: [900, 262]           # vor der Kritzelei: die findet Pixel erst, wo sie stand (R5-W1-24)
     zeldina: [1010, 268]
   alias:
     kritzelei_neben_dem_torbogen: kritzelei
