@@ -9,6 +9,8 @@ weitere_schalter:             # Hilfsschalter und -werte ohne eigenes Rätsel (0
   - P0_DRAHTKLEIDERBUEGEL     # Wert: gerade oder antenne
   - P0_DOSE_OFFEN             # Max hat die Thunfischdose geöffnet (0280); Pixel wacht erst auf, wenn er sie ihm hinhält
   - P0_PIXEL_GEWECKT          # Pixel hat an der offenen Dose gerochen und sie abgelehnt (0285–0366); er will Porzellan
+  - P0_AUFTRAG_2             # Opas Auftrag Teil 2 gespielt (0070–0130, nach P1; Szene geteilt, AP-09)
+  - P0_AUFTRAG_3             # Opas Auftrag Teil 3 gespielt (0140–0155, beim Ansprechen nach Teil 2)
   - P0_TASSE_GEFUELLT         # Thunfisch ist in Opas Teetasse (0072)
   - P0_NAPF_STUFE             # Wert: Hinweisstufe für den zweiten Teil von P1 (Opa, 1520–1528)
   - P0_NAPF_ZEIT              # Wert: Spielzeit beim letzten Stufenwechsel

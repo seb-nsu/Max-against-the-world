@@ -186,6 +186,8 @@ func _durchlauf() -> void:
 	_pruefe(Z.geloest("R11b", "welt-2") and Z.ist("W2_GESCHAFFT"), "R11b Wein, Welt 2 geschafft")
 
 	# Zwischenspiel 2: Ankunft, Packen, Kanal 42
+	await _warte_auf_raum("dachboden")
+	await _zwischenspiel_ankunft(2, "goldener_sack")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 2, 60.0)
 	await _warte_auf_raum("dachboden")
 	_pruefe(int(Z.wert("ZWISCHENSPIEL", 0)) == 2 and not _hat("goldener_sack"), "Zwischenspiel 2: Opa nimmt den Sack")
@@ -265,6 +267,12 @@ func _warte_auf_raum(rid: String) -> void:
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	# AP-05: niemand steht in einer anderen Figur, auch nicht der Spieler beim Ansprechen
+	var standplaetze: Array = _spiel().standplatz_probleme()
+	_pruefe(standplaetze.is_empty(), "Standplätze im Raum %s %s" % [rid, standplaetze])
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:
@@ -310,3 +318,20 @@ func _hotspot(id: String) -> PopochiuHotspot:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
 #endregion
+
+
+## Zwischenspiel-Ankunft in drei Teilen (AP-09): Teil 1 von selbst, dann das Mitbringsel auf Opa,
+## dann Opa ansprechen (Rest mit der Einkaufsliste).
+func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
+	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
+	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
+	var item = _i().get_item_instance(_sn(mitbringsel))
+	_i().active = item
+	await opa.on_item_used(item)
+	_i().active = null
+	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	await opa.on_click()
+	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

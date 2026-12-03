@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 |
 | **Aufwand** | mittel |
@@ -38,6 +38,29 @@ Klickflächen, die zu klein sind, unter der Leiste liegen oder von anderen über
 
 1. Treppe führt nach oben (GD-P-05), XXL-Ziege ganz anklickbar (R5-W1-08), Dachbalken nicht unter der Leiste (R5-W1-38), Brunnen aus dem Laufbereich (W1-13), Sanduhr frei vom Fährmann (GD-W2-04), weinender Mann gegen Herrn Vier (GD-W3-03), Gehweg-Streifen (R5-W3-01), Laser über dem Ausgang (R5-W3-08), Telefonbuchseite (R5-W3-23).
 2. Klickflächen-Prüfung aus `pruefen.py` auf alle Welten ausweiten, zusammen mit [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) (WF-11).
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52)
+
+- **XXL-Ziege (R5-W1-08):** Klickfläche folgt dem Umriss des Sprites (aus dem Alpha von idle[0], alle 24 px),
+  statt 59 px Platzhalterbreite (`character_xxl_ziege.tscn`).
+- **Dachbalken (R5-W1-38):** Fläche auf den Balken unter der Leistenzone (x 90–420, y 28–52).
+- **Brunnen im Luftschloss (W1-13):** Laufbereich vor dem Becken bis y 272, Max steht nicht mehr im Becken.
+- **Sanduhr am Fährsteg (GD-W2-04):** Fährmann steht rechts neben Sanduhr (x 290 statt 235).
+- **Weinender Mann (GD-W3-03):** Herr Vier steht am Topf (x 208 statt 246), nicht mehr hinter ihm.
+- **Gehweg (R5-W3-01):** `boden: true`, Linksklick läuft hin, Rechtsklick sieht an.
+- **Laser nach R9c (R5-W3-08):** `welt_3.gd` `_laser_flaeche`: danach nur noch der linke Pfosten.
+- Belege: `prio1/ap17_*.png`.
+
+## Umsetzung Teil 2 (Nacht 02./03.12., PR #52)
+
+- **Treppe im Prolog (GD-P-05):** Linksklick auf die Treppe gibt an den Ausgang „Dachboden“ weiter
+  (`hotspot_treppe.gd`): Max steigt hinauf, Sperren und Raumwechsel macht der Ausgang. Der Rechtsklick sagt
+  weiter die Ansehen-Zeile. Die beiden Benutzen-Zeilen `P0_TREP_MAX_0060`/`0065` werden damit nicht mehr
+  gesagt; sie bleiben im Text (keine Textänderung in der Nacht), Entfernen gehört in die Textrunde AP-21.
+- **Prüfung aller Welten:** mit AP-24 Teil 1 (WF-11), für Prolog bis Welt 2 und Welt 4 als Hinweis.
+
+Offen: Telefonbuchseite (R5-W3-23, braucht Zeilen); die 24 Flächen, die `pruefen.py --hinweise` unter der
+Leiste oben meldet, einzeln ansehen.
 
 ## Zulieferungen
 

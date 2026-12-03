@@ -24,4 +24,5 @@ func _on_click() -> void:
 		schritte.append(Spiel.z("ZEL", "W1_TURM_ZEL_0260"))
 	await Spiel.szene(schritte)
 	Zustand.loese("R11b")
+	await preload("res://skripte/welt_1.gd").begleiter_hinlaufen(room)   # R5-AN-77 (c): nicht springen
 	room._zustand_anwenden()

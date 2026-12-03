@@ -55,7 +55,7 @@ func _schwarz_an() -> void:
 	if is_instance_valid(Spiel.hud):
 		Spiel.hud.visible = false
 	_max_platz = C.player.position
-	C.player.position = OFF_PLATZ
+	Spiel.hinstellen(C.player, OFF_PLATZ)
 	_liegen_an()
 
 
@@ -66,7 +66,7 @@ func _aufblenden() -> void:
 	var ebene := _schwarz
 	_schwarz = null
 	if _max_platz != Vector2.INF:
-		C.player.position = _max_platz
+		Spiel.hinstellen(C.player, _max_platz)
 	if is_instance_valid(Spiel.hud):
 		Spiel.hud.visible = true
 	if not Spiel.testmodus and not E.cutscene_skipped:

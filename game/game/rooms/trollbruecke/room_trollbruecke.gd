@@ -46,13 +46,37 @@ func _zustand_anwenden() -> void:
 		n = 0
 	for i in n:
 		if has_character(REIHE[i]):
-			C.get_character(REIHE[i]).position = get_marker_position("BrueckeMitte") + Vector2(-48 + 48 * i, 0)
+			Spiel.hinstellen(C.get_character(REIHE[i]), _brueckenplatz(i))
 	# Waldemar ist zum Singen im Zauberwald, bis die Rosen offen sind (Review 17.11., Niesrosen)
 	if Zustand.ist("W1_WALDEMAR_SINGT") and not Zustand.geloest("R7"):
 		Spiel.figur_hier("Waldemar", false)
+	# Nach den Rosen (R7) ist er wieder auf seiner Brücke (AP-04, R5-W1-41)
+	if Zustand.geloest("R7") and not has_character("Waldemar") and layout_platz("Waldemar") != Vector2.INF:
+		Spiel.figur_hier("Waldemar", true, layout_platz("Waldemar"))
 	if not Zustand.geloest("R3") and Zustand.ist("W1_PIXEL_IM_FELL") \
 			and has_character("SchmiedeZiege") and has_character("XxlZiege"):
 		Zustand.loese("R3")
+
+
+## R5-AN-58: Plätze auf der Brücke nebeneinander statt übereinander; die XXL-Ziege bleibt am linken
+## Brückenkopf, sonst verdeckt sie Waldemar und die kleine Ziege.
+const BRUECKE_VERSATZ := [40.0, -20.0, -115.0]
+
+
+func _brueckenplatz(i: int) -> Vector2:
+	return get_marker_position("BrueckeMitte") + Vector2(BRUECKE_VERSATZ[i], 0)
+
+
+## Die Figur geht sichtbar auf die Brücke (vorher sprang sie zwischen zwei Bildern dorthin).
+func _geht_auf_die_bruecke(sn: String, i: int) -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character(sn):
+		return
+	var f := C.get_character(sn)
+	if not f is CQFigur:
+		return
+	var anim := "gehen" if f.hat_animation("gehen") else "walk"
+	await f.laufen_zu(_brueckenplatz(i), 60.0, anim)
+	f.schauen_zu(get_marker_position("BrueckeMitte").x + 200.0)
 
 
 func reihe() -> int:
@@ -119,6 +143,7 @@ func _auf_die_bruecke(sn: String) -> void:
 		Zustand.setze_wert("W1_R4A_REIHE", 0)
 		_zustand_anwenden()
 		return
+	await _geht_auf_die_bruecke(sn, n)
 	Zustand.setze_wert("W1_R4A_REIHE", n + 1)
 	_zustand_anwenden()
 	match n:

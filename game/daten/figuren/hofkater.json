@@ -126,7 +126,8 @@
    "von": 27,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 44
   }
  }
 }

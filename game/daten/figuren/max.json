@@ -30,25 +30,29 @@
    "von": 8,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   },
   "walk_alt": {
    "von": 16,
    "bilder": 8,
    "ms": 110,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 8
   },
   "treppe_walk": {
    "von": 24,
    "bilder": 17,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 34
   },
   "barfuss": {
    "von": 41,
    "bilder": 8,
    "ms": 73,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 104
   },
   "aufheben": {
    "von": 49,
@@ -614,7 +618,8 @@
    "von": 244,
    "bilder": 8,
    "ms": 85,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "hochhalten": {
    "von": 252,

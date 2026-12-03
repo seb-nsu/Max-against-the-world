@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | groß (3 bis 4 Tage) |
@@ -74,6 +74,19 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
 ## Achtung
 
 - `welt_2.gd` ändern auch [AP-04](AP-04-figurenposition-abgleichen.md), [AP-15](AP-15-speichern-und-laden.md) (R5-RC-01) und [AP-19](AP-19-zeilen-passend-zum-zustand.md); Reihenfolge absprechen.
+
+## Umsetzung Teil 1 (Nacht 02./03.12., ohne Textänderung)
+
+- **Stadionlauf (R5-W2-25, R5-AN-63):** `_tag_1()` läuft als eine Szene. Leonidas rennt bei „MARATHON!“ los (vor `W2_TAG1_LEO_0020`, nicht erst nach der Erzählung), Max und die Schildkröte laufen gleichzeitig die Bahn entlang; die Schildkröte bekommt ihr Tempo so, dass beide zugleich ankommen. Leonidas kommt am Ende zurück.
+- **Finaltag (R5-W2-41):** neuer Schalter `W2_FINALTAG`; Ramses, Fächerwedler, Archimedes und Cicero stehen ab Beginn im Stadion (`_wettkampf()`, Cicero-Plan). Steht Max auf dem Platz einer dazukommenden Figur, rückt sie zur Seite.
+- **Würfe (R5-W2-42):** `_mit_wuerfen()` setzt vor die Wurfzeilen einen Flug des Gegenstands (Bogen mit Drehung, Bild aus `grafik/gegenstaende/`, Richtung nach Max' Blick). Der Speer hat noch kein Bild und bleibt bei der Wurfgeste.
+- **Kamera (GD-W2-06):** über die Sprecher-Kamera aus AP-10 Teil 2 (`Spiel._sprecher_zeigen`, unsichtbare Sprecher werden übergangen).
+- **Steinmetz (R5-W2-03):** Steinblock als Vordergrund-Teil vor ihm (`grafik/props/steinblock_steinmetz.png`, Layout `nil_delta.vordergrund.steinblock`); der Meißel trifft die obere Ecke. Quelle: ein Gemini-Bild (Nano Banana 2.1, 1K, etwa 0,04 $) mit dem Raum-Ausschnitt als Stilvorlage, Original `E:\Game Engine\Grafiken\assets\props\steinblock_steinmetz_v01.png`; Magenta freigestellt, auf 58×104 verkleinert, 24 Farben.
+- **Parade (R5-W2-51, Teil):** Während `W2_PARA_NAR_0220` rennt Hermes einmal über die Bahn (`joggen`), Pixel schwebt auf einem Kissen (`grafik/props/pixel_kissen.png`, Gemini wie oben, 46×24) vorn an Max heran und landet nach der Szene; zu `W2_PARA_NAR_0250` streift ein weicher Lichtkegel vom Handy über die Ränge. Abschied (PIX 0300 bis MAX 0360) bleibt Standbild.
+- Tests: `welt_2_anspiel.gd` 108/0, `alles_pruefen` grün.
+- GIFs in Spieltempo: `ap11_stadionlauf.gif`, `ap11_finaltag.gif`, `ap11_parade.gif` (Projektordner `prio1/`).
+
+**Offen für Teil 2:** Abschied (R5-W2-51, Rest), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Sobek als Gefolge (R5-W2-09; die vorgeschlagene Zeile „Komm mit …“ ist eine Textänderung und wartet auf Sebastian), ungenutzte Gesten (R5-AN-14), Speer-Bild.
 
 ## Belege und Quellen
 

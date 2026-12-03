@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | PR offen |
+| **Thread / PR** | Thread „Prio-1-Animationen und Grafik umsetzen“, PR #52 (Zweig `claude/project-thread-3nulp8`) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 (klein, vor AP-09 bis AP-12) |
 | **Aufwand** | klein bis mittel (4 bis 6 h mit Test) |
@@ -70,6 +70,20 @@ Gehört inhaltlich zu den Fehlern, steht aber hier vorn, weil jede Regie-Arbeit 
 ## Achtung
 
 - `_rennen_der_anderen()` in `welt_2.gd` ist zugleich die Stelle von R5-AN-63 ([AP-11](AP-11-regie-welt-2.md)); hier nur die Position reparieren, das Timing macht [AP-11](AP-11-regie-welt-2.md).
+
+## Umsetzung (2. Dezember 2026)
+
+- **Hilfsfunktion:** `CQFigur.hinstellen(pos)` beendet ein laufendes `laufen_zu` (wer darauf wartet, läuft weiter), hält einen Popochiu-Weg an, setzt Position und Puffer. `Spiel.hinstellen(figur, pos)` nimmt jede Figur. `laufen_zu` im Testmodus nutzt sie auch, damit die Tests den Puffer wie das echte Spiel sehen.
+- **`Spiel.figur_hier()`:** löscht den Puffer beim Herausnehmen und vor `add_character()`, stellt mit `hinstellen` hin und versetzt mit Platz auch eine Figur, die schon im Raum ist.
+- **Umgestellt** (26 Stellen): `welt_1.gd`, `welt_2.gd` (Leonidas nach Tag 1, R5-W2-24; `_figur_laeuft`, Sobek), `welt_3.gd` (Katze, Abgleich nach dem Lauf), `spiel.gd`, `cq_raum.gd` (Spieler beim Betreten, Begleiter), Dorfplatz (Landung mit Abgleich nach dem Fall), Wohnzimmer, Turmkeller, Taverne, Dachbalken, Troll-Brücke, Dachboden.
+- **Feste Plätze:** `CQRaum.layout_platz(sn)` liest den Platz aus dem Raumplan. `CQRaum.figuren_einrenken()` stellt nach jedem `_zustand_anwenden` jede Figur außerhalb des Raums an ihren Platz, Max oder Pixel neben die Spielfigur (repariert auch alte Spielstände). Der Fährmann steht an jedem Steg auf seinem Platz (R5-W2-40), Sobek nach dem Duell auf seinem Marker (R5-W2-08). R5-W2-28 (Archimedes), R5-W2-39 (Hermes), R5-W1-11 und R5-W2-32 (Pixel) und GD-W1-K1 (Rotkäppchen) entstehen aus dem Puffer in `figur_hier` und dem Raumwechsel und sind damit behoben.
+- **Waldemar** (R5-W1-41): nach R7 wieder auf der Troll-Brücke an seinem Platz.
+- **Prüfung:** `Spiel.figuren_ausserhalb()` meldet Figuren außerhalb von 0 bis Raumbreite; die Anspiel-Tests (Prolog, Welt 2 bis 4, Finale) prüfen das bei jedem Raum. `tests/schalter.gd` prüft den Ablauf von R5-W2-28 nachgestellt (Puffer draußen, heraus, mit Platz herein, nächstes Bild) und dass die Prüfung bei einer falsch gestellten Figur anschlägt.
+
+- **Nachweis mit echten Klicks** (Fernsteuerung ohne Testmodus, Linux, 2.12.):
+  - Von `w2b_05_vor_tag1` aus Wettkampftag 1 gespielt (Startlinie, Hebel mit Pixel, Abspringen): R12 gelöst, Leonidas danach und 5 s später bei (960, 300), Puffer gleich, Hermes an seinem Marker (420, 292). Vorher stand Leonidas hier bei x −80.
+  - Alte Stände repariert: `w2b_07_nach_tag1_leonidas_weg` lädt mit Leonidas bei (960, 300), `w2b_10_werkstatt_archimedes_weg` mit Archimedes bei (300, 300).
+  - Der Heureka-Weg selbst ließ sich mit echten Klicks nicht spielen: In `w2_26_vor_R5_21_teile` liegen Krone und Goldbarren außerhalb der Leiste (R5-W2-17, AP-16). Der Ablauf ist in `tests/schalter.gd` nachgestellt. Rotkäppchen im Zauberwald ist nicht nachgespielt.
 
 ## Belege und Quellen
 

@@ -681,7 +681,7 @@ def pruefe_gespraeche():
 # --------------------------------------------------------------------------
 
 PLATZHALTER_FARBE = (228, 166, 114)
-KLICKFLAECHEN_GEPRUEFT = {"welt-3"}      # Abschnitte, deren Klickflächen schon nach W3-19 gesetzt sind   # orange Prop-Platzhalter aus tools/godot_raeume.py (#e4a672)
+KLICKFLAECHEN_GEPRUEFT = {"welt-3"}      # Abschnitte, deren Klickflächen schon nach W3-19 gesetzt sind (Warnung); alle übrigen als Hinweis (AP-24, WF-11)
 
 
 def png_lesen(pfad):
@@ -773,20 +773,19 @@ def pruefe_raumszenen():
             if not fertig:
                 continue
             # Klickflächen am fertigen Bild: Ausgänge mindestens 50 px breit, nichts unter der Leiste oben
-            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); gilt ab Welt 3, die
-            # älteren Abschnitte haben noch Flächen bis an den Rand (Review 17.11., X-06/X-07)
+            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); seit AP-24 (WF-11) für
+            # alle Abschnitte: Warnung, wo die Flächen schon nachgezogen sind, sonst Hinweis (bis AP-17 Teil 2)
             klickflaechen = r.get("hotspots", []) + r.get("ausgaenge", []) + r.get("props", [])
-            if bauplan.stem not in KLICKFLAECHEN_GEPRUEFT:
-                klickflaechen = []
+            melde = W if bauplan.stem in KLICKFLAECHEN_GEPRUEFT else H
             for h in klickflaechen:
                 x, y, w, hh = h["rect"]
                 art = "Ausgang" if h in r.get("ausgaenge", []) else "Klickfläche"
                 if art == "Ausgang" and w < 50 and not h.get("versteckt"):
-                    W(ort, f"{art} {h['id']} ist nur {w} px breit (mindestens 50)")
+                    melde(ort, f"{art} {h['id']} ist nur {w} px breit (mindestens 50)")
                 if y < 24:
-                    W(ort, f"{art} {h['id']} beginnt bei y {y}, unter der Leiste oben (ab y 24)")
+                    melde(ort, f"{art} {h['id']} beginnt bei y {y}, unter der Leiste oben (ab y 24)")
                 if x < 0 or x + w > r["groesse"][0] or y + hh > r["groesse"][1]:
-                    W(ort, f"{art} {h['id']} ragt über den Bildrand ({h['rect']})")
+                    melde(ort, f"{art} {h['id']} ragt über den Bildrand ({h['rect']})")
             for knoten in re.finditer(r'^\[node name="([^"]+)" parent="Props"[^\]]*\]\n((?:[^\[\n].*\n)*)',
                                       text, re.M):
                 if knoten.group(1) == "Background":

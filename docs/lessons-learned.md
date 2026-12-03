@@ -50,7 +50,7 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 3. Winkel je Knochen in Blender auslesen.
 4. Sprite in Teile zerlegen, **Original-Beine aus dem Rumpf entfernen** und die Kleidung darunter schließen. Jedes Bein ein eigenes, geschlossenes Teil mit Kontur. Röcke und Roben: Saum schwingt, Füße laufen gegenläufig darunter.
 5. 8 Bilder nach dem Schema Aufsetzen, Abfedern, Durchschwung, Hochpunkt und dasselbe mit der anderen Seite, etwa 60 bis 100 ms je Bild. Körper wippt mit.
-6. Automatische Prüfung jedes Bildes: genau zwei Beine, lückenloser Umriss, keine Einzelpixel.
+6. Automatische Prüfung jedes Bildes: genau zwei Beine, lückenloser Umriss, keine Einzelpixel. Werkzeug seit 2.12. im Repo: `tools/lauf_rig/` (Rig `bein_rig.py`, Prüfung auf dem Spiel-Sheet `beine_pruefen.py`, Liesmich dort).
 7. Lauftempo an die Schrittlänge anpassen, sonst rutschen die Füße (Max: 150 px/s war der Kompromiss).
 8. Kontaktbogen mit allen Einzelbildern plus GIF alt/neu an Sebastian, erst nach OK einbauen.
 
@@ -78,6 +78,53 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - Gesten springen von Pose zu Pose: Zwischenbilder und weicheres Timing gleich mitbauen
 
 ---
+
+### Nachtrag 2.12. (AP-01): eine Figur, eine Zeichnung
+
+- **Ruhe, Reden und Gesten aus demselben Bild.** Pixel hatte eine alte Ruhe (schräg von hinten) und ein neues Reden (seitlich): 91,6 % der Fläche wechselten bei jedem Satz. Billigster Weg war kein neues Bild, sondern das erste Redebild zur Ruhe zu machen und daraus per Code Atmen, Blinzeln, Ohr und Mund zu bauen (`tools/figuren/pixel/ein_kater.py`). Jetzt 0,2 %.
+- **Gesten auf die Ruhe schieben.** Gesten im selben Stil lagen 2 bis 9 px versetzt zur Ruhe, weil sie beim Einbau am alten Ruhebild ausgerichtet wurden. Waagrecht verschieben (Fußlinie fest) und erstes und letztes Bild = Ruhebild.
+- **Reden in der Haltung, in der die Figur gerade ist.** Steht Pixel, redet er mit `talk_stehen`; vorher sprang er für jeden Satz ins Sitzen (7 Wechsel in 90 s, im Film nachher keiner mehr).
+- Umbauten eines fertigen Sheets immer aus einer eingefrorenen Kopie (`sheet_vor_ap01.png`) rechnen, damit das Skript beliebig oft laufen kann.
+
+### Nachtrag 2.12. (AP-02): Mund statt Pose
+
+- **Abgelehnt, und warum:** Der Mund-Umbau aus `talk_alt` hat die Zahlen verbessert (bewegte Fläche 0,1 bis 18 % statt bis 107 %), Sebastian gefiel er aber nicht besser, und der Mund passte nicht. Bei vielen Figuren ist der Mund schon im Standbild offen, und `talk_alt` ist eine neu gezeichnete Kopfreihe ohne geschlossenen Mund. **Erst das Ruhebild prüfen: Ist der Mund zu?** Wenn nicht, hilft kein Umsetzen, dann braucht es gezeichnete Mundstellungen. Und eine kleine Messzahl ist kein Ersatz für das vergrößerte Bild und das GIF im Raum, bevor es Sebastian sieht.
+- **Mund von Hand: erst die Stelle finden.** Bei Tiro lag der vermutete Mund in Wahrheit unter der Nase; der echte Mundstrich saß vier Zeilen tiefer. Vor dem Setzen die Gesichtspixel als Raster ausgeben und das Gesicht zehnfach vergrößert ansehen. Mundstufen sind bei 200 px Figurenhöhe 2 bis 4 Pixel; im Bart braucht „offen“ Zähne (Weiß), sonst sieht man es nicht.
+- **„Mir fehlen die Bewegungen beim Reden“ betrifft alle Figuren.** Ein ruhiger Mund allein wirkt steif. Deshalb kommen Gesten jetzt an jede dritte Zeile aller Menschen in Welt 1 und 2, im Wechsel aus einer kurzen Liste je Figur.
+
+- **Mund-Schleifen lagen schon im Sheet.** 32 Figuren der Welten 1 und 2 redeten mit Ganzkörper-Posen (46 bis 107 % der Fläche bewegt), obwohl `talk_alt` eine Mund-Schleife hatte. `tools/reden_mund.py` setzt nur die Stelle, an der sich die `talk_alt`-Bilder unterscheiden, auf das Ruhebild: jetzt 0,1 bis 18 %. Das alte Reden bleibt als `reden_pose` und kommt über `tools/reden_gesten.py` an jede fünfte Zeile (Ausrufe zuerst), wie Max' Regel vom 17.11.
+- **„Wo sich die Bilder unterscheiden“ reicht nicht, wenn die Quelle Bild für Bild neu gezeichnet ist.** Bei Philosoph (Fass wackelt), Smaugi (Naht im zweiten Bild), Archimedes, Waldemar und Fächerwedler war die Fläche fast die ganze Figur. Dort ein festes Mundfeld setzen und jedes Bild für sich ausrichten. Vorher immer die erkannte Fläche je Figur ausgeben lassen und die großen ansehen.
+- **Flache Bilder sehen „heller“ aus, ohne andere Farben zu haben.** Smaugis `schniefen` nutzte nur Farben des Stands, aber ohne Schatten und dunkle Kontur. Abhilfe: Schattenfarbe des Stands dorthin übertragen, wo die Pose gleich ist; wo sie abweicht (Kopf), entstehen sonst Geisterbilder.
+- **Mundlänge aus derselben Datei, die spielt.** Popochius Sprach-Cues waren nie belegt, der Mund richtete sich darum nie nach der Aufnahme. Jetzt fragt `_mund_schliessen` `Klang.stimme_zu()`; ein Test mit einer stillen WAV-Datei bekannter Länge prüft das (Achtung: `AudioStreamWAV` ist ohne Angabe 8 Bit, die Länge verdoppelt sich sonst).
+
+### Nachtrag 2.12. (AP-04): Figuren springen zurück
+
+- **Nie `position =` auf eine Figur.** Popochiu merkt sich jede Figur zusätzlich in `_buffered_position` und setzt sie bei jedem Bildwechsel dorthin zurück. Immer `Spiel.hinstellen(figur, pos)` (oder `CQFigur.hinstellen`). Ein Tween auf `position` ist während des Laufs sicher, weil er jedes Bild neu schreibt; danach braucht es den Abgleich, sonst springt die Figur beim nächsten Bild an den Start.
+- **Testmodus darf den Fehler nicht verstecken.** `laufen_zu` sprang im Test nur auf das Ziel und ließ den Puffer leer; darum sah kein Test die Blocker. Jetzt nutzt auch der Testmodus `hinstellen`, und jeder Anspieltest meldet Figuren außerhalb des Raums.
+
+### Nachtrag 2.12. (AP-05): Standplätze
+
+- **Ein Ausschnitt aus dem Hintergrund als Vordergrund muss genau freigestellt sein.** Im Pult vor Cicero steckten Himmel, Bäume und Menge; über der Figur sahen die wie Löcher aus („blinde Flecken“). Nach jedem Vordergrund-Teil die Figur dahinter vergrößert ansehen, besonders an den Rändern.
+- **Standplätze per Test prüfen, nicht per Auge.** `Spiel.standplatz_probleme` simuliert das Ansprechen jeder Figur von links und rechts. Die Liste der Funde war kurz und genau (Nudelbude, Turmkeller, Agora), die anderen Fälle (Figuren hinter Tresen) waren gewollt.
+- **Neues Hingehen bricht Sonderfälle.** Pixel sprang auf den Balken nur, solange er nicht erst zum Hotspot lief; der Test im echten Modus (`--echt`) hat das gefunden, der Testmodus nicht. Sonderziele (`Balken`) überschreiben `_pixel_benutzt`.
+
+### Nachtrag 2.12. (AP-09): Blenden und Belohnungen
+
+- **Popochius `PLAY_MODE` heißt vom Bild aus gedacht:** `IN` öffnet die Szene, `OUT` deckt sie zu. Am Welt-Ende stand `IN`, darum öffnete sich der Kreis auf die alte Szene. Nach einer eigenen Blende `R.goto_room(raum, false)`, sonst blendet der Raumwechsel die alte Szene erst wieder ein.
+- **Szenen mit automatisch weiterlaufendem Text aufnehmen:** `E.settings.auto_continue_text = true` im Probe-Skript, Bild alle 0,5 s; so sieht man in einer Minute, ob die beschriebene Handlung im Bild passiert.
+- **Lange Szenen teilen statt kürzen:** Ein Gegenstand, den der Spieler selbst übergibt (Mitbringsel auf Opa), ist die natürliche Pause. Der Rest kommt beim nächsten Ansprechen oder vor der nächsten Rätselhandlung (Drehknopf), sonst fehlt ein Hinweis. Für ältere Spielstände braucht jeder Teil einen eigenen Schalter, und „Rest offen“ gilt nur, wenn der neue Teil-1-Schalter gesetzt ist. So spielt ein alter Stand nichts doppelt.
+- **Inventarbilder sind für die Welt zu groß.** Das Drachenei als Inventarbild war auf der Werkbank so groß wie Opas Kopf. Wer ein Inventarbild in den Raum stellt, braucht eine Skala je Gegenstand (`MITBRINGSEL_SKALA`).
+- **Gesten, die eine zweite Figur mitmalen** (Max melkt mit gemalter Ziege), brauchen dasselbe wie `minka_umgarnen`: Die Raumfigur ist für die Dauer unsichtbar. Sonst stehen zwei Ziegen übereinander.
+- **Kamera zum Sprecher statt Stimme aus dem Off:** In breiten Räumen spricht eine Figur oft außerhalb des Bildes. `Spiel.sagen` schwenkt die Kamera hin und zurück, und `CQFigur.walk` gibt sie Max zurück, sobald er losgeht. Das braucht keine Änderung je Raum.
+- **Begleiter nach einer Szene hinlaufen lassen, nicht hinstellen:** `_zustand_anwenden()` stellt Begleiter an ihren Platz bei Max. Nach einer Szene, in der Max weit gegangen ist, springen sie sonst. `Welt1.begleiter_hinlaufen()` vorher aufrufen.
+
+### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
+
+- **Die Schrittweite gehört zum Gang, nicht zum Aufruf.** `tools/schritt.py` misst je Gang-Sheet, wie weit der Standfuß in einem Zyklus wandert, und schreibt `schritt_px` in die Figurendaten. `CQFigur` lässt die Beine dann so schnell laufen, wie die Figur sich bewegt, begrenzt auf das 0,6- bis 1,6-fache. Ein falsches Tempo in einem `laufen_zu` rutscht deshalb weniger, und eine ungenaue Messung verzerrt die Bewegung nicht.
+- **Eine Geschwindigkeit für den ganzen Zyklus suchen, nicht je Bildwechsel.** Die Messung je Bildwechsel lag bei Max 20 % daneben, weil Fußwechsel und Ausreißer mitzählten. Die beste gemeinsame Verschiebung des Bodenbands über alle Bildwechsel traf Max (150 px/s) und den Hexenschuss-Gang (59 px/s) so, wie der Review sie im Spiel bestätigt hatte. Wo die Messung nicht greift (Opa mit 12 Bildern, Rennen mit Flugphase, Tiere), steht ein fester Wert mit Grund in `FEST`.
+- **Gemalte Vierbeiner-Gänge laufen oft auf der Stelle.** Bei Minka wandern die Pfoten im Bild nicht nach hinten, deshalb rutscht sie bei jedem Tempo. Das lässt sich nicht mit Zahlen beheben, nur mit einem neuen Gang (AP-06).
+- **Werkzeuge, die Figurendaten neu schreiben** (`ein_kater.py`, `figur.py`, `gesten_einbau.py`), lassen `schritt_px` weg. Danach `python3 tools/alles_pruefen.py --erzeugen`, dann schreibt `schritt.py` den Wert wieder.
+- **Ruhe-Schleifen nicht im Gleichtakt:** Der Startpunkt kommt aus dem Namen der Figur. Er ist fest, also bleiben Bildvergleiche reproduzierbar, und keine zwei Figuren wechseln gleichzeitig.
 
 ## 2. Wie wird eine saubere Struktur gehalten?
 
@@ -512,3 +559,28 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Gesten Welt 4 aus Posenbögen (2.12.):** Gemini zeichnet Köpfe auf Posenbögen größer als auf dem Konzeptblatt (bis 22 %), Skalieren über die Höhe allein reicht deshalb nicht. Kopfbreite je Pose gegen den Stand messen (Band 3 bis 10 % der Standhöhe ab Oberkante, Median über alle Posen, Ausreißer durch erhobene Arme ignorieren) und mit `bew_w4.py --oben S` nur Kopf und Schultern verkleinern; Gesamthöhe und Füße bleiben. Für Sitzposen ohne Bezugshöhe die Haarbreite nehmen. Halbposen-Bögen: Bei kleinen Bewegungen kopiert Gemini oft einfach die Zielpose (vier von elf Bögen), dann ohne Zwischenbild bauen. Bodenlinien unter den Füßen vor dem Ausschneiden entfernen, sonst verbinden sie die Posen oder ein Podest gilt als Pose.
 - **Tiere aus Meshy-Vierbeiner-Clips (2.12.):** Den Render nicht direkt verpixeln: Der Gepard wirkte wie eine Gazelle, weil das 3D-Modell aus einer stehenden Gemini-Vorlage mit langem Hals stammt. Meshy liefert nur die Beinstellung, Gemini malt jedes Bild mit dem Konzeptblatt nach (wie bei der Katze in Welt 3), Körperbau im Prompt beschreiben. Laufweg und Tiefe im echten Raum aufnehmen (`tierlauf_aufnahme.gd`), nicht im zusammengesetzten GIF: Erst dort fiel auf, dass der Gepard auf dem Felsfuß saß, die Hyäne über ihn lief und das Liegebild kleiner war als das Laufbild. Erster Versuch: Der verpixelte Render sieht erst nach dem Farbangleich wie die gemalte Figur aus: je Kanal Histogramm an die Sprite-Pixel angleichen, dann auf die Sprite-Palette runden (`tools/grafik_w4/tier_meshy.py`). Ohne Angleich wurde der Gepard rotbraun und matt. Alle Bilder eines Clips mit einem gemeinsamen Ausschnitt verkleinern, sonst geht das Auf und Ab des Körpers verloren. Meshy-Aufgaben (Rigs, Modelle) verfallen nach 3 Tagen; gleich nach dem Riggen alle Clips laden, die man brauchen könnte. Der Vierbeiner-Rig läuft nur über die API, und die PC-Sitzung startet kostenpflichtige Schritte nur mit Sebastians wörtlicher Freigabe im Thread, nicht mit einer weitergeleiteten.
 - **Tier-Gesten aus Posenbögen (2.12.):** Bei Tieren reichen zwei bis vier Posen je Bogen, Konzeptblatt als Vorlage im selben Chat. Gruppen-Sprites (drei Flamingos) nicht als Gruppe malen lassen: eine Figur malen und beim vorderen Tier der Gruppe einsetzen (`flamingo_gruppe.py`), das hinterste lässt sich nicht freilegen. `geste()` spielt im Testmodus nichts ab; für Aufnahmen `testmodus` nach dem Raumwechsel ausschalten. Zweite Posen einer Figur (liegend und stehend) über die Kopfgröße abgleichen, nicht über Höhe oder Breite des ganzen Körpers: Der Löwe lag mit 201 Pixel Breite und stand mit 175 Pixel Höhe, sein Kopf war liegend anderthalbmal so groß. Gegenstandsfarben (Krone) gegen das Konzeptblatt prüfen, Gemini malt Kronen gern golden.
+
+## Figuren in Szenen bewegen: nie bloß `position =` (AP-11, 03.12.)
+
+Popochiu merkt sich die Figurenposition in `_buffered_position` und setzt sie beim nächsten Bildwechsel zurück. Wer eine Figur per Tween bewegt (Pixel schwebt auf dem Kissen), ruft danach `sync_buffered_position()` oder gleich `Spiel.hinstellen`; sonst springt die Figur ein paar Sekunden später an ihren alten Platz. Neue PNGs unter `game/grafik/` brauchen vor der Probe einen `godot --headless --import`, sonst meldet `ResourceLoader.exists` sie als fehlend und Vordergrund-Teile erscheinen still nicht.
+
+## Speichern und Laden: nichts aus Popochius Laufzeit-Merkern ableiten (AP-15, 03.12.)
+
+- Popochius `ever_collected` wird nicht gespeichert und nie zurückgesetzt. Alles, was nach dem Laden stimmen
+  muss, gehört in den eigenen `Zustand` (dort jetzt `genommen`).
+- Popochiu speichert `_has_done_init` der Gespräche mit. Im frischen Prozess baut `build_options()` dann nichts
+  auf, das Gespräch hängt. Gespräche deshalb selbst laden (`CQSaveLoad._gespraeche_laden`) und vorher alle auf
+  Anfang setzen, sonst bleiben Optionen aus der laufenden Sitzung gewählt.
+- JSON liefert Zahlen als float, auch in Listen: `5 in [5.0]` ist in GDScript falsch. Beim Laden rekursiv
+  umwandeln.
+- Szenen, die über mehrere Räume laufen, brauchen einen Wiedereinstieg über `nach_laden_<raum>`, weil beim
+  Raumwechsel automatisch gespeichert wird.
+- `alles_pruefen.py` lädt die GDScript-Dateien nicht: Ein Parse-Fehler (z. B. `const X := PackedVector2Array([...])`,
+  kein konstanter Ausdruck) fällt erst im Godot-Test auf. Nach Änderungen an `skripte/welt_*.gd` den Anspiel-Test
+  der Welt laufen lassen.
+
+- Test-Hilfen dürfen kein unsichtbares Objekt als Treffer liefern. Der Rückfall in `_objekt()` (Welt-3-Test) hat
+  eine falsche Prüfung grün gehalten: Sie erwartete das Sparschwein nach R4, das dort längst ausgeblendet ist
+  (AP-24, WF-05).
+- `alles_pruefen.py` zählt Warnungen aus `pruefen.py` als Fehler. Eine neue Prüfregel für ältere Abschnitte erst
+  als Hinweis (`H`) einführen und mit `--hinweise` ansehen, sonst wird die CI rot (AP-24, WF-11).

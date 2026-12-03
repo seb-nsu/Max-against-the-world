@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 50,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   },
   "notieren": {
    "von": 16,

@@ -27,8 +27,18 @@ extends RefCounted
 ## Pixel über alle Welten. Im Testmodus und in übersprungenen Szenen spielt nichts davon
 ## (CQFigur.gesten_aus()).
 
-const WELTEN := [preload("res://skripte/gesten_welt_1.gd"), preload("res://skripte/gesten_welt_2.gd"),
-	preload("res://skripte/gesten_welt_3.gd")]
+## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
+const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
+	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd"]
+static var WELTEN: Array = _welten_laden()
+
+
+static func _welten_laden() -> Array:
+	var out := []
+	for p in WELTEN_PFADE:
+		if ResourceLoader.exists(p):
+			out.append(load(p))
+	return out
 ## Standardabstand der Warte-Gesten in Sekunden
 const ABSTAND := [15.0, 45.0]
 ## Frühestens so viele Sekunden nach dem letzten Satz im Raum
@@ -49,10 +59,15 @@ const ZEILE := {
 	"P0_DACH_OPA_1140": ["OPA", "panik", "statt_talk"],       # „Nicht am Knopf drehen“
 	"P0_DACH_OPA_0610": ["OPA", "kopf_kratzen", "vor"],       # „Ich hab ihn mir aufgeschrieben“
 	"P0_DACH_OPA_1364": ["OPA", "kopf_kratzen", "vor"],       # weicht aus
+	"P0_DACH_OPA_0155": ["OPA", "kopf_kratzen", "vor"],       # „Oder seit Dienstag“
+	"ZS1_DACH_OPA_0160": ["OPA", "erklaeren", "statt_talk"],  # „Nach Frequenz!“
+	"ZS1_DACH_OPA_0170": ["OPA", "erklaeren", "statt_talk"],  # 1962
 	# Prolog: Max
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],           # Drehknopf auf Kanal 3
+	"P0_DACH_MAX_0285": ["MAX", "benutzen", "vor"],           # Dose unter Pixels Nase (R5-P-28)
+	"P0_DACH_MAX_0367": ["MAX", "benutzen", "vor"],           # Teetasse vor Pixel
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],       # fällt ihm erst jetzt ein
 	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],     # „Letzter … aber im Ziel“
@@ -85,7 +100,6 @@ const ZEILE := {
 	"W2_DUEL_PIX_0080": ["PIX", "fauchen", "vor"],
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Gebaut, aber bisher nie aufgerufen (Review 17.11., W1-06, W1-19)
-	"W1_SCHM_MAX_0440": ["MAX", "melken", "vor"],      # Krug auf Ziege: Max melkt
 	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],       # Haarspur auf die Kreuzung
 	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
 	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],

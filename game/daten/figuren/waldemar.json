@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 12,
    "ms": 45,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 108
   },
   "fussbad": {
    "von": 20,

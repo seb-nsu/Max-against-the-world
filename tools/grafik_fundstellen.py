@@ -52,8 +52,7 @@ ZURUECKGESTELLT = {
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
     "pixel/vom_schrank_fallen": "keine Regie-Stelle in Welt 3",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
-    "morphaeus/kater_halten": "APO_MOR_0610 „fängt Pixel auf“: endet mit dem Kater im Arm, während Pixel als Figur "
-                              "daneben steht; braucht Pixel-Ausblenden in der Szene (Entscheidung offen)",
+    "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
     "deckert/walk": "Deckert geht im Skript nirgends hin",
     "schmidt/walk": "Schmidt geht im Skript nirgends hin",
     "kalle_ohne_laptop/idle": "Stand ohne Laptop ist nur die Quelle der Gesten im Kalle-Blatt",

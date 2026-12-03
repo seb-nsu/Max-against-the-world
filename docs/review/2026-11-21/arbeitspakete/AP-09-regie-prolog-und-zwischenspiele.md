@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -77,3 +77,18 @@ Die Szenen im Prolog und in den Zwischenspielen sind lange Standbilder: „Opas 
 - [Prolog, Kandidaten und Funde](../bericht/01-prolog.md)
 - [Weltübergreifend M-04, M-05](../bericht/09-weltuebergreifend.md)
 - Belege, Kontrollpunkte und Fernsteuerung: `docs/review/2026-11-21/belege/`, `kontrollpunkte/`, `werkzeuge/`
+
+## Umsetzung Teil 1 (2. Dezember 2026)
+
+- **Greifen** (R5-AN-54): Das Prop verschwindet zur Hälfte der Greif-Geste, auch wenn die Zeile selbst `aufheben` oder `benutzen` mitbringt. Eine reine Redegeste (`talk_hand`) ersetzt das Greifen nicht mehr.
+- **Opa vor P1** (R5-P-11): Beginnt eine Szene, während Opa umhergeht, läuft er bis zum nächsten festen Platz weiter, statt mitten im Weg anzuhalten.
+- **Welt-Ende** (R5-AN-78): Die Kreisblende schließt sich (`PLAY_MODE.OUT`, vorher `IN` = öffnen), danach wechselt der Raum ohne zweite Blende. Kein Aufblitzen der alten Szene mehr. Gilt auch für das Prolog-Ende und das Finale.
+- **Zwischenspiel 2 und 3** (R5-AN-69, Teil von R5-W2-34): Opa geht mit dem Mitbringsel zur Werkbank, es steht danach auf der Platte; Glitzer und Staubwolke doppelt so groß direkt daran, danach wirkt der Sack heller und kleiner. Max geht nach dem Herauspurzeln neben Opa (AP-05).
+- **Noch offen:** Werbeblock als Bild (R5-W1-37), Pixel niest (Bild fehlt), Hinknien und Fressen (wartet auf AP-06/AP-07).
+
+## Umsetzung Teil 2 (2. Dezember 2026): lange Szenen geteilt
+
+Sebastian hat entschieden: teilen mit freiem Klick dazwischen, kein Satz fällt weg (Karten vom 2.12.).
+
+- **Opas Auftrag** (R5-P-27, R5-P-30): Teil 1 beim Hochkommen (0010–0060, dann 0160 „Erst mal muss der Kater vom Kabel“). Teil 2 nach P1 (0070–0130): Opa geht zur Werkbank, werkelt kurz, dreht sich zu Max und zählt die vier Dinge auf. Teil 3, wenn Max Opa danach anspricht (0140–0155, Opa kratzt sich am Kopf). Code: `AUFTRAG`, `_auftrag_teil2()`, `figur_benutzt()` in `room_dachboden.gd`.
+- **Zwischenspiele 1 bis 3** (R5-P-30, R5-W2-34): Ankunft bis Opa das Mitbringsel will (ZS1 0010–0074, ZS2 0010–0060, ZS3 0010–0050). Dann gibt Max es ihm selbst (Gegenstand auf Opa): Opa trägt es zur Werkbank, Glitzer, Plopp (ZS1 0080–0142, ZS2 0070–0130, ZS3 0060–0150). Der Rest mit der Einkaufsliste kommt, wenn Max Opa wieder anspricht oder am Drehknopf dreht (ZS1 0150–0240, ZS2 0140–0250, ZS3 0160–0230). Vor der Übergabe mahnt Opa mit seinem Satz aus Teil 1. Tabelle `ZS_TEILE`; ältere Spielstände (Ankunft am Stück) bleiben gültig.

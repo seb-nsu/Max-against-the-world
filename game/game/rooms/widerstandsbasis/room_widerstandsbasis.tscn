@@ -199,7 +199,7 @@ position = Vector2(277, 316)
 [node name="Characters" type="Node2D" parent="." unique_id=1167195337]
 
 [node name="CharacterOpa *" parent="Characters" unique_id=792275399 instance=ExtResource("29_sbtm8")]
-position = Vector2(1180, 334)
+position = Vector2(1170, 334)
 
 [node name="CharacterKalle *" parent="Characters" unique_id=1500944891 instance=ExtResource("30_cw8rj")]
 position = Vector2(900, 312)
@@ -208,7 +208,7 @@ position = Vector2(900, 312)
 position = Vector2(414, 320)
 
 [node name="CharacterPiepsi *" parent="Characters" unique_id=1962739316 instance=ExtResource("32_sejfe")]
-position = Vector2(1245, 336)
+position = Vector2(1170, 336)
 
 [node name="CharacterHausmeister *" parent="Characters" unique_id=1291864463 instance=ExtResource("33_40gy0")]
 position = Vector2(600, 338)

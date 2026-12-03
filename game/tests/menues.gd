@@ -133,6 +133,11 @@ func _hauptmenue(spiel, einst) -> void:
 	pruefe(not spiel.hud.visible, "HUD im Menü aus")
 	menue._hinweis_schliessen()
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
+	var gesperrt := false
+	for c in menue.get_children():
+		if c is Control and not c is ColorRect and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.get_child_count() == 0:
+			gesperrt = true
+	pruefe(gesperrt, "nach „Verstanden“ kurz keine Klicks: Doppelklick trifft nicht „Beenden“ (GD-P-01)")
 	pruefe(menue._knoepfe.size() == 6, "sechs Kanäle")
 	var titel: Label = menue._haupt.get_node("Titel")
 	pruefe(titel.get_theme_font("font").resource_path.ends_with("pixelify-sans.ttf")
@@ -160,9 +165,14 @@ func _hauptmenue(spiel, einst) -> void:
 	opt._unhandled_input(rb)
 	opt._unhandled_input(rb)
 	pruefe(opt._reiter.current_tab == 4, "LB: zurück, vom ersten zum letzten Reiter")
+	TranslationServer.set_locale("en")
 	opt.zurueck.emit()
 	await _warten()
 	pruefe(menue.unter_offen() == null and menue._haupt.visible, "Optionen geschlossen")
+	pruefe(menue._knoepfe[1].text.ends_with(TranslationServer.translate(menue.KANAELE[1][0])) and titel.text == TranslationServer.translate("UI_SPIELTITEL"),
+		"Sprachwechsel: Hauptmenü gleich in der neuen Sprache (R5-P-02): %s" % menue._knoepfe[1].text)
+	TranslationServer.set_locale("de")
+	menue.texte_auffrischen(menue._haupt)
 	menue._ausloesen(4)
 	await _warten()
 	var liste = menue.unter_offen()

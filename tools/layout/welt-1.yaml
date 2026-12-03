@@ -140,7 +140,7 @@ taverne:
     vorleger: ziegenfell_vorleger
     ei_unter_dem_huhn: ei
   hotspots:
-    dachbalken: {rect: [0, 0, 640, 40], gehe: [320, 300], name: Dachbalken}
+    dachbalken: {rect: [90, 28, 330, 24], gehe: [320, 300], name: Dachbalken}   # unter der Zone, in der die Leiste aufklappt (R5-W1-38)
     tresen: {rect: [0, 160, 255, 130], gehe: [230, 300], name: Tresen}
     fischsuppe: {rect: [93, 178, 48, 40], gehe: [220, 310], name: Fischsuppe}
     flasche_vielsaft_limo: {rect: [60, 168, 28, 80], gehe: [210, 320], name: Vielsaft-Limo}
@@ -460,13 +460,13 @@ luftschloss:
   # und farblich angeglichen (luftschloss_breit_v1.png). Die Wolken vorn sind nicht begehbar.
   hintergrund: res://grafik/hintergruende/w1_bg_luftschloss_v01.png
   tiefe: 0.6
-  laufbereich: [[150, 262], [205, 228], [340, 224], [345, 262], [445, 262], [450, 220], [640, 216], [1230, 214], [1200, 246], [1080, 286], [960, 326],
+  laufbereich: [[150, 262], [205, 228], [340, 224], [345, 272], [445, 272], [450, 220], [640, 216], [1230, 214], [1200, 246], [1080, 286], [960, 326],
                 [860, 344], [600, 344], [330, 334], [180, 300]]
   marker:
     start: [210, 270]
     von_dorfplatz: [210, 270]
   figuren:
-    maklerin: [965, 262]
+    maklerin: [900, 262]           # vor der Kritzelei: die findet Pixel erst, wo sie stand (R5-W1-24)
     zeldina: [1010, 268]
   alias:
     kritzelei_neben_dem_torbogen: kritzelei

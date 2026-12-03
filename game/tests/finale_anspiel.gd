@@ -162,6 +162,12 @@ func _warte_auf_raum(rid: String) -> void:
 	_pruefe(ok, "Raum %s erreicht" % rid)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	# AP-05: niemand steht in einer anderen Figur, auch nicht der Spieler beim Ansprechen
+	var standplaetze: Array = _spiel().standplatz_probleme()
+	_pruefe(standplaetze.is_empty(), "Standplätze im Raum %s %s" % [rid, standplaetze])
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:

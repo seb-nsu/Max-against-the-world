@@ -1,0 +1,106 @@
+{
+ "stand": "stand_v2.png",
+ "winkel": "../../clips/walking_2_inplace.json",
+ "zyklus": [
+  0,
+  28
+ ],
+ "bilder": 8,
+ "huefte": [
+  42,
+  144
+ ],
+ "huefte_fern_dx": -8,
+ "ober": {
+  "zeilen": [
+   150,
+   162
+  ],
+  "spalten": [
+   24,
+   44
+  ],
+  "laenge": 26
+ },
+ "unter": {
+  "zeilen": [
+   174,
+   186
+  ],
+  "spalten": [
+   46,
+   62
+  ],
+  "laenge": 23
+ },
+ "schuh": {
+  "zeilen": [
+   187,
+   202
+  ],
+  "spalten": [
+   45,
+   82
+  ],
+  "gelenk": [
+   53,
+   188
+  ]
+ },
+ "rumpf_bis": 162,
+ "loeschen": [
+  [
+   152,
+   155,
+   56,
+   62
+  ]
+ ],
+ "ausschlag": 0.85,
+ "fuss_faktor": 0.4,
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 50,
+ "bein_farben": [
+  [
+   62,
+   39,
+   49
+  ]
+ ],
+ "schuh_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   24,
+   20,
+   37
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 19,
+ "dicke_unter": 17,
+ "gesaess": {
+  "zone": [
+   140,
+   162,
+   18,
+   56
+  ],
+  "mitte": [
+   46,
+   138
+  ],
+  "radien": [
+   25,
+   20
+  ]
+ }
+}

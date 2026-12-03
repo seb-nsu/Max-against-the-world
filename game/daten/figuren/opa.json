@@ -36,13 +36,15 @@
    "von": 12,
    "bilder": 12,
    "ms": 120,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 79
   },
   "walk_alt": {
    "von": 24,
    "bilder": 8,
    "ms": 130,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "erklaeren": {
    "von": 32,

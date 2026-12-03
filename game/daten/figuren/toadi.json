@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 80,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   },
   "auf_max_zeigen": {
    "von": 16,

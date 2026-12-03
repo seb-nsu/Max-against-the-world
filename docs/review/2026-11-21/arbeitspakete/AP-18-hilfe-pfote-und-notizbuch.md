@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR #52) |
+| **Thread / PR** | Prio-1-Thread (Nacht 02./03.12.), PR #52 |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 |
 | **Aufwand** | mittel |
@@ -41,6 +41,20 @@ Die Pfote kennt Inventar und Teilstand nicht, bleibt auf erledigten Rätseln ste
 | R5-W2-37 | kosmetisch | Die 17 Schritte von Welt 2 haben je drei Stufen (aus `game/daten/hinweise/welt-2.json` gelesen; im Spiel abgerufen: R3a Stufe 1, R4 Stufen 1 bis 3, R5 Stufe 2, R7 Stufen … | [03-welt-2](../bericht/03-welt-2.md) |
 | GD-W2-11 | kosmetisch | Bestätigt: Vor den Sandalen sagt die Pfote „Die Sandalen wollen weg, und Öl hält Riemen“, und Max eröffnet bei Nebet mit „Ich bräuchte etwas Öl“. | [03-welt-2](../bericht/03-welt-2.md) |
 | R5-W3-18 | kosmetisch | Zwischen den Kammern hat die Pfote nichts: Nach R9b (Tür zu Kammer 2 offen) sagt sie „Mir fällt gerade nichts ein, was du tun müsstest. Genieß es.“ (`W3_HINT_PIX_0010`), … | [04-welt-3](../bericht/04-welt-3.md) |
+
+## Umsetzung Teil 1 (Nacht 02./03.12., PR #52, nur Software)
+
+- **Kalender (GD-P-08):** Jedes Ansehen öffnet die Nahansicht, nicht nur das erste (`hotspot_kalender.gd`).
+- **Notizbuch Rechtsklick (R5-P-05a):** öffnet das Notizbuch statt einer Ersatzzeile.
+- **Notizbuch Blättern (R5-P-05b, Teil):** „Zurück“ auf der ersten und „Weiter“ auf der letzten Seite sind
+  gesperrt.
+- **Aussagen abgeschnitten (R5-W2-48):** Einträge brechen auf der Seitenbreite um; die Schreibfläche rollt,
+  statt über die Knöpfe zu wachsen (`oberflaeche/notizbuch.gd`). Beleg: `prio1/ap18_notizbuch_umbruch.png`.
+- **Pfote nach R10 (R5-W1-01):** Ist ein Rätsel über einen seiner Wege („benoetigt_eins_von“) gelöst,
+  gilt der andere Weg nicht mehr als offen (`Zustand.status`). Nach Weg B zeigt die Pfote auf den Turm statt
+  auf R10a. Neue Prüfung in `tests/hinweise_welten.gd`.
+- Offen, weil Texte nötig sind: Ziele-Texte `UI_ZIEL_W2_*` (R5-W2-31), Hinweise je Teilstand und Inventar,
+  Pfote zwischen den Kammern.
 
 ## Was zu tun ist
 

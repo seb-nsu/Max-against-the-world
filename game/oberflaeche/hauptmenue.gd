@@ -83,12 +83,14 @@ func _aufbauen() -> void:
 
 	var titelschrift: Font = load(TITELSCHRIFT) if ResourceLoader.exists(TITELSCHRIFT) else null
 	var titel := S.label(tr("UI_SPIELTITEL"), 24, S.GELB)
+	titel.set_meta("schluessel", "UI_SPIELTITEL")
 	titel.position = Vector2(0, 19)
 	titel.size = Vector2(640, 43)
 	titel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titel.name = "Titel"
 	_haupt.add_child(titel)
 	var unter := S.label(tr("UI_SPIELUNTERTITEL"), 10, S.ORANGE)
+	unter.set_meta("schluessel", "UI_SPIELUNTERTITEL")
 	if titelschrift:
 		titel.add_theme_font_override("font", titelschrift)
 		unter.add_theme_font_override("font", titelschrift)
@@ -106,6 +108,8 @@ func _aufbauen() -> void:
 	_haupt.add_child(liste)
 	for i in KANAELE.size():
 		var k := S.knopf("%d   %s" % [i + 1, tr(KANAELE[i][0])])
+		k.set_meta("schluessel", KANAELE[i][0])
+		k.set_meta("vorsatz", "%d   " % (i + 1))
 		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		k.pressed.connect(_ausloesen.bind(i))
 		k.focus_entered.connect(_kanal_waehlen.bind(i))
@@ -253,6 +257,7 @@ func _unter_schliessen() -> void:
 		_unter.queue_free()
 	_unter = null
 	_haupt.show()
+	texte_auffrischen(_haupt)   # Sprache kann in den Optionen gewechselt sein (R5-P-02)
 	# Auf der Laden-Seite können Spielstände gelöscht worden sein: Fortsetzen neu bestimmen
 	_neuester = Spielstand.neuester_platz()
 	_knoepfe[0].disabled = _neuester < 0
@@ -298,6 +303,12 @@ func _hinweis_schliessen() -> void:
 		_hinweis.queue_free()
 	_hinweis = null
 	_haupt.show()
+	# Unter „Verstanden“ liegt „Beenden“: ein Doppelklick beendete das Spiel (GD-P-01). Kurz sperren.
+	var sperre := Control.new()
+	sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sperre.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(sperre)
+	get_tree().create_timer(0.6, true).timeout.connect(sperre.queue_free)
 	_kanal_waehlen(0 if _neuester >= 0 else 1, true)
 
 
@@ -321,3 +332,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_knoepfe[i].grab_focus()
 			_ausloesen(i)
+
+
+## Texte mit gemerktem Schlüssel (Meta „schluessel“, davor „vorsatz“) neu übersetzen.
+static func texte_auffrischen(wurzel: Node) -> void:
+	for n in wurzel.find_children("*", "", true, false):
+		if n.has_meta("schluessel") and "text" in n:
+			n.text = str(n.get_meta("vorsatz", "")) + TranslationServer.translate(str(n.get_meta("schluessel")))

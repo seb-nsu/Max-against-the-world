@@ -165,7 +165,7 @@ position = Vector2(900, 315)
 [node name="Characters" type="Node2D" parent="." unique_id=842424886]
 
 [node name="CharacterCicero *" parent="Characters" unique_id=1871508285 instance=ExtResource("23_cod74")]
-position = Vector2(762, 233)
+position = Vector2(760, 239)
 
 [node name="CharacterTiro *" parent="Characters" unique_id=815292910 instance=ExtResource("24_f6p4t")]
 position = Vector2(840, 300)

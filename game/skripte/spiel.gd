@@ -74,12 +74,23 @@ func _ready() -> void:
 	# ersten Raumwechsel auf die Spielauflösung. Das Spiel beginnt aber im Hauptmenü, der erste
 	# Raum kommt ohne Raumwechsel: Ohne diese Zeile sitzt er um 160×90 Pixel verschoben.
 	E.camera.restore_default_limits()
+	# Genommene Gegenstände im Zustand merken (gespeichert), statt Popochius ever_collected (R5-P-01)
+	I.item_added.connect(func(item, _figur): Zustand.gegenstand_genommen(String(item.script_name)))
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton \
 			or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
 		_ruhe = 0.0
+	# Esc überspringt sofort: die stehende Sprechblase schließen, statt auf den nächsten Klick zu
+	# warten (R5-P-15). Popochiu setzt cutscene_skipped und blendet über; die Zeile hielt bisher an.
+	if event.is_action_released("popochiu-skip") and in_szene > 0 and not testmodus:
+		_zeile_abbrechen.call_deferred()
+
+
+func _zeile_abbrechen() -> void:
+	if E.cutscene_skipped and is_instance_valid(C.player):
+		C.character_stopped_talking.emit(C.player)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -222,6 +233,7 @@ func blasen(zeile: String) -> Array[String]:
 func sagen(kuerzel: String, zeile: String) -> void:
 	if tr(zeile) == zeile:
 		push_error("Zeile %s fehlt in texte.csv" % zeile)
+	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
 	await CQGestenEinsatz.zeile(zeile)
@@ -244,7 +256,13 @@ func sagen(kuerzel: String, zeile: String) -> void:
 		Klang.zeile(kuerzel, b, tr(b))
 		if not blase_zeigen(zeile, b):
 			ohne_text.append(b)
+			# Mund bewegt sich auch ohne Sprechblase (Review 21.11., R5-EXT-02)
+			var redner: CQFigur = c if c is CQFigur and c.is_inside_tree() else null
+			if redner:
+				redner.mund_ohne_text()
 			await Klang.stimme_abwarten()
+			if is_instance_valid(redner):
+				redner.mund_ohne_text_ende()
 			continue
 		if is_instance_valid(quelle):
 			await _objekt_sagt(kuerzel, quelle, blasen_text(zeile, b))
@@ -260,12 +278,66 @@ func sagen(kuerzel: String, zeile: String) -> void:
 		var gast := not c.is_inside_tree() and is_instance_valid(R.current)
 		if gast:
 			_stimme_aus_dem_off(c, true)
+		elif c == C.player:
+			await kamera_zurueck()
+		else:
+			await _sprecher_zeigen(c)
 		await c.say(blasen_text(zeile, b))
 		if gast:
 			_stimme_aus_dem_off(c, false)
 	spricht = ""
+	if in_szene == 0:
+		await kamera_zurueck()
 	if testmodus:
 		await get_tree().process_frame
+
+
+## R5-W1-05: Spricht eine Figur außerhalb des Bildes (Grimmzahn bei x 960, Kamera bei 0), schwenkt
+## die Kamera zu ihr und nach der Szene (oder wenn Max spricht) wieder zurück zu Max.
+var _kamera_geliehen := false
+
+
+func _sprecher_zeigen(c: Node2D) -> void:
+	if not is_instance_valid(E.camera) or not is_instance_valid(R.current) or not c.is_inside_tree() \
+			or not c.visible:
+		return
+	var breite := float(R.current.width)
+	if breite <= 640.0:
+		return
+	await kamera_zu(c.global_position.x, 290.0)
+
+
+## Schwenkt die Kamera zu Raum-x (Mitte), wenn x weiter als ab_abstand von der Bildmitte liegt; nach der
+## Szene oder wenn der Spieler spricht, kehrt sie über kamera_zurueck() zu ihm zurück.
+func kamera_zu(x: float, ab_abstand := 0.0) -> void:
+	if not is_instance_valid(E.camera) or not is_instance_valid(R.current):
+		return
+	var breite := float(R.current.width)
+	if breite <= 640.0:
+		return
+	if absf(x - E.camera.get_screen_center_position().x) < maxf(ab_abstand, 1.0):
+		return
+	C.camera_owner = null
+	_kamera_geliehen = true
+	var ziel := clampf(x, 320.0, breite - 320.0)
+	if E.cutscene_skipped:
+		E.camera.position.x = ziel
+		return
+	var t := create_tween()
+	t.tween_property(E.camera, "position:x", ziel, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+
+
+func kamera_zurueck() -> void:
+	if not _kamera_geliehen:
+		return
+	_kamera_geliehen = false
+	if is_instance_valid(C.player) and is_instance_valid(E.camera) and not E.cutscene_skipped:
+		var t := create_tween()
+		t.tween_property(E.camera, "position", C.player.get_buffered_position(), 0.5) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await t.finished
+	C.camera_owner = C.player
 
 
 ## Regiezeilen (NAR) als kurze Erzählzeile oben im Bild, ohne Klick: Was passiert, erfährt der
@@ -296,7 +368,10 @@ func _erzaehlen(text: String) -> void:
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
-	await get_tree().create_timer(clampf(text.length() / 13.0, 1.6, 8.0)).timeout
+	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
+	while rest > 0.0 and not E.cutscene_skipped:   # Esc bricht ab (R5-P-15)
+		await get_tree().process_frame
+		rest -= get_process_delta_time()
 	if is_instance_valid(l):
 		var t2 := create_tween()
 		t2.tween_property(l, "modulate:a", 0.0, 0.2)
@@ -400,7 +475,7 @@ func z(kuerzel: String, zeile: String) -> Callable:
 func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 	if an:
 		R.current.add_character(c)
-		c.position = Vector2(E.width / 2.0, 140)
+		hinstellen(c, Vector2(E.width / 2.0, 140))
 		c.modulate.a = 0.0
 		c.clickable = false
 	else:
@@ -419,12 +494,15 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 ## Mit Esc überspringbar (Popochiu E.cutscene), Speichern wartet bis zum Ende.
 func szene(schritte: Array) -> void:
 	in_szene += 1
+	G.show_hover_text("")   # R5-P-29
 	if testmodus:
 		for s in schritte:
 			await s.call()
 	else:
 		await E.cutscene(schritte)
 	in_szene -= 1
+	if in_szene == 0:
+		await kamera_zurueck()
 	gesten_loesen()
 
 
@@ -750,17 +828,7 @@ func _zeiger_flaeche(obj: PopochiuClickable) -> float:
 func hingehen(ziel: PopochiuClickable) -> void:
 	if testmodus or not is_instance_valid(C.player) or not C.player.is_inside_tree():
 		return
-	var punkt := ziel.to_global(ziel.walk_to_point)
-	# Zu einer Figur geht man nicht hinein, sondern stellt sich etwa 55 Pixel seitlich vor sie, auf
-	# die Seite, von der man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel).
-	if ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0:
-		var seite := -1.0 if C.player.global_position.x < ziel.global_position.x else 1.0
-		var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
-		for abstand in [55.0, 40.0]:
-			var p := ziel.global_position + Vector2(seite * abstand * s, 0)
-			if not R.current.get_navigation_path(C.player.global_position, p).is_empty() and R.current.get_navigation_path(C.player.global_position, p)[-1].distance_to(p) < 4.0:
-				punkt = p
-				break
+	var punkt := hinpunkt(ziel, C.player.global_position)
 	if R.current.get_navigation_path(C.player.global_position, punkt).is_empty():
 		# Ohne Weg bliebe walk_to() hängen (Popochiu 2.2.1 wartet dann ewig): nicht laufen.
 		push_warning("Kein Weg von %s nach %s (%s)" % [C.player.global_position, punkt, ziel.name])
@@ -768,6 +836,87 @@ func hingehen(ziel: PopochiuClickable) -> void:
 	await C.player.walk_to(punkt)
 	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
 		C.player.schauen_zu(ziel.global_position.x)
+
+
+## Punkt, an den sich der Spieler von „von“ aus zu „ziel“ stellt (auch für den Test figuren_abstand).
+## Zu einer Figur geht man nicht hinein, sondern stellt sich seitlich vor sie, auf die Seite, von der
+## man kommt (Review Fund 24: Max verdeckte Alwin, Gollo und den Kessel). AP-05 (M-06): Abstand aus
+## den Breiten beider Figuren; geht es auf der eigenen Seite nicht (R5-P-28: links von Pixel endet
+## der Boden), dann auf der anderen. Plätze in einer dritten Figur fallen weg.
+func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
+	var punkt := ziel.to_global(ziel.walk_to_point)
+	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
+		return punkt
+	var seite := -1.0 if von.x < ziel.global_position.x else 1.0
+	var s := absf(ziel.scale.x) if ziel.scale.x != 0.0 else 1.0
+	var noetig := (_figur_breite(ziel) + _figur_breite(C.player)) / 2.0 + 8.0
+	var notfall := Vector2.INF
+	for sx in [seite, -seite]:
+		for abstand in [maxf(90.0 * s, noetig), maxf(70.0 * s, noetig * 0.85), 50.0 * s]:
+			var p: Vector2 = ziel.global_position + Vector2(sx * abstand, 0)
+			var weg: PackedVector2Array = R.current.get_navigation_path(von, p)
+			if weg.is_empty() or weg[-1].distance_to(p) >= 4.0:
+				continue
+			if figur_im_weg(p, [ziel, C.player] + mitlaeufer()) == null:
+				return p
+			if notfall == Vector2.INF:
+				notfall = p
+	if notfall != Vector2.INF:
+		return notfall
+	# Kein Platz neben der Figur (sie sitzt hinter einem Tresen, auf dem Sofa, auf einem Podest):
+	# walk_to läuft dann bis zum nächsten Punkt des Laufbereichs, und genau der zählt.
+	var weg: PackedVector2Array = R.current.get_navigation_path(von, punkt)
+	if weg.is_empty():
+		return punkt
+	# Steht dort schon jemand (R5-AN-70: vor Herrn Vier sitzt der weinende Mann), seitlich ausweichen.
+	var ende: Vector2 = weg[-1]
+	var ausser := [ziel, C.player] + mitlaeufer()
+	if figur_im_weg(ende, ausser) == null:
+		return ende
+	for dx in [-30.0, 30.0, -45.0, 45.0, -60.0, 60.0, -80.0, 80.0]:
+		var q := ende + Vector2(dx, 0)
+		var w2: PackedVector2Array = R.current.get_navigation_path(von, q)
+		if not w2.is_empty() and w2[-1].distance_to(q) < 4.0 and figur_im_weg(q, ausser) == null:
+			return q
+	return ende
+
+
+## Figuren, die mitlaufen und darum kein festes Hindernis sind: der Partner (Max oder Pixel) und
+## Tiere (Sobek, Ziegen, Kater).
+func mitlaeufer() -> Array:
+	if not is_instance_valid(R.current):
+		return []
+	return R.current.get_characters().filter(func(c): return c.script_name in ["Max", "Pixel"] \
+		or (c.has_method("bauplan") and c.bauplan().get("tier", false)))
+
+
+## Steht an „p“ schon eine Figur (außer den genannten)? Gilt als belegt, wenn die Füße weniger als
+## 60 Prozent der gemeinsamen halben Breite und weniger als 16 Pixel in der Tiefe auseinander sind.
+func figur_im_weg(p: Vector2, ausser: Array) -> PopochiuCharacter:
+	if not is_instance_valid(R.current):
+		return null
+	var breite := _figur_breite(C.player) if is_instance_valid(C.player) else 50.0
+	for c in R.current.get_characters():
+		if c in ausser or not c.visible:
+			continue
+		var d: Vector2 = c.global_position - p
+		if absf(d.y) < 16.0 and absf(d.x) < (breite + _figur_breite(c)) * 0.3:
+			return c
+	return null
+
+
+## Breite der Klickfläche einer Figur im Raum (mit Skalierung); ohne Klickfläche 50 Pixel.
+func _figur_breite(c: PopochiuCharacter) -> float:
+	var pn := c.get_node_or_null("InteractionPolygon") as CollisionPolygon2D
+	if pn == null or pn.polygon.is_empty():
+		return 50.0
+	var x0 := INF
+	var x1 := -INF
+	for p in pn.polygon:
+		var g: Vector2 = pn.global_transform * p
+		x0 = minf(x0, g.x)
+		x1 = maxf(x1, g.x)
+	return clampf(x1 - x0, 20.0, 160.0)
 
 
 ## Nehmen eines Props (Bauplan: „nehmen“, „gegenstand“). Ohne Gegenstand bleibt es bei der
@@ -803,8 +952,19 @@ func _aufheben_geste(prop: PopochiuProp, daten: Dictionary) -> void:
 	if not m is CQFigur or CQFigur.gesten_aus() or ist_pixel():
 		return
 	var zeile: String = daten.nehmen.get("zeile", "") if daten.get("nehmen") else ""
-	if not zeile.is_empty() and CQGestenEinsatz.hat_zeile(zeile):
+	# Bringt die Zeile selbst eine Greif-Geste mit, verschwindet das Prop, wenn die Hand dort ist, nicht
+	# erst nach dem Text (R5-AN-54, die Dose lag sonst 8 s weiter im Karton). Eine reine Redegeste
+	# (talk_hand) ersetzt das Greifen nicht.
+	var e: Array = CQGestenEinsatz.zeilen_eintrag(zeile) if not zeile.is_empty() else []
+	if e.size() >= 2 and String(e[1]) in ["aufheben", "benutzen"]:
+		if m.hat_animation(String(e[1])):
+			var halb: float = (m.get_node("AnimationPlayer") as AnimationPlayer).get_animation(String(e[1])).length * 0.5
+			get_tree().create_timer(halb + 0.05).timeout.connect(func():
+				if is_instance_valid(prop):
+					prop.hide())
 		return
+	if e.size() >= 2 and not String(e[1]).begins_with("talk") and String(e[0]) == "MAX":
+		return   # eine andere eigene Geste der Zeile (zeigen, hochhalten): nicht doppelt
 	var r: Array = prop.bauplan().get("rect", []) if prop.has_method("bauplan") else []
 	# Das Prop liegt mit seiner Mitte auf position (Größe aus dem Bauplan)
 	var unten := prop.global_position.y + (float(r[3]) / 2.0 if r.size() == 4 else 0.0)
@@ -995,14 +1155,70 @@ func figur_hier(sn: String, an: bool, pos := Vector2.INF) -> void:
 	if not is_instance_valid(c):
 		return
 	var da := R.current.has_character(sn)
+	# AP-04: Popochiu setzt die Figur bei jedem Bildwechsel auf ihre gemerkte Position zurück. Beim
+	# Herausnehmen die Merkung löschen, beim Hinstellen neu setzen, sonst springt die Figur zurück.
 	if an and not da:
 		if c.is_inside_tree():
 			c.get_parent().remove_child(c)
+		c.reset_buffered_position()
 		R.current.add_character(c)
 		if pos != Vector2.INF:
-			c.position = pos
+			hinstellen(c, pos)
+	elif an and pos != Vector2.INF:
+		hinstellen(c, pos)
 	elif not an and da:
 		R.current.remove_character(c)
+		c.reset_buffered_position()
+
+
+## Figur an pos stellen, ohne dass Popochiu sie zurücksetzt (AP-04).
+func hinstellen(c: PopochiuCharacter, pos: Vector2) -> void:
+	if c is CQFigur:
+		c.hinstellen(pos)
+	else:
+		c.position = pos
+		c.sync_buffered_position()
+
+
+## Figuren im aktuellen Raum, die außerhalb des Raums stehen (AP-04, Prüfung in den Anspiel-Tests).
+func figuren_ausserhalb() -> Array[String]:
+	var out: Array[String] = []
+	if not is_instance_valid(R.current):
+		return out
+	var breite := float(R.current.width) if R.current.width > 0 else 640.0
+	for c in R.current.get_characters():
+		# nur seitlich und unten: über dem Bild hängen Figuren gewollt, bevor sie hereinfallen (Dorfplatz)
+		if c.visible and (c.position.x < -20.0 or c.position.x > breite + 20.0 or c.position.y > 380.0):
+			out.append("%s bei %s (Raum %s)" % [c.script_name, c.position, R.current.script_name])
+	return out
+
+
+## AP-05 (M-06): Standplätze im aktuellen Raum. Meldet zwei Figuren am selben Platz und Plätze, an die
+## sich der Spieler beim Ansprechen in eine andere Figur stellen würde (von links und von rechts).
+func standplatz_probleme() -> Array[String]:
+	var out: Array[String] = []
+	if not is_instance_valid(R.current) or not is_instance_valid(C.player) or not C.player.is_inside_tree():
+		return out
+	var figuren: Array = R.current.get_characters().filter(func(c): return c.visible and c != C.player)
+	for i in figuren.size():
+		for k in range(i + 1, figuren.size()):
+			var a: PopochiuCharacter = figuren[i]
+			var b: PopochiuCharacter = figuren[k]
+			if a.global_position.distance_to(b.global_position) < 6.0:
+				out.append("%s und %s am selben Platz %s (Raum %s)" % [a.script_name, b.script_name,
+					a.global_position, R.current.script_name])
+	var mit := mitlaeufer()
+	for c in figuren:
+		if not c.clickable or c in mit:
+			continue
+		for sx in [-1.0, 1.0]:
+			var von: Vector2 = c.global_position + Vector2(sx * 400.0, 0)
+			var p := hinpunkt(c, von)
+			var andere := figur_im_weg(p, [c, C.player] + mit)
+			if andere != null:
+				out.append("Zu %s von %s: Spieler stünde in %s bei %s (Raum %s)" % [c.script_name,
+					"links" if sx < 0 else "rechts", andere.script_name, p, R.current.script_name])
+	return out
 
 
 #endregion
@@ -1176,7 +1392,8 @@ func prolog_beenden() -> void:
 	Klang.musik("zappomat")
 	if not testmodus:
 		# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	prolog_beendet.emit()
 	await welt_beginnen("welt-1")
 
@@ -1186,6 +1403,11 @@ func prolog_beenden() -> void:
 ## und die Wahlfächer aus dem letzten Zwischenspiel (Wert TASCHE); der
 ## Dosenöffner bleibt auf dem Dachboden (raetsel/prolog-und-welt-1.md, Was auf dem Dachboden
 ## bleibt). Der erste Raum ist der erste Raum der Welt-Tabelle.
+## Nach der Kreisblende (R5-AN-78) ist das Bild schon schwarz: der Raumwechsel blendet dann nicht noch
+## einmal aus, sonst blitzt die alte Szene kurz wieder auf.
+var _nach_blende := false
+
+
 func welt_beginnen(ab: String) -> void:
 	var mit := ["Reisetasche", PIXEL_FELD]
 	mit.append_array(CQReisetasche.PFLICHT)
@@ -1204,7 +1426,8 @@ func welt_beginnen(ab: String) -> void:
 			await geben(Bauplan.gegenstand_script_name(g.id))
 	herkunft_raum = ""
 	var erster: Dictionary = Bauplan.welten.get(ab, {}).get("raeume", [{}])[0]
-	await R.goto_room(Bauplan.raum_script_name(erster.get("id", "")))
+	await R.goto_room(Bauplan.raum_script_name(erster.get("id", "")), not _nach_blende)
+	_nach_blende = false
 
 
 ## Ist der Abschnitt in Godot gebaut? Die Raumdaten (Bauplan) können vor den Szenen da sein;
@@ -1225,7 +1448,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	Klang.geraeusch("werbeblock_start")
 	Klang.musik("werbeblock")
 	if not testmodus:
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1234,7 +1458,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	herkunft_raum = ""
 	while not E.in_room:  # ein laufender Raumwechsel würde goto_room verschlucken
 		await get_tree().process_frame
-	await R.goto_room(Bauplan.raum_script_name("dachboden"))
+	await R.goto_room(Bauplan.raum_script_name("dachboden"), not _nach_blende)
+	_nach_blende = false
 
 
 ## Finale nach Welt 4 (skript/zwischenspiele-und-finale.md, Abschnitt 4): zurück auf den
@@ -1244,7 +1469,8 @@ func zwischenspiel_beginnen(nr: int) -> void:
 func finale_beginnen() -> void:
 	Klang.jingle("welt_geschafft")
 	if not testmodus:
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.IN)
+		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+		_nach_blende = true
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1254,7 +1480,8 @@ func finale_beginnen() -> void:
 	herkunft_raum = ""
 	while not E.in_room:  # ein laufender Raumwechsel würde goto_room verschlucken
 		await get_tree().process_frame
-	await R.goto_room(Bauplan.raum_script_name("dachboden"))
+	await R.goto_room(Bauplan.raum_script_name("dachboden"), not _nach_blende)
+	_nach_blende = false
 
 
 ## Auswahl ohne Gesprächsfigur (Wünsche am Brunnen, Passwort an der Geheimtür): Popochius

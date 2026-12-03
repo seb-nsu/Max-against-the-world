@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | offen |
-| **Thread / PR** | – |
+| **Status** | in Arbeit (Teil 1 im PR) |
+| **Thread / PR** | Prio-1-Thread, [PR #52](https://github.com/seb-nsu/Max-against-the-world/pull/52) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
 | **Aufwand** | mittel (1 bis 2 Tage) |
@@ -68,6 +68,19 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 ## Achtung
 
 - keine
+
+## Umsetzung Teil 1 (Nacht 02./03.12., ohne Textänderung)
+
+- **Déjà-vu (R5-W3-26):** Pixel läuft zu `W3_APO_PIX_0180` und `0190` je einmal auf demselben Weg am Automaten vorbei (`DEJAVU_WEG` in `welt_3.gd`), die Kamera fährt dafür zum Automaten (`Spiel.kamera_zu`, neu), beim zweiten Gang flackert die Linse; danach geht Pixel zu Max zurück. Auch der Einzelgang (Pixel klickt den Automaten) ist zu sehen. GIF `ap12_dejavu.gif`.
+- **Zeitlupe (R5-AN-72):** Max biegt sich zurück (Bild 0 bis 4) und hält die Pose während der ganzen Erzählerzeile; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand im Kreuz auf (Bild 5 bis 9). Der Eintrag „vor“ in `gesten_welt_3.gd` ist dafür entfallen. GIF `ap12_zeitlupe.gif`.
+- **Morphäus fängt Pixel (R5-AN-64):** Morphäus geht von der Seite, auf der Max nicht steht, zu Pixel, spielt dort `kater_halten` (der fertige, bisher zurückgestellte Bogen W3-P30) und hält den Kater bis zur Blende; Pixel ist dafür ausgeblendet und spricht aus Morphäus' Armen. Nach dem Ebenenwechsel ist Pixel wieder sichtbar. `fangen` ist damit zurückgestellt. GIF `ap12_morphaeus_faengt_pixel.gif`.
+- **Opas Nachricht (R5-W3-24):** Piepsi steht bei x 1170 statt 1245 und ist damit ganz im Bild (Layout und Raumszene); Pixel geht vor seinem Satz an den Tisch; mit „Die Tasse kippt“ blendet der Hintergrund weich auf „Kaffee am Boden“ (neuer Schalter `W3_KAFFEE`, gleiche Bilder wie nach R13). Das Hologramm war schon gebaut (AP-08) und steht jetzt im Bild. GIF `ap12_opas_nachricht.gif`.
+- **Kammern 2 und 3 (R5-AN-71):** Der Laser wird mit `W3_KAM2_NAR_0090` matt (weiche Blende, Schalter `W3_LASER_MATT`), Max geht mit seinem Satz durch das Lasertor. In Kammer 3 springt die Tür mit `W3_KAM3_NAR_0100` auf (`W3_KAM3_TUER`, das Schlüsselloch redet dann nicht mehr), Bernd steigt mit `davonschweben` auf und blendet aus, das Huhn plumpst zu Boden und bleibt als Vordergrund liegen (`W3_KAM3_HUHN`). Ältere Spielstände mit R9d bekommen beide Schalter beim Betreten. GIFs `ap12_kammer2.gif`, `ap12_kammer3.gif`.
+- **Schluss-Strecke (R5-W3-25, Teil):** Die Dachboden-Ankunft ist seit AP-09 Teil 2 in Ankunft, Übergabe (eigener Klick mit der Zelle) und Rest geteilt. Neu: Mit `ZS3_DACH_NAR_0090` trägt Opa die Zelle zur Kiste mit den Fernbedienungen und legt sie hinein; mit `ZS3_DACH_NAR_0130` läuft Pixel hin, springt hinein, wühlt, kommt mit der Zelle im Maul zurück und legt sie auf die Werkbank (`room_dachboden.gd`, `_zelle_tragen`, `_pixel_wuehlt`). GIF `ap12_zs3_zelle_kiste.gif`.
+- **Hausmeister-Abgang (R5-AN-65, Weg):** Steht Max auf dem Weg, rollt der Hausmeister mit seiner Roll-Bildfolge hinter ihm vorbei (18 px weiter hinten) statt durch ihn hindurch. GIF `ap12_hausmeister_hinter_max.gif`.
+- Tests: `welt_3_anspiel.gd` 201/0, `prolog_durchlauf.gd` 989/0, `alles_pruefen` grün.
+
+**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
 
 ## Belege und Quellen
 

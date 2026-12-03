@@ -14,7 +14,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 55,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 32
   },
   "ring_werfen": {
    "von": 20,
