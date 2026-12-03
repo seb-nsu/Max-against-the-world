@@ -34,7 +34,7 @@ Nicht passend: eine 3D-Laufzeit für Skelett-Animation in C++, wir zeichnen 2D-S
 - MCP-Server: https://github.com/meshy-dev/meshy-mcp-server
 - Rigging und Bewegungsbibliothek: https://docs.meshy.ai/api/rigging.md
 
-Bild zu 3D, automatisches Rig für Zweibeiner, über 500 Bewegungen. Kosten bei uns: Modell mit Rig etwa 20 Credits, Bibliotheks-Clip 3, Bewegung nach Text 13, Bild mit Nano Banana 2.1 4 Credits. Keine Vierbeiner.
+Bild zu 3D, automatisches Rig für Zweibeiner, über 500 Bewegungen. Kosten bei uns: Modell mit Rig etwa 20 Credits, Bibliotheks-Clip 3, Bewegung nach Text 13, Bild mit Nano Banana 2.1 4 Credits. Vierbeiner: laut Review 02.12. (R5-EXT-03) inzwischen 127 Clips und Rig über `animation_type: quadruped`, noch nicht selbst ausprobiert.
 
 ### Blender-MCP
 https://github.com/ahujasid/blender-mcp (Paket heißt inzwischen `mcp-for-blender`)
