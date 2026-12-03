@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 26 | 3 | 0 | 0 | 38 | 67 |
+| Prolog und Finale (PF) | 27 | 4 | 0 | 0 | 36 | 67 |
 | Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 50 | 0 | 0 | 0 | 88 | 138 |
-| **gesamt** | **419** | **6** | **0** | **1** | **141** | **567** |
+| **gesamt** | **420** | **7** | **0** | **1** | **139** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -77,13 +77,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G03 | Deko Opas Haus (3×4) | Gegenstände | – | – | abgedeckt durch andere Grafik (ins Dachboden-Bild gemalt) |  |
 | PF-G04 | Zapp-O-Mat 3000 | Gegenstände | – | – | eingebaut, in main |  |
 | PF-G05 | Einsaug-Effekt | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | Sog am Zapp-O-Mat beim Ende des Prologs (spiel.gd `prolog_beenden`) |
-| PF-G06 | Werkbank-Ablage | Gegenstände | – | – | nicht eingebaut | R5-P-24 (AP-13): Mitbringsel liegen bisher als Inventarbild mit Skala dort; Prompt PF-G06 deckt Ei, Mehlsack, Zelle ab, PC-Liste Zeile 18 |
+| PF-G06 | Werkbank-Ablage | Gegenstände | quellen_031220/finale/PF-G06_werkbank_ablage.png | – | nicht eingebaut | Mitbringsel liegt beim Abgeben als Inventarbild auf der Werkbank; dauerhafte kleine Sprites (Karton, Sack, Zelle, 10 bis 16 px) im Aseprite-Durchgang, weil der Bogen verkleinert nur Farbflecken ergibt |
 | PF-G07 | Kalenderkreis | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | direkt in die Lichtfassungen gemalt (tools/grafik_finale/kalender.py): ab ZS2 doppelt, ab ZS3 mit Ausrufezeichen; Gemini-Bogen passte nicht zum gemalten Kalender |
 | PF-G08 | Dachlampe | Gegenstände | – | – | abgedeckt durch andere Grafik (Lampe per tools/stimmung.py --lampe) |  |
-| PF-G09 | Fundkiste | Gegenstände | – | – | nicht eingebaut | Kiste ist ins Bild gemalt; Füllstände für „Reste sichtbar in der Fundkiste“ (AP-16) fehlen |
+| PF-G09 | Fundkiste | Gegenstände | quellen_031220/finale/PF-G09_fundkiste.png | – | abgedeckt durch andere Grafik (Kiste voll ins Bild gemalt, Reste liegen obenauf als Inventarbilder, room_dachboden.gd `_fundkiste_obenauf`) |  |
 | PF-G10 | Werbeblock | Gegenstände | – | – | nicht eingebaut | drei Bilder, Prompts in /mnt/project-files/textdurchgang/werbeblock-prompts.md (AP-09) |
-| PF-G11 | Lukenriegel | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
-| PF-G12 | Lukenklappe offen | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G11 | Lukenriegel | Gegenstände | quellen_031220/finale/PF-G11_lukenriegel.png | finale_lukenlampe | eingebaut, auf Zweig (PR #55) | Riegel ist in beide Finale-Hintergründe gemalt (zu, offen); die Lampe blinkt bis F1d (tools/grafik_finale/effekte.py) |
+| PF-G12 | Lukenklappe offen | Gegenstände | quellen_031220/finale/PF-G12_lukenklappe_offen.png | – | nicht eingebaut | Bogen zeigt die Klappe von vorn, im Raum liegt sie flach im Boden; braucht eine Gemini-Bildbearbeitung des Finale-Hintergrunds (PC-Sitzung) |
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | aus dem Inventarbild verkleinert (tools/grafik_finale/loeffel.py): in der Ofentür, nach der Auflösung in der Teigpfütze |
 | PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | angeschnittener Kuchen ab FI_WOHN_NAR_0010; der ganze Kuchen mit Kerzen ist ins Wohnzimmer gemalt |
 | PF-G15 | Abspann-Requisiten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |

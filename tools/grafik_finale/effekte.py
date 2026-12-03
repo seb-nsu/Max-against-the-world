@@ -6,7 +6,7 @@ auf 6 Stufen je Kanal runden. B19 (Zündkapsel glimmt) und B20 (Kerzen) sind im 
 für die Stelle im Raum: das Glimmen wird hier als weicher Lichtfleck gerechnet, die Kerzen setzt
 tools/layout/prolog.yaml als finale_kerzen (Flammen von Hand, je ein bis zwei Pixel).
 
-Aufruf: python3 tools/grafik_finale/effekte.py <ordner mit den PF-Bögen>
+Aufruf: python3 tools/grafik_finale/effekte.py [<ordner mit den PF-Bögen>] (ohne Ordner nur die gerechneten Teile)
 """
 import sys
 from pathlib import Path
@@ -76,7 +76,35 @@ def glimmen():
     return np.concatenate(bilder, 1)
 
 
+def lukenlampe():
+    """G11: die rote Lampe am Lukenriegel blinkt, solange der Riegel zu ist. Bild 0 leer (gemalte Lampe leuchtet),
+    Bild 1 der Ausschnitt aus dem Finale-Hintergrund, zur Lampe hin abgedunkelt und entsättigt (Lampe aus)."""
+    hg = np.asarray(Image.open(WURZEL / "game" / "grafik" / "hintergruende" / "w0_bg_dachboden_finale_v01.png")
+                    .convert("RGB")).astype(float)
+    x0, y0, w, h = LAMPE
+    aus = hg[y0:y0 + h, x0:x0 + w]
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.sqrt(((xx - (LAMPE_MITTE[0] - x0)) / LAMPE_R[0]) ** 2 + ((yy - (LAMPE_MITTE[1] - y0)) / LAMPE_R[1]) ** 2)
+    g = np.where((d <= 1.0) & (yy + y0 <= LAMPE_UNTEN), 1.0, 0.0)     # nur das Glas, der Schein am Boden bleibt
+    grau = aus.mean(-1, keepdims=True)
+    neu = aus * (1 - 0.5 * g[..., None])
+    neu = neu + (grau * (1 - 0.5 * g[..., None]) - neu) * (0.6 * g[..., None])
+    al = np.where(g > 0, 255, 0)
+    leer = np.zeros((h, w, 4), np.uint8)
+    return np.concatenate([leer, np.dstack([np.clip(neu, 0, 255), al]).astype(np.uint8)], 1)
+
+
+LAMPE = (496, 268, 22, 22)        # Ausschnitt um das Lampenglas (x, y, w, h)
+LAMPE_MITTE = (507.5, 280.5)
+LAMPE_R = (7.0, 8.5)
+LAMPE_UNTEN = 287
+
+
 def main():
+    Image.fromarray(lukenlampe(), "RGBA").save(ZIEL / "finale_lukenlampe.png")
+    print("finale_lukenlampe 2 Bilder", LAMPE[2], "x", LAMPE[3])
+    if len(sys.argv) < 2:
+        return
     quelle = Path(sys.argv[1])
     for datei, ziel, n, groesse, rund in BOEGEN:
         a = np.asarray(Image.open(quelle / datei).convert("RGB"))

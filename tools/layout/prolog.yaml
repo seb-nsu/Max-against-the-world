@@ -95,6 +95,7 @@ dachboden:
   hintergrund: res://grafik/hintergruende/w0_bg_dachboden_v03.png
   effekte:                         # Finale (PF-B18, PF-B19, tools/grafik_finale/effekte.py)
     - {art: bild, bild: res://grafik/ambiente/finale_glimmen.png, bilder: 4, pos: [486, 257], fps: 4, wenn: FI_HEIMKEHR, sonst: "FI_ZELLE_IM_MAUL|F1c"}   # Zündkapsel glimmt unter dem Ohrensessel
+    - {art: bild, bild: res://grafik/ambiente/finale_lukenlampe.png, bilder: 2, pos: [507, 290], fps: 2, wenn: FI_HEIMKEHR, sonst: F1d}   # PF-G11: Lampe am Lukenriegel blinkt, bis die Maschine steht
     - {art: bild, bild: res://grafik/ambiente/finale_loeffel_tuer.png, pos: [324, 243], wenn: F1b, sonst: "W3_FREUND_0815|F1d"}   # PF-G13: Kochlöffel klemmt im Spalt der Ofentür (tools/grafik_finale/loeffel.py)
     - {art: bild, bild: res://grafik/ambiente/finale_loeffel_boden.png, pos: [340, 279], wenn: F1d, sonst: W3_FREUND_0815}   # PF-G13: fällt bei der Auflösung heraus und klebt am Boden (FI_AUFL_NAR_0030)
     - {art: bild, bild: res://grafik/ambiente/finale_kuchenduft.png, bilder: 6, pos: [370, 236], fps: 6, wenn: F1d}   # Kuchenduft aus der offenen Ofentür
