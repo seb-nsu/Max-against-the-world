@@ -73,7 +73,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | offen |
 | [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | offen |
 | [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | offen |
-| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | offen |
+| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | in Arbeit (Teil 1 im PR #52) |
 | [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | offen |
 
 ## Kosten

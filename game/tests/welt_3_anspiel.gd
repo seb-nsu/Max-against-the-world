@@ -154,8 +154,9 @@ func _durchlauf() -> void:
 	await _gespraech("OrakelOma", ["0110", "0130", "0150"])
 	await _ansehen("kochbuch")
 	_pruefe(Z.geloest("R4") and _hat("rezeptkarte") and Z.ist("W3_REGEL_2"), "R4 Sparschwein, Regel 2")
-	_pruefe(_objekt("sparschwein") != null and _objekt("eieruhr") != null and _objekt("vase") == null
-		and _objekt("wandtelefon") == null, "Küche: Sparschwein und Eieruhr statt Vase und Wandtelefon")
+	_pruefe(_objekt("scherben") != null and _objekt("eieruhr") != null and _objekt("sparschwein") == null
+		and _objekt("vase") == null and _objekt("wandtelefon") == null,
+		"Küche nach R4: Scherben und Eieruhr, kein Sparschwein, keine Vase und kein Wandtelefon")
 	# Omas Eieruhr weckt auch: Max wacht in der Kapsel auf und kommt über das Terminal in die Küche zurück.
 	_klick_ohne_warten("eieruhr")
 	await _warte_auf_raum("widerstandsbasis")
@@ -663,13 +664,11 @@ func _objekt(id: String) -> Node:
 	var r := _raum()
 	if r == null:
 		return null
-	var treffer: Node = null
+	# nur sichtbare Objekte: ein Klick auf ein ausgeblendetes Prop darf nicht als bestanden gelten (WF-05)
 	for o in r.get_hotspots() + r.get_props() + r.get_characters():
-		if o.has_method("objekt_id") and o.objekt_id() == id:
-			if o.visible:
-				return o
-			treffer = o
-	return treffer
+		if o.has_method("objekt_id") and o.objekt_id() == id and o.visible:
+			return o
+	return null
 
 
 func _inv(id: String) -> PopochiuInventoryItem:

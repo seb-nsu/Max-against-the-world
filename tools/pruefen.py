@@ -681,7 +681,7 @@ def pruefe_gespraeche():
 # --------------------------------------------------------------------------
 
 PLATZHALTER_FARBE = (228, 166, 114)
-KLICKFLAECHEN_GEPRUEFT = {"welt-3"}      # Abschnitte, deren Klickflächen schon nach W3-19 gesetzt sind   # orange Prop-Platzhalter aus tools/godot_raeume.py (#e4a672)
+KLICKFLAECHEN_GEPRUEFT = {"prolog", "welt-1", "welt-2", "welt-3", "welt-4", "finale"}   # seit AP-24 (WF-11) alle Abschnitte
 
 
 def png_lesen(pfad):
@@ -773,8 +773,8 @@ def pruefe_raumszenen():
             if not fertig:
                 continue
             # Klickflächen am fertigen Bild: Ausgänge mindestens 50 px breit, nichts unter der Leiste oben
-            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); gilt ab Welt 3, die
-            # älteren Abschnitte haben noch Flächen bis an den Rand (Review 17.11., X-06/X-07)
+            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); seit AP-24 (WF-11) für
+            # alle Abschnitte, als Warnung
             klickflaechen = r.get("hotspots", []) + r.get("ausgaenge", []) + r.get("props", [])
             if bauplan.stem not in KLICKFLAECHEN_GEPRUEFT:
                 klickflaechen = []
