@@ -27,7 +27,7 @@
    "bilder": 8,
    "ms": 120,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 40
   }
  }
 }

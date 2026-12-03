@@ -30,6 +30,13 @@ Konfiguration (Pfade relativ zur Konfiguration), Beispiele unter tools/lauf_rig/
   "farbe_loeschen" {"zone", "farben"}, "bein_loeschen" {"zone", "farben", "umriss", "kleid"},
   "bob": "huefte" (Körper wippt mit der Hüfthöhe aus dem Clip, "bob_faktor"),
   "alte_loecher_fuellen": true (auch Lücken füllen, die schon das Stand-Sprite hat; Verhalten der älteren Kopien).
+  Seit 03.12. (Oma und Mutter wirkten steif, Schuhe passten nicht):
+  "schuh_muster": {"zeilen": ["..MMD..", …], "farben": {"M": [r, g, b], …}, "gelenk": [x, y]} zeichnet den Schuh
+    als Seitenansicht aus einem Muster (Spitze nach rechts) statt ihn aus dem Stand zu schneiden, wenn der Stand die
+    Füße schräg oder übereinander zeigt;
+  "arm": {"zone": [y0, y1, x0, x1], "farben": […] oder weglassen (alles in der Zone), "fuellen": […],
+    "faktor": f} lässt Unterarm und Hand mit dem Armwinkel des Clips ("nah_arm") pendeln: die Zone wird ab ihrer
+    Oberkante geschert (unten am weitesten), frei werdende Pixel bekommen die nächste "fuellen"-Farbe.
 Schrittweite: schritt_px in der Ausgabe von pruefung.txt (Strecke des Standfußes je Zyklus) für AP-03.
 """
 import json, math, sys
@@ -132,11 +139,20 @@ class Streifen:
 OB = k["ober"]; UN = k["unter"]; SC = k["schuh"]
 T_OBER = Streifen(OB, k.get("ober_farben", BF))
 T_UNTER = Streifen(UN, k.get("unter_farben", BF))
-schuh_roh = bb[SC["zeilen"][0]:SC["zeilen"][1], SC["spalten"][0]:SC["spalten"][1]].copy()
-_sm = farbmaske(schuh_roh, SF)
-_sm = ndimage.binary_fill_holes(_sm)          # Muster im Schuh (andere Farben, ganz umschlossen) bleibt
-schuh_roh[~_sm] = 0
-SG = (SC["gelenk"][0] - SC["spalten"][0], SC["gelenk"][1] - SC["zeilen"][0])
+if "schuh_muster" in k:
+    _mu = k["schuh_muster"]
+    schuh_roh = np.zeros((len(_mu["zeilen"]), max(len(z) for z in _mu["zeilen"]), 4), np.uint8)
+    for _y, _z in enumerate(_mu["zeilen"]):
+        for _x, _c in enumerate(_z):
+            if _c in _mu["farben"]:
+                schuh_roh[_y, _x] = (*_mu["farben"][_c], 255)
+    SG = tuple(_mu["gelenk"])
+else:
+    schuh_roh = bb[SC["zeilen"][0]:SC["zeilen"][1], SC["spalten"][0]:SC["spalten"][1]].copy()
+    _sm = farbmaske(schuh_roh, SF)
+    _sm = ndimage.binary_fill_holes(_sm)          # Muster im Schuh (andere Farben, ganz umschlossen) bleibt
+    schuh_roh[~_sm] = 0
+    SG = (SC["gelenk"][0] - SC["spalten"][0], SC["gelenk"][1] - SC["zeilen"][0])
 
 # ---------- Rumpf ----------
 rumpf = np.array(Image.open(basis / k["rumpf_bild"]).convert("RGBA")) if "rumpf_bild" in k else st.copy()
@@ -206,6 +222,44 @@ if n_loch:
     _, (iy, ix) = ndimage.distance_transform_edt(~rm, return_indices=True)
     rumpf[loecher] = rumpf[iy[loecher], ix[loecher]]
 reste = int((farbmaske(rumpf, BF) & (np.arange(H)[:, None] >= k.get("pruef_ab", k["huefte"][1]))).sum())
+
+# Armschwung: Maske der pendelnden Teile und Füllfarbe für frei werdende Pixel
+if "arm" in k:
+    AR = k["arm"]; _y0, _y1, _x0, _x1 = AR["zone"]
+    ARM_M = np.zeros((H, W), bool)
+    _z = rumpf[_y0:_y1, _x0:_x1]
+    if AR.get("farben"):
+        _m = ndimage.binary_dilation(farbmaske(_z, AR["farben"]), np.ones((3, 3), bool)) & (_z[..., 3] > 0)
+    else:
+        _m = _z[..., 3] > 0
+    ARM_M[_y0:_y1, _x0:_x1] = _m
+    ARM_FUELL = None
+    if AR.get("fuellen"):
+        _q = farbmaske(rumpf, AR["fuellen"]) & ~ARM_M
+        _, (_iy, _ix) = ndimage.distance_transform_edt(~_q, return_indices=True)
+        ARM_FUELL = rumpf[_iy, _ix]
+    _aw = [e["nah_arm"][0] for e in daten[a0:a1]]
+    ARM_MITTE = float(np.mean(_aw))
+
+
+def arm_schwingen(rumpf_bild, t_):
+    """Unterarm und Hand scheren (rumpf_bild ohne Rand, H x W)."""
+    ii = int(math.floor(t_)); f_ = t_ - ii
+    e0, e1 = daten[ii]["nah_arm"][0], daten[min(ii + 1, len(daten) - 1)]["nah_arm"][0]
+    phi = (e0 * (1 - f_) + e1 * f_ - ARM_MITTE) * AR.get("faktor", 0.3)
+    out = rumpf_bild.copy()
+    if ARM_FUELL is not None:
+        out[ARM_M] = ARM_FUELL[ARM_M]
+    else:
+        out[ARM_M] = 0
+    ys, xs = np.nonzero(ARM_M)
+    y0 = AR["zone"][0]
+    for y, x in zip(ys, xs):
+        nx = x + int(round(math.tan(phi) * (y - y0)))
+        if 0 <= nx < W:
+            out[y, nx] = rumpf_bild[y, x]
+    return out
+
 
 R = k.get("rand", 16)
 CW, CH = W + 2 * R, H + 2 * R
@@ -282,7 +336,8 @@ for i in range(n):
     fern, nah, tief, _, w = lagen[i]
     dy = dys[i]
     hb = np.zeros((CH, CW, 4), np.uint8); hb[R:R + H, R:R + W] = hinten
-    r = np.zeros((CH, CW, 4), np.uint8); r[R:R + H, R:R + W] = rumpf
+    r = np.zeros((CH, CW, 4), np.uint8)
+    r[R:R + H, R:R + W] = arm_schwingen(rumpf, a0 + (a1 - a0) * i / n) if "arm" in k else rumpf
     if "schwingen" in k:
         sw = k["schwingen"]; ph = math.sin(2 * math.pi * sw.get("je_zyklus", 2) * i / n + sw.get("phase", 0.0))
         for y in range(R + sw["ab"], R + H):

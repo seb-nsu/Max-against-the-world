@@ -1,11 +1,193 @@
-{"stand": "stand.png", "winkel": "../../clips/opa_gang.json", "zyklus": [17, 50], "bilder": 8, "symmetrisch": true,
- "huefte": [27, 112], "huefte_fern_dx": -4,
- "ober": {"zeilen": [147, 160], "spalten": [15, 39], "laenge": 37},
- "unter": {"zeilen": [158, 174], "spalten": [15, 39], "laenge": 26},
- "schuh": {"zeilen": [172, 189], "spalten": [30, 53], "gelenk": [34, 174]},
- "rumpf_bis": 147, "zentrieren": "voll", "ausschlag": 0.6, "fuss_faktor": 0.5, "fern_dunkel": 0.8, "bob": "huefte", "bob_faktor": 0.7,
- "rand": 16, "ms": 120,
- "bein_farben": [[242, 193, 167], [181, 132, 126]],
- "schuh_farben": [[83, 45, 79], [16, 6, 13], [108, 63, 99], [46, 5, 34]],
- "umriss": [38, 43, 68], "dicke_ober": 10, "dicke_unter": 9, "dicke_saum": 8,
- "schwingen": {"ab": 120, "px": 1, "je_zyklus": 2}}
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/opa_gang.json",
+ "zyklus": [
+  17,
+  50
+ ],
+ "bilder": 8,
+ "symmetrisch": true,
+ "huefte": [
+  27,
+  112
+ ],
+ "huefte_fern_dx": -4,
+ "ober": {
+  "zeilen": [
+   147,
+   160
+  ],
+  "spalten": [
+   15,
+   39
+  ],
+  "laenge": 37
+ },
+ "unter": {
+  "zeilen": [
+   158,
+   174
+  ],
+  "spalten": [
+   15,
+   39
+  ],
+  "laenge": 26
+ },
+ "schuh": {
+  "zeilen": [
+   172,
+   189
+  ],
+  "spalten": [
+   30,
+   53
+  ],
+  "gelenk": [
+   34,
+   174
+  ]
+ },
+ "rumpf_bis": 147,
+ "zentrieren": "voll",
+ "ausschlag": 0.6,
+ "fuss_faktor": 0.5,
+ "fern_dunkel": 0.8,
+ "bob": "huefte",
+ "bob_faktor": 0.7,
+ "rand": 16,
+ "ms": 120,
+ "bein_farben": [
+  [
+   242,
+   193,
+   167
+  ],
+  [
+   181,
+   132,
+   126
+  ]
+ ],
+ "schuh_farben": [
+  [
+   96,
+   60,
+   50
+  ],
+  [
+   128,
+   86,
+   66
+  ],
+  [
+   58,
+   32,
+   28
+  ],
+  [
+   16,
+   6,
+   13
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 10,
+ "dicke_unter": 9,
+ "dicke_saum": 8,
+ "schwingen": {
+  "ab": 120,
+  "px": 1,
+  "je_zyklus": 2
+ },
+ "schuh_muster": {
+  "zeilen": [
+   "..DMMMMD............",
+   ".DMMMMMMDLL.........",
+   ".MMMMMMMMMLLLL......",
+   "DMMMMMMMMMMMMLLLL...",
+   "DMMMMMMMMMMMMMMMLL..",
+   "DMMMMMMMMMMMMMMMMMD.",
+   "DDDDDDDDDDDDDDDDDDD.",
+   "SSSS.........SSSSS.."
+  ],
+  "farben": {
+   "L": [
+    128,
+    86,
+    66
+   ],
+   "M": [
+    96,
+    60,
+    50
+   ],
+   "D": [
+    58,
+    32,
+    28
+   ],
+   "S": [
+    30,
+    16,
+    14
+   ]
+  },
+  "gelenk": [
+   4,
+   1
+  ]
+ },
+ "arm": {
+  "zone": [
+   104,
+   132,
+   10,
+   32
+  ],
+  "farben": [
+   [
+    242,
+    193,
+    167
+   ],
+   [
+    181,
+    132,
+    126
+   ],
+   [
+    108,
+    63,
+    99
+   ],
+   [
+    83,
+    45,
+    79
+   ]
+  ],
+  "fuellen": [
+   [
+    52,
+    90,
+    73
+   ],
+   [
+    40,
+    61,
+    63
+   ],
+   [
+    83,
+    45,
+    79
+   ]
+  ],
+  "faktor": 1.2
+ }
+}
