@@ -412,6 +412,8 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 - Figuren, die in mehreren Welten vorkommen (Opa als Hologramm): Varianten und Endlos-Tweens selbst beenden (21.11.).
 - `HBoxContainer` ordnet Knöpfe erst ein Bild später; Lage danach lesen. Etiketten, die kurz verschwinden sollen (Pfeile der Code-Sicht), per Alpha ausblenden statt `visible`, sonst springt die Anordnung.
 - Gesten, die einen Zustand ändern (Brille ab, Herunterfahren), laden danach eine Folgevariante (`schmidt_ohne_brille`, `mutti_aus`), sonst springt die Figur zurück.
+- `tools/alles_pruefen.py` findet keine GDScript-Fehler in `game/skripte/welt_*.gd`. Nach Änderungen dort mindestens `tests/regeln_laden.gd` laufen lassen (wenige Sekunden). Typische Falle: `var x := liste.all(...)` hat keinen festen Typ, also `var x: bool =` schreiben (03.12.).
+- Skripttabelle: Ein Auslöser ohne Doppelpunkt in einem „Ansehen“-Abschnitt wird zum Hotspot-Namen (aus „Max sieht eine der sechs Flaschen an“ wurde ein neuer Hotspot). Für Zeilen, die nur der Code spricht, einen Doppelpunkt setzen („Flaschen 1 bis 6: …“) und keine Klammern verwenden (03.12.).
 
 ### Was Sebastian sich wünscht (wiederkehrend)
 

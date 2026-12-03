@@ -43,6 +43,8 @@ weitere_schalter:
   - W2_CICERO_FORDERUNG      # Cicero hat das Grab verlangt (AGOR 0260)
   - W2_WUNDERDINGE_BEHALTEN  # Handy, Kaugummi und Kugelschreiber bis zur Parade behalten
   - W2_GESCHAFFT             # Welt 2 abgeschlossen (PARA 0360)
+  - W2_FAHRT_OLYMPIA         # Ansage 112 Jahre bis Olympia gehört (FAHR 0040 oder 0045)
+  - W2_FAHRT_SYRAKUS         # Ansage 25 Jahre bis Syrakus gehört (FAHR 0050 oder 0045)
 
 raeume:
   - id: nil_delta

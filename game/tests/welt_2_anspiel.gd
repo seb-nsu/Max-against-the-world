@@ -66,6 +66,14 @@ func _durchlauf() -> void:
 	S.vorgabe_auswahl = [0, 1, 2, 4]  # erst falsch: Mann, Katze, Pharao, Mund
 	await S.regel("benutzen_inventar", "bildtafel")
 	_pruefe(_gesagt("W2_HIER_SCH_0240") and not Z.geloest("R2a"), "Falsche Botschaft wird vorgelesen")
+	# R5-W2-04: ohne eigene Pointe kein „Ich les es vor“, nur was falsch ist
+	S.protokoll.clear()
+	S.vorgabe_auswahl = [3, 0, 1, 2]  # Ohr, Mann, Katze, Pharao: Reihenfolge falsch
+	await S.regel("benutzen_inventar", "bildtafel")
+	_pruefe(_gesagt("W2_HIER_SCH_0125") and not _gesagt("W2_HIER_SCH_0120"), "Reihenfolge falsch (0125 ohne 0120)")
+	S.vorgabe_auswahl = [7, 1, 2, 5]  # Krokodil, Katze, Pharao, Hand: Reihenfolge richtig, Inhalt falsch
+	await S.regel("benutzen_inventar", "bildtafel")
+	_pruefe(_gesagt("W2_HIER_SCH_0126") and not _gesagt("W2_HIER_SCH_0120"), "Inhalt falsch (0126)")
 	S.vorgabe_auswahl = [0, 1, 2, 3]
 	await S.regel("benutzen_inventar", "bildtafel")
 	_pruefe(Z.geloest("R2a") and Z.ist("W2_AUDIENZ"), "R2a und Audienz")
@@ -75,6 +83,8 @@ func _durchlauf() -> void:
 	for g in ["brot", "datteln", "zwiebel"]:
 		await S.geben(_sn(g))
 	await S.regel("kombinieren", "brot", "datteln")
+	await S.regel("gegenstand", "lehmoefen", "fladen")
+	_pruefe(_gesagt("W2_KUCH_MAX_0385") and Z.wert("W2_FLADEN", "") == "mit Datteln", "Fladen ohne Zwiebel im Ofen (0385)")
 	await S.regel("kombinieren", "fladen", "zwiebel")
 	await S.regel("gegenstand", "lehmoefen", "fladen")
 	await S.regel("gegenstand", "nebet", "fladen")
@@ -152,12 +162,18 @@ func _durchlauf() -> void:
 	await _geh("agora")
 	await _geh("faehrsteg_olympia")
 	await _faehre("nil_delta")
+	await _warte_bis(func(): return _gesagt("W2_NIL_HER_0975") or _gesagt("W2_NIL_MAX_0980"), 60.0)
+	_pruefe(_gesagt("W2_NIL_HER_0975") and not _gesagt("W2_NIL_MAX_0980"), "Hermes mit Papyrus, Startpass schon da (0975)")
 	await S.regel("gegenstand", "steinmetz", "entwurf")
 	_pruefe(Z.geloest("R10a") and _hat("grabstein"), "R10a Grabstein")
 	await _faehre("hafen_syrakus")
+	_pruefe(_gesagt("W2_FAHR_FAE_0045"), "Direktfahrt Ägypten nach Syrakus: 112 + 25 Jahre (0045)")
 	await _geh("grabhuegel")
 	await S.regel("gegenstand", "sockel", "grabstein")
 	_pruefe(Z.geloest("R10b"), "R10b Grab für Archimedes")
+	S.protokoll.clear()
+	await _hotspot("sockel").on_right_click()
+	_pruefe(_gesagt("W2_GRAB_MAX_0137"), "Sockel nach R10b (0137)")
 
 	# Finaltag
 	await _geh("hafen_syrakus")
@@ -178,8 +194,8 @@ func _durchlauf() -> void:
 	# R11: Parade und Wein
 	await S.geben(_sn("brennspiegel"))
 	S.vorgabe_auswahl = [0, 0, 0, 0]
-	await S.regel("benutzen_inventar", "paraden_plan")
-	_pruefe(Z.geloest("R11a"), "R11a Paraden-Plan")
+	await S.regel("benutzen", "zeremonienmeister")  # R5-W2-47: Klick öffnet den Plan
+	_pruefe(Z.geloest("R11a") and _gesagt("W2_PARA_MAX_0056"), "R11a Paraden-Plan über den Zeremonienmeister")
 	await S.geben(_sn("essigkrug"))
 	S.regel("gegenstand", "ramses", "essigkrug")
 	await _warte_auf_raum("dachboden")

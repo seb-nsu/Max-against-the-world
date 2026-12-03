@@ -121,6 +121,7 @@ Szene, läuft beim ersten Betreten des Nil-Deltas nach der ersten Fährfahrt. He
 | W2\_NIL\_HER\_0970 | Hermes | Ich muss weiter, Termine! Und falls ihr nach Olympia wollt: Euer Startpass ist in einem anderen Büro. | rennt los, bleibt stehen |
 | W2\_NIL\_MAX\_0980 | Max | Ich hab doch noch gar keinen Startpass. |  |
 | W2\_NIL\_HER\_0990 | Hermes | Eben! | weg |
+| W2\_NIL\_HER\_0975 | Hermes | Ich muss weiter, Termine! Und euer Startpass … ach, den habt ihr schon. Dann vergesst, was ich nicht gesagt habe. | statt 0970 bis 0990, wenn Max den Startpass schon hat; rennt los |
 | W2\_NIL\_MAX\_1000 | Max | Opas Papyrus. „Fein wie Staub.“ Ich les das lieber nicht als Drohung. Am besten les ich es gar nicht. | Ansehen: Opas Papyrus im Inventar (keine Nahansicht) |
 | W2\_NIL\_MAX\_1005 | Max | Opas Handschrift ist auf Papyrus noch schlechter als auf Papier. Ich hätte ehrlich nicht gedacht, dass das geht. | Ansehen: Opas Papyrus im Inventar (keine Nahansicht), zweites Mal |
 
@@ -136,6 +137,7 @@ Fahrt zwischen den Anlegestellen. Die Flusskarte zeigt Ägypten, Olympia und Syr
 | W2\_FAHR\_FAE\_0030 | Fährmann | Abfahrt. Gut festhalten, die Jahre ziehen einen gern am Ärmel. | jede Abfahrt |
 | W2\_FAHR\_FAE\_0040 | Fährmann | Hundertzwölf Jahre bis Olympia. Für euch zwei sind es zwei Minuten. Die Rechnung macht der Fluss, nicht ich. | erste Fahrt Ägypten nach Olympia |
 | W2\_FAHR\_FAE\_0050 | Fährmann | Fünfundzwanzig Jahre bis Syrakus. Eine kurze Strecke, für einen Stein gerade mal ein Nickerchen. | erste Fahrt Olympia nach Syrakus |
+| W2\_FAHR\_FAE\_0045 | Fährmann | Hundertzwölf Jahre bis Olympia, aber da halten wir nicht. // Noch fünfundzwanzig bis Syrakus. Zusammen hundertsiebenunddreißig, der Fluss rechnet genau. | erste Direktfahrt Ägypten nach Syrakus, statt 0040 und 0050 |
 | W2\_FAHR\_MAX\_0060 | Max | Die Sanduhr läuft rückwärts. Wir spulen gerade zurück, und außer dem Sand merkt das keiner. | erste Fahrt flussaufwärts |
 | W2\_FAHR\_PIX\_0070 | Pixel | Ich hasse Zeitreisen, das habe ich deinem Großvater bereits mitgeteilt. // Zeitreisen auf dem Wasser hasse ich noch mehr, weil Wasser grundsätzlich nass ist. // Und Zeitreisen auf dem Wasser mit Krokodil hasse ich am allermeisten. Glaube ich. Er sieht mich so ergeben an. | erste Fahrt überhaupt |
 | W2\_FAHR\_SOB\_0080 | Sobek | (zufriedenes Grollen) | Pixel sieht Sobek an; Lautsprecher: „Übersetzung: Er findet dich okay.“ |
@@ -203,6 +205,7 @@ Beim ersten Betreten sitzt Ramses auf dem Thron und sieht von einem Zepter zum a
 | W2\_THRO\_PIX\_0040 | Pixel | Da liegt eine Katze auf einem Kissen. Auf MEINEM Kissen. // Ich habe dieses Kissen bis eben noch nie gesehen, aber ich weiß, dass es meins ist. Das spürt man. | Schwanz zuckt |
 | W2\_THRO\_SCH\_0050 | Schreiber | Der Pharao empfängt nur schriftlich, in Hieroglyphen. Alles andere liest er nicht, also kann er nicht, also will er nicht. // Das hab ich jetzt nicht gesagt. | ohne aufzusehen |
 | W2\_THRO\_MAX\_0060 | Max | Ein Pharao, der nur Bilder liest, und ein Kater, der Eintritt verlangt. Das wird ein langer Nachmittag. |  |
+| W2\_THRO\_RAM\_0055 | Ramses | Deine Botschaft hat mich erreicht. Laut, mit Betonung. Erst der Kater, dann ich. Oder doch umgekehrt? Nein. Erst der Kater. | Max klickt Ramses an, nach der Botschaft R2a und vor der Audienz |
 
 Ansehen im Thronsaal:
 
@@ -233,7 +236,7 @@ Ansehen im Thronsaal:
 | W2\_THRO\_MAX\_0270 | Max | Eine Inschrift mit vier Feldern und darunter eine kleine Tabelle. Hier hat jemand die Spielregeln an die Wand gemeißelt. | Ansehen: Inschrift; öffnet Nahansicht |
 | W2\_THRO\_MAX\_0275 | Max | Vier Felder, eine Tabelle. Wer das gemeißelt hat, hatte Angst, es zu vergessen. | Ansehen: Inschrift, zweites Mal; öffnet Nahansicht |
 | W2\_THRO\_MAX\_0280 | Max | Erst, wer handelt. Dann, wem er dient. Dann, wen er bittet. Zuletzt die Tat als Körperteil: Ohr für Gehör, Mund für Brot, Hand für Gold. | Nahansicht Inschrift; Notizbuch Seite 2 |
-| W2\_THRO\_PIX\_0290 | Pixel | Eine Grammatik, in der das Essen ein Mund ist. // Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt. | Nahansicht Inschrift, nach dem Lesen |
+| W2\_THRO\_PIX\_0290 | Pixel | Eine Grammatik, in der das Essen ein Mund ist. // Endlich eine Sprache, die verstanden hat, worauf es im Leben ankommt. | Nahansicht Inschrift: nach dem ersten Lesen, vom Code gesprochen (GD-W2-09) |
 | W2\_THRO\_MAX\_0300 | Max | Eine hohe Tür. Dahinter klappert es, und es riecht nach Zwiebeln. Das ist die Küche. | Ansehen: Tür zur Küche |
 | W2\_THRO\_PIX\_0310 | Pixel | Zwiebeln, Brot, Datteln und Fett. Ich will dir nicht vorschreiben, wohin du gehst. // Aber wenn du nicht sofort da entlang gehst, gehe ich allein, und ich komme nicht wieder. | Ansehen: Tür zur Küche, zweites Mal |
 | W2\_THRO\_MAX\_0320 | Max | Ein goldener Teller neben dem Thron, leer. Das ist quasi ein Napf für Götter. | Ansehen: Pharaonenteller |
@@ -267,8 +270,9 @@ Der Schreiber gibt die Bildtafel mit 16 Kacheln. Max legt vier Zeichen in die Fe
 | W2\_HIER\_SCH\_0360 | Schreiber | Die ganz besonders. Die betone ich am schönsten, und deshalb schreibt hier auch niemand Beleidigungen. |  |
 | W2\_HIER\_MAX\_0100 | Max | Ich überlege noch. | Option Schreiber, beendet das Gespräch |
 | W2\_HIER\_SCH\_0110 | Schreiber | Überleg schnell. Der Pharao überlegt nämlich auch, und zwar seit elf Jahren. |  |
-| W2\_HIER\_SCH\_0120 | Schreiber | Das liest sich … Moment. Soll ich das wirklich vorlesen? Na gut. Ich les es vor. | jede falsche Kombination, Grundzeile; danach eine der Pointen oder 0220 |
-| W2\_HIER\_SCH\_0125 | Schreiber | Es ergibt keinen Sinn. Wer handelt, wem er dient, wen er bittet, und zuletzt die Tat. In dieser Reihenfolge, bitte. | falsche Kombination ohne eigene Pointe, nach 0120 |
+| W2\_HIER\_SCH\_0120 | Schreiber | Das liest sich … Moment. Soll ich das wirklich vorlesen? Na gut. Ich les es vor. | falsche Kombination mit eigener Pointe, Grundzeile; danach die Pointe |
+| W2\_HIER\_SCH\_0125 | Schreiber | Das kann ich so nicht vorlesen. Erst wer schreibt, dann wem er dient, dann wen er bittet, und zum Schluss worum. // So will es die Grammatik, und die ist älter als ich. | falsche Kombination ohne eigene Pointe, Reihenfolge falsch (ohne 0120) |
+| W2\_HIER\_SCH\_0126 | Schreiber | Die Reihenfolge stimmt schon mal. Nur der Inhalt nicht. Überleg noch mal, wer hier wem dient. | falsche Kombination ohne eigene Pointe, drei Wesen und dann eine Sache (ohne 0120) |
 | W2\_HIER\_SCH\_0130 | Schreiber | „Krokodil, Diener der Katze, bittet den Pharao um Brot.“ Das Krokodil hat Hunger. Ich würde das ernst nehmen. | Krokodil, Katze, Pharao, Mund |
 | W2\_HIER\_SCH\_0140 | Schreiber | „Mann, Diener der Katze, bittet den Pharao um Gold.“ Um Gold? Das ist mutig. Falsch, aber mutig. | Mann, Katze, Pharao, Hand |
 | W2\_HIER\_SCH\_0150 | Schreiber | „Mann, Diener des Pharaos, bittet die Katze um Gehör.“ Das ist falsch herum. Aber der Kater nickt. | Mann, Pharao, Katze, Ohr |
@@ -401,8 +405,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0085 | Max | Die leeren Amphoren stehen ordentlich in einer Reihe. Hier hat jemand nach der Party sogar aufgeräumt. | Ansehen: Leere Amphoren, zweites Mal |
 | W2\_KUCH\_MAX\_0090 | Max | Knoblauch und Kräuter hängen von der Decke. Riecht gesund, deshalb halt ich lieber Abstand. | Ansehen: Knoblauch und Kräuter |
 | W2\_KUCH\_PIX\_0095 | Pixel | Knoblauch. Den rieche ich drei Räume weit, und zwar gegen den Wind. // Er ist der einzige Grund, warum ich nicht auf der Stelle hier einziehe. | Ansehen: Knoblauch und Kräuter, zweites Mal |
-| W2\_KUCH\_MAX\_0100 | Max | Eine Amphore mit Trauben drauf. Traubensaft, steht da. Zumindest noch. | Ansehen: Traubensaft-Amphore |
-| W2\_KUCH\_MAX\_0105 | Max | Traubensaft, der in hundert Jahren Wein wird. Und danach Essig. Er hat seine Zukunft quasi schon hinter sich. | Ansehen: Traubensaft-Amphore, zweites Mal |
+| W2\_KUCH\_MAX\_0100 | Max | Ein Krug Traubensaft. Noch kein Wein. Aber mit Geduld und ein paar Jahrhunderten wird das was. | Ansehen: Traubensaft |
 | W2\_KUCH\_MAX\_0110 | Max | Ich nehm den Saft mit. Falls jemand Durst hat. Oder in ein paar Jahrhunderten Wein braucht. | Nehmen: Traubensaft; Sanduhr-Symbol im Inventar |
 | W2\_KUCH\_NEB\_0120 | Nebet | Den Saft kannst du haben. Der Pharao kann sich nicht zwischen Saft und Wein entscheiden, also trinkt er Wasser. | nach 0110 |
 | W2\_KUCH\_MAX\_0130 | Max | Dampf, überall. Hier kocht wenigstens jemand, der es wirklich kann, und nicht bloß für die Kamera. | Ansehen: Dampf |
@@ -439,6 +442,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0360 | Max | Brot mit Datteln. Das sieht aus wie ein Fehler, den jemand mit voller Absicht gemacht hat. | Brot mit Datteln kombinieren |
 | W2\_KUCH\_MAX\_0370 | Max | Und Zwiebeln obendrauf. Pixel sagt, das ist Kunst. Pixel frisst allerdings auch Spinnen. | Fladen mit Zwiebel kombinieren |
 | W2\_KUCH\_MAX\_0380 | Max | Ab in den Ofen. Und jetzt warten, ohne Fortschrittsbalken und ohne Ahnung, wie lange. | roher Fladen auf Lehmofen |
+| W2\_KUCH\_MAX\_0385 | Max | So ganz nach Rezept ist das noch nicht. Pixel guckt jedenfalls enttäuscht. | Max legt den Fladen mit Datteln, noch ohne Zwiebel, auf den Lehmofen |
 | W2\_KUCH\_PIX\_0390 | Pixel | Es knackt. Hörst du das? Das ist Kruste, die gerade entsteht. // Es ist das schönste Geräusch der Welt, gleich nach dem Geräusch eines Dosenöffners. | während des Backens |
 | W2\_KUCH\_MAX\_0400 | Max | Hier, bitte. Ein Dattel-Zwiebel-Fladen nach einem Rezept vom Kater. | Fladen mit Kruste auf Nebet |
 | W2\_KUCH\_NEB\_0410 | Nebet | Süß, scharf und knusprig. Und das Rezept ist von einer Katze! Das ist Fusion in Reinform. Der ganze Krug gehört dir. | gibt Olivenöl; Rätsel 4 gelöst |
@@ -1094,8 +1098,9 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_PIX\_0115 | Pixel | Brombeeren. Für dich sind sie verboten, für mich sind sie uninteressant. // Das ist ein seltener Moment der Einigkeit zwischen uns. Wir sollten ihn feierlich begehen. | Ansehen: Brombeeren, zweites Mal |
 | W2\_GRAB\_MAX\_0120 | Max | Alte Grabsteine, halb im Grün versunken. Namen, die keiner mehr liest, wie Profile, die seit Jahren offline sind. | Ansehen: alte Grabsteine |
 | W2\_GRAB\_MAX\_0125 | Max | Auf einem steht nur „War nett“. Kürzer kann man ein Leben echt nicht zusammenfassen. | Ansehen: alte Grabsteine, zweites Mal |
-| W2\_GRAB\_MAX\_0130 | Max | Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein. | Ansehen: leerer Sockel |
-| W2\_GRAB\_MAX\_0135 | Max | Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt. | Ansehen: leerer Sockel, zweites Mal |
+| W2\_GRAB\_MAX\_0130 | Max | Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein. | Ansehen: leerer Sockel; vor R10b |
+| W2\_GRAB\_MAX\_0135 | Max | Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt. | Ansehen: leerer Sockel, zweites Mal; vor R10b |
+| W2\_GRAB\_MAX\_0137 | Max | Der Grabstein steht wieder auf seinem Sockel. Bemoost, aber den Namen kann man lesen. | Ansehen: leerer Sockel; nach R10b |
 | W2\_GRAB\_MAX\_0140 | Max | Zypressen. Sie zeigen alle nach oben. Ich hab nachgesehen. Da ist nichts. | Ansehen: Zypressen |
 | W2\_GRAB\_MAX\_0145 | Max | Die Zypressen wiegen sich im Takt. Die Zikaden geben ihn vor. | Ansehen: Zypressen, zweites Mal |
 | W2\_GRAB\_PIX\_0150 | Pixel | Zikaden. Sie machen den ganzen Tag dasselbe Geräusch und werden dafür von Dichtern gelobt. // Ich mache den ganzen Tag dasselbe Geräusch, und werde dafür aus dem Schlafzimmer getragen. | Ansehen: Zikaden oder Zuruf Grabhügel |
@@ -1165,6 +1170,7 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | W2\_RING\_PIX\_0200 | Pixel | Ich habe geträumt. Von Stille. Von vollkommener, wunderbarer Stille. // Es war der schönste Traum seit dem mit dem Lachs, und der war wirklich außergewöhnlich. | nach dem Zeitraffer |
 | W2\_RING\_MAX\_0210 | Max | Drei Stunden. Mein Bein ist eingeschlafen und hat geträumt. Noch mal. | nach dem Zeitraffer |
 | W2\_RING\_RAM\_0220 | Ramses | Zweimal eingeschlafen. Ich könnte großzügig werten, bevor er die vierte Rede anfängt. Soll ich? Ich soll. Oder du machst weiter. | nach zwei Fehlversuchen |
+| W2\_RING\_MAX\_0225 | Max | Noch mal. Cicero redet viel, aber irgendwann muss er Luft holen. | Option: weiter versuchen, im Rede-Ringen statt W2\_HEBL\_MAX\_0290 |
 | W2\_RING\_NAR\_0230 | – | Cicero steht mit dem Rücken an der Mauer, dann auf der Mauer, dann dahinter. Er redet noch, aber außerhalb der Grube. | fünfter Treffer |
 | W2\_RING\_CIC\_0240 | Cicero | Ich bin … außerhalb. Ich habe verloren. Ich werde eine Rede darüber halten, eine lange. Nicht hier. Ich verspreche es. Hier nicht. | Sieg |
 | W2\_RING\_MAX\_0250 | Max | Ich hab gerade gegen den berühmtesten Redner der Welt gewonnen. Mit Sätzen aus einer Tonne. |  |
@@ -1186,6 +1192,9 @@ Ramses' Volk ist unbeeindruckt und will Brot und Spiele. Die Parade findet in Ol
 | W2\_PARA\_ZER\_0040 | Zeremonienmeister | Eine Parade hat eine Ordnung. Einladungen vor den Gästen, Spiegel brauchen Mittagssonne, Reden brauchen Zuhörer. // Und ein Gott kommt zuletzt, immer. Hier ist der Plan, vier Felder. Füll sie. | gibt den Paraden-Plan; Notizbuch Seite 2 |
 | W2\_PARA\_MAX\_0050 | Max | Vier Felder, vier Leute und eine Sonne über dem zweiten. Ein Stundenplan für eine Party. | Ansehen: Paraden-Plan |
 | W2\_PARA\_MAX\_0055 | Max | Die Sonne über Feld zwei ist mit Goldfarbe gemalt. Da hat jemand klare Prioritäten. | Ansehen: Paraden-Plan, zweites Mal |
+| W2\_PARA\_MAX\_0056 | Max | Der Plan! Vier Felder, und keins davon füllt sich von allein. | Max klickt den Zeremonienmeister an, solange die Parade nicht geplant ist; öffnet danach den Plan |
+| W2\_PARA\_MAX\_0057 | Max | Der Zeremonienmeister. Er hält die Feier zusammen wie andere ihre Hose: mit beiden Händen und viel Hoffnung. | Ansehen: Zeremonienmeister |
+| W2\_PARA\_MAX\_0058 | Max | Hermes. Flügel an den Schuhen und trotzdem immer zu spät. | Ansehen: Hermes |
 | W2\_PARA\_HER\_0060 | Hermes | Einladungen? Ich! Das kann ich! Zu spät, aber das kann ich! | Hermes in Feld 1 |
 | W2\_PARA\_HER\_0070 | Hermes | Die Einladungen nach den Gästen? Dann lade ich Leute ein, die schon da sind. Das ist sogar für mich zu spät. | Hermes in Feld 2 bis 4 |
 | W2\_PARA\_ARC\_0080 | Archimedes | Mittagssonne! Spiegel! Lichtstrahl über das ganze Stadion! Niemand verbrennt! Fast niemand! | Brennspiegel in Feld 2 |

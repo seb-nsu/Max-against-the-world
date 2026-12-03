@@ -107,6 +107,8 @@ FI_DACH_OPA_0060,The work. I built it while you were away. Four times twenty min
 FI_DACH_OPA_0070,The remote! The golden one! You've got it! Give it here. No. Wait. The others first.
 FI_DACH_OPA_0090,"One: the dragon egg, unbroken model. Two: the pharaoh's grain, fine-as-dust model."
 FI_DACH_OPA_0100,Three: the Eternal Energy Cell. Four: the Golden Remote. Now.
+FI_DACH_OPA_0102,"The remote, Max! Hand open, remote in. That's the whole trick."
+FI_DACH_OPA_0104,Max. The remote. I'm not holding my hand out for decoration.
 FI_DACH_OPA_0120,The detonator. Fully loaded.
 FI_DACH_OPA_0140,Detonator. With buttons.
 FI_DACH_OPA_0200,"It's working! It's working! Twelve minutes, and everything will be different!"
@@ -115,6 +117,7 @@ FI_DACH_OPA_0250,Dou… pressure overload! Safety lock! The work is protecting i
 FI_DACH_OPA_0270,No one stops my dark work! She mustn't find out before it's complete!
 FI_DACH_PIX_0020,No advert. No cow.
 FI_DACH_PIX_0020_2,"I am missing something, and until a moment ago I did not know I could miss such a thing."
+FI_DACH_PIX_0106,He's holding his hand out. You have what goes in it. That really is all the puzzle there is.
 FI_DACH_PIX_0160,Egg. Flour. Battery. Remote.
 FI_DACH_PIX_0160_2,"On channel 999 I said that out loud once, and then came an anvil."
 FI_DACH_PIX_0160_3,"Now I am saying it again, very quietly. Without an anvil, if you please."
@@ -386,7 +389,7 @@ P0_DACH_MAX_0210,Pixel's lying on the power cable. He's unerringly picked the wa
 P0_DACH_MAX_0212,"Pixel's sitting on the workbench, digesting. He does it with an astonishing amount of dignity."
 P0_DACH_MAX_0213,He's purring in his sleep. Or growling. With Pixel I've never been able to hear the difference.
 P0_DACH_MAX_0220,"I can't lift him. He weighs about as much as a full moving box, and he's holding on to the cable."
-P0_DACH_MAX_0222,"I pull again. He gets heavier while I do it. I think he does that on purpose."
+P0_DACH_MAX_0222,I pull again. He gets heavier while I do it. I think he does that on purpose.
 P0_DACH_MAX_0224,"Pulling won't do it. Pixel only gets up for one thing, and it smells of fish."
 P0_DACH_MAX_0240,"Grandpa's toolbox: screwdrivers, wire and a roll of peppermints. Grandpa has a system all of his own."
 P0_DACH_MAX_0245,"Under the wire there's a note: ""Tools for emergencies. And for Pixel."" I think that means the same thing."
@@ -420,14 +423,17 @@ P0_DACH_MAX_0694,"The channel dial. Now that there's a picture, I could tune it.
 P0_DACH_MAX_0694_2,I could go through every channel. Or I could find out which one is meant.
 P0_DACH_MAX_0840,"A note I'm not allowed to read. Grandpa, that's the meanest spoiler there is."
 P0_DACH_MAX_0842,"I hold it up to the light. Grandpa shouts: ""I can see that!"" He can't."
-P0_DACH_MAX_0846,"Grandpa. He's beaming as if he'd just invented the wheel. Next to him lies the blueprint for a square one."
+P0_DACH_MAX_0846,Grandpa. He's beaming as if he'd just invented the wheel. Next to him lies the blueprint for a square one.
 P0_DACH_MAX_0870,"Wait, did I actually agree to this? I don't think I agreed to this –"
 P0_DACH_MAX_0910,"A stuffed fish, and the sign underneath says ""Test pilot"". I really don't want to hear the story behind that."
 P0_DACH_MAX_0915,"It's wearing a tiny snorkel. Grandpa really did think of everything, except what the fish thought about it."
+P0_DACH_MAX_0918,"A box full of remotes. Grandpa never throws one away, even when the device went to the tip years ago."
 P0_DACH_MAX_0930,"A poster with a pyramid and one with a neon city. Either Grandpa has very broad taste, or he has travel plans."
 P0_DACH_MAX_0935,"Grandpa's written in the margin: ""Sunscreen. Tuna. Max?"" So I'm on a packing list. With a question mark."
 P0_DACH_MAX_0940,A toaster with a propeller. Grandpa wanted to fly breakfast to bed. It never arrived.
 P0_DACH_MAX_0942,"There's still a crumb stuck to the propeller. The toaster survived the flight. The toast, sadly, did not."
+P0_DACH_MAX_0943,Grandpa's vacuum prototype. It looks like it would rather suck up furniture than dust.
+P0_DACH_MAX_0948,"Grandpa's cookbook. Nearly every page has a grease stain, one has a dog-ear."
 P0_DACH_MAX_0960,"A record: ""Hits for Inventors, Volume 3"". Which means there are two more somewhere that are even worse."
 P0_DACH_MAX_0965,"Grandpa's ticked a song on the sleeve: ""My Heart Is a Soldering Iron"". I'm already scared of the tune."
 P0_DACH_MAX_0970,"The wingback chair. It's Grandpa-shaped. If I sit in it, I'll suddenly want to invent something."
@@ -573,17 +579,14 @@ P0_DACH_PIX_0850,I would like it on record that I hate travelling.
 P0_DACH_PIX_0850_2,"I hate time travel even more, because afterwards one never knows when breakfast is."
 P0_DACH_PIX_0850_3,"And television travel, I believe, I shall hate most of all. I simply have not done any yet."
 P0_DACH_PIX_0880,Miiiaaaow!
-P0_DACH_MAX_0918,"A box full of remotes. Grandpa never throws one away, even when the device went to the tip years ago."
 P0_DACH_PIX_0920,There are seventeen remotes in this box. Seventeen.
 P0_DACH_PIX_0920_2,"And as fate would have it, the one you need is never among them."
 P0_DACH_PIX_0925,"I have counted again, and there are still seventeen. One is missing, and I know very well which."
 P0_DACH_PIX_0925_2,"I am simply not saying, because so far nobody has asked me politely."
-P0_DACH_MAX_0943,"Grandpa's vacuum prototype. It looks like it would rather suck up furniture than dust."
 P0_DACH_PIX_0945,"That is your grandfather's vacuum cleaner. It once sucked up my ear, without warning and without apologising afterwards."
 P0_DACH_PIX_0945_2,"Since then there has been a clear agreement between us: it stays off, and I stay away."
 P0_DACH_PIX_0946,It blinked. With its switch. I saw it quite clearly.
 P0_DACH_PIX_0946_2,"We shall not discuss this further, and you will not touch it either."
-P0_DACH_MAX_0948,"Grandpa's cookbook. Nearly every page has a grease stain, one has a dog-ear."
 P0_DACH_PIX_0950,"A dog-ear on a page full of grease stains. A cat remembers such things, because they usually involve cream."
 P0_DACH_PIX_0950_2,"Your grandfather evidently does not remember, or he would not need a dog-ear."
 P0_DACH_PIX_0955,"Next to the recipe there is a date and a heart, drawn in pencil."
@@ -673,7 +676,7 @@ P0_TREP_MAX_0180,"I'm not opening any. When Grandpa puts something under the sta
 P0_TREP_MAX_0185,"I nudged one, and something inside said ""Hello"". I'm just going to keep walking like normal."
 P0_TREP_MAX_0190,"There's a tin of tuna poking out of the open box, and it's not even out of date."
 P0_TREP_MAX_0190_2,Grandpa stockpiles rations for the end of the world. So probably for today.
-P0_TREP_MAX_0195,"Grandpa's emergency rations. The apocalypse will have to manage without tuna today."
+P0_TREP_MAX_0195,Grandpa's emergency rations. The apocalypse will have to manage without tuna today.
 P0_TREP_OPA_0126,Hands off the umbrella!
 P0_WOHN_MAX_0002,"I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"So everything at his place works a bit differently, and most of it doesn't work at all."
@@ -841,6 +844,7 @@ W1_ABS_HUM_0060,"Sit down, have a drink, or go. But don't ask again. Gerald gets
 W1_ABS_MAK_0225,"Bring me a property, then we'll talk."
 W1_ABS_MAK_0230,For further questions please book a viewing. My next free slot is in three years.
 W1_ABS_MAK_0240,I've shown you everything. Everything else is in the small print. It's very small.
+W1_ABS_MAX_0012,Zeldina carries her box through the whole fairy tale without a single complaint. I'd be done after two rooms.
 W1_ABS_ROT_0170,"All said, all delivered. If you want anything else: order form. Ten minutes or it's free."
 W1_ABS_ROT_0180,I have to get going. Grandma's waiting. So is the wolf. Neither of them likes it.
 W1_ABS_SCH_0150,I've told you everything. Now I forge. The goat bleats. That's the division of labour.
@@ -849,15 +853,14 @@ W1_ABS_SMA_0130,I've told you everything. Now I have to dust. Gold gets dusty so
 W1_ABS_SMA_0140,Not another word. My back needs rest. And my hoard needs order.
 W1_ABS_STA_0110,The customer doesn't choose the wand. And the conversation doesn't choose the customer. We're done.
 W1_ABS_STA_0120,Come back when you need a wand. Or an explanation. I have neither.
+W1_ABS_TOA_0025,The princess is in good hands with you. I'll hold the fort down here. Someone has to wave when you come back.
 W1_ABS_TOA_0090,Thanks for listening! But the answers you're looking for are in another conversation!
 W1_ABS_TOA_0100,I've told you everything! Twice! Once with a hat!
 W1_ABS_WAL_0030,Clause nineteen: A conversation ends when everything has been said. Everything has been said. Please move along.
 W1_ABS_WAL_0040,I have no more questions and no more answers. Only musicals. I sing those alone.
 W1_ABS_ZEL_0010,We've talked everything through. I have to pack. A princess doesn't just move. She moves with style.
-W1_ABS_ZEL_0020,If you want to rescue me: carry a box. Otherwise: later.
-W1_ABS_MAX_0012,"Zeldina carries her box through the whole fairy tale without a single complaint. I'd be done after two rooms."
 W1_ABS_ZEL_0015,"Go on ahead. I carry, you talk, that was the deal."
-W1_ABS_TOA_0025,"The princess is in good hands with you. I'll hold the fort down here. Someone has to wave when you come back."
+W1_ABS_ZEL_0020,If you want to rescue me: carry a box. Otherwise: later.
 W1_ANK_MAX_0010,Ow.
 W1_ANK_MAX_0030,"Where are we, anyway? And why does it smell so much like a barn?"
 W1_ANK_MAX_0050,"Fantasy, then. I skipped that season, because the first episode was basically just maps."
@@ -866,7 +869,6 @@ W1_ANK_MAX_0080,Grandpa's trusting me with an egg. You'd think he knew me.
 W1_ANK_MAX_0110,Where? I don't see one.
 W1_ANK_MAX_0121,I don't have posture. I have a hoodie.
 W1_ANK_MAX_0140,"Sorry, I'm here for an egg. I've only ever rescued princesses when there were points for it."
-W1_ANK_TOA_0165,"Hey, hero! Wait! You don't even know how to get to the tower yet!"
 W1_ANK_MAX_0161,And how do you get there? Ideally without much walking.
 W1_ANK_MAX_0180,And how do I get past the troll? Only asking because trolls in games always have a ridiculous amount of hit points.
 W1_ANK_MAX_0210,Do we really have to go along with this? I only wanted to grab an egg and go home.
@@ -889,6 +891,7 @@ W1_ANK_TOA_0100,Help! Help! A hero! There's a hero!
 W1_ANK_TOA_0120,"You! You look like one! Well, almost. We'll work on the posture, but the basic shape is right!"
 W1_ANK_TOA_0130,"Doesn't matter! Princess Zeldina has been kidnapped! By the Dark Lord! She's not at Castle Crumble, I already checked!"
 W1_ANK_TOA_0150,"An egg? The Dark Lord has everything there is. Probably your egg too. He lives in the Dark Tower, back there where it goes purple."
+W1_ANK_TOA_0165,"Hey, hero! Wait! You don't even know how to get to the tower yet!"
 W1_ANK_TOA_0170,"Over the troll bridge, through the enchanted forest, then through the mine. I know that so well because I had to turn back three times."
 W1_ANK_TOA_0190,"With rules. The troll loves rules. I didn't bring any, only panic."
 W1_ANK_TOA_0200,Maybe she's up there in the castle in the clouds. But you can only get there with a beanstalk. And who has a beanstalk.
@@ -908,7 +911,7 @@ W1_BERG_GRI_0360,"Or something that looks like it. We're traditional, not fussy.
 W1_BERG_GRI_0380,"You don't. Or you give us light and sign. Or you make me a better offer. I'm a trade unionist, not a wall."
 W1_BERG_GRI_0400,Caretaker? With a bunch of keys? My own cellar? … Who vouches for you?
 W1_BERG_GRI_0420,"Deal! Strike suspended! For me. The others keep striking, just more quietly."
-W1_BERG_GRI_0425,"Give me that agreement back. A caretaker doesn't need a pay deal. A caretaker has a bunch of keys."
+W1_BERG_GRI_0425,Give me that agreement back. A caretaker doesn't need a pay deal. A caretaker has a bunch of keys.
 W1_BERG_GRI_0440,Go on. The strike stays. The strike always stays. Unless someone brings light.
 W1_BERG_GRI_0520,That … that's light. Real light. I can see my thumb. I've got one after all!
 W1_BERG_GRI_0550,"Now the agreement. Blood. Down here, next to the cross."
@@ -923,6 +926,7 @@ W1_BERG_GRI_0680,The rune door. Leads into the tower's cellar. We never used it.
 W1_BERG_GRI_0840,One with a future. And with keys. A goblin without keys stands at every door like a customer.
 W1_BERG_MAX_0020,Goblins doing nothing. But organised.
 W1_BERG_MAX_0025,"One of them has a sign: ""We are goblins, not machines."" Underneath: ""Okay, not machines either."""
+W1_BERG_MAX_0027,I'm not joining them. I'd end up on strike without even knowing what for.
 W1_BERG_MAX_0030,Most of the picket signs have no writing. The demand is so obvious nobody had to write it down.
 W1_BERG_MAX_0035,"On the back of one sign there's a shopping list: mushrooms, coffee, dignity."
 W1_BERG_MAX_0040,"Mine carts on rails, and the rails end right at the picket line. Very consistent, you have to admit."
@@ -939,8 +943,10 @@ W1_BERG_MAX_0100,"The union boss. Yellow helmet, whistle, underbite. He haggles 
 W1_BERG_MAX_0105,"He whistles when he's thinking, and he thinks a lot. His union must have a headache."
 W1_BERG_MAX_0110,"A skinny goblin with a pickaxe and a head torch. The torch is off, and that's the whole strike."
 W1_BERG_MAX_0115,He's polishing his pickaxe during the strike. In secret. Grimtooth mustn't see.
+W1_BERG_MAX_0117,He's on strike. A poke probably counts as a work order.
 W1_BERG_MAX_0120,"A round goblin with a mug, asleep standing up. Respect, I can only do that lying down."
 W1_BERG_MAX_0125,"He mumbled ""more holidays"" in his sleep. Some dreams you just have to say out loud."
+W1_BERG_MAX_0127,"He's asleep standing up. Waking him would be rude, and also work."
 W1_BERG_MAX_0140,I'm not blowing into other people's torches. They've got it hard enough already.
 W1_BERG_MAX_0150,It's hissing at me. Understood: no coffee.
 W1_BERG_MAX_0160,"A cart ride? It's ten metres to the picket line, I'd rather walk."
@@ -1009,6 +1015,8 @@ W1_BRUE_MAX_0290,Would you sing for me?
 W1_BRUE_MAX_0310,See you.
 W1_BRUE_MAX_0420,You're the little goat.
 W1_BRUE_MAX_0450,Does it say anywhere that it can't be?
+W1_BRUE_MAX_0465,Not until the bridge. He'd have shaken it off three times by then.
+W1_BRUE_MAX_0467,"She doesn't need a costume. I'm missing the small goat, not another big one."
 W1_BRUE_MAX_0470,"I've got two goats and one cat. But the troll wants three goats, so I'm either missing a goat or a rug."
 W1_BRUE_MAX_0630,But they only speak Goatish. And I don't even have an app for Goatish.
 W1_BRUE_MAX_0650,"""Don't eat me, my brother is fatter."" ""Don't eat me, my brother is even fatter."""
@@ -1020,7 +1028,7 @@ W1_BRUE_MAX_0980,Footbath. Counts.
 W1_BRUE_MAX_1020,Keep it on a bit longer. Maybe there's a sequel.
 W1_BRUE_MAX_1040,"The troll's having a bath, and the bridge is free. I'm just going to walk across, like a completely normal person."
 W1_BRUE_MAX_1045,He's splashing about and singing quietly to himself. His bow tie's lying next to the bucket.
-W1_BRUE_MAX_1047,"The XXL goat stands there like she owns the bridge. Waldemar wisely doesn't argue."
+W1_BRUE_MAX_1047,The XXL goat stands there like she owns the bridge. Waldemar wisely doesn't argue.
 W1_BRUE_MAX_1220,I haven't even set foot on the bridge yet.
 W1_BRUE_MAX_1240,And you're fine with that?
 W1_BRUE_MAX_1260,Then change the statutes.
@@ -1042,7 +1050,7 @@ W1_BRUE_PIX_0640,"I speak fluent Goatish. My grandmother taught me, a stable cat
 W1_BRUE_PIX_0640_2,"Read the text out, I shall translate. Mostly correctly."
 W1_BRUE_PIX_0660,"Baa. Do not eat me, my brother is fatter."
 W1_BRUE_PIX_0660_2,"I say this as a cat, and it was still deeply humiliating. I do not even have a brother."
-W1_BRUE_PIX_0670,"I speak fluent Goatish. But what am I supposed to tell her? Someone has to read out her lines first."
+W1_BRUE_PIX_0670,I speak fluent Goatish. But what am I supposed to tell her? Someone has to read out her lines first.
 W1_BRUE_PIX_0680,"Ba-baa, baaa baa."
 W1_BRUE_PIX_0710,"Goatish has dialects. I speak High Goatish, she apparently speaks Smithy Goatish, and one vowel makes all the difference."
 W1_BRUE_PIX_0710_2,"Once more. Slowly, and with less book this time."
@@ -1080,8 +1088,6 @@ W1_BRUE_WAL_0300_2,Come on. Before I change my mind.
 W1_BRUE_WAL_0320,Goodbye. Clause 7: Politeness is mandatory. I abide by it. Even when it's hard.
 W1_BRUE_WAL_0440,That's a cat in a rug.
 W1_BRUE_WAL_0460,… I'll check.
-W1_BRUE_MAX_0465,"Not until the bridge. He'd have shaken it off three times by then."
-W1_BRUE_MAX_0467,"She doesn't need a costume. I'm missing the small goat, not another big one."
 W1_BRUE_WAL_0460_2,No. Doesn't say so anywhere. Admitted. With a stomach ache.
 W1_BRUE_WAL_0480,STOP! Clause one! The little one first! Everyone back to the start!
 W1_BRUE_WAL_0490,"STOP! After the little one comes the middle one! Not the big one! This is a fairy tale, not a stampede!"
@@ -1126,6 +1132,7 @@ W1_DORF_MAX_0130,"Donkey, dog, cat and rooster, stacked on top of each other. Th
 W1_DORF_MAX_0135,"If those four start singing, I'm running. I hear the robbers did exactly the same back then."
 W1_DORF_MAX_0150,A village noticeboard. That's basically the internet around here: everybody pins stuff on it and nobody reads it.
 W1_DORF_MAX_0155,"One note is looking for a hero, another one is looking for a dog. The dog has way more replies."
+W1_DORF_MAX_0157,"I've got nothing to pin up. At most a note saying ""Back in five"", and that isn't true for anyone around here."
 W1_DORF_MAX_0160,"""Little Red's Delivery Service. Everything Grandma doesn't wear any more. There in ten minutes or the basket's free."""
 W1_DORF_MAX_0165,"Small print at the bottom: ""Warning, wolf in delivery area. Don't feed, don't talk to, don't call him Grandma."""
 W1_DORF_MAX_0170,"An order form. I'll take it, you never know when you'll urgently need a delivery."
@@ -1138,8 +1145,11 @@ W1_DORF_MAX_0220,"A castle on a cloud. Somebody's paying rent for that, and I wa
 W1_DORF_MAX_0225,The castle sways in the wind. Whoever lives up there definitely doesn't need a hammock any more.
 W1_DORF_MAX_0240,"""One for everything. Closing-down sale."" If a ring for everything is on special offer, something's wrong with it."
 W1_DORF_MAX_0245,"There's a note in the shop window: ""Please don't throw rings into fire. No refunds."""
+W1_DORF_MAX_0247,"Closed. Gollo only sells a single ring, and it's out right now."
 W1_DORF_MAX_0250,"A stable, but no horse anywhere, just two coconut halves. And I can still hear the sound in my head straight away."
 W1_DORF_MAX_0255,"I knocked the two halves together. Clip-clop. Now I want to ride off on an invisible horse, and nobody can stop me."
+W1_DORF_MAX_0256,"I'm not clopping those coconuts together. Someone might come riding up, with no horse at all."
+W1_DORF_MAX_0257,"Toadi. A mushroom with a servant's contract and a lot of feelings. He hops when he's nervous. So, pretty much always."
 W1_DORF_MAX_0260,"""The Prancing Pony Express."" Sounds like a delivery service where you can have a drink first."
 W1_DORF_MAX_0265,"A sign in the window: ""No entry for ring-bearers with companions."" They've had trouble here before."
 W1_DORF_MAX_0270,"Someone's hammering in there, and someone's bleating in there. I really hope those are two different people."
@@ -1155,6 +1165,7 @@ W1_DORF_MAX_0320,A patch of earth between the cobblestones. It looks like it's w
 W1_DORF_MAX_0325,The patch of earth is exactly bean-sized. Just saying.
 W1_DORF_MAX_0330,A beanstalk up into the clouds. A staircase would have done.
 W1_DORF_MAX_0335,Something's moving right at the top. Hopefully just a giant who wants to say hi and then leave.
+W1_DORF_MAX_0348,A wooden bucket on the edge of the well. It's hauled up a lot of wishes.
 W1_DORF_MAX_0350,A bucket by the well. I'll borrow it. The well nodded.
 W1_DORF_MAX_0360,Bucket's full. Water from a wishing well. I wonder if that counts as premium water.
 W1_DORF_MAX_0380,Gollo's last gold coin. It feels much heavier than such a small thing has any right to.
@@ -1181,8 +1192,9 @@ W1_DORF_MAX_0860,"A bean. I wish for something big, and I get vegetables."
 W1_DORF_MAX_0910,"""One goat, size: medium."" Send."
 W1_DORF_MAX_0950,That's not a goat. That's a sofa with horns.
 W1_DORF_MAX_1010,"Two goats. But the troll wants three, and I've got a feeling the third part's going to be unpleasant."
-W1_DORF_MAX_1012,"Two goats. Three days ago I didn't even have a hamster."
-W1_DORF_MAX_1105,"I'm not watering an empty patch. First something has to go in there that wants to grow."
+W1_DORF_MAX_1012,Two goats. Three days ago I didn't even have a hamster.
+W1_DORF_MAX_1015,"A goat in extra large. If she lies down, the village square is full."
+W1_DORF_MAX_1105,I'm not watering an empty patch. First something has to go in there that wants to grow.
 W1_DORF_MAX_1110,"Bean in, earth on top. I used to be really good at biology, for about an hour."
 W1_DORF_MAX_1130,"It's supposed to grow, not swim."
 W1_DORF_MAX_1140,"Water it. And now we wait three weeks, or –"
@@ -1208,8 +1220,6 @@ W1_DORF_PIX_0340,"I do not climb. I am carried. It is an old tradition of my anc
 W1_DORF_PIX_0340_2,To be precise: I have it upheld. By you.
 W1_DORF_PIX_0345,I have thought about it thoroughly and reached the following conclusion: I still do not climb.
 W1_DORF_PIX_0345_2,"But I shall gladly show you how to watch elegantly while others climb. That, too, is an art."
-W1_DORF_MAX_0348,"A wooden bucket on the edge of the well. It's hauled up a lot of wishes."
-W1_DORF_MAX_1015,"A goat in extra large. If she lies down, the village square is full."
 W1_DORF_PIX_0370,Wish water. I hereby wish that you do not tip it over me.
 W1_DORF_PIX_0370_2,"And look at that, it works. I shall recommend this well."
 W1_DORF_PIX_0400,"I merely wished to taste it. Among professionals, that is called quality control."
@@ -1262,7 +1272,7 @@ W1_HINT_PIX_0020,"We're strangers here. In fairy tales, strangers always ask at 
 W1_HINT_PIX_0020_2,"Also, it smells of food in there."
 W1_HINT_PIX_0030,"The bridge is clear. The enchanted forest starts beyond it. I don't like going in there, but you've got me."
 W1_HINT_PIX_0040,"The beanstalk reaches the clouds. There's a castle up there, and princesses live in castles. Climb."
-W1_HINT_PIX_0050,"Something is knocking and swearing beyond the forest. Goblins. Goblins always have a problem someone is supposed to help with."
+W1_HINT_PIX_0050,Something is knocking and swearing beyond the forest. Goblins. Goblins always have a problem someone is supposed to help with.
 W1_HINT_PIX_0060,"The mine has a back exit, and of course it leads right under the Dark Tower."
 W1_HINT_PIX_0111,The landlord's cat will not let you near the pot. She needs distracting.
 W1_HINT_PIX_0111_2,"Charming distracting. I name no names, but one of them begins with P."
@@ -1282,16 +1292,16 @@ W1_HINT_PIX_0220,"There is something sticky in the tavern. It bubbles, and I dre
 W1_HINT_PIX_0230,"Smear cheese on the spoon. I am a tomcat, not a walkthrough."
 W1_HINT_PIX_0310,"The troll wants three goats, and we have none. That is, if I may say so, a poor start."
 W1_HINT_PIX_0315,"The troll wants three goats, and we no longer have zero. I'm almost proud."
-W1_HINT_PIX_0315_2,"Count anyway. I make it fewer than three."
+W1_HINT_PIX_0315_2,Count anyway. I make it fewer than three.
 W1_HINT_PIX_0320,"One goat is eating at the blacksmith's, a second one can be ordered at the village board. The third … please no."
 W1_HINT_PIX_0330,Fetch the forge goat. Order the second with the form from the village board and give me the goatskin rug from the tavern.
 W1_HINT_PIX_0330_2,I hate everything about this.
 W1_HINT_PIX_0411,The troll is a stickler for rules. Read the bridge sign. All of it.
-W1_HINT_PIX_0414,"The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it."
 W1_HINT_PIX_0412,"The goats have to say their lines. They only speak Goatish. I am fluent, by the way."
+W1_HINT_PIX_0413,According to the statutes the troll has to go into the water. He cannot swim. Read exactly what it says.
+W1_HINT_PIX_0414,"The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it."
 W1_HINT_PIX_0415,"The goats have to say their lines. Which ones is on the sign, and goats don't read."
 W1_HINT_PIX_0415_2,"Read it out. I speak fluent Goatish, by the way."
-W1_HINT_PIX_0413,According to the statutes the troll has to go into the water. He cannot swim. Read exactly what it says.
 W1_HINT_PIX_0421,"In the fairy tale it is always the little one first, then the middle one, then the big one."
 W1_HINT_PIX_0422,"Read out the text from the statutes, I shall translate. Mostly correctly."
 W1_HINT_PIX_0423,"It says ""water"", not ""river"". There is water in other places too."
@@ -1304,10 +1314,10 @@ W1_HINT_PIX_0520,Gollo's coin belongs in the well. And then do not wish for anyt
 W1_HINT_PIX_0530,"Coin in, wish for ""something that wants to go far"". Not pizza. I say that in pain."
 W1_HINT_PIX_0611,"Alwin wants egg, milk and a glow mushroom, so a pancake that glows."
 W1_HINT_PIX_0611_2,"Ingredients have to be gathered. They do not come by themselves, I know that from the tuna."
-W1_HINT_PIX_0614,"Alwin wants a pancake that glows. Only he knows what goes into it."
-W1_HINT_PIX_0614_2,"Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0612,"Six bottles, one note. Read the note. Twice."
 W1_HINT_PIX_0612_2,"It rhymes, but it does not lie. Unlike certain noses I would rather not specify."
+W1_HINT_PIX_0614,Alwin wants a pancake that glows. Only he knows what goes into it.
+W1_HINT_PIX_0614_2,"Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0621,"Berta in the tavern has the egg, and she won't give it up. Ask me what she says. Mushroom in the enchanted forest, milk from animals with bells."
 W1_HINT_PIX_0622,"Not at the ends. Not the big ones, they are twins. And the fish oil stands to the right of the potion. Right as you see it."
 W1_HINT_PIX_0631,"Berta flees from bad music, so play her something on the lute. Then the jug from the forge, milk the goat, everything into the cauldron."
@@ -1378,8 +1388,10 @@ W1_HOGG_MAX_0120,"An empty blackboard. Either Alwin has nothing to say, or he's 
 W1_HOGG_MAX_0125,"Right down in the corner there is something after all: ""Do not wipe!"" Everything around it has been wiped."
 W1_HOGG_MAX_0130,A cauldron with something green already bubbling in it. Alwin calls it the base. I call it suspicious.
 W1_HOGG_MAX_0135,I had a look inside. There's a noodle stuck to the bottom. Something other than potions has been cooked in here.
+W1_HOGG_MAX_0137,"Just stirring won't do it. A potion needs ingredients, and more than hope."
 W1_HOGG_MAX_0140,"Six brown bottles with swapped labels, and two of them are a lot bigger. That's either magic or marketing."
 W1_HOGG_MAX_0145,"There are six rings of glue on the shelf. So the labels did exist once, and somebody didn't want them any more."
+W1_HOGG_MAX_0147,"No label, just a cork. Only a nose could tell what's in there, and it'd have to be better than mine."
 W1_HOGG_MAX_0160,"High windows. Outside there's weather, inside there's a timetable."
 W1_HOGG_MAX_0165,"A pupil flies past outside, backwards. He waves as if that were the plan."
 W1_HOGG_MAX_0170,"The headmaster. Star-spangled robe, cooking apron, ladle. He doesn't know himself what he's teaching right now."
@@ -1603,6 +1615,7 @@ W1_SCHM_MAX_0030,"An anvil. Heavy, black and quiet. The two of us would have got
 W1_SCHM_MAX_0035,"I knocked on it, and it sounds like a gong. Somewhere, someone's definitely bowing right now."
 W1_SCHM_MAX_0040,"Pans, pots, ladles, and every one has a name tag. The name thing must be contagious in this village."
 W1_SCHM_MAX_0045,"The pan is called ""Sizzlebeard"", the pot is called ""Deepwater"". I really don't want to know what the ladle's called."
+W1_SCHM_MAX_0047,"The pots have name tags. I'm not taking one, the smith would miss each of them personally."
 W1_SCHM_MAX_0050,A white goat with a little bell. She's got a sword in her mouth and she's chewing on it like gum.
 W1_SCHM_MAX_0055,The bell jingles when she chews. The smith flinches every time.
 W1_SCHM_MAX_0070,"The blacksmith. Red beard, soot on his face and the look of a man who no longer loves his goat."
@@ -1673,6 +1686,7 @@ W1_SMAU_HUM_0670,"Too posh for the Pony Express. At my place, hams hang from the
 W1_SMAU_MAX_0020,"A dragon in a headscarf, sitting in front of a pile of junk. I pictured this differently."
 W1_SMAU_MAX_0080,Bigger than Easter. Smaller than my problem.
 W1_SMAU_MAX_0085,"The egg has a faint scale pattern, and when I hold my hand over it, it's warm. It's important, I just don't know what for yet."
+W1_SMAU_MAX_0087,"Smaugi's brooding on it like it's his favourite cushion. First all this junk has to go, then we can talk about the egg."
 W1_SMAU_MAX_0100,"Gold, heaps of it. And he's sitting on it like it's a beanbag."
 W1_SMAU_MAX_0105,"A coin rolls down the pile, and Smaugi flinches. I bet he counts them in his sleep."
 W1_SMAU_MAX_0110,A crooked chandelier. Zeldina's already measuring the ceiling.
@@ -1781,6 +1795,7 @@ W1_STAB_MAX_0080,"A round window, and the dust is dancing in the light. The ligh
 W1_STAB_MAX_0085,A fly is dancing in the light. It's the only customer I've seen in here so far.
 W1_STAB_MAX_0090,The wandmaker. His monocle is so big he probably sees me in 4K.
 W1_STAB_MAX_0095,"He's nodding like he's been expecting me. Hopefully he wasn't expecting my wand as well, because I don't have one."
+W1_STAB_MAX_0097,Cheese for the wandmaker? He only takes payment that doesn't drip.
 W1_STAB_MAX_0100,Empty. But very nicely empty.
 W1_STAB_MAX_0210,I need a magic wand.
 W1_STAB_MAX_0221,A wooden spoon isn't a magic wand.
@@ -1898,6 +1913,7 @@ W1_TAV_MAX_0125,"Something's scratched into the rim of the pot: ""Do not throw i
 W1_TAV_MAX_0140,"The landlord's cat. She's sitting under the pot like a bouncer with a bow, and I'm not on the list."
 W1_TAV_MAX_0160,"The cellar door. That's where the wine is, and Humbert only goes down when he really has to."
 W1_TAV_MAX_0165,"There's dust on the threshold, and not a single footprint in it. Nobody's been down there for a long time."
+W1_TAV_MAX_0167,"Locked. Humbert has the key, and he only goes down for a really good wine."
 W1_TAV_MAX_0170,"""Wanted: dragon. Reward: five gold coins."" Somebody's pretty optimistic about dragons."
 W1_TAV_MAX_0175,"Underneath, in smaller letters: ""Please do not bring it in alive. The last one set the bar on fire."""
 W1_TAV_MAX_0180,A chicken in a basket. It's looking at me like I still owe it money.
@@ -1953,6 +1969,8 @@ W1_TAV_MAX_1290,Cheese fondue to go. I didn't even know that was a thing.
 W1_TAV_MAX_1310,No. We're definitely going to need that.
 W1_TAV_MAX_1330,On TV you always end up needing everything. Especially the stuff you already ate.
 W1_TAV_MAX_1410,"I'll take that. Humbert won't notice, he's polishing."
+W1_TAV_MAX_1422,"An egg, with Berta on top. She's glaring at me like I've already grabbed it."
+W1_TAV_MAX_1423,"An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_MAX_1425,I reach for the egg and the chicken pecks me. She sits on it like it's her savings account.
 W1_TAV_MAX_1430,"An egg, still warm. Berta's squawking at me from the rafter. I earned that."
 W1_TAV_MAX_1480,Tuna in cheese. Even I have limits somewhere.
@@ -2009,8 +2027,6 @@ W1_TAV_PIX_1300_2,"I lured the cat away, at great risk to my heart, and that giv
 W1_TAV_PIX_1320,You do not even know what for yet.
 W1_TAV_PIX_1420,You are taking a rug with you. I do not want to know why.
 W1_TAV_PIX_1420_2,"That is to say, I already suspect, and I hate everything I suspect."
-W1_TAV_MAX_1422,"An egg, with Berta on top. She's glaring at me like I've already grabbed it."
-W1_TAV_MAX_1423,"An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_PIX_1427,"Why not ask her what she wants first? I translate, for a fee."
 W1_TAV_PIX_1427_2,"The fee is tuna. You know that, and Berta suspects it."
 W1_TAV_PIX_1450,An egg. Soft-boiled. For breakfast. That is going on my list.
@@ -2040,6 +2056,7 @@ W1_THRO_MAX_0160,Stained glass with moonlight. Very dramatic. The moon's hanging
 W1_THRO_MAX_0165,"The stained glass shows Mouldword winning. That was probably the only time, and he had it put in glass."
 W1_THRO_MAX_0170,"Lord Mouldword. No nose, just two red holes that look like they've just been crying."
 W1_THRO_MAX_0175,"He sniffs and then looks around to see if anyone heard. I heard, but I'm not saying anything."
+W1_THRO_MAX_0195,"As long as he's waving that wand around, I'm not talking to him. That thing has to go first."
 W1_THRO_MAX_0230,"Water doesn't help against Dark Lords. Against trolls, sure, but that's another story."
 W1_THRO_MAX_0240,Sock open.
 W1_THRO_MAX_0280,Here. A replacement.
@@ -2053,8 +2070,7 @@ W1_THRO_MOD_0010,Who dares … atchoo … enter my throne room?
 W1_THRO_MOD_0030,Then … why are you here?
 W1_THRO_MOD_0050,THE ESTATE AGENT! She's already been here! She took photos! Of the bedroom!
 W1_THRO_MOD_0190,A cat! Cat hair! Atchoo! Get that … atchoo … beast away!
-W1_THRO_MAX_0195,"As long as he's waving that wand around, I'm not talking to him. That thing has to go first."
-W1_THRO_MOD_0197,"Give me back my wand! Without it I'm just a man with a … achoo … hanky."
+W1_THRO_MOD_0197,Give me back my wand! Without it I'm just a man with a … achoo … hanky.
 W1_THRO_MOD_0210,A wooden spoon? I have a real staff! Tremble! Atch… atchoo.
 W1_THRO_MOD_0220,Fish? I'm allergic. To everything. Atchoo.
 W1_THRO_MOD_0250,What … what is that … no … NO … AAATCHOOOO!
@@ -2124,6 +2140,7 @@ W1_TURM_MAX_0310,The brooms are sweeping Smaugi's stuff into piles and totally i
 W1_TURM_MAX_0315,One broom has wrapped a rag round its handle like a scarf. That one's going places.
 W1_TURM_MAX_0330,"Buckets, flags, rags. That's Smaugi's beginner stuff, the real stuff is probably waiting further up."
 W1_TURM_MAX_0335,"One flag has a dragon crest on it, embroidered pretty crookedly. Smaugi did that himself, you can see the effort."
+W1_TURM_MAX_0337,I'm not touching anything. Dragons count their stuff every evening. Twice.
 W1_TURM_NAR_0160,A broom catches Max and sweeps him back to the stairs in one go.
 W1_TURM_PIX_0020,"Brooms. Three of them, all enchanted. I know that look."
 W1_TURM_PIX_0020_2,"The broom at the school had it too, just before it chased me across half the classroom."
@@ -2163,13 +2180,14 @@ W1_WALD_MAX_0015,"If I jump on one, I get bigger. Or I get a stomach ache. I'd r
 W1_WALD_MAX_0020,Little blue mushrooms that glow. Night lights for dwarves.
 W1_WALD_MAX_0025,"They glow brighter when I whisper. I whispered ""hi"", and now I've got friends."
 W1_WALD_MAX_0030,"One's enough. Alwin said ""one glow mushroom"", not ""a string of fairy lights""."
-W1_WALD_MAX_0032,"One's coming with me. In an enchanted forest you never know when you'll need a night-light."
+W1_WALD_MAX_0032,One's coming with me. In an enchanted forest you never know when you'll need a night-light.
 W1_WALD_MAX_0050,A bush full of pink roses. All closed. Like a chat where nobody wants to text first.
 W1_WALD_MAX_0055,"One rose twitches when I look at it. It's about to go, like me right before a sneeze."
 W1_WALD_MAX_0070,Open. And full of pollen. Anyone with hay fever would turn round immediately.
 W1_WALD_MAX_0075,The air's yellow. I'm holding my breath and still seeing yellow. The bush has won.
 W1_WALD_MAX_0080,"A delivery cart full of crates: ""Fragile"", ""Grandma"" and ""Goat, spare""."
 W1_WALD_MAX_0085,"One crate says ""Wolf, return"". This fairy tale has a serious returns problem."
+W1_WALD_MAX_0087,"Nothing but boxes marked ""Grandma"". I'd better not mix anything up."
 W1_WALD_MAX_0090,"""Little Red's Ketchup. Red as Grandma's hood."" At least it's not blood."
 W1_WALD_MAX_0095,"On the back it says: ""For wolf bites, apply twice."" That's very practical and very worrying at the same time."
 W1_WALD_MAX_0110,A bottle of ketchup. In case I have to sign something. Or find chips somewhere.
@@ -2286,8 +2304,10 @@ W1_WECH_MAX_0050,"Okay, hands. Missed those."
 W1_WECH_MAX_0060,I felt kind of weird without me.
 W1_WECH_MAX_0090,"That's Pixel's territory. I don't have claws, just trainers, and one of my laces is undone."
 W1_WECH_MAX_0100,Meow? Meow. I think it said no. Or it's hungry.
-W1_WECH_MAX_0102,"Baa? … She just keeps chewing. For Goatish I need Pixel."
-W1_WECH_MAX_0104,"I'd better not say anything. He's already looking for someone to blame."
+W1_WECH_MAX_0102,Baa? … She just keeps chewing. For Goatish I need Pixel.
+W1_WECH_MAX_0104,I'd better not say anything. He's already looking for someone to blame.
+W1_WECH_MAX_0106,"Pixel. Ever since we got into the TV, he acts like this is his territory. To be fair, he does that at home too."
+W1_WECH_MAX_0108,"Pixel won't be scratched. He's busy, he says. Busy with what, he doesn't say."
 W1_WECH_PIX_0010,I am taking over. Try not to miss anything important in the meantime.
 W1_WECH_PIX_0020,"Four paws, one brain and no inventory. I am ready. Always have been."
 W1_WECH_PIX_0030,Paws instead of hands. You will notice that it is a promotion.
@@ -2559,6 +2579,7 @@ W2_DISK_HER_0090,Tiro was in the stadium last night! I saw him clearly! I was be
 W2_DISK_HER_0100,And it was the Sphinx! Definitely! Or fairly definitely. I have to go!
 W2_DISK_HER_0240,"If it was me, Leonidas told the truth twice. He can't manage that even with a run-up."
 W2_DISK_LEO_0010,THE DISCUS IS GONE! THE OFFICIAL ONE! STOLEN! LAST NIGHT! IN THE STADIUM!
+W2_DISK_LEO_0010_2,AND EVERYONE HERE LIES EXACTLY ONCE! OLYMPIC TRADITION!
 W2_DISK_LEO_0050,IT WAS HERMES!
 W2_DISK_LEO_0060,IT WASN'T ME!
 W2_DISK_LEO_0220,ME? THEN I'D HAVE LIED TWICE! I ONLY LIE ONCE! ON PRINCIPLE!
@@ -2627,7 +2648,6 @@ W2_DUEL_MAX_0340,"A phone isn't a miracle here, it's a magic stone with three pe
 W2_DUEL_MAX_0360,"Throw Pixel at the court cat? Then there'll be fur, everywhere. Better let them talk first."
 W2_DUEL_NAR_0230,"Max chews. A pink bubble grows, comes loose, rises and floats glowing up to the ceiling."
 W2_DUEL_NAR_0260,A beam of light shoots from the mirror across the columns and ends in a white flash. The court cat falls off the cushion.
-W2_DUEL_PIX_0265,"The pricier trick. But you still have the gum. Clever, for a human."
 W2_DUEL_NAR_0280,"Scribe, fanners, servants and Sobek bow to Pixel. The court cat counts again. Three times."
 W2_DUEL_PIX_0040,Excuse me. You are sitting on my cushion.
 W2_DUEL_PIX_0060,"I am a god, you sofa-cushion dweller. The crocodile bowed to me, the ferryman bowed,"
@@ -2642,6 +2662,7 @@ W2_DUEL_PIX_0150_2,"Your dates, on the other hand, do not shine. They merely sti
 W2_DUEL_PIX_0160,"The god naturally keeps his offering. That is a divine privilege, and I take it very seriously."
 W2_DUEL_PIX_0190,"That, my dear, is a following with teeth."
 W2_DUEL_PIX_0190_2,Your fanners have fans. My following has sixty-two teeth and very little patience. I counted.
+W2_DUEL_PIX_0265,"The pricier trick. But you still have the gum. Clever, for a human."
 W2_DUEL_PIX_0300,Did he just say it was worn out?
 W2_DUEL_PIX_0300_2,"It is not worn out. It is perfect, it has exactly the right hollow, and it is mine."
 W2_DUEL_PIX_0300_3,I am a god. Gods do not wear things out. They wear them in.
@@ -2652,6 +2673,8 @@ W2_DUEL_RAM_0270,A miracle! Or an accident! Or … no. A miracle. I've decided. 
 W2_DUEL_SOB_0200,(happy snort)
 W2_FAHR_FAE_0030,"Departure. Hold on tight, the years like to tug at your sleeve."
 W2_FAHR_FAE_0040,"A hundred and twelve years to Olympia. For you two it's two minutes. The river does the maths, not me."
+W2_FAHR_FAE_0045,"A hundred and twelve years to Olympia, but we're not stopping there."
+W2_FAHR_FAE_0045_2,"Another twenty-five to Syracuse. A hundred and thirty-seven altogether, the river counts exactly."
 W2_FAHR_FAE_0050,"Twenty-five years to Syracuse. A short stretch, for a stone barely a nap."
 W2_FAHR_FAE_0280,Olympia. Everyone off who likes sport. I'm staying put.
 W2_FAHR_FAE_0290,"Syracuse, end of the line. After this there's only sea, and the sea doesn't take cats."
@@ -2730,6 +2753,7 @@ W2_GRAB_MAX_0120,"Old gravestones, half sunk in the green. Names nobody reads an
 W2_GRAB_MAX_0125,"One just says ""Was nice"". You really can't sum up a life any shorter."
 W2_GRAB_MAX_0130,"An empty stone plinth in a clearing. There's clearly someone missing on top. Well, his stone."
 W2_GRAB_MAX_0135,A plinth without a stone. It stands out as much as Grandpa's armchair when Grandpa isn't in it.
+W2_GRAB_MAX_0137,"The gravestone is back on its plinth. Mossy, but you can read the name."
 W2_GRAB_MAX_0140,Cypresses. They all point upwards. I've checked. There's nothing there.
 W2_GRAB_MAX_0145,The cypresses sway in time. The cicadas set the beat.
 W2_GRAB_MAX_0160,"The stone goes on the plinth. Weathered, mossy, one hundred and thirty-seven years old and fresh from the Nile."
@@ -2829,7 +2853,9 @@ W2_HIER_SCH_0070,"Who you are, whom you serve, whom you ask, and for what. And p
 W2_HIER_SCH_0090,"Everything, word for word and with feeling. That's my job, and I haven't got another one."
 W2_HIER_SCH_0110,"Think fast. The pharaoh's thinking too, you see, and has been for eleven years."
 W2_HIER_SCH_0120,That reads as... one moment. Should I really read that out? Oh well. I'll read it out.
-W2_HIER_SCH_0125,"It makes no sense. Who acts, whom he serves, whom he asks, and the deed last. In that order, please."
+W2_HIER_SCH_0125,"I can't read it out like that. First who's writing, then whom he serves, then whom he asks, and last of all what for."
+W2_HIER_SCH_0125_2,"That's how the grammar wants it, and the grammar is older than me."
+W2_HIER_SCH_0126,"Well, the order's right. Just not the content. Think again about who serves whom here."
 W2_HIER_SCH_0130,"""Crocodile, servant of the cat, asks the pharaoh for bread."" The crocodile is hungry. I'd take that seriously."
 W2_HIER_SCH_0140,"""Man, servant of the cat, asks the pharaoh for gold."" For gold? That's brave. Wrong, but brave."
 W2_HIER_SCH_0150,"""Man, servant of the pharaoh, asks the cat for a hearing."" That's the wrong way round. But the cat is nodding."
@@ -3087,8 +3113,7 @@ W2_KUCH_MAX_0065,I count the jars and stop at twelve. There's bound to be a thie
 W2_KUCH_MAX_0080,"Empty amphorae. If these were deposit bottles, I could easily afford a ferry ride."
 W2_KUCH_MAX_0085,The empty amphorae are standing neatly in a row. Someone even tidied up after the party here.
 W2_KUCH_MAX_0090,"Garlic and herbs hanging from the ceiling. Smells healthy, so I'd rather keep my distance."
-W2_KUCH_MAX_0100,"An amphora with grapes on it. Grape juice, it says. For now, anyway."
-W2_KUCH_MAX_0105,Grape juice that will be wine in a hundred years. And vinegar after that. Its future is more or less behind it.
+W2_KUCH_MAX_0100,"A jug of grape juice. Not wine yet. But give it patience and a few centuries, and it'll get there."
 W2_KUCH_MAX_0110,I'll take the juice. In case someone's thirsty. Or needs wine in a few centuries.
 W2_KUCH_MAX_0130,"Steam, everywhere. At least someone here actually knows how to cook, and not just for the camera."
 W2_KUCH_MAX_0135,I breathed in the steam. Now I'm about five percent lentil stew.
@@ -3106,6 +3131,7 @@ W2_KUCH_MAX_0350,An onion. The only ingredient that fights back.
 W2_KUCH_MAX_0360,Bread with dates. That looks like a mistake somebody made completely on purpose.
 W2_KUCH_MAX_0370,"And onions on top. Pixel says it's art. Then again, Pixel also eats spiders."
 W2_KUCH_MAX_0380,"Into the oven. And now wait, with no progress bar and no idea how long."
+W2_KUCH_MAX_0385,"That's not quite the recipe yet. Pixel looks disappointed, anyway."
 W2_KUCH_MAX_0400,Here you go. A date-and-onion flatbread from a recipe by the cat.
 W2_KUCH_MAX_0430,"A jar of olive oil, pretty heavy. Smells of salad."
 W2_KUCH_MAX_0435,The jar is slippery. I'm carrying it like a baby that doesn't like me.
@@ -3172,6 +3198,7 @@ W2_NIL_FAE_1040,That's the whole argument. Meanwhile the pyramid stands there an
 W2_NIL_HER_0910,"Post! Express post! Urgent and older than me! Sorry, I took a wrong turn at the oracle!"
 W2_NIL_HER_0930,"Sender ""Konrad, attic"". Delivery took about three thousand years. That's still within the guarantee."
 W2_NIL_HER_0970,"I have to go, appointments! And if you want to go to Olympia: your entry pass is in another office."
+W2_NIL_HER_0975,"Got to go, appointments! And your starting pass... oh, you've already got it. Then forget what I didn't say."
 W2_NIL_HER_0990,Exactly!
 W2_NIL_MAX_0010,"Sand. In my shoe, in my hoodie and, as I've just noticed, in the charging port too. Great."
 W2_NIL_MAX_0030,Channel 7. I've landed in a documentary you can't fast-forward. And the heat is unfortunately real.
@@ -3281,6 +3308,9 @@ W2_PARA_HER_0070,The invitations after the guests? Then I'd be inviting people w
 W2_PARA_HER_0340,"Wait! Another letter! From ""Konrad, attic""! No, hang on. That's the same one. It was just in another bag."
 W2_PARA_MAX_0050,"Four fields, four people and a sun over the second one. A timetable for a party."
 W2_PARA_MAX_0055,The sun over field two is painted in gold. Someone's got clear priorities.
+W2_PARA_MAX_0056,"The plan! Four fields, and not one of them fills itself."
+W2_PARA_MAX_0057,The master of ceremonies. He holds the celebration together the way other people hold up their trousers: with both hands and a lot of hope.
+W2_PARA_MAX_0058,Hermes. Wings on his shoes and still always late.
 W2_PARA_MAX_0170,"Here, wine. It used to be vinegar, and before that it was already wine once. Long story, short ferry ride."
 W2_PARA_MAX_0240,And to finish: three percent battery. Torch on.
 W2_PARA_MAX_0280,"A golden sack, heavy and soft, with a seal. The second of four. And I did sport for it. More than in the whole of last year."
@@ -3342,6 +3372,7 @@ W2_RING_MAX_0140,You talk like someone who listens to himself because nobody els
 W2_RING_MAX_0150,Do you ever breathe?
 W2_RING_MAX_0170,Anyone who talks that long is afraid of the end of the sentence.
 W2_RING_MAX_0210,Three hours. My leg fell asleep and had a dream. Again.
+W2_RING_MAX_0225,"Again. Cicero talks a lot, but sooner or later he has to breathe."
 W2_RING_MAX_0250,I've just beaten the most famous orator in the world. With sentences from a barrel.
 W2_RING_MAX_0280,The gold medal is made of leaves. Green leaves. I did five sports and got a salad for it.
 W2_RING_MAX_0285,The wreath is prickly. I'm wearing it anyway. Winners suffer in silence.
@@ -3437,7 +3468,6 @@ W2_SPHX_MAX_0190,What has four legs in the morning …
 W2_SPHX_MAX_0210,Can you give me a letter of recommendation?
 W2_SPHX_MAX_0230,I'll think of something.
 W2_SPHX_MAX_0250,I'll set you a riddle.
-W2_SPHX_SPH_0255,"A riddle needs three clues, mortal. You do not have that many. Look more closely at your wonders."
 W2_SPHX_MAX_0490,A phone.
 W2_SPHX_MAX_0500,Chewing gum.
 W2_SPHX_MAX_0510,A ballpoint pen.
@@ -3471,6 +3501,7 @@ W2_SPHX_SPH_0180_2,I notice everything. Except what I don't know.
 W2_SPHX_SPH_0200,Man. That's mine. That was mine. Everybody says that. A tourist even scribbled it onto me the other day.
 W2_SPHX_SPH_0220,"Only in riddle form, I can't do it any other way. ""Whoever reads this and doesn't understand had better stamp before he asks."" Take it."
 W2_SPHX_SPH_0240,"Everyone says that, and then they never come back. I wait anyway. I'm made of stone, I can't do anything else."
+W2_SPHX_SPH_0255,"A riddle needs three clues, mortal. You do not have that many. Look more closely at your wonders."
 W2_SPHX_SPH_0260,Chewing gum doesn't ring.
 W2_SPHX_SPH_0270,Chewing gum doesn't glow. Not even briefly.
 W2_SPHX_SPH_0280,"A chewing gum has no percent. A chewing gum has flavour, if only briefly."
@@ -3636,6 +3667,7 @@ W2_THRO_PIX_0310_2,"But if you do not go that way immediately, I shall go alone,
 W2_THRO_PIX_0325,"A golden bowl, and it is empty. That is an invitation."
 W2_THRO_PIX_0325_2,One nobody here seems to accept. I do. I always accept invitations.
 W2_THRO_RAM_0020,Who is that? A visitor? Or a petitioner? Or … could it be both? Oh no. That's too much.
+W2_THRO_RAM_0055,"Your message has reached me. Loudly, with feeling. First the cat, then me. Or the other way round? No. First the cat."
 W2_THRO_RAM_0340,"The plate? Take it. Or don't. No, take it. Or … oh, it's already gone. Good. Then that's decided."
 W2_THRO_SCH_0050,"The pharaoh only receives in writing, in hieroglyphs. He doesn't read anything else, so he can't, so he won't."
 W2_THRO_SCH_0050_2,You didn't hear that from me.
@@ -3961,10 +3993,13 @@ W3_BAS_PIX_0525_2,That is work. Unpaid work. I only mention it so that it has be
 W3_BAS_PIX_0530,"He is lying there, smiling and drooling slightly. I took a photo of him."
 W3_BAS_PIX_0530_2,"Mentally, of course. For ever. I shall look at it on bad days."
 W3_BAS_PIX_0540,Shake. With both paws. He will wake up and pretend he woke up on his own.
+W3_BAS_PIX_0545,He is lying too deep in the tower. My shaking does not reach that far.
+W3_BAS_PIX_0545_2,"Fifty floors. I shake thoroughly, but not through concrete."
 W3_BAS_PIX_0600,"Window open. Snow falls on the pod, and over there it is now snowing somewhere it should not."
 W3_BAS_PIX_0600_2,I am the weather. I have always wanted to be.
 W3_BAS_PIX_0610,"Window shut. I am wet, as always."
 W3_BAS_PIX_0610_2,"If this world had a motto, it would be this: Pixel is wet."
+W3_BAS_PIX_0615,"The window stays open. Max is not finished over there, and I am finally nice and cold."
 W3_BAS_PIX_0625,The shaft is calling me. I can hear it clearly. It says: crawl.
 W3_BAS_PIX_0625_2,I say: later. A professional does not let every hole in the wall order him about.
 W3_BAS_PIX_0630,"A shaft, narrow, dark and made of metal. Any cat would go in there."
@@ -4130,6 +4165,8 @@ W3_ENDE_NAR_0010_2,Pixel is sitting on the edge pretending he was asleep.
 W3_ENDE_NAR_0090,Out on the street the phone box rings. Louder than usual. With a jingle.
 W3_ENDE_PIX_0020,"You have got it, and I have got the window. So we both worked."
 W3_ENDE_PIX_0020_2,"But only one of us got wet doing it, and I will not tell you who. You know."
+W3_ENDE_PIX_0022,"You have it, and I kept an eye on your body. So we both did some work."
+W3_ENDE_PIX_0022_2,"But only one of us was smiling in his sleep the whole time, and I shan't tell you who. You know."
 W3_ENDE_PIX_0080,You did not once ask me for the solution. I admit that only very reluctantly.
 W3_ENDE_PIX_0080_2,I had them all prepared. A waste of good work.
 W3_ENDE_PIX_0110,For you. It sounds like milk.
@@ -4137,6 +4174,17 @@ W3_ENDE_PIX_0110_2,Do not ask me what milk sounds like. I just know.
 W3_ENDE_PIX_0130,"Wet in, wet out. I will not miss this world."
 W3_ENDE_PIX_0130_2,"Except the towel. The towel is coming with me, and nobody is going to stop me."
 W3_ENDE_REB_0050,"Thanks, kid. We're moving now. Into a house with windows. We're keeping the sunglasses."
+W3_HINT_PIX_0010,"I cannot think of anything you need to do right now. Enjoy it. In this world, that never lasts long."
+W3_HINT_PIX_0020,"The man in the hat has let you into the alley. There is a machine back there, and I have a feeling it is waiting for you."
+W3_HINT_PIX_0030,"The door at the glass entrance talks to everyone now. Behind it, things go up. A long way up."
+W3_HINT_PIX_0040,Somewhere on this street someone is baking who already knows you are about to ring the bell. I can smell it from here.
+W3_HINT_PIX_0050,There is an armoured door in the undercity that we have never been to.
+W3_HINT_PIX_0050_2,I do not like going where I have never been. You are less sensitive about that.
+W3_HINT_PIX_0060,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
+W3_HINT_PIX_0070,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
+W3_HINT_PIX_0080,"One more chamber. The last one, according to M.O.T.H.E.R. I'm counting anyway."
+W3_HINT_PIX_0090,"It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
+W3_HINT_PIX_0100,"You won't get out of the tower on your own. I'm in the base, right next to your pod. Switch to me."
 W3_HINT_PIX_0110,The man in the hat wants to know what a human would do in your place. Humans rarely do the right thing.
 W3_HINT_PIX_0110_2,Look at what the people on the street get up to. None of it is sensible.
 W3_HINT_PIX_0120,"Look at the people on the street. The crying man, the one with the umbrella, the one with the music."
@@ -4312,7 +4360,6 @@ W3_KAM1_MUT_0490,"Very good. Test passed. You won't manage this, but I believe i
 W3_KAM1_MUT_0510,Your cake is in another test chamber.
 W3_KAM1_MUT_0560,Resetting. As with all my test subjects.
 W3_KAM1_MUT_0570,No swaps left. You may leave and come back. I forget nothing. But I pretend to. For your own good.
-W3_KAM1_PIX_0575,"Leave? Through which door? Switch to me and back, and she'll pretend nothing happened."
 W3_KAM1_NAR_0010,White. White everywhere. Max is standing in a chamber of panels that all look the same.
 W3_KAM1_NAR_0010_2,A red button in the floor. A door. A loudspeaker.
 W3_KAM1_NAR_0090,Max pulls the trigger. A shimmering round hole opens in the wall.
@@ -4329,6 +4376,7 @@ W3_KAM1_PIX_0365_2,"That is the cruellest thing you can tell an animal with a no
 W3_KAM1_PIX_0380,Cardboard. Not even dog-biscuit level. I did not know there was anything below that.
 W3_KAM1_PIX_0480,He floated away after a single minute. I have stayed by your side for fourteen years.
 W3_KAM1_PIX_0480_2,"And nobody, really nobody, has ever called after me."
+W3_KAM1_PIX_0575,"Leave? Through which door? Switch to me and back, and she'll pretend nothing happened."
 W3_KAM1_PIX_0600,You are giving the cube tuna. My tuna. I saw that.
 W3_KAM1_PIX_0910,All white. All clean. Nowhere to sleep that does not look like a test. I hate it here on principle.
 W3_KAM1_PIX_0920,"The cube is looking at you. I am not looking at you, because I am not there. My gaze is still sterner."
@@ -4477,6 +4525,8 @@ W3_KERN_PIX_0220_2,"Normally I need a paw, a table edge and a good moment for th
 W3_KERN_PIX_0330,That is the saddest thing I have ever heard. And I have seen a dog biscuit in a biscuit bag.
 W3_KERN_PIX_0350,"The missing rules are not in the lab. Switch to me, then I shall shake your pod."
 W3_KERN_PIX_0350_2,And with a pleasure I have not the slightest intention of hiding.
+W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
+W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
 W3_KERN_PIX_0415,"That thing glows like a heat pad, you say. If I were there, I would lie down on it at once."
 W3_KERN_PIX_0415_2,For about half a second. After that I believe I would change my mind.
 W3_KERN_PIX_0460,Oven-warm biscuits. In your bag. For humans. I can smell them through the speaker. That is technically impossible and cruel anyway.
@@ -4928,6 +4978,7 @@ W3_TEST_DEC_0330,The alley's open. The machine reads the stamp. And kid: stay il
 W3_TEST_DEC_0370,"I tested four today. Three humans, one cat. A good day. A wet one, but good."
 W3_TEST_DEC_0390,"No. That's silence, and only someone with fur gets through on that. Look around, kid. The street is full of answers."
 W3_TEST_DEC_0410,The cat is right. I'll make a note of it. In the margin.
+W3_TEST_DEC_0430,Do that. The street isn't going anywhere. It just rains.
 W3_TEST_MAX_0040,What happens if I fail?
 W3_TEST_MAX_0060,What about the cat?
 W3_TEST_MAX_0090,All right. Let's start the test.
@@ -4943,6 +4994,7 @@ W3_TEST_MAX_0290,I take a photo and eat it cold.
 W3_TEST_MAX_0320,"""Human, provisional."" It's on my hand now. I'm not washing that off any time soon."
 W3_TEST_MAX_0350,I quoted the people on the street. You were under the canopy the whole time.
 W3_TEST_MAX_0380,"I'm not saying anything. I'm just looking. That's the test, right?"
+W3_TEST_MAX_0420,I'll have a look around first.
 W3_TEST_PIX_0030,Then Max will pass the test with ease. He has never answered logically in his life.
 W3_TEST_PIX_0030_2,"Strictly speaking, he rarely answers at all. Mostly he says ""hm"", and that does not count."
 W3_TEST_PIX_0080,"Human? I am, strictly speaking, a good deal beyond it."
@@ -6243,6 +6295,7 @@ W4_WERB_FLE_0390,"I saw everything! Upside down! It was magnificent, but the wro
 W4_WERB_MAX_0020,"A product that glues me to the sofa. That's not an offer, that's my CV."
 W4_WERB_MAX_0040,"I can't move, because of the countdown. I know this one: after the third episode nobody can move any more."
 W4_WERB_MAX_0070,My battery saved me. For the first time in its life it died at the right moment.
+W4_WERB_MAX_0072,"No phone, no adverts. For the first time in my life that's an advantage."
 W4_WERB_MAX_0090,"The jingle. As long as that's playing, I can't get away. I need quiet, and I've got a button for quiet."
 W4_WERB_MAX_0110,"Silence, and I can move again. Without music a number is just a number."
 W4_WERB_MAX_0130,"Pause against the countdown. The number stands still, but the jingle keeps playing, and I'm standing still too. Stuck."
@@ -6300,6 +6353,7 @@ W4_WERB_SIE_0340,We lost. Again. Can I sleep now?
 W4_WERB_WER_0010,And NOW! The Couch Magnet 3000! You sit down and NEVER GET UP AGAIN! Only today! Only here! Only YOU!
 W4_WERB_WER_0030,A viewer! A REAL one! Stay tuned! Next episode in 5 … 4 …
 W4_WERB_WER_0060,Give me your phone! Then we'll carry on there! Next episode in 5 … 4 … oh. Battery dead. How unprofessional.
+W4_WERB_WER_0062,Give me your phone! Then we'll carry on there! … You haven't got one? I can't advertise to a human without a phone. How unprofessional.
 W4_WERB_WER_0080,Then right here! 3 … 2 …
 W4_WERB_WER_0120,Who turned off the SOUND?! Without a jingle I'm just a man with stickers! Well … a man with VERY GOOD stickers!
 W4_WERB_WER_0170,That was … the Slide-O-Matic! Brand new! I'm unhurt and ON SPECIAL OFFER!
@@ -6364,19 +6418,18 @@ ZS1_DACH_MAX_0380,"Grandpa, what are the four things actually for?"
 ZS1_DACH_MAX_0400,"""Rise""? You mean like a plan coming together. Right?"
 ZS1_DACH_MAX_0420,"Grandpa's lost-and-found box. Everything that doesn't fit in the bag goes in here. Grandpa never throws anything away, he calls it his archive."
 ZS1_DACH_MAX_0425,"Right at the bottom there's a Rubik's cube, half solved, since 1982. Grandpa says it's a long-term project."
-ZS1_DACH_MAX_0470,"Pixel sits in front of the TV, staring at the screen. He only watches that closely when I open a tin."
-ZS1_DACH_MAX_0472,"Pixel doesn't want to be stroked right now. He wants me to finally pack."
-ZS1_DACH_MAX_0474,"Grandpa stares at the Zapp-O-Mat as if he could glare it onto the right channel."
-ZS1_DACH_MAX_0476,"The dial. My ticket to the next world. But Grandpa won't let me board without a packed bag."
-ZS1_DACH_MAX_0478,"I'm not rummaging in there. Grandpa has a filing system, and I don't want to be the one who makes it collapse."
-ZS1_DACH_MAX_0480,"I'm leaving the light on. In the dark I'd definitely pack the wrong sock."
-ZS1_DACH_PIX_0485,"The bag won't pack itself. I tested it: I sat right next to it and waited."
 ZS1_DACH_MAX_0430,How long was I actually gone?
 ZS1_DACH_MAX_0434,"It was days over there, Grandpa. No clock told me that, my feet did."
 ZS1_DACH_MAX_0440,What's on channel 7?
 ZS1_DACH_MAX_0444,"Make up his mind about what, though?"
 ZS1_DACH_MAX_0450,"Grandpa, the red circle on the calendar. There are no days left until then."
 ZS1_DACH_MAX_0460,I'm going to pack.
+ZS1_DACH_MAX_0470,"Pixel sits in front of the TV, staring at the screen. He only watches that closely when I open a tin."
+ZS1_DACH_MAX_0472,Pixel doesn't want to be stroked right now. He wants me to finally pack.
+ZS1_DACH_MAX_0474,Grandpa stares at the Zapp-O-Mat as if he could glare it onto the right channel.
+ZS1_DACH_MAX_0476,The dial. My ticket to the next world. But Grandpa won't let me board without a packed bag.
+ZS1_DACH_MAX_0478,"I'm not rummaging in there. Grandpa has a filing system, and I don't want to be the one who makes it collapse."
+ZS1_DACH_MAX_0480,I'm leaving the light on. In the dark I'd definitely pack the wrong sock.
 ZS1_DACH_MAX_0512,Two? I've got about half the Middle Ages in my pockets.
 ZS1_DACH_MAX_0610,"Two pockets, two things. This bag is stricter than any airline."
 ZS1_DACH_MAX_0640,Hang on. You sent me post to antiquity? How is that even supposed to work?
@@ -6433,6 +6486,7 @@ ZS1_DACH_PIX_0436,"Mine too. All four of them, in chorus."
 ZS1_DACH_PIX_0436_2,"I am an indoor cat. My paws are built for carpet, not for moats and goat tracks."
 ZS1_DACH_PIX_0454,"He smells of fear again. And, once again, faintly of cake."
 ZS1_DACH_PIX_0454_2,"The same excuse twice: with your grandfather that is no longer a lie, that is a tradition."
+ZS1_DACH_PIX_0485,The bag won't pack itself. I tested it: I sat right next to it and waited.
 ZS1_DACH_PIX_0520,"The wooden spoon travels with us from now on. It has earned it, more than some in this room."
 ZS1_DACH_PIX_0520_2,"And it is still sticky, by the way. I checked with my nose, and I regret it."
 ZS1_DACH_PIX_0530,"The tuna stays. That is not luggage, young man, that is my faith, and my faith is not up for negotiation."
@@ -6654,29 +6708,3 @@ ZS3_DACH_PIX_0650,He knows the man in the glitter jacket.
 ZS3_DACH_PIX_0650_2,"I am adding that to ""brochures"". The pile is growing, and soon I shall be able to sleep on it."
 ZS3_DACH_PIX_0670,Television. Finally something I understand. I have spent more hours in front of it than you.
 ZS3_DACH_PIX_0670_2,On you.
-FI_DACH_OPA_0102,"The remote, Max! Hand open, remote in. That's the whole trick."
-FI_DACH_OPA_0104,Max. The remote. I'm not holding my hand out for decoration.
-FI_DACH_PIX_0106,He's holding his hand out. You have what goes in it. That really is all the puzzle there is.
-W2_DISK_LEO_0010_2,AND EVERYONE HERE LIES EXACTLY ONCE! OLYMPIC TRADITION!
-W3_BAS_PIX_0545,He is lying too deep in the tower. My shaking does not reach that far.
-W3_BAS_PIX_0545_2,"Fifty floors. I shake thoroughly, but not through concrete."
-W3_BAS_PIX_0615,"The window stays open. Max is not finished over there, and I am finally nice and cold."
-W3_ENDE_PIX_0022,"You have it, and I kept an eye on your body. So we both did some work."
-W3_ENDE_PIX_0022_2,"But only one of us was smiling in his sleep the whole time, and I shan't tell you who. You know."
-W3_HINT_PIX_0010,"I cannot think of anything you need to do right now. Enjoy it. In this world, that never lasts long."
-W3_HINT_PIX_0020,"The man in the hat has let you into the alley. There is a machine back there, and I have a feeling it is waiting for you."
-W3_HINT_PIX_0030,"The door at the glass entrance talks to everyone now. Behind it, things go up. A long way up."
-W3_HINT_PIX_0040,Somewhere on this street someone is baking who already knows you are about to ring the bell. I can smell it from here.
-W3_HINT_PIX_0050,There is an armoured door in the undercity that we have never been to.
-W3_HINT_PIX_0050_2,I do not like going where I have never been. You are less sensitive about that.
-W3_HINT_PIX_0060,Kalle's line is in place. The lab is now only a nap away. Naps are my field.
-W3_HINT_PIX_0070,"The door to the next chamber is open. M.O.T.H.E.R. has the next test ready. The cake, probably not."
-W3_HINT_PIX_0080,"One more chamber. The last one, according to M.O.T.H.E.R. I'm counting anyway."
-W3_HINT_PIX_0090,"It gets warm past chamber 3. That's the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
-W3_HINT_PIX_0100,"You won't get out of the tower on your own. I'm in the base, right next to your pod. Switch to me."
-W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
-W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
-W3_TEST_DEC_0430,Do that. The street isn't going anywhere. It just rains.
-W3_TEST_MAX_0420,I'll have a look around first.
-W4_WERB_WER_0062,Give me your phone! Then we'll carry on there! … You haven't got one? I can't advertise to a human without a phone. How unprofessional.
-W4_WERB_MAX_0072,"No phone, no adverts. For the first time in my life that's an advantage."

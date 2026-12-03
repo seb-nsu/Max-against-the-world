@@ -720,6 +720,16 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_i().is_item_in_inventory("Hinweiszettel"), "Alwins Hinweiszettel (0380)")
 	await _ansehen_item("Hinweiszettel", "W1_HOGG_ALW_0610")
 	_pruefe("hinweiszettel" in Z.nahansichten and _gesagt("W1_HOGG_MAX_0630"), "Hinweiszettel als Nahansicht")
+	# R5-W1-07 (AP-19 Teil D): Max zu Flaschen, Kessel vor dem Brauen, Pixel
+	await _ansehen(_hotspot("Flasche1"), "W1_HOGG_MAX_0147")
+	_protokoll_leeren()
+	await _hotspot("Kessel").on_click()
+	_pruefe(_gesagt("W1_HOGG_MAX_0137"), "Kessel vor dem Brauen (0137)")
+	var pix_w1: PopochiuCharacter = _c().get_character("Pixel")
+	_protokoll_leeren()
+	await pix_w1.on_click()
+	_pruefe(_gesagt("W1_WECH_MAX_0108"), "Pixel anklicken in Welt 1 (0108)")
+	await _ansehen(pix_w1, "W1_WECH_MAX_0106")
 	await _hotspot("Flasche4").on_click()
 	_pruefe(_i().is_item_in_inventory("Flasche") and int(Z.wert("W1_FLASCHE", 0)) == 4
 		and _gesagt("W1_HOGG_MAX_0930"), "Flasche 4 genommen (0930)")
@@ -901,6 +911,9 @@ func _welt_1_r5_bis_r13() -> void:
 	_pruefe(_gesagt("W1_TURM_MAX_0300"), "Abstellkammer 1 (0300)")
 	await _ansehen(_hotspot("Besen"), "W1_TURM_MAX_0310")
 	await _ansehen(_hotspot("Kram"), "W1_TURM_MAX_0330")
+	_protokoll_leeren()
+	await _hotspot("Kram").on_click()
+	_pruefe(_gesagt("W1_TURM_MAX_0337"), "Kram benutzen (0337)")
 	await _gehe("AusgangTurmkeller", "Turmkeller")
 
 	# --- Rätsel 11a und 12: Smaugis Abstellkammern ---

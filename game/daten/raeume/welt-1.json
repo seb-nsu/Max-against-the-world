@@ -381,6 +381,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0256",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0256"
+       ]
+      }
      ]
     },
     {
@@ -412,6 +421,15 @@
         "W1_DORF_MAX_0245"
        ],
        "mal": 2
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0247",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0247"
+       ]
       }
      ]
     },
@@ -618,6 +636,15 @@
         "W1_DORF_PIX_0410_2"
        ],
        "figur": "PIX"
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_DORF_MAX_0157",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_DORF_MAX_0157"
+       ]
       }
      ]
     }
@@ -1535,6 +1562,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_TAV_MAX_0167",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_TAV_MAX_0167"
+       ]
+      }
      ]
     },
     {
@@ -2239,6 +2275,15 @@
         "W1_SCHM_PIX_0130_2"
        ],
        "figur": "PIX"
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_SCHM_MAX_0047",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_SCHM_MAX_0047"
+       ]
       }
      ]
     }
@@ -3375,6 +3420,16 @@
         "W1_HOGG_PIX_0220_2"
        ],
        "figur": "PIX"
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_HOGG_MAX_0137",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_HOGG_MAX_0137"
+       ],
+       "bedingung_text": "vor dem Brauen"
       }
      ],
      "gegenstand_auf": [
@@ -5078,6 +5133,15 @@
        ],
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_WALD_MAX_0087",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_WALD_MAX_0087"
+       ]
+      }
      ]
     },
     {
@@ -6027,6 +6091,15 @@
         "W1_BERG_MAX_0025"
        ],
        "mal": 2
+      }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_BERG_MAX_0027",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_BERG_MAX_0027"
+       ]
       }
      ]
     },
@@ -7080,6 +7153,21 @@
        "mal": 2,
        "figur": "PIX"
       }
+     ],
+     "benutzen": [
+      {
+       "zeile": "W1_SMAU_MAX_0087",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_SMAU_MAX_0087"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R12"
+        }
+       ]
+      }
      ]
     },
     {
@@ -7942,6 +8030,14 @@
    "tier": false,
    "ansehen": [
     {
+     "zeile": "W1_DORF_MAX_0257",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_DORF_MAX_0257"
+     ],
+     "raum": "dorfplatz"
+    },
+    {
      "zeile": "W1_HOGG_MAX_0210",
      "sprecher": "MAX",
      "blasen": [
@@ -8340,7 +8436,17 @@
     }
    ],
    "pixel_redet": [],
-   "gegenstand_auf": [],
+   "gegenstand_auf": [
+    {
+     "zeile": "W1_STAB_MAX_0097",
+     "sprecher": "MAX",
+     "blasen": [
+      "W1_STAB_MAX_0097"
+     ],
+     "gegenstand": "kaesefondue",
+     "raum": "zauberstabladen"
+    }
+   ],
    "benutzen": []
   },
   {

@@ -125,6 +125,9 @@ func _steht() -> bool:
 ## Vor P1 schläft Pixel: Benutzen (0220), nach zwei Versuchen kommentiert Opa (0230).
 ## Nach P1 startet Linksklick das Gespräch.
 func _on_click() -> void:
+	if Zustand.abschnitt == "welt-1" and C.player != self:
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0108")  # R5-W1-07: statt der Ersatzzeile
+		return
 	if Zustand.abschnitt != "prolog":
 		await Spiel.ersatz()  # ab Welt 1: Rätsel mit Pixel regelt der Raum (figur_benutzt)
 		return
@@ -170,3 +173,13 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await Spiel.sagen("MAX", "P0_DACH_MAX_1110")
 			return
 	await Spiel.ersatz()
+
+
+## R5-W1-07: In Welt 1 hat Pixel keine eigene Ansehen-Zeile im Bauplan; Max sagt 0106.
+func ansehen() -> String:
+	if Zustand.abschnitt == "welt-1" and not Spiel.ist_pixel() \
+			and not bauplan().get("ansehen", []).any(func(e): return Spiel.eintrag_passt(e)):
+		Hinweise.objekt_beruehrt(objekt_id())
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0106")
+		return "W1_WECH_MAX_0106"
+	return await super()

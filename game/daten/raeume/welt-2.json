@@ -986,15 +986,6 @@
        "blasen": [
         "W2_THRO_MAX_0280"
        ]
-      },
-      {
-       "zeile": "W2_THRO_PIX_0290",
-       "sprecher": "PIX",
-       "blasen": [
-        "W2_THRO_PIX_0290",
-        "W2_THRO_PIX_0290_2"
-       ],
-       "bedingung_text": "nach dem Lesen"
       }
      ]
     },
@@ -1467,38 +1458,6 @@
      ]
     },
     {
-     "id": "traubensaft_amphore",
-     "script_name": "TraubensaftAmphore",
-     "name_key": "UI_OBJ_TRAUBENSAFT_AMPHORE",
-     "rect": [
-      492,
-      148,
-      45,
-      70
-     ],
-     "gehe": [
-      515,
-      255
-     ],
-     "ansehen": [
-      {
-       "zeile": "W2_KUCH_MAX_0100",
-       "sprecher": "MAX",
-       "blasen": [
-        "W2_KUCH_MAX_0100"
-       ]
-      },
-      {
-       "zeile": "W2_KUCH_MAX_0105",
-       "sprecher": "MAX",
-       "blasen": [
-        "W2_KUCH_MAX_0105"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
      "id": "dampf",
      "script_name": "Dampf",
      "name_key": "UI_OBJ_DAMPF",
@@ -1623,7 +1582,15 @@
      ],
      "textur": "res://grafik/props/traubensaft.png",
      "gegenstand": "traubensaft",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W2_KUCH_MAX_0100",
+       "sprecher": "MAX",
+       "blasen": [
+        "W2_KUCH_MAX_0100"
+       ]
+      }
+     ],
      "nehmen": {
       "zeile": "W2_KUCH_MAX_0110",
       "sprecher": "MAX",
@@ -5146,6 +5113,12 @@
        "sprecher": "MAX",
        "blasen": [
         "W2_GRAB_MAX_0130"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R10b"
+        }
        ]
       },
       {
@@ -5154,7 +5127,26 @@
        "blasen": [
         "W2_GRAB_MAX_0135"
        ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R10b"
+        }
+       ],
        "mal": 2
+      },
+      {
+       "zeile": "W2_GRAB_MAX_0137",
+       "sprecher": "MAX",
+       "blasen": [
+        "W2_GRAB_MAX_0137"
+       ],
+       "bedingung": [
+        {
+         "art": "nach",
+         "raetsel": "R10b"
+        }
+       ]
       },
       {
        "zeile": "W2_GRAB_MAX_0260",
@@ -5664,7 +5656,16 @@
     "stadion"
    ],
    "tier": false,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W2_PARA_MAX_0058",
+     "sprecher": "MAX",
+     "blasen": [
+      "W2_PARA_MAX_0058"
+     ],
+     "raum": "stadion"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [],
    "gegenstand_auf": [],
@@ -6693,7 +6694,16 @@
     "stadion"
    ],
    "tier": false,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W2_PARA_MAX_0057",
+     "sprecher": "MAX",
+     "blasen": [
+      "W2_PARA_MAX_0057"
+     ],
+     "raum": "stadion"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [],
    "gegenstand_auf": [],

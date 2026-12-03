@@ -11,7 +11,8 @@ var state: Data = load("res://game/inventory_items/pixel_feld/inventory_item_pix
 ## von Pixel im Raum (keine Ersatzzeile).
 func _ansehen() -> void:
 	var pixel: Node = C.get_character("Pixel")
-	if pixel is CQFigur and not (pixel as CQFigur).bauplan().get("ansehen", []).is_empty():
+	if pixel is CQFigur and (Zustand.abschnitt == "welt-1" \
+			or not (pixel as CQFigur).bauplan().get("ansehen", []).is_empty()):
 		await (pixel as CQFigur)._on_right_click()
 		return
 	await super()
