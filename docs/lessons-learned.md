@@ -128,9 +128,8 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 
 ### Nachtrag 4.12. (Leonidas tritt zurück)
 
-- **Vor einem neuen Meshy-Clip in `tools/lauf_rig/clips/` nachsehen.** Der Clip „step back“ war am 3.12. schon gekauft und lag ungenutzt dort; Leonidas' Schritt zurück hat deshalb nichts gekostet.
+- **Rückwärtsgehen = eigener Gang in umgekehrter Bildfolge.** Der Clip „step back“ als Schleife sah falsch aus (Sebastian, 4.12.: „das Drehen und der Rückwärtslauf passen nicht“): ein einzelner Schritt wiederholt sich, die Füße rutschen, der Rumpf springt beim Wechsel. Der umgekehrte Gang hat dieselbe Schrittweite (`FEST` in `tools/schritt.py`), also stehen die Füße bei jedem Tempo fest. Im Spiel `laufen_zu(ziel, tempo, "rueckwaerts", true)`: die Figur behält die Blickrichtung. Muss sie sich erst umdrehen, kurz innehalten, dann losgehen.
 - **Breitbeiniger Stand:** Das Rig baut beide Beine aus dem nahen Bein. Fehlt dem nahen Bein ein Merkmal (bei Leonidas der Hosenstreifen), malt man es in ein `bein_bild` und lässt das Stand-Sprite unverändert. Liegt die Fußlinie danach zu hoch, die Bein-`laenge` in Schritten von 1 px erhöhen, bis `animation_einbau.py` weder „Fußlinie … statt …“ noch „unter der Fußlinie abgeschnitten“ meldet.
-- **Schritt zurück ist keine Gangart.** Läuft er als Gang (`fe.GAENGE`), wird er mittig auf die Füße gesetzt und der Rumpf springt beim Wechsel aus der Ruhe zur Seite. Als Geste eingesetzt bleibt der Rumpf über dem Stand. Im Spiel: `laufen_zu(ziel, tempo, "schritt_zurueck", true)`, die Figur behält dabei ihre Blickrichtung.
 
 ### Nachtrag 4.12. (Haltungsvorlagen Welt 4)
 

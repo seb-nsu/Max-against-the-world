@@ -1,7 +1,7 @@
 {
  "bild": [
   198,
-  222
+  223
  ],
  "animationen": {
   "idle": {
@@ -194,11 +194,19 @@
     1
    ]
   },
-  "schritt_zurueck": {
+  "walk": {
    "von": 40,
    "bilder": 8,
-   "ms": 110,
-   "schleife": true
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 80
+  },
+  "rueckwaerts": {
+   "von": 48,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 80
   }
  }
 }

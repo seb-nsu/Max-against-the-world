@@ -2081,10 +2081,13 @@ func _wurfbahn_frei() -> void:
 		var ziel := Vector2(C.player.global_position.x + signf(dx if dx != 0.0 else -1.0) * 150.0, leo.global_position.y)
 		ziel.x = clampf(ziel.x, 30.0, float(R.current.width) - 30.0)
 		if leo is CQFigur:
-			# Schritt zurück (PC-Liste Zeile 24): Leonidas schaut weiter zu Max und tritt rückwärts weg
-			if leo.has_method("schauen_zu"):
-				leo.schauen_zu(C.player.global_position.x)
-			await leo.laufen_zu(ziel, 45.0, "schritt_zurueck", true)
+			# Schritt zurück (PC-Liste Zeile 24): Leonidas dreht sich zu Max, hält kurz inne und geht dann
+			# rückwärts weg (sein Gang in umgekehrter Bildfolge, Füße stehen fest)
+			var dreht: bool = (C.player.global_position.x < leo.global_position.x) != (leo.get_node("Sprite2D") as Sprite2D).flip_h
+			leo.schauen_zu(C.player.global_position.x)
+			if dreht and not Spiel.testmodus:
+				await get_tree().create_timer(0.3).timeout
+			await leo.laufen_zu(ziel, 70.0, "rueckwaerts", true)
 		else:
 			Spiel.hinstellen(leo, ziel)
 		if leo.has_method("schauen_zu"):

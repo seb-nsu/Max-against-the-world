@@ -17,7 +17,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w3"))
 import figuren_einbau as fe  # noqa: E402
 
-fe.GAENGE |= {"rennen", "treppe"}   # wie Gänge: mittig auf der Fußlinie (schritt_zurueck nicht: Rumpf bleibt über dem Stand)
+fe.GAENGE |= {"rennen", "treppe", "rueckwaerts"}   # wie Gänge: mittig auf der Fußlinie (schritt_zurueck nicht: Rumpf bleibt über dem Stand)
 LR = WURZEL / "tools" / "lauf_rig" / "figuren"
 
 # Figur: [(Animation, Streifen, Bilder, ms, Schleife)]
@@ -32,8 +32,11 @@ EINBAU = {
     "mutter": [("walk", LR / "mutter" / "gehen2.png", 8, 95, True)],
     # Zeldina im Finale (PF-F14, Kleid ohne Umzugskarton): Rig aus Zeldinas Welt-1-Rig, Clip „casual walk“
     "zeldina_finale": [("walk", LR / "zeldina_finale" / "gehen2.png", 8, 100, True)],
-    # Welt 2 (PC-Liste Zeile 24, R5-AN-68): Leonidas tritt vor dem Wurf rückwärts aus der Bahn, Clip „step back“
-    "leonidas": [("schritt_zurueck", LR / "leonidas" / "zurueck.png", 8, 110, True)],
+    # Welt 2 (PC-Liste Zeile 24, R5-AN-68): Leonidas tritt vor dem Wurf rückwärts aus der Bahn. Rückwärts = sein
+    # Gang (Clip max_gang) in umgekehrter Bildfolge, so stehen die Füße beim Rückwärtsgehen fest (4.12., Sebastian:
+    # der Clip „step back“ als Schleife rutschte)
+    "leonidas": [("walk", LR / "leonidas" / "gehen2.png", 8, 100, True),
+                 ("rueckwaerts", LR / "leonidas" / "rueckwaerts.png", 8, 100, True)],
     "hausmeister": [("walk", WURZEL / "game/grafik/ambiente/w3_hausmeister_rollen.png", 6, 110, True)],
 }
 # Figuren, die nach dem Einbau das Blatt einer anderen Figur bekommen (Finale, PC-Liste Zeile 23:
