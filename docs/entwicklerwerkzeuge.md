@@ -9,8 +9,8 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 | gdtoolkit 4.5.0 (`gdlint`, `gdformat`) | GDScript-Stil prüfen | `bash tools/einrichten.sh` | `tools\einrichten.ps1` | eingebaut, nur Bericht |
 | GdUnit4 6.2.3 (Addon) | Einheitstests unter `game/tests/einheit/` | ja, kopflos | ja, im Editor (Reiter „GdUnit“) oder Kommandozeile | eingebaut, ein Beispieltest |
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
-| aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja | geplant, Installation nach Bestätigung |
-| godot-ai | Claude steuert den Godot-Editor | nein | ja (braucht Godot 4.7+, passt zu 4.7.2) | geprüft, nicht installiert |
+| aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |
+| godot-ai 4.4.2 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), nicht im Export |
 
 ## Einrichten
 
@@ -25,10 +25,10 @@ Installiert die Python-Pakete der Prüfskripte und gdtoolkit (`tools/anforderung
 **Windows-PC** (PowerShell im Repo-Klon):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\einrichten.ps1 -GodotPfad "C:\…\Godot_v4.7.2-stable_win64_console.exe"
+powershell -ExecutionPolicy Bypass -File tools\einrichten.ps1
 ```
 
-Installiert dieselben Python-Pakete und setzt `GODOT_BIN` dauerhaft für den Benutzer. Die `_console.exe` nehmen, sonst fehlt die Ausgabe der Tests.
+Installiert dieselben Python-Pakete und setzt `GODOT_BIN` dauerhaft für den Benutzer. Standard ist `E:\Claude\Spiele-Basis\werkzeuge\godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe` (Version in `.godot-version`); ein anderes Godot mit `-GodotPfad`. Die `_console.exe` nehmen, sonst fehlt die Ausgabe der Tests.
 
 ## Benutzen
 
@@ -51,9 +51,11 @@ python3 tools/einheitstests.py        # alle GdUnit4-Tests, Rückgabe 1 bei eine
 2. Popochiu hat einen eigenen Aseprite-Import für Figuren (*Editor Settings > Popochiu > Import > Command Path*). Beide brauchen denselben Pfad. Für Figuren bleibt der Popochiu-Import, Aseprite Wizard ist für Effekte, Objekte und UI-Animationen gedacht.
 3. In der Cloud meldet Popochiu beim Import „Aseprite command failed“. Das ist harmlos, es gibt dort kein Aseprite.
 
-## Nur am PC, nach Sebastians Bestätigung
+## MCP-Server am PC (global, seit 4.12.)
 
-- **aseprite-mcp** (https://github.com/diivi/aseprite-mcp, MIT): MCP-Server, der Aseprite über die Kommandozeile steuert. Braucht Python mit `uv` und den Aseprite-Pfad. Lohnt sich vor dem Aseprite-Durchgang.
-- **godot-ai** (https://github.com/hi-godot/godot-ai, MIT): Addon plus MCP-Server für den Godot-Editor, ab Godot 4.7. Das Projekt hat 4.7.2, es ginge also. Weil es als Addon ins Projekt käme, zuerst nur im PC-Klon ausprobieren, nicht ins Repo.
+Alle MCP-Server (blender, aseprite, meshy, gemini-bild, blockbench, godot-ai) sind in `E:\Claude\Spiele-Basis\werkzeuge` global eingerichtet. Das Projekt trägt keine eigenen MCP-Einträge ein.
+
+- **godot-ai** (https://github.com/hi-godot/godot-ai, MIT): Das Addon `game/addons/godot_ai` (4.4.2, passend zum globalen Server) ist im Projekt aktiv. Es setzt das Autoload `_mcp_game_helper`, das nur mit Editor-Debugger etwas tut; sein Export-Plugin nimmt es aus jedem Export heraus, und die Export-Vorlagen schließen `addons/godot_ai/*` aus. Kopflos (CI, Tests) schaltet sich das Plugin selbst ab. Neue Version: aus `werkzeuge\godot-addons` kopieren, nicht von Hand aktualisieren.
+- **aseprite-mcp** (https://github.com/diivi/aseprite-mcp, MIT): steuert Sebastians Aseprite, braucht keinen Eintrag im Projekt.
 
 Nicht übernommen (Bewertung vom 4.12.): Blockbench-MCP, Terrain3D, ShaderAgent, Phantom Camera, LimboAI, Dialog-Systeme (Popochiu reicht), Effekseer, Jolt, Recast, BlendRelay, AnimoFlow, ozz, ProtoMotions, Animation-Magic, voxeltools, gltfpack (kein 3D im Spiel), Hunyuan3D (in der EU ausgeschlossen). Gemini-TTS und Lyria erst mit der Vertonung.

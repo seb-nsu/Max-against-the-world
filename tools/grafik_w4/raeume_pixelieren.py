@@ -13,7 +13,7 @@ Ausgabe: game/grafik/hintergruende/w4_bg_<raum>[_<zustand>]_v01.png, Props nach 
 Lichterkette nach game/grafik/ambiente/.
 
 Aufruf: python3 tools/grafik_w4/raeume_pixelieren.py <ordner mit W4-R*.png> [raum …] [--masken <ordner>]
-Quelle: E:/Game Engine/Grafiken/Welt 4/Hintergründe/korrigiert (nur lesen).
+Quelle: E:/Claude/Spiele-Basis/assets/max/generiert/gemini/welt-4/Hintergründe/korrigiert (nur lesen).
 """
 import sys
 from pathlib import Path

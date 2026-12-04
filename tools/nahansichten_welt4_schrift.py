@@ -14,6 +14,8 @@ rechnet sie selbst auf 640×360 und 40 Farben um (tools/pixelieren.py) und setzt
 Aufruf:  python3 tools/nahansichten_welt4_schrift.py [quellordner] [zielordner]"""
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import GEMINI  # noqa: E402  (Pfade außerhalb des Repos)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from pixelieren import farben_32, verkleinern  # noqa: E402
 
-S = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"E:/Game Engine/Grafiken/Welt 4/Nahansichten")
+S = Path(sys.argv[1]) if len(sys.argv) > 1 else GEMINI / "welt-4" / "Nahansichten"
 Z = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "game" / "grafik" / "nahansichten"
 TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 WERBESPOT = ROOT / "game" / "grafik" / "hintergruende" / "w4_bg_werbespot_set_v01.png"

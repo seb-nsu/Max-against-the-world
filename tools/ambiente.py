@@ -13,7 +13,7 @@ des Raum-Hintergrunds plus Endesga 32 für Farben, die der Raum nicht hat).
      python3 tools/ambiente.py --hg-zusatz ORDNER W2-B30  # Palette aus einem Raum, der noch nicht auf main ist
 
 Felder je Eintrag:
-  quelle     Bogen unter E:/Game Engine/Grafiken/assets (oder absoluter Pfad)
+  quelle     Bogen unter E:/Claude/Spiele-Basis/assets/max/quelle (oder absoluter Pfad)
   ziel       Dateiname ohne .png
   raum       Hintergrund unter game/grafik/hintergruende (Palette), leer = nur Endesga 32
   raster     „SxZ“ (Spalten × Zeilen gleich großer Zellen) oder leer = Bilder an den Lücken trennen
@@ -38,6 +38,8 @@ Felder je Eintrag:
 import argparse
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 
 import numpy as np
 import yaml
@@ -48,7 +50,7 @@ from figur import ENDESGA, abschnitte, auf_palette, glaetten, k_centroid, F  # n
 from pixelieren import palette_finden  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parent.parent
-ASSETS = Path("E:/Game Engine/Grafiken/assets")
+ASSETS = QUELLE
 ZIEL = WURZEL / "game" / "grafik" / "ambiente"
 HG = WURZEL / "game" / "grafik" / "hintergruende"
 HG_ZUSATZ = None

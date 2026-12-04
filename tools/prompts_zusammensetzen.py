@@ -136,7 +136,7 @@ REIHENFOLGE = {
         "W3-R05 Laboreingang, W3-R06 Stadtstraße, W3-R07 Küche der Orakel-Oma, W3-R08 Büroturm, W3-R09 bis "
         "W3-R11 Testkammern, W3-R12 Kern. Zweite Fassungen jeweils im selben Chat aus dem fertigen Bild.",
         "6. **Nahansichten:** W3-N01 bis W3-N05 (nichts anhängen, Schrift setzt Claude).", "",
-        "Als PNG in voller Größe unter `E:\\Game Engine\\Grafiken\\assets` ablegen, Name mit der Nummer vorn "
+        "Als PNG in voller Größe unter `E:\\Claude\\Spiele-Basis\\assets\\max\\quelle` ablegen, Name mit der Nummer vorn "
         "(etwa `W3-F02_morphaeus.png`).", ""],
     # Welt 4 (26. November 2026): gleiche Arbeitsteilung wie Welt 3, Reihenfolge nach dem Review vom 21.11.
     "welt-4": [
@@ -152,7 +152,7 @@ REIHENFOLGE = {
         "3. **Menschen:** W4-F01 bis W4-F09, W4-F16 bis W4-F30 (Zweitposen im selben Chat aus dem Grundbild).",
         "4. **Gegenstände und Nahansichten:** W4-G01 bis W4-G10, W4-N01 bis W4-N03 (nichts anhängen, Schrift "
         "setzt Claude).", "",
-        "Als PNG in voller Größe unter `E:\\Game Engine\\Grafiken\\assets` ablegen, Name mit der Nummer vorn "
+        "Als PNG in voller Größe unter `E:\\Claude\\Spiele-Basis\\assets\\max\\quelle` ablegen, Name mit der Nummer vorn "
         "(etwa `W4-F01_gerd_glueck.png`).", ""],
 }
 
@@ -176,7 +176,7 @@ REIHENFOLGE["02-prolog-und-finale"] = [
     "Abspann-Requisiten.",
     "5. **Bildschirm-Einblendungen:** erst die vier Hilferufe des Finales und die Sofa-Szene auf Kanal 999, dann "
     "die Rückkehr-Kanäle 3, 7 und 42 und der Wohnzimmer-Fernseher.", "",
-    "Als PNG in voller Größe unter `E:\\Game Engine\\Grafiken\\assets\\finale\\` ablegen, Name mit der Nummer vorn "
+    "Als PNG in voller Größe unter `E:\\Claude\\Spiele-Basis\\assets\\max\\quelle\\finale\\` ablegen, Name mit der Nummer vorn "
     "(etwa `PF-F06_oma.png`; Einblendungen `PF-E_kanal3_finale_1.png`).", ""]
 
 
@@ -1122,8 +1122,8 @@ def shotliste(md, datei, quelltext=""):
 
 
 def figurenboegen_bauen(bausteine):
-    anhang = {"Max": "`concepts/w0_concept_max.png` und ein Einzelbild aus `game/grafik/figuren/max.png`",
-              "Pixel": "`concepts/w0_concept_pixel.png` und ein Einzelbild aus `game/grafik/figuren/pixel.png`",
+    anhang = {"Max": "`docs/grafik/konzepte/w0_concept_max.png` und ein Einzelbild aus `game/grafik/figuren/max.png`",
+              "Pixel": "`docs/grafik/konzepte/w0_concept_pixel.png` und ein Einzelbild aus `game/grafik/figuren/pixel.png`",
               "Opa": "ein Einzelbild aus `game/grafik/figuren/opa.png` (das Sprite gilt, nicht ältere Bögen)"}
     titel = {"Max": "Max", "Pixel": "Pixel", "Opa": "Opa Konrad"}
     out = kopf("01-figurenboegen", "Figurenbögen von Max, Pixel und Opa", "../00-stil-und-werkzeuge.md",

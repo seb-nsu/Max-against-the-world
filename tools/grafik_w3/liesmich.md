@@ -1,7 +1,7 @@
 # Werkzeuge Welt-3-Grafik (Posen, Bewegungen, Katze)
 
 Stand 20. November 2026, Phase 1 (Unterstadt). Bilder und Arbeitsdateien liegen außerhalb des Repos unter
-`E:\Game Engine\Grafiken\assets\welt3\` (konzept, stand, posen, bewegungen, pruefung) und `E:\Game Engine\Grafiken\3d\welt3\`.
+`E:\Claude\Spiele-Basis\assets\max\quelle\welt3\` (konzept, stand, posen, bewegungen, pruefung) und `E:\Claude\Spiele-Basis\assets\max\quelle\3d\welt3\`.
 
 | Datei | Zweck |
 | --- | --- |

@@ -57,7 +57,7 @@ Erzeugt von `tools/prompts_zusammensetzen.py` aus den anderen Dateien in diesem 
 
 ### FB-K01: Max
 
-**Anhängen:** `concepts/w0_concept_max.png` und ein Einzelbild aus `game/grafik/figuren/max.png`
+**Anhängen:** `docs/grafik/konzepte/w0_concept_max.png` und ein Einzelbild aus `game/grafik/figuren/max.png`
 
 ```text
 STYLE: Character reference sheet in exactly the same style as the attached image: same line weight, same flat cel shading, same light from upper left. The character must match the attached image exactly: same face, head size, body proportions, hairstyle, clothing, colors and accessories; do not redesign anything. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard. Two clearly separated rows with generous empty space between all figures. Top row: exactly four full-body views of equal size standing on one flat baseline, in this order from left to right: (1) front view facing the viewer, (2) strict side view facing left, (3) back view facing away from the viewer, (4) strict side view facing right. The same neutral pose in all four views, identical height in all views, feet fully visible. Bottom row: exactly six head-and-shoulders portraits of the same character in three-quarter view facing right, all the same size, in the order given below. Each expression clearly different while face shape, eyes, eyebrows, nose, hair and colors stay identical.
@@ -69,7 +69,7 @@ NEGATIVE: no second character, no parts of the boy Max from the reference unless
 
 ### FB-K02: Pixel
 
-**Anhängen:** `concepts/w0_concept_pixel.png` und ein Einzelbild aus `game/grafik/figuren/pixel.png`
+**Anhängen:** `docs/grafik/konzepte/w0_concept_pixel.png` und ein Einzelbild aus `game/grafik/figuren/pixel.png`
 
 ```text
 STYLE: Character reference sheet in exactly the same style as the attached image: same line weight, same flat cel shading, same light from upper left. The character must match the attached image exactly: same face, head size, body proportions, hairstyle, clothing, colors and accessories; do not redesign anything. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard. Two clearly separated rows with generous empty space between all figures. Top row: exactly four full-body views of equal size standing on one flat baseline, in this order from left to right: (1) front view facing the viewer, (2) strict side view facing left, (3) back view facing away from the viewer, (4) strict side view facing right. The same neutral pose in all four views, identical height in all views, feet fully visible. Bottom row: exactly six head-and-shoulders portraits of the same character in three-quarter view facing right, all the same size, in the order given below. Each expression clearly different while face shape, eyes, eyebrows, nose, hair and colors stay identical.

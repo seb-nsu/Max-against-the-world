@@ -26,7 +26,7 @@ Spiel Prolog und Welt 1 wie ein Tester durch, sieh dir jeden Raum an und bewerte
 
 ## Werkzeuge
 
-Aus dem Ordner `game/`, Godot-Konsole `"E:/Game Engine/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"`:
+Aus dem Ordner `game/`, Godot-Konsole `"E:/Claude/Spiele-Basis/werkzeuge/godot/4.7.2-stable/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"`:
 
 - Durchspieltest (Logik, alle Rätsel, beide Wege): `--headless --path . -s res://tests/prolog_durchlauf.gd`
 - Bildschirmfotos aller Räume: `--path . --rendering-driver opengl3 --resolution 640x360 -s res://tests/bildschirm_vergleich.gd -- <ordner>` (Übersicht je Abschnitt als `uebersicht_*.png`)

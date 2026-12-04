@@ -13,7 +13,7 @@ Diese Bilder entstehen in Gemini, von oben nach unten. Alles andere (Posenbögen
 5. **Räume:** W3-R01 Unterstadt-Straße, W3-R02 Apothekengasse, W3-R03 Widerstandsbasis, W3-R04 Kühlung, W3-R05 Laboreingang, W3-R06 Stadtstraße, W3-R07 Küche der Orakel-Oma, W3-R08 Büroturm, W3-R09 bis W3-R11 Testkammern, W3-R12 Kern. Zweite Fassungen jeweils im selben Chat aus dem fertigen Bild.
 6. **Nahansichten:** W3-N01 bis W3-N05 (nichts anhängen, Schrift setzt Claude).
 
-Als PNG in voller Größe unter `E:\Game Engine\Grafiken\assets` ablegen, Name mit der Nummer vorn (etwa `W3-F02_morphaeus.png`).
+Als PNG in voller Größe unter `E:\Claude\Spiele-Basis\assets\max\quelle` ablegen, Name mit der Nummer vorn (etwa `W3-F02_morphaeus.png`).
 
 Räume: je Szene den Block komplett in Gemini kopieren und anhängen: den Rohbau (graues Blender-Bild),
 den Rohbau mit Notizen (`…_rohbau_notiz.png`) und die Layout-Skizze, dazu wie immer das

@@ -149,7 +149,7 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Erzeugte Dateien nie von Hand mergen.** Alles in `grafik/fertige-prompts/` erzeugt `tools/prompts_zusammensetzen.py` aus den Grafik-Dateien. Bei Konflikten die Quellen mergen und das Werkzeug neu laufen lassen. Gleiches gilt für `game/daten/` und `texte.csv`.
 - **Abweichungen dokumentieren.** Wenn das fertige Bild von Skizze oder Motiv abweicht (Klassenzimmer neu aufgeteilt, Brücke mit Rampen), steht das je Raum in „Umgesetzt und Abweichungen“ der Grafik-Datei. Ab dem fertigen Bild gilt das Bild, nicht mehr die Skizze. Motive vor dem Malen mit dem Spiel abgleichen (Welt 2: fünf Motive beschrieben die Dinge in anderer Reihenfolge als das Spiel).
 - **Nacharbeiten als Liste führen.** Jede Nachfärbung, jedes eingesetzte Objekt, jede übermalte Stelle in `offene-punkte.md` (P15) mit Raum, Stelle und Grund. Das hat das spätere Review und den Aseprite-Durchgang stark vereinfacht.
-- **Originale aufheben.** Gemini-Bilder in voller Größe unter `E:\Game Engine\Grafiken\assets\…`, 3D-Modelle und Rigs unter `…\Grafiken\3d\<figur>`, Aufgaben-IDs in einer Textdatei. Nie aus Screenshots arbeiten.
+- **Originale aufheben.** Gemini-Bilder in voller Größe unter `E:\Claude\Spiele-Basis\assets\max\quelle\…`, 3D-Modelle und Rigs unter `…\Grafiken\3d\<figur>`, Aufgaben-IDs in einer Textdatei. Nie aus Screenshots arbeiten.
 - **Große Quellbögen bleiben außerhalb von main.** PRs mit Quellmaterial (Nacht-Einbau: 330 MB) per Squash mergen.
 - **Fertiges schnell nach main.** Lange liegende Branches haben mehrfach zu Doppelarbeit und „welche Prompts gelten?“ geführt. Sobald etwas geprüft ist: PR, CI grün, merge, lokalen Ordner nachziehen.
 - **Ein PR je Arbeitspaket, lange Arbeiten zwischendurch pushen** (WF-01, WF-06, 03.12.). Das Review vom 21.11. lief ins Nutzungslimit, als fast nichts gesichert war, und die Umsetzung landete als Sammel-PR mit 944 Dateien. Review und Umsetzung kommen in getrennte PRs. Squash nur, wenn Quellmaterial im Zweig lag.
@@ -172,7 +172,7 @@ Regeln für parallele Threads:
 1. **Zuständigkeit beim Start festlegen** und in den Thread-Auftrag schreiben: welche Dateien, welche IDs, wer merged. Grafik-Notiz und Prompts einer Welt haben genau einen Besitzer-Thread, und jeder PR bekommt einen neuen Zweig (20.11.: Stadtstraßen-Prompt lief in zwei PRs).
 2. **Ein Thread übernimmt die Merges nach main** (bisher der Prompt-/Animations-Thread, weil dort `gh` verfügbar war). Andere Threads melden „Branch X ist fertig, main schon eingemischt, Test grün“.
 3. **Gemeinsamer Code wird angekündigt** (Beispiel: `CQFigur.laufen_zu` bekam einen dritten Parameter). Dateien, die beide anfassen (Figuren-JSON, `cq_raum.gd`, Screenshot-Referenzen), haben einen Besitzer.
-4. **Jeder Thread arbeitet in eigenem Checkout oder Worktree**, nie im gemeinsamen Ordner `E:\Claude\Couch Quest`, in dem Sebastians Godot-Änderungen liegen.
+4. **Jeder Thread arbeitet in eigenem Checkout oder Worktree**, nie im gemeinsamen Ordner `E:\Claude\Spiele-Basis\projekte\max-against-the-world`, in dem Sebastians Godot-Änderungen liegen.
 5. **Vor jedem Push pullen** und main einmischen.
 6. Ein dritter Thread lohnt sich nur für klar abgegrenzte Arbeit (Review, Audio, ein Fehler). Mehr als drei bringt nichts, weil Sebastian die Bilder liefert und abnimmt und damit der Engpass ist.
 7. **Arbeitspakete parallel im selben Checkout** (Welt-3-Review, 21.11.): Jedes Paket ändert nur seine eigenen Dateien und committet nicht selbst; was eine Datei eines anderen Pakets bräuchte, wird gemeldet statt geändert.
@@ -268,7 +268,7 @@ Alle kritischen Funde der Reviews lagen beim Durchspielen, nicht in der Grafik. 
 
 ### Sebastians lokaler Ordner
 
-Nach jedem Merge den lokalen Ordner per `git pull --ff-only` nachziehen. Nie resetten, stashen-und-verwerfen oder löschen: Dort liegen ungesicherte Änderungen (Hauptmenü, Dachboden-Szenen, `tools/gemini_bild_mcp.py`, Import-Dateien). Blockiert eine lokale Änderung den Pull, melden und stoppen.
+Nach jedem Merge den lokalen Ordner (`E:\Claude\Spiele-Basis\projekte\max-against-the-world`) per `git pull --ff-only` nachziehen. Nie resetten oder stashen-und-verwerfen, ohne `git status` anzusehen. Blockiert eine lokale Änderung den Pull, melden und stoppen. Am 4.12. war der Ordner sauber; alte Editor-Stashes und gemergte Zweige wurden mit Freigabe gelöscht.
 
 ---
 
@@ -530,7 +530,7 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 - main bleibt grün; nie direkt auf main. Die Webseite wird seit dem Review erst nach grünem „Prüfen“ gebaut. Erst mergen, wenn der Lauf auf dem Endstand fertig und grün ist (#42 bis #44 wurden vorher gemergt, 20.11.); dafür Branch-Schutz.
 - Der Web-Export ist eine eigene Plattform: grüne Desktop-Tests heißen nicht, dass die Seite läuft (PR #38). Popochiu ist für den Web-Export an fünf Stellen gepatcht (Kommentar „Couch Quest:“); vor einem Popochiu-Update diese Stellen sichern.
 - Screenshot-Referenzen: Der Workflow „Screenshot-Referenzen erneuern“ nimmt sie unter Linux neu auf und committet sie auf den PR-Zweig. Der Test sieht bei breiten Räumen nur den Kameraausschnitt.
-- Werkzeuge gehören ins Repo, nicht nur die Ergebnisse: eine gültige Fassung statt `_2`, `_3`, Pfade über eine Umgebungsvariable. Die Teile-Rig-Skripte und die Prüfung „zwei Beine, keine Löcher“ liegen bisher nur unter `E:\Game Engine\Grafiken`. Prüfskripte brauchen Grenzwerte und einen Rückgabewert, sonst melden sie nur (20.11.).
+- Werkzeuge gehören ins Repo, nicht nur die Ergebnisse: eine gültige Fassung statt `_2`, `_3`, Pfade über eine Umgebungsvariable. Die Teile-Rig-Skripte und die Prüfung „zwei Beine, keine Löcher“ liegen bisher nur unter `E:\Claude\Spiele-Basis\assets\max`. Prüfskripte brauchen Grenzwerte und einen Rückgabewert, sonst melden sie nur (20.11.).
 - Originale nur als PNG mit festem Namensschema; 3 GB Originale brauchen eine Sicherung.
 - Statuslisten und Regie-Dauern aus den Daten erzeugen statt von Hand führen; nur „in main“ zählt als eingebaut.
 - Schrift und Ziffern in Nahansichten per Werkzeug setzen und in Spielgröße auf Verwechslung prüfen (Fährtafel: 112 sah aus wie 118).
@@ -566,7 +566,7 @@ Die Schalter und Werte zu diesen Punkten stehen in `tools/grafik_w3/liesmich.md`
 - **Endesga-Zwang macht dunkelgraue Hosen grün.** Figuren ohne feste Palette umrechnen, die Farben bleiben nah am Konzept.
 - **Durchscheinendes auf Magenta** (Poncho, Tropfen, Dampf, Hologramm) hat einen Rosastich; vor dem Umrechnen entfärben, aber nur bei solchen Figuren: Die Entfärbung trifft auch echtes Rosa und Lila (Lockenwickler, Plüschpantoffeln, lila Haare). Die Entfärbung lässt sich je Figur abschalten.
 - **Posen und Stand gleich umrechnen.** Posen brauchen dieselbe Linienverstärkung wie das Stand-Sprite, sonst zerfallen Innenlinien in Striche oder werden zu dick.
-- **Max-Posenbögen nicht mit dem alten Max-Konzept (`concepts/w0_concept_max.png`) bestellen**: dunkle Haare, anderer Strich. Besser das saubere Welt-2-Blatt `3d\max\bewegungen\_kopf_kratzen_bogen_sauber.png` anhängen und „never black hair“ dazuschreiben.
+- **Max-Posenbögen nicht mit dem alten Max-Konzept (`docs/grafik/konzepte/w0_concept_max.png`) bestellen**: dunkle Haare, anderer Strich. Besser das saubere Welt-2-Blatt `3d\max\bewegungen\_kopf_kratzen_bogen_sauber.png` anhängen und „never black hair“ dazuschreiben.
 - **Gemini malt bei kleinen Figuren gern mehr Posen als bestellt** (sechs statt vier, Zwischenpose doppelt). Die richtigen auswählen statt neu zu bestellen.
 - **Läufe brauchen keine neuen Meshy-Credits**: Max' Gang-Winkel (`gang2_arme.json`) passten für Morphäus und Deckert besser als `walking_2_inplace` (dort schwingt das hintere Bein weit, das vordere kaum nach vorn).
 - **Gerenderte Tiere wirken steif** (Sebastian zur schwarzen Katze). Besser: Blender liefert nur die Beinstellung je Bild, Gemini malt jedes Bild einzeln im Stil des Konzeptblatts nach („redraw the cat from the first image in exactly the pose of the second“). Nur Konzeptblatt und Posenvorlage anhängen: Mit einem fertigen Laufbild als dritter Vorlage kopiert Gemini dieses fünfmal. Danach alle Bilder an der Rumpflänge auf einen Maßstab bringen (`tools/grafik_w3/katze_gemalt.py`).

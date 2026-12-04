@@ -6,7 +6,7 @@ der Welt-4-Posenbögen als Haltungsvorlage (wie in Welt 3, `docs/lessons-learned
 Vorlage, Aussehen aus dem Konzeptblatt. Das Aussehen bleibt gemalt.
 
 Erzeugt am 4.12.2026 im Prio-1-Thread. Rohdaten (BVH, Werbepauses FBX) auf dem PC unter
-`E:\Game Engine\Grafiken\3d\welt4\haltungen\`, Bibliotheks-Clips unter den Clips vom 3.12.; Zeichnen mit
+`E:\Claude\Spiele-Basis\assets\max\quelle\3d\welt4\haltungen\`, Bibliotheks-Clips unter den Clips vom 3.12.; Zeichnen mit
 `tools/grafik_w3/t2m_bvh_strich.py` (BVH und FBX). Kosten: zehn Swift-Clips zu 3 Credits und Werbepauses
 Ausrutscher als Prime-Clip zu 10 Credits, zusammen 40 Credits aus der Freigabe `meshy-welt4-finale`. Die Dateien
 `bib_*` stammen aus den Bibliotheks-Clips vom 3.12. (schon bezahlt).

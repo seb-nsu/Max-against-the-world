@@ -14,3 +14,4 @@ Entwicklungswerkzeuge im Repo, die nicht ins Spiel kommen (in `game/export_prese
 | --- | --- | --- | --- |
 | GdUnit4 6.2.3 | `game/addons/gdUnit4/` | MIT | `gdUnit4-LICENSE.txt` |
 | Aseprite Wizard 9.8.0 | `game/addons/AsepriteWizard/` | MIT | `AsepriteWizard-LICENSE.txt` |
+| godot-ai 4.4.2 (nur Editor, nicht im Export) | `game/addons/godot_ai/` | MIT | `godot_ai-LICENSE.txt` |

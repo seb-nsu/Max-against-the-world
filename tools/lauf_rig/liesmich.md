@@ -1,6 +1,6 @@
 # Lauf-Rig und Bein-Prüfung
 
-Seit 2. Dezember 2026 (AP-00, Review 21.11., WF-15) im Repo. Vorher lagen die Skripte nur auf Sebastians PC unter `E:\Game Engine\Grafiken\3d\skripte` (Lauf-Rig in sieben Fassungen). Gültig ist laut `bein_rig_anleitung.md` vom 15.11. die **Fassung 2** (`bein_rig2.py`). Sie ist hier mit den Erweiterungen der sieben Figuren-Kopien (`bein_rig2_<id>.py`) zu einem Skript zusammengeführt. Die Erweiterungen sind Schalter in der Konfiguration.
+Seit 2. Dezember 2026 (AP-00, Review 21.11., WF-15) im Repo. Vorher lagen die Skripte nur auf Sebastians PC unter `E:\Claude\Spiele-Basis\assets\max\quelle\3d\skripte` (Lauf-Rig in sieben Fassungen). Gültig ist laut `bein_rig_anleitung.md` vom 15.11. die **Fassung 2** (`bein_rig2.py`). Sie ist hier mit den Erweiterungen der sieben Figuren-Kopien (`bein_rig2_<id>.py`) zu einem Skript zusammengeführt. Die Erweiterungen sind Schalter in der Konfiguration.
 
 | Datei | Zweck |
 | --- | --- |

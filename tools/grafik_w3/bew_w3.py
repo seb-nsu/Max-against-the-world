@@ -10,15 +10,17 @@ Standard: Median-Höhe) so hoch ist wie die Figur im Idle-Bild.
 """
 import argparse, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pfade import QUELLE, DREI_D  # noqa: E402  (Pfade außerhalb des Repos)
 sys.dont_write_bytecode = True
-sys.path.insert(0, r"E:\Claude\cq-welt3-posen\tools")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import figur
 
-SPIEL = Path(r"E:\Game Engine\Grafiken\3d\welt3\spiel")
-AUS = Path(r"E:\Game Engine\Grafiken\assets\welt3\bewegungen")
-ARBEIT = Path(r"E:\Game Engine\Grafiken\3d\welt3")
+SPIEL = DREI_D / "welt3" / "spiel"
+AUS = QUELLE / "welt3" / "bewegungen"
+ARBEIT = DREI_D / "welt3"
 BRAUN = (120, 90, 60, 255)
 
 ap = argparse.ArgumentParser()

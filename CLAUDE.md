@@ -20,6 +20,13 @@ Couch Quest ist ein Godot-4-Point-and-Click-Adventure (Popochiu, Pixel-Art 640×
 - Kosten vorher mit realem Stückpreis nennen, bei 70 % der Grenze melden. Freigaben für die PC-Sitzung als wörtlichen Satz erbitten.
 - Erzeugte Dateien (`docs/grafik/fertige-prompts/`, `game/daten/`) nie von Hand bearbeiten, sondern neu erzeugen.
 - Vor jedem Commit `python3 tools/alles_pruefen.py` (dieselben Prüfungen wie die CI; mit `--erzeugen` werden erzeugte Dateien vorher neu geschrieben). Screenshot-Referenzen nur unter Linux aufnehmen. Vor dem Push pullen. PRs mit großen Quellbögen per Squash mergen.
-- Im gemeinsamen Ordner `E:\Claude\Couch Quest` nichts verwerfen oder zurücksetzen; dort liegen Sebastians ungesicherte Godot-Änderungen.
+- Im lokalen Klon `E:\Claude\Spiele-Basis\projekte\max-against-the-world` nichts verwerfen oder zurücksetzen, ohne vorher `git status` anzusehen.
+
+## Ablage auf dem Spiele-PC (seit 4. Dezember 2026)
+
+- Repo: `E:\Claude\Spiele-Basis\projekte\max-against-the-world`. Godot: `E:\Claude\Spiele-Basis\werkzeuge\godot\4.7.2-stable\` (Version in `.godot-version`).
+- Grafik-Quellen, KI-Rohbilder, Konzepte: `E:\Claude\Spiele-Basis\assets\max\` mit `quelle\` (Bögen, 3D, Aseprite), `generiert\gemini\welt-N\` (Rohbilder), `referenzen\` (Konzepte, Review-Belege). Skripte finden den Ordner über `tools/pfade.py` (Umgebungsvariable `CQ_ASSETS`). Ins Repo kommt nur, was das Spiel lädt.
+- Alte Stände: `E:\Claude\Spiele-Basis\archiv\max\`. Struktur von `Spiele-Basis` und `werkzeuge` nicht ändern.
+- KI-Protokoll: `docs/ki-protokoll.csv` (`tools/ki_protokoll.py`). Gemini-Bilder über den gemeinsamen MCP-Server `gemini-bild` aus `werkzeuge`.
 
 Neue Erkenntnisse kommen nach `docs/lessons-learned.md`, nicht hierher.

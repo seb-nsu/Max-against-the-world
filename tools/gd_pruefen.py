@@ -25,7 +25,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 SPIEL = WURZEL / "game"
 BASIS = WURZEL / "tools" / "gd_pruefen_basis.json"
 # Fremde Addons prüfen wir nicht (eigener Stil, Updates ersetzen sie ganz)
-FREMDE_ADDONS = {"popochiu", "gdUnit4", "AsepriteWizard"}
+FREMDE_ADDONS = {"popochiu", "gdUnit4", "AsepriteWizard", "godot_ai"}
 FUND = re.compile(r"^(?:\./)?(?P<datei>.+?\.gd):(?P<zeile>\d+): Error: (?P<text>.*) \((?P<regel>[a-z-]+)\)$")
 
 

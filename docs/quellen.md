@@ -2,6 +2,8 @@
 
 Links, die uns weitergebracht haben, jeweils mit dem, was wir daraus übernommen haben. Damit gute Fundstücke nicht in einem Thread verloren gehen: Jeder neue Link, der eine Arbeitsweise ändert, kommt hier hinein (Link, Datum, Kernaussage, was wir daraus machen).
 
+Projektübergreifendes Wissen (gilt für alle Spiele, nicht nur Max) liegt auf dem Spiele-PC unter `E:\Claude\Spiele-Basis\werkzeuge\wissen\`. Hier stehen nur Quellen mit Bezug zu Max; was allgemein gilt, kommt dorthin.
+
 ## Animation und Pixel-Art
 
 ### Slynyrd: Pixelblog 8, Intro to Animation

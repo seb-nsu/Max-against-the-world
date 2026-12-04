@@ -19,7 +19,7 @@ Ausgabe: game/grafik/hintergruende/w3_bg_<raum>[_<zustand>]_v02.png, Vordergrund
 game/grafik/props/ (w3_*_v02.png). Die alten _v01-Fassungen bleiben liegen.
 
 Aufruf: py -3 tools/grafik_w3/raeume_pixelieren.py <ordner mit W3-R*.jpeg> [raum …] [--masken <ordner>]
-Quelle: E:/Game Engine/Grafiken/assets/welt3/raeume_v2 (nur lesen).
+Quelle: E:/Claude/Spiele-Basis/assets/max/quelle/welt3/raeume_v2 (nur lesen).
 """
 import io
 import sys

@@ -1,6 +1,6 @@
 """Blender: Beinwinkel einer Bewegung in der Seitenansicht auslesen (für das gemalte 2D-Rig).
 Winkel jedes Beinteils gegen die Senkrechte, positiv = nach vorn (Blickrichtung -Y).
-Kopie von E:/Game Engine/Grafiken/3d/skripte/winkel_arme.py (AP-00, 2.12.2026). Liest auch Armwinkel, Rumpfneigung
+Kopie von E:/Claude/Spiele-Basis/assets/max/quelle/3d/skripte/winkel_arme.py (AP-00, 2.12.2026). Liest auch Armwinkel, Rumpfneigung
 und Hüfthöhe ("hoehe", für "bob": "huefte" in bein_rig.py). Braucht Blender (läuft auf Sebastians PC, Blender 4.x).
 Aufruf: blender -b --python tools/lauf_rig/winkel_aus_clip.py -- figur.glb aktion schritt tools/lauf_rig/clips/<name>.json
 Die Aktion heißt im Meshy-GLB meist wie der Clip (Liste: bpy.data.actions); schritt 1 = jedes Bild."""

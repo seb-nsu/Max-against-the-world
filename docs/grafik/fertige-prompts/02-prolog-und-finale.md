@@ -14,7 +14,7 @@ Von oben nach unten, in Gemini (Chat oder API). Was Claude danach selbst macht: 
 4. **Gegenstände:** PF-G07 Kalenderkreis, PF-G08 Dachlampe, PF-G09 Fundkiste, PF-G10 Werbeblock (die drei Einzelbilder), PF-G11 bis PF-G15 Lukenriegel, Lukenklappe, Kochlöffel im Ofen, Kuchen angeschnitten, Abspann-Requisiten.
 5. **Bildschirm-Einblendungen:** erst die vier Hilferufe des Finales und die Sofa-Szene auf Kanal 999, dann die Rückkehr-Kanäle 3, 7 und 42 und der Wohnzimmer-Fernseher.
 
-Als PNG in voller Größe unter `E:\Game Engine\Grafiken\assets\finale\` ablegen, Name mit der Nummer vorn (etwa `PF-F06_oma.png`; Einblendungen `PF-E_kanal3_finale_1.png`).
+Als PNG in voller Größe unter `E:\Claude\Spiele-Basis\assets\max\quelle\finale\` ablegen, Name mit der Nummer vorn (etwa `PF-F06_oma.png`; Einblendungen `PF-E_kanal3_finale_1.png`).
 
 Räume: je Szene den Block komplett in ChatGPT oder Gemini kopieren und die Layout-Skizze als
 Bild anhängen. Danach Prüfliste und Umwandeln wie in `../00-stil-und-werkzeuge.md` (Ablauf pro Szene).

@@ -4,12 +4,15 @@ Bilder ohne Schrift (Sandgrube, Konter-Auswahl, Paraden-Plan) werden nur kopiert
 
 Aufruf:  python3 tools/nahansichten_welt2_schrift.py"""
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 from PIL import Image, ImageDraw, ImageFont
 
 # Quelle: die mit tools/pixelieren.py umgerechneten Gemini-Bilder (nah_*.png, 640×360) und die Hieroglyphen,
 # mit tools/figur.py gegenstaende aus dem 4×4-Bogen geschnitten (hiero48: längste Seite 46, hiero34: 32)
 import os
-S = os.environ.get("NAH_QUELLE", r"E:/Game Engine/Grafiken/assets/welt-2/pixel").rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt2
+S = os.environ.get("NAH_QUELLE", str(QUELLE / "welt-2" / "pixel")).rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt2
 ROOT = Path(__file__).resolve().parent.parent
 Z = str(ROOT / "game" / "grafik" / "nahansichten") + "/"
 TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)

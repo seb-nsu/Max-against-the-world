@@ -1,0 +1,149 @@
+{
+  "vierbeiner": [
+    "hofkater",
+    "huhn",
+    "minka",
+    "pixel",
+    "pixel_ziege",
+    "schildkroete",
+    "schmiede_ziege",
+    "schwarze_katze",
+    "sobek",
+    "xxl_ziege",
+    "ziege"
+  ],
+  "schritt_fest": {
+    "opa/walk": [
+      79,
+      "im Spiel geprüft: 55 px/s, Füße halten (12 Bilder zu 120 ms)"
+    ],
+    "hofkater/weggehen": [
+      44,
+      "im Spiel geprüft: 55 px/s, Füße halten"
+    ],
+    "leonidas/losrennen": [
+      208,
+      "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"
+    ],
+    "leonidas/rueckwaerts": [
+      96,
+      "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"
+    ],
+    "schwarze_katze/walk": [
+      38,
+      "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"
+    ],
+    "goblin_2/walk": [
+      18,
+      "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"
+    ],
+    "minka/walk": [
+      45,
+      "Pfoten wandern im Bild nicht nach hinten (gemalter Gang); Wert aus belege/an-a/gaenge.csv"
+    ],
+    "xxl_ziege/walk": [
+      105,
+      "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"
+    ]
+  },
+  "lauf_rig": {
+    "ordner": "tools/lauf_rig/figuren",
+    "figuren": {
+      "max": [
+        "gehen2",
+        "max",
+        "walk"
+      ],
+      "max_barfuss": [
+        "barfuss2",
+        "max",
+        "barfuss"
+      ],
+      "opa": [
+        "gehen2",
+        "opa",
+        "walk"
+      ],
+      "humbert": [
+        "gehen2",
+        "humbert",
+        "walk"
+      ],
+      "rotkaeppchen": [
+        "gehen2",
+        "rotkaeppchen",
+        "walk"
+      ],
+      "zeldina": [
+        "gehen2",
+        "zeldina",
+        "walk"
+      ],
+      "alwin": [
+        "gehen2",
+        "alwin",
+        "walk"
+      ],
+      "schmied": [
+        "gehen2",
+        "schmied",
+        "walk"
+      ],
+      "stabmacher": [
+        "gehen2",
+        "stabmacher",
+        "walk"
+      ],
+      "maklerin": [
+        "gehen2",
+        "maklerin",
+        "walk"
+      ],
+      "goblin_1": [
+        "gehen2",
+        "goblin_1",
+        "walk"
+      ],
+      "grimmzahn": [
+        "gehen2",
+        "grimmzahn",
+        "walk"
+      ],
+      "goblin_2": [
+        "gehen2",
+        "goblin_2",
+        "walk"
+      ],
+      "gollo": [
+        "gehen2",
+        "gollo",
+        "walk"
+      ],
+      "moderwort": [
+        "gehen2",
+        "moderwort",
+        "walk"
+      ],
+      "waldemar": [
+        "gehen2",
+        "waldemar",
+        "walk"
+      ],
+      "faehrmann": [
+        "gehen2",
+        "faehrmann",
+        "walk"
+      ],
+      "hermes": [
+        "joggen2",
+        "hermes",
+        "joggen"
+      ],
+      "archimedes_handtuch": [
+        "heureka2",
+        "archimedes_handtuch",
+        "heureka"
+      ]
+    }
+  }
+}
