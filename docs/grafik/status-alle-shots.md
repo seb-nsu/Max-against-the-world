@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 85 | 2 | 0 | 1 | 50 | 138 |
-| **gesamt** | **499** | **9** | **0** | **1** | **58** | **567** |
+| Welt 4 (W4) | 87 | 2 | 0 | 1 | 48 | 138 |
+| **gesamt** | **501** | **9** | **0** | **1** | **56** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -502,12 +502,12 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-R11 | Werbespot-Set | Raum | Welt 4/Hintergründe/korrigiert/W4-R11_werbespot_set_a/b | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_werbespot_set_v01, _leer (R11c) | eingebaut auf Zweig (PR #48) | Figuren fehlen noch; Skala und Laufbereich im Spiel anspielen |
 | W4-R12 | Empfang | Raum | Welt 4/Hintergründe/korrigiert/W4-R12_empfang (Panorama 32:9) | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_empfang_v01 (1280 breit) | eingebaut auf Zweig (PR #48) | Figuren fehlen noch; Skala und Laufbereich im Spiel anspielen |
 | W4-R13 | Zappmanns Studio | Raum | Welt 4/Hintergründe/korrigiert/W4-R13_zappmanns_studio_a/b/c | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_zappmanns_studio_v01, _applaus_aus, _quote_rot und beides (Kampf) | eingebaut auf Zweig (PR #48) | Figuren fehlen noch; Skala und Laufbereich im Spiel anspielen |
-| W4-R14 | Zappmanns erste Kindersendung | Raum | Welt 4/Hintergründe/korrigiert/W4-R14_kindersendung | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_kindersendung_v01 | – | Bild fertig, im Spiel noch nicht verwendet (Rückblende) |
+| W4-R14 | Zappmanns erste Kindersendung | Raum | Welt 4/Hintergründe/korrigiert/W4-R14_kindersendung | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_kindersendung_v01 | eingebaut (PR #55) | Bild-in-Bild beim Archivband (W4_STUD_NAR_0230 bis 0260, welt_4.gd `_archivband_bild`), davor der junge Zappmann mit Handpuppe (04.12.) |
 | W4-R15 | Kellerarchiv | Raum | Welt 4/Hintergründe/korrigiert/W4-R15_kellerarchiv | gepixelt (`tools/grafik_w4/raeume_pixelieren.py`): w4_bg_kellerarchiv_v01, Archivband als Prop ausgeschnitten | eingebaut auf Zweig (PR #48) | Figuren fehlen noch; Skala und Laufbereich im Spiel anspielen |
 | W4-F01 | Gerd Glück | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F02 | Trödel-Experte | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F03 | Flimmer | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
-| W4-F04 | Max auf dem Testbild | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | – | Stand fertig; Ankunftsbild noch nicht im Spiel |
+| W4-F04 | Max auf dem Testbild | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut (PR #55) | Bildvariante max_testbild (liegt) bei der Ankunft bis W4_TEST_PIX_0020, Pixel sitzt auf der Brust und springt ab (welt_4.gd `_ankunft_liegen`, 04.12.) |
 | W4-F05 | Sitcom-Vater | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F06 | Sitcom-Mutter | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F07 | Sitcom-Sohn | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |

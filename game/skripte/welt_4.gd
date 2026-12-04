@@ -595,12 +595,48 @@ func _erstes_betreten(rid: String) -> bool:
 func nach_uebergang_testbild(_raum, _x) -> bool:
 	if _einmal("W4_ANKUNFT"):
 		Zustand.setze("W4_WECHSEL_FREI")
-		await _szene(["W4_TEST_MAX_0010", "W4_TEST_PIX_0020", "W4_TEST_MAX_0030", "W4_TEST_PIX_0040",
+		await _szene([_ankunft_liegen.bind(true), "W4_TEST_MAX_0010", _ankunft_pixel_springt, "W4_TEST_PIX_0020",
+			_ankunft_liegen.bind(false), "W4_TEST_MAX_0030", "W4_TEST_PIX_0040",
 			"W4_TEST_MAX_0050", "W4_TEST_FLI_0060", "W4_TEST_MAX_0070", "W4_TEST_FLI_0075", "W4_TEST_FLI_0080", "W4_TEST_PIX_0090",
 			"W4_TEST_MAX_0092", "W4_TEST_FLI_0094", "W4_TEST_MAX_0096", "W4_TEST_FLI_0098",
 			"W4_TEST_FLI_0100", "W4_TEST_MAX_0110", "W4_TEST_FLI_0120", "W4_TEST_MAX_0130", "W4_TEST_PIX_0140"])
 		return true
 	return false
+
+
+## W4-F04: Max landet rücklings auf dem Testbild, Pixel sitzt auf seiner Brust (W4_TEST_MAX_0010) und
+## springt bei W4_TEST_PIX_0020 ab; danach steht Max auf.
+const ANKUNFT_BRUST := 36.0   # so hoch sitzt Pixel auf dem liegenden Max
+var _pixel_auf_brust := false
+
+
+func _ankunft_liegen(liegt: bool) -> void:
+	_variante("Max", "max_testbild" if liegt else "")
+	var p = C.get_character("Pixel")
+	if not (p is CQFigur) or not p.is_inside_tree():
+		return
+	if not liegt:
+		if _pixel_auf_brust:    # Szene übersprungen: Pixel nicht in der Luft lassen
+			(p.get_node("Sprite2D") as Node2D).position.y += ANKUNFT_BRUST
+			_pixel_auf_brust = false
+		return
+	p.position = C.Max.position + Vector2(-25, 1)
+	(p.get_node("Sprite2D") as Node2D).position.y -= ANKUNFT_BRUST
+	_pixel_auf_brust = true
+
+
+func _ankunft_pixel_springt() -> void:
+	var p = C.get_character("Pixel")
+	if not (p is CQFigur) or not p.is_inside_tree() or not _pixel_auf_brust:
+		return
+	_pixel_auf_brust = false
+	var bild := p.get_node("Sprite2D") as Node2D
+	var t := p.create_tween()
+	t.tween_property(p, "position", C.Max.position + Vector2(-110, 0), 0.45)
+	t.parallel().tween_property(bild, "position:y", bild.position.y + ANKUNFT_BRUST, 0.45) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	await t.finished
+	p.schauen_zu(C.Max.position.x)
 
 
 func nach_uebergang_gluecksrad(_raum, _x) -> bool:
@@ -1738,8 +1774,8 @@ func _kampf(t: String) -> void:
 			elif schritt < 2:
 				await _sag("W4_STUD_MAX_0560")
 			elif schritt == 2:
-				await _szene([_zappmann_sitzt.bind(true, true), "W4_STUD_NAR_0230", "W4_STUD_ZAP_0240",
-					"W4_STUD_MAX_0250", "W4_STUD_NAR_0260"])
+				await _szene([_zappmann_sitzt.bind(true, true), _archivband_bild.bind(true), "W4_STUD_NAR_0230",
+					"W4_STUD_ZAP_0240", "W4_STUD_MAX_0250", "W4_STUD_NAR_0260", _archivband_bild.bind(false)])
 				Zustand.setze_wert("W4_KAMPF", 3)
 			else:
 				await Spiel.ersatz()
@@ -1766,6 +1802,56 @@ func _kampf(t: String) -> void:
 				await _sieg()
 			else:
 				await _sag("W4_STUD_MAX_0540")
+
+
+## W4-R14: Bild-in-Bild mit dem Archivband (W4_STUD_NAR_0230 bis 0260). Rechts oben läuft Zappmanns erste
+## Kindersendung (Raumbild w4_bg_kindersendung, verkleinert, leicht vergilbt), davor der junge Zappmann
+## mit der Handpuppe (Blatt junger_zappmann, Folge „puppenspiel“).
+const ARCHIV_RAHMEN := Rect2(338, 46, 288, 162)    # 0,45 × 640 × 360, unter der Pfote oben rechts
+const ARCHIV_FIGUR := Vector2(205, 302)             # Fußpunkt im Raumbild, links neben der Puppenbühne
+var _archiv: CanvasLayer
+
+
+func _archivband_bild(an: bool) -> void:
+	if is_instance_valid(_archiv):
+		_archiv.queue_free()
+		_archiv = null
+	if not an:
+		return
+	_archiv = CanvasLayer.new()
+	_archiv.layer = 5        # unter den Sprechblasen (Ebene 10)
+	var rand := ColorRect.new()
+	rand.color = Color("181425")
+	rand.position = ARCHIV_RAHMEN.position - Vector2(3, 3)
+	rand.size = ARCHIV_RAHMEN.size + Vector2(6, 6)
+	rand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_archiv.add_child(rand)
+	var bild := TextureRect.new()
+	bild.texture = load("res://grafik/hintergruende/w4_bg_kindersendung_v01.png")
+	bild.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bild.stretch_mode = TextureRect.STRETCH_SCALE
+	bild.position = ARCHIV_RAHMEN.position
+	bild.size = ARCHIV_RAHMEN.size
+	bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bild.modulate = Color(1.0, 0.94, 0.82)
+	_archiv.add_child(bild)
+	var massstab := ARCHIV_RAHMEN.size.x / 640.0
+	var figur := Sprite2D.new()
+	figur.texture = load("res://grafik/figuren/junger_zappmann.png")
+	figur.hframes = 11
+	figur.frame = 8
+	figur.centered = false
+	figur.offset = Vector2(-47, -191)
+	figur.scale = Vector2(massstab, massstab)
+	figur.position = ARCHIV_RAHMEN.position + ARCHIV_FIGUR * massstab
+	figur.modulate = bild.modulate
+	_archiv.add_child(figur)
+	var folge := [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 2, 2, 2, 2, 2, 2]
+	var t := figur.create_tween().set_loops()
+	for f in folge:
+		t.tween_callback(func(): figur.frame = 8 + f)
+		t.tween_interval(0.16)
+	Spiel.get_tree().root.add_child(_archiv)
 
 
 func _sieg() -> void:
