@@ -9,6 +9,8 @@ _figuren: [oma, mutter, modell_0815]
 
 supermarkt:
   farbe: '#6a7a8a'
+  hintergrund: res://grafik/hintergruende/w0_bg_supermarkt_v01.png   # PF, später Abend
+  licht: "#c8c0c8"
   laufbereich:
   - [8, 280]
   - [632, 280]
@@ -18,12 +20,12 @@ supermarkt:
     start: [160, 320]
   hotspots:
     aufsteller_mit_milch_sonderangebot:
-      rect: [53, 160, 80, 107]
-      gehe: [93, 313]
-    milchregal_durch_die_tuer:
-      rect: [267, 80, 107, 160]
-      gehe: [320, 313]
-    automatische_tuer:
-      rect: [400, 67, 133, 213]
-      gehe: [467, 313]
+      rect: [200, 188, 60, 80]
+      gehe: [230, 300]
+    automatische_tuer:              # vor dem Milchregal: die spätere Klickfläche liegt oben
+      rect: [216, 115, 212, 143]
+      gehe: [320, 300]
       name: Automatische Tür
+    milchregal_durch_die_tuer:
+      rect: [298, 150, 56, 70]
+      gehe: [325, 300]

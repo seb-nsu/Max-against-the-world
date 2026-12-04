@@ -20,6 +20,53 @@ func _zustand_anwenden() -> void:
 		var h := get_hotspot(sn)
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
+	_prop_zeigen("Teetasse", not prolog_vorbei())  # Opas Tasse ging in P1 an Pixel
+	_fernseher_an(Zustand.abschnitt == "prolog" and not Zustand.ist("FINALE"))
+
+
+## Opas Fernseher läuft im Prolog ohne Ton: Tierdoku als Schleife auf dem gemalten Bildschirm
+## (grafik/02-prolog-und-finale.md, Bildschirm-Einblendungen). Die 4:3-Fassung wird mittig auf den
+## fast quadratischen Bildschirm (x 450–503, y 153–205) zugeschnitten.
+const TV_BILDER := ["tv_tierdoku_1", "tv_tierdoku_2"]
+const TV_RECHT := Rect2(450, 153, 53, 52)
+var _tv: Sprite2D
+var _tv_zeit := 0.0
+
+
+func _fernseher_an(an: bool) -> void:
+	if Engine.is_editor_hint():
+		return
+	if not an:
+		if is_instance_valid(_tv):
+			_tv.queue_free()
+		_tv = null
+		return
+	if is_instance_valid(_tv) or not CQSenderbild.vorhanden(TV_BILDER[0]):
+		return
+	_tv = Sprite2D.new()
+	_tv.texture = load(CQSenderbild.ORDNER % TV_BILDER[0])
+	_tv.centered = false
+	_tv.region_enabled = true
+	var breite := 120.0 * TV_RECHT.size.x / TV_RECHT.size.y
+	_tv.region_rect = Rect2((160.0 - breite) / 2.0, 0, breite, 120)
+	_tv.scale = Vector2(TV_RECHT.size.y / 120.0, TV_RECHT.size.y / 120.0)
+	_tv.position = TV_RECHT.position
+	_tv.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_tv.modulate = Color(0.9, 0.9, 0.95)
+	_tv.z_index = -1
+	get_node("Props/Background").add_sibling(_tv)
+
+
+func senderbild_beim_ansehen(objekt: String) -> Array:
+	return TV_BILDER if objekt == "fernseher" and is_instance_valid(_tv) else []
+
+
+func _tv_weiter(delta: float) -> void:
+	if not is_instance_valid(_tv):
+		return
+	_tv_zeit += delta
+	var nr := int(_tv_zeit / 0.9) % TV_BILDER.size()
+	_tv.texture = load(CQSenderbild.ORDNER % TV_BILDER[nr])
 
 
 func _raum_betreten(erster_besuch: bool) -> void:
@@ -236,6 +283,7 @@ var _mund_zeit := 0.0
 
 func _process(delta: float) -> void:
 	super(delta)
+	_tv_weiter(delta)
 	if Engine.is_editor_hint() or not is_instance_valid(_liegend) or not is_instance_valid(C.player):
 		return
 	if _mund_zu == null:

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Punkte 4 und 5, PR #52 gemergt); Rest braucht Texte im Bild und eine Stilentscheidung |
+| **Status** | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen; Malstil Welt 2 in PR #55); erledigt: Nahansichten-Schrift auf Nunito ExtraBold, alle Nahansichten DE und EN neu, englisches Zeugnis „Mouldword“ (4.12., PR #55) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
@@ -51,8 +51,16 @@ Schrift in Nahansichten ist bei B, Z und 5 nicht lesbar; englische Fassungen hab
   der Werkstatt 0,8. Beleg: `prio1/ap14_beamte_hieron_groesse.png`. Der Gesprächsplatz vor dem Schalter
   (y um 270) ist nicht verlegt.
 
-Offen: Punkte 1 bis 3 (Schrift der Nahansichten neu erzeugen ändert Texte im Bild, Stilfrage Welt 2 braucht
+Damals offen (überholt, gültig ist der Status oben): Punkte 1 bis 3 (Schrift der Nahansichten neu erzeugen ändert Texte im Bild, Stilfrage Welt 2 braucht
 Sebastian).
+
+## Umsetzung Teil 2 (3.12. Tag, PR folgt)
+
+- **Punkt 2, Code-Sicht im Büro (R5-W3-06):** Rückt eine Wortreihe an den Bildrand, weil ihr Objekt außerhalb
+  des Bildausschnitts steht, steht ihr Name davor („Schmidt: Original Hausschuhe“). Beleg:
+  `prio1/ap14_codesicht_namen_am_rand.png`.
+- Damals offen (überholt, gültig ist der Status oben): Punkt 1 (Schrift der Nahansichten; B, Z und 5 brauchen eine andere Schrift oder Größe, das ändert
+  alle Nahansicht-Bilder und gehört zu Sebastians Stilfrage), Punkt 3 (Stilentscheidung Welt 2).
 
 ## Zulieferungen
 

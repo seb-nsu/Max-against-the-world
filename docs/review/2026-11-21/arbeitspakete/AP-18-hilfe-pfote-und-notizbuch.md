@@ -53,7 +53,7 @@ Die Pfote kennt Inventar und Teilstand nicht, bleibt auf erledigten Rätseln ste
 - **Pfote nach R10 (R5-W1-01):** Ist ein Rätsel über einen seiner Wege („benoetigt_eins_von“) gelöst,
   gilt der andere Weg nicht mehr als offen (`Zustand.status`). Nach Weg B zeigt die Pfote auf den Turm statt
   auf R10a. Neue Prüfung in `tests/hinweise_welten.gd`.
-- Offen, weil Texte nötig sind: Ziele-Texte `UI_ZIEL_W2_*` (R5-W2-31), Hinweise je Teilstand und Inventar,
+- Damals offen (überholt, gültig ist der Status oben), weil Texte nötig sind: Ziele-Texte `UI_ZIEL_W2_*` (R5-W2-31), Hinweise je Teilstand und Inventar,
   Pfote zwischen den Kammern.
 
 ## Was zu tun ist

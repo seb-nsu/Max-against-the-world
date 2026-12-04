@@ -1,0 +1,17 @@
+{
+ "bilder": 4,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "PF-B07_modell0815_ofentuer_v01.png",
+ "bild": [
+  145,
+  220
+ ],
+ "folge": [
+  "R",
+  "1",
+  "2",
+  "3"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}

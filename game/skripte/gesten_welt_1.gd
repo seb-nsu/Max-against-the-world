@@ -9,6 +9,7 @@ extends RefCounted
 ## steht in den Räumen; die Regie mit Gründen in docs/grafik/gesten-regie.md.
 
 const ZEILE := {
+	"W1_WALD_PIX_0540": ["PIX", "niesen", "vor"],              # „Hatschi.“ (W1-P01)
 	# Dorfplatz
 	"W1_ANK_TOA_0120": ["TOA", "auf_max_zeigen", "vor"],      # „Du! Du siehst aus wie einer!“
 	"W1_DORF_MAX_1140": ["MAX", "bohne", "vor"],              # R8, Pflanzen und Gießen in einem (Entscheidung 12)

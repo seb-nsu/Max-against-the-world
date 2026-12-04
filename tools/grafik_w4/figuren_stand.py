@@ -85,7 +85,7 @@ EINBAU = {
     "junger_zappmann": "junger_zappmann", "wettkandidat": "wettkandidat",
     # Bildvarianten derselben Figur (welt_4.gd setzt sie je Raum mit grafik_laden)
     "fledermann_kopfueber": "fledermann_kopfueber", "sitcom_vater_kiste": "sitcom_vater_kiste",
-    "loewe_krone": "loewe_krone", "gepard_liegt": "gepard_liegt",
+    "loewe_krone": "loewe_krone", "gepard_liegt": "gepard_liegt", "max_testbild": "max_testbild",
 }
 
 

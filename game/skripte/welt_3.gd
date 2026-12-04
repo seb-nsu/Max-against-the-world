@@ -588,13 +588,51 @@ func _max_gang(hinkt := true) -> void:
 
 #region Ankunft und Räume ##########################################################################
 func nach_uebergang_unterstadt_strasse(_raum, _x) -> bool:
+	if _telefon_wartet():
+		_telefonzelle_klingelt()   # läuft nebenher, Max ist frei
+		return true
 	if _einmal("W3_ANKUNFT"):
 		Zustand.setze("W3_WECHSEL_FREI")
-		await _szene(["W3_ANK_NAR_0010", "W3_ANK_MAX_0020", "W3_ANK_PIX_0030", "W3_ANK_MAX_0040",
+		_in_der_pfuetze()
+		await _szene(["W3_ANK_NAR_0010", "W3_ANK_MAX_0020", "W3_ANK_PIX_0030", _aus_der_pfuetze, "W3_ANK_MAX_0040",
 			"W3_ANK_PIX_0050", "W3_ANK_MAX_0060", "W3_ANK_PIX_0070", "W3_ANK_MAX_0080", "W3_ANK_PIX_0090",
 			"W3_ANK_MAX_0100", "W3_ANK_PIX_0110"])
+		await _aus_der_pfuetze()   # falls übersprungen
 		return true
 	return false
+
+
+## Ankunft (W3-F21): Max sitzt nass in der Pfütze, Pixel auf seinem Kopf (im Bild gemalt, die Figur Pixel ist
+## so lange unsichtbar). Vor W3_ANK_MAX_0040 („steht auf, Pixel springt herunter“) springt Pixel ab.
+var _in_pfuetze := false
+
+
+func _in_der_pfuetze() -> void:
+	var p = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not (C.Max is CQFigur and C.Max.hat_animation("pfuetze")) or not p is CQFigur:
+		return
+	p.visible = false
+	# unsichtbar auf Max' Kopf, damit Pixels Zeile W3_ANK_PIX_0030 („vom Kopf aus“) dort steht
+	Spiel.hinstellen(p, C.Max.position + Vector2(-8, -100) * C.Max.scale.y)
+	C.Max.geste("pfuetze", false, CQFigur.GESTE_HALTEN)
+	_in_pfuetze = true
+
+
+func _aus_der_pfuetze() -> void:
+	if not _in_pfuetze:
+		return
+	_in_pfuetze = false
+	var p = C.get_character("Pixel")
+	if not E.cutscene_skipped and C.Max.hat_animation("pfuetze_sprung"):
+		C.Max.geste("pfuetze_sprung", false, CQFigur.GESTE_HALTEN)
+		await Spiel.get_tree().create_timer(0.45).timeout
+	C.Max.geste_ende()
+	if is_instance_valid(p):
+		var seite := -1.0 if C.Max.get_node("Sprite2D").flip_h else 1.0
+		Spiel.hinstellen(p, C.Max.position + Vector2(seite * 48.0, 0))
+		p.visible = true
+		if not E.cutscene_skipped and p is CQFigur and p.hat_animation("springen"):
+			await p.geste("springen")
 
 
 func nach_uebergang_stadtstrasse(_raum, _x) -> bool:
@@ -923,6 +961,66 @@ func _pastillen_hinweis() -> void:
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
 		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+	_locher_fliegt()   # läuft nebenher, während der Erzähler die Zeitlupe beschreibt
+
+
+## W3-G06: Der Locher des Klons segelt in Zeitlupe über den zurückgebogenen Max hinweg und zieht eine Spur
+## Konfetti hinter sich her (W3_TURM_NAR_0080). Locher von Hand gesetzt (tools/nacharbeit/locher.py).
+const LOCHER := "res://grafik/props/w3_locher.png"
+const KONFETTI_FARBEN := [Color("f77622"), Color("fee761"), Color("63c74d"), Color("2ce8f5"), Color("e43b44"), Color("f4f4f8")]
+
+
+func _locher_fliegt() -> void:
+	var klon = C.get_character("Klon")
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(R.current) or not is_instance_valid(klon) \
+			or not klon.is_inside_tree() or not is_instance_valid(C.Max):
+		return
+	var raum: Node2D = R.current
+	var s: float = absf(C.Max.scale.y)
+	var richtung := signf(C.Max.position.x - klon.position.x)
+	if richtung == 0.0:
+		richtung = 1.0
+	var start: Vector2 = klon.position + Vector2(richtung * 24.0, -118.0) * Vector2(1.0, absf(klon.scale.y))
+	var ziel: Vector2 = C.Max.position + Vector2(richtung * 150.0, -150.0 * s)
+	var locher := Sprite2D.new()
+	locher.texture = load(LOCHER)
+	locher.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	locher.flip_h = richtung < 0.0
+	locher.scale = Vector2(s, s) * 1.4
+	locher.z_index = 40
+	locher.position = start
+	raum.add_child(locher)
+	var dauer := 3.2   # Zeitlupe
+	var t := raum.create_tween()
+	t.tween_method(func(k: float):
+		if is_instance_valid(locher):
+			locher.position = start.lerp(ziel, k) + Vector2(0, -sin(k * PI) * 40.0 * s)
+			locher.rotation = richtung * k * PI * 0.6, 0.0, 1.0, dauer)
+	var zaehler := 0
+	while t.is_running() and is_instance_valid(locher):
+		zaehler += 1
+		if zaehler % 2 == 0:
+			_konfetti(raum, locher.position - Vector2(richtung * 9.0 * s, 0), s)
+		await raum.get_tree().create_timer(0.07).timeout
+	if is_instance_valid(locher):
+		var weg := raum.create_tween()
+		weg.tween_property(locher, "modulate:a", 0.0, 0.3)
+		weg.tween_callback(locher.queue_free)
+
+
+func _konfetti(raum: Node2D, pos: Vector2, s: float) -> void:
+	for i in 2:
+		var punkt := ColorRect.new()
+		punkt.color = KONFETTI_FARBEN[randi() % KONFETTI_FARBEN.size()]
+		punkt.size = Vector2(2, 2) * maxf(1.0, roundf(s * 1.4))
+		punkt.position = pos + Vector2(randf_range(-4, 4), randf_range(-3, 3))
+		punkt.z_index = 39
+		raum.add_child(punkt)
+		var t := raum.create_tween().set_parallel()
+		t.tween_property(punkt, "position:y", punkt.position.y + randf_range(30.0, 60.0) * s, 2.4)
+		t.tween_property(punkt, "position:x", punkt.position.x + randf_range(-10.0, 10.0), 2.4)
+		t.tween_property(punkt, "modulate:a", 0.0, 0.8).set_delay(1.6)
+		t.chain().tween_callback(punkt.queue_free)
 
 
 func _zeitlupe_aufrichten() -> void:
@@ -1424,7 +1522,7 @@ func _code_sicht_zeigen(rid: String, am_rand := false) -> void:
 		for w: Dictionary in reihen[oid]:
 			eintraege.append({"oid": oid, "wort": w.wort, "aktiv": aktiv})
 			_code_woerter.append(w)
-		_code_wahl.reihe(eintraege, ort, praefix)
+		_code_wahl.reihe(eintraege, ort, praefix, str(namen.get(oid, reihen[oid][0].get("name", ""))))
 	_code_wahl.anordnen(raum.width if "width" in raum else 640.0)
 
 
@@ -2931,6 +3029,8 @@ const WEGWEISER := [["R1b", "apothekengasse", "W3_HINT_PIX_0020"], ["R5", "buero
 ## Nichts offen, weil der nächste Pflichtschritt in einem noch nie betretenen Raum liegt: ein Satz, der
 ## den Ort nennt (W3-05). Sonst null (dann die eigene „nichts offen“-Zeile).
 func _hinweis_wegweiser() -> Variant:
+	if _telefon_wartet():
+		return "W3_ENDE_PIX_0110"   # die Zelle klingelt für Max (R5-W3-25)
 	for w in WEGWEISER:
 		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
 			return w[2]
@@ -2959,7 +3059,7 @@ var _ende_laeuft := false
 
 
 func nach_laden_widerstandsbasis(_raum, _x) -> bool:
-	if not Zustand.geloest("R11") or _ende_laeuft:
+	if not Zustand.geloest("R11") or _ende_laeuft or Zustand.ist("W3_ENDE_ABSCHIED"):
 		return false
 	_ende_laeuft = true
 	await _abschluss_basis()
@@ -2969,8 +3069,9 @@ func nach_laden_widerstandsbasis(_raum, _x) -> bool:
 func nach_laden_unterstadt_strasse(_raum, _x) -> bool:
 	if not Zustand.geloest("R11") or _ende_laeuft:
 		return false
-	_ende_laeuft = true
-	await _abschluss_strasse()
+	# Ältere Stände (vor der Teilung) mitten in der Straßenszene: Abschied war schon, die Zelle klingelt
+	Zustand.setze("W3_ENDE_ABSCHIED")
+	await _telefonzelle_klingelt()
 	return true
 
 
@@ -2983,13 +3084,43 @@ func _abschluss_basis() -> void:
 	if not _hinweis_stufe_3():
 		zeilen.append("W3_ENDE_PIX_0080")
 	await _szene(zeilen)
-	Spiel.herkunft_raum = ""
-	await Spiel.raum_wechseln_und_warten(Bauplan.raum_script_name("unterstadt_strasse"))
+	# R5-W3-25 (Sebastian 3.12.): geteilt statt gekürzt. Nach dem Abschied ist man frei; auf der
+	# Straße klingelt die Telefonzelle (0090), Max geht selbst hin und hebt ab (0100–0140).
+	Zustand.setze("W3_ENDE_ABSCHIED")
+	_ende_laeuft = false
+	Spielstand.autospeichern()
+
+
+## Abschied gesehen, Telefonzelle noch nicht abgehoben
+func _telefon_wartet() -> bool:
+	return Zustand.ist("W3_ENDE_ABSCHIED") and not Zustand.ist("W3_ENDE_ABGEHOBEN")
+
+
+## Straße nach dem Abschied: einmal die Erzählerzeile 0090, dann klingelt die Zelle immer wieder,
+## bis Max abhebt oder die Straße verlässt.
+func _telefonzelle_klingelt() -> void:
+	if not _telefon_wartet():
+		return
+	if _einmal("W3_ENDE_KLINGELN_GEHOERT"):
+		await _szene(["W3_ENDE_NAR_0090"])
+	var raum := R.current
+	while not Spiel.testmodus and _telefon_wartet() and is_instance_valid(raum) and R.current == raum:
+		await Spiel.get_tree().create_timer(6.0).timeout
+		if _telefon_wartet() and is_instance_valid(raum) and R.current == raum and Spiel.in_szene == 0:
+			Klang.geraeusch("telefonzelle")
+
+
+func benutzen_telefonzelle(_obj, _x) -> bool:
+	if not _telefon_wartet() or Spiel.ist_pixel():
+		return false
+	_ende_laeuft = true
+	Zustand.setze("W3_ENDE_ABGEHOBEN")
 	await _abschluss_strasse()
+	return true
 
 
 func _abschluss_strasse() -> void:
-	await _szene(["W3_ENDE_NAR_0090", "W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
+	await _szene(["W3_ENDE_MAX_0100", "W3_ENDE_PIX_0110", "W3_ENDE_MAX_0120",
 		"W3_ENDE_PIX_0130", "W3_ENDE_DEC_0140"])
 	_max_gang(false)
 	await Spiel.zwischenspiel_beginnen(3)

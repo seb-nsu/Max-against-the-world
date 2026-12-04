@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dxjr4jy7hp2re"]
+
+[node name="Xxl" type="Marker2D" unique_id=551244644]
+visible = false

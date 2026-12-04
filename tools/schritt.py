@@ -33,7 +33,7 @@ SPIEL = WURZEL / "game"
 sys.path.insert(0, str(WURZEL / "tools" / "lauf_rig"))
 import beine_pruefen as bp  # noqa: E402  (Sheets lesen, Gangnamen)
 
-GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kriechen")
+GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kriechen", "rueckwaerts")
 # (Figur, Gang) -> (Schrittweite in px je Zyklus, Grund)
 # Im Spiel geprüft (Review 21.11., Teil 2, GIFs auf dem 20-px-Raster in belege/an-a/gang/, Urteil „Füße
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
@@ -42,6 +42,7 @@ FEST = {
     ("opa", "walk"): (79, "im Spiel geprüft: 55 px/s, Füße halten (12 Bilder zu 120 ms)"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
+    ("leonidas", "rueckwaerts"): (96, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
     ("minka", "walk"): (45, "Pfoten wandern im Bild nicht nach hinten (gemalter Gang); Wert aus belege/an-a/gaenge.csv"),

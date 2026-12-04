@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | offen; wartet auf Bilder oder Meshy (Kosten) |
+| **Status** | Teil erledigt (PR #55: Landung mit Pixel auf dem Kopf, Kaugummiblase, Dampfseufzer, Smaugis Rauchringe, Schwan, Fußbad, Gollos Ring); Rest am PC (pc-arbeitsliste.md, Zeilen 11 bis 13) |
 | **Thread / PR** | – (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |

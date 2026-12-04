@@ -21,6 +21,19 @@ const LICHT := [
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr2_v03.png",
 	"res://grafik/hintergruende/w0_bg_dachboden_rueckkehr3_v03.png",
 ]
+## Finale: Nacht, Lampe an, Opas Maschine an der Stelle des Zapp-O-Mat; nach dem letzten Rätsel (F1d)
+## steht sie still, die Ofentür ist offen (Gemini aus dem Grundbild, gemeinsame Palette).
+const FINALE_BILD := [
+	"res://grafik/hintergruende/w0_bg_dachboden_finale_v01.png",
+	"res://grafik/hintergruende/w0_bg_dachboden_finale2_v01.png",
+]
+const FINALE_TOENUNG := Color(0.86, 0.84, 0.92)
+## Im Finale steht die Maschine, wo der Zapp-O-Mat stand: er rollt nach links vor die Werkbank
+## („Empty floor space left of the machine beside the workbench“, grafik/02-prolog-und-finale.md).
+## Etwas nach vorn, damit sein Kabel auf der gemalten Kabelschlaufe am Boden endet (Sebastian, 03.12.).
+const ZAPP_FINALE_VERSATZ := Vector2(-118, 27)
+var _zapp_grund := Vector2.INF
+var _knopf_grund := Vector2.INF
 ## Figuren machen die Lichtstimmung mit (R5-P-25): Verhältnis Boden Stimmung/Grundbild aus den vier Bildern,
 ## gemessen über y 200–360, hoch 0,6 genommen (Figuren stehen vorn und bleiben lesbar).
 const FIGUREN_TOENUNG := [
@@ -136,12 +149,22 @@ func _zustand_anwenden() -> void:
 		zapp.current_frame = bild()
 	var grund := get_prop("Background")
 	if is_instance_valid(grund):
-		grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
-	_figuren_toenen(FIGUREN_TOENUNG[zwischenspiel()])
+		if Zustand.ist("FINALE"):
+			grund.texture = load(FINALE_BILD[1 if Zustand.geloest("F1d") else 0])
+		else:
+			grund.texture = load(LICHT[zwischenspiel()])  # Lichtstimmung je Rückkehr (grafik/02-prolog-und-finale.md)
+	_figuren_toenen(FINALE_TOENUNG if Zustand.ist("FINALE") else FIGUREN_TOENUNG[zwischenspiel()])
+	_zapp_finale(Zustand.ist("FINALE"))
+	# Nach dem Prolog längst benutzt: der Kleiderbügel ist die Antenne (P2)
+	_prop_zeigen("Drahtkleiderbuegel", not prolog_vorbei())
+	var fisch := get_hotspot("AusgestopfterFisch")
+	if is_instance_valid(fisch):
+		fisch.visible = not Zustand.ist("FINALE")  # hinter der Maschine
 	var fundkiste := get_hotspot("Fundkiste")
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
 	_fundkiste_obenauf()
+	_werkbank_ablage()
 	var lampe := get_hotspot("Lampe")
 	if is_instance_valid(lampe):
 		lampe.visible = zwischenspiel() >= 3 or Zustand.ist("FINALE")  # Opa knipst sie in Zwischenspiel 3 an
@@ -152,6 +175,21 @@ func _zustand_anwenden() -> void:
 	if is_instance_valid(C.Pixel) and has_character("Pixel") and zwischenspiel() == 0:
 		Spiel.hinstellen(C.Pixel, PIXEL_WERKBANK if Zustand.geloest("P1", "prolog") else PIXEL_KABEL)
 	_pixel_ruhe()
+
+
+func _zapp_finale(an: bool) -> void:
+	var zapp := get_prop("ZappOMat")
+	var knopf := get_hotspot("Drehknopf")
+	if not is_instance_valid(zapp):
+		return
+	if _zapp_grund == Vector2.INF:
+		_zapp_grund = zapp.position
+		if is_instance_valid(knopf):
+			_knopf_grund = knopf.position
+	var dx := ZAPP_FINALE_VERSATZ if an else Vector2.ZERO
+	zapp.position = _zapp_grund + dx
+	if is_instance_valid(knopf):
+		knopf.position = _knopf_grund + dx
 
 
 ## Bis P1 liegt Pixel eingerollt auf dem Kabel (Bewegung „schlafen“ aus grafik/figuren/pixel.png).
@@ -524,6 +562,27 @@ const ZS1_ANSEHEN := {
 }
 
 
+## Was der Zapp-O-Mat zeigt (grafik/02-prolog-und-finale.md, Bildschirm-Einblendungen): Rückkehr 1
+## Kanal 3, Rückkehr 2 Kanal 7, Rückkehr 3 Kanal 42 (mit oder ohne Modell 08/15), im Finale vor dem
+## Hilferuf das leere Studio von Kanal 999, im Prolog nach P2 der falsche Kanal 4.
+func senderbild_beim_ansehen(objekt: String) -> Array:
+	if objekt != "zapp_o_mat":
+		return []
+	if Zustand.ist("FINALE"):
+		return [] if Zustand.ist("FI_HILFERUF") else ["kanal999_sofa"]
+	match zwischenspiel():
+		1:
+			return ["kanal3_rueckkehr"]
+		2:
+			return ["kanal7_rueckkehr_1", "kanal7_rueckkehr_2"]
+		3:
+			var f := "mit" if Zustand.ist("W3_FREUND_0815") else "ohne"
+			return ["kanal42_%s_freund_1" % f, "kanal42_%s_freund_2" % f]
+	if Zustand.geloest("P2", "prolog") and not Zustand.geloest("P3", "prolog"):
+		return ["kanal4_testbild"]
+	return []
+
+
 func ansehen_zusatz(objekt: String) -> Array:
 	var tabelle: Dictionary = {1: ZS1_ANSEHEN, 2: ZS2_ANSEHEN, 3: ZS3_ANSEHEN}.get(zwischenspiel(), {})
 	if zwischenspiel() == 3 and objekt == "zapp_o_mat":
@@ -640,6 +699,7 @@ func zs_ankunft(nr: int) -> void:
 	await _vom_bildschirm_weg()
 	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].ankunft))
 	Zustand.setze("ZS%d_ANKUNFT" % nr)
+	ruhe_anwenden()  # Zwischenspiel 3: Pixel legt sich jetzt aufs Handtuch (CQGestenEinsatz.RUHE)
 	Spielstand.autospeichern()
 
 
@@ -872,6 +932,34 @@ func _reste_in_die_fundkiste() -> void:
 	oben = (reste + oben).slice(0, 3)
 	Zustand.setze_wert("FUNDKISTE_OBENAUF", oben)
 	_fundkiste_obenauf()
+
+
+## PF-G06: Was Max aus den Welten mitgebracht hat, bleibt auf der Werkbank liegen und ist in jedem späteren
+## Zwischenspiel zu sehen (kleine Sprites aus tools/nacharbeit/werkbank_ablage.py). Das Mitbringsel der laufenden
+## Übergabe zeigt bis zum nächsten Betreten des Raums das große Bild (_mitbringsel_bild), nicht doppelt.
+const ABLAGE_PLAETZE := {1: Vector2(90, 190), 2: Vector2(103, 190), 3: Vector2(133, 190)}
+
+
+func _werkbank_ablage() -> void:
+	var alt := get_node_or_null("WerkbankAblage")
+	if alt:
+		alt.free()
+	var nr_jetzt := zwischenspiel()
+	if nr_jetzt == 0:
+		return
+	var knoten := Node2D.new()
+	knoten.name = "WerkbankAblage"
+	add_child(knoten)
+	for nr in ABLAGE_PLAETZE:
+		if nr > nr_jetzt or not angekommen(nr) or (nr == nr_jetzt and is_instance_valid(_mitbringsel_bild)):
+			continue
+		var bild := Sprite2D.new()
+		bild.texture = load("res://grafik/props/werkbank_%s.png" % MITBRINGSEL[nr])
+		bild.centered = true
+		bild.offset = Vector2(0, -bild.texture.get_height() / 2.0)
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.position = ABLAGE_PLAETZE[nr]
+		knoten.add_child(bild)
 
 
 ## Gehe-Punkt der Fundkiste (tools/layout/prolog.yaml, dachboden.hotspots.fundkiste)

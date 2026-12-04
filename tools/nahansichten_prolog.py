@@ -8,9 +8,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-S = Path(r"E:/Game Engine/Grafiken/assets/welt-1/pixel/nah_hinweiszettel.png")
+import os
+S = Path(os.environ.get("NAH_QUELLE", r"E:/Game Engine/Grafiken/assets/welt-1/pixel")) / "nah_hinweiszettel.png"
 Z = ROOT / "game" / "grafik" / "nahansichten"
-TTF = ROOT / "game" / "schriften" / "pixelify-sans.ttf"
+TTF = ROOT / "game" / "schriften" / "nunito-extrabold.ttf"   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 TINTE = (52, 36, 60)
 BLEI = (88, 76, 88)
 ROT = (178, 36, 42)

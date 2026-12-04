@@ -75,7 +75,7 @@ Die Inventarleiste kann nicht blättern; ab 18 Gegenständen liegt der neueste a
 - **Sprachwechsel (R5-P-02):** Haupt- und Pausemenü übersetzen ihre Knöpfe beim Zurückkommen aus den Optionen
   neu (Schlüssel als Meta, `texte_auffrischen`). Test in `tests/menues.gd`.
 
-Offen: alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
+Damals offen (überholt, gültig ist der Status oben): alle übrigen Punkte; „verbrauchte Teile früher aus dem Besitz nehmen“ (R5-W2-36, R5-W1-26) berührt die
 Rätselabläufe und bleibt für einen eigenen Teil.
 
 ## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)
@@ -88,7 +88,7 @@ Rätselabläufe und bleibt für einen eigenen Teil.
 - **Hotspot-Namen (R5-P-17):** am Rand eingerückt, Porträts und Pfote ausgespart, bei Überschneidung eine Zeile
   versetzt (`hud.gd`, `HotspotNamen.platz`).
 - **R5-W2-13 geklärt:** Die Option wird von Max gesprochen; „W2“ als Sprecher war eine Anzeige der Fernsteuerung.
-- Offen: R5-P-06 (Tastennamen, Text), R5-W2-18 (nicht nachgestellt), verbrauchte Teile (R5-W2-36, R5-W1-26).
+- Damals offen (überholt, gültig ist der Status oben): R5-P-06 (Tastennamen, Text), R5-W2-18 (nicht nachgestellt), verbrauchte Teile (R5-W2-36, R5-W1-26).
 
 ## Umsetzung Teil 3 (03.12., Thread „Text- und Entscheidungspunkte durchgehen“)
 

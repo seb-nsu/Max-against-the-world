@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Positionen in der R13-Szene; Abschied kürzen braucht Text |
+| **Status** | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
@@ -38,6 +38,20 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 3. Opas Nachricht: Piepsi in die Bildmitte, Opa als Hologramm aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) (R5-W3-24).
 4. Testkammern 2 und 3: Wirkung des Tauschs mit dem Text statt als harter Bildwechsel danach, Max geht durch den Laser, Bernd mit `davonschweben` (R5-AN-71). Zeitlupe im Büro: Pose hält, solange der Text sie beschreibt (Geste nicht als „vor“) (R5-AN-72).
 5. Schluss-Strecke (R5-W3-25) teilen oder mit Bewegung füllen; M.U.T.T.I. Abschalten während der Erzählerzeile (Bilder aus [AP-08](AP-08-effekte-und-fehlende-bewegungen.md)), Hausmeister-Abgang hinter Max entlang (Gang aus [AP-07](AP-07-menschen-gesten-meshy-rig.md)).
+
+## Umsetzung Teil 2 (3.12. Tag, PR folgt)
+
+- **R13-Szene (Positionen):** Pixel geht seit Teil 1 an den Tisch; Max stellt sich beim Hingehen zu Kalle oder
+  zum Rebellen nicht mehr in sie (nachgemessen von links und rechts). Der Partner meidet beim Folgen andere
+  Figuren (AP-05 Teil 4).
+- **Welt-Ende geteilt statt gekürzt (R5-W3-25, Sebastian 3.12.):** Nach dem Abschied in der Basis (0010 bis
+  0080) ist man frei, der Stand wird gespeichert. Auf der Straße sagt der Erzähler 0090, die Telefonzelle klingelt
+  alle sechs Sekunden, die Pfote schickt hin (`W3_ENDE_PIX_0110`), und erst Benutzen der Zelle spielt 0100 bis 0140.
+  Kein Satz fällt weg. Ältere Stände, die in der Basis oder auf der Straße mitten im Ende gespeichert sind,
+  laufen weiter (`nach_laden_*`). Geprüft in `welt_3_anspiel.gd`.
+- **Gesehene Szenen überspringen (R5-W3-25):** Welche Zeilen schon einmal liefen, steht spielstandübergreifend in
+  `user://gesehen.json`. Beginnt eine Szene mit einer gesehenen Zeile, erscheint unten rechts ein Knopf „»»“, der
+  wie Esc die ganze Szene überspringt (`Spiel.szene_ueberspringen`). Ohne neuen Text.
 
 ## Zulieferungen
 
@@ -80,7 +94,7 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 - **Hausmeister-Abgang (R5-AN-65, Weg):** Steht Max auf dem Weg, rollt der Hausmeister mit seiner Roll-Bildfolge hinter ihm vorbei (18 px weiter hinten) statt durch ihn hindurch. GIF `ap12_hausmeister_hinter_max.gif`.
 - Tests: `welt_3_anspiel.gd` 201/0, `prolog_durchlauf.gd` 989/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
+**Damals offen für Teil 2 (überholt, gültig ist der Status oben):** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
 
 ## Belege und Quellen
 

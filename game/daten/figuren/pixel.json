@@ -50,67 +50,8 @@
    "ms": 300,
    "schleife": true
   },
-  "aufstehen": {
-   "von": 16,
-   "bilder": 7,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    5,
-    6,
-    6,
-    6,
-    6
-   ]
-  },
-  "aufwachen": {
-   "von": 23,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ]
-  },
   "fauchen": {
-   "von": 26,
+   "von": 16,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -130,7 +71,7 @@
    ]
   },
   "haare": {
-   "von": 31,
+   "von": 21,
    "bilder": 5,
    "ms": 90,
    "schleife": false,
@@ -156,33 +97,8 @@
     4
    ]
   },
-  "hinlegen": {
-   "von": 36,
-   "bilder": 6,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    3,
-    4,
-    4,
-    4,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5
-   ]
-  },
   "minka_umgarnen": {
-   "von": 42,
+   "von": 26,
    "bilder": 8,
    "ms": 110,
    "schleife": false,
@@ -216,7 +132,7 @@
    ]
   },
   "ohrfeige": {
-   "von": 50,
+   "von": 34,
    "bilder": 4,
    "ms": 110,
    "schleife": false,
@@ -235,7 +151,7 @@
    ]
   },
   "putzen": {
-   "von": 54,
+   "von": 38,
    "bilder": 7,
    "ms": 140,
    "schleife": true,
@@ -258,7 +174,7 @@
    ]
   },
   "talk": {
-   "von": 61,
+   "von": 45,
    "bilder": 4,
    "ms": 130,
    "schleife": true,
@@ -271,28 +187,8 @@
     0
    ]
   },
-  "schnuppern": {
-   "von": 65,
-   "bilder": 4,
-   "ms": 130,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    1,
-    3,
-    3,
-    3
-   ]
-  },
   "schwanz_zucken": {
-   "von": 69,
+   "von": 49,
    "bilder": 5,
    "ms": 140,
    "schleife": true,
@@ -312,7 +208,7 @@
    ]
   },
   "springen": {
-   "von": 74,
+   "von": 54,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -331,13 +227,13 @@
    ]
   },
   "tragen": {
-   "von": 81,
+   "von": 61,
    "bilder": 8,
    "ms": 100,
    "schleife": true
   },
   "vom_schrank_fallen": {
-   "von": 89,
+   "von": 69,
    "bilder": 4,
    "ms": 100,
    "schleife": false,
@@ -354,26 +250,26 @@
    ]
   },
   "gehen_hinten": {
-   "von": 93,
+   "von": 73,
    "bilder": 8,
    "ms": 70,
    "schleife": true
   },
   "gehen_vorn": {
-   "von": 101,
+   "von": 81,
    "bilder": 8,
    "ms": 70,
    "schleife": true
   },
   "walk": {
-   "von": 109,
+   "von": 89,
    "bilder": 8,
    "ms": 30,
    "schleife": true,
    "schritt_px": 24
   },
   "hebel": {
-   "von": 117,
+   "von": 97,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -390,7 +286,7 @@
    ]
   },
   "kabel": {
-   "von": 119,
+   "von": 99,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -412,7 +308,7 @@
    ]
   },
   "kriechen": {
-   "von": 122,
+   "von": 102,
    "bilder": 3,
    "ms": 140,
    "schleife": true,
@@ -425,7 +321,7 @@
    "schritt_px": 36
   },
   "morse": {
-   "von": 125,
+   "von": 105,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -448,7 +344,7 @@
    ]
   },
   "schieben": {
-   "von": 128,
+   "von": 108,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -465,7 +361,7 @@
    ]
   },
   "tasse": {
-   "von": 130,
+   "von": 110,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -487,7 +383,7 @@
    ]
   },
   "talk_stehen": {
-   "von": 133,
+   "von": 113,
    "bilder": 4,
    "ms": 130,
    "schleife": true,
@@ -501,7 +397,7 @@
    ]
   },
   "kerzengerade": {
-   "von": 137,
+   "von": 117,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -518,7 +414,7 @@
    ]
   },
   "drehbuch_stibitzen": {
-   "von": 139,
+   "von": 119,
    "bilder": 2,
    "ms": 110,
    "schleife": false,
@@ -535,7 +431,7 @@
    ]
   },
   "heldenpose": {
-   "von": 141,
+   "von": 121,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -552,7 +448,7 @@
    ]
   },
   "hoodie_ziehen": {
-   "von": 143,
+   "von": 123,
    "bilder": 2,
    "ms": 110,
    "schleife": false,
@@ -567,8 +463,209 @@
     0,
     0
    ]
+  },
+  "entsetzt": {
+   "von": 125,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "gezogen": {
+   "von": 127,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "auf_schrank": {
+   "von": 130,
+   "bilder": 2,
+   "ms": 200,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "niesen": {
+   "von": 132,
+   "bilder": 4,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ]
+  },
+  "handtuch_schlafen": {
+   "von": 136,
+   "bilder": 2,
+   "ms": 400,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "aufstehen": {
+   "von": 138,
+   "bilder": 5,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4
+   ]
+  },
+  "aufwachen": {
+   "von": 143,
+   "bilder": 11,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10
+   ]
+  },
+  "hinlegen": {
+   "von": 154,
+   "bilder": 11,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10
+   ]
+  },
+  "schnuppern": {
+   "von": 165,
+   "bilder": 5,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    1,
+    4,
+    4,
+    4,
+    0,
+    0
+   ]
   }
  },
- "spalten": 99,
- "quelle": "tools/grafik_w4/gesten_w4.py (pixel) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "spalten": 99
 }

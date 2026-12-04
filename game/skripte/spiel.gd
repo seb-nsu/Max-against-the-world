@@ -266,6 +266,7 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
+	CQEffekte.zeilen_bild(zeile)
 	await CQGestenEinsatz.zeile(zeile)
 	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
 	for b in blasen(zeile):
@@ -273,6 +274,7 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
 		protokoll.append(b)
 		zeile_gesagt.emit(b)
+		_zeile_gesehen(b)
 		if testmodus:
 			continue
 		if kuerzel == "NAR":
@@ -530,6 +532,8 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 ## Mit Esc überspringbar (Popochiu E.cutscene), Speichern wartet bis zum Ende.
 func szene(schritte: Array) -> void:
 	in_szene += 1
+	if in_szene == 1:
+		_szene_erste_zeile = true
 	G.show_hover_text("")   # R5-P-29
 	if testmodus:
 		for s in schritte:
@@ -538,8 +542,81 @@ func szene(schritte: Array) -> void:
 		await E.cutscene(schritte)
 	in_szene -= 1
 	if in_szene == 0:
+		_ueberspringen_zeigen(false)
+		_gesehen_speichern()
 		await kamera_zurueck()
 	gesten_loesen()
+
+
+## Gesehene Szenen überspringen (R5-W3-25, Sebastian 3.12.): Welche Zeilen der Spieler schon gesehen
+## hat, steht spielstandübergreifend in user://gesehen.json. Beginnt eine Szene mit einer gesehenen
+## Zeile (älteren Stand geladen, zweiter Durchgang), erscheint unten rechts ein Knopf „»»“; er
+## überspringt die Szene wie Esc. Ohne neuen Text. Im Testmodus aus.
+const GESEHEN_DATEI := "user://gesehen.json"
+var _gesehen := {}
+var _gesehen_geladen := false
+var _gesehen_geaendert := false
+var _szene_erste_zeile := false
+var _ueberspringen_knopf: Button
+
+
+func _zeile_gesehen(zeile: String) -> void:
+	if testmodus or in_szene == 0:
+		return
+	if not _gesehen_geladen:
+		_gesehen_geladen = true
+		var f := FileAccess.open(GESEHEN_DATEI, FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_gesehen = d
+	if _szene_erste_zeile:
+		_szene_erste_zeile = false
+		if _gesehen.has(zeile):
+			_ueberspringen_zeigen(true)
+	if not _gesehen.has(zeile):
+		_gesehen[zeile] = 1
+		_gesehen_geaendert = true
+
+
+func _gesehen_speichern() -> void:
+	if not _gesehen_geaendert:
+		return
+	_gesehen_geaendert = false
+	var f := FileAccess.open(GESEHEN_DATEI, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_gesehen))
+
+
+func _ueberspringen_zeigen(an: bool) -> void:
+	if not an:
+		if is_instance_valid(_ueberspringen_knopf):
+			_ueberspringen_knopf.visible = false
+		return
+	if not is_instance_valid(_ueberspringen_knopf):
+		_ueberspringen_knopf = Button.new()
+		_ueberspringen_knopf.text = "»»"
+		_ueberspringen_knopf.focus_mode = Control.FOCUS_NONE
+		_ueberspringen_knopf.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		_ueberspringen_knopf.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
+		_ueberspringen_knopf.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_ueberspringen_knopf.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_ueberspringen_knopf.pressed.connect(szene_ueberspringen)
+		var ebene := CanvasLayer.new()
+		ebene.layer = 120
+		add_child(ebene)
+		ebene.add_child(_ueberspringen_knopf)
+	_ueberspringen_knopf.visible = true
+
+
+## Wie Esc: Popochiu bricht die Szene ab, die stehende Zeile schließt sich (R5-P-15).
+func szene_ueberspringen() -> void:
+	_ueberspringen_zeigen(false)
+	for gedrueckt in [true, false]:
+		var ev := InputEventAction.new()
+		ev.action = "popochiu-skip"
+		ev.pressed = gedrueckt
+		Input.parse_input_event(ev)
 
 
 ## Gehaltene Gesten (Max sitzt auf dem Hebel, liegt nach dem Fall) enden spätestens mit der Szene.
@@ -888,6 +965,11 @@ func hingehen(ziel: PopochiuClickable) -> void:
 ## den Breiten beider Figuren; geht es auf der eigenen Seite nicht (R5-P-28: links von Pixel endet
 ## der Boden), dann auf der anderen. Plätze in einer dritten Figur fallen weg.
 func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
+	# Fester Gesprächsplatz aus dem Layout (AP-05: Bernd in Kammer 3, Sphinx)
+	if ziel is PopochiuCharacter and ziel != C.player and R.current.has_method("gespraechsplatz"):
+		var platz: Vector2 = R.current.gespraechsplatz(ziel)
+		if platz != Vector2.INF:
+			return platz
 	var punkt := ziel.to_global(ziel.walk_to_point)
 	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
 		return punkt
@@ -1136,6 +1218,8 @@ func figur_wechseln(mit_zeile := true) -> bool:
 	Klang.geraeusch("wechsel")
 	C.player = C.get_character("Pixel") if C.player.script_name == "Max" else C.get_character("Max")
 	figur_gewechselt.emit(C.player)
+	if is_instance_valid(R.current) and R.current.has_method("ruhe_anwenden"):
+		R.current.ruhe_anwenden()   # wer jetzt gesteuert wird, steht auf (Pixel auf dem Handtuch)
 	if mit_zeile:
 		_wechsel_sagen.call_deferred()
 	return true
@@ -1272,6 +1356,32 @@ func standplatz_probleme() -> Array[String]:
 #endregion
 
 #region Überlagerungen und Meldungen ###############################################################
+## Bildschirm-Einblendung zeigen (CQSenderbild), bis senderbild_weg() kommt. Ein neues Bild ersetzt das alte.
+## Gibt es keins der Bilder, passiert nichts.
+var _senderbild: CQSenderbild = null
+
+
+func senderbild(namen: Array, takt_ms := 600.0) -> void:
+	senderbild_weg()
+	var s := CQSenderbild.new(namen, takt_ms)
+	if s.leer():
+		s.free()
+		return
+	_senderbild = s
+	add_child(s)
+
+
+func senderbild_weg() -> void:
+	if is_instance_valid(_senderbild):
+		_senderbild.queue_free()
+	_senderbild = null
+
+
+## Für Szenenlisten: Callable, das das Senderbild zeigt (Spiel.szene nimmt Callables als Schritte).
+func senderbild_schritt(namen: Array) -> Callable:
+	return func() -> void: senderbild(namen)
+
+
 func nahansicht_zeigen(id: String) -> void:
 	Zustand.nahansicht_gesehen(id)
 	# Beim Überspringen keine Nahansicht mitten in die übersprungene Szene (Review Fund 23); was
@@ -1282,7 +1392,10 @@ func nahansicht_zeigen(id: String) -> void:
 	in_szene += 1
 	var n := NAHANSICHT.instantiate()
 	add_child(n)
-	n.zeigen(Bauplan.nahansicht(id))
+	var daten := Bauplan.nahansicht(id)
+	if daten.is_empty():   # Einblendung ohne Eintrag in den Welt-Tabellen (Pausentafel W4-N03), zählt nicht
+		daten = {"id": id, "bild": "res://grafik/nahansichten/%s.png" % id}
+	n.zeigen(daten)
 	await n.geschlossen
 	n.queue_free()
 	in_szene -= 1
@@ -1464,6 +1577,67 @@ func bedingung_text_ok(text: String) -> bool:
 
 #endregion
 
+## Einmaliger Effekt: Bildfolge aus grafik/ambiente/<name>.png (Bilder nebeneinander) mittig über einem Punkt des
+## aktuellen Raums, danach wieder weg (Finale: Sog, Aus dem Bildschirm, Ofenfenster). Im Testmodus nichts.
+func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> void:
+	if testmodus or not is_instance_valid(R.current) or not ResourceLoader.exists("res://grafik/ambiente/%s.png" % name):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/ambiente/%s.png" % name)
+	sp.hframes = bilder
+	sp.position = mitte.round()
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 50
+	R.current.add_child(sp)
+	for i in bilder:
+		if not is_instance_valid(sp):
+			return
+		sp.frame = i
+		await get_tree().create_timer(1.0 / fps).timeout
+	if is_instance_valid(sp):
+		sp.queue_free()
+
+
+## Abreise durch den Zapp-O-Mat (AP-08, PF-P10, PF-P11, PF-G05): Max und Pixel stemmen sich gegen den Sog
+## (Geste „gezogen“), werden zum Bildschirm hin klein und verschwinden im Wirbel; dann schließt sich der
+## Kreis. Größe, Deckkraft und Ruhebild werden hinter der Blende zurückgesetzt.
+func _abreise() -> void:
+	var ziel := zapp_bildschirm()
+	var gesogen: Array = []
+	for c in [C.Max, C.get_character("Pixel")]:
+		if c is CQFigur and c.is_inside_tree() and c.visible:
+			gesogen.append([c, c.scale, c.modulate])
+			c.schauen_zu(ziel.x)
+			if c.hat_animation("gezogen"):
+				c.geste("gezogen", false, CQFigur.GESTE_HALTEN)
+	effekt_einmal("finale_einsaugen", 8, ziel, 11.0)   # PF-G05: Sog in den Bildschirm (läuft 0,7 s neben dem Sog)
+	await get_tree().create_timer(0.55).timeout
+	if not gesogen.is_empty():
+		var tw := create_tween().set_parallel()
+		for g in gesogen:
+			tw.tween_property(g[0], "position", ziel + Vector2(0, 30), 0.35).set_ease(Tween.EASE_IN)
+			tw.tween_property(g[0], "scale", g[1] * 0.15, 0.35).set_ease(Tween.EASE_IN)
+			tw.tween_property(g[0], "modulate:a", 0.0, 0.35).set_ease(Tween.EASE_IN)
+		await tw.finished
+	# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
+	await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
+	_nach_blende = true
+	for g in gesogen:
+		if is_instance_valid(g[0]):
+			g[0].geste_ende()
+			g[0].scale = g[1]
+			g[0].modulate = g[2]
+
+
+## Mitte des Bildschirms am Zapp-O-Mat im aktuellen Raum (Prop-Mitte plus Versatz des Bildschirms im Bild)
+func zapp_bildschirm() -> Vector2:
+	if is_instance_valid(R.current) and R.current.has_method("get_prop"):
+		var z = R.current.get_prop("ZappOMat")
+		if is_instance_valid(z):
+			return z.position + Vector2(5, -1)
+	return Vector2(320, 180)
+
+
 #region Abschnitte #################################################################################
 ## Ende des Prologs: Max wird in den Fernseher gesaugt (Platzhalter-Übergang) und landet in
 ## Welt 1 auf dem Dorfplatz (Ankunft, skript/welt-1.md Abschnitt 1).
@@ -1471,9 +1645,7 @@ func prolog_beenden() -> void:
 	Klang.geraeusch("zappomat_sog")
 	Klang.musik("zappomat")
 	if not testmodus:
-		# Platzhalter fürs Einsaugen: Popochius Übergang „tunnel“ zieht ins Bild hinein
-		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
-		_nach_blende = true
+		await _abreise()
 	prolog_beendet.emit()
 	await welt_beginnen("welt-1")
 
@@ -1489,6 +1661,11 @@ var _nach_blende := false
 
 
 func welt_beginnen(ab: String) -> void:
+	# Abreise aus dem Zwischenspiel: derselbe Sog wie am Ende des Prologs (AP-08)
+	if not testmodus and not _nach_blende and is_instance_valid(R.current) \
+			and R.current.script_name == Bauplan.raum_script_name("dachboden"):
+		Klang.geraeusch("zappomat_sog")
+		await _abreise()
 	var mit := ["Reisetasche", PIXEL_FELD]
 	mit.append_array(CQReisetasche.PFLICHT)
 	mit.append_array(Zustand.wert("TASCHE", []))
@@ -1530,6 +1707,7 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
 		_nach_blende = true
+		await werbeblock_zeigen()
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max
@@ -1542,15 +1720,51 @@ func zwischenspiel_beginnen(nr: int) -> void:
 	_nach_blende = false
 
 
+## Werbeblock (PF-G10): „Fünf Sekunden Werbung, und schon bist du wieder hier“ (P0_DACH_OPA_1140).
+## Milchglas, Kuh, Preisschild bildschirmfüllend hinter der geschlossenen Blende, dazwischen ein kurzer
+## Bildsprung mit Weiß (bei „Flackern reduzieren“ als weiche Blende). Bilder: tools/grafik_finale/werbeblock.sh.
+const WERBEBLOCK := ["res://grafik/werbeblock/pf_g10_milch.png", "res://grafik/werbeblock/pf_g10_kuh.png",
+	"res://grafik/werbeblock/pf_g10_preisschild.png"]
+
+
+func werbeblock_zeigen() -> void:
+	var ebene := CanvasLayer.new()
+	ebene.layer = 200
+	get_tree().root.add_child(ebene)
+	var bild := TextureRect.new()
+	bild.size = Vector2(640, 360)
+	bild.stretch_mode = TextureRect.STRETCH_SCALE
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ebene.add_child(bild)
+	var blitz := ColorRect.new()
+	blitz.size = Vector2(640, 360)
+	blitz.color = Color(1, 1, 1, 0)
+	ebene.add_child(blitz)
+	var hart := CQEffekte.flackern_erlaubt()
+	for pfad in WERBEBLOCK:
+		bild.texture = load(pfad)
+		blitz.color.a = 1.0
+		var tw := create_tween()
+		tw.tween_property(blitz, "color:a", 0.0, 0.08 if hart else 0.3)
+		await get_tree().create_timer(1.6).timeout
+	var aus := create_tween()
+	aus.tween_property(bild, "modulate", Color.BLACK, 0.25)
+	await aus.finished
+	ebene.queue_free()
+
+
 ## Finale nach Welt 4 (skript/zwischenspiele-und-finale.md, Abschnitt 4): zurück auf den
 ## Dachboden wie im Zwischenspiel, aber ohne Wert ZWISCHENSPIEL und mit Schalter FINALE; die
 ## Regeln stehen in skripte/finale.gd. Das Inventar bleibt (die Goldene Fernbedienung gibt Max in
 ## der Heimkehr-Szene ab).
 func finale_beginnen() -> void:
 	Klang.jingle("welt_geschafft")
+	Klang.geraeusch("werbeblock_start")
+	Klang.musik("werbeblock")
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
 		_nach_blende = true
+		await werbeblock_zeigen()
 	I.active = null
 	if is_instance_valid(C.Max) and C.player != C.Max:
 		C.player = C.Max

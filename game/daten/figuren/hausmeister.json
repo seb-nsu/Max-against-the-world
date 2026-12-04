@@ -152,6 +152,44 @@
     2,
     1
    ]
+  },
+  "walk": {
+   "von": 25,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "ofentuer_halten": {
+   "von": 27,
+   "bilder": 3,
+   "ms": 160,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  }
 }

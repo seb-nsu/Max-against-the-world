@@ -38,6 +38,9 @@ rauschen:
   skala: 1.0
   tiefe: 0.85
   laufbereich: [[100, 288], [540, 288], [620, 356], [20, 356]]
+  effekte:
+    - {art: ausschnitt, rect: [125, 105, 185, 100], bewegung: stoerung, pause: [1.5, 4.0], dauer: 0.5}   # W4-B50: Geisterbilder flackern (Rad, Löwe)
+    - {art: ausschnitt, rect: [335, 95, 175, 110], bewegung: stoerung, pause: [1.5, 4.0], dauer: 0.5}   # W4-B50: (Grabstein, Hochhaus)
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [320, 330]
@@ -60,6 +63,8 @@ gluecksrad:
   skala: 0.95
   tiefe: 0.95
   laufbereich: [[20, 276], [620, 276], [630, 304], [10, 304]]
+  effekte:
+    - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [320, 330]
@@ -96,6 +101,10 @@ sitcom_kueche:
   tiefe: 0.9
   laufbereich: [[160, 284], [1110, 284], [1272, 300], [1272, 318], [8, 318], [8, 300]]
   wechsel: [gluecksrad, savanne, friedhof, kapitolis, werbespot_set, empfang]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_fonduetopf.png', bilder: 4, pos: [608, 214], fps: 6}   # W4-B18: Fondue-Topf blubbert
+  vordergrund:
+    lachkonserve: {bild: res://grafik/ambiente/w4_lachkonserve.png, pos: [60, 297]}   # W4-G10: Lachkonserven-Maschine, im Hintergrund nicht gemalt
   marker:
     start: [640, 330]
     von_gluecksrad: [640, 330]
@@ -130,6 +139,9 @@ savanne:
   skala: 0.9
   tiefe: 0.75
   laufbereich: [[0, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [0, 358]]
+  effekte:
+    - {art: regen, bereich: [890, 98, 140, 92], dichte: 40}   # W4-B21: Regen unter der Wolke über dem Schlagzeug
+    - {art: ausschnitt, rect: [1006, 230, 102, 70], bewegung: brummen, pause: [2.5, 6.0], dauer: 0.6}   # W4-B22: in der Krabbelkiste rumort es
   wechsel: [gluecksrad, sitcom_kueche, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [640, 330]
@@ -172,6 +184,14 @@ friedhof:
   tiefe: 0.8
   laufbereich: [[0, 296], [210, 284], [215, 270], [435, 270], [440, 284], [640, 296], [640, 358], [0, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, kapitolis, werbespot_set, empfang]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3}   # W4-B23: Leuchtfliesen
+    - {art: bild, bild: 'res://grafik/ambiente/w4_discokugel.png', bilder: 4, pos: [178, 114], fps: 6}   # W4-B24: Discokugel dreht
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [136, 250], fps: 5, start: 0.0}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [179, 225], fps: 5, start: 0.15}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [98, 283], fps: 5, start: 0.3}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
   marker:
     start: [320, 330]
     von_spukhaus_keller: [320, 276]
@@ -204,6 +224,9 @@ spukhaus_keller:
   skala: 0.85
   tiefe: 0.85
   laufbereich: [[180, 276], [410, 270], [560, 300], [640, 320], [640, 358], [0, 358], [0, 300], [90, 280]]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_roehrenfernseher.png', bilder: 4, pos: [323, 213], fps: 8}   # W4-B27: Röhrenfernseher rauscht
+    - {art: bild, bild: 'res://grafik/ambiente/w4_lampenflackern.png', bilder: 4, pos: [320, 84], fps: 5}   # W4-B47: Glühbirne flackert
   marker:
     start: [320, 330]
     von_friedhof: [470, 304]
@@ -294,6 +317,10 @@ fondue_fabrik:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[50, 250], [600, 250], [636, 290], [636, 356], [4, 356], [4, 290]]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [115, 169], fps: 4}   # W4-B30: Käse blubbert im linken Bottich
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
+    - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
     start: [320, 330]
     von_kapitolis: [600, 300]
@@ -325,6 +352,8 @@ werbespot_set:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[230, 286], [1050, 286], [1272, 300], [1272, 356], [8, 356], [8, 320]]
+  effekte:
+    - {art: ausschnitt, rect: [612, 86, 90, 82], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [640, 330]
@@ -363,6 +392,8 @@ empfang:
   tiefe: 0.85
   laufbereich: [[4, 290], [1276, 290], [1276, 358], [4, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set]
+  effekte:
+    - {art: bild, bild: 'res://grafik/ambiente/w4_monitor.png', bilder: 4, pos: [293, 236], fps: 4}   # W4-B36: Monitor am Tresen flimmert
   marker:
     start: [640, 330]
     von_kellerarchiv: [1040, 300]
@@ -394,6 +425,9 @@ kellerarchiv:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[40, 300], [600, 300], [636, 330], [636, 358], [4, 358], [4, 330]]
+  effekte:
+    - {art: ausschnitt, rect: [208, 170, 226, 150], bewegung: brummen, senkrecht: false, pause: [5.0, 10.0], dauer: 0.8}   # W4-B51: die Presse ruckt
+    - {art: blinzeln, pos: [348.5, 139], groesse: [15, 16], farbe: '#a39684', pause: [2.5, 6.0]}   # W4-B51: das Auge blinzelt
   marker:
     start: [320, 330]
     von_empfang: [560, 300]

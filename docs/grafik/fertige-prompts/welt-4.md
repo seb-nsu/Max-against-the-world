@@ -27,7 +27,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-138 Shots, davon 111 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+138 Shots, davon 110 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -50,7 +50,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W4-F01 | Gerd Glück | im Spiel |
 | W4-F02 | Trödel-Experte | im Spiel |
 | W4-F03 | Flimmer | im Spiel |
-| W4-F04 | Max auf dem Testbild | offen |
+| W4-F04 | Max auf dem Testbild | im Spiel |
 | W4-F05 | Sitcom-Vater | im Spiel |
 | W4-F06 | Sitcom-Mutter | im Spiel |
 | W4-F07 | Sitcom-Sohn | im Spiel |

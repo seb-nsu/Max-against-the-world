@@ -98,4 +98,3 @@ position = Vector2(50, 300)
 
 [node name="CharacterSphinxFigur *" parent="Characters" unique_id=494662940 instance=ExtResource("14_gr7p6")]
 position = Vector2(560, 240)
-walk_to_point = Vector2(-160, 50)

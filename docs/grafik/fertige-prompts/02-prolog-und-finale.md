@@ -28,7 +28,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-67 Shots, davon 15 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+67 Shots, davon 11 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -38,21 +38,21 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | PF-R03 | Wohnzimmer | im Spiel |
 | PF-R04 | Wohnzimmer, Geburtstag | offen |
 | PF-R05 | Treppenhaus | im Spiel |
-| PF-R06 | Supermarkt | offen |
+| PF-R06 | Supermarkt | im Spiel |
 | PF-F01 | Max | im Spiel |
 | PF-F02 | Pixel | im Spiel |
 | PF-F03 | Pixel, schlafend | offen |
 | PF-F04 | Opa Konrad | im Spiel |
 | PF-F05 | Opa auf dem Sofa | offen |
-| PF-F06 | Oma | offen |
-| PF-F07 | Mutter | offen |
+| PF-F06 | Oma | im Spiel |
+| PF-F07 | Mutter | im Spiel |
 | PF-F08 | Max mit Drachenei | offen |
 | PF-F09 | Max mit Pharaonenkorn | offen |
 | PF-F10 | Max mit Energiezelle | offen |
 | PF-F11 | Max mit Goldener Fernbedienung | offen |
 | PF-F12 | Opa mit Zündkapsel | offen |
 | PF-F13 | Oma mit Gabel | offen |
-| PF-F14 | Zeldina, Finale | offen |
+| PF-F14 | Zeldina, Finale | im Spiel |
 | PF-F15 | Pixel auf dem Schrank | offen |
 | PF-P01 | Oma | – |
 | PF-P02 | Oma 2 | – |

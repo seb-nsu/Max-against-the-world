@@ -182,6 +182,7 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | sanduhr | hourglass sand trickling | Zeitfähre, während der Überfahrt; die Sanduhren an den drei Stegen benutzen |
 | stein_schleifen | stone grinding | Grabhügel, der Steinmetz macht den Grabstein |
 | diskus | bronze discus whoosh | Stadion, Diskuswurf im Finale des Fünfkampfs (auch Teller und Schallplatte) |
+| hebel | wooden catapult lever creaking and a springy thwack | Werkstatt, Katapult-Training: jeder Wurf am Hebel (AP-11) |
 | stadion_jubel | crowd cheering in a stadium | Stadion, Raum-Atmosphäre (Schleife); als einzelner Jubel bei Treffern im Rede-Ringen, beim Treffer am Hebel und an der Ziellinie |
 | badewanne | bathtub splash | Archimedes' Werkstatt: Badewanne benutzen, Krone und Barren tauchen ein |
 | w2_atmo | quiet warm ambience, soft wind over water, distant gulls and cicadas, very soft, loop | Grundatmosphäre Welt 2, alle Außenräume (Schleife) |

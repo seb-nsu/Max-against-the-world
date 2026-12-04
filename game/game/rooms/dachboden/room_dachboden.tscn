@@ -198,37 +198,39 @@ walk_to_point = Vector2(68, 27)
 interaction_polygon = PackedVector2Array(-35, -24, 35, -24, 35, 24, -35, 24)
 
 [node name="Maschine" parent="Hotspots" unique_id=526618408 instance=ExtResource("29_vyv7m")]
-position = Vector2(365, 164)
+position = Vector2(370, 162.5)
 description = "UI_OBJ_MASCHINE"
-baseline = 60
-walk_to_point = Vector2(0, 79)
+baseline = 102
+walk_to_point = Vector2(-5, 107.5)
+interaction_polygon = PackedVector2Array(-75, -102.5, 75, -102.5, 75, 102.5, -75, 102.5)
 
 [node name="Ofentuer" parent="Hotspots" unique_id=639124886 instance=ExtResource("30_mcqit")]
-position = Vector2(363, 196)
+position = Vector2(364, 232.5)
 description = "UI_OBJ_OFENTUER"
-baseline = 20
-walk_to_point = Vector2(0, 47)
+baseline = 27
+walk_to_point = Vector2(-1, 37.5)
+interaction_polygon = PackedVector2Array(-46, -27.5, 46, -27.5, 46, 27.5, -46, 27.5)
 
 [node name="Druckmesser" parent="Hotspots" unique_id=732991401 instance=ExtResource("31_je6ao")]
-position = Vector2(311.5, 138.5)
+position = Vector2(387, 130)
 description = "UI_OBJ_DRUCKMESSER"
-baseline = 10
-walk_to_point = Vector2(21.5, 104.5)
-interaction_polygon = PackedVector2Array(-10.5, -10.5, 10.5, -10.5, 10.5, 10.5, -10.5, 10.5)
+baseline = 13
+walk_to_point = Vector2(-2, 140)
+interaction_polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
 
 [node name="Fassungen" parent="Hotspots" unique_id=949107875 instance=ExtResource("32_m8m18")]
-position = Vector2(365, 92.5)
+position = Vector2(366, 164)
 description = "UI_OBJ_FASSUNGEN"
-baseline = 9
-walk_to_point = Vector2(0, 150.5)
-interaction_polygon = PackedVector2Array(-40, -9.5, 40, -9.5, 40, 9.5, -40, 9.5)
+baseline = 18
+walk_to_point = Vector2(-1, 106)
+interaction_polygon = PackedVector2Array(-44, -18, 44, -18, 44, 18, -44, 18)
 
 [node name="Empfaenger" parent="Hotspots" unique_id=673938355 instance=ExtResource("33_8pmei")]
-position = Vector2(369, 69.5)
+position = Vector2(400, 64)
 description = "UI_OBJ_EMPFAENGER"
-baseline = 10
-walk_to_point = Vector2(-1, 173.5)
-interaction_polygon = PackedVector2Array(-20, -10.5, 20, -10.5, 20, 10.5, -20, 10.5)
+baseline = 18
+walk_to_point = Vector2(0, 206)
+interaction_polygon = PackedVector2Array(-22, -18, 22, -18, 22, 18, -22, 18)
 
 [node name="Lampe" parent="Hotspots" unique_id=2112794198 instance=ExtResource("34_mcqit")]
 position = Vector2(326, 46.5)

@@ -24,7 +24,7 @@ from nahansichten_welt2_schrift import ZIFFERN, ZIFFER_OBEN  # noqa: E402
 
 S = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"E:/Game Engine/Grafiken/assets/welt3/nahansichten/pixel")
 Z = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "game" / "grafik" / "nahansichten"
-TTF = str(ROOT / "game" / "schriften" / "pixelify-sans.ttf")
+TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 TINTE = (38, 43, 68); ROT = (162, 38, 51); MARKER = (24, 20, 37); GRAU = (90, 105, 136); BLEI = (120, 128, 150)
 
 

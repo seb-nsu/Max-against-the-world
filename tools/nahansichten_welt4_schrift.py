@@ -23,7 +23,7 @@ from pixelieren import farben_32, verkleinern  # noqa: E402
 
 S = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"E:/Game Engine/Grafiken/Welt 4/Nahansichten")
 Z = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "game" / "grafik" / "nahansichten"
-TTF = str(ROOT / "game" / "schriften" / "pixelify-sans.ttf")
+TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 WERBESPOT = ROOT / "game" / "grafik" / "hintergruende" / "w4_bg_werbespot_set_v01.png"
 TINTE = (38, 33, 48); GRAU = (92, 84, 96); WEISS = (250, 244, 230); GOLD = (214, 164, 52); GOLD_HELL = (250, 214, 110)
 GRAVUR = (92, 58, 20); GRAVUR_LICHT = (255, 236, 160); BANNER = (70, 40, 90)

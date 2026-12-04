@@ -9,7 +9,7 @@ Sebastian hat das Einbinden freigegeben und die offenen Fragen an Claude delegie
 5. **Moderwort:** keine Sprite-Variante. `zaubern` und `niesen` nur vor Zeile `MOD_0290`; danach nur `nase_putzen` und Reden.
 6. **Humbert Keller:** der Krug bleibt als Prop auf der Theke (Höhe wie im Spiel geprüft); nach R1c kommt er mit der rückwärts abgespielten Keller-Animation wieder.
 7. **Minka umgarnen:** Während `pixel_minka_umgarnen` wird die Minka-Figur ausgeblendet und danach wieder eingeblendet.
-8. **Ziegen:** die neuen Gänge (`gehen`) ersetzen `walk`. **Hermes:** `joggen` (Rig) ist die Haupt-Animation; `joggen_posen` bewusst nicht eingebunden (doppelt).
+8. **Ziegen:** die neuen Gänge (`gehen`) ersetzen `walk`. **Hermes:** geändert am 3.12. (Sebastian, R5-AN-14, „Beide: Stelle und Strecke“): `joggen_posen` (4 gemalte Posen, Knie hoch) als Ruhe auf der Stelle, `joggen` (8 Bilder, Rig) für Wege über Strecke (Bahn, Auf- und Abgänge).
 9. **Sobek:** `verbeugen`/`gaehnen` nur an Land; im Wasser `treiben` (idle) und `reden`.
 10. **Fährfahrt und Tag-1-Rennen:** keine Szene/Marker vorhanden → bewusst nicht eingebunden (Grund in der Tabelle), Animationen liegen bereit.
 11. **W2_BUER_BE1_0550:** die Stempel-Geste geht an Beamter 2 (`stempeln`), wenn er im Raum ist; sonst keine.

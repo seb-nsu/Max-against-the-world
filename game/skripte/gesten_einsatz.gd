@@ -7,6 +7,7 @@ extends RefCounted
 ##   ZEILE   Zeilen-ID → [Kürzel der Figur, Bewegung, Art]. Spiel.sagen() ruft zeile() direkt neben
 ##           Klang.zeilen_klang() auf. Arten:
 ##             vor         Geste abwarten, dann die Sprechblase
+##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
 ##             mit         Geste und Sprechblase gleichzeitig
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
@@ -29,7 +30,7 @@ extends RefCounted
 
 ## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
 const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
-	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd"]
+	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd", "res://skripte/gesten_finale.gd"]
 static var WELTEN: Array = _welten_laden()
 
 
@@ -66,8 +67,8 @@ const ZEILE := {
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],           # Drehknopf auf Kanal 3
-	"P0_DACH_MAX_0285": ["MAX", "benutzen", "vor"],           # Dose unter Pixels Nase (R5-P-28)
-	"P0_DACH_MAX_0367": ["MAX", "benutzen", "vor"],           # Teetasse vor Pixel
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],      # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],     # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],       # fällt ihm erst jetzt ein
 	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],     # „Letzter … aber im Ziel“
@@ -557,7 +558,10 @@ const REDE_MAX := {
 	"FI_WOHN_MAX_0380": ["MAX", "talk_hand", "statt_talk"],
 }
 
-const RUHE := {}
+const RUHE := {
+	# Zwischenspiel 3 nach der Ankunft: Pixel schläft auf dem Handtuch aus Welt 3 (W3-N-05, offene-punkte W3-10)
+	"pixel": [{geste = "handtuch_schlafen", raum = "dachboden", zwischenspiel = 3, schalter = "ZS3_ANKUNFT"}],
+}
 
 const WARTEN := {
 	# Max ist die Spielfigur: nur, wenn der Spieler eine Weile nichts tut (Zurufe kommen nach 45 s)
@@ -609,6 +613,9 @@ static func zeile(id: String) -> void:
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
+		"vor_frei":   # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
+			if not c.geste_gehalten:
+				await c.geste(e[1])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":
@@ -659,5 +666,7 @@ static func passt(e: Dictionary, raum: String) -> bool:
 	if e.has("vor") and Zustand.geloest(e.vor):
 		return false
 	if e.has("schalter") and not Zustand.ist(e.schalter):
+		return false
+	if e.has("zwischenspiel") and int(Zustand.wert("ZWISCHENSPIEL", 0)) != int(e.zwischenspiel):
 		return false
 	return true

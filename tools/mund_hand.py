@@ -170,13 +170,123 @@ def _zeremonienmeister():
     return {"feld": _feld(68, 54), "zu": {}, "halb": halb, "offen": offen}
 
 
+# --- Aseprite-Durchgang 4.12.: die 14 Figuren mit Mund im Bart oder offenem Mund im Ruhebild ---
+def _ruhe0(fid):
+    """Ruhebild 0 so, wie es gemalt war (vor dem ersten Mund-Umbau gesichert als ruhe_gemalt)."""
+    d, zellen = laden(fid)
+    return bilder(d, zellen, "ruhe_gemalt" if "ruhe_gemalt" in d["animationen"] else "idle")[0]
+
+
+def _farbe_bei(fid, x, y):
+    return tuple(int(v) for v in _ruhe0(fid)[y, x])
+
+
+def _ersetzen(fid, x0, y0, x1, y1, farben, neu):
+    """Alle Pixel im Rechteck (einschließlich x1, y1) mit einer der Farben (RGB) bekommen die Farbe neu."""
+    b = _ruhe0(fid)
+    return {(x, y): neu for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)
+            if b[y, x, 3] and tuple(int(v) for v in b[y, x, :3]) in farben}
+
+
+def _alwin():
+    # Mund zwischen Bart (bis Zeile 49) und Kinn (Haut ab Zeile 50), x 120 bis 126
+    zu = _zeile(49, 120, 126, DUNKEL)
+    halb = dict(zu); halb.update(_zeile(50, 121, 125, INNEN))
+    offen = dict(zu); offen.update(_zeile(50, 121, 125, INNEN)); offen.update(_zeile(51, 121, 125, INNEN))
+    offen.update(_zeile(52, 122, 124, DUNKEL)); offen[(120, 50)] = DUNKEL; offen[(126, 50)] = DUNKEL
+    return {"feld": _feld(123, 50), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _archimedes():
+    # Ruhebild: Mund offen im Bart (Zeilen 48 bis 51, x 84 bis 93) = offen; darüber die Oberlippe
+    bart = (192, 203, 220, 255); dunkel = {(24, 20, 37), (62, 39, 49)}
+    zu = _ersetzen("archimedes", 84, 48, 93, 51, dunkel, bart)
+    zu.update(_zeile(48, 85, 91, DUNKEL))
+    halb = _ersetzen("archimedes", 84, 50, 93, 51, dunkel, bart)
+    return {"feld": _feld(89, 49), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _leonidas():
+    # Ruhebild: brüllt (Zähne Zeile 49, Mundraum 50 bis 52, x 111 bis 115) im schwarzen Bart; zu: Lippen
+    bart = (24, 20, 37, 255); lippe = (115, 62, 57, 255)
+    zu = {(x, y): bart for y in range(49, 53) for x in range(111, 116)}
+    zu.update(_zeile(50, 112, 114, lippe))
+    halb = dict(zu); halb.update(_zeile(50, 112, 114, ZAHN)); halb.update(_zeile(51, 112, 114, INNEN))
+    return {"feld": _feld(113, 50), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _maklerin():
+    # Ruhebild: Lächeln mit Zähnen (Zeilen 30 bis 33, x 49 bis 55) = offen
+    haut = (232, 183, 150, 255); linie = (62, 39, 49, 255)
+    zu = dict(_zeile(30, 49, 54, linie)); zu.update(_zeile(31, 50, 55, haut)); zu.update(_zeile(32, 51, 55, haut))
+    zu[(54, 33)] = haut
+    halb = dict(zu); halb.update(_zeile(31, 51, 54, INNEN))
+    return {"feld": _feld(52, 31), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _moderwort():
+    # Gesicht ohne Mund (Sebastians Fassung, keine Nase): kleiner Mund unter dem Nasenschatten (116, 36)
+    schatten = (150, 159, 145, 255)
+    zu = _zeile(41, 117, 120, schatten)
+    halb = dict(_zeile(41, 117, 120, DUNKEL)); halb.update(_zeile(42, 118, 119, INNEN))
+    offen = dict(_zeile(41, 117, 120, DUNKEL)); offen.update(_zeile(42, 118, 119, INNEN))
+    offen.update({(117, 42): DUNKEL, (120, 42): DUNKEL}); offen.update(_zeile(43, 118, 119, DUNKEL))
+    return {"feld": _feld(118, 41), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _philosoph():
+    # Ruhebild: schimpft mit weit offenem Mund im Bart (Zeilen 42 bis 49, x 109 bis 117) = offen
+    bart = (192, 203, 220, 255)
+    rand = {(24, 20, 37), (62, 39, 49), (255, 255, 255), (115, 62, 57), (184, 111, 80), (228, 166, 114)}
+    zu = _ersetzen("philosoph", 109, 42, 117, 49, rand, bart)
+    zu.update(_zeile(43, 109, 117, DUNKEL))
+    halb = _ersetzen("philosoph", 109, 47, 117, 49, rand, bart)
+    return {"feld": _feld(113, 45), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _rotkaeppchen():
+    # Ruhebild: offenes Lächeln (Zeilen 35 bis 38, x 48 bis 55) = offen
+    haut = (232, 183, 150, 255); linie = (62, 39, 49, 255)
+    zu = {(x, y): haut for y in range(36, 39) for x in range(49, 55)}
+    zu.update(_zeile(36, 48, 53, linie))
+    halb = dict(zu); halb.update(_zeile(37, 50, 52, INNEN))
+    return {"feld": _feld(51, 36), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _smaugi():
+    # Ruhebild: gespitzter offener Mund vorn an der Schnauze (Zeilen 73 bis 80, x 213 bis 223) = offen
+    haut = (210, 98, 104, 255); falte = (106, 67, 73, 255)
+    innen = {(62, 39, 49), (106, 67, 73), (226, 141, 144), (198, 134, 100), (175, 98, 80)}
+    zu = _ersetzen("smaugi", 213, 73, 223, 80, innen, haut)
+    zu.update(_zeile(77, 214, 221, falte))
+    halb = _ersetzen("smaugi", 213, 73, 223, 80, {(226, 141, 144), (198, 134, 100)}, falte)
+    halb.update(_ersetzen("smaugi", 213, 73, 223, 74, innen, haut))
+    halb.update(_ersetzen("smaugi", 213, 80, 223, 80, innen, haut))
+    return {"feld": _feld(218, 77), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _steinmetz():
+    # Ruhebild: Grinsen mit Zähnen (Zeilen 33 bis 37, x 74 bis 83) = offen
+    haut = (184, 111, 80, 255); zahn = {(234, 212, 170)}
+    zu = _ersetzen("steinmetz", 74, 33, 83, 37, zahn, haut)
+    zu.update(_zeile(35, 76, 83, DUNKEL))
+    halb = _ersetzen("steinmetz", 74, 33, 83, 34, zahn, haut)
+    halb.update(_ersetzen("steinmetz", 74, 37, 83, 37, zahn, haut))
+    return {"feld": _feld(79, 35), "zu": zu, "halb": halb, "offen": {}}
+
+
 MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
            "nebet": _nebet(), "schreiber": _schreiber(), "zeldina": _zeldina(), "touristin": _touristin(),
            "strassenmusiker": _strassenmusiker(), "goblin_1": _goblin_1(), "zeremonienmeister": _zeremonienmeister()}
 MUENDER.update({f: _nach_strich(*v) for f, v in STRICHE.items()})
-# Noch ohne Mund (Mund im Bart oder Ruhebild mit offenem Mund, braucht Zeichnen in Aseprite): alwin, archimedes,
-# faecherwedler, faehrmann, hieron, leonidas, maklerin, moderwort, philosoph, ramses, rotkaeppchen, smaugi,
-# steinmetz, waldemar
+# Aseprite-Durchgang 4.12.: Mundstrich unter Schnurrbart oder Schnabel (wie STRICHE) und eigene Münder
+MUENDER.update({f: _nach_strich(*v) for f, v in {"faecherwedler": (87, 178, 182), "faehrmann": (38, 93, 96),
+                                                 "hieron": (39, 81, 86), "ramses": (37, 71, 76),
+                                                 "waldemar": (58, 165, 172)}.items()})
+MUENDER.update({"alwin": _alwin(), "archimedes": _archimedes(), "leonidas": _leonidas(), "maklerin": _maklerin(),
+                "moderwort": _moderwort(), "philosoph": _philosoph(), "rotkaeppchen": _rotkaeppchen(),
+                "smaugi": _smaugi(), "steinmetz": _steinmetz()})
+MUENDER["faehrmann"]["zu"] = _zeile(38, 93, 96, (62, 39, 49, 255))   # unter dem Schnurrbart kein Strich gemalt
 
 # Reden: (Ruhebild, Stufe) je Zelle, dann die Folge in Bildern zu MS Millisekunden
 ZELLEN = [(0, "zu"), (0, "halb"), (0, "offen"), (1, "zu"), (1, "halb"), (1, "offen")]

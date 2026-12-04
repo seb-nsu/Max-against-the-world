@@ -1,0 +1,158 @@
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/casual_walk.json",
+ "zyklus": [
+  19,
+  52
+ ],
+ "bilder": 8,
+ "huefte": [
+  52,
+  120
+ ],
+ "huefte_fern_dx": -4,
+ "ober": {
+  "zeilen": [
+   148,
+   166
+  ],
+  "spalten": [
+   46,
+   58
+  ],
+  "laenge": 36
+ },
+ "unter": {
+  "zeilen": [
+   169,
+   188
+  ],
+  "spalten": [
+   42,
+   62
+  ],
+  "laenge": 29
+ },
+ "schuh": {
+  "zeilen": [
+   184,
+   196
+  ],
+  "spalten": [
+   41,
+   79
+  ],
+  "gelenk": [
+   51,
+   185
+  ]
+ },
+ "rumpf_bis": 196,
+ "loeschen": [
+  [
+   166,
+   196,
+   41,
+   60
+  ],
+  [
+   179,
+   196,
+   60,
+   82
+  ]
+ ],
+ "hinter_beinen": {
+  "zone": [
+   138,
+   196,
+   32,
+   72
+  ],
+  "farben": [
+   [
+    32,
+    38,
+    60
+   ],
+   [
+    38,
+    43,
+    68
+   ]
+  ]
+ },
+ "ausschlag": 0.7,
+ "schwingen": {
+  "ab": 123,
+  "px": 3,
+  "je_zyklus": 2
+ },
+ "fern_dunkel": 0.6,
+ "rand": 30,
+ "ms": 60,
+ "bein_farben": [
+  [
+   58,
+   33,
+   28
+  ],
+  [
+   101,
+   60,
+   48
+  ],
+  [
+   24,
+   4,
+   13
+  ],
+  [
+   5,
+   2,
+   5
+  ]
+ ],
+ "ober_farben": [
+  [
+   32,
+   38,
+   60
+  ],
+  [
+   38,
+   43,
+   68
+  ]
+ ],
+ "schuh_farben": [
+  [
+   58,
+   33,
+   28
+  ],
+  [
+   101,
+   60,
+   48
+  ],
+  [
+   24,
+   4,
+   13
+  ],
+  [
+   5,
+   2,
+   5
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 10,
+ "dicke_unter": 10,
+ "dicke_saum": 10
+}

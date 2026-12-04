@@ -51,7 +51,7 @@ An sechs Stellen steht die Lösung im Auswahlmenü, an vier davon in Lösungsrei
   bleibt unten. Eingesetzt bei Geheimtür (R5-W1-29), Kacheln (GD-W2-07, dazu „Doch nicht“ zum Abbrechen),
   Paraden-Plan (R5-W2-50), Kabel (R5-W3-04) und den drei Regeln (R5-W3-05).
 - **Steckbrief auf die Maklerin** löst R9 wie Option 0470 (R5-W1-42, eigentlich AP-18), Test in `prolog_durchlauf.gd`.
-- Offen: Fehlversuche mit eigener Zeile und erzwungene Schritte (Texte, Rätselabläufe).
+- Damals offen (überholt, gültig ist der Status oben): Fehlversuche mit eigener Zeile und erzwungene Schritte (Texte, Rätselabläufe).
 
 ## Umsetzung Teil 2 (03.12., Empfehlungen von Sebastian bestätigt)
 

@@ -16,36 +16,41 @@
    "ms": 150,
    "schleife": true
   },
-  "walk": {
-   "von": 8,
-   "bilder": 16,
-   "ms": 66,
-   "schleife": true,
-   "schritt_px": 45
-  },
   "putzen": {
-   "von": 24,
-   "bilder": 3,
+   "von": 8,
+   "bilder": 5,
    "ms": 140,
    "schleife": true,
    "folge": [
     0,
     0,
     0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
     0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    1,
-    1
+    0
    ]
+  },
+  "walk": {
+   "von": 13,
+   "bilder": 12,
+   "ms": 80,
+   "schleife": true,
+   "schritt_px": 45
   }
  }
 }
