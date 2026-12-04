@@ -13,9 +13,9 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 130 | 3 | 0 | 1 | 0 | 134 |
+| Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
 | Welt 4 (W4) | 67 | 1 | 0 | 0 | 70 | 138 |
-| **gesamt** | **476** | **8** | **0** | **1** | **82** | **567** |
+| **gesamt** | **477** | **8** | **0** | **0** | **82** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -440,7 +440,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-B33 | Pastillenautomat: Fächer öffnen | Bewegung | Code aus dem pixelierten Raum (tools/grafik_w3/effekte_raum.py) | ja: effekte/fertig/W3-B33_faecher_oeffnen (Lage im Raum in der JSON) | eingebaut, in main (PR #46) | `w3_faecher_oeffnen_v02`, letztes Bild hält bis zum Hintergrundwechsel (AP-05) |
 | W3-B34 | Glastür Büroturm: Reden | Bewegung | Code aus dem pixelierten Raum (tools/grafik_w3/effekte_raum4.py) | ja: effekte/fertig/W3-B34_glastuer_redet (+ _nacht), 4 Bilder (Lage in der JSON) | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | neu auf dem _v02-Bild, Tag und Nacht (`_v02`, AP-09) |
 | W3-B35 | Bürokopierer: Rattern | Bewegung | Code aus dem pixelierten Raum (tools/grafik_w3/effekte_raum2.py) | ja: effekte/fertig/W3-B35_kopierer (Lage in der JSON) | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | neu auf dem _v02-Bild (`_v02`, AP-09) |
-| W3-B36 | Testkammer 3: Tür und Lautsprecher | Bewegung | Code aus dem pixelierten Raum (tools/grafik_w3/effekte_raum2.py) | ja: effekte/fertig/W3-B36_lautsprecher (Lage in der JSON) | gebaut, bewusst zurückgestellt | schmollender Lautsprecher (`KAM3_MUT_0130`): Ausschnitt der ersten Kammer 3, braucht einen Neubau auf `w3_bg_testkammer_3_v02` (Claude) |
+| W3-B36 | Testkammer 3: Tür und Lautsprecher | Bewegung | Code auf dem v02-Hintergrund (tools/nacharbeit/lautsprecher_schmollt.py) | ja: ambiente/w3_lautsprecher_schmollt.png | eingebaut (PR #55) | schmollender Lautsprecher zur Zeile `KAM3_MUT_0130`: Brauen und Schmollmund leuchten im Gitter, kleines Hmpf-Wölkchen (Effekte.BILDER); Beleg `prio1/w3_lautsprecher_schmollt.gif` |
 | W3-B37 | Piepsi: Fahren | Bewegung | Code aus dem Stand-Sprite | ja: welt3/bewegungen/piepsi_fahren, 4 Bilder Schleife | eingebaut, in main (PR #46) | nach Rätsel 13 (AP-05) |
 | W3-B38 | Küche der Orakel-Oma: Küchenradio spricht | Bewegung | Code (effekte_raum3.py) | ja: effekte/fertig/W3-B38_kuechenradio | eingebaut, in main (PR #46) | `_v02` und `_r4_v02`, spricht mit Radio und Pixel (AP-05) |
 | W3-B39 | Küche der Orakel-Oma: Kuckucksuhr ruft | Bewegung | Code | ja: effekte/fertig/W3-B39_kuckucksuhr | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | neu auf dem _v02-Bild, Kuckuck mit Sprechblase (AP-07) |
