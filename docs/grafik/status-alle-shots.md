@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 87 | 2 | 0 | 1 | 48 | 138 |
-| **gesamt** | **502** | **9** | **0** | **1** | **55** | **567** |
+| Welt 4 (W4) | 88 | 2 | 0 | 1 | 47 | 138 |
+| **gesamt** | **503** | **9** | **0** | **1** | **54** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -593,7 +593,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B28 | Spukhaus, Keller: Ketten fallen | Bewegung | quellen_031220/welt4/effekte/W4-B28_ketten.png | w4_ketten | eingebaut (PR #55) | Einmal-Effekt bei W4_KELL_NAR_0270 |
 | W4-B29 | Kapitolis: Amboss fällt | Bewegung | quellen_031220/welt4/effekte/W4-B29_amboss.png | w4_amboss | eingebaut (PR #55) | Einmal-Effekt bei W4_KAPI_NAR_0050 (auf Pixel) und W4_WERB_NAR_0230 |
 | W4-B30 | Fondue-Fabrik: Käse blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B30_kaese_blubbert.png | w4_kaese_blubbert (4 Bilder, nur Oberteil) | eingebaut (PR #55) | Schleife in beiden offenen Bottichen |
-| W4-B31 | Fondue-Fabrik: Laufband | Bewegung | quellen_031220/welt4/effekte/W4-B31_laufband.png (Gemini, 04.12.) | – | nicht eingebaut | Gemini malt ein gerades Band, das gemalte hat zwei Ebenen mit Knick; neuer Versuch im Aseprite-Durchgang oder als Bogen mit genauerem Ausschnitt |
+| W4-B31 | Fondue-Fabrik: Laufband | Bewegung | Raumbild (Gemini-Band vom 04.12. passte nicht zum Knick) | ja: ambiente/w4_laufband.png (tools/nacharbeit/laufband.py) | eingebaut (PR #55) | Aseprite-Durchgang 4.12.: das gemalte Band bleibt, seine Vorderkante läuft (Glieder wandern, fünf Rollen drehen sich), 8 Bilder |
 | W4-B32 | Fondue-Fabrik: Deckel springt auf | Bewegung | quellen_031220/welt4/effekte/W4-B32_deckel.png | w4_deckel | eingebaut (PR #55) | Einmal-Effekt bei W4_FABR_NAR_0270 (SPLASH) |
 | W4-B33 | Fondue-Fabrik: Käse-Platsch | Bewegung | quellen_031220/welt4/effekte/W4-B33_kaese_platsch.png (Gemini, 04.12.) | w4_kaese_platsch (6 Bilder) | eingebaut (PR #55) | Einmal-Effekt bei W4_FABR_MAX_0280 über dem Bottich (CQEffekte.BILDER) |
 | W4-B34 | Werbespot-Set: Couch-Magnet brummt | Bewegung | – | Code: Raum-Effekt ausschnitt/brummen | eingebaut (PR #55) | Der gemalte Magnet zittert, bis das Set leer ist (tools/layout/welt-4.yaml, 04.12.) |

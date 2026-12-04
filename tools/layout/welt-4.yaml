@@ -320,6 +320,7 @@ fondue_fabrik:
   effekte:
     - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [115, 169], fps: 4}   # W4-B30: Käse blubbert im linken Bottich
     - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
+    - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
     start: [320, 330]
     von_kapitolis: [600, 300]

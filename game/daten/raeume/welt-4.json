@@ -4174,6 +4174,17 @@
       169
      ],
      "fps": 3
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_laufband.png",
+     "bilder": 8,
+     "pos": [
+      420,
+      243
+     ],
+     "fps": 8,
+     "start": 0
     }
    ],
    "hintergrund_nach": {

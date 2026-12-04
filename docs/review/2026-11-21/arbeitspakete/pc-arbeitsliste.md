@@ -91,14 +91,13 @@ In der Cloud eingebaut (PR #55), Quellen in `/mnt/project-files/prio1/quellen_03
 - Welt 4: lebendige Hintergründe und Zeilen-Effekte aus Zeile 25, soweit sie zum gemalten Raum passen (siehe
   Status-Liste W4-B17 bis B48).
 
-Noch offen (Stand 4.12. nachmittags):
+Noch offen (Stand 4.12., 17 Uhr):
 
 | Was | Wer | Werkzeug |
 | --- | --- | --- |
-| Welt-4-Posenbögen W4-P01 bis P29, dazu die Tier-, Flimmer-, Zombie- und Geisterbewegungen W4-B01 bis B15 und die Haltungsvorlagen (Zeilen 21, 22) | Thread Welt-4-Posenbögen (Sebastian, 4.12.: „Effekte hier, Tierposen dort“) | Gemini, Meshy |
-| Leonidas Schritt zurück (Zeile 24) | Thread Welt-4-Posenbögen, Meshy-Freigabe von 10:27 gilt | Meshy-Clip, Lauf-Rig |
-| Aseprite-Durchgang: 14 Münder, Werkbank-Ablage (PF-G06), Laufband (W4-B31), Feinschliff aus `docs/offene-punkte.md` | Sebastian oder Aseprite-Thread | Aseprite |
-| Käsemann redet und wirft (W4-F30 hängt am Posenbogen W4-P04) | Thread Welt-4-Posenbögen | Gemini |
+| Welt-4-Posenbögen W4-P01 bis P29 und die Bewegungen W4-B01 bis B15 (Sebastian, 4.12.: „Effekte hier, Tierposen dort“); Käsemann redet und wirft (F30 hängt an P04) | Thread Welt-4-Posenbögen | Gemini, Meshy |
+
+Im Prio-1-Thread am 4.12. nachmittags erledigt: Aseprite-Durchgang (14 Münder, Werkbank-Ablage PF-G06, Laufband W4-B31); Leonidas' Schritt zurück (Zeile 24) und die Welt-4-Haltungsvorlagen (Zeile 21) siehe unten.
 
 ## Regeln dabei
 
