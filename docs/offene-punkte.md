@@ -31,9 +31,10 @@ Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbö
 | Nahansichten | Schrift Nunito ExtraBold, alle DE und EN neu | Texte passen in ihre Felder (Fährtafel Welt 2) |
 | Welt 4, Tag 4.12. | Tasten-Störungen beim Umschalten, Pause, Rückspulen, Suchlauf, Kanal 999; Sortier-Bildschirm der Comic-Panels; Archivband als Bild-in-Bild; Max landet liegend auf dem Testbild, Pixel auf der Brust; Lachkonserve wackelt | Panels mit Maus, Tastatur und Controller legen und zurücknehmen; Ankunft mit Esc überspringen: Pixel steht danach am Boden; Bild-in-Bild verschwindet nach W4_STUD_NAR_0260 |
 | Welt 2 und Finale, Tag 4.12. | Pixels Kletterpartie an der Säule; Oma steigt durch die Luke; Modell 08/15 hält die Ofentür bis F1d; Minka und XXL-Ziege mit neuem Gang | Pixel steht nach der Kletterpartie im Heu auf; Roboter verlässt die Tür nach F1d |
+| Welt 2, Tag 4.12. (spät) | Leonidas tritt vor Speer und Diskus rückwärts aus der Bahn und schaut dabei weiter zu Max | Finaltag mit Max nah an Leonidas starten: kein Umdrehen, Leonidas steht danach wieder in Ruhe |
 | Übergebene Funde | R5-W1-44, R5-W2-18, R5-W2-33 (d) | wie in AP-24 beschrieben |
 
-Noch nicht in PR #55 (siehe „Noch offen“ in `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Welt-4-Posenbögen W4-P01 bis P29 mit den Bewegungen W4-B01 bis B15, Haltungsvorlagen und Leonidas' Schritt zurück (alles Thread Welt-4-Posenbögen), der Aseprite-Durchgang (Münder, Werkbank-Ablage, Laufband W4-B31).
+Noch nicht in PR #55 (siehe „Noch offen“ in `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Welt-4-Posenbögen W4-P01 bis P29 mit den Bewegungen W4-B01 bis B15 und Käsemann redet und wirft (Thread Welt-4-Posenbögen). Die Haltungsvorlagen dafür liegen unter `docs/grafik/skizzen/welt-4/haltungen/` (Zuordnung in `LIESMICH.md`).
 
 ## Vor der Steam-Seite auffrischen
 

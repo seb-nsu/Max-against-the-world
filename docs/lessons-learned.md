@@ -132,6 +132,14 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Breitbeiniger Stand:** Das Rig baut beide Beine aus dem nahen Bein. Fehlt dem nahen Bein ein Merkmal (bei Leonidas der Hosenstreifen), malt man es in ein `bein_bild` und lässt das Stand-Sprite unverändert. Liegt die Fußlinie danach zu hoch, die Bein-`laenge` in Schritten von 1 px erhöhen, bis `animation_einbau.py` weder „Fußlinie … statt …“ noch „unter der Fußlinie abgeschnitten“ meldet.
 - **Schritt zurück ist keine Gangart.** Läuft er als Gang (`fe.GAENGE`), wird er mittig auf die Füße gesetzt und der Rumpf springt beim Wechsel aus der Ruhe zur Seite. Als Geste eingesetzt bleibt der Rumpf über dem Stand. Im Spiel: `laufen_zu(ziel, tempo, "schritt_zurueck", true)`, die Figur behält dabei ihre Blickrichtung.
 
+### Nachtrag 4.12. (Haltungsvorlagen Welt 4)
+
+- **Text zu Bewegung ist in Sekunden fertig** (Swift 3 Credits, Prime 10 Credits; beide liefern nur ein Skelett, Prime als FBX). Elf Clips für die Welt-4-Posenbögen kosteten 40 Credits statt der geschätzten 43.
+- **Rendern mit Licht geht in der Cloud nicht** (kein EGL für Blender). Strichfiguren aus den Gelenken reichen als Haltungsvorlage und brauchen kein Grafiksystem.
+- **FBX-Knochen zeigen nicht zum Kind.** Bei Prime- und Bibliotheks-Clips Linien von Gelenk zu Gelenk ziehen; sonst zerfällt die Figur in lose Striche.
+- **Clips mit Weg** (Anlauf, Ausrutschen) je Bild am Becken zentrieren, sonst wird die Figur winzig.
+- **Gesten quer zur Kamera** (Winken, Schulterzucken) zeigt die Seitenansicht kaum. Dort trägt der Prompt die Pose, die Vorlage nur Stand und Rumpf.
+
 ## 2. Wie wird eine saubere Struktur gehalten?
 
 - **Besitzerregel aus `00-aufbau.md` gilt auch für Grafik-Listen.** Es gab zeitweise `welt-2-offen.md`, `welt-1-offen.md`, `00-offen-prolog-welt-1-welt-2.md`, eine ältere Kopie auf Sebastians Rechner und ein Artifact mit „benötigten Bildern“. Sebastian: „ein reines Chaos, wo welche Prompts stehen.“ Künftig: **eine** Gesamtliste je Abschnitt (Vorbild `grafik/status-alle-shots.md`), andere Listen verweisen nur darauf.
