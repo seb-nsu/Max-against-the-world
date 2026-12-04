@@ -43,6 +43,7 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 				Spiel.z("MAX", "W1_THRO_MAX_0240"),
 				Spiel.z("MOD", "W1_THRO_MOD_0250"),
 				Zustand.setze.bind("W1_MOD_GENIEST", true),
+				_stab_fliegt,
 				Spiel.z("ZEL", "W1_THRO_ZEL_0260"),
 				Spiel.z("MOD", "W1_THRO_MOD_0270"),
 			])
@@ -70,6 +71,42 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 			Zustand.setze("W1_MOD_KAESE")
 			return true
 	return false
+
+
+## R5-W1-36 (c): Beim Niesen fliegt der Stab im Bogen aus Moderworts Hand, Zeldina fängt ihn (W1-P02,
+## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
+## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
+const STAB := "res://grafik/props/w1_zauberstab.png"
+const STAB_IN_DER_HAND := Vector2(43, -188)   # Mitte des Stabs in Pose 1, vom Fußpunkt aus (Blattpixel)
+
+
+func _stab_fliegt() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or CQFigur.gesten_aus() or not has_character("Moderwort"):
+		return
+	var z = C.get_character("Zeldina") if has_character("Zeldina") else null
+	if not (z is CQFigur and z.hat_animation("stab_fangen")) or not ResourceLoader.exists(STAB):
+		return
+	var mod: Node2D = C.get_character("Moderwort")
+	z.schauen_zu(mod.position.x)
+	var links: bool = z.get_node("Sprite2D").flip_h
+	var hand: Vector2 = z.position + Vector2(STAB_IN_DER_HAND.x * (-1.0 if links else 1.0), STAB_IN_DER_HAND.y) * z.scale.y
+	var stab := Sprite2D.new()
+	stab.texture = load(STAB)
+	stab.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	stab.flip_h = links
+	stab.scale = z.scale
+	stab.z_index = 50
+	stab.position = mod.position + Vector2(0, -110) * mod.scale.y
+	add_child(stab)
+	z.geste("stab_fangen", false)
+	var a: Vector2 = stab.position
+	var oben: Vector2 = a.lerp(hand, 0.5) + Vector2(0, -60)
+	var tw := stab.create_tween()
+	tw.tween_method(func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t), 0.0, 1.0, 0.65)
+	tw.parallel().tween_property(stab, "rotation", TAU * 2.0 * (-1.0 if links else 1.0), 0.65)
+	await tw.finished
+	stab.queue_free()   # ab hier hält Zeldina ihn in der Geste
+	await get_tree().create_timer(1.2).timeout
 
 
 ## Der Fluch zischt zwischen Moderwort und Max und wird zu einer Scheibe Käse (W1-B22, gemalte

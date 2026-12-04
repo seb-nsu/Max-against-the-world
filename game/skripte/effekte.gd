@@ -36,6 +36,7 @@ const WACKELN := {
 ## grafik/ambiente, Bilder, Ort, Bilder je Sekunde]. Ort ist die Mitte im Raum (Vector2) oder
 ## [Kürzel, dx, dy] vom Fußpunkt dieser Figur aus. Bögen: tools/ambiente.yaml (W4-B…).
 const BILDER := {
+	"W3_KERN_NAR_0210": ["w3_dampfseufzer", 4, ["MUT", 48, -137], 4.0],   # W3-B47 Dampfseufzer beim Herunterfahren
 	"W1_BRUE_WAL_0960": ["w1_fussbad", 4, ["WAL", -26, -40], 2.5],   # W1-B91 Blasen im Fußbad
 	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],     # W4-B20: die Keksdose zerspringt
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],       # W4-B28: die Ketten fallen

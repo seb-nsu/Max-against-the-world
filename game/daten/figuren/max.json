@@ -1,6 +1,6 @@
 {
  "bild": [
-  360,
+  378,
   193
  ],
  "animationen": {
@@ -1215,7 +1215,70 @@
     2,
     2
    ]
+  },
+  "kaugummi": {
+   "von": 330,
+   "bilder": 4,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "landung": {
+   "von": 334,
+   "bilder": 2,
+   "ms": 200,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "aufrappeln": {
+   "von": 336,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ]
   }
  },
- "spalten": 45
+ "spalten": 43
 }

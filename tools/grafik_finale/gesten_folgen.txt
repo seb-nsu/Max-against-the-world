@@ -37,3 +37,9 @@ max|gezogen|110|-|fuss|P=p10|P1*6,P2^24*4
 pixel|entsetzt|120|-|fuss|P=p09|R*2,P1*10,R*2
 pixel|gezogen|110|-|fuss|P=p11|P1*6,P2^8*4
 pixel|auf_schrank|200|S|fuss|P=f15|P1*1
+# Nacharbeit Welt 1 und 2 (W1-P01, W1-P02, W2-P62, W2-P64; 4. Dezember)
+pixel|niesen|120|-|fuss|P=w1p01|R*1,P1*7,P2*4,P3*8,R*2
+zeldina|stab_fangen|120|-|fuss|P=w1p02|R*1,P1*6,P2*14,R*2
+max|kaugummi|130|-|fuss|P=w2p62|R*1,P1*4,R*2,P1*4,P2*6,P3*12
+max|landung|200|S|fuss|P=w2p64|P1*1
+max|aufrappeln|120|-|fuss|P=w2p64|P1*2,P2*10,R*2

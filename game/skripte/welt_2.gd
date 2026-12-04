@@ -442,9 +442,10 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 func nach_uebergang_nil_delta(_raum, _x) -> bool:
 	if _einmal("W2_ANKUNFT"):
 		Zustand.setze("W2_WECHSEL_FREI")
-		await _szene(["W2_NIL_MAX_0010", "W2_NIL_PIX_0020", "W2_NIL_MAX_0030", "W2_NIL_PIX_0040",
+		await _szene([_landung, "W2_NIL_MAX_0010", _von_max_kopf, "W2_NIL_PIX_0020", "W2_NIL_MAX_0030", "W2_NIL_PIX_0040",
 			"W2_NIL_MAX_0050", "W2_NIL_PIX_0060", "W2_NIL_MAX_0070", "W2_NIL_PIX_0080",
 			"W2_NIL_MAX_0090", "W2_NIL_PIX_0100", "W2_NIL_MAX_0105", "W2_NIL_NAR_0110", "W2_NIL_PIX_0120"])
+		await _von_max_kopf()   # übersprungene Szene: Pixel wieder sichtbar, Max steht
 		return true
 	# Hermes bringt Opas Papyrus beim ersten Betreten nach der ersten Fährfahrt
 	if int(Zustand.wert("W2_FAHRTEN", 0)) > 0 and _einmal("W2_OPAS_PAPYRUS"):
@@ -462,6 +463,67 @@ func nach_uebergang_nil_delta(_raum, _x) -> bool:
 		Spiel.figur_hier("Hermes", false)
 		return true
 	return false
+
+
+## Landung im Nil-Delta (W2-P64): Max sitzt benommen im Staub, Pixel auf seinem Kopf (beide im Bild der
+## Geste „landung“, der echte Pixel ist so lange unsichtbar). Vor W2_NIL_PIX_0020 („klettert von Max' Kopf“)
+## rappelt Max sich auf, Pixel springt herunter.
+var _gelandet := false
+
+
+func _landung() -> void:
+	var p = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not (C.Max is CQFigur and C.Max.hat_animation("landung")) or not p is CQFigur:
+		return
+	p.visible = false
+	C.Max.geste("landung", false, CQFigur.GESTE_HALTEN)
+	_gelandet = true
+
+
+func _von_max_kopf() -> void:
+	if not _gelandet:
+		return
+	_gelandet = false
+	var p = C.get_character("Pixel")
+	C.Max.geste_ende()
+	if not E.cutscene_skipped:
+		await C.Max.geste("aufrappeln")
+	if is_instance_valid(p):
+		p.visible = true
+		if not E.cutscene_skipped and p is CQFigur and p.hat_animation("springen"):
+			await p.geste("springen")
+
+
+## Kaugummi-Sonne (W2-P62, W2-B38): Max kaut, die Blase wächst vor seinem Gesicht; dann löst sie sich, steigt
+## leuchtend unter die Decke und bleibt dort kurz als kleine Sonne stehen.
+const KAUGUMMIBLASE := "res://grafik/ambiente/w2_kaugummiblase.png"
+const BLASE_AM_MUND := Vector2(35, -148)   # Mitte der großen Blase in Pose 3, vom Fußpunkt aus (Blattpixel)
+
+
+func _kaugummi_sonne() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(R.current):
+		return
+	var m = C.Max
+	if not CQFigur.gesten_aus() and m is CQFigur and m.hat_animation("kaugummi"):
+		await m.geste("kaugummi")
+	if not ResourceLoader.exists(KAUGUMMIBLASE):
+		return
+	var links: bool = m.get_node("Sprite2D").flip_h
+	var sp := Sprite2D.new()
+	sp.texture = load(KAUGUMMIBLASE)
+	sp.hframes = 6
+	sp.frame = 3
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 50
+	sp.position = m.position + Vector2(BLASE_AM_MUND.x * (-1.0 if links else 1.0), BLASE_AM_MUND.y) * m.scale.y
+	R.current.add_child(sp)
+	var tw := sp.create_tween()
+	tw.tween_property(sp, "position:y", 46.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(sp, "frame", 5, 1.4).set_delay(0.4)
+	tw.tween_interval(1.0)
+	tw.tween_property(sp, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(sp.queue_free)
+	await get_tree().create_timer(1.2).timeout
 
 
 ## Erstes Betreten der übrigen Räume (Szenen aus dem Skript)
@@ -858,7 +920,7 @@ func ansehen_inventar_kaugummi(obj, _x) -> bool:
 
 func benutzen_inventar_kaugummi(_obj, _x) -> bool:
 	if Zustand.ist("W2_DUELL") and not Zustand.ist("W2_DUELL_WUNDER") and _raum_id() == "thronsaal_ramses":
-		await _szene(["W2_DUEL_MAX_0220", "W2_DUEL_NAR_0230", "W2_DUEL_HOF_0240"])
+		await _szene(["W2_DUEL_MAX_0220", _kaugummi_sonne, "W2_DUEL_NAR_0230", "W2_DUEL_HOF_0240"])
 		await _abgeben("kaugummi")
 		_baustein("sonne")
 		await _wunder()

@@ -540,3 +540,17 @@ W1-B91:
   raster: 4x1
   anker: zelle
   hoehe: 48
+W2-B38:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W2-B38_kaugummiblase.png
+  ziel: w2_kaugummiblase
+  raum: w2_bg_thronsaal_ramses_v01.png
+  raster: 6x1
+  anker: mitte
+  breite: 40
+W3-B47:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W3-B47_dampfseufzer.png
+  ziel: w3_dampfseufzer
+  raum: w3_bg_kern_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 60

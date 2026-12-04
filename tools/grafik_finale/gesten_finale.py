@@ -24,7 +24,8 @@ B = ["--dick", "0", "--linien", "0.4", "--saett", "1.3", "--probe"]
 MAX = ["--haar", "181425:733e39:0.3", "--farbtausch", "5a6988:3a4466,3a4466:262b44"]   # Hoodie eine Stufe dunkler, wie im Stand
 MAX_HELL = ["--haar", "181425:733e39:0.3", "--farbtausch", "5a6988:3a4466"]   # Jeans bleiben blau
 
-# figur, quelle, bogen, posen, weitere Optionen
+# figur, quelle, bogen, posen, weitere Optionen (ein absoluter Bogenpfad gilt statt des Ordners)
+NA = "/mnt/project-files/prio1/quellen_031220/nacharbeit/"
 BOEGEN = [
     ("oma", "p01", "PF-P01_oma", 4, []),
     ("oma", "p02", "PF-P02_oma2", 3, []),
@@ -40,6 +41,13 @@ BOEGEN = [
     ("pixel", "p09", "PF-P09_pixel_finale_v2", 1, ["--bodenreste"]),   # nur Pose 1; die liegende ist fürs Abspann-Foto
     ("pixel", "p11", "PF-P11_pixel_gezogen", 2, ["--ref-pose", "1"]),
     ("pixel", "f15", "PF-F15_pixel_schrank", 1, ["--hoehe", "50"]),   # liegt auf dem Schrank; kein Stand im Bild, Höhe fest
+    # Nacharbeit Welt 1 und 2 (4. Dezember, Bögen aus der PC-Liste AP-08 bis AP-13)
+    ("pixel", "w1p01", NA + "W1-P01_pixel_niest_204041", 3, []),
+    ("zeldina", "w1p02", NA + "W1-P02_zeldina_thronsaal", 2, []),
+    ("max", "w2p62", NA + "W2-P62_max_kaugummi", 3, MAX_HELL + ["--bodenreste"]),
+    # Landung: Pixel sitzt auf Max' Kopf (Pixels Grautöne dazu); Höhe aus dem Maßstab von W2-P62 (Stand 700 → 185)
+    ("max", "w2p64", NA + "W2-P64_max_landung_v2", 2, MAX_HELL + ["--hoehe", "182", "--ref-pose", "2", "--bodenreste", "--haar", "181425:733e39:0.5",
+                                                              "--zusatzfarben", "f4f4f8,c0cbdc,8b9bb4", "--farben", "28"]),
 ]
 
 # Schuhe: figur → (Zeilen von unten, {Farbe im Bogen: Farbe im Stand})
@@ -100,6 +108,44 @@ def weiss_toenen(pfad, ziel, rechts_weg=None, kante=None):
     return ziel
 
 
+# W2-P62: Gemini malt die Jeans so dunkel wie den Hoodie, die Umrechnung legt beide auf die Hoodie-Farben. Unter dem
+# Saum (ab 60 % der Höhe) auf die Jeansfarben des Stands zurück; die Kaugummiblase (Rot in der oberen Hälfte) rosa.
+def jeans_und_blase(stamm):
+    m = json.loads(Path(str(stamm) + ".json").read_text(encoding="utf-8"))
+    w = m["bild"][0]
+    a = np.asarray(Image.open(str(stamm) + ".png").convert("RGBA")).copy()
+    for i, key in enumerate(m["folge"]):
+        if key == "R":
+            continue
+        t = a[:, i * w:(i + 1) * w]
+        ys = np.nonzero(t[..., 3].any(1))[0]
+        y0, y1 = ys.min(), ys.max()
+        beine = t[int(y0 + 0.6 * (y1 - y0)):y1 - 9]
+        for von, nach in (("3a4466", "124e89"), ("262b44", "3a4466")):
+            treffer = (beine[..., :3] == hex_rgb(von)).all(-1) & (beine[..., 3] > 0)
+            beine[treffer, :3] = hex_rgb(nach)
+        oben = t[:int(y0 + 0.5 * (y1 - y0))]
+        treffer = (oben[..., :3] == hex_rgb("e43b44")).all(-1) & (oben[..., 3] > 0)
+        oben[treffer, :3] = hex_rgb("ee7fb4")
+    Image.fromarray(a).save(str(stamm) + ".png")
+
+
+# W1-P02: Pose 1 zeigt den Stab schon in der Luft über der Hand. Im Spiel fliegt er als eigenes Bild
+# (props/w1_zauberstab.png, aus genau diesem Teil geschnitten) und landet dort; im Posenbild bleibt nur die Figur.
+def nur_groesster_teil(stamm, pose):
+    from scipy import ndimage
+    m = json.loads(Path(str(stamm) + ".json").read_text(encoding="utf-8"))
+    w = m["bild"][0]
+    a = np.asarray(Image.open(str(stamm) + ".png").convert("RGBA")).copy()
+    i = m["folge"].index(str(pose))
+    t = a[:, i * w:(i + 1) * w]
+    lab, n = ndimage.label(t[..., 3] > 0, np.ones((3, 3)))
+    if n > 1:
+        groesse = ndimage.sum(t[..., 3] > 0, lab, range(1, n + 1))
+        t[(lab > 0) & (lab != np.argmax(groesse) + 1)] = 0
+    Image.fromarray(a).save(str(stamm) + ".png")
+
+
 def main():
     quelle = Path(sys.argv[1])
     arbeit = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-0/fin_posen")
@@ -119,6 +165,10 @@ def main():
                            env=env, capture_output=True, text=True)
         print(figur, q, (r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1])
         schuhe_nachziehen(arbeit / figur / "bewegungen" / f"{figur}_{q}", figur)
+        if q == "w1p02":
+            nur_groesster_teil(arbeit / figur / "bewegungen" / f"{figur}_{q}", 1)
+        if q == "w2p62":
+            jeans_und_blase(arbeit / figur / "bewegungen" / f"{figur}_{q}")
     figuren = sorted({f for f, q, *_ in BOEGEN if q in nur}) if nur else []
     r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/gesten_w4.py"), str(arbeit)] + figuren,
                        env=env, capture_output=True, text=True)

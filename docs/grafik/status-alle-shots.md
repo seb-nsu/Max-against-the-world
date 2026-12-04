@@ -10,12 +10,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prolog und Finale (PF) | 50 | 4 | 0 | 0 | 13 | 67 |
-| Welt 1 (W1) | 90 | 0 | 0 | 0 | 4 | 94 |
-| Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
+| Welt 1 (W1) | 92 | 0 | 0 | 0 | 2 | 94 |
+| Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
+| Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **461** | **8** | **0** | **1** | **97** | **567** |
+| **gesamt** | **467** | **8** | **0** | **1** | **91** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -177,8 +177,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W1-B86 | Zauberwald: Eichhörnchen | lebendiger Hintergrund | runde2/ambiente/W1-B86_eichhoernchen.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B87 | Goblin-Bergwerk: Lore rollt | lebendiger Hintergrund | runde2/ambiente/W1-B87_lore.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | nein | nicht eingebaut | Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop |
-| W1-P01 | Pixel niest | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| W1-P02 | Zeldina Thronsaal | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-P01 | Pixel niest | Posenbogen | quellen_031220/nacharbeit/W1-P01_pixel_niest_204041.png | ja: pixel.png | eingebaut (PR #55) | Geste „niesen“ zu W1_WALD_PIX_0540 (gesten_welt_1.gd); Bogen über tools/grafik_finale/gesten_finale.py |
+| W1-P02 | Zeldina Thronsaal | Posenbogen | quellen_031220/nacharbeit/W1-P02_zeldina_thronsaal.png | ja: zeldina.png, props/w1_zauberstab.png | eingebaut (PR #55) | Geste „stab_fangen“; der Stab fliegt beim Niesen im Bogen von Moderwort zu ihr (room_thronsaal.gd, _stab_fliegt), Stab aus Pose 1 geschnitten |
 | W1-B89 | Smaugi: Atem | Effekt | quellen_031220/nacharbeit/W1-B89_smaugi_atem.png | – | eingebaut (PR #55) | Rauchringe vor der Schnauze, alle 2 bis 5 s (Layout abstellkammern) |
 | W1-B90 | Schwan: Wasserringe | Effekt | quellen_031220/nacharbeit/W1-B90_schwan_wasserringe.png | – | eingebaut (PR #55) | Ringe hinter dem Schwan auf dem Wasser, Schleife (Layout wasserschloss) |
 | W1-B91 | Waldemar: Fußbad blubbert | Effekt | quellen_031220/nacharbeit/W1-B91_fussbad.png | – | eingebaut (PR #55) | Blasen über dem Zuber zur Zeile W1_BRUE_WAL_0960 (effekte.gd); Dampffahnen gehen beim Verkleinern verloren |
@@ -281,10 +281,10 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P59 | Beamter 2 | Figuren-Pose (Posenbogen) | runde2/W2-P59_beamter2.png | beamter_2_stempel_anhauchen | eingebaut, in main (PR #30) |  |
 | W2-P60 | Fächerwedler | Figuren-Pose (Posenbogen) | runde2/W2-P60_faecherwedler.png | faecherwedler_arm_ausschuetteln | eingebaut, in main (PR #30) |  |
 | W2-P61 | Ägypter aus dem Volk | Figuren-Pose (Posenbogen) | runde2/W2-P61_aegypter.png | aegypter_fuss_tippen | eingebaut, in main (PR #30) |  |
-| W2-P62 | Max Kaugummi | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| W2-P63 | Pixel Kletterpartie | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| W2-P64 | Max Landung | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| W2-B38 | Kaugummiblase: Blase | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W2-P62 | Max Kaugummi | Posenbogen | quellen_031220/nacharbeit/W2-P62_max_kaugummi.png | ja: max.png | eingebaut (PR #55) | Geste „kaugummi“ vor W2_DUEL_NAR_0230 (welt_2.gd, _kaugummi_sonne); Jeans und Blase nachgefärbt |
+| W2-P63 | Pixel Kletterpartie | Posenbogen | quellen_031220/nacharbeit/W2-P63_pixel_kletterpartie_v2.png | – | nicht eingebaut | Die Säule ist in jede Pose gemalt und lässt sich vom hellen Fell nicht sauber trennen; Bogen am PC ohne Säule neu erzeugen (Gemini, selber Chat) |
+| W2-P64 | Max Landung | Posenbogen | quellen_031220/nacharbeit/W2-P64_max_landung_v2.png | ja: max.png | eingebaut (PR #55) | „landung“ gehalten, „aufrappeln“ vor W2_NIL_PIX_0020, Pixel springt herunter (welt_2.gd); Jeans bleiben dunkel wie im Bogen |
+| W2-B38 | Kaugummiblase: Blase | Effekt | quellen_031220/nacharbeit/W2-B38_kaugummiblase.png | ja: ambiente/w2_kaugummiblase.png | eingebaut (PR #55) | löst sich vom Mund und steigt leuchtend unter die Decke (Tween in _kaugummi_sonne) |
 | WU-B01 | Max: Gehen | Bewegung | fehlt | nein | in main: max: walk |  |
 | WU-B02 | Max: Gehen nach vorn und nach hinten | Bewegung | nacht/WU-B02_max_gehen_hinten.png (+1 weitere) | max_gehen_hinten, max_gehen_vorn | eingebaut, in main (PR #30) |  |
 | WU-B03 | Max: Stehen | Bewegung | fehlt | nein | in main: max: idle |  |
@@ -471,7 +471,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-N03 | Kochbuch (Regel 2) | Nahansicht | welt3/nahansichten/W3-N03_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kochbuch.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N04 | Kritzelei (Regel 3) | Nahansicht | welt3/nahansichten/W3-N04_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/kritzelei_kammer_2.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N05 | Morse-Tabelle (Rätsel 13) | Nahansicht | welt3/nahansichten/W3-N05_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/morse_tabelle.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
-| W3-B47 | M.U.T.T.I.: Dampfseufzer | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W3-B47 | M.U.T.T.I.: Dampfseufzer | Effekt | quellen_031220/nacharbeit/W3-B47_dampfseufzer.png | ja: ambiente/w3_dampfseufzer.png | eingebaut (PR #55) | am Halsgelenk zur Zeile W3_KERN_NAR_0210 (effekte.gd) |
 
 ## Welt 4
 
