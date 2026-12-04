@@ -1,12 +1,12 @@
 """Korrekturen an fertigen Spiel-Sprites (Prüfung g2, 15.11.2026).
-Kopie aus E:/Game Engine/Grafiken/3d/skripte (läuft lokal; Pfade zeigen auf die Asset-Ordner auf Sebastians Rechner).
+Kopie aus E:/Claude/Spiele-Basis/assets/max/quelle/3d/skripte (läuft lokal; Pfade zeigen auf die Asset-Ordner auf Sebastians Rechner).
 
 py -3 -B sprite_korrektur.py <sprite.png> <figur-id> [--json <daten.json>] [--aus <ziel.png>] [--trocken]
 
   sprite.png   Spielbogen, wird an Ort und Stelle überschrieben (außer --aus / --trocken)
   figur-id     beamter_2 | archimedes | archimedes_handtuch | cicero | schreiber
   --json       Figurendaten mit "bild": [Breite, Höhe] der Zelle
-               (Standard: E:\\Claude\\cq-einbau\\game\\daten\\figuren\\<id>.json)
+               (Standard: E:\\Claude\\Spiele-Basis\\projekte\\max-against-the-world\\game\\daten\\figuren\\<id>.json)
   --trocken    nur zählen, nichts schreiben
 
 Was je Figur passiert (jede Zelle des Bogens einzeln):
@@ -23,6 +23,9 @@ Das Skript ist idempotent: ein zweiter Lauf ändert nichts mehr.
 import argparse, json
 from collections import Counter
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import SPIEL as PFAD_SPIEL  # noqa: E402  (Pfade außerhalb des Repos)
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -102,7 +105,7 @@ def main():
     ap.add_argument("sprite"); ap.add_argument("id")
     ap.add_argument("--json"); ap.add_argument("--aus"); ap.add_argument("--trocken", action="store_true")
     a = ap.parse_args()
-    jp = Path(a.json) if a.json else Path(r"E:\Claude\cq-einbau\game\daten\figuren") / f"{a.id}.json"
+    jp = Path(a.json) if a.json else (PFAD_SPIEL / "daten" / "figuren") / f"{a.id}.json"
     cw, ch = json.loads(jp.read_text(encoding="utf-8"))["bild"]
     s = np.asarray(Image.open(a.sprite).convert("RGBA")).copy()
     nx, ny = s.shape[1] // cw, s.shape[0] // ch

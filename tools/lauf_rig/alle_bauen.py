@@ -1,5 +1,5 @@
 """Alle Gänge aus tools/lauf_rig/figuren/ neu bauen, prüfen und mit dem Sheet im Spiel vergleichen (AP-00).
-Ersetzt E:/Game Engine/Grafiken/3d/skripte/alle_v2.sh.
+Ersetzt E:/Claude/Spiele-Basis/assets/max/quelle/3d/skripte/alle_v2.sh.
 
 Aufruf:  python3 tools/lauf_rig/alle_bauen.py [figur …]
 Je Figur: Zeile aus pruefung.txt, Zahl der Bilder mit zwei Beinen, und ob die 8 Bilder pixelgleich (nach

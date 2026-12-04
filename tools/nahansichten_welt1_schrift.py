@@ -1,11 +1,14 @@
 """Schrift auf die Nahansichten von Welt 1 (Pixelify Sans ohne Kantenglättung), deutsch und englisch.
 Die englischen Bilder heißen <name>_en.png; oberflaeche/nahansicht.gd nimmt sie bei englischer Sprache."""
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 from PIL import Image, ImageDraw, ImageFont
 
 # Quelle: die mit tools/pixelieren.py umgerechneten Gemini-Bilder (nah_*.png, 640×360) in diesem Ordner
 import os
-S = os.environ.get("NAH_QUELLE", r"E:/Game Engine/Grafiken/assets/welt-1/pixel").rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt1
+S = os.environ.get("NAH_QUELLE", str(QUELLE / "welt-1" / "pixel")).rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt1
 ROOT = Path(__file__).resolve().parent.parent
 Z = str(ROOT / "game" / "grafik" / "nahansichten") + "/"
 TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)

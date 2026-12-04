@@ -1,7 +1,7 @@
 """Welt-3-Räume, zweite Fassung (AP-09, 21.11.): Sebastians Gemini-Bilder mit Skizze auf Spielgröße.
 
 Ablauf je Raum (lessons-learned.md, Zustände und Varianten; Prüfbericht
-docs/review/2026-11-20/notizen/hintergruende-pruefung.md):
+docs/review/2026-11-20/notizen/hintergruende-pruefung.md, seit 4.12. in Spiele-Basis/archiv/max/docs-alt/review):
 1. JPEG-Ränder glätten (Median 3×3 im Original), dann wie tools/pixelieren.py verkleinern
    (k-Centroid je Zielpixel; Panoramen 1280 × 360, sonst 640 × 360).
 2. Eine gemeinsame Palette je Raum aus Grundbild und Varianten (Stadtstraße Nacht: eigenes Vollbild
@@ -19,7 +19,7 @@ Ausgabe: game/grafik/hintergruende/w3_bg_<raum>[_<zustand>]_v02.png, Vordergrund
 game/grafik/props/ (w3_*_v02.png). Die alten _v01-Fassungen bleiben liegen.
 
 Aufruf: py -3 tools/grafik_w3/raeume_pixelieren.py <ordner mit W3-R*.jpeg> [raum …] [--masken <ordner>]
-Quelle: E:/Game Engine/Grafiken/assets/welt3/raeume_v2 (nur lesen).
+Quelle: E:/Claude/Spiele-Basis/assets/max/quelle/welt3/raeume_v2 (nur lesen).
 """
 import io
 import sys

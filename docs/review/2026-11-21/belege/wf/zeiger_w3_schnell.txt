@@ -1,5 +1,0 @@
-Modus w3, schnell=true, Anzeige=X11, Godot 4.7.2-stable (official)
-Wohnzimmer steht nach 5022 ms, in_szene=1
-W3: Wohnzimmer verlassen=false nach 15016 ms, Raum=wohnzimmer, in_szene=0
-W3: in_szene == 0 erreicht=true nach 0 ms, in_szene=0, Raum=wohnzimmer
-W3: _geh(apothekengasse): Warten auf in_szene=true, Raum erreicht=false, zusammen 15002 ms, in_szene=0

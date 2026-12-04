@@ -1,6 +1,6 @@
 """Lauf-Rig (Bein-Rig Fassung 2) aus dem gemalten Sprite: Beine als Kapseln nach den Winkeln eines 3D-Clips.
 
-Zusammengeführt am 2.12.2026 (AP-00, Review 21.11., WF-15) aus E:/Game Engine/Grafiken/3d/skripte/bein_rig2.py
+Zusammengeführt am 2.12.2026 (AP-00, Review 21.11., WF-15) aus E:/Claude/Spiele-Basis/assets/max/quelle/3d/skripte/bein_rig2.py
 und den Figuren-Kopien bein_rig2_<id>.py (Gollo, Goblin 2, Moderwort, Waldemar, Fährmann, Hermes, Archimedes).
 Alle Erweiterungen der Kopien sind hier Schalter in der Konfiguration; ohne Schalter rechnet das Skript wie
 bein_rig2.py. Vorgeführt: Max, Humbert, Rotkäppchen und Fährmann ergeben das Sheet im Spiel pixelgleich.

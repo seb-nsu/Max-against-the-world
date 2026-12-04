@@ -11,7 +11,7 @@ Diese Bilder entstehen in Gemini, von oben nach unten. Posenbögen (W4-P), Beweg
 3. **Menschen:** W4-F01 bis W4-F09, W4-F16 bis W4-F30 (Zweitposen im selben Chat aus dem Grundbild).
 4. **Gegenstände und Nahansichten:** W4-G01 bis W4-G10, W4-N01 bis W4-N03 (nichts anhängen, Schrift setzt Claude).
 
-Als PNG in voller Größe unter `E:\Game Engine\Grafiken\assets` ablegen, Name mit der Nummer vorn (etwa `W4-F01_gerd_glueck.png`).
+Als PNG in voller Größe unter `E:\Claude\Spiele-Basis\assets\max\quelle` ablegen, Name mit der Nummer vorn (etwa `W4-F01_gerd_glueck.png`).
 
 Räume: je Szene den Block komplett in Gemini kopieren und anhängen: den Rohbau (graues Blender-Bild),
 den Rohbau mit Notizen (`…_rohbau_notiz.png`) und die Layout-Skizze, dazu wie immer das

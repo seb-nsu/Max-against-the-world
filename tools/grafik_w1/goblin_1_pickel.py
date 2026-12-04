@@ -2,7 +2,7 @@
 """Goblin 1: neue Pickel-Animation aus dem Gemini-Posenbogen (AP-07, Review 21.11.: „2 Bilder, beide andere
 Zeichnung als der Stand (ohne grüne Jacke), Höhe springt 11,5 %“).
 
-Quelle: E:/Game Engine/Grafiken/assets/bewegungen/goblin_1_pickel_posen_v01.png (vier Posen auf Magenta, im
+Quelle: E:/Claude/Spiele-Basis/assets/max/quelle/bewegungen/goblin_1_pickel_posen_v01.png (vier Posen auf Magenta, im
 Gemini-Chat aus Stand-Bild und alter Pickel-Pose). Verwendet werden drei davon:
   A Pickel auf der Schulter (wie der Stand), B Ausholen nach vorn, C Schlag in die Hocke.
 Pose 1 des Bogens (über dem Kopf) ist verzeichnet (Arme hinter dem Kopf) und bleibt draußen.

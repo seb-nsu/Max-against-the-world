@@ -7,7 +7,7 @@ Gemalt wird nur, was sich gegenüber dem Hintergrund ändert: aufgeklappter Deck
 Vorderseite des Kastens bleibt die aus dem Hintergrund (der Gemini-Kasten ist höher); Max-Pixel unterhalb der
 Oberkante (Beine über der Kante) kommen aus dem Unterschied zum leeren Kasten (Spalte 4).
 Ausgabe: game/grafik/ambiente/w3_kapsel_max_v02.png (4 Bilder) und die Lage im Raum (oben links).
-Aufruf: py -3 tools/grafik_w3/kapsel_v02.py "E:/Game Engine/Grafiken/assets/welt3/korrektur_21-11/kapsel_posen_v1.png"
+Aufruf: py -3 tools/grafik_w3/kapsel_v02.py "E:/Claude/Spiele-Basis/assets/max/quelle/welt3/korrektur_21-11/kapsel_posen_v1.png"
 """
 import io
 import json

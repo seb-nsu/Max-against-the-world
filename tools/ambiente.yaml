@@ -1,5 +1,5 @@
 # Lebendige Hintergründe und Effekte (P16): Bögen → game/grafik/ambiente/<ziel>.png
-# Aufbau der Felder: Kopf von tools/ambiente.py. Quellen unter E:/Game Engine/Grafiken/assets.
+# Aufbau der Felder: Kopf von tools/ambiente.py. Quellen unter E:/Claude/Spiele-Basis/assets/max/quelle.
 # Wo die Streifen im Spiel liegen, steht im Layout (tools/layout/*.yaml, „effekte“ mit art: bild).
 
 # ---- Welt 1, lebendige Hintergründe

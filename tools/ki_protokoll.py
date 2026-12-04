@@ -2,9 +2,10 @@
 """KI-Protokoll mit Status, Kosten und Freigabe (Review 21.11., WF-12; AP-25, Entscheidung 188).
 
 Jede KI-Erzeugung kommt ins Protokoll, auch Chat-Bilder, Meshy-Aufgaben und leere Antworten. Der Gemini-MCP
-(`tools/gemini_bild_mcp.py`) schreibt seine Zeilen selbst; alles andere wird hier von Hand eingetragen.
-Das Protokoll liegt neben den Bildern (`COUCHQUEST_ASSETS/ki_protokoll.csv`, auf dem PC unter
-`E:\\Game Engine\\Grafiken`), die Freigaben stehen im Repo in `docs/ki-freigaben.csv`.
+(gemeinsamer MCP-Server `gemini-bild` in Spiele-Basis/werkzeuge) schreibt seine Zeilen selbst; alles andere wird hier von Hand eingetragen.
+Seit dem Umzug nach Spiele-Basis (04.12.2026) liegt das Protokoll im Repo (`docs/ki-protokoll.csv`, änderbar über
+`KI_PROTOKOLL`), die Freigaben daneben in `docs/ki-freigaben.csv`. Das MCP gemini-bild schreibt seine Zeilen
+nach Spiele-Basis/eingang/gemini; Bilder, die ins Spiel kommen, gehören mit ins Protokoll hier.
 
 Spalten: Datum;Werkzeug und Modell;Prompt;Referenzen;Datei;Status;Kosten;Freigabe;Nacharbeit;Ähnlichkeitsprüfung
 - Status: ok, leer (keine oder unbrauchbare Antwort), verworfen (Bild da, nicht genommen)
@@ -29,8 +30,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 FREIGABEN = WURZEL / "docs" / "ki-freigaben.csv"
-BASIS = Path(os.environ.get("COUCHQUEST_ASSETS", Path(__file__).parent / "bilder"))
-PROTOKOLL = BASIS / "ki_protokoll.csv"
+PROTOKOLL = Path(os.environ.get("KI_PROTOKOLL", WURZEL / "docs" / "ki-protokoll.csv"))
 KOPF = ["Datum", "Werkzeug und Modell", "Prompt", "Referenzen", "Datei", "Status", "Kosten", "Freigabe",
         "Nacharbeit", "Ähnlichkeitsprüfung"]
 STATUS = ("ok", "leer", "verworfen")

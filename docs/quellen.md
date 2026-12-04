@@ -2,6 +2,8 @@
 
 Links, die uns weitergebracht haben, jeweils mit dem, was wir daraus übernommen haben. Damit gute Fundstücke nicht in einem Thread verloren gehen: Jeder neue Link, der eine Arbeitsweise ändert, kommt hier hinein (Link, Datum, Kernaussage, was wir daraus machen).
 
+Projektübergreifendes Wissen (gilt für alle Spiele, nicht nur Max) liegt auf dem Spiele-PC unter `E:\Claude\Spiele-Basis\werkzeuge\wissen\`. Hier stehen nur Quellen mit Bezug zu Max; was allgemein gilt, kommt dorthin.
+
 ## Animation und Pixel-Art
 
 ### Slynyrd: Pixelblog 8, Intro to Animation
@@ -105,6 +107,12 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 
 **Veröffentlichung**
 - Steam-Inhaltsumfrage: https://partner.steamgames.com/doc/gettingstarted/contentsurvey. Wortlaut der KI-Offenlegung („Pre-Generated“), vor der Steam-Seite neu lesen.
+
+**Entwicklerwerkzeuge** (04.12.2026, Einsatz in `entwicklerwerkzeuge.md`)
+- gdtoolkit 4.5.0 (MIT): https://github.com/Scony/godot-gdscript-toolkit. `gdlint` mit eigener `gdlintrc` und Grundlinie, `gdformat` nur als Bericht.
+- GdUnit4 6.2.3 (MIT): https://github.com/godot-gdunit-labs/gdUnit4. Einheitstests, Godot 4.5 bis 4.7; kopflos nur mit `--ignoreHeadlessMode`.
+- Aseprite Wizard 9.8.0 (MIT): https://github.com/viniciusgerevini/godot-aseprite-wizard. `.aseprite`-Import für Effekte und Objekte.
+- aseprite-mcp (MIT): https://github.com/diivi/aseprite-mcp und godot-ai (MIT, ab Godot 4.7): https://github.com/hi-godot/godot-ai. Nur am PC, noch nicht installiert.
 
 **Geprüft und verworfen**
 - Synfig Studio: bringt gegenüber dem eigenen Teile-Rig nichts und erzeugt Zwischenfarben außerhalb der Palette.

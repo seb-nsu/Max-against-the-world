@@ -149,7 +149,7 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Erzeugte Dateien nie von Hand mergen.** Alles in `grafik/fertige-prompts/` erzeugt `tools/prompts_zusammensetzen.py` aus den Grafik-Dateien. Bei Konflikten die Quellen mergen und das Werkzeug neu laufen lassen. Gleiches gilt für `game/daten/` und `texte.csv`.
 - **Abweichungen dokumentieren.** Wenn das fertige Bild von Skizze oder Motiv abweicht (Klassenzimmer neu aufgeteilt, Brücke mit Rampen), steht das je Raum in „Umgesetzt und Abweichungen“ der Grafik-Datei. Ab dem fertigen Bild gilt das Bild, nicht mehr die Skizze. Motive vor dem Malen mit dem Spiel abgleichen (Welt 2: fünf Motive beschrieben die Dinge in anderer Reihenfolge als das Spiel).
 - **Nacharbeiten als Liste führen.** Jede Nachfärbung, jedes eingesetzte Objekt, jede übermalte Stelle in `offene-punkte.md` (P15) mit Raum, Stelle und Grund. Das hat das spätere Review und den Aseprite-Durchgang stark vereinfacht.
-- **Originale aufheben.** Gemini-Bilder in voller Größe unter `E:\Game Engine\Grafiken\assets\…`, 3D-Modelle und Rigs unter `…\Grafiken\3d\<figur>`, Aufgaben-IDs in einer Textdatei. Nie aus Screenshots arbeiten.
+- **Originale aufheben.** Gemini-Bilder in voller Größe unter `E:\Claude\Spiele-Basis\assets\max\quelle\…`, 3D-Modelle und Rigs unter `…\Grafiken\3d\<figur>`, Aufgaben-IDs in einer Textdatei. Nie aus Screenshots arbeiten.
 - **Große Quellbögen bleiben außerhalb von main.** PRs mit Quellmaterial (Nacht-Einbau: 330 MB) per Squash mergen.
 - **Fertiges schnell nach main.** Lange liegende Branches haben mehrfach zu Doppelarbeit und „welche Prompts gelten?“ geführt. Sobald etwas geprüft ist: PR, CI grün, merge, lokalen Ordner nachziehen.
 - **Ein PR je Arbeitspaket, lange Arbeiten zwischendurch pushen** (WF-01, WF-06, 03.12.). Das Review vom 21.11. lief ins Nutzungslimit, als fast nichts gesichert war, und die Umsetzung landete als Sammel-PR mit 944 Dateien. Review und Umsetzung kommen in getrennte PRs. Squash nur, wenn Quellmaterial im Zweig lag.
@@ -172,7 +172,7 @@ Regeln für parallele Threads:
 1. **Zuständigkeit beim Start festlegen** und in den Thread-Auftrag schreiben: welche Dateien, welche IDs, wer merged. Grafik-Notiz und Prompts einer Welt haben genau einen Besitzer-Thread, und jeder PR bekommt einen neuen Zweig (20.11.: Stadtstraßen-Prompt lief in zwei PRs).
 2. **Ein Thread übernimmt die Merges nach main** (bisher der Prompt-/Animations-Thread, weil dort `gh` verfügbar war). Andere Threads melden „Branch X ist fertig, main schon eingemischt, Test grün“.
 3. **Gemeinsamer Code wird angekündigt** (Beispiel: `CQFigur.laufen_zu` bekam einen dritten Parameter). Dateien, die beide anfassen (Figuren-JSON, `cq_raum.gd`, Screenshot-Referenzen), haben einen Besitzer.
-4. **Jeder Thread arbeitet in eigenem Checkout oder Worktree**, nie im gemeinsamen Ordner `E:\Claude\Couch Quest`, in dem Sebastians Godot-Änderungen liegen.
+4. **Jeder Thread arbeitet in eigenem Checkout oder Worktree**, nie im gemeinsamen Ordner `E:\Claude\Spiele-Basis\projekte\max-against-the-world`, in dem Sebastians Godot-Änderungen liegen.
 5. **Vor jedem Push pullen** und main einmischen.
 6. Ein dritter Thread lohnt sich nur für klar abgegrenzte Arbeit (Review, Audio, ein Fehler). Mehr als drei bringt nichts, weil Sebastian die Bilder liefert und abnimmt und damit der Engpass ist.
 7. **Arbeitspakete parallel im selben Checkout** (Welt-3-Review, 21.11.): Jedes Paket ändert nur seine eigenen Dateien und committet nicht selbst; was eine Datei eines anderen Pakets bräuchte, wird gemeldet statt geändert.
@@ -238,7 +238,7 @@ Effekte und Varianten (21. November 2026):
 - **Nach `--erzeugen` Godot neu starten**: Ein laufendes Godot liest erzeugte Daten nur beim Start. Neue Effekt-PNGs vorher headless importieren (`--headless --path game --import`), sonst lädt es die alte Fassung.
 - **Python `write_text` schreibt unter Windows CRLF**; für erzeugte Dateien `newline="\n"` setzen.
 - **Eigene Prüfskripte, die im Wohnzimmer starten:** Die Prolog-Szene bricht beim `welt_beginnen` ab und lässt `Spiel.in_szene` hochgezählt, und Max' Sofa-Pose bleibt hängen (Hauptbild aus). `Spiel.in_szene` auf 0 setzen, Kinder „Pose*“ entfernen, Sprite sichtbar und Alpha 1 (in `raumaufnahme.gd` seit 21.11.).
-- **Das Zeigerraster kam in Welt 3 nicht über das Wohnzimmer hinaus.** Ursache: Schnell-Einstellungen (unbegrenzte Bildrate, 1000 Physik-Runden) beim Laden von Welt oder Raum. Sie gelten nur rund um die Messung (siehe „Testen und Durchspielen“). Die Abdeckung aus den Aufnahme-JSONs (`docs/review/2026-11-20/belege/umsetzung/ap04_abdeckung.tsv`) kennt keine Überdeckung durch die Oberfläche und ist kein Ersatz.
+- **Das Zeigerraster kam in Welt 3 nicht über das Wohnzimmer hinaus.** Ursache: Schnell-Einstellungen (unbegrenzte Bildrate, 1000 Physik-Runden) beim Laden von Welt oder Raum. Sie gelten nur rund um die Messung (siehe „Testen und Durchspielen“). Die Abdeckung aus den Aufnahme-JSONs (`review-belege\2026-11-20\umsetzung\ap04_abdeckung.tsv` in `assets\max\referenzen`) kennt keine Überdeckung durch die Oberfläche und ist kein Ersatz.
 
 ### Testen und Durchspielen (Review 21.11., umgesetzt 03.12.)
 
@@ -268,7 +268,7 @@ Alle kritischen Funde der Reviews lagen beim Durchspielen, nicht in der Grafik. 
 
 ### Sebastians lokaler Ordner
 
-Nach jedem Merge den lokalen Ordner per `git pull --ff-only` nachziehen. Nie resetten, stashen-und-verwerfen oder löschen: Dort liegen ungesicherte Änderungen (Hauptmenü, Dachboden-Szenen, `tools/gemini_bild_mcp.py`, Import-Dateien). Blockiert eine lokale Änderung den Pull, melden und stoppen.
+Nach jedem Merge den lokalen Ordner (`E:\Claude\Spiele-Basis\projekte\max-against-the-world`) per `git pull --ff-only` nachziehen. Nie resetten oder stashen-und-verwerfen, ohne `git status` anzusehen. Blockiert eine lokale Änderung den Pull, melden und stoppen. Am 4.12. war der Ordner sauber; alte Editor-Stashes und gemergte Zweige wurden mit Freigabe gelöscht.
 
 ---
 
@@ -490,9 +490,16 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 8. Anspieltest, der alle Rätselschritte abdeckt, schon vor dem Grafikeinbau; danach Klick-Durchlauf (Stufe 3) mit Speichern und Laden.
 9. Detailprüfung aller Einzelbilder, dann ein Review mit frischem Blick (wie das Fable-Review für Prolog und Welt 1 mit 36 Funden), dann Fix-Runde.
 
+**Entwicklerwerkzeuge (4. Dezember 2026)**, Einrichtung in `entwicklerwerkzeuge.md`:
+
+- **Fremde GitHub-Repos in der Cloud**: Direkte Downloads von github.com werden je Repo gesperrt. `git clone --depth 1 --branch <tag>` geht für öffentliche Repos trotzdem, Godot-Releases von `godotengine/godot` laden ebenfalls.
+- **gdtoolkit auf altem Code nur mit Grundlinie**: Ohne Grundlinie meldete gdlint 2550 Funde, die meisten durch Popochiu-Namen. Mit angepasster `gdlintrc` waren es 386; die stehen in `tools/gd_pruefen_basis.json`, gemeldet wird nur Neues. `gdformat` hätte 733 Dateien geändert und alle offenen Zweige in Konflikte geschickt, deshalb nur `--check`.
+- **GdUnit4 kopflos** bricht ohne `--ignoreHeadlessMode` mit Code 103 ab. `tools/einheitstests.py` setzt das und `--remote-debug` wie `runtest.sh`, damit Godot bei Skriptfehlern nicht im Debugger hängt.
+- **Popochiu hat schon einen Aseprite-Import** für Figuren. Aseprite Wizard nur für Effekte, Objekte und UI nehmen, sonst gibt es zwei Wege für dieselbe Figur.
+
 ## 11. Aus dem Review vom 17. November 2026
 
-Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `review/2026-11-17/bericht.md`, Arbeitspakete: `review/2026-11-17/arbeitspakete.md`). Welt 2 war grafisch fertig gemeldet und wurde dabei zum ersten Mal im Spiel durchgeklickt; dort lagen die meisten Funde.
+Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht und Arbeitspakete unter `review/2026-11-17/`, seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`). Welt 2 war grafisch fertig gemeldet und wurde dabei zum ersten Mal im Spiel durchgeklickt; dort lagen die meisten Funde.
 
 **Prüfen, bevor eine Welt als fertig gilt**
 
@@ -523,7 +530,7 @@ Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `
 - main bleibt grün; nie direkt auf main. Die Webseite wird seit dem Review erst nach grünem „Prüfen“ gebaut. Erst mergen, wenn der Lauf auf dem Endstand fertig und grün ist (#42 bis #44 wurden vorher gemergt, 20.11.); dafür Branch-Schutz.
 - Der Web-Export ist eine eigene Plattform: grüne Desktop-Tests heißen nicht, dass die Seite läuft (PR #38). Popochiu ist für den Web-Export an fünf Stellen gepatcht (Kommentar „Couch Quest:“); vor einem Popochiu-Update diese Stellen sichern.
 - Screenshot-Referenzen: Der Workflow „Screenshot-Referenzen erneuern“ nimmt sie unter Linux neu auf und committet sie auf den PR-Zweig. Der Test sieht bei breiten Räumen nur den Kameraausschnitt.
-- Werkzeuge gehören ins Repo, nicht nur die Ergebnisse: eine gültige Fassung statt `_2`, `_3`, Pfade über eine Umgebungsvariable. Die Teile-Rig-Skripte und die Prüfung „zwei Beine, keine Löcher“ liegen bisher nur unter `E:\Game Engine\Grafiken`. Prüfskripte brauchen Grenzwerte und einen Rückgabewert, sonst melden sie nur (20.11.).
+- Werkzeuge gehören ins Repo, nicht nur die Ergebnisse: eine gültige Fassung statt `_2`, `_3`, Pfade über eine Umgebungsvariable. Die Teile-Rig-Skripte und die Prüfung „zwei Beine, keine Löcher“ liegen bisher nur unter `E:\Claude\Spiele-Basis\assets\max`. Prüfskripte brauchen Grenzwerte und einen Rückgabewert, sonst melden sie nur (20.11.).
 - Originale nur als PNG mit festem Namensschema; 3 GB Originale brauchen eine Sicherung.
 - Statuslisten und Regie-Dauern aus den Daten erzeugen statt von Hand führen; nur „in main“ zählt als eingebaut.
 - Schrift und Ziffern in Nahansichten per Werkzeug setzen und in Spielgröße auf Verwechslung prüfen (Fährtafel: 112 sah aus wie 118).
@@ -559,7 +566,7 @@ Die Schalter und Werte zu diesen Punkten stehen in `tools/grafik_w3/liesmich.md`
 - **Endesga-Zwang macht dunkelgraue Hosen grün.** Figuren ohne feste Palette umrechnen, die Farben bleiben nah am Konzept.
 - **Durchscheinendes auf Magenta** (Poncho, Tropfen, Dampf, Hologramm) hat einen Rosastich; vor dem Umrechnen entfärben, aber nur bei solchen Figuren: Die Entfärbung trifft auch echtes Rosa und Lila (Lockenwickler, Plüschpantoffeln, lila Haare). Die Entfärbung lässt sich je Figur abschalten.
 - **Posen und Stand gleich umrechnen.** Posen brauchen dieselbe Linienverstärkung wie das Stand-Sprite, sonst zerfallen Innenlinien in Striche oder werden zu dick.
-- **Max-Posenbögen nicht mit dem alten Max-Konzept (`concepts/w0_concept_max.png`) bestellen**: dunkle Haare, anderer Strich. Besser das saubere Welt-2-Blatt `3d\max\bewegungen\_kopf_kratzen_bogen_sauber.png` anhängen und „never black hair“ dazuschreiben.
+- **Max-Posenbögen nicht mit dem alten Max-Konzept (`docs/grafik/konzepte/w0_concept_max.png`) bestellen**: dunkle Haare, anderer Strich. Besser das saubere Welt-2-Blatt `3d\max\bewegungen\_kopf_kratzen_bogen_sauber.png` anhängen und „never black hair“ dazuschreiben.
 - **Gemini malt bei kleinen Figuren gern mehr Posen als bestellt** (sechs statt vier, Zwischenpose doppelt). Die richtigen auswählen statt neu zu bestellen.
 - **Läufe brauchen keine neuen Meshy-Credits**: Max' Gang-Winkel (`gang2_arme.json`) passten für Morphäus und Deckert besser als `walking_2_inplace` (dort schwingt das hintere Bein weit, das vordere kaum nach vorn).
 - **Gerenderte Tiere wirken steif** (Sebastian zur schwarzen Katze). Besser: Blender liefert nur die Beinstellung je Bild, Gemini malt jedes Bild einzeln im Stil des Konzeptblatts nach („redraw the cat from the first image in exactly the pose of the second“). Nur Konzeptblatt und Posenvorlage anhängen: Mit einem fertigen Laufbild als dritter Vorlage kopiert Gemini dieses fünfmal. Danach alle Bilder an der Rumpflänge auf einen Maßstab bringen (`tools/grafik_w3/katze_gemalt.py`).
@@ -606,7 +613,7 @@ Die Schalter und Werte zu diesen Punkten stehen in `tools/grafik_w3/liesmich.md`
 
 ### Umsetzung nach dem Review (21. November 2026)
 
-Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md`, Stand je Paket in der Kontrolltabelle).
+Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md`, seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`).
 
 - **Schrift auf Nahansichten mit eigenen Glyphen.** Pixelify 12 hat mehrdeutige Versalien (B, C, E, T, R, Z) und abstehendes a und t. Auf schrägen Flächen nicht verzerren, sondern die Zeilen kursiv verschieben und die Buchstaben treppen (`tools/nahansichten_welt3_schrift.py`).
 - **Gesten-Streifen enthalten den Stand.** Eine Korrektur am Stand (Schmidts Fuß, der Mund der Frau) mit `tools/grafik_w3/stelle_uebertragen.py` in alle Streifen übernehmen, mit gemeinsamer Lage je Bild. Gehaltene Gegenstände (Mopp, Kelle) in allen Posen gleich herum.

@@ -11,13 +11,15 @@ AP-05 (21.11.): dazu die sechs Effekte, die bis dahin Ausschnitte der ersten Rä
 Lautsprecher der drei Testkammern, Tür in Kammer 3, Kopieren) und das Traumbild der blauen Pastille (w3_sofa_traum).
 
 Aufruf: py -3 tools/grafik_w3/effekte_raum_v02.py [<stand-ordner mit klon.png und max_sofa_handy.png>]
-        (Standard E:/Game Engine/Grafiken/assets/welt3/stand: Klone hinter dem Fenster im Büro, Sofa-Standbild)
+        (Standard E:/Claude/Spiele-Basis/assets/max/quelle/welt3/stand: Klone hinter dem Fenster im Büro, Sofa-Standbild)
 """
 import json
 import math
 import random
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 
 import numpy as np
 from PIL import Image
@@ -25,7 +27,7 @@ from PIL import Image
 WURZEL = Path(__file__).resolve().parents[2]
 HG = WURZEL / "game/grafik/hintergruende"
 AUS = WURZEL / "game/grafik/ambiente"
-STAND = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("E:/Game Engine/Grafiken/assets/welt3/stand")
+STAND = Path(sys.argv[1]) if len(sys.argv) > 1 else QUELLE / "welt3" / "stand"
 ZEILEN = []
 
 
