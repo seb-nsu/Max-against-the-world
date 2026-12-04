@@ -238,7 +238,7 @@ Effekte und Varianten (21. November 2026):
 - **Nach `--erzeugen` Godot neu starten**: Ein laufendes Godot liest erzeugte Daten nur beim Start. Neue Effekt-PNGs vorher headless importieren (`--headless --path game --import`), sonst lädt es die alte Fassung.
 - **Python `write_text` schreibt unter Windows CRLF**; für erzeugte Dateien `newline="\n"` setzen.
 - **Eigene Prüfskripte, die im Wohnzimmer starten:** Die Prolog-Szene bricht beim `welt_beginnen` ab und lässt `Spiel.in_szene` hochgezählt, und Max' Sofa-Pose bleibt hängen (Hauptbild aus). `Spiel.in_szene` auf 0 setzen, Kinder „Pose*“ entfernen, Sprite sichtbar und Alpha 1 (in `raumaufnahme.gd` seit 21.11.).
-- **Das Zeigerraster kam in Welt 3 nicht über das Wohnzimmer hinaus.** Ursache: Schnell-Einstellungen (unbegrenzte Bildrate, 1000 Physik-Runden) beim Laden von Welt oder Raum. Sie gelten nur rund um die Messung (siehe „Testen und Durchspielen“). Die Abdeckung aus den Aufnahme-JSONs (`docs/review/2026-11-20/belege/umsetzung/ap04_abdeckung.tsv`) kennt keine Überdeckung durch die Oberfläche und ist kein Ersatz.
+- **Das Zeigerraster kam in Welt 3 nicht über das Wohnzimmer hinaus.** Ursache: Schnell-Einstellungen (unbegrenzte Bildrate, 1000 Physik-Runden) beim Laden von Welt oder Raum. Sie gelten nur rund um die Messung (siehe „Testen und Durchspielen“). Die Abdeckung aus den Aufnahme-JSONs (`review-belege\2026-11-20\umsetzung\ap04_abdeckung.tsv` in `assets\max\referenzen`) kennt keine Überdeckung durch die Oberfläche und ist kein Ersatz.
 
 ### Testen und Durchspielen (Review 21.11., umgesetzt 03.12.)
 
@@ -499,7 +499,7 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 
 ## 11. Aus dem Review vom 17. November 2026
 
-Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `review/2026-11-17/bericht.md`, Arbeitspakete: `review/2026-11-17/arbeitspakete.md`). Welt 2 war grafisch fertig gemeldet und wurde dabei zum ersten Mal im Spiel durchgeklickt; dort lagen die meisten Funde.
+Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht und Arbeitspakete unter `review/2026-11-17/`, seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`). Welt 2 war grafisch fertig gemeldet und wurde dabei zum ersten Mal im Spiel durchgeklickt; dort lagen die meisten Funde.
 
 **Prüfen, bevor eine Welt als fertig gilt**
 
@@ -613,7 +613,7 @@ Die Schalter und Werte zu diesen Punkten stehen in `tools/grafik_w3/liesmich.md`
 
 ### Umsetzung nach dem Review (21. November 2026)
 
-Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md`, Stand je Paket in der Kontrolltabelle).
+Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md`, seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`).
 
 - **Schrift auf Nahansichten mit eigenen Glyphen.** Pixelify 12 hat mehrdeutige Versalien (B, C, E, T, R, Z) und abstehendes a und t. Auf schrägen Flächen nicht verzerren, sondern die Zeilen kursiv verschieben und die Buchstaben treppen (`tools/nahansichten_welt3_schrift.py`).
 - **Gesten-Streifen enthalten den Stand.** Eine Korrektur am Stand (Schmidts Fuß, der Mund der Frau) mit `tools/grafik_w3/stelle_uebertragen.py` in alle Streifen übernehmen, mit gemeinsamer Lage je Bild. Gehaltene Gegenstände (Mopp, Kelle) in allen Posen gleich herum.

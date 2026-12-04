@@ -185,7 +185,7 @@ In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nu
 
 ## Welt 3 nach dem Review (21. November 2026)
 
-Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket in `review/2026-11-20/arbeitspakete.md`, Kontrolltabelle).
+Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket in `review/2026-11-20/arbeitspakete.md`, seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`).
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |

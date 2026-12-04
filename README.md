@@ -57,7 +57,7 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 | [docs/quellen.md](docs/quellen.md) | Externe Quellen und was daraus übernommen wurde |
 | [docs/uebersetzung/](docs/uebersetzung/) | Englischer Wortlaut je Schlüssel, Menü- und Systemtexte |
 | [docs/test/beobachtungsbogen.md](docs/test/beobachtungsbogen.md) | Ablauf eines Playtests, Beobachtungsbogen |
-| [docs/review/](docs/review/), [docs/pruefung/](docs/pruefung/) | Reviews des Spiels (17., 20. und 21.11.2026, Prolog und Welt 1) mit Berichten und Arbeitspaketen; Belege auf dem Spiele-PC ([LIESMICH](docs/review/LIESMICH.md)) |
+| [docs/review/](docs/review/) | Review vom 21.11.2026 mit Bericht, Arbeitspaketen und Kontrollpunkten; ältere Reviews im Archiv ([LIESMICH](docs/review/LIESMICH.md)); Belege auf dem Spiele-PC ([LIESMICH](docs/review/LIESMICH.md)) |
 | [game/](game/README.md) | Godot-Projekt (Popochiu): Räume, Figuren, Grafik, erzeugte Spieldaten |
 | [tests/bildschirm/](tests/bildschirm/) | Screenshot-Referenzen für die Bildschirmtests (nur unter Linux aufnehmen) |
 | [docs/grafik/konzepte/](docs/grafik/konzepte/) | Freigegebene Konzeptbilder (Vorlage für Prompts) |
@@ -76,4 +76,4 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 - Gemini-Bilder entstehen über den gemeinsamen MCP-Server `gemini-bild` in `E:\Claude\Spiele-Basis\werkzeuge`; er protokolliert jeden Aufruf.
 - `python3 tools/export.py [Ordner]` fasst alles in sieben Dateien zusammen (Konzept, Grafik, Rätsel, Skript, Audio, Produktion, offene Punkte), Standardordner `export/`.
 
-Gutachten und Umsetzungsberichte bis Commit 7fea2a1 stehen nur in der Git-Historie; neuere Reviews liegen unter `docs/review/` und `docs/pruefung/`.
+Gutachten und Umsetzungsberichte bis Commit 7fea2a1 stehen nur in der Git-Historie; das Review vom 21.11. liegt unter `docs/review/`, ältere Reviews (13. bis 20.11.) seit 4.12. in der Git-Historie und auf dem Spiele-PC unter `E:\Claude\Spiele-Basis\archiv\max\docs-alt`.
