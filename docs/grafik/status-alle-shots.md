@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 51 | 4 | 0 | 0 | 12 | 67 |
+| Prolog und Finale (PF) | 53 | 4 | 0 | 0 | 10 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **470** | **8** | **0** | **1** | **88** | **567** |
+| **gesamt** | **472** | **8** | **0** | **1** | **86** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -26,8 +26,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B02 | Opa: Erklären | Bewegung | nacht/PF-B02_opa_erklaeren.png | opa_erklaeren | eingebaut, in main (PR #30) |  |
 | PF-B03 | Opa: Panik | Bewegung | nacht/PF-B03_opa_panik.png | opa_panik | eingebaut, in main (PR #30) |  |
 | PF-B04 | Oma: Treppe steigen | Bewegung | runde2/PF-B04_oma_treppe.png (+1 weitere) | oma_treppe_steigen | nicht eingebaut | Bewegung fertig; Oma hat noch kein Spiel-Sprite |
-| PF-B05 | Mutter: Liste lesen | Bewegung | runde2/PF-B05_mutter_liste.png | mutter_liste_lesen | nicht eingebaut | Bewegung fertig; Mutter hat noch kein Spiel-Sprite |
-| PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | runde2/PF-B06_zeldina_zauberstab.png | zeldina_zauberstab_einsetzen | nicht eingebaut | Bogen zeigt den alten Umhang; nach PF-F14 (Kleid wie im Spiel, 3.12.) neu aus dem Finale-Blatt |
+| PF-B05 | Mutter: Liste lesen | Bewegung | quellen_031220/finale/PF-B05_mutter_liste.png | mutter: liste_lesen | eingebaut (PR #55) | zu FI_WOHN_MUT_0270 („liest vor“), gesten_finale.gd |
+| PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | quellen_031220/finale/PF-B06_zeldina_zauberstab.png (Kleid) | zeldina_finale: zauberstab_einsetzen | eingebaut (PR #55) | Zeldina geht neben den Lukenriegel, Geste zu FI_RAET_NAR_0030; Riegelblech aus dem Bogen entfernt, Funken gelb |
 | PF-B07 | Roboter-Hausmeister: Ofentür halten | Bewegung | runde2/PF-B07_roboter_ofentuer.png | hausmeister_ofentuer_halten | nicht eingebaut | Bewegung fertig; Roboter-Hausmeister hat noch kein Spiel-Sprite |
 | PF-B08 | Gegenwart-Effekt: Verwandlung | Effekt | nacht/PF-B08_effekt_verwandlung.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | PF-B09 | Effekt: Maschine läuft | Effekt | runde2/ambiente/PF-B09_effekt_maschine.png | finale_dampf | eingebaut (PR #55) | Nur die Dampfwolken, warm getönt, aus dem Schlot, solange die Maschine läuft (effekte.py dampf); die Lämpchen-Reihe passt nicht zu den gemalten Lampen |

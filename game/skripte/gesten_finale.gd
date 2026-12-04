@@ -16,6 +16,7 @@ const ZEILE := {
 	# Riegel und Rätsel (Abschnitte 5 bis 7)
 	"FI_RIEG_PIX_0040": ["PIX", "entsetzt", "mit"],
 	"FI_RIEG_PIX_0270": ["PIX", "entsetzt", "mit"],
+	"FI_RAET_NAR_0030": ["ZEL", "zauberstab_einsetzen", "mit"],     # rammt den Stab in den Riegel, Funken (PF-B06)
 	"FI_RAET_OPA_0080": ["OPA", "suchen", "mit"],                   # sucht am Boden nach der Zündkapsel
 	"FI_RAET_NAR_0350": ["MAX", "teig_gesicht", "halten_mit", 2.5],  # Teig im Gesicht
 	# Auflösung (Abschnitt 8)
@@ -36,6 +37,7 @@ const ZEILE := {
 	"FI_WOHN_NAR_0220": ["MUT", "erschrocken", "mit"],              # Tür auf, Schlüssel in der Hand
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],               # „Ich frage nicht.“
 	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],         # „Papa, das ist deine Einkaufsliste.“
+	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],              # liest vor (PF-B05)
 	"FI_WOHN_NAR_0280": ["OPA", "zettel_reichen", "halten_mit", 3.0],  # hält das WLAN-Passwort hin
 	"FI_WOHN_OPA_0340": ["OPA", "zettel_reichen", "mit"],           # hält den Zettel noch in der Luft
 	"FI_WOHN_NAR_0300": ["MAX", "kopf_schuetteln", "mit"],          # nimmt ihn nicht

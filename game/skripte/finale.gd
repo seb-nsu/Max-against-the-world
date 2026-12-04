@@ -517,12 +517,26 @@ func benutzen_zeldina(_obj, _x) -> bool:
 			if _g("F1a"):
 				await _szene([wer_da, "FI_RAET_ZEL_0100"])
 			else:
-				await _szene(["FI_RAET_MAX_0010", "FI_RAET_ZEL_0020", "FI_RAET_NAR_0030", "FI_RAET_ZEL_0040",
+				await _szene(["FI_RAET_MAX_0010", "FI_RAET_ZEL_0020", _zeldina_zum_riegel, "FI_RAET_NAR_0030", "FI_RAET_ZEL_0040",
 					"FI_RAET_MAX_0050", "FI_RAET_PIX_0060", "FI_RAET_MAX_0070", "FI_RAET_OPA_0080"])
 				Zustand.loese("F1a")
 		3:
 			await _szene(["FI_RAET_ZEL_0400", "FI_RAET_MAX_0390"])
 	return true
+
+
+## Schritt A (PF-B06): Zeldina geht links neben den Lukenriegel und sieht zu ihm hin; die Geste
+## „zauberstab_einsetzen“ spielt zur Erzählzeile 0030 (gesten_finale.gd).
+const ZELDINA_RIEGEL := Vector2(452, 318)
+
+
+func _zeldina_zum_riegel() -> void:
+	var z = Spiel.figur("ZEL")
+	if Spiel.testmodus or E.cutscene_skipped or not (z is CQFigur and z.is_inside_tree()):
+		return
+	if z.position.distance_to(ZELDINA_RIEGEL) > 6.0:
+		await z.laufen_zu(ZELDINA_RIEGEL, 90.0)
+	z.schauen_zu(ZELDINA_RIEGEL.x + 100.0)
 
 
 ## Modell 08/15 (nur mit W3_FREUND_0815): hält die Ofentür (Schritt B).

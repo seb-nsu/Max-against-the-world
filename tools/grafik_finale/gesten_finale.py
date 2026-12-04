@@ -41,6 +41,8 @@ BOEGEN = [
     ("pixel", "p09", "PF-P09_pixel_finale_v2", 1, ["--bodenreste"]),   # nur Pose 1; die liegende ist fürs Abspann-Foto
     ("pixel", "p11", "PF-P11_pixel_gezogen", 2, ["--ref-pose", "1"]),
     ("pixel", "f15", "PF-F15_pixel_schrank", 1, ["--hoehe", "50"]),   # liegt auf dem Schrank; kein Stand im Bild, Höhe fest
+    ("mutter", "b05", "PF-B05_mutter_liste", 4, []),
+    ("zeldina_finale", "b06", "PF-B06_zeldina_zauberstab", 3, ["--zusatzfarben", "fee761,feae34,f77622", "--zusatz-min", "0"]),   # Funken gelb
     # Nacharbeit Welt 1 und 2 (4. Dezember, Bögen aus der PC-Liste AP-08 bis AP-13)
     ("pixel", "w1p01", NA + "W1-P01_pixel_niest_204041", 3, []),
     ("zeldina", "w1p02", NA + "W1-P02_zeldina_thronsaal", 2, []),
@@ -149,6 +151,10 @@ def nur_groesster_teil(stamm, pose):
     Image.fromarray(a).save(str(stamm) + ".png")
 
 
+# PF-B06: das Riegelblech an der Wand (Pose 1 und 3) gehört nicht zur Figur; im Spiel sitzt der Riegel an der Luke.
+OHNE = {"b06": [(452, 228, 480, 315), (1290, 225, 1352, 300)]}
+
+
 def main():
     quelle = Path(sys.argv[1])
     arbeit = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-0/fin_posen")
@@ -163,6 +169,13 @@ def main():
             arbeit.mkdir(parents=True, exist_ok=True)
             bogen_pfad = weiss_toenen(bogen_pfad, arbeit / f"{bogen}_getoent.png", 600 if q == "p09" else None,
                                      SCHRANKKANTE if q == "f15" else None, q == "w3n05")
+        if q in OHNE:   # gemalte Gegenstände neben der Figur vorher auf Magenta
+            arbeit.mkdir(parents=True, exist_ok=True)
+            a = np.asarray(Image.open(bogen_pfad).convert("RGB")).copy()
+            for x0, y0, x1, y1 in OHNE[q]:
+                a[y0:y1, x0:x1] = (255, 0, 255)
+            bogen_pfad = arbeit / f"{q}_ohne.png"
+            Image.fromarray(a).save(bogen_pfad)
         r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/bew_w4.py"), figur, q,
                             str(bogen_pfad), "--posen", str(n), "--folge", folge] + B + extra,
                            env=env, capture_output=True, text=True)
@@ -170,6 +183,8 @@ def main():
         schuhe_nachziehen(arbeit / figur / "bewegungen" / f"{figur}_{q}", figur)
         if q == "w1p02":
             nur_groesster_teil(arbeit / figur / "bewegungen" / f"{figur}_{q}", 1)
+        if q == "b06":   # Rest vom Riegelblech neben der Hand
+            nur_groesster_teil(arbeit / figur / "bewegungen" / f"{figur}_{q}", 3)
         if q == "w2p62":
             jeans_und_blase(arbeit / figur / "bewegungen" / f"{figur}_{q}")
     figuren = sorted({f for f, q, *_ in BOEGEN if q in nur}) if nur else []
