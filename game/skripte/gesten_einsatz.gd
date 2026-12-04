@@ -67,8 +67,8 @@ const ZEILE := {
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],           # Drehknopf auf Kanal 3
-	"P0_DACH_MAX_0285": ["MAX", "benutzen", "vor"],           # Dose unter Pixels Nase (R5-P-28)
-	"P0_DACH_MAX_0367": ["MAX", "benutzen", "vor"],           # Teetasse vor Pixel
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],      # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],     # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],       # fällt ihm erst jetzt ein
 	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],     # „Letzter … aber im Ziel“

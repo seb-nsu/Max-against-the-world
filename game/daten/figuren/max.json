@@ -1322,6 +1322,44 @@
     0,
     0
    ]
+  },
+  "hinknien_dose": {
+   "von": 353,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "hinknien_tasse": {
+   "von": 357,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
   }
  },
  "spalten": 43
