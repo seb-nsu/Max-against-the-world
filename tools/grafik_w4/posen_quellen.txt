@@ -12,7 +12,9 @@ r max q01 W4-P01_max_fernbedienung 4 --haar 262b44:733e39 --farbtausch 5a6988:3a
 r max q02 W4-P02_max_lichtroehre 4 --haar 262b44:733e39 --farbtausch 5a6988:3a4466,3a4466:181425 --zusatzfarben e4f8ff,b4e4f6,7cc4e4 --farben 28 --bodenreste
 r max q03 W4-P03_max_fabrik 4 --ref-pose 3 --haar 181425:733e39:0.3 --haut 205-235:124e89 --farbtausch 5a6988:3a4466 --zusatzfarben f6dc6a,e2b83a,b8862a,f4f4f8 --farben 28 --bodenreste
 r max q03g W4-P03_max_fabrik 4 --ref-pose 3 --haar 181425:733e39:0.3 --haut 205-235:124e89 --farbtausch 5a6988:3a4466 --zusatzfarben f6dc6a,e2b83a,b8862a,f4f4f8 --farben 64 --zusatz-min 0 --bodenreste   # nur Pose 4 (Käse): mit 28 Farben verschwindet das Käsegelb in der Haut
-r max_kaesemann q04 W4-P04_kaesemann 4 --sprite max
+# Käsemann: Stand R aus max_kaesemann (kaesemann.py); Haar wie bei Max, Masken-Gelb aus kaesemann.py als Zusatzfarben
+# (mit weniger als 64 Farben geht es in Haut und Haar auf). Kein --farbtausch: der Pulli liegt hier schon richtig.
+r max_kaesemann q04 W4-P04_kaesemann 4 --haar 262b44:733e39 --zusatzfarben f6dc6a,e2b83a,b8862a --zusatz-min 0 --farben 64 --bodenreste
 # Pixel: Halsband vorher auf ff0044 (pixel_halsband.py), Augen auf feae34; Größe wie das Grundblatt aus #52
 for b in W4-P05a_pixel W4-P05b_pixel; do python3 tools/grafik_w4/pixel_halsband.py "$F/$b.png" "$F/${b}_rot.png"; done
 r pixel q05a W4-P05a_pixel_rot 3
@@ -75,3 +77,10 @@ python3 tools/grafik_w4/zombie_erdhaufen.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen
 # Gepard bremst nach dem Sprint, trabt aus und legt sich hin (W4-T09). Maßstab: Pose 4 so hoch wie gepard_liegt
 # (bew_w4.py --sprite gepard_liegt --ref-pose 4 meldet --hoehe 109); R bleibt der sitzende Gepard.
 r gepard t09 W4-T09_gepard_hinlegen 4 --hoehe 109 --bodenreste
+# Flimmer (W4-B01 bis B03): ein Bogen mit drei Reihen (4, 7 und 7 Bilder). Maßstab aus Reihe 1 (54 Pixel wie der Stand);
+# die Reihen 2 und 3 sind bis 218 statt 216 Quellpixel hoch, daher --hoehe 55.
+r flimmer b01 W4-B01-B03_flimmer 4 --ausschnitt 0,0,1584,225
+r flimmer b02 W4-B01-B03_flimmer 7 --ausschnitt 0,225,1584,225 --hoehe 55
+r flimmer b03 W4-B01-B03_flimmer 7 --ausschnitt 0,450,1584,222 --hoehe 55
+# Pixel-Sternchen (W4-B15): nur die Sterne aus dem Bogen (sternchen_frei.py), Einbau als Effekt über tools/ambiente.yaml;
+# Gemini hat den Kater im Bogen schlanker und gestreift gezeichnet, Pixel bleibt deshalb das Spiel-Sprite.

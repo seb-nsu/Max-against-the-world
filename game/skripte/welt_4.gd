@@ -419,7 +419,10 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"Fledermann": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"WonderWilma": (rid == "kapitolis" and not _g("R10")) or rid == "fondue_fabrik" or (rid == "werbespot_set" and _g("R10")),
 		"DrWerbepause": rid == "werbespot_set" and not _g("R11c"),
-		"Flimmer": (rid == "testbild" and not _g("R1")) or rid == "rauschen",
+		# vor der Ankunftsszene noch im Rauschen: ploppt bei W4_TEST_FLI_0060 heraus (_flimmer_ploppt, W4-B02);
+		# W4_ANKUNFT hält ältere Spielstände (vor dem Schalter W4_FLIMMER_DA) richtig
+		"Flimmer": (rid == "testbild" and not _g("R1")
+				and (Zustand.ist("W4_FLIMMER_DA") or Zustand.ist("W4_ANKUNFT"))) or rid == "rauschen",
 		"Opa": false,                 # nur Stimme aus dem Wohnzimmer (Lichterkette)
 		"Nachrichtensprecher": false, # körperlos, aus dem Schnee
 		"JungerZappmann": false,      # nur auf dem Archivband
@@ -435,6 +438,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	var props := {"TasteStumm": _g("R6"), "TasteSendersuchlauf": _g("R11c"), "Drehbuch": not _g("R4c")}
 	if rid == "kapitolis":
 		props["Bettlaken"] = Zustand.ist("W4_LAKEN_GEWORFEN")
+	if plan["Geist"]:
+		_geist_schweben()
 	for p in raum.get_props():
 		if props.has(p.script_name):
 			p.visible = p.visible and props[p.script_name]
@@ -597,11 +602,30 @@ func nach_uebergang_testbild(_raum, _x) -> bool:
 		Zustand.setze("W4_WECHSEL_FREI")
 		await _szene([_ankunft_liegen.bind(true), "W4_TEST_MAX_0010", _ankunft_pixel_springt, "W4_TEST_PIX_0020",
 			_ankunft_liegen.bind(false), "W4_TEST_MAX_0030", "W4_TEST_PIX_0040",
-			"W4_TEST_MAX_0050", "W4_TEST_FLI_0060", "W4_TEST_MAX_0070", "W4_TEST_FLI_0075", "W4_TEST_FLI_0080", "W4_TEST_PIX_0090",
+			"W4_TEST_MAX_0050", _flimmer_ploppt, "W4_TEST_FLI_0060", "W4_TEST_MAX_0070", "W4_TEST_FLI_0075", "W4_TEST_FLI_0080", "W4_TEST_PIX_0090",
 			"W4_TEST_MAX_0092", "W4_TEST_FLI_0094", "W4_TEST_MAX_0096", "W4_TEST_FLI_0098",
 			"W4_TEST_FLI_0100", "W4_TEST_MAX_0110", "W4_TEST_FLI_0120", "W4_TEST_MAX_0130", "W4_TEST_PIX_0140"])
 		return true
 	return false
+
+
+## W4-B02: Flimmer ploppt aus dem Rauschen am rechten Bildrand (Marke „Flimmer“ im Testbild) und bleibt da.
+func _flimmer_ploppt() -> void:
+	Zustand.setze("W4_FLIMMER_DA")
+	var raum := R.current as CQRaum
+	if raum == null or raum.raum_id() != "testbild":
+		return
+	Spiel.figur_hier("Flimmer", true, raum.get_marker_position("Flimmer") if raum.has_marker("Flimmer") else Vector2.INF)
+	var f = C.get_character("Flimmer")
+	if f is CQFigur and f.is_inside_tree():
+		await f.geste("ploppen")
+
+
+## W4-B02 rückwärts: Flimmer zieht sich ins Rauschen zurück, wenn das Bild steht (nach W4_TEST_PIX_0370).
+func _flimmer_weg() -> void:
+	var f = C.get_character("Flimmer")
+	if f is CQFigur and f.is_inside_tree():
+		await f.geste_und_weg("ploppen_weg")
 
 
 ## W4-F04: Max landet rücklings auf dem Testbild, Pixel sitzt auf seiner Brust (W4_TEST_MAX_0010) und
@@ -1062,7 +1086,7 @@ func pixel_balken(_obj, _x) -> bool:
 	if ergebnis != "fertig":
 		return true
 	await _szene(["W4_TEST_PIX_0310", "W4_TEST_NAR_0320", "W4_TEST_FLI_0330", "W4_TEST_MAX_0340",
-		"W4_TEST_GER_0350", "W4_TEST_MAX_0360", "W4_TEST_PIX_0370"])
+		"W4_TEST_GER_0350", "W4_TEST_MAX_0360", "W4_TEST_PIX_0370", _flimmer_weg])
 	Zustand.loese("R1")
 	I.active = null
 	C.player = C.Max
@@ -1460,6 +1484,26 @@ func _vater_kommt_herein() -> void:
 	_variante("SitcomVater", "sitcom_vater_kiste")
 
 
+## W4-B13 ohne eigene Bilder: Der Geist schwebt im Keller sacht auf und ab und ein Stück hin und her (Tween auf dem
+## Sprite, die Figur selbst bleibt stehen, Klickfläche und Gesten unberührt). Ruhebild bleibt seine Ruhe-Schleife.
+## Im Testmodus still, damit die Bildvergleiche gleich bleiben.
+const GEIST_WEG := [Vector2(5, -3), Vector2(0, -6), Vector2(-5, -3), Vector2(0, 0)]
+
+
+func _geist_schweben() -> void:
+	var g = C.get_character("Geist")
+	if Spiel.testmodus or not g is CQFigur or not g.is_inside_tree():
+		return
+	var sp := g.get_node("Sprite2D") as Node2D
+	if sp.has_meta("schwebt"):
+		return
+	sp.set_meta("schwebt", true)
+	var basis := sp.position
+	var t := sp.create_tween().set_loops()
+	for p: Vector2 in GEIST_WEG:
+		t.tween_property(sp, "position", basis + p, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
 ## Der Geist flieht (KELL_GST_0290) von Max weg durch die Wand und bleibt danach fort (Flucht-Pose aus
 ## Bogen W4-T05, Schleife „flucht“).
 func _geist_flucht() -> void:
@@ -1586,7 +1630,7 @@ func _einzelbilder() -> void:
 		await _sag("W4_FABR_MAX_0370")
 		return
 	await _szene(["W4_FABR_MAX_0260", "W4_FABR_NAR_0270", _max_pose.bind(EINZELBILD_POSE[2]), "W4_FABR_MAX_0280",
-		_max_pose.bind(""), "W4_FABR_PIX_0290",
+		_max_pose.bind(""), "W4_FABR_PIX_0290", _variante.bind("Max", "max_kaesemann"),   # Käsemann ab hier (Geste bei 0340)
 		"W4_FABR_WIL_0300", "W4_FABR_MAX_0310", "W4_FABR_SIE_0320", "W4_FABR_FLE_0330", "W4_FABR_MAX_0340",
 		"W4_FABR_PIX_0350"])
 	Zustand.loese("R10c")

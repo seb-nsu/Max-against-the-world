@@ -575,3 +575,14 @@ W4-G10-lachkonserve:
   bilder: [5]
   breite: 50
   unten: 84
+W4-B15:
+  # nur die Sterne (tools/grafik_w4/sternchen_frei.py), Pixel bleibt sein Spiel-Sprite; viermal die Runde, damit
+  # der Einmal-Effekt (effekte.gd, BILDER) rund 2,7 Sekunden über Pixel kreist
+  quelle: welt4/effekte/W4-B15_sternchen_nur.png
+  ziel: w4_sternchen
+  raum: w4_bg_kapitolis_v01.png
+  ausschnitt: [0, 0, 1584, 180]
+  raster: 4x1
+  anker: zelle
+  hoehe: 34
+  bilder: [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4]

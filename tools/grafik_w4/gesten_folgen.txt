@@ -93,3 +93,12 @@ pixel|kerzengerade|120|-|fuss|P=q05a|R*2,P1*14,R*2
 pixel|drehbuch_stibitzen|110|-|fuss|P=q05a|R*2,P2*14,R*2
 pixel|heldenpose|120|-|fuss|P=q05a|R*2,P3*14,R*2
 pixel|hoodie_ziehen|110|-|fuss|P=q05b|R*2,P1*16,R*2
+# Flimmer (Bogen W4-B01-B03_flimmer.png, eine Reihe je Bewegung: b01 Flackern, b02 Ploppen, b03 Kichern)
+flimmer|flackern|130|S|fuss|P=b01|P1*3,P2*3,P4*3,P1*3,P2*3,P3*2,P4*3
+flimmer|ploppen|100|-|fuss|P=b02|P1*2,P2*2,P3*2,P4,P5*2,P6*2,P7*3
+flimmer|ploppen_weg|90|-|fuss|P=b02|R,P6*2,P5*2,P4,P3,P2*2,P1*2
+flimmer|kichern|110|-|fuss|P=b03|R,P1*2,P2*2,P3*2,P4*2,P5*2,P6*2,P5*2,P4*2,P7*2,R
+# Käsemann (Bogen W4-P04 auf dem Blatt max_kaesemann aus kaesemann.py): Fäuste in die Hüften, voran, Maske hoch und Umhang auf
+max_kaesemann|heldenpose|120|-|fuss|P=q04|R*2,P1*14,R*2
+max_kaesemann|voran|110|-|fuss|P=q04|R*2,P2*12,R*2
+max_kaesemann|maske_ab|130|-|fuss|P=q04|R*2,P4*8,P3*10

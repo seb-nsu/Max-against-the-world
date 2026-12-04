@@ -1147,8 +1147,67 @@
     0,
     0
    ]
+  },
+  "heldenpose": {
+   "von": 321,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "voran": {
+   "von": 323,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "maske_ab": {
+   "von": 325,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
   }
  },
  "spalten": 58,
- "quelle": "tools/grafik_w4/kaesemann.py (Max' Blatt mit Käsemaske und Umhang)"
+ "quelle": "tools/grafik_w4/gesten_w4.py (max_kaesemann) auf dem Blatt aus tools/grafik_w4/kaesemann.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

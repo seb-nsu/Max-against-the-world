@@ -44,6 +44,8 @@ const BILDER := {
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],       # W4-B28: die Ketten fallen
 	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],       # W4-B29: Amboss auf Pixel
 	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],      # W4-B29: neben Werbepause
+	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],    # W4-B15: Sternchen nach dem Amboss
+	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],    # W4-B15: wackelt, Sternchen
 	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],    # W4-B35: grüne Schwaden
 	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],      # W4-B32: SPLASH im Bottich
 	"W4_FABR_MAX_0280": ["w4_kaese_platsch", 6, Vector2(268, 125), 10.0],   # W4-B33: Käse-Platsch, Max steigt heraus

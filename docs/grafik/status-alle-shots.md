@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 88 | 2 | 0 | 1 | 47 | 138 |
-| **gesamt** | **503** | **9** | **0** | **1** | **54** | **567** |
+| Welt 4 (W4) | 131 | 2 | 0 | 1 | 4 | 138 |
+| **gesamt** | **546** | **9** | **0** | **1** | **11** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -534,50 +534,50 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-F28 | Junger Zappmann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F29 | Wettkandidat | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F30 | Max als Käsemann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | – | Stand fertig; Käsemann nur im Comic-Kanal (Entscheidungen, W4_FERN_MAX_0280), Einbau mit Reden und Wurf |
-| W4-P01 | Max Fernbedienung | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P02 | Max Lichtröhre | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P03 | Max Fabrik | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P04 | Käsemann | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P05 | Pixel Welt 4 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P06 | Gerd Glück | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P07 | Gerd Glück 2 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P08 | Trödel-Experte | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P09 | Sitcom-Vater | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P10 | Sitcom-Vater 2 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P11 | Sitcom-Mutter | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P12 | Sitcom-Sohn | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P13 | Kommissar | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P14 | Kommissar 2 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P15 | Erzähler | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P16 | FBI-Agent | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P17 | Super-Siegfried | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P18 | Fledermann | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P19 | Wonder-Wilma | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P20 | Dr. Werbepause | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P21 | Dr. Werbepause 2 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P22 | Fabrikarbeiter | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P23 | Empfangsdame | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P24 | Sicherheitsmann | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P25 | Zappmann | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P26 | Zappmann 2 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P27 | Zappmann 3 | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P28 | Junger Zappmann | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-P29 | Wettkandidat | Posenbogen | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B01 | Flimmer: Flackern | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B02 | Flimmer: Aus dem Rauschen ploppen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B03 | Flimmer: Kichern | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B04 | Gepard: Sprinten und umfallen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B05 | Hyäne: Lachen, Krone fällt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B06 | Hyäne: Lachend abgeführt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B07 | Löwe: Schmollen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B08 | Löwe: Sprung und Krone | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B09 | Geier: Eincremen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B10 | Nashorn: Schnarchen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B11 | Flamingo: Tuscheln | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B12 | Zombies: Aufstehen aus dem Grab | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B13 | Geister: Vorbeischweben | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B14 | Geister: Erschrecken und fliehen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B15 | Pixel: Sternchen nach dem Amboss | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-P01 | Max Fernbedienung | Posenbogen | welt4/posen/W4-P01_max_fernbedienung.png | max: fernbedienung_druecken, fernbedienung_schuetteln, erstarren, suchlauf | eingebaut auf Zweig (PR #60) | – |
+| W4-P02 | Max Lichtröhre | Posenbogen | welt4/posen/W4-P02_max_lichtroehre.png | max: lichtroehre_schwingen, lichtroehre_heben, haende_ansehen | eingebaut auf Zweig (PR #60) | – |
+| W4-P03 | Max Fabrik | Posenbogen | welt4/posen/W4-P03_max_fabrik.png (Streifen q03, Pose 4 aus q03g) | Einzelposen max_posen/fabrik_1 bis 4 (`max_posen_w4.py`) | eingebaut auf Zweig (PR #60) | Rückspulen-Einzelbilder R10c, keine Bewegung |
+| W4-P04 | Käsemann | Posenbogen | welt4/posen/W4-P04_kaesemann.png | max_kaesemann: heldenpose, voran, maske_ab | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | Variante `max_kaesemann` ab FABR_PIX_0290; heldenpose FABR_MAX_0340 und WERB_MAX_0370, voran WERB_MAX_0190, maske_ab FERN_MAX_0280. Bogen hat Pose, voran, Cape, Maske ab; kein eigenes Reden oder Werfen |
+| W4-P05 | Pixel Welt 4 | Posenbogen | welt4/posen/W4-P05_pixel_welt4.png (freigestellt als W4-P05a/b, Halsband rot über `pixel_halsband.py`) | pixel: kerzengerade, drehbuch_stibitzen, heldenpose, hoodie_ziehen | eingebaut auf Zweig (PR #60) | – |
+| W4-P06 | Gerd Glück | Posenbogen | welt4/posen/W4-P06_gerd_glueck.png, welt4/posen/W4-P06_gerd_glueck_zw.png | gerd_glueck: reden_arme, rad_drehen, blister, preisschild | eingebaut auf Zweig (PR #60) | – |
+| W4-P07 | Gerd Glück 2 | Posenbogen | welt4/posen/W4-P07_gerd_glueck_2.png, welt4/posen/W4-P07_gerd_glueck_2_zw.png | gerd_glueck: winken, laecheln_einfrieren, eigenwerbung, praesentieren | eingebaut auf Zweig (PR #60) | – |
+| W4-P08 | Trödel-Experte | Posenbogen | welt4/posen/W4-P08_troedel_experte.png | troedel_experte: schaetzen | eingebaut auf Zweig (PR #60) | – |
+| W4-P09 | Sitcom-Vater | Posenbogen | welt4/posen/W4-P09_sitcom_vater.png, welt4/posen/W4-P09_sitcom_vater_zw.png | sitcom_vater: dose_umklammern, aufspringen, arme_hoch, dose_streicheln | eingebaut auf Zweig (PR #60) | – |
+| W4-P10 | Sitcom-Vater 2 | Posenbogen | welt4/posen/W4-P10_sitcom_vater_2.png, welt4/posen/W4-P10_sitcom_vater_2_zw.png | – (Streifen q10 und z10 gebaut) | nicht verwendet | Vater-Gesten kommen alle aus W4-P09; der Bogen ist Reserve |
+| W4-P11 | Sitcom-Mutter | Posenbogen | welt4/posen/W4-P11_sitcom_mutter.png, welt4/posen/W4-P11_sitcom_mutter_zw.png | sitcom_mutter: reden_huefte, augen_verdrehen, lachen | eingebaut auf Zweig (PR #60) | – |
+| W4-P12 | Sitcom-Sohn | Posenbogen | welt4/posen/W4-P12_sitcom_sohn.png, welt4/posen/W4-P12_sitcom_sohn_zw.png | sitcom_sohn: zeigen, arme_verschraenken, schulterzucken | eingebaut auf Zweig (PR #60) | – |
+| W4-P13 | Kommissar | Posenbogen | welt4/posen/W4-P13_kommissar.png, welt4/posen/W4-P13_kommissar_zw.png | kommissar: reden_finger, seufzen, umsehen, notieren, notizbuch_zu, taste_geben | eingebaut auf Zweig (PR #60) | – |
+| W4-P14 | Kommissar 2 | Posenbogen | welt4/posen/W4-P14_kommissar_2.png | kommissar: notizbuch_zu, taste_geben, abfuehren | eingebaut auf Zweig (PR #60) | – |
+| W4-P15 | Erzähler | Posenbogen | welt4/posen/W4-P15_erzaehler.png | erzaehler: fluestern, drehbuch_suchen, drehbuch_zurueck | eingebaut auf Zweig (PR #60) | – |
+| W4-P16 | FBI-Agent | Posenbogen | welt4/posen/W4-P16_fbi_agent.png, welt4/posen/W4-P16_fbi_agent_zw.png | fbi_agent: geraet, lesen, taste_geben, brille | eingebaut auf Zweig (PR #60) | – |
+| W4-P17 | Super-Siegfried | Posenbogen | welt4/posen/W4-P17_super_siegfried.png | super_siegfried: gaehnen, salutieren, zurueckschweben | eingebaut auf Zweig (PR #60) | – |
+| W4-P18 | Fledermann | Posenbogen | welt4/posen/W4-P18_fledermann.png | fledermann_kopfueber: reden_finger, laken_werfen | eingebaut auf Zweig (PR #60) | – |
+| W4-P19 | Wonder-Wilma | Posenbogen | welt4/posen/W4-P19_wonder_wilma.png | wonder_wilma: seil_schwingen, seil_werfen, zeigen, joggen | eingebaut auf Zweig (PR #60) | – |
+| W4-P20 | Dr. Werbepause | Posenbogen | welt4/posen/W4-P20_dr_werbepause.png, welt4/posen/W4-P20_dr_werbepause_zw.png | dr_werbepause: megafon, handy_nehmen, sprung, aufkleber_polieren | eingebaut auf Zweig (PR #60) | – |
+| W4-P21 | Dr. Werbepause 2 | Posenbogen | welt4/posen/W4-P21_dr_werbepause_2.png | dr_werbepause: ausrutschen, gestank_flucht, amboss | eingebaut auf Zweig (PR #60) | – |
+| W4-P22 | Fabrikarbeiter | Posenbogen | welt4/posen/W4-P22_fabrikarbeiter.png | fabrikarbeiter: hebel | eingebaut auf Zweig (PR #60) | – |
+| W4-P23 | Empfangsdame | Posenbogen | welt4/posen/W4-P23_empfangsdame.png | empfangsdame: kaugummi | eingebaut auf Zweig (PR #60) | – |
+| W4-P24 | Sicherheitsmann | Posenbogen | welt4/posen/W4-P24_sicherheitsmann.png | sicherheitsmann: seitschritt | eingebaut auf Zweig (PR #60) | – |
+| W4-P25 | Zappmann | Posenbogen | welt4/posen/W4-P25_zappmann.png | zappmann: arme_ausbreiten, sofa_klopfen, publikum, monitorwand | eingebaut auf Zweig (PR #60) | – |
+| W4-P26 | Zappmann 2 | Posenbogen | welt4/posen/W4-P26a_zappmann_2_ohne_sofa.png, welt4/posen/W4-P26b_zappmann_2_ohne_sofa.png | zappmann: starren, halb_aufstehen, hinsetzen, gesicht_haende, fernbedienung, sitzen | eingebaut auf Zweig (PR #60) | – |
+| W4-P27 | Zappmann 3 | Posenbogen | welt4/posen/W4-P27_zappmann_3_ohne_sofa.png | zappmann: fernbedienung, aufstehen, hinsetzen | eingebaut auf Zweig (PR #60) | – |
+| W4-P28 | Junger Zappmann | Posenbogen | welt4/posen/W4-P28_junger_zappmann.png | junger_zappmann: puppenspiel | eingebaut auf Zweig (PR #60) | – |
+| W4-P29 | Wettkandidat | Posenbogen | welt4/posen/W4-P29_wettkandidat.png | wettkandidat: buntstift | eingebaut auf Zweig (PR #60) | – |
+| W4-B01 | Flimmer: Flackern | Bewegung | welt4/effekte/W4-B01-B03_flimmer.png (Reihe 1) | flimmer: flackern (Schleife, Ruhe) | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | läuft als Ruhe-Schleife im Testbild |
+| W4-B02 | Flimmer: Aus dem Rauschen ploppen | Bewegung | welt4/effekte/W4-B01-B03_flimmer.png (Reihe 2) | flimmer: ploppen, ploppen_weg (rückwärts) | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | einmal bei der Ankunft vor TEST_FLI_0060 (Schalter W4_FLIMMER_DA), rückwärts nach TEST_PIX_0370 |
+| W4-B03 | Flimmer: Kichern | Bewegung | welt4/effekte/W4-B01-B03_flimmer.png (Reihe 3) | flimmer: kichern | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | TEST_FLI_0120 |
+| W4-B04 | Gepard: Sprinten und umfallen | Bewegung | welt4/meshy/gepard/gemalt/ (Lauf), welt4/posen/W4-T09_gepard_hinlegen.png | gepard: rennen, hinlegen; Liegen als gepard_liegt | eingebaut auf Zweig (PR #60) | intern W4-T09 (Hinlegen) |
+| W4-B05 | Hyäne: Lachen, Krone fällt | Bewegung | welt4/posen/W4-T06_hyaene.png (Krone silbern) | hyaene: lachen | eingebaut auf Zweig (PR #60) | intern W4-T06; Krone fällt im Bogen |
+| W4-B06 | Hyäne: Lachend abgeführt | Bewegung | welt4/meshy/hyaene/gemalt/ | hyaene: walk (lachend, Tränen) | eingebaut auf Zweig (PR #60) | Lauf aus Meshy-Clip, Gemini nachgemalt |
+| W4-B07 | Löwe: Schmollen | Bewegung | welt4/posen/W4-T04_loewe.png | loewe: schnauben, augen_rollen | eingebaut auf Zweig (PR #60) | intern W4-T04 |
+| W4-B08 | Löwe: Sprung und Krone | Bewegung | welt4/posen/W4-T07_loewe_sprung.png (Krone silbern) | loewe: sprung_krone | eingebaut auf Zweig (PR #60) | intern W4-T07 |
+| W4-B09 | Geier: Eincremen | Bewegung | welt4/posen/W4-T03_geier.png | geier: eincremen | eingebaut auf Zweig (PR #60) | intern W4-T03 |
+| W4-B10 | Nashorn: Schnarchen | Bewegung | welt4/posen/W4-T01_nashorn.png | nashorn: schnarchen (Ruhe) | eingebaut auf Zweig (PR #60) | intern W4-T01 |
+| W4-B11 | Flamingo: Tuscheln | Bewegung | welt4/posen/W4-T02_flamingo.png | flamingos: tuscheln (Gruppe über flamingo_gruppe.py) | eingebaut auf Zweig (PR #60) | intern W4-T02 |
+| W4-B12 | Zombies: Aufstehen aus dem Grab | Bewegung | welt4/posen/W4-T08_zombie_grab.png | zombie: ins_grab, aufstehen | eingebaut auf Zweig (PR #60) | intern W4-T08 |
+| W4-B13 | Geister: Vorbeischweben | Bewegung | kein Bild: Tween in welt_4.gd (`_geist_schweben`) | Geist-Sprite schwebt auf vier Punkten, je 1,3 s, Sinus | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | schwebt sanft auf der Stelle (±3 px hoch, ±5 px seitlich), kein Vorbeiziehen durch den Raum; sonst neuer Bogen nötig |
+| W4-B14 | Geister: Erschrecken und fliehen | Bewegung | welt4/posen/W4-T05_geist.png (auch gespiegelt) | geist: erschrecken, fliehen, flucht | eingebaut auf Zweig (PR #60) | intern W4-T05 |
+| W4-B15 | Pixel: Sternchen nach dem Amboss | Bewegung | welt4/effekte/W4-B15_pixel_sternchen.png, nur die Sterne (`sternchen_frei.py`) | Effekt w4_sternchen, 16 Bilder (`ambiente.yaml`) | eingebaut auf Zweig claude/project-thread-slmu00 (enthält PR #60) | über Pixel bei KAPI_MAX_0060 und KAPI_PIX_0070 (nach dem Amboss); der Kater im Bogen passt nicht zu Pixels Sprite, deshalb nur die Sterne, Pixel selbst wackelt nicht |
 | W4-B16 | Glücksrad: Rad dreht | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Rad aus dem Hintergrund dreht, solange Gerd redet (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | – | nicht eingebaut | Bilder des Bogens unterschiedlich groß, das Podest springt; bleibt gemalt, bis Aseprite-Durchgang |
 | W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |

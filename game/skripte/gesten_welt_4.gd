@@ -73,6 +73,13 @@ const ZEILE := {
 	"W4_FRIE_PIX_0220": ["ZOM", "aufstehen", "mit"],              # Pfoten vors Maul, platzt, rollt auf den Rücken, Krone fällt
 	# Spukhaus-Halle (Rätsel 8)
 	# Spukhaus-Keller: Geister
+	# Flimmer (W4-B01 bis B03): ploppt bei W4_TEST_FLI_0060 aus dem Rauschen (welt_4.gd, _flimmer_ploppt), flackert in Ruhe
+	"W4_TEST_FLI_0120": ["FLI", "kichern", "mit"],             # kichert, flackert
+	# Käsemann (Bogen W4-P04 auf max_kaesemann)
+	"W4_FABR_MAX_0340": ["MAX", "heldenpose", "mit"],          # „Ich bin Käsemann“
+	"W4_WERB_MAX_0190": ["MAX", "voran", "mit"],               # „Ich werfe.“
+	"W4_WERB_MAX_0370": ["MAX", "heldenpose", "mit"],          # die Helden gewinnen
+	"W4_FERN_MAX_0280": ["MAX", "maske_ab", "bleibt"],         # Maske hoch, Umhang auf, dann Kanalwechsel
 	"W4_KELL_GST_0020": ["GST", "erschrecken", "mit"],         # einer erschrickt vor Max
 	"W4_KELL_GST_0290": ["GST", "fliehen", "mit"],             # fliehen in Panik
 	"W4_HALL_AGE_0330": ["AGE", "geraet", "mit"],              # richtet das Gerät auf Max
@@ -118,6 +125,7 @@ const RUHE := {
 	"junger_zappmann": [{geste = "puppenspiel", raum = "zappmanns_studio"}],   # Archivband
 	"wettkandidat": [{geste = "buntstift", raum = "zappmanns_studio"}],
 	"nashorn": [{geste = "schnarchen", raum = "savanne"}],              # schläft (W4_SAV_NAS_0400)
+	"flimmer": [{geste = "flackern"}],                                  # W4-B01: Rauschen flackert, blinzelt
 }
 
 const WARTEN := {
