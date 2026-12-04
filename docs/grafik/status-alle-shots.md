@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 56 | 4 | 0 | 0 | 7 | 67 |
+| Prolog und Finale (PF) | 57 | 4 | 0 | 0 | 6 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
 | Welt 4 (W4) | 87 | 2 | 0 | 1 | 48 | 138 |
-| **gesamt** | **501** | **9** | **0** | **1** | **56** | **567** |
+| **gesamt** | **502** | **9** | **0** | **1** | **55** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -77,7 +77,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G03 | Deko Opas Haus (3×4) | Gegenstände | – | – | abgedeckt durch andere Grafik (ins Dachboden-Bild gemalt) |  |
 | PF-G04 | Zapp-O-Mat 3000 | Gegenstände | – | – | eingebaut, in main |  |
 | PF-G05 | Einsaug-Effekt | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | Sog am Zapp-O-Mat beim Ende des Prologs (spiel.gd `prolog_beenden`) |
-| PF-G06 | Werkbank-Ablage | Gegenstände | quellen_031220/finale/PF-G06_werkbank_ablage.png | – | nicht eingebaut | Mitbringsel liegt beim Abgeben als Inventarbild auf der Werkbank; dauerhafte kleine Sprites (Karton, Sack, Zelle, 10 bis 16 px) im Aseprite-Durchgang, weil der Bogen verkleinert nur Farbflecken ergibt |
+| PF-G06 | Werkbank-Ablage | Gegenstände | quellen_031220/finale/PF-G06_werkbank_ablage.png (Vorlage) | ja: props/werkbank_drachenei.png, werkbank_goldener_sack.png, werkbank_energiezelle.png | eingebaut (PR #55) | Aseprite-Durchgang 4.12.: kleine Sprites aus den Inventarbildern (tools/nacharbeit/werkbank_ablage.py); was abgegeben ist, liegt in jedem späteren Zwischenspiel auf der Werkbank (room_dachboden.gd `_werkbank_ablage`) |
 | PF-G07 | Kalenderkreis | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | direkt in die Lichtfassungen gemalt (tools/grafik_finale/kalender.py): ab ZS2 doppelt, ab ZS3 mit Ausrufezeichen; Gemini-Bogen passte nicht zum gemalten Kalender |
 | PF-G08 | Dachlampe | Gegenstände | – | – | abgedeckt durch andere Grafik (Lampe per tools/stimmung.py --lampe) |  |
 | PF-G09 | Fundkiste | Gegenstände | quellen_031220/finale/PF-G09_fundkiste.png | – | abgedeckt durch andere Grafik (Kiste voll ins Bild gemalt, Reste liegen obenauf als Inventarbilder, room_dachboden.gd `_fundkiste_obenauf`) |  |

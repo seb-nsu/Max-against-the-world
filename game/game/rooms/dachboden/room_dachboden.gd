@@ -164,6 +164,7 @@ func _zustand_anwenden() -> void:
 	if is_instance_valid(fundkiste):
 		fundkiste.visible = zwischenspiel() > 0 or Zustand.ist("FINALE")  # Opas Archiv gibt es erst ab der ersten Rückkehr
 	_fundkiste_obenauf()
+	_werkbank_ablage()
 	var lampe := get_hotspot("Lampe")
 	if is_instance_valid(lampe):
 		lampe.visible = zwischenspiel() >= 3 or Zustand.ist("FINALE")  # Opa knipst sie in Zwischenspiel 3 an
@@ -931,6 +932,34 @@ func _reste_in_die_fundkiste() -> void:
 	oben = (reste + oben).slice(0, 3)
 	Zustand.setze_wert("FUNDKISTE_OBENAUF", oben)
 	_fundkiste_obenauf()
+
+
+## PF-G06: Was Max aus den Welten mitgebracht hat, bleibt auf der Werkbank liegen und ist in jedem späteren
+## Zwischenspiel zu sehen (kleine Sprites aus tools/nacharbeit/werkbank_ablage.py). Das Mitbringsel der laufenden
+## Übergabe zeigt bis zum nächsten Betreten des Raums das große Bild (_mitbringsel_bild), nicht doppelt.
+const ABLAGE_PLAETZE := {1: Vector2(90, 190), 2: Vector2(103, 190), 3: Vector2(133, 190)}
+
+
+func _werkbank_ablage() -> void:
+	var alt := get_node_or_null("WerkbankAblage")
+	if alt:
+		alt.free()
+	var nr_jetzt := zwischenspiel()
+	if nr_jetzt == 0:
+		return
+	var knoten := Node2D.new()
+	knoten.name = "WerkbankAblage"
+	add_child(knoten)
+	for nr in ABLAGE_PLAETZE:
+		if nr > nr_jetzt or not angekommen(nr) or (nr == nr_jetzt and is_instance_valid(_mitbringsel_bild)):
+			continue
+		var bild := Sprite2D.new()
+		bild.texture = load("res://grafik/props/werkbank_%s.png" % MITBRINGSEL[nr])
+		bild.centered = true
+		bild.offset = Vector2(0, -bild.texture.get_height() / 2.0)
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.position = ABLAGE_PLAETZE[nr]
+		knoten.add_child(bild)
 
 
 ## Gehe-Punkt der Fundkiste (tools/layout/prolog.yaml, dachboden.hotspots.fundkiste)
