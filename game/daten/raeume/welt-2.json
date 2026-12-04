@@ -708,6 +708,19 @@
       126
      ],
      "fps": 9
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/figuren/faecherwedler_gelb.png",
+     "bilder": 8,
+     "nur": 4,
+     "fps": 3,
+     "pos": [
+      842,
+      284
+     ],
+     "skala": 0.87,
+     "figur": true
     }
    ],
    "figuren": [
@@ -1713,6 +1726,10 @@
      "pos": [
       560,
       240
+     ],
+     "gehe": [
+      424,
+      282
      ]
     }
    ],
@@ -2013,7 +2030,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png",
    "farbe": "#8fae7a",
    "laufbereich": [
     [
@@ -2955,7 +2972,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v02.png",
    "farbe": "#a89a7c",
    "laufbereich": [
     [
@@ -3840,7 +3857,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png",
    "farbe": "#6f98b0",
    "laufbereich": [
     [

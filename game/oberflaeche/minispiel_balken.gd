@@ -74,12 +74,45 @@ func runde() -> String:
 			"ab":
 				return "ab"
 			"fertig":
-				return "fertig" if balken.fertig() else "falsch"
+				if balken.fertig():
+					await _glitzern()
+					return "fertig"
+				return "falsch"
 			"tausch":
 				balken.tauschen(int(z[1]), int(z[2]))
 				Klang.geraeusch("ui_klick")
 				_auffrischen()
+				_einrasten(int(z[1]))
+				_einrasten(int(z[2]))
 	return "ab"
+
+
+## W4-B49: ein getauschter Balken rutscht mit kleinem Federn an seinen Platz.
+func _einrasten(i: int) -> void:
+	var k := knoepfe[i]
+	var ziel := BALKEN_POS + Vector2(i * (BALKEN_GROESSE.x + ABSTAND), 0)
+	k.position = ziel + Vector2(0, -10)
+	var t := k.create_tween()
+	t.tween_property(k, "position", ziel, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Alle Balken richtig: Funken laufen von links nach rechts an den Kanten entlang.
+func _glitzern() -> void:
+	for i in knoepfe.size():
+		var k := knoepfe[i]
+		for j in 4:
+			var f := ColorRect.new()
+			f.color = Color(1, 1, 0.8)
+			f.size = Vector2(2, 2)
+			f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			f.position = k.position + Vector2([0.0, BALKEN_GROESSE.x - 2.0][j % 2], randf_range(0, BALKEN_GROESSE.y))
+			_fenster.add_child(f)
+			var t := f.create_tween()
+			t.tween_property(f, "scale", Vector2(2, 2), 0.15)
+			t.parallel().tween_property(f, "modulate:a", 0.0, 0.35)
+			t.tween_callback(f.queue_free)
+		await get_tree().create_timer(0.06).timeout
+	await get_tree().create_timer(0.3).timeout
 
 
 func _geklickt(i: int) -> void:

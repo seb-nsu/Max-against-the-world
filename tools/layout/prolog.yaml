@@ -18,6 +18,14 @@ wohnzimmer:
   # Koordinaten aus dem Bild; übernommen mit --cq-layout=wohnzimmer. Hinter dem Couchtisch und hinter
   # dem Sofa ist kein Laufbereich (beide gehören zum Bild).
   hintergrund: res://grafik/hintergruende/w0_bg_wohnzimmer_v03.png
+  hintergrund_nach:                # Finale ab der Heimkehr (PF, Gemini aus dem Grundbild, gemeinsame Palette)
+    FI_HEIMKEHR: res://grafik/hintergruende/w0_bg_wohnzimmer_abend_v01.png        # Abend, Lampe an
+    F1d: res://grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png      # Kuchen, Girlande, Geschenke gemalt
+  licht_nach:
+    FI_HEIMKEHR: "#bdb0b4"
+  effekte:                         # Finale, Geburtstag: Kerzen flackern bis Oma anschneidet (PF-B20), dann der angeschnittene Kuchen (PF-G14)
+    - {art: bild, bild: res://grafik/ambiente/finale_kerzen.png, bilder: 3, pos: [304, 220], fps: 7, wenn: F1d, sonst: FI_KUCHEN_AN}
+    - {art: bild, bild: res://grafik/ambiente/finale_kuchen_angeschnitten.png, bilder: 1, pos: [305, 253], wenn: FI_KUCHEN_AN}
   tiefe: 0.85
   laufbereich: [[0, 357], [0, 320], [400, 314], [410, 284], [550, 282], [560, 300], [635, 300], [635, 357]]
   marker:
@@ -33,9 +41,9 @@ wohnzimmer:
     stehlampe: {rect: [177, 95, 48, 105], gehe: [200, 322]}
     zeitung: {rect: [270, 220, 75, 28], gehe: [310, 318]}
     # Finale (skripte/finale.gd): nur im Finale sichtbar; versteckt = nicht ins Platzhalterbild malen (verriete den Kuchen)
-    kuchen: {rect: [318, 192, 43, 40], gehe: [340, 318], name: Kuchen, versteckt: true}
-    girlande: {rect: [133, 11, 373, 27], gehe: [320, 320], name: Girlande, versteckt: true}
-    geschenke: {rect: [395, 268, 35, 29], gehe: [420, 300], name: Geschenke, versteckt: true}
+    kuchen: {rect: [280, 212, 46, 42], gehe: [310, 318], name: Kuchen, versteckt: true}   # im Geburtstagsbild gemalt
+    girlande: {rect: [25, 8, 480, 70], gehe: [320, 320], name: Girlande, versteckt: true}
+    geschenke: {rect: [322, 200, 48, 36], gehe: [350, 318], name: Geschenke, versteckt: true}
   props:
     teetasse: {rect: [300, 227, 18, 13], gehe: [310, 318]}   # Opas Teetasse auf dem Couchtisch, zum Mitnehmen
   ausgaenge:
@@ -47,6 +55,10 @@ treppenhaus:
   # aus dem Bild; übernommen mit --cq-layout=treppenhaus. Laufbereich: Flur vorne plus schmales Band
   # über die Stufen nach oben rechts.
   hintergrund: res://grafik/hintergruende/w0_bg_treppenhaus_v02.png
+  hintergrund_nach:
+    FI_HEIMKEHR: res://grafik/hintergruende/w0_bg_treppenhaus_abend_v01.png       # später Abend, Lampe an
+  licht_nach:
+    FI_HEIMKEHR: "#b3b8d6"
   tiefe: 0.85
   # Die Treppe liegt an der Rückwand: oberhalb der Flur-Hinterkante (y 282) bleibt die Größe bei 85 Prozent,
   # sonst schrumpfte Max beim Hochsteigen (Aseprite-Durchgang, 14. November 2026)
@@ -81,6 +93,13 @@ dachboden:
   # Echter Hintergrund (12. November 2026, Neufassung, Stilanker für alle Räume, 32 eigene Farben).
   # Koordinaten aus dem Bild genommen; übernommen mit --cq-layout=dachboden (game/README.md).
   hintergrund: res://grafik/hintergruende/w0_bg_dachboden_v03.png
+  effekte:                         # Finale (PF-B18, PF-B19, tools/grafik_finale/effekte.py)
+    - {art: bild, bild: res://grafik/ambiente/finale_glimmen.png, bilder: 4, pos: [486, 257], fps: 4, wenn: FI_HEIMKEHR, sonst: "FI_ZELLE_IM_MAUL|F1c"}   # Zündkapsel glimmt unter dem Ohrensessel
+    - {art: bild, bild: res://grafik/ambiente/finale_lukenlampe.png, bilder: 2, pos: [507, 290], fps: 2, wenn: FI_HEIMKEHR, sonst: F1d}   # PF-G11: Lampe am Lukenriegel blinkt, bis die Maschine steht
+    - {art: bild, bild: res://grafik/ambiente/finale_dampf.png, bilder: 4, pos: [366, 72], fps: 5, wenn: FI_HEIMKEHR, sonst: F1d}   # PF-B09: Dampf aus dem Schlot, solange die Maschine läuft (effekte.py dampf)
+    - {art: bild, bild: res://grafik/ambiente/finale_loeffel_tuer.png, pos: [324, 243], wenn: F1b, sonst: "W3_FREUND_0815|F1d"}   # PF-G13: Kochlöffel klemmt im Spalt der Ofentür (tools/grafik_finale/loeffel.py)
+    - {art: bild, bild: res://grafik/ambiente/finale_loeffel_boden.png, pos: [340, 279], wenn: F1d, sonst: W3_FREUND_0815}   # PF-G13: fällt bei der Auflösung heraus und klebt am Boden (FI_AUFL_NAR_0030)
+    - {art: bild, bild: res://grafik/ambiente/finale_kuchenduft.png, bilder: 6, pos: [370, 236], fps: 6, wenn: F1d}   # Kuchenduft aus der offenen Ofentür
   tiefe: 0.85
   # Aussparung 218–302 × 262–284: dort liegt Pixel, Max geht rechts um ihn herum
   laufbereich: [[160, 357], [160, 290], [218, 284], [300, 284], [302, 262], [250, 262], [245, 252], [262, 246], [455, 246], [460, 255], [520, 258], [525, 280], [600, 285], [635, 290], [635, 357]]
@@ -114,11 +133,12 @@ dachboden:
     opas_staubsauger_prototyp: {rect: [520, 160, 58, 115], gehe: [545, 285]}
     fundkiste: {rect: [152, 207, 70, 48], gehe: [255, 258], name: Fundkiste}   # erst ab Zwischenspiel 1 sichtbar
     # Finale (skripte/finale.gd): Opas Maschine an der Stelle des Zapp-O-Mat, nur im Finale sichtbar
-    maschine: {rect: [325, 104, 80, 120], gehe: [365, 243], name: Maschine, skizze: spaeter}
-    ofentuer: {rect: [341, 176, 44, 40], gehe: [363, 243], name: Ofentür, skizze: spaeter}
-    druckmesser: {rect: [301, 128, 21, 21], gehe: [333, 243], name: Druckmesser, skizze: spaeter}
-    fassungen: {rect: [325, 83, 80, 19], gehe: [365, 243], name: Fassungen, skizze: spaeter}
-    empfaenger: {rect: [349, 59, 40, 21], gehe: [368, 243], name: Empfänger, skizze: spaeter}
+    # Rechtecke aus w0_bg_dachboden_finale_v01.png (Maschine im Hintergrund gemalt)
+    maschine: {rect: [295, 60, 150, 205], gehe: [365, 270], name: Maschine}
+    ofentuer: {rect: [318, 205, 92, 55], gehe: [363, 270], name: Ofentür}
+    druckmesser: {rect: [374, 117, 26, 26], gehe: [385, 270], name: Druckmesser}
+    fassungen: {rect: [322, 146, 88, 36], gehe: [365, 270], name: Fassungen}
+    empfaenger: {rect: [378, 46, 44, 36], gehe: [400, 270], name: Empfänger}
     lampe: {rect: [300, 30, 52, 33], gehe: [326, 245], name: Lampe}   # Opas Arbeitslampe, ab Zwischenspiel 3 an
   ausgaenge:
     treppenhaus: {rect: [442, 280, 173, 50], gehe: [527, 307], name: Bodenluke, id: bodenluke}

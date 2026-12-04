@@ -44,7 +44,7 @@
    ]
   },
   "talk": {
-   "von": 36,
+   "von": 26,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -78,7 +78,7 @@
    "schleife": true
   },
   "reden_pose": {
-   "von": 26,
+   "von": 36,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -104,6 +104,27 @@
     5,
     5,
     5
+   ]
+  },
+  "stab_fangen": {
+   "von": 42,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
    ]
   }
  }

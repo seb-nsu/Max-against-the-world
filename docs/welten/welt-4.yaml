@@ -446,6 +446,11 @@ gegenstaende:
     reist_mit: true
     nahansicht: false
 
+nahansichten:                  # Nahansichten, die kein Gegenstand sind (W4-N02; die Pausentafel W4-N03 ist eine Einblendung und zählt nicht)
+  - id: messingschild
+    name: Messingschild
+    raum: empfang
+
 raetsel:
   - id: R1
     name: Raus aus dem Testbild

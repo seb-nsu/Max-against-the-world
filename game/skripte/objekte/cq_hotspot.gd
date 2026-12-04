@@ -49,7 +49,12 @@ func on_click() -> void:
 
 func on_right_click() -> void:
 	Telemetrie.aktion_beginnen(objekt_id(), "ansehen")
+	var bild: Array = room.senderbild_beim_ansehen(objekt_id()) if room is CQRaum else []
+	if not bild.is_empty():
+		Spiel.senderbild(bild)
 	await super()
+	if not bild.is_empty():
+		Spiel.senderbild_weg()
 	Telemetrie.aktion_beenden()
 
 

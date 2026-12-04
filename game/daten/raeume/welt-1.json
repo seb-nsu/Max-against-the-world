@@ -155,6 +155,10 @@
      1180,
      300
     ],
+    "xxl": [
+     45,
+     298
+    ],
     "lieferung": [
      1040,
      290
@@ -1191,6 +1195,28 @@
       142
      ],
      "fps": 6
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_kerze_halter.png",
+     "bilder": 1,
+     "pos": [
+      147,
+      192
+     ],
+     "fps": 1,
+     "baseline": 246
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/kerze.png",
+     "bilder": 6,
+     "pos": [
+      147,
+      179
+     ],
+     "fps": 8,
+     "baseline": 247
     }
    ],
    "figuren": [
@@ -3782,6 +3808,10 @@
      110,
      196
     ],
+    "xxl": [
+     592,
+     207
+    ],
     "bruecke_mitte": [
      290,
      178
@@ -4396,6 +4426,17 @@
       1,
       4
      ]
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_schwan_ringe.png",
+     "bilder": 4,
+     "pos": [
+      532,
+      284
+     ],
+     "fps": 3,
+     "z": -1
     }
    ],
    "figuren": [
@@ -7085,6 +7126,22 @@
      "pause": [
       1,
       4
+     ]
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_smaugi_atem.png",
+     "bilder": 4,
+     "pos": [
+      280,
+      166
+     ],
+     "fps": 4,
+     "z": 1,
+     "ablauf": "einmalig",
+     "pause": [
+      2,
+      5
      ]
     }
    ],

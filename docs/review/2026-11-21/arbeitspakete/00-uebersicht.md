@@ -17,9 +17,13 @@ Grundlage ist der [Bericht](../bericht.md) (gemergt mit PR #50, Commit `c741a512
 
 ## Reihenfolge
 
+**Stand 4.12.:** PR #55 (Prio-1-Zweig) ist offen und noch nicht gemergt. Aus dem Review bleiben offen: die PC-Reste von AP-02 und AP-06 bis AP-14 (`pc-arbeitsliste.md`), der Klick-Durchspieltest (AP-24, eigener Thread nach dem Merge; den Anstoß gibt der Posenbögen-Thread als letzten Schritt, Übergabe-Notizen in `docs/offene-punkte.md`) mit den drei übergebenen Funden R5-W1-44, R5-W2-18 und R5-W2-33 (d), und bei Sebastian AP-00 (Sicherung), AP-25 (Zweige löschen) und W3-14 (Kontostand AI Studio). Die Aussage vom 3.12. nachmittags („Aus dem Review bleibt sonst nichts offen“) galt nur für Code und Texte.
+
 **Stand 3.12. nachmittags:** PR #54 und PR #57 (AP-15 bis AP-25 mit allen Entscheidungen 1 bis 191) sind gemergt, PR #58 (Reste der Welt-3-Liste vom 20.11., Entscheidungen 192 bis 194: lange Zeilen geteilt, Licht je Raum) folgt. Offene Grafik-, Posen- und Meshy-Arbeiten liegen im Prio-1-Thread, alles, was sich nur beim Durchspielen prüfen lässt, im Klick-Durchspieltest. Aus dem Review bleibt sonst nichts offen.
 
 **Stand 3.12. früh:** PR #52 (Prio 1 und erste Teile von Prio 2) und PR #48 (Welt 4) sind gemergt, PR #54 (restliche Software- und Grafikteile aus AP-15 bis AP-25, ohne Texte) ist offen. Was noch fehlt, hängt fast überall an Texten, Bildern, Meshy-Läufen am PC oder einer Entscheidung von Sebastian; der Status je Paket nennt es.
+
+**Stand 3.12.:** Die PC-gebundenen Reste von AP-00 bis AP-14 stehen in [pc-arbeitsliste.md](pc-arbeitsliste.md) und werden beim nächsten PC-Lauf zuerst abgearbeitet.
 
 **Stand 2.12.:** Sebastian hat entschieden, dass ein Thread („Prio-1-Animationen und Grafik umsetzen“) alle Prio-1-Pakete AP-00 bis AP-14 nacheinander umsetzt. Welt-4-Bilder und der Vierbeiner-Weg über den Gepard bleiben im Welt-4-Thread (PR #48). Die Stränge unten geben weiter die Reihenfolge vor.
 
@@ -53,16 +57,16 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-02](AP-02-reden-mund.md) | Reden: Mund statt Posenwechsel, Mund nach der Aufnahme | 1 | 7 | 0 | 0 € | Teil erledigt (PR #52 gemergt); Rest wartet auf den Aseprite-Durchgang: 14 Münder, Feinschliff, Gollo, Stufe 1 mit der Vertonung |
 | [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | erledigt (PR #52 gemergt) |
 | [AP-04](AP-04-figurenposition-abgleichen.md) | Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete) | 1 (klein, vor AP-09 bis AP-12) | 9 | **2** | 0 € | erledigt (PR #52 gemergt) |
-| [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | Teil erledigt (PR #52 gemergt); Rest offen: XXL-Ziege, Kern, Verhör/Anklage aus der Ferne, Gehe-Punkte im Layout |
-| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | offen; wartet auf Meshy-Läufe über Sebastians PC |
-| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | Teil erledigt (PR #52 gemergt); Rest wartet auf Meshy-Clips und Lauf-Rig am PC |
-| [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | offen; wartet auf Bilder oder Meshy (Kosten) |
-| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder: Werbeblock, Pixel niest, Hinknien/Fressen (AP-06/07) |
-| [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder und Gänge (Zauberstab, Auftritte, Minka) und einen Platz für Toadi |
-| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge: Zeile seit 03.12. da, sichtbares Kriechen fehlt |
-| [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Positionen in der R13-Szene; Abschied kürzen braucht Text |
-| [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | Teil erledigt (2 Punkte, PR #52 gemergt); Rest wartet auf neue Bilder von Sebastian |
-| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, PR #52 gemergt); Rest braucht Texte im Bild und eine Stilentscheidung |
+| [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | Erledigt (PR #52; Teil 4 und 5 in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen, Gesprächsplätze als Layout-Feld `gespraech`) |
+| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | erledigt (PR #55, 4.12.): Pixel aufstehen, hinlegen, aufwachen, schnuppern; Minka-Gang mit allen vier Beinen und Putzen; XXL-Ziege mit gebogenen gezeichneten Beinen; Hofkater Schwanzzucken; Doku R5-EXT-03. Offen bleibt nur der Kandidat Pixel `fressen` (keine Szene verlangt ihn) |
+| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | erledigt (PR #52, PR #55, 4.12.): hinsetzen, diskus, Halbposen, Katapult, Fächerwedler (alte drei Posen nach Sebastian), Waldemar, Hinknien, Goblin-Pickel, Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma, Mutter, Modell 08/15. Leonidas tritt rückwärts aus der Wurfbahn (pc-arbeitsliste Zeile 24), Haltungsvorlagen für die Welt-4-Posenbögen unter `docs/grafik/skizzen/welt-4/haltungen/` (Zeile 21; die Reserve aus Zeile 22 war nicht nötig) |
+| [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | Teil erledigt (PR #55: Landung mit Pixel auf dem Kopf, Kaugummiblase, Dampfseufzer, Smaugis Rauchringe, Schwan, Fußbad, Gollos Ring); Rest am PC (pc-arbeitsliste.md, Zeilen 11 bis 13) |
+| [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | Teil erledigt (Teil 1 und 2 in PR #52; Werbeblock und Pixel niest in PR #55); Rest: Hinknien und Fressen über AP-06/07 (PC) |
+| [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | Teil erledigt (Teil 1 bis 3, Toadi im Luftschloss; Zeldinas Stab fliegt zu ihr in PR #55); Rest am PC: Gänge für Auftritte (R5-AN-10), Minka (AP-06) |
+| [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1 und 2: Abschied, Training, gelber Wedler, Hermes, Schreiber; Sobek kriecht als Gefolge, 3.12.); Rest am PC: Pixels Kletterpartie (W2-P63 ohne Säule neu) |
+| [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
+| [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | Teil erledigt (PR #52; Dorfplatz-Schilder, Kerze und Ring in PR #55); Rest am PC: pc-arbeitsliste.md, Zeilen 17 und 18 |
+| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen; Malstil Welt 2 in PR #55); erledigt: Nahansichten-Schrift auf Nunito ExtraBold, alle Nahansichten DE und EN neu, englisches Zeugnis „Mouldword“ (4.12., PR #55) |
 
 ## Prio 2: alle weiteren Punkte
 
@@ -88,6 +92,8 @@ Bezahlt wird nur in AP-06, AP-07, AP-08, AP-13 und AP-14. Die übrigen Pakete si
 - Menschen-Gesten: 60 bis 150 Credits.
 - Effekte und Grafik: hängt davon ab, wie viel Sebastian im Chat malt.
 - Kann-Kauf für Effekte: höchstens etwa 12 €.
+
+Tatsächlich verbraucht bis 4.12. nachmittags (Prio 1): Meshy für AP-06 am 4.12. etwa 78 Credits (Kontostand danach etwa 1.031), Gemini-API AP-07 etwa 0,63 $ von 1 $, AP-08 bis AP-14 etwa 2,17 $ von 9 $, Finale etwa 5,11 $ von 10 $, Welt 4 und Reste etwa 2,52 $ von 7 $. Einzelheiten in `pc-arbeitsliste.md`.
 
 Jeder Thread nennt vor dem ersten Aufruf Stückpreis und Kontostand, holt die Freigabe als wörtlichen Satz und meldet sich bei 70 % der Grenze.
 

@@ -1,0 +1,10 @@
+{"stand": "stand.png", "winkel": "../../clips/casual_walk.json", "zyklus": [19, 52], "bilder": 8,
+ "huefte": [72, 120], "huefte_fern_dx": -6,
+ "ober": {"zeilen": [124, 150], "spalten": [50, 93], "laenge": 30},
+ "unter": {"zeilen": [150, 180], "spalten": [50, 93], "laenge": 30},
+ "schuh": {"zeilen": [180, 199], "spalten": [52, 106], "gelenk": [72, 183]},
+ "rumpf_bis": 124, "zentrieren": "voll", "ausschlag": 0.6, "fuss_faktor": 0.5, "fern_dunkel": 0.65,
+ "rand": 16, "ms": 110,
+ "bein_farben": [[184, 161, 140], [183, 161, 139], [170, 147, 126], [16, 7, 6]],
+ "schuh_farben": [[122, 86, 67], [234, 184, 159], [220, 177, 156], [37, 23, 22], [16, 7, 6]],
+ "umriss": [38, 43, 68], "dicke_ober": 22, "dicke_unter": 19, "dicke_saum": 19}

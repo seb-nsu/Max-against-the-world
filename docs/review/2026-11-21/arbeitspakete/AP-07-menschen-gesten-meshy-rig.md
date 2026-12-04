@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52 gemergt); Rest wartet auf Meshy-Clips und Lauf-Rig am PC |
+| **Status** | erledigt (PR #52, PR #55, 4.12.): hinsetzen, diskus, Halbposen, Katapult, Fächerwedler (alte drei Posen nach Sebastian), Waldemar, Hinknien, Goblin-Pickel, Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma, Mutter, Modell 08/15. Leonidas tritt rückwärts aus der Wurfbahn (pc-arbeitsliste Zeile 24), Haltungsvorlagen für die Welt-4-Posenbögen unter `docs/grafik/skizzen/welt-4/haltungen/` (Zeile 21; die Reserve aus Zeile 22 war nicht nötig) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |

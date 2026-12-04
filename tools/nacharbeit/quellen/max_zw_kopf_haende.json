@@ -1,0 +1,16 @@
+{
+ "bilder": 3,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "max_kopf_haende_halb_v01.png",
+ "bild": [
+  82,
+  189
+ ],
+ "folge": [
+  "R",
+  "1",
+  "2"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}

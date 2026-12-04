@@ -59,7 +59,7 @@ Klickflächen, die zu klein sind, unter der Leiste liegen oder von anderen über
   gesagt; sie bleiben im Text (keine Textänderung in der Nacht), Entfernen gehört in die Textrunde AP-21.
 - **Prüfung aller Welten:** mit AP-24 Teil 1 (WF-11), für Prolog bis Welt 2 und Welt 4 als Hinweis.
 
-Offen: Telefonbuchseite (R5-W3-23, braucht Zeilen); die 24 Flächen, die `pruefen.py --hinweise` unter der
+Damals offen (überholt, gültig ist der Status oben): Telefonbuchseite (R5-W3-23, braucht Zeilen); die 24 Flächen, die `pruefen.py --hinweise` unter der
 Leiste oben meldet, einzeln ansehen.
 
 ## Umsetzung Teil 3 (03.12., Thread „Text- und Entscheidungspunkte durchgehen“)

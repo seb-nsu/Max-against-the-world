@@ -1,0 +1,18 @@
+{
+ "bilder": 5,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "aufwachen_v01_hb.png",
+ "bild": [
+  70,
+  64
+ ],
+ "folge": [
+  "R",
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52 gemergt); Rest offen: XXL-Ziege, Kern, Verhör/Anklage aus der Ferne, Gehe-Punkte im Layout |
+| **Status** | Erledigt (PR #52; Teil 4 vom 3.12. und Teil 5 vom 4.12. in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen, Gesprächsplätze als Layout-Feld `gespraech`) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
@@ -46,6 +46,29 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 | R5-W2-49 | kosmetisch | Bei Verhör und Anklage bleibt Max stehen, wo er gerade ist: Tiro klagt er vom rechten Rand der Agora aus an (Max x 1215, Tiro x 840), die Sphinx vom Eingang (x 50). Bei … | [03-welt-2](../bericht/03-welt-2.md) |
 | R5-W3-12 | kosmetisch | Pixel kippt den Eimer aus 300 px Entfernung: Er bleibt am Schacht stehen (150, 320), der Eimer steht bei x 456–502 und liegt danach um. Ein zweiter Klick auf den … | [04-welt-3](../bericht/04-welt-3.md) |
 | R5-W3-17 | kosmetisch | Im Kern spielt alles vom Eingang aus: Max bleibt bei (120, 316) stehen, während er M.U.T.T.I. (455, 300) die drei Regeln vorhält, die Zelle „fast berührt“ … | [04-welt-3](../bericht/04-welt-3.md) |
+
+## Umsetzung Teil 4 (3.12. Tag, PR folgt)
+
+- **XXL-Ziege (GD-W1-10, Entscheidung Sebastian 3.12.: feste Randplätze, eine Ebene hinter Max):** eigener
+  Platz (Marker `xxl`) an der Hinterkante des Laufbereichs am Bildrand: Brücke rechts hinter dem Weg (592/207),
+  Dorfplatz links (45/298). Max steht davor; Schild, Brücke, Fußbad und der Schmiede-Eingang bleiben frei
+  (`welt_1.gd` `_platz`). Beleg: `prio1/ap05_xxl_ziege_randplaetze.png`.
+- **Kammer 3 (R5-W3-17):** Bernd bekommt einen Gesprächsplatz links vor ihm (`walk_to_point`); Max stellt sich
+  daneben statt hinein. Beleg: `prio1/ap05_kammer3_max_neben_bernd.png`.
+- **Kern, Verhör, Anklage, Übergaben (R5-W3-17, R5-W2-27a, R5-W2-49, R5-W3-03):** seit Teil 1 geht Max vor jeder
+  Regel und jedem Gegenstand auf eine Figur hin; im Kern nachgemessen (Max geht zu M.U.T.T.I. und zur Zelle).
+- **Thronsaal (GD-W2-10):** Sobek sucht als Gefolge einen Platz, an dem er vor keiner Figur liegt; der Partner
+  (Pixel oder Max) stellt sich nicht mehr in eine andere Figur, auch nicht in Tiere (`CQRaum.partner_platz`).
+  Beleg: `prio1/ap05_thronsaal_sobek_frei.png`.
+- **Pixel im Zauberwald (R5-W1-16):** nicht nachgestellt; beim Betreten stellt `partner_aufstellen` Pixel
+  neben Max.
+- **Gesprächsplätze im Layout (Teil 5, 4.12.):** neues Feld je Raum `gespraech: {figur: [x, y]}` in `tools/layout/*.yaml`.
+  `godot_raeume.py` schreibt es als `gehe` in den Raumplan und prüft: Figur steht im Raum, Platz mindestens 24 px
+  neben ihr und nicht auf einer anderen Figur. `Spiel.hinpunkt` nimmt den Platz, solange die Figur auf ihrem
+  Layout-Platz steht (`CQRaum.gespraechsplatz`), sonst wie bisher einen Platz neben ihr. Bernd (Kammer 3) und die
+  Sphinx sind aus der Raumszene (`walk_to_point`) ins Layout gezogen, an dieselben Punkte (405/314 und 424/282,
+  im Spiel nachgemessen). Die Blickrichtung der Figur bleibt beim Feld `blick:`; Max dreht sich nach dem
+  Hingehen von selbst zur Figur.
 
 ## Was zu tun ist
 
@@ -100,4 +123,4 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 - **Cicero** (Sebastian, 2.12.): hinter dem Pult, kleiner (Layout `figur_skala`), das Pult verdeckt ihn bis zur Hüfte. Im Pult-Ausschnitt `rednerpult_vorn.png` steckten Himmel, Bäume und Menge; freigestellt.
 - **Teil 2:** Toadi rennt bis auf rund 85 Pixel an Max heran (R5-AN-53). Pixel setzt sich nach dem Umgarnen neben Minka (R5-AN-55). Vor den Würfen am Finaltag tritt Leonidas auf 150 Pixel zurück, Max wirft von ihm weg (R5-AN-68; fliegender Speer und Diskus-Übergang bleiben für AP-07/AP-08). Aus der Luke kommend geht Max im Treppenhaus ein paar Stufen herunter (R5-P-22). Im Zwischenspiel geht Max vom Zapp-O-Mat weg rechts neben Opa (R5-P-23). Die Abnehmer in den Abstellkammern stehen verteilt statt in einer Reihe vor Smaugi (R5-W1-30).
 - **Sphinx** (R5-W2-10): Gesprächsplatz im Sand vor den Pfoten (`walk_to_point` der Figur).
-- **Noch offen:** GD-W1-10 (XXL-Ziege), R5-W3-17 (Kern vom Eingang), R5-W1-16, GD-W2-10, R5-W2-27/49 (Verhör und Anklage aus der Ferne), R5-W3-03, Gehe-Punkte mit Blickrichtung im Layout.
+- **Damals noch offen (überholt, gültig ist der Status oben):** GD-W1-10 (XXL-Ziege), R5-W3-17 (Kern vom Eingang), R5-W1-16, GD-W2-10, R5-W2-27/49 (Verhör und Anklage aus der Ferne), R5-W3-03, Gehe-Punkte mit Blickrichtung im Layout.

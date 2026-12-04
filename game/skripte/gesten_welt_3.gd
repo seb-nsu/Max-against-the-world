@@ -10,7 +10,7 @@ extends RefCounted
 
 const ZEILE := {
 	# Ankunft und Unterstadt
-	"W3_ANK_MAX_0020": ["MAX", "regen_wischen", "vor"],       # wischt sich Regen aus dem Gesicht
+	"W3_ANK_MAX_0020": ["MAX", "regen_wischen", "vor_frei"],  # wischt sich Regen aus dem Gesicht (nicht beim Sitzen in der Pfütze, W3-F21)
 	"W3_ANK_MAX_0100": ["MAX", "handy", "vor"],               # Handy raus, Handy wieder rein
 	"W3_STR_FRA_0220": ["FRA", "schimpfen", "mit"],           # sie meint den Schirm
 	# Nudelbude (Rätsel 2)

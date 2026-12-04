@@ -360,8 +360,19 @@ func _durchlauf() -> void:
 	await _warte_bis(func(): return Z.geloest("R11") or (_raum_id() == "kern" and _spiel().in_szene == 0), 20.0)
 	if not Z.geloest("R11") and _raum_id() == "kern":
 		_klick_ohne_warten("energiezelle")   # kalte Zelle nehmen
+	# R5-W3-25: Abschied in der Basis, dann frei; auf der Straße klingelt die Zelle, Max hebt selbst ab
+	await _warte_bis(func(): return Z.ist("W3_ENDE_ABSCHIED") and _spiel().in_szene == 0, 150.0)
+	await _ruhe()
+	_pruefe(_raum_id() == "widerstandsbasis" and Z.ist("W3_ENDE_ABSCHIED") and not _gesagt("W3_ENDE_MAX_0100"),
+		"Welt-Ende geteilt: nach dem Abschied frei in der Basis")
+	await _ausgang("unterstadt_strasse")
+	await _ruhe()
+	_pruefe(_gesagt("W3_ENDE_NAR_0090") and S.regel_wert("hinweis_wegweiser") == "W3_ENDE_PIX_0110",
+		"Straße: die Telefonzelle klingelt, die Pfote schickt hin")
+	_klick_ohne_warten("telefonzelle")
 	await _warte_bis(func(): return _raum_id() == "dachboden", 150.0)
 	await _warte_auf_raum("dachboden")
+	_pruefe(_gesagt("W3_ENDE_DEC_0140"), "Telefonzelle abgehoben: Straßenszene bis 0140")
 	_pruefe(Z.geloest("R11", "welt-3") and _hat("energiezelle"), "R11 Energiezelle, Welt 3 geschafft, Max hat die Zelle")
 	_pruefe(_gesagt("W3_ENDE_PIX_0022") and not _gesagt("W3_ENDE_PIX_0020"),
 		"Lösung A über die Kekse: Pixel sagt nicht „ich habe das Fenster“")

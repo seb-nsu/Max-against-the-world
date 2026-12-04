@@ -30,7 +30,7 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 | Gehen und Rennen von Menschen | **Teile-Rig:** gemaltes Sprite in Teile zerlegt (Kopf, Rumpf, Arme, Ober-/Unterschenkel, Füße), Winkel aus einem Meshy-Clip, 8 Bilder | Figur sieht in jedem Bild aus wie im Stand, Bewegung ist echt und flüssig |
 | Ganzkörper-Bewegungen von Menschen (Aufstehen, Fallen, Hinsetzen, Würfe) | Meshy-Clip als Vorlage, Teile-Rig oder gemalte Schlüsselposen | Bibliothek hat fertige Bewegungen, Timing stimmt |
 | Gesten mit Gegenstand (Hämmern, Rühren, Stempeln, Reden mit Kelle) | **Posenbogen** aus Gemini/Meshy mit 2 bis 4 Schlüsselposen, Timing aus 3D-Clip, Zwischenbilder | Armhaltungen, die im Sprite nicht vorkommen, lassen sich nicht aus einem Bild herausdrehen |
-| Tiere (Pixel, Minka, Ziegen, Sobek, Hofkater, Schildkröte) | Gemalte Posen Bild für Bild, Zwischenbilder gemalt oder per Code | Meshy riggt keine Vierbeiner, ein eigenes Blender-Rig für Pixel sah nach „anderer Katze“ aus. Überholt laut Review 02.12. (R5-EXT-03): die Meshy-Bibliothek hat inzwischen 127 Vierbeiner-Clips, erster Versuch mit dem Gepard in Welt 4 |
+| Tiere (Pixel, Minka, Ziegen, Sobek, Hofkater, Schildkröte) | Gemalte Posen Bild für Bild, Zwischenbilder gemalt oder per Code | Meshy riggt keine Vierbeiner, ein eigenes Blender-Rig für Pixel sah nach „anderer Katze“ aus. Überholt (R5-EXT-03): Meshy riggt Vierbeiner (`animation_type: quadruped`, 127 Clips), in Welt 4 für den Gepard genutzt. Für die vorhandenen Tiere (AP-06, 04.12.) ging es schneller ohne Rig: Posen als Meshy-Bild (image-to-image, Stand als Vorlage, 6 Credits je Bild) oder Gemini-Posenbogen, mit `tools/grafik_w4/bew_w4.py` auf den Stand ausgerichtet, Werkzeuge in `tools/nacharbeit/` |
 | Atmen, Blinzeln, Mund, Schwanz, Ohren | Per Code aus dem vorhandenen Sprite | Kostet nichts, reicht bei 60 bis 190 Pixeln völlig |
 | Effekte und lebendige Hintergründe (Wasser, Feuer, Wind, Wolken) | Godot-Ambiente-Ebene (`cq_ambiente.gd`, `ambiente:` in `tools/layout/*.yaml`), gemalte Einzelanimationen nur wo nötig | Ohne neue Bilder, wirkt sofort lebendiger |
 
@@ -125,6 +125,20 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Gemalte Vierbeiner-Gänge laufen oft auf der Stelle.** Bei Minka wandern die Pfoten im Bild nicht nach hinten, deshalb rutscht sie bei jedem Tempo. Das lässt sich nicht mit Zahlen beheben, nur mit einem neuen Gang (AP-06).
 - **Werkzeuge, die Figurendaten neu schreiben** (`ein_kater.py`, `figur.py`, `gesten_einbau.py`), lassen `schritt_px` weg. Danach `python3 tools/alles_pruefen.py --erzeugen`, dann schreibt `schritt.py` den Wert wieder.
 - **Ruhe-Schleifen nicht im Gleichtakt:** Der Startpunkt kommt aus dem Namen der Figur. Er ist fest, also bleiben Bildvergleiche reproduzierbar, und keine zwei Figuren wechseln gleichzeitig.
+
+### Nachtrag 4.12. (Leonidas tritt zurück)
+
+- **Rückwärtsgehen = eigener Gang in umgekehrter Bildfolge.** Der Clip „step back“ als Schleife sah falsch aus (Sebastian, 4.12.: „das Drehen und der Rückwärtslauf passen nicht“): ein einzelner Schritt wiederholt sich, die Füße rutschen, der Rumpf springt beim Wechsel. Der umgekehrte Gang hat dieselbe Schrittweite (`FEST` in `tools/schritt.py`), also stehen die Füße bei jedem Tempo fest. Im Spiel `laufen_zu(ziel, tempo, "rueckwaerts", true)`: die Figur behält die Blickrichtung. Muss sie sich erst umdrehen, kurz innehalten, dann losgehen.
+- **Hüfte mittig unter den Rumpf, nicht auf das nahe Bein im Stand.** Bei Leonidas' breitbeiniger 3/4-Pose stand die Hüfte erst über dem rechten Bein (x 117) mit 14 px Abstand zur fernen Hüfte; die Beine kreuzten sich zu einem X (Sebastian, 4.12.). Mitte des Bunds und wenige Pixel Abstand ergeben ein sauberes A. Danach die Beindicke am Stand messen (bei Leonidas 26 und 23 px statt 20 und 18), sonst stehen dünne Röhren unter einem breiten Oberkörper (Sebastian: „die Beine passen noch nicht zum Oberkörper“).
+- **Breitbeiniger Stand:** Das Rig baut beide Beine aus dem nahen Bein. Fehlt dem nahen Bein ein Merkmal (bei Leonidas der Hosenstreifen), malt man es in ein `bein_bild` und lässt das Stand-Sprite unverändert. Liegt die Fußlinie danach zu hoch, die Bein-`laenge` in Schritten von 1 px erhöhen, bis `animation_einbau.py` weder „Fußlinie … statt …“ noch „unter der Fußlinie abgeschnitten“ meldet.
+
+### Nachtrag 4.12. (Haltungsvorlagen Welt 4)
+
+- **Text zu Bewegung ist in Sekunden fertig** (Swift 3 Credits, Prime 10 Credits; beide liefern nur ein Skelett, Prime als FBX). Elf Clips für die Welt-4-Posenbögen kosteten 40 Credits statt der geschätzten 43.
+- **Rendern mit Licht geht in der Cloud nicht** (kein EGL für Blender). Strichfiguren aus den Gelenken reichen als Haltungsvorlage und brauchen kein Grafiksystem.
+- **FBX-Knochen zeigen nicht zum Kind.** Bei Prime- und Bibliotheks-Clips Linien von Gelenk zu Gelenk ziehen; sonst zerfällt die Figur in lose Striche.
+- **Clips mit Weg** (Anlauf, Ausrutschen) je Bild am Becken zentrieren, sonst wird die Figur winzig.
+- **Gesten quer zur Kamera** (Winken, Schulterzucken) zeigt die Seitenansicht kaum. Dort trägt der Prompt die Pose, die Vorlage nur Stand und Rumpf.
 
 ## 2. Wie wird eine saubere Struktur gehalten?
 
@@ -638,3 +652,28 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Baupläne zählen, bevor ein Skript fertig ist.** Ein Zählskript über wiederkehrende Satzbaupläne („kein X, das ist Y“, „entweder … oder“, „Sogar …“, „trotzdem“) zeigt in Sekunden, wo ein Muster über 1 % der Zeilen liegt; es gehört vor jeden Textdurchgang.
 - **Ein Dauerwitz braucht ein geplantes Ende** (Vorbild `BONU_GER_0230` in Welt 4).
 - Gruppengespräche bleiben einzelne Gespräche mit je eigenem Abschied (AP-23), kein gemeinsames Datenformat.
+
+## 15. Prio 1, Einbau in der Cloud (3. und 4. Dezember 2026)
+
+- **Posenbögen über `tools/grafik_finale/gesten_finale.py` statt eigener Skripte je Welt:** Ein Eintrag in `BOEGEN` (auch mit absolutem Pfad, etwa für die Nacharbeit-Bögen) und eine Zeile in `gesten_folgen.txt` genügen; mit Quellfilter (`… w1p01 w2p62`) baut der Lauf nur diese Bögen um. Nach dem Umbau eines Blatts immer `alles_pruefen.py --erzeugen`, sonst schlägt `schritt.py` fehl.
+- **`figur.py` färbt beim Umrechnen um:** weiße Turnschuhe werden Haut, braune Schuhe lila, Jeans auf Max' Bögen so dunkel wie der Hoodie, rosa Kaugummi rot. Nach dem Umrechnen gezielt nachfärben (`schuhe_nachziehen`, `jeans_und_blase`: nur in den Zeilen, wo die Fläche sein kann).
+- **`bew_w4.py` schneidet große weiße Flächen als Karo-Reste heraus** (Pixels Fell, Badewanne). Weiß vorher auf das Hellgrau des Sprites tönen (`weiss_toenen`).
+- **Breite liegende Figuren** (Pixel auf dem Schrank, auf dem Handtuch) hält `figur.blatt_lesen` für Bodenlinien, wenn sie breiter als das halbe Blatt sind: vorher seitlich Magenta anfügen.
+- **Gemalte Gegenstände neben der Figur** (Riegelblech, Stab in der Luft, Säule) vor dem Umrechnen auf Magenta setzen (`OHNE`) oder danach nur den größten Teil behalten (`nur_groesster_teil`). Ein frei schwebender Gegenstand aus einer Pose lässt sich als Requisit ausschneiden (Zeldinas Stab) und im Spiel fliegen lassen. Eine Säule, die sich mit dem Fell überdeckt, geht so nicht: neu ohne Säule malen lassen.
+- **Überlappende Bilder im Bogen** (Gemini rückt Posen zusammen) zerschneiden sich gegenseitig; der Prompt verlangt deshalb eigene Spalten mit Abstand.
+- **Hände, die mehr als etwa 3 Pixel gegen den Arm verschoben sind, wirken schwebend** (Sebastian, 3.12.). Scheren der Hand klein halten oder die Pose weglassen.
+- **Schalter im Aufnahme-Werkzeug:** `X=1` setzt einen Zustand, ohne „=“ wird eine Rätsel-ID gelöst. Begleiter, die Max folgen (Pixel), laufen in der Aufnahme sonst weg: nah an Max hinstellen.
+- **Der Testmodus blendet Raumeffekte aus.** Wer Effekte aufnimmt, ruft nach dem Abschalten `_effekte_setzen()` (macht `figurlauf_aufnahme.gd`). Effekte mit `ablauf: einmalig` und Pause zeigen sich erst nach Sekunden: zum Prüfen kurz als Schleife setzen.
+- **Zeichenreihenfolge der Raumeffekte:** Ein Vordergrund (Tresen, Baseline 245) liegt über jedem Effekt mit kleinerer Fußlinie; `baseline` im Effekt hebt ihn darüber. `z: -1` legt Wasserringe hinter den Schwan.
+- **`-s`-Skripte können `CQEffekte` nicht kompilieren** (Autoloads fehlen beim Übersetzen); zur Laufzeit `load("res://skripte/effekte.gd")` nehmen.
+- **Popochius gepufferte Lage:** Nach einem Tween der Position springt die Figur zurück, wenn nicht danach `Spiel.hinstellen()` die Lage übernimmt.
+- **Gemini-Bildbearbeitungen kommen mit anderem Ausschnitt zurück** (Dorfplatz-Schilder): nicht das ganze Bild einsetzen, sondern nur den geänderten Gegenstand ausschneiden und in den Farben des Raums einsetzen (`tools/nacharbeit/dorfplatz_schilder.py`).
+- **Bildschirm-Referenzen nur für den geänderten Raum erneuern:** `--aktualisieren` schreibt alle 55 neu, die meisten nur mit Rauschen; danach alle anderen mit `git checkout` zurücknehmen und den Vergleich ohne Schalter laufen lassen.
+- **Kleine Requisiten ohne Gemini:** Kerze und Ring sind wenige Pixel groß; von Hand als Zeichenraster gesetzt (`tools/nacharbeit/kerze_ring.py`) passen sie besser als ein verkleinertes Bild und kosten nichts.
+- **Abspann-Fotos zusammensetzen statt malen** (`tools/grafik_finale/abspann_fotos.py`): Bei Gesten das Bild aus der Mitte der Folge nehmen, das letzte ist meist wieder der Stand. Requisiten, die eine Pose schon zeigt (Maßband), nicht doppelt setzen.
+- **Meshy zeichnet bei Vierbeinern die ferne Seite in jeder Pose gleich** (Ziege, Minka, 4.12.): Schlüsselposen liefern dann zwei stehende Beine. Nachgemalte Meshy-Beine wirkten fotorealistisch und am Fellrand „abgeschnitten“, gedrehte Beine „addiert“. Was trägt: die gezeichneten Beine des Standbilds behalten und nach unten weich scheren (oben unter dem Fell keine Verschiebung, Knie knickt beim Vorschwingen, Huf hebt sich), 16 Bilder mit halb linearer, halb weicher Standphase (`tools/nacharbeit/xxl_ziege_beine.py`).
+- **Neue Animationen außerhalb der Gänge brauchen `fest={…}` in `figuren_einbau.zusammensetzen`**, sonst nimmt der Einbau die alte Fassung; danach immer `tools/schritt.py`.
+- **Modell 08/15 lädt das Hausmeister-Blatt** (`character_modell_0815.gd`): neue Posen dort einbauen, nicht in `modell_0815.png`.
+- **Viele Welt-4-Effekte gehen ohne Bild:** Ausschnitt des Raumbilds als eigenes Sprite (`ausschnitt` mit `wackeln`, `brummen`, `drehen`, `stoerung`), Regen und Blinzeln als Effekt-Art, Tasten-Störungen als Shader. In Sprites mit Region ist UV die ganze Textur: Größe und Mitte als Uniform mitgeben.
+- **Props mit leeren Zeilen unten schweben** über ihrem Kontaktschatten: beim Freistellen mit `unten:` so weit kürzen, dass die unterste Zeile Pixel hat.
+- **Gemini malt Brücken zwischen Panels** (Comic-Panels, W4-G05): Rahmen fest ausschneiden und Magenta-Reste mit der nächsten Panelfarbe füllen (`tools/nacharbeit/comic_panels.py`), statt `ambiente.py` an den Lücken trennen zu lassen.

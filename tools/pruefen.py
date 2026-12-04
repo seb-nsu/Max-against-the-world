@@ -99,7 +99,7 @@ def laenge_melden(zid, ort, text):
     else:
         W(ort, text)
 # Festgelegte Zahl der Nahansichten im ganzen Spiel (entscheidungen.md)
-NAHANSICHTEN_GESAMT = 15
+NAHANSICHTEN_GESAMT = 16
 
 fehler, warnungen, hinweise = [], [], []
 

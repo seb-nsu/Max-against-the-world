@@ -162,7 +162,13 @@
     1,
     1
    ]
+  },
+  "rennen": {
+   "von": 27,
+   "bilder": 8,
+   "ms": 80,
+   "schleife": true,
+   "schritt_px": 248
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (dr_werbepause) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ }
 }

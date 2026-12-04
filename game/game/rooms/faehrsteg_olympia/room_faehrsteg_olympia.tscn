@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bme5yjg0605ax" path="res://game/rooms/faehrsteg_olympia/room_faehrsteg_olympia.gd" id="1_mkccu"]
 [ext_resource type="PackedScene" uid="uid://cce7x36vb5i4d" path="res://game/rooms/faehrsteg_olympia/walkable_areas/boden/walkable_area_boden.tscn" id="2_6x6m1"]
 [ext_resource type="PackedScene" uid="uid://41aspy5egqgl" path="res://game/rooms/faehrsteg_olympia/props/background/prop_background.tscn" id="3_qsoqf"]
-[ext_resource type="Texture2D" uid="uid://c7riaend0h87n" path="res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png" id="4_6x6m1"]
+[ext_resource type="Texture2D" uid="uid://q7cqktk0oa7t" path="res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png" id="4_6x6m1"]
 [ext_resource type="PackedScene" uid="uid://hin8stm6xid7" path="res://game/rooms/faehrsteg_olympia/hotspots/faehre/hotspot_faehre.tscn" id="5_07tx5"]
 [ext_resource type="PackedScene" uid="uid://d1cfpet5xcb6g" path="res://game/rooms/faehrsteg_olympia/hotspots/olivenbaeume/hotspot_olivenbaeume.tscn" id="6_m1xuc"]
 [ext_resource type="PackedScene" uid="uid://c4ht84ucno1rc" path="res://game/rooms/faehrsteg_olympia/hotspots/fischerboot/hotspot_fischerboot.tscn" id="7_r7xs0"]

@@ -233,13 +233,9 @@ func _max_rechts_von_gollo() -> void:
 func _ring_fliegt() -> void:
 	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo"):
 		return
-	var ring := Polygon2D.new()
-	var punkte := PackedVector2Array()
-	for k in 12:
-		var w := TAU * k / 12.0
-		punkte.append(Vector2(cos(w) * 3.0, sin(w) * 2.0))
-	ring.polygon = punkte
-	ring.color = Color("feae34")
+	var ring := Sprite2D.new()   # W1-G09: goldener Ring (tools/nacharbeit/kerze_ring.py)
+	ring.texture = load("res://grafik/props/w1_ring.png")
+	ring.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ring.z_index = 40
 	var start: Vector2 = C.Gollo.position + Vector2(0, -60)
 	var ziel := Vector2(225, 128)   # Fondue-Topf auf dem Tresen

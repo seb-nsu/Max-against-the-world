@@ -466,6 +466,8 @@ testkammer_3:
     tuer: [538, 210]                 # spricht über die Tür (unsichtbar)
     mutti: [342, 166]                # nur Stimme aus dem runden Wandlautsprecher
     bernd: [480, 290]                # im Spalt direkt vor der Tür (Rohbau)
+  gespraech:                    # AP-05: Max stellt sich zum Reden links vor Bernd (R5-W3-17)
+    bernd: [405, 314]
   vordergrund:
     huhn: {bild: res://grafik/props/gummihuhn.png, pos: [458, 306], nach: W3_KAM3_HUHN, schatten: false}   # plumpst mit KAM3_NAR_0150 (R5-AN-71)
   hotspots:

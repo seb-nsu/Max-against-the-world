@@ -125,6 +125,9 @@ static func begleiter_hinlaufen(raum: PopochiuRoom) -> void:
 static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 	if sn in ABNEHMER and raum.has_method("has_marker") and raum.has_marker("Abnehmer"):
 		return ABNEHMER_PLAETZE[ABNEHMER.find(sn)]
+	# Die XXL-Ziege ist zu groß für den Wartplatz am Schild: eigener Platz, wo der Raum einen hat (GD-W1-10)
+	if sn == XXL and raum.has_method("has_marker") and raum.has_marker("Xxl"):
+		return raum.get_marker_position("Xxl")
 	if raum.has_method("has_marker") and raum.has_marker("Ziegen"):
 		return raum.get_marker_position("Ziegen") + Vector2(48 * i, 0)
 	var basis: Vector2 = C.Max.position if is_instance_valid(C.Max) else Vector2(320, 320)

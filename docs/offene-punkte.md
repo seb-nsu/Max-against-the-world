@@ -2,7 +2,7 @@
 
 Hier steht nur, was noch offen ist. Erledigtes steht in der Git-Historie, die gültigen Entscheidungen mit Begründung in `entscheidungen.md`. Ist ein Punkt erledigt, wird er hier gestrichen und, falls er etwas entscheidet, in `entscheidungen.md` und der Besitzer-Datei eingetragen.
 
-Stand 11. November 2026. Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
+Angelegt am 11. November 2026, zuletzt nachgeführt am 4. Dezember 2026 (Abgleich mit dem Review vom 21. November). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
 
 ## Entscheidungen und Aufgaben von Sebastian
 
@@ -15,6 +15,26 @@ Stand 11. November 2026. Kennungen: S = zurückgestellte Punkte aus Gutachten 4,
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
 | P14 | Zeilenbudget: Das Skript hat 5.450 Zeilen bei einem Budget von etwa 5.000; bis auf Welt 3 liegt jeder Abschnitt darüber (Zahlen in `05-spielsysteme.md`, Umfang) | Sebastian: Budgets anheben oder kürzen. Wichtig für die Kosten der Vertonung (`04-audio.md`, Umfang) | `05-spielsysteme.md` (Umfang) |
+
+## Übergabe an den Klick-Test (PR #55, Prio 1)
+
+Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbögen als letzten Schritt an den Klick-Test-Thread (AP-24) weiter. Der Prio-1-Thread ergänzt sie, bis PR #55 gemergt ist. Belege (GIFs) liegen im Projektordner unter `prio1/`.
+
+| Bereich | Was neu ist | Im Klick-Test prüfen |
+| --- | --- | --- |
+| Gesten aller Abschnitte | Gesten aus den Posenbögen (Finale, Welt 1 bis 4), gehaltene Posen, Redegesten | Keine Figur springt nach einer Geste an einen anderen Platz; gehaltene Posen enden mit der Szene |
+| Hingehen (AP-05) | Max stellt sich neben Figuren statt hinein; Gesprächsplätze für Bernd (Kammer 3) und die Sphinx im Layout (`gespraech`) | Reden mit Bernd, Sphinx, M.U.T.T.I., Verhör und Anklage in Welt 2: Max steht frei, schaut zur Figur |
+| Effekte an Skriptzeilen | `CQEffekte.BILDER`: Welt 4 (Keksdose, Ketten, Amboss, Deckel, Stinkwolke, Quote, Stumm, WRRUMM), Welt 1 (Fußbad), Welt 3 (Dampfseufzer, schmollender Lautsprecher in Kammer 3) | Effekt erscheint an der richtigen Stelle und verschwindet wieder |
+| Welt 3 | Ankunft: Max nass in der Pfütze, Pixel springt vom Kopf (W3-F21); Büroturm: Locher des Klons mit Konfetti in der Zeitlupe (W3-G06) | Ankunft auch mit Esc überspringen: Max und Pixel stehen danach normal |
+| Welt 4 | Comic-Kanal: Max, Käsemann und Pixel mit Kontur und Rasterpunkten (Shader), Welle beim ersten Umschalten (W4-G7, W4-B40); Messingschild am Porträt als Nahansicht (W4-N02), Pausentafel vor Mitternacht (W4-N03, zählt nicht für „Neugier“), lebendige Hintergründe | Nahansichten schließen mit Klick; Erfolg „Neugier“ bei 16 Nahansichten; nach dem Verlassen des Comic-Kanals und nach dem Laden eines Spielstands dort stimmt der Look |
+| Zwischenspiele und Finale | Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch; Finale mit Oma, Mutter, Robo, Abspann-Fotos, Werbeblock | Pixel wacht beim Figurenwechsel auf und geht normal; Finale bis zum Abspann durchspielen |
+| Nahansichten | Schrift Nunito ExtraBold, alle DE und EN neu | Texte passen in ihre Felder (Fährtafel Welt 2) |
+| Welt 4, Tag 4.12. | Tasten-Störungen beim Umschalten, Pause, Rückspulen, Suchlauf, Kanal 999; Sortier-Bildschirm der Comic-Panels; Archivband als Bild-in-Bild; Max landet liegend auf dem Testbild, Pixel auf der Brust; Lachkonserve wackelt | Panels mit Maus, Tastatur und Controller legen und zurücknehmen; Ankunft mit Esc überspringen: Pixel steht danach am Boden; Bild-in-Bild verschwindet nach W4_STUD_NAR_0260 |
+| Welt 2 und Finale, Tag 4.12. | Pixels Kletterpartie an der Säule; Oma steigt durch die Luke; Modell 08/15 hält die Ofentür bis F1d; Minka und XXL-Ziege mit neuem Gang | Pixel steht nach der Kletterpartie im Heu auf; Roboter verlässt die Tür nach F1d |
+| Welt 2, Tag 4.12. (spät) | Leonidas tritt vor Speer und Diskus rückwärts aus der Bahn und schaut dabei weiter zu Max | Finaltag mit Max nah an Leonidas starten: kein Umdrehen, Leonidas steht danach wieder in Ruhe |
+| Übergebene Funde | R5-W1-44, R5-W2-18, R5-W2-33 (d) | wie in AP-24 beschrieben |
+
+Noch nicht in PR #55 (siehe „Noch offen“ in `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Welt-4-Posenbögen W4-P01 bis P29 mit den Bewegungen W4-B01 bis B15 und Käsemann redet und wirft (Thread Welt-4-Posenbögen). Die Haltungsvorlagen dafür liegen unter `docs/grafik/skizzen/welt-4/haltungen/` (Zuordnung in `LIESMICH.md`).
 
 ## Vor der Steam-Seite auffrischen
 
@@ -149,7 +169,7 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 ### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
 
 - **Gollo `ringschachtel`** (AP-02, Kandidat Durchgang B): Die Ruhe-Schleife in der Taverne bewegt den ganzen Körper (Ducken bis zur Hocke). Nur Kopf und Arme zu bewegen braucht neu gemalte Bilder; per Code nicht sauber machbar. Mit dem Aseprite- oder Gemini-Durchgang.
-- **Reden mit dem Mund in Welt 1 und 2** (R5-AN-11 bis 13): Der Umbau aus `talk_alt` wurde am 2.12. zurückgenommen. Neu: Mundstufen von Hand (`tools/mund_hand.py`) für 18 Figuren. Offen für den Aseprite-Durchgang (Sebastian, 2.12.): Feinschliff aller 18, und Münder zeichnen für Alwin, Archimedes, Fächerwedler, Fährmann, Hieron, Leonidas, Maklerin, Moderwort, Philosoph, Ramses, Rotkäppchen, Smaugi, Steinmetz, Waldemar (Mund im Bart oder im Ruhebild offen).
+- **Reden mit dem Mund in Welt 1 und 2** (R5-AN-11 bis 13): Der Umbau aus `talk_alt` wurde am 2.12. zurückgenommen. Neu: Mundstufen von Hand (`tools/mund_hand.py`) für 18 Figuren. Aseprite-Durchgang 4.12.: Münder für Alwin, Archimedes, Fächerwedler, Fährmann, Hieron, Leonidas, Maklerin, Moderwort, Philosoph, Ramses, Rotkäppchen, Smaugi, Steinmetz und Waldemar gezeichnet (zu, halb, offen; wer im Ruhebild den Mund offen hatte, hat ihn jetzt in Ruhe zu). Beleg `prio1/muender_14_figuren.gif`. Damit reden alle 32 Figuren mit Mund.
 - **Stufe 1 der Lippensynchronisierung** (Review 21.11., Kapitel 3.4 der externen Quellen): Mund nach der Lautstärke-Kurve jeder Aufnahme (`mund: {zu, halb, weit}` je Figur). Vorbereitet ist nur die Länge. Sebastian (2. Dezember 2026): kommt mit der Vertonung, nicht vorher.
 - **Erneuter Lauf von `tools/gesten_einbau.py`** für eine Figur aus `tools/mund_hand.py` überschreibt `idle` und `talk`; danach `tools/mund_hand.py <figur>` laufen lassen. `tools/reden_mund.py` nicht mehr auf Sheets anwenden.
 
@@ -159,7 +179,7 @@ In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nu
 
 - **AP-15 bis AP-18:** Textreste am 03.12. erledigt. R5-W1-44 (Waldemar nach dem Laden) und R5-W2-18 (Hand verliert Gegenstand) gehen an den Klick-Durchspieltest.
 - **AP-19, AP-20:** erledigt; R5-W2-33 (d) (Gegenstand in der Hand geht beim Raumwechsel verloren) geht an den Klick-Durchspieltest.
-- **AP-21, AP-22:** erledigt (03.12.). Neue Grafikwünsche aus den Textrunden liegen im Prio-1-Thread (gemeldet 03.12.): Nahansicht Zeugnis in Welt 1 neu malen (Moderwort, Schrift), Sobek kriecht Pixel als Folger hinterher, ein Zombie verbeugt sich (FRIE_MAX_0090), wahlweise Grafik für das Bar-Minispiel.
+- **AP-21, AP-22:** erledigt (03.12.). Neue Grafikwünsche aus den Textrunden liegen im Prio-1-Thread (gemeldet 03.12.): Nahansicht Zeugnis in Welt 1 neu malen (Moderwort, Schrift), Sobek kriecht Pixel als Folger hinterher (erledigt 3.12., `welt_2.gd`), ein Zombie verbeugt sich (FRIE_MAX_0090), wahlweise Grafik für das Bar-Minispiel.
 - **AP-23:** erledigt (03.12.). Beim Welt-4-Einbau nachsehen: Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen.
 - **AP-25:** erledigt am 03.12. Offen bei Sebastian: fünf gemergte Zweige löschen (Liste in der AP-25-Datei) und „Automatically delete head branches“ einschalten.
 
@@ -177,7 +197,7 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 | W3-7 | ~~Raumlicht in Simulation, Labor und Stadtstraße bei Nacht~~ erledigt 03.12. (Entscheidung 193): `licht` für Simulation und Labor, `licht_nach: {W3_NACHT: …}` in der Stadtstraße, Autos und Vögel mit getönt; Screenshot-Referenzen der drei Simulationsräume im selben PR erneuert | – | `tools/layout/welt-3.yaml`, `cq_raum.gd` |
 | W3-8 | ~~25 abgelöste Effektdateien~~ erledigt: nach `archiv/grafik/ambiente/` verschoben (AP-25, PR #54) | – | – |
 | W3-9 | Offene Grafik Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Locher und Konfetti beim Wurf des Klons (G06), schmollender Lautsprecher in Kammer 3 auf dem neuen Bild (B36), Morphäus hält den Kater (P30, braucht Pixel-Ausblenden in der Szene) | Prio-1-Thread (Grafik, gemeldet 03.12.) | `grafik/status-alle-shots.md` (Welt 3) |
-| W3-10 | Pixels Handtuch auf dem Dachboden (W3-N-05): Zwischenspiel 3 erwähnt es nicht mehr, ein Bild (Pixel schläft auf dem Handtuch) fehlt | Prio-1-Thread (Grafik, gemeldet 03.12.) | `grafik/02-prolog-und-finale.md` |
+| W3-10 | Pixels Handtuch auf dem Dachboden (W3-N-05): Zwischenspiel 3 erwähnt es nicht mehr. Das Bild ist seit 04.12. als gehaltene Pixel-Geste `handtuch_schlafen` im Blatt (Quelle `prio1/quellen_031220/nacharbeit/W3-N05_pixel_handtuch.png`); eingebaut als Ruhe-Schleife: nach der Ankunft von Zwischenspiel 3 (ZS3_ANKUNFT) schläft Pixel darauf, solange er nicht gesteuert wird (`CQGestenEinsatz.RUHE`); so von Sebastian bestätigt (04.12.), erledigt | Prio-1-Thread (Grafik, gemeldet 03.12.) | `grafik/02-prolog-und-finale.md` |
 | W3-11 | ~~Regen-Zeile `W3_BAS_PIX_0650`~~ entschieden 03.12. (Entscheidung 194): bleibt als Pixels Übertreibung, kein Effekt | – | – |
 | W3-12 | ~~Code-Sicht-Leiste in `05-spielsysteme.md`~~ erledigt 03.12.: Abschnitt beschreibt jetzt die zweistufige Wahl am Tauschobjekt | – | – |
 | W3-13 | Anspieltest über den echten Klick- und Gesprächsweg auch für Welt 1 und Welt 2 (L-S01, Vorbild `welt_3_anspiel.gd`) | Klick-Durchspieltest (03.12.) | `game/tests/` |
@@ -193,7 +213,6 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 | W4-G4 | Fünf neue Ansehen-Zeilen ohne Skriptzeile (ON-AIR-Lampe, Applaus-Leuchtkasten, Glühbirnenreihen, Zeitungskiosk, Band im Studio) | Sebastian gibt frei; danach Claude: Zeilen ins Skript | `skript/welt-4.md` |
 | W4-G5 | Kommissar raucht laut Skript Zigarre, das alte Figuren-Motiv hatte einen Lolli; Motiv auf Zigarre umgestellt | erledigt im Motiv, beim Figurenblatt prüfen | `grafik/welt-4.md` |
 | W4-G6 | Gepard als Probelauf für alle Tiere: erst wenn der Sprint im Raum passt, die übrigen fünf Tierarten | Claude nach dem Figurenblatt | `grafik/status-alle-shots.md` |
-| W4-G7 | Comic-Shader für Max, Pixel und Käsemann im Comic-Kanal (Kontur und Rasterpunkte) gibt es noch nicht | Claude beim Einbau | `game/` |
 
 ## UX-Review (27. November 2026)
 

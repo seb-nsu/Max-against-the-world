@@ -556,6 +556,8 @@ weitere_schalter:
   - W3_PIXEL_AUF_LEITUNG       # beim ersten Aufwachen in der Basis (W3_BAS_KAL_0160)
   - W3_WECHSEL_FREI            # Figurenwechsel freigeschaltet (Ankunft)
   - W3_EBENE                   # Wert: realitaet, simulation oder labor (wo Max' Geist ist)
+  - W3_ENDE_ABSCHIED           # Welt-Ende geteilt (R5-W3-25): Abschied in der Basis gesehen, Telefonzelle klingelt
+  - W3_ENDE_ABGEHOBEN          # Max hat an der Telefonzelle abgehoben (Straßenszene 0100–0140 läuft)
   - W3_PIXEL_EINMAL            # Pixel hat den Automaten einmal bedient (W3_APO_PIX_0180), Max kommentiert es einmal
   - W3_MAX_RAUM                # Wert: Raum, in dem Max steht, solange er nicht in der Realität ist
   - W3_PIXEL_RAUM              # Wert: Raum, in dem Pixel steht, solange Max drüben ist

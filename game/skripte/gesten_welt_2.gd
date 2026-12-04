@@ -10,9 +10,7 @@ extends RefCounted
 const ZEILE := {
 	# Max: Tag 1 und Finaltag
 	"W2_TAG1_MAX_0110": ["MAX", "heisser_sand", "mit"],       # „Heiß. Heiß. Heiß. Heiß!“
-	"W2_TRAI_NAR_0050": ["MAX", "katapult", "vor"],           # R5, Training: katapultiert
-	"W2_TRAI_NAR_0090": ["MAX", "katapult", "vor"],
-	"W2_TRAI_NAR_0150": ["MAX", "katapult", "vor"],
+	# Training (W2_TRAI_NAR_0050/0090/0150): Flug im Bogen in welt_2.gd, _flug() (R5-AN-67)
 	"W2_FINA_NAR_0040": ["MAX", "speer", "vor"],              # bestochen
 	"W2_FINA_NAR_0070": ["MAX", "speer", "vor"],              # nicht bestochen
 	"W2_FINA_NAR_0120": ["MAX", "diskus", "vor"],             # Probewurf
@@ -179,7 +177,9 @@ const ZEILE := {
 
 const RUHE := {
 	"faecherwedler": [{geste = "faecheln"}],
-	"hermes": [{geste = "joggen"}],                           # Entscheidung 8: joggen ist die Haupt-Animation
+	# Sebastian 3.12. (R5-AN-14, „Beide: Stelle und Strecke“): auf der Stelle die vier gemalten Posen
+	# (Knie hoch), „joggen“ (8 Bilder) nur auf Wegen über Strecke (Bahn, Auf- und Abgänge)
+	"hermes": [{geste = "joggen_posen"}],
 	"hofkater": [{geste = "schwanz_zucken", vor = "R2b"}],
 	"nebet": [{geste = "ruehren", raum = "palastkueche"}],
 	"steinmetz": [{geste = "meisseln", raum = "nil_delta"}],

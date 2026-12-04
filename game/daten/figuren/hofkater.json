@@ -105,8 +105,15 @@
     3
    ]
   },
-  "schwanz_zucken": {
+  "weggehen": {
    "von": 23,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 44
+  },
+  "schwanz_zucken": {
+   "von": 31,
    "bilder": 4,
    "ms": 120,
    "schleife": true,
@@ -119,15 +126,11 @@
     2,
     2,
     2,
-    3
+    3,
+    3,
+    2,
+    1
    ]
-  },
-  "weggehen": {
-   "von": 27,
-   "bilder": 8,
-   "ms": 100,
-   "schleife": true,
-   "schritt_px": 44
   }
  }
 }

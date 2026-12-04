@@ -20,16 +20,24 @@ unten = int(zeilen.max()) + 1
 RAD = 14                                   # untere Zeilen (Räder) bleiben stehen
 rad_ab = unten - RAD
 bilder = []
-for dy in (0, -1, -1, 0, -1, -1):
-    f = np.zeros((bh, bw, 4), np.uint8)
-    oben = st[:rad_ab]
-    if dy < 0:
-        f[:rad_ab + dy] = np.where(oben[-dy:, :, 3:4] > 0, oben[-dy:], f[:rad_ab + dy])
-    else:
-        f[:rad_ab] = oben
-    rad = st[rad_ab:]
-    m = rad[..., 3] > 0
-    f[rad_ab:][m] = rad[m]
+# Sebastian 03.12.: Beim Wippen stand die Hose über den Rädern ab (Spalt). Der Rumpf bleibt jetzt stehen;
+# stattdessen drehen sich die Räder: jedes zweite Bild zeigt den Radblock waagerecht gespiegelt (die
+# Speichen-Markierung kippt, das liest sich als Drehen). Radblock: die untersten Zeilen ohne Bodenlinie,
+# Spalten der Räder aus der Zeile kurz über dem Boden.
+RAD_Y0, RAD_Y1 = unten - 12, unten - 1
+zeile = st[unten - 6, :, 3] > 0
+links = int(np.argmax(zeile))
+rechts = links
+while rechts + 1 < bw and zeile[rechts + 1]:
+    rechts += 1
+for i in range(6):
+    f = st.copy()
+    if i % 2:
+        block = st[RAD_Y0:RAD_Y1, links:rechts + 1]
+        f[RAD_Y0:RAD_Y1, links:rechts + 1] = np.where(block[..., 3:4] > 0, block[:, ::-1], 0)
+        # Umriss bleibt der des Stands: nur Pixel innerhalb der Radfläche tauschen
+        aussen = block[..., 3] == 0
+        f[RAD_Y0:RAD_Y1, links:rechts + 1][aussen] = 0
     bilder.append(f)
 Image.fromarray(np.concatenate(bilder, 1)).save(W / "game/grafik/ambiente/w3_hausmeister_rollen.png")
 print("w3_hausmeister_rollen", len(bilder), "Bilder", bw, "x", bh)

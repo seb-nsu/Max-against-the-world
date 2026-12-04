@@ -1,0 +1,15 @@
+{
+ "bilder": 2,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "max_pastille_code_halb_v01.png",
+ "bild": [
+  77,
+  189
+ ],
+ "folge": [
+  "R",
+  "1"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}

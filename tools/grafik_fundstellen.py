@@ -50,7 +50,8 @@ ZURUECKGESTELLT = {
                             "(Kasten der _v02-Basis, welt_3.gd _kapsel_aussteigen)",
     "max/kapsel_hinlegen": "wie kapsel_aufstehen (welt_3.gd _kapsel_einsteigen)",
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
-    "pixel/vom_schrank_fallen": "keine Regie-Stelle in Welt 3",
+    "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
+                        "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
     "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
     "deckert/walk": "Deckert geht im Skript nirgends hin",
@@ -62,9 +63,7 @@ ZURUECKGESTELLT = {
 # Effekte außerhalb von Welt 3 ohne Aufruf (R5-AN-16, AP-25 Entscheidung 191): warten auf das Finale bzw. ein
 # Prop. Sobald eine Datei eine Fundstelle hat, meldet die Prüfung das; jede neue Datei ohne Aufruf ist ein Fehler.
 WARTEN_AUF_FINALE = {
-    "effekt_maschine": "PF-B09, Dachboden-Hintergrund mit der Maschine (Finale) fehlt noch",
-    "effekt_teig": "PF-B10, wie effekt_maschine",
-    "kerze": "W1-B88, in keinem Raum ist eine Kerze gemalt; braucht erst ein Kerzen-Prop",
+    "effekt_maschine": "PF-B09, im Spiel nur die Dampfwolken daraus (finale_dampf, tools/grafik_finale/effekte.py)",
 }
 
 
