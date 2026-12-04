@@ -91,16 +91,14 @@ In der Cloud eingebaut (PR #55), Quellen in `/mnt/project-files/prio1/quellen_03
 - Welt 4: lebendige Hintergründe und Zeilen-Effekte aus Zeile 25, soweit sie zum gemalten Raum passen (siehe
   Status-Liste W4-B17 bis B48).
 
-Noch offen, nur mit PC:
+Noch offen (Stand 4.12. nachmittags):
 
-| Was | Werkzeug |
-| --- | --- |
-| AP-06/07-Reste (Gesten, Tiere, Leonidas Schritt zurück, Haltungs-Clips Zeile 21) | Meshy, Lauf-Rig |
-| Aseprite-Durchgang: 14 Münder, Feinschliff aus `docs/offene-punkte.md`, Werkbank-Ablage (PF-G06) | Aseprite |
-| Lukenklappe offen (PF-G12) als Bearbeitung des Finale-Hintergrunds | Gemini |
-| Oma Treppe steigen (PF-B04), Hausmeister hält die Ofentür (PF-B07); Streifen liegen auf E: | Einbau |
-| Pixels Kletterpartie (W2-P63) neu ohne Säule im Bild, im selben Chat | Gemini |
-| Welt 4: Tasten-Effekte, Flimmer, Sternchen (Zeile 26) und die übrigen Bildfolgen (Zeile 25); der Comic-Look ist am 4.12. als Shader gebaut | Gemini |
+| Was | Wer | Werkzeug |
+| --- | --- | --- |
+| Welt-4-Posenbögen W4-P01 bis P29, dazu die Tier-, Flimmer-, Zombie- und Geisterbewegungen W4-B01 bis B15 und die Haltungsvorlagen (Zeilen 21, 22) | Thread Welt-4-Posenbögen (Sebastian, 4.12.: „Effekte hier, Tierposen dort“) | Gemini, Meshy |
+| Leonidas Schritt zurück (Zeile 24) | Thread Welt-4-Posenbögen, Meshy-Freigabe von 10:27 gilt | Meshy-Clip, Lauf-Rig |
+| Aseprite-Durchgang: 14 Münder, Werkbank-Ablage (PF-G06), Laufband (W4-B31), Feinschliff aus `docs/offene-punkte.md` | Sebastian oder Aseprite-Thread | Aseprite |
+| Käsemann redet und wirft (W4-F30 hängt am Posenbogen W4-P04) | Thread Welt-4-Posenbögen | Gemini |
 
 ## Regeln dabei
 
@@ -124,6 +122,23 @@ Siehe die „Umsetzung“-Abschnitte in AP-05, AP-11 und AP-12.
 - Zeile 31: Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch.
 - AP-05: Gesprächsplätze als Layout-Feld `gespraech`.
 - AP-14: Nahansichten-Schrift Nunito ExtraBold, alle DE und EN neu.
+
+## Mit PC erledigt am 4.12. (Tag)
+
+- AP-06: Minka geht mit allen vier Beinen (12 Bilder, Knie und Wippen), die XXL-Ziege mit ihren eigenen gezeichneten,
+  weich gebogenen Beinen (16 Bilder, Sebastian: „das sieht schon besser aus“, danach „etwas runder“). Meshy malt die
+  ferne Seite in jeder Pose gleich; dafür etwa 78 Credits verbraucht, Stand danach etwa 1.031.
+- AP-07: Zwischenbilder über die Gemini-API (Freigabe 1 $, verbraucht etwa 0,63 $).
+- Zeile 8 und 23: Modell 08/15 hält die Ofentür (PF-B07); die Figur lädt das Hausmeister-Blatt. Oma steigt durch die
+  Luke (PF-B04), Lukenklappe offen (PF-G12).
+- Zeile 16: Pixels Kletterpartie an der Säule (W2-P63, Bogen v3 ohne Säule).
+- Zeilen 25 bis 27, Welt 4: Tasten-Effekte als Shader (B41 bis B46), Glücksrad dreht, Regenwolke, Krabbelkiste,
+  Presse, blinzelndes Auge (B16, B21, B22, B51), Rauschen (B50), Balken federn (B49), Werbespot-Set (B34), winkende
+  Hände und Käse-Platsch (B25, B33, Gemini), Lachkonserven-Maschine als Prop, wackelt beim Lachen (B19, G10),
+  Comic-Panels auf eigenem Sortier-Bildschirm (G05), Archivband als Bild-in-Bild (R14), Max landet liegend auf dem
+  Testbild (F04). G09 ist durch gemalte Räume und Figuren abgedeckt. Zurückgestellt: Laufband (B31, Gemini-Band
+  passt nicht zum Knick), Band klatscht (B38, würde Quote und Kamera verdecken).
+- Gemini Welt 4 und Reste: etwa 2,52 $ von 7 $.
 
 ## Budget-Abgleich (3.12., 08:50)
 

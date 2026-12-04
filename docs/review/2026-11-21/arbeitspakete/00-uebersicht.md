@@ -58,8 +58,8 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-03](AP-03-gangtempo-und-bewegung-im-code.md) | Gang-Tempo aus der Schrittweite, Ruhe nicht im Gleichtakt, Bewegungshelfer im Code | 1 | 3 | 0 | 0 € | erledigt (PR #52 gemergt) |
 | [AP-04](AP-04-figurenposition-abgleichen.md) | Figuren-Position abgleichen (Voraussetzung für alle Regie-Pakete) | 1 (klein, vor AP-09 bis AP-12) | 9 | **2** | 0 € | erledigt (PR #52 gemergt) |
 | [AP-05](AP-05-standpunkte-und-hingehen.md) | Standpunkte, Blickrichtung und Hingehen beim Reden und Übergeben | 2 | 22 | 0 | 0 € | Erledigt (PR #52; Teil 4 und 5 in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen, Gesprächsplätze als Layout-Feld `gespraech`) |
-| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | offen; wartet auf Meshy-Läufe über Sebastians PC (pc-arbeitsliste.md, Zeilen 1 bis 4) |
-| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | Teil erledigt (PR #52; in PR #55 Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma und Mutter); Rest am PC: Meshy-Clips und Lauf-Rig (pc-arbeitsliste.md, Zeilen 5 bis 10) |
+| [AP-06](AP-06-vierbeiner-ueber-meshy.md) | Vierbeiner über Meshy-Clips: Pixel, Minka, Ziegen, Hofkater | 2 (Versuch in Welle 1 möglich) | 3 | 0 | Meshy-Credits (Versuch 10–25) | erledigt (PR #55, 4.12.): Pixel aufstehen, hinlegen, aufwachen, schnuppern; Minka-Gang mit allen vier Beinen und Putzen; XXL-Ziege mit gebogenen gezeichneten Beinen; Hofkater Schwanzzucken; Doku R5-EXT-03. Offen bleibt nur der Kandidat Pixel `fressen` (keine Szene verlangt ihn) |
+| [AP-07](AP-07-menschen-gesten-meshy-rig.md) | Gesten und Bewegungen der Menschen nacharbeiten (Meshy-Clip plus Teile-Rig) | 2 | 6 | 0 | Meshy-Credits (60–150) | erledigt bis auf zwei Reste (PR #52, PR #55, 4.12.): hinsetzen, diskus, Halbposen, Katapult, Fächerwedler (alte drei Posen nach Sebastian), Waldemar, Hinknien, Goblin-Pickel, Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma, Mutter, Modell 08/15. Offen: Leonidas Schritt zurück (pc-arbeitsliste Zeile 24) und die Welt-4-Haltungsvorlagen (Zeilen 21 und 22), beide gehen an den Thread der Welt-4-Posenbögen |
 | [AP-08](AP-08-effekte-und-fehlende-bewegungen.md) | Effekte und fehlende Bewegungen (Malen, Code, freie Effekt-Quellen) | 2 | 3 | 0 | Credits oder API, Kauf ≤ 12 € | Teil erledigt (PR #55: Landung mit Pixel auf dem Kopf, Kaugummiblase, Dampfseufzer, Smaugis Rauchringe, Schwan, Fußbad, Gollos Ring); Rest am PC (pc-arbeitsliste.md, Zeilen 11 bis 13) |
 | [AP-09](AP-09-regie-prolog-und-zwischenspiele.md) | Szenen-Regie Prolog und Zwischenspiele | 3 | 8 | 0 | 0 € | Teil erledigt (Teil 1 und 2 in PR #52; Werbeblock und Pixel niest in PR #55); Rest: Hinknien und Fressen über AP-06/07 (PC) |
 | [AP-10](AP-10-regie-welt-1.md) | Szenen-Regie Welt 1 | 3 | 16 | 0 | 0 € | Teil erledigt (Teil 1 bis 3, Toadi im Luftschloss; Zeldinas Stab fliegt zu ihr in PR #55); Rest am PC: Gänge für Auftritte (R5-AN-10), Minka (AP-06) |
@@ -92,6 +92,8 @@ Bezahlt wird nur in AP-06, AP-07, AP-08, AP-13 und AP-14. Die übrigen Pakete si
 - Menschen-Gesten: 60 bis 150 Credits.
 - Effekte und Grafik: hängt davon ab, wie viel Sebastian im Chat malt.
 - Kann-Kauf für Effekte: höchstens etwa 12 €.
+
+Tatsächlich verbraucht bis 4.12. nachmittags (Prio 1): Meshy für AP-06 am 4.12. etwa 78 Credits (Kontostand danach etwa 1.031), Gemini-API AP-07 etwa 0,63 $ von 1 $, AP-08 bis AP-14 etwa 2,17 $ von 9 $, Finale etwa 5,11 $ von 10 $, Welt 4 und Reste etwa 2,52 $ von 7 $. Einzelheiten in `pc-arbeitsliste.md`.
 
 Jeder Thread nennt vor dem ersten Aufruf Stückpreis und Kontostand, holt die Freigabe als wörtlichen Satz und meldet sich bei 70 % der Grenze.
 

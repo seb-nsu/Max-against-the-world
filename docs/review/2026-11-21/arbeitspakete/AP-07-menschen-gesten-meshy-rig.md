@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52; in PR #55 Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma und Mutter); Rest am PC: Meshy-Clips und Lauf-Rig (pc-arbeitsliste.md, Zeilen 5 bis 10) |
+| **Status** | erledigt bis auf zwei Reste (PR #52, PR #55, 4.12.): hinsetzen, diskus, Halbposen, Katapult, Fächerwedler (alte drei Posen nach Sebastian), Waldemar, Hinknien, Goblin-Pickel, Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma, Mutter, Modell 08/15. Offen: Leonidas Schritt zurück (pc-arbeitsliste Zeile 24) und die Welt-4-Haltungsvorlagen (Zeilen 21 und 22), beide gehen an den Thread der Welt-4-Posenbögen |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |

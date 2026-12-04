@@ -29,9 +29,11 @@ Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbö
 | Welt 4 | Comic-Kanal: Max, Käsemann und Pixel mit Kontur und Rasterpunkten (Shader), Welle beim ersten Umschalten (W4-G7, W4-B40); Messingschild am Porträt als Nahansicht (W4-N02), Pausentafel vor Mitternacht (W4-N03, zählt nicht für „Neugier“), lebendige Hintergründe | Nahansichten schließen mit Klick; Erfolg „Neugier“ bei 16 Nahansichten; nach dem Verlassen des Comic-Kanals und nach dem Laden eines Spielstands dort stimmt der Look |
 | Zwischenspiele und Finale | Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch; Finale mit Oma, Mutter, Robo, Abspann-Fotos, Werbeblock | Pixel wacht beim Figurenwechsel auf und geht normal; Finale bis zum Abspann durchspielen |
 | Nahansichten | Schrift Nunito ExtraBold, alle DE und EN neu | Texte passen in ihre Felder (Fährtafel Welt 2) |
+| Welt 4, Tag 4.12. | Tasten-Störungen beim Umschalten, Pause, Rückspulen, Suchlauf, Kanal 999; Sortier-Bildschirm der Comic-Panels; Archivband als Bild-in-Bild; Max landet liegend auf dem Testbild, Pixel auf der Brust; Lachkonserve wackelt | Panels mit Maus, Tastatur und Controller legen und zurücknehmen; Ankunft mit Esc überspringen: Pixel steht danach am Boden; Bild-in-Bild verschwindet nach W4_STUD_NAR_0260 |
+| Welt 2 und Finale, Tag 4.12. | Pixels Kletterpartie an der Säule; Oma steigt durch die Luke; Modell 08/15 hält die Ofentür bis F1d; Minka und XXL-Ziege mit neuem Gang | Pixel steht nach der Kletterpartie im Heu auf; Roboter verlässt die Tür nach F1d |
 | Übergebene Funde | R5-W1-44, R5-W2-18, R5-W2-33 (d) | wie in AP-24 beschrieben |
 
-Noch nicht in PR #55 (PC-gebunden, siehe `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Meshy- und Lauf-Rig-Reste von AP-06 und AP-07, der Aseprite-Durchgang (Münder, Feinschliff), Bildfolgen mit Quellen auf `E:`.
+Noch nicht in PR #55 (siehe „Noch offen“ in `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Welt-4-Posenbögen W4-P01 bis P29 mit den Bewegungen W4-B01 bis B15, Haltungsvorlagen und Leonidas' Schritt zurück (alles Thread Welt-4-Posenbögen), der Aseprite-Durchgang (Münder, Werkbank-Ablage, Laufband W4-B31).
 
 ## Vor der Steam-Seite auffrischen
 
