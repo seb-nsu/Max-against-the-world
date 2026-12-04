@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52 gemergt); Rest wartet auf Meshy-Clips und Lauf-Rig am PC |
+| **Status** | Teil erledigt (PR #52; in PR #55 Gänge für Kommissar, Sitcom-Vater, Dr. Werbepause, Oma und Mutter); Rest am PC: Meshy-Clips und Lauf-Rig (pc-arbeitsliste.md, Zeilen 5 bis 10) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |

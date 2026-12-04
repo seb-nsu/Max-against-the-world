@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Positionen in der R13-Szene; Abschied kürzen braucht Text |
+| **Status** | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
@@ -94,7 +94,7 @@ Welt 3 ist die sauberste Welt, aber zwei Wendepunkte sind nicht zu sehen: das D�
 - **Hausmeister-Abgang (R5-AN-65, Weg):** Steht Max auf dem Weg, rollt der Hausmeister mit seiner Roll-Bildfolge hinter ihm vorbei (18 px weiter hinten) statt durch ihn hindurch. GIF `ap12_hausmeister_hinter_max.gif`.
 - Tests: `welt_3_anspiel.gd` 201/0, `prolog_durchlauf.gd` 989/0, `alles_pruefen` grün.
 
-**Offen für Teil 2:** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
+**Damals offen für Teil 2 (überholt, gültig ist der Status oben):** Max, Kalle und Rebell stehen in der R13-Szene eng (R5-P-12, Positionen); Abschied in der Basis kürzen und ein Überspringen gesehener Szenen (R5-W3-25, Rest: Kürzen ist eine Textänderung und wartet auf Sebastian).
 
 ## Belege und Quellen
 

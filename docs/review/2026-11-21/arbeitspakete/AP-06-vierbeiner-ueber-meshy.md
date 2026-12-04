@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | offen; wartet auf Meshy-Läufe über Sebastians PC |
+| **Status** | offen; wartet auf Meshy-Läufe über Sebastians PC (pc-arbeitsliste.md, Zeilen 1 bis 4) |
 | **Thread / PR** | – (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 (Versuch in Welle 1 möglich) |

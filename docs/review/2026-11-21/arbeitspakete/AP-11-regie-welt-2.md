@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1, PR #52 gemergt); Rest offen: Abschied, Pixels Kletterpartie, Trainings-Kiste; Sobek als Gefolge: Zeile W2_INV_PIX_0085 seit 03.12. da, sichtbares Kriechen fehlt |
+| **Status** | Teil erledigt (Teil 1 und 2: Abschied, Training, gelber Wedler, Hermes, Schreiber; Sobek kriecht als Gefolge, 3.12.); Rest am PC: Pixels Kletterpartie (W2-P63 ohne Säule neu) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
@@ -58,7 +58,7 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
   neben Ramses (Layout-Effekt mit dem Idle-Teil seines Bogens, Raumlicht wie die Figuren, ohne Text), der blaue
   bleibt rechts. Beleg: `prio1/ap11_gelber_faecherwedler.png`. Hermes: auf der Stelle `joggen_posen`, über
   Strecke `joggen` („Beide: Stelle und Strecke“).
-- Offen: Pixels Kletterpartie (R5-W2-29, braucht Posen und ein Sandalen-Bild, siehe `pc-arbeitsliste.md`),
+- Damals offen (überholt, gültig ist der Status oben): Pixels Kletterpartie (R5-W2-29, braucht Posen und ein Sandalen-Bild, siehe `pc-arbeitsliste.md`),
   Sobek als Gefolge (Text im anderen Thread), Speer-Bild.
 
 ## Zulieferungen
@@ -102,7 +102,7 @@ Welt 2 hat die meisten Szenen, die nur als Erzählertext vor einem Standbild lau
 - Tests: `welt_2_anspiel.gd` 108/0, `alles_pruefen` grün.
 - GIFs in Spieltempo: `ap11_stadionlauf.gif`, `ap11_finaltag.gif`, `ap11_parade.gif` (Projektordner `prio1/`).
 
-**Offen für Teil 2:** Abschied (R5-W2-51, Rest), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Sobek als Gefolge (R5-W2-09; die vorgeschlagene Zeile „Komm mit …“ ist eine Textänderung und wartet auf Sebastian), ungenutzte Gesten (R5-AN-14), Speer-Bild.
+**Damals offen für Teil 2 (überholt, gültig ist der Status oben):** Abschied (R5-W2-51, Rest), Pixels Kletterpartie (R5-W2-29), Trainings-Kiste (R5-AN-67), Sobek als Gefolge (R5-W2-09; die vorgeschlagene Zeile „Komm mit …“ ist eine Textänderung und wartet auf Sebastian), ungenutzte Gesten (R5-AN-14), Speer-Bild.
 
 ## Belege und Quellen
 

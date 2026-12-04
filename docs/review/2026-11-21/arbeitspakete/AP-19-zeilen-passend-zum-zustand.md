@@ -89,7 +89,7 @@ Zeilen, die nicht zum Stand passen (M-10), und Ablehnungszeilen aus dem Ersatzpo
   Pixel auf den Philosophen wie auf die Tonne (R5-W2-14); Welt-3-Zurufe: „Er wischt im Kreis“ nur mit Hausmeister
   (R5-W3-09), Pastillen-Zuruf erst mit Pastillen (GD-W3-06), Pixel in der Simulation erst auf der Leitung
   (R5-W3-02), Regel `zuruf_ok`.
-- Offen: alle Stellen, die eine eigene Zeile brauchen (Liste in `docs/offene-punkte.md`).
+- Damals offen (überholt, gültig ist der Status oben): alle Stellen, die eine eigene Zeile brauchen (Liste in `docs/offene-punkte.md`).
 
 ## Zulieferungen
 

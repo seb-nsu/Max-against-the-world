@@ -85,7 +85,7 @@ In der Cloud eingebaut (PR #55), Quellen in `/mnt/project-files/prio1/quellen_03
   (W1-P02, Stab aus dem Bogen geschnitten). Zeile 18: Tavernenschild und Aufsteller (R5-W1-09); der zweite Kessel
   bleibt, weil Alwin in Welt 1 nie mit eigenem Kessel rührt (R5-W1-21). Zeile 28: Kerze auf dem Tresen (W1-B88)
   mit Kerzenprop und Gollos Ring von Hand (W1-G09). Zeile 31: Pixel auf dem Handtuch als Geste
-  `handtuch_schlafen` im Blatt, der Ort im Zwischenspiel 3 ist noch offen.
+  `handtuch_schlafen`, im Zwischenspiel 3 nach der Ankunft als Ruhe-Schleife (Sebastian, 4.12.).
 - Finale: Pixel auf dem Schrank und Sturz (PF-F15), Dampf und Teig (PF-B09, B10), Mutter liest die Liste (PF-B05),
   Zeldina setzt den Stab in den Riegel (PF-B06), Abspann-Fotos 1 bis 5 mit den Requisiten (PF-G15).
 - Welt 4: lebendige Hintergründe und Zeilen-Effekte aus Zeile 25, soweit sie zum gemalten Raum passen (siehe

@@ -2,7 +2,7 @@
 
 Hier steht nur, was noch offen ist. Erledigtes steht in der Git-Historie, die gültigen Entscheidungen mit Begründung in `entscheidungen.md`. Ist ein Punkt erledigt, wird er hier gestrichen und, falls er etwas entscheidet, in `entscheidungen.md` und der Besitzer-Datei eingetragen.
 
-Stand 11. November 2026. Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
+Angelegt am 11. November 2026, zuletzt nachgeführt am 4. Dezember 2026 (Abgleich mit dem Review vom 21. November). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
 
 ## Entscheidungen und Aufgaben von Sebastian
 
@@ -159,7 +159,7 @@ In der Nacht galt Sebastians Regel „keine Texte ändern“. Umgesetzt wurde nu
 
 - **AP-15 bis AP-18:** Textreste am 03.12. erledigt. R5-W1-44 (Waldemar nach dem Laden) und R5-W2-18 (Hand verliert Gegenstand) gehen an den Klick-Durchspieltest.
 - **AP-19, AP-20:** erledigt; R5-W2-33 (d) (Gegenstand in der Hand geht beim Raumwechsel verloren) geht an den Klick-Durchspieltest.
-- **AP-21, AP-22:** erledigt (03.12.). Neue Grafikwünsche aus den Textrunden liegen im Prio-1-Thread (gemeldet 03.12.): Nahansicht Zeugnis in Welt 1 neu malen (Moderwort, Schrift), Sobek kriecht Pixel als Folger hinterher, ein Zombie verbeugt sich (FRIE_MAX_0090), wahlweise Grafik für das Bar-Minispiel.
+- **AP-21, AP-22:** erledigt (03.12.). Neue Grafikwünsche aus den Textrunden liegen im Prio-1-Thread (gemeldet 03.12.): Nahansicht Zeugnis in Welt 1 neu malen (Moderwort, Schrift), Sobek kriecht Pixel als Folger hinterher (erledigt 3.12., `welt_2.gd`), ein Zombie verbeugt sich (FRIE_MAX_0090), wahlweise Grafik für das Bar-Minispiel.
 - **AP-23:** erledigt (03.12.). Beim Welt-4-Einbau nachsehen: Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen.
 - **AP-25:** erledigt am 03.12. Offen bei Sebastian: fünf gemergte Zweige löschen (Liste in der AP-25-Datei) und „Automatically delete head branches“ einschalten.
 

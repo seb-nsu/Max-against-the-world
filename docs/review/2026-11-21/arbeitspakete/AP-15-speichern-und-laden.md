@@ -60,7 +60,7 @@ Vier der acht kritischen Funde: Gegenstände fehlen nach dem Laden eines ältere
 - **Test:** `tests/speichern_laden.gd` (16 Prüfungen, in der CI): älterer Stand, zweites Laden, Gespräch im
   frischen Prozess, Gespräch ohne Eintrag im Stand, Zahlen in Listen.
 
-Offen: R5-W1-44 (Waldemar nach dem Laden; `CQRaum.figuren_einrenken()` aus AP-04 stellt Figuren außerhalb des Raums an ihren Layout-Platz zurück, das dürfte es beheben, nicht nachgestellt), R5-W1-39 (Pixel-Zurufe nach dem Laden), R5-P-07 (Hauptmenü ohne
+Damals offen (überholt, gültig ist der Status oben): R5-W1-44 (Waldemar nach dem Laden; `CQRaum.figuren_einrenken()` aus AP-04 stellt Figuren außerhalb des Raums an ihren Layout-Platz zurück, das dürfte es beheben, nicht nachgestellt), R5-W1-39 (Pixel-Zurufe nach dem Laden), R5-P-07 (Hauptmenü ohne
 Neustart); das Welt-3-Ende ist nur im Code und als Methodenprüfung getestet, nicht mit einem echten Stand.
 
 ## Umsetzung Teil 2 (Nacht 03.12., PR #54, nur Software und Grafik)

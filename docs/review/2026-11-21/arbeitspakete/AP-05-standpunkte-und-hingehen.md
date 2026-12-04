@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52 gemergt); Rest offen: XXL-Ziege, Kern, Verhör/Anklage aus der Ferne, Gehe-Punkte im Layout |
+| **Status** | Teil erledigt (PR #52, Teil 4 vom 3.12. in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen); Rest: Gehe-Punkte mit Blickrichtung als eigenes Layout-Feld (Prio-1-Thread, Cloud) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
@@ -117,4 +117,4 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
 - **Cicero** (Sebastian, 2.12.): hinter dem Pult, kleiner (Layout `figur_skala`), das Pult verdeckt ihn bis zur Hüfte. Im Pult-Ausschnitt `rednerpult_vorn.png` steckten Himmel, Bäume und Menge; freigestellt.
 - **Teil 2:** Toadi rennt bis auf rund 85 Pixel an Max heran (R5-AN-53). Pixel setzt sich nach dem Umgarnen neben Minka (R5-AN-55). Vor den Würfen am Finaltag tritt Leonidas auf 150 Pixel zurück, Max wirft von ihm weg (R5-AN-68; fliegender Speer und Diskus-Übergang bleiben für AP-07/AP-08). Aus der Luke kommend geht Max im Treppenhaus ein paar Stufen herunter (R5-P-22). Im Zwischenspiel geht Max vom Zapp-O-Mat weg rechts neben Opa (R5-P-23). Die Abnehmer in den Abstellkammern stehen verteilt statt in einer Reihe vor Smaugi (R5-W1-30).
 - **Sphinx** (R5-W2-10): Gesprächsplatz im Sand vor den Pfoten (`walk_to_point` der Figur).
-- **Noch offen:** GD-W1-10 (XXL-Ziege), R5-W3-17 (Kern vom Eingang), R5-W1-16, GD-W2-10, R5-W2-27/49 (Verhör und Anklage aus der Ferne), R5-W3-03, Gehe-Punkte mit Blickrichtung im Layout.
+- **Damals noch offen (überholt, gültig ist der Status oben):** GD-W1-10 (XXL-Ziege), R5-W3-17 (Kern vom Eingang), R5-W1-16, GD-W2-10, R5-W2-27/49 (Verhör und Anklage aus der Ferne), R5-W3-03, Gehe-Punkte mit Blickrichtung im Layout.

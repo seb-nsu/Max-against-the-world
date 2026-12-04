@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (2 Punkte, PR #52 gemergt); Rest wartet auf neue Bilder von Sebastian |
+| **Status** | Teil erledigt (PR #52; Dorfplatz-Schilder, Kerze und Ring in PR #55); Rest am PC: pc-arbeitsliste.md, Zeilen 17 und 18 |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 bis 2 (Sebastian liefert Bilder) |
@@ -53,7 +53,7 @@ Platzhalter im Spiel (Pack-Fenster mit „Dos“-Feld, Hebel-Minispiel, Rede-Rin
   und verdeckt sie bis Rätsel 9. Zeile und Nahansicht unverändert (Nahansicht spiegeln hieße die Schrift im
   Bild spiegeln). Beleg: `prio1/ap13_maklerin_vor_kritzelei.png`.
 
-Offen: Punkte 1 bis 3 und 5 sowie Besen, Schilder, Kessel und Portalgerät aus Punkt 4 (brauchen neue Bilder
+Damals offen (überholt, gültig ist der Status oben): Punkte 1 bis 3 und 5 sowie Besen, Schilder, Kessel und Portalgerät aus Punkt 4 (brauchen neue Bilder
 aus Sebastians Gemini-Chat).
 
 ## Zulieferungen

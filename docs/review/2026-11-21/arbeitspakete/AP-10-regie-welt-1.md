@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1 und 2, PR #52 gemergt); Rest wartet auf Bilder und Gänge (Zauberstab, Auftritte, Minka) und einen Platz für Toadi |
+| **Status** | Teil erledigt (Teil 1 bis 3, Toadi im Luftschloss; Zeldinas Stab fliegt zu ihr in PR #55); Rest am PC: Gänge für Auftritte (R5-AN-10), Minka (AP-06) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
@@ -94,7 +94,7 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - **Zeugnis** (R5-W1-22): erst nach Alwins Satz im Inventar.
 - **Kreuzungen** (R5-AN-77a): Pixel geht zur Kreuzung, bevor er sich schüttelt.
 - **Ziegen über die Brücke** (R5-AN-58): jede geht mit ihrem Gang auf die Brücke, die Plätze liegen nebeneinander, die XXL-Ziege bleibt am linken Brückenkopf.
-- **Noch offen:** siehe Teil 2.
+- **Damals noch offen (überholt, gültig ist der Status oben):** siehe Teil 2.
 
 ## Umsetzung Teil 2 (2./3. Dezember 2026)
 
@@ -104,7 +104,7 @@ In Welt 1 stehen die Schlüsselszenen nur im Text: die Gesangsnummer findet auß
 - **Thronsaal-Finale** (R5-W1-36 a, b): Max stellt sich links vor Moderwort (x 290). Toadi stürmt vor 0540 durch den Eingang herein und keucht.
 - **Gesangsnummer** (R5-W1-17): Max geht vom Eingang zu den Niesrosen, die Kamera folgt. Waldemar steht neben dem Kürbisturm, Toadi steht als Zuschauer neben Rotkäppchen.
 - **Sprecher außerhalb des Bildes** (R5-W1-05): `Spiel.sagen` schwenkt die Kamera zum Sprecher, wenn er mehr als 290 px von der Bildmitte entfernt steht. Spricht Max oder geht er los, schwenkt sie zurück, spätestens am Ende der Szene. Das betrifft etwa Grimmzahns „STREIK!“, die Maklerin und Zeldinas „Ich.“.
-- **Noch offen:** Zeldinas Zauberstab als Prop (Bild fehlt, R5-W1-36 c), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b), Routen-Hotspots für Bodenklicks durchlässig machen (R5-W1-27, gehört zu AP-17).
+- **Damals noch offen (überholt, gültig ist der Status oben):** Zeldinas Zauberstab als Prop (Bild fehlt, R5-W1-36 c), Gänge für Auftritte (R5-AN-10), Minka hinter dem Vorleger (R5-AN-74b), Routen-Hotspots für Bodenklicks durchlässig machen (R5-W1-27, gehört zu AP-17).
 
 ## Umsetzung Teil 3 (3. Dezember 2026, Tag)
 
