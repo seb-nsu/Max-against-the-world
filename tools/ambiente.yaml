@@ -34,7 +34,7 @@ W1-B65:
   raster: 8x1
   anker: unten
   bilder: [2, 3, 4, 5, 6, 7, 8]      # Bild 1 ohne Dampf
-  breite: 56
+  breite: 84
 W1-B65-feuer:
   quelle: runde2/ambiente/W1-B65_kessel_b.png
   ziel: kessel_feuer
@@ -519,3 +519,24 @@ W4-B48:
   raster: 4x1
   anker: mitte
   breite: 90
+W1-B89:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B89_smaugi_atem.png
+  ziel: w1_smaugi_atem
+  raum: w1_bg_abstellkammern_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 44
+W1-B90:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B90_schwan_wasserringe.png
+  ziel: w1_schwan_ringe
+  raum: w1_bg_wasserschloss_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 84
+W1-B91:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B91_fussbad.png
+  ziel: w1_fussbad
+  raum: w1_bg_trollbruecke_v01.png
+  raster: 4x1
+  anker: zelle
+  hoehe: 48

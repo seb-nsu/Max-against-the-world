@@ -4404,6 +4404,17 @@
       1,
       4
      ]
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_schwan_ringe.png",
+     "bilder": 4,
+     "pos": [
+      532,
+      284
+     ],
+     "fps": 3,
+     "z": -1
     }
    ],
    "figuren": [
@@ -7093,6 +7104,22 @@
      "pause": [
       1,
       4
+     ]
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_smaugi_atem.png",
+     "bilder": 4,
+     "pos": [
+      280,
+      166
+     ],
+     "fps": 4,
+     "z": 1,
+     "ablauf": "einmalig",
+     "pause": [
+      2,
+      5
      ]
     }
    ],

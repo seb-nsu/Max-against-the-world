@@ -10,12 +10,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prolog und Finale (PF) | 50 | 4 | 0 | 0 | 13 | 67 |
-| Welt 1 (W1) | 87 | 0 | 0 | 0 | 7 | 94 |
+| Welt 1 (W1) | 90 | 0 | 0 | 0 | 4 | 94 |
 | Welt 2 (W2) | 97 | 0 | 0 | 0 | 5 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 127 | 3 | 0 | 1 | 3 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **458** | **8** | **0** | **1** | **100** | **567** |
+| **gesamt** | **461** | **8** | **0** | **1** | **97** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -179,9 +179,9 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | nein | nicht eingebaut | Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop |
 | W1-P01 | Pixel niest | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W1-P02 | Zeldina Thronsaal | Posenbogen | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
-| W1-B89 | Smaugi: Atem | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
-| W1-B90 | Schwan: Wasserringe | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
-| W1-B91 | Waldemar: Fußbad blubbert | Effekt | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13; Effekte Welt 1 nur, wenn die CC0-Schleifen nicht passen |
+| W1-B89 | Smaugi: Atem | Effekt | quellen_031220/nacharbeit/W1-B89_smaugi_atem.png | – | eingebaut (PR #55) | Rauchringe vor der Schnauze, alle 2 bis 5 s (Layout abstellkammern) |
+| W1-B90 | Schwan: Wasserringe | Effekt | quellen_031220/nacharbeit/W1-B90_schwan_wasserringe.png | – | eingebaut (PR #55) | Ringe hinter dem Schwan auf dem Wasser, Schleife (Layout wasserschloss) |
+| W1-B91 | Waldemar: Fußbad blubbert | Effekt | quellen_031220/nacharbeit/W1-B91_fussbad.png | – | eingebaut (PR #55) | Blasen über dem Zuber zur Zeile W1_BRUE_WAL_0960 (effekte.gd); Dampffahnen gehen beim Verkleinern verloren |
 | W1-G09 | Requisiten Welt 1 (1×3: Zauberstab, Ring, Kerze) | Gegenstände | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
 | W2-B01 | Sobek, an Land: Kriechen | Bewegung | runde2/W2-B01_sobek_kriechen_a.png | sobek_land_kriechen | eingebaut, in main (PR #30) |  |
 | W2-B02 | Hofkater: Beleidigt weggehen | Bewegung | runde2/W2-B02_hofkater_gehen_a.png | hofkater_weggehen | eingebaut, in main (PR #30) |  |
