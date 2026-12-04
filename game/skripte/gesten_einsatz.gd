@@ -557,7 +557,10 @@ const REDE_MAX := {
 	"FI_WOHN_MAX_0380": ["MAX", "talk_hand", "statt_talk"],
 }
 
-const RUHE := {}
+const RUHE := {
+	# Zwischenspiel 3 nach der Ankunft: Pixel schläft auf dem Handtuch aus Welt 3 (W3-N-05, offene-punkte W3-10)
+	"pixel": [{geste = "handtuch_schlafen", raum = "dachboden", zwischenspiel = 3, schalter = "ZS3_ANKUNFT"}],
+}
 
 const WARTEN := {
 	# Max ist die Spielfigur: nur, wenn der Spieler eine Weile nichts tut (Zurufe kommen nach 45 s)
@@ -659,5 +662,7 @@ static func passt(e: Dictionary, raum: String) -> bool:
 	if e.has("vor") and Zustand.geloest(e.vor):
 		return false
 	if e.has("schalter") and not Zustand.ist(e.schalter):
+		return false
+	if e.has("zwischenspiel") and int(Zustand.wert("ZWISCHENSPIEL", 0)) != int(e.zwischenspiel):
 		return false
 	return true

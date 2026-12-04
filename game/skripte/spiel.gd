@@ -1213,6 +1213,8 @@ func figur_wechseln(mit_zeile := true) -> bool:
 	Klang.geraeusch("wechsel")
 	C.player = C.get_character("Pixel") if C.player.script_name == "Max" else C.get_character("Max")
 	figur_gewechselt.emit(C.player)
+	if is_instance_valid(R.current) and R.current.has_method("ruhe_anwenden"):
+		R.current.ruhe_anwenden()   # wer jetzt gesteuert wird, steht auf (Pixel auf dem Handtuch)
 	if mit_zeile:
 		_wechsel_sagen.call_deferred()
 	return true

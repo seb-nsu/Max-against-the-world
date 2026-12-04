@@ -698,6 +698,7 @@ func zs_ankunft(nr: int) -> void:
 	await _vom_bildschirm_weg()
 	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].ankunft))
 	Zustand.setze("ZS%d_ANKUNFT" % nr)
+	ruhe_anwenden()  # Zwischenspiel 3: Pixel legt sich jetzt aufs Handtuch (CQGestenEinsatz.RUHE)
 	Spielstand.autospeichern()
 
 

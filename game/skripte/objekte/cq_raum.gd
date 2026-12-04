@@ -886,7 +886,7 @@ func ruhe_anwenden() -> void:
 		if not c is CQFigur or not c.has_method("objekt_id"):
 			continue
 		var soll := CQGestenEinsatz.ruhe_fuer(c.objekt_id(), raum_id())
-		if soll.is_empty() or not c.hat_animation(soll):
+		if soll.is_empty() or not c.hat_animation(soll) or c == C.player:   # die gesteuerte Figur ruht nicht
 			soll = ""
 		var vorher: String = c.get_meta("ruhe_geste", "")
 		if soll == vorher:
