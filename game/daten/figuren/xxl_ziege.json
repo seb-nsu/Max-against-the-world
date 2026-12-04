@@ -23,14 +23,8 @@
    "schleife": true,
    "schritt_px": 105
   },
-  "gehen": {
-   "von": 20,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": true
-  },
   "kauen": {
-   "von": 28,
+   "von": 20,
    "bilder": 2,
    "ms": 220,
    "schleife": true,
@@ -43,6 +37,22 @@
     1,
     1,
     1
+   ]
+  },
+  "gehen": {
+   "von": 22,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
    ]
   }
  }
