@@ -13,9 +13,9 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 129 | 3 | 0 | 1 | 1 | 134 |
+| Welt 3 (W3) | 130 | 3 | 0 | 1 | 0 | 134 |
 | Welt 4 (W4) | 67 | 1 | 0 | 0 | 70 | 138 |
-| **gesamt** | **475** | **8** | **0** | **1** | **83** | **567** |
+| **gesamt** | **476** | **8** | **0** | **1** | **82** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -464,7 +464,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-G03 | Unterstadt (2×3) | Gegenstände | welt3/gegenstaende/W3-G03_unterstadt.png (Gemini-API) | ja: welt3/gegenstaende/sprites/inventar: rote_/blaue_pastille, kaffeetasse, telefonbuchseite, farbcode_zettel, morse_tabelle | eingebaut, in main (PR #43) |  |
 | W3-G04 | Labor (1×5) | Gegenstände | welt3/gegenstaende/W3-G04_labor.png (Gemini-API) | ja: welt3/gegenstaende/sprites/inventar: portalgeraet, gummihuhn(_toedlich), energiezelle(_vereist) | eingebaut, in main (PR #43) |  |
 | W3-G05 | Omas Sparschwein (1×3, Szenen-Sprites für Rätsel 4, kein Inventar) | Gegenstände | welt3/gegenstaende/W3-G05_G06_sparschwein_locher.png (Gemini-API) | ja: welt3/gegenstaende/sprites/szene: sparschwein, rezeptrolle, scherben | abgedeckt durch Hintergrund oder Code-Effekt | Sparschwein im Küchenbild gemalt, ab Rätsel 4 Scherben-Variante des Hintergrunds; Rezeptrolle als eigenes Sprite nicht genutzt |
-| W3-G06 | Locher (1×2, Szenen-Sprites für das Zeitlupen-Ausweichen im Büroturm, kein Inventar) | Gegenstände | welt3/gegenstaende/W3-G05_G06_sparschwein_locher.png (Gemini-API) | ja: welt3/gegenstaende/sprites/szene: locher, konfetti | nicht eingebaut | Klon wirft per Geste `werfen`; ein fliegender Locher und Konfetti als eigenes Sprite fehlen in der Szene (offen, Claude) |
+| W3-G06 | Locher (1×2, Szenen-Sprites für das Zeitlupen-Ausweichen im Büroturm, kein Inventar) | Gegenstände | welt3/gegenstaende/W3-G05_G06_sparschwein_locher.png (Gemini-API) | ja: props/w3_locher.png von Hand (tools/nacharbeit/locher.py), Konfetti im Code | eingebaut (PR #55) | Locher segelt in Zeitlupe über Max, Konfetti-Spur (welt_3.gd, _locher_fliegt) |
 | W3-G07 | Deko Welt 3 (3×3) | Gegenstände | welt3/gegenstaende/W3-G07_deko.png (Gemini-API) | ja: welt3/gegenstaende/sprites/szene: gabel, pizzakartons, kuchen, pinnwand, origami_einhorn, handtuch, synthesizer, grossrechner, kuckucksuhr | abgedeckt durch Hintergrund oder Code-Effekt | Deko ist in den _v02-Hintergründen gemalt |
 | W3-N01 | Telefonbuchseite (Rätsel 8) | Nahansicht | welt3/nahansichten/W3-N01_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/telefonbuchseite.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |
 | W3-N02 | Akte (Regel 1) | Nahansicht | welt3/nahansichten/W3-N02_*.png (Sebastian, Gemini, 20.11.; Schrift perspektivisch mit tools/nahansichten_welt3_schrift.py, Entwürfe in nahansichten/v1) | ja: welt3/nahansichten/fertig/schmidts_akte.png und _en.png | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | Fassung 3 mit eigener Pixelschrift ohne Verzerrung (AP-08) |

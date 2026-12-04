@@ -961,6 +961,66 @@ func _pastillen_hinweis() -> void:
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
 		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+	_locher_fliegt()   # läuft nebenher, während der Erzähler die Zeitlupe beschreibt
+
+
+## W3-G06: Der Locher des Klons segelt in Zeitlupe über den zurückgebogenen Max hinweg und zieht eine Spur
+## Konfetti hinter sich her (W3_TURM_NAR_0080). Locher von Hand gesetzt (tools/nacharbeit/locher.py).
+const LOCHER := "res://grafik/props/w3_locher.png"
+const KONFETTI_FARBEN := [Color("f77622"), Color("fee761"), Color("63c74d"), Color("2ce8f5"), Color("e43b44"), Color("f4f4f8")]
+
+
+func _locher_fliegt() -> void:
+	var klon = C.get_character("Klon")
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(R.current) or not is_instance_valid(klon) \
+			or not klon.is_inside_tree() or not is_instance_valid(C.Max):
+		return
+	var raum: Node2D = R.current
+	var s: float = absf(C.Max.scale.y)
+	var richtung := signf(C.Max.position.x - klon.position.x)
+	if richtung == 0.0:
+		richtung = 1.0
+	var start: Vector2 = klon.position + Vector2(richtung * 24.0, -118.0) * Vector2(1.0, absf(klon.scale.y))
+	var ziel: Vector2 = C.Max.position + Vector2(richtung * 150.0, -150.0 * s)
+	var locher := Sprite2D.new()
+	locher.texture = load(LOCHER)
+	locher.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	locher.flip_h = richtung < 0.0
+	locher.scale = Vector2(s, s) * 1.4
+	locher.z_index = 40
+	locher.position = start
+	raum.add_child(locher)
+	var dauer := 3.2   # Zeitlupe
+	var t := raum.create_tween()
+	t.tween_method(func(k: float):
+		if is_instance_valid(locher):
+			locher.position = start.lerp(ziel, k) + Vector2(0, -sin(k * PI) * 40.0 * s)
+			locher.rotation = richtung * k * PI * 0.6, 0.0, 1.0, dauer)
+	var zaehler := 0
+	while t.is_running() and is_instance_valid(locher):
+		zaehler += 1
+		if zaehler % 2 == 0:
+			_konfetti(raum, locher.position - Vector2(richtung * 9.0 * s, 0), s)
+		await raum.get_tree().create_timer(0.07).timeout
+	if is_instance_valid(locher):
+		var weg := raum.create_tween()
+		weg.tween_property(locher, "modulate:a", 0.0, 0.3)
+		weg.tween_callback(locher.queue_free)
+
+
+func _konfetti(raum: Node2D, pos: Vector2, s: float) -> void:
+	for i in 2:
+		var punkt := ColorRect.new()
+		punkt.color = KONFETTI_FARBEN[randi() % KONFETTI_FARBEN.size()]
+		punkt.size = Vector2(2, 2) * maxf(1.0, roundf(s * 1.4))
+		punkt.position = pos + Vector2(randf_range(-4, 4), randf_range(-3, 3))
+		punkt.z_index = 39
+		raum.add_child(punkt)
+		var t := raum.create_tween().set_parallel()
+		t.tween_property(punkt, "position:y", punkt.position.y + randf_range(30.0, 60.0) * s, 2.4)
+		t.tween_property(punkt, "position:x", punkt.position.x + randf_range(-10.0, 10.0), 2.4)
+		t.tween_property(punkt, "modulate:a", 0.0, 0.8).set_delay(1.6)
+		t.chain().tween_callback(punkt.queue_free)
 
 
 func _zeitlupe_aufrichten() -> void:
