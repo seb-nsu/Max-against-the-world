@@ -4,8 +4,8 @@ Sebastian zu den Fassungen aus Meshy-Schlüsselposen: das rechte Vorderbein und 
 und ein Hinterbein von Minka bewegen sich nicht (Meshy zeichnet die Gegenseite in jeder Pose gleich).
 Deshalb jetzt per Code aus einem Standbild mit vier geraden Beinen: jedes Bein wird als eigenes Teil
 (größte zusammenhängende Fläche unterhalb des Bauchs in seiner Spalte) um die Hüfte bzw. Schulter gedreht.
-Standphase 60 Prozent (Bein schwenkt gleichmäßig von vorn nach hinten), Schwungphase hebt den Huf an und
-schwingt vor. Katzengang: hinten nah 0, vorne nah 1/4, hinten fern 1/2, vorne fern 3/4 Umlauf. Der
+Standphase 60 Prozent (Bein schwenkt gleichmäßig von vorn nach hinten), Schwungphase hebt den Huf an, knickt
+im Knie und schwingt vor; der Körper wippt leicht mit, 12 Bilder je Schritt (Sebastian: „etwas runder“). Katzengang: hinten nah 0, vorne nah 1/4, hinten fern 1/2, vorne fern 3/4 Umlauf. Der
 Körper bleibt, wie er ist; ein kurzer Stumpf jedes Beins bleibt am Körper, damit oben keine Lücke aufgeht.
 
 - XXL-Ziege: Standbild = erstes Ruhebild aus dem Spielblatt (dieselbe Zeichnung wie im Stand)
@@ -30,14 +30,16 @@ STAND = 0.6
 MINKA_PALETTE = np.array([(255, 255, 255), (192, 203, 220), (139, 155, 180), (90, 105, 136), (38, 43, 68)])
 
 
-def gang(a, oben, beine, winkel, hub, bilder=8, stumpf=3):
-    """beine: [(x0, x1, phase)], ferne zuerst. oben: erste Zeile unter dem Bauch."""
+def gang(a, beine, winkel, hub, bilder=12, beuge=30.0, wippen=1, stumpf=3):
+    """beine: [(x0, x1, phase, oben, knie)], ferne zuerst. oben: erste Zeile des Beins unter dem Körper,
+    knie: Zeile des Knies (dort knickt der Unterschenkel beim Vorschwingen um bis zu beuge Grad nach hinten).
+    wippen: so viele Pixel sinkt der Körper, wenn ein Beinpaar trägt (zweimal je Umlauf)."""
     H0 = a.shape[0]
     a = np.pad(a, ((0, 24), (0, 0), (0, 0)))    # Platz, damit gestreckte Beine unten nicht abgeschnitten werden
     h, w = a.shape[:2]
     koerper = a.copy()
     teile = []
-    for x0, x1, phase in beine:
+    for x0, x1, phase, oben, knie in beine:
         m = np.zeros((h, w), bool)
         m[oben:, x0:x1] = a[oben:, x0:x1, 3] > 0
         lab, n = ndimage.label(m)
@@ -56,18 +58,28 @@ def gang(a, oben, beine, winkel, hub, bilder=8, stumpf=3):
         koerper[rest] = 0
         ys, xs = np.nonzero(bein)
         top = ys.min()
-        teile.append((Image.fromarray(t), phase, (float(xs[ys < top + 3].mean()), float(top))))
+        kn = ys >= knie
+        knie_punkt = (float(xs[kn & (ys < knie + 3)].mean()) if (kn & (ys < knie + 3)).any() else float(xs.mean()), float(knie))
+        teile.append((Image.fromarray(t), phase, (float(xs[ys < top + 3].mean()), float(top)), knie_punkt))
     A = math.radians(winkel)
     out = []
     for i in range(bilder):
         o = Image.new("RGBA", (w, h))
-        for t, phase, dreh in teile:
+        for t, phase, dreh, kp in teile:
             p = (i / bilder + phase) % 1.0
             if p < STAND:
-                wk, hb = A * (1 - 2 * p / STAND), 0.0
+                wk, hb, kb = A * (1 - 2 * p / STAND), 0.0, 0.0
             else:
                 q = (p - STAND) / (1 - STAND)
-                wk, hb = -A + 2 * A * (0.5 - 0.5 * math.cos(math.pi * q)), hub * math.sin(math.pi * q)
+                wk = -A + 2 * A * (0.5 - 0.5 * math.cos(math.pi * q))
+                hb = hub * math.sin(math.pi * q)
+                kb = math.radians(beuge) * math.sin(math.pi * q)
+            if kb:   # Unterschenkel knickt nach hinten (Huf zieht nach, wie beim echten Schritt)
+                arr = np.asarray(t)
+                ober = arr.copy(); ober[int(kp[1]):] = 0
+                unter = arr.copy(); unter[:int(kp[1])] = 0
+                t = Image.fromarray(ober)
+                t.alpha_composite(Image.fromarray(unter).rotate(-math.degrees(kb), resample=Image.NEAREST, center=kp))
             # schräg ist das Bein kürzer: in der Standphase so weit strecken, dass der Fuß am Boden bleibt
             f = 1.0 / math.cos(wk) if hb == 0 else 1.0
             y0 = int(dreh[1])
@@ -78,7 +90,10 @@ def gang(a, oben, beine, winkel, hub, bilder=8, stumpf=3):
                 t.paste(lang, (0, y0))
             r = t.rotate(math.degrees(wk), resample=Image.NEAREST, center=dreh)   # positiv: Fuß nach vorn
             o.alpha_composite(r.crop((0, int(round(hb)), w, h)), (0, 0))
-        o.alpha_composite(Image.fromarray(koerper))
+        dy = int(round(wippen * (0.5 - 0.5 * math.cos(4 * math.pi * i / bilder))))
+        k = Image.new("RGBA", (w, h))
+        k.paste(Image.fromarray(koerper), (0, dy))
+        o.alpha_composite(k)
         out.append(np.asarray(o)[:H0])
     return out
 
@@ -117,9 +132,10 @@ def einbauen(fig, anim, bilder, ms, fest=()):
     print("\n".join(bericht))
 
 
-# Spalten der Beine (ferne zuerst) und Phase je Bein
-einbauen("xxl_ziege", "gehen", gang(ruhebild("xxl_ziege"), 196,
-         [(72, 110, .5), (204, 242, .75), (24, 62, 0), (166, 204, .25)], winkel=18, hub=8), 130,
-         fest={"gehen"})   # schon in Lage des Stands (aus dem Ruhebild gebaut)
-einbauen("minka", "walk", gang(minka_stand(), 42,
-         [(30, 44, .5), (48, 56, .75), (18, 29, 0), (56, 66, .25)], winkel=22, hub=2), 110)
+# Spalten der Beine (ferne zuerst): x0, x1, Phase, erste Zeile, Knie
+einbauen("xxl_ziege", "gehen", gang(ruhebild("xxl_ziege"),
+         [(72, 110, .5, 196, 222), (204, 242, .75, 196, 222), (24, 62, 0, 196, 222), (166, 204, .25, 196, 222)],
+         winkel=18, hub=8, beuge=35, wippen=2), 100, fest={"gehen"})   # schon in Lage des Stands
+einbauen("minka", "walk", gang(minka_stand(),
+         [(32, 43, .5, 43, 51), (48, 56, .75, 42, 50), (19, 31, 0, 46, 52), (56, 66, .25, 42, 50)],
+         winkel=22, hub=2, beuge=40, wippen=1), 80)
