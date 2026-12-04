@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 79 | 1 | 0 | 0 | 58 | 138 |
-| **gesamt** | **493** | **8** | **0** | **0** | **66** | **567** |
+| Welt 4 (W4) | 80 | 1 | 0 | 0 | 57 | 138 |
+| **gesamt** | **494** | **8** | **0** | **0** | **65** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -596,7 +596,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B31 | Fondue-Fabrik: Laufband | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B32 | Fondue-Fabrik: Deckel springt auf | Bewegung | quellen_031220/welt4/effekte/W4-B32_deckel.png | w4_deckel | eingebaut (PR #55) | Einmal-Effekt bei W4_FABR_NAR_0270 (SPLASH) |
 | W4-B33 | Fondue-Fabrik: Käse-Platsch | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B34 | Werbespot-Set: Couch-Magnet brummt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B34 | Werbespot-Set: Couch-Magnet brummt | Bewegung | – | Code: Raum-Effekt ausschnitt/brummen | eingebaut (PR #55) | Der gemalte Magnet zittert, bis das Set leer ist (tools/layout/welt-4.yaml, 04.12.) |
 | W4-B35 | Werbespot-Set: Stinkwolke | Bewegung | quellen_031220/welt4/effekte/W4-B35_stinkwolke.png | w4_stinkwolke | eingebaut (PR #55) | Einmal-Effekt bei W4_WERB_NAR_0200 |
 | W4-B36 | Empfang: Monitor am Tresen | Bewegung | quellen_031220/welt4/effekte/W4-B36_monitor.png | w4_monitor (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B37 | Zappmanns Studio: Monitorwand | Bewegung | quellen_031220/welt4/effekte/W4-B37_monitorwand.png | – | abgedeckt durch andere Grafik | Bogen hat zwei Reihen Monitore, die gemalte Wand drei; die Wand bleibt gemalt |

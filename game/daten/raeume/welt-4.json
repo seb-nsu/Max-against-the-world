@@ -4651,6 +4651,24 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      612,
+      86,
+      90,
+      82
+     ],
+     "bewegung": "brummen",
+     "pause": [
+      0.3,
+      0.9
+     ],
+     "dauer": 0.25,
+     "sonst": "R11c"
+    }
+   ],
    "hintergrund_nach": {
     "R11c": "res://grafik/hintergruende/w4_bg_werbespot_set_leer_v01.png"
    },

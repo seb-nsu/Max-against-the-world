@@ -344,6 +344,8 @@ werbespot_set:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[230, 286], [1050, 286], [1272, 300], [1272, 356], [8, 356], [8, 320]]
+  effekte:
+    - {art: ausschnitt, rect: [612, 86, 90, 82], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [640, 330]
