@@ -32,11 +32,10 @@ def farbe(b, c):
 def maske(b, auge_alt):
     """Käsemaske über den Augen (Überarbeitung 4.12. abends, Sebastian: der durchgehende gelbe Balken gefiel nicht).
 
-    Seitenansicht (ein Auge, Blick nach rechts): eine Augenmaske nur über dem Gesicht, von der Braue bis zum Wangenknochen und
-    vom Auge acht Pixel nach hinten bis zur Gesichtskante, an den Enden abgerundet, mit dunkler Kontur oben, unten und hinten, Schatten
-    unten und einem Käseloch; das Auge bleibt als Loch frei. Nach hinten läuft nur ein schmales Band (zwei Zeilen)
-    durchs Haar bis zum Knoten am Hinterkopf.
-    Vorderansicht (zwei Augen): die Maske über beiden Augen mit Kontur, Löcher an den Augen.
+    Seitenansicht (ein Auge, Blick nach rechts): eine runde Augenmaske (Ellipse ums Auge, vorn an der Gesichtskontur
+    abgeschnitten) mit Kontur rundum, Schatten unten und einem Käseloch; das Auge bleibt als Loch frei. Nach hinten
+    läuft nur ein dünnes dunkles Band durchs Haar bis zum Knoten am Hinterkopf.
+    Vorderansicht (zwei Augen): zwei runde Gläser mit Steg, Löcher an den Augen.
     Augenhöhe aus dem Augenweiß (ffffff) im Kopfbereich, sonst wie im letzten Bild derselben Bewegung.
     """
     m = b[..., 3] > 0
@@ -79,23 +78,23 @@ def maske(b, auge_alt):
         px = tuple(b[y, x, :3])
         return px == (255, 255, 255) or (px == (0x18, 0x14, 0x25) and (ax_l - 1 <= x <= ax + 1) and abs(y - ay) <= 1)
 
+    # Runde Maske (Sebastian, 4.12. abends: „wirkt eher wie eine Linie als eine runde Maske“): je Auge eine
+    # Ellipse, Seitenansicht etwas hinter das Auge versetzt und vorn an der Gesichtskontur abgeschnitten,
+    # Vorderansicht zwei Ellipsen mit Steg über der Nase.
     if frontal:
-        reihen = {-2: (ax_l - 2, ax + 2), -1: (ax_l - 3, ax + 3), 0: (ax_l - 3, ax + 3), 1: (ax_l - 3, ax + 3),
-                  2: (ax_l - 2, ax + 2)}
+        mitte_x = (ax + ax_l) / 2.0
+        ellipsen = [(ax_l + 0.5, ay, 4.2, 4.0), (ax - 0.5, ay, 4.2, 4.0), (mitte_x, ay - 0.5, 3.0, 1.6)]
     else:
-        # abgerundet: oben und unten kürzer, vorn bis an die Gesichtskante
-        reihen = {-3: (ax - 4, None), -2: (ax - 7, None), -1: (ax - 8, None), 0: (ax - 8, None), 1: (ax - 8, None),
-                  2: (ax - 7, None), 3: (ax - 5, None)}
-    for dy, (x0, x1) in reihen.items():
-        y = ay + dy
-        if not 0 <= y < b.shape[0]:
-            continue
+        ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6)]
+    for y in range(max(0, ay - 6), min(b.shape[0], ay + 7)):
         zeile = np.nonzero(m[y])[0]
         if len(zeile) == 0:
             continue
-        x1 = zeile.max() if x1 is None else min(x1, zeile.max())
-        for x in range(max(x0, zeile.min()), x1 + 1 if frontal else x1):   # Seitenansicht: Gesichtskontur bleibt
-            if not m[y, x]:
+        vorn = zeile.max()
+        for x in range(zeile.min(), vorn + 1):
+            if not m[y, x] or (not frontal and x >= vorn):   # Seitenansicht: Gesichtskontur bleibt
+                continue
+            if not any(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0 for cx, cy, rx, ry in ellipsen):
                 continue
             if ist_auge(y, x):
                 loch[y, x] = True
@@ -103,20 +102,18 @@ def maske(b, auge_alt):
                 feld[y, x] = True
     if not feld.any():
         return relativ
-    # Füllung, Schatten in der unteren Reihe, Kontur am Rand (oben, unten, hinten) und um die Augenlöcher
+    # Füllung mit Licht oben und Schatten unten, Kontur rundum und um die Augenlöcher
     fy, fx = np.nonzero(feld)
     for y, x in zip(fy, fx):
-        b[y, x, :3] = GELB_D if y >= ay + 1 else GELB
+        b[y, x, :3] = GELB_D if y >= ay + 2 else GELB
     fp = np.pad(feld | loch, 1)
-    rand = feld & ~(fp[:-2, 1:-1] & fp[2:, 1:-1] & fp[1:-1, :-2])
-    if frontal:
-        rand = feld & ~(fp[:-2, 1:-1] & fp[2:, 1:-1] & fp[1:-1, :-2] & fp[1:-1, 2:])
+    rand = feld & ~(fp[:-2, 1:-1] & fp[2:, 1:-1] & fp[1:-1, :-2] & fp[1:-1, 2:])
     lp = np.pad(loch, 1)
     um_loch = feld & (lp[:-2, 1:-1] | lp[2:, 1:-1] | lp[1:-1, :-2] | lp[1:-1, 2:])
     b[rand | um_loch, :3] = GELB_K
     # ein Käseloch hinter dem Auge (Seitenansicht)
     if not frontal:
-        for y, x in ((ay - 1, ax - 4), (ay, ax - 5)):
+        for y, x in ((ay - 2, ax - 5), (ay + 1, ax - 6), (ay - 1, ax - 6)):
             if 0 <= y < b.shape[0] and 0 <= x < b.shape[1] and feld[y, x] and not (rand | um_loch)[y, x]:
                 b[y, x, :3] = GELB_D
                 break
@@ -125,9 +122,8 @@ def maske(b, auge_alt):
         if len(zeile):
             hx = zeile.min()
             for x in range(hx + 1, ax - 8):
-                for y, c in ((ay - 1, GELB), (ay, GELB_K)):
-                    if m[y, x]:
-                        b[y, x, :3] = c
+                if m[ay - 1, x] and not feld[ay - 1, x]:
+                    b[ay - 1, x, :3] = GELB_K
             for dy, dx, c in ((0, 0, GELB_D), (-1, 0, GELB_K), (1, 0, GELB_K), (0, -1, GELB), (1, -1, GELB_D),
                               (1, -2, GELB_K), (-1, -1, GELB_K)):
                 y, x = ay + dy, hx + dx
