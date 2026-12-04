@@ -35,6 +35,8 @@ def gd_dateien() -> list[str]:
         teile = p.relative_to(SPIEL).parts
         if ".godot" in teile or teile[:1] == ("addons",) and teile[1] in FREMDE_ADDONS:
             continue
+        if teile[:1] == ("tests",) and len(teile) == 2 and teile[1].startswith("_"):
+            continue   # persönliche Arbeitskopien, nicht eingecheckt (.gitignore game/tests/_*)
         dateien.append(p.relative_to(SPIEL).as_posix())
     return dateien
 
