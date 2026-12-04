@@ -1302,7 +1302,7 @@ func _heureka() -> void:
 
 
 ## Platz auf dem Wurfhebel (Layout: Hebel bei x 440, Laufziel 445/290)
-const HEBEL_SITZ := Vector2(420, 296)
+const HEBEL_SITZ := Vector2(457, 296)   # Max sitzt auf dem Drehklotz (Sitz liegt 37 px links der Füße)
 ## Landeplätze der drei Würfe: kurz (zwei Meter), weiter Bogen, sauber
 const FLUG_ZIEL := [Vector2(495, 346), Vector2(540, 350), Vector2(528, 348)]   # vorn, vor Pixel
 const FLUG_HOEHE := [40.0, 110.0, 95.0]
