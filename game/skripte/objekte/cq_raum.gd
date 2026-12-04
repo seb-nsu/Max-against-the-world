@@ -417,19 +417,40 @@ func _partner_folgen(delta: float) -> void:
 
 ## Platz neben der aktiven Figur für den Partner: zuerst auf der bevorzugten Seite, dann weiter weg
 ## oder auf der anderen Seite, wenn dort schon eine Figur steht (Review 21.11., GD-W2-10: Pixel stand
-## im Hofkater). Ohne freien Platz der erste Vorschlag.
+## im Hofkater) oder ein hohes Prop davor liegt (4.12.: in Kapitolis verdeckte der Amboss Pixel bis
+## auf den Kopf). Ohne freien Platz der erste Vorschlag.
 func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
 	var basis := C.player.position
 	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
+	var ohne_weg := Vector2.INF   # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
 	for sx in [seite, -seite]:
-		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0]:
+		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0, FOLGEN_ABSTAND * 3.0]:
 			var p := basis + Vector2(sx * abstand, 0)
-			var weg := get_navigation_path(von, p)
-			if weg.is_empty() or weg[-1].distance_to(p) > 4.0:
+			if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
 				continue
-			if Spiel.figur_im_weg(p, [C.player, partner]) == null:
+			var weg := get_navigation_path(von, p)
+			if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
 				return p
-	return erster
+			if ohne_weg == Vector2.INF and abstand == FOLGEN_ABSTAND:
+				ohne_weg = p
+	return ohne_weg if ohne_weg != Vector2.INF and hinter_prop(erster) != null else erster
+
+
+## Sichtbares Prop, hinter dem eine Figur mit dem Fußpunkt p stünde: p liegt über der Grundlinie des
+## Props und in seiner Breite (mit Rand für die halbe Figur). Flache Dinge am Boden (Bettlaken,
+## Pfützen, unter 30 Pixel hoch) zählen nicht, sie verdecken höchstens die Pfoten.
+func hinter_prop(p: Vector2) -> CQProp:
+	for prop in get_props():
+		if not prop is CQProp or not prop.visible or prop.texture == null:
+			continue
+		var r = prop.bauplan().get("rect")
+		if not r is Array or r.size() < 4 or float(r[3]) < 30.0:
+			continue
+		var grund: float = prop.position.y + prop.baseline
+		var breit: bool = p.x > float(r[0]) - 15.0 and p.x < float(r[0]) + float(r[2]) + 15.0
+		if breit and p.y < grund and p.y > float(r[1]) + float(r[3]) * 0.3:
+			return prop
+	return null
 
 
 ## Lebendige Hintergründe (P16, Review): kleine Schleifen über gemalten Stellen. Layout „effekte“:

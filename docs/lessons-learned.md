@@ -117,6 +117,7 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Gesten, die eine zweite Figur mitmalen** (Max melkt mit gemalter Ziege), brauchen dasselbe wie `minka_umgarnen`: Die Raumfigur ist für die Dauer unsichtbar. Sonst stehen zwei Ziegen übereinander.
 - **Kamera zum Sprecher statt Stimme aus dem Off:** In breiten Räumen spricht eine Figur oft außerhalb des Bildes. `Spiel.sagen` schwenkt die Kamera hin und zurück, und `CQFigur.walk` gibt sie Max zurück, sobald er losgeht. Das braucht keine Änderung je Raum.
 - **Begleiter nach einer Szene hinlaufen lassen, nicht hinstellen:** `_zustand_anwenden()` stellt Begleiter an ihren Platz bei Max. Nach einer Szene, in der Max weit gegangen ist, springen sie sonst. `Welt1.begleiter_hinlaufen()` vorher aufrufen.
+- **Der Partner darf nicht hinter einem hohen Prop stehen** (Sebastian, 4.12.: in Kapitolis verdeckte der Amboss Pixel bis auf den Kopf, gerade in der Szene, in der er auf Pixel fällt). `CQRaum.partner_platz()` überspringt Plätze hinter sichtbaren Props über 30 Pixel Höhe (`hinter_prop()`) und nimmt dann die andere Seite. Beim Betreten ist die Navigation manchmal noch nicht bereit; dann gilt der freie Platz ohne Laufweg statt des ersten Vorschlags. Probe: `tests/werkzeuge/kapitolis_amboss_aufnahme.gd`.
 
 ### Nachtrag 2.12. (AP-03): Schrittweite statt Augenmaß
 
