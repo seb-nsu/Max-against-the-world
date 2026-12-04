@@ -120,6 +120,19 @@ func _lauf() -> void:
 		laeuft = false
 		await create_timer(0.2).timeout
 		C.player.geste_ende()
+	# Maske im Gang und beim Reden (kaesemann.py, Überarbeitung 4.12. abends)
+	_aufnehmen("kaesemann_laufen", 5.0)
+	var start: Vector2 = C.player.position
+	await C.player.walk_to(start + Vector2(-140.0, 0.0))
+	await C.player.walk_to(start)
+	laeuft = false
+	await create_timer(0.2).timeout
+	_aufnehmen("kaesemann_reden", 2.5)
+	C.player.play_animation("talk")
+	await create_timer(2.4).timeout
+	laeuft = false
+	C.player.play_animation("idle")
+	await create_timer(0.2).timeout
 	print("FERTIG ", aus)
 	quit(0)
 

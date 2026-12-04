@@ -2,9 +2,8 @@
 
 Statt eines eigenen Blatts (das Konzeptblatt F30 zeigt Max von vorn, dafür gibt es keinen Gang) bekommt jedes Bild
 von game/grafik/figuren/max.png eine Auflage. So hat der Käsemann alle Bewegungen von Max (Gang, Reden, Gesten):
-- Maske: drei Zeilen Käsegelb über die Augenhöhe, vom Hinterkopf bis zur Gesichtskante, mit dunklerem Rand unten
-  und einem Knoten am Hinterkopf; Augenweiß und Pupille bleiben frei (Augenlöcher). Augenhöhe aus dem Augenweiß
-  (ffffff) im Kopfbereich, sonst wie im letzten Bild derselben Bewegung.
+- Maske: Augenmaske nur über dem Gesicht mit Kontur und Käseloch, ein dünnes Band nach hinten zum Knoten am
+  Hinterkopf; Augenweiß und Pupille bleiben frei (Augenlöcher). Einzelheiten in maske().
 - Umhang: hinter dem Rücken vom Nacken bis kurz über die Knie, nach unten breiter, nur auf leeren Pixeln (hinter
   der Figur), mit Kontur. Die Figuren schauen im Blatt nach rechts, der Rücken ist links.
 Schreibt game/grafik/figuren/max_kaesemann.png und game/daten/figuren/max_kaesemann.json (Animationen wie max).
@@ -31,6 +30,15 @@ def farbe(b, c):
 
 
 def maske(b, auge_alt):
+    """Käsemaske über den Augen (Überarbeitung 4.12. abends, Sebastian: der durchgehende gelbe Balken gefiel nicht).
+
+    Seitenansicht (ein Auge, Blick nach rechts): eine Augenmaske nur über dem Gesicht, von der Braue bis zum Wangenknochen und
+    vom Auge acht Pixel nach hinten bis zur Gesichtskante, an den Enden abgerundet, mit dunkler Kontur oben, unten und hinten, Schatten
+    unten und einem Käseloch; das Auge bleibt als Loch frei. Nach hinten läuft nur ein schmales Band (zwei Zeilen)
+    durchs Haar bis zum Knoten am Hinterkopf.
+    Vorderansicht (zwei Augen): die Maske über beiden Augen mit Kontur, Löcher an den Augen.
+    Augenhöhe aus dem Augenweiß (ffffff) im Kopfbereich, sonst wie im letzten Bild derselben Bewegung.
+    """
     m = b[..., 3] > 0
     ys = np.nonzero(m.any(1))[0]
     if len(ys) == 0:
@@ -43,43 +51,89 @@ def maske(b, auge_alt):
     haut = farbe(b, HAUT)
     haut[:kopf.start] = False
     haut[kopf.stop:] = False
+    frontal = False
     if weiss.any():
         wy, wx = np.nonzero(weiss)
-        auge = (int(np.median(wy)), int(wx.max()))
+        auge = (int(np.median(wy)), int(wx.max()), int(wx.min()))
+        frontal = wx.max() - wx.min() > 6
     elif auge_alt is not None:
-        auge = auge_alt
+        # ohne Augenweiß (gebückt, Augen zu): gleiche Lage zum Scheitel und zur Gesichtskante wie zuletzt
+        dy_o, dx_v, br = auge_alt
+        y = oben + dy_o
+        zeile = np.nonzero(m[min(max(y, 0), b.shape[0] - 1)])[0]
+        if len(zeile) == 0:
+            return auge_alt
+        auge = (y, int(zeile.max()) - dx_v, int(zeile.max()) - dx_v - br)
     elif haut.any():
         hy, hx = np.nonzero(haut)
-        auge = (int(hy.min()) + 4, int(hx.max()) - 3)
+        auge = (int(hy.min()) + 4, int(hx.max()) - 3, int(hx.max()) - 3)
     else:
         return auge_alt
-    ay, ax = auge
-    for dy, c in ((-2, GELB_K), (-1, GELB), (0, GELB), (1, GELB_D), (2, GELB_K)):
+    ay, ax, ax_l = auge
+    zeile_auge = np.nonzero(m[ay])[0]
+    relativ = (ay - oben, (int(zeile_auge.max()) - ax) if len(zeile_auge) else 3, ax - ax_l)
+    loch = np.zeros(m.shape, bool)
+    feld = np.zeros(m.shape, bool)
+
+    def ist_auge(y, x):
+        px = tuple(b[y, x, :3])
+        return px == (255, 255, 255) or (px == (0x18, 0x14, 0x25) and (ax_l - 1 <= x <= ax + 1) and abs(y - ay) <= 1)
+
+    if frontal:
+        reihen = {-2: (ax_l - 2, ax + 2), -1: (ax_l - 3, ax + 3), 0: (ax_l - 3, ax + 3), 1: (ax_l - 3, ax + 3),
+                  2: (ax_l - 2, ax + 2)}
+    else:
+        # abgerundet: oben und unten kürzer, vorn bis an die Gesichtskante
+        reihen = {-3: (ax - 4, None), -2: (ax - 7, None), -1: (ax - 8, None), 0: (ax - 8, None), 1: (ax - 8, None),
+                  2: (ax - 7, None), 3: (ax - 5, None)}
+    for dy, (x0, x1) in reihen.items():
         y = ay + dy
         if not 0 <= y < b.shape[0]:
             continue
         zeile = np.nonzero(m[y])[0]
         if len(zeile) == 0:
             continue
-        vorn = zeile.max()
-        # vom Hinterkopf (erstes Haar- oder Hautpixel links der Augen, höchstens 22 px) bis zur Gesichtskante
-        x0 = max(zeile.min(), ax - 22)
-        for x in range(x0, vorn):
+        x1 = zeile.max() if x1 is None else min(x1, zeile.max())
+        for x in range(max(x0, zeile.min()), x1 + 1 if frontal else x1):   # Seitenansicht: Gesichtskontur bleibt
             if not m[y, x]:
                 continue
-            px = tuple(b[y, x, :3])
-            if px == (255, 255, 255) or (px == (0x18, 0x14, 0x25) and abs(x - ax) <= 2 and dy in (0, 1)):
-                continue   # Augenloch
-            b[y, x, :3] = c
-    # Knoten am Hinterkopf
-    zeile = np.nonzero(m[ay])[0]
-    if len(zeile):
-        hx = max(zeile.min(), ax - 22)
-        for dy, dx in ((0, -1), (0, -2), (1, -2), (1, -3), (-1, -2), (2, -3)):
-            y, x = ay + dy, hx + dx
-            if 0 <= y < b.shape[0] and 0 <= x < b.shape[1]:
-                b[y, x] = (*(GELB if dy < 1 else GELB_D), 255)
-    return auge
+            if ist_auge(y, x):
+                loch[y, x] = True
+            else:
+                feld[y, x] = True
+    if not feld.any():
+        return relativ
+    # Füllung, Schatten in der unteren Reihe, Kontur am Rand (oben, unten, hinten) und um die Augenlöcher
+    fy, fx = np.nonzero(feld)
+    for y, x in zip(fy, fx):
+        b[y, x, :3] = GELB_D if y >= ay + 1 else GELB
+    fp = np.pad(feld | loch, 1)
+    rand = feld & ~(fp[:-2, 1:-1] & fp[2:, 1:-1] & fp[1:-1, :-2])
+    if frontal:
+        rand = feld & ~(fp[:-2, 1:-1] & fp[2:, 1:-1] & fp[1:-1, :-2] & fp[1:-1, 2:])
+    lp = np.pad(loch, 1)
+    um_loch = feld & (lp[:-2, 1:-1] | lp[2:, 1:-1] | lp[1:-1, :-2] | lp[1:-1, 2:])
+    b[rand | um_loch, :3] = GELB_K
+    # ein Käseloch hinter dem Auge (Seitenansicht)
+    if not frontal:
+        for y, x in ((ay - 1, ax - 4), (ay, ax - 5)):
+            if 0 <= y < b.shape[0] and 0 <= x < b.shape[1] and feld[y, x] and not (rand | um_loch)[y, x]:
+                b[y, x, :3] = GELB_D
+                break
+        # dünnes Band durchs Haar nach hinten, Knoten am Hinterkopf
+        zeile = np.nonzero(m[ay])[0]
+        if len(zeile):
+            hx = zeile.min()
+            for x in range(hx + 1, ax - 8):
+                for y, c in ((ay - 1, GELB), (ay, GELB_K)):
+                    if m[y, x]:
+                        b[y, x, :3] = c
+            for dy, dx, c in ((0, 0, GELB_D), (-1, 0, GELB_K), (1, 0, GELB_K), (0, -1, GELB), (1, -1, GELB_D),
+                              (1, -2, GELB_K), (-1, -1, GELB_K)):
+                y, x = ay + dy, hx + dx
+                if 0 <= y < b.shape[0] and 0 <= x < b.shape[1]:
+                    b[y, x] = (*c, 255)
+    return relativ
 
 
 def umhang(b, welle):
