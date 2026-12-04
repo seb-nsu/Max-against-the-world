@@ -75,9 +75,10 @@ const ZEILE := {
 	# Spukhaus-Keller: Geister
 	# Flimmer (W4-B01 bis B03): ploppt bei W4_TEST_FLI_0060 aus dem Rauschen (welt_4.gd, _flimmer_ploppt), flackert in Ruhe
 	"W4_TEST_FLI_0120": ["FLI", "kichern", "mit"],             # kichert, flackert
-	# Käsemann (Bogen W4-P04 auf max_kaesemann)
+	# Käsemann (Bögen W4-P04 und W4-P04b auf max_kaesemann)
 	"W4_FABR_MAX_0340": ["MAX", "heldenpose", "mit"],          # „Ich bin Käsemann“
-	"W4_WERB_MAX_0190": ["MAX", "voran", "mit"],               # „Ich werfe.“
+	"W4_WERB_MAX_0180": ["MAX", "erklaeren", "mit"],           # „Die Schale muss schlimmer werden“
+	"W4_WERB_MAX_0190": ["MAX", "werfen", "mit"],              # „Ich werfe.“ (Stinkbombe)
 	"W4_WERB_MAX_0370": ["MAX", "heldenpose", "mit"],          # die Helden gewinnen
 	"W4_FERN_MAX_0280": ["MAX", "maske_ab", "bleibt"],         # Maske hoch, Umhang auf, dann Kanalwechsel
 	"W4_KELL_GST_0020": ["GST", "erschrecken", "mit"],         # einer erschrickt vor Max
@@ -87,6 +88,7 @@ const ZEILE := {
 	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "vor"],         # gibt die Taste Untertitel
 	"W4_HALL_AGE_0470": ["AGE", "brille", "mit"],              # Sonnenbrille erkannt
 	# Kapitolis, Fondue-Fabrik, Werbespot (Rätsel 10, 11)
+	"W4_KAPI_PIX_0070": ["PIX", "benommen", "mit"],            # nach dem Amboss, Sternchen kreisen (W4-B15)
 	"W4_KAPI_SIE_0090": ["SIE", "gaehnen", "mit"],             # schwebt heran, gähnt
 	"W4_KAPI_FLE_0100": ["FLE", "reden_finger", "mit"],        # kopfüber an der Laterne
 	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],

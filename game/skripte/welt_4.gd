@@ -440,6 +440,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		props["Bettlaken"] = Zustand.ist("W4_LAKEN_GEWORFEN")
 	if plan["Geist"]:
 		_geist_schweben()
+	if rid in GEISTER_ZUG_RAEUME:
+		_geister_ziehen(raum)
 	for p in raum.get_props():
 		if props.has(p.script_name):
 			p.visible = p.visible and props[p.script_name]
@@ -1502,6 +1504,70 @@ func _geist_schweben() -> void:
 	var t := sp.create_tween().set_loops()
 	for p: Vector2 in GEIST_WEG:
 		t.tween_property(sp, "position", basis + p, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## W4-B13 „Geister: Vorbeischweben“: Ab und zu zieht ein Geist halb durchsichtig quer durch den Spukhaus-Raum
+## (Bogen W4-B13, Schleife „schweben“ der Figur geist, Blick in Zugrichtung). Er gleitet langsam auf einer sanften
+## Sinuskurve von Rand zu Rand und blendet an den Rändern ein und aus. Reines Ambiente ohne Text und Klickfläche,
+## nur außerhalb von Szenen, im Testmodus nie (Bildvergleiche).
+const GEISTER_ZUG_RAEUME := ["spukhaus_keller", "spukhaus_halle"]
+const GEISTER_ZUG_PAUSE := Vector2(16.0, 30.0)   # Sekunden zwischen zwei Zügen
+const GEISTER_ZUG_DAUER := 12.0
+const GEISTER_ZUG_HOEHE := Vector2(150.0, 205.0)   # Fußlinie des Geists (oben genug, dass er über den Köpfen schwebt)
+
+
+func _geister_ziehen(raum: CQRaum) -> void:
+	if Spiel.testmodus or raum.has_meta("geister_zug"):
+		return
+	raum.set_meta("geister_zug", true)
+	var pause := randf_range(5.0, 9.0)
+	while is_instance_valid(raum) and raum.is_inside_tree():
+		await raum.get_tree().create_timer(pause).timeout
+		pause = randf_range(GEISTER_ZUG_PAUSE.x, GEISTER_ZUG_PAUSE.y)
+		if not is_instance_valid(raum) or not raum.is_inside_tree():
+			return
+		if Spiel.in_szene == 0:
+			await geist_zieht_vorbei(raum, randf() < 0.5, randf_range(GEISTER_ZUG_HOEHE.x, GEISTER_ZUG_HOEHE.y))
+
+
+## Ein Zug: eigenes Sprite aus dem Blatt der Figur geist (nicht die Figur selbst, die im Keller stehen bleibt).
+func geist_zieht_vorbei(raum: Node, nach_rechts: bool, y: float) -> void:
+	var daten: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://daten/figuren/geist.json"))
+	if typeof(daten) != TYPE_DICTIONARY or not daten.animationen.has("schweben"):
+		return
+	var a: Dictionary = daten.animationen.schweben
+	var gesamt := 0
+	for e: Dictionary in daten.animationen.values():
+		gesamt = maxi(gesamt, int(e.von) + int(e.bilder))
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/figuren/geist.png")
+	sp.hframes = int(daten.get("spalten", gesamt))
+	sp.vframes = ceili(float(gesamt) / sp.hframes)
+	sp.offset = Vector2(0, -float(daten.bild[1]) / 2.0)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.flip_h = not nach_rechts
+	sp.modulate = Color(1, 1, 1, 0)
+	sp.z_index = 5
+	raum.add_child(sp)
+	var folge: Array = a.get("folge", range(int(a.bilder)))
+	var takt := float(a.ms) / 1000.0
+	var x0 := -60.0 if nach_rechts else 700.0
+	var x1 := 700.0 if nach_rechts else -60.0
+	var schritt := func(k: float) -> void:
+		if not is_instance_valid(sp):
+			return
+		sp.position = Vector2(lerpf(x0, x1, k), y + sin(k * TAU * 2.5) * 7.0).round()
+		var t_s := k * GEISTER_ZUG_DAUER
+		sp.frame = int(a.von) + int(folge[int(t_s / takt) % folge.size()])
+	var t := sp.create_tween()
+	t.tween_method(schritt, 0.0, 1.0, GEISTER_ZUG_DAUER)
+	var blende := sp.create_tween()
+	blende.tween_property(sp, "modulate:a", 0.65, 1.5)
+	blende.tween_interval(GEISTER_ZUG_DAUER - 3.0)
+	blende.tween_property(sp, "modulate:a", 0.0, 1.5)
+	await t.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
 
 
 ## Der Geist flieht (KELL_GST_0290) von Max weg durch die Wand und bleibt danach fort (Flucht-Pose aus

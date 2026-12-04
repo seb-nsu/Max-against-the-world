@@ -11,7 +11,8 @@ Ablauf (Regeln 1 bis 15 in docs/grafik/welt-4.md):
 Vorher muss das Grundblatt aus tools/grafik_w4/reden_ruhe.py im Spiel stehen (idle und talk); dieses Skript
 ersetzt nur die Gesten, die es selbst baut.
 
-Aufruf: python3 tools/grafik_w4/gesten_w4.py <arbeitsordner> [figur …]
+Aufruf: python3 tools/grafik_w4/gesten_w4.py <arbeitsordner> [figur … | figur:geste …]
+(figur:geste baut nur diese Geste; die übrigen Gesten im Blatt bleiben, ihre Streifen müssen nicht vorliegen.)
 """
 import json
 import os
@@ -118,7 +119,8 @@ def main():
     for zeile in SPEZ.read_text(encoding="utf-8").splitlines():
         if not zeile.strip() or zeile.startswith("#"):
             continue
-        if nur and zeile.split("|")[0] not in nur:
+        fig_bew = zeile.split("|")[:2]
+        if nur and fig_bew[0] not in nur and ":".join(fig_bew) not in nur:
             continue
         fid, bew, js = folge_bauen(arbeit, ziel, zeile)
         gruppen.setdefault(fid, []).append((bew, js))
@@ -137,7 +139,8 @@ def main():
             if (fig, name) in NICHT_AUS_DEM_STAND:
                 e = daten["animationen"][name]
                 e["folge"] = (e.get("folge") or list(range(e["bilder"])))[1:]
-        if not os.environ.get("GESTEN_SPEZ"):   # Finale-Gesten kommen dazu, die Quelle des Blatts bleibt
+        # Finale-Gesten kommen dazu, die Quelle des Blatts bleibt; Blätter ohne Quellangabe (Pixel) bleiben ohne
+        if not os.environ.get("GESTEN_SPEZ") and ("quelle" in daten or fig in GRUNDBLATT):
             grund = GRUNDBLATT.get(fig, "tools/grafik_w4/reden_ruhe.py")
             daten["quelle"] = (f"tools/grafik_w4/gesten_w4.py ({fig}) auf dem Blatt aus {grund}, "
                                "Folgen in tools/grafik_w4/gesten_folgen.txt")

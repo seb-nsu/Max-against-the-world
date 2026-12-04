@@ -1,7 +1,8 @@
 extends SceneTree
 ## Werkzeug W4-Reste-Aufnahme (kein CI-Test): spielt die Bewegungen vom 4.12. im echten Raum ab und speichert alle
-## 60 ms das Bild: Flimmer (W4-B01 bis B03) im Testbild, die Sternchen über Pixel (W4-B15) in Kapitolis, den
-## schwebenden Geist (W4-B13, Tween) im Spukhaus-Keller und den Käsemann (W4-P04) in der Fondue-Fabrik.
+## 60 ms das Bild: Flimmer (W4-B01 bis B03) im Testbild, Pixel benommen mit Sternchen (W4-B15) in Kapitolis, den
+## schwebenden Geist und einen vorbeiziehenden (W4-B13) im Spukhaus-Keller und in der Halle und den Käsemann
+## (W4-P04, P04b) in der Fondue-Fabrik.
 ##
 ## Aufruf (mit Fenster):
 ##   godot --path game --resolution 640x360 -s res://tests/werkzeuge/w4_reste_aufnahme.gd -- AUSGABE
@@ -60,9 +61,24 @@ func _lauf() -> void:
 	fx.zeilen_bild("W4_KAPI_NAR_0050")
 	await create_timer(0.8).timeout
 	fx.zeilen_bild("W4_KAPI_PIX_0070")
-	await create_timer(3.0).timeout
+	var pix = S.figur("PIX")
+	if is_instance_valid(pix) and pix.is_inside_tree():
+		await pix.geste("benommen")
+	await create_timer(0.5).timeout
 	laeuft = false
 	await create_timer(0.2).timeout
+	# dieselbe Geste ohne den Amboss-Prop davor (am Standplatz verdeckt er Pixel bis auf den Kopf)
+	var amboss = root.get_node("R").current.get_prop("Amboss")
+	if is_instance_valid(pix) and pix.is_inside_tree() and is_instance_valid(amboss):
+		amboss.visible = false
+		await _frames(10)
+		_aufnehmen("pixel_benommen_frei", 4.0)
+		fx.zeilen_bild("W4_KAPI_PIX_0070")
+		await pix.geste("benommen")
+		await create_timer(0.5).timeout
+		laeuft = false
+		await create_timer(0.2).timeout
+		amboss.visible = true
 
 	# Spukhaus-Keller: Geist schwebt
 	S.testmodus = true
@@ -76,6 +92,20 @@ func _lauf() -> void:
 	await create_timer(5.5).timeout
 	laeuft = false
 	await create_timer(0.2).timeout
+	_aufnehmen("geist_vorbei", 12.6)
+	await S.regeln().geist_zieht_vorbei(root.get_node("R").current, true, 180.0)
+	laeuft = false
+	await create_timer(0.2).timeout
+
+	# Spukhaus-Halle: ein Geist zieht nach links vorbei
+	S.testmodus = true
+	await _gehe("spukhaus_halle")
+	S.testmodus = false
+	await _frames(20)
+	_aufnehmen("geist_vorbei_halle", 12.6)
+	await S.regeln().geist_zieht_vorbei(root.get_node("R").current, false, 170.0)
+	laeuft = false
+	await create_timer(0.2).timeout
 
 	# Fondue-Fabrik: Käsemann
 	S.testmodus = true
@@ -83,7 +113,7 @@ func _lauf() -> void:
 	S.testmodus = false
 	S.regeln()._variante("Max", "max_kaesemann")
 	await _frames(20)
-	for k in ["heldenpose", "voran", "maske_ab"]:
+	for k in ["heldenpose", "voran", "maske_ab", "erklaeren", "werfen"]:
 		_aufnehmen("kaesemann_" + k, 6.0)
 		await C.player.geste(k)
 		await create_timer(0.5).timeout

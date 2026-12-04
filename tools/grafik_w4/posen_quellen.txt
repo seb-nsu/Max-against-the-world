@@ -84,3 +84,11 @@ r flimmer b02 W4-B01-B03_flimmer 7 --ausschnitt 0,225,1584,225 --hoehe 55
 r flimmer b03 W4-B01-B03_flimmer 7 --ausschnitt 0,450,1584,222 --hoehe 55
 # Pixel-Sternchen (W4-B15): nur die Sterne aus dem Bogen (sternchen_frei.py), Einbau als Effekt über tools/ambiente.yaml;
 # Gemini hat den Kater im Bogen schlanker und gestreift gezeichnet, Pixel bleibt deshalb das Spiel-Sprite.
+# Nachtrag 4.12. abends (Gemini-API): Geist schwebt (W4-B13), Käsemann redet und wirft (W4-P04b), Pixel benommen (W4-B15b).
+# Pixel: Gemini malt ihn hier schmaler als sein Sprite; nach der Höhe (--hoehe 58) streckt pixel_breiter.py die Posen um 1,25.
+r geist t05s W4-B13_geist_schweben 4 --ref-pose 1
+r max_kaesemann q04b W4-P04b_kaesemann_reden_werfen 4 --haar 262b44:733e39 --zusatzfarben f6dc6a,e2b83a,b8862a --zusatz-min 0 --farben 64 --bodenreste
+python3 tools/grafik_w4/pixel_halsband.py "$F/W4-B15b_pixel_benommen.png" "$F/W4-B15b_pixel_benommen_rot.png"
+r pixel q05c W4-B15b_pixel_benommen_rot 4 --hoehe 58
+python3 tools/grafik_w4/pixel_farben_nach.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}" q05c
+python3 tools/grafik_w4/pixel_breiter.py "${W4_ARBEIT:-/tmp/claude-0/w4/posen_arbeit}" q05c 1.25
