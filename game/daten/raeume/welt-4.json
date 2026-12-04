@@ -353,6 +353,38 @@
    },
    "tiefe": 0.85,
    "skala": 1.0,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      125,
+      105,
+      185,
+      100
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      1.5,
+      4.0
+     ],
+     "dauer": 0.5
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      335,
+      95,
+      175,
+      110
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      1.5,
+      4.0
+     ],
+     "dauer": 0.5
+    }
+   ],
    "figuren": [
     {
      "id": "flimmer",

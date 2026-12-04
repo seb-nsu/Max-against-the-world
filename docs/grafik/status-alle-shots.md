@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 77 | 1 | 0 | 0 | 60 | 138 |
-| **gesamt** | **491** | **8** | **0** | **0** | **68** | **567** |
+| Welt 4 (W4) | 78 | 1 | 0 | 0 | 59 | 138 |
+| **gesamt** | **492** | **8** | **0** | **0** | **67** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -612,7 +612,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B47 | Lampenflackern: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B47_lampenflackern.png | w4_lampenflackern (4 Bilder) | eingebaut (PR #55) | Glühbirne im Spukhaus-Keller flackert (Schleife) |
 | W4-B48 | WRRUMM-Blase: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B48_wrrumm.png | w4_wrrumm | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0360 |
 | W4-B49 | Testbild: Balken rasten ein | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B50 | Rauschen: Geisterbilder | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B50 | Rauschen: Geisterbilder | Bewegung | – | Code: Raum-Effekt ausschnitt/stoerung | eingebaut (PR #55) | Die gemalten Geisterbilder flackern ab und zu mit springenden Zeilen (tools/layout/welt-4.yaml, cq_raum.gd, 04.12.) |
 | W4-B51 | Müllpresse: Wände rücken, Auge blinzelt | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Presse ruckt ab und zu, das Auge auf dem Stiel blinzelt (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-G01 | Tasten-Symbole (2×3, 32×32) | Gegenstände | Welt 4/Gegenstände/W4-G01_*.png (Gemini, 27.11.) | ja: taste_umschalten, _pause, _rueckspulen, _stumm, _untertitel, _sendersuchlauf (Icons 36 px), Props taste_stumm und taste_sendersuchlauf | eingebaut auf Zweig (PR #48) |  |
 | W4-G02 | Splitscreen-Adapter (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G02_*.png (Gemini, 27.11.) | ja: splitscreen_adapter | eingebaut auf Zweig (PR #48) |  |

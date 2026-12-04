@@ -450,7 +450,7 @@ func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Ve
 ## nur (nur die ersten n Bilder des Streifens, zum Beispiel „idle“ aus einem Figurenbogen) und figur
 ## (nimmt das Raumlicht der Figuren an, für Figuren als Kulisse).
 ## Ohne eigenes Bild (Welt 4, 4.12.): „ausschnitt“ nimmt rect [x, y, w, h] aus dem Hintergrund und bewegt
-## es (bewegung: wackeln, brummen oder drehen um mitte [x, y]; drehen mit radius schneidet einen Kreis aus;
+## es (bewegung: wackeln, brummen, stoerung (Zeilen springen, Rauschen) oder drehen um mitte [x, y]; drehen mit radius schneidet einen Kreis aus;
 ## winkel in Grad, dauer je Anfall, pause [min, max] dazwischen, tempo in Umdrehungen je Sekunde),
 ## „regen“ lässt Tropfen im bereich fallen (farbe, dichte je Sekunde), „blinzeln“ schließt kurz ein rundes Auge
 ## der groesse [w, h] mit Oberkante Mitte pos in der Lidfarbe farbe, pause [min, max]. wenn/sonst/spricht gelten auch hier.
@@ -639,6 +639,22 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		mat.set_shader_parameter("mitte", Vector2(mitte[0], mitte[1]))
 		mat.set_shader_parameter("radius", float(e.radius))
 		sp.material = mat
+	elif e.get("bewegung", "") == "stoerung":
+		# Bildstörung im Ausschnitt: Zeilen springen seitlich, Rauschen darüber (Geisterbilder im Rauschen)
+		var mat := ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float staerke = 0.0;\n" \
+			+ "float z(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n" \
+			+ "void fragment() { vec2 p = UV * tex; float t = floor(TIME * 15.0);\n" \
+			+ "float ruck = (z(vec2(floor(p.y / 2.0), t)) - 0.5) * 8.0 * staerke;\n" \
+			+ "COLOR = texture(TEXTURE, (p + vec2(ruck, 0.0)) / tex);\n" \
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(z(floor(p) + t)), 0.15 * staerke);\n" \
+			+ "float rand = min(min(p.x - rect.x, rect.x + rect.z - p.x), min(p.y - rect.y, rect.y + rect.w - p.y));\n" \
+			+ "COLOR.a *= staerke * clamp(rand / 10.0, 0.0, 1.0); }"
+		mat.shader = sh
+		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
+		mat.set_shader_parameter("rect", Vector4(r[0], r[1], r[2], r[3]))
+		sp.material = mat
 	get_node("Props").add_child(sp)
 	return sp
 
@@ -652,6 +668,8 @@ func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: flo
 		laeuft = Spiel.spricht == String(e.spricht)
 	elif e.has("pause"):
 		if z.an <= 0.0:
+			if sp.material and e.get("bewegung", "") == "stoerung":
+				(sp.material as ShaderMaterial).set_shader_parameter("staerke", 0.0)
 			sp.position = ruhe
 			sp.rotation = 0.0 if e.get("bewegung", "") != "drehen" else sp.rotation
 			if eintrag[2] > 0.0:
@@ -674,6 +692,9 @@ func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: flo
 			sp.position = ruhe + Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)
 		"drehen":
 			sp.rotation += TAU * float(e.get("tempo", 0.5)) * delta
+		"stoerung":
+			var st := 1.0 if CQEffekte.flackern_erlaubt() else 0.4
+			(sp.material as ShaderMaterial).set_shader_parameter("staerke", st * clampf(z.an * 3.0, 0.0, 1.0))
 
 
 func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:

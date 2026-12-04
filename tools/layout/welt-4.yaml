@@ -38,6 +38,9 @@ rauschen:
   skala: 1.0
   tiefe: 0.85
   laufbereich: [[100, 288], [540, 288], [620, 356], [20, 356]]
+  effekte:
+    - {art: ausschnitt, rect: [125, 105, 185, 100], bewegung: stoerung, pause: [1.5, 4.0], dauer: 0.5}   # W4-B50: Geisterbilder flackern (Rad, Löwe)
+    - {art: ausschnitt, rect: [335, 95, 175, 110], bewegung: stoerung, pause: [1.5, 4.0], dauer: 0.5}   # W4-B50: (Grabstein, Hochhaus)
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [320, 330]
