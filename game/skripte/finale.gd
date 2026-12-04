@@ -852,12 +852,57 @@ func benutzen_automatische_tuer(_obj, _x) -> bool:
 	return true
 
 
+## Abspann-Fotos (tools/grafik_finale/abspann_fotos.py): Sofortbilder über dem Raum, unter der Erzählzeile
+## (Ebene 60). Jedes Foto blendet kurz über das vorige.
+var _foto_ebene: CanvasLayer
+
+
+func _foto(name: String) -> void:
+	var pfad := "res://grafik/einblendungen/abspann_foto_%s.png" % name
+	if Spiel.testmodus or E.cutscene_skipped or not ResourceLoader.exists(pfad):
+		return
+	if not is_instance_valid(_foto_ebene):
+		_foto_ebene = CanvasLayer.new()
+		_foto_ebene.layer = 50
+		Spiel.get_tree().root.add_child(_foto_ebene)
+	var bild := TextureRect.new()
+	bild.texture = load(pfad)
+	bild.size = Vector2(640, 360)
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	bild.modulate.a = 0.0
+	_foto_ebene.add_child(bild)
+	var tw := bild.create_tween()
+	tw.tween_property(bild, "modulate:a", 1.0, 0.4)
+	await tw.finished
+	for alt in _foto_ebene.get_children():
+		if alt != bild:
+			alt.queue_free()
+
+
+func _foto_weg() -> void:
+	if not is_instance_valid(_foto_ebene):
+		return
+	var ebene := _foto_ebene
+	_foto_ebene = null
+	if E.cutscene_skipped:
+		ebene.queue_free()
+		return
+	var tw := ebene.create_tween()
+	for b in ebene.get_children():
+		tw.parallel().tween_property(b, "modulate:a", 0.0, 0.5)
+	await tw.finished
+	ebene.queue_free()
+
+
 func _abspann() -> void:
 	await _sag("FI_SUPM_NAR_0090")
 	var weg_b := Zustand.ist("W1_R10_B_GELOEST") and not Zustand.ist("W1_R10_A_GELOEST")
-	await _szene(["FI_ABSP_NAR_0100", "FI_ABSP_NAR_0110", "FI_ABSP_NAR_0120",
-		"FI_ABSP_NAR_0140" if weg_b else "FI_ABSP_NAR_0130", "FI_ABSP_NAR_0150",
+	var foto_4 := ("4b_0815" if Zustand.ist("W3_FREUND_0815") else "4b_pixel") if weg_b else "4a"
+	await _szene([_foto.bind("1"), "FI_ABSP_NAR_0100", _foto.bind("2"), "FI_ABSP_NAR_0110",
+		_foto.bind("3"), "FI_ABSP_NAR_0120", _foto.bind(foto_4), "FI_ABSP_NAR_0140" if weg_b else "FI_ABSP_NAR_0130",
+		_foto.bind("5"), "FI_ABSP_NAR_0150", _foto_weg,
 		"FI_ABSP_WAL_0160", "FI_ABSP_WAL_0170", "FI_ABSP_WAL_0180", "FI_ABSP_WAL_0190", "FI_ABSP_PIX_0200"])
+	_foto_weg()   # übersprungen: kein Foto bleibt stehen
 	Zustand.setze("FI_ENDE_GESEHEN")
 	Spielstand.autospeichern()
 	Spiel.zum_hauptmenue()

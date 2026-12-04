@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 50 | 4 | 0 | 0 | 13 | 67 |
+| Prolog und Finale (PF) | 51 | 4 | 0 | 0 | 12 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **469** | **8** | **0** | **1** | **89** | **567** |
+| **gesamt** | **470** | **8** | **0** | **1** | **88** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -66,7 +66,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-P06 | Zeldina Finale | Posenbogen | quellen_031220/finale/PF-P06_zeldina_finale.png | abstauben, decke_ansehen, kuchenteller, massband | eingebaut | Auf dem Blatt zeldina_finale; an FI_RUF_NAR_0060, FI_AUFL_NAR_0190, FI_WOHN_ZEL_0370 |
 | PF-P07 | Roboter-Hausmeister | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
 | PF-P08 | Max Finale | Posenbogen | quellen_031220/finale/PF-P08_max_finale.png | max: teig_gesicht, kopf_schuetteln | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
-| PF-P09 | Pixel Finale | Posenbogen | quellen_031220/finale/PF-P09_pixel_finale_v2.png | pixel: entsetzt | eingebaut, auf Zweig (PR #55) | liegende Pose nur fürs Abspann-Foto 5 |
+| PF-P09 | Pixel Finale | Posenbogen | quellen_031220/finale/PF-P09_pixel_finale_v2.png | pixel: entsetzt | eingebaut, auf Zweig (PR #55) | liegende Pose im Abspann-Foto 5 (abspann_fotos.py) |
 | PF-B16 | Effekt: Aus dem Bildschirm | Effekt | quellen_031220/finale/PF-B16_aus_dem_bildschirm.png | finale_aus_dem_bildschirm | eingebaut, auf Zweig (PR #55) | Max kommt im Finale aus dem Zapp-O-Mat (finale.gd `_kommt`) |
 | PF-B17 | Effekt: Ofenfenster zappt | Effekt | quellen_031220/finale/PF-B17_ofenfenster_zappt.png | finale_ofenfenster | eingebaut, auf Zweig (PR #55) | Fehlversuch Taste Programm (FI_RAET_NAR_0310) |
 | PF-B18 | Effekt: Kuchenduft | Effekt | quellen_031220/finale/PF-B18_kuchenduft.png | finale_kuchenduft | eingebaut, auf Zweig (PR #55) | ab F1d aus der offenen Ofentür |
@@ -86,7 +86,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G12 | Lukenklappe offen | Gegenstände | quellen_031220/finale/PF-G12_lukenklappe_offen.png | – | nicht eingebaut | Bogen zeigt die Klappe von vorn, im Raum liegt sie flach im Boden; braucht eine Gemini-Bildbearbeitung des Finale-Hintergrunds (PC-Sitzung) |
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | aus dem Inventarbild verkleinert (tools/grafik_finale/loeffel.py): in der Ofentür, nach der Auflösung in der Teigpfütze |
 | PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | angeschnittener Kuchen ab FI_WOHN_NAR_0010; der ganze Kuchen mit Kerzen ist ins Wohnzimmer gemalt |
-| PF-G15 | Abspann-Requisiten | Gegenstände | – | – | nicht eingebaut | Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-G15 | Abspann-Requisiten | Gegenstände | quellen_031220/finale/PF-G15_abspann_requisiten.png | ja: einblendungen/abspann_foto_1 bis 5 (4a, 4b_0815, 4b_pixel) | eingebaut (PR #55) | Wanne, Teller und Silbenschilder in den Abspann-Fotos (tools/grafik_finale/abspann_fotos.py); das Maßband halten Zeldina und Oma schon in ihren Posen |
 | PF-P10 | Max wird gezogen | Posenbogen | quellen_031220/finale/PF-P10_max_gezogen.png | max: gezogen | eingebaut, auf Zweig (PR #55) | Abreise durch den Zapp-O-Mat (spiel.gd `_abreise`, Prolog und Zwischenspiele) |
 | PF-P11 | Pixel wird gezogen | Posenbogen | quellen_031220/finale/PF-P11_pixel_gezogen.png | pixel: gezogen | eingebaut, auf Zweig (PR #55) | Abreise durch den Zapp-O-Mat (spiel.gd `_abreise`) |
 | W1-B01 | Toadi: Rennen | Bewegung | nacht/W1-B01_toadi_rennen.png (+5 weitere) | nein | in main: toadi: walk (3D-Rig) |  |
