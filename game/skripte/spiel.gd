@@ -520,6 +520,9 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 		c.modulate.a = 1.0
 		c.clickable = true
 		R.current.remove_character(c)
+		# Klick-Durchspieltest (AP-24): Sonst trägt die Figur den Platz der Stimme (Bildmitte, y 140)
+		# in den nächsten Raum; Opa schwebte beim ersten Betreten des Dachbodens an der Wand.
+		c.reset_buffered_position()
 		# Im Treppenhaus hebt stufen_anwenden() das Bild der unsichtbaren Stimme auf eine Stufe; das
 		# darf nicht in den nächsten Raum mitwandern (Opa stand sonst im Dachboden 100 px zu tief).
 		var bild := c.get_node_or_null("Sprite2D") as Node2D
@@ -1124,7 +1127,12 @@ func abgeben(sn: String) -> void:
 		if I.active and I.active.script_name == sn:
 			I.active = null
 		var leise := _leise_an()
+		# Klick-Durchspieltest (AP-24): Während der Gegenstand die Leiste verlässt (1 s), darf nicht
+		# gespeichert werden. Sonst fehlt er im Stand, aber das Rätsel dahinter ist noch offen
+		# (Welt 3: beide Pastillen weg, R3b offen, Max steckt ohne Pastille in der Gasse fest).
+		in_szene += 1
 		await I.remove_item(I.get_item_instance(sn), 0, C.Max)
+		in_szene -= 1
 		I.is_restoring = leise
 
 

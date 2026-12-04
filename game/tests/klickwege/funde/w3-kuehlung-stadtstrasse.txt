@@ -1,0 +1,51 @@
+# W3-5 und W3-6 aus docs/offene-punkte.md prüfen (AP-24).
+# Aufruf mit Bild (für die Fotos): xvfb-run -a python3 tools/klick_durchspiel.py funde/w3-kuehlung-stadtstrasse --bild
+# Braucht die Kontrollpunkte aus einem Welt-3-Lauf (w3_07_sim_anfang, w3_11_basis_erstes_aufwachen).
+#-- W3-5: Pixel geht in die Kühlung und durch den Raum (Gang, Größe, Laufweg)
+stand holen w3_11_basis_erstes_aufwachen
+warte
+portraet pixel
+klick 630 330
+warte
+klick 630 330
+warte
+klick 630 330
+warte
+klick @lueftungsschacht
+warte
+erwarte R.current.raum_id() == "kuehlung"
+erwarte C.player.script_name == "Pixel"
+status
+foto w3_5_kuehlung_ankunft
+marke
+klick 60 330
+warte
+zeit
+erwarte C.player.position.x < 140
+foto w3_5_kuehlung_links
+klick 560 330
+warte
+zeit
+foto w3_5_kuehlung_rechts
+status
+#-- W3-6: Sonne (vor W3_NACHT) und Mond (danach) in der Stadtstraße, Klickfläche y 24 bis 40 auf
+# Höhe der Porträts. „rklick @sonne“ meldet, an wie vielen Probestellen die Sonne unter dem Zeiger gewinnt.
+stand holen w3_07_sim_anfang
+warte
+erwarte R.current.raum_id() == "stadtstrasse"
+erwarte not Z.ist("W3_NACHT")
+klick 600 320
+warte
+objekte
+rklick @sonne
+warte
+klick 630 320
+warte
+objekte
+rklick @sonne
+warte
+foto w3_6_sonne
+# Stand 04.12.: Bei Kamera x=280 gewinnt die Sonne an 36 von 36 Probestellen, bei Kamera x=590
+# (Max ganz rechts) nur an 5, sonst das Porträt von Max (bekannter Fund, AP-17). Der Mond hat dieselbe
+# Klickfläche, erscheint aber erst mit W3_NACHT, das der gerade Weg nicht setzt; seinen Hotspot gab es
+# bis 04.12. gar nicht (Bau nach AP-07 nicht gelaufen).

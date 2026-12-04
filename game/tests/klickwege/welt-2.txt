@@ -1,0 +1,491 @@
+# Lösungsweg Welt 2 (pr-w2), gerader Durchlauf mit echten Klicks, vom echten Endstand von Welt 1 bis zum ersten freien Moment in Welt 3.
+# Vorbereitung: kontrollpunkte/welt-1/welt1_ende.json nach ORDNER/staende/ kopieren.
+# Aufruf: fs start ORDNER tempo=1 ; fs ORDNER -f loesungsweg.txt
+# "warte" vor Klicks fängt Pixels Zurufe ab (GD-W1-04). Das erste Gespräch läuft in Tempo 1 (R5-P-09).
+#-- Block 1: Nil-Delta (R1)
+knopf Verstanden
+stand holen welt1_ende
+warte
+klick @faehrmann
+warte
+option 0360
+tempo 4
+warte
+portraet pixel
+warte
+klick 10 320
+warte
+klick 10 320
+warte
+klick @faehre
+warte
+option "Doch nicht"
+warte
+rklick inv:handy
+warte
+klick 620 320
+warte
+klick 620 320
+warte
+klick @sandweg
+warte
+#-- Block 2: Thronsaal (R2a, R2b, Audienz)
+klick @schreiber
+warte
+option 0100
+warte
+rklick @inschrift
+knopf X
+warte
+klick inv:bildtafel
+klick @schreiber
+option "Mann"
+option "Katze"
+option "Pharao"
+option "Ohr"
+warte
+klick 5 330
+warte
+klick @ausgang_nil_delta
+warte
+portraet pixel
+klick 20 320
+warte
+klick 20 320
+warte
+klick @sobek
+warte
+portraet max
+klick 630 320
+warte
+klick 630 320
+warte
+klick @sandweg
+warte
+portraet pixel
+klick 620 330
+warte
+klick 620 330
+warte
+klick @hofkater
+warte
+portraet max
+warte
+klick inv:thunfischdose
+klick @hofkater
+warte
+klick inv:kaugummi
+klick inv:kaugummi
+warte
+#-- Block 3: Palastküche (R4 über den Fladen)
+klick 630 330
+warte
+klick @tuer_zur_kueche
+warte
+klick @nebet
+warte
+option 0250
+warte
+klick @brot
+warte
+klick @datteln
+warte
+klick @zwiebel
+warte
+klick inv:datteln
+klick inv:brot
+warte 4
+warte
+klick inv:zwiebel
+klick inv:fladen
+warte 4
+warte
+klick inv:fladen
+klick @lehmoefen
+warte 4
+warte
+klick inv:fladen
+klick @nebet
+warte
+#-- Block 4: Sphinx (R8), erste Fährfahrt, Agora (R9), Startbüro (R3)
+klick @ausgang_thronsaal
+warte
+klick 5 330
+warte
+klick 5 330
+warte
+klick 5 330
+warte
+klick @ausgang_nil_delta
+warte
+klick @duenenpfad
+warte
+klick @sphinx_figur
+warte
+option 0250
+option "Handy"
+option "stirbt"
+option "klingelt"
+option "leuchtet"
+warte
+option 0230
+warte
+stand sichern w2_r8_geloest
+klick @ausgang_nil_delta
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick @faehre
+option "Fährsteg Olympia"
+warte
+klick @weg_zur_agora
+warte
+klick @menge
+warte
+option 0420
+warte
+option 0430
+warte
+klick @cicero
+warte
+option 0250
+warte
+option 0340
+warte
+klick 5 320
+warte
+portraet pixel
+klick @tonne
+warte
+portraet max
+klick @tuer_zum_startbuero
+warte
+klick @leeres_formular
+warte
+klick inv:kugelschreiber
+klick inv:leeres_formular
+warte 4
+warte
+klick inv:rundschreiben
+klick @beamter_1
+warte
+klick inv:olivenoel
+klick inv:sandalen
+warte
+
+#-- Block 5: Fähre nach Syrakus, Werkstatt (R5)
+# Nur der Messbecher wird genommen: Mit mehr als 14 Teilen sind die zuletzt erhaltenen nicht mehr anklickbar (R5-W2-17).
+warte
+klick @ausgang_agora
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick @weg_zum_faehrsteg
+warte
+klick @faehre
+option "Hafen Syrakus"
+warte
+warte 3
+warte
+klick @gasse_zur_werkstatt
+warte
+warte 2
+warte
+klick @hieron
+option 0470
+option 0490
+option 0510
+warte
+klick @messbecher
+warte 3
+warte
+klick inv:krone
+klick @badewanne
+warte 3
+klick inv:messbecher
+klick @badewanne
+warte 3
+klick inv:goldbarren
+klick @badewanne
+warte 3
+klick inv:messbecher
+klick @badewanne
+warte 8
+warte
+
+#-- Block 6: Fähre nach Olympia, Stadion, Wettkampftag 1 (Lauf, Hebel mit Pixel im Korb)
+warte
+klick @ausgang_hafen
+warte
+klick @faehre
+option "Fährsteg Olympia"
+warte
+warte 3
+warte
+klick @weg_zur_agora
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick @bogen_zum_stadion
+warte
+warte 3
+warte
+klick @startlinie
+warte 5
+warte
+# Hebel (von Hand gespielt; Zahl der "weiter" schwankt, weil jeder Klick erst die stehende Zeile weiterschaltet):
+klick 5 280
+warte
+klick 5 280
+warte
+klick @wurfhebel
+warte 3
+knopf "Pixel"
+weiter
+weiter
+weiter
+weiter
+knopf "Abspringen!"
+warte 6
+weiter
+weiter
+weiter
+weiter
+weiter
+weiter
+weiter
+
+#-- Block 6b: Abschluss Tag 1 (Hebel fertig), Kontrollpunkt
+warte 10
+warte
+warte
+stand sichern w2_tag1_ende
+
+#-- Block 7: Stadion (Leonidas verhört), Agora: R6a (Sandale), Tiro verhört
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick @leonidas
+warte
+klick @ausgang_agora
+warte
+portraet pixel
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick @hohe_saeule_mit_adler
+warte
+portraet max
+warte
+klick inv:sandale
+klick inv:sandale
+warte
+warte 10
+warte
+klick @tiro
+warte
+#-- Block 8: Fähre nach Syrakus, Werkstatt (Entwurf), Fähre nach Ägypten
+klick 630 320
+warte
+klick 630 320
+warte
+klick @weg_zum_faehrsteg
+warte
+klick @faehre
+option "Hafen Syrakus"
+warte
+warte 3
+klick @gasse_zur_werkstatt
+warte
+klick @archimedes
+warte
+option 0410
+warte
+option 0430
+warte
+klick @ausgang_hafen
+warte
+klick @faehre
+option "Nil-Delta"
+warte
+warte 3
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick inv:feigen
+klick @faecherwedler
+warte
+#-- Block 9: Thronsaal zurück, Steinmetz (Grabstein, R10a), Sphinx (Verhör, R7)
+klick 10 320
+warte
+klick 10 320
+warte
+klick 10 320
+warte
+klick 10 320
+warte
+klick @ausgang_nil_delta
+warte
+klick @steinmetz
+warte
+option 0820
+warte
+# FUND 2 (behoben): Leiste blättert ab 10 Gegenständen, klick inv:ID blättert selbst.
+klick inv:entwurf
+klick @steinmetz
+warte
+klick @duenenpfad
+warte
+klick @sphinx_figur
+warte
+#-- Block 10: Grabhügel Syrakus (R10b)
+klick @ausgang_nil_delta
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick @faehre
+option "Hafen Syrakus"
+warte
+warte 3
+klick @pfad_zum_grabhuegel
+warte
+klick inv:grabstein
+warte
+klick @sockel
+warte
+warte 5
+warte
+stand sichern w2_r10b_geloest
+#-- Block 11: Werkstatt (Brennspiegel, Essigkrug), Fähre nach Olympia, Stadion (Hermes, Leonidas: Ersatz)
+klick @ausgang_hafen
+warte
+klick @gasse_zur_werkstatt
+warte
+klick @brennspiegel
+warte
+klick @essigkrug
+warte
+klick @ausgang_hafen
+warte
+klick @faehre
+option "Fährsteg Olympia"
+warte
+warte 3
+klick @weg_zur_agora
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick @bogen_zum_stadion
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick 5 320
+warte
+klick @hermes
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick 630 320
+warte
+klick @leonidas
+warte
+option "Du warst es"
+warte
+warte 3
+klick @leonidas
+warte
+option "Ich geb"
+warte
+warte 3
+stand sichern w2_r7_geloest
+#-- Block 12: Finaltag (Startlinie): Wurfgerät, Rede-Ringen (Konter nacheinander)
+klick @startlinie
+warte 5
+warte
+option "Wurfscheibe"
+warte 5
+warte 5
+warte 5
+warte 8
+knopf "Ein Argument"
+warte
+warte 2
+warte
+warte 2
+warte
+knopf "Außer dem Kalender"
+warte
+warte 2
+warte
+warte 2
+warte
+knopf "Du zitierst dich"
+warte
+warte 2
+warte
+warte 2
+warte
+knopf "Holst du auch"
+warte
+warte 2
+warte
+warte 2
+warte
+knopf "Wer so lange"
+warte
+warte 2
+warte
+warte 2
+warte
+stand sichern w2_finaltag_ende
+#-- Block 13: Paraden-Plan (R11a), Essigkrug auf Ramses (R11b)
+klick inv:paraden_plan
+warte
+option "Hermes"
+warte
+option "Brennspiegel"
+warte
+option "Cicero"
+warte
+option "Pixel"
+warte
+klick inv:essigkrug
+warte
+klick @ramses
+warte

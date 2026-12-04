@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://c7wm3krctmju6" path="res://game/rooms/stadtstrasse/hotspots/ausgang_buero_50/hotspot_ausgang_buero_50.tscn" id="15_uc47l"]
 [ext_resource type="PackedScene" uid="uid://bag6ce0ncaxce" path="res://game/rooms/stadtstrasse/markers/start/marker_start.tscn" id="16_ku5wp"]
 [ext_resource type="PackedScene" uid="uid://7kr87t1nlvil" path="res://game/rooms/stadtstrasse/hotspots/sprechanlage/hotspot_sprechanlage.tscn" id="16_r3bli"]
+[ext_resource type="PackedScene" uid="uid://p0axw6spdsxi" path="res://game/rooms/stadtstrasse/hotspots/mond/hotspot_mond.tscn" id="17_a2utv"]
 [ext_resource type="PackedScene" uid="uid://b3ln6heylme2x" path="res://game/rooms/stadtstrasse/markers/von_kueche_orakel/marker_von_kueche_orakel.tscn" id="17_k2enn"]
 [ext_resource type="PackedScene" uid="uid://ua64388k561w" path="res://game/rooms/stadtstrasse/markers/von_buero_50/marker_von_buero_50.tscn" id="18_oa1fo"]
 [ext_resource type="PackedScene" uid="uid://bwstqdel4pla1" path="res://game/rooms/stadtstrasse/markers/von_widerstandsbasis/marker_von_widerstandsbasis.tscn" id="19_eubob"]
@@ -128,6 +129,12 @@ position = Vector2(1032, 193)
 description = "UI_OBJ_SPRECHANLAGE"
 baseline = 15
 walk_to_point = Vector2(-32, 59)
+
+[node name="Mond" parent="Hotspots" unique_id=1012150121 instance=ExtResource("17_a2utv")]
+position = Vector2(668, 32)
+description = "UI_OBJ_MOND"
+baseline = 8
+walk_to_point = Vector2(-3, 298)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1936236226]
 

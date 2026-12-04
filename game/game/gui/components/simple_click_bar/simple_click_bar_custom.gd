@@ -105,7 +105,10 @@ func _ausschnitt() -> void:
 	if rest.size() > _anzahl_vorher:
 		_start = rest.size()   # neuer Gegenstand: ans Ende blättern (wird unten begrenzt)
 	_anzahl_vorher = rest.size()
-	var platz := panel_container.size.x - LINKS - RECHTS
+	# Breite des Bildes, nicht der Leiste: Die Leiste wächst mit ihrem Inhalt (bis 861 px bei
+	# 16 Gegenständen, mittig verschoben unter Porträts und Pfote) und hätte so nie geblättert
+	# (Klick-Durchspieltest AP-24, Welt 2: Entwurf unter der Pfote).
+	var platz := get_viewport_rect().size.x - LINKS - RECHTS
 	if settings_btn.visible:
 		platz -= settings_btn.size.x + ABSTAND
 	for c in fest:
