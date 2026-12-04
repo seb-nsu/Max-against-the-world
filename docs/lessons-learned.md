@@ -476,6 +476,13 @@ So mussten Übergaben bisher oft nachgefragt oder korrigiert werden (Posen-Zust�
 8. Anspieltest, der alle Rätselschritte abdeckt, schon vor dem Grafikeinbau; danach Klick-Durchlauf (Stufe 3) mit Speichern und Laden.
 9. Detailprüfung aller Einzelbilder, dann ein Review mit frischem Blick (wie das Fable-Review für Prolog und Welt 1 mit 36 Funden), dann Fix-Runde.
 
+**Entwicklerwerkzeuge (4. Dezember 2026)**, Einrichtung in `entwicklerwerkzeuge.md`:
+
+- **Fremde GitHub-Repos in der Cloud**: Direkte Downloads von github.com werden je Repo gesperrt. `git clone --depth 1 --branch <tag>` geht für öffentliche Repos trotzdem, Godot-Releases von `godotengine/godot` laden ebenfalls.
+- **gdtoolkit auf altem Code nur mit Grundlinie**: Ohne Grundlinie meldete gdlint 2550 Funde, die meisten durch Popochiu-Namen. Mit angepasster `gdlintrc` waren es 386; die stehen in `tools/gd_pruefen_basis.json`, gemeldet wird nur Neues. `gdformat` hätte 733 Dateien geändert und alle offenen Zweige in Konflikte geschickt, deshalb nur `--check`.
+- **GdUnit4 kopflos** bricht ohne `--ignoreHeadlessMode` mit Code 103 ab. `tools/einheitstests.py` setzt das und `--remote-debug` wie `runtest.sh`, damit Godot bei Skriptfehlern nicht im Debugger hängt.
+- **Popochiu hat schon einen Aseprite-Import** für Figuren. Aseprite Wizard nur für Effekte, Objekte und UI nehmen, sonst gibt es zwei Wege für dieselbe Figur.
+
 ## 11. Aus dem Review vom 17. November 2026
 
 Komplett-Review von Prolog, Welt 1 und Welt 2 mit sieben Prüfrollen (Bericht: `review/2026-11-17/bericht.md`, Arbeitspakete: `review/2026-11-17/arbeitspakete.md`). Welt 2 war grafisch fertig gemeldet und wurde dabei zum ersten Mal im Spiel durchgeklickt; dort lagen die meisten Funde.
@@ -631,11 +638,3 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Baupläne zählen, bevor ein Skript fertig ist.** Ein Zählskript über wiederkehrende Satzbaupläne („kein X, das ist Y“, „entweder … oder“, „Sogar …“, „trotzdem“) zeigt in Sekunden, wo ein Muster über 1 % der Zeilen liegt; es gehört vor jeden Textdurchgang.
 - **Ein Dauerwitz braucht ein geplantes Ende** (Vorbild `BONU_GER_0230` in Welt 4).
 - Gruppengespräche bleiben einzelne Gespräche mit je eigenem Abschied (AP-23), kein gemeinsames Datenformat.
-
-## 15. Entwicklerwerkzeuge (4. Dezember 2026)
-
-- **Fremde GitHub-Repos in der Cloud**: Direkte Downloads von github.com werden je Repo gesperrt. `git clone --depth 1 --branch <tag>` geht für öffentliche Repos trotzdem, Godot-Releases von `godotengine/godot` laden ebenfalls.
-- **gdtoolkit auf altem Code nur mit Grundlinie**: Ohne Grundlinie meldete gdlint 2550 Funde, die meisten durch Popochiu-Namen. Mit angepasster `gdlintrc` waren es 386; die stehen in `tools/gd_pruefen_basis.json`, gemeldet wird nur Neues. `gdformat` hätte 733 Dateien geändert und alle offenen Zweige in Konflikte geschickt, deshalb nur `--check`.
-- **GdUnit4 kopflos** bricht ohne `--ignoreHeadlessMode` mit Code 103 ab. `tools/einheitstests.py` setzt das und `--remote-debug` wie `runtest.sh`, damit Godot bei Skriptfehlern nicht im Debugger hängt.
-- **Popochiu hat schon einen Aseprite-Import** für Figuren. Aseprite Wizard nur für Effekte, Objekte und UI nehmen, sonst gibt es zwei Wege für dieselbe Figur.
-
