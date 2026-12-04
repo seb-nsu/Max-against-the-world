@@ -87,9 +87,11 @@ def main() -> int:
     for d in neu_unlesbar:
         print(f"game/{d}: gdlint kann die Datei nicht lesen")
 
-    fmt = subprocess.run([sys.executable, "-m", "gdtoolkit.formatter", "--check", *dateien], cwd=SPIEL, capture_output=True,
-                         text=True, encoding="utf-8", errors="replace")
-    umformat = sum(1 for z in (fmt.stdout + fmt.stderr).splitlines() if z.startswith("would reformat"))
+    umformat = 0
+    for i in range(0, len(dateien), 200):   # in Paketen: Windows begrenzt die Kommandozeile (WinError 206)
+        fmt = subprocess.run([sys.executable, "-m", "gdtoolkit.formatter", "--check", *dateien[i:i + 200]], cwd=SPIEL,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        umformat += sum(1 for z in (fmt.stdout + fmt.stderr).splitlines() if z.startswith("would reformat"))
     regeln = Counter(f["regel"] for f in funde)
     print(f"gdlint: {len(dateien)} Dateien, {len(funde)} Funde ({', '.join(f'{r} {n}' for r, n in regeln.most_common())}), "
           f"davon neu gegenüber der Grundlinie: {sum(jetzt[k] - alt.get(k, 0) for k in neu_schluessel)}; "
