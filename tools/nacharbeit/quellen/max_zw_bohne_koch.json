@@ -1,0 +1,16 @@
+{
+ "bilder": 3,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "max_bohne_koch_halb_v01.png",
+ "bild": [
+  93,
+  190
+ ],
+ "folge": [
+  "R",
+  "1",
+  "2"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}
