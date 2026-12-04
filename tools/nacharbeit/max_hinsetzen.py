@@ -9,7 +9,10 @@ gezogen. Die Folge (Wiederholungen) bleibt.
 Außerdem rutschten ab dem zweiten Bild die Füße um gut 30 px nach rechts (das Auge sah einen Sprung, zusammen mit
 dem Wechsel in die Dreiviertel-Ansicht). Jedes Bild wird jetzt so verschoben, dass die Schuhe dort bleiben, wo sie im
 Stand stehen; einzelne Streupixel (unter 10 px, nicht mit Max verbunden) fallen weg. Weil der Sitz dadurch weiter
-links liegt, steht Max in welt_2.gd (HEBEL_SITZ) entsprechend weiter rechts.
+links liegt, steht Max in welt_2.gd (HEBEL_SITZ) entsprechend weiter rechts. Die Katapult-Geste startet aus diesem
+Sitz: ihre drei Sitzbilder werden um dieselbe Strecke verschoben, der Absprung um die Hälfte, Flug und Landung
+nicht, damit die Landung dort bleibt, wo sie vorher war (Quelle
+quellen/max_katapult.png, die unveränderten alten Bilder).
 
 Aufruf: python3 tools/nacharbeit/max_hinsetzen.py (liest tools/nacharbeit/quellen/max_hinsetzen.png; beim ersten
 Lauf wird diese Quelle, die alten Bilder mit Kiste, aus dem Spielblatt angelegt)
@@ -32,14 +35,17 @@ d = json.loads((R / "game/daten/figuren/max.json").read_text(encoding="utf-8"))
 W, H = d["bild"]
 A = d["animationen"]["hinsetzen"]
 N = A["bilder"]
-if not QUELLE.exists():
-    im = Image.open(R / "game/grafik/figuren/max.png").convert("RGBA")
-    sp = im.width // W
-    q = Image.new("RGBA", (W * N, H))
-    for k in range(N):
-        i = A["von"] + k
-        q.paste(im.crop(((i % sp) * W, (i // sp) * H, (i % sp) * W + W, (i // sp) * H + H)), (k * W, 0))
-    q.save(QUELLE)
+KAT = d["animationen"]["katapult"]
+QUELLE_KAT = R / "tools/nacharbeit/quellen/max_katapult.png"
+for ziel, anim in ((QUELLE, A), (QUELLE_KAT, KAT)):
+    if not ziel.exists():
+        im = Image.open(R / "game/grafik/figuren/max.png").convert("RGBA")
+        sp = im.width // W
+        q = Image.new("RGBA", (W * anim["bilder"], H))
+        for k in range(anim["bilder"]):
+            i = anim["von"] + k
+            q.paste(im.crop(((i % sp) * W, (i // sp) * H, (i % sp) * W + W, (i // sp) * H + H)), (k * W, 0))
+        q.save(ziel)
 
 
 def ohne_kiste(a):
@@ -100,7 +106,8 @@ quelle = np.asarray(Image.open(QUELLE).convert("RGBA"))
 folge = A.get("folge") or list(range(N))
 bilder = [ohne_streupixel(ohne_kiste(quelle[:, k * W:(k + 1) * W].copy())) for k in range(N)]
 STAND_X = schuhe_x(bilder[0])
-bilder = [verschieben(b, round(STAND_X - schuhe_x(b))) for b in bilder]
+versatz = [round(STAND_X - schuhe_x(b)) for b in bilder]
+bilder = [verschieben(b, dx) for b, dx in zip(bilder, versatz)]
 tmp = Path(tempfile.mkdtemp()); png = tmp / "max_hinsetzen.png"
 streifen = Image.new("RGBA", (W * len(folge), H))
 for k, i in enumerate(folge):
@@ -108,7 +115,20 @@ for k, i in enumerate(folge):
 streifen.save(png)
 png.with_suffix(".json").write_text(json.dumps({"bilder": len(folge), "ms": A["ms"], "schleife": False, "bild": [W, H]}),
                                     encoding="utf-8")
+kat = np.asarray(Image.open(QUELLE_KAT).convert("RGBA"))
+kfolge = KAT.get("folge") or list(range(KAT["bilder"]))
+kpng = tmp / "max_katapult.png"
+kstreifen = Image.new("RGBA", (W * len(kfolge), H))
+for k, i in enumerate(kfolge):
+    # Sitzbilder (0 bis 2) ganz mit dem Sitz, Absprung (3) halb, Flug und Landung bleiben, wo sie waren
+    dx = {0: versatz[-1], 1: versatz[-1], 2: versatz[-1], 3: versatz[-1] // 2}.get(i, 0)
+    kstreifen.paste(Image.fromarray(verschieben(kat[:, i * W:(i + 1) * W].copy(), dx)), (k * W, 0))
+kstreifen.save(kpng)
+kpng.with_suffix(".json").write_text(json.dumps({"bilder": len(kfolge), "ms": KAT["ms"], "schleife": KAT["schleife"],
+                                                 "bild": [W, H]}), encoding="utf-8")
 bericht = []
 Wb, Hb, anims = fe.bestehendes_blatt("max")
-fe.zusammensetzen("max", Wb, Hb, anims, [("hinsetzen", png.with_suffix(".json"))], bericht)
+fe.zusammensetzen("max", Wb, Hb, anims, [("hinsetzen", png.with_suffix(".json")),
+                                         ("katapult", kpng.with_suffix(".json"))], bericht,
+                 fest={"katapult"})
 print("\n".join(bericht))

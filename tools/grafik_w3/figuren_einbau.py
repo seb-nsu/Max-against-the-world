@@ -226,7 +226,10 @@ def erstes_bild_pruefen(fig, blatt, info, namen):
         sys.exit(f"{fig}: erstes Bild einer Geste passt nicht zum Stand:\n  " + "\n  ".join(fehler))
 
 
-def zusammensetzen(fig, W, H, anims, neue, bericht):
+def zusammensetzen(fig, W, H, anims, neue, bericht, fest=()):
+    """fest: Namen, deren Streifen schon in Blattkoordinaten (Zelle W × H) liegen; sie werden nicht per
+    beste_lage an den Stand angelegt, sondern bleiben, wo sie im Streifen stehen (Max katapult startet aus
+    dem Sitz von hinsetzen, nicht aus dem Stand)."""
     if fig in GRUNDBLATT and any(a[0] == "talk" for a in anims):
         # Mund-Schleife aus reden_ruhe behalten, die Armgeste aus dem Posenbogen wird rede_geste (W3-09)
         neue = [("rede_geste" if n == "talk" else n, j) for n, j in neue]
@@ -245,6 +248,8 @@ def zusammensetzen(fig, W, H, anims, neue, bericht):
         n = int(info["bilder"])
         bilder = streifen(j.with_suffix(".png"), n)
         einzig, folge = einmalig(bilder)
+        _alle = np.any([b[..., 3] > 0 for b in einzig], axis=0)
+        _ys, _xs = np.nonzero(_alle)
         einzig = zuschneiden(einzig)
         if name in GAENGE:
             # Läufe aus dem Teile-Rig sind teils größer als das Standbild (Max hinkend 8 %): auf die Idle-Höhe
@@ -260,6 +265,8 @@ def zusammensetzen(fig, W, H, anims, neue, bericht):
                       for e in einzig]
             boden = np.nonzero(idle[..., 3].any(axis=1))[0].max()
             s, bx, by = 0.0, W // 2 - breite // 2, int(boden) + 1 - max(e.shape[0] for e in einzig)
+        elif name in fest:
+            s, bx, by = 0.0, int(_xs.min()), int(_ys.min())
         else:
             s, bx, by = beste_lage(idle, einzig)
         bericht.append(f"{fig}/{name}: Überdeckung mit Idle {s:.2f}")
@@ -292,7 +299,7 @@ def zusammensetzen(fig, W, H, anims, neue, bericht):
         nr += len(bs)
     if unten:
         bericht.append(f"{fig}: {unten} px unter der Fußlinie abgeschnitten")
-    erstes_bild_pruefen(fig, blatt, info, namen)
+    erstes_bild_pruefen(fig, blatt, info, namen - set(fest))   # feste Gesten beginnen bewusst nicht im Stand
     daten = {"bild": [NW, NH], "animationen": info}
     if NW * len(blatt) > TEXTURGRENZE:
         spalten = TEXTURGRENZE // NW
