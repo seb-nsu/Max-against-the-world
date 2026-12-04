@@ -86,8 +86,26 @@
     0
    ]
   },
-  "talk": {
+  "faecheln": {
    "von": 16,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  "talk": {
+   "von": 19,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -98,22 +116,6 @@
     1,
     2,
     2,
-    2,
-    1
-   ]
-  },
-  "faecheln": {
-   "von": 19,
-   "bilder": 5,
-   "ms": 110,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    3,
     2,
     1
    ]
