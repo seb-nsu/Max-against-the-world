@@ -8,7 +8,7 @@ Standphase 60 Prozent (Bein schwenkt gleichmäßig von vorn nach hinten), Schwun
 im Knie und schwingt vor; der Körper wippt leicht mit, 12 Bilder je Schritt (Sebastian: „etwas runder“). Katzengang: hinten nah 0, vorne nah 1/4, hinten fern 1/2, vorne fern 3/4 Umlauf. Der
 Körper bleibt, wie er ist; ein kurzer Stumpf jedes Beins bleibt am Körper, damit oben keine Lücke aufgeht.
 
-- XXL-Ziege: Standbild = erstes Ruhebild aus dem Spielblatt (dieselbe Zeichnung wie im Stand)
+- XXL-Ziege: nicht mehr hier; ihr Gang kommt aus xxl_ziege_beine.py (Beine von Meshy nachgemalt, „organischer“)
 - Minka: Standbild aus einem Meshy-Bild (quellen/minka_stand_meshy.png, nano-banana-2, 6 Credits), auf 60 px
   Höhe gebracht, 0,8 in der Breite, auf Minkas Palette gerundet
 
@@ -133,9 +133,6 @@ def einbauen(fig, anim, bilder, ms, fest=()):
 
 
 # Spalten der Beine (ferne zuerst): x0, x1, Phase, erste Zeile, Knie
-einbauen("xxl_ziege", "gehen", gang(ruhebild("xxl_ziege"),
-         [(72, 110, .5, 196, 222), (204, 242, .75, 196, 222), (24, 62, 0, 196, 222), (166, 204, .25, 196, 222)],
-         winkel=18, hub=8, beuge=35, wippen=2), 100, fest={"gehen"})   # schon in Lage des Stands
 einbauen("minka", "walk", gang(minka_stand(),
          [(32, 43, .5, 43, 51), (48, 56, .75, 42, 50), (19, 31, 0, 46, 52), (56, 66, .25, 42, 50)],
          winkel=22, hub=2, beuge=40, wippen=1), 80)

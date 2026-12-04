@@ -41,10 +41,19 @@
   },
   "gehen": {
    "von": 22,
-   "bilder": 8,
+   "bilder": 4,
    "ms": 130,
    "schleife": true,
-   "schritt_px": 40
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ]
   }
  }
 }
