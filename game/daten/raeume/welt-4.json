@@ -7611,6 +7611,12 @@
  ],
  "nahansichten": [
   {
+   "id": "messingschild",
+   "name_key": "UI_OBJ_MESSINGSCHILD",
+   "raum": "empfang",
+   "bild": "res://grafik/nahansichten/messingschild.png"
+  },
+  {
    "id": "programmzeitschrift",
    "name_key": "UI_OBJ_PROGRAMMZEITSCHRIFT",
    "raum": null,

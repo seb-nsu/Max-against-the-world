@@ -831,6 +831,13 @@
    "nahansicht": false
   }
  ],
+ "nahansichten": [
+  {
+   "id": "messingschild",
+   "name": "Messingschild",
+   "raum": "empfang"
+  }
+ ],
  "raetsel": [
   {
    "id": "R1",

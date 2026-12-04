@@ -1387,7 +1387,10 @@ func nahansicht_zeigen(id: String) -> void:
 	in_szene += 1
 	var n := NAHANSICHT.instantiate()
 	add_child(n)
-	n.zeigen(Bauplan.nahansicht(id))
+	var daten := Bauplan.nahansicht(id)
+	if daten.is_empty():   # Einblendung ohne Eintrag in den Welt-Tabellen (Pausentafel W4-N03), zählt nicht
+		daten = {"id": id, "bild": "res://grafik/nahansichten/%s.png" % id}
+	n.zeigen(daten)
 	await n.geschlossen
 	n.queue_free()
 	in_szene -= 1

@@ -682,7 +682,8 @@ func _umschalten() -> void:
 		return
 	var ziel: String = ziele[wahl]
 	if ziel == "friedhof" and not _g("R5a"):
-		# Mitternachts-TV läuft nur um Mitternacht
+		# Mitternachts-TV läuft nur um Mitternacht: erst die Pausentafel mit dem schlafenden Geist (W4-N03)
+		await Spiel.nahansicht_zeigen("pausentafel")
 		await _szene(["W4_FRIE_MAX_0010", "W4_FRIE_PIX_0020"])
 		for z in _genre_anwenden("grusel"):  # R5-W4-05: die Pausentafel zählt als Mitternachts-TV
 			await _sag(z)
@@ -763,6 +764,14 @@ func _zeitschrift_gefunden(eintrag: String) -> void:
 		Zustand.setze_wert("W4_ZEITSCHRIFT_GEFUNDEN", gefunden)
 	if gefunden.size() >= ZEITSCHRIFT.size():
 		Zustand.setze("W4_ALLE_KANAELE")
+
+
+## Porträt im Empfang: Max liest das Messingschild vor (W4_EMPF_MAX_0250), dazu die Nahansicht (W4-N02).
+func ansehen_portraet(obj, _x) -> bool:
+	if obj is Object:
+		await obj.ansehen()
+	await Spiel.nahansicht_zeigen("messingschild")
+	return true
 
 
 func ansehen_inventar_programmzeitschrift(_obj, _x) -> bool:
