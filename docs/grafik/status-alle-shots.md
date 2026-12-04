@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 84 | 2 | 0 | 1 | 51 | 138 |
-| **gesamt** | **498** | **9** | **0** | **1** | **59** | **567** |
+| Welt 4 (W4) | 85 | 2 | 0 | 1 | 50 | 138 |
+| **gesamt** | **499** | **9** | **0** | **1** | **58** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -618,7 +618,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-G02 | Splitscreen-Adapter (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G02_*.png (Gemini, 27.11.) | ja: splitscreen_adapter | eingebaut auf Zweig (PR #48) |  |
 | W4-G03 | Genre-Ketten (2×3) | Gegenstände | Welt 4/Gegenstände/W4-G03_*.png (Gemini, 27.11.) | ja: bananenschale (frisch, faulig, stinkbombe), fondue_kaese (normal, leuchtend, wunderkaese), bettlaken (bettlaken, superhelden_anzug), dazu Props | eingebaut auf Zweig (PR #48) |  |
 | W4-G04 | Sender (2×2) | Gegenstände | Welt 4/Gegenstände/W4-G04_*.png (Gemini, 27.11.) | ja: programmzeitschrift (Icon) | eingebaut auf Zweig (PR #48) |  |
-| W4-G05 | Comic-Panels (1×4, Sortier-Bildschirm, kein Inventar) | Gegenstände | Welt 4/Gegenstände/W4-G05_*.png (Gemini, 27.11.) | – | – | Bilder liegen bereit (Max als Held, Comic-Stadt); Sortier-Bildschirm noch nicht gebaut |
+| W4-G05 | Comic-Panels (1×4, Sortier-Bildschirm, kein Inventar) | Gegenstände | tools/nacharbeit/quellen/W4-G05_comic_panels.png (Gemini, 27.11.) | ja: ambiente/w4_comic_panels.png (tools/nacharbeit/comic_panels.py) | eingebaut (PR #55) | Sortier-Bildschirm oberflaeche/minispiel_panels.gd: Panels gemischt oben, Klick legt sie unten der Reihe nach, Klick auf einen Platz nimmt zurück (04.12.) |
 | W4-G06 | Drehbuch (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G06_*.png (Gemini, 27.11.) | ja: drehbuch (Icon und Prop) | eingebaut auf Zweig (PR #48) |  |
 | W4-G07 | Lichtröhre Deluxe (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G07_*.png (Gemini, 27.11.) | ja: lichtroehre_deluxe | eingebaut auf Zweig (PR #48) |  |
 | W4-G08 | Archivband (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G08_*.png (Gemini, 27.11.) | ja: archivband (Icon, Prop aus dem Kellerarchiv) | eingebaut auf Zweig (PR #48) |  |

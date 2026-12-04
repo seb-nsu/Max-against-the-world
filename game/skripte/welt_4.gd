@@ -163,6 +163,7 @@ const SPAEHEN := {"gluecksrad": "W4_RAU_PIX_0070", "sitcom_kueche": "W4_RAU_PIX_
 const ZAPP_SOFA := Vector2(365, 288)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
 const BALKEN_FELD := preload("res://oberflaeche/minispiel_balken.gd")
+const PANEL_FELD := preload("res://oberflaeche/minispiel_panels.gd")
 ## Zahl der Fehlversuche beim Zombie-Tanz (nur im Raum)
 var _tanz_fehler := 0
 ## Verwandlungen von Käse und Banane beim Betreten, gesagt nach dem Übergang (R5-W4-12)
@@ -1609,21 +1610,21 @@ func benutzen_taste_sendersuchlauf(_obj, _x) -> bool:
 	return false  # Nehmen aus dem Bauplan (0220)
 
 
-## Comic-Panels sortieren (R11d): vier Panels nacheinander wählen.
+## Comic-Panels sortieren (R11d): vier Panels auf dem Sortier-Bildschirm der Reihe nach legen.
 func ansehen_comic_panels(_obj, _x) -> bool:
 	if not _g("R11c") or _g("R11d"):
 		return false
 	var fehl := int(Zustand.wert("W4_PANEL_FEHLER", 0))
 	await _sag("W4_WERB_MAX_0350" if fehl > 0 else ("W4_WERB_MAX_0265" if Zustand.ist("W4_PANELS_GESEHEN") else "W4_WERB_MAX_0260"))
 	Zustand.setze("W4_PANELS_GESEHEN")
-	var rest := PANELS.duplicate()
-	var reihe := []
-	while not rest.is_empty():
-		var wahl := await Spiel.auswahl(rest.map(func(p): return "UI_OBJ_" + p.to_upper()))
-		if wahl < 0:
-			return true
-		reihe.append(rest[wahl])
-		rest.remove_at(wahl)
+	# Sortier-Bildschirm (W4-G05): Panels oben anklicken, sie landen unten der Reihe nach
+	var feld := Spiel.minispiel_oeffnen(PANEL_FELD)
+	feld.zeigen(PANELS)
+	var folge: Array = await feld.reihe()
+	Spiel.minispiel_schliessen()
+	if folge.is_empty():
+		return true
+	var reihe := folge.map(func(i): return PANELS[i])
 	if reihe == PANELS:
 		await _szene(["W4_WERB_NAR_0360", "W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"])
 		Zustand.loese("R11d")
