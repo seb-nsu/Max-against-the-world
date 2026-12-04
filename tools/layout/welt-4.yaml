@@ -60,6 +60,8 @@ gluecksrad:
   skala: 0.95
   tiefe: 0.95
   laufbereich: [[20, 276], [620, 276], [630, 304], [10, 304]]
+  effekte:
+    - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [320, 330]
@@ -132,6 +134,9 @@ savanne:
   skala: 0.9
   tiefe: 0.75
   laufbereich: [[0, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [0, 358]]
+  effekte:
+    - {art: regen, bereich: [890, 98, 140, 92], dichte: 40}   # W4-B21: Regen unter der Wolke über dem Schlagzeug
+    - {art: ausschnitt, rect: [1006, 230, 102, 70], bewegung: brummen, pause: [2.5, 6.0], dauer: 0.6}   # W4-B22: in der Krabbelkiste rumort es
   wechsel: [gluecksrad, sitcom_kueche, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [640, 330]
@@ -407,6 +412,9 @@ kellerarchiv:
   skala: 0.9
   tiefe: 0.85
   laufbereich: [[40, 300], [600, 300], [636, 330], [636, 358], [4, 358], [4, 330]]
+  effekte:
+    - {art: ausschnitt, rect: [208, 170, 226, 150], bewegung: brummen, senkrecht: false, pause: [5.0, 10.0], dauer: 0.8}   # W4-B51: die Presse ruckt
+    - {art: blinzeln, pos: [348.5, 139], groesse: [15, 16], farbe: '#a39684', pause: [2.5, 6.0]}   # W4-B51: das Auge blinzelt
   marker:
     start: [320, 330]
     von_empfang: [560, 300]

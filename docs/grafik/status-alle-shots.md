@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 73 | 1 | 0 | 0 | 64 | 138 |
-| **gesamt** | **487** | **8** | **0** | **0** | **72** | **567** |
+| Welt 4 (W4) | 77 | 1 | 0 | 0 | 60 | 138 |
+| **gesamt** | **491** | **8** | **0** | **0** | **68** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -578,13 +578,13 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B13 | Geister: Vorbeischweben | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B14 | Geister: Erschrecken und fliehen | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B15 | Pixel: Sternchen nach dem Amboss | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B16 | Glücksrad: Rad dreht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B16 | Glücksrad: Rad dreht | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Rad aus dem Hintergrund dreht, solange Gerd redet (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | – | nicht eingebaut | Bilder des Bogens unterschiedlich groß, das Podest springt; bleibt gemalt, bis Aseprite-Durchgang |
 | W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |
 | W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B20 | Sitcom-Küche: Keksdose zerspringt | Bewegung | quellen_031220/welt4/effekte/W4-B20_keksdose.png | w4_keksdose | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_NAR_0580 (CQEffekte.BILDER) |
-| W4-B21 | Savanne: Regenwolke über dem Schlagzeug | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B22 | Savanne: Krabbelkiste | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B21 | Savanne: Regenwolke über dem Schlagzeug | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Tropfen fallen unter der gemalten Wolke (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
+| W4-B22 | Savanne: Krabbelkiste | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Kiste rumort ab und zu (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B23 | Musikvideo-Friedhof: Leuchtfliesen | Bewegung | quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png | w4_leuchtfliesen (4 Bilder) | eingebaut (PR #55) | Schleife über der gemalten Tanzfläche |
 | W4-B24 | Musikvideo-Friedhof: Discokugel | Bewegung | quellen_031220/welt4/effekte/W4-B24_discokugel.png | w4_discokugel (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B25 | Musikvideo-Friedhof: Hände winken | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
@@ -613,7 +613,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B48 | WRRUMM-Blase: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B48_wrrumm.png | w4_wrrumm | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0360 |
 | W4-B49 | Testbild: Balken rasten ein | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B50 | Rauschen: Geisterbilder | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B51 | Müllpresse: Wände rücken, Auge blinzelt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B51 | Müllpresse: Wände rücken, Auge blinzelt | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Presse ruckt ab und zu, das Auge auf dem Stiel blinzelt (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-G01 | Tasten-Symbole (2×3, 32×32) | Gegenstände | Welt 4/Gegenstände/W4-G01_*.png (Gemini, 27.11.) | ja: taste_umschalten, _pause, _rueckspulen, _stumm, _untertitel, _sendersuchlauf (Icons 36 px), Props taste_stumm und taste_sendersuchlauf | eingebaut auf Zweig (PR #48) |  |
 | W4-G02 | Splitscreen-Adapter (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G02_*.png (Gemini, 27.11.) | ja: splitscreen_adapter | eingebaut auf Zweig (PR #48) |  |
 | W4-G03 | Genre-Ketten (2×3) | Gegenstände | Welt 4/Gegenstände/W4-G03_*.png (Gemini, 27.11.) | ja: bananenschale (frisch, faulig, stinkbombe), fondue_kaese (normal, leuchtend, wunderkaese), bettlaken (bettlaken, superhelden_anzug), dazu Props | eingebaut auf Zweig (PR #48) |  |

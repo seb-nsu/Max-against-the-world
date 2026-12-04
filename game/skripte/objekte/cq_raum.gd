@@ -449,6 +449,11 @@ func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Ve
 ## start (Sekunden bis zum ersten Lauf statt zufällig; gleiche Werte laufen im Gleichschritt),
 ## nur (nur die ersten n Bilder des Streifens, zum Beispiel „idle“ aus einem Figurenbogen) und figur
 ## (nimmt das Raumlicht der Figuren an, für Figuren als Kulisse).
+## Ohne eigenes Bild (Welt 4, 4.12.): „ausschnitt“ nimmt rect [x, y, w, h] aus dem Hintergrund und bewegt
+## es (bewegung: wackeln, brummen oder drehen um mitte [x, y]; drehen mit radius schneidet einen Kreis aus;
+## winkel in Grad, dauer je Anfall, pause [min, max] dazwischen, tempo in Umdrehungen je Sekunde),
+## „regen“ lässt Tropfen im bereich fallen (farbe, dichte je Sekunde), „blinzeln“ schließt kurz ein rundes Auge
+## der groesse [w, h] mit Oberkante Mitte pos in der Lidfarbe farbe, pause [min, max]. wenn/sonst/spricht gelten auch hier.
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -464,9 +469,43 @@ func _effekte_setzen() -> void:
 				_effekte.append([e, sp, float(e.get("start", randf_range(0.5, 4.0))), {bild = 0.0, lauf = e.get("ablauf", "schleife") == "schleife" and not e.has("weg"),
 					t = 0.0, hin = true}])
 			continue
+		if e.art == "ausschnitt":
+			var a := _ausschnitt_anlegen(e)
+			if a:
+				_effekte.append([e, a, float(e.get("start", randf_range(0.5, 3.0))), {an = 0.0}])
+			continue
 		var n := Node2D.new()
 		n.z_index = 2
 		get_node("Props").add_child(n)
+		if e.art == "blinzeln":
+			# Das Lid ist der Augenausschnitt aus dem Hintergrund: innerhalb des runden Umrisses färbt sich
+			# das Auge von oben her in der Lidfarbe, der Umriss bleibt (das Auge bleibt rund)
+			var bg = get_node_or_null("Props/Background")
+			if bg == null or bg.get("texture") == null:
+				continue
+			var lid := Sprite2D.new()
+			lid.texture = bg.texture
+			lid.region_enabled = true
+			var x0: float = e.pos[0] - e.groesse[0] / 2.0
+			lid.region_rect = Rect2(x0, e.pos[1], e.groesse[0], e.groesse[1])
+			lid.centered = false
+			lid.position = Vector2(x0, e.pos[1])
+			lid.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			var mat := ShaderMaterial.new()
+			var sh := Shader.new()
+			sh.code = "shader_type canvas_item;\nuniform vec4 lid : source_color; uniform float zu = 0.0;\n" \
+				+ "uniform float y0; uniform float h; uniform vec2 tex; uniform vec2 mitte; uniform float radius;\n" \
+				+ "void fragment() { COLOR = texture(TEXTURE, UV); vec2 p = UV * tex; float y = (p.y - y0) / h;\n" \
+				+ "if (length(p - mitte) < radius && y < zu) { COLOR.rgb = lid.rgb; } }"
+			mat.shader = sh
+			mat.set_shader_parameter("lid", Color(String(e.get("farbe", "#a39684"))))
+			mat.set_shader_parameter("y0", float(e.pos[1]))
+			mat.set_shader_parameter("h", float(e.groesse[1]))
+			mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
+			mat.set_shader_parameter("mitte", Vector2(e.pos[0], e.pos[1] + e.groesse[1] / 2.0))
+			mat.set_shader_parameter("radius", minf(e.groesse[0], e.groesse[1]) / 2.0 - 1.5)
+			lid.material = mat
+			n.add_child(lid)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
 			for k in 2:
@@ -493,9 +532,44 @@ func _effekte_bewegen(delta: float) -> void:
 		if not is_instance_valid(n):
 			continue
 		eintrag[2] -= delta
+		if (e.has("wenn") and not _bedingung_erfuellt(String(e.wenn))) \
+				or (e.has("sonst") and _bedingung_erfuellt(String(e.sonst))):
+			if e.art != "bild":
+				n.visible = false
+				continue
+		elif e.art != "bild":
+			n.visible = true
 		match e.art:
 			"bild":
 				_bildfolge_bewegen(e, n as Sprite2D, eintrag, delta)
+			"ausschnitt":
+				_ausschnitt_bewegen(e, n as Sprite2D, eintrag, delta)
+			"regen":
+				if eintrag[2] <= 0.0:
+					eintrag[2] = 1.0 / float(e.get("dichte", 30.0))
+					var b: Array = e.bereich
+					var tropfen := Line2D.new()
+					tropfen.points = PackedVector2Array([Vector2.ZERO, Vector2(-1, 4)])
+					tropfen.width = 1.0
+					tropfen.default_color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
+					tropfen.position = Vector2(randf_range(b[0], b[0] + b[2]), b[1])
+					n.add_child(tropfen)
+					var t := tropfen.create_tween()
+					var fall: float = randf_range(0.8, 1.0) * float(b[3])
+					t.tween_property(tropfen, "position", tropfen.position + Vector2(-fall * 0.12, fall), fall / 160.0)
+					t.tween_callback(tropfen.queue_free)
+			"blinzeln":
+				if eintrag[2] <= 0.0:
+					var pz: Array = e.get("pause", [2.5, 6.0])
+					eintrag[2] = randf_range(pz[0], pz[1])
+					if n.get_child_count() == 0:
+						continue
+					var mat := (n.get_child(0) as Sprite2D).material as ShaderMaterial
+					var setzen := func(f: float) -> void: mat.set_shader_parameter("zu", f)
+					var t := n.create_tween()
+					t.tween_method(setzen, 0.0, 1.05, 0.08)
+					t.tween_interval(0.08)
+					t.tween_method(setzen, 1.05, 0.0, 0.1)
 			"flackern":
 				if eintrag[2] <= 0.0:
 					eintrag[2] = randf_range(0.06, 0.16)
@@ -535,6 +609,71 @@ func _effekte_bewegen(delta: float) -> void:
 					t.tween_property(p, "position:x", p.position.x + 3.0, 0.5)
 					t.parallel().tween_property(p, "modulate:a", 0.0, 0.5)
 					t.tween_callback(p.queue_free)
+
+
+## Teil des Hintergrunds als eigenes Bild, das sich bewegt (Kiste wackelt, Rad dreht, Presse brummt).
+func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
+	var bg = get_node_or_null("Props/Background")
+	if bg == null or bg.get("texture") == null:
+		return null
+	var r: Array = e.rect
+	var mitte: Array = e.get("mitte", [r[0] + r[2] / 2.0, r[1] + r[3] / 2.0])
+	var sp := Sprite2D.new()
+	sp.texture = bg.texture
+	sp.region_enabled = true
+	sp.region_rect = Rect2(r[0], r[1], r[2], r[3])
+	sp.centered = false
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = Vector2(mitte[0], mitte[1])
+	sp.offset = Vector2(r[0] - mitte[0], r[1] - mitte[1])
+	sp.z_index = int(e.get("z", 0))
+	if e.has("radius"):
+		var mat := ShaderMaterial.new()
+		var sh := Shader.new()
+		# UV läuft über das ganze Hintergrundbild, nicht nur über den Ausschnitt
+		sh.code = "shader_type canvas_item;\nuniform vec2 groesse; uniform vec2 mitte; uniform float radius;\n" \
+			+ "void fragment() { COLOR = texture(TEXTURE, UV); " \
+			+ "if (length(UV * groesse - mitte) > radius) { COLOR.a = 0.0; } }"
+		mat.shader = sh
+		mat.set_shader_parameter("groesse", Vector2(bg.texture.get_width(), bg.texture.get_height()))
+		mat.set_shader_parameter("mitte", Vector2(mitte[0], mitte[1]))
+		mat.set_shader_parameter("radius", float(e.radius))
+		sp.material = mat
+	get_node("Props").add_child(sp)
+	return sp
+
+
+func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: float) -> void:
+	var z: Dictionary = eintrag[3]
+	var mitte: Array = e.get("mitte", [e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0])
+	var ruhe := Vector2(mitte[0], mitte[1])
+	var laeuft := true
+	if e.has("spricht"):
+		laeuft = Spiel.spricht == String(e.spricht)
+	elif e.has("pause"):
+		if z.an <= 0.0:
+			sp.position = ruhe
+			sp.rotation = 0.0 if e.get("bewegung", "") != "drehen" else sp.rotation
+			if eintrag[2] > 0.0:
+				return
+			var pz: Array = e.pause
+			eintrag[2] = randf_range(pz[0], pz[1])
+			z.an = float(e.get("dauer", 1.0))
+		z.an -= delta
+	if not laeuft:
+		sp.position = ruhe
+		if e.get("bewegung", "") != "drehen":
+			sp.rotation = 0.0
+		return
+	var w := deg_to_rad(float(e.get("winkel", 3.0)))
+	match String(e.get("bewegung", "wackeln")):
+		"wackeln":
+			sp.rotation = sin(_effekt_zeit * 18.0) * w
+			sp.position = ruhe
+		"brummen":
+			sp.position = ruhe + Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)
+		"drehen":
+			sp.rotation += TAU * float(e.get("tempo", 0.5)) * delta
 
 
 func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:

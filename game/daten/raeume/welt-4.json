@@ -508,6 +508,25 @@
    },
    "tiefe": 0.95,
    "skala": 0.95,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      100,
+      124,
+      145,
+      145
+     ],
+     "mitte": [
+      172,
+      196
+     ],
+     "radius": 59,
+     "bewegung": "drehen",
+     "tempo": 0.6,
+     "spricht": "GER"
+    }
+   ],
    "figuren": [
     {
      "id": "gerd_glueck",
@@ -1485,6 +1504,33 @@
    },
    "tiefe": 0.75,
    "skala": 0.9,
+   "effekte": [
+    {
+     "art": "regen",
+     "bereich": [
+      890,
+      98,
+      140,
+      92
+     ],
+     "dichte": 40
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      1006,
+      230,
+      102,
+      70
+     ],
+     "bewegung": "brummen",
+     "pause": [
+      2.5,
+      6.0
+     ],
+     "dauer": 0.6
+    }
+   ],
    "figuren": [
     {
      "id": "kommissar",
@@ -5578,6 +5624,40 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      208,
+      170,
+      226,
+      150
+     ],
+     "bewegung": "brummen",
+     "senkrecht": false,
+     "pause": [
+      5.0,
+      10.0
+     ],
+     "dauer": 0.8
+    },
+    {
+     "art": "blinzeln",
+     "pos": [
+      348.5,
+      139
+     ],
+     "groesse": [
+      15,
+      16
+     ],
+     "farbe": "#a39684",
+     "pause": [
+      2.5,
+      6.0
+     ]
+    }
+   ],
    "figuren": [],
    "hotspots": [
     {
