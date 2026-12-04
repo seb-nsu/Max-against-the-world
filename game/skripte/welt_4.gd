@@ -746,6 +746,7 @@ func _sender_wechseln(ziel: String, von := "") -> void:
 	if von in COMIC_KANAL and not ziel in COMIC_KANAL and _g("R10") and _einmal("W4_KAESEMANN_ABGELEGT"):
 		await _sag("W4_FERN_MAX_0280")
 	Klang.geraeusch("umschalten")
+	_tv_effekt("kanal_999" if ziel == "empfang" else "umschalten")
 	await _sag("W4_FERN_NAR_0060")
 	I.active = null
 	Spiel.herkunft_raum = ""
@@ -855,9 +856,67 @@ func pixel_kriechweg(_obj, _x) -> bool:
 #endregion
 
 #region Tasten #####################################################################################
+## W4-B41 bis B46: Videostörung beim Druck auf eine Taste (shader/tv_stoerung.gdshader) und die Anzeige oben
+## rechts wie bei einem alten Videorekorder. Läuft neben der Szene her, ohne sie aufzuhalten. Stumm (B44) zeigt
+## sein Symbol schon über die Untertitel.
+const TV_ART := {"umschalten": 0, "taste_pause": 1, "taste_rueckspulen": 2, "taste_sendersuchlauf": 3}
+const TV_ANZEIGE := {"taste_pause": "II", "taste_rueckspulen": "<<", "taste_sendersuchlauf": "CH 1",
+	"kanal_999": "CH 999"}
+const TV_DAUER := {"umschalten": 0.7, "taste_pause": 1.4, "taste_rueckspulen": 1.6, "taste_sendersuchlauf": 1.4,
+	"kanal_999": 2.0}
+
+
+func _tv_effekt(art: String) -> void:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return
+	var dauer: float = TV_DAUER.get(art, 1.0)
+	var ebene := CanvasLayer.new()
+	ebene.layer = 60
+	var t := ebene.create_tween()
+	if TV_ART.has(art):
+		var flaeche := ColorRect.new()
+		flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
+		flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://shader/tv_stoerung.gdshader")
+		mat.set_shader_parameter("art", TV_ART[art])
+		mat.set_shader_parameter("weich", 0.0 if CQEffekte.flackern_erlaubt() else 1.0)
+		flaeche.material = mat
+		ebene.add_child(flaeche)
+		t.tween_method(func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, dauer)
+	else:
+		t.tween_interval(dauer)
+	if TV_ANZEIGE.has(art):
+		var l := Label.new()
+		l.text = TV_ANZEIGE[art]
+		l.position = Vector2(440, 44)   # unter dem Pfotenknopf
+		l.size = Vector2(186, 40)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_theme_font_override("font", load("res://schriften/nunito-extrabold.ttf"))
+		l.add_theme_font_size_override("font_size", 26)
+		l.add_theme_color_override("font_color", Color("5dff6a"))
+		l.add_theme_color_override("font_outline_color", Color("10301a"))
+		l.add_theme_constant_override("outline_size", 6)
+		ebene.add_child(l)
+		if art == "taste_sendersuchlauf":   # die Kanalnummer zählt hoch, bis der Suchlauf etwas findet
+			var z := ebene.create_tween()
+			for k in [7, 18, 33, 52, 71, 96, 140, 260, 512, 777, 999]:
+				z.tween_interval(dauer / 12.0)
+				z.tween_callback(func() -> void: l.text = "CH %d" % k)
+		else:
+			var b := ebene.create_tween().set_loops(int(dauer / 0.5) + 1)
+			b.tween_property(l, "modulate:a", 0.35 if CQEffekte.flackern_erlaubt() else 0.8, 0.25)
+			b.tween_property(l, "modulate:a", 1.0, 0.25)
+	t.tween_callback(ebene.queue_free)
+	Spiel.get_tree().root.add_child(ebene)
+
+
 ## Taste allein (oid leer) oder auf ein Objekt/eine Figur. Erst die Rätsel, dann die Gags.
 func _taste(t: String, oid: String) -> bool:
 	var rid := _raum_id()
+	if t in TV_ART:
+		_tv_effekt(t)
 	if rid == "zappmanns_studio" and int(Zustand.wert("W4_KAMPF", 0)) > 0 and not _g("R13"):
 		await _kampf(t)
 		return true

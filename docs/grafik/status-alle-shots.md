@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 68 | 1 | 0 | 0 | 69 | 138 |
-| **gesamt** | **482** | **8** | **0** | **0** | **77** | **567** |
+| Welt 4 (W4) | 73 | 1 | 0 | 0 | 64 | 138 |
+| **gesamt** | **487** | **8** | **0** | **0** | **72** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -603,12 +603,12 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
 | W4-B39 | Zappmanns Studio: Quote fällt | Bewegung | quellen_031220/welt4/effekte/W4-B39_quote.png | w4_quote | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0330 über der gemalten Anzeige |
 | W4-B40 | Max: Comic-Look-Wechsel | Bewegung | Shader statt Bildfolge (game/shader/comic_wechsel.gdshader) | ja: Welle aus Rasterpunkten und Tuschestrichen | eingebaut (PR #55) | beim ersten Betreten des Comic-Kanals (welt_4.gd `_comic_welle`); darunter schaltet der Figuren-Shader um (W4-G7). Beleg `prio1/w4_comic_welle.gif` |
-| W4-B41 | Umschalten: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B42 | Pause: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B43 | Rückspulen: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B41 | Umschalten: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Zeilen reißen aus, Rauschen, Balken rollt (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |
+| W4-B42 | Pause: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Störband unten, Anzeige „II“ (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |
+| W4-B43 | Rückspulen: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Spurbänder laufen hoch, Anzeige „<<“ (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |
 | W4-B44 | Stumm: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B44_stumm.png | w4_stumm | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0280 |
-| W4-B45 | Sendersuchlauf: Effekt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
-| W4-B46 | Kanal 999: Senderanzeige | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B45 | Sendersuchlauf: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Bild rollt und rauscht, Kanalnummer zählt hoch (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |
+| W4-B46 | Kanal 999: Senderanzeige | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Anzeige „CH 999“ beim Sprung in die Senderzentrale (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |
 | W4-B47 | Lampenflackern: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B47_lampenflackern.png | w4_lampenflackern (4 Bilder) | eingebaut (PR #55) | Glühbirne im Spukhaus-Keller flackert (Schleife) |
 | W4-B48 | WRRUMM-Blase: Effekt | Bewegung | quellen_031220/welt4/effekte/W4-B48_wrrumm.png | w4_wrrumm | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0360 |
 | W4-B49 | Testbild: Balken rasten ein | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
