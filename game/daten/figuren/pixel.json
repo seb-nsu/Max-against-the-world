@@ -635,6 +635,15 @@
     0,
     0
    ]
+  },
+  "handtuch_schlafen": {
+   "von": 156,
+   "bilder": 2,
+   "ms": 400,
+   "schleife": true,
+   "folge": [
+    1
+   ]
   }
  },
  "spalten": 99

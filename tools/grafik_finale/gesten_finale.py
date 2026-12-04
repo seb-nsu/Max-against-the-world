@@ -48,6 +48,9 @@ BOEGEN = [
     # Landung: Pixel sitzt auf Max' Kopf (Pixels Grautöne dazu); Höhe aus dem Maßstab von W2-P62 (Stand 700 → 185)
     ("max", "w2p64", NA + "W2-P64_max_landung_v2", 2, MAX_HELL + ["--hoehe", "182", "--ref-pose", "2", "--bodenreste", "--haar", "181425:733e39:0.5",
                                                               "--zusatzfarben", "f4f4f8,c0cbdc,8b9bb4", "--farben", "28"]),
+    # Zwischenspiel 3: Pixel schläft auf dem gestreiften Handtuch aus Welt 3 (W3-N-05); kein Stand im Bild, Höhe fest
+    ("pixel", "w3n05", NA + "W3-N05_pixel_handtuch", 1, ["--hoehe", "44", "--zusatzfarben", "2ce8f5,1ba8b8,f4f4f8",
+                                                         "--farben", "24"]),
 ]
 
 # Schuhe: figur → (Zeilen von unten, {Farbe im Bogen: Farbe im Stand})
@@ -84,12 +87,12 @@ def schuhe_nachziehen(stamm, figur):
 
 # Pixels Fell ist auf den Finale-Bögen fast weiß; bew_w4 hält große weiße Flächen für Karo-Reste und schneidet sie
 # heraus. Vorher auf das Hellgrau des Spiel-Sprites (c0cbdc) tönen.
-WEISS_TOENEN = {"p09", "p11", "f15"}
+WEISS_TOENEN = {"p09", "p11", "f15", "w3n05"}
 # PF-F15: die gemalte Schrankkante (Zeilen 492 bis 502) neben Pfote und Schwanz weg; unter dem Bauch bleibt sie Kontur
 SCHRANKKANTE = (492, 503)
 
 
-def weiss_toenen(pfad, ziel, rechts_weg=None, kante=None):
+def weiss_toenen(pfad, ziel, rechts_weg=None, kante=None, breit=False):
     a = np.asarray(Image.open(pfad).convert("RGB")).astype(float)
     if kante:
         y0, y1 = kante
@@ -98,7 +101,7 @@ def weiss_toenen(pfad, ziel, rechts_weg=None, kante=None):
         a[y0:y1, frei] = (255, 0, 255)
     if rechts_weg:   # zweite Figur weg (sie ragt in den Rahmen der ersten und zerschneidet sie)
         a[:, rechts_weg:] = (255, 0, 255)
-    if kante:   # liegende Figur breiter als das halbe Blatt: figur.blatt_lesen hielte ihre Zeilen für Bodenlinien
+    if kante or breit:   # liegende Figur breiter als das halbe Blatt: figur.blatt_lesen hielte ihre Zeilen für Bodenlinien
         rand = np.full((a.shape[0], a.shape[1] // 2 + 200, 3), (255, 0, 255), float)
         a = np.concatenate([rand, a, rand], 1)
     hell = a.min(-1)
@@ -159,7 +162,7 @@ def main():
         if q in WEISS_TOENEN:
             arbeit.mkdir(parents=True, exist_ok=True)
             bogen_pfad = weiss_toenen(bogen_pfad, arbeit / f"{bogen}_getoent.png", 600 if q == "p09" else None,
-                                     SCHRANKKANTE if q == "f15" else None)
+                                     SCHRANKKANTE if q == "f15" else None, q == "w3n05")
         r = subprocess.run([sys.executable, str(WURZEL / "tools/grafik_w4/bew_w4.py"), figur, q,
                             str(bogen_pfad), "--posen", str(n), "--folge", folge] + B + extra,
                            env=env, capture_output=True, text=True)
