@@ -75,6 +75,34 @@ Credits, Bild über Meshy 4 Credits; Gemini-API etwa 0,04 bis 0,07 $ je Bild.
 
 Summe grob: 95 bis 140 Meshy-Credits und etwa 3,20 $ Gemini, also innerhalb der Freigabe.
 
+## Stand 4. Dezember 2026 (Cloud, PC aus)
+
+In der Cloud eingebaut (PR #55), Quellen in `/mnt/project-files/prio1/quellen_031220/`:
+
+- Zeile 11: Landung Max mit Pixel auf dem Kopf (W2-P64). Zeile 12: Kaugummiblase und Max kaut (W2-B38, W2-P62),
+  Dampfseufzer M.U.T.T.I. (W3-B47). Zeile 13: Smaugis Rauchringe, Wasserringe am Schwan, Blasen im Fußbad (W1-B89
+  bis B91). Zeile 14: Werbeblock (PF-G10), Pixel niest (W1-P01). Zeile 15: Zeldinas Stab fliegt beim Niesen zu ihr
+  (W1-P02, Stab aus dem Bogen geschnitten). Zeile 18: Tavernenschild und Aufsteller (R5-W1-09); der zweite Kessel
+  bleibt, weil Alwin in Welt 1 nie mit eigenem Kessel rührt (R5-W1-21). Zeile 28: Kerze auf dem Tresen (W1-B88)
+  mit Kerzenprop und Gollos Ring von Hand (W1-G09). Zeile 31: Pixel auf dem Handtuch als Geste
+  `handtuch_schlafen` im Blatt, der Ort im Zwischenspiel 3 ist noch offen.
+- Finale: Pixel auf dem Schrank und Sturz (PF-F15), Dampf und Teig (PF-B09, B10), Mutter liest die Liste (PF-B05),
+  Zeldina setzt den Stab in den Riegel (PF-B06), Abspann-Fotos 1 bis 5 mit den Requisiten (PF-G15).
+- Welt 4: lebendige Hintergründe und Zeilen-Effekte aus Zeile 25, soweit sie zum gemalten Raum passen (siehe
+  Status-Liste W4-B17 bis B48).
+
+Noch offen, nur mit PC:
+
+| Was | Werkzeug |
+| --- | --- |
+| AP-06/07-Reste (Gesten, Tiere, Leonidas Schritt zurück, Haltungs-Clips Zeile 21) | Meshy, Lauf-Rig |
+| Aseprite-Durchgang: 14 Münder, Feinschliff aus `docs/offene-punkte.md`, Werkbank-Ablage (PF-G06) | Aseprite |
+| Lukenklappe offen (PF-G12) als Bearbeitung des Finale-Hintergrunds | Gemini |
+| Oma Treppe steigen (PF-B04), Hausmeister hält die Ofentür (PF-B07); Streifen liegen auf E: | Einbau |
+| Pixels Kletterpartie (W2-P63) neu ohne Säule im Bild, im selben Chat | Gemini |
+| Welt 3: Max in der Pfütze (F21), Locher und Konfetti (G06), Lautsprecher Kammer 3 (B36); Dateien auf E: | Einbau |
+| Welt 4: Tasten-Effekte, Flimmer, Comic-Look, Sternchen (Zeile 26) und die übrigen Bildfolgen (Zeile 25) | Gemini |
+
 ## Regeln dabei
 
 - Zum Schluss: Wenn PR #55 und die PC-Arbeit auf main sind und Prio 1 ganz abgeschlossen ist, dem Thread „Klick-Durchspieltest aufbauen“ Bescheid geben (er wartet darauf, Wunsch Sebastian 3.12.).

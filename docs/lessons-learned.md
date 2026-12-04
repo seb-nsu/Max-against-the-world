@@ -631,3 +631,22 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Baupläne zählen, bevor ein Skript fertig ist.** Ein Zählskript über wiederkehrende Satzbaupläne („kein X, das ist Y“, „entweder … oder“, „Sogar …“, „trotzdem“) zeigt in Sekunden, wo ein Muster über 1 % der Zeilen liegt; es gehört vor jeden Textdurchgang.
 - **Ein Dauerwitz braucht ein geplantes Ende** (Vorbild `BONU_GER_0230` in Welt 4).
 - Gruppengespräche bleiben einzelne Gespräche mit je eigenem Abschied (AP-23), kein gemeinsames Datenformat.
+
+## 15. Prio 1, Einbau in der Cloud (3. und 4. Dezember 2026)
+
+- **Posenbögen über `tools/grafik_finale/gesten_finale.py` statt eigener Skripte je Welt:** Ein Eintrag in `BOEGEN` (auch mit absolutem Pfad, etwa für die Nacharbeit-Bögen) und eine Zeile in `gesten_folgen.txt` genügen; mit Quellfilter (`… w1p01 w2p62`) baut der Lauf nur diese Bögen um. Nach dem Umbau eines Blatts immer `alles_pruefen.py --erzeugen`, sonst schlägt `schritt.py` fehl.
+- **`figur.py` färbt beim Umrechnen um:** weiße Turnschuhe werden Haut, braune Schuhe lila, Jeans auf Max' Bögen so dunkel wie der Hoodie, rosa Kaugummi rot. Nach dem Umrechnen gezielt nachfärben (`schuhe_nachziehen`, `jeans_und_blase`: nur in den Zeilen, wo die Fläche sein kann).
+- **`bew_w4.py` schneidet große weiße Flächen als Karo-Reste heraus** (Pixels Fell, Badewanne). Weiß vorher auf das Hellgrau des Sprites tönen (`weiss_toenen`).
+- **Breite liegende Figuren** (Pixel auf dem Schrank, auf dem Handtuch) hält `figur.blatt_lesen` für Bodenlinien, wenn sie breiter als das halbe Blatt sind: vorher seitlich Magenta anfügen.
+- **Gemalte Gegenstände neben der Figur** (Riegelblech, Stab in der Luft, Säule) vor dem Umrechnen auf Magenta setzen (`OHNE`) oder danach nur den größten Teil behalten (`nur_groesster_teil`). Ein frei schwebender Gegenstand aus einer Pose lässt sich als Requisit ausschneiden (Zeldinas Stab) und im Spiel fliegen lassen. Eine Säule, die sich mit dem Fell überdeckt, geht so nicht: neu ohne Säule malen lassen.
+- **Überlappende Bilder im Bogen** (Gemini rückt Posen zusammen) zerschneiden sich gegenseitig; der Prompt verlangt deshalb eigene Spalten mit Abstand.
+- **Hände, die mehr als etwa 3 Pixel gegen den Arm verschoben sind, wirken schwebend** (Sebastian, 3.12.). Scheren der Hand klein halten oder die Pose weglassen.
+- **Schalter im Aufnahme-Werkzeug:** `X=1` setzt einen Zustand, ohne „=“ wird eine Rätsel-ID gelöst. Begleiter, die Max folgen (Pixel), laufen in der Aufnahme sonst weg: nah an Max hinstellen.
+- **Der Testmodus blendet Raumeffekte aus.** Wer Effekte aufnimmt, ruft nach dem Abschalten `_effekte_setzen()` (macht `figurlauf_aufnahme.gd`). Effekte mit `ablauf: einmalig` und Pause zeigen sich erst nach Sekunden: zum Prüfen kurz als Schleife setzen.
+- **Zeichenreihenfolge der Raumeffekte:** Ein Vordergrund (Tresen, Baseline 245) liegt über jedem Effekt mit kleinerer Fußlinie; `baseline` im Effekt hebt ihn darüber. `z: -1` legt Wasserringe hinter den Schwan.
+- **`-s`-Skripte können `CQEffekte` nicht kompilieren** (Autoloads fehlen beim Übersetzen); zur Laufzeit `load("res://skripte/effekte.gd")` nehmen.
+- **Popochius gepufferte Lage:** Nach einem Tween der Position springt die Figur zurück, wenn nicht danach `Spiel.hinstellen()` die Lage übernimmt.
+- **Gemini-Bildbearbeitungen kommen mit anderem Ausschnitt zurück** (Dorfplatz-Schilder): nicht das ganze Bild einsetzen, sondern nur den geänderten Gegenstand ausschneiden und in den Farben des Raums einsetzen (`tools/nacharbeit/dorfplatz_schilder.py`).
+- **Bildschirm-Referenzen nur für den geänderten Raum erneuern:** `--aktualisieren` schreibt alle 55 neu, die meisten nur mit Rauschen; danach alle anderen mit `git checkout` zurücknehmen und den Vergleich ohne Schalter laufen lassen.
+- **Kleine Requisiten ohne Gemini:** Kerze und Ring sind wenige Pixel groß; von Hand als Zeichenraster gesetzt (`tools/nacharbeit/kerze_ring.py`) passen sie besser als ein verkleinertes Bild und kosten nichts.
+- **Abspann-Fotos zusammensetzen statt malen** (`tools/grafik_finale/abspann_fotos.py`): Bei Gesten das Bild aus der Mitte der Folge nehmen, das letzte ist meist wieder der Stand. Requisiten, die eine Pose schon zeigt (Maßband), nicht doppelt setzen.
