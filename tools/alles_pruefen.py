@@ -35,6 +35,10 @@ SCHRITTE = [
     ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest
 ]
 
+# Nur Bericht, zählt nicht als Fehler (04.12.2026): GDScript-Stil mit gdtoolkit. Wird verbindlich
+# (Schritt nach SCHRITTE mit --streng), sobald die offenen Zweige gemergt sind.
+HINWEISE = ["gd_pruefen.py"]
+
 
 def main() -> int:
     erzeugen = "--erzeugen" in sys.argv
@@ -52,6 +56,11 @@ def main() -> int:
         if r.returncode != 0:
             fehler.append(werkzeug)
             print("\n".join((r.stdout + r.stderr).strip().splitlines()[-15:]))
+    for werkzeug in HINWEISE:
+        r = subprocess.run([PY, f"tools/{werkzeug}"], cwd=WURZEL, env=umgebung, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        print(f"Hinweis {werkzeug}")
+        print("\n".join("        " + z for z in (r.stdout + r.stderr).strip().splitlines()[-12:]))
     if erzeugen:
         print("Hinweis: godot_raeume.py schreibt unter Windows alle Platzhalter neu; nur die "
               "betroffenen behalten (git checkout -- game/grafik/platzhalter).")

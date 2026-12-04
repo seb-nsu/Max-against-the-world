@@ -68,6 +68,10 @@ jobs:
         run: python3 tools/grafik_fundstellen.py
       - name: Shot-Liste, Zusammenfassung aktuell
         run: python3 tools/shot_status.py --pruefen
+      - name: GDScript-Stil (gdtoolkit, nur Bericht)
+        run: |
+          pip install -r tools/anforderungen-entwicklung.txt
+          python3 tools/gd_pruefen.py
 
   godot:
     needs: aenderungen
@@ -93,6 +97,10 @@ jobs:
         run: ./godot --headless --path game --import || true
       - name: Regeln aller Welten kompilieren
         run: timeout 200 ./godot --headless --path game -s res://tests/regeln_laden.gd
+      - name: Einheitstests (GdUnit4, game/tests/einheit)
+        env:
+          GODOT_BIN: ./godot
+        run: timeout 300 python3 tools/einheitstests.py
       - name: Prolog-Durchlauf (Testmodus)
         env:
           CQ_TELEMETRIE_BEHALTEN: "1"
