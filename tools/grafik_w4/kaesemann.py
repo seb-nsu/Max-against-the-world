@@ -3,7 +3,8 @@
 Statt eines eigenen Blatts (das Konzeptblatt F30 zeigt Max von vorn, dafür gibt es keinen Gang) bekommt jedes Bild
 von game/grafik/figuren/max.png eine Auflage. So hat der Käsemann alle Bewegungen von Max (Gang, Reden, Gesten):
 - Maske: Augenmaske nur über dem Gesicht mit Kontur und Käseloch, ein dünnes Band nach hinten zum Knoten am
-  Hinterkopf; Augenweiß und Pupille bleiben frei (Augenlöcher). Einzelheiten in maske().
+  Hinterkopf; Augenweiß und Pupille bleiben frei (Augenlöcher). Einzelheiten in maske(). Das Auge wird nur auf
+  Max' Kopf gesucht, Ausnahmen in AUGE_FEST; tools/kaesemann_pruefen.py prüft den Sitz in allen Bildern.
 - Umhang: hinter dem Rücken vom Nacken bis kurz über die Knie, nach unten breiter, nur auf leeren Pixeln (hinter
   der Figur), mit Kontur. Die Figuren schauen im Blatt nach rechts, der Rücken ist links.
 Schreibt game/grafik/figuren/max_kaesemann.png und game/daten/figuren/max_kaesemann.json (Animationen wie max).
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 WURZEL = Path(__file__).resolve().parents[2]
 FIG = WURZEL / "game" / "grafik" / "figuren"
@@ -23,54 +25,154 @@ DATEN = WURZEL / "game" / "daten" / "figuren"
 GELB, GELB_D, GELB_K = (0xf6, 0xdc, 0x6a), (0xe2, 0xb8, 0x3a), (0xb8, 0x86, 0x2a)
 WEISS, WEISS_S, KONTUR = (0xf4, 0xf4, 0xf8), (0xc6, 0xd6, 0xe7), (0x26, 0x2b, 0x44)
 HAUT, HAAR = (0xe8, 0xb7, 0x96), (0x73, 0x3e, 0x39)
+# Ausnahmen, wo die Augensuche nicht eindeutig ist (Bildnummer in max.png): (y, x) des Auges im Bild, (y, x vorn,
+# x hinten) für zwei Augen oder "keine" (Gesicht nicht zu sehen). Geprüft am Raster aller Bilder (4.12.).
+AUGE_FEST = {
+    87: (86, 163), 89: (84, 166), 121: "keine", 186: (37, 203), 191: (33, 200), 201: (34, 195), 239: (45, 193),
+    242: (42, 191), 258: (38, 218, 205), 262: (44, 208), 273: (95, 170), 275: (95, 170), 293: (62, 191, 179),
+    308: (45, 214), 309: (47, 214), 310: (49, 214), 318: (39, 213, 203), 320: (82, 231), 324: (52, 219),
+    325: (65, 215), 326: (45, 205), 327: (52, 183), 328: (49, 205), 334: (38, 204),
+}
+# Hoodie, Jeans und Leuchtstreifen bekommen nie Maskenfarbe (Arm oder Kapuze vor dem Gesicht)
+STOFF = [(0x3a, 0x44, 0x66), (0x5a, 0x69, 0x88), (0x12, 0x4e, 0x89), (0x0c, 0x38, 0x62), (0x0a, 0x2e, 0x52),
+         (0x2c, 0xe8, 0xf5)]
 
 
 def farbe(b, c):
     return (b[..., :3] == c).all(-1) & (b[..., 3] > 0)
 
 
-def maske(b, auge_alt):
+def haut(b):
+    """Max' Haut: Grundton, der wärmere Ton aus den späteren Bögen (vom_boden_aufstehen, bohne) und ihr Schatten."""
+    return farbe(b, HAUT) | farbe(b, (0xe4, 0xa6, 0x72)) | farbe(b, (0xc2, 0x85, 0x69))
+
+
+def kopf_von_max(b):
+    """Max' Kopf als größte zusammenhängende Haarfläche (733e39). Kater, Ziege, Kapsel und Hände haben kein Haar,
+    Haarsträhnen hängen über eine Pixel-Dilatation zusammen. Ohne genug Haar (Kapsel-Bilder mit anderer Palette)
+    gibt es keinen Kopf und damit keine Maske."""
+    haar = farbe(b, HAAR)
+    lab, n = ndimage.label(ndimage.binary_dilation(haar))
+    if n == 0:
+        return None
+    groesse = ndimage.sum(haar, lab, range(1, n + 1))
+    if groesse.max() < 150:
+        return None
+    # die oberste der großen Haarflächen (in bohne steht ein brauner Topf unter dem Kopf, gleiche Farbe)
+    gross = [i + 1 for i in range(n) if groesse[i] >= max(150, 0.4 * groesse.max())]
+    oben_von = {i: int(np.nonzero((lab == i).any(1))[0].min()) for i in gross}
+    kopf = (lab == min(gross, key=oben_von.get)) & haar
+    ys, xs = np.nonzero(kopf)
+    return kopf, (int(ys.min()), int(ys.max()), int(xs.min()), int(xs.max()))
+
+
+def augen_suchen(b, box):
+    """Augenweiß (ffffff) im Kopfbereich, das an Haut grenzt. Kleine Flächen (Auge 1 bis 5 Pixel); größere sind
+    Zähne, Ziege oder Kater. Liefert (y, x vorn, x hinten, frontal) oder None."""
+    oben, unten, links, rechts = box
+    weiss = farbe(b, (255, 255, 255))
+    nah_haut = ndimage.binary_dilation(haut(b), iterations=2)
+    fenster = np.zeros(weiss.shape, bool)
+    fenster[oben:unten + 12, max(0, links - 2):rechts + 8] = True
+    lab, n = ndimage.label(weiss & nah_haut & fenster, structure=np.ones((3, 3)))
+    flecken = []
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lab == i)
+        if len(ys) <= 8 and xs.max() - xs.min() <= 4:
+            flecken.append((int(np.median(ys)), int(xs.max()), int(xs.min())))
+    if not flecken:
+        return None
+    flecken.sort()
+    y, x, x_l = flecken[0]
+    for y2, x2, x2_l in flecken[1:]:   # zweites Auge in gleicher Höhe: Vorderansicht
+        if abs(y2 - y) <= 2 and 4 <= abs(x2 - x) <= 16:
+            return y, max(x, x2), min(x_l, x2_l), True
+    return y, x, x_l, False
+
+
+def gesicht_sichtbar(b, ay, ax):
+    """An der Augenstelle muss Haut sein (sonst Rücken, Kapuze oder nur Haar zu sehen)."""
+    return haut(b)[max(0, ay - 2):ay + 3, max(0, ax - 3):ax + 2].sum() >= 4
+
+
+def auge_dunkel(b, box):
+    """Geschlossenes oder dunkel gezeichnetes Auge: kleine dunkle Fläche (Kontur 181425/262b44) mitten in der Haut
+    der oberen Gesichtshälfte, möglichst weit vorn; bei gleicher Höhe vorn die untere (Auge unter der Braue).
+    Liefert (y, x vorn, x hinten) oder None."""
+    oben, unten, links, rechts = box
+    m = b[..., 3] > 0
+    haut_m = haut(b)
+    fenster = np.zeros(m.shape, bool)
+    fenster[oben:unten + 12, max(0, links - 2):rechts + 8] = True
+    gesicht = haut_m & fenster
+    if gesicht.sum() < 20:
+        return None
+    gy = np.nonzero(gesicht)[0]
+    g_oben, g_unten = int(gy.min()), int(gy.max())
+    dunkel = (farbe(b, (0x18, 0x14, 0x25)) | farbe(b, KONTUR)) & fenster
+    nah = ndimage.convolve(haut_m.astype(int), np.ones((3, 3), int), mode="constant") >= 3
+    kand = dunkel & nah & ndimage.binary_erosion(m, iterations=2)
+    kand[g_unten - int((g_unten - g_oben) * 0.5):] = False
+    kand[:g_oben + 1] = False
+    lab, n = ndimage.label(kand, structure=np.ones((3, 3)))
+    bestes = None
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lab == i)
+        if not 2 <= len(ys) <= 14:
+            continue
+        k = (int(xs.max()), int(np.round(ys.mean())), int(xs.min()))
+        if bestes is None or k[0] > bestes[0] + 2 or (abs(k[0] - bestes[0]) <= 2 and k[1] > bestes[1]):
+            bestes = k
+    return None if bestes is None else (bestes[1], bestes[0], bestes[2])
+
+
+def maske(b, orig, fest=None):
     """Käsemaske über den Augen (Überarbeitung 4.12. abends, Sebastian: der durchgehende gelbe Balken gefiel nicht).
 
     Seitenansicht (ein Auge, Blick nach rechts): eine runde Augenmaske (Ellipse ums Auge, vorn an der Gesichtskontur
     abgeschnitten) mit Kontur rundum, Schatten unten und einem Käseloch; das Auge bleibt als Loch frei. Nach hinten
     läuft nur ein dünnes dunkles Band durchs Haar bis zum Knoten am Hinterkopf.
     Vorderansicht (zwei Augen): zwei runde Gläser mit Steg, Löcher an den Augen.
-    Augenhöhe aus dem Augenweiß (ffffff) im Kopfbereich, sonst wie im letzten Bild derselben Bewegung.
+    Lage (Durchsicht 4.12.: die Maske saß in manchen Posen auf Kater, Hand, Mund oder Hoodie): das Auge wird nur
+    auf Max' Kopf gesucht (kopf_von_max, augen_suchen). Ohne eindeutiges Augenweiß (Augen zu, gebückt, Zähne
+    sichtbar) gilt die kleine dunkle Fläche in der oberen Gesichtshälfte (auge_dunkel). fest:
+    Ausnahme aus AUGE_FEST: (y, x) des Auges, (y, x vorn, x hinten) für zwei Augen oder "keine". Ohne Haut an der
+    Augenstelle keine Maske.
+    orig: dasselbe Bild ohne Auflagen. Gibt (y, x) des Auges zurück oder None (keine Maske).
     """
     m = b[..., 3] > 0
-    ys = np.nonzero(m.any(1))[0]
-    if len(ys) == 0:
-        return auge_alt
-    oben, hoehe = ys.min(), ys.max() - ys.min() + 1
-    kopf = slice(oben, oben + max(8, int(hoehe * 0.3)))
-    weiss = farbe(b, (255, 255, 255))
-    weiss[:kopf.start] = False
-    weiss[kopf.stop:] = False
-    haut = farbe(b, HAUT)
-    haut[:kopf.start] = False
-    haut[kopf.stop:] = False
-    frontal = False
-    if weiss.any():
-        wy, wx = np.nonzero(weiss)
-        auge = (int(np.median(wy)), int(wx.max()), int(wx.min()))
-        frontal = wx.max() - wx.min() > 6
-    elif auge_alt is not None:
-        # ohne Augenweiß (gebückt, Augen zu): gleiche Lage zum Scheitel und zur Gesichtskante wie zuletzt
-        dy_o, dx_v, br = auge_alt
-        y = oben + dy_o
-        zeile = np.nonzero(m[min(max(y, 0), b.shape[0] - 1)])[0]
-        if len(zeile) == 0:
-            return auge_alt
-        auge = (y, int(zeile.max()) - dx_v, int(zeile.max()) - dx_v - br)
-    elif haut.any():
-        hy, hx = np.nonzero(haut)
-        auge = (int(hy.min()) + 4, int(hx.max()) - 3, int(hx.max()) - 3)
+    stoff = np.zeros(m.shape, bool)
+    for c in STOFF:
+        stoff |= farbe(orig, c)
+    k = kopf_von_max(orig)
+    if k is None or fest == "keine":
+        return None
+    kopf, box = k
+    oben, unten, links, rechts = box
+    if fest:
+        ay, ax = fest[:2]
+        ax_l, frontal = (fest[2], True) if len(fest) == 3 else (ax, False)
     else:
-        return auge_alt
-    ay, ax, ax_l = auge
-    zeile_auge = np.nonzero(m[ay])[0]
-    relativ = (ay - oben, (int(zeile_auge.max()) - ax) if len(zeile_auge) else 3, ax - ax_l)
+        hell = augen_suchen(orig, box)
+        dunkel = auge_dunkel(orig, box)
+        if hell and dunkel and abs(hell[0] - dunkel[0]) + abs(hell[1] - dunkel[1]) > 6 and dunkel[0] < hell[0]:
+            hell = None        # Weiß unter dem Auge: Zähne
+        if hell:
+            ay, ax, ax_l, frontal = hell
+        elif dunkel:
+            ay, ax, ax_l = dunkel
+            frontal = False
+        else:
+            return None
+        if not gesicht_sichtbar(orig, ay, (ax + ax_l) // 2 if frontal else ax):
+            return None
+    stand = (ay, ax)
+    # Gesichtskante: erstes freies Pixel rechts vom Auge (nicht der Zeilenrand, davor können Hand oder Arm sein)
+    def vorn_in(y):
+        x = ax
+        while x + 1 < b.shape[1] and m[y, x + 1] and x < ax + 5:
+            x += 1
+        return x
     loch = np.zeros(m.shape, bool)
     feld = np.zeros(m.shape, bool)
 
@@ -87,12 +189,9 @@ def maske(b, auge_alt):
     else:
         ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6)]
     for y in range(max(0, ay - 6), min(b.shape[0], ay + 7)):
-        zeile = np.nonzero(m[y])[0]
-        if len(zeile) == 0:
-            continue
-        vorn = zeile.max()
-        for x in range(zeile.min(), vorn + 1):
-            if not m[y, x] or (not frontal and x >= vorn):   # Seitenansicht: Gesichtskontur bleibt
+        vorn = vorn_in(y) if m[y, ax] else ax + 4
+        for x in range(max(links - 1, ax - 10), min(b.shape[1], vorn + 1)):
+            if not m[y, x] or stoff[y, x] or (not frontal and x >= vorn):   # Seitenansicht: Gesichtskontur bleibt
                 continue
             if not any(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0 for cx, cy, rx, ry in ellipsen):
                 continue
@@ -101,7 +200,7 @@ def maske(b, auge_alt):
             else:
                 feld[y, x] = True
     if not feld.any():
-        return relativ
+        return stand
     # Füllung mit Licht oben und Schatten unten, Kontur rundum und um die Augenlöcher
     fy, fx = np.nonzero(feld)
     for y, x in zip(fy, fx):
@@ -118,9 +217,9 @@ def maske(b, auge_alt):
                 b[y, x, :3] = GELB_D
                 break
         # dünnes Band durchs Haar nach hinten, Knoten am Hinterkopf
-        zeile = np.nonzero(m[ay])[0]
-        if len(zeile):
-            hx = zeile.min()
+        hinten = np.nonzero(kopf[max(0, ay - 2):ay + 2].any(0))[0]
+        if len(hinten):
+            hx = int(hinten.min())
             for x in range(hx + 1, ax - 8):
                 if m[ay - 1, x] and not feld[ay - 1, x]:
                     b[ay - 1, x, :3] = GELB_K
@@ -129,7 +228,7 @@ def maske(b, auge_alt):
                 y, x = ay + dy, hx + dx
                 if 0 <= y < b.shape[0] and 0 <= x < b.shape[1]:
                     b[y, x] = (*c, 255)
-    return relativ
+    return stand
 
 
 def umhang(b, welle):
@@ -186,14 +285,15 @@ def main():
     for name, a in d["animationen"].items():
         for i in range(int(a["bilder"])):
             nach_bild[int(a["von"]) + i] = (name, i)
-    auge = {}
+    original = sp.copy()
     for n in range(gesamt):
         r, c = divmod(n, spalten)
         b = sp[r * h:(r + 1) * h, c * w:(c + 1) * w]
         name, i = nach_bild.get(n, ("", 0))
         welle = 2 if name.startswith("walk") and i % 2 else 0
         umhang(b, welle)
-        auge[name] = maske(b, auge.get(name))
+        o = original[r * h:(r + 1) * h, c * w:(c + 1) * w]
+        maske(b, o, AUGE_FEST.get(n))
     Image.fromarray(sp).save(FIG / "max_kaesemann.png")
     d["quelle"] = "tools/grafik_w4/kaesemann.py (Max' Blatt mit Käsemaske und Umhang)"
     (DATEN / "max_kaesemann.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
