@@ -273,7 +273,8 @@ func walk(target_pos: Vector2) -> void:
 
 ## Für Szenen, in denen das Skript eine Bewegung beschreibt (Review Fund 18). anim: eigene Lauf-Animation
 ## (etwa „joggen“ bei Hermes, „barfuss“ bei Max), sonst „walk“.
-func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
+## rueckwaerts: die Figur behält ihre Blickrichtung und tritt rückwärts (Leonidas vor dem Wurf, R5-AN-68).
+func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := false) -> void:
 	if not Engine.is_editor_hint() and self == C.player:
 		Spiel.kamera_zurueck()
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus or not is_inside_tree():
@@ -295,6 +296,8 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
 		schauen_zu(ziel.x)
 		_play_walk(ziel)
 		walk_animation = vorher
+		if rueckwaerts:
+			schauen_zu(2.0 * global_position.x - ziel.x)
 		# Beine im Takt des Wegs (AP-03, R5-AN-09): eigener Faktor statt des Raum-Faktors aus _play_walk
 		_gang_tempo(_bein_faktor(gang, tempo))
 	else:

@@ -126,6 +126,12 @@ Diese Fehler hat Sebastian gefunden, nicht wir. Sie gehören in die automatische
 - **Werkzeuge, die Figurendaten neu schreiben** (`ein_kater.py`, `figur.py`, `gesten_einbau.py`), lassen `schritt_px` weg. Danach `python3 tools/alles_pruefen.py --erzeugen`, dann schreibt `schritt.py` den Wert wieder.
 - **Ruhe-Schleifen nicht im Gleichtakt:** Der Startpunkt kommt aus dem Namen der Figur. Er ist fest, also bleiben Bildvergleiche reproduzierbar, und keine zwei Figuren wechseln gleichzeitig.
 
+### Nachtrag 4.12. (Leonidas tritt zurück)
+
+- **Vor einem neuen Meshy-Clip in `tools/lauf_rig/clips/` nachsehen.** Der Clip „step back“ war am 3.12. schon gekauft und lag ungenutzt dort; Leonidas' Schritt zurück hat deshalb nichts gekostet.
+- **Breitbeiniger Stand:** Das Rig baut beide Beine aus dem nahen Bein. Fehlt dem nahen Bein ein Merkmal (bei Leonidas der Hosenstreifen), malt man es in ein `bein_bild` und lässt das Stand-Sprite unverändert. Liegt die Fußlinie danach zu hoch, die Bein-`laenge` in Schritten von 1 px erhöhen, bis `animation_einbau.py` weder „Fußlinie … statt …“ noch „unter der Fußlinie abgeschnitten“ meldet.
+- **Schritt zurück ist keine Gangart.** Läuft er als Gang (`fe.GAENGE`), wird er mittig auf die Füße gesetzt und der Rumpf springt beim Wechsel aus der Ruhe zur Seite. Als Geste eingesetzt bleibt der Rumpf über dem Stand. Im Spiel: `laufen_zu(ziel, tempo, "schritt_zurueck", true)`, die Figur behält dabei ihre Blickrichtung.
+
 ## 2. Wie wird eine saubere Struktur gehalten?
 
 - **Besitzerregel aus `00-aufbau.md` gilt auch für Grafik-Listen.** Es gab zeitweise `welt-2-offen.md`, `welt-1-offen.md`, `00-offen-prolog-welt-1-welt-2.md`, eine ältere Kopie auf Sebastians Rechner und ein Artifact mit „benötigten Bildern“. Sebastian: „ein reines Chaos, wo welche Prompts stehen.“ Künftig: **eine** Gesamtliste je Abschnitt (Vorbild `grafik/status-alle-shots.md`), andere Listen verweisen nur darauf.

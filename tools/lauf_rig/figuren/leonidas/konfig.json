@@ -1,0 +1,10 @@
+{"stand": "stand.png", "bein_bild": "bein_bild.png", "winkel": "../../clips/schritt_zurueck.json", "zyklus": [0, 21], "bilder": 8,
+ "huefte": [117, 136], "huefte_fern_dx": -14,
+ "ober": {"zeilen": [140, 169], "spalten": [105, 130], "laenge": 37},
+ "unter": {"zeilen": [169, 198], "spalten": [105, 130], "laenge": 36},
+ "schuh": {"zeilen": [198, 216], "spalten": [108, 150], "gelenk": [118, 201]},
+ "rumpf_bis": 139, "zentrieren": "voll", "ausschlag": 1.0, "fuss_faktor": 0.6, "fern_dunkel": 0.6,
+ "rand": 16, "ms": 110,
+ "bein_farben": [[255, 255, 255], [0, 153, 219], [18, 78, 137], [24, 20, 37]],
+ "schuh_farben": [[24, 20, 37], [228, 166, 114], [115, 62, 57], [184, 111, 80], [0, 153, 219], [18, 78, 137]],
+ "umriss": [24, 20, 37], "dicke_ober": 20, "dicke_unter": 18, "dicke_saum": 18}

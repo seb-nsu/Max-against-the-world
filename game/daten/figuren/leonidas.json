@@ -143,7 +143,7 @@
    ]
   },
   "talk": {
-   "von": 34,
+   "von": 28,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -171,13 +171,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 30,
+   "von": 34,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 28,
+   "von": 38,
    "bilder": 2,
    "ms": 150,
    "schleife": true,
@@ -193,6 +193,12 @@
     1,
     1
    ]
+  },
+  "schritt_zurueck": {
+   "von": 40,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true
   }
  }
 }
