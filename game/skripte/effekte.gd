@@ -39,6 +39,7 @@ const BILDER := {
 	"W3_KAM3_MUT_0130": ["w3_lautsprecher_schmollt", 4, Vector2(344, 166), 2.0],   # W3-B36 Lautsprecher schmollt
 	"W3_KERN_NAR_0210": ["w3_dampfseufzer", 4, ["MUT", 48, -137], 4.0],   # W3-B47 Dampfseufzer beim Herunterfahren
 	"W1_BRUE_WAL_0960": ["w1_fussbad", 4, ["WAL", -26, -40], 2.5],   # W1-B91 Blasen im Fußbad
+	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],   # W4-B19: Lachkonserve über dem Prop
 	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],     # W4-B20: die Keksdose zerspringt
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],       # W4-B28: die Ketten fallen
 	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],       # W4-B29: Amboss auf Pixel

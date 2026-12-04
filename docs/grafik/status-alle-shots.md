@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 82 | 1 | 0 | 1 | 54 | 138 |
-| **gesamt** | **496** | **8** | **0** | **1** | **62** | **567** |
+| Welt 4 (W4) | 84 | 2 | 0 | 1 | 51 | 138 |
+| **gesamt** | **498** | **9** | **0** | **1** | **59** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -581,7 +581,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B16 | Glücksrad: Rad dreht | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Rad aus dem Hintergrund dreht, solange Gerd redet (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | – | nicht eingebaut | Bilder des Bogens unterschiedlich groß, das Podest springt; bleibt gemalt, bis Aseprite-Durchgang |
 | W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |
-| W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | – | – | nicht eingebaut | An der Stelle der Lachkonserven-Maschine (Klickfläche 30,250) ist im Hintergrund keine Maschine gemalt; erst Maschine als Prop zeichnen (Aseprite-Durchgang) |
+| W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | Prop aus W4-G10 | w4_lachkonserve_wackelt (6 Bilder, tools/nacharbeit/lachkonserve_wackelt.py) | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_MAX_0030 über der Maschine (CQEffekte.BILDER) |
 | W4-B20 | Sitcom-Küche: Keksdose zerspringt | Bewegung | quellen_031220/welt4/effekte/W4-B20_keksdose.png | w4_keksdose | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_NAR_0580 (CQEffekte.BILDER) |
 | W4-B21 | Savanne: Regenwolke über dem Schlagzeug | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Tropfen fallen unter der gemalten Wolke (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B22 | Savanne: Krabbelkiste | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Kiste rumort ab und zu (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
@@ -622,8 +622,8 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-G06 | Drehbuch (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G06_*.png (Gemini, 27.11.) | ja: drehbuch (Icon und Prop) | eingebaut auf Zweig (PR #48) |  |
 | W4-G07 | Lichtröhre Deluxe (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G07_*.png (Gemini, 27.11.) | ja: lichtroehre_deluxe | eingebaut auf Zweig (PR #48) |  |
 | W4-G08 | Archivband (1×1) | Gegenstände | Welt 4/Gegenstände/W4-G08_*.png (Gemini, 27.11.) | ja: archivband (Icon, Prop aus dem Kellerarchiv) | eingebaut auf Zweig (PR #48) |  |
-| W4-G09 | Szenen-Requisiten (2×3, kein Inventar) | Gegenstände | Welt 4/Gegenstände/W4-G09_*.png (Gemini, 27.11.) | – | – | Bilder liegen bereit, noch nicht platziert |
-| W4-G10 | Deko Welt 4 (3×3) | Gegenstände | Welt 4/Gegenstände/W4-G10_*.png (Gemini, 27.11.) | – | – | Bilder liegen bereit, noch nicht platziert |
+| W4-G09 | Szenen-Requisiten (2×3, kein Inventar) | Gegenstände | Welt 4/Gegenstände/W4-G09_*.png (Gemini, 27.11.) | – | abgedeckt durch andere Grafik | Keksdose und Ketten im Raumbild gemalt (Hotspots keksdose, ketten), Scherben als W4-B20, Krone als Löwen-Variante loewe_krone; Funkgerät und Blase haben keinen Hotspot in Welt 4 |
+| W4-G10 | Deko Welt 4 (3×3) | Gegenstände | quellen_031220/welt4/gegenstaende/W4-G10_deko.png | w4_lachkonserve (tools/ambiente.yaml) | eingebaut (PR #55) | Nur die Lachkonserven-Maschine fehlte im gemalten Raum (Sitcom-Küche, vordergrund); Radio, Platten, Kassetten, Discokugel, Schlagzeug, Toaster, Schild sind in den Hintergründen gemalt |
 | W4-N01 | Programmzeitschrift (Rätsel 4, 5, 9, 11) | Nahansicht | Welt 4/Nahansichten/W4-N01_programmzeitschrift.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/programmzeitschrift.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut auf Zweig (PR #48) |  |
 | W4-N02 | Messingschild am Porträt (Rätsel 12) | Nahansicht | Welt 4/Nahansichten/W4-N02_messingschild.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/messingschild.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut (PR #55) | Ansehen Porträt im Empfang zeigt die Nahansicht nach W4_EMPF_MAX_0250 (welt_4.gd) |
 | W4-N03 | Pausentafel Mitternachts-TV (Rätsel 5) | Nahansicht | Welt 4/Nahansichten/W4-N03_pausentafel.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/pausentafel.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut (PR #55) | Einblendung beim Umschalten auf Mitternachts-TV vor Rätsel 5a; zählt nicht als Nahansicht |

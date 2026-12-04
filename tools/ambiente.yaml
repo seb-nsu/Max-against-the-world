@@ -567,3 +567,11 @@ W4-B33:
   raster: 6x1
   anker: zelle
   hoehe: 100
+W4-G10-lachkonserve:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/gegenstaende/W4-G10_deko.png
+  ziel: w4_lachkonserve
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 3x3
+  bilder: [5]
+  breite: 50
+  unten: 84

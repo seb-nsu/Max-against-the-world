@@ -955,6 +955,15 @@
    },
    "tiefe": 0.9,
    "skala": 0.8,
+   "vordergrund": {
+    "lachkonserve": {
+     "bild": "res://grafik/ambiente/w4_lachkonserve.png",
+     "pos": [
+      60,
+      297
+     ]
+    }
+   },
    "effekte": [
     {
      "art": "bild",

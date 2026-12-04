@@ -103,6 +103,8 @@ sitcom_kueche:
   wechsel: [gluecksrad, savanne, friedhof, kapitolis, werbespot_set, empfang]
   effekte:
     - {art: bild, bild: 'res://grafik/ambiente/w4_fonduetopf.png', bilder: 4, pos: [608, 214], fps: 6}   # W4-B18: Fondue-Topf blubbert
+  vordergrund:
+    lachkonserve: {bild: res://grafik/ambiente/w4_lachkonserve.png, pos: [60, 297]}   # W4-G10: Lachkonserven-Maschine, im Hintergrund nicht gemalt
   marker:
     start: [640, 330]
     von_gluecksrad: [640, 330]
