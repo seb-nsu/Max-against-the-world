@@ -13,9 +13,9 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
-| Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
+| Welt 3 (W3) | 129 | 3 | 0 | 1 | 1 | 134 |
 | Welt 4 (W4) | 67 | 1 | 0 | 0 | 70 | 138 |
-| **gesamt** | **474** | **8** | **0** | **1** | **84** | **567** |
+| **gesamt** | **475** | **8** | **0** | **1** | **83** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -371,7 +371,7 @@ Offene Grafik in Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Lo
 | W3-F18 | Schwarze Katze | Figur | welt3/konzept/W3-F18_schwarze_katze.jpeg | Stand-Sprite welt3/stand/schwarze_katze.png | eingebaut, in main (PR #43) |  |
 | W3-F19 | Max als Ente | Figur | welt3/konzept/W3-F19_max_ente.jpeg | Stand-Sprite welt3/stand/max_ente.png | eingebaut, in main (PR #46) | Ente beim falschen Kabel in Rätsel 7b (AP-05) |
 | W3-F20 | Max in der Kapsel | Figur | welt3/konzept/W3-F20_max_kapsel.jpeg (+ welt3/konzept/W3-F20b_max_kapsel_offen.jpeg); zweite Fassung: Gemini-Posenbogen (4 Posen, Deckel offen) → game/grafik/ambiente/w3_kapsel_max_v02.png | Stand-Sprite welt3/stand/max_kapsel (+ max_kapsel_offen).png | eingebaut, in main (PR #46) | ersetzt durch `w3_kapsel_max_v02.png` (Kasten der zweiten Fassung: liegt, sitzt, auf der Kante, leer; `tools/grafik_w3/kapsel_v02.py`, 1 Gemini-Bild); das alte Stand-Sprite zeigt die seitliche Kapsel und wird nicht genutzt |
-| W3-F21 | Max in der Pfütze | Figur | welt3/konzept/W3-F21_max_pfuetze.jpeg (+ welt3/konzept/W3-F21b_max_pfuetze_kater_springt.jpeg) | Stand-Sprite welt3/stand/max_pfuetze (+ max_pfuetze_kater_springt).png | nicht eingebaut | Ankunftsszene (`W3_ANK_NAR_0010`: Max sitzt in einer Pfütze, Pixel auf seinem Kopf) zeigt das Bild nicht; Einhängen offen (Claude) |
+| W3-F21 | Max in der Pfütze | Figur | welt3/konzept/W3-F21_max_pfuetze.jpeg (+ welt3/konzept/W3-F21b_max_pfuetze_kater_springt.jpeg) | ja: max: pfuetze, pfuetze_sprung (Konzeptblätter F21 und F21b als Bogen, gesten_finale.py) | eingebaut (PR #55) | Ankunft: Max sitzt bis W3_ANK_PIX_0030 in der Pfütze, Pixel springt vor MAX_0040 ab (welt_3.gd) |
 | W3-F22 | Passant der Simulation | Figur | welt3/konzept/W3-F22_passant.png | Stand-Sprite welt3/stand/passant.png, Lauf welt3/bewegungen/passant_gehen (Teile-Rig, 8 Bilder) | eingebaut, in main (PR #43), Nacharbeit in main (PR #46) | neue Bahn auf der _v02-Stadtstraße (AP-09) |
 | W3-P01 | Max Unterstadt | Posenbogen | welt3/posen/W3-P01_max_unterstadt_b.png | ja: welt3/bewegungen/max_regen_wischen, max_handy, max_stempel_ansehen, max_hexenschuss, max_ruecken_halten (gelegentliche Ruhe-Geste nach dem Hexenschuss) | eingebaut, in main (PR #43) | Hinken mit eigenem Tempo (85 ms, 90 px/s, AP-05) |
 | W3-P02 | Max Büroturm | Posenbogen | welt3/posen/W3-P02_max_buero.png | ja: welt3/bewegungen/max_zeitlupe (4 Zwischenposen nach Meshy-Text-zu-Bewegung) | eingebaut, in main (PR #43) |  |

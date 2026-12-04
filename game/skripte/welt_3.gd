@@ -593,11 +593,46 @@ func nach_uebergang_unterstadt_strasse(_raum, _x) -> bool:
 		return true
 	if _einmal("W3_ANKUNFT"):
 		Zustand.setze("W3_WECHSEL_FREI")
-		await _szene(["W3_ANK_NAR_0010", "W3_ANK_MAX_0020", "W3_ANK_PIX_0030", "W3_ANK_MAX_0040",
+		_in_der_pfuetze()
+		await _szene(["W3_ANK_NAR_0010", "W3_ANK_MAX_0020", "W3_ANK_PIX_0030", _aus_der_pfuetze, "W3_ANK_MAX_0040",
 			"W3_ANK_PIX_0050", "W3_ANK_MAX_0060", "W3_ANK_PIX_0070", "W3_ANK_MAX_0080", "W3_ANK_PIX_0090",
 			"W3_ANK_MAX_0100", "W3_ANK_PIX_0110"])
+		await _aus_der_pfuetze()   # falls übersprungen
 		return true
 	return false
+
+
+## Ankunft (W3-F21): Max sitzt nass in der Pfütze, Pixel auf seinem Kopf (im Bild gemalt, die Figur Pixel ist
+## so lange unsichtbar). Vor W3_ANK_MAX_0040 („steht auf, Pixel springt herunter“) springt Pixel ab.
+var _in_pfuetze := false
+
+
+func _in_der_pfuetze() -> void:
+	var p = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not (C.Max is CQFigur and C.Max.hat_animation("pfuetze")) or not p is CQFigur:
+		return
+	p.visible = false
+	# unsichtbar auf Max' Kopf, damit Pixels Zeile W3_ANK_PIX_0030 („vom Kopf aus“) dort steht
+	Spiel.hinstellen(p, C.Max.position + Vector2(-8, -100) * C.Max.scale.y)
+	C.Max.geste("pfuetze", false, CQFigur.GESTE_HALTEN)
+	_in_pfuetze = true
+
+
+func _aus_der_pfuetze() -> void:
+	if not _in_pfuetze:
+		return
+	_in_pfuetze = false
+	var p = C.get_character("Pixel")
+	if not E.cutscene_skipped and C.Max.hat_animation("pfuetze_sprung"):
+		C.Max.geste("pfuetze_sprung", false, CQFigur.GESTE_HALTEN)
+		await Spiel.get_tree().create_timer(0.45).timeout
+	C.Max.geste_ende()
+	if is_instance_valid(p):
+		var seite := -1.0 if C.Max.get_node("Sprite2D").flip_h else 1.0
+		Spiel.hinstellen(p, C.Max.position + Vector2(seite * 48.0, 0))
+		p.visible = true
+		if not E.cutscene_skipped and p is CQFigur and p.hat_animation("springen"):
+			await p.geste("springen")
 
 
 func nach_uebergang_stadtstrasse(_raum, _x) -> bool:

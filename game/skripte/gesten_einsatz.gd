@@ -7,6 +7,7 @@ extends RefCounted
 ##   ZEILE   Zeilen-ID → [Kürzel der Figur, Bewegung, Art]. Spiel.sagen() ruft zeile() direkt neben
 ##           Klang.zeilen_klang() auf. Arten:
 ##             vor         Geste abwarten, dann die Sprechblase
+##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
 ##             mit         Geste und Sprechblase gleichzeitig
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
@@ -612,6 +613,9 @@ static func zeile(id: String) -> void:
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
+		"vor_frei":   # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
+			if not c.geste_gehalten:
+				await c.geste(e[1])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":

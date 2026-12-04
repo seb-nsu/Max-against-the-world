@@ -50,6 +50,11 @@ BOEGEN = [
     # Landung: Pixel sitzt auf Max' Kopf (Pixels Grautöne dazu); Höhe aus dem Maßstab von W2-P62 (Stand 700 → 185)
     ("max", "w2p64", NA + "W2-P64_max_landung_v2", 2, MAX_HELL + ["--hoehe", "182", "--ref-pose", "2", "--bodenreste", "--haar", "181425:733e39:0.5",
                                                               "--zusatzfarben", "f4f4f8,c0cbdc,8b9bb4", "--farben", "28"]),
+    # Welt 3, Ankunft: Max sitzt nass in der Pfütze, Pixel auf dem Kopf, dann springt Pixel ab (W3-F21, F21b,
+    # beide Konzeptblätter nebeneinander); kein Stand im Bild, Höhe so, dass der Kopf so groß ist wie im Stand; Kater wie Pixel getönt
+    ("max", "w3f21", NA + "W3-F21_max_pfuetze_bogen", 2, MAX_HELL + ["--hoehe", "145", "--ref-pose", "1", "--bodenreste",
+                                                                "--haar", "181425:733e39:0.5", "--zusatzfarben",
+                                                                "f4f4f8,c0cbdc,8b9bb4,8fb4d8,5b6ee1", "--farben", "30"]),
     # Zwischenspiel 3: Pixel schläft auf dem gestreiften Handtuch aus Welt 3 (W3-N-05); kein Stand im Bild, Höhe fest
     ("pixel", "w3n05", NA + "W3-N05_pixel_handtuch", 1, ["--hoehe", "44", "--zusatzfarben", "2ce8f5,1ba8b8,f4f4f8",
                                                          "--farben", "24"]),
@@ -89,7 +94,7 @@ def schuhe_nachziehen(stamm, figur):
 
 # Pixels Fell ist auf den Finale-Bögen fast weiß; bew_w4 hält große weiße Flächen für Karo-Reste und schneidet sie
 # heraus. Vorher auf das Hellgrau des Spiel-Sprites (c0cbdc) tönen.
-WEISS_TOENEN = {"p09", "p11", "f15", "w3n05"}
+WEISS_TOENEN = {"p09", "p11", "f15", "w3n05", "w3f21"}
 # PF-F15: die gemalte Schrankkante (Zeilen 492 bis 502) neben Pfote und Schwanz weg; unter dem Bauch bleibt sie Kontur
 SCHRANKKANTE = (492, 503)
 
