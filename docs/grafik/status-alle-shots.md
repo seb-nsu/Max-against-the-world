@@ -11,11 +11,11 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prolog und Finale (PF) | 56 | 4 | 0 | 0 | 7 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
-| Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
+| Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
 | Welt 4 (W4) | 68 | 1 | 0 | 0 | 69 | 138 |
-| **gesamt** | **481** | **8** | **0** | **0** | **78** | **567** |
+| **gesamt** | **482** | **8** | **0** | **0** | **77** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -282,7 +282,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P60 | Fächerwedler | Figuren-Pose (Posenbogen) | runde2/W2-P60_faecherwedler.png | faecherwedler_arm_ausschuetteln | eingebaut, in main (PR #30) |  |
 | W2-P61 | Ägypter aus dem Volk | Figuren-Pose (Posenbogen) | runde2/W2-P61_aegypter.png | aegypter_fuss_tippen | eingebaut, in main (PR #30) |  |
 | W2-P62 | Max Kaugummi | Posenbogen | quellen_031220/nacharbeit/W2-P62_max_kaugummi.png | ja: max.png | eingebaut (PR #55) | Geste „kaugummi“ vor W2_DUEL_NAR_0230 (welt_2.gd, _kaugummi_sonne); Jeans und Blase nachgefärbt |
-| W2-P63 | Pixel Kletterpartie | Posenbogen | quellen_031220/nacharbeit/W2-P63_pixel_kletterpartie_v2.png | – | nicht eingebaut | Die Säule ist in jede Pose gemalt und lässt sich vom hellen Fell nicht sauber trennen; Bogen am PC ohne Säule neu erzeugen (Gemini, selber Chat) |
+| W2-P63 | Pixel Kletterpartie | Posenbogen | tools/nacharbeit/quellen/W2-P63_pixel_kletterpartie_v3.png | – | eingebaut (PR #55) | Vier Posen an der Säule: klettern, hängen, angeln, Fall ins Heu (tools/nacharbeit/pixel_kletterpartie.py, welt_2.gd `_kletterpartie`, 04.12.) |
 | W2-P64 | Max Landung | Posenbogen | quellen_031220/nacharbeit/W2-P64_max_landung_v2.png | ja: max.png | eingebaut (PR #55) | „landung“ gehalten, „aufrappeln“ vor W2_NIL_PIX_0020, Pixel springt herunter (welt_2.gd); Jeans bleiben dunkel wie im Bogen |
 | W2-B38 | Kaugummiblase: Blase | Effekt | quellen_031220/nacharbeit/W2-B38_kaugummiblase.png | ja: ambiente/w2_kaugummiblase.png | eingebaut (PR #55) | löst sich vom Mund und steigt leuchtend unter die Decke (Tween in _kaugummi_sonne) |
 | WU-B01 | Max: Gehen | Bewegung | fehlt | nein | in main: max: walk |  |

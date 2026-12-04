@@ -1608,9 +1608,92 @@ func pixel_sandale_auf_der_saeule(_obj, _x) -> bool:
 func _sandale_angeln() -> bool:
 	if not Spiel.ist_pixel() or not Zustand.geloest("R12") or Zustand.geloest("R6a") or _hat("sandale"):
 		return false
-	await _szene(["W2_SAND_PIX_0130", "W2_SAND_NAR_0140", "W2_SAND_PIX_0150"])
+	await _szene(["W2_SAND_PIX_0130", _kletterpartie, "W2_SAND_NAR_0140", _kletter_warten, "W2_SAND_PIX_0150",
+		_kletter_aufstehen])
 	await _geben("sandale")
 	return true
+
+
+## W2-P63: Pixel klettert die Säule hoch, hängt am Adler, angelt die Sandale und fällt ins Heu. Die vier Posen
+## (tools/nacharbeit/pixel_kletterpartie.py) spielen als eigenes Bild an der Säule, Pixel selbst ist so lange
+## versteckt. Läuft neben dem Erzählertext; _kletter_warten wartet vor Pixels nächstem Satz auf die Landung.
+const KLETTER_BILD := "res://grafik/ambiente/w2_pixel_kletterpartie.png"
+const KLETTER_GROESSE := Vector2(37, 67)
+const KLETTER_HALT := [18.75, 18.0]   # x der haltenden Pfote in Pose 2 und 3
+const SAEULE_X := 897.0
+const ADLER_KANTE := 58.0          # Oberkante des Kapitells unter dem Adler
+const HEU := Vector2(900, 306)
+var _kletter_laeuft := false
+
+
+func _kletterpartie() -> void:
+	var p = C.get_character("Pixel")
+	if not (p is CQFigur and p.is_inside_tree()) or E.cutscene_skipped or Spiel.testmodus \
+			or not ResourceLoader.exists(KLETTER_BILD) or not is_instance_valid(R.current):
+		return
+	_kletter_laeuft = true
+	_kletter_ablauf(p)
+
+
+func _kletter_ablauf(p: CQFigur) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = load(KLETTER_BILD)
+	sp.hframes = 4
+	sp.centered = false
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 40
+	R.current.add_child(sp)
+	var w := KLETTER_GROESSE.x
+	var h := KLETTER_GROESSE.y
+	var fuss: float = p.position.y
+	p.visible = false
+	# 1: an der Säule hoch, in kleinen Rucken (Pfote für Pfote)
+	sp.frame = 0
+	sp.position = Vector2(SAEULE_X - w / 2.0, fuss - h)
+	var ziel_y := ADLER_KANTE + 4.0
+	var t := sp.create_tween()
+	var schritte := 8
+	for i in schritte:
+		var y := lerpf(fuss - h, ziel_y, float(i + 1) / schritte)
+		t.tween_property(sp, "position:y", y, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t.tween_interval(0.05)
+	await t.finished
+	# 2: hängt mit beiden Pfoten am Kapitell, schaukelt kurz
+	sp.frame = 1
+	sp.position = Vector2(SAEULE_X - KLETTER_HALT[0], ADLER_KANTE)
+	t = sp.create_tween()
+	t.tween_property(sp, "position:x", sp.position.x + 2.0, 0.3).set_trans(Tween.TRANS_SINE)
+	t.tween_property(sp, "position:x", sp.position.x - 1.0, 0.3).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	# 3: eine Pfote hält, die andere angelt nach der Sandale
+	sp.frame = 2
+	sp.position = Vector2(SAEULE_X - KLETTER_HALT[1], ADLER_KANTE)
+	await R.current.get_tree().create_timer(1.1).timeout
+	# 4: rücklings ins Heu
+	sp.frame = 3
+	sp.position = Vector2(SAEULE_X - w / 2.0, ADLER_KANTE + 2.0)
+	t = sp.create_tween()
+	t.tween_property(sp, "position", Vector2(HEU.x - w / 2.0, HEU.y - h + 10.0), 0.75) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	sp.queue_free()
+	p.position = HEU
+	p.visible = true
+	p.idle_animation = "schlafen"   # „Ich bleibe noch einen Moment liegen, aus Prinzip.“
+	p._play_idle()
+	_kletter_laeuft = false
+
+
+func _kletter_warten() -> void:
+	while _kletter_laeuft:
+		await Engine.get_main_loop().process_frame
+
+
+func _kletter_aufstehen() -> void:
+	var p = C.get_character("Pixel")
+	if p is CQFigur and p.idle_animation == "schlafen":
+		p.idle_animation = "idle"
+		p._play_idle()
 
 
 func benutzen_inventar_sandale(_obj, _x) -> bool:
