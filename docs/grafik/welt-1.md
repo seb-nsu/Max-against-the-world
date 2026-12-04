@@ -105,11 +105,15 @@ Zu den Motiven: Jedes Motiv nennt links, Mitte und rechts in Bildrichtung, die A
 Edit this image. Keep the exact same scene: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style. Change only two small spots: on the blank hanging sign of the tavern paint a simple foaming beer mug; on the blank wooden A-frame sign in front of the ring shop paint a simple golden ring. Pictures only, no letters, no numbers, no text.
 ```
 
+Eingebaut am 4. Dezember: Krug und Ring aus dem Gemini-Bild ausgeschnitten und mit `tools/nacharbeit/dorfplatz_schilder.py` in den Farben des Raums eingesetzt (Gemini hatte den Ausschnitt verschoben).
+
 *Klassenzimmer, ein Kessel*: Gemini-Original des Klassenzimmers hochladen, Ergebnis nur als Ausschnitt in `w1_bg_klassenzimmer_v01.png` einsetzen (R5-W1-21: Alwin bringt seinen Kessel im Figurenbild mit)
 
 ```text
 Edit this image. Keep the exact same room: same camera position, framing, perspective and crop, every object in exactly the same place, size and shape, same painted style and light. Change only one spot: remove the cauldron with the green brew and its fire and paint the bare stone floor and wall behind it, continuing the surrounding floor tiles and wall exactly. No people, no animals, no text.
 ```
+
+Nicht eingebaut (4. Dezember): Alwins Bild mit eigenem Kessel (`ruehren`) kommt in Welt 1 nirgends vor, er steht mit dem Kochbuch. Damit ist der gemalte Kessel der einzige, und die Rätsel brauchen ihn.
 
 ### Figuren
 
