@@ -258,6 +258,14 @@ Alle kritischen Funde der Reviews lagen beim Durchspielen, nicht in der Grafik. 
 - **Das Spiel stellt sein Fenster beim Start selbst in die Bildschirmmitte**, `--position` reicht nicht. Werkzeuge setzen `CQ_FENSTER=aus`.
 - Test-Hilfen dürfen kein unsichtbares Objekt als Treffer liefern. Der Rückfall in `_objekt()` (Welt-3-Test) hat eine falsche Prüfung grün gehalten: Sie erwartete das Sparschwein nach R4, das dort längst ausgeblendet ist (AP-24, WF-05).
 
+### Klick-Durchspieltest (AP-24, 04.12.)
+
+- **Ohne Bildschirm geht es.** `--headless` reicht für Stufe 3 (Mausereignisse über `push_input`); nur Fotos brauchen `xvfb-run` und `--bild`. Bei Tempo 4 dauert der Prolog gut 1 Minute, Welt 1 etwa 7, Welt 3 etwa 6. Läufer: `tools/klick_durchspiel.py`, Befehlsdateien in `game/tests/klickwege/`.
+- **Der Klickweg fand vier Spielfehler, die alle Regeltests übersehen hatten:** (1) Nach einer Stimme aus dem Off trug die Figur deren Platz (Bildmitte) in den nächsten Raum, Opa schwebte auf dem Dachboden an der Wand (`reset_buffered_position()` nach dem Entfernen). (2) Ein Raumwechsel-Speichern mitten in `abgeben()` sicherte den Stand ohne den abgegebenen Gegenstand, aber vor dem Rätsel; nach dem Laden saß Max fest (Abgabe zählt jetzt als Szene). (3) Die Inventarleiste blätterte nie: Sie rechnete den Platz aus ihrer eigenen Breite, die mit dem Inhalt wächst (bis 861 px), und behielt danach ihre Überbreite. Platz kommt jetzt aus der Bildbreite, die Ränder gehen auf die Bildbreite zurück. (4) Ein Hotspot aus dem Layout fehlte in der Szene, weil nach der Layout-Änderung nicht gebaut wurde (`--cq-bauen`).
+- **Nach „Neues Spiel“ kommt die Steuerungshilfe** als Überlagerung; ohne Klick auf „Los geht's“ trifft jeder Klick die Hilfe. Werkzeuge müssen Überlagerungen erkennen, sonst sieht es aus wie ein hängender Zeiger.
+- **Ein Kontrollpunkt darf nicht mitten in einer Szene speichern.** `stand sichern` wartet, bis `Spiel.beschaeftigt()` frei ist.
+- **Klickwege altern mit dem Spiel.** Nach Layout-, Kamera- oder Gesprächsänderungen bricht der Weg; zuerst klären, ob das Spiel falsch ist (Fund) oder nur der Weg. Die mechanische Nachpflege ging gut mit kleinen Unteragenten (ein Abschnitt je Agent, höchstens 40 Läufe), Planung und Prüfung im Thread.
+
 ### Speichern und Laden (AP-15, 03.12.)
 
 - Popochius `ever_collected` wird nicht gespeichert und nie zurückgesetzt. Alles, was nach dem Laden stimmen muss, gehört in den eigenen `Zustand` (dort jetzt `genommen`).

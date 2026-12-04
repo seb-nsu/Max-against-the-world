@@ -15,3 +15,7 @@ Abschnitt: `prolog`, `welt-1` … `welt-4`, `finale` (Räume aus dem Bauplan). O
 - `zeigerraster.gd`: tastet jeden Raum mit simulierten Mausbewegungen im 6-px-Raster ab und schreibt, welches Objekt an jeder Stelle unter dem Zeiger liegt (`_zeiger.json`) und ob die Oberfläche die Maus schluckt (`#UI`). `pixel`: Pixel ist die Spielfigur.
 
 Beide sind Schritte des Prüftors vor jedem Grafik-Einbau-PR (Häkchenliste in `.github/pull_request_template.md`). Weitere Review-Skripte (Sackgassen-Nachstellung, Laufwege, Animations-GIFs) lagen unter `docs/review/2026-11-20/werkzeuge/godot/` (seit 4.12. im Archiv `E:\Claude\Spiele-Basis\archiv\max\docs-alt\review`).
+
+## Fernsteuerung und Klick-Durchspieltest (AP-24, 04.12.)
+
+`fernsteuerung.gd` ist die Fernsteuerung aus dem Review vom 21.11. (Befehle: `docs/review/2026-11-21/werkzeuge/liesmich.md`), ergänzt um den Stapelbetrieb: `datei=KLICKWEG` spielt eine Befehlsdatei aus `game/tests/klickwege/` ab, prüft jede Antwort, sichert an jedem `stand sichern` ein Abbild und lädt mit `proben` den vorigen Kontrollpunkt zur Probe. Sie läuft auch mit `--headless` (Fotos werden dann übersprungen). Aufruf über `python3 tools/klick_durchspiel.py`, Einzelheiten in `game/tests/klickwege/liesmich.md`.

@@ -105,12 +105,16 @@ func _ausschnitt() -> void:
 	if rest.size() > _anzahl_vorher:
 		_start = rest.size()   # neuer Gegenstand: ans Ende blättern (wird unten begrenzt)
 	_anzahl_vorher = rest.size()
-	# Breite des Bildes, nicht der Leiste: Die Leiste wächst mit ihrem Inhalt (bis 861 px bei
-	# 16 Gegenständen, mittig verschoben unter Porträts und Pfote) und hätte so nie geblättert
-	# (Klick-Durchspieltest AP-24, Welt 2: Entwurf unter der Pfote).
-	var platz := get_viewport_rect().size.x - LINKS - RECHTS
-	if settings_btn.visible:
-		platz -= settings_btn.size.x + ABSTAND
+	# Platz aus der Bildbreite, nicht aus der Leiste: Die Leiste wächst mit ihrem Inhalt (bis 861 px
+	# bei 16 Gegenständen, mittig verschoben unter Porträts und Pfote) und hätte so nie geblättert
+	# (Klick-Durchspieltest AP-24, Welt 2: Entwurf unter der Pfote). Vom Bild ab geht alles, was
+	# außer den Gegenständen in der Leiste steht (Ränder, Knopf, Pfeile samt Abständen).
+	var reihe_abstand := float((box.get_parent() as Control).get_theme_constant(&"separation"))
+	var pfeile := 2.0 * (PFEIL + reihe_abstand)
+	var ohne_box := panel_container.get_combined_minimum_size().x - box.get_combined_minimum_size().x
+	if _links.visible:
+		ohne_box -= pfeile
+	var platz := get_viewport_rect().size.x - ohne_box + ABSTAND
 	for c in fest:
 		platz -= _breite(c) + ABSTAND
 	var gesamt := 0.0
@@ -122,7 +126,7 @@ func _ausschnitt() -> void:
 			c.visible = true
 		_pfeile(false, false, false)
 		return
-	platz -= 2.0 * (PFEIL + ABSTAND)
+	platz -= pfeile
 	# höchster Start, bei dem das Ende noch ganz zu sehen ist
 	var letzter_start := rest.size()
 	var w := 0.0
@@ -145,6 +149,10 @@ func _ausschnitt() -> void:
 
 
 func _pfeile(an: bool, links_frei: bool, rechts_frei: bool) -> void:
+	# Ist die Leiste einmal über die Bildbreite gewachsen, behält sie ihre Ränder (-19/19) auch
+	# nach dem Blättern; dann lag der linke Pfeil unter den Porträts. Darum auf Bildbreite zurück.
+	panel_container.offset_left = 0.0
+	panel_container.offset_right = 0.0
 	for b in [_links, _rechts]:
 		b.visible = an
 	_links.disabled = not links_frei
