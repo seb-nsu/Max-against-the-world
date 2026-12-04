@@ -16,6 +16,23 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 4. Dezember 2026 (Abgleic
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
 | P14 | Zeilenbudget: Das Skript hat 5.450 Zeilen bei einem Budget von etwa 5.000; bis auf Welt 3 liegt jeder Abschnitt darüber (Zahlen in `05-spielsysteme.md`, Umfang) | Sebastian: Budgets anheben oder kürzen. Wichtig für die Kosten der Vertonung (`04-audio.md`, Umfang) | `05-spielsysteme.md` (Umfang) |
 
+## Übergabe an den Klick-Test (PR #55, Prio 1)
+
+Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbögen als letzten Schritt an den Klick-Test-Thread (AP-24) weiter. Der Prio-1-Thread ergänzt sie, bis PR #55 gemergt ist. Belege (GIFs) liegen im Projektordner unter `prio1/`.
+
+| Bereich | Was neu ist | Im Klick-Test prüfen |
+| --- | --- | --- |
+| Gesten aller Abschnitte | Gesten aus den Posenbögen (Finale, Welt 1 bis 4), gehaltene Posen, Redegesten | Keine Figur springt nach einer Geste an einen anderen Platz; gehaltene Posen enden mit der Szene |
+| Hingehen (AP-05) | Max stellt sich neben Figuren statt hinein; Gesprächsplätze für Bernd (Kammer 3) und die Sphinx im Layout (`gespraech`) | Reden mit Bernd, Sphinx, M.U.T.T.I., Verhör und Anklage in Welt 2: Max steht frei, schaut zur Figur |
+| Effekte an Skriptzeilen | `CQEffekte.BILDER`: Welt 4 (Keksdose, Ketten, Amboss, Deckel, Stinkwolke, Quote, Stumm, WRRUMM), Welt 1 (Fußbad), Welt 3 (Dampfseufzer, schmollender Lautsprecher in Kammer 3) | Effekt erscheint an der richtigen Stelle und verschwindet wieder |
+| Welt 3 | Ankunft: Max nass in der Pfütze, Pixel springt vom Kopf (W3-F21); Büroturm: Locher des Klons mit Konfetti in der Zeitlupe (W3-G06) | Ankunft auch mit Esc überspringen: Max und Pixel stehen danach normal |
+| Welt 4 | Comic-Kanal: Max, Käsemann und Pixel mit Kontur und Rasterpunkten (Shader), Welle beim ersten Umschalten (W4-G7, W4-B40); Messingschild am Porträt als Nahansicht (W4-N02), Pausentafel vor Mitternacht (W4-N03, zählt nicht für „Neugier“), lebendige Hintergründe | Nahansichten schließen mit Klick; Erfolg „Neugier“ bei 16 Nahansichten; nach dem Verlassen des Comic-Kanals und nach dem Laden eines Spielstands dort stimmt der Look |
+| Zwischenspiele und Finale | Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch; Finale mit Oma, Mutter, Robo, Abspann-Fotos, Werbeblock | Pixel wacht beim Figurenwechsel auf und geht normal; Finale bis zum Abspann durchspielen |
+| Nahansichten | Schrift Nunito ExtraBold, alle DE und EN neu | Texte passen in ihre Felder (Fährtafel Welt 2) |
+| Übergebene Funde | R5-W1-44, R5-W2-18, R5-W2-33 (d) | wie in AP-24 beschrieben |
+
+Noch nicht in PR #55 (PC-gebunden, siehe `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Meshy- und Lauf-Rig-Reste von AP-06 und AP-07, der Aseprite-Durchgang (Münder, Feinschliff), Bildfolgen mit Quellen auf `E:`.
+
 ## Vor der Steam-Seite auffrischen
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
@@ -193,7 +210,6 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 | W4-G4 | Fünf neue Ansehen-Zeilen ohne Skriptzeile (ON-AIR-Lampe, Applaus-Leuchtkasten, Glühbirnenreihen, Zeitungskiosk, Band im Studio) | Sebastian gibt frei; danach Claude: Zeilen ins Skript | `skript/welt-4.md` |
 | W4-G5 | Kommissar raucht laut Skript Zigarre, das alte Figuren-Motiv hatte einen Lolli; Motiv auf Zigarre umgestellt | erledigt im Motiv, beim Figurenblatt prüfen | `grafik/welt-4.md` |
 | W4-G6 | Gepard als Probelauf für alle Tiere: erst wenn der Sprint im Raum passt, die übrigen fünf Tierarten | Claude nach dem Figurenblatt | `grafik/status-alle-shots.md` |
-| W4-G7 | Comic-Shader für Max, Pixel und Käsemann im Comic-Kanal (Kontur und Rasterpunkte) gibt es noch nicht | Claude beim Einbau | `game/` |
 
 ## UX-Review (27. November 2026)
 

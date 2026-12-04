@@ -965,6 +965,11 @@ func hingehen(ziel: PopochiuClickable) -> void:
 ## den Breiten beider Figuren; geht es auf der eigenen Seite nicht (R5-P-28: links von Pixel endet
 ## der Boden), dann auf der anderen. Plätze in einer dritten Figur fallen weg.
 func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
+	# Fester Gesprächsplatz aus dem Layout (AP-05: Bernd in Kammer 3, Sphinx)
+	if ziel is PopochiuCharacter and ziel != C.player and R.current.has_method("gespraechsplatz"):
+		var platz: Vector2 = R.current.gespraechsplatz(ziel)
+		if platz != Vector2.INF:
+			return platz
 	var punkt := ziel.to_global(ziel.walk_to_point)
 	if not (ziel is PopochiuCharacter and ziel != C.player and ziel.walk_to_point.length() < 30.0):
 		return punkt

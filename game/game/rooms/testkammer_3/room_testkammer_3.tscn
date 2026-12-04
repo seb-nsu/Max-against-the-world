@@ -80,4 +80,3 @@ position = Vector2(342, 166)
 
 [node name="CharacterBernd *" parent="Characters" unique_id=601399039 instance=ExtResource("13_cd7rv")]
 position = Vector2(480, 290)
-walk_to_point = Vector2(-100, 32)

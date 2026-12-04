@@ -100,12 +100,11 @@ Noch offen, nur mit PC:
 | Lukenklappe offen (PF-G12) als Bearbeitung des Finale-Hintergrunds | Gemini |
 | Oma Treppe steigen (PF-B04), Hausmeister hält die Ofentür (PF-B07); Streifen liegen auf E: | Einbau |
 | Pixels Kletterpartie (W2-P63) neu ohne Säule im Bild, im selben Chat | Gemini |
-| Welt 3: Max in der Pfütze (F21), Locher und Konfetti (G06), Lautsprecher Kammer 3 (B36); Dateien auf E: | Einbau |
-| Welt 4: Tasten-Effekte, Flimmer, Comic-Look, Sternchen (Zeile 26) und die übrigen Bildfolgen (Zeile 25) | Gemini |
+| Welt 4: Tasten-Effekte, Flimmer, Sternchen (Zeile 26) und die übrigen Bildfolgen (Zeile 25); der Comic-Look ist am 4.12. als Shader gebaut | Gemini |
 
 ## Regeln dabei
 
-- Zum Schluss: Wenn PR #55 und die PC-Arbeit auf main sind und Prio 1 ganz abgeschlossen ist, dem Thread „Klick-Durchspieltest aufbauen“ Bescheid geben (er wartet darauf, Wunsch Sebastian 3.12.).
+- Zum Schluss (geändert 4.12., Sebastian): Den Klick-Test stößt nicht dieser Thread an, sondern der Thread mit den 29 Welt-4-Posenbögen als letzten Schritt. Der startet erst, wenn die Arbeitsumgebung aktualisiert ist (Entwicklerwerkzeuge für Max). Übergabe-Notizen stehen in `docs/offene-punkte.md` unter „Übergabe an den Klick-Test“.
 
 - Läufe von Menschen: Meshy-Clip plus Teile-Rig aus dem gemalten Sprite, 8 Bilder, Prüfung „zwei Beine, keine
   Löcher“. Vierbeiner: Prüfung „vier Beine, eine Fußlinie“.
@@ -116,6 +115,15 @@ Noch offen, nur mit PC:
 ## Ohne PC erledigt am 3.12. (Tag)
 
 Siehe die „Umsetzung“-Abschnitte in AP-05, AP-11 und AP-12.
+
+## Ohne PC erledigt am 4.12. (Cloud)
+
+- Zeile 27: Nahansichten Messingschild (W4-N02) und Pausentafel (W4-N03) eingebaut.
+- Zeile 28: Locher und Konfetti (W3-G06, von Hand gezeichnet, `tools/nacharbeit/locher.py`), Lautsprecher Kammer 3 auf dem v02-Hintergrund (W3-B36, `tools/nacharbeit/lautsprecher_schmollt.py`), Max in der Pfütze (W3-F21, Posenbogen aus den Konzeptbildern). Die Dateien auf `E:` wurden dafür nicht gebraucht.
+- Zeile 26, Teil: Comic-Look im Comic-Kanal als Shader (W4-G7) mit Welle beim ersten Umschalten (W4-B40), ohne Gemini.
+- Zeile 31: Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch.
+- AP-05: Gesprächsplätze als Layout-Feld `gespraech`.
+- AP-14: Nahansichten-Schrift Nunito ExtraBold, alle DE und EN neu.
 
 ## Budget-Abgleich (3.12., 08:50)
 

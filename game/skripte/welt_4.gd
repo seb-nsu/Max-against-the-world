@@ -186,6 +186,9 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art == "raum_betreten":
 		await _raum_betreten(obj)
 		return false
+	if art == "nach_laden" and obj is CQRaum:
+		_comic_look(GENRE.get(obj.raum_id(), "") == "comic")   # Spielstand im Comic-Kanal geladen
+		return false
 	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
 		var zeilen := _genre_zeilen.duplicate()
 		_genre_zeilen.clear()
@@ -441,10 +444,46 @@ func _raum_betreten(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
 	_tanz_fehler = 0
 	_bildvarianten(rid)
+	_comic_look(GENRE.get(rid, "") == "comic")
 	if rid != "rauschen" and not Zustand.ist("W4_PIXEL_IM_RAUSCHEN"):
 		Zustand.setze_wert("W4_MAX_RAUM", rid)
 	# Genre-Logik: Max' Gegenstände nehmen das Genre des Senders an
 	_genre_zeilen.append_array(_genre_anwenden(GENRE.get(rid, "")))
+
+
+## Comic-Kanal (W4-G7): Max (auch als Käsemann) und Pixel mit Kontur und Rasterpunkten per Shader;
+## beim ersten Mal läuft eine Welle aus Rasterpunkten über das Bild (W4-B40). Sonst Shader aus.
+func _comic_look(an: bool) -> void:
+	var mat: ShaderMaterial = null
+	if an:
+		mat = ShaderMaterial.new()
+		mat.shader = load("res://shader/comic_figur.gdshader")
+	for sn in ["Max", "Pixel"]:
+		var c = C.get_character(sn)
+		if not is_instance_valid(c):
+			continue
+		for teil in ["Sprite2D", "Pose"]:
+			var sp := c.get_node_or_null(teil) as CanvasItem
+			if sp:
+				sp.material = mat
+	if an and _einmal("W4_COMIC_LOOK_GESEHEN") and not Spiel.testmodus:
+		_comic_welle()
+
+
+func _comic_welle() -> void:
+	var ebene := CanvasLayer.new()
+	ebene.layer = 60
+	var flaeche := ColorRect.new()
+	flaeche.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flaeche.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shader/comic_wechsel.gdshader")
+	flaeche.material = mat
+	ebene.add_child(flaeche)
+	Spiel.get_tree().root.add_child(ebene)
+	var t := ebene.create_tween()
+	t.tween_method(func(f: float) -> void: mat.set_shader_parameter("fortschritt", f), 0.0, 1.0, 1.1)
+	t.tween_callback(ebene.queue_free)
 
 
 ## Käse und Banane nehmen das Genre an. Liefert die Zeilen zur Verwandlung, die einmal von selbst

@@ -111,6 +111,7 @@ func pose_zeigen(bild: String, blende := 0.0) -> void:
 	sp.offset = Vector2(0, -sp.texture.get_height() / 2.0)
 	if haupt:
 		sp.flip_h = haupt.flip_h
+		sp.material = haupt.material   # Comic-Shader im Comic-Kanal (Welt 4) gilt auch für Posen
 	if alt:
 		alt.name = "PoseAlt"
 	add_child(sp)

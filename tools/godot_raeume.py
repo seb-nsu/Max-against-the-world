@@ -319,9 +319,23 @@ def baue(abschnitt):
         }
         if raum["name_key"] not in texte:
             fehler.append(f"{raum['name_key']} fehlt in docs/uebersetzung/ui.csv")
+        gespraech = lay.get("gespraech") or {}
         for fid, pos in (lay.get("figuren") or {}).items():
             raum["figuren"].append({"id": fid, "script_name": pascal(fid), "pos": pos,
-                                    **({"blick": lay["blick"][fid]} if fid in (lay.get("blick") or {}) else {})})
+                                    **({"blick": lay["blick"][fid]} if fid in (lay.get("blick") or {}) else {}),
+                                    **({"gehe": gespraech[fid]} if fid in gespraech else {})})
+        # AP-05: Gesprächsplatz (wo Max sich zum Reden hinstellt) gehört zu einer Figur dieses Raums,
+        # liegt mindestens eine halbe Figurbreite neben ihr und nicht auf dem Platz einer anderen Figur.
+        plaetze = lay.get("figuren") or {}
+        for fid, g in gespraech.items():
+            if fid not in plaetze:
+                fehler.append(f"{r['id']}: Gesprächsplatz für {fid}, aber die Figur steht nicht im Raum")
+                continue
+            if abs(g[0] - plaetze[fid][0]) < 24:
+                fehler.append(f"{r['id']}: Gesprächsplatz von {fid} liegt in der Figur ({g} zu {plaetze[fid]})")
+            for anderer, p in plaetze.items():
+                if anderer != fid and abs(g[0] - p[0]) < 20 and abs(g[1] - p[1]) < 20:
+                    fehler.append(f"{r['id']}: Gesprächsplatz von {fid} liegt auf {anderer}")
         for ziel in r["ausgaenge"]:
             if ziel in (lay.get("faehre") or []) + (lay.get("wechsel") or []):
                 continue  # nur über Zeitfähre (Welt 2) oder Ebenenwechsel (Welt 3) erreichbar

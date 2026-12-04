@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52, Teil 4 vom 3.12. in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen); Rest: Gehe-Punkte mit Blickrichtung als eigenes Layout-Feld (Prio-1-Thread, Cloud) |
+| **Status** | Erledigt (PR #52; Teil 4 vom 3.12. und Teil 5 vom 4.12. in PR #55: XXL-Ziege an festen Randplätzen, Kern, Verhör und Anklage mit Hingehen, Gesprächsplätze als Layout-Feld `gespraech`) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
@@ -62,7 +62,13 @@ Figuren stehen beim Reden ineinander oder mit dem Rücken zueinander (M-06), Üb
   Beleg: `prio1/ap05_thronsaal_sobek_frei.png`.
 - **Pixel im Zauberwald (R5-W1-16):** nicht nachgestellt; beim Betreten stellt `partner_aufstellen` Pixel
   neben Max.
-- Offen: Gehe-Punkte mit Blickrichtung im Layout als eigenes Feld (bisher `walk_to_point` in der Raumszene).
+- **Gesprächsplätze im Layout (Teil 5, 4.12.):** neues Feld je Raum `gespraech: {figur: [x, y]}` in `tools/layout/*.yaml`.
+  `godot_raeume.py` schreibt es als `gehe` in den Raumplan und prüft: Figur steht im Raum, Platz mindestens 24 px
+  neben ihr und nicht auf einer anderen Figur. `Spiel.hinpunkt` nimmt den Platz, solange die Figur auf ihrem
+  Layout-Platz steht (`CQRaum.gespraechsplatz`), sonst wie bisher einen Platz neben ihr. Bernd (Kammer 3) und die
+  Sphinx sind aus der Raumszene (`walk_to_point`) ins Layout gezogen, an dieselben Punkte (405/314 und 424/282,
+  im Spiel nachgemessen). Die Blickrichtung der Figur bleibt beim Feld `blick:`; Max dreht sich nach dem
+  Hingehen von selbst zur Figur.
 
 ## Was zu tun ist
 

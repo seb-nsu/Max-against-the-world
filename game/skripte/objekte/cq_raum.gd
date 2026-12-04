@@ -857,6 +857,18 @@ func layout_platz(sn: String) -> Vector2:
 	return Vector2.INF
 
 
+## AP-05: Gesprächsplatz einer Figur laut Raumplan (Layout „gespraech: {figur: [x, y]}“), solange sie
+## auf ihrem Platz steht; sonst Vector2.INF (dann sucht Spiel.hinpunkt einen Platz neben ihr).
+func gespraechsplatz(c: Node2D) -> Vector2:
+	for f in bauplan().get("figuren", []):
+		if f is Dictionary and str(f.get("script_name", "")) == c.script_name and f.get("gehe") is Array \
+				and f.get("pos") is Array:
+			if c.position.distance_to(Vector2(float(f.pos[0]), float(f.pos[1]))) > 12.0:
+				return Vector2.INF
+			return Vector2(float(f.gehe[0]), float(f.gehe[1]))
+	return Vector2.INF
+
+
 ## AP-04: Steht eine Figur außerhalb des Raums (alter Spielstand, Lauf aus dem Bild ohne Rückweg),
 ## kommt sie an ihren Platz laut Raumplan; der Begleiter neben die Spielfigur.
 func figuren_einrenken() -> void:
