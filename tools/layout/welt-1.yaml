@@ -110,6 +110,8 @@ taverne:
     - {art: flackern, pos: [477, 182], r: [30, 24]}
     - {art: bild, bild: res://grafik/ambiente/kaminfeuer.png, bilder: 7, pos: [482, 212], fps: 8}   # W1-B61
     - {art: bild, bild: res://grafik/ambiente/fondue.png, bilder: 6, pos: [214, 142], fps: 6}   # W1-B62
+    - {art: bild, bild: res://grafik/ambiente/w1_kerze_halter.png, bilder: 1, pos: [147, 192], fps: 1, baseline: 246}   # W1-G09 Kerze auf dem Tresen (tools/nacharbeit/kerze_ring.py)
+    - {art: bild, bild: res://grafik/ambiente/kerze.png, bilder: 6, pos: [147, 179], fps: 8, baseline: 247}   # W1-B88 Kerzenflamme
   hintergrund: res://grafik/hintergruende/w1_bg_taverne_v01.png
   tiefe: 0.8
   laufbereich: [[130, 357], [250, 262], [255, 215], [335, 215], [338, 230], [388, 230], [392, 222], [420, 232], [555, 232], [590, 228], [639, 228], [639, 357]]

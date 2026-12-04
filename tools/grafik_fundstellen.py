@@ -64,7 +64,6 @@ ZURUECKGESTELLT = {
 # Prop. Sobald eine Datei eine Fundstelle hat, meldet die Prüfung das; jede neue Datei ohne Aufruf ist ein Fehler.
 WARTEN_AUF_FINALE = {
     "effekt_maschine": "PF-B09, im Spiel nur die Dampfwolken daraus (finale_dampf, tools/grafik_finale/effekte.py)",
-    "kerze": "W1-B88, in keinem Raum ist eine Kerze gemalt; braucht erst ein Kerzen-Prop",
 }
 
 

@@ -1195,6 +1195,28 @@
       142
      ],
      "fps": 6
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w1_kerze_halter.png",
+     "bilder": 1,
+     "pos": [
+      147,
+      192
+     ],
+     "fps": 1,
+     "baseline": 246
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/kerze.png",
+     "bilder": 6,
+     "pos": [
+      147,
+      179
+     ],
+     "fps": 8,
+     "baseline": 247
     }
    ],
    "figuren": [

@@ -10,12 +10,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prolog und Finale (PF) | 50 | 4 | 0 | 0 | 13 | 67 |
-| Welt 1 (W1) | 92 | 0 | 0 | 0 | 2 | 94 |
+| Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
 | Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **467** | **8** | **0** | **1** | **91** | **567** |
+| **gesamt** | **469** | **8** | **0** | **1** | **89** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -176,13 +176,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W1-B85 | Goblin-Arbeiter 2: Reden | Bewegung | runde2/W1-B85_goblin2_reden.png | goblin_2_reden | eingebaut, in main (PR #30) |  |
 | W1-B86 | Zauberwald: Eichhörnchen | lebendiger Hintergrund | runde2/ambiente/W1-B86_eichhoernchen.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | W1-B87 | Goblin-Bergwerk: Lore rollt | lebendiger Hintergrund | runde2/ambiente/W1-B87_lore.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
-| W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | nein | nicht eingebaut | Streifen fertig; in keinem Raum ist eine Kerze gemalt, braucht erst ein Kerzen-Prop |
+| W1-B88 | Kerze: Brennen | lebendiger Hintergrund | runde2/ambiente/W1-B88_kerze.png | ja: ambiente/kerze.png | eingebaut (PR #55) | Flamme auf der Kerze am Tresen der Taverne (Layout, Zeichenlinie vor dem Tresen-Vordergrund) |
 | W1-P01 | Pixel niest | Posenbogen | quellen_031220/nacharbeit/W1-P01_pixel_niest_204041.png | ja: pixel.png | eingebaut (PR #55) | Geste „niesen“ zu W1_WALD_PIX_0540 (gesten_welt_1.gd); Bogen über tools/grafik_finale/gesten_finale.py |
 | W1-P02 | Zeldina Thronsaal | Posenbogen | quellen_031220/nacharbeit/W1-P02_zeldina_thronsaal.png | ja: zeldina.png, props/w1_zauberstab.png | eingebaut (PR #55) | Geste „stab_fangen“; der Stab fliegt beim Niesen im Bogen von Moderwort zu ihr (room_thronsaal.gd, _stab_fliegt), Stab aus Pose 1 geschnitten |
 | W1-B89 | Smaugi: Atem | Effekt | quellen_031220/nacharbeit/W1-B89_smaugi_atem.png | – | eingebaut (PR #55) | Rauchringe vor der Schnauze, alle 2 bis 5 s (Layout abstellkammern) |
 | W1-B90 | Schwan: Wasserringe | Effekt | quellen_031220/nacharbeit/W1-B90_schwan_wasserringe.png | – | eingebaut (PR #55) | Ringe hinter dem Schwan auf dem Wasser, Schleife (Layout wasserschloss) |
 | W1-B91 | Waldemar: Fußbad blubbert | Effekt | quellen_031220/nacharbeit/W1-B91_fussbad.png | – | eingebaut (PR #55) | Blasen über dem Zuber zur Zeile W1_BRUE_WAL_0960 (effekte.gd); Dampffahnen gehen beim Verkleinern verloren |
-| W1-G09 | Requisiten Welt 1 (1×3: Zauberstab, Ring, Kerze) | Gegenstände | – | – | nicht eingebaut | Prompt seit 3.12. (PR #56), PC-Liste AP-08 bis AP-13 |
+| W1-G09 | Requisiten Welt 1 (1×3: Zauberstab, Ring, Kerze) | Gegenstände | von Hand (tools/nacharbeit/kerze_ring.py) und Zauberstab aus W1-P02 | ja: ambiente/w1_kerze_halter.png, props/w1_ring.png, props/w1_zauberstab.png | eingebaut (PR #55) | ohne Gemini: Kerze und Ring in Pixeln gesetzt; Ring fliegt bei Gollos Wurf, Stab beim Niesen |
 | W2-B01 | Sobek, an Land: Kriechen | Bewegung | runde2/W2-B01_sobek_kriechen_a.png | sobek_land_kriechen | eingebaut, in main (PR #30) |  |
 | W2-B02 | Hofkater: Beleidigt weggehen | Bewegung | runde2/W2-B02_hofkater_gehen_a.png | hofkater_weggehen | eingebaut, in main (PR #30) |  |
 | W2-B03 | Schildkröte: Laufen | Bewegung | runde2/W2-B03_schildkroete_laufen_a.png | schildkroete_laufen | eingebaut, in main (PR #30) |  |
