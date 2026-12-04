@@ -199,14 +199,14 @@
    "bilder": 8,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 80
+   "schritt_px": 96
   },
   "rueckwaerts": {
    "von": 48,
    "bilder": 8,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 80
+   "schritt_px": 96
   }
  }
 }
