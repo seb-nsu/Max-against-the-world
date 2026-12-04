@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 80 | 1 | 0 | 0 | 57 | 138 |
-| **gesamt** | **494** | **8** | **0** | **0** | **65** | **567** |
+| Welt 4 (W4) | 82 | 1 | 0 | 1 | 54 | 138 |
+| **gesamt** | **496** | **8** | **0** | **1** | **62** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -581,26 +581,26 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B16 | Glücksrad: Rad dreht | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Rad aus dem Hintergrund dreht, solange Gerd redet (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | – | nicht eingebaut | Bilder des Bogens unterschiedlich groß, das Podest springt; bleibt gemalt, bis Aseprite-Durchgang |
 | W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |
-| W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | – | – | nicht eingebaut | An der Stelle der Lachkonserven-Maschine (Klickfläche 30,250) ist im Hintergrund keine Maschine gemalt; erst Maschine als Prop zeichnen (Aseprite-Durchgang) |
 | W4-B20 | Sitcom-Küche: Keksdose zerspringt | Bewegung | quellen_031220/welt4/effekte/W4-B20_keksdose.png | w4_keksdose | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_NAR_0580 (CQEffekte.BILDER) |
 | W4-B21 | Savanne: Regenwolke über dem Schlagzeug | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Tropfen fallen unter der gemalten Wolke (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B22 | Savanne: Krabbelkiste | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Kiste rumort ab und zu (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
 | W4-B23 | Musikvideo-Friedhof: Leuchtfliesen | Bewegung | quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png | w4_leuchtfliesen (4 Bilder) | eingebaut (PR #55) | Schleife über der gemalten Tanzfläche |
 | W4-B24 | Musikvideo-Friedhof: Discokugel | Bewegung | quellen_031220/welt4/effekte/W4-B24_discokugel.png | w4_discokugel (4 Bilder) | eingebaut (PR #55) | Schleife |
-| W4-B25 | Musikvideo-Friedhof: Hände winken | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B25 | Musikvideo-Friedhof: Hände winken | Bewegung | quellen_031220/welt4/effekte/W4-B25_haende_winken.png (Gemini, 04.12.) | w4_haende_winken (4 Bilder) | eingebaut (PR #55) | Fünf Zombiehände winken versetzt über den gemalten (welt-4.yaml effekte) |
 | W4-B26 | Musikvideo-Friedhof: Tor schwingt auf | Bewegung | quellen_031220/welt4/effekte/W4-B26_tor.png | – | nicht eingebaut | Tor im Bogen höher und schmaler als das gemalte, Pfeiler doppelt; der Hintergrund wechselt ohnehin auf _tor_offen |
 | W4-B27 | Spukhaus, Keller: Röhrenfernseher | Bewegung | quellen_031220/welt4/effekte/W4-B27_roehrenfernseher.png | w4_roehrenfernseher (4 Bilder) | eingebaut (PR #55) | Schleife, Rauschen |
 | W4-B28 | Spukhaus, Keller: Ketten fallen | Bewegung | quellen_031220/welt4/effekte/W4-B28_ketten.png | w4_ketten | eingebaut (PR #55) | Einmal-Effekt bei W4_KELL_NAR_0270 |
 | W4-B29 | Kapitolis: Amboss fällt | Bewegung | quellen_031220/welt4/effekte/W4-B29_amboss.png | w4_amboss | eingebaut (PR #55) | Einmal-Effekt bei W4_KAPI_NAR_0050 (auf Pixel) und W4_WERB_NAR_0230 |
 | W4-B30 | Fondue-Fabrik: Käse blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B30_kaese_blubbert.png | w4_kaese_blubbert (4 Bilder, nur Oberteil) | eingebaut (PR #55) | Schleife in beiden offenen Bottichen |
-| W4-B31 | Fondue-Fabrik: Laufband | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B31 | Fondue-Fabrik: Laufband | Bewegung | quellen_031220/welt4/effekte/W4-B31_laufband.png (Gemini, 04.12.) | – | nicht eingebaut | Gemini malt ein gerades Band, das gemalte hat zwei Ebenen mit Knick; neuer Versuch im Aseprite-Durchgang oder als Bogen mit genauerem Ausschnitt |
 | W4-B32 | Fondue-Fabrik: Deckel springt auf | Bewegung | quellen_031220/welt4/effekte/W4-B32_deckel.png | w4_deckel | eingebaut (PR #55) | Einmal-Effekt bei W4_FABR_NAR_0270 (SPLASH) |
-| W4-B33 | Fondue-Fabrik: Käse-Platsch | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B33 | Fondue-Fabrik: Käse-Platsch | Bewegung | quellen_031220/welt4/effekte/W4-B33_kaese_platsch.png (Gemini, 04.12.) | w4_kaese_platsch (6 Bilder) | eingebaut (PR #55) | Einmal-Effekt bei W4_FABR_MAX_0280 über dem Bottich (CQEffekte.BILDER) |
 | W4-B34 | Werbespot-Set: Couch-Magnet brummt | Bewegung | – | Code: Raum-Effekt ausschnitt/brummen | eingebaut (PR #55) | Der gemalte Magnet zittert, bis das Set leer ist (tools/layout/welt-4.yaml, 04.12.) |
 | W4-B35 | Werbespot-Set: Stinkwolke | Bewegung | quellen_031220/welt4/effekte/W4-B35_stinkwolke.png | w4_stinkwolke | eingebaut (PR #55) | Einmal-Effekt bei W4_WERB_NAR_0200 |
 | W4-B36 | Empfang: Monitor am Tresen | Bewegung | quellen_031220/welt4/effekte/W4-B36_monitor.png | w4_monitor (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B37 | Zappmanns Studio: Monitorwand | Bewegung | quellen_031220/welt4/effekte/W4-B37_monitorwand.png | – | abgedeckt durch andere Grafik | Bogen hat zwei Reihen Monitore, die gemalte Wand drei; die Wand bleibt gemalt |
-| W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | – | – | – | Claude (Meshy oder Gemini-API), nach dem Konzeptblatt |
+| W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | quellen_031220/welt4/effekte/W4-B38_band_klatscht.png (Gemini, 04.12.) | – | bewusst zurückgestellt | Die gemalte Band steht hinter Quotenanzeige und Kamera; ein Bild darüber würde beide verdecken, und die Bilder des Bogens springen gegeneinander |
 | W4-B39 | Zappmanns Studio: Quote fällt | Bewegung | quellen_031220/welt4/effekte/W4-B39_quote.png | w4_quote | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0330 über der gemalten Anzeige |
 | W4-B40 | Max: Comic-Look-Wechsel | Bewegung | Shader statt Bildfolge (game/shader/comic_wechsel.gdshader) | ja: Welle aus Rasterpunkten und Tuschestrichen | eingebaut (PR #55) | beim ersten Betreten des Comic-Kanals (welt_4.gd `_comic_welle`); darunter schaltet der Figuren-Shader um (W4-G7). Beleg `prio1/w4_comic_welle.gif` |
 | W4-B41 | Umschalten: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Zeilen reißen aus, Rauschen, Balken rollt (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |

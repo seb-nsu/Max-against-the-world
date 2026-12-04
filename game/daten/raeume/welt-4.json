@@ -2205,6 +2205,61 @@
       114
      ],
      "fps": 6
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_haende_winken.png",
+     "bilder": 4,
+     "pos": [
+      136,
+      250
+     ],
+     "fps": 5,
+     "start": 0.0
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_haende_winken.png",
+     "bilder": 4,
+     "pos": [
+      179,
+      225
+     ],
+     "fps": 5,
+     "start": 0.15
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_haende_winken.png",
+     "bilder": 4,
+     "pos": [
+      98,
+      283
+     ],
+     "fps": 5,
+     "start": 0.3
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_haende_winken.png",
+     "bilder": 4,
+     "pos": [
+      509,
+      250
+     ],
+     "fps": 5,
+     "start": 0.1
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_haende_winken.png",
+     "bilder": 4,
+     "pos": [
+      546,
+      283
+     ],
+     "fps": 5,
+     "start": 0.25
     }
    ],
    "hintergrund_nach": {

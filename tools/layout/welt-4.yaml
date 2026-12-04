@@ -185,6 +185,11 @@ friedhof:
   effekte:
     - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3}   # W4-B23: Leuchtfliesen
     - {art: bild, bild: 'res://grafik/ambiente/w4_discokugel.png', bilder: 4, pos: [178, 114], fps: 6}   # W4-B24: Discokugel dreht
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [136, 250], fps: 5, start: 0.0}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [179, 225], fps: 5, start: 0.15}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [98, 283], fps: 5, start: 0.3}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
+    - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
   marker:
     start: [320, 330]
     von_spukhaus_keller: [320, 276]

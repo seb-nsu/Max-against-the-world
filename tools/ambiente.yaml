@@ -554,3 +554,16 @@ W3-B47:
   raster: 4x1
   anker: zelle
   breite: 60
+W4-B25:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B25_haende_winken.png
+  ziel: w4_haende_winken
+  raum: w4_bg_friedhof_v01.png
+  raster: 4x1
+  hoehe: 30
+W4-B33:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B33_kaese_platsch.png
+  ziel: w4_kaese_platsch
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 6x1
+  anker: zelle
+  hoehe: 100
