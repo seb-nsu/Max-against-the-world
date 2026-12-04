@@ -16,8 +16,15 @@
    "ms": 150,
    "schleife": true
   },
-  "putzen": {
+  "walk": {
    "von": 8,
+   "bilder": 16,
+   "ms": 66,
+   "schleife": true,
+   "schritt_px": 45
+  },
+  "putzen": {
+   "von": 24,
    "bilder": 5,
    "ms": 140,
    "schleife": true,
@@ -44,13 +51,6 @@
     0,
     0
    ]
-  },
-  "walk": {
-   "von": 13,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": true,
-   "schritt_px": 45
   }
  }
 }

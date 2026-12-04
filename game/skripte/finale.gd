@@ -16,8 +16,12 @@ extends RefCounted
 #region Konstanten ################################################################################
 ## Heimkehr bis Opa die Hand aufhält; dann gibt der Spieler ihm die Fernbedienung selbst
 ## (Fernbedienung auf Opa, Schalter FI_UEBERGABE_OFFEN), danach läuft HEIMKEHR_NACH.
-const OMA_LUKE := Vector2(606, 338)
-const OMA_DACHBODEN := Vector2(578, 318)
+const OMA_LUKE := Vector2(522, 331)        # oberste Stufe in der offenen Luke (PF-G12)
+const OMA_DACHBODEN := Vector2(500, 350)   # vor der Luke, nicht im Loch
+## Offene Luke (PF-G12, tools/nacharbeit/luke_offen.py): Lage der linken oberen Ecke im Raum
+const LUKE_OFFEN_ECKE := Vector2(404, 196)
+const LUKE_KANTE_ECKE := Vector2(490, 329)  # Boden vor der Öffnung bis zum Bildrand, liegt beim Steigen über Oma
+const OMA_TREPPE_TIEFE := 150.0           # so weit unter der Kante beginnt Oma auf der Treppe
 const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
 const OFENFENSTER := Vector2(368, 234)   # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
 const MUTTER_TUER := Vector2(600, 305)
@@ -832,14 +836,45 @@ func _pixel_faellt() -> void:
 	await p.get_tree().create_timer(0.5).timeout
 
 
-## Oma steigt durch die Bodenluke vorne rechts und geht ein paar Schritte in den Raum (FI_AUFL_NAR_0390).
+## Die Luke geht auf (PF-G12), Oma steigt die Treppe hoch (PF-B04: Gang beim Steigen, der Boden vor der
+## Öffnung liegt so lange über ihr) und geht ein paar Schritte in den Raum (FI_AUFL_NAR_0390).
 func _oma_durch_luke() -> void:
 	if _raum_id() != "dachboden":
 		return
+	var luke := _luke_bild("finale_luke_offen", 0, LUKE_OFFEN_ECKE)
 	Spiel.figur_hier("Oma", true, OMA_LUKE)
 	var o = C.get_character("Oma")
-	if o is CQFigur and o.is_inside_tree():
-		await o.laufen_zu(OMA_DACHBODEN, 55.0)
+	if not (o is CQFigur and o.is_inside_tree()) or E.cutscene_skipped or Spiel.testmodus:
+		return
+	var bild := o.get_node_or_null("Sprite2D") as Node2D
+	if bild and luke:
+		var kante := _luke_bild("finale_luke_vorderkante", 50, LUKE_KANTE_ECKE)
+		var grund := bild.position
+		bild.position = grund + Vector2(0, OMA_TREPPE_TIEFE)
+		o.schauen_zu(OMA_LUKE.x - 50.0)
+		o._play_walk(OMA_LUKE + Vector2(-50, 0))
+		var t := o.create_tween()
+		t.tween_property(bild, "position", grund, 2.2)
+		await t.finished
+		o._play_idle()
+		if is_instance_valid(kante):
+			kante.queue_free()
+	await o.laufen_zu(OMA_DACHBODEN, 55.0)
+
+
+func _luke_bild(name: String, z: int, ecke: Vector2) -> Sprite2D:
+	var pfad := "res://grafik/ambiente/%s.png" % name
+	if not ResourceLoader.exists(pfad) or not is_instance_valid(R.current):
+		return null
+	var sp := Sprite2D.new()
+	sp.texture = load(pfad)
+	sp.centered = false
+	sp.position = ecke
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = z   # 0: hinter den Figuren (y-sortiert über den Fußpunkt der Ecke), 50: über ihnen
+	var props: Node = R.current.get_node_or_null("Props")
+	(props if props else R.current).add_child(sp)
+	return sp
 
 
 ## Max dreht im Vorbeigehen am Zapp-O-Mat, dann der Supermarkt.
