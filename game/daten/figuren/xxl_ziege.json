@@ -1,6 +1,6 @@
 {
  "bild": [
-  410,
+  346,
   244
  ],
  "animationen": {
@@ -41,19 +41,10 @@
   },
   "gehen": {
    "von": 22,
-   "bilder": 4,
-   "ms": 120,
+   "bilder": 8,
+   "ms": 130,
    "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3
-   ]
+   "schritt_px": 40
   }
  }
 }

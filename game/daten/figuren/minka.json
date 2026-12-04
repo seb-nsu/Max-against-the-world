@@ -47,19 +47,9 @@
   },
   "walk": {
    "von": 13,
-   "bilder": 4,
+   "bilder": 8,
    "ms": 110,
    "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3
-   ],
    "schritt_px": 45
   }
  }
