@@ -11,7 +11,8 @@ Ablauf (Regeln 1 bis 15 in docs/grafik/welt-4.md):
 Vorher muss das Grundblatt aus tools/grafik_w4/reden_ruhe.py im Spiel stehen (idle und talk); dieses Skript
 ersetzt nur die Gesten, die es selbst baut.
 
-Aufruf: python3 tools/grafik_w4/gesten_w4.py <arbeitsordner> [figur …]
+Aufruf: python3 tools/grafik_w4/gesten_w4.py <arbeitsordner> [figur … | figur:geste …]
+(figur:geste baut nur diese Geste; die übrigen Gesten im Blatt bleiben, ihre Streifen müssen nicht vorliegen.)
 """
 import json
 import os
@@ -32,10 +33,15 @@ SPEZ = Path(os.environ.get("GESTEN_SPEZ") or Path(__file__).with_name("gesten_fo
 NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("zappmann", "halb_aufstehen"),
                        ("zappmann", "gesicht_haende"), ("zappmann", "fernbedienung"), ("zappmann", "aufstehen"),
                        ("zappmann", "sitzen"), ("zombie", "aufstehen"), ("gepard", "hinlegen"),
+                       ("flimmer", "ploppen"),   # beginnt als Fleck im Rauschen (W4-B02)
                        ("max", "gezogen"), ("pixel", "gezogen"),   # Finale: Sog, beginnt schon schräg
                        ("pixel", "auf_schrank"),   # Finale: liegt auf dem Schrank (PF-F15)
                        ("max", "landung"), ("max", "aufrappeln"), ("pixel", "handtuch_schlafen"),
                        ("max", "pfuetze"), ("max", "pfuetze_sprung")}   # Welt 2: sitzt nach der Landung (W2-P64)
+# Blätter, die nicht aus reden_ruhe.py kommen. Achtung: kaesemann.py baut max_kaesemann aus max.png neu; danach
+# gesten_w4.py <arbeit> max_kaesemann wieder laufen lassen, sonst fehlen heldenpose, voran und maske_ab.
+OHNE_QUELLE = {"pixel"}
+GRUNDBLATT = {"max_kaesemann": "tools/grafik_w4/kaesemann.py"}
 # Gesten, deren Zielpose gehalten wird (Ruhe-Schleifen, Erstarren): nicht auf 0,6 s kürzen
 fe.HALTEN_AUSNAHMEN |= {"laecheln_einfrieren", "schaetzen", "kaugummi", "puppenspiel", "buntstift", "lesen",
                         "gesicht_haende", "starren", "amboss", "ausrutschen", "sitzen", "erstarren",
@@ -114,7 +120,8 @@ def main():
     for zeile in SPEZ.read_text(encoding="utf-8").splitlines():
         if not zeile.strip() or zeile.startswith("#"):
             continue
-        if nur and zeile.split("|")[0] not in nur:
+        fig_bew = zeile.split("|")[:2]
+        if nur and fig_bew[0] not in nur and ":".join(fig_bew) not in nur:
             continue
         fid, bew, js = folge_bauen(arbeit, ziel, zeile)
         gruppen.setdefault(fid, []).append((bew, js))
@@ -133,8 +140,11 @@ def main():
             if (fig, name) in NICHT_AUS_DEM_STAND:
                 e = daten["animationen"][name]
                 e["folge"] = (e.get("folge") or list(range(e["bilder"])))[1:]
-        if not os.environ.get("GESTEN_SPEZ"):   # Finale-Gesten kommen dazu, die Quelle des Blatts bleibt
-            daten["quelle"] = (f"tools/grafik_w4/gesten_w4.py ({fig}) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, "
+        # Finale-Gesten kommen dazu, die Quelle des Blatts bleibt; Pixels Blatt stammt aus den früheren Welten
+        # (kein reden_ruhe.py) und bekommt keine Quellangabe
+        if not os.environ.get("GESTEN_SPEZ") and fig not in OHNE_QUELLE:
+            grund = GRUNDBLATT.get(fig, "tools/grafik_w4/reden_ruhe.py")
+            daten["quelle"] = (f"tools/grafik_w4/gesten_w4.py ({fig}) auf dem Blatt aus {grund}, "
                                "Folgen in tools/grafik_w4/gesten_folgen.txt")
         pfad.write_text(json.dumps(daten, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(bericht))

@@ -653,6 +653,7 @@ raetsel:
 weitere_schalter:
   - W4_ANKUNFT                 # Ankunftsszene im Testbild gespielt
   - W4_WECHSEL_FREI            # Figurenwechsel freigeschaltet (Ankunft)
+  - W4_FLIMMER_DA              # Flimmer ist aus dem Rauschen geploppt (W4_TEST_FLI_0060, W4-B02)
   - W4_BETRETEN                # Wert: Räume, deren Szene beim ersten Betreten lief
   - W4_AGENT_GESPRAECHE        # Wert: wie oft Max mit dem FBI-Agenten gesprochen hat (Einstieg erst ab dem zweiten)
   - W4_GERD_PUPPEN_GEFRAGT     # Max hat Gerd nach den Puppen gefragt (Option 0380), danach Untertitel-Witz W4_TAST_0210

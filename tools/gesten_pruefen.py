@@ -23,7 +23,7 @@ VARIANTEN = {
     "sobek": ["sobek_land"],
     "archimedes": ["archimedes_handtuch"],
     "pixel": ["pixel_ziege"],
-    "max": ["max_pilz"],
+    "max": ["max_pilz", "max_kaesemann"],   # Welt 4: Käsemann im Comic-Kanal (welt_4.gd)
     "faecherwedler": ["faecherwedler_gelb"],
     "opa": ["opa_hologramm"],   # Welt 3: Hologramm aus Piepsi (welt_3.gd)
     "fledermann": ["fledermann_kopfueber"],   # Welt 4: kopfüber in Kapitolis (welt_4.gd)
