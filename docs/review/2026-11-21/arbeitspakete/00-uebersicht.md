@@ -66,7 +66,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-11](AP-11-regie-welt-2.md) | Szenen-Regie Welt 2 | 3 | 11 | 0 | 0 € | Teil erledigt (Teil 1 und 2: Abschied, Training, gelber Wedler, Hermes, Schreiber; Sobek kriecht als Gefolge, 3.12.); Rest am PC: Pixels Kletterpartie (W2-P63 ohne Säule neu) |
 | [AP-12](AP-12-regie-welt-3.md) | Szenen-Regie Welt 3 | 3 | 6 | 0 | 0 € | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
 | [AP-13](AP-13-grafik-platzhalter-und-fehlende-bilder.md) | Grafik: Platzhalter ersetzen, fehlende Bilder malen | 1 bis 2 (Sebastian liefert Bilder) | 12 | 0 | Bilder (Chat kostenlos) | Teil erledigt (PR #52; Dorfplatz-Schilder, Kerze und Ring in PR #55); Rest am PC: pc-arbeitsliste.md, Zeilen 17 und 18 |
-| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen; Malstil Welt 2 in PR #55); Rest: Nahansichten-Schrift DE/EN (Prio-1-Thread, Quellen liegen jetzt in der Cloud) |
+| [AP-14](AP-14-grafik-nahansichten-stil-licht.md) | Grafik: Nahansichten-Schrift, Stil-Einheit, Licht und Größen | 2 | 8 | 0 | Bilder (Chat kostenlos) | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen; Malstil Welt 2 in PR #55); erledigt: Nahansichten-Schrift auf Nunito ExtraBold, alle Nahansichten DE und EN neu, englisches Zeugnis „Mouldword“ (4.12., PR #55) |
 
 ## Prio 2: alle weiteren Punkte
 

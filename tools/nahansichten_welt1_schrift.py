@@ -4,10 +4,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # Quelle: die mit tools/pixelieren.py umgerechneten Gemini-Bilder (nah_*.png, 640×360) in diesem Ordner
-S = r"E:/Game Engine/Grafiken/assets/welt-1/pixel/"
+import os
+S = os.environ.get("NAH_QUELLE", r"E:/Game Engine/Grafiken/assets/welt-1/pixel").rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt1
 ROOT = Path(__file__).resolve().parent.parent
 Z = str(ROOT / "game" / "grafik" / "nahansichten") + "/"
-TTF = str(ROOT / "game" / "schriften" / "pixelify-sans.ttf")
+TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 TINTE = (52, 36, 60)
 
 
@@ -92,7 +93,7 @@ def alle(sprache):
                     px[x, y] = px[x, y - 6]
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
-    f = font(10)
+    f = font(11)
     text = T["zettel"]
     zeilen = []
     for teil in text.split(" ~ "):
@@ -165,7 +166,7 @@ def alle(sprache):
     titel = T["satzung_titel"]
     d.text(((640 - d.textlength(titel, font=ft)) / 2 + 1, 57), titel, font=ft, fill=(140, 96, 60))
     d.text(((640 - d.textlength(titel, font=ft)) / 2, 56), titel, font=ft, fill=HOLZTINTE)
-    f = font(10)
+    f = font(11)
     fp = ImageFont.truetype(NUNITO, 11)
     absaetze = T["satzung"]
     # Je Brett ein eigener Block, damit kein Absatz über eine Fuge läuft: § 1 auf dem zweiten Brett,

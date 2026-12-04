@@ -14,8 +14,8 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 128 | 3 | 0 | 1 | 2 | 134 |
-| Welt 4 (W4) | 65 | 1 | 0 | 0 | 72 | 138 |
-| **gesamt** | **472** | **8** | **0** | **1** | **86** | **567** |
+| Welt 4 (W4) | 67 | 1 | 0 | 0 | 70 | 138 |
+| **gesamt** | **474** | **8** | **0** | **1** | **84** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -625,5 +625,5 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-G09 | Szenen-Requisiten (2×3, kein Inventar) | Gegenstände | Welt 4/Gegenstände/W4-G09_*.png (Gemini, 27.11.) | – | – | Bilder liegen bereit, noch nicht platziert |
 | W4-G10 | Deko Welt 4 (3×3) | Gegenstände | Welt 4/Gegenstände/W4-G10_*.png (Gemini, 27.11.) | – | – | Bilder liegen bereit, noch nicht platziert |
 | W4-N01 | Programmzeitschrift (Rätsel 4, 5, 9, 11) | Nahansicht | Welt 4/Nahansichten/W4-N01_programmzeitschrift.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/programmzeitschrift.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut auf Zweig (PR #48) |  |
-| W4-N02 | Messingschild am Porträt (Rätsel 12) | Nahansicht | Welt 4/Nahansichten/W4-N02_messingschild.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/messingschild.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | – | Bild fertig; das Spiel zeigt beim Porträt noch keine Nahansicht (Max liest das Schild vor) |
-| W4-N03 | Pausentafel Mitternachts-TV (Rätsel 5) | Nahansicht | Welt 4/Nahansichten/W4-N03_pausentafel.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/pausentafel.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | – | Bild fertig; noch nicht im Spiel verwendet |
+| W4-N02 | Messingschild am Porträt (Rätsel 12) | Nahansicht | Welt 4/Nahansichten/W4-N02_messingschild.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/messingschild.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut (PR #55) | Ansehen Porträt im Empfang zeigt die Nahansicht nach W4_EMPF_MAX_0250 (welt_4.gd) |
+| W4-N03 | Pausentafel Mitternachts-TV (Rätsel 5) | Nahansicht | Welt 4/Nahansichten/W4-N03_pausentafel.png (Gemini, 27.11., Raum als Stilvorlage) | ja: nahansichten/pausentafel.png und _en.png, Schrift mit `tools/nahansichten_welt4_schrift.py` | eingebaut (PR #55) | Einblendung beim Umschalten auf Mitternachts-TV vor Rätsel 5a; zählt nicht als Nahansicht |
