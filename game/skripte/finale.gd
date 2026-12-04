@@ -296,6 +296,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		if plan[sn] and not raum.has_character(sn):
 			pos = raum.get_marker_position(sn) if raum.has_marker(sn) else Vector2(187 + 53 * plan.keys().find(sn), 307)
 		Spiel.figur_hier(sn, plan[sn], pos)
+	if rid == "dachboden" and plan["Modell0815"]:
+		_roboter_haelt_tuer(false)
 	# Zeldina trägt im Finale Kleid und Zauberstab, nicht den Umzugskarton aus Welt 1 (PF-F14, Blatt zeldina_finale)
 	var zel = C.get_character("Zeldina")
 	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
@@ -557,9 +559,32 @@ func benutzen_modell_0815(_obj, _x) -> bool:
 			else:
 				await _szene(["FI_RAET_MAX_0110", "FI_RAET_HAU_0120", "FI_RAET_PIX_0130"])
 				Zustand.loese("F1b")
+				await _roboter_haelt_tuer(true)
 		2:
 			await _sag("FI_RAET_HAU_0410")
 	return true
+
+
+## PF-B07: Nach Schritt B rollt Modell 08/15 an die Ofentür und hält sie auf, bis die Maschine läuft (F1d).
+const ROBOTER_OFENTUER := Vector2(298, 296)   # links vom Ofen, die Hand an der runden Tür
+
+
+func _roboter_haelt_tuer(laufen: bool) -> void:
+	var r = C.get_character("Modell0815")
+	if not (r is CQFigur) or not r.is_inside_tree() or not r.hat_animation("ofentuer_halten"):
+		return
+	var halten := _g("F1b") and not _g("F1d")
+	r.idle_animation = "ofentuer_halten" if halten else "idle"
+	if not halten:
+		r._play_idle()
+		return
+	if laufen:
+		await r.laufen_zu(ROBOTER_OFENTUER, 70.0)
+	else:
+		r.position = ROBOTER_OFENTUER
+		r.update_scale()
+	r.schauen_zu(ROBOTER_OFENTUER.x + 100.0)
+	r._play_idle()
 
 
 func benutzen_modell0815(obj, x) -> bool:
@@ -694,6 +719,7 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 				return true
 			await _sag("FI_RAET_MAX_0280")
 			Zustand.loese("F1d")
+			_roboter_haelt_tuer(false)
 			await _aufloesung()
 			return true
 	return false

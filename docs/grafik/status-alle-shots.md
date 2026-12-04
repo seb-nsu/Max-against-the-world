@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 53 | 4 | 0 | 0 | 10 | 67 |
+| Prolog und Finale (PF) | 56 | 4 | 0 | 0 | 7 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
 | Welt 2 (W2) | 100 | 0 | 0 | 0 | 2 | 102 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
 | Welt 4 (W4) | 68 | 1 | 0 | 0 | 69 | 138 |
-| **gesamt** | **478** | **8** | **0** | **0** | **81** | **567** |
+| **gesamt** | **481** | **8** | **0** | **0** | **78** | **567** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -25,10 +25,10 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B01 | Pixel: Aufwachen vom Thunfisch | Bewegung | nacht/PF-B01_kater_aufwachen_thunfisch.png (+1 weitere) | pixel_aufwachen | eingebaut, in main (PR #30) |  |
 | PF-B02 | Opa: Erklären | Bewegung | nacht/PF-B02_opa_erklaeren.png | opa_erklaeren | eingebaut, in main (PR #30) |  |
 | PF-B03 | Opa: Panik | Bewegung | nacht/PF-B03_opa_panik.png | opa_panik | eingebaut, in main (PR #30) |  |
-| PF-B04 | Oma: Treppe steigen | Bewegung | runde2/PF-B04_oma_treppe.png (+1 weitere) | oma_treppe_steigen | nicht eingebaut | Bewegung fertig (Streifen auf E:); Oma hat seit PR #55 ein Spiel-Sprite, Einbau am PC |
+| PF-B04 | Oma: Treppe steigen | Bewegung | Spiel-Sprite oma (gehen) + Lukenkante | oma: walk beim Hochsteigen | eingebaut (PR #55) | Oma steigt aus der offenen Luke, die Vorderkante verdeckt sie unten (finale.gd `_oma_durch_luke`, 04.12.); alter Streifen auf E: passte nicht zum Spiel-Sprite |
 | PF-B05 | Mutter: Liste lesen | Bewegung | quellen_031220/finale/PF-B05_mutter_liste.png | mutter: liste_lesen | eingebaut (PR #55) | zu FI_WOHN_MUT_0270 („liest vor“), gesten_finale.gd |
 | PF-B06 | Zeldina: Zauberstab einsetzen | Bewegung | quellen_031220/finale/PF-B06_zeldina_zauberstab.png (Kleid) | zeldina_finale: zauberstab_einsetzen | eingebaut (PR #55) | Zeldina geht neben den Lukenriegel, Geste zu FI_RAET_NAR_0030; Riegelblech aus dem Bogen entfernt, Funken gelb |
-| PF-B07 | Roboter-Hausmeister: Ofentür halten | Bewegung | runde2/PF-B07_roboter_ofentuer.png | hausmeister_ofentuer_halten | nicht eingebaut | Bewegung fertig (Streifen auf E:); der Roboter-Hausmeister ist Modell 08/15 mit dem Hausmeister-Blatt, Einbau am PC |
+| PF-B07 | Roboter-Hausmeister: Ofentür halten | Bewegung | tools/nacharbeit/quellen/modell0815_ofentuer.png | modell_0815: ofentuer_halten | eingebaut (PR #55) | Nach Schritt B rollt Modell 08/15 an die Ofentür und hält sie bis F1d (finale.gd `_roboter_haelt_tuer`, 04.12.) |
 | PF-B08 | Gegenwart-Effekt: Verwandlung | Effekt | nacht/PF-B08_effekt_verwandlung.png | nein | eingebaut, in main (PR #32) (PR #32) |  |
 | PF-B09 | Effekt: Maschine läuft | Effekt | runde2/ambiente/PF-B09_effekt_maschine.png | finale_dampf | eingebaut (PR #55) | Nur die Dampfwolken, warm getönt, aus dem Schlot, solange die Maschine läuft (effekte.py dampf); die Lämpchen-Reihe passt nicht zu den gemalten Lampen |
 | PF-B10 | Effekt: Teig-Schwall | Effekt | runde2/ambiente/PF-B10_effekt_teig.png | effekt_teig | eingebaut (PR #55) | Trifft Max ins Gesicht bei FI_RAET_NAR_0350, zusammen mit seiner Geste teig_gesicht (finale.gd _teig_schwall) |
@@ -83,7 +83,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-G09 | Fundkiste | Gegenstände | quellen_031220/finale/PF-G09_fundkiste.png | – | abgedeckt durch andere Grafik (Kiste voll ins Bild gemalt, Reste liegen obenauf als Inventarbilder, room_dachboden.gd `_fundkiste_obenauf`) |  |
 | PF-G10 | Werbeblock | Gegenstände | quellen_031220/werbeblock/pf_g10_milch, _kuh, _preisschild | game/grafik/werbeblock (tools/grafik_finale/werbeblock.sh) | eingebaut (PR #55) | Spiel.werbeblock_zeigen(): je 1,6 s hinter der geschlossenen Blende, in jedem Zwischenspiel und vor dem Finale |
 | PF-G11 | Lukenriegel | Gegenstände | quellen_031220/finale/PF-G11_lukenriegel.png | finale_lukenlampe | eingebaut, auf Zweig (PR #55) | Riegel ist in beide Finale-Hintergründe gemalt (zu, offen); die Lampe blinkt bis F1d (tools/grafik_finale/effekte.py) |
-| PF-G12 | Lukenklappe offen | Gegenstände | quellen_031220/finale/PF-G12_lukenklappe_offen.png | – | nicht eingebaut | Bogen zeigt die Klappe von vorn, im Raum liegt sie flach im Boden; braucht eine Gemini-Bildbearbeitung des Finale-Hintergrunds (PC-Sitzung) |
+| PF-G12 | Lukenklappe offen | Gegenstände | tools/nacharbeit/quellen/PF-G12_luke_offen_gemini.png | – | eingebaut (PR #55) | Ausschnitt des Finale-Hintergrunds mit offener Luke (tools/nacharbeit/luke_offen.py, 04.12.) |
 | PF-G13 | Kochlöffel im Ofen | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | aus dem Inventarbild verkleinert (tools/grafik_finale/loeffel.py): in der Ofentür, nach der Auflösung in der Teigpfütze |
 | PF-G14 | Kuchen angeschnitten | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | angeschnittener Kuchen ab FI_WOHN_NAR_0010; der ganze Kuchen mit Kerzen ist ins Wohnzimmer gemalt |
 | PF-G15 | Abspann-Requisiten | Gegenstände | quellen_031220/finale/PF-G15_abspann_requisiten.png | ja: einblendungen/abspann_foto_1 bis 5 (4a, 4b_0815, 4b_pixel) | eingebaut (PR #55) | Wanne, Teller und Silbenschilder in den Abspann-Fotos (tools/grafik_finale/abspann_fotos.py); das Maßband halten Zeldina und Oma schon in ihren Posen |
