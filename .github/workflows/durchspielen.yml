@@ -1,0 +1,68 @@
+name: Klick-Durchspieltest
+
+# Spielt das Spiel ohne Testmodus mit echten Klicks durch (tools/klick_durchspiel.py, AP-24).
+# Jeder Abschnitt startet aus seinem festen Anfangsstand (game/tests/klickwege/anfang/) und läuft
+# als eigener Job, deshalb dauert die ganze Kette so lange wie der längste Abschnitt (~10 min).
+# Keine Pflichtprüfung für main: nachts auf main, von Hand und bei PRs, die die Klickwege ändern.
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # nachts (01:17 UTC)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "game/tests/klickwege/**"
+      - "game/tests/werkzeuge/fernsteuerung.gd"
+      - "tools/klick_durchspiel.py"
+      - ".github/workflows/durchspielen.yml"
+
+concurrency:
+  group: durchspielen-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  abschnitte:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.liste.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: liste
+        run: echo "liste=$(python3 tools/klick_durchspiel.py --liste)" >> "$GITHUB_OUTPUT"
+
+  durchspielen:
+    needs: abschnitte
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        abschnitt: ${{ fromJson(needs.abschnitte.outputs.liste) }}
+    env:
+      GODOT_VERSION: "4.7.2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot aus dem Cache
+        id: godot_cache
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}
+      - name: Godot laden
+        if: steps.godot_cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+      - name: Import
+        run: ./godot --headless --path game --import || true
+      - name: Abschnitt ${{ matrix.abschnitt }}
+        env:
+          GODOT_BIN: ./godot
+        run: timeout 3000 python3 tools/klick_durchspiel.py ${{ matrix.abschnitt }} --ziel "$PWD/klicktest"
+      - name: Verlauf hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: klicktest-${{ matrix.abschnitt }}
+          path: klicktest/
+          if-no-files-found: ignore

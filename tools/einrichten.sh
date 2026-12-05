@@ -8,7 +8,7 @@ GODOT_VERSION="${GODOT_VERSION:-4.7.2}"
 ZIEL="${HOME}/.local/bin"
 
 echo "== Python-Pakete (Prüfskripte und gdtoolkit)"
-python3 -m pip install -q pyyaml numpy pillow scipy -r tools/anforderungen-entwicklung.txt
+python3 -m pip install -q -r tools/anforderungen-entwicklung.txt
 
 echo "== Godot ${GODOT_VERSION}"
 if command -v godot >/dev/null && godot --version | grep -q "^${GODOT_VERSION}"; then

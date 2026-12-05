@@ -18,5 +18,5 @@
 
 ## Prüfungen
 
-- [ ] `python3 tools/alles_pruefen.py` lokal grün
+- [ ] `python3 tools/alles_pruefen.py` lokal grün; bei Änderungen an GDScript die betroffenen Godot-Tests (`python3 tools/godot_tests.py --nur …`)
 - [ ] Pflicht-Checks `dokumente`, `godot`, `bildschirm` grün auf dem Endstand (erst dann mergen bzw. Auto-Merge)

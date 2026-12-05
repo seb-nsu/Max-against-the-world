@@ -1,4 +1,9 @@
 # Entwicklungswerkzeuge ohne Oberfläche (Cloud und Windows-PC gleich). Installation:
 #   pip install -r tools/anforderungen-entwicklung.txt
-# Für die übrigen Prüfskripte zusätzlich: pyyaml numpy pillow scipy (siehe .github/workflows/pruefen.yml)
+# Enthält auch die Pakete der übrigen Prüfskripte (CI-Job „dokumente“ installiert genau diese Datei).
 gdtoolkit==4.5.0
+# Prüfskripte (tools/alles_pruefen.py)
+pyyaml
+numpy
+pillow
+scipy

@@ -9,25 +9,15 @@ Godot wird über die Umgebungsvariable GODOT_BIN gefunden, sonst über „godot�
 (Windows: auch godot.exe / Godot_v4.7.2-stable_win64_console.exe). Berichte landen in game/reports/
 (nicht eingecheckt). Einrichtung: docs/entwicklerwerkzeuge.md.
 """
-import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import godot_finden  # noqa: E402
+
 WURZEL = Path(__file__).resolve().parent.parent
 SPIEL = WURZEL / "game"
-NAMEN = ["godot", "godot4", "Godot_v4.7.2-stable_win64_console.exe", "Godot_v4.7.2-stable_win64.exe"]
-
-
-def godot_finden() -> str | None:
-    if os.environ.get("GODOT_BIN") and Path(os.environ["GODOT_BIN"]).exists():
-        return str(Path(os.environ["GODOT_BIN"]).resolve())   # relativ zum Aufrufort
-    for name in NAMEN:
-        if pfad := shutil.which(name):
-            return pfad
-    lokal = Path.home() / ".local" / "bin" / "godot"   # Ablage von tools/einrichten.sh
-    return str(lokal) if lokal.exists() else None
 
 
 def main() -> int:

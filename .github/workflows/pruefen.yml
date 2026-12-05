@@ -41,44 +41,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml numpy pillow scipy
-      - name: Welt-Tabellen, Skript, Audio
-        run: python3 tools/pruefen.py
-      - name: Abhängigkeitsdiagramme aktuell
-        run: python3 tools/diagramme.py --pruefen
-      - name: Übersetzungs-CSV aktuell
-        run: python3 tools/skript_export.py --pruefen
-      - name: Spieldaten aktuell
-        run: python3 tools/spieldaten.py --pruefen
-      - name: Godot-Bauplan aktuell
-        run: python3 tools/godot_raeume.py --pruefen
-      - name: Audio-Dateien passen zu den IDs
-        run: python3 tools/audio_liste.py --pruefen
-      - name: Jede Skriptzeile kommt im Spiel vor
-        run: python3 tools/abdeckung.py --pruefen
-      - name: Fertige Prompts aktuell
-        run: python3 tools/prompts_zusammensetzen.py --pruefen
-      - name: Redegesten Welt 1 und 2 aktuell
-        run: python3 tools/reden_gesten.py --pruefen
-      - name: Schrittweite je Gang aktuell
-        run: python3 tools/schritt.py --pruefen
-      - name: Gesten-Tabellen passen zu Skript und Figuren
-        run: python3 tools/gesten_pruefen.py
-      - name: Welt-3-Grafik hat eine Fundstelle (Effekte und Bewegungen)
-        run: python3 tools/grafik_fundstellen.py
-      - name: Jede Sprechblase hat eine Stimme, Sprechanweisungen passen zum Skript
-        run: python3 tools/vertonung.py
-      - name: Shot-Liste, Zusammenfassung aktuell
-        run: python3 tools/shot_status.py --pruefen
-      - name: GDScript-Stil (gdtoolkit, streng)
-        run: |
-          pip install -r tools/anforderungen-entwicklung.txt
-          python3 tools/gd_pruefen.py --streng
+          cache: pip
+          cache-dependency-path: tools/anforderungen-entwicklung.txt
+      - run: pip install -r tools/anforderungen-entwicklung.txt
+      # Dieselbe Liste wie lokal (05.12.: vorher stand sie hier noch einmal und es fehlten drei Prüfungen)
+      - name: Alle Dokument-Prüfungen (tools/alles_pruefen.py)
+        run: python3 tools/alles_pruefen.py
 
-  godot:
+  # Godot-Tests in drei Gruppen nebeneinander (tools/godot_tests.py, vorher 19 Minuten am Stück).
+  godot-tests:
     needs: aenderungen
     if: needs.aenderungen.outputs.spiel == 'true'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gruppe: [schnell, welten, echt]
+    name: godot-tests (${{ matrix.gruppe }})
     env:
       GODOT_VERSION: "4.7.2"
     steps:
@@ -97,42 +76,21 @@ jobs:
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
       - name: Import (erster Import meldet Fehler, bis der Klassen-Cache steht)
         run: ./godot --headless --path game --import || true
-      - name: Regeln aller Welten kompilieren
-        run: timeout 200 ./godot --headless --path game -s res://tests/regeln_laden.gd
-      - name: Einheitstests (GdUnit4, game/tests/einheit)
+      - name: Godot-Tests, Gruppe ${{ matrix.gruppe }}
         env:
           GODOT_BIN: ./godot
-        run: timeout 300 python3 tools/einheitstests.py
-      - name: Prolog-Durchlauf (Testmodus)
-        env:
-          CQ_TELEMETRIE_BEHALTEN: "1"
-        run: timeout 600 ./godot --headless --path game -s res://tests/prolog_durchlauf.gd
-      - name: Welt 2 anspielen (Testmodus)
-        run: timeout 300 ./godot --headless --path game -s res://tests/welt_2_anspiel.gd
-      - name: Welt 3 anspielen (Testmodus)
-        run: timeout 400 ./godot --headless --path game -s res://tests/welt_3_anspiel.gd
-      - name: Welt 4 anspielen (Testmodus)
-        run: timeout 300 ./godot --headless --path game -s res://tests/welt_4_anspiel.gd
-      - name: Finale anspielen (Testmodus)
-        run: timeout 300 ./godot --headless --path game -s res://tests/finale_anspiel.gd
-      - name: Hilfe-Pfote über zwei Welten (Klick auf die Pfote)
-        run: timeout 300 ./godot --headless --path game -s res://tests/hinweise_welten.gd
-      - name: Ansehen-Zeilen mit Zustand (Rechtsklick)
-        run: timeout 300 ./godot --headless --path game -s res://tests/ansehen_zustand.gd
-      - name: Menüs, Optionen und Audio-Gerüst
-        run: timeout 300 ./godot --headless --path game -s res://tests/menues.gd
-      - name: Minispiele (Regeln und Spielflächen mit echten Knöpfen)
-        run: timeout 300 ./godot --headless --path game -s res://tests/minispiele.gd
-      - name: Ton (Geräusche, Atmosphäre und Stücke an ihren Einsatzstellen)
-        run: timeout 300 ./godot --headless --path game -s res://tests/ton.gd
-      - name: Schalter (Untertitel, Bildschirmwackeln aus, Farbenblind-Hilfe, Symbolschrift)
-        run: timeout 300 ./godot --headless --path game -s res://tests/schalter.gd
-      - name: Speichern und Laden (älterer Stand, zweites Laden, Gespräche, Zahlen)
-        run: timeout 300 ./godot --headless --path game -s res://tests/speichern_laden.gd
-      - name: Telemetrie-Auswertung (Protokoll aus dem Testmodus)
-        run: python3 tools/telemetrie_auswertung.py ~/.local/share/godot/app_userdata/*/test_telemetrie --mit-tests > /dev/null
-      - name: Prolog-Durchlauf (echte Sprechblasen und Wege)
-        run: timeout 1200 ./godot --headless --path game -s res://tests/prolog_durchlauf.gd -- --echt
+        run: python3 tools/godot_tests.py ${{ matrix.gruppe }} --weiter
+
+  # Pflichtprüfung „godot“ (Regel für main): grün, wenn alle Gruppen grün sind oder nur Doku geändert wurde.
+  godot:
+    needs: godot-tests
+    # nicht bei abgebrochenen Läufen (neuer Push), sonst meldet der alte Stand einen falschen Fehler
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Godot-Tests: ${{ needs.godot-tests.result }}"
+          case "${{ needs.godot-tests.result }}" in success|skipped) exit 0;; *) exit 1;; esac
 
   bildschirm:
     # Screenshot-Regressionstest (A16): jeder Raum gegen tests/bildschirm/referenz/

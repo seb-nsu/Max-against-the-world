@@ -38,6 +38,7 @@ python3 tools/gd_pruefen.py           # gdlint: neue Funde gegenüber der Grundl
 python3 tools/gd_pruefen.py --streng  # bricht bei neuen Funden ab
 python3 tools/gd_pruefen.py --basis   # Grundlinie tools/gd_pruefen_basis.json neu schreiben
 python3 tools/einheitstests.py        # alle GdUnit4-Tests, Rückgabe 1 bei einem Fehler
+python3 tools/godot_tests.py          # alle Godot-Tests wie in der CI (Abschnitt „Tests: was läuft wo“)
 ```
 
 - `tools/alles_pruefen.py` und die CI (Job „dokumente“) rufen `gd_pruefen.py --streng` als Pflichtschritt auf. Bricht bei neuen gdlint-Funden, bei einer neu unlesbaren Datei oder bei einer Datei ab, die gdformat umformatieren würde.
@@ -45,6 +46,27 @@ python3 tools/einheitstests.py        # alle GdUnit4-Tests, Rückgabe 1 bei eine
 - Stand beim Einbau: 386 Funde in 1305 Dateien, davon 208 lange Zeilen und 105 Leerzeichen am Zeilenende. Sechs Dateien kann gdtoolkit nicht lesen, obwohl Godot sie versteht (zum Beispiel `set.bind(…)`, einzeilige Lambdas). Sie stehen in der Grundlinie.
 - **`gdformat` ist einmal über den ganzen Code gelaufen** (Stand 5. Dezember 2026, nach dem Merge der offenen Zweige, eigener PR): 738 Dateien umformatiert. Seitdem gilt der Code als formatiert; `gd_pruefen.py --streng` schlägt fehl, wenn eine Datei wieder abweicht. Die Grundlinie wurde danach neu geschrieben (180 Funde, 7 nicht lesbar). Durch das Umformatieren sind `skripte/welt_2.gd` und `skripte/welt_4.gd` über die Zeilengrenze von 2500 gewachsen (`max-file-lines`); das ist eine offene Entscheidung zum Zeilenbudget (P14 in `offene-punkte.md`).
 - Neue Einheitstests: `game/tests/einheit/<name>_test.gd` mit `extends GdUnitTestSuite`, Vorbild `hebel_test.gd`. Gut geeignet sind Regel-Klassen ohne Oberfläche (`skripte/minispiele/*.gd`, `CQSaveLoad`). Die bestehenden Durchlauf-Tests (`tests/*_anspiel.gd`, `prolog_durchlauf.gd`) bleiben, wie sie sind.
+
+## Tests: was läuft wo
+
+Stand 5. Dezember 2026. Jede Liste steht nur einmal im Repo; Workflows und PC rufen dieselben Skripte auf.
+
+| Was | Skript (eine Liste) | Lokal (PC oder Cloud) | GitHub Actions | Dauer |
+| --- | --- | --- | --- | --- |
+| Dokument-Prüfungen (Tabellen, erzeugte Dateien, Gesten, Stimmen, Raumfarben, KI-Protokoll, gdtoolkit streng) | `tools/alles_pruefen.py` | vor jedem Commit | Pflicht-Check `dokumente` | ~1 min |
+| Godot-Tests: Regeln, GdUnit4, Prolog im Testmodus, Telemetrie | `tools/godot_tests.py schnell` | nach Änderungen an Skripten | Job `godot-tests (schnell)` | ~5 min |
+| Godot-Tests: Welt 2–4, Finale, Hilfe-Pfote, Ansehen, Menüs, Minispiele, Ton, Schalter, Speichern | `tools/godot_tests.py welten` | dto. | Job `godot-tests (welten)` | ~6 min |
+| Prolog ohne Testmodus (echte Sprechblasen, Wege) | `tools/godot_tests.py echt` | bei Änderungen am Ablauf | Job `godot-tests (echt)` | ~9 min |
+| Screenshot-Vergleich aller Räume | `game/tests/bildschirm_vergleich.gd` | nur Linux (`xvfb-run`) | Pflicht-Check `bildschirm` | ~4 min |
+| Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt) |
+| Einzelne GdUnit4-Tests | `tools/einheitstests.py res://tests/einheit/…` | beim Schreiben neuer Tests | in `schnell` enthalten | Sekunden |
+
+- Der Pflicht-Check `godot` ist nur noch ein Sammelpunkt: Er wird grün, wenn alle drei Gruppen grün sind oder der PR nur Doku ändert. Die drei Gruppen laufen nebeneinander, dadurch braucht `pruefen.yml` etwa 10 statt 19 Minuten.
+- Neue Godot-Tests unter `game/tests/<name>.gd` in `TESTS` von `tools/godot_tests.py` eintragen (Gruppe, Höchstdauer). Workflows müssen dafür nicht angefasst werden; `testbuild.yml` fährt `schnell` und `welten` vor dem Export.
+- Neue Abschnitte des Klick-Durchspieltests in `ABSCHNITTE` von `tools/klick_durchspiel.py` eintragen und den Endstand mit `--anfang-sichern` nach `game/tests/klickwege/anfang/` legen; die Matrix in `durchspielen.yml` liest die Liste selbst (`--liste`).
+- Nach einem Fehler nur den betroffenen Test wiederholen: `python3 tools/godot_tests.py --nur <name>` (der Läufer nennt den Befehl). Die ganze Ausgabe liegt unter `<temp>/cq-godot-tests/<name>.log`.
+- Godot wird überall gleich gefunden (`tools/pfade.py`: `GODOT_BIN`, Suchpfad, `~/.local/bin/godot`).
+- Lange Läufe (alle Gruppen, Klick-Durchspieltest mit `--proben`) laufen bevorzugt auf dem PC oder in GitHub Actions, nicht in einer Cloud-Sitzung.
 
 ## Aseprite Wizard am PC einstellen
 

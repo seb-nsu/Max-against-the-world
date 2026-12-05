@@ -272,6 +272,8 @@ Alle sechzehn Ideen sind in `03-produktion.md` (Abschnitt Automatisierung) mit N
 | A12 | Englische Fassung per Claude aus der CSV mit Glossar: Werkzeug `tools/en_eintragen.py`, alle Skriptzeilen, Systemzeilen und Menüs sind übersetzt und am 11. November 2026 einmal ganz gelesen und vereinheitlicht (Stand in `05-spielsysteme.md`). Offen: Prüfung der Witze und Wortspiele durch einen Muttersprachler | Text fertig, Prüfung in 5 |
 | A15 | Playtest-Auswertung per Claude | 3 |
 
+Noch offen aus dem Aufräumen der Teststruktur (5. Dezember 2026): `game/skripte/welt_2.gd` (3078 Zeilen) und `welt_4.gd` (2613) liegen nach dem Formatieren über der gdlint-Grenze von 2500 Zeilen und stehen deshalb in der Grundlinie `tools/gd_pruefen_basis.json`. Beim nächsten größeren Umbau einer der Welten die Rätselregeln in Teile aufteilen (etwa je Raum oder Rätselkette), danach die Grundlinie neu schreiben. Die Klickwege für Welt 4 und Finale kommen als neue Abschnitte in `tools/klick_durchspiel.py` (Anleitung in `docs/entwicklerwerkzeuge.md`, Abschnitt „Tests: was läuft wo“).
+
 ## Funde aus der Graubox (9. November 2026)
 
 Beim Bau der Graubox (Prolog, dann Welt 1 bis Rätsel 4, dann bis Rätsel 13 und Zwischenspiel 1) fielen Lücken in den Regeln auf. Die Graubox setzt sie vorläufig wie angegeben um; entschieden und in die Besitzer-Datei eingetragen werden sie, sobald der Raum über die Graubox hinaus gebaut wird. G1 bis G8 sind entschieden und eingetragen.

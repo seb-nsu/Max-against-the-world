@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "== Python-Pakete (Prüfskripte und gdtoolkit)"
 $py = if (Get-Command py -ErrorAction SilentlyContinue) { "py" } else { "python" }
-& $py -m pip install -q pyyaml numpy pillow scipy -r tools\anforderungen-entwicklung.txt
+& $py -m pip install -q -r tools\anforderungen-entwicklung.txt
 if ($LASTEXITCODE -ne 0) { throw "pip ist fehlgeschlagen" }
 
 Write-Host "== Godot"
