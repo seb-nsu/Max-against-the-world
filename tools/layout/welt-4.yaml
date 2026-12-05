@@ -131,6 +131,7 @@ sitcom_kueche:
     durchreiche: {rect: [255, 120, 120, 85], gehe: [320, 300]}
     fondue_topf: {rect: [585, 180, 50, 35], gehe: [620, 300]}
     studiolicht_und_set_rand: {rect: [230, 15, 800, 55], gehe: [640, 300]}
+    applaus_leuchtkasten: {rect: [585, 71, 108, 22], gehe: [640, 300]}   # W4-G4: Kasten über dem Set, unter dem Studiolicht (W4_SIT_MAX_0820)
     skateboard: {rect: [490, 215, 40, 80], gehe: [510, 302]}
     scherben_der_keksdose: {rect: [260, 276, 240, 36], gehe: [380, 306], nach: R3}
   props:
@@ -423,6 +424,7 @@ empfang:
     empfangstresen: {rect: [228, 222, 208, 90], gehe: [330, 320]}
     samtkordeln: {rect: [525, 240, 195, 85], gehe: [620, 330]}
     logo_an_der_wand: {rect: [580, 15, 120, 55], gehe: [640, 300]}
+    on_air_lampe: {rect: [818, 68, 90, 34], gehe: [860, 300]}   # W4-G4: Kasten über dem Aufzug (Ansehen W4_EMPF_MAX_0400)
   ausgaenge:
     kellerarchiv: {rect: [1000, 135, 80, 150], gehe: [1040, 300]}
     zappmanns_studio: {rect: [800, 118, 125, 168], gehe: [860, 300]}
@@ -480,6 +482,7 @@ zappmanns_studio:
     moderationspult: {rect: [100, 205, 125, 95], gehe: [190, 310]}
     monitorwand: {rect: [150, 50, 350, 110], gehe: [320, 300]}
     applaus_schild: {rect: [415, 100, 75, 30], gehe: [440, 300]}
+    band: {rect: [460, 158, 52, 88], gehe: [470, 300]}   # W4-G4: Silhouetten mit Notenständern links der Quotensäule (W4_STUD_MAX_0700)
     quotenanzeige: {rect: [515, 80, 30, 195], gehe: [520, 306]}
     drehbuch_in_der_senderzentrale: {rect: [180, 200, 30, 14], gehe: [190, 310]}
   ausgaenge:

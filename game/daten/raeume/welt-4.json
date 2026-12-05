@@ -1136,6 +1136,38 @@
      ]
     },
     {
+     "id": "applaus_leuchtkasten",
+     "script_name": "ApplausLeuchtkasten",
+     "name_key": "UI_OBJ_APPLAUS_LEUCHTKASTEN",
+     "rect": [
+      585,
+      71,
+      108,
+      22
+     ],
+     "gehe": [
+      640,
+      300
+     ],
+     "ansehen": [
+      {
+       "zeile": "W4_SIT_MAX_0820",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_SIT_MAX_0820"
+       ]
+      },
+      {
+       "zeile": "W4_SIT_MAX_0825",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_SIT_MAX_0825"
+       ],
+       "mal": 2
+      }
+     ]
+    },
+    {
      "id": "keksdose",
      "script_name": "Keksdose",
      "name_key": "UI_OBJ_KEKSDOSE",
@@ -5673,6 +5705,38 @@
        "mal": 2
       }
      ]
+    },
+    {
+     "id": "on_air_lampe",
+     "script_name": "OnAirLampe",
+     "name_key": "UI_OBJ_ON_AIR_LAMPE",
+     "rect": [
+      818,
+      68,
+      90,
+      34
+     ],
+     "gehe": [
+      860,
+      300
+     ],
+     "ansehen": [
+      {
+       "zeile": "W4_EMPF_MAX_0400",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_EMPF_MAX_0400"
+       ]
+      },
+      {
+       "zeile": "W4_EMPF_MAX_0405",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_EMPF_MAX_0405"
+       ],
+       "mal": 2
+      }
+     ]
     }
    ],
    "props": [],
@@ -6417,6 +6481,39 @@
        "sprecher": "MAX",
        "blasen": [
         "W4_STUD_MAX_0625"
+       ],
+       "mal": 2
+      }
+     ]
+    },
+    {
+     "id": "band",
+     "script_name": "Band",
+     "name_key": "UI_OBJ_BAND",
+     "rect": [
+      460,
+      158,
+      52,
+      88
+     ],
+     "gehe": [
+      470,
+      300
+     ],
+     "ansehen": [
+      {
+       "zeile": "W4_STUD_MAX_0700",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_STUD_MAX_0700"
+       ]
+      },
+      {
+       "zeile": "W4_STUD_MAX_0705",
+       "sprecher": "MAX",
+       "blasen": [
+        "W4_STUD_MAX_0705",
+        "W4_STUD_MAX_0705_2"
        ],
        "mal": 2
       }

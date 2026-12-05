@@ -44,6 +44,7 @@ UI_PFOTE,Hilfe-Pfote,Help paw
 UI_NOTIZBUCH_ZIELE,Ziele,Goals
 UI_NOTIZBUCH_REGELN,Regeln und Passwort-Teile,Rules and password pieces
 UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
+UI_NOTIZBUCH_ZEIGEN,Zeigen,Show
 UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,Nothing is open right now.
 UI_NOTIZBUCH_LEER_REGELN,Noch keine Regeln notiert.,No rules noted yet.
 UI_NOTIZBUCH_LEER_EINKAUF,Thunfisch. Sonst noch nichts.,Tuna. Nothing else yet.
@@ -387,6 +388,8 @@ UI_OPT_ANZEIGE,Anzeige,Display
 UI_OPT_SPIEL,Spiel,Game
 UI_OPT_STEUERUNG,Steuerung,Controls
 UI_OPT_BARRIEREFREI,Barrierefreiheit,Accessibility
+UI_OPT_LIZENZEN,Lizenzen,Licenses
+UI_OPT_LIZENZEN_HILFE,"Couch Quest nutzt diese freien Teile. Danke an alle, die sie gebaut haben.","Couch Quest uses these free components. Thanks to everyone who built them."
 UI_OPT_GESAMT,Gesamtlautstärke,Master volume
 UI_OPT_MUSIK,Musik,Music
 UI_OPT_GERAEUSCHE,Geräusche,Sound effects
@@ -1066,3 +1069,6 @@ UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
 UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot
 UI_STEUERHILFE_NICHT_MEHR,Nicht mehr zeigen,Don't show again
 UI_STEUERHILFE_LOS,Los geht's,Let's go
+UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
+UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
+UI_OBJ_BAND,Band,Band

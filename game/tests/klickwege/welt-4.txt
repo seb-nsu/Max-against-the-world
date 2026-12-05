@@ -302,8 +302,8 @@ klick @taste_sendersuchlauf
 warte
 erwarte I.is_item_in_inventory("TasteSendersuchlauf")
 stand sichern w4_18_nach_R11
-#-- Block 13: R8 Beweis für den Agenten über Agent Schmidts Sonnenbrille (aus dem Packen in Zwischenspiel 3).
-# FUND: Der Weg über das Notizbuch geht im Spiel nicht, ein Klick auf das Notizbuch öffnet es nur und nimmt es nicht in die Hand.
+#-- Block 13: R8 Beweis für den Agenten: Notizbuch mit Opas Nachrichten über „Zeigen“ in die Hand nehmen.
+# Die Wege über die Sonnenbrille und über das zweite Gespräch stehen in funde/r8-sonnenbrille.txt und funde/r8-gespraech.txt.
 klick inv:taste_umschalten
 klick inv:taste_umschalten
 warte
@@ -313,7 +313,9 @@ klick @ausgang_spukhaus_keller
 ankunft spukhaus_keller
 klick @ausgang_spukhaus_halle
 ankunft spukhaus_halle
-klick inv:sonnenbrille
+klick inv:notizbuch
+warte
+knopf "Zeigen"
 warte
 klick @fbi_agent
 bis Z.geloest("R8")

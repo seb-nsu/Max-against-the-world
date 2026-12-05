@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3gedp627fa4l"]
+
+[ext_resource type="Script" path="res://game/rooms/zappmanns_studio/hotspots/band/hotspot_band.gd" id="1_jv1wa"]
+
+[node name="Band" type="Area2D" unique_id=1570762915]
+script = ExtResource("1_jv1wa")
+script_name = "Band"
+description = "Band"
+cursor = 1
+interaction_polygon = PackedVector2Array(-26, -44, 26, -44, 26, 44, -26, 44)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1905944315]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

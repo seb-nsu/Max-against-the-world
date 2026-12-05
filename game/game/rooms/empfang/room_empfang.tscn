@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dkoqw414lwn80" path="res://game/rooms/empfang/hotspots/logo_an_der_wand/hotspot_logo_an_der_wand.tscn" id="11_m16ex"]
 [ext_resource type="PackedScene" uid="uid://cjmvtfniaemrk" path="res://game/rooms/empfang/hotspots/ausgang_kellerarchiv/hotspot_ausgang_kellerarchiv.tscn" id="12_qwbla"]
 [ext_resource type="PackedScene" uid="uid://dl0e7v8ltxpss" path="res://game/rooms/empfang/hotspots/ausgang_zappmanns_studio/hotspot_ausgang_zappmanns_studio.tscn" id="13_8ajok"]
+[ext_resource type="PackedScene" uid="uid://dflp240o4fxbr" path="res://game/rooms/empfang/hotspots/on_air_lampe/hotspot_on_air_lampe.tscn" id="14_dxvny"]
 [ext_resource type="PackedScene" uid="uid://cohjlt1uryt3n" path="res://game/rooms/empfang/markers/start/marker_start.tscn" id="14_pjcpa"]
 [ext_resource type="PackedScene" uid="uid://ci0b2lc83h3od" path="res://game/rooms/empfang/markers/von_kellerarchiv/marker_von_kellerarchiv.tscn" id="15_6ogbb"]
 [ext_resource type="PackedScene" uid="uid://dibpiancfppln" path="res://game/rooms/empfang/markers/von_zappmanns_studio/marker_von_zappmanns_studio.tscn" id="16_kxpaq"]
@@ -34,7 +35,6 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=1828194643]
 
 [node name="Boden" parent="WalkableAreas" unique_id=2078856344 instance=ExtResource("2_0rc2h")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(4, 290, 1276, 290, 1276, 358, 4, 358)])
 
 [node name="Props" type="Node2D" parent="." unique_id=769992415]
 
@@ -109,6 +109,12 @@ baseline = 84
 walk_to_point = Vector2(-2.5, 98)
 cursor = 9
 interaction_polygon = PackedVector2Array(-62.5, -84, 62.5, -84, 62.5, 84, -62.5, 84)
+
+[node name="OnAirLampe" parent="Hotspots" unique_id=1507030806 instance=ExtResource("14_dxvny")]
+position = Vector2(863, 85)
+description = "UI_OBJ_ON_AIR_LAMPE"
+baseline = 17
+walk_to_point = Vector2(-3, 215)
 
 [node name="Regions" type="Node2D" parent="." unique_id=160975585]
 

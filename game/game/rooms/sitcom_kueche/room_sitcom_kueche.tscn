@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dg22gk0ymokeq" path="res://game/rooms/sitcom_kueche/hotspots/skateboard/hotspot_skateboard.tscn" id="16_xqso0"]
 [ext_resource type="PackedScene" uid="uid://dbmleyuhrelrx" path="res://game/rooms/sitcom_kueche/hotspots/scherben_der_keksdose/hotspot_scherben_der_keksdose.tscn" id="17_875fs"]
 [ext_resource type="PackedScene" uid="uid://ctlkxehqdeyyu" path="res://game/rooms/sitcom_kueche/markers/start/marker_start.tscn" id="18_dwyf6"]
+[ext_resource type="PackedScene" uid="uid://d4mfy3hcxndwr" path="res://game/rooms/sitcom_kueche/hotspots/applaus_leuchtkasten/hotspot_applaus_leuchtkasten.tscn" id="18_lel8a"]
 [ext_resource type="PackedScene" uid="uid://c5ygsbljsvosl" path="res://game/rooms/sitcom_kueche/markers/von_gluecksrad/marker_von_gluecksrad.tscn" id="19_3opfy"]
 [ext_resource type="PackedScene" uid="uid://llp41yxi31db" path="res://game/rooms/sitcom_kueche/markers/von_savanne/marker_von_savanne.tscn" id="20_a85ma"]
 [ext_resource type="PackedScene" uid="uid://c6kykmjovnf08" path="res://game/rooms/sitcom_kueche/markers/von_friedhof/marker_von_friedhof.tscn" id="21_0h87u"]
@@ -38,7 +39,6 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=417046021]
 
 [node name="Boden" parent="WalkableAreas" unique_id=1039005391 instance=ExtResource("2_i5pw1")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(160, 284, 1110, 284, 1272, 300, 1272, 318, 8, 318, 8, 300)])
 
 [node name="Props" type="Node2D" parent="." unique_id=1003101193]
 
@@ -127,6 +127,12 @@ description = "UI_OBJ_SCHERBEN_DER_KEKSDOSE"
 baseline = 18
 walk_to_point = Vector2(0, 12)
 interaction_polygon = PackedVector2Array(-120, -18, 120, -18, 120, 18, -120, 18)
+
+[node name="ApplausLeuchtkasten" parent="Hotspots" unique_id=229698258 instance=ExtResource("18_lel8a")]
+position = Vector2(639, 82)
+description = "UI_OBJ_APPLAUS_LEUCHTKASTEN"
+baseline = 11
+walk_to_point = Vector2(1, 218)
 
 [node name="Regions" type="Node2D" parent="." unique_id=978245109]
 
