@@ -9,21 +9,20 @@ extends Node2D
 ##     blaetter: {bereich: [0, 240, 1280, 115]}
 ## CQRaum legt die Ebene beim Betreten an. Alle 15 bis 45 Sekunden löst ein zufälliger Baustein
 ## aus, der erste schon nach 4 bis 10 Sekunden. Gezeichnet wird pixelgenau mit wenigen Punkten aus
-## der Spielpalette (Endesga 32); später in Aseprite durch echte Sprites ersetzbar.
+## der Spielpalette (Endesga 32); Vogel und Blatt sind Aseprite-Sprites (siehe unten).
 
 const PAUSE := Vector2(15.0, 45.0)
 const ERSTE_PAUSE := Vector2(4.0, 10.0)
 
-## Vogel, zwei Flügelschläge: Punkte relativ zur Körpermitte
-const VOGEL_OBEN := [Vector2i(-2, -1), Vector2i(2, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1)]
-const VOGEL_UNTEN := [Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(-2, 1), Vector2i(2, 1)]
+## Vogel und Blatt als kleine Sprites aus Aseprite (P16, Aseprite-Durchgang 5. Dezember 2026;
+## Quellen `assets/max/quelle/aseprite/ambiente_vogel.aseprite` und `ambiente_blatt.aseprite`).
+## Weiß und Grau, eingefärbt mit der Farbe des Teils: Grau wird zur dunkleren Stufe.
+## Vogel: 4 Bilder 7 × 5 (Flügel oben, Mitte, unten, Mitte), Blatt: 4 Bilder 5 × 5 (Drehstufen).
+const VOGEL_BILD := preload("res://grafik/ambiente/vogel_sprite.png")
+const VOGEL_GROESSE := Vector2(7, 5)
 const VOGEL_FARBEN := [Color("#262b44"), Color("#3a4466")]
-## Blatt in drei Drehstufen, erster Punkt ist die dunkle Kante
-const BLATT_FORMEN := [
-	[Vector2i(0, 1), Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1)],
-	[Vector2i(0, 2), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 0)],
-	[Vector2i(0, 2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)],
-]
+const BLATT_BILD := preload("res://grafik/ambiente/blatt_sprite.png")
+const BLATT_GROESSE := Vector2(5, 5)
 const BLATT_FARBEN := [Color("#63c74d"), Color("#3e8948"), Color("#feae34"), Color("#f77622"), Color("#b86f50")]
 
 var bausteine := {}
@@ -170,14 +169,15 @@ func _draw() -> void:
 					draw_texture(t.rahmen, t.feld.position)
 			continue
 		if t.art == "vogel":
-			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 2.0 + t.phase) * 2.0).round()
-			var form: Array = VOGEL_OBEN if int((t.zeit * 6.0) + t.phase) % 2 == 0 else VOGEL_UNTEN
-			for o in form:
-				draw_rect(Rect2(p + Vector2(o), Vector2.ONE), t.farbe)
+			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 2.0 + t.phase) * 2.0).round() - (VOGEL_GROESSE / 2.0).floor()
+			var bild := int(t.zeit * 10.0 + t.phase) % 4
+			draw_texture_rect_region(VOGEL_BILD, Rect2(p, VOGEL_GROESSE),
+					Rect2(Vector2(bild * VOGEL_GROESSE.x, 0), VOGEL_GROESSE), t.farbe)
 		else:
-			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 5.0 + t.phase) * t.schwung).round()
-			# Drehen angedeutet: liegend, schräg, stehend; eine Kante dunkler
-			var stufe := int(t.zeit * 8.0 + t.phase * 3.0) % BLATT_FORMEN.size()
-			var form: Array = BLATT_FORMEN[stufe]
-			for i in form.size():
-				draw_rect(Rect2(p + Vector2(form[i]), Vector2.ONE), t.farbe.darkened(0.35) if i == 0 else t.farbe)
+			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 5.0 + t.phase) * t.schwung).round() - (BLATT_GROESSE / 2.0).floor()
+			# Drehen: flach, schräg, hochkant, Unterseite
+			var stufe := int(t.zeit * 8.0 + t.phase * 3.0) % 4
+			var ziel := Rect2(p, BLATT_GROESSE)
+			if t.v.x < 0.0:
+				ziel = Rect2(p + Vector2(BLATT_GROESSE.x, 0), Vector2(-BLATT_GROESSE.x, BLATT_GROESSE.y))
+			draw_texture_rect_region(BLATT_BILD, ziel, Rect2(Vector2(stufe * BLATT_GROESSE.x, 0), BLATT_GROESSE), t.farbe)
