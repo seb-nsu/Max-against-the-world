@@ -11,11 +11,11 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prolog und Finale (PF) | 57 | 4 | 0 | 0 | 6 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
-| Welt 2 (W2) | 101 | 0 | 0 | 0 | 1 | 102 |
+| Welt 2 (W2) | 102 | 0 | 0 | 0 | 1 | 103 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
 | Welt 4 (W4) | 131 | 2 | 0 | 1 | 4 | 138 |
-| **gesamt** | **546** | **9** | **0** | **1** | **11** | **567** |
+| **gesamt** | **547** | **9** | **0** | **1** | **11** | **568** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -284,6 +284,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P62 | Max Kaugummi | Posenbogen | quellen_031220/nacharbeit/W2-P62_max_kaugummi.png | ja: max.png | eingebaut (PR #55) | Geste „kaugummi“ vor W2_DUEL_NAR_0230 (welt_2.gd, _kaugummi_sonne); Jeans und Blase nachgefärbt |
 | W2-P63 | Pixel Kletterpartie | Posenbogen | tools/nacharbeit/quellen/W2-P63_pixel_kletterpartie_v3.png | – | eingebaut (PR #55) | Vier Posen an der Säule: klettern, hängen, angeln, Fall ins Heu (tools/nacharbeit/pixel_kletterpartie.py, welt_2.gd `_kletterpartie`, 04.12.) |
 | W2-P64 | Max Landung | Posenbogen | quellen_031220/nacharbeit/W2-P64_max_landung_v2.png | ja: max.png | eingebaut (PR #55) | „landung“ gehalten, „aufrappeln“ vor W2_NIL_PIX_0020, Pixel springt herunter (welt_2.gd); Jeans bleiben dunkel wie im Bogen |
+| W2-P65 | Max Sneaker | Posenbogen | quellen_031220/nacharbeit/W2-P65_max_sneaker.png | ja: max.png | eingebaut (Codex-Tiefenreview 05.12.) | „sneaker“ vor W2_NIL_MAX_0010, endet im Sitzbild der Landung und bleibt dort bis zum Aufrappeln (welt_2.gd) |
 | W2-B38 | Kaugummiblase: Blase | Effekt | quellen_031220/nacharbeit/W2-B38_kaugummiblase.png | ja: ambiente/w2_kaugummiblase.png | eingebaut (PR #55) | löst sich vom Mund und steigt leuchtend unter die Decke (Tween in _kaugummi_sonne) |
 | WU-B01 | Max: Gehen | Bewegung | fehlt | nein | in main: max: walk |  |
 | WU-B02 | Max: Gehen nach vorn und nach hinten | Bewegung | nacht/WU-B02_max_gehen_hinten.png (+1 weitere) | max_gehen_hinten, max_gehen_vorn | eingebaut, in main (PR #30) |  |

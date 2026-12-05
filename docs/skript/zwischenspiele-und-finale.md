@@ -256,7 +256,7 @@ Ansehen auf dem Dachboden, Zustand Abendrot mit Lampe.
 | ZS3\_DACH\_PIX\_0320 | Pixel | Drei. Ich habe bis drei gezählt, leise, wie versprochen. // Bei vier sage ich etwas. Ein Kater hält sein Wort. Meistens jedenfalls. | Ansehen: Werkbank-Ablage, zweites Mal |
 | ZS3\_DACH\_MAX\_0330 | Max | Die Kiste steht offen, und siebzehn Fernbedienungen gucken raus wie Vogelküken. | Ansehen: Kiste mit Fernbedienungen |
 | ZS3\_DACH\_MAX\_0335 | Max | Eine ist runtergefallen und hat dabei den Fernseher angeschaltet. Siebzehn Stück, und die einzige, die funktioniert, tut es aus Versehen. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
-| ZS3\_DACH\_PIX\_0340 | Pixel | Alle kaputt. Alle ohne Batterie. // Hier hat jemand sehr lange nach etwas gesucht. Und es nicht gefunden. Und es niemandem erzählt. | Ansehen: Kiste, zweites Mal |
+| ZS3\_DACH\_PIX\_0340 | Pixel | Sechzehn kaputt. Sechzehn ohne Batterie. // Hier hat jemand sehr lange nach etwas gesucht. Und es nicht gefunden. Und es niemandem erzählt. | Ansehen: Kiste, zweites Mal |
 | ZS3\_DACH\_MAX\_0350 | Max | Abendrot. Drüben war ich eine Woche im Regen, und hier sind nicht mal die Abendnachrichten vorbei. | Ansehen: Dachfenster |
 | ZS3\_DACH\_MAX\_0355 | Max | Draußen fliegt ein Flugzeug vorbei, und mir kommt es total langsam vor. Ich hab mich viel zu schnell an die Zukunft gewöhnt. | Ansehen: Dachfenster, zweites Mal |
 | ZS3\_DACH\_MAX\_0360 | Max | Doppelt umrandet, und jetzt noch ein Ausrufezeichen. Das ist heute. Irgendwas ist heute, und ich komm nicht drauf. | Ansehen: Kalender |
@@ -435,7 +435,7 @@ Szene mit vier Drehknopf-Stufen. Nach FI\_LUKE\_ERKANNT dreht Max den Knopf einm
 | FI\_RUF\_MAX\_0340 | Max | Und, hat sich der Turm gelohnt? | Reden: Zeldina, Option |
 | FI\_RUF\_ZEL\_0350 | Zeldina | Sieben Stockwerke, kein Aufzug, ein Drache als Untermieter. Ich liebe ihn. Ich suche trotzdem weiter. Man sucht immer weiter. |  |
 | FI\_RUF\_MAX\_0400 | Max | Und was suchst du jetzt? |  |
-| FI\_RUF\_ZEL\_0410 | Zeldina | Was mit Aufzug. Und ohne Drache. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit. |  |
+| FI\_RUF\_ZEL\_0410 | Zeldina | Was mit Aufzug. Und ohne Drachen. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit. |  |
 | FI\_RUF\_MAX\_0360 | Max | Wie geht's den Gelenken? | Reden: Modell 08/15, Option; nur W3\_FREUND\_0815 |
 | FI\_RUF\_HAU\_0370 | Modell 08/15 | Geschmeidig, Bursche. Olivenöl, kalt gepresst. Ich fühle mich wie Baujahr neu. Was soll ich halten? | Hinweis auf Schritt B |
 
@@ -588,7 +588,8 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_NAR\_0520 | – | Oma nimmt einen Hundekuchen, beißt ab, kaut. Pixel macht sein entsetztes Gesicht. | nur FI\_KEKSE\_DABEI; Mimik Pixel entsetzt |
 | FI\_AUFL\_OMA\_0530 | Oma | Knusprig. Wie von Mutti. | nur FI\_KEKSE\_DABEI |
 | FI\_AUFL\_PIX\_0540 | Pixel | Ich werde das nie verwinden. Ich habe es schon einmal gesagt, und jetzt gilt es doppelt. // Sie hat es gegessen. Freiwillig. Mit Genuss. | nur FI\_KEKSE\_DABEI |
-| FI\_AUFL\_OMA\_0550 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Blech. // Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer |
+| FI\_AUFL\_OMA\_0550 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Blech. // Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer; nur W3\_FREUND\_0815 |
+| FI\_AUFL\_OMA\_0555 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Fell. // Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer; ohne W3\_FREUND\_0815 |
 | FI\_AUFL\_PIX\_0560 | Pixel | Sie hat nicht ein einziges Mal die Stimme erhoben. Das ist Macht, junger Mann, echte Macht. // Ich werde sie studieren. Aus sicherer Entfernung, vom Schrank aus. | hinterher |
 
 ## 9. Finale: Wohnzimmer, Geburtstag (FI\_WOHN)
@@ -610,7 +611,7 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 | FI\_WOHN\_MAX\_0090 | Max | Kleine Geschenke. Eins davon ist eine Fernbedienungshülle. Opa lernt dazu, nur eben langsam. | Ansehen: Geschenke |
 | FI\_WOHN\_MAX\_0095 | Max | Ein Geschenk ist in Zeitung eingewickelt, genauer gesagt in die Programmzeitschrift. Ich erkenne Opas Eselsohren. | Ansehen: Geschenke, zweites Mal |
 | FI\_WOHN\_MAX\_0100 | Max | Oma guckt auf jedem Foto, als hätte jemand ihren Geburtstag vergessen. Jetzt weiß ich endlich, warum. | Ansehen: Familienfoto |
-| FI\_WOHN\_MAX\_0105 | Max | Auf dem neuesten Foto lächelt Oma. Das gibt es noch gar nicht. Opa sucht gerade die Kamera. | Ansehen: Familienfoto, zweites Mal |
+| FI\_WOHN\_MAX\_0105 | Max | Daneben ist noch ein Haken frei, für das erste Foto, auf dem Oma lächelt. Opa sucht gerade die Kamera. | Ansehen: Familienfoto, zweites Mal |
 | FI\_WOHN\_MAX\_0110 | Max | Das Sofa sieht kleiner aus als heute Mittag. Oder ich bin größer geworden. Beides eher unwahrscheinlich. | Ansehen: Sofa |
 | FI\_WOHN\_PIX\_0115 | Pixel | Das Sofa. Mein Revier. Ich habe es euch Menschen ein paar Welten lang überlassen, aus reiner Großzügigkeit. // Die Leihfrist ist jetzt abgelaufen. | Ansehen: Sofa, zweites Mal |
 | FI\_WOHN\_MAX\_0120 | Max | Der Zapp-O-Mat steht jetzt im Wohnzimmer. Opa sagt, Fernsehen zum Geburtstag sei Tradition. Oma sagt nichts. Das ist schlimmer. | Ansehen: Zapp-O-Mat |
@@ -630,7 +631,8 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 | FI\_WOHN\_OMA\_0430 | Oma | Er hat sich entschuldigt. Mit einem Kuchen. Seitdem backt er mir jedes Jahr einen. Meistens explodiert keiner. |  |
 | FI\_WOHN\_MAX\_0200 | Max | Opa, und das Passwort? | Reden: Opa, Option |
 | FI\_WOHN\_OPA\_0210 | Opa | Gleich. Ich hab's aufgeschrieben. Es liegt irgendwo, wo ich jeden Tag hinsehe. | klopft seine Taschen ab |
-| FI\_WOHN\_NAR\_0220 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. // Sie sieht einen Roboter beim Spülen, eine Prinzessin mit Kuchen, einen Kater auf dem Schrank. // Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; Roboter nur W3\_FREUND\_0815 |
+| FI\_WOHN\_NAR\_0220 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. // Sie sieht einen Roboter beim Spülen, eine Prinzessin mit Kuchen, einen Kater auf dem Schrank. // Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; nur W3\_FREUND\_0815 |
+| FI\_WOHN\_NAR\_0225 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. // Sie sieht eine Prinzessin mit Kuchen, einen Kater auf dem Schrank und Geschirr, das niemand spült. // Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; ohne W3\_FREUND\_0815 |
 | FI\_WOHN\_MUT\_0230 | Mutter | Guten Abend. Alles Gute, Mama. | küsst Oma auf die Wange, sieht sich nicht weiter um |
 | FI\_WOHN\_MUT\_0240 | Mutter | Ich frage nicht. Ich hatte Spätschicht. Ich frage morgen, und dann ausführlich. | zu Max |
 | FI\_WOHN\_NAR\_0250 | – | Sie hebt einen zerknitterten Zettel vom Couchtisch auf, direkt neben der Fernbedienung. | Zettel als Sprite, keine Nahansicht; die Mutter liest vor |
@@ -693,7 +695,8 @@ Szene. Auf dem Weg zur Tür kommt Max am Zapp-O-Mat vorbei und dreht aus Gewohnh
 | FI\_ABSP\_NAR\_0110 | – | Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus. // Oma hält das andere Ende. Unterschrift: „Der Dachboden wäre frei.“ | Abspann-Foto 2 |
 | FI\_ABSP\_NAR\_0120 | – | Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen. // Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“ | Abspann-Foto 3 |
 | FI\_ABSP\_NAR\_0130 | – | Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. Unterschrift: „Knuddel-Puddi, hau den Teig.“ | Abspann-Foto 4; nur Goblin-Weg A |
-| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Modell 08/15 oder, ohne ihn, bei Pixel. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B |
+| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Modell 08/15. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, mit W3\_FREUND\_0815 |
+| FI\_ABSP\_NAR\_0145 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Pixel. Pixel beschwert sich zurück. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, ohne W3\_FREUND\_0815 |
 | FI\_ABSP\_NAR\_0150 | – | Foto 5: Max' leerer Platz auf dem Sofa. // Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“ | Abspann-Foto 5 |
 | FI\_ABSP\_WAL\_0160 | Waldemar | Ich stand so lang unter der Brücke, hab Regeln gezählt und Ziegen gezählt … // Doch heute, ihr Leute, heut hab ich gewählt: Ich singe! Und niemand fällt ins Wasser! | Musical-Nummer, Strophe (Entwurf); Untertitel |
 | FI\_ABSP\_WAL\_0170 | Waldemar | Ein Ei und ein Mehl und ein Knopf und ein Licht, // vier Welten, ein Kuchen, und Milch gab es nicht! | Refrain (Entwurf) |

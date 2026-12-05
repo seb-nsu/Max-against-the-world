@@ -507,7 +507,7 @@
    "marker": {
     "start": [
      320,
-     330
+     300
     ],
     "von_testbild": [
      62,
@@ -515,27 +515,27 @@
     ],
     "von_sitcom_kueche": [
      320,
-     330
+     300
     ],
     "von_savanne": [
      320,
-     330
+     300
     ],
     "von_friedhof": [
      320,
-     330
+     300
     ],
     "von_kapitolis": [
      320,
-     330
+     300
     ],
     "von_werbespot_set": [
      320,
-     330
+     300
     ],
     "von_empfang": [
      320,
-     330
+     300
     ]
    },
    "tiefe": 0.95,
@@ -926,31 +926,31 @@
    "marker": {
     "start": [
      640,
-     330
+     314
     ],
     "von_gluecksrad": [
      640,
-     330
+     314
     ],
     "von_savanne": [
      640,
-     330
+     314
     ],
     "von_friedhof": [
      640,
-     330
+     314
     ],
     "von_kapitolis": [
      640,
-     330
+     314
     ],
     "von_werbespot_set": [
      640,
-     330
+     314
     ],
     "von_empfang": [
      640,
-     330
+     314
     ]
    },
    "tiefe": 0.9,
@@ -1865,7 +1865,7 @@
      ],
      "gehe": [
       240,
-      320
+      325
      ],
      "ansehen": [
       {

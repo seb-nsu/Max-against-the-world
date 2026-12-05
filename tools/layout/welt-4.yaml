@@ -67,14 +67,14 @@ gluecksrad:
     - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
-    start: [320, 330]
+    start: [320, 300]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 26 px unter der Lauffläche
     von_testbild: [62, 296]
-    von_sitcom_kueche: [320, 330]
-    von_savanne: [320, 330]
-    von_friedhof: [320, 330]
-    von_kapitolis: [320, 330]
-    von_werbespot_set: [320, 330]
-    von_empfang: [320, 330]
+    von_sitcom_kueche: [320, 300]
+    von_savanne: [320, 300]
+    von_friedhof: [320, 300]
+    von_kapitolis: [320, 300]
+    von_werbespot_set: [320, 300]
+    von_empfang: [320, 300]
   figuren:
     gerd_glueck: [300, 298]
     troedel_experte: [585, 300]
@@ -106,13 +106,13 @@ sitcom_kueche:
   vordergrund:
     lachkonserve: {bild: res://grafik/ambiente/w4_lachkonserve.png, pos: [60, 297]}   # W4-G10: Lachkonserven-Maschine, im Hintergrund nicht gemalt
   marker:
-    start: [640, 330]
-    von_gluecksrad: [640, 330]
-    von_savanne: [640, 330]
-    von_friedhof: [640, 330]
-    von_kapitolis: [640, 330]
-    von_werbespot_set: [640, 330]
-    von_empfang: [640, 330]
+    start: [640, 314]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 12 px unter der Lauffläche
+    von_gluecksrad: [640, 314]
+    von_savanne: [640, 314]
+    von_friedhof: [640, 314]
+    von_kapitolis: [640, 314]
+    von_werbespot_set: [640, 314]
+    von_empfang: [640, 314]
   figuren:
     sitcom_vater: [700, 300]
     sitcom_mutter: [860, 300]
@@ -166,7 +166,7 @@ savanne:
     absperrband: {rect: [640, 170, 85, 110], gehe: [690, 320]}
     wasserloch: {rect: [150, 275, 250, 45], gehe: [270, 330]}
     sonnenplatz_am_felsen: {rect: [20, 195, 185, 110], gehe: [110, 320]}
-    akazien: {rect: [40, 20, 450, 170], gehe: [240, 320]}
+    akazien: {rect: [40, 20, 450, 170], gehe: [240, 325]}
     regenwolke: {rect: [880, 35, 140, 205], gehe: [950, 320]}
     kiste: {rect: [1010, 205, 120, 95], gehe: [1070, 320]}
     himmel: {rect: [1040, 0, 240, 130], gehe: [1100, 320]}

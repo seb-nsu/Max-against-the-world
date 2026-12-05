@@ -113,28 +113,28 @@ interaction_polygon = PackedVector2Array(-35, -100, 35, -100, 35, 100, -35, 100)
 [node name="Markers" type="Node2D" parent="." unique_id=1505019067]
 
 [node name="Start" parent="Markers" unique_id=1632958935 instance=ExtResource("14_plhyj")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonTestbild" parent="Markers" unique_id=402917427 instance=ExtResource("15_5j5ui")]
 position = Vector2(62, 296)
 
 [node name="VonSitcomKueche" parent="Markers" unique_id=2032475890 instance=ExtResource("16_k1vjm")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonSavanne" parent="Markers" unique_id=1364484888 instance=ExtResource("17_ll4ad")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonFriedhof" parent="Markers" unique_id=1010757778 instance=ExtResource("18_6ch2k")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonKapitolis" parent="Markers" unique_id=249571000 instance=ExtResource("19_sg2g4")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonWerbespotSet" parent="Markers" unique_id=1275076776 instance=ExtResource("20_o5c21")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="VonEmpfang" parent="Markers" unique_id=147140533 instance=ExtResource("21_0cy0c")]
-position = Vector2(320, 330)
+position = Vector2(320, 300)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1243994305]
 

@@ -32,6 +32,7 @@ SCHRITTE = [
     ("gesten_pruefen.py", False),
     ("grafik_fundstellen.py", False),   # Review 20.11., AP-05: Welt-3-Grafik ohne Aufruf
     ("kaesemann_pruefen.py", False),    # 04.12.: Käsemaske sitzt auf Max' Gesicht
+    ("raumfarben.py", True),            # Codex-Tiefenreview 05.12. (E6): Zustandsbilder in den Farben des Grundbilds
     ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
     ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest
 ]

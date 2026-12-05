@@ -184,6 +184,9 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 		"option_sichtbar":
 			var m := "sichtbar_%s_%s" % [_id(obj), item]
 			return call(m) if has_method(m) else null
+		"antworten":
+			var m := "antworten_%s_%s" % [_id(obj), item]
+			return call(m) if has_method(m) else null
 		"zustand_anwenden":
 			_figuren_anwenden(obj)
 			return true
@@ -1865,6 +1868,15 @@ func benutzen_tisch_mit_kalles_tasse(obj, x) -> bool:
 ## Kalles Antwort nach Rätsel 13 ist eine Antwortvariante, keine eigene Frage.
 func sichtbar_kalle_0420() -> Variant:
 	return false
+
+
+## Nach Rätsel 13 antwortet Kalle auf „Kannst du Miau-Morse?“ mit 0420 statt der verlorenen Tabelle
+## (0410). Die Zeile steht im Bauplan als eigene, unsichtbare Option; ihre Antworten sind leer, darum
+## wird sie hier gebaut.
+func antworten_kalle_0400() -> Variant:
+	if not Zustand.geloest("R13"):
+		return null
+	return [{"zeile": "W3_BAS_KAL_0420", "sprecher": "KAL", "blasen": ["W3_BAS_KAL_0420"], "regie": ""}]
 #endregion
 
 #region Rätsel 8 und 9a: Laboreingang ###############################################################

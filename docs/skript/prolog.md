@@ -445,7 +445,7 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_PIX\_0120 | Pixel | Ich bin viel zu wichtig für so etwas. // Frag mich wieder, wenn es um Fisch geht oder um ein Kissen. |
 | SYS\_ERS\_PIX\_0130 | Pixel | Das ist weder essbar noch zum Draufschlafen geeignet. // Damit fällt es in die große Kategorie der Dinge, die mich nichts angehen. |
 | SYS\_ERS\_PIX\_0140 | Pixel | Meine Pfoten sind für Größeres bestimmt. // Für Thunfisch zum Beispiel, oder für das gelegentliche Umwerfen einer Vase. |
-| SYS\_ERS\_MAX\_0070 | Max | Das ist eine Idee. Keine gute, aber immerhin eine. |
+| SYS\_ERS\_MAX\_0070 | Max | Das ist eine Idee, die ich nicht mal Pixel erzählen würde, und der hält eh schon nichts von mir. |
 | SYS\_ERS\_MAX\_0080 | Max | Hab ich mal in einer Serie gesehen. Die wurde danach abgesetzt. |
 | SYS\_ERS\_MAX\_0090 | Max | Dafür gibt es bestimmt eine App. Nur hier halt nicht. |
 | SYS\_ERS\_MAX\_0100 | Max | Das lade ich lieber nicht herunter. |

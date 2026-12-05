@@ -84,7 +84,7 @@ interaction_polygon = PackedVector2Array(-120, -50, 120, -50, 120, 50, -120, 50)
 position = Vector2(87.5, 127.5)
 description = "UI_OBJ_AUSGANG_AGORA"
 baseline = 87
-walk_to_point = Vector2(12.5, 112.5)
+walk_to_point = Vector2(25.5, 112.5)
 cursor = 9
 interaction_polygon = PackedVector2Array(-32.5, -87.5, 32.5, -87.5, 32.5, 87.5, -32.5, 87.5)
 

@@ -243,6 +243,15 @@ Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen m
 | CX-2 | Pixel läuft seitlich mit 30 ms, vorn und hinten mit 70 ms je Bild; der Tempoausgleich rechnet für alle Richtungen mit der Schrittweite des Seitengangs | Claude: GIF in Spieltempo ansehen, bei Rutschen `schritt_px` je Richtung messen | `cq_figur.gd` (`_bein_faktor`) |
 | CX-4 | Lizenzen auch im Spiel selbst zeigen (Menüpunkt oder Abspann), nicht nur als Ordner neben dem Build | vor der Veröffentlichung, braucht neue UI-Zeilen | `licenses/README.md` |
 
+## Codex-Tiefenreview (5. Dezember 2026)
+
+Skript und Grafik in der Tiefe, geprüft gegen main (Claude Doc „Codex-Tiefenreview vom 5.12. – geprüft“). Umgesetzt: Archimedes-Bedingung, Kalles Antwort nach R13, Welt-Gesten vor Max' Redegeste, Opa an der Werkbank, Landepunkte (Glücksrad, Sitcom-Küche, Startbüro, Treppenhaus, Savanne), Icon der glühenden und ewigen Energiezelle, Abspann-Fotos laufen unter Waldemars Lied, sechs Textvarianten nach dem Zweig mit oder ohne 08/15, Leonidas im Kanal-7-Bild, Niesrosen im Abspann (Foto 5), Sneaker-Animation bei der Nil-Ankunft (W2-P65), Fledermann kopfüber gesäubert, Zustandsbilder in den Farben ihres Grundbilds (`tools/raumfarben.py`), fünf schwächere Gags nach Sebastians Wahl neu (SYS_ERS_MAX_0070, W1_BERG_PIX_0135_2, W3_TURM_MAX_0300, W3_EING_MAX_0490, W2_STOL_MAX_0020). Offen:
+
+| Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
+| --- | --- | --- | --- |
+| CT-2 | Anspielungsregister (116 Reihen, 57 mit Prüfbedarf F oder T) | Sebastian: Vorschlag ansehen (`codex-tiefenreview/anspielungsregister-vorschlag.md` in den Projektdateien); die F- und T-Reihen mit dem Markencheck vor der Steam-Seite | `docs/01-konzept.md` |
+| CT-3 | FBI-Agent: „Taschenlampe zittert“ hat keine Bewegung | niedrig; Lampenschein im Raum kurz flackern lassen oder so lassen | `game/skripte/welt_4.gd` |
+
 ## Automatisierung
 
 Alle sechzehn Ideen sind in `03-produktion.md` (Abschnitt Automatisierung) mit Nutzen, Aufwand und Stufe beschrieben. Hier stehen nur die, an denen noch etwas offen ist. Erledigt und deshalb gestrichen: A13 (`tools/pruefen.py`), A14 (`tools/spieldaten.py`) und A16 (`game/tests/bildschirm_vergleich.gd`). Die Dokument-Prüfung deckt auch den Dokument-Teil von A2 ab.
