@@ -23,7 +23,9 @@ const VOGEL_GROESSE := Vector2(7, 5)
 const VOGEL_FARBEN := [Color("#262b44"), Color("#3a4466")]
 const BLATT_BILD := preload("res://grafik/ambiente/blatt_sprite.png")
 const BLATT_GROESSE := Vector2(5, 5)
-const BLATT_FARBEN := [Color("#63c74d"), Color("#3e8948"), Color("#feae34"), Color("#f77622"), Color("#b86f50")]
+const BLATT_FARBEN := [
+	Color("#63c74d"), Color("#3e8948"), Color("#feae34"), Color("#f77622"), Color("#b86f50")
+]
 
 var bausteine := {}
 var _rng := RandomNumberGenerator.new()
@@ -50,14 +52,23 @@ func _process(delta: float) -> void:
 	for t in _teile:
 		t.zeit += delta
 		t.pos += t.v * delta
-	_teile = _teile.filter(func(t): return (t.pos.x + 40.0 > t.feld.position.x) if t.art == "flieger" 			else (sicht.has_point(t.pos) or t.zeit < 1.0))
+	_teile = _teile.filter(
+		func(t):
+			return (
+				(t.pos.x + 40.0 > t.feld.position.x)
+				if t.art == "flieger"
+				else (sicht.has_point(t.pos) or t.zeit < 1.0)
+			)
+	)
 	queue_redraw()
 
 
 ## Sichtbarer Ausschnitt in Raumkoordinaten (breite Räume scrollen).
 func _sichtbar() -> Rect2:
 	var vp := get_viewport()
-	return vp.get_canvas_transform().affine_inverse() * Rect2(Vector2.ZERO, vp.get_visible_rect().size)
+	return (
+		vp.get_canvas_transform().affine_inverse() * Rect2(Vector2.ZERO, vp.get_visible_rect().size)
+	)
 
 
 func _hoehe(art: String, standard: Vector2) -> Vector2:
@@ -68,10 +79,14 @@ func _hoehe(art: String, standard: Vector2) -> Vector2:
 ## Löst einen Baustein sofort aus (auch für Tests und Szenen).
 func ausloesen(art: String) -> void:
 	match art:
-		"voegel": _voegel()
-		"blaetter": _blaetter()
-		"schueler": _flieger(art)
-		_: push_warning("Ambiente: unbekannter Baustein " + art)
+		"voegel":
+			_voegel()
+		"blaetter":
+			_blaetter()
+		"schueler":
+			_flieger(art)
+		_:
+			push_warning("Ambiente: unbekannter Baustein " + art)
 
 
 ## Kleiner Schwarm (3 bis 6) quer durchs Bild, locker gestaffelt, leicht auf und ab.
@@ -83,12 +98,22 @@ func _voegel() -> void:
 	var start_x := sicht.position.x - 12.0 if nach_rechts else sicht.end.x + 12.0
 	var y := _rng.randf_range(hoehe.x, hoehe.y)
 	for i in _rng.randi_range(3, 6):
-		var versatz := Vector2(-sign(tempo) * (i * _rng.randf_range(9.0, 15.0)), _rng.randf_range(-8.0, 8.0))
-		_teile.append({
-			"art": "vogel", "pos": Vector2(start_x, y) + versatz, "zeit": 0.0,
-			"v": Vector2(tempo * _rng.randf_range(0.95, 1.05), _rng.randf_range(-3.0, 3.0)),
-			"phase": _rng.randf() * TAU, "farbe": VOGEL_FARBEN[i % 2],
-		})
+		var versatz := Vector2(
+			-sign(tempo) * (i * _rng.randf_range(9.0, 15.0)), _rng.randf_range(-8.0, 8.0)
+		)
+		(
+			_teile
+			. append(
+				{
+					"art": "vogel",
+					"pos": Vector2(start_x, y) + versatz,
+					"zeit": 0.0,
+					"v": Vector2(tempo * _rng.randf_range(0.95, 1.05), _rng.randf_range(-3.0, 3.0)),
+					"phase": _rng.randf() * TAU,
+					"farbe": VOGEL_FARBEN[i % 2],
+				}
+			)
+		)
 
 
 ## Windstoß: 8 bis 14 Blätter wirbeln von einer Seite über den Platz.
@@ -98,13 +123,25 @@ func _blaetter() -> void:
 	var nach_rechts := _rng.randf() < 0.5
 	var r := 1.0 if nach_rechts else -1.0
 	for i in _rng.randi_range(10, 16):
-		var x := (sicht.position.x - _rng.randf_range(5, 120)) if nach_rechts else (sicht.end.x + _rng.randf_range(5, 120))
-		_teile.append({
-			"art": "blatt", "pos": Vector2(x, _rng.randf_range(hoehe.x, hoehe.y)), "zeit": 0.0,
-			"v": Vector2(r * _rng.randf_range(110.0, 170.0), _rng.randf_range(-12.0, 6.0)),
-			"phase": _rng.randf() * TAU, "farbe": BLATT_FARBEN[_rng.randi() % BLATT_FARBEN.size()],
-			"schwung": _rng.randf_range(4.0, 10.0),
-		})
+		var x := (
+			(sicht.position.x - _rng.randf_range(5, 120))
+			if nach_rechts
+			else (sicht.end.x + _rng.randf_range(5, 120))
+		)
+		(
+			_teile
+			. append(
+				{
+					"art": "blatt",
+					"pos": Vector2(x, _rng.randf_range(hoehe.x, hoehe.y)),
+					"zeit": 0.0,
+					"v": Vector2(r * _rng.randf_range(110.0, 170.0), _rng.randf_range(-12.0, 6.0)),
+					"phase": _rng.randf() * TAU,
+					"farbe": BLATT_FARBEN[_rng.randi() % BLATT_FARBEN.size()],
+					"schwung": _rng.randf_range(4.0, 10.0),
+				}
+			)
+		)
 
 
 ## Ein Bild fliegt durch einen begrenzten Ausschnitt, etwa ein Schüler auf dem Besen hinter dem
@@ -114,22 +151,35 @@ func _blaetter() -> void:
 ## 2026: sonst wirkte es, als fliege er im Raum).
 func _flieger(art: String) -> void:
 	var cfg: Dictionary = bausteine.get(art, {})
-	var tex: Texture2D = load(cfg.get("bild", "")) if ResourceLoader.exists(cfg.get("bild", "")) else null
+	var tex: Texture2D = (
+		load(cfg.get("bild", "")) if ResourceLoader.exists(cfg.get("bild", "")) else null
+	)
 	var b: Array = cfg.get("bereich", [])
 	if tex == null or b.size() != 4:
 		return
 	var feld := Rect2(b[0], b[1], b[2], b[3])
 	# Der Schüler fliegt rückwärts: Blick nach rechts, Flug nach links
 	var y := _rng.randf_range(feld.position.y, feld.end.y - tex.get_height())
-	_teile.append({
-		"art": "flieger", "tex": tex, "feld": feld, "zeit": 0.0, "phase": _rng.randf() * TAU,
-		"pos": Vector2(feld.end.x, y), "v": Vector2(-_rng.randf_range(28.0, 40.0), 0.0),
-		"rahmen": _rahmen(cfg, feld),
-	})
+	(
+		_teile
+		. append(
+			{
+				"art": "flieger",
+				"tex": tex,
+				"feld": feld,
+				"zeit": 0.0,
+				"phase": _rng.randf() * TAU,
+				"pos": Vector2(feld.end.x, y),
+				"v": Vector2(-_rng.randf_range(28.0, 40.0), 0.0),
+				"rahmen": _rahmen(cfg, feld),
+			}
+		)
+	)
 
 
 ## Bildausschnitt des Fensters, in dem nur die Scheibe durchsichtig ist (wird über den Flieger gelegt).
 var _rahmen_cache := {}
+
 
 func _rahmen(cfg: Dictionary, feld: Rect2) -> Texture2D:
 	var glas: String = cfg.get("glas", "")
@@ -169,15 +219,29 @@ func _draw() -> void:
 					draw_texture(t.rahmen, t.feld.position)
 			continue
 		if t.art == "vogel":
-			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 2.0 + t.phase) * 2.0).round() - (VOGEL_GROESSE / 2.0).floor()
+			var p := (
+				Vector2(t.pos.x, t.pos.y + sin(t.zeit * 2.0 + t.phase) * 2.0).round()
+				- (VOGEL_GROESSE / 2.0).floor()
+			)
 			var bild := int(t.zeit * 10.0 + t.phase) % 4
-			draw_texture_rect_region(VOGEL_BILD, Rect2(p, VOGEL_GROESSE),
-					Rect2(Vector2(bild * VOGEL_GROESSE.x, 0), VOGEL_GROESSE), t.farbe)
+			draw_texture_rect_region(
+				VOGEL_BILD,
+				Rect2(p, VOGEL_GROESSE),
+				Rect2(Vector2(bild * VOGEL_GROESSE.x, 0), VOGEL_GROESSE),
+				t.farbe
+			)
 		else:
-			var p := Vector2(t.pos.x, t.pos.y + sin(t.zeit * 5.0 + t.phase) * t.schwung).round() - (BLATT_GROESSE / 2.0).floor()
+			var p := (
+				Vector2(t.pos.x, t.pos.y + sin(t.zeit * 5.0 + t.phase) * t.schwung).round()
+				- (BLATT_GROESSE / 2.0).floor()
+			)
 			# Drehen: flach, schräg, hochkant, Unterseite
 			var stufe := int(t.zeit * 8.0 + t.phase * 3.0) % 4
 			var ziel := Rect2(p, BLATT_GROESSE)
 			if t.v.x < 0.0:
-				ziel = Rect2(p + Vector2(BLATT_GROESSE.x, 0), Vector2(-BLATT_GROESSE.x, BLATT_GROESSE.y))
-			draw_texture_rect_region(BLATT_BILD, ziel, Rect2(Vector2(stufe * BLATT_GROESSE.x, 0), BLATT_GROESSE), t.farbe)
+				ziel = Rect2(
+					p + Vector2(BLATT_GROESSE.x, 0), Vector2(-BLATT_GROESSE.x, BLATT_GROESSE.y)
+				)
+			draw_texture_rect_region(
+				BLATT_BILD, ziel, Rect2(Vector2(stufe * BLATT_GROESSE.x, 0), BLATT_GROESSE), t.farbe
+			)

@@ -12,7 +12,6 @@ extends PopochiuCharacter
 ## Rätsellogik in den Skripten der Figuren: _on_click(), _on_item_used(), _pixel_auf(); betrifft
 ## ein Rätsel mehrere Figuren, im Raum: figur_benutzt(figur, item) -> bool (true = erledigt).
 
-
 ## Ohne Sprachaufnahme bewegt sich der Mund so lange, wie der Satz gesprochen etwa dauert; danach
 ## steht die Figur still, bis der Text weggeklickt ist. Mit Aufnahme bestimmt deren Länge
 ## (Klang.stimme_zu, dieselbe Datei, die Klang.zeile abspielt; Review 21.11., R5-EXT-01).
@@ -38,7 +37,13 @@ func _on_mouse_entered() -> void:
 func say(dialog: String, params: Variant = null) -> void:
 	_satz_nr += 1
 	# Wer mit Max (oder Pixel) redet, dreht sich zu ihm, außer der Raum legt die Richtung fest
-	if not Engine.is_editor_hint() and self != C.player and is_instance_valid(C.player) 			and C.player.get_parent() == get_parent() and blick_fest.is_empty():
+	if (
+		not Engine.is_editor_hint()
+		and self != C.player
+		and is_instance_valid(C.player)
+		and C.player.get_parent() == get_parent()
+		and blick_fest.is_empty()
+	):
 		schauen_zu(C.player.global_position.x)
 	if not Engine.is_editor_hint() and is_inside_tree() and not PopochiuUtils.e.cutscene_skipped:
 		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)), dialog)
@@ -80,8 +85,12 @@ var redet_ohne_text := false
 
 func mund_ohne_text() -> void:
 	_satz_nr += 1
-	if self != C.player and is_instance_valid(C.player) and C.player.get_parent() == get_parent() \
-			and blick_fest.is_empty():
+	if (
+		self != C.player
+		and is_instance_valid(C.player)
+		and C.player.get_parent() == get_parent()
+		and blick_fest.is_empty()
+	):
 		schauen_zu(C.player.global_position.x)
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
@@ -111,12 +120,14 @@ func pose_zeigen(bild: String, blende := 0.0) -> void:
 	sp.offset = Vector2(0, -sp.texture.get_height() / 2.0)
 	if haupt:
 		sp.flip_h = haupt.flip_h
-		sp.material = haupt.material   # Comic-Shader im Comic-Kanal (Welt 4) gilt auch für Posen
+		sp.material = haupt.material  # Comic-Shader im Comic-Kanal (Welt 4) gilt auch für Posen
 	if alt:
 		alt.name = "PoseAlt"
 	add_child(sp)
 	sp.name = "Pose"
-	var ueberblenden := blende > 0.0 and not PopochiuUtils.e.cutscene_skipped and not Spiel.testmodus
+	var ueberblenden := (
+		blende > 0.0 and not PopochiuUtils.e.cutscene_skipped and not Spiel.testmodus
+	)
 	if ueberblenden:
 		sp.modulate.a = 0.0
 		var t := create_tween().set_parallel()
@@ -138,7 +149,13 @@ func pose_ende(blende := 0.0) -> void:
 	var haupt := get_node_or_null("Sprite2D") as Sprite2D
 	if haupt:
 		haupt.visible = true
-	if sp and haupt and blende > 0.0 and not PopochiuUtils.e.cutscene_skipped and not Spiel.testmodus:
+	if (
+		sp
+		and haupt
+		and blende > 0.0
+		and not PopochiuUtils.e.cutscene_skipped
+		and not Spiel.testmodus
+	):
 		haupt.modulate.a = 0.0
 		var t := create_tween().set_parallel()
 		t.tween_property(sp, "modulate:a", 0.0, blende)
@@ -166,17 +183,26 @@ func springen_zu(ziel: Vector2, bogen := 30.0, dauer := 0.42) -> void:
 	var start := position
 	var t := create_tween()
 	if bild:
-		t.tween_property(bild, "scale", Vector2(1.08, 0.82), 0.14)   # ducken
-		t.tween_property(bild, "scale", Vector2(0.92, 1.1), 0.06)    # abstoßen
+		t.tween_property(bild, "scale", Vector2(1.08, 0.82), 0.14)  # ducken
+		t.tween_property(bild, "scale", Vector2(0.92, 1.1), 0.06)  # abstoßen
 	var spitze := minf(start.y, ziel.y) - bogen
-	t.tween_method(func(k: float):
-		var x := lerpf(start.x, ziel.x, k)
-		# Parabel durch Start, Spitze und Ziel
-		var y := (1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0) + k * k * ziel.y
-		position = Vector2(x, y)
-		sync_buffered_position(), 0.0, 1.0, dauer)   # sonst setzt Popochius Anti-Gleiten die alte Stelle zurück
+	t.tween_method(
+		func(k: float):
+			var x := lerpf(start.x, ziel.x, k)
+			# Parabel durch Start, Spitze und Ziel
+			var y := (
+				(1 - k) * (1 - k) * start.y
+				+ 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0)
+				+ k * k * ziel.y
+			)
+			position = Vector2(x, y)
+			sync_buffered_position(),
+		0.0,
+		1.0,
+		dauer
+	)  # sonst setzt Popochius Anti-Gleiten die alte Stelle zurück
 	if bild:
-		t.tween_property(bild, "scale", Vector2(1.1, 0.85), 0.07)    # abfedern
+		t.tween_property(bild, "scale", Vector2(1.1, 0.85), 0.07)  # abfedern
 		t.tween_property(bild, "scale", Vector2.ONE, 0.12)
 	await t.finished
 
@@ -185,7 +211,9 @@ func springen_zu(ziel: Vector2, bogen := 30.0, dauer := 0.42) -> void:
 ## knoten fliegt in dauer Sekunden auf einer Parabel nach ziel; hoehe = Scheitel über der höheren der
 ## beiden Stellen; drehung = ganze Umdrehungen im Flug (0 = ohne Drehen). Leicht beschleunigt am Ende
 ## (Schwerkraft). Beim Überspringen oder im Testmodus sofort am Ziel. Geht für Figuren und Requisiten.
-static func flugbahn(knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6, drehung := 0.0) -> void:
+static func flugbahn(
+	knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6, drehung := 0.0
+) -> void:
 	if not is_instance_valid(knoten):
 		return
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus:
@@ -197,13 +225,22 @@ static func flugbahn(knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6,
 	var winkel := knoten.rotation
 	var spitze := minf(start.y, ziel.y) - hoehe
 	var t := knoten.create_tween()
-	t.tween_method(func(k: float):
-		knoten.position = flugpunkt(start, ziel, spitze, k)
-		if drehung != 0.0:
-			knoten.rotation = winkel + TAU * drehung * k
-		if knoten is PopochiuCharacter:
-			(knoten as PopochiuCharacter).sync_buffered_position(), 0.0, 1.0, dauer) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	(
+		t
+		. tween_method(
+			func(k: float):
+				knoten.position = flugpunkt(start, ziel, spitze, k)
+				if drehung != 0.0:
+					knoten.rotation = winkel + TAU * drehung * k
+				if knoten is PopochiuCharacter:
+					(knoten as PopochiuCharacter).sync_buffered_position(),
+			0.0,
+			1.0,
+			dauer
+		)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
 	await t.finished
 	if drehung != 0.0:
 		knoten.rotation = winkel
@@ -212,8 +249,10 @@ static func flugbahn(knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6,
 ## Punkt der Parabel durch start, Scheitelhöhe spitze (y) und ziel bei k (0 bis 1).
 static func flugpunkt(start: Vector2, ziel: Vector2, spitze: float, k: float) -> Vector2:
 	var mitte := 2.0 * spitze - (start.y + ziel.y) / 2.0
-	return Vector2(lerpf(start.x, ziel.x, k),
-		(1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * mitte + k * k * ziel.y)
+	return Vector2(
+		lerpf(start.x, ziel.x, k),
+		(1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * mitte + k * k * ziel.y
+	)
 
 
 ## Die Figur selbst fliegt (Katapult, Rauswurf): Bild der Bewegung anim, wenn sie es hat.
@@ -232,9 +271,15 @@ func strecken(faktor := Vector2(0.85, 1.2), dauer := 0.25) -> void:
 	if bild == null or gesten_aus():
 		return
 	var t := create_tween()
-	t.tween_property(bild, "scale", faktor, dauer * 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	t.tween_property(bild, "scale", Vector2.ONE, dauer * 0.6).set_trans(Tween.TRANS_ELASTIC) \
-		.set_ease(Tween.EASE_OUT)
+	t.tween_property(bild, "scale", faktor, dauer * 0.4).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
+	(
+		t
+		. tween_property(bild, "scale", Vector2.ONE, dauer * 0.6)
+		. set_trans(Tween.TRANS_ELASTIC)
+		. set_ease(Tween.EASE_OUT)
+	)
 	await t.finished
 
 
@@ -249,11 +294,28 @@ func einsaugen(ziel: Vector2, dauer := 0.6) -> void:
 		return
 	var t := create_tween()
 	t.tween_property(bild, "scale", Vector2(0.55, 1.35), dauer * 0.35).set_trans(Tween.TRANS_QUAD)
-	t.parallel().tween_method(func(p: Vector2):
-		position = p
-		sync_buffered_position(), position, ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(bild, "scale", Vector2(0.05, 1.6), dauer).set_delay(dauer * 0.35) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	(
+		t
+		. parallel()
+		. tween_method(
+			func(p: Vector2):
+				position = p
+				sync_buffered_position(),
+			position,
+			ziel,
+			dauer
+		)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
+	(
+		t
+		. parallel()
+		. tween_property(bild, "scale", Vector2(0.05, 1.6), dauer)
+		. set_delay(dauer * 0.35)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
 	t.parallel().tween_property(bild, "modulate:a", 0.0, dauer * 0.3).set_delay(dauer * 0.7)
 	await t.finished
 	visible = false
@@ -342,8 +404,11 @@ func ausblenden_und_weg(dauer := 0.35) -> void:
 func update_scale():
 	super()
 	if not scaling_region.is_empty() and default_scale.x != 0.0:
-		_walk_scale_factor = clampf(_walk_scale_factor, scaling_region.scale_min / default_scale.x,
-			scaling_region.scale_max / default_scale.x)
+		_walk_scale_factor = clampf(
+			_walk_scale_factor,
+			scaling_region.scale_min / default_scale.x,
+			scaling_region.scale_max / default_scale.x
+		)
 
 
 ## Blickrichtung aus dem Layout („links“ oder „rechts“); leer: die Figur schaut zu Max.
@@ -432,7 +497,11 @@ func grafik_laden(variante := "") -> bool:
 					lib.add_animation(seite, lib.get_animation("walk"))
 	# Hauptgang (Entscheidungen 8 und 16): Die neuen Gänge der Ziegen („gehen“) ersetzen walk; Figuren
 	# ohne walk laufen mit ihrer Sondergangart, damit auch Popochius Wegfindung einen Gang hat.
-	if lib.has_animation("gehen") and lib.has_animation("walk") and not lib.has_animation("gehen_vorn"):
+	if (
+		lib.has_animation("gehen")
+		and lib.has_animation("walk")
+		and not lib.has_animation("gehen_vorn")
+	):
 		lib.remove_animation("walk")
 		lib.add_animation("walk", lib.get_animation("gehen"))
 	if not lib.has_animation("walk"):
@@ -474,8 +543,12 @@ func on_click() -> void:
 
 func _klick() -> void:
 	# Rätsel, die mehrere Figuren betreffen (Ziegen an der Brücke), regelt der Raum.
-	if C.player != self and is_instance_valid(R.current) and R.current.has_method("figur_benutzt") \
-			and await R.current.call("figur_benutzt", self, null):
+	if (
+		C.player != self
+		and is_instance_valid(R.current)
+		and R.current.has_method("figur_benutzt")
+		and await R.current.call("figur_benutzt", self, null)
+	):
 		return
 	# AP-05 (M-07): erst zur Figur gehen, auch wenn eine Regel das Gespräch übernimmt (Verhör, Anklage)
 	if C.player != self and not bauplan().get("tier", false) and not Spiel.ist_pixel():
@@ -501,8 +574,11 @@ func on_item_used(item: PopochiuInventoryItem) -> void:
 
 
 func _gegenstand_benutzt(item: PopochiuInventoryItem) -> void:
-	if is_instance_valid(R.current) and R.current.has_method("figur_benutzt") \
-			and await R.current.call("figur_benutzt", self, item):
+	if (
+		is_instance_valid(R.current)
+		and R.current.has_method("figur_benutzt")
+		and await R.current.call("figur_benutzt", self, item)
+	):
 		I.active = null
 		return
 	if item.script_name == Spiel.PIXEL_FELD:
@@ -549,12 +625,13 @@ func _on_middle_click() -> void:
 
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
-	var e := Spiel.gegenstand_zeile(bauplan().get("gegenstand_auf", []),
-		Bauplan.gegenstand(item.script_name).get("id", ""))
+	var e := Spiel.gegenstand_zeile(
+		bauplan().get("gegenstand_auf", []), Bauplan.gegenstand(item.script_name).get("id", "")
+	)
 	if e.is_empty():
 		await Spiel.ersatz()
 	else:
-		await Spiel.max_geste("benutzen", true, e.zeile)   # Gegenstand auf etwas (Entscheidung 2)
+		await Spiel.max_geste("benutzen", true, e.zeile)  # Gegenstand auf etwas (Entscheidung 2)
 		await Spiel.sagen_eintrag(e)
 
 
@@ -564,8 +641,11 @@ func reden() -> void:
 	var d: PopochiuDialog = D.get_instance(script_name)
 	if not is_instance_valid(d):
 		return
-	if d is CQDialog and d.plauder_erschoepft() \
-			and Zustand.ansehen_zaehlen("Plauder/" + script_name) == 1:
+	if (
+		d is CQDialog
+		and d.plauder_erschoepft()
+		and Zustand.ansehen_zaehlen("Plauder/" + script_name) == 1
+	):
 		# Alle Plauderoptionen weg: Max sagt einmalig eine Zeile aus SYS_PLA_MAX_*.
 		var pla := Spiel.pool_zeile(Bauplan.plauder.get("MAX", []), "PLA_MAX")
 		if not pla.is_empty():
@@ -642,7 +722,7 @@ func geste_und_weg(anim: String) -> void:
 		await get_tree().create_timer(maxf(0.0, dauer - 0.02)).timeout
 	visible = false
 	Spiel.figur_hier(String(script_name), false)
-	visible = true   # aus dem Raum genommen; beim nächsten Auftritt wieder sichtbar
+	visible = true  # aus dem Raum genommen; beim nächsten Auftritt wieder sichtbar
 
 
 ## Eine Schleife (Melken, Fußbad, Werkbank) für eine feste Zeit, danach Ruhe (oder danach, wie oben).
@@ -693,8 +773,9 @@ func geste_ende() -> void:
 	_zur_ruhe()
 
 
-func _geste_spielen(anim: String, sekunden: float, warten: bool, danach: String,
-		ab_bild := -1, bis_bild := -1) -> void:
+func _geste_spielen(
+	anim: String, sekunden: float, warten: bool, danach: String, ab_bild := -1, bis_bild := -1
+) -> void:
 	_gang_tempo(1.0)
 	var neue_ruhe := not danach.is_empty() and danach != GESTE_HALTEN and hat_animation(danach)
 	if gesten_aus() or not is_inside_tree() or not _echte_grafik or not hat_animation(anim):
@@ -753,7 +834,7 @@ func _geste_abwarten(nr: int, dauer: float, danach: String, ap: AnimationPlayer)
 	if nr != _geste_nr:
 		return
 	if danach == GESTE_HALTEN:
-		ap.pause()   # letztes Bild bleibt, bis geste_ende() kommt
+		ap.pause()  # letztes Bild bleibt, bis geste_ende() kommt
 		geste_gehalten = true
 		return
 	geste_laeuft = false
@@ -870,7 +951,9 @@ func letztes_bild(anim: String) -> int:
 func bild_zeit(anim: String, nr: int) -> float:
 	if not hat_animation(anim):
 		return 0.0
-	return _bild_zeit((get_node("AnimationPlayer") as AnimationPlayer).get_animation(anim), nr, true)
+	return _bild_zeit(
+		(get_node("AnimationPlayer") as AnimationPlayer).get_animation(anim), nr, true
+	)
 
 
 ## Waagrechter Versatz im Bild (nach Blickrichtung), um den die Figur in Sheet-Bild b gegenüber
@@ -934,19 +1017,28 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var start := position
 	var spitze := minf(start.y, ziel.y) - bogen
 	var t := create_tween()
-	t.tween_callback(zeige.bind(1))      # ducken
+	t.tween_callback(zeige.bind(1))  # ducken
 	t.tween_interval(0.12)
-	t.tween_callback(zeige.bind(3))      # abstoßen
+	t.tween_callback(zeige.bind(3))  # abstoßen
 	t.tween_interval(0.08)
 	t.tween_callback(zeige.bind(4))
-	t.tween_method(func(k: float):
-		if k > 0.45 and sp.frame == von + 4:
-			zeige.call(5)
-		var x := lerpf(start.x, ziel.x, k)
-		var y := (1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0) + k * k * ziel.y
-		position = Vector2(x, y)
-		sync_buffered_position(), 0.0, 1.0, dauer)
-	t.tween_callback(zeige.bind(6))      # Landung
+	t.tween_method(
+		func(k: float):
+			if k > 0.45 and sp.frame == von + 4:
+				zeige.call(5)
+			var x := lerpf(start.x, ziel.x, k)
+			var y := (
+				(1 - k) * (1 - k) * start.y
+				+ 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0)
+				+ k * k * ziel.y
+			)
+			position = Vector2(x, y)
+			sync_buffered_position(),
+		0.0,
+		1.0,
+		dauer
+	)
+	t.tween_callback(zeige.bind(6))  # Landung
 	t.tween_interval(0.1)
 	t.tween_callback(zeige.bind(0))
 	t.tween_interval(0.06)

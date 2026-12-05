@@ -48,17 +48,37 @@ func _durchlauf() -> void:
 				ohne.append(zeile)
 	_pruefe(ohne.is_empty(), "Jede Zeile der Tabellen steht im Skript %s" % [ohne])
 	_pruefe(E.fuer_ereignis("benutzen", "terminal", "") == "terminal", "Objekt: Terminal piept")
-	_pruefe(E.fuer_ereignis("gegenstand", "laser", "gummihuhn") == "gummihuhn", "Gegenstand auf Objekt: das Huhn quietscht")
-	_pruefe(E.fuer_ereignis("gegenstand", "badewanne", "krone") == "", "Gegenstand ohne Eintrag: das Objekt allein spielt nichts")
-	_pruefe(E.fuer_ereignis("kombinieren", "kochloeffel", "portalgeraet") == "portalgeraet", "Kombinieren: Geräusch des Gegenstands")
+	_pruefe(
+		E.fuer_ereignis("gegenstand", "laser", "gummihuhn") == "gummihuhn",
+		"Gegenstand auf Objekt: das Huhn quietscht"
+	)
+	_pruefe(
+		E.fuer_ereignis("gegenstand", "badewanne", "krone") == "",
+		"Gegenstand ohne Eintrag: das Objekt allein spielt nichts"
+	)
+	_pruefe(
+		E.fuer_ereignis("kombinieren", "kochloeffel", "portalgeraet") == "portalgeraet",
+		"Kombinieren: Geräusch des Gegenstands"
+	)
 	_pruefe(E.fuer_ereignis("ansehen", "terminal", "") == "", "Ansehen spielt nichts")
-	_pruefe(E.schritt("wohnzimmer", false) == "schritt_teppich" and E.schritt("wohnzimmer", true) == "",
-		"Schritte: Max auf Teppich, Pixel dort ohne")
-	_pruefe(E.schritt("dachboden", true) == "pfoten_holz" and E.schritt("sphinx", false) == "sand_schritte"
-		and E.schritt("agora", false) == "schritt_stein", "Schritte: Pfoten auf Holz, Sand, Stein")
+	_pruefe(
+		E.schritt("wohnzimmer", false) == "schritt_teppich" and E.schritt("wohnzimmer", true) == "",
+		"Schritte: Max auf Teppich, Pixel dort ohne"
+	)
+	_pruefe(
+		(
+			E.schritt("dachboden", true) == "pfoten_holz"
+			and E.schritt("sphinx", false) == "sand_schritte"
+			and E.schritt("agora", false) == "schritt_stein"
+		),
+		"Schritte: Pfoten auf Holz, Sand, Stein"
+	)
 
 	# Prolog: Atmosphäre, Fernseher, Schritte
-	_pruefe(K.aktuelle_atmo == "uhr_ticken" and K.aktuelle_musik == "gegenwart", "Wohnzimmer: Uhr tickt unter dem Stück")
+	_pruefe(
+		K.aktuelle_atmo == "uhr_ticken" and K.aktuelle_musik == "gegenwart",
+		"Wohnzimmer: Uhr tickt unter dem Stück"
+	)
 	K.protokoll.clear()
 	await S.regel("benutzen", _hotspot("fernseher"))
 	_pruefe("geraeusch/fernseher_an" in K.protokoll, "Fernseher benutzen: fernseher_an")
@@ -68,7 +88,10 @@ func _durchlauf() -> void:
 	S._schritte(0.1)
 	c.player.is_moving = false
 	S._schritte(1.0)
-	_pruefe(K.protokoll.count("geraeusch/schritt_teppich") == 1, "Max läuft: ein Schritt je Takt, im Stehen keiner")
+	_pruefe(
+		K.protokoll.count("geraeusch/schritt_teppich") == 1,
+		"Max läuft: ein Schritt je Takt, im Stehen keiner"
+	)
 	await S.sagen("MAX", "P0_DACH_MAX_0280")
 	_pruefe(K.protokoll.back() == "geraeusch/dosenoeffner", "Zeile „Und … Zisch.“: Dosenöffner")
 	await S.wechsel_regel("pixel_nehmen")
@@ -77,36 +100,64 @@ func _durchlauf() -> void:
 	S.in_szene = 0
 	var gewechselt: bool = S.figur_wechseln()
 	S.in_szene = in_szene
-	_pruefe(not gewechselt and "geraeusch/fehler" in K.protokoll, "Wechsel im Prolog geht nicht: Fehler-Ton (in_szene %d, Schlange %s)" % [S.in_szene, root.get_node("E").playing_queue])
+	_pruefe(
+		not gewechselt and "geraeusch/fehler" in K.protokoll,
+		(
+			"Wechsel im Prolog geht nicht: Fehler-Ton (in_szene %d, Schlange %s)"
+			% [S.in_szene, root.get_node("E").playing_queue]
+		)
+	)
 
 	# Welt 1: Laute statt Stimme, Atmosphäre je Raum, Tupfer, gesungenes Stück
 	S.welt_beginnen("welt-1")
 	await _warte_auf_raum("dorfplatz")
 	await _warte_bis(func(): return not root.get_node("E").playing_queue and S.in_szene == 0, 20.0)
-	_pruefe(K.aktuelle_atmo == "w1_atmo", "Dorfplatz: Grundatmosphäre Welt 1 (%s)" % K.aktuelle_atmo)
+	_pruefe(
+		K.aktuelle_atmo == "w1_atmo", "Dorfplatz: Grundatmosphäre Welt 1 (%s)" % K.aktuelle_atmo
+	)
 	K.protokoll.clear()
 	await S.sagen("ZIE", "W1_SCHM_ZIE_0290")
 	await S.sagen("XXL", "W1_DORF_XXL_0940")
-	_pruefe(K.protokoll == ["geraeusch/ziege", "geraeusch/ziege"], "Ziegen meckern als Geräusch %s" % [K.protokoll])
-	_pruefe(E.LAUT_TONHOEHE.get("XXL", 1.0) < 1.0 and E.hat_laut("XXL") and not E.hat_laut("MAX"), "XXL-Ziege tiefer; Max hat keinen Laut")
+	_pruefe(
+		K.protokoll == ["geraeusch/ziege", "geraeusch/ziege"],
+		"Ziegen meckern als Geräusch %s" % [K.protokoll]
+	)
+	_pruefe(
+		E.LAUT_TONHOEHE.get("XXL", 1.0) < 1.0 and E.hat_laut("XXL") and not E.hat_laut("MAX"),
+		"XXL-Ziege tiefer; Max hat keinen Laut"
+	)
 	K.protokoll.clear()
 	await S.sagen("MIN", "W1_TAV_MIN_0910")
 	await S.sagen("MIN", "W1_TAV_MIN_0960")
 	await S.sagen("MAX", "W1_SCHM_MAX_0110")
-	_pruefe(K.protokoll == ["geraeusch/pixel_fauchen", "geraeusch/pixel_schnurren", "geraeusch/amboss"],
-		"Minka faucht und schnurrt, der Amboss klingt %s" % [K.protokoll])
+	_pruefe(
+		K.protokoll == ["geraeusch/pixel_fauchen", "geraeusch/pixel_schnurren", "geraeusch/amboss"],
+		"Minka faucht und schnurrt, der Amboss klingt %s" % [K.protokoll]
+	)
 	await _geh("taverne")
 	_pruefe(K.aktuelle_atmo == "taverne_stimmen", "Taverne: eigene Atmosphäre")
 	await _geh("schmiede")
-	_pruefe(K.aktuelle_atmo == "" and "atmo/keine" in K.protokoll, "Schmiede: keine Atmosphäre, nur Musik")
+	_pruefe(
+		K.aktuelle_atmo == "" and "atmo/keine" in K.protokoll,
+		"Schmiede: keine Atmosphäre, nur Musik"
+	)
 	await _geh("wasserschloss")
-	_pruefe(K.aktuelle_atmo == "w1_atmo" and K.aktueller_tupfer == "frosch", "Wasserschloss: Grundatmosphäre mit Frosch")
+	_pruefe(
+		K.aktuelle_atmo == "w1_atmo" and K.aktueller_tupfer == "frosch",
+		"Wasserschloss: Grundatmosphäre mit Frosch"
+	)
 	K.protokoll.clear()
 	K._tupfer_in = 0.0
 	K._process(0.1)
-	_pruefe(K.protokoll == ["geraeusch/frosch"] and K._tupfer_in >= K.TUPFER_ABSTAND[0], "Tupfer: der Frosch quakt, der nächste kommt später")
+	_pruefe(
+		K.protokoll == ["geraeusch/frosch"] and K._tupfer_in >= K.TUPFER_ABSTAND[0],
+		"Tupfer: der Frosch quakt, der nächste kommt später"
+	)
 	await _geh("bergwerk")
-	_pruefe(K.aktuelle_musik == "w1_bergwerk" and K.aktueller_tupfer == "", "Bergwerk: Raum-Stück, kein Tupfer mehr")
+	_pruefe(
+		K.aktuelle_musik == "w1_bergwerk" and K.aktueller_tupfer == "",
+		"Bergwerk: Raum-Stück, kein Tupfer mehr"
+	)
 	await S.sagen("GO1", "W1_BERG_GO1_0620")
 	_pruefe(K.aktuelle_musik == "lied_goblin", "Arbeitslied setzt mit seiner Zeile ein")
 	await S.sagen("MAX", "W1_BERG_MAX_0640")
@@ -115,12 +166,18 @@ func _durchlauf() -> void:
 	# Welt 4: Jingle aus der Tabelle, Gegenstand, kein Stück
 	K.protokoll.clear()
 	await S.sagen("MAX", "W4_SIT_MAX_0030")
-	_pruefe(K.protokoll == ["jingle/lachkonserve"], "„Jemand lacht“: Lachkonserve als Jingle %s" % [K.protokoll])
+	_pruefe(
+		K.protokoll == ["jingle/lachkonserve"],
+		"„Jemand lacht“: Lachkonserve als Jingle %s" % [K.protokoll]
+	)
 	K.einsatz(E.fuer_ereignis("benutzen_inventar", "taste_rueckspulen", ""))
 	_pruefe(K.protokoll.back() == "geraeusch/rueckspulen", "Taste Zurückspulen")
 	K.musik("titel")
 	K.musik_aus()
-	_pruefe(K.aktuelle_musik == "" and K.protokoll.back() == "musik/stille", "Kein Stück: Musik blendet aus")
+	_pruefe(
+		K.aktuelle_musik == "" and K.protokoll.back() == "musik/stille",
+		"Kein Stück: Musik blendet aus"
+	)
 	K.atmo("")
 	_pruefe(K.aktuelle_atmo == "", "Atmosphäre aus")
 	Z.abschnitt = "welt-3"
@@ -136,7 +193,9 @@ func _durchlauf() -> void:
 func _geh(rid: String) -> void:
 	var sn: String = root.get_node("Bauplan").raum_script_name(rid)
 	await _spiel().raum_wechseln_und_warten(sn)
-	await _warte_bis(func(): return not root.get_node("E").playing_queue and _spiel().in_szene == 0, 20.0)
+	await _warte_bis(
+		func(): return not root.get_node("E").playing_queue and _spiel().in_szene == 0, 20.0
+	)
 
 
 func _pruefe(bedingung: bool, text: String) -> void:
@@ -158,9 +217,17 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 
 
 func _warte_auf_raum(rid: String) -> void:
-	var ok := await _warte_bis(func():
-		var r = root.get_node("R").current
-		return root.get_node("E").in_room and is_instance_valid(r) and r.has_method("raum_id") and r.raum_id() == rid, 20.0)
+	var ok := await _warte_bis(
+		func():
+			var r = root.get_node("R").current
+			return (
+				root.get_node("E").in_room
+				and is_instance_valid(r)
+				and r.has_method("raum_id")
+				and r.raum_id() == rid
+			),
+		20.0
+	)
 	_pruefe(ok, "Raum %s erreicht" % rid)
 
 

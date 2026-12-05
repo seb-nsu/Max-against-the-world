@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_zauberwald_state.gd')
+const Data := preload("room_zauberwald_state.gd")
 
 var state: Data = load("res://game/rooms/zauberwald/room_zauberwald.tres")
-
 
 var _erster_besuch := false
 
@@ -21,11 +20,16 @@ func _erste_szene() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("ROT", "W1_WALD_ROT_0740"),
-		Spiel.z("MAX", "W1_WALD_MAX_0750"),
-		Spiel.z("ROT", "W1_WALD_ROT_0760"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("ROT", "W1_WALD_ROT_0740"),
+				Spiel.z("MAX", "W1_WALD_MAX_0750"),
+				Spiel.z("ROT", "W1_WALD_ROT_0760"),
+			]
+		)
+	)
 
 
 ## Waldemars Nummer (WALD 0460–0590), wenn er nach Option 0290 im Wald wartet.
@@ -40,26 +44,31 @@ func _nach_laden() -> void:
 
 
 func r7_szene() -> void:
-	Spiel.figur_hier("Waldemar", true, Vector2(856, 300))   # nicht vor dem Kürbisturm (R5-W1-17)
-	await Spiel.szene([
-		_zur_buehne,
-		Spiel.z("WAL", "W1_WALD_WAL_0460"),
-		Spiel.z("MAX", "W1_WALD_MAX_0470"),
-		Spiel.z("WAL", "W1_WALD_WAL_0480"),
-		Spiel.z("WAL", "W1_WALD_WAL_0490"),
-		Spiel.z("WAL", "W1_WALD_WAL_0500"),
-		_rosen_gehen_auf,
-		Spiel.z("NAR", "W1_WALD_NAR_0510"),
-		Spiel.z("MAX", "W1_WALD_MAX_0520"),
-		Zustand.loese.bind("R7"),
-		Spiel.z("MAX", "W1_WALD_MAX_0530"),
-		Spiel.z("PIX", "W1_WALD_PIX_0540"),
-		Spiel.z("WAL", "W1_WALD_WAL_0550"),
-		Spiel.z("MAX", "W1_WALD_MAX_0560"),
-		Spiel.z("MAX", "W1_WALD_MAX_0570"),
-		Spiel.z("WAL", "W1_WALD_WAL_0580"),
-		Spiel.z("PIX", "W1_WALD_PIX_0590"),
-	])
+	Spiel.figur_hier("Waldemar", true, Vector2(856, 300))  # nicht vor dem Kürbisturm (R5-W1-17)
+	await (
+		Spiel
+		. szene(
+			[
+				_zur_buehne,
+				Spiel.z("WAL", "W1_WALD_WAL_0460"),
+				Spiel.z("MAX", "W1_WALD_MAX_0470"),
+				Spiel.z("WAL", "W1_WALD_WAL_0480"),
+				Spiel.z("WAL", "W1_WALD_WAL_0490"),
+				Spiel.z("WAL", "W1_WALD_WAL_0500"),
+				_rosen_gehen_auf,
+				Spiel.z("NAR", "W1_WALD_NAR_0510"),
+				Spiel.z("MAX", "W1_WALD_MAX_0520"),
+				Zustand.loese.bind("R7"),
+				Spiel.z("MAX", "W1_WALD_MAX_0530"),
+				Spiel.z("PIX", "W1_WALD_PIX_0540"),
+				Spiel.z("WAL", "W1_WALD_WAL_0550"),
+				Spiel.z("MAX", "W1_WALD_MAX_0560"),
+				Spiel.z("MAX", "W1_WALD_MAX_0570"),
+				Spiel.z("WAL", "W1_WALD_WAL_0580"),
+				Spiel.z("PIX", "W1_WALD_PIX_0590"),
+			]
+		)
+	)
 	Zustand.loese("R7")
 	Spiel.figur_hier("Waldemar", false)
 	if _toadi_als_zuschauer:
@@ -90,4 +99,6 @@ func _zur_buehne() -> void:
 ## Bildfolge über dem Busch niesrosen_zu; danach zeigt R7 den offenen Busch). Läuft neben der
 ## Erzählzeile 0510 her.
 func _rosen_gehen_auf() -> void:
-	CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_niesrosen.png", 6, Vector2(714, 256), 4.0, 50, 0.6)
+	CQEffekte.bildfolge(
+		self, "res://grafik/ambiente/effekt_niesrosen.png", 6, Vector2(714, 256), 4.0, 50, 0.6
+	)

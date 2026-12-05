@@ -57,7 +57,10 @@ static func heimat(sn: String) -> Array:
 
 static func figuren_anwenden(raum: PopochiuRoom) -> void:
 	# GD-W1-11: Die Pfote zählt ab der ersten Ziege nicht mehr „null“ (auch für alte Spielstände)
-	if (Zustand.ist("W1_ZIEGE_FOLGT") or Zustand.ist("W1_XXL_GELIEFERT")) and not Zustand.ist("W1_ERSTE_ZIEGE"):
+	if (
+		(Zustand.ist("W1_ZIEGE_FOLGT") or Zustand.ist("W1_XXL_GELIEFERT"))
+		and not Zustand.ist("W1_ERSTE_ZIEGE")
+	):
 		Zustand.setze("W1_ERSTE_ZIEGE")
 	var i := 0
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
@@ -78,13 +81,21 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 			i += 1
 	# R5-W1-12 (Sebastian, 03.12.2026): Nach R9 hält Toadi auf dem Dorfplatz die Stellung, im
 	# Klassenzimmer steht er dann nicht mehr (keine vierte Figur hinter Max)
-	if Zustand.geloest("R9") and raum.script_name == "Klassenzimmer" and raum.has_character("Toadi"):
+	if (
+		Zustand.geloest("R9")
+		and raum.script_name == "Klassenzimmer"
+		and raum.has_character("Toadi")
+	):
 		Spiel.figur_hier("Toadi", false)
 	if is_instance_valid(C.Pixel):
 		# Pixel im Ziegenfell: eigenes Bild, wenn es eins gibt (grafik/figuren/pixel_ziege.png), sonst Fellfarbe
 		var fell := Zustand.ist("W1_PIXEL_IM_FELL")
 		var soll := "pixel_ziege" if fell else ""
-		if C.Pixel.has_method("grafik_laden") and C.Pixel.grafik_variante != soll and (soll.is_empty() or ResourceLoader.exists("res://grafik/figuren/pixel_ziege.png")):
+		if (
+			C.Pixel.has_method("grafik_laden")
+			and C.Pixel.grafik_variante != soll
+			and (soll.is_empty() or ResourceLoader.exists("res://grafik/figuren/pixel_ziege.png"))
+		):
 			C.Pixel.grafik_laden(soll)
 		var eigenes_bild: bool = C.Pixel.grafik_variante == "pixel_ziege"
 		C.Pixel.modulate = FELL_FARBE if fell and not eigenes_bild else Color.WHITE
@@ -161,9 +172,13 @@ func _bedingung_text(text: String) -> Variant:
 
 
 ## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer (R5-W1-02, Sebastian 03.12.2026)
-const WEGWEISER := [["start", "taverne", "W1_HINT_PIX_0020"], ["R4", "zauberwald", "W1_HINT_PIX_0030"],
-	["R8", "luftschloss", "W1_HINT_PIX_0040"], ["R9", "bergwerk", "W1_HINT_PIX_0050"],
-	["R10", "turmkeller", "W1_HINT_PIX_0060"]]
+const WEGWEISER := [
+	["start", "taverne", "W1_HINT_PIX_0020"],
+	["R4", "zauberwald", "W1_HINT_PIX_0030"],
+	["R8", "luftschloss", "W1_HINT_PIX_0040"],
+	["R9", "bergwerk", "W1_HINT_PIX_0050"],
+	["R10", "turmkeller", "W1_HINT_PIX_0060"]
+]
 
 
 ## „Nichts offen“, weil der nächste Schritt in einem noch nie betretenen Raum liegt: ein Satz, der den

@@ -56,12 +56,14 @@ func _raum(ab: String, r: Dictionary) -> void:
 	if not await _warte_bis(func(): return _raum_id() == r.id and root.get_node("E").in_room, 20.0):
 		print("  %s: nicht erreicht" % r.id)
 		return
-	await _warte_bis(func(): return spiel.in_szene == 0 and not root.get_node("E").playing_queue, 20.0)
+	await _warte_bis(
+		func(): return spiel.in_szene == 0 and not root.get_node("E").playing_queue, 20.0
+	)
 	await create_timer(0.4).timeout
 	spiel.testmodus = false
 	var raum = root.get_node("R").current
 	raum._zustand_anwenden()
-	var zellen: Array = []   # [Titel, [Bilder]]
+	var zellen: Array = []  # [Titel, [Bilder]]
 	for c in raum.get_characters():
 		if not c.has_method("geste") or not c.visible:
 			continue
@@ -69,7 +71,7 @@ func _raum(ab: String, r: Dictionary) -> void:
 		if c.objekt_id() in ["max", "pixel"] and not r.id in ["dorfplatz", "nil_delta"]:
 			continue
 		for g in _gesten(c, r.id):
-			zellen.append([ "%s %s" % [c.objekt_id(), g], await _ansehen(c, g)])
+			zellen.append(["%s %s" % [c.objekt_id(), g], await _ansehen(c, g)])
 	spiel.testmodus = true
 	if zellen.is_empty():
 		return
@@ -91,7 +93,7 @@ func _gesten(c, raum: String) -> Array[String]:
 		out.append(ruhe)
 	var w: Dictionary = GE.warten_fuer(c.objekt_id(), raum)
 	for g in w.get("gesten", []):
-		for schritt in (g if g is Array else [g]):
+		for schritt in g if g is Array else [g]:
 			var n: String = schritt[0] if schritt is Array else schritt
 			if not n in out:
 				out.append(n)

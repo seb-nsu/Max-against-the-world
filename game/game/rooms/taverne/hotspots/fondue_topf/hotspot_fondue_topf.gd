@@ -12,7 +12,12 @@ func _on_click() -> void:
 		await Spiel.sagen("MIN", "W1_TAV_MIN_0910")
 		await Spiel.sagen("MAX", "W1_TAV_MAX_0920")
 		return
-	if Zustand.geloest("R1a") and Zustand.geloest("R1b") and not Zustand.geloest("R1") and not Spiel.ist_pixel():
+	if (
+		Zustand.geloest("R1a")
+		and Zustand.geloest("R1b")
+		and not Zustand.geloest("R1")
+		and not Spiel.ist_pixel()
+	):
 		# GD-W1-09: Der Weg ist frei, aber den Ring muss Gollo selbst hineinwerfen
 		await Spiel.hingehen(self)
 		await Spiel.sagen("MAX", "W1_TAV_MAX_0925")

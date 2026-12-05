@@ -18,9 +18,9 @@ const UNTEN := 140.0
 
 var _fenster: Panel
 var _namen: Array = []
-var _stapel: Array[Button] = []     # oben, Index = Panel (Ausgangsreihenfolge)
-var _plaetze: Array[Button] = []    # unten, Index = Platz
-var _gelegt: Array = []             # Panel-Indizes in der gelegten Folge
+var _stapel: Array[Button] = []  # oben, Index = Panel (Ausgangsreihenfolge)
+var _plaetze: Array[Button] = []  # unten, Index = Platz
+var _gelegt: Array = []  # Panel-Indizes in der gelegten Folge
 
 
 ## namen: die Panels in richtiger Reihenfolge (ihre Bilder stehen so im Streifen).
@@ -63,7 +63,9 @@ func reihe() -> Array:
 		var rest: Array = range(_namen.size())
 		var folge := []
 		while not rest.is_empty():
-			var w := await Spiel.auswahl(rest.map(func(i): return "UI_OBJ_" + str(_namen[i]).to_upper()))
+			var w := await Spiel.auswahl(
+				rest.map(func(i): return "UI_OBJ_" + str(_namen[i]).to_upper())
+			)
 			if w < 0:
 				return []
 			folge.append(rest[w])

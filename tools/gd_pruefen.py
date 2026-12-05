@@ -99,7 +99,7 @@ def main() -> int:
           f"davon neu gegenüber der Grundlinie: {sum(jetzt[k] - alt.get(k, 0) for k in neu_schluessel)}; "
           f"nicht lesbar: {len(unlesbar)}")
     print(f"gdformat --check: {umformat} Dateien würden umformatiert (nur Bericht, nichts geändert)")
-    if "--streng" in sys.argv and (neue or neu_unlesbar):
+    if "--streng" in sys.argv and (neue or neu_unlesbar or umformat):
         return 1
     return 0
 

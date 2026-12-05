@@ -57,8 +57,11 @@ func on_right_click() -> void:
 
 
 func on_item_used(item: PopochiuInventoryItem) -> void:
-	Telemetrie.aktion_beginnen(bauplan().get("id", script_name.to_snake_case()), "gegenstand",
-		Telemetrie.gegenstand_id(item))
+	Telemetrie.aktion_beginnen(
+		bauplan().get("id", script_name.to_snake_case()),
+		"gegenstand",
+		Telemetrie.gegenstand_id(item)
+	)
 	await super(item)
 	Telemetrie.aktion_beenden()
 
@@ -99,8 +102,9 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 		return
 	if item.has_method("_kombinieren") and await item._kombinieren(self):
 		return
-	var e := Spiel.gegenstand_zeile(bauplan().get("kombinieren", []),
-		Bauplan.gegenstand(item.script_name).get("id", ""))
+	var e := Spiel.gegenstand_zeile(
+		bauplan().get("kombinieren", []), Bauplan.gegenstand(item.script_name).get("id", "")
+	)
 	if not e.is_empty() and e.get("zustand", zustand()) == zustand():
 		await Spiel.sagen_eintrag(e)
 		return

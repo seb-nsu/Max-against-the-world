@@ -8,8 +8,15 @@ extends SceneTree
 ## Ausgabe: AUSGABE/<kürzel>_<geste>_000.png …
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
-const SAVANNE := [["LOE", "schnauben"], ["LOE", "augen_rollen"], ["HYA", "lachen"], ["FLA", "tuscheln"],
-		["GEI", "eincremen"], ["NAS", "schnarchen"], ["LOE", "sprung_krone"]]
+const SAVANNE := [
+	["LOE", "schnauben"],
+	["LOE", "augen_rollen"],
+	["HYA", "lachen"],
+	["FLA", "tuscheln"],
+	["GEI", "eincremen"],
+	["NAS", "schnarchen"],
+	["LOE", "sprung_krone"]
+]
 const KELLER := [["GST", "erschrecken"], ["GST", "fliehen"], ["GST", "flucht"]]
 const FRIEDHOF := [["ZOM", "ins_grab"], ["ZOM", "aufstehen"]]
 var aus := ""
@@ -36,17 +43,19 @@ func _lauf() -> void:
 	for raum in ["savanne", "spukhaus_keller", "friedhof"]:
 		S.testmodus = true
 		await _gehe(raum)
-		S.testmodus = false   # sonst überspringt geste() die Animation
+		S.testmodus = false  # sonst überspringt geste() die Animation
 		for g in {"savanne": SAVANNE, "spukhaus_keller": KELLER, "friedhof": FRIEDHOF}[raum]:
 			var f = S.figur(g[0])
 			if f == null or not f.hat_animation(g[1]):
 				print("FEHLT ", g)
 				continue
-			root.get_node("C").player.position = Vector2(clampf(f.position.x + 90.0, 60.0, 1220.0), 340.0)
+			root.get_node("C").player.position = Vector2(
+				clampf(f.position.x + 90.0, 60.0, 1220.0), 340.0
+			)
 			for i in 20:
 				await process_frame
 			_aufnehmen("%s_%s" % [g[0].to_lower(), g[1]], 12.0)
-			if g[1] == "flucht":   # Wegschweben wie in welt_4.gd (_geist_flucht)
+			if g[1] == "flucht":  # Wegschweben wie in welt_4.gd (_geist_flucht)
 				await S.regeln()._geist_flucht()
 			else:
 				await f.geste(g[1])

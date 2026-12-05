@@ -84,8 +84,12 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton \
-			or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+	if (
+		event is InputEventMouseButton
+		or event is InputEventKey
+		or event is InputEventJoypadButton
+		or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5)
+	):
 		_ruhe = 0.0
 	# Esc überspringt sofort: die stehende Sprechblase schließen, statt auf den nächsten Klick zu
 	# warten (R5-P-15). Popochiu setzt cutscene_skipped und blendet über; die Zeile hielt bisher an.
@@ -126,8 +130,14 @@ func _eigene_figur_durchlassen() -> void:
 func _process(delta: float) -> void:
 	_eigene_figur_durchlassen()
 	_schritte(delta)
-	if testmodus or not E.in_room or E.playing_queue or in_szene > 0 \
-			or is_instance_valid(D.current_dialog) or zuruf_laeuft:
+	if (
+		testmodus
+		or not E.in_room
+		or E.playing_queue
+		or in_szene > 0
+		or is_instance_valid(D.current_dialog)
+		or zuruf_laeuft
+	):
 		_ruhe = 0.0
 		return
 	_ruhe += delta
@@ -138,23 +148,32 @@ func _process(delta: float) -> void:
 
 ## Schritte der aktiven Figur, solange sie läuft (CQKlangEinsatz.SCHRITT_MAX, SCHRITT_PIXEL).
 func _schritte(delta: float) -> void:
-	if not is_instance_valid(C.player) or not C.player.is_inside_tree() or not C.player.is_moving \
-			or not is_instance_valid(R.current):
+	if (
+		not is_instance_valid(C.player)
+		or not C.player.is_inside_tree()
+		or not C.player.is_moving
+		or not is_instance_valid(R.current)
+	):
 		_schritt_in = 0.0
 		return
 	_schritt_in -= delta
 	if _schritt_in > 0.0:
 		return
-	_schritt_in = CQKlangEinsatz.SCHRITT_TAKT_PIXEL if ist_pixel() else CQKlangEinsatz.SCHRITT_TAKT_MAX
-	Klang.einsatz(CQKlangEinsatz.schritt(R.current.raum_id() if R.current.has_method("raum_id") else "", ist_pixel()))
+	_schritt_in = (
+		CQKlangEinsatz.SCHRITT_TAKT_PIXEL if ist_pixel() else CQKlangEinsatz.SCHRITT_TAKT_MAX
+	)
+	Klang.einsatz(
+		CQKlangEinsatz.schritt(
+			R.current.raum_id() if R.current.has_method("raum_id") else "", ist_pixel()
+		)
+	)
 
 
 #region Pause und Hauptmenü ########################################################################
 ## Pausemenü nur im Raum und wenn nichts läuft: In Zwischensequenzen, Gesprächen und
 ## Überlagerungen bleibt Esc beim Überspringen und Schließen (05-spielsysteme.md, Bildschirme).
 func pause_moeglich() -> bool:
-	return not is_instance_valid(_pause) and not get_tree().paused \
-		and not Spielstand.beschaeftigt()
+	return not is_instance_valid(_pause) and not get_tree().paused and not Spielstand.beschaeftigt()
 
 
 func pause_oeffnen() -> void:
@@ -228,6 +247,7 @@ static func neustart_argumente() -> PackedStringArray:
 
 #endregion
 
+
 #region Sprechen ###################################################################################
 func figur(kuerzel: String) -> PopochiuCharacter:
 	var sn: String = KUERZEL.get(kuerzel, Bauplan.figur_zu_kuerzel(kuerzel))
@@ -263,7 +283,7 @@ func blasen(zeile: String) -> Array[String]:
 func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	if tr(zeile) == zeile and not freier_text:
 		push_error("Zeile %s fehlt in texte.csv" % zeile)
-	G.show_hover_text("")   # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
+	G.show_hover_text("")  # Zeigertext („Benutze … mit …“) weg, sobald jemand spricht (R5-P-29)
 	Klang.zeilen_klang(kuerzel, zeile)
 	CQEffekte.zeilen_wackeln(zeile)
 	CQEffekte.zeilen_bild(zeile)
@@ -333,8 +353,12 @@ var _kamera_geliehen := false
 
 
 func _sprecher_zeigen(c: Node2D) -> void:
-	if not is_instance_valid(E.camera) or not is_instance_valid(R.current) or not c.is_inside_tree() \
-			or not c.visible:
+	if (
+		not is_instance_valid(E.camera)
+		or not is_instance_valid(R.current)
+		or not c.is_inside_tree()
+		or not c.visible
+	):
 		return
 	var breite := float(R.current.width)
 	if breite <= 640.0:
@@ -359,7 +383,9 @@ func kamera_zu(x: float, ab_abstand := 0.0) -> void:
 		E.camera.position.x = ziel
 		return
 	var t := create_tween()
-	t.tween_property(E.camera, "position:x", ziel, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(E.camera, "position:x", ziel, 0.6).set_trans(Tween.TRANS_SINE).set_ease(
+		Tween.EASE_IN_OUT
+	)
 	await t.finished
 
 
@@ -369,8 +395,12 @@ func kamera_zurueck() -> void:
 	_kamera_geliehen = false
 	if is_instance_valid(C.player) and is_instance_valid(E.camera) and not E.cutscene_skipped:
 		var t := create_tween()
-		t.tween_property(E.camera, "position", C.player.get_buffered_position(), 0.5) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		(
+			t
+			. tween_property(E.camera, "position", C.player.get_buffered_position(), 0.5)
+			. set_trans(Tween.TRANS_SINE)
+			. set_ease(Tween.EASE_IN_OUT)
+		)
 		await t.finished
 	C.camera_owner = C.player
 
@@ -404,7 +434,7 @@ func _erzaehlen(text: String) -> void:
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
 	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
-	while rest > 0.0 and not E.cutscene_skipped:   # Esc bricht ab (R5-P-15)
+	while rest > 0.0 and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
 		await get_tree().process_frame
 		rest -= get_process_delta_time()
 	if is_instance_valid(l):
@@ -435,7 +465,9 @@ func blasen_text(zeile: String, blase: String) -> String:
 
 ## Sprechende Objekte ohne Figur (welt-1.yaml: Figuren mit groesse_px 0) → Objekt-ID im Raum.
 ## Die Sprechblase kommt vom Objekt (G16), nicht als Systemtext.
-const OBJEKTSTIMMEN := {"BRU": "brunnen", "GRA": "grammophon", "TUE": "geheimtuer", "SPI": "spiegel"}
+const OBJEKTSTIMMEN := {
+	"BRU": "brunnen", "GRA": "grammophon", "TUE": "geheimtuer", "SPI": "spiegel"
+}
 ## Figuren, die nicht im Raum stehen, aber durch einen Lautsprecher dort sprechen (Welt 3, Labor)
 ## (Pixel im Büroturm: über das Terminal, W3-B45)
 const LAUTSPRECHER_STIMMEN := {"MUT": ["lautsprecher"], "PIX": ["lautsprecher", "terminal"]}
@@ -464,13 +496,18 @@ func _objekt_im_raum(oid: String) -> PopochiuClickable:
 ## Eine Sprechblase über dem Objekt: eine unsichtbare, nicht klickbare Stimme (Popochius
 ## Vorlagen-Figur) steht für die Dauer der Blase an der Oberkante des Objekts und „spricht“
 ## über Popochius Signal (Farbe, Position und Verlauf wie bei Figuren).
-func _objekt_sagt(kuerzel: String, quelle: PopochiuClickable, text: String, figur_selbst: PopochiuCharacter = null) -> void:
+func _objekt_sagt(
+	kuerzel: String, quelle: PopochiuClickable, text: String, figur_selbst: PopochiuCharacter = null
+) -> void:
 	if E.cutscene_skipped:
 		await get_tree().process_frame
 		return
 	var stimme: PopochiuCharacter = _objektstimmen.get(kuerzel)
 	if not is_instance_valid(stimme):
-		stimme = load("res://addons/popochiu/engine/objects/character/popochiu_character.tscn").instantiate()
+		stimme = (
+			load("res://addons/popochiu/engine/objects/character/popochiu_character.tscn")
+			. instantiate()
+		)
 		stimme.script_name = "Objektstimme" + kuerzel.capitalize()
 		stimme.description = quelle.description
 		stimme.clickable = false
@@ -537,7 +574,7 @@ func szene(schritte: Array) -> void:
 	in_szene += 1
 	if in_szene == 1:
 		_szene_erste_zeile = true
-	G.show_hover_text("")   # R5-P-29
+	G.show_hover_text("")  # R5-P-29
 	if testmodus:
 		for s in schritte:
 			await s.call()
@@ -601,7 +638,9 @@ func _ueberspringen_zeigen(an: bool) -> void:
 		_ueberspringen_knopf.text = "»»"
 		_ueberspringen_knopf.focus_mode = Control.FOCUS_NONE
 		_ueberspringen_knopf.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		_ueberspringen_knopf.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
+		_ueberspringen_knopf.set_anchors_and_offsets_preset(
+			Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6
+		)
 		_ueberspringen_knopf.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		_ueberspringen_knopf.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		_ueberspringen_knopf.pressed.connect(szene_ueberspringen)
@@ -633,7 +672,11 @@ func gesten_loesen() -> void:
 
 ## Max zeigt auf das erste dieser Objekte, das im Raum zu sehen ist (Hinweise der Pfote).
 func max_zeigt_auf(objekt_ids: Array) -> void:
-	var m := C.get_character("Max") if is_instance_valid(R.current) and R.current.has_character("Max") else null
+	var m := (
+		C.get_character("Max")
+		if is_instance_valid(R.current) and R.current.has_character("Max")
+		else null
+	)
 	if not m is CQFigur or CQFigur.gesten_aus() or m.is_moving or m.geste_laeuft:
 		return
 	for oid in objekt_ids:
@@ -652,7 +695,11 @@ func ruhe_zeit() -> float:
 ## Geste der aktiven Figur, wenn Max spielt (aufheben, benutzen …). Hat die Zeile, die gleich
 ## kommt, schon eine eigene Geste in CQGestenEinsatz.ZEILE, bleibt es bei der.
 func max_geste(anim: String, warten := true, zeile := "") -> void:
-	if ist_pixel() or not C.player is CQFigur or (not zeile.is_empty() and CQGestenEinsatz.hat_zeile(zeile)):
+	if (
+		ist_pixel()
+		or not C.player is CQFigur
+		or (not zeile.is_empty() and CQGestenEinsatz.hat_zeile(zeile))
+	):
 		return
 	if warten:
 		await C.player.geste(anim)
@@ -743,6 +790,7 @@ func regel_wert(art: String, obj: Variant = null, item: Variant = null) -> Varia
 
 #endregion
 
+
 #region Standardverhalten ##########################################################################
 ## Bedingungen aus dem Bauplan: [{art: "nach"/"vor", raetsel: "P1"}], [{art: "hat"/"hat_nicht",
 ## gegenstand: "goldmuenze"}] (Max' Inventar). „nach_zeile“ prüft das Gespräch selbst (CQDialog).
@@ -769,7 +817,11 @@ func eintrag_passt(e: Dictionary, zustand := "") -> bool:
 		return false
 	if not zusatz_ok(e.get("bedingung_text", "")):
 		return false
-	if e.has("raum") and is_instance_valid(R.current) and e.raum != Bauplan.raum(R.current.script_name).get("id", ""):
+	if (
+		e.has("raum")
+		and is_instance_valid(R.current)
+		and e.raum != Bauplan.raum(R.current.script_name).get("id", "")
+	):
 		return false
 	if e.has("zustand") and e.zustand != zustand:
 		return false
@@ -798,7 +850,10 @@ func zusatz_ok(text: String) -> bool:
 ## „Pixel schnuppert“), sonst die von Max. Leeres Dictionary, wenn keine passt.
 func ansehen_waehlen(eintraege: Array, mal: int, zustand := "") -> Dictionary:
 	var pixel := ist_pixel()
-	if pixel and not eintraege.any(func(e): return e.get("figur") == "PIX" and eintrag_passt(e, zustand)):
+	if (
+		pixel
+		and not eintraege.any(func(e): return e.get("figur") == "PIX" and eintrag_passt(e, zustand))
+	):
 		pixel = false  # keine eigene Zeile für Pixel: Max kommentiert
 	var beste := {}
 	for e in eintraege:
@@ -824,7 +879,9 @@ func ansehen(eintraege: Array, schluessel: String, zustand := "") -> String:
 		return ""
 	# Die erste Zeile gehört zum Schlüssel: Wechselt sie mit dem Spielstand („nach P1“), zählt
 	# das als neues Ansehen.
-	var n := Zustand.ansehen_zaehlen("%s|%s|%s|%s" % [schluessel, zustand, erste.zeile, kuerzel_von(C.player)])
+	var n := Zustand.ansehen_zaehlen(
+		"%s|%s|%s|%s" % [schluessel, zustand, erste.zeile, kuerzel_von(C.player)]
+	)
 	var zweite := ansehen_waehlen(eintraege, 2, zustand)
 	var hat_zweite: bool = not zweite.is_empty() and zweite.zeile != erste.zeile
 	if n == 1:
@@ -958,7 +1015,11 @@ func hingehen(ziel: PopochiuClickable) -> void:
 	await C.player.walk_to(punkt)
 	if hingehen_ziel == ziel:
 		hingehen_ziel = null
-	if ziel is PopochiuCharacter and is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
+	if (
+		ziel is PopochiuCharacter
+		and is_instance_valid(C.player)
+		and C.player.has_method("schauen_zu")
+	):
 		C.player.schauen_zu(ziel.global_position.x)
 
 
@@ -1015,8 +1076,13 @@ func hinpunkt(ziel: PopochiuClickable, von: Vector2) -> Vector2:
 func mitlaeufer() -> Array:
 	if not is_instance_valid(R.current):
 		return []
-	return R.current.get_characters().filter(func(c): return c.script_name in ["Max", "Pixel"] \
-		or (c.has_method("bauplan") and c.bauplan().get("tier", false)))
+	return R.current.get_characters().filter(
+		func(c):
+			return (
+				c.script_name in ["Max", "Pixel"]
+				or (c.has_method("bauplan") and c.bauplan().get("tier", false))
+			)
+	)
 
 
 ## Steht an „p“ schon eine Figur (außer den genannten)? Gilt als belegt, wenn die Füße weniger als
@@ -1087,13 +1153,22 @@ func _aufheben_geste(prop: PopochiuProp, daten: Dictionary) -> void:
 	var e: Array = CQGestenEinsatz.zeilen_eintrag(zeile) if not zeile.is_empty() else []
 	if e.size() >= 2 and String(e[1]) in ["aufheben", "benutzen"]:
 		if m.hat_animation(String(e[1])):
-			var halb: float = (m.get_node("AnimationPlayer") as AnimationPlayer).get_animation(String(e[1])).length * 0.5
-			get_tree().create_timer(halb + 0.05).timeout.connect(func():
-				if is_instance_valid(prop):
-					prop.hide())
+			var halb: float = (
+				(
+					(m.get_node("AnimationPlayer") as AnimationPlayer)
+					. get_animation(String(e[1]))
+					. length
+				)
+				* 0.5
+			)
+			get_tree().create_timer(halb + 0.05).timeout.connect(
+				func():
+					if is_instance_valid(prop):
+						prop.hide()
+			)
 		return
 	if e.size() >= 2 and not String(e[1]).begins_with("talk") and String(e[0]) == "MAX":
-		return   # eine andere eigene Geste der Zeile (zeigen, hochhalten): nicht doppelt
+		return  # eine andere eigene Geste der Zeile (zeigen, hochhalten): nicht doppelt
 	var r: Array = prop.bauplan().get("rect", []) if prop.has_method("bauplan") else []
 	# Das Prop liegt mit seiner Mitte auf position (Größe aus dem Bauplan)
 	var unten := prop.global_position.y + (float(r[3]) / 2.0 if r.size() == 4 else 0.0)
@@ -1177,6 +1252,7 @@ func raum_wechseln(ziel_raum_id: String) -> void:
 
 #endregion
 
+
 #region Figuren ####################################################################################
 ## Wechsel ist erlaubt, wenn Pixel im Abschnitt spielbar ist (Welt-Tabelle), der Wechsel
 ## freigeschaltet ist und beide im Raum stehen. Im Prolog nie (raetsel/prolog-und-welt-1.md:
@@ -1189,8 +1265,12 @@ func wechsel_moeglich() -> bool:
 	var regel_w = regel_wert("wechsel_moeglich")  # Welt 3: Wechsel über die Ebenen hinweg
 	if regel_w != null:
 		return bool(regel_w)
-	return is_instance_valid(C.Pixel) and C.Pixel.is_inside_tree() \
-		and is_instance_valid(C.Max) and C.Max.is_inside_tree()
+	return (
+		is_instance_valid(C.Pixel)
+		and C.Pixel.is_inside_tree()
+		and is_instance_valid(C.Max)
+		and C.Max.is_inside_tree()
+	)
 
 
 ## Ob der Wechsel im Abschnitt freigeschaltet ist. Die Welten setzen dafür bei der Ankunft den
@@ -1227,15 +1307,18 @@ func figur_wechseln(mit_zeile := true) -> bool:
 	C.player = C.get_character("Pixel") if C.player.script_name == "Max" else C.get_character("Max")
 	figur_gewechselt.emit(C.player)
 	if is_instance_valid(R.current) and R.current.has_method("ruhe_anwenden"):
-		R.current.ruhe_anwenden()   # wer jetzt gesteuert wird, steht auf (Pixel auf dem Handtuch)
+		R.current.ruhe_anwenden()  # wer jetzt gesteuert wird, steht auf (Pixel auf dem Handtuch)
 	if mit_zeile:
 		_wechsel_sagen.call_deferred()
 	return true
 
 
 func _wechsel_sagen() -> void:
-	if is_instance_valid(R.current) and R.current.has_method("_figur_gewechselt") \
-			and await R.current.call("_figur_gewechselt", C.player):
+	if (
+		is_instance_valid(R.current)
+		and R.current.has_method("_figur_gewechselt")
+		and await R.current.call("_figur_gewechselt", C.player)
+	):
 		return
 	var pool: Array = Bauplan.figurenwechsel(Zustand.abschnitt).get(
 		"zu_pixel" if ist_pixel() else "zu_max", []
@@ -1280,8 +1363,12 @@ func pixel_wach() -> bool:
 
 ## Das Pixel-Feld liegt in Max' Inventar, sobald Pixel wach ist (abgeleitet, nie gesetzt).
 func pixel_feld_pruefen() -> void:
-	if not is_instance_valid(C.Max) or not ResourceLoader.exists(
-			"res://game/inventory_items/pixel_feld/inventory_item_pixel_feld.tscn"):
+	if (
+		not is_instance_valid(C.Max)
+		or not ResourceLoader.exists(
+			"res://game/inventory_items/pixel_feld/inventory_item_pixel_feld.tscn"
+		)
+	):
 		return
 	if pixel_wach() and not I.is_item_in_inventory(PIXEL_FELD, C.Max):
 		await I.add_item(I.get_item_instance(PIXEL_FELD), 1, C.Max)
@@ -1328,7 +1415,10 @@ func figuren_ausserhalb() -> Array[String]:
 	var breite := float(R.current.width) if R.current.width > 0 else 640.0
 	for c in R.current.get_characters():
 		# nur seitlich und unten: über dem Bild hängen Figuren gewollt, bevor sie hereinfallen (Dorfplatz)
-		if c.visible and (c.position.x < -20.0 or c.position.x > breite + 20.0 or c.position.y > 380.0):
+		if (
+			c.visible
+			and (c.position.x < -20.0 or c.position.x > breite + 20.0 or c.position.y > 380.0)
+		):
 			out.append("%s bei %s (Raum %s)" % [c.script_name, c.position, R.current.script_name])
 	return out
 
@@ -1337,16 +1427,26 @@ func figuren_ausserhalb() -> Array[String]:
 ## sich der Spieler beim Ansprechen in eine andere Figur stellen würde (von links und von rechts).
 func standplatz_probleme() -> Array[String]:
 	var out: Array[String] = []
-	if not is_instance_valid(R.current) or not is_instance_valid(C.player) or not C.player.is_inside_tree():
+	if (
+		not is_instance_valid(R.current)
+		or not is_instance_valid(C.player)
+		or not C.player.is_inside_tree()
+	):
 		return out
-	var figuren: Array = R.current.get_characters().filter(func(c): return c.visible and c != C.player)
+	var figuren: Array = R.current.get_characters().filter(
+		func(c): return c.visible and c != C.player
+	)
 	for i in figuren.size():
 		for k in range(i + 1, figuren.size()):
 			var a: PopochiuCharacter = figuren[i]
 			var b: PopochiuCharacter = figuren[k]
 			if a.global_position.distance_to(b.global_position) < 6.0:
-				out.append("%s und %s am selben Platz %s (Raum %s)" % [a.script_name, b.script_name,
-					a.global_position, R.current.script_name])
+				out.append(
+					(
+						"%s und %s am selben Platz %s (Raum %s)"
+						% [a.script_name, b.script_name, a.global_position, R.current.script_name]
+					)
+				)
 	var mit := mitlaeufer()
 	for c in figuren:
 		if not c.clickable or c in mit:
@@ -1356,8 +1456,18 @@ func standplatz_probleme() -> Array[String]:
 			var p := hinpunkt(c, von)
 			var andere := figur_im_weg(p, [c, C.player] + mit)
 			if andere != null:
-				out.append("Zu %s von %s: Spieler stünde in %s bei %s (Raum %s)" % [c.script_name,
-					"links" if sx < 0 else "rechts", andere.script_name, p, R.current.script_name])
+				out.append(
+					(
+						"Zu %s von %s: Spieler stünde in %s bei %s (Raum %s)"
+						% [
+							c.script_name,
+							"links" if sx < 0 else "rechts",
+							andere.script_name,
+							p,
+							R.current.script_name
+						]
+					)
+				)
 	return out
 
 
@@ -1401,7 +1511,7 @@ func nahansicht_zeigen(id: String) -> void:
 	var n := NAHANSICHT.instantiate()
 	add_child(n)
 	var daten := Bauplan.nahansicht(id)
-	if daten.is_empty():   # Einblendung ohne Eintrag in den Welt-Tabellen (Pausentafel W4-N03), zählt nicht
+	if daten.is_empty():  # Einblendung ohne Eintrag in den Welt-Tabellen (Pausentafel W4-N03), zählt nicht
 		daten = {"id": id, "bild": "res://grafik/nahansichten/%s.png" % id}
 	n.zeigen(daten)
 	await n.geschlossen
@@ -1495,12 +1605,15 @@ func _zuruf() -> void:
 	var raum := Bauplan.raum(R.current.script_name)
 	var moeglich := []
 	var liste: Array = raum.get("zurufe", [])
-	var zusatz = regel_wert("zurufe_zusatz", R.current)   # Zurufe, die nur die Regeln kennen (Zwischenspiele)
+	var zusatz = regel_wert("zurufe_zusatz", R.current)  # Zurufe, die nur die Regeln kennen (Zwischenspiele)
 	if zusatz is Array:
 		liste = liste + zusatz
 	for zr in liste:
-		if bedingung_ok(zr.get("bedingung", [])) and _bedingung_text_ok(zr.get("bedingung_text", "")) \
-				and regel_wert("zuruf_ok", zr) != false:
+		if (
+			bedingung_ok(zr.get("bedingung", []))
+			and _bedingung_text_ok(zr.get("bedingung_text", ""))
+			and regel_wert("zuruf_ok", zr) != false
+		):
 			moeglich.append(zr)
 	if moeglich.size() > 1:
 		moeglich = moeglich.filter(func(zr): return zr.zeile != _letzter_zuruf)
@@ -1558,8 +1671,10 @@ func _bedingung_text_wert(text: String) -> Variant:
 		"Pixel auf dem Balken":
 			# Taverne: Pixel sitzt auf dem Dachbalken, solange Max spielt (G17)
 			return (
-				is_instance_valid(R.current) and R.current.script_name == "Taverne"
-				and R.current.has_character("Pixel") and C.player != C.Pixel
+				is_instance_valid(R.current)
+				and R.current.script_name == "Taverne"
+				and R.current.has_character("Pixel")
+				and C.player != C.Pixel
 				and C.Pixel.position.distance_to(R.current.get_marker_position("Balken")) < 4.0
 			)
 		"nur mit Zeldina im Team":
@@ -1569,8 +1684,11 @@ func _bedingung_text_wert(text: String) -> Variant:
 		"Feilschen", "Haustier", "richtig":
 			return true  # Beschreibung der Option, keine Bedingung (Maklerin, LUFT 0410–0470)
 		"wenn Ziegen dabei sind":
-			return is_instance_valid(R.current) and (
-				R.current.has_character("SchmiedeZiege") or R.current.has_character("XxlZiege")
+			return (
+				is_instance_valid(R.current)
+				and (
+					R.current.has_character("SchmiedeZiege") or R.current.has_character("XxlZiege")
+				)
 			)
 	var w = regel_wert("bedingung_text", text)
 	if w != null:
@@ -1585,10 +1703,15 @@ func bedingung_text_ok(text: String) -> bool:
 
 #endregion
 
+
 ## Einmaliger Effekt: Bildfolge aus grafik/ambiente/<name>.png (Bilder nebeneinander) mittig über einem Punkt des
 ## aktuellen Raums, danach wieder weg (Finale: Sog, Aus dem Bildschirm, Ofenfenster). Im Testmodus nichts.
 func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> void:
-	if testmodus or not is_instance_valid(R.current) or not ResourceLoader.exists("res://grafik/ambiente/%s.png" % name):
+	if (
+		testmodus
+		or not is_instance_valid(R.current)
+		or not ResourceLoader.exists("res://grafik/ambiente/%s.png" % name)
+	):
 		return
 	var sp := Sprite2D.new()
 	sp.texture = load("res://grafik/ambiente/%s.png" % name)
@@ -1618,7 +1741,7 @@ func _abreise() -> void:
 			c.schauen_zu(ziel.x)
 			if c.hat_animation("gezogen"):
 				c.geste("gezogen", false, CQFigur.GESTE_HALTEN)
-	effekt_einmal("finale_einsaugen", 8, ziel, 11.0)   # PF-G05: Sog in den Bildschirm (läuft 0,7 s neben dem Sog)
+	effekt_einmal("finale_einsaugen", 8, ziel, 11.0)  # PF-G05: Sog in den Bildschirm (läuft 0,7 s neben dem Sog)
 	await get_tree().create_timer(0.55).timeout
 	if not gesogen.is_empty():
 		var tw := create_tween().set_parallel()
@@ -1670,8 +1793,12 @@ var _nach_blende := false
 
 func welt_beginnen(ab: String) -> void:
 	# Abreise aus dem Zwischenspiel: derselbe Sog wie am Ende des Prologs (AP-08)
-	if not testmodus and not _nach_blende and is_instance_valid(R.current) \
-			and R.current.script_name == Bauplan.raum_script_name("dachboden"):
+	if (
+		not testmodus
+		and not _nach_blende
+		and is_instance_valid(R.current)
+		and R.current.script_name == Bauplan.raum_script_name("dachboden")
+	):
 		Klang.geraeusch("zappomat_sog")
 		await _abreise()
 	var mit := ["Reisetasche", PIXEL_FELD]
@@ -1701,7 +1828,10 @@ func welt_beginnen(ab: String) -> void:
 func abschnitt_gebaut(ab: String) -> bool:
 	var erster: Dictionary = Bauplan.welten.get(ab, {}).get("raeume", [{}])[0]
 	var rid: String = str(erster.get("id", ""))
-	return not rid.is_empty() and ResourceLoader.exists("res://game/rooms/%s/room_%s.tscn" % [rid, rid])
+	return (
+		not rid.is_empty()
+		and ResourceLoader.exists("res://game/rooms/%s/room_%s.tscn" % [rid, rid])
+	)
 
 
 ## Zwischenspiel nach einer Welt (skript/zwischenspiele-und-finale.md): zurück auf den
@@ -1731,8 +1861,11 @@ func zwischenspiel_beginnen(nr: int) -> void:
 ## Werbeblock (PF-G10): „Fünf Sekunden Werbung, und schon bist du wieder hier“ (P0_DACH_OPA_1140).
 ## Milchglas, Kuh, Preisschild bildschirmfüllend hinter der geschlossenen Blende, dazwischen ein kurzer
 ## Bildsprung mit Weiß (bei „Flackern reduzieren“ als weiche Blende). Bilder: tools/grafik_finale/werbeblock.sh.
-const WERBEBLOCK := ["res://grafik/werbeblock/pf_g10_milch.png", "res://grafik/werbeblock/pf_g10_kuh.png",
-	"res://grafik/werbeblock/pf_g10_preisschild.png"]
+const WERBEBLOCK := [
+	"res://grafik/werbeblock/pf_g10_milch.png",
+	"res://grafik/werbeblock/pf_g10_kuh.png",
+	"res://grafik/werbeblock/pf_g10_preisschild.png"
+]
 
 
 func werbeblock_zeigen() -> void:
@@ -1841,6 +1974,5 @@ func ausbau_ende(schluessel: String) -> void:
 	protokoll.append(schluessel)  # für den Test sichtbar
 	if is_instance_valid(hud) and not testmodus:
 		hud.melden(tr(schluessel), 4.0)
-
 
 #endregion

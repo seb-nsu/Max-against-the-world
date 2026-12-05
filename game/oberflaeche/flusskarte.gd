@@ -27,13 +27,38 @@ const KNOPF_GROESSE := Vector2(104, 20)
 ## 25“): gestrichelte Route übers Wasser und die Zahl daneben. Nur, solange Max etwas mit Alter bei
 ## sich trägt (welt_2.gd, ALTERND); Werte aus welt_2.gd (JAHRE).
 const ABSCHNITTE := [
-	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(300, 222),
-		weg = [Vector2(162, 126), Vector2(132, 160), Vector2(122, 210), Vector2(150, 258),
-			Vector2(225, 270), Vector2(300, 240), Vector2(370, 180), Vector2(460, 150),
-			Vector2(536, 134)]},
-	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(614, 176),
-		weg = [Vector2(552, 134), Vector2(600, 158), Vector2(618, 215), Vector2(612, 268),
-			Vector2(580, 296), Vector2(538, 292), Vector2(524, 274)]},
+	{
+		von = "nil_delta",
+		nach = "faehrsteg_olympia",
+		pos = Vector2(300, 222),
+		weg =
+		[
+			Vector2(162, 126),
+			Vector2(132, 160),
+			Vector2(122, 210),
+			Vector2(150, 258),
+			Vector2(225, 270),
+			Vector2(300, 240),
+			Vector2(370, 180),
+			Vector2(460, 150),
+			Vector2(536, 134)
+		]
+	},
+	{
+		von = "faehrsteg_olympia",
+		nach = "hafen_syrakus",
+		pos = Vector2(614, 176),
+		weg =
+		[
+			Vector2(552, 134),
+			Vector2(600, 158),
+			Vector2(618, 215),
+			Vector2(612, 268),
+			Vector2(580, 296),
+			Vector2(538, 292),
+			Vector2(524, 274)
+		]
+	},
 ]
 const STRICH := 4.0
 const LUECKE := 3.0
@@ -146,8 +171,12 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if event.pressed:
 			gewaehlt.emit(-1)
-	elif event is InputEventKey and event.pressed and not event.echo \
-			and (event.is_action("ui_cancel") or event.is_action("cq_pause")):
+	elif (
+		event is InputEventKey
+		and event.pressed
+		and not event.echo
+		and (event.is_action("ui_cancel") or event.is_action("cq_pause"))
+	):
 		get_viewport().set_input_as_handled()
 		gewaehlt.emit(-1)
 
@@ -168,8 +197,12 @@ func _routen_zeichnen() -> void:
 					var s0 := maxf(t, 0.0)
 					var s1 := minf(t + STRICH, laenge)
 					if s1 > s0:
-						_routen.draw_line((a + richtung * s0).round(), (a + richtung * s1).round(),
-							farbe_breite[0], farbe_breite[1])
+						_routen.draw_line(
+							(a + richtung * s0).round(),
+							(a + richtung * s1).round(),
+							farbe_breite[0],
+							farbe_breite[1]
+						)
 					t += STRICH + LUECKE
 				lauf = t - laenge
 
@@ -182,9 +215,16 @@ func _marke_zeichnen() -> void:
 	var wipp := roundf(sin(_zeit * 3.0) * 1.0)
 	var fuss := p + Vector2(0, -4)
 	_marke.draw_line(fuss, fuss + Vector2(0, -18 + wipp), STIL.DUNKEL, 1.0)
-	_marke.draw_colored_polygon(PackedVector2Array([
-		fuss + Vector2(1, -18 + wipp), fuss + Vector2(10, -15 + wipp), fuss + Vector2(1, -12 + wipp)]),
-		STIL.ORANGE)
+	_marke.draw_colored_polygon(
+		PackedVector2Array(
+			[
+				fuss + Vector2(1, -18 + wipp),
+				fuss + Vector2(10, -15 + wipp),
+				fuss + Vector2(1, -12 + wipp)
+			]
+		),
+		STIL.ORANGE
+	)
 	# pulsierender Ring um den Steg
 	var r := 9.0 + 2.0 * (0.5 + 0.5 * sin(_zeit * 4.0))
 	_marke.draw_arc(p, r, 0.0, TAU, 24, STIL.GELB, 1.0)

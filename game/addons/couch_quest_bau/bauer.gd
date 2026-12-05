@@ -69,18 +69,25 @@ func bauen() -> int:
 
 	# Pixel-Feld: Pixel als Gegenstand in Max' Inventarleiste (05-spielsysteme.md, UI). Steht in
 	# keiner Welt-Tabelle, weil es kein Fundstück ist; das Spiel legt es ab P1 selbst hinein.
-	_gegenstand({
-		script_name = "PixelFeld", id = "pixel_feld", name_key = "UI_OBJ_PIXEL_FELD",
-		icon = "res://grafik/platzhalter/ui_pixel_feld.png",
-	})
+	_gegenstand(
+		{
+			script_name = "PixelFeld",
+			id = "pixel_feld",
+			name_key = "UI_OBJ_PIXEL_FELD",
+			icon = "res://grafik/platzhalter/ui_pixel_feld.png",
+		}
+	)
 	gesehen.inventory_items.append("PixelFeld")
 
 	for abschnitt in gesehen:
 		for script_name in PopochiuResources.get_section_keys(abschnitt):
 			if not script_name in gesehen[abschnitt]:
-				print("[CQ-Bau] Hinweis: %s/%s steht in keinem Bauplan (bleibt unverändert)" % [
-					abschnitt, script_name
-				])
+				print(
+					(
+						"[CQ-Bau] Hinweis: %s/%s steht in keinem Bauplan (bleibt unverändert)"
+						% [abschnitt, script_name]
+					)
+				)
 
 	PopochiuResources.update_autoloads(true)
 	var err := ProjectSettings.save()
@@ -115,9 +122,12 @@ func _grundeinrichtung() -> void:
 	PopochiuConfig.set_pixel_art_textures(true)
 
 	# Übersetzung (05-spielsysteme.md, Dialog-Skript): texte.csv → de/en
-	ProjectSettings.set_setting("internationalization/locale/translations", PackedStringArray([
-		"res://lokalisierung/texte.de.translation", "res://lokalisierung/texte.en.translation"
-	]))
+	ProjectSettings.set_setting(
+		"internationalization/locale/translations",
+		PackedStringArray(
+			["res://lokalisierung/texte.de.translation", "res://lokalisierung/texte.en.translation"]
+		)
+	)
 	ProjectSettings.set_setting("internationalization/locale/fallback", "de")
 
 	# Eingaben: Popochius drei Aktionen (wie beim Aktivieren des Plugins) und die eigenen
@@ -164,6 +174,7 @@ func _eingabe(setting: String, events: Array) -> void:
 
 #endregion
 
+
 #region Hauptobjekte ###############################################################################
 func _gegenstand(g: Dictionary) -> void:
 	var sn: String = g.script_name
@@ -173,10 +184,15 @@ func _gegenstand(g: Dictionary) -> void:
 	if f.create(sn) != ResultCodes.SUCCESS:
 		return _fehler("Gegenstand %s nicht angelegt" % sn)
 	var pfad := f.get_scene_path()
-	_skript_basis(pfad.replace(".tscn", ".gd"), "PopochiuInventoryItem", "CQGegenstand", [
-		"# Gegenstand „%s“ (%s). Angelegt vom Godot-Bau; ab hier handgeschrieben." % [sn, g.id],
-		"# Kombinieren und Benutzen: _on_item_used(item) und _on_click() überschreiben.",
-	])
+	_skript_basis(
+		pfad.replace(".tscn", ".gd"),
+		"PopochiuInventoryItem",
+		"CQGegenstand",
+		[
+			"# Gegenstand „%s“ (%s). Angelegt vom Godot-Bau; ab hier handgeschrieben." % [sn, g.id],
+			"# Kombinieren und Benutzen: _on_item_used(item) und _on_click() überschreiben.",
+		]
+	)
 	var szene: Node = load(pfad).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	szene.description = g.name_key
 	szene.texture = load(g.icon)
@@ -190,7 +206,10 @@ func _figur(fd: Dictionary) -> void:
 		# „--cq-figuren-groesse“: Sprite, Fußpunkt, Klickfläche und Sprechblasenhöhe an die
 		# (größere) Textur anpassen, etwa nach der Figurenvergrößerung vom 10. November 2026
 		if "--cq-figuren-groesse" in OS.get_cmdline_user_args():
-			var vorhanden := "res://game/characters/%s/character_%s.tscn" % [sn.to_snake_case(), sn.to_snake_case()]
+			var vorhanden := (
+				"res://game/characters/%s/character_%s.tscn"
+				% [sn.to_snake_case(), sn.to_snake_case()]
+			)
 			if ResourceLoader.exists(vorhanden):
 				var alt: Node = load(vorhanden).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 				_figur_sprite(alt, fd)
@@ -203,10 +222,15 @@ func _figur(fd: Dictionary) -> void:
 	if sn == SPIELER:
 		PopochiuResources.set_data_value("setup", "pc", sn)
 	var pfad := f.get_scene_path()
-	_skript_basis(pfad.replace(".tscn", ".gd"), "PopochiuCharacter", "CQFigur", [
-		"# Figur „%s“ (%s). Angelegt vom Godot-Bau; ab hier handgeschrieben." % [sn, fd.id],
-		"# Ansehen kommt aus dem Bauplan; Reden, Benutzen und Gegenstände hier überschreiben.",
-	])
+	_skript_basis(
+		pfad.replace(".tscn", ".gd"),
+		"PopochiuCharacter",
+		"CQFigur",
+		[
+			"# Figur „%s“ (%s). Angelegt vom Godot-Bau; ab hier handgeschrieben." % [sn, fd.id],
+			"# Ansehen kommt aus dem Bauplan; Reden, Benutzen und Gegenstände hier überschreiben.",
+		]
+	)
 	var szene: Node = load(pfad).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_figur_sprite(szene, fd)
 	szene.description = fd.name_key
@@ -238,15 +262,21 @@ func _dialog(d: Dictionary) -> void:
 	if f.create(sn) != ResultCodes.SUCCESS:
 		return _fehler("Dialog %s nicht angelegt" % sn)
 	var res: Resource = f.get_obj_resource()
-	_skript_basis(res.resource_path.replace(".tres", ".gd"), "PopochiuDialog", "CQDialog", [
-		"# Gespräch „%s“. Angelegt vom Godot-Bau; ab hier handgeschrieben." % sn,
-		"# Optionen und Antworten kommen aus dem Bauplan (Abschnitt „Gespräche“ im Skript).",
-		"# Sonderfälle (Hinweisstufen, Bedingungen ohne Rätsel) hier überschreiben.",
-	])
+	_skript_basis(
+		res.resource_path.replace(".tres", ".gd"),
+		"PopochiuDialog",
+		"CQDialog",
+		[
+			"# Gespräch „%s“. Angelegt vom Godot-Bau; ab hier handgeschrieben." % sn,
+			"# Optionen und Antworten kommen aus dem Bauplan (Abschnitt „Gespräche“ im Skript).",
+			"# Sonderfälle (Hinweisstufen, Bedingungen ohne Rätsel) hier überschreiben.",
+		]
+	)
 	_angelegt.append("Dialog " + sn)
 
 
 #endregion
+
 
 #region Räume ######################################################################################
 func _raum(r: Dictionary) -> void:
@@ -272,7 +302,9 @@ func _raum(r: Dictionary) -> void:
 	# Hintergrund: Prop „Background“ (Popochiu-Konvention: z_index -1, Baseline oben)
 	if not raum.get_node("Props").has_node("Background"):
 		var p := PopochiuPropFactory.PopochiuPropFactoryParam.new()
-		var bg: PopochiuProp = _raum_objekt(PopochiuPropFactory.new(), p, raum, "Background", "Props")
+		var bg: PopochiuProp = _raum_objekt(
+			PopochiuPropFactory.new(), p, raum, "Background", "Props"
+		)
 		if bg:
 			bg.texture = load(r.hintergrund)
 			bg.position = Vector2(r.groesse[0], r.groesse[1]) / 2.0
@@ -291,7 +323,9 @@ func _raum(r: Dictionary) -> void:
 			var nav := NavigationPolygon.new()
 			nav.agent_radius = 0.0
 			nav.add_outline(umriss)
-			NavigationServer2D.bake_from_source_geometry_data(nav, NavigationMeshSourceGeometryData2D.new())
+			NavigationServer2D.bake_from_source_geometry_data(
+				nav, NavigationMeshSourceGeometryData2D.new()
+			)
 			wa.get_node("Perimeter").navigation_polygon = nav
 			var umrisse: Array[PackedVector2Array] = [umriss]
 			wa.interaction_polygon = umrisse
@@ -330,7 +364,9 @@ func _raum(r: Dictionary) -> void:
 		p.should_create_script = false
 		var rect := _rect(pd.rect)
 		p.interaction_polygon = _rechteck_um_mitte(rect)
-		var prop: PopochiuProp = _raum_objekt(PopochiuPropFactory.new(), p, raum, pd.script_name, "Props")
+		var prop: PopochiuProp = _raum_objekt(
+			PopochiuPropFactory.new(), p, raum, pd.script_name, "Props"
+		)
 		if prop:
 			var tex: Texture2D = load(pd.textur)
 			prop.texture = tex
@@ -349,10 +385,16 @@ func _raum(r: Dictionary) -> void:
 				schon = true
 		if schon:
 			continue
-		var cpfad := "res://game/characters/%s/character_%s.tscn" % [
-			(fd.script_name as String).to_snake_case(), (fd.script_name as String).to_snake_case()
-		]
-		var c: Node2D = (load(cpfad) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		var cpfad := (
+			"res://game/characters/%s/character_%s.tscn"
+			% [
+				(fd.script_name as String).to_snake_case(),
+				(fd.script_name as String).to_snake_case()
+			]
+		)
+		var c: Node2D = (load(cpfad) as PackedScene).instantiate(
+			PackedScene.GEN_EDIT_STATE_INSTANCE
+		)
 		raum.get_node("Characters").add_child(c)
 		c.owner = raum
 		c.name = knoten
@@ -394,7 +436,9 @@ func _layout_uebernehmen(r: Dictionary) -> void:
 		var nav := NavigationPolygon.new()
 		nav.agent_radius = 0.0
 		nav.add_outline(umriss)
-		NavigationServer2D.bake_from_source_geometry_data(nav, NavigationMeshSourceGeometryData2D.new())
+		NavigationServer2D.bake_from_source_geometry_data(
+			nav, NavigationMeshSourceGeometryData2D.new()
+		)
 		var umrisse: Array[PackedVector2Array] = [umriss]
 		wa.position = Vector2.ZERO
 		wa.get_node("Perimeter").navigation_polygon = nav
@@ -427,8 +471,11 @@ func _layout_uebernehmen(r: Dictionary) -> void:
 		knoten.walk_to_point = Vector2(o[1].gehe[0], o[1].gehe[1]) - rect.get_center()
 		knoten.baseline = int(rect.size.y / 2.0)
 		# Echte Grafik eines Props (res://grafik/props/<id>.png) ersetzt den Platzhalter
-		if o[0].begins_with("Props/") and not String(o[1].get("textur", "")).contains("/platzhalter/") \
-				and ResourceLoader.exists(o[1].textur):
+		if (
+			o[0].begins_with("Props/")
+			and not String(o[1].get("textur", "")).contains("/platzhalter/")
+			and ResourceLoader.exists(o[1].textur)
+		):
 			knoten.texture = load(o[1].textur)
 			# Zustandsreihe (Zapp-O-Mat): so viele Bilder, wie nebeneinander ins Rechteck passen
 			knoten.frames = _bilder_in_reihe(knoten.texture, rect)
@@ -456,7 +503,9 @@ func _hotspot(raum: PopochiuRoom, h: Dictionary, basis: String) -> void:
 	p.should_create_script = false
 	var rect := _rect(h.rect)
 	p.interaction_polygon = _rechteck_um_mitte(rect)
-	var hs: PopochiuHotspot = _raum_objekt(PopochiuHotspotFactory.new(), p, raum, h.script_name, "Hotspots")
+	var hs: PopochiuHotspot = _raum_objekt(
+		PopochiuHotspotFactory.new(), p, raum, h.script_name, "Hotspots"
+	)
 	if hs:
 		hs.position = rect.get_center()
 		hs.description = h.name_key
@@ -489,24 +538,31 @@ func _raum_objekt(f, p, raum: PopochiuRoom, name: String, gruppe: String) -> Nod
 
 #endregion
 
+
 #region Skripte ####################################################################################
 ## Raum-Skript: wie Popochius Vorlage (State-Ressource), aber mit Basisklasse CQRaum.
 func _raum_skript(pfad: String, sn: String, raum_id: String) -> void:
 	var basis := pfad.get_basename()
-	var text := "\n".join([
-		"@tool",
-		"extends CQRaum",
-		"# Raum „%s“ (%s). Angelegt vom Godot-Bau nach dem Bauplan; ab hier handgeschrieben." % [
-			sn, raum_id
-		],
-		"# CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.",
-		"# Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.",
-		"",
-		"const Data := preload('%s_state.gd')" % basis.get_file(),
-		"",
-		"var state: Data = load(\"%s.tres\")" % basis,
-		"",
-	])
+	var text := (
+		"\n"
+		. join(
+			[
+				"@tool",
+				"extends CQRaum",
+				(
+					"# Raum „%s“ (%s). Angelegt vom Godot-Bau nach dem Bauplan; ab hier handgeschrieben."
+					% [sn, raum_id]
+				),
+				"# CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.",
+				"# Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.",
+				"",
+				"const Data := preload('%s_state.gd')" % basis.get_file(),
+				"",
+				'var state: Data = load("%s.tres")' % basis,
+				"",
+			]
+		)
+	)
 	_skript_schreiben(pfad, text)
 
 
@@ -526,7 +582,12 @@ func _skript_basis(pfad: String, popochiu_klasse: String, basis: String, kopf: A
 
 ## Skript für Hotspots, Props und Ausgänge vor der Factory anlegen (should_create_script = false).
 func _skript_vorlage(
-	raum: PopochiuRoom, gruppe: String, sn: String, art: String, basis: String, id: String,
+	raum: PopochiuRoom,
+	gruppe: String,
+	sn: String,
+	art: String,
+	basis: String,
+	id: String,
 	ziel := ""
 ) -> void:
 	var snake := sn.to_snake_case()
@@ -538,9 +599,10 @@ func _skript_vorlage(
 	var zeilen := [
 		"@tool",
 		"extends %s" % basis,
-		"# %s „%s“ (%s) im Raum %s. Angelegt vom Godot-Bau; ab hier handgeschrieben." % [
-			art.capitalize(), sn, id, raum.script_name
-		],
+		(
+			"# %s „%s“ (%s) im Raum %s. Angelegt vom Godot-Bau; ab hier handgeschrieben."
+			% [art.capitalize(), sn, id, raum.script_name]
+		),
 	]
 	match basis:
 		"CQAusgang":
@@ -565,6 +627,7 @@ func _skript_schreiben(pfad: String, text: String) -> void:
 
 
 #endregion
+
 
 #region Hilfen #####################################################################################
 func _szene_speichern(knoten: Node, pfad: String) -> void:
@@ -605,6 +668,5 @@ func _punkte(a: Array) -> PackedVector2Array:
 func _fehler(text: String) -> void:
 	fehler += 1
 	push_error("[CQ-Bau] " + text)
-
 
 #endregion

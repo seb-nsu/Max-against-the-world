@@ -79,7 +79,9 @@ func zeigen(t: CQZombieTanz) -> void:
 ## durchgespielt: je Schlag ein Schritt genau dazwischen oder genau darauf.
 func runde() -> bool:
 	if automatik():
-		var w := int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 1
+		var w := (
+			int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 1
+		)
 		Telemetrie.auswahl("UI_W4_TANZ_GEGEN" if w == 1 else "UI_W4_TANZ_TAKT", w)
 		for s in CQZombieTanz.SCHLAEGE:
 			tanz.schritt((s + (0.5 if w == 1 else 0.0)) * tanz.abstand)
@@ -114,7 +116,10 @@ func auftreten() -> void:
 		return
 	_schritt_gut = e == "gegen"
 	_schritt_blitz = 1.0
-	_rueckmeldung.text = ("✓ " if _schritt_gut else "✗ ") + tr("UI_W4_TANZ_GEGEN" if _schritt_gut else "UI_W4_TANZ_TAKT")
+	_rueckmeldung.text = (
+		("✓ " if _schritt_gut else "✗ ")
+		+ tr("UI_W4_TANZ_GEGEN" if _schritt_gut else "UI_W4_TANZ_TAKT")
+	)
 	_rueckmeldung.add_theme_color_override("font_color", GUT if _schritt_gut else SCHLECHT)
 	Klang.geraeusch("tanz_schritt" if _schritt_gut else "fehler")
 	_pruefen()
@@ -134,8 +139,9 @@ func _pruefen() -> void:
 func _input(event: InputEvent) -> void:
 	if not _laeuft:
 		return
-	var klick: bool = event is InputEventMouseButton and event.pressed \
-		and event.button_index == MOUSE_BUTTON_LEFT
+	var klick: bool = (
+		event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	)
 	var taste: bool = event.is_action_pressed("ui_accept") and not event.is_echo()
 	if klick or taste:
 		get_viewport().set_input_as_handled()
@@ -190,7 +196,15 @@ func _bild_zeichnen() -> void:
 			dreh = 0.3 * (1.0 if i % 2 == 0 else -1.0)
 			hoch = (1.0 - puls) * 8.0  # tritt jetzt auch daneben
 			if _haufen <= 0.0:
-				b.draw_string(schrift(), Vector2(x - 6, BODEN - 70), "?!", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FLIESE_AN)
+				b.draw_string(
+					schrift(),
+					Vector2(x - 6, BODEN - 70),
+					"?!",
+					HORIZONTAL_ALIGNMENT_LEFT,
+					-1,
+					10,
+					FLIESE_AN
+				)
 		if _haufen > 0.0:
 			x = lerpf(x, 335.0 + (i - 2.5) * 8.0, _haufen)
 			dreh = lerpf(dreh, PI / 2.0 * (1.0 if i % 2 == 0 else -1.0), _haufen)
@@ -206,12 +220,23 @@ func _leiste_zeichnen() -> void:
 	var r := Rect2(BALKEN.position - _leiste.position, BALKEN.size)
 	# Taktbalken: links und rechts ein Schlag, dazwischen das Feld „gegen den Takt“
 	l.draw_rect(r, STIL.FELD)
-	var mitte := Rect2(r.position.x + r.size.x * (0.5 - CQZombieTanz.FENSTER), r.position.y,
-		r.size.x * CQZombieTanz.FENSTER * 2.0, r.size.y)
+	var mitte := Rect2(
+		r.position.x + r.size.x * (0.5 - CQZombieTanz.FENSTER),
+		r.position.y,
+		r.size.x * CQZombieTanz.FENSTER * 2.0,
+		r.size.y
+	)
 	l.draw_rect(mitte, Color(GUT, 0.35 + 0.4 * (_schritt_blitz if _schritt_gut else 0.0)))
 	l.draw_rect(mitte, GUT, false, 1.0)
-	l.draw_string(schrift(), Vector2(mitte.get_center().x - 4, r.position.y + 15), "◆",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	l.draw_string(
+		schrift(),
+		Vector2(mitte.get_center().x - 4, r.position.y + 15),
+		"◆",
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		10,
+		Color.WHITE
+	)
 	for x in [r.position.x, r.end.x]:
 		l.draw_line(Vector2(x, r.position.y - 4), Vector2(x, r.end.y + 4), FLIESE_AN, 3.0)
 	l.draw_rect(r, STIL.AKTIV, false, 1.0)
@@ -220,8 +245,15 @@ func _leiste_zeichnen() -> void:
 		var x := r.position.x + r.size.x * ph
 		l.draw_line(Vector2(x, r.position.y - 6), Vector2(x, r.end.y + 6), Color.WHITE, 3.0)
 	# Anzeige „Durcheinander“ und verbleibende Schläge
-	l.draw_string(schrift(), Vector2(r.position.x, r.end.y + 20), tr("UI_MS_TANZ_ZAEHLER"),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, Einstellungen.schrift(8), Color.WHITE)
+	l.draw_string(
+		schrift(),
+		Vector2(r.position.x, r.end.y + 20),
+		tr("UI_MS_TANZ_ZAEHLER"),
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		Einstellungen.schrift(8),
+		Color.WHITE
+	)
 	for i in CQZombieTanz.ZIEL:
 		var p := Vector2(r.position.x + 150 + i * 16, r.end.y + 15)
 		if i < tanz.punkte:

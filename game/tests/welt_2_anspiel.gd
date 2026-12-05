@@ -43,7 +43,10 @@ func _durchlauf() -> void:
 	S.welt_beginnen("welt-2")
 	await _warte_auf_raum("nil_delta")
 	await _warte_bis(func(): return _gesagt("W2_NIL_PIX_0120"), 10.0)
-	_pruefe(_hat("handy") and _hat("kaugummi") and _hat("kugelschreiber"), "Ankunft: Wunderdinge in den Taschen")
+	_pruefe(
+		_hat("handy") and _hat("kaugummi") and _hat("kugelschreiber"),
+		"Ankunft: Wunderdinge in den Taschen"
+	)
 
 	# R1: Pixel als Fahrkarte; Sobek folgt Pixel
 	S.vorgabe_auswahl = [2]  # Flusskarte: „Doch nicht“
@@ -65,12 +68,17 @@ func _durchlauf() -> void:
 	await S.geben(_sn("bildtafel"))
 	S.vorgabe_auswahl = [0, 1, 2, 4]  # erst falsch: Mann, Katze, Pharao, Mund
 	await S.regel("benutzen_inventar", "bildtafel")
-	_pruefe(_gesagt("W2_HIER_SCH_0240") and not Z.geloest("R2a"), "Falsche Botschaft wird vorgelesen")
+	_pruefe(
+		_gesagt("W2_HIER_SCH_0240") and not Z.geloest("R2a"), "Falsche Botschaft wird vorgelesen"
+	)
 	# R5-W2-04: ohne eigene Pointe kein „Ich les es vor“, nur was falsch ist
 	S.protokoll.clear()
 	S.vorgabe_auswahl = [3, 0, 1, 2]  # Ohr, Mann, Katze, Pharao: Reihenfolge falsch
 	await S.regel("benutzen_inventar", "bildtafel")
-	_pruefe(_gesagt("W2_HIER_SCH_0125") and not _gesagt("W2_HIER_SCH_0120"), "Reihenfolge falsch (0125 ohne 0120)")
+	_pruefe(
+		_gesagt("W2_HIER_SCH_0125") and not _gesagt("W2_HIER_SCH_0120"),
+		"Reihenfolge falsch (0125 ohne 0120)"
+	)
 	S.vorgabe_auswahl = [7, 1, 2, 5]  # Krokodil, Katze, Pharao, Hand: Reihenfolge richtig, Inhalt falsch
 	await S.regel("benutzen_inventar", "bildtafel")
 	_pruefe(_gesagt("W2_HIER_SCH_0126") and not _gesagt("W2_HIER_SCH_0120"), "Inhalt falsch (0126)")
@@ -84,7 +92,10 @@ func _durchlauf() -> void:
 		await S.geben(_sn(g))
 	await S.regel("kombinieren", "brot", "datteln")
 	await S.regel("gegenstand", "lehmoefen", "fladen")
-	_pruefe(_gesagt("W2_KUCH_MAX_0385") and Z.wert("W2_FLADEN", "") == "mit Datteln", "Fladen ohne Zwiebel im Ofen (0385)")
+	_pruefe(
+		_gesagt("W2_KUCH_MAX_0385") and Z.wert("W2_FLADEN", "") == "mit Datteln",
+		"Fladen ohne Zwiebel im Ofen (0385)"
+	)
 	await S.regel("kombinieren", "fladen", "zwiebel")
 	await S.regel("gegenstand", "lehmoefen", "fladen")
 	await S.regel("gegenstand", "nebet", "fladen")
@@ -98,7 +109,10 @@ func _durchlauf() -> void:
 	await S.regel("kombinieren", "kugelschreiber", "leeres_formular")
 	_pruefe(Z.geloest("R3a") and _hat("rundschreiben"), "R3a Rundschreiben")
 	await S.regel("gegenstand", "beamter_1", "rundschreiben")
-	_pruefe(Z.geloest("R3b") and _hat("startpass") and _hat("sandalen"), "R3b Startpass, Sandalen von Hermes")
+	_pruefe(
+		Z.geloest("R3b") and _hat("startpass") and _hat("sandalen"),
+		"R3b Startpass, Sandalen von Hermes"
+	)
 	await S.regel("kombinieren", "olivenoel", "sandalen")
 	_pruefe(Z.ist("W2_SANDALEN_GEOELT"), "Sandalen geölt")
 
@@ -120,11 +134,15 @@ func _durchlauf() -> void:
 	await _geh("agora")
 	await _geh("stadion")
 	await S.regel("benutzen", "startlinie")
-	_pruefe(Z.ist("W2_TAG1_LAEUFT") and _gesagt("W2_TAG1_NAR_0080"), "Tag 1: Lauf mit geölten Sandalen")
+	_pruefe(
+		Z.ist("W2_TAG1_LAEUFT") and _gesagt("W2_TAG1_NAR_0080"), "Tag 1: Lauf mit geölten Sandalen"
+	)
 	await S.regel("gegenstand", "wurfhebel", "pixel")
 	S.vorgabe_auswahl = [0]
 	await S.regel("benutzen", "wurfhebel")
-	_pruefe(Z.geloest("R12") and _hat("schallplatte") and _hat("wurfscheibe"), "R12 Tag 1, Diskus weg")
+	_pruefe(
+		Z.geloest("R12") and _hat("schallplatte") and _hat("wurfscheibe"), "R12 Tag 1, Diskus weg"
+	)
 
 	# R7: Tiro verhören. Anklagen geht erst, wenn alle vier verhört sind und alle acht Aussagen
 	# im Notizbuch stehen.
@@ -135,8 +153,10 @@ func _durchlauf() -> void:
 	S.vorgabe_auswahl = []
 	for v in ["leonidas", "hermes", "sphinx_figur"]:
 		await S.regel("benutzen", v)
-	_pruefe(_gesagt("W2_DISK_LEO_0060") and _gesagt("W2_DISK_HER_0100") and _gesagt("W2_DISK_SPH_0190"),
-		"R7: alle vier verhört")
+	_pruefe(
+		_gesagt("W2_DISK_LEO_0060") and _gesagt("W2_DISK_HER_0100") and _gesagt("W2_DISK_SPH_0190"),
+		"R7: alle vier verhört"
+	)
 	S.vorgabe_auswahl = [0]
 	await S.regel("benutzen", "tiro")
 	_pruefe(Z.geloest("R7") and _hat("diskus"), "R7 Diskus zurück")
@@ -163,7 +183,10 @@ func _durchlauf() -> void:
 	await _geh("faehrsteg_olympia")
 	await _faehre("nil_delta")
 	await _warte_bis(func(): return _gesagt("W2_NIL_HER_0975") or _gesagt("W2_NIL_MAX_0980"), 60.0)
-	_pruefe(_gesagt("W2_NIL_HER_0975") and not _gesagt("W2_NIL_MAX_0980"), "Hermes mit Papyrus, Startpass schon da (0975)")
+	_pruefe(
+		_gesagt("W2_NIL_HER_0975") and not _gesagt("W2_NIL_MAX_0980"),
+		"Hermes mit Papyrus, Startpass schon da (0975)"
+	)
 	await S.regel("gegenstand", "steinmetz", "entwurf")
 	_pruefe(Z.geloest("R10a") and _hat("grabstein"), "R10a Grabstein")
 	await _faehre("hafen_syrakus")
@@ -185,17 +208,29 @@ func _durchlauf() -> void:
 	await S.regel("benutzen", "startlinie")
 	_pruefe(Z.geloest("R13") and _hat("olivenkranz") and _hat("paraden_plan"), "R13 Finaltag")
 	var klaenge: Array = root.get_node("Klang").protokoll
-	var fehlt := ["geraeusch/zeitfaehre", "geraeusch/sanduhr", "musik/w2_fuenfkampf", "geraeusch/stadion_jubel",
-		"atmo/stadion_jubel", "atmo/w2_atmo", "geraeusch/badewanne", "geraeusch/diskus"].filter(
-		func(k): return not k in klaenge)
-	_pruefe(fehlt.is_empty(), "Ton in Welt 2: Fähre, Sanduhr, Fünfkampf-Stück, Jubel, Atmosphäre, Wanne, Diskus %s" % [fehlt])
-	_pruefe(klaenge.find("geraeusch/zeitfaehre") < klaenge.find("geraeusch/sanduhr"), "Ton: erst die Abfahrt, dann die Sanduhr")
+	var fehlt := ["geraeusch/zeitfaehre", "geraeusch/sanduhr", "musik/w2_fuenfkampf", "geraeusch/stadion_jubel", "atmo/stadion_jubel", "atmo/w2_atmo", "geraeusch/badewanne", "geraeusch/diskus"].filter(
+		func(k): return not k in klaenge
+	)
+	_pruefe(
+		fehlt.is_empty(),
+		(
+			"Ton in Welt 2: Fähre, Sanduhr, Fünfkampf-Stück, Jubel, Atmosphäre, Wanne, Diskus %s"
+			% [fehlt]
+		)
+	)
+	_pruefe(
+		klaenge.find("geraeusch/zeitfaehre") < klaenge.find("geraeusch/sanduhr"),
+		"Ton: erst die Abfahrt, dann die Sanduhr"
+	)
 
 	# R11: Parade und Wein
 	await S.geben(_sn("brennspiegel"))
 	S.vorgabe_auswahl = [0, 0, 0, 0]
 	await S.regel("benutzen", "zeremonienmeister")  # R5-W2-47: Klick öffnet den Plan
-	_pruefe(Z.geloest("R11a") and _gesagt("W2_PARA_MAX_0056"), "R11a Paraden-Plan über den Zeremonienmeister")
+	_pruefe(
+		Z.geloest("R11a") and _gesagt("W2_PARA_MAX_0056"),
+		"R11a Paraden-Plan über den Zeremonienmeister"
+	)
 	await S.geben(_sn("essigkrug"))
 	S.regel("gegenstand", "ramses", "essigkrug")
 	await _warte_auf_raum("dachboden")
@@ -206,14 +241,32 @@ func _durchlauf() -> void:
 	await _zwischenspiel_ankunft(2, "goldener_sack")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 2, 60.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(int(Z.wert("ZWISCHENSPIEL", 0)) == 2 and not _hat("goldener_sack"), "Zwischenspiel 2: Opa nimmt den Sack")
+	_pruefe(
+		int(Z.wert("ZWISCHENSPIEL", 0)) == 2 and not _hat("goldener_sack"),
+		"Zwischenspiel 2: Opa nimmt den Sack"
+	)
 	_pruefe(int(Z.wert("EINKAUFSLISTE", 0)) == 2, "Einkaufsliste: zweiter Wunsch")
-	_pruefe(load("res://oberflaeche/notizbuch.gd").einkaufsliste() == ["UI_EINKAUF_1", "UI_EINKAUF_2"],
-		"Notizbuch Seite 3 zeigt zwei Wünsche")
+	_pruefe(
+		load("res://oberflaeche/notizbuch.gd").einkaufsliste() == ["UI_EINKAUF_1", "UI_EINKAUF_2"],
+		"Notizbuch Seite 3 zeigt zwei Wünsche"
+	)
 	# Reisetasche: Ab dem neunten Gegenstand kommt eine zweite Zeile, kein Feld liegt auf einem anderen
 	var tasche = load("res://skripte/reisetasche.gd").new(2)
-	tasche.auslage.assign(["Socke", "Zeugnis", "Eimer", "Dosenoeffner", "Olivenoel", "Sandale", "Olivenkranz",
-		"Schriftrolle", "Handy", "Kaugummi", "Kugelschreiber"])
+	tasche.auslage.assign(
+		[
+			"Socke",
+			"Zeugnis",
+			"Eimer",
+			"Dosenoeffner",
+			"Olivenoel",
+			"Sandale",
+			"Olivenkranz",
+			"Schriftrolle",
+			"Handy",
+			"Kaugummi",
+			"Kugelschreiber"
+		]
+	)
 	var fenster = S.REISETASCHE.instantiate()
 	S.add_child(fenster)
 	fenster.zeigen(tasche)
@@ -225,20 +278,28 @@ func _durchlauf() -> void:
 				frei = false
 	_pruefe(frei, "Reisetasche: elf Dinge in zwei Zeilen, nichts überlappt")
 	fenster.queue_free()
-	_pruefe(tasche.kommentar_zeile("Kochloeffel") == "ZS1_DACH_PIX_0520"
-		and tasche.kommentar_zeile("Socke") == "ZS1_DACH_PIX_0540"
-		and tasche.kommentar_zeile("Olivenoel") == "ZS2_DACH_PIX_0520"
-		and tasche.kommentar_zeile("Eimer") == "ZS2_DACH_PIX_0592",
-		"Reisetasche: ältere Dinge behalten Pixels Kommentar, wo er noch passt, sonst eine eigene Zeile")
+	_pruefe(
+		(
+			tasche.kommentar_zeile("Kochloeffel") == "ZS1_DACH_PIX_0520"
+			and tasche.kommentar_zeile("Socke") == "ZS1_DACH_PIX_0540"
+			and tasche.kommentar_zeile("Olivenoel") == "ZS2_DACH_PIX_0520"
+			and tasche.kommentar_zeile("Eimer") == "ZS2_DACH_PIX_0592"
+		),
+		"Reisetasche: ältere Dinge behalten Pixels Kommentar, wo er noch passt, sonst eine eigene Zeile"
+	)
 	var tasche_3 = load("res://skripte/reisetasche.gd").new(3)
-	var ohne_zeile: Array = ["Kochloeffel", "Thunfischdose", "Notizbuch", "Socke", "ZiegenfellVorleger", "Zeugnis",
-		"Eimer", "Dosenoeffner", "Leuchttrank", "Ketchup", "Olivenoel", "Sandale", "Olivenkranz", "Schriftrolle",
-		"Handy", "Kaugummi", "Kugelschreiber", "Diskus", "Wurfscheibe", "Pharaonenteller", "Schallplatte",
-		"Sonnenbrille", "OmasKekse", "Portalgeraet", "Kaffeetasse", "SchmidtsAkte", "MorseTabelle"].filter(
+	var ohne_zeile: Array = ["Kochloeffel", "Thunfischdose", "Notizbuch", "Socke", "ZiegenfellVorleger", "Zeugnis", "Eimer", "Dosenoeffner", "Leuchttrank", "Ketchup", "Olivenoel", "Sandale", "Olivenkranz", "Schriftrolle", "Handy", "Kaugummi", "Kugelschreiber", "Diskus", "Wurfscheibe", "Pharaonenteller", "Schallplatte", "Sonnenbrille", "OmasKekse", "Portalgeraet", "Kaffeetasse", "SchmidtsAkte", "MorseTabelle"].filter(
 		func(sn):
 			var z: String = tasche_3.kommentar_zeile(sn)
-			return z.is_empty() or TranslationServer.translate(z) == z)
-	_pruefe(ohne_zeile.is_empty(), "Reisetasche: im dritten Zwischenspiel hat jedes Ding eine Zeile von Pixel %s" % [ohne_zeile])
+			return z.is_empty() or TranslationServer.translate(z) == z
+	)
+	_pruefe(
+		ohne_zeile.is_empty(),
+		(
+			"Reisetasche: im dritten Zwischenspiel hat jedes Ding eine Zeile von Pixel %s"
+			% [ohne_zeile]
+		)
+	)
 	S.vorgabe_tasche = []
 	await _hotspot("drehknopf").on_click()
 	_pruefe(Z.ist("ZS2_GEPACKT"), "Reisetasche gepackt")
@@ -278,7 +339,9 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 
 
 func _warte_auf_raum(rid: String) -> void:
-	var ok := await _warte_bis(func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0)
+	var ok := await _warte_bis(
+		func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0
+	)
 	_pruefe(ok, "Raum %s erreicht" % rid)
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
@@ -333,6 +396,8 @@ func _hotspot(id: String) -> PopochiuHotspot:
 		if h.has_method("objekt_id") and h.objekt_id() == id:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
+
+
 #endregion
 
 
@@ -340,14 +405,21 @@ func _hotspot(id: String) -> PopochiuHotspot:
 ## dann Opa ansprechen (Rest mit der Einkaufsliste).
 func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
 	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
-	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
-		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	_pruefe(
+		(
+			_zustand().ist("ZS%d_ANKUNFT" % nr)
+			and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr)
+		),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr
+	)
 	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
 	var item = _i().get_item_instance(_sn(mitbringsel))
 	_i().active = item
 	await opa.on_item_used(item)
 	_i().active = null
-	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
-		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	_pruefe(
+		_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr
+	)
 	await opa.on_click()
 	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

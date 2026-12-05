@@ -13,12 +13,13 @@ func _ready() -> void:
 	input_button.button_pressed = PopochiuUtils.e.settings.auto_continue_text
 	continue_mode.button_pressed = PopochiuUtils.e.settings.auto_continue_text
 	_update_labels()
-	
+
 	# Connect to children signals
 	input_button.toggled.connect(_on_toggled)
 
 
 #endregion
+
 
 #region Private ####################################################################################
 func _update_labels() -> void:
@@ -34,6 +35,5 @@ func _on_toggled(toggled_on: bool) -> void:
 	PopochiuUtils.e.settings.auto_continue_text = toggled_on
 	continue_mode.button_pressed = toggled_on
 	_update_labels()
-
 
 #endregion

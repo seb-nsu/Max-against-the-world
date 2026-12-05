@@ -83,7 +83,10 @@ func _ergaenzen(aktion: String, e: InputEvent) -> void:
 
 #region Eingabe ####################################################################################
 func _input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+	if (
+		event is InputEventJoypadButton
+		or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5)
+	):
 		if not aktiv:
 			aktiv = true
 			zeiger = get_viewport().get_mouse_position()
@@ -107,17 +110,26 @@ func _input(event: InputEvent) -> void:
 			_klick(MOUSE_BUTTON_RIGHT, b.pressed)
 			return
 		JOY_BUTTON_DPAD_UP:
-			if b.pressed: springen(Vector2.UP)
+			if b.pressed:
+				springen(Vector2.UP)
 		JOY_BUTTON_DPAD_DOWN:
-			if b.pressed: springen(Vector2.DOWN)
+			if b.pressed:
+				springen(Vector2.DOWN)
 		JOY_BUTTON_DPAD_LEFT:
-			if b.pressed: springen(Vector2.LEFT)
+			if b.pressed:
+				springen(Vector2.LEFT)
 		JOY_BUTTON_DPAD_RIGHT:
-			if b.pressed: springen(Vector2.RIGHT)
+			if b.pressed:
+				springen(Vector2.RIGHT)
 		JOY_BUTTON_RIGHT_SHOULDER:
-			if b.pressed: inventar_umschalten()
+			if b.pressed:
+				inventar_umschalten()
 		JOY_BUTTON_Y:
-			if b.pressed and is_instance_valid(Spiel.hud) and Spiel.hud.has_method("pfote_druecken"):
+			if (
+				b.pressed
+				and is_instance_valid(Spiel.hud)
+				and Spiel.hud.has_method("pfote_druecken")
+			):
 				Spiel.hud.pfote_druecken()
 		_:
 			return
@@ -131,7 +143,9 @@ func _process(delta: float) -> void:
 	# Nur der Stick bewegt; das Steuerkreuz springt (siehe _input)
 	var stick := Vector2.ZERO
 	for geraet in Input.get_connected_joypads():
-		var s := Vector2(Input.get_joy_axis(geraet, JOY_AXIS_LEFT_X), Input.get_joy_axis(geraet, JOY_AXIS_LEFT_Y))
+		var s := Vector2(
+			Input.get_joy_axis(geraet, JOY_AXIS_LEFT_X), Input.get_joy_axis(geraet, JOY_AXIS_LEFT_Y)
+		)
 		if s.length() > stick.length():
 			stick = s
 	if stick.length() < TOTZONE:
@@ -170,6 +184,7 @@ func _ebene(n: Node) -> CanvasLayer:
 
 #endregion
 
+
 #region Zeiger #####################################################################################
 func zeiger_setzen(pos: Vector2) -> void:
 	var groesse := get_viewport().get_visible_rect().size
@@ -190,7 +205,9 @@ func _klick(knopf: MouseButton, gedrueckt: bool) -> void:
 	k.position = zeiger
 	k.global_position = zeiger
 	if gedrueckt:
-		k.button_mask = MOUSE_BUTTON_MASK_LEFT if knopf == MOUSE_BUTTON_LEFT else MOUSE_BUTTON_MASK_RIGHT
+		k.button_mask = (
+			MOUSE_BUTTON_MASK_LEFT if knopf == MOUSE_BUTTON_LEFT else MOUSE_BUTTON_MASK_RIGHT
+		)
 	_senden(k)
 
 
@@ -307,7 +324,5 @@ static func punkt(c: PopochiuClickable) -> Vector2:
 			mitte += p
 		mitte /= poly.size()
 	return c.global_position + c.interaction_polygon_position + mitte
-
-
 
 #endregion

@@ -18,42 +18,42 @@ extends RefCounted
 
 const ZEILE := {
 	# Gegenwart
-	"P0_DACH_MAX_0280": "dosenoeffner",        # „Und … Zisch.“
-	"P0_DACH_OPA_0500": "fernseher_an",        # „Das Bild ist da!“
-	"P0_DACH_MAX_0213": "pixel_schnurren",     # „Er schnurrt im Schlaf.“
-	"FI_ABSP_NAR_0010": "kanal_rauschen",      # Max dreht im Vorbeigehen am Knopf
-	"FI_SUPM_NAR_0050": "tuergong",            # Schnitt vor die Ladentür
-	"FI_SUPM_NAR_0090": "tuergong",            # „Die Tür gleitet auf.“
+	"P0_DACH_MAX_0280": "dosenoeffner",  # „Und … Zisch.“
+	"P0_DACH_OPA_0500": "fernseher_an",  # „Das Bild ist da!“
+	"P0_DACH_MAX_0213": "pixel_schnurren",  # „Er schnurrt im Schlaf.“
+	"FI_ABSP_NAR_0010": "kanal_rauschen",  # Max dreht im Vorbeigehen am Knopf
+	"FI_SUPM_NAR_0050": "tuergong",  # Schnitt vor die Ladentür
+	"FI_SUPM_NAR_0090": "tuergong",  # „Die Tür gleitet auf.“
 	# Welt 1
-	"W1_DORF_MAX_0270": "amboss",              # „Da drin hämmert jemand“
-	"W1_SCHM_MAX_0110": "amboss",              # „Klong.“
-	"W1_STAB_MAX_0590": "zauberfunken",        # „Schwing.“
-	"W1_HOGG_NAR_0790": "zauberfunken",        # der Kessel leuchtet auf
-	"FI_RAET_NAR_0030": "zauberfunken",        # Zeldina am Riegel
+	"W1_DORF_MAX_0270": "amboss",  # „Da drin hämmert jemand“
+	"W1_SCHM_MAX_0110": "amboss",  # „Klong.“
+	"W1_STAB_MAX_0590": "zauberfunken",  # „Schwing.“
+	"W1_HOGG_NAR_0790": "zauberfunken",  # der Kessel leuchtet auf
+	"FI_RAET_NAR_0030": "zauberfunken",  # Zeldina am Riegel
 	"W1_HOGG_MAX_0630": "korken",
 	"W1_HOGG_PIX_0640": "korken",
 	"W1_HOGG_PIX_0650": "korken",
 	"W1_HOGG_PIX_0660": "korken",
 	"W1_HOGG_MAX_0770": "korken",
-	"W1_TAV_MIN_0910": "pixel_fauchen",        # Minka: „Chhh!“
+	"W1_TAV_MIN_0910": "pixel_fauchen",  # Minka: „Chhh!“
 	"W1_TAV_MIN_0940": "pixel_miau",
 	"W1_TAV_MIN_0960": "pixel_schnurren",
 	"W1_TAV_MIN_0980": "pixel_miau",
-	"W1_WASS_MAX_0105": "schnarchen",          # die Beule im Teppich
+	"W1_WASS_MAX_0105": "schnarchen",  # die Beule im Teppich
 	# Welt 2
 	"W2_NIL_NAR_0110": "krokodil_platschen",
-	"W2_THRO_HOF_0030": "pixel_fauchen",       # Hofkater: „Fsssch.“
+	"W2_THRO_HOF_0030": "pixel_fauchen",  # Hofkater: „Fsssch.“
 	"W2_DUEL_HOF_0020": "pixel_fauchen",
 	"W2_DUEL_HOF_0350": "pixel_fauchen",
-	"W2_GRAB_STM_0020": "stein_schleifen",     # der Steinmetz macht den Grabstein
+	"W2_GRAB_STM_0020": "stein_schleifen",  # der Steinmetz macht den Grabstein
 	"W2_KRON_MAX_0070": "badewanne",
 	"W2_KRON_MAX_0090": "badewanne",
-	"W2_TAG1_NAR_0080": "stadion_jubel",       # Ziellinie
+	"W2_TAG1_NAR_0080": "stadion_jubel",  # Ziellinie
 	"W2_FINA_NAR_0160": "diskus",
 	"W2_FINA_NAR_0165": "diskus",
 	"W2_FINA_NAR_0170": "diskus",
 	"W2_FINA_NAR_0180": "diskus",
-	"W2_RING_NAR_0190": "schnarchen",          # Ciceros Rede im Zeitraffer
+	"W2_RING_NAR_0190": "schnarchen",  # Ciceros Rede im Zeitraffer
 	# Welt 3
 	"W3_STR_MAX_0330": "telefonzelle",
 	"W3_ENDE_NAR_0090": "telefonzelle",
@@ -63,8 +63,8 @@ const ZEILE := {
 	"W3_KAM3_NAR_0150": "gummihuhn",
 	# Welt 4
 	"W4_SIT_MAX_0030": "jingle/lachkonserve",  # „Jemand lacht“
-	"W4_GLUE_GER_0180": "jingle/gluecksrad",   # „Drei von drei!“
-	"W4_KAPI_NAR_0050": "comic_schlag",        # der Amboss trifft Pixel
+	"W4_GLUE_GER_0180": "jingle/gluecksrad",  # „Drei von drei!“
+	"W4_KAPI_NAR_0050": "comic_schlag",  # der Amboss trifft Pixel
 	"W4_WERB_NAR_0230": "amboss",
 	"W4_ARCH_MAX_0060": "muellpresse",
 	"W4_ARCH_MAX_0120": "muellpresse",
@@ -72,30 +72,40 @@ const ZEILE := {
 
 ## Stücke, die mitten in einer Szene einsetzen (04-audio.md, Musik: Finale und gesungene Stücke)
 const MUSIK := {
-	"W1_BERG_GO1_0620": "lied_goblin",       # das Arbeitslied
+	"W1_BERG_GO1_0620": "lied_goblin",  # das Arbeitslied
 	"W1_BERG_MAX_0640": "raum",
-	"W1_WALD_WAL_0490": "lied_waldemar",     # Waldemars Nummer im Zauberwald
+	"W1_WALD_WAL_0490": "lied_waldemar",  # Waldemars Nummer im Zauberwald
 	"W1_WALD_WAL_0550": "raum",
-	"FI_DACH_NAR_0190": "finale_maschine",   # „Die Maschine brummt an.“
-	"FI_AUFL_NAR_0010": "finale_geburtstag", # „Die Maschine seufzt.“
-	"FI_SUPM_NAR_0090": "titel",             # Schwarzblende
-	"FI_ABSP_NAR_0100": "abspann",           # die Abspann-Fotos
-	"FI_ABSP_WAL_0160": "lied_waldemar",     # Waldemars Nummer im Abspann
+	"FI_DACH_NAR_0190": "finale_maschine",  # „Die Maschine brummt an.“
+	"FI_AUFL_NAR_0010": "finale_geburtstag",  # „Die Maschine seufzt.“
+	"FI_SUPM_NAR_0090": "titel",  # Schwarzblende
+	"FI_ABSP_NAR_0100": "abspann",  # die Abspann-Fotos
+	"FI_ABSP_WAL_0160": "lied_waldemar",  # Waldemars Nummer im Abspann
 }
 
 ## Gesungene Zeilen (04-audio.md, gesungene Stücke; 05-spielsysteme.md, Untertitel): Der Text
 ## erscheint kursiv mit einer Note davor und bleibt auch bei „Untertitel aus“ stehen, damit kein
 ## Rätsel an einer verschluckten Silbe hängt. Der Werbejingle hat keine gesungene Zeile im Skript.
 const LIED := [
-	"W1_BERG_GO1_0620", "W1_BERG_GO1_0630",       # das Arbeitslied der Goblins (Passwort-Teil)
-	"W1_WALD_WAL_0490", "W1_WALD_WAL_0500",       # Waldemars Nummer im Zauberwald
-	"FI_ABSP_WAL_0160", "FI_ABSP_WAL_0170", "FI_ABSP_WAL_0180", "FI_ABSP_WAL_0190",  # Abspann
+	"W1_BERG_GO1_0620",
+	"W1_BERG_GO1_0630",  # das Arbeitslied der Goblins (Passwort-Teil)
+	"W1_WALD_WAL_0490",
+	"W1_WALD_WAL_0500",  # Waldemars Nummer im Zauberwald
+	"FI_ABSP_WAL_0160",
+	"FI_ABSP_WAL_0170",
+	"FI_ABSP_WAL_0180",
+	"FI_ABSP_WAL_0190",  # Abspann
 ]
 
 ## Laute statt Stimme (04-audio.md, Nebenstimmen: „Laute als Geräusch“)
 const LAUT := {
-	"ZIE": "ziege", "XXL": "ziege", "HUH": "huhn", "SWA": "pixel_fauchen",
-	"PIE": "piepsi", "ZOM": "zombie", "LOE": "loewe",
+	"ZIE": "ziege",
+	"XXL": "ziege",
+	"HUH": "huhn",
+	"SWA": "pixel_fauchen",
+	"PIE": "piepsi",
+	"ZOM": "zombie",
+	"LOE": "loewe",
 }
 
 ## Tonhöhe eines Lauts je Kürzel (1.0 = wie aufgenommen): Die XXL-Ziege meckert tiefer und länger.
@@ -108,41 +118,63 @@ const LAUT_DAZU := {
 
 const OBJEKT := {
 	# Gegenwart
-	"fernseher": "fernseher_an", "drehknopf": "kanal_rauschen",
+	"fernseher": "fernseher_an",
+	"drehknopf": "kanal_rauschen",
 	# Welt 2
-	"sanduhr": "sanduhr", "sanduhr_olympia": "sanduhr", "sanduhr_syrakus": "sanduhr",
+	"sanduhr": "sanduhr",
+	"sanduhr_olympia": "sanduhr",
+	"sanduhr_syrakus": "sanduhr",
 	"badewanne": "badewanne",
 	# Welt 3
-	"telefonzelle": "telefonzelle", "radiowecker": "radiowecker",
-	"klingelnder_radiowecker": "radiowecker", "eieruhr": "eieruhr",
-	"terminal": "terminal", "automat": "terminal", "kartenleser": "terminal",
-	"datenanschluss": "terminal", "laser": "laser",
+	"telefonzelle": "telefonzelle",
+	"radiowecker": "radiowecker",
+	"klingelnder_radiowecker": "radiowecker",
+	"eieruhr": "eieruhr",
+	"terminal": "terminal",
+	"automat": "terminal",
+	"kartenleser": "terminal",
+	"datenanschluss": "terminal",
+	"laser": "laser",
 	# Welt 4
-	"gluecksrad": "gluecksrad_ticken", "lachkonserven_maschine": "jingle/lachkonserve",
-	"lichtroehre": "lichtroehre", "lichtroehre_in_der_savanne": "lichtroehre",
-	"lichtroehre_im_comic_kanal": "lichtroehre", "muellpresse": "muellpresse",
+	"gluecksrad": "gluecksrad_ticken",
+	"lachkonserven_maschine": "jingle/lachkonserve",
+	"lichtroehre": "lichtroehre",
+	"lichtroehre_in_der_savanne": "lichtroehre",
+	"lichtroehre_im_comic_kanal": "lichtroehre",
+	"muellpresse": "muellpresse",
 }
 
 const GEGENSTAND := {
-	"portalgeraet": "portalgeraet", "gummihuhn": "gummihuhn",
-	"lichtroehre_deluxe": "lichtroehre", "taste_rueckspulen": "rueckspulen",
+	"portalgeraet": "portalgeraet",
+	"gummihuhn": "gummihuhn",
+	"lichtroehre_deluxe": "lichtroehre",
+	"taste_rueckspulen": "rueckspulen",
 	"taste_pause": "pause",
 }
 
 ## Schritte: Raum → Kennung. Räume ohne Eintrag bleiben ohne Schritte.
 const SCHRITT_MAX := {
 	"wohnzimmer": "schritt_teppich",
-	"turmkeller": "schritt_stein", "abstellkammer_1": "schritt_stein",
-	"abstellkammern": "schritt_stein", "thronsaal": "schritt_stein",
-	"nil_delta": "sand_schritte", "sphinx": "sand_schritte",
-	"thronsaal_ramses": "schritt_stein", "palastkueche": "schritt_stein",
-	"faehrsteg_olympia": "schritt_stein", "agora": "schritt_stein",
-	"startbuero": "schritt_stein", "stadion": "schritt_stein",
-	"hafen_syrakus": "schritt_stein", "werkstatt": "schritt_stein",
+	"turmkeller": "schritt_stein",
+	"abstellkammer_1": "schritt_stein",
+	"abstellkammern": "schritt_stein",
+	"thronsaal": "schritt_stein",
+	"nil_delta": "sand_schritte",
+	"sphinx": "sand_schritte",
+	"thronsaal_ramses": "schritt_stein",
+	"palastkueche": "schritt_stein",
+	"faehrsteg_olympia": "schritt_stein",
+	"agora": "schritt_stein",
+	"startbuero": "schritt_stein",
+	"stadion": "schritt_stein",
+	"hafen_syrakus": "schritt_stein",
+	"werkstatt": "schritt_stein",
 }
 const SCHRITT_PIXEL := {
-	"dachboden": "pfoten_holz", "treppenhaus": "pfoten_holz",
-	"nil_delta": "sand_schritte", "sphinx": "sand_schritte",
+	"dachboden": "pfoten_holz",
+	"treppenhaus": "pfoten_holz",
+	"nil_delta": "sand_schritte",
+	"sphinx": "sand_schritte",
 }
 ## Sekunden zwischen zwei Schritten
 const SCHRITT_TAKT_MAX := 0.34

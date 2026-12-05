@@ -35,7 +35,9 @@ func _lauf() -> void:
 	await _warte_bis(func(): return root.get_node("E").in_room, 15.0)
 	if welt != "prolog":
 		S.welt_beginnen(welt)
-		await _warte_bis(func(): return S.in_szene == 0 and _raum_id() not in ["", "wohnzimmer"], 30.0)
+		await _warte_bis(
+			func(): return S.in_szene == 0 and _raum_id() not in ["", "wohnzimmer"], 30.0
+		)
 	S.in_szene = 0
 	for s in schalter.split(",", false):
 		if "=" in s:
@@ -53,11 +55,11 @@ func _lauf() -> void:
 	S.hinstellen(f, Vector2(x1, y))
 	S.testmodus = false
 	if root.get_node("R").current.has_method("_effekte_setzen"):
-		root.get_node("R").current._effekte_setzen()   # im Testmodus beim Betreten ausgelassen
+		root.get_node("R").current._effekte_setzen()  # im Testmodus beim Betreten ausgelassen
 	for i in 10:
 		await process_frame
 	_aufnehmen(figur, 12.0)
-	if x1 == x2:   # gleiche Stelle: die Bewegung „anim“ als Geste abspielen (Gesten in Spieltempo prüfen)
+	if x1 == x2:  # gleiche Stelle: die Bewegung „anim“ als Geste abspielen (Gesten in Spieltempo prüfen)
 		await create_timer(0.3).timeout
 		await f.geste(anim)
 	else:

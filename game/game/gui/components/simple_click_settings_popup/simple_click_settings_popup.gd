@@ -18,13 +18,14 @@ const TWO_DECIMAL_SPEED_FORMAT = "%.2fx"
 #region Godot ######################################################################################
 func _ready() -> void:
 	super()
-	
-	if Engine.is_editor_hint(): return
-	
+
+	if Engine.is_editor_hint():
+		return
+
 	# Set default values
 	text_speed.value = BASE_SPEED - PopochiuUtils.e.text_speed
 	text_speed_label.text = TWO_DECIMAL_SPEED_FORMAT % PopochiuUtils.e.text_speed
-	
+
 	# Connect to children signals
 	save.pressed.connect(_on_save_pressed)
 	load.pressed.connect(_on_load_pressed)
@@ -34,6 +35,7 @@ func _ready() -> void:
 
 
 #endregion
+
 
 #region Private ####################################################################################
 func _on_save_pressed() -> void:
@@ -55,6 +57,5 @@ func _on_quit_pressed() -> void:
 func _on_text_speed_changed(value: float) -> void:
 	PopochiuUtils.e.text_speed = BASE_SPEED - value
 	text_speed_label.text = TWO_DECIMAL_SPEED_FORMAT % PopochiuUtils.e.text_speed
-
 
 #endregion

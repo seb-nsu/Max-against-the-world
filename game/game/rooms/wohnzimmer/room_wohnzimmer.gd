@@ -4,7 +4,7 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_wohnzimmer_state.gd')
+const Data := preload("room_wohnzimmer_state.gd")
 
 var state: Data = load("res://game/rooms/wohnzimmer/room_wohnzimmer.tres")
 
@@ -202,13 +202,13 @@ func _aufstehen() -> void:
 	var groesse := Vector2(sitzend.texture.get_size()) * POSE_SKALA
 	sitzend.position = SITZEN_FUESSE - Vector2(groesse.x / 2.0, groesse.y)
 	sitzend.modulate.a = 0.0
-	sitzend.z_index = 1   # vor der Armlehne, solange die noch da ist
+	sitzend.z_index = 1  # vor der Armlehne, solange die noch da ist
 	get_node("Props").add_child(sitzend)
 	var t := create_tween()
 	t.set_parallel()
 	t.tween_property(liegend, "modulate:a", 0.0, 0.3)
 	t.tween_property(sitzend, "modulate:a", 1.0, 0.3)
-	t.chain().tween_callback(_weg.bind(lehne))   # Armlehne verschwindet mit dem Liegenden
+	t.chain().tween_callback(_weg.bind(lehne))  # Armlehne verschwindet mit dem Liegenden
 	t.tween_interval(0.45)
 	var bild := C.player.get_node_or_null("Sprite2D") as CanvasItem
 	t.chain().tween_property(sitzend, "modulate:a", 0.0, 0.3)
@@ -224,7 +224,7 @@ func _aufstehen() -> void:
 ## dem Liegenden.
 func _vom_sofa_aufstehen(liegend: Sprite2D, lehne: Sprite2D) -> void:
 	var m: CQFigur = C.player
-	m.geste("vom_sofa_aufstehen", false, CQFigur.GESTE_HALTEN, 0, 0)   # erstes Bild halten
+	m.geste("vom_sofa_aufstehen", false, CQFigur.GESTE_HALTEN, 0, 0)  # erstes Bild halten
 	var t := create_tween().set_parallel()
 	t.tween_property(liegend, "modulate:a", 0.0, 0.35)
 	var bild := m.get_node_or_null("Sprite2D") as CanvasItem
@@ -245,26 +245,32 @@ func _weg(knoten: Node) -> void:
 
 #endregion
 
+
 func _nach_uebergang() -> void:
 	if not _intro:
 		return
 	_intro = false
-	await Spiel.szene([
-		Spiel.z("MAX", "P0_WOHN_MAX_0002"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0004"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0006"),
-		_aufblenden,
-		Spiel.z("MAX", "P0_WOHN_MAX_0010"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0020"),
-		Spiel.z("OPA", "P0_WOHN_OPA_0030"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0040"),
-		Spiel.z("OPA", "P0_WOHN_OPA_0042"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0044"),
-		Spiel.z("OPA", "P0_WOHN_OPA_0050"),
-		Spiel.z("MAX", "P0_WOHN_MAX_0060"),
-		_aufstehen,
-		Spiel.z("MAX", "P0_WOHN_MAX_0070"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "P0_WOHN_MAX_0002"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0004"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0006"),
+				_aufblenden,
+				Spiel.z("MAX", "P0_WOHN_MAX_0010"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0020"),
+				Spiel.z("OPA", "P0_WOHN_OPA_0030"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0040"),
+				Spiel.z("OPA", "P0_WOHN_OPA_0042"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0044"),
+				Spiel.z("OPA", "P0_WOHN_OPA_0050"),
+				Spiel.z("MAX", "P0_WOHN_MAX_0060"),
+				_aufstehen,
+				Spiel.z("MAX", "P0_WOHN_MAX_0070"),
+			]
+		)
+	)
 	await _aufblenden()  # falls die Szene übersprungen wurde
 	await _aufstehen()
 	# Autospeicher „Anfang Welt“ (05-spielsysteme.md, Speichern)
@@ -284,7 +290,11 @@ var _mund_zeit := 0.0
 func _process(delta: float) -> void:
 	super(delta)
 	_tv_weiter(delta)
-	if Engine.is_editor_hint() or not is_instance_valid(_liegend) or not is_instance_valid(C.player):
+	if (
+		Engine.is_editor_hint()
+		or not is_instance_valid(_liegend)
+		or not is_instance_valid(C.player)
+	):
 		return
 	if _mund_zu == null:
 		_mund_zu = _liegend.texture

@@ -63,7 +63,9 @@ func zeigen(b: CQTestbildBalken) -> void:
 ## sonst „falsch“), wie früher die Auswahl aus drei Reihenfolgen.
 func runde() -> String:
 	if automatik():
-		var w := int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		var w := (
+			int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		)
 		Telemetrie.auswahl("UI_W4_BALKEN_HELL_DUNKEL" if w == 0 else "UI_W4_BALKEN_BUNT", w)
 		if w == 0:
 			balken.loesen()
@@ -105,7 +107,10 @@ func _glitzern() -> void:
 			f.color = Color(1, 1, 0.8)
 			f.size = Vector2(2, 2)
 			f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			f.position = k.position + Vector2([0.0, BALKEN_GROESSE.x - 2.0][j % 2], randf_range(0, BALKEN_GROESSE.y))
+			f.position = (
+				k.position
+				+ Vector2([0.0, BALKEN_GROESSE.x - 2.0][j % 2], randf_range(0, BALKEN_GROESSE.y))
+			)
 			_fenster.add_child(f)
 			var t := f.create_tween()
 			t.tween_property(f, "scale", Vector2(2, 2), 0.15)
@@ -132,14 +137,21 @@ func _geklickt(i: int) -> void:
 
 ## Ziehen: Maus über einem anderen Balken loslassen tauscht beide.
 func _input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+	if not (
+		event is InputEventMouseButton
+		and not event.pressed
+		and event.button_index == MOUSE_BUTTON_LEFT
+	):
 		return
 	var von := _gezogen
 	_gezogen = -1
 	if von < 0 or not wartet:
 		return
 	for j in knoepfe.size():
-		if j != von and knoepfe[j].get_global_rect().has_point(knoepfe[j].get_global_mouse_position()):
+		if (
+			j != von
+			and knoepfe[j].get_global_rect().has_point(knoepfe[j].get_global_mouse_position())
+		):
 			_gewaehlt = -1
 			zug_melden(["tausch", von, j])
 			get_viewport().set_input_as_handled()

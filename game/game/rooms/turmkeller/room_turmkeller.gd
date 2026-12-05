@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_turmkeller_state.gd')
+const Data := preload("room_turmkeller_state.gd")
 
 var state: Data = load("res://game/rooms/turmkeller/room_turmkeller.tres")
-
 
 var _erster_besuch := false
 
@@ -51,7 +50,13 @@ func _besen_ort(n: int, t: float) -> Vector2:
 			var k := absf(fposmod(t * 0.18, 2.0) - 1.0)
 			return Vector2(150, 342).lerp(Vector2(228, 286), k)
 		1:  # Zickzack
-			var punkte := [Vector2(286, 352), Vector2(356, 326), Vector2(288, 298), Vector2(356, 270), Vector2(300, 252)]
+			var punkte := [
+				Vector2(286, 352),
+				Vector2(356, 326),
+				Vector2(288, 298),
+				Vector2(356, 270),
+				Vector2(300, 252)
+			]
 			var weg := fposmod(t * 0.25, 2.0 * (punkte.size() - 1))
 			var i := int(weg)
 			if i >= punkte.size() - 1:
@@ -105,20 +110,22 @@ func _patrouille_anpassen() -> void:
 		sp = Sprite2D.new()
 		sp.name = name
 		sp.texture = load(BESEN_BILD)
-		sp.hframes = _besen_spalten if _besen_spalten > 0 else int(sp.texture.get_width() / _besen_zelle.x)
+		sp.hframes = (
+			_besen_spalten if _besen_spalten > 0 else int(sp.texture.get_width() / _besen_zelle.x)
+		)
 		sp.vframes = maxi(1, int(sp.texture.get_height() / _besen_zelle.y))
 		sp.centered = false
 		sp.offset = Vector2(-_besen_zelle.x / 2.0, -_besen_zelle.y)
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		get_node("Props").add_child(sp)
-		_schatten_unter(sp, 42.0, 0.0)   # Breite des Besens selbst, nicht der Zelle
+		_schatten_unter(sp, 42.0, 0.0)  # Breite des Besens selbst, nicht der Zelle
 
 
 func _process(delta: float) -> void:
 	super(delta)
 	if Engine.is_editor_hint() or not has_node("Props"):
 		return
-	if not Spiel.testmodus:   # Bildvergleich und Tests: Besen stehen fest
+	if not Spiel.testmodus:  # Bildvergleich und Tests: Besen stehen fest
 		_besen_zeit += delta
 	for n in 3:
 		var sp := get_node("Props").get_node_or_null("Patrouille_%d" % n) as Sprite2D
@@ -133,10 +140,10 @@ func _process(delta: float) -> void:
 			var f := clampf(k / 2.0, 0.0, 1.0)
 			vorher = ort.lerp(KAMMERTUER, clampf(f - 0.03, 0.0, 1.0))
 			ort = ort.lerp(KAMMERTUER, f)
-			sp.modulate.a = 1.0 - clampf((k - 2.0) / 0.4, 0.0, 1.0)   # in der Tür ausblenden
+			sp.modulate.a = 1.0 - clampf((k - 2.0) / 0.4, 0.0, 1.0)  # in der Tür ausblenden
 			sp.visible = k < 2.4
 		elif Zustand.ist("W1_KREUZUNG_%d" % (n + 1)):
-			sp.visible = false   # ist schon in der Kammer
+			sp.visible = false  # ist schon in der Kammer
 			continue
 		sp.position = ort
 		var s := 0.55 + 0.3 * clampf((ort.y - 222.0) / 137.0, 0.0, 1.0)
@@ -174,7 +181,7 @@ func kreuzung_pixel(n: int) -> void:
 	var zeile: String = SPUR_ZEILEN[spuren()]
 	Zustand.setze("W1_KREUZUNG_%d" % n)
 	if not Spiel.testmodus:
-		_abbiegen[n - 1] = _besen_zeit   # der Besen dieser Route folgt sichtbar der Spur zur Kammertür
+		_abbiegen[n - 1] = _besen_zeit  # der Besen dieser Route folgt sichtbar der Spur zur Kammertür
 	await Spiel.sagen("PIX", zeile)
 
 
@@ -222,7 +229,16 @@ func _besen_fegt_max() -> void:
 	var naechster: Sprite2D = null
 	for i in 3:
 		var b := get_node("Props").get_node_or_null("Patrouille_%d" % i) as Sprite2D
-		if b and (naechster == null or b.position.distance_to(C.Max.position) < naechster.position.distance_to(C.Max.position)):
+		if (
+			b
+			and (
+				naechster == null
+				or (
+					b.position.distance_to(C.Max.position)
+					< naechster.position.distance_to(C.Max.position)
+				)
+			)
+		):
 			naechster = b
 	if naechster:
 		naechster.visible = false
@@ -234,4 +250,3 @@ func _besen_fegt_max() -> void:
 	C.Max.visible = true
 	if naechster:
 		naechster.visible = true
-

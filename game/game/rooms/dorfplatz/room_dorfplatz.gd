@@ -4,7 +4,7 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_dorfplatz_state.gd')
+const Data := preload("room_dorfplatz_state.gd")
 
 var state: Data = load("res://game/rooms/dorfplatz/room_dorfplatz.tres")
 
@@ -22,38 +22,43 @@ func _nach_uebergang() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		_landung,
-		Spiel.z("MAX", "W1_ANK_MAX_0010"),
-		_pixel_haltung.bind("idle"),   # setzt sich kerzengerade hin (0020)
-		Spiel.z("PIX", "W1_ANK_PIX_0020"),
-		_max_setzt_sich,
-		Spiel.z("MAX", "W1_ANK_MAX_0030"),
-		Spiel.z("PIX", "W1_ANK_PIX_0040"),
-		_max_steht_auf,
-		Spiel.z("MAX", "W1_ANK_MAX_0050"),
-		Spiel.z("PIX", "W1_ANK_PIX_0051"),
-		Spiel.z("MAX", "W1_ANK_MAX_0060"),
-		Spiel.nahansicht_zeigen.bind("opas_zettel"),
-		Spiel.z("OPA", "W1_ANK_OPA_0070"),
-		Spiel.z("MAX", "W1_ANK_MAX_0080"),
-		Spiel.z("PIX", "W1_ANK_PIX_0090"),
-		_toadi_rennt_herbei,
-		Spiel.z("TOA", "W1_ANK_TOA_0100"),
-		_max_dreht_sich_um,
-		Spiel.z("MAX", "W1_ANK_MAX_0110"),
-		Spiel.z("TOA", "W1_ANK_TOA_0120"),
-		Spiel.z("MAX", "W1_ANK_MAX_0121"),
-		Spiel.z("TOA", "W1_ANK_TOA_0130"),
-		Spiel.z("MAX", "W1_ANK_MAX_0140"),
-		Spiel.z("TOA", "W1_ANK_TOA_0150"),
-		Spiel.z("PIX", "W1_ANK_PIX_0160"),
-		Spiel.z("MAX", "W1_ANK_MAX_0210"),
-		Spiel.z("PIX", "W1_ANK_PIX_0220"),
-		_pixel_geht_los,
-		Spiel.z("MAX", "W1_ANK_MAX_0230"),
-		Spiel.z("PIX", "W1_ANK_PIX_0240"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				_landung,
+				Spiel.z("MAX", "W1_ANK_MAX_0010"),
+				_pixel_haltung.bind("idle"),  # setzt sich kerzengerade hin (0020)
+				Spiel.z("PIX", "W1_ANK_PIX_0020"),
+				_max_setzt_sich,
+				Spiel.z("MAX", "W1_ANK_MAX_0030"),
+				Spiel.z("PIX", "W1_ANK_PIX_0040"),
+				_max_steht_auf,
+				Spiel.z("MAX", "W1_ANK_MAX_0050"),
+				Spiel.z("PIX", "W1_ANK_PIX_0051"),
+				Spiel.z("MAX", "W1_ANK_MAX_0060"),
+				Spiel.nahansicht_zeigen.bind("opas_zettel"),
+				Spiel.z("OPA", "W1_ANK_OPA_0070"),
+				Spiel.z("MAX", "W1_ANK_MAX_0080"),
+				Spiel.z("PIX", "W1_ANK_PIX_0090"),
+				_toadi_rennt_herbei,
+				Spiel.z("TOA", "W1_ANK_TOA_0100"),
+				_max_dreht_sich_um,
+				Spiel.z("MAX", "W1_ANK_MAX_0110"),
+				Spiel.z("TOA", "W1_ANK_TOA_0120"),
+				Spiel.z("MAX", "W1_ANK_MAX_0121"),
+				Spiel.z("TOA", "W1_ANK_TOA_0130"),
+				Spiel.z("MAX", "W1_ANK_MAX_0140"),
+				Spiel.z("TOA", "W1_ANK_TOA_0150"),
+				Spiel.z("PIX", "W1_ANK_PIX_0160"),
+				Spiel.z("MAX", "W1_ANK_MAX_0210"),
+				Spiel.z("PIX", "W1_ANK_PIX_0220"),
+				_pixel_geht_los,
+				Spiel.z("MAX", "W1_ANK_MAX_0230"),
+				Spiel.z("PIX", "W1_ANK_PIX_0240"),
+			]
+		)
+	)
 	# Auch nach Überspringen (Esc) alle an ihrem Platz und aufrecht
 	_max_lage(0.0)
 	_max_pose("")
@@ -88,7 +93,7 @@ func _landung_vorbereiten() -> void:
 	if is_instance_valid(C.Pixel) and has_character("Pixel"):
 		_ziel_pix = C.Pixel.position
 		Spiel.hinstellen(C.Pixel, _ziel_pix + Vector2(0, -400))
-		_pixel_haltung("stehen")   # landet auf allen vier Pfoten
+		_pixel_haltung("stehen")  # landet auf allen vier Pfoten
 	if has_character("Toadi"):
 		# R5-AN-53: Toadi rennt bis auf rund 80 Pixel an Max heran (nicht nur an den Bildrand) und
 		# stellt sich nicht in Pixel, der neben Max landet.
@@ -114,11 +119,19 @@ func _landung() -> void:
 	if _max_gesten():
 		await _max_pose("")
 		C.Max.geste("fallen", false, CQFigur.GESTE_HALTEN)
-		fall = maxf(0.3, C.Max.bild_zeit("fallen", 3))   # Bild 3: Aufprall
+		fall = maxf(0.3, C.Max.bild_zeit("fallen", 3))  # Bild 3: Aufprall
 	var t := create_tween()
-	t.tween_property(C.Max, "position", _ziel_max, fall).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(C.Max, "position", _ziel_max, fall).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_IN
+	)
 	if _ziel_pix != Vector2.ZERO:
-		t.parallel().tween_property(C.Pixel, "position", _ziel_pix, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		(
+			t
+			. parallel()
+			. tween_property(C.Pixel, "position", _ziel_pix, 0.55)
+			. set_trans(Tween.TRANS_QUAD)
+			. set_ease(Tween.EASE_IN)
+		)
 	await t.finished
 	# AP-04: Popochiu merkt sich sonst die Startstelle über dem Bild und setzt beim nächsten Bildwechsel zurück
 	Spiel.hinstellen(C.Max, _ziel_max)
@@ -142,7 +155,7 @@ func _pixel_geht_los() -> void:
 	_ziel_pix = Vector2(maxf(170.0, _ziel_pix.x - 110.0), _ziel_pix.y)
 	if Spiel.testmodus or E.cutscene_skipped:
 		return
-	C.Pixel.walk_to(_ziel_pix)   # nicht abwarten: Max redet weiter
+	C.Pixel.walk_to(_ziel_pix)  # nicht abwarten: Max redet weiter
 
 
 ## 0100: Toadi rennt von rechts auf den Platz und ruft dabei (Regie „Rennen-Animation von rechts“);
@@ -159,19 +172,26 @@ func _toadi_rennt_herbei() -> void:
 	# Toadi rennt wirklich (Review Fund 8b): Gehzyklus doppelt so schnell, auch während er ruft
 	var ap := C.Toadi.get_node("AnimationPlayer") as AnimationPlayer
 	var t := create_tween()
-	t.tween_method(func(k: float):
-		Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
-		if ap.current_animation != "walk" and ap.has_animation("walk"):
-			ap.play("walk")
-		ap.speed_scale = 2.0, 0.0, 1.0, 1.3)
-	t.finished.connect(func():
-		ap.speed_scale = 1.0
-		if C.Toadi.is_talking:
-			ap.play("talk")
-		else:
-			C.Toadi._play_idle()
-			# außer Atem nach dem Rennen (W1-B02 „keuchen“), bis er „Du!“ ruft
-			C.Toadi.geste_halten("keuchen", 2.4, false))
+	t.tween_method(
+		func(k: float):
+			Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
+			if ap.current_animation != "walk" and ap.has_animation("walk"):
+				ap.play("walk")
+			ap.speed_scale = 2.0,
+		0.0,
+		1.0,
+		1.3
+	)
+	t.finished.connect(
+		func():
+			ap.speed_scale = 1.0
+			if C.Toadi.is_talking:
+				ap.play("talk")
+			else:
+				C.Toadi._play_idle()
+				# außer Atem nach dem Rennen (W1-B02 „keuchen“), bis er „Du!“ ruft
+				C.Toadi.geste_halten("keuchen", 2.4, false)
+	)
 	_toadi_start = C.Toadi.position
 	# nicht abwarten: Toadi ruft, während er rennt
 
@@ -205,7 +225,13 @@ func _max_pose(bild: String, blende := 0.0) -> void:
 
 ## Max' Gesten in der Ankunft (gesten-regie.md): fallen, vom_boden_aufstehen, wenden.
 func _max_gesten() -> bool:
-	return is_instance_valid(C.Max) and C.Max is CQFigur and not CQFigur.gesten_aus() 		and C.Max.hat_animation("fallen") and C.Max.hat_animation("vom_boden_aufstehen")
+	return (
+		is_instance_valid(C.Max)
+		and C.Max is CQFigur
+		and not CQFigur.gesten_aus()
+		and C.Max.hat_animation("fallen")
+		and C.Max.hat_animation("vom_boden_aufstehen")
+	)
 
 
 ## Aufsetzen (0030): vom Liegen ins Sitzen, mit den ersten drei Bildern von „vom_boden_aufstehen“.
@@ -214,7 +240,9 @@ func _max_gesten() -> bool:
 func _max_setzt_sich() -> void:
 	if _max_gesten() and C.Max.geste_gehalten:
 		var bild := C.Max.get_node("Sprite2D") as Sprite2D
-		bild.position.x = -C.Max.bild_versatz(C.Max.letztes_bild("fallen"), C.Max.sheet_bild("vom_boden_aufstehen", 0))
+		bild.position.x = -C.Max.bild_versatz(
+			C.Max.letztes_bild("fallen"), C.Max.sheet_bild("vom_boden_aufstehen", 0)
+		)
 		await C.Max.geste("vom_boden_aufstehen", true, CQFigur.GESTE_HALTEN, 0, 2)
 		return
 	await _max_pose(POSE_SITZT, 0.4)
@@ -234,10 +262,19 @@ func _pixel_haltung(name: String) -> void:
 
 ## Aufstehen (0050): Sitzen, kurz auf ein Knie, dann stehen, jeweils überblendet (Sebastian: „zu plötzlich“).
 func _max_steht_auf() -> void:
-	if _max_gesten() and C.Max.geste_gehalten and C.Max.get_node("AnimationPlayer").assigned_animation == "vom_boden_aufstehen":
+	if (
+		_max_gesten()
+		and C.Max.geste_gehalten
+		and C.Max.get_node("AnimationPlayer").assigned_animation == "vom_boden_aufstehen"
+	):
 		var bild := C.Max.get_node("Sprite2D") as Sprite2D
-		var dauer: float = C.Max.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length - C.Max.bild_zeit("vom_boden_aufstehen", 2)
-		create_tween().tween_property(bild, "position:x", 0.0, maxf(0.2, dauer)).set_trans(Tween.TRANS_SINE)
+		var dauer: float = (
+			C.Max.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length
+			- C.Max.bild_zeit("vom_boden_aufstehen", 2)
+		)
+		create_tween().tween_property(bild, "position:x", 0.0, maxf(0.2, dauer)).set_trans(
+			Tween.TRANS_SINE
+		)
 		await C.Max.geste("vom_boden_aufstehen", true, "", 2)
 		bild.position.x = 0.0
 		return
@@ -255,29 +292,36 @@ func _max_lage(grad: float) -> void:
 ## Rätsel 3, zweite Ziege (0910–1010): Bestellzettel ans Dorfbrett, Rotkäppchen liefert.
 func xxl_liefern() -> void:
 	await Spiel.abgeben("Bestellzettel")
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_DORF_MAX_0910"),
-		_lieferung_los,   # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
-		Spiel.z("NAR", "W1_DORF_NAR_0920"),
-		_lieferung_da,
-		Spiel.z("ROT", "W1_DORF_ROT_0930"),
-		Spiel.z("XXL", "W1_DORF_XXL_0940"),
-		Spiel.z("MAX", "W1_DORF_MAX_0950"),
-		Spiel.z("ROT", "W1_DORF_ROT_0960"),
-		Spiel.z("PIX", "W1_DORF_PIX_0970"),
-		Spiel.z("ROT", "W1_DORF_ROT_0980"),
-		_lieferung.bind(false),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_DORF_MAX_0910"),
+				_lieferung_los,  # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
+				Spiel.z("NAR", "W1_DORF_NAR_0920"),
+				_lieferung_da,
+				Spiel.z("ROT", "W1_DORF_ROT_0930"),
+				Spiel.z("XXL", "W1_DORF_XXL_0940"),
+				Spiel.z("MAX", "W1_DORF_MAX_0950"),
+				Spiel.z("ROT", "W1_DORF_ROT_0960"),
+				Spiel.z("PIX", "W1_DORF_PIX_0970"),
+				Spiel.z("ROT", "W1_DORF_ROT_0980"),
+				_lieferung.bind(false),
+			]
+		)
+	)
 	_lieferung(false)
 	if Zustand.ist("W1_ZIEGE_FOLGT"):
 		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke
-		await Spiel.sagen("MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012")
+		await Spiel.sagen(
+			"MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012"
+		)
 
 
 ## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
 ## bleibt 125 px rechts von ihr und eine Ebene dahinter stehen, damit Rotkäppchen frei zu sehen ist.
 ## Max geht ihnen entgegen (die Kamera folgt ihm), statt winzig am Dorfbrett zu warten.
-const ZIEGE_ABSTAND := Vector2(125, -6)   # bei 150 schnitt der Bildrand die Ziege an
+const ZIEGE_ABSTAND := Vector2(125, -6)  # bei 150 schnitt der Bildrand die Ziege an
 var _lieferung_laeuft := 0
 
 
@@ -349,7 +393,6 @@ func _lieferung(an: bool) -> void:
 
 const WELT_1 := preload("res://skripte/welt_1.gd")
 
-
 ## Zuruf nach dem ersten eigenen Gang (W1_ANK_NACHTRAG): Toadi erklärt den Weg zum Turm, den die
 ## Ankunftsszene früher am Stück erzählt hat. Ausgelöst, sobald Max nach einem Gang wieder steht.
 var _max_ging := false
@@ -370,11 +413,16 @@ func _process(delta: float) -> void:
 
 
 func _zuruf_weg() -> void:
-	await Spiel.szene([
-		Spiel.z("TOA", "W1_ANK_TOA_0165"),
-		Spiel.z("MAX", "W1_ANK_MAX_0161"),
-		Spiel.z("TOA", "W1_ANK_TOA_0170"),
-		Spiel.z("MAX", "W1_ANK_MAX_0180"),
-		Spiel.z("TOA", "W1_ANK_TOA_0190"),
-		Spiel.z("TOA", "W1_ANK_TOA_0200"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("TOA", "W1_ANK_TOA_0165"),
+				Spiel.z("MAX", "W1_ANK_MAX_0161"),
+				Spiel.z("TOA", "W1_ANK_TOA_0170"),
+				Spiel.z("MAX", "W1_ANK_MAX_0180"),
+				Spiel.z("TOA", "W1_ANK_TOA_0190"),
+				Spiel.z("TOA", "W1_ANK_TOA_0200"),
+			]
+		)
+	)

@@ -39,30 +39,45 @@ func wuenschen() -> void:
 	var wahl := await Spiel.auswahl(WUENSCHE)
 	match wahl:
 		0:
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_DORF_MAX_0740"),
-				Spiel.z("BRU", "W1_DORF_BRU_0750"),
-				Spiel.z("MAX", "W1_DORF_MAX_0760"),
-				Spiel.z("PIX", "W1_DORF_PIX_0770"),
-				Spiel.z("BRU", "W1_DORF_BRU_0780"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_DORF_MAX_0740"),
+						Spiel.z("BRU", "W1_DORF_BRU_0750"),
+						Spiel.z("MAX", "W1_DORF_MAX_0760"),
+						Spiel.z("PIX", "W1_DORF_PIX_0770"),
+						Spiel.z("BRU", "W1_DORF_BRU_0780"),
+					]
+				)
+			)
 		1:
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_DORF_MAX_0790"),
-				Spiel.z("BRU", "W1_DORF_BRU_0800"),
-				Spiel.z("PIX", "W1_DORF_PIX_0810"),
-				Spiel.z("MAX", "W1_DORF_MAX_0820"),
-				Spiel.z("BRU", "W1_DORF_BRU_0830"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_DORF_MAX_0790"),
+						Spiel.z("BRU", "W1_DORF_BRU_0800"),
+						Spiel.z("PIX", "W1_DORF_PIX_0810"),
+						Spiel.z("MAX", "W1_DORF_MAX_0820"),
+						Spiel.z("BRU", "W1_DORF_BRU_0830"),
+					]
+				)
+			)
 		2:
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_DORF_MAX_0840"),
-				Spiel.z("BRU", "W1_DORF_BRU_0850"),
-				_r5_setzen,
-				Spiel.z("MAX", "W1_DORF_MAX_0860"),
-				Spiel.z("PIX", "W1_DORF_PIX_0870"),
-				Spiel.z("TOA", "W1_DORF_TOA_0880"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_DORF_MAX_0840"),
+						Spiel.z("BRU", "W1_DORF_BRU_0850"),
+						_r5_setzen,
+						Spiel.z("MAX", "W1_DORF_MAX_0860"),
+						Spiel.z("PIX", "W1_DORF_PIX_0870"),
+						Spiel.z("TOA", "W1_DORF_TOA_0880"),
+					]
+				)
+			)
 			await _r5_setzen()
 
 

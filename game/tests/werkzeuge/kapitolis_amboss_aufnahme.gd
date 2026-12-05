@@ -28,7 +28,9 @@ func _lauf() -> void:
 	change_scene_to_file(STARTRAUM)
 	await _warte_bis(func(): return root.get_node("E").in_room, 15.0)
 	spiel.welt_beginnen("welt-4")
-	await _warte_bis(func(): return spiel.in_szene == 0 and _raum_id() not in ["", "wohnzimmer"], 30.0)
+	await _warte_bis(
+		func(): return spiel.in_szene == 0 and _raum_id() not in ["", "wohnzimmer"], 30.0
+	)
 	await create_timer(2.0).timeout
 	await _warte_bis(func(): return spiel.in_szene == 0, 30.0)
 	# Erstes Betreten mit Szene in Spieltempo; Text läuft von selbst weiter (Einstellung „automatisch“)
@@ -65,8 +67,16 @@ func _bericht(wann: String) -> void:
 		print("PIXEL ", wann, ": nicht im Raum")
 		return
 	var prop = r.hinter_prop(pix.position)
-	print("PIXEL ", wann, ": ", pix.position, " Max ", root.get_node("C").player.position,
-		" hinter ", prop.script_name if prop else "nichts")
+	print(
+		"PIXEL ",
+		wann,
+		": ",
+		pix.position,
+		" Max ",
+		root.get_node("C").player.position,
+		" hinter ",
+		prop.script_name if prop else "nichts"
+	)
 
 
 func _frames(n: int) -> void:

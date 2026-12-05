@@ -39,7 +39,15 @@ func _lauf() -> void:
 			aktualisieren = true
 		else:
 			ausgabe = a.trim_suffix("/") + "/"
-	referenz = ProjectSettings.globalize_path("res://").path_join("../tests/bildschirm/referenz/").simplify_path() + "/"
+	referenz = (
+		(
+			ProjectSettings
+			. globalize_path("res://")
+			. path_join("../tests/bildschirm/referenz/")
+			. simplify_path()
+		)
+		+ "/"
+	)
 	ausgabe = ProjectSettings.globalize_path(ausgabe)
 	DirAccess.make_dir_recursive_absolute(ausgabe)
 	if DisplayServer.get_name() == "headless":
@@ -84,7 +92,9 @@ func _foto_raum(ab: String, r: Dictionary) -> Image:
 	_zustand().abschnitt = ab
 	_spiel().herkunft_raum = ""
 	root.get_node("R").goto_room(r.script_name)
-	var da := await _warte_bis(func(): return _raum_id() == r.id and root.get_node("E").in_room, 20.0)
+	var da := await _warte_bis(
+		func(): return _raum_id() == r.id and root.get_node("E").in_room, 20.0
+	)
 	if not da:
 		_pruefe(false, "%s/%s: Raum nicht erreicht" % [ab, r.id])
 		return null
@@ -129,7 +139,9 @@ func R_current_animationen() -> Array[AnimationPlayer]:
 
 ## Wartet, bis keine Szene mehr läuft und die Übergänge fertig sind.
 func _ruhe() -> void:
-	await _warte_bis(func(): return _spiel().in_szene == 0 and not root.get_node("E").playing_queue, 20.0)
+	await _warte_bis(
+		func(): return _spiel().in_szene == 0 and not root.get_node("E").playing_queue, 20.0
+	)
 	await create_timer(0.6).timeout
 
 
@@ -172,7 +184,11 @@ func _uebersicht(bilder: Array[Image]) -> Image:
 	var zeilen := ceili(bilder.size() / float(spalten))
 	var u := Image.create(BREITE * spalten, HOEHE * zeilen, false, Image.FORMAT_RGB8)
 	for i in bilder.size():
-		u.blit_rect(bilder[i], Rect2i(0, 0, BREITE, HOEHE), Vector2i((i % spalten) * BREITE, (i / spalten) * HOEHE))
+		u.blit_rect(
+			bilder[i],
+			Rect2i(0, 0, BREITE, HOEHE),
+			Vector2i((i % spalten) * BREITE, (i / spalten) * HOEHE)
+		)
 	return u
 
 

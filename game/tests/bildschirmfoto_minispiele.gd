@@ -58,7 +58,9 @@ func _lauf() -> void:
 	var regeln = spiel.regeln()
 	for sn in ["Archimedes", "Cicero"]:
 		spiel.figur_hier(sn, true, raeume.current.get_marker_position(sn))
-	var hebel = load("res://skripte/minispiele/hebel.gd").new(regeln.GEWICHT, ["olivenoel", "tintenfass"], 1)
+	var hebel = load("res://skripte/minispiele/hebel.gd").new(
+		regeln.GEWICHT, ["olivenoel", "tintenfass"], 1
+	)
 	var feld = spiel.minispiel_oeffnen(load(HEBEL))
 	feld.zeigen(hebel, regeln._hebel_taschen())
 	await _warte(0.5)
@@ -74,7 +76,9 @@ func _lauf() -> void:
 	await _warte(0.3)
 
 	# Rede-Ringen: Start, Blasen, zwei Treffer und ein ausgegrauter Konter, Zeitraffer
-	var ringen = load("res://skripte/minispiele/rede_ringen.gd").new([1, 2, 3, 4, 5, 6, 7], regeln.PASSEND)
+	var ringen = load("res://skripte/minispiele/rede_ringen.gd").new(
+		[1, 2, 3, 4, 5, 6, 7], regeln.PASSEND
+	)
 	feld = spiel.minispiel_oeffnen(load(RINGEN))
 	feld.zeigen(ringen, regeln.KONTER_ZEILE)
 	await _warte(0.5)
@@ -83,8 +87,8 @@ func _lauf() -> void:
 	await _blase("MAX", "W2_RING_MAX_0100", "minispiel_6_ringen_max")
 	ringen.kontern(2)
 	ringen.kontern(4)
-	ringen.kontern(1)   # daneben: Linie 3 → 2, Konter 1 für Linie 3 gesperrt
-	ringen.kontern(4)   # wieder auf Linie 3
+	ringen.kontern(1)  # daneben: Linie 3 → 2, Konter 1 für Linie 3 gesperrt
+	ringen.kontern(4)  # wieder auf Linie 3
 	feld._cicero_x = feld._x_der_linie(ringen.linie)
 	feld._gold[ringen.linie] = 1.0
 	feld._jubel = 1.0

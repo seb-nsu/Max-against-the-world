@@ -15,7 +15,9 @@ func _initialize() -> void:
 func _lauf() -> void:
 	await process_frame
 	var args := OS.get_cmdline_user_args()
-	aus = ProjectSettings.globalize_path((args[0] if args.size() > 0 else "user://kaesemann").trim_suffix("/") + "/")
+	aus = ProjectSettings.globalize_path(
+		(args[0] if args.size() > 0 else "user://kaesemann").trim_suffix("/") + "/"
+	)
 	DirAccess.make_dir_recursive_absolute(aus)
 	var S = root.get_node("Spiel")
 	S.testmodus = true

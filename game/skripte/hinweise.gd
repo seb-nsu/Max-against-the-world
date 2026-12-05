@@ -56,20 +56,25 @@ func schritt_waehlen() -> String:
 	# Freiwillige Schritte (Welt 2: Öl, Sandale, Feigen) erst, wenn kein Pflichtschritt mit Zeilen
 	# offen ist; sonst nach Nummer (Review 17.11., W2-02). Abschnitte mit Einbahnräumen (Welt 3)
 	# ordnen vorher nach dem Ort: erst der Raum der aktiven Figur (Review 20.11., W3-04).
-	mit_zeilen.sort_custom(func(a, b):
-		var fa := bool(_schritt(a).get("optional", false))
-		var fb := bool(_schritt(b).get("optional", false))
-		if fa != fb:
-			return fb
-		var ra := rang(a)
-		var rb := rang(b)
-		if ra != rb:
-			return ra < rb
-		return a.naturalnocasecmp_to(b) < 0)
+	mit_zeilen.sort_custom(
+		func(a, b):
+			var fa := bool(_schritt(a).get("optional", false))
+			var fb := bool(_schritt(b).get("optional", false))
+			if fa != fb:
+				return fb
+			var ra := rang(a)
+			var rb := rang(b)
+			if ra != rb:
+				return ra < rb
+			return a.naturalnocasecmp_to(b) < 0
+	)
 	# Zuletzt berührt oder im Notizbuch gewählt (Regel 3) gilt, wenn er nicht weiter weg liegt
 	for bevorzugt in [Zustand.notizbuch_ziel, Zustand.letzter_schritt]:
-		if bevorzugt in offen and not zeilen_schritt(bevorzugt).is_empty() \
-				and rang(zeilen_schritt(bevorzugt)) <= rang(mit_zeilen[0]):
+		if (
+			bevorzugt in offen
+			and not zeilen_schritt(bevorzugt).is_empty()
+			and rang(zeilen_schritt(bevorzugt)) <= rang(mit_zeilen[0])
+		):
 			return zeilen_schritt(bevorzugt)
 	return mit_zeilen[0]
 
@@ -150,7 +155,9 @@ func naechste_zeilen(schritt: String, mit_wartezeile := true) -> Array:
 		if not warte.is_empty():
 			out.append(warte)
 	out.append(_zeile(daten, s))
-	hinweis_gegeben.emit(schritt, s, false, out.size() > 1, "pfote" if mit_wartezeile else "gespraech")
+	hinweis_gegeben.emit(
+		schritt, s, false, out.size() > 1, "pfote" if mit_wartezeile else "gespraech"
+	)
 	return out
 
 
@@ -206,7 +213,9 @@ func _bedingung_ok(text: String) -> bool:
 ## Schalter, oder „HAT_<Gegenstand-ID>“: Max hat den Gegenstand im Inventar (R5-P-16).
 func _gilt(name: String) -> bool:
 	if name.begins_with("HAT_"):
-		return I.is_item_in_inventory(Bauplan.gegenstand_script_name(name.trim_prefix("HAT_").to_lower()))
+		return I.is_item_in_inventory(
+			Bauplan.gegenstand_script_name(name.trim_prefix("HAT_").to_lower())
+		)
 	return Zustand.ist(name)
 
 

@@ -82,10 +82,13 @@ func speichern(slot: int, beschreibung := "") -> bool:
 
 func _speichern_jetzt(slot: int, beschreibung := "") -> bool:
 	if beschreibung.is_empty():
-		beschreibung = "%s – %s" % [
-			tr(Bauplan.raum(R.current.script_name).get("name_key", "")),
-			Time.get_datetime_string_from_system(false, true)
-		]
+		beschreibung = (
+			"%s – %s"
+			% [
+				tr(Bauplan.raum(R.current.script_name).get("name_key", "")),
+				Time.get_datetime_string_from_system(false, true)
+			]
+		)
 	var ok := saveload.save_game(slot, beschreibung)
 	if ok:
 		_vorschau_schreiben(slot)
@@ -196,6 +199,5 @@ func vorschau_laden(slot: int) -> Texture2D:
 		return null
 	var bild := Image.load_from_file(vorschau_pfad(slot))
 	return ImageTexture.create_from_image(bild) if bild else null
-
 
 #endregion

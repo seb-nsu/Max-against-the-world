@@ -18,11 +18,14 @@ func _on_click() -> void:
 	if room.call("spuren") < 3:
 		await Spiel.sagen("MAX", "W1_TURM_MAX_0270")
 		return
-	var schritte := [Spiel.z("MAX", "W1_TURM_MAX_0240"), Zustand.loese.bind("R11b"),
-		Spiel.z("PIX", "W1_TURM_PIX_0250")]
+	var schritte := [
+		Spiel.z("MAX", "W1_TURM_MAX_0240"),
+		Zustand.loese.bind("R11b"),
+		Spiel.z("PIX", "W1_TURM_PIX_0250")
+	]
 	if room.has_character("Zeldina"):
 		schritte.append(Spiel.z("ZEL", "W1_TURM_ZEL_0260"))
 	await Spiel.szene(schritte)
 	Zustand.loese("R11b")
-	await preload("res://skripte/welt_1.gd").begleiter_hinlaufen(room)   # R5-AN-77 (c): nicht springen
+	await preload("res://skripte/welt_1.gd").begleiter_hinlaufen(room)  # R5-AN-77 (c): nicht springen
 	room._zustand_anwenden()

@@ -4,7 +4,7 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_bergwerk_state.gd')
+const Data := preload("room_bergwerk_state.gd")
 
 var state: Data = load("res://game/rooms/bergwerk/room_bergwerk.tres")
 
@@ -57,7 +57,7 @@ func _lichtschein(an: bool) -> void:
 		else:
 			schein.add_child(p)
 	if Spiel.testmodus:
-		return   # Bildvergleich: ohne Pulsieren
+		return  # Bildvergleich: ohne Pulsieren
 	var t := schein.create_tween().set_loops()
 	t.tween_property(schein, "modulate:a", 0.65, 1.4).set_trans(Tween.TRANS_SINE)
 	t.tween_property(schein, "modulate:a", 1.0, 1.4).set_trans(Tween.TRANS_SINE)
@@ -74,13 +74,18 @@ func _nach_uebergang() -> void:
 #region Rätsel 10 ##################################################################################
 ## Weg A, erster Teil: Licht für die Fackeln, Grimmzahn gibt den leeren Tarifvertrag.
 func licht_bringen() -> void:
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_BERG_MAX_0510"),
-		Spiel.z("GRI", "W1_BERG_GRI_0520"),
-		Spiel.z("GO1", "W1_BERG_GO1_0530"),
-		Spiel.z("GO2", "W1_BERG_GO2_0540"),
-		Spiel.z("GRI", "W1_BERG_GRI_0550"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_BERG_MAX_0510"),
+				Spiel.z("GRI", "W1_BERG_GRI_0520"),
+				Spiel.z("GO1", "W1_BERG_GO1_0530"),
+				Spiel.z("GO2", "W1_BERG_GO2_0540"),
+				Spiel.z("GRI", "W1_BERG_GRI_0550"),
+			]
+		)
+	)
 	if not Zustand.ist("W1_GOBLIN_LICHT"):
 		await Spiel.abgeben("Leuchttrank")
 		await Spiel.geben("Tarifvertrag")
@@ -92,11 +97,16 @@ func vertrag_unterschreiben() -> void:
 	if not Zustand.ist("W1_GOBLIN_LICHT") or Zustand.geloest("R10"):
 		await Spiel.ersatz()
 		return
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_BERG_MAX_0570"),
-		Spiel.z("GRI", "W1_BERG_GRI_0580"),
-		Spiel.z("PIX", "W1_BERG_PIX_0590"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_BERG_MAX_0570"),
+				Spiel.z("GRI", "W1_BERG_GRI_0580"),
+				Spiel.z("PIX", "W1_BERG_PIX_0590"),
+			]
+		)
+	)
 	await Spiel.abgeben("Ketchup")
 	Zustand.loese("R10a")
 	await lied()
@@ -113,15 +123,19 @@ func lied() -> void:
 	]
 	if "zeugnis" in Zustand.nahansichten:
 		schritte.append(Spiel.z("PIX", "W1_BERG_PIX_0660"))
-	schritte.append_array([
-		Spiel.z("MAX", "W1_BERG_MAX_0670"),
-		Spiel.z("GRI", "W1_BERG_GRI_0680"),
-		Spiel.z("MAX", "W1_BERG_MAX_0690"),
-	])
+	(
+		schritte
+		. append_array(
+			[
+				Spiel.z("MAX", "W1_BERG_MAX_0670"),
+				Spiel.z("GRI", "W1_BERG_GRI_0680"),
+				Spiel.z("MAX", "W1_BERG_MAX_0690"),
+			]
+		)
+	)
 	if has_character("Zeldina"):
 		schritte.append(Spiel.z("ZEL", "W1_BERG_ZEL_0700"))
 	await Spiel.szene(schritte)
 	_zustand_anwenden()
-
 
 #endregion

@@ -29,8 +29,13 @@ extends RefCounted
 ## (CQFigur.gesten_aus()).
 
 ## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
-const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
-	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd", "res://skripte/gesten_finale.gd"]
+const WELTEN_PFADE := [
+	"res://skripte/gesten_welt_1.gd",
+	"res://skripte/gesten_welt_2.gd",
+	"res://skripte/gesten_welt_3.gd",
+	"res://skripte/gesten_welt_4.gd",
+	"res://skripte/gesten_finale.gd"
+]
 static var WELTEN: Array = _welten_laden()
 
 
@@ -40,6 +45,8 @@ static func _welten_laden() -> Array:
 		if ResourceLoader.exists(p):
 			out.append(load(p))
 	return out
+
+
 ## Standardabstand der Warte-Gesten in Sekunden
 const ABSTAND := [15.0, 45.0]
 ## Frühestens so viele Sekunden nach dem letzten Satz im Raum
@@ -47,47 +54,47 @@ const NACH_SATZ := 4.0
 
 const ZEILE := {
 	# Prolog: Opas Auftrag (erklaeren als Redebewegung), Panik, Kopfkratzen
-	"P0_DACH_OPA_0030": ["OPA", "erklaeren", "statt_talk"],   # dramatisch
-	"P0_DACH_OPA_0040": ["OPA", "erklaeren", "statt_talk"],   # zeigt auf den Fernseher
+	"P0_DACH_OPA_0030": ["OPA", "erklaeren", "statt_talk"],  # dramatisch
+	"P0_DACH_OPA_0040": ["OPA", "erklaeren", "statt_talk"],  # zeigt auf den Fernseher
 	"P0_DACH_OPA_0060": ["OPA", "erklaeren", "statt_talk"],
-	"P0_DACH_OPA_0070": ["OPA", "erklaeren", "statt_talk"],   # zählt an den Fingern
+	"P0_DACH_OPA_0070": ["OPA", "erklaeren", "statt_talk"],  # zählt an den Fingern
 	"P0_DACH_OPA_0080": ["OPA", "erklaeren", "statt_talk"],
 	"P0_DACH_OPA_0110": ["OPA", "erklaeren", "statt_talk"],
 	"P0_DACH_OPA_0130": ["OPA", "erklaeren", "statt_talk"],
 	"ZS1_DACH_OPA_0100": ["OPA", "erklaeren", "statt_talk"],  # „Für Spezialzwecke“
-	"P0_DACH_OPA_0690": ["OPA", "panik", "statt_talk"],       # „Halt! Erst die Tasche!“
-	"P0_DACH_OPA_1676": ["OPA", "panik", "statt_talk"],       # „Nicht den Hebel!“
-	"P0_DACH_OPA_1140": ["OPA", "panik", "statt_talk"],       # „Nicht am Knopf drehen“
-	"P0_DACH_OPA_0610": ["OPA", "kopf_kratzen", "vor"],       # „Ich hab ihn mir aufgeschrieben“
-	"P0_DACH_OPA_1364": ["OPA", "kopf_kratzen", "vor"],       # weicht aus
-	"P0_DACH_OPA_0155": ["OPA", "kopf_kratzen", "vor"],       # „Oder seit Dienstag“
+	"P0_DACH_OPA_0690": ["OPA", "panik", "statt_talk"],  # „Halt! Erst die Tasche!“
+	"P0_DACH_OPA_1676": ["OPA", "panik", "statt_talk"],  # „Nicht den Hebel!“
+	"P0_DACH_OPA_1140": ["OPA", "panik", "statt_talk"],  # „Nicht am Knopf drehen“
+	"P0_DACH_OPA_0610": ["OPA", "kopf_kratzen", "vor"],  # „Ich hab ihn mir aufgeschrieben“
+	"P0_DACH_OPA_1364": ["OPA", "kopf_kratzen", "vor"],  # weicht aus
+	"P0_DACH_OPA_0155": ["OPA", "kopf_kratzen", "vor"],  # „Oder seit Dienstag“
 	"ZS1_DACH_OPA_0160": ["OPA", "erklaeren", "statt_talk"],  # „Nach Frequenz!“
 	"ZS1_DACH_OPA_0170": ["OPA", "erklaeren", "statt_talk"],  # 1962
 	# Prolog: Max
-	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
-	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat
-	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],           # Drehknopf auf Kanal 3
-	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],      # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
-	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],     # geht in die Hocke, Teetasse vor Pixel (B9)
+	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],  # „Ohne WLAN vergeht die Zeit langsamer“
+	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],  # Antenne auf den Zapp-O-Mat
+	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],  # Drehknopf auf Kanal 3
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],  # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],  # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
-	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],       # fällt ihm erst jetzt ein
-	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],     # „Letzter … aber im Ziel“
-	"W2_DISK_MAX_0210": ["MAX", "zeigen", "vor"],             # „Du warst es.“
+	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],  # fällt ihm erst jetzt ein
+	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],  # „Letzter … aber im Ziel“
+	"W2_DISK_MAX_0210": ["MAX", "zeigen", "vor"],  # „Du warst es.“
 	"W2_DISK_MAX_0230": ["MAX", "zeigen", "vor"],
 	"W2_DISK_MAX_0250": ["MAX", "zeigen", "vor"],
 	"W2_DISK_MAX_0270": ["MAX", "zeigen", "vor"],
-	"W2_NIL_MAX_0400": ["MAX", "zeigen", "vor"],              # „Dann nimm halt Pixel als Fahrkarte“
+	"W2_NIL_MAX_0400": ["MAX", "zeigen", "vor"],  # „Dann nimm halt Pixel als Fahrkarte“
 	"FI_DACH_MAX_0050": ["MAX", "zeigen", "vor"],
 	"FI_AUFL_MAX_0320": ["MAX", "zeigen", "vor"],
-	"W2_TRAI_MAX_0040": ["MAX", "hinsetzen", "bleibt"],       # setzt sich auf den Hebel
+	"W2_TRAI_MAX_0040": ["MAX", "hinsetzen", "bleibt"],  # setzt sich auf den Hebel
 	"W2_TRAI_MAX_0130": ["MAX", "hinsetzen", "bleibt"],
 	"W2_TRAI_MAX_0110": ["MAX", "vom_boden_aufstehen", "vor"],  # „steht von selbst auf“
-	"W2_KRON_MAX_0040": ["MAX", "benutzen", "vor"],           # Waage und Wanne
+	"W2_KRON_MAX_0040": ["MAX", "benutzen", "vor"],  # Waage und Wanne
 	"W2_KRON_MAX_0050": ["MAX", "benutzen", "vor"],
 	"W2_KRON_MAX_0070": ["MAX", "benutzen", "vor"],
 	"W2_KRON_MAX_0080": ["MAX", "benutzen", "vor"],
 	"W2_KRON_MAX_0090": ["MAX", "benutzen", "vor"],
-	"W2_GRAB_MAX_0160": ["MAX", "benutzen", "vor"],           # Stein auf den Sockel
+	"W2_GRAB_MAX_0160": ["MAX", "benutzen", "vor"],  # Stein auf den Sockel
 	# Pixel über alle Welten
 	"W1_ANK_PIX_0040": ["PIX", "schnuppern", "vor"],
 	"W2_DISK_PIX_0070": ["PIX", "schnuppern", "vor"],
@@ -95,13 +102,13 @@ const ZEILE := {
 	"W2_DISK_PIX_0150": ["PIX", "schnuppern", "vor"],
 	"W2_DISK_PIX_0200": ["PIX", "schnuppern", "vor"],
 	"W2_PARA_PIX_0300": ["PIX", "schnuppern", "vor"],
-	"W2_THRO_PIX_0040": ["PIX", "schwanz_zucken", "mit"],     # „Schwanz zuckt“
-	"W2_TRAI_PIX_0140": ["PIX", "fauchen", "vor"],            # Schwanz gesträubt
+	"W2_THRO_PIX_0040": ["PIX", "schwanz_zucken", "mit"],  # „Schwanz zuckt“
+	"W2_TRAI_PIX_0140": ["PIX", "fauchen", "vor"],  # Schwanz gesträubt
 	"W2_KRON_PIX_0220": ["PIX", "fauchen", "vor"],
 	"W2_DUEL_PIX_0080": ["PIX", "fauchen", "vor"],
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Gebaut, aber bisher nie aufgerufen (Review 17.11., W1-06, W1-19)
-	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],       # Haarspur auf die Kreuzung
+	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],  # Haarspur auf die Kreuzung
 	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
 	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],
 }
@@ -559,16 +566,32 @@ const REDE_MAX := {
 }
 
 const RUHE := {
-	# Zwischenspiel 3 nach der Ankunft: Pixel schläft auf dem Handtuch aus Welt 3 (W3-N-05, offene-punkte W3-10)
-	"pixel": [{geste = "handtuch_schlafen", raum = "dachboden", zwischenspiel = 3, schalter = "ZS3_ANKUNFT"}],
+	"pixel":
+	[
+		# Zwischenspiel 3 nach der Ankunft: Pixel schläft auf dem Handtuch aus Welt 3 (W3-N-05, offene-punkte W3-10)
+		{
+			geste = "handtuch_schlafen",
+			raum = "dachboden",
+			zwischenspiel = 3,
+			schalter = "ZS3_ANKUNFT"
+		}
+	],
 }
 
 const WARTEN := {
 	# Max ist die Spielfigur: nur, wenn der Spieler eine Weile nichts tut (Zurufe kommen nach 45 s)
-	# Welt 3 nach dem Hexenschuss: Max hält sich ab und zu den Rücken (Pixel zählt mit, W3_BAS_PIX_1330)
-	"max": [{gesten = ["ruecken_halten"], abschnitt = "welt-3", schalter = "W3_HEXENSCHUSS", abstand = [12.0, 25.0],
-		spieler_ruhe = 8.0},
-		{gesten = ["kopf_kratzen", "gaehnen"], abstand = [15.0, 30.0], spieler_ruhe = 25.0}],
+	"max":
+	[
+		# Welt 3 nach dem Hexenschuss: Max hält sich ab und zu den Rücken (Pixel zählt mit, W3_BAS_PIX_1330)
+		{
+			gesten = ["ruecken_halten"],
+			abschnitt = "welt-3",
+			schalter = "W3_HEXENSCHUSS",
+			abstand = [12.0, 25.0],
+			spieler_ruhe = 8.0
+		},
+		{gesten = ["kopf_kratzen", "gaehnen"], abstand = [15.0, 30.0], spieler_ruhe = 25.0}
+	],
 	# Pixel im Sitzen (character_pixel.gd, warte_geste_erlaubt)
 	"pixel": [{gesten = ["putzen", "schwanz_zucken", "schwanz_zucken"], abstand = [10.0, 25.0]}],
 	"opa": [{gesten = ["kopf_kratzen"], raum = "dachboden", abstand = [20.0, 40.0]}],
@@ -622,7 +645,7 @@ static func zeile(id: String) -> void:
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
-		"vor_frei":   # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
+		"vor_frei":  # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
 			if not c.geste_gehalten:
 				await c.geste(e[1])
 		"mit":

@@ -89,7 +89,9 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 	blase("Max", FENSTER.position + BILD.position + Vector2(BILD.size.x / 2.0, 72))
 
 
-func _knopf(zug_name: String, text_key: String, pos: Vector2, groesse: Vector2, schrift_groesse: int) -> void:
+func _knopf(
+	zug_name: String, text_key: String, pos: Vector2, groesse: Vector2, schrift_groesse: int
+) -> void:
 	var k := STIL.knopf(tr(text_key), schrift_groesse)
 	k.pressed.connect(zug_melden.bind([zug_name]))
 	_fenster.add_child(k)
@@ -102,7 +104,9 @@ func _knopf(zug_name: String, text_key: String, pos: Vector2, groesse: Vector2, 
 ## ohne Vorgabe wird abgesprungen.
 func naechster_zug() -> Array:
 	if automatik():
-		var w := int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		var w := (
+			int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		)
 		Telemetrie.auswahl("UI_W2_HEBEL_ZIEHEN" if w == 0 else "UI_W2_KORB_LEEREN", w)
 		return ["sprung"] if w == 0 else (["leeren"] if w == 1 else ["zu"])
 	return await zug()
@@ -164,7 +168,9 @@ func _feld(id: String, pos: Vector2, zug_name: String) -> void:
 	_felder.append(f)
 	_feld_je_id[id] = f
 	var sn := Spiel.PIXEL_FELD if id == "pixel" else Bauplan.gegenstand_script_name(id)
-	var name_key := "UI_OBJ_PIXEL" if id == "pixel" else str(Bauplan.gegenstand(sn).get("name_key", sn))
+	var name_key := (
+		"UI_OBJ_PIXEL" if id == "pixel" else str(Bauplan.gegenstand(sn).get("name_key", sn))
+	)
 	var bild := TextureRect.new()
 	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var item := I.get_item_instance(sn) if not sn.is_empty() else null
@@ -217,8 +223,12 @@ func _zeichnen() -> void:
 	# Sandgrube mit der Markierung, hinter der Max landen soll
 	b.draw_rect(Rect2(196, boden, 110, 8), GRUBE)
 	b.draw_line(Vector2(256, boden - 16), Vector2(256, boden + 8), Color.WHITE, 2.0)
-	b.draw_colored_polygon(PackedVector2Array([Vector2(256, boden - 16), Vector2(268, boden - 12),
-		Vector2(256, boden - 8)]), Color("e43b44"))
+	b.draw_colored_polygon(
+		PackedVector2Array(
+			[Vector2(256, boden - 16), Vector2(268, boden - 12), Vector2(256, boden - 8)]
+		),
+		Color("e43b44")
+	)
 	# Balken: vor dem Absprung steht der Korb hinten hoch, danach schlägt er um
 	var grad: float = NEIGUNG[hebel.winkel]
 	if _flug >= 0.0:
@@ -227,14 +237,25 @@ func _zeichnen() -> void:
 	var hinten := DREHPUNKT - richtung * ARM
 	var vorne := DREHPUNKT + richtung * ARM
 	b.draw_line(hinten, vorne, HOLZ, 5.0)
-	b.draw_colored_polygon(PackedVector2Array([DREHPUNKT, Vector2(DREHPUNKT.x - 12, boden),
-		Vector2(DREHPUNKT.x + 12, boden)]), FIGUR_RAND)
+	b.draw_colored_polygon(
+		PackedVector2Array(
+			[DREHPUNKT, Vector2(DREHPUNKT.x - 12, boden), Vector2(DREHPUNKT.x + 12, boden)]
+		),
+		FIGUR_RAND
+	)
 	# Korb hinten mit der Zahl der Gewichte
 	var korb := Rect2(hinten + Vector2(-16, -22), Vector2(32, 22))
 	b.draw_rect(korb, Color("b0895a"))
 	b.draw_rect(korb, FIGUR_RAND, false, 1.0)
-	b.draw_string(schrift(), korb.position + Vector2(4, 15), "×%d" % hebel.korb.size(),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	b.draw_string(
+		schrift(),
+		korb.position + Vector2(4, 15),
+		"×%d" % hebel.korb.size(),
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		10,
+		Color.WHITE
+	)
 	# Max vorne auf dem Balken oder im Flug
 	var max_pos := vorne
 	if _flug >= 0.0:

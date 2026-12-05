@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_luftschloss_state.gd')
+const Data := preload("room_luftschloss_state.gd")
 
 var state: Data = load("res://game/rooms/luftschloss/room_luftschloss.tres")
-
 
 var _erster_besuch := false
 
@@ -28,8 +27,13 @@ func _nach_uebergang() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_LUFT_MAX_0010"),
-		Spiel.z("PIX", "W1_LUFT_PIX_0020"),
-		Spiel.z("MAK", "W1_LUFT_MAK_0030"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_LUFT_MAX_0010"),
+				Spiel.z("PIX", "W1_LUFT_PIX_0020"),
+				Spiel.z("MAK", "W1_LUFT_MAK_0030"),
+			]
+		)
+	)

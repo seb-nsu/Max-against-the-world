@@ -3,5 +3,5 @@ extends CQFigur
 # Figur „Brian“ (brian). Angelegt vom Godot-Bau; ab hier handgeschrieben.
 # Ansehen kommt aus dem Bauplan; Reden, Benutzen und Gegenstände hier überschreiben.
 
-const Data := preload('character_brian_state.gd')
+const Data := preload("character_brian_state.gd")
 var state: Data = load("res://game/characters/brian/character_brian.tres")

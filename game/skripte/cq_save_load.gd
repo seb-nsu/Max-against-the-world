@@ -19,13 +19,36 @@ static var ordner := "user://saves/"
 const VERSION := 3
 ## Schalter, die bis Version 2 ohne Präfix gespeichert wurden: Präfix → alte Namen
 const SCHALTER_V3 := {
-	"W3_": [
-		"BEOBACHTUNG_SCHIRM", "BEOBACHTUNG_MUSIKER", "BEOBACHTUNG_SUPPE", "STEMPEL_MENSCH",
-		"MORPHAEUS_GETROFFEN", "DIAGNOSE_MATRIX", "SIMULATION_OFFEN", "SPARSCHWEIN_ZERSCHLAGEN",
-		"REGEL_1", "REGEL_2", "REGEL_3", "CODE_SICHT", "GLASTUER_OFFEN", "HEXENSCHUSS",
-		"TASSE_ORIGINAL", "KLONE_MITTAGSPAUSE", "FARBCODE_GESENDET", "KABEL_GESTECKT",
-		"HAUSMEISTER_WEG", "FREUND_0815", "LEITUNG_LABOR", "KAMMER_1_GELOEST", "KAMMER_2_GELOEST",
-		"KAMMER_3_GELOEST", "MUTTI_AUS", "ZELLE_GEKUEHLT", "SUPPE_GEKOCHT", "MORSE_TABELLE",
+	"W3_":
+	[
+		"BEOBACHTUNG_SCHIRM",
+		"BEOBACHTUNG_MUSIKER",
+		"BEOBACHTUNG_SUPPE",
+		"STEMPEL_MENSCH",
+		"MORPHAEUS_GETROFFEN",
+		"DIAGNOSE_MATRIX",
+		"SIMULATION_OFFEN",
+		"SPARSCHWEIN_ZERSCHLAGEN",
+		"REGEL_1",
+		"REGEL_2",
+		"REGEL_3",
+		"CODE_SICHT",
+		"GLASTUER_OFFEN",
+		"HEXENSCHUSS",
+		"TASSE_ORIGINAL",
+		"KLONE_MITTAGSPAUSE",
+		"FARBCODE_GESENDET",
+		"KABEL_GESTECKT",
+		"HAUSMEISTER_WEG",
+		"FREUND_0815",
+		"LEITUNG_LABOR",
+		"KAMMER_1_GELOEST",
+		"KAMMER_2_GELOEST",
+		"KAMMER_3_GELOEST",
+		"MUTTI_AUS",
+		"ZELLE_GEKUEHLT",
+		"SUPPE_GEKOCHT",
+		"MORSE_TABELLE",
 		"OPAS_NACHRICHT",
 	],
 	"FI_": ["LUKE_ERKANNT", "KEKSE_DABEI"],
@@ -152,8 +175,10 @@ func datei_lesen(slot: int) -> Dictionary:
 	# Spielstand aus einer neueren Spielversion: nicht anwenden, sonst gehen Daten verloren
 	if int(d.get("version", 0)) > VERSION:
 		PopochiuUtils.print_error(
-			"Spielstand %s stammt aus einer neueren Spielversion (%d > %d)"
-			% [platz_pfad(slot), int(d.get("version", 0)), VERSION]
+			(
+				"Spielstand %s stammt aus einer neueren Spielversion (%d > %d)"
+				% [platz_pfad(slot), int(d.get("version", 0)), VERSION]
+			)
 		)
 		return {}
 	return umwandeln(d)
@@ -206,7 +231,12 @@ static func _skalieren(v: Variant, f: float) -> Variant:
 		if v.size() == 1 and v.has("__v2a"):
 			return {__v2a = v.__v2a.map(func(p): return [p[0] * f, p[1] * f])}
 		var neu := {}
-		var paar: bool = v.has("x") and v.has("y") and (v.x is float or v.x is int) and (v.y is float or v.y is int)
+		var paar: bool = (
+			v.has("x")
+			and v.has("y")
+			and (v.x is float or v.x is int)
+			and (v.y is float or v.y is int)
+		)
 		for k in v:
 			neu[k] = v[k] * f if paar and (k == "x" or k == "y") else _skalieren(v[k], f)
 		return neu
@@ -219,7 +249,8 @@ static func _skalieren(v: Variant, f: float) -> Variant:
 func daten_sammeln(description := "") -> Dictionary:
 	var data := {
 		description = description,
-		player = {
+		player =
+		{
 			room = PopochiuUtils.r.current.script_name,
 			inventory = _build_legacy_inventory_save_data(),
 		},
@@ -241,8 +272,9 @@ func daten_sammeln(description := "") -> Dictionary:
 	for prop in PopochiuUtils.globals.get_script().get_script_property_list():
 		if not prop.type in PopochiuResources.VALID_TYPES:
 			continue
-		if prop.usage == PROPERTY_USAGE_SCRIPT_VARIABLE or prop.usage == (
-			PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_SCRIPT_VARIABLE
+		if (
+			prop.usage == PROPERTY_USAGE_SCRIPT_VARIABLE
+			or prop.usage == (PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_SCRIPT_VARIABLE)
 		):
 			data.globals[prop.name] = PopochiuUtils.globals[prop.name]
 	if PopochiuUtils.globals.has_method("on_save"):

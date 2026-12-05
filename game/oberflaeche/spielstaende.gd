@@ -16,7 +16,7 @@ const BILD := Vector2(64, 36)
 ## Unterkante für die Kacheln: darunter stehen Hinweis, „Löschen“ und „Zurück“ (y 309)
 const PLATZ_UNTEN := 303.0
 
-var modus := "laden"   # oder "speichern"
+var modus := "laden"  # oder "speichern"
 var _hinweis: Label
 var _gewaehlt := -1
 ## Löschmodus: ein Klick auf einen belegten Platz fragt nach, der zweite löscht
@@ -48,7 +48,10 @@ func _aufbauen(fokus_loeschen := false) -> void:
 	var zeilen_anzahl := ceili(plaetze.size() / 3.0)
 	var hoehe := mini(int(KACHEL.y), int((PLATZ_UNTEN - 32) / zeilen_anzahl) - 3)
 	for i in plaetze.size():
-		var pos := Vector2(13 + (i % 3) * (KACHEL.x + 13), 32 + (i / 3) * (hoehe + 3 if hoehe < KACHEL.y else KACHEL.y + 4))
+		var pos := Vector2(
+			13 + (i % 3) * (KACHEL.x + 13),
+			32 + (i / 3) * (hoehe + 3 if hoehe < KACHEL.y else KACHEL.y + 4)
+		)
 		p.add_child(_kachel(plaetze[i], pos, hoehe))
 	_hinweis = S.label(tr("UI_LOESCHEN_WAEHLEN") if _loeschen else "", 8, S.GELB)
 	_hinweis.position = Vector2(13, 315)
@@ -81,7 +84,9 @@ func _kachel(slot: int, pos: Vector2, hoehe := int(KACHEL.y)) -> Control:
 	k.size = Vector2(KACHEL.x, hoehe)
 	# Im Löschmodus orange umrandet, damit der Modus nicht übersehen wird
 	var hervor := S.ORANGE if _loeschen else S.GELB
-	k.add_theme_stylebox_override("normal", S.flaeche(S.FELD, S.ORANGE if _loeschen and not kopf.is_empty() else S.AKTIV, 1))
+	k.add_theme_stylebox_override(
+		"normal", S.flaeche(S.FELD, S.ORANGE if _loeschen and not kopf.is_empty() else S.AKTIV, 1)
+	)
 	k.add_theme_stylebox_override("hover", S.flaeche(S.AKTIV, hervor, 1))
 	k.add_theme_stylebox_override("focus", S.flaeche(S.AKTIV, hervor, 1))
 	k.add_theme_stylebox_override("pressed", S.flaeche(S.HOVER, S.ORANGE, 1))
@@ -118,7 +123,9 @@ func _kachel(slot: int, pos: Vector2, hoehe := int(KACHEL.y)) -> Control:
 		# Ort in 7 Punkt, damit „Raum · Welt“ auch auf Englisch in die Kachel passt
 		zeilen.add_child(S.label(ort(kopf), 7))
 		k.tooltip_text = ort(kopf)  # R5-P-04: abgekürzter Ort ganz beim Darüberfahren
-		zeilen.add_child(S.label("%s · %s" % [spielzeit(kopf), str(kopf.get("datum", "")).left(10)], 7, S.GRAU))
+		zeilen.add_child(
+			S.label("%s · %s" % [spielzeit(kopf), str(kopf.get("datum", "")).left(10)], 7, S.GRAU)
+		)
 	for l in zeilen.get_children():
 		(l as Label).clip_text = true
 		(l as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS  # zu lang: „…“ statt abgeschnitten
@@ -136,7 +143,9 @@ static func platz_titel(slot: int) -> String:
 
 ## Ort und Welt aus dem Kopf eines Spielstands: „Taverne · Schwurbelstein“.
 static func ort(kopf: Dictionary) -> String:
-	var raum: String = TranslationServer.translate(Bauplan.raum(str(kopf.get("raum", ""))).get("name_key", ""))
+	var raum: String = TranslationServer.translate(
+		Bauplan.raum(str(kopf.get("raum", ""))).get("name_key", "")
+	)
 	var ab := str(kopf.get("abschnitt", ""))
 	var welt: String = Bauplan.welten.get(ab, {}).get("name", "")
 	var schluessel := "UI_WELTNAME_" + ab.to_upper().replace("-", "_")

@@ -11,7 +11,6 @@ extends PopochiuHotspot
 ## (dann ansehen() aufrufen), Pixel als Gegenstand in _pixel_benutzt().
 
 
-
 func bauplan() -> Dictionary:
 	if not is_instance_valid(room):
 		return {}
@@ -34,7 +33,9 @@ func ansehen() -> String:
 	var eintraege: Array = bauplan().get("ansehen", [])
 	if room is CQRaum:
 		eintraege = eintraege + room.ansehen_zusatz(objekt_id())
-	return await Spiel.ansehen(eintraege, "%s/%s" % [room.script_name if is_instance_valid(room) else "", script_name])
+	return await Spiel.ansehen(
+		eintraege, "%s/%s" % [room.script_name if is_instance_valid(room) else "", script_name]
+	)
 
 
 func on_click() -> void:
@@ -73,8 +74,12 @@ func on_item_used(item: PopochiuInventoryItem) -> void:
 func _on_click() -> void:
 	# Boden-Hotspots (Layout „boden: true“: Laufbahn, Brücke, Besenspuren) sind nur zum Ansehen da;
 	# ein Linksklick läuft dorthin, wo geklickt wurde (Review 17.11., W2-33, W1-11, W1-20)
-	if bauplan().get("boden", false) and is_instance_valid(C.player) and not Spiel.testmodus \
-			and not bauplan().get("benutzen", []).any(func(e): return Spiel.eintrag_passt(e)):
+	if (
+		bauplan().get("boden", false)
+		and is_instance_valid(C.player)
+		and not Spiel.testmodus
+		and not bauplan().get("benutzen", []).any(func(e): return Spiel.eintrag_passt(e))
+	):
 		C.player.walk_to(get_global_mouse_position())
 		return
 	await Spiel.hingehen(self)
@@ -114,12 +119,13 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 
 ## Kombinationszeile aus dem Bauplan („Eimer auf Fondue-Topf“), sonst Ersatzzeile.
 func gegenstand_standard(item: PopochiuInventoryItem) -> void:
-	var e := Spiel.gegenstand_zeile(bauplan().get("gegenstand_auf", []),
-		Bauplan.gegenstand(item.script_name).get("id", ""))
+	var e := Spiel.gegenstand_zeile(
+		bauplan().get("gegenstand_auf", []), Bauplan.gegenstand(item.script_name).get("id", "")
+	)
 	if e.is_empty():
 		await Spiel.ersatz()
 	else:
-		await Spiel.max_geste("benutzen", true, e.zeile)   # Gegenstand auf etwas (Entscheidung 2)
+		await Spiel.max_geste("benutzen", true, e.zeile)  # Gegenstand auf etwas (Entscheidung 2)
 		await Spiel.sagen_eintrag(e)
 
 

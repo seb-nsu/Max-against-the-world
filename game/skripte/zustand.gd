@@ -96,6 +96,7 @@ func nahansicht_gesehen(id: String) -> void:
 
 #endregion
 
+
 #region Rätsel #####################################################################################
 ## Ohne ausdrücklichen Abschnitt gilt der aktuelle; fehlt das Rätsel dort, wird in den übrigen
 ## Abschnitten gesucht (Prolog-Zeilen „nach P3“ auf dem Dachboden im Zwischenspiel).
@@ -140,10 +141,14 @@ func geloest(id: String, ab := "") -> bool:
 		return false
 	var eigene: Array = r.schalter.filter(func(s): return str(s).ends_with("_GELOEST"))
 	if eigene.is_empty():
-		var wege: Array = r.get("benoetigt_eins_von", []).filter(func(b): return not raetsel(b, ab).is_empty())
+		var wege: Array = r.get("benoetigt_eins_von", []).filter(
+			func(b): return not raetsel(b, ab).is_empty()
+		)
 		if not wege.is_empty():
 			return wege.any(func(b): return geloest(b, ab))  # R10: Weg A oder Weg B
-		var teile: Array = r.get("benoetigt", []).filter(func(b): return not raetsel(b, ab).is_empty())
+		var teile: Array = r.get("benoetigt", []).filter(
+			func(b): return not raetsel(b, ab).is_empty()
+		)
 		if teile.is_empty():
 			return false
 		return teile.all(func(b): return geloest(b, ab))
@@ -191,8 +196,10 @@ func status(id: String, ab := "") -> String:
 
 
 func offene_schritte(ab := "") -> Array:
-	return alle_raetsel(ab).filter(func(r): return status(r.id, ab) == "offen").map(
-		func(r): return r.id
+	return (
+		alle_raetsel(ab)
+		. filter(func(r): return status(r.id, ab) == "offen")
+		. map(func(r): return r.id)
 	)
 
 
@@ -227,6 +234,7 @@ func _raum(id: String, ab: String) -> Dictionary:
 
 
 #endregion
+
 
 #region Speichern ##################################################################################
 ## Alles, was dieser Zustand speichert (Teil des Spielstands, über Globals.on_save).
@@ -310,6 +318,5 @@ func _ganzzahl_wenn_moeglich(v: Variant) -> Variant:
 
 func zuruecksetzen() -> void:
 	laden({})
-
 
 #endregion

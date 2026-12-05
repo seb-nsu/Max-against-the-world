@@ -12,13 +12,18 @@ func _on_click() -> void:
 		await super()
 		return
 	await Spiel.hingehen(self)
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_TAV_MAX_1580"),
-		Spiel.z("NAR", "W1_TAV_NAR_1590"),
-		_berta_fliegt,
-		Spiel.z("HUH", "W1_TAV_HUH_1600"),
-		Spiel.z("PIX", "W1_TAV_PIX_1605"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_TAV_MAX_1580"),
+				Spiel.z("NAR", "W1_TAV_NAR_1590"),
+				_berta_fliegt,
+				Spiel.z("HUH", "W1_TAV_HUH_1600"),
+				Spiel.z("PIX", "W1_TAV_PIX_1605"),
+			]
+		)
+	)
 
 
 func _berta_fliegt() -> void:

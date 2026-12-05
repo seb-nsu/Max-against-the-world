@@ -43,8 +43,10 @@ const THEMA := "res://game/gui/resources/gui_theme.tres"
 ## Ordner der Protokolle (Tests nutzen einen eigenen)
 var ordner := ORDNER_STANDARD
 ## Testbuild? Tests setzen das von Hand.
-var testbuild: bool = OS.has_feature("cq_testbuild") \
+var testbuild: bool = (
+	OS.has_feature("cq_testbuild")
 	or bool(ProjectSettings.get_setting("couch_quest/testbuild", false))
+)
 ## Zufällige ID der laufenden Sitzung ("" = keine Sitzung)
 var sitzung := ""
 
@@ -94,7 +96,10 @@ func aktiv() -> bool:
 ## 1 = zugestimmt, 0 = abgelehnt, -1 = noch nicht gefragt
 func einwilligung() -> int:
 	var cfg := ConfigFile.new()
-	if cfg.load(ordner + EINWILLIGUNG) != OK or not cfg.has_section_key("telemetrie", "einwilligung"):
+	if (
+		cfg.load(ordner + EINWILLIGUNG) != OK
+		or not cfg.has_section_key("telemetrie", "einwilligung")
+	):
 		return -1
 	return 1 if bool(cfg.get_value("telemetrie", "einwilligung")) else 0
 
@@ -180,20 +185,28 @@ func ordner_oeffnen() -> void:
 		for name in DirAccess.get_files_at(ordner):
 			if name.ends_with(".jsonl"):
 				alles.append_array(FileAccess.get_file_as_bytes(ordner.path_join(name)))
-		JavaScriptBridge.download_buffer(alles, "couch_quest_telemetrie.jsonl", "application/x-ndjson")
+		JavaScriptBridge.download_buffer(
+			alles, "couch_quest_telemetrie.jsonl", "application/x-ndjson"
+		)
 		return
 	OS.shell_show_in_file_manager(ProjectSettings.globalize_path(ordner), true)
 
 
 #endregion
 
+
 #region Sitzung ####################################################################################
 func sitzung_starten() -> void:
 	if aktiv():
 		return
 	DirAccess.make_dir_recursive_absolute(ordner)
-	sitzung = "%s-%s" % [Time.get_datetime_string_from_system(true).replace(":", "").replace("-", ""),
-		_zufalls_id().left(8)]
+	sitzung = (
+		"%s-%s"
+		% [
+			Time.get_datetime_string_from_system(true).replace(":", "").replace("-", ""),
+			_zufalls_id().left(8)
+		]
+	)
 	_pfad = ordner + sitzung + ".jsonl"
 	_datei = FileAccess.open(_pfad, FileAccess.WRITE)
 	if not _datei:
@@ -205,16 +218,19 @@ func sitzung_starten() -> void:
 	_aktionen.clear()
 	_still = true
 	_raum = ""
-	ereignis("sitzung_start", {
-		format = FORMAT,
-		sitzung = sitzung,
-		tester = _tester_id(),
-		build = _build(),
-		godot = Engine.get_version_info().string,
-		os = OS.get_name(),
-		sprache = TranslationServer.get_locale(),
-		testmodus = Spiel.testmodus,
-	})
+	ereignis(
+		"sitzung_start",
+		{
+			format = FORMAT,
+			sitzung = sitzung,
+			tester = _tester_id(),
+			build = _build(),
+			godot = Engine.get_version_info().string,
+			os = OS.get_name(),
+			sprache = TranslationServer.get_locale(),
+			testmodus = Spiel.testmodus,
+		}
+	)
 	if is_instance_valid(R.current) and R.current.has_method("raum_id"):
 		raum_betreten(R.current.raum_id())
 	_schritte_pruefen()
@@ -268,6 +284,7 @@ func _zufalls_id() -> String:
 
 #endregion
 
+
 #region Ereignisse aus dem Spiel ###################################################################
 func raum_betreten(raum_id: String) -> void:
 	if not aktiv() or raum_id == _raum:
@@ -307,11 +324,19 @@ func _ersatz_gesagt(sprecher: String, zeile: String) -> void:
 	ereignis("ersatz", {zeile = zeile, sprecher = sprecher})
 	if not _aktionen.is_empty():
 		var a: Dictionary = _aktionen.back()
-		ereignis("fehlklick", {objekt = a.objekt, aktion = a.aktion, gegenstand = a.gegenstand, zeile = zeile})
+		ereignis(
+			"fehlklick",
+			{objekt = a.objekt, aktion = a.aktion, gegenstand = a.gegenstand, zeile = zeile}
+		)
 
 
-func _hinweis_gegeben(schritt: String, stufe: int, neu: bool, wartezeile: bool, quelle: String) -> void:
-	ereignis("hinweis", {schritt = schritt, stufe = stufe, neu = neu, wartezeile = wartezeile, quelle = quelle})
+func _hinweis_gegeben(
+	schritt: String, stufe: int, neu: bool, wartezeile: bool, quelle: String
+) -> void:
+	ereignis(
+		"hinweis",
+		{schritt = schritt, stufe = stufe, neu = neu, wartezeile = wartezeile, quelle = quelle}
+	)
 
 
 func dialog_option(dialog: String, option: String) -> void:
@@ -341,13 +366,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 		return
-	if not E.in_room or E.hovered or E.playing_queue or Spiel.in_szene > 0 \
-			or is_instance_valid(D.current_dialog):
+	if (
+		not E.in_room
+		or E.hovered
+		or E.playing_queue
+		or Spiel.in_szene > 0
+		or is_instance_valid(D.current_dialog)
+	):
 		return
-	ereignis("klick_leer", {
-		taste = "links" if event.button_index == MOUSE_BUTTON_LEFT else "rechts",
-		gegenstand = gegenstand_id(I.active) if I.active else "",
-	})
+	ereignis(
+		"klick_leer",
+		{
+			taste = "links" if event.button_index == MOUSE_BUTTON_LEFT else "rechts",
+			gegenstand = gegenstand_id(I.active) if I.active else "",
+		}
+	)
 
 
 func _zustand_geaendert(name: String) -> void:
@@ -377,6 +410,5 @@ func _schritte_pruefen() -> void:
 		elif neu == "geloest":
 			ereignis("schritt_geloest", {schritt = r.id, sammel = r.get("schalter", []).is_empty()})
 	_still = false
-
 
 #endregion

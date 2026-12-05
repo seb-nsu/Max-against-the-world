@@ -13,5 +13,7 @@ func einstieg() -> void:
 		return
 	Zustand.ansehen_zaehlen("Einstieg/" + script_name)
 	for z in bauplan().get("einstieg", {}).get("zeilen", []):
-		await Spiel.sagen(z.sprecher, "W2_KUCH_MAX_0145" if z.zeile == "W2_KUCH_MAX_0140" else z.zeile)
+		await Spiel.sagen(
+			z.sprecher, "W2_KUCH_MAX_0145" if z.zeile == "W2_KUCH_MAX_0140" else z.zeile
+		)
 	await Spiel.regel("nach_einstieg", self)
