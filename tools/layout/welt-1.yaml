@@ -419,6 +419,7 @@ bergwerk:
   # Hintergrund mit geschlossener Rune-Tür; die offene Tür ist ein eigenes Prop (rune_tuer_offen), das
   # room_bergwerk.gd nach Rätsel 10 einblendet. Koordinaten aus dem Bild; übernommen mit --cq-layout=bergwerk.
   hintergrund: res://grafik/hintergruende/w1_bg_bergwerk_v01.png
+  stimmung: dunkel             # Stollen, Licht nur von Fackeln und Eingang (P15, Aseprite-Durchgang 5.12.: gewollt)
   tiefe: 0.6
   laufbereich: [[20, 215], [120, 215], [200, 242], [395, 242], [420, 236], [865, 236], [870, 240], [935, 240],
                 [940, 236], [1085, 236], [1095, 228], [1150, 228], [1170, 240], [1260, 250], [1279, 300],
