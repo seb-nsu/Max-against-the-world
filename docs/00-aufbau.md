@@ -1,6 +1,6 @@
 # Aufbau der Dokumente: wer besitzt welche Information
 
-Stand 9. November 2026. Ab heute ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
+Angelegt am 9. November 2026, zuletzt geprüft am 5. Dezember 2026. Seit 9. November ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
 
 Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, aber nur so, wie der Besitzer sie festlegt; bei einem Widerspruch gilt der Besitzer, und der Fehler wird in der anderen Datei korrigiert.
 
@@ -20,9 +20,14 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Musik, Geräusche, Stimmen (Prompts, Varianten) | `04-audio.md` | – |
 | Gewählte Stimmen, Sprechanweisungen je Zeile, Stand der Aufnahmen | `audio/stimmen.yaml`, `audio/betonung/*.csv`, `audio/vertont.csv` | `tools/vertonung.py` liest und schreibt sie |
 | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata | `05-spielsysteme.md` | – |
-| Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt | `03-produktion.md` | – |
+| Technik, Werkzeuge, Kosten, Meilensteine, Recht | `03-produktion.md` | – |
+| Steam-Seite: KI-Offenlegung, Markt und Preis, Tags, Barrierefreiheits-Felder, Errungenschaften in Steamworks, Termine der Steam-Feste | `steam-seite.md` | Bedingungen der Errungenschaften in `05-spielsysteme.md` |
 | Entwicklerwerkzeuge (gdtoolkit, GdUnit4, Aseprite Wizard, MCP am PC): was wo läuft, Einrichtung | `entwicklerwerkzeuge.md` | Einrichtung über `tools/einrichten.sh` und `tools/einrichten.ps1` |
-| KI-Protokoll (jede Erzeugung mit Prompt, Kosten, Freigabe) und Kostenfreigaben | `ki_protokoll.csv` im Asset-Ordner (`COUCHQUEST_ASSETS`), geschrieben über `tools/ki_protokoll.py`; Freigaben im Wortlaut in `ki-freigaben.csv` | Regeln und Spalten in `03-produktion.md` |
+| KI-Protokoll (jede Erzeugung mit Prompt, Kosten, Freigabe) und Kostenfreigaben | `ki-protokoll.csv` (seit 4. Dezember 2026 im Repo), geschrieben über `tools/ki_protokoll.py` und den MCP-Server `gemini-bild`; Freigaben im Wortlaut in `ki-freigaben.csv` | Regeln und Spalten in `03-produktion.md` |
+| Stand jeder Shot-ID (Posen, Bewegungen, Effekte, lebendige Hintergründe) | `grafik/status-alle-shots.md` (die Zusammenfassung schreibt `tools/shot_status.py`, die CI prüft sie) | `offene-punkte.md` verweist nur |
+| Erfahrungen aus der Arbeit (was funktioniert hat, Kosten, Thread-Aufteilung) | `lessons-learned.md` | `CLAUDE.md` nennt nur die festen Regeln |
+| Externe Quellen und was daraus übernommen wurde | `quellen.md` | – |
+| Reviews (Bericht, Arbeitspakete, Kontrollpunkte, Fernsteuerung) | `review/` (nur das Review vom 21. November 2026; ältere im Archiv, siehe `review/LIESMICH.md`) | Restpunkte stehen in `offene-punkte.md` |
 | Entscheidungen mit Begründung (Kurzfassung) | `entscheidungen.md` | – |
 | Was noch offen ist | `offene-punkte.md` | – |
 | Ablauf eines Playtests, Beobachtungsbogen je Tester | `test/beobachtungsbogen.md` | Zielwerte aus `03-produktion.md`; Telemetrie-Format in `game/skripte/telemetrie.gd`, Auswertung `tools/telemetrie_auswertung.py` |
