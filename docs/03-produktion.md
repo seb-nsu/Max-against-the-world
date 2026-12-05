@@ -93,7 +93,7 @@ Die Welt-Tabellen führen am 11. November 2026 58 Räume, 131 Figuren, 111 Gegen
 | Claude-Abo | 100 bis 200 $ im Monat; über 30 Monate 3.000 bis 6.000 $ | laufend, größter Posten |
 | ChatGPT oder Gemini | etwa 20 $ im Monat in den Grafikphasen | Konzeptbilder je Welt |
 | Muttersprachler für die englische Fassung | 300 bis 800 € freiberuflich | Stufe Finale und Politur |
-| Anwaltsstunde für Figurenliste und Titel | 200 bis 350 € | vor der Steam-Seite |
+| Anwaltsstunde für Figurenliste, Titel und die F- und T-Stellen im [Anspielungsregister](anspielungsregister.md) | 200 bis 350 € | vor der Steam-Seite |
 | Gesamt über die Laufzeit | etwa 5.000 bis 9.000 $ | Grundlage für die Entscheidung Demo statt Episode |
 
 Preise Stand November 2026, laut [Retro Diffusion auf itch.io](https://astropulse.itch.io/retrodiffusion) und den Quellen in `04-audio.md`.

@@ -249,7 +249,7 @@ Skript und Grafik in der Tiefe, geprüft gegen main (Claude Doc „Codex-Tiefenr
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| CT-2 | Anspielungsregister (116 Reihen, 57 mit Prüfbedarf F oder T) | Sebastian: Vorschlag ansehen (`codex-tiefenreview/anspielungsregister-vorschlag.md` in den Projektdateien); die F- und T-Reihen mit dem Markencheck vor der Steam-Seite | `docs/01-konzept.md` |
+| CT-2 | Anspielungsregister: 57 Stellen mit Prüfbedarf F oder T | vor der Steam-Seite mit dem Markencheck und der Anwaltsstunde durchgehen | `docs/anspielungsregister.md` |
 | CT-3 | FBI-Agent: „Taschenlampe zittert“ hat keine Bewegung | niedrig; Lampenschein im Raum kurz flackern lassen oder so lassen | `game/skripte/welt_4.gd` |
 
 ## Automatisierung
