@@ -18,6 +18,9 @@ extends RefCounted
 const STEGE := ["nil_delta", "faehrsteg_olympia", "hafen_syrakus"]
 ## Jahre ab Ägypten (Ägypten–Olympia 112, Olympia–Syrakus 25)
 const JAHRE := {"nil_delta": 0, "faehrsteg_olympia": 112, "hafen_syrakus": 137}
+## Gegenstände mit Sanduhr (Alter hängt von der Anlegestelle ab); trägt Max einen, zeigt die
+## Flusskarte die Jahre je Abschnitt (Sebastian 5.12.: erst, wenn man am Rätsel ist)
+const ALTERND := ["grabstein", "traubensaft", "essigkrug"]
 const ANKUNFT := {
 	"nil_delta": "W2_FAHR_FAE_0300", "faehrsteg_olympia": "W2_FAHR_FAE_0280",
 	"hafen_syrakus": "W2_FAHR_FAE_0290",
@@ -656,7 +659,7 @@ func flusskarte() -> void:
 	else:
 		# Die Karte als Bildschirm mit drei Stegen (P15, oberflaeche/flusskarte.gd)
 		var karte := Spiel.minispiel_oeffnen(FLUSSKARTE)
-		karte.zeigen(STEGE, hier, JAHRE)
+		karte.zeigen(STEGE, hier, JAHRE if ALTERND.any(_hat) else {})
 		wahl = await karte.wahl()
 		Spiel.minispiel_schliessen()
 		if wahl < 0:

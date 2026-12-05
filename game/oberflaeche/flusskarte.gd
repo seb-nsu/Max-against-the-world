@@ -23,12 +23,20 @@ const KNOPF_VERSATZ := {
 	"hafen_syrakus": Vector2(-20, 18),
 }
 const KNOPF_GROESSE := Vector2(104, 20)
-## Jahre je Flussabschnitt (Hinweis fürs Altern im Inventar, grafik/welt-2.md: „Jahreszahlen 112
-## und 25“), Mitte der Beschriftung auf dem Wasser; Werte aus welt_2.gd (JAHRE)
+## Jahre je Abschnitt (Hinweis fürs Altern im Inventar, grafik/welt-2.md: „Jahreszahlen 112 und
+## 25“): gestrichelte Route übers Wasser und die Zahl daneben. Nur, solange Max etwas mit Alter bei
+## sich trägt (welt_2.gd, ALTERND); Werte aus welt_2.gd (JAHRE).
 const ABSCHNITTE := [
-	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(330, 150)},
-	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(616, 236)},
+	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(300, 222),
+		weg = [Vector2(162, 126), Vector2(132, 160), Vector2(122, 210), Vector2(150, 258),
+			Vector2(225, 270), Vector2(300, 240), Vector2(370, 180), Vector2(460, 150),
+			Vector2(536, 134)]},
+	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(614, 176),
+		weg = [Vector2(552, 134), Vector2(600, 158), Vector2(618, 215), Vector2(612, 268),
+			Vector2(580, 296), Vector2(538, 292), Vector2(524, 274)]},
 ]
+const STRICH := 4.0
+const LUECKE := 3.0
 
 ## Gewählter Index in der Liste der Ziele, -1 = doch nicht
 signal gewaehlt(index: int)
@@ -38,6 +46,8 @@ var _zurueck: Button
 var _hier := ""
 var _zeit := 0.0
 var _marke: Control
+var _routen: Control
+var _wege: Array = []
 
 
 ## Karte aufbauen. stege: alle Stege in Reihenfolge, hier: der aktuelle. Die Ziele sind die Stege
@@ -59,10 +69,16 @@ func zeigen(stege: Array, hier: String, jahre := {}) -> void:
 	var hilfe := STIL.label(tr("UI_W2_FLUSSKARTE_HILFE"), 7, STIL.GRAU)
 	hilfe.position = Vector2(6, 13)
 	kopf.add_child(hilfe)
-	# Jahre je Abschnitt auf dem Fluss
+	# Jahre je Abschnitt: gestrichelte Route, darüber die Zahl
+	_routen = Control.new()
+	_routen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_routen.size = Vector2(640, 360)
+	_routen.draw.connect(_routen_zeichnen)
+	add_child(_routen)
 	for a in ABSCHNITTE:
 		if not (jahre.has(a.von) and jahre.has(a.nach)):
 			continue
+		_wege.append(a.weg)
 		var j := absi(int(jahre[a.nach]) - int(jahre[a.von]))
 		var l := STIL.label(tr("UI_W2_FLUSSKARTE_JAHRE") % j, 8, Color.WHITE)
 		l.add_theme_color_override("font_outline_color", STIL.DUNKEL)
@@ -119,6 +135,8 @@ func _process(delta: float) -> void:
 	_zeit += delta
 	if is_instance_valid(_marke):
 		_marke.queue_redraw()
+	if is_instance_valid(_routen) and not _wege.is_empty():
+		_routen.queue_redraw()
 
 
 ## Rechtsklick und Esc vor allem anderen (sonst öffnete Esc das Pausemenü), wie in
@@ -132,6 +150,28 @@ func _input(event: InputEvent) -> void:
 			and (event.is_action("ui_cancel") or event.is_action("cq_pause")):
 		get_viewport().set_input_as_handled()
 		gewaehlt.emit(-1)
+
+
+## Gestrichelte Linien entlang der Wege; die Striche wandern langsam flussabwärts.
+func _routen_zeichnen() -> void:
+	var versatz := fmod(_zeit * 6.0, STRICH + LUECKE)
+	for weg: Array in _wege:
+		for farbe_breite in [[STIL.DUNKEL, 3.0], [Color.WHITE, 1.0]]:
+			var lauf := -versatz
+			for i in weg.size() - 1:
+				var a: Vector2 = weg[i]
+				var b: Vector2 = weg[i + 1]
+				var laenge := a.distance_to(b)
+				var richtung := (b - a) / laenge
+				var t := lauf
+				while t < laenge:
+					var s0 := maxf(t, 0.0)
+					var s1 := minf(t + STRICH, laenge)
+					if s1 > s0:
+						_routen.draw_line((a + richtung * s0).round(), (a + richtung * s1).round(),
+							farbe_breite[0], farbe_breite[1])
+					t += STRICH + LUECKE
+				lauf = t - laenge
 
 
 func _marke_zeichnen() -> void:
