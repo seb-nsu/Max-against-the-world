@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://s3i40ir07c7j" path="res://game/rooms/zappmanns_studio/hotspots/quotenanzeige/hotspot_quotenanzeige.tscn" id="9_4oyrk"]
 [ext_resource type="PackedScene" uid="uid://cv6lwdkn2ahfq" path="res://game/rooms/zappmanns_studio/hotspots/drehbuch_in_der_senderzentrale/hotspot_drehbuch_in_der_senderzentrale.tscn" id="10_oou1e"]
 [ext_resource type="PackedScene" uid="uid://d4d25ct8wfu2o" path="res://game/rooms/zappmanns_studio/hotspots/ausgang_empfang/hotspot_ausgang_empfang.tscn" id="11_cj8jr"]
+[ext_resource type="PackedScene" uid="uid://3gedp627fa4l" path="res://game/rooms/zappmanns_studio/hotspots/band/hotspot_band.tscn" id="12_wfacp"]
 [ext_resource type="PackedScene" uid="uid://biqw8hfrvov2v" path="res://game/rooms/zappmanns_studio/markers/start/marker_start.tscn" id="12_wyslj"]
 [ext_resource type="PackedScene" uid="uid://d0qcwqrsviga2" path="res://game/rooms/zappmanns_studio/markers/von_empfang/marker_von_empfang.tscn" id="13_8c3ar"]
 [ext_resource type="PackedScene" uid="uid://duj23n3nbhqcd" path="res://game/characters/zappmann/character_zappmann.tscn" id="14_ri3p6"]
@@ -26,7 +27,6 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=76500729]
 
 [node name="Boden" parent="WalkableAreas" unique_id=1152646624 instance=ExtResource("2_7rafh")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(100, 294, 560, 294, 600, 320, 636, 356, 4, 356, 4, 310)])
 
 [node name="Props" type="Node2D" parent="." unique_id=2082350109]
 
@@ -86,6 +86,12 @@ baseline = 97
 walk_to_point = Vector2(2.5, 103.5)
 cursor = 9
 interaction_polygon = PackedVector2Array(-32.5, -97.5, 32.5, -97.5, 32.5, 97.5, -32.5, 97.5)
+
+[node name="Band" parent="Hotspots" unique_id=1570762915 instance=ExtResource("12_wfacp")]
+position = Vector2(486, 202)
+description = "UI_OBJ_BAND"
+baseline = 44
+walk_to_point = Vector2(-16, 98)
 
 [node name="Regions" type="Node2D" parent="." unique_id=983421894]
 

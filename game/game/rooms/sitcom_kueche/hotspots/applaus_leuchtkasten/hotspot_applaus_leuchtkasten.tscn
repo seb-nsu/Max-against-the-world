@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d4mfy3hcxndwr"]
+
+[ext_resource type="Script" path="res://game/rooms/sitcom_kueche/hotspots/applaus_leuchtkasten/hotspot_applaus_leuchtkasten.gd" id="1_3jeyc"]
+
+[node name="ApplausLeuchtkasten" type="Area2D" unique_id=229698258]
+script = ExtResource("1_3jeyc")
+script_name = "ApplausLeuchtkasten"
+description = "Applaus Leuchtkasten"
+cursor = 1
+interaction_polygon = PackedVector2Array(-54, -11, 54, -11, 54, 11, -54, 11)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=431940676]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
