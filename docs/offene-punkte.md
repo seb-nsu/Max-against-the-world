@@ -34,7 +34,14 @@ Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbö
 | Welt 2, Tag 4.12. (spät) | Leonidas tritt vor Speer und Diskus rückwärts aus der Bahn und schaut dabei weiter zu Max | Finaltag mit Max nah an Leonidas starten: kein Umdrehen, Leonidas steht danach wieder in Ruhe |
 | Übergebene Funde | ~~R5-W1-44, R5-W2-18, R5-W2-33 (d)~~ am 04.12. im Klick-Durchspieltest nicht mehr nachzustellen; Nachstellungen bleiben als Tests (`game/tests/klickwege/funde/`) | – |
 
-Noch nicht in PR #55 (siehe „Noch offen“ in `docs/review/2026-11-21/arbeitspakete/pc-arbeitsliste.md`): Welt-4-Posenbögen W4-P01 bis P29 mit den Bewegungen W4-B01 bis B15 und Käsemann redet und wirft (Thread Welt-4-Posenbögen). Die Haltungsvorlagen dafür liegen unter `docs/grafik/skizzen/welt-4/haltungen/` (Zuordnung in `LIESMICH.md`).
+Nachtrag Welt-4-Posenbögen (PR #61, 4.12. abends): Die Posenbögen W4-P01 bis P29 und die Bewegungen W4-B01 bis B15 sind alle eingebaut (Stand je ID in `docs/grafik/status-alle-shots.md`). Neu dazugekommen und im Klick-Test zu prüfen:
+
+| Bereich | Was neu ist | Worauf achten |
+| --- | --- | --- |
+| Welt 4, Testbild | Flimmer ist bis zur Ankunft unsichtbar (Schalter W4_FLIMMER_DA), ploppt vor TEST_FLI_0060 herein, kichert bei TEST_FLI_0120 und ploppt nach TEST_PIX_0370 rückwärts weg; Ruhe-Schleife flackert | Flimmer erscheint nur einmal; nach Laden eines Spielstands richtig sichtbar oder unsichtbar; Esc beim Hereinploppen |
+| Welt 4, Kapitolis | Sternchen kreisen über Pixel bei KAPI_MAX_0060 und KAPI_PIX_0070, Pixel schwankt benommen | Der Amboss verdeckt Pixel am Standplatz bis auf den Kopf (war vorher schon so); Sternchen verschwinden danach |
+| Welt 4, Keller und Halle | Außerhalb von Szenen zieht alle 16 bis 30 s ein halb durchsichtiger Geist quer durch den Raum, ohne Klickfläche | Geist stört keine Szene und keinen Klick; kein Geist während Dialogen |
+| Welt 4, Werbespot-Set und Fabrik | Käsemann hat Gesten: `erklaeren` (WERB_MAX_0180), `werfen` mit Stinkbombe (WERB_MAX_0190), `heldenpose` (FABR_MAX_0340, WERB_MAX_0370), `maske_ab` (FERN_MAX_0280); Variante ab FABR_PIX_0290 | Max wechselt danach sauber zurück in die normale Haltung |
 
 ## Vor der Steam-Seite auffrischen
 
