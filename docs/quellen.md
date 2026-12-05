@@ -106,7 +106,12 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - ElevenLabs Music Terms (09.10.2026): https://elevenlabs.io/eleven-music-model-specific-terms. Indie-Grenze, siehe `04-audio.md`.
 
 **Veröffentlichung**
-- Steam-Inhaltsumfrage: https://partner.steamgames.com/doc/gettingstarted/contentsurvey. Wortlaut der KI-Offenlegung („Pre-Generated“), vor der Steam-Seite neu lesen.
+- Steam-Inhaltsumfrage: https://partner.steamgames.com/doc/gettingstarted/contentsurvey. Wortlaut der KI-Offenlegung („Pre-Generated“), gelesen am 5. Dezember 2026 (Fassung seit 16. Januar 2026: Entwicklungswerkzeuge sind „nicht der Fokus“, Store-Seite und Marketing zählen mit); übernommen in `steam-seite.md`.
+- Steamworks Accessibility Features: https://partner.steamgames.com/doc/accessibility_features. Die 22 Barrierefreiheits-Felder mit Anforderungen (zum Beispiel Textgröße mindestens 38 Pixel bei 1080p); abgeglichen in `steam-seite.md`.
+- Steamworks Steam Tags: https://partner.steamgames.com/doc/store/tags. Höchstens 20 sichtbare Tags, Reihenfolge ist Gewicht, die ersten 5 zählen am meisten.
+- Steamworks Achievements: https://partner.steamgames.com/doc/features/achievements/ach_guide. Symbole 256×256 PNG, „Spoiler“ statt „Hidden“, Lokalisierung per CSV.
+- Steamworks Next Fest: https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest. Nur ein Next Fest je Spiel, nur unveröffentlichte Spiele; Februar 2027 abgesagt, Juni 2027 mit Anmeldung bis 25. April.
+- GameDiscoverCo zu Wunschlisten-Quoten (über GameDev Reports): https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam. Mittelwert erste Woche, Preis-Effekt über 10 $; Zahlen in `steam-seite.md` (Markt).
 
 **Entwicklerwerkzeuge** (04.12.2026, Einsatz in `entwicklerwerkzeuge.md`)
 - gdtoolkit 4.5.0 (MIT): https://github.com/Scony/godot-gdscript-toolkit. `gdlint` mit eigener `gdlintrc` und Grundlinie, `gdformat` nur als Bericht.

@@ -1,0 +1,178 @@
+# Steam-Seite: KI-Offenlegung, Markt, Tags, Errungenschaften
+
+Stand 5. Dezember 2026. Diese Datei besitzt alles, was auf der Steam-Seite und in Steamworks eingetragen wird: KI-Offenlegung, Marktzahlen und Preis, Tags, Barrierefreiheits-Angaben, die Einrichtung der Errungenschaften in Steamworks und die Termine der Steam-Feste. Die Bedingungen der Errungenschaften im Spiel gehören weiter `05-spielsysteme.md`, Kosten, Meilensteine und Recht `03-produktion.md`. Trailer, Kapselbilder und Screenshots macht Sebastian; dafür gilt die Parodien-Regel aus `03-produktion.md` (Toadi und Zeldina erscheinen in keinem Marketing-Material).
+
+## Was sich seit November geändert hat
+
+| Was | Folge für uns | Quelle |
+| --- | --- | --- |
+| Steam Next Fest im Februar 2027 ist abgesagt (Valve, 30. November 2026: zu viele Anmeldungen, Rückstau bei der Prüfung) | Der Plan „Demo zum Next Fest im Februar 2027“ (`03-produktion.md`) fällt weg. Nächstes Fest: 14. bis 21. Juni 2027, Anmeldung bis 25. April 2027, Store-Seite muss veröffentlicht sein, Demo spielbar zum Start. Jedes Spiel darf nur an einem einzigen Next Fest teilnehmen, nur unveröffentlichte Spiele | [Shacknews 30.11.2026](https://shacknews.com/article/151510/steam-next-fest-feb-2027-canceled), [Steamworks: Next Fest Juni 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027), [Steamworks: Next Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) |
+| KI-Formular neu gefasst (seit 16. Januar 2026): Es fragt nach Inhalten, die mit dem Spiel ausgeliefert und von Spielern wahrgenommen werden, ausdrücklich auch Store-Seite und Marketing-Material. Werkzeuge, die nur die Entwicklung beschleunigen (Code-Assistenten, MCP), sind „nicht der Fokus“ | Code mit Claude Code muss nicht angegeben werden; wir nennen ihn freiwillig (Strategie offen und konkret). Kapselbilder und Key-Art aus Gemini müssen angegeben werden | [Steamworks: Inhaltsumfrage](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), [StraySpark](https://www.strayspark.studio/blog/steam-ai-disclosure-rules-2026-indie-developer-guide), [GameGeniusLab](https://www.gamegeniuslab.com/steam-ai-disclosure/) |
+| Barrierefreiheit als eigene Felder auf der Store-Seite (seit Juni 2025), mit Suchfilter | Unsere Liste aus `05-spielsysteme.md` ist unten gegen die echten Felder abgeglichen | [Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features?l=english) |
+| Tag-Überarbeitung Mai 2026: 17 neu, 28 entfernt, „Conversation“ heißt jetzt „Dialogue Heavy“ | Keiner unserer Tags ist entfallen; „Dialogue Heavy“ passt neu | [GameGrin 23.05.2026](https://www.gamegrin.com/news/steam-changes-store-tags-all-new-removed-and-changed-tags/) |
+| Errungenschaften: Symbole jetzt 256×256 PNG (mindestens 64×64), „Hidden“ heißt „Spoiler“ | 13 Symbole fehlen noch (unten) | [Steamworks: Achievements](https://partner.steamgames.com/doc/features/achievements/ach_guide?language=english) |
+
+## Termine
+
+Die Store-Seite braucht für jedes Fest die Prüfung durch Valve, und die dauert gerade länger. Rückwärts vom Next Fest im Juni 2027 gerechnet:
+
+| Was | Spätestens |
+| --- | --- |
+| Gewerbe, Steuernummer, Steuerinterview, 100 $ Steam-Direct-Gebühr (S7 in `offene-punkte.md`) | Februar 2027, weil Valve die Einrichtung neuer Partner gerade langsamer abwickelt |
+| Store-Seite zur Prüfung einreichen und veröffentlichen | März 2027; je früher, desto mehr Wunschlisten vor dem Fest |
+| Anmeldung zum Next Fest | 25. April 2027 |
+| Store-Seite für die Pressevorschau geprüft | 17. Mai 2027 (Pressevorschau ab 3. Juni) |
+| Demo (Prolog und Welt 1) als eigene Demo-Seite geprüft und live | vor dem 14. Juni 2027, 19 Uhr deutscher Zeit |
+
+Die Demo darf laut Valve kein „Prolog oder Kapitel 1“ sein, das schon verkauft wird. Unsere Demo ist kostenlos und wird nicht getrennt verkauft, sie passt also. GameDiscoverCo fand bei den Spielen, die über den Erwartungen starteten, im Mittel 214 Tage zwischen Seite und Veröffentlichung, bei den schwachen 411 Tage. Das ist ein Zusammenhang, keine Regel; ein Start im Herbst 2027 nach einer Seite ab März 2027 läge im guten Bereich.
+
+## KI-Offenlegung
+
+Strategie wie am 9. November 2026 entschieden (`entscheidungen.md`): offen und konkret, weder versteckt noch entschuldigend. Das Spiel hat nur vorab erzeugte Inhalte. Steam zeigt den Text des Formulars öffentlich unter „About This Game“ als „AI Generated Content Disclosure“ und erlaubt Änderungen jederzeit. Der Abspann nennt die Werkzeuge.
+
+**Was laut KI-Protokoll tatsächlich benutzt wurde** (`docs/ki-protokoll.csv`, 13. November bis 5. Dezember 2026, 768 Einträge):
+
+| Werkzeug | Einträge | Wofür |
+| --- | --- | --- |
+| Gemini (nano-banana 2.1, 3 Pro Image) | 752 | Hintergründe, Figurenblätter, Posenbögen, Gegenstände, Nahansichten |
+| Meshy | 16 | Bewegungen aus Text (Vorlage für Gänge und Ganzkörper-Bewegungen), Posen als Bild aus dem Stand-Sprite |
+| Retro Diffusion | 0 | Nur vor dem 13. November für die Farbreduktion einiger früher Hintergründe; seit dem 10. November ersetzt durch `tools/pixelieren.py` |
+| Stimmen, Geräusche, Musik | 0 | Noch nichts erzeugt. Eingestellt: Max, Pixel, Opa mit ElevenLabs, die übrigen Figuren mit Fish Audio, Geräusche ElevenLabs, Musik ElevenLabs oder ACE-Step (`04-audio.md`, `audio/stimmen.yaml`) |
+
+Text (Dialoge mit Claude als Schreibpartner, englische Fassung von Claude übersetzt) steht nicht im Protokoll, gehört aber ins Formular: Steam nennt „narrative“ und „localization“ ausdrücklich.
+
+**Angaben im Steam-Formular (vorab erzeugt):**
+
+- Grafik: Hintergründe, Figuren, Posen und Gegenstände mit Gemini erzeugt, Hintergründe mit einem eigenen Werkzeug auf Pixel-Art verkleinert, in Aseprite von Hand nachgearbeitet. Bewegungen der Figuren aus Meshy-3D-Clips auf die gemalten Figuren übertragen. Kapselbilder und Key-Art ebenfalls mit Gemini (sobald sie entstehen).
+- Audio: Stimmen mit ElevenLabs und Fish Audio aus beschriebenen Stimmen, keine geklonte Stimme einer echten Person; Geräusche und Musik mit ElevenLabs und ACE-Step, Nacharbeit in Audacity; Liedtexte von Sebastian.
+- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt und von einem Muttersprachler geprüft.
+- Code: mit Claude Code geschrieben (freiwillige Angabe).
+- Live erzeugt: nein.
+- Nachweis: KI-Protokoll mit Datum, Werkzeug, Prompt und Datei für jedes Bild.
+
+Vor dem Einreichen gegen den Stand prüfen: Sind Max, Pixel und Opa von Hand nachgezeichnet (S16)? Wurde wirklich mit ElevenLabs, Fish Audio und ACE-Step vertont, oder kam es zu Brabbel-Lauten (P4)? Hat ein Muttersprachler die englische Fassung geprüft? Steckt Retro Diffusion noch in einem ausgelieferten Bild? Was nicht stimmt, fliegt aus dem Text.
+
+**Store-Text, deutsch (Entwurf, mit /humanizer geprüft):**
+
+> Couch Quest mache ich allein. Geschichte, Welten, Figuren und Rätsel habe ich mir ausgedacht. Die Grafik ist mit KI-Bildwerkzeugen entstanden (Gemini, Meshy): Ich beschreibe jedes Bild genau, wähle aus, verkleinere es auf Pixel-Art und überarbeite es, wo nötig, von Hand. Stimmen, Geräusche und Musik kommen aus KI-Werkzeugen (ElevenLabs, Fish Audio, ACE-Step); keine Stimme gehört einer echten Person. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, die englische Fassung hat Claude übersetzt und ein Muttersprachler geprüft. Beim Spielen erzeugt das Spiel nichts mit KI.
+
+**Store-Text, englisch (Entwurf):**
+
+> I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools (Gemini, Meshy): I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music come from AI tools (ElevenLabs, Fish Audio, ACE-Step); none of the voices belongs to a real person. I drafted the dialogue with Claude as a writing partner and edited it myself; Claude translated the English version and a native speaker checked it. The game generates nothing with AI while you play.
+
+Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein; „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa erst wieder aufnehmen, wenn S16 erledigt ist. Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
+
+## Markt
+
+Stand 5. Dezember 2026. Verkaufszahlen sind Schätzungen von Analyse-Seiten (games-stats.com, meist nach Rezensionen hochgerechnet), keine offiziellen Zahlen. Umsatz ist die Schätzung der Seite, netto nach Steam-Anteil.
+
+| Vergleichstitel | Was passt | Preis | Rezensionen | Geschätzter Umsatz |
+| --- | --- | --- | --- | --- |
+| Loco Motive (Nov. 2024, Chucklefish) | Comedy, Pixel-Art, klassisches Point-and-Click; bester Vergleich | 17,99 $ | 1.282, 9/10 | etwa 440.000 $ |
+| Kathy Rain 2 (Mai 2025) | Pixel-Art-Adventure, kleines Studio, ernster Ton | 19,99 $ | 1.307, 10/10 | etwa 500.000 $ |
+| Lucy Dreaming (Okt. 2022) | Pixel-Art, Comedy, sehr kleines Studio | 18,99 $ | 278, 9/10 | etwa 100.000 $ |
+| Sam & Max: Beyond Time and Space (Remaster, Dez. 2021) | Comedy-Adventure mit Popkultur-Humor | 19,99 $ | 511, 10/10 | etwa 200.000 $ |
+| Frog Detective 3 (Okt. 2022) | kurzes Comedy-Adventure | 4,99 $ | 1.890, 10/10 | etwa 180.000 $ |
+| Unforeseen Incidents (2018) | deutsches Studio mit Publisher | – | – | keine öffentlichen Zahlen; Metacritic 80, später auf Switch |
+
+Loco Motive und Kathy Rain 2 zeigen, was ein gut bewertetes Pixel-Adventure mit Publisher oder bekanntem Vorgänger erreicht. Lucy Dreaming zeigt, wo ein Erstlingswerk ohne Publisher landet. Couch Quest liegt dazwischen.
+
+**Wunschlisten und Verkäufe:**
+
+- GameDiscoverCo (Spiele aus August bis Oktober 2024): In der ersten Woche verkaufen Spiele im Mittel 10,5 Prozent ihrer Wunschlisten, mit sehr großer Spanne (10. Perzentil 1,9 Prozent, 75. Perzentil 26 Prozent). Bei Spielen über 10 $ liegt der Mittelwert bei 0,10 Verkäufen je Wunschliste (Studie 2025). Für den ersten Monat rechnet GameDiscoverCo inzwischen mit 13 bis 14 Prozent statt früher 20.
+- Chris Zukowski (Umfrage Oktober 2026): Spiele aus 2023 bis 2025 verkaufen im ersten Monat 0,22 je Wunschliste, Spiele aus 2020 bis 2022 noch 0,45. Er nennt das Wunschlisten-Inflation; die Stichprobe ist klein.
+- Untergrenze für einen ernsthaften Start: 5.000 Wunschlisten, empfohlen 7.000; ab etwa 7.000 erscheint ein Spiel in „Beliebte kommende Spiele“, je nach Woche.
+- Die Spiele, die über den Erwartungen starteten, hatten nach sieben Tagen im Mittel 91 Prozent positive Rezensionen, die schwachen 67 Prozent. Für uns heißt das: Politur und Fremdtests vor dem Start zahlen sich direkt in Verkäufen aus.
+
+**Preis:** 17,99 € bzw. 17,99 $ zum Start, Demo kostenlos, 10 bis 15 Prozent Startrabatt (Entscheidung vom 9. November 2026). Loco Motive startete zum selben Preis, die anderen Vergleichstitel liegen bei 19 bis 20 $.
+
+**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel USK 6 und PEGI 7, `03-produktion.md`, Rechtliches). Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
+
+**Wunschlisten-Ziel:** 10.000 zum Start, mindestens 7.000 (unverändert). Bei 10.000 Wunschlisten sind nach den neuen Zahlen etwa 1.000 bis 2.200 Verkäufe im ersten Monat realistisch (vorher 1.200 bis 2.500) und 3.000 bis 6.000 im ersten Jahr.
+
+**Rechnung:** 5.000 Kopien zu durchschnittlich 14 $ nach Rabatten ergeben 70.000 $ brutto, nach dem Steam-Anteil von 30 Prozent rund 49.000 $ vor Steuern. Die Kosten von 5.000 bis 9.000 $ (`03-produktion.md`, Kosten) sind nach etwa 500 bis 950 Kopien gedeckt.
+
+**Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich weiter klar. Die Vollvertonung lohnt sich ab etwa 10.000 Wunschlisten zu Beginn von Stufe 5; darunter Hauptfiguren vertont und der Rest als Brabbel-Laute (P4).
+
+Quellen: [games-stats.com Point & Click](https://games-stats.com/steam/?tag=point-click), [Loco Motive](https://games-stats.com/steam/game/loco-motive/), [Kathy Rain 2](https://games-stats.com/steam/game/kathy-rain-2-soothsayer/), [Lucy Dreaming](https://games-stats.com/steam/game/lucy-dreaming/), [Sam & Max: Beyond Time and Space](https://games-stats.com/steam/game/sam-max-beyond-time-and-space/), [Frog Detective 3](https://games-stats.com/steam/game/frog-detective-3-corruption-at-cowboy-county/), [GameDiscoverCo via GameDev Reports](https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam), [Steam Page Analyzer: Conversion](https://www.steampageanalyzer.com/blog/steam-wishlist-conversion-rates), [Steam Page Analyzer: Wishlists vor dem Start](https://www.steampageanalyzer.com/blog/how-many-wishlists-before-launch), [Wikipedia: Unforeseen Incidents](https://en.wikipedia.org/wiki/Unforeseen_Incidents).
+
+## Tags
+
+Steam verlangt mindestens 5 Tags und zeigt die ersten 20. Die Reihenfolge ist das Gewicht: Die ersten 5 sollen das Spiel klar beschreiben, manche Filter nutzen die ersten 15. Der Assistent „Suggest Prioritization“ ist nur ein Startpunkt. Spieler-Tags verschieben die Gewichte später. Quelle: [Steamworks: Steam Tags](https://partner.steamgames.com/doc/store/tags?l=english).
+
+| Nr. | Tag | Warum |
+| --- | --- | --- |
+| 1 | Point & Click | Kern des Spiels |
+| 2 | Adventure | Obergenre |
+| 3 | Comedy | Ton |
+| 4 | Pixel Graphics | Stil, 640×360 |
+| 5 | Puzzle | 53 Rätsel |
+| 6 | Funny | Stimmung |
+| 7 | 2D | Darstellung |
+| 8 | Story Rich | durchgehende Geschichte mit Max' Entwicklung |
+| 9 | Cartoony | Figurenstil |
+| 10 | Singleplayer | |
+| 11 | Fantasy | Welt 1 |
+| 12 | Sci-fi | Welt 3 (Neo-Neustadt 2099) |
+| 13 | Mythology | Welt 2 (Hermes, Antikodonien) |
+| 14 | Cats | Pixel, der Kater, ist spielbar |
+| 15 | Retro | Anlehnung an klassische Adventures |
+| 16 | Dialogue Heavy | über 6.000 Sprechblasen; seit Mai 2026 der Name für „Conversation“ |
+| 17 | Family Friendly | Freigabe-Ziel USK 6 |
+| 18 | Colorful | |
+| 19 | Cute | |
+| 20 | Indie | allgemein, deshalb ans Ende |
+
+Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlage, lenkt den Blick aber auf die Parodien. Erst nach der Anwaltsstunde (P1) und dem Anspielungsregister (CT-2) neu entscheiden; dann ersetzt „Parody“ den Tag „Cute“.
+
+## Funktionen und Barrierefreiheit
+
+**Funktionen (Basic Info in Steamworks):** Einzelspieler, Steam-Errungenschaften, volle Controller-Unterstützung, Steam Cloud (erst wenn eingerichtet, siehe unten), Familienbibliothek. Sprachen: Deutsch und Englisch für Oberfläche und Untertitel; Sprachausgabe erst ankreuzen, wenn sie da ist (P4). Steam Deck: Valve prüft selbst, sobald ein Build hochgeladen ist.
+
+**Barrierefreiheit:** abgeglichen mit den 22 Feldern von Steam ([Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features?l=english)) und dem, was in `05-spielsysteme.md` (Optionen) gebaut ist.
+
+| Feld | Ankreuzen? | Begründung |
+| --- | --- | --- |
+| Save Anytime | ja | zwölf Plätze, Schnellspeicher und Autospeicher in eigenem Platz; gesperrt nur während Zwischensequenzen und Gesprächen, das erlaubt Steam |
+| Custom Volume Controls | ja | Gesamt, Musik, Geräusche, Stimmen. Steam empfiehlt zusätzlich einen eigenen Regler für Atmosphäre; die läuft bei uns unter Musik |
+| Adjustable Text Size | ja | große Schrift: 12 auf 15 Pixel bei 640×360, also 45 Pixel bei 1080p (Steam verlangt mindestens 38) |
+| Color Alternatives | ja | Farbenblind-Hilfe mit Namen vor jeder Blase und Formen ● ▲ ■ |
+| Camera Comfort | ja | Bildschirmwackeln aus; die Kamera folgt sonst ruhig |
+| Mouse Only Option | ja | alles mit der Maus |
+| Playable at Your Own Pace | ja | keine Zeitgrenzen bei Rätseln und Gesprächen, Text weiter per Klick; der Zombie-Tanz verlangt Rhythmus, lässt sich nach zwei Fehlversuchen überspringen |
+| Subtitle Options | noch nicht | Steam erwartet Sprecher-Kennung, gute Lesbarkeit, Hintergrund mit einstellbarer Deckkraft und eigene Größe für Untertitel. Sprecher und Schrift passen, Hintergrund-Regler und eigene Größe fehlen. Klein nachzubauen |
+| Playable without Quick Time Events | noch nicht | Der Zombie-Tanz ist erst nach zwei Fehlversuchen überspringbar. Ein Schalter „Rhythmus-Minispiel überspringen“ in den Optionen würde reichen |
+| Keyboard Only Option | nein | Der Zeiger geht mit Maus oder Gamepad, nicht mit Tasten |
+| Stereo Sound | prüfen | erst, wenn Ton da ist und Geräusche nach Lage im Raum klingen |
+| Captions | nein | Geräusche haben keine Untertitel, nur Lieder |
+| Adjustable Difficulty, Narrated Game Menus, Surround Sound, Contrast Controls, Playable without Vision, Touch Only, Chat-Felder | nein | trifft nicht zu |
+
+Gegenüber der Liste vom 11. November fallen „Tastenbelegung anpassbar“ und „volle Controller-Unterstützung“ als Barrierefreiheits-Tag weg: Steam führt beides nicht in diesen Feldern. Controller-Unterstützung steht unter Funktionen.
+
+## Errungenschaften in Steamworks
+
+Die 13 Errungenschaften und ihre Bedingungen besitzt `05-spielsysteme.md`; die IDs sind die API-Namen, Name und Beschreibung (deutsch und englisch) stehen in `uebersetzung/ui.csv`. Geprüft gegen die aktuellen Felder in Steamworks:
+
+| API-Name | Sichtbarkeit | Grund |
+| --- | --- | --- |
+| EMPFANG | sichtbar | |
+| ZIEGENFLUESTERER | sichtbar | |
+| OHNE\_PFOTE\_1 bis \_4 | sichtbar | Spieler sollen vorher wissen, dass die Pfote zählt |
+| FUENFKAMPF | sichtbar | Bestleistung muss man vorher kennen |
+| DEJA\_VU | Spoiler | verrät, dass man die Simulation mehrfach betritt |
+| FREUND\_0815 | Spoiler | verrät eine Figur aus Welt 3 |
+| ZAPP\_MEISTER | sichtbar | |
+| EINKAUFSLISTE | sichtbar | |
+| NEUGIER | sichtbar | |
+| WELT\_GERETTET | sichtbar | |
+
+Was für die Einrichtung noch fehlt:
+
+1. 13 Symbole, 256×256 PNG, farbig. Die grauen Fassungen erzeugt Steam selbst. Dateinamen für den Sammel-Upload: `<API-Name>_ACHIEVED.png`. Entsteht im Grafik-Thread (Gemini, nach Kostenfreigabe; 13 Bilder kosten über die API grob 0,50 bis 1 $).
+2. GodotSteam einbinden. `errungenschaften.gd` meldet schon an Steam, sobald das Singleton `Steam` da ist; bis dahin passiert nichts.
+3. In Steamworks Deutsch und Englisch als Sprachen anlegen und Namen und Beschreibungen aus `ui.csv` per Lokalisierungs-CSV einspielen. Die Freigabe-Checkliste verlangt einen Namen je Sprache und ein Symbol je Errungenschaft.
+4. Unter Basic Info „Steam Achievements“ ankreuzen.
+5. Demo: Sie ist bei Steam eine eigene App. Prüfen, ob die Demo eigene Errungenschaften bekommt oder ob `errungenschaften.gd` dort nichts meldet; die Freischaltungen aus der Demo landen sonst nicht im Hauptspiel.
+6. Steam Cloud: Auto-Cloud auf `user://` einrichten (Spielstände und `errungenschaften.cfg`), dann unter Funktionen ankreuzen.
+
+Neue Errungenschaften schlage ich nicht vor: Jede braucht neue UI-Zeilen, und 13 passen zu einem Spiel dieser Länge.
