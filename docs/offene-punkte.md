@@ -49,7 +49,6 @@ Nachtrag Welt-4-Posenbögen (PR #61, 4.12. abends): Die Posenbögen W4-P01 bis P
 | S9 | Store-Text zur KI-Offenlegung freigeben (Entwurf vom 5. Dezember 2026) und vor dem Einreichen gegen den Stand prüfen: Hauptfiguren wirklich von Hand nachgezeichnet (der Plan S16 entfällt), P4 Stimmen oder Brabbel, Muttersprachler, Retro Diffusion in ausgelieferten Bildern | Sebastian liest den Entwurf, Claude passt ihn vor dem Einreichen an | `steam-seite.md` (KI-Offenlegung) |
 | S12 | Abspann mit Toadi vor dem Trailer-Schnitt prüfen; Trailer, Kapselbilder und erste Screenshots ohne Toadi und Zeldina | Sebastian beim Trailer-Schnitt | `03-produktion.md` (Parodien), `01-konzept.md` (Rechtscheck) |
 | P6 | Errungenschaften in Steamworks: 13 Symbole 256×256 (Gemini, Freigabe nötig), GodotSteam einbinden, Demo-App und Errungenschaften klären, Steam Cloud auf `user://` | Claude, vor der Steam-Seite; Symbole im Grafik-Thread | `steam-seite.md` (Errungenschaften in Steamworks) |
-| P16 | Zwei Barrierefreiheits-Felder fehlen knapp: „Subtitle Options“ (Hintergrund mit Deckkraft und eigene Größe für Blasen) und „Playable without Quick Time Events“ (Schalter zum Überspringen des Zombie-Tanzes). Beides braucht neue Zeilen in `ui.csv` | Sebastian entscheidet, ob es kommt; dann Claude | `05-spielsysteme.md` (Optionen), `steam-seite.md` (Barrierefreiheit) |
 | P17 | Tag „Parody“ nach Anwaltsstunde und Anspielungsregister neu entscheiden | Sebastian nach P1 und CT-2 | `steam-seite.md` (Tags) |
 
 ## Grafik, Audio und UI erzeugen und testen
@@ -118,6 +117,7 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
+| W4-K1 | Klickweg 05.12.: Das Notizbuch (R8, FBI-Agent) lässt sich nicht in die Hand nehmen; der Weg läuft nur mit der Sonnenbrille. Vorschlag: Notizbuch als „Zeigen“-Möglichkeit oder Dialogweg ohne Brille | Sebastian entscheidet; kein Text geändert | `game/skripte/welt_4.gd` |
 | W3-14 | Rest aus AP-11 (Workflow), Stand 03.12.: erledigt sind Statusliste aus den Daten (`shot_status.py`), KI-Protokoll mit Status, Kosten und Freigabe (`tools/ki_protokoll.py`), Lauf-Rig im Repo (`tools/lauf_rig/`, AP-00), CI-Cache und Pfadfilter, Werkzeug-Schalter im `liesmich.md`. Offen: Ist-Kosten Welt 3 mit Kontostand, Originale als PNG | Sebastian: Kontostand AI Studio nennen | `lessons-learned.md` Abschnitt 8 |
 
 ## Welt 4, Grafik (26. November 2026)

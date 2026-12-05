@@ -58,7 +58,7 @@ Stand 5. Dezember 2026. Jede Liste steht nur einmal im Repo; Workflows und PC ru
 | Godot-Tests: Welt 2–4, Finale, Hilfe-Pfote, Ansehen, Menüs, Minispiele, Ton, Schalter, Speichern | `tools/godot_tests.py welten` | dto. | Job `godot-tests (welten)` | ~6 min |
 | Prolog ohne Testmodus (echte Sprechblasen, Wege) | `tools/godot_tests.py echt` | bei Änderungen am Ablauf | Job `godot-tests (echt)` | ~9 min |
 | Screenshot-Vergleich aller Räume | `game/tests/bildschirm_vergleich.gd` | nur Linux (`xvfb-run`) | Pflicht-Check `bildschirm` | ~4 min |
-| Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt) |
+| Klick-Durchspieltest (echte Klicks, je Abschnitt ein Job) | `tools/klick_durchspiel.py` | `--proben` für Ladeproben | `durchspielen.yml`: nachts, von Hand, bei PRs an den Klickwegen | ~10 min (längster Abschnitt; Abschnitte: prolog, welt-1 bis welt-4, finale) |
 | Einzelne GdUnit4-Tests | `tools/einheitstests.py res://tests/einheit/…` | beim Schreiben neuer Tests | in `schnell` enthalten | Sekunden |
 
 - Der Pflicht-Check `godot` ist nur noch ein Sammelpunkt: Er wird grün, wenn alle drei Gruppen grün sind oder der PR nur Doku ändert. Die drei Gruppen laufen nebeneinander, dadurch braucht `pruefen.yml` etwa 10 statt 19 Minuten.

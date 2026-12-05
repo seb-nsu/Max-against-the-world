@@ -192,6 +192,36 @@ func _durchlauf(einst) -> void:
 	einst.setze("farbenblind", false)
 	text = await _echte_blase(S, "MAX", ZEILE)
 	_pruefe(text == tr(ZEILE), "Hilfe aus: Sprechblase ohne Namen")
+
+	print("Hintergrund der Sprechblasen")
+	var bl := _blase()
+	await _echte_blase(S, "MAX", ZEILE)
+	_pruefe(
+		not bl.rich_text_label.has_theme_stylebox_override("normal"),
+		"Hintergrund 0: kein Kasten hinter der Blase"
+	)
+	var groesse_ohne: Vector2 = bl.rich_text_label.size
+	einst.setze("blasen_hintergrund", 60)
+	await _echte_blase(S, "MAX", ZEILE)
+	var kasten = bl.rich_text_label.get_theme_stylebox("normal")
+	_pruefe(
+		(
+			bl.rich_text_label.has_theme_stylebox_override("normal")
+			and kasten is StyleBoxFlat
+			and is_equal_approx(kasten.bg_color.a, 0.6)
+		),
+		"Hintergrund 60: dunkler Kasten mit 60 % Deckkraft"
+	)
+	_pruefe(
+		bl.rich_text_label.size == groesse_ohne,
+		"Hintergrund ändert Größe und Umbruch der Blase nicht"
+	)
+	einst.setze("blasen_hintergrund", 0)
+	await _echte_blase(S, "MAX", ZEILE)
+	_pruefe(
+		not bl.rich_text_label.has_theme_stylebox_override("normal"),
+		"Hintergrund zurück auf 0: Kasten wieder weg"
+	)
 	S.testmodus = true
 	K.probe_stimmen.clear()
 

@@ -9,6 +9,9 @@ extends CQAusgang
 ## Opas Mantel, die Teetasse steht im Wohnzimmer. Ist Pixel satt, will er nicht mehr zurück
 ## (1000, 1005). Nach P3 endet der Prolog ohnehin.
 func _darf_gehen() -> bool:
+	# Finale: Die Luke ist verriegelt, bis die Regeln des Finales sie freigeben (finale.gd, ausgang_bodenluke)
+	if Zustand.ist("FINALE") and await Spiel.regel("ausgang", self):
+		return false
 	if Zustand.geloest("P3"):
 		return true
 	var runter := not Zustand.geloest("P1")
