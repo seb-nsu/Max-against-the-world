@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1 bis 3, Toadi im Luftschloss; Zeldinas Stab fliegt zu ihr in PR #55); Rest am PC: Gänge für Auftritte (R5-AN-10), Minka (AP-06) |
+| **Status** | erledigt (PR #52, PR #55; Stand 5.12.) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |

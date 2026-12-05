@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | erledigt bis auf R5-W1-44 (Waldemar nach dem Laden, an den Klicktest übergeben); Neustart mit Startoptionen (R5-P-07 b) am 03.12. |
+| **Status** | erledigt; R5-W1-44 ließ sich im Klick-Durchspieltest am 4.12. nicht mehr nachstellen |
 | **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 (vor allen weiteren Prio-2-Paketen) |
