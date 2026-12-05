@@ -41,7 +41,7 @@ Im Comic-Kanal haben ausnahmsweise auch die Hintergründe Konturen. Max, Pixel u
 | Kellerarchiv | Senderzentrale | 640×360. Müllpresse für Bänder abgesetzter Serien, Servicetür zurück zum Empfang | 12 (Archivband) |
 | Zappmanns erste Kindersendung | Kindersendung 1977 | 640×360, nur als Bild-in-Bild im Finale | 13 |
 
-**Review vom 21. November 2026, Grafik-Befunde und was daraus folgt** (Notizen auf dem Review-Zweig, `docs/review/2026-11-21/notizen/w4.md`):
+**Review vom 21. November 2026, Grafik-Befunde und was daraus folgt** (Notizen `w4.md` des Reviews, seit 5.12. im Archiv `archiv\max\docs-alt\review-2026-11-21\notizen\`):
 
 - **R5-W4-15, zu viele große Figuren in 640er-Räumen:** Sitcom-Küche, Werbespot-Set und Empfang sind jetzt 1280×360 (`docs/welten/welt-4.yaml`, Layout verdoppelt). Friedhof und Fabrik bleiben 640, weil die Zombies als Block und die Helden hinten rechts stehen.
 - **R5-W4-14, Bewegungsliste zu kurz (23 Einträge gegen rund 100 Regie-Angaben):** Die Tabellen unten sind gegen jede Regie-Angabe in `docs/skript/welt-4.md` abgeglichen; jede Zeile nennt die Zeilen-ID im Skript. Die Shotliste in `fertige-prompts/welt-4.md` ist die Gesamtliste, der Stand je Nummer steht in `status-alle-shots.md`, Abschnitt Welt 4.

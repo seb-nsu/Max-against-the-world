@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | erledigt im Code (Teil 1 und 2: R13-Positionen, Welt-Ende geteilt, gesehene Szenen überspringen); Bilder M.U.T.T.I. und Hausmeister über AP-07/08 (PC) |
+| **Status** | erledigt (PR #52, PR #55; Stand 5.12.) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |

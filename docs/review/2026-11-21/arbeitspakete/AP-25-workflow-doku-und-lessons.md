@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | erledigt bis auf zwei Klicks von Sebastian (fünf gemergte Zweige löschen, „Automatically delete head branches“ einschalten) |
+| **Status** | erledigt; die fünf Zweige sind gelöscht, offen nur „Automatically delete head branches“ (Sebastian, Stand 5.12.) |
 | **Thread / PR** | PR #54 (Teil 1), Thread „AP-19 bis AP-25“ (Teil 2, 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | laufend |
