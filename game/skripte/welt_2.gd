@@ -1782,8 +1782,9 @@ func _verdaechtiger(id: String) -> bool:
 		if not Zustand.ist(verhoert):
 			return false
 	var texte := ["UI_W2_ANKLAGEN", "UI_W2_NOCHMAL", "UI_W2_REDEN"]
-	# Aufgeben erst nach einer falschen Anklage (Review 17.11., W2-35)
-	if id == "leonidas" and Zustand.ist("W2_DISKUS_FALSCH_ANGEKLAGT"):
+	# Aufgeben, sobald alle acht Aussagen gesammelt sind (Codex-Review 05.12., Sebastian; vorher erst
+	# nach einer falschen Anklage, Review 17.11., W2-35)
+	if id == "leonidas":
 		texte.append("W2_DISK_MAX_0340")
 	texte.append("UI_W2_DOCH_NICHT")
 	var w := await Spiel.auswahl(texte)
@@ -2148,7 +2149,7 @@ func _finaltag() -> void:
 	if geraete.size() > 1:
 		wahl = maxi(0, await Spiel.auswahl(geraete.map(func(g): return "UI_OBJ_" + g.to_upper())))
 	var geraet: String = geraete[wahl] if not geraete.is_empty() else "schallplatte"
-	await Spiel.szene(_mit_wuerfen(["@" + geraet, {"diskus": "W2_FINA_NAR_0160", "wurfscheibe": "W2_FINA_NAR_0160",
+	await Spiel.szene(_mit_wuerfen(["@" + geraet, {"diskus": "W2_FINA_NAR_0160", "wurfscheibe": "W2_FINA_NAR_0165",
 		"pharaonenteller": "W2_FINA_NAR_0170", "schallplatte": "W2_FINA_NAR_0180"}[geraet], "W2_FINA_RAM_0190"]))
 	var nachsicht := await _rede_ringen()
 	Zustand.loese("R13")  # setzt alle Schalter von R13; die Bestleistungen danach richtig

@@ -235,13 +235,12 @@ U1 bis U5 sind am 3. Dezember 2026 erledigt (Browser-Link und Abschnitt „Spiel
 
 ## Codex-Review (5. Dezember 2026)
 
-Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen main. Umgesetzt im selben PR: sicheres Speichern (Nachbardatei, Speicherwünsche während Szenen bleiben erhalten, Stände aus neuerer Version werden abgelehnt), Lizenztexte neben jedem Build (`tools/lizenzen_beilegen.py`), 17 fehlende englische Zeilen in Welt 4 (`skript_export.py` meldet künftige Lücken), Doku auf den echten Grafikweg. Offen:
+Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen main. Umgesetzt im selben PR: sicheres Speichern (Nachbardatei, Speicherwünsche während Szenen bleiben erhalten, Stände aus neuerer Version werden abgelehnt), Lizenztexte neben jedem Build (`tools/lizenzen_beilegen.py`), 17 fehlende englische Zeilen in Welt 4 (`skript_export.py` meldet künftige Lücken), Doku auf den echten Grafikweg. Texte nach Sebastians Wahl (05.12.): eigene Wurfscheiben-Zeile `W2_FINA_NAR_0165`, Pixel peilt in `FI_WOHN_NAR_0280` das Sofa erst an, Zappmann sagt „1977 ist verziehen“ statt „der Backofen“, Leonidas bietet den Ersatz schon nach allen acht Aussagen an (löst W2-35 ab). Offen:
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
 | CX-1 | 16 Figurenbögen sind breiter als 8.192 Pixel (Max, Käsemann, Opa, Schmied, Pixel …); `cq_figur.gd` teilt erst ab 16.384. Am PC und Steam Deck unkritisch, im Browser auf schwachen Geräten (Handy) kann die Textur scheitern, je Bogen rund 110 MB Grafikspeicher | Nur nötig, wenn der Web-Build auf Handys laufen soll: Bögen mit `spalten` auf höchstens 8.192 Pixel umbrechen, auf einem Handy testen | `game/skripte/objekte/cq_figur.gd`, `game/daten/figuren/` |
 | CX-2 | Pixel läuft seitlich mit 30 ms, vorn und hinten mit 70 ms je Bild; der Tempoausgleich rechnet für alle Richtungen mit der Schrittweite des Seitengangs | Claude: GIF in Spieltempo ansehen, bei Rutschen `schritt_px` je Richtung messen | `cq_figur.gd` (`_bein_faktor`) |
-| CX-3 | Textpunkte: Wurfscheibe bekommt die Diskus-Zeile (`W2_FINA_NAR_0160`), Pixel „fällt“ schon in `FI_WOHN_NAR_0280`, Aufgeben bei Leonidas erst nach falscher Anklage (W2-35), „Backofen“ in `W4_STUD_ZAP_0390` | Sebastian entscheidet anhand der Vorschläge im Thread | `skript/welt-2.md`, `skript/zwischenspiele-und-finale.md`, `skript/welt-4.md` |
 | CX-4 | Lizenzen auch im Spiel selbst zeigen (Menüpunkt oder Abspann), nicht nur als Ordner neben dem Build | vor der Veröffentlichung, braucht neue UI-Zeilen | `licenses/README.md` |
 
 ## Automatisierung

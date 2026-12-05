@@ -16,6 +16,7 @@ const ZEILE := {
 	"W2_FINA_NAR_0120": ["MAX", "diskus", "vor"],             # Probewurf
 	"W2_FINA_MAX_0130": ["MAX", "wackeln", "vor"],            # „Das wird noch Probleme machen“
 	"W2_FINA_NAR_0160": ["MAX", "diskus", "vor"],
+	"W2_FINA_NAR_0165": ["MAX", "diskus", "vor"],
 	"W2_FINA_NAR_0170": ["MAX", "diskus", "vor"],
 	"W2_FINA_NAR_0180": ["MAX", "diskus", "vor"],
 	# Nil-Delta und Fähre

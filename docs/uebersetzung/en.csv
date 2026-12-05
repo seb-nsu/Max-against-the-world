@@ -376,7 +376,7 @@ FI_WOHN_NAR_0220,"The door opens. Max's mother comes in, jacket still on, keys i
 FI_WOHN_NAR_0220_2,"She sees a robot washing up, a princess with cake, a cat on the cupboard."
 FI_WOHN_NAR_0220_3,She takes one deep breath.
 FI_WOHN_NAR_0250,"She picks a crumpled note up off the coffee table, right next to the remote."
-FI_WOHN_NAR_0280,Silence. Pixel lets himself drop from the cupboard towards the sofa.
+FI_WOHN_NAR_0280,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,It has something with lots of characters on it.
 FI_WOHN_NAR_0300,Max looks at the note. Then he stands up. He doesn't take it.
@@ -2764,6 +2764,8 @@ W2_FINA_NAR_0120_2,"In the distance, the Sphinx loses its nose. Throw two: over 
 W2_FINA_NAR_0120_3,The marble lady loses both arms.
 W2_FINA_NAR_0120_4,Throw three: the bell tower at the back starts to lean. And stays that way.
 W2_FINA_NAR_0160,The discus flies. Far. Very far. The shorthand scratches whistle in the wind.
+W2_FINA_NAR_0165,The flying disc flies. Far. Very far.
+W2_FINA_NAR_0165_2,"Antiquity stares at ""Class trip 7b"" and deciphers nothing."
 W2_FINA_NAR_0170,The plate flies. Decently. Shiny. Lands with a ping.
 W2_FINA_NAR_0180,The record flies. Wobbles. Lands. Plays a bit of a pop song on impact.
 W2_FINA_PIX_0090,You have skewered a Spartan's lunch.
@@ -6291,7 +6293,7 @@ W4_STUD_ZAP_0300,I just never wanted to have to get up again. And now I'm sittin
 W4_STUD_ZAP_0340,"The ratings. They're falling. If nobody's watching, then I'm …"
 W4_STUD_ZAP_0370,Zero. Nobody. Not even me.
 W4_STUD_ZAP_0390,Here. The golden one. It fell onto my sofa a few weeks ago.
-W4_STUD_ZAP_0390_2,It belongs to an old man I knew back in the day. Tell him … tell him the oven is forgiven.
+W4_STUD_ZAP_0390_2,It belongs to an old man I knew back in the day. Tell him … tell him 1977 is forgiven.
 W4_STUD_ZAP_0410,Long story. Ask him.
 W4_STUD_ZAP_0510,"… no breaks, no ending! No breaks, no ending! Thanks for repeating that. That was my best line."
 W4_TAST_MAX_0010,"Pause in the kitchen. Everyone stands still, only the tape keeps laughing."

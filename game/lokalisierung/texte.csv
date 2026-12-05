@@ -4169,6 +4169,8 @@ W2_FINA_PIX_0140,"Drei Würfe, drei Wahrzeichen. Die Menschheit wird Jahrtausend
 W2_FINA_PIX_0140_2,"Ich sage nichts dazu. Ich war nicht dabei, ich habe nichts gesehen, und ich kenne dich nicht.","I shall say nothing about it. I was not there, I saw nothing, and I do not know you."
 W2_FINA_MAX_0150,Und jetzt der echte Wurf. Womit werf ich?,And now the real throw. What do I throw?
 W2_FINA_NAR_0160,Der Diskus fliegt. Weit. Sehr weit. Die Kurzschrift-Kratzer pfeifen im Wind.,The discus flies. Far. Very far. The shorthand scratches whistle in the wind.
+W2_FINA_NAR_0165,Die Wurfscheibe fliegt. Weit. Sehr weit.,The flying disc flies. Far. Very far.
+W2_FINA_NAR_0165_2,Die Antike starrt auf „Klassenfahrt 7b“ und entziffert nichts.,"Antiquity stares at ""Class trip 7b"" and deciphers nothing."
 W2_FINA_NAR_0170,Der Teller fliegt. Ordentlich. Glänzend. Landet mit einem Pling.,The plate flies. Decently. Shiny. Lands with a ping.
 W2_FINA_NAR_0180,Die Schallplatte fliegt. Eiert. Landet. Spielt beim Aufprall kurz einen Schlager.,The record flies. Wobbles. Lands. Plays a bit of a pop song on impact.
 W2_FINA_RAM_0190,"Weit genug! Oder nicht! Weit genug. Jetzt das Ringen, gegen Cicero, mit Worten. Ich habe Angst. Für dich. Und vor Worten.","Far enough! Or not! Far enough. Now the wrestling, against Cicero, with words. I'm afraid. For you. And of words."
@@ -6928,7 +6930,7 @@ W4_STUD_NAR_0360,"Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonser
 W4_STUD_ZAP_0370,Null. Niemand. Nicht mal ich.,Zero. Nobody. Not even me.
 W4_STUD_MAX_0380,"Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt.","You can get up. It's honestly not hard, I've only just learned it myself."
 W4_STUD_ZAP_0390,Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen.,Here. The golden one. It fell onto my sofa a few weeks ago.
-W4_STUD_ZAP_0390_2,"Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, der Backofen ist verziehen.",It belongs to an old man I knew back in the day. Tell him … tell him the oven is forgiven.
+W4_STUD_ZAP_0390_2,"Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen.",It belongs to an old man I knew back in the day. Tell him … tell him 1977 is forgiven.
 W4_STUD_MAX_0400,Der Backofen?,The oven?
 W4_STUD_ZAP_0410,Lange Geschichte. Frag ihn.,Long story. Ask him.
 W4_STUD_PIX_0420,"Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen.","Egg, flour, battery, remote, oven, preheat."
@@ -7871,7 +7873,7 @@ FI_WOHN_NAR_0250,"Sie hebt einen zerknitterten Zettel vom Couchtisch auf, direkt
 FI_WOHN_MUT_0260,"Papa, das ist deine Einkaufsliste. Du hast nichts davon gekauft, oder?","Dad, this is your shopping list. You didn't buy any of it, did you?"
 FI_WOHN_MUT_0270,Eier. Mehl. Batterien. Fernbedienung finden.,Eggs. Flour. Batteries. Find the remote.
 FI_WOHN_MUT_0270_2,Und Milch. Wo ist die Milch?,And milk. Where's the milk?
-FI_WOHN_NAR_0280,Stille. Pixel lässt sich vom Schrank in Richtung Sofa fallen.,Silence. Pixel lets himself drop from the cupboard towards the sofa.
+FI_WOHN_NAR_0280,Stille. Pixel peilt vom Schrank aus das Sofa an. Den Sprung hat er tausendmal gemacht.,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin.,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,Darauf steht etwas mit vielen Zeichen.,It has something with lots of characters on it.
 FI_WOHN_OPA_0290,Das Passwort. Ehrenwort eines Wissenschaftlers. Hier.,The password. A scientist's word of honour. Here.

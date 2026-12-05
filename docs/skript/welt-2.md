@@ -1142,7 +1142,8 @@ Szenen. Der Finaltag beginnt, sobald Diskus oder Ersatz (7), Konter (9) und Grab
 | W2\_FINA\_MAX\_0130 | Max | Das wird noch Probleme machen. Ich hab's ja gesagt. | nach 0120 |
 | W2\_FINA\_PIX\_0140 | Pixel | Drei Würfe, drei Wahrzeichen. Die Menschheit wird Jahrtausende brauchen, um das zu erklären. // Ich sage nichts dazu. Ich war nicht dabei, ich habe nichts gesehen, und ich kenne dich nicht. |  |
 | W2\_FINA\_MAX\_0150 | Max | Und jetzt der echte Wurf. Womit werf ich? | Auswahl Wurfgegenstand |
-| W2\_FINA\_NAR\_0160 | – | Der Diskus fliegt. Weit. Sehr weit. Die Kurzschrift-Kratzer pfeifen im Wind. | echter Diskus oder Wurfscheibe: weitester Wurf |
+| W2\_FINA\_NAR\_0160 | – | Der Diskus fliegt. Weit. Sehr weit. Die Kurzschrift-Kratzer pfeifen im Wind. | echter Diskus: weitester Wurf |
+| W2\_FINA\_NAR\_0165 | – | Die Wurfscheibe fliegt. Weit. Sehr weit. // Die Antike starrt auf „Klassenfahrt 7b“ und entziffert nichts. | Wurfscheibe: weitester Wurf (Codex-Review 05.12., eigene Zeile statt der Diskus-Kratzer) |
 | W2\_FINA\_NAR\_0170 | – | Der Teller fliegt. Ordentlich. Glänzend. Landet mit einem Pling. | Pharaonenteller: mittlerer Wurf |
 | W2\_FINA\_NAR\_0180 | – | Die Schallplatte fliegt. Eiert. Landet. Spielt beim Aufprall kurz einen Schlager. | Schallplatte: kurzer Wurf |
 | W2\_FINA\_RAM\_0190 | Ramses | Weit genug! Oder nicht! Weit genug. Jetzt das Ringen, gegen Cicero, mit Worten. Ich habe Angst. Für dich. Und vor Worten. | nach dem Diskus |
