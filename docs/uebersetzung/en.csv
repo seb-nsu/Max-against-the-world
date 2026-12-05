@@ -8,8 +8,11 @@ FI_ABSP_NAR_0120,"Photo 3: Archimedes in Grandpa's bathtub, Ramses between two s
 FI_ABSP_NAR_0120_2,"Hermes comes through the door, too late. Caption: ""Eureka. Again."""
 FI_ABSP_NAR_0130,"Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon. Caption: ""Cuddles-Pudding, hit the dough."""
 FI_ABSP_NAR_0140,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
-FI_ABSP_NAR_0140_2,"He complains to Model 08/15 or, without him, to Pixel."
+FI_ABSP_NAR_0140_2,He complains to Model 08/15.
 FI_ABSP_NAR_0140_3,"Caption: ""Caretakers among themselves."""
+FI_ABSP_NAR_0145,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
+FI_ABSP_NAR_0145_2,He complains to Pixel. Pixel complains back.
+FI_ABSP_NAR_0145_3,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0150,Photo 5: Max's empty spot on the sofa.
 FI_ABSP_NAR_0150_2,"Pixel lies on it, one eye open, looking at the door. Caption: ""He's getting it."""
 FI_ABSP_PIX_0040,"That is a cliffhanger. I hate cliffhangers, young man."
@@ -67,6 +70,8 @@ FI_AUFL_OMA_0490,Max. You're standing so straight. What on earth happened to you
 FI_AUFL_OMA_0530,Crunchy. Like Mother used to make.
 FI_AUFL_OMA_0550,Right. The cake comes downstairs. Everyone comes downstairs. Including the one with the wand and the one made of tin.
 FI_AUFL_OMA_0550_2,"It's my birthday, and I'm not celebrating it in an attic."
+FI_AUFL_OMA_0555,Right. The cake comes downstairs. Everyone comes downstairs. Including the one with the wand and the one with the fur.
+FI_AUFL_OMA_0555_2,"It's my birthday, and I'm not celebrating it in an attic."
 FI_AUFL_OPA_0100,An … oven. A home-made one. With steam pressure and a mixer. Konrad model.
 FI_AUFL_OPA_0120,An egg. Free-range.
 FI_AUFL_OPA_0140,"Flour. Type 405. Fine as dust. That was important, the dust thing."
@@ -348,7 +353,7 @@ FI_WOHN_MAX_0085,The garland is crooked. Grandpa says it's on purpose. Grandma s
 FI_WOHN_MAX_0090,"Little presents. One of them is a remote control cover. Grandpa's learning, just slowly."
 FI_WOHN_MAX_0095,"One present is wrapped in newspaper, the TV guide to be exact. I recognise Grandpa's dog-ears."
 FI_WOHN_MAX_0100,On every photo Grandma looks like someone's forgotten her birthday. Now I finally know why.
-FI_WOHN_MAX_0105,In the newest photo Grandma's smiling. It doesn't exist yet. Grandpa's just looking for the camera.
+FI_WOHN_MAX_0105,"Next to it there's still a free hook, for the first photo where Grandma's smiling. Grandpa's just looking for the camera."
 FI_WOHN_MAX_0110,The sofa looks smaller than at lunchtime. Or I've grown. Both fairly unlikely.
 FI_WOHN_MAX_0120,The Zap-O-Matic is in the living room now. Grandpa says TV on birthdays is a tradition. Grandma says nothing. That's worse.
 FI_WOHN_MAX_0125,"The Zap-O-Matic is showing some colourful stripy picture, and Flimmer is waving from the corner. I wave back. Nobody here gets why."
@@ -375,6 +380,9 @@ FI_WOHN_NAR_0010_2,"It's lopsided, steaming and looks magnificent. Grandma cuts 
 FI_WOHN_NAR_0220,"The door opens. Max's mother comes in, jacket still on, keys in hand."
 FI_WOHN_NAR_0220_2,"She sees a robot washing up, a princess with cake, a cat on the cupboard."
 FI_WOHN_NAR_0220_3,She takes one deep breath.
+FI_WOHN_NAR_0225,"The door opens. Max's mother comes in, jacket still on, keys in hand."
+FI_WOHN_NAR_0225_2,"She sees a princess with cake, a cat on the cupboard and dishes nobody is washing."
+FI_WOHN_NAR_0225_3,She takes one deep breath.
 FI_WOHN_NAR_0250,"She picks a crumpled note up off the coffee table, right next to the remote."
 FI_WOHN_NAR_0280,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Grandpa pulls a second note out of his cardigan and holds it out to Max.
@@ -6831,7 +6839,7 @@ ZS3_DACH_PIX_0230,All good lists look like that. At last you notice something.
 ZS3_DACH_PIX_0230_2,"Sadly the wrong thing. But one should praise small progress, they say. With dogs."
 ZS3_DACH_PIX_0320,"Three. I have counted to three, quietly, as promised."
 ZS3_DACH_PIX_0320_2,"At four I shall say something. A cat keeps his word. Mostly, anyway."
-ZS3_DACH_PIX_0340,All broken. All without batteries.
+ZS3_DACH_PIX_0340,Sixteen broken. Sixteen without batteries.
 ZS3_DACH_PIX_0340_2,Someone has been searching for something here for a very long time. And did not find it. And told no one.
 ZS3_DACH_PIX_0380,"Fear, flour and now despair as well."
 ZS3_DACH_PIX_0380_2,"His nose would lie for him. Mine would not. Mine is incorruptible, except with salmon."

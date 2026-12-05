@@ -323,7 +323,7 @@ startbuero:
   props:
     leeres_formular: {rect: [570, 255, 30, 20], gehe: [560, 300]}
   ausgaenge:
-    agora: {rect: [55, 40, 65, 175], gehe: [100, 240], id: ausgang_agora, name: Agora}
+    agora: {rect: [55, 40, 65, 175], gehe: [113, 240], id: ausgang_agora, name: Agora}
 
 stadion:
   farbe: "#d6b46a"

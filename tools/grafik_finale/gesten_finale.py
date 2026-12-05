@@ -50,6 +50,10 @@ BOEGEN = [
     # Landung: Pixel sitzt auf Max' Kopf (Pixels Grautöne dazu); Höhe aus dem Maßstab von W2-P62 (Stand 700 → 185)
     ("max", "w2p64", NA + "W2-P64_max_landung_v2", 2, MAX_HELL + ["--hoehe", "182", "--ref-pose", "2", "--bodenreste", "--haar", "181425:733e39:0.5",
                                                               "--zusatzfarben", "f4f4f8,c0cbdc,8b9bb4", "--farben", "28"]),
+    # Nil-Ankunft (Codex-Tiefenreview 05.12.): Max schüttelt im Sitzen den Sneaker aus, Pixel bleibt auf dem Kopf; wie W2-P64
+    ("max", "w2p65", NA + "W2-P65_max_sneaker", 3, MAX_HELL + ["--hoehe", "185", "--ref-pose", "2", "--bodenreste", "--haar", "181425:733e39:0.5",
+                                                           "--haar", "262b44:733e39:0.4",   # Haar landet hier im Hoodie-Schatten
+                                                           "--zusatzfarben", "f4f4f8,c0cbdc,8b9bb4", "--farben", "28"]),
     # Welt 3, Ankunft: Max sitzt nass in der Pfütze, Pixel auf dem Kopf, dann springt Pixel ab (W3-F21, F21b,
     # beide Konzeptblätter nebeneinander); kein Stand im Bild, Höhe so, dass der Kopf so groß ist wie im Stand; Kater wie Pixel getönt
     ("max", "w3f21", NA + "W3-F21_max_pfuetze_bogen", 2, MAX_HELL + ["--hoehe", "145", "--ref-pose", "1", "--bodenreste",

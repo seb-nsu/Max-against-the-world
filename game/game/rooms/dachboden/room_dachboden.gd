@@ -877,8 +877,10 @@ func _mitbringsel_abgeben(nr: int) -> void:
 		return
 	await C.Opa.walk_to(OPA_WERKBANK)
 	C.Opa.schauen_zu(WERKBANK_ABLAGE.x)
-	if C.Opa.hat_animation("benutzen"):
-		await C.Opa.geste("benutzen")
+	# Opas Bogen hat kein „benutzen“; seine Werkbank-Bewegung legt das Mitbringsel ab
+	# (Codex-Tiefenreview 05.12., vorher fiel die Geste still weg).
+	if C.Opa.hat_animation("werkbank"):
+		await C.Opa.geste_halten("werkbank", 1.2)   # Schleife: kurz werkeln, dann liegt es da
 	_mitbringsel_bild = Sprite2D.new()
 	_mitbringsel_bild.texture = bild
 	_mitbringsel_bild.centered = true

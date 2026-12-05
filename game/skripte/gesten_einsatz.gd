@@ -587,14 +587,17 @@ static func folge_da(c: CQFigur, g) -> bool:
 
 
 ## Eintrag der Tabelle ZEILE (auch aus den Welt-Tabellen), sonst leer.
+## Gezeichnete Gesten der Welten gehen vor Max' allgemeiner Redegeste: Vorher verdrängte REDE_MAX
+## fünf Weltgesten (heißer Sand, Zombie ins Grab, Fernbedienung schütteln, Fährmann-Münze, Laterne;
+## Codex-Tiefenreview 05.12.).
 static func zeilen_eintrag(id: String) -> Array:
 	if ZEILE.has(id):
 		return ZEILE[id]
-	if REDE_MAX.has(id):
-		return REDE_MAX[id]
 	for w in WELTEN:
 		if w.ZEILE.has(id):
 			return w.ZEILE[id]
+	if REDE_MAX.has(id):
+		return REDE_MAX[id]
 	return []
 
 
@@ -607,6 +610,12 @@ static func zeile(id: String) -> void:
 	var e := zeilen_eintrag(id)
 	if e.is_empty() or CQFigur.gesten_aus():
 		return
+	# Bewegt sich bei Max' Satz eine andere Figur (Fährmann prüft die Münze), redet Max trotzdem
+	# mit der Hand, wenn die Zeile dafür ausgewählt ist.
+	if String(e[0]) != "MAX" and REDE_MAX.has(id):
+		var m = Spiel.figur("MAX")
+		if m is CQFigur and m.is_inside_tree() and m.hat_animation(REDE_MAX[id][1]):
+			m.rede_geste(REDE_MAX[id][1])
 	var c = Spiel.figur(e[0])
 	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation(e[1]):
 		return

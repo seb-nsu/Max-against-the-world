@@ -248,7 +248,7 @@
    ],
    "reist_mit": false,
    "nahansicht": false,
-   "icon": "res://grafik/platzhalter/gegenstand_energiezelle.png",
+   "icon": "res://grafik/gegenstaende/energiezelle_ewig.png",
    "icons": {
     "batterie": "res://grafik/gegenstaende/energiezelle_batterie.png"
    },

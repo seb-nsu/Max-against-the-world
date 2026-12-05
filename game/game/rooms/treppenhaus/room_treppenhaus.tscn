@@ -58,14 +58,14 @@ interaction_polygon = PackedVector2Array(-12.5, -15, 12.5, -15, 12.5, 15, -12.5,
 position = Vector2(320, 111)
 description = "UI_OBJ_FENSTER"
 baseline = 39
-walk_to_point = Vector2(0, 179)
+walk_to_point = Vector2(-1, 187)
 interaction_polygon = PackedVector2Array(-30, -39, 30, -39, 30, 39, -30, 39)
 
 [node name="Treppe" parent="Hotspots" unique_id=1402502403 instance=ExtResource("7_vkxdx")]
 position = Vector2(475, 120)
 description = "UI_OBJ_TREPPE"
 baseline = 75
-walk_to_point = Vector2(-205, 160)
+walk_to_point = Vector2(-209, 156)
 interaction_polygon = PackedVector2Array(-125, -75, 125, -75, 125, 75, -125, 75)
 
 [node name="AusgangWohnzimmer" parent="Hotspots" unique_id=862228977 instance=ExtResource("8_nsdmb")]

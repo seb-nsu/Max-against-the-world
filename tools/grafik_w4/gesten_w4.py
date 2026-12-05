@@ -37,7 +37,8 @@ NICHT_AUS_DEM_STAND = {("fabrikarbeiter", "hebel"), ("zappmann", "starren"), ("z
                        ("max", "gezogen"), ("pixel", "gezogen"),   # Finale: Sog, beginnt schon schräg
                        ("pixel", "auf_schrank"),   # Finale: liegt auf dem Schrank (PF-F15)
                        ("max", "landung"), ("max", "aufrappeln"), ("pixel", "handtuch_schlafen"),
-                       ("max", "pfuetze"), ("max", "pfuetze_sprung")}   # Welt 2: sitzt nach der Landung (W2-P64)
+                       ("max", "pfuetze"), ("max", "pfuetze_sprung"),
+                       ("max", "sneaker")}   # Welt 2: sitzt nach der Landung (W2-P64)
 # Blätter, die nicht aus reden_ruhe.py kommen. Achtung: kaesemann.py baut max_kaesemann aus max.png neu; danach
 # gesten_w4.py <arbeit> max_kaesemann wieder laufen lassen, sonst fehlen heldenpose, voran und maske_ab.
 OHNE_QUELLE = {"pixel"}

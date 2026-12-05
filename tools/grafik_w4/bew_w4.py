@@ -61,7 +61,7 @@ ap.add_argument("--licht", default="", help="optional: POSEN:FARBE, Leuchtpunkt 
 ap.add_argument("--streng", action="store_true", help="nur reines Magenta (Grün unter 70) entfernen: Rosa und Lila der Figur bleiben (Wonder-Wilma, Gerd)")
 ap.add_argument("--oben", default="", help="optional: S[,T] Kopf und Schultern (oberer Anteil T der Pose, Standard 0,16) "
                 "auf S verkleinern, Rumpf und Beine strecken, Gesamthöhe bleibt (Gemini zeichnet Köpfe größer als im Stand)")
-ap.add_argument("--haar", default="", help="optional: VON:NACH[:ANTEIL] flache Flächen der Farbe VON im oberen ANTEIL der Pose "
+ap.add_argument("--haar", action="append", default=[], help="optional, mehrfach möglich: VON:NACH[:ANTEIL] flache Flächen der Farbe VON im oberen ANTEIL der Pose "
                 "(Standard 0,25) umfärben, dünne Konturen derselben Farbe bleiben (Max: schwarzes Haar im Bogen, braun im Stand)")
 ap.add_argument("--zusatzfarben", default="", help="optional: Farben, die das Sprite nicht hat, zur Palette dazu "
                 "(Gegenstände im Bogen, etwa die leuchtende Lichtröhre: e4f8ff,b4e4f6,7cc4e4)")
@@ -277,14 +277,15 @@ if a.licht:
                     b[yy, xx, :3] = [int(farbe_[i:i + 2], 16) for i in (0, 2, 4)]
 if a.haar:
     from scipy import ndimage
-    t_ = a.haar.split(":"); anteil_ = float(t_[2]) if len(t_) > 2 else 0.25
-    von_ = [int(t_[0][i:i + 2], 16) for i in (0, 2, 4)]; nach_ = [int(t_[1][i:i + 2], 16) for i in (0, 2, 4)]
-    for b in bilder:
-        m_ = (b[..., :3] == von_).all(-1) & (b[..., 3] > 0)
-        ys_ = np.nonzero((b[..., 3] > 0).any(1))[0]
-        m_[int(ys_[0] + anteil_ * (ys_[-1] - ys_[0])):] = False
-        flach_ = ndimage.binary_dilation(ndimage.binary_erosion(m_, np.ones((2, 2))), np.ones((2, 2))) & m_
-        b[flach_, :3] = nach_
+    for regel_ in a.haar:
+        t_ = regel_.split(":"); anteil_ = float(t_[2]) if len(t_) > 2 else 0.25
+        von_ = [int(t_[0][i:i + 2], 16) for i in (0, 2, 4)]; nach_ = [int(t_[1][i:i + 2], 16) for i in (0, 2, 4)]
+        for b in bilder:
+            m_ = (b[..., :3] == von_).all(-1) & (b[..., 3] > 0)
+            ys_ = np.nonzero((b[..., 3] > 0).any(1))[0]
+            m_[int(ys_[0] + anteil_ * (ys_[-1] - ys_[0])):] = False
+            flach_ = ndimage.binary_dilation(ndimage.binary_erosion(m_, np.ones((2, 2))), np.ones((2, 2))) & m_
+            b[flach_, :3] = nach_
 if a.farbtausch:
     for b in bilder:
         alt = b[..., :3].copy()

@@ -152,6 +152,11 @@ func _nach_option(id: String) -> bool:
 
 ## Antwortzeilen einer Option als [{sprecher, zeile}]. Sonderfälle hier überschreiben.
 func antworten(id: String) -> Array:
+	# Die Regeln des Abschnitts können eine Antwortvariante wählen (antworten_<figur>_<nummer>), etwa
+	# Kalles Antwort nach Rätsel 13 (Codex-Tiefenreview 05.12.).
+	var w = Spiel.regel_wert("antworten", self, id)
+	if w is Array:
+		return w
 	return _plan_option(id).get("antworten", [])
 
 

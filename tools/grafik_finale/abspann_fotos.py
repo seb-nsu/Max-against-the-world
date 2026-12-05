@@ -34,10 +34,15 @@ REQUISITEN = {
     "teller": ((466, 317, 704, 459), 58, 0),
     "schilder": ((736, 251, 1005, 473), 74, 0),
 }
+# Opas Blumenkasten mit Niesrosen (PF-G16, Codex-Tiefenreview 05.12.): zu und aufgeblüht, gleich große Kästen
+BLUMENKASTEN = {
+    "kasten_zu": ((264, 40, 1224, 1370), 30, 0),
+    "kasten_auf": ((1587, 40, 2547, 1370), 30, 0),
+}
 
 
-def requisit(quelle, name):
-    kasten, breite, drehung = REQUISITEN[name]
+def requisit(quelle, name, farben=14):
+    kasten, breite, drehung = {**REQUISITEN, **BLUMENKASTEN}[name]
     a = np.asarray(Image.open(quelle).convert("RGB").crop(kasten)).astype(float)
     mag = (a[..., 0] > 170) & (a[..., 1] < 110) & (a[..., 2] > 170)
     rgba = np.dstack([a, (~mag) * 255.0]).astype(np.uint8)
@@ -48,12 +53,19 @@ def requisit(quelle, name):
     klein = im.resize((breite, h), Image.BOX)
     k = np.asarray(klein).astype(float)
     alpha = k[..., 3] > 110
-    farbe = Image.fromarray(k[..., :3].astype(np.uint8)).quantize(14, method=Image.Quantize.MEDIANCUT).convert("RGB")
+    farbe = Image.fromarray(k[..., :3].astype(np.uint8)).quantize(farben, method=Image.Quantize.MEDIANCUT).convert("RGB")
     out = np.dstack([np.asarray(farbe), alpha * 255]).astype(np.uint8)
     # dunkle Kontur außen, wie bei den Spielfiguren
     rand = ndimage.binary_dilation(alpha) & ~alpha
     out[rand] = (62, 39, 49, 255)
     return Image.fromarray(out, "RGBA")
+
+
+def im_lampenlicht(teil, licht=(0.92, 0.74, 0.52)):
+    """Requisit an das warme, gedämpfte Licht des Geburtstags-Wohnzimmers angleichen."""
+    a = np.asarray(teil).astype(float)
+    a[..., :3] *= licht
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
 
 
 def bild_der_figur(figur, anim="idle", schritt=None, blatt=None):
@@ -188,10 +200,15 @@ def main():
             figur(s, "modell_0815", 440, 350, "warten", spiegeln=True)
         fotos[name] = sofortbild(s, "Hausmeister unter sich.", (32, 40))
 
-    # 5: Pixel auf Max' leerem Platz, ein Auge offen
-    s = hintergrund("w0_bg_wohnzimmer_geburtstag_v01.png")
-    setzen(s, pixel_liegend(quelle, arbeit), 150, 248)
-    fotos["5"] = sofortbild(s, "Er holt sie.", (32, 40))
+    # 5: Pixel auf Max' leerem Platz, ein Auge offen; auf dem Couchtisch Opas Blumenkasten mit Niesrosen,
+    # die auf Waldemars Schlusston aufgehen (5_rosen wird in finale.gd darübergeblendet)
+    g16 = quelle / "PF-G16_blumenkasten_niesrosen.png"
+    for name, kasten in (("5", "kasten_zu"), ("5_rosen", "kasten_auf")):
+        s = hintergrund("w0_bg_wohnzimmer_geburtstag_v01.png")
+        setzen(s, pixel_liegend(quelle, arbeit), 150, 248)
+        if g16.exists():
+            setzen(s, im_lampenlicht(requisit(g16, kasten, 24)), 378, 250)
+        fotos[name] = sofortbild(s, "Er holt sie.", (32, 40))
 
     for k, im in fotos.items():
         im.save(ZIEL / f"abspann_foto_{k}.png")

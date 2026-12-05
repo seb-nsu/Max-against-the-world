@@ -80,8 +80,8 @@ treppenhaus:
     maentel: {rect: [110, 127, 68, 93], gehe: [150, 300], name: Mäntel}
     deckenlampe: {rect: [200, 10, 45, 80], gehe: [222, 300]}
     kisten: {rect: [405, 195, 215, 150], gehe: [380, 330]}   # Kisten unter der Treppe
-    fenster: {rect: [290, 72, 60, 78], gehe: [320, 290]}
-    treppe: {rect: [350, 45, 250, 150], gehe: [270, 280]}   # rechts vom Fenster und über den Kisten, sonst verdeckt sie beide
+    fenster: {rect: [290, 72, 60, 78], gehe: [319, 298]}
+    treppe: {rect: [350, 45, 250, 150], gehe: [266, 276]}   # rechts vom Fenster und über den Kisten, sonst verdeckt sie beide
   props:
     thunfischdose: {rect: [424, 239, 16, 13], gehe: [380, 330]}   # guckt aus dem offenen Karton unter der Treppe
   ausgaenge:

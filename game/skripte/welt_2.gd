@@ -342,7 +342,8 @@ func _bedingung_text(text: String) -> Variant:
 		"vor der Sandale":
 			return not Zustand.geloest("R6a")
 		"nach dem Besuch in Syrakus":
-			return Zustand.war_in("hafen_syrakus")
+			# Max kennt Archimedes erst aus der Werkstatt, nicht schon vom Hafen (Codex-Tiefenreview 05.12.)
+			return Zustand.war_in("werkstatt")
 		"nach Ciceros Forderung (R10), und nach Tag 1":
 			return Zustand.ist("W2_CICERO_FORDERUNG") and Zustand.geloest("R12")
 		"Wettkampftage":
@@ -442,7 +443,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 func nach_uebergang_nil_delta(_raum, _x) -> bool:
 	if _einmal("W2_ANKUNFT"):
 		Zustand.setze("W2_WECHSEL_FREI")
-		await _szene([_landung, "W2_NIL_MAX_0010", _von_max_kopf, "W2_NIL_PIX_0020", "W2_NIL_MAX_0030", "W2_NIL_PIX_0040",
+		await _szene([_landung, _sneaker, "W2_NIL_MAX_0010", _von_max_kopf, "W2_NIL_PIX_0020", "W2_NIL_MAX_0030", "W2_NIL_PIX_0040",
 			"W2_NIL_MAX_0050", "W2_NIL_PIX_0060", "W2_NIL_MAX_0070", "W2_NIL_PIX_0080",
 			"W2_NIL_MAX_0090", "W2_NIL_PIX_0100", "W2_NIL_MAX_0105", "W2_NIL_NAR_0110", "W2_NIL_PIX_0120"])
 		await _von_max_kopf()   # übersprungene Szene: Pixel wieder sichtbar, Max steht
@@ -478,6 +479,13 @@ func _landung() -> void:
 	p.visible = false
 	C.Max.geste("landung", false, CQFigur.GESTE_HALTEN)
 	_gelandet = true
+
+
+## Zu W2_NIL_MAX_0010 („Sand. Im Schuh …“) schüttelt Max im Sitzen den Sneaker aus (W2-P65, Codex-Tiefenreview
+## 05.12.); die Bewegung endet wieder im Sitzbild der Landung und bleibt dort bis zum Aufrappeln stehen.
+func _sneaker() -> void:
+	if _gelandet and C.Max.hat_animation("sneaker"):
+		C.Max.geste("sneaker", false, CQFigur.GESTE_HALTEN)
 
 
 func _von_max_kopf() -> void:

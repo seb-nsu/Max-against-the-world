@@ -99,7 +99,7 @@ interaction_polygon = PackedVector2Array(-92.5, -55, 92.5, -55, 92.5, 55, -92.5,
 position = Vector2(265, 105)
 description = "UI_OBJ_AKAZIEN"
 baseline = 85
-walk_to_point = Vector2(-25, 215)
+walk_to_point = Vector2(-25, 220)
 interaction_polygon = PackedVector2Array(-225, -85, 225, -85, 225, 85, -225, 85)
 
 [node name="Regenwolke" parent="Hotspots" unique_id=1128635824 instance=ExtResource("13_58spu")]

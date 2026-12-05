@@ -28,6 +28,7 @@ const ZEILE := {
 	"FI_AUFL_OMA_0490": ["OMA", "zeigefinger", "mit"],              # zu Max
 	"FI_AUFL_NAR_0520": ["OMA", "keks_beissen", "mit"],             # beißt in den Hundekuchen
 	"FI_AUFL_OMA_0550": ["OMA", "zeigefinger", "mit"],              # „Alle kommen runter.“
+	"FI_AUFL_OMA_0555": ["OMA", "zeigefinger", "mit"],              # dasselbe ohne Modell 08/15
 	# Wohnzimmer (Abschnitt 9)
 	"FI_WOHN_NAR_0010": ["OMA", "kuchen_schneiden", "mit"],         # Oma schneidet an
 	"FI_WOHN_OMA_0020": ["OMA", "gabel", "mit"],                    # probiert
@@ -35,6 +36,7 @@ const ZEILE := {
 	"FI_WOHN_OMA_0360": ["OMA", "zeigefinger", "mit"],              # „Du nicht, Konrad.“
 	"FI_WOHN_ZEL_0370": ["ZEL", "kuchenteller", "mit"],             # Zeldina mit Kuchen
 	"FI_WOHN_NAR_0220": ["MUT", "erschrocken", "mit"],              # Tür auf, Schlüssel in der Hand
+	"FI_WOHN_NAR_0225": ["MUT", "erschrocken", "mit"],              # dasselbe ohne Modell 08/15
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],               # „Ich frage nicht.“
 	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],         # „Papa, das ist deine Einkaufsliste.“
 	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],              # liest vor (PF-B05)

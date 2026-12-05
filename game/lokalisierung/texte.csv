@@ -7459,7 +7459,7 @@ ZS3_DACH_PIX_0320,"Drei. Ich habe bis drei gezählt, leise, wie versprochen.","T
 ZS3_DACH_PIX_0320_2,Bei vier sage ich etwas. Ein Kater hält sein Wort. Meistens jedenfalls.,"At four I shall say something. A cat keeps his word. Mostly, anyway."
 ZS3_DACH_MAX_0330,"Die Kiste steht offen, und siebzehn Fernbedienungen gucken raus wie Vogelküken.","The box is open, and seventeen remotes are peeking out like baby birds."
 ZS3_DACH_MAX_0335,"Eine ist runtergefallen und hat dabei den Fernseher angeschaltet. Siebzehn Stück, und die einzige, die funktioniert, tut es aus Versehen.","One fell out and switched the TV on. Seventeen of them, and the only one that works does it by accident."
-ZS3_DACH_PIX_0340,Alle kaputt. Alle ohne Batterie.,All broken. All without batteries.
+ZS3_DACH_PIX_0340,Sechzehn kaputt. Sechzehn ohne Batterie.,Sixteen broken. Sixteen without batteries.
 ZS3_DACH_PIX_0340_2,Hier hat jemand sehr lange nach etwas gesucht. Und es nicht gefunden. Und es niemandem erzählt.,Someone has been searching for something here for a very long time. And did not find it. And told no one.
 ZS3_DACH_MAX_0350,"Abendrot. Drüben war ich eine Woche im Regen, und hier sind nicht mal die Abendnachrichten vorbei.","Sunset. Over there I spent a week in the rain, and here the evening news isn't even over."
 ZS3_DACH_MAX_0355,"Draußen fliegt ein Flugzeug vorbei, und mir kommt es total langsam vor. Ich hab mich viel zu schnell an die Zukunft gewöhnt.","A plane flies past outside, and it seems really slow to me. I got used to the future way too fast."
@@ -7656,7 +7656,7 @@ FI_RUF_ZEL_0390,Die klemmen auch. Meistens bei der Kaution.,They stick too. Usua
 FI_RUF_MAX_0340,"Und, hat sich der Turm gelohnt?","So, was the tower worth it?"
 FI_RUF_ZEL_0350,"Sieben Stockwerke, kein Aufzug, ein Drache als Untermieter. Ich liebe ihn. Ich suche trotzdem weiter. Man sucht immer weiter.","Seven floors, no lift, a dragon as a lodger. I love it. I'm still looking. You always keep looking."
 FI_RUF_MAX_0400,Und was suchst du jetzt?,And what are you looking for now?
-FI_RUF_ZEL_0410,"Was mit Aufzug. Und ohne Drache. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit.","Something with a lift. And without a dragon. He can come to visit, though, he always brings coal."
+FI_RUF_ZEL_0410,"Was mit Aufzug. Und ohne Drachen. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit.","Something with a lift. And without a dragon. He can come to visit, though, he always brings coal."
 FI_RUF_MAX_0360,Wie geht's den Gelenken?,How are the joints?
 FI_RUF_HAU_0370,"Geschmeidig, Bursche. Olivenöl, kalt gepresst. Ich fühle mich wie Baujahr neu. Was soll ich halten?","Supple, lad. Olive oil, cold-pressed. I feel brand new. What shall I hold?"
 FI_RAET_MAX_0010,"Zeldina, die Luke. Kriegst du die auf?","Zeldina, the hatch. Can you get it open?"
@@ -7821,6 +7821,8 @@ FI_AUFL_PIX_0540,"Ich werde das nie verwinden. Ich habe es schon einmal gesagt, 
 FI_AUFL_PIX_0540_2,Sie hat es gegessen. Freiwillig. Mit Genuss.,She ate it. Voluntarily. With relish.
 FI_AUFL_OMA_0550,Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Blech.,Right. The cake comes downstairs. Everyone comes downstairs. Including the one with the wand and the one made of tin.
 FI_AUFL_OMA_0550_2,"Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden.","It's my birthday, and I'm not celebrating it in an attic."
+FI_AUFL_OMA_0555,Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Fell.,Right. The cake comes downstairs. Everyone comes downstairs. Including the one with the wand and the one with the fur.
+FI_AUFL_OMA_0555_2,"Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden.","It's my birthday, and I'm not celebrating it in an attic."
 FI_AUFL_PIX_0560,"Sie hat nicht ein einziges Mal die Stimme erhoben. Das ist Macht, junger Mann, echte Macht.","She did not raise her voice once. That is power, young man, real power."
 FI_AUFL_PIX_0560_2,"Ich werde sie studieren. Aus sicherer Entfernung, vom Schrank aus.","I shall study her. From a safe distance, on top of the wardrobe."
 FI_WOHN_NAR_0010,Der Kuchen steht auf dem Couchtisch.,The cake is on the coffee table.
@@ -7838,7 +7840,7 @@ FI_WOHN_MAX_0085,"Die Girlande hängt schief. Opa sagt, das ist Absicht. Oma sag
 FI_WOHN_MAX_0090,"Kleine Geschenke. Eins davon ist eine Fernbedienungshülle. Opa lernt dazu, nur eben langsam.","Little presents. One of them is a remote control cover. Grandpa's learning, just slowly."
 FI_WOHN_MAX_0095,"Ein Geschenk ist in Zeitung eingewickelt, genauer gesagt in die Programmzeitschrift. Ich erkenne Opas Eselsohren.","One present is wrapped in newspaper, the TV guide to be exact. I recognise Grandpa's dog-ears."
 FI_WOHN_MAX_0100,"Oma guckt auf jedem Foto, als hätte jemand ihren Geburtstag vergessen. Jetzt weiß ich endlich, warum.",On every photo Grandma looks like someone's forgotten her birthday. Now I finally know why.
-FI_WOHN_MAX_0105,Auf dem neuesten Foto lächelt Oma. Das gibt es noch gar nicht. Opa sucht gerade die Kamera.,In the newest photo Grandma's smiling. It doesn't exist yet. Grandpa's just looking for the camera.
+FI_WOHN_MAX_0105,"Daneben ist noch ein Haken frei, für das erste Foto, auf dem Oma lächelt. Opa sucht gerade die Kamera.","Next to it there's still a free hook, for the first photo where Grandma's smiling. Grandpa's just looking for the camera."
 FI_WOHN_MAX_0110,Das Sofa sieht kleiner aus als heute Mittag. Oder ich bin größer geworden. Beides eher unwahrscheinlich.,The sofa looks smaller than at lunchtime. Or I've grown. Both fairly unlikely.
 FI_WOHN_PIX_0115,"Das Sofa. Mein Revier. Ich habe es euch Menschen ein paar Welten lang überlassen, aus reiner Großzügigkeit.","The sofa. My territory. I left it to you humans for a few worlds, out of sheer generosity."
 FI_WOHN_PIX_0115_2,Die Leihfrist ist jetzt abgelaufen.,The loan period has now expired.
@@ -7867,6 +7869,9 @@ FI_WOHN_OPA_0210,"Gleich. Ich hab's aufgeschrieben. Es liegt irgendwo, wo ich je
 FI_WOHN_NAR_0220,"Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand.","The door opens. Max's mother comes in, jacket still on, keys in hand."
 FI_WOHN_NAR_0220_2,"Sie sieht einen Roboter beim Spülen, eine Prinzessin mit Kuchen, einen Kater auf dem Schrank.","She sees a robot washing up, a princess with cake, a cat on the cupboard."
 FI_WOHN_NAR_0220_3,Sie atmet einmal durch.,She takes one deep breath.
+FI_WOHN_NAR_0225,"Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand.","The door opens. Max's mother comes in, jacket still on, keys in hand."
+FI_WOHN_NAR_0225_2,"Sie sieht eine Prinzessin mit Kuchen, einen Kater auf dem Schrank und Geschirr, das niemand spült.","She sees a princess with cake, a cat on the cupboard and dishes nobody is washing."
+FI_WOHN_NAR_0225_3,Sie atmet einmal durch.,She takes one deep breath.
 FI_WOHN_MUT_0230,"Guten Abend. Alles Gute, Mama.","Good evening. Happy birthday, Mum."
 FI_WOHN_MUT_0240,"Ich frage nicht. Ich hatte Spätschicht. Ich frage morgen, und dann ausführlich.","I'm not asking. I've had a late shift. I'll ask tomorrow, and in detail."
 FI_WOHN_NAR_0250,"Sie hebt einen zerknitterten Zettel vom Couchtisch auf, direkt neben der Fernbedienung.","She picks a crumpled note up off the coffee table, right next to the remote."
@@ -7926,8 +7931,11 @@ FI_ABSP_NAR_0120,"Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuc
 FI_ABSP_NAR_0120_2,"Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“","Hermes comes through the door, too late. Caption: ""Eureka. Again."""
 FI_ABSP_NAR_0130,"Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. Unterschrift: „Knuddel-Puddi, hau den Teig.“","Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon. Caption: ""Cuddles-Pudding, hit the dough."""
 FI_ABSP_NAR_0140,Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen.,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
-FI_ABSP_NAR_0140_2,"Er beschwert sich bei Modell 08/15 oder, ohne ihn, bei Pixel.","He complains to Model 08/15 or, without him, to Pixel."
+FI_ABSP_NAR_0140_2,Er beschwert sich bei Modell 08/15.,He complains to Model 08/15.
 FI_ABSP_NAR_0140_3,Unterschrift: „Hausmeister unter sich.“,"Caption: ""Caretakers among themselves."""
+FI_ABSP_NAR_0145,Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen.,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
+FI_ABSP_NAR_0145_2,Er beschwert sich bei Pixel. Pixel beschwert sich zurück.,He complains to Pixel. Pixel complains back.
+FI_ABSP_NAR_0145_3,Unterschrift: „Hausmeister unter sich.“,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0150,Foto 5: Max' leerer Platz auf dem Sofa.,Photo 5: Max's empty spot on the sofa.
 FI_ABSP_NAR_0150_2,"Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“","Pixel lies on it, one eye open, looking at the door. Caption: ""He's getting it."""
 FI_ABSP_WAL_0160,"Ich stand so lang unter der Brücke, hab Regeln gezählt und Ziegen gezählt …","I stood so long under the bridge, counting rules and counting goats …"
