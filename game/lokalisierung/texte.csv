@@ -420,6 +420,9 @@ UI_OPT_WACKELN_AUS,Bildschirmwackeln aus,Screen shake off
 UI_OPT_FLACKERN_REDUZIEREN,Flackern reduzieren,Reduce flicker
 UI_OPT_FARBENBLIND,Farbenblind-Hilfe,Colour-blind aid
 UI_OPT_FARBENBLIND_HILFE,"Name vor jeder Sprechblase, Formen zu den Farben","Speaker names in speech bubbles, shapes next to colours"
+UI_OPT_BLASEN_HINTERGRUND,Hintergrund der Sprechblasen,Speech bubble background
+UI_OPT_RHYTHMUS_UEBERSPRINGEN,Rhythmus-Minispiel überspringen,Skip rhythm minigame
+UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE,Der Zombie-Tanz in Welt 4 gilt sofort als geschafft.,The zombie dance in World 4 counts as won straight away.
 UI_OPT_KOMMT_NOCH,kommt noch,coming later
 UI_OPT_TASTE_DRUECKEN,Taste drücken …,Press a key …
 UI_OPT_MAUS_GEHT_IMMER,Mit der Maus geht alles auch ohne Tasten.,Everything also works with the mouse alone.

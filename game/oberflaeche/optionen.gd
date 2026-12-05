@@ -22,6 +22,7 @@ const OHNE_WIRKUNG := []
 const ERKLAERUNG := {
 	"untertitel": "UI_OPT_UNTERTITEL_HILFE",
 	"farbenblind": "UI_OPT_FARBENBLIND_HILFE",
+	"rhythmus_ueberspringen": "UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE",
 }
 
 var _reiter: TabContainer
@@ -61,12 +62,19 @@ func _aufbauen() -> void:
 	_reiter.add_theme_stylebox_override("tab_hovered", S.flaeche(S.AKTIV, S.RAND, 1))
 	p.add_child(_reiter)
 	for i in REITER.size():
+		# Jede Seite rollt, wenn sie nicht ganz passt (große Schrift, Barrierefreiheit mit acht
+		# Zeilen). follow_focus hält den gewählten Schalter bei Controller-Bedienung im Bild.
+		var rolle := ScrollContainer.new()
+		rolle.name = tr(REITER[i])
+		rolle.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		rolle.follow_focus = true
+		_reiter.add_child(rolle)
 		var seite := GridContainer.new()
 		seite.columns = 2
+		seite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		seite.add_theme_constant_override("h_separation", 12)
 		seite.add_theme_constant_override("v_separation", 4)
-		seite.name = tr(REITER[i])
-		_reiter.add_child(seite)
+		rolle.add_child(seite)
 		match i:
 			0: _audio(seite)
 			1: _anzeige(seite)
@@ -143,6 +151,8 @@ func _barrierefrei(g: GridContainer) -> void:
 	for k in ["grosse_schrift", "hotspots_dauerhaft", "hotspot_namen", "wackeln_aus",
 			"flackern_reduzieren", "farbenblind"]:
 		_schalter(g, "UI_OPT_" + k.to_upper(), k)
+	_regler(g, "UI_OPT_BLASEN_HINTERGRUND", "blasen_hintergrund")
+	_schalter(g, "UI_OPT_RHYTHMUS_UEBERSPRINGEN", "rhythmus_ueberspringen")
 
 
 #endregion
