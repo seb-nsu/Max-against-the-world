@@ -20,7 +20,8 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Musik, Geräusche, Stimmen (Prompts, Varianten) | `04-audio.md` | – |
 | Gewählte Stimmen, Sprechanweisungen je Zeile, Stand der Aufnahmen | `audio/stimmen.yaml`, `audio/betonung/*.csv`, `audio/vertont.csv` | `tools/vertonung.py` liest und schreibt sie |
 | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata | `05-spielsysteme.md` | – |
-| Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt | `03-produktion.md` | – |
+| Technik, Werkzeuge, Kosten, Meilensteine, Recht | `03-produktion.md` | – |
+| Steam-Seite: KI-Offenlegung, Markt und Preis, Tags, Barrierefreiheits-Felder, Errungenschaften in Steamworks, Termine der Steam-Feste | `steam-seite.md` | Bedingungen der Errungenschaften in `05-spielsysteme.md` |
 | Entwicklerwerkzeuge (gdtoolkit, GdUnit4, Aseprite Wizard, MCP am PC): was wo läuft, Einrichtung | `entwicklerwerkzeuge.md` | Einrichtung über `tools/einrichten.sh` und `tools/einrichten.ps1` |
 | KI-Protokoll (jede Erzeugung mit Prompt, Kosten, Freigabe) und Kostenfreigaben | `ki_protokoll.csv` im Asset-Ordner (`COUCHQUEST_ASSETS`), geschrieben über `tools/ki_protokoll.py`; Freigaben im Wortlaut in `ki-freigaben.csv` | Regeln und Spalten in `03-produktion.md` |
 | Entscheidungen mit Begründung (Kurzfassung) | `entscheidungen.md` | – |
