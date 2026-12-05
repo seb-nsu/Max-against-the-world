@@ -1421,7 +1421,7 @@ SYS_ERS_PIX_0130,Das ist weder essbar noch zum Draufschlafen geeignet.,That is n
 SYS_ERS_PIX_0130_2,"Damit fällt es in die große Kategorie der Dinge, die mich nichts angehen.",Which puts it in the large category of things that are none of my business.
 SYS_ERS_PIX_0140,Meine Pfoten sind für Größeres bestimmt.,My paws are destined for greater things.
 SYS_ERS_PIX_0140_2,"Für Thunfisch zum Beispiel, oder für das gelegentliche Umwerfen einer Vase.","For tuna, for example, or for the occasional knocking over of a vase."
-SYS_ERS_MAX_0070,"Das ist eine Idee. Keine gute, aber immerhin eine.","That's an idea. Not a good one, but still, an idea."
+SYS_ERS_MAX_0070,"Das ist eine Idee, die ich nicht mal Pixel erzählen würde, und der hält eh schon nichts von mir.","That's an idea I wouldn't even tell Pixel, and he already thinks nothing of me."
 SYS_ERS_MAX_0080,Hab ich mal in einer Serie gesehen. Die wurde danach abgesetzt.,I saw that in a show once. It got cancelled afterwards.
 SYS_ERS_MAX_0090,Dafür gibt es bestimmt eine App. Nur hier halt nicht.,There's bound to be an app for that. Just not here.
 SYS_ERS_MAX_0100,Das lade ich lieber nicht herunter.,I'd rather not download that.
@@ -2534,7 +2534,7 @@ W1_BERG_MAX_0127,Er schläft im Stehen. Ihn zu wecken wär unhöflich und außer
 W1_BERG_PIX_0130,Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff.,He smells of coffee and is asleep anyway. This goblin has his life under control.
 W1_BERG_PIX_0130_2,"Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann.","He has grasped what matters, which is more than I can say of most humans."
 W1_BERG_PIX_0135,"Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen.","He rolled over in his sleep and simply carried on sleeping, without a cushion."
-W1_BERG_PIX_0135_2,"Das ist wahre Größe. Ich bin beeindruckt, und ich bin selten beeindruckt.","That is true greatness. I am impressed, and I am rarely impressed."
+W1_BERG_PIX_0135_2,"Das ist wahre Größe. Wenn er jetzt noch anfängt zu schnurren, trete ich zurück.","That is true greatness. If he starts purring now, I'm stepping down."
 W1_BERG_MAX_0140,Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug.,I'm not blowing into other people's torches. They've got it hard enough already.
 W1_BERG_MAX_0150,Sie zischt mich an. Verstanden: kein Kaffee.,It's hissing at me. Understood: no coffee.
 W1_BERG_MAX_0160,"Eine Lorenfahrt? Bis zum Streikposten sind es zehn Meter, die geh ich lieber zu Fuß.","A cart ride? It's ten metres to the picket line, I'd rather walk."
@@ -3158,7 +3158,7 @@ W2_FAHR_FAE_0300,"Ägypten. Weiter flussaufwärts geht's nicht, da kommt nur noc
 W2_STOL_MAX_0010,"Olivenbäume, ein Fischerboot und Vogelgezwitscher. Das sieht so friedlich aus, dass ich fast nach dem Mauszeiger suche.","Olive trees, a fishing boat and birdsong. It looks so peaceful I almost look for the mouse pointer."
 W2_STOL_PIX_0015,"Ein Boot ohne Fisch und Bäume voller Vögel, die ich nicht jagen darf.",A boat without fish and trees full of birds I am not allowed to hunt.
 W2_STOL_PIX_0015_2,"Das ist kein Idyll. Das ist eine Ausstellung von Dingen, die mir verwehrt bleiben.",This is no idyll. It is an exhibition of things I am denied.
-W2_STOL_MAX_0020,"Ein Fischerboot ohne Fischer. Der ist wahrscheinlich im Stadion, weil hier anscheinend alle im Stadion sind.","A fishing boat without a fisherman. He's probably at the stadium, because apparently everyone here is at the stadium."
+W2_STOL_MAX_0020,"Ein Fischerboot ohne Fischer. Der ist, wie alle hier, im Stadion. Die Fische haben heute wohl frei.","A fishing boat without a fisherman. He's at the stadium, like everyone here. The fish must have the day off."
 W2_STOL_PIX_0030,"Ein Boot, leer, und nicht ein einziger Fisch darin.","A boat, empty, and not a single fish in it."
 W2_STOL_PIX_0030_2,"Ich hatte mir von Olympia mehr erwartet. Ich hatte mir, um genau zu sein, Sardinen erwartet.","I had expected more of Olympia. I had, to be precise, expected sardines."
 W2_STOL_MAX_0040,"Noch eine Sanduhr. Die haben an jeder Haltestelle eine, und die geht wenigstens nie nach.","Another hourglass. They've got one at every stop, and at least it's never slow."
@@ -5012,7 +5012,7 @@ W3_TURM_MAX_0270,"Ich geh rauf, Kopf an Decke, und wieder runter. Gelernt hab ic
 W3_TURM_MAX_0280,"Ein Wasserspender. Er blubbert, wenn man vorbeigeht. Er ist der Einzige hier, der Gefühle zeigt.",A water cooler. It gurgles when you walk past. It's the only one here who shows any feelings.
 W3_TURM_MAX_0285,"Blubb. Er hat mich bemerkt. Endlich mal jemand in diesem Turm, der zuhört.",Glug. It noticed me. Finally someone in this tower who listens.
 W3_TURM_MAX_0290,"Ein Becher Wasser. Schmeckt nach nichts. Null Kalorien, null Wasser.","A cup of water. Tastes of nothing. Zero calories, zero water."
-W3_TURM_MAX_0300,"Eine weiße Kaffeetasse, leer. Jeder Klon hat so eine, und das Wort an ihr ist „Kopie“. Die Tasse nimmt's gelassen.","A white coffee cup, empty. Every clone has one like it, and the word on it is ""copy"". The cup is taking it calmly."
+W3_TURM_MAX_0300,"Eine weiße Kaffeetasse, leer. Jeder Klon hat so eine, und das Wort an ihr ist „Kopie“. Wenigstens die Tasse steht dazu.","A white coffee cup, empty. Every clone has one like it, and the word on it is ""copy"". At least the cup owns up to it."
 W3_TURM_MAX_0305,"„Kopie“ steht auf der Tasse, in Serifenschrift. Man hat ihr also wenigstens ein bisschen Stil gegönnt.","""Copy"" it says on the cup, in a serif font. So at least they gave it a bit of style."
 W3_TURM_MAX_0310,"Ich nehm die Tasse mit. Man weiß nie, vielleicht muss sie am Ende die Verantwortung übernehmen.","I'll take the cup with me. You never know, maybe in the end it'll have to take responsibility."
 W3_TURM_MAX_0312,"Ein Bürokopierer. Aus dem sind vorhin die Agenten gekommen, und im Ausgabefach liegt noch ein warmer Hausschuh.","An office photocopier. That's where the agents came from earlier, and there's still a warm slipper in the output tray."
@@ -5355,7 +5355,8 @@ W3_EING_MAX_0470,Testperson 12: „Hat nach dem Kuchen gefragt. Wurde zurückges
 W3_EING_MAX_0470_2,Testperson 33: „Hat nicht nach dem Kuchen gefragt. Wurde zurückgesetzt.“ Fair.,"Test subject 33: ""Did not ask about the cake. Was reset."" Fair."
 W3_EING_MAX_0480,"Gelb-schwarze Streifen am Boden. Sie sagen: Achtung. Wovor, sagen sie nicht, und das nennt man dann Design.","Yellow and black stripes on the floor. They say: caution. Caution of what, they don't say, and that's called design."
 W3_EING_MAX_0485,Ich stell mich auf einen gelben Streifen. Nichts passiert. Dann auf einen schwarzen. Auch nichts. Ziemlich enttäuschend für so viel Warnung.,I stand on a yellow stripe. Nothing happens. Then on a black one. Nothing either. Pretty disappointing for so much warning.
-W3_EING_MAX_0490,"Eine Lampe an der Decke, und daneben tropft es. Der Roboter wischt hier seit Jahren, und es tropft immer noch. Ich würd da echt durchdrehen.","A lamp on the ceiling, and next to it, a drip. The robot's been mopping here for years, and it's still dripping. I'd totally lose it."
+W3_EING_MAX_0490,"Eine Lampe an der Decke, und daneben tropft es.","A lamp on the ceiling, and next to it, a drip."
+W3_EING_MAX_0490_2,"Der Roboter wischt hier seit Jahren, und es tropft immer noch. Ich glaub, die zwei sind inzwischen verheiratet.","The robot's been mopping here for years, and it's still dripping. I think those two are married by now."
 W3_EING_MAX_0495,"Der Tropfen fällt genau neben den Eimer, und zwar jedes Mal. Ich bin mir sicher, er macht das mit Absicht.","The drop lands right next to the bucket, every single time. I'm sure it does it on purpose."
 W3_EING_MAX_0500,"Ein Gang unter der Stadt. Hinter mir Neon, vor mir Beton. Die Stadt hat einen Keller, und der Keller hat eine Tür.","A passage under the city. Neon behind me, concrete ahead. The city has a basement, and the basement has a door."
 W3_EING_MAX_0505,"Irgendwo hinten summt etwas. Groß und geduldig. Wie ein Kühlschrank, der die Welt regiert.",Something is humming somewhere at the back. Big and patient. Like a fridge that rules the world.

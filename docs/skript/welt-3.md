@@ -539,7 +539,7 @@ Ebene: Simulation. Der Tausch von der Straße gilt nur dort, hier redet Schmidt 
 | W3\_TURM\_MAX\_0280 | Max | Ein Wasserspender. Er blubbert, wenn man vorbeigeht. Er ist der Einzige hier, der Gefühle zeigt. | Ansehen: Wasserspender |
 | W3\_TURM\_MAX\_0285 | Max | Blubb. Er hat mich bemerkt. Endlich mal jemand in diesem Turm, der zuhört. | Ansehen: Wasserspender, zweites Mal |
 | W3\_TURM\_MAX\_0290 | Max | Ein Becher Wasser. Schmeckt nach nichts. Null Kalorien, null Wasser. | Benutzen: Wasserspender |
-| W3\_TURM\_MAX\_0300 | Max | Eine weiße Kaffeetasse, leer. Jeder Klon hat so eine, und das Wort an ihr ist „Kopie“. Die Tasse nimmt's gelassen. | Ansehen: Kaffeetasse |
+| W3\_TURM\_MAX\_0300 | Max | Eine weiße Kaffeetasse, leer. Jeder Klon hat so eine, und das Wort an ihr ist „Kopie“. Wenigstens die Tasse steht dazu. | Ansehen: Kaffeetasse |
 | W3\_TURM\_MAX\_0305 | Max | „Kopie“ steht auf der Tasse, in Serifenschrift. Man hat ihr also wenigstens ein bisschen Stil gegönnt. | Ansehen: Kaffeetasse, zweites Mal |
 | W3\_TURM\_MAX\_0310 | Max | Ich nehm die Tasse mit. Man weiß nie, vielleicht muss sie am Ende die Verantwortung übernehmen. | Nehmen: Kaffeetasse |
 | W3\_TURM\_MAX\_0312 | Max | Ein Bürokopierer. Aus dem sind vorhin die Agenten gekommen, und im Ausgabefach liegt noch ein warmer Hausschuh. | Ansehen: Kopierer |
@@ -864,7 +864,7 @@ Ebene: Realität, von Anfang an erreichbar. Der Roboter wischt vor der Panzertü
 | W3\_EING\_MAX\_0470 | Max | Testperson 12: „Hat nach dem Kuchen gefragt. Wurde zurückgesetzt.“ // Testperson 33: „Hat nicht nach dem Kuchen gefragt. Wurde zurückgesetzt.“ Fair. | Ansehen: Pinnwand, drittes Mal |
 | W3\_EING\_MAX\_0480 | Max | Gelb-schwarze Streifen am Boden. Sie sagen: Achtung. Wovor, sagen sie nicht, und das nennt man dann Design. | Ansehen: Warnstreifen |
 | W3\_EING\_MAX\_0485 | Max | Ich stell mich auf einen gelben Streifen. Nichts passiert. Dann auf einen schwarzen. Auch nichts. Ziemlich enttäuschend für so viel Warnung. | Ansehen: Warnstreifen, zweites Mal |
-| W3\_EING\_MAX\_0490 | Max | Eine Lampe an der Decke, und daneben tropft es. Der Roboter wischt hier seit Jahren, und es tropft immer noch. Ich würd da echt durchdrehen. | Ansehen: Deckenlampe |
+| W3\_EING\_MAX\_0490 | Max | Eine Lampe an der Decke, und daneben tropft es. // Der Roboter wischt hier seit Jahren, und es tropft immer noch. Ich glaub, die zwei sind inzwischen verheiratet. | Ansehen: Deckenlampe |
 | W3\_EING\_MAX\_0495 | Max | Der Tropfen fällt genau neben den Eimer, und zwar jedes Mal. Ich bin mir sicher, er macht das mit Absicht. | Ansehen: Deckenlampe, zweites Mal |
 | W3\_EING\_MAX\_0500 | Max | Ein Gang unter der Stadt. Hinter mir Neon, vor mir Beton. Die Stadt hat einen Keller, und der Keller hat eine Tür. | Ansehen: Gang |
 | W3\_EING\_MAX\_0505 | Max | Irgendwo hinten summt etwas. Groß und geduldig. Wie ein Kühlschrank, der die Welt regiert. | Ansehen: Gang, zweites Mal |

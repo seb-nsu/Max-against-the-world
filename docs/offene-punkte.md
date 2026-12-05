@@ -245,11 +245,10 @@ Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen m
 
 ## Codex-Tiefenreview (5. Dezember 2026)
 
-Skript und Grafik in der Tiefe, geprüft gegen main (Claude Doc „Codex-Tiefenreview vom 5.12. – geprüft“). Umgesetzt: Archimedes-Bedingung, Kalles Antwort nach R13, Welt-Gesten vor Max' Redegeste, Opa an der Werkbank, Landepunkte (Glücksrad, Sitcom-Küche, Startbüro, Treppenhaus, Savanne), Icon der glühenden und ewigen Energiezelle, Abspann-Fotos laufen unter Waldemars Lied, sechs Textvarianten nach dem Zweig mit oder ohne 08/15, Leonidas im Kanal-7-Bild, Niesrosen im Abspann (Foto 5), Sneaker-Animation bei der Nil-Ankunft (W2-P65), Fledermann kopfüber gesäubert, Zustandsbilder in den Farben ihres Grundbilds (`tools/raumfarben.py`). Offen:
+Skript und Grafik in der Tiefe, geprüft gegen main (Claude Doc „Codex-Tiefenreview vom 5.12. – geprüft“). Umgesetzt: Archimedes-Bedingung, Kalles Antwort nach R13, Welt-Gesten vor Max' Redegeste, Opa an der Werkbank, Landepunkte (Glücksrad, Sitcom-Küche, Startbüro, Treppenhaus, Savanne), Icon der glühenden und ewigen Energiezelle, Abspann-Fotos laufen unter Waldemars Lied, sechs Textvarianten nach dem Zweig mit oder ohne 08/15, Leonidas im Kanal-7-Bild, Niesrosen im Abspann (Foto 5), Sneaker-Animation bei der Nil-Ankunft (W2-P65), Fledermann kopfüber gesäubert, Zustandsbilder in den Farben ihres Grundbilds (`tools/raumfarben.py`), fünf schwächere Gags nach Sebastians Wahl neu (SYS_ERS_MAX_0070, W1_BERG_PIX_0135_2, W3_TURM_MAX_0300, W3_EING_MAX_0490, W2_STOL_MAX_0020). Offen:
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| CT-1 | Fünf schwächere Gags (SYS_ERS_MAX_0070, W1_BERG_PIX_0135_2, W3_TURM_MAX_0300, W3_EING_MAX_0490, W2_STOL_MAX_0020) | Sebastian: Fassung a oder b wählen (Claude Doc), dann Claude mit Englisch einbauen | `docs/skript/` |
 | CT-2 | Anspielungsregister (116 Reihen, 57 mit Prüfbedarf F oder T) | Sebastian: Vorschlag ansehen (`codex-tiefenreview/anspielungsregister-vorschlag.md` in den Projektdateien); die F- und T-Reihen mit dem Markencheck vor der Steam-Seite | `docs/01-konzept.md` |
 | CT-3 | FBI-Agent: „Taschenlampe zittert“ hat keine Bewegung | niedrig; Lampenschein im Raum kurz flackern lassen oder so lassen | `game/skripte/welt_4.gd` |
 

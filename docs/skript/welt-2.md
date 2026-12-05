@@ -171,7 +171,7 @@ Zwei Durchgangsräume, kein Rätsel. Am Hafen von Syrakus liegt der Tintenfisch 
 | --- | --- | --- | --- |
 | W2\_STOL\_MAX\_0010 | Max | Olivenbäume, ein Fischerboot und Vogelgezwitscher. Das sieht so friedlich aus, dass ich fast nach dem Mauszeiger suche. | Ansehen: Olivenbäume |
 | W2\_STOL\_PIX\_0015 | Pixel | Ein Boot ohne Fisch und Bäume voller Vögel, die ich nicht jagen darf. // Das ist kein Idyll. Das ist eine Ausstellung von Dingen, die mir verwehrt bleiben. | Ansehen: Olivenbäume, zweites Mal |
-| W2\_STOL\_MAX\_0020 | Max | Ein Fischerboot ohne Fischer. Der ist wahrscheinlich im Stadion, weil hier anscheinend alle im Stadion sind. | Ansehen: Fischerboot |
+| W2\_STOL\_MAX\_0020 | Max | Ein Fischerboot ohne Fischer. Der ist, wie alle hier, im Stadion. Die Fische haben heute wohl frei. | Ansehen: Fischerboot |
 | W2\_STOL\_PIX\_0030 | Pixel | Ein Boot, leer, und nicht ein einziger Fisch darin. // Ich hatte mir von Olympia mehr erwartet. Ich hatte mir, um genau zu sein, Sardinen erwartet. | Ansehen: Fischerboot, zweites Mal |
 | W2\_STOL\_MAX\_0040 | Max | Noch eine Sanduhr. Die haben an jeder Haltestelle eine, und die geht wenigstens nie nach. | Ansehen: Sanduhr Olympia |
 | W2\_STOL\_MAX\_0045 | Max | Der Sand läuft hier gemütlicher. Griechischer Sand hat offenbar keine Termine. | Ansehen: Sanduhr Olympia, zweites Mal |

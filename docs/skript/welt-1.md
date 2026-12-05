@@ -1138,7 +1138,7 @@ Rätsel 10 mit zwei Lösungswegen. Weg A: Leuchttrank als Fackel, Tarifvertrag m
 | W1\_BERG\_MAX\_0125 | Max | Er hat im Schlaf „mehr Urlaub“ gemurmelt. Manche Träume muss man einfach laut sagen. | Ansehen: Goblin-Arbeiter 2, zweites Mal |
 | W1\_BERG\_MAX\_0127 | Max | Er schläft im Stehen. Ihn zu wecken wär unhöflich und außerdem Arbeit. | Max spricht Goblin-Arbeiter 2 an |
 | W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. // Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann. | Ansehen: Goblin 2, Pixel |
-| W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Ich bin beeindruckt, und ich bin selten beeindruckt. | Ansehen: Goblin 2, Pixel, zweites Mal |
+| W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Wenn er jetzt noch anfängt zu schnurren, trete ich zurück. | Ansehen: Goblin 2, Pixel, zweites Mal |
 | W1\_BERG\_MAX\_0140 | Max | Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug. | Benutzen: Fackeln |
 | W1\_BERG\_MAX\_0150 | Max | Sie zischt mich an. Verstanden: kein Kaffee. | Benutzen: Kaffeemaschine |
 | W1\_BERG\_MAX\_0160 | Max | Eine Lorenfahrt? Bis zum Streikposten sind es zehn Meter, die geh ich lieber zu Fuß. | Benutzen: Lore |

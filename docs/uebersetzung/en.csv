@@ -769,7 +769,7 @@ SYS_ERS_MAX_0030,Doesn't work.
 SYS_ERS_MAX_0040,I could. But why would I?
 SYS_ERS_MAX_0050,"Nice try, Max. No, actually, not at all."
 SYS_ERS_MAX_0060,I'd rather not. Otherwise it'll be in the comments tomorrow.
-SYS_ERS_MAX_0070,"That's an idea. Not a good one, but still, an idea."
+SYS_ERS_MAX_0070,"That's an idea I wouldn't even tell Pixel, and he already thinks nothing of me."
 SYS_ERS_MAX_0080,I saw that in a show once. It got cancelled afterwards.
 SYS_ERS_MAX_0090,There's bound to be an app for that. Just not here.
 SYS_ERS_MAX_0100,I'd rather not download that.
@@ -1011,7 +1011,7 @@ W1_BERG_PIX_0065_2,"We do not respect each other, the coffee and I, and we never
 W1_BERG_PIX_0130,He smells of coffee and is asleep anyway. This goblin has his life under control.
 W1_BERG_PIX_0130_2,"He has grasped what matters, which is more than I can say of most humans."
 W1_BERG_PIX_0135,"He rolled over in his sleep and simply carried on sleeping, without a cushion."
-W1_BERG_PIX_0135_2,"That is true greatness. I am impressed, and I am rarely impressed."
+W1_BERG_PIX_0135_2,"That is true greatness. If he starts purring now, I'm stepping down."
 W1_BERG_PIX_0590,He accepted ketchup as blood.
 W1_BERG_PIX_0590_2,"I have just lost more respect for goblins than I ever had, which is quite an achievement."
 W1_BERG_PIX_0660,"Mo-Cuddles. Cuddles-Pudding. The puzzle is coming together,"
@@ -3654,7 +3654,7 @@ W2_STAD_PIX_0240_2,That is my superpower. I trained it on you for years.
 W2_STAD_PIX_0320,My ears are folding back.
 W2_STAD_PIX_0320_2,"They only do that with the vacuum cleaner, and that at least has the decency to switch off eventually."
 W2_STOL_MAX_0010,"Olive trees, a fishing boat and birdsong. It looks so peaceful I almost look for the mouse pointer."
-W2_STOL_MAX_0020,"A fishing boat without a fisherman. He's probably at the stadium, because apparently everyone here is at the stadium."
+W2_STOL_MAX_0020,"A fishing boat without a fisherman. He's at the stadium, like everyone here. The fish must have the day off."
 W2_STOL_MAX_0040,"Another hourglass. They've got one at every stop, and at least it's never slow."
 W2_STOL_MAX_0045,The sand runs more leisurely here. Greek sand apparently has no appointments.
 W2_STOL_MAX_0050,"The same board as in Egypt, with the same three lines. The river likes repeating itself."
@@ -4184,7 +4184,8 @@ W3_EING_MAX_0470,"Test subject 12: ""Asked about the cake. Was reset."""
 W3_EING_MAX_0470_2,"Test subject 33: ""Did not ask about the cake. Was reset."" Fair."
 W3_EING_MAX_0480,"Yellow and black stripes on the floor. They say: caution. Caution of what, they don't say, and that's called design."
 W3_EING_MAX_0485,I stand on a yellow stripe. Nothing happens. Then on a black one. Nothing either. Pretty disappointing for so much warning.
-W3_EING_MAX_0490,"A lamp on the ceiling, and next to it, a drip. The robot's been mopping here for years, and it's still dripping. I'd totally lose it."
+W3_EING_MAX_0490,"A lamp on the ceiling, and next to it, a drip."
+W3_EING_MAX_0490_2,"The robot's been mopping here for years, and it's still dripping. I think those two are married by now."
 W3_EING_MAX_0495,"The drop lands right next to the bucket, every single time. I'm sure it does it on purpose."
 W3_EING_MAX_0500,"A passage under the city. Neon behind me, concrete ahead. The city has a basement, and the basement has a door."
 W3_EING_MAX_0505,Something is humming somewhere at the back. Big and patient. Like a fridge that rules the world.
@@ -5161,7 +5162,7 @@ W3_TURM_MAX_0270,"I go up, head meets ceiling, and back down. I didn't learn any
 W3_TURM_MAX_0280,A water cooler. It gurgles when you walk past. It's the only one here who shows any feelings.
 W3_TURM_MAX_0285,Glug. It noticed me. Finally someone in this tower who listens.
 W3_TURM_MAX_0290,"A cup of water. Tastes of nothing. Zero calories, zero water."
-W3_TURM_MAX_0300,"A white coffee cup, empty. Every clone has one like it, and the word on it is ""copy"". The cup is taking it calmly."
+W3_TURM_MAX_0300,"A white coffee cup, empty. Every clone has one like it, and the word on it is ""copy"". At least the cup owns up to it."
 W3_TURM_MAX_0305,"""Copy"" it says on the cup, in a serif font. So at least they gave it a bit of style."
 W3_TURM_MAX_0310,"I'll take the cup with me. You never know, maybe in the end it'll have to take responsibility."
 W3_TURM_MAX_0312,"An office photocopier. That's where the agents came from earlier, and there's still a warm slipper in the output tray."
