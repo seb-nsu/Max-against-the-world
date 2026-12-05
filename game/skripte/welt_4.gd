@@ -622,7 +622,13 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		_geister_ziehen(raum)
 	for p in raum.get_props():
 		if props.has(p.script_name):
-			p.visible = p.visible and props[p.script_name]
+			# Auch einblenden, wenn das Rätsel mitten im Raum fällt (Taste Stumm nach der Genre-Tür):
+			# sichtbar, solange das Rätsel es freigibt und Max es noch nicht genommen hat
+			var g: String = p.bauplan().get("gegenstand", "") if p is CQProp else ""
+			var genommen: bool = (
+				not g.is_empty() and Zustand.ist_genommen(Bauplan.gegenstand_script_name(g))
+			)
+			p.visible = props[p.script_name] and not genommen
 
 
 #endregion
