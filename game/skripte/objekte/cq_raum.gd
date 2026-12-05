@@ -250,7 +250,11 @@ func _on_restore_from_savegame() -> void:
 	Klang.raum_musik(raum_id())
 	Klang.raum_atmo(raum_id())
 	partner_aufstellen()
+	# Begleiter (Welt 1) bleiben beim Laden, wo sie beim Speichern standen, statt an ihren Platz
+	# neben Max zu springen (Klick-Durchspieltest, W3-17)
+	wird_geladen = true
 	_zustand_anwenden()
+	wird_geladen = false
 	tiefe_anwenden()
 	blicke_anpassen()
 	ambiente_starten()
@@ -384,6 +388,10 @@ func _leuchten_setzen() -> void:
 		t.tween_property(wurzel, "modulate:a", 0.35, takt / 2.0).set_trans(Tween.TRANS_SINE)
 		t.tween_property(wurzel, "modulate:a", 1.0, takt / 2.0).set_trans(Tween.TRANS_SINE)
 
+
+## Während _zustand_anwenden() nach dem Laden eines Spielstands: Figuren stehen schon an ihrem
+## gespeicherten Platz (welt_1.gd stellt Begleiter dann nicht um).
+var wird_geladen := false
 
 ## Der nicht gesteuerte Partner (Pixel, wenn Max spielt, und umgekehrt) läuft hinterher, sobald die
 ## aktive Figur mehr als FOLGEN_AB Pixel entfernt ist, und stellt sich FOLGEN_ABSTAND neben sie

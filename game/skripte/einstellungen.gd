@@ -8,7 +8,10 @@ extends Node
 ## - Spiel: Sprache, Textgeschwindigkeit, Text weiter per Klick oder automatisch, Untertitel
 ## - Steuerung: Tastenbelegung (eigene Aktionen, siehe BELEGBAR)
 ## - Barrierefreiheit: große Schrift, Hotspots dauerhaft zeigen, Hotspot-Namen zeigen,
-##   Bildschirmwackeln aus, Flackern reduzieren, Farbenblind-Hilfe (Wirkung: skripte/effekte.gd)
+##   Bildschirmwackeln aus, Flackern reduzieren, Farbenblind-Hilfe (Wirkung: skripte/effekte.gd),
+##   Hintergrund der Sprechblasen (Deckkraft 0 bis 100, dialog_overhead_custom.gd), Rhythmus-
+##   Minispiel überspringen (Zombie-Tanz in Welt 4, welt_4.gd); beides für Steams
+##   Barrierefreiheits-Felder (docs/steam-seite.md)
 ##
 ## Andere Teile lesen die Werte über wert(); geändert() meldet jede Änderung.
 
@@ -56,6 +59,8 @@ const STANDARD := {
 	wackeln_aus = false,
 	flackern_reduzieren = false,
 	farbenblind = false,
+	blasen_hintergrund = 0,  # Deckkraft des dunklen Kastens hinter Sprechblasen, 0 = keiner
+	rhythmus_ueberspringen = false,  # Zombie-Tanz gilt sofort als geschafft (Flimmer schaltet ab)
 	brabbel = true,  # Brabbel-Laute statt Stille, solange es keine Stimmdateien gibt (P4)
 	platzhalter_klang = true,  # erzeugte Töne für Geräusche und Jingles ohne Datei
 	steuerung_hinweis = true,  # Steuerungshilfe nach dem Einstieg (U5, oberflaeche/steuerung_hinweis.gd)

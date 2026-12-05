@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Klick-Durchspieltest (AP-24): spielt Prolog bis Welt 3 mit echten Klicks, ohne Testmodus.
+"""Klick-Durchspieltest (AP-24): spielt Prolog bis Finale mit echten Klicks, ohne Testmodus.
 
 Jeder Abschnitt läuft in einem eigenen Godot-Prozess und beginnt mit dem Endstand des vorigen
 (`stand holen …` im Hauptmenü, also Laden in einem frischen Prozess). Die Befehle stehen in
@@ -47,6 +47,9 @@ ABSCHNITTE = {
     "welt-1": ("prolog_ende", "welt1_ende"),
     "welt-2": ("welt1_ende", "welt2_ende"),
     "welt-3": ("welt2_ende", "welt3_ende"),
+    "welt-4": ("welt3_ende", "welt4_ende"),
+    # Das Finale endet im Abspann und Hauptmenü, ohne eigenen Endstand (finale.txt legt nur Zwischenstände an)
+    "finale": ("welt4_ende", "finale_ende"),
 }
 
 
@@ -111,7 +114,7 @@ def lauf(abschnitt: str, ordner: Path, args) -> bool:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("abschnitte", nargs="*", default=list(ABSCHNITTE),
-                   help="prolog welt-1 welt-2 welt-3, oder ein Fund wie funde/r5-w1-44 (Datei unter game/tests/klickwege/)")
+                   help="prolog welt-1 welt-2 welt-3 welt-4 finale, oder ein Fund wie funde/r5-w1-44 (Datei unter game/tests/klickwege/)")
     p.add_argument("--proben", action="store_true", help="an jedem Kontrollpunkt älteren Stand laden und Weg wiederholen")
     p.add_argument("--tempo", type=float, default=4.0)
     p.add_argument("--zeit", type=int, default=3600, help="Höchstdauer je Abschnitt in Sekunden")

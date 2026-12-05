@@ -16,6 +16,11 @@ var _meldung: Label
 var _ende: Label
 var _punkte: Control
 var _meldung_zeit := 0.0
+## Zeigerlage aus dem letzten Mausereignis (wie die Inventarleiste, WF-10), damit auch die
+## Fernsteuerung ohne echten Mauszeiger die Porträts durchlässig macht (W3-6)
+var _zeiger := Vector2(-1, -1)
+## Breiter als die Porträtzeile (108 px) ist ein Objekt auch daneben anklickbar (W3-6)
+const VERDECKT_BREITE := 108.0
 
 
 func _ready() -> void:
@@ -73,6 +78,59 @@ func _process(delta: float) -> void:
 		_punkte.visible = zeigen
 	if zeigen:
 		_punkte.queue_redraw()
+	# Die Kamera kann sich unter dem stehenden Zeiger bewegen
+	_portraet_durchlassen(_max)
+	_portraet_durchlassen(_pixel)
+
+
+## _input läuft vor der Oberfläche, also gilt die neue Durchlässigkeit schon für dieses Ereignis.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_zeiger = (event as InputEventMouse).position
+		_portraet_durchlassen(_max)
+		_portraet_durchlassen(_pixel)
+
+
+## W3-6 (Klick-Durchspieltest 04.12.): Sonne und Mond der Stadtstraße liegen je nach Kamera unter
+## den Porträts. Steht der Zeiger auf einem Porträt und darunter auf einem Objekt des Raums, das
+## ganz in der Porträtzeile liegt und schmal ist (sonst kaum anklickbar), wird das Porträt
+## durchsichtig und lässt den Klick durch. Große Flächen (Wände, der Dachbalken der Taverne über
+## die ganze Breite) erreicht man auch neben den Porträts; dort bleibt das Porträt Knopf.
+func _portraet_durchlassen(k: TextureButton) -> void:
+	if not is_instance_valid(k):
+		return
+	var r := k.get_global_rect()
+	var durch: bool = (
+		visible
+		and r.has_point(_zeiger)
+		and E.in_room
+		and verdecktes_objekt_unter(_zeiger, r.end.y + 4.0)
+	)
+	var filter := Control.MOUSE_FILTER_IGNORE if durch else Control.MOUSE_FILTER_STOP
+	if k.mouse_filter != filter:
+		k.mouse_filter = filter
+		k.self_modulate.a = 0.35 if durch else 1.0
+
+
+## Liegt am Bildpunkt die Klickfläche eines sichtbaren Raumobjekts, das nicht tiefer als
+## unterkante (Bildschirm-y) reicht und höchstens VERDECKT_BREITE breit ist?
+func verdecktes_objekt_unter(bild: Vector2, unterkante: float) -> bool:
+	var xf := get_viewport().get_canvas_transform()
+	var welt := xf.affine_inverse() * bild
+	for c in get_tree().get_nodes_in_group("PopochiuClickable"):
+		if not (c is PopochiuClickable and c.is_visible_in_tree() and c.clickable):
+			continue
+		if c == C.player or c.interaction_polygon.is_empty():
+			continue
+		var ursprung: Vector2 = c.global_position + c.interaction_polygon_position
+		if not Geometry2D.is_point_in_polygon(welt - ursprung, c.interaction_polygon):
+			continue
+		var umriss := Rect2(xf * (ursprung + c.interaction_polygon[0]), Vector2.ZERO)
+		for punkt: Vector2 in c.interaction_polygon:
+			umriss = umriss.expand(xf * (ursprung + punkt))
+		if umriss.end.y <= unterkante and umriss.size.x <= VERDECKT_BREITE:
+			return true
+	return false
 
 
 func aktualisieren() -> void:

@@ -1,13 +1,18 @@
 extends Control
-## Optionen (05-spielsysteme.md, Optionen) in fünf Reitern wie in üblichen PC-Spielen: Audio,
-## Anzeige, Spiel, Steuerung, Barrierefreiheit. Jede Änderung gilt sofort und wird in
+## Optionen (05-spielsysteme.md, Optionen) in sechs Reitern wie in üblichen PC-Spielen: Audio,
+## Anzeige, Spiel, Steuerung, Barrierefreiheit, dazu Lizenzen (CX-4: Lizenztexte der Fremdteile,
+## erzeugt von tools/lizenzen_beilegen.py nach daten/lizenzen.json). Jede Änderung gilt sofort und wird in
 ## user://settings.cfg gespeichert (skripte/einstellungen.gd). Aus Haupt- und Pausemenü.
 ## Controller: LB und RB wechseln den Reiter, der Reiter Steuerung zeigt die Controller-Belegung.
 
 signal zurueck
 
 const S := preload("res://oberflaeche/menue_stil.gd")
-const REITER := ["UI_OPT_AUDIO", "UI_OPT_ANZEIGE", "UI_OPT_SPIEL", "UI_OPT_STEUERUNG", "UI_OPT_BARRIEREFREI"]
+const REITER := [
+	"UI_OPT_AUDIO", "UI_OPT_ANZEIGE", "UI_OPT_SPIEL", "UI_OPT_STEUERUNG", "UI_OPT_BARRIEREFREI",
+	"UI_OPT_LIZENZEN",
+]
+const LIZENZEN := "res://daten/lizenzen.json"
 ## Controller-Belegung zum Nachlesen (skripte/controller.gd): Taste, Text-Schlüssel
 const CONTROLLER := [
 	["A", "UI_PAD_A"], ["B", "UI_PAD_B"], ["X / LT", "UI_TASTE_HOTSPOTS_ZEIGEN"], ["Y", "UI_PFOTE"],
@@ -22,6 +27,7 @@ const OHNE_WIRKUNG := []
 const ERKLAERUNG := {
 	"untertitel": "UI_OPT_UNTERTITEL_HILFE",
 	"farbenblind": "UI_OPT_FARBENBLIND_HILFE",
+	"rhythmus_ueberspringen": "UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE",
 }
 
 var _reiter: TabContainer
@@ -61,12 +67,22 @@ func _aufbauen() -> void:
 	_reiter.add_theme_stylebox_override("tab_hovered", S.flaeche(S.AKTIV, S.RAND, 1))
 	p.add_child(_reiter)
 	for i in REITER.size():
+		if REITER[i] == "UI_OPT_LIZENZEN":
+			_reiter.add_child(_lizenzen())
+			continue
+		# Jede Seite rollt, wenn sie nicht ganz passt (große Schrift, Barrierefreiheit mit acht
+		# Zeilen). follow_focus hält den gewählten Schalter bei Controller-Bedienung im Bild.
+		var rolle := ScrollContainer.new()
+		rolle.name = tr(REITER[i])
+		rolle.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		rolle.follow_focus = true
+		_reiter.add_child(rolle)
 		var seite := GridContainer.new()
 		seite.columns = 2
+		seite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		seite.add_theme_constant_override("h_separation", 12)
 		seite.add_theme_constant_override("v_separation", 4)
-		seite.name = tr(REITER[i])
-		_reiter.add_child(seite)
+		rolle.add_child(seite)
 		match i:
 			0: _audio(seite)
 			1: _anzeige(seite)
@@ -88,6 +104,34 @@ func _aufbauen() -> void:
 
 
 #region Reiter #####################################################################################
+## Reiter Lizenzen: ein Satz Dank, darunter je Fremdteil Name und voller Lizenztext zum Durchrollen
+## (Mausrad, Pfeiltasten oder Stick, sobald der Text den Fokus hat).
+func _lizenzen() -> RichTextLabel:
+	var t := RichTextLabel.new()
+	t.name = tr("UI_OPT_LIZENZEN")
+	t.bbcode_enabled = true
+	t.scroll_active = true
+	t.selection_enabled = false
+	t.focus_mode = Control.FOCUS_ALL
+	t.add_theme_font_size_override("normal_font_size", Einstellungen.schrift(8))
+	t.add_theme_font_size_override("bold_font_size", Einstellungen.schrift(9))
+	t.add_theme_color_override("default_color", Color.WHITE)
+	var zeilen := PackedStringArray([tr("UI_OPT_LIZENZEN_HILFE"), ""])
+	var daten = JSON.parse_string(FileAccess.get_file_as_string(LIZENZEN))
+	if daten is Dictionary:
+		for teil: Dictionary in daten.get("teile", []):
+			zeilen.append("[b][color=#%s]%s[/color][/b]" % [S.GELB.to_html(false), _bb(teil.name)])
+			zeilen.append(_bb(teil.text))
+			zeilen.append("")
+	t.text = "\n".join(zeilen)
+	return t
+
+
+## Eckige Klammern in Lizenztexten nicht als BBCode lesen.
+static func _bb(text: String) -> String:
+	return text.replace("[", "[lb]")
+
+
 func _audio(g: GridContainer) -> void:
 	for k in ["gesamt", "musik", "geraeusche", "stimmen"]:
 		_regler(g, "UI_OPT_" + k.to_upper(), k)
@@ -143,6 +187,8 @@ func _barrierefrei(g: GridContainer) -> void:
 	for k in ["grosse_schrift", "hotspots_dauerhaft", "hotspot_namen", "wackeln_aus",
 			"flackern_reduzieren", "farbenblind"]:
 		_schalter(g, "UI_OPT_" + k.to_upper(), k)
+	_regler(g, "UI_OPT_BLASEN_HINTERGRUND", "blasen_hintergrund")
+	_schalter(g, "UI_OPT_RHYTHMUS_UEBERSPRINGEN", "rhythmus_ueberspringen")
 
 
 #endregion

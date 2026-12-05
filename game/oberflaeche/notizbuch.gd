@@ -62,6 +62,9 @@ func _ready() -> void:
 	_weiter.pressed.connect(func(): blaettern(1))
 	var zu := _knopf(wurzel, "UI_SCHLIESSEN", Vector2(200, 256))
 	zu.pressed.connect(schliessen)
+	# „Zeigen“: nimmt das Notizbuch in die Hand, dann das Ziel anklicken (FBI-Agent, Hyäne, Geier)
+	var zeigen_knopf := _knopf(wurzel, "UI_NOTIZBUCH_ZEIGEN", Vector2(290, 256))
+	zeigen_knopf.pressed.connect(_zeigen_in_die_hand)
 	zeigen()
 
 
@@ -191,6 +194,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func schliessen() -> void:
 	geschlossen.emit()
+
+
+func _zeigen_in_die_hand() -> void:
+	schliessen()
+	var item = I.get_item_instance("Notizbuch")
+	if item != null:
+		item.set_active()
 
 
 func _knopf(eltern: Control, key: String, pos: Vector2) -> Button:

@@ -2,7 +2,7 @@
 	"abschnitt": "welt-4",
 	"aufloesung_hoehe": 360.0,
 	"beschreibung": "r5 welt3_ende",
-	"datum": "2026-12-05 02:33:23",
+	"datum": "2026-12-05 21:11:09",
 	"platz": "manuell_12",
 	"popochiu": {
 		"character_inventories": {
@@ -28,11 +28,11 @@
 					"qty": 1.0
 				},
 				{
-					"name": "ZiegenfellVorleger",
+					"name": "OmasKekse",
 					"qty": 1.0
 				},
 				{
-					"name": "Socke",
+					"name": "Sonnenbrille",
 					"qty": 1.0
 				}
 			]
@@ -2163,6 +2163,7 @@
 					"W3_ZELLE_GEKUEHLT": true,
 					"W3_ZELLE_KALT": true,
 					"W4_ANKUNFT": true,
+					"W4_FLIMMER_DA": true,
 					"W4_WECHSEL_FREI": true,
 					"ZS1_ANKUNFT": true,
 					"ZS1_EI_ABGEGEBEN": true,
@@ -2178,14 +2179,16 @@
 					"ZS3_MITBRINGSEL_ABGEGEBEN": true,
 					"ZS3_REST": true
 				},
-				"spielzeit": 5255.86724944085,
+				"spielzeit": 5218.59105399642,
 				"stufe3_zaehler": {},
 				"werte": {
 					"EINKAUFSLISTE": 3.0,
 					"FUNDKISTE": [
 						"Eimer",
+						"Socke",
 						"Leuchttrank",
 						"Zeugnis",
+						"ZiegenfellVorleger",
 						"Dosenoeffner",
 						"Schriftrolle",
 						"Schallplatte",
@@ -2193,10 +2196,8 @@
 						"Olivenkranz",
 						"Olivenoel",
 						"Sandale",
-						"OmasKekse",
 						"MorseTabelle",
 						"Kaffeetasse",
-						"Sonnenbrille",
 						"SchmidtsAkte",
 						"Portalgeraet"
 					],
@@ -2206,8 +2207,8 @@
 						"BriansSchild"
 					],
 					"TASCHE": [
-						"ZiegenfellVorleger",
-						"Socke"
+						"Sonnenbrille",
+						"OmasKekse"
 					],
 					"W1_EIMER": "leer",
 					"W1_FLASCHE": 0.0,
@@ -2272,11 +2273,11 @@
 					"qty": 1.0
 				},
 				{
-					"name": "ZiegenfellVorleger",
+					"name": "OmasKekse",
 					"qty": 1.0
 				},
 				{
-					"name": "Socke",
+					"name": "Sonnenbrille",
 					"qty": 1.0
 				}
 			],
@@ -3747,7 +3748,7 @@
 							"y": -205.0
 						},
 						"face_character": "",
-						"facing": 0.0,
+						"facing": 4.0,
 						"follow_character": "",
 						"follow_character_offset": {
 							"x": 20.0,
@@ -6896,8 +6897,8 @@
 							"x": 0.0,
 							"y": 0.0
 						},
-						"x": 213.867492675781,
-						"y": 316.524047851562
+						"x": 182.959411621094,
+						"y": 312.168365478516
 					}
 				},
 				"hotspots": {
@@ -9342,7 +9343,7 @@
 							"y": -205.0
 						},
 						"face_character": "",
-						"facing": 0.0,
+						"facing": 4.0,
 						"follow_character": "",
 						"follow_character_offset": {
 							"x": 20.0,
@@ -9398,7 +9399,7 @@
 							"x": 0.0,
 							"y": 0.0
 						},
-						"x": 702.356567382812,
+						"x": -60.0,
 						"y": 306.0
 					},
 					"Tuer": {
@@ -9408,7 +9409,7 @@
 							"y": -64.0
 						},
 						"face_character": "",
-						"facing": 0.0,
+						"facing": 4.0,
 						"follow_character": "",
 						"follow_character_offset": {
 							"x": 20.0,
@@ -13379,8 +13380,8 @@
 							"x": 0.0,
 							"y": 0.0
 						},
-						"x": 242.097106933594,
-						"y": 326.480895996094
+						"x": 152.036010742188,
+						"y": 333.732971191406
 					},
 					"Rebell": {
 						"baseline": 0.0,
@@ -14498,7 +14499,7 @@
 		}
 	},
 	"raum": "Testbild",
-	"spielzeit": 5255.86724944085,
+	"spielzeit": 5218.59105399642,
 	"version": 3,
-	"zeitstempel": 1796438003.21471
+	"zeitstempel": 1796505069.28628
 }

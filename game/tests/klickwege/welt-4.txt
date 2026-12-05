@@ -1,0 +1,389 @@
+# Lösungsweg Welt 4 (Kanal 999), eine Fernsteuerungs-Zeile je Schritt. Anfang: Endstand von Welt 3 (`welt3_ende`, Max im Testbild).
+# Lesehilfe: Rätselnummern wie in docs/raetsel/welt-4.md. Zurufe (alle 45 s Nichtstun) gibt es hier nicht, es wird nie gewartet.
+#-- Block 1: R1 Testbild (Pixel sortiert die sieben Balken: Plätze (0,1) (1,3) (2,5) (4,6) tauschen)
+stand holen welt3_ende
+warte
+stand sichern w4_00_anfang
+portraet pixel
+warte
+klick @balken
+warte
+klick 137 160
+klick 197 160
+klick 197 160
+klick 317 160
+klick 257 160
+klick 437 160
+klick 377 160
+klick 497 160
+knopf "Fertig"
+warte
+erwarte Z.geloest("R1")
+#-- Block 2: R2 Glücksrad, Quiz A, B, C
+option "Antwort A"
+warte
+option "Antwort B"
+warte
+option "Antwort C"
+warte
+erwarte Z.geloest("R2")
+stand sichern w4_02_nach_R2
+#-- Block 3: R3 Besuch in der Sitcom (Vater fragen, in der Savanne alle Aussagen des Kommissars, dann mit ihm umschalten)
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Sitcom-Küche"
+ankunft sitcom_kueche
+klick @sitcom_vater
+warte
+option 0410
+warte
+option 0780
+warte
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Savanne"
+ankunft savanne
+klick @kommissar
+warte
+option 0010
+warte
+option 0030
+warte
+option 0050
+warte
+option 0070
+warte
+option 0100
+warte
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Sitcom-Küche"
+ankunft sitcom_kueche
+bis Z.geloest("R3")
+#-- Block 4: R4a Mutter und 20:15-Folge, Bananenschale und Fondue-Käse einsammeln
+klick @sitcom_mutter
+warte
+option 0320
+warte
+option 0350
+warte
+option 0470
+warte
+klick 620 300
+warte
+klick @bananenschale
+warte
+klick @fondue_kaese
+warte
+klick inv:programmzeitschrift
+klick inv:programmzeitschrift
+warte
+option "20:15"
+warte
+erwarte Z.geloest("R4a")
+stand sichern w4_04_nach_R4a
+#-- Block 5: R4b Gepard (Max schickt ihn los, Pixel verhört ihn, Flamingos), R4c Drehbuch (Pixel)
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Savanne"
+ankunft savanne
+klick 20 300
+warte
+klick 20 300
+warte
+klick @gepard
+warte
+portraet pixel
+warte
+klick @gepard
+warte
+klick @flamingos
+warte
+erwarte Z.geloest("R4b")
+klick 620 310
+warte
+klick 620 310
+warte
+klick 620 310
+warte
+klick @drehbuch
+warte
+erwarte Z.geloest("R4c")
+portraet max
+warte
+#-- Block 6: R4d Gerd bestätigt den Geier, dann die Hyäne überführen (Taste Rückspulen)
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Glücksrad"
+ankunft gluecksrad
+klick @gerd_glueck
+warte
+option 0330
+warte
+option 0380
+warte
+option 0400
+warte
+erwarte Z.geloest("R4d")
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Savanne"
+ankunft savanne
+klick 20 300
+warte
+klick 20 300
+warte
+klick inv:programmzeitschrift
+klick @hyaene
+bis Z.geloest("R4")
+erwarte Z.geloest("R4")
+stand sichern w4_06_nach_R4
+#-- Block 7: R5 Zombie-Video (Mitternacht über die Programmzeitschrift, Rückspulen, zweimal im Takt verlieren, Flimmer schaltet die Zombies ab)
+# Das Rhythmus-Minispiel selbst ist zeitgenau und läuft hier nicht mit Klicks (Regeln: Einheitstest zombie_tanz); jede Runde dauert 14 Spielsekunden.
+klick inv:programmzeitschrift
+klick inv:programmzeitschrift
+warte
+option "Mitternachts"
+ankunft friedhof
+warte
+erwarte Z.geloest("R5a")
+klick inv:taste_rueckspulen
+klick inv:taste_rueckspulen
+warte
+klick @zombies
+warte
+warte 16
+warte
+klick @zombies
+warte
+warte 16
+warte
+option "Ja."
+bis Z.geloest("R5")
+erwarte Z.wert("W4_KAESE", "") == "leuchtend"
+stand sichern w4_08_nach_R5
+#-- Block 8: R11a Werbespot besuchen (Programmzeitschrift), R9 Bonusrunde (Moment-Pause, dann B, A, C)
+klick inv:programmzeitschrift
+klick inv:programmzeitschrift
+warte
+option "Dr. Werbepause"
+ankunft werbespot_set
+bis Z.geloest("R11a")
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Glücksrad"
+ankunft gluecksrad
+klick @gerd_glueck
+warte
+option 0010
+warte
+option "Moment."
+warte
+option "Antwort B"
+warte
+option "Antwort A"
+warte
+option "Antwort C"
+warte
+bis Z.geloest("R9")
+erwarte I.is_item_in_inventory("SplitscreenAdapter")
+stand sichern w4_10_nach_R9
+#-- Block 9: R6 Genre-Tür (Keller, Splitscreen-Adapter auf den Röhrenfernseher)
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Friedhof"
+ankunft friedhof
+klick @ausgang_spukhaus_keller
+ankunft spukhaus_keller
+warte
+klick inv:splitscreen_adapter
+warte
+klick @roehrenfernseher
+bis Z.geloest("R6")
+# FUND (behoben): Die Taste Stumm blieb nach der Genre-Tür unsichtbar, bis Max den Keller verließ und wieder betrat.
+klick @taste_stumm
+warte
+erwarte I.is_item_in_inventory("TasteStumm")
+stand sichern w4_12_nach_R6
+#-- Block 10: R7 Lichterkette (alle sechs Nachrichten, die letzte erst nach den anderen)
+klick @ausgang_spukhaus_halle
+ankunft spukhaus_halle
+klick @lichterkette
+warte
+option 1
+warte
+option 1
+warte
+option 1
+warte
+option 1
+warte
+option 1
+warte
+option 1
+warte
+bis Z.geloest("R7")
+erwarte Z.geloest("R7")
+stand sichern w4_14_nach_R7
+#-- Block 11: R10 Käsemann (Käse und Banane wandeln sich beim Umschalten: leuchtend, faulig, dann Wunderkäse und Stinkbombe in Kapitolis)
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Kapitolis"
+ankunft kapitolis
+erwarte Z.wert("W4_KAESE", "") == "Wunderkäse"
+erwarte Z.wert("W4_BANANE", "") == "Stinkbombe"
+klick @fledermann
+warte
+option 0340
+warte
+option 0770
+warte
+klick @bettlaken
+warte
+klick inv:bettlaken
+warte
+klick inv:PixelFeld
+warte
+erwarte Z.geloest("R10b")
+klick @ausgang_fondue_fabrik
+ankunft fondue_fabrik
+klick inv:taste_rueckspulen
+klick inv:taste_rueckspulen
+warte
+option "Einzelbild 1"
+warte
+warte
+klick inv:taste_rueckspulen
+klick inv:taste_rueckspulen
+warte
+option "Einzelbild 3"
+bis Z.geloest("R10")
+stand sichern w4_16_nach_R10
+#-- Block 12: R11 Dr. Werbepause (Stumm auf den Countdown, Stinkbombe auf Werbepause, Comic-Panels erst falsch, dann richtig, Taste Sendersuchlauf)
+klick inv:programmzeitschrift
+klick inv:programmzeitschrift
+warte
+option "Dr. Werbepause"
+ankunft werbespot_set
+klick inv:taste_stumm
+klick inv:taste_stumm
+bis Z.geloest("R11b")
+klick inv:bananenschale
+warte
+klick @dr_werbepause
+bis Z.geloest("R11c")
+klick @comic_panels
+warte
+warte
+knopf "Panel Explosion"
+knopf "Panel Held springt"
+knopf "Panel Schurke lacht"
+knopf "Panel Schurke im Käse"
+warte
+warte
+klick @comic_panels
+warte
+warte
+knopf "Panel Schurke lacht"
+knopf "Panel Held springt"
+knopf "Panel Explosion"
+knopf "Panel Schurke im Käse"
+bis Z.geloest("R11d")
+klick @taste_sendersuchlauf
+warte
+erwarte I.is_item_in_inventory("TasteSendersuchlauf")
+stand sichern w4_18_nach_R11
+#-- Block 13: R8 Beweis für den Agenten: Notizbuch mit Opas Nachrichten über „Zeigen“ in die Hand nehmen.
+# Die Wege über die Sonnenbrille und über das zweite Gespräch stehen in funde/r8-sonnenbrille.txt und funde/r8-gespraech.txt.
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Friedhof"
+ankunft friedhof
+klick @ausgang_spukhaus_keller
+ankunft spukhaus_keller
+klick @ausgang_spukhaus_halle
+ankunft spukhaus_halle
+klick inv:notizbuch
+warte
+knopf "Zeigen"
+warte
+klick @fbi_agent
+bis Z.geloest("R8")
+erwarte I.is_item_in_inventory("TasteUntertitel")
+stand sichern w4_20_nach_R8
+#-- Block 14: R12 Senderzentrale (Sendersuchlauf, Untertitel auf die Empfangsdame, Archivband, Code am Zahlenfeld, Pause auf die Wachen)
+klick inv:taste_sendersuchlauf
+klick inv:taste_sendersuchlauf
+bis Z.geloest("R12a")
+ankunft empfang
+klick inv:taste_untertitel
+warte
+klick @empfangsdame
+bis Z.ist("W4_CODE_BEKANNT")
+rklick @portraet
+warte
+knopf X
+warte
+klick 620 300
+warte
+klick 620 300
+warte
+klick @ausgang_kellerarchiv
+ankunft kellerarchiv
+klick @archivband
+warte
+erwarte I.is_item_in_inventory("Archivband")
+klick @ausgang_empfang
+ankunft empfang
+klick 620 300
+warte
+klick 620 300
+warte
+klick @zahlenfeld_mit_code
+warte
+klick inv:taste_pause
+klick inv:taste_pause
+bis Z.geloest("R12")
+stand sichern w4_22_nach_R12
+#-- Block 15: R13 Zappmann (Sofa-Angebot erst annehmen, dann ablehnen; falsche Taste Rückspulen; dann Pause, Bild-in-Bild mit Archivband, Stumm, Untertitel, Sendersuchlauf)
+klick @ausgang_zappmanns_studio
+ankunft zappmanns_studio
+klick @zappmann
+warte
+warte
+option "Klingt gut."
+warte
+warte
+option "Nein."
+warte
+erwarte Z.wert("W4_KAMPF", 0) == 1
+klick inv:taste_rueckspulen
+klick inv:taste_rueckspulen
+warte
+klick inv:taste_pause
+klick inv:taste_pause
+bis Z.wert("W4_KAMPF", 0) == 2
+klick inv:splitscreen_adapter
+klick inv:splitscreen_adapter
+bis Z.wert("W4_KAMPF", 0) == 3
+klick inv:taste_stumm
+klick inv:taste_stumm
+bis Z.wert("W4_KAMPF", 0) == 4
+klick inv:taste_untertitel
+klick inv:taste_untertitel
+bis Z.wert("W4_KAMPF", 0) == 5
+klick inv:taste_sendersuchlauf
+klick inv:taste_sendersuchlauf
+bis Z.geloest("R13")
+erwarte I.is_item_in_inventory("GoldeneFernbedienung")
+stand sichern welt4_ende
