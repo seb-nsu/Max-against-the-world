@@ -7,6 +7,7 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Information | Besitzer | Andere Dateien |
 | --- | --- | --- |
 | Geschichte, Ton, Figurencharakter, Welt-Idee, Running Gags, Finale-Ablauf als Erzählung, Rechtscheck der Namen | `01-konzept.md` | verweisen nur |
+| Fundstellen der Anspielungen im Skript, Zugänglichkeit, Prüfbedarf je Stelle | `anspielungsregister.md` | Konzept verweist darauf; Entscheidungen zu Namen bleiben im Konzept |
 | Räume, Wege und Ausgänge, Raumgröße | `welten/<welt>.yaml` | Rätsel beschreibt, Grafik zeichnet, Skript nutzt den Raum-Code |
 | Gegenstände: Name, Fundort, Zustände, Herkunft, Verwendung, Mitnahme in andere Welten | `welten/<welt>.yaml` | Rätsel erklärt, Grafik zeichnet jeden Zustand, Skript kommentiert |
 | Figuren: Name, Sprecherkürzel, Raum, Größe in Pixeln | `welten/<welt>.yaml` | Grafik beschreibt das Aussehen, Skript nutzt das Kürzel, Audio die Stimme |
