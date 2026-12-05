@@ -1,0 +1,22 @@
+# R8 ohne Brille und ohne „Zeigen“: Max holt Opas Nachrichten beim zweiten Gespräch mit dem Agenten selbst raus (Dialogweg).
+# Aufruf: python3 tools/klick_durchspiel.py funde/r8-gespraech (braucht den Kontrollpunkt w4_18_nach_R11 aus einem Lauf von welt-4)
+stand holen w4_18_nach_R11
+warte
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Friedhof"
+ankunft friedhof
+klick @ausgang_spukhaus_keller
+ankunft spukhaus_keller
+klick @ausgang_spukhaus_halle
+ankunft spukhaus_halle
+klick @fbi_agent
+warte
+warte
+bis Z.wert("W4_AGENT_GESPRAECHE", 0) >= 1
+option "Ich seh mich mal um."
+warte
+klick @fbi_agent
+bis Z.geloest("R8")
+erwarte I.is_item_in_inventory("TasteUntertitel")

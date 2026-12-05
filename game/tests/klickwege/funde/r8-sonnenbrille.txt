@@ -1,0 +1,18 @@
+# R8 über Agent Schmidts Sonnenbrille (Abkürzung ohne Beweis).
+# Aufruf: python3 tools/klick_durchspiel.py funde/r8-sonnenbrille (braucht den Kontrollpunkt w4_18_nach_R11 aus einem Lauf von welt-4)
+stand holen w4_18_nach_R11
+warte
+klick inv:taste_umschalten
+klick inv:taste_umschalten
+warte
+option "Friedhof"
+ankunft friedhof
+klick @ausgang_spukhaus_keller
+ankunft spukhaus_keller
+klick @ausgang_spukhaus_halle
+ankunft spukhaus_halle
+klick inv:sonnenbrille
+warte
+klick @fbi_agent
+bis Z.geloest("R8")
+erwarte I.is_item_in_inventory("TasteUntertitel")
