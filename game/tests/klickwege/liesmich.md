@@ -54,3 +54,7 @@ Funde im Weg als Kommentar `# FUND:` markieren.
 Die Engine ist `game/tests/werkzeuge/fernsteuerung.gd` (aus dem Review vom 21.11. übernommen und um den
 Stapelbetrieb ergänzt). Sie bedient auch die Steuerungshilfe nach „Neues Spiel“ und blättert die
 Inventarleiste mit echten Klicks auf die Pfeile.
+
+Seit PR #71 öffnet die Fähre die Flusskarte als eigenen Bildschirm: Ziele und „Doch nicht“ mit
+`knopf "…"` wählen, nicht mit `option`. Der Klick-Durchspieltest läuft nachts in GitHub Actions
+(`.github/workflows/durchspielen.yml`, je Abschnitt ein Job); so fällt so eine Änderung am nächsten Tag auf.

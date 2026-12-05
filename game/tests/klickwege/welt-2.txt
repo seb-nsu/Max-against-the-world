@@ -19,7 +19,7 @@ klick 10 320
 warte
 klick @faehre
 warte
-option "Doch nicht"
+knopf "Doch nicht"
 warte
 rklick inv:handy
 warte
@@ -140,7 +140,7 @@ warte
 klick 5 320
 warte
 klick @faehre
-option "Fährsteg Olympia"
+knopf "Fährsteg Olympia"
 warte
 klick @weg_zur_agora
 warte
@@ -191,7 +191,7 @@ warte
 klick @weg_zum_faehrsteg
 warte
 klick @faehre
-option "Hafen Syrakus"
+knopf "Hafen Syrakus"
 warte
 warte 3
 warte
@@ -226,7 +226,7 @@ warte
 klick @ausgang_hafen
 warte
 klick @faehre
-option "Fährsteg Olympia"
+knopf "Fährsteg Olympia"
 warte
 warte 3
 warte
@@ -309,7 +309,7 @@ warte
 klick @weg_zum_faehrsteg
 warte
 klick @faehre
-option "Hafen Syrakus"
+knopf "Hafen Syrakus"
 warte
 warte 3
 klick @gasse_zur_werkstatt
@@ -323,7 +323,7 @@ warte
 klick @ausgang_hafen
 warte
 klick @faehre
-option "Nil-Delta"
+knopf "Nil-Delta"
 warte
 warte 3
 klick 630 320
@@ -372,7 +372,7 @@ warte
 klick 5 320
 warte
 klick @faehre
-option "Hafen Syrakus"
+knopf "Hafen Syrakus"
 warte
 warte 3
 klick @pfad_zum_grabhuegel
@@ -396,7 +396,7 @@ warte
 klick @ausgang_hafen
 warte
 klick @faehre
-option "Fährsteg Olympia"
+knopf "Fährsteg Olympia"
 warte
 warte 3
 klick @weg_zur_agora
