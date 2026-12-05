@@ -12,6 +12,11 @@ Aufruf (aus dem Repo):
   python3 tools/klick_durchspiel.py --proben           # mit Ladeproben (etwa doppelte Laufzeit)
   python3 tools/klick_durchspiel.py welt-2             # nur ein Abschnitt (Anfangsstand aus game/tests/klickwege/anfang/)
   python3 tools/klick_durchspiel.py --anfang-sichern   # Endstände als feste Anfangsstände ablegen (WF-19)
+  python3 tools/klick_durchspiel.py --liste            # Abschnitte als JSON (GitHub Actions: durchspielen.yml)
+
+In GitHub Actions läuft jeder Abschnitt als eigener Job nebeneinander (Anfang aus game/tests/klickwege/anfang/):
+nachts, von Hand und bei PRs, die die Klickwege oder die Fernsteuerung ändern. Ein neuer Abschnitt in
+ABSCHNITTE (mit Anfangsstand in anfang/) kommt dort von selbst dazu.
 
 Godot: Umgebungsvariable GODOT_BIN oder `godot` im PATH. Unter Windows startet das Fenster außerhalb
 des Bildschirms (CQ_FENSTER=aus), unter Linux ohne Bildschirm (--headless).
@@ -28,6 +33,9 @@ import tempfile
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import godot_finden  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 SPIEL = REPO / "game"
 WEGE = SPIEL / "tests" / "klickwege"
@@ -43,7 +51,7 @@ ABSCHNITTE = {
 
 
 def godot_bin() -> str:
-    g = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
+    g = godot_finden()
     if not g:
         sys.exit("Godot nicht gefunden: GODOT_BIN setzen oder godot in den PATH legen")
     return g
@@ -110,9 +118,14 @@ def main() -> int:
     p.add_argument("--ziel", type=Path, default=Path(tempfile.gettempdir()) / "cq-klicktest")
     p.add_argument("--bild", action="store_true", help="unter Linux mit Bildschirm (für Fotos, xvfb-run)")
     p.add_argument("--weiter", action="store_true", help="nach einem Fehler mit dem nächsten Abschnitt weitermachen")
+    p.add_argument("--liste", action="store_true", help="Abschnitte als JSON-Liste ausgeben (Matrix in durchspielen.yml)")
     p.add_argument("--anfang-sichern", action="store_true",
                    help="Endstände nach game/tests/klickwege/anfang/ kopieren (feste Anfangsstände, WF-19)")
     args = p.parse_args()
+    if args.liste:
+        import json
+        print(json.dumps(list(ABSCHNITTE)))
+        return 0
     unbekannt = [a for a in args.abschnitte if a not in ABSCHNITTE and not (WEGE / f"{a}.txt").exists()]
     if unbekannt:
         p.error("unbekannter Abschnitt: " + ", ".join(unbekannt))
