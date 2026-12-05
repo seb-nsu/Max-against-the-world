@@ -705,12 +705,20 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 
 ## 17. Aufräumen und Teststruktur (5. Dezember 2026)
 
+- **Klickwege Welt 4 und Finale (5.12.).** Der echte Klickweg fand vier Fehler, die kein Direktaufruf in den Tests sah: Taste Stumm blieb unsichtbar (Prop-Sichtbarkeit ignorierte genommene Gegenstände, `welt_4.gd`), das Notizbuch lässt sich nicht in die Hand nehmen (R8 ist ohne Sonnenbrille so nicht lösbar, offen), der Welt-3-Weg packte falsche Gegenstände, und die Bodenluke im Finale war nie verriegelt, weil `hotspot_bodenluke.gd` `_darf_gehen` überschrieb und die Finale-Regeln übersprang. Lehre: Regeln, die nur über `Spiel.regel("ausgang", …)` greifen, brauchen einen echten Klick im Test. Raumwechsel in Szenen mit `ankunft` abwarten, nicht mit `warte`.
+
 - **Prüflisten nur einmal führen.** Die CI hatte eine eigene Kopie der Dokument-Prüfungen; drei neuere Prüfungen (`kaesemann_pruefen`, `raumfarben`, `ki_protokoll`) liefen deshalb nur lokal. Jetzt ruft der Job `dokumente` `tools/alles_pruefen.py` auf und die Godot-Jobs `tools/godot_tests.py`; neue Prüfungen kommen nur dort hinein.
 - **Lange Godot-Läufe nebeneinander statt hintereinander.** Der Job `godot` lief 19 Minuten am Stück, davon 9 für den echten Prolog. Drei Gruppen als Matrix plus ein Sammel-Job mit dem alten Namen `godot` halten die Pflichtprüfung für main gültig und brauchen etwa 10 Minuten. Jede Gruppe importiert einmal selbst (~25 s), das lohnt sich ab etwa zwei Minuten Testzeit.
 - **Klick-Durchspieltest je Abschnitt als eigener Job.** Weil jeder Abschnitt einen festen Anfangsstand in `game/tests/klickwege/anfang/` hat, müssen die Abschnitte nicht nacheinander laufen. Die Matrix liest die Abschnitte aus dem Skript (`--liste`), neue Welten brauchen keine Workflow-Änderung.
 - **Projektordner ist kein Lager.** Bis 5.12. lagen dort 1,1 GB Vorschauen, Prio-1-Quellen, alte Git-Bundles und Kopien von Repo-Dokumenten. Gesichert als ZIP unter `archiv\max\projektordner-claude-2026-12-05`, Ordner geleert, Regeln in `LIESMICH.md` dort. Gemini-Ausgaben landen in `Spiele-Basis\eingang\gemini` (Vorgabe des gemeinsamen Servers) und werden danach nach `assets\max\generiert\gemini\welt-N` einsortiert; Hilfsskripte und Logs gehören nicht lose nach `Spiele-Basis\projekte`.
 
-## 18. Grafik-Reste (5. Dezember 2026)
+## 18. Dokumente pflegen (5. Dezember 2026)
+
+- **Erledigtes streichen, nicht durchstreichen.** `offene-punkte.md` war auf 73 KB gewachsen, weil Punkte mit `~~…~~ erledigt` und langen Umsetzungsnotizen stehen blieben (P15 allein über 70 Tabellenzeilen). Erledigt heißt: Zeile löschen, Entscheidung nach `entscheidungen.md`, Historie liegt in Git. Längere Protokolle, die noch als Nachschlag taugen, kommen ins Archiv auf dem Spiele-PC (`archiv\max\docs-alt`).
+- **Pläne aus der Anfangszeit aktiv beenden.** S16, P7, P12 und A10 (Retro Diffusion, erstes Sprite-Paar) standen drei Wochen als offen da, obwohl der Weg längst ein anderer war. Wenn sich ein Werkzeug oder Ablauf ändert, im selben PR die alten Punkte als entfallen eintragen.
+- **Ein Review ist fertig, wenn alle Paket-Status stimmen.** Die Übersicht der Arbeitspakete zeigte noch „Teil erledigt“, als alles gemergt war. Beim Abschluss einer Prio die Status-Zeilen in Übersicht und Paket-Dateien mitziehen.
+
+## 19. Grafik-Reste (5. Dezember 2026)
 
 - **Erst den Bestand prüfen, dann Gemini.** Von zwölf „offenen“ Shots brauchten nur zwei neue KI-Bilder (Mitbringsel-Bogen, Wenden). PF-F05 und W4-P10 waren durch andere Grafik abgedeckt, W4-F30 längst im Spiel, W2-P17 hatte einen fertigen Streifen auf E:. Gemini kostete 0,28 $ von 3,50 $.
 - **Gemini liefert manche Bögen gar nicht.** Der Spül-Bogen des Roboters kam fünfmal leer zurück (andere Wörter, andere Vorlage). Schneller war: eine vorhandene Pose des eigenen Blatts umbauen (Lesepose ohne Zettel, Teller und Schwamm per Code). Nach zwei leeren Antworten den Code-Weg prüfen.

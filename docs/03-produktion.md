@@ -14,11 +14,11 @@ Diese Datei sammelt alle Absprachen zu Technik, Grafik und Audio an einer Stelle
 | Grafik | KI-gestützt: Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite (Ablauf in `grafik/00-stil-und-werkzeuge.md`; Retro Diffusion ist seit 14. November 2026 nur Ersatzweg) | Schnell und einheitlich; Nacharbeit hält die Qualität |
 | Audio | KI-gestützt: ElevenLabs für Stimmen, Geräusche und Musik, ACE-Step lokal für Musik-Experimente, Audacity für Nacharbeit | Ein Abo deckt fast alles ab, lizenzrechtlich sauberer als Suno |
 | Parodien | Keine geschützten Namen, Logos oder Figurendesigns; bekannte Zitate erlaubt, wenn sie als Anspielung erkennbar sind; Parodienamen nie im Titel, Store-Text, Tags, Trailer oder Screenshots; Toadi und Zeldina erscheinen in keinem Marketing-Material (auch nicht in Kapselbildern und Social Media), der Abspann-Pilz wird vor dem Trailer-Schnitt geprüft; Rechtscheck der Namen in `01-konzept.md` | Rechtliche Sicherheit, eigene Witze statt Kopien |
-| KI-Offenlegung | Steam-Formular für KI-Inhalte ausfüllen (Grafik, Musik, Stimmen); jede Erzeugung im KI-Protokoll festhalten; Strategie, Formularangaben und Store-Text unter „KI-Offenlegung“ weiter unten | Pflicht auf Steam, Nachweis bei Rückfragen |
+| KI-Offenlegung | Steam-Formular für KI-Inhalte ausfüllen (Grafik, Musik, Stimmen); jede Erzeugung im KI-Protokoll festhalten; Strategie, Formularangaben und Store-Text in `steam-seite.md` | Pflicht auf Steam, Nachweis bei Rückfragen |
 | Vorgehen | Erst ein Vertical Slice (Prolog und Rätsel 1 bis 4 aus Welt 1: 12 Räume, 13 Figuren, etwa 450 Zeilen), dann die Demo mit ganz Welt 1 für die Steam-Seite, dann Serienproduktion; Stufen unter Meilensteine | Früh testen, ob Rätsel und Witz funktionieren |
 | Veröffentlichung | Ein Spiel mit kostenloser Demo (Prolog und Welt 1) statt verkaufter Episoden; die frühere Idee, Prolog und Welt 1 vorab als eigene Episode zu verkaufen, ist damit verworfen (8. November 2026) | Eine Demo sammelt Wunschlisten ohne Bruch; vier Episoden wären vier Veröffentlichungen mit je eigener Steam-Seite |
 | Hauptfiguren | Max, Pixel und Opa entstehen als KI-Entwurf und werden in Aseprite Pixel für Pixel von Hand nachgezogen; alle anderen Figuren KI mit Nacharbeit | Mittelweg zwischen „Hauptfiguren ganz von Hand“ und der freigegebenen KI-Pipeline; die drei Figuren sind in jedem Screenshot und tragen die Store-Seite. Für Pixels Posen darf ein freies Katzen-Asset (CC0) nur als Anschauung neben dem Bild liegen; seine Pixel werden nicht übernommen |
-| Umfang | Etwa 8 Stunden Spielzeit, 53 Rätsel, 3 Zwischenspiele (Rückkehren nach Welt 1 bis 3, das Packen ist jeweils eingebaut; laut Skript 229 Zeilen, Budget 200) und ein Finale in acht Abschnitten (328 Zeilen, Budget 320; Stand 11. November 2026; Budgets in `05-spielsysteme.md`, Umfang); der Vertical Slice dauert etwa 40 Minuten | Richtwert für Zeitplan, Zeilenbudget und Steam-Seite; 8 bis 12 Minuten je Rätsel sind klassisch |
+| Umfang | Etwa 8 Stunden Spielzeit, 53 Rätsel, 3 Zwischenspiele (Rückkehren nach Welt 1 bis 3, das Packen ist jeweils eingebaut; laut Skript 236 Zeilen, Budget 240) und ein Finale in acht Abschnitten (332 Zeilen, Budget 340; Stand 5. Dezember 2026; Budgets in `05-spielsysteme.md`, Umfang); der Vertical Slice dauert etwa 40 Minuten | Richtwert für Zeitplan, Zeilenbudget und Steam-Seite; 8 bis 12 Minuten je Rätsel sind klassisch |
 
 ## System 1: Godot und Popochiu
 
@@ -38,14 +38,14 @@ Diese Datei sammelt alle Absprachen zu Technik, Grafik und Audio an einer Stelle
 | Schritt | Werkzeug | Absprache |
 | --- | --- | --- |
 | Konzeptbild | ChatGPT oder Gemini | Baustein KONZEPT voranstellen, 16:9; bei Hintergründen ist es die Vorlage für das Spielbild (nächste Zeile), bei Figuren nur Anschauung |
-| Hintergründe | Gemini, dann `tools/pixelieren.py` (seit 10. November 2026); Ersatzweg Retro Diffusion, Modell `rd_plus__environment` | Konzeptbild in voller Größe mit `tools/pixelieren.py` auf 640×360 und 32 Farben umwandeln, danach Nacharbeit von Hand (`grafik/00-stil-und-werkzeuge.md`) |
+| Hintergründe | Gemini, dann `tools/pixelieren.py` (seit 10. November 2026) | Konzeptbild in voller Größe mit `tools/pixelieren.py` auf 640×360 und 32 Farben umwandeln, danach Nacharbeit von Hand (`grafik/00-stil-und-werkzeuge.md`) |
 | Figuren | Gemini (Chat, `gemini-bild` oder über Meshy), dann `tools/figur.py sprite` | Erst eine Seitenansicht festlegen, dann als Referenz für alles Weitere |
 | Animationen | Gänge von Menschen: Meshy-Bewegung plus Teile-Rig aus dem gemalten Sprite (`tools/lauf_rig/`); Posen: Posenbögen aus Gemini; Zwischenbilder, Reden und kleine Bewegungen in Aseprite und per Code | Nie direkt aus Gemini (CLAUDE.md); 8 Bilder, automatische Prüfung |
 | Gegenstände | Gemini, dann `tools/figur.py gegenstaende` | Sammelbilder, dann ausschneiden und auf 48×48 bringen |
 | Oberfläche | Claude in Aseprite | Rahmen und Knöpfe; Schrift immer von Hand |
 | Nacharbeit | Aseprite (auch über den Aseprite-MCP) | Palette anwenden, Freistellen, Laufbereich frei lassen, Text von Hand setzen |
 
-**Lokal oder Cloud:** Die lokale Retro-Diffusion-Erweiterung für Aseprite kostet einmalig 65 $ (Lite 20 $) und braucht keine Credits. Sie enthält aber nicht das große Standardmodell der Website und keine Animationen. Die Website rechnet mit Credits ab und ist für Figuren und Animationen nötig. Die Bilder darfst du kommerziell nutzen. Deine Radeon 7900 XT: Laut deiner Info läuft die lokale Version inzwischen auch unter Windows auf AMD; auf der Produktseite steht in einem Entwickler-Kommentar noch „nur Linux“. Vor dem Kauf die Demo testen. Empfehlung: Cloud für Figuren und Animationen, lokal für Hintergründe, Umfärben und Freistellen.
+**Retro Diffusion:** war bis 14. November 2026 der geplante Weg für Figuren und Animationen und ist nie gekauft worden; seit 5. Dezember 2026 auch als Ersatzweg gestrichen (`entscheidungen.md`).
 
 **Regeln:** Prompts nach den Bausteinen in `grafik/00-stil-und-werkzeuge.md`; keine Schrift im Bild erzeugen; jedes Asset auf die gemeinsame Palette bringen; Dateinamen wie `w1_bg_taverne.png`; jede Erzeugung mit Prompt und Datum im KI-Protokoll. Das KI-Protokoll hat die Spalten Datum, Werkzeug und Modell, Prompt, Referenzen, Datei, Status (ok, leer, verworfen), Kosten, Freigabe, Nacharbeit und „Ähnlichkeitsprüfung ok“ (`tools/ki_protokoll.py`, seit 03.12.; der Gemini-MCP schreibt seine Zeilen selbst, Chat- und Meshy-Erzeugungen werden damit eingetragen, `summe` zeigt den Verbrauch je Freigabe aus `docs/ki-freigaben.csv` und meldet ab 70 %). Die letzte Spalte ist Pflicht bei allen Parodiefiguren und -orten (zum Beispiel Morphäus, Agent Schmidt, Toadi, Zeldina, Hausmeister 08/15): Das Bild neben das Original legen; wirkt es wie eine Kopie statt wie eine Anspielung, neu erzeugen oder von Hand umzeichnen und das im Protokoll vermerken.
 
@@ -100,6 +100,8 @@ Preise Stand November 2026, laut [Retro Diffusion auf itch.io](https://astropuls
 
 ## Meilensteine und Stundenbudget
 
+**Stand 5. Dezember 2026:** Alle Abschnitte sind mit echter Grafik gebaut und durchspielbar: 547 von 568 Shot-IDs sind im Spiel, 11 offen, eine zurückgestellt (`grafik/status-alle-shots.md`). Das Review vom 21. November (384 Funde, AP-00 bis AP-25) ist umgesetzt. Der Klick-Durchspieltest spielt Prolog bis Welt 3 mit echten Klicks und Ladeproben (nachts in GitHub Actions), Welt 4 und Finale kommen dazu. Der Web-Build von `main` liegt auf GitHub Pages; das Vertonungswerkzeug (`tools/vertonung.py`) steht, die Aufnahmen noch nicht. Als Nächstes: der Test mit fünf Fremden (P3, P9), danach Steam-Seite (S6, S7, S10, P1, S9, P6; Plan in `steam-seite.md`) und die Entscheidung über die Vertonung (P4). Die Absätze darunter sind ältere Stände; die Tabelle „Neu gerechnet am 14. November“ ist mit der fertigen Grafik überholt.
+
 **Stand 11. November 2026:** Der Bau ist dem Plan voraus. Prolog, Welt 1 bis 4, die drei Zwischenspiele und das Finale sind als Graubox durchspielbar, mit Hilfe-Pfote, Speichern, Menüs, englischer Fassung und automatischen Tests (Stand-Absätze unten). Die Stufen 1 und 2 sind bis auf den Test mit fünf Fremden erledigt, aus den Stufen 3 bis 5 der Bau aller Welten. Die drei Minispiele (Hebel, Rede-Ringen, Zombie-Tanz) haben eigene Spielflächen mit Platzhaltergrafik. Offen sind je Abschnitt Grafik, Audio und der Test mit Fremden, dazu die Steam-Seite.
 
 **Was je Abschnitt noch offen ist** (Stückzahlen aus `welten/*.yaml` und `04-audio.md`; Zustandsvarianten, Animationen und Stimmen kommen dazu). Dauer und Stunden je Zeile sind noch nicht neu geschätzt; das legt Sebastian fest.
@@ -130,9 +132,9 @@ Preise Stand November 2026, laut [Retro Diffusion auf itch.io](https://astropuls
 | 20 | Mitte Dezember 2026 | Ende November 2026 | Dezember 2026 |
 | 30 | Anfang Dezember 2026 | Ende November 2026 | Dezember 2026 |
 
-Annahmen: Start der Bildarbeit am 15. November 2026, Reihenfolge Welt 1, 2, 3, 4, Finale. Die Steam-Seite braucht den bestandenen Test mit fünf Fremden (Prolog und Welt 1) und fünf echte Screenshots; der Test ist eine Woche nach den Welt-1-Posen möglich. Audio (Musik mit ACE-Step, Geräusche, Stimmen oder Brabbel) braucht kein Gemini und läuft parallel, geschätzt zwei Wochen für Prolog und Welt 1, danach je Welt eine Woche. Die Veröffentlichung hängt nicht mehr am Bau, sondern an Wunschlisten: Demo zum Steam Next Fest im Februar 2027, Veröffentlichung frühestens im Frühjahr 2027 nach Politur, Fremdtests je Welt und Prüfung der englischen Fassung.
+Annahmen: Start der Bildarbeit am 15. November 2026, Reihenfolge Welt 1, 2, 3, 4, Finale. Die Steam-Seite braucht den bestandenen Test mit fünf Fremden (Prolog und Welt 1) und fünf echte Screenshots; der Test ist eine Woche nach den Welt-1-Posen möglich. Audio (Musik mit ACE-Step, Geräusche, Stimmen oder Brabbel) braucht kein Gemini und läuft parallel, geschätzt zwei Wochen für Prolog und Welt 1, danach je Welt eine Woche. Die Veröffentlichung hängt nicht mehr am Bau, sondern an Wunschlisten: Demo zum Steam Next Fest im Juni 2027 (das Fest im Februar 2027 hat Valve am 30. November 2026 abgesagt; Termine in `steam-seite.md`), Veröffentlichung danach nach Politur, Fremdtests je Welt und Prüfung der englischen Fassung.
 
-Ausweichen, wenn das Kontingent bremst: Bilder über das Gemini-Tool (`gemini-bild`, API, kostet je Bild, ohne Tageslimit des Chats) oder Meshy (3 bis 9 Credits je Bild, Stand 2.571 Credits) für Posenbögen; Varianten eines Raums als Umfärbung mit `tools/stimmung.py` statt neuer Bilder; Tiere und kleine Figuren aus vorhandenen Bögen zusammensetzen.
+Ausweichen, wenn das Kontingent bremst: Bilder über das Gemini-Tool (`gemini-bild`, API, kostet je Bild, ohne Tageslimit des Chats) oder Meshy (3 bis 9 Credits je Bild; Kontostand vor jedem Lauf mit `meshy_check_balance` abfragen) für Posenbögen; Varianten eines Raums als Umfärbung mit `tools/stimmung.py` statt neuer Bilder; Tiere und kleine Figuren aus vorhandenen Bögen zusammensetzen.
 
 **Plan vom 9. November 2026 (vor dem Bau der Graubox):** Die Tabelle unten bleibt als Messlatte stehen. Ihre Dauern und Stundenbudgets enthalten den Bau der Welten, der schon erledigt ist; für Grafik und Audio allein sind sie zu hoch und müssen neu geschätzt werden. Fünf Stufen mit Dauer, Stundenbudget und einer Regel, wann umgesteuert wird. Nach jeder Stufe Ist und Plan vergleichen und die nächste Stufe neu schätzen. Der Umfang des Spiels bleibt dabei fest; umgesteuert wird am Ablauf, nicht an den Rätseln.
 
@@ -187,7 +189,7 @@ Sechzehn Ideen aus dem Gutachten vom 8. November 2026 (A1 bis A16), mit Nutzen, 
 | A7 | GitHub Actions bei jedem Push: Prüfskript, Godot-Export headless, Rätsel-Test, spielbarer Build als Artefakt | hoch | 1 bis 2 | niedrig | 1 | Pflicht, sobald A2 und A3 laufen |
 | A8 | Web-Export (HTML5) für Testspieler per Link, privat auf itch.io | hoch | 0,5 | mittel (SharedArrayBuffer-Header, Audio-Autoplay im Browser, Popochiu im Web-Export erst prüfen) | 2 | Kein Download, kein Installer |
 | A9 | Telemetrie im Testbuild: Zeit je Rätselschritt, Hinweisstufen, Fehlklicks je Hotspot, Ersatzzeilen; Upload als JSON, Auswertung per Skript | hoch | 2 | niedrig (nur anonym und mit Zustimmung im Testbuild) | 2 | Ziel: kein Schritt über 10 Minuten im Median, Stufe 3 bei unter 20 Prozent der Tester. Gebaut (Stand oben): Protokoll als JSON-Lines-Datei, die Tester selbst schicken; Upload später |
-| A10 | Grafik-Batch: Prompt-Tabelle → Retro-Diffusion-API → Palettize auf die Welt-Palette → Zuschnitt → Dateiname nach Schema → Eintrag ins KI-Protokoll | mittel | 2 bis 3 | mittel (API-Kosten bei Fehlläufen, Nacharbeit bleibt Handarbeit) | 3, sobald der Stil mit dem ersten Sprite-Paar steht | Lohnt für Gegenstände und Deko-Sammelbilder; bei Hintergründen und Figuren nur Protokoll und Palettize automatisieren |
+| A10 | ~~Grafik-Batch über die Retro-Diffusion-API~~ entfällt (5. Dezember 2026): Bilder kommen aus Gemini (`gemini-bild`, protokolliert), Umrechnen und Zuschnitt über `tools/pixelieren.py` und `tools/figur.py` | – | – | – | – | – |
 | A11 | KI-Protokoll automatisch: jedes Werkzeug-Skript (A6, A10) schreibt seine Zeile in eine CSV, Export für das Steam-Formular | hoch | 0,5 | niedrig | 1 | Spalten wie unter System 2; Nacharbeit und Ähnlichkeitsprüfung bleiben Handeinträge |
 | A12 | Englische Fassung: EN-Spalte per Claude aus der CSV mit Kontext (Art, Auslöser, Regie), Längenprüfung in EN, Eigennamen-Glossar (Spielsysteme) | hoch | 1 plus Übersetzungsläufe | mittel (Wortspiele) | Technik früh, Inhalt in 5 | Englische Fassung fest beschlossen; Muttersprachler prüft die Witze |
 | A13 | Konsistenz-Check der Dokumente: Abhängigkeiten, Sackgassen, Verweise | mittel | 1 | niedrig | 1 | Läuft als `tools/pruefen.py` (siehe oben) |
@@ -205,7 +207,7 @@ Nicht automatisieren: Laufbereiche, Hotspot-Umrisse, Freigabe der Pointen und di
 | Schrift | Nunito (OFL) für Text im Spiel, Pixelify Sans (OFL) für Titel; festgelegt am 9. November 2026, Lizenzen in `licenses/` (`05-spielsysteme.md`, Schrift) | erledigt |
 | Menüs und UI | Hauptmenü, Pausemenü, Speichern und Laden mit Vorschaubild, Optionen in fünf Reitern, Hotspot-Anzeige; gebaut am 10. November 2026 (`05-spielsysteme.md`, Bildschirme), Grafik fehlt noch | erledigt (Platzhaltergrafik) |
 | Hinweis-System | Der Pfoten-Hilfeknopf aus dem Prolog: drei Stufen pro Rätsel, vom Wink bis zur Lösung. Für alle Abschnitte gebaut, die Hinweis-Dateien entstehen aus Skript und Rätseltabelle | erledigt |
-| Speichern | Spielstand mit Inventar, Rätsel-Fortschritt und aktueller Figur. Gebaut: Autospeicher, F5/F9, zwölf Plätze | erledigt |
+| Speichern | Spielstand mit Inventar, Rätsel-Fortschritt und aktueller Figur. Gebaut: Autospeicher, F6/F9, zwölf Plätze | erledigt |
 | Übersetzung | Englisch verdoppelt den Markt auf Steam; alle Texte ab Tag 1 über tr() und Zeilen-IDs, keine festen Strings im Skript; Eigennamen-Glossar in `05-spielsysteme.md` | Englische Fassung fest beschlossen (9. November 2026); Claude übersetzt aus der Skript-CSV mit Glossar (A12), Muttersprachler prüft Witze |
 | Testen | Ab dem Vertical Slice Fremde spielen lassen. Der Build schreibt ein Telemetrie-Log (Raum, Rätsel, Zeit, Hinweisstufe, Klicks ins Leere); dazu ein Beobachtungsbogen je Tester mit Zielwerten: Rätsel unter 12 Minuten, höchstens eine Hinweisstufe 3 je Welt, jeder Witz mindestens einmal gelacht | du und Testspieler |
 | Steam-Seite | Kapselbilder in mehreren Formaten, 5+ Screenshots, Trailer, Beschreibung, KI-Offenlegung; Seite früh online stellen, um Wunschlisten zu sammeln | du, Claude hilft bei Texten |
@@ -214,47 +216,9 @@ Nicht automatisieren: Laufbereiche, Hotspot-Umrisse, Freigabe der Pointen und di
 
 **Reihenfolge:** Erst das Grundgerüst, dann der Vertical Slice (Prolog und Welt 1 Rätsel 1 bis 4: 12 Räume, 13 Figuren, etwa 450 Zeilen, Platzhaltergrafik erlaubt), dann testen, dann Grafik und Audio in Serie. Die Stufen stehen unter Meilensteine.
 
-## KI-Offenlegung
+## KI-Offenlegung und Markt
 
-Steam fragt im Fragebogen zu den Inhalten zwei Arten ab: vorab erzeugte KI-Inhalte (mit KI erstellt und mit dem Spiel ausgeliefert) und live erzeugte (KI erzeugt während des Spielens Inhalte). Dieses Spiel hat nur vorab erzeugte Inhalte. Strategie: offen und konkret, weder versteckt noch entschuldigend. Der Absatz steht unten in der Store-Beschreibung, die Angaben im Steam-Formular, und der Abspann nennt die Werkzeuge. Der Text wird vor der Steam-Seite an den tatsächlichen Ablauf angepasst.
-
-**Angaben im Steam-Formular (vorab erzeugt):**
-
-- Grafik: Hintergründe sind mit einem Bildgenerator erzeugt (Gemini), verkleinert (`tools/pixelieren.py`) und von Hand überarbeitet. Figuren, Posen und Gegenstände mit Gemini erzeugt (auch über Meshy), Gänge aus Meshy-3D-Bewegungen auf die gemalten Figuren übertragen und in Aseprite von Hand nachbearbeitet; Max, Pixel und Opa als KI-Entwurf von Hand nachgezeichnet und animiert.
-- Audio: Stimmen, Geräusche und Musik mit ElevenLabs (Voice Design, keine geklonten Stimmen echter Personen) und ACE-Step, Nacharbeit in Audacity; Liedtexte von Hand.
-- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt und von einem Muttersprachler geprüft.
-- Code: mit Claude Code geschrieben.
-- Live erzeugt: nein. Das Spiel erzeugt beim Spielen keine Inhalte mit KI.
-- Nachweis: KI-Protokoll mit Prompt, Datum und Ähnlichkeitsprüfung für jedes Asset.
-
-**Store-Text, deutsch (Entwurf):** „Couch Quest ist ein kleines Indie-Projekt, bei dem KI ein Werkzeug ist und nicht der Autor. Geschichte, Figuren und Rätsel stammen von mir. Grafik und Audio sind mit KI-Werkzeugen entstanden (Gemini, Retro Diffusion, ElevenLabs); die Hintergründe sind mit einem Bildgenerator erzeugt, verkleinert und von Hand überarbeitet, und Max, Pixel und Opa sind von Hand nachgezeichnet und animiert. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, der Code ist mit Claude Code entstanden. Keine Stimme einer echten Person wurde geklont, und das Spiel erzeugt beim Spielen keine Inhalte mit KI.“
-
-**Store-Text, englisch (Entwurf):** „Couch Quest is a small indie project where AI is a tool, not the author. The story, characters and puzzles are mine. Art and audio were made with AI tools (Gemini, Retro Diffusion, ElevenLabs); the backgrounds were generated with an image generator, scaled down and reworked by hand, and Max, Pixel and Grandpa were redrawn and animated by hand. I drafted the dialogue with Claude as a writing partner and edited it myself, and the code was written with Claude Code. No real person’s voice was cloned, and the game generates no AI content while you play.“
-
-## Markt
-
-Stand 9. November 2026. Alle Verkaufszahlen sind Schätzungen von Analyse-Seiten (meist nach der Boxleiter-Methode, 20 bis 60 Verkäufe je Steam-Rezension), keine offiziellen Zahlen.
-
-| Vergleichstitel | Was passt | Zahlen |
-| --- | --- | --- |
-| Lucy Dreaming (2022) | Pixel-Art, Comedy, klassisches Point-and-Click, kleines Studio | 18,99 $, rund 280 Rezensionen, Metacritic 87; geschätzt 4.000 bis 6.000 Kopien, 90.000 bis 105.000 $ brutto, rund 30.000 $ netto für das Studio |
-| Sam & Max: Beyond Time and Space (Remaster) | Comedy-Adventure mit Popkultur-Humor | 19,99 $, rund 520 Rezensionen; geschätzt etwa 18.000 Kopien |
-| Frog Detective 3 | kurzes Comedy-Adventure, sehr gute Bewertungen | 4,99 $, rund 1.900 Rezensionen; geschätzt etwa 58.000 Kopien; zeigt, wie weit Humor trägt, ist aber viel kürzer und billiger |
-| Unforeseen Incidents (2018) | deutsches Studio, Publisher Application Systems Heidelberg, englische Fassung | keine öffentlichen Zahlen; Metacritic 80, später auf Switch |
-
-**Richtwerte:** Das mittlere bezahlte Steam-Spiel nimmt in seiner ganzen Laufzeit nur 1.100 bis 3.500 $ brutto ein; Spiele mit mehr als 100 Rezensionen verkaufen meist 3.000 bis 10.000 Kopien. Im ersten Monat verkauft ein Spiel im Mittel etwa 12 Prozent seiner Wunschlisten zum Start (andere Quellen: 15 bis 25 Prozent); gemütliche Point-and-Click-Spiele mit Pixel-Art liegen eher darüber. Der erste Monat bringt 30 bis 50 Prozent des ersten Jahres.
-
-**Preis:** 17,99 € bzw. 17,99 $ zum Start, Demo kostenlos, 10 bis 15 Prozent Startrabatt. Acht Stunden Spielzeit tragen diesen Preis; Lucy Dreaming und Sam & Max liegen bei 19 bis 20 $.
-
-**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans, die Parodien mögen, und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel USK 6 und PEGI 7, siehe Was noch fehlt, Rechtliches). Die Freigabe ist eine Unbedenklichkeit, keine Empfehlung: Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
-
-**Wunschlisten-Ziel:** 10.000 zum Start, mindestens 7.000. Bei 10.000 Wunschlisten sind 1.200 bis 2.500 Verkäufe im ersten Monat und 3.000 bis 6.000 im ersten Jahr realistisch.
-
-**Rechnung:** 5.000 Kopien zu durchschnittlich 14 $ nach Rabatten ergeben 70.000 $ brutto, nach dem Steam-Anteil von 30 Prozent rund 49.000 $ vor Steuern. Die Kosten von 5.000 bis 9.000 $ sind nach etwa 500 bis 950 Kopien gedeckt.
-
-**Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich klar, weil sie den Markt etwa verdoppelt und nur 300 bis 800 € kostet. Die Vollvertonung lohnt sich ab etwa 10.000 Wunschlisten zu Beginn von Stufe 5; darunter Hauptfiguren vertont und der Rest als Brabbel-Laute.
-
-Quellen: [games-stats.com zu Lucy Dreaming](https://games-stats.com/steam/game/lucy-dreaming/), [steam-revenue-calculator.com](https://steam-revenue-calculator.com/app/1532710/lucy-dreaming), [steamdata.ai Point-and-Click](https://steamdata.ai/best/point-and-click), [Game Oracle: Wishlist to Sales 2025](https://www.game-oracle.com/blog/wishlist-to-sales-2025), [Steam Page Analyzer: Indie Game Revenue](https://www.steampageanalyzer.com/blog/indie-game-revenue-data), [Wikipedia: Unforeseen Incidents](https://en.wikipedia.org/wiki/Unforeseen_Incidents).
+Beides steht seit dem 5. Dezember 2026 in [`steam-seite.md`](steam-seite.md): Formularangaben und Store-Text zur KI-Offenlegung, Vergleichstitel, Wunschlisten-Quoten, Preis, Zielgruppe und Rechnung.
 
 ## Brauchst du einen Level-Editor?
 
@@ -266,20 +230,11 @@ Nein. Bei einem 2D-Point-and-Click ist jeder Raum ein Hintergrundbild mit unsich
 
 ## Godot mit KI steuern
 
-Statt eines KI-Editors verbindest du Claude direkt mit Godot. Dafür gibt es MCP-Server: kleine Programme, über die Claude Szenen anlegen, Skripte schreiben, das Spiel starten und Fehlermeldungen lesen kann.
-
-| Werkzeug | Kosten | Kann | Für dich |
-| --- | --- | --- | --- |
-| Claude Code | läuft mit deinem Claude-Abo | Liest und schreibt das ganze Projekt, führt Befehle aus | Die Grundlage: arbeitet direkt in deinem Projektordner |
-| Godot MCP (Coding-Solo) | kostenlos, Open Source | Szenen bearbeiten, Spiel starten, Konsole und Fehler lesen | Reicht für den Anfang |
-| GDAI MCP | 19 $ einmalig | Zusätzlich Screenshots vom Editor und vom laufenden Spiel, Tastatureingaben | Lohnt sich, sobald Claude selbst nachsehen soll, ob ein Raum richtig aussieht |
+Stand 5. Dezember 2026. Claude arbeitet im Repo (Cloud) oder über die globalen MCP-Server auf dem Spiele-PC: `godot-ai` steuert den Editor und das laufende Spiel, `gemini-bild` erzeugt Bilder, dazu `aseprite`, `meshy` und `blender`. Was wo läuft und wie es eingerichtet ist, steht in `entwicklerwerkzeuge.md`.
 
 **Arbeitsteilung pro Raum:**
 
-1. Du erzeugst den Hintergrund mit Retro Diffusion und räumst ihn in Aseprite auf.
-2. Claude legt per MCP den Popochiu-Raum an, importiert Bild und Props, legt Hotspots grob an und schreibt die Skripte für alle Kommentare und Rätsel.
-3. Du ziehst Laufbereich und Hotspot-Umrisse mit der Maus nach. Das geht von Hand in einer Minute schneller und genauer als per KI.
-4. Claude startet das Spiel, liest Fehler aus und behebt sie.
-5. Du spielst den Raum und sagst, was nicht stimmt.
-
-Wichtig: vorher Git mit LFS einrichten und nach jedem fertigen Raum einen Stand sichern. Popochiu-Version und Godot-Version vor Projektbeginn festlegen (System 1) und nicht mitten im Projekt wechseln.
+1. Sebastian erzeugt das Konzeptbild in Gemini (oder Claude über `gemini-bild` nach Freigabe); Claude rechnet es mit `tools/pixelieren.py` um.
+2. Claude trägt Klickflächen, Laufbereich und Figuren ins Layout (`tools/layout/<welt>.yaml`), baut daraus den Popochiu-Raum (`tools/godot_raeume.py`) und schreibt die Rätselregeln im Welt-Skript.
+3. Claude prüft mit den Tests (`tools/godot_tests.py`, Bildschirmtests, Klick-Durchspieltest) und schaut den Raum mit allen Figuren an.
+4. Sebastian spielt den Raum im Browser-Build und sagt, was nicht stimmt.

@@ -48,11 +48,14 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 | [docs/raetsel/](docs/raetsel/) | Rätsel-Abläufe, Lösungen, Fehlversuche, Hinweise; [Abhängigkeitsdiagramme](docs/raetsel/abhaengigkeiten.md) |
 | [docs/skript/](docs/skript/) | Dialog-Skripte für Prolog, Welt 1 bis 4, Zwischenspiele und Finale |
 | [docs/grafik/](docs/grafik/) | Stil, Steckbriefe Max und Pixel, Szenen-, Figuren- und Gegenstands-Prompts je Welt |
+| [docs/grafik/status-alle-shots.md](docs/grafik/status-alle-shots.md) | Gesamtliste aller Shot-IDs mit Stand (im Spiel, offen, zurückgestellt) |
+| [docs/anspielungsregister.md](docs/anspielungsregister.md) | Fundstellen der Anspielungen im Skript mit Prüfbedarf |
 | [docs/04-audio.md](docs/04-audio.md) | Musik, Geräusche, Stimmen mit Prompts |
 | [docs/05-spielsysteme.md](docs/05-spielsysteme.md) | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata |
 | [docs/03-produktion.md](docs/03-produktion.md) | Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt |
 | [docs/entscheidungen.md](docs/entscheidungen.md) | Alle geltenden Entscheidungen mit Begründung |
 | [docs/offene-punkte.md](docs/offene-punkte.md) | Alles, was noch offen ist |
+| [docs/entwicklerwerkzeuge.md](docs/entwicklerwerkzeuge.md) | Entwicklerwerkzeuge, Tests (was läuft wo), MCP-Server am PC |
 | [docs/lessons-learned.md](docs/lessons-learned.md) | Was funktioniert hat, wo es mehrere Runden brauchte, Kosten; vor Grafik, Animation und Einbau lesen |
 | [docs/quellen.md](docs/quellen.md) | Externe Quellen und was daraus übernommen wurde |
 | [docs/uebersetzung/](docs/uebersetzung/) | Englischer Wortlaut je Schlüssel, Menü- und Systemtexte |

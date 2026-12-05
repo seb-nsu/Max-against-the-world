@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | erledigt bis auf R5-W2-33 (d), Hand beim Raumwechsel (an den Klicktest übergeben) |
+| **Status** | erledigt; R5-W2-33 (d) ließ sich im Klick-Durchspieltest am 4.12. nicht mehr nachstellen |
 | **Thread / PR** | PR #54 (Stand 03.12.) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 5 (Entscheidung Sebastian) |

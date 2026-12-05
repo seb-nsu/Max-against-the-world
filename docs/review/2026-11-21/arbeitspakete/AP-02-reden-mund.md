@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52 gemergt); Rest wartet auf den Aseprite-Durchgang: 14 Münder, Feinschliff, Gollo, Stufe 1 mit der Vertonung |
+| **Status** | erledigt (PR #52; Münder für alle 32 Figuren und Gollo im Aseprite-Durchgang, PR #55 und #70); Stufe 1 der Lippensynchronisierung kommt mit der Vertonung |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 |

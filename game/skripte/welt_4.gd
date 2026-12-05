@@ -622,7 +622,13 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		_geister_ziehen(raum)
 	for p in raum.get_props():
 		if props.has(p.script_name):
-			p.visible = p.visible and props[p.script_name]
+			# Auch einblenden, wenn das Rätsel mitten im Raum fällt (Taste Stumm nach der Genre-Tür):
+			# sichtbar, solange das Rätsel es freigibt und Max es noch nicht genommen hat
+			var g: String = p.bauplan().get("gegenstand", "") if p is CQProp else ""
+			var genommen: bool = (
+				not g.is_empty() and Zustand.ist_genommen(Bauplan.gegenstand_script_name(g))
+			)
+			p.visible = props[p.script_name] and not genommen
 
 
 #endregion
@@ -1759,6 +1765,12 @@ func _tanzflaeche() -> bool:
 		return false
 	if not Zustand.ist("W4_ZOMBIES_START"):
 		await _szene(["W4_FRIE_ZOM_0080", "W4_FRIE_MAX_0090"])
+		return true
+	# Optionen, Barrierefreiheit: „Rhythmus-Minispiel überspringen“. Flimmer macht sein Angebot sofort
+	# und Max nimmt an, wie nach zwei Fehlversuchen (Steam: „Playable without Quick Time Events“).
+	if Einstellungen.wert("rhythmus_ueberspringen"):
+		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
+		await _r5_geloest()
 		return true
 	await _sag("W4_FRIE_MAX_0240")
 	# Rhythmus-Minispiel (Regeln: skripte/minispiele/zombie_tanz.gd, Spielfläche:

@@ -218,7 +218,7 @@ Stand 21. November 2026 (Review 20.11., AN-17). Für Welt 3 gibt es hier keine e
 
 ## Welt 4
 
-Stand 26. November 2026: noch nichts gebaut. Welcher Moment im Skript welche Geste, welchen Posenbogen oder welche gemalte Bildfolge bekommt, steht mit Zeilen-ID in `grafik/welt-4.md`, Abschnitt „Bewegung und Posen“. Beim Einbau wie in Welt 3 eine eigene Datei `game/skripte/gesten_welt_4.gd` anlegen; Ruhe-Schleifen für Trödel-Experte, Empfangsdame, Wettkandidat, Siegfried, Wilma und den Fabrikarbeiter.
+Stand 5. Dezember 2026: eingebaut wie in Welt 3, die Zuordnung steht im Code. Zeilen, Ruhe-Schleifen und Warte-Gesten in `game/skripte/gesten_welt_4.gd`, Bild-Pointen und Szenen-Bewegungen in `game/skripte/welt_4.gd`; welcher Moment welchen Posenbogen bekommt, steht mit Zeilen-ID in `grafik/welt-4.md` (Abschnitt „Bewegung und Posen“), der Stand je Shot-ID in `grafik/status-alle-shots.md` (Posenbögen W4-P01 bis P29 und Bewegungen W4-B01 bis B15 seit PR #61).
 
 ## Weltenübergreifend: Max und Pixel
 

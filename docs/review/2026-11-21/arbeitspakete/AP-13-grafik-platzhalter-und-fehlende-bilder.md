@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52; Dorfplatz-Schilder, Kerze und Ring in PR #55); Rest am PC: pc-arbeitsliste.md, Zeilen 17 und 18 |
+| **Status** | erledigt (PR #52, PR #55; Stand 5.12.) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 1 bis 2 (Sebastian liefert Bilder) |

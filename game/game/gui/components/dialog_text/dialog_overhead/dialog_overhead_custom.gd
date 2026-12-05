@@ -19,6 +19,27 @@ func _modify_size(msg: String, target_position: Vector2) -> void:
 		rich_text_label.position.y = minf(
 			OBEN_MIN, maxf(limit_margin, _y_limit - limit_margin - rich_text_label.size.y)
 		)
+	hintergrund_anwenden()
+
+
+## Optionen, Barrierefreiheit: „Hintergrund der Sprechblasen“ legt einen dunklen Kasten hinter den
+## Text (Deckkraft 0 bis 100, 0 = keiner). Steam zählt das zu „Subtitle Options“
+## (docs/steam-seite.md). Der Kasten ragt über den Text hinaus (expand_margin), damit Größe und
+## Umbruch der Blase gleich bleiben.
+const HINTERGRUND_FARBE := Color("181425")
+const HINTERGRUND_RAND := 3.0
+
+
+func hintergrund_anwenden() -> void:
+	var deckkraft := clampf(float(Einstellungen.wert("blasen_hintergrund")) / 100.0, 0.0, 1.0)
+	if deckkraft <= 0.0:
+		rich_text_label.remove_theme_stylebox_override("normal")
+		return
+	var kasten := StyleBoxFlat.new()
+	kasten.bg_color = Color(HINTERGRUND_FARBE, deckkraft)
+	kasten.set_expand_margin_all(HINTERGRUND_RAND)
+	kasten.set_corner_radius_all(2)
+	rich_text_label.add_theme_stylebox_override("normal", kasten)
 
 
 ## Review 21.11., R5-P-08: Ein Klick während eines Zurufs schaltete nur den Text weiter; der Klick

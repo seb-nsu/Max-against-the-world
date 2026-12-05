@@ -1,0 +1,67 @@
+# Lösungsweg Finale (Dachboden bei Nacht, Wohnzimmer, Supermarkt), eine Fernsteuerungs-Zeile je Schritt. Anfang: Endstand von Welt 4 (`welt4_ende`, Max trägt die Goldene Fernbedienung).
+# Lesehilfe: Schritte wie in docs/raetsel/finale.md. Ohne Modell 08/15 (W3_FREUND_0815 aus), Schritt B also mit dem Kochlöffel. Das Ende ist der Abspann (FI_ENDE_GESEHEN), danach geht das Spiel ins Hauptmenü.
+#-- Block 1: Heimkehr (Maschine), Goldene Fernbedienung an Opa übergeben
+stand holen welt4_ende
+warte
+warte
+stand sichern f_00_anfang
+klick inv:goldene_fernbedienung
+klick inv:goldene_fernbedienung
+warte
+ankunft dachboden
+bis Z.ist("FI_UEBERGABE_OFFEN")
+# Opa drängelt, solange Max etwas anderes tut: Klick auf die Luke darf den Raum nicht verlassen (Fund 4)
+klick @bodenluke
+warte
+erwarte Z.wert("FI_UEBERGABE_DRAENGELN", 0) >= 1
+klick inv:goldene_fernbedienung
+warte
+klick @opa
+bis Z.wert("FI_OPA_RUFE", 0) > 0
+#-- Block 2: Schritt 0, Luke ist verriegelt, Hilferuf auf allen vier Kanälen
+klick @bodenluke
+bis Z.ist("FI_LUKE_ERKANNT")
+option "Kanal 3"
+option "Kanal 7"
+option "Kanal 42"
+option "Kanal 999"
+bis Z.ist("FI_HILFERUF")
+stand sichern f_02_hilferuf
+#-- Block 3: Schritt A (Zeldina), Schritt B (Kochlöffel in die Ofentür), Schritt C (Zündkapsel)
+klick @zeldina
+option "die Luke"
+bis Z.ist("FI_R01_A_GELOEST")
+klick inv:kochloeffel
+klick @ofentuer
+bis Z.ist("FI_R01_B_GELOEST")
+klick @ohrensessel
+warte
+klick @ohrensessel
+warte
+portraet pixel
+warte
+klick @ohrensessel
+warte
+portraet max
+warte
+klick inv:energiezelle
+klick inv:goldene_fernbedienung
+bis Z.ist("FI_R01_C_GELOEST")
+stand sichern f_04_nach_C
+#-- Block 4: Schritt D (rote Taste), Auflösung, die vier Dinge abfragen
+klick inv:goldene_fernbedienung
+klick @empfaenger
+option "Rote Taste"
+bis Z.ist("FI_R01_D_GELOEST")
+option "Drachenei"
+option "Pharaonenkorn"
+option "Energiezelle"
+option "Fernbedienung"
+ankunft wohnzimmer
+stand sichern f_06_wohnzimmer
+#-- Block 5: Geburtstag im Wohnzimmer, Abspann
+klick @oma
+ankunft supermarkt
+stand sichern f_08_supermarkt
+klick @automatische_tuer
+bis Z.ist("FI_ENDE_GESEHEN")

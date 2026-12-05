@@ -10,8 +10,14 @@ Maus- und Tastenereignissen spielt. Jeder Klick ist ein Mausereignis an einer Bi
 | `welt-1.txt` | Welt 1 und Zwischenspiel 1 | `prolog_ende` | `welt1_ende` (Nil-Delta) |
 | `welt-2.txt` | Welt 2 und Zwischenspiel 2 | `welt1_ende` | `welt2_ende` (Unterstadt) |
 | `welt-3.txt` | Welt 3 und Zwischenspiel 3 | `welt2_ende` | `welt3_ende` (Dachboden, Zwischenspiel 3 gepackt) |
+| `welt-4.txt` | Welt 4 (alle 13 Rätsel; Tanz-Minispiel über Flimmers Angebot ersetzt) | `welt3_ende` | `welt4_ende` (Empfang, Goldene Fernbedienung im Inventar) |
+| `finale.txt` | Finale: Übergabe, Hilferuf, Schritte 0 bis D (mit Kochlöffel, ohne Modell 08/15), Wohnzimmer, Abspann | `welt4_ende` | Abspann (`FI_ENDE_GESEHEN`), ohne eigenen Endstand |
 | `funde/*.txt` | gezielt nachgestellte Funde (Hand, Waldemar, Kühlung und Stadtstraße) | Kontrollpunkte der Abschnitte | – |
 | `anfang/*.json` | feste Anfangsstände je Abschnitt, auf dem Klickweg erzeugt (WF-19) | | |
+
+## Ankunft und Bedingung abwarten
+
+`ankunft RAUM` wartet, bis das Spiel im Raum ist (höchstens 90 Spielsekunden), und lässt Ankunftsszenen ablaufen. Es ersetzt `warte` nach Raumwechseln mit Überblendung (Welt 4, Finale). `bis AUSDRUCK` wartet, bis der Ausdruck wahr ist, und meldet sonst einen Fehler. Werte lesen mit `Z.wert("NAME", 0)`, Schalter mit `Z.ist("NAME")`. Gegenstände, die aus der Leiste geblättert sind, findet `klick inv:id` selbst.
 
 ## Aufruf
 
