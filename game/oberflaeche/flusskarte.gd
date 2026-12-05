@@ -1,5 +1,6 @@
 extends CQMinispiel
-## Die Flusskarte am Steg (raetsel/welt-2.md, Fähre): das Kartenbild über den ganzen Bildschirm,
+## Die Flusskarte am Steg (raetsel/welt-2.md, Fähre): das Kartenbild über den ganzen Bildschirm
+## (Nil, Mündung ins Mittelmeer, Olympia, Syrakus auf Sizilien; Sebastian 5.12.),
 ## an jedem der drei Stege ein Knopf mit dem Namen. Der Steg, an dem die Fähre gerade liegt, ist
 ## ausgegraut und trägt ein Fähnchen. Unten rechts „Doch nicht“; Esc, Rechtsklick und B am
 ## Controller wirken genauso. Bedient wird mit Maus, Tastatur (Fokus) oder Controller (Knöpfe sind Ziele des
@@ -12,21 +13,21 @@ const KARTE := preload("res://grafik/oberflaeche/flusskarte.png")
 ## Stegmitte im Kartenbild (640×360) je Steg-ID aus welt_2.gd (STEGE)
 const STEG_PUNKT := {
 	"nil_delta": Vector2(167, 118),
-	"faehrsteg_olympia": Vector2(353, 230),
+	"faehrsteg_olympia": Vector2(543, 128),
 	"hafen_syrakus": Vector2(520, 266),
 }
 ## Lage des Knopfs relativ zum Steg (oben links des Knopfs)
 const KNOPF_VERSATZ := {
 	"nil_delta": Vector2(-40, -40),
-	"faehrsteg_olympia": Vector2(-62, 14),
+	"faehrsteg_olympia": Vector2(-60, 12),
 	"hafen_syrakus": Vector2(-20, 18),
 }
 const KNOPF_GROESSE := Vector2(104, 20)
 ## Jahre je Flussabschnitt (Hinweis fürs Altern im Inventar, grafik/welt-2.md: „Jahreszahlen 112
 ## und 25“), Mitte der Beschriftung auf dem Wasser; Werte aus welt_2.gd (JAHRE)
 const ABSCHNITTE := [
-	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(196, 254)},
-	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(428, 246)},
+	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(330, 150)},
+	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(616, 236)},
 ]
 
 ## Gewählter Index in der Liste der Ziele, -1 = doch nicht
