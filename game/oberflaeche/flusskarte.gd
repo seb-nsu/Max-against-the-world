@@ -22,6 +22,12 @@ const KNOPF_VERSATZ := {
 	"hafen_syrakus": Vector2(-20, 18),
 }
 const KNOPF_GROESSE := Vector2(104, 20)
+## Jahre je Flussabschnitt (Hinweis fürs Altern im Inventar, grafik/welt-2.md: „Jahreszahlen 112
+## und 25“), Mitte der Beschriftung auf dem Wasser; Werte aus welt_2.gd (JAHRE)
+const ABSCHNITTE := [
+	{von = "nil_delta", nach = "faehrsteg_olympia", pos = Vector2(196, 254)},
+	{von = "faehrsteg_olympia", nach = "hafen_syrakus", pos = Vector2(428, 246)},
+]
 
 ## Gewählter Index in der Liste der Ziele, -1 = doch nicht
 signal gewaehlt(index: int)
@@ -35,7 +41,7 @@ var _marke: Control
 
 ## Karte aufbauen. stege: alle Stege in Reihenfolge, hier: der aktuelle. Die Ziele sind die Stege
 ## ohne hier, in derselben Reihenfolge wie in welt_2.gd.
-func zeigen(stege: Array, hier: String) -> void:
+func zeigen(stege: Array, hier: String, jahre := {}) -> void:
 	_hier = hier
 	var bild := TextureRect.new()
 	bild.texture = KARTE
@@ -52,6 +58,17 @@ func zeigen(stege: Array, hier: String) -> void:
 	var hilfe := STIL.label(tr("UI_W2_FLUSSKARTE_HILFE"), 7, STIL.GRAU)
 	hilfe.position = Vector2(6, 13)
 	kopf.add_child(hilfe)
+	# Jahre je Abschnitt auf dem Fluss
+	for a in ABSCHNITTE:
+		if not (jahre.has(a.von) and jahre.has(a.nach)):
+			continue
+		var j := absi(int(jahre[a.nach]) - int(jahre[a.von]))
+		var l := STIL.label(tr("UI_W2_FLUSSKARTE_JAHRE") % j, 8, Color.WHITE)
+		l.add_theme_color_override("font_outline_color", STIL.DUNKEL)
+		l.add_theme_constant_override("outline_size", 3)
+		add_child(l)
+		l.reset_size()
+		l.position = (a.pos - l.size / 2.0).round()
 	# Fähnchen und Rahmen um den Steg, an dem die Fähre liegt
 	_marke = Control.new()
 	_marke.mouse_filter = Control.MOUSE_FILTER_IGNORE

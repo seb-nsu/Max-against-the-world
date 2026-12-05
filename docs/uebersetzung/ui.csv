@@ -618,6 +618,7 @@ UI_W2_DOCH_NICHT,Doch nicht,Never mind
 UI_W2_FLUSSKARTE_TITEL,Flusskarte,River map
 UI_W2_FLUSSKARTE_HILFE,Wohin soll die Fähre fahren?,Where should the ferry go?
 UI_W2_FLUSSKARTE_HIER,Hier liegt die Fähre,The ferry is here
+UI_W2_FLUSSKARTE_JAHRE,%d Jahre,%d years
 UI_W2_KACHEL_MANN,Mann,Man
 UI_W2_KACHEL_KATZE,Katze,Cat
 UI_W2_KACHEL_PHARAO,Pharao,Pharaoh

@@ -656,7 +656,7 @@ func flusskarte() -> void:
 	else:
 		# Die Karte als Bildschirm mit drei Stegen (P15, oberflaeche/flusskarte.gd)
 		var karte := Spiel.minispiel_oeffnen(FLUSSKARTE)
-		karte.zeigen(STEGE, hier)
+		karte.zeigen(STEGE, hier, JAHRE)
 		wahl = await karte.wahl()
 		Spiel.minispiel_schliessen()
 		if wahl < 0:
