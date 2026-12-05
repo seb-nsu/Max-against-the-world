@@ -50,7 +50,6 @@ Nachtrag Welt-4-Posenbögen (PR #61, 4.12. abends): Die Posenbögen W4-P01 bis P
 | S9 | Store-Text zur KI-Offenlegung freigeben (Entwurf vom 5. Dezember 2026) und vor dem Einreichen gegen den Stand prüfen: S16 Hauptfiguren nachgezeichnet, P4 Stimmen oder Brabbel, Muttersprachler, Retro Diffusion in ausgelieferten Bildern | Sebastian liest den Entwurf, Claude passt ihn vor dem Einreichen an | `steam-seite.md` (KI-Offenlegung) |
 | S12 | Abspann mit Toadi vor dem Trailer-Schnitt prüfen; Trailer, Kapselbilder und erste Screenshots ohne Toadi und Zeldina | Sebastian beim Trailer-Schnitt | `03-produktion.md` (Parodien), `01-konzept.md` (Rechtscheck) |
 | P6 | Errungenschaften in Steamworks: 13 Symbole 256×256 (Gemini, Freigabe nötig), GodotSteam einbinden, Demo-App und Errungenschaften klären, Steam Cloud auf `user://` | Claude, vor der Steam-Seite; Symbole im Grafik-Thread | `steam-seite.md` (Errungenschaften in Steamworks) |
-| P16 | Zwei Barrierefreiheits-Felder fehlen knapp: „Subtitle Options“ (Hintergrund mit Deckkraft und eigene Größe für Blasen) und „Playable without Quick Time Events“ (Schalter zum Überspringen des Zombie-Tanzes). Beides braucht neue Zeilen in `ui.csv` | Sebastian entscheidet, ob es kommt; dann Claude | `05-spielsysteme.md` (Optionen), `steam-seite.md` (Barrierefreiheit) |
 | P17 | Tag „Parody“ nach Anwaltsstunde und Anspielungsregister neu entscheiden | Sebastian nach P1 und CT-2 | `steam-seite.md` (Tags) |
 
 ## Grafik, Audio und UI erzeugen und testen

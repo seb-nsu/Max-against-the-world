@@ -483,6 +483,28 @@ func _tanz_im_spiel() -> void:
 	await _warte_bis(func(): return S.in_szene == 0, 5.0)
 	Z.setze("W4_ZOMBIES_START")
 
+	# Optionen, Barrierefreiheit: „Rhythmus-Minispiel überspringen“ (docs/steam-seite.md)
+	var vorher: Dictionary = Z.speichern()
+	var einst = root.get_node("Einstellungen")
+	einst.setze("rhythmus_ueberspringen", true)
+	S.protokoll.clear()
+	S.regel("benutzen", "zombies")
+	await _warte_bis(func(): return Z.geloest("R5") and S.in_szene == 0, 10.0)
+	_pruefe(
+		(
+			Z.geloest("R5")
+			and _gesagt("W4_FRIE_FLI_0300")
+			and _gesagt("W4_FRIE_MAX_0310")
+			and _gesagt("W4_FRIE_FLI_0330")
+			and not _gesagt("W4_FRIE_MAX_0240")
+			and not is_instance_valid(S.minispiel)
+		),
+		"Tanz übersprungen: Flimmer schaltet die Zombies ab, R5 gelöst, keine Spielfläche"
+	)
+	einst.setze("rhythmus_ueberspringen", false)
+	Z.laden(vorher)
+	S.protokoll.clear()
+
 	# Runde 1: gar nicht getanzt, die Runde läuft ab
 	S.regel("benutzen", "zombies")
 	_pruefe(await _warte_auf_runde(), "Tanz: Spielfläche offen, die Runde läuft")

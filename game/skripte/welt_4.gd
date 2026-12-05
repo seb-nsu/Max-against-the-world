@@ -1760,6 +1760,12 @@ func _tanzflaeche() -> bool:
 	if not Zustand.ist("W4_ZOMBIES_START"):
 		await _szene(["W4_FRIE_ZOM_0080", "W4_FRIE_MAX_0090"])
 		return true
+	# Optionen, Barrierefreiheit: „Rhythmus-Minispiel überspringen“. Flimmer macht sein Angebot sofort
+	# und Max nimmt an, wie nach zwei Fehlversuchen (Steam: „Playable without Quick Time Events“).
+	if Einstellungen.wert("rhythmus_ueberspringen"):
+		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
+		await _r5_geloest()
+		return true
 	await _sag("W4_FRIE_MAX_0240")
 	# Rhythmus-Minispiel (Regeln: skripte/minispiele/zombie_tanz.gd, Spielfläche:
 	# oberflaeche/minispiel_tanz.gd): Max tritt zwischen den Schlägen auf.

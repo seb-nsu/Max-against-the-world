@@ -140,14 +140,14 @@ Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlag
 | Camera Comfort | ja | Bildschirmwackeln aus; die Kamera folgt sonst ruhig |
 | Mouse Only Option | ja | alles mit der Maus |
 | Playable at Your Own Pace | ja | keine Zeitgrenzen bei Rätseln und Gesprächen, Text weiter per Klick; der Zombie-Tanz verlangt Rhythmus, lässt sich nach zwei Fehlversuchen überspringen |
-| Subtitle Options | noch nicht | Steam erwartet Sprecher-Kennung, gute Lesbarkeit, Hintergrund mit einstellbarer Deckkraft und eigene Größe für Untertitel. Sprecher und Schrift passen, Hintergrund-Regler und eigene Größe fehlen. Klein nachzubauen |
-| Playable without Quick Time Events | noch nicht | Der Zombie-Tanz ist erst nach zwei Fehlversuchen überspringbar. Ein Schalter „Rhythmus-Minispiel überspringen“ in den Optionen würde reichen |
+| Subtitle Options | ja | Sprecher an Farbe oder Namen (Farbenblind-Hilfe), Nunito als gut lesbare Schrift, dunkler Hintergrund mit einstellbarer Deckkraft (Optionen, Barrierefreiheit, seit 5. Dezember 2026). Eine eigene Größe nur für Blasen gibt es nicht; „Große Schrift“ wirkt auf allen Text |
+| Playable without Quick Time Events | ja | Schalter „Rhythmus-Minispiel überspringen“ (seit 5. Dezember 2026): Der Zombie-Tanz gilt sofort als geschafft, sonst nach zwei Fehlversuchen. Hebel und Rede-Ringen haben keinen Zeitdruck |
 | Keyboard Only Option | nein | Der Zeiger geht mit Maus oder Gamepad, nicht mit Tasten |
 | Stereo Sound | prüfen | erst, wenn Ton da ist und Geräusche nach Lage im Raum klingen |
 | Captions | nein | Geräusche haben keine Untertitel, nur Lieder |
 | Adjustable Difficulty, Narrated Game Menus, Surround Sound, Contrast Controls, Playable without Vision, Touch Only, Chat-Felder | nein | trifft nicht zu |
 
-Gegenüber der Liste vom 11. November fallen „Tastenbelegung anpassbar“ und „volle Controller-Unterstützung“ als Barrierefreiheits-Tag weg: Steam führt beides nicht in diesen Feldern. Controller-Unterstützung steht unter Funktionen.
+Damit sind 9 Felder angekreuzt. Gegenüber der Liste vom 11. November fallen „Tastenbelegung anpassbar“ und „volle Controller-Unterstützung“ als Barrierefreiheits-Tag weg: Steam führt beides nicht in diesen Feldern. Controller-Unterstützung steht unter Funktionen.
 
 ## Errungenschaften in Steamworks
 
