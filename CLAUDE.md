@@ -20,6 +20,8 @@ Couch Quest ist ein Godot-4-Point-and-Click-Adventure (Popochiu, Pixel-Art 640×
 - Kosten vorher mit realem Stückpreis nennen, bei 70 % der Grenze melden. Freigaben für die PC-Sitzung als wörtlichen Satz erbitten.
 - Erzeugte Dateien (`docs/grafik/fertige-prompts/`, `game/daten/`) nie von Hand bearbeiten, sondern neu erzeugen.
 - Vor jedem Commit `python3 tools/alles_pruefen.py` (dieselben Prüfungen wie die CI; mit `--erzeugen` werden erzeugte Dateien vorher neu geschrieben). Screenshot-Referenzen nur unter Linux aufnehmen. Vor dem Push pullen. PRs mit großen Quellbögen per Squash mergen.
+- Ablage (seit 5. Dezember 2026): Vorschauen im Projektordner nur in einem Unterordner je Aufgabe, nie lose; Git-Bundles nach dem Einspielen löschen. Auf dem PC Hilfsskripte, Logs und Proben nie lose nach `Spiele-Basis\projekte` oder in den Repo-Wurzelordner; Gemini-Ausgaben aus `eingang\gemini` nach `assets\max\generiert\gemini\welt-N` einsortieren. `Spiele-Basis\werkzeuge` und Werkzeugtests sind allgemein, nicht Max: nicht anfassen. Am Ende jedes Threads die eigenen Reste aufräumen.
+- Tests: `python3 tools/godot_tests.py` (Godot, wie die CI) und `tools/klick_durchspiel.py`; Übersicht in `docs/entwicklerwerkzeuge.md`.
 - Im lokalen Klon `E:\Claude\Spiele-Basis\projekte\max-against-the-world` nichts verwerfen oder zurücksetzen, ohne vorher `git status` anzusehen.
 
 ## Ablage auf dem Spiele-PC (seit 4. Dezember 2026)
