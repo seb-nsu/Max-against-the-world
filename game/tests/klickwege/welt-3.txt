@@ -327,11 +327,19 @@ option zs3_0460
 warte
 klick @drehknopf
 warte
-# Reisetasche: Sonnenbrille und Omas Kekse in die Wahlfächer (Lage der Kacheln bei 7 Gegenständen)
-klick 340 165
+# Reisetasche: Sonnenbrille und Omas Kekse in die Wahlfächer. Erst die beiden vorbelegten Fächer (Ziegenfell, Socke)
+# leeren, dann die Kacheln 13 (Kekse) und 16 (Sonnenbrille) der Auslage anklicken. Die Lage hängt von der Zahl der
+# Gegenstände in der Fundkiste ab; `erwarte` fängt eine Verschiebung ab. Ohne Sonnenbrille bliebe Welt 4, Rätsel 8
+# ohne den Notizbuch-Weg (das Notizbuch lässt sich nicht auf Figuren ziehen) eine Sackgasse.
+klick 298 85
 warte
-klick 168 165
+klick 298 85
 warte
+klick 506 221
+warte
+klick 338 221
+warte
+erwarte S.get_child(S.get_child_count() - 1).tasche.wahl == ["Sonnenbrille", "OmasKekse"]
 knopf "Fertig gepackt"
 warte
 stand sichern w3_35_zs3_gepackt

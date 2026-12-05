@@ -612,6 +612,27 @@ func _befehl(zeile: String) -> String:
 				await _ruhe(120.0, true)
 			else:
 				await _ruhe()
+		"ankunft":
+			# ankunft RAUM: wartet höchstens 90 Spielsekunden, bis der Raum betreten ist (Sendersprung, Fahrt),
+			# und danach wie `warte`, bis das Spiel wieder auf den Spieler wartet; sonst FEHLER
+			var t_an := _t
+			while _raum_id() != rest and _t - t_an < 90.0:
+				await _ruhe(10.0, false, true)
+			if _raum_id() != rest:
+				return "FEHLER Raum %s nicht erreicht (Spiel ist in %s)" % [rest, _raum_id()]
+			await _spiel_warten(3.0)  # Szenen beim ersten Betreten laufen erst kurz nach dem Betreten an
+			await _ruhe()
+		"bis":
+			# bis AUSDRUCK: spielt (Text wird weitergeklickt), bis der Wert wahr ist (höchstens 120 Spielsekunden);
+			# für Szenen, die nach dem Betreten eines Raums von selbst anlaufen und einen Schalter setzen
+			var t_bis := _t
+			var w_bis := _lies(rest)
+			while w_bis != "= true" and not w_bis.begins_with("FEHLER") and _t - t_bis < 120.0:
+				await _ruhe(5.0, false, true)
+				w_bis = _lies(rest)
+			if w_bis != "= true":
+				return "FEHLER Bedingung nicht erfüllt: %s %s" % [rest, w_bis]
+			await _ruhe()
 		"weiter":
 			# ein einzelner Klick zum Weiterschalten von Text (Textmodus nie)
 			await _klick(MOUSE_BUTTON_LEFT)
@@ -697,6 +718,8 @@ const HILFE := """Befehle (Koordinaten immer im Spielbild 640×360):
   taste esc|tab|leer|enter|f5|f9|hoch|…            Taste drücken; taste halten shift / taste los shift
   drueck X Y | los X Y | rad X Y hoch|runter [n]   Maustaste halten/loslassen, Mausrad
   warte | warte SEK | weiter                       auf Eingabebereitschaft warten | Spielsekunden abwarten | ein Textklick
+  bis AUSDRUCK                                     spielen, bis der Wert wahr ist (Szenen, die beim Betreten anlaufen), dann wie warte
+  ankunft RAUM                                     warten, bis der Raum betreten ist (nach Sendersprung oder Fahrt), dann wie warte
   textmodus klick|lesen|nie   tempo N              Text sofort weiterklicken | nach Lesezeit | gar nicht; Spieltempo
   marke | zeit                                     Stoppuhr in Spielsekunden
   foto NAME [voll] [x y w h]                       Bildschirmfoto nach ORDNER/fotos/NAME.png (640×360, voll = Fenstergröße, Ausschnitt in Spielpixeln)
@@ -1044,10 +1067,15 @@ func _objekt_ziel(kennung: String, suchen: bool) -> Dictionary:
 	return {"fehler": info + "Objekt %s gewinnt beim zweiten Anfahren an keiner Trefferstelle mehr (%s): Ergebnis hängt von der Mausrichtung ab." % [kennung, ", ".join(wechsel)]}
 
 
-func _inventar_knoten() -> Array:
+## Gegenstände der Leiste; mit `auch_verdeckte` auch die, die gerade aus dem sichtbaren Teil herausgeblättert sind
+func _inventar_knoten(auch_verdeckte := false) -> Array:
 	var aus := []
 	for k in root.find_children("*", "Control", true, false):
-		if k is PopochiuInventoryItem and k.is_visible_in_tree():
+		if not k is PopochiuInventoryItem:
+			continue
+		if k.is_visible_in_tree() or (
+			auch_verdeckte and k.get_parent() != null and k.get_parent().is_visible_in_tree()
+		):
 			aus.append(k)
 	return aus
 
@@ -1064,7 +1092,7 @@ func _leiste_oeffnen() -> void:
 func _inventar_ziel(kennung: String) -> Dictionary:
 	await _leiste_oeffnen()
 	var k := kennung.to_lower()
-	for n in _inventar_knoten():
+	for n in _inventar_knoten(true):
 		if _gegenstand_id(n).to_lower() == k or str(n.script_name).to_lower() == k or str(n.script_name).to_snake_case() == k:
 			# Leiste blättert (AP-16): mit echten Klicks auf die Pfeile, bis der Gegenstand zu sehen ist
 			var info := ""
@@ -1373,7 +1401,7 @@ func _bewegung_merken() -> void:
 
 ## Wartet, bis das Spiel wieder auf den Spieler wartet (frei, Menü, Überlagerung) oder hängt.
 ## Textzeilen werden je nach Textmodus weitergeklickt (klick: sofort, lesen: nach Lesezeit).
-func _ruhe(max_s := 180.0, ohne_textklick := false) -> void:
+func _ruhe(max_s := 180.0, ohne_textklick := false, leise := false) -> void:
 	var t0 := _t
 	_fortschritt_t = _t
 	var art_vorher := ""
@@ -1413,6 +1441,8 @@ func _ruhe(max_s := 180.0, ohne_textklick := false) -> void:
 			if _t - stabil_seit >= 0.35 and bilder_stabil >= 8:
 				return
 		if _t - t0 > max_s:
+			if leise:
+				return
 			_ereignis("ZEITÜBERSCHREITUNG nach %.0f Spielsekunden: %s" % [max_s, _lage_diagnose()])
 			return
 		if art == "beschaeftigt" and _t - _fortschritt_t > 20.0:
