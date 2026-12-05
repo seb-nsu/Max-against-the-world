@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Teil 1 und 2 in PR #52; Werbeblock und Pixel niest in PR #55); Rest: Hinknien und Fressen über AP-06/07 (PC) |
+| **Status** | erledigt (PR #52, PR #55; Stand 5.12.) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 3 |
