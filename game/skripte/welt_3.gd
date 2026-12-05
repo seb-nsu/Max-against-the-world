@@ -427,7 +427,11 @@ func _aufwachen() -> void:
 		C.Max.modulate.a = 0.0
 	await Spiel.raum_wechseln_und_warten(Bauplan.raum_script_name("widerstandsbasis"))
 	if _aus_der_kapsel:
+		# Als Szene: Sonst ließ das Spiel mitten im Aussteigen speichern, und nach dem Laden stand Max
+		# an der Liegestelle in der Kapsel statt davor (Klick-Durchspieltest AP-24, Ladeprobe w3_25)
+		Spiel.in_szene += 1
 		await _kapsel_aussteigen()
+		Spiel.in_szene -= 1
 
 
 ## Klingelnder Radiowecker oder Omas Eieruhr: zurück in die Realität. Die Werte W3_LETZTE_ZELLE und

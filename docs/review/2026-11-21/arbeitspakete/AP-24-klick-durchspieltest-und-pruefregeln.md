@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (PR #52, #54); Rest im Thread „Klick-Durchspieltest aufbauen“ nach Prio 1 |
-| **Thread / PR** | PR #52, PR #54 (Stand 03.12.) |
+| **Status** | Klick-Durchspieltest steht (Teil 3, 05.12.); offen: WF-03/04 in den Regeltests, WF-08, WF-18, Lauf in der CI |
+| **Thread / PR** | PR #52, PR #54, Teil 3 im Thread „Klick-Durchspieltest aufbauen“ (Zweig `claude/project-thread-b11r87`) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |
 | **Aufwand** | groß (2 bis 4 Tage) |
@@ -53,6 +53,41 @@ Die Tests sind grün, weil kein Test spielt: Zeiger, Hingehen, Menüs, Wartezeit
 - **WF-10, Teil:** Die Inventarleiste liest die Zeigerlage aus dem Ereignis; `bildschirmfoto.gd` bewegt den echten
   Mauszeiger nicht mehr. Die Stellen in Popochius Raum und im Boden-Hotspot bleiben (Addon nicht ändern).
 - **WF-09 (eigentlich AP-25):** `CQ_FENSTER=aus` hält das Fenster außerhalb des Bildschirms (`Einstellungen`).
+
+## Umsetzung Teil 3 (04./05.12., Thread „Klick-Durchspieltest aufbauen“)
+
+- **WF-02 erledigt:** `tools/klick_durchspiel.py` spielt Prolog bis Welt 3 ohne Testmodus mit echten Maus- und
+  Tastenereignissen (Stufe 3), je Abschnitt in einem eigenen Godot-Prozess, der mit dem Laden des vorigen Endstands
+  beginnt (Probe 1). Mit `--proben` wird an jedem Kontrollpunkt der vorige Stand in laufender Sitzung geladen, mit
+  seinem Abbild verglichen und der Weg wiederholt (Probe 2). Engine: `game/tests/werkzeuge/fernsteuerung.gd`
+  (Stapelbetrieb, `erwarte`, Steuerungshilfe, Blättern der Leiste), Wege und Anleitung in `game/tests/klickwege/`.
+  Läuft ohne Bildschirm; Laufzeiten bei Tempo 4: Prolog gut 1, Welt 1 etwa 7, Welt 2 etwa 9, Welt 3 etwa 5 Minuten;
+  die ganze Kette mit Ladeproben bestand am 05.12. in 44 Minuten (Cloud).
+- **WF-19 erledigt:** feste Anfangsstände `game/tests/klickwege/anfang/*.json`, auf dem Klickweg erzeugt
+  (`--anfang-sichern`).
+- **W3-13 erledigt:** Welt 1 und Welt 2 laufen über den echten Klick- und Gesprächsweg.
+- **Spielfehler, die der Klickweg fand (behoben):** Opa schwebte beim ersten Dachboden-Besuch an der Wand (Platz
+  der Stimme aus dem Off, `spiel.gd`); ein Speichern mitten in `abgeben()` ließ Max in Welt 3 festsitzen; die
+  Inventarleiste blätterte nie und schob Gegenstände unter die Hilfe-Pfote (`simple_click_bar_custom.gd`, sperrte
+  Welt 2); der Hotspot „Mond“ der Stadtstraße fehlte (Bau nach AP-07 nicht gelaufen).
+- **Ladefehler, die die Ladeprobe in laufender Sitzung fand (behoben):** Pixel stand nach dem Laden neben Max'
+  alter Lage statt an seinem Platz (`cq_raum.gd`); ein Begleiter, der beim Laden lief, lief im geladenen Raum
+  weiter (`spielstand.gd`, `Spielstand.laedt`); Hermes stand nach R7 im Stadion, bis Max den Raum verließ, und
+  fehlte erst nach dem Laden (`welt_2.gd`, er joggt jetzt gleich hinaus); das Aussteigen aus der Kapsel in der
+  Widerstandsbasis war keine Szene, ein Speichern dabei ließ Max nach dem Laden in der Kapsel stehen (`welt_3.gd`);
+  auf dem Dachboden im Zwischenspiel stellte das Betreten durch Laden Max vor den Fernseher statt an seinen Platz.
+- **Bekannt, kein Abbruch:** Welt-1-Begleiter, die beim Speichern noch nicht bei Max standen (Zeldina direkt nach
+  R9), springen nach dem Laden an ihren Platz neben Max. Die Ladeprobe meldet das als Hinweis.
+- **Übergebene Funde:** R5-W1-44 (Waldemar nach dem Laden) und R5-W2-18 / R5-W2-33 (d) (Gegenstand in der Hand)
+  sind nicht mehr nachzustellen; die Nachstellungen bleiben als Tests (`funde/r5-w1-44.txt`, `funde/hand.txt`).
+  W3-5 (Pixel in der Kühlung) geprüft, in Ordnung. W3-6: Die Sonne ist bei Kamera ganz rechts nur an 5 von 36
+  Stellen anklickbar, sonst liegt Max' Porträt darüber (gehört zu AP-17). W3-4: Das Zeigerraster kommt jetzt über
+  das Wohnzimmer hinaus, der volle Welt-3-Lauf ist in der Cloud aber zu langsam (Lauf auf dem PC).
+- **Neue Funde (offen, Umweg im Klickweg):** Code-Sicht Büro 50: der Wortknopf „Kopie“ nimmt Klicks in seiner
+  Mitte nicht an (`welt-3.txt`, Zeile 194). Der zweite gemeldete Fund (erster Klick auf den Ausgang der Basis
+  nach R11 verschluckt) ging auf das Speichern beim Aussteigen aus der Kapsel zurück und ist mit ihm behoben.
+- Offen: Lauf in der CI (keine Actions-Minuten; der Test läuft lokal oder auf dem PC), Gespräche in den Regeltests
+  Welt 1/2 (WF-03, WF-04; der Klickweg deckt sie jetzt ab), WF-08, WF-18.
 
 ## Zulieferungen
 

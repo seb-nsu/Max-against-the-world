@@ -477,6 +477,8 @@ stand sichern w2_finaltag_ende
 #-- Block 13: Paraden-Plan (R11a), Essigkrug auf Ramses (R11b)
 klick inv:paraden_plan
 warte
+klick @zeremonienmeister
+warte
 option "Hermes"
 warte
 option "Brennspiegel"
@@ -489,3 +491,65 @@ klick inv:essigkrug
 warte
 klick @ramses
 warte
+#-- Block 14: Zwischenspiel 2 (Dachboden): Sack an Opa, Rest-Gespräch, Reisetasche (Olivenöl, Sandale), Drehknopf
+klick inv:goldener_sack
+klick @opa
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+klick @drehknopf
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+klick 450 165
+warte
+warte
+klick 226 221
+warte
+warte
+knopf "Fertig gepackt"
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+klick @drehknopf
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+warte
+stand sichern welt2_ende

@@ -298,10 +298,8 @@ warte
 warte
 stand sichern w3_34_zs3_dachboden_frei
 #-- Block 13: Zwischenspiel 3. Nach dem Abschied geht Max auf die echte Straße; die Telefonzelle dort bringt ihn in den Dachboden
-# FUND: Basis nach R11 (Schlussszene): Der erste Klick auf den Ausgang „Unterstadt, Straße“ startet nur die Schluss-Szene und verschluckt den Gang; Max bleibt in der Basis (Verlauf Zeile 303). Nachstellen: stand holen w3_34_zs3_dachboden_frei ist schon geladen (Schluss läuft dabei ab), also nach dem Kontrollpunkt klick @ausgang_unterstadt_strasse zweimal. Umweg: zweiter Klick.
+# FUND (behoben 05.12.): Der erste Klick auf den Ausgang startete die Schluss-Szene. Ursache: Das Aussteigen aus der Kapsel war keine Szene, der Kontrollpunkt wurde mittendrin gesichert. Jetzt reicht ein Klick.
 warte
-warte
-klick @ausgang_unterstadt_strasse
 warte
 klick @ausgang_unterstadt_strasse
 warte

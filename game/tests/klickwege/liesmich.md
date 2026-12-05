@@ -9,7 +9,7 @@ Maus- und Tastenereignissen spielt. Jeder Klick ist ein Mausereignis an einer Bi
 | `prolog.txt` | erster Programmstart, „Neues Spiel“, Prolog | – | `prolog_ende` (Dorfplatz) |
 | `welt-1.txt` | Welt 1 und Zwischenspiel 1 | `prolog_ende` | `welt1_ende` (Nil-Delta) |
 | `welt-2.txt` | Welt 2 und Zwischenspiel 2 | `welt1_ende` | `welt2_ende` (Unterstadt) |
-| `welt-3.txt` | Welt 3 und Zwischenspiel 3 | `welt2_ende` | `welt3_ende` |
+| `welt-3.txt` | Welt 3 und Zwischenspiel 3 | `welt2_ende` | `welt3_ende` (Dachboden, Zwischenspiel 3 gepackt) |
 | `funde/*.txt` | gezielt nachgestellte Funde (Hand, Waldemar, Kühlung und Stadtstraße) | Kontrollpunkte der Abschnitte | – |
 | `anfang/*.json` | feste Anfangsstände je Abschnitt, auf dem Klickweg erzeugt (WF-19) | | |
 
@@ -27,7 +27,9 @@ xvfb-run -a python3 tools/klick_durchspiel.py funde/w3-kuehlung-stadtstrasse --b
 Unter Linux läuft es ohne Bildschirm (`--headless`, Fotos werden übersprungen), unter Windows mit Fenster
 außerhalb des Bildschirms. Godot über `GODOT_BIN` oder den PATH. Ergebnis im Ordner `<temp>/cq-klicktest/`:
 je Abschnitt `verlauf.txt` (jede Antwort des Spiels) und `godot.log`. Laufzeiten in der Cloud bei Tempo 4
-(04.12.2026): Prolog gut 1 Minute, mit Proben gut 2; Welt 1 etwa 7, Welt 3 etwa 6 Minuten.
+(05.12.2026): Prolog gut 1 Minute, Welt 1 etwa 7, Welt 2 etwa 9, Welt 3 etwa 5; mit `--proben` 2, 14, 16 und
+12 Minuten, die ganze Kette mit Proben 44 Minuten. Begleiter, die nach dem Laden an ihren Platz neben Max springen,
+meldet die Probe als `HINWEIS` (bekannt: Zeldina nach R9, `docs/offene-punkte.md` W3-17).
 
 ## Was geprüft wird
 

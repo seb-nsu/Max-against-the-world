@@ -205,7 +205,9 @@ func _on_room_entered() -> void:
 		Spiel.hinstellen(C.player, get_marker_position("Von" + Spiel.herkunft_raum))
 	elif erster_besuch and has_marker("Start"):
 		Spiel.hinstellen(C.player, get_marker_position("Start"))
-	partner_aufstellen(true)
+	# Beim Laden steht der Begleiter schon an seinem gespeicherten Platz; neben Max' alte Lage gestellt,
+	# stand Pixel nach dem Laden woanders als beim Speichern (Klick-Durchspieltest AP-24, Ladeprobe Welt 1).
+	partner_aufstellen(E.loaded_game.is_empty())
 	_zustand_anwenden()
 	tiefe_anwenden()
 	blicke_anpassen()
@@ -234,6 +236,7 @@ func _on_room_transition_finished() -> void:
 
 
 func _on_restore_from_savegame() -> void:
+	Spielstand.laedt = false
 	Spiel.herkunft_raum = ""
 	Telemetrie.raum_betreten(raum_id())
 	Klang.raum_musik(raum_id())
@@ -386,7 +389,8 @@ func _partner_folgen(delta: float) -> void:
 	if _folgen_takt > 0.0:
 		return
 	_folgen_takt = 0.35
-	if Spiel.testmodus or Spiel.in_szene > 0 or not is_instance_valid(C.player) or not E.in_room:
+	if Spiel.testmodus or Spiel.in_szene > 0 or not is_instance_valid(C.player) or not E.in_room \
+			or Spielstand.laedt:
 		return
 	if is_instance_valid(D.current_dialog) or not Bauplan.figur_spielbar(Zustand.abschnitt, "pixel"):
 		return

@@ -17,6 +17,8 @@ Grundlage ist der [Bericht](../bericht.md) (gemergt mit PR #50, Commit `c741a512
 
 ## Reihenfolge
 
+**Stand 5.12.:** Der Klick-Durchspieltest (AP-24, Teil 3) steht: Prolog bis Welt 3 mit echten Klicks und Ladeproben an jedem Kontrollpunkt, 44 Minuten; er fand und behob neun Spielfehler (vier beim Durchspielen, fünf beim Laden). Die drei übergebenen Funde sind nicht mehr nachzustellen.
+
 **Stand 4.12.:** PR #55 (Prio-1-Zweig) ist offen und noch nicht gemergt. Aus dem Review bleiben offen: die PC-Reste von AP-02 und AP-06 bis AP-14 (`pc-arbeitsliste.md`), der Klick-Durchspieltest (AP-24, eigener Thread nach dem Merge; den Anstoß gibt der Posenbögen-Thread als letzten Schritt, Übergabe-Notizen in `docs/offene-punkte.md`) mit den drei übergebenen Funden R5-W1-44, R5-W2-18 und R5-W2-33 (d), und bei Sebastian AP-00 (Sicherung), AP-25 (Zweige löschen) und W3-14 (Kontostand AI Studio). Die Aussage vom 3.12. nachmittags („Aus dem Review bleibt sonst nichts offen“) galt nur für Code und Texte.
 
 **Stand 3.12. nachmittags:** PR #54 und PR #57 (AP-15 bis AP-25 mit allen Entscheidungen 1 bis 191) sind gemergt, PR #58 (Reste der Welt-3-Liste vom 20.11., Entscheidungen 192 bis 194: lange Zeilen geteilt, Licht je Raum) folgt. Offene Grafik-, Posen- und Meshy-Arbeiten liegen im Prio-1-Thread, alles, was sich nur beim Durchspielen prüfen lässt, im Klick-Durchspieltest. Aus dem Review bleibt sonst nichts offen.
@@ -81,7 +83,7 @@ Laut `docs/lessons-learned.md` (Abschnitt 3) laufen höchstens drei Threads glei
 | [AP-21](AP-21-texte-prolog-und-welt-1.md) | Textrunde Prolog bis Welt 1 (KI-Klang, Englisch) | 6 | 49 | 0 | 0 € | erledigt (03.12.) |
 | [AP-22](AP-22-texte-welt-2-und-3.md) | Textrunde Welt 2 und 3 (KI-Klang, Englisch) | 6 | 45 | 0 | 0 € | erledigt (03.12.) |
 | [AP-23](AP-23-welt-4-skript-und-raetsel.md) | Welt 4: Rätsel, Handlung und Texte vor dem Bau | 4 (Entscheidungen früh, weil der Welt-4-Bau läuft) | 34 | **1** | 0 € | erledigt (03.12.) |
-| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | Teil erledigt (PR #52, #54); Rest im Thread „Klick-Durchspieltest aufbauen“ nach Prio 1 |
+| [AP-24](AP-24-klick-durchspieltest-und-pruefregeln.md) | Klick-Durchspieltest und Prüfregeln für alle Welten | 4 bis 5 | 9 | 0 | 0 € | Klick-Durchspieltest steht (Teil 3, 05.12.); offen: WF-03/04, WF-08, WF-18, CI |
 | [AP-25](AP-25-workflow-doku-und-lessons.md) | Workflow, Doku, Lessons Learned, Audio-Doku | laufend | 11 | 0 | 0 € | erledigt (03.12.); offen nur Zweige löschen und Auto-Löschen einschalten (Sebastian) |
 
 ## Kosten
