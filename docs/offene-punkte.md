@@ -117,7 +117,6 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| W4-K1 | Klickweg 05.12.: Das Notizbuch (R8, FBI-Agent) lässt sich nicht in die Hand nehmen; der Weg läuft nur mit der Sonnenbrille. Vorschlag: Notizbuch als „Zeigen“-Möglichkeit oder Dialogweg ohne Brille | Sebastian entscheidet; kein Text geändert | `game/skripte/welt_4.gd` |
 | W3-14 | Rest aus AP-11 (Workflow), Stand 03.12.: erledigt sind Statusliste aus den Daten (`shot_status.py`), KI-Protokoll mit Status, Kosten und Freigabe (`tools/ki_protokoll.py`), Lauf-Rig im Repo (`tools/lauf_rig/`, AP-00), CI-Cache und Pfadfilter, Werkzeug-Schalter im `liesmich.md`. Offen: Ist-Kosten Welt 3 mit Kontostand, Originale als PNG | Sebastian: Kontostand AI Studio nennen | `lessons-learned.md` Abschnitt 8 |
 
 ## Welt 4, Grafik (26. November 2026)
