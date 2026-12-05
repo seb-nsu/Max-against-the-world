@@ -1793,6 +1793,7 @@ func _verdaechtiger(id: String) -> bool:
 				await _szene(["W2_DISK_MAX_0270", "W2_DISK_TIR_0280", "W2_DISK_PIX_0290"])
 				await _geben("diskus")
 				Zustand.loese("R7")
+				await _hermes_geht()
 			else:
 				await _szene(v.anklage)
 				Zustand.setze("W2_DISKUS_FALSCH_ANGEKLAGT")
@@ -1805,10 +1806,25 @@ func _verdaechtiger(id: String) -> bool:
 			await _sag("W2_DISK_MAX_0340")
 			Zustand.setze("W2_DISKUS_ERSATZ")
 			Zustand.loese("R7")
+			await _hermes_geht()
 			return true
 		"UI_W2_REDEN":
 			return false
 	return true
+
+
+## Nach R7 ist Hermes bis zur Parade (R13) nicht mehr im Stadion (Plan in zustand_anwenden). Bisher
+## stand er dort, bis Max den Raum verließ, und fehlte erst nach dem Laden (Klick-Durchspieltest AP-24,
+## Ladeprobe w2_r7_geloest). Jetzt joggt er gleich hinaus.
+func _hermes_geht() -> void:
+	if _raum_id() != "stadion" or not R.current.has_character("Hermes") or Zustand.geloest("R13"):
+		return
+	var her = C.get_character("Hermes")
+	if her == null or not her.visible:
+		return
+	var raus := -40.0 if her.position.x < _raum_breite() / 2.0 else _raum_breite() + 60.0
+	await _figur_laeuft("Hermes", her.position, Vector2(raus, her.position.y), 125.0, "joggen")
+	Spiel.figur_hier("Hermes", false)
 
 
 func _pixel_auf_figur(id: String) -> bool:

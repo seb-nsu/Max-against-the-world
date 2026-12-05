@@ -131,7 +131,8 @@ func _on_zustand_geaendert(_name: String) -> void:
 
 func _raum_betreten(erster_besuch: bool) -> void:
 	_erster_besuch = erster_besuch
-	if zwischenspiel() > 0 and has_marker("Fernseher"):
+	# Nicht beim Laden: Max steht dann schon an seinem gespeicherten Platz (Klick-Durchspieltest AP-24)
+	if zwischenspiel() > 0 and has_marker("Fernseher") and E.loaded_game.is_empty():
 		Spiel.hinstellen(C.player, get_marker_position("Fernseher"))  # aus dem Bildschirm gepurzelt
 		partner_aufstellen(true)
 

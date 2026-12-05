@@ -107,10 +107,25 @@ func autospeichern() -> void:
 	speichern(slot)
 
 
+## Wahr, solange ein Spielstand geladen wird (der Partner folgt dann nicht).
+var laedt := false
+
+
 func laden(slot: int) -> bool:
 	if saveload.datei_lesen(slot).is_empty():
 		Spiel.melden("UI_KEIN_SPIELSTAND")
 		return false
+	# Wer gerade läuft, behält sonst seinen Laufweg und läuft im geladenen Raum weiter, weg vom
+	# gespeicherten Platz (Klick-Durchspieltest AP-24: Pixel folgte Max im Zauberwald, nach dem Laden
+	# des Stands an der Trollbrücke lief er dort vom Platz weg). `laedt` hält das Folgen an, bis der
+	# geladene Raum steht (CQRaum._on_restore_from_savegame).
+	laedt = true
+	if is_instance_valid(R.current):
+		for c in R.current.get_characters():
+			if c is PopochiuCharacter:
+				if c.is_moving:
+					c.stop_walking()
+				c.reset_buffered_position()
 	# Popochiu leert vor dem Laden alle Inventare Stück für Stück, und die Inventarleiste
 	# wartet bei jedem Gegenstand eine Sekunde (Ausblenden). Beim Laden ohne Animation.
 	var vorher: bool = I.is_restoring
