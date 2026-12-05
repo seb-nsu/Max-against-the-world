@@ -71,7 +71,11 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		var pos := _platz(raum, i, sn)
 		if da and not raum.has_character(sn):
 			Spiel.figur_hier(sn, true, pos)
-		elif da and (f or (sn in ABNEHMER and raum.has_marker("Abnehmer"))):
+		elif (
+			da
+			and (f or (sn in ABNEHMER and raum.has_marker("Abnehmer")))
+			and not (f and raum.get("wird_geladen") == true)
+		):
 			Spiel.hinstellen(C.get_character(sn), pos)
 		elif not da:
 			Spiel.figur_hier(sn, false)

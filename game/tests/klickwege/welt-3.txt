@@ -191,7 +191,7 @@ klick @kaffeetasse
 warte
 klick @schmidt
 warte
-# FUND: Code-Sicht Büro 50 (R6a): Der Wortknopf „Kopie“ der Kaffeetasse nimmt Klicks nicht in seiner Mitte an. Klick auf (350,101) trifft eine leere Fläche (@Control), (340,97) trifft den Knopf; „Hausschuhe“ liegt bei (340,104) über dem Knopf. Nachstellen: Turm, Tasse in der Tasche, Schmidt anklicken, knopf Original, maus 350 101. Umweg: klick 340 97.
+# W3-15 (erledigt 05.12.): Die Reihen „Kopie leer“ (Tasse) und „Original Hausschuhe“ lagen Kante an Kante; jetzt 3 px Abstand (code_sicht_wahl.gd).
 knopf Original
 klick 340 97
 warte

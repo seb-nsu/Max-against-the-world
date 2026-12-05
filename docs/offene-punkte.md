@@ -14,7 +14,7 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 4. Dezember 2026 (Abgleic
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
-| P14 | Zeilenbudget: Das Skript hat 5.450 Zeilen bei einem Budget von etwa 5.000; bis auf Welt 3 liegt jeder Abschnitt darüber (Zahlen in `05-spielsysteme.md`, Umfang) | Sebastian: Budgets anheben oder kürzen. Wichtig für die Kosten der Vertonung (`04-audio.md`, Umfang) | `05-spielsysteme.md` (Umfang) |
+| P14 | ~~Zeilenbudget~~ erledigt 5.12.2026: Sebastian hebt das Budget an statt zu kürzen, jetzt etwa 6.300 Zeilen (Prolog 320, je Welt 1.300, Zwischenspiele 250, Finale 350, System 150); Stand 5.690, jeder Abschnitt im Budget | – | `05-spielsysteme.md` (Umfang) |
 
 ## Übergabe an den Klick-Test (PR #55, Prio 1)
 
@@ -200,7 +200,7 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 | W3-3 | ~~259 Zeilen über der Längengrenze~~ erledigt 03.12. (Entscheidung 192): 117 Zeilen in DE und EN an einer natürlichen Pause mit „//“ geteilt, nichts gekürzt; Längen jetzt in allen Abschnitten streng. 11 Erzählzeilen ohne passende Pause bleiben lang (`LAENGE_AUSNAHMEN` in `tools/pruefen.py`) | – | `tools/pruefen.py` |
 | W3-4 | Teil erledigt 04.12.: Das Zeigerraster kommt über das Wohnzimmer hinaus (5 Räume), der volle Welt-3-Lauf ist in der Cloud zu langsam und gehört auf den PC. Ursprünglich: Das Zeigerraster (`game/tests/werkzeuge/zeigerraster.gd`) kommt in Welt 3 nicht über das Wohnzimmer hinaus (mit unbegrenzten FPS hängt es, ohne ist es zu langsam); die Klickflächen der neuen Hintergründe sind nur über eine Abdeckungsrechnung aus den Aufnahme-JSONs geprüft | Claude, nächster PC-Abend: `zeigerraster.gd -- welt-3` voll laufen lassen | `game/tests/werkzeuge/` |
 | W3-5 | ~~Lauftest für Pixel in der Kühlung~~ erledigt 04.12.: Pixel kommt per Lüftungsschacht hinein, geht links und rechts, Skala 0,70 bis 0,73 (`game/tests/klickwege/funde/w3-kuehlung-stadtstrasse.txt`) | – | – |
-| W3-6 | Sonne und Mond in der Stadtstraße (Klickfläche y 24 bis 40) liegen auf Höhe der Porträtleiste. Gemessen 04.12.: bei Kamera x 280 ist die Sonne an 36 von 36 Stellen anklickbar, bei Kamera ganz rechts (x 590) nur an 5, sonst liegt Max' Porträt darüber. Der Hotspot „Mond“ fehlte in der Szene und ist nachgebaut | Klickfläche tiefer legen oder Porträts dort ausblenden (AP-17) | `tools/layout/welt-3.yaml` |
+| W3-6 | ~~Sonne und Mond unter der Porträtleiste~~ erledigt 05.12.: Steht der Zeiger auf einem Porträt und darunter auf einem Objekt des Raums, wird das Porträt durchsichtig und lässt den Klick durch (`oberflaeche/hud.gd`); bei Kamera ganz rechts jetzt per Klickweg geprüft. Die Klickfläche bleibt unter der Aufklappzone der Inventarleiste (y 24 bis 40) | – | – |
 | W3-7 | ~~Raumlicht in Simulation, Labor und Stadtstraße bei Nacht~~ erledigt 03.12. (Entscheidung 193): `licht` für Simulation und Labor, `licht_nach: {W3_NACHT: …}` in der Stadtstraße, Autos und Vögel mit getönt; Screenshot-Referenzen der drei Simulationsräume im selben PR erneuert | – | `tools/layout/welt-3.yaml`, `cq_raum.gd` |
 | W3-8 | ~~25 abgelöste Effektdateien~~ erledigt: nach `archiv/grafik/ambiente/` verschoben (AP-25, PR #54), seit 4.12. unter `E:\Claude\Spiele-Basis\archiv\max\grafik-ambiente\` | – | – |
 | W3-9 | Offene Grafik Welt 3: Max in der Pfütze bei der Ankunft (F21), fliegender Locher und Konfetti beim Wurf des Klons (G06), schmollender Lautsprecher in Kammer 3 auf dem neuen Bild (B36), Morphäus hält den Kater (P30, braucht Pixel-Ausblenden in der Szene) | Prio-1-Thread (Grafik, gemeldet 03.12.) | `grafik/status-alle-shots.md` (Welt 3) |
@@ -208,9 +208,9 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 | W3-11 | ~~Regen-Zeile `W3_BAS_PIX_0650`~~ entschieden 03.12. (Entscheidung 194): bleibt als Pixels Übertreibung, kein Effekt | – | – |
 | W3-12 | ~~Code-Sicht-Leiste in `05-spielsysteme.md`~~ erledigt 03.12.: Abschnitt beschreibt jetzt die zweistufige Wahl am Tauschobjekt | – | – |
 | W3-13 | ~~Anspieltest über den echten Klick- und Gesprächsweg für Welt 1 und Welt 2~~ erledigt 04.12.: `game/tests/klickwege/welt-1.txt`, `welt-2.txt` (`tools/klick_durchspiel.py`) | – | – |
-| W3-15 | Code-Sicht Büro 50: Der Wortknopf „Kopie“ der Kaffeetasse nimmt Klicks in seiner Mitte nicht an, „Hausschuhe“ liegt darüber (Klick-Durchspieltest 04.12., `welt-3.txt` Zeile 194) | Claude: Knöpfe der Code-Sicht entzerren | `game/skripte/` (Code-Sicht) |
+| W3-15 | ~~Knopf „Kopie“ in der Code-Sicht klemmt~~ erledigt 05.12.: Die Reihen „Kopie leer“ (Tasse) und „Original Hausschuhe“ lagen Kante an Kante, der Klick im Fund traf die Ecke. Jetzt 3 px Abstand zwischen den Reihen (`oberflaeche/code_sicht_wahl.gd`) | – | – |
 | W3-16 | ~~Basis nach R11: erster Klick auf den Ausgang startet nur die Schluss-Szene~~ erledigt 05.12.: Ursache war ein Kontrollpunkt mitten im Aussteigen aus der Kapsel, das jetzt als Szene zählt (`welt_3.gd`) | – | – |
-| W3-17 | Welt-1-Begleiter, die beim Speichern noch nicht bei Max stehen (Zeldina direkt nach R9 im Luftschloss), springen nach dem Laden an ihren Platz neben Max; nach der Lösungsszene sollten sie gleich hinlaufen (`begleiter_hinlaufen`). Kosmetisch, Klick-Durchspieltest meldet es als Hinweis | Claude: nach R9 `begleiter_hinlaufen` aufrufen | `game/skripte/welt_1.gd` |
+| W3-17 | ~~Begleiter springen nach dem Laden an ihren Platz~~ erledigt 05.12.: Nach R9 läuft Zeldina gleich zu Max (`dialog_maklerin.gd`), und beim Laden bleiben folgende Begleiter, wo sie beim Speichern standen (`CQRaum.wird_geladen`, `welt_1.gd`) | – | – |
 | W3-14 | Rest aus AP-11 (Workflow), Stand 03.12.: erledigt sind Statusliste aus den Daten (`shot_status.py`), KI-Protokoll mit Status, Kosten und Freigabe (`tools/ki_protokoll.py`), Lauf-Rig im Repo (`tools/lauf_rig/`, AP-00), CI-Cache und Pfadfilter, Werkzeug-Schalter im `liesmich.md`. Offen: Ist-Kosten Welt 3 mit Kontostand, Originale als PNG | Sebastian: Kontostand AI Studio nennen | `lessons-learned.md` Abschnitt 8 |
 
 ## Welt 4, Grafik (26. November 2026)
@@ -239,9 +239,9 @@ Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen m
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| CX-1 | 16 Figurenbögen sind breiter als 8.192 Pixel (Max, Käsemann, Opa, Schmied, Pixel …); `cq_figur.gd` teilt erst ab 16.384. Am PC und Steam Deck unkritisch, im Browser auf schwachen Geräten (Handy) kann die Textur scheitern, je Bogen rund 110 MB Grafikspeicher | Nur nötig, wenn der Web-Build auf Handys laufen soll: Bögen mit `spalten` auf höchstens 8.192 Pixel umbrechen, auf einem Handy testen | `game/skripte/objekte/cq_figur.gd`, `game/daten/figuren/` |
+| CX-1 | ~~Figurenbögen fürs Handy umbrechen~~ entfällt (Sebastian, 05.12.): Handys sind kein Ziel. Die 16 Bögen über 8.192 Pixel bleiben, am PC und Steam Deck unkritisch | – | – |
 | CX-2 | Pixel läuft seitlich mit 30 ms, vorn und hinten mit 70 ms je Bild; der Tempoausgleich rechnet für alle Richtungen mit der Schrittweite des Seitengangs | Claude: GIF in Spieltempo ansehen, bei Rutschen `schritt_px` je Richtung messen | `cq_figur.gd` (`_bein_faktor`) |
-| CX-4 | Lizenzen auch im Spiel selbst zeigen (Menüpunkt oder Abspann), nicht nur als Ordner neben dem Build | vor der Veröffentlichung, braucht neue UI-Zeilen | `licenses/README.md` |
+| CX-4 | ~~Lizenzen im Spiel zeigen~~ erledigt 05.12.: Reiter „Lizenzen“ in den Optionen (Haupt- und Pausemenü) mit vollem Text je Fremdteil; Daten `game/daten/lizenzen.json`, erzeugt von `tools/lizenzen_beilegen.py` (geprüft in `alles_pruefen.py`). Der Ordner neben dem Build bleibt | – | `licenses/README.md` |
 
 ## Codex-Tiefenreview (5. Dezember 2026)
 
@@ -272,7 +272,7 @@ Alle sechzehn Ideen sind in `03-produktion.md` (Abschnitt Automatisierung) mit N
 | A12 | Englische Fassung per Claude aus der CSV mit Glossar: Werkzeug `tools/en_eintragen.py`, alle Skriptzeilen, Systemzeilen und Menüs sind übersetzt und am 11. November 2026 einmal ganz gelesen und vereinheitlicht (Stand in `05-spielsysteme.md`). Offen: Prüfung der Witze und Wortspiele durch einen Muttersprachler | Text fertig, Prüfung in 5 |
 | A15 | Playtest-Auswertung per Claude | 3 |
 
-Noch offen aus dem Aufräumen der Teststruktur (5. Dezember 2026): `game/skripte/welt_2.gd` (3078 Zeilen) und `welt_4.gd` (2613) liegen nach dem Formatieren über der gdlint-Grenze von 2500 Zeilen und stehen deshalb in der Grundlinie `tools/gd_pruefen_basis.json`. Beim nächsten größeren Umbau einer der Welten die Rätselregeln in Teile aufteilen (etwa je Raum oder Rätselkette), danach die Grundlinie neu schreiben. Die Klickwege für Welt 4 und Finale kommen als neue Abschnitte in `tools/klick_durchspiel.py` (Anleitung in `docs/entwicklerwerkzeuge.md`, Abschnitt „Tests: was läuft wo“).
+Aus dem Aufräumen der Teststruktur (5. Dezember 2026): Die gdlint-Grenze liegt seit 5. Dezember 2026 bei 3500 Zeilen (Sebastian: anheben statt aufteilen); `welt_2.gd` und `welt_4.gd` sind damit aus der Grundlinie `tools/gd_pruefen_basis.json`, nur `welt_3.gd` (3912 Zeilen) steht noch darin. Aufteilen erst, wenn eine Welt ohnehin umgebaut wird. Die Klickwege für Welt 4 und Finale kommen als neue Abschnitte in `tools/klick_durchspiel.py` (Anleitung in `docs/entwicklerwerkzeuge.md`, Abschnitt „Tests: was läuft wo“).
 
 ## Funde aus der Graubox (9. November 2026)
 
