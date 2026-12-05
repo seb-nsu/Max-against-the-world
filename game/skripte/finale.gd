@@ -424,6 +424,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		Spiel.figur_hier(sn, plan[sn], pos)
 	if rid == "dachboden" and plan["Modell0815"]:
 		_roboter_haelt_tuer(false)
+	if rid == "wohnzimmer" and plan["Modell0815"]:
+		_roboter_spuelt()
 	# Zeldina trägt im Finale Kleid und Zauberstab, nicht den Umzugskarton aus Welt 1 (PF-F14, Blatt zeldina_finale)
 	var zel = C.get_character("Zeldina")
 	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
@@ -752,6 +754,15 @@ func _roboter_haelt_tuer(laufen: bool) -> void:
 		r.position = ROBOTER_OFENTUER
 		r.update_scale()
 	r.schauen_zu(ROBOTER_OFENTUER.x + 100.0)
+	r._play_idle()
+
+
+## PF-P07: Im Wohnzimmer spült Modell 08/15 (FI_WOHN_NAR_0220 „Sie sieht einen Roboter beim Spülen“).
+func _roboter_spuelt() -> void:
+	var r = C.get_character("Modell0815")
+	if not (r is CQFigur) or not r.is_inside_tree() or not r.hat_animation("spuelen"):
+		return
+	r.idle_animation = "spuelen"
 	r._play_idle()
 
 

@@ -589,6 +589,19 @@
      "bewegung": "drehen",
      "tempo": 0.6,
      "spricht": "GER"
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      430,
+      258,
+      127,
+      49
+     ],
+     "bewegung": "glanz",
+     "tempo": 0.22,
+     "breite": 9,
+     "schwelle": 0.5
     }
    ],
    "figuren": [
@@ -6232,6 +6245,17 @@
       252
      ],
      "fps": 3,
+     "sonst": "W4_APPLAUS_AUS"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_band_klatscht.png",
+     "bilder": 2,
+     "pos": [
+      482,
+      140
+     ],
+     "fps": 4,
      "sonst": "W4_APPLAUS_AUS"
     }
    ],

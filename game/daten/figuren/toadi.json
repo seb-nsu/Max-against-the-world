@@ -16,36 +16,36 @@
    "ms": 150,
    "schleife": true
   },
-  "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 80,
-   "schleife": true,
-   "schritt_px": 72
-  },
   "auf_max_zeigen": {
-   "von": 16,
+   "von": 8,
    "bilder": 6,
    "ms": 140,
    "schleife": false
   },
   "haende_ringen": {
-   "von": 22,
+   "von": 14,
    "bilder": 6,
    "ms": 130,
    "schleife": true
   },
   "keuchen": {
-   "von": 28,
+   "von": 20,
    "bilder": 4,
    "ms": 180,
    "schleife": true
   },
   "talk": {
-   "von": 32,
+   "von": 24,
    "bilder": 8,
    "ms": 150,
    "schleife": true
+  },
+  "walk": {
+   "von": 32,
+   "bilder": 8,
+   "ms": 75,
+   "schleife": true,
+   "schritt_px": 80
   }
  }
 }

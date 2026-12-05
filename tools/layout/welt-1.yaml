@@ -606,10 +606,12 @@ thronsaal:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/fackel_thron.png, bilder: 8, pos: [30, 70], fps: 9}   # W1-B70
     - {art: bild, bild: res://grafik/ambiente/fackel_thron.png, bilder: 8, pos: [127, 97], fps: 8}   # W1-B70
+    - {art: lichtkegel, punkte: [[294, 186], [346, 186], [448, 326], [196, 326]], farbe: '#8fb4ff', deckung: 0.07, pause: [10, 22], dauer: 3.5, wolke: 0.3}   # Mondlicht durchs Buntglasfenster (P16, Sebastian 13.11.), Wolken dämpfen ihn
+    - {art: partikel, bereich: [240, 190, 160, 110], farbe: '#cfe0ff', dichte: 4, tempo: [1.5, 3.0], leben: [3, 5], deckung: 0.6}   # Staub im Mondstrahl
   licht: "#bcb4d4"            # Tönung der Figuren (Review Fund 20: Figuren leuchteten gegen den dunklen Raum)
   # Echter Hintergrund (14. November 2026, Sebastians Gemini-Fassung, nachts): links die offene Geheimtür
   # und Blumenvasen, Mitte Buntglasfenster mit Mond, rechts Thron mit rosa Kissen und Tisch mit
-  # Taschentüchern. Mondlicht-Strahl als lebendiger Hintergrund ist vorgemerkt (P16). Das Lerntagebuch liegt
+  # Taschentüchern. Mondlicht-Strahl seit 5.12. als Effekt „lichtkegel“ mit Staub (P16). Das Lerntagebuch liegt
   # als Deko-Sprite auf dem Tisch.
   hintergrund: res://grafik/hintergruende/w1_bg_thronsaal_v01.png
   tiefe: 0.8

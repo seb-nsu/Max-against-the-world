@@ -7786,6 +7786,55 @@
       97
      ],
      "fps": 8
+    },
+    {
+     "art": "lichtkegel",
+     "punkte": [
+      [
+       294,
+       186
+      ],
+      [
+       346,
+       186
+      ],
+      [
+       448,
+       326
+      ],
+      [
+       196,
+       326
+      ]
+     ],
+     "farbe": "#8fb4ff",
+     "deckung": 0.07,
+     "pause": [
+      10,
+      22
+     ],
+     "dauer": 3.5,
+     "wolke": 0.3
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      240,
+      190,
+      160,
+      110
+     ],
+     "farbe": "#cfe0ff",
+     "dichte": 4,
+     "tempo": [
+      1.5,
+      3.0
+     ],
+     "leben": [
+      3,
+      5
+     ],
+     "deckung": 0.6
     }
    ],
    "figuren": [

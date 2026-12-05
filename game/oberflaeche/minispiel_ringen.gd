@@ -24,6 +24,10 @@ const SAND := Color("d6b46a")
 const GRUBE := Color("c49a52")
 const RAENGE := Color("fff08a")
 const KOEPFE := 28
+## W2-P17: drei Zuschauer auf der Bank nicken im Zeitraffer ein (tools/nacharbeit/publikum_ringen.py)
+const PUBLIKUM := preload("res://grafik/ambiente/w2_publikum_einschlafen.png")
+const PUBLIKUM_BILD := Vector2(90, 81)
+const PUBLIKUM_POS := Vector2(-12, 0)
 
 var ringen: CQRedeRingen
 ## Konter-Nummer → Zeilen-ID des Konters
@@ -176,6 +180,16 @@ func _process(delta: float) -> void:
 		_arena.queue_redraw()
 
 
+## Vorn links die Bank mit drei Zuschauern: im Zeitraffer schlafen sie ein, danach bleiben sie schlafend.
+func publikum_zeichnen(a: Control) -> void:
+	var n := int(PUBLIKUM.get_width() / PUBLIKUM_BILD.x)
+	var nr := n - 1
+	if _sonne >= 0.0:
+		nr = clampi(int(_sonne * 1.6 * n), 0, n - 1)
+	var quelle := Rect2(Vector2(nr * PUBLIKUM_BILD.x, 0), PUBLIKUM_BILD)
+	a.draw_texture_rect_region(PUBLIKUM, Rect2(PUBLIKUM_POS, PUBLIKUM_BILD), quelle)
+
+
 func _zeichnen() -> void:
 	var a := _arena
 	var breite := ARENA.size.x
@@ -197,7 +211,7 @@ func _zeichnen() -> void:
 			Vector2(12 + i * 20, 53 - hoch + (4.0 if _schlaf else 0.0)), 5, Color("b0895a")
 		)
 	if _schlaf:
-		for x in [90.0, 250.0, 410.0]:
+		for x in [250.0, 410.0]:
 			a.draw_string(
 				schrift(), Vector2(x, 47), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FIGUR_RAND
 			)
@@ -225,6 +239,8 @@ func _zeichnen() -> void:
 	)
 	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), mauer)
 	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), FIGUR_RAND, false, 1.0)
+	if _schlaf:
+		publikum_zeichnen(a)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
 	figur_zeichnen(a, Vector2(PIXEL_X, BODEN + 14), Vector2(30, 16), "PIX", PIXEL_FARBE)
 	if _schlaf:

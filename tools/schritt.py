@@ -46,6 +46,10 @@ FEST = {
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
     ("minka", "walk"): (45, "Pfoten wandern im Bild nicht nach hinten (gemalter Gang); Wert aus belege/an-a/gaenge.csv"),
+    # CX-2 (5.12.): Weg nach vorn/hinten, die Pfoten wandern im Bild nicht seitlich, Messung 0. Gewählt so, dass die
+    # Beine bei walk_speed 110 mit etwa 45 ms je Bild laufen (statt 70 ms), nahe am Takt des Seitengangs (30 ms)
+    ("pixel", "gehen_vorn"): (40, "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2)"),
+    ("pixel", "gehen_hinten"): (40, "Weg nach hinten: wie gehen_vorn (CX-2)"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }
 GRENZE = 0.15

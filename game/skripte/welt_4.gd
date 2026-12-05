@@ -2005,6 +2005,7 @@ func gegenstand_fbi_agent(_obj, iid) -> bool:
 		await _szene(
 			[
 				"W4_HALL_MAX_0420",
+				_taschenlampe_zittert,
 				"W4_HALL_AGE_0430",
 				"W4_HALL_MAX_0440",
 				"W4_HALL_AGE_0450",
@@ -2019,6 +2020,36 @@ func gegenstand_fbi_agent(_obj, iid) -> bool:
 	await _geben("taste_untertitel")
 	Zustand.loese("R8")
 	return true
+
+
+## CT-3: „liest, Taschenlampe zittert“ (W4_HALL_AGE_0430). Ein kleiner Lichtfleck auf dem Lesegerät in seinen
+## Händen zittert und flackert, solange er liest (etwa vier Sekunden), dann blendet er aus.
+func _taschenlampe_zittert() -> void:
+	var a = C.get_character("FbiAgent")
+	if not (a is CQFigur) or not a.is_inside_tree() or Spiel.testmodus:
+		return
+	var sp := a.get_node_or_null("Sprite2D") as Sprite2D
+	var seite := -1.0 if sp and sp.flip_h else 1.0
+	var licht := Polygon2D.new()
+	var punkte := PackedVector2Array()
+	for j in 12:
+		var w := TAU * j / 12.0
+		punkte.append(Vector2(cos(w) * 9.0, sin(w) * 6.0))
+	licht.polygon = punkte
+	licht.color = Color("fff4b0", 0.4)
+	var mitte := Vector2(25.0 * seite, -150.0)  # Kind der Figur: Größe und Lage gehen mit
+	licht.position = mitte
+	a.add_child(licht)
+	var t := licht.create_tween()
+	for i in 28:
+		t.tween_callback(
+			func():
+				licht.position = mitte + Vector2(randi_range(-2, 2), randi_range(-1, 1))
+				licht.modulate.a = randf_range(0.55, 1.0) if CQEffekte.flackern_erlaubt() else 0.8
+		)
+		t.tween_interval(0.14)
+	t.tween_property(licht, "modulate:a", 0.0, 0.3)
+	t.tween_callback(licht.queue_free)
 
 
 ## Agent Schmidts Sonnenbrille aus Welt 3 in der Halle aufgesetzt: Abkürzung für R8

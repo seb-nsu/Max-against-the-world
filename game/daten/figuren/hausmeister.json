@@ -190,6 +190,12 @@
     2,
     2
    ]
+  },
+  "spuelen": {
+   "von": 30,
+   "bilder": 4,
+   "ms": 140,
+   "schleife": true
   }
  }
 }

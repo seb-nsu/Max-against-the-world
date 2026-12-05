@@ -24,23 +24,30 @@
   },
   "seil_schwingen": {
    "von": 8,
-   "bilder": 2,
-   "ms": 110,
+   "bilder": 5,
+   "ms": 90,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
+    2,
+    3,
+    4,
     1,
+    2,
+    3,
+    4,
     1,
-    1,
-    1,
+    2,
+    3,
+    4,
     0,
     0
    ]
   },
   "seil_werfen": {
-   "von": 10,
+   "von": 13,
    "bilder": 3,
    "ms": 100,
    "schleife": false,
@@ -61,7 +68,7 @@
    ]
   },
   "zeigen": {
-   "von": 13,
+   "von": 16,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -78,7 +85,7 @@
    ]
   },
   "joggen": {
-   "von": 15,
+   "von": 18,
    "bilder": 2,
    "ms": 160,
    "schleife": false,
@@ -94,5 +101,5 @@
    "schritt_px": 84
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt; Lasso: tools/nacharbeit/wilma_lasso.py"
 }

@@ -507,6 +507,11 @@ func hinter_prop(p: Vector2) -> CQProp:
 ## in Sekunden ([2, 4]), groesse (1), deckung (0.7), schwanken (Pixel seitlich, 2); Ein- und Ausblenden weich.
 ## „motten“ (5.12.): anzahl Pixel schwirren um pos im Radius r [rx, ry] (Lampen), farbe.
 ## „ausschnitt“ mit bewegung „wackeln“ nimmt frequenz (18) für langsames Pendeln (Lampe: 1,5).
+## „lichtkegel“ (5.12., Thronsaal): Lichtstrahl als Vieleck punkte [[x, y], …] (die ersten zwei Punkte oben am
+## Fenster), farbe, deckung (0.08), über den Figuren; alle pause [min, max] Sekunden dämpft eine Wolke ihn für
+## dauer Sekunden auf wolke (0.3).
+## bewegung „glanz“ (5.12., W4-B17): ein Lichtband wandert schräg über die hellen Stellen des Ausschnitts
+## (tempo in Durchläufen je Sekunde mit Pause, breite in Pixeln, schwelle der Helligkeit 0 bis 1).
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -604,7 +609,29 @@ func _effekte_setzen() -> void:
 				mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 				p.material = mat
 				n.add_child(p)
-		_effekte.append([e, n, 0.0])
+		if e.art == "lichtkegel":
+			# Mondlicht durchs Fenster (Thronsaal, P16): zwei Lagen, innen heller, additiv; liegt über den
+			# Figuren (z 60), wer im Strahl steht, wird leicht bläulich
+			n.z_index = int(e.get("z", 60))
+			var aussen: Array = e.punkte
+			var oben := Vector2(
+				(aussen[0][0] + aussen[1][0]) / 2.0, (aussen[0][1] + aussen[1][1]) / 2.0
+			)
+			for k in 2:
+				var p := Polygon2D.new()
+				var punkte := PackedVector2Array()
+				for q in aussen:
+					var v := Vector2(float(q[0]), float(q[1]))
+					punkte.append(v if k == 0 else oben + (v - oben) * Vector2(0.6, 1.0))
+				p.polygon = punkte
+				p.color = Color(
+					String(e.get("farbe", "#8fb4ff")), float(e.get("deckung", 0.08)) * (1.0 + k)
+				)
+				var mat := CanvasItemMaterial.new()
+				mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+				p.material = mat
+				n.add_child(p)
+		_effekte.append([e, n, float(e.get("start", randf_range(4.0, 10.0)))])
 
 
 func _effekte_bewegen(delta: float) -> void:
@@ -724,6 +751,16 @@ func _effekte_bewegen(delta: float) -> void:
 						leben * 0.6
 					)
 					t.tween_callback(p.queue_free)
+			"lichtkegel":
+				# Ab und zu zieht eine Wolke vor den Mond: der Strahl wird schwächer und kommt wieder
+				if eintrag[2] <= 0.0:
+					var pz: Array = e.get("pause", [8.0, 20.0])
+					var dauer := float(e.get("dauer", 3.0))
+					eintrag[2] = randf_range(pz[0], pz[1]) + dauer
+					var t := n.create_tween()
+					t.tween_property(n, "modulate:a", float(e.get("wolke", 0.3)), dauer * 0.35)
+					t.tween_interval(dauer * 0.3)
+					t.tween_property(n, "modulate:a", 1.0, dauer * 0.35)
 			"motten":
 				var r: Array = e.get("r", [6, 4])
 				for m in n.get_children():
@@ -804,6 +841,27 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
 		mat.set_shader_parameter("rect", Vector4(r[0], r[1], r[2], r[3]))
 		sp.material = mat
+	elif e.get("bewegung", "") == "glanz":
+		# Lichtband wandert schräg über die hellen Stellen (Podest dreht, W4-B17); Stufen statt weicher Kante
+		var mat := ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = (
+			"shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float tempo = 0.25;\n"
+			+ "uniform float breite = 8.0; uniform float schwelle = 0.45;\n"
+			+ "void fragment() { vec2 p = floor(UV * tex); COLOR = texture(TEXTURE, UV);\n"
+			+ "float s = fract(TIME * tempo) * 2.5; float bx = rect.x - breite + s * (rect.z + 2.0 * breite);\n"
+			+ "float d = abs(p.x - bx + (p.y - rect.y) * 0.5);\n"
+			+ "float band = d < breite * 0.4 ? 1.0 : (d < breite ? 0.45 : 0.0);\n"
+			+ "float hell = step(schwelle, dot(COLOR.rgb, vec3(0.3, 0.59, 0.11)));\n"
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.85), band * hell * 0.45); }"
+		)
+		mat.shader = sh
+		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
+		mat.set_shader_parameter("rect", Vector4(r[0], r[1], r[2], r[3]))
+		mat.set_shader_parameter("tempo", float(e.get("tempo", 0.25)))
+		mat.set_shader_parameter("breite", float(e.get("breite", 8.0)))
+		mat.set_shader_parameter("schwelle", float(e.get("schwelle", 0.45)))
+		sp.material = mat
 	get_node("Props").add_child(sp)
 	return sp
 
@@ -844,6 +902,8 @@ func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: flo
 			)
 		"drehen":
 			sp.rotation += TAU * float(e.get("tempo", 0.5)) * delta
+		"glanz":
+			pass  # läuft im Shader über TIME
 		"stoerung":
 			var st := 1.0 if CQEffekte.flackern_erlaubt() else 0.4
 			(sp.material as ShaderMaterial).set_shader_parameter(
@@ -1060,6 +1120,8 @@ var _bedingte_hotspots: Array = []
 ## Fassung gilt, auch wenn sich der Schalter erst im Raum ändert.
 var _hg_wechsel: Dictionary = {}
 var _hg_grund := ""
+## Erster Abgleich beim Betreten ohne Blende; ein späterer Wechsel blendet weich über (Tor geht auf, W4-B26)
+var _hg_gesetzt := false
 
 
 ## „A+B“: beides gilt; „A|B“: eins von beiden (+ bindet stärker als |).
@@ -1084,7 +1146,10 @@ func _bedingte_anpassen() -> void:
 				soll = _hg_wechsel[r]
 		var bg = get_node("Props/Background")
 		if bg.texture == null or bg.texture.resource_path != soll:
+			if _hg_gesetzt and bg.texture != null and is_inside_tree() and not Spiel.testmodus:
+				_hg_ueberblenden(bg)
 			bg.texture = load(soll)
+		_hg_gesetzt = true
 	for b in _bedingte_hotspots:
 		if is_instance_valid(b[0]):
 			var sichtbar: bool = (
@@ -1100,6 +1165,21 @@ func _bedingte_anpassen() -> void:
 				(b[1].is_empty() or _bedingung_erfuellt(b[1]))
 				and (b[2].is_empty() or not _bedingung_erfuellt(b[2]))
 			)
+
+
+## Das alte Bild liegt kurz über dem neuen und blendet aus (0,6 s), statt hart zu springen.
+func _hg_ueberblenden(bg: Node2D) -> void:
+	var alt := Sprite2D.new()
+	alt.texture = bg.texture
+	alt.position = bg.position
+	alt.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	alt.z_index = bg.z_index
+	var props := get_node("Props")
+	props.add_child(alt)
+	props.move_child(alt, bg.get_index() + 1)
+	var t := alt.create_tween()
+	t.tween_property(alt, "modulate:a", 0.0, 0.6)
+	t.tween_callback(alt.queue_free)
 
 
 ## Lebendiger Hintergrund (P16): Vögel, Windstöße usw., wenn der Bauplan „ambiente“ hat.

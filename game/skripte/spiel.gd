@@ -1021,6 +1021,30 @@ func hingehen(ziel: PopochiuClickable) -> void:
 		and C.player.has_method("schauen_zu")
 	):
 		C.player.schauen_zu(ziel.global_position.x)
+	elif is_instance_valid(C.player) and C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(blick_ziel_x(ziel))
+
+
+## Gehe-Punkte mit Blickrichtung (5.12.): Am Ziel schaut der Spieler zum Gegenstand, nicht in die
+## Laufrichtung. Layout „blick: links|rechts“ am Hotspot oder Prop legt die Richtung fest (etwa wenn der
+## Gehe-Punkt unter dem Gegenstand liegt); sonst zur Mitte seiner Klickfläche, wenn sie mehr als 16 px
+## seitlich liegt. Ausgänge behalten die Laufrichtung.
+func blick_ziel_x(ziel: PopochiuClickable) -> float:
+	var x := C.player.global_position.x
+	if ziel is CQAusgang or not ziel.has_method("bauplan"):
+		return x
+	var b: Dictionary = ziel.bauplan()
+	match String(b.get("blick", "")):
+		"links":
+			return x - 10.0
+		"rechts":
+			return x + 10.0
+	var r: Array = b.get("rect", [])
+	if r.size() == 4:
+		var mitte := float(r[0]) + float(r[2]) / 2.0
+		if absf(mitte - x) > 16.0:
+			return mitte
+	return x
 
 
 ## Punkt, an den sich der Spieler von „von“ aus zu „ziel“ stellt (auch für den Test figuren_abstand).
