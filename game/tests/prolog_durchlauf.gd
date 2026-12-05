@@ -1708,13 +1708,9 @@ func _telemetrie_pruefen() -> void:
 	var hat := func(art: String, felder: Dictionary) -> bool: return _hat(ev, art, felder)
 	for r in ["wohnzimmer", "treppenhaus", "dachboden", "dorfplatz", "taverne", "trollbruecke"]:
 		_pruefe(hat.call("raum_betreten", {raum = r}), "Telemetrie: raum_betreten " + r)
-	_pruefe(
-		ev.any(
-			func(e):
-				return e.ev == "raum_verlassen" and e.raum == "wohnzimmer" and float(e.dauer) >= 0.0
-		),
-		"Telemetrie: raum_verlassen Wohnzimmer mit Dauer"
-	)
+	var raum_verlassen := func(e):
+		return e.ev == "raum_verlassen" and e.raum == "wohnzimmer" and float(e.dauer) >= 0.0
+	_pruefe(ev.any(raum_verlassen), "Telemetrie: raum_verlassen Wohnzimmer mit Dauer")
 	for s in ["P1", "P2", "P3"]:
 		_pruefe(
 			hat.call("schritt_offen", {abschnitt = "prolog", schritt = s}),
@@ -1754,17 +1750,9 @@ func _telemetrie_pruefen() -> void:
 		hat.call("hinweis", {schritt = "P2", stufe = 2, neu = true, wartezeile = false}),
 		"Telemetrie: Pfote P2 Stufe 2"
 	)
-	_pruefe(
-		ev.any(
-			func(e):
-				return (
-					e.ev == "ersatz"
-					and str(e.zeile).begins_with("SYS_ERS_MAX_")
-					and e.sprecher == "MAX"
-				)
-		),
-		"Telemetrie: Ersatzzeile"
-	)
+	var ist_ersatz := func(e):
+		return e.ev == "ersatz" and str(e.zeile).begins_with("SYS_ERS_MAX_") and e.sprecher == "MAX"
+	_pruefe(ev.any(ist_ersatz), "Telemetrie: Ersatzzeile")
 	_pruefe(
 		hat.call(
 			"fehlklick",
