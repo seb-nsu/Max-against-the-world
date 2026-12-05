@@ -13,6 +13,8 @@ build/
 # liegen in game/tests/werkzeuge/, Review 20.11. WF-16)
 game/tests/_*
 
+# Arbeitsordner der Vertonung (Entwürfe, Versuche, Hörseite; tools/vertonung.py)
+arbeit/
 # GdUnit4-Berichte (tools/einheitstests.py)
 game/reports/
 
