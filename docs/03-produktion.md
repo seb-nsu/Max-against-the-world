@@ -74,7 +74,7 @@ Die Welt-Tabellen führen am 11. November 2026 58 Räume, 131 Figuren, 111 Gegen
 | --- | --- | --- |
 | Stimmen | ElevenLabs, Voice Design | Stimmen per Beschreibung erfinden, keine echten Stimmen klonen; erst erzeugen, wenn das Skript fertig ist |
 | Geräusche | ElevenLabs Sound Effects, CC0-Sammlungen | Mehrere Varianten pro Geräusch, die beste behalten |
-| Musik | ElevenLabs Music, ACE-Step 1.5 lokal in ComfyUI Desktop | Leitmotiv pro Welt abwandeln; drei gesungene Stücke mit Rätselfunktion; kein Suno |
+| Musik | ElevenLabs Music, ACE-Step 1.5 lokal in ComfyUI (eingerichtet 05.12.2026) | Leitmotiv pro Welt abwandeln; drei gesungene Stücke mit Rätselfunktion; kein Suno |
 | Nacharbeit | Audacity | Loops schneiden, Lautstärke angleichen, Funk- und Radio-Filter |
 | Umfang Stimmen | Entscheidung spätestens zu Beginn von Stufe 5 | Ab etwa 10.000 Wunschlisten Vollvertonung, darunter Hauptfiguren vertont und der Rest als Brabbel-Laute (siehe Markt); alle Zeilen bekommen trotzdem von Anfang an IDs |
 

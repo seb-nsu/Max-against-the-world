@@ -1,6 +1,6 @@
 # Entwicklerwerkzeuge: was läuft wo
 
-Stand 4. Dezember 2026. Godot-Version des Projekts: **4.7.2** (`game/project.godot`, CI `GODOT_VERSION`).
+Stand 5. Dezember 2026. Godot-Version des Projekts: **4.7.2** (`game/project.godot`, CI `GODOT_VERSION`).
 
 Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Deshalb gibt es jedes Werkzeug ohne Oberfläche in beiden Umgebungen mit demselben Aufruf. Addons liegen im Repo und brauchen keine Installation.
 
@@ -11,6 +11,7 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
 | aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |
 | godot-ai 4.4.2 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), nicht im Export |
+| ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py` | eingerichtet 5.12., noch kein Stück im Spiel |
 
 ## Einrichten
 
@@ -51,6 +52,19 @@ python3 tools/einheitstests.py        # alle GdUnit4-Tests, Rückgabe 1 bei eine
 2. Popochiu hat einen eigenen Aseprite-Import für Figuren (*Editor Settings > Popochiu > Import > Command Path*). Beide brauchen denselben Pfad. Für Figuren bleibt der Popochiu-Import, Aseprite Wizard ist für Effekte, Objekte und UI-Animationen gedacht.
 3. In der Cloud meldet Popochiu beim Import „Aseprite command failed“. Das ist harmlos, es gibt dort kein Aseprite.
 
+## Musik mit ACE-Step am PC (seit 5.12.)
+
+ACE-Step 1.5 ist global in der Spiele-Basis eingerichtet (Anleitung `E:\Claude\Spiele-Basis\werkzeuge\ton.md`). Es läuft über das ComfyUI unter `E:\Comfy\ComfyUI_windows_portable`; das Skript startet ComfyUI selbst, wenn es nicht läuft. Prompt-Regeln für Max stehen in `04-audio.md` (bei ACE-Step `[Instrumental]`, BPM und Tonart als eigene Felder).
+
+```powershell
+python E:\Claude\Spiele-Basis\werkzeuge\skripte\ace_step.py --tags "[Instrumental] <Prompt aus 04-audio.md>" --bpm 100 --tonart "C major" --sekunden 90 --aus E:\Claude\Spiele-Basis\assets\max\generiert\ace-step\<id>_v1.ogg
+```
+
+- Erst zu den Rohdaten erzeugen (`assets\max\generiert\ace-step\`), nicht direkt nach `game/`: Neben jede Datei kommt eine `.json`, und meist braucht es mehrere Versuche. Die gewählte Fassung als `game/audio/musik/<id>.ogg` kopieren (`tools/audio_liste.py --pruefen` meldet sonst falsche Namen).
+- Gesungene Stücke: `--text-datei <lied>.txt --sprache de`.
+- Die `.json` (Prompt, Seed, Modell, Datum) bleibt bei den Rohdaten; den gewählten Lauf mit `python3 tools/ki_protokoll.py eintragen --werkzeug "ACE-Step 1.5 turbo (ComfyUI)" --prompt "…" --kosten 0 --datei …` ins KI-Protokoll schreiben.
+- Lizenztext und Modellkarte vom Erzeugungstag neben die Musik legen (Regel aus `04-audio.md`).
+
 ## MCP-Server am PC (global, seit 4.12.)
 
 Alle MCP-Server (blender, aseprite, meshy, gemini-bild, blockbench, godot-ai) sind in `E:\Claude\Spiele-Basis\werkzeuge` global eingerichtet. Das Projekt trägt keine eigenen MCP-Einträge ein.
@@ -58,4 +72,4 @@ Alle MCP-Server (blender, aseprite, meshy, gemini-bild, blockbench, godot-ai) si
 - **godot-ai** (https://github.com/hi-godot/godot-ai, MIT): Das Addon `game/addons/godot_ai` (4.4.2, passend zum globalen Server) ist im Projekt aktiv. Es setzt das Autoload `_mcp_game_helper`, das nur mit Editor-Debugger etwas tut; sein Export-Plugin nimmt es aus jedem Export heraus, und die Export-Vorlagen schließen `addons/godot_ai/*` aus. Kopflos (CI, Tests) schaltet sich das Plugin selbst ab. Neue Version: aus `werkzeuge\godot-addons` kopieren, nicht von Hand aktualisieren.
 - **aseprite-mcp** (https://github.com/diivi/aseprite-mcp, MIT): steuert Sebastians Aseprite, braucht keinen Eintrag im Projekt.
 
-Nicht übernommen (Bewertung vom 4.12.): Blockbench-MCP, Terrain3D, ShaderAgent, Phantom Camera, LimboAI, Dialog-Systeme (Popochiu reicht), Effekseer, Jolt, Recast, BlendRelay, AnimoFlow, ozz, ProtoMotions, Animation-Magic, voxeltools, gltfpack (kein 3D im Spiel), Hunyuan3D (in der EU ausgeschlossen). Gemini-TTS und Lyria erst mit der Vertonung.
+Nicht übernommen (Bewertung vom 4.12.): Blockbench-MCP, Terrain3D, ShaderAgent, Phantom Camera, LimboAI, Dialog-Systeme (Popochiu reicht), Effekseer, Jolt, Recast, BlendRelay, AnimoFlow, ozz, ProtoMotions, Animation-Magic, voxeltools, gltfpack (kein 3D im Spiel), Hunyuan3D (in der EU ausgeschlossen). Gemini-TTS und Lyria erst mit der Vertonung; ACE-Step ist seit 5.12. eingerichtet (oben).
