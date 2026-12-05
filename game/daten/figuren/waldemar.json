@@ -1,7 +1,7 @@
 {
  "bild": [
-  232,
-  288
+  270,
+  310
  ],
  "animationen": {
   "idle": {
@@ -20,12 +20,41 @@
    "von": 8,
    "bilder": 12,
    "ms": 45,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 108
   },
-  "fussbad": {
-   "von": 20,
-   "bilder": 2,
-   "ms": 160,
+  "talk": {
+   "von": 47,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "regelbuch": {
+   "von": 26,
+   "bilder": 5,
+   "ms": 120,
    "schleife": true,
    "folge": [
     0,
@@ -33,16 +62,20 @@
     0,
     1,
     1,
-    0,
-    0,
-    1,
-    1,
-    1
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
    ]
   },
   "musical": {
-   "von": 22,
-   "bilder": 3,
+   "von": 31,
+   "bilder": 6,
    "ms": 130,
    "schleife": true,
    "folge": [
@@ -50,22 +83,66 @@
     0,
     1,
     1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    2,
+    2,
     1,
     1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
+    5,
+    5,
+    5,
+    5,
     1,
     1
    ]
   },
-  "talk": {
-   "von": 25,
+  "fussbad": {
+   "von": 37,
+   "bilder": 6,
+   "ms": 160,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    4,
+    4,
+    2,
+    5,
+    5,
+    5,
+    2,
+    3,
+    3,
+    2,
+    4,
+    4,
+    2
+   ]
+  },
+  "ruhe_gemalt": {
+   "von": 43,
+   "bilder": 4,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -96,28 +173,6 @@
     5,
     5,
     5
-   ]
-  },
-  "regelbuch": {
-   "von": 31,
-   "bilder": 5,
-   "ms": 120,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    4
    ]
   }
  }

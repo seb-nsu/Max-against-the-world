@@ -70,6 +70,7 @@ func _lauf() -> void:
 	await _loeschen()
 	await _controller(spiel)
 	await _errungenschaften(erg)
+	await _steuerhilfe(spiel, einst)
 
 	print("")
 	print("Prüfungen: %d, Fehler: %d" % [_pruefungen, fehler.size()])
@@ -101,6 +102,8 @@ func _einstellungen(einst) -> void:
 	pruefe(einst.wert("musik") == 70 and einst.schrift(10) == roundi(10 * einst._aufloesung), "Zurücksetzen")
 	pruefe(einst.taste("cq_figur_wechseln") == KEY_TAB, "Zurücksetzen: Tab wieder Figur wechseln")
 	pruefe(einst.taste("cq_pause") == KEY_ESCAPE, "Pause auf Esc")
+	pruefe(einst.taste("cq_schnellspeichern") == KEY_F6 and einst.taste("cq_schnellladen") == KEY_F9,
+		"Schnellspeichern F6, Schnellladen F9 (U4: F5 startet im Editor)")
 	pruefe(InputMap.has_action("cq_reiter_vor") and _pad_taste("cq_pause", JOY_BUTTON_START)
 		and _pad_taste("cq_figur_wechseln", JOY_BUTTON_LEFT_SHOULDER),
 		"Controller-Tasten auch nach dem Zurücksetzen")
@@ -131,8 +134,32 @@ func _hauptmenue(spiel, einst) -> void:
 	pruefe(menue != null and menue.scene_file_path == HAUPTMENUE, "Hauptmenü ist die Szene")
 	pruefe(menue.hinweis_offen(), "Epilepsie-Hinweis beim ersten Start")
 	pruefe(not spiel.hud.visible, "HUD im Menü aus")
+	var neu: PackedStringArray = spiel.neustart_argumente()
+	var rd := neu.find("--rendering-driver")
+	var ad := neu.find("--audio-driver")
+	pruefe(rd >= 0 and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
+		and ad >= 0 and neu[ad + 1] == AudioServer.get_driver_name(),
+		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu])
+	var sprache_vorher := TranslationServer.get_locale()
+	var opt_skript := load("res://oberflaeche/optionen.gd")
+	TranslationServer.set_locale("de")
+	pruefe(opt_skript.tasten_text("Space") == "Leertaste" and opt_skript.tasten_text("Shift+S") == "Umschalt+S"
+		and opt_skript.tasten_text("F") == "F", "Tastennamen deutsch (R5-P-06)")
+	var zeiger := load("res://game/gui/components/hover_text/hover_text_custom.gd")
+	var satz: String = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
+	pruefe(satz == "Moderworts Zeugnis benutzen mit Moderwort", "Zeigertext als ganzer Satz (GD-P-02): " + satz)
+	TranslationServer.set_locale("en")
+	pruefe(opt_skript.tasten_text("Escape") == "Escape", "Tastennamen englisch unverändert")
+	satz = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
+	pruefe(satz == "Use Mouldword's school report with Mouldword", "Zeigertext englisch: " + satz)
+	TranslationServer.set_locale(sprache_vorher)
 	menue._hinweis_schliessen()
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
+	var gesperrt := false
+	for c in menue.get_children():
+		if c is Control and not c is ColorRect and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.get_child_count() == 0:
+			gesperrt = true
+	pruefe(gesperrt, "nach „Verstanden“ kurz keine Klicks: Doppelklick trifft nicht „Beenden“ (GD-P-01)")
 	pruefe(menue._knoepfe.size() == 6, "sechs Kanäle")
 	var titel: Label = menue._haupt.get_node("Titel")
 	pruefe(titel.get_theme_font("font").resource_path.ends_with("pixelify-sans.ttf")
@@ -160,9 +187,14 @@ func _hauptmenue(spiel, einst) -> void:
 	opt._unhandled_input(rb)
 	opt._unhandled_input(rb)
 	pruefe(opt._reiter.current_tab == 4, "LB: zurück, vom ersten zum letzten Reiter")
+	TranslationServer.set_locale("en")
 	opt.zurueck.emit()
 	await _warten()
 	pruefe(menue.unter_offen() == null and menue._haupt.visible, "Optionen geschlossen")
+	pruefe(menue._knoepfe[1].text.ends_with(TranslationServer.translate(menue.KANAELE[1][0])) and titel.text == TranslationServer.translate("UI_SPIELTITEL"),
+		"Sprachwechsel: Hauptmenü gleich in der neuen Sprache (R5-P-02): %s" % menue._knoepfe[1].text)
+	TranslationServer.set_locale("de")
+	menue.texte_auffrischen(menue._haupt)
 	menue._ausloesen(4)
 	await _warten()
 	var liste = menue.unter_offen()
@@ -370,7 +402,7 @@ func _errungenschaften(erg) -> void:
 	await _warten()
 	pruefe(erg.ist_frei("FUENFKAMPF") and erg.ist_frei("DEJA_VU"), "Fünfkampf und Déjà-vu")
 	var alle: Array = erg.alle_nahansichten()
-	pruefe(alle.size() == 15, "15 Nahansichten im Spiel")
+	pruefe(alle.size() == 16, "16 Nahansichten im Spiel")
 	for n in alle.slice(1):
 		zustand.nahansicht_gesehen(n)
 	await _warten()
@@ -386,6 +418,39 @@ func _errungenschaften(erg) -> void:
 		"Errungenschaften bleiben über Spielstände (Datei)")
 	erg.freischalten("GIBT_ES_NICHT")
 	pruefe(erg.anzahl_frei() == 6, "unbekannte ID wird ignoriert")
+
+
+## Steuerungshilfe nach dem Einstieg (UX-Review U5): Maus- und Gamepad-Fassung, Tasten aus der
+## Belegung, „Nicht mehr zeigen“ schaltet die Einstellung ab, im Testmodus erscheint sie nicht.
+func _steuerhilfe(spiel, einst) -> void:
+	print("Steuerungshilfe")
+	var tafel_skript = load("res://oberflaeche/steuerung_hinweis.gd")
+	einst.setze("steuerung_hinweis", true)
+	var ohne := Node.new()
+	root.add_child(ohne)
+	await tafel_skript.zeigen(ohne)
+	pruefe(ohne.get_child_count() == 0, "Testmodus: keine Steuerungshilfe")
+	ohne.queue_free()
+	for pad in [false, true]:
+		var tafel = tafel_skript.new()
+		tafel.gamepad = pad
+		root.add_child(tafel)
+		await _warten()
+		var zeilen: Array = tafel.zeilen()
+		pruefe(zeilen.size() == 7, "Steuerungshilfe %s: sieben Zeilen" % ("Gamepad" if pad else "Maus"))
+		for z in zeilen:
+			pruefe(not str(z[0]).begins_with("UI_") and not str(z[1]).begins_with("UI_"),
+				"Steuerungshilfe: Text übersetzt (%s)" % str(z))
+		if not pad:
+			pruefe(zeilen[4][0] != "–" and zeilen[6][0] != "–", "Steuerungshilfe: Tasten aus der Belegung")
+			tafel.schliessen()
+			pruefe(einst.wert("steuerung_hinweis") == true, "ohne Haken bleibt die Steuerungshilfe an")
+		else:
+			tafel._nicht_mehr.button_pressed = true
+			tafel.schliessen()
+			pruefe(einst.wert("steuerung_hinweis") == false, "„Nicht mehr zeigen“ schaltet sie ab")
+		await _warten()
+	einst.setze("steuerung_hinweis", true)
 
 
 func _pad_taste(aktion: String, knopf: JoyButton) -> bool:

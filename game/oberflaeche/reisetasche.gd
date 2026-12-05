@@ -20,6 +20,9 @@ var tasche: CQReisetasche
 var _panel: Panel
 var _name: Label
 var _felder: Array[Control] = []
+## Feste Reihenfolge der Auslage (R5-W2-53): Gepacktes hinterlässt ein leeres Feld, die übrigen
+## Gegenstände rücken nicht nach, der zweite Klick trifft dasselbe Teil wie eben.
+var _reihe: Array[String] = []
 
 
 func _ready() -> void:
@@ -92,8 +95,12 @@ func _aufbauen() -> void:
 	for i in CQReisetasche.WAHLFAECHER:
 		var sn: String = tasche.wahl[i] if i < tasche.wahl.size() else ""
 		_feld(sn, Vector2(200 + i * ABSTAND, 51), true)
-	for i in tasche.auslage.size():
-		_feld(tasche.auslage[i], Vector2(16 + (i % JE_ZEILE) * ABSTAND, 131 + (i / JE_ZEILE) * ABSTAND), false)
+	for sn in tasche.auslage:
+		if not sn in _reihe:
+			_reihe.append(sn)
+	for i in _reihe.size():
+		var sn := _reihe[i] if _reihe[i] in tasche.auslage else ""
+		_feld(sn, Vector2(16 + (i % JE_ZEILE) * ABSTAND, 131 + (i / JE_ZEILE) * ABSTAND), false)
 	# Ab dem neunten Gegenstand wächst das Fenster um eine Zeile, der Name rutscht mit.
 	var mehr := (zeilen() - 1) * ABSTAND
 	_panel.size.y = PANEL_HOEHE + mehr
@@ -102,7 +109,7 @@ func _aufbauen() -> void:
 
 ## Zeilen der Auslage (mindestens eine).
 func zeilen() -> int:
-	return maxi(1, ceili(tasche.auslage.size() / float(JE_ZEILE)))
+	return maxi(1, ceili(maxi(_reihe.size(), tasche.auslage.size()) / float(JE_ZEILE)))
 
 
 ## Lage der Felder der Auslage im Fenster (für Tests: Kein Feld liegt auf einem anderen).

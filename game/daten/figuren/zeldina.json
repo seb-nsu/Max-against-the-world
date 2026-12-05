@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 104
   },
   "kiste_schwert": {
    "von": 16,
@@ -48,6 +49,40 @@
    "ms": 110,
    "schleife": true,
    "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "ruhe_gemalt": {
+   "von": 32,
+   "bilder": 4,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 36,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
     0,
     0,
     0,
@@ -69,6 +104,27 @@
     5,
     5,
     5
+   ]
+  },
+  "stab_fangen": {
+   "von": 42,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
    ]
   }
  }

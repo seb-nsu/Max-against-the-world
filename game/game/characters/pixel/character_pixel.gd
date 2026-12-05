@@ -105,13 +105,29 @@ func _play_talk() -> void:
 		return
 	if idle_animation == "schlafen":
 		play_animation("schlafen")
+	elif _steht() and talk_animation == "talk" and hat_animation("talk_stehen"):
+		# Review 21.11., R5-AN-52: Steht Pixel, redet er im Stehen weiter, statt für jeden Satz
+		# in die Sitzhaltung zu springen.
+		_gang_tempo(1.0)
+		play_animation("talk_stehen")
 	else:
 		super()
+
+
+## Steht Pixel gerade (Ruhe „stehen“ von der Szene gesetzt oder automatisch, solange er nicht sitzt)?
+func _steht() -> bool:
+	if idle_animation == "stehen":
+		return true
+	return (idle_animation == "idle" and _automatisch() and not _sitzt and not _abseits()
+		and hat_animation("stehen"))
 
 
 ## Vor P1 schläft Pixel: Benutzen (0220), nach zwei Versuchen kommentiert Opa (0230).
 ## Nach P1 startet Linksklick das Gespräch.
 func _on_click() -> void:
+	if Zustand.abschnitt == "welt-1" and C.player != self:
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0108")  # R5-W1-07: statt der Ersatzzeile
+		return
 	if Zustand.abschnitt != "prolog":
 		await Spiel.ersatz()  # ab Welt 1: Rätsel mit Pixel regelt der Raum (figur_benutzt)
 		return
@@ -121,13 +137,18 @@ func _on_click() -> void:
 	await Spiel.hingehen(self)
 	var n: int = int(Zustand.wert("P0_PIXEL_WECKVERSUCHE", 0)) + 1
 	Zustand.setze_wert("P0_PIXEL_WECKVERSUCHE", n)
-	await Spiel.sagen("MAX", "P0_DACH_MAX_0220")
+	# R5-P-14 (Sebastian, 03.12.2026): jeder Versuch eine eigene Zeile, der dritte zeigt aufs Futter
+	await Spiel.sagen("MAX", ["P0_DACH_MAX_0220", "P0_DACH_MAX_0222", "P0_DACH_MAX_0224"][clampi(n - 1, 0, 2)])
 	if n == 2:
 		await Spiel.sagen("OPA", "P0_DACH_OPA_0230")
 
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
 	if Zustand.abschnitt != "prolog":
+		if item.script_name == "ZiegenfellVorleger":
+			# GD-W1-15: Das Fell kommt erst an der Brücke dran (dort regelt es der Raum)
+			await Spiel.sagen("MAX", "W1_BRUE_MAX_0465")
+			return
 		await super(item)
 		return
 	await Spiel.hingehen(self)
@@ -152,3 +173,13 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await Spiel.sagen("MAX", "P0_DACH_MAX_1110")
 			return
 	await Spiel.ersatz()
+
+
+## R5-W1-07: In Welt 1 hat Pixel keine eigene Ansehen-Zeile im Bauplan; Max sagt 0106.
+func ansehen() -> String:
+	if Zustand.abschnitt == "welt-1" and not Spiel.ist_pixel() \
+			and not bauplan().get("ansehen", []).any(func(e): return Spiel.eintrag_passt(e)):
+		Hinweise.objekt_beruehrt(objekt_id())
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0106")
+		return "W1_WECH_MAX_0106"
+	return await super()

@@ -302,10 +302,12 @@ def baue(abschnitt):
             **({"tiefe": float(lay["tiefe"])} if "tiefe" in lay else {}),
             **({"skala": float(lay["skala"])} if "skala" in lay else {}),
             **({"tiefe_oben_y": float(lay["tiefe_oben_y"])} if "tiefe_oben_y" in lay else {}),
+            **({"figur_skala": {k: float(v) for k, v in lay["figur_skala"].items()}} if lay.get("figur_skala") else {}),
             **({"stufen": lay["stufen"]} if lay.get("stufen") else {}),
             **({"ambiente": lay["ambiente"]} if lay.get("ambiente") else {}),
             **({"vordergrund": lay["vordergrund"]} if lay.get("vordergrund") else {}),
             **({"licht": lay["licht"]} if lay.get("licht") else {}),
+            **({"licht_nach": lay["licht_nach"]} if lay.get("licht_nach") else {}),
             **({"leuchten": lay["leuchten"]} if lay.get("leuchten") else {}),
             **({"effekte": lay["effekte"]} if lay.get("effekte") else {}),
             **({"hintergrund_nach": lay["hintergrund_nach"]} if lay.get("hintergrund_nach") else {}),
@@ -317,9 +319,23 @@ def baue(abschnitt):
         }
         if raum["name_key"] not in texte:
             fehler.append(f"{raum['name_key']} fehlt in docs/uebersetzung/ui.csv")
+        gespraech = lay.get("gespraech") or {}
         for fid, pos in (lay.get("figuren") or {}).items():
             raum["figuren"].append({"id": fid, "script_name": pascal(fid), "pos": pos,
-                                    **({"blick": lay["blick"][fid]} if fid in (lay.get("blick") or {}) else {})})
+                                    **({"blick": lay["blick"][fid]} if fid in (lay.get("blick") or {}) else {}),
+                                    **({"gehe": gespraech[fid]} if fid in gespraech else {})})
+        # AP-05: Gesprächsplatz (wo Max sich zum Reden hinstellt) gehört zu einer Figur dieses Raums,
+        # liegt mindestens eine halbe Figurbreite neben ihr und nicht auf dem Platz einer anderen Figur.
+        plaetze = lay.get("figuren") or {}
+        for fid, g in gespraech.items():
+            if fid not in plaetze:
+                fehler.append(f"{r['id']}: Gesprächsplatz für {fid}, aber die Figur steht nicht im Raum")
+                continue
+            if abs(g[0] - plaetze[fid][0]) < 24:
+                fehler.append(f"{r['id']}: Gesprächsplatz von {fid} liegt in der Figur ({g} zu {plaetze[fid]})")
+            for anderer, p in plaetze.items():
+                if anderer != fid and abs(g[0] - p[0]) < 20 and abs(g[1] - p[1]) < 20:
+                    fehler.append(f"{r['id']}: Gesprächsplatz von {fid} liegt auf {anderer}")
         for ziel in r["ausgaenge"]:
             if ziel in (lay.get("faehre") or []) + (lay.get("wechsel") or []):
                 continue  # nur über Zeitfähre (Welt 2) oder Ebenenwechsel (Welt 3) erreichbar

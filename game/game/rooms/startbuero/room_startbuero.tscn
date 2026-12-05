@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dx7wv10d2xb6s" path="res://game/rooms/startbuero/room_startbuero.gd" id="1_aak36"]
 [ext_resource type="PackedScene" uid="uid://b8vrhr74maq8f" path="res://game/rooms/startbuero/walkable_areas/boden/walkable_area_boden.tscn" id="2_xdb8w"]
 [ext_resource type="PackedScene" uid="uid://b7ks8te6i7osr" path="res://game/rooms/startbuero/props/background/prop_background.tscn" id="3_sf3qo"]
-[ext_resource type="Texture2D" uid="uid://boc6nhgt4yngy" path="res://grafik/hintergruende/w2_bg_startbuero_v01.png" id="4_xdb8w"]
+[ext_resource type="Texture2D" uid="uid://c5jgk0hq28cwg" path="res://grafik/hintergruende/w2_bg_startbuero_v02.png" id="4_xdb8w"]
 [ext_resource type="PackedScene" uid="uid://vucfe61lqvmo" path="res://game/rooms/startbuero/props/leeres_formular/prop_leeres_formular.tscn" id="5_vby5e"]
 [ext_resource type="Texture2D" uid="uid://ydhwb0l0fxyx" path="res://grafik/props/leeres_formular.png" id="6_sf3qo"]
 [ext_resource type="PackedScene" uid="uid://c1hev80v06us7" path="res://game/rooms/startbuero/hotspots/formularberg/hotspot_formularberg.tscn" id="7_y81pa"]
@@ -84,7 +84,7 @@ interaction_polygon = PackedVector2Array(-120, -50, 120, -50, 120, 50, -120, 50)
 position = Vector2(87.5, 127.5)
 description = "UI_OBJ_AUSGANG_AGORA"
 baseline = 87
-walk_to_point = Vector2(12.5, 112.5)
+walk_to_point = Vector2(25.5, 112.5)
 cursor = 9
 interaction_polygon = PackedVector2Array(-32.5, -87.5, 32.5, -87.5, 32.5, 87.5, -32.5, 87.5)
 

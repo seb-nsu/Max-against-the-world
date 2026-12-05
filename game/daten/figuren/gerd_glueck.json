@@ -1,0 +1,206 @@
+{
+ "bild": [
+  158,
+  203
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 358,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 132,
+   "schleife": true
+  },
+  "reden_arme": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "rad_drehen": {
+   "von": 11,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "blister": {
+   "von": 14,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "preisschild": {
+   "von": 17,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "winken": {
+   "von": 20,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "laecheln_einfrieren": {
+   "von": 23,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "eigenwerbung": {
+   "von": 26,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "praesentieren": {
+   "von": 29,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (gerd_glueck) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

@@ -1,0 +1,50 @@
+{
+ "bild": [
+  150,
+  199
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 282,
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 153,
+   "schleife": true
+  },
+  "hebel": {
+   "von": 8,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": true,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (fabrikarbeiter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

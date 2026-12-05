@@ -107,6 +107,16 @@
       247
      ],
      "schatten": false
+    },
+    "steinblock": {
+     "bild": "res://grafik/props/steinblock_steinmetz.png",
+     "rect": [
+      684,
+      162,
+      58,
+      104
+     ],
+     "baseline": 264
     }
    },
    "effekte": [
@@ -231,7 +241,7 @@
      "id": "faehrmann",
      "script_name": "Faehrmann",
      "pos": [
-      235,
+      290,
       302
      ]
     },
@@ -698,6 +708,19 @@
       126
      ],
      "fps": 9
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/figuren/faecherwedler_gelb.png",
+     "bilder": 8,
+     "nur": 4,
+     "fps": 3,
+     "pos": [
+      842,
+      284
+     ],
+     "skala": 0.87,
+     "figur": true
     }
    ],
    "figuren": [
@@ -976,15 +999,6 @@
        "blasen": [
         "W2_THRO_MAX_0280"
        ]
-      },
-      {
-       "zeile": "W2_THRO_PIX_0290",
-       "sprecher": "PIX",
-       "blasen": [
-        "W2_THRO_PIX_0290",
-        "W2_THRO_PIX_0290_2"
-       ],
-       "bedingung_text": "nach dem Lesen"
       }
      ]
     },
@@ -1457,38 +1471,6 @@
      ]
     },
     {
-     "id": "traubensaft_amphore",
-     "script_name": "TraubensaftAmphore",
-     "name_key": "UI_OBJ_TRAUBENSAFT_AMPHORE",
-     "rect": [
-      492,
-      148,
-      45,
-      70
-     ],
-     "gehe": [
-      515,
-      255
-     ],
-     "ansehen": [
-      {
-       "zeile": "W2_KUCH_MAX_0100",
-       "sprecher": "MAX",
-       "blasen": [
-        "W2_KUCH_MAX_0100"
-       ]
-      },
-      {
-       "zeile": "W2_KUCH_MAX_0105",
-       "sprecher": "MAX",
-       "blasen": [
-        "W2_KUCH_MAX_0105"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
      "id": "dampf",
      "script_name": "Dampf",
      "name_key": "UI_OBJ_DAMPF",
@@ -1613,7 +1595,15 @@
      ],
      "textur": "res://grafik/props/traubensaft.png",
      "gegenstand": "traubensaft",
-     "ansehen": [],
+     "ansehen": [
+      {
+       "zeile": "W2_KUCH_MAX_0100",
+       "sprecher": "MAX",
+       "blasen": [
+        "W2_KUCH_MAX_0100"
+       ]
+      }
+     ],
      "nehmen": {
       "zeile": "W2_KUCH_MAX_0110",
       "sprecher": "MAX",
@@ -1736,6 +1726,10 @@
      "pos": [
       560,
       240
+     ],
+     "gehe": [
+      424,
+      282
      ]
     }
    ],
@@ -2036,7 +2030,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png",
    "farbe": "#8fae7a",
    "laufbereich": [
     [
@@ -2380,6 +2374,9 @@
     ]
    },
    "tiefe": 0.85,
+   "figur_skala": {
+    "cicero": 0.8
+   },
    "vordergrund": {
     "heuhaufen": {
      "bild": "res://grafik/props/heuhaufen.png",
@@ -2455,8 +2452,8 @@
      "id": "cicero",
      "script_name": "Cicero",
      "pos": [
-      762,
-      233
+      760,
+      239
      ]
     },
     {
@@ -2975,7 +2972,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v02.png",
    "farbe": "#a89a7c",
    "laufbereich": [
     [
@@ -3026,6 +3023,10 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "beamter_1": 0.68,
+    "beamter_2": 0.68
+   },
    "vordergrund": {
     "schalter_links": {
      "bild": "res://grafik/props/schalter_links_vorn.png",
@@ -3302,7 +3303,7 @@
       175
      ],
      "gehe": [
-      100,
+      113,
       240
      ],
      "erreichbar_ab": "R1",
@@ -3856,7 +3857,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png",
    "farbe": "#6f98b0",
    "laufbereich": [
     [
@@ -4382,6 +4383,9 @@
     ]
    },
    "tiefe": 0.8,
+   "figur_skala": {
+    "hieron": 0.8
+   },
    "vordergrund": {
     "wurfhebel": {
      "bild": "res://grafik/props/wurfhebel.png",
@@ -5126,6 +5130,12 @@
        "sprecher": "MAX",
        "blasen": [
         "W2_GRAB_MAX_0130"
+       ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R10b"
+        }
        ]
       },
       {
@@ -5134,7 +5144,26 @@
        "blasen": [
         "W2_GRAB_MAX_0135"
        ],
+       "bedingung": [
+        {
+         "art": "vor",
+         "raetsel": "R10b"
+        }
+       ],
        "mal": 2
+      },
+      {
+       "zeile": "W2_GRAB_MAX_0137",
+       "sprecher": "MAX",
+       "blasen": [
+        "W2_GRAB_MAX_0137"
+       ],
+       "bedingung": [
+        {
+         "art": "nach",
+         "raetsel": "R10b"
+        }
+       ]
       },
       {
        "zeile": "W2_GRAB_MAX_0260",
@@ -5644,7 +5673,16 @@
     "stadion"
    ],
    "tier": false,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W2_PARA_MAX_0058",
+     "sprecher": "MAX",
+     "blasen": [
+      "W2_PARA_MAX_0058"
+     ],
+     "raum": "stadion"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [],
    "gegenstand_auf": [],
@@ -6673,7 +6711,16 @@
     "stadion"
    ],
    "tier": false,
-   "ansehen": [],
+   "ansehen": [
+    {
+     "zeile": "W2_PARA_MAX_0057",
+     "sprecher": "MAX",
+     "blasen": [
+      "W2_PARA_MAX_0057"
+     ],
+     "raum": "stadion"
+    }
+   ],
    "pixel_auf": [],
    "pixel_redet": [],
    "gegenstand_auf": [],
@@ -9088,6 +9135,13 @@
       "sprecher": "MAX",
       "blasen": [
        "W2_KUCH_MAX_0140"
+      ]
+     },
+     {
+      "zeile": "W2_KUCH_MAX_0145",
+      "sprecher": "MAX",
+      "blasen": [
+       "W2_KUCH_MAX_0145"
       ]
      },
      {

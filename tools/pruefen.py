@@ -79,12 +79,27 @@ MAX_ZEICHEN = 120
 MAX_BLASE = 140
 # Erzählzeilen (NAR) stehen höchstens 8 s oben im Bild (13 Zeichen je Sekunde): 100 Zeichen je Blase
 MAX_NAR = 100
-# Längen (Blasen, NAR, englische Spalte) brechen ab für Abschnitte, die schon gekürzt sind
-# (Review 20.11., W3-11); die übrigen melden sie als Hinweis, bis sie gekürzt sind.
-LAENGE_STRENG_ORTE = ("prolog", "welt-1", "welt-2", "welt-3")   # deutsche Blasen über MAX_BLASE
-LAENGE_STRENG_PRAEFIX = ("W3_", "ZS3_")                          # dazu NAR-Länge und englische Spalte
+# Längen (Blasen, NAR, englische Spalte) brechen in allen Abschnitten ab (Entscheidung 192, 03.12.: zu lange
+# Zeilen werden an einer natürlichen Pause in DE und EN gleich mit „//“ geteilt, nie gekürzt). Ausgenommen sind
+# nur Zeilen ohne solche Pause; sie bleiben lang und melden sich als Hinweis. Test: tools/pruefen.py --hinweise
+# zeigt genau diese Zeilen, und eine geteilte Ausnahme meldet sich als „steht in LAENGE_AUSNAHMEN“.
+_OHNE_PAUSE = "Entscheidung 192: keine Satzgrenze, an der DE und EN gleich passen; nicht kürzen"
+LAENGE_AUSNAHMEN = {k: _OHNE_PAUSE for k in (
+    "W1_HOGG_NAR_0010", "W2_FINA_NAR_0070", "W4_KELL_NAR_0270", "W4_FABR_NAR_0020", "W4_EMPF_NAR_0010",
+    "W4_STUD_NAR_0100", "W4_STUD_NAR_0360", "FI_RUF_NAR_0060", "FI_RUF_NAR_0180", "FI_ABSP_NAR_0100",
+    "FI_ABSP_NAR_0130")}
+_laenge_gemeldet = set()
+
+
+def laenge_melden(zid, ort, text):
+    zid = zid.replace("\\", "")
+    if zid in LAENGE_AUSNAHMEN:
+        _laenge_gemeldet.add(zid)
+        H(ort, text)
+    else:
+        W(ort, text)
 # Festgelegte Zahl der Nahansichten im ganzen Spiel (entscheidungen.md)
-NAHANSICHTEN_GESAMT = 15
+NAHANSICHTEN_GESAMT = 16
 
 fehler, warnungen, hinweise = [], [], []
 
@@ -392,11 +407,10 @@ def pruefe_skript(ab, d, codes, kuerzel, alle_ids):
                 # Blasen über 140 Zeichen werden fünfzeilig und wachsen hinter die Porträts
                 # (Review Prolog und Welt 1, Fund 10): mit „//“ teilen
                 if len(teil.strip()) > MAX_BLASE:
-                    streng = any(a in ort for a in LAENGE_STRENG_ORTE) or roh.startswith(LAENGE_STRENG_PRAEFIX)
-                    (W if streng else H)(ort, f"{roh}: Blase mit {len(teil.strip())} Zeichen (über {MAX_BLASE}), mit „//“ teilen")
+                    laenge_melden(roh, ort, f"{roh}: Blase mit {len(teil.strip())} Zeichen (über {MAX_BLASE}), mit „//“ teilen")
                 if kz == "NAR" and len(teil.strip()) > MAX_NAR:
-                    (W if roh.startswith(LAENGE_STRENG_PRAEFIX) else H)(
-                        ort, f"{roh}: Erzählzeile mit {len(teil.strip())} Zeichen (über {MAX_NAR}), kürzen oder mit „//“ teilen")
+                    laenge_melden(roh, ort, f"{roh}: Erzählzeile mit {len(teil.strip())} Zeichen (über {MAX_NAR}), "
+                                            f"mit „//“ teilen (nicht kürzen, Entscheidung 192)")
                 for satz in re.split(r"(?<=[.!?…“])\s+", teil.strip()):
                     if len(satz) > MAX_ZEICHEN:
                         W(ort, f"{roh}: Satz mit {len(satz)} Zeichen passt in keine Blase (über {MAX_ZEICHEN}, teilen)")
@@ -593,7 +607,7 @@ def pruefe_nahansichten(alle):
 
 # Werte, die über die Abschnitte hinweg gelten (Zwischenspiele, Reisetasche, Finale) und deshalb
 # kein Präfix tragen. Neue Namen gehören nicht hierher, sondern bekommen ein Präfix.
-SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "EINKAUFSLISTE", "FINALE"}
+SCHALTER_OHNE_PRAEFIX = {"ZWISCHENSPIEL", "TASCHE", "FUNDKISTE", "FUNDKISTE_OBENAUF", "EINKAUFSLISTE", "FINALE"}
 
 
 def pruefe_code_schalter(alle):
@@ -646,9 +660,8 @@ def pruefe_englisch(alle_ids):
         grenze = MAX_NAR if z["sprecher"] == "NAR" else MAX_BLASE
         for k in da:
             if len(en[k]) > grenze:
-                (W if z["id"].startswith(LAENGE_STRENG_PRAEFIX) else H)(
-                    rel, f"{k}: englische Blase mit {len(en[k])} Zeichen (über {grenze}), "
-                         f"im Deutschen und Englischen an derselben Stelle teilen oder kürzen")
+                laenge_melden(z["id"], rel, f"{k}: englische Blase mit {len(en[k])} Zeichen (über {grenze}), "
+                                            f"im Deutschen und Englischen an derselben Stelle mit „//“ teilen")
     for k, text in en.items():
         if "//" in text:
             F(rel, f"{k}: „//“ im englischen Text (Kaskade über tools/en_eintragen.py eintragen)")
@@ -659,8 +672,7 @@ def pruefe_englisch(alle_ids):
 # Gespräche, die ohne „beendet das Gespräch“ auskommen, weil die Figur nach jeder Option selbst
 # geht (`_nach_option` liefert true). Alle übrigen brauchen eine beendende Option, sonst hing das
 # Spiel nach der letzten Wahl in einem leeren Menü (Review 17.11., Fund W2-29, Hermes).
-GESPRAECHE_OHNE_ABSCHIED = {"maklerin", "sitcom_vater", "sitcom_sohn", "fbi_agent",
-                            "fledermann", "wonder_wilma"}
+GESPRAECHE_OHNE_ABSCHIED = {"maklerin"}
 
 
 def pruefe_gespraeche():
@@ -677,11 +689,72 @@ def pruefe_gespraeche():
 
 
 # --------------------------------------------------------------------------
+# 6b. Regeln aus den Lessons, die ein Skript prüfen kann (AP-25, 03.12., Entscheidung 180a)
+# --------------------------------------------------------------------------
+
+# warp_mouse versetzt den echten Zeiger des Betriebssystems; Werkzeuge und Tests senden stattdessen
+# Mausereignisse (lessons-learned.md, „Testen und Durchspielen“). Erlaubt nur hier, mit Grund:
+WARP_MOUSE_ERLAUBT = {
+    "game/skripte/controller.gd": "Gamepad-Steuerung: der Zeiger ist die Maus und wird absichtlich bewegt",
+}
+# d.waehlen() prüft die Sichtbarkeit einer Option nicht; in Durchspiel- und Anspieltests Gespräche über das
+# Menü führen. Bis die vorhandenen Tests umgestellt sind (AP-24), nur Hinweis.
+DURCHSPIELTESTS = ("*durchlauf*.gd", "*anspiel*.gd")
+# Figuren nie mit bloßem position = setzen (Popochiu setzt die gepufferte Position zurück). Gemeldet wird
+# als Hinweis, wenn in den drei Folgezeilen kein sync_buffered_position/reset_buffered_position steht.
+FIGUR_POSITION = re.compile(r"\b(c|C\.\w+|figur|fig|char|charakter)\.position\s*=(?!=)")
+
+
+def pruefe_code_regeln():
+    spiel = ROOT / "game"
+    for datei in sorted(spiel.rglob("*.gd")):
+        rel = datei.relative_to(ROOT).as_posix()
+        if "/addons/" in rel:
+            continue
+        zeilen = datei.read_text(encoding="utf-8", errors="replace").splitlines()
+        for i, z in enumerate(zeilen, 1):
+            code = z.split("#", 1)[0]
+            if "warp_mouse" in code and rel not in WARP_MOUSE_ERLAUBT:
+                F(f"{rel}:{i}", "warp_mouse versetzt den echten Zeiger; Mausereignisse senden (Lessons, Testen)")
+            if FIGUR_POSITION.search(code) and "/tests/" not in rel:
+                folge = " ".join(zeilen[i:i + 3])
+                if "buffered_position" not in folge:
+                    H(f"{rel}:{i}", "Figur mit position = gesetzt ohne sync_buffered_position; Spiel.hinstellen nehmen")
+    for muster in DURCHSPIELTESTS:
+        for datei in sorted((spiel / "tests").glob(muster)):
+            rel = datei.relative_to(ROOT).as_posix()
+            for i, z in enumerate(datei.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if "waehlen(" in z.split("#", 1)[0] and "func " not in z:
+                    H(f"{rel}:{i}", "d.waehlen() prüft die Sichtbarkeit nicht; Gespräch über Menü und Abschied führen")
+    for rel in WARP_MOUSE_ERLAUBT:
+        if not (ROOT / rel).exists():
+            W(rel, "steht in WARP_MOUSE_ERLAUBT, gibt es aber nicht mehr (Liste aktuell halten)")
+
+
+# Review-Belege bleiben klein (WF-07, Entscheidung 187): neue Dateien über 2 MB gehören auf den Zweig
+# „belege“. Reviews bis 21.11. liegen schon in der Git-Geschichte und bleiben, wo sie sind.
+BELEG_GRENZE = 2 * 1024 * 1024
+BELEG_ALTBESTAND = {"2026-11-15", "2026-11-17", "2026-11-20", "2026-11-21"}
+
+
+def pruefe_belege():
+    wurzel = ROOT / "docs" / "review"
+    if not wurzel.is_dir():
+        return
+    for review in sorted(wurzel.iterdir()):
+        if not review.is_dir() or review.name in BELEG_ALTBESTAND:
+            continue
+        for datei in review.rglob("*"):
+            if datei.is_file() and datei.stat().st_size > BELEG_GRENZE:
+                W(datei.relative_to(ROOT).as_posix(),
+                  f"{datei.stat().st_size // 1024 // 1024} MB; Belege über 2 MB auf den Zweig „belege“ (WF-07)")
+
+# --------------------------------------------------------------------------
 # 7. Raumszenen gegen Bauplan und Bilder (Review 20.11., W3-R02-01 und W3-12)
 # --------------------------------------------------------------------------
 
 PLATZHALTER_FARBE = (228, 166, 114)
-KLICKFLAECHEN_GEPRUEFT = {"welt-3"}      # Abschnitte, deren Klickflächen schon nach W3-19 gesetzt sind   # orange Prop-Platzhalter aus tools/godot_raeume.py (#e4a672)
+KLICKFLAECHEN_GEPRUEFT = {"welt-3"}      # Abschnitte, deren Klickflächen schon nach W3-19 gesetzt sind (Warnung); alle übrigen als Hinweis (AP-24, WF-11)
 
 
 def png_lesen(pfad):
@@ -773,20 +846,19 @@ def pruefe_raumszenen():
             if not fertig:
                 continue
             # Klickflächen am fertigen Bild: Ausgänge mindestens 50 px breit, nichts unter der Leiste oben
-            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); gilt ab Welt 3, die
-            # älteren Abschnitte haben noch Flächen bis an den Rand (Review 17.11., X-06/X-07)
+            # (y < 24) und nichts über den Bildrand hinaus (Review 20.11., W3-19); seit AP-24 (WF-11) für
+            # alle Abschnitte: Warnung, wo die Flächen schon nachgezogen sind, sonst Hinweis (bis AP-17 Teil 2)
             klickflaechen = r.get("hotspots", []) + r.get("ausgaenge", []) + r.get("props", [])
-            if bauplan.stem not in KLICKFLAECHEN_GEPRUEFT:
-                klickflaechen = []
+            melde = W if bauplan.stem in KLICKFLAECHEN_GEPRUEFT else H
             for h in klickflaechen:
                 x, y, w, hh = h["rect"]
                 art = "Ausgang" if h in r.get("ausgaenge", []) else "Klickfläche"
                 if art == "Ausgang" and w < 50 and not h.get("versteckt"):
-                    W(ort, f"{art} {h['id']} ist nur {w} px breit (mindestens 50)")
+                    melde(ort, f"{art} {h['id']} ist nur {w} px breit (mindestens 50)")
                 if y < 24:
-                    W(ort, f"{art} {h['id']} beginnt bei y {y}, unter der Leiste oben (ab y 24)")
+                    melde(ort, f"{art} {h['id']} beginnt bei y {y}, unter der Leiste oben (ab y 24)")
                 if x < 0 or x + w > r["groesse"][0] or y + hh > r["groesse"][1]:
-                    W(ort, f"{art} {h['id']} ragt über den Bildrand ({h['rect']})")
+                    melde(ort, f"{art} {h['id']} ragt über den Bildrand ({h['rect']})")
             for knoten in re.finditer(r'^\[node name="([^"]+)" parent="Props"[^\]]*\]\n((?:[^\[\n].*\n)*)',
                                       text, re.M):
                 if knoten.group(1) == "Background":
@@ -828,7 +900,11 @@ def main():
     pruefe_nahansichten(alle)
     pruefe_code_schalter(alle)
     pruefe_englisch(alle_ids)
+    for zid in sorted(set(LAENGE_AUSNAHMEN) - _laenge_gemeldet):
+        W("tools/pruefen.py", f"{zid} steht in LAENGE_AUSNAHMEN, ist aber nicht mehr zu lang (Liste aktuell halten)")
     pruefe_gespraeche()
+    pruefe_code_regeln()
+    pruefe_belege()
     pruefe_raumszenen()
     import importlib.util
     spec = importlib.util.spec_from_file_location("diagramme", Path(__file__).with_name("diagramme.py"))

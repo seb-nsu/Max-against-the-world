@@ -56,6 +56,9 @@ static func heimat(sn: String) -> Array:
 
 
 static func figuren_anwenden(raum: PopochiuRoom) -> void:
+	# GD-W1-11: Die Pfote zählt ab der ersten Ziege nicht mehr „null“ (auch für alte Spielstände)
+	if (Zustand.ist("W1_ZIEGE_FOLGT") or Zustand.ist("W1_XXL_GELIEFERT")) and not Zustand.ist("W1_ERSTE_ZIEGE"):
+		Zustand.setze("W1_ERSTE_ZIEGE")
 	var i := 0
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
 		var f := folgt(sn)
@@ -66,13 +69,17 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		if da and not raum.has_character(sn):
 			Spiel.figur_hier(sn, true, pos)
 		elif da and (f or (sn in ABNEHMER and raum.has_marker("Abnehmer"))):
-			C.get_character(sn).position = pos
+			Spiel.hinstellen(C.get_character(sn), pos)
 		elif not da:
 			Spiel.figur_hier(sn, false)
 		# Jede anwesende Figur bekommt einen eigenen Platz (Review 17.11., W1-10: Zeldina und die
 		# XXL-Ziege standen beide auf Platz 0 an der Brücke)
 		if da:
 			i += 1
+	# R5-W1-12 (Sebastian, 03.12.2026): Nach R9 hält Toadi auf dem Dorfplatz die Stellung, im
+	# Klassenzimmer steht er dann nicht mehr (keine vierte Figur hinter Max)
+	if Zustand.geloest("R9") and raum.script_name == "Klassenzimmer" and raum.has_character("Toadi"):
+		Spiel.figur_hier("Toadi", false)
 	if is_instance_valid(C.Pixel):
 		# Pixel im Ziegenfell: eigenes Bild, wenn es eins gibt (grafik/figuren/pixel_ziege.png), sonst Fellfarbe
 		var fell := Zustand.ist("W1_PIXEL_IM_FELL")
@@ -83,9 +90,44 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		C.Pixel.modulate = FELL_FARBE if fell and not eigenes_bild else Color.WHITE
 
 
+## R5-W1-30: Die Abnehmer stehen nicht in einer Reihe vor Smaugi, sondern verteilt: Humbert
+## vorn links (nicht am Eingang, dort steht Max), Grimmzahn und Zeldina rechts gestaffelt. Smaugi,
+## Schwert und Goldhaufen bleiben frei.
+const ABNEHMER_PLAETZE := [Vector2(245, 342), Vector2(520, 300), Vector2(600, 338)]
+
+
+## R5-AN-77 (c), R5-AN-75 (d): Begleiter gehen nach einer Szene zu ihrem Platz bei Max, statt beim
+## nächsten _zustand_anwenden() dorthin zu springen. Wartet höchstens 4 Sekunden.
+static func begleiter_hinlaufen(raum: PopochiuRoom) -> void:
+	if Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
+		return
+	var i := 0
+	var laufen: Array = []
+	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
+		if sn == HUMBERT and raum.script_name == "Taverne":
+			continue
+		var f := folgt(sn)
+		var da: bool = f or raum.script_name in heimat(sn)
+		if f and raum.has_character(sn):
+			var c := C.get_character(sn) as CQFigur
+			var ziel := _platz(raum, i, sn)
+			if is_instance_valid(c) and c.position.distance_to(ziel) > 4.0:
+				c.laufen_zu(ziel, 90.0)
+				laufen.append(c)
+		if da:
+			i += 1
+	var zeit := 0.0
+	while zeit < 4.0 and laufen.any(func(c): return is_instance_valid(c) and c.is_moving):
+		await raum.get_tree().process_frame
+		zeit += raum.get_process_delta_time()
+
+
 static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 	if sn in ABNEHMER and raum.has_method("has_marker") and raum.has_marker("Abnehmer"):
-		return raum.get_marker_position("Abnehmer") + Vector2(72 * ABNEHMER.find(sn), 0)
+		return ABNEHMER_PLAETZE[ABNEHMER.find(sn)]
+	# Die XXL-Ziege ist zu groß für den Wartplatz am Schild: eigener Platz, wo der Raum einen hat (GD-W1-10)
+	if sn == XXL and raum.has_method("has_marker") and raum.has_marker("Xxl"):
+		return raum.get_marker_position("Xxl")
 	if raum.has_method("has_marker") and raum.has_marker("Ziegen"):
 		return raum.get_marker_position("Ziegen") + Vector2(48 * i, 0)
 	var basis: Vector2 = C.Max.position if is_instance_valid(C.Max) else Vector2(320, 320)
@@ -99,7 +141,53 @@ static func _platz(raum: PopochiuRoom, i: int, sn := "") -> Vector2:
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 	if art == "hinweis_vorher" and obj == "R11a":
 		return passwort_fehlt()
+	if art == "hinweis_wegweiser":
+		return _hinweis_wegweiser()
+	if art == "notizbuch_zusatz":
+		return passwort_teile()
+	if art == "bedingung_text":
+		return _bedingung_text(str(obj))
 	return null
+
+
+## Bedingungen in Worten aus dem Skript (Ansehen-Zeilen, AP-19); null, wenn unbekannt.
+func _bedingung_text(text: String) -> Variant:
+	match text:
+		"solange Berta draufsitzt":
+			return not Zustand.ist("W1_BERTA_WEG")
+		"Berta auf dem Dachbalken":
+			return Zustand.ist("W1_BERTA_WEG")
+	return null
+
+
+## [gelöst, Raum noch nie betreten, Zeile]; „start“ gilt immer (R5-W1-02, Sebastian 03.12.2026)
+const WEGWEISER := [["start", "taverne", "W1_HINT_PIX_0020"], ["R4", "zauberwald", "W1_HINT_PIX_0030"],
+	["R8", "luftschloss", "W1_HINT_PIX_0040"], ["R9", "bergwerk", "W1_HINT_PIX_0050"],
+	["R10", "turmkeller", "W1_HINT_PIX_0060"]]
+
+
+## „Nichts offen“, weil der nächste Schritt in einem noch nie betretenen Raum liegt: ein Satz, der den
+## Ort nennt. Sonst null (dann W1_HINT_PIX_0010).
+static func _hinweis_wegweiser() -> Variant:
+	for w in WEGWEISER:
+		if (w[0] == "start" or Zustand.geloest(w[0])) and not Zustand.war_in(w[1]):
+			return w[2]
+	return null
+
+
+## Notizbuch, Seite 2: gefundene Passwort-Teile unter eigener Überschrift (GD-W1-06, Sebastian
+## 03.12.2026). Gleiche Bedingungen wie passwort_fehlt; zusammengesetzt wird nichts.
+static func passwort_teile() -> Array:
+	var teile := []
+	if Zustand.ist("W1_PASSWORT_MO"):
+		teile.append("·UI_NB_PW_MO")
+	if "zeugnis" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_KNUDDEL")
+	if Zustand.geloest("R10"):
+		teile.append("·UI_NB_PW_PUDDI")
+	if "luftschloss_kritzelei" in Zustand.nahansichten:
+		teile.append("·UI_NB_PW_BAERCHEN")
+	return ["UI_NB_PASSWORT"] + teile if not teile.is_empty() else []
 
 
 ## Zeile zum ersten fehlenden Passwort-Teil (Reihenfolge des Passworts), "" wenn alle da sind.

@@ -1,0 +1,43 @@
+{
+ "bild": [
+  80,
+  103
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 358,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 141,
+   "schleife": true
+  },
+  "eincremen": {
+   "von": 8,
+   "bilder": 2,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "quelle": "tools/grafik_w4/gesten_w4.py (geier) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+}

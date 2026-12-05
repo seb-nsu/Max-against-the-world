@@ -17,7 +17,7 @@ Szene. Der Wirbel spuckt Max auf das Kopfsteinpflaster, Pixel landet auf allen v
 | W1\_ANK\_MAX\_0060 | Max | Stimmt. Dann darf ich ihn jetzt ja ganz offiziell lesen. | zieht den Zettel aus der Reisetasche |
 | W1\_ANK\_OPA\_0070 | Opa (Zettel, Max liest vor) | „Das Ei muss ganz bleiben. Alles hängt davon ab.“ | Nahansicht Zettel, Opas Handschrift |
 | W1\_ANK\_MAX\_0080 | Max | Opa vertraut mir ein Ei an. Der Mann kennt mich doch. | steckt den Zettel weg |
-| W1\_ANK\_PIX\_0090 | Pixel | Er hat es zweimal unterstrichen. Das tut dein Großvater nur, wenn er Angst hat. // Oder Hunger. Nach meiner Erfahrung meistens beides, und meistens kurz vor dem Abendessen. |  |
+| W1\_ANK\_PIX\_0090 | Pixel | Er hat es zweimal unterstrichen. Das tut dein Großvater nur, wenn er Angst hat. // Oder Hunger. Bei mir sieht das genauso aus, meistens kurz vor dem Abendessen. |  |
 | W1\_ANK\_TOA\_0100 | Toadi (aus dem Off) | Hilfe! Hilfe! Ein Held! Da ist ein Held! | Rennen-Animation von rechts |
 | W1\_ANK\_MAX\_0110 | Max | Wo? Ich seh keinen. | dreht sich um |
 | W1\_ANK\_TOA\_0120 | Toadi | Du! Du siehst aus wie einer! Also, fast. An der Haltung arbeiten wir noch, aber die Grundform stimmt! | Keuchen-Animation |
@@ -53,6 +53,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_PIX\_0145 | Pixel | Die Katze auf der Statue schaut nach links. Da ist nichts. Sie blufft. | Ansehen: Statue, Pixel, zweites Mal |
 | W1\_DORF\_MAX\_0150 | Max | Ein Dorfbrett. Das ist hier wohl das Internet: Alle pinnen was dran, und keiner liest es. | Ansehen: Dorfbrett |
 | W1\_DORF\_MAX\_0155 | Max | Ein Zettel sucht einen Helden, ein anderer sucht einen Hund. Der Hund hat deutlich mehr Rückmeldungen. | Ansehen: Dorfbrett, zweites Mal |
+| W1\_DORF\_MAX\_0157 | Max | Ich hab nichts zum Anpinnen. Höchstens einen Zettel mit „Bin gleich zurück“, und das stimmt hier für keinen. | Benutzen: Dorfbrett |
 | W1\_DORF\_MAX\_0160 | Max | „Rotkäppchens Lieferdienst. Alles, was Oma nicht mehr trägt. In zehn Minuten da oder der Korb ist gratis.“ | Ansehen: Bestellzettel am Dorfbrett |
 | W1\_DORF\_MAX\_0165 | Max | Unten klein: „Achtung, Wolf im Lieferbereich. Nicht füttern, nicht reden, nicht Oma nennen.“ | Ansehen: Bestellzettel am Dorfbrett, zweites Mal |
 | W1\_DORF\_MAX\_0170 | Max | Ein Bestellzettel. Den nehm ich mit, man weiß ja nie, wann man mal dringend eine Lieferung braucht. | Nehmen: Bestellzettel |
@@ -67,8 +68,11 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_PIX\_0235 | Pixel | Ich habe soeben beschlossen, Wolken doch zu mögen, unter einer einzigen Bedingung: // Ich wohne oben, und die Wolke wohnt unten. So herum hat die Natur das, wie ich finde, auch gemeint. | Ansehen: Luftschloss, Pixel, zweites Mal |
 | W1\_DORF\_MAX\_0240 | Max | „Einer für alles. Ausverkauf.“ Wenn ein Ring für alles im Angebot ist, stimmt was nicht mit ihm. | Ansehen: Ring-Laden |
 | W1\_DORF\_MAX\_0245 | Max | Im Schaufenster liegt ein Zettel: „Ringe bitte nicht ins Feuer werfen. Rückgabe ausgeschlossen.“ | Ansehen: Ring-Laden, zweites Mal |
+| W1\_DORF\_MAX\_0247 | Max | Zu. Gollo verkauft nur einen einzigen Ring, und der ist gerade nicht da. | Benutzen: Ring-Laden |
 | W1\_DORF\_MAX\_0250 | Max | Ein Stall, aber kein Pferd weit und breit, nur zwei Kokosnusshälften. Trotzdem hab ich sofort das Geräusch im Ohr. | Ansehen: Stall mit Kokosnüssen |
 | W1\_DORF\_MAX\_0255 | Max | Ich hab die zwei Hälften aneinandergeklopft. Klapp-klapp. Jetzt will ich auf einem unsichtbaren Pferd losreiten, und keiner hält mich auf. | Ansehen: Stall mit Kokosnüssen, zweites Mal |
+| W1\_DORF\_MAX\_0256 | Max | Ich klapper nicht mit den Kokosnüssen. Am Ende kommt noch jemand angeritten, ganz ohne Pferd. | Benutzen: Stall mit Kokosnüssen |
+| W1\_DORF\_MAX\_0257 | Max | Toadi. Ein Pilz mit Dienervertrag und sehr viel Gefühl. Er hüpft, wenn er nervös ist. Also eigentlich immer. | Ansehen: Toadi |
 | W1\_DORF\_MAX\_0260 | Max | „Zum tänzelnden Pony-Express.“ Klingt nach einem Lieferdienst, bei dem man vorher noch was trinken kann. | Ansehen: Taverne von außen |
 | W1\_DORF\_MAX\_0265 | Max | Ein Schild im Fenster: „Kein Zutritt für Ringträger mit Begleitung.“ Die hatten hier schon Ärger. | Ansehen: Taverne von außen, zweites Mal |
 | W1\_DORF\_MAX\_0270 | Max | Da drin hämmert jemand, und da drin meckert jemand. Ich hoffe sehr, dass das zwei verschiedene sind. | Ansehen: Schmiede von außen |
@@ -86,6 +90,8 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_MAX\_0335 | Max | Ganz oben bewegt sich was. Hoffentlich nur ein Riese, der kurz Hallo sagen will und dann wieder geht. | Ansehen: Bohnenranke, zweites Mal; nach R8 |
 | W1\_DORF\_PIX\_0340 | Pixel | Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch. // Genauer gesagt: Ich lasse sie hochhalten. Von dir. | Ansehen: Bohnenranke, Pixel; nach R8 |
 | W1\_DORF\_PIX\_0345 | Pixel | Ich habe gründlich nachgedacht und bin zu folgendem Ergebnis gekommen: Ich klettere immer noch nicht. // Aber ich zeige dir gern, wie man elegant zusieht, während andere klettern. Auch das ist eine Kunst. | Ansehen: Bohnenranke, Pixel, zweites Mal; nach R8 |
+| W1\_DORF\_MAX\_0348 | Max | Ein Holzeimer am Brunnenrand. Der hat schon eine Menge Wünsche hochgezogen. | Ansehen: Eimer |
+| W1\_DORF\_MAX\_1015 | Max | Eine Ziege in Übergröße. Wenn die sich hinlegt, ist der Dorfplatz voll. | Ansehen: XXL-Ziege |
 | W1\_DORF\_MAX\_0350 | Max | Ein Eimer am Brunnen. Den leih ich mir aus. Der Brunnen hat genickt. | Nehmen: Eimer |
 | W1\_DORF\_MAX\_0360 | Max | Eimer voll. Wasser aus einem Wunschbrunnen. Ich frag mich, ob das jetzt so was wie Premium-Wasser ist. | Eimer auf Brunnen |
 | W1\_DORF\_PIX\_0370 | Pixel | Wunschwasser. Ich wünsche mir hiermit, dass du es nicht über mich kippst. // Und sieh an, es funktioniert. Ich werde diesen Brunnen weiterempfehlen. | nach 0360 |
@@ -96,7 +102,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_PIX\_0400 | Pixel | Ich wollte sie lediglich probieren. Unter Fachleuten nennt man das Qualitätskontrolle. // Es ist ein anstrengender Beruf, und keiner dankt es einem. | nach 0390 |
 | W1\_DORF\_PIX\_0410 | Pixel | Pergament, Pilzgeruch und Panikschweiß. Toadi hat dieses Brett heute schon mindestens viermal gelesen. // Vermutlich in der Hoffnung, dass irgendwann etwas anderes draufsteht. | Pixel schnuppert: Dorfbrett |
 | W1\_DORF\_PIX\_0420 | Pixel | Es riecht nach Kokos und kein bisschen nach Pferd. Das Pferd ist eine Lüge, // und das sage ich dir als jemand, der sich mit Lügen auskennt. Beruflich, gewissermaßen. | Pixel schnuppert: Stall |
-| W1\_DORF\_TOA\_0430 | Toadi | Eine Katze! Ist sie gefährlich? Sie sieht aus, als hätte sie Meinungen! | Pixel auf Toadi |
+| W1\_DORF\_TOA\_0430 | Toadi | Eine Katze! Ist sie gefährlich? Sie guckt, als wüsste sie alles besser! | Pixel auf Toadi |
 
 Gespräch mit Toadi. Max fragt, Toadi antwortet; gelesene Optionen werden grau. Toadi folgt Max auf dem Dorfplatz und in Hoggelwarz, sonst wartet er; zu den Szenen im Wasserschloss, im Zauberwald (Rätsel 7), im Luftschloss und im Thronsaal rennt er herbei.
 
@@ -151,7 +157,7 @@ Rätsel 3, zweite Ziege: Max heftet den Bestellzettel ans Dorfbrett, Rotkäppche
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
 | W1\_DORF\_MAX\_0910 | Max | „Eine Ziege, Größe: mittel.“ Abschicken. | Bestellzettel auf Dorfbrett; pinnt ihn an |
-| W1\_DORF\_NAR\_0920 | – | Ein Fahrradhupen-Geräusch. Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes. | Szene ohne Text |
+| W1\_DORF\_NAR\_0920 | – | Ein Fahrradhupen-Geräusch. // Rotkäppchen rollt mit dem Lieferkarren heran, hinter ihr trottet etwas Großes. | Szene ohne Text |
 | W1\_DORF\_ROT\_0930 | Rotkäppchen | Lieferung für … Max? Eine Ziege, Größe mittel. Mittel war leider aus, ich hab dir XXL mitgebracht. Da wächst du schon noch rein. | winkt |
 | W1\_DORF\_XXL\_0940 | XXL-Ziege | Mäh. | sehr tief |
 | W1\_DORF\_MAX\_0950 | Max | Das ist keine Ziege. Das ist ein Sofa mit Hörnern. |  |
@@ -160,18 +166,20 @@ Rätsel 3, zweite Ziege: Max heftet den Bestellzettel ans Dorfbrett, Rotkäppche
 | W1\_DORF\_ROT\_0980 | Rotkäppchen | Trinkgeld wäre lieb. Oma hat große Zähne, das heißt gar nichts, aber die Zahnarztrechnung ist echt. | fährt weg Richtung Wald |
 | W1\_DORF\_XXL\_0990 | XXL-Ziege | Määäh. | Pixel redet mit XXL-Ziege |
 | W1\_DORF\_PIX\_1000 | Pixel | Sie sagt, sie hatte Lieferstress und möchte jetzt bitte nicht angefasst werden. // Außerdem findet sie, du hast ein ehrliches Gesicht. Ziegen sind, das muss man leider sagen, miserable Menschenkenner. | Übersetzung |
-| W1\_DORF\_MAX\_1010 | Max | Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird. | nach Lieferung, wenn die Schmiede-Ziege schon dabei ist |
+| W1\_DORF\_MAX\_1010 | Max | Zwei Ziegen. Der Troll will aber drei, und ich hab so ein Gefühl, dass der dritte Teil unangenehm wird. | nach Lieferung, wenn die Schmiede-Ziege schon dabei ist und Max die Troll-Brücke kennt |
+| W1\_DORF\_MAX\_1012 | Max | Zwei Ziegen. Vor drei Tagen hatte ich noch nicht mal einen Hamster. | statt 1010, solange Max noch nie an der Troll-Brücke war (R5-W1-10) |
 
 Rätsel 8, die Bohnenranke. Max pflanzt die Bohne in den Erdfleck und gießt mit dem Eimer Brunnenwasser.
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
+| W1\_DORF\_MAX\_1105 | Max | Ich gieß doch keinen leeren Fleck. Erst muss da was rein, das wachsen will. | Eimer (leer oder voll) auf Erdfleck, bevor die Bohne drin ist |
 | W1\_DORF\_MAX\_1110 | Max | Bohne rein, Erde drauf. Ich war mal richtig gut in Bio, ungefähr eine Stunde lang. | Zauberbohne auf Erdfleck; Pflanz-Animation |
 | W1\_DORF\_PIX\_1120 | Pixel | Sie wartet auf Wasser, nicht auf Applaus. Ich weiß das, weil ich morgens vor meinem Napf genauso daliege. | Benutzen: gepflanzte Bohne ohne Wasser |
 | W1\_DORF\_MAX\_1130 | Max | Die soll wachsen, nicht schwimmen. | Zauberbohne auf Brunnen |
-| W1\_DORF\_MAX\_1140 | Max | Gießen. Und jetzt warten wir drei Wochen, oder – | Eimer mit Wasser auf gepflanzte Bohne; Gieß-Animation |
+| W1\_DORF\_MAX\_1140 | Max | Gießen. Und jetzt warten wir drei Wochen, oder … | Eimer mit Wasser auf gepflanzte Bohne; Gieß-Animation |
 | W1\_DORF\_NAR\_1150 | – | Die Ranke schießt aus dem Boden, schraubt sich am Brunnen vorbei und verschwindet in den Wolken. | Wachsen-Animation, Kamera folgt kurz nach oben |
-| W1\_DORF\_MAX\_1160 | Max | Okay. Das ging schneller als jeder Download bei Opa, und der hat immerhin Glasfaser bestellt. Vor drei Jahren. |  |
+| W1\_DORF\_MAX\_1160 | Max | Das ging schneller als jeder Download bei Opa. Und der hat Glasfaser bestellt. Vor drei Jahren. |  |
 | W1\_DORF\_PIX\_1170 | Pixel | Bis in die Wolken, und das ganz ohne Dünger. Dein Großvater würde sofort ein Patent anmelden. // Und er würde es Bohn-O-Mat nennen. Ich kenne ihn, er kann nicht anders. |  |
 | W1\_DORF\_TOA\_1180 | Toadi | Eine Bohnenranke! Sie ist da oben! Ganz bestimmt da oben! |  |
 | W1\_DORF\_MAX\_1190 | Max | Und wenn nicht? |  |
@@ -183,7 +191,7 @@ Zurufe auf dem Dorfplatz (Pixel, nach 45 Sekunden ohne Eingabe):
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W1\_DORF\_PIX\_1310 | Pixel | Der Brunnen gurgelt. Ich glaube, er hat Hunger, denn ich kenne dieses Geräusch sehr gut, und zwar von innen. | Zuruf |
-| W1\_DORF\_PIX\_1320 | Pixel | Das Schloss da oben bewegt sich nicht. Entweder ist es gut festgemacht oder sehr faul. // Ich respektiere beides, das Zweite allerdings ein wenig mehr. | Zuruf |
+| W1\_DORF\_PIX\_1320 | Pixel | Das Schloss da oben bewegt sich nicht. Es ist gut festgemacht oder sehr faul. // Ich hoffe auf faul. Mit so einem Schloss könnte ich mich anfreunden. | Zuruf |
 | W1\_DORF\_PIX\_1330 | Pixel | Toadi hat dich in zwei Minuten dreimal angesehen, voller Hoffnung. Er erwartet Heldentum. // Enttäusch ihn bitte sanft. Er ist ein Pilz, und Pilze sind empfindlich. | Zuruf; solange Toadi im Raum ist |
 
 ## 3. Taverne „Zum tänzelnden Pony-Express“: Der Taverne-Coup
@@ -208,13 +216,14 @@ Ansehen in der Taverne:
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_0110 | Max | Ein Tresen voller Krüge und Flecken. Jeder Fleck hat eine Geschichte. Der große da hat eine Fortsetzung. | Tresen |
 | W1\_TAV\_MAX\_0115 | Max | Unter dem Tresen klebt ein Zettel: „Anschreiben nur für Zwerge. Die zahlen wenigstens in Gold.“ | Tresen, zweites Mal |
-| W1\_TAV\_MAX\_0120 | Max | Ein Topf voll blubberndem Käse. Gollo nennt das Vulkan. Ich nenne das Abendessen. | Fondue-Topf |
+| W1\_TAV\_MAX\_0120 | Max | Ein Topf voll blubberndem Käse. Gollo sagt Vulkan dazu. Für mich sieht das nach Abendessen aus, mit Brandblase als Vorspeise. | Fondue-Topf |
 | W1\_TAV\_MAX\_0125 | Max | Am Topfrand ist etwas eingeritzt: „Nichts hineinwerfen, was flüstert.“ | Fondue-Topf, zweites Mal |
 | W1\_TAV\_PIX\_0130 | Pixel | Käse. Heiß und flüssig. Ich würde hineinsteigen, wenn ich schwimmen könnte. // Ich kann es nicht, und zwar aus Prinzip. Meine Vorfahren haben das Wasser schon immer den Fischen überlassen. | Fondue-Topf, Pixel |
 | W1\_TAV\_MAX\_0140 | Max | Die Wirtskatze. Sie sitzt unter dem Topf wie ein Türsteher mit Schleife, und ich steh nicht auf der Liste. | Minka |
 | W1\_TAV\_PIX\_0150 | Pixel | Sie ist weiß. Sie ist elegant. Sie trägt eine Schleife. // Ich bin verloren, junger Mann, vollkommen verloren. Und wenn du das irgendjemandem erzählst, bist du es auch. | Minka, Pixel |
 | W1\_TAV\_MAX\_0160 | Max | Die Kellertür. Da unten liegt der Wein, und Humbert geht nur runter, wenn es wirklich sein muss. | Kellertür |
 | W1\_TAV\_MAX\_0165 | Max | Auf der Schwelle liegt Staub, und darin ist kein einziger Fußabdruck. Da war lange keiner unten. | Kellertür, zweites Mal |
+| W1\_TAV\_MAX\_0167 | Max | Abgeschlossen. Den Schlüssel hat Humbert, und der geht nur für sehr guten Wein runter. | Benutzen: Kellertür |
 | W1\_TAV\_MAX\_0170 | Max | „Gesucht: Drache. Belohnung: fünf Goldmünzen.“ Da ist jemand ziemlich optimistisch, was Drachen angeht. | Steckbrief-Plakat Drache |
 | W1\_TAV\_MAX\_0175 | Max | Darunter steht kleiner: „Bitte nicht lebend bringen. Der letzte hat die Theke angezündet.“ | Steckbrief-Plakat Drache, zweites Mal |
 | W1\_TAV\_MAX\_0180 | Max | Ein Huhn im Korb. Es guckt mich an, als würde ich ihm noch Geld schulden. | Huhn |
@@ -246,7 +255,7 @@ Ansehen in der Taverne:
 | W1\_TAV\_MAX\_0350 | Max | Der Wirt. Er poliert denselben Krug, seit wir hier sind. Vielleicht ist das einfach der einzige, den er hat. | Humbert |
 | W1\_TAV\_MAX\_0360 | Max | Ein kleiner Mann in einem viel zu großen Mantel. Er hält sein Kästchen fest wie ein Handy bei einem Prozent. | Gollo |
 | W1\_TAV\_PIX\_0370 | Pixel | Ziege. Alte Ziege. Nass gewordene alte Ziege. // Mein schlimmster Albtraum hat soeben eine Oberfläche bekommen, und man legt sie hier auch noch vor die Tür. | Pixel schnuppert: Vorleger |
-| W1\_TAV\_PIX\_0380 | Pixel | Kälte, Staub und Rüben. Und irgendwo ganz unten ein Etikett, an dem keine Flasche hängt. // Ich rieche so etwas. Fehlende Dinge haben einen ganz eigenen, enttäuschten Geruch. | Pixel schnuppert: Kellertür |
+| W1\_TAV\_PIX\_0380 | Pixel | Da unten ist es kalt, und es riecht nach Rüben. Ganz hinten hängt ein Etikett, an dem keine Flasche mehr ist. // Ich rieche so etwas. Fehlende Dinge haben einen ganz eigenen, enttäuschten Geruch. | Pixel schnuppert: Kellertür |
 | W1\_TAV\_PIX\_0390 | Pixel | Rost und Zuneigung. Humbert poliert mit Gefühl, das rieche ich deutlich. // Ich finde es, offen gesagt, ein wenig unangenehm. So hat mich noch nie jemand poliert. | Pixel schnuppert: Schwerter |
 | W1\_TAV\_HUM\_0400 | Humbert | Eine Katze! Hallo, Kleiner. Minka hat einen Freund? Minka hat sonst nur Feinde. | Pixel auf Humbert |
 | W1\_TAV\_GOL\_0410 | Gollo | Eine Katze. Katzen mögen keine Ringe. Katzen mögen gar nichts. Wir sind uns ähnlich. | Pixel auf Gollo |
@@ -304,6 +313,7 @@ Rätsel 1a: Pixel umgarnt Minka. Der Spieler wechselt zu Pixel und redet mit der
 | --- | --- | --- | --- |
 | W1\_TAV\_MIN\_0910 | Minka | Chhh! | Max benutzt Minka oder Fondue-Topf; Minka faucht |
 | W1\_TAV\_MAX\_0920 | Max | Sie faucht. Das war ein Nein. Ein sehr deutliches. | nach 0910 |
+| W1\_TAV\_MAX\_0925 | Max | Freie Bahn zum Vulkan. Aber reinwerfen soll Gollo seinen Ring, nicht ich. | Benutzen: Fondue-Topf, wenn Minka und Humbert weg sind, vor R1 |
 | W1\_TAV\_PIX\_0930 | Pixel | An den Topf komme ich nicht, solange Madame dort sitzt. Und ich würde es auch niemals wagen. // Noch nicht, jedenfalls. Ein Kater weiß, wann er warten muss. | Pixel benutzt Fondue-Topf, Minka da |
 | W1\_TAV\_MIN\_0940 | Minka | Miau? | Pixel redet mit Minka |
 | W1\_TAV\_PIX\_0950 | Pixel | Madame. Ihr Fell hat die Farbe von Sahne, die noch nie etwas Falsches getan hat. | Umgarnen-Animation beginnt |
@@ -348,6 +358,8 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_1410 | Max | Den nehm ich mit. Humbert sieht's nicht, der poliert. | Nehmen: Ziegenfell-Vorleger |
 | W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. // Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne. | nach 1410 |
+| W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf Berta. Sie guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
+| W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
 | W1\_TAV\_HUH\_1426 | Huhn | Gack! | nach 1425 |
 | W1\_TAV\_PIX\_1427 | Pixel | Frag sie doch erst mal, was sie will. Ich übersetze, gegen Gebühr. // Die Gebühr ist Thunfisch. Das weißt du, und Berta ahnt es. | nach 1425, erstes Mal |
@@ -374,7 +386,7 @@ Zurufe in der Taverne (Pixel):
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W1\_TAV\_PIX\_1610 | Pixel | Der Käse blubbert seit zehn Minuten vor sich hin. Er will gegessen werden, ich höre so etwas. // Es ist eine Gabe. Eine schwere Gabe, wenn man sie nicht nutzen darf. | Zuruf |
+| W1\_TAV\_PIX\_1610 | Pixel | Der Käse blubbert seit zehn Minuten vor sich hin. Er will gegessen werden, ich höre so etwas. // Er wird langsam ungeduldig. Ich übrigens auch, und ich blubbere nicht mal. | Zuruf |
 | W1\_TAV\_PIX\_1620 | Pixel | Humbert poliert, Gollo zittert, Minka starrt, und du stehst. // Das ist eine Taverne, kein Wachsfigurenkabinett. Irgendwer sollte irgendetwas tun. | Zuruf; vor R1 |
 | W1\_TAV\_PIX\_1630 | Pixel | Von hier oben sehe ich alles, und vor allem sehe ich, dass du nichts tust. // Es ist ein schöner Ausblick. Nur die Handlung fehlt. | Zuruf; Pixel auf dem Balken |
 
@@ -392,10 +404,11 @@ Der Schmied schmiedet nur noch Kochgeschirr, seit die Ziege bei ihm wohnt. Hier 
 | W1\_SCHM\_MAX\_0035 | Max | Ich hab draufgeklopft, und er klingt wie ein Gong. Irgendwo verbeugt sich jetzt bestimmt jemand. | Ansehen: Amboss, zweites Mal |
 | W1\_SCHM\_MAX\_0040 | Max | Pfannen, Töpfe, Kellen, und alle haben ein Namensschild. Das mit den Namen ist hier im Dorf wohl ansteckend. | Ansehen: Kochgeschirr |
 | W1\_SCHM\_MAX\_0045 | Max | Die Pfanne heißt „Brutzelbart“, der Topf heißt „Tiefgang“. Wie die Kelle heißt, will ich gar nicht wissen. | Ansehen: Kochgeschirr, zweites Mal |
+| W1\_SCHM\_MAX\_0047 | Max | Die Töpfe haben Namensschilder. Ich nehm keinen mit, der Schmied würde jeden einzeln vermissen. | Benutzen: Kochgeschirr |
 | W1\_SCHM\_MAX\_0050 | Max | Eine weiße Ziege mit Glöckchen. Sie hat ein Schwert im Maul und kaut darauf rum wie auf einem Kaugummi. | Ansehen: Schmiede-Ziege |
 | W1\_SCHM\_MAX\_0055 | Max | Das Glöckchen bimmelt, wenn sie kaut. Der Schmied zuckt jedes Mal. | Ansehen: Schmiede-Ziege, zweites Mal |
 | W1\_SCHM\_PIX\_0060 | Pixel | Sie frisst Eisen. Ich fresse Thunfisch. Wir sind beide Spezialisten, // aber nur einer von uns beweist dabei Geschmack, und ich möchte niemanden beschämen, indem ich sage, wer. | Ansehen: Schmiede-Ziege, Pixel |
-| W1\_SCHM\_PIX\_0065 | Pixel | Sie hat mir gerade zugezwinkert. Ich zwinkere nicht zurück, denn wir sind Rivalen. // Worum wir konkurrieren, weiß ich nicht genau. Aber ich werde gewinnen, und zwar aus Prinzip. | Ansehen: Schmiede-Ziege, Pixel, zweites Mal |
+| W1\_SCHM\_PIX\_0065 | Pixel | Sie hat mir gerade zugezwinkert. Ich zwinkere nicht zurück, denn wir sind Rivalen. // Worum wir konkurrieren, weiß ich nicht genau. Aber ich werde gewinnen, schon aus Gewohnheit. | Ansehen: Schmiede-Ziege, Pixel, zweites Mal |
 | W1\_SCHM\_MAX\_0070 | Max | Der Schmied. Roter Bart, Ruß im Gesicht und der Blick von einem Mann, der seine Ziege nicht mehr liebt. | Ansehen: Schmied |
 | W1\_SCHM\_MAX\_0075 | Max | Er streichelt der Ziege über den Kopf und zieht die Hand ganz schnell zurück. Er liebt sie doch noch, nur sehr vorsichtig. | Ansehen: Schmied, zweites Mal |
 | W1\_SCHM\_MAX\_0080 | Max | Ein leerer Krug, und auf seinem Namensschild steht auch nichts. Da war der Schmied wohl noch nicht so weit. | Ansehen: Krug beim Kochgeschirr |
@@ -484,6 +497,7 @@ Rätsel 2. Drei Kandidaten auf dem Samtkissen: Zahnstocher, Zollstock, Kochlöff
 | W1\_STAB\_MAX\_0085 | Max | Eine Fliege tanzt im Licht. Sie ist der einzige Kunde, den ich hier bisher gesehen hab. | Ansehen: Fenster, zweites Mal |
 | W1\_STAB\_MAX\_0090 | Max | Der Stabmacher. Sein Monokel ist so groß, dass er mich wahrscheinlich in 4K sieht. | Ansehen: Stabmacher |
 | W1\_STAB\_MAX\_0095 | Max | Er nickt, als hätte er mich schon erwartet. Hoffentlich hat er nicht auch meinen Stab erwartet, ich hab nämlich keinen. | Ansehen: Stabmacher, zweites Mal |
+| W1\_STAB\_MAX\_0097 | Max | Käse für den Stabmacher? Der nimmt nur Bezahlung, die nicht tropft. | Käsefondue auf Stabmacher |
 | W1\_STAB\_MAX\_0100 | Max | Leer. Aber sehr schön leer. | Benutzen: Schachtel im Regal |
 | W1\_STAB\_STA\_0110 | Stabmacher | Oho, ein Kater. Schnurrhaare in Stabqualität. Darf ich eins? Nur eins? Nein? Schade. | Pixel auf Stabmacher |
 | W1\_STAB\_PIX\_0120 | Pixel | Staub, Samt und Hoffnung. Hauptsächlich Staub. // Die Hoffnung riecht schon ein wenig abgestanden, aber das sage ich ihm lieber nicht. | Pixel schnuppert: Theke |
@@ -519,10 +533,10 @@ Lösung und Fehlversuche von Rätsel 2:
 | --- | --- | --- | --- |
 | W1\_STAB\_MAX\_0410 | Max | Ein Zahnstocher. Er wählt mich nicht, er pikst mich nur. | Nehmen: Zahnstocher |
 | W1\_STAB\_STA\_0420 | Stabmacher | Nicht gewählt. Das sehe ich an deinem Gesicht. Und an dem Blutstropfen. | nach 0410 |
-| W1\_STAB\_MAX\_0430 | Max | Zwei Meter ausgeklappt. Ich fühl mich nicht gewählt, ich fühl mich bloß vermessen. | Nehmen: Zollstock |
+| W1\_STAB\_MAX\_0430 | Max | Zwei Meter ausgeklappt. Ich fühl mich bloß vermessen. | Nehmen: Zollstock |
 | W1\_STAB\_MAX\_0440 | Max | Ein Kochlöffel. Er liegt in meiner Hand, und dann fällt er raus. Nicht gewählt, würde ich sagen. | Nehmen: Kochlöffel, kommt ins Inventar |
 | W1\_STAB\_STA\_0450 | Stabmacher | Er muss an dir hängen bleiben. Von selbst. Oder fast von selbst, ich schaue nicht so genau hin. | nach 0440 |
-| W1\_STAB\_MAX\_0460 | Max | Zahnstocher mit Käse. Das ist ein Partysnack, kein Zauberstab. | Käsefondue auf Zahnstocher |
+| W1\_STAB\_MAX\_0460 | Max | Zahnstocher mit Käse. Damit verzaubere ich höchstens ein Buffet. | Käsefondue auf Zahnstocher |
 | W1\_STAB\_MAX\_0470 | Max | Käse auf den Zollstock? Dann hätte ich zwei Meter Snack. Klingt gar nicht schlecht, aber nein. | Käsefondue auf Zollstock |
 | W1\_STAB\_MAX\_0480 | Max | Thunfisch klebt nicht, Thunfisch stinkt. Das ist laut Pixel ein wichtiger Unterschied. | Thunfischdose auf Kochlöffel |
 | W1\_STAB\_PIX\_0490 | Pixel | Thunfisch stinkt nicht. Thunfisch duftet, junger Mann. // Noch so eine Beleidigung, und ich wechsle die Seite. Ich weiß noch nicht, auf welche, aber es wird nicht deine sein. | nach 0480 |
@@ -532,10 +546,10 @@ Lösung und Fehlversuche von Rätsel 2:
 | W1\_STAB\_STA\_0530 | Stabmacher | Alle großen Berufungen haben einen Grund. Honig, Käse, Schicksal. Nimm ihn. Und nimm die Socke, als Probestück für die Schule. | gibt die Sortierende Socke |
 | W1\_STAB\_PIX\_0540 | Pixel | Eine Socke, die sortiert. Und ich kenne eine Nase, die interpretiert. // Die beiden hätten sich viel zu sagen, und ich wäre gern dabei, wenn sie es tun. |  |
 | W1\_STAB\_MAX\_0550 | Max | Klebt. Ich nenne das eine Bindung. | Ansehen: Kochlöffel-Zauberstab im Inventar |
-| W1\_STAB\_MAX\_0555 | Max | Mein Zauberstab, gemacht aus Holz, Käse und Hoffnung. Zwei davon sind haltbar. | Ansehen: Kochlöffel-Zauberstab im Inventar, zweites Mal |
+| W1\_STAB\_MAX\_0555 | Max | Mein Zauberstab. Ein Kochlöffel mit Käse dran. Haltbar ist davon nur der Löffel. | Ansehen: Kochlöffel-Zauberstab im Inventar, zweites Mal |
 | W1\_STAB\_MAX\_0560 | Max | Eine rot-weiß gestreifte Socke. Sie sortiert, aber wonach, weiß keiner so genau. | Ansehen: Sortierende Socke |
 | W1\_STAB\_MAX\_0565 | Max | Sie hat sich gerade selbst nach Farbe sortiert, rot zu rot und weiß zu weiß. Für eine Socke ist sie erstaunlich ordentlich. | Ansehen: Sortierende Socke, zweites Mal |
-| W1\_STAB\_PIX\_0570 | Pixel | Sie hat mich soeben einsortiert, und zwar unter „Edel“. // Ich mag sie. Endlich jemand in diesem Königreich, der einen Blick für Qualität hat. | Ansehen: Socke, Pixel |
+| W1\_STAB\_PIX\_0570 | Pixel | Sie hat mich soeben einsortiert, und zwar unter „Edel“. // Ich mag sie. In diesem Königreich hat sonst niemand einen Blick für Qualität. | Ansehen: Socke, Pixel |
 | W1\_STAB\_PIX\_0575 | Pixel | Sie hat mich ein zweites Mal einsortiert, diesmal unter „Unbezahlbar“. // Ich werde ihr ewig treu sein. Oder wenigstens bis zum nächsten Thunfisch. | Ansehen: Socke, Pixel, zweites Mal |
 | W1\_STAB\_MAX\_0580 | Max | Hm. Hm. Hmm. Sie denkt nach, und zwar über mich. Das macht sonst eigentlich keiner. | Benutzen: Socke im Inventar |
 | W1\_STAB\_MAX\_0590 | Max | Schwing. Nichts. Noch nichts. Aber es hat sich schon ziemlich dramatisch angefühlt. | Benutzen: Kochlöffel-Zauberstab ohne Ziel; Schwing-Animation |
@@ -577,11 +591,13 @@ Ansehen im Klassenzimmer:
 | --- | --- | --- | --- |
 | W1\_HOGG\_MAX\_0110 | Max | Schiefe Schulbänke, und unter jeder klebt Kaugummi, wette ich. | Schulbank |
 | W1\_HOGG\_MAX\_0115 | Max | In eine Bank ist ein Herz geritzt: „A. + Kelle“. Der Schulleiter saß hier selbst mal. | Schulbank, zweites Mal |
-| W1\_HOGG\_MAX\_0120 | Max | Eine leere Tafel. Entweder hat Alwin nichts zu sagen, oder er hat schon wieder alles vergessen. | Tafel |
+| W1\_HOGG\_MAX\_0120 | Max | Eine leere Tafel. Alwin hat den Stoff vergessen, und die Tafel petzt nicht. | Tafel |
 | W1\_HOGG\_MAX\_0125 | Max | Ganz unten in der Ecke steht doch was: „Nicht wegwischen!“ Drumherum ist alles weggewischt. | Tafel, zweites Mal |
-| W1\_HOGG\_MAX\_0130 | Max | Ein Kessel, in dem schon etwas Grünes blubbert. Alwin nennt das Grundlage. Ich nenne das verdächtig. | Kessel; vor dem Brauen |
+| W1\_HOGG\_MAX\_0130 | Max | Ein Kessel, in dem schon etwas Grünes blubbert. Alwin sagt, das ist die Grundlage. Wofür, sagt er nicht. | Kessel; vor dem Brauen |
 | W1\_HOGG\_MAX\_0135 | Max | Ich hab reingeguckt. Am Boden klebt eine Nudel. Hier wurde schon mal was anderes gekocht als Zaubertrank. | Kessel, zweites Mal; vor dem Brauen |
-| W1\_HOGG\_MAX\_0140 | Max | Sechs braune Flaschen mit vertauschten Etiketten, und zwei davon sind deutlich größer. Das ist entweder Magie oder Marketing. | Flaschenregal |
+| W1\_HOGG\_MAX\_0137 | Max | Nur rühren bringt nichts. Ein Zaubertrank braucht Zutaten, und zwar mehr als Hoffnung. | Benutzen: Kessel; vor dem Brauen |
+| W1\_HOGG\_MAX\_0147 | Max | Kein Etikett, nur ein Korken. Was da drin ist, verrät höchstens eine Nase, die besser ist als meine. | Flaschen 1 bis 6: Max sieht eine davon an |
+| W1\_HOGG\_MAX\_0140 | Max | Sechs braune Flaschen ohne Etikett, und zwei davon sind deutlich größer. Das ist entweder Magie oder Marketing. | Flaschenregal |
 | W1\_HOGG\_MAX\_0145 | Max | Am Regalbrett kleben sechs Kleberänder. Die Etiketten gab es also mal, und jemand wollte sie nicht mehr. | Flaschenregal, zweites Mal |
 | W1\_HOGG\_PIX\_0150 | Pixel | Sechs Flaschen, kein Etikett. Ich rieche sie von hier aus, alle sechs. // Aber ich lasse mich bitten. Mindestens zweimal, und beim zweiten Mal bitte mit mehr Gefühl. | Flaschenregal, Pixel |
 | W1\_HOGG\_MAX\_0160 | Max | Hohe Fenster. Draußen ist Wetter, drinnen ist Stundenplan. | Fenster |
@@ -611,7 +627,7 @@ Gespräch mit Alwin (ab Prüfungsbeginn):
 | W1\_HOGG\_MAX\_0950 | Max | In welchem Schloss? |  |
 | W1\_HOGG\_ALW\_0960 | Alwin | In einem Luftschloss. Also nirgends. Die Milch hat da oben trotzdem einen schöneren Ausblick als ich. |  |
 | W1\_HOGG\_MAX\_0370 | Max | Was hat es mit dem Regal auf sich? | Option Alwin (bleibt) |
-| W1\_HOGG\_ALW\_0380 | Alwin |  Sechs Flaschen. Die Etiketten hat jemand vertauscht. Vermutlich ich. // Mein Zettel sagt dir, welche die richtige ist. In Reimen. Ich war mal Barde.  | gibt Alwins Hinweiszettel |
+| W1\_HOGG\_ALW\_0380 | Alwin | Sechs Flaschen. Die Etiketten hat jemand abgemacht. Vermutlich ich. // Mein Zettel sagt dir, welche die richtige ist. In Reimen. Ich war mal Barde.  | gibt Alwins Hinweiszettel |
 | W1\_HOGG\_MAX\_0970 | Max | Kannst du mir nicht einfach sagen, welche es ist? |  |
 | W1\_HOGG\_ALW\_0980 | Alwin | Könnte ich. Aber dann hätte ich den Reim umsonst geschrieben. Ich habe vier Tage an „Schleim“ gesessen. |  |
 | W1\_HOGG\_MAX\_0985 | Max | Was reimt sich denn auf „Schleim“? |  |
@@ -634,6 +650,7 @@ Rätsel 6, Teil 1: die Zutaten. Reihenfolge egal. Nach der dritten Zutat verlang
 | W1\_HOGG\_MAX\_0510 | Max | Ei rein. Es blubbert gelb, so wie bei jedem Pfannkuchen. | Ei auf Kessel |
 | W1\_HOGG\_MAX\_0520 | Max | Milch rein. Der ganze Krug. | Ziegenmilch auf Kessel |
 | W1\_HOGG\_PIX\_0530 | Pixel | Du hast die ganze Milch in einen Kessel gekippt, ohne einen einzigen Tropfen für den Kater. // Ich merke mir das. Lebenslang. Und Katzen haben, wie du weißt, neun davon. | nach 0520 |
+| W1\_HOGG\_MAX\_0525 | Max | Leer. Da muss erst Milch rein, sonst rühr ich nur heiße Luft. | Max hält den leeren Krug über den Kessel |
 | W1\_HOGG\_MAX\_0540 | Max | Pilz rein, und jetzt leuchtet es. Ich hab einen Pfannkuchen mit eingebauter Beleuchtung gemacht. | Leuchtpilz auf Kessel |
 | W1\_HOGG\_ALW\_0550 | Alwin | Nicht den Fisch! Das wäre eine Quiche! | Thunfischdose auf Kessel |
 | W1\_HOGG\_MAX\_0560 | Max | Käse rein, und es wird ein Auflauf. Alwin hat bestimmt Regeln dagegen. Glaube ich zumindest. | Käsefondue auf Kessel |
@@ -650,7 +667,7 @@ Rätsel 6, Teil 2: die sechs Flaschen. Alwins Zettel als Nahansicht, Pixels zwei
 | W1\_HOGG\_MAX\_0630 | Max | Rechts daneben. Hoffentlich von mir aus gesehen, sonst werd ich gleich ein Pilz. | Nahansicht, Max |
 | W1\_HOGG\_PIX\_0640 | Pixel | Brennnessel. So riechen Pflanzen, wenn sie beleidigt sind, und diese hier ist sehr beleidigt. | Pixel schnuppert: Flasche 1 |
 | W1\_HOGG\_PIX\_0650 | Pixel | Pilz, und zwar bitter. Wer das trinkt, wird selbst einer. // Ich habe das soeben erfunden und bin mir trotzdem vollkommen sicher. | Pixel schnuppert: Flasche 2 |
-| W1\_HOGG\_PIX\_0660 | Pixel | Zitrone, Honig und ein Hauch von Ärger. Das könnte alles Mögliche sein. // Ich lege mich nicht fest. Das machen nur Hunde. | Pixel schnuppert: Flasche 3 |
+| W1\_HOGG\_PIX\_0660 | Pixel | Zitrone und Honig. Dahinter kommt noch etwas, das mir nicht gefällt. Das könnte alles Mögliche sein. // Ich lege mich nicht fest. Das machen nur Hunde. | Pixel schnuppert: Flasche 3 |
 | W1\_HOGG\_PIX\_0670 | Pixel | Der Trank! Ganz sicher! Er riecht nach Erfolg und Zitrone und … Meer. // Erfolg riecht nach Meer, das weiß doch jeder. Meine Nase bürgt dafür. | Pixel schnuppert: Flasche 4 (Fischöl); die Nase lügt |
 | W1\_HOGG\_PIX\_0680 | Pixel | Pilzgift, genau wie in der anderen Großen. Die beiden Riesen sind Zwillinge, und keiner von beiden ist nett. | Pixel schnuppert: Flasche 5 |
 | W1\_HOGG\_PIX\_0690 | Pixel | Brennnessel, am Rand des Regals. Da steht nie, was man sucht. Das weiß sogar der Zettel, und der ist aus Papier. | Pixel schnuppert: Flasche 6 |
@@ -675,7 +692,7 @@ Rätsel 6, Teil 2: die sechs Flaschen. Alwins Zettel als Nahansicht, Pixels zwei
 | W1\_HOGG\_MAX\_0875 | Max | Ich halt die Hand drüber, und es wird ein bisschen hell. Für ein Nachtlicht reicht's, für einen Dunklen Lord eher nicht. | Ansehen: Leuchttrank im Inventar, zweites Mal |
 | W1\_HOGG\_MAX\_0880 | Max | Die Prüfung hab ich schon bestanden. Noch ein Trank, und Alwin stellt mich am Ende noch als Lehrer ein. | Flasche auf Kessel; nach R6 |
 | W1\_HOGG\_MAX\_0890 | Max | Bei Betragen steht eine Eins mit Sternchen, und unten drunter: „herausragend böse“. Das hat er sich bestimmt eingerahmt. | Ansehen: Zeugnis im Inventar, öffnet die Nahansicht (erstes Ansehen nach der Szene) |
-| W1\_HOGG\_MAX\_0930 | Max | Eine Flasche, deren Etikett lügt. Ob das mutig ist oder dumm, entscheidet gleich der Kessel. | Max nimmt eine der sechs Flaschen aus dem Regal; vor R6b |
+| W1\_HOGG\_MAX\_0930 | Max | Eine Flasche ohne Etikett und ohne Garantie. Ob das mutig ist oder dumm, entscheidet gleich der Kessel. | Max nimmt eine der sechs Flaschen aus dem Regal; vor R6b |
 | W1\_HOGG\_MAX\_0940 | Max | Eine Flasche pro Versuch. Wenn ich zwei auf einmal reinkippe, kommt bestimmt kein Trank raus, sondern Chaos. | Reserve, kommt nicht vor (seit Review Fund 13 tauscht Max die Flaschen, 0946) |
 | W1\_HOGG\_MAX\_0945 | Max | Zurück ins Regal. Ich hab's mir anders überlegt, das darf man bei Zaubertränken. | Max klickt mit der getragenen Flasche auf ihren leeren Platz im Regal |
 | W1\_HOGG\_MAX\_0946 | Max | Ich stell die hier zurück. Dann eben die. | Max greift zu einer anderen Flasche, während er eine trägt; tauscht |
@@ -684,7 +701,7 @@ Zurufe im Klassenzimmer (Pixel):
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W1\_HOGG\_PIX\_0910 | Pixel | Der Kessel blubbert, die Flaschen schweigen, und Alwin summt ein Rezept. // Du könntest ruhig mitmachen. Wenigstens beim Summen. | Zuruf |
+| W1\_HOGG\_PIX\_0910 | Pixel | Alwin summt ein Rezept, und der Kessel blubbert im Takt. // Du könntest ruhig mitmachen. Wenigstens beim Summen. | Zuruf |
 | W1\_HOGG\_PIX\_0920 | Pixel | Der Besen im Schrank zuckt immer noch, er träumt von meinen Haaren. // Ich fühle mich gleichzeitig geschmeichelt und bedroht, und das ist bei mir ein seltener Zustand. | Zuruf |
 
 ## 7. Troll-Brücke: Das Märchen nach Satzung
@@ -703,7 +720,7 @@ Rätsel 3 (dritte Ziege) und Rätsel 4 (a, b, c). Waldemar steht kerzengerade ne
 | W1\_BRUE\_WAL\_0050 | Waldemar (Schild) |  Paragraf 2: Jeder Bock spricht seinen Satz. Der Kleine: „Friss mich nicht, mein Bruder ist fetter.“ // Der Mittlere: „Friss mich nicht, mein Bruder ist noch fetter.“ Der Große: „Friss mich doch, wenn du dich traust.“  | Nahansicht Satzung |
 | W1\_BRUE\_WAL\_0060 | Waldemar (Schild) | Paragraf 3: Der Troll geht ins Wasser. Paragraf 14b: Leihgaben sind zurückzugeben. | Nahansicht Satzung |
 | W1\_BRUE\_MAX\_0070 | Max | „Der Troll geht ins Wasser.“ Steht da wirklich so. Von Reinfallen steht da nichts, und von einem Fluss auch nicht. | Nahansicht, Max; Hinweis R4c |
-| W1\_BRUE\_PIX\_0080 | Pixel | Holz, Farbe und Pedanterie. Jemand hat jeden Paragrafen einzeln poliert. // Mit einem Taschentuch und sehr viel Liebe. | Schild, Pixel schnuppert |
+| W1\_BRUE\_PIX\_0080 | Pixel | Frische Farbe auf altem Holz. Jemand hat jeden Paragrafen einzeln poliert. // Mit einem Taschentuch und sehr viel Liebe. | Schild, Pixel schnuppert |
 | W1\_BRUE\_MAX\_0090 | Max | Ein Grammophon unter der Brücke. Der Troll hört heimlich Musicals, und ich werde das keinem erzählen. | Ansehen: Grammophon |
 | W1\_BRUE\_MAX\_0095 | Max | Die Platte heißt „Troll-Musicals, Folge 2“. Folge 1 liegt völlig zerkratzt daneben, die wurde offensichtlich sehr geliebt. | Ansehen: Grammophon, zweites Mal |
 | W1\_BRUE\_MAX\_0100 | Max | Notenblätter. „Der Troll und ich, eine Ballade in drei Paragrafen.“ Eigenkomposition. | Ansehen: Notenblätter |
@@ -719,17 +736,17 @@ Rätsel 3 (dritte Ziege) und Rätsel 4 (a, b, c). Waldemar steht kerzengerade ne
 | W1\_BRUE\_MAX\_0170 | Max | Da geht's in den Wald, aber nur am Troll vorbei. Also eher noch nicht. | Ansehen: Waldweg; vor R4 |
 | W1\_BRUE\_MAX\_0175 | Max | Der Weg zeigt auf mich, und der Troll auch. Beide sagen „noch nicht“, nur einer davon lauter. | Ansehen: Waldweg, zweites Mal; vor R4 |
 | W1\_BRUE\_WAL\_0180 | Waldemar | Eine Katze. Paragraf 9: Katzen queren die Brücke jederzeit. Keine hat es je getan. Alle wollten das Ziegenritual sehen. | Pixel auf Waldemar |
-| W1\_BRUE\_MAX\_0190 | Max | Da sitzt ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen. | Benutzen: Brücke; vor R4 |
+| W1\_BRUE\_MAX\_0190 | Max | Da steht ein Troll mit Regelbuch. Da geh ich nicht einfach drüber, das endet bestimmt mit einem Paragrafen. | Benutzen: Brücke; vor R4 |
 
 Gespräch mit Waldemar:
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| W1\_BRUE\_MAX\_0210 | Max | Lass mich rüber. | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0210 | Max | Lass mich rüber. | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0220 | Waldemar | Regel eins: Niemand überquert die Brücke, bevor das Märchen abgelaufen ist. Regel zwei: siehe Regel eins. Regel drei: Lies das Schild. | tippt aufs Regelbuch |
 | W1\_BRUE\_MAX\_0221 | Max | Und wenn ich einfach rüberlaufe? |  |
 | W1\_BRUE\_WAL\_0222 | Waldemar | Dann stelle ich mich in den Weg. Sehr höflich, aber sehr breit. | macht sich breit |
-| W1\_BRUE\_MAX\_0230 | Max | Welches Märchen? | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0230 | Max | Welches Märchen? | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0240 | Waldemar | Das mit den drei Ziegenböcken. Klein, mittel, groß, jeder sagt seinen Satz, und am Ende gehe ich ins Wasser. // Das ist der Teil, den ich … nun. Ich kann nicht schwimmen. Aber Regel ist Regel. | räuspert sich |
 | W1\_BRUE\_MAX\_1240 | Max | Und das findest du gut? |  |
 | W1\_BRUE\_WAL\_1250 | Waldemar | Gut nicht. Aber es steht so in der Satzung. Ohne Satzung wäre ich nur ein großer Mann unter einer Brücke. |  |
@@ -739,7 +756,7 @@ Gespräch mit Waldemar:
 | W1\_BRUE\_WAL\_0262 | Waldemar | Alle. Am liebsten das mit der Katze, die auf dem Dach singt. Ich weine jedes Mal. Laut Satzung nur innerlich. | flüstert |
 | W1\_BRUE\_MAX\_0264 | Max | Die Satzung regelt sogar, wo du weinen darfst? |  |
 | W1\_BRUE\_WAL\_0266 | Waldemar | Paragraf acht: Gefühle sind vorher anzumelden. Ich melde sie jedes Mal an, und jedes Mal lehne ich sie ab. |  |
-| W1\_BRUE\_MAX\_0270 | Max | Du kannst wirklich nicht schwimmen? | Option Waldemar (bleibt) |
+| W1\_BRUE\_MAX\_0270 | Max | Du kannst wirklich nicht schwimmen? | Option Waldemar (bleibt); vor R4 |
 | W1\_BRUE\_WAL\_0280 | Waldemar | Ich sinke wie ein Paragraf. Aber die Satzung sagt Wasser, also Wasser. Ich bin Troll, kein Anwalt. Leider. | Hinweis R4c |
 | W1\_BRUE\_MAX\_1260 | Max | Dann ändere doch die Satzung. |  |
 | W1\_BRUE\_WAL\_1270 | Waldemar | Dafür brauche ich eine Versammlung. Die Versammlung bin ich. Ich bin nie beschlussfähig. |  |
@@ -760,9 +777,11 @@ Rätsel 3, dritte Ziege: Der Ziegenfell-Vorleger kommt auf Pixel. Danach Rätsel
 | W1\_BRUE\_WAL\_0440 | Waldemar | Das ist eine Katze in einem Teppich. | mustert Pixel |
 | W1\_BRUE\_MAX\_0450 | Max | Steht irgendwo, dass es keine sein darf? |  |
 | W1\_BRUE\_WAL\_0460 | Waldemar | … Ich prüfe. // Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen. | blättert im Regelbuch |
+| W1\_BRUE\_MAX\_0465 | Max | Erst an der Brücke. Bis dahin hätte Pixel es dreimal abgeschüttelt. | Ziegenfell-Vorleger auf Pixel, nicht an der Troll-Brücke |
+| W1\_BRUE\_MAX\_0467 | Max | Die braucht kein Kostüm. Mir fehlt die kleine Ziege, nicht noch eine große. | Ziegenfell-Vorleger auf XXL-Ziege |
 | W1\_BRUE\_MAX\_0470 | Max | Ich hab zwei Ziegen und einen Kater. Der Troll will aber drei Ziegen, also fehlt mir entweder eine Ziege oder ein Teppich. | Benutzen: Ziege, bevor alle drei da sind |
 | W1\_BRUE\_WAL\_0480 | Waldemar | HALT! Paragraf eins! Der Kleine zuerst! Alle zurück auf Anfang! | falsche Ziege zuerst; Ziegen kehren um |
-| W1\_BRUE\_WAL\_0490 | Waldemar | HALT! Nach dem Kleinen der Mittlere! Nicht der Große! Das ist ein Märchen, keine Horde! | falsche Reihenfolge an zweiter Stelle |
+| W1\_BRUE\_WAL\_0490 | Waldemar | HALT! Nach dem Kleinen der Mittlere! Nicht der Große! Wir sind hier in einem Märchen! | falsche Reihenfolge an zweiter Stelle |
 | W1\_BRUE\_PIX\_0500 | Pixel | Ich gehe. Auf allen vieren. In einem Teppich. // Wenn das irgendjemand filmt, wechsle ich den Haushalt, und zwar noch heute. | Pixel-Ziege betritt die Brücke |
 | W1\_BRUE\_WAL\_0510 | Waldemar | Der Kleine. Korrekt. Und der Satz? | Pixel-Ziege auf der Brücke |
 | W1\_BRUE\_WAL\_0520 | Waldemar | Der Mittlere. Korrekt. Und der Satz? | Schmiede-Ziege auf der Brücke, nach dem Kleinen |
@@ -778,6 +797,7 @@ Rätsel 4b, Ziegisch: Max liest den Text aus der Satzung vor (Benutzen: Schild),
 | W1\_BRUE\_PIX\_0640 | Pixel | Ich spreche fließend Ziegisch. Das hat mir meine Großmutter beigebracht, eine Stallkatze von hohem Rang. // Lies den Text vor, ich übersetze. Meistens richtig. | Hinweis R4b |
 | W1\_BRUE\_MAX\_0650 | Max |  „Friss mich nicht, mein Bruder ist fetter.“ „Friss mich nicht, mein Bruder ist noch fetter.“ // „Friss mich doch, wenn du dich traust.“ Vorgelesen. Zufrieden?  | Benutzen: Schild, Vorlesen; schaltet Pixels Übersetzung frei |
 | W1\_BRUE\_PIX\_0660 | Pixel | Mäh. Friss mich nicht, mein Bruder ist fetter. // Ich sage das als Katze, und es war trotzdem zutiefst demütigend. Ich habe nicht einmal einen Bruder. | Pixel-Ziege spricht ihren Satz selbst |
+| W1\_BRUE\_PIX\_0670 | Pixel | Ich spreche fließend Ziegisch. Aber was soll ich ihr sagen? Erst muss jemand ihren Text vorlesen. | Pixel spricht eine Ziege an, bevor Max den Text vorgelesen hat (room_trollbruecke.gd) |
 | W1\_BRUE\_WAL\_0670 | Waldemar | Akzeptiert. Mit Vorbehalt. Weiter. | nach 0660 |
 | W1\_BRUE\_PIX\_0680 | Pixel | Mä-mäh, määh mäh. | Pixel redet mit Schmiede-Ziege, erster Versuch |
 | W1\_BRUE\_ZIE\_0690 | Schmiede-Ziege | MÄH! | stürmt auf Waldemar zu, beißt ins Regelbuch |
@@ -814,6 +834,7 @@ Rätsel 4c, ins Wasser: Waldemar muss laut Paragraf 3 ins Wasser. Der Eimer vom 
 | W1\_BRUE\_PIX\_1030 | Pixel | Ich hasse Fortsetzungen. | Pixel legt das Fell ab; Vorleger zurück ins Inventar |
 | W1\_BRUE\_MAX\_1040 | Max | Der Troll badet, und die Brücke ist frei. Ich geh jetzt einfach drüber, wie ein ganz normaler Mensch. | Ansehen: Brücke; nach R4 |
 | W1\_BRUE\_MAX\_1045 | Max | Er planscht und singt dabei leise vor sich hin. Die Fliege liegt neben dem Eimer. | Ansehen: Brücke, zweites Mal; nach R4 |
+| W1\_BRUE\_MAX\_1047 | Max | Die XXL-Ziege steht da, als gehöre ihr die Brücke. Waldemar widerspricht ihr lieber nicht. | Ansehen: XXL-Ziege |
 | W1\_BRUE\_WAL\_1050 | Waldemar | Noch ein Eimer? Paragraf drei ist erfüllt. Mehr Wasser wäre Luxus. Ich nehme ihn trotzdem. Nein. Regel ist Regel. | Eimer mit Wasser auf Waldemar; nach R4 |
 | W1\_BRUE\_WAL\_1060 | Waldemar | Wasser? Jetzt schon? Das Bad ist Paragraf drei. Erst das Märchen, dann das Bad. Und keine deiner Ziegen hat bisher einen ganzen Satz gesagt. | Eimer mit Wasser auf Waldemar; vor R4b |
 | W1\_BRUE\_WAL\_1070 | Waldemar | Finger weg von meinem Bach. Paragraf elf: Wasser bleibt, wo es wohnt. Hol dir eigenes. | leerer Eimer auf Bach |
@@ -824,7 +845,7 @@ Szene beim ersten Betreten der Troll-Brücke (einmalig):
 | --- | --- | --- | --- |
 | W1\_BRUE\_WAL\_1210 | Waldemar | Halt. Laut Satzung wird hier jeder angehalten. Du bist angehalten. | Szene, erstes Betreten; hebt die Hand |
 | W1\_BRUE\_MAX\_1220 | Max | Ich hab die Brücke doch noch gar nicht betreten. |  |
-| W1\_BRUE\_WAL\_1230 | Waldemar | Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Ich lese es dir nicht vor, ich bin Troll, kein Vorleser. | zeigt auf das Schild; Hinweis R4 |
+| W1\_BRUE\_WAL\_1230 | Waldemar | Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Geh hin, ich lese mit. Laut und mit Betonung, so will es die Satzung. | zeigt auf das Schild; Hinweis R4 |
 
 Zurufe an der Troll-Brücke (Pixel):
 
@@ -832,7 +853,7 @@ Zurufe an der Troll-Brücke (Pixel):
 | --- | --- | --- | --- |
 | W1\_BRUE\_PIX\_1110 | Pixel | Der Troll steht so gerade, dass mir vom bloßen Zusehen der Rücken wehtut. // Ich lege mich gleich hin, um das auszugleichen. Aus medizinischen Gründen. | Zuruf |
 | W1\_BRUE\_PIX\_1120 | Pixel | Unter der Brücke läuft Musik. Sehr leise, sehr heimlich und sehr schlecht versteckt. // Wer heimlich Musik hört, der singt auch heimlich. Das ist bei Trollen nicht anders als bei Katern. | Zuruf |
-| W1\_BRUE\_PIX\_1130 | Pixel | Die Ziegen warten, ich warte, und der Troll wartet auch. // Das ist kein Abenteuer mehr, das ist ein Wartezimmer. Es fehlen nur noch die Zeitschriften. | Zuruf; wenn Ziegen dabei sind, vor R4 |
+| W1\_BRUE\_PIX\_1130 | Pixel | Jetzt warten sogar die Ziegen. // Für ein Wartezimmer fehlen nur noch die Zeitschriften. | Zuruf; wenn Ziegen dabei sind, vor R4 |
 
 ## 8. Wasserschloss: Ein anderes Schloss
 
@@ -872,10 +893,11 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W1\_WALD\_MAX\_0010 | Max | Riesenpilze, rot mit weißen Punkten. Jedes Spiel aus meiner Kindheit hat mich davor gewarnt. Oder mich dazu überredet. | Ansehen: Riesenpilze |
-| W1\_WALD\_MAX\_0015 | Max | Wenn ich da draufspringe, werde ich größer. Oder ich krieg Bauchschmerzen. Ich probier's lieber nicht aus. | Ansehen: Riesenpilze, zweites Mal |
+| W1\_WALD\_MAX\_0015 | Max | Wenn ich da draufspringe, werde ich größer. Im Spiel jedenfalls. Hier krieg ich wahrscheinlich nur Bauchschmerzen. | Ansehen: Riesenpilze, zweites Mal |
 | W1\_WALD\_MAX\_0020 | Max | Kleine blaue Pilze, die leuchten. Nachtlicht für Zwerge. | Ansehen: Leuchtpilze |
 | W1\_WALD\_MAX\_0025 | Max | Sie leuchten heller, wenn ich flüstere. Ich hab „Hallo“ geflüstert, und jetzt hab ich Freunde. | Ansehen: Leuchtpilze, zweites Mal |
 | W1\_WALD\_MAX\_0030 | Max | Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“. | Nehmen: Leuchtpilz |
+| W1\_WALD\_MAX\_0032 | Max | Einer kommt mit. Im Zauberwald weiß man nie, wann man ein Nachtlicht braucht. | statt 0030, solange Max Alwins Rezept noch nicht kennt (R5-W1-15) |
 | W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. // Es hilft ein bisschen. Nicht viel, aber ein bisschen. | nach 0030 |
 | W1\_WALD\_MAX\_0050 | Max | Ein Busch voller rosa Rosen. Alle zu. Wie ein Chat, in dem keiner zuerst schreibt. | Ansehen: Niesrosen, geschlossen |
 | W1\_WALD\_MAX\_0055 | Max | Eine Rose zuckt, wenn ich hingucke. Sie ist kurz davor, so wie ich kurz vor einem Niesen. | Ansehen: Niesrosen, geschlossen, zweites Mal |
@@ -885,10 +907,11 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | W1\_WALD\_MAX\_0075 | Max | Die Luft ist gelb. Ich halte die Luft an und sehe trotzdem gelb. Der Busch hat gewonnen. | Ansehen: Niesrosen, offen, zweites Mal; nach R7 |
 | W1\_WALD\_MAX\_0080 | Max | Ein Lieferkarren voller Kisten: „Zerbrechlich“, „Oma“ und „Ziege, Ersatz“. | Ansehen: Lieferkarren |
 | W1\_WALD\_MAX\_0085 | Max | Eine Kiste heißt „Wolf, Rücksendung“. Dieses Märchen hat ein ernsthaftes Retourenproblem. | Ansehen: Lieferkarren, zweites Mal |
+| W1\_WALD\_MAX\_0087 | Max | Lauter Kisten mit „Oma“ drauf. Ich glaub, da verwechsel ich lieber nichts. | Benutzen: Lieferkarren |
 | W1\_WALD\_MAX\_0090 | Max | „Rotkäppchens Ketchup. Rot wie Omas Mütze.“ Immerhin kein Blut. | Ansehen: Ketchup am Karren |
-| W1\_WALD\_MAX\_0095 | Max | Auf der Rückseite steht: „Bei Wolfsbiss zweimal auftragen.“ Das ist sehr praktisch und gleichzeitig sehr beunruhigend. | Ansehen: Ketchup am Karren, zweites Mal |
+| W1\_WALD\_MAX\_0095 | Max | Auf der Rückseite steht: „Bei Wolfsbiss zweimal auftragen.“ Sehr praktisch. Und ziemlich beunruhigend. | Ansehen: Ketchup am Karren, zweites Mal |
 | W1\_WALD\_PIX\_0100 | Pixel | Rot und dickflüssig. Es sieht aus wie Blut, solange man nicht daran riecht. // Und Goblins riechen nicht daran. Goblins riechen an gar nichts, das sieht man ihnen an. | Ansehen: Ketchup, Pixel; Hinweis R10 A |
-| W1\_WALD\_PIX\_0105 | Pixel | Ich habe noch einmal geschnuppert: Tomate, Zucker und Lüge. // Perfekt für alle, die nicht nachdenken, und davon gibt es in diesem Königreich erfreulich viele. | Ansehen: Ketchup, Pixel, zweites Mal; Hinweis R10 A |
+| W1\_WALD\_PIX\_0105 | Pixel | Ich habe noch einmal geschnuppert. Tomate mit sehr viel Zucker, und sie tut trotzdem so, als wäre sie Blut. // Perfekt für alle, die nicht nachdenken, und davon gibt es in diesem Königreich erfreulich viele. | Ansehen: Ketchup, Pixel, zweites Mal; Hinweis R10 A |
 | W1\_WALD\_MAX\_0110 | Max | Eine Flasche Ketchup. Falls ich irgendwo unterschreiben muss. Oder irgendwo Pommes finde. | Nehmen: Ketchup; nach Rotkäppchens Erlaubnis |
 | W1\_WALD\_MAX\_0120 | Max | Ein Kürbis auf einem Kürbis auf einem Kürbis. Und daneben ein Glasschuh, Größe 38, würde ich schätzen. | Ansehen: Kürbisturm und Glasschuh |
 | W1\_WALD\_MAX\_0125 | Max | Der Schuh hat einen Absatz und eine Mitternachts-Garantie. Eine Kutsche ist leider nicht dabei. | Ansehen: Kürbisturm und Glasschuh, zweites Mal |
@@ -902,7 +925,7 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | W1\_WALD\_MAX\_0165 | Max | Sie hakt eine Liste ab: ein Haken bei „Oma“, ein Fragezeichen bei „Wolf“ und ein Smiley bei „Trinkgeld“. | Ansehen: Rotkäppchen, zweites Mal |
 | W1\_WALD\_MAX\_0170 | Max | Verdrehte Bäume. Als hätte jemand den Wald beim Wachsen gestört. | Ansehen: Bäume |
 | W1\_WALD\_MAX\_0175 | Max | Ein Baum hat ein Gesicht in der Rinde, und er sieht genervt aus. An seinem Ast hängt ein Paketzettel. | Ansehen: Bäume, zweites Mal |
-| W1\_WALD\_PIX\_0180 | Pixel | Pappe, Ketchup und ein Hauch von Oma. Dieser Karren hat mehr erlebt als ich, // und ich war immerhin schon im Fernseher. Von innen, was nicht jeder Kater behaupten kann. | Pixel schnuppert: Lieferkarren |
+| W1\_WALD\_PIX\_0180 | Pixel | Dieser Karren riecht nach nasser Pappe und nach Omas Küche. Er hat mehr erlebt als ich, // und ich war immerhin schon im Fernseher. Von innen, was nicht jeder Kater behaupten kann. | Pixel schnuppert: Lieferkarren |
 | W1\_WALD\_ROT\_0190 | Rotkäppchen | Eine Katze! Hallo! Ich hab Katzenfutter dabei. Nein, hab ich nicht. Das war ein Lieferdienst-Reflex. | Pixel auf Rotkäppchen |
 | W1\_WALD\_MAX\_0730 | Max | Das gehört Rotkäppchen, da frag ich lieber. Wer im Wald einfach was nimmt, kriegt am Ende eine Moral. | Nehmen: Ketchup; vor Rotkäppchens Erlaubnis |
 
@@ -937,7 +960,7 @@ Rätsel 7, die Niesrosen. Fehlversuche, dann Waldemars Musical-Nummer (ausgelös
 | W1\_WALD\_MAX\_0420 | Max | La. … Nein. Eine Rose hat sich weggedreht. | Benutzen: Rosen, Max singt |
 | W1\_WALD\_PIX\_0430 | Pixel | Du singst wie ein Modem. Ich meine das als Kompliment. // An das Modem. Die Dinger hatten wenigstens Rhythmus. | nach 0420 |
 | W1\_WALD\_PIX\_0440 | Pixel | Miaaau. … Sie bleiben zu. Banausen. // Im Hinterhof war ich legendär. Die Nachbarn haben jede Nacht Schuhe nach mir geworfen, aus reiner Begeisterung. | Pixel benutzt Rosen |
-| W1\_WALD\_MAX\_0450 | Max | Wasser hilft Rosen beim Wachsen, aber nicht beim Aufgehen. Hab ich irgendwo gelesen. Oder gerade erfunden. | Eimer auf Rosen |
+| W1\_WALD\_MAX\_0450 | Max | Wasser hilft Rosen beim Wachsen, aber nicht beim Aufgehen. Hab ich irgendwo gelesen, glaub ich. | Eimer auf Rosen |
 | W1\_WALD\_WAL\_0460 | Waldemar | Hier. Zwischen den Pilzen. Sieht jemand zu? | Szene: Waldemar kommt in den Wald, Toadi rennt hinterher und bleibt für die Nummer |
 | W1\_WALD\_MAX\_0470 | Max | Nur ich, ein Kater, ein Pilzdiener, eine Lieferantin und ein Busch voller Rosen. |  |
 | W1\_WALD\_WAL\_0480 | Waldemar | Also niemand. Gut. | legt das Regelbuch ab, Fliege gerade |
@@ -967,7 +990,7 @@ Zurufe im Zauberwald (Pixel):
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W1\_WALD\_PIX\_0710 | Pixel | Die Pilze leuchten, die Rosen schmollen, und der ganze Wald hat Stimmung. // Nur du nicht. Du stehst da wie ein Baum, der auf den Herbst wartet. | Zuruf |
+| W1\_WALD\_PIX\_0710 | Pixel | Der ganze Wald hat Stimmung. Sogar die Rosen, und die schmollen. // Nur du nicht. Du stehst da wie ein Baum, der auf den Herbst wartet. | Zuruf |
 | W1\_WALD\_PIX\_0720 | Pixel | Irgendetwas beobachtet uns aus dem Gebüsch. // Ich bin es nicht, falls du fragst. Ich beobachte dich von hier aus, und das ist etwas völlig anderes. | Zuruf |
 
 ## 10. Luftschloss: Prinzessin Zeldina
@@ -987,7 +1010,7 @@ Rätsel 9 und Max' Entwicklungsmoment dieser Welt. Oben stehen die Maklerin mit 
 | W1\_LUFT\_MAX\_0065 | Max | Daneben ein kleines Kreideherz und ein Strichmännchen ohne Nase. Das Männchen kenn ich vom Steckbrief. | Ansehen: Kritzelei, öffnet die Nahansicht, zweites Mal; Notizbuch trägt „…-Bärchen“ ein |
 | W1\_LUFT\_PIX\_0070 | Pixel | Bärchen. Jemand wurde hier Bärchen genannt und hat es überlebt. // Knapp, sehr knapp. Mich hat einmal jemand „Mausi“ genannt, und ich habe drei Tage nicht gegessen. | Nahansicht Kritzelei, Pixel |
 | W1\_LUFT\_PIX\_0080 | Pixel | Alte Kreide, und Tränen. Jemand hat beim Schreiben geweint. // Bei so einem Namen hätte ich das an seiner Stelle auch getan. Öffentlich. | Pixel schnuppert: Kritzelei, zweites Mal |
-| W1\_LUFT\_MAX\_0090 | Max | Ein Balkon mit Aussicht auf alles. Das Geländer hat bestimmt noch nie einen Prüfer von innen gesehen. | Ansehen: Balkon |
+| W1\_LUFT\_MAX\_0090 | Max | Ein Balkon mit Aussicht auf alles. Das Geländer hat bestimmt noch nie einen Prüfer gesehen. | Ansehen: Balkon |
 | W1\_LUFT\_MAX\_0095 | Max | Ich lehn mich nicht ans Geländer. Ich hab gesehen, wie es wackelt, wenn bloß eine Wolke vorbeizieht. | Ansehen: Balkon, zweites Mal |
 | W1\_LUFT\_SPI\_0100 | Spiegel | Spiegel, Spiegel … ach, du bist's. Sehr schöne Haare. Sehr lebendig. Sehr mutig. | Ansehen oder Benutzen: Spiegel |
 | W1\_LUFT\_MAX\_0110 | Max | Endlich mal jemand, der mich versteht. | nach 0100 |
@@ -998,8 +1021,8 @@ Rätsel 9 und Max' Entwicklungsmoment dieser Welt. Oben stehen die Maklerin mit 
 | W1\_LUFT\_MAX\_0150 | Max | Die Maklerin. Dutt, Klemmbrett und ein Lächeln, unter dem noch Kleingedrucktes steht. | Ansehen: Maklerin |
 | W1\_LUFT\_MAX\_0155 | Max | Sie lächelt, wenn sie „Wolkenblick“ sagt. Wenn sie „Kaution“ sagt, lächelt sie noch mehr. | Ansehen: Maklerin, zweites Mal |
 | W1\_LUFT\_MAX\_0160 | Max | Kurze Haare, die Krone mit einer Schnur festgebunden, ein Umzugskarton unterm Arm. Entführt sieht anders aus. | Ansehen: Zeldina |
-| W1\_LUFT\_MAX\_0165 | Max | Sie trägt das Schwert über dem Karton. Das ist keine Prinzessin, die gerettet werden will, das ist eine, die umzieht. | Ansehen: Zeldina, zweites Mal |
-| W1\_LUFT\_PIX\_0170 | Pixel | Karton, Kronenpolitur und Entschlossenheit. Diese Frau riecht nach einem Plan. // Das ist selten. Die meisten Menschen riechen nach Mittagessen, und das meine ich nicht als Kritik. | Ansehen: Zeldina, Pixel |
+| W1\_LUFT\_MAX\_0165 | Max | Sie trägt das Schwert über dem Karton, griffbereit. So packt nur jemand, der schon oft umgezogen ist. | Ansehen: Zeldina, zweites Mal |
+| W1\_LUFT\_PIX\_0170 | Pixel | Karton und Kronenpolitur. Diese Frau hat einen Plan, das rieche ich bis hierher. // Das ist selten. Die meisten Menschen riechen nach Mittagessen, und das meine ich nicht als Kritik. | Ansehen: Zeldina, Pixel |
 | W1\_LUFT\_PIX\_0175 | Pixel | Sie hat mich gestreichelt, ohne hinzusehen, aber mit großem Respekt. // Und mit einer Hand, die sonst Kronen hält. Dafür vergebe ich ihr sogar die zugeklebten Kartons. | Ansehen: Zeldina, Pixel, zweites Mal |
 | W1\_LUFT\_MAK\_0180 | Maklerin | Ein Haustier. Zuschlag. Pro Haar. | Pixel auf Maklerin |
 | W1\_LUFT\_ZEL\_0190 | Zeldina | Ein Kater! Komm her. Nein? Gut. Katzen, die nicht kommen, sind die ehrlichen. | Pixel auf Zeldina |
@@ -1091,13 +1114,14 @@ Rätsel 10 mit zwei Lösungswegen. Weg A: Leuchttrank als Fackel, Tarifvertrag m
 | W1\_BERG\_GRI\_0010 | Grimmzahn | STREIK! Keiner kommt durch! Nicht mal du, Langer! | Szene, erstes Betreten |
 | W1\_BERG\_MAX\_0020 | Max | Goblins, die nichts tun. Aber organisiert. | Ansehen: Streikposten |
 | W1\_BERG\_MAX\_0025 | Max | Einer hat ein Schild „Wir sind Goblins, keine Maschinen“. Darunter: „Okay, Maschinen auch nicht.“ | Ansehen: Streikposten, zweites Mal |
+| W1\_BERG\_MAX\_0027 | Max | Ich stell mich nicht dazu. Sonst streik ich am Ende mit und weiß nicht mal, wofür. | Benutzen: Streikposten |
 | W1\_BERG\_MAX\_0030 | Max | Die meisten Streikschilder sind ohne Text. Die Forderung ist so klar, dass sie keiner aufschreiben musste. | Ansehen: Streikschilder |
 | W1\_BERG\_MAX\_0035 | Max | Auf der Rückseite von einem Schild steht eine Einkaufsliste: Pilze, Kaffee, Würde. | Ansehen: Streikschilder, zweites Mal |
 | W1\_BERG\_MAX\_0040 | Max | Loren auf Schienen, und die Schienen enden direkt im Streikposten. Sehr konsequent, muss man sagen. | Ansehen: Loren |
 | W1\_BERG\_MAX\_0045 | Max | In einer Lore schläft eine Fledermaus. Die streikt auch. Aus Solidarität. | Ansehen: Loren, zweites Mal |
 | W1\_BERG\_MAX\_0050 | Max | Sogar die Kaffeemaschine streikt. Die meint das wahrscheinlich ernster als alle anderen hier. | Ansehen: Kaffeemaschine |
 | W1\_BERG\_MAX\_0055 | Max | Ein Zettel klebt dran: „Kaffee nur für Gewerkschaftsmitglieder.“ Darunter: „Und auch nicht.“ | Ansehen: Kaffeemaschine, zweites Mal |
-| W1\_BERG\_PIX\_0060 | Pixel | Kaffee von vorgestern. Das ist kein Streik mehr, das ist Resignation mit Filter. // Ich erkenne sie am Geruch. Dein Großvater kocht seinen Kaffee genauso, wenn er nicht weiterweiß. | Ansehen: Kaffeemaschine, Pixel |
+| W1\_BERG\_PIX\_0060 | Pixel | Kaffee von vorgestern. So riecht Resignation, und zwar mit Filter. // Ich erkenne sie am Geruch. Dein Großvater kocht seinen Kaffee genauso, wenn er nicht weiterweiß. | Ansehen: Kaffeemaschine, Pixel |
 | W1\_BERG\_PIX\_0065 | Pixel | Ich habe den Kaffee noch einmal gerochen, und er hat zurückgerochen. // Wir respektieren uns nicht, der Kaffee und ich, und wir werden es auch nie tun. | Ansehen: Kaffeemaschine, Pixel, zweites Mal |
 | W1\_BERG\_MAX\_0070 | Max | Fackeln, die so schwach leuchten, dass sie praktisch im Nachtmodus sind. | Ansehen: Fackeln |
 | W1\_BERG\_MAX\_0075 | Max | Eine Fackel geht aus, als ich hingucke. Ich hab sie nicht angefasst, das schwör ich beim Streik. | Ansehen: Fackeln, zweites Mal |
@@ -1109,10 +1133,12 @@ Rätsel 10 mit zwei Lösungswegen. Weg A: Leuchttrank als Fackel, Tarifvertrag m
 | W1\_BERG\_MAX\_0105 | Max | Er pfeift, wenn er nachdenkt, und er denkt ziemlich oft nach. Seine Gewerkschaft hat bestimmt Kopfschmerzen. | Ansehen: Grimmzahn, zweites Mal |
 | W1\_BERG\_MAX\_0110 | Max | Ein dünner Goblin mit Spitzhacke und Stirnlampe. Die Lampe ist aus, und das ist der ganze Streik. | Ansehen: Goblin-Arbeiter 1 |
 | W1\_BERG\_MAX\_0115 | Max | Er poliert im Streik seine Spitzhacke. Heimlich. Grimmzahn darf das nicht sehen. | Ansehen: Goblin-Arbeiter 1, zweites Mal |
+| W1\_BERG\_MAX\_0117 | Max | Er streikt. Anstupsen zählt bestimmt schon als Arbeitsauftrag. | Max spricht Goblin-Arbeiter 1 an |
 | W1\_BERG\_MAX\_0120 | Max | Ein runder Goblin mit Becher, der im Stehen schläft. Respekt, das schaff ich nur im Liegen. | Ansehen: Goblin-Arbeiter 2 |
 | W1\_BERG\_MAX\_0125 | Max | Er hat im Schlaf „mehr Urlaub“ gemurmelt. Manche Träume muss man einfach laut sagen. | Ansehen: Goblin-Arbeiter 2, zweites Mal |
-| W1\_BERG\_PIX\_0130 | Pixel | Schlaf, Kaffee und Schweinsleder. Dieser Goblin hat sein Leben im Griff. // Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann. | Ansehen: Goblin 2, Pixel |
-| W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Ich bin beeindruckt, und ich bin selten beeindruckt. | Ansehen: Goblin 2, Pixel, zweites Mal |
+| W1\_BERG\_MAX\_0127 | Max | Er schläft im Stehen. Ihn zu wecken wär unhöflich und außerdem Arbeit. | Max spricht Goblin-Arbeiter 2 an |
+| W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. // Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann. | Ansehen: Goblin 2, Pixel |
+| W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Wenn er jetzt noch anfängt zu schnurren, trete ich zurück. | Ansehen: Goblin 2, Pixel, zweites Mal |
 | W1\_BERG\_MAX\_0140 | Max | Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug. | Benutzen: Fackeln |
 | W1\_BERG\_MAX\_0150 | Max | Sie zischt mich an. Verstanden: kein Kaffee. | Benutzen: Kaffeemaschine |
 | W1\_BERG\_MAX\_0160 | Max | Eine Lorenfahrt? Bis zum Streikposten sind es zehn Meter, die geh ich lieber zu Fuß. | Benutzen: Lore |
@@ -1141,6 +1167,7 @@ Gespräch mit Grimmzahn:
 | W1\_BERG\_GRI\_0400 | Grimmzahn | Hausmeister? Mit Schlüsselbund? Eigenem Keller? … Wer bürgt? | misstrauisch |
 | W1\_BERG\_ZEL\_0410 | Zeldina | Ich. Der Turm wird demnächst neu vergeben. Ich hätte gern jemanden, der sich über alles beschwert. Das hält die Mieter wach. |  |
 | W1\_BERG\_GRI\_0420 | Grimmzahn | Angenommen! Streik ausgesetzt! Für mich. Die anderen streiken weiter, aber leiser. | Weg B gewählt; weiter mit 0610 |
+| W1\_BERG\_GRI\_0425 | Grimmzahn | Den Vertrag gib mal her. Ein Hausmeister braucht keinen Tarif. Ein Hausmeister hat einen Schlüsselbund. | Weg B, nur wenn Max den leeren Tarifvertrag noch hat (Weg A angefangen); Max gibt ihn zurück (R5-W1-26) |
 | W1\_BERG\_MAX\_0430 | Max | Bis dann. | Option Grimmzahn, beendet das Gespräch |
 | W1\_BERG\_GRI\_0440 | Grimmzahn | Geh. Der Streik bleibt. Der Streik bleibt immer. Außer, jemand bringt Licht. |  |
 
@@ -1181,7 +1208,7 @@ Zurufe im Bergwerk (Pixel):
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W1\_BERG\_PIX\_0810 | Pixel | Zwei Goblins, ein Boss und null Licht. // Das ist weniger ein Streik als ein Keller mit Meinung, und Keller mit Meinung kenne ich. Ich habe in einem gewohnt. | Zuruf |
+| W1\_BERG\_PIX\_0810 | Pixel | Zwei Goblins, ein Boss und null Licht. // Ein Keller mit Haltung. Solche Keller kenne ich, ich habe in einem gewohnt. | Zuruf |
 | W1\_BERG\_PIX\_0820 | Pixel | Der runde Goblin hat seit fünf Minuten nicht geblinzelt. // Entweder schläft er mit offenen Augen, oder er ist eine Fackel. Bei diesem Licht kann ich das nicht unterscheiden. | Zuruf |
 
 ## 12. Dunkler Turm, Keller und Abstellkammer 1: Die Besen
@@ -1203,7 +1230,7 @@ Rätsel 11, Teil 2. Drei verzauberte Besen fegen feste Routen (gerade, Zickzack,
 | W1\_TURM\_MAX\_0080 | Max | Hier kreuzen sich zwei Wege. Ein guter Platz, um etwas fallen zu lassen. Etwas Haariges. | Ansehen: Kreuzung (jede der drei) |
 | W1\_TURM\_MAX\_0085 | Max | Auf der Kreuzung ist ein Fleck, da ist schon mal was runtergefallen. Etwas Klebriges. Ich tippe auf Zufall. | Ansehen: Kreuzung (jede der drei), zweites Mal |
 | W1\_TURM\_MAX\_0090 | Max | Ein Besen mit wütendem Gesicht. Er fegt alles, was sich bewegt, also beweg ich mich lieber nicht. | Ansehen: Besen |
-| W1\_TURM\_MAX\_0095 | Max | Die Besen sind verzaubert. Ich bräuchte jetzt einen alten Meister mit Hut, der „Halt“ ruft, aber so einer kommt nur in Filmen. | Ansehen: Besen, zweites Mal |
+| W1\_TURM\_MAX\_0095 | Max | Die Besen sind verzaubert. Jetzt müsste ein alter Meister mit Hut reinkommen und „Halt“ rufen. Kommt aber keiner. | Ansehen: Besen, zweites Mal |
 | W1\_TURM\_PIX\_0100 | Pixel | Er sieht mich an. Genauer gesagt sieht er mein Fell an. // Ich fühle mich gleichzeitig wie Beute und wie Werkzeug, und keins von beidem steht mir. | Ansehen: Besen, Pixel |
 | W1\_TURM\_PIX\_0105 | Pixel | Er hat schon wieder mein Fell angesehen. Wenn er mich erwischt, bin ich danach sehr glatt. // Und sehr wütend. Ich weiß nicht, welches von beiden ihm mehr Sorgen machen sollte. | Ansehen: Besen, Pixel, zweites Mal |
 | W1\_TURM\_MAX\_0110 | Max | Eine Wendeltreppe nach oben. Die Besen lassen keinen durch, nicht mal Zeldina mit ihrem Karton. | Ansehen: Treppe nach oben; vor Lösung |
@@ -1218,7 +1245,7 @@ Rätsel 11, Teil 2. Drei verzauberte Besen fegen feste Routen (gerade, Zickzack,
 | W1\_TURM\_PIX\_0170 | Pixel | Du wurdest gefegt, junger Mann. Wie Staub. // Ich habe nichts dagegen unternommen, weil es sehr lehrreich war. Für mich. | nach 0160, erstes Mal |
 | W1\_TURM\_PIX\_0180 | Pixel | Schon wieder. Du bist der am häufigsten gefegte Mensch dieser Welt. // Das ist ein Titel. Kein schöner, aber immerhin einer. | nach 0160, ab dem zweiten Mal |
 | W1\_TURM\_PIX\_0190 | Pixel | Hier? Hier fegt keiner. Haare auf dem falschen Boden sind bloß Haare, // und davon habe ich zu Hause auf dem Sofa schon genug verteilt. | Pixel benutzt Boden außerhalb der Kreuzungen |
-| W1\_TURM\_PIX\_0200 | Pixel | Schüttel. // Das war ein Pfund Fell. Ich fühle mich nackt und gleichzeitig sehr produktiv. | Pixel benutzt erste Kreuzung; Haare-Animation; Besen jagt der Spur hinterher |
+| W1\_TURM\_PIX\_0200 | Pixel | Schüttel. // Das war ein Pfund Fell. Ich fühle mich nackt, aber sehr produktiv. | Pixel benutzt erste Kreuzung; Haare-Animation; Besen jagt der Spur hinterher |
 | W1\_TURM\_PIX\_0210 | Pixel | Noch einmal. Mein Winterfell geht für diese Aufgabe komplett drauf, // und ich hatte für den Winter große Pläne mit ihm. Hauptsächlich auf der Heizung. | zweite Kreuzung |
 | W1\_TURM\_PIX\_0220 | Pixel | Die letzte Spur. Wenn dein Großvater fragt, warum ich kahl bin, // dann sagst du ihm: Weltrettung. Und dass er mir dafür einen Lachs schuldet. | dritte Kreuzung; alle Besen rasen in die Kammer |
 | W1\_TURM\_PIX\_0230 | Pixel | Pfoten und Türen. Das Thema hatten wir schon, und es ist nicht besser geworden. | Pixel benutzt Kammertür |
@@ -1235,6 +1262,7 @@ Rätsel 11, Teil 2. Drei verzauberte Besen fegen feste Routen (gerade, Zickzack,
 | W1\_TURM\_PIX\_0325 | Pixel | Wenn die Besen fertig sind, möchte ich einen davon als Kratzbaum haben. // Den mit dem Schal. Er hat Stil, und ich kratze nur an Dingen mit Stil. | Ansehen: Besen in Abstellkammer 1, Pixel, zweites Mal |
 | W1\_TURM\_MAX\_0330 | Max | Eimer, Fahnen, Lappen. Das ist Smaugis Einsteigerkram, der richtige Kram wartet bestimmt weiter oben. | Ansehen: Kram in Abstellkammer 1; Ausgang nur zurück in den Keller |
 | W1\_TURM\_MAX\_0335 | Max | Eine Fahne hat ein Drachenwappen, das ziemlich schief gestickt ist. Das hat Smaugi selbst gemacht, man sieht die Mühe. | Ansehen: Kram in Abstellkammer 1, zweites Mal; Ausgang nur zurück in den Keller |
+| W1\_TURM\_MAX\_0337 | Max | Ich fass nichts an. Drachen zählen ihren Kram jeden Abend, und zwar zweimal. | Max benutzt den Kram in Abstellkammer 1 |
 
 ## 13. Smaugis Abstellkammern: Aufräumen und die Geheimtür
 
@@ -1251,6 +1279,7 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_GRI\_0070 | Grimmzahn | Keiner hat mich gefragt! Ich beschwere mich trotzdem. Formal. Schriftlich. Mit Ketchup. | Weg A |
 | W1\_SMAU\_MAX\_0080 | Max | Größer als Ostern. Kleiner als mein Problem. | Ansehen: Drachenei im Nest |
 | W1\_SMAU\_MAX\_0085 | Max | Das Ei hat ein leises Schuppenmuster, und wenn ich die Hand drüberhalte, ist es warm. Es ist wichtig, ich weiß nur noch nicht, wofür. | Ansehen: Drachenei im Nest, zweites Mal |
+| W1\_SMAU\_MAX\_0087 | Max | Smaugi brütet drauf, als wär's sein Lieblingskissen. Erst muss der Kram hier weg, dann reden wir übers Ei. | Benutzen: Drachenei im Nest; vor R12 |
 | W1\_SMAU\_PIX\_0090 | Pixel | Ein Drache bewacht ein Ei, als wäre es aus Bio-Freilandhaltung. Wozu? Es ist ein Ei, und es gehört in einen Topf. // Drei Minuten. Weich. Zum Frühstück. Ich habe eine Liste, und sie lügt nicht. | Ansehen: Drachenei, Pixel; Andeutung Finale |
 | W1\_SMAU\_PIX\_0095 | Pixel | Ich habe darüber nachgedacht. Drei Minuten sind zu lang, zweieinhalb sind richtig. // Ich bin Feinschmecker, und Feinschmecker irren sich nur beim Essen anderer Leute. | Ansehen: Drachenei, Pixel, zweites Mal; Andeutung Finale |
 | W1\_SMAU\_MAX\_0100 | Max | Gold, haufenweise. Und er sitzt darauf, als wäre es ein Sitzsack. | Ansehen: Goldhaufen |
@@ -1363,7 +1392,7 @@ Rätsel 13, das Bossduell, und die letzten Zeilen in Schwurbelstein. Die Rückke
 | W1\_THRO\_MAX\_0060 | Max | Er zaubert, und ich hab einen Kochlöffel. Das ist kein fairer Kampf. Für ihn. | Duell beginnt |
 | W1\_THRO\_MAX\_0110 | Max | Ein riesiger schwarzer Thron mit einem winzigen Kissen. Gestickt: „Für meinen Mo“. | Ansehen: Thron |
 | W1\_THRO\_MAX\_0115 | Max | Das Kissen hat Kuhlen, er sitzt immer genau auf der Stickerei. Für seinen Mo, also für sich selbst. | Ansehen: Thron, zweites Mal |
-| W1\_THRO\_MAX\_0120 | Max | Taschentücher, stapelweise. Entweder hat hier jemand Heuschnupfen, oder sehr viele Gefühle. | Ansehen: Taschentuchstapel |
+| W1\_THRO\_MAX\_0120 | Max | Taschentücher, stapelweise. Hier hat jemand Heuschnupfen und dazu noch Gefühle. | Ansehen: Taschentuchstapel |
 | W1\_THRO\_MAX\_0125 | Max | Auf einem Taschentuch sind Initialen: „L. M.“ Lord Moderwort hat Monogramme, extra für seine Tränen. | Ansehen: Taschentuchstapel, zweites Mal |
 | W1\_THRO\_MAX\_0130 | Max | Blumen, im Thronsaal von einem Dunklen Lord mit Heuschnupfen. Das ist entweder Mut, oder es war die Maklerin. | Ansehen: Blumenvasen |
 | W1\_THRO\_MAX\_0135 | Max | An einem Strauß hängt eine Karte: „Gute Besserung. Deine Maklerin.“ Die macht also auch Hausbesuche. | Ansehen: Blumenvasen, zweites Mal |
@@ -1375,9 +1404,11 @@ Rätsel 13, das Bossduell, und die letzten Zeilen in Schwurbelstein. Die Rückke
 | W1\_THRO\_MAX\_0165 | Max | Im Buntglas ist ein Bild von Moderwort, wie er gewinnt. Das war wohl das einzige Mal, und er hat es verglasen lassen. | Ansehen: Fenster, zweites Mal |
 | W1\_THRO\_MAX\_0170 | Max | Lord Moderwort. Keine Nase, aber zwei rote Löcher, die aussehen, als hätten sie gerade geweint. | Ansehen: Moderwort |
 | W1\_THRO\_MAX\_0175 | Max | Er schnieft und guckt sich dann um, ob es jemand gehört hat. Ich hab's gehört, aber ich sag nichts. | Ansehen: Moderwort, zweites Mal |
-| W1\_THRO\_PIX\_0180 | Pixel | Pollenstaub, Taschentücher und Selbstmitleid. // Das ist weniger ein Dunkler Lord, als ein Dunkler Schnupfen. Mit Thron. | Ansehen: Moderwort, Pixel |
+| W1\_THRO\_PIX\_0180 | Pixel | Nasse Taschentücher. Er tut sich leid, und das riecht man. // Ein Dunkler Schnupfen mit Thron. | Ansehen: Moderwort, Pixel |
 | W1\_THRO\_PIX\_0185 | Pixel | Er niest leiser, wenn man ihn ansieht. // Das ist Angst. Lords nennen es Höflichkeit. | Ansehen: Moderwort, Pixel, zweites Mal |
 | W1\_THRO\_MOD\_0190 | Moderwort | Eine Katze! Katzenhaare! Hatschi! Weg mit … hatschi … dem Vieh! | Pixel auf Moderwort |
+| W1\_THRO\_MAX\_0195 | Max | Solange er mit dem Stab rumfuchtelt, red ich nicht mit ihm. Das Ding muss erst weg. | Max spricht Moderwort an, vor dem Niesen |
+| W1\_THRO\_MOD\_0197 | Moderwort | Gib mir meinen Stab zurück! Ohne den bin ich bloß ein Mann mit … hatschi … Taschentuch. | Max spricht Moderwort an, nach dem Niesen, vor dem Kochlöffel |
 
 Das Duell. Reihenfolge: Pollen-Socke, dann Kochlöffel, dann der Spitzname im Gespräch.
 
@@ -1442,6 +1473,10 @@ Zeilen, die in jedem Raum von Welt 1 gelten: beim Wechsel zwischen Max und Pixel
 | W1\_WECH\_PIX\_0080 | Pixel | Türen und Pfoten. Du weißt, wie das endet, und ich weiß es auch. | Pixel benutzt eine Tür oder einen Hebel |
 | W1\_WECH\_MAX\_0090 | Max | Das ist Pixels Revier. Ich hab keine Krallen, nur Sneaker, und bei einem ist der Senkel offen. | Max benutzt Dachbalken, Regal oder Katzenklappe |
 | W1\_WECH\_MAX\_0100 | Max | Miau? Miau. Ich glaube, es hat Nein gesagt. Oder es hat Hunger. | Max redet mit einem Tier |
+| W1\_WECH\_MAX\_0102 | Max | Mäh? … Sie kaut einfach weiter. Für Ziegisch brauch ich Pixel. | Max spricht eine Ziege an (Schmiede-Ziege, XXL-Ziege) |
+| W1\_WECH\_MAX\_0104 | Max | Ich sag lieber nichts. Der sucht sowieso schon einen Schuldigen. | Max spricht den Schwan an |
+| W1\_WECH\_MAX\_0106 | Max | Pixel. Seit wir im Fernseher sind, tut er, als wär das hier sein Revier. Zu Hause macht er das allerdings auch. | Max sieht Pixel an (Welt 1, überall) |
+| W1\_WECH\_MAX\_0108 | Max | Pixel lässt sich nicht kraulen. Er hat zu tun, sagt er. Was genau, sagt er nicht. | Max klickt Pixel an (Welt 1, ohne Gegenstand) |
 | W1\_WECH\_PIX\_0110 | Pixel | Ich rede nicht mit Menschen, ich lasse mich von ihnen kommentieren. // Wechsel zu Max, wenn du Wörter brauchst. Er hat welche, wenn auch keine besonders schönen. | Pixel redet mit einer Figur ohne eigene Pixel-Zeile |
 
 ## 15b. Inventar ansehen (INV)
@@ -1493,12 +1528,15 @@ Ein Klick auf die Figur, wenn im Gesprächsmenü nur noch „Tschüss“ übrig 
 | --- | --- | --- | --- |
 | W1\_ABS\_ZEL\_0010 | Zeldina | Wir haben alles besprochen. Ich muss packen. Eine Prinzessin zieht nicht einfach um. Sie zieht mit Stil um. | Reden: Zeldina, Gespräch erschöpft |
 | W1\_ABS\_ZEL\_0020 | Zeldina | Wenn du mich retten willst: Trag einen Karton. Sonst: später. | Reden: Zeldina, Gespräch erschöpft |
+| W1\_ABS\_MAX\_0012 | Max | Zeldina trägt ihren Karton durchs ganze Märchen und beschwert sich kein einziges Mal. Ich wär nach zwei Räumen fertig. | Zeldina ansehen unterwegs, nach R9, außerhalb des Luftschlosses |
+| W1\_ABS\_ZEL\_0015 | Zeldina | Geh ruhig vor. Ich trag, du redest, so haben wir's ausgemacht. | Zeldina ansprechen unterwegs, Gespräch erschöpft, außerhalb des Luftschlosses |
+| W1\_ABS\_TOA\_0025 | Toadi | Die Prinzessin ist bei dir in guten Händen. Ich halte hier unten die Stellung. Einer muss ja winken, wenn ihr zurückkommt. | Toadi ansprechen nach R9, einmal; Toadi bleibt ab R9 auf dem Dorfplatz |
 | W1\_ABS\_WAL\_0030 | Waldemar | Paragraf neunzehn: Ein Gespräch endet, wenn alles gesagt ist. Es ist alles gesagt. Bitte weitergehen. | Reden: Waldemar, Gespräch erschöpft |
 | W1\_ABS\_WAL\_0040 | Waldemar | Ich habe keine Fragen und keine Antworten mehr. Nur noch Musicals. Die singe ich allein. | Reden: Waldemar, Gespräch erschöpft |
 | W1\_ABS\_HUM\_0050 | Humbert | Mehr weiß ich nicht, Junge. Und was ich weiß, hat schon einen Namen. Wie meine Schwerter. | Reden: Humbert, Gespräch erschöpft |
 | W1\_ABS\_HUM\_0060 | Humbert | Setz dich, trink was, oder geh. Aber frag nicht noch mal. Gerhard wird eifersüchtig. | Reden: Humbert, Gespräch erschöpft |
 | W1\_ABS\_ALW\_0070 | Alwin | Ich habe dir alles gesagt, was ein Zauberer sagen darf. Den Rest musst du selbst herausfinden. Das ist pädagogisch. | Reden: Alwin, Gespräch erschöpft |
-| W1\_ABS\_ALW\_0080 | Alwin | Du wirst nicht vorbeikommen. An mir. Ich meine: an weiteren Antworten. | Reden: Alwin, Gespräch erschöpft |
+| W1\_ABS\_ALW\_0080 | Alwin | Du kannst nicht vorbei! An mir. Ich meine: an weiteren Antworten. | Reden: Alwin, Gespräch erschöpft |
 | W1\_ABS\_TOA\_0090 | Toadi | Danke fürs Zuhören! Aber die Antworten, die du suchst, sind in einem anderen Gespräch! | Reden: Toadi, Gespräch erschöpft |
 | W1\_ABS\_TOA\_0100 | Toadi | Ich hab dir alles erzählt! Zweimal! Einmal davon mit Hut! | Reden: Toadi, Gespräch erschöpft |
 | W1\_ABS\_STA\_0110 | Stabmacher | Der Kunde wählt den Stab nicht. Und das Gespräch wählt den Kunden nicht. Wir sind fertig. | Reden: Stabmacher, Gespräch erschöpft |
@@ -1535,13 +1573,16 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0210 | Pixel | Der Stabmacher sagt, der Stab wählt den Zauberer. // Klingt für mich, als bräuchte der Stab einen guten Grund, an dir hängen zu bleiben. Einen klebrigen Grund. | R2, Stufe 1 |
 | W1\_HINT\_PIX\_0220 | Pixel | In der Taverne gibt es etwas Klebriges. Es blubbert, und ich träume nachts davon. | R2, Stufe 2 |
 | W1\_HINT\_PIX\_0230 | Pixel | Schmier Käse auf den Löffel. Ich bin ein Kater, kein Lösungsbuch. | R2, Stufe 3 |
-| W1\_HINT\_PIX\_0310 | Pixel | Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start. | R3, Stufe 1 |
+| W1\_HINT\_PIX\_0310 | Pixel | Der Troll will drei Ziegen, und wir haben null. Das ist, wenn ich das anmerken darf, ein schlechter Start. | R3, Stufe 1; ohne W1\_ERSTE\_ZIEGE |
+| W1\_HINT\_PIX\_0315 | Pixel | Der Troll will drei Ziegen, und wir haben nicht mehr null. Ich bin fast stolz. // Zähl trotzdem nach. Ich komme auf weniger als drei. | R3, Stufe 1; nur W1\_ERSTE\_ZIEGE |
 | W1\_HINT\_PIX\_0320 | Pixel | Eine Ziege frisst gerade beim Schmied, eine zweite kann man am Dorfbrett bestellen. Die dritte … bitte nicht. | R3, Stufe 2 |
 | W1\_HINT\_PIX\_0330 | Pixel |  Hol die Schmiede-Ziege. // Bestell die zweite mit dem Zettel am Dorfbrett und gib mir den Ziegenfell-Vorleger aus der Taverne. Ich hasse alles daran.  | R3, Stufe 3 |
-| W1\_HINT\_PIX\_0411 | Pixel | Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz. | R4a, Stufe 1 |
+| W1\_HINT\_PIX\_0411 | Pixel | Der Troll ist ein Paragrafenreiter. Lies das Brückenschild. Ganz. | R4a, Stufe 1; ohne W1\_SATZUNG\_GELESEN |
+| W1\_HINT\_PIX\_0414 | Pixel | Der Troll ist ein Paragrafenreiter. Paragraf 1 hast du gelesen, er kennt ihn auswendig. Halt dich dran. | R4a, Stufe 1; nur W1\_SATZUNG\_GELESEN |
 | W1\_HINT\_PIX\_0421 | Pixel | Im Märchen läuft immer erst die Kleine, dann die Mittlere, dann die Große. | R4a, Stufe 2 |
 | W1\_HINT\_PIX\_0431 | Pixel | Schick die Ziegen klein, mittel, groß über die Brücke. Ich bin die Kleine. Sag's niemandem. | R4a, Stufe 3 |
-| W1\_HINT\_PIX\_0412 | Pixel | Die Ziegen müssen ihren Text sagen. Sie sprechen nur Ziegisch. Ich übrigens fließend. | R4b, Stufe 1 |
+| W1\_HINT\_PIX\_0412 | Pixel | Die Ziegen müssen ihren Text sagen. Sie sprechen nur Ziegisch. Ich übrigens fließend. | R4b, Stufe 1; nur W1\_SATZUNG\_VORGELESEN |
+| W1\_HINT\_PIX\_0415 | Pixel | Die Ziegen müssen ihren Text sagen. Welchen, steht auf dem Schild, und Ziegen lesen nicht. // Lies ihn vor. Ich spreche übrigens fließend Ziegisch. | R4b, Stufe 1; ohne W1\_SATZUNG\_VORGELESEN |
 | W1\_HINT\_PIX\_0422 | Pixel | Lies den Text aus der Satzung vor, ich übersetze. Meistens richtig. | R4b, Stufe 2 |
 | W1\_HINT\_PIX\_0432 | Pixel | Lies die Satzung vor, dann wechsel zu mir und rede mit den Ziegen. Beim zweiten Mal übersetze ich ordentlich. | R4b, Stufe 3 |
 | W1\_HINT\_PIX\_0413 | Pixel | Laut Satzung muss der Troll ins Wasser. Er kann nicht schwimmen. Lies genau, was da steht. | R4c, Stufe 1 |
@@ -1550,14 +1591,15 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0510 | Pixel | Der Brunnen will Gold. Toadi hat nur Pilzgeld, und du? // Was hast du eigentlich in deinen Taschen, außer Krümeln und einem Handy ohne Netz? | R5, Stufe 1 |
 | W1\_HINT\_PIX\_0520 | Pixel | Gollos Münze gehört in den Brunnen. Und dann wünsch dir nichts, was ich bereuen würde. | R5, Stufe 2 |
 | W1\_HINT\_PIX\_0530 | Pixel | Münze rein, „etwas, das hoch hinaus will“ wünschen. Nicht Pizza. Ich sage das unter Schmerzen. | R5, Stufe 3 |
-| W1\_HINT\_PIX\_0611 | Pixel | Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet. // Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch. | R6 Teil 1, Stufe 1 |
+| W1\_HINT\_PIX\_0611 | Pixel | Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet. // Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch. | R6 Teil 1, Stufe 1; nur W1\_REZEPT\_BEKANNT |
+| W1\_HINT\_PIX\_0614 | Pixel | Alwin will einen Pfannkuchen, der leuchtet. Was hineingehört, weiß nur er. // Frag ihn. Zauberer reden gern über Rezepte, fast so gern wie über sich. | R6 Teil 1, Stufe 1; ohne W1\_REZEPT\_BEKANNT |
 | W1\_HINT\_PIX\_0621 | Pixel | Das Ei hat Berta in der Taverne, und die gibt es nicht her. Frag mich, was sie sagt. Pilz im Zauberwald, Milch bei Tieren mit Glöckchen. | R6 Teil 1, Stufe 2 |
 | W1\_HINT\_PIX\_0631 | Pixel | Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. Dann Krug aus der Schmiede, Ziege melken, alles in den Kessel. | R6 Teil 1, Stufe 3 |
 | W1\_HINT\_PIX\_0612 | Pixel | Sechs Flaschen, ein Zettel. Lies den Zettel. Zweimal. // Er reimt sich, aber er lügt nicht. Im Gegensatz zu gewissen Nasen, die ich nicht näher bezeichnen möchte. | R6 Teil 2, Stufe 1 |
 | W1\_HINT\_PIX\_0622 | Pixel | Nicht am Rand. Nicht die Großen, die sind Zwillinge. Und das Fischöl steht rechts neben dem Trank. Rechts von dir aus. | R6 Teil 2, Stufe 2 |
 | W1\_HINT\_PIX\_0632 | Pixel | Flasche drei. Die dritte von links. Ich hätte vier gesagt, und ich hätte gelogen. Nimm drei. | R6 Teil 2, Stufe 3 |
 | W1\_HINT\_PIX\_0710 | Pixel | Die Rosen öffnen sich nur bei Gesang. Du singst nicht, und ich singe nicht öffentlich. // Wer singt hier also heimlich? | R7, Stufe 1 |
-| W1\_HINT\_PIX\_0720 | Pixel | Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Mit der Socke in der Hand. | R7, Stufe 2 |
+| W1\_HINT\_PIX\_0720 | Pixel | Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Und hab die Socke dabei. | R7, Stufe 2 |
 | W1\_HINT\_PIX\_0730 | Pixel | Rede mit Waldemar übers Singen, folg ihm in den Wald, halt die Socke in die Pollen. Und versprich ihm den Abspann, das kostet dich nichts. | R7, Stufe 3 |
 | W1\_HINT\_PIX\_0810 | Pixel | Eine Bohne wächst nicht in der Tasche. Sie braucht Erde. Da ist ein Fleck Erde neben dem Brunnen. Zufall? Nein. | R8, Stufe 1 |
 | W1\_HINT\_PIX\_0820 | Pixel | Pflanzen und gießen. Zum Gießen braucht es den Eimer vom Brunnen. Mit Wasser drin, wenn man ihn hineinhält. | R8, Stufe 2 |
@@ -1578,7 +1620,12 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_1220 | Pixel | Humbert sammelt Schwerter, Grimmzahn braucht Fackeln, Zeldina will einen Kronleuchter. Smaugis Haufen hat alle drei. | R12, Stufe 2 |
 | W1\_HINT\_PIX\_1230 | Pixel | Schwerter zu Humbert, Fackeln zu Grimmzahn, Kronleuchter zu Zeldina. Dann gibt er das Ei. Und ich will es weich. | R12, Stufe 3 |
 | W1\_HINT\_PIX\_1310 | Pixel | Er hat keine Nase, aber Heuschnupfen. Und du hast eine Socke voller Pollen. // Ich bin kein Mathematiker, aber das kann sogar ich ausrechnen. | R13, Stufe 1 |
-| W1\_HINT\_PIX\_1320 | Pixel | Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. Du hast einen Löffel, der mal Käse war. | R13, Stufe 2 |
+| W1\_HINT\_PIX\_1320 | Pixel | Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. Du hast einen Löffel, an dem noch Käse klebt. | R13, Stufe 2 |
 | W1\_HINT\_PIX\_1330 | Pixel | Socke auf Moderwort, Kochlöffel auf Moderwort, dann sprich ihn mit dem Spitznamen an. Und sieh dabei nicht mich an. | R13, Stufe 3 |
 | W1\_HINT\_PIX\_0010 | Pixel | Gerade ist nichts offen. Geh irgendwohin, wo du noch nicht warst, // oder dorthin, wo es etwas zu essen gibt. Beides zählt, aber das Zweite zählt mehr. | kein offener Schritt in Welt 1 |
+| W1\_HINT\_PIX\_0020 | Pixel | Wir sind hier fremd. Fremde fragen im Märchen immer zuerst in der Taverne. // Außerdem riecht es da nach Essen. | Wegweiser: Taverne noch nie betreten |
+| W1\_HINT\_PIX\_0030 | Pixel | Die Brücke ist frei. Dahinter fängt der Zauberwald an. Ich gehe da nicht gern rein, aber du hast ja mich. | Wegweiser: Zauberwald noch nie betreten, nach Rätsel 4 |
+| W1\_HINT\_PIX\_0040 | Pixel | Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Kletter. | Wegweiser: Luftschloss noch nie betreten, nach Rätsel 8 |
+| W1\_HINT\_PIX\_0050 | Pixel | Hinter dem Zauberwald klopft und flucht es. Goblins. Goblins haben immer ein Problem, bei dem man ihnen helfen soll. | Wegweiser: Bergwerk noch nie betreten, nach Rätsel 9 |
+| W1\_HINT\_PIX\_0060 | Pixel | Das Bergwerk hat einen Hinterausgang, und der führt natürlich direkt unter den Dunklen Turm. | Wegweiser: Turmkeller noch nie betreten, nach Rätsel 10 |
 | W1\_HINT\_PIX\_9995 | Pixel | Ich überlege noch. Hier hat sogar das Nachdenken eine Satzung. Paragraf eins: nicht drängeln. | Wartezeile, nächste Stufe noch gesperrt |

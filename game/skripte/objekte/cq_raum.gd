@@ -49,10 +49,24 @@ func tiefe_anwenden() -> void:
 	if Engine.is_editor_hint():
 		return
 	var ys: Array = bauplan().get("laufbereich", []).map(func(p): return float(p[1]))
+	var eigene: Dictionary = bauplan().get("figur_skala", {})
 	for c in get_characters():
 		var chr := c as PopochiuCharacter
 		if chr == null:
 			continue
+		# Layout „figur_skala: {cicero: 0.8}“: feste Größe für eine Figur abseits des Laufbereichs
+		# (Cicero hinten auf der Tribüne). Popochiu setzt bei jedem Bild default_scale.
+		var eigen = eigene.get(String(chr.script_name).to_snake_case(), null)
+		if eigen != null:
+			chr.ignore_region_scaling = true
+			chr.default_scale = Vector2(float(eigen), float(eigen))
+			chr.set_meta("figur_skala", true)
+			chr.update_scale()
+			continue
+		if chr.has_meta("figur_skala"):
+			chr.remove_meta("figur_skala")
+			chr.ignore_region_scaling = false
+			chr.default_scale = Vector2.ONE
 		if not tiefe_aktiv() or ys.is_empty():
 			if not chr.scaling_region.is_empty():
 				chr.scaling_region = {}
@@ -84,19 +98,38 @@ func tiefe_anwenden() -> void:
 
 ## Raumlicht (Layout „licht: "#b9b4d0"“): Figuren nehmen die Tönung dunkler Räume an und leuchten
 ## nicht mehr gegen den Hintergrund (Review Fund 20). Nur die Farbe, die Deckkraft bleibt.
+## Licht je Zustand (Review 20.11., W3-06/W3-7): „licht_nach: {W3_NACHT: "#…"}“ wie hintergrund_nach,
+## die letzte zutreffende Fassung gilt. Mit getönt werden Bildfolgen mit „licht: true“ (Autos ohne
+## eigene Nachtfassung) und der lebendige Hintergrund (Vögel).
+func aktuelles_licht() -> Color:
+	var b := bauplan()
+	var l := Color(String(b.get("licht", "#ffffff")))
+	var nach: Dictionary = b.get("licht_nach", {})
+	for r: String in nach:
+		if _bedingung_erfuellt(r):
+			l = Color(String(nach[r]))
+	return l
+
+
 func licht_anwenden() -> void:
-	var l := Color(String(bauplan().licht))
+	var l := aktuelles_licht()
 	for c in get_characters():
 		var chr := c as Node2D
 		if chr:
 			chr.modulate = Color(l.r, l.g, l.b, chr.modulate.a)
+	for e in _effekte:
+		if e[0].get("licht", false) and is_instance_valid(e[1]):
+			e[1].modulate = Color(l.r, l.g, l.b, e[1].modulate.a)
+	var amb := get_node_or_null("Ambiente") as CanvasItem
+	if amb:
+		amb.modulate = Color(l.r, l.g, l.b, amb.modulate.a)
 
 
 func _process(_delta: float) -> void:
 	# Auch Figuren, die ohne Laufen versetzt werden (Marker, Szenen), bekommen ihre Größe
 	if tiefe_aktiv():
 		tiefe_anwenden()
-	if bauplan().has("licht") and not Engine.is_editor_hint():
+	if (bauplan().has("licht") or bauplan().has("licht_nach")) and not Engine.is_editor_hint():
 		licht_anwenden()
 	if not _effekte.is_empty():
 		_effekte_bewegen(_delta)
@@ -169,10 +202,12 @@ func _on_room_entered() -> void:
 	Telemetrie.raum_betreten(raum_id())
 	Zustand.besuche(raum_id())
 	if not Spiel.herkunft_raum.is_empty() and has_marker("Von" + Spiel.herkunft_raum):
-		C.player.position = get_marker_position("Von" + Spiel.herkunft_raum)
+		Spiel.hinstellen(C.player, get_marker_position("Von" + Spiel.herkunft_raum))
 	elif erster_besuch and has_marker("Start"):
-		C.player.position = get_marker_position("Start")
-	partner_aufstellen(true)
+		Spiel.hinstellen(C.player, get_marker_position("Start"))
+	# Beim Laden steht der Begleiter schon an seinem gespeicherten Platz; neben Max' alte Lage gestellt,
+	# stand Pixel nach dem Laden woanders als beim Speichern (Klick-Durchspieltest AP-24, Ladeprobe Welt 1).
+	partner_aufstellen(E.loaded_game.is_empty())
 	_zustand_anwenden()
 	tiefe_anwenden()
 	blicke_anpassen()
@@ -201,6 +236,7 @@ func _on_room_transition_finished() -> void:
 
 
 func _on_restore_from_savegame() -> void:
+	Spielstand.laedt = false
 	Spiel.herkunft_raum = ""
 	Telemetrie.raum_betreten(raum_id())
 	Klang.raum_musik(raum_id())
@@ -353,7 +389,8 @@ func _partner_folgen(delta: float) -> void:
 	if _folgen_takt > 0.0:
 		return
 	_folgen_takt = 0.35
-	if Spiel.testmodus or Spiel.in_szene > 0 or not is_instance_valid(C.player) or not E.in_room:
+	if Spiel.testmodus or Spiel.in_szene > 0 or not is_instance_valid(C.player) or not E.in_room \
+			or Spielstand.laedt:
 		return
 	if is_instance_valid(D.current_dialog) or not Bauplan.figur_spielbar(Zustand.abschnitt, "pixel"):
 		return
@@ -375,11 +412,49 @@ func _partner_folgen(delta: float) -> void:
 	if weg.is_empty() or weg[0].distance_to(partner.position) > 4.0:
 		return
 	var seite := -1.0 if partner.position.x < C.player.position.x else 1.0
-	var ziel := C.player.position + Vector2(seite * FOLGEN_ABSTAND, 0)
+	var ziel := partner_platz(partner, seite, partner.position)
 	var hin := get_navigation_path(partner.position, ziel)
 	if hin.is_empty():
 		return
 	partner.walk_to(hin[-1])
+
+
+## Platz neben der aktiven Figur für den Partner: zuerst auf der bevorzugten Seite, dann weiter weg
+## oder auf der anderen Seite, wenn dort schon eine Figur steht (Review 21.11., GD-W2-10: Pixel stand
+## im Hofkater) oder ein hohes Prop davor liegt (4.12.: in Kapitolis verdeckte der Amboss Pixel bis
+## auf den Kopf). Ohne freien Platz der erste Vorschlag.
+func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
+	var basis := C.player.position
+	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
+	var ohne_weg := Vector2.INF   # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
+	for sx in [seite, -seite]:
+		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0, FOLGEN_ABSTAND * 3.0]:
+			var p := basis + Vector2(sx * abstand, 0)
+			if Spiel.figur_im_weg(p, [C.player, partner]) != null or hinter_prop(p) != null:
+				continue
+			var weg := get_navigation_path(von, p)
+			if not weg.is_empty() and weg[-1].distance_to(p) <= 4.0:
+				return p
+			if ohne_weg == Vector2.INF and abstand == FOLGEN_ABSTAND:
+				ohne_weg = p
+	return ohne_weg if ohne_weg != Vector2.INF and hinter_prop(erster) != null else erster
+
+
+## Sichtbares Prop, hinter dem eine Figur mit dem Fußpunkt p stünde: p liegt über der Grundlinie des
+## Props und in seiner Breite (mit Rand für die halbe Figur). Flache Dinge am Boden (Bettlaken,
+## Pfützen, unter 30 Pixel hoch) zählen nicht, sie verdecken höchstens die Pfoten.
+func hinter_prop(p: Vector2) -> CQProp:
+	for prop in get_props():
+		if not prop is CQProp or not prop.visible or prop.texture == null:
+			continue
+		var r = prop.bauplan().get("rect")
+		if not r is Array or r.size() < 4 or float(r[3]) < 30.0:
+			continue
+		var grund: float = prop.position.y + prop.baseline
+		var breit: bool = p.x > float(r[0]) - 15.0 and p.x < float(r[0]) + float(r[2]) + 15.0
+		if breit and p.y < grund and p.y > float(r[1]) + float(r[3]) * 0.3:
+			return prop
+	return null
 
 
 ## Lebendige Hintergründe (P16, Review): kleine Schleifen über gemalten Stellen. Layout „effekte“:
@@ -396,7 +471,14 @@ func _partner_folgen(delta: float) -> void:
 ## Props/<an> zu sehen ist), wenn/sonst (nur solange die Bedingung gilt bzw. nicht gilt; Rätsel-ID,
 ## Schalter, „A+B“ wie bei hintergrund_nach oder „A|B“ für eins von beiden), spricht (nur solange
 ## die Figur mit diesem Kürzel spricht, zum Beispiel TUR), skala (Größe wie Figuren an dieser Stelle),
-## start (Sekunden bis zum ersten Lauf statt zufällig; gleiche Werte laufen im Gleichschritt).
+## start (Sekunden bis zum ersten Lauf statt zufällig; gleiche Werte laufen im Gleichschritt),
+## nur (nur die ersten n Bilder des Streifens, zum Beispiel „idle“ aus einem Figurenbogen) und figur
+## (nimmt das Raumlicht der Figuren an, für Figuren als Kulisse).
+## Ohne eigenes Bild (Welt 4, 4.12.): „ausschnitt“ nimmt rect [x, y, w, h] aus dem Hintergrund und bewegt
+## es (bewegung: wackeln, brummen, stoerung (Zeilen springen, Rauschen) oder drehen um mitte [x, y]; drehen mit radius schneidet einen Kreis aus;
+## winkel in Grad, dauer je Anfall, pause [min, max] dazwischen, tempo in Umdrehungen je Sekunde),
+## „regen“ lässt Tropfen im bereich fallen (farbe, dichte je Sekunde), „blinzeln“ schließt kurz ein rundes Auge
+## der groesse [w, h] mit Oberkante Mitte pos in der Lidfarbe farbe, pause [min, max]. wenn/sonst/spricht gelten auch hier.
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -412,9 +494,43 @@ func _effekte_setzen() -> void:
 				_effekte.append([e, sp, float(e.get("start", randf_range(0.5, 4.0))), {bild = 0.0, lauf = e.get("ablauf", "schleife") == "schleife" and not e.has("weg"),
 					t = 0.0, hin = true}])
 			continue
+		if e.art == "ausschnitt":
+			var a := _ausschnitt_anlegen(e)
+			if a:
+				_effekte.append([e, a, float(e.get("start", randf_range(0.5, 3.0))), {an = 0.0}])
+			continue
 		var n := Node2D.new()
 		n.z_index = 2
 		get_node("Props").add_child(n)
+		if e.art == "blinzeln":
+			# Das Lid ist der Augenausschnitt aus dem Hintergrund: innerhalb des runden Umrisses färbt sich
+			# das Auge von oben her in der Lidfarbe, der Umriss bleibt (das Auge bleibt rund)
+			var bg = get_node_or_null("Props/Background")
+			if bg == null or bg.get("texture") == null:
+				continue
+			var lid := Sprite2D.new()
+			lid.texture = bg.texture
+			lid.region_enabled = true
+			var x0: float = e.pos[0] - e.groesse[0] / 2.0
+			lid.region_rect = Rect2(x0, e.pos[1], e.groesse[0], e.groesse[1])
+			lid.centered = false
+			lid.position = Vector2(x0, e.pos[1])
+			lid.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			var mat := ShaderMaterial.new()
+			var sh := Shader.new()
+			sh.code = "shader_type canvas_item;\nuniform vec4 lid : source_color; uniform float zu = 0.0;\n" \
+				+ "uniform float y0; uniform float h; uniform vec2 tex; uniform vec2 mitte; uniform float radius;\n" \
+				+ "void fragment() { COLOR = texture(TEXTURE, UV); vec2 p = UV * tex; float y = (p.y - y0) / h;\n" \
+				+ "if (length(p - mitte) < radius && y < zu) { COLOR.rgb = lid.rgb; } }"
+			mat.shader = sh
+			mat.set_shader_parameter("lid", Color(String(e.get("farbe", "#a39684"))))
+			mat.set_shader_parameter("y0", float(e.pos[1]))
+			mat.set_shader_parameter("h", float(e.groesse[1]))
+			mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
+			mat.set_shader_parameter("mitte", Vector2(e.pos[0], e.pos[1] + e.groesse[1] / 2.0))
+			mat.set_shader_parameter("radius", minf(e.groesse[0], e.groesse[1]) / 2.0 - 1.5)
+			lid.material = mat
+			n.add_child(lid)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
 			for k in 2:
@@ -441,9 +557,44 @@ func _effekte_bewegen(delta: float) -> void:
 		if not is_instance_valid(n):
 			continue
 		eintrag[2] -= delta
+		if (e.has("wenn") and not _bedingung_erfuellt(String(e.wenn))) \
+				or (e.has("sonst") and _bedingung_erfuellt(String(e.sonst))):
+			if e.art != "bild":
+				n.visible = false
+				continue
+		elif e.art != "bild":
+			n.visible = true
 		match e.art:
 			"bild":
 				_bildfolge_bewegen(e, n as Sprite2D, eintrag, delta)
+			"ausschnitt":
+				_ausschnitt_bewegen(e, n as Sprite2D, eintrag, delta)
+			"regen":
+				if eintrag[2] <= 0.0:
+					eintrag[2] = 1.0 / float(e.get("dichte", 30.0))
+					var b: Array = e.bereich
+					var tropfen := Line2D.new()
+					tropfen.points = PackedVector2Array([Vector2.ZERO, Vector2(-1, 4)])
+					tropfen.width = 1.0
+					tropfen.default_color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
+					tropfen.position = Vector2(randf_range(b[0], b[0] + b[2]), b[1])
+					n.add_child(tropfen)
+					var t := tropfen.create_tween()
+					var fall: float = randf_range(0.8, 1.0) * float(b[3])
+					t.tween_property(tropfen, "position", tropfen.position + Vector2(-fall * 0.12, fall), fall / 160.0)
+					t.tween_callback(tropfen.queue_free)
+			"blinzeln":
+				if eintrag[2] <= 0.0:
+					var pz: Array = e.get("pause", [2.5, 6.0])
+					eintrag[2] = randf_range(pz[0], pz[1])
+					if n.get_child_count() == 0:
+						continue
+					var mat := (n.get_child(0) as Sprite2D).material as ShaderMaterial
+					var setzen := func(f: float) -> void: mat.set_shader_parameter("zu", f)
+					var t := n.create_tween()
+					t.tween_method(setzen, 0.0, 1.05, 0.08)
+					t.tween_interval(0.08)
+					t.tween_method(setzen, 1.05, 0.0, 0.1)
 			"flackern":
 				if eintrag[2] <= 0.0:
 					eintrag[2] = randf_range(0.06, 0.16)
@@ -485,6 +636,92 @@ func _effekte_bewegen(delta: float) -> void:
 					t.tween_callback(p.queue_free)
 
 
+## Teil des Hintergrunds als eigenes Bild, das sich bewegt (Kiste wackelt, Rad dreht, Presse brummt).
+func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
+	var bg = get_node_or_null("Props/Background")
+	if bg == null or bg.get("texture") == null:
+		return null
+	var r: Array = e.rect
+	var mitte: Array = e.get("mitte", [r[0] + r[2] / 2.0, r[1] + r[3] / 2.0])
+	var sp := Sprite2D.new()
+	sp.texture = bg.texture
+	sp.region_enabled = true
+	sp.region_rect = Rect2(r[0], r[1], r[2], r[3])
+	sp.centered = false
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = Vector2(mitte[0], mitte[1])
+	sp.offset = Vector2(r[0] - mitte[0], r[1] - mitte[1])
+	sp.z_index = int(e.get("z", 0))
+	if e.has("radius"):
+		var mat := ShaderMaterial.new()
+		var sh := Shader.new()
+		# UV läuft über das ganze Hintergrundbild, nicht nur über den Ausschnitt
+		sh.code = "shader_type canvas_item;\nuniform vec2 groesse; uniform vec2 mitte; uniform float radius;\n" \
+			+ "void fragment() { COLOR = texture(TEXTURE, UV); " \
+			+ "if (length(UV * groesse - mitte) > radius) { COLOR.a = 0.0; } }"
+		mat.shader = sh
+		mat.set_shader_parameter("groesse", Vector2(bg.texture.get_width(), bg.texture.get_height()))
+		mat.set_shader_parameter("mitte", Vector2(mitte[0], mitte[1]))
+		mat.set_shader_parameter("radius", float(e.radius))
+		sp.material = mat
+	elif e.get("bewegung", "") == "stoerung":
+		# Bildstörung im Ausschnitt: Zeilen springen seitlich, Rauschen darüber (Geisterbilder im Rauschen)
+		var mat := ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float staerke = 0.0;\n" \
+			+ "float z(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n" \
+			+ "void fragment() { vec2 p = UV * tex; float t = floor(TIME * 15.0);\n" \
+			+ "float ruck = (z(vec2(floor(p.y / 2.0), t)) - 0.5) * 8.0 * staerke;\n" \
+			+ "COLOR = texture(TEXTURE, (p + vec2(ruck, 0.0)) / tex);\n" \
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(z(floor(p) + t)), 0.15 * staerke);\n" \
+			+ "float rand = min(min(p.x - rect.x, rect.x + rect.z - p.x), min(p.y - rect.y, rect.y + rect.w - p.y));\n" \
+			+ "COLOR.a *= staerke * clamp(rand / 10.0, 0.0, 1.0); }"
+		mat.shader = sh
+		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
+		mat.set_shader_parameter("rect", Vector4(r[0], r[1], r[2], r[3]))
+		sp.material = mat
+	get_node("Props").add_child(sp)
+	return sp
+
+
+func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: float) -> void:
+	var z: Dictionary = eintrag[3]
+	var mitte: Array = e.get("mitte", [e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0])
+	var ruhe := Vector2(mitte[0], mitte[1])
+	var laeuft := true
+	if e.has("spricht"):
+		laeuft = Spiel.spricht == String(e.spricht)
+	elif e.has("pause"):
+		if z.an <= 0.0:
+			if sp.material and e.get("bewegung", "") == "stoerung":
+				(sp.material as ShaderMaterial).set_shader_parameter("staerke", 0.0)
+			sp.position = ruhe
+			sp.rotation = 0.0 if e.get("bewegung", "") != "drehen" else sp.rotation
+			if eintrag[2] > 0.0:
+				return
+			var pz: Array = e.pause
+			eintrag[2] = randf_range(pz[0], pz[1])
+			z.an = float(e.get("dauer", 1.0))
+		z.an -= delta
+	if not laeuft:
+		sp.position = ruhe
+		if e.get("bewegung", "") != "drehen":
+			sp.rotation = 0.0
+		return
+	var w := deg_to_rad(float(e.get("winkel", 3.0)))
+	match String(e.get("bewegung", "wackeln")):
+		"wackeln":
+			sp.rotation = sin(_effekt_zeit * 18.0) * w
+			sp.position = ruhe
+		"brummen":
+			sp.position = ruhe + Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)
+		"drehen":
+			sp.rotation += TAU * float(e.get("tempo", 0.5)) * delta
+		"stoerung":
+			var st := 1.0 if CQEffekte.flackern_erlaubt() else 0.4
+			(sp.material as ShaderMaterial).set_shader_parameter("staerke", st * clampf(z.an * 3.0, 0.0, 1.0))
+
+
 func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
 	if not ResourceLoader.exists(String(e.get("bild", ""))):
 		return null
@@ -495,6 +732,9 @@ func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sp.z_index = int(e.get("z", 0))
 	sp.modulate.a = float(e.get("deckung", 1.0))
+	if e.get("figur", false) and bauplan().has("licht"):
+		var l := Color(String(bauplan().licht))
+		sp.modulate = Color(l.r, l.g, l.b, sp.modulate.a)
 	sp.flip_h = e.get("spiegeln", false)
 	sp.scale = Vector2.ONE * float(e.get("skala", 1.0))   # Figuren als Kulisse in Raumgröße
 	get_node("Props").add_child(sp)
@@ -605,7 +845,7 @@ func _bildfolge_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: floa
 		sp.flip_h = sin(w) > 0.0   # Vorderseite in Flugrichtung
 		sp.frame = int(z.bild) % n
 	elif schleife:
-		sp.frame = int(z.bild) % n
+		sp.frame = int(z.bild) % mini(n, int(e.get("nur", n)))
 	else:
 		sp.frame = mini(int(z.bild), n - 1)
 		fertig = z.bild >= n
@@ -640,6 +880,27 @@ func _schatten_unter(knoten: Node2D, breite: float, y_unten: float) -> void:
 	sh.show_behind_parent = true
 	knoten.add_child(sh)
 	knoten.move_child(sh, 0)
+
+
+## Prop ein- oder ausblenden, ohne ihn zu löschen (Gegenstände, die in einem späteren Abschnitt
+## längst benutzt sind, etwa Thunfischdose und Teetasse im Finale).
+## Nur ausblenden: ob ein Prop sonst zu sehen ist (schon genommen?), entscheidet der übrige Zustand.
+func _prop_zeigen(name: String, an: bool) -> void:
+	var p := get_prop(name)
+	if is_instance_valid(p) and not an:
+		p.visible = false
+		if "clickable" in p:
+			p.clickable = false
+
+
+## Was ein Bildschirm im Raum beim Ansehen zeigt (Namen aus grafik/einblendungen/, zwei = Schleife).
+func senderbild_beim_ansehen(_objekt: String) -> Array:
+	return []
+
+
+## Nach dem Prolog sind Thunfischdose, Teetasse und Kleiderbügel benutzt (P1, P2 brauchen sie).
+func prolog_vorbei() -> bool:
+	return Zustand.abschnitt != "prolog" or Zustand.ist("FINALE")
 
 
 ## Props mit „schatten: true“ im Layout bekommen einen Kontaktschatten unter ihr Bild.
@@ -744,12 +1005,13 @@ func partner_aufstellen(neben_spieler := false) -> void:
 		if has_character(partner.script_name):
 			Spiel.figur_hier(partner.script_name, false)
 		return
-	var x := C.player.position.x + (-45.0 if C.player.position.x > width / 2.0 else 45.0)   # 45 statt 20: Pixel stand Max auf den Beinen (Review Fund 24)
-	var pos := Vector2(x, C.player.position.y)
+	# 45 statt 20: Pixel stand Max auf den Beinen (Review Fund 24); frei von anderen Figuren (GD-W2-10)
+	var seite := -1.0 if C.player.position.x > width / 2.0 else 1.0
+	var pos := partner_platz(partner, seite, C.player.position)
 	if not has_character(partner.script_name):
 		Spiel.figur_hier(partner.script_name, true, pos)
 	elif neben_spieler:
-		partner.position = pos
+		Spiel.hinstellen(partner, pos)
 
 
 ## Bild, Sichtbarkeit und Positionen aus Schaltern und Werten ableiten (nie speichern).
@@ -762,12 +1024,52 @@ func _zustand_anwenden() -> void:
 			var g: String = p.bauplan().get("gegenstand", "") if p.bauplan().get("gegenstand") else ""
 			if not g.is_empty():
 				var sn := Bauplan.gegenstand_script_name(g)
-				p.visible = not I.has_item_been_collected(sn)
+				p.visible = not Zustand.ist_genommen(sn)
 	var regeln = ABSCHNITT_REGELN.get(Zustand.abschnitt)
 	if regeln:
 		regeln.figuren_anwenden(self)
 	Spiel.regel_wert("zustand_anwenden", self)  # Welt 2 ff.: Begleiter, Figuren, Props
+	figuren_einrenken()
 	ruhe_anwenden()
+
+
+## Platz einer Figur laut Raumplan (daten/raeume/*.json, figuren[].pos), sonst Vector2.INF.
+func layout_platz(sn: String) -> Vector2:
+	for f in bauplan().get("figuren", []):
+		if f is Dictionary and str(f.get("script_name", "")) == sn and f.get("pos") is Array \
+				and (f.pos as Array).size() >= 2:
+			return Vector2(float(f.pos[0]), float(f.pos[1]))
+	return Vector2.INF
+
+
+## AP-05: Gesprächsplatz einer Figur laut Raumplan (Layout „gespraech: {figur: [x, y]}“), solange sie
+## auf ihrem Platz steht; sonst Vector2.INF (dann sucht Spiel.hinpunkt einen Platz neben ihr).
+func gespraechsplatz(c: Node2D) -> Vector2:
+	for f in bauplan().get("figuren", []):
+		if f is Dictionary and str(f.get("script_name", "")) == c.script_name and f.get("gehe") is Array \
+				and f.get("pos") is Array:
+			if c.position.distance_to(Vector2(float(f.pos[0]), float(f.pos[1]))) > 12.0:
+				return Vector2.INF
+			return Vector2(float(f.gehe[0]), float(f.gehe[1]))
+	return Vector2.INF
+
+
+## AP-04: Steht eine Figur außerhalb des Raums (alter Spielstand, Lauf aus dem Bild ohne Rückweg),
+## kommt sie an ihren Platz laut Raumplan; der Begleiter neben die Spielfigur.
+func figuren_einrenken() -> void:
+	var breite := float(width) if width > 0 else 640.0
+	for c in get_characters():
+		if not c is PopochiuCharacter or c == C.player:
+			continue
+		var p: Vector2 = c.position
+		if p.x >= 0.0 and p.x <= breite and p.y >= 0.0 and p.y <= 380.0:
+			continue
+		var platz := layout_platz(c.script_name)
+		if platz == Vector2.INF and is_instance_valid(C.player) and c.script_name in ["Max", "Pixel"]:
+			var x := C.player.position.x + (-45.0 if C.player.position.x > breite / 2.0 else 45.0)
+			platz = Vector2(x, C.player.position.y)
+		if platz != Vector2.INF:
+			Spiel.hinstellen(c, platz)
 
 
 ## Ruhe-Schleifen aus CQGestenEinsatz.RUHE (Humbert poliert, Grimmzahn protestiert, solange R10
@@ -781,7 +1083,7 @@ func ruhe_anwenden() -> void:
 		if not c is CQFigur or not c.has_method("objekt_id"):
 			continue
 		var soll := CQGestenEinsatz.ruhe_fuer(c.objekt_id(), raum_id())
-		if soll.is_empty() or not c.hat_animation(soll):
+		if soll.is_empty() or not c.hat_animation(soll) or c == C.player:   # die gesteuerte Figur ruht nicht
 			soll = ""
 		var vorher: String = c.get_meta("ruhe_geste", "")
 		if soll == vorher:

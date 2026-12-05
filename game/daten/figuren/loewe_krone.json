@@ -1,0 +1,27 @@
+{
+ "bild": [
+  178,
+  205
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 310,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 132,
+   "schleife": true
+  }
+ },
+ "quelle": "tools/grafik_w4/reden_ruhe.py (loewe_krone) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+}

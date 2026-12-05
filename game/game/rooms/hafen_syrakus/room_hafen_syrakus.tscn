@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c1y53ayjpt6xm" path="res://game/rooms/hafen_syrakus/room_hafen_syrakus.gd" id="1_a4dmf"]
 [ext_resource type="PackedScene" uid="uid://dyr2ntvrfewsy" path="res://game/rooms/hafen_syrakus/walkable_areas/boden/walkable_area_boden.tscn" id="2_pkdoj"]
 [ext_resource type="PackedScene" uid="uid://ccnxsamv8ql1x" path="res://game/rooms/hafen_syrakus/props/background/prop_background.tscn" id="3_6pk2n"]
-[ext_resource type="Texture2D" uid="uid://cohsqmxf88d30" path="res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png" id="4_pkdoj"]
+[ext_resource type="Texture2D" uid="uid://38iuvdpia2lx" path="res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png" id="4_pkdoj"]
 [ext_resource type="PackedScene" uid="uid://20338jeimh2v" path="res://game/rooms/hafen_syrakus/props/tintenfass/prop_tintenfass.tscn" id="5_b8ud4"]
 [ext_resource type="Texture2D" uid="uid://cpl2ll0ep8xlt" path="res://grafik/props/tintenfass.png" id="6_6pk2n"]
 [ext_resource type="PackedScene" uid="uid://c5amtnugyl5fy" path="res://game/rooms/hafen_syrakus/hotspots/faehre/hotspot_faehre.tscn" id="7_tveto"]

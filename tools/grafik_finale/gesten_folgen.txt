@@ -1,0 +1,52 @@
+# Finale-Gesten (tools/grafik_finale/gesten_finale.py), Format wie tools/grafik_w4/gesten_folgen.txt:
+# id|bewegung|ms|schleife (S/-)|anker (fuss/rumpf/oben)|quellen|folge
+# R = Stand, P1… = Posen des Bogens in ihrer Reihenfolge. P2^14 = Pose um 14 Pixel angehoben.
+# Oma (PF-P01, PF-P02, PF-F13)
+oma|arme_verschraenken|120|-|fuss|P=p01|R*2,P1*10,R*2
+oma|zeigefinger|120|-|fuss|P=p01|R*2,P2*8,R*2
+oma|haende_huefte|120|-|fuss|P=p01|R*2,P3*8,R*2
+oma|kuchen_schneiden|120|-|fuss|P=p01|R*2,P4*10,R*2
+oma|keks_beissen|130|-|fuss|P=p02|R*2,P1*8,P2*8,R*2
+oma|massband|120|-|fuss|P=p02|R*2,P3*10,R*2
+oma|gabel|120|-|fuss|P=f13|R*2,P1*10,R*2
+# Mutter (PF-P03; Pose 3 bückt sich an einen Hocker aus dem Bogen, der Zettel liegt im Spiel auf dem Couchtisch)
+mutter|erschrocken|120|-|fuss|P=p03|R*2,P1*8,R*2
+mutter|durchatmen|140|-|fuss|P=p03|R*2,P2*8,R*2
+mutter|zettel_hinhalten|120|-|fuss|P=p03|R*2,P4*10,R*2
+# Opa (PF-P04, PF-P05, PF-F12)
+opa|ei_einsetzen|120|-|fuss|P=p04|R*2,P1*10,R*2
+opa|batterie_einlegen|120|-|fuss|P=p04|R*2,P2*10,R*2
+opa|fernbedienung_zielen|120|-|fuss|P=p04|R*2,P3*10,R*2
+opa|suchen|140|-|fuss|P=p04|R*2,P4*12,R*2
+opa|klein|120|-|fuss|P=p05|R*2,P1*12,R*2
+opa|zettel_reichen|120|-|fuss|P=p05|R*2,P2*10,R*2
+opa|dirigieren|120|-|fuss|P=p05|R*2,P3*10,R*2
+opa|mehl_lachen|120|-|fuss|P=p05|R*2,P4*10,R*2
+opa|zuendkapsel_hoch|120|-|fuss|P=f12|R*2,P1*10,R*2
+# Zeldina im Finale (PF-P06, Blatt zeldina_finale)
+zeldina_finale|abstauben|120|-|fuss|P=p06|R*2,P1*10,R*2
+zeldina_finale|decke_ansehen|130|-|fuss|P=p06|R*2,P2*12,R*2
+zeldina_finale|kuchenteller|120|-|fuss|P=p06|R*2,P3*10,R*2
+zeldina_finale|massband|120|-|fuss|P=p06|R*2,P4*10,R*2
+# Max (PF-P08, PF-F11, PF-P10)
+max|teig_gesicht|120|-|fuss|P=p08|R*2,P1*12,R*2
+max|kopf_schuetteln|120|-|fuss|P=p08|R*2,P2*8,R*2
+max|goldene_fernbedienung|120|-|fuss|P=f11|R*2,P1*10,R*2
+max|gezogen|110|-|fuss|P=p10|P1*6,P2^24*4
+# Pixel (PF-P09, PF-P11)
+pixel|entsetzt|120|-|fuss|P=p09|R*2,P1*10,R*2
+pixel|gezogen|110|-|fuss|P=p11|P1*6,P2^8*4
+pixel|auf_schrank|200|S|fuss|P=f15|P1*1
+# Nacharbeit Welt 1 und 2 (W1-P01, W1-P02, W2-P62, W2-P64; 4. Dezember)
+pixel|niesen|120|-|fuss|P=w1p01|R*1,P1*7,P2*4,P3*8,R*2
+zeldina|stab_fangen|120|-|fuss|P=w1p02|R*1,P1*6,P2*14,R*2
+max|kaugummi|130|-|fuss|P=w2p62|R*1,P1*4,R*2,P1*4,P2*6,P3*12
+max|landung|200|S|fuss|P=w2p64|P1*1
+max|aufrappeln|120|-|fuss|P=w2p64|P1*2,P2*10,R*2
+max|sneaker|130|-|fuss|P=w2p65,L=w2p64|L1*1,P1*6,P2*4,P2^2*2,P2*3,P2^2*2,P2*3,P3*8,L1*2
+max|pfuetze|400|S|fuss|P=w3f21|P1*1
+max|pfuetze_sprung|400|S|fuss|P=w3f21|P2*1
+pixel|handtuch_schlafen|400|S|fuss|P=w3n05|P1*1
+# Finale-Reste (PF-B05, PF-B06; 4. Dezember)
+mutter|liste_lesen|130|-|fuss|P=b05|R*1,P1*5,P2*5,P3*5,P4*5,R*1
+zeldina_finale|zauberstab_einsetzen|120|-|fuss|P=b06|R*1,P1*6,P2*8,P3*8,R*2

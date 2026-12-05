@@ -1,5 +1,5 @@
 # Lebendige Hintergründe und Effekte (P16): Bögen → game/grafik/ambiente/<ziel>.png
-# Aufbau der Felder: Kopf von tools/ambiente.py. Quellen unter E:/Game Engine/Grafiken/assets.
+# Aufbau der Felder: Kopf von tools/ambiente.py. Quellen unter E:/Claude/Spiele-Basis/assets/max/quelle.
 # Wo die Streifen im Spiel liegen, steht im Layout (tools/layout/*.yaml, „effekte“ mit art: bild).
 
 # ---- Welt 1, lebendige Hintergründe
@@ -34,7 +34,7 @@ W1-B65:
   raster: 8x1
   anker: unten
   bilder: [2, 3, 4, 5, 6, 7, 8]      # Bild 1 ohne Dampf
-  breite: 56
+  breite: 84
 W1-B65-feuer:
   quelle: runde2/ambiente/W1-B65_kessel_b.png
   ziel: kessel_feuer
@@ -389,7 +389,8 @@ W1-B23:
 # ---- Vordergrund-Ausschnitte: Steg, Pfähle und Sanduhr vor Booten und Schiffen
 hafen-vorn:
   art: vordergrund
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
+  maske_raum: w2_bg_hafen_syrakus_v01.png   # Malstil v02: Himmel blass, Umriss aus dem alten Raum
   ausschnitt: [0, 85, 340, 215]
   ziel: hafen_vor_dem_meer
 
@@ -413,3 +414,175 @@ W2-B26:
 
 # Nil-Delta, Agora und Stadion sind seit dem Merge von PR #29 im Layout (welt-2.yaml). Die Zuschauer-
 # Streifen liegen in zwei Tribünenblöcken zwischen Treppen, damit die Ränder nicht auffallen.
+
+W4-B18:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B18_fonduetopf.png
+  ziel: w4_fonduetopf
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 4x1
+  breite: 46
+W4-B23:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png
+  ziel: w4_leuchtfliesen
+  raum: w4_bg_friedhof_v01.png
+  raster: 1x4
+  breite: 220
+  rosa: 999
+W4-B24:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B24_discokugel.png
+  ziel: w4_discokugel
+  raum: w4_bg_friedhof_v01.png
+  raster: 4x1
+  breite: 36
+W4-B27:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B27_roehrenfernseher.png
+  ziel: w4_roehrenfernseher
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 4x1
+  breite: 60
+W4-B30:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B30_kaese_blubbert.png
+  ziel: w4_kaese_blubbert
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 3x4
+  bilder:
+  - 1
+  - 4
+  - 7
+  - 10
+  breite: 112
+  unten: 120
+W4-B36:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B36_monitor.png
+  ziel: w4_monitor
+  raum: w4_bg_empfang_v01.png
+  raster: 4x1
+  breite: 84
+W4-B47:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B47_lampenflackern.png
+  ziel: w4_lampenflackern
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 4x1
+  hoehe: 40
+W4-B20:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B20_keksdose.png
+  ziel: w4_keksdose
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 60
+W4-B28:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B28_ketten.png
+  ziel: w4_ketten
+  raum: w4_bg_spukhaus_keller_v01.png
+  raster: 6x1
+  anker: zelle
+  breite: 84
+W4-B29:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B29_amboss.png
+  ziel: w4_amboss
+  raum: w4_bg_kapitolis_v01.png
+  raster: 7x1
+  anker: zelle
+  hoehe: 150
+W4-B32:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B32_deckel.png
+  ziel: w4_deckel
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 6x1
+  breite: 106
+  anker: zelle
+W4-B35:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B35_stinkwolke.png
+  ziel: w4_stinkwolke
+  raum: w4_bg_werbespot_set_v01.png
+  raster: 6x1
+  anker: mitte
+  breite: 70
+W4-B39:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B39_quote.png
+  ziel: w4_quote
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 6x1
+  hoehe: 136
+W4-B44:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B44_stumm.png
+  ziel: w4_stumm
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 4x1
+  anker: mitte
+  breite: 60
+W4-B48:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B48_wrrumm.png
+  ziel: w4_wrrumm
+  raum: w4_bg_zappmanns_studio_v01.png
+  raster: 4x1
+  anker: mitte
+  breite: 90
+W1-B89:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B89_smaugi_atem.png
+  ziel: w1_smaugi_atem
+  raum: w1_bg_abstellkammern_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 44
+W1-B90:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B90_schwan_wasserringe.png
+  ziel: w1_schwan_ringe
+  raum: w1_bg_wasserschloss_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 84
+W1-B91:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W1-B91_fussbad.png
+  ziel: w1_fussbad
+  raum: w1_bg_trollbruecke_v01.png
+  raster: 4x1
+  anker: zelle
+  hoehe: 48
+W2-B38:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W2-B38_kaugummiblase.png
+  ziel: w2_kaugummiblase
+  raum: w2_bg_thronsaal_ramses_v01.png
+  raster: 6x1
+  anker: mitte
+  breite: 40
+W3-B47:
+  quelle: /mnt/project-files/prio1/quellen_031220/nacharbeit/W3-B47_dampfseufzer.png
+  ziel: w3_dampfseufzer
+  raum: w3_bg_kern_v01.png
+  raster: 4x1
+  anker: zelle
+  breite: 60
+W4-B25:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B25_haende_winken.png
+  ziel: w4_haende_winken
+  raum: w4_bg_friedhof_v01.png
+  raster: 4x1
+  hoehe: 30
+W4-B33:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/effekte/W4-B33_kaese_platsch.png
+  ziel: w4_kaese_platsch
+  raum: w4_bg_fondue_fabrik_v01.png
+  raster: 6x1
+  anker: zelle
+  hoehe: 100
+W4-G10-lachkonserve:
+  quelle: /mnt/project-files/prio1/quellen_031220/welt4/gegenstaende/W4-G10_deko.png
+  ziel: w4_lachkonserve
+  raum: w4_bg_sitcom_kueche_v01.png
+  raster: 3x3
+  bilder: [5]
+  breite: 50
+  unten: 84
+W4-B15:
+  # nur die Sterne (tools/grafik_w4/sternchen_frei.py), Pixel bleibt sein Spiel-Sprite; viermal die Runde, damit
+  # der Einmal-Effekt (effekte.gd, BILDER) rund 2,7 Sekunden über Pixel kreist
+  quelle: welt4/effekte/W4-B15_sternchen_nur.png
+  ziel: w4_sternchen
+  raum: w4_bg_kapitolis_v01.png
+  ausschnitt: [0, 0, 1584, 180]
+  raster: 4x1
+  anker: zelle
+  hoehe: 34
+  bilder: [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4]

@@ -30,7 +30,10 @@ F = 4  # Vorlage wird auf das Vierfache der Zielgröße gebracht, je Zielpixel e
 def verkleinern(src, W, H):
     """Aufs Seitenverhältnis W:H zuschneiden (16:9, bei Breitwandräumen wie dem Dorfplatz 1280×360
     entsprechend breiter) und mit k-Centroid (k=2) auf W×H bringen; Kanten bleiben hart."""
-    im = Image.open(src).convert("RGB")
+    im = Image.open(src)
+    if im.format != "PNG":   # Review 21.11., WF-14: JPEG-Originale verschmieren Kanten und Farben
+        print(f"WARNUNG: {src} ist {im.format or 'kein PNG'}; Originale bitte als PNG speichern (WF-14)", file=sys.stderr)
+    im = im.convert("RGB")
     w, h = im.size
     if w / h > W / H:
         nw = round(h * W / H); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))

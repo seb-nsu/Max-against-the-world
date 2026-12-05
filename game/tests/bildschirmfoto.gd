@@ -40,7 +40,7 @@ func _lauf() -> void:
 		Input.parse_input_event(k)
 		await _warte(0.4)
 	# Leiste aufklappen: Maus an den oberen Rand, Objektname unter dem Zeiger
-	Input.warp_mouse(Vector2(960, 20))
+	# Ohne warp_mouse: Die Leiste liest die Lage aus dem Ereignis (WF-09, WF-10)
 	var bewegung := InputEventMouseMotion.new()
 	bewegung.position = Vector2(320, 7)
 	bewegung.global_position = bewegung.position

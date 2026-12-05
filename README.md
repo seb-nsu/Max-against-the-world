@@ -1,8 +1,40 @@
 # Couch Quest – Max against the worlds
 
+**[Im Browser spielen](https://seb-nsu.github.io/Max-against-the-world/)**: ohne Installation, aktueller Stand von `main`.
+
 2D-Point-and-Click-Adventure mit **Max**, einem 16-jährigen Couch-Potato, und **Pixel**, dem sprechenden Kater seines Opas. Über Opas Röhrenfernseher „Zapp-O-Mat 3000“ reisen die beiden durch vier Welten – Fantasy, Antike, Zukunft und eine Fernsehwelt –, um vier legendäre Gegenstände zu holen. Am Ende stellt sich heraus, wofür Opa sie wirklich braucht.
 
-**Technik:** Godot 4 mit Popochiu, Pixel-Art in 640×360; Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren und Gegenstände mit Retro Diffusion, Nacharbeit in Aseprite; Audio mit ElevenLabs und ACE-Step.
+**Technik:** Godot 4 mit Popochiu, Pixel-Art in 640×360; Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite; Audio mit ElevenLabs und ACE-Step.
+
+## Spielen
+
+Im Browser unter https://seb-nsu.github.io/Max-against-the-world/ oder in Godot (Anleitung in [game/README.md](game/README.md)). Bei einem neuen Spiel zeigt eine Tafel nach dem Einstieg die Steuerung noch einmal.
+
+| Maus und Tastatur | Wirkung |
+| --- | --- |
+| Linksklick | Gehen, benutzen, nehmen, reden; Text weiter |
+| Rechtsklick | Ansehen |
+| Doppelklick auf einen Ausgang | Sofort in den nächsten Raum |
+| Gegenstand oben anklicken, dann das Ziel | Benutzen mit oder kombinieren; Rechtsklick legt ihn zurück |
+| Pixel-Feld links in der Inventarleiste (ab Welt 1) | Wie einen Gegenstand auf ein Ziel ziehen: Pixel schnuppert oder redet dort |
+| Tab oder Klick aufs Porträt | Zwischen Max und Pixel wechseln (ab der Taverne in Welt 1) |
+| Shift halten | Alle Hotspots zeigen |
+| Pfote oben rechts | Hilfe, wenn man nicht weiterkommt |
+| Leertaste, Eingabetaste | Text weiter |
+| Esc | Pausemenü, Zwischensequenz überspringen |
+| F6 / F9 | Schnellspeichern / Schnellladen |
+
+| Gamepad, Steam Deck | Wirkung |
+| --- | --- |
+| Linker Stick | Zeiger bewegen, rastet auf Hotspots ein |
+| Steuerkreuz | Zum nächsten Hotspot springen |
+| A / B | Benutzen / Ansehen, Gegenstand zurücklegen |
+| X | Hotspots zeigen |
+| Y | Hilfe-Pfote |
+| LB / RB | Figur wechseln / in die Inventarleiste und zurück |
+| Start | Pausemenü, Zwischensequenz überspringen |
+
+Tasten lassen sich in den Optionen (Reiter Steuerung) umlegen.
 
 ## Inhalt
 
@@ -21,16 +53,27 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 | [docs/03-produktion.md](docs/03-produktion.md) | Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt |
 | [docs/entscheidungen.md](docs/entscheidungen.md) | Alle geltenden Entscheidungen mit Begründung |
 | [docs/offene-punkte.md](docs/offene-punkte.md) | Alles, was noch offen ist |
-| [concepts/](concepts/) | Freigegebene Konzeptbilder (Referenz für Retro Diffusion) |
+| [docs/lessons-learned.md](docs/lessons-learned.md) | Was funktioniert hat, wo es mehrere Runden brauchte, Kosten; vor Grafik, Animation und Einbau lesen |
+| [docs/quellen.md](docs/quellen.md) | Externe Quellen und was daraus übernommen wurde |
+| [docs/uebersetzung/](docs/uebersetzung/) | Englischer Wortlaut je Schlüssel, Menü- und Systemtexte |
+| [docs/test/beobachtungsbogen.md](docs/test/beobachtungsbogen.md) | Ablauf eines Playtests, Beobachtungsbogen |
+| [docs/review/](docs/review/) | Review vom 21.11.2026 mit Bericht, Arbeitspaketen und Kontrollpunkten; ältere Reviews im Archiv ([LIESMICH](docs/review/LIESMICH.md)); Belege auf dem Spiele-PC ([LIESMICH](docs/review/LIESMICH.md)) |
+| [game/](game/README.md) | Godot-Projekt (Popochiu): Räume, Figuren, Grafik, erzeugte Spieldaten |
+| [tests/bildschirm/](tests/bildschirm/) | Screenshot-Referenzen für die Bildschirmtests (nur unter Linux aufnehmen) |
+| [docs/grafik/konzepte/](docs/grafik/konzepte/) | Freigegebene Konzeptbilder (Vorlage für Prompts) |
+| [grafik-werkzeuge.json](grafik-werkzeuge.json) | Projektdaten für die gemeinsamen Grafik-Werkzeuge in `Spiele-Basis\werkzeuge\grafik` (Vierbeiner, feste Schrittweiten, Lauf-Rig-Figuren) |
 
 ## Werkzeuge
 
-- `python3 tools/pruefen.py` prüft vor jedem Commit Welt-Tabellen, Lösbarkeit, Skript-IDs, Sprecher, Stimmen und Musik gegeneinander. Fehler werden behoben, Warnungen geprüft.
+- `python3 tools/alles_pruefen.py` vor jedem Commit: dieselben Prüfungen wie die CI, darunter `tools/pruefen.py` (Welt-Tabellen, Lösbarkeit, Skript-IDs, Sprecher, Stimmen, Musik). Mit `--erzeugen` werden erzeugte Dateien vorher neu geschrieben. Fehler werden behoben, Warnungen geprüft.
 - `python3 tools/diagramme.py` erzeugt die Abhängigkeitsdiagramme aus den Welt-Tabellen neu.
 - `python3 tools/skript_export.py` erzeugt die Godot-Übersetzungsdatei `game/lokalisierung/texte.csv` sowie `export/skript-voll.csv` und `export/audio-zeilen.csv`.
 - `python3 tools/spieldaten.py` erzeugt `game/daten/` (Welt-Tabellen als JSON, Hinweis-Dateien der Hilfe-Pfote).
 - Frischer Checkout: Der allererste Godot-Import (`godot --headless --path game --import`) meldet „Failed to create an autoload … not compiling“ und fehlende Übersetzungsdateien. Das ist harmlos; ab dem zweiten Start ist die Ausgabe sauber.
+- `python3 tools/alles_pruefen.py` führt alle Prüfungen der CI aus (mit `--erzeugen` werden die erzeugten Dateien vorher neu geschrieben).
+- `python3 tools/ki_protokoll.py summe` zeigt die KI-Kosten je Freigabe und meldet ab 70 % der Grenze.
 - GitHub Actions (`.github/workflows/pruefen.yml`) führt alle Prüfungen bei jedem Push aus.
+- Gemini-Bilder entstehen über den gemeinsamen MCP-Server `gemini-bild` in `E:\Claude\Spiele-Basis\werkzeuge`; er protokolliert jeden Aufruf.
 - `python3 tools/export.py [Ordner]` fasst alles in sieben Dateien zusammen (Konzept, Grafik, Rätsel, Skript, Audio, Produktion, offene Punkte), Standardordner `export/`.
 
-Frühere Gutachten, Review-Runden und Umsetzungsberichte stehen in der Git-Historie (bis Commit 7fea2a1).
+Gutachten und Umsetzungsberichte bis Commit 7fea2a1 stehen nur in der Git-Historie; das Review vom 21.11. liegt unter `docs/review/`, ältere Reviews (13. bis 20.11.) seit 4.12. in der Git-Historie und auf dem Spiele-PC unter `E:\Claude\Spiele-Basis\archiv\max\docs-alt`.

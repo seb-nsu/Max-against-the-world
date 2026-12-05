@@ -61,11 +61,11 @@ func _nach_uebergang() -> void:
 		C.Max.get_node("Sprite2D").position.x = 0.0
 	_pixel_haltung("idle")
 	if _ziel_max != Vector2.ZERO:
-		C.Max.position = _ziel_max
+		Spiel.hinstellen(C.Max, _ziel_max)
 	if _ziel_pix != Vector2.ZERO and has_character("Pixel"):
-		C.Pixel.position = _ziel_pix
+		Spiel.hinstellen(C.Pixel, _ziel_pix)
 	if _toadi_ziel != Vector2.ZERO and has_character("Toadi"):
-		C.Toadi.position = _toadi_ziel
+		Spiel.hinstellen(C.Toadi, _toadi_ziel)
 	# Der Weg zum Turm kommt als Zuruf, wenn Max zum ersten Mal irgendwo hingegangen ist
 	# (Review 17.11., W1-01: die Ankunft war 27 Zeilen lang bis zum ersten Klick)
 	Zustand.setze("W1_ANK_NACHTRAG")
@@ -83,15 +83,20 @@ func _landung_vorbereiten() -> void:
 	if not is_instance_valid(C.Max):
 		return
 	_ziel_max = C.Max.position
-	C.Max.position = _ziel_max + Vector2(0, -400)
+	Spiel.hinstellen(C.Max, _ziel_max + Vector2(0, -400))
 	_max_pose(POSE_LIEGT)
 	if is_instance_valid(C.Pixel) and has_character("Pixel"):
 		_ziel_pix = C.Pixel.position
-		C.Pixel.position = _ziel_pix + Vector2(0, -400)
+		Spiel.hinstellen(C.Pixel, _ziel_pix + Vector2(0, -400))
 		_pixel_haltung("stehen")   # landet auf allen vier Pfoten
 	if has_character("Toadi"):
-		_toadi_ziel = C.Toadi.position
-		C.Toadi.position = Vector2(minf(width - 20.0, _ziel_max.x + 420.0), _toadi_ziel.y)
+		# R5-AN-53: Toadi rennt bis auf rund 80 Pixel an Max heran (nicht nur an den Bildrand) und
+		# stellt sich nicht in Pixel, der neben Max landet.
+		var ziel_x := _ziel_max.x + 85.0
+		if _ziel_pix != Vector2.ZERO and absf(_ziel_pix.x - ziel_x) < 35.0:
+			ziel_x = _ziel_pix.x + 45.0
+		_toadi_ziel = Vector2(ziel_x, _ziel_max.y - 4.0)
+		Spiel.hinstellen(C.Toadi, Vector2(minf(width - 20.0, _ziel_max.x + 420.0), _toadi_ziel.y))
 
 
 func _landung() -> void:
@@ -99,9 +104,9 @@ func _landung() -> void:
 		return
 	if E.cutscene_skipped:
 		# Überspringen: sofort an Ort und Stelle, ohne auf Fall und Kamerawackeln zu warten
-		C.Max.position = _ziel_max
+		Spiel.hinstellen(C.Max, _ziel_max)
 		if _ziel_pix != Vector2.ZERO and is_instance_valid(C.Pixel):
-			C.Pixel.position = _ziel_pix
+			Spiel.hinstellen(C.Pixel, _ziel_pix)
 		return
 	# Max fällt mit der Bewegung „fallen“ und bleibt liegen (Kapuze überm Gesicht), bis er sich
 	# aufsetzt; ohne die Bewegung bleibt es bei der Liegepose aus dem Posenbogen.
@@ -115,6 +120,10 @@ func _landung() -> void:
 	if _ziel_pix != Vector2.ZERO:
 		t.parallel().tween_property(C.Pixel, "position", _ziel_pix, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await t.finished
+	# AP-04: Popochiu merkt sich sonst die Startstelle über dem Bild und setzt beim nächsten Bildwechsel zurück
+	Spiel.hinstellen(C.Max, _ziel_max)
+	if _ziel_pix != Vector2.ZERO and is_instance_valid(C.Pixel):
+		Spiel.hinstellen(C.Pixel, _ziel_pix)
 	if is_instance_valid(E.camera):
 		var k := create_tween()
 		for d in [Vector2(0, 3), Vector2(0, -2), Vector2(0, 1), Vector2.ZERO]:
@@ -151,7 +160,7 @@ func _toadi_rennt_herbei() -> void:
 	var ap := C.Toadi.get_node("AnimationPlayer") as AnimationPlayer
 	var t := create_tween()
 	t.tween_method(func(k: float):
-		C.Toadi.position = _toadi_start.lerp(_toadi_ziel, k)
+		Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
 		if ap.current_animation != "walk" and ap.has_animation("walk"):
 			ap.play("walk")
 		ap.speed_scale = 2.0, 0.0, 1.0, 1.3)
@@ -169,7 +178,7 @@ func _toadi_rennt_herbei() -> void:
 
 func _max_dreht_sich_um() -> void:
 	if has_character("Toadi") and _toadi_ziel != Vector2.ZERO:
-		C.Toadi.position = _toadi_ziel
+		Spiel.hinstellen(C.Toadi, _toadi_ziel)
 		# „dreht sich um“ (0110): Max schaut nach links; die Bewegung „wenden“ dreht ihn über die
 		# Vorderansicht, gespiegelt also von links nach rechts zu Toadi.
 		var bild := C.Max.get_node_or_null("Sprite2D") as Sprite2D
@@ -248,8 +257,9 @@ func xxl_liefern() -> void:
 	await Spiel.abgeben("Bestellzettel")
 	await Spiel.szene([
 		Spiel.z("MAX", "W1_DORF_MAX_0910"),
+		_lieferung_los,   # R5-AN-75 (b): die Ankunft läuft mit der Erzählzeile, nicht danach
 		Spiel.z("NAR", "W1_DORF_NAR_0920"),
-		_lieferung.bind(true),
+		_lieferung_da,
 		Spiel.z("ROT", "W1_DORF_ROT_0930"),
 		Spiel.z("XXL", "W1_DORF_XXL_0940"),
 		Spiel.z("MAX", "W1_DORF_MAX_0950"),
@@ -260,27 +270,84 @@ func xxl_liefern() -> void:
 	])
 	_lieferung(false)
 	if Zustand.ist("W1_ZIEGE_FOLGT"):
-		await Spiel.sagen("MAX", "W1_DORF_MAX_1010")
+		# R5-W1-10: Dass der Troll drei will, weiß Max erst von der Brücke
+		await Spiel.sagen("MAX", "W1_DORF_MAX_1010" if Zustand.war_in("trollbruecke") else "W1_DORF_MAX_1012")
+
+
+## R5-W1-40, R5-AN-75: Rotkäppchen kommt von rechts (Waldweg), die XXL-Ziege trottet hinterher und
+## bleibt 125 px rechts von ihr und eine Ebene dahinter stehen, damit Rotkäppchen frei zu sehen ist.
+## Max geht ihnen entgegen (die Kamera folgt ihm), statt winzig am Dorfbrett zu warten.
+const ZIEGE_ABSTAND := Vector2(125, -6)   # bei 150 schnitt der Bildrand die Ziege an
+var _lieferung_laeuft := 0
+
+
+func _lieferung_los() -> void:
+	var pos := get_marker_position("Lieferung")
+	var rechts := Vector2(width - 10.0, pos.y)
+	Spiel.figur_hier("Rotkaeppchen", true, rechts)
+	Spiel.figur_hier("XxlZiege", true, rechts + Vector2(ZIEGE_ABSTAND.x, ZIEGE_ABSTAND.y))
+	Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
+	Zustand.setze("W1_ERSTE_ZIEGE")
+	if Spiel.testmodus or E.cutscene_skipped:
+		_lieferung_stellen()
+		return
+	_lieferung_laeuft = 0
+	for paar in [["Rotkaeppchen", pos], ["XxlZiege", pos + ZIEGE_ABSTAND]]:
+		if has_character(paar[0]):
+			_lieferung_laeuft += 1
+			_hin_und_fertig(C.get_character(paar[0]), paar[1])
+	if is_instance_valid(C.Max):
+		_lieferung_laeuft += 1
+		_hin_und_fertig(C.Max, Vector2(pos.x - 110.0, pos.y + 6.0))
+
+
+func _hin_und_fertig(f: PopochiuCharacter, ziel: Vector2) -> void:
+	await (f as CQFigur).laufen_zu(ziel, 95.0)
+	_lieferung_laeuft -= 1
+
+
+func _lieferung_da() -> void:
+	while _lieferung_laeuft > 0 and not E.cutscene_skipped:
+		await get_tree().process_frame
+	if E.cutscene_skipped:
+		_lieferung_stellen()
+	if is_instance_valid(C.Max) and C.Max.has_method("schauen_zu"):
+		C.Max.schauen_zu(get_marker_position("Lieferung").x)
+
+
+func _lieferung_stellen() -> void:
+	var pos := get_marker_position("Lieferung")
+	if has_character("Rotkaeppchen"):
+		Spiel.hinstellen(C.Rotkaeppchen, pos)
+	if has_character("XxlZiege"):
+		Spiel.hinstellen(C.XxlZiege, pos + ZIEGE_ABSTAND)
 
 
 func _lieferung(an: bool) -> void:
-	var pos := get_marker_position("Lieferung")
-	# Rotkäppchen kommt von rechts (Waldweg) und geht dorthin zurück (Review Fund 18)
-	var rechts := Vector2(width - 10.0, pos.y)
 	if an:
-		Spiel.figur_hier("Rotkaeppchen", true, rechts)
-		Spiel.figur_hier("XxlZiege", true, rechts + Vector2(48, 4))
-		Zustand.setze("W1_XXL_GELIEFERT")  # ab jetzt folgt sie (skripte/welt_1.gd)
-		if has_character("XxlZiege"):
-			C.XxlZiege.laufen_zu(pos + Vector2(48, 4), 90.0)
-		if has_character("Rotkaeppchen"):
-			await C.Rotkaeppchen.laufen_zu(pos, 90.0)
-	elif has_character("Rotkaeppchen"):
-		await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
-		Spiel.figur_hier("Rotkaeppchen", false)
-		_zustand_anwenden()
-	else:
-		_zustand_anwenden()
+		_lieferung_los()
+		await _lieferung_da()
+		return
+	var pos := get_marker_position("Lieferung")
+	var rechts := Vector2(width - 10.0, pos.y + 16.0)
+	if has_character("Rotkaeppchen"):
+		if Spiel.testmodus or E.cutscene_skipped:
+			Spiel.figur_hier("Rotkaeppchen", false)
+		else:
+			# R5-AN-75 (c): vor der Ziege (y größer) zurück auf den Waldweg, nicht hinter ihr durch
+			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 110.0)
+			await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
+			Spiel.figur_hier("Rotkaeppchen", false)
+	# R5-AN-75 (d): Die Ziege geht zu ihrem Platz neben Max, statt beim Zustand-Anwenden zu springen
+	if has_character("XxlZiege") and not Spiel.testmodus and not E.cutscene_skipped:
+		var i := 1 if has_character("SchmiedeZiege") and Zustand.ist("W1_ZIEGE_FOLGT") else 0
+		var ziel: Vector2 = WELT_1._platz(self, i, "XxlZiege")
+		if C.XxlZiege.position.distance_to(ziel) > 4.0:
+			await C.XxlZiege.laufen_zu(ziel, 80.0)
+	_zustand_anwenden()
+
+
+const WELT_1 := preload("res://skripte/welt_1.gd")
 
 
 ## Zuruf nach dem ersten eigenen Gang (W1_ANK_NACHTRAG): Toadi erklärt den Weg zum Turm, den die

@@ -50,14 +50,20 @@ ZURUECKGESTELLT = {
                             "(Kasten der _v02-Basis, welt_3.gd _kapsel_aussteigen)",
     "max/kapsel_hinlegen": "wie kapsel_aufstehen (welt_3.gd _kapsel_einsteigen)",
     "pixel/tragen": "keine Regie-Stelle in Welt 3",
-    "pixel/vom_schrank_fallen": "keine Regie-Stelle in Welt 3",
+    "hausmeister/walk": "in Welt 3 rollt er über w3_hausmeister_rollen (welt_3.gd _rollen); der Gang im Blatt ist für "
+                        "Modell 08/15 im Finale (Kopie, tools/animation_einbau.py)",
     "pixel/schieben": "keine Regie-Stelle in Welt 3 (Tasse schieben spielt „tasse“)",
-    "morphaeus/kater_halten": "APO_MOR_0610 „fängt Pixel auf“: endet mit dem Kater im Arm, während Pixel als Figur "
-                              "daneben steht; braucht Pixel-Ausblenden in der Szene (Entscheidung offen)",
+    "morphaeus/fangen": "abgelöst durch kater_halten bei Pixel (welt_3.gd _morphaeus_faengt_pixel, R5-AN-64)",
     "deckert/walk": "Deckert geht im Skript nirgends hin",
     "schmidt/walk": "Schmidt geht im Skript nirgends hin",
     "kalle_ohne_laptop/idle": "Stand ohne Laptop ist nur die Quelle der Gesten im Kalle-Blatt",
     "kalle_ohne_laptop/talk": "wie idle",
+}
+
+# Effekte außerhalb von Welt 3 ohne Aufruf (R5-AN-16, AP-25 Entscheidung 191): warten auf das Finale bzw. ein
+# Prop. Sobald eine Datei eine Fundstelle hat, meldet die Prüfung das; jede neue Datei ohne Aufruf ist ein Fehler.
+WARTEN_AUF_FINALE = {
+    "effekt_maschine": "PF-B09, im Spiel nur die Dampfwolken daraus (finale_dampf, tools/grafik_finale/effekte.py)",
 }
 
 
@@ -110,9 +116,26 @@ def main() -> int:
                 fehler.append(f"Bewegung {schluessel}: kein Aufruf in game/**/*.gd"
                               + ("" if geladen else " (die Variante lädt kein Skript)"))
 
+    for png in sorted((SPIEL / "grafik/ambiente").glob("*.png")):
+        stamm = png.stem
+        if stamm.startswith("w3_"):
+            continue
+        muster = re.compile(re.escape(stamm) + r"(?![a-z0-9_])")
+        da = bool(muster.search(layout) or muster.search(skripte))
+        if stamm in WARTEN_AUF_FINALE:
+            if da:
+                fehler.append(f"{stamm}: wartet laut WARTEN_AUF_FINALE, hat aber eine Fundstelle (Liste aktuell halten)")
+            else:
+                offen.append(stamm)
+        elif not da:
+            fehler.append(f"Effekt {png.name}: keine Fundstelle in tools/layout oder game/**/*.gd")
+    for stamm in WARTEN_AUF_FINALE:
+        if not (SPIEL / "grafik/ambiente" / f"{stamm}.png").exists():
+            fehler.append(f"{stamm}: steht in WARTEN_AUF_FINALE, die Datei gibt es nicht mehr")
+
     print(f"Welt 3: {len(abgeloest)} abgelöste Effektdateien (_v02 vorhanden), {len(offen)} bewusst zurückgestellt")
     for z in offen:
-        print(f"  zurückgestellt: {z} ({ZURUECKGESTELLT[z]})")
+        print(f"  zurückgestellt: {z} ({ZURUECKGESTELLT.get(z) or WARTEN_AUF_FINALE[z]})")
     for f in fehler:
         print("FEHLER", f)
     return 1 if fehler else 0

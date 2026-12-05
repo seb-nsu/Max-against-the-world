@@ -40,8 +40,9 @@ func _nach_laden() -> void:
 
 
 func r7_szene() -> void:
-	Spiel.figur_hier("Waldemar", true, Vector2(824, 300))
+	Spiel.figur_hier("Waldemar", true, Vector2(856, 300))   # nicht vor dem Kürbisturm (R5-W1-17)
 	await Spiel.szene([
+		_zur_buehne,
 		Spiel.z("WAL", "W1_WALD_WAL_0460"),
 		Spiel.z("MAX", "W1_WALD_MAX_0470"),
 		Spiel.z("WAL", "W1_WALD_WAL_0480"),
@@ -61,6 +62,28 @@ func r7_szene() -> void:
 	])
 	Zustand.loese("R7")
 	Spiel.figur_hier("Waldemar", false)
+	if _toadi_als_zuschauer:
+		Spiel.figur_hier("Toadi", false)
+		_toadi_als_zuschauer = false
+
+
+## R5-W1-17: Die Nummer findet im Bild statt. Max geht vom Eingang zu den Niesrosen (die Kamera folgt),
+## Toadi steht als Zuschauer neben Rotkäppchen (Max sagt in 0560, dass er weint).
+const MAX_BUEHNE := Vector2(650, 306)
+const TOADI_ZUSCHAUER := Vector2(975, 318)
+var _toadi_als_zuschauer := false
+
+
+func _zur_buehne() -> void:
+	if not has_character("Toadi"):
+		Spiel.figur_hier("Toadi", true, TOADI_ZUSCHAUER)
+		_toadi_als_zuschauer = has_character("Toadi")
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(C.Max):
+		return
+	await C.Max.walk_to(MAX_BUEHNE)
+	if has_character("Waldemar"):
+		C.Max.schauen_zu(C.Waldemar.position.x)
+		C.Waldemar.schauen_zu(C.Max.position.x)
 
 
 ## Die Rosen öffnen sich eine nach der anderen, eine rosa Pollenwolke steigt auf (W1-B11, gemalte

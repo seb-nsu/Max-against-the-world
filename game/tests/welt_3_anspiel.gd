@@ -63,6 +63,8 @@ func _durchlauf() -> void:
 	_pruefe(Z.ist("W3_WECHSEL_FREI"), "Ankunft in der Unterstadt")
 	_pruefe(_menue_knoten() != null, "Gesprächsmenü der Oberfläche da (Optionen werden darüber angeklickt)")
 	await S.geben(_sn("olivenoel"))  # der Weltbeginn behält nur die gepackte Tasche
+	await _ausgang_gesperrt("widerstandsbasis")
+	_pruefe(_gesagt("W3_STR_MAX_0345") and _raum_id() == "unterstadt_strasse", "Luke zur Basis vor R3b: eigene Zeile (R5-W3-16)")
 
 	# R1: erst ohne Beobachtungen in den Test (fällt durch), dann drei Beobachtungen, dann bestehen
 	var deckert = _d().get_instance("Deckert")
@@ -81,6 +83,9 @@ func _durchlauf() -> void:
 	# R2: „Vier“ bestellen (erst falsch, dann richtig)
 	await _gespraech("HerrVier", ["0090"], [0, 2])
 	_pruefe(Z.geloest("R2"), "R2 Nudelbude")
+	var mor = _d().get_instance("Morphaeus")
+	_pruefe(mor.option_sichtbar("0624") and not mor.option_sichtbar("0600"),
+		"Morphäus nach dem Mensch-Test: „in die Gasse“ statt „zum Detektiv“ (GD-W3-02)")
 
 	# Pfote: nichts offen, die Gasse wurde nie betreten: Pixel nennt den Ort (W3-05)
 	_leeren()
@@ -105,9 +110,15 @@ func _durchlauf() -> void:
 	await _klick("automat")
 	_pruefe(Z.geloest("R3a") and _hat("omas_kekse") and _hat("rote_pastille") and _hat("blaue_pastille"),
 		"R3a Déjà-vu, Pastillen und Omas Kekse")
+	_leeren()
+	await _inv_ansehen("omas_kekse")
+	_pruefe(_gesagt("W3_INV_MAX_0040") and not _gesagt("W3_BAS_MAX_0870"), "Omas Kekse vor dem ersten Aufwachen: Kekse (GD-W3-05)")
 	await _inv_benutzen("rote_pastille")
 	await _warte_auf_raum("stadtstrasse")
 	_pruefe(Z.geloest("R3b") and Z.wert("W3_EBENE") == "simulation", "R3b in der Simulation")
+	_pruefe(not S.figur_wechseln(), "Vor dem ersten Aufwachen kein Wechsel zu Pixel (R5-W3-19)")
+	await _warte_bis(func(): return _gesagt("W3_SIM_MAX_0065"), 5.0)
+	_pruefe(_gesagt("W3_SIM_MAX_0065") and _raum_id() == "stadtstrasse", "Porträt-Klick: Max sagt, wo Pixel ist (0065)")
 	_pruefe(not _hat("blaue_pastille"), "Die blaue Pastille bleibt nach der Wahl zurück (W3-R02-03)")
 
 	# R5: Die Glasfläche (Ausgang zum Büroturm) zählt wie die Tür (W3-R06-01): zweimal ansehen schaltet
@@ -154,8 +165,9 @@ func _durchlauf() -> void:
 	await _gespraech("OrakelOma", ["0110", "0130", "0150"])
 	await _ansehen("kochbuch")
 	_pruefe(Z.geloest("R4") and _hat("rezeptkarte") and Z.ist("W3_REGEL_2"), "R4 Sparschwein, Regel 2")
-	_pruefe(_objekt("sparschwein") != null and _objekt("eieruhr") != null and _objekt("vase") == null
-		and _objekt("wandtelefon") == null, "Küche: Sparschwein und Eieruhr statt Vase und Wandtelefon")
+	_pruefe(_objekt("scherben") != null and _objekt("eieruhr") != null and _objekt("sparschwein") == null
+		and _objekt("vase") == null and _objekt("wandtelefon") == null,
+		"Küche nach R4: Scherben und Eieruhr, kein Sparschwein, keine Vase und kein Wandtelefon")
 	# Omas Eieruhr weckt auch: Max wacht in der Kapsel auf und kommt über das Terminal in die Küche zurück.
 	_klick_ohne_warten("eieruhr")
 	await _warte_auf_raum("widerstandsbasis")
@@ -190,6 +202,9 @@ func _durchlauf() -> void:
 	await _klick("terminal")
 	_pruefe(_hat("farbcode_zettel") and not Z.geloest("R7a"), "Farbcode abgeschrieben, Kalle braucht die Tabelle")
 	_pruefe(H.schritt_waehlen() == "R13", "Pfote im Büroturm ohne Tabelle: R13 für Pixel (W3-04), gewählt: " + H.schritt_waehlen())
+	_pruefe(Z.ist("W3_TABELLE_BEKANNT"), "Kalles Nachricht am Terminal: Tabelle bekannt (R5-W3-10)")
+	_pruefe(_spiel().regel_wert("hinweis_vorher", "R12") == "W3_HINT_PIX_0100",
+		"Pfote im Büroturm: Schritt außer Reichweite, „Wechsel zu mir“ (R5-W3-10)")
 
 	# Pixel in der Basis, solange Max im Turm festsitzt (W3-01, W3-R08-02)
 	await _wechsel_zu("Pixel", "widerstandsbasis")
@@ -256,6 +271,10 @@ func _durchlauf() -> void:
 	_inline = [1]
 	_klick_ohne_warten("terminal")
 	await _warte_auf_raum("testkammer_1")
+	# R5-W3-14: Vor Bernds Vorstellung öffnet Bernd keine Code-Sicht
+	await _klick("bernd")
+	_pruefe(_spiel().regeln()._code_wahl == null and _spiel().regeln()._tausch.budget == 2,
+		"Kammer 1: vor dem Portalgerät keine Code-Sicht (R5-W3-14)")
 	await _klick("portalgeraet_in_der_halterung")
 	await _inv_benutzen("portalgeraet")
 	_pruefe(_hat("portalgeraet") and Z.ist("W3_PORTAL_BENUTZT"), "Portalgerät")
@@ -276,7 +295,12 @@ func _durchlauf() -> void:
 	await _wechsel_zu("Max", "testkammer_1")
 	_pruefe(_gesagt("W3_KAM1_MUT_0560") and _spiel().regeln()._tausch.budget == 2, "Kammer 1: nach dem Wechsel zurückgesetzt")
 	await _code_sicht(func(): await _objekt("bernd").on_click(), ["bernd:schwer", "max:leicht"])
-	_pruefe(Z.geloest("R9b"), "R9b Kammer 1")
+	_pruefe(Z.ist("W3_MAX_SCHWER") and not Z.geloest("R9b") and _gesagt("W3_KAM1_MAX_0450")
+		and not _gesagt("W3_KAM1_NAR_0460"), "Kammer 1: Tausch macht Max nur schwer (R5-W3-07)")
+	await _klick("bodenschalter")
+	_pruefe(Z.geloest("R9b") and _gesagt("W3_KAM1_NAR_0460"), "R9b Kammer 1: Max auf dem Schalter")
+	await _klick("bodenschalter")
+	_pruefe(_gesagt("W3_KAM1_MAX_0325"), "Schalter nach der Lösung (0325)")
 	# Pixel holt Max aus dem Labor: Fenster bleibt offen, solange die Zelle drüben glüht (W3-R03-06)
 	await _wechsel_zu("Pixel", "widerstandsbasis")
 	await _klick("fenster")
@@ -288,6 +312,8 @@ func _durchlauf() -> void:
 	await _warte_auf_raum("widerstandsbasis")
 	_pruefe(_gesagt("W3_BAS_PIX_0540") and Z.wert("W3_EBENE") == "realitaet", "Pixel schüttelt die Kapsel: Max wacht auf")
 	await _wechsel_zu("Pixel")
+	await _ansehen("max_kapsel")
+	_pruefe(_gesagt("W3_BAS_PIX_0535"), "Pixel an der leeren Kapsel, Max wach (R5-W3-11)")
 	await _klick("fenster")
 	_pruefe(not Z.ist("W3_SCHNEE"), "Mit Max wach schließt Pixel das Fenster wieder")
 	await _wechsel_zu("Max")
@@ -296,16 +322,22 @@ func _durchlauf() -> void:
 	await _warte_auf_raum("testkammer_1")
 	await _ausgang("testkammer_2")
 	await _ansehen("kritzelei")
+	await _ausgang_gesperrt("testkammer_3")
+	_pruefe(_gesagt("W3_KAM2_MAX_0030") and _raum_id() == "testkammer_2", "Ausgang Kammer 2 vor dem Laser-Tausch (R5-W3-16)")
 	await _klick("gummihuhn")
 	_pruefe(_hat("gummihuhn"), "Gummihuhn genommen")
 	await _code_sicht(func(): await _objekt("laser").on_click(), ["laser:tödlich", "gummihuhn:harmlos"])
 	_pruefe(Z.geloest("R9c") and Z.ist("W3_REGEL_3"), "R9c Kammer 2, Regel 3")
 	await _ausgang("testkammer_3")
 	await _code_sicht(func(): await _objekt("tuer").on_click(), ["tuer:verschlossen", "lautsprecher:gesprächig"])
+	_leeren()
+	await _ausgang_gesperrt("kern")
+	_pruefe(_gesagt("W3_KAM3_MAX_0055") and _raum_id() == "testkammer_3", "Tür offen, Bernd im Spalt: 0055 (R5-W3-16)")
 	# Nach dem ersten Lösungstausch stehen die Wörter vertauscht; zurücktauschen kostet nichts
 	await _code_sicht(func(): await _objekt("bernd").on_click(),
 		["tuer:gesprächig", "lautsprecher:verschlossen", "bernd:schwer", "gummihuhn:leicht"])
 	_pruefe(_gesagt("W3_TUER_MAX_0410") and Z.geloest("R9d"), "R9d Kammer 3 (Zurücktauschen abgewiesen, dann schwer ↔ leicht)")
+	_pruefe(_gesagt("W3_KAM3_MAX_0160") and not _gesagt("W3_KAM3_MAX_0165"), "Tür zuerst: „Die Tür redet“ (0160)")
 
 	# R10 und R11: Kern. Erst mit ungelesener Akte (W3-R12-02), dann lesen und das Paradoxon
 	await _ausgang("kern")
@@ -328,13 +360,26 @@ func _durchlauf() -> void:
 	await _warte_bis(func(): return Z.geloest("R11") or (_raum_id() == "kern" and _spiel().in_szene == 0), 20.0)
 	if not Z.geloest("R11") and _raum_id() == "kern":
 		_klick_ohne_warten("energiezelle")   # kalte Zelle nehmen
+	# R5-W3-25: Abschied in der Basis, dann frei; auf der Straße klingelt die Zelle, Max hebt selbst ab
+	await _warte_bis(func(): return Z.ist("W3_ENDE_ABSCHIED") and _spiel().in_szene == 0, 150.0)
+	await _ruhe()
+	_pruefe(_raum_id() == "widerstandsbasis" and Z.ist("W3_ENDE_ABSCHIED") and not _gesagt("W3_ENDE_MAX_0100"),
+		"Welt-Ende geteilt: nach dem Abschied frei in der Basis")
+	await _ausgang("unterstadt_strasse")
+	await _ruhe()
+	_pruefe(_gesagt("W3_ENDE_NAR_0090") and S.regel_wert("hinweis_wegweiser") == "W3_ENDE_PIX_0110",
+		"Straße: die Telefonzelle klingelt, die Pfote schickt hin")
+	_klick_ohne_warten("telefonzelle")
 	await _warte_bis(func(): return _raum_id() == "dachboden", 150.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(Z.geloest("R11", "welt-3") and Z.ist("ZS3_MITBRINGSEL_ABGEGEBEN"), "R11 Energiezelle, Welt 3 geschafft, Opa hat die Zelle")
+	_pruefe(_gesagt("W3_ENDE_DEC_0140"), "Telefonzelle abgehoben: Straßenszene bis 0140")
+	_pruefe(Z.geloest("R11", "welt-3") and _hat("energiezelle"), "R11 Energiezelle, Welt 3 geschafft, Max hat die Zelle")
 	_pruefe(_gesagt("W3_ENDE_PIX_0022") and not _gesagt("W3_ENDE_PIX_0020"),
 		"Lösung A über die Kekse: Pixel sagt nicht „ich habe das Fenster“")
 
 	# Zwischenspiel 3: Ankunft, Packen, Kanal 999
+	await _warte_auf_raum("dachboden")
+	await _zwischenspiel_ankunft(3, "energiezelle")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 3, 60.0)
 	await _warte_auf_raum("dachboden")
 	_pruefe("atmo/w3_atmo" in klaenge and "atmo/laser" in klaenge, "Ton: Grundatmosphäre in Basis und Labor, Laser in Testkammer 2")
@@ -661,13 +706,11 @@ func _objekt(id: String) -> Node:
 	var r := _raum()
 	if r == null:
 		return null
-	var treffer: Node = null
+	# nur sichtbare Objekte: ein Klick auf ein ausgeblendetes Prop darf nicht als bestanden gelten (WF-05)
 	for o in r.get_hotspots() + r.get_props() + r.get_characters():
-		if o.has_method("objekt_id") and o.objekt_id() == id:
-			if o.visible:
-				return o
-			treffer = o
-	return treffer
+		if o.has_method("objekt_id") and o.objekt_id() == id and o.visible:
+			return o
+	return null
 
 
 func _inv(id: String) -> PopochiuInventoryItem:
@@ -709,6 +752,12 @@ func _warte_auf_raum(rid: String) -> void:
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	# AP-05: niemand steht in einer anderen Figur, auch nicht der Spieler beim Ansprechen
+	var standplaetze: Array = _spiel().standplatz_probleme()
+	_pruefe(standplaetze.is_empty(), "Standplätze im Raum %s %s" % [rid, standplaetze])
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:
@@ -762,3 +811,20 @@ func _hotspot(id: String) -> PopochiuHotspot:
 		if h.has_method("objekt_id") and h.objekt_id() == id:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
+
+
+## Zwischenspiel-Ankunft in drei Teilen (AP-09): Teil 1 von selbst, dann das Mitbringsel auf Opa,
+## dann Opa ansprechen (Rest mit der Einkaufsliste).
+func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
+	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
+	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
+	var item = _i().get_item_instance(_sn(mitbringsel))
+	_i().active = item
+	await opa.on_item_used(item)
+	_i().active = null
+	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	await opa.on_click()
+	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

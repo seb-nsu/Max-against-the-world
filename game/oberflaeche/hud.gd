@@ -138,6 +138,11 @@ class _HotspotPunkte extends Control:
 		var namen: bool = Einstellungen.wert("hotspot_namen")
 		var schrift := get_theme_default_font()
 		var groesse := Einstellungen.schrift(7)
+		var hoehe := schrift.get_height(groesse) if schrift else 8.0
+		# Review 21.11., R5-P-17: Namen überdeckten sich, lagen unter den Porträts oder liefen aus
+		# dem Bild. Jetzt: am Rand eingerückt, Porträts und Pfote oben ausgespart, und bei
+		# Überschneidung mit einem schon gesetzten Namen eine Zeile tiefer (oder höher) gesetzt.
+		var belegt: Array[Rect2] = [Rect2(0, 0, 108, 52), Rect2(584, 0, 56, 52)]
 		for c in get_tree().get_nodes_in_group("PopochiuClickable"):
 			if c is PopochiuClickable and c.is_visible_in_tree() and c.clickable and c != C.player:
 				var p: Vector2 = xf * Controller.punkt(c)
@@ -146,11 +151,29 @@ class _HotspotPunkte extends Control:
 				if namen and schrift and not c.description.is_empty():
 					var text := tr(c.description)
 					var breite := schrift.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse).x
-					var ort := Vector2(clampf(p.x - breite / 2.0, 1.0, size.x - breite - 1.0), p.y - 5.0)
+					var ort := HotspotNamen.platz(p, Vector2(breite, hoehe), size, belegt)
+					belegt.append(Rect2(ort - Vector2(0, hoehe), Vector2(breite, hoehe)).grow(1))
 					draw_string_outline(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse, 3,
 						Color(0.09, 0.08, 0.15))
 					draw_string(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse,
 						Color(0.99, 0.9, 0.38))
+
+
+## Lage eines Hotspot-Namens (Grundlinie links), getrennt, damit ein Test sie prüfen kann.
+class HotspotNamen:
+	static func platz(punkt: Vector2, groesse: Vector2, bild: Vector2, belegt: Array[Rect2]) -> Vector2:
+		var x := clampf(punkt.x - groesse.x / 2.0, 1.0, maxf(1.0, bild.x - groesse.x - 1.0))
+		# Kandidaten: über dem Punkt, darunter, dann abwechselnd weiter weg
+		var versuche: Array[float] = [punkt.y - 5.0, punkt.y + 4.0 + groesse.y]
+		for i in range(1, 6):
+			versuche.append(punkt.y - 5.0 - i * groesse.y)
+			versuche.append(punkt.y + 4.0 + (i + 1) * groesse.y)
+		for y in versuche:
+			var y2 := clampf(y, groesse.y + 1.0, bild.y - 2.0)
+			var r := Rect2(Vector2(x, y2 - groesse.y), groesse)
+			if not belegt.any(func(b: Rect2) -> bool: return b.intersects(r)):
+				return Vector2(x, y2)
+		return Vector2(x, clampf(punkt.y - 5.0, groesse.y + 1.0, bild.y - 2.0))
 
 
 func _bild(datei: String) -> Texture2D:

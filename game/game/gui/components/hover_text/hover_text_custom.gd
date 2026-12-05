@@ -28,3 +28,24 @@ func _process(_delta: float) -> void:
 	p.x = clampf(p.x - BREITE / 2.0, 0.0, flaeche.x - BREITE)
 	p.y = minf(p.y, flaeche.y - label.size.y - 2.0)
 	label.position = p
+
+
+# Review 21.11., GD-P-02 / R5-W1-35: Popochius Zeigertext mit Gegenstand in der Hand ist ein fest
+# englischer Satz „Use A with B“ aus zwei Textschlüsseln, den die Übersetzung nicht findet. Hier
+# werden beide Namen einzeln übersetzt und in den Satz UI_BENUTZEN_MIT gesetzt.
+func _show_text(txt := "") -> void:
+	super(zeigertext(txt))
+
+
+static func zeigertext(txt: String) -> String:
+	if not txt.begins_with("Use ") or not txt.contains(" with "):
+		return txt
+	var teile := txt.substr(4).split(" with ", false, 1)
+	if teile.size() != 2:
+		return txt
+	# Ganzer Satz aus der Texttabelle (Sebastian, 03.12.2026): UI_BENUTZEN_MIT mit {a} und {b}
+	var muster := String(TranslationServer.translate("UI_BENUTZEN_MIT"))
+	if muster == "UI_BENUTZEN_MIT":
+		muster = "{a} » {b}"
+	return muster.format({a = String(TranslationServer.translate(teile[0])),
+		b = String(TranslationServer.translate(teile[1]))})

@@ -27,10 +27,20 @@ SCHRITTE = [
     ("audio_liste.py", True),
     ("abdeckung.py", True),
     ("prompts_zusammensetzen.py", True),
+    ("reden_gesten.py", True),
+    ("schritt.py", True),               # Review 21.11., AP-03: Schrittweite je Gang          # Review 21.11., AP-02: Redegesten Welt 1 und 2
     ("gesten_pruefen.py", False),
     ("grafik_fundstellen.py", False),   # Review 20.11., AP-05: Welt-3-Grafik ohne Aufruf
     ("vertonung.py", False),            # Stimmen-Zuordnung, Sprechanweisungen, veraltete Aufnahmen
+    ("kaesemann_pruefen.py", False),    # 04.12.: Käsemaske sitzt auf Max' Gesicht
+    ("raumfarben.py", True),            # Codex-Tiefenreview 05.12. (E6): Zustandsbilder in den Farben des Grundbilds
+    ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
+    ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest
 ]
+
+# Nur Bericht, zählt nicht als Fehler (04.12.2026): GDScript-Stil mit gdtoolkit. Wird verbindlich
+# (Schritt nach SCHRITTE mit --streng), sobald die offenen Zweige gemergt sind.
+HINWEISE = ["gd_pruefen.py"]
 
 
 def main() -> int:
@@ -49,6 +59,11 @@ def main() -> int:
         if r.returncode != 0:
             fehler.append(werkzeug)
             print("\n".join((r.stdout + r.stderr).strip().splitlines()[-15:]))
+    for werkzeug in HINWEISE:
+        r = subprocess.run([PY, f"tools/{werkzeug}"], cwd=WURZEL, env=umgebung, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        print(f"Hinweis {werkzeug}")
+        print("\n".join("        " + z for z in (r.stdout + r.stderr).strip().splitlines()[-12:]))
     if erzeugen:
         print("Hinweis: godot_raeume.py schreibt unter Windows alle Platzhalter neu; nur die "
               "betroffenen behalten (git checkout -- game/grafik/platzhalter).")

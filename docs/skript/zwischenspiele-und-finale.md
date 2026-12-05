@@ -55,7 +55,7 @@ Ansehen auf dem Dachboden, Zustand später Nachmittag. Alle Prolog-Zeilen der un
 | ZS1\_DACH\_MAX\_0340 | Max | Der rote Kreis ist immer noch da. Und wenn ich Opa so ansehe, ist es immer noch kein Zahnarzttermin. | Ansehen: Kalender |
 | ZS1\_DACH\_MAX\_0345 | Max | Ich hab nachgezählt, wie viele Tage es noch bis zum Kreis sind. Es sind keine mehr. Opa weiß das, deshalb schwitzt er. | Ansehen: Kalender, zweites Mal |
 | ZS1\_DACH\_MAX\_0350 | Max | Kanal 3 läuft noch. Ich seh den Turm, und Zeldina hängt gerade Gardinen auf. Sieht aus, als wär sie angekommen. | Ansehen: Zapp-O-Mat |
-| ZS1\_DACH\_PIX\_0355 | Pixel | Sie misst die Gardinen mit dem Zollstock nach. Zweimal. // Wer zweimal misst, hat einmal zu lange auf einen Prinzen gewartet. Ich kenne das von Futterlieferungen. | Ansehen: Zapp-O-Mat, zweites Mal |
+| ZS1\_DACH\_PIX\_0355 | Pixel | Sie misst die Gardinen mit dem Zollstock nach. Zweimal. // So misst nur jemand, der zu lange auf einen Prinzen gewartet hat. Ich kenne das von Futterlieferungen. | Ansehen: Zapp-O-Mat, zweites Mal |
 | ZS1\_DACH\_PIX\_0360 | Pixel | Siebzehn Fernbedienungen, und dein Großvater fragt ausgerechnet dich, ob du seine gesehen hast. // Denk einmal darüber nach. Ich tue das schon länger, meistens nachts, auf genau dieser Kiste. | Ansehen: Kiste mit Fernbedienungen |
 | ZS1\_DACH\_PIX\_0365 | Pixel | Eine davon hat Bissspuren. Die sind nicht von mir. // Ich sage das nur vorsorglich, weil gleich jemand fragt. Es fragt immer jemand, und es trifft immer den Kater. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
 | ZS1\_DACH\_MAX\_0370 | Max | Der Sessel ist noch bequemer als heute Mittag. Er hat geübt. | Ansehen: Ohrensessel |
@@ -71,15 +71,15 @@ Gespräch mit Opa in der freien Phase (Regel wie im Prolog: Max stellt die Frage
 | ZS1\_DACH\_PIX\_0410 | Pixel | Wie ein Plan. Selbstverständlich. Wie denn auch sonst. | schnuppert Richtung Opa |
 | ZS1\_DACH\_MAX\_0430 | Max | Wie lange war ich eigentlich weg? | Option Opa |
 | ZS1\_DACH\_OPA\_0432 | Opa | Eine Folge. Mit Werbung. Drüben läuft die Zeit schneller, der Zapp-O-Mat spult vor. Deshalb merkt deine Mutter nichts. | zufrieden |
-| ZS1\_DACH\_MAX\_0434 | Max | Drüben waren es Tage, Opa. Das sagt mir keine Uhr, das sagen mir meine Füße. |  |
-| ZS1\_DACH\_PIX\_0436 | Pixel | Meine auch. Alle vier, und zwar im Chor. // Ich bin ein Wohnungskater. Meine Pfoten sind für Teppich gebaut, nicht für Burggräben und Ziegenpfade. |  |
+| ZS1\_DACH\_MAX\_0434 | Max | Drüben waren es Tage, Opa. Frag meine Füße. |  |
+| ZS1\_DACH\_PIX\_0436 | Pixel | Meine auch. Alle vier, und zwar im Chor. // Ich bin ein Wohnungskater. Meine Pfoten sind für Teppich gebaut, und drüben gab es drei Tage lang nur Burggraben und Ziegenpfad. |  |
 | ZS1\_DACH\_MAX\_0440 | Max | Was kommt auf Kanal 7? | Option Opa |
 | ZS1\_DACH\_OPA\_0442 | Opa | Die Antike! Pyramiden, Philosophen, Olympia. Und ein Pharao, der sich nicht entscheiden kann. | Finger erhoben |
 | ZS1\_DACH\_MAX\_0444 | Max | Wofür soll er sich denn entscheiden? |  |
 | ZS1\_DACH\_OPA\_0446 | Opa | Für irgendwas. Seit Jahren. Da unten wird alles in dreifacher Ausfertigung erledigt. Nimm was mit, das Ordnung schafft. | Hinweis auf die Sortierende Socke |
 | ZS1\_DACH\_MAX\_0450 | Max | Opa, der rote Kreis im Kalender. Da sind keine Tage mehr bis dahin. | Option Opa |
 | ZS1\_DACH\_OPA\_0452 | Opa | Ein Termin. Ein runder Termin. Deshalb ja auch der Kreis. Das ist doch völlig logisch. | schaut auf die Werkbank, nicht auf Max |
-| ZS1\_DACH\_PIX\_0454 | Pixel | Er riecht wieder nach Angst. Und wieder ein wenig nach Kuchen. // Zweimal dieselbe Ausrede, das ist bei deinem Großvater keine Lüge mehr, das ist schon Tradition. |  |
+| ZS1\_DACH\_PIX\_0454 | Pixel | Er riecht wieder nach Angst. Und wieder ein wenig nach Kuchen. // Zweimal dieselbe Ausrede. Beim dritten Mal trägt er sie als Feiertag in den Kalender ein. |  |
 | ZS1\_DACH\_MAX\_0460 | Max | Ich geh packen. | Option Opa, beendet das Gespräch |
 | ZS1\_DACH\_OPA\_0462 | Opa | Der Knopf wartet. Die Tasche auch, und die ist strenger als ich. | zeigt zum Drehknopf |
 
@@ -90,15 +90,27 @@ Fundkiste (neu am Kistenstapel, ab Zwischenspiel 1):
 | ZS1\_DACH\_MAX\_0420 | Max | Opas Fundkiste. Da kommt alles rein, was nicht in die Tasche passt. Opa wirft nichts weg, er nennt das sein Archiv. | Ansehen: Fundkiste; gilt in allen drei Zwischenspielen |
 | ZS1\_DACH\_MAX\_0425 | Max | Ganz unten liegt ein Zauberwürfel, halb gelöst, seit 1982. Opa sagt, das ist ein Langzeitprojekt. | Ansehen: Fundkiste, zweites Mal; gilt in allen drei Zwischenspielen |
 
+Freie Phase, gilt in allen drei Zwischenspielen (Review 21.11., R5-P-21 und R5-P-26, Sebastian 03.12.): statt der Prolog-Zeilen oder der Ersatzzeile.
+
+| ID | Sprecher | Text | Auslöser |
+| --- | --- | --- | --- |
+| ZS1\_DACH\_MAX\_0470 | Max | Pixel sitzt vor dem Fernseher und starrt aufs Bild. So aufmerksam guckt er sonst nur, wenn ich eine Dose öffne. | Ansehen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0472 | Max | Pixel will jetzt nicht gestreichelt werden. Er will, dass ich endlich packe. | Benutzen: Pixel; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0474 | Max | Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken auf den richtigen Kanal zwingen. | Ansehen: Opa; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0476 | Max | Der Drehknopf. Mein Ticket in die nächste Welt. Ohne gepackte Tasche lässt Opa mich aber nicht einsteigen. | Ansehen: Drehknopf; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0478 | Max | Ich wühl da nicht drin. Opa hat ein Ordnungssystem, und ich will nicht schuld sein, wenn es einstürzt. | Benutzen: Fundkiste; gilt in allen drei Zwischenspielen |
+| ZS1\_DACH\_MAX\_0480 | Max | Ich lass das Licht an. Im Dunkeln pack ich garantiert die falsche Socke ein. | Benutzen: Lampe; Zwischenspiel 3 |
+| ZS1\_DACH\_PIX\_0485 | Pixel | Die Tasche packt sich nicht von allein. Ich hab's getestet: Ich hab mich danebengesetzt und gewartet. | Zuruf nach 45 Sekunden ohne Eingabe, sobald Opa ans Packen erinnert hat; statt der Prolog-Zurufe; gilt in allen drei Zwischenspielen |
+
 Reisetasche packen für Welt 2. Bildschirm Reisetasche (eigene Überlagerung aus den Spielsystemen, keine der 14 Nahansichten): Pflichtfach (Notizbuch, Thunfischdose, Kochlöffel) ist gefüllt, zwei Wahlfächer sind leer. Das Packen beginnt, sobald Max in der freien Phase den Drehknopf benutzt: Opa hält ihn auf und öffnet die Tasche (0510); nach dem Bestätigen folgen Opas Abschied und der zweite Dreh am Knopf (0660). So läuft es in allen drei Zwischenspielen. Daneben liegen alle Gegenstände, die Max aus Welt 1 noch hat, dazu der Dosenöffner aus dem Prolog, den Opa aufgehoben hat. Pixel kommentiert jeden beim Berühren; der Kommentar ist kryptisch, aber ehrlich. Was nicht eingepackt wird, legt Opa in die „Fundkiste“ auf dem Dachboden.
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | ZS1\_DACH\_OPA\_0510 | Opa | Zwei Wahlfächer, nicht mehr. Die Tasche hat Prinzipien, und die hab ich ihr beigebracht. | öffnet die Tasche, Bildschirm Reisetasche |
 | ZS1\_DACH\_MAX\_0512 | Max | Zwei? Ich hab ungefähr ein halbes Mittelalter in den Hosentaschen. |  |
-| ZS1\_DACH\_OPA\_0514 | Opa | Der Rest kommt in die Fundkiste. Ich werfe nichts weg. Nie. | klopft auf die Kiste am Kistenstapel |
+| ZS1\_DACH\_OPA\_0514 | Opa | Der Rest kommt in die Fundkiste. Ich werfe nichts weg. | klopft auf die Kiste am Kistenstapel; Max legt die Reste der Welt hinein (R5-W2-36) |
 | ZS1\_DACH\_PIX\_0520 | Pixel | Der Kochlöffel reist ab jetzt immer mit. Er hat sich das verdient, mehr als manche in diesem Raum. // Und er klebt übrigens noch. Ich habe es mit der Nase geprüft und bereue es. | Berühren: Kochlöffel (Pflichtfach); auch in Zwischenspiel 2 und 3 |
-| ZS1\_DACH\_PIX\_0530 | Pixel | Der Thunfisch bleibt. Das ist kein Gepäck, junger Mann, das ist mein Glaube, und über den wird nicht verhandelt. | Berühren: Thunfischdose (Pflichtfach); auch in Zwischenspiel 2 und 3 |
+| ZS1\_DACH\_PIX\_0530 | Pixel | Der Thunfisch bleibt. Über Gepäck lasse ich mit mir reden, junger Mann. Über meinen Glauben nicht. | Berühren: Thunfischdose (Pflichtfach); auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0535 | Pixel | Das Notizbuch. Darin steht meine Liste, und die reist mit, solange ich atme. Danach wird sie vorgelesen. | Berühren: Notizbuch (Pflichtfach); auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0540 | Pixel | Die Socke sortiert alles, was man ihr gibt. // Wo es Beamte gibt, gibt es Stapel, und wo es Stapel gibt, ist so eine Socke Gold wert. Ich kenne mich mit Wäschekörben aus. | Berühren: Sortierende Socke; auch in Zwischenspiel 2 und 3 |
 | ZS1\_DACH\_PIX\_0550 | Pixel | Ein Ziegenfell. Ich habe eine Zeit lang darin gelebt, und ich spreche nicht darüber. // Nur so viel: Wo es heiß ist, braucht so etwas kein Mensch. Und kein Kater. | Berühren: Ziegenfell-Vorleger; auch in Zwischenspiel 2 und 3 |
@@ -133,7 +145,7 @@ Szene. Werbeblock, dann Ankunft. Dachboden am frühen Abend, das Licht liegt fla
 | ZS2\_DACH\_OPA\_0040 | Opa | Das Korn! Der goldene Sack! Max, du bist ein Held! Ein Held, Modell Enkel! | stürzt heran |
 | ZS2\_DACH\_MAX\_0050 | Max | Ramses hat sich übrigens entschieden. Hat nur drei Tage gedauert und einen Fünfkampf. |  |
 | ZS2\_DACH\_OPA\_0060 | Opa | Drei Tage! Hier waren es zwanzig Minuten. Der Zapp-O-Mat komprimiert die Zeit. Das Prinzip hab ich vom Schnellkochtopf. |  |
-| ZS2\_DACH\_NAR\_0070 | – | Opa stellt den Sack neben den Eierkarton. Glitzer, Plopp. Der Sack wirkt kleiner, papierener und sehr viel weniger golden. | Effekt Verwandlung; Werkbank-Ablage Zustand 2 |
+| ZS2\_DACH\_NAR\_0070 | – | Opa stellt den Sack neben den Eierkarton. Glitzer, Plopp. // Der Sack wirkt kleiner, papierener und sehr viel weniger golden. | Effekt Verwandlung; Werkbank-Ablage Zustand 2 |
 | ZS2\_DACH\_OPA\_0080 | Opa | Rückverwandlungsschwund. Hab ich doch gesagt. Ganz normal, das kennt jeder Wissenschaftler. | klopft den Sack ab |
 | ZS2\_DACH\_NAR\_0090 | – | Eine Staubwolke steigt auf. Pixel niest. | Staubwolke-Effekt |
 | ZS2\_DACH\_PIX\_0100 | Pixel | Hatschi. // Bäckerei. | niest, dann trocken |
@@ -183,7 +195,7 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| ZS2\_DACH\_OPA\_0510 | Opa | Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg. Nie. | öffnet die Tasche, Bildschirm Reisetasche |
+| ZS2\_DACH\_OPA\_0510 | Opa | Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg. | öffnet die Tasche; Max legt die Reste der Welt in die Fundkiste (R5-W2-36), dann Bildschirm Reisetasche |
 | ZS2\_DACH\_PIX\_0520 | Pixel | Olivenöl. Für alles, was quietscht, auch für Blechköpfe. // Wo du hinfährst, quietscht vieles. Und manches, was dort quietscht, wäre für ein paar Tropfen sehr dankbar. | Berühren: Olivenöl |
 | ZS2\_DACH\_PIX\_0530 | Pixel | Eine geflügelte Sandale. Nur eine, die andere ist inzwischen ein Religionsgegenstand. // Leicht, flattert und hat Eigenschaften. Und Eigenschaften, so sagt man, kann man tauschen. | Berühren: Hermes' geflügelte Sandale; auch in Zwischenspiel 3 |
 | ZS2\_DACH\_PIX\_0540 | Pixel | Der Olivenkranz. Gold, das kein Gold ist, und damit passt er hervorragend zum Rest dieses Dachbodens. // Theoretisch essbar. Ich habe es probiert. Die Antwort ist nein. | Berühren: Olivenkranz; auch in Zwischenspiel 3 |
@@ -192,8 +204,8 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 | ZS2\_DACH\_PIX\_0570 | Pixel | Kaugummi. Ewiges Brot, sozusagen. In der Zukunft gilt so etwas vermutlich schon als Antiquität. | Berühren: Kaugummi; nur wenn in Welt 2 nicht verbraucht |
 | ZS2\_DACH\_PIX\_0580 | Pixel | Der Kugelschreiber. Beamte fürchten ihn. Maschinen vermutlich nicht, aber man weiß nie, wer dort Beamter ist. | Berühren: Kugelschreiber; nur wenn in Welt 2 nicht verbraucht |
 | ZS2\_DACH\_PIX\_0590 | Pixel | Der Diskus, oder was auch immer du da geworfen hast. Rund, flach, fliegt. // Wo du hinfährst, fliegt allerdings alles von selbst, sogar die Autos. Damit beeindruckst du dort niemanden. | Berühren: Diskus oder Ersatz; nur wenn behalten |
-| ZS2\_DACH\_PIX\_0592 | Pixel | Der Eimer. Wo du hinfährst, regnet es angeblich ohne Pause. // Ein einzelner Eimer gegen so viel Regen, das nenne ich Optimismus. Ich bewundere ihn und lasse ihn hier. | Berühren: Eimer; aus der Fundkiste |
-| ZS2\_DACH\_PIX\_0594 | Pixel | Der Leuchttrank leuchtet immer noch. // Wo du hinfährst, leuchtet jede Hauswand, und zwar in Farben, die es gar nicht gibt. Er würde dort nicht einmal auffallen. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
+| ZS2\_DACH\_PIX\_0592 | Pixel | Der Eimer. In der Zukunft soll es ohne Pause regnen. // Ein einzelner Eimer gegen so viel Regen. Ich bewundere seinen Mut und lasse ihn hier. | Berühren: Eimer; aus der Fundkiste |
+| ZS2\_DACH\_PIX\_0594 | Pixel | Der Leuchttrank leuchtet immer noch. // Die Zukunft leuchtet an jeder Hauswand, in Farben, die es gar nicht gibt. Daneben ist er eine Kerze am Mittag. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
 | ZS2\_DACH\_PIX\_0596 | Pixel | Ketchup. In der Zukunft ist vermutlich alles Soße, was man essen darf. // Dann fällt eine mehr nicht auf. Ich sehe darin weder Chance noch Problem, und das will bei Ketchup etwas heißen. | Berühren: Ketchup; aus der Fundkiste, nur Goblin-Weg B |
 | ZS2\_DACH\_MAX\_0600 | Max | Zwei Fächer. Ich will einen Rucksack mit Cloud, wo man alles reinlädt und nie wiederfindet. | Beim Versuch, ein drittes einzupacken |
 | ZS2\_DACH\_PIX\_0610 | Pixel | Gepackt. Ich habe nichts davon getragen und bin trotzdem vollkommen erschöpft. Mitgefühl ist anstrengend. | Bestätigen der Auswahl |
@@ -202,7 +214,7 @@ Reisetasche packen für Welt 3. Gegenstände aus Welt 1, die Max damals eingepac
 | ZS2\_DACH\_OPA\_0640 | Opa | Ich hab … Prospekte gesehen. Kanal 42, Max! Und bring den Kern heil zurück! | zu schnell, zeigt auf den Drehknopf |
 | ZS2\_DACH\_PIX\_0650 | Pixel | „Prospekte.“ Er hat „Prospekte“ gesagt. // Ich lege das ab, ganz hinten in meinem Kopf, auf einen Stapel. Der Stapel heißt: Später. | zu Max |
 | ZS2\_DACH\_MAX\_0660 | Max | Kanal 42. | Benutzen: Drehknopf; Wirbel, Übergang Welt 3 |
-| ZS2\_DACH\_PIX\_0670 | Pixel | Die Zukunft. Dort gibt es vermutlich Dosenfutter aus dem Drucker. // Ich bin dagegen, und zwar jetzt schon, ohne es probiert zu haben. Das nennt man Prinzipien. | hinterher |
+| ZS2\_DACH\_PIX\_0670 | Pixel | Die Zukunft. Dort gibt es vermutlich Dosenfutter aus dem Drucker. // Ich bin dagegen, und zwar jetzt schon, ohne es probiert zu haben. Bei Dosenfutter bin ich konservativ. | hinterher |
 
 ## 3. Zwischenspiel 3: Rückkehr nach Welt 3 (Kanal 42)
 
@@ -244,7 +256,7 @@ Ansehen auf dem Dachboden, Zustand Abendrot mit Lampe.
 | ZS3\_DACH\_PIX\_0320 | Pixel | Drei. Ich habe bis drei gezählt, leise, wie versprochen. // Bei vier sage ich etwas. Ein Kater hält sein Wort. Meistens jedenfalls. | Ansehen: Werkbank-Ablage, zweites Mal |
 | ZS3\_DACH\_MAX\_0330 | Max | Die Kiste steht offen, und siebzehn Fernbedienungen gucken raus wie Vogelküken. | Ansehen: Kiste mit Fernbedienungen |
 | ZS3\_DACH\_MAX\_0335 | Max | Eine ist runtergefallen und hat dabei den Fernseher angeschaltet. Siebzehn Stück, und die einzige, die funktioniert, tut es aus Versehen. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
-| ZS3\_DACH\_PIX\_0340 | Pixel | Alle kaputt. Alle ohne Batterie. // Hier hat jemand sehr lange nach etwas gesucht. Und es nicht gefunden. Und es niemandem erzählt. | Ansehen: Kiste, zweites Mal |
+| ZS3\_DACH\_PIX\_0340 | Pixel | Sechzehn kaputt. Sechzehn ohne Batterie. // Hier hat jemand sehr lange nach etwas gesucht. Und es nicht gefunden. Und es niemandem erzählt. | Ansehen: Kiste, zweites Mal |
 | ZS3\_DACH\_MAX\_0350 | Max | Abendrot. Drüben war ich eine Woche im Regen, und hier sind nicht mal die Abendnachrichten vorbei. | Ansehen: Dachfenster |
 | ZS3\_DACH\_MAX\_0355 | Max | Draußen fliegt ein Flugzeug vorbei, und mir kommt es total langsam vor. Ich hab mich viel zu schnell an die Zukunft gewöhnt. | Ansehen: Dachfenster, zweites Mal |
 | ZS3\_DACH\_MAX\_0360 | Max | Doppelt umrandet, und jetzt noch ein Ausrufezeichen. Das ist heute. Irgendwas ist heute, und ich komm nicht drauf. | Ansehen: Kalender |
@@ -274,19 +286,19 @@ Reisetasche packen für Welt 4. Neu sind die Dinge aus Welt 3. Omas Kekse liegen
 | ZS3\_DACH\_OPA\_0510 | Opa | Letztes Packen. Zwei Fächer. Danach brauchst du die Tasche nie wieder. Hoffe ich. Hab ich ausgerechnet. | öffnet die Tasche, Bildschirm Reisetasche |
 | ZS3\_DACH\_PIX\_0520 | Pixel | Die Sonnenbrille eines Mannes, der nie blinzelt. // Wo du hinfährst, tragen Leute so etwas, um dazuzugehören. Und dazuzugehören spart dort sehr viel Zeit. | Berühren: Agent Schmidts Sonnenbrille |
 | ZS3\_DACH\_PIX\_0530 | Pixel | Hundekuchen. In einer Kekstüte. Ich habe sie gesehen, als sie Kekse waren. // Ich werde das nie verwinden. // Alte Damen mögen Knuspriges. Irgendeine alte Dame. Irgendwann. | Berühren: Omas Kekse (Hundekuchen); Mimik entsetzt |
-| ZS3\_DACH\_PIX\_0540 | Pixel | Ein Portalgerät ohne Batterie. Es zeigt eine Sekunde lang Opas Wohnzimmer, wenn man es füttert. // Ich sage nicht, womit. Es steht praktisch daneben. | Berühren: Portalgerät |
+| ZS3\_DACH\_PIX\_0540 | Pixel | Ein Portalgerät ohne Batterie. Es zeigt eine Sekunde lang Opas Wohnzimmer, wenn man es füttert. // Das Futter liegt praktisch daneben. | Berühren: Portalgerät |
 | ZS3\_DACH\_PIX\_0550 | Pixel | Siebenundvierzig Mal Konner, Sahra. Ein Blechkopf hat sie alle besucht. Oder keine. // Papier reist gut. Wertlos, aber leicht. | Reserve, kommt nicht vor: Modell 08/15 nimmt die Telefonbuchseite in Welt 3 (R8) mit; ID bleibt vergeben |
 | ZS3\_DACH\_PIX\_0560 | Pixel | Eine Kaffeetasse, die man für das Original hält, und jeder Klon gehorcht ihr. // Im Fernsehen gibt es übrigens sehr viele Klone. Ich sage nur: Sitcom-Familien. | Berühren: Kaffeetasse |
 | ZS3\_DACH\_PIX\_0570 | Pixel | Schmidts Akte. Hier Papier, drüben Daten. „Abteilung Fürsorge und Verfolgung.“ // Behörden gibt es überall. Auch im Fernsehen. Besonders da. | Berühren: Schmidts Akte |
 | ZS3\_DACH\_PIX\_0580 | Pixel | Kalles Morse-Tabelle. Miau, Miau, Pause, Miau. // Wo du hinfährst, krabble ich durch das Rauschen. Ich brauche keine Tabelle. Du vielleicht. | Berühren: Morse-Tabelle |
 | ZS3\_DACH\_PIX\_0590 | Pixel | Das Olivenöl, beziehungsweise der Rest davon. Es hat seine Pflicht getan. // Ich würde es hierlassen. Hier oben quietscht bald einiges, glaub mir. | Berühren: Olivenöl; nur wenn noch im Inventar |
 | ZS3\_DACH\_PIX\_0591 | Pixel | Der Eimer. Im Fernsehen kippt so etwas immer von einer Tür auf einen Kopf. // Ich habe diese Sendungen studiert. Der Kopf ist jedes Mal der falsche. | Berühren: Eimer; aus der Fundkiste |
-| ZS3\_DACH\_PIX\_0592 | Pixel | Der Leuchttrank. Im Fernsehen leuchtet schon alles von allein, sogar die Zähne der Moderatoren. // Dagegen kommt er nicht an. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
+| ZS3\_DACH\_PIX\_0592 | Pixel | Der Leuchttrank. Gegen die Zähne eines Moderators hat er keine Chance. // Lass ihn hier. | Berühren: Leuchttrank; aus der Fundkiste, nur Goblin-Weg B |
 | ZS3\_DACH\_PIX\_0593 | Pixel | Ketchup. Im Fernsehen ist das seit jeher Blut, das weiß jede Katze, die Krimis schaut. // Jedes Opfer dort riecht nach Pommes, und kein Kommissar sagt etwas. | Berühren: Ketchup; aus der Fundkiste, nur Goblin-Weg B |
-| ZS3\_DACH\_PIX\_0594 | Pixel | „Die sieben Antworten.“ Im Fernsehen reicht eine einzige, und die lautet: nach der Werbung. // Sieben wären dort Verschwendung. | Berühren: Schriftrolle „Die sieben Antworten“; aus der Fundkiste |
+| ZS3\_DACH\_PIX\_0594 | Pixel | „Die sieben Antworten.“ Drüben reicht eine einzige, und die lautet: nach der Werbung. // Sieben wären dort Verschwendung. | Berühren: Schriftrolle „Die sieben Antworten“; aus der Fundkiste |
 | ZS3\_DACH\_PIX\_0595 | Pixel | Dein Handy, immer noch drei Prozent. // Du willst einen kleinen Bildschirm in einen großen mitnehmen. Der große frisst den kleinen. // So ist das bei Bildschirmen, und bei Fischen übrigens auch. | Berühren: Handy; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
-| ZS3\_DACH\_PIX\_0596 | Pixel | Kaugummi. Im Fernsehen klebt so etwas unter jedem Stuhl, in jeder Sendung, seit Jahrzehnten. // Du würdest also nichts Neues beitragen. | Berühren: Kaugummi; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
-| ZS3\_DACH\_PIX\_0597 | Pixel | Der Kugelschreiber. Im Fernsehen unterschreibt man damit Verträge, die man vorher nicht gelesen hat. // Ich rate ab. Vom Lesen wie vom Unterschreiben. | Berühren: Kugelschreiber; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
+| ZS3\_DACH\_PIX\_0596 | Pixel | Kaugummi. Unter jedem Stuhl jeder Talkshow klebt seit Jahrzehnten welches. // Du würdest also nichts Neues beitragen. | Berühren: Kaugummi; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
+| ZS3\_DACH\_PIX\_0597 | Pixel | Der Kugelschreiber. Damit unterschreiben sie drüben Verträge, die keiner gelesen hat. // Ich rate ab. Vom Lesen wie vom Unterschreiben. | Berühren: Kugelschreiber; aus der Fundkiste, nur wenn in Welt 2 nicht verbraucht |
 | ZS3\_DACH\_PIX\_0598 | Pixel | Die Scheibe, was immer sie diesmal ist. Rund, flach, fliegt. // Im Fernsehen fliegen nur Torten, und die treffen immer. Dagegen bist du mit dem Ding ein Anfänger. | Berühren: Diskus oder Ersatz; aus der Fundkiste, nur wenn behalten |
 | ZS3\_DACH\_MAX\_0600 | Max | Zwei Fächer, letzte Welt. Die Tasche ist immer noch hart. Von mir kann man das nach drei Welten nicht mehr behaupten. | Beim Versuch, ein drittes einzupacken |
 | ZS3\_DACH\_PIX\_0610 | Pixel | Gepackt. Zum letzten Mal. // Ich spreche ein Gebet für die Tasche. Es ist kurz, sie hat ja auch nicht viel geleistet. | Bestätigen der Auswahl |
@@ -303,14 +315,14 @@ Szene. Kein Werbeblock: Die Goldene Fernbedienung bricht den Spot nach einer hal
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| FI\_DACH\_NAR\_0010 | – | Das Milchglas erscheint, die Kuh setzt an, und der Bildschirm knackt. Die Goldene Fernbedienung in Max' Hand blinkt einmal. Schnitt auf den Dachboden. | Werbeblock bricht ab, kein Jingle |
+| FI\_DACH\_NAR\_0010 | – | Das Milchglas erscheint, die Kuh setzt an, und der Bildschirm knackt. // Die Goldene Fernbedienung in Max' Hand blinkt einmal. Schnitt auf den Dachboden. | Werbeblock bricht ab, kein Jingle |
 | FI\_DACH\_PIX\_0020 | Pixel | Kein Werbeblock. Keine Kuh. // Mir fehlt etwas, und ich wusste bis eben nicht, dass mir so etwas überhaupt fehlen kann. | kommt aus dem Bildschirm, sieht sich um |
 | FI\_DACH\_MAX\_0030 | Max | Es ist dunkel. Opa, es ist richtig dunkel geworden. |  |
 | FI\_DACH\_OPA\_0040 | Opa | Natürlich ist es dunkel! Es ist Abend! Vier Welten an einem Nachmittag, das hält kein Tag aus! | steht an der Maschine, Schraubenzieher hinterm Ohr |
 | FI\_DACH\_MAX\_0050 | Max | Opa, was ist das? | zeigt auf die Maschine |
 | FI\_DACH\_OPA\_0060 | Opa | Das Werk. Ich habe es aufgebaut, während du weg warst. Viermal zwanzig Minuten. Ich bin selbst überrascht. |  |
 | FI\_DACH\_OPA\_0070 | Opa | Die Fernbedienung! Die goldene! Du hast sie! Gib sie her. Nein. Warte. Erst die anderen. | greift, zieht die Hand zurück |
-| FI\_DACH\_NAR\_0080 | – | Opa nimmt das Ei aus dem Karton und legt es feierlich in die linke Fassung. Dann den Mehlsack in die rechte. Die Maschine schluckt beides mit einem Klack. | Fassungen schließen sich |
+| FI\_DACH\_NAR\_0080 | – | Opa nimmt das Ei aus dem Karton und legt es feierlich in die linke Fassung. // Dann den Mehlsack in die rechte. Die Maschine schluckt beides mit einem Klack. | Fassungen schließen sich |
 | FI\_DACH\_OPA\_0090 | Opa | Erstens: das Drachenei, Modell ganz. Zweitens: das Pharaonenkorn, Modell fein wie Staub. | zählt an den Fingern |
 | FI\_DACH\_OPA\_0100 | Opa | Drittens: die Ewige Energiezelle. Viertens: die Goldene Fernbedienung. Jetzt. | hält die Hand auf; Spielphase: der Spieler gibt ihm die Fernbedienung (Fernbedienung auf Opa) |
 | FI\_DACH\_OPA\_0102 | Opa | Die Fernbedienung, Max! Hand auf, Fernbedienung rein. Das ist der ganze Trick. | jeder andere Klick während der Übergabe, abwechselnd mit 0104 |
@@ -320,14 +332,14 @@ Szene. Kein Werbeblock: Die Goldene Fernbedienung bricht den Spot nach einer hal
 | FI\_DACH\_OPA\_0120 | Opa | Die Zündkapsel. Fertig geladen. | hält sie hoch wie ein Schwert |
 | FI\_DACH\_MAX\_0130 | Max | Das ist eine Fernbedienung. |  |
 | FI\_DACH\_OPA\_0140 | Opa | Zündkapsel. Mit Tasten. |  |
-| FI\_DACH\_MAX\_0150 | Max | Ich hab eine ganze Welt lang eine Fernbedienung durch die Gegend getragen und gedacht, das ist ein Artefakt. | sieht seine Hand an |
+| FI\_DACH\_MAX\_0150 | Max | Ich bin eine ganze Welt lang hinter einer Fernbedienung hergerannt und hab gedacht, das ist ein Artefakt. | sieht seine Hand an |
 | FI\_DACH\_PIX\_0160 | Pixel | Ei. Mehl. Batterie. Fernbedienung. // Auf Kanal 999 habe ich das schon einmal laut gesagt, und dann kam ein Amboss. // Jetzt sage ich es noch einmal, ganz leise. Ohne Amboss, wenn ich bitten darf. | sieht nach oben, sicherheitshalber |
-| FI\_DACH\_NAR\_0190 | – | Opa richtet die Zündkapsel auf den Empfänger und drückt. Die Maschine brummt an. Lampen blinken, Rauch steigt, die Nadel am Druckmesser wandert nach rechts. | Maschine startet, Licht flackert |
+| FI\_DACH\_NAR\_0190 | – | Opa richtet die Zündkapsel auf den Empfänger und drückt. Die Maschine brummt an. // Lampen blinken, Rauch steigt, die Nadel am Druckmesser wandert nach rechts. | Maschine startet, Licht flackert |
 | FI\_DACH\_OPA\_0200 | Opa | Es läuft! Es läuft! Zwölf Minuten, dann ist alles anders! | Erklären-Animation, glücklich |
 | FI\_DACH\_NAR\_0210 | – | Unten klingelt es. Zweimal. Eine Stimme ruft von unten herauf. | Türklingel, dann Oma aus dem Off |
 | FI\_DACH\_OMA\_0220 | Oma (von unten) | Konrad? Ich bin's. Ich bin etwas früher. Mach bitte auf. | gedämpft durch die Decke |
 | FI\_DACH\_OPA\_0230 | Opa | Nein. Nein, nein, nein. Nicht jetzt. Nicht sie. Nicht vor der Zeit! | wird blass, Haare noch wilder |
-| FI\_DACH\_NAR\_0240 | – | Die Maschine zischt. Ein eiserner Riegel fährt über die Bodenluke, eine rote Lampe blinkt. Die Druckanzeige steht im roten Bereich. | Luke verriegelt sich, Lampe blinkt |
+| FI\_DACH\_NAR\_0240 | – | Die Maschine zischt. Ein eiserner Riegel fährt über die Bodenluke, eine rote Lampe blinkt. // Die Druckanzeige steht im roten Bereich. | Luke verriegelt sich, Lampe blinkt |
 | FI\_DACH\_OPA\_0250 | Opa | Teig… Drucküberlastung! Sicherheitsverriegelung! Das Werk schützt sich selbst! |  |
 | FI\_DACH\_MAX\_0260 | Max | Opa, Oma steht unten vor der Tür, und wir sind hier oben mit deinem Werk eingesperrt. |  |
 | FI\_DACH\_OPA\_0270 | Opa | Niemand hält mein dunkles Werk auf! Sie darf es nicht erfahren, bevor es vollendet ist! | brüllt gegen den Lärm, Panik-Animation |
@@ -423,7 +435,7 @@ Szene mit vier Drehknopf-Stufen. Nach FI\_LUKE\_ERKANNT dreht Max den Knopf einm
 | FI\_RUF\_MAX\_0340 | Max | Und, hat sich der Turm gelohnt? | Reden: Zeldina, Option |
 | FI\_RUF\_ZEL\_0350 | Zeldina | Sieben Stockwerke, kein Aufzug, ein Drache als Untermieter. Ich liebe ihn. Ich suche trotzdem weiter. Man sucht immer weiter. |  |
 | FI\_RUF\_MAX\_0400 | Max | Und was suchst du jetzt? |  |
-| FI\_RUF\_ZEL\_0410 | Zeldina | Was mit Aufzug. Und ohne Drache. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit. |  |
+| FI\_RUF\_ZEL\_0410 | Zeldina | Was mit Aufzug. Und ohne Drachen. Der darf aber zu Besuch kommen, er bringt immer Kohlen mit. |  |
 | FI\_RUF\_MAX\_0360 | Max | Wie geht's den Gelenken? | Reden: Modell 08/15, Option; nur W3\_FREUND\_0815 |
 | FI\_RUF\_HAU\_0370 | Modell 08/15 | Geschmeidig, Bursche. Olivenöl, kalt gepresst. Ich fühle mich wie Baujahr neu. Was soll ich halten? | Hinweis auf Schritt B |
 
@@ -435,7 +447,7 @@ Vier Schritte, die in jeder Reihenfolge begonnen, aber nur in einer beendet werd
 | --- | --- | --- | --- |
 | FI\_RAET\_MAX\_0010 | Max | Zeldina, die Luke. Kriegst du die auf? | Reden: Zeldina, Option; Schritt A |
 | FI\_RAET\_ZEL\_0020 | Zeldina | Ein Eisenriegel, und ein ziemlich dicker. Ach, wie niedlich. | kniet an der Luke |
-| FI\_RAET\_NAR\_0030 | – | Zeldina rammt den schwarzen Zauberstab in den Riegel und dreht. Funken. Der Riegel springt auf. Die Luke rührt sich trotzdem nicht. | Animation Zauberstab einsetzen; Schritt A gelöst |
+| FI\_RAET\_NAR\_0030 | – | Zeldina rammt den schwarzen Zauberstab in den Riegel und dreht. // Funken. Der Riegel springt auf. Die Luke rührt sich trotzdem nicht. | Animation Zauberstab einsetzen; Schritt A gelöst |
 | FI\_RAET\_ZEL\_0040 | Zeldina | Der Riegel ist offen. Aber da drückt etwas von innen dagegen. Etwas Großes. Etwas Weiches. |  |
 | FI\_RAET\_MAX\_0050 | Max | Der Druck. Die Nadel. Solange das Ding läuft, bleibt die Luke zu, egal was wir machen. | sieht zum Druckmesser |
 | FI\_RAET\_PIX\_0060 | Pixel | Dann muss das Ding aufhören zu laufen. Und wer sagt dem Ding, dass es aufhören soll? // Derjenige mit der Zündkapsel. Sieh dir deinen Opa an. Was hat er in der Hand? |  |
@@ -466,11 +478,11 @@ Vier Schritte, die in jeder Reihenfolge begonnen, aber nur in einer beendet werd
 | FI\_RAET\_MAX\_0280 | Max | Die rote Taste heißt Stopp, Opa. Auf jeder Fernbedienung der Welt. | drückt; nur wenn Schritt B gelöst; Schritt D gelöst, weiter mit Abschnitt 8 |
 | FI\_RAET\_NAR\_0290 | – | Die Maschine wird lauter. Viel lauter. Die Nadel zittert. | Fehlversuch: Taste Lauter |
 | FI\_RAET\_OPA\_0300 | Opa | Nicht lauter! Es hört doch schon! | Fehlversuch: Taste Lauter |
-| FI\_RAET\_NAR\_0310 | – | Die Maschine zappt. Im Fenster der Ofentür ist der Teig kurz ein Nachrichtensprecher, dann wieder Teig. | Fehlversuch: Taste Programm |
+| FI\_RAET\_NAR\_0310 | – | Die Maschine zappt. // Im Fenster der Ofentür ist der Teig kurz ein Nachrichtensprecher, dann wieder Teig. | Fehlversuch: Taste Programm |
 | FI\_RAET\_PIX\_0320 | Pixel | „Milchpreise steigen“, hat er gesagt, und „Großväter vergessen weiterhin Geburtstage“. // Das war eine sehr kurze Sendung. Aber eine sehr deutliche. | Fehlversuch: Taste Programm |
 | FI\_RAET\_NAR\_0330 | – | Opa redet weiter, aber man hört nichts. Die Maschine brummt ungestört. | Fehlversuch: Taste Stumm |
 | FI\_RAET\_PIX\_0340 | Pixel | Behalt diese Taste gut im Gedächtnis. Wir werden sie später noch brauchen, bei jedem einzelnen Vortrag. | Fehlversuch: Taste Stumm |
-| FI\_RAET\_NAR\_0350 | – | Max drückt Stopp. Die Ofentür fliegt auf, ein Schwall brauner Teig klatscht Max ins Gesicht. Die Tür fällt zu, die Maschine brummt weiter, die Nadel wandert zurück ins Rote. | Fehlversuch: Rote Taste vor Schritt B; Teig-Effekt |
+| FI\_RAET\_NAR\_0350 | – | Max drückt Stopp. Die Ofentür fliegt auf, ein Schwall brauner Teig klatscht Max ins Gesicht. // Die Tür fällt zu, die Maschine brummt weiter, die Nadel wandert zurück ins Rote. | Fehlversuch: Rote Taste vor Schritt B; Teig-Effekt |
 | FI\_RAET\_MAX\_0360 | Max | Schokolade. Das ist Schokolade. Warum ist der Weltuntergang aus Schokolade. | wischt sich das Gesicht ab |
 | FI\_RAET\_PIX\_0370 | Pixel | Erst die Tür halten, dann stoppen. In dieser Reihenfolge, genau wie bei Dosen: erst öffnen, dann fressen. // Und leck dir das nicht ab. Doch. Leck es ab. Berichte mir. | nach Fehlversuch Rote Taste vor Schritt B |
 | FI\_RAET\_OPA\_0380 | Opa | Siehst du! Siehst du, was passiert, wenn man mein Werk nicht respektiert! | nach Fehlversuch Rote Taste vor Schritt B |
@@ -495,7 +507,7 @@ Drei Stufen je Schritt nach dem Hinweissystem (Spielsysteme). Schritt 0 ist die 
 | FI\_HINT\_PIX\_0030 | Pixel | Benutz die Luke. Sie geht nicht auf. Aber erst, wenn du es versucht hast, denkst du über Alternativen nach. So bist du. | Schritt 0, Stufe 3 |
 | FI\_HINT\_PIX\_0040 | Pixel | Hier steht eine Prinzessin mit dem Zauberstab eines Dunklen Lords herum. // Im Fernsehen nennt man so etwas Besetzung. | Schritt A, Stufe 1 |
 | FI\_HINT\_PIX\_0050 | Pixel | Zeldina hat dir gesagt, wofür sie den Stab benutzt. Türen. Vermieter. Hier gibt es eine Tür. | Schritt A, Stufe 2 |
-| FI\_HINT\_PIX\_0060 | Pixel | Rede mit Zeldina und frag sie nach der Luke. Sie hebelt den Riegel auf. Ich hätte es selbst getan, aber ich bin heute fürs Zusehen eingeteilt. | Schritt A, Stufe 3 |
+| FI\_HINT\_PIX\_0060 | Pixel | Rede mit Zeldina und frag sie nach der Luke. Sie hebelt den Riegel auf. // Ich hätte es selbst getan, aber ich bin heute fürs Zusehen eingeteilt. | Schritt A, Stufe 3 |
 | FI\_HINT\_PIX\_0070 | Pixel | Hinter dem kleinen Fenster wächst etwas. Wenn das Ding stehen bleibt, will das Etwas heraus. // Jemand sollte also die Tür halten. Ich nicht, ich bin für so etwas zu flauschig. | Schritt B, Stufe 1 |
 | FI\_HINT\_PIX\_0080 | Pixel | Hier steht ein Roboter, der Türen hält, seit er gebaut wurde. Frag ihn. Höflich. Er ist Österreicher. | Schritt B, Stufe 2; nur W3\_FREUND\_0815 |
 | FI\_HINT\_PIX\_0090 | Pixel | Kein Roboter da. Aber im Pflichtfach liegt etwas, das klemmt und klebt und sich noch nie beschwert hat. | Schritt B, Stufe 2; ohne W3\_FREUND\_0815 |
@@ -509,7 +521,7 @@ Drei Stufen je Schritt nach dem Hinweissystem (Spielsysteme). Schritt 0 ist die 
 | FI\_HINT\_PIX\_0170 | Pixel | Richte die Zündkapsel auf den Empfänger und drück die rote Taste. Stopp. Vorher die Ofentür sichern, sonst isst du Teig. Nochmal. | Schritt D, Stufe 3 |
 | FI\_HINT\_PIX\_0180 | Pixel | Ich denke noch nach. Es sieht aus wie Starren, und es ist auch Starren. Aber mit Inhalt. | Wartezeile Finale, vor der nächsten Stufe |
 | FI\_HINT\_PIX\_0190 | Pixel | Alles erledigt. Die Luke geht gleich auf. Ich würde mich jetzt hinsetzen, wenn ich du wäre. Ich bin nicht du. Ich sitze schon. | nichts offen, nach Schritt D |
-| FI\_HINT\_PIX\_0200 | Pixel | Unten hat jemand Geburtstag. Das steht seit Wochen im Kalender. Dein Großvater hat es trotzdem geschafft. Mit leeren Händen geht man da nicht hin. Sagt man. | Bonus Kekse, Stufe 1 |
+| FI\_HINT\_PIX\_0200 | Pixel | Unten hat jemand Geburtstag. Das steht seit Wochen im Kalender. // Dein Großvater hat es trotzdem geschafft. Mit leeren Händen geht man da nicht hin. Sagt man. | Bonus Kekse, Stufe 1 |
 | FI\_HINT\_PIX\_0210 | Pixel | In der Fundkiste liegt Omas Kekstüte. Ich nenne das nicht Kekse. Ich habe daran gerochen. | Bonus Kekse, Stufe 2 |
 | FI\_HINT\_PIX\_0220 | Pixel | Benutz die Fundkiste und nimm die Tüte mit. Den Rest erledigt der Geburtstag. Ich schaue dabei weg. | Bonus Kekse, Stufe 3 |
 
@@ -519,7 +531,7 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| FI\_AUFL\_NAR\_0010 | – | Die Maschine seufzt. Die Lampen gehen eine nach der anderen aus, die Nadel fällt ins Grüne, der Riegel klackt zurück. Stille. | Maschine stoppt, Jingle Rätsel gelöst |
+| FI\_AUFL\_NAR\_0010 | – | Die Maschine seufzt. // Die Lampen gehen eine nach der anderen aus, die Nadel fällt ins Grüne, der Riegel klackt zurück. // Stille. | Maschine stoppt, Jingle Rätsel gelöst |
 | FI\_AUFL\_HAU\_0020 | Modell 08/15 | Druck normal. Ich lasse jetzt los. Servus, Tür. Es war mir eine Ehre. | öffnet die Ofentür vorsichtig; nur W3\_FREUND\_0815 |
 | FI\_AUFL\_NAR\_0030 | – | Der Kochlöffel fällt aus der Tür und bleibt am Boden kleben. Die Tür schwingt auf. | ohne W3\_FREUND\_0815 |
 | FI\_AUFL\_NAR\_0040 | – | Aus der Maschine quillt Duft. Warm, süß, braun. | Dampf-Effekt, warmes Licht |
@@ -535,23 +547,23 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_OPA\_0140 | Opa | Mehl. Type 405. Fein wie Staub. Das war wichtig, das mit dem Staub. |  |
 | FI\_AUFL\_MAX\_0150 | Max | Die Ewige Energiezelle. | Spieler wählt; freie Reihenfolge |
 | FI\_AUFL\_OPA\_0160 | Opa | Eine Batterie. AA. Für die Fernbedienung. Sie hält ewig, wenn man sie nicht benutzt. |  |
-| FI\_AUFL\_MAX\_0170 | Max | Und die Goldene Fernbedienung ist … | Spieler wählt; erst nach den drei anderen |
-| FI\_AUFL\_OPA\_0180 | Opa | Meine. Die ich seit Wochen suche. Ja. |  |
+| FI\_AUFL\_MAX\_0170 | Max | Und die Goldene Fernbedienung ist einfach die vom Wohnzimmertisch. | Spieler wählt; erst nach den drei anderen |
+| FI\_AUFL\_OPA\_0180 | Opa | Die ich seit Wochen suche. Ja. Ohne die geht der Ofen nicht an. |  |
 | FI\_AUFL\_NAR\_0190 | – | Niemand sagt etwas. Zeldina sieht die Decke an, als prüfe sie Feuchtigkeit. | Pause |
-| FI\_AUFL\_MAX\_0200 | Max | Ich war in vier Welten. Ich habe einen Troll ins Fußbad gestellt, einen Pharao zu einer Entscheidung gebracht … eine KI in den Wahnsinn geredet und einen Fernsehchef vom Sofa geholt. // Für einen Einkaufszettel. |  |
+| FI\_AUFL\_MAX\_0200 | Max | Ich war in vier Welten. Ich habe einen Troll ins Fußbad gestellt, einen Pharao zu einer Entscheidung gebracht … // eine KI in den Wahnsinn geredet und einen Fernsehchef vom Sofa geholt. // Für einen Einkaufszettel. |  |
 | FI\_AUFL\_OPA\_0210 | Opa | Für einen Kuchen, Max. Das ist etwas ganz anderes. |  |
 | FI\_AUFL\_MAX\_0220 | Max | Und die Fernbedienung? Du hast mich heute Nachmittag gefragt, ob ich sie gesehen hab. |  |
-| FI\_AUFL\_OPA\_0230 | Opa | Ich war schon mal drin. Im Zapp-O-Mat. Einmal. Zum Testen. Durch alle Kanäle. // Auf Kanal 999 ist sie mir aus der Tasche gefallen, direkt in Zappmanns Studio. Und ich wollte nicht zugeben, wo sie liegt. Vor dem Kater schon gar nicht. | sieht Pixel nicht an |
+| FI\_AUFL\_OPA\_0230 | Opa | Ich war schon mal drin. Im Zapp-O-Mat. Einmal. Zum Testen. Durch alle Kanäle. // Auf Kanal 999 ist sie mir aus der Tasche gefallen, direkt in Zappmanns Studio. // Und ich wollte nicht zugeben, wo sie liegt. Vor dem Kater schon gar nicht. | sieht Pixel nicht an |
 | FI\_AUFL\_PIX\_0240 | Pixel | Ich hab's gewusst. Seit Kanal 42. // Das Hologramm. „Hilf mir, Max.“ Wer hinterlässt eine Notfall-Nachricht in einer Welt, in der er angeblich nie war? |  |
 | FI\_AUFL\_MAX\_0250 | Max | Du hast es auf Kanal 999 laut gesagt. Und dann kam der Amboss. |  |
 | FI\_AUFL\_PIX\_0260 | Pixel | Das zählt als Zensur. Ich habe bereits eine Beschwerde im Kopf, und sie ist ausgesprochen scharf formuliert. |  |
 | FI\_AUFL\_MAX\_0270 | Max | Und Zappmann? Du kennst ihn. Lange Geschichte, hast du geblinkt. Ich hab Zeit. |  |
 | FI\_AUFL\_OPA\_0280 | Opa | 1977. „Zappis Puppenstube.“ Ich war der Bastel-Onkel. Jeden Samstag. // In der letzten Folge habe ich live einen Backofen vorgeführt. Er ist explodiert. Live. Mit Teig. Auf Zappi. | leise, dann mit einem Rest Stolz |
-| FI\_AUFL\_OPA\_0290 | Opa | Zappmann durfte danach nie wieder vor eine Kamera. Und ich backe seitdem nur noch heimlich. Auf dem Dachboden. Mit Verriegelung. |  |
+| FI\_AUFL\_OPA\_0290 | Opa | Danach wollte ihn keiner mehr vor einer Kamera sehen. Da hat er sich eben einen eigenen Sender gebaut. // Und ich backe seitdem nur noch heimlich. Auf dem Dachboden. Mit Verriegelung. |  |
 | FI\_AUFL\_MAX\_0300 | Max | Deshalb die Reiseposter. Deshalb die Kiste mit den Fernbedienungen. Und deshalb „Vorheizen“. |  |
 | FI\_AUFL\_PIX\_0310 | Pixel | Deshalb „Prospekte“. Mein Stapel war richtig. Mein Stapel ist immer richtig, und heute Nacht schlafe ich darauf. |  |
 | FI\_AUFL\_MAX\_0320 | Max | Und wofür der Kuchen? Wofür der ganze Weltuntergang? | zeigt auf den Kalender |
-| FI\_AUFL\_OPA\_0330 | Opa | Der rote Kreis. Heute. Omas Geburtstag. // Ich habe ihn vergessen. Bis gestern Abend. Und einkaufen … die Schlange an der Kasse, die Parkplätze, die Leute. Ich hatte einen Fernseher, der in Welten führt. Also. |  |
+| FI\_AUFL\_OPA\_0330 | Opa | Der rote Kreis. Heute. Omas Geburtstag. // Ich habe ihn vergessen. Bis gestern Abend. Und einkaufen … die Schlange an der Kasse, die Parkplätze, die Leute. // Ich hatte einen Fernseher, der in Welten führt. Also. |  |
 | FI\_AUFL\_MAX\_0340 | Max | Du warst zu faul zum Einkaufen. |  |
 | FI\_AUFL\_OPA\_0350 | Opa | Ich war effizient. |  |
 | FI\_AUFL\_MAX\_0360 | Max | Du hast mich in vier Welten geschickt, weil du nicht zum Supermarkt wolltest. |  |
@@ -560,7 +572,7 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_OPA\_0374 | Opa | Hätte ich. Und was hättest du gesagt? | sieht ihn lange an |
 | FI\_AUFL\_MAX\_0376 | Max | … Nein. Wahrscheinlich nicht. | nach einer Pause |
 | FI\_AUFL\_PIX\_0380 | Pixel | Es riecht nach Kuchen und nach Reue. // Reue riecht bei Menschen nach nassem Hund. Ich gehe ans Fenster. |  |
-| FI\_AUFL\_NAR\_0390 | – | Die Luke geht auf. Oma steht in der Öffnung, Handtasche am Arm, und sieht: Rauch, einen Kuchen, eine Prinzessin, einen Kater, ihren Mann. | Oma betritt den Dachboden; mit W3\_FREUND\_0815 zusätzlich der Roboter |
+| FI\_AUFL\_NAR\_0390 | – | Die Luke geht auf. Oma steht in der Öffnung, Handtasche am Arm, und sieht: // Rauch, einen Kuchen, eine Prinzessin, einen Kater, ihren Mann. | Oma betritt den Dachboden; mit W3\_FREUND\_0815 zusätzlich der Roboter |
 | FI\_AUFL\_OMA\_0400 | Oma | Konrad. | nur das |
 | FI\_AUFL\_OPA\_0410 | Opa | Hildegard. Du bist früh. | Hildegard: festgelegt am 9. November 2026 |
 | FI\_AUFL\_OMA\_0420 | Oma | Die Bahn war pünktlich. Es gibt also doch noch Wunder. | mustert Zeldina |
@@ -576,7 +588,8 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_NAR\_0520 | – | Oma nimmt einen Hundekuchen, beißt ab, kaut. Pixel macht sein entsetztes Gesicht. | nur FI\_KEKSE\_DABEI; Mimik Pixel entsetzt |
 | FI\_AUFL\_OMA\_0530 | Oma | Knusprig. Wie von Mutti. | nur FI\_KEKSE\_DABEI |
 | FI\_AUFL\_PIX\_0540 | Pixel | Ich werde das nie verwinden. Ich habe es schon einmal gesagt, und jetzt gilt es doppelt. // Sie hat es gegessen. Freiwillig. Mit Genuss. | nur FI\_KEKSE\_DABEI |
-| FI\_AUFL\_OMA\_0550 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Blech. Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer |
+| FI\_AUFL\_OMA\_0550 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Blech. // Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer; nur W3\_FREUND\_0815 |
+| FI\_AUFL\_OMA\_0555 | Oma | Gut. Der Kuchen kommt runter. Alle kommen runter. Auch die mit dem Stab und der mit dem Fell. // Ich habe Geburtstag, und ich feiere ihn nicht auf einem Dachboden. | geht die Treppe hinunter; Übergang Wohnzimmer; ohne W3\_FREUND\_0815 |
 | FI\_AUFL\_PIX\_0560 | Pixel | Sie hat nicht ein einziges Mal die Stimme erhoben. Das ist Macht, junger Mann, echte Macht. // Ich werde sie studieren. Aus sicherer Entfernung, vom Schrank aus. | hinterher |
 
 ## 9. Finale: Wohnzimmer, Geburtstag (FI\_WOHN)
@@ -585,7 +598,7 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
-| FI\_WOHN\_NAR\_0010 | – | Der Kuchen steht auf dem Couchtisch. Er ist schief, dampft und sieht großartig aus. Oma schneidet an. | Kuchen auf dem Couchtisch, Kerzen |
+| FI\_WOHN\_NAR\_0010 | – | Der Kuchen steht auf dem Couchtisch. // Er ist schief, dampft und sieht großartig aus. Oma schneidet an. | Kuchen auf dem Couchtisch, Kerzen |
 | FI\_WOHN\_OMA\_0020 | Oma | Er ist aufgegangen. Das muss man dir lassen, Konrad. Er ist aufgegangen. | probiert |
 | FI\_WOHN\_OPA\_0030 | Opa | Zwölf Minuten bei Dampfdruck, Rührwerk auf Stufe … | setzt an |
 | FI\_WOHN\_OMA\_0040 | Oma | Kuchen ohne Milch? Konrad. | stutzt, legt die Gabel hin |
@@ -598,7 +611,7 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 | FI\_WOHN\_MAX\_0090 | Max | Kleine Geschenke. Eins davon ist eine Fernbedienungshülle. Opa lernt dazu, nur eben langsam. | Ansehen: Geschenke |
 | FI\_WOHN\_MAX\_0095 | Max | Ein Geschenk ist in Zeitung eingewickelt, genauer gesagt in die Programmzeitschrift. Ich erkenne Opas Eselsohren. | Ansehen: Geschenke, zweites Mal |
 | FI\_WOHN\_MAX\_0100 | Max | Oma guckt auf jedem Foto, als hätte jemand ihren Geburtstag vergessen. Jetzt weiß ich endlich, warum. | Ansehen: Familienfoto |
-| FI\_WOHN\_MAX\_0105 | Max | Auf dem neuesten Foto lächelt Oma. Das gibt es noch gar nicht. Opa sucht gerade die Kamera. | Ansehen: Familienfoto, zweites Mal |
+| FI\_WOHN\_MAX\_0105 | Max | Daneben ist noch ein Haken frei, für das erste Foto, auf dem Oma lächelt. Opa sucht gerade die Kamera. | Ansehen: Familienfoto, zweites Mal |
 | FI\_WOHN\_MAX\_0110 | Max | Das Sofa sieht kleiner aus als heute Mittag. Oder ich bin größer geworden. Beides eher unwahrscheinlich. | Ansehen: Sofa |
 | FI\_WOHN\_PIX\_0115 | Pixel | Das Sofa. Mein Revier. Ich habe es euch Menschen ein paar Welten lang überlassen, aus reiner Großzügigkeit. // Die Leihfrist ist jetzt abgelaufen. | Ansehen: Sofa, zweites Mal |
 | FI\_WOHN\_MAX\_0120 | Max | Der Zapp-O-Mat steht jetzt im Wohnzimmer. Opa sagt, Fernsehen zum Geburtstag sei Tradition. Oma sagt nichts. Das ist schlimmer. | Ansehen: Zapp-O-Mat |
@@ -613,18 +626,19 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 | FI\_WOHN\_MAX\_0165 | Max | Ganz unten auf Seite 3 steht noch: „Nächstes Jahr: Sofa für zwei.“ In Pixels Pfotenschrift. | Ansehen: Notizbuch, zweites Mal |
 | FI\_WOHN\_PIX\_0170 | Pixel | Ich war die ganze Zeit der Einzige mit einem Plan. Das darfst du gern weitererzählen. // Lachs stand allerdings nicht drauf, und das verzeihe ich dem Universum nie. |  |
 | FI\_WOHN\_MAX\_0180 | Max | Oma, wusstest du, dass Opa im Fernsehen war? | Reden: Oma, Option |
-| FI\_WOHN\_OMA\_0190 | Oma | Ich habe ihn dort kennengelernt. Ich saß in der ersten Reihe, als der Ofen explodierte. Der Teig hat mich getroffen. Ich dachte: Den nehme ich. | ohne eine Miene zu verziehen |
+| FI\_WOHN\_OMA\_0190 | Oma | Ich habe ihn dort kennengelernt. Ich saß in der ersten Reihe, als der Ofen explodierte. // Der Teig hat mich getroffen. Ich dachte: Den nehme ich. | ohne eine Miene zu verziehen |
 | FI\_WOHN\_PIX\_0420 | Pixel | Romantisch. Mit Teig. Ich muss mich kurz setzen. |  |
 | FI\_WOHN\_OMA\_0430 | Oma | Er hat sich entschuldigt. Mit einem Kuchen. Seitdem backt er mir jedes Jahr einen. Meistens explodiert keiner. |  |
 | FI\_WOHN\_MAX\_0200 | Max | Opa, und das Passwort? | Reden: Opa, Option |
 | FI\_WOHN\_OPA\_0210 | Opa | Gleich. Ich hab's aufgeschrieben. Es liegt irgendwo, wo ich jeden Tag hinsehe. | klopft seine Taschen ab |
-| FI\_WOHN\_NAR\_0220 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. Sie sieht einen Roboter beim Spülen, eine Prinzessin mit Kuchen, einen Kater auf dem Schrank. Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; Roboter nur W3\_FREUND\_0815 |
+| FI\_WOHN\_NAR\_0220 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. // Sie sieht einen Roboter beim Spülen, eine Prinzessin mit Kuchen, einen Kater auf dem Schrank. // Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; nur W3\_FREUND\_0815 |
+| FI\_WOHN\_NAR\_0225 | – | Die Tür geht auf. Max' Mutter kommt herein, Jacke noch an, Schlüssel in der Hand. // Sie sieht eine Prinzessin mit Kuchen, einen Kater auf dem Schrank und Geschirr, das niemand spült. // Sie atmet einmal durch. | Mutter betritt das Wohnzimmer; ohne W3\_FREUND\_0815 |
 | FI\_WOHN\_MUT\_0230 | Mutter | Guten Abend. Alles Gute, Mama. | küsst Oma auf die Wange, sieht sich nicht weiter um |
 | FI\_WOHN\_MUT\_0240 | Mutter | Ich frage nicht. Ich hatte Spätschicht. Ich frage morgen, und dann ausführlich. | zu Max |
 | FI\_WOHN\_NAR\_0250 | – | Sie hebt einen zerknitterten Zettel vom Couchtisch auf, direkt neben der Fernbedienung. | Zettel als Sprite, keine Nahansicht; die Mutter liest vor |
 | FI\_WOHN\_MUT\_0260 | Mutter | Papa, das ist deine Einkaufsliste. Du hast nichts davon gekauft, oder? | Animation Liste lesen |
 | FI\_WOHN\_MUT\_0270 | Mutter | Eier. Mehl. Batterien. Fernbedienung finden. // Und Milch. Wo ist die Milch? | liest vor |
-| FI\_WOHN\_NAR\_0280 | – | Stille. Pixel lässt sich vom Schrank in Richtung Sofa fallen. Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin. Darauf steht etwas mit vielen Zeichen. | Opa hält das WLAN-Passwort hin |
+| FI\_WOHN\_NAR\_0280 | – | Stille. Pixel peilt vom Schrank aus das Sofa an. Den Sprung hat er tausendmal gemacht. // Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin. // Darauf steht etwas mit vielen Zeichen. | Opa hält das WLAN-Passwort hin |
 | FI\_WOHN\_OPA\_0290 | Opa | Das Passwort. Ehrenwort eines Wissenschaftlers. Hier. | leise |
 | FI\_WOHN\_NAR\_0300 | – | Max sieht den Zettel an. Dann steht er auf. Er nimmt ihn nicht. | Max steht auf, aufrechte Pose |
 | FI\_WOHN\_MAX\_0310 | Max | Ich hol sie. | ohne Murren, zum ersten Mal |
@@ -670,19 +684,20 @@ Szene. Auf dem Weg zur Tür kommt Max am Zapp-O-Mat vorbei und dreht aus Gewohnh
 | FI\_ABSP\_TOA\_0020 | Toadi | Tut mir leid, Max, aber deine Milch ist in einem anderen Supermarkt. | auf dem Bildschirm, Pilzhut schief |
 | FI\_ABSP\_MAX\_0030 | Max | Natürlich ist sie das. | schaltet aus, geht |
 | FI\_ABSP\_PIX\_0040 | Pixel | Das ist ein Cliffhanger. Ich hasse Cliffhanger, junger Mann. // Ich hasse sie fast so sehr wie Zeitreisen, und das will etwas heißen. | vom Teppich, zum Spieler |
-| FI\_SUPM\_NAR\_0050 | – | Schnitt. Supermarkt-Eingang am späten Abend. Max steht vor der Glastür, Hände nicht in der Tasche. | Hintergrund Supermarkt |
+| FI\_SUPM\_NAR\_0050 | – | Schnitt. Supermarkt-Eingang am späten Abend. // Max steht vor der Glastür, Hände nicht in der Tasche. | Hintergrund Supermarkt |
 | FI\_SUPM\_MAX\_0060 | Max | Ein Zeichen. Ein ziemlich deutliches Zeichen sogar. | Ansehen: Aufsteller mit Milch-Sonderangebot |
 | FI\_SUPM\_MAX\_0065 | Max | „Nur heute.“ Ich wusste, dass das kommt. Es steht seit vier Welten in den Sternen. Und auf dem Aufsteller. | Ansehen: Aufsteller mit Milch-Sonderangebot, zweites Mal |
 | FI\_SUPM\_MAX\_0070 | Max | Die letzte Quest. Ganz ohne Drachen. | Ansehen: Milchregal durch die Tür |
 | FI\_SUPM\_MAX\_0075 | Max | Die Milch steht ganz hinten. Natürlich. Jeder Laden ist ein Dungeon, und die Milch ist der Schatz im letzten Raum. | Ansehen: Milchregal durch die Tür, zweites Mal |
 | FI\_SUPM\_MAX\_0080 | Max | Kein Rauschen, kein Kanal, nur eine Tür, die von selbst aufgeht. // Zum ersten Mal heute will niemand was von mir. | Benutzen: Automatische Tür |
-| FI\_SUPM\_NAR\_0090 | – | Die Tür gleitet auf. Max geht hinein. Das Licht aus dem Laden fällt auf den Gehweg. Schwarzblende. | Ende, Titelthema setzt ein, Jingle Welt geschafft |
+| FI\_SUPM\_NAR\_0090 | – | Die Tür gleitet auf. Max geht hinein. // Das Licht aus dem Laden fällt auf den Gehweg. Schwarzblende. | Ende, Titelthema setzt ein, Jingle Welt geschafft |
 | FI\_ABSP\_NAR\_0100 | – | Foto 1: Alle um den Couchtisch, der Kuchen angeschnitten, Oma mit Gabel, Opa mit Mehl im Haar. Im Zapp-O-Mat winken Kalle und Flimmer. Unterschrift: „Der Kuchen war keine Lüge.“ | Abspann-Foto 1 |
-| FI\_ABSP\_NAR\_0110 | – | Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus. Oma hält das andere Ende. Unterschrift: „Der Dachboden wäre frei.“ | Abspann-Foto 2 |
-| FI\_ABSP\_NAR\_0120 | – | Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen. Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“ | Abspann-Foto 3 |
+| FI\_ABSP\_NAR\_0110 | – | Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus. // Oma hält das andere Ende. Unterschrift: „Der Dachboden wäre frei.“ | Abspann-Foto 2 |
+| FI\_ABSP\_NAR\_0120 | – | Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen. // Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“ | Abspann-Foto 3 |
 | FI\_ABSP\_NAR\_0130 | – | Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. Unterschrift: „Knuddel-Puddi, hau den Teig.“ | Abspann-Foto 4; nur Goblin-Weg A |
-| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. Er beschwert sich bei Modell 08/15 oder, ohne ihn, bei Pixel. Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B |
-| FI\_ABSP\_NAR\_0150 | – | Foto 5: Max' leerer Platz auf dem Sofa. Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“ | Abspann-Foto 5 |
+| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Modell 08/15. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, mit W3\_FREUND\_0815 |
+| FI\_ABSP\_NAR\_0145 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Pixel. Pixel beschwert sich zurück. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, ohne W3\_FREUND\_0815 |
+| FI\_ABSP\_NAR\_0150 | – | Foto 5: Max' leerer Platz auf dem Sofa. // Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“ | Abspann-Foto 5 |
 | FI\_ABSP\_WAL\_0160 | Waldemar | Ich stand so lang unter der Brücke, hab Regeln gezählt und Ziegen gezählt … // Doch heute, ihr Leute, heut hab ich gewählt: Ich singe! Und niemand fällt ins Wasser! | Musical-Nummer, Strophe (Entwurf); Untertitel |
 | FI\_ABSP\_WAL\_0170 | Waldemar | Ein Ei und ein Mehl und ein Knopf und ein Licht, // vier Welten, ein Kuchen, und Milch gab es nicht! | Refrain (Entwurf) |
 | FI\_ABSP\_WAL\_0180 | Waldemar | Regel vierzehn b: Was man leiht, gibt man wieder. // Regel eins, ganz neu: Man singt seine Lieder! | zweite Strophe (Entwurf), Tonartwechsel |

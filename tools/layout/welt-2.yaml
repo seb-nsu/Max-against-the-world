@@ -57,12 +57,13 @@ nil_delta:
     von_faehre: [130, 305]
     hermes: [485, 305]             # nahe am Ankunftsplatz von Max, damit man ihn hereinjoggen sieht
   figuren:
-    faehrmann: [235, 302]   # rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
+    faehrmann: [290, 302]   # rechts neben Tafel und Sanduhr, die Sanduhr bleibt anklickbar (GD-W2-04); rechts neben der Fährtafel, nicht davor (Review 17.11., W2-10)          # vorn am Steg bei der Tafel, die Fähre dahinter bleibt sichtbar
     sobek: [312, 240]
     steinmetz: [790, 268]
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [75, 222], skala: 0.85, schatten: false}   # Krokodil-Fähre im Wasser hinter dem Steg (Seile abgeschnitten, sonst über der Tafel)
     bauplan: {bild: res://grafik/props/bauplan_pyramide.png, pos: [980, 247], schatten: false}
+    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 264}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
   alias:
     papyrus_aus_dem_schilf: papyrusblatt
     weizenfeld: weizenfeld_mit_handabdruck
@@ -88,6 +89,9 @@ thronsaal_ramses:
   licht: "#f2e2cc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/fackel.png, bilder: 8, pos: [1170, 126], fps: 9}   # W1-B70
+    # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text,
+    # steht (idle, die ersten 4 von 8 Bildern des Figurenbogens), der blaue bleibt rechts
+    - {art: bild, bild: res://grafik/figuren/faecherwedler_gelb.png, bilder: 8, nur: 4, fps: 3, pos: [842, 284], skala: 0.87, figur: true}
   hintergrund: res://grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png
   tiefe: 0.85
   laufbereich: [[8, 292], [1272, 292], [1272, 356], [8, 356]]
@@ -157,7 +161,6 @@ palastkueche:
     oelkruege: {rect: [380, 80, 175, 145], gehe: [460, 260], name: Ölkrüge}
     leere_amphoren: {rect: [540, 150, 55, 70], gehe: [565, 260], name: Leere Amphoren}
     knoblauch_und_kraeuter: {rect: [250, 65, 110, 60], gehe: [300, 260], name: Knoblauch und Kräuter}
-    traubensaft_amphore: {rect: [492, 148, 45, 70], gehe: [515, 255], name: Traubensaft-Amphore}
     dampf: {rect: [110, 80, 120, 90], gehe: [170, 260], name: Dampf}
   props:
     brot: {rect: [245, 158, 35, 17], gehe: [262, 255]}
@@ -181,6 +184,8 @@ sphinx:
     von_nil_delta: [50, 300]
   figuren:
     sphinx_figur: [560, 240]
+  gespraech:                    # AP-05: im Sand vor den Vorderpfoten (R5-W2-10)
+    sphinx_figur: [424, 282]
   alias:
     sphinx: sphinx_figur
     nase_im_sand: nase
@@ -199,7 +204,7 @@ faehrsteg_olympia:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/sanduhr_gross.png, bilder: 6, pos: [80, 150], fps: 6}   # W2-B21
     - {art: bild, bild: res://grafik/ambiente/ziege_grast.png, bilder: 6, pos: [345, 243], fps: 5}   # W2-B20
-  hintergrund: res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png
   tiefe: 0.85
   laufbereich: [[8, 262], [632, 262], [632, 356], [8, 356]]
   faehre: [nil_delta, hafen_syrakus]
@@ -237,6 +242,8 @@ agora:
     R13: res://grafik/hintergruende/w2_bg_agora_ohne_arme_v01.png      # nach dem Finaltag: Sandale weg, Statue ohne Arme
   tiefe: 0.85
   laufbereich: [[8, 270], [1272, 270], [1272, 356], [8, 356]]
+  figur_skala:                 # Cicero steht hinten auf der Tribüne: kleiner, das Pult verdeckt ihn bis zur Hüfte (Sebastian, 02.12.2026)
+    cicero: 0.8
   marker:
     start: [1215, 310]
     von_faehrsteg_olympia: [1215, 310]
@@ -244,7 +251,7 @@ agora:
     von_startbuero: [416, 300]
     abwurf: [900, 315]
   figuren:
-    cicero: [762, 233]             # auf der Rednertribüne hinter dem Pult (Pult als Vordergrund)
+    cicero: [760, 239]             # auf der Rednertribüne hinter dem Pult (Pult als Vordergrund)
     tiro: [840, 300]
     tourist: [1040, 308]
     touristin: [1100, 308]
@@ -286,13 +293,16 @@ startbuero:
   licht: "#f2ebdc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wartende.png, bilder: 8, pos: [52, 281], fps: 3}   # W2-B31
-  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v02.png
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
   marker:
     start: [110, 250]
     von_agora: [110, 250]
     hermes: [220, 290]
+  figur_skala:                 # Beamte stehen hinten hinter dem Schalter, waren größer als Max vorn (R5-W2-15): etwa 15 % unter der Tiefe dort
+    beamter_1: 0.68
+    beamter_2: 0.68
   figuren:
     beamter_1: [255, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
     beamter_2: [392, 214]          # hinter dem rechten Schalter
@@ -313,7 +323,7 @@ startbuero:
   props:
     leeres_formular: {rect: [570, 255, 30, 20], gehe: [560, 300]}
   ausgaenge:
-    agora: {rect: [55, 40, 65, 175], gehe: [100, 240], id: ausgang_agora, name: Agora}
+    agora: {rect: [55, 40, 65, 175], gehe: [113, 240], id: ausgang_agora, name: Agora}
 
 stadion:
   farbe: "#d6b46a"
@@ -371,7 +381,7 @@ hafen_syrakus:
     - {art: bild, bild: res://grafik/ambiente/tintenfisch.png, bilder: 6, pos: [268, 205], baseline: 206, an: Tintenfass, fps: 7}   # W2-B19, solange er im Netz hängt
   vordergrund:                  # Steg, Pfähle und Sanduhr vor Segelschiff und Ruderboot (Wasser und Himmel durchsichtig)
     vor_dem_meer: {bild: res://grafik/ambiente/hafen_vor_dem_meer.png, rect: [0, 85, 340, 130], baseline: 200}
-  hintergrund: res://grafik/hintergruende/w2_bg_hafen_syrakus_v01.png
+  hintergrund: res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png
   tiefe: 0.75
   laufbereich: [[8, 215], [560, 215], [575, 245], [620, 245], [632, 300], [632, 356], [8, 356]]
   faehre: [nil_delta, faehrsteg_olympia]
@@ -412,6 +422,8 @@ werkstatt:
   marker:
     start: [600, 330]
     von_hafen_syrakus: [600, 330]
+  figur_skala:                 # Hieron war rund 206 px hoch, Max daneben rund 160 (R5-W2-23); jetzt etwa 170
+    hieron: 0.8
   figuren:
     archimedes: [300, 300]
     hieron: [110, 345]   # vorn links an der Wanne, nicht im Durchgang zur Tür (Review 17.11., W2-41)             # rechts, damit der Wurfhebel unter dem Fenster frei bleibt

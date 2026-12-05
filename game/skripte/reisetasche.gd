@@ -18,6 +18,8 @@ signal geaendert
 
 const PFLICHT := ["Notizbuch", "Thunfischdose", "Kochloeffel"]
 const WAHLFAECHER := 2
+## Die Tasche lässt sich nicht in sich selbst packen (R5-P-20)
+const TASCHE_SELBST := "Reisetasche"
 ## Was Opa beim ersten Packen schon in der Fundkiste hat (raetsel/prolog-und-welt-1.md)
 const FUNDKISTE_START := ["Dosenoeffner"]
 ## Pixels Kommentare je Zwischenspiel (skript/zwischenspiele-und-finale.md)
@@ -70,9 +72,10 @@ var _kommentiert := {}
 func _init(zwischenspiel: int) -> void:
 	nr = zwischenspiel
 	for sn in fundkiste():
-		auslage.append(sn)
+		if sn != TASCHE_SELBST:
+			auslage.append(sn)
 	for sn in C.Max.inventory.keys():
-		if sn in PFLICHT or sn in auslage or not Bauplan.gegenstand(sn).get("reist_mit", false):
+		if sn in PFLICHT or sn in auslage or sn == TASCHE_SELBST or not Bauplan.gegenstand(sn).get("reist_mit", false):
 			continue
 		auslage.append(sn)
 

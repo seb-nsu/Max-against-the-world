@@ -14,7 +14,8 @@ extends PopochiuCharacter
 
 
 ## Ohne Sprachaufnahme bewegt sich der Mund so lange, wie der Satz gesprochen etwa dauert; danach
-## steht die Figur still, bis der Text weggeklickt ist. Mit Aufnahme bestimmt deren Länge.
+## steht die Figur still, bis der Text weggeklickt ist. Mit Aufnahme bestimmt deren Länge
+## (Klang.stimme_zu, dieselbe Datei, die Klang.zeile abspielt; Review 21.11., R5-EXT-01).
 const ZEICHEN_JE_SEKUNDE := 14.0
 const REDEN_MINDESTENS := 0.6
 
@@ -40,7 +41,7 @@ func say(dialog: String, params: Variant = null) -> void:
 	if not Engine.is_editor_hint() and self != C.player and is_instance_valid(C.player) 			and C.player.get_parent() == get_parent() and blick_fest.is_empty():
 		schauen_zu(C.player.global_position.x)
 	if not Engine.is_editor_hint() and is_inside_tree() and not PopochiuUtils.e.cutscene_skipped:
-		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)))
+		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)), dialog)
 	# Eine Warte-Geste (Kulisse) bricht ab, sobald die Figur spricht
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
@@ -62,13 +63,35 @@ static func redezeit(text: String) -> float:
 	return maxf(REDEN_MINDESTENS, rein.strip_edges().length() / ZEICHEN_JE_SEKUNDE)
 
 
-func _mund_schliessen(nr: int, sekunden: float) -> void:
-	var vo := _get_vo_cue(emotion)
-	var cue = PopochiuUtils.a.get(vo) if not vo.is_empty() else null
-	if cue and cue.audio:
-		sekunden = cue.audio.get_length()  # eingesprochen: so lange wie die Aufnahme
+func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
+	var aufnahme: AudioStream = Klang.stimme_zu(schluessel) if not schluessel.is_empty() else null
+	if aufnahme != null and aufnahme.get_length() > 0.0:
+		sekunden = aufnahme.get_length()  # eingesprochen: so lange wie die Aufnahme
 	await get_tree().create_timer(sekunden).timeout
 	if nr == _satz_nr and is_talking and is_instance_valid(self):
+		_play_idle()
+
+
+## Untertitel aus und Aufnahme vorhanden: Es gibt keine Sprechblase (also kein say()), die Figur
+## bewegt trotzdem den Mund, solange die Aufnahme läuft (Review 21.11., R5-EXT-02). Spiel.sagen ruft
+## mund_ohne_text() vor Klang.stimme_abwarten() und mund_ohne_text_ende() danach.
+var redet_ohne_text := false
+
+
+func mund_ohne_text() -> void:
+	_satz_nr += 1
+	if self != C.player and is_instance_valid(C.player) and C.player.get_parent() == get_parent() \
+			and blick_fest.is_empty():
+		schauen_zu(C.player.global_position.x)
+	if geste_laeuft and _geste_unterbrechbar:
+		geste_ende()
+	redet_ohne_text = true
+	_play_talk()
+
+
+func mund_ohne_text_ende() -> void:
+	redet_ohne_text = false
+	if is_instance_valid(self) and not is_talking and not is_moving and not geste_laeuft:
 		_play_idle()
 
 
@@ -88,6 +111,7 @@ func pose_zeigen(bild: String, blende := 0.0) -> void:
 	sp.offset = Vector2(0, -sp.texture.get_height() / 2.0)
 	if haupt:
 		sp.flip_h = haupt.flip_h
+		sp.material = haupt.material   # Comic-Shader im Comic-Kanal (Welt 4) gilt auch für Posen
 	if alt:
 		alt.name = "PoseAlt"
 	add_child(sp)
@@ -157,13 +181,104 @@ func springen_zu(ziel: Vector2, bogen := 30.0, dauer := 0.42) -> void:
 	await t.finished
 
 
+## Flugbahn für Würfe, Katapult und Geschosse (AP-03, für die Regie-Pakete; Review 21.11., Kapitel 1.7):
+## knoten fliegt in dauer Sekunden auf einer Parabel nach ziel; hoehe = Scheitel über der höheren der
+## beiden Stellen; drehung = ganze Umdrehungen im Flug (0 = ohne Drehen). Leicht beschleunigt am Ende
+## (Schwerkraft). Beim Überspringen oder im Testmodus sofort am Ziel. Geht für Figuren und Requisiten.
+static func flugbahn(knoten: Node2D, ziel: Vector2, hoehe := 40.0, dauer := 0.6, drehung := 0.0) -> void:
+	if not is_instance_valid(knoten):
+		return
+	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus:
+		knoten.position = ziel
+		if knoten is PopochiuCharacter:
+			(knoten as PopochiuCharacter).sync_buffered_position()
+		return
+	var start := knoten.position
+	var winkel := knoten.rotation
+	var spitze := minf(start.y, ziel.y) - hoehe
+	var t := knoten.create_tween()
+	t.tween_method(func(k: float):
+		knoten.position = flugpunkt(start, ziel, spitze, k)
+		if drehung != 0.0:
+			knoten.rotation = winkel + TAU * drehung * k
+		if knoten is PopochiuCharacter:
+			(knoten as PopochiuCharacter).sync_buffered_position(), 0.0, 1.0, dauer) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	if drehung != 0.0:
+		knoten.rotation = winkel
+
+
+## Punkt der Parabel durch start, Scheitelhöhe spitze (y) und ziel bei k (0 bis 1).
+static func flugpunkt(start: Vector2, ziel: Vector2, spitze: float, k: float) -> Vector2:
+	var mitte := 2.0 * spitze - (start.y + ziel.y) / 2.0
+	return Vector2(lerpf(start.x, ziel.x, k),
+		(1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * mitte + k * k * ziel.y)
+
+
+## Die Figur selbst fliegt (Katapult, Rauswurf): Bild der Bewegung anim, wenn sie es hat.
+func fliegen_zu(ziel: Vector2, hoehe := 60.0, dauer := 0.8, drehung := 0.0, anim := "") -> void:
+	if not anim.is_empty() and hat_animation(anim) and not gesten_aus():
+		play_animation(anim)
+	schauen_zu(ziel.x)
+	await flugbahn(self, ziel, hoehe, dauer, drehung)
+	_play_idle()
+
+
+## Strecken und Stauchen des Bilds (Squash and Stretch, Kapitel 1.7): faktor ist die Größe am Höhepunkt
+## (x, y), danach federt das Bild zurück. Der Fußpunkt bleibt stehen, weil das Bild unten verankert ist.
+func strecken(faktor := Vector2(0.85, 1.2), dauer := 0.25) -> void:
+	var bild := get_node_or_null("Sprite2D") as Node2D
+	if bild == null or gesten_aus():
+		return
+	var t := create_tween()
+	t.tween_property(bild, "scale", faktor, dauer * 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(bild, "scale", Vector2.ONE, dauer * 0.6).set_trans(Tween.TRANS_ELASTIC) \
+		.set_ease(Tween.EASE_OUT)
+	await t.finished
+
+
+## Einsaugen (Zapp-O-Mat, Portal): Die Figur wird schmal und lang, rutscht zu ziel und verschwindet.
+## Danach unsichtbar mit normaler Größe; sichtbar machen ist Sache der Szene.
+func einsaugen(ziel: Vector2, dauer := 0.6) -> void:
+	var bild := get_node_or_null("Sprite2D") as Node2D
+	if gesten_aus() or bild == null:
+		position = ziel
+		sync_buffered_position()
+		visible = false
+		return
+	var t := create_tween()
+	t.tween_property(bild, "scale", Vector2(0.55, 1.35), dauer * 0.35).set_trans(Tween.TRANS_QUAD)
+	t.parallel().tween_method(func(p: Vector2):
+		position = p
+		sync_buffered_position(), position, ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(bild, "scale", Vector2(0.05, 1.6), dauer).set_delay(dauer * 0.35) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(bild, "modulate:a", 0.0, dauer * 0.3).set_delay(dauer * 0.7)
+	await t.finished
+	visible = false
+	bild.scale = Vector2.ONE
+	bild.modulate.a = 1.0
+
+
 ## Läuft mit Gehzyklus zu ziel, ohne Wegfindung (hinter den Tresen, aus dem Bild, über Stellen
 ## außerhalb des Laufbereichs). tempo in Pixeln je Sekunde. Beim Überspringen sofort dort.
+## Geht Max los, während die Kamera bei einem anderen Sprecher steht (Spiel._sprecher_zeigen), folgt
+## sie ihm wieder.
+func walk(target_pos: Vector2) -> void:
+	if not Engine.is_editor_hint() and self == C.player:
+		Spiel.kamera_zurueck()
+	await super(target_pos)
+
+
 ## Für Szenen, in denen das Skript eine Bewegung beschreibt (Review Fund 18). anim: eigene Lauf-Animation
 ## (etwa „joggen“ bei Hermes, „barfuss“ bei Max), sonst „walk“.
-func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
+## rueckwaerts: die Figur behält ihre Blickrichtung und tritt rückwärts (Leonidas vor dem Wurf, R5-AN-68).
+func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := false) -> void:
+	if not Engine.is_editor_hint() and self == C.player:
+		Spiel.kamera_zurueck()
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus or not is_inside_tree():
-		position = ziel
+		hinstellen(ziel)
 		return
 	# Gangart der Figur (walk_animation: Sondergänge wie „joggen“ oder „gehen“ der Ziegen), mit
 	# Richtung (walk_d nach vorn, walk_u nach hinten). Hat die Figur gar keinen Gang, gleitet sie
@@ -181,13 +296,35 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk") -> void:
 		schauen_zu(ziel.x)
 		_play_walk(ziel)
 		walk_animation = vorher
+		if rueckwaerts:
+			schauen_zu(2.0 * global_position.x - ziel.x)
+		# Beine im Takt des Wegs (AP-03, R5-AN-09): eigener Faktor statt des Raum-Faktors aus _play_walk
+		_gang_tempo(_bein_faktor(gang, tempo))
 	else:
 		schauen_zu(ziel.x)
 	var t := create_tween()
+	_lauf_tween = t
 	t.tween_property(self, "position", ziel, maxf(0.2, position.distance_to(ziel) / tempo))
 	await t.finished
+	if _lauf_tween == t:
+		_lauf_tween = null
+		sync_buffered_position()
+		_play_idle()
+
+
+## Stellt die Figur sofort an pos (AP-04, R5-W2-37 bis 41). Popochiu merkt sich die Position zusätzlich
+## in _buffered_position und setzt sie bei jedem Bildwechsel zurück; ein bloßes position = springt darum
+## zurück. Ein laufendes laufen_zu wird beendet (wer darauf wartet, läuft weiter), ein Popochiu-Weg
+## angehalten.
+func hinstellen(pos: Vector2) -> void:
+	if is_instance_valid(_lauf_tween) and _lauf_tween.is_running():
+		var t := _lauf_tween
+		_lauf_tween = null
+		t.custom_step(1e6)
+	if is_moving:
+		stop_walking()
+	position = pos
 	sync_buffered_position()
-	_play_idle()
 
 
 ## Blendet die Figur aus (Abgang durch eine Tür) und nimmt sie aus dem Raum.
@@ -281,6 +418,8 @@ func grafik_laden(variante := "") -> bool:
 		anim.length = folge.size() * dauer
 		anim.loop_mode = Animation.LOOP_LINEAR if a.get("schleife", true) else Animation.LOOP_NONE
 		lib.add_animation(name, anim)
+		if a.has("schritt_px"):
+			anim.set_meta("schritt_px", float(a.schritt_px))
 	# Nach vorn und nach hinten (gesten-regie.md, Gehvarianten): Popochiu sucht die Richtungsendungen
 	# vor dem Namen ohne Endung, darum braucht es dann auch walk_r und walk_l, sonst liefe die Figur
 	# seitwärts mit walk_d. Vorn und hinten gilt nur bei fast senkrechten Wegen (67,5 bis 112,5 Grad).
@@ -338,6 +477,9 @@ func _klick() -> void:
 	if C.player != self and is_instance_valid(R.current) and R.current.has_method("figur_benutzt") \
 			and await R.current.call("figur_benutzt", self, null):
 		return
+	# AP-05 (M-07): erst zur Figur gehen, auch wenn eine Regel das Gespräch übernimmt (Verhör, Anklage)
+	if C.player != self and not bauplan().get("tier", false) and not Spiel.ist_pixel():
+		await Spiel.hingehen(self)
 	if C.player != self and await Spiel.regel("pixel" if Spiel.ist_pixel() else "benutzen", self):
 		return
 	if Spiel.ist_pixel() and C.player != self:
@@ -369,6 +511,9 @@ func _gegenstand_benutzt(item: PopochiuInventoryItem) -> void:
 			return
 		await _pixel_auf()
 		return
+	# AP-05 (M-07, R5-W2-16): Übergaben nicht aus der Ferne; erst hingehen, dann die Regel
+	if C.player != self:
+		await Spiel.hingehen(self)
 	if await Spiel.regel("gegenstand", self, item):
 		I.active = null
 		return
@@ -470,6 +615,7 @@ var geste_gehalten := false
 var _geste_nr := 0
 var _geste_unterbrechbar := false
 var _rede_ersatz := ""
+var _lauf_tween: Tween
 
 
 ## Gesten aus: Testmodus (Bildvergleich, Durchspieltests) oder übersprungene Szene.
@@ -484,6 +630,19 @@ func hat_animation(anim: String) -> bool:
 
 func geste(anim: String, warten := true, danach := "", ab_bild := -1, bis_bild := -1) -> void:
 	await _geste_spielen(anim, -1.0, warten, danach, ab_bild, bis_bild)
+
+
+## Abgang mit einer Geste, deren letztes Bild leer ist (Humbert in den Keller): die Figur verschwindet
+## mit dem letzten Bild und schaltet nicht erst zurück auf die Ruhepose (R5-AN-73, Geisterbild).
+func geste_und_weg(anim: String) -> void:
+	if hat_animation(anim) and not gesten_aus() and is_inside_tree():
+		var ap := get_node("AnimationPlayer") as AnimationPlayer
+		var dauer := ap.get_animation(anim).length
+		geste(anim, false)
+		await get_tree().create_timer(maxf(0.0, dauer - 0.02)).timeout
+	visible = false
+	Spiel.figur_hier(String(script_name), false)
+	visible = true   # aus dem Raum genommen; beim nächsten Auftritt wieder sichtbar
 
 
 ## Eine Schleife (Melken, Fußbad, Werkbank) für eine feste Zeit, danach Ruhe (oder danach, wie oben).
@@ -616,7 +775,25 @@ func _play_idle() -> void:
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
+	var vorher := current_animation
 	super()
+	_ruhe_versetzen(vorher)
+
+
+## Ruhe nicht im Gleichtakt (AP-03, Review 21.11., R5-AN-57): Beginnt die Ruhe-Schleife neu, startet sie
+## an einer Stelle, die aus dem Namen der Figur folgt (fest, damit Bildvergleiche gleich bleiben). So wechseln
+## Minka und Berta in der Taverne nicht mehr gleichzeitig ihre Bilder.
+func _ruhe_versetzen(vorher: String) -> void:
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.is_playing() or ap.current_animation == vorher:
+		return
+	var a := ap.get_animation(ap.current_animation)
+	if a == null or a.loop_mode == Animation.LOOP_NONE or a.length <= 0.0:
+		return
+	if not ap.current_animation.begins_with(idle_animation):
+		return
+	var anteil := float(absi(hash(objekt_id())) % 1000) / 1000.0
+	ap.seek(a.length * anteil, true)
 
 
 func _play_talk() -> void:
@@ -632,7 +809,34 @@ func _play_walk(target_pos: Vector2) -> void:
 		geste_laeuft = false
 		geste_gehalten = false
 	super(target_pos)
-	_gang_tempo(float(get_meta("gang_tempo", 1.0)))
+	_gang_tempo(_bein_faktor(walk_animation, current_walk_speed))
+
+
+## Schrittweite und Lauftempo (AP-03, Review 21.11., R5-AN-09): tools/schritt.py schreibt je Gang
+## „schritt_px“ (Strecke des Standfußes je Zyklus) in die Figurendaten. Bewegt sich die Figur mit tempo
+## Pixeln je Sekunde, laufen die Beine mit tempo / (schritt_px × Größe / Zyklusdauer), damit der Standfuß
+## am Boden bleibt; begrenzt auf BEINE_MIN bis BEINE_MAX, damit eine ungenaue Messung die Bewegung nicht
+## verzerrt. Ohne schritt_px gilt wie bisher der Ausgleich der Raum-„skala“ (CQRaum.tiefe_anwenden).
+const BEINE_MIN := 0.6
+const BEINE_MAX := 1.6
+
+
+## Natürliches Tempo eines Gangs in Pixeln je Sekunde bei der aktuellen Größe (0, wenn unbekannt).
+func gang_tempo_natuerlich(gang := "walk") -> float:
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.has_animation(gang):
+		return 0.0
+	var a := ap.get_animation(gang)
+	if not a.has_meta("schritt_px") or a.length <= 0.0:
+		return 0.0
+	return float(a.get_meta("schritt_px")) * absf(scale.x) / a.length
+
+
+func _bein_faktor(gang: String, tempo: float) -> float:
+	var natuerlich := gang_tempo_natuerlich(gang)
+	if natuerlich <= 0.0 or tempo <= 0.0:
+		return float(get_meta("gang_tempo", 1.0))
+	return clampf(tempo / natuerlich, BEINE_MIN, BEINE_MAX)
 
 
 ## Läuft die Figur im Raum schneller als ihre Größe (CQRaum.tiefe_anwenden, Raum-„skala“), laufen

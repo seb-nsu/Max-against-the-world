@@ -1,0 +1,16 @@
+{
+ "bilder": 3,
+ "ms": 120,
+ "schleife": false,
+ "quelle": "max_diskus_halb_v02.png",
+ "bild": [
+  129,
+  189
+ ],
+ "folge": [
+  "R",
+  "1",
+  "2"
+ ],
+ "hinweis": "R = erstes Idle-Bild des Spiel-Sprites"
+}

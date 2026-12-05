@@ -66,6 +66,14 @@ func _durchlauf() -> void:
 	S.vorgabe_auswahl = [0, 1, 2, 4]  # erst falsch: Mann, Katze, Pharao, Mund
 	await S.regel("benutzen_inventar", "bildtafel")
 	_pruefe(_gesagt("W2_HIER_SCH_0240") and not Z.geloest("R2a"), "Falsche Botschaft wird vorgelesen")
+	# R5-W2-04: ohne eigene Pointe kein „Ich les es vor“, nur was falsch ist
+	S.protokoll.clear()
+	S.vorgabe_auswahl = [3, 0, 1, 2]  # Ohr, Mann, Katze, Pharao: Reihenfolge falsch
+	await S.regel("benutzen_inventar", "bildtafel")
+	_pruefe(_gesagt("W2_HIER_SCH_0125") and not _gesagt("W2_HIER_SCH_0120"), "Reihenfolge falsch (0125 ohne 0120)")
+	S.vorgabe_auswahl = [7, 1, 2, 5]  # Krokodil, Katze, Pharao, Hand: Reihenfolge richtig, Inhalt falsch
+	await S.regel("benutzen_inventar", "bildtafel")
+	_pruefe(_gesagt("W2_HIER_SCH_0126") and not _gesagt("W2_HIER_SCH_0120"), "Inhalt falsch (0126)")
 	S.vorgabe_auswahl = [0, 1, 2, 3]
 	await S.regel("benutzen_inventar", "bildtafel")
 	_pruefe(Z.geloest("R2a") and Z.ist("W2_AUDIENZ"), "R2a und Audienz")
@@ -75,6 +83,8 @@ func _durchlauf() -> void:
 	for g in ["brot", "datteln", "zwiebel"]:
 		await S.geben(_sn(g))
 	await S.regel("kombinieren", "brot", "datteln")
+	await S.regel("gegenstand", "lehmoefen", "fladen")
+	_pruefe(_gesagt("W2_KUCH_MAX_0385") and Z.wert("W2_FLADEN", "") == "mit Datteln", "Fladen ohne Zwiebel im Ofen (0385)")
 	await S.regel("kombinieren", "fladen", "zwiebel")
 	await S.regel("gegenstand", "lehmoefen", "fladen")
 	await S.regel("gegenstand", "nebet", "fladen")
@@ -152,12 +162,18 @@ func _durchlauf() -> void:
 	await _geh("agora")
 	await _geh("faehrsteg_olympia")
 	await _faehre("nil_delta")
+	await _warte_bis(func(): return _gesagt("W2_NIL_HER_0975") or _gesagt("W2_NIL_MAX_0980"), 60.0)
+	_pruefe(_gesagt("W2_NIL_HER_0975") and not _gesagt("W2_NIL_MAX_0980"), "Hermes mit Papyrus, Startpass schon da (0975)")
 	await S.regel("gegenstand", "steinmetz", "entwurf")
 	_pruefe(Z.geloest("R10a") and _hat("grabstein"), "R10a Grabstein")
 	await _faehre("hafen_syrakus")
+	_pruefe(_gesagt("W2_FAHR_FAE_0045"), "Direktfahrt Ägypten nach Syrakus: 112 + 25 Jahre (0045)")
 	await _geh("grabhuegel")
 	await S.regel("gegenstand", "sockel", "grabstein")
 	_pruefe(Z.geloest("R10b"), "R10b Grab für Archimedes")
+	S.protokoll.clear()
+	await _hotspot("sockel").on_right_click()
+	_pruefe(_gesagt("W2_GRAB_MAX_0137"), "Sockel nach R10b (0137)")
 
 	# Finaltag
 	await _geh("hafen_syrakus")
@@ -178,14 +194,16 @@ func _durchlauf() -> void:
 	# R11: Parade und Wein
 	await S.geben(_sn("brennspiegel"))
 	S.vorgabe_auswahl = [0, 0, 0, 0]
-	await S.regel("benutzen_inventar", "paraden_plan")
-	_pruefe(Z.geloest("R11a"), "R11a Paraden-Plan")
+	await S.regel("benutzen", "zeremonienmeister")  # R5-W2-47: Klick öffnet den Plan
+	_pruefe(Z.geloest("R11a") and _gesagt("W2_PARA_MAX_0056"), "R11a Paraden-Plan über den Zeremonienmeister")
 	await S.geben(_sn("essigkrug"))
 	S.regel("gegenstand", "ramses", "essigkrug")
 	await _warte_auf_raum("dachboden")
 	_pruefe(Z.geloest("R11b", "welt-2") and Z.ist("W2_GESCHAFFT"), "R11b Wein, Welt 2 geschafft")
 
 	# Zwischenspiel 2: Ankunft, Packen, Kanal 42
+	await _warte_auf_raum("dachboden")
+	await _zwischenspiel_ankunft(2, "goldener_sack")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 2, 60.0)
 	await _warte_auf_raum("dachboden")
 	_pruefe(int(Z.wert("ZWISCHENSPIEL", 0)) == 2 and not _hat("goldener_sack"), "Zwischenspiel 2: Opa nimmt den Sack")
@@ -265,6 +283,12 @@ func _warte_auf_raum(rid: String) -> void:
 	await _warte_bis(func(): return _spiel().in_szene == 0, 30.0)
 	for i in 3:
 		await process_frame
+	# AP-04: keine Figur außerhalb des Raums (Popochiu-Puffer, Lauf aus dem Bild)
+	# AP-05: niemand steht in einer anderen Figur, auch nicht der Spieler beim Ansprechen
+	var standplaetze: Array = _spiel().standplatz_probleme()
+	_pruefe(standplaetze.is_empty(), "Standplätze im Raum %s %s" % [rid, standplaetze])
+	var draussen: Array = _spiel().figuren_ausserhalb()
+	_pruefe(draussen.is_empty(), "Alle Figuren im Raum %s %s" % [rid, draussen])
 
 
 func _gesagt(b: String) -> bool:
@@ -310,3 +334,20 @@ func _hotspot(id: String) -> PopochiuHotspot:
 			return h
 	return _raum().get_hotspot(id.to_pascal_case())
 #endregion
+
+
+## Zwischenspiel-Ankunft in drei Teilen (AP-09): Teil 1 von selbst, dann das Mitbringsel auf Opa,
+## dann Opa ansprechen (Rest mit der Einkaufsliste).
+func _zwischenspiel_ankunft(nr: int, mitbringsel: String) -> void:
+	await _warte_bis(func(): return _zustand().ist("ZS%d_ANKUNFT" % nr), 60.0)
+	_pruefe(_zustand().ist("ZS%d_ANKUNFT" % nr) and not _zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr),
+		"Zwischenspiel %d Teil 1: Opa wartet auf das Mitbringsel" % nr)
+	var opa: PopochiuCharacter = root.get_node("C").get_character("Opa")
+	var item = _i().get_item_instance(_sn(mitbringsel))
+	_i().active = item
+	await opa.on_item_used(item)
+	_i().active = null
+	_pruefe(_zustand().ist("ZS%d_MITBRINGSEL_ABGEGEBEN" % nr) and not _zustand().ist("ZS%d_REST" % nr),
+		"Zwischenspiel %d Teil 2: Max gibt Opa das Mitbringsel" % nr)
+	await opa.on_click()
+	_pruefe(_zustand().ist("ZS%d_REST" % nr), "Zwischenspiel %d Teile 3 und 4 beim Ansprechen" % nr)

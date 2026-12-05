@@ -1,13 +1,17 @@
 """Schrift auf die Nahansichten von Welt 1 (Pixelify Sans ohne Kantenglättung), deutsch und englisch.
 Die englischen Bilder heißen <name>_en.png; oberflaeche/nahansicht.gd nimmt sie bei englischer Sprache."""
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 from PIL import Image, ImageDraw, ImageFont
 
 # Quelle: die mit tools/pixelieren.py umgerechneten Gemini-Bilder (nah_*.png, 640×360) in diesem Ordner
-S = r"E:/Game Engine/Grafiken/assets/welt-1/pixel/"
+import os
+S = os.environ.get("NAH_QUELLE", str(QUELLE / "welt-1" / "pixel")).rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt1
 ROOT = Path(__file__).resolve().parent.parent
 Z = str(ROOT / "game" / "grafik" / "nahansichten") + "/"
-TTF = str(ROOT / "game" / "schriften" / "pixelify-sans.ttf")
+TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 TINTE = (52, 36, 60)
 
 
@@ -57,7 +61,7 @@ TEXTE = {
                    "My shelf has never managed more, take it from me. ~ The fish oil that stinks stands just right of the potion, quite near. "
                    "The two giants are twins, filled up to the brim. And the ends of the shelf never hold what you're after, I fear. "
                    "That's all of my rhymes, so don't shed a tear."),
-        "zeugnis_titel": "Report  ·  Moderwort, Year 1",
+        "zeugnis_titel": "Report  ·  Mouldword, Year 1",
         "zeugnis_zeilen": [("Herbology", "6", "Broom flying", "5"), ("Potions", "6", "Transfiguration", "4"),
                            ("Malice", "3", "Punctuality", "1"), ("Sneezing", "1", "Participation", "5"),
                            ("Curses", "4", "Conduct", "1*")],
@@ -92,7 +96,7 @@ def alle(sprache):
                     px[x, y] = px[x, y - 6]
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
-    f = font(10)
+    f = font(11)
     text = T["zettel"]
     zeilen = []
     for teil in text.split(" ~ "):
@@ -165,7 +169,7 @@ def alle(sprache):
     titel = T["satzung_titel"]
     d.text(((640 - d.textlength(titel, font=ft)) / 2 + 1, 57), titel, font=ft, fill=(140, 96, 60))
     d.text(((640 - d.textlength(titel, font=ft)) / 2, 56), titel, font=ft, fill=HOLZTINTE)
-    f = font(10)
+    f = font(11)
     fp = ImageFont.truetype(NUNITO, 11)
     absaetze = T["satzung"]
     # Je Brett ein eigener Block, damit kein Absatz über eine Fuge läuft: § 1 auf dem zweiten Brett,

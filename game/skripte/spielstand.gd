@@ -3,7 +3,7 @@ extends Node
 ##
 ## | Art             | Wann                                  | Plätze                        |
 ## | Autospeicher    | jeder Raumwechsel, Anfang/Ende Welt   | 3, der älteste wird ersetzt   |
-## | Schnellspeicher | F5, Laden mit F9                      | 1                             |
+## | Schnellspeicher | F6, Laden mit F9                      | 1                             |
 ## | Manuell         | Pausemenü                             | 12                            |
 ##
 ## Während einer Zwischensequenz, eines Gesprächs oder eines Minispiels wird der Wunsch gemerkt
@@ -14,8 +14,9 @@ signal geladen(slot: int)
 signal geloescht(slot: int)
 
 var saveload := CQSaveLoad.new()
-## Gemerkter Speicherwunsch (Platz) während einer Szene, -1 = keiner
-var _ausstehend := -1
+## Gemerkte Speicherwünsche während einer Szene: Platz → Beschreibung. Jeder ausdrückliche Wunsch
+## bleibt erhalten; von den Autospeicher-Plätzen zählt nur der letzte (Codex-Review 05.12.).
+var _ausstehend := {}
 ## Vorschaubild für das nächste Speichern; das Pausemenü merkt es sich beim Öffnen, damit das
 ## Menü selbst nicht im Bild ist. Ohne gemerktes Bild wird der Bildschirm direkt aufgenommen.
 var vorschau: Image
@@ -33,10 +34,11 @@ func _einhaengen() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _ausstehend >= 0 and not beschaeftigt():
-		var slot := _ausstehend
-		_ausstehend = -1
-		_speichern_jetzt(slot)
+	if not _ausstehend.is_empty() and not beschaeftigt():
+		var wuensche := _ausstehend
+		_ausstehend = {}
+		for slot: int in wuensche:
+			_speichern_jetzt(slot, wuensche[slot])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,7 +71,10 @@ func beschaeftigt() -> bool:
 
 func speichern(slot: int, beschreibung := "") -> bool:
 	if beschaeftigt():
-		_ausstehend = slot
+		if slot in CQSaveLoad.AUTO:
+			for a: int in CQSaveLoad.AUTO:
+				_ausstehend.erase(a)
+		_ausstehend[slot] = beschreibung
 		Spiel.melden("UI_SPEICHERN_GLEICH")
 		return false
 	return _speichern_jetzt(slot, beschreibung)
@@ -107,10 +112,25 @@ func autospeichern() -> void:
 	speichern(slot)
 
 
+## Wahr, solange ein Spielstand geladen wird (der Partner folgt dann nicht).
+var laedt := false
+
+
 func laden(slot: int) -> bool:
 	if saveload.datei_lesen(slot).is_empty():
 		Spiel.melden("UI_KEIN_SPIELSTAND")
 		return false
+	# Wer gerade läuft, behält sonst seinen Laufweg und läuft im geladenen Raum weiter, weg vom
+	# gespeicherten Platz (Klick-Durchspieltest AP-24: Pixel folgte Max im Zauberwald, nach dem Laden
+	# des Stands an der Trollbrücke lief er dort vom Platz weg). `laedt` hält das Folgen an, bis der
+	# geladene Raum steht (CQRaum._on_restore_from_savegame).
+	laedt = true
+	if is_instance_valid(R.current):
+		for c in R.current.get_characters():
+			if c is PopochiuCharacter:
+				if c.is_moving:
+					c.stop_walking()
+				c.reset_buffered_position()
 	# Popochiu leert vor dem Laden alle Inventare Stück für Stück, und die Inventarleiste
 	# wartet bei jedem Gegenstand eine Sekunde (Ausblenden). Beim Laden ohne Animation.
 	var vorher: bool = I.is_restoring

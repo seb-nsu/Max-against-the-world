@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 35,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 18
   },
   "gaehnen": {
    "von": 16,
@@ -51,6 +52,40 @@
    ]
   },
   "talk": {
+   "von": 28,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "ruhe_gemalt": {
+   "von": 24,
+   "bilder": 4,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
    "von": 20,
    "bilder": 4,
    "ms": 130,

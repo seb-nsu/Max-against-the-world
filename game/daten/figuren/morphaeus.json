@@ -91,7 +91,8 @@
    "von": 17,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 64
   },
   "haende_falten": {
    "von": 25,

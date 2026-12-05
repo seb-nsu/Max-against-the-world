@@ -1,7 +1,7 @@
 {
  "bild": [
   198,
-  222
+  223
  ],
  "animationen": {
   "idle": {
@@ -108,7 +108,8 @@
    "von": 17,
    "bilder": 8,
    "ms": 100,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 208
   },
   "pfeife_drehen": {
    "von": 25,
@@ -143,6 +144,40 @@
   },
   "talk": {
    "von": 28,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "ruhe_gemalt": {
+   "von": 34,
+   "bilder": 4,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 38,
    "bilder": 2,
    "ms": 150,
    "schleife": true,
@@ -158,6 +193,20 @@
     1,
     1
    ]
+  },
+  "walk": {
+   "von": 40,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 96
+  },
+  "rueckwaerts": {
+   "von": 48,
+   "bilder": 8,
+   "ms": 100,
+   "schleife": true,
+   "schritt_px": 96
   }
  }
 }

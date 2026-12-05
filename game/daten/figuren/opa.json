@@ -1,6 +1,6 @@
 {
  "bild": [
-  114,
+  184,
   209
  ],
  "animationen": {
@@ -36,13 +36,15 @@
    "von": 12,
    "bilder": 12,
    "ms": 120,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 79
   },
   "walk_alt": {
    "von": 24,
    "bilder": 8,
    "ms": 130,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "erklaeren": {
    "von": 32,
@@ -98,6 +100,159 @@
     4,
     1
    ]
+  },
+  "ei_einsetzen": {
+   "von": 72,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "batterie_einlegen": {
+   "von": 74,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "fernbedienung_zielen": {
+   "von": 76,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "suchen": {
+   "von": 78,
+   "bilder": 2,
+   "ms": 140,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "klein": {
+   "von": 80,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "zettel_reichen": {
+   "von": 82,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "dirigieren": {
+   "von": 84,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "mehl_lachen": {
+   "von": 86,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "zuendkapsel_hoch": {
+   "von": 88,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
   }
- }
+ },
+ "spalten": 89
 }

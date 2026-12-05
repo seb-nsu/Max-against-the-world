@@ -12,6 +12,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Review 21.11., WF-17: Reine Doku-PRs (nur docs/, *.md) brauchen keine Godot-Läufe. Die Godot-Jobs
+  # laufen trotzdem an und werden nur übersprungen, damit Pflichtprüfungen nicht hängen bleiben.
+  aenderungen:
+    runs-on: ubuntu-latest
+    outputs:
+      spiel: ${{ steps.pfade.outputs.spiel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pfade
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "spiel=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          geaendert=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          if echo "$geaendert" | grep -qvE '^docs/|\.md$'; then
+            echo "spiel=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "spiel=false" >> "$GITHUB_OUTPUT"
+          fi
+
   dokumente:
     runs-on: ubuntu-latest
     steps:
@@ -19,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml numpy pillow scipy
       - name: Welt-Tabellen, Skript, Audio
         run: python3 tools/pruefen.py
       - name: Abhängigkeitsdiagramme aktuell
@@ -36,20 +58,39 @@ jobs:
         run: python3 tools/abdeckung.py --pruefen
       - name: Fertige Prompts aktuell
         run: python3 tools/prompts_zusammensetzen.py --pruefen
+      - name: Redegesten Welt 1 und 2 aktuell
+        run: python3 tools/reden_gesten.py --pruefen
+      - name: Schrittweite je Gang aktuell
+        run: python3 tools/schritt.py --pruefen
       - name: Gesten-Tabellen passen zu Skript und Figuren
         run: python3 tools/gesten_pruefen.py
       - name: Welt-3-Grafik hat eine Fundstelle (Effekte und Bewegungen)
         run: python3 tools/grafik_fundstellen.py
       - name: Jede Sprechblase hat eine Stimme, Sprechanweisungen passen zum Skript
         run: python3 tools/vertonung.py
+      - name: Shot-Liste, Zusammenfassung aktuell
+        run: python3 tools/shot_status.py --pruefen
+      - name: GDScript-Stil (gdtoolkit, nur Bericht)
+        run: |
+          pip install -r tools/anforderungen-entwicklung.txt
+          python3 tools/gd_pruefen.py
 
   godot:
+    needs: aenderungen
+    if: needs.aenderungen.outputs.spiel == 'true'
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION: "4.7.2"
     steps:
       - uses: actions/checkout@v4
+      - name: Godot aus dem Cache (WF-17)
+        id: godot_cache
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}
       - name: Godot laden
+        if: steps.godot_cache.outputs.cache-hit != 'true'
         run: |
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           unzip -q godot.zip
@@ -58,6 +99,10 @@ jobs:
         run: ./godot --headless --path game --import || true
       - name: Regeln aller Welten kompilieren
         run: timeout 200 ./godot --headless --path game -s res://tests/regeln_laden.gd
+      - name: Einheitstests (GdUnit4, game/tests/einheit)
+        env:
+          GODOT_BIN: ./godot
+        run: timeout 300 python3 tools/einheitstests.py
       - name: Prolog-Durchlauf (Testmodus)
         env:
           CQ_TELEMETRIE_BEHALTEN: "1"
@@ -82,6 +127,8 @@ jobs:
         run: timeout 300 ./godot --headless --path game -s res://tests/ton.gd
       - name: Schalter (Untertitel, Bildschirmwackeln aus, Farbenblind-Hilfe, Symbolschrift)
         run: timeout 300 ./godot --headless --path game -s res://tests/schalter.gd
+      - name: Speichern und Laden (älterer Stand, zweites Laden, Gespräche, Zahlen)
+        run: timeout 300 ./godot --headless --path game -s res://tests/speichern_laden.gd
       - name: Telemetrie-Auswertung (Protokoll aus dem Testmodus)
         run: python3 tools/telemetrie_auswertung.py ~/.local/share/godot/app_userdata/*/test_telemetrie --mit-tests > /dev/null
       - name: Prolog-Durchlauf (echte Sprechblasen und Wege)
@@ -89,14 +136,24 @@ jobs:
 
   bildschirm:
     # Screenshot-Regressionstest (A16): jeder Raum gegen tests/bildschirm/referenz/
+    needs: aenderungen
+    if: needs.aenderungen.outputs.spiel == 'true'
     runs-on: ubuntu-latest
     env:
       GODOT_VERSION: "4.7.2"
     steps:
       - uses: actions/checkout@v4
-      - name: Godot laden, Xvfb und Mesa
+      - name: Godot aus dem Cache (WF-17)
+        id: godot_cache
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}
+      - name: Xvfb und Mesa
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+      - name: Godot laden
+        if: steps.godot_cache.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           unzip -q godot.zip
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot

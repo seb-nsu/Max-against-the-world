@@ -263,7 +263,7 @@
      "id": "herr_vier",
      "script_name": "HerrVier",
      "pos": [
-      246,
+      208,
       284
      ]
     },
@@ -869,7 +869,8 @@
         "W3_STR_MAX_0340"
        ]
       }
-     ]
+     ],
+     "gesperrt": "W3_STR_MAX_0345"
     }
    ],
    "zurufe": [
@@ -1371,7 +1372,9 @@
    "hintergrund_nach": {
     "W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_v02.png",
     "R13": "res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png",
-    "R13+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png"
+    "R13+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png",
+    "W3_KAFFEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_kaffee_v02.png",
+    "W3_KAFFEE+W3_SCHNEE": "res://grafik/hintergruende/w3_bg_widerstandsbasis_schnee_kaffee_v02.png"
    },
    "figuren": [
     {
@@ -1410,7 +1413,7 @@
      "id": "opa",
      "script_name": "Opa",
      "pos": [
-      1180,
+      1170,
       334
      ]
     },
@@ -1418,7 +1421,7 @@
      "id": "piepsi",
      "script_name": "Piepsi",
      "pos": [
-      1245,
+      1170,
       336
      ]
     }
@@ -1494,6 +1497,16 @@
         "W3_BAS_PIX_0530",
         "W3_BAS_PIX_0530_2"
        ],
+       "bedingung_text": "Max schläft",
+       "figur": "PIX"
+      },
+      {
+       "zeile": "W3_BAS_PIX_0535",
+       "sprecher": "PIX",
+       "blasen": [
+        "W3_BAS_PIX_0535"
+       ],
+       "bedingung_text": "Max wach",
        "figur": "PIX"
       },
       {
@@ -1502,6 +1515,7 @@
        "blasen": [
         "W3_BAS_PIX_1060"
        ],
+       "bedingung_text": "Max schläft",
        "mal": 2,
        "figur": "PIX"
       }
@@ -2740,7 +2754,8 @@
        "zeile": "W3_EING_MAX_0490",
        "sprecher": "MAX",
        "blasen": [
-        "W3_EING_MAX_0490"
+        "W3_EING_MAX_0490",
+        "W3_EING_MAX_0490_2"
        ]
       },
       {
@@ -2994,6 +3009,10 @@
      "nach": "W3_NACHT"
     }
    },
+   "licht": "#f2f6f0",
+   "licht_nach": {
+    "W3_NACHT": "#9eb0bc"
+   },
    "effekte": [
     {
      "art": "bild",
@@ -3089,7 +3108,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3111,7 +3131,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3133,7 +3154,8 @@
      "pause": [
       0.5,
       0.5
-     ]
+     ],
+     "licht": true
     },
     {
      "art": "bild",
@@ -3862,6 +3884,7 @@
    },
    "tiefe": 0.72,
    "skala": 1.0,
+   "licht": "#f6f2e8",
    "effekte": [
     {
      "art": "flackern",
@@ -4567,6 +4590,7 @@
    "tiefe": 0.39,
    "skala": 1.0,
    "tiefe_oben_y": 200.0,
+   "licht": "#eef0f6",
    "effekte": [
     {
      "art": "bild",
@@ -5219,6 +5243,7 @@
    },
    "tiefe": 0.74,
    "skala": 1.0,
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -5359,7 +5384,7 @@
      ],
      "gehe": [
       316,
-      338
+      318
      ],
      "ansehen": [
       {
@@ -5388,6 +5413,14 @@
        "bedingung_text": "vor dem Tausch"
       },
       {
+       "zeile": "W3_KAM1_MAX_0325",
+       "sprecher": "MAX",
+       "blasen": [
+        "W3_KAM1_MAX_0325"
+       ],
+       "bedingung_text": "nach dem Tausch"
+      },
+      {
        "zeile": "W3_KAM1_MAX_0340",
        "sprecher": "MAX",
        "blasen": [
@@ -5403,14 +5436,6 @@
          ]
         }
        ]
-      },
-      {
-       "zeile": "W3_KAM1_NAR_0460",
-       "sprecher": "NAR",
-       "blasen": [
-        "W3_KAM1_NAR_0460"
-       ],
-       "bedingung_text": "nach dem Tausch, Animation Bernd beleidigt, Jingle"
       }
      ]
     },
@@ -5675,6 +5700,7 @@
    },
    "tiefe": 0.74,
    "skala": 1.0,
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -5700,7 +5726,8 @@
     }
    ],
    "hintergrund_nach": {
-    "R9c": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png"
+    "R9c": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png",
+    "W3_LASER_MATT": "res://grafik/hintergruende/w3_bg_testkammer_2_laser_gestoert_v02.png"
    },
    "figuren": [
     {
@@ -6061,6 +6088,18 @@
    },
    "tiefe": 0.75,
    "skala": 1.0,
+   "vordergrund": {
+    "huhn": {
+     "bild": "res://grafik/props/gummihuhn.png",
+     "pos": [
+      458,
+      306
+     ],
+     "nach": "W3_KAM3_HUHN",
+     "schatten": false
+    }
+   },
+   "licht": "#eceff6",
    "effekte": [
     {
      "art": "bild",
@@ -6094,11 +6133,12 @@
      ],
      "fps": 8,
      "spricht": "TUR",
-     "sonst": "R9d"
+     "sonst": "W3_KAM3_TUER"
     }
    ],
    "hintergrund_nach": {
-    "R9d": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png"
+    "R9d": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png",
+    "W3_KAM3_TUER": "res://grafik/hintergruende/w3_bg_testkammer_3_offen_v02.png"
    },
    "figuren": [
     {
@@ -6123,6 +6163,10 @@
      "pos": [
       480,
       290
+     ],
+     "gehe": [
+      405,
+      314
      ]
     }
    ],
@@ -6292,6 +6336,7 @@
    },
    "tiefe": 0.77,
    "skala": 1.0,
+   "licht": "#eceef6",
    "effekte": [
     {
      "art": "bild",
@@ -9098,6 +9143,23 @@
      ],
      "beendet": true,
      "bleibt": false
+    },
+    {
+     "id": "0624",
+     "frage": "W3_NUD_MAX_0624",
+     "antworten": [
+      {
+       "zeile": "W3_NUD_MOR_0626",
+       "sprecher": "MOR",
+       "blasen": [
+        "W3_NUD_MOR_0626"
+       ],
+       "regie": ""
+      }
+     ],
+     "beendet": true,
+     "bleibt": false,
+     "bedingung_text": "statt 0600, sobald der Mensch-Test bestanden ist (R1b)"
     }
    ],
    "erschoepft": [

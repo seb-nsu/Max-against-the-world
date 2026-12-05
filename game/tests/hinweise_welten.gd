@@ -55,6 +55,70 @@ func _durchlauf() -> void:
 	await _pfote()
 	_pruefe(_gesagt("W2_HINT_PIX_0130") and H.stufe("R1") == 3, "Welt 2, dritter Klick: Stufe 3")
 	_pruefe(int(Z.stufe3_zaehler.get("welt-2", 0)) == 1, "Welt 2: eine Stufe 3 gezählt")
+	# GD-W2-11: Vor den Sandalen (R3b) nennt die Pfote beim Öl keine Sandalen.
+	var r4: Dictionary = H._schritt("R4")
+	_pruefe(H._zeile(r4, 1) == "W2_HINT_PIX_0415" and H._zeile(r4, 3) == "W2_HINT_PIX_0435",
+		"Welt 2, Öl vor den Sandalen: Stufe 1 und 3 ohne Sandalen")
+	Z.setze("W2_R03_B_GELOEST")
+	_pruefe(H._zeile(r4, 1) == "W2_HINT_PIX_0410" and H._zeile(r4, 3) == "W2_HINT_PIX_0430",
+		"Welt 2, Öl mit Sandalen: Stufe 1 und 3 wie bisher")
+	Z.setze("W2_R03_B_GELOEST", false)
+	# R5-W3-18: Ist die Energiezelle kalt, sagt die Pfote „nimm sie“ statt der Kühlwege.
+	var abschnitt_vorher: String = Z.abschnitt
+	Z.abschnitt = "welt-3"
+	var r11: Dictionary = H._schritt("R11")
+	_pruefe(H._zeile(r11, 2) == "W3_HINT_PIX_1220", "Welt 3, heiße Zelle: Stufe 2 nennt die Kühlwege")
+	Z.setze("W3_ZELLE_KALT")
+	_pruefe(H._zeile(r11, 1) == "W3_HINT_PIX_1215" and H._zeile(r11, 2) == "W3_HINT_PIX_1225"
+		and H._zeile(r11, 3) == "W3_HINT_PIX_1235", "Welt 3, kalte Zelle: Stufen 1 bis 3 „nimm sie“")
+	Z.setze("W3_ZELLE_KALT", false)
+	# R5-W3-10: Kalle und seine Tabelle erst nennen, wenn der Spieler davon weiß
+	var r13: Dictionary = H._schritt("R13")
+	_pruefe(H._zeile(r13, 1) == "W3_HINT_PIX_1415", "Welt 3, R13 ohne Wissen um die Tabelle: Stufe 1 stellt Kalle vor")
+	Z.setze("W3_TABELLE_BEKANNT")
+	_pruefe(H._zeile(r13, 1) == "W3_HINT_PIX_1410", "Welt 3, R13 mit Wissen um die Tabelle: Stufe 1 wie bisher")
+	Z.setze("W3_TABELLE_BEKANNT", false)
+	# GD-W1-11, R5-W1-03, GD-W1-12: Trollbrücke, Stufe 1 je nach Stand
+	Z.abschnitt = "welt-1"
+	var paare := [["R3", "W1_ERSTE_ZIEGE", "W1_HINT_PIX_0310", "W1_HINT_PIX_0315"],
+		["R4a", "W1_SATZUNG_GELESEN", "W1_HINT_PIX_0411", "W1_HINT_PIX_0414"],
+		["R4b", "W1_SATZUNG_VORGELESEN", "W1_HINT_PIX_0415", "W1_HINT_PIX_0412"]]
+	for p in paare:
+		var d: Dictionary = H._schritt(p[0])
+		var ohne: String = H._zeile(d, 1)
+		Z.setze(p[1])
+		var mit: String = H._zeile(d, 1)
+		Z.setze(p[1], false)
+		_pruefe(ohne == p[2] and mit == p[3], "Welt 1, %s Stufe 1: %s / %s" % [p[0], ohne, mit])
+	var r6a: Dictionary = H._schritt("R6a")
+	var vor_rezept: String = H._zeile(r6a, 1)
+	Z.setze("W1_REZEPT_BEKANNT")
+	_pruefe(vor_rezept == "W1_HINT_PIX_0614" and H._zeile(r6a, 1) == "W1_HINT_PIX_0611",
+		"Welt 1, R6a Stufe 1: Zutaten erst nach dem Rezept (R5-W1-03)")
+	Z.setze("W1_REZEPT_BEKANNT", false)
+	# R5-P-16: Kleiderbügel schon in der Tasche, dann kein Schrank
+	Z.abschnitt = "prolog"
+	var p2: Dictionary = H._schritt("P2")
+	var ohne_buegel := [H._zeile(p2, 2), H._zeile(p2, 3)]
+	await S.geben("Drahtkleiderbuegel")
+	var mit_buegel := [H._zeile(p2, 2), H._zeile(p2, 3)]
+	await S.abgeben("Drahtkleiderbuegel")
+	_pruefe(ohne_buegel == ["P0_HINT_PIX_0220", "P0_HINT_PIX_0230"]
+		and mit_buegel == ["P0_HINT_PIX_0225", "P0_HINT_PIX_0235"], "Prolog P2: Stufe 2 und 3 kennen den Bügel in der Tasche %s %s" % [ohne_buegel, mit_buegel])
+	Z.abschnitt = "welt-1"
+	var w1 := load("res://skripte/welt_1.gd")
+	# GD-W1-06: Regeln in Kurzform und gefundene Passwort-Teile auf Seite 2
+	var nb := load("res://oberflaeche/notizbuch.gd")
+	Z.nahansichten.append("maerchen_satzung")
+	Z.setze("W1_PASSWORT_MO")
+	var seite_2: Array = nb.regeln()
+	_pruefe("·UI_NB_SATZUNG_1" in seite_2 and "UI_NB_PASSWORT" in seite_2 and "·UI_NB_PW_MO" in seite_2
+		and not "·UI_NB_PW_PUDDI" in seite_2, "Notizbuch Welt 1: Satzung und Passwort-Teil Mo %s" % [seite_2])
+	Z.nahansichten.erase("maerchen_satzung")
+	Z.setze("W1_PASSWORT_MO", false)
+	_pruefe(w1._hinweis_wegweiser() == "W1_HINT_PIX_0020", "Welt 1, nichts offen am Anfang: Wegweiser Taverne (R5-W1-02)")
+	Z.abschnitt = abschnitt_vorher
+	Z.abschnitt = abschnitt_vorher
 
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.
 	S.welt_beginnen("welt-4")
@@ -95,6 +159,13 @@ func _durchlauf() -> void:
 	var zeilen_w1: Array = H.naechste_zeilen(schritt_w1)
 	_pruefe(offen_w1 and schritt_w1 == "R10" and zeilen_w1 == ["W1_HINT_PIX_1010"],
 		"Welt 1, Weg R10b offen: es gelten die Zeilen von R10 (%s, %s)" % [schritt_w1, zeilen_w1])
+	# Nach Weg B ist R10 gelöst; Weg A darf nicht mehr offen sein, sonst bleibt die Pfote auf R10 (R5-W1-01)
+	Z.setze("W1_R10_B_GELOEST")
+	Z.notizbuch_ziel = ""
+	_pruefe(Z.geloest("R10") and Z.status("R10a") != "offen" and not ("R10a" in Z.offene_schritte()),
+		"Welt 1 nach Weg B: R10a nicht mehr offen (%s)" % [Z.offene_schritte()])
+	_pruefe(H.schritt_waehlen() not in ["R10", "R10a", "R10b"], "Welt 1 nach Weg B: Pfote nicht mehr auf R10 (%s)" % H.schritt_waehlen())
+	Z.setze("W1_R10_B_GELOEST", false)
 
 	# Finale, Schritt B: Stufe 2 und 3 gibt es in zwei Fassungen, mit und ohne Modell 08/15.
 	Z.abschnitt = "finale"

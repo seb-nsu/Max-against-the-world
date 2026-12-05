@@ -4,14 +4,18 @@ Bilder ohne Schrift (Sandgrube, Konter-Auswahl, Paraden-Plan) werden nur kopiert
 
 Aufruf:  python3 tools/nahansichten_welt2_schrift.py"""
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE  # noqa: E402  (Pfade außerhalb des Repos)
 from PIL import Image, ImageDraw, ImageFont
 
 # Quelle: die mit tools/pixelieren.py umgerechneten Gemini-Bilder (nah_*.png, 640×360) und die Hieroglyphen,
 # mit tools/figur.py gegenstaende aus dem 4×4-Bogen geschnitten (hiero48: längste Seite 46, hiero34: 32)
-S = r"E:/Game Engine/Grafiken/assets/welt-2/pixel/"
+import os
+S = os.environ.get("NAH_QUELLE", str(QUELLE / "welt-2" / "pixel")).rstrip("/") + "/"   # Kopie: prio1/quellen_031220/nahansichten_quellen/welt2
 ROOT = Path(__file__).resolve().parent.parent
 Z = str(ROOT / "game" / "grafik" / "nahansichten") + "/"
-TTF = str(ROOT / "game" / "schriften" / "pixelify-sans.ttf")
+TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 TINTE = (52, 36, 60)
 KERBE = (58, 34, 20)       # eingeritzte Schrift auf Holz
 KERBE_HELL = (196, 150, 96)
@@ -79,10 +83,13 @@ def ziffer(d, z, x, y, farbe):
                 d.point((int(x) + c, int(y) + ZIFFER_OBEN + r), fill=farbe)
 
 
+EIGENE_ZIFFERN = False   # nur für Pixelify Sans nötig; Nunito hat eindeutige Ziffern (R5-W1-06)
+
+
 def schreiben(d, xy, text, f, farbe):
     """Wie d.text, aber Ziffern aus ZIFFERN (nur bei Größe 12, sonst die Schrift selbst)."""
     x, y = xy
-    if f.size != 12 or not any(ch.isdigit() for ch in text):
+    if not EIGENE_ZIFFERN or f.size != 12 or not any(ch.isdigit() for ch in text):
         d.text((x, y), text, font=f, fill=farbe)
         return
     i = 0
@@ -167,11 +174,11 @@ def alle(sprache):
     d.fontmode = "1"
     felder = [(166, 140, 422, 176), (166, 186, 422, 220), (166, 230, 422, 265)]
     for (x0, y0, x1, y1), text in zip(felder, T["tafel"]):
-        f = font(12)
-        zeilen = [t.strip() for t in text.split("|")] if "|" in text else umbrechen(d, text, f, x1 - x0 - 12)
-        h = 14 * len(zeilen)
+        f = font(11)
+        zeilen = [t.strip() for t in text.split("|")] if "|" in text else umbrechen(d, text, f, x1 - x0 - 56)
+        h = 13 * len(zeilen)
         for i, z in enumerate(zeilen):
-            mittig(d, z, f, x0, x1, (y0 + y1 - h) / 2 + i * 14 - 1, KERBE, KERBE_HELL)
+            mittig(d, z, f, x0, x1, (y0 + y1 - h) / 2 + i * 13 - 1, KERBE, KERBE_HELL)
     oben_einritzen(d, T["tafel_oben"])
     im.save(Z + "faehrtafel" + ENDUNG)
 

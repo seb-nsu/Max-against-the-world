@@ -30,7 +30,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   },
   "talk": {
    "von": 16,

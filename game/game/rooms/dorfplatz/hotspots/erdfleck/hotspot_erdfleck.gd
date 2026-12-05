@@ -20,6 +20,10 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await Spiel.sagen("MAX", "W1_DORF_MAX_1110")
 			await Spiel.abgeben("Zauberbohne")
 			Zustand.setze("W1_BOHNE_GEPFLANZT")
+		"Eimer" when not Zustand.ist("W1_BOHNE_GEPFLANZT") and not Zustand.geloest("R8"):
+			# GD-W1-07: erst die Bohne, dann gießen
+			await Spiel.hingehen(self)
+			await Spiel.sagen("MAX", "W1_DORF_MAX_1105")
 		"Eimer" when Zustand.ist("W1_BOHNE_GEPFLANZT"):
 			await Spiel.hingehen(self)
 			if Zustand.wert("W1_EIMER", "leer") != "mit_wasser":
@@ -47,7 +51,14 @@ func _r8_setzen() -> void:
 	Zustand.setze_wert("W1_EIMER", "leer")
 	Zustand.loese("R8")
 	room._zustand_anwenden()  # Ausgang Bohnenranke erscheint
-	await _ranke_waechst()
+	# R5-AN-59: Max tritt zwei Schritte vom Rankenfuß zurück; die Ranke wächst, während der Erzähler
+	# davon spricht (nicht abwarten).
+	if not Spiel.testmodus and not E.cutscene_skipped and is_instance_valid(C.player):
+		var weg := 45.0 if C.player.global_position.x >= global_position.x else -45.0
+		await C.player.walk_to(C.player.global_position + Vector2(weg, 6))
+		if C.player.has_method("schauen_zu"):
+			C.player.schauen_zu(global_position.x)
+	_ranke_waechst()
 
 
 const RANKE_EFFEKT := "res://grafik/ambiente/effekt_bohnenranke.png"
@@ -62,10 +73,12 @@ func _ranke_waechst() -> void:
 	# Gemalte Bildfolge (W1-B10): aus dem Erdfleck wächst die Ranke, das letzte Bild ist die Ranke selbst
 	if ResourceLoader.exists(RANKE_EFFEKT):
 		var fuss := ranke.position + Vector2(ranke.texture.get_width() * ranke.scale.x / 2.0, 0)
-		ranke.visible = false
+		# Unsichtbar über die Deckkraft: Zustand.loese("R8") wendet den Raumzustand gleich danach noch
+		# einmal an und machte eine versteckte Ranke sofort wieder sichtbar (R5-AN-59).
+		ranke.modulate.a = 0.0
 		CQEffekte.wackeln(0.8, 1.6)
 		await CQEffekte.bildfolge(room, RANKE_EFFEKT, 10, fuss, 6.0, 0, 0.0)
-		ranke.visible = true
+		ranke.modulate.a = 1.0
 		return
 	var unten := ranke.position.y
 	var ziel_skala := ranke.scale

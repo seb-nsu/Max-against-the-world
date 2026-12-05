@@ -10,7 +10,7 @@ extends RefCounted
 
 const ZEILE := {
 	# Ankunft und Unterstadt
-	"W3_ANK_MAX_0020": ["MAX", "regen_wischen", "vor"],       # wischt sich Regen aus dem Gesicht
+	"W3_ANK_MAX_0020": ["MAX", "regen_wischen", "vor_frei"],  # wischt sich Regen aus dem Gesicht (nicht beim Sitzen in der Pfütze, W3-F21)
 	"W3_ANK_MAX_0100": ["MAX", "handy", "vor"],               # Handy raus, Handy wieder rein
 	"W3_STR_FRA_0220": ["FRA", "schimpfen", "mit"],           # sie meint den Schirm
 	# Nudelbude (Rätsel 2)
@@ -35,7 +35,7 @@ const ZEILE := {
 	"W3_APO_MOR_0440": ["MOR", "schulterzucken", "mit"],
 	"W3_APO_MAX_0570": ["MAX", "pastille", "vor"],            # sieht auf die rote Pastille
 	"W3_APO_MAX_0600": ["MAX", "schlucken", "vor"],
-	"W3_APO_MOR_0610": ["MOR", "fangen", "vor"],              # fängt Pixel auf
+	# W3_APO_MOR_0610 (fängt Pixel auf): in welt_3.gd mit kater_halten bei Pixel (R5-AN-64)
 	"W3_SOFA_PIX_0520": ["PIX", "ohrfeige", "vor"],           # Pixel springt ins Traumbild, erste Ohrfeige (W3-07)
 	"W3_SOFA_PIX_0540": ["PIX", "ohrfeige", "vor"],           # zweite Ohrfeige
 	# Tür und Schmidt (Rätsel 5)
@@ -50,7 +50,7 @@ const ZEILE := {
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	"W3_TURM_KLO_0070": ["KLO", "werfen", "vor"],             # Locher in Zeitlupe
-	"W3_TURM_NAR_0080": ["MAX", "zeitlupe", "vor"],           # Zeitlupen-Ausweichen
+	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
 	"W3_TURM_MAX_0090": ["MAX", "hexenschuss", "mit"],        # hält sich den Rücken
 	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],          # alle heben ein Bein mit Hausschuh
 	"W3_TURM_MAX_0380": ["MAX", "hochhalten", "mit"],         # hebt die Tasse
@@ -76,7 +76,9 @@ const ZEILE := {
 	"W3_PIEP_KAL_0040": ["KAL", "entsetzt", "mit"],           # starrt auf die Pfütze
 	"W3_PIEP_NAR_0050": ["PIE", "hochfahren", "vor"],
 	"W3_PIEP_PIE_0060": ["PIE", "piepen", "mit"],
+	"W3_PIEP_PIE_0100": ["PIE", "piepen", "statt_talk"],     # Piepsi hat keinen Mund: Piepen ist sein Reden (R5-AN-17)
 	"W3_PIEP_PIE_0170": ["PIE", "drucken", "vor"],
+	"W3_PIEP_PIE_0240": ["PIE", "piepen", "statt_talk"],
 	"W3_PIEP_KAL_0190": ["KAL", "tabelle", "vor"],            # sortiert dreimal um
 	"W3_PIEP_KAL_0210": ["KAL", "fluestern", "statt_talk"],
 	"W3_ENDE_KAL_0030": ["KAL", "jubel", "mit"],              # am Terminal, aufgeregt

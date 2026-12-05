@@ -68,7 +68,7 @@
    "skript_code": [
     "SIT"
    ],
-   "groesse": "640x360",
+   "groesse": "1280x360",
    "ausgaenge": [
     "gluecksrad",
     "savanne",
@@ -215,7 +215,7 @@
    "skript_code": [
     "WERB"
    ],
-   "groesse": "640x360",
+   "groesse": "1280x360",
    "ausgaenge": [
     "gluecksrad",
     "sitcom_kueche",
@@ -238,7 +238,7 @@
    "skript_code": [
     "EMPF"
    ],
-   "groesse": "640x360",
+   "groesse": "1280x360",
    "ausgaenge": [
     "kellerarchiv",
     "zappmanns_studio",
@@ -831,6 +831,13 @@
    "nahansicht": false
   }
  ],
+ "nahansichten": [
+  {
+   "id": "messingschild",
+   "name": "Messingschild",
+   "raum": "empfang"
+  }
+ ],
  "raetsel": [
   {
    "id": "R1",
@@ -1265,6 +1272,7 @@
  "weitere_schalter": [
   "W4_ANKUNFT",
   "W4_WECHSEL_FREI",
+  "W4_FLIMMER_DA",
   "W4_BETRETEN",
   "W4_AGENT_GESPRAECHE",
   "W4_GERD_PUPPEN_GEFRAGT",
@@ -1275,9 +1283,15 @@
   "W4_ZEITSCHRIFT_BENUTZT",
   "W4_ZEITSCHRIFT_ANGESEHEN",
   "W4_ZEITSCHRIFT_GEFUNDEN",
+  "W4_APPLAUS_AUS",
+  "W4_QUOTE_ROT",
   "W4_ALLE_KANAELE",
   "W4_FOLGE_2015_GELESEN",
   "W4_MUTTER_FONDUE",
+  "W4_BESUCH_BEKANNT",
+  "W4_AUSSAGE_VERDAECHTIGE",
+  "W4_AUSSAGE_HYAENE",
+  "W4_AUSSAGE_GEIER",
   "W4_KOMMISSAR_FOLGT",
   "W4_KOMMISSAR_KOMMT",
   "W4_KOMMISSAR_IN_SITCOM",
@@ -1288,6 +1302,7 @@
   "W4_ZOMBIES_START",
   "W4_NACHRICHTEN",
   "W4_LAKEN_GEWORFEN",
+  "W4_KAESEMANN_ABGELEGT",
   "W4_KAESE",
   "W4_BANANE",
   "W4_ANSEHEN_KAESE_FABRIK",

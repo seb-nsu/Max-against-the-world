@@ -17,7 +17,14 @@ const SEITEN := ["UI_NOTIZBUCH_ZIELE", "UI_NOTIZBUCH_REGELN", "UI_NOTIZBUCH_EINK
 
 var seite := 0
 var _inhalt: VBoxContainer
+var _rolle: ScrollContainer
 var _titel: Label
+var _zurueck: Button
+var _weiter: Button
+
+## Breite der Schreibfläche; lange Einträge brechen um, statt über den Seitenrand zu laufen, und die
+## Fläche rollt, statt über die Knöpfe zu wachsen (Review 21.11., R5-W2-48)
+const BREITE := 470.0
 
 
 func _ready() -> void:
@@ -41,14 +48,18 @@ func _ready() -> void:
 	_titel.position = Vector2(24, 14)
 	_titel.add_theme_color_override("font_color", TINTE)
 	wurzel.add_child(_titel)
+	_rolle = ScrollContainer.new()
+	_rolle.position = Vector2(24, 48)
+	_rolle.size = Vector2(BREITE + 12, 200)
+	_rolle.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wurzel.add_child(_rolle)
 	_inhalt = VBoxContainer.new()
-	_inhalt.position = Vector2(24, 48)
-	_inhalt.size = Vector2(470, 200)
-	wurzel.add_child(_inhalt)
-	var zurueck := _knopf(wurzel, "UI_SEITE_ZURUECK", Vector2(16, 256))
-	zurueck.pressed.connect(func(): blaettern(-1))
-	var weiter := _knopf(wurzel, "UI_SEITE_WEITER", Vector2(380, 256))
-	weiter.pressed.connect(func(): blaettern(1))
+	_inhalt.custom_minimum_size.x = BREITE
+	_rolle.add_child(_inhalt)
+	_zurueck = _knopf(wurzel, "UI_SEITE_ZURUECK", Vector2(16, 256))
+	_zurueck.pressed.connect(func(): blaettern(-1))
+	_weiter = _knopf(wurzel, "UI_SEITE_WEITER", Vector2(380, 256))
+	_weiter.pressed.connect(func(): blaettern(1))
 	var zu := _knopf(wurzel, "UI_SCHLIESSEN", Vector2(200, 256))
 	zu.pressed.connect(schliessen)
 	zeigen()
@@ -71,6 +82,14 @@ static func ziele() -> Array:
 
 ## Seite 2: Regeln aus Nahansichten, die im aktuellen Abschnitt angesehen wurden (Satzung …).
 ## Der Prolog trägt nichts ein (Kalender und Zettel sind keine Regeln).
+## Regeln in Kurzform unter ihrer Überschrift (GD-W1-06, R5-W2-01, Sebastian 03.12.2026).
+## Einträge mit „·“ vorn sind eingerückte Unterzeilen.
+const REGEL_ZEILEN := {
+	maerchen_satzung = ["·UI_NB_SATZUNG_1", "·UI_NB_SATZUNG_2", "·UI_NB_SATZUNG_3"],
+	faehrtafel = ["·UI_NB_FAEHRE_1", "·UI_NB_FAEHRE_2", "·UI_NB_FAEHRE_3"],
+}
+
+
 static func regeln() -> Array:
 	var out := []
 	if Zustand.abschnitt == "prolog":
@@ -78,6 +97,7 @@ static func regeln() -> Array:
 	for n in Bauplan.plaene.get(Zustand.abschnitt, {}).get("nahansichten", []):
 		if n.id in Zustand.nahansichten:
 			out.append(n.name_key)
+			out.append_array(REGEL_ZEILEN.get(n.id, []))
 	# Zusätzliche Einträge der Welt (Welt 2: Aussagen der Diskus-Verdächtigen, Review 17.11.)
 	var zusatz: Variant = Spiel.regel_wert("notizbuch_zusatz")
 	if zusatz is Array:
@@ -99,7 +119,12 @@ static func einkaufsliste() -> Array:
 
 func zeigen() -> void:
 	_titel.text = tr(SEITEN[seite])
+	# erste und letzte Seite: kein Blättern ins Leere (R5-P-05b)
+	_zurueck.disabled = seite == 0
+	_weiter.disabled = seite == SEITEN.size() - 1
+	_rolle.scroll_vertical = 0
 	for k in _inhalt.get_children():
+		_inhalt.remove_child(k)
 		k.queue_free()
 	var eintraege := []
 	if seite == 0:
@@ -115,7 +140,7 @@ func zeigen() -> void:
 	elif seite == 1:
 		for key in regeln():
 			var l := Label.new()
-			l.text = "- " + tr(key)
+			l.text = ("    " + tr(key.trim_prefix("·"))) if key.begins_with("·") else "- " + tr(key)
 			eintraege.append(l)
 	else:
 		for key in einkaufsliste():
@@ -124,9 +149,16 @@ func zeigen() -> void:
 			eintraege.append(l)
 	if eintraege.is_empty():
 		var l := Label.new()
-		l.text = tr("UI_NOTIZBUCH_LEER")
+		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
+		l.text = tr(["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(seite, 0, 2)])
 		eintraege.append(l)
 	for e in eintraege:
+		if e is Label:
+			e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			e.custom_minimum_size.x = BREITE
+		elif e is Button:
+			e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			e.custom_minimum_size.x = BREITE
 		_tinte(e)
 		_inhalt.add_child(e)
 

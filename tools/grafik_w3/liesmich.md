@@ -1,7 +1,7 @@
 # Werkzeuge Welt-3-Grafik (Posen, Bewegungen, Katze)
 
 Stand 20. November 2026, Phase 1 (Unterstadt). Bilder und Arbeitsdateien liegen außerhalb des Repos unter
-`E:\Game Engine\Grafiken\assets\welt3\` (konzept, stand, posen, bewegungen, pruefung) und `E:\Game Engine\Grafiken\3d\welt3\`.
+`E:\Claude\Spiele-Basis\assets\max\quelle\welt3\` (konzept, stand, posen, bewegungen, pruefung) und `E:\Claude\Spiele-Basis\assets\max\quelle\3d\welt3\`.
 
 | Datei | Zweck |
 | --- | --- |
@@ -24,7 +24,7 @@ Phase 2: `quellen_phase2.txt` (welche Bögen mit welchen Schaltern von `bew_w3.p
 `bew_w3.py` kennt zusätzlich `--farbtausch VON:NACH:-N` (nur die untersten N Zeilen).
 
 `t2m_seite_rendern.py`: Blender im Hintergrund, rendert einen Meshy-Text-zu-Bewegung-Clip (FBX) als graue Seitenansicht; die Bilder dienen als Haltungsvorlage für gemalte Zwischenposen (`blender -b --python t2m_seite_rendern.py -- clip.fbx ziel schritt`).
-`t2m_bvh_strich.py`: Swift-Clips (BVH) als Strichmännchen in der Seitenansicht (Blender-Schritt und Zeichenschritt). `kapsel_folgen.py`: Kapsel-Bildfolgen für Aufstehen und Hinlegen samt Fußpunkt für die freie Max-Figur.
+`t2m_bvh_strich.py`: Swift-Clips (BVH), seit 4.12. auch Prime- und Bibliotheks-Clips (FBX, Linien von Gelenk zu Gelenk) als Strichmännchen in der Seitenansicht (Blender-Schritt und Zeichenschritt); dreht automatisch auf Blick nach rechts und hält das Becken in der Bildmitte. Ohne Blender-Programm geht der erste Schritt auch mit dem Python-Modul `bpy` (`python t2m_bvh_strich.py -- clip.fbx ziel.json 3`). `kapsel_folgen.py`: Kapsel-Bildfolgen für Aufstehen und Hinlegen samt Fußpunkt für die freie Max-Figur.
 `zustand_einsetzen.py`: Raumzustand nur an der geänderten Stelle einsetzen (8×8-Felder, eigene Paletten). `effekte_raum4.py`: Stadtstraße und Kern (Glastür, Radiowecker, Lichtband, Hitzeflimmern, Kabelpuls, Platzierung). `effekte_auto_takt.py`: rotes Auto in Seitenansicht für die Autos im Takt.
 
 Korrekturen 20.11. (Review W3-NS-03, W3-NS-04, W3-R05-02): `stand_korrektur.py` setzt aus Gemini-Varianten
@@ -67,3 +67,16 @@ bei Figuren mit Mund-Schleife (reden_ruhe) `talk` und nennt die Armgeste aus dem
 kürzt gehaltene Zielposen auf etwa 0,6 s (W3-18, Ausnahmen in `HALTEN_AUSNAHMEN`) und kennt abweichende Bilddauern
 (`MS`, Max hinkt mit 85 ms). Aufruf wie oben mit `welt3\korrektur_20-11\quelle` als Quelle (alle Figuren auf einmal).
 Prüfung „Grafikdatei ohne Fundstelle“: `tools/grafik_fundstellen.py` (in `alles_pruefen.py` und CI).
+
+## Schalter aus den Lessons (aus `docs/lessons-learned.md` Abschnitt 13 hierher verschoben, 03.12.)
+
+| Fall | Schalter |
+| --- | --- |
+| Welt-3-Figuren ohne Endesga-Zwang (dunkelgraue Hosen werden sonst grün) | `tools/figur.py … --palette keine` |
+| Entfärbung bei echtem Rosa und Lila abschalten | `magenta_frei.py … ohne` |
+| Posen wie das Stand-Sprite (Linienverstärkung 0,4) | `bew.py --linien 0.4 --dick 0` (mit `--dick=-1` zu dick) |
+| Gemini malt mehr Posen als bestellt | `--posen 6 --nehmen 1,3,4,6` |
+| Figuren mit kleinen bunten Details | `--farben 24` |
+| Max: rote Schuhe nach `--hist` zurücktauschen | `bew_w3.py --farbtausch 733e39:e43b44:-14,e8b796:ffffff:-14` (nur unterste 14 Zeilen) |
+| Pixel-Posen am Spiel-Sprite ausrichten, Augen auf Bernstein | `--ref-pose <Sitzpose>`, `--kragen e43b44:e43b44` |
+

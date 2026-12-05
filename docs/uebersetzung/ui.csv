@@ -45,6 +45,20 @@ UI_NOTIZBUCH_ZIELE,Ziele,Goals
 UI_NOTIZBUCH_REGELN,Regeln und Passwort-Teile,Rules and password pieces
 UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
 UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,Nothing is open right now.
+UI_NOTIZBUCH_LEER_REGELN,Noch keine Regeln notiert.,No rules noted yet.
+UI_NOTIZBUCH_LEER_EINKAUF,Thunfisch. Sonst noch nichts.,Tuna. Nothing else yet.
+UI_NB_SATZUNG_1,"§ 1: klein, mittel, groß über die Brücke","Clause 1: little, middle, big across the bridge"
+UI_NB_SATZUNG_2,§ 2: Jeder Bock sagt seinen Satz,Clause 2: each billy goat says its line
+UI_NB_SATZUNG_3,§ 3: Der Troll geht ins Wasser,Clause 3: the troll goes into the water
+UI_NB_FAEHRE_1,"Was wächst, gärt oder verwittert, reist mit der Zeit.","Whatever grows, ferments or weathers travels with time."
+UI_NB_FAEHRE_2,"Was du selbst pflückst, bleibt.",What you pick yourself stays as it is.
+UI_NB_FAEHRE_3,Der Rest ist der Zeit egal.,Time doesn't care about the rest.
+UI_NB_PASSWORT,Passwort-Teile,Password pieces
+UI_AUSGANG_ANSEHEN,Da geht's lang: {ziel}.,That way: {ziel}.
+UI_NB_PW_MO,Mo (Zeldina),Mo (Zeldina)
+UI_NB_PW_KNUDDEL,Mo-Knuddel (Zeugnis),Mo-Cuddles (school report)
+UI_NB_PW_PUDDI,Knuddel-Puddi (Goblin-Lied),Cuddles-Pudding (goblin song)
+UI_NB_PW_BAERCHEN,…-Bärchen (Kritzelei),…-Teddy (scribble)
 UI_EINKAUF_1,"Ein Ei, weich, zum Frühstück","One egg, soft-boiled, for breakfast"
 UI_EINKAUF_2,"Irgendwas aus Mehl, mit Kruste","Something made of flour, with a crust"
 UI_EINKAUF_3,Batterien für den elektrischen Dosenöffner bei Oma,Batteries for Grandma's electric tin opener
@@ -58,7 +72,7 @@ UI_GELADEN,Geladen,Loaded
 UI_KEIN_SPIELSTAND,Kein Spielstand vorhanden,No saved game
 UI_SPEICHERN_GLEICH,Wird nach der Szene gespeichert,Will save after the scene
 UI_LADEN_NACH_SZENE,Laden geht erst nach der Szene,You can load once the scene is over
-UI_RAUM_DORFPLATZ,Dorfplatz Unterbrösel,Lower Crumbly village square
+UI_RAUM_DORFPLATZ,Dorfplatz Unterbrösel,Lower Crumbly square
 UI_RAUM_TAVERNE,Taverne,Tavern
 UI_RAUM_SCHMIEDE,Schmiede,Smithy
 UI_RAUM_ZAUBERSTABLADEN,Zauberstab-Laden,Wand shop
@@ -81,7 +95,7 @@ UI_OBJ_GRIMMZAHN,Grimmzahn,Grimtooth
 UI_OBJ_GOBLIN_1,Goblin,Goblin
 UI_OBJ_GOBLIN_2,Goblin,Goblin
 UI_OBJ_MINKA,Minka,Minka
-UI_OBJ_HUHN,Huhn,Hen
+UI_OBJ_HUHN,Huhn,Chicken
 UI_OBJ_SCHMIEDE_ZIEGE,Schmiede-Ziege,Smithy goat
 UI_OBJ_XXL_ZIEGE,XXL-Ziege,XXL goat
 UI_OBJ_SCHWAN,Schwan,Swan
@@ -140,7 +154,7 @@ UI_OBJ_BESEN_IM_SCHRANK,Schrank,Cupboard
 UI_OBJ_WEG_ZUM_WASSERSCHLOSS,Weg zum Wasserschloss,Path to the moated castle
 UI_OBJ_SCHILD,Schild,Sign
 UI_OBJ_BRUECKE,Brücke,Bridge
-UI_OBJ_BACH,Bach,Brook
+UI_OBJ_BACH,Bach,Stream
 UI_OBJ_GRAMMOPHON,Grammophon,Gramophone
 UI_OBJ_NOTENBLAETTER,Notenblätter,Sheet music
 UI_OBJ_WILDBLUMEN,Wildblumen,Wildflowers
@@ -148,10 +162,10 @@ UI_OBJ_SCHILF,Schilf,Reeds
 UI_OBJ_RUDERBOOT,Ruderboot,Rowing boat
 UI_OBJ_SCHILD_AM_TOR,Schild,Sign
 UI_OBJ_UMZUGSKARTONS,Umzugskartons,Moving boxes
-UI_OBJ_TEPPICH,Teppich,Carpet
+UI_OBJ_TEPPICH,Teppich,Rug
 UI_OBJ_STOLLENEINGANG,Stolleneingang,Mine entrance
 UI_OBJ_RIESENPILZE,Riesenpilze,Giant mushrooms
-UI_OBJ_LEUCHTPILZE,Leuchtpilze,Glowing mushrooms
+UI_OBJ_LEUCHTPILZE,Leuchtpilze,Glow mushrooms
 UI_OBJ_NIESROSEN,Niesrosen,Sneezeroses
 UI_OBJ_KUERBISTURM_UND_GLASSCHUH,Kürbisturm,Pumpkin tower
 UI_OBJ_GLUEHWUERMCHEN,Glühwürmchen,Fireflies
@@ -162,7 +176,7 @@ UI_OBJ_ALTER_BAUM,Alter Baum,Old tree
 UI_OBJ_RUNE_TUER_OFFEN,Rune-Tür,Rune door
 UI_OBJ_RUNE_TUER,Rune-Tür,Rune door
 UI_OBJ_LOREN,Loren,Mine carts
-UI_OBJ_STREIKSCHILDER,Streikschilder,Strike signs
+UI_OBJ_STREIKSCHILDER,Streikschilder,Picket signs
 UI_OBJ_STREIKPOSTEN,Streikposten,Picket line
 UI_OBJ_KAFFEEMASCHINE,Kaffeemaschine,Coffee machine
 UI_OBJ_FACKELN,Fackeln,Torches
@@ -189,7 +203,7 @@ UI_OBJ_DEKO_KRAM,Kram,Junk
 UI_OBJ_DRACHENEI,Drachenei,Dragon egg
 UI_OBJ_DRACHENEI_NEST,Drachenei,Dragon egg
 UI_OBJ_FACKEL_BUENDEL,Fackel-Bündel,Bundle of torches
-UI_OBJ_FLASCHE,Fläschchen,Little bottle
+UI_OBJ_FLASCHE,Fläschchen,Vial
 UI_OBJ_FLASCHE_1,Flasche 1,Bottle 1
 UI_OBJ_FLASCHE_2,Flasche 2,Bottle 2
 UI_OBJ_FLASCHE_3,Flasche 3,Bottle 3
@@ -210,8 +224,8 @@ UI_OBJ_KREUZUNG_3,Kreuzung,Crossing
 UI_OBJ_KRITZELEI,Kritzelei,Scribble
 UI_OBJ_KRONLEUCHTER,Kronleuchter,Chandelier
 UI_OBJ_LERNTAGEBUCH,Lerntagebuch,Study diary
-UI_OBJ_LEUCHTPILZ,Leuchtpilz,Glowing mushroom
-UI_OBJ_LEUCHTTRANK,Leuchttrank,Glowing potion
+UI_OBJ_LEUCHTPILZ,Leuchtpilz,Glow mushroom
+UI_OBJ_LEUCHTTRANK,Leuchttrank,Glow potion
 UI_OBJ_LUFTSCHLOSS_KRITZELEI,Kritzelei,Scribble
 UI_OBJ_MAKLERIN,Maklerin,Estate agent
 UI_OBJ_MODERWORT,Moderwort,Mouldword
@@ -247,6 +261,44 @@ UI_ZIEL_W1_R11A,Das Passwort der Geheimtür,The secret door's password
 UI_ZIEL_W1_R11B,Die Besen loswerden,Get rid of the brooms
 UI_ZIEL_W1_R12,Smaugi das Ei abschwatzen,Talk Smaugi out of the egg
 UI_ZIEL_W1_R13,Lord Moderwort besiegen,Defeat Lord Mouldword
+UI_ZIEL_W2_R1,Über den Nil kommen,Get across the Nile
+UI_ZIEL_W2_R2A,Eine Audienz bei Ramses bekommen,Get an audience with Ramses
+UI_ZIEL_W2_R2B,Das Götter-Duell gegen den Hofkater gewinnen,Win the god duel against the court cat
+UI_ZIEL_W2_R3A,Die zwei Schalter im Startbüro austricksen,Outwit the two counters at the registration office
+UI_ZIEL_W2_R3B,Einen Startpass bekommen,Get a starting pass
+UI_ZIEL_W2_R4,Olivenöl besorgen,Get some olive oil
+UI_ZIEL_W2_R5,Archimedes bei der Krone helfen,Help Archimedes with the crown
+UI_ZIEL_W2_R12,Wettkampftag 1 überstehen,Get through competition day 1
+UI_ZIEL_W2_R6A,Die Sandale von der Säule holen,Get the sandal down from the column
+UI_ZIEL_W2_R6B,Frische Feigen für die Fächerwedler,Fresh figs for the fanners
+UI_ZIEL_W2_R7,Den Diskus-Dieb finden,Find the discus thief
+UI_ZIEL_W2_R8,Der Sphinx ein Rätsel liefern,Give the Sphinx a riddle
+UI_ZIEL_W2_R9,Konter gegen Cicero sammeln,Collect comebacks against Cicero
+UI_ZIEL_W2_R10A,Ein Grab für Archimedes besorgen,Get a tomb for Archimedes
+UI_ZIEL_W2_R10B,Den Grabstein alt genug machen,Make the gravestone old enough
+UI_ZIEL_W2_R13,Den Finaltag gewinnen,Win the final day
+UI_ZIEL_W2_R11A,Die Siegesparade ordnen,Arrange the victory parade
+UI_ZIEL_W2_R11B,Wein für Ramses auftreiben,Find wine for Ramses
+UI_ZIEL_W3_R1A,"Herausfinden, was ein Mensch hier täte",Find out what a human would do here
+UI_ZIEL_W3_R1B,Den Mensch-Test bestehen,Pass the human test
+UI_ZIEL_W3_R2,An der Nudelbude das Richtige bestellen,Order the right thing at the noodle stand
+UI_ZIEL_W3_R3A,Dem Automaten ein Symptom zeigen,Show the machine a symptom
+UI_ZIEL_W3_R3B,Eine Pastille wählen,Choose a lozenge
+UI_ZIEL_W3_R4,Das Sparschwein der Orakel-Oma bekommen,Get the Oracle Granny's piggy bank
+UI_ZIEL_W3_R5,Durch die verschlossene Tür kommen,Get through the locked door
+UI_ZIEL_W3_R6A,Das Original unter den Klonen finden,Find the original among the clones
+UI_ZIEL_W3_R6B,Die Klone loswerden,Get rid of the clones
+UI_ZIEL_W3_R7A,Einen Ausgang aus dem 50. Stock finden,Find a way out of the 50th floor
+UI_ZIEL_W3_R7B,Die Kabel umstecken (als Pixel),Replug the cables (as Pixel)
+UI_ZIEL_W3_R8,Dem Hausmeister bei seiner Suche helfen,Help the caretaker with his search
+UI_ZIEL_W3_R9A,Ins Labor kommen,Get into the lab
+UI_ZIEL_W3_R9B,Durch Kammer 1 kommen,Get through chamber 1
+UI_ZIEL_W3_R9C,Durch Kammer 2 kommen,Get through chamber 2
+UI_ZIEL_W3_R9D,Durch Kammer 3 kommen,Get through chamber 3
+UI_ZIEL_W3_R10,M.U.T.T.I. stoppen,Stop M.O.T.H.E.R.
+UI_ZIEL_W3_R11,An die Energiezelle kommen,Get hold of the energy cell
+UI_ZIEL_W3_R12,Herrn Vier die vierte Zutat bringen,Bring Mr Four the fourth ingredient
+UI_ZIEL_W3_R13,Kalles Morse-Tabelle wiederfinden,Find Kalle's Morse table again
 UI_PASSWORT_TEIL_MO,Mo,Mo
 UI_PASSWORT_TEIL_KNUDDEL,Knuddel,Cuddles
 UI_PASSWORT_TEIL_PUDDI,Puddi,Pudding
@@ -266,7 +318,7 @@ UI_TASCHE_PFLICHT,Pflichtfach,Always packed
 UI_TASCHE_WAHL,Zwei Wahlfächer,Two free pockets
 UI_TASCHE_AUSLAGE,Daneben liegt,Also here
 UI_TASCHE_FERTIG,Fertig gepackt,Done packing
-UI_TASCHE_HILFE,Auswählen packt ein oder aus. Ansehen: Pixel fragen.,Select packs or unpacks. Look at: ask Pixel.
+UI_TASCHE_HILFE,Auswählen packt ein oder aus. Ansehen: Pixel fragen.,Select to pack or unpack. Look to ask Pixel.
 UI_SPIELTITEL,Couch Quest,Couch Quest
 UI_SPIELUNTERTITEL,Max gegen die Welten,Max against the worlds
 UI_KANAL,Kanal,Channel
@@ -384,6 +436,24 @@ UI_TASTE_HOTSPOTS_ZEIGEN,Hotspots zeigen,Show hotspots
 UI_TASTE_PAUSE,Pausemenü,Pause menu
 UI_TASTE_SCHNELLSPEICHERN,Schnellspeichern,Quicksave
 UI_TASTE_SCHNELLLADEN,Schnellladen,Quickload
+UI_TASTENAME_SPACE,Leertaste,Space
+UI_TASTENAME_SHIFT,Umschalt,Shift
+UI_TASTENAME_ESCAPE,Esc,Escape
+UI_TASTENAME_ENTER,Eingabe,Enter
+UI_TASTENAME_BACKSPACE,Rücktaste,Backspace
+UI_TASTENAME_CTRL,Strg,Ctrl
+UI_TASTENAME_DELETE,Entf,Delete
+UI_TASTENAME_INSERT,Einfg,Insert
+UI_TASTENAME_HOME,Pos1,Home
+UI_TASTENAME_END,Ende,End
+UI_TASTENAME_PAGEUP,Bild auf,PageUp
+UI_TASTENAME_PAGEDOWN,Bild ab,PageDown
+UI_TASTENAME_UP,Pfeil hoch,Up
+UI_TASTENAME_DOWN,Pfeil runter,Down
+UI_TASTENAME_LEFT,Pfeil links,Left
+UI_TASTENAME_RIGHT,Pfeil rechts,Right
+UI_TASTENAME_CAPSLOCK,Feststell,CapsLock
+UI_BENUTZEN_MIT,{a} benutzen mit {b},Use {a} with {b}
 UI_RAUM_NIL_DELTA,Nil-Delta,Nile delta
 UI_RAUM_THRONSAAL_RAMSES,Thronsaal,Throne room
 UI_RAUM_PALASTKUECHE,Palastküche,Palace kitchen
@@ -424,7 +494,6 @@ UI_OBJ_SCHNEIDETISCH,Schneidetisch,Chopping table
 UI_OBJ_OELKRUEGE,Ölkrüge,Oil jars
 UI_OBJ_LEERE_AMPHOREN,Leere Amphoren,Empty amphorae
 UI_OBJ_KNOBLAUCH_UND_KRAEUTER,Knoblauch und Kräuter,Garlic and herbs
-UI_OBJ_TRAUBENSAFT_AMPHORE,Traubensaft-Amphore,Grape juice amphora
 UI_OBJ_DAMPF,Dampf,Steam
 UI_OBJ_SCHREIBPULT,Schreibpult,Writing desk
 UI_OBJ_ZERKNUELLTE_PAPYRI,Zerknüllte Papyri,Crumpled papyri
@@ -543,8 +612,8 @@ UI_OBJ_GOLDENER_SACK,Goldener Sack Pharaonenkorn,Golden sack of Pharaoh's grain
 UI_OBJ_HIEROGLYPHEN_GRAMMATIK,Hieroglyphen-Grammatik,Hieroglyph grammar
 UI_OPT_W2_BUER_HER_0650,Was hältst du von den Römern?,What do you think of the Romans?
 UI_OPT_W2_AGOR_GRI_0420,Wie haltet ihr Cicero aus?,How do you put up with Cicero?
-UI_OBJ_OPAS_PAPYRUS,Opas Papyrus,Grandpa's Papyrus
-UI_OBJ_HAUFEN,Zerbröselter Haufen,Crumbled Heap
+UI_OBJ_OPAS_PAPYRUS,Opas Papyrus,Grandpa's papyrus
+UI_OBJ_HAUFEN,Zerbröselter Haufen,Crumbled heap
 UI_W2_DOCH_NICHT,Doch nicht,Never mind
 UI_W2_KACHEL_MANN,Mann,Man
 UI_W2_KACHEL_KATZE,Katze,Cat
@@ -570,7 +639,7 @@ UI_W2_BAUSTEIN_KLEBT,„Es klebt unter jedem Tisch“,"""It sticks under every t
 UI_W2_BAUSTEIN_SONNE,„Man kann daraus eine Sonne machen“,"""You can make a sun out of it"""
 UI_W2_BAUSTEIN_SCHREIBT,„Es schreibt ohne Tintenfass“,"""It writes without an inkwell"""
 UI_W2_BAUSTEIN_KLICKT,"„Es klickt, wenn man nervös ist“","""It clicks when you're nervous"""
-UI_W2_BAUSTEIN_BLAU,„Es ist blau und hat trotzdem keine Laune“,"""It is blue and still not sad"""
+UI_W2_BAUSTEIN_BLAU,„Es ist blau und trotzdem nüchtern“,"""It is blue and never gets the blues"""
 UI_W2_ANKLAGEN,Du warst es!,It was you!
 UI_W2_NOCHMAL,Was hast du noch mal gesagt?,What did you say again?
 UI_W2_HEBEL_ZIEHEN,Abspringen!,Launch!
@@ -860,6 +929,7 @@ UI_OBJ_PANEL_SCHURKE_LACHT,Panel Schurke lacht,Panel: villain laughs
 UI_OBJ_PAPPE_PUBLIKUM,Pappe-Publikum,Cardboard audience
 UI_OBJ_PLASTIKPALME,Plastikpalme,Plastic palm
 UI_OBJ_PORTRAET,Porträt,Portrait
+UI_OBJ_MESSINGSCHILD,Messingschild,Brass plaque
 UI_OBJ_PRODUKTPODEST,Produktpodest,Product podium
 UI_OBJ_PROGRAMMZEITSCHRIFT,Programmzeitschrift,TV guide
 UI_OBJ_PUBLIKUM,Publikum,Audience
@@ -921,6 +991,9 @@ UI_W4_BALKEN_DUNKEL_HELL,Von dunkel nach hell sortieren,Sort from dark to light
 UI_W4_BALKEN_BUNT,Nach Farben sortieren,Sort by colour
 UI_W4_TANZ_TAKT,Im Takt,On the beat
 UI_W4_TANZ_GEGEN,Gegen den Takt,Off the beat
+UI_MS_BALKEN_TITEL,Testbild-Balken,Test Card Bars
+UI_MS_BALKEN_FERTIG,Fertig,Done
+UI_MS_BALKEN_HILFE,"Einen Balken auf einen anderen ziehen oder beide nacheinander anklicken, dann tauschen sie den Platz.","Drag one bar onto another, or click both in turn, and they swap places."
 UI_MS_TANZ_TITEL,Zombie-Tanz,Zombie Dance
 UI_MS_TANZ_HILFE,"Tritt zwischen zwei Schlägen auf: Klick, Leertaste oder A.","Step between two beats: click, space bar or A."
 UI_MS_TANZ_ZAEHLER,Durcheinander,Confusion
@@ -964,3 +1037,25 @@ UI_OBJ_ZEITUNG,Zeitung,Newspaper
 UI_OBJ_REGENSCHIRM,Regenschirm,Umbrella
 UI_OBJ_MAENTEL,Mäntel,Coats
 UI_OBJ_STECKDOSE,Steckdose,Socket
+UI_OPT_STEUERHILFE,Steuerungshilfe zu Spielbeginn,Controls help at the start
+UI_STEUERHILFE_TITEL,So wird gespielt,How to play
+UI_STEUERHILFE_LINKSKLICK,Linksklick,Left click
+UI_STEUERHILFE_RECHTSKLICK,Rechtsklick,Right click
+UI_STEUERHILFE_DOPPELKLICK,Doppelklick auf Ausgang,Double-click an exit
+UI_STEUERHILFE_GEGENSTAND,Gegenstand oben anklicken,Click an item at the top
+UI_STEUERHILFE_PFOTE,Pfote oben rechts,Paw at the top right
+UI_STEUERHILFE_PAD_STICK,Linker Stick,Left stick
+UI_STEUERHILFE_PAD_KREUZ,Steuerkreuz,D-pad
+UI_STEUERHILFE_BENUTZEN,"Gehen, benutzen, nehmen, reden","Walk, use, take, talk"
+UI_STEUERHILFE_ANSEHEN,Ansehen,Look at
+UI_STEUERHILFE_ANSEHEN_PAD,"Ansehen, Gegenstand zurücklegen","Look at, put an item back"
+UI_STEUERHILFE_AUSGANG,Sofort in den nächsten Raum,Go straight to the next room
+UI_STEUERHILFE_ZIEL,dann aufs Ziel klicken (Rechtsklick legt ihn zurück),then click the target (right click puts it back)
+UI_STEUERHILFE_HOTSPOTS,"Halten: alles zeigen, was man anklicken kann",Hold: show everything you can click
+UI_STEUERHILFE_HILFE,"Hilfe, wenn du nicht weiterkommst",Help when you are stuck
+UI_STEUERHILFE_PFOTE_PAD,Hilfe-Pfote,Help paw
+UI_STEUERHILFE_PAUSE,"Pausemenü, Szene überspringen","Pause menu, skip a scene"
+UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
+UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot
+UI_STEUERHILFE_NICHT_MEHR,Nicht mehr zeigen,Don't show again
+UI_STEUERHILFE_LOS,Los geht's,Let's go

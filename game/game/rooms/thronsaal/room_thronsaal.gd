@@ -43,6 +43,7 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 				Spiel.z("MAX", "W1_THRO_MAX_0240"),
 				Spiel.z("MOD", "W1_THRO_MOD_0250"),
 				Zustand.setze.bind("W1_MOD_GENIEST", true),
+				_stab_fliegt,
 				Spiel.z("ZEL", "W1_THRO_ZEL_0260"),
 				Spiel.z("MOD", "W1_THRO_MOD_0270"),
 			])
@@ -72,6 +73,42 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 	return false
 
 
+## R5-W1-36 (c): Beim Niesen fliegt der Stab im Bogen aus Moderworts Hand, Zeldina fängt ihn (W1-P02,
+## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
+## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
+const STAB := "res://grafik/props/w1_zauberstab.png"
+const STAB_IN_DER_HAND := Vector2(43, -188)   # Mitte des Stabs in Pose 1, vom Fußpunkt aus (Blattpixel)
+
+
+func _stab_fliegt() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or CQFigur.gesten_aus() or not has_character("Moderwort"):
+		return
+	var z = C.get_character("Zeldina") if has_character("Zeldina") else null
+	if not (z is CQFigur and z.hat_animation("stab_fangen")) or not ResourceLoader.exists(STAB):
+		return
+	var mod: Node2D = C.get_character("Moderwort")
+	z.schauen_zu(mod.position.x)
+	var links: bool = z.get_node("Sprite2D").flip_h
+	var hand: Vector2 = z.position + Vector2(STAB_IN_DER_HAND.x * (-1.0 if links else 1.0), STAB_IN_DER_HAND.y) * z.scale.y
+	var stab := Sprite2D.new()
+	stab.texture = load(STAB)
+	stab.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	stab.flip_h = links
+	stab.scale = z.scale
+	stab.z_index = 50
+	stab.position = mod.position + Vector2(0, -110) * mod.scale.y
+	add_child(stab)
+	z.geste("stab_fangen", false)
+	var a: Vector2 = stab.position
+	var oben: Vector2 = a.lerp(hand, 0.5) + Vector2(0, -60)
+	var tw := stab.create_tween()
+	tw.tween_method(func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t), 0.0, 1.0, 0.65)
+	tw.parallel().tween_property(stab, "rotation", TAU * 2.0 * (-1.0 if links else 1.0), 0.65)
+	await tw.finished
+	stab.queue_free()   # ab hier hält Zeldina ihn in der Geste
+	await get_tree().create_timer(1.2).timeout
+
+
 ## Der Fluch zischt zwischen Moderwort und Max und wird zu einer Scheibe Käse (W1-B22, gemalte
 ## Bildfolge), dann „Käse?“.
 func _fluch_wird_kaese(figur: Node2D) -> void:
@@ -86,7 +123,11 @@ func moderwort_reden() -> void:
 		await Spiel.ersatz()  # 0630 gehört seit G25 in den Abschluss
 		return
 	if not Zustand.ist("W1_MOD_KAESE"):
-		await Spiel.ersatz()
+		# R5-W1-31: je Phase eine Zeile statt der Ersatzzeile (erst der Stab, dann der Löffel)
+		if Zustand.ist("W1_MOD_GENIEST"):
+			await Spiel.sagen("MOD", "W1_THRO_MOD_0197")
+		else:
+			await Spiel.sagen("MAX", "W1_THRO_MAX_0195")
 		return
 	await Spiel.szene([
 		Spiel.z("MAX", "W1_THRO_MAX_0350"),
@@ -114,9 +155,11 @@ func _r13_setzen() -> void:
 func abschluss() -> void:
 	var ohne_pfote := int(Zustand.stufe3_zaehler.get("welt-1", 0)) == 0
 	await Spiel.szene([
+		_max_vor_moderwort,
 		Spiel.z("ZEL", "W1_THRO_ZEL_0510"),
 		Spiel.z("MOD", "W1_THRO_MOD_0520"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0530"),
+		_toadi_stuermt_herein,
 		Spiel.z("TOA", "W1_THRO_TOA_0540"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0550"),
 		Spiel.z("ZEL", "W1_THRO_ZEL_0620"),
@@ -129,6 +172,36 @@ func abschluss() -> void:
 	])
 	Spielstand.autospeichern()
 	await Spiel.zwischenspiel_beginnen(1)
+
+
+## R5-W1-36 (a): Max steht nicht Nase an Nase in Moderwort, sondern links vor ihm.
+const MAX_FINALE := Vector2(290, 300)
+## (b): Toadi stürmt durch den Eingang links herein (Skript: „stürmt herein, Keuchen“), statt aus dem
+## Off zu sprechen.
+const TOADI_VON := Vector2(-40, 300)
+const TOADI_HIER := Vector2(180, 306)
+
+
+func _max_vor_moderwort() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(C.Max):
+		return
+	if C.Max.position.distance_to(MAX_FINALE) > 6.0:
+		await C.Max.walk_to(MAX_FINALE)
+	if has_character("Moderwort"):
+		C.Max.schauen_zu(C.Moderwort.position.x)
+
+
+func _toadi_stuermt_herein() -> void:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return
+	Spiel.figur_hier("Toadi", true, TOADI_VON)
+	if not has_character("Toadi"):
+		return
+	var t := C.get_character("Toadi") as CQFigur
+	await t.laufen_zu(TOADI_HIER, 150.0)
+	t.schauen_zu(TOADI_HIER.x + 100.0)
+	if t.hat_animation("keuchen"):
+		await t.geste("keuchen")
 
 
 ## Geladener Stand nach Rätsel 13 (Autospeicher „Ende Welt“): weiter ins Zwischenspiel.

@@ -119,8 +119,10 @@ func _option_selected(opt: PopochiuDialogOption) -> void:
 	if weiter:
 		sichtbarkeit_anpassen()
 		# Sicherheitsnetz (Review 17.11., W2-29): Ist keine Option mehr sichtbar, zeigte Popochiu ein
-		# leeres Menü, aus dem man nicht mehr herauskam. Dann endet das Gespräch.
-		if options.any(func(o: PopochiuDialogOption) -> bool: return o.visible):
+		# leeres Menü, aus dem man nicht mehr herauskam. Dann endet das Gespräch. Ebenso, wenn nur
+		# schon gewählte Fragen („(bleibt)“) übrig sind und kein Abschied (Review 21.11., R5-W4-11).
+		if options.any(func(o: PopochiuDialogOption) -> bool:
+				return o.visible and (not o.used or _plan_option(o.id).get("beendet", false))):
 			_show_options()
 		else:
 			stop()
@@ -150,6 +152,11 @@ func _nach_option(id: String) -> bool:
 
 ## Antwortzeilen einer Option als [{sprecher, zeile}]. Sonderfälle hier überschreiben.
 func antworten(id: String) -> Array:
+	# Die Regeln des Abschnitts können eine Antwortvariante wählen (antworten_<figur>_<nummer>), etwa
+	# Kalles Antwort nach Rätsel 13 (Codex-Tiefenreview 05.12.).
+	var w = Spiel.regel_wert("antworten", self, id)
+	if w is Array:
+		return w
 	return _plan_option(id).get("antworten", [])
 
 

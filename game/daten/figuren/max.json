@@ -1,7 +1,7 @@
 {
  "bild": [
-  280,
-  193
+  378,
+  200
  ],
  "animationen": {
   "idle": {
@@ -30,25 +30,29 @@
    "von": 8,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   },
   "walk_alt": {
    "von": 16,
    "bilder": 8,
    "ms": 110,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 8
   },
   "treppe_walk": {
    "von": 24,
    "bilder": 17,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 34
   },
   "barfuss": {
    "von": 41,
    "bilder": 8,
    "ms": 73,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 104
   },
   "aufheben": {
    "von": 49,
@@ -87,32 +91,8 @@
     0
    ]
   },
-  "bohne": {
-   "von": 63,
-   "bilder": 11,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    2,
-    3,
-    4,
-    4,
-    5,
-    6,
-    7,
-    8,
-    8,
-    8,
-    9,
-    10,
-    10
-   ]
-  },
   "fallen": {
-   "von": 74,
+   "von": 63,
    "bilder": 8,
    "ms": 100,
    "schleife": false,
@@ -131,7 +111,7 @@
    ]
   },
   "gaehnen": {
-   "von": 82,
+   "von": 71,
    "bilder": 7,
    "ms": 130,
    "schleife": false,
@@ -150,54 +130,8 @@
     0
    ]
   },
-  "hinsetzen": {
-   "von": 89,
-   "bilder": 9,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    3,
-    4,
-    5,
-    5,
-    6,
-    6,
-    6,
-    7,
-    7,
-    8,
-    8,
-    8,
-    8
-   ]
-  },
-  "kochloeffel": {
-   "von": 98,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    2,
-    2,
-    3,
-    4,
-    5,
-    5,
-    6,
-    7,
-    7
-   ]
-  },
   "kopf_kratzen": {
-   "von": 106,
+   "von": 78,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -222,13 +156,13 @@
    ]
   },
   "melken": {
-   "von": 113,
+   "von": 85,
    "bilder": 8,
    "ms": 140,
    "schleife": true
   },
   "schulterzucken": {
-   "von": 121,
+   "von": 93,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -247,7 +181,7 @@
    ]
   },
   "vom_boden_aufstehen": {
-   "von": 126,
+   "von": 98,
    "bilder": 9,
    "ms": 130,
    "schleife": false,
@@ -267,7 +201,7 @@
    ]
   },
   "vom_sofa_aufstehen": {
-   "von": 135,
+   "von": 107,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -290,7 +224,7 @@
    ]
   },
   "wenden": {
-   "von": 144,
+   "von": 116,
    "bilder": 6,
    "ms": 110,
    "schleife": false,
@@ -306,7 +240,7 @@
    ]
   },
   "zeigen": {
-   "von": 150,
+   "von": 122,
    "bilder": 5,
    "ms": 100,
    "schleife": false,
@@ -330,48 +264,20 @@
     0
    ]
   },
-  "diskus": {
-   "von": 155,
-   "bilder": 11,
-   "ms": 100,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4,
-    5,
-    6,
-    7,
-    7,
-    7,
-    7,
-    8,
-    9,
-    10,
-    0,
-    0
-   ]
-  },
   "gehen_hinten": {
-   "von": 166,
+   "von": 127,
    "bilder": 8,
    "ms": 60,
    "schleife": true
   },
   "gehen_vorn": {
-   "von": 174,
+   "von": 135,
    "bilder": 8,
    "ms": 60,
    "schleife": true
   },
   "wackeln": {
-   "von": 182,
+   "von": 143,
    "bilder": 7,
    "ms": 100,
    "schleife": false,
@@ -400,7 +306,7 @@
    ]
   },
   "heisser_sand": {
-   "von": 189,
+   "von": 150,
    "bilder": 8,
    "ms": 90,
    "schleife": false,
@@ -431,40 +337,8 @@
     0
    ]
   },
-  "katapult": {
-   "von": 197,
-   "bilder": 14,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    11,
-    13,
-    10,
-    13,
-    11,
-    12,
-    11
-   ]
-  },
   "speer": {
-   "von": 211,
+   "von": 158,
    "bilder": 12,
    "ms": 100,
    "schleife": false,
@@ -493,7 +367,7 @@
    ]
   },
   "talk_hand": {
-   "von": 223,
+   "von": 170,
    "bilder": 6,
    "ms": 130,
    "schleife": true,
@@ -515,13 +389,13 @@
    ]
   },
   "talk": {
-   "von": 229,
+   "von": 176,
    "bilder": 4,
    "ms": 130,
    "schleife": true
   },
   "code_sicht": {
-   "von": 233,
+   "von": 180,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -540,7 +414,7 @@
    ]
   },
   "gedankentrick": {
-   "von": 235,
+   "von": 182,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -563,7 +437,7 @@
    ]
   },
   "handy": {
-   "von": 238,
+   "von": 185,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -587,7 +461,7 @@
    ]
   },
   "hexenschuss": {
-   "von": 241,
+   "von": 188,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -611,13 +485,14 @@
    ]
   },
   "hexenschuss_gehen": {
-   "von": 244,
+   "von": 191,
    "bilder": 8,
    "ms": 85,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "hochhalten": {
-   "von": 252,
+   "von": 199,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -640,7 +515,7 @@
    ]
   },
   "kapsel_aufstehen": {
-   "von": 255,
+   "von": 202,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -667,7 +542,7 @@
    ]
   },
   "kapsel_aussteigen": {
-   "von": 260,
+   "von": 207,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -682,7 +557,7 @@
    ]
   },
   "kapsel_einsteigen": {
-   "von": 262,
+   "von": 209,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -696,7 +571,7 @@
    ]
   },
   "kapsel_hinlegen": {
-   "von": 264,
+   "von": 211,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -722,50 +597,8 @@
     4
    ]
   },
-  "nudeln": {
-   "von": 269,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
-  },
-  "pastille": {
-   "von": 272,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
-  },
   "portalgeraet": {
-   "von": 274,
+   "von": 216,
    "bilder": 3,
    "ms": 110,
    "schleife": false,
@@ -793,7 +626,7 @@
    ]
   },
   "regen_wischen": {
-   "von": 277,
+   "von": 219,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -817,7 +650,7 @@
    ]
   },
   "ruecken_halten": {
-   "von": 280,
+   "von": 222,
    "bilder": 3,
    "ms": 130,
    "schleife": false,
@@ -844,7 +677,7 @@
    ]
   },
   "schlucken": {
-   "von": 283,
+   "von": 225,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -864,7 +697,7 @@
    ]
   },
   "stempel_ansehen": {
-   "von": 286,
+   "von": 228,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -888,7 +721,7 @@
    ]
   },
   "tasche": {
-   "von": 289,
+   "von": 231,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -911,7 +744,7 @@
    ]
   },
   "tippen": {
-   "von": 292,
+   "von": 234,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -949,7 +782,7 @@
    ]
   },
   "zeitlupe": {
-   "von": 295,
+   "von": 237,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -1003,7 +836,566 @@
     0,
     0
    ]
+  },
+  "fernbedienung_druecken": {
+   "von": 247,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "fernbedienung_schuetteln": {
+   "von": 249,
+   "bilder": 2,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "erstarren": {
+   "von": 251,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "suchlauf": {
+   "von": 253,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "lichtroehre_schwingen": {
+   "von": 255,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ]
+  },
+  "lichtroehre_heben": {
+   "von": 259,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "hinsetzen": {
+   "von": 261,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "katapult": {
+   "von": 270,
+   "bilder": 14,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    11,
+    13,
+    10,
+    13,
+    11,
+    12,
+    11
+   ]
+  },
+  "diskus": {
+   "von": 284,
+   "bilder": 13,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    10,
+    11,
+    12,
+    0,
+    0
+   ]
+  },
+  "hinknien_dose": {
+   "von": 297,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "hinknien_tasse": {
+   "von": 301,
+   "bilder": 4,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "teig_gesicht": {
+   "von": 305,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "goldene_fernbedienung": {
+   "von": 307,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "gezogen": {
+   "von": 309,
+   "bilder": 3,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "kaugummi": {
+   "von": 312,
+   "bilder": 4,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "landung": {
+   "von": 316,
+   "bilder": 2,
+   "ms": 200,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "aufrappeln": {
+   "von": 318,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "sneaker": {
+   "von": 321,
+   "bilder": 6,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    1,
+    1
+   ]
+  },
+  "pfuetze": {
+   "von": 327,
+   "bilder": 2,
+   "ms": 400,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "pfuetze_sprung": {
+   "von": 329,
+   "bilder": 2,
+   "ms": 400,
+   "schleife": true,
+   "folge": [
+    1
+   ]
+  },
+  "bohne": {
+   "von": 331,
+   "bilder": 13,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    10,
+    11,
+    12,
+    12
+   ]
+  },
+  "kochloeffel": {
+   "von": 344,
+   "bilder": 10,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9
+   ]
+  },
+  "pastille": {
+   "von": 354,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "kopf_schuetteln": {
+   "von": 357,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "haende_ansehen": {
+   "von": 360,
+   "bilder": 3,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "nudeln": {
+   "von": 363,
+   "bilder": 4,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
   }
  },
- "spalten": 58
+ "spalten": 43
 }

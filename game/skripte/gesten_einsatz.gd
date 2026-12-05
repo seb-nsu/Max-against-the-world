@@ -7,6 +7,7 @@ extends RefCounted
 ##   ZEILE   Zeilen-ID → [Kürzel der Figur, Bewegung, Art]. Spiel.sagen() ruft zeile() direkt neben
 ##           Klang.zeilen_klang() auf. Arten:
 ##             vor         Geste abwarten, dann die Sprechblase
+##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
 ##             mit         Geste und Sprechblase gleichzeitig
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
@@ -27,8 +28,18 @@ extends RefCounted
 ## Pixel über alle Welten. Im Testmodus und in übersprungenen Szenen spielt nichts davon
 ## (CQFigur.gesten_aus()).
 
-const WELTEN := [preload("res://skripte/gesten_welt_1.gd"), preload("res://skripte/gesten_welt_2.gd"),
-	preload("res://skripte/gesten_welt_3.gd")]
+## Gesten-Tabellen je Welt. Fehlt eine Datei (Welt 4 kommt aus einem eigenen Zweig), bleibt sie still.
+const WELTEN_PFADE := ["res://skripte/gesten_welt_1.gd", "res://skripte/gesten_welt_2.gd",
+	"res://skripte/gesten_welt_3.gd", "res://skripte/gesten_welt_4.gd", "res://skripte/gesten_finale.gd"]
+static var WELTEN: Array = _welten_laden()
+
+
+static func _welten_laden() -> Array:
+	var out := []
+	for p in WELTEN_PFADE:
+		if ResourceLoader.exists(p):
+			out.append(load(p))
+	return out
 ## Standardabstand der Warte-Gesten in Sekunden
 const ABSTAND := [15.0, 45.0]
 ## Frühestens so viele Sekunden nach dem letzten Satz im Raum
@@ -49,10 +60,15 @@ const ZEILE := {
 	"P0_DACH_OPA_1140": ["OPA", "panik", "statt_talk"],       # „Nicht am Knopf drehen“
 	"P0_DACH_OPA_0610": ["OPA", "kopf_kratzen", "vor"],       # „Ich hab ihn mir aufgeschrieben“
 	"P0_DACH_OPA_1364": ["OPA", "kopf_kratzen", "vor"],       # weicht aus
+	"P0_DACH_OPA_0155": ["OPA", "kopf_kratzen", "vor"],       # „Oder seit Dienstag“
+	"ZS1_DACH_OPA_0160": ["OPA", "erklaeren", "statt_talk"],  # „Nach Frequenz!“
+	"ZS1_DACH_OPA_0170": ["OPA", "erklaeren", "statt_talk"],  # 1962
 	# Prolog: Max
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],            # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],           # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],           # Drehknopf auf Kanal 3
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],      # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],     # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],       # fällt ihm erst jetzt ein
 	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],     # „Letzter … aber im Ziel“
@@ -85,7 +101,6 @@ const ZEILE := {
 	"W2_DUEL_PIX_0080": ["PIX", "fauchen", "vor"],
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Gebaut, aber bisher nie aufgerufen (Review 17.11., W1-06, W1-19)
-	"W1_SCHM_MAX_0440": ["MAX", "melken", "vor"],      # Krug auf Ziege: Max melkt
 	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],       # Haarspur auf die Kreuzung
 	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
 	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],
@@ -543,7 +558,10 @@ const REDE_MAX := {
 	"FI_WOHN_MAX_0380": ["MAX", "talk_hand", "statt_talk"],
 }
 
-const RUHE := {}
+const RUHE := {
+	# Zwischenspiel 3 nach der Ankunft: Pixel schläft auf dem Handtuch aus Welt 3 (W3-N-05, offene-punkte W3-10)
+	"pixel": [{geste = "handtuch_schlafen", raum = "dachboden", zwischenspiel = 3, schalter = "ZS3_ANKUNFT"}],
+}
 
 const WARTEN := {
 	# Max ist die Spielfigur: nur, wenn der Spieler eine Weile nichts tut (Zurufe kommen nach 45 s)
@@ -569,14 +587,17 @@ static func folge_da(c: CQFigur, g) -> bool:
 
 
 ## Eintrag der Tabelle ZEILE (auch aus den Welt-Tabellen), sonst leer.
+## Gezeichnete Gesten der Welten gehen vor Max' allgemeiner Redegeste: Vorher verdrängte REDE_MAX
+## fünf Weltgesten (heißer Sand, Zombie ins Grab, Fernbedienung schütteln, Fährmann-Münze, Laterne;
+## Codex-Tiefenreview 05.12.).
 static func zeilen_eintrag(id: String) -> Array:
 	if ZEILE.has(id):
 		return ZEILE[id]
-	if REDE_MAX.has(id):
-		return REDE_MAX[id]
 	for w in WELTEN:
 		if w.ZEILE.has(id):
 			return w.ZEILE[id]
+	if REDE_MAX.has(id):
+		return REDE_MAX[id]
 	return []
 
 
@@ -589,12 +610,21 @@ static func zeile(id: String) -> void:
 	var e := zeilen_eintrag(id)
 	if e.is_empty() or CQFigur.gesten_aus():
 		return
+	# Bewegt sich bei Max' Satz eine andere Figur (Fährmann prüft die Münze), redet Max trotzdem
+	# mit der Hand, wenn die Zeile dafür ausgewählt ist.
+	if String(e[0]) != "MAX" and REDE_MAX.has(id):
+		var m = Spiel.figur("MAX")
+		if m is CQFigur and m.is_inside_tree() and m.hat_animation(REDE_MAX[id][1]):
+			m.rede_geste(REDE_MAX[id][1])
 	var c = Spiel.figur(e[0])
 	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation(e[1]):
 		return
 	match e[2]:
 		"vor":
 			await c.geste(e[1])
+		"vor_frei":   # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
+			if not c.geste_gehalten:
+				await c.geste(e[1])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":
@@ -645,5 +675,7 @@ static func passt(e: Dictionary, raum: String) -> bool:
 	if e.has("vor") and Zustand.geloest(e.vor):
 		return false
 	if e.has("schalter") and not Zustand.ist(e.schalter):
+		return false
+	if e.has("zwischenspiel") and int(Zustand.wert("ZWISCHENSPIEL", 0)) != int(e.zwischenspiel):
 		return false
 	return true

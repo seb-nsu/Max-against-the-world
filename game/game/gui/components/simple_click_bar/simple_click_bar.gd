@@ -54,6 +54,10 @@ func _ready():
 func _input(event: InputEvent) -> void:
 	if not event is InputEventMouseMotion: return
 	if settings_btn.is_hovered(): return
+	# Couch Quest (Review 21.11., WF-10): Zeigerlage aus dem Ereignis statt vom Betriebssystem
+	# (get_global_mouse_position), damit Tests und Fernsteuerung die Leiste mit einem
+	# Bewegungsereignis aufklappen können, ohne den echten Mauszeiger zu bewegen.
+	var zeiger: Vector2 = (event as InputEventMouseMotion).position
 	
 	var rect := panel_container.get_rect()
 	rect.size += Vector2(0.0, input_zone_height)
@@ -63,7 +67,7 @@ func _input(event: InputEvent) -> void:
 			panel_container.get_rect().size * PopochiuUtils.e.scale
 		)
 	
-	if rect.has_point(get_global_mouse_position()):
+	if rect.has_point(zeiger):
 		_is_mouse_hover = true
 		
 		if PopochiuUtils.i.active:
@@ -85,9 +89,9 @@ func _input(event: InputEvent) -> void:
 			PopochiuUtils.cursor.hide_main_cursor()
 			PopochiuUtils.cursor.show_secondary_cursor()
 	
-	if _is_hidden and rect.has_point(get_global_mouse_position()):
+	if _is_hidden and rect.has_point(zeiger):
 		_open()
-	elif not _is_hidden and not rect.has_point(get_global_mouse_position()):
+	elif not _is_hidden and not rect.has_point(zeiger):
 		_close()
 
 

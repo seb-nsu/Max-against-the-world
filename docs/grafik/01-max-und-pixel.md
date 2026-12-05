@@ -34,7 +34,7 @@ Max ist ein schlaksiger Teenager in einem zu großen dunklen schieferblau-grauen
 
 **Referenz-Konzept Max** (Gemini, freigegeben am 6. November 2026, Datei `w0_concept_max.png`): schiefergrauer Hoodie im Konzept, im Spiel auf den dunkleren Grundton #3a4466 gebracht, Hände in der Tasche, leicht gebeugt. Für das Spiel die Seitenansicht spiegeln, damit er nach rechts schaut. Die aufrechte Fassung für das Finale entsteht aus derselben Vorlage. Das fertige Sprite wird in Aseprite Pixel für Pixel von Hand nachgezogen (Produktion, Absprachen). Vor den Animationen den Silhouetten-Test unten durchführen.
 
-![Konzeptblatt Max](../../concepts/w0_concept_max.png)
+![Konzeptblatt Max](konzepte/w0_concept_max.png)
 
 ## Pixel
 
@@ -67,7 +67,7 @@ Max ist ein schlaksiger Teenager in einem zu großen dunklen schieferblau-grauen
 
 **Referenz-Konzept Pixel** (Gemini, freigegeben am 6. November 2026, Datei `w0_concept_pixel.png`): helles silberweißes Fell, graue Streifen, Kerbe im linken Ohr. In der sitzenden Seitenansicht fehlt die Kerbe noch; sie wird nach dem Erzeugen in Aseprite von Hand gesetzt. Der leicht warme Fellton wird beim Anwenden der Palette kühler.
 
-![Konzeptblatt Pixel](../../concepts/w0_concept_pixel.png)
+![Konzeptblatt Pixel](konzepte/w0_concept_pixel.png)
 
 ## Zusammen
 

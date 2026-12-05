@@ -1,5 +1,5 @@
 """Gesten aus runde2/bewegungen in die Figuren-Sheets des Spiels packen.
-Kopie aus E:/Game Engine/Grafiken/3d/skripte (läuft lokal; Pfade zeigen auf die Asset-Ordner auf Sebastians Rechner).
+Kopie aus E:/Claude/Spiele-Basis/assets/max/quelle/3d/skripte (läuft lokal; Pfade zeigen auf die Asset-Ordner auf Sebastians Rechner).
 
 Je Figur bleiben alle bestehenden Animationen (sie sind im Sheet schon zueinander ausgerichtet: Fußpunkt unten
 in der Bildmitte). Jede Bewegung <id>_<name>.png/.json kommt als Animation <name> dazu:
@@ -12,11 +12,13 @@ in der Bildmitte). Jede Bewegung <id>_<name>.png/.json kommt als Animation <name
 Aufruf: py gesten_einbau.py [figur …]   (ohne Angabe: alle)"""
 import json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pfade import QUELLE, DREI_D, SPIEL as PFAD_SPIEL  # noqa: E402  (Pfade außerhalb des Repos)
 import numpy as np
 from PIL import Image
 
-BEW = Path("E:/Game Engine/Grafiken/assets/runde2/bewegungen")
-SPIEL = Path("E:/Claude/cq-einbau/game")
+BEW = QUELLE / "runde2" / "bewegungen"
+SPIEL = PFAD_SPIEL
 UMLEITUNG = {"archimedes_heureka": ("archimedes_handtuch", "heureka_posen"), "hermes_joggen": ("hermes", "joggen_posen")}
 TALK = {"reden", "reden_kelle"}
 IDLE_ERSATZ = {"sobek": "treiben"}   # Figur: Bewegung, die das alte Stand-Bild ersetzt (altes heißt idle_alt)
@@ -146,4 +148,4 @@ for fig in (sys.argv[1:] or sorted(gruppen)):
         json.dumps(daten_neu, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(fig, nr, "Bilder je", NW, "x", NH, "Sheet", bild.shape[1], "x", bild.shape[0],
           "ZU GROSS" if max(bild.shape[:2]) > 16384 else "")
-Path("E:/Game Engine/Grafiken/3d/gesten_einbau_bericht.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8")
+(DREI_D / "gesten_einbau_bericht.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8")

@@ -1,12 +1,13 @@
 # Aufbau der Dokumente: wer besitzt welche Information
 
-Stand 9. November 2026. Ab heute ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/pruefen.py`).
+Stand 9. November 2026. Ab heute ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
 
 Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, aber nur so, wie der Besitzer sie festlegt; bei einem Widerspruch gilt der Besitzer, und der Fehler wird in der anderen Datei korrigiert.
 
 | Information | Besitzer | Andere Dateien |
 | --- | --- | --- |
 | Geschichte, Ton, Figurencharakter, Welt-Idee, Running Gags, Finale-Ablauf als Erzählung, Rechtscheck der Namen | `01-konzept.md` | verweisen nur |
+| Fundstellen der Anspielungen im Skript, Zugänglichkeit, Prüfbedarf je Stelle | `anspielungsregister.md` | Konzept verweist darauf; Entscheidungen zu Namen bleiben im Konzept |
 | Räume, Wege und Ausgänge, Raumgröße | `welten/<welt>.yaml` | Rätsel beschreibt, Grafik zeichnet, Skript nutzt den Raum-Code |
 | Gegenstände: Name, Fundort, Zustände, Herkunft, Verwendung, Mitnahme in andere Welten | `welten/<welt>.yaml` | Rätsel erklärt, Grafik zeichnet jeden Zustand, Skript kommentiert |
 | Figuren: Name, Sprecherkürzel, Raum, Größe in Pixeln | `welten/<welt>.yaml` | Grafik beschreibt das Aussehen, Skript nutzt das Kürzel, Audio die Stimme |
@@ -20,6 +21,8 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Gewählte Stimmen, Sprechanweisungen je Zeile, Stand der Aufnahmen | `audio/stimmen.yaml`, `audio/betonung/*.csv`, `audio/vertont.csv` | `tools/vertonung.py` liest und schreibt sie |
 | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata | `05-spielsysteme.md` | – |
 | Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt | `03-produktion.md` | – |
+| Entwicklerwerkzeuge (gdtoolkit, GdUnit4, Aseprite Wizard, MCP am PC): was wo läuft, Einrichtung | `entwicklerwerkzeuge.md` | Einrichtung über `tools/einrichten.sh` und `tools/einrichten.ps1` |
+| KI-Protokoll (jede Erzeugung mit Prompt, Kosten, Freigabe) und Kostenfreigaben | `ki_protokoll.csv` im Asset-Ordner (`COUCHQUEST_ASSETS`), geschrieben über `tools/ki_protokoll.py`; Freigaben im Wortlaut in `ki-freigaben.csv` | Regeln und Spalten in `03-produktion.md` |
 | Entscheidungen mit Begründung (Kurzfassung) | `entscheidungen.md` | – |
 | Was noch offen ist | `offene-punkte.md` | – |
 | Ablauf eines Playtests, Beobachtungsbogen je Tester | `test/beobachtungsbogen.md` | Zielwerte aus `03-produktion.md`; Telemetrie-Format in `game/skripte/telemetrie.gd`, Auswertung `tools/telemetrie_auswertung.py` |

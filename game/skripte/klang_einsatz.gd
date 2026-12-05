@@ -50,6 +50,7 @@ const ZEILE := {
 	"W2_KRON_MAX_0090": "badewanne",
 	"W2_TAG1_NAR_0080": "stadion_jubel",       # Ziellinie
 	"W2_FINA_NAR_0160": "diskus",
+	"W2_FINA_NAR_0165": "diskus",
 	"W2_FINA_NAR_0170": "diskus",
 	"W2_FINA_NAR_0180": "diskus",
 	"W2_RING_NAR_0190": "schnarchen",          # Ciceros Rede im Zeitraffer

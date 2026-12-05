@@ -22,3 +22,85 @@ func _ready() -> void:
 	panel_container.add_theme_stylebox_override(&"panel", stil)
 	dialog_options_container.add_theme_constant_override(&"separation", 0)
 	super()
+
+
+## Wie im Original, aber (R5-P-09, R5-P-13, R5-W2-07):
+## - erst leeren und einen Frame warten, dann füllen; Höhe und Lage erst rechnen, wenn die Zeilen
+##   gelegt sind (statt nach festen 0,1 s: bei einem langsamen Frame lag das Menü über dem Bildrand)
+## - Feldhöhe = Zeilen + Ränder, erst über max_height wird gerollt (die letzte Zeile war halb weg)
+## - jedes Menü beginnt oben (Rollstand blieb vom vorigen Menü stehen)
+func _create_options(options := [], autoshow := false) -> void:
+	await remove_options()
+	if options.is_empty():
+		if not current_options.is_empty():
+			show_options()
+		return
+	current_options = options.duplicate(true)
+	for dialog_option: PopochiuDialogOption in options:
+		var dialog_menu_option := option_scene.instantiate()
+		dialog_menu_option.normal_color = normal_font_color
+		dialog_menu_option.normal_used_color = normal_used_font_color
+		dialog_menu_option.hover_color = hover_font_color
+		dialog_menu_option.hover_used_color = hover_used_font_color
+		dialog_menu_option.pressed_color = pressed_font_color
+		dialog_menu_option.pressed_used_color = pressed_used_font_color
+		dialog_options_container.add_child(dialog_menu_option)
+		dialog_menu_option.option = dialog_option
+		dialog_menu_option.pressed.connect(_on_option_clicked)
+		dialog_menu_option.visible = not dialog_option.disabled and dialog_option.visible
+	var rollen := dialog_options_container.get_parent() as ScrollContainer
+	if rollen:
+		rollen.scroll_vertical = 0
+	if autoshow:
+		show_options()
+	# zwei Frames: Container legen die Zeilen erst im nächsten Frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_hoehe_anpassen()
+	if rollen:
+		rollen.scroll_vertical = 0
+
+
+func _hoehe_anpassen() -> void:
+	var hoehe := 0.0
+	var zeilen := 0
+	for opt in dialog_options_container.get_children():
+		if opt.visible and not opt.is_queued_for_deletion():
+			hoehe += maxf(opt.size.y, opt.get_combined_minimum_size().y)
+			zeilen += 1
+	hoehe += dialog_options_container.get_theme_constant("separation") * maxi(zeilen - 1, 0)
+	var stil := panel_container.get_theme_stylebox(&"panel")
+	var rand := stil.get_margin(SIDE_TOP) + stil.get_margin(SIDE_BOTTOM) + 1.0 if stil else 0.0
+	panel_container.size.y = minf(hoehe + rand, float(max_height))
+	panel_container.position.y = PopochiuUtils.e.height - panel_container.size.y
+
+
+## Sicherheitsnetz (Review 21.11., R5-W4-11, wirkt auf alle Welten): Ein Rechtsklick, solange die
+## Auswahl offen ist, beendet das Gespräch, auch wenn es keine „Tschüss“-Option (mehr) gibt. Bei
+## einer Auswahl ohne Gespräch (Spiel.auswahl: Kacheln, Buchsen, Paraden …) bricht er sie ab, wie
+## „Doch nicht“ (Rückgabe -1). Kein neuer Text: das Gespräch endet ohne Abschiedszeile.
+var _inline := false
+
+
+func _create_inline_options(opts: Array) -> void:
+	_inline = true
+	super(opts)
+
+
+func _input(event: InputEvent) -> void:
+	if not visible or PopochiuUtils.get_click_button_index(event) != MOUSE_BUTTON_RIGHT:
+		return
+	get_viewport().set_input_as_handled()
+	var inline := _inline
+	_inline = false
+	PopochiuUtils.g.unblock()
+	hide()
+	if inline:
+		PopochiuUtils.d.option_selected.emit(null)
+	elif is_instance_valid(PopochiuUtils.d.current_dialog):
+		PopochiuUtils.d.current_dialog.stop()
+
+
+func _on_option_clicked(opt: PopochiuDialogOption) -> void:
+	_inline = false
+	super(opt)

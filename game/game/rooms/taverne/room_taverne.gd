@@ -23,7 +23,7 @@ func _zustand_anwenden() -> void:
 	Spiel.figur_hier("Humbert", not humbert_im_keller())
 	# Berta flieht vor Max' Lautenspiel auf den Dachbalken (TAV 1590) und bleibt dort
 	if Zustand.ist("W1_BERTA_WEG") and has_character("Huhn") and has_marker("HuhnBalken"):
-		C.Huhn.position = get_marker_position("HuhnBalken")
+		Spiel.hinstellen(C.Huhn, get_marker_position("HuhnBalken"))
 
 
 func humbert_im_keller() -> bool:
@@ -36,7 +36,7 @@ func _nach_uebergang() -> void:
 	if not _erster_besuch:
 		# Spielt Max, sitzt Pixel wieder auf seinem Balken (Zuruf 1630 „Pixel auf dem Balken“)
 		if C.player == C.Max and Zustand.ist("W1_WECHSEL_FREI") and has_character("Pixel"):
-			C.Pixel.position = get_marker_position("Balken")
+			Spiel.hinstellen(C.Pixel, get_marker_position("Balken"))
 		return
 	_erster_besuch = false
 	await Spiel.szene([
@@ -68,8 +68,7 @@ func _pixel_auf_den_balken() -> void:
 		await C.Pixel.springen_zu(oben, 12.0, 0.28)
 		C.Pixel.idle_animation = "idle"
 		C.Pixel._play_idle()
-	C.Pixel.position = oben
-	C.Pixel.sync_buffered_position()
+	Spiel.hinstellen(C.Pixel, oben)
 	Zustand.setze("W1_WECHSEL_FREI")
 
 
@@ -123,6 +122,9 @@ func _pixel_umgarnt_minka() -> void:
 	C.Minka.visible = false
 	await C.Pixel.geste("minka_umgarnen")
 	C.Minka.visible = true
+	# R5-AN-55: Danach sitzt Pixel neben Minka, nicht auf ihr, und schaut sie an
+	await C.Pixel.laufen_zu(Vector2(m.x - 46.0 * absf(C.Pixel.scale.x), m.y + 2.0), 50.0)
+	C.Pixel.schauen_zu(m.x)
 
 
 ## Minka steht auf und geht zur Tür hinaus (0980 „folgt Pixel nach draußen“), Review Fund 18.
@@ -142,9 +144,9 @@ func r1b_loesen() -> void:
 	await Spiel.sagen("HUM", "W1_TAV_HUM_0600")
 	# Humbert geht wirklich zur Kellertür hinter dem Tresen (Review Fund 18)
 	if has_character("Humbert"):
-		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 60.0)
-		await C.Humbert.geste("keller")   # W1-B05: geht durch die Kellertür, Bewegung im Bild
-		await C.Humbert.ausblenden_und_weg()
+		# 100 px/s passt zu seinem Schritt (AP-03, R5-AN-09; vorher 60, Beine doppelt so schnell wie der Weg)
+		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 100.0)
+		await C.Humbert.geste_und_weg("keller")   # W1-B05: geht durch die Kellertür; weg mit dem letzten Bild
 	Zustand.loese("R1b")
 	_zustand_anwenden()
 	if minka_da:
@@ -162,6 +164,7 @@ func _keiner_guckt() -> void:
 
 ## R1c: das Rätselspiel mit Gollo, Humbert kommt zurück (1120–1330). Aufgerufen von Gollo.
 func r1c_loesen(mit_frage := true) -> void:
+	await _max_rechts_von_gollo()
 	await Spiel.szene(([Spiel.z("MAX", "W1_TAV_MAX_1120")] if mit_frage else []) + [
 		Spiel.z("GOL", "W1_TAV_GOL_1130"),
 		Spiel.z("GOL", "W1_TAV_GOL_1140"),
@@ -179,6 +182,7 @@ func r1c_loesen(mit_frage := true) -> void:
 		Spiel.z("NAR", "W1_TAV_NAR_1240"),
 		Zustand.loese.bind("R1c"),
 		_zustand_anwenden,
+		_humbert_kommt_hoch,
 		Spiel.z("HUM", "W1_TAV_HUM_1250"),
 		Spiel.z("HUM", "W1_TAV_HUM_1260"),
 		Spiel.z("HUM", "W1_TAV_HUM_1270"),
@@ -199,16 +203,39 @@ func r1c_loesen(mit_frage := true) -> void:
 
 ## Gollo wirft den Ring im Bogen in den Fondue-Topf; dort zischt eine kleine Dampfwolke
 ## (Review Fund 18; vorher geschah an dieser Stelle nichts).
+## R5-AN-56 (b): Humbert kommt aus dem Keller, die Geste „keller“ rückwärts, statt einfach dazustehen.
+func _humbert_kommt_hoch() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Humbert") or CQFigur.gesten_aus():
+		return
+	var ap := C.Humbert.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.has_animation("keller"):
+		return
+	C.Humbert.geste_laeuft = true
+	ap.play_backwards("keller")
+	await ap.animation_finished
+	C.Humbert.geste_laeuft = false
+	C.Humbert._play_idle()
+
+
+## R5-AN-56: Für den Ringwurf steht Max rechts neben Gollo, nicht zwischen Kamera und Topf.
+func _max_rechts_von_gollo() -> void:
+	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo") or not is_instance_valid(C.player):
+		return
+	var ziel := C.Gollo.position + Vector2(90.0 * absf(C.Gollo.scale.x), 0.0)
+	var weg := get_navigation_path(C.player.position, ziel)
+	if weg.is_empty() or weg[-1].distance_to(ziel) > 4.0:
+		return
+	await C.player.walk_to(ziel)
+	if C.player.has_method("schauen_zu"):
+		C.player.schauen_zu(C.Gollo.position.x)
+
+
 func _ring_fliegt() -> void:
 	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo"):
 		return
-	var ring := Polygon2D.new()
-	var punkte := PackedVector2Array()
-	for k in 12:
-		var w := TAU * k / 12.0
-		punkte.append(Vector2(cos(w) * 3.0, sin(w) * 2.0))
-	ring.polygon = punkte
-	ring.color = Color("feae34")
+	var ring := Sprite2D.new()   # W1-G09: goldener Ring (tools/nacharbeit/kerze_ring.py)
+	ring.texture = load("res://grafik/props/w1_ring.png")
+	ring.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ring.z_index = 40
 	var start: Vector2 = C.Gollo.position + Vector2(0, -60)
 	var ziel := Vector2(225, 128)   # Fondue-Topf auf dem Tresen

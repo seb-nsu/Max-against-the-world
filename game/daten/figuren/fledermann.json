@@ -1,0 +1,27 @@
+{
+ "bild": [
+  114,
+  198
+ ],
+ "animationen": {
+  "idle": {
+   "von": 0,
+   "bilder": 4,
+   "ms": 368,
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "talk": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 126,
+   "schleife": true
+  }
+ },
+ "quelle": "tools/grafik_w4/reden_ruhe.py (fledermann) aus dem Stand von tools/grafik_w4/figuren_stand.py"
+}

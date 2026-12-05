@@ -79,13 +79,28 @@ func save_game(slot := 1, description := "") -> bool:
 		raum = PopochiuUtils.r.current.script_name if PopochiuUtils.r.current else "",
 		popochiu = daten_sammeln(description),
 	}
-	var f := FileAccess.open(platz_pfad(slot), FileAccess.WRITE)
-	if not f:
+	if not datei_schreiben(platz_pfad(slot), JSON.stringify(datei, "\t")):
 		PopochiuUtils.print_error("Spielstand %s nicht schreibbar" % platz_pfad(slot))
 		return false
-	f.store_string(JSON.stringify(datei, "\t"))
-	f.close()
 	_telemetrie("gespeichert", slot)
+	return true
+
+
+## Sicher schreiben (Codex-Review 05.12.): erst in eine Nachbardatei, Ergebnis prüfen, dann den
+## alten Stand ersetzen. Bricht das Schreiben ab, bleibt der bisherige Spielstand erhalten.
+static func datei_schreiben(pfad: String, text: String) -> bool:
+	var neu := pfad + ".neu"
+	var f := FileAccess.open(neu, FileAccess.WRITE)
+	if not f:
+		return false
+	var ok := f.store_string(text)
+	f.close()
+	if not ok or f.get_error() != OK or FileAccess.get_file_as_string(neu) != text:
+		DirAccess.remove_absolute(neu)
+		return false
+	if DirAccess.rename_absolute(neu, pfad) != OK:
+		DirAccess.remove_absolute(neu)
+		return false
 	return true
 
 
@@ -131,8 +146,15 @@ func datei_lesen(slot: int) -> Dictionary:
 	if not FileAccess.file_exists(platz_pfad(slot)):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(platz_pfad(slot)))
-	if not d is Dictionary or not d.has("popochiu"):
+	if not d is Dictionary or not d.get("popochiu") is Dictionary:
 		PopochiuUtils.print_error("Spielstand %s ist beschädigt" % platz_pfad(slot))
+		return {}
+	# Spielstand aus einer neueren Spielversion: nicht anwenden, sonst gehen Daten verloren
+	if int(d.get("version", 0)) > VERSION:
+		PopochiuUtils.print_error(
+			"Spielstand %s stammt aus einer neueren Spielversion (%d > %d)"
+			% [platz_pfad(slot), int(d.get("version", 0)), VERSION]
+		)
 		return {}
 	return umwandeln(d)
 
@@ -235,6 +257,16 @@ func daten_sammeln(description := "") -> Dictionary:
 func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 	loaded_data = aus_json(loaded_data)
 	var player_data = loaded_data.get("player", {})
+	# R5-W1-39: Ein angefangener Zuruf aus dem alten Stand (auch aus einer anderen Welt) endet hier,
+	# seine zweite Hälfte kommt nach dem Laden nicht mehr.
+	# Über den Baum statt über den Autoload-Namen: Diese Klasse wird auch von Testskripten geladen,
+	# bevor die Autoloads stehen (sonst „Identifier not found: Spiel“).
+	var spiel := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Spiel")
+	if spiel:
+		spiel.zurufe_zuruecksetzen()
+	# Zweites Laden in einer Sitzung: Inventare erst leeren, sonst kommen die Gegenstände des
+	# neuen Stands zu denen des alten dazu (R5-W1-43).
+	_inventare_leeren(loaded_data.get("character_inventories", {}))
 	PopochiuUtils.i.is_restoring = true
 	var character_inventories = loaded_data.get("character_inventories", {})
 	if character_inventories is Dictionary and not character_inventories.is_empty():
@@ -246,9 +278,10 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 			_restore_inventory_entry(_ganzzahlig(entry))
 	PopochiuUtils.i.is_restoring = false
 
-	for type in ["rooms", "characters", "inventory_items", "dialogs"]:
+	for type in ["rooms", "characters", "inventory_items"]:
 		if loaded_data.has(type):
 			_load_state(type, loaded_data)
+	_gespraeche_laden(loaded_data.get("dialogs", {}))
 
 	if loaded_data.has("globals"):
 		for prop in loaded_data.globals:
@@ -258,6 +291,57 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 		if loaded_data.globals.has("custom_data") and PopochiuUtils.globals.has_method("on_load"):
 			PopochiuUtils.globals.on_load(loaded_data.globals.custom_data)
 	return loaded_data
+
+
+func _inventare_leeren(gespeichert: Variant) -> void:
+	var namen := {}
+	if PopochiuUtils.c.player:
+		namen[String(PopochiuUtils.c.player.script_name)] = true
+	if gespeichert is Dictionary:
+		for n in gespeichert:
+			namen[String(n)] = true
+	for n in ["Max", "Pixel"]:
+		namen[n] = true
+	for n in namen:
+		var figur: PopochiuCharacter = PopochiuUtils.c.get_character(n)
+		if is_instance_valid(figur):
+			PopochiuUtils.i.clean_inventory_bg(figur)
+
+
+## Gespräche laden (R5-W1-34, R5-W2-06):
+## - Alle Gespräche erst auf Anfang: Ein Gespräch, das im geladenen Stand noch nicht vorkommt, behält
+##   sonst die in dieser Sitzung gewählten Optionen (Rätseloptionen fehlen dann).
+## - _has_done_init nicht übernehmen und die Optionen aufbauen, bevor ihr Zustand geladen wird:
+##   Popochiu speichert _has_done_init mit; im frischen Prozess hatte das Gespräch dann keine Optionen.
+func _gespraeche_laden(gespeichert: Dictionary) -> void:
+	var neu := PopochiuDialogOption.new()
+	for path in PopochiuResources.get_section("dialogs"):
+		var gespraech := load(path) as PopochiuDialog
+		if gespraech == null:
+			continue
+		gespraech.build_options()
+		for opt in gespraech.options:
+			for prop in ["visible", "disabled", "used", "used_times"]:
+				if prop in opt and prop in neu:
+					opt.set(prop, neu.get(prop))
+	for id in gespeichert:
+		var pfad := str(PopochiuResources.get_data_value("dialogs", id, ""))
+		if pfad.is_empty():
+			continue
+		var state := load(pfad) as PopochiuDialog
+		var daten: Dictionary = gespeichert[id]
+		for p in daten:
+			if p in ["custom_data", "options", "_has_done_init"]:
+				continue
+			if state.get(p) is Array and state.get(p).is_typed():
+				state.get(p).assign(daten[p])
+				continue
+			state.set(p, daten[p])
+		state.build_options()
+		PopochiuUtils.d.trees[id] = state
+		_load_dialog_options(state, daten.get("options", {}))
+		if daten.has("custom_data") and state.has_method("on_load"):
+			state.on_load(daten.custom_data)
 
 
 ## Vektoren überleben JSON nicht (Popochiu speichert z. B. die Polygone der Laufbereiche als

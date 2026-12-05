@@ -5,18 +5,20 @@ Auflösung 640×360 (seit 10. November 2026, vorher 480×270; Maße zentral in `
 Wechsel mit `python3 tools/aufloesung.py --umrechnen ALT NEU`), Pixelgrafik ohne Glättung, ganzzahlig
 skaliert. Text (Nunito) wird in voller Bildschirmauflösung gezeichnet (Stretch-Modus
 „canvas_items“ mit Pixel-Einrasten, `docs/05-spielsysteme.md`, Schrift). Bildschirmfotos aus dem
-laufenden Spiel: `tests/bildschirmfoto.gd`, `tests/bildschirmfoto_menues.gd` und `tests/bildschirmfoto_minispiele.gd` (Aufruf im Kopf der Datei, braucht xvfb-run). Stand (11. November 2026):
-Graubox. Prolog, Welt 1 bis 4, die drei Zwischenspiele mit Reisetasche und das Finale mit Abspann
-sind mit Platzhaltergrafik durchspielbar, die drei Minispiele (Hebel, Rede-Ringen, Zombie-Tanz)
-mit eigener Spielfläche. Grafik und Tondateien fehlen; der Ton ist verdrahtet und spielt bis dahin
-Platzhalter-Töne.
+laufenden Spiel: `tests/bildschirmfoto.gd`, `tests/bildschirmfoto_menues.gd` und `tests/bildschirmfoto_minispiele.gd` (Aufruf im Kopf der Datei, braucht xvfb-run). Stand (5. Dezember 2026): Prolog, Welt 1 bis 4, die drei Zwischenspiele mit Reisetasche und das
+Finale mit Abspann sind mit Pixelgrafik und Animationen durchspielbar (einzelne Platzhalter und Nacharbeiten offen,
+`docs/offene-punkte.md`), die drei Minispiele
+(Hebel, Rede-Ringen, Zombie-Tanz) mit eigener Spielfläche. Tondateien fehlen noch; der Ton ist
+verdrahtet und spielt bis dahin Platzhalter-Töne und Brabbelstimmen (`skripte/klang.gd`).
 
 ## Öffnen und spielen
 
 1. Godot 4.7.2 starten, „Importieren“, `game/project.godot` wählen.
 2. Beim ersten Öffnen importiert Godot alle Dateien. Meldungen über Autoloads, die nicht
    kompilieren, verschwinden nach dem ersten Import; dann einmal neu öffnen.
-3. F5 startet im Wohnzimmer.
+3. F5 startet im Hauptmenü, „Neues Spiel“ beginnt im Wohnzimmer. Beim Beenden meldet Godot
+   ein paar nicht freigegebene Objekte; das ist harmlos. Aseprite-Pfad für Popochiu und die
+   Prüfwerkzeuge (gdlint, GdUnit4): `docs/entwicklerwerkzeuge.md`.
 
 Steuerung: Linksklick benutzt, geht oder redet; Rechtsklick sieht an; Doppelklick auf einen
 Ausgang wechselt sofort den Raum. Gegenstände: anklicken, dann auf das Ziel klicken. Einen
@@ -24,7 +26,7 @@ ausgewählten Gegenstand noch einmal auf sich selbst klicken heißt „im Invent
 Zusatzreaktion, kein Rätsel hängt daran). Ganz links in der Inventarleiste liegt, sobald Pixel
 wach ist, das Pixel-Feld: wie ein Gegenstand auf ein Ziel ziehen, dann schnuppert oder redet
 Pixel dort. Klick aufs Pixel-Porträt oder Tab wechselt die Figur (ab der Taverne in Welt 1).
-Shift zeigt die Hotspots, F5 und F9 sind Schnellspeichern und -laden, N öffnet im Debug-Build
+Shift zeigt die Hotspots, F6 und F9 sind Schnellspeichern und -laden, N öffnet im Debug-Build
 das Notizbuch. Mit Gamepad oder Steam Deck: Stick bewegt den Zeiger, Steuerkreuz springt zum
 nächsten Hotspot, A benutzt, B sieht an, X zeigt die Hotspots, Y ist die Hilfe-Pfote, LB wechselt
 die Figur, RB springt ins Inventar, Start öffnet das Pausemenü (`skripte/controller.gd`).
@@ -130,7 +132,7 @@ Autoloads in `skripte/`:
 | `Zustand` | Schalter (Namen wie in den Welt-Tabellen) und Werte; leitet den Rätselstatus gesperrt, offen oder gelöst ab; wird mitgespeichert |
 | `Spiel` | Sprechen über Zeilen-IDs, Zwischensequenzen, Figurenwechsel, Nahansicht, Notizbuch, Zurufe, Ende des Prologs |
 | `Hinweise` | Hilfe-Pfote: Schrittwahl, Stufen, Wartezeiten 30 und 60 Sekunden, Wartezeile |
-| `Spielstand` | Autospeicher bei jedem Raumwechsel (3 Plätze), F5/F9, 12 manuelle Plätze, wartet mit dem Speichern bis eine Szene vorbei ist |
+| `Spielstand` | Autospeicher bei jedem Raumwechsel (3 Plätze), F6/F9, 12 manuelle Plätze, wartet mit dem Speichern bis eine Szene vorbei ist |
 | `Telemetrie` | anonymes Spielprotokoll, nur im Testbuild und nur mit Zustimmung (siehe Testbuild und Telemetrie) |
 | `Einstellungen` | Optionen in `user://settings.cfg`: Lautstärken je Bus, Fenster, VSync, Bildrate, Sprache, Texttempo, Tastenbelegung, Barrierefreiheit; gelten sofort |
 | `Klang` | Audio-Gerüst: Musik und Atmosphäre je Raum (Welt-Tabelle, Felder `musik`, `atmo`, `tupfer`), Jingles, Geräusche, Stimmen über IDs aus `audio/`; fehlende Dateien bleiben still oder spielen einen Platzhalter (`docs/04-audio.md`, Im Spiel). Wo welches Geräusch spielt, steht in `skripte/klang_einsatz.gd`: Tabellen je Skriptzeile, Objekt, Gegenstand, Laut einer Figur und Schritt je Raum |

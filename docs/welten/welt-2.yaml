@@ -21,6 +21,7 @@ weitere_schalter:
   - W2_DUELL_OPFER           # Opfergabe gezählt (Thunfischdose)
   - W2_DUELL_GEFOLGE         # Gefolge gezählt (Sobek)
   - W2_DUELL_WUNDER          # Wunder gezählt (Kaugummi-Sonne oder Brennspiegel)
+  - W2_FINALTAG             # Finaltag läuft (Ramses, Fächerwedler, Cicero, Archimedes im Stadion)
   - W2_AUDIENZ               # Audienz bei Ramses gespielt (2a und 2b gelöst)
   - W2_HERMES_IM_BUERO       # Hermes steht im Startbüro (nach dem ersten Beamten-Gespräch)
   - W2_RUNDSCHREIBEN         # Wert: mit Kugelschreiber, mit Tinte oder gefunden (3a)
@@ -36,12 +37,15 @@ weitere_schalter:
   - W2_HEBEL_FEHLER          # Wert: Fehlversuche am Hebel (großzügige Wertung ab 2)
   - W2_WINKEL                # Wert: Winkelstufe des Wurfhebels (0 flach, 1 mittel, 2 steil)
   - W2_DISKUS_ERSATZ         # Rätsel 7 mit Ersatz gelöst (DISK 0340)
-  - W2_DISKUS_FALSCH_ANGEKLAGT  # Max hat einen Falschen beschuldigt; erst danach bietet Leonidas den Ersatz an (Review 17.11.)
+  - W2_DISKUS_FALSCH_ANGEKLAGT  # Max hat einen Falschen beschuldigt (nur Merker; den Ersatz bietet Leonidas seit 05.12. schon nach allen acht Aussagen an)
   - W2_BAUSTEINE             # Wert: gefundene Rätsel-Bausteine der Sphinx
   - W2_KONTER                # Wert: gesammelte Konter 1 bis 7
   - W2_CICERO_FORDERUNG      # Cicero hat das Grab verlangt (AGOR 0260)
   - W2_WUNDERDINGE_BEHALTEN  # Handy, Kaugummi und Kugelschreiber bis zur Parade behalten
   - W2_GESCHAFFT             # Welt 2 abgeschlossen (PARA 0360)
+  - W2_HAUFEN_BESTELLT       # Max hat beim Steinmetz „irgendwas“ bestellt (R5-W2-33)
+  - W2_FAHRT_OLYMPIA         # Ansage 112 Jahre bis Olympia gehört (FAHR 0040 oder 0045)
+  - W2_FAHRT_SYRAKUS         # Ansage 25 Jahre bis Syrakus gehört (FAHR 0050 oder 0045)
 
 raeume:
   - id: nil_delta

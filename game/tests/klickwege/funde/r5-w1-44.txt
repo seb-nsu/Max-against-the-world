@@ -1,0 +1,39 @@
+# Fund R5-W1-44 nachstellen (AP-24): Nach dem Laden eines älteren Stands in derselben Sitzung stand
+# Waldemar außerhalb der Brücke (Raum (700,168), Raum 640 px breit), R4c war dann nicht lösbar.
+# Weg: ganze Welt 1 in einem Prozess spielen (Waldemar läuft nach R7 aus dem Bild), dann den Stand
+# nach R3 laden und R4 von dort lösen.
+# Aufruf: python3 tools/klick_durchspiel.py funde/r5-w1-44 (braucht prolog_ende aus einem Prolog-Lauf)
+datei welt-1.txt
+stand holen l03_nach_R3
+warte
+erwarte R.current.raum_id() == "trollbruecke"
+erwarte C.get_character("Waldemar").position.x < R.current.width
+erwarte C.get_character("Waldemar").visible
+klick @pixel
+warte
+klick @schmiede_ziege
+warte
+klick @xxl_ziege
+warte
+klick @schild
+warte
+knopf X
+warte
+portraet pixel
+warte
+klick @schmiede_ziege
+warte
+klick @schmiede_ziege
+warte
+klick @xxl_ziege
+warte
+klick @xxl_ziege
+warte
+portraet max
+warte
+klick inv:eimer
+klick @waldemar
+warte
+warte
+erwarte Z.geloest("R4")
+stand sichern r5_w1_44_nach_R4

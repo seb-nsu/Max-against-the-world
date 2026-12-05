@@ -64,11 +64,23 @@
     },
     {
      "stufe": 2,
-     "zeile": "P0_HINT_PIX_0220"
+     "zeile": "P0_HINT_PIX_0225",
+     "bedingung": "nur HAT_DRAHTKLEIDERBUEGEL"
+    },
+    {
+     "stufe": 2,
+     "zeile": "P0_HINT_PIX_0220",
+     "bedingung": "ohne HAT_DRAHTKLEIDERBUEGEL"
     },
     {
      "stufe": 3,
-     "zeile": "P0_HINT_PIX_0230"
+     "zeile": "P0_HINT_PIX_0235",
+     "bedingung": "nur HAT_DRAHTKLEIDERBUEGEL"
+    },
+    {
+     "stufe": 3,
+     "zeile": "P0_HINT_PIX_0230",
+     "bedingung": "ohne HAT_DRAHTKLEIDERBUEGEL"
     }
    ]
   },

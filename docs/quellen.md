@@ -2,6 +2,8 @@
 
 Links, die uns weitergebracht haben, jeweils mit dem, was wir daraus übernommen haben. Damit gute Fundstücke nicht in einem Thread verloren gehen: Jeder neue Link, der eine Arbeitsweise ändert, kommt hier hinein (Link, Datum, Kernaussage, was wir daraus machen).
 
+Projektübergreifendes Wissen (gilt für alle Spiele, nicht nur Max) liegt auf dem Spiele-PC unter `E:\Claude\Spiele-Basis\werkzeuge\wissen\`. Hier stehen nur Quellen mit Bezug zu Max; was allgemein gilt, kommt dorthin.
+
 ## Animation und Pixel-Art
 
 ### Slynyrd: Pixelblog 8, Intro to Animation
@@ -16,18 +18,30 @@ Kernaussagen, die wir übernommen haben:
 
 Umgesetzt in: Teile-Rig-Läufe aller Menschen (PR #28), `docs/lessons-learned.md` Abschnitt 1.
 
+### Quaternius: Universal Animation Library 1 und 2 (gesichtet 2.12.2026, AP-03)
+https://quaternius.com/packs/universalanimationlibrary.html, https://quaternius.com/packs/universalanimationlibrary2.html (auch auf itch.io und im Godot-Asset-Store)
+
+- CC0, auch kommerziell. Teil 1 (März 2025) hat über 120 Bewegungen, Teil 2 (Januar 2026) über 130. Die freie Fassung „Standard“ enthält einen Teil davon, wie viele steht nicht auf der Seite. Formate FBX, GLB und Blend, ein „universelles“ Menschen-Rig, das laut Seite für Retargeting taugt.
+- Teil 1: Gehen und Joggen in 8 Richtungen, Sprint, Schieben, Kriechen, Sitzen, Emotes. Teil 2: Nahkampf, Parkour, Farmarbeit, Angeln, Zombie-Gang.
+- **Für uns:** zweite freie Winkelquelle für Menschen neben Meshy. Ein GLB-Clip geht wie ein Meshy-Clip durch `tools/lauf_rig/winkel_aus_clip.py`, kostet aber keine Credits. Kandidaten sind Schieben (Max schiebt), Sitzen, Kriechen, Farmarbeit (Melken in Welt 1) und Angeln. Noch nichts eingebaut. Vor dem ersten Einsatz die Knochennamen gegen `winkel_aus_clip.py` prüfen und im Viewer der Seite nachsehen, welche Clips in der freien Fassung stecken.
+
+### ozz-animation (geprüft 2.12.2026, AP-03)
+https://guillaumeblanc.github.io/ozz-animation/
+
+Nicht passend: eine 3D-Laufzeit für Skelett-Animation in C++, wir zeichnen 2D-Sprites. **Übernommen ist die Idee „Root Motion“:** Ein Gang weiß, wie weit er je Zyklus kommt. `tools/schritt.py` misst diese Schrittweite (`schritt_px`) in jedem Gang-Sheet, und `CQFigur` lässt die Beine so schnell laufen, wie die Figur sich bewegt.
+
 ## Werkzeuge und Dienste
 
 ### Meshy
 - MCP-Server: https://github.com/meshy-dev/meshy-mcp-server
 - Rigging und Bewegungsbibliothek: https://docs.meshy.ai/api/rigging.md
 
-Bild zu 3D, automatisches Rig für Zweibeiner, über 500 Bewegungen. Kosten bei uns: Modell mit Rig etwa 20 Credits, Bibliotheks-Clip 3, Bewegung nach Text 13, Bild mit Nano Banana 2.1 4 Credits. Keine Vierbeiner.
+Bild zu 3D, automatisches Rig für Zweibeiner, über 500 Bewegungen. Kosten bei uns: Modell mit Rig etwa 20 Credits, Bibliotheks-Clip 3, Bewegung nach Text 13, Bild mit Nano Banana 2.1 4 Credits. Vierbeiner: 127 Clips und Rig über `animation_type: quadruped` (R5-EXT-03), mit dem Gepard in Welt 4 ausprobiert. Bild zu Bild mit `nano-banana-2` (image-to-image) kostete am 04.12. 6 Credits je Bild; damit sind die Gangposen der XXL-Ziege entstanden.
 
 ### Blender-MCP
 https://github.com/ahujasid/blender-mcp (Paket heißt inzwischen `mcp-for-blender`)
 
-Damit steuert Claude Blender: Clips abspielen, Knochenwinkel auslesen, rendern. Blender muss auf dem PC laufen. Kann selbst Bild zu 3D über Hunyuan3D oder Hyper3D, aber ohne Rig und Bewegungen.
+Damit steuert Claude Blender: Clips abspielen, Knochenwinkel auslesen, rendern. Das MCP braucht Blender auf dem PC; Rohbau und Winkel gehen auch in der Cloud mit `pip install bpy` (Lessons, Abschnitt 14). Kann selbst Bild zu 3D über Hunyuan3D oder Hyper3D, aber ohne Rig und Bewegungen.
 
 ### Mixamo
 Inoffizielles MCP: https://glama.ai/mcp/servers/V1xel/mixamo-mcp
@@ -66,3 +80,40 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - **Endesga 32**: Standardpalette in `tools/figur.py --palette endesga` und Zusatzpalette in `tools/ambiente.py` für Farben, die ein Raum nicht hat.
 - **Popochiu 2.2.1** (Godot-Addon, Commit `7c5eb869`): Grundlage für Räume, Figuren, Dialoge; für den Web-Export an fünf Stellen gepatcht (PR #38, Kommentar „Couch Quest:“).
 - **Godot-Doku zum Web-Export ohne Threads**: Grundlage für `web.yml` (GitHub Pages ohne besondere Server-Header).
+
+### Nachgetragen aus dem Review vom 21. November 2026 (Kapitel 12, übernommen 03.12.)
+
+**Vierbeiner-Gänge**
+- Slynyrd, Pixelblog 25 „Motion Cycles“: https://slynyrd.com/blog/2020/1/23/pixelblog-25-motion-cycles. Vierbeiner-Gang in 8 Bildern, je Seite ein Beinpaar wie ein Zweibeiner, das Hinterbein folgt dem Vorderbein.
+- Cathy Feraday Miller, „Animating Four-Legged Beasts“: https://gamedeveloper.com/art/animating-four-legged-beasts. Fußfolge hinten links, vorn links, hinten rechts, vorn rechts. Grundlage für eine spätere Prüfung der Schrittfolge.
+- Powerhoof, Gang für „The Drifter“: https://www.powerhoof.com/?p=975. Becken, Brust und Schädel auf eigenen Ebenen; Zwischenbilder nur an den langsamen Stellen.
+- Slynyrd, Pixelblog 50 „Human Walk Cycle“: https://slynyrd.com/blog/2024/5/24/pixelblog-50-human-walk-cycle (gefunden, noch nicht gelesen).
+- Meshy: riggt inzwischen Vierbeiner (`animation_type: quadruped`, 127 Clips), siehe oben; in Welt 4 mit dem Gepard genutzt.
+
+**CC0-Vorlagen (nur als Vorlage, nicht eingebaut)**
+- Pet Cats Pack, LuizMelo (CC0): https://luizmelo.itch.io/pet-cat-pack. Strecken und Aufwachen.
+- Fire Smoke Animations, Reactorcore (CC0): https://opengameart.org/content/fire-smoke-animations. Erste Wahl für Feuer und Rauch, über `ambiente.py` auf die Raum-Palette bringen.
+- Cat sprites, Shepardskin (CC0): https://opengameart.org/content/cat-sprites. Schrittfolge und Rennen.
+
+**Mund und Lippen (für später, Entscheidung „Mund nach Lautstärke erst mit der Vertonung“)**
+- Rhubarb Lip Sync 1.14.0 (MIT): https://github.com/DanielSWolf/rhubarb-lip-sync. Mundformen A bis F und X aus Tonaufnahmen; `phonetic` für Deutsch.
+- Baked Lipsync (Godot-Addon, MIT): https://godotengine.org/asset-library/asset/3629. Backt Rhubarb-Daten in Ressourcen.
+- ElevenLabs „convert with timestamps“: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps.md. Zeitmarken je Buchstabe, daraus ließe sich die Mundstufe ableiten.
+
+**Musik**
+- ACE-Step 1.5 (MIT, Ausgaben kommerziell nutzbar): https://huggingface.co/ACE-Step/acestep-v15-base. Prompt-Regeln in `04-audio.md`.
+- Stable Audio 3 (Stability AI Community License, über 1 Mio. $ Jahresumsatz Enterprise): https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models. Alternative, nicht genutzt.
+- ElevenLabs Music Terms (09.10.2026): https://elevenlabs.io/eleven-music-model-specific-terms. Indie-Grenze, siehe `04-audio.md`.
+
+**Veröffentlichung**
+- Steam-Inhaltsumfrage: https://partner.steamgames.com/doc/gettingstarted/contentsurvey. Wortlaut der KI-Offenlegung („Pre-Generated“), vor der Steam-Seite neu lesen.
+
+**Entwicklerwerkzeuge** (04.12.2026, Einsatz in `entwicklerwerkzeuge.md`)
+- gdtoolkit 4.5.0 (MIT): https://github.com/Scony/godot-gdscript-toolkit. `gdlint` mit eigener `gdlintrc` und Grundlinie, `gdformat` nur als Bericht.
+- GdUnit4 6.2.3 (MIT): https://github.com/godot-gdunit-labs/gdUnit4. Einheitstests, Godot 4.5 bis 4.7; kopflos nur mit `--ignoreHeadlessMode`.
+- Aseprite Wizard 9.8.0 (MIT): https://github.com/viniciusgerevini/godot-aseprite-wizard. `.aseprite`-Import für Effekte und Objekte.
+- aseprite-mcp (MIT): https://github.com/diivi/aseprite-mcp und godot-ai (MIT, ab Godot 4.7): https://github.com/hi-godot/godot-ai. Nur am PC, noch nicht installiert.
+
+**Geprüft und verworfen**
+- Synfig Studio: bringt gegenüber dem eigenen Teile-Rig nichts und erzeugt Zwischenfarben außerhalb der Palette.
+- NVIDIA Audio2Face: für 3D-Gesichter, läuft nicht auf der Radeon im PC; für einen Mund von 2 bis 3 Pixeln reicht eine Lautstärke-Kurve.

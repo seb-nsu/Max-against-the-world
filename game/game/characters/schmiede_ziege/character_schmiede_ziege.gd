@@ -8,7 +8,7 @@ var state: Data = load("res://game/characters/schmiede_ziege/character_schmiede_
 
 
 ## Max benutzt die Ziege: wie „Kann ich die Ziege haben?“ beim Schmied (0270–0300), solange sie
-## noch in der Schmiede wohnt; sonst versteht Max nur Miau (WECH).
+## noch in der Schmiede wohnt; sonst kaut sie nur weiter (0102).
 func _on_click() -> void:
 	if not Zustand.ist("W1_ZIEGE_FOLGT") and room.has_character("Schmied"):
 		await Spiel.hingehen(self)
@@ -25,6 +25,9 @@ func _on_click() -> void:
 		])
 		Zustand.setze("W1_ZIEGE_FOLGT")
 		room._zustand_anwenden()
+		return
+	if C.player != self and not Spiel.ist_pixel():
+		await Spiel.sagen("MAX", "W1_WECH_MAX_0102")   # GD-W1-08: statt „Miau? Miau.“
 		return
 	await super()
 
@@ -51,8 +54,10 @@ func melken() -> void:
 		await Spiel.sagen("MAX", "W1_SCHM_MAX_0490")
 		return
 	var schritte := [
+		_melken_zeigen.bind(true),
 		Spiel.z("MAX", "W1_SCHM_MAX_0440"),
 		Spiel.z("ZIE", "W1_SCHM_ZIE_0450"),
+		_melken_zeigen.bind(false),
 		Zustand.setze.bind("W1_MELK_SCHWUR", true),
 		Spiel.z("MAX", "W1_SCHM_MAX_0460"),
 		Spiel.z("PIX", "W1_SCHM_PIX_0470"),
@@ -60,4 +65,22 @@ func melken() -> void:
 	if is_instance_valid(room) and room.has_character("Schmied"):
 		schritte.append(Spiel.z("SCH", "W1_SCHM_SCH_0480"))
 	await Spiel.szene(schritte)
+	_melken_zeigen(false)   # falls übersprungen
 	Zustand.setze("W1_MELK_SCHWUR")
+
+
+## R5-AN-76: Die Geste „melken“ enthält die Ziege. Die Raum-Ziege ist so lange unsichtbar (wie Minka
+## bei minka_umgarnen), und Max melkt über 0440 bis nach dem „MÄÄÄH“, statt nach einer Sekunde
+## aufzustehen.
+func _melken_zeigen(an: bool) -> void:
+	var m := C.player as CQFigur
+	if not an:
+		if is_instance_valid(m) and m.geste_laeuft:
+			m.geste_ende()
+		visible = true
+		return
+	if CQFigur.gesten_aus() or not is_instance_valid(m) or not m.hat_animation("melken"):
+		return
+	m.schauen_zu(position.x)
+	visible = false
+	m.geste_halten("melken", 120.0, false)

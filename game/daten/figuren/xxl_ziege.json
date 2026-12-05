@@ -20,16 +20,11 @@
    "von": 8,
    "bilder": 12,
    "ms": 110,
-   "schleife": true
-  },
-  "gehen": {
-   "von": 20,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 105
   },
   "kauen": {
-   "von": 28,
+   "von": 20,
    "bilder": 2,
    "ms": 220,
    "schleife": true,
@@ -43,6 +38,13 @@
     1,
     1
    ]
+  },
+  "gehen": {
+   "von": 22,
+   "bilder": 16,
+   "ms": 75,
+   "schleife": true,
+   "schritt_px": 32
   }
  }
 }

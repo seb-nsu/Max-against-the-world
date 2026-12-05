@@ -1,4 +1,4 @@
-export/
+/export/
 __pycache__/
 
 # Godot: Import-Cache und aus texte.csv erzeugte Übersetzungen (entstehen beim Import neu).
@@ -15,3 +15,10 @@ game/tests/_*
 
 # Arbeitsordner der Vertonung (Entwürfe, Versuche, Hörseite; tools/vertonung.py)
 arbeit/
+# GdUnit4-Berichte (tools/einheitstests.py)
+game/reports/
+
+# Exporte und Windows-Beifang (Vorlage Spiele-Basis/_vorlage)
+/exporte/
+Thumbs.db
+desktop.ini

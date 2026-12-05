@@ -1,0 +1,107 @@
+{
+ "stand": "stand.png",
+ "rumpf_bild": "rumpf.png",
+ "bein_bild": "bein.png",
+ "winkel": "../../clips/opa_gang.json",
+ "zyklus": [
+  17,
+  50
+ ],
+ "bilder": 8,
+ "huefte": [
+  68,
+  89
+ ],
+ "huefte_fern_dx": -5,
+ "ober": {
+  "zeilen": [
+   0,
+   20
+  ],
+  "spalten": [
+   0,
+   13
+  ],
+  "laenge": 27
+ },
+ "unter": {
+  "zeilen": [
+   25,
+   45
+  ],
+  "spalten": [
+   0,
+   12
+  ],
+  "laenge": 23
+ },
+ "schuh": {
+  "zeilen": [
+   137,
+   146
+  ],
+  "spalten": [
+   66,
+   92
+  ],
+  "gelenk": [
+   74,
+   140
+  ]
+ },
+ "rumpf_bis": 146,
+ "ausschlag": 0.75,
+ "fuss_faktor": 0.5,
+ "zentrieren": true,
+ "schwingen": {
+  "ab": 95,
+  "px": 2,
+  "je_zyklus": 2
+ },
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 55,
+ "bein_farben": [
+  [
+   90,
+   105,
+   136
+  ],
+  [
+   70,
+   83,
+   112
+  ]
+ ],
+ "schuh_farben": [
+  [
+   62,
+   39,
+   49
+  ],
+  [
+   24,
+   20,
+   37
+  ],
+  [
+   38,
+   43,
+   68
+  ],
+  [
+   90,
+   105,
+   136
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 11,
+ "dicke_unter": 10,
+ "dicke_saum": 10,
+ "alte_loecher_fuellen": true
+}

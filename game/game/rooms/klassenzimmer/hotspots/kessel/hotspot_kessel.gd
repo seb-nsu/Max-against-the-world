@@ -22,7 +22,11 @@ func zutaten_drin() -> bool:
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
 	var sn := item.script_name
-	if ZUTATEN.has(sn) and not (sn == "Krug" and item.call("zustand") != "mit_ziegenmilch"):
+	if sn == "Krug" and item.call("zustand") != "mit_ziegenmilch":
+		await Spiel.hingehen(self)
+		await Spiel.sagen("MAX", "W1_HOGG_MAX_0525")  # R5-W1-20: leer, kein falscher Erfolg
+		return
+	if ZUTATEN.has(sn):
 		await Spiel.hingehen(self)
 		await zutat(sn)
 		return
@@ -99,12 +103,14 @@ func bestanden() -> void:
 		_r6b_setzen,
 		Spiel.z("MAX", "W1_HOGG_MAX_0810"),
 		Spiel.z("ALW", "W1_HOGG_ALW_0820"),
+		_zeugnis_geben,   # R5-W1-22: erst nachdem Alwin sagt, dass er es holt
 		Spiel.nahansicht_zeigen.bind("zeugnis"),
 		Spiel.z("MAX", "W1_HOGG_MAX_0830"),
 		Spiel.z("PIX", "W1_HOGG_PIX_0840"),
 		Spiel.z("ALW", "W1_HOGG_ALW_0850"),
 	])
 	await _r6b_setzen()
+	await _zeugnis_geben()
 
 
 func _r6b_setzen() -> void:
@@ -112,6 +118,11 @@ func _r6b_setzen() -> void:
 		return
 	await flasche_zurueck()
 	await Spiel.geben("Leuchttrank")
-	await Spiel.geben("Zeugnis")
 	await Spiel.abgeben("Hinweiszettel")   # verbraucht, reist nicht mit (Review Fund 34)
 	Zustand.loese("R6b")
+
+
+## Nur aus bestanden(): einmal in der Szene, einmal danach, falls sie übersprungen wurde.
+func _zeugnis_geben() -> void:
+	if not I.is_item_in_inventory("Zeugnis", C.Max):
+		await Spiel.geben("Zeugnis")

@@ -114,6 +114,7 @@ func _spiel(g: GridContainer) -> void:
 	_wahl(g, "UI_OPT_TEXT_WEITER", "text_auto", [[false, "UI_OPT_PER_KLICK"], [true, "UI_OPT_AUTOMATISCH"]])
 	_schalter(g, "UI_OPT_UNTERTITEL", "untertitel")
 	_schalter(g, "UI_OPT_BRABBEL", "brabbel")
+	_schalter(g, "UI_OPT_STEUERHILFE", "steuerung_hinweis")
 
 
 func _steuerung(g: GridContainer) -> void:
@@ -210,7 +211,19 @@ func _wahl(g: GridContainer, text_key: String, schluessel: String, eintraege: Ar
 
 func _tasten_name(aktion: String) -> String:
 	var t := Einstellungen.taste(aktion)
-	return OS.get_keycode_string(t) if t != 0 else "–"
+	return tasten_text(OS.get_keycode_string(t)) if t != 0 else "–"
+
+
+## R5-P-06 (Sebastian, 03.12.2026): Tastennamen in der Sprache des Spiels („Leertaste“ statt „Space“).
+## Je Teil (auch „Shift+S“) ein Schlüssel UI_TASTENAME_<NAME> in ui.csv; ohne Eintrag bleibt der Name.
+static func tasten_text(name: String) -> String:
+	var teile := name.split("+")
+	for i in teile.size():
+		var schluessel := "UI_TASTENAME_" + teile[i].to_upper().replace(" ", "_")
+		var uebersetzt := String(TranslationServer.translate(schluessel))
+		if uebersetzt != schluessel:
+			teile[i] = uebersetzt
+	return "+".join(teile)
 
 
 func _belegen_starten(aktion: String) -> void:

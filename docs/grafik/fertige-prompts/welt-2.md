@@ -16,7 +16,7 @@ Opa steht ihre feste Beschreibung wortgleich in der Zeile CHARACTER LOCK; den Fi
 
 # Shotliste
 
-153 Shots, davon 7 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
+158 Shots, davon 7 sicher offen („–“: Stand nicht automatisch prüfbar). Kürzel:
 R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figurenbogen.
 
 | Shot | Bild | Stand |
@@ -119,6 +119,10 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W2-P59 | Beamter 2 | – |
 | W2-P60 | Fächerwedler | – |
 | W2-P61 | Ägypter aus dem Volk | – |
+| W2-P62 | Max Kaugummi | – |
+| W2-P63 | Pixel Kletterpartie | – |
+| W2-P64 | Max Landung | – |
+| W2-P65 | Max Sneaker | – |
 | W2-B01 | Sobek, an Land: Kriechen | – |
 | W2-B02 | Hofkater: Beleidigt weggehen | – |
 | W2-B03 | Schildkröte: Laufen | – |
@@ -156,6 +160,7 @@ R Raum, F Figur, P Posenbogen, B Bewegung, G Gegenstände, N Nahansicht, K Figur
 | W2-B35 | Hafen Syrakus: Ruderboot mit Fässern | – |
 | W2-B36 | Nil-Delta: Wasserträgerin | – |
 | W2-B37 | Leonidas: Losrennen | – |
+| W2-B38 | Kaugummiblase: Blase | – |
 | W2-G01 | Ägypten (3×4) | – |
 | W2-G02 | Olympia (3×3) | – |
 | W2-G03 | Feigen-Zustände (1×4, Baum doppelt so groß) | – |
@@ -413,6 +418,28 @@ STYLE: Illustrated travel map for a 2D point-and-click adventure game in the sty
 SCENE: Illustrated map of one river flowing from the upper left to the lower right. Upper left: yellow desert with a small upside-down pyramid, a sphinx and a wooden dock. Middle: green olive hills with an oval stadium, white columns and a wooden dock. Lower right: a walled seaside city with a harbor where the river meets the sea. A tiny crocodile pulling a raft on the river. The three docks as clearly separated clickable spots, no text, no labels.
 PALETTE: warm desert palette of sand, ochre and gold, turquoise river water, harsh midday sun. Color anchors, approximate: sand #e4a672, ochre #d77643, gold #feae34, turquoise water #2ce8f5, pale sand #ead4aa.
 NEGATIVE: no characters, people or animals in the walkable area, no text, letters, numbers or logos, no faces or robot features on objects, no loose objects that can be picked up, no objects that are not described, no fisheye view, no photorealism, no 3D render, no blur, no watermark
+```
+
+# Fassungen per Bild-zu-Bild
+
+Das genannte Bild in Gemini hochladen (das große Original, nicht die 640er Pixel-Fassung), den Block dazu schicken, danach mit `tools/pixelieren.py` umwandeln. Bei einem Fehler im selben Chat mit einem kurzen Satz nachbessern. Prüfen: Alles steht noch an derselben Stelle, sonst passen die Klickflächen nicht mehr.
+
+**Fährsteg Olympia, Malstil:** Original Fährsteg Olympia und Nil-Delta hochladen, Ergebnis als `w2_bg_faehrsteg_olympia_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, boat, path and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+**Hafen Syrakus, Malstil:** Original Hafen Syrakus und Nil-Delta hochladen, Ergebnis als `w2_bg_hafen_syrakus_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every object, building, ship, crate and figure spot in exactly the same place, size and shape, same time of day and same colors of every object. Do not add, remove, move or resize anything. No people, no animals, no text.
+```
+
+**Startbüro, Malstil:** Original Startbüro und Nil-Delta hochladen, Ergebnis als `w2_bg_startbuero_v02.png`
+
+```text
+Edit the first image. Repaint it in exactly the painting style of the second image: soft painterly shapes without dark outlines, colors and light defining the forms, gentle color gradients inside large areas, the same softness of edges and the same level of detail. Keep the first image's content exactly: same camera position, framing, perspective and crop, every piece of furniture, door, counter, bench and notice board in exactly the same place, size and shape, same light and same colors of every object; notices and scrolls stay blank. Do not add, remove, move or resize anything. No people, no animals, no text.
 ```
 
 # Figuren
@@ -1743,6 +1770,70 @@ CAMERA: static, strict side view as on the attached sheet, same scale and the sa
 NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
 ```
 
+## Max Kaugummi
+
+**Shot W2-P62**
+
+**Anhängen:** Max' Figurenblatt · **Posen:** 3 · **Wofür:** Kauen und Blase im Duell (AP-08, Rang 5)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: Max exactly as on the attached character sheet, unchanged.
+CHARACTER LOCK (word for word; where SUBJECT or POSES say otherwise, they win): Max, a lanky 16-year-old boy, the reference height for every other character, head about a quarter of his height, slight slouch with hanging shoulders. Messy dark brown hair (#733e39, shadow #3e2731, highlight #b86f50) with shaggy strands falling over his forehead and eyes. Fair skin (#e8b796, shadow #c28569), sleepy half-closed eyes, lopsided smirk, a few freckles. Oversized dark slate blue-grey hoodie (#3a4466, shadow #262b44, highlight #5a6988), hood down, sleeves partly over his hands, uneven drawstrings, a tiny retro TV print with a turquoise screen (#2ce8f5) on the chest. Dark blue jeans (#124e89) slightly too long and rolled up at the hem. Worn red sneakers (#e43b44, shadow #a22633) with white soles (#ffffff), one lace untied. Dark outline #262b44, never pure black.
+POSES (left to right): Three poses of the boy Max, feet planted: (1) chewing with one cheek bulging, bored look; (2) lips pursed, a small pink bubble in front of his mouth; (3) a big pink bubble in front of his face, eyes crossed looking at it.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
+```
+
+## Pixel Kletterpartie
+
+**Shot W2-P63**
+
+**Anhängen:** Pixels Figurenbogen · **Posen:** 4 · **Wofür:** Kletterpartie zur Sandale an der Adler-Säule (R5-W2-29, AP-11)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: the tomcat exactly as on the attached character sheet, unchanged.
+CHARACTER LOCK (word for word; where SUBJECT or POSES say otherwise, they win): The tomcat, a chubby round cat about a third of Max's height when sitting, short legs, light silver-grey fur (#c0cbdc, shadow #8b9bb4, highlight #ffffff) with three darker blue-grey stripes on his back (#5a6988), white chest and four white paws (#ffffff), a very fluffy tail, a clearly visible notch torn out of his left ear, smug half-closed amber eyes (#feae34), pink nose and inner ears (#f6757a), a red collar (#e43b44, shadow #a22633) with a small round silver speaker on the front and a clearly visible turquoise light (#2ce8f5). Not orange, no tabby markings on the face, plain unmarked forehead, no heavy eyelids. Dark outline #262b44, never pure black.
+POSES (left to right): Four poses of the tomcat climbing a smooth marble column that is drawn in every pose at the same place: (1) clinging to the column with all four claws, body vertical, looking up; (2) higher up, stretched, front paws reaching up; (3) on top of the column, a single leather sandal held in his mouth by the strap; (4) mid-jump down from the column, legs spread, sandal still in his mouth.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
+```
+
+## Max Landung
+
+**Shot W2-P64**
+
+**Anhängen:** Max' Figurenblatt · **Posen:** 2 · **Wofür:** Landung in Welt 2 (AP-08, Rang 2; Welt 3 hat „Max in der Pfütze“)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: Max exactly as on the attached character sheet, unchanged.
+CHARACTER LOCK (word for word; where SUBJECT or POSES say otherwise, they win): Max, a lanky 16-year-old boy, the reference height for every other character, head about a quarter of his height, slight slouch with hanging shoulders. Messy dark brown hair (#733e39, shadow #3e2731, highlight #b86f50) with shaggy strands falling over his forehead and eyes. Fair skin (#e8b796, shadow #c28569), sleepy half-closed eyes, lopsided smirk, a few freckles. Oversized dark slate blue-grey hoodie (#3a4466, shadow #262b44, highlight #5a6988), hood down, sleeves partly over his hands, uneven drawstrings, a tiny retro TV print with a turquoise screen (#2ce8f5) on the chest. Dark blue jeans (#124e89) slightly too long and rolled up at the hem. Worn red sneakers (#e43b44, shadow #a22633) with white soles (#ffffff), one lace untied. Dark outline #262b44, never pure black.
+POSES (left to right): Two poses of the boy Max: (1) sitting dazed on dusty ground, legs stretched out, the tomcat sitting on top of his head, Max looking up at it; (2) halfway up on one knee, one hand on the ground, the tomcat still clinging to his head.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
+```
+
+## Max Sneaker
+
+**Shot W2-P65**
+
+**Anhängen:** Max' Figurenblatt und Posenbogen W2-P64 · **Posen:** 3 · **Wofür:** Sand aus dem Sneaker schütteln bei W2_NIL_MAX_0010 (Codex-Tiefenreview 05.12.)
+
+```text
+STYLE: Pose sheet in exactly the same style, colors and proportions as the attached character sheet: same character, same head size, same hair and clothing colors, same line weight and flat cel shading, light from upper left. The poses side by side in one row, evenly spaced with clear empty space between them, all at the same scale on one flat baseline, each a frozen still pose, no motion blur, no ghosting, no speed lines, no duplicated limbs. Solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no text, no ground shadow, no frames or panels.
+SUBJECT: Max exactly as on the attached character sheet, unchanged.
+CHARACTER LOCK (word for word; where SUBJECT or POSES say otherwise, they win): Max, a lanky 16-year-old boy, the reference height for every other character, head about a quarter of his height, slight slouch with hanging shoulders. Messy dark brown hair (#733e39, shadow #3e2731, highlight #b86f50) with shaggy strands falling over his forehead and eyes. Fair skin (#e8b796, shadow #c28569), sleepy half-closed eyes, lopsided smirk, a few freckles. Oversized dark slate blue-grey hoodie (#3a4466, shadow #262b44, highlight #5a6988), hood down, sleeves partly over his hands, uneven drawstrings, a tiny retro TV print with a turquoise screen (#2ce8f5) on the chest. Dark blue jeans (#124e89) slightly too long and rolled up at the hem. Worn red sneakers (#e43b44, shadow #a22633) with white soles (#ffffff), one lace untied. Dark outline #262b44, never pure black.
+POSES (left to right): Three poses of the boy Max sitting on the ground exactly like the left pose of W2-P64, legs stretched forward, the tomcat still on top of his head: (1) leaning forward and pulling the red sneaker off his right foot with both hands, annoyed; (2) holding the sneaker upside down at chest height and shaking it, a small stream of sand pours out, the foot is in a sock; (3) the sneaker back on, brushing sand off his hands, the tomcat looks down at him.
+END POSE: the motion starts and ends in the neutral pose of the attached sheet; do not draw that pose again, but every pose must be able to return to it with the feet in the same place unless a pose says the feet move.
+CAMERA: static, strict side view as on the attached sheet, same scale and the same flat baseline in every pose, no zoom, no pan.
+NEGATIVE: no second character, no parts of the boy Max from the reference unless this is Max, no props that are not described, no environment, no floor, no ground shadow, no checkerboard, no frames, panels or cell borders, no text, labels or numbers, no motion blur, no ghosting, no duplicated or extra limbs, no change to face, proportions, clothing or colors, no photorealism, no 3D render, no watermark, no in-between blur, no speed lines, no smear frames, no sliding feet, no change of scale or baseline between poses, no camera movement, no zoom, no perspective change, no morphing, no extra poses beyond the ones listed
+```
+
 # Bewegungen
 
 Schlüsselposen für Animationen, die im Spiel noch fehlen. Das Blatt anhängen, das beim Block steht.
@@ -2447,6 +2538,22 @@ FIX: The attached sheet shows one walking cycle in 8 frames, but frames 5 to 8 a
 CHECK: compare frame 1 and frame 5: the darker leg must be in front in one and behind in the other. If they look the same, the frame is wrong.
 SPACING: the same 8 equal columns with clear magenta gaps as in the attached sheet, nothing overlaps the next frame.
 NEGATIVE: no new poses for frames 1 to 4, no change of style, size, colors or baseline, no pixel art, no checkerboard, no text
+```
+
+## Kaugummiblase: Blase
+
+**Shot W2-B38**
+
+**Anhängen:** nichts (Effekt) · **Bilder:** 6 · **Ablauf:** einmalig
+
+```text
+STYLE: Visual effect frames for a 2D game, frames side by side in one row, evenly spaced, frame count as given in the motif, every frame the same size with the effect centered, flat cel shading, solid flat magenta (#ff00ff) background filling the whole image, no checkerboard, no frames or panels, no text.
+EFFECT: A pink bubblegum bubble grows from a small dot to a big glossy ball, wobbles, comes loose and floats upward, glowing softly golden at the end, transparent background.
+FRAMES: 6 frames side by side, about 0.6 s at 10 frames per second, plays once, each frame 48x48 pixels in the game.
+SPACING: divide the image into 6 equal columns, one frame per column, with a clear strip of empty magenta between neighbouring frames, at least as wide as the character's head; every part of a frame, including raised arms, tools, tongs, tails, capes and effects, stays completely inside its own column and never reaches into or overlaps the next frame. Draw the character smaller if needed to keep the gaps, the same size in every frame.
+END: the last frame is the calm end state of the effect.
+CAMERA: static, no zoom, no pan, the effect stays centered in every frame.
+NEGATIVE: no characters unless named, no background scene, no text, no frames or panels, no checkerboard, no motion blur, no speed lines
 ```
 
 # Gegenstände

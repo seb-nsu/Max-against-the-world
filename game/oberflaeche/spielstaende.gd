@@ -13,6 +13,8 @@ signal geloescht(slot: int)
 const S := preload("res://oberflaeche/menue_stil.gd")
 const KACHEL := Vector2(181, 51)
 const BILD := Vector2(64, 36)
+## Unterkante für die Kacheln: darunter stehen Hinweis, „Löschen“ und „Zurück“ (y 309)
+const PLATZ_UNTEN := 303.0
 
 var modus := "laden"   # oder "speichern"
 var _hinweis: Label
@@ -41,9 +43,13 @@ func _aufbauen(fokus_loeschen := false) -> void:
 	if modus == "laden":
 		plaetze.append(CQSaveLoad.SCHNELL)
 		plaetze.append_array(CQSaveLoad.AUTO)
+	# Review 21.11., R5-P-04: Beim Laden sind es 16 Plätze in sechs Zeilen. Mit voller Kachelhöhe lief
+	# die letzte Zeile unter die Knöpfe; dann werden die Kacheln flacher (drei Textzeilen passen).
+	var zeilen_anzahl := ceili(plaetze.size() / 3.0)
+	var hoehe := mini(int(KACHEL.y), int((PLATZ_UNTEN - 32) / zeilen_anzahl) - 3)
 	for i in plaetze.size():
-		var pos := Vector2(13 + (i % 3) * (KACHEL.x + 13), 32 + (i / 3) * (KACHEL.y + 4))
-		p.add_child(_kachel(plaetze[i], pos))
+		var pos := Vector2(13 + (i % 3) * (KACHEL.x + 13), 32 + (i / 3) * (hoehe + 3 if hoehe < KACHEL.y else KACHEL.y + 4))
+		p.add_child(_kachel(plaetze[i], pos, hoehe))
 	_hinweis = S.label(tr("UI_LOESCHEN_WAEHLEN") if _loeschen else "", 8, S.GELB)
 	_hinweis.position = Vector2(13, 315)
 	p.add_child(_hinweis)
@@ -68,11 +74,11 @@ func _belegte(plaetze: Array) -> int:
 	return plaetze.filter(func(s): return FileAccess.file_exists(CQSaveLoad.platz_pfad(s))).size()
 
 
-func _kachel(slot: int, pos: Vector2) -> Control:
+func _kachel(slot: int, pos: Vector2, hoehe := int(KACHEL.y)) -> Control:
 	var kopf: Dictionary = Spielstand.saveload.kopf_lesen(slot)
 	var k := Button.new()
 	k.position = pos
-	k.size = KACHEL
+	k.size = Vector2(KACHEL.x, hoehe)
 	# Im Löschmodus orange umrandet, damit der Modus nicht übersehen wird
 	var hervor := S.ORANGE if _loeschen else S.GELB
 	k.add_theme_stylebox_override("normal", S.flaeche(S.FELD, S.ORANGE if _loeschen and not kopf.is_empty() else S.AKTIV, 1))
@@ -83,7 +89,7 @@ func _kachel(slot: int, pos: Vector2) -> Control:
 	k.disabled = (modus == "laden" or _loeschen) and kopf.is_empty()
 	k.pressed.connect(_gewaehlt_von.bind(slot, not kopf.is_empty()))
 	var bild := TextureRect.new()
-	bild.position = Vector2(4, 7)
+	bild.position = Vector2(4, floorf((hoehe - BILD.y) / 2.0))
 	bild.size = BILD
 	bild.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -101,7 +107,7 @@ func _kachel(slot: int, pos: Vector2) -> Control:
 	k.add_child(bild)
 	var zeilen := VBoxContainer.new()
 	zeilen.position = Vector2(73, 3)
-	zeilen.size = Vector2(KACHEL.x - 77, KACHEL.y - 5)
+	zeilen.size = Vector2(KACHEL.x - 77, hoehe - 5)
 	zeilen.add_theme_constant_override("separation", -2)
 	zeilen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	k.add_child(zeilen)
@@ -111,6 +117,7 @@ func _kachel(slot: int, pos: Vector2) -> Control:
 	else:
 		# Ort in 7 Punkt, damit „Raum · Welt“ auch auf Englisch in die Kachel passt
 		zeilen.add_child(S.label(ort(kopf), 7))
+		k.tooltip_text = ort(kopf)  # R5-P-04: abgekürzter Ort ganz beim Darüberfahren
 		zeilen.add_child(S.label("%s · %s" % [spielzeit(kopf), str(kopf.get("datum", "")).left(10)], 7, S.GRAU))
 	for l in zeilen.get_children():
 		(l as Label).clip_text = true

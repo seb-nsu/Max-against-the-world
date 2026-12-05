@@ -93,15 +93,37 @@ func _durchlauf(einst) -> void:
 	S.ohne_text.clear()
 	var blase := _blase()
 	var gezeigt := [false]
-	var merker := func(): gezeigt[0] = gezeigt[0] or blase.modulate.a > 0.0
+	var redet := [false]
+	var max_figur = S.figur("MAX")
+	var merker := func():
+		gezeigt[0] = gezeigt[0] or blase.modulate.a > 0.0
+		redet[0] = redet[0] or (is_instance_valid(max_figur) and max_figur.redet_ohne_text
+			and max_figur.current_animation == max_figur.talk_animation)
 	process_frame.connect(merker)
 	await S.sagen("MAX", ZEILE)
 	process_frame.disconnect(merker)
 	_pruefe(S.ohne_text == [ZEILE] and not gezeigt[0], "Untertitel aus: Die Zeile läuft ohne Sprechblase")
+	_pruefe(redet[0],
+		"Untertitel aus: Max bewegt trotzdem den Mund (R5-EXT-02)")
+	_pruefe(is_instance_valid(max_figur) and not max_figur.redet_ohne_text,
+		"Danach steht Max wieder still")
 	_pruefe(not K._stimme.playing, "Danach ist die Aufnahme zu Ende")
 	einst.setze("untertitel", true)
 	var text: String = await _echte_blase(S, "MAX", ZEILE)
 	_pruefe(text == tr(ZEILE) and S.ohne_text == [ZEILE], "Untertitel an: Der Text steht in der Sprechblase")
+	# R5-EXT-01: Der Mund läuft so lange wie die Aufnahme, nicht so lange wie die geschätzte Redezeit
+	var lang := AudioStreamWAV.new()
+	lang.mix_rate = 22050
+	lang.format = AudioStreamWAV.FORMAT_16_BITS
+	var sekunden: float = maxf(1.0, max_figur.redezeit(tr(ZEILE)) - 2.0)  # kürzer als geschätzt
+	var stille := PackedByteArray()
+	stille.resize(int(lang.mix_rate * sekunden) * 2)
+	lang.data = stille
+	K.probe_stimmen[ZEILE] = lang
+	var dauer: float = await _mund_dauer(S, max_figur, "MAX", ZEILE)
+	_pruefe(absf(dauer - sekunden) < 0.25,
+		"Mund läuft so lange wie die Aufnahme (%.2f s, Aufnahme %.2f s) (R5-EXT-01)" % [dauer, sekunden])
+	K.probe_stimmen[ZEILE] = probe
 
 	print("Farbenblind-Hilfe")
 	_pruefe(F.mit_sprecher("Opa", "Hallo.") == "Hallo." and F.farbsymbol("rot") == ""
@@ -125,6 +147,45 @@ func _durchlauf(einst) -> void:
 	_pruefe(text == tr(ZEILE), "Hilfe aus: Sprechblase ohne Namen")
 	S.testmodus = true
 	K.probe_stimmen.clear()
+
+	print("Gang und Ruhe (AP-03)")
+	var mf = S.figur("MAX")
+	var skala := absf(mf.scale.x)
+	var natur: float = mf.gang_tempo_natuerlich("walk")
+	_pruefe(absf(natur / skala - 150.0) < 8.0, "Max: Schrittweite passt zu 150 px/s bei Größe 1 (%.0f)" % (natur / skala))
+	_pruefe(is_equal_approx(mf._bein_faktor("walk", natur), 1.0)
+		and is_equal_approx(mf._bein_faktor("walk", natur * 0.2), mf.BEINE_MIN)
+		and is_equal_approx(mf._bein_faktor("walk", natur * 1.3), 1.3),
+		"Beine laufen im Takt des Wegs, begrenzt")
+	mf.play_animation("talk")
+	mf._play_idle()
+	var ap: AnimationPlayer = mf.get_node("AnimationPlayer")
+	var soll: float = ap.get_animation(ap.current_animation).length * float(absi(hash(mf.objekt_id())) % 1000) / 1000.0
+	_pruefe(absf(ap.current_animation_position - soll) < 0.02, "Ruhe beginnt an der Stelle aus dem Namen (%.2f s)" % soll)
+	var p_mitte: Vector2 = mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, 0.5)
+	_pruefe(is_equal_approx(p_mitte.y, 200.0) and is_equal_approx(p_mitte.x, 100.0), "Flugbahn: Scheitel in der Mitte")
+
+	print("Figuren-Position (AP-04)")
+	var opa = root.get_node("C").get_character("Opa")
+	S.figur_hier("Opa", true, Vector2(200, 300))
+	# wie nach einem echten laufen_zu aus dem Bild: Position und Puffer draußen
+	opa.position = Vector2(900, 300)
+	opa.sync_buffered_position()
+	_pruefe(S.figuren_ausserhalb().size() == 1, "Prüfung meldet eine Figur außerhalb des Raums")
+	S.figur_hier("Opa", false)
+	S.figur_hier("Opa", true, Vector2(300, 300))
+	opa.update_position()   # das macht Popochiu bei jedem Bildwechsel
+	_pruefe(opa.position == Vector2(300, 300), "Nach Heraus- und Hereinnehmen bleibt die Figur am neuen Platz (%s)" % [opa.position])
+	opa.position = Vector2(900, 300)
+	opa.sync_buffered_position()
+	opa.hinstellen(Vector2(250, 300))
+	opa.update_position()
+	_pruefe(opa.position == Vector2(250, 300), "hinstellen hält auch nach dem nächsten Bild (%s)" % [opa.position])
+	S.figur_hier("Opa", true, Vector2(220, 300))
+	opa.update_position()
+	_pruefe(opa.position == Vector2(220, 300) and S.figuren_ausserhalb().is_empty(),
+		"figur_hier mit Platz versetzt auch eine Figur, die schon da ist")
+	S.figur_hier("Opa", false)
 
 	print("Bildschirmwackeln")
 	var fremd := []
@@ -165,6 +226,25 @@ func _echte_blase(S, kuerzel: String, zeile: String) -> String:
 	await _warte_bis(func(): return fertig[0], 5.0)
 	_pruefe(fertig[0], "Sprechblase „%s“ lässt sich wegklicken" % zeile)
 	return text
+
+
+## Wie lange bewegt die Figur bei einer echten Sprechblase den Mund? Danach wie ein Klick weiter.
+func _mund_dauer(S, figur, kuerzel: String, zeile: String) -> float:
+	var blase := _blase()
+	var fertig := [false]
+	var lauf := func():
+		await S.sagen(kuerzel, zeile)
+		fertig[0] = true
+	lauf.call()
+	await _warte_bis(func(): return figur.current_animation == figur.talk_animation, 5.0)
+	var start := Time.get_ticks_msec()
+	await _warte_bis(func(): return figur.current_animation != figur.talk_animation, 10.0)
+	var dauer := (Time.get_ticks_msec() - start) / 1000.0
+	blase.stop()
+	await create_timer(0.3).timeout
+	blase.disappear()
+	await _warte_bis(func(): return fertig[0], 5.0)
+	return dauer
 
 
 ## Popochius Sprechblase über der Figur
