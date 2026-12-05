@@ -11,7 +11,7 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
 | aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |
 | godot-ai 4.4.2 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), nicht im Export |
-| ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py`ce_step.py` | eingerichtet 5.12., noch kein Stück im Spiel |
+| ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py` | eingerichtet 5.12., noch kein Stück im Spiel |
 
 ## Einrichten
 
