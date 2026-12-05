@@ -10,6 +10,11 @@ _figuren: [oma, mutter, modell_0815]
 supermarkt:
   farbe: '#6a7a8a'
   hintergrund: res://grafik/hintergruende/w0_bg_supermarkt_v01.png   # PF, später Abend
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  effekte:
+    - {art: flackern, pos: [595, 22], r: [24, 10], farbe: "#ffd9a0"}   # Straßenlaterne
+    - {art: motten, pos: [594, 32], r: [12, 7], anzahl: 3, farbe: "#f2ece4"}   # Motten um die Laterne
+    - {art: partikel, bereich: [280, 150, 90, 100], tempo: [0, -1], leben: [3, 5], dichte: 2, farbe: "#fff4d6", deckung: 0.6}   # Staub im Türlicht
   licht: "#c8c0c8"
   laufbereich:
   - [8, 280]

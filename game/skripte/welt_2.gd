@@ -77,6 +77,7 @@ const HEBEL_KOMMENTAR := {"thunfischdose": "W2_HEBL_ARC_0020", "notizbuch": "W2_
 	"brennspiegel": "W2_HEBL_ARC_0170", "socke": "W2_HEBL_ARC_0180", "pixel": "W2_HEBL_ARC_0190"}
 ## Spielflächen der zwei Minispiele (Regeln in skripte/minispiele/)
 const HEBEL_FELD := preload("res://oberflaeche/minispiel_hebel.gd")
+const FLUSSKARTE := preload("res://oberflaeche/flusskarte.gd")
 const RINGEN_FELD := preload("res://oberflaeche/minispiel_ringen.gd")
 
 ## Diskus-Diebstahl (7): Verhör, Pixels Nase, Anklage
@@ -647,7 +648,20 @@ func flusskarte() -> void:
 		await _sag("W2_FAHR_MAX_0015")
 	var hier := steg()
 	var ziele: Array = STEGE.filter(func(s): return s != hier)
-	var wahl := await Spiel.auswahl(ziele.map(func(s): return "UI_RAUM_" + s.to_upper()) + ["UI_W2_DOCH_NICHT"])
+	var texte: Array = ziele.map(func(s): return "UI_RAUM_" + s.to_upper()) + ["UI_W2_DOCH_NICHT"]
+	var wahl := -1
+	if Spiel.testmodus or not Spiel.vorgabe_auswahl.is_empty():
+		# Tests wählen weiter über die Textauswahl (Index in ziele, ziele.size() = doch nicht)
+		wahl = await Spiel.auswahl(texte)
+	else:
+		# Die Karte als Bildschirm mit drei Stegen (P15, oberflaeche/flusskarte.gd)
+		var karte := Spiel.minispiel_oeffnen(FLUSSKARTE)
+		karte.zeigen(STEGE, hier)
+		wahl = await karte.wahl()
+		Spiel.minispiel_schliessen()
+		if wahl < 0:
+			wahl = ziele.size()  # wie „Doch nicht“ in der Textauswahl
+		Telemetrie.auswahl(str(texte[wahl]), wahl)
 	if wahl < 0 or wahl >= ziele.size():
 		return
 	await fahren(ziele[wahl])

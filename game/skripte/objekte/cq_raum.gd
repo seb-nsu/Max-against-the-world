@@ -479,6 +479,11 @@ func hinter_prop(p: Vector2) -> CQProp:
 ## winkel in Grad, dauer je Anfall, pause [min, max] dazwischen, tempo in Umdrehungen je Sekunde),
 ## „regen“ lässt Tropfen im bereich fallen (farbe, dichte je Sekunde), „blinzeln“ schließt kurz ein rundes Auge
 ## der groesse [w, h] mit Oberkante Mitte pos in der Lidfarbe farbe, pause [min, max]. wenn/sonst/spricht gelten auch hier.
+## „partikel“ (5.12.) lässt einzelne Pixel im bereich [x, y, w, h] treiben: Staub im Lichtstrahl, Sandwehen,
+## Pollen. farbe, dichte (neue je Sekunde, 6), tempo [vx, vy] in Pixel je Sekunde ([3, -2]), leben [min, max]
+## in Sekunden ([2, 4]), groesse (1), deckung (0.7), schwanken (Pixel seitlich, 2); Ein- und Ausblenden weich.
+## „motten“ (5.12.): anzahl Pixel schwirren um pos im Radius r [rx, ry] (Lampen), farbe.
+## „ausschnitt“ mit bewegung „wackeln“ nimmt frequenz (18) für langsames Pendeln (Lampe: 1,5).
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -531,6 +536,14 @@ func _effekte_setzen() -> void:
 			mat.set_shader_parameter("radius", minf(e.groesse[0], e.groesse[1]) / 2.0 - 1.5)
 			lid.material = mat
 			n.add_child(lid)
+		if e.art == "motten":
+			n.position = Vector2(e.pos[0], e.pos[1])
+			for k in int(e.get("anzahl", 3)):
+				var m := Polygon2D.new()
+				m.polygon = PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
+				m.color = Color(String(e.get("farbe", "#f2ece4")), 0.9)
+				m.set_meta("phase", Vector3(randf() * TAU, randf_range(1.3, 2.6), randf_range(1.7, 3.1)))
+				n.add_child(m)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
 			for k in 2:
@@ -621,6 +634,32 @@ func _effekte_bewegen(delta: float) -> void:
 					if not blase:
 						t.tween_property(p, "scale", Vector2(1.8, 1.8), 1.8)
 					t.chain().tween_callback(p.queue_free)
+			"partikel":
+				if eintrag[2] <= 0.0:
+					eintrag[2] = 1.0 / float(e.get("dichte", 6.0))
+					var b: Array = e.bereich
+					var g := float(e.get("groesse", 1))
+					var p := Polygon2D.new()
+					p.polygon = PackedVector2Array([Vector2(0, 0), Vector2(g, 0), Vector2(g, g), Vector2(0, g)])
+					p.color = Color(String(e.get("farbe", "#fff4d6")), float(e.get("deckung", 0.7)))
+					p.position = Vector2(randf_range(b[0], b[0] + b[2]), randf_range(b[1], b[1] + b[3])).round()
+					p.modulate.a = 0.0
+					n.add_child(p)
+					var lz: Array = e.get("leben", [2.0, 4.0])
+					var leben := randf_range(lz[0], lz[1])
+					var v: Array = e.get("tempo", [3.0, -2.0])
+					var ziel := p.position + Vector2(v[0], v[1]) * leben 						+ Vector2(randf_range(-1.0, 1.0) * float(e.get("schwanken", 2.0)), 0.0)
+					var t := p.create_tween()
+					t.tween_property(p, "position", ziel, leben)
+					t.parallel().tween_property(p, "modulate:a", 1.0, leben * 0.3)
+					t.parallel().tween_property(p, "modulate:a", 0.0, leben * 0.4).set_delay(leben * 0.6)
+					t.tween_callback(p.queue_free)
+			"motten":
+				var r: Array = e.get("r", [6, 4])
+				for m in n.get_children():
+					var ph: Vector3 = m.get_meta("phase")
+					m.position = Vector2(cos(_effekt_zeit * ph.y + ph.x) * float(r[0]),
+						sin(_effekt_zeit * ph.z + ph.x * 1.7) * float(r[1])).round()
 			"glitzern":
 				if eintrag[2] <= 0.0:
 					eintrag[2] = randf_range(0.08, 0.2)
@@ -711,7 +750,7 @@ func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: flo
 	var w := deg_to_rad(float(e.get("winkel", 3.0)))
 	match String(e.get("bewegung", "wackeln")):
 		"wackeln":
-			sp.rotation = sin(_effekt_zeit * 18.0) * w
+			sp.rotation = sin(_effekt_zeit * float(e.get("frequenz", 18.0))) * w
 			sp.position = ruhe
 		"brummen":
 			sp.position = ruhe + Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)

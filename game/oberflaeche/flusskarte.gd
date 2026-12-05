@@ -1,0 +1,132 @@
+extends CQMinispiel
+## Die Flusskarte am Steg (raetsel/welt-2.md, Fähre): das Kartenbild über den ganzen Bildschirm,
+## an jedem der drei Stege ein Knopf mit dem Namen. Der Steg, an dem die Fähre gerade liegt, ist
+## ausgegraut und trägt ein Fähnchen. Unten rechts „Doch nicht“; Esc, Rechtsklick und B am
+## Controller wirken genauso. Bedient wird mit Maus, Tastatur (Fokus) oder Controller (Knöpfe sind Ziele des
+## Zeigers, skripte/controller.gd).
+##
+## Die Abfrage selbst steht in skripte/welt_2.gd (flusskarte()); im Testmodus und mit
+## Spiel.vorgabe_auswahl bleibt es bei der Textauswahl, damit die Tests unverändert laufen.
+
+const KARTE := preload("res://grafik/oberflaeche/flusskarte.png")
+## Stegmitte im Kartenbild (640×360) je Steg-ID aus welt_2.gd (STEGE)
+const STEG_PUNKT := {
+	"nil_delta": Vector2(167, 118),
+	"faehrsteg_olympia": Vector2(353, 230),
+	"hafen_syrakus": Vector2(520, 266),
+}
+## Lage des Knopfs relativ zum Steg (oben links des Knopfs)
+const KNOPF_VERSATZ := {
+	"nil_delta": Vector2(-40, -40),
+	"faehrsteg_olympia": Vector2(-62, 14),
+	"hafen_syrakus": Vector2(-20, 18),
+}
+const KNOPF_GROESSE := Vector2(104, 20)
+
+## Gewählter Index in der Liste der Ziele, -1 = doch nicht
+signal gewaehlt(index: int)
+
+var _knoepfe: Array[Button] = []
+var _zurueck: Button
+var _hier := ""
+var _zeit := 0.0
+var _marke: Control
+
+
+## Karte aufbauen. stege: alle Stege in Reihenfolge, hier: der aktuelle. Die Ziele sind die Stege
+## ohne hier, in derselben Reihenfolge wie in welt_2.gd.
+func zeigen(stege: Array, hier: String) -> void:
+	_hier = hier
+	var bild := TextureRect.new()
+	bild.texture = KARTE
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bild.position = Vector2.ZERO
+	add_child(bild)
+	var kopf := STIL.panel(Vector2(4, 4), Vector2(250, 24))
+	kopf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(kopf)
+	var titel := STIL.label(tr("UI_W2_FLUSSKARTE_TITEL"), 9, STIL.GELB)
+	titel.position = Vector2(6, 2)
+	kopf.add_child(titel)
+	var hilfe := STIL.label(tr("UI_W2_FLUSSKARTE_HILFE"), 7, STIL.GRAU)
+	hilfe.position = Vector2(6, 13)
+	kopf.add_child(hilfe)
+	# Fähnchen und Rahmen um den Steg, an dem die Fähre liegt
+	_marke = Control.new()
+	_marke.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_marke.size = Vector2(640, 360)
+	_marke.draw.connect(_marke_zeichnen)
+	add_child(_marke)
+	for s in stege:
+		var k := STIL.knopf(tr("UI_RAUM_" + str(s).to_upper()), 8)
+		add_child(k)  # erst im Baum gilt die Schrift des Themas
+		k.position = STEG_PUNKT[s] + KNOPF_VERSATZ[s]
+		k.size = KNOPF_GROESSE
+		if s == hier:
+			k.disabled = true
+			k.focus_mode = Control.FOCUS_NONE
+			k.tooltip_text = tr("UI_W2_FLUSSKARTE_HIER")
+		else:
+			var index := _knoepfe.size()
+			k.pressed.connect(func(): gewaehlt.emit(index))
+			_knoepfe.append(k)
+	_zurueck = STIL.knopf(tr("UI_W2_DOCH_NICHT"), 8)
+	add_child(_zurueck)
+	_zurueck.position = Vector2(530, 334)
+	_zurueck.size = Vector2(104, 20)
+	_zurueck.pressed.connect(func(): gewaehlt.emit(-1))
+	# Tastatur und Controller: Fokus der Reihe nach durch die Ziele und „Doch nicht“
+	var reihe: Array[Button] = _knoepfe.duplicate()
+	reihe.append(_zurueck)
+	for i in reihe.size():
+		var naechster := reihe[(i + 1) % reihe.size()]
+		var voriger := reihe[(i - 1 + reihe.size()) % reihe.size()]
+		for seite in [SIDE_RIGHT, SIDE_BOTTOM]:
+			reihe[i].set_focus_neighbor(seite, reihe[i].get_path_to(naechster))
+		for seite in [SIDE_LEFT, SIDE_TOP]:
+			reihe[i].set_focus_neighbor(seite, reihe[i].get_path_to(voriger))
+		reihe[i].focus_next = reihe[i].get_path_to(naechster)
+		reihe[i].focus_previous = reihe[i].get_path_to(voriger)
+	if not Spiel.testmodus and not _knoepfe.is_empty():
+		_knoepfe[0].grab_focus.call_deferred()
+
+
+## Wartet auf einen Klick und liefert den Index in den Zielen oder -1.
+func wahl() -> int:
+	return await gewaehlt
+
+
+func _process(delta: float) -> void:
+	_zeit += delta
+	if is_instance_valid(_marke):
+		_marke.queue_redraw()
+
+
+## Rechtsklick und Esc vor allem anderen (sonst öffnete Esc das Pausemenü), wie in
+## code_sicht_wahl.gd. B am Controller kommt als Rechtsklick (controller.gd).
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		get_viewport().set_input_as_handled()
+		if event.pressed:
+			gewaehlt.emit(-1)
+	elif event is InputEventKey and event.pressed and not event.echo \
+			and (event.is_action("ui_cancel") or event.is_action("cq_pause")):
+		get_viewport().set_input_as_handled()
+		gewaehlt.emit(-1)
+
+
+func _marke_zeichnen() -> void:
+	if not STEG_PUNKT.has(_hier):
+		return
+	var p: Vector2 = STEG_PUNKT[_hier]
+	# Fähnchen über dem Steg, wippt leicht
+	var wipp := roundf(sin(_zeit * 3.0) * 1.0)
+	var fuss := p + Vector2(0, -4)
+	_marke.draw_line(fuss, fuss + Vector2(0, -18 + wipp), STIL.DUNKEL, 1.0)
+	_marke.draw_colored_polygon(PackedVector2Array([
+		fuss + Vector2(1, -18 + wipp), fuss + Vector2(10, -15 + wipp), fuss + Vector2(1, -12 + wipp)]),
+		STIL.ORANGE)
+	# pulsierender Ring um den Steg
+	var r := 9.0 + 2.0 * (0.5 + 0.5 * sin(_zeit * 4.0))
+	_marke.draw_arc(p, r, 0.0, TAU, 24, STIL.GELB, 1.0)

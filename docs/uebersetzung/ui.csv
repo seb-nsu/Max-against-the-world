@@ -615,6 +615,9 @@ UI_OPT_W2_AGOR_GRI_0420,Wie haltet ihr Cicero aus?,How do you put up with Cicero
 UI_OBJ_OPAS_PAPYRUS,Opas Papyrus,Grandpa's papyrus
 UI_OBJ_HAUFEN,Zerbröselter Haufen,Crumbled heap
 UI_W2_DOCH_NICHT,Doch nicht,Never mind
+UI_W2_FLUSSKARTE_TITEL,Flusskarte,River map
+UI_W2_FLUSSKARTE_HILFE,Wohin soll die Fähre fahren?,Where should the ferry go?
+UI_W2_FLUSSKARTE_HIER,Hier liegt die Fähre,The ferry is here
 UI_W2_KACHEL_MANN,Mann,Man
 UI_W2_KACHEL_KATZE,Katze,Cat
 UI_W2_KACHEL_PHARAO,Pharao,Pharaoh

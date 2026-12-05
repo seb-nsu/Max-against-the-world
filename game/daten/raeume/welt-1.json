@@ -2485,6 +2485,25 @@
       12,
       30
      ]
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      40,
+      60,
+      150,
+      150
+     ],
+     "tempo": [
+      3,
+      1
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 4,
+     "farbe": "#ffe6b0"
     }
    ],
    "figuren": [

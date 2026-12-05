@@ -174,6 +174,8 @@ sphinx:
   farbe: "#d8b878"
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/geier.png, bilder: 6, kreis: [200, 45, 70, 12, 16], fps: 5}   # W2-B23
+    - {art: partikel, bereich: [0, 200, 640, 90], tempo: [38, -1], leben: [1.5, 3], dichte: 10, schwanken: 1, farbe: "#fff0c8", deckung: 0.9}   # Sand weht (5.12.)
+    - {art: glitzern, bereich: [0, 145, 85, 12]}   # Nil am Horizont (5.12.)
   hintergrund: res://grafik/hintergruende/w2_bg_sphinx_v01.png
   hintergrund_nach:
     R13: res://grafik/hintergruende/w2_bg_sphinx_ohne_nase_v01.png
@@ -293,6 +295,7 @@ startbuero:
   licht: "#f2ebdc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wartende.png, bilder: 8, pos: [52, 281], fps: 3}   # W2-B31
+    - {art: partikel, bereich: [190, 10, 150, 180], tempo: [1, 2], leben: [3, 6], dichte: 5, farbe: "#fffbe8"}   # Staub in den Sonnenstrahlen (5.12.)
   hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v02.png
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
@@ -416,6 +419,9 @@ werkstatt:
   licht: "#ece0cc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wasserorgel.png, bilder: 6, pos: [80, 238], fps: 6, deckung: 0.55}   # W2-B25
+    - {art: partikel, bereich: [330, 120, 200, 120], tempo: [-1, 1.5], leben: [3, 6], dichte: 4, farbe: "#fff4d6"}   # Staub im Fensterlicht (5.12.)
+    - {art: glitzern, bereich: [365, 117, 130, 10]}   # Meer im Fenster (5.12.)
+    - {art: glitzern, bereich: [24, 205, 155, 10]}   # Wasser in der Wanne (5.12.)
   hintergrund: res://grafik/hintergruende/w2_bg_werkstatt_v01.png
   tiefe: 0.8
   laufbereich: [[190, 240], [632, 240], [632, 356], [8, 356], [8, 330], [190, 330]]
@@ -453,7 +459,12 @@ grabhuegel:
   farbe: "#7a8a5a"
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/eidechse.png, bilder: 6, pos: [320, 175], fps: 6, ablauf: einmalig, pause: [10, 25]}   # W2-B24
+    - {art: partikel, bereich: [100, 60, 480, 180], tempo: [6, -1], leben: [4, 7], dichte: 2, farbe: "#fff6dc", deckung: 0.8}   # Pollen im Licht (5.12.)
   hintergrund: res://grafik/hintergruende/w2_bg_grabhuegel_v01.png
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  ambiente:
+    voegel: {bereich: [0, 10, 640, 40]}
+    blaetter: {bereich: [0, 230, 640, 110]}
   hintergrund_nach:
     R10b: res://grafik/hintergruende/w2_bg_grabhuegel_grabstein_v01.png
   tiefe: 0.85

@@ -81,6 +81,38 @@
    },
    "tiefe": 0.8,
    "skala": 0.9,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      0,
+      0,
+      64,
+      240
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      0.5,
+      2.5
+     ],
+     "dauer": 0.5
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      534,
+      0,
+      106,
+      250
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      0.5,
+      2.5
+     ],
+     "dauer": 0.5
+    }
+   ],
    "hintergrund_nach": {
     "R1": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
    },
@@ -3653,6 +3685,16 @@
    },
    "tiefe": 0.8,
    "skala": 0.95,
+   "ambiente": {
+    "voegel": {
+     "bereich": [
+      0,
+      10,
+      640,
+      30
+     ]
+    }
+   },
    "figuren": [
     {
      "id": "super_siegfried",
@@ -6126,6 +6168,73 @@
    },
    "tiefe": 0.85,
    "skala": 0.85,
+   "effekte": [
+    {
+     "art": "ausschnitt",
+     "rect": [
+      288,
+      56,
+      34,
+      26
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      2,
+      6
+     ],
+     "dauer": 0.4
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      333,
+      92,
+      33,
+      26
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      3,
+      8
+     ],
+     "dauer": 0.4
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      245,
+      127,
+      33,
+      26
+     ],
+     "bewegung": "stoerung",
+     "pause": [
+      3,
+      8
+     ],
+     "dauer": 0.4
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      240,
+      172,
+      170,
+      40
+     ]
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_publikum_jubel.png",
+     "bilder": 2,
+     "pos": [
+      573,
+      252
+     ],
+     "fps": 3,
+     "sonst": "W4_APPLAUS_AUS"
+    }
+   ],
    "hintergrund_nach": {
     "W4_APPLAUS_AUS": "res://grafik/hintergruende/w4_bg_zappmanns_studio_applaus_aus_v01.png",
     "W4_QUOTE_ROT": "res://grafik/hintergruende/w4_bg_zappmanns_studio_quote_rot_v01.png",
