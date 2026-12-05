@@ -8,8 +8,14 @@ extends CQDialog
 ## 0290 (singen) erst, wenn Max den Zauberwald kennt und die Rosen noch zu sind. Danach geht
 ## Waldemar in den Wald (W1_WALDEMAR_SINGT); die Nummer spielt beim Betreten des Zauberwalds.
 func option_sichtbar(id: String) -> bool:
-	if id == "0290" and (not Zustand.war_in("zauberwald") or Zustand.ist("W1_WALDEMAR_SINGT")
-			or Zustand.geloest("R7")):
+	if (
+		id == "0290"
+		and (
+			not Zustand.war_in("zauberwald")
+			or Zustand.ist("W1_WALDEMAR_SINGT")
+			or Zustand.geloest("R7")
+		)
+	):
 		return false
 	return super(id)
 
@@ -28,10 +34,12 @@ func _waldemar_geht() -> void:
 	if not is_instance_valid(R.current) or not R.current.has_character("Waldemar"):
 		return
 	var w: CQFigur = C.get_character("Waldemar")
-	await Spiel.szene([
-		# R5-AN-79: erst bis zum Brückenende, dann den Weg hinunter zum Waldweg, nicht durch die Luft
-		func(): await w.laufen_zu(Vector2(430, 170), 90.0),
-		func(): await w.laufen_zu(Vector2(530, 203), 90.0),
-		func(): await w.laufen_zu(Vector2(615, 228), 90.0),
-		func(): Spiel.figur_hier("Waldemar", false),
-	])
+	await Spiel.szene(
+		[
+			# R5-AN-79: erst bis zum Brückenende, dann den Weg hinunter zum Waldweg, nicht durch die Luft
+			func(): await w.laufen_zu(Vector2(430, 170), 90.0),
+			func(): await w.laufen_zu(Vector2(530, 203), 90.0),
+			func(): await w.laufen_zu(Vector2(615, 228), 90.0),
+			func(): Spiel.figur_hier("Waldemar", false),
+		]
+	)

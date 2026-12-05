@@ -3,9 +3,8 @@ extends CQFigur
 # Figur „Pixel“ (pixel). Angelegt vom Godot-Bau; ab hier handgeschrieben.
 # Ansehen kommt aus dem Bauplan; Reden, Benutzen und Gegenstände hier überschreiben.
 
-const Data := preload('character_pixel_state.gd')
+const Data := preload("character_pixel_state.gd")
 var state: Data = load("res://game/characters/pixel/character_pixel.tres")
-
 
 ## Ruhehaltung (Sebastian, 14. November 2026): Pixel steht oder läuft und setzt sich erst, wenn
 ## Max eine Weile nichts tut. „idle“ (Sitzen) ist damit die Ruhe nach dem Warten; im Stehen spielt
@@ -31,8 +30,12 @@ func _play_idle() -> void:
 
 ## Außerhalb von Szenen entscheidet Pixel selbst zwischen Stehen und Sitzen.
 func _automatisch() -> bool:
-	return ((idle_animation == "idle" or idle_animation == "stehen") and not Engine.is_editor_hint()
-		and not Spiel.testmodus and Spiel.in_szene == 0)
+	return (
+		(idle_animation == "idle" or idle_animation == "stehen")
+		and not Engine.is_editor_hint()
+		and not Spiel.testmodus
+		and Spiel.in_szene == 0
+	)
 
 
 ## Sitzt Pixel abseits des Laufbereichs (Balken, Werkbank)?
@@ -68,13 +71,15 @@ func _takt_sichern() -> void:
 func _ruhe_takt() -> void:
 	var schritt := TAKT
 	if Spiel.in_szene > 0:
-		_sitzt = idle_animation == "idle"   # sitzt er in der Szene, bleibt er sitzen, bis Max losgeht
+		_sitzt = idle_animation == "idle"  # sitzt er in der Szene, bleibt er sitzen, bis Max losgeht
 		_warten = 0.0
 		return
 	if not _automatisch() or is_talking:
 		_warten = 0.0
 		return
-	var max_figur: PopochiuCharacter = C.player if is_instance_valid(C.player) and C.player != self else null
+	var max_figur: PopochiuCharacter = (
+		C.player if is_instance_valid(C.player) and C.player != self else null
+	)
 	var unruhe := is_moving or (max_figur != null and (max_figur.is_moving or max_figur.is_talking))
 	if unruhe:
 		_warten = 0.0
@@ -118,8 +123,13 @@ func _play_talk() -> void:
 func _steht() -> bool:
 	if idle_animation == "stehen":
 		return true
-	return (idle_animation == "idle" and _automatisch() and not _sitzt and not _abseits()
-		and hat_animation("stehen"))
+	return (
+		idle_animation == "idle"
+		and _automatisch()
+		and not _sitzt
+		and not _abseits()
+		and hat_animation("stehen")
+	)
 
 
 ## Vor P1 schläft Pixel: Benutzen (0220), nach zwei Versuchen kommentiert Opa (0230).
@@ -138,7 +148,9 @@ func _on_click() -> void:
 	var n: int = int(Zustand.wert("P0_PIXEL_WECKVERSUCHE", 0)) + 1
 	Zustand.setze_wert("P0_PIXEL_WECKVERSUCHE", n)
 	# R5-P-14 (Sebastian, 03.12.2026): jeder Versuch eine eigene Zeile, der dritte zeigt aufs Futter
-	await Spiel.sagen("MAX", ["P0_DACH_MAX_0220", "P0_DACH_MAX_0222", "P0_DACH_MAX_0224"][clampi(n - 1, 0, 2)])
+	await Spiel.sagen(
+		"MAX", ["P0_DACH_MAX_0220", "P0_DACH_MAX_0222", "P0_DACH_MAX_0224"][clampi(n - 1, 0, 2)]
+	)
 	if n == 2:
 		await Spiel.sagen("OPA", "P0_DACH_OPA_0230")
 
@@ -177,8 +189,11 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 
 ## R5-W1-07: In Welt 1 hat Pixel keine eigene Ansehen-Zeile im Bauplan; Max sagt 0106.
 func ansehen() -> String:
-	if Zustand.abschnitt == "welt-1" and not Spiel.ist_pixel() \
-			and not bauplan().get("ansehen", []).any(func(e): return Spiel.eintrag_passt(e)):
+	if (
+		Zustand.abschnitt == "welt-1"
+		and not Spiel.ist_pixel()
+		and not bauplan().get("ansehen", []).any(func(e): return Spiel.eintrag_passt(e))
+	):
 		Hinweise.objekt_beruehrt(objekt_id())
 		await Spiel.sagen("MAX", "W1_WECH_MAX_0106")
 		return "W1_WECH_MAX_0106"

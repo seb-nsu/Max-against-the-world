@@ -133,9 +133,11 @@ func zeigen() -> void:
 			b.text = ("> " if z.schritt == Zustand.notizbuch_ziel else "") + tr(z.text_key)
 			b.flat = true
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.pressed.connect(func():
-				Zustand.notizbuch_ziel = z.schritt
-				zeigen())
+			b.pressed.connect(
+				func():
+					Zustand.notizbuch_ziel = z.schritt
+					zeigen()
+			)
 			eintraege.append(b)
 	elif seite == 1:
 		for key in regeln():
@@ -150,7 +152,11 @@ func zeigen() -> void:
 	if eintraege.is_empty():
 		var l := Label.new()
 		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
-		l.text = tr(["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(seite, 0, 2)])
+		l.text = tr(
+			["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(
+				seite, 0, 2
+			)]
+		)
 		eintraege.append(l)
 	for e in eintraege:
 		if e is Label:

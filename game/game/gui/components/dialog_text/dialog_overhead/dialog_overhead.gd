@@ -5,7 +5,7 @@ extends PopochiuDialogText
 #region Private ####################################################################################
 func _modify_size(msg: String, target_position: Vector2) -> void:
 	var calc_size := await _calculate_size(msg)
-	
+
 	# Define size and position (before calculating overflow)
 	rich_text_label.size = calc_size
 	rich_text_label.position = target_position - rich_text_label.size / 2.0
@@ -43,6 +43,5 @@ func _get_icon_from_position() -> float:
 
 func _get_icon_to_position() -> float:
 	return rich_text_label.size.y / 2.0 + 3.0
-
 
 #endregion

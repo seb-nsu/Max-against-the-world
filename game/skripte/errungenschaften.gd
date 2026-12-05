@@ -30,8 +30,20 @@ const LISTE := [
 	{id = "EMPFANG", wenn = {schalter = "P0_P3_GELOEST"}},
 	{id = "ZIEGENFLUESTERER", wenn = {raetsel = "welt-1:R4"}},
 	{id = "OHNE_PFOTE_1", wenn = {ohne_pfote = "welt-1"}},
-	{id = "FUENFKAMPF", wenn = {alle_schalter = ["W2_LAUF_BESTLEISTUNG", "W2_HEBEL_BESTLEISTUNG",
-		"W2_SPEER_BESTLEISTUNG", "W2_DISKUS_BESTLEISTUNG", "W2_RINGEN_BESTLEISTUNG"]}},
+	{
+		id = "FUENFKAMPF",
+		wenn =
+		{
+			alle_schalter =
+			[
+				"W2_LAUF_BESTLEISTUNG",
+				"W2_HEBEL_BESTLEISTUNG",
+				"W2_SPEER_BESTLEISTUNG",
+				"W2_DISKUS_BESTLEISTUNG",
+				"W2_RINGEN_BESTLEISTUNG"
+			]
+		}
+	},
 	{id = "OHNE_PFOTE_2", wenn = {ohne_pfote = "welt-2"}},
 	{id = "DEJA_VU", wenn = {wert = "W3_SIMULATION_BESUCHE", mindestens = 3}},
 	{id = "FREUND_0815", wenn = {schalter = "W3_FREUND_0815"}},
@@ -52,7 +64,7 @@ const WELT_ENDE := {
 	"welt-4": {raetsel = "welt-4:R13"},
 }
 
-var _frei := {}          # ID → Datum (Text)
+var _frei := {}  # ID → Datum (Text)
 var _pruefen_geplant := false
 var _steam: Object = null
 
@@ -124,8 +136,10 @@ func erfuellt(wenn: Dictionary) -> bool:
 		var teile: PackedStringArray = str(wenn.raetsel).split(":")
 		return Zustand.geloest(teile[1], teile[0])
 	if wenn.has("ohne_pfote"):
-		return welt_beendet(wenn.ohne_pfote) \
+		return (
+			welt_beendet(wenn.ohne_pfote)
 			and int(Zustand.stufe3_zaehler.get(wenn.ohne_pfote, 0)) == 0
+		)
 	if wenn.has("nahansichten"):
 		var alle := alle_nahansichten()
 		return not alle.is_empty() and alle.all(func(n): return n in Zustand.nahansichten)
@@ -151,6 +165,7 @@ func alle_nahansichten() -> Array:
 
 
 #endregion
+
 
 #region Datei und Steam #############################################################################
 func laden() -> void:
@@ -191,6 +206,5 @@ func _steam_abgleichen() -> void:
 		_steam.call("setAchievement", id)
 	if not _frei.is_empty():
 		_steam.call("storeStats")
-
 
 #endregion

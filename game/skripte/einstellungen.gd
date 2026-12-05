@@ -21,28 +21,48 @@ const BUSSE := {gesamt = "Master", musik = "Musik", geraeusche = "Geraeusche", s
 const FENSTERMODI := ["fenster", "vollbild", "randlos"]
 ## Fenstergröße: Vielfache der Grundauflösung (tools/aufloesung.py)
 const FENSTER_STUFEN := [2, 3, 4]
-const BILDRATEN := [30, 60, 120, 0]           # 0 = unbegrenzt
+const BILDRATEN := [30, 60, 120, 0]  # 0 = unbegrenzt
 const TEXT_TEMPI := {langsam = 0.05, normal = 0.025, schnell = 0.01, sofort = 0.0}
 const SPRACHEN := ["de", "en"]
 ## Große Schrift vergrößert die Textebene um ein Viertel (05-spielsysteme.md, Schrift)
 const GROSS_FAKTOR := 1.25
 ## Aktionen, die der Spieler neu belegen darf (Reihenfolge = Reihenfolge im Menü)
-const BELEGBAR := ["cq_text_weiter", "cq_figur_wechseln", "cq_hotspots_zeigen", "cq_pause",
-	"cq_schnellspeichern", "cq_schnellladen"]
+const BELEGBAR := [
+	"cq_text_weiter",
+	"cq_figur_wechseln",
+	"cq_hotspots_zeigen",
+	"cq_pause",
+	"cq_schnellspeichern",
+	"cq_schnellladen"
+]
 
 const STANDARD := {
-	gesamt = 80, musik = 70, geraeusche = 80, stimmen = 90, stumm_im_hintergrund = true,
-	fenstermodus = "fenster", fenster_stufe = 3, vsync = true, bildrate = 60,
-	sprache = "de", text_tempo = "normal", text_auto = false, untertitel = true,
-	grosse_schrift = false, hotspots_dauerhaft = false, hotspot_namen = true, wackeln_aus = false,
-	flackern_reduzieren = false, farbenblind = false,
+	gesamt = 80,
+	musik = 70,
+	geraeusche = 80,
+	stimmen = 90,
+	stumm_im_hintergrund = true,
+	fenstermodus = "fenster",
+	fenster_stufe = 3,
+	vsync = true,
+	bildrate = 60,
+	sprache = "de",
+	text_tempo = "normal",
+	text_auto = false,
+	untertitel = true,
+	grosse_schrift = false,
+	hotspots_dauerhaft = false,
+	hotspot_namen = true,
+	wackeln_aus = false,
+	flackern_reduzieren = false,
+	farbenblind = false,
 	brabbel = true,  # Brabbel-Laute statt Stille, solange es keine Stimmdateien gibt (P4)
 	platzhalter_klang = true,  # erzeugte Töne für Geräusche und Jingles ohne Datei
 	steuerung_hinweis = true,  # Steuerungshilfe nach dem Einstieg (U5, oberflaeche/steuerung_hinweis.gd)
 }
 
 var _werte := {}
-var _tasten := {}   # Aktion → Keycode, nur geänderte
+var _tasten := {}  # Aktion → Keycode, nur geänderte
 var _erster_start := true
 
 
@@ -116,6 +136,7 @@ func speichern() -> void:
 
 #endregion
 
+
 #region Anwenden ###################################################################################
 func anwenden() -> void:
 	for k in STANDARD:
@@ -137,7 +158,8 @@ func _anwenden_eins(k: String) -> void:
 			_fenster_anwenden()
 		"vsync":
 			DisplayServer.window_set_vsync_mode(
-				DisplayServer.VSYNC_ENABLED if wert("vsync") else DisplayServer.VSYNC_DISABLED)
+				DisplayServer.VSYNC_ENABLED if wert("vsync") else DisplayServer.VSYNC_DISABLED
+			)
 		"bildrate":
 			Engine.max_fps = int(wert("bildrate"))
 		"sprache":
@@ -172,7 +194,8 @@ func _fenster_anwenden() -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			var basis := Vector2i(
 				int(ProjectSettings.get_setting("display/window/size/viewport_width")),
-				int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+				int(ProjectSettings.get_setting("display/window/size/viewport_height"))
+			)
 			var groesse := basis * int(wert("fenster_stufe"))
 			if Engine.is_embedded_in_editor():
 				return  # im Spiel-Reiter des Editors bestimmt der Editor die Größe
@@ -193,7 +216,9 @@ static func fenster_aus() -> bool:
 ## Schriftgröße in logischen Einheiten (×4 bei 1080p), mit „Große Schrift“ um ein Viertel größer.
 ## Schriftgrößen im Code sind für 480×270 angegeben; bei 640×360 wachsen sie mit, damit Text auf dem
 ## Bildschirm gleich groß bleibt (tools/aufloesung.py, Entscheidung 10. November 2026).
-static var _aufloesung := float(ProjectSettings.get_setting("display/window/size/viewport_height", 270)) / 270.0
+static var _aufloesung := (
+	float(ProjectSettings.get_setting("display/window/size/viewport_height", 270)) / 270.0
+)
 
 
 func schrift(groesse: int) -> int:
@@ -209,6 +234,7 @@ func _schrift_anwenden() -> void:
 
 
 #endregion
+
 
 #region Tastenbelegung #############################################################################
 ## Erste Taste einer Aktion (für die Anzeige im Menü), 0 = keine.
@@ -235,6 +261,5 @@ func _taste_setzen(aktion: String, keycode: int) -> void:
 	var neu := InputEventKey.new()
 	neu.keycode = keycode
 	InputMap.action_add_event(aktion, neu)
-
 
 #endregion

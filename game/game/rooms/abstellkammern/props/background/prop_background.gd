@@ -11,6 +11,8 @@ func _on_click() -> void:
 	# Replace the call to E.command_fallback() with your own logic.
 	PopochiuUtils.e.command_fallback()
 	# Example: make the player walk to this prop, face it, then say a line:
+
+
 #	await C.player.walk_to_clicked()
 #	await C.player.face_clicked()
 #	await C.player.say("Not picking that up!")
@@ -28,6 +30,8 @@ func _on_right_click() -> void:
 	# Replace the call to E.command_fallback() with your own logic.
 	PopochiuUtils.e.command_fallback()
 	# Example: make the player face this prop and say a line:
+
+
 #	await C.player.face_clicked()
 #	await C.player.say("A deck of cards")
 
@@ -43,6 +47,8 @@ func _on_item_used(_item: PopochiuInventoryItem) -> void:
 	# Replace the call to E.command_fallback() with your own logic.
 	PopochiuUtils.e.command_fallback()
 	# Example: if the Key is used on this prop, make the player speak.
+
+
 #	if _item == I.Key:
 #		await C.player.say("This stuff has no lock!")
 
@@ -68,7 +74,6 @@ func _on_movement_started() -> void:
 func _on_movement_ended() -> void:
 	pass
 
-
 #endregion
 
 #region Public #####################################################################################
@@ -86,6 +91,5 @@ func _on_movement_ended() -> void:
 # prop is the target.
 # This keeps the code way more tidy and organized with GUIs with many different commands,
 # as opposed to having a single `match` statement in the general-use methods.
-
 
 #endregion

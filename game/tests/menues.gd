@@ -86,27 +86,51 @@ func _einstellungen(einst) -> void:
 	einst.setze("musik", 40)
 	var bus := AudioServer.get_bus_index("Musik")
 	pruefe(bus >= 0, "Bus Musik vorhanden")
-	pruefe(is_equal_approx(AudioServer.get_bus_volume_db(bus), linear_to_db(0.4)), "Musik-Bus auf 40 %")
+	pruefe(
+		is_equal_approx(AudioServer.get_bus_volume_db(bus), linear_to_db(0.4)), "Musik-Bus auf 40 %"
+	)
 	einst.setze("stimmen", 0)
 	pruefe(AudioServer.is_bus_mute(AudioServer.get_bus_index("Stimmen")), "Stimmen 0 = stumm")
 	pruefe(not einst.erster_start(), "nach dem Speichern kein erster Start mehr")
 	var cfg := ConfigFile.new()
-	pruefe(cfg.load(einst.datei) == OK and cfg.get_value("optionen", "musik") == 40, "Musik 40 in der Datei")
+	pruefe(
+		cfg.load(einst.datei) == OK and cfg.get_value("optionen", "musik") == 40,
+		"Musik 40 in der Datei"
+	)
 	einst.setze("grosse_schrift", true)
-	pruefe(einst.schrift(10) == roundi(10 * einst._aufloesung * 1.25) and einst.schrift(12) == roundi(12 * einst._aufloesung * 1.25), "große Schrift: ein Viertel größer")
+	pruefe(
+		(
+			einst.schrift(10) == roundi(10 * einst._aufloesung * 1.25)
+			and einst.schrift(12) == roundi(12 * einst._aufloesung * 1.25)
+		),
+		"große Schrift: ein Viertel größer"
+	)
 	einst.taste_belegen("cq_figur_wechseln", KEY_F)
 	pruefe(einst.taste("cq_figur_wechseln") == KEY_F, "Figur wechseln auf F")
 	einst.laden()
-	pruefe(einst.wert("musik") == 40 and einst.wert("grosse_schrift") == true, "Werte nach erneutem Laden")
+	pruefe(
+		einst.wert("musik") == 40 and einst.wert("grosse_schrift") == true,
+		"Werte nach erneutem Laden"
+	)
 	einst.zuruecksetzen()
-	pruefe(einst.wert("musik") == 70 and einst.schrift(10) == roundi(10 * einst._aufloesung), "Zurücksetzen")
+	pruefe(
+		einst.wert("musik") == 70 and einst.schrift(10) == roundi(10 * einst._aufloesung),
+		"Zurücksetzen"
+	)
 	pruefe(einst.taste("cq_figur_wechseln") == KEY_TAB, "Zurücksetzen: Tab wieder Figur wechseln")
 	pruefe(einst.taste("cq_pause") == KEY_ESCAPE, "Pause auf Esc")
-	pruefe(einst.taste("cq_schnellspeichern") == KEY_F6 and einst.taste("cq_schnellladen") == KEY_F9,
-		"Schnellspeichern F6, Schnellladen F9 (U4: F5 startet im Editor)")
-	pruefe(InputMap.has_action("cq_reiter_vor") and _pad_taste("cq_pause", JOY_BUTTON_START)
-		and _pad_taste("cq_figur_wechseln", JOY_BUTTON_LEFT_SHOULDER),
-		"Controller-Tasten auch nach dem Zurücksetzen")
+	pruefe(
+		einst.taste("cq_schnellspeichern") == KEY_F6 and einst.taste("cq_schnellladen") == KEY_F9,
+		"Schnellspeichern F6, Schnellladen F9 (U4: F5 startet im Editor)"
+	)
+	pruefe(
+		(
+			InputMap.has_action("cq_reiter_vor")
+			and _pad_taste("cq_pause", JOY_BUTTON_START)
+			and _pad_taste("cq_figur_wechseln", JOY_BUTTON_LEFT_SHOULDER)
+		),
+		"Controller-Tasten auch nach dem Zurücksetzen"
+	)
 
 
 func _klang(klang) -> void:
@@ -117,7 +141,10 @@ func _klang(klang) -> void:
 	pruefe(klang.fehlend.has("musik/gibt_es_nicht"), "fehlende Musik gemerkt")
 	klang.geraeusch("ui_klick")
 	klang.jingle("geloest")
-	pruefe(klang.protokoll.slice(-2) == ["geraeusch/ui_klick", "jingle/geloest"], "Protokoll der Klänge")
+	pruefe(
+		klang.protokoll.slice(-2) == ["geraeusch/ui_klick", "jingle/geloest"],
+		"Protokoll der Klänge"
+	)
 	klang.zeile("MAX", "P0_WOHN_MAX_0010", "Ein Balken. Ein einziger Balken.")
 	pruefe(klang.fehlend.has("stimme/de/P0_WOHN_MAX_0010"), "fehlende Stimme gemerkt")
 	pruefe(klang.silben("Ein Balken") == 3, "Silben zählen")
@@ -137,17 +164,32 @@ func _hauptmenue(spiel, einst) -> void:
 	var neu: PackedStringArray = spiel.neustart_argumente()
 	var rd := neu.find("--rendering-driver")
 	var ad := neu.find("--audio-driver")
-	pruefe(rd >= 0 and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
-		and ad >= 0 and neu[ad + 1] == AudioServer.get_driver_name(),
-		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu])
+	pruefe(
+		(
+			rd >= 0
+			and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
+			and ad >= 0
+			and neu[ad + 1] == AudioServer.get_driver_name()
+		),
+		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu]
+	)
 	var sprache_vorher := TranslationServer.get_locale()
 	var opt_skript := load("res://oberflaeche/optionen.gd")
 	TranslationServer.set_locale("de")
-	pruefe(opt_skript.tasten_text("Space") == "Leertaste" and opt_skript.tasten_text("Shift+S") == "Umschalt+S"
-		and opt_skript.tasten_text("F") == "F", "Tastennamen deutsch (R5-P-06)")
+	pruefe(
+		(
+			opt_skript.tasten_text("Space") == "Leertaste"
+			and opt_skript.tasten_text("Shift+S") == "Umschalt+S"
+			and opt_skript.tasten_text("F") == "F"
+		),
+		"Tastennamen deutsch (R5-P-06)"
+	)
 	var zeiger := load("res://game/gui/components/hover_text/hover_text_custom.gd")
 	var satz: String = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
-	pruefe(satz == "Moderworts Zeugnis benutzen mit Moderwort", "Zeigertext als ganzer Satz (GD-P-02): " + satz)
+	pruefe(
+		satz == "Moderworts Zeugnis benutzen mit Moderwort",
+		"Zeigertext als ganzer Satz (GD-P-02): " + satz
+	)
 	TranslationServer.set_locale("en")
 	pruefe(opt_skript.tasten_text("Escape") == "Escape", "Tastennamen englisch unverändert")
 	satz = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
@@ -157,26 +199,54 @@ func _hauptmenue(spiel, einst) -> void:
 	pruefe(not menue.hinweis_offen() and not einst.erster_start(), "Hinweis bestätigt")
 	var gesperrt := false
 	for c in menue.get_children():
-		if c is Control and not c is ColorRect and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.get_child_count() == 0:
+		if (
+			c is Control
+			and not c is ColorRect
+			and c.mouse_filter == Control.MOUSE_FILTER_STOP
+			and c.get_child_count() == 0
+		):
 			gesperrt = true
-	pruefe(gesperrt, "nach „Verstanden“ kurz keine Klicks: Doppelklick trifft nicht „Beenden“ (GD-P-01)")
+	pruefe(
+		gesperrt,
+		"nach „Verstanden“ kurz keine Klicks: Doppelklick trifft nicht „Beenden“ (GD-P-01)"
+	)
 	pruefe(menue._knoepfe.size() == 6, "sechs Kanäle")
 	var titel: Label = menue._haupt.get_node("Titel")
-	pruefe(titel.get_theme_font("font").resource_path.ends_with("pixelify-sans.ttf")
-		and menue._knoepfe[1].get_theme_font("font").resource_path.ends_with("nunito-extrabold.ttf"),
-		"Schriften im Hauptmenü: Titel in Pixelify Sans, Menüpunkte in Nunito (%s, %s)"
-		% [titel.get_theme_font("font").resource_path.get_file(), menue._knoepfe[1].get_theme_font("font").resource_path.get_file()])
+	pruefe(
+		(
+			titel.get_theme_font("font").resource_path.ends_with("pixelify-sans.ttf")
+			and menue._knoepfe[1].get_theme_font("font").resource_path.ends_with(
+				"nunito-extrabold.ttf"
+			)
+		),
+		(
+			"Schriften im Hauptmenü: Titel in Pixelify Sans, Menüpunkte in Nunito (%s, %s)"
+			% [
+				titel.get_theme_font("font").resource_path.get_file(),
+				menue._knoepfe[1].get_theme_font("font").resource_path.get_file()
+			]
+		)
+	)
 	pruefe(menue._knoepfe[0].disabled, "Fortsetzen ohne Spielstand aus")
 	pruefe(menue._kanal == 1, "ohne Spielstand steht Kanal 2 (Neues Spiel)")
 	menue._ausloesen(3)
 	await _warten()
 	var opt = menue.unter_offen()
 	pruefe(opt != null and opt._reiter.get_tab_count() == 5, "Optionen mit fünf Reitern")
-	pruefe(opt._schalter_aus.is_empty() and not opt._schalter_an["untertitel"].disabled
-		and not opt._schalter_an["farbenblind"].disabled and not opt._schalter_an["wackeln_aus"].disabled,
-		"Optionen: kein Schalter ist mehr ausgegraut, Untertitel, Wackeln und Farbenblind-Hilfe sind bedienbar")
+	pruefe(
+		(
+			opt._schalter_aus.is_empty()
+			and not opt._schalter_an["untertitel"].disabled
+			and not opt._schalter_an["farbenblind"].disabled
+			and not opt._schalter_an["wackeln_aus"].disabled
+		),
+		"Optionen: kein Schalter ist mehr ausgegraut, Untertitel, Wackeln und Farbenblind-Hilfe sind bedienbar"
+	)
 	opt._schalter_an["wackeln_aus"].button_pressed = true
-	pruefe(einst.wert("wackeln_aus"), "Optionen: Schalter „Bildschirmwackeln aus“ stellt die Einstellung um")
+	pruefe(
+		einst.wert("wackeln_aus"),
+		"Optionen: Schalter „Bildschirmwackeln aus“ stellt die Einstellung um"
+	)
 	opt._schalter_an["wackeln_aus"].button_pressed = false
 	var rb := InputEventAction.new()
 	rb.action = "cq_reiter_vor"
@@ -191,8 +261,16 @@ func _hauptmenue(spiel, einst) -> void:
 	opt.zurueck.emit()
 	await _warten()
 	pruefe(menue.unter_offen() == null and menue._haupt.visible, "Optionen geschlossen")
-	pruefe(menue._knoepfe[1].text.ends_with(TranslationServer.translate(menue.KANAELE[1][0])) and titel.text == TranslationServer.translate("UI_SPIELTITEL"),
-		"Sprachwechsel: Hauptmenü gleich in der neuen Sprache (R5-P-02): %s" % menue._knoepfe[1].text)
+	pruefe(
+		(
+			menue._knoepfe[1].text.ends_with(TranslationServer.translate(menue.KANAELE[1][0]))
+			and titel.text == TranslationServer.translate("UI_SPIELTITEL")
+		),
+		(
+			"Sprachwechsel: Hauptmenü gleich in der neuen Sprache (R5-P-02): %s"
+			% menue._knoepfe[1].text
+		)
+	)
 	TranslationServer.set_locale("de")
 	menue.texte_auffrischen(menue._haupt)
 	menue._ausloesen(4)
@@ -217,10 +295,17 @@ func _hauptmenue(spiel, einst) -> void:
 	# Grenzen der Spielauflösung haben, sonst sitzt der Raum um 160×90 Pixel verschoben.
 	await _warten(5)
 	var kamera: Camera2D = root.get_node("E").camera
-	pruefe(kamera.limit_right == 640 and kamera.limit_bottom == 360
-		and root.canvas_transform.origin.is_equal_approx(Vector2.ZERO),
-		"Neues Spiel aus dem Hauptmenü: Raum sitzt richtig im Bild (Grenzen %d×%d, Versatz %s)"
-		% [kamera.limit_right, kamera.limit_bottom, root.canvas_transform.origin])
+	pruefe(
+		(
+			kamera.limit_right == 640
+			and kamera.limit_bottom == 360
+			and root.canvas_transform.origin.is_equal_approx(Vector2.ZERO)
+		),
+		(
+			"Neues Spiel aus dem Hauptmenü: Raum sitzt richtig im Bild (Grenzen %d×%d, Versatz %s)"
+			% [kamera.limit_right, kamera.limit_bottom, root.canvas_transform.origin]
+		)
+	)
 	pruefe(spiel.hud.visible, "HUD im Spiel wieder an")
 	var gui_ebene = root.get_node("E").get_node("GraphicInterfaceLayer")
 	pruefe(gui_ebene.visible, "Popochiu-Oberfläche wieder an")
@@ -244,7 +329,9 @@ func _pausemenue(spiel) -> void:
 	pruefe(_kacheln(p._unter) == 12, "Speichern: zwölf Plätze")
 	p._unter._gewaehlt_von(2, false)
 	await _warten()
-	pruefe(not root.get_node("Spielstand").saveload.kopf_lesen(2).is_empty(), "auf Platz 2 gespeichert")
+	pruefe(
+		not root.get_node("Spielstand").saveload.kopf_lesen(2).is_empty(), "auf Platz 2 gespeichert"
+	)
 	p._unter_schliessen()
 	await _warten()
 	p._zum_hauptmenue()
@@ -272,8 +359,14 @@ func _fortsetzen(spiel) -> void:
 	spiel.start_platz = 7
 	menue._kanal_waehlen(1, true)
 	menue._ausloesen(1)
-	pruefe(menue._neu_sicher and spiel.start_platz == 7
-		and menue._kanal_info.text == tr("UI_MENUE_NEUES_SPIEL_SICHER"), "Neues Spiel mit Spielstand: erst die Nachfrage")
+	pruefe(
+		(
+			menue._neu_sicher
+			and spiel.start_platz == 7
+			and menue._kanal_info.text == tr("UI_MENUE_NEUES_SPIEL_SICHER")
+		),
+		"Neues Spiel mit Spielstand: erst die Nachfrage"
+	)
 	menue._kanal_waehlen(0, true)
 	pruefe(not menue._neu_sicher, "Kanalwechsel nimmt die Nachfrage zurück")
 	spiel.start_platz = -1
@@ -288,7 +381,10 @@ func _fortsetzen(spiel) -> void:
 	root.get_node("R").current._on_room_transition_finished()
 	pruefe(await _warten_bis(func(): return geladen[0] == 2, 20.0), "Startraum lädt Platz 2")
 	pruefe(spiel.start_platz == -1, "Startplatz verbraucht")
-	pruefe(await _warten_bis(func(): return _im_raum("Wohnzimmer"), 20.0), "nach dem Laden im Wohnzimmer")
+	pruefe(
+		await _warten_bis(func(): return _im_raum("Wohnzimmer"), 20.0),
+		"nach dem Laden im Wohnzimmer"
+	)
 
 
 func _loeschen() -> void:
@@ -314,21 +410,36 @@ func _loeschen() -> void:
 			break
 	pruefe(leer != null and leer.disabled, "Löschmodus: leere Plätze nicht wählbar")
 	plaetze._gewaehlt_von(5, true)
-	pruefe(FileAccess.file_exists(CQSaveLoad.platz_pfad(5))
-		and plaetze._hinweis.text == tr("UI_LOESCHEN_SICHER"), "Löschen: erst die Nachfrage")
+	pruefe(
+		(
+			FileAccess.file_exists(CQSaveLoad.platz_pfad(5))
+			and plaetze._hinweis.text == tr("UI_LOESCHEN_SICHER")
+		),
+		"Löschen: erst die Nachfrage"
+	)
 	plaetze._gewaehlt_von(5, true)
 	await _warten()
-	pruefe(not FileAccess.file_exists(CQSaveLoad.platz_pfad(5))
-		and not FileAccess.file_exists(spielstand.vorschau_pfad(5)), "Löschen: Spielstand und Vorschaubild weg")
-	pruefe(not plaetze._loeschen and plaetze._hinweis.text == tr("UI_GELOESCHT"), "Löschen: Meldung, Löschmodus aus")
+	pruefe(
+		(
+			not FileAccess.file_exists(CQSaveLoad.platz_pfad(5))
+			and not FileAccess.file_exists(spielstand.vorschau_pfad(5))
+		),
+		"Löschen: Spielstand und Vorschaubild weg"
+	)
+	pruefe(
+		not plaetze._loeschen and plaetze._hinweis.text == tr("UI_GELOESCHT"),
+		"Löschen: Meldung, Löschmodus aus"
+	)
 	pruefe(FileAccess.file_exists(CQSaveLoad.platz_pfad(2)), "Löschen: andere Plätze bleiben")
 	# Abbrechen löscht nichts
 	plaetze._loeschmodus(true)
 	plaetze._gewaehlt_von(2, true)
 	plaetze._loeschmodus(false)
 	await _warten()
-	pruefe(not plaetze._loeschen and FileAccess.file_exists(CQSaveLoad.platz_pfad(2)),
-		"Nicht löschen: Modus aus, Platz 2 bleibt")
+	pruefe(
+		not plaetze._loeschen and FileAccess.file_exists(CQSaveLoad.platz_pfad(2)),
+		"Nicht löschen: Modus aus, Platz 2 bleibt"
+	)
 	plaetze.zurueck.emit()
 	await _warten()
 	pruefe(menue._neuester != 5, "Fortsetzen zeigt nicht mehr auf den gelöschten Platz")
@@ -350,10 +461,18 @@ func _controller(spiel) -> void:
 	pad.zeiger_setzen(Vector2(0, 213))
 	await _warten()
 	pad.springen(Vector2.RIGHT)
-	pruefe(pad.zeiger.x > 0 and pad.zeiger in pad.ziele_sammeln(), "Steuerkreuz springt zum nächsten Ziel")
+	pruefe(
+		pad.zeiger.x > 0 and pad.zeiger in pad.ziele_sammeln(),
+		"Steuerkreuz springt zum nächsten Ziel"
+	)
 	# B auf einem Hotspot: ansehen wie mit Rechtsklick
-	await _warten_bis(func(): return not root.get_node("Spielstand").beschaeftigt() \
-		and not root.get_node("G").is_blocked, 20.0)
+	await _warten_bis(
+		func():
+			return (
+				not root.get_node("Spielstand").beschaeftigt() and not root.get_node("G").is_blocked
+			),
+		20.0
+	)
 	var vorher: int = spiel.protokoll.size()
 	var mitte := punkte.filter(func(q): return q.y > 80 and q.y < 307)
 	var ziel: Vector2 = mitte[0] if not mitte.is_empty() else punkte[0]
@@ -363,8 +482,10 @@ func _controller(spiel) -> void:
 	await physics_frame
 	pad._klick(MOUSE_BUTTON_RIGHT, true)
 	pad._klick(MOUSE_BUTTON_RIGHT, false)
-	pruefe(await _warten_bis(func(): return spiel.protokoll.size() > vorher, 10.0),
-		"B sieht den Hotspot unter dem Zeiger an")
+	pruefe(
+		await _warten_bis(func(): return spiel.protokoll.size() > vorher, 10.0),
+		"B sieht den Hotspot unter dem Zeiger an"
+	)
 	await _warten_bis(func(): return not root.get_node("E").playing_queue, 10.0)
 	var maus := InputEventMouseMotion.new()
 	maus.position = ziel + Vector2(53, 0)
@@ -391,9 +512,20 @@ func _errungenschaften(erg) -> void:
 	zustand.stufe3_zaehler.clear()
 	zustand.setze_wert("ZWISCHENSPIEL", 2)
 	await _warten()
-	pruefe(erg.ist_frei("OHNE_PFOTE_1") and erg.ist_frei("OHNE_PFOTE_2")
-		and not erg.ist_frei("OHNE_PFOTE_3"), "Ohne Pfote für Welt 1 und 2")
-	for s in ["W2_LAUF_BESTLEISTUNG", "W2_HEBEL_BESTLEISTUNG", "W2_SPEER_BESTLEISTUNG", "W2_DISKUS_BESTLEISTUNG"]:
+	pruefe(
+		(
+			erg.ist_frei("OHNE_PFOTE_1")
+			and erg.ist_frei("OHNE_PFOTE_2")
+			and not erg.ist_frei("OHNE_PFOTE_3")
+		),
+		"Ohne Pfote für Welt 1 und 2"
+	)
+	for s in [
+		"W2_LAUF_BESTLEISTUNG",
+		"W2_HEBEL_BESTLEISTUNG",
+		"W2_SPEER_BESTLEISTUNG",
+		"W2_DISKUS_BESTLEISTUNG"
+	]:
 		zustand.setze(s)
 	await _warten()
 	pruefe(not erg.ist_frei("FUENFKAMPF"), "Fünfkampf nicht mit vier Bestleistungen")
@@ -414,8 +546,10 @@ func _errungenschaften(erg) -> void:
 	zustand.laden(gesichert)
 	await _warten()
 	erg.laden()
-	pruefe(erg.ist_frei("EMPFANG") and erg.ist_frei("NEUGIER") and erg.anzahl_frei() == 6,
-		"Errungenschaften bleiben über Spielstände (Datei)")
+	pruefe(
+		erg.ist_frei("EMPFANG") and erg.ist_frei("NEUGIER") and erg.anzahl_frei() == 6,
+		"Errungenschaften bleiben über Spielstände (Datei)"
+	)
 	erg.freischalten("GIBT_ES_NICHT")
 	pruefe(erg.anzahl_frei() == 6, "unbekannte ID wird ignoriert")
 
@@ -437,14 +571,23 @@ func _steuerhilfe(spiel, einst) -> void:
 		root.add_child(tafel)
 		await _warten()
 		var zeilen: Array = tafel.zeilen()
-		pruefe(zeilen.size() == 7, "Steuerungshilfe %s: sieben Zeilen" % ("Gamepad" if pad else "Maus"))
+		pruefe(
+			zeilen.size() == 7, "Steuerungshilfe %s: sieben Zeilen" % ("Gamepad" if pad else "Maus")
+		)
 		for z in zeilen:
-			pruefe(not str(z[0]).begins_with("UI_") and not str(z[1]).begins_with("UI_"),
-				"Steuerungshilfe: Text übersetzt (%s)" % str(z))
+			pruefe(
+				not str(z[0]).begins_with("UI_") and not str(z[1]).begins_with("UI_"),
+				"Steuerungshilfe: Text übersetzt (%s)" % str(z)
+			)
 		if not pad:
-			pruefe(zeilen[4][0] != "–" and zeilen[6][0] != "–", "Steuerungshilfe: Tasten aus der Belegung")
+			pruefe(
+				zeilen[4][0] != "–" and zeilen[6][0] != "–",
+				"Steuerungshilfe: Tasten aus der Belegung"
+			)
 			tafel.schliessen()
-			pruefe(einst.wert("steuerung_hinweis") == true, "ohne Haken bleibt die Steuerungshilfe an")
+			pruefe(
+				einst.wert("steuerung_hinweis") == true, "ohne Haken bleibt die Steuerungshilfe an"
+			)
 		else:
 			tafel._nicht_mehr.button_pressed = true
 			tafel.schliessen()
@@ -462,7 +605,9 @@ func _pad_taste(aktion: String, knopf: JoyButton) -> bool:
 
 func _im_raum(sn: String) -> bool:
 	var r = root.get_node("R")
-	return root.get_node("E").in_room and is_instance_valid(r.current) and r.current.script_name == sn
+	return (
+		root.get_node("E").in_room and is_instance_valid(r.current) and r.current.script_name == sn
+	)
 
 
 func _kacheln(seite: Control, nur_gesperrt := false) -> int:

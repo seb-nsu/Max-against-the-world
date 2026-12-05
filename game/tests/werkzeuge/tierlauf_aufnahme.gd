@@ -31,7 +31,9 @@ func _lauf() -> void:
 	S.in_szene = 0
 	for versuch in 3:
 		root.get_node("R").goto_room(root.get_node("Bauplan").raum_script_name("savanne"))
-		await _warte_bis(func(): return _raum_id() == "savanne" and root.get_node("E").in_room, 15.0)
+		await _warte_bis(
+			func(): return _raum_id() == "savanne" and root.get_node("E").in_room, 15.0
+		)
 		await _warte_bis(func(): return S.in_szene == 0, 30.0)
 		if _raum_id() == "savanne":
 			break

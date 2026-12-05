@@ -32,16 +32,21 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			if Zustand.geloest("R8"):
 				await Spiel.ersatz()
 				return
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_DORF_MAX_1140"),
-				_r8_setzen,
-				Spiel.z("NAR", "W1_DORF_NAR_1150"),
-				Spiel.z("MAX", "W1_DORF_MAX_1160"),
-				Spiel.z("PIX", "W1_DORF_PIX_1170"),
-				Spiel.z("TOA", "W1_DORF_TOA_1180"),
-				Spiel.z("MAX", "W1_DORF_MAX_1190"),
-				Spiel.z("TOA", "W1_DORF_TOA_1200"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_DORF_MAX_1140"),
+						_r8_setzen,
+						Spiel.z("NAR", "W1_DORF_NAR_1150"),
+						Spiel.z("MAX", "W1_DORF_MAX_1160"),
+						Spiel.z("PIX", "W1_DORF_PIX_1170"),
+						Spiel.z("TOA", "W1_DORF_TOA_1180"),
+						Spiel.z("MAX", "W1_DORF_MAX_1190"),
+						Spiel.z("TOA", "W1_DORF_TOA_1200"),
+					]
+				)
+			)
 			_r8_setzen()
 		_:
 			await super(item)
@@ -82,9 +87,14 @@ func _ranke_waechst() -> void:
 		return
 	var unten := ranke.position.y
 	var ziel_skala := ranke.scale
-	ranke.scale = Vector2(ziel_skala.x, 0.02)   # Ursprung links unten: nur in der Höhe wachsen
+	ranke.scale = Vector2(ziel_skala.x, 0.02)  # Ursprung links unten: nur in der Höhe wachsen
 	var t := create_tween()
-	t.tween_property(ranke, "scale", Vector2(ziel_skala.x, ziel_skala.y * 1.06), 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	(
+		t
+		. tween_property(ranke, "scale", Vector2(ziel_skala.x, ziel_skala.y * 1.06), 1.4)
+		. set_trans(Tween.TRANS_BACK)
+		. set_ease(Tween.EASE_OUT)
+	)
 	t.tween_property(ranke, "scale", ziel_skala, 0.25)
 	CQEffekte.wackeln(0.8, 1.2)
 	await t.finished

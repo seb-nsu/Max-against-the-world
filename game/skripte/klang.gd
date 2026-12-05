@@ -17,8 +17,10 @@ extends Node
 ## (Option platzhalter_klang, skripte/platzhalter_klang.gd). Headless bleibt beides still.
 
 const ORDNER := {
-	musik = "res://audio/musik/", jingle = "res://audio/jingles/",
-	geraeusch = "res://audio/geraeusche/", stimme = "res://audio/stimmen/",
+	musik = "res://audio/musik/",
+	jingle = "res://audio/jingles/",
+	geraeusch = "res://audio/geraeusche/",
+	stimme = "res://audio/stimmen/",
 }
 const ENDUNGEN := ["ogg", "wav", "mp3"]
 const UEBERBLENDEN := 1.0
@@ -35,14 +37,37 @@ const TUPFER_ABSTAND := [14.0, 32.0]
 ## Brabbel: Grundton (Hz) und Silben je Sekunde je Sprecherkürzel (04-audio.md, Stimmen)
 ## Hauptfiguren fest (Stimmen-Tabelle in 04-audio.md); alle anderen bekommen Werte aus ihrem Kürzel.
 const BRABBEL := {
-	MAX = [150.0, 7.0], PIX = [120.0, 6.0], OPA = [170.0, 6.5], TOA = [420.0, 11.0],
-	OMA = [230.0, 6.5], ZEL = [260.0, 8.0], MOD = [200.0, 7.5], HUM = [130.0, 6.0],
-	ALW = [190.0, 5.5], GOL = [240.0, 9.0], WAL = [95.0, 5.0], SMA = [110.0, 6.0],
-	TIR = [160.0, 7.0], RAM = [140.0, 6.0], CIC = [175.0, 8.0], LEO = [120.0, 7.0],
-	ARC = [165.0, 8.0], HER = [210.0, 11.0], MOR = [115.0, 5.0], ORA = [240.0, 6.0],
-	DEC = [135.0, 6.0], VIE = [185.0, 7.5], KAL = [200.0, 9.0], HAU = [100.0, 6.0],
-	MUT = [250.0, 7.0], GER = [190.0, 10.0], KOM = [145.0, 6.5], NSP = [150.0, 7.0],
-	HYA = [300.0, 10.0], GST = [450.0, 9.0], PIE = [900.0, 14.0],
+	MAX = [150.0, 7.0],
+	PIX = [120.0, 6.0],
+	OPA = [170.0, 6.5],
+	TOA = [420.0, 11.0],
+	OMA = [230.0, 6.5],
+	ZEL = [260.0, 8.0],
+	MOD = [200.0, 7.5],
+	HUM = [130.0, 6.0],
+	ALW = [190.0, 5.5],
+	GOL = [240.0, 9.0],
+	WAL = [95.0, 5.0],
+	SMA = [110.0, 6.0],
+	TIR = [160.0, 7.0],
+	RAM = [140.0, 6.0],
+	CIC = [175.0, 8.0],
+	LEO = [120.0, 7.0],
+	ARC = [165.0, 8.0],
+	HER = [210.0, 11.0],
+	MOR = [115.0, 5.0],
+	ORA = [240.0, 6.0],
+	DEC = [135.0, 6.0],
+	VIE = [185.0, 7.5],
+	KAL = [200.0, 9.0],
+	HAU = [100.0, 6.0],
+	MUT = [250.0, 7.0],
+	GER = [190.0, 10.0],
+	KOM = [145.0, 6.5],
+	NSP = [150.0, 7.0],
+	HYA = [300.0, 10.0],
+	GST = [450.0, 9.0],
+	PIE = [900.0, 14.0],
 }
 ## Figuren ohne Stimme (04-audio.md: stumm)
 const STUMM := ["NAR", "TOI", "SKR", "BER"]
@@ -198,6 +223,7 @@ func musik_aus() -> void:
 
 #endregion
 
+
 #region Geräusche und Jingles ######################################################################
 ## tonhoehe: 1.0 = wie aufgenommen, kleiner = tiefer und länger.
 func geraeusch(id: String, tonhoehe := 1.0) -> void:
@@ -215,7 +241,7 @@ func _kurz(art: String, id: String, tonhoehe := 1.0) -> void:
 	if not pfad.is_empty():
 		strom = load(pfad)
 	elif Einstellungen.wert("platzhalter_klang") and not _headless():
-		strom = CQPlatzhalterKlang.klang(id)   # bis die Datei da ist: erzeugter Platzhalter
+		strom = CQPlatzhalterKlang.klang(id)  # bis die Datei da ist: erzeugter Platzhalter
 	if strom == null:
 		return
 	for p in _geraeusche:
@@ -258,6 +284,7 @@ static func _headless() -> bool:
 
 
 #endregion
+
 
 #region Atmosphäre #################################################################################
 ## Atmosphäre des Raums aus der Welt-Tabelle: Feld atmo (eine Schleife, „keine“ = still) und Feld
@@ -311,6 +338,7 @@ func _process(delta: float) -> void:
 
 #endregion
 
+
 #region Stimmen ####################################################################################
 ## Eine Sprechblase beginnt (Spiel.sagen). Stimmdatei der aktuellen Sprache, sonst Brabbel
 ## (wenn eingeschaltet), sonst nichts.
@@ -354,8 +382,10 @@ func stimme_abwarten() -> void:
 	while rest > 0.0 and _stimme.playing:
 		if is_instance_valid(E) and E.cutscene_skipped:
 			break
-		var jetzt := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) \
+		var jetzt := (
+			Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 			or Input.is_action_pressed("cq_text_weiter")
+		)
 		if jetzt and not gedrueckt:
 			break
 		gedrueckt = jetzt
@@ -405,6 +435,5 @@ func brabbeln(kuerzel: String, text: String) -> void:
 			frames[i] = Vector2(w, w)
 		if puffer.can_push_buffer(proben):
 			puffer.push_buffer(frames)
-
 
 #endregion

@@ -36,7 +36,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var fang := Control.new()
 	fang.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fang.mouse_filter = Control.MOUSE_FILTER_STOP   # Raum und Leiste bleiben ruhig
+	fang.mouse_filter = Control.MOUSE_FILTER_STOP  # Raum und Leiste bleiben ruhig
 	add_child(fang)
 	var dunkel := ColorRect.new()
 	dunkel.color = Color(0, 0, 0, 0.45)

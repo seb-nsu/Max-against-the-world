@@ -70,10 +70,10 @@ jobs:
         run: python3 tools/vertonung.py
       - name: Shot-Liste, Zusammenfassung aktuell
         run: python3 tools/shot_status.py --pruefen
-      - name: GDScript-Stil (gdtoolkit, nur Bericht)
+      - name: GDScript-Stil (gdtoolkit, streng)
         run: |
           pip install -r tools/anforderungen-entwicklung.txt
-          python3 tools/gd_pruefen.py
+          python3 tools/gd_pruefen.py --streng
 
   godot:
     needs: aenderungen

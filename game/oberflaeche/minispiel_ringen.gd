@@ -88,7 +88,9 @@ func konter_wahl() -> int:
 	var frei := ringen.angebot()
 	_knoepfe_setzen()
 	if automatik():
-		var w := int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		var w := (
+			int(Spiel.vorgabe_auswahl.pop_front()) if not Spiel.vorgabe_auswahl.is_empty() else 0
+		)
 		var k: int = frei[clampi(w, 0, frei.size() - 1)]
 		Telemetrie.auswahl(str(texte.get(k, "")), w)
 		return k
@@ -138,7 +140,9 @@ func _cicero_nach(x: float, dauer: float) -> void:
 		_cicero_x = x
 	else:
 		var t := create_tween()
-		t.tween_property(self, "_cicero_x", x, dauer).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(self, "_cicero_x", x, dauer).set_trans(Tween.TRANS_BACK).set_ease(
+			Tween.EASE_OUT
+		)
 		await t.finished
 	blasen_setzen()
 
@@ -189,10 +193,14 @@ func _zeichnen() -> void:
 		var hoch := 0.0
 		if _jubel > 0.0:
 			hoch = absf(sin((_jubel * 9.0) + i)) * 5.0
-		a.draw_circle(Vector2(12 + i * 20, 53 - hoch + (4.0 if _schlaf else 0.0)), 5, Color("b0895a"))
+		a.draw_circle(
+			Vector2(12 + i * 20, 53 - hoch + (4.0 if _schlaf else 0.0)), 5, Color("b0895a")
+		)
 	if _schlaf:
 		for x in [90.0, 250.0, 410.0]:
-			a.draw_string(schrift(), Vector2(x, 47), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FIGUR_RAND)
+			a.draw_string(
+				schrift(), Vector2(x, 47), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FIGUR_RAND
+			)
 	# Boden, Grube, Schrittlinien, Mauer
 	a.draw_rect(Rect2(0, 64, breite, ARENA.size.y - 64), SAND)
 	a.draw_rect(Rect2(LINIE_X - 44, BODEN - 12, MAUER_X - LINIE_X + 44, 30), GRUBE)
@@ -203,15 +211,32 @@ func _zeichnen() -> void:
 			a.draw_rect(Rect2(x - 24, BODEN - 12, 48, 30), Color(GOLD, minf(1.0, gold * 1.5)))
 		var farbe := Color.WHITE.lerp(GOLD, minf(1.0, gold * 2.0))
 		a.draw_line(Vector2(x, BODEN - 12), Vector2(x, BODEN + 18), farbe, 2.0)
-		a.draw_string(schrift(), Vector2(x - 3, BODEN + 28), str(l), HORIZONTAL_ALIGNMENT_LEFT, -1, 8,
-			GOLD if l == ringen.linie else FIGUR_RAND)
-	var mauer := Color("8b7355").lerp(GOLD, minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0))
+		a.draw_string(
+			schrift(),
+			Vector2(x - 3, BODEN + 28),
+			str(l),
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			8,
+			GOLD if l == ringen.linie else FIGUR_RAND
+		)
+	var mauer := Color("8b7355").lerp(
+		GOLD, minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0)
+	)
 	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), mauer)
 	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), FIGUR_RAND, false, 1.0)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
 	figur_zeichnen(a, Vector2(PIXEL_X, BODEN + 14), Vector2(30, 16), "PIX", PIXEL_FARBE)
 	if _schlaf:
-		a.draw_string(schrift(), Vector2(PIXEL_X - 6, BODEN - 8), "z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, FIGUR_RAND)
+		a.draw_string(
+			schrift(),
+			Vector2(PIXEL_X - 6, BODEN - 8),
+			"z z",
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			9,
+			FIGUR_RAND
+		)
 	figur_zeichnen(a, Vector2(MAX_X, BODEN + 4), FIGUR_GROESSE, "MAX")
 	var kippt := 0.0
 	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:

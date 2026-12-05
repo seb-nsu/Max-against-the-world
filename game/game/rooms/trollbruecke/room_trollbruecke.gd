@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_trollbruecke_state.gd')
+const Data := preload("room_trollbruecke_state.gd")
 
 var state: Data = load("res://game/rooms/trollbruecke/room_trollbruecke.tres")
-
 
 var _erster_besuch := false
 
@@ -21,15 +20,21 @@ func _erste_szene() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("WAL", "W1_BRUE_WAL_1210"),
-		Spiel.z("MAX", "W1_BRUE_MAX_1220"),
-		Spiel.z("WAL", "W1_BRUE_WAL_1230"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("WAL", "W1_BRUE_WAL_1210"),
+				Spiel.z("MAX", "W1_BRUE_MAX_1220"),
+				Spiel.z("WAL", "W1_BRUE_WAL_1230"),
+			]
+		)
+	)
 
 
 func _nach_uebergang() -> void:
 	await _erste_szene()
+
 
 ## Reihenfolge auf der Brücke (Paragraf 1): klein (Pixel im Fell), mittel, groß.
 const REIHE := ["Pixel", "SchmiedeZiege", "XxlZiege"]
@@ -51,10 +56,18 @@ func _zustand_anwenden() -> void:
 	if Zustand.ist("W1_WALDEMAR_SINGT") and not Zustand.geloest("R7"):
 		Spiel.figur_hier("Waldemar", false)
 	# Nach den Rosen (R7) ist er wieder auf seiner Brücke (AP-04, R5-W1-41)
-	if Zustand.geloest("R7") and not has_character("Waldemar") and layout_platz("Waldemar") != Vector2.INF:
+	if (
+		Zustand.geloest("R7")
+		and not has_character("Waldemar")
+		and layout_platz("Waldemar") != Vector2.INF
+	):
 		Spiel.figur_hier("Waldemar", true, layout_platz("Waldemar"))
-	if not Zustand.geloest("R3") and Zustand.ist("W1_PIXEL_IM_FELL") \
-			and has_character("SchmiedeZiege") and has_character("XxlZiege"):
+	if (
+		not Zustand.geloest("R3")
+		and Zustand.ist("W1_PIXEL_IM_FELL")
+		and has_character("SchmiedeZiege")
+		and has_character("XxlZiege")
+	):
 		Zustand.loese("R3")
 
 
@@ -88,19 +101,29 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 	var sn := figur.script_name
 	if item == null:
 		if Spiel.ist_pixel():
-			if sn in ["SchmiedeZiege", "XxlZiege"] and Zustand.geloest("R4a") \
-					and Zustand.ist("W1_SATZUNG_VORGELESEN") and not Zustand.geloest("R4b"):
+			if (
+				sn in ["SchmiedeZiege", "XxlZiege"]
+				and Zustand.geloest("R4a")
+				and Zustand.ist("W1_SATZUNG_VORGELESEN")
+				and not Zustand.geloest("R4b")
+			):
 				await Spiel.hingehen(figur)
 				await _uebersetzen(sn)
 				return true
 			# GD-W1-12: Ziege ansprechen, bevor Max ihren Text vorgelesen hat
-			if sn in ["SchmiedeZiege", "XxlZiege"] and not Zustand.ist("W1_SATZUNG_VORGELESEN") \
-					and not Zustand.geloest("R4b"):
+			if (
+				sn in ["SchmiedeZiege", "XxlZiege"]
+				and not Zustand.ist("W1_SATZUNG_VORGELESEN")
+				and not Zustand.geloest("R4b")
+			):
 				await Spiel.hingehen(figur)
 				await Spiel.sagen("PIX", "W1_BRUE_PIX_0670")
 				return true
 			return false
-		var ziege := sn in ["SchmiedeZiege", "XxlZiege"] or (sn == "Pixel" and Zustand.ist("W1_PIXEL_IM_FELL"))
+		var ziege := (
+			sn in ["SchmiedeZiege", "XxlZiege"]
+			or (sn == "Pixel" and Zustand.ist("W1_PIXEL_IM_FELL"))
+		)
 		if ziege and not Zustand.geloest("R4a"):
 			await _auf_die_bruecke(sn)
 			return true
@@ -119,17 +142,22 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 ## R3, dritte Ziege (0410–0460)
 func _fell_anlegen() -> void:
 	await Spiel.hingehen(C.Pixel)
-	await Spiel.szene([
-		Spiel.abgeben.bind("ZiegenfellVorleger"),
-		Spiel.z("PIX", "W1_BRUE_PIX_0410"),
-		Spiel.z("MAX", "W1_BRUE_MAX_0420"),
-		Zustand.setze.bind("W1_PIXEL_IM_FELL"),
-		_zustand_anwenden,
-		Spiel.z("PIX", "W1_BRUE_PIX_0430"),
-		Spiel.z("WAL", "W1_BRUE_WAL_0440"),
-		Spiel.z("MAX", "W1_BRUE_MAX_0450"),
-		Spiel.z("WAL", "W1_BRUE_WAL_0460"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.abgeben.bind("ZiegenfellVorleger"),
+				Spiel.z("PIX", "W1_BRUE_PIX_0410"),
+				Spiel.z("MAX", "W1_BRUE_MAX_0420"),
+				Zustand.setze.bind("W1_PIXEL_IM_FELL"),
+				_zustand_anwenden,
+				Spiel.z("PIX", "W1_BRUE_PIX_0430"),
+				Spiel.z("WAL", "W1_BRUE_WAL_0440"),
+				Spiel.z("MAX", "W1_BRUE_MAX_0450"),
+				Spiel.z("WAL", "W1_BRUE_WAL_0460"),
+			]
+		)
+	)
 	await Spiel.abgeben("ZiegenfellVorleger")
 	Zustand.setze("W1_PIXEL_IM_FELL")
 	_zustand_anwenden()
@@ -160,24 +188,34 @@ func _auf_die_bruecke(sn: String) -> void:
 			await Spiel.sagen("WAL", "W1_BRUE_WAL_0520")
 		2:
 			await Spiel.sagen("WAL", "W1_BRUE_WAL_0530")
-			await Spiel.szene([
-				Zustand.loese.bind("R4a"),
-				Spiel.z("ZIE", "W1_BRUE_ZIE_0610"),
-				Spiel.z("WAL", "W1_BRUE_WAL_0620"),
-				Spiel.z("MAX", "W1_BRUE_MAX_0630"),
-				Spiel.z("PIX", "W1_BRUE_PIX_0640"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Zustand.loese.bind("R4a"),
+						Spiel.z("ZIE", "W1_BRUE_ZIE_0610"),
+						Spiel.z("WAL", "W1_BRUE_WAL_0620"),
+						Spiel.z("MAX", "W1_BRUE_MAX_0630"),
+						Spiel.z("PIX", "W1_BRUE_PIX_0640"),
+					]
+				)
+			)
 			Zustand.loese("R4a")
 
 
 ## R4b: Max liest die Sätze vor (0650), Pixel sagt seinen selbst (0660, 0670). Vom Schild.
 func vorlesen() -> void:
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_BRUE_MAX_0650"),
-		Zustand.setze.bind("W1_SATZUNG_VORGELESEN"),
-		Spiel.z("PIX", "W1_BRUE_PIX_0660"),
-		Spiel.z("WAL", "W1_BRUE_WAL_0670"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_BRUE_MAX_0650"),
+				Zustand.setze.bind("W1_SATZUNG_VORGELESEN"),
+				Spiel.z("PIX", "W1_BRUE_PIX_0660"),
+				Spiel.z("WAL", "W1_BRUE_WAL_0670"),
+			]
+		)
+	)
 	Zustand.setze("W1_SATZUNG_VORGELESEN")
 
 
@@ -189,12 +227,24 @@ func _uebersetzen(sn: String) -> void:
 		await Spiel.ersatz()
 		return
 	var zeilen := {
-		"SchmiedeZiege": [
-			[["PIX", "W1_BRUE_PIX_0680"], ["ZIE", "W1_BRUE_ZIE_0690"], ["WAL", "W1_BRUE_WAL_0700"], ["PIX", "W1_BRUE_PIX_0710"]],
+		"SchmiedeZiege":
+		[
+			[
+				["PIX", "W1_BRUE_PIX_0680"],
+				["ZIE", "W1_BRUE_ZIE_0690"],
+				["WAL", "W1_BRUE_WAL_0700"],
+				["PIX", "W1_BRUE_PIX_0710"]
+			],
 			[["PIX", "W1_BRUE_PIX_0720"], ["ZIE", "W1_BRUE_ZIE_0730"], ["WAL", "W1_BRUE_WAL_0740"]],
 		],
-		"XxlZiege": [
-			[["PIX", "W1_BRUE_PIX_0750"], ["XXL", "W1_BRUE_XXL_0760"], ["WAL", "W1_BRUE_WAL_0770"], ["PIX", "W1_BRUE_PIX_0780"]],
+		"XxlZiege":
+		[
+			[
+				["PIX", "W1_BRUE_PIX_0750"],
+				["XXL", "W1_BRUE_XXL_0760"],
+				["WAL", "W1_BRUE_WAL_0770"],
+				["PIX", "W1_BRUE_PIX_0780"]
+			],
 			[["PIX", "W1_BRUE_PIX_0790"], ["XXL", "W1_BRUE_XXL_0800"], ["WAL", "W1_BRUE_WAL_0810"]],
 		],
 	}
@@ -203,13 +253,21 @@ func _uebersetzen(sn: String) -> void:
 		schritte.append(Spiel.z(zl[0], zl[1]))
 	Zustand.setze_wert(schluessel, n + 1)
 	await Spiel.szene(schritte)
-	if int(Zustand.wert("W1_R4B_ZIE_VERSUCHE", 0)) >= 2 and int(Zustand.wert("W1_R4B_XXL_VERSUCHE", 0)) >= 2:
-		await Spiel.szene([
-			Spiel.z("MAX", "W1_BRUE_MAX_0820"),
-			Zustand.loese.bind("R4b"),
-			Spiel.z("WAL", "W1_BRUE_WAL_0910"),
-			Spiel.z("WAL", "W1_BRUE_WAL_0920"),
-		])
+	if (
+		int(Zustand.wert("W1_R4B_ZIE_VERSUCHE", 0)) >= 2
+		and int(Zustand.wert("W1_R4B_XXL_VERSUCHE", 0)) >= 2
+	):
+		await (
+			Spiel
+			. szene(
+				[
+					Spiel.z("MAX", "W1_BRUE_MAX_0820"),
+					Zustand.loese.bind("R4b"),
+					Spiel.z("WAL", "W1_BRUE_WAL_0910"),
+					Spiel.z("WAL", "W1_BRUE_WAL_0920"),
+				]
+			)
+		)
 		Zustand.loese("R4b")
 
 
@@ -224,18 +282,23 @@ func _eimer_auf_waldemar() -> void:
 	if not Zustand.geloest("R4b"):
 		await Spiel.sagen("WAL", "W1_BRUE_WAL_1060")  # offene-punkte.md G12
 		return
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_BRUE_MAX_0950"),
-		Spiel.z("WAL", "W1_BRUE_WAL_0960"),
-		Spiel.z("WAL", "W1_BRUE_WAL_0970"),
-		Spiel.z("MAX", "W1_BRUE_MAX_0980"),
-		Spiel.z("PIX", "W1_BRUE_PIX_0990"),
-		Spiel.z("WAL", "W1_BRUE_WAL_1000"),
-		Zustand.setze_wert.bind("W1_EIMER", "leer"),
-		Spiel.z("PIX", "W1_BRUE_PIX_1010"),
-		Spiel.z("MAX", "W1_BRUE_MAX_1020"),
-		Spiel.z("PIX", "W1_BRUE_PIX_1030"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_BRUE_MAX_0950"),
+				Spiel.z("WAL", "W1_BRUE_WAL_0960"),
+				Spiel.z("WAL", "W1_BRUE_WAL_0970"),
+				Spiel.z("MAX", "W1_BRUE_MAX_0980"),
+				Spiel.z("PIX", "W1_BRUE_PIX_0990"),
+				Spiel.z("WAL", "W1_BRUE_WAL_1000"),
+				Zustand.setze_wert.bind("W1_EIMER", "leer"),
+				Spiel.z("PIX", "W1_BRUE_PIX_1010"),
+				Spiel.z("MAX", "W1_BRUE_MAX_1020"),
+				Spiel.z("PIX", "W1_BRUE_PIX_1030"),
+			]
+		)
+	)
 	await _r4c_setzen()
 
 
@@ -257,7 +320,12 @@ var _sperre_gesagt := 0.0
 
 func _process(delta: float) -> void:
 	super(delta)
-	if Engine.is_editor_hint() or Zustand.geloest("R4") or not is_instance_valid(C.player) or not has_character("Waldemar"):
+	if (
+		Engine.is_editor_hint()
+		or Zustand.geloest("R4")
+		or not is_instance_valid(C.player)
+		or not has_character("Waldemar")
+	):
 		return
 	_sperre_gesagt = maxf(0.0, _sperre_gesagt - delta)
 	var grenze: float = C.Waldemar.position.x - SPERRE_ABSTAND
@@ -267,7 +335,11 @@ func _process(delta: float) -> void:
 		C.player.position = Vector2(grenze, clampf(p.y, 172.0, 186.0))
 		C.player.sync_buffered_position()
 		# GD-W1-13: Wer nur zu Waldemar geht (reden, etwas geben), hört die Sperr-Zeile nicht
-		if _sperre_gesagt <= 0.0 and Spiel.in_szene == 0 and not Spiel.testmodus \
-				and Spiel.hingehen_ziel != C.Waldemar:
+		if (
+			_sperre_gesagt <= 0.0
+			and Spiel.in_szene == 0
+			and not Spiel.testmodus
+			and Spiel.hingehen_ziel != C.Waldemar
+		):
 			_sperre_gesagt = 6.0
 			Spiel.sagen("MAX", "W1_BRUE_MAX_0190")

@@ -16,86 +16,195 @@ extends RefCounted
 #region Konstanten ################################################################################
 ## Heimkehr bis Opa die Hand aufhält; dann gibt der Spieler ihm die Fernbedienung selbst
 ## (Fernbedienung auf Opa, Schalter FI_UEBERGABE_OFFEN), danach läuft HEIMKEHR_NACH.
-const OMA_LUKE := Vector2(522, 331)        # oberste Stufe in der offenen Luke (PF-G12)
-const OMA_DACHBODEN := Vector2(500, 350)   # vor der Luke, nicht im Loch
+const OMA_LUKE := Vector2(522, 331)  # oberste Stufe in der offenen Luke (PF-G12)
+const OMA_DACHBODEN := Vector2(500, 350)  # vor der Luke, nicht im Loch
 ## Offene Luke (PF-G12, tools/nacharbeit/luke_offen.py): Lage der linken oberen Ecke im Raum
 const LUKE_OFFEN_ECKE := Vector2(404, 196)
 const LUKE_KANTE_ECKE := Vector2(490, 329)  # Boden vor der Öffnung bis zum Bildrand, liegt beim Steigen über Oma
-const OMA_TREPPE_TIEFE := 150.0           # so weit unter der Kante beginnt Oma auf der Treppe
+const OMA_TREPPE_TIEFE := 150.0  # so weit unter der Kante beginnt Oma auf der Treppe
 const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
-const OFENFENSTER := Vector2(368, 234)   # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
+const OFENFENSTER := Vector2(368, 234)  # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
 const MUTTER_TUER := Vector2(600, 305)
 const MUTTER_PLATZ := Vector2(399, 307)
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
 const PIXEL_SCHRANK := Vector2(34, 108)
 const PIXEL_TEPPICH := Vector2(150, 338)
-const HEIMKEHR := ["FI_DACH_NAR_0010", "FI_DACH_PIX_0020", "FI_DACH_MAX_0030", "FI_DACH_OPA_0040",
-	"FI_DACH_MAX_0050", "FI_DACH_OPA_0060", "FI_DACH_OPA_0070", "FI_DACH_NAR_0080", "FI_DACH_OPA_0090",
-	"FI_DACH_OPA_0100"]
+const HEIMKEHR := [
+	"FI_DACH_NAR_0010",
+	"FI_DACH_PIX_0020",
+	"FI_DACH_MAX_0030",
+	"FI_DACH_OPA_0040",
+	"FI_DACH_MAX_0050",
+	"FI_DACH_OPA_0060",
+	"FI_DACH_OPA_0070",
+	"FI_DACH_NAR_0080",
+	"FI_DACH_OPA_0090",
+	"FI_DACH_OPA_0100"
+]
 ## Opa drängelt bei jedem anderen Klick, solange er die Hand aufhält (abwechselnd)
 const UEBERGABE_DRAENGELN := ["FI_DACH_OPA_0102", "FI_DACH_OPA_0104"]
-const HEIMKEHR_NACH := ["@fernbedienung", "FI_DACH_NAR_0110", "FI_DACH_OPA_0120", "FI_DACH_MAX_0130",
-	"FI_DACH_OPA_0140", "FI_DACH_MAX_0150", "FI_DACH_PIX_0160", "FI_DACH_NAR_0190", "FI_DACH_OPA_0200", "FI_DACH_NAR_0210", "FI_DACH_OMA_0220", "FI_DACH_OPA_0230",
-	"FI_DACH_NAR_0240", "FI_DACH_OPA_0250", "FI_DACH_MAX_0260", "FI_DACH_OPA_0270", "FI_DACH_MAX_0280"]
+const HEIMKEHR_NACH := [
+	"@fernbedienung",
+	"FI_DACH_NAR_0110",
+	"FI_DACH_OPA_0120",
+	"FI_DACH_MAX_0130",
+	"FI_DACH_OPA_0140",
+	"FI_DACH_MAX_0150",
+	"FI_DACH_PIX_0160",
+	"FI_DACH_NAR_0190",
+	"FI_DACH_OPA_0200",
+	"FI_DACH_NAR_0210",
+	"FI_DACH_OMA_0220",
+	"FI_DACH_OPA_0230",
+	"FI_DACH_NAR_0240",
+	"FI_DACH_OPA_0250",
+	"FI_DACH_MAX_0260",
+	"FI_DACH_OPA_0270",
+	"FI_DACH_MAX_0280"
+]
 
 ## Opas Zurufe in Stufe 1 (in Schleife), Pixels Reaktion nach den ersten beiden
-const OPA_RUFE := [["FI_RIEG_OPA_0010", "FI_RIEG_PIX_0040"], ["FI_RIEG_OPA_0020", "FI_RIEG_PIX_0050"],
-	["FI_RIEG_OPA_0030"]]
+const OPA_RUFE := [
+	["FI_RIEG_OPA_0010", "FI_RIEG_PIX_0040"],
+	["FI_RIEG_OPA_0020", "FI_RIEG_PIX_0050"],
+	["FI_RIEG_OPA_0030"]
+]
 
 ## Hilferuf: Kanal → Zeilen; „+“-Zeilen nur mit W3_FREUND_0815, „-“-Zeilen nur ohne
 const KANAELE := {
-	"3": ["FI_RUF_MAX_0030", "FI_RUF_ZEL_0040", "FI_RUF_TOA_0050", "@zeldina", "FI_RUF_NAR_0060",
-		"FI_RUF_ZEL_0070", "FI_RUF_MAX_0080", "FI_RUF_ZEL_0090", "FI_RUF_PIX_0100"],
-	"7": ["FI_RUF_MAX_0110", "FI_RUF_ARC_0120", "FI_RUF_RAM_0130", "FI_RUF_HER_0140", "FI_RUF_MAX_0150"],
-	"42": ["FI_RUF_MAX_0160", "+FI_RUF_HAU_0170", "+@roboter", "+FI_RUF_NAR_0180", "+FI_RUF_HAU_0190",
-		"-FI_RUF_KAL_0200", "-FI_RUF_MAX_0210", "-FI_RUF_KAL_0220", "-FI_RUF_PIX_0230"],
-	"999": ["FI_RUF_MAX_0240", "FI_RUF_FLI_0250", "FI_RUF_GER_0260", "FI_RUF_MAX_0270", "FI_RUF_NAR_0280",
-		"FI_RUF_MAX_0290"],
+	"3":
+	[
+		"FI_RUF_MAX_0030",
+		"FI_RUF_ZEL_0040",
+		"FI_RUF_TOA_0050",
+		"@zeldina",
+		"FI_RUF_NAR_0060",
+		"FI_RUF_ZEL_0070",
+		"FI_RUF_MAX_0080",
+		"FI_RUF_ZEL_0090",
+		"FI_RUF_PIX_0100"
+	],
+	"7":
+	["FI_RUF_MAX_0110", "FI_RUF_ARC_0120", "FI_RUF_RAM_0130", "FI_RUF_HER_0140", "FI_RUF_MAX_0150"],
+	"42":
+	[
+		"FI_RUF_MAX_0160",
+		"+FI_RUF_HAU_0170",
+		"+@roboter",
+		"+FI_RUF_NAR_0180",
+		"+FI_RUF_HAU_0190",
+		"-FI_RUF_KAL_0200",
+		"-FI_RUF_MAX_0210",
+		"-FI_RUF_KAL_0220",
+		"-FI_RUF_PIX_0230"
+	],
+	"999":
+	[
+		"FI_RUF_MAX_0240",
+		"FI_RUF_FLI_0250",
+		"FI_RUF_GER_0260",
+		"FI_RUF_MAX_0270",
+		"FI_RUF_NAR_0280",
+		"FI_RUF_MAX_0290"
+	],
 }
-const KANAL_TEXTE := {"3": "UI_FI_KANAL_3", "7": "UI_FI_KANAL_7", "42": "UI_FI_KANAL_42", "999": "UI_FI_KANAL_999"}
+const KANAL_TEXTE := {
+	"3": "UI_FI_KANAL_3", "7": "UI_FI_KANAL_7", "42": "UI_FI_KANAL_42", "999": "UI_FI_KANAL_999"
+}
 
 ## Tasten der Zündkapsel am Empfänger (Schritt D)
-const TASTEN := ["UI_FI_TASTE_LAUTER", "UI_FI_TASTE_PROGRAMM", "UI_FI_TASTE_STUMM", "UI_FI_TASTE_ROT"]
-const TASTE_FEHL := [["FI_RAET_NAR_0290", "FI_RAET_OPA_0300"], ["FI_RAET_NAR_0310", "FI_RAET_PIX_0320"],
-	["FI_RAET_NAR_0330", "FI_RAET_PIX_0340"]]
+const TASTEN := [
+	"UI_FI_TASTE_LAUTER", "UI_FI_TASTE_PROGRAMM", "UI_FI_TASTE_STUMM", "UI_FI_TASTE_ROT"
+]
+const TASTE_FEHL := [
+	["FI_RAET_NAR_0290", "FI_RAET_OPA_0300"],
+	["FI_RAET_NAR_0310", "FI_RAET_PIX_0320"],
+	["FI_RAET_NAR_0330", "FI_RAET_PIX_0340"]
+]
 
 ## Auflösung (skript/zwischenspiele-und-finale.md, Abschnitt 6): Maschine, Geständnis, Grund
-const AUFLOESUNG_VOR := ["FI_AUFL_NAR_0040", "FI_AUFL_MAX_0050", "FI_AUFL_PIX_0060", "FI_AUFL_MAX_0070",
-	"FI_AUFL_PIX_0080", "FI_AUFL_MAX_0090", "FI_AUFL_OPA_0100"]
+const AUFLOESUNG_VOR := [
+	"FI_AUFL_NAR_0040",
+	"FI_AUFL_MAX_0050",
+	"FI_AUFL_PIX_0060",
+	"FI_AUFL_MAX_0070",
+	"FI_AUFL_PIX_0080",
+	"FI_AUFL_MAX_0090",
+	"FI_AUFL_OPA_0100"
+]
 ## Die Abfrage der vier Dinge spielt der Spieler selbst: Er wählt Ei, Korn und Zelle in beliebiger
 ## Reihenfolge, Opa gesteht jedes einzeln. Die Fernbedienung kommt als letzte Frage, damit Opas
 ## „Meine.“ der Schluss bleibt. Die Auswahl zeigt Max' Zeilen als Optionen.
-const AUFLOESUNG_DINGE := [["FI_AUFL_MAX_0110", "FI_AUFL_OPA_0120"], ["FI_AUFL_MAX_0130", "FI_AUFL_OPA_0140"],
-	["FI_AUFL_MAX_0150", "FI_AUFL_OPA_0160"]]
+const AUFLOESUNG_DINGE := [
+	["FI_AUFL_MAX_0110", "FI_AUFL_OPA_0120"],
+	["FI_AUFL_MAX_0130", "FI_AUFL_OPA_0140"],
+	["FI_AUFL_MAX_0150", "FI_AUFL_OPA_0160"]
+]
 const AUFLOESUNG_FERNBEDIENUNG := ["FI_AUFL_MAX_0170", "FI_AUFL_OPA_0180"]
-const AUFLOESUNG := ["FI_AUFL_NAR_0190", "FI_AUFL_MAX_0200", "FI_AUFL_OPA_0210", "FI_AUFL_MAX_0220",
-	"FI_AUFL_OPA_0230", "FI_AUFL_PIX_0240", "FI_AUFL_MAX_0250", "FI_AUFL_PIX_0260", "FI_AUFL_MAX_0270",
-	"FI_AUFL_OPA_0280", "FI_AUFL_OPA_0290", "FI_AUFL_MAX_0300", "FI_AUFL_PIX_0310", "FI_AUFL_MAX_0320",
-	"FI_AUFL_OPA_0330", "FI_AUFL_MAX_0340", "FI_AUFL_OPA_0350", "FI_AUFL_MAX_0360", "FI_AUFL_OPA_0370",
-	"FI_AUFL_MAX_0372", "FI_AUFL_OPA_0374", "FI_AUFL_MAX_0376", "FI_AUFL_PIX_0380"]
+const AUFLOESUNG := [
+	"FI_AUFL_NAR_0190",
+	"FI_AUFL_MAX_0200",
+	"FI_AUFL_OPA_0210",
+	"FI_AUFL_MAX_0220",
+	"FI_AUFL_OPA_0230",
+	"FI_AUFL_PIX_0240",
+	"FI_AUFL_MAX_0250",
+	"FI_AUFL_PIX_0260",
+	"FI_AUFL_MAX_0270",
+	"FI_AUFL_OPA_0280",
+	"FI_AUFL_OPA_0290",
+	"FI_AUFL_MAX_0300",
+	"FI_AUFL_PIX_0310",
+	"FI_AUFL_MAX_0320",
+	"FI_AUFL_OPA_0330",
+	"FI_AUFL_MAX_0340",
+	"FI_AUFL_OPA_0350",
+	"FI_AUFL_MAX_0360",
+	"FI_AUFL_OPA_0370",
+	"FI_AUFL_MAX_0372",
+	"FI_AUFL_OPA_0374",
+	"FI_AUFL_MAX_0376",
+	"FI_AUFL_PIX_0380"
+]
 
 const FINALE_OBJEKTE := ["maschine", "ofentuer", "druckmesser", "fassungen", "empfaenger"]
 
 ## Ansehen im Finale: Objekt → [erste Zeile, zweite Zeile]
 const ANSEHEN := {
-	"bodenluke": ["FI_RIEG_MAX_0080", "FI_RIEG_MAX_0085"], "maschine": ["FI_RIEG_MAX_0110", "FI_RIEG_MAX_0115"],
-	"ofentuer": ["FI_RIEG_MAX_0120", "FI_RIEG_PIX_0125"], "druckmesser": ["FI_RIEG_MAX_0140", "FI_RIEG_MAX_0145"],
-	"fassungen": ["FI_RIEG_MAX_0150", "FI_RIEG_MAX_0155"], "empfaenger": ["FI_RIEG_MAX_0160", "FI_RIEG_MAX_0165"],
-	"opa": ["FI_RIEG_MAX_0170", "FI_RIEG_MAX_0175"], "dachfenster": ["FI_RIEG_MAX_0200", "FI_RIEG_MAX_0205"],
+	"bodenluke": ["FI_RIEG_MAX_0080", "FI_RIEG_MAX_0085"],
+	"maschine": ["FI_RIEG_MAX_0110", "FI_RIEG_MAX_0115"],
+	"ofentuer": ["FI_RIEG_MAX_0120", "FI_RIEG_PIX_0125"],
+	"druckmesser": ["FI_RIEG_MAX_0140", "FI_RIEG_MAX_0145"],
+	"fassungen": ["FI_RIEG_MAX_0150", "FI_RIEG_MAX_0155"],
+	"empfaenger": ["FI_RIEG_MAX_0160", "FI_RIEG_MAX_0165"],
+	"opa": ["FI_RIEG_MAX_0170", "FI_RIEG_MAX_0175"],
+	"dachfenster": ["FI_RIEG_MAX_0200", "FI_RIEG_MAX_0205"],
 	"zapp_o_mat": ["FI_RIEG_MAX_0220", "FI_RIEG_MAX_0225"],
-	"kuchen": ["FI_WOHN_MAX_0070", "FI_WOHN_MAX_0075"], "girlande": ["FI_WOHN_MAX_0080", "FI_WOHN_MAX_0085"],
-	"geschenke": ["FI_WOHN_MAX_0090", "FI_WOHN_MAX_0095"], "familienfoto": ["FI_WOHN_MAX_0100", "FI_WOHN_MAX_0105"],
-	"sofa": ["FI_WOHN_MAX_0110", "FI_WOHN_PIX_0115"], "fernseher": ["FI_WOHN_MAX_0120", "FI_WOHN_MAX_0125"],
+	"kuchen": ["FI_WOHN_MAX_0070", "FI_WOHN_MAX_0075"],
+	"girlande": ["FI_WOHN_MAX_0080", "FI_WOHN_MAX_0085"],
+	"geschenke": ["FI_WOHN_MAX_0090", "FI_WOHN_MAX_0095"],
+	"familienfoto": ["FI_WOHN_MAX_0100", "FI_WOHN_MAX_0105"],
+	"sofa": ["FI_WOHN_MAX_0110", "FI_WOHN_PIX_0115"],
+	"fernseher": ["FI_WOHN_MAX_0120", "FI_WOHN_MAX_0125"],
 	"leerer_platz_auf_dem_couchtisch": ["FI_WOHN_MAX_0130", "FI_WOHN_MAX_0135"],
-	"zeldina": ["FI_WOHN_PIX_0140", "FI_WOHN_PIX_0145"], "modell_0815": ["FI_WOHN_MAX_0150", "FI_WOHN_MAX_0155"],
+	"zeldina": ["FI_WOHN_PIX_0140", "FI_WOHN_PIX_0145"],
+	"modell_0815": ["FI_WOHN_MAX_0150", "FI_WOHN_MAX_0155"],
 	"modell0815": ["FI_WOHN_MAX_0150", "FI_WOHN_MAX_0155"],
 }
 ## Ansehen-Zeilen, die nur in einem Raum gelten
-const ANSEHEN_RAUM := {"kuchen": "wohnzimmer", "girlande": "wohnzimmer", "geschenke": "wohnzimmer",
-	"familienfoto": "wohnzimmer", "sofa": "wohnzimmer", "fernseher": "wohnzimmer",
-	"leerer_platz_auf_dem_couchtisch": "wohnzimmer", "zeldina": "wohnzimmer", "modell_0815": "wohnzimmer",
-	"modell0815": "wohnzimmer"}
+const ANSEHEN_RAUM := {
+	"kuchen": "wohnzimmer",
+	"girlande": "wohnzimmer",
+	"geschenke": "wohnzimmer",
+	"familienfoto": "wohnzimmer",
+	"sofa": "wohnzimmer",
+	"fernseher": "wohnzimmer",
+	"leerer_platz_auf_dem_couchtisch": "wohnzimmer",
+	"zeldina": "wohnzimmer",
+	"modell_0815": "wohnzimmer",
+	"modell0815": "wohnzimmer"
+}
 #endregion
 
 
@@ -181,6 +290,8 @@ func _id(o: Variant) -> String:
 	if o is Object and "script_name" in o:
 		return str(o.script_name).to_snake_case()
 	return str(o)
+
+
 #endregion
 
 #region Zwischenspiele ##############################################################################
@@ -209,7 +320,11 @@ func _zs_nr() -> int:
 ## Ankunft durch, nur das Packen fehlt noch.
 func _zs_packen_offen() -> bool:
 	var nr := _zs_nr()
-	return nr > 0 and bool(R.current.call("angekommen", nr)) and not bool(R.current.call("rest_offen", nr))
+	return (
+		nr > 0
+		and bool(R.current.call("angekommen", nr))
+		and not bool(R.current.call("rest_offen", nr))
+	)
 
 
 func _zwischenspiel(art: String, obj: Variant, item: Variant) -> bool:
@@ -220,7 +335,10 @@ func _zwischenspiel(art: String, obj: Variant, item: Variant) -> bool:
 		return false
 	await _sag(zeile)
 	return true
+
+
 #endregion
+
 
 #region Hilfen #####################################################################################
 func _sag(zeile: String) -> void:
@@ -235,7 +353,10 @@ func _szene(zeilen: Array) -> void:
 
 
 func _hat(id: String) -> bool:
-	return is_instance_valid(C.Max) and I.is_item_in_inventory(Bauplan.gegenstand_script_name(id), C.Max)
+	return (
+		is_instance_valid(C.Max)
+		and I.is_item_in_inventory(Bauplan.gegenstand_script_name(id), C.Max)
+	)
 
 
 func _geben(id: String) -> void:
@@ -285,7 +406,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	var plan := {
 		"Opa": rid in ["dachboden", "wohnzimmer"],
 		"Zeldina": (rid == "dachboden" and Zustand.ist("FI_ZELDINA_DA")) or rid == "wohnzimmer",
-		"Modell0815": robo and ((rid == "dachboden" and Zustand.ist("FI_ROBOTER_DA")) or rid == "wohnzimmer"),
+		"Modell0815":
+		robo and ((rid == "dachboden" and Zustand.ist("FI_ROBOTER_DA")) or rid == "wohnzimmer"),
 		"Oma": rid == "wohnzimmer",
 		"Mutter": rid == "wohnzimmer" and Zustand.ist("FI_MUTTER_DA"),
 	}
@@ -294,7 +416,11 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 			continue
 		var pos := Vector2.INF
 		if plan[sn] and not raum.has_character(sn):
-			pos = raum.get_marker_position(sn) if raum.has_marker(sn) else Vector2(187 + 53 * plan.keys().find(sn), 307)
+			pos = (
+				raum.get_marker_position(sn)
+				if raum.has_marker(sn)
+				else Vector2(187 + 53 * plan.keys().find(sn), 307)
+			)
 		Spiel.figur_hier(sn, plan[sn], pos)
 	if rid == "dachboden" and plan["Modell0815"]:
 		_roboter_haelt_tuer(false)
@@ -302,7 +428,10 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	var zel = C.get_character("Zeldina")
 	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
 		zel.grafik_laden("zeldina_finale")
+
+
 #endregion
+
 
 #region Heimkehr und Stufe 1 #######################################################################
 func nach_uebergang_dachboden(_raum, _x) -> bool:
@@ -353,7 +482,13 @@ func _fernbedienung_abgeben() -> void:
 
 func _opa_ruft() -> void:
 	var n := _zaehle("FI_OPA_RUFE")
-	await _szene(OPA_RUFE[(n - 1) % OPA_RUFE.size()] if n <= OPA_RUFE.size() else [OPA_RUFE[(n - 1) % OPA_RUFE.size()][0]])
+	await _szene(
+		(
+			OPA_RUFE[(n - 1) % OPA_RUFE.size()]
+			if n <= OPA_RUFE.size()
+			else [OPA_RUFE[(n - 1) % OPA_RUFE.size()][0]]
+		)
+	)
 	if n == 2:
 		await _sag("FI_RIEG_OMA_0060")
 	elif n == 3:
@@ -416,7 +551,10 @@ func benutzen_fundkiste(_obj, _x) -> bool:
 	Zustand.loese("F2")
 	await _sag("FI_RIEG_PIX_0270")
 	return true
+
+
 #endregion
+
 
 #region Hilferuf ###################################################################################
 ## Vier Kanäle am Drehknopf, jeder einmal; die Auswahl bleibt offen, bis alle dran waren.
@@ -445,8 +583,15 @@ func _hilferuf() -> void:
 			else:
 				schritte.append(zeile)
 		# Bildschirm-Einblendung, solange gerufen wird; wer herauskommt, steht danach im Raum
-		var bild := {"3": "kanal3_hilferuf", "7": "kanal7_hilferuf", "999": "kanal999_hilferuf",
-			"42": "kanal42_hilferuf_mit" if robo else "kanal42_hilferuf_ohne"}[k] as String
+		var bild := (
+			{
+				"3": "kanal3_hilferuf",
+				"7": "kanal7_hilferuf",
+				"999": "kanal999_hilferuf",
+				"42": "kanal42_hilferuf_mit" if robo else "kanal42_hilferuf_ohne"
+			}[k]
+			as String
+		)
 		Spiel.senderbild([bild + "_1", bild + "_2"])
 		for i in schritte.size():
 			if schritte[i] is Callable:
@@ -482,7 +627,7 @@ func _kommt(schalter: String) -> void:
 		return
 	var platz: Vector2 = c.position
 	c.visible = false
-	Spiel.effekt_einmal("finale_aus_dem_bildschirm", 6, Spiel.zapp_bildschirm(), 9.0)   # PF-B16, Figur ab Bild 3
+	Spiel.effekt_einmal("finale_aus_dem_bildschirm", 6, Spiel.zapp_bildschirm(), 9.0)  # PF-B16, Figur ab Bild 3
 	if not Spiel.testmodus:
 		await Spiel.get_tree().create_timer(0.25).timeout
 	Spiel.hinstellen(c, ZAPP_VORN)
@@ -503,7 +648,10 @@ func benutzen_drehknopf(_obj, _x) -> bool:
 	else:
 		await Spiel.ersatz()
 	return true
+
+
 #endregion
+
 
 #region Letztes Rätsel #############################################################################
 ## Gespräch mit Zeldina: Auswahl aus den Fragen 0320/0340 und der Luke (Schritt A).
@@ -512,19 +660,39 @@ func benutzen_zeldina(_obj, _x) -> bool:
 		return false
 	# Nach Schritt A zählt Max auf, wer da ist: mit Modell 08/15 die Zeile 0090, ohne ihn 0095
 	var wer_da: String = "FI_RAET_MAX_0090" if Zustand.ist("W3_FREUND_0815") else "FI_RAET_MAX_0095"
-	var fragen := ["FI_RUF_MAX_0320", "FI_RUF_MAX_0340", wer_da if _g("F1a") else "FI_RAET_MAX_0010",
-		"UI_FI_ZELDINA_OFEN", "UI_MENUE_ZURUECK"]
+	var fragen := [
+		"FI_RUF_MAX_0320",
+		"FI_RUF_MAX_0340",
+		wer_da if _g("F1a") else "FI_RAET_MAX_0010",
+		"UI_FI_ZELDINA_OFEN",
+		"UI_MENUE_ZURUECK"
+	]
 	match await Spiel.auswahl(fragen):
 		0:
-			await _szene(["FI_RUF_MAX_0320", "FI_RUF_ZEL_0330", "FI_RUF_MAX_0380", "FI_RUF_ZEL_0390"])
+			await _szene(
+				["FI_RUF_MAX_0320", "FI_RUF_ZEL_0330", "FI_RUF_MAX_0380", "FI_RUF_ZEL_0390"]
+			)
 		1:
-			await _szene(["FI_RUF_MAX_0340", "FI_RUF_ZEL_0350", "FI_RUF_MAX_0400", "FI_RUF_ZEL_0410"])
+			await _szene(
+				["FI_RUF_MAX_0340", "FI_RUF_ZEL_0350", "FI_RUF_MAX_0400", "FI_RUF_ZEL_0410"]
+			)
 		2:
 			if _g("F1a"):
 				await _szene([wer_da, "FI_RAET_ZEL_0100"])
 			else:
-				await _szene(["FI_RAET_MAX_0010", "FI_RAET_ZEL_0020", _zeldina_zum_riegel, "FI_RAET_NAR_0030", "FI_RAET_ZEL_0040",
-					"FI_RAET_MAX_0050", "FI_RAET_PIX_0060", "FI_RAET_MAX_0070", "FI_RAET_OPA_0080"])
+				await _szene(
+					[
+						"FI_RAET_MAX_0010",
+						"FI_RAET_ZEL_0020",
+						_zeldina_zum_riegel,
+						"FI_RAET_NAR_0030",
+						"FI_RAET_ZEL_0040",
+						"FI_RAET_MAX_0050",
+						"FI_RAET_PIX_0060",
+						"FI_RAET_MAX_0070",
+						"FI_RAET_OPA_0080"
+					]
+				)
 				Zustand.loese("F1a")
 		3:
 			await _szene(["FI_RAET_ZEL_0400", "FI_RAET_MAX_0390"])
@@ -566,7 +734,7 @@ func benutzen_modell_0815(_obj, _x) -> bool:
 
 
 ## PF-B07: Nach Schritt B rollt Modell 08/15 an die Ofentür und hält sie auf, bis die Maschine läuft (F1d).
-const ROBOTER_OFENTUER := Vector2(298, 296)   # links vom Ofen, die Hand an der runden Tür
+const ROBOTER_OFENTUER := Vector2(298, 296)  # links vom Ofen, die Hand an der runden Tür
 
 
 func _roboter_haelt_tuer(laufen: bool) -> void:
@@ -637,7 +805,12 @@ func benutzen_ohrensessel(_obj, _x) -> bool:
 
 
 func pixel_ohrensessel(_obj, _x) -> bool:
-	if not _hat("goldene_fernbedienung") or _hat("energiezelle") or Zustand.ist("FI_ZELLE_IM_MAUL") or _g("F1c"):
+	if (
+		not _hat("goldene_fernbedienung")
+		or _hat("energiezelle")
+		or Zustand.ist("FI_ZELLE_IM_MAUL")
+		or _g("F1c")
+	):
 		return false
 	await _sag("FI_RAET_PIX_0210")
 	Zustand.setze("FI_ZELLE_IM_MAUL")
@@ -653,7 +826,12 @@ func pixel_max(_obj, _x) -> bool:
 
 
 func _figur_gewechselt(neu: PopochiuCharacter) -> void:
-	if Zustand.ist("FINALE") and Zustand.ist("FI_ZELLE_IM_MAUL") and is_instance_valid(neu) and neu.script_name == "Max":
+	if (
+		Zustand.ist("FINALE")
+		and Zustand.ist("FI_ZELLE_IM_MAUL")
+		and is_instance_valid(neu)
+		and neu.script_name == "Max"
+	):
 		_zelle_abgeben.call_deferred()
 
 
@@ -693,7 +871,9 @@ func ansehen_inventar_energiezelle(_obj, _x) -> bool:
 ## PF-B10: der Teig schießt aus der Ofentür, die nichts mehr hält, und trifft Max ins Gesicht (FI_RAET_NAR_0350)
 func _teig_schwall() -> void:
 	if is_instance_valid(C.Max):
-		Spiel.effekt_einmal("effekt_teig", 6, C.Max.global_position + Vector2(0, -150) * C.Max.scale.y, 10.0)
+		Spiel.effekt_einmal(
+			"effekt_teig", 6, C.Max.global_position + Vector2(0, -150) * C.Max.scale.y, 10.0
+		)
 
 
 ## Schritt D: Zündkapsel auf den Empfänger, die rote Taste heißt Stopp.
@@ -709,13 +889,21 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 			await _szene(["FI_RAET_OPA_0250", "FI_RAET_NAR_0260"])
 			var wahl := await Spiel.auswahl(TASTEN)
 			if wahl >= 0 and wahl < TASTE_FEHL.size():
-				if wahl == 1:   # Programm: im Ofenfenster erscheint kurz ein Nachrichtensprecher aus Teig (PF-B17)
+				if wahl == 1:  # Programm: im Ofenfenster erscheint kurz ein Nachrichtensprecher aus Teig (PF-B17)
 					Spiel.effekt_einmal("finale_ofenfenster", 3, OFENFENSTER, 2.5)
 				await _szene(TASTE_FEHL[wahl])
 				return true
 			await _sag("FI_RAET_OPA_0270")
 			if not _g("F1b"):
-				await _szene([_teig_schwall, "FI_RAET_NAR_0350", "FI_RAET_MAX_0360", "FI_RAET_PIX_0370", "FI_RAET_OPA_0380"])
+				await _szene(
+					[
+						_teig_schwall,
+						"FI_RAET_NAR_0350",
+						"FI_RAET_MAX_0360",
+						"FI_RAET_PIX_0370",
+						"FI_RAET_OPA_0380"
+					]
+				)
 				return true
 			await _sag("FI_RAET_MAX_0280")
 			Zustand.loese("F1d")
@@ -734,6 +922,7 @@ func gegenstand_opa(_obj, iid) -> bool:
 
 #endregion
 
+
 #region Auflösung, Wohnzimmer, Abspann #############################################################
 func _aufloesung() -> void:
 	var robo := Zustand.ist("W3_FREUND_0815")
@@ -748,13 +937,25 @@ func _aufloesung() -> void:
 	await Spiel.auswahl([AUFLOESUNG_FERNBEDIENUNG[0]])
 	await _szene(AUFLOESUNG_FERNBEDIENUNG)
 	var z: Array = AUFLOESUNG.duplicate()
-	z.append_array(["FI_AUFL_NAR_0390", _oma_durch_luke, "FI_AUFL_OMA_0400", "FI_AUFL_OPA_0410", "FI_AUFL_OMA_0420",
-		"FI_AUFL_OMA_0430", "FI_AUFL_ZEL_0440", "FI_AUFL_OMA_0450"])
+	z.append_array(
+		[
+			"FI_AUFL_NAR_0390",
+			_oma_durch_luke,
+			"FI_AUFL_OMA_0400",
+			"FI_AUFL_OPA_0410",
+			"FI_AUFL_OMA_0420",
+			"FI_AUFL_OMA_0430",
+			"FI_AUFL_ZEL_0440",
+			"FI_AUFL_OMA_0450"
+		]
+	)
 	if robo:
 		z.append_array(["FI_AUFL_OMA_0460", "FI_AUFL_HAU_0470", "FI_AUFL_OMA_0480"])
 	z.append_array(["FI_AUFL_OMA_0490", "FI_AUFL_MAX_0500"])
 	if kekse:
-		z.append_array(["FI_AUFL_MAX_0510", "FI_AUFL_NAR_0520", "FI_AUFL_OMA_0530", "FI_AUFL_PIX_0540"])
+		z.append_array(
+			["FI_AUFL_MAX_0510", "FI_AUFL_NAR_0520", "FI_AUFL_OMA_0530", "FI_AUFL_PIX_0540"]
+		)
 		Zustand.setze("FI_KEKSE_DABEI")
 	# „der mit dem Blech“ nur, wenn Modell 08/15 dabei ist (Codex-Tiefenreview 05.12.)
 	z.append_array(["FI_AUFL_OMA_0550" if robo else "FI_AUFL_OMA_0555", "FI_AUFL_PIX_0560"])
@@ -770,8 +971,17 @@ func nach_uebergang_wohnzimmer(_raum, _x) -> bool:
 	if Zustand.ist("FI_WOHN_ANKUNFT"):
 		return false
 	Zustand.setze("FI_WOHN_ANKUNFT")
-	await _szene(["FI_WOHN_NAR_0010", _kuchen_anschneiden, "FI_WOHN_OMA_0020", "FI_WOHN_OPA_0030", "FI_WOHN_OMA_0040",
-		"FI_WOHN_OPA_0050", "FI_WOHN_PIX_0060"])
+	await _szene(
+		[
+			"FI_WOHN_NAR_0010",
+			_kuchen_anschneiden,
+			"FI_WOHN_OMA_0020",
+			"FI_WOHN_OPA_0030",
+			"FI_WOHN_OMA_0040",
+			"FI_WOHN_OPA_0050",
+			"FI_WOHN_PIX_0060"
+		]
+	)
 	return true
 
 
@@ -797,7 +1007,12 @@ func _opa_wohnzimmer() -> bool:
 func ansehen_inventar_notizbuch(_obj, _x) -> bool:
 	if _raum_id() != "wohnzimmer":
 		return false
-	await _szene(["FI_WOHN_MAX_0165" if _angesehen("notizbuch") > 1 else "FI_WOHN_MAX_0160", "FI_WOHN_PIX_0170"])
+	await _szene(
+		[
+			"FI_WOHN_MAX_0165" if _angesehen("notizbuch") > 1 else "FI_WOHN_MAX_0160",
+			"FI_WOHN_PIX_0170"
+		]
+	)
 	return true
 
 
@@ -817,15 +1032,31 @@ func _mutter_kommt() -> void:
 		if m is CQFigur and m.is_inside_tree():
 			await m.laufen_zu(MUTTER_PLATZ, 85.0)
 	# Ohne Modell 08/15 sieht die Mutter ungespültes Geschirr statt des Roboters (Codex-Tiefenreview 05.12.)
-	var z := ["FI_WOHN_NAR_0220" if Zustand.ist("W3_FREUND_0815") else "FI_WOHN_NAR_0225", "FI_WOHN_MUT_0230", "FI_WOHN_MUT_0240", "FI_WOHN_NAR_0250",
-		"FI_WOHN_MUT_0260", "FI_WOHN_MUT_0270", "FI_WOHN_NAR_0280", "FI_WOHN_OPA_0290", "FI_WOHN_NAR_0300",
-		"FI_WOHN_MAX_0310", _pixel_faellt, "FI_WOHN_NAR_0320", "FI_WOHN_PIX_0330", "FI_WOHN_OPA_0340", "FI_WOHN_MAX_0350",
-		"FI_WOHN_OMA_0360", "FI_WOHN_ZEL_0370", "FI_WOHN_MAX_0380"]
+	var z := [
+		"FI_WOHN_NAR_0220" if Zustand.ist("W3_FREUND_0815") else "FI_WOHN_NAR_0225",
+		"FI_WOHN_MUT_0230",
+		"FI_WOHN_MUT_0240",
+		"FI_WOHN_NAR_0250",
+		"FI_WOHN_MUT_0260",
+		"FI_WOHN_MUT_0270",
+		"FI_WOHN_NAR_0280",
+		"FI_WOHN_OPA_0290",
+		"FI_WOHN_NAR_0300",
+		"FI_WOHN_MAX_0310",
+		_pixel_faellt,
+		"FI_WOHN_NAR_0320",
+		"FI_WOHN_PIX_0330",
+		"FI_WOHN_OPA_0340",
+		"FI_WOHN_MAX_0350",
+		"FI_WOHN_OMA_0360",
+		"FI_WOHN_ZEL_0370",
+		"FI_WOHN_MAX_0380"
+	]
 	if Zustand.ist("W3_FREUND_0815"):
 		z.append("FI_WOHN_HAU_0390")
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
-	_pixel_faellt()   # falls die Szene übersprungen wurde
+	_pixel_faellt()  # falls die Szene übersprungen wurde
 	await _abspann_szene()
 
 
@@ -858,9 +1089,11 @@ func _pixel_faellt() -> void:
 		return
 	p.geste("vom_schrank_fallen", false)
 	var tw := p.create_tween()
-	tw.tween_property(p, "position", PIXEL_TEPPICH, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(p, "position", PIXEL_TEPPICH, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_IN
+	)
 	await tw.finished
-	Spiel.hinstellen(p, PIXEL_TEPPICH)   # Popochius gepufferte Lage nachziehen, sonst springt er zurück
+	Spiel.hinstellen(p, PIXEL_TEPPICH)  # Popochius gepufferte Lage nachziehen, sonst springt er zurück
 	await p.get_tree().create_timer(0.5).timeout
 
 
@@ -899,7 +1132,7 @@ func _luke_bild(name: String, z: int, ecke: Vector2) -> Sprite2D:
 	sp.centered = false
 	sp.position = ecke
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.z_index = z   # 0: hinter den Figuren (y-sortiert über den Fußpunkt der Ecke), 50: über ihnen
+	sp.z_index = z  # 0: hinter den Figuren (y-sortiert über den Fußpunkt der Ecke), 50: über ihnen
 	var props: Node = R.current.get_node_or_null("Props")
 	(props if props else R.current).add_child(sp)
 	return sp
@@ -908,8 +1141,16 @@ func _luke_bild(name: String, z: int, ecke: Vector2) -> Sprite2D:
 ## Max dreht im Vorbeigehen am Zapp-O-Mat, dann der Supermarkt.
 func _abspann_szene() -> void:
 	# Toadi meldet sich aus dem Supermarkt (Bildschirm-Einblendung, Kanal 3)
-	await _szene(["FI_ABSP_NAR_0010", Spiel.senderbild_schritt(["toadi_supermarkt"]), "FI_ABSP_TOA_0020",
-		Spiel.senderbild_weg, "FI_ABSP_MAX_0030", "FI_ABSP_PIX_0040"])
+	await _szene(
+		[
+			"FI_ABSP_NAR_0010",
+			Spiel.senderbild_schritt(["toadi_supermarkt"]),
+			"FI_ABSP_TOA_0020",
+			Spiel.senderbild_weg,
+			"FI_ABSP_MAX_0030",
+			"FI_ABSP_PIX_0040"
+		]
+	)
 	Spiel.senderbild_weg()
 	Spiel.herkunft_raum = ""
 	await R.goto_room(Bauplan.raum_script_name("supermarkt"))
@@ -960,7 +1201,12 @@ func _foto(name: String) -> void:
 ## Schlusston). Fehlt das Bild, bleibt Foto 5, wie es ist.
 func _foto_rosen() -> void:
 	var pfad := "res://grafik/einblendungen/abspann_foto_5_rosen.png"
-	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(_foto_ebene) or not ResourceLoader.exists(pfad):
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or not is_instance_valid(_foto_ebene)
+		or not ResourceLoader.exists(pfad)
+	):
 		return
 	var bild := TextureRect.new()
 	bild.texture = load(pfad)
@@ -990,15 +1236,33 @@ func _abspann() -> void:
 	await _sag("FI_SUPM_NAR_0090")
 	var weg_b := Zustand.ist("W1_R10_B_GELOEST") and not Zustand.ist("W1_R10_A_GELOEST")
 	var foto_4 := ("4b_0815" if Zustand.ist("W3_FREUND_0815") else "4b_pixel") if weg_b else "4a"
-	var foto_4_text: String = {"4a": "FI_ABSP_NAR_0130", "4b_0815": "FI_ABSP_NAR_0140", "4b_pixel": "FI_ABSP_NAR_0145"}[foto_4]
-	await _szene([_foto.bind("1"), "FI_ABSP_NAR_0100", _foto.bind("2"), "FI_ABSP_NAR_0110",
-		_foto.bind("3"), "FI_ABSP_NAR_0120", _foto.bind(foto_4), foto_4_text,
-		_foto.bind("5"), "FI_ABSP_NAR_0150",
-		# Waldemar singt über Foto 5 (Max' leerer Platz), nicht über Schwarz; auf dem Schlusston gehen
-		# die Niesrosen in Opas Blumenkasten auf (Regie FI_ABSP_WAL_0190, Codex-Tiefenreview 05.12.).
-		"FI_ABSP_WAL_0160", "FI_ABSP_WAL_0170", "FI_ABSP_WAL_0180", _foto_rosen, "FI_ABSP_WAL_0190",
-		_foto_weg, "FI_ABSP_PIX_0200"])
-	_foto_weg()   # übersprungen: kein Foto bleibt stehen
+	var foto_4_text: String = {
+		"4a": "FI_ABSP_NAR_0130", "4b_0815": "FI_ABSP_NAR_0140", "4b_pixel": "FI_ABSP_NAR_0145"
+	}[foto_4]
+	await _szene(
+		[
+			_foto.bind("1"),
+			"FI_ABSP_NAR_0100",
+			_foto.bind("2"),
+			"FI_ABSP_NAR_0110",
+			_foto.bind("3"),
+			"FI_ABSP_NAR_0120",
+			_foto.bind(foto_4),
+			foto_4_text,
+			_foto.bind("5"),
+			"FI_ABSP_NAR_0150",
+			# Waldemar singt über Foto 5 (Max' leerer Platz), nicht über Schwarz; auf dem Schlusston gehen
+			# die Niesrosen in Opas Blumenkasten auf (Regie FI_ABSP_WAL_0190, Codex-Tiefenreview 05.12.).
+			"FI_ABSP_WAL_0160",
+			"FI_ABSP_WAL_0170",
+			"FI_ABSP_WAL_0180",
+			_foto_rosen,
+			"FI_ABSP_WAL_0190",
+			_foto_weg,
+			"FI_ABSP_PIX_0200"
+		]
+	)
+	_foto_weg()  # übersprungen: kein Foto bleibt stehen
 	Zustand.setze("FI_ENDE_GESEHEN")
 	Spielstand.autospeichern()
 	Spiel.zum_hauptmenue()

@@ -20,44 +20,48 @@ func _ready() -> void:
 
 #endregion
 
+
 #region Public #####################################################################################
 func update_sliders() -> void:
 	for slider in $SlidersContainer.get_children():
-		if not slider.has_meta("bus_name"): continue
-		
+		if not slider.has_meta("bus_name"):
+			continue
+
 		var bus_name: String = slider.get_meta("bus_name")
-		
+
 		slider.value = PopochiuUtils.e.am.volume_settings[bus_name]
 		dflt_volumes[bus_name] = slider.value
 
 
 func restore_last_volumes() -> void:
 	for slider in $SlidersContainer.get_children():
-		if not slider.has_meta("bus_name"): continue
-		
+		if not slider.has_meta("bus_name"):
+			continue
+
 		var bus_name: String = slider.get_meta("bus_name")
 		PopochiuUtils.e.am.set_bus_volume_db(bus_name, dflt_volumes[bus_name])
 
 
 #endregion
 
+
 #region Private ####################################################################################
 func _on_audio_manager_ready() -> void:
 	PopochiuUtils.e.am.load_sound_settings()
-	
+
 	# Build sound settings UI
 	for bus_idx in range(AudioServer.get_bus_count()):
 		var bus_name := AudioServer.get_bus_name(bus_idx)
-		
+
 		if show_master_only and bus_idx > 0:
 			continue
-		
+
 		if show_labels:
 			# Create the label for the slider
 			var label := Label.new()
 			label.text = bus_name
 			$ChannelsContainer.add_child(label)
-		
+
 		# Create the node that will allow players to modify buses volumes
 		var slider = HSlider.new()
 		slider.min_value = MIN_VOLUME
@@ -79,6 +83,5 @@ func _on_volume_slider_changed(value: float, bus_name_param: String) -> void:
 		PopochiuUtils.e.am.set_bus_volume_db(bus_name_param, value)
 	else:
 		PopochiuUtils.e.am.set_bus_volume_db(bus_name_param, MUTE_VOLUME)
-
 
 #endregion

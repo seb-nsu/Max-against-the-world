@@ -7,7 +7,6 @@ extends PopochiuProp
 ## (CQRaum._zustand_anwenden()). Ansehen, Benutzen, Gegenstände und Pixel wie bei CQHotspot.
 
 
-
 func bauplan() -> Dictionary:
 	if not is_instance_valid(room):
 		return {}
@@ -32,7 +31,9 @@ func ansehen() -> String:
 		eintraege = [bauplan().nehmen]
 	if room is CQRaum:
 		eintraege = eintraege + room.ansehen_zusatz(objekt_id())
-	return await Spiel.ansehen(eintraege, "%s/%s" % [room.script_name if is_instance_valid(room) else "", script_name])
+	return await Spiel.ansehen(
+		eintraege, "%s/%s" % [room.script_name if is_instance_valid(room) else "", script_name]
+	)
 
 
 func on_click() -> void:
@@ -101,12 +102,13 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 	await Spiel.hingehen(self)
 	if await Spiel.regel("gegenstand", self, item):
 		return
-	var e := Spiel.gegenstand_zeile(bauplan().get("gegenstand_auf", []),
-		Bauplan.gegenstand(item.script_name).get("id", ""))
+	var e := Spiel.gegenstand_zeile(
+		bauplan().get("gegenstand_auf", []), Bauplan.gegenstand(item.script_name).get("id", "")
+	)
 	if e.is_empty():
 		await Spiel.ersatz()
 	else:
-		await Spiel.max_geste("benutzen", true, e.zeile)   # Gegenstand auf etwas (Entscheidung 2)
+		await Spiel.max_geste("benutzen", true, e.zeile)  # Gegenstand auf etwas (Entscheidung 2)
 		await Spiel.sagen_eintrag(e)
 
 

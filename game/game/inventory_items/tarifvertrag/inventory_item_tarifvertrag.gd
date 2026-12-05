@@ -3,7 +3,7 @@ extends CQGegenstand
 # Gegenstand „Tarifvertrag“ (tarifvertrag). Angelegt vom Godot-Bau; ab hier handgeschrieben.
 # Kombinieren und Benutzen: _on_item_used(item) und _on_click() überschreiben.
 
-const Data := preload('inventory_item_tarifvertrag_state.gd')
+const Data := preload("inventory_item_tarifvertrag_state.gd")
 var state: Data = load("res://game/inventory_items/tarifvertrag/inventory_item_tarifvertrag.tres")
 
 
@@ -19,4 +19,3 @@ func _kombinieren(item: PopochiuInventoryItem) -> bool:
 		await R.current.call("vertrag_unterschreiben")
 		return true
 	return false
-

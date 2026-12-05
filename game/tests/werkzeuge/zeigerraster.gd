@@ -56,7 +56,10 @@ func _lauf() -> void:
 	DirAccess.make_dir_recursive_absolute(aus)
 	var liste: Array = []
 	for r in B.plaene[welt].get("raeume", []):
-		if (nur.is_empty() or r.id in nur) and ResourceLoader.exists("res://game/rooms/%s/room_%s.tscn" % [r.id, r.id]):
+		if (
+			(nur.is_empty() or r.id in nur)
+			and ResourceLoader.exists("res://game/rooms/%s/room_%s.tscn" % [r.id, r.id])
+		):
 			liste.append(r.id)
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -131,8 +134,15 @@ func _abtasten(welt: String, rid: String) -> void:
 	var mx = root.get_node("C").get_character("Max")
 	var mpos: Vector2 = mx.position
 	var namen: Array = ["", "#UI"]
-	var info := {"raum": rid, "welt": welt, "modus": tag, "breite": breite, "schritt": SCHRITT,
-		"schirme": [], "namen": namen}
+	var info := {
+		"raum": rid,
+		"welt": welt,
+		"modus": tag,
+		"breite": breite,
+		"schritt": SCHRITT,
+		"schirme": [],
+		"namen": namen
+	}
 	var xs := range(0, breite, 640)
 	if breite > 640 and breite % 640 != 0:
 		xs.append(breite - 640)
@@ -172,7 +182,11 @@ func _abtasten(welt: String, rid: String) -> void:
 					await physics_frame
 					await process_frame
 					var n := ""
-					var ctrl = root.gui_get_hovered_control() if root.has_method("gui_get_hovered_control") else null
+					var ctrl = (
+						root.gui_get_hovered_control()
+						if root.has_method("gui_get_hovered_control")
+						else null
+					)
 					if ctrl != null and ctrl.mouse_filter == Control.MOUSE_FILTER_STOP:
 						n = "#UI"
 					else:
@@ -214,9 +228,18 @@ func _geh(rid: String) -> void:
 
 
 func _warte_raum(rid: String) -> void:
-	await _warte_bis(func():
-		var r = root.get_node("R").current
-		return r != null and r.has_method("raum_id") and r.raum_id() == rid and root.get_node("E").in_room and r.is_current, 15.0)
+	await _warte_bis(
+		func():
+			var r = root.get_node("R").current
+			return (
+				r != null
+				and r.has_method("raum_id")
+				and r.raum_id() == rid
+				and root.get_node("E").in_room
+				and r.is_current
+			),
+		15.0
+	)
 	await _warte_bis(func(): return root.get_node("Spiel").in_szene == 0, 30.0)
 	for i in 10:
 		await process_frame

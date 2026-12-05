@@ -25,7 +25,9 @@ func _lauf() -> void:
 	_spiel().testmodus = true
 	change_scene_to_file(STARTRAUM)
 	await _warte_bis(func(): return root.get_node("E").in_room, 15.0)
-	await _warte_bis(func(): return not root.get_node("E").playing_queue and _spiel().in_szene == 0, 20.0)
+	await _warte_bis(
+		func(): return not root.get_node("E").playing_queue and _spiel().in_szene == 0, 20.0
+	)
 	await _durchlauf()
 	print("")
 	print("Prüfungen: %d, Fehler: %d" % [_pruefungen, fehler.size()])
@@ -49,7 +51,9 @@ func _durchlauf() -> void:
 	sl.daten_anwenden(alt)
 	await process_frame
 	_pruefe(not I.is_item_in_inventory(amboss), "älterer Stand: Amboss nicht mehr im Inventar")
-	_pruefe(not Z.ist_genommen(amboss), "älterer Stand: Prop des Ambosses wieder sichtbar (R5-P-01)")
+	_pruefe(
+		not Z.ist_genommen(amboss), "älterer Stand: Prop des Ambosses wieder sichtbar (R5-P-01)"
+	)
 
 	# 2. Zwei Stände nacheinander laden: kein vereinigtes Inventar
 	sl.daten_anwenden(mit_amboss)
@@ -62,15 +66,22 @@ func _durchlauf() -> void:
 	await process_frame
 	sl.daten_anwenden(nur_band)
 	await process_frame
-	_pruefe(I.is_item_in_inventory(band) and I.is_item_in_inventory(amboss), "Stand mit Band und Amboss vollständig")
+	_pruefe(
+		I.is_item_in_inventory(band) and I.is_item_in_inventory(amboss),
+		"Stand mit Band und Amboss vollständig"
+	)
 	sl.daten_anwenden(alt)
 	await process_frame
-	_pruefe(not I.is_item_in_inventory(band) and not I.is_item_in_inventory(amboss),
-		"zweites Laden: Inventar des vorigen Stands ist weg (R5-W1-43)")
+	_pruefe(
+		not I.is_item_in_inventory(band) and not I.is_item_in_inventory(amboss),
+		"zweites Laden: Inventar des vorigen Stands ist weg (R5-W1-43)"
+	)
 
 	# 3. Gespräch: Option gewählt, gespeichert, „frischer Prozess“ (Optionen leer, init zurück), laden
 	var d := root.get_node("D")
-	var gespraech := load(str(PopochiuResources.get_data_value("dialogs", "Beamter1", ""))) as PopochiuDialog
+	var gespraech := (
+		load(str(PopochiuResources.get_data_value("dialogs", "Beamter1", ""))) as PopochiuDialog
+	)
 	_pruefe(gespraech != null, "Gespräch Beamter1 gefunden")
 	if gespraech:
 		gespraech.build_options()
@@ -84,7 +95,9 @@ func _durchlauf() -> void:
 		gespraech.options = leer
 		gespraech.set("_has_done_init", false)
 		sl.daten_anwenden(mit)
-		_pruefe(gespraech.options.size() > 1, "frisch geladen: Gespräch hat wieder Optionen (R5-W1-34)")
+		_pruefe(
+			gespraech.options.size() > 1, "frisch geladen: Gespräch hat wieder Optionen (R5-W1-34)"
+		)
 		var o := gespraech.get_option(oid)
 		_pruefe(o != null and o.used, "frisch geladen: gewählte Option bleibt gewählt")
 		sl.daten_anwenden(ohne)
@@ -98,13 +111,20 @@ func _durchlauf() -> void:
 	Z.setze_wert("W2_KONTER", [])
 	sl.daten_anwenden(zahlen)
 	var liste: Array = Z.wert("W2_KONTER", [])
-	_pruefe(5 in liste and liste.size() == 3, "W2_KONTER nach dem Laden: 5 in %s (R5-RC-01)" % [liste])
+	_pruefe(
+		5 in liste and liste.size() == 3, "W2_KONTER nach dem Laden: 5 in %s (R5-RC-01)" % [liste]
+	)
 	_pruefe(liste.all(func(x): return x is int), "W2_KONTER nach dem Laden: ganze Zahlen")
 
 	# 5. Welt 3: Schluss-Szene hängt am Zustand
 	var w3 = load("res://skripte/welt_3.gd").new()
-	_pruefe(w3.has_method("nach_laden_widerstandsbasis") and w3.has_method("nach_laden_unterstadt_strasse"),
-		"Welt 3: Schluss-Szene setzt nach dem Laden fort (R5-W3-22)")
+	_pruefe(
+		(
+			w3.has_method("nach_laden_widerstandsbasis")
+			and w3.has_method("nach_laden_unterstadt_strasse")
+		),
+		"Welt 3: Schluss-Szene setzt nach dem Laden fort (R5-W3-22)"
+	)
 
 
 func _sn(gid: String) -> String:

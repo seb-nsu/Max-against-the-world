@@ -12,11 +12,16 @@ func _on_right_click() -> void:
 	var zeile := await ansehen()
 	if zeile == "P0_DACH_MAX_0410" and not Zustand.ist("P0_SCHNEE_GESEHEN"):
 		Zustand.setze("P0_SCHNEE_GESEHEN")
-		await Spiel.szene([
-			Spiel.z("PIX", "P0_DACH_PIX_0420"),
-			Spiel.z("MAX", "P0_DACH_MAX_0430"),
-			Spiel.z("OPA", "P0_DACH_OPA_0440"),
-		])
+		await (
+			Spiel
+			. szene(
+				[
+					Spiel.z("PIX", "P0_DACH_PIX_0420"),
+					Spiel.z("MAX", "P0_DACH_MAX_0430"),
+					Spiel.z("OPA", "P0_DACH_OPA_0440"),
+				]
+			)
+		)
 
 
 ## Linksklick: Standard aus dem Bauplan (Benutzen-Zeilen 1740/1750, sonst Ersatzzeile).

@@ -62,20 +62,34 @@ func _durchlauf() -> void:
 	await _geh("sphinx")
 	await _ansehen("nase")
 	_pruefe(_gesagt("W2_SPHX_MAX_0100"), "Sphinx vor dem Finaltag: „Die Nase ist noch dran.“")
-	_pruefe(not _gesagt("W2_SPHX_MAX_0110"), "Sphinx vor dem Finaltag: nicht „Die Nase liegt im Sand.“")
+	_pruefe(
+		not _gesagt("W2_SPHX_MAX_0110"), "Sphinx vor dem Finaltag: nicht „Die Nase liegt im Sand.“"
+	)
 	await _ansehen("nase")
-	_pruefe(_gesagt("W2_SPHX_MAX_0105") and not _gesagt("W2_SPHX_MAX_0115"), "Sphinx vor dem Finaltag, zweites Mal")
+	_pruefe(
+		_gesagt("W2_SPHX_MAX_0105") and not _gesagt("W2_SPHX_MAX_0115"),
+		"Sphinx vor dem Finaltag, zweites Mal"
+	)
 	await _geh("agora")
 	await _ansehen("venusstatue")
-	_pruefe(_gesagt("W2_AGOR_MAX_0060") and not _gesagt("W2_AGOR_MAX_0070"), "Venusstatue vor dem Finaltag: beide Arme")
+	_pruefe(
+		_gesagt("W2_AGOR_MAX_0060") and not _gesagt("W2_AGOR_MAX_0070"),
+		"Venusstatue vor dem Finaltag: beide Arme"
+	)
 	await _geh("stadion")
 	await _ansehen("glockenturm")
-	_pruefe(_gesagt("W2_STAD_MAX_0070") and not _gesagt("W2_STAD_MAX_0080"), "Glockenturm vor dem Finaltag: kerzengerade")
+	_pruefe(
+		_gesagt("W2_STAD_MAX_0070") and not _gesagt("W2_STAD_MAX_0080"),
+		"Glockenturm vor dem Finaltag: kerzengerade"
+	)
 
 	# „drittes Mal“: Die dritte Zeile kommt beim dritten Ansehen und nicht vorher.
 	await _geh("thronsaal_ramses")
 	await _ansehen("wandfries")
-	_pruefe(_gesagt("W2_THRO_MAX_0230") and not _gesagt("W2_THRO_PIX_0250"), "Wandfries, erstes Mal: Max' Zeile")
+	_pruefe(
+		_gesagt("W2_THRO_MAX_0230") and not _gesagt("W2_THRO_PIX_0250"),
+		"Wandfries, erstes Mal: Max' Zeile"
+	)
 	await _ansehen("wandfries")
 	_pruefe(not _gesagt("W2_THRO_PIX_0250"), "Wandfries, zweites Mal: noch nicht die dritte Zeile")
 	await _ansehen("wandfries")
@@ -136,7 +150,9 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 
 
 func _warte_auf_raum(rid: String) -> void:
-	var ok := await _warte_bis(func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0)
+	var ok := await _warte_bis(
+		func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0
+	)
 	_pruefe(ok, "Raum %s erreicht" % rid)
 	for i in 3:
 		await process_frame

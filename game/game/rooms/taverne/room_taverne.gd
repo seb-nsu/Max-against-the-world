@@ -4,7 +4,7 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_taverne_state.gd')
+const Data := preload("room_taverne_state.gd")
 
 var state: Data = load("res://game/rooms/taverne/room_taverne.tres")
 
@@ -39,29 +39,37 @@ func _nach_uebergang() -> void:
 			Spiel.hinstellen(C.Pixel, get_marker_position("Balken"))
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("HUM", "W1_TAV_HUM_0010"),
-		Spiel.z("MAX", "W1_TAV_MAX_0020"),
-		Spiel.z("HUM", "W1_TAV_HUM_0030"),
-		Spiel.z("NAR", "W1_TAV_NAR_0040"),
-		_pixel_auf_den_balken,
-		Spiel.z("PIX", "W1_TAV_PIX_0050"),
-		Spiel.z("MAX", "W1_TAV_MAX_0060"),
-		Spiel.z("GOL", "W1_TAV_GOL_0070"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("HUM", "W1_TAV_HUM_0010"),
+				Spiel.z("MAX", "W1_TAV_MAX_0020"),
+				Spiel.z("HUM", "W1_TAV_HUM_0030"),
+				Spiel.z("NAR", "W1_TAV_NAR_0040"),
+				_pixel_auf_den_balken,
+				Spiel.z("PIX", "W1_TAV_PIX_0050"),
+				Spiel.z("MAX", "W1_TAV_MAX_0060"),
+				Spiel.z("GOL", "W1_TAV_GOL_0070"),
+			]
+		)
+	)
 	_pixel_auf_den_balken()
 
 
 ## Pixel springt sichtbar hinauf (Sebastian, 14. November 2026): über die Kiste neben dem Korb und
 ## den Rahmen des Wandbretts auf den Dachbalken. Nach dem Überspringen sitzt er gleich oben.
-const BALKEN_WEG := [Vector2(352, 232), Vector2(356, 205), Vector2(300, 67)]   # Zwischenlandung auf der Kistenkante, nicht im Hühnerkorb (Review Fund 27)
+const BALKEN_WEG := [Vector2(352, 232), Vector2(356, 205), Vector2(300, 67)]  # Zwischenlandung auf der Kistenkante, nicht im Hühnerkorb (Review Fund 27)
+
 
 func _pixel_auf_den_balken() -> void:
 	if not has_character("Pixel"):
 		return
 	var oben := get_marker_position("Balken")
 	if C.Pixel.position.distance_to(oben) > 2.0 and not Spiel.testmodus and not E.cutscene_skipped:
-		C.Pixel.idle_animation = "stehen" if C.Pixel.get_node("AnimationPlayer").has_animation("stehen") else "idle"
+		C.Pixel.idle_animation = (
+			"stehen" if C.Pixel.get_node("AnimationPlayer").has_animation("stehen") else "idle"
+		)
 		await C.Pixel.walk_to(BALKEN_WEG[0])
 		await C.Pixel.springen_zu(BALKEN_WEG[1], 18.0, 0.32)
 		await C.Pixel.springen_zu(BALKEN_WEG[2], 26.0, 0.5)
@@ -87,19 +95,24 @@ func _figur_gewechselt(neu: PopochiuCharacter) -> bool:
 
 ## R1a: Pixel umgarnt Minka (0940–1000). Aufgerufen von Minka.
 func r1a_loesen() -> void:
-	await Spiel.szene([
-		Spiel.z("MIN", "W1_TAV_MIN_0940"),
-		_pixel_umgarnt_minka,
-		Spiel.z("PIX", "W1_TAV_PIX_0950"),
-		Spiel.z("MIN", "W1_TAV_MIN_0960"),
-		Spiel.z("PIX", "W1_TAV_PIX_0970"),
-		Spiel.z("MIN", "W1_TAV_MIN_0980"),
-		_minka_geht_hinaus,
-		Zustand.loese.bind("R1a"),
-		_zustand_anwenden,
-		Spiel.z("MAX", "W1_TAV_MAX_0990"),
-		Spiel.z("PIX", "W1_TAV_PIX_1000"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MIN", "W1_TAV_MIN_0940"),
+				_pixel_umgarnt_minka,
+				Spiel.z("PIX", "W1_TAV_PIX_0950"),
+				Spiel.z("MIN", "W1_TAV_MIN_0960"),
+				Spiel.z("PIX", "W1_TAV_PIX_0970"),
+				Spiel.z("MIN", "W1_TAV_MIN_0980"),
+				_minka_geht_hinaus,
+				Zustand.loese.bind("R1a"),
+				_zustand_anwenden,
+				Spiel.z("MAX", "W1_TAV_MAX_0990"),
+				Spiel.z("PIX", "W1_TAV_PIX_1000"),
+			]
+		)
+	)
 	Zustand.loese("R1a")
 	_zustand_anwenden()
 	await _keiner_guckt()
@@ -113,8 +126,12 @@ const MINKA_IM_BILD := 7.0
 
 
 func _pixel_umgarnt_minka() -> void:
-	if CQFigur.gesten_aus() or not has_character("Minka") or not has_character("Pixel") \
-			or not C.Pixel.hat_animation("minka_umgarnen"):
+	if (
+		CQFigur.gesten_aus()
+		or not has_character("Minka")
+		or not has_character("Pixel")
+		or not C.Pixel.hat_animation("minka_umgarnen")
+	):
 		return
 	var m: Vector2 = C.Minka.position
 	await C.Pixel.laufen_zu(Vector2(m.x - MINKA_IM_BILD * C.Pixel.scale.x, m.y), 60.0)
@@ -146,7 +163,7 @@ func r1b_loesen() -> void:
 	if has_character("Humbert"):
 		# 100 px/s passt zu seinem Schritt (AP-03, R5-AN-09; vorher 60, Beine doppelt so schnell wie der Weg)
 		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 100.0)
-		await C.Humbert.geste_und_weg("keller")   # W1-B05: geht durch die Kellertür; weg mit dem letzten Bild
+		await C.Humbert.geste_und_weg("keller")  # W1-B05: geht durch die Kellertür; weg mit dem letzten Bild
 	Zustand.loese("R1b")
 	_zustand_anwenden()
 	if minka_da:
@@ -157,7 +174,12 @@ func r1b_loesen() -> void:
 ## Sind Minka und Humbert beide weg, sagt Pixel es einmal laut (Review Fund 6): Jetzt ist die
 ## Gelegenheit für Gollos Rätselspiel.
 func _keiner_guckt() -> void:
-	if Zustand.geloest("R1a") and Zustand.geloest("R1b") and not Zustand.geloest("R1c") and not Zustand.ist("W1_TAV_KEINER_GUCKT"):
+	if (
+		Zustand.geloest("R1a")
+		and Zustand.geloest("R1b")
+		and not Zustand.geloest("R1c")
+		and not Zustand.ist("W1_TAV_KEINER_GUCKT")
+	):
 		Zustand.setze("W1_TAV_KEINER_GUCKT")
 		await Spiel.sagen("PIX", "W1_TAV_PIX_1105")
 
@@ -165,35 +187,43 @@ func _keiner_guckt() -> void:
 ## R1c: das Rätselspiel mit Gollo, Humbert kommt zurück (1120–1330). Aufgerufen von Gollo.
 func r1c_loesen(mit_frage := true) -> void:
 	await _max_rechts_von_gollo()
-	await Spiel.szene(([Spiel.z("MAX", "W1_TAV_MAX_1120")] if mit_frage else []) + [
-		Spiel.z("GOL", "W1_TAV_GOL_1130"),
-		Spiel.z("GOL", "W1_TAV_GOL_1140"),
-		Spiel.z("MAX", "W1_TAV_MAX_1150"),
-		Spiel.z("GOL", "W1_TAV_GOL_1160"),
-		Spiel.z("MAX", "W1_TAV_MAX_1170"),
-		Spiel.z("GOL", "W1_TAV_GOL_1180"),
-		Spiel.z("MAX", "W1_TAV_MAX_1190"),
-		Spiel.z("PIX", "W1_TAV_PIX_1200"),
-		Spiel.z("GOL", "W1_TAV_GOL_1210"),
-		_ring_fliegt,
-		Spiel.z("GOL", "W1_TAV_GOL_1220"),
-		Spiel.geben.bind("Goldmuenze"),
-		Spiel.z("MAX", "W1_TAV_MAX_1230"),
-		Spiel.z("NAR", "W1_TAV_NAR_1240"),
-		Zustand.loese.bind("R1c"),
-		_zustand_anwenden,
-		_humbert_kommt_hoch,
-		Spiel.z("HUM", "W1_TAV_HUM_1250"),
-		Spiel.z("HUM", "W1_TAV_HUM_1260"),
-		Spiel.z("HUM", "W1_TAV_HUM_1270"),
-		Spiel.z("HUM", "W1_TAV_HUM_1280"),
-		Spiel.geben.bind("Kaesefondue"),
-		Spiel.z("MAX", "W1_TAV_MAX_1290"),
-		Spiel.z("PIX", "W1_TAV_PIX_1300"),
-		Spiel.z("MAX", "W1_TAV_MAX_1310"),
-		Spiel.z("PIX", "W1_TAV_PIX_1320"),
-		Spiel.z("MAX", "W1_TAV_MAX_1330"),
-	])
+	await (
+		Spiel
+		. szene(
+			(
+				([Spiel.z("MAX", "W1_TAV_MAX_1120")] if mit_frage else [])
+				+ [
+					Spiel.z("GOL", "W1_TAV_GOL_1130"),
+					Spiel.z("GOL", "W1_TAV_GOL_1140"),
+					Spiel.z("MAX", "W1_TAV_MAX_1150"),
+					Spiel.z("GOL", "W1_TAV_GOL_1160"),
+					Spiel.z("MAX", "W1_TAV_MAX_1170"),
+					Spiel.z("GOL", "W1_TAV_GOL_1180"),
+					Spiel.z("MAX", "W1_TAV_MAX_1190"),
+					Spiel.z("PIX", "W1_TAV_PIX_1200"),
+					Spiel.z("GOL", "W1_TAV_GOL_1210"),
+					_ring_fliegt,
+					Spiel.z("GOL", "W1_TAV_GOL_1220"),
+					Spiel.geben.bind("Goldmuenze"),
+					Spiel.z("MAX", "W1_TAV_MAX_1230"),
+					Spiel.z("NAR", "W1_TAV_NAR_1240"),
+					Zustand.loese.bind("R1c"),
+					_zustand_anwenden,
+					_humbert_kommt_hoch,
+					Spiel.z("HUM", "W1_TAV_HUM_1250"),
+					Spiel.z("HUM", "W1_TAV_HUM_1260"),
+					Spiel.z("HUM", "W1_TAV_HUM_1270"),
+					Spiel.z("HUM", "W1_TAV_HUM_1280"),
+					Spiel.geben.bind("Kaesefondue"),
+					Spiel.z("MAX", "W1_TAV_MAX_1290"),
+					Spiel.z("PIX", "W1_TAV_PIX_1300"),
+					Spiel.z("MAX", "W1_TAV_MAX_1310"),
+					Spiel.z("PIX", "W1_TAV_PIX_1320"),
+					Spiel.z("MAX", "W1_TAV_MAX_1330"),
+				]
+			)
+		)
+	)
 	# Falls die Szene übersprungen wurde
 	await Spiel.geben("Goldmuenze")
 	await Spiel.geben("Kaesefondue")
@@ -205,7 +235,12 @@ func r1c_loesen(mit_frage := true) -> void:
 ## (Review Fund 18; vorher geschah an dieser Stelle nichts).
 ## R5-AN-56 (b): Humbert kommt aus dem Keller, die Geste „keller“ rückwärts, statt einfach dazustehen.
 func _humbert_kommt_hoch() -> void:
-	if Spiel.testmodus or E.cutscene_skipped or not has_character("Humbert") or CQFigur.gesten_aus():
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or not has_character("Humbert")
+		or CQFigur.gesten_aus()
+	):
 		return
 	var ap := C.Humbert.get_node_or_null("AnimationPlayer") as AnimationPlayer
 	if ap == null or not ap.has_animation("keller"):
@@ -219,7 +254,12 @@ func _humbert_kommt_hoch() -> void:
 
 ## R5-AN-56: Für den Ringwurf steht Max rechts neben Gollo, nicht zwischen Kamera und Topf.
 func _max_rechts_von_gollo() -> void:
-	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo") or not is_instance_valid(C.player):
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or not has_character("Gollo")
+		or not is_instance_valid(C.player)
+	):
 		return
 	var ziel := C.Gollo.position + Vector2(90.0 * absf(C.Gollo.scale.x), 0.0)
 	var weg := get_navigation_path(C.player.position, ziel)
@@ -233,18 +273,23 @@ func _max_rechts_von_gollo() -> void:
 func _ring_fliegt() -> void:
 	if Spiel.testmodus or E.cutscene_skipped or not has_character("Gollo"):
 		return
-	var ring := Sprite2D.new()   # W1-G09: goldener Ring (tools/nacharbeit/kerze_ring.py)
+	var ring := Sprite2D.new()  # W1-G09: goldener Ring (tools/nacharbeit/kerze_ring.py)
 	ring.texture = load("res://grafik/props/w1_ring.png")
 	ring.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ring.z_index = 40
 	var start: Vector2 = C.Gollo.position + Vector2(0, -60)
-	var ziel := Vector2(225, 128)   # Fondue-Topf auf dem Tresen
+	var ziel := Vector2(225, 128)  # Fondue-Topf auf dem Tresen
 	ring.position = start
 	add_child(ring)
 	var t := create_tween()
-	t.tween_method(func(k: float):
-		ring.position = start.lerp(ziel, k) + Vector2(0, -sin(k * PI) * 55.0)
-		ring.rotation = k * TAU * 2.0, 0.0, 1.0, 0.8)
+	t.tween_method(
+		func(k: float):
+			ring.position = start.lerp(ziel, k) + Vector2(0, -sin(k * PI) * 55.0)
+			ring.rotation = k * TAU * 2.0,
+		0.0,
+		1.0,
+		0.8
+	)
 	await t.finished
 	ring.queue_free()
 	CQEffekte.rauchwolke(self, ziel + Vector2(0, 6), 26.0)

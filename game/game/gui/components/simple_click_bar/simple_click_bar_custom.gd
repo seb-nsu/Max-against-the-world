@@ -4,12 +4,12 @@ extends "simple_click_bar.gd"
 ## ein, sobald die Maus den oberen Rand verlässt, und bleibt in Gesprächen und Szenen zu.
 
 const HOEHE := 48.0
-const LINKS := 108.0         # zwei Porträts zu 48 ab x 4 und 56 (hud.gd) plus Abstand
-const RECHTS := 56.0         # Hilfe-Pfote ab x 588
+const LINKS := 108.0  # zwei Porträts zu 48 ab x 4 und 56 (hud.gd) plus Abstand
+const RECHTS := 56.0  # Hilfe-Pfote ab x 588
 const DUNKEL := Color("181425")
 const RAND := Color("262b44")
-const PFEIL := 14.0          # Breite der Blätterpfeile
-const ABSTAND := 3           # zwischen den Gegenständen
+const PFEIL := 14.0  # Breite der Blätterpfeile
+const ABSTAND := 3  # zwischen den Gegenständen
 
 ## Blättern (R5-W2-17): Passen nicht alle Gegenstände zwischen Porträts und Pfote, zeigt die Leiste
 ## einen Ausschnitt mit Pfeilen links und rechts; Mausrad über der Leiste blättert auch. Das
@@ -52,14 +52,20 @@ func _pfeil(links: bool) -> Button:
 	b.flat = true
 	b.visible = false
 	b.pressed.connect(func(): blaettern(-1 if links else 1))
-	b.draw.connect(func():
-		var m := b.size / 2.0
-		var d := -1.0 if links else 1.0
-		var farbe := Color("8b9bb4") if not b.disabled else Color("3a4466")
-		if b.is_hovered() and not b.disabled:
-			farbe = Color("ead4aa")
-		b.draw_colored_polygon(PackedVector2Array([m + Vector2(4.0 * d, 0), m + Vector2(-3.0 * d, -6),
-			m + Vector2(-3.0 * d, 6)]), farbe))
+	b.draw.connect(
+		func():
+			var m := b.size / 2.0
+			var d := -1.0 if links else 1.0
+			var farbe := Color("8b9bb4") if not b.disabled else Color("3a4466")
+			if b.is_hovered() and not b.disabled:
+				farbe = Color("ead4aa")
+			b.draw_colored_polygon(
+				PackedVector2Array(
+					[m + Vector2(4.0 * d, 0), m + Vector2(-3.0 * d, -6), m + Vector2(-3.0 * d, 6)]
+				),
+				farbe
+			)
+	)
 	return b
 
 
@@ -69,9 +75,13 @@ func blaettern(schritt: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and _links.visible \
-			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] \
-			and panel_container.get_global_rect().has_point(get_global_mouse_position()):
+	if (
+		event is InputEventMouseButton
+		and event.pressed
+		and _links.visible
+		and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]
+		and panel_container.get_global_rect().has_point(get_global_mouse_position())
+	):
 		blaettern(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1)
 		get_viewport().set_input_as_handled()
 		return
@@ -103,7 +113,7 @@ func _ausschnitt() -> void:
 	var fest := alle.filter(func(c): return c.script_name == "PixelFeld")
 	var rest := alle.filter(func(c): return c.script_name != "PixelFeld")
 	if rest.size() > _anzahl_vorher:
-		_start = rest.size()   # neuer Gegenstand: ans Ende blättern (wird unten begrenzt)
+		_start = rest.size()  # neuer Gegenstand: ans Ende blättern (wird unten begrenzt)
 	_anzahl_vorher = rest.size()
 	# Platz aus der Bildbreite, nicht aus der Leiste: Die Leiste wächst mit ihrem Inhalt (bis 861 px
 	# bei 16 Gegenständen, mittig verschoben unter Porträts und Pfote) und hätte so nie geblättert
@@ -111,7 +121,9 @@ func _ausschnitt() -> void:
 	# außer den Gegenständen in der Leiste steht (Ränder, Knopf, Pfeile samt Abständen).
 	var reihe_abstand := float((box.get_parent() as Control).get_theme_constant(&"separation"))
 	var pfeile := 2.0 * (PFEIL + reihe_abstand)
-	var ohne_box := panel_container.get_combined_minimum_size().x - box.get_combined_minimum_size().x
+	var ohne_box := (
+		panel_container.get_combined_minimum_size().x - box.get_combined_minimum_size().x
+	)
 	if _links.visible:
 		ohne_box -= pfeile
 	var platz := get_viewport_rect().size.x - ohne_box + ABSTAND

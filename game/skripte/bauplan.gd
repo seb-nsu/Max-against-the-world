@@ -21,11 +21,11 @@ var wiederholung := {}
 ## Kürzel → Pool „Plauderoptionen erschöpft“ (SYS_PLA_*)
 var plauder := {}
 
-var _raeume := {}        # Raum-script_name → {abschnitt, daten}
-var _objekte := {}       # "Raum/Objekt" → Daten (Hotspot, Prop oder Ausgang)
-var _figuren := {}       # script_name → Daten
+var _raeume := {}  # Raum-script_name → {abschnitt, daten}
+var _objekte := {}  # "Raum/Objekt" → Daten (Hotspot, Prop oder Ausgang)
+var _figuren := {}  # script_name → Daten
 var _gegenstaende := {}  # script_name → Daten
-var _dialoge := {}       # script_name → Daten
+var _dialoge := {}  # script_name → Daten
 
 
 func _init() -> void:
@@ -40,7 +40,12 @@ func laden() -> void:
 	# In Spielreihenfolge zusammenlegen (das Finale kommt alphabetisch zuerst, spielt aber zuletzt):
 	# der erste Zustand eines Gegenstands ist der aus dem frühesten Abschnitt
 	var reihe: Array = plaene.keys()
-	reihe.sort_custom(func(x, y): return (x != "finale" and y == "finale") or ((x == "finale") == (y == "finale") and x < y))
+	reihe.sort_custom(
+		func(x, y):
+			return (
+				(x != "finale" and y == "finale") or ((x == "finale") == (y == "finale") and x < y)
+			)
+	)
 	for ab in reihe:
 		var plan: Dictionary = plaene[ab]
 		for r in plan.raeume:

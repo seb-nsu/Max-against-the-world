@@ -23,5 +23,4 @@ func _on_ok() -> void:
 func _on_cancel() -> void:
 	pass
 
-
 #endregion

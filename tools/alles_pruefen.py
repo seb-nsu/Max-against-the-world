@@ -36,11 +36,12 @@ SCHRITTE = [
     ("raumfarben.py", True),            # Codex-Tiefenreview 05.12. (E6): Zustandsbilder in den Farben des Grundbilds
     ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
     ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest
+    ("gd_pruefen.py", False),            # GDScript-Stil (gdtoolkit) mit --streng: neue Funde und Umformatierungen brechen ab
 ]
 
-# Nur Bericht, zählt nicht als Fehler (04.12.2026): GDScript-Stil mit gdtoolkit. Wird verbindlich
-# (Schritt nach SCHRITTE mit --streng), sobald die offenen Zweige gemergt sind.
-HINWEISE = ["gd_pruefen.py"]
+# Schritte, die mit --streng laufen (gdtoolkit-Prüfung gegen die Grundlinie und gdformat).
+STRENG = {"gd_pruefen.py"}
+HINWEISE: list[str] = []
 
 
 def main() -> int:
@@ -51,7 +52,7 @@ def main() -> int:
         if erzeugen and erzeugt:
             subprocess.run([PY, f"tools/{werkzeug}"], cwd=WURZEL, env=umgebung,
                            stdout=subprocess.DEVNULL)
-        befehl = [PY, f"tools/{werkzeug}"] + (["--pruefen"] if erzeugt else [])
+        befehl = [PY, f"tools/{werkzeug}"] + (["--pruefen"] if erzeugt else []) + (["--streng"] if werkzeug in STRENG else [])
         r = subprocess.run(befehl, cwd=WURZEL, env=umgebung, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         status = "ok" if r.returncode == 0 else "FEHLER"

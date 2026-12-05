@@ -76,7 +76,7 @@ func _unter_schliessen() -> void:
 		_unter.queue_free()
 	_unter = null
 	_haupt.show()
-	preload("res://oberflaeche/hauptmenue.gd").texte_auffrischen(_haupt)   # Sprachwechsel (R5-P-02)
+	preload("res://oberflaeche/hauptmenue.gd").texte_auffrischen(_haupt)  # Sprachwechsel (R5-P-02)
 	(_haupt.get_child(0).get_child(1).get_child(0) as Button).grab_focus.call_deferred()
 
 

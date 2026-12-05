@@ -22,7 +22,8 @@ const JAHRE := {"nil_delta": 0, "faehrsteg_olympia": 112, "hafen_syrakus": 137}
 ## Flusskarte die Jahre je Abschnitt (Sebastian 5.12.: erst, wenn man am Rätsel ist)
 const ALTERND := ["grabstein", "traubensaft", "essigkrug"]
 const ANKUNFT := {
-	"nil_delta": "W2_FAHR_FAE_0300", "faehrsteg_olympia": "W2_FAHR_FAE_0280",
+	"nil_delta": "W2_FAHR_FAE_0300",
+	"faehrsteg_olympia": "W2_FAHR_FAE_0280",
 	"hafen_syrakus": "W2_FAHR_FAE_0290",
 }
 ## Getränke: Alter → Stufe 0 Traubensaft, 1 Wein, 2 Essig (Schwellen 50 und 100 Jahre)
@@ -30,12 +31,32 @@ const GETRAENK := ["Traubensaft", "Wein", "Essig"]
 ## Der Essigkrug ist in Syrakus 120 Jahre alt: Alter = Jahre des Stegs − 17
 const ESSIGKRUG_VERSATZ := -17
 ## Ohne Sanduhr: ein Kommentar je Ding auf einer Fahrt (FAHR 0240–0270)
-const ZEITLOS := {"handy": "W2_FAHR_MAX_0240", "kaugummi": "W2_FAHR_MAX_0250",
-	"thunfischdose": "W2_FAHR_PIX_0260", "olivenoel": "W2_FAHR_MAX_0270"}
+const ZEITLOS := {
+	"handy": "W2_FAHR_MAX_0240",
+	"kaugummi": "W2_FAHR_MAX_0250",
+	"thunfischdose": "W2_FAHR_PIX_0260",
+	"olivenoel": "W2_FAHR_MAX_0270"
+}
 
 ## Hieroglyphen-Tafel (2a): 16 Kacheln, Zielsatz Mann, Katze, Pharao, Ohr
-const KACHELN := ["mann", "katze", "pharao", "ohr", "mund", "hand", "auge", "krokodil",
-	"skarabaeus", "haus", "vogel", "sonne", "wasser", "schlange", "lotus", "feder"]
+const KACHELN := [
+	"mann",
+	"katze",
+	"pharao",
+	"ohr",
+	"mund",
+	"hand",
+	"auge",
+	"krokodil",
+	"skarabaeus",
+	"haus",
+	"vogel",
+	"sonne",
+	"wasser",
+	"schlange",
+	"lotus",
+	"feder"
+]
 const BOTSCHAFT := ["mann", "katze", "pharao", "ohr"]
 ## Kacheln, die ein Wesen zeigen (Felder 1 bis 3); Feld 4 ist die Bitte (R5-W2-04)
 const WESEN := ["mann", "katze", "pharao", "krokodil", "vogel", "schlange", "skarabaeus"]
@@ -47,37 +68,99 @@ const BAUSTEINE := {
 	"kugelschreiber": ["schreibt", "klickt", "blau"],
 }
 const SPHINX_FALSCH := {
-	"kaugummi": {"klingelt": "0260", "leuchtet": "0270", "stirbt": "0280", "schreibt": "0290",
-		"klickt": "0300", "blau": "0310"},
-	"kugelschreiber": {"klingelt": "0320", "leuchtet": "0330", "stirbt": "0340",
-		"nie_alle": "0350", "klebt": "0360", "sonne": "0370"},
-	"handy": {"nie_alle": "0380", "klebt": "0390", "sonne": "0400", "schreibt": "0410",
-		"klickt": "0420", "blau": "0430"},
+	"kaugummi":
+	{
+		"klingelt": "0260",
+		"leuchtet": "0270",
+		"stirbt": "0280",
+		"schreibt": "0290",
+		"klickt": "0300",
+		"blau": "0310"
+	},
+	"kugelschreiber":
+	{
+		"klingelt": "0320",
+		"leuchtet": "0330",
+		"stirbt": "0340",
+		"nie_alle": "0350",
+		"klebt": "0360",
+		"sonne": "0370"
+	},
+	"handy":
+	{
+		"nie_alle": "0380",
+		"klebt": "0390",
+		"sonne": "0400",
+		"schreibt": "0410",
+		"klickt": "0420",
+		"blau": "0430"
+	},
 }
-const SPHINX_RICHTIG := {"handy": ["0450", "0490"], "kaugummi": ["0460", "0500"],
-	"kugelschreiber": ["0470", "0510"]}
+const SPHINX_RICHTIG := {
+	"handy": ["0450", "0490"], "kaugummi": ["0460", "0500"], "kugelschreiber": ["0470", "0510"]
+}
 
 ## Rede-Ringen: Konter-Zeilen und welche Konter auf welche Beleidigung (Linie) passen
-const KONTER_ZEILE := {1: "W2_RING_MAX_0170", 2: "W2_RING_MAX_0100", 3: "W2_RING_MAX_0130",
-	4: "W2_RING_MAX_0110", 5: "W2_RING_MAX_0150", 6: "W2_RING_MAX_0140", 7: "W2_RING_MAX_0090"}
-const BELEIDIGUNG := {1: "W2_RING_CIC_0040", 2: "W2_RING_CIC_0050", 3: "W2_RING_CIC_0060",
-	4: "W2_RING_CIC_0070", 5: "W2_RING_CIC_0080"}
+const KONTER_ZEILE := {
+	1: "W2_RING_MAX_0170",
+	2: "W2_RING_MAX_0100",
+	3: "W2_RING_MAX_0130",
+	4: "W2_RING_MAX_0110",
+	5: "W2_RING_MAX_0150",
+	6: "W2_RING_MAX_0140",
+	7: "W2_RING_MAX_0090"
+}
+const BELEIDIGUNG := {
+	1: "W2_RING_CIC_0040",
+	2: "W2_RING_CIC_0050",
+	3: "W2_RING_CIC_0060",
+	4: "W2_RING_CIC_0070",
+	5: "W2_RING_CIC_0080"
+}
 const PASSEND := {1: [2, 7], 2: [4], 3: [3, 6], 4: [5], 5: [1]}
 
 ## Archimedes' Hebel: Gewichte der Gegenstände im Korb; richtig ist 8 bis 10 (Pixel allein: 9).
 ## Der Winkel verschiebt die Kraft um eine Stufe (skripte/minispiele/hebel.gd).
-const GEWICHT := {"thunfischdose": 0, "notizbuch": 1, "kochloeffel": 1, "handy": 1,
-	"kugelschreiber": 0, "kaugummi": 0, "startpass": 1, "olivenoel": 6, "waage": 4,
-	"tintenfass": 3, "traubensaft": 12, "essigkrug": 12, "pharaonenteller": 3, "opas_papyrus": 0,
-	"messbecher": 1, "brennspiegel": 3, "socke": 0, "pixel": 9}
-const HEBEL_KOMMENTAR := {"thunfischdose": "W2_HEBL_ARC_0020", "notizbuch": "W2_HEBL_ARC_0040",
-	"kochloeffel": "W2_HEBL_ARC_0050", "handy": "W2_HEBL_ARC_0060",
-	"kugelschreiber": "W2_HEBL_ARC_0070", "kaugummi": "W2_HEBL_ARC_0080",
-	"startpass": "W2_HEBL_ARC_0090", "olivenoel": "W2_HEBL_ARC_0100", "waage": "W2_HEBL_ARC_0110",
-	"tintenfass": "W2_HEBL_ARC_0120", "traubensaft": "W2_HEBL_ARC_0130",
-	"essigkrug": "W2_HEBL_ARC_0130", "pharaonenteller": "W2_HEBL_ARC_0140",
-	"opas_papyrus": "W2_HEBL_ARC_0150", "messbecher": "W2_HEBL_ARC_0160",
-	"brennspiegel": "W2_HEBL_ARC_0170", "socke": "W2_HEBL_ARC_0180", "pixel": "W2_HEBL_ARC_0190"}
+const GEWICHT := {
+	"thunfischdose": 0,
+	"notizbuch": 1,
+	"kochloeffel": 1,
+	"handy": 1,
+	"kugelschreiber": 0,
+	"kaugummi": 0,
+	"startpass": 1,
+	"olivenoel": 6,
+	"waage": 4,
+	"tintenfass": 3,
+	"traubensaft": 12,
+	"essigkrug": 12,
+	"pharaonenteller": 3,
+	"opas_papyrus": 0,
+	"messbecher": 1,
+	"brennspiegel": 3,
+	"socke": 0,
+	"pixel": 9
+}
+const HEBEL_KOMMENTAR := {
+	"thunfischdose": "W2_HEBL_ARC_0020",
+	"notizbuch": "W2_HEBL_ARC_0040",
+	"kochloeffel": "W2_HEBL_ARC_0050",
+	"handy": "W2_HEBL_ARC_0060",
+	"kugelschreiber": "W2_HEBL_ARC_0070",
+	"kaugummi": "W2_HEBL_ARC_0080",
+	"startpass": "W2_HEBL_ARC_0090",
+	"olivenoel": "W2_HEBL_ARC_0100",
+	"waage": "W2_HEBL_ARC_0110",
+	"tintenfass": "W2_HEBL_ARC_0120",
+	"traubensaft": "W2_HEBL_ARC_0130",
+	"essigkrug": "W2_HEBL_ARC_0130",
+	"pharaonenteller": "W2_HEBL_ARC_0140",
+	"opas_papyrus": "W2_HEBL_ARC_0150",
+	"messbecher": "W2_HEBL_ARC_0160",
+	"brennspiegel": "W2_HEBL_ARC_0170",
+	"socke": "W2_HEBL_ARC_0180",
+	"pixel": "W2_HEBL_ARC_0190"
+}
 ## Spielflächen der zwei Minispiele (Regeln in skripte/minispiele/)
 const HEBEL_FELD := preload("res://oberflaeche/minispiel_hebel.gd")
 const FLUSSKARTE := preload("res://oberflaeche/flusskarte.gd")
@@ -85,39 +168,80 @@ const RINGEN_FELD := preload("res://oberflaeche/minispiel_ringen.gd")
 
 ## Diskus-Diebstahl (7): Verhör, Pixels Nase, Anklage
 const VERDAECHTIGE := {
-	"leonidas": {"verhoer": ["W2_DISK_MAX_0040", "W2_DISK_LEO_0050", "W2_DISK_LEO_0060"],
-		"nase": ["W2_DISK_PIX_0070"], "anklage": ["W2_DISK_MAX_0210", "W2_DISK_LEO_0220"]},
-	"hermes": {"verhoer": ["W2_DISK_MAX_0080", "W2_DISK_HER_0090", "W2_DISK_HER_0100"],
-		"nase": ["W2_DISK_PIX_0110"], "anklage": ["W2_DISK_MAX_0230", "W2_DISK_HER_0240"]},
-	"tiro": {"verhoer": ["W2_DISK_MAX_0120", "W2_DISK_TIR_0130", "W2_DISK_TIR_0140"],
-		"nase": ["W2_DISK_PIX_0150", "W2_DISK_MAX_0160"], "anklage": []},
-	"sphinx_figur": {"verhoer": ["W2_DISK_MAX_0170", "W2_DISK_SPH_0180", "W2_DISK_SPH_0190"],
-		"nase": ["W2_DISK_PIX_0200"], "anklage": ["W2_DISK_MAX_0250", "W2_DISK_SPH_0260"]},
+	"leonidas":
+	{
+		"verhoer": ["W2_DISK_MAX_0040", "W2_DISK_LEO_0050", "W2_DISK_LEO_0060"],
+		"nase": ["W2_DISK_PIX_0070"],
+		"anklage": ["W2_DISK_MAX_0210", "W2_DISK_LEO_0220"]
+	},
+	"hermes":
+	{
+		"verhoer": ["W2_DISK_MAX_0080", "W2_DISK_HER_0090", "W2_DISK_HER_0100"],
+		"nase": ["W2_DISK_PIX_0110"],
+		"anklage": ["W2_DISK_MAX_0230", "W2_DISK_HER_0240"]
+	},
+	"tiro":
+	{
+		"verhoer": ["W2_DISK_MAX_0120", "W2_DISK_TIR_0130", "W2_DISK_TIR_0140"],
+		"nase": ["W2_DISK_PIX_0150", "W2_DISK_MAX_0160"],
+		"anklage": []
+	},
+	"sphinx_figur":
+	{
+		"verhoer": ["W2_DISK_MAX_0170", "W2_DISK_SPH_0180", "W2_DISK_SPH_0190"],
+		"nase": ["W2_DISK_PIX_0200"],
+		"anklage": ["W2_DISK_MAX_0250", "W2_DISK_SPH_0260"]
+	},
 }
 const WURFGERAETE := ["diskus", "wurfscheibe", "pharaonenteller", "schallplatte"]
 
 ## Paraden-Plan (11a): Feld 1 bis 4
 const PARADE := ["hermes", "brennspiegel", "cicero", "pixel"]
-const PARADE_TEXT := {"hermes": "UI_OBJ_HERMES", "brennspiegel": "UI_OBJ_BRENNSPIEGEL",
-	"cicero": "UI_OBJ_CICERO", "pixel": "UI_OBJ_PIXEL"}
+const PARADE_TEXT := {
+	"hermes": "UI_OBJ_HERMES",
+	"brennspiegel": "UI_OBJ_BRENNSPIEGEL",
+	"cicero": "UI_OBJ_CICERO",
+	"pixel": "UI_OBJ_PIXEL"
+}
 
 ## Pixel auf Menschen (INV 0070–0210); Tiere reden mit Pixel über den Bauplan
-const PIXEL_AUF := {"ramses": "W2_INV_PIX_0070", "faehrmann": "W2_INV_PIX_0090",
-	"nebet": "W2_INV_PIX_0100", "archimedes": "W2_INV_PIX_0110", "cicero": "W2_INV_PIX_0120",
-	"leonidas": "W2_INV_PIX_0130", "hermes": "W2_INV_PIX_0140", "tiro": "W2_INV_PIX_0150",
-	"brian": "W2_INV_PIX_0160", "beamter_1": "W2_BUER_BE1_0590", "beamter_2": "W2_INV_PIX_0170",
-	"steinmetz": "W2_INV_PIX_0180", "faecherwedler": "W2_INV_PIX_0190",
-	"zeremonienmeister": "W2_INV_PIX_0200", "tourist": "W2_INV_PIX_0210",
-	"sphinx_figur": "W2_SPHX_PIX_0580"}
+const PIXEL_AUF := {
+	"ramses": "W2_INV_PIX_0070",
+	"faehrmann": "W2_INV_PIX_0090",
+	"nebet": "W2_INV_PIX_0100",
+	"archimedes": "W2_INV_PIX_0110",
+	"cicero": "W2_INV_PIX_0120",
+	"leonidas": "W2_INV_PIX_0130",
+	"hermes": "W2_INV_PIX_0140",
+	"tiro": "W2_INV_PIX_0150",
+	"brian": "W2_INV_PIX_0160",
+	"beamter_1": "W2_BUER_BE1_0590",
+	"beamter_2": "W2_INV_PIX_0170",
+	"steinmetz": "W2_INV_PIX_0180",
+	"faecherwedler": "W2_INV_PIX_0190",
+	"zeremonienmeister": "W2_INV_PIX_0200",
+	"tourist": "W2_INV_PIX_0210",
+	"sphinx_figur": "W2_SPHX_PIX_0580"
+}
 
 ## Figuren ohne Gespräch: eine kurze Szene beim Reden
-const REDEN := {"tourist": ["W2_AGOR_TOU_0140"], "tiro": ["W2_AGOR_MAX_0360", "W2_AGOR_TIR_0370"],
-	"philosoph": ["W2_AGOR_MAX_0450", "W2_AGOR_PHI_0460", "W2_AGOR_MAX_0470"]}
+const REDEN := {
+	"tourist": ["W2_AGOR_TOU_0140"],
+	"tiro": ["W2_AGOR_MAX_0360", "W2_AGOR_TIR_0370"],
+	"philosoph": ["W2_AGOR_MAX_0450", "W2_AGOR_PHI_0460", "W2_AGOR_MAX_0470"]
+}
 
 ## Erstes Betreten
 const ERSTES_BETRETEN := {
-	"thronsaal_ramses": ["W2_THRO_MAX_0010", "W2_THRO_RAM_0020", "W2_THRO_HOF_0030",
-		"W2_THRO_PIX_0040", "W2_THRO_SCH_0050", "W2_THRO_MAX_0060"],
+	"thronsaal_ramses":
+	[
+		"W2_THRO_MAX_0010",
+		"W2_THRO_RAM_0020",
+		"W2_THRO_HOF_0030",
+		"W2_THRO_PIX_0040",
+		"W2_THRO_SCH_0050",
+		"W2_THRO_MAX_0060"
+	],
 	"palastkueche": ["W2_KUCH_PIX_0010"],
 	"werkstatt": ["W2_WERK_MAX_0010", "W2_WERK_PIX_0020"],
 	"startbuero": ["W2_BUER_MAX_0010", "W2_BUER_PIX_0020"],
@@ -126,8 +250,8 @@ const ERSTES_BETRETEN := {
 	"grabhuegel": ["W2_GRAB_MAX_0100"],
 }
 
-
 #endregion
+
 
 #region Verteiler ##################################################################################
 func ereignis(art: String, obj: Variant, item: Variant) -> bool:
@@ -142,8 +266,12 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		var m := ("option_%s_%s" % [oid, iid]) if art == "nach_option" else "einstieg_" + oid
 		return bool(await call(m)) if has_method(m) else false
 	# GD-W2-08: Im Götter-Duell wirkt der Kaugummi auch auf Hofkater, Pixel, Max und Ramses (kauen)
-	if art == "gegenstand" and iid == "kaugummi" and oid in ["hofkater", "pixel", "max", "ramses"] \
-			and await benutzen_inventar_kaugummi(obj, null):
+	if (
+		art == "gegenstand"
+		and iid == "kaugummi"
+		and oid in ["hofkater", "pixel", "max", "ramses"]
+		and await benutzen_inventar_kaugummi(obj, null)
+	):
 		return true
 	var name := "%s_%s" % [art, oid]
 	if has_method(name):
@@ -219,6 +347,7 @@ func _id(o: Variant) -> String:
 
 #endregion
 
+
 #region Hilfen #####################################################################################
 func _sag(zeile: String) -> void:
 	await Spiel.sagen(zeile.split("_")[2], zeile)
@@ -232,7 +361,10 @@ func _szene(zeilen: Array) -> void:
 
 
 func _hat(id: String) -> bool:
-	return is_instance_valid(C.Max) and I.is_item_in_inventory(Bauplan.gegenstand_script_name(id), C.Max)
+	return (
+		is_instance_valid(C.Max)
+		and I.is_item_in_inventory(Bauplan.gegenstand_script_name(id), C.Max)
+	)
 
 
 func _geben(id: String) -> void:
@@ -245,7 +377,11 @@ func _abgeben(id: String) -> void:
 
 ## Breite des aktuellen Raums (für Auf- und Abtritte über den Bildrand).
 func _raum_breite() -> float:
-	return float(R.current.get("width")) if is_instance_valid(R.current) and R.current.get("width") else 640.0
+	return (
+		float(R.current.get("width"))
+		if is_instance_valid(R.current) and R.current.get("width")
+		else 640.0
+	)
 
 
 ## Figur läuft mit eigener Animation von außerhalb des Bildes herein oder hinaus.
@@ -327,8 +463,14 @@ func _zustand_gegenstand(id: String) -> Variant:
 		"grabstein":
 			return ["frisch", "grau", "verwittert"][STEGE.find(steg())]
 		"feigensetzling":
-			return {"setzling": "Feigensetzling", "feigenbaum": "Feigenbaum",
-				"feigenkern": "Feigenkern"}.get(str(Zustand.wert("W2_FEIGE_ZUSTAND", "setzling")))
+			return (
+				{
+					"setzling": "Feigensetzling",
+					"feigenbaum": "Feigenbaum",
+					"feigenkern": "Feigenkern"
+				}
+				. get(str(Zustand.wert("W2_FEIGE_ZUSTAND", "setzling")))
+			)
 		"fladen":
 			return str(Zustand.wert("W2_FLADEN", "mit Datteln"))
 		"olivenoel":
@@ -355,7 +497,7 @@ func _bedingung_text(text: String) -> Variant:
 		"nach dem Training":
 			return Zustand.geloest("R5")
 		"vor dem Training":
-			return not Zustand.geloest("R5")   # Review 17.11., X-08: galt vorher immer
+			return not Zustand.geloest("R5")  # Review 17.11., X-08: galt vorher immer
 		"vor dem Finaltag":
 			return not Zustand.geloest("R13")
 		"nach dem Finaltag":
@@ -370,6 +512,7 @@ func _wettkampf() -> bool:
 
 
 #endregion
+
 
 #region Figuren in den Räumen ######################################################################
 func sobek_folgt() -> bool:
@@ -386,19 +529,43 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"Ramses": (rid == "thronsaal_ramses" and not tag) or (rid == "stadion" and tag),
 		"Faecherwedler": (rid == "thronsaal_ramses" and not tag) or (rid == "stadion" and tag),
 		"Archimedes": (rid == "werkstatt" and not tag) or (rid == "stadion" and tag),
-		# R5-W2-41: Cicero steht schon beim Finaltag (Ringen) im Stadion, nicht erst danach
-		"Cicero": (rid == "agora" and not Zustand.geloest("R13") and not Zustand.ist("W2_FINALTAG"))
-			or (rid == "stadion" and (Zustand.geloest("R13") or Zustand.ist("W2_FINALTAG"))),
-		"Hermes": (rid == "startbuero" and Zustand.ist("W2_HERMES_IM_BUERO") and not Zustand.geloest("R12"))
-			or (rid == "stadion" and (Zustand.geloest("R12") and not Zustand.geloest("R7") or Zustand.geloest("R13"))),
+		"Cicero":
+		(
+			# R5-W2-41: Cicero steht schon beim Finaltag (Ringen) im Stadion, nicht erst danach
+			(rid == "agora" and not Zustand.geloest("R13") and not Zustand.ist("W2_FINALTAG"))
+			or (rid == "stadion" and (Zustand.geloest("R13") or Zustand.ist("W2_FINALTAG")))
+		),
+		"Hermes":
+		(
+			(
+				rid == "startbuero"
+				and Zustand.ist("W2_HERMES_IM_BUERO")
+				and not Zustand.geloest("R12")
+			)
+			or (
+				rid == "stadion"
+				and (Zustand.geloest("R12") and not Zustand.geloest("R7") or Zustand.geloest("R13"))
+			)
+		),
 		"Brian": rid == "agora" and not Zustand.geloest("R6a"),
 		"Zeremonienmeister": rid == "stadion" and Zustand.geloest("R13"),
 		"Aegypter": rid == "stadion" and Zustand.geloest("R13"),
 	}
 	for sn in plan:
-		var marker: String = {"Sobek": "Sobek", "Hofkater": "Kissen", "Ramses": "Ramses",
-			"Faecherwedler": "Wedler", "Archimedes": "Archimedes", "Cicero": "Cicero",
-			"Hermes": "Hermes", "Zeremonienmeister": "Zeremonienmeister", "Aegypter": "Aegypter"}.get(sn, "")
+		var marker: String = (
+			{
+				"Sobek": "Sobek",
+				"Hofkater": "Kissen",
+				"Ramses": "Ramses",
+				"Faecherwedler": "Wedler",
+				"Archimedes": "Archimedes",
+				"Cicero": "Cicero",
+				"Hermes": "Hermes",
+				"Zeremonienmeister": "Zeremonienmeister",
+				"Aegypter": "Aegypter"
+			}
+			. get(sn, "")
+		)
 		var pos := Vector2.INF
 		if plan[sn] and not raum.has_character(sn) and raum.has_marker(marker):
 			pos = raum.get_marker_position(marker)
@@ -419,7 +586,12 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		var land := "sobek_land" if sobek_folgt() else ""
 		if sobek.has_method("grafik_laden") and sobek.get("grafik_variante") != land:
 			sobek.call("grafik_laden", land)
-	if sobek_folgt() and raum.has_character("Sobek") and is_instance_valid(C.Pixel) and C.Pixel.is_inside_tree():
+	if (
+		sobek_folgt()
+		and raum.has_character("Sobek")
+		and is_instance_valid(C.Pixel)
+		and C.Pixel.is_inside_tree()
+	):
 		# hinter Pixel, mit Abstand: das Land-Bild ist rund 230 Pixel lang, der Fußpunkt liegt in der Mitte
 		# Steht Pixel nah am linken Rand, kriecht Sobek rechts von ihm (Review 17.11., W2-16)
 		var seite := -150.0 if C.Pixel.position.x - 150.0 >= 60.0 else 150.0
@@ -428,14 +600,21 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		# Sichtbar hinterherkriechen (R5-W2-09): ein Stück weiter hinten anfangen und mit dem
 		# vorhandenen Gang „kriechen“ (sobek_land) aufschließen; ohne Platz nach hinten nur hinstellen
 		var start := ziel + Vector2(signf(seite) * 120.0, 0)
-		if Spiel.testmodus or start.x < 60.0 or start.x > raum.width - 60.0 or not sob.has_method("laufen_zu"):
+		if (
+			Spiel.testmodus
+			or start.x < 60.0
+			or start.x > raum.width - 60.0
+			or not sob.has_method("laufen_zu")
+		):
 			Spiel.hinstellen(sob, ziel)
 		else:
 			Spiel.hinstellen(sob, start)
 			sob.call("laufen_zu", ziel, 45.0, "kriechen")
 	# Die Sandale hängt erst nach Tag 1 auf der Säule und nur, bis Pixel sie holt (Review 17.11., W2-26)
 	if rid == "agora" and raum.has_node("Hotspots/SandaleAufDerSaeule"):
-		raum.get_node("Hotspots/SandaleAufDerSaeule").visible = Zustand.geloest("R12") and not Zustand.geloest("R6a")
+		raum.get_node("Hotspots/SandaleAufDerSaeule").visible = (
+			Zustand.geloest("R12") and not Zustand.geloest("R6a")
+		)
 	# Der Wurfhebel steht erst nach dem Training im Stadion (Review 17.11., W2-37)
 	if rid == "stadion" and raum.has_node("Hotspots/Wurfhebel"):
 		raum.get_node("Hotspots/Wurfhebel").visible = Zustand.geloest("R5")
@@ -443,28 +622,66 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 
 #endregion
 
+
 #region Ankunft und Räume ##########################################################################
 func nach_uebergang_nil_delta(_raum, _x) -> bool:
 	if _einmal("W2_ANKUNFT"):
 		Zustand.setze("W2_WECHSEL_FREI")
-		await _szene([_landung, _sneaker, "W2_NIL_MAX_0010", _von_max_kopf, "W2_NIL_PIX_0020", "W2_NIL_MAX_0030", "W2_NIL_PIX_0040",
-			"W2_NIL_MAX_0050", "W2_NIL_PIX_0060", "W2_NIL_MAX_0070", "W2_NIL_PIX_0080",
-			"W2_NIL_MAX_0090", "W2_NIL_PIX_0100", "W2_NIL_MAX_0105", "W2_NIL_NAR_0110", "W2_NIL_PIX_0120"])
-		await _von_max_kopf()   # übersprungene Szene: Pixel wieder sichtbar, Max steht
+		await _szene(
+			[
+				_landung,
+				_sneaker,
+				"W2_NIL_MAX_0010",
+				_von_max_kopf,
+				"W2_NIL_PIX_0020",
+				"W2_NIL_MAX_0030",
+				"W2_NIL_PIX_0040",
+				"W2_NIL_MAX_0050",
+				"W2_NIL_PIX_0060",
+				"W2_NIL_MAX_0070",
+				"W2_NIL_PIX_0080",
+				"W2_NIL_MAX_0090",
+				"W2_NIL_PIX_0100",
+				"W2_NIL_MAX_0105",
+				"W2_NIL_NAR_0110",
+				"W2_NIL_PIX_0120"
+			]
+		)
+		await _von_max_kopf()  # übersprungene Szene: Pixel wieder sichtbar, Max steht
 		return true
 	# Hermes bringt Opas Papyrus beim ersten Betreten nach der ersten Fährfahrt
 	if int(Zustand.wert("W2_FAHRTEN", 0)) > 0 and _einmal("W2_OPAS_PAPYRUS"):
 		var raum: CQRaum = R.current
-		var ziel: Vector2 = raum.get_marker_position("Hermes") if raum.has_marker("Hermes") else Vector2(400, 320)
+		var ziel: Vector2 = (
+			raum.get_marker_position("Hermes") if raum.has_marker("Hermes") else Vector2(400, 320)
+		)
 		# Hermes joggt von rechts herein (Animation „joggen“)
 		Spiel.figur_hier("Hermes", true, ziel)
-		await _figur_laeuft("Hermes", Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y), ziel, 125.0, "joggen")
+		await _figur_laeuft(
+			"Hermes",
+			Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y),
+			ziel,
+			125.0,
+			"joggen"
+		)
 		await _szene(["W2_NIL_HER_0910", "W2_NIL_MAX_0920"])
 		await _geben("opas_papyrus")
 		# R5-W2-19: Hat Max den Startpass schon, passt Hermes' Büro-Hinweis nicht mehr (0975 statt 0970–0990)
-		var schluss := ["W2_NIL_HER_0975"] if _hat("startpass") else ["W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"]
-		await _szene(["W2_NIL_HER_0930", "W2_NIL_OPA_0940", "W2_NIL_MAX_0950", "W2_NIL_PIX_0960"] + schluss)
-		await _figur_laeuft("Hermes", ziel, Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y), 125.0, "joggen")
+		var schluss := (
+			["W2_NIL_HER_0975"]
+			if _hat("startpass")
+			else ["W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"]
+		)
+		await _szene(
+			["W2_NIL_HER_0930", "W2_NIL_OPA_0940", "W2_NIL_MAX_0950", "W2_NIL_PIX_0960"] + schluss
+		)
+		await _figur_laeuft(
+			"Hermes",
+			ziel,
+			Vector2(minf(ziel.x + 380.0, _raum_breite() + 60.0), ziel.y),
+			125.0,
+			"joggen"
+		)
 		Spiel.figur_hier("Hermes", false)
 		return true
 	return false
@@ -478,7 +695,11 @@ var _gelandet := false
 
 func _landung() -> void:
 	var p = C.get_character("Pixel")
-	if CQFigur.gesten_aus() or not (C.Max is CQFigur and C.Max.hat_animation("landung")) or not p is CQFigur:
+	if (
+		CQFigur.gesten_aus()
+		or not (C.Max is CQFigur and C.Max.hat_animation("landung"))
+		or not p is CQFigur
+	):
 		return
 	p.visible = false
 	C.Max.geste("landung", false, CQFigur.GESTE_HALTEN)
@@ -509,7 +730,7 @@ func _von_max_kopf() -> void:
 ## Kaugummi-Sonne (W2-P62, W2-B38): Max kaut, die Blase wächst vor seinem Gesicht; dann löst sie sich, steigt
 ## leuchtend unter die Decke und bleibt dort kurz als kleine Sonne stehen.
 const KAUGUMMIBLASE := "res://grafik/ambiente/w2_kaugummiblase.png"
-const BLASE_AM_MUND := Vector2(35, -148)   # Mitte der großen Blase in Pose 3, vom Fußpunkt aus (Blattpixel)
+const BLASE_AM_MUND := Vector2(35, -148)  # Mitte der großen Blase in Pose 3, vom Fußpunkt aus (Blattpixel)
 
 
 func _kaugummi_sonne() -> void:
@@ -527,10 +748,15 @@ func _kaugummi_sonne() -> void:
 	sp.frame = 3
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sp.z_index = 50
-	sp.position = m.position + Vector2(BLASE_AM_MUND.x * (-1.0 if links else 1.0), BLASE_AM_MUND.y) * m.scale.y
+	sp.position = (
+		m.position
+		+ Vector2(BLASE_AM_MUND.x * (-1.0 if links else 1.0), BLASE_AM_MUND.y) * m.scale.y
+	)
 	R.current.add_child(sp)
 	var tw := sp.create_tween()
-	tw.tween_property(sp, "position:y", 46.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sp, "position:y", 46.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(
+		Tween.EASE_OUT
+	)
 	tw.parallel().tween_property(sp, "frame", 5, 1.4).set_delay(0.4)
 	tw.tween_interval(1.0)
 	tw.tween_property(sp, "modulate:a", 0.0, 0.6)
@@ -583,7 +809,9 @@ func nach_uebergang_agora(_raum, _x) -> bool:
 		return true
 	# Die Sandale liegt oben auf der Säule: die Menge streitet (nach Tag 1)
 	if Zustand.geloest("R12") and not Zustand.geloest("R6a") and _einmal("W2_SANDALE_GESEHEN"):
-		await _szene(["W2_SAND_TOU_0020", "W2_SAND_GRI_0030", "W2_SAND_TOU_0040", "W2_SAND_PIX_0050"])
+		await _szene(
+			["W2_SAND_TOU_0020", "W2_SAND_GRI_0030", "W2_SAND_TOU_0040", "W2_SAND_PIX_0050"]
+		)
 		return true
 	return false
 
@@ -597,6 +825,7 @@ func ansehen_sandale_auf_der_saeule(obj, _x) -> bool:
 
 
 #endregion
+
 
 #region Rätsel 1: Die Krokodil-Fähre und die Zeitfähre ############################################
 func benutzen_faehre(_obj, _x) -> bool:
@@ -614,8 +843,17 @@ func pixel_faehre(_obj, _x) -> bool:
 		else:
 			await flusskarte()
 		return true
-	await _szene(["W2_NIL_MAX_0400", "W2_NIL_FAE_0410", "W2_NIL_FAE_0420", "W2_NIL_MAX_0430",
-		"W2_NIL_PIX_0440", "W2_NIL_MAX_0450", "W2_NIL_FAE_0460"])
+	await _szene(
+		[
+			"W2_NIL_MAX_0400",
+			"W2_NIL_FAE_0410",
+			"W2_NIL_FAE_0420",
+			"W2_NIL_MAX_0430",
+			"W2_NIL_PIX_0440",
+			"W2_NIL_MAX_0450",
+			"W2_NIL_FAE_0460"
+		]
+	)
 	Zustand.loese("R1")
 	if Spiel.ist_pixel():
 		Spiel.figur_wechseln(false)
@@ -704,7 +942,9 @@ func fahren(ziel: String) -> void:
 	# Getränke: jede Schwelle, die ein Krug überschreitet
 	for id in ["traubensaft", "essigkrug"]:
 		if _hat(id):
-			zeilen.append_array(_getraenk_zeilen(_getraenk(_alter(id, von)), _getraenk(_alter(id, ziel))))
+			zeilen.append_array(
+				_getraenk_zeilen(_getraenk(_alter(id, von)), _getraenk(_alter(id, ziel)))
+			)
 	if _hat("grabstein"):
 		var a := i
 		while a != j:
@@ -732,8 +972,12 @@ func fahren(ziel: String) -> void:
 	await _szene(zeilen)
 	# Reife Feigen pflückt Max gleich nach der Ankunft (Review 17.11., R6b: „Baum im Inventar
 	# benutzen“ musste man erraten); der Weg über das Inventar bleibt
-	if _hat("feigensetzling") and Zustand.wert("W2_FEIGE_ZUSTAND", "") == "feigenbaum" and not _hat("feigen") \
-			and not Zustand.geloest("R6b"):
+	if (
+		_hat("feigensetzling")
+		and Zustand.wert("W2_FEIGE_ZUSTAND", "") == "feigenbaum"
+		and not _hat("feigen")
+		and not Zustand.geloest("R6b")
+	):
 		await _szene(["W2_SAND_MAX_0300", "W2_SAND_PIX_0310"])
 		await _geben("feigen")
 	Zustand.setze_wert("W2_FAEHRE_STEG", ziel)
@@ -777,6 +1021,7 @@ func gegenstand_schilf(_obj, iid) -> bool:
 
 
 #endregion
+
 
 #region Rätsel 2a: Die Hieroglyphen-Botschaft #######################################################
 func einstieg_schreiber() -> bool:
@@ -826,13 +1071,18 @@ func botschaft_legen() -> void:
 	var satz := []
 	for feld in 4:
 		# GD-W2-07: Kacheln gemischt statt Lösung oben, dazu „Doch nicht“ zum Abbrechen
-		var w := await Spiel.auswahl_gemischt(KACHELN.map(func(k): return "UI_W2_KACHEL_" + k.to_upper())
-			+ ["UI_W2_DOCH_NICHT"], 0, KACHELN.size())
+		var w := await Spiel.auswahl_gemischt(
+			KACHELN.map(func(k): return "UI_W2_KACHEL_" + k.to_upper()) + ["UI_W2_DOCH_NICHT"],
+			0,
+			KACHELN.size()
+		)
 		if w < 0 or w >= KACHELN.size():
 			return
 		satz.append(KACHELN[w])
 	if satz == BOTSCHAFT:
-		await _szene(["W2_HIER_MAX_0250", "W2_HIER_SCH_0260", "W2_HIER_PIX_0270", "W2_HIER_SCH_0280"])
+		await _szene(
+			["W2_HIER_MAX_0250", "W2_HIER_SCH_0260", "W2_HIER_PIX_0270", "W2_HIER_SCH_0280"]
+		)
 		Zustand.loese("R2a")
 		await _abgeben("bildtafel")
 		if Zustand.geloest("R2b"):
@@ -866,13 +1116,16 @@ func botschaft_legen() -> void:
 	if pointe.is_empty():
 		# R5-W2-04: ohne eigene Pointe kein „Ich les es vor“, nur was falsch ist:
 		# Reihenfolge (drei Wesen, dann eine Sache) oder Inhalt
-		var ordnung: bool = satz.slice(0, 3).all(func(k): return k in WESEN) and not satz[3] in WESEN
+		var ordnung: bool = (
+			satz.slice(0, 3).all(func(k): return k in WESEN) and not satz[3] in WESEN
+		)
 		await _sag("W2_HIER_SCH_0126" if ordnung else "W2_HIER_SCH_0125")
 		return
 	await _szene(["W2_HIER_SCH_0120"] + pointe)
 
 
 #endregion
+
 
 #region Rätsel 2b: Das Götter-Duell und die Audienz ################################################
 func benutzen_hofkater(_obj, _x) -> bool:
@@ -887,8 +1140,17 @@ func pixel_hofkater(_obj, _x) -> bool:
 	if Zustand.ist("W2_DUELL"):
 		await _sag("W2_DUEL_PIX_0040")
 		return true
-	await _szene(["W2_DUEL_PIX_0040", "W2_DUEL_HOF_0050", "W2_DUEL_PIX_0060", "W2_DUEL_HOF_0070",
-		"W2_DUEL_PIX_0080", "W2_DUEL_MAX_0090", "W2_DUEL_MAX_0100"])
+	await _szene(
+		[
+			"W2_DUEL_PIX_0040",
+			"W2_DUEL_HOF_0050",
+			"W2_DUEL_PIX_0060",
+			"W2_DUEL_HOF_0070",
+			"W2_DUEL_PIX_0080",
+			"W2_DUEL_MAX_0090",
+			"W2_DUEL_MAX_0100"
+		]
+	)
 	Zustand.setze("W2_DUELL")
 	if sobek_folgt() and R.current.has_character("Sobek"):
 		await _gefolge()
@@ -939,12 +1201,18 @@ func ansehen_inventar_kaugummi(obj, _x) -> bool:
 	if Zustand.ist("W2_DUELL") and not Zustand.geloest("R2b") and _raum_id() == "thronsaal_ramses":
 		await _sag("W2_DUEL_MAX_0210")
 		return true
-	await _wunderding(obj, "Gegenstand/Kaugummi", ["W2_INV_MAX_0030", "W2_INV_MAX_0040"], ["nie_alle", "klebt"])
+	await _wunderding(
+		obj, "Gegenstand/Kaugummi", ["W2_INV_MAX_0030", "W2_INV_MAX_0040"], ["nie_alle", "klebt"]
+	)
 	return true
 
 
 func benutzen_inventar_kaugummi(_obj, _x) -> bool:
-	if Zustand.ist("W2_DUELL") and not Zustand.ist("W2_DUELL_WUNDER") and _raum_id() == "thronsaal_ramses":
+	if (
+		Zustand.ist("W2_DUELL")
+		and not Zustand.ist("W2_DUELL_WUNDER")
+		and _raum_id() == "thronsaal_ramses"
+	):
 		await _szene(["W2_DUEL_MAX_0220", _kaugummi_sonne, "W2_DUEL_NAR_0230", "W2_DUEL_HOF_0240"])
 		await _abgeben("kaugummi")
 		_baustein("sonne")
@@ -956,7 +1224,11 @@ func benutzen_inventar_kaugummi(_obj, _x) -> bool:
 func benutzen_inventar_brennspiegel(_obj, _x) -> bool:
 	# Der Spiegel zählt immer; mit Kaugummi in der Tasche lobt Pixel den sparsamen Weg (Review 17.11.,
 	# W2-15: sonst war der Bonus „alle drei Wunderdinge behalten“ unerreichbar)
-	if Zustand.ist("W2_DUELL") and not Zustand.ist("W2_DUELL_WUNDER") and _raum_id() == "thronsaal_ramses":
+	if (
+		Zustand.ist("W2_DUELL")
+		and not Zustand.ist("W2_DUELL_WUNDER")
+		and _raum_id() == "thronsaal_ramses"
+	):
 		await _szene(["W2_DUEL_MAX_0250", "W2_DUEL_NAR_0260"])
 		if _hat("kaugummi"):
 			await _sag("W2_DUEL_PIX_0265")
@@ -972,10 +1244,14 @@ func _wunder() -> void:
 
 
 func _duell_pruefen() -> void:
-	if not (Zustand.ist("W2_DUELL_OPFER") and Zustand.ist("W2_DUELL_GEFOLGE") and Zustand.ist("W2_DUELL_WUNDER")):
+	if not (
+		Zustand.ist("W2_DUELL_OPFER")
+		and Zustand.ist("W2_DUELL_GEFOLGE")
+		and Zustand.ist("W2_DUELL_WUNDER")
+	):
 		return
 	await _szene(["W2_DUEL_NAR_0280", "W2_DUEL_HOF_0290"])
-	_hofkater_zieht_ab()   # nicht abwarten: Pixel kommentiert, während der Kater geht (0300)
+	_hofkater_zieht_ab()  # nicht abwarten: Pixel kommentiert, während der Kater geht (0300)
 	await _szene(["W2_DUEL_PIX_0300", "W2_DUEL_MAX_0310", "W2_DUEL_PIX_0320"])
 	Zustand.loese("R2b")
 	Spiel.figur_hier("Hofkater", false)
@@ -986,13 +1262,20 @@ func _duell_pruefen() -> void:
 ## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Die
 ## Geste „abziehen“ (aufstehen, Schwanz hoch) spielt schon vor 0290 (gesten_welt_2.gd).
 func _hofkater_zieht_ab() -> void:
-	if CQFigur.gesten_aus() or not is_instance_valid(R.current) or not R.current.has_character("Hofkater"):
+	if (
+		CQFigur.gesten_aus()
+		or not is_instance_valid(R.current)
+		or not R.current.has_character("Hofkater")
+	):
 		return
 	var kater = C.get_character("Hofkater")
 	if not kater is CQFigur:
 		return
-	var tuer: Vector2 = R.current.get_marker_position("VonNilDelta") if R.current.has_marker("VonNilDelta") \
+	var tuer: Vector2 = (
+		R.current.get_marker_position("VonNilDelta")
+		if R.current.has_marker("VonNilDelta")
 		else kater.position + Vector2(-320, 0)
+	)
 	await kater.laufen_zu(tuer, 55.0)
 	await kater.ausblenden_und_weg()
 
@@ -1000,9 +1283,22 @@ func _hofkater_zieht_ab() -> void:
 func _audienz() -> void:
 	if audienz():
 		return
-	await _szene(["W2_AUDI_RAM_0010", "W2_AUDI_MAX_0020", "W2_AUDI_RAM_0030", "W2_AUDI_PIX_0040",
-		"W2_AUDI_RAM_0050", "W2_AUDI_MAX_0060", "W2_AUDI_RAM_0070", "W2_AUDI_MAX_0080",
-		"W2_AUDI_PIX_0090", "W2_AUDI_MAX_0095", "W2_AUDI_RAM_0100", "W2_AUDI_MAX_0110"])
+	await _szene(
+		[
+			"W2_AUDI_RAM_0010",
+			"W2_AUDI_MAX_0020",
+			"W2_AUDI_RAM_0030",
+			"W2_AUDI_PIX_0040",
+			"W2_AUDI_RAM_0050",
+			"W2_AUDI_MAX_0060",
+			"W2_AUDI_RAM_0070",
+			"W2_AUDI_MAX_0080",
+			"W2_AUDI_PIX_0090",
+			"W2_AUDI_MAX_0095",
+			"W2_AUDI_RAM_0100",
+			"W2_AUDI_MAX_0110"
+		]
+	)
 	Zustand.setze("W2_AUDIENZ")
 
 
@@ -1024,6 +1320,7 @@ func benutzen_pharaonenteller(_obj, _x) -> bool:
 
 
 #endregion
+
 
 #region Rätsel 3: Der Passierschein ################################################################
 func option_beamter_1_0210() -> bool:
@@ -1081,8 +1378,10 @@ func kombi_tintenfass_papyrusblatt() -> bool:
 
 func gegenstand_formularberg(_obj, iid) -> bool:
 	if iid == "socke" and audienz() and not Zustand.geloest("R3a") and not Zustand.geloest("R3b"):
-		await _rundschreiben("gefunden", ["W2_BUER_MAX_0410", "W2_BUER_NAR_0420", "W2_BUER_MAX_0430",
-			"W2_BUER_PIX_0440"])
+		await _rundschreiben(
+			"gefunden",
+			["W2_BUER_MAX_0410", "W2_BUER_NAR_0420", "W2_BUER_MAX_0430", "W2_BUER_PIX_0440"]
+		)
 		return true
 	return false
 
@@ -1112,8 +1411,17 @@ func _schalter(_obj, iid) -> bool:
 		return true
 	match iid:
 		"rundschreiben":
-			await _szene(["W2_BUER_MAX_0450", "W2_BUER_BE2_0460", "W2_BUER_BE1_0470", "W2_BUER_BE2_0480",
-				"W2_BUER_BE1_0490", "W2_BUER_NAR_0500", "W2_BUER_BE2_0510"])
+			await _szene(
+				[
+					"W2_BUER_MAX_0450",
+					"W2_BUER_BE2_0460",
+					"W2_BUER_BE1_0470",
+					"W2_BUER_BE2_0480",
+					"W2_BUER_BE1_0490",
+					"W2_BUER_NAR_0500",
+					"W2_BUER_BE2_0510"
+				]
+			)
 			await _abgeben("rundschreiben")
 		"empfehlungsschreiben":
 			await _szene(["W2_BUER_MAX_0530", "W2_BUER_BE2_0540", "W2_BUER_BE1_0550"])
@@ -1137,14 +1445,22 @@ func _schalter(_obj, iid) -> bool:
 
 #endregion
 
+
 #region Rätsel 4: Das Olivenöl #####################################################################
 func gegenstand_nebet(_obj, iid) -> bool:
 	match iid:
 		"kaugummi":
 			if Zustand.geloest("R4"):
 				return false
-			await _szene(["W2_KUCH_MAX_0270", "W2_KUCH_NEB_0280", "W2_KUCH_NEB_0290", "W2_KUCH_PIX_0300",
-				"W2_KUCH_NEB_0310"])
+			await _szene(
+				[
+					"W2_KUCH_MAX_0270",
+					"W2_KUCH_NEB_0280",
+					"W2_KUCH_NEB_0290",
+					"W2_KUCH_PIX_0300",
+					"W2_KUCH_NEB_0310"
+				]
+			)
 			await _abgeben("kaugummi")
 			_baustein("nie_alle")
 			await _oel()
@@ -1167,8 +1483,12 @@ func _oel() -> void:
 
 ## Pixel sagt sein Rezept an, sobald Nebet nach einem Rezept gefragt wurde (0240)
 func benutzen_pixel(_obj, _x) -> bool:
-	if _raum_id() == "palastkueche" and not Zustand.geloest("R4") and _option_gewaehlt("Nebet", "0230") \
-			and _einmal("W2_REZEPT"):
+	if (
+		_raum_id() == "palastkueche"
+		and not Zustand.geloest("R4")
+		and _option_gewaehlt("Nebet", "0230")
+		and _einmal("W2_REZEPT")
+	):
 		await _sag("W2_KUCH_PIX_0320")
 		return true
 	return false
@@ -1231,6 +1551,7 @@ func kombi_olivenoel_sandalen() -> bool:
 
 
 #endregion
+
 
 #region Rätsel 5: Archimedes' Krone und das Training ###############################################
 func option_hieron_0470() -> bool:
@@ -1304,32 +1625,61 @@ func _heureka() -> void:
 		arc.grafik_laden("archimedes_handtuch")
 		await arc.geste("heureka_posen")
 		await _szene(["W2_KRON_ARC_0130"])
-		await _figur_laeuft("Archimedes", start, Vector2(_raum_breite() + 80, start.y), 170.0, "heureka")
+		await _figur_laeuft(
+			"Archimedes", start, Vector2(_raum_breite() + 80, start.y), 170.0, "heureka"
+		)
 		Spiel.figur_hier("Archimedes", false)
-		await _szene(["W2_KRON_HIE_0140", "W2_KRON_PIX_0150", "W2_KRON_MAX_0160", "W2_KRON_HIE_0170"])
+		await _szene(
+			["W2_KRON_HIE_0140", "W2_KRON_PIX_0150", "W2_KRON_MAX_0160", "W2_KRON_HIE_0170"]
+		)
 		# zurück, wieder angezogen, zum Training
 		arc.grafik_laden("")
 		Spiel.figur_hier("Archimedes", true, start)
 	else:
 		await _szene(["W2_KRON_ARC_0130"])
-		await _szene(["W2_KRON_HIE_0140", "W2_KRON_PIX_0150", "W2_KRON_MAX_0160", "W2_KRON_HIE_0170"])
+		await _szene(
+			["W2_KRON_HIE_0140", "W2_KRON_PIX_0150", "W2_KRON_MAX_0160", "W2_KRON_HIE_0170"]
+		)
 	await _abgeben("krone")
 	await _abgeben("goldbarren")
 	Zustand.loese("R5")
 	# Trainings-Szene: dreimal am Hebel, beim dritten Mal „Noch mal.“
 	# R5-AN-67: Max setzt sich an den Wurfhebel und fliegt jedes Mal sichtbar im Bogen; die drei Würfe
 	# unterscheiden sich wie im Text (Gesicht im Sand, fast auf den Füßen, steht)
-	await _szene(["W2_TRAI_ARC_0010", "W2_TRAI_MAX_0020", "W2_TRAI_ARC_0030", _zum_hebel, "W2_TRAI_MAX_0040",
-		_katapult_flug.bind(1), "W2_TRAI_NAR_0050", "W2_TRAI_PIX_0060", "W2_TRAI_ARC_0070", "W2_TRAI_MAX_0080",
-		_zum_hebel, _katapult_flug.bind(2), "W2_TRAI_NAR_0090", "W2_TRAI_ARC_0100", "W2_TRAI_MAX_0110", "W2_TRAI_PIX_0120",
-		"W2_TRAI_MAX_0130", "W2_TRAI_PIX_0140", _zum_hebel, _katapult_flug.bind(3), "W2_TRAI_NAR_0150", "W2_TRAI_ARC_0160",
-		"W2_TRAI_MAX_0170", "W2_TRAI_PIX_0180"])
+	await _szene(
+		[
+			"W2_TRAI_ARC_0010",
+			"W2_TRAI_MAX_0020",
+			"W2_TRAI_ARC_0030",
+			_zum_hebel,
+			"W2_TRAI_MAX_0040",
+			_katapult_flug.bind(1),
+			"W2_TRAI_NAR_0050",
+			"W2_TRAI_PIX_0060",
+			"W2_TRAI_ARC_0070",
+			"W2_TRAI_MAX_0080",
+			_zum_hebel,
+			_katapult_flug.bind(2),
+			"W2_TRAI_NAR_0090",
+			"W2_TRAI_ARC_0100",
+			"W2_TRAI_MAX_0110",
+			"W2_TRAI_PIX_0120",
+			"W2_TRAI_MAX_0130",
+			"W2_TRAI_PIX_0140",
+			_zum_hebel,
+			_katapult_flug.bind(3),
+			"W2_TRAI_NAR_0150",
+			"W2_TRAI_ARC_0160",
+			"W2_TRAI_MAX_0170",
+			"W2_TRAI_PIX_0180"
+		]
+	)
 
 
 ## Platz auf dem Wurfhebel (Layout: Hebel bei x 440, Laufziel 445/290)
-const HEBEL_SITZ := Vector2(457, 296)   # Max sitzt auf dem Drehklotz (Sitz liegt 37 px links der Füße)
+const HEBEL_SITZ := Vector2(457, 296)  # Max sitzt auf dem Drehklotz (Sitz liegt 37 px links der Füße)
 ## Landeplätze der drei Würfe: kurz (zwei Meter), weiter Bogen, sauber
-const FLUG_ZIEL := [Vector2(495, 346), Vector2(540, 350), Vector2(528, 348)]   # vorn, vor Pixel
+const FLUG_ZIEL := [Vector2(495, 346), Vector2(540, 350), Vector2(528, 348)]  # vorn, vor Pixel
 const FLUG_HOEHE := [40.0, 110.0, 95.0]
 
 
@@ -1354,11 +1704,20 @@ func _katapult_flug(nr: int) -> void:
 	Klang.geraeusch("hebel")
 	mx.geste("katapult", false)
 	var t := mx.create_tween()
-	t.tween_method(func(k: float):
-		if is_instance_valid(mx):
-			mx.position = start.lerp(ziel, k) + Vector2(0, -hoehe * 4.0 * k * (1.0 - k))
-			if mx.has_method("sync_buffered_position"):
-				mx.sync_buffered_position(), 0.0, 1.0, 0.45 + hoehe / 300.0).set_trans(Tween.TRANS_LINEAR)
+	(
+		t
+		. tween_method(
+			func(k: float):
+				if is_instance_valid(mx):
+					mx.position = start.lerp(ziel, k) + Vector2(0, -hoehe * 4.0 * k * (1.0 - k))
+					if mx.has_method("sync_buffered_position"):
+						mx.sync_buffered_position(),
+			0.0,
+			1.0,
+			0.45 + hoehe / 300.0
+		)
+		. set_trans(Tween.TRANS_LINEAR)
+	)
 	await t.finished
 	match nr:
 		1:
@@ -1370,6 +1729,7 @@ func _katapult_flug(nr: int) -> void:
 
 
 #endregion
+
 
 #region Wettkampftag 1 (R12): Sandalen-Lauf und Archimedes' Hebel ##################################
 func benutzen_startlinie(_obj, _x) -> bool:
@@ -1410,18 +1770,42 @@ func _tag_1() -> void:
 	var z := func(id: String) -> Callable: return Spiel.z(id.split("_")[2], id)
 	# R5-AN-63, R5-W2-25: Leonidas rennt bei „MARATHON!“ los, nicht nach der ganzen Erzählung, und Max
 	# läuft die Bahn entlang, während der Erzähler den Lauf beschreibt.
-	var lauf := [z.call("W2_TAG1_RAM_0010"), _leonidas_los, z.call("W2_TAG1_LEO_0020"),
-		z.call("W2_TAG1_MAX_0030"), z.call("W2_TAG1_LEO_0040")]
+	var lauf := [
+		z.call("W2_TAG1_RAM_0010"),
+		_leonidas_los,
+		z.call("W2_TAG1_LEO_0020"),
+		z.call("W2_TAG1_MAX_0030"),
+		z.call("W2_TAG1_LEO_0040")
+	]
 	if geoelt:
-		lauf += [z.call("W2_TAG1_MAX_0050"), _bahn_los.bind("walk", 190.0), z.call("W2_TAG1_NAR_0060"),
-			z.call("W2_TAG1_PIX_0070"), _bahn_ende, z.call("W2_TAG1_NAR_0080"), z.call("W2_TAG1_MAX_0090")]
+		lauf += [
+			z.call("W2_TAG1_MAX_0050"),
+			_bahn_los.bind("walk", 190.0),
+			z.call("W2_TAG1_NAR_0060"),
+			z.call("W2_TAG1_PIX_0070"),
+			_bahn_ende,
+			z.call("W2_TAG1_NAR_0080"),
+			z.call("W2_TAG1_MAX_0090")
+		]
 	else:
-		lauf += [z.call("W2_TAG1_NAR_0100"), z.call("W2_TAG1_MAX_0110"), _bahn_los.bind("barfuss", 150.0),
-			z.call("W2_TAG1_NAR_0060"), _bahn_ende, z.call("W2_TAG1_PIX_0120"), z.call("W2_TAG1_MAX_0130")]
-	lauf += [z.call("W2_TAG1_RAM_0140"), z.call("W2_TAG1_LEO_0150"), z.call("W2_TAG1_MAX_0160"),
-		z.call("W2_TAG1_PIX_0170"), z.call("W2_HEBL_ARC_0010")]
+		lauf += [
+			z.call("W2_TAG1_NAR_0100"),
+			z.call("W2_TAG1_MAX_0110"),
+			_bahn_los.bind("barfuss", 150.0),
+			z.call("W2_TAG1_NAR_0060"),
+			_bahn_ende,
+			z.call("W2_TAG1_PIX_0120"),
+			z.call("W2_TAG1_MAX_0130")
+		]
+	lauf += [
+		z.call("W2_TAG1_RAM_0140"),
+		z.call("W2_TAG1_LEO_0150"),
+		z.call("W2_TAG1_MAX_0160"),
+		z.call("W2_TAG1_PIX_0170"),
+		z.call("W2_HEBL_ARC_0010")
+	]
 	await Spiel.szene(lauf)
-	_leonidas_zurueck()   # falls übersprungen
+	_leonidas_zurueck()  # falls übersprungen
 	await _abgeben("sandalen")
 	Zustand.setze("W2_LAUF_GEOELT", geoelt)
 	Zustand.setze_wert("W2_KORB", [])
@@ -1449,10 +1833,14 @@ func _leo_rennt(leo: CQFigur) -> void:
 
 
 func _leonidas_zurueck() -> void:
-	if _leo_start == Vector2.ZERO or not is_instance_valid(R.current) or not R.current.has_character("Leonidas"):
+	if (
+		_leo_start == Vector2.ZERO
+		or not is_instance_valid(R.current)
+		or not R.current.has_character("Leonidas")
+	):
 		return
 	var leo := C.get_character("Leonidas") as CQFigur
-	Spiel.hinstellen(leo, _leo_start)   # AP-04, R5-W2-24: mit Abgleich, sonst zurück auf −80
+	Spiel.hinstellen(leo, _leo_start)  # AP-04, R5-W2-24: mit Abgleich, sonst zurück auf −80
 	leo.visible = true
 	leo.schauen_zu(_leo_start.x - 100.0)
 	_leo_start = Vector2.ZERO
@@ -1463,7 +1851,9 @@ func _leonidas_zurueck() -> void:
 func _bahn_los(gang: String, tempo: float) -> void:
 	if not is_instance_valid(R.current):
 		return
-	var kroete: CQFigur = C.get_character("Schildkroete") if R.current.has_character("Schildkroete") else null
+	var kroete: CQFigur = (
+		C.get_character("Schildkroete") if R.current.has_character("Schildkroete") else null
+	)
 	_bahn_laeuft = 0
 	if not is_instance_valid(C.Max):
 		return
@@ -1476,7 +1866,12 @@ func _bahn_los(gang: String, tempo: float) -> void:
 		var k_ziel := Vector2(ziel.x + 50.0, kroete.position.y)
 		var dauer := maxf(0.5, p.distance_to(ziel) / tempo)
 		_bahn_laeuft += 1
-		_laeuft_und_fertig(kroete, k_ziel, clampf(kroete.position.distance_to(k_ziel) / dauer, 60.0, 420.0), "rennen")
+		_laeuft_und_fertig(
+			kroete,
+			k_ziel,
+			clampf(kroete.position.distance_to(k_ziel) / dauer, 60.0, 420.0),
+			"rennen"
+		)
 
 
 func _laeuft_und_fertig(f: CQFigur, ziel: Vector2, tempo: float, gang: String) -> void:
@@ -1529,7 +1924,9 @@ func pixel_wurfhebel(obj, _x) -> bool:
 func benutzen_wurfhebel(_obj, _x) -> bool:
 	if not Zustand.ist("W2_TAG1_LAEUFT") or _raum_id() != "stadion":
 		return false
-	var hebel := CQHebel.new(GEWICHT, _liste("W2_KORB"), int(Zustand.wert("W2_WINKEL", CQHebel.MITTEL)))
+	var hebel := CQHebel.new(
+		GEWICHT, _liste("W2_KORB"), int(Zustand.wert("W2_WINKEL", CQHebel.MITTEL))
+	)
 	var feld := Spiel.minispiel_oeffnen(HEBEL_FELD)
 	Klang.musik("w2_fuenfkampf")
 	feld.zeigen(hebel, _hebel_taschen())
@@ -1621,6 +2018,7 @@ func _tag_1_ende(bestleistung: bool) -> void:
 
 #endregion
 
+
 #region Rätsel 6: Das Zeichen der Sandale und die Feigen ###########################################
 func pixel_hohe_saeule_mit_adler(_obj, _x) -> bool:
 	return await _sandale_angeln()
@@ -1631,10 +2029,23 @@ func pixel_sandale_auf_der_saeule(_obj, _x) -> bool:
 
 
 func _sandale_angeln() -> bool:
-	if not Spiel.ist_pixel() or not Zustand.geloest("R12") or Zustand.geloest("R6a") or _hat("sandale"):
+	if (
+		not Spiel.ist_pixel()
+		or not Zustand.geloest("R12")
+		or Zustand.geloest("R6a")
+		or _hat("sandale")
+	):
 		return false
-	await _szene(["W2_SAND_PIX_0130", _kletterpartie, "W2_SAND_NAR_0140", _kletter_warten, "W2_SAND_PIX_0150",
-		_kletter_aufstehen])
+	await _szene(
+		[
+			"W2_SAND_PIX_0130",
+			_kletterpartie,
+			"W2_SAND_NAR_0140",
+			_kletter_warten,
+			"W2_SAND_PIX_0150",
+			_kletter_aufstehen
+		]
+	)
 	await _geben("sandale")
 	return true
 
@@ -1644,17 +2055,22 @@ func _sandale_angeln() -> bool:
 ## versteckt. Läuft neben dem Erzählertext; _kletter_warten wartet vor Pixels nächstem Satz auf die Landung.
 const KLETTER_BILD := "res://grafik/ambiente/w2_pixel_kletterpartie.png"
 const KLETTER_GROESSE := Vector2(37, 67)
-const KLETTER_HALT := [18.75, 18.0]   # x der haltenden Pfote in Pose 2 und 3
+const KLETTER_HALT := [18.75, 18.0]  # x der haltenden Pfote in Pose 2 und 3
 const SAEULE_X := 897.0
-const ADLER_KANTE := 58.0          # Oberkante des Kapitells unter dem Adler
+const ADLER_KANTE := 58.0  # Oberkante des Kapitells unter dem Adler
 const HEU := Vector2(900, 306)
 var _kletter_laeuft := false
 
 
 func _kletterpartie() -> void:
 	var p = C.get_character("Pixel")
-	if not (p is CQFigur and p.is_inside_tree()) or E.cutscene_skipped or Spiel.testmodus \
-			or not ResourceLoader.exists(KLETTER_BILD) or not is_instance_valid(R.current):
+	if (
+		not (p is CQFigur and p.is_inside_tree())
+		or E.cutscene_skipped
+		or Spiel.testmodus
+		or not ResourceLoader.exists(KLETTER_BILD)
+		or not is_instance_valid(R.current)
+	):
 		return
 	_kletter_laeuft = true
 	_kletter_ablauf(p)
@@ -1680,7 +2096,9 @@ func _kletter_ablauf(p: CQFigur) -> void:
 	var schritte := 8
 	for i in schritte:
 		var y := lerpf(fuss - h, ziel_y, float(i + 1) / schritte)
-		t.tween_property(sp, "position:y", y, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t.tween_property(sp, "position:y", y, 0.22).set_trans(Tween.TRANS_SINE).set_ease(
+			Tween.EASE_OUT
+		)
 		t.tween_interval(0.05)
 	await t.finished
 	# 2: hängt mit beiden Pfoten am Kapitell, schaukelt kurz
@@ -1698,13 +2116,17 @@ func _kletter_ablauf(p: CQFigur) -> void:
 	sp.frame = 3
 	sp.position = Vector2(SAEULE_X - w / 2.0, ADLER_KANTE + 2.0)
 	t = sp.create_tween()
-	t.tween_property(sp, "position", Vector2(HEU.x - w / 2.0, HEU.y - h + 10.0), 0.75) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	(
+		t
+		. tween_property(sp, "position", Vector2(HEU.x - w / 2.0, HEU.y - h + 10.0), 0.75)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
 	await t.finished
 	sp.queue_free()
 	p.position = HEU
 	p.visible = true
-	p.idle_animation = "schlafen"   # „Ich bleibe noch einen Moment liegen, aus Prinzip.“
+	p.idle_animation = "schlafen"  # „Ich bleibe noch einen Moment liegen, aus Prinzip.“
 	p._play_idle()
 	_kletter_laeuft = false
 
@@ -1724,8 +2146,18 @@ func _kletter_aufstehen() -> void:
 func benutzen_inventar_sandale(_obj, _x) -> bool:
 	if Zustand.geloest("R6a") or _raum_id() != "agora":
 		return false
-	await _szene(["W2_SAND_MAX_0160", "W2_SAND_TOU_0170", "W2_SAND_MAX_0180", "W2_SAND_GRI_0190",
-		"W2_SAND_MAX_0200", "W2_SAND_TOU_0210", "W2_SAND_PIX_0220", "W2_SAND_BRI_0230"])
+	await _szene(
+		[
+			"W2_SAND_MAX_0160",
+			"W2_SAND_TOU_0170",
+			"W2_SAND_MAX_0180",
+			"W2_SAND_GRI_0190",
+			"W2_SAND_MAX_0200",
+			"W2_SAND_TOU_0210",
+			"W2_SAND_PIX_0220",
+			"W2_SAND_BRI_0230"
+		]
+	)
 	await _geben("brians_schild")
 	await _sag("W2_SAND_NAR_0250")
 	Zustand.setze_wert("W2_FEIGE_ZUSTAND", "setzling")
@@ -1748,15 +2180,20 @@ func gegenstand_faecherwedler(_obj, iid) -> bool:
 		"feigen":
 			if Zustand.geloest("R6b") or Zustand.geloest("R13"):
 				return false
-			await Spiel.hingehen(_obj)   # R5-W2-33 (c): Max geht zu den Wedlern
+			await Spiel.hingehen(_obj)  # R5-W2-33 (c): Max geht zu den Wedlern
 			await _szene(["W2_SAND_MAX_0330", "W2_SAND_FAW_0340", "W2_SAND_PIX_0350"])
 			await _abgeben("feigen")
 			Zustand.loese("R6b")
 			return true
 		"feigensetzling":
 			var z: String = _zustand_gegenstand("feigensetzling")
-			await _sag({"Feigensetzling": "W2_SAND_FAW_0280", "Feigenbaum": "W2_SAND_MAX_0380",
-				"Feigenkern": "W2_SAND_FAW_0370"}[z])
+			await _sag(
+				{
+					"Feigensetzling": "W2_SAND_FAW_0280",
+					"Feigenbaum": "W2_SAND_MAX_0380",
+					"Feigenkern": "W2_SAND_FAW_0370"
+				}[z]
+			)
 			return true
 	return false
 
@@ -1769,6 +2206,7 @@ func benutzen_faecherwedler(_obj, _x) -> bool:
 
 
 #endregion
+
 
 #region Rätsel 7: Der Diskus-Diebstahl #############################################################
 func _diskus_offen() -> bool:
@@ -1872,6 +2310,7 @@ func _reden_kurz(id: String) -> bool:
 
 #endregion
 
+
 #region Rätsel 8: Die Sphinx mit Schreibblockade ###################################################
 func einstieg_faehrmann() -> bool:
 	_baustein("stirbt")
@@ -1879,12 +2318,19 @@ func einstieg_faehrmann() -> bool:
 
 
 func ansehen_inventar_handy(obj, _x) -> bool:
-	await _wunderding(obj, "Gegenstand/Handy", ["W2_INV_MAX_0010", "W2_INV_MAX_0020"], ["klingelt", "leuchtet"])
+	await _wunderding(
+		obj, "Gegenstand/Handy", ["W2_INV_MAX_0010", "W2_INV_MAX_0020"], ["klingelt", "leuchtet"]
+	)
 	return true
 
 
 func ansehen_inventar_kugelschreiber(obj, _x) -> bool:
-	await _wunderding(obj, "Gegenstand/Kugelschreiber", ["W2_INV_MAX_0050", "W2_INV_MAX_0060"], ["schreibt", "klickt"])
+	await _wunderding(
+		obj,
+		"Gegenstand/Kugelschreiber",
+		["W2_INV_MAX_0050", "W2_INV_MAX_0060"],
+		["schreibt", "klickt"]
+	)
 	return true
 
 
@@ -1930,7 +2376,9 @@ func option_sphinx_figur_0250() -> bool:
 		await Spiel.ersatz()
 		return false
 	var woerter := ["handy", "kaugummi", "kugelschreiber"]
-	var w := await Spiel.auswahl(woerter.map(func(x): return "UI_OBJ_" + x.to_upper()) + ["UI_W2_DOCH_NICHT"])
+	var w := await Spiel.auswahl(
+		woerter.map(func(x): return "UI_OBJ_" + x.to_upper()) + ["UI_W2_DOCH_NICHT"]
+	)
 	if w < 0 or w >= woerter.size():
 		return false
 	var wort: String = woerter[w]
@@ -1942,8 +2390,11 @@ func option_sphinx_figur_0250() -> bool:
 	var gelegt := []
 	for n in 3:
 		# R5-W2-11: gemischt (nicht in Sammelreihenfolge) und mit „Doch nicht“
-		var b := await Spiel.auswahl_gemischt(vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper())
-			+ ["UI_W2_DOCH_NICHT"], 0, vorrat.size())
+		var b := await Spiel.auswahl_gemischt(
+			vorrat.map(func(x): return "UI_W2_BAUSTEIN_" + x.to_upper()) + ["UI_W2_DOCH_NICHT"],
+			0,
+			vorrat.size()
+		)
 		if b < 0 or b >= vorrat.size():
 			return false
 		gelegt.append(vorrat[b])
@@ -1965,7 +2416,9 @@ func option_sphinx_figur_0250() -> bool:
 	Zustand.loese("R8")
 	_konter([1, 2, 3])
 	# R5-W2-11: Pixel nennt das Ding, mit dem Max gelöst hat
-	var pix: String = {"handy": "W2_SPHX_PIX_0532", "kaugummi": "W2_SPHX_PIX_0534"}.get(wort, "W2_SPHX_PIX_0530")
+	var pix: String = {"handy": "W2_SPHX_PIX_0532", "kaugummi": "W2_SPHX_PIX_0534"}.get(
+		wort, "W2_SPHX_PIX_0530"
+	)
 	await _szene(["W2_SPHX_MAX_" + SPHINX_RICHTIG[wort][1], "W2_SPHX_SPH_0520", pix])
 	return false
 
@@ -1986,6 +2439,7 @@ func option_sphinx_figur_0210() -> bool:
 
 
 #endregion
+
 
 #region Rätsel 9: Konter sammeln ###################################################################
 func einstieg_grieche() -> bool:
@@ -2015,13 +2469,22 @@ func pixel_philosoph(obj, x) -> bool:
 func pixel_tonne(_obj, _x) -> bool:
 	if not Spiel.ist_pixel() or 6 in _liste("W2_KONTER"):
 		return false
-	await _szene(["W2_AGOR_PIX_0480", "W2_AGOR_PHI_0490", "W2_AGOR_NAR_0500", "W2_AGOR_PIX_0510",
-		"W2_AGOR_MAX_0520", "W2_AGOR_PHI_0530"])
+	await _szene(
+		[
+			"W2_AGOR_PIX_0480",
+			"W2_AGOR_PHI_0490",
+			"W2_AGOR_NAR_0500",
+			"W2_AGOR_PIX_0510",
+			"W2_AGOR_MAX_0520",
+			"W2_AGOR_PHI_0530"
+		]
+	)
 	_konter([6, 7])
 	return true
 
 
 #endregion
+
 
 #region Rätsel 10: Ein Grab für Archimedes #########################################################
 func option_cicero_0250() -> bool:
@@ -2046,14 +2509,23 @@ func sichtbar_archimedes_0350() -> Variant:
 
 
 func sichtbar_archimedes_0410() -> Variant:
-	return Zustand.geloest("R5") and Zustand.ist("W2_CICERO_FORDERUNG") and Zustand.geloest("R12") \
-		and not Zustand.geloest("R10a") and not _hat("entwurf")
+	return (
+		Zustand.geloest("R5")
+		and Zustand.ist("W2_CICERO_FORDERUNG")
+		and Zustand.geloest("R12")
+		and not Zustand.geloest("R10a")
+		and not _hat("entwurf")
+	)
 
 
 ## Ohne Entwurf bestellt Max „irgendwas“ und bekommt einen zerbröselten Haufen (Gag).
 func benutzen_steinmetz(_obj, _x) -> bool:
-	if Zustand.ist("W2_CICERO_FORDERUNG") and not Zustand.geloest("R10a") and not _hat("entwurf") \
-			and not Zustand.ist("W2_HAUFEN_BESTELLT"):
+	if (
+		Zustand.ist("W2_CICERO_FORDERUNG")
+		and not Zustand.geloest("R10a")
+		and not _hat("entwurf")
+		and not Zustand.ist("W2_HAUFEN_BESTELLT")
+	):
 		# R5-W2-33 (a): erst fragen, dann den Haufen bestellen
 		var w := await Spiel.auswahl(["W2_GRAB_MAX_0030", "W2_GRAB_MAX_0032"])
 		if w == 1:
@@ -2092,9 +2564,20 @@ func gegenstand_sockel(_obj, iid) -> bool:
 			var raum: CQRaum = R.current
 			for sn in ["Cicero", "Archimedes"]:
 				var m: String = sn
-				Spiel.figur_hier(sn, true, raum.get_marker_position(m) if raum.has_marker(m) else Vector2.INF)
-			await _szene(["W2_GRAB_MAX_0160", "W2_GRAB_CIC_0170", "W2_GRAB_ARC_0180", "W2_GRAB_CIC_0190",
-				"W2_GRAB_PIX_0200", "W2_GRAB_ARC_0210", "W2_GRAB_MAX_0215"])
+				Spiel.figur_hier(
+					sn, true, raum.get_marker_position(m) if raum.has_marker(m) else Vector2.INF
+				)
+			await _szene(
+				[
+					"W2_GRAB_MAX_0160",
+					"W2_GRAB_CIC_0170",
+					"W2_GRAB_ARC_0180",
+					"W2_GRAB_CIC_0190",
+					"W2_GRAB_PIX_0200",
+					"W2_GRAB_ARC_0210",
+					"W2_GRAB_MAX_0215"
+				]
+			)
 			await _abgeben("grabstein")
 			Zustand.loese("R10b")
 			for sn in ["Cicero", "Archimedes"]:
@@ -2111,21 +2594,32 @@ func gegenstand_sockel(_obj, iid) -> bool:
 
 #endregion
 
+
 #region Finaltag (R13): Speer, Diskus, Rede-Ringen ##################################################
 ## R5-AN-68: Speer und Diskus fliegen nicht in Leonidas. Steht er näher als 150 Pixel an Max, tritt
 ## er zurück, und Max wirft von ihm weg.
 func _wurfbahn_frei() -> void:
-	if not is_instance_valid(R.current) or not R.current.has_character("Leonidas") or not is_instance_valid(C.player):
+	if (
+		not is_instance_valid(R.current)
+		or not R.current.has_character("Leonidas")
+		or not is_instance_valid(C.player)
+	):
 		return
 	var leo: PopochiuCharacter = C.get_character("Leonidas")
 	var dx := leo.global_position.x - C.player.global_position.x
 	if absf(dx) < 150.0:
-		var ziel := Vector2(C.player.global_position.x + signf(dx if dx != 0.0 else -1.0) * 150.0, leo.global_position.y)
+		var ziel := Vector2(
+			C.player.global_position.x + signf(dx if dx != 0.0 else -1.0) * 150.0,
+			leo.global_position.y
+		)
 		ziel.x = clampf(ziel.x, 30.0, float(R.current.width) - 30.0)
 		if leo is CQFigur:
 			# Schritt zurück (PC-Liste Zeile 24): Leonidas dreht sich zu Max, hält kurz inne und geht dann
 			# rückwärts weg (sein Gang in umgekehrter Bildfolge, Füße stehen fest)
-			var dreht: bool = (C.player.global_position.x < leo.global_position.x) != (leo.get_node("Sprite2D") as Sprite2D).flip_h
+			var dreht: bool = (
+				(C.player.global_position.x < leo.global_position.x)
+				!= (leo.get_node("Sprite2D") as Sprite2D).flip_h
+			)
 			leo.schauen_zu(C.player.global_position.x)
 			if dreht and not Spiel.testmodus:
 				await get_tree().create_timer(0.3).timeout
@@ -2135,7 +2629,13 @@ func _wurfbahn_frei() -> void:
 		if leo.has_method("schauen_zu"):
 			leo.schauen_zu(C.player.global_position.x)
 	if C.player.has_method("schauen_zu"):
-		C.player.schauen_zu(C.player.global_position.x - signf(leo.global_position.x - C.player.global_position.x) * 100.0)
+		C.player.schauen_zu(
+			(
+				C.player.global_position.x
+				- signf(leo.global_position.x - C.player.global_position.x) * 100.0
+			)
+		)
+
 
 ## Wer zum Finaltag dazukommt, steht an seinem Raum-Platz; steht Max gerade dort, rückt die Figur
 ## zur Seite statt in ihm zu stehen.
@@ -2150,7 +2650,9 @@ func _zuschauer_nicht_auf_max() -> void:
 		var dx := f.global_position.x - px
 		if absf(dx) < 50.0:
 			var x := px + (70.0 if dx >= 0.0 or px < 80.0 else -70.0)
-			Spiel.hinstellen(f, Vector2(clampf(x, 30.0, float(R.current.width) - 30.0), f.global_position.y))
+			Spiel.hinstellen(
+				f, Vector2(clampf(x, 30.0, float(R.current.width) - 30.0), f.global_position.y)
+			)
 
 
 func _finaltag() -> void:
@@ -2162,11 +2664,21 @@ func _finaltag() -> void:
 	var bestochen := Zustand.geloest("R6b")
 	var speer := ["W2_FINA_RAM_0010", "W2_FINA_MAX_0020"]
 	if bestochen:
-		speer += ["W2_FINA_FAW_0030", "@speer", "W2_FINA_NAR_0040", "W2_FINA_LEO_0050", "W2_FINA_MAX_0060"]
+		speer += [
+			"W2_FINA_FAW_0030", "@speer", "W2_FINA_NAR_0040", "W2_FINA_LEO_0050", "W2_FINA_MAX_0060"
+		]
 	else:
 		speer += ["@speer", "W2_FINA_NAR_0070", "W2_FINA_LEO_0050", "W2_FINA_MAX_0080"]
-	speer += ["W2_FINA_PIX_0090", "W2_FINA_RAM_0100", "W2_FINA_MAX_0110", "@pharaonenteller", "W2_FINA_NAR_0120",
-		"W2_FINA_MAX_0130", "W2_FINA_PIX_0140", "W2_FINA_MAX_0150"]
+	speer += [
+		"W2_FINA_PIX_0090",
+		"W2_FINA_RAM_0100",
+		"W2_FINA_MAX_0110",
+		"@pharaonenteller",
+		"W2_FINA_NAR_0120",
+		"W2_FINA_MAX_0130",
+		"W2_FINA_PIX_0140",
+		"W2_FINA_MAX_0150"
+	]
 	await Spiel.szene(_mit_wuerfen(speer))
 	# Nasen-Diskus: Wurfgegenstand wählen
 	var geraete: Array = WURFGERAETE.filter(func(g): return _hat(g))
@@ -2174,8 +2686,20 @@ func _finaltag() -> void:
 	if geraete.size() > 1:
 		wahl = maxi(0, await Spiel.auswahl(geraete.map(func(g): return "UI_OBJ_" + g.to_upper())))
 	var geraet: String = geraete[wahl] if not geraete.is_empty() else "schallplatte"
-	await Spiel.szene(_mit_wuerfen(["@" + geraet, {"diskus": "W2_FINA_NAR_0160", "wurfscheibe": "W2_FINA_NAR_0165",
-		"pharaonenteller": "W2_FINA_NAR_0170", "schallplatte": "W2_FINA_NAR_0180"}[geraet], "W2_FINA_RAM_0190"]))
+	await Spiel.szene(
+		_mit_wuerfen(
+			[
+				"@" + geraet,
+				{
+					"diskus": "W2_FINA_NAR_0160",
+					"wurfscheibe": "W2_FINA_NAR_0165",
+					"pharaonenteller": "W2_FINA_NAR_0170",
+					"schallplatte": "W2_FINA_NAR_0180"
+				}[geraet],
+				"W2_FINA_RAM_0190"
+			]
+		)
+	)
 	var nachsicht := await _rede_ringen()
 	Zustand.loese("R13")  # setzt alle Schalter von R13; die Bestleistungen danach richtig
 	Zustand.setze("W2_SPEER_BESTLEISTUNG", bestochen)
@@ -2206,14 +2730,19 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 
 func _wurf_fliegt(bild: String) -> void:
 	var pfad := "res://grafik/gegenstaende/%s.png" % bild
-	if Spiel.testmodus or E.cutscene_skipped or not ResourceLoader.exists(pfad) or not is_instance_valid(C.Max) \
-			or not is_instance_valid(R.current):
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or not ResourceLoader.exists(pfad)
+		or not is_instance_valid(C.Max)
+		or not is_instance_valid(R.current)
+	):
 		return
 	_flug(load(pfad), C.Max)
 
 
 func _flug(tex: Texture2D, werfer: Node2D) -> void:
-	await get_tree().create_timer(0.75).timeout   # bis zum Abwurf in der Geste (Bild 8 von 11 bis 12)
+	await get_tree().create_timer(0.75).timeout  # bis zum Abwurf in der Geste (Bild 8 von 11 bis 12)
 	if not is_instance_valid(werfer) or not is_instance_valid(R.current):
 		return
 	var sp := Sprite2D.new()
@@ -2228,7 +2757,12 @@ func _flug(tex: Texture2D, werfer: Node2D) -> void:
 	R.current.add_child(sp)
 	var ziel := start + Vector2(420.0 * richtung, -40.0)
 	var t := sp.create_tween().set_parallel()
-	t.tween_method(func(k: float): sp.position = start.lerp(ziel, k) + Vector2(0, -90.0 * sin(PI * k)), 0.0, 1.0, 1.3)
+	t.tween_method(
+		func(k: float): sp.position = start.lerp(ziel, k) + Vector2(0, -90.0 * sin(PI * k)),
+		0.0,
+		1.0,
+		1.3
+	)
 	t.tween_property(sp, "rotation", TAU * 2.0 * richtung, 1.3)
 	t.tween_property(sp, "scale", sp.scale * 0.5, 1.3)
 	await t.finished
@@ -2267,21 +2801,34 @@ func _rede_ringen() -> bool:
 			break
 	Spiel.minispiel_schliessen()
 	Klang.raum_musik(_raum_id())
-	await _szene(["W2_RING_NAR_0230", "W2_RING_CIC_0240", "W2_RING_MAX_0250", "W2_RING_PIX_0260",
-		"W2_RING_RAM_0270"])
+	await _szene(
+		[
+			"W2_RING_NAR_0230",
+			"W2_RING_CIC_0240",
+			"W2_RING_MAX_0250",
+			"W2_RING_PIX_0260",
+			"W2_RING_RAM_0270"
+		]
+	)
 	await _geben("olivenkranz")
 	return nachsicht
 
 
 func fuenfkampf() -> bool:
-	for s in ["W2_LAUF_BESTLEISTUNG", "W2_HEBEL_BESTLEISTUNG", "W2_SPEER_BESTLEISTUNG",
-			"W2_DISKUS_BESTLEISTUNG", "W2_RINGEN_BESTLEISTUNG"]:
+	for s in [
+		"W2_LAUF_BESTLEISTUNG",
+		"W2_HEBEL_BESTLEISTUNG",
+		"W2_SPEER_BESTLEISTUNG",
+		"W2_DISKUS_BESTLEISTUNG",
+		"W2_RINGEN_BESTLEISTUNG"
+	]:
 		if not Zustand.ist(s):
 			return false
 	return true
 
 
 #endregion
+
 
 #region Rätsel 11: Die Siegesparade und der Wein ###################################################
 func benutzen_inventar_paraden_plan(_obj, _x) -> bool:
@@ -2325,7 +2872,17 @@ func parade_planen() -> void:
 			"brennspiegel":
 				zeilen.append("W2_PARA_ARC_0080" if feld == 1 else "W2_PARA_ARC_0090")
 			"cicero":
-				zeilen.append(["W2_PARA_CIC_0110", "W2_PARA_CIC_0110", "W2_PARA_CIC_0100", "W2_PARA_CIC_0120"][feld])
+				(
+					zeilen
+					. append(
+						[
+							"W2_PARA_CIC_0110",
+							"W2_PARA_CIC_0110",
+							"W2_PARA_CIC_0100",
+							"W2_PARA_CIC_0120"
+						][feld]
+					)
+				)
 			"pixel":
 				zeilen.append("W2_PARA_PIX_0130" if feld == 3 else "W2_PARA_PIX_0140")
 	await _szene(zeilen)
@@ -2347,7 +2904,7 @@ func gegenstand_ramses(_obj, iid) -> bool:
 	match z:
 		"Wein":
 			await _szene(["W2_PARA_MAX_0170", "W2_PARA_RAM_0180"])
-			await Spiel.max_geste("benutzen")   # R5-W2-51: der Wein geht sichtbar über
+			await Spiel.max_geste("benutzen")  # R5-W2-51: der Wein geht sichtbar über
 			await _abgeben(iid)
 			Zustand.loese("R11b")
 			await _abschluss()
@@ -2385,7 +2942,9 @@ func _hermes_runde(her: CQFigur, breite: float) -> void:
 	await her.laufen_zu(Vector2(breite + 40.0, start.y + 12.0), 125.0, "joggen")
 	if is_instance_valid(her):
 		her.hinstellen(start)
-		her.schauen_zu(C.player.global_position.x if is_instance_valid(C.player) else start.x - 10.0)
+		her.schauen_zu(
+			C.player.global_position.x if is_instance_valid(C.player) else start.x - 10.0
+		)
 
 
 const KISSEN := "res://grafik/props/pixel_kissen.png"
@@ -2394,7 +2953,9 @@ const KISSEN := "res://grafik/props/pixel_kissen.png"
 func _pixel_schwebt(pix: Node2D, breite: float) -> void:
 	# Pixel schwebt vorn auf der Laufbahn an Max heran und bleibt neben ihm
 	_pixel_boden = pix.position
-	var mx: float = C.get_character("Max").position.x if R.current.has_character("Max") else breite / 2.0
+	var mx: float = (
+		C.get_character("Max").position.x if R.current.has_character("Max") else breite / 2.0
+	)
 	var seite := -1.0 if mx > 300.0 else 1.0
 	var start := Vector2(clampf(mx + seite * 260.0, 30.0, breite - 30.0), 318.0)
 	var ziel := Vector2(clampf(mx + seite * 55.0, 30.0, breite - 30.0), 318.0)
@@ -2409,12 +2970,19 @@ func _pixel_schwebt(pix: Node2D, breite: float) -> void:
 		spr.flip_h = ziel.x < start.x
 	_pixel_boden = ziel
 	var t := pix.create_tween()
-	t.tween_method(func(k: float):
-		if is_instance_valid(pix):
-			pix.position = Vector2(lerpf(start.x, ziel.x, k), ziel.y - 18.0 * minf(k * 6.0, 1.0)
-				+ 2.5 * sin(k * TAU * 4.0))
-			if pix.has_method("sync_buffered_position"):
-				pix.sync_buffered_position(), 0.0, 1.0, 7.0)
+	t.tween_method(
+		func(k: float):
+			if is_instance_valid(pix):
+				pix.position = Vector2(
+					lerpf(start.x, ziel.x, k),
+					ziel.y - 18.0 * minf(k * 6.0, 1.0) + 2.5 * sin(k * TAU * 4.0)
+				)
+				if pix.has_method("sync_buffered_position"):
+					pix.sync_buffered_position(),
+		0.0,
+		1.0,
+		7.0
+	)
 
 
 func _parade_ende() -> void:
@@ -2433,7 +3001,9 @@ func _lichtkegel() -> void:
 	var kegel := Polygon2D.new()
 	var quelle: Vector2 = C.get_character("Max").position + Vector2(0, -70)
 	kegel.polygon = PackedVector2Array([Vector2.ZERO, Vector2(-60, -230), Vector2(60, -230)])
-	kegel.vertex_colors = PackedColorArray([Color(1, 1, 0.92, 0.6), Color(1, 1, 0.92, 0.0), Color(1, 1, 0.92, 0.0)])
+	kegel.vertex_colors = PackedColorArray(
+		[Color(1, 1, 0.92, 0.6), Color(1, 1, 0.92, 0.0), Color(1, 1, 0.92, 0.0)]
+	)
 	kegel.modulate.a = 0.0
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -2445,7 +3015,7 @@ func _lichtkegel() -> void:
 	var t := kegel.create_tween()
 	t.tween_property(kegel, "modulate:a", 1.0, 0.3)
 	t.tween_property(kegel, "rotation", 0.9, 2.4).set_trans(Tween.TRANS_SINE)
-	t.tween_property(kegel, "modulate:a", 0.0, 0.2)   # „Das Handy piept einmal und wird schwarz.“
+	t.tween_property(kegel, "modulate:a", 0.0, 0.2)  # „Das Handy piept einmal und wird schwarz.“
 	t.tween_callback(kegel.queue_free)
 
 
@@ -2497,10 +3067,12 @@ func _sobek_platz(raum: PopochiuRoom, seite: float) -> Vector2:
 		for c in raum.get_characters():
 			if c.script_name in ["Max", "Pixel", "Sobek"] or not c.visible:
 				continue
-			if absf(c.position.y - p.y) < 40.0 and absf(c.position.x - p.x) < 115.0 + Spiel._figur_breite(c) / 2.0:
+			if (
+				absf(c.position.y - p.y) < 40.0
+				and absf(c.position.x - p.x) < 115.0 + Spiel._figur_breite(c) / 2.0
+			):
 				frei = false
 				break
 		if frei:
 			return p
 	return basis + Vector2(seite, 0)
-

@@ -9,7 +9,6 @@ extends PopochiuRoom
 ## und die eigene Szene des Raums starten (_nach_uebergang()). Nach dem Laden eines Spielstands
 ## wird nur der Zustand angewendet.
 
-
 ## Regeln eines Abschnitts, die mehrere Räume betreffen (Begleiter). Siehe skripte/welt_1.gd.
 const ABSCHNITT_REGELN := {"welt-1": preload("res://skripte/welt_1.gd")}
 
@@ -79,9 +78,14 @@ func tiefe_anwenden() -> void:
 		var vorn := float(bauplan().get("skala", 1.0))
 		var oben := float(bauplan().tiefe) * vorn
 		chr.scaling_region = {
-			region_description = "Tiefe", scale_top = oben, scale_bottom = vorn,
-			scale_max = maxf(oben, vorn), scale_min = minf(oben, vorn),
-			polygon_top_y = float(bauplan().get("tiefe_oben_y", ys.min())), polygon_bottom_y = ys.max(), target_scale = 1.0,
+			region_description = "Tiefe",
+			scale_top = oben,
+			scale_bottom = vorn,
+			scale_max = maxf(oben, vorn),
+			scale_min = minf(oben, vorn),
+			polygon_top_y = float(bauplan().get("tiefe_oben_y", ys.min())),
+			polygon_bottom_y = ys.max(),
+			target_scale = 1.0,
 		}
 		chr.update_scale()
 		# Die Raum-„skala“ verkleinert die Figuren, soll sie aber nicht verlangsamen: Popochiu
@@ -138,7 +142,11 @@ func _process(_delta: float) -> void:
 		_warte_gesten(_delta)
 	if bauplan().has("stufen") and not Engine.is_editor_hint():
 		stufen_anwenden()
-	if not _bedingte_teile.is_empty() or not _hg_wechsel.is_empty() or not _bedingte_hotspots.is_empty():
+	if (
+		not _bedingte_teile.is_empty()
+		or not _hg_wechsel.is_empty()
+		or not _bedingte_hotspots.is_empty()
+	):
 		_bedingte_anpassen()
 
 
@@ -282,7 +290,9 @@ func vordergrund_setzen() -> void:
 		if h is CQHotspot and not h is CQAusgang and h.has_method("bauplan"):
 			var hb: Dictionary = h.bauplan()
 			if hb.has("nach") or hb.has("vor"):
-				_bedingte_hotspots.append([h, String(hb.get("nach", "")), String(hb.get("vor", ""))])
+				_bedingte_hotspots.append(
+					[h, String(hb.get("nach", "")), String(hb.get("vor", ""))]
+				)
 	if has_node("Props/Background"):
 		var bg = get_node("Props/Background")
 		if bg.get("texture"):
@@ -369,7 +379,7 @@ func _leuchten_setzen() -> void:
 		get_node("Props").add_child(wurzel)
 		var takt := float(l.get("takt", 2.0))
 		if Spiel.testmodus:
-			continue   # Bildvergleich: ohne Pulsieren
+			continue  # Bildvergleich: ohne Pulsieren
 		var t := wurzel.create_tween().set_loops()
 		t.tween_property(wurzel, "modulate:a", 0.35, takt / 2.0).set_trans(Tween.TRANS_SINE)
 		t.tween_property(wurzel, "modulate:a", 1.0, takt / 2.0).set_trans(Tween.TRANS_SINE)
@@ -389,10 +399,18 @@ func _partner_folgen(delta: float) -> void:
 	if _folgen_takt > 0.0:
 		return
 	_folgen_takt = 0.35
-	if Spiel.testmodus or Spiel.in_szene > 0 or not is_instance_valid(C.player) or not E.in_room \
-			or Spielstand.laedt:
+	if (
+		Spiel.testmodus
+		or Spiel.in_szene > 0
+		or not is_instance_valid(C.player)
+		or not E.in_room
+		or Spielstand.laedt
+	):
 		return
-	if is_instance_valid(D.current_dialog) or not Bauplan.figur_spielbar(Zustand.abschnitt, "pixel"):
+	if (
+		is_instance_valid(D.current_dialog)
+		or not Bauplan.figur_spielbar(Zustand.abschnitt, "pixel")
+	):
 		return
 	if Spiel.regel_wert("partner_getrennt", self) == true:
 		return
@@ -400,10 +418,15 @@ func _partner_folgen(delta: float) -> void:
 	if not has_character(sn):
 		return
 	var partner: PopochiuCharacter = C.get_character(sn)
-	if not is_instance_valid(partner) or partner.is_moving or partner.is_talking or C.player.is_talking:
+	if (
+		not is_instance_valid(partner)
+		or partner.is_moving
+		or partner.is_talking
+		or C.player.is_talking
+	):
 		return
 	if partner is CQFigur and partner.geste_laeuft:
-		return   # erst zu Ende gestikulieren (Pixel steht auf)
+		return  # erst zu Ende gestikulieren (Pixel steht auf)
 	var abstand := partner.position.distance_to(C.player.position)
 	if abstand <= FOLGEN_AB:
 		return
@@ -426,7 +449,7 @@ func _partner_folgen(delta: float) -> void:
 func partner_platz(partner: PopochiuCharacter, seite: float, von: Vector2) -> Vector2:
 	var basis := C.player.position
 	var erster := basis + Vector2(seite * FOLGEN_ABSTAND, 0)
-	var ohne_weg := Vector2.INF   # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
+	var ohne_weg := Vector2.INF  # frei, aber ohne Laufweg (Navigation beim Betreten noch nicht bereit)
 	for sx in [seite, -seite]:
 		for abstand in [FOLGEN_ABSTAND, FOLGEN_ABSTAND * 2.0, FOLGEN_ABSTAND * 3.0]:
 			var p := basis + Vector2(sx * abstand, 0)
@@ -490,14 +513,30 @@ var _effekt_zeit := 0.0
 
 
 func _effekte_setzen() -> void:
-	if Engine.is_editor_hint() or Spiel.testmodus or not has_node("Props") or not _effekte.is_empty():
+	if (
+		Engine.is_editor_hint()
+		or Spiel.testmodus
+		or not has_node("Props")
+		or not _effekte.is_empty()
+	):
 		return
 	for e: Dictionary in bauplan().get("effekte", []):
 		if e.art == "bild":
 			var sp := _bildfolge_anlegen(e)
 			if sp:
-				_effekte.append([e, sp, float(e.get("start", randf_range(0.5, 4.0))), {bild = 0.0, lauf = e.get("ablauf", "schleife") == "schleife" and not e.has("weg"),
-					t = 0.0, hin = true}])
+				_effekte.append(
+					[
+						e,
+						sp,
+						float(e.get("start", randf_range(0.5, 4.0))),
+						{
+							bild = 0.0,
+							lauf = e.get("ablauf", "schleife") == "schleife" and not e.has("weg"),
+							t = 0.0,
+							hin = true
+						}
+					]
+				)
 			continue
 		if e.art == "ausschnitt":
 			var a := _ausschnitt_anlegen(e)
@@ -523,10 +562,12 @@ func _effekte_setzen() -> void:
 			lid.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			var mat := ShaderMaterial.new()
 			var sh := Shader.new()
-			sh.code = "shader_type canvas_item;\nuniform vec4 lid : source_color; uniform float zu = 0.0;\n" \
-				+ "uniform float y0; uniform float h; uniform vec2 tex; uniform vec2 mitte; uniform float radius;\n" \
-				+ "void fragment() { COLOR = texture(TEXTURE, UV); vec2 p = UV * tex; float y = (p.y - y0) / h;\n" \
+			sh.code = (
+				"shader_type canvas_item;\nuniform vec4 lid : source_color; uniform float zu = 0.0;\n"
+				+ "uniform float y0; uniform float h; uniform vec2 tex; uniform vec2 mitte; uniform float radius;\n"
+				+ "void fragment() { COLOR = texture(TEXTURE, UV); vec2 p = UV * tex; float y = (p.y - y0) / h;\n"
 				+ "if (length(p - mitte) < radius && y < zu) { COLOR.rgb = lid.rgb; } }"
+			)
 			mat.shader = sh
 			mat.set_shader_parameter("lid", Color(String(e.get("farbe", "#a39684"))))
 			mat.set_shader_parameter("y0", float(e.pos[1]))
@@ -540,9 +581,13 @@ func _effekte_setzen() -> void:
 			n.position = Vector2(e.pos[0], e.pos[1])
 			for k in int(e.get("anzahl", 3)):
 				var m := Polygon2D.new()
-				m.polygon = PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
+				m.polygon = PackedVector2Array(
+					[Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+				)
 				m.color = Color(String(e.get("farbe", "#f2ece4")), 0.9)
-				m.set_meta("phase", Vector3(randf() * TAU, randf_range(1.3, 2.6), randf_range(1.7, 3.1)))
+				m.set_meta(
+					"phase", Vector3(randf() * TAU, randf_range(1.3, 2.6), randf_range(1.7, 3.1))
+				)
 				n.add_child(m)
 		if e.art == "flackern":
 			n.position = Vector2(e.pos[0], e.pos[1])
@@ -570,8 +615,10 @@ func _effekte_bewegen(delta: float) -> void:
 		if not is_instance_valid(n):
 			continue
 		eintrag[2] -= delta
-		if (e.has("wenn") and not _bedingung_erfuellt(String(e.wenn))) \
-				or (e.has("sonst") and _bedingung_erfuellt(String(e.sonst))):
+		if (
+			(e.has("wenn") and not _bedingung_erfuellt(String(e.wenn)))
+			or (e.has("sonst") and _bedingung_erfuellt(String(e.sonst)))
+		):
 			if e.art != "bild":
 				n.visible = false
 				continue
@@ -594,7 +641,12 @@ func _effekte_bewegen(delta: float) -> void:
 					n.add_child(tropfen)
 					var t := tropfen.create_tween()
 					var fall: float = randf_range(0.8, 1.0) * float(b[3])
-					t.tween_property(tropfen, "position", tropfen.position + Vector2(-fall * 0.12, fall), fall / 160.0)
+					t.tween_property(
+						tropfen,
+						"position",
+						tropfen.position + Vector2(-fall * 0.12, fall),
+						fall / 160.0
+					)
 					t.tween_callback(tropfen.queue_free)
 			"blinzeln":
 				if eintrag[2] <= 0.0:
@@ -624,13 +676,20 @@ func _effekte_bewegen(delta: float) -> void:
 						var w := TAU * j / 10.0
 						punkte.append(Vector2(cos(w) * r, sin(w) * r * 0.8))
 					p.polygon = punkte
-					p.color = Color(String(e.get("farbe", "#b6f2a0" if blase else "#f2ece4")), 0.85 if blase else 0.28)
-					p.position = Vector2(e.pos[0] + randf_range(-0.5, 0.5) * float(e.get("breite", 20)), e.pos[1])
+					p.color = Color(
+						String(e.get("farbe", "#b6f2a0" if blase else "#f2ece4")),
+						0.85 if blase else 0.28
+					)
+					p.position = Vector2(
+						e.pos[0] + randf_range(-0.5, 0.5) * float(e.get("breite", 20)), e.pos[1]
+					)
 					n.add_child(p)
 					var t := p.create_tween().set_parallel()
 					var hoch := 8.0 if blase else 26.0
 					t.tween_property(p, "position:y", p.position.y - hoch, 0.7 if blase else 1.8)
-					t.tween_property(p, "modulate:a", 0.0, 0.7 if blase else 1.8).set_ease(Tween.EASE_IN)
+					t.tween_property(p, "modulate:a", 0.0, 0.7 if blase else 1.8).set_ease(
+						Tween.EASE_IN
+					)
 					if not blase:
 						t.tween_property(p, "scale", Vector2(1.8, 1.8), 1.8)
 					t.chain().tween_callback(p.queue_free)
@@ -640,34 +699,54 @@ func _effekte_bewegen(delta: float) -> void:
 					var b: Array = e.bereich
 					var g := float(e.get("groesse", 1))
 					var p := Polygon2D.new()
-					p.polygon = PackedVector2Array([Vector2(0, 0), Vector2(g, 0), Vector2(g, g), Vector2(0, g)])
+					p.polygon = PackedVector2Array(
+						[Vector2(0, 0), Vector2(g, 0), Vector2(g, g), Vector2(0, g)]
+					)
 					p.color = Color(String(e.get("farbe", "#fff4d6")), float(e.get("deckung", 0.7)))
-					p.position = Vector2(randf_range(b[0], b[0] + b[2]), randf_range(b[1], b[1] + b[3])).round()
+					p.position = (
+						Vector2(randf_range(b[0], b[0] + b[2]), randf_range(b[1], b[1] + b[3]))
+						. round()
+					)
 					p.modulate.a = 0.0
 					n.add_child(p)
 					var lz: Array = e.get("leben", [2.0, 4.0])
 					var leben := randf_range(lz[0], lz[1])
 					var v: Array = e.get("tempo", [3.0, -2.0])
-					var ziel := p.position + Vector2(v[0], v[1]) * leben 						+ Vector2(randf_range(-1.0, 1.0) * float(e.get("schwanken", 2.0)), 0.0)
+					var ziel := (
+						p.position
+						+ Vector2(v[0], v[1]) * leben
+						+ Vector2(randf_range(-1.0, 1.0) * float(e.get("schwanken", 2.0)), 0.0)
+					)
 					var t := p.create_tween()
 					t.tween_property(p, "position", ziel, leben)
 					t.parallel().tween_property(p, "modulate:a", 1.0, leben * 0.3)
-					t.parallel().tween_property(p, "modulate:a", 0.0, leben * 0.4).set_delay(leben * 0.6)
+					t.parallel().tween_property(p, "modulate:a", 0.0, leben * 0.4).set_delay(
+						leben * 0.6
+					)
 					t.tween_callback(p.queue_free)
 			"motten":
 				var r: Array = e.get("r", [6, 4])
 				for m in n.get_children():
 					var ph: Vector3 = m.get_meta("phase")
-					m.position = Vector2(cos(_effekt_zeit * ph.y + ph.x) * float(r[0]),
-						sin(_effekt_zeit * ph.z + ph.x * 1.7) * float(r[1])).round()
+					m.position = (
+						Vector2(
+							cos(_effekt_zeit * ph.y + ph.x) * float(r[0]),
+							sin(_effekt_zeit * ph.z + ph.x * 1.7) * float(r[1])
+						)
+						. round()
+					)
 			"glitzern":
 				if eintrag[2] <= 0.0:
 					eintrag[2] = randf_range(0.08, 0.2)
 					var b: Array = e.bereich
 					var p := Polygon2D.new()
-					p.polygon = PackedVector2Array([Vector2(0, 0), Vector2(2, 0), Vector2(2, 1), Vector2(0, 1)])
+					p.polygon = PackedVector2Array(
+						[Vector2(0, 0), Vector2(2, 0), Vector2(2, 1), Vector2(0, 1)]
+					)
 					p.color = Color(1, 1, 1, 0.75)
-					p.position = Vector2(randf_range(b[0], b[0] + b[2]), randf_range(b[1], b[1] + b[3]))
+					p.position = Vector2(
+						randf_range(b[0], b[0] + b[2]), randf_range(b[1], b[1] + b[3])
+					)
 					n.add_child(p)
 					var t := p.create_tween()
 					t.tween_property(p, "position:x", p.position.x + 3.0, 0.5)
@@ -695,11 +774,15 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		var mat := ShaderMaterial.new()
 		var sh := Shader.new()
 		# UV läuft über das ganze Hintergrundbild, nicht nur über den Ausschnitt
-		sh.code = "shader_type canvas_item;\nuniform vec2 groesse; uniform vec2 mitte; uniform float radius;\n" \
-			+ "void fragment() { COLOR = texture(TEXTURE, UV); " \
+		sh.code = (
+			"shader_type canvas_item;\nuniform vec2 groesse; uniform vec2 mitte; uniform float radius;\n"
+			+ "void fragment() { COLOR = texture(TEXTURE, UV); "
 			+ "if (length(UV * groesse - mitte) > radius) { COLOR.a = 0.0; } }"
+		)
 		mat.shader = sh
-		mat.set_shader_parameter("groesse", Vector2(bg.texture.get_width(), bg.texture.get_height()))
+		mat.set_shader_parameter(
+			"groesse", Vector2(bg.texture.get_width(), bg.texture.get_height())
+		)
 		mat.set_shader_parameter("mitte", Vector2(mitte[0], mitte[1]))
 		mat.set_shader_parameter("radius", float(e.radius))
 		sp.material = mat
@@ -707,14 +790,16 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		# Bildstörung im Ausschnitt: Zeilen springen seitlich, Rauschen darüber (Geisterbilder im Rauschen)
 		var mat := ShaderMaterial.new()
 		var sh := Shader.new()
-		sh.code = "shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float staerke = 0.0;\n" \
-			+ "float z(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n" \
-			+ "void fragment() { vec2 p = UV * tex; float t = floor(TIME * 15.0);\n" \
-			+ "float ruck = (z(vec2(floor(p.y / 2.0), t)) - 0.5) * 8.0 * staerke;\n" \
-			+ "COLOR = texture(TEXTURE, (p + vec2(ruck, 0.0)) / tex);\n" \
-			+ "COLOR.rgb = mix(COLOR.rgb, vec3(z(floor(p) + t)), 0.15 * staerke);\n" \
-			+ "float rand = min(min(p.x - rect.x, rect.x + rect.z - p.x), min(p.y - rect.y, rect.y + rect.w - p.y));\n" \
+		sh.code = (
+			"shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float staerke = 0.0;\n"
+			+ "float z(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n"
+			+ "void fragment() { vec2 p = UV * tex; float t = floor(TIME * 15.0);\n"
+			+ "float ruck = (z(vec2(floor(p.y / 2.0), t)) - 0.5) * 8.0 * staerke;\n"
+			+ "COLOR = texture(TEXTURE, (p + vec2(ruck, 0.0)) / tex);\n"
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(z(floor(p) + t)), 0.15 * staerke);\n"
+			+ "float rand = min(min(p.x - rect.x, rect.x + rect.z - p.x), min(p.y - rect.y, rect.y + rect.w - p.y));\n"
 			+ "COLOR.a *= staerke * clamp(rand / 10.0, 0.0, 1.0); }"
+		)
 		mat.shader = sh
 		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
 		mat.set_shader_parameter("rect", Vector4(r[0], r[1], r[2], r[3]))
@@ -753,12 +838,17 @@ func _ausschnitt_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: flo
 			sp.rotation = sin(_effekt_zeit * float(e.get("frequenz", 18.0))) * w
 			sp.position = ruhe
 		"brummen":
-			sp.position = ruhe + Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)
+			sp.position = (
+				ruhe
+				+ Vector2(randi_range(-1, 1), randi_range(-1, 1) if e.get("senkrecht", true) else 0)
+			)
 		"drehen":
 			sp.rotation += TAU * float(e.get("tempo", 0.5)) * delta
 		"stoerung":
 			var st := 1.0 if CQEffekte.flackern_erlaubt() else 0.4
-			(sp.material as ShaderMaterial).set_shader_parameter("staerke", st * clampf(z.an * 3.0, 0.0, 1.0))
+			(sp.material as ShaderMaterial).set_shader_parameter(
+				"staerke", st * clampf(z.an * 3.0, 0.0, 1.0)
+			)
 
 
 func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
@@ -775,7 +865,7 @@ func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
 		var l := Color(String(bauplan().licht))
 		sp.modulate = Color(l.r, l.g, l.b, sp.modulate.a)
 	sp.flip_h = e.get("spiegeln", false)
-	sp.scale = Vector2.ONE * float(e.get("skala", 1.0))   # Figuren als Kulisse in Raumgröße
+	sp.scale = Vector2.ONE * float(e.get("skala", 1.0))  # Figuren als Kulisse in Raumgröße
 	get_node("Props").add_child(sp)
 	var start: Array = e.get("pos", [0, 0])
 	if e.has("weg"):
@@ -784,7 +874,10 @@ func _bildfolge_anlegen(e: Dictionary) -> Sprite2D:
 		start = [e.kreis[0] + e.kreis[2], e.kreis[1]]
 	_bildfolge_setzen(e, sp, Vector2(start[0], start[1]))
 	# Einmalige Abläufe und Wege zeigen sich erst beim ersten Lauf
-	sp.visible = (e.get("ablauf", "schleife") == "schleife" or e.get("ruhe_sichtbar", false)) and not e.has("weg")
+	sp.visible = (
+		(e.get("ablauf", "schleife") == "schleife" or e.get("ruhe_sichtbar", false))
+		and not e.has("weg")
+	)
 	return sp
 
 
@@ -806,8 +899,10 @@ func _bildfolge_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: floa
 	if e.has("wenn") or e.has("sonst"):
 		# Nur solange eine Bedingung gilt („wenn“) oder nicht gilt („sonst“): Rätsel-ID, Schalter
 		# oder „A+B“ wie bei hintergrund_nach (Radiowecker klingelt erst nach dem Tausch)
-		var gilt := (not e.has("wenn") or _bedingung_erfuellt(String(e.wenn))) \
+		var gilt := (
+			(not e.has("wenn") or _bedingung_erfuellt(String(e.wenn)))
 			and (not e.has("sonst") or not _bedingung_erfuellt(String(e.sonst)))
+		)
 		if not gilt:
 			sp.visible = false
 			return
@@ -855,7 +950,9 @@ func _bildfolge_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: floa
 			punkte.reverse()
 		var laenge := 0.0
 		for i in punkte.size() - 1:
-			laenge += Vector2(punkte[i][0], punkte[i][1]).distance_to(Vector2(punkte[i + 1][0], punkte[i + 1][1]))
+			laenge += Vector2(punkte[i][0], punkte[i][1]).distance_to(
+				Vector2(punkte[i + 1][0], punkte[i + 1][1])
+			)
 		var s: float = z.t * float(e.get("tempo", 20.0))
 		var p := Vector2(punkte[-1][0], punkte[-1][1])
 		var richtung := 1.0
@@ -881,7 +978,7 @@ func _bildfolge_bewegen(e: Dictionary, sp: Sprite2D, eintrag: Array, delta: floa
 		var k: Array = e.kreis
 		var w: float = TAU * z.t / float(k[4])
 		_bildfolge_setzen(e, sp, Vector2(k[0] + cos(w) * float(k[2]), k[1] + sin(w) * float(k[3])))
-		sp.flip_h = sin(w) > 0.0   # Vorderseite in Flugrichtung
+		sp.flip_h = sin(w) > 0.0  # Vorderseite in Flugrichtung
 		sp.frame = int(z.bild) % n
 	elif schleife:
 		sp.frame = int(z.bild) % mini(n, int(e.get("nur", n)))
@@ -990,13 +1087,19 @@ func _bedingte_anpassen() -> void:
 			bg.texture = load(soll)
 	for b in _bedingte_hotspots:
 		if is_instance_valid(b[0]):
-			var sichtbar: bool = (b[1].is_empty() or _bedingung_erfuellt(b[1])) and (b[2].is_empty() or not _bedingung_erfuellt(b[2]))
+			var sichtbar: bool = (
+				(b[1].is_empty() or _bedingung_erfuellt(b[1]))
+				and (b[2].is_empty() or not _bedingung_erfuellt(b[2]))
+			)
 			if b[0].visible != sichtbar:
 				b[0].visible = sichtbar
 	for b in _bedingte_teile:
 		if is_instance_valid(b[0]):
 			# Rätsel-ID oder Schalter wie bei den Klickflächen (Nachttisch bei Tag und Nacht, W3_NACHT)
-			b[0].visible = (b[1].is_empty() or _bedingung_erfuellt(b[1])) and (b[2].is_empty() or not _bedingung_erfuellt(b[2]))
+			b[0].visible = (
+				(b[1].is_empty() or _bedingung_erfuellt(b[1]))
+				and (b[2].is_empty() or not _bedingung_erfuellt(b[2]))
+			)
 
 
 ## Lebendiger Hintergrund (P16): Vögel, Windstöße usw., wenn der Bauplan „ambiente“ hat.
@@ -1036,7 +1139,9 @@ func partner_aufstellen(neben_spieler := false) -> void:
 		return
 	# get_character legt die Figur an, falls sie in diesem Lauf noch in keinem Raum stand
 	# (Spielstand mitten in einer Welt geladen)
-	var partner: PopochiuCharacter = C.get_character("Max" if C.player.script_name == "Pixel" else "Pixel")
+	var partner: PopochiuCharacter = C.get_character(
+		"Max" if C.player.script_name == "Pixel" else "Pixel"
+	)
 	if not is_instance_valid(partner):
 		return
 	# Welt 3: Max in der Simulation, Pixel in der Realität (skripte/welt_3.gd)
@@ -1060,7 +1165,9 @@ func _zustand_anwenden() -> void:
 			h.sichtbar_anpassen()
 	for p in get_props():
 		if p is CQProp:
-			var g: String = p.bauplan().get("gegenstand", "") if p.bauplan().get("gegenstand") else ""
+			var g: String = (
+				p.bauplan().get("gegenstand", "") if p.bauplan().get("gegenstand") else ""
+			)
 			if not g.is_empty():
 				var sn := Bauplan.gegenstand_script_name(g)
 				p.visible = not Zustand.ist_genommen(sn)
@@ -1075,8 +1182,12 @@ func _zustand_anwenden() -> void:
 ## Platz einer Figur laut Raumplan (daten/raeume/*.json, figuren[].pos), sonst Vector2.INF.
 func layout_platz(sn: String) -> Vector2:
 	for f in bauplan().get("figuren", []):
-		if f is Dictionary and str(f.get("script_name", "")) == sn and f.get("pos") is Array \
-				and (f.pos as Array).size() >= 2:
+		if (
+			f is Dictionary
+			and str(f.get("script_name", "")) == sn
+			and f.get("pos") is Array
+			and (f.pos as Array).size() >= 2
+		):
 			return Vector2(float(f.pos[0]), float(f.pos[1]))
 	return Vector2.INF
 
@@ -1085,8 +1196,12 @@ func layout_platz(sn: String) -> Vector2:
 ## auf ihrem Platz steht; sonst Vector2.INF (dann sucht Spiel.hinpunkt einen Platz neben ihr).
 func gespraechsplatz(c: Node2D) -> Vector2:
 	for f in bauplan().get("figuren", []):
-		if f is Dictionary and str(f.get("script_name", "")) == c.script_name and f.get("gehe") is Array \
-				and f.get("pos") is Array:
+		if (
+			f is Dictionary
+			and str(f.get("script_name", "")) == c.script_name
+			and f.get("gehe") is Array
+			and f.get("pos") is Array
+		):
 			if c.position.distance_to(Vector2(float(f.pos[0]), float(f.pos[1]))) > 12.0:
 				return Vector2.INF
 			return Vector2(float(f.gehe[0]), float(f.gehe[1]))
@@ -1104,7 +1219,11 @@ func figuren_einrenken() -> void:
 		if p.x >= 0.0 and p.x <= breite and p.y >= 0.0 and p.y <= 380.0:
 			continue
 		var platz := layout_platz(c.script_name)
-		if platz == Vector2.INF and is_instance_valid(C.player) and c.script_name in ["Max", "Pixel"]:
+		if (
+			platz == Vector2.INF
+			and is_instance_valid(C.player)
+			and c.script_name in ["Max", "Pixel"]
+		):
 			var x := C.player.position.x + (-45.0 if C.player.position.x > breite / 2.0 else 45.0)
 			platz = Vector2(x, C.player.position.y)
 		if platz != Vector2.INF:
@@ -1122,7 +1241,7 @@ func ruhe_anwenden() -> void:
 		if not c is CQFigur or not c.has_method("objekt_id"):
 			continue
 		var soll := CQGestenEinsatz.ruhe_fuer(c.objekt_id(), raum_id())
-		if soll.is_empty() or not c.hat_animation(soll) or c == C.player:   # die gesteuerte Figur ruht nicht
+		if soll.is_empty() or not c.hat_animation(soll) or c == C.player:  # die gesteuerte Figur ruht nicht
 			soll = ""
 		var vorher: String = c.get_meta("ruhe_geste", "")
 		if soll == vorher:
@@ -1157,10 +1276,24 @@ func _warte_gesten(delta: float) -> void:
 		if c is CQFigur and c.geste_laeuft:
 			laeuft = true
 	_seit_satz = 0.0 if redet else _seit_satz + delta
-	if redet or laeuft or not E.in_room or E.playing_queue or Spiel.in_szene > 0 			or is_instance_valid(D.current_dialog) or E.cutscene_skipped 			or _seit_satz < CQGestenEinsatz.NACH_SATZ:
+	if (
+		redet
+		or laeuft
+		or not E.in_room
+		or E.playing_queue
+		or Spiel.in_szene > 0
+		or is_instance_valid(D.current_dialog)
+		or E.cutscene_skipped
+		or _seit_satz < CQGestenEinsatz.NACH_SATZ
+	):
 		return
 	for c in get_characters():
-		if not c is CQFigur or not c.visible or not c.is_inside_tree() or not c.has_method("objekt_id"):
+		if (
+			not c is CQFigur
+			or not c.visible
+			or not c.is_inside_tree()
+			or not c.has_method("objekt_id")
+		):
 			continue
 		var e := CQGestenEinsatz.warten_fuer(c.objekt_id(), raum_id())
 		if e.is_empty():
@@ -1176,7 +1309,7 @@ func _warte_gesten(delta: float) -> void:
 		if c.is_moving or c.is_talking:
 			continue
 		if c == C.player and Spiel.ruhe_zeit() < float(e.get("spieler_ruhe", 0.0)):
-			continue   # die Spielfigur wartet, bis der Spieler eine Weile nichts tut
+			continue  # die Spielfigur wartet, bis der Spieler eine Weile nichts tut
 		if c.has_method("warte_geste_erlaubt") and not c.warte_geste_erlaubt():
 			continue
 		_warte_rest[c.script_name] = randf_range(abstand[0], abstand[1])

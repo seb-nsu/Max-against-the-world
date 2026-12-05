@@ -96,4 +96,6 @@ func _on_right_click() -> void:
 		await ansehen()
 		return
 	Hinweise.objekt_beruehrt(objekt_id())
-	await Spiel.sagen(Spiel.kuerzel_von(C.player), tr("UI_AUSGANG_ANSEHEN").format({ziel = tr(raum_key)}), true)
+	await Spiel.sagen(
+		Spiel.kuerzel_von(C.player), tr("UI_AUSGANG_ANSEHEN").format({ziel = tr(raum_key)}), true
+	)

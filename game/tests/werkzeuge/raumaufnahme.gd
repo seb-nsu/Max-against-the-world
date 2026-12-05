@@ -23,7 +23,8 @@ var nur: Array = []
 ## Zustands-Varianten je Abschnitt: Raum -> Schalter-Kombinationen (mit + verbunden, R… = Rätsel
 ## gelöst). Neue Welten hier ergänzen.
 const VARIANTEN := {
-	"welt-3": {
+	"welt-3":
+	{
 		"apothekengasse": ["R3a"],
 		"widerstandsbasis": ["W3_SCHNEE", "R13", "R13+W3_SCHNEE"],
 		"kuehlung": ["W3_EIMER_GEKIPPT"],
@@ -35,7 +36,8 @@ const VARIANTEN := {
 		"testkammer_3": ["R9d"],
 		"kern": ["W3_ZELLE_KALT", "R11"],
 	},
-	"welt-4": {
+	"welt-4":
+	{
 		"testbild": ["R1"],
 		"sitcom_kueche": ["R3", "R6", "R3+R6"],
 		"savanne": ["R4b+R4"],
@@ -85,7 +87,7 @@ func _lauf() -> void:
 		S.welt_beginnen(welt)
 		await _warte_bis(func(): return _raum_id() != "" and _raum_id() != "wohnzimmer", 15.0)
 		await _warte_bis(func(): return root.get_node("Spiel").in_szene == 0, 30.0)
-		S.in_szene = 0   # die abgebrochene Prolog-Szene lässt den Zähler sonst oben (AP-05, 21.11.)
+		S.in_szene = 0  # die abgebrochene Prolog-Szene lässt den Zähler sonst oben (AP-05, 21.11.)
 	if modus == "ende":
 		for r in _raetsel(welt):
 			Z.loese(r)
@@ -108,7 +110,10 @@ func _lauf() -> void:
 					if not s.begins_with("R"):
 						Z.setze(s, false)
 			continue
-		if modus == "code" and not ResourceLoader.exists("res://grafik/oberflaeche/code_sicht/%s.png" % rid):
+		if (
+			modus == "code"
+			and not ResourceLoader.exists("res://grafik/oberflaeche/code_sicht/%s.png" % rid)
+		):
 			continue
 		await _geh(rid)
 		await _aufnahme(welt, rid)
@@ -163,16 +168,35 @@ func _aufnahme(welt: String, rid: String) -> void:
 		haupt.visible = true
 		haupt.modulate.a = 1.0
 	mx.modulate.a = 1.0
-	var info := {"welt": welt, "raum": rid, "modus": modus, "breite": breite, "hotspots": [], "props": [],
-		"figuren": [], "laufbereiche": [], "marker": {}, "bauplan_laufbereich": []}
+	var info := {
+		"welt": welt,
+		"raum": rid,
+		"modus": modus,
+		"breite": breite,
+		"hotspots": [],
+		"props": [],
+		"figuren": [],
+		"laufbereiche": [],
+		"marker": {},
+		"bauplan_laufbereich": []
+	}
 	if raum.has_method("bauplan"):
 		info.bauplan_laufbereich = raum.bauplan().get("laufbereich", [])
 		info.tiefe = raum.bauplan().get("tiefe", null)
 		info.skala = raum.bauplan().get("skala", null)
 	for h in raum.get_hotspots():
-		info.hotspots.append({"name": h.name, "text": str(h.get("description")), "sichtbar": h.visible,
-			"klickbar": h.get("clickable"), "baseline": h.baseline, "pos": [h.global_position.x, h.global_position.y],
-			"walk_to": [h.walk_to_point.x, h.walk_to_point.y], "poly": _poly(h)})
+		info.hotspots.append(
+			{
+				"name": h.name,
+				"text": str(h.get("description")),
+				"sichtbar": h.visible,
+				"klickbar": h.get("clickable"),
+				"baseline": h.baseline,
+				"pos": [h.global_position.x, h.global_position.y],
+				"walk_to": [h.walk_to_point.x, h.walk_to_point.y],
+				"poly": _poly(h)
+			}
+		)
 	for p in raum.get_props():
 		var spr = p.get_node_or_null("Sprite2D")
 		var rect := []
@@ -181,10 +205,20 @@ func _aufnahme(welt: String, rid: String) -> void:
 			var a: Vector2 = spr.global_transform * r.position
 			var b: Vector2 = spr.global_transform * r.end
 			rect = [roundi(a.x), roundi(a.y), roundi(b.x), roundi(b.y)]
-		info.props.append({"name": p.name, "text": str(p.get("description")), "sichtbar": p.visible,
-			"klickbar": p.get("clickable"), "baseline": p.baseline, "z": p.z_index,
-			"pos": [p.global_position.x, p.global_position.y], "rect": rect, "poly": _poly(p),
-			"walk_to": [p.walk_to_point.x, p.walk_to_point.y]})
+		info.props.append(
+			{
+				"name": p.name,
+				"text": str(p.get("description")),
+				"sichtbar": p.visible,
+				"klickbar": p.get("clickable"),
+				"baseline": p.baseline,
+				"z": p.z_index,
+				"pos": [p.global_position.x, p.global_position.y],
+				"rect": rect,
+				"poly": _poly(p),
+				"walk_to": [p.walk_to_point.x, p.walk_to_point.y]
+			}
+		)
 	for c in raum.get_characters():
 		var ap = c.get_node_or_null("AnimationPlayer")
 		var anims := []
@@ -197,10 +231,22 @@ func _aufnahme(welt: String, rid: String) -> void:
 			var a: Vector2 = spr.global_transform * r.position
 			var b: Vector2 = spr.global_transform * r.end
 			rect = [roundi(a.x), roundi(a.y), roundi(b.x), roundi(b.y)]
-		info.figuren.append({"name": c.script_name, "sichtbar": c.visible, "pos": [c.global_position.x, c.global_position.y],
-			"skala": [c.scale.x, c.scale.y], "baseline": c.baseline, "z": c.z_index, "rect": rect, "poly": _poly(c),
-			"anim_aktuell": ap.current_animation if ap else "", "anims": anims,
-			"walk_speed": c.get("walk_speed"), "variante": c.get("grafik_variante")})
+		info.figuren.append(
+			{
+				"name": c.script_name,
+				"sichtbar": c.visible,
+				"pos": [c.global_position.x, c.global_position.y],
+				"skala": [c.scale.x, c.scale.y],
+				"baseline": c.baseline,
+				"z": c.z_index,
+				"rect": rect,
+				"poly": _poly(c),
+				"anim_aktuell": ap.current_animation if ap else "",
+				"anims": anims,
+				"walk_speed": c.get("walk_speed"),
+				"variante": c.get("grafik_variante")
+			}
+		)
 	for w in raum.get_walkable_areas():
 		var polys := []
 		for pg in w.interaction_polygon:
@@ -220,7 +266,9 @@ func _aufnahme(welt: String, rid: String) -> void:
 	img.resize(640, 360, Image.INTERPOLATE_NEAREST)
 	img.save_png(aus + "%s_%s_mitmax.png" % [rid, modus])
 	var cam = raum.get_viewport().get_camera_2d()
-	info.kamera_max = [cam.get_screen_center_position().x, cam.get_screen_center_position().y] if cam else []
+	info.kamera_max = (
+		[cam.get_screen_center_position().x, cam.get_screen_center_position().y] if cam else []
+	)
 	# Panorama ohne Max. Die Kamera folgt der gepufferten Position der Figur
 	# (PopochiuCharacter.get_buffered_position()), nicht position: Max zu versetzen schob sie nicht
 	# weiter, alle Teile zeigten den linken Ausschnitt (5.12.). Darum die Kamera für die Aufnahme
@@ -268,9 +316,18 @@ func _geh(rid: String) -> void:
 
 
 func _warte_raum(rid: String) -> void:
-	await _warte_bis(func():
-		var r = root.get_node("R").current
-		return r != null and r.has_method("raum_id") and r.raum_id() == rid and root.get_node("E").in_room and r.is_current, 15.0)
+	await _warte_bis(
+		func():
+			var r = root.get_node("R").current
+			return (
+				r != null
+				and r.has_method("raum_id")
+				and r.raum_id() == rid
+				and root.get_node("E").in_room
+				and r.is_current
+			),
+		15.0
+	)
 	await _warte_bis(func(): return root.get_node("Spiel").in_szene == 0, 30.0)
 	for i in 10:
 		await process_frame

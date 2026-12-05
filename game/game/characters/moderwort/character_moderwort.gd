@@ -3,7 +3,7 @@ extends CQFigur
 # Figur „Moderwort“ (moderwort). Angelegt vom Godot-Bau; ab hier handgeschrieben.
 # Ansehen kommt aus dem Bauplan; Reden, Benutzen und Gegenstände hier überschreiben.
 
-const Data := preload('character_moderwort_state.gd')
+const Data := preload("character_moderwort_state.gd")
 var state: Data = load("res://game/characters/moderwort/character_moderwort.tres")
 
 

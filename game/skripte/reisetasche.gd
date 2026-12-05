@@ -24,40 +24,73 @@ const TASCHE_SELBST := "Reisetasche"
 const FUNDKISTE_START := ["Dosenoeffner"]
 ## Pixels Kommentare je Zwischenspiel (skript/zwischenspiele-und-finale.md)
 const KOMMENTARE := {
-	1: {
-		Kochloeffel = "ZS1_DACH_PIX_0520", Thunfischdose = "ZS1_DACH_PIX_0530",
-		Notizbuch = "ZS1_DACH_PIX_0535", Socke = "ZS1_DACH_PIX_0540",
-		ZiegenfellVorleger = "ZS1_DACH_PIX_0550", Zeugnis = "ZS1_DACH_PIX_0560",
-		Eimer = "ZS1_DACH_PIX_0570", Dosenoeffner = "ZS1_DACH_PIX_0580",
-		Leuchttrank = "ZS1_DACH_PIX_0590", Ketchup = "ZS1_DACH_PIX_0600",
+	1:
+	{
+		Kochloeffel = "ZS1_DACH_PIX_0520",
+		Thunfischdose = "ZS1_DACH_PIX_0530",
+		Notizbuch = "ZS1_DACH_PIX_0535",
+		Socke = "ZS1_DACH_PIX_0540",
+		ZiegenfellVorleger = "ZS1_DACH_PIX_0550",
+		Zeugnis = "ZS1_DACH_PIX_0560",
+		Eimer = "ZS1_DACH_PIX_0570",
+		Dosenoeffner = "ZS1_DACH_PIX_0580",
+		Leuchttrank = "ZS1_DACH_PIX_0590",
+		Ketchup = "ZS1_DACH_PIX_0600",
 	},
-	2: {
-		Olivenoel = "ZS2_DACH_PIX_0520", Sandale = "ZS2_DACH_PIX_0530",
-		Olivenkranz = "ZS2_DACH_PIX_0540", Schriftrolle = "ZS2_DACH_PIX_0550",
-		Handy = "ZS2_DACH_PIX_0560", Kaugummi = "ZS2_DACH_PIX_0570",
-		Kugelschreiber = "ZS2_DACH_PIX_0580", Diskus = "ZS2_DACH_PIX_0590",
-		Wurfscheibe = "ZS2_DACH_PIX_0590", Pharaonenteller = "ZS2_DACH_PIX_0590",
-		Schallplatte = "ZS2_DACH_PIX_0590", Eimer = "ZS2_DACH_PIX_0592",
-		Leuchttrank = "ZS2_DACH_PIX_0594", Ketchup = "ZS2_DACH_PIX_0596",
+	2:
+	{
+		Olivenoel = "ZS2_DACH_PIX_0520",
+		Sandale = "ZS2_DACH_PIX_0530",
+		Olivenkranz = "ZS2_DACH_PIX_0540",
+		Schriftrolle = "ZS2_DACH_PIX_0550",
+		Handy = "ZS2_DACH_PIX_0560",
+		Kaugummi = "ZS2_DACH_PIX_0570",
+		Kugelschreiber = "ZS2_DACH_PIX_0580",
+		Diskus = "ZS2_DACH_PIX_0590",
+		Wurfscheibe = "ZS2_DACH_PIX_0590",
+		Pharaonenteller = "ZS2_DACH_PIX_0590",
+		Schallplatte = "ZS2_DACH_PIX_0590",
+		Eimer = "ZS2_DACH_PIX_0592",
+		Leuchttrank = "ZS2_DACH_PIX_0594",
+		Ketchup = "ZS2_DACH_PIX_0596",
 	},
-	3: {
-		Sonnenbrille = "ZS3_DACH_PIX_0520", OmasKekse = "ZS3_DACH_PIX_0530",
-		Portalgeraet = "ZS3_DACH_PIX_0540", Kaffeetasse = "ZS3_DACH_PIX_0560",
-		SchmidtsAkte = "ZS3_DACH_PIX_0570", MorseTabelle = "ZS3_DACH_PIX_0580",
-		Olivenoel = "ZS3_DACH_PIX_0590", Eimer = "ZS3_DACH_PIX_0591",
-		Leuchttrank = "ZS3_DACH_PIX_0592", Ketchup = "ZS3_DACH_PIX_0593",
-		Schriftrolle = "ZS3_DACH_PIX_0594", Handy = "ZS3_DACH_PIX_0595",
-		Kaugummi = "ZS3_DACH_PIX_0596", Kugelschreiber = "ZS3_DACH_PIX_0597",
-		Diskus = "ZS3_DACH_PIX_0598", Wurfscheibe = "ZS3_DACH_PIX_0598",
-		Pharaonenteller = "ZS3_DACH_PIX_0598", Schallplatte = "ZS3_DACH_PIX_0598",
+	3:
+	{
+		Sonnenbrille = "ZS3_DACH_PIX_0520",
+		OmasKekse = "ZS3_DACH_PIX_0530",
+		Portalgeraet = "ZS3_DACH_PIX_0540",
+		Kaffeetasse = "ZS3_DACH_PIX_0560",
+		SchmidtsAkte = "ZS3_DACH_PIX_0570",
+		MorseTabelle = "ZS3_DACH_PIX_0580",
+		Olivenoel = "ZS3_DACH_PIX_0590",
+		Eimer = "ZS3_DACH_PIX_0591",
+		Leuchttrank = "ZS3_DACH_PIX_0592",
+		Ketchup = "ZS3_DACH_PIX_0593",
+		Schriftrolle = "ZS3_DACH_PIX_0594",
+		Handy = "ZS3_DACH_PIX_0595",
+		Kaugummi = "ZS3_DACH_PIX_0596",
+		Kugelschreiber = "ZS3_DACH_PIX_0597",
+		Diskus = "ZS3_DACH_PIX_0598",
+		Wurfscheibe = "ZS3_DACH_PIX_0598",
+		Pharaonenteller = "ZS3_DACH_PIX_0598",
+		Schallplatte = "ZS3_DACH_PIX_0598",
 	},
 }
 ## Ältere Dinge aus der Fundkiste und das Pflichtfach: Pixels Kommentar aus einem früheren
 ## Zwischenspiel gilt weiter, wenn er nichts über das nächste Reiseziel sagt. Die übrigen
 ## älteren Dinge (Eimer, Leuchttrank, Ketchup; in Zwischenspiel 3 auch Schriftrolle, Handy,
 ## Kaugummi, Kugelschreiber, Diskus) haben je Zwischenspiel eine eigene Zeile in KOMMENTARE.
-const KOMMENTAR_BLEIBT := ["Kochloeffel", "Thunfischdose", "Notizbuch", "Socke",
-	"ZiegenfellVorleger", "Zeugnis", "Dosenoeffner", "Sandale", "Olivenkranz"]
+const KOMMENTAR_BLEIBT := [
+	"Kochloeffel",
+	"Thunfischdose",
+	"Notizbuch",
+	"Socke",
+	"ZiegenfellVorleger",
+	"Zeugnis",
+	"Dosenoeffner",
+	"Sandale",
+	"Olivenkranz"
+]
 const ZU_VIEL := {1: "ZS1_DACH_MAX_0610", 2: "ZS2_DACH_MAX_0600", 3: "ZS3_DACH_MAX_0600"}
 const BESTAETIGT := {1: "ZS1_DACH_PIX_0620", 2: "ZS2_DACH_PIX_0610", 3: "ZS3_DACH_PIX_0610"}
 
@@ -75,7 +108,12 @@ func _init(zwischenspiel: int) -> void:
 		if sn != TASCHE_SELBST:
 			auslage.append(sn)
 	for sn in C.Max.inventory.keys():
-		if sn in PFLICHT or sn in auslage or sn == TASCHE_SELBST or not Bauplan.gegenstand(sn).get("reist_mit", false):
+		if (
+			sn in PFLICHT
+			or sn in auslage
+			or sn == TASCHE_SELBST
+			or not Bauplan.gegenstand(sn).get("reist_mit", false)
+		):
 			continue
 		auslage.append(sn)
 

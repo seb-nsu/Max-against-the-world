@@ -4,7 +4,7 @@ extends "res://addons/popochiu/engine/objects/gui/templates/simple_click/simple_
 
 #region Virtual ####################################################################################
 # Called when the GUI is blocked and should not handle input events.
-func _on_blocked(props := { blocking = true }) -> void:
+func _on_blocked(props := {blocking = true}) -> void:
 	super(props)
 
 

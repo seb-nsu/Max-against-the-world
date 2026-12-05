@@ -13,14 +13,16 @@ extends PopochiuPopup
 #region Godot ######################################################################################
 func _ready() -> void:
 	super()
-	
-	if Engine.is_editor_hint(): return
-	
+
+	if Engine.is_editor_hint():
+		return
+
 	for c in lines_list.get_children():
 		(c as Control).queue_free()
 
 
 #endregion
+
 
 #region Virtual ####################################################################################
 func _open() -> void:
@@ -30,29 +32,31 @@ func _open() -> void:
 	else:
 		empty.hide()
 		lines_scroll.show()
-	
+
 	for data in PopochiuUtils.e.history:
 		var lbl: RichTextLabel
-		
+
 		if data.has("character"):
 			lbl = dialog_line.instantiate()
-			lbl.text = "[color=%s]%s:[/color] %s" % [
-				(data.character as PopochiuCharacter).text_color.to_html(false),
-				(data.character as PopochiuCharacter).description,
-				data.text
-			]
+			lbl.text = (
+				"[color=%s]%s:[/color] %s"
+				% [
+					(data.character as PopochiuCharacter).text_color.to_html(false),
+					(data.character as PopochiuCharacter).description,
+					data.text
+				]
+			)
 		else:
 			lbl = interaction_line.instantiate()
-			lbl.text = "[color=edf171]%s[/color] [color=a9ff9f]%s[/color]" % [
-				data.action, data.target
-			]
-	
+			lbl.text = (
+				"[color=edf171]%s[/color] [color=a9ff9f]%s[/color]" % [data.action, data.target]
+			)
+
 		lines_list.add_child(lbl)
 
 
 func _close() -> void:
 	for c in lines_list.get_children():
 		(c as Control).queue_free()
-
 
 #endregion

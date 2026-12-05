@@ -7,8 +7,11 @@ extends SceneTree
 ## Ausgabe: AUSGABE/<kürzel>_<geste>_000.png …
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
-const LISTE := {"kapitolis": ["kerzengerade", "heldenpose"], "savanne": ["drehbuch_stibitzen"],
-		"zappmanns_studio": ["hoodie_ziehen"]}
+const LISTE := {
+	"kapitolis": ["kerzengerade", "heldenpose"],
+	"savanne": ["drehbuch_stibitzen"],
+	"zappmanns_studio": ["hoodie_ziehen"]
+}
 var aus := ""
 var laeuft := false
 
@@ -33,7 +36,7 @@ func _lauf() -> void:
 	for raum in LISTE:
 		S.testmodus = true
 		await _gehe(raum)
-		S.testmodus = false   # sonst überspringt geste() die Animation
+		S.testmodus = false  # sonst überspringt geste() die Animation
 		for geste in LISTE[raum]:
 			var g := ["PIX", geste]
 			var f = S.figur("PIX")

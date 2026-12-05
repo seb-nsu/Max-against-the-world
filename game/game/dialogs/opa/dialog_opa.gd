@@ -4,7 +4,6 @@ extends CQDialog
 # Optionen und Antworten kommen aus dem Bauplan (Abschnitt „Gespräche“ im Skript).
 # Sonderfälle (Hinweisstufen, Bedingungen ohne Rätsel) hier überschreiben.
 
-
 ## 1322: Opa gibt die P1-Hinweise; die Stufe steigt wie bei der Pfote, sonst wiederholt er.
 ## Hat Pixel die Dose abgelehnt, gibt dieselbe Option die Hinweise zum Napf (1520–1528).
 const NAPF_HINWEISE := ["P0_DACH_OPA_1520", "P0_DACH_OPA_1524", "P0_DACH_OPA_1528"]
@@ -32,19 +31,39 @@ func antworten(id: String) -> Array:
 ## Abschnitt 1). Die Prolog-Optionen gelten dort nicht; die Abschiedszeilen bleiben die des
 ## Prologs. Optionen der Zwischenspiele tragen das Präfix „zs1_“.
 const ZS1_OPTIONEN := [
-	["zs1_0380", "ZS1_DACH_MAX_0380", [["OPA", "ZS1_DACH_OPA_0390"], ["MAX", "ZS1_DACH_MAX_0400"], ["PIX", "ZS1_DACH_PIX_0410"]]],
-	["zs1_0430", "ZS1_DACH_MAX_0430", [["OPA", "ZS1_DACH_OPA_0432"], ["MAX", "ZS1_DACH_MAX_0434"], ["PIX", "ZS1_DACH_PIX_0436"]]],
-	["zs1_0440", "ZS1_DACH_MAX_0440", [["OPA", "ZS1_DACH_OPA_0442"], ["MAX", "ZS1_DACH_MAX_0444"], ["OPA", "ZS1_DACH_OPA_0446"]]],
+	[
+		"zs1_0380",
+		"ZS1_DACH_MAX_0380",
+		[["OPA", "ZS1_DACH_OPA_0390"], ["MAX", "ZS1_DACH_MAX_0400"], ["PIX", "ZS1_DACH_PIX_0410"]]
+	],
+	[
+		"zs1_0430",
+		"ZS1_DACH_MAX_0430",
+		[["OPA", "ZS1_DACH_OPA_0432"], ["MAX", "ZS1_DACH_MAX_0434"], ["PIX", "ZS1_DACH_PIX_0436"]]
+	],
+	[
+		"zs1_0440",
+		"ZS1_DACH_MAX_0440",
+		[["OPA", "ZS1_DACH_OPA_0442"], ["MAX", "ZS1_DACH_MAX_0444"], ["OPA", "ZS1_DACH_OPA_0446"]]
+	],
 	["zs1_0450", "ZS1_DACH_MAX_0450", [["OPA", "ZS1_DACH_OPA_0452"], ["PIX", "ZS1_DACH_PIX_0454"]]],
 	["zs1_0460", "ZS1_DACH_MAX_0460", [["OPA", "ZS1_DACH_OPA_0462"]], true],
 ]
 ## Zwischenspiele 2 und 3: je eine Frage; „Ich geh packen“ (beendet) wie in Zwischenspiel 1
 const ZS2_OPTIONEN := [
-	["zs2_0410", "ZS2_DACH_MAX_0410", [["OPA", "ZS2_DACH_OPA_0420"], ["MAX", "ZS2_DACH_MAX_0430"], ["OPA", "ZS2_DACH_OPA_0440"]]],
+	[
+		"zs2_0410",
+		"ZS2_DACH_MAX_0410",
+		[["OPA", "ZS2_DACH_OPA_0420"], ["MAX", "ZS2_DACH_MAX_0430"], ["OPA", "ZS2_DACH_OPA_0440"]]
+	],
 	["zs2_0460", "ZS1_DACH_MAX_0460", [["OPA", "ZS1_DACH_OPA_0462"]], true],
 ]
 const ZS3_OPTIONEN := [
-	["zs3_0450", "ZS3_DACH_MAX_0450", [["OPA", "ZS3_DACH_OPA_0460"], ["MAX", "ZS3_DACH_MAX_0470"], ["PIX", "ZS3_DACH_PIX_0480"]]],
+	[
+		"zs3_0450",
+		"ZS3_DACH_MAX_0450",
+		[["OPA", "ZS3_DACH_OPA_0460"], ["MAX", "ZS3_DACH_MAX_0470"], ["PIX", "ZS3_DACH_PIX_0480"]]
+	],
 	["zs3_0460", "ZS1_DACH_MAX_0460", [["OPA", "ZS1_DACH_OPA_0462"]], true],
 ]
 ## Nach dem Ansehen des Kalenders erklärt Opa den Kreis, bevor das Menü kommt (Reden: Opa nach
@@ -69,10 +88,16 @@ func bauplan() -> Dictionary:
 		return plan
 	plan = plan.duplicate()
 	plan.erase("einstieg")
-	plan.optionen = _zs_optionen().map(func(o): return {
-		id = o[0], frage = o[1], bleibt = false, beendet = o.size() > 3 and o[3],
-		antworten = o[2].map(func(a): return {sprecher = a[0], zeile = a[1]}),
-	})
+	plan.optionen = _zs_optionen().map(
+		func(o):
+			return {
+				id = o[0],
+				frage = o[1],
+				bleibt = false,
+				beendet = o.size() > 3 and o[3],
+				antworten = o[2].map(func(a): return {sprecher = a[0], zeile = a[1]}),
+			}
+	)
 	return plan
 
 

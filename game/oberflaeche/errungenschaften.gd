@@ -18,8 +18,14 @@ func _ready() -> void:
 	var titel := S.label(tr("UI_MENUE_ERRUNGENSCHAFTEN"), 12)
 	titel.position = Vector2(16, 5)
 	p.add_child(titel)
-	var zahl := S.label(tr("UI_ERRUNGENSCHAFTEN_ZAHL") % [Errungenschaften.anzahl_frei(),
-		Errungenschaften.ids().size()], 9, S.GRAU)
+	var zahl := S.label(
+		(
+			tr("UI_ERRUNGENSCHAFTEN_ZAHL")
+			% [Errungenschaften.anzahl_frei(), Errungenschaften.ids().size()]
+		),
+		9,
+		S.GRAU
+	)
 	zahl.position = Vector2(400, 11)
 	zahl.size = Vector2(160, 19)
 	zahl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -55,7 +61,9 @@ func _zeile(id: String) -> Button:
 	b.focus_mode = Control.FOCUS_ALL
 	b.custom_minimum_size = Vector2(539, Einstellungen.schrift(30))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_stylebox_override("normal", S.flaeche(S.FELD if frei else S.DUNKEL, S.AKTIV if frei else S.RAND, 1))
+	b.add_theme_stylebox_override(
+		"normal", S.flaeche(S.FELD if frei else S.DUNKEL, S.AKTIV if frei else S.RAND, 1)
+	)
 	b.add_theme_stylebox_override("hover", S.flaeche(S.AKTIV, S.GELB, 1))
 	b.add_theme_stylebox_override("focus", S.flaeche(S.AKTIV, S.GELB, 1))
 	b.add_theme_stylebox_override("pressed", S.flaeche(S.AKTIV, S.GELB, 1))

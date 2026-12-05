@@ -23,35 +23,35 @@ const SYMBOLE := {rot = "●", gruen = "▲", gelb = "■", blau = "◆"}
 ## Wackeln, das an einer Skriptzeile hängt: Zeilen-ID → [Stärke, Dauer in Sekunden]. Es beginnt
 ## mit der Zeile. tools/audio_liste.py prüft die IDs gegen das Skript.
 const WACKELN := {
-	"W4_KAPI_NAR_0050": [2.0, 0.4],   # der Amboss trifft Pixel
-	"W4_WERB_NAR_0230": [2.0, 0.4],   # der Amboss schlägt neben Werbepause ein
-	"W4_FABR_NAR_0190": [1.5, 0.3],   # Max kracht auf den Deckel
-	"W4_ARCH_MAX_0060": [1.0, 0.6],   # die Wände der Müllpresse rücken vor
-	"FI_DACH_NAR_0190": [1.0, 0.8],   # die Maschine brummt an
-	"FI_RAET_NAR_0290": [1.5, 0.8],   # die Maschine wird viel lauter
-	"FI_RAET_NAR_0350": [1.5, 0.4],   # die Ofentür fliegt auf
+	"W4_KAPI_NAR_0050": [2.0, 0.4],  # der Amboss trifft Pixel
+	"W4_WERB_NAR_0230": [2.0, 0.4],  # der Amboss schlägt neben Werbepause ein
+	"W4_FABR_NAR_0190": [1.5, 0.3],  # Max kracht auf den Deckel
+	"W4_ARCH_MAX_0060": [1.0, 0.6],  # die Wände der Müllpresse rücken vor
+	"FI_DACH_NAR_0190": [1.0, 0.8],  # die Maschine brummt an
+	"FI_RAET_NAR_0290": [1.5, 0.8],  # die Maschine wird viel lauter
+	"FI_RAET_NAR_0350": [1.5, 0.4],  # die Ofentür fliegt auf
 }
 
 ## Einmal-Effekte, die an einer Skriptzeile hängen (Spiel.sagen): Zeilen-ID → [Streifen unter
 ## grafik/ambiente, Bilder, Ort, Bilder je Sekunde]. Ort ist die Mitte im Raum (Vector2) oder
 ## [Kürzel, dx, dy] vom Fußpunkt dieser Figur aus. Bögen: tools/ambiente.yaml (W4-B…).
 const BILDER := {
-	"W3_KAM3_MUT_0130": ["w3_lautsprecher_schmollt", 4, Vector2(344, 166), 2.0],   # W3-B36 Lautsprecher schmollt
-	"W3_KERN_NAR_0210": ["w3_dampfseufzer", 4, ["MUT", 48, -137], 4.0],   # W3-B47 Dampfseufzer beim Herunterfahren
-	"W1_BRUE_WAL_0960": ["w1_fussbad", 4, ["WAL", -26, -40], 2.5],   # W1-B91 Blasen im Fußbad
-	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],   # W4-B19: Lachkonserve über dem Prop
-	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],     # W4-B20: die Keksdose zerspringt
-	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],       # W4-B28: die Ketten fallen
-	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],       # W4-B29: Amboss auf Pixel
-	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],      # W4-B29: neben Werbepause
-	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],    # W4-B15: Sternchen nach dem Amboss
-	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],    # W4-B15: wackelt, Sternchen
-	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],    # W4-B35: grüne Schwaden
-	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],      # W4-B32: SPLASH im Bottich
-	"W4_FABR_MAX_0280": ["w4_kaese_platsch", 6, Vector2(268, 125), 10.0],   # W4-B33: Käse-Platsch, Max steigt heraus
-	"W4_STUD_NAR_0280": ["w4_stumm", 4, Vector2(320, 80), 5.0],        # W4-B44: Stille
-	"W4_STUD_NAR_0330": ["w4_quote", 6, Vector2(532, 238), 2.5],       # W4-B39: die Quote fällt
-	"W4_STUD_NAR_0360": ["w4_wrrumm", 4, Vector2(320, 140), 6.0],      # W4-B48: WRRUMM
+	"W3_KAM3_MUT_0130": ["w3_lautsprecher_schmollt", 4, Vector2(344, 166), 2.0],  # W3-B36 Lautsprecher schmollt
+	"W3_KERN_NAR_0210": ["w3_dampfseufzer", 4, ["MUT", 48, -137], 4.0],  # W3-B47 Dampfseufzer beim Herunterfahren
+	"W1_BRUE_WAL_0960": ["w1_fussbad", 4, ["WAL", -26, -40], 2.5],  # W1-B91 Blasen im Fußbad
+	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],  # W4-B19: Lachkonserve über dem Prop
+	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],  # W4-B20: die Keksdose zerspringt
+	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],  # W4-B28: die Ketten fallen
+	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],  # W4-B29: Amboss auf Pixel
+	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],  # W4-B29: neben Werbepause
+	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: Sternchen nach dem Amboss
+	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: wackelt, Sternchen
+	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],  # W4-B35: grüne Schwaden
+	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],  # W4-B32: SPLASH im Bottich
+	"W4_FABR_MAX_0280": ["w4_kaese_platsch", 6, Vector2(268, 125), 10.0],  # W4-B33: Käse-Platsch, Max steigt heraus
+	"W4_STUD_NAR_0280": ["w4_stumm", 4, Vector2(320, 80), 5.0],  # W4-B44: Stille
+	"W4_STUD_NAR_0330": ["w4_quote", 6, Vector2(532, 238), 2.5],  # W4-B39: die Quote fällt
+	"W4_STUD_NAR_0360": ["w4_wrrumm", 4, Vector2(320, 140), 6.0],  # W4-B48: WRRUMM
 }
 
 ## Schriften des Spiels und die Zeichen, die ihnen fehlen (tools/symbolschrift.py baut die Datei)
@@ -105,14 +105,22 @@ static func zeilen_wackeln(zeile: String) -> bool:
 ## Eine Überlagerung (CanvasLayer) wackeln lassen: Die Kamera des Raums erreicht sie nicht.
 ## Liefert false, wenn die Option das Wackeln abgeschaltet hat.
 static func wackeln_ebene(ebene: CanvasLayer, staerke := 3.0, dauer := 0.4) -> bool:
-	if Einstellungen.wert("wackeln_aus") or not is_instance_valid(ebene) or not ebene.is_inside_tree():
+	if (
+		Einstellungen.wert("wackeln_aus")
+		or not is_instance_valid(ebene)
+		or not ebene.is_inside_tree()
+	):
 		return false
 	var t := ebene.create_tween()
 	var schritte := maxi(2, int(dauer / 0.04))
 	for i in schritte:
 		var rest := 1.0 - float(i) / schritte
-		t.tween_property(ebene, "offset",
-			Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * staerke * rest, 0.04)
+		t.tween_property(
+			ebene,
+			"offset",
+			Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * staerke * rest,
+			0.04
+		)
 	t.tween_property(ebene, "offset", Vector2.ZERO, 0.04)
 	return true
 
@@ -209,7 +217,9 @@ static func rauchwolke(raum: Node, ort: Vector2, groesse := 34.0) -> void:
 			punkte.append(Vector2(cos(w), sin(w) * 0.85) * groesse * 0.5)
 		kreis.polygon = punkte
 		kreis.color = Color("c0cbdc") if i % 2 == 0 else Color("8b9bb4")
-		kreis.position = Vector2(cos(i * 1.3) * groesse * 0.45, -groesse * 0.4 + sin(i * 1.7) * groesse * 0.35)
+		kreis.position = Vector2(
+			cos(i * 1.3) * groesse * 0.45, -groesse * 0.4 + sin(i * 1.7) * groesse * 0.35
+		)
 		kreis.scale = Vector2(0.3, 0.3)
 		wolke.add_child(kreis)
 		t.tween_property(kreis, "scale", Vector2(1.2, 1.2), 0.35).set_ease(Tween.EASE_OUT)
@@ -224,8 +234,16 @@ static func rauchwolke(raum: Node, ort: Vector2, groesse := 34.0) -> void:
 ## ort ist der Fußpunkt unten in der Mitte. Wartet bis zum letzten Bild, blendet dann aus und räumt
 ## selbst auf. Im Testmodus und beim Überspringen nichts. Gibt false zurück, wenn das Bild fehlt (dann
 ## kann der Aufrufer auf den alten Effekt zurückfallen).
-static func bildfolge(raum: Node, pfad: String, bilder: int, ort: Vector2, fps := 10.0, z := 50,
-		ausblenden := 0.25, skala := 1.0) -> bool:
+static func bildfolge(
+	raum: Node,
+	pfad: String,
+	bilder: int,
+	ort: Vector2,
+	fps := 10.0,
+	z := 50,
+	ausblenden := 0.25,
+	skala := 1.0
+) -> bool:
 	if not ResourceLoader.exists(pfad):
 		return false
 	if not is_instance_valid(raum) or PopochiuUtils.e.cutscene_skipped or Spiel.testmodus:
@@ -235,13 +253,20 @@ static func bildfolge(raum: Node, pfad: String, bilder: int, ort: Vector2, fps :
 	sp.hframes = maxi(1, bilder)
 	sp.centered = false
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.offset = Vector2(-roundf(sp.texture.get_width() / float(bilder) / 2.0), -sp.texture.get_height())
+	sp.offset = Vector2(
+		-roundf(sp.texture.get_width() / float(bilder) / 2.0), -sp.texture.get_height()
+	)
 	sp.position = ort.round()
 	sp.scale = Vector2(skala, skala)
 	sp.z_index = z
 	raum.add_child(sp)
 	var t := sp.create_tween()
-	t.tween_method(func(f: float) -> void: sp.frame = mini(int(f), bilder - 1), 0.0, float(bilder), bilder / fps)
+	t.tween_method(
+		func(f: float) -> void: sp.frame = mini(int(f), bilder - 1),
+		0.0,
+		float(bilder),
+		bilder / fps
+	)
 	if ausblenden > 0.0:
 		t.tween_property(sp, "modulate:a", 0.0, ausblenden)
 	t.tween_callback(sp.queue_free)

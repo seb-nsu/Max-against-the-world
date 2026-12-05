@@ -4,7 +4,6 @@ extends CQDialog
 # Optionen und Antworten kommen aus dem Bauplan (Abschnitt „Gespräche“ im Skript).
 # Sonderfälle (Hinweisstufen, Bedingungen ohne Rätsel) hier überschreiben.
 
-
 ## Vor Rätsel 9 die Fragen im Luftschloss (0210–0320), danach die im Team (0710–0770).
 const VOR_R9 := ["0210", "0230", "0250", "0280", "0320"]
 

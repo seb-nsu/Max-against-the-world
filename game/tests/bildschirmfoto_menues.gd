@@ -54,7 +54,12 @@ func _lauf() -> void:
 	for i in [1, 2, 3, 4]:
 		opt._reiter.current_tab = i
 		await _warte(0.3)
-		await _foto("menue_%d_optionen_%s" % [3 + i, ["audio", "anzeige", "spiel", "steuerung", "barrierefrei"][i]])
+		await _foto(
+			(
+				"menue_%d_optionen_%s"
+				% [3 + i, ["audio", "anzeige", "spiel", "steuerung", "barrierefrei"][i]]
+			)
+		)
 	opt.zurueck.emit()
 	await _warte(0.3)
 

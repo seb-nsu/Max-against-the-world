@@ -45,23 +45,55 @@ func _durchlauf() -> void:
 	await _warte_auf_raum("dachboden")
 	# Heimkehr bis Opa die Hand aufhält; dann gibt der Spieler ihm die Fernbedienung selbst
 	await _warte_bis(func(): return Z.ist("FI_UEBERGABE_OFFEN"), 15.0)
-	_pruefe(_gesagt("FI_DACH_OPA_0100") and not _gesagt("FI_DACH_NAR_0110") and _hat("goldene_fernbedienung"),
-		"Heimkehr hält bei der Übergabe an, Fernbedienung noch bei Max")
+	_pruefe(
+		(
+			_gesagt("FI_DACH_OPA_0100")
+			and not _gesagt("FI_DACH_NAR_0110")
+			and _hat("goldene_fernbedienung")
+		),
+		"Heimkehr hält bei der Übergabe an, Fernbedienung noch bei Max"
+	)
 	await S.regel("ausgang", _hotspot("bodenluke"))
-	_pruefe(_gesagt("FI_DACH_OPA_0102") and not Z.ist("FI_LUKE_ERKANNT"), "Während der Übergabe drängelt Opa (0102)")
-	_pruefe(S.regel_wert("hinweis_vorher", "F1") == "FI_DACH_PIX_0106", "Pfote zeigt auf die Übergabe")
-	await S.regel("gegenstand", C().get_character("Opa"), _i().get_item_instance(_sn("goldene_fernbedienung")))
+	_pruefe(
+		_gesagt("FI_DACH_OPA_0102") and not Z.ist("FI_LUKE_ERKANNT"),
+		"Während der Übergabe drängelt Opa (0102)"
+	)
+	_pruefe(
+		S.regel_wert("hinweis_vorher", "F1") == "FI_DACH_PIX_0106", "Pfote zeigt auf die Übergabe"
+	)
+	await S.regel(
+		"gegenstand", C().get_character("Opa"), _i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
 	await _warte_bis(func(): return _gesagt("FI_RIEG_OPA_0010"), 15.0)
-	_pruefe(not Z.ist("FI_UEBERGABE_OFFEN") and not _gesagt("FI_DACH_MAX_0170"), "Übergabe abgeschlossen, 0170/0180 gestrichen")
+	_pruefe(
+		not Z.ist("FI_UEBERGABE_OFFEN") and not _gesagt("FI_DACH_MAX_0170"),
+		"Übergabe abgeschlossen, 0170/0180 gestrichen"
+	)
 	_pruefe(Z.ist("FINALE") and Z.abschnitt == "finale", "Finale läuft im Abschnitt finale")
-	_pruefe(_gesagt("FI_DACH_NAR_0010") and _gesagt("FI_DACH_MAX_0280"), "Heimkehr-Szene (FI_DACH 0010–0280)")
-	_pruefe(not _hat("goldene_fernbedienung") and Z.wert("FI_FERNBEDIENUNG") == "grau_ohne_zelle",
-		"Fernbedienung bei Opa, ohne Zelle")
-	_pruefe(_hotspot("maschine").visible and _hotspot("fundkiste").visible, "Maschine und Fundkiste sichtbar")
+	_pruefe(
+		_gesagt("FI_DACH_NAR_0010") and _gesagt("FI_DACH_MAX_0280"),
+		"Heimkehr-Szene (FI_DACH 0010–0280)"
+	)
+	_pruefe(
+		not _hat("goldene_fernbedienung") and Z.wert("FI_FERNBEDIENUNG") == "grau_ohne_zelle",
+		"Fernbedienung bei Opa, ohne Zelle"
+	)
+	_pruefe(
+		_hotspot("maschine").visible and _hotspot("fundkiste").visible,
+		"Maschine und Fundkiste sichtbar"
+	)
 	var klang = root.get_node("Klang")
-	_pruefe(klang.aktuelle_musik == "finale_maschine", "Ton: Mit der Maschine setzt finale_maschine ein (%s)" % klang.aktuelle_musik)
-	_pruefe(klang.musik_fuer_raum("dachboden") == "gegenwart" and S.regel_wert("musik", "dachboden") == "finale_maschine",
-		"Ton: Dachboden im Finale spielt nach dem Laden wieder finale_maschine")
+	_pruefe(
+		klang.aktuelle_musik == "finale_maschine",
+		"Ton: Mit der Maschine setzt finale_maschine ein (%s)" % klang.aktuelle_musik
+	)
+	_pruefe(
+		(
+			klang.musik_fuer_raum("dachboden") == "gegenwart"
+			and S.regel_wert("musik", "dachboden") == "finale_maschine"
+		),
+		"Ton: Dachboden im Finale spielt nach dem Laden wieder finale_maschine"
+	)
 	_pruefe(klang.aktuelle_atmo == "uhr_ticken", "Ton: Gegenwart tickt (%s)" % klang.aktuelle_atmo)
 
 	_pruefe(not S.wechsel_moeglich(), "Vor dem Hilferuf kein Figurenwechsel")
@@ -69,10 +101,18 @@ func _durchlauf() -> void:
 	# Schritt 0: Luke verriegelt, dann der Hilferuf über alle vier Kanäle
 	S.vorgabe_auswahl = [0, 0, 0, 0]
 	await S.regel("ausgang", _hotspot("bodenluke"))
-	_pruefe(Z.ist("FI_LUKE_ERKANNT") and Z.ist("FI_HILFERUF"), "F1: Luke erkannt, Hilferuf abgeschlossen")
-	_pruefe(_gesagt("FI_RUF_ZEL_0040") and _gesagt("FI_RUF_KAL_0200") and _gesagt("FI_RUF_FLI_0250"),
-		"Alle vier Kanäle (ohne Modell 08/15: Kalle)")
-	_pruefe(_raum().has_character("Zeldina") and not _raum().has_character("Modell0815"), "Zeldina ist da")
+	_pruefe(
+		Z.ist("FI_LUKE_ERKANNT") and Z.ist("FI_HILFERUF"),
+		"F1: Luke erkannt, Hilferuf abgeschlossen"
+	)
+	_pruefe(
+		_gesagt("FI_RUF_ZEL_0040") and _gesagt("FI_RUF_KAL_0200") and _gesagt("FI_RUF_FLI_0250"),
+		"Alle vier Kanäle (ohne Modell 08/15: Kalle)"
+	)
+	_pruefe(
+		_raum().has_character("Zeldina") and not _raum().has_character("Modell0815"),
+		"Zeldina ist da"
+	)
 
 	# A: Zeldina erklärt den Riegel
 	S.vorgabe_auswahl = [2]
@@ -81,8 +121,10 @@ func _durchlauf() -> void:
 	# Noch einmal fragen: Ohne Modell 08/15 zählt Max den Roboter nicht mit (0095 statt 0090)
 	S.vorgabe_auswahl = [2]
 	await S.regel("benutzen", C().get_character("Zeldina"))
-	_pruefe(_gesagt("FI_RAET_MAX_0095") and not _gesagt("FI_RAET_MAX_0090"),
-		"Zeldina nach Schritt A: Fassung ohne Roboter")
+	_pruefe(
+		_gesagt("FI_RAET_MAX_0095") and not _gesagt("FI_RAET_MAX_0090"),
+		"Zeldina nach Schritt A: Fassung ohne Roboter"
+	)
 	# B: Kochlöffel in die Ofentür
 	await S.regel("gegenstand", _hotspot("ofentuer"), _i().get_item_instance(_sn("kochloeffel")))
 	_pruefe(Z.geloest("F1b"), "F1b: Ofentür mit dem Kochlöffel")
@@ -94,48 +136,90 @@ func _durchlauf() -> void:
 	await _hotspot("ohrensessel").on_click()
 	_pruefe(_gesagt("FI_RAET_PIX_0200"), "Pixel fordert den Figurenwechsel")
 	S.hud._pixel.pressed.emit()
-	await _warte_bis(func(): return C().player.script_name == "Pixel" and S.in_szene == 0 and not _e().playing_queue, 5.0)
+	await _warte_bis(
+		func():
+			return C().player.script_name == "Pixel" and S.in_szene == 0 and not _e().playing_queue,
+		5.0
+	)
 	_pruefe(C().player.script_name == "Pixel", "Klick auf Pixels Porträt wechselt zu Pixel")
 	await _hotspot("ohrensessel").on_click()
 	_pruefe(Z.ist("FI_ZELLE_IM_MAUL"), "Pixel hat die Zelle im Maul")
 	S.hud._max.pressed.emit()
 	await _warte_bis(func(): return _hat("energiezelle"), 5.0)
-	_pruefe(C().player.script_name == "Max" and _hat("energiezelle"), "Klick auf Max' Porträt: Zelle in Max' Inventar")
-	await S.regel("kombinieren", _i().get_item_instance(_sn("energiezelle")),
-		_i().get_item_instance(_sn("goldene_fernbedienung")))
+	_pruefe(
+		C().player.script_name == "Max" and _hat("energiezelle"),
+		"Klick auf Max' Porträt: Zelle in Max' Inventar"
+	)
+	await S.regel(
+		"kombinieren",
+		_i().get_item_instance(_sn("energiezelle")),
+		_i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
 	_pruefe(Z.geloest("F1c") and Z.wert("FI_FERNBEDIENUNG") == "zuendkapsel", "F1c: Zündkapsel")
 	# D: erst eine falsche Taste, dann die rote
 	S.vorgabe_auswahl = [0]
-	await S.regel("gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung")))
+	await S.regel(
+		"gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
 	_pruefe(_gesagt("FI_RAET_NAR_0290") and not Z.geloest("F1d"), "Lauter: falsche Taste")
 	# rote Taste; danach fragt der Spieler die vier Dinge selbst ab: Zelle, Ei, Korn, zuletzt die Fernbedienung
 	S.vorgabe_auswahl = [3, 2, 0, 0, 0]
-	S.regel("gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung")))
+	S.regel(
+		"gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
 	await _warte_auf_raum("wohnzimmer")
 	_pruefe(Z.geloest("F1d") and _gesagt("FI_AUFL_PIX_0560"), "F1d und Auflösung")
-	var reihe := ["FI_AUFL_OPA_0160", "FI_AUFL_OPA_0120", "FI_AUFL_OPA_0140", "FI_AUFL_OPA_0180", "FI_AUFL_NAR_0190"]
+	var reihe := [
+		"FI_AUFL_OPA_0160",
+		"FI_AUFL_OPA_0120",
+		"FI_AUFL_OPA_0140",
+		"FI_AUFL_OPA_0180",
+		"FI_AUFL_NAR_0190"
+	]
 	var stellen := reihe.map(func(z): return S.protokoll.find(z))
 	var sortiert := stellen.duplicate()
 	sortiert.sort()
-	_pruefe(not stellen.has(-1) and stellen == sortiert and S.vorgabe_auswahl.is_empty(),
-		"Auflösung: vier Dinge in gewählter Reihenfolge, Fernbedienung zuletzt")
+	_pruefe(
+		not stellen.has(-1) and stellen == sortiert and S.vorgabe_auswahl.is_empty(),
+		"Auflösung: vier Dinge in gewählter Reihenfolge, Fernbedienung zuletzt"
+	)
 	await _warte_bis(func(): return _gesagt("FI_WOHN_PIX_0060"), 10.0)
 	_pruefe(_raum().has_character("Oma") and _hotspot("kuchen").visible, "Geburtstag im Wohnzimmer")
-	_pruefe(klang.aktuelle_musik == "finale_geburtstag" and S.regel_wert("musik", "dachboden") == "finale_geburtstag",
-		"Ton: ab der Auflösung finale_geburtstag (%s)" % klang.aktuelle_musik)
+	_pruefe(
+		(
+			klang.aktuelle_musik == "finale_geburtstag"
+			and S.regel_wert("musik", "dachboden") == "finale_geburtstag"
+		),
+		"Ton: ab der Auflösung finale_geburtstag (%s)" % klang.aktuelle_musik
+	)
 
 	# Mutter, Abspann-Szene, Supermarkt, Abspann
 	S.regel("benutzen", C().get_character("Oma"))
 	await _warte_auf_raum("supermarkt")
 	_pruefe(_gesagt("FI_WOHN_MUT_0230") and _gesagt("FI_ABSP_MAX_0030"), "Mutter und Abspann-Szene")
-	_pruefe(klang.aktuelle_musik == "" and "musik/stille" in klang.protokoll and klang.aktuelle_atmo == "kuehlregal",
-		"Ton: Supermarkt ohne Stück, mit Kühlregal (%s, %s)" % [klang.aktuelle_musik, klang.aktuelle_atmo])
+	_pruefe(
+		(
+			klang.aktuelle_musik == ""
+			and "musik/stille" in klang.protokoll
+			and klang.aktuelle_atmo == "kuehlregal"
+		),
+		(
+			"Ton: Supermarkt ohne Stück, mit Kühlregal (%s, %s)"
+			% [klang.aktuelle_musik, klang.aktuelle_atmo]
+		)
+	)
 	_pruefe("geraeusch/tuergong" in klang.protokoll, "Ton: Türgong am Supermarkt")
 	await S.regel("benutzen", _hotspot("automatische_tuer"))
-	_pruefe(Z.ist("FI_ENDE_GESEHEN") and S.hauptmenue_angefragt, "Abspann gesehen, zurück ins Hauptmenü")
-	var folge := ["musik/titel", "musik/abspann", "musik/lied_waldemar"].map(func(m): return klang.protokoll.find(m))
-	_pruefe(not folge.has(-1) and folge[0] < folge[1] and folge[1] < folge[2],
-		"Ton: Titelthema mit der Schwarzblende, dann Abspann, dann Waldemars Nummer %s" % [folge])
+	_pruefe(
+		Z.ist("FI_ENDE_GESEHEN") and S.hauptmenue_angefragt, "Abspann gesehen, zurück ins Hauptmenü"
+	)
+	var folge := ["musik/titel", "musik/abspann", "musik/lied_waldemar"].map(
+		func(m): return klang.protokoll.find(m)
+	)
+	_pruefe(
+		not folge.has(-1) and folge[0] < folge[1] and folge[1] < folge[2],
+		"Ton: Titelthema mit der Schwarzblende, dann Abspann, dann Waldemars Nummer %s" % [folge]
+	)
 
 
 #region Hilfen #####################################################################################
@@ -158,7 +242,9 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 
 
 func _warte_auf_raum(rid: String) -> void:
-	var ok := await _warte_bis(func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0)
+	var ok := await _warte_bis(
+		func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0
+	)
 	_pruefe(ok, "Raum %s erreicht" % rid)
 	for i in 3:
 		await process_frame

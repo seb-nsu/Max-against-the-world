@@ -17,28 +17,58 @@ const REZEPTE := {
 	"fehler": [["rechteck", 140, 120, 0.25, 0.25, true]],
 	"wechsel": [["sin", 300, 900, 0.2, 0.3, false], ["glocke", 2000, 2000, 0.25, 0.25, true]],
 	"hinweis": [["glocke", 1300, 1300, 0.45, 0.35, true]],
-	"speichern": [["rauschen", 0, 0, 0.05, 0.25, true], ["rauschen", 0, 0, 0.05, 0.25, true],
-		["sin", 700, 1000, 0.12, 0.3, true]],
+	"speichern":
+	[
+		["rauschen", 0, 0, 0.05, 0.25, true],
+		["rauschen", 0, 0, 0.05, 0.25, true],
+		["sin", 700, 1000, 0.12, 0.3, true]
+	],
 	"nahansicht": [["rauschen", 0, 0, 0.25, 0.2, true]],
 	"notiz": [["rauschen", 0, 0, 0.07, 0.2, true], ["rauschen", 0, 0, 0.09, 0.2, true]],
 	"zappomat_sog": [["sin", 100, 1200, 1.4, 0.35, false], ["rauschen", 0, 0, 0.3, 0.25, true]],
-	"werbeblock_start": [["sin", 523, 523, 0.1, 0.3, true], ["sin", 659, 659, 0.1, 0.3, true],
-		["sin", 784, 784, 0.1, 0.3, true], ["rauschen", 0, 0, 0.3, 0.3, true]],
+	"werbeblock_start":
+	[
+		["sin", 523, 523, 0.1, 0.3, true],
+		["sin", 659, 659, 0.1, 0.3, true],
+		["sin", 784, 784, 0.1, 0.3, true],
+		["rauschen", 0, 0, 0.3, 0.3, true]
+	],
 	"umschalten": [["rechteck", 900, 900, 0.02, 0.3, true], ["rauschen", 0, 0, 0.15, 0.25, true]],
 	"gong": [["glocke", 110, 110, 2.5, 0.5, true]],
 	"aufgehoben": [["sin", 523, 523, 0.09, 0.35, true], ["sin", 784, 784, 0.18, 0.35, true]],
-	"geloest": [["sin", 523, 523, 0.1, 0.35, true], ["sin", 659, 659, 0.1, 0.35, true],
-		["sin", 784, 784, 0.1, 0.35, true], ["sin", 1047, 1047, 0.35, 0.35, true]],
-	"welt_geschafft": [["sin", 392, 392, 0.15, 0.35, true], ["sin", 523, 523, 0.15, 0.35, true],
-		["sin", 659, 659, 0.15, 0.35, true], ["sin", 784, 784, 0.15, 0.35, true],
-		["glocke", 1047, 1047, 0.8, 0.35, true]],
+	"geloest":
+	[
+		["sin", 523, 523, 0.1, 0.35, true],
+		["sin", 659, 659, 0.1, 0.35, true],
+		["sin", 784, 784, 0.1, 0.35, true],
+		["sin", 1047, 1047, 0.35, 0.35, true]
+	],
+	"welt_geschafft":
+	[
+		["sin", 392, 392, 0.15, 0.35, true],
+		["sin", 523, 523, 0.15, 0.35, true],
+		["sin", 659, 659, 0.15, 0.35, true],
+		["sin", 784, 784, 0.15, 0.35, true],
+		["glocke", 1047, 1047, 0.8, 0.35, true]
+	],
 	"falsch": [["rechteck", 392, 392, 0.15, 0.2, true], ["rechteck", 311, 311, 0.3, 0.2, true]],
-	"lachkonserve": [["rauschen", 0, 0, 0.18, 0.3, true], ["rauschen", 0, 0, 0.16, 0.25, true],
-		["rauschen", 0, 0, 0.2, 0.3, true], ["rauschen", 0, 0, 0.35, 0.2, true]],
-	"gluecksrad": [["rechteck", 1200, 1200, 0.03, 0.25, true], ["sin", 0, 0, 0.05, 0.0, false],
-		["rechteck", 1200, 1200, 0.03, 0.25, true], ["sin", 0, 0, 0.09, 0.0, false],
-		["rechteck", 1200, 1200, 0.03, 0.25, true], ["sin", 0, 0, 0.16, 0.0, false],
-		["rechteck", 1200, 1200, 0.03, 0.25, true]],
+	"lachkonserve":
+	[
+		["rauschen", 0, 0, 0.18, 0.3, true],
+		["rauschen", 0, 0, 0.16, 0.25, true],
+		["rauschen", 0, 0, 0.2, 0.3, true],
+		["rauschen", 0, 0, 0.35, 0.2, true]
+	],
+	"gluecksrad":
+	[
+		["rechteck", 1200, 1200, 0.03, 0.25, true],
+		["sin", 0, 0, 0.05, 0.0, false],
+		["rechteck", 1200, 1200, 0.03, 0.25, true],
+		["sin", 0, 0, 0.09, 0.0, false],
+		["rechteck", 1200, 1200, 0.03, 0.25, true],
+		["sin", 0, 0, 0.16, 0.0, false],
+		["rechteck", 1200, 1200, 0.03, 0.25, true]
+	],
 	# Schritte: sehr kurz und leise, sie kommen mehrmals je Sekunde
 	"schritt_teppich": [["rauschen", 0, 0, 0.05, 0.07, true]],
 	"schritt_stein": [["rauschen", 0, 0, 0.04, 0.13, true]],
@@ -52,8 +82,13 @@ const REZEPTE := {
 ## Schleifen der Atmosphäre: leise, zwei Sekunden lang, ohne Abklingen. Was hier fehlt, bekommt
 ## ein leises Rauschen.
 const SCHLEIFEN := {
-	"uhr_ticken": [["rechteck", 2000, 2000, 0.012, 0.1, true], ["sin", 0, 0, 0.488, 0.0, false],
-		["rechteck", 1600, 1600, 0.012, 0.08, true], ["sin", 0, 0, 0.488, 0.0, false]],
+	"uhr_ticken":
+	[
+		["rechteck", 2000, 2000, 0.012, 0.1, true],
+		["sin", 0, 0, 0.488, 0.0, false],
+		["rechteck", 1600, 1600, 0.012, 0.08, true],
+		["sin", 0, 0, 0.488, 0.0, false]
+	],
 	"kuehlregal": [["sin", 100, 100, 2.0, 0.08, false]],
 	"w3_atmo": [["sin", 60, 60, 2.0, 0.08, false]],
 	"w4_atmo": [["sin", 120, 120, 2.0, 0.05, false]],

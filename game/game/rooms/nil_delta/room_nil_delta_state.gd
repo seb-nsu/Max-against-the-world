@@ -18,5 +18,4 @@ func _on_save() -> Dictionary:
 func _on_load(data: Dictionary) -> void:
 	prints(data)
 
-
 #endregion

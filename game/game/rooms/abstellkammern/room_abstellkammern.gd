@@ -4,25 +4,36 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_abstellkammern_state.gd')
+const Data := preload("room_abstellkammern_state.gd")
 
 var state: Data = load("res://game/rooms/abstellkammern/room_abstellkammern.tres")
-
 
 var _erster_besuch := false
 
 ## Rätsel 12: wer welchen Kram glücklich macht (Gegenstand → Abnehmer, Schalter, Szene)
 const ABNEHMER := {
-	"SchwerterBuendel": ["Humbert", "W1_R12_SCHWERTER",
-		[["HUM", "W1_SMAU_HUM_0530"], ["SMA", "W1_SMAU_SMA_0540"]]],
-	"FackelBuendel": ["Grimmzahn", "W1_R12_FACKELN",
-		[["GRI", "W1_SMAU_GRI_0550"], ["SMA", "W1_SMAU_SMA_0560"], ["GRI", "W1_SMAU_GRI_0570"]]],
-	"Kronleuchter": ["Zeldina", "W1_R12_KRONLEUCHTER",
-		[["ZEL", "W1_SMAU_ZEL_0580"], ["SMA", "W1_SMAU_SMA_0590"], ["ZEL", "W1_SMAU_ZEL_0600"]]],
+	"SchwerterBuendel":
+	["Humbert", "W1_R12_SCHWERTER", [["HUM", "W1_SMAU_HUM_0530"], ["SMA", "W1_SMAU_SMA_0540"]]],
+	"FackelBuendel":
+	[
+		"Grimmzahn",
+		"W1_R12_FACKELN",
+		[["GRI", "W1_SMAU_GRI_0550"], ["SMA", "W1_SMAU_SMA_0560"], ["GRI", "W1_SMAU_GRI_0570"]]
+	],
+	"Kronleuchter":
+	[
+		"Zeldina",
+		"W1_R12_KRONLEUCHTER",
+		[["ZEL", "W1_SMAU_ZEL_0580"], ["SMA", "W1_SMAU_SMA_0590"], ["ZEL", "W1_SMAU_ZEL_0600"]]
+	],
 }
 ## Passwort an der Geheimtür: vier Teile nacheinander wählen, gewählte verschwinden (G20).
-const PASSWORT_TEILE := ["UI_PASSWORT_TEIL_MO", "UI_PASSWORT_TEIL_KNUDDEL",
-	"UI_PASSWORT_TEIL_PUDDI", "UI_PASSWORT_TEIL_BAERCHEN"]
+const PASSWORT_TEILE := [
+	"UI_PASSWORT_TEIL_MO",
+	"UI_PASSWORT_TEIL_KNUDDEL",
+	"UI_PASSWORT_TEIL_PUDDI",
+	"UI_PASSWORT_TEIL_BAERCHEN"
+]
 
 
 func _raum_betreten(erster_besuch: bool) -> void:
@@ -83,14 +94,19 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 
 
 func ei_bekommen() -> void:
-	await Spiel.szene([
-		Spiel.z("SMA", "W1_SMAU_SMA_0610"),
-		Spiel.z("SMA", "W1_SMAU_SMA_0620"),
-		_r12_setzen,
-		Spiel.z("MAX", "W1_SMAU_MAX_0630"),
-		Spiel.z("PIX", "W1_SMAU_PIX_0640"),
-		Spiel.z("MAX", "W1_SMAU_MAX_0645"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("SMA", "W1_SMAU_SMA_0610"),
+				Spiel.z("SMA", "W1_SMAU_SMA_0620"),
+				_r12_setzen,
+				Spiel.z("MAX", "W1_SMAU_MAX_0630"),
+				Spiel.z("PIX", "W1_SMAU_PIX_0640"),
+				Spiel.z("MAX", "W1_SMAU_MAX_0645"),
+			]
+		)
+	)
 	await _r12_setzen()
 
 
@@ -103,12 +119,15 @@ func _r12_setzen() -> void:
 
 ## Passwort-Teile im Notizbuch: Mo (Zeldina), Knuddel (Zeugnis), Puddi (Lied), Bärchen (Kritzelei)
 func passwort_teile() -> int:
-	return [
-		Zustand.ist("W1_PASSWORT_MO"),
-		"zeugnis" in Zustand.nahansichten,
-		Zustand.geloest("R10"),
-		"luftschloss_kritzelei" in Zustand.nahansichten,
-	].count(true)
+	return (
+		[
+			Zustand.ist("W1_PASSWORT_MO"),
+			"zeugnis" in Zustand.nahansichten,
+			Zustand.geloest("R10"),
+			"luftschloss_kritzelei" in Zustand.nahansichten,
+		]
+		. count(true)
+	)
 
 
 ## Pixel sagt an der Tür, welcher Teil fehlt und wo er steckt (Review Fund 14): der erste

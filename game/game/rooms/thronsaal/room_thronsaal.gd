@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_thronsaal_state.gd')
+const Data := preload("room_thronsaal_state.gd")
 
 var state: Data = load("res://game/rooms/thronsaal/room_thronsaal.tres")
-
 
 var _erster_besuch := false
 
@@ -39,14 +38,19 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 	match item.script_name:
 		"Socke" when Zustand.geloest("R7") and not Zustand.ist("W1_MOD_GENIEST"):
 			await Spiel.hingehen(figur)
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_THRO_MAX_0240"),
-				Spiel.z("MOD", "W1_THRO_MOD_0250"),
-				Zustand.setze.bind("W1_MOD_GENIEST", true),
-				_stab_fliegt,
-				Spiel.z("ZEL", "W1_THRO_ZEL_0260"),
-				Spiel.z("MOD", "W1_THRO_MOD_0270"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_THRO_MAX_0240"),
+						Spiel.z("MOD", "W1_THRO_MOD_0250"),
+						Zustand.setze.bind("W1_MOD_GENIEST", true),
+						_stab_fliegt,
+						Spiel.z("ZEL", "W1_THRO_ZEL_0260"),
+						Spiel.z("MOD", "W1_THRO_MOD_0270"),
+					]
+				)
+			)
 			Zustand.setze("W1_MOD_GENIEST")
 			return true
 		"Kochloeffel" when not Zustand.ist("W1_MOD_GENIEST"):
@@ -56,17 +60,22 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 			return true
 		"Kochloeffel" when not Zustand.ist("W1_MOD_KAESE"):
 			await Spiel.hingehen(figur)
-			await Spiel.szene([
-				Spiel.z("MAX", "W1_THRO_MAX_0280"),
-				Spiel.abgeben.bind("Kochloeffel"),
-				Spiel.z("MOD", "W1_THRO_MOD_0290"),
-				_fluch_wird_kaese.bind(figur),
-				Spiel.z("MOD", "W1_THRO_MOD_0300"),
-				Spiel.z("MAX", "W1_THRO_MAX_0310"),
-				Spiel.z("MOD", "W1_THRO_MOD_0320"),
-				Spiel.z("PIX", "W1_THRO_PIX_0330"),
-				Spiel.z("MOD", "W1_THRO_MOD_0340"),
-			])
+			await (
+				Spiel
+				. szene(
+					[
+						Spiel.z("MAX", "W1_THRO_MAX_0280"),
+						Spiel.abgeben.bind("Kochloeffel"),
+						Spiel.z("MOD", "W1_THRO_MOD_0290"),
+						_fluch_wird_kaese.bind(figur),
+						Spiel.z("MOD", "W1_THRO_MOD_0300"),
+						Spiel.z("MAX", "W1_THRO_MAX_0310"),
+						Spiel.z("MOD", "W1_THRO_MOD_0320"),
+						Spiel.z("PIX", "W1_THRO_PIX_0330"),
+						Spiel.z("MOD", "W1_THRO_MOD_0340"),
+					]
+				)
+			)
 			await Spiel.abgeben("Kochloeffel")
 			Zustand.setze("W1_MOD_KAESE")
 			return true
@@ -77,11 +86,16 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 ## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
 ## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
 const STAB := "res://grafik/props/w1_zauberstab.png"
-const STAB_IN_DER_HAND := Vector2(43, -188)   # Mitte des Stabs in Pose 1, vom Fußpunkt aus (Blattpixel)
+const STAB_IN_DER_HAND := Vector2(43, -188)  # Mitte des Stabs in Pose 1, vom Fußpunkt aus (Blattpixel)
 
 
 func _stab_fliegt() -> void:
-	if Spiel.testmodus or E.cutscene_skipped or CQFigur.gesten_aus() or not has_character("Moderwort"):
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or CQFigur.gesten_aus()
+		or not has_character("Moderwort")
+	):
 		return
 	var z = C.get_character("Zeldina") if has_character("Zeldina") else null
 	if not (z is CQFigur and z.hat_animation("stab_fangen")) or not ResourceLoader.exists(STAB):
@@ -89,7 +103,10 @@ func _stab_fliegt() -> void:
 	var mod: Node2D = C.get_character("Moderwort")
 	z.schauen_zu(mod.position.x)
 	var links: bool = z.get_node("Sprite2D").flip_h
-	var hand: Vector2 = z.position + Vector2(STAB_IN_DER_HAND.x * (-1.0 if links else 1.0), STAB_IN_DER_HAND.y) * z.scale.y
+	var hand: Vector2 = (
+		z.position
+		+ Vector2(STAB_IN_DER_HAND.x * (-1.0 if links else 1.0), STAB_IN_DER_HAND.y) * z.scale.y
+	)
 	var stab := Sprite2D.new()
 	stab.texture = load(STAB)
 	stab.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -102,10 +119,12 @@ func _stab_fliegt() -> void:
 	var a: Vector2 = stab.position
 	var oben: Vector2 = a.lerp(hand, 0.5) + Vector2(0, -60)
 	var tw := stab.create_tween()
-	tw.tween_method(func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t), 0.0, 1.0, 0.65)
+	tw.tween_method(
+		func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t), 0.0, 1.0, 0.65
+	)
 	tw.parallel().tween_property(stab, "rotation", TAU * 2.0 * (-1.0 if links else 1.0), 0.65)
 	await tw.finished
-	stab.queue_free()   # ab hier hält Zeldina ihn in der Geste
+	stab.queue_free()  # ab hier hält Zeldina ihn in der Geste
 	await get_tree().create_timer(1.2).timeout
 
 
@@ -114,7 +133,13 @@ func _stab_fliegt() -> void:
 func _fluch_wird_kaese(figur: Node2D) -> void:
 	var von: Vector2 = figur.position if is_instance_valid(figur) else Vector2(450, 260)
 	var zu: Vector2 = C.Max.position if is_instance_valid(C.Max) else von
-	await CQEffekte.bildfolge(self, "res://grafik/ambiente/effekt_fluch_kaese.png", 5, von.lerp(zu, 0.5) + Vector2(0, -50), 8.0)
+	await CQEffekte.bildfolge(
+		self,
+		"res://grafik/ambiente/effekt_fluch_kaese.png",
+		5,
+		von.lerp(zu, 0.5) + Vector2(0, -50),
+		8.0
+	)
 
 
 ## Reden mit Moderwort: nach dem Käse die Option 0350 (Spitzname), dann der Abschluss.
@@ -129,17 +154,22 @@ func moderwort_reden() -> void:
 		else:
 			await Spiel.sagen("MAX", "W1_THRO_MAX_0195")
 		return
-	await Spiel.szene([
-		Spiel.z("MAX", "W1_THRO_MAX_0350"),
-		Spiel.z("MOD", "W1_THRO_MOD_0360"),
-		Spiel.z("MAX", "W1_THRO_MAX_0370"),
-		Spiel.z("MOD", "W1_THRO_MOD_0380"),
-		Spiel.z("ZEL", "W1_THRO_ZEL_0390"),
-		Spiel.z("MOD", "W1_THRO_MOD_0400"),
-		Spiel.z("MOD", "W1_THRO_MOD_0410"),
-		_r13_setzen,
-		Spiel.z("MAX", "W1_THRO_MAX_0420"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("MAX", "W1_THRO_MAX_0350"),
+				Spiel.z("MOD", "W1_THRO_MOD_0360"),
+				Spiel.z("MAX", "W1_THRO_MAX_0370"),
+				Spiel.z("MOD", "W1_THRO_MOD_0380"),
+				Spiel.z("ZEL", "W1_THRO_ZEL_0390"),
+				Spiel.z("MOD", "W1_THRO_MOD_0400"),
+				Spiel.z("MOD", "W1_THRO_MOD_0410"),
+				_r13_setzen,
+				Spiel.z("MAX", "W1_THRO_MAX_0420"),
+			]
+		)
+	)
 	await _r13_setzen()
 	await abschluss()
 
@@ -154,22 +184,27 @@ func _r13_setzen() -> void:
 ## Abschluss der Welt (0510–0550, 0620, 0630, 0560–0610; G25) und Übergang ins Zwischenspiel 1.
 func abschluss() -> void:
 	var ohne_pfote := int(Zustand.stufe3_zaehler.get("welt-1", 0)) == 0
-	await Spiel.szene([
-		_max_vor_moderwort,
-		Spiel.z("ZEL", "W1_THRO_ZEL_0510"),
-		Spiel.z("MOD", "W1_THRO_MOD_0520"),
-		Spiel.z("ZEL", "W1_THRO_ZEL_0530"),
-		_toadi_stuermt_herein,
-		Spiel.z("TOA", "W1_THRO_TOA_0540"),
-		Spiel.z("ZEL", "W1_THRO_ZEL_0550"),
-		Spiel.z("ZEL", "W1_THRO_ZEL_0620"),
-		Spiel.z("MOD", "W1_THRO_MOD_0630"),
-		Spiel.z("PIX", "W1_THRO_PIX_0560" if ohne_pfote else "W1_THRO_PIX_0570"),
-		Spiel.z("MAX", "W1_THRO_MAX_0580"),
-		Spiel.z("PIX", "W1_THRO_PIX_0590"),
-		Spiel.z("MAX", "W1_THRO_MAX_0600"),
-		Spiel.z("PIX", "W1_THRO_PIX_0610"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				_max_vor_moderwort,
+				Spiel.z("ZEL", "W1_THRO_ZEL_0510"),
+				Spiel.z("MOD", "W1_THRO_MOD_0520"),
+				Spiel.z("ZEL", "W1_THRO_ZEL_0530"),
+				_toadi_stuermt_herein,
+				Spiel.z("TOA", "W1_THRO_TOA_0540"),
+				Spiel.z("ZEL", "W1_THRO_ZEL_0550"),
+				Spiel.z("ZEL", "W1_THRO_ZEL_0620"),
+				Spiel.z("MOD", "W1_THRO_MOD_0630"),
+				Spiel.z("PIX", "W1_THRO_PIX_0560" if ohne_pfote else "W1_THRO_PIX_0570"),
+				Spiel.z("MAX", "W1_THRO_MAX_0580"),
+				Spiel.z("PIX", "W1_THRO_PIX_0590"),
+				Spiel.z("MAX", "W1_THRO_MAX_0600"),
+				Spiel.z("PIX", "W1_THRO_PIX_0610"),
+			]
+		)
+	)
 	Spielstand.autospeichern()
 	await Spiel.zwischenspiel_beginnen(1)
 

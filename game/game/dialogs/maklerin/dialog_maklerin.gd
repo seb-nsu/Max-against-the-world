@@ -10,7 +10,7 @@ extends CQDialog
 func _nach_option(id: String) -> bool:
 	if id == "0470":
 		Zustand.loese("R9")
-		await Spiel.abgeben("Steckbrief")   # die Maklerin nimmt das Exposé mit (Review Fund 34)
+		await Spiel.abgeben("Steckbrief")  # die Maklerin nimmt das Exposé mit (Review Fund 34)
 		Spiel.figur_hier("Maklerin", false)
 		# Pixels Hinweis auf die Kreidekritzelei (W1_LUFT_PIX_0485, Review Fund 14) steht schon als
 		# letzte Antwort der Option im Bauplan; der zweite Aufruf hier ließ ihn doppelt sagen

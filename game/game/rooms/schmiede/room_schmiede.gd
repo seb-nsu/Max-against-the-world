@@ -4,10 +4,9 @@ extends CQRaum
 # CQRaum stellt Spieler und Figuren auf, wendet den Zustand an und speichert automatisch.
 # Eigene Szenen: _raum_betreten() und _nach_uebergang() überschreiben.
 
-const Data := preload('room_schmiede_state.gd')
+const Data := preload("room_schmiede_state.gd")
 
 var state: Data = load("res://game/rooms/schmiede/room_schmiede.tres")
-
 
 var _erster_besuch := false
 
@@ -21,12 +20,17 @@ func _erste_szene() -> void:
 	if not _erster_besuch:
 		return
 	_erster_besuch = false
-	await Spiel.szene([
-		Spiel.z("SCH", "W1_SCHM_SCH_0710"),
-		Spiel.z("MAX", "W1_SCHM_MAX_0720"),
-		Spiel.z("SCH", "W1_SCHM_SCH_0730"),
-		Spiel.z("ZIE", "W1_SCHM_ZIE_0740"),
-	])
+	await (
+		Spiel
+		. szene(
+			[
+				Spiel.z("SCH", "W1_SCHM_SCH_0710"),
+				Spiel.z("MAX", "W1_SCHM_MAX_0720"),
+				Spiel.z("SCH", "W1_SCHM_SCH_0730"),
+				Spiel.z("ZIE", "W1_SCHM_ZIE_0740"),
+			]
+		)
+	)
 
 
 func _nach_uebergang() -> void:
@@ -39,8 +43,8 @@ func _nach_uebergang() -> void:
 ## Seit den gemalten Schlüsselposen an (Entscheidung 3, gesten-regie-entscheidungen.md); zwischen dem
 ## Hämmern spielt der Arbeitszyklus aus CQGestenEinsatz.WARTEN (ins Feuer, Blasebalg, zum Amboss).
 const HAEMMERN_AN := true
-const AUFSCHLAG_BILD := 4           # Bild in „haemmern“, in dem der Hammer das Hufeisen trifft
-const EISEN := Vector2(266, 182)    # glühendes Hufeisen auf dem Amboss
+const AUFSCHLAG_BILD := 4  # Bild in „haemmern“, in dem der Hammer das Hufeisen trifft
+const EISEN := Vector2(266, 182)  # glühendes Hufeisen auf dem Amboss
 var _letztes_bild := -1
 
 
@@ -72,11 +76,15 @@ func _process(delta: float) -> void:
 func _funken() -> void:
 	# Gemalte Funkengarbe (W1-B64); ohne das Bild die Punkte wie bisher
 	if ResourceLoader.exists("res://grafik/ambiente/funken.png"):
-		CQEffekte.bildfolge(self, "res://grafik/ambiente/funken.png", 4, EISEN + Vector2(0, 4), 12.0, 60, 0.1)
+		CQEffekte.bildfolge(
+			self, "res://grafik/ambiente/funken.png", 4, EISEN + Vector2(0, 4), 12.0, 60, 0.1
+		)
 		return
 	for i in 7:
 		var f := Polygon2D.new()
-		f.polygon = PackedVector2Array([Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)])
+		f.polygon = PackedVector2Array(
+			[Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
+		)
 		f.color = Color("feae34") if i % 2 == 0 else Color("fee761")
 		f.position = EISEN
 		f.z_index = 60

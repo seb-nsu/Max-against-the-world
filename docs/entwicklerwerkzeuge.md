@@ -40,10 +40,10 @@ python3 tools/gd_pruefen.py --basis   # Grundlinie tools/gd_pruefen_basis.json n
 python3 tools/einheitstests.py        # alle GdUnit4-Tests, Rückgabe 1 bei einem Fehler
 ```
 
-- `tools/alles_pruefen.py` ruft `gd_pruefen.py` am Ende als **Hinweis** auf. Das zählt nicht als Fehler, solange andere Zweige offen sind. Später kommt der Schritt mit `--streng` in die Pflichtliste.
+- `tools/alles_pruefen.py` und die CI (Job „dokumente“) rufen `gd_pruefen.py --streng` als Pflichtschritt auf. Bricht bei neuen gdlint-Funden, bei einer neu unlesbaren Datei oder bei einer Datei ab, die gdformat umformatieren würde.
 - Die Regeln stehen in `gdlintrc` im Repo-Wurzelverzeichnis. Abweichend vom Standard sind Zeilen bis 120 Zeichen erlaubt. Popochiu-Namen mit Großbuchstaben (`I.Thunfischdose`, `get_Thunfischdose`) gelten als gültig. Reihenfolge der Definitionen, Zahl der `return` und der öffentlichen Methoden werden nicht geprüft.
 - Stand beim Einbau: 386 Funde in 1305 Dateien, davon 208 lange Zeilen und 105 Leerzeichen am Zeilenende. Sechs Dateien kann gdtoolkit nicht lesen, obwohl Godot sie versteht (zum Beispiel `set.bind(…)`, einzeilige Lambdas). Sie stehen in der Grundlinie.
-- **`gdformat` nicht über den ganzen Code laufen lassen**: Es würde 733 Dateien umformatieren und jeden offenen Zweig in Konflikte schicken. Erst nach einem Abgleich aller Zweige und dann in einem eigenen PR.
+- **`gdformat` ist einmal über den ganzen Code gelaufen** (Stand 5. Dezember 2026, nach dem Merge der offenen Zweige, eigener PR): 738 Dateien umformatiert. Seitdem gilt der Code als formatiert; `gd_pruefen.py --streng` schlägt fehl, wenn eine Datei wieder abweicht. Die Grundlinie wurde danach neu geschrieben (180 Funde, 7 nicht lesbar). Durch das Umformatieren sind `skripte/welt_2.gd` und `skripte/welt_4.gd` über die Zeilengrenze von 2500 gewachsen (`max-file-lines`); das ist eine offene Entscheidung zum Zeilenbudget (P14 in `offene-punkte.md`).
 - Neue Einheitstests: `game/tests/einheit/<name>_test.gd` mit `extends GdUnitTestSuite`, Vorbild `hebel_test.gd`. Gut geeignet sind Regel-Klassen ohne Oberfläche (`skripte/minispiele/*.gd`, `CQSaveLoad`). Die bestehenden Durchlauf-Tests (`tests/*_anspiel.gd`, `prolog_durchlauf.gd`) bleiben, wie sie sind.
 
 ## Aseprite Wizard am PC einstellen

@@ -55,7 +55,12 @@ func option_sichtbar(id: String) -> bool:
 	# Plauderoptionen verschwinden nach Nutzung, Hinweis- und Rätseloptionen („(bleibt)“ im
 	# Skript) bleiben ausgegraut wählbar; „Tschüss“ (beendet) bleibt immer.
 	var opt := get_option(id)
-	if is_instance_valid(opt) and opt.used and not o.get("bleibt", false) and not o.get("beendet", false):
+	if (
+		is_instance_valid(opt)
+		and opt.used
+		and not o.get("bleibt", false)
+		and not o.get("beendet", false)
+	):
 		return false
 	for b in o.get("bedingung", []):
 		if b.art == "nach_zeile" and not zeile_gehoert(b.zeile):
@@ -121,8 +126,10 @@ func _option_selected(opt: PopochiuDialogOption) -> void:
 		# Sicherheitsnetz (Review 17.11., W2-29): Ist keine Option mehr sichtbar, zeigte Popochiu ein
 		# leeres Menü, aus dem man nicht mehr herauskam. Dann endet das Gespräch. Ebenso, wenn nur
 		# schon gewählte Fragen („(bleibt)“) übrig sind und kein Abschied (Review 21.11., R5-W4-11).
-		if options.any(func(o: PopochiuDialogOption) -> bool:
-				return o.visible and (not o.used or _plan_option(o.id).get("beendet", false))):
+		if options.any(
+			func(o: PopochiuDialogOption) -> bool:
+				return o.visible and (not o.used or _plan_option(o.id).get("beendet", false))
+		):
 			_show_options()
 		else:
 			stop()

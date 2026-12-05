@@ -39,7 +39,10 @@ func _durchlauf() -> void:
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
 	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
-	_pruefe(_gesagt("W4_TEST_MAX_0010") and _gesagt("W4_TEST_PIX_0140"), "Ankunft im Testbild (0010–0140)")
+	_pruefe(
+		_gesagt("W4_TEST_MAX_0010") and _gesagt("W4_TEST_PIX_0140"),
+		"Ankunft im Testbild (0010–0140)"
+	)
 	_pruefe(Z.ist("W4_WECHSEL_FREI"), "Figurenwechsel frei")
 
 	# R1: Max sieht keine Ordnung, Pixel sortiert von hell nach dunkel
@@ -54,7 +57,10 @@ func _durchlauf() -> void:
 	_pruefe(Z.geloest("R1"), "R1 gelöst")
 	await _warte_auf_raum("gluecksrad")
 	await _warte_bis(func(): return Z.geloest("R2"), 15.0)
-	_pruefe(_gesagt("W4_GLUE_GER_0090") and _gesagt("W4_GLUE_MAX_0100"), "Falsche Quizantwort, Gerd fragt neu")
+	_pruefe(
+		_gesagt("W4_GLUE_GER_0090") and _gesagt("W4_GLUE_MAX_0100"),
+		"Falsche Quizantwort, Gerd fragt neu"
+	)
 	_pruefe(Z.geloest("R2"), "R2 gelöst")
 	for g in ["BilligFernbedienung", "TasteUmschalten", "Programmzeitschrift", "LichtroehreDeluxe"]:
 		_pruefe(_i().is_item_in_inventory(g), "Preis im Inventar: %s" % g)
@@ -63,8 +69,10 @@ func _durchlauf() -> void:
 	# Umschalten: Liste ohne den aktuellen Sender, Mitternachts-TV nur um Mitternacht
 	S.vorgabe_auswahl = [2]  # sitcom, savanne, friedhof …
 	await S.regel("benutzen_inventar", _item("TasteUmschalten"))
-	_pruefe(_gesagt("W4_FERN_MAX_0050") and _gesagt("W4_FRIE_MAX_0010") and _raum_id() == "gluecksrad",
-		"Mitternachts-TV außerhalb von Mitternacht (0010), Max bleibt")
+	_pruefe(
+		_gesagt("W4_FERN_MAX_0050") and _gesagt("W4_FRIE_MAX_0010") and _raum_id() == "gluecksrad",
+		"Mitternachts-TV außerhalb von Mitternacht (0010), Max bleibt"
+	)
 	S.vorgabe_auswahl = [0]
 	await S.regel("benutzen_inventar", _item("TasteUmschalten"))
 	await _warte_auf_raum("sitcom_kueche")
@@ -96,14 +104,28 @@ func _durchlauf() -> void:
 
 	# R5-W4-06: Pfote nach Ort, Brückenzeile an den Zombies ohne Rückspulen
 	_pruefe(S.regel_wert("hinweis_rang", "R5b", "friedhof") == 0, "Pfote: Sender hier zuerst")
-	_pruefe(S.regel_wert("hinweis_rang", "R3", "sitcom_kueche") == 1, "Pfote: besuchter Sender danach")
-	_pruefe(S.regel_wert("hinweis_rang", "R10", "kapitolis") == 2, "Pfote: nie betretener Sender zuletzt")
-	_pruefe(S.regel_wert("hinweis_vorher", "R3") == "W4_HINT_PIX_0910", "Brückenzeile an den Zombies (0910)")
+	_pruefe(
+		S.regel_wert("hinweis_rang", "R3", "sitcom_kueche") == 1, "Pfote: besuchter Sender danach"
+	)
+	_pruefe(
+		S.regel_wert("hinweis_rang", "R10", "kapitolis") == 2,
+		"Pfote: nie betretener Sender zuletzt"
+	)
+	_pruefe(
+		S.regel_wert("hinweis_vorher", "R3") == "W4_HINT_PIX_0910",
+		"Brückenzeile an den Zombies (0910)"
+	)
 
 	# R5-W4-04: Alibi-Fragen erst nach der Aussage des Kommissars
-	_pruefe(S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == false, "Gerd 0330 vor der Aussage verborgen")
+	_pruefe(
+		S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == false,
+		"Gerd 0330 vor der Aussage verborgen"
+	)
 	await S.regel("nach_option", "kommissar", "0050")
-	_pruefe(S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == true, "Gerd 0330 nach der Aussage zum Geier")
+	_pruefe(
+		S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == true,
+		"Gerd 0330 nach der Aussage zum Geier"
+	)
 	# R5-W4-01: ohne bekannten Besuch folgt der Kommissar nicht
 	_pruefe(not Z.ist("W4_BESUCH_BEKANNT"), "Besuch noch unbekannt")
 	await S.regel("nach_option", "sitcom_vater", "0410")
@@ -130,7 +152,9 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 
 
 func _warte_auf_raum(rid: String) -> void:
-	var ok := await _warte_bis(func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0)
+	var ok := await _warte_bis(
+		func(): return _raum_id() == rid and _e().in_room and _raum().is_current, 15.0
+	)
 	_pruefe(ok, "Raum %s erreicht" % rid)
 	for i in 3:
 		await process_frame

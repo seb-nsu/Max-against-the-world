@@ -100,12 +100,25 @@ static func schrift() -> Font:
 
 
 ## Platzhalter-Figur zeichnen: Kasten mit Kürzel, Füße bei fuss (Mitte unten).
-static func figur_zeichnen(auf: CanvasItem, fuss: Vector2, groesse: Vector2, kuerzel: String,
-		farbe := FIGUR, drehung := 0.0) -> void:
+static func figur_zeichnen(
+	auf: CanvasItem,
+	fuss: Vector2,
+	groesse: Vector2,
+	kuerzel: String,
+	farbe := FIGUR,
+	drehung := 0.0
+) -> void:
 	auf.draw_set_transform(fuss, drehung, Vector2.ONE)
 	var r := Rect2(Vector2(-groesse.x / 2.0, -groesse.y), groesse)
 	auf.draw_rect(r, farbe)
 	auf.draw_rect(r, FIGUR_RAND, false, 1.0)
-	auf.draw_string(schrift(), r.position + Vector2(2, 10), kuerzel, HORIZONTAL_ALIGNMENT_LEFT, -1,
-		8, Color.WHITE)
+	auf.draw_string(
+		schrift(),
+		r.position + Vector2(2, 10),
+		kuerzel,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		8,
+		Color.WHITE
+	)
 	auf.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
