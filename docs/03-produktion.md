@@ -9,9 +9,9 @@ Diese Datei sammelt alle Absprachen zu Technik, Grafik und Audio an einer Stelle
 | Spielart | 2D-Point-and-Click, Räume frontal mit leichter Tiefe (Figuren werden nach hinten kleiner), zwei spielbare Figuren (Max und Pixel) | Klassische Adventure-Ansicht, wenig Zeichenarbeit, passt zu KI-Hintergründen |
 | Engine | Godot 4 mit dem Plugin Popochiu | Kostenlos, Popochiu bringt Räume, Hotspots, Inventar, Dialoge und Speichern für Point-and-Click mit |
 | Auflösung | 640×360 Pixel, ganzzahlig skaliert: 3-fach auf 1920×1080, 4-fach auf 2560×1440, 6-fach auf 3840×2160; breite Räume bis 1280×360. Festgelegt am 10. November 2026 nach dem ersten Anspielen (vorher 480×270, das in WQHD nicht ganzzahlig aufgeht); die Zahl steht zentral in `tools/aufloesung.py` | Gespielt wird vor allem am Laptop und Rechner; 640×360 skaliert glatt auf Full HD, WQHD und 4K und zeigt mehr Details |
-| Palette | Eine gemeinsame 32-Farben-Palette, z. B. Endesga 32 von Lospec | Alle Bilder, auch fremde, werden darauf umgefärbt und passen zusammen |
+| Palette | Endesga 32 von Lospec als gemeinsame Grundpalette für Figuren, Gegenstände und Oberfläche, mit festgelegten Zusatzfarben je Welt und Figur; Hintergründe je Raum 32 eigene Farben. Die gültige Regel steht in `grafik/00-stil-und-werkzeuge.md` (Palette) | Bilder aus verschiedenen Quellen passen zusammen. Stand 5. Dezember 2026 (Codex-Review): Figurenbögen mit Kostümen, Requisiten und Sonderposen haben mehr Farben als die Grundpalette; geprüft wird die unverkleidete Figur im Raum |
 | Programmierung | Claude schreibt alle Skripte (GDScript) | Du konzentrierst dich auf Grafik, Laufbereiche und Testen |
-| Grafik | KI-gestützt: Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren und Gegenstände mit Retro Diffusion, Nacharbeit in Aseprite | Schnell und einheitlich; Nacharbeit hält die Qualität |
+| Grafik | KI-gestützt: Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite (Ablauf in `grafik/00-stil-und-werkzeuge.md`; Retro Diffusion ist seit 14. November 2026 nur Ersatzweg) | Schnell und einheitlich; Nacharbeit hält die Qualität |
 | Audio | KI-gestützt: ElevenLabs für Stimmen, Geräusche und Musik, ACE-Step lokal für Musik-Experimente, Audacity für Nacharbeit | Ein Abo deckt fast alles ab, lizenzrechtlich sauberer als Suno |
 | Parodien | Keine geschützten Namen, Logos oder Figurendesigns; bekannte Zitate erlaubt, wenn sie als Anspielung erkennbar sind; Parodienamen nie im Titel, Store-Text, Tags, Trailer oder Screenshots; Toadi und Zeldina erscheinen in keinem Marketing-Material (auch nicht in Kapselbildern und Social Media), der Abspann-Pilz wird vor dem Trailer-Schnitt geprüft; Rechtscheck der Namen in `01-konzept.md` | Rechtliche Sicherheit, eigene Witze statt Kopien |
 | KI-Offenlegung | Steam-Formular für KI-Inhalte ausfüllen (Grafik, Musik, Stimmen); jede Erzeugung im KI-Protokoll festhalten; Strategie, Formularangaben und Store-Text unter „KI-Offenlegung“ weiter unten | Pflicht auf Steam, Nachweis bei Rückfragen |
@@ -39,11 +39,11 @@ Diese Datei sammelt alle Absprachen zu Technik, Grafik und Audio an einer Stelle
 | --- | --- | --- |
 | Konzeptbild | ChatGPT oder Gemini | Baustein KONZEPT voranstellen, 16:9; bei Hintergründen ist es die Vorlage für das Spielbild (nächste Zeile), bei Figuren nur Anschauung |
 | Hintergründe | Gemini, dann `tools/pixelieren.py` (seit 10. November 2026); Ersatzweg Retro Diffusion, Modell `rd_plus__environment` | Konzeptbild in voller Größe mit `tools/pixelieren.py` auf 640×360 und 32 Farben umwandeln, danach Nacharbeit von Hand (`grafik/00-stil-und-werkzeuge.md`) |
-| Figuren | Retro Diffusion Cloud, `rd_pro__default` mit Referenzbild, `rd_plus__character_turnaround` | Erst eine Seitenansicht festlegen, dann als Referenz für alles Weitere |
-| Animationen | Retro Diffusion Cloud, `rd_advanced_animation__walking`, `__idle`, `__custom_action` | Nur auf der Website möglich, nicht in der lokalen Erweiterung |
-| Gegenstände | `rd_plus__item_sheet` oder `rd_pro__inventory_items` | Sammelbilder, dann ausschneiden und auf 48×48 bringen |
-| Oberfläche | `rd_pro__ui_panel` | Rahmen und Knöpfe; Schrift immer von Hand |
-| Nacharbeit | Aseprite mit der lokalen Retro-Diffusion-Erweiterung | Palette anwenden, Freistellen, Laufbereich frei lassen, Text von Hand setzen |
+| Figuren | Gemini (Chat, `gemini-bild` oder über Meshy), dann `tools/figur.py sprite` | Erst eine Seitenansicht festlegen, dann als Referenz für alles Weitere |
+| Animationen | Gänge von Menschen: Meshy-Bewegung plus Teile-Rig aus dem gemalten Sprite (`tools/lauf_rig/`); Posen: Posenbögen aus Gemini; Zwischenbilder, Reden und kleine Bewegungen in Aseprite und per Code | Nie direkt aus Gemini (CLAUDE.md); 8 Bilder, automatische Prüfung |
+| Gegenstände | Gemini, dann `tools/figur.py gegenstaende` | Sammelbilder, dann ausschneiden und auf 48×48 bringen |
+| Oberfläche | Claude in Aseprite | Rahmen und Knöpfe; Schrift immer von Hand |
+| Nacharbeit | Aseprite (auch über den Aseprite-MCP) | Palette anwenden, Freistellen, Laufbereich frei lassen, Text von Hand setzen |
 
 **Lokal oder Cloud:** Die lokale Retro-Diffusion-Erweiterung für Aseprite kostet einmalig 65 $ (Lite 20 $) und braucht keine Credits. Sie enthält aber nicht das große Standardmodell der Website und keine Animationen. Die Website rechnet mit Credits ab und ist für Figuren und Animationen nötig. Die Bilder darfst du kommerziell nutzen. Deine Radeon 7900 XT: Laut deiner Info läuft die lokale Version inzwischen auch unter Windows auf AMD; auf der Produktseite steht in einem Entwickler-Kommentar noch „nur Linux“. Vor dem Kauf die Demo testen. Empfehlung: Cloud für Figuren und Animationen, lokal für Hintergründe, Umfärben und Freistellen.
 
@@ -66,6 +66,8 @@ Die Welt-Tabellen führen am 11. November 2026 58 Räume, 131 Figuren, 111 Gegen
 | UI-Panels | etwa 12 | `rd_pro__ui_panel` | 2 h | 24 h |
 | Summe Grafik |  |  |  | rund 800 bis 1.150 h (bei 320×180 waren es 600 bis 800 h; die Zeiten je Stück sind für 480×270 um etwa die Hälfte erhöht geschätzt, weil die Nacharbeit mit der Fläche wächst, das Erzeugen aber nicht; für 640×360 ist die Summe noch nicht neu geschätzt) |
 
+**Stand 5. Dezember 2026 (Codex-Review):** Die Schätzung oben stammt aus der Planung vor dem Bau und rechnet mit Retro Diffusion. Inzwischen sind alle Welten mit Grafik gebaut (Gemini, Meshy, Aseprite); als verbleibende Arbeit taugt die Summe nicht, sonst zählt Gebautes doppelt. Den Restaufwand besser an einem fertigen Abschnitt nach dem ersten Fremdtest messen (`offene-punkte.md`, S6).
+
 ## System 3: Audio mit KI
 
 | Aufgabe | Werkzeug | Absprache |
@@ -82,8 +84,9 @@ Die Welt-Tabellen führen am 11. November 2026 58 Räume, 131 Figuren, 111 Gegen
 | --- | --- | --- |
 | Godot, Popochiu, Git, Audacity, ACE-Step | kostenlos | sofort |
 | Aseprite | etwa 20 $ einmalig | sofort |
-| Retro Diffusion lokal | 65 $ einmalig (Lite 20 $) | nach erfolgreichem Demotest |
-| Retro Diffusion Cloud | Credits nach Verbrauch; geschätzt mehrere hundert Dollar bei etwa 80 Hintergründen und 300 Animationsjobs mit je drei Versuchen | ab den ersten Figuren |
+| Meshy | Credits nach Verbrauch (Bilder 3 bis 9 Credits, Rig und Bewegungen je Figur etwa 20); jede Ausgabe nach Freigabe in `ki-freigaben.csv` | laufend |
+| Gemini-API (`gemini-bild`) | je Bild; nach Freigabe in `ki-freigaben.csv` | laufend |
+| Retro Diffusion | nicht mehr geplant (seit 14. November 2026 nur Ersatzweg, nichts gekauft) | – |
 | GDAI MCP | 19 $ einmalig, optional | wenn Claude Screenshots braucht |
 | ElevenLabs | ab 6 $ im Monat; für die Vollvertonung etwa vier Monate Pro (rund 400 $ nach der alten Schätzung, eher mehr; Rechnung in `04-audio.md`, Sprachausgabe) | Geräusche und Musik laufend, Stimmen am Ende |
 | Steam-Veröffentlichung | 100 $ Gebühr pro Spiel | vor der Steam-Seite |
@@ -217,7 +220,7 @@ Steam fragt im Fragebogen zu den Inhalten zwei Arten ab: vorab erzeugte KI-Inhal
 
 **Angaben im Steam-Formular (vorab erzeugt):**
 
-- Grafik: Hintergründe sind mit einem Bildgenerator erzeugt (Gemini), verkleinert (`tools/pixelieren.py`) und von Hand überarbeitet. Figuren, Animationen und Gegenstände mit Retro Diffusion erzeugt und in Aseprite von Hand nachbearbeitet; Max, Pixel und Opa als KI-Entwurf von Hand nachgezeichnet und animiert.
+- Grafik: Hintergründe sind mit einem Bildgenerator erzeugt (Gemini), verkleinert (`tools/pixelieren.py`) und von Hand überarbeitet. Figuren, Posen und Gegenstände mit Gemini erzeugt (auch über Meshy), Gänge aus Meshy-3D-Bewegungen auf die gemalten Figuren übertragen und in Aseprite von Hand nachbearbeitet; Max, Pixel und Opa als KI-Entwurf von Hand nachgezeichnet und animiert.
 - Audio: Stimmen, Geräusche und Musik mit ElevenLabs (Voice Design, keine geklonten Stimmen echter Personen) und ACE-Step, Nacharbeit in Audacity; Liedtexte von Hand.
 - Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt und von einem Muttersprachler geprüft.
 - Code: mit Claude Code geschrieben.

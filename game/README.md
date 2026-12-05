@@ -5,18 +5,20 @@ Auflösung 640×360 (seit 10. November 2026, vorher 480×270; Maße zentral in `
 Wechsel mit `python3 tools/aufloesung.py --umrechnen ALT NEU`), Pixelgrafik ohne Glättung, ganzzahlig
 skaliert. Text (Nunito) wird in voller Bildschirmauflösung gezeichnet (Stretch-Modus
 „canvas_items“ mit Pixel-Einrasten, `docs/05-spielsysteme.md`, Schrift). Bildschirmfotos aus dem
-laufenden Spiel: `tests/bildschirmfoto.gd`, `tests/bildschirmfoto_menues.gd` und `tests/bildschirmfoto_minispiele.gd` (Aufruf im Kopf der Datei, braucht xvfb-run). Stand (11. November 2026):
-Graubox. Prolog, Welt 1 bis 4, die drei Zwischenspiele mit Reisetasche und das Finale mit Abspann
-sind mit Platzhaltergrafik durchspielbar, die drei Minispiele (Hebel, Rede-Ringen, Zombie-Tanz)
-mit eigener Spielfläche. Grafik und Tondateien fehlen; der Ton ist verdrahtet und spielt bis dahin
-Platzhalter-Töne.
+laufenden Spiel: `tests/bildschirmfoto.gd`, `tests/bildschirmfoto_menues.gd` und `tests/bildschirmfoto_minispiele.gd` (Aufruf im Kopf der Datei, braucht xvfb-run). Stand (5. Dezember 2026): Prolog, Welt 1 bis 4, die drei Zwischenspiele mit Reisetasche und das
+Finale mit Abspann sind mit Pixelgrafik und Animationen durchspielbar (einzelne Platzhalter und Nacharbeiten offen,
+`docs/offene-punkte.md`), die drei Minispiele
+(Hebel, Rede-Ringen, Zombie-Tanz) mit eigener Spielfläche. Tondateien fehlen noch; der Ton ist
+verdrahtet und spielt bis dahin Platzhalter-Töne und Brabbelstimmen (`skripte/klang.gd`).
 
 ## Öffnen und spielen
 
 1. Godot 4.7.2 starten, „Importieren“, `game/project.godot` wählen.
 2. Beim ersten Öffnen importiert Godot alle Dateien. Meldungen über Autoloads, die nicht
    kompilieren, verschwinden nach dem ersten Import; dann einmal neu öffnen.
-3. F5 startet im Wohnzimmer.
+3. F5 startet im Hauptmenü, „Neues Spiel“ beginnt im Wohnzimmer. Beim Beenden meldet Godot
+   ein paar nicht freigegebene Objekte; das ist harmlos. Aseprite-Pfad für Popochiu und die
+   Prüfwerkzeuge (gdlint, GdUnit4): `docs/entwicklerwerkzeuge.md`.
 
 Steuerung: Linksklick benutzt, geht oder redet; Rechtsklick sieht an; Doppelklick auf einen
 Ausgang wechselt sofort den Raum. Gegenstände: anklicken, dann auf das Ziel klicken. Einen

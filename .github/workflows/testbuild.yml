@@ -72,8 +72,10 @@ jobs:
           ./godot --headless --path game --export-release "Web Testbuild" ../build/web/index.html
           test -s build/windows/couch_quest.exe
           test -s build/web/index.pck
+          # Lizenztexte der Schriften, von Godot und Popochiu gehören zum Spiel (licenses/README.md)
+          python3 tools/lizenzen_beilegen.py build/linux build/windows build/web
           # Artefakte verlieren das Ausführbar-Bit: Linux-Build als tar.gz, das behält es
-          tar -czf build/couch_quest_linux.tar.gz -C build/linux couch_quest.x86_64
+          tar -czf build/couch_quest_linux.tar.gz -C build/linux couch_quest.x86_64 lizenzen
 
       - uses: actions/upload-artifact@v4
         with:
