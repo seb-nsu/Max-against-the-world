@@ -55,6 +55,10 @@ treppenhaus:
   # aus dem Bild; übernommen mit --cq-layout=treppenhaus. Laufbereich: Flur vorne plus schmales Band
   # über die Stufen nach oben rechts.
   hintergrund: res://grafik/hintergruende/w0_bg_treppenhaus_v02.png
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  effekte:
+    - {art: partikel, bereich: [170, 90, 150, 140], tempo: [-2, 1.5], leben: [3, 6], dichte: 4, farbe: "#fff0c8", sonst: FI_HEIMKEHR}   # Staub im Fensterlicht
+    - {art: ausschnitt, rect: [198, 16, 48, 76], mitte: [221, 15], bewegung: wackeln, winkel: 0.8, frequenz: 1.3}   # Deckenlampe pendelt leicht
   hintergrund_nach:
     FI_HEIMKEHR: res://grafik/hintergruende/w0_bg_treppenhaus_abend_v01.png       # später Abend, Lampe an
   licht_nach:

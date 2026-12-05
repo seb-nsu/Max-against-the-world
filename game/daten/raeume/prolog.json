@@ -734,6 +734,44 @@
    "licht_nach": {
     "FI_HEIMKEHR": "#b3b8d6"
    },
+   "effekte": [
+    {
+     "art": "partikel",
+     "bereich": [
+      170,
+      90,
+      150,
+      140
+     ],
+     "tempo": [
+      -2,
+      1.5
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 4,
+     "farbe": "#fff0c8",
+     "sonst": "FI_HEIMKEHR"
+    },
+    {
+     "art": "ausschnitt",
+     "rect": [
+      198,
+      16,
+      48,
+      76
+     ],
+     "mitte": [
+      221,
+      15
+     ],
+     "bewegung": "wackeln",
+     "winkel": 0.8,
+     "frequenz": 1.3
+    }
+   ],
    "hintergrund_nach": {
     "FI_HEIMKEHR": "res://grafik/hintergruende/w0_bg_treppenhaus_abend_v01.png"
    },

@@ -199,6 +199,7 @@ zauberstabladen:
   licht: "#dcd0e4"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/schachtel.png, bilder: 6, pos: [170, 86], fps: 8, ablauf: einmalig, pause: [12, 30]}   # W1-B66
+    - {art: partikel, bereich: [40, 60, 150, 150], tempo: [3, 1], leben: [3, 6], dichte: 4, farbe: "#ffe6b0"}   # Staub vom Rundfenster (5.12.)
   hintergrund: res://grafik/hintergruende/w1_bg_zauberstabladen_v01.png
   stimmung: dunkel             # staubiger Laden, nur Licht vom Rundfenster
   tiefe: 0.8

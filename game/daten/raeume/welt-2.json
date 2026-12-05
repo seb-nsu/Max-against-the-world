@@ -1714,6 +1714,36 @@
       16
      ],
      "fps": 5
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      0,
+      200,
+      640,
+      90
+     ],
+     "tempo": [
+      38,
+      -1
+     ],
+     "leben": [
+      1.5,
+      3
+     ],
+     "dichte": 10,
+     "schwanken": 1,
+     "farbe": "#fff0c8",
+     "deckung": 0.9
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      0,
+      145,
+      85,
+      12
+     ]
     }
    ],
    "hintergrund_nach": {
@@ -3060,6 +3090,25 @@
       281
      ],
      "fps": 3
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      190,
+      10,
+      150,
+      180
+     ],
+     "tempo": [
+      1,
+      2
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 5,
+     "farbe": "#fffbe8"
     }
    ],
    "figuren": [
@@ -4408,6 +4457,43 @@
      ],
      "fps": 6,
      "deckung": 0.55
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      330,
+      120,
+      200,
+      120
+     ],
+     "tempo": [
+      -1,
+      1.5
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 4,
+     "farbe": "#fff4d6"
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      365,
+      117,
+      130,
+      10
+     ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      24,
+      205,
+      155,
+      10
+     ]
     }
    ],
    "figuren": [
@@ -5088,6 +5174,24 @@
     ]
    },
    "tiefe": 0.85,
+   "ambiente": {
+    "voegel": {
+     "bereich": [
+      0,
+      10,
+      640,
+      40
+     ]
+    },
+    "blaetter": {
+     "bereich": [
+      0,
+      230,
+      640,
+      110
+     ]
+    }
+   },
    "effekte": [
     {
      "art": "bild",
@@ -5103,6 +5207,26 @@
       10,
       25
      ]
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      100,
+      60,
+      480,
+      180
+     ],
+     "tempo": [
+      6,
+      -1
+     ],
+     "leben": [
+      4,
+      7
+     ],
+     "dichte": 2,
+     "farbe": "#fff6dc",
+     "deckung": 0.8
     }
    ],
    "hintergrund_nach": {

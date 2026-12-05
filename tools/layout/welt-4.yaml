@@ -16,6 +16,10 @@ _figur_alias: {mutter: sitcom_mutter, vater: sitcom_vater, sohn: sitcom_sohn, ge
 testbild:
   farbe: '#9a9a9a'
   hintergrund: res://grafik/hintergruende/w4_bg_testbild_v01.png
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  effekte:
+    - {art: ausschnitt, rect: [0, 0, 64, 240], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand links
+    - {art: ausschnitt, rect: [534, 0, 106, 250], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand rechts
   hintergrund_nach:
     R1: res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png
   skala: 0.9
@@ -276,6 +280,9 @@ kapitolis:
   alias: {frische_bananenschale_im_comic_kanal: bananenschale_im_comic_kanal}
   farbe: '#5a7ad0'
   hintergrund: res://grafik/hintergruende/w4_bg_kapitolis_v01.png
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  ambiente:
+    voegel: {bereich: [0, 10, 640, 30]}   # Tauben über den Dächern
   skala: 0.95
   tiefe: 0.8
   laufbereich: [[90, 300], [230, 218], [350, 218], [600, 300], [640, 300], [640, 358], [0, 358], [0, 320]]
@@ -445,6 +452,13 @@ zappmanns_studio:
   alias: {aufzugtuer_im_studio: ausgang_empfang}
   farbe: '#c0a030'
   hintergrund: res://grafik/hintergruende/w4_bg_zappmanns_studio_v01.png
+  # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
+  effekte:
+    - {art: ausschnitt, rect: [288, 56, 34, 26], bewegung: stoerung, pause: [2, 6], dauer: 0.4}   # Monitorwand: einzelne Bilder stören
+    - {art: ausschnitt, rect: [333, 92, 33, 26], bewegung: stoerung, pause: [3, 8], dauer: 0.4}
+    - {art: ausschnitt, rect: [245, 127, 33, 26], bewegung: stoerung, pause: [3, 8], dauer: 0.4}
+    - {art: glitzern, bereich: [240, 172, 170, 40]}   # Glanz auf dem Goldsofa
+    - {art: bild, bild: 'res://grafik/ambiente/w4_publikum_jubel.png', bilder: 2, pos: [573, 252], fps: 3, sonst: W4_APPLAUS_AUS}   # Publikum jubelt, solange der Applaus an ist (Gemini-Bild 5.12., nur die Silhouetten)
   hintergrund_nach:
     W4_APPLAUS_AUS: res://grafik/hintergruende/w4_bg_zappmanns_studio_applaus_aus_v01.png
     W4_QUOTE_ROT: res://grafik/hintergruende/w4_bg_zappmanns_studio_quote_rot_v01.png

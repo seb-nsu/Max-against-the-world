@@ -221,40 +221,33 @@ func _aufnahme(welt: String, rid: String) -> void:
 	img.save_png(aus + "%s_%s_mitmax.png" % [rid, modus])
 	var cam = raum.get_viewport().get_camera_2d()
 	info.kamera_max = [cam.get_screen_center_position().x, cam.get_screen_center_position().y] if cam else []
-	# Panorama ohne Max
-	var ges := Image.create(breite, 360, false, Image.FORMAT_RGBA8)
-	var mpos: Vector2 = mx.position
-	for px in range(0, breite, 640):
-		var sx := mini(px, breite - 640)
-		mx.position = Vector2(sx + 320, mpos.y)
-		for i in 40:
-			await process_frame
-		mx.visible = false
-		await process_frame
-		await process_frame
-		var im := root.get_texture().get_image()
-		im.convert(Image.FORMAT_RGBA8)
-		im.resize(640, 360, Image.INTERPOLATE_NEAREST)
-		ges.blit_rect(im, Rect2i(0, 0, 640, 360), Vector2i(sx, 0))
-		mx.visible = true
-	mx.position = mpos
+	# Panorama ohne Max. Die Kamera folgt der gepufferten Position der Figur
+	# (PopochiuCharacter.get_buffered_position()), nicht position: Max zu versetzen schob sie nicht
+	# weiter, alle Teile zeigten den linken Ausschnitt (5.12.). Darum die Kamera für die Aufnahme
+	# ausleihen und direkt setzen.
+	var figuren = root.get_node("C")
+	var kam = root.get_node("E").camera
+	var besitzer = figuren.camera_owner
+	figuren.camera_owner = null
+	var kam_pos: Vector2 = kam.position
+	mx.visible = false
+	var hud = root.get_node("Spiel").hud
+	var hud_an: bool = hud.visible if is_instance_valid(hud) else false
+	if is_instance_valid(hud):
+		hud.visible = false  # Porträts und Pfote nicht in jedem Ausschnitt
+	var ges := await _panorama(kam, breite)
 	ges.save_png(aus + "%s_%s.png" % [rid, modus])
 	if modus == "code":
 		var W = root.get_node("Spiel").regeln()
 		W._code_sicht_zeigen(rid)
-		var ges2 := Image.create(breite, 360, false, Image.FORMAT_RGBA8)
-		for px in range(0, breite, 640):
-			var sx := mini(px, breite - 640)
-			mx.position = Vector2(sx + 320, mpos.y)
-			for i in 40:
-				await process_frame
-			var im2 := root.get_texture().get_image()
-			im2.convert(Image.FORMAT_RGBA8)
-			im2.resize(640, 360, Image.INTERPOLATE_NEAREST)
-			ges2.blit_rect(im2, Rect2i(0, 0, 640, 360), Vector2i(sx, 0))
-		mx.position = mpos
+		var ges2 := await _panorama(kam, breite)
 		ges2.save_png(aus + "%s_codesicht.png" % rid)
 		W._code_sicht_weg()
+	mx.visible = true
+	if is_instance_valid(hud):
+		hud.visible = hud_an
+	kam.position = kam_pos
+	figuren.camera_owner = besitzer
 	var f := FileAccess.open(aus + "%s_%s.json" % [rid, modus], FileAccess.WRITE)
 	f.store_string(JSON.stringify(info, "  "))
 	f.close()
@@ -290,3 +283,20 @@ func _warte_bis(bed: Callable, max_s: float) -> bool:
 			return false
 		await process_frame
 	return true
+
+
+## Bild über die ganze Raumbreite: die Kamera in 640er-Schritten versetzen und je Schritt ein Bild
+## aus dem Fenster in das Panorama kopieren.
+func _panorama(kam: Camera2D, breite: int) -> Image:
+	var ges := Image.create(breite, 360, false, Image.FORMAT_RGBA8)
+	for px in range(0, breite, 640):
+		var sx := mini(px, breite - 640)
+		kam.position = Vector2(sx + 320, kam.position.y)
+		kam.reset_smoothing()
+		for i in 40:
+			await process_frame
+		var im := root.get_texture().get_image()
+		im.convert(Image.FORMAT_RGBA8)
+		im.resize(640, 360, Image.INTERPOLATE_NEAREST)
+		ges.blit_rect(im, Rect2i(0, 0, 640, 360), Vector2i(sx, 0))
+	return ges
