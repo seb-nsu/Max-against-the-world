@@ -12,7 +12,7 @@ Maus- und Tastenereignissen spielt. Jeder Klick ist ein Mausereignis an einer Bi
 | `welt-3.txt` | Welt 3 und Zwischenspiel 3 | `welt2_ende` | `welt3_ende` (Dachboden, Zwischenspiel 3 gepackt) |
 | `welt-4.txt` | Welt 4 (alle 13 Rätsel; Tanz-Minispiel über Flimmers Angebot ersetzt) | `welt3_ende` | `welt4_ende` (Empfang, Goldene Fernbedienung im Inventar) |
 | `finale.txt` | Finale: Übergabe, Hilferuf, Schritte 0 bis D (mit Kochlöffel, ohne Modell 08/15), Wohnzimmer, Abspann | `welt4_ende` | Abspann (`FI_ENDE_GESEHEN`), ohne eigenen Endstand |
-| `funde/*.txt` | gezielt nachgestellte Funde (Hand, Waldemar, Kühlung und Stadtstraße) | Kontrollpunkte der Abschnitte | – |
+| `funde/*.txt` | gezielt nachgestellte Funde (Hand, Waldemar, Kühlung und Stadtstraße, R8 über Sonnenbrille und über das zweite Gespräch) | Kontrollpunkte der Abschnitte | – |
 | `anfang/*.json` | feste Anfangsstände je Abschnitt, auf dem Klickweg erzeugt (WF-19) | | |
 
 ## Ankunft und Bedingung abwarten

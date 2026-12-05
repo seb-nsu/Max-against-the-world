@@ -2607,6 +2607,9 @@ func benutzen_fbi_agent(_obj, _x) -> bool:
 		return true
 	if _zaehle("W4_AGENT_GESPRAECHE") == 1:
 		await _szene(["W4_HALL_AGE_0330", "W4_HALL_MAX_0340", "W4_HALL_AGE_0350"])
+	elif _g("R7"):
+		# Dialogweg ohne Brille: Hat Max Opas Nachrichten, holt er das Notizbuch beim zweiten Gespräch selbst raus
+		return await gegenstand_fbi_agent(_obj, "notizbuch")
 	return false
 
 
