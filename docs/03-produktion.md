@@ -14,7 +14,7 @@ Diese Datei sammelt alle Absprachen zu Technik, Grafik und Audio an einer Stelle
 | Grafik | KI-gestützt: Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite (Ablauf in `grafik/00-stil-und-werkzeuge.md`; Retro Diffusion ist seit 14. November 2026 nur Ersatzweg) | Schnell und einheitlich; Nacharbeit hält die Qualität |
 | Audio | KI-gestützt: ElevenLabs für Stimmen, Geräusche und Musik, ACE-Step lokal für Musik-Experimente, Audacity für Nacharbeit | Ein Abo deckt fast alles ab, lizenzrechtlich sauberer als Suno |
 | Parodien | Keine geschützten Namen, Logos oder Figurendesigns; bekannte Zitate erlaubt, wenn sie als Anspielung erkennbar sind; Parodienamen nie im Titel, Store-Text, Tags, Trailer oder Screenshots; Toadi und Zeldina erscheinen in keinem Marketing-Material (auch nicht in Kapselbildern und Social Media), der Abspann-Pilz wird vor dem Trailer-Schnitt geprüft; Rechtscheck der Namen in `01-konzept.md` | Rechtliche Sicherheit, eigene Witze statt Kopien |
-| KI-Offenlegung | Steam-Formular für KI-Inhalte ausfüllen (Grafik, Musik, Stimmen); jede Erzeugung im KI-Protokoll festhalten; Strategie, Formularangaben und Store-Text unter „KI-Offenlegung“ weiter unten | Pflicht auf Steam, Nachweis bei Rückfragen |
+| KI-Offenlegung | Steam-Formular für KI-Inhalte ausfüllen (Grafik, Musik, Stimmen); jede Erzeugung im KI-Protokoll festhalten; Strategie, Formularangaben und Store-Text in `steam-seite.md` | Pflicht auf Steam, Nachweis bei Rückfragen |
 | Vorgehen | Erst ein Vertical Slice (Prolog und Rätsel 1 bis 4 aus Welt 1: 12 Räume, 13 Figuren, etwa 450 Zeilen), dann die Demo mit ganz Welt 1 für die Steam-Seite, dann Serienproduktion; Stufen unter Meilensteine | Früh testen, ob Rätsel und Witz funktionieren |
 | Veröffentlichung | Ein Spiel mit kostenloser Demo (Prolog und Welt 1) statt verkaufter Episoden; die frühere Idee, Prolog und Welt 1 vorab als eigene Episode zu verkaufen, ist damit verworfen (8. November 2026) | Eine Demo sammelt Wunschlisten ohne Bruch; vier Episoden wären vier Veröffentlichungen mit je eigener Steam-Seite |
 | Hauptfiguren | Max, Pixel und Opa entstehen als KI-Entwurf und werden in Aseprite Pixel für Pixel von Hand nachgezogen; alle anderen Figuren KI mit Nacharbeit | Mittelweg zwischen „Hauptfiguren ganz von Hand“ und der freigegebenen KI-Pipeline; die drei Figuren sind in jedem Screenshot und tragen die Store-Seite. Für Pixels Posen darf ein freies Katzen-Asset (CC0) nur als Anschauung neben dem Bild liegen; seine Pixel werden nicht übernommen |
@@ -132,7 +132,7 @@ Preise Stand November 2026, laut [Retro Diffusion auf itch.io](https://astropuls
 | 20 | Mitte Dezember 2026 | Ende November 2026 | Dezember 2026 |
 | 30 | Anfang Dezember 2026 | Ende November 2026 | Dezember 2026 |
 
-Annahmen: Start der Bildarbeit am 15. November 2026, Reihenfolge Welt 1, 2, 3, 4, Finale. Die Steam-Seite braucht den bestandenen Test mit fünf Fremden (Prolog und Welt 1) und fünf echte Screenshots; der Test ist eine Woche nach den Welt-1-Posen möglich. Audio (Musik mit ACE-Step, Geräusche, Stimmen oder Brabbel) braucht kein Gemini und läuft parallel, geschätzt zwei Wochen für Prolog und Welt 1, danach je Welt eine Woche. Die Veröffentlichung hängt nicht mehr am Bau, sondern an Wunschlisten: Demo zum Steam Next Fest im Februar 2027, Veröffentlichung frühestens im Frühjahr 2027 nach Politur, Fremdtests je Welt und Prüfung der englischen Fassung.
+Annahmen: Start der Bildarbeit am 15. November 2026, Reihenfolge Welt 1, 2, 3, 4, Finale. Die Steam-Seite braucht den bestandenen Test mit fünf Fremden (Prolog und Welt 1) und fünf echte Screenshots; der Test ist eine Woche nach den Welt-1-Posen möglich. Audio (Musik mit ACE-Step, Geräusche, Stimmen oder Brabbel) braucht kein Gemini und läuft parallel, geschätzt zwei Wochen für Prolog und Welt 1, danach je Welt eine Woche. Die Veröffentlichung hängt nicht mehr am Bau, sondern an Wunschlisten: Demo zum Steam Next Fest im Juni 2027 (das Fest im Februar 2027 hat Valve am 30. November 2026 abgesagt; Termine in `steam-seite.md`), Veröffentlichung danach nach Politur, Fremdtests je Welt und Prüfung der englischen Fassung.
 
 Ausweichen, wenn das Kontingent bremst: Bilder über das Gemini-Tool (`gemini-bild`, API, kostet je Bild, ohne Tageslimit des Chats) oder Meshy (3 bis 9 Credits je Bild; Kontostand vor jedem Lauf mit `meshy_check_balance` abfragen) für Posenbögen; Varianten eines Raums als Umfärbung mit `tools/stimmung.py` statt neuer Bilder; Tiere und kleine Figuren aus vorhandenen Bögen zusammensetzen.
 
@@ -216,47 +216,9 @@ Nicht automatisieren: Laufbereiche, Hotspot-Umrisse, Freigabe der Pointen und di
 
 **Reihenfolge:** Erst das Grundgerüst, dann der Vertical Slice (Prolog und Welt 1 Rätsel 1 bis 4: 12 Räume, 13 Figuren, etwa 450 Zeilen, Platzhaltergrafik erlaubt), dann testen, dann Grafik und Audio in Serie. Die Stufen stehen unter Meilensteine.
 
-## KI-Offenlegung
+## KI-Offenlegung und Markt
 
-Steam fragt im Fragebogen zu den Inhalten zwei Arten ab: vorab erzeugte KI-Inhalte (mit KI erstellt und mit dem Spiel ausgeliefert) und live erzeugte (KI erzeugt während des Spielens Inhalte). Dieses Spiel hat nur vorab erzeugte Inhalte. Strategie: offen und konkret, weder versteckt noch entschuldigend. Der Absatz steht unten in der Store-Beschreibung, die Angaben im Steam-Formular, und der Abspann nennt die Werkzeuge. Der Text wird vor der Steam-Seite an den tatsächlichen Ablauf angepasst.
-
-**Angaben im Steam-Formular (vorab erzeugt):**
-
-- Grafik: Hintergründe sind mit einem Bildgenerator erzeugt (Gemini), verkleinert (`tools/pixelieren.py`) und von Hand überarbeitet. Figuren, Posen und Gegenstände mit Gemini erzeugt (auch über Meshy), Gänge aus Meshy-3D-Bewegungen auf die gemalten Figuren übertragen und in Aseprite von Hand nachbearbeitet; Max, Pixel und Opa als KI-Entwurf von Hand nachgezeichnet und animiert.
-- Audio: Stimmen, Geräusche und Musik mit ElevenLabs (Voice Design, keine geklonten Stimmen echter Personen) und ACE-Step, Nacharbeit in Audacity; Liedtexte von Hand.
-- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt und von einem Muttersprachler geprüft.
-- Code: mit Claude Code geschrieben.
-- Live erzeugt: nein. Das Spiel erzeugt beim Spielen keine Inhalte mit KI.
-- Nachweis: KI-Protokoll mit Prompt, Datum und Ähnlichkeitsprüfung für jedes Asset.
-
-**Store-Text, deutsch (Entwurf):** „Couch Quest ist ein kleines Indie-Projekt, bei dem KI ein Werkzeug ist und nicht der Autor. Geschichte, Figuren und Rätsel stammen von mir. Grafik und Audio sind mit KI-Werkzeugen entstanden (Gemini, Retro Diffusion, ElevenLabs); die Hintergründe sind mit einem Bildgenerator erzeugt, verkleinert und von Hand überarbeitet, und Max, Pixel und Opa sind von Hand nachgezeichnet und animiert. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, der Code ist mit Claude Code entstanden. Keine Stimme einer echten Person wurde geklont, und das Spiel erzeugt beim Spielen keine Inhalte mit KI.“
-
-**Store-Text, englisch (Entwurf):** „Couch Quest is a small indie project where AI is a tool, not the author. The story, characters and puzzles are mine. Art and audio were made with AI tools (Gemini, Retro Diffusion, ElevenLabs); the backgrounds were generated with an image generator, scaled down and reworked by hand, and Max, Pixel and Grandpa were redrawn and animated by hand. I drafted the dialogue with Claude as a writing partner and edited it myself, and the code was written with Claude Code. No real person’s voice was cloned, and the game generates no AI content while you play.“
-
-## Markt
-
-Stand 9. November 2026. Alle Verkaufszahlen sind Schätzungen von Analyse-Seiten (meist nach der Boxleiter-Methode, 20 bis 60 Verkäufe je Steam-Rezension), keine offiziellen Zahlen.
-
-| Vergleichstitel | Was passt | Zahlen |
-| --- | --- | --- |
-| Lucy Dreaming (2022) | Pixel-Art, Comedy, klassisches Point-and-Click, kleines Studio | 18,99 $, rund 280 Rezensionen, Metacritic 87; geschätzt 4.000 bis 6.000 Kopien, 90.000 bis 105.000 $ brutto, rund 30.000 $ netto für das Studio |
-| Sam & Max: Beyond Time and Space (Remaster) | Comedy-Adventure mit Popkultur-Humor | 19,99 $, rund 520 Rezensionen; geschätzt etwa 18.000 Kopien |
-| Frog Detective 3 | kurzes Comedy-Adventure, sehr gute Bewertungen | 4,99 $, rund 1.900 Rezensionen; geschätzt etwa 58.000 Kopien; zeigt, wie weit Humor trägt, ist aber viel kürzer und billiger |
-| Unforeseen Incidents (2018) | deutsches Studio, Publisher Application Systems Heidelberg, englische Fassung | keine öffentlichen Zahlen; Metacritic 80, später auf Switch |
-
-**Richtwerte:** Das mittlere bezahlte Steam-Spiel nimmt in seiner ganzen Laufzeit nur 1.100 bis 3.500 $ brutto ein; Spiele mit mehr als 100 Rezensionen verkaufen meist 3.000 bis 10.000 Kopien. Im ersten Monat verkauft ein Spiel im Mittel etwa 12 Prozent seiner Wunschlisten zum Start (andere Quellen: 15 bis 25 Prozent); gemütliche Point-and-Click-Spiele mit Pixel-Art liegen eher darüber. Der erste Monat bringt 30 bis 50 Prozent des ersten Jahres.
-
-**Preis:** 17,99 € bzw. 17,99 $ zum Start, Demo kostenlos, 10 bis 15 Prozent Startrabatt. Acht Stunden Spielzeit tragen diesen Preis; Lucy Dreaming und Sam & Max liegen bei 19 bis 20 $.
-
-**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans, die Parodien mögen, und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel USK 6 und PEGI 7, siehe Was noch fehlt, Rechtliches). Die Freigabe ist eine Unbedenklichkeit, keine Empfehlung: Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
-
-**Wunschlisten-Ziel:** 10.000 zum Start, mindestens 7.000. Bei 10.000 Wunschlisten sind 1.200 bis 2.500 Verkäufe im ersten Monat und 3.000 bis 6.000 im ersten Jahr realistisch.
-
-**Rechnung:** 5.000 Kopien zu durchschnittlich 14 $ nach Rabatten ergeben 70.000 $ brutto, nach dem Steam-Anteil von 30 Prozent rund 49.000 $ vor Steuern. Die Kosten von 5.000 bis 9.000 $ sind nach etwa 500 bis 950 Kopien gedeckt.
-
-**Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich klar, weil sie den Markt etwa verdoppelt und nur 300 bis 800 € kostet. Die Vollvertonung lohnt sich ab etwa 10.000 Wunschlisten zu Beginn von Stufe 5; darunter Hauptfiguren vertont und der Rest als Brabbel-Laute.
-
-Quellen: [games-stats.com zu Lucy Dreaming](https://games-stats.com/steam/game/lucy-dreaming/), [steam-revenue-calculator.com](https://steam-revenue-calculator.com/app/1532710/lucy-dreaming), [steamdata.ai Point-and-Click](https://steamdata.ai/best/point-and-click), [Game Oracle: Wishlist to Sales 2025](https://www.game-oracle.com/blog/wishlist-to-sales-2025), [Steam Page Analyzer: Indie Game Revenue](https://www.steampageanalyzer.com/blog/indie-game-revenue-data), [Wikipedia: Unforeseen Incidents](https://en.wikipedia.org/wiki/Unforeseen_Incidents).
+Beides steht seit dem 5. Dezember 2026 in [`steam-seite.md`](steam-seite.md): Formularangaben und Store-Text zur KI-Offenlegung, Vergleichstitel, Wunschlisten-Quoten, Preis, Zielgruppe und Rechnung.
 
 ## Brauchst du einen Level-Editor?
 
