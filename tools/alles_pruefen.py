@@ -31,6 +31,7 @@ SCHRITTE = [
     ("schritt.py", True),               # Review 21.11., AP-03: Schrittweite je Gang          # Review 21.11., AP-02: Redegesten Welt 1 und 2
     ("gesten_pruefen.py", False),
     ("grafik_fundstellen.py", False),   # Review 20.11., AP-05: Welt-3-Grafik ohne Aufruf
+    ("vertonung.py", False),            # Stimmen-Zuordnung, Sprechanweisungen, veraltete Aufnahmen
     ("kaesemann_pruefen.py", False),    # 04.12.: Käsemaske sitzt auf Max' Gesicht
     ("raumfarben.py", True),            # Codex-Tiefenreview 05.12. (E6): Zustandsbilder in den Farben des Grundbilds
     ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
