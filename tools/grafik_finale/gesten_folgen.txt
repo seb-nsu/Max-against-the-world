@@ -32,6 +32,9 @@ zeldina_finale|massband|120|-|fuss|P=p06|R*2,P4*10,R*2
 max|teig_gesicht|120|-|fuss|P=p08|R*2,P1*12,R*2
 max|kopf_schuetteln|120|-|fuss|P=p08|R*2,P2*8,R*2
 max|goldene_fernbedienung|120|-|fuss|P=f11|R*2,P1*10,R*2
+max|mit_drachenei|120|-|fuss|P=f08|R*1,P1*1
+max|mit_kornsack|120|-|fuss|P=f08|R*1,P2*1
+max|mit_energiezelle|120|-|fuss|P=f08|R*1,P3*1
 max|gezogen|110|-|fuss|P=p10|P1*6,P2^24*4
 # Pixel (PF-P09, PF-P11)
 pixel|entsetzt|120|-|fuss|P=p09|R*2,P1*10,R*2

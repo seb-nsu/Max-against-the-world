@@ -38,6 +38,15 @@ static func folgt(sn: String) -> bool:
 	return false
 
 
+## Die XXL-Ziege kommt nur mit in Räume mit eigenem Platz (Marker „Xxl“: Dorfplatz, Troll-Brücke). In
+## Taverne, Schmiede, Zauberstab-Laden und Hoggelwarz verdeckte sie überall Klickflächen (bis 330 px breit)
+## und wartet deshalb draußen; dort hat sie nichts zu tun (Thread „Offene Grafik“, 5.12.).
+static func folgt_hier(sn: String, raum: PopochiuRoom) -> bool:
+	if sn == XXL and not (raum.has_method("has_marker") and raum.has_marker("Xxl")):
+		return false
+	return folgt(sn)
+
+
 ## Räume, in denen die Figur steht, wenn sie nicht folgt.
 static func heimat(sn: String) -> Array:
 	var abnehmer := ["Abstellkammern"] if Zustand.geloest("R11b") else []
@@ -64,7 +73,7 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		Zustand.setze("W1_ERSTE_ZIEGE")
 	var i := 0
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
-		var f := folgt(sn)
+		var f := folgt_hier(sn, raum)
 		var da: bool = f or raum.script_name in heimat(sn)
 		if sn == HUMBERT and raum.script_name == "Taverne":
 			continue  # in der Taverne entscheidet der Raum (Keller, R1b)
@@ -121,7 +130,7 @@ static func begleiter_hinlaufen(raum: PopochiuRoom) -> void:
 	for sn in [ZIEGE, XXL, ZELDINA, GRIMMZAHN, HUMBERT]:
 		if sn == HUMBERT and raum.script_name == "Taverne":
 			continue
-		var f := folgt(sn)
+		var f := folgt_hier(sn, raum)
 		var da: bool = f or raum.script_name in heimat(sn)
 		if f and raum.has_character(sn):
 			var c := C.get_character(sn) as CQFigur

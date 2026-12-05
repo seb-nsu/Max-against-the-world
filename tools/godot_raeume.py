@@ -366,6 +366,7 @@ def baue(abschnitt):
                 "id": pid, "script_name": pascal(pid),
                 "name_key": name_key(pid, gegenstaende.get(pid, {}).get("name", pid)),
                 "rect": p["rect"], "gehe": p.get("gehe", [0, 0]),
+                **({"blick": p["blick"]} if p.get("blick") else {}),
                 "textur": echt_oder(ECHT_PROPS, f"{pid}.png", f"{RES_PLATZHALTER}prop_{pid}.png"),
                 "gegenstand": item, "ansehen": [], "nehmen": None,
                 **({"schatten": True} if p.get("schatten") else {}),
@@ -375,6 +376,7 @@ def baue(abschnitt):
                 raum["hotspots"].append({
                     "id": hid, "script_name": pascal(hid), "name_key": name_key(hid, h["name"]),
                     "rect": h["rect"], "gehe": h.get("gehe", [0, 0]), "ansehen": [],
+                    **({"blick": h["blick"]} if h.get("blick") else {}),
                     **({"versteckt": True} if h.get("versteckt") else {}),
                     **({"boden": True} if h.get("boden") else {}),
                     **sichtbar_bedingung(h),
@@ -394,6 +396,7 @@ def baue(abschnitt):
             lay = {"rect": [s_(4 + (n % 8) * 38), s_(4 + (n // 8) * 20), s_(34), s_(16)], "gehe": [BREITE // 2, s_(160)]}
         o = {"id": oid, "script_name": pascal(oid), "name_key": name_key(oid, anzeige),
              "rect": lay["rect"], "gehe": lay.get("gehe", [0, 0]), "ansehen": [],
+             **({"blick": lay["blick"]} if lay.get("blick") else {}),
              **sichtbar_bedingung(lay)}
         raum["hotspots"].append(o)
         return o

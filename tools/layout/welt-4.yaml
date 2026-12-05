@@ -69,6 +69,7 @@ gluecksrad:
   laufbereich: [[20, 276], [620, 276], [630, 304], [10, 304]]
   effekte:
     - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
+    - {art: ausschnitt, rect: [430, 258, 127, 49], bewegung: glanz, tempo: 0.22, breite: 9, schwelle: 0.5}   # W4-B17: Glanz läuft um das Podest, als drehe es sich
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [320, 300]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 26 px unter der Lauffläche
@@ -461,6 +462,7 @@ zappmanns_studio:
     - {art: ausschnitt, rect: [245, 127, 33, 26], bewegung: stoerung, pause: [3, 8], dauer: 0.4}
     - {art: glitzern, bereich: [240, 172, 170, 40]}   # Glanz auf dem Goldsofa
     - {art: bild, bild: 'res://grafik/ambiente/w4_publikum_jubel.png', bilder: 2, pos: [573, 252], fps: 3, sonst: W4_APPLAUS_AUS}   # Publikum jubelt, solange der Applaus an ist (Gemini-Bild 5.12., nur die Silhouetten)
+    - {art: bild, bild: 'res://grafik/ambiente/w4_band_klatscht.png', bilder: 2, pos: [482, 140], fps: 4, sonst: W4_APPLAUS_AUS}   # W4-B38: die Band klatscht mit (tools/nacharbeit/band_klatscht.py)
   hintergrund_nach:
     W4_APPLAUS_AUS: res://grafik/hintergruende/w4_bg_zappmanns_studio_applaus_aus_v01.png
     W4_QUOTE_ROT: res://grafik/hintergruende/w4_bg_zappmanns_studio_quote_rot_v01.png

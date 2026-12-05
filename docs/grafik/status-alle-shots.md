@@ -9,13 +9,13 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 <!-- zusammenfassung -->
 | Abschnitt | im Spiel | abgedeckt durch andere Grafik | fertig, nicht im Spiel | bewusst zurückgestellt | offen | gesamt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Prolog und Finale (PF) | 57 | 4 | 0 | 0 | 6 | 67 |
+| Prolog und Finale (PF) | 62 | 5 | 0 | 0 | 0 | 67 |
 | Welt 1 (W1) | 94 | 0 | 0 | 0 | 0 | 94 |
-| Welt 2 (W2) | 102 | 0 | 0 | 0 | 1 | 103 |
+| Welt 2 (W2) | 103 | 0 | 0 | 0 | 0 | 103 |
 | weltenübergreifend (WU) | 32 | 0 | 0 | 0 | 0 | 32 |
 | Welt 3 (W3) | 131 | 3 | 0 | 0 | 0 | 134 |
-| Welt 4 (W4) | 131 | 2 | 0 | 1 | 4 | 138 |
-| **gesamt** | **547** | **9** | **0** | **1** | **11** | **568** |
+| Welt 4 (W4) | 135 | 3 | 0 | 0 | 0 | 138 |
+| **gesamt** | **557** | **11** | **0** | **0** | **0** | **568** |
 <!-- /zusammenfassung -->
 
 ## Alle IDs
@@ -47,12 +47,12 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-F02 | Pixel | Figur | pixel.png | – | eingebaut, in main |  |
 | PF-F03 | Pixel, schlafend | Figur | pixel.png, Bewegung schlafen | – | abgedeckt durch andere Grafik (Bewegung schlafen) |  |
 | PF-F04 | Opa Konrad | Figur | opa.png | – | eingebaut, in main |  |
-| PF-F05 | Opa auf dem Sofa | Figur | – | – | nicht eingebaut | Welt 3/4-Szene; Gemini (PC-Sitzung, Freigabe AP-08 bis AP-14) oder Sebastian im Chat |
+| PF-F05 | Opa auf dem Sofa | Figur | – | – | abgedeckt durch andere Grafik | Opa auf dem Sofa ist im Portalbild der Welt 3 zu sehen (`grafik/ambiente/w3_portal.png`, W3-B12); ein eigenes Figurenbild braucht keine Szene (Prüfung 05.12.) |
 | PF-F06 | Oma | Figur | quellen_031220/finale (Figurenblatt) | oma | eingebaut (PR #55) | Stand, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 7 Gesten |
 | PF-F07 | Mutter | Figur | quellen_031220/finale (Figurenblatt) | mutter | eingebaut (PR #55) | Stand, Ruhe/Reden mit Mund, Gang aus dem Lauf-Rig, 3 Gesten |
-| PF-F08 | Max mit Drachenei | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
-| PF-F09 | Max mit Pharaonenkorn | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
-| PF-F10 | Max mit Energiezelle | Figur | – | – | nicht eingebaut | Zwischenspiel, nicht Finale: die Rückkehr läuft im Spiel ohne dieses Bild (Mitbringsel seit AP-09 als Inventarbild); nur nötig, wenn Sebastian es will |
+| PF-F08 | Max mit Drachenei | Figur | – | max: mit_drachenei | eingebaut (Thread Grafik-Reste 05.12.) | Max hält das Drachenei bei der Ankunft im Zwischenspiel (room_dachboden.gd `_mitbringsel_halten`), aus dem Posenbogen `PF-F08-10_max_mitbringsel` (Gemini 05.12.) |
+| PF-F09 | Max mit Pharaonenkorn | Figur | – | max: mit_kornsack | eingebaut (Thread Grafik-Reste 05.12.) | Max hält den Kornsack bei der Ankunft im Zwischenspiel, gleicher Bogen wie PF-F08 |
+| PF-F10 | Max mit Energiezelle | Figur | – | max: mit_energiezelle | eingebaut (Thread Grafik-Reste 05.12.) | Max hält die Energiezelle bei der Ankunft im Zwischenspiel, gleicher Bogen wie PF-F08 |
 | PF-F11 | Max mit Goldener Fernbedienung | Figur | quellen_031220/finale/PF-F11_max_goldene_fernbedienung.png | max: goldene_fernbedienung | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
 | PF-F12 | Opa mit Zündkapsel | Figur | quellen_031220/finale/PF-F12_opa_zuendkapsel.png | opa: zuendkapsel_hoch | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
 | PF-F13 | Oma mit Gabel | Figur | quellen_031220/finale/PF-F13_oma_gabel.png | oma: gabel | eingebaut, auf Zweig (PR #55) | als Geste (tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd) |
@@ -64,7 +64,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-P04 | Opa Finale | Posenbogen | quellen_031220/finale/PF-P04_opa_finale.png | opa: ei_einsetzen, batterie_einlegen, fernbedienung_zielen, suchen | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
 | PF-P05 | Opa Finale 2 | Posenbogen | quellen_031220/finale/PF-P05_opa_finale2.png | opa: klein, zettel_reichen, dirigieren, mehl_lachen | eingebaut, auf Zweig (PR #55) | dirigieren erst für die Abspann-Fotos |
 | PF-P06 | Zeldina Finale | Posenbogen | quellen_031220/finale/PF-P06_zeldina_finale.png | abstauben, decke_ansehen, kuchenteller, massband | eingebaut | Auf dem Blatt zeldina_finale; an FI_RUF_NAR_0060, FI_AUFL_NAR_0190, FI_WOHN_ZEL_0370 |
-| PF-P07 | Roboter-Hausmeister | Posenbogen | – | – | – | Claude über die Gemini-API, nach dem Konzeptblatt der Figur |
+| PF-P07 | Roboter-Hausmeister | Posenbogen | – | hausmeister: spuelen (+ ofentuer_halten) | eingebaut (Thread Grafik-Reste 05.12.) | Gemini-Bogen kam fünfmal leer zurück; Spülen aus der Lesepose gebaut (Teller, Schwamm, Schaum; `tools/nacharbeit/roboter_spuelen.py`), Ruhe im Wohnzimmer (finale.gd `_roboter_spuelt`). Ofentür-Pose gab es schon |
 | PF-P08 | Max Finale | Posenbogen | quellen_031220/finale/PF-P08_max_finale.png | max: teig_gesicht, kopf_schuetteln | eingebaut, auf Zweig (PR #55) | tools/grafik_finale/gesten_finale.py, Regie in game/skripte/gesten_finale.gd |
 | PF-P09 | Pixel Finale | Posenbogen | quellen_031220/finale/PF-P09_pixel_finale_v2.png | pixel: entsetzt | eingebaut, auf Zweig (PR #55) | liegende Pose im Abspann-Foto 5 (abspann_fotos.py) |
 | PF-B16 | Effekt: Aus dem Bildschirm | Effekt | quellen_031220/finale/PF-B16_aus_dem_bildschirm.png | finale_aus_dem_bildschirm | eingebaut, auf Zweig (PR #55) | Max kommt im Finale aus dem Zapp-O-Mat (finale.gd `_kommt`) |
@@ -73,7 +73,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | PF-B19 | Effekt: Zündkapsel glimmt | Effekt | quellen_031220/finale/PF-B19_zuendkapsel_glimmt.png | finale_glimmen | eingebaut, auf Zweig (PR #55) | als Lichtfleck unter dem Ohrensessel gerechnet (tools/grafik_finale/effekte.py) |
 | PF-B20 | Effekt: Kerzen | Effekt | quellen_031220/finale/PF-B20_kerzen.png | finale_kerzen | eingebaut, auf Zweig (PR #55) | Flammen von Hand auf dem gemalten Kuchen, bis der Kuchen angeschnitten ist |
 | PF-G01 | Prolog (1×7) | Gegenstände | – | – | eingebaut, in main |  |
-| PF-G02 | Gegenwart (2×4) | Gegenstände | – | – | nicht eingebaut | im Spiel: Ei, Batterie, Omas Kekse; es fehlen Mehlsack, Einkaufsliste, WLAN-Zettel, Milchflasche, Kuchenstück |
+| PF-G02 | Gegenwart (2×4) | Gegenstände | – | gegenstaende/mehlsack.png | eingebaut (Thread Grafik-Reste 05.12.) | Mehlsack ist die Gegenwart des Kornsacks beim Verwandeln (room_dachboden.gd `_verwandlung_zeigen`); Einkaufsliste, WLAN-Zettel, Milch und Kuchen braucht keine Szene als eigenes Bild (Gesten und gemalter Hintergrund) |
 | PF-G03 | Deko Opas Haus (3×4) | Gegenstände | – | – | abgedeckt durch andere Grafik (ins Dachboden-Bild gemalt) |  |
 | PF-G04 | Zapp-O-Mat 3000 | Gegenstände | – | – | eingebaut, in main |  |
 | PF-G05 | Einsaug-Effekt | Gegenstände | – | – | eingebaut, auf Zweig (PR #55) | Sog am Zapp-O-Mat beim Ende des Prologs (spiel.gd `prolog_beenden`) |
@@ -236,7 +236,7 @@ Stand 2. Dezember 2026 (Review 21.11., WF-13): Zahlen je Abschnitt aus den Tabel
 | W2-P14 | Hieron | Figuren-Pose (Posenbogen) | nacht/W2-P14_hieron.png | hieron_ungeduld | eingebaut, in main (PR #30) |  |
 | W2-P15 | Tiro | Figuren-Pose (Posenbogen) | nacht/W2-P15_tiro.png | tiro_schreiben | eingebaut, in main (PR #30) |  |
 | W2-P16 | Palastschreiber | Figuren-Pose (Posenbogen) | nacht/W2-P16_palastschreiber.png | schreiber_schreiben, schreiber_strecken_gaehnen | eingebaut, in main (PR #30) |  |
-| W2-P17 | Publikum | Figuren-Pose (Posenbogen) | nacht/W2-P17_publikum.png | publikum_einschlafen | nicht eingebaut | Bewegung fertig; Publikum hat noch kein Spiel-Sprite |
+| W2-P17 | Publikum | Figuren-Pose (Posenbogen) | nacht/W2-P17_publikum.png | publikum_einschlafen → ambiente/w2_publikum_einschlafen.png | eingebaut (Thread Grafik-Reste 05.12.) | Drei Zuschauer nicken im Zeitraffer des Rede-Ringens ein und schlafen bis zum Aufwachen (minispiel_ringen.gd `publikum_zeichnen`, `tools/nacharbeit/publikum_ringen.py`) |
 | W2-P18 | Fährmann | Figuren-Pose (Posenbogen) | nacht/W2-P18_faehrmann.png (+1 weitere) | faehrmann_muenze, faehrmann_staken | eingebaut, in main (PR #30) |  |
 | W2-P19 | Steinmetz | Figuren-Pose (Posenbogen) | nacht/W2-P19_steinmetz.png | steinmetz_meisseln, steinmetz_stirn_wischen | eingebaut, in main (PR #30) |  |
 | W2-P20 | Zeremonienmeister | Figuren-Pose (Posenbogen) | nacht/W2-P20_zeremonienmeister.png (+1 weitere) | zeremonienmeister_ankuendigen | eingebaut, in main (PR #30) |  |
@@ -534,7 +534,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-F27 | Zappmann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F28 | Junger Zappmann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
 | W4-F29 | Wettkandidat | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut auf Zweig (PR #48), Stand mit Ruhe und Reden | Lauf und Gesten fehlen noch |
-| W4-F30 | Max als Käsemann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | – | Stand fertig; Käsemann nur im Comic-Kanal (Entscheidungen, W4_FERN_MAX_0280), Einbau mit Reden und Wurf |
+| W4-F30 | Max als Käsemann | Figur | Welt 4/Figuren/ (Gemini, 27.11.; Zuordnung in `tools/grafik_w4/figuren_stand.py`) | Stand-Sprite (`tools/grafik_w4/figuren_stand.py`), zweite Posen als Bildvariante | eingebaut (Prüfung 05.12.) | Käsemann im Comic-Kanal mit Max' ganzem Blatt plus Maske und Umhang (`tools/grafik_w4/kaesemann.py`) und eigenen Gesten; Wurfhand bleibt seit 05.12. bis zum Ende stehen |
 | W4-P01 | Max Fernbedienung | Posenbogen | welt4/posen/W4-P01_max_fernbedienung.png | max: fernbedienung_druecken, fernbedienung_schuetteln, erstarren, suchlauf | eingebaut auf Zweig (PR #60) | – |
 | W4-P02 | Max Lichtröhre | Posenbogen | welt4/posen/W4-P02_max_lichtroehre.png | max: lichtroehre_schwingen, lichtroehre_heben, haende_ansehen | eingebaut auf Zweig (PR #60) | – |
 | W4-P03 | Max Fabrik | Posenbogen | welt4/posen/W4-P03_max_fabrik.png (Streifen q03, Pose 4 aus q03g) | Einzelposen max_posen/fabrik_1 bis 4 (`max_posen_w4.py`) | eingebaut auf Zweig (PR #60) | Rückspulen-Einzelbilder R10c, keine Bewegung |
@@ -544,7 +544,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-P07 | Gerd Glück 2 | Posenbogen | welt4/posen/W4-P07_gerd_glueck_2.png, welt4/posen/W4-P07_gerd_glueck_2_zw.png | gerd_glueck: winken, laecheln_einfrieren, eigenwerbung, praesentieren | eingebaut auf Zweig (PR #60) | – |
 | W4-P08 | Trödel-Experte | Posenbogen | welt4/posen/W4-P08_troedel_experte.png | troedel_experte: schaetzen | eingebaut auf Zweig (PR #60) | – |
 | W4-P09 | Sitcom-Vater | Posenbogen | welt4/posen/W4-P09_sitcom_vater.png, welt4/posen/W4-P09_sitcom_vater_zw.png | sitcom_vater: dose_umklammern, aufspringen, arme_hoch, dose_streicheln | eingebaut auf Zweig (PR #60) | – |
-| W4-P10 | Sitcom-Vater 2 | Posenbogen | welt4/posen/W4-P10_sitcom_vater_2.png, welt4/posen/W4-P10_sitcom_vater_2_zw.png | – (Streifen q10 und z10 gebaut) | nicht verwendet | Vater-Gesten kommen alle aus W4-P09; der Bogen ist Reserve |
+| W4-P10 | Sitcom-Vater 2 | Posenbogen | welt4/posen/W4-P10_sitcom_vater_2.png, welt4/posen/W4-P10_sitcom_vater_2_zw.png | – (Streifen q10 und z10 gebaut) | abgedeckt durch andere Grafik | Vater-Gesten kommen alle aus W4-P09; der Bogen bleibt Reserve (Prüfung 05.12.) |
 | W4-P11 | Sitcom-Mutter | Posenbogen | welt4/posen/W4-P11_sitcom_mutter.png, welt4/posen/W4-P11_sitcom_mutter_zw.png | sitcom_mutter: reden_huefte, augen_verdrehen, lachen | eingebaut auf Zweig (PR #60) | – |
 | W4-P12 | Sitcom-Sohn | Posenbogen | welt4/posen/W4-P12_sitcom_sohn.png, welt4/posen/W4-P12_sitcom_sohn_zw.png | sitcom_sohn: zeigen, arme_verschraenken, schulterzucken | eingebaut auf Zweig (PR #60) | – |
 | W4-P13 | Kommissar | Posenbogen | welt4/posen/W4-P13_kommissar.png, welt4/posen/W4-P13_kommissar_zw.png | kommissar: reden_finger, seufzen, umsehen, notieren, notizbuch_zu, taste_geben | eingebaut auf Zweig (PR #60) | – |
@@ -580,7 +580,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B14 | Geister: Erschrecken und fliehen | Bewegung | welt4/posen/W4-T05_geist.png (auch gespiegelt) | geist: erschrecken, fliehen, flucht | eingebaut auf Zweig (PR #60) | intern W4-T05 |
 | W4-B15 | Pixel: Sternchen nach dem Amboss | Bewegung | welt4/effekte/W4-B15_pixel_sternchen.png (nur die Sterne, `sternchen_frei.py`), welt4/posen/W4-B15b_pixel_benommen.png (Gemini-API 4.12.) | Effekt w4_sternchen, 16 Bilder (`ambiente.yaml`); pixel: benommen (Posen 1, 3, 4; `pixel_breiter.py` 1,25) | eingebaut auf Zweig claude/project-thread-slmu00 (PR #61) | KAPI_MAX_0060 und KAPI_PIX_0070; am Standplatz verdeckt der Amboss-Prop Pixel bis auf den Kopf |
 | W4-B16 | Glücksrad: Rad dreht | Bewegung | – | Code: Raum-Effekt (ausschnitt, regen, blinzeln) | eingebaut (PR #55) | Rad aus dem Hintergrund dreht, solange Gerd redet (tools/layout/welt-4.yaml effekte, cq_raum.gd, 04.12.) |
-| W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | – | nicht eingebaut | Bilder des Bogens unterschiedlich groß, das Podest springt; bleibt gemalt, bis Aseprite-Durchgang |
+| W4-B17 | Glücksrad-Studio: Preis-Podest dreht | Bewegung | quellen_031220/welt4/effekte/W4-B17_podest.png | Effekt „glanz“ (Layout) | eingebaut (Thread Grafik-Reste 05.12.) | Bogen unbrauchbar (Preise wechseln von Bild zu Bild); stattdessen läuft ein Lichtband um das gemalte Podest, als drehe es sich (cq_raum.gd `glanz`) |
 | W4-B18 | Sitcom-Küche: Fondue-Topf blubbert | Bewegung | quellen_031220/welt4/effekte/W4-B18_fonduetopf.png | w4_fonduetopf (4 Bilder) | eingebaut (PR #55) | Schleife über dem gemalten Topf (welt-4.yaml effekte) |
 | W4-B19 | Sitcom-Küche: Lachkonserve wackelt | Bewegung | Prop aus W4-G10 | w4_lachkonserve_wackelt (6 Bilder, tools/nacharbeit/lachkonserve_wackelt.py) | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_MAX_0030 über der Maschine (CQEffekte.BILDER) |
 | W4-B20 | Sitcom-Küche: Keksdose zerspringt | Bewegung | quellen_031220/welt4/effekte/W4-B20_keksdose.png | w4_keksdose | eingebaut (PR #55) | Einmal-Effekt bei W4_SIT_NAR_0580 (CQEffekte.BILDER) |
@@ -589,7 +589,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B23 | Musikvideo-Friedhof: Leuchtfliesen | Bewegung | quellen_031220/welt4/effekte/W4-B23_leuchtfliesen.png | w4_leuchtfliesen (4 Bilder) | eingebaut (PR #55) | Schleife über der gemalten Tanzfläche |
 | W4-B24 | Musikvideo-Friedhof: Discokugel | Bewegung | quellen_031220/welt4/effekte/W4-B24_discokugel.png | w4_discokugel (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B25 | Musikvideo-Friedhof: Hände winken | Bewegung | quellen_031220/welt4/effekte/W4-B25_haende_winken.png (Gemini, 04.12.) | w4_haende_winken (4 Bilder) | eingebaut (PR #55) | Fünf Zombiehände winken versetzt über den gemalten (welt-4.yaml effekte) |
-| W4-B26 | Musikvideo-Friedhof: Tor schwingt auf | Bewegung | quellen_031220/welt4/effekte/W4-B26_tor.png | – | nicht eingebaut | Tor im Bogen höher und schmaler als das gemalte, Pfeiler doppelt; der Hintergrund wechselt ohnehin auf _tor_offen |
+| W4-B26 | Musikvideo-Friedhof: Tor schwingt auf | Bewegung | quellen_031220/welt4/effekte/W4-B26_tor.png | Überblendung des Hintergrunds | eingebaut (Thread Grafik-Reste 05.12.) | Bogen passt nicht (Pfeiler doppelt); das Tor geht durch eine weiche Überblendung zu `_tor_offen` auf (cq_raum.gd `_hg_ueberblenden`, gilt für jeden Hintergrundwechsel im Raum) |
 | W4-B27 | Spukhaus, Keller: Röhrenfernseher | Bewegung | quellen_031220/welt4/effekte/W4-B27_roehrenfernseher.png | w4_roehrenfernseher (4 Bilder) | eingebaut (PR #55) | Schleife, Rauschen |
 | W4-B28 | Spukhaus, Keller: Ketten fallen | Bewegung | quellen_031220/welt4/effekte/W4-B28_ketten.png | w4_ketten | eingebaut (PR #55) | Einmal-Effekt bei W4_KELL_NAR_0270 |
 | W4-B29 | Kapitolis: Amboss fällt | Bewegung | quellen_031220/welt4/effekte/W4-B29_amboss.png | w4_amboss | eingebaut (PR #55) | Einmal-Effekt bei W4_KAPI_NAR_0050 (auf Pixel) und W4_WERB_NAR_0230 |
@@ -601,7 +601,7 @@ Angelegt am 26. November 2026 aus `fertige-prompts/welt-4.md` (138 IDs, noch kei
 | W4-B35 | Werbespot-Set: Stinkwolke | Bewegung | quellen_031220/welt4/effekte/W4-B35_stinkwolke.png | w4_stinkwolke | eingebaut (PR #55) | Einmal-Effekt bei W4_WERB_NAR_0200 |
 | W4-B36 | Empfang: Monitor am Tresen | Bewegung | quellen_031220/welt4/effekte/W4-B36_monitor.png | w4_monitor (4 Bilder) | eingebaut (PR #55) | Schleife |
 | W4-B37 | Zappmanns Studio: Monitorwand | Bewegung | quellen_031220/welt4/effekte/W4-B37_monitorwand.png | – | abgedeckt durch andere Grafik | Bogen hat zwei Reihen Monitore, die gemalte Wand drei; die Wand bleibt gemalt |
-| W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | quellen_031220/welt4/effekte/W4-B38_band_klatscht.png (Gemini, 04.12.) | – | bewusst zurückgestellt | Die gemalte Band steht hinter Quotenanzeige und Kamera; ein Bild darüber würde beide verdecken, und die Bilder des Bogens springen gegeneinander |
+| W4-B38 | Zappmanns Studio: Band klatscht | Bewegung | quellen_031220/welt4/effekte/W4-B38_band_klatscht.png (Gemini, 04.12.) | ambiente/w4_band_klatscht.png | eingebaut (Thread Grafik-Reste 05.12.) | Der Musiker links der Quotensäule reckt die Arme und klatscht, solange der Applaus an ist (`tools/nacharbeit/band_klatscht.py`, Silhouettenfarbe, verdeckt nichts) |
 | W4-B39 | Zappmanns Studio: Quote fällt | Bewegung | quellen_031220/welt4/effekte/W4-B39_quote.png | w4_quote | eingebaut (PR #55) | Einmal-Effekt bei W4_STUD_NAR_0330 über der gemalten Anzeige |
 | W4-B40 | Max: Comic-Look-Wechsel | Bewegung | Shader statt Bildfolge (game/shader/comic_wechsel.gdshader) | ja: Welle aus Rasterpunkten und Tuschestrichen | eingebaut (PR #55) | beim ersten Betreten des Comic-Kanals (welt_4.gd `_comic_welle`); darunter schaltet der Figuren-Shader um (W4-G7). Beleg `prio1/w4_comic_welle.gif` |
 | W4-B41 | Umschalten: Effekt | Bewegung | – | Code: shader/tv_stoerung.gdshader | eingebaut (PR #55) | Zeilen reißen aus, Rauschen, Balken rollt (welt_4.gd `_tv_effekt`, 04.12.; bei „Flackern reduzieren“ ohne Rauschen) |

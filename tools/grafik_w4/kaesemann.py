@@ -25,13 +25,33 @@ DATEN = WURZEL / "game" / "daten" / "figuren"
 GELB, GELB_D, GELB_K = (0xf6, 0xdc, 0x6a), (0xe2, 0xb8, 0x3a), (0xb8, 0x86, 0x2a)
 WEISS, WEISS_S, KONTUR = (0xf4, 0xf4, 0xf8), (0xc6, 0xd6, 0xe7), (0x26, 0x2b, 0x44)
 HAUT, HAAR = (0xe8, 0xb7, 0x96), (0x73, 0x3e, 0x39)
-# Ausnahmen, wo die Augensuche nicht eindeutig ist (Bildnummer in max.png): (y, x) des Auges im Bild, (y, x vorn,
-# x hinten) für zwei Augen oder "keine" (Gesicht nicht zu sehen). Geprüft am Raster aller Bilder (4.12.).
+# Ausnahmen, wo die Augensuche nicht eindeutig ist, je (Bewegung, Bild) in max.json: (y, x) des Auges im Bild,
+# (y, x vorn, x hinten) für zwei Augen oder "keine" (Gesicht nicht zu sehen). Geprüft am Raster aller Bilder (4.12.).
+# Seit 5.12. nach Bewegung statt Bildnummer: Neue oder ersetzte Bewegungen in max.png verschieben die Nummern.
 AUGE_FEST = {
-    87: (86, 163), 89: (84, 166), 121: "keine", 186: (37, 203), 191: (33, 200), 201: (34, 195), 239: (45, 193),
-    242: (42, 191), 258: (38, 218, 205), 273: (62, 191, 179), 288: (45, 214), 289: (47, 214), 290: (49, 214),
-    306: (44, 208), 317: (95, 170), 319: (95, 170), 332: (39, 213, 203), 334: (82, 231), 338: (52, 219),
-    339: (65, 215), 340: (45, 205), 341: (52, 183), 342: (49, 205), 348: (38, 204),
+    ("melken", 2): (86, 163),
+    ("melken", 4): (84, 166),
+    ("handy", 1): (37, 203),
+    ("hexenschuss_gehen", 0): (33, 200),
+    ("hochhalten", 2): (34, 195),
+    ("zeitlupe", 2): (45, 193),
+    ("zeitlupe", 5): (42, 191),
+    ("lichtroehre_schwingen", 3): (38, 218, 205),
+    ("katapult", 3): (62, 191, 179),
+    ("diskus", 4): (45, 214),
+    ("diskus", 5): (47, 214),
+    ("diskus", 6): (49, 214),
+    ("teig_gesicht", 1): (44, 208),
+    ("landung", 1): (95, 170),
+    ("aufrappeln", 1): (95, 170),
+    ("bohne", 1): (39, 213, 203),
+    ("bohne", 3): (82, 231),
+    ("bohne", 7): (52, 219),
+    ("bohne", 8): (65, 215),
+    ("bohne", 9): (45, 205),
+    ("bohne", 10): (52, 183),
+    ("bohne", 11): (49, 205),
+    ("kochloeffel", 4): (38, 204),
 }
 # Hoodie, Jeans und Leuchtstreifen bekommen nie Maskenfarbe (Arm oder Kapuze vor dem Gesicht)
 STOFF = [(0x3a, 0x44, 0x66), (0x5a, 0x69, 0x88), (0x12, 0x4e, 0x89), (0x0c, 0x38, 0x62), (0x0a, 0x2e, 0x52),
@@ -275,6 +295,39 @@ def umhang(b, welle):
     b[rand, :3] = KONTUR
 
 
+def eigene_gesten_behalten(sp, d, gesamt, w, h, spalten):
+    """Die eigenen Gesten des Käsemanns (heldenpose, werfen … aus tools/grafik_w4/gesten_w4.py) stehen im alten
+    Blatt hinter Max' Bildern. Sie werden übernommen und wieder hinten angehängt, damit ein neuer Lauf nach einer
+    Änderung an max.png sie nicht löscht (5.12.)."""
+    jp, pp = DATEN / "max_kaesemann.json", FIG / "max_kaesemann.png"
+    if not jp.exists() or not pp.exists():
+        return sp
+    alt = json.loads(jp.read_text(encoding="utf-8"))
+    if alt.get("bild") != [w, h]:
+        return sp
+    altbild = np.asarray(Image.open(pp).convert("RGBA"))
+    sp_alt = int(alt.get("spalten", 0)) or 10 ** 6
+    eigene = [(n, a) for n, a in alt["animationen"].items() if n not in d["animationen"]]
+    zellen = []
+    for name, a in sorted(eigene, key=lambda e: int(e[1]["von"])):
+        neu = dict(a, von=gesamt + len(zellen))
+        for i in range(int(a["bilder"])):
+            r, c = divmod(int(a["von"]) + i, sp_alt)
+            zellen.append(altbild[r * h:(r + 1) * h, c * w:(c + 1) * w])
+        d["animationen"][name] = neu
+    if not zellen:
+        return sp
+    n = gesamt + len(zellen)
+    zeilen = (n + spalten - 1) // spalten if spalten < 10 ** 6 else 1
+    breite = (min(n, spalten) if spalten < 10 ** 6 else n) * w
+    gross = np.zeros((zeilen * h, breite, 4), np.uint8)
+    gross[:min(sp.shape[0], gross.shape[0]), :min(sp.shape[1], breite)] = sp[:gross.shape[0], :breite]
+    for k, z in enumerate(zellen):
+        r, c = divmod(gesamt + k, spalten)
+        gross[r * h:(r + 1) * h, c * w:(c + 1) * w] = z
+    return gross
+
+
 def main():
     d = json.loads((DATEN / "max.json").read_text(encoding="utf-8"))
     w, h = d["bild"]
@@ -293,7 +346,8 @@ def main():
         welle = 2 if name.startswith("walk") and i % 2 else 0
         umhang(b, welle)
         o = original[r * h:(r + 1) * h, c * w:(c + 1) * w]
-        maske(b, o, AUGE_FEST.get(n))
+        maske(b, o, AUGE_FEST.get((name, i)))
+    sp = eigene_gesten_behalten(sp, d, gesamt, w, h, spalten)
     Image.fromarray(sp).save(FIG / "max_kaesemann.png")
     d["quelle"] = "tools/grafik_w4/kaesemann.py (Max' Blatt mit Käsemaske und Umhang)"
     (DATEN / "max_kaesemann.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

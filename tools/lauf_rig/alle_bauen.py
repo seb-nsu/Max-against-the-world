@@ -30,6 +30,7 @@ FIGUREN = {
     "moderwort": ("gehen2", "moderwort", "walk"), "waldemar": ("gehen2", "waldemar", "walk"),
     "faehrmann": ("gehen2", "faehrmann", "walk"), "hermes": ("joggen2", "hermes", "joggen"),
     "archimedes_handtuch": ("heureka2", "archimedes_handtuch", "heureka"),
+    "toadi": ("rennen2", "toadi", "walk"),
 }
 
 

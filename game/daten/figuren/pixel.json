@@ -253,13 +253,15 @@
    "von": 73,
    "bilder": 8,
    "ms": 70,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "gehen_vorn": {
    "von": 81,
    "bilder": 8,
    "ms": 70,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 40
   },
   "walk": {
    "von": 89,

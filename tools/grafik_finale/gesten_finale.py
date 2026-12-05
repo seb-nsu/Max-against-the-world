@@ -26,6 +26,9 @@ MAX_HELL = ["--haar", "181425:733e39:0.3", "--farbtausch", "5a6988:3a4466"]   # 
 
 # figur, quelle, bogen, posen, weitere Optionen (ein absoluter Bogenpfad gilt statt des Ordners)
 NA = "/mnt/project-files/prio1/quellen_031220/nacharbeit/"
+# Grafik-Reste 5.12. (Thread „Offene Grafik und Animationen“); Bögen auch auf E: unter generiert/gemini/finale/grafik-reste
+GR = "/mnt/project-files/grafik-reste-0512/quellen/"
+GOLD = ["--zusatzfarben", "fee761,feae34,f77622", "--farben", "26"]
 BOEGEN = [
     ("oma", "p01", "PF-P01_oma", 4, []),
     ("oma", "p02", "PF-P02_oma2", 3, []),
@@ -60,6 +63,8 @@ BOEGEN = [
                                                                 "--haar", "181425:733e39:0.5", "--zusatzfarben",
                                                                 "f4f4f8,c0cbdc,8b9bb4,8fb4d8,5b6ee1", "--farben", "30"]),
     # Zwischenspiel 3: Pixel schläft auf dem gestreiften Handtuch aus Welt 3 (W3-N-05); kein Stand im Bild, Höhe fest
+    # Zwischenspiele (PF-F08 bis F10): Max landet mit dem Mitbringsel im Arm (Ei, Kornsack, Energiezelle)
+    ("max", "f08", GR + "PF-F08-10_max_mitbringsel", 3, MAX_HELL + GOLD),
     ("pixel", "w3n05", NA + "W3-N05_pixel_handtuch", 1, ["--hoehe", "44", "--zusatzfarben", "2ce8f5,1ba8b8,f4f4f8",
                                                          "--farben", "24"]),
 ]
@@ -160,6 +165,23 @@ def nur_groesster_teil(stamm, pose):
     Image.fromarray(a).save(str(stamm) + ".png")
 
 
+# PF-F08: Rot der Turnschuhe landet in der Umrechnung auch im Halsschatten; oben (Kopf und Hals) auf den Hautschatten.
+def hals_ohne_rot(stamm):
+    m = json.loads(Path(str(stamm) + ".json").read_text(encoding="utf-8"))
+    w = m["bild"][0]
+    a = np.asarray(Image.open(str(stamm) + ".png").convert("RGBA")).copy()
+    for i, key in enumerate(m["folge"]):
+        if key == "R":
+            continue
+        t = a[:, i * w:(i + 1) * w]
+        ys = np.nonzero(t[..., 3].any(1))[0]
+        oben = t[:int(ys.min() + 0.45 * (ys.max() - ys.min()))]
+        for von in ("e43b44", "a22633"):
+            treffer = (oben[..., :3] == hex_rgb(von)).all(-1) & (oben[..., 3] > 0)
+            oben[treffer, :3] = hex_rgb("c28569")
+    Image.fromarray(a).save(str(stamm) + ".png")
+
+
 # PF-B06: das Riegelblech an der Wand (Pose 1 und 3) gehört nicht zur Figur; im Spiel sitzt der Riegel an der Luke.
 OHNE = {"b06": [(452, 228, 480, 315), (1290, 225, 1352, 300)]}
 
@@ -194,6 +216,8 @@ def main():
             nur_groesster_teil(arbeit / figur / "bewegungen" / f"{figur}_{q}", 1)
         if q == "b06":   # Rest vom Riegelblech neben der Hand
             nur_groesster_teil(arbeit / figur / "bewegungen" / f"{figur}_{q}", 3)
+        if q == "f08":
+            hals_ohne_rot(arbeit / figur / "bewegungen" / f"{figur}_{q}")
         if q == "w2p62":
             jeans_und_blase(arbeit / figur / "bewegungen" / f"{figur}_{q}")
     figuren = sorted({f for f, q, *_ in BOEGEN if q in nur}) if nur else []

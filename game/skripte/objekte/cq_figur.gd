@@ -361,7 +361,7 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		if rueckwaerts:
 			schauen_zu(2.0 * global_position.x - ziel.x)
 		# Beine im Takt des Wegs (AP-03, R5-AN-09): eigener Faktor statt des Raum-Faktors aus _play_walk
-		_gang_tempo(_bein_faktor(gang, tempo))
+		_gang_tempo(_bein_faktor(_gang_in_richtung(gang, ziel), tempo))
 	else:
 		schauen_zu(ziel.x)
 	var t := create_tween()
@@ -890,7 +890,7 @@ func _play_walk(target_pos: Vector2) -> void:
 		geste_laeuft = false
 		geste_gehalten = false
 	super(target_pos)
-	_gang_tempo(_bein_faktor(walk_animation, current_walk_speed))
+	_gang_tempo(_bein_faktor(_gang_in_richtung(walk_animation, target_pos), current_walk_speed))
 
 
 ## Schrittweite und Lauftempo (AP-03, Review 21.11., R5-AN-09): tools/schritt.py schreibt je Gang
@@ -911,6 +911,25 @@ func gang_tempo_natuerlich(gang := "walk") -> float:
 	if not a.has_meta("schritt_px") or a.length <= 0.0:
 		return 0.0
 	return float(a.get_meta("schritt_px")) * absf(scale.x) / a.length
+
+
+## CX-2 (Codex-Review 5.12.): Auf fast senkrechten Wegen spielt Popochiu walk_d oder walk_u (gehen_vorn,
+## gehen_hinten, bei Pixel 70 ms statt 30 ms je Bild). Der Beinfaktor rechnet dann mit deren schritt_px,
+## nicht mit der Schrittweite des Seitengangs. Gleiche Winkelgrenze wie Popochiu (67,5 bis 112,5 Grad).
+func _gang_in_richtung(gang: String, ziel: Vector2) -> String:
+	if gang != "walk":
+		return gang
+	var d := ziel - global_position
+	if d.length() < 1.0:
+		return gang
+	var winkel := rad_to_deg(absf(atan2(d.y, d.x)))
+	if winkel < 67.5 or winkel > 112.5:
+		return gang
+	var richtung := "walk_d" if d.y > 0.0 else "walk_u"
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap and ap.has_animation(richtung) and ap.get_animation(richtung).has_meta("schritt_px"):
+		return richtung
+	return gang
 
 
 func _bein_faktor(gang: String, tempo: float) -> float:

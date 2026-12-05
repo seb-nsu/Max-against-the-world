@@ -22,6 +22,12 @@ LR = WURZEL / "tools" / "lauf_rig" / "figuren"
 
 # Figur: [(Animation, Streifen, Bilder, ms, Schleife)]
 EINBAU = {
+    # Max (Thread „Offene Grafik“, 5.12.): Füße kippen nur noch halb so weit (fuss_faktor 0.5), vorher stand der
+    # hintere Schuh fast senkrecht auf der Spitze
+    "max": [("walk", LR / "max" / "gehen2.png", 8, 60, True)],
+    # Toadi (5.12.): der gemalte Lauf zeigte in drei von acht Bildern nur ein Bein und tauschte nah/fern; jetzt
+    # Teile-Rig mit dem Meshy-Rennclip (tools/lauf_rig/figuren/toadi, Streifen „rennen2“)
+    "toadi": [("walk", LR / "toadi" / "rennen2.png", 8, 75, True)],
     "kommissar": [("walk", LR / "kommissar" / "gehen2.png", 8, 100, True)],
     "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen2.png", 8, 110, True)],
     # Stand schaut nach links: Rig auf dem gespiegelten Stand, Bilder einzeln zurückgespiegelt

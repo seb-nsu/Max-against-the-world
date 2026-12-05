@@ -106,5 +106,6 @@
  ],
  "dicke_ober": 14,
  "dicke_unter": 12,
- "dicke_saum": 15
+ "dicke_saum": 15,
+ "fuss_faktor": 0.5
 }

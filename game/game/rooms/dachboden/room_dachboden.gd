@@ -911,10 +911,22 @@ func rest_offen(nr: int) -> bool:
 
 func zs_ankunft(nr: int) -> void:
 	await _vom_bildschirm_weg()
-	await Spiel.szene(_zs_schritte(nr, ZS_TEILE[nr].ankunft))
+	await Spiel.szene([_mitbringsel_halten.bind(nr)] + _zs_schritte(nr, ZS_TEILE[nr].ankunft))
 	Zustand.setze("ZS%d_ANKUNFT" % nr)
 	ruhe_anwenden()  # Zwischenspiel 3: Pixel legt sich jetzt aufs Handtuch (CQGestenEinsatz.RUHE)
 	Spielstand.autospeichern()
+
+
+## PF-F08 bis F10: Max landet mit dem Mitbringsel im Arm („landet auf dem Boden, Ei im Arm“) und hält es,
+## bis die Ankunft vorbei ist; danach gibt er es Opa selbst (Gegenstand auf Opa).
+const MITBRINGSEL_GESTE := {1: "mit_drachenei", 2: "mit_kornsack", 3: "mit_energiezelle"}
+
+
+func _mitbringsel_halten(nr: int) -> void:
+	var sn := Bauplan.gegenstand_script_name(MITBRINGSEL.get(nr, ""))
+	if not (C.Max is CQFigur) or sn.is_empty() or not I.is_item_in_inventory(sn, C.Max):
+		return
+	C.Max.geste(MITBRINGSEL_GESTE[nr], false, CQFigur.GESTE_HALTEN)
 
 
 func zs_uebergabe(nr: int) -> void:
@@ -1000,6 +1012,27 @@ func _verwandlung_zeigen() -> void:
 		t.tween_interval(0.4)
 		t.tween_property(_mitbringsel_bild, "modulate", Color(1.3, 1.25, 1.1, 1.0), 0.2)
 		t.parallel().tween_property(_mitbringsel_bild, "scale", _mitbringsel_bild.scale * 0.75, 0.2)
+		# PF-G02: Mit dem Plopp wird das Mitbringsel zur Gegenwart-Fassung (Hühnerei, Mehlsack, Batterie)
+		var neu: String = GEGENWART.get(zwischenspiel(), "")
+		if not neu.is_empty() and ResourceLoader.exists(neu):
+			t.tween_callback(func(): _gegenwart_bild(load(neu)))
+			t.tween_property(_mitbringsel_bild, "modulate", Color.WHITE, 0.25)
+
+
+const GEGENWART := {
+	1: "res://grafik/gegenstaende/ei.png",
+	2: "res://grafik/gegenstaende/mehlsack.png",
+	3: "res://grafik/gegenstaende/energiezelle_batterie.png"
+}
+
+
+func _gegenwart_bild(bild: Texture2D) -> void:
+	if not is_instance_valid(_mitbringsel_bild):
+		return
+	_mitbringsel_bild.texture = bild
+	_mitbringsel_bild.offset = Vector2(0, -bild.get_height() / 2.0)
+	# Die Gegenwart-Fassung ist kleiner als das Mitbringsel: in Inventargröße, ohne die Drachenei-Skala
+	_mitbringsel_bild.scale = Vector2.ONE * 0.6
 
 
 func _staubwolke_zeigen() -> void:
