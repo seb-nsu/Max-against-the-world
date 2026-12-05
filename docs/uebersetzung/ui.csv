@@ -388,6 +388,8 @@ UI_OPT_ANZEIGE,Anzeige,Display
 UI_OPT_SPIEL,Spiel,Game
 UI_OPT_STEUERUNG,Steuerung,Controls
 UI_OPT_BARRIEREFREI,Barrierefreiheit,Accessibility
+UI_OPT_LIZENZEN,Lizenzen,Licenses
+UI_OPT_LIZENZEN_HILFE,"Couch Quest nutzt diese freien Teile. Danke an alle, die sie gebaut haben.","Couch Quest uses these free components. Thanks to everyone who built them."
 UI_OPT_GESAMT,Gesamtlautstärke,Master volume
 UI_OPT_MUSIK,Musik,Music
 UI_OPT_GERAEUSCHE,Geräusche,Sound effects

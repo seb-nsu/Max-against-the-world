@@ -232,7 +232,7 @@ func _hauptmenue(spiel, einst) -> void:
 	menue._ausloesen(3)
 	await _warten()
 	var opt = menue.unter_offen()
-	pruefe(opt != null and opt._reiter.get_tab_count() == 5, "Optionen mit fünf Reitern")
+	pruefe(opt != null and opt._reiter.get_tab_count() == 6, "Optionen mit sechs Reitern")
 	pruefe(
 		(
 			opt._schalter_aus.is_empty()
@@ -256,7 +256,7 @@ func _hauptmenue(spiel, einst) -> void:
 	rb.action = "cq_reiter_zurueck"
 	opt._unhandled_input(rb)
 	opt._unhandled_input(rb)
-	pruefe(opt._reiter.current_tab == 4, "LB: zurück, vom ersten zum letzten Reiter")
+	pruefe(opt._reiter.current_tab == 5, "LB: zurück, vom ersten zum letzten Reiter")
 	TranslationServer.set_locale("en")
 	opt.zurueck.emit()
 	await _warten()

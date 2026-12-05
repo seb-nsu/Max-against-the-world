@@ -28,6 +28,9 @@ const SCHLIESSEN := -2
 const EBENE_ANZEIGEN := 9
 const EBENE_WAEHLEN := 13
 const EBENE_FANG := 12
+## Freier Rand zwischen zwei Reihen. Mit 1 px lagen die Reihen Kante an Kante, und ein Klick knapp
+## unter „Kopie“ traf schon „Hausschuhe“ (Klick-Durchspieltest 04.12., W3-15)
+const REIHEN_ABSTAND := 3.0
 
 ## Je Wort: {oid, wort, knopf}; der Index ist die Antwort von waehlen()
 var woerter: Array = []
@@ -189,15 +192,15 @@ func _process(_delta: float) -> void:
 			var oben := INF
 			var unten := -INF
 			for b in belegt:
-				if b.grow(1.0).intersects(rechteck):
+				if b.grow(REIHEN_ABSTAND).intersects(rechteck):
 					oben = minf(oben, b.position.y)
 					unten = maxf(unten, b.end.y)
 			if oben == INF:
 				break
-			if oben - g.y - 1.0 >= 2.0:
-				rechteck.position.y = oben - g.y - 1.0
+			if oben - g.y - REIHEN_ABSTAND >= 2.0:
+				rechteck.position.y = oben - g.y - REIHEN_ABSTAND
 			else:
-				rechteck.position.y = unten + 1.0
+				rechteck.position.y = unten + REIHEN_ABSTAND
 		belegt.append(rechteck)
 		r.knoten.position = rechteck.position.round()
 		r.knoten.size = g

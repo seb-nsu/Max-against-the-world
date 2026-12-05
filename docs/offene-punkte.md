@@ -117,9 +117,6 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
-| W3-6 | Sonne und Mond in der Stadtstraße (Klickfläche y 24 bis 40) liegen auf Höhe der Porträtleiste. Gemessen 04.12.: bei Kamera x 280 ist die Sonne an 36 von 36 Stellen anklickbar, bei Kamera ganz rechts (x 590) nur an 5, sonst liegt Max' Porträt darüber. Der Hotspot „Mond“ fehlte in der Szene und ist nachgebaut | Klickfläche tiefer legen oder Porträts dort ausblenden (AP-17) | `tools/layout/welt-3.yaml` |
-| W3-15 | Code-Sicht Büro 50: Der Wortknopf „Kopie“ der Kaffeetasse nimmt Klicks in seiner Mitte nicht an, „Hausschuhe“ liegt darüber (Klick-Durchspieltest 04.12., `welt-3.txt` Zeile 194) | Claude: Knöpfe der Code-Sicht entzerren | `game/skripte/` (Code-Sicht) |
-| W3-17 | Welt-1-Begleiter, die beim Speichern noch nicht bei Max stehen (Zeldina direkt nach R9 im Luftschloss), springen nach dem Laden an ihren Platz neben Max; nach der Lösungsszene sollten sie gleich hinlaufen (`begleiter_hinlaufen`). Kosmetisch, Klick-Durchspieltest meldet es als Hinweis | Claude: nach R9 `begleiter_hinlaufen` aufrufen | `game/skripte/welt_1.gd` |
 | W3-14 | Rest aus AP-11 (Workflow), Stand 03.12.: erledigt sind Statusliste aus den Daten (`shot_status.py`), KI-Protokoll mit Status, Kosten und Freigabe (`tools/ki_protokoll.py`), Lauf-Rig im Repo (`tools/lauf_rig/`, AP-00), CI-Cache und Pfadfilter, Werkzeug-Schalter im `liesmich.md`. Offen: Ist-Kosten Welt 3 mit Kontostand, Originale als PNG | Sebastian: Kontostand AI Studio nennen | `lessons-learned.md` Abschnitt 8 |
 
 ## Welt 4, Grafik (26. November 2026)
@@ -147,7 +144,6 @@ Zweite Meinung von Codex (Technik, Animation, Konzept, Skript), geprüft gegen m
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
 | CX-2 | Pixel läuft seitlich mit 30 ms, vorn und hinten mit 70 ms je Bild; der Tempoausgleich rechnet für alle Richtungen mit der Schrittweite des Seitengangs | Claude: GIF in Spieltempo ansehen, bei Rutschen `schritt_px` je Richtung messen | `cq_figur.gd` (`_bein_faktor`) |
-| CX-4 | Lizenzen auch im Spiel selbst zeigen (Menüpunkt oder Abspann), nicht nur als Ordner neben dem Build | vor der Veröffentlichung, braucht neue UI-Zeilen | `licenses/README.md` |
 
 ## Codex-Tiefenreview (5. Dezember 2026)
 

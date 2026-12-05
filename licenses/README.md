@@ -3,7 +3,9 @@
 Lizenztexte aller mitgelieferten Fremd-Assets. Jede Datei hier gehört auch in den Abspann.
 `tools/lizenzen_beilegen.py` legt die Texte der Teile, die im Spiel stecken, nach dem Export als
 Ordner `lizenzen/` neben jeden Build (Linux, Windows, Web; aufgerufen in `testbuild.yml` und
-`web.yml`, seit dem Codex-Review vom 5. Dezember 2026). Neue Fremdteile dort in `IM_SPIEL` eintragen.
+`web.yml`, seit dem Codex-Review vom 5. Dezember 2026). Im Spiel stehen dieselben Texte im Reiter
+„Lizenzen“ der Optionen (CX-4, aus `game/daten/lizenzen.json`, das dasselbe Skript ohne Ordner-Angabe
+schreibt). Neue Fremdteile dort in `IM_SPIEL` eintragen, danach `python3 tools/alles_pruefen.py --erzeugen`.
 
 | Asset | Datei im Spiel | Lizenz | Lizenztext |
 | --- | --- | --- | --- |
