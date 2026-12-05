@@ -1058,7 +1058,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände. | Szene: Aufgeben |
 | W4\_STUD\_ZAP\_0370 | Zappmann | Null. Niemand. Nicht mal ich. | leise |
 | W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt. |  |
-| W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, der Backofen ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |
+| W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |
 | W4\_STUD\_MAX\_0400 | Max | Der Backofen? | nimmt die Fernbedienung |
 | W4\_STUD\_ZAP\_0410 | Zappmann | Lange Geschichte. Frag ihn. | steht langsam auf |
 | W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ. | Kaskade; Pixel-Andeutung |

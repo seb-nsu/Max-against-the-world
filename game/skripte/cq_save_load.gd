@@ -79,13 +79,28 @@ func save_game(slot := 1, description := "") -> bool:
 		raum = PopochiuUtils.r.current.script_name if PopochiuUtils.r.current else "",
 		popochiu = daten_sammeln(description),
 	}
-	var f := FileAccess.open(platz_pfad(slot), FileAccess.WRITE)
-	if not f:
+	if not datei_schreiben(platz_pfad(slot), JSON.stringify(datei, "\t")):
 		PopochiuUtils.print_error("Spielstand %s nicht schreibbar" % platz_pfad(slot))
 		return false
-	f.store_string(JSON.stringify(datei, "\t"))
-	f.close()
 	_telemetrie("gespeichert", slot)
+	return true
+
+
+## Sicher schreiben (Codex-Review 05.12.): erst in eine Nachbardatei, Ergebnis prüfen, dann den
+## alten Stand ersetzen. Bricht das Schreiben ab, bleibt der bisherige Spielstand erhalten.
+static func datei_schreiben(pfad: String, text: String) -> bool:
+	var neu := pfad + ".neu"
+	var f := FileAccess.open(neu, FileAccess.WRITE)
+	if not f:
+		return false
+	var ok := f.store_string(text)
+	f.close()
+	if not ok or f.get_error() != OK or FileAccess.get_file_as_string(neu) != text:
+		DirAccess.remove_absolute(neu)
+		return false
+	if DirAccess.rename_absolute(neu, pfad) != OK:
+		DirAccess.remove_absolute(neu)
+		return false
 	return true
 
 
@@ -131,8 +146,15 @@ func datei_lesen(slot: int) -> Dictionary:
 	if not FileAccess.file_exists(platz_pfad(slot)):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(platz_pfad(slot)))
-	if not d is Dictionary or not d.has("popochiu"):
+	if not d is Dictionary or not d.get("popochiu") is Dictionary:
 		PopochiuUtils.print_error("Spielstand %s ist beschädigt" % platz_pfad(slot))
+		return {}
+	# Spielstand aus einer neueren Spielversion: nicht anwenden, sonst gehen Daten verloren
+	if int(d.get("version", 0)) > VERSION:
+		PopochiuUtils.print_error(
+			"Spielstand %s stammt aus einer neueren Spielversion (%d > %d)"
+			% [platz_pfad(slot), int(d.get("version", 0)), VERSION]
+		)
 		return {}
 	return umwandeln(d)
 

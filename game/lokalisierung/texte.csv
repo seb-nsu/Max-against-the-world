@@ -4169,6 +4169,8 @@ W2_FINA_PIX_0140,"Drei Würfe, drei Wahrzeichen. Die Menschheit wird Jahrtausend
 W2_FINA_PIX_0140_2,"Ich sage nichts dazu. Ich war nicht dabei, ich habe nichts gesehen, und ich kenne dich nicht.","I shall say nothing about it. I was not there, I saw nothing, and I do not know you."
 W2_FINA_MAX_0150,Und jetzt der echte Wurf. Womit werf ich?,And now the real throw. What do I throw?
 W2_FINA_NAR_0160,Der Diskus fliegt. Weit. Sehr weit. Die Kurzschrift-Kratzer pfeifen im Wind.,The discus flies. Far. Very far. The shorthand scratches whistle in the wind.
+W2_FINA_NAR_0165,Die Wurfscheibe fliegt. Weit. Sehr weit.,The flying disc flies. Far. Very far.
+W2_FINA_NAR_0165_2,Die Antike starrt auf „Klassenfahrt 7b“ und entziffert nichts.,"Antiquity stares at ""Class trip 7b"" and deciphers nothing."
 W2_FINA_NAR_0170,Der Teller fliegt. Ordentlich. Glänzend. Landet mit einem Pling.,The plate flies. Decently. Shiny. Lands with a ping.
 W2_FINA_NAR_0180,Die Schallplatte fliegt. Eiert. Landet. Spielt beim Aufprall kurz einen Schlager.,The record flies. Wobbles. Lands. Plays a bit of a pop song on impact.
 W2_FINA_RAM_0190,"Weit genug! Oder nicht! Weit genug. Jetzt das Ringen, gegen Cicero, mit Worten. Ich habe Angst. Für dich. Und vor Worten.","Far enough! Or not! Far enough. Now the wrestling, against Cicero, with words. I'm afraid. For you. And of words."
@@ -5867,10 +5869,10 @@ W4_TEST_FLI_0075,"Bildfehler? Bild-STÖRUNG, bitte! Mit Persönlichkeit! Einen F
 W4_TEST_FLI_0080,"Flimmer! Testbild-Männchen, Kanal null bis unendlich. Ich wohne im Schnee zwischen den Sendern. Schöne Gegend, wenig Nachbarn.","Flimmer! Test card man, channel zero to infinity. I live in the snow between the channels. Nice area, few neighbours."
 W4_TEST_PIX_0090,"Endlich jemand, durch den man durchgucken kann.",Finally someone you can see straight through.
 W4_TEST_PIX_0090_2,"Das ist ein Kompliment, Herr Flimmer. Substanz hinterlässt nur Haare auf dem Sofa.","That is a compliment, Mr Flimmer. Substance only leaves hair on the sofa."
-W4_TEST_MAX_0092,Wir suchen Kanal 999.,
-W4_TEST_FLI_0094,"Neun-neun-neun! Da sendet der Chef. Zappmann. Der hat was Goldenes, das ihm nicht gehört, und einen Sender, der in keinem Programm steht.",
-W4_TEST_MAX_0096,"Und wie kommt man zu einem Sender, den keiner findet?",
-W4_TEST_FLI_0098,"Mit Tasten-Tasten! Die liegen überall rum. Überall, nur nicht da, wo man sie braucht!",
+W4_TEST_MAX_0092,Wir suchen Kanal 999.,We're looking for channel 999.
+W4_TEST_FLI_0094,"Neun-neun-neun! Da sendet der Chef. Zappmann. Der hat was Goldenes, das ihm nicht gehört, und einen Sender, der in keinem Programm steht.","Nine-nine-nine! That's where the boss broadcasts. Zappmann. He has something golden that isn't his, and a channel no listing shows."
+W4_TEST_MAX_0096,"Und wie kommt man zu einem Sender, den keiner findet?",And how do you get to a channel nobody can find?
+W4_TEST_FLI_0098,"Mit Tasten-Tasten! Die liegen überall rum. Überall, nur nicht da, wo man sie braucht!",With butt-buttons! They're lying around everywhere. Everywhere except where you need them!
 W4_TEST_FLI_0100,"Ihr wollt raus? Dann muss das Bild stehen. Die Balken sind durcheinander, und solange die durcheinander sind, kommt kein Sender rein.","You want out? Then the picture has to be steady. The bars are all jumbled, and as long as they're jumbled, no channel gets through."
 W4_TEST_MAX_0110,Und in welcher Reihenfolge sollen die stehen?,And what order are they supposed to go in?
 W4_TEST_FLI_0120,"In der richtigen! Hell nach dunkel, ganz einfach. Also einfach für Leute, die keine Farben sehen. Ich sehe nur Rauschen. Du siehst zu viel.","The right one! Light to dark, dead easy. Well, easy for people who can't see colours. I only see static. You see too much."
@@ -6147,8 +6149,8 @@ W4_SIT_VAT_0420,Mein neuer Chef wollte mal vorbeischauen. Irgendwann. Ich habe i
 W4_SIT_VAT_0420_2,"Ich weiß nur: Er trägt Mantel. Und Krawatte, nehme ich an. Chefs tragen so was.","All I know is: he wears a coat. And a tie, I assume. Bosses wear that sort of thing."
 W4_SIT_MAX_0720,"Mantel. Okay, merk ich mir. Das grenzt es ja schon mal auf die halbe Stadt ein.","A raincoat. Okay, noted. That narrows it down to half the city."
 W4_SIT_VAT_0730,"Wenn du ihn triffst, sag ihm, er soll klingeln. Unsere Tür ist laut genug.","If you meet him, tell him to ring. Our door is loud enough."
-W4_SIT_MAX_0780,Ich lass Sie mal mit Ihren Keksen allein.,
-W4_SIT_VAT_0790,Gut. Die Kekse werden schon unruhig.,
+W4_SIT_MAX_0780,Ich lass Sie mal mit Ihren Keksen allein.,I'll leave you alone with your biscuits.
+W4_SIT_VAT_0790,Gut. Die Kekse werden schon unruhig.,Good. The biscuits are getting restless.
 W4_SIT_MAX_0430,Was kann man hier essen?,What is there to eat here?
 W4_SIT_SOH_0440,Fondue. Seit 112 Folgen. Ich träume von Pizza. Mein Vertrag verbietet Pizza.,Fondue. For 112 episodes. I dream of pizza. My contract forbids pizza.
 W4_SIT_MAX_0740,Was hat dein Vertrag gegen Pizza?,What's your contract got against pizza?
@@ -6157,8 +6159,8 @@ W4_SIT_MAX_0450,Wo führt die Tür hin?,Where does the door go?
 W4_SIT_SOH_0460,"Nirgendwohin. Dahinter ist Wand. Man geht raus, wartet und kommt wieder rein. Das ist Schauspiel.","Nowhere. There's a wall behind it. You go out, wait and come back in. That's acting."
 W4_SIT_MAX_0760,Klingt ziemlich anstrengend.,"Sounds pretty exhausting, to be honest."
 W4_SIT_SOH_0770,In Folge 80 bin ich einfach draußen geblieben. Keiner hat es gemerkt. Das war meine beste Folge.,In episode 80 I just stayed outside. Nobody noticed. It was my best episode.
-W4_SIT_MAX_0800,Bis dann.,
-W4_SIT_SOH_0810,Cool.,
+W4_SIT_MAX_0800,Bis dann.,See you.
+W4_SIT_SOH_0810,Cool.,Cool.
 W4_SIT_MAX_0470,Ich muss weiter.,I have to go.
 W4_SIT_SMU_0480,Dann nimm wenigstens Käse mit. Alle nehmen Käse mit.,Then at least take some cheese. Everyone takes cheese.
 W4_SIT_KOM_0510,Wo bin ich. Das ist nicht die Savanne. Hier riecht es nach Käse und Angst.,Where am I. This isn't the savannah. It smells of cheese and fear here.
@@ -6309,7 +6311,7 @@ W4_VERH_PIX_0380,"Er sagt: Danke, kleine Katze. Ich habe ihn nicht korrigiert, d
 W4_VERH_PIX_0380_2,"Dann sagt er noch etwas über den Menschen, das ich aus Rücksicht nicht übersetze. Es ging um Futter.",Then he says something about the human that I will not translate out of tact. It was about food.
 W4_VERH_KOM_0390,"Die Hyäne. Natürlich. Zu ernst, um ehrlich zu sein. Ich hätte da noch eine Frage, aber ausnahmsweise nicht.","The hyena. Of course. Too serious to be honest. There's just one more thing, but for once, no."
 W4_VERH_HYA_0400,Es war so eine schöne Krone. Und so ein schlechter Witz. Fondue! HAHA.,It was such a pretty crown. And such a bad joke. Fondue! HAHA.
-W4_VERH_ERZ_0405,Fräulein Pokerface lacht. Zum ersten Mal seit drei Staffeln. Die Savanne hält den Atem an.,
+W4_VERH_ERZ_0405,Fräulein Pokerface lacht. Zum ersten Mal seit drei Staffeln. Die Savanne hält den Atem an.,Miss Poker Face laughs. For the first time in three seasons. The savannah holds its breath.
 W4_VERH_KOM_0410,Fundsache. Lag im Beweismittelbeutel neben einem Knochen. Eine Taste mit zwei Pfeilen.,Lost property. Was in the evidence bag next to a bone. A button with two arrows.
 W4_VERH_KOM_0410_2,"Ich brauche nichts, was rückwärts geht. Ich lebe rückwärts.",I don't need anything that goes backwards. I live backwards.
 W4_VERH_MAX_0420,"Rückspulen. Opa macht das mit seinen Geschichten, jedes Mal ein bisschen anders. Jetzt kann ich es mit allem.","Rewind. Grandpa does that with his stories, a little differently every time. Now I can do it with everything."
@@ -6501,8 +6503,8 @@ W4_HALL_MAX_0400,Glauben Sie an Geister?,Do you believe in ghosts?
 W4_HALL_AGE_0410,Geister sind ein Schwindel. Außerirdische sind real. Ich habe Prinzipien.,Ghosts are a hoax. Aliens are real. I have principles.
 W4_HALL_MAX_0590,Und die Lichterkette da? Die blinkt doch ziemlich gezielt.,And those fairy lights? They blink pretty deliberately.
 W4_HALL_AGE_0600,"Lichter blinken. Das ist Physik, kein Kontakt. Ich habe stundenlang draufgestarrt. Es war sehr schön, aber es war Physik.","Lights blink. That's physics, not contact. I stared at them for hours. It was very beautiful, but it was physics."
-W4_HALL_MAX_0610,Ich seh mich mal um.,
-W4_HALL_AGE_0620,Tun Sie das. Fassen Sie nichts an. Alles hier ist Beweis.,
+W4_HALL_MAX_0610,Ich seh mich mal um.,I'll have a look around.
+W4_HALL_AGE_0620,Tun Sie das. Fassen Sie nichts an. Alles hier ist Beweis.,You do that. Don't touch anything. Everything here is evidence.
 W4_HALL_MAX_0420,"Ich hab Kontakt mit der anderen Seite, über eine Lichterkette. Hier, ich hab sogar mitgeschrieben.","I've got contact with the other side, via fairy lights. Here, I even took notes."
 W4_HALL_AGE_0430,Buchstaben. Über Lampen. Aus einer anderen Dimension. „VORHEIZEN“. Das ist ein Code. Das ist DER Code. Ich wusste es.,"Letters. Through lamps. From another dimension. ""PREHEAT"". That's a code. That's THE code. I knew it."
 W4_HALL_MAX_0440,Das ist mein Opa.,That's my grandpa.
@@ -6591,8 +6593,8 @@ W4_KAPI_MAX_0320,Was können Sie?,What can you do?
 W4_KAPI_FLE_0330,"Ich habe Geld, einen Butler und siebenundvierzig Regenschirme. Zusammengenäht. Das ist eine Superkraft, wenn man reich genug ist.","I have money, a butler and forty-seven umbrellas. Sewn together. That's a superpower if you're rich enough."
 W4_KAPI_MAX_0710,Und der Butler?,And the butler?
 W4_KAPI_FLE_0720,"Hat gekündigt! Er wollte auch mal hängen! Ich habe ihm gesagt, das ist mein Ding!",Quit! He wanted to hang too! I told him that's my thing!
-W4_KAPI_MAX_0770,Ich lass Sie weiterhängen.,
-W4_KAPI_FLE_0780,Danke! Noch zwei Jahre!,
+W4_KAPI_MAX_0770,Ich lass Sie weiterhängen.,I'll let you keep hanging.
+W4_KAPI_FLE_0780,Danke! Noch zwei Jahre!,Thanks! Two more years!
 W4_KAPI_MAX_0340,Ich brauche einen Anzug.,I need a suit.
 W4_KAPI_FLE_0350,"Mein erster Entwurf! Ein Bettlaken! Ich habe es nie getragen, es hatte zu wenig Schirme. Nimm es. Es ist gewaschen. Vermutlich.","My first design! A bedsheet! I never wore it, it didn't have enough umbrellas. Take it. It's been washed. Probably."
 W4_KAPI_MAX_0360,"Ein Bettlaken. Ich trag jetzt ein Bettlaken. Mein Image war nie besonders gut, aber es war wenigstens meins.","A bedsheet. I'm wearing a bedsheet now. My image was never great, but at least it was mine."
@@ -6617,8 +6619,8 @@ W4_KAPI_WIL_0470,Unser Schurke. Er unterbricht jede Szene mit Werbung. Mitten im
 W4_KAPI_WIL_0470_2,Mitten in der Rettung: Matratzen. Wir kommen nie zum Ende.,In the middle of a rescue: mattresses. We never get to the end.
 W4_KAPI_MAX_0750,Und wo steckt er jetzt?,And where is he now?
 W4_KAPI_WIL_0760,"Im Werbespot-Set, glaube ich. Er dreht einen Spot über sich selbst. Er ist sein bester Kunde.","On the advert set, I think. He's shooting an advert about himself. He's his own best customer."
-W4_KAPI_MAX_0790,Ich geh dann mal.,
-W4_KAPI_WIL_0800,"Geh nur. Und wenn unterwegs was auf dich drauffällt, halt still. So fangen hier Karrieren an.",
+W4_KAPI_MAX_0790,Ich geh dann mal.,"I'll be off, then."
+W4_KAPI_WIL_0800,"Geh nur. Und wenn unterwegs was auf dich drauffällt, halt still. So fangen hier Karrieren an.","Off you go. And if something falls on you along the way, hold still. That's how careers start around here."
 W4_KAPI_MAX_0480,Ich sehe mich mal um.,I'll have a look around.
 W4_KAPI_SIE_0490,Mach das. Ich schlaf hier kurz. Im Schweben.,Do that. I'll have a quick nap here. While floating.
 W4_KAPI_MAX_0500,„Nicht der Fledermann“. Also ganz eindeutig der Fledermann.,"""Not the Fledermann"". So definitely the Fledermann."
@@ -6928,7 +6930,7 @@ W4_STUD_NAR_0360,"Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonser
 W4_STUD_ZAP_0370,Null. Niemand. Nicht mal ich.,Zero. Nobody. Not even me.
 W4_STUD_MAX_0380,"Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt.","You can get up. It's honestly not hard, I've only just learned it myself."
 W4_STUD_ZAP_0390,Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen.,Here. The golden one. It fell onto my sofa a few weeks ago.
-W4_STUD_ZAP_0390_2,"Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, der Backofen ist verziehen.",It belongs to an old man I knew back in the day. Tell him … tell him the oven is forgiven.
+W4_STUD_ZAP_0390_2,"Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen.",It belongs to an old man I knew back in the day. Tell him … tell him 1977 is forgiven.
 W4_STUD_MAX_0400,Der Backofen?,The oven?
 W4_STUD_ZAP_0410,Lange Geschichte. Frag ihn.,Long story. Ask him.
 W4_STUD_PIX_0420,"Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen.","Egg, flour, battery, remote, oven, preheat."
@@ -7209,8 +7211,8 @@ W4_HINT_PIX_0490_2,"Du hast drei Welten lang gelernt, was man mit Angeboten mach
 W4_HINT_PIX_0500,"Sag Nein. Zweimal, wenn es sein muss. Dann fängt er an zu senden, und du fängst an zu drücken.","Say no. Twice, if you have to. Then he starts broadcasting and you start pressing."
 W4_HINT_PIX_0500_2,"Jede Taste hat ihren Moment, und der Moment steht im Bild. Gerade läuft die Show, und er hört nicht zu.","Every button has its moment, and the moment is in the picture. Right now the show is running, and he is not listening."
 W4_HINT_PIX_0510,"Pause, Adapter mit Band, Stumm, Untertitel, Sendersuchlauf. In der Reihenfolge. Falsche Tasten kosten nichts, außer dass er sich bedankt.","Pause, adapter with tape, Mute, Subtitles, Channel search. In that order. Wrong buttons cost nothing, except that he thanks you."
-W4_HINT_PIX_0910,"Die Zombies kriegst du nur von vorn. Also von vorher. Dafür fehlt dir eine Taste, und die hat jemand, der Beweise sammelt.",
-W4_HINT_PIX_0920,Diese Tür geht von hier aus nicht auf. Merk sie dir. Von dieser Seite kriegt sie keiner auf.,
+W4_HINT_PIX_0910,"Die Zombies kriegst du nur von vorn. Also von vorher. Dafür fehlt dir eine Taste, und die hat jemand, der Beweise sammelt.","You only get the zombies from the front. Meaning from before. You need a button for that, and someone who collects evidence has it."
+W4_HINT_PIX_0920,Diese Tür geht von hier aus nicht auf. Merk sie dir. Von dieser Seite kriegt sie keiner auf.,This door won't open from here. Remember it. Nobody gets it open from this side.
 W4_HINT_PIX_9990,"Nichts mehr offen. Du hast eine Fernbedienung, und Fernbedienungen sind zum Zappen da. Ich habe gesprochen.","Nothing left open. You have got a remote, and remotes are for zapping. I have spoken."
 W4_HINT_PIX_9995,"Ich denke noch nach. Im Rauschen sieht das aus wie Schnee, ist aber Denken.","I am still thinking. In the static it looks like snow, but it is thinking."
 ZS1_DACH_NAR_0010,"Werbeblock: Milchglas, Kuh, leeres Preisschild, Blitz. Fünf Sekunden, dann Rauschen.","Ad break: glass of milk, cow, blank price tag, flash. Five seconds, then static."
@@ -7871,7 +7873,7 @@ FI_WOHN_NAR_0250,"Sie hebt einen zerknitterten Zettel vom Couchtisch auf, direkt
 FI_WOHN_MUT_0260,"Papa, das ist deine Einkaufsliste. Du hast nichts davon gekauft, oder?","Dad, this is your shopping list. You didn't buy any of it, did you?"
 FI_WOHN_MUT_0270,Eier. Mehl. Batterien. Fernbedienung finden.,Eggs. Flour. Batteries. Find the remote.
 FI_WOHN_MUT_0270_2,Und Milch. Wo ist die Milch?,And milk. Where's the milk?
-FI_WOHN_NAR_0280,Stille. Pixel lässt sich vom Schrank in Richtung Sofa fallen.,Silence. Pixel lets himself drop from the cupboard towards the sofa.
+FI_WOHN_NAR_0280,Stille. Pixel peilt vom Schrank aus das Sofa an. Den Sprung hat er tausendmal gemacht.,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin.,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,Darauf steht etwas mit vielen Zeichen.,It has something with lots of characters on it.
 FI_WOHN_OPA_0290,Das Passwort. Ehrenwort eines Wissenschaftlers. Hier.,The password. A scientist's word of honour. Here.

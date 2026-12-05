@@ -14,8 +14,9 @@ signal geladen(slot: int)
 signal geloescht(slot: int)
 
 var saveload := CQSaveLoad.new()
-## Gemerkter Speicherwunsch (Platz) während einer Szene, -1 = keiner
-var _ausstehend := -1
+## Gemerkte Speicherwünsche während einer Szene: Platz → Beschreibung. Jeder ausdrückliche Wunsch
+## bleibt erhalten; von den Autospeicher-Plätzen zählt nur der letzte (Codex-Review 05.12.).
+var _ausstehend := {}
 ## Vorschaubild für das nächste Speichern; das Pausemenü merkt es sich beim Öffnen, damit das
 ## Menü selbst nicht im Bild ist. Ohne gemerktes Bild wird der Bildschirm direkt aufgenommen.
 var vorschau: Image
@@ -33,10 +34,11 @@ func _einhaengen() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _ausstehend >= 0 and not beschaeftigt():
-		var slot := _ausstehend
-		_ausstehend = -1
-		_speichern_jetzt(slot)
+	if not _ausstehend.is_empty() and not beschaeftigt():
+		var wuensche := _ausstehend
+		_ausstehend = {}
+		for slot: int in wuensche:
+			_speichern_jetzt(slot, wuensche[slot])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,7 +71,10 @@ func beschaeftigt() -> bool:
 
 func speichern(slot: int, beschreibung := "") -> bool:
 	if beschaeftigt():
-		_ausstehend = slot
+		if slot in CQSaveLoad.AUTO:
+			for a: int in CQSaveLoad.AUTO:
+				_ausstehend.erase(a)
+		_ausstehend[slot] = beschreibung
 		Spiel.melden("UI_SPEICHERN_GLEICH")
 		return false
 	return _speichern_jetzt(slot, beschreibung)

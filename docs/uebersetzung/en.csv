@@ -376,7 +376,7 @@ FI_WOHN_NAR_0220,"The door opens. Max's mother comes in, jacket still on, keys i
 FI_WOHN_NAR_0220_2,"She sees a robot washing up, a princess with cake, a cat on the cupboard."
 FI_WOHN_NAR_0220_3,She takes one deep breath.
 FI_WOHN_NAR_0250,"She picks a crumpled note up off the coffee table, right next to the remote."
-FI_WOHN_NAR_0280,Silence. Pixel lets himself drop from the cupboard towards the sofa.
+FI_WOHN_NAR_0280,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,It has something with lots of characters on it.
 FI_WOHN_NAR_0300,Max looks at the note. Then he stands up. He doesn't take it.
@@ -2764,6 +2764,8 @@ W2_FINA_NAR_0120_2,"In the distance, the Sphinx loses its nose. Throw two: over 
 W2_FINA_NAR_0120_3,The marble lady loses both arms.
 W2_FINA_NAR_0120_4,Throw three: the bell tower at the back starts to lean. And stays that way.
 W2_FINA_NAR_0160,The discus flies. Far. Very far. The shorthand scratches whistle in the wind.
+W2_FINA_NAR_0165,The flying disc flies. Far. Very far.
+W2_FINA_NAR_0165_2,"Antiquity stares at ""Class trip 7b"" and deciphers nothing."
 W2_FINA_NAR_0170,The plate flies. Decently. Shiny. Lands with a ping.
 W2_FINA_NAR_0180,The record flies. Wobbles. Lands. Plays a bit of a pop song on impact.
 W2_FINA_PIX_0090,You have skewered a Spartan's lunch.
@@ -5597,6 +5599,7 @@ W4_HALL_AGE_0500,I'm staying. Things blink here sometimes. That's enough for me 
 W4_HALL_AGE_0560,A message from the other side. With content. The last one I received was a pizza delivery.
 W4_HALL_AGE_0580,Ever since you came in. That proves nothing. It beeps at me too.
 W4_HALL_AGE_0600,"Lights blink. That's physics, not contact. I stared at them for hours. It was very beautiful, but it was physics."
+W4_HALL_AGE_0620,You do that. Don't touch anything. Everything here is evidence.
 W4_HALL_MAX_0010,"A hall with fog, cobwebs and a string of fairy lights with letters on them. Someone mixed up Christmas and Scrabble."
 W4_HALL_MAX_0030,"Twenty-six bulbs, and each one has a letter. A keyboard for people without electricity. So, for ghosts."
 W4_HALL_MAX_0035,A few bulbs are still warm. Someone must have sent a message from the other side earlier.
@@ -5640,6 +5643,7 @@ W4_HALL_MAX_0540,"The fairy lights on pause? Now they don't blink at all, and Gr
 W4_HALL_MAX_0550,And what would convince you?
 W4_HALL_MAX_0570,Does it beep at me too?
 W4_HALL_MAX_0590,And those fairy lights? They blink pretty deliberately.
+W4_HALL_MAX_0610,I'll have a look around.
 W4_HALL_OPA_0060,MAX? IS THAT YOU? MY LIGHTS ARE GOING MAD.
 W4_HALL_OPA_0100,ZAPPMANN. USED TO DO KIDS TV. ZAPPIS DOLLHOUSE. 1977. NOBODY WATCHED.
 W4_HALL_OPA_0130,KNOW HIM. LONG STORY.
@@ -5757,6 +5761,8 @@ W4_HINT_PIX_0700,"Three alibis hold, one does not. Somebody told you about a din
 W4_HINT_PIX_0710,"The hyena saw lasagne. It was fondue. Tell her, but not empty-handed."
 W4_HINT_PIX_0720,Drag the TV guide onto the hyena. The notebook works too.
 W4_HINT_PIX_0720_2,After that she laughs. Once. That is enough for a confession.
+W4_HINT_PIX_0910,"You only get the zombies from the front. Meaning from before. You need a button for that, and someone who collects evidence has it."
+W4_HINT_PIX_0920,This door won't open from here. Remember it. Nobody gets it open from this side.
 W4_HINT_PIX_9990,"Nothing left open. You have got a remote, and remotes are for zapping. I have spoken."
 W4_HINT_PIX_9995,"I am still thinking. In the static it looks like snow, but it is thinking."
 W4_INV_MAX_0010,"A bedsheet with two holes. Fledermann's first draft. Two holes, zero umbrellas."
@@ -5772,6 +5778,7 @@ W4_KAPI_FLE_0330,"I have money, a butler and forty-seven umbrellas. Sewn togethe
 W4_KAPI_FLE_0350,"My first design! A bedsheet! I never wore it, it didn't have enough umbrellas. Take it. It's been washed. Probably."
 W4_KAPI_FLE_0700,In two years! Then I'll break even! After that I'll hang for fun!
 W4_KAPI_FLE_0720,Quit! He wanted to hang too! I told him that's my thing!
+W4_KAPI_FLE_0780,Thanks! Two more years!
 W4_KAPI_MAX_0010,"I've got outlines, thick ones. And dots on my skin. Please let that be drawing and not chickenpox."
 W4_KAPI_MAX_0060,Pixel!
 W4_KAPI_MAX_0080,"An anvil, from the sky. Of course. On this channel that's probably the weather."
@@ -5820,6 +5827,8 @@ W4_KAPI_MAX_0690,And when will it have paid off?
 W4_KAPI_MAX_0710,And the butler?
 W4_KAPI_MAX_0730,And what was your accident?
 W4_KAPI_MAX_0750,And where is he now?
+W4_KAPI_MAX_0770,I'll let you keep hanging.
+W4_KAPI_MAX_0790,"I'll be off, then."
 W4_KAPI_NAR_0050,An anvil falls from the sky. Right onto Pixel. KLONK. Little stars circle.
 W4_KAPI_PIX_0020,Suits you. For the first time it looks as if someone actually gave you some thought.
 W4_KAPI_PIX_0030,"Speaking of thought: we are at four, and I promised you something. Egg. Flour. Battery. Remote …"
@@ -5858,6 +5867,7 @@ W4_KAPI_WIL_0470,Our villain. He interrupts every scene with adverts. In the mid
 W4_KAPI_WIL_0470_2,In the middle of a rescue: mattresses. We never get to the end.
 W4_KAPI_WIL_0740,"I fell into a comic book. With a run-up. Ever since, I've had outlines."
 W4_KAPI_WIL_0760,"On the advert set, I think. He's shooting an advert about himself. He's his own best customer."
+W4_KAPI_WIL_0800,"Off you go. And if something falls on you along the way, hold still. That's how careers start around here."
 W4_KELL_GST_0020,Boooo …
 W4_KELL_GST_0180,Boooo? Boo.
 W4_KELL_GST_0290,BOOOOO!
@@ -6153,6 +6163,8 @@ W4_SIT_MAX_0700,And why are you hiding the biscuits?
 W4_SIT_MAX_0720,"A raincoat. Okay, noted. That narrows it down to half the city."
 W4_SIT_MAX_0740,What's your contract got against pizza?
 W4_SIT_MAX_0760,"Sounds pretty exhausting, to be honest."
+W4_SIT_MAX_0780,I'll leave you alone with your biscuits.
+W4_SIT_MAX_0800,See you.
 W4_SIT_NAR_0580,The biscuit tin shatters. Biscuits roll. Among them lies a round button with two lines on it.
 W4_SIT_PIX_0090,"These laughs come from a tape, if I may point that out. People used to pay real humans for it."
 W4_SIT_PIX_0090_2,Then they realised humans cost more than tapes and need the loo more often.
@@ -6180,6 +6192,7 @@ W4_SIT_SOH_0460,"Nowhere. There's a wall behind it. You go out, wait and come ba
 W4_SIT_SOH_0560,"Dad, you sound like episode 87."
 W4_SIT_SOH_0750,"The channel has a cheese sponsor. Pizza has too little cheese, says the contract. I counted. It's right."
 W4_SIT_SOH_0770,In episode 80 I just stayed outside. Nobody noticed. It was my best episode.
+W4_SIT_SOH_0810,Cool.
 W4_SIT_VAT_0020,"Fondue can't burn, it's already melted!"
 W4_SIT_VAT_0070,There are no buttons in my kitchen. Only biscuits. And they're mine.
 W4_SIT_VAT_0160,Hands off! The tin only opens when visitors come. Real visitors. In a coat and tie.
@@ -6195,6 +6208,7 @@ W4_SIT_VAT_0650,My tin. My beautiful tin. Now all I have is biscuits.
 W4_SIT_VAT_0655,"It had such lovely feathers, real ceramic. Now the biscuits are all alone, and they're sad. I can hear it."
 W4_SIT_VAT_0710,For emergencies. The emergency is when someone catches me hiding them.
 W4_SIT_VAT_0730,"If you meet him, tell him to ring. Our door is loud enough."
+W4_SIT_VAT_0790,Good. The biscuits are getting restless.
 W4_STUD_MAX_0020,"You've got Grandpa's remote, the golden one. I'd like it back, and then I'm out of here."
 W4_STUD_MAX_0040,Tempting. Which is exactly why not.
 W4_STUD_MAX_0045,"It's so soft that it's looking at me. I look back, and I mustn't blink under any circumstances."
@@ -6279,7 +6293,7 @@ W4_STUD_ZAP_0300,I just never wanted to have to get up again. And now I'm sittin
 W4_STUD_ZAP_0340,"The ratings. They're falling. If nobody's watching, then I'm …"
 W4_STUD_ZAP_0370,Zero. Nobody. Not even me.
 W4_STUD_ZAP_0390,Here. The golden one. It fell onto my sofa a few weeks ago.
-W4_STUD_ZAP_0390_2,It belongs to an old man I knew back in the day. Tell him … tell him the oven is forgiven.
+W4_STUD_ZAP_0390_2,It belongs to an old man I knew back in the day. Tell him … tell him 1977 is forgiven.
 W4_STUD_ZAP_0410,Long story. Ask him.
 W4_STUD_ZAP_0510,"… no breaks, no ending! No breaks, no ending! Thanks for repeating that. That was my best line."
 W4_TAST_MAX_0010,"Pause in the kitchen. Everyone stands still, only the tape keeps laughing."
@@ -6312,6 +6326,8 @@ W4_TAST_PIX_0140_2,"I tell you all the time, unasked and in full sentences. Save
 W4_TEST_FLI_0060,Hello-hello-hello! New here? Everyone's new here. Except me. I'm what's on when nothing's on.
 W4_TEST_FLI_0075,"Glitch? INTERFERENCE, please! With personality! You make a glitch, but you ARE interference!"
 W4_TEST_FLI_0080,"Flimmer! Test card man, channel zero to infinity. I live in the snow between the channels. Nice area, few neighbours."
+W4_TEST_FLI_0094,"Nine-nine-nine! That's where the boss broadcasts. Zappmann. He has something golden that isn't his, and a channel no listing shows."
+W4_TEST_FLI_0098,With butt-buttons! They're lying around everywhere. Everywhere except where you need them!
 W4_TEST_FLI_0100,"You want out? Then the picture has to be steady. The bars are all jumbled, and as long as they're jumbled, no channel gets through."
 W4_TEST_FLI_0120,"The right one! Light to dark, dead easy. Well, easy for people who can't see colours. I only see static. You see too much."
 W4_TEST_FLI_0330,Reception! First channel's in! And … oh. Oh no. It's the one with the man with the teeth.
@@ -6320,6 +6336,8 @@ W4_TEST_MAX_0010,Ouch.
 W4_TEST_MAX_0030,Coloured stripes and a beep that just won't stop. That's what it looks like when a television has a headache.
 W4_TEST_MAX_0050,Television that goes to bed voluntarily. My phone can't even manage that when the battery's dead.
 W4_TEST_MAX_0070,"A glitch that talks. And quite a lot, for a glitch."
+W4_TEST_MAX_0092,We're looking for channel 999.
+W4_TEST_MAX_0096,And how do you get to a channel nobody can find?
 W4_TEST_MAX_0110,And what order are they supposed to go in?
 W4_TEST_MAX_0130,Can't see colours. Who do I know who …
 W4_TEST_MAX_0210,"Seven bars: white, yellow, turquoise, green, purple, red, blue."
@@ -6361,6 +6379,7 @@ W4_TEST_PIX_0380,"The bars are in place, so please do not touch them. That was w
 W4_VERH_ERZ_0090,The cheetah reaches a hundred kilometres an hour in three seconds. After twenty seconds he is exhausted and needs a break. A long one.
 W4_VERH_ERZ_0210,"The cat approaches the script. The narrator does not notice, for the narrator is busy narrating. The narrator is … wait."
 W4_VERH_ERZ_0240,The script has returned. The narrator forgives. The narrator has known it all by heart since season two anyway.
+W4_VERH_ERZ_0405,Miss Poker Face laughs. For the first time in three seasons. The savannah holds its breath.
 W4_VERH_ERZ_0430,Balance has returned to the savannah. The male has hunted and won. He will now presumably sleep. For sixteen hours.
 W4_VERH_FLA_0180,"The cheetah? Lay here. All evening. Snored. Said ""faster"" in his sleep. Three times."
 W4_VERH_GEI_0290,"Don't touch the bald patch, it's freshly creamed. Yes, I was on TV. Live. I was brilliant. So was the scalp."

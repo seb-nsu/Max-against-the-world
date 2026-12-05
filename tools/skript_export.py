@@ -180,6 +180,12 @@ def main():
     n_blasen = sum(len(blasen(z["de"])) for z in alle)
     print(f"{len(alle)} Skriptzeilen, {n_blasen} Sprechblasen, {len(audio)} Audiodateien")
     print(f"geschrieben: {GODOT_CSV.relative_to(ROOT)}, export/skript-voll.csv, export/audio-zeilen.csv")
+    # Codex-Review 05.12.: nachgetragene Zeilen ohne Englisch fielen nicht auf
+    ohne_en = [schluessel(z["id"], i) for z in alle for i in range(len(blasen(z["de"])))
+               if not en.get(schluessel(z["id"], i), "").strip()]
+    if ohne_en:
+        print(f"Hinweis: {len(ohne_en)} Blasen ohne englische Fassung, z. B. {', '.join(ohne_en[:5])} "
+              "(python3 tools/en_eintragen.py --offen <Abschnitt>)")
 
 
 if __name__ == "__main__":
