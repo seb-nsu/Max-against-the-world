@@ -1069,6 +1069,9 @@ UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
 UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot
 UI_STEUERHILFE_NICHT_MEHR,Nicht mehr zeigen,Don't show again
 UI_STEUERHILFE_LOS,Los geht's,Let's go
+UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
+UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
+UI_OBJ_BAND,Band,Band
 P0_WOHN_MAX_0002,"Ich bin Max, und ich bin gerade zu Besuch bei Opa. Opa ist Erfinder.","I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"Bei ihm zu Hause funktioniert deshalb alles ein bisschen anders, und das meiste funktioniert gar nicht.","So everything at his place works a bit differently, and most of it doesn't work at all."
 P0_WOHN_MAX_0004,"Mir ist das egal, solange das Sofa hält und das WLAN läuft.","I don't mind, as long as the sofa holds up and the Wi-Fi works."
@@ -6111,6 +6114,8 @@ W4_SIT_MAX_0120,"Ich drück drauf, und alle lachen. Ich hab nicht mal was gesagt
 W4_SIT_PIX_0130,"Ein Publikum aus Pappe, das nicht klatscht, nicht hustet und nicht widerspricht.","An audience of cardboard that does not clap, does not cough and does not argue."
 W4_SIT_PIX_0130_2,"Ein Publikum auf meinem Niveau. Ich würde gern für sie auftreten, aber ich trete grundsätzlich nicht auf.","An audience on my level. I would love to perform for them, but I never perform, on principle."
 W4_SIT_MAX_0140,"Pappfiguren in der ersten Reihe. Die lachen nicht. Das übernimmt das Band, die sind nur zum Sitzen da.","Cardboard figures in the front row. They don't laugh. The tape does that, they're only there to sit."
+W4_SIT_MAX_0820,"Da steht APPLAUS in Großbuchstaben, für Leute, die sonst nicht wissen, wann sie sich freuen sollen.","It says APPLAUSE in capital letters, for people who otherwise wouldn't know when to be happy."
+W4_SIT_MAX_0825,"Wenn er aufleuchtet, klatschen die Pappfiguren trotzdem nicht. Die haben mehr Rückgrat als ich, und die sind aus Karton.","When it lights up, the cardboard audience still doesn't clap. They've got more backbone than me, and they're made of cardboard."
 W4_SIT_MAX_0150,Eine Keksdose in Form eines Huhns. Der Vater hält sie wie ein Baby. Ein Baby mit Deckel.,A biscuit tin shaped like a chicken. The dad holds it like a baby. A baby with a lid.
 W4_SIT_MAX_0155,"Die Huhn-Dose hat ein Gesicht, und es guckt besorgt. Sie ahnt, was auf sie zukommt.","The chicken tin has a face, and it looks worried. It knows what's coming."
 W4_SIT_VAT_0160,"Finger weg! Die Dose geht nur auf, wenn Besuch kommt. Richtiger Besuch. Mit Mantel und Krawatte.",Hands off! The tin only opens when visitors come. Real visitors. In a coat and tie.
@@ -6865,6 +6870,8 @@ W4_EMPF_MAX_0320,"Eine goldene Aufzugtür. Dahinter geht es nach oben, zum Studi
 W4_EMPF_MAX_0325,"Im Aufzug läuft leise Musik. Sogar durch die Tür. Jemand hat sie ausgesucht, damit keiner zuhört.",Quiet music is playing in the lift. Even through the door. Someone picked it so that nobody listens.
 W4_EMPF_MAX_0330,"Eine Servicetür, und dahinter geht es runter. Oben Gold, unten Beton. Den Beton zeigt er keinem.","A service door, and behind it the way goes down. Gold upstairs, concrete downstairs. He doesn't show anyone the concrete."
 W4_EMPF_MAX_0335,"An der Tür steht: „Nur für Personal.“ Darunter, gekratzt: „Und für Vergessene.“","The door says: ""Staff only."" Underneath, scratched: ""And the forgotten."""
+W4_EMPF_MAX_0400,"Eine ON-AIR-Lampe, die nie ausgeht. Hier wird rund um die Uhr gesendet, um drei Uhr nachts eben Wiederholungen.","An ON-AIR lamp that never goes off. They broadcast round the clock here, and at three in the morning it's reruns."
+W4_EMPF_MAX_0405,Früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann.,"In the old days the test card came on after closedown. With Zappmann, after Zappmann comes more Zappmann."
 W4_EMPF_PIX_0340,"Halt. Wer seine Vergangenheit in den Keller schreibt, den besucht man nicht mit leeren Pfoten.","Stop. When someone files their past in the cellar, you do not visit them empty-pawed."
 W4_EMPF_PIX_0340_2,Erst ins Archiv. Dann reden wir über Aufzüge.,Archive first. Then we shall talk about lifts.
 W4_EMPF_PIX_0350,"Halt. Wir wissen nicht einmal, wer dieser Mann früher war.",Stop. We do not even know who this man used to be.
@@ -6968,6 +6975,9 @@ W4_STUD_PIX_0600_2,"Hundert Bildschirme, ein Sofa und niemand, der den Napf fül
 W4_STUD_MAX_0610,"Eine Wand aus kleinen Fernsehern, und auf jedem läuft was anderes. Zu Hause hab ich das alles auf einem Bildschirm, und es heißt Startseite.","A wall of little TVs, and each one's showing something different. At home I've got all that on one screen, and it's called the home page."
 W4_STUD_MAX_0620,"Ein Applaus-Schild. Wenn es leuchtet, klatscht ein Band. Das ist das Publikum, das er verdient hat.","An applause sign. When it lights up, a tape claps. That's the audience he deserves."
 W4_STUD_MAX_0625,"Das Schild flackert auf, obwohl keiner was gemacht hat. Bei mir zu Hause ist es genau umgekehrt: Ich mach was, und keiner klatscht.","The sign lights up although nobody did anything. At my place it's exactly the other way round: I do something, and nobody claps."
+W4_STUD_MAX_0700,Zappmann hat eine echte Band im Studio und lässt den Applaus trotzdem vom Band kommen. So gucken die Musiker auch.,Zappmann has a real band in the studio and still plays the applause off a tape. You can see it on the musicians' faces.
+W4_STUD_MAX_0705,"Der Schlagzeuger wartet so lange auf seinen Einsatz, dass er im Sitzen eingeschlafen ist.",The drummer has waited so long for his cue that he's fallen asleep sitting up.
+W4_STUD_MAX_0705_2,"Die Stöcke hält er trotzdem fest, falls das Schild doch mal angeht.","He's still holding the sticks, in case the sign ever lights up."
 W4_STUD_MAX_0630,"Die Quote, eine Zahl, die sagt, wie viele zugucken. Er guckt sie öfter an als sein Publikum.","The ratings, a number saying how many people are watching. He looks at it more often than at his audience."
 W4_STUD_MAX_0635,Die Quote ist gerade um eins gestiegen. Das bin ich. Ich fühl mich benutzt.,The ratings just went up by one. That's me. I feel used.
 W4_STUD_MAX_0640,"Ein Mann, der Buntstifte am Geschmack erkennt. Und ich dachte, mein Hobby ist peinlich.",A man who recognises crayons by taste. And I thought my hobby was embarrassing.

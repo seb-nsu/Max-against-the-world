@@ -5333,6 +5333,8 @@ W4_EMPF_MAX_0330,"A service door, and behind it the way goes down. Gold upstairs
 W4_EMPF_MAX_0335,"The door says: ""Staff only."" Underneath, scratched: ""And the forgotten."""
 W4_EMPF_MAX_0360,And if I ask really nicely?
 W4_EMPF_MAX_0380,Do they ever talk?
+W4_EMPF_MAX_0400,"An ON-AIR lamp that never goes off. They broadcast round the clock here, and at three in the morning it's reruns."
+W4_EMPF_MAX_0405,"In the old days the test card came on after closedown. With Zappmann, after Zappmann comes more Zappmann."
 W4_EMPF_NAR_0010,"Channel search: every channel flickers across the screen, then a golden channel clicks into place: 999."
 W4_EMPF_NAR_0200,Pause. Both security men freeze mid-step. Max walks between them.
 W4_EMPF_PIX_0030,It smells of carpet cleaner and power.
@@ -6174,6 +6176,8 @@ W4_SIT_MAX_0740,What's your contract got against pizza?
 W4_SIT_MAX_0760,"Sounds pretty exhausting, to be honest."
 W4_SIT_MAX_0780,I'll leave you alone with your biscuits.
 W4_SIT_MAX_0800,See you.
+W4_SIT_MAX_0820,"It says APPLAUSE in capital letters, for people who otherwise wouldn't know when to be happy."
+W4_SIT_MAX_0825,"When it lights up, the cardboard audience still doesn't clap. They've got more backbone than me, and they're made of cardboard."
 W4_SIT_NAR_0580,The biscuit tin shatters. Biscuits roll. Among them lies a round button with two lines on it.
 W4_SIT_PIX_0090,"These laughs come from a tape, if I may point that out. People used to pay real humans for it."
 W4_SIT_PIX_0090_2,Then they realised humans cost more than tapes and need the loo more often.
@@ -6262,6 +6266,9 @@ W4_STUD_MAX_0675,"Next to the door there's a button saying ""Emergency exit"". I
 W4_STUD_MAX_0680,"The anvil doesn't fall here. No comic, so no gravity for punchlines. It just lies there being heavy."
 W4_STUD_MAX_0690,"The narrator's script in the control room: ""The little man reaches the top floor. He is not celebrated. He is broadcast."""
 W4_STUD_MAX_0695,"Further down: ""The little man is thirsty."" Crossed out. Next to it: ""Irrelevant."" I'm still thirsty."
+W4_STUD_MAX_0700,Zappmann has a real band in the studio and still plays the applause off a tape. You can see it on the musicians' faces.
+W4_STUD_MAX_0705,The drummer has waited so long for his cue that he's fallen asleep sitting up.
+W4_STUD_MAX_0705_2,"He's still holding the sticks, in case the sign ever lights up."
 W4_STUD_NAR_0100,"Nightmare: Max sits on Grandpa's sofa in the living room. The cushions creep up his legs, springs wrap around his arms, the remote lies loose in his hand. The TV shows Max watching Max watching."
 W4_STUD_NAR_0130,"Cut. Max is back in the studio, Zappmann is smiling. The options appear again."
 W4_STUD_NAR_0200,"Pause. Band, cameras and audience freeze. Only Zappmann blinks."

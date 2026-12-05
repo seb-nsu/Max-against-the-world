@@ -1069,3 +1069,6 @@ UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
 UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot
 UI_STEUERHILFE_NICHT_MEHR,Nicht mehr zeigen,Don't show again
 UI_STEUERHILFE_LOS,Los geht's,Let's go
+UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
+UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
+UI_OBJ_BAND,Band,Band

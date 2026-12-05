@@ -252,6 +252,8 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_MAX\_0120 | Max | Ich drück drauf, und alle lachen. Ich hab nicht mal was gesagt. So ein Publikum hätte ich gern mal beim Referat. | Benutzen: Lachkonserven-Maschine |
 | W4\_SIT\_PIX\_0130 | Pixel | Ein Publikum aus Pappe, das nicht klatscht, nicht hustet und nicht widerspricht. // Ein Publikum auf meinem Niveau. Ich würde gern für sie auftreten, aber ich trete grundsätzlich nicht auf. | Ansehen: Pappe-Publikum |
 | W4\_SIT\_MAX\_0140 | Max | Pappfiguren in der ersten Reihe. Die lachen nicht. Das übernimmt das Band, die sind nur zum Sitzen da. | Ansehen: Pappe-Publikum, zweites Mal |
+| W4\_SIT\_MAX\_0820 | Max | Da steht APPLAUS in Großbuchstaben, für Leute, die sonst nicht wissen, wann sie sich freuen sollen. | Ansehen: Applaus-Leuchtkasten |
+| W4\_SIT\_MAX\_0825 | Max | Wenn er aufleuchtet, klatschen die Pappfiguren trotzdem nicht. Die haben mehr Rückgrat als ich, und die sind aus Karton. | Ansehen: Applaus-Leuchtkasten, zweites Mal |
 | W4\_SIT\_MAX\_0150 | Max | Eine Keksdose in Form eines Huhns. Der Vater hält sie wie ein Baby. Ein Baby mit Deckel. | Ansehen: Keksdose |
 | W4\_SIT\_MAX\_0155 | Max | Die Huhn-Dose hat ein Gesicht, und es guckt besorgt. Sie ahnt, was auf sie zukommt. | Ansehen: Keksdose, zweites Mal |
 | W4\_SIT\_VAT\_0160 | Sitcom-Vater | Finger weg! Die Dose geht nur auf, wenn Besuch kommt. Richtiger Besuch. Mit Mantel und Krawatte. | Benutzen: Keksdose; LAC |
@@ -985,6 +987,8 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | W4\_EMPF\_MAX\_0325 | Max | Im Aufzug läuft leise Musik. Sogar durch die Tür. Jemand hat sie ausgesucht, damit keiner zuhört. | Ansehen: Aufzug, zweites Mal |
 | W4\_EMPF\_MAX\_0330 | Max | Eine Servicetür, und dahinter geht es runter. Oben Gold, unten Beton. Den Beton zeigt er keinem. | Ansehen: Servicetür zum Keller |
 | W4\_EMPF\_MAX\_0335 | Max | An der Tür steht: „Nur für Personal.“ Darunter, gekratzt: „Und für Vergessene.“ | Ansehen: Servicetür zum Keller, zweites Mal |
+| W4\_EMPF\_MAX\_0400 | Max | Eine ON-AIR-Lampe, die nie ausgeht. Hier wird rund um die Uhr gesendet, um drei Uhr nachts eben Wiederholungen. | Ansehen: ON-AIR-Lampe |
+| W4\_EMPF\_MAX\_0405 | Max | Früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann. | Ansehen: ON-AIR-Lampe, zweites Mal |
 | W4\_EMPF\_PIX\_0340 | Pixel | Halt. Wer seine Vergangenheit in den Keller schreibt, den besucht man nicht mit leeren Pfoten. // Erst ins Archiv. Dann reden wir über Aufzüge. | Benutzen: Zahlenfeld oder Aufzug ohne Archivband; nach R7 |
 | W4\_EMPF\_PIX\_0350 | Pixel | Halt. Wir wissen nicht einmal, wer dieser Mann früher war. // Frag deinen Opa. Er hat im Spukhaus eine Lichterkette und, wenn ich das anmerken darf, eindeutig zu viel Zeit. | Benutzen: Zahlenfeld oder Aufzug; vor R7; Kaskade |
 
@@ -1086,6 +1090,8 @@ Falsche Tasten im Kampf (jede Reaktion sagt, was fehlt) und Ansehen im Studio.
 | W4\_STUD\_MAX\_0610 | Max | Eine Wand aus kleinen Fernsehern, und auf jedem läuft was anderes. Zu Hause hab ich das alles auf einem Bildschirm, und es heißt Startseite. | Ansehen: Monitorwand, zweites Mal |
 | W4\_STUD\_MAX\_0620 | Max | Ein Applaus-Schild. Wenn es leuchtet, klatscht ein Band. Das ist das Publikum, das er verdient hat. | Ansehen: Applaus-Schild |
 | W4\_STUD\_MAX\_0625 | Max | Das Schild flackert auf, obwohl keiner was gemacht hat. Bei mir zu Hause ist es genau umgekehrt: Ich mach was, und keiner klatscht. | Ansehen: Applaus-Schild, zweites Mal |
+| W4\_STUD\_MAX\_0700 | Max | Zappmann hat eine echte Band im Studio und lässt den Applaus trotzdem vom Band kommen. So gucken die Musiker auch. | Ansehen: Band |
+| W4\_STUD\_MAX\_0705 | Max | Der Schlagzeuger wartet so lange auf seinen Einsatz, dass er im Sitzen eingeschlafen ist. // Die Stöcke hält er trotzdem fest, falls das Schild doch mal angeht. | Ansehen: Band, zweites Mal |
 | W4\_STUD\_MAX\_0630 | Max | Die Quote, eine Zahl, die sagt, wie viele zugucken. Er guckt sie öfter an als sein Publikum. | Ansehen: Quotenanzeige |
 | W4\_STUD\_MAX\_0635 | Max | Die Quote ist gerade um eins gestiegen. Das bin ich. Ich fühl mich benutzt. | Ansehen: Quotenanzeige, zweites Mal |
 | W4\_STUD\_MAX\_0640 | Max | Ein Mann, der Buntstifte am Geschmack erkennt. Und ich dachte, mein Hobby ist peinlich. | Ansehen: Wettkandidat, der Buntstifte am Geschmack erkennt |
