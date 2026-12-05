@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Klick-Durchspieltest steht (Teil 3, 05.12.); offen: WF-03/04 in den Regeltests, WF-08, WF-18, Lauf in der CI |
+| **Status** | erledigt (5.12.): Klick-Durchspieltest steht und läuft nachts in GitHub Actions (PR #73); WF-03/04 deckt der Klickweg ab, WF-08 (Zeigerraster Welt 3) lief am 5.12. ohne Befund, WF-18 ist mit den strengen Längen in allen Abschnitten aufgelöst |
 | **Thread / PR** | PR #52, PR #54, Teil 3 im Thread „Klick-Durchspieltest aufbauen“ (Zweig `claude/project-thread-b11r87`) |
 | **Priorität** | Prio 2 (alle weiteren Punkte) |
 | **Welle** | 4 bis 5 |

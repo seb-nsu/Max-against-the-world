@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Teil erledigt (Punkte 4 und 5, Code-Sicht-Namen; Malstil Welt 2 in PR #55); erledigt: Nahansichten-Schrift auf Nunito ExtraBold, alle Nahansichten DE und EN neu, englisches Zeugnis „Mouldword“ (4.12., PR #55) |
+| **Status** | erledigt (PR #55, 4.12.; Stand 5.12.) |
 | **Thread / PR** | PR #52 (Stand 03.12.) |
 | **Priorität** | Prio 1 (Animationen und Grafik) |
 | **Welle** | 2 |
