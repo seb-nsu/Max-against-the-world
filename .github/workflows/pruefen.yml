@@ -84,7 +84,8 @@ jobs:
   # Pflichtprüfung „godot“ (Regel für main): grün, wenn alle Gruppen grün sind oder nur Doku geändert wurde.
   godot:
     needs: godot-tests
-    if: always()
+    # nicht bei abgebrochenen Läufen (neuer Push), sonst meldet der alte Stand einen falschen Fehler
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - run: |
