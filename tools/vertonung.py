@@ -93,7 +93,7 @@ FILTER_STICHWORTE = {   # Teilwort → Effekt
     "glas": "hall", "blechern": "blech", "metallic": "blech", "elektronik": "blech",
     "trichter": "trichter", "rauschen": "rauschen", "dumpf": "dumpf", "durch die decke": "dumpf",
 }
-FILTER_NAMEN = {"tonhoehe", "tempo", "funk", "hall", "schacht", "blech", "trichter", "rauschen", "dumpf"}
+FILTER_NAMEN = {"tonhoehe", "tempo", "funk", "hall", "schacht", "blech", "roboter", "trichter", "rauschen", "dumpf"}
 NICHT_SPRECHEN = "-"   # Spalte Sprechtext: Blase bleibt stumm (Pause oder Geräusch im Spiel)
 TON_WORTE = {   # deutsche Beschreibung → englische Sprechanweisung
     "schläfrig": "sleepy", "flüsternd": "whispering", "schluchzend": "sobbing",
@@ -189,7 +189,9 @@ def figuren_lesen() -> tuple[dict, dict, list[str]]:
                 low = prompt.lower()
                 if "funk-filter" in low:
                     f.filter.append(("funk", 1.0))
-                if "metallic echo" in low:
+                if "robot filter" in low:
+                    f.filter.append(("roboter", 1.0))
+                elif "metallic echo" in low:
                     f.filter.append(("blech", 1.0))
                 if "glitch" in low:
                     f.unbekannt.append("glitchy stutter (von Hand in Audacity)")
@@ -498,6 +500,9 @@ def ffmpeg_filter(filter_: list) -> str:
             teile.append("aecho=0.8:0.7:120|240:0.45|0.3")
         elif effekt == "blech":
             teile.append("highpass=f=250,aecho=0.8:0.8:9:0.55")
+        elif effekt == "roboter":   # stark metallisch (Modell 08/15, Wahl Sebastian 6.12.)
+            teile.append("highpass=f=350,aecho=0.8:0.9:5|9|14:0.6|0.5|0.35,"
+                         "flanger=delay=1:depth=3:regen=85:speed=1.2,acrusher=bits=8:mix=0.35,volume=1.3")
         elif effekt == "trichter":
             teile.append("highpass=f=500,lowpass=f=2800,aecho=0.8:0.6:14:0.4")
         elif effekt == "rauschen":

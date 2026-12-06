@@ -24,16 +24,15 @@ eigene_stimme:
   - Rebellin            # „Variante von Kalle, weiblich“: Tonhöhe allein macht keine Frauenstimme
   - Philosoph           # eigener Stimmentwurf, von Sebastian gewählt (6.12.2026)
 
-# Zusätzliche Filter je Figur und Abschnitt (Effekte: funk, hall, schacht, blech, trichter, rauschen, dumpf)
+# Zusätzliche Filter je Figur und Abschnitt (Effekte: funk, hall, schacht, blech, roboter, trichter, rauschen, dumpf)
 abschnitt_filter:
   Opa:
     W3: [funk]            # Opa spricht in Welt 3 nur als Hologramm
   Sphinx:
     W2: [hall]            # Hall kommt aus dem Filter, nicht aus dem Prompt (Sprachprüfung 6.12.)
 # Grundtempo je Figur (ffmpeg atempo, Tonhöhe bleibt; Varianten erben es von ihrer Hauptfigur).
-# Ramses und Archimedes sprechen langsamer (Sebastian, 6.12.2026).
+# Archimedes spricht langsamer (Sebastian, 6.12.2026); Ramses nicht mehr, seit er die neue Stimme hat.
 tempo:
-  Ramses: 0.85
   Archimedes: 0.85
 
 # Filter nur für einzelne Zeilen (Oma durch die Decke, Opa über die Lichterkette) stehen in
@@ -79,7 +78,7 @@ stimmen:
   M.U.T.T.I.:
     fish: 760ac4e3e21f4b228c54098bfcfe0658
   Max:
-    fish: f84a2e94c15b40c4bced9abadb5bc3de
+    fish: 0e6207e3836c4fde8dc72da647a2a749
   Modell 08/15:
     fish: fec5f5fa362f4b138f0c71d9b1f392fe
   Moderwort:
@@ -103,7 +102,9 @@ stimmen:
   Pixel:
     fish: 4edff2ef9243463ba6e16eb10d72c29a
   Ramses:
-    fish: e6b738d87b754bc09b90e1e21f50ccd2
+    fish: 485b7adfe8444156909ab060012f7e28
+  Rebellin:
+    fish: 2a3ed9e1bcec4c2ba269e5802efa6034
   Schmidt:
     fish: 712d5cf1ed24454799e16378f7dd9c00
   Smaugi:
