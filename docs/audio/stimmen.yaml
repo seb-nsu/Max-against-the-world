@@ -5,10 +5,8 @@
 # Die Namen sind die Figuren-Namen aus 04-audio.md ohne Klammerzusatz.
 
 anbieter: fish            # Standard für vorschlagen und erzeugen (lokal: voxcpm)
-anbieter_je_figur:        # Ausnahmen vom Standard; Varianten folgen ihrer Hauptfigur
-  Max: elevenlabs
-  Pixel: elevenlabs
-  Opa: elevenlabs
+anbieter_je_figur: {}     # Ausnahmen vom Standard; Varianten folgen ihrer Hauptfigur
+                          # Sprache komplett mit Fish Drama 3 (Sebastian, 6.12.2026)
 geraeusch_anbieter: elevenlabs   # Standard für geraeusche (lokal: stableaudio)
 
 modelle:                  # bei neuen Modellen hier umstellen
@@ -30,4 +28,8 @@ abschnitt_filter:
   Opa:
     W3: [funk]            # Opa spricht in Welt 3 nur als Hologramm
 
-stimmen: {}
+stimmen:
+  Max:
+    fish: f84a2e94c15b40c4bced9abadb5bc3de
+  Opa:
+    fish: a703c3fb87c44e7a811c2f38c5d034b8
