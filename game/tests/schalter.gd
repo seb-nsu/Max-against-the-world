@@ -83,7 +83,8 @@ func _durchlauf(einst) -> void:
 	)
 	einst.setze("untertitel", false)
 	_pruefe(
-		S.blase_zeigen(OHNE_AUFNAHME, OHNE_AUFNAHME), "Untertitel aus, Zeile ohne Aufnahme: Text bleibt"
+		S.blase_zeigen(OHNE_AUFNAHME, OHNE_AUFNAHME),
+		"Untertitel aus, Zeile ohne Aufnahme: Text bleibt"
 	)
 	K.probe_stimmen[ZEILE] = probe
 	K.probe_stimmen[LIED] = probe
