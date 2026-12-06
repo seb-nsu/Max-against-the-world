@@ -30,6 +30,12 @@ abschnitt_filter:
     W3: [funk]            # Opa spricht in Welt 3 nur als Hologramm
   Sphinx:
     W2: [hall]            # Hall kommt aus dem Filter, nicht aus dem Prompt (Sprachprüfung 6.12.)
+# Grundtempo je Figur (ffmpeg atempo, Tonhöhe bleibt; Varianten erben es von ihrer Hauptfigur).
+# Ramses und Archimedes sprechen langsamer (Sebastian, 6.12.2026).
+tempo:
+  Ramses: 0.85
+  Archimedes: 0.85
+
 # Filter nur für einzelne Zeilen (Oma durch die Decke, Opa über die Lichterkette) stehen in
 # der Spalte „Filter“ von docs/audio/betonung/<Abschnitt>.csv (Effekte wie oben, dazu dumpf).
 
@@ -74,6 +80,8 @@ stimmen:
     fish: 760ac4e3e21f4b228c54098bfcfe0658
   Max:
     fish: f84a2e94c15b40c4bced9abadb5bc3de
+  Modell 08/15:
+    fish: fec5f5fa362f4b138f0c71d9b1f392fe
   Moderwort:
     fish: 59422935b85145718eb68bcb596d3b08
   Morphäus:
