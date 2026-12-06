@@ -176,8 +176,12 @@ def figuren_lesen() -> tuple[dict, dict, list[str]]:
     haupt, neben, fehler = {}, {}, []
     for kopf, zeilen in md_tabellen(DOKU):
         if kopf[:3] == ["Figur", "Kürzel", "Prompt"]:
-            for name, kz, prompt in (z[:3] for z in zeilen):
+            mit_grundton = len(kopf) > 3 and kopf[3] == "Grundton"
+            for z in zeilen:
+                name, kz, prompt = z[:3]
                 f = Figur(ohne_klammer(name), kz, "stimme", prompt=prompt)
+                if mit_grundton and len(z) > 3 and z[3].strip():
+                    f.ton.append(z[3].strip())
                 if prompt.lower().startswith("no words"):
                     f.art = "laut"
                 low = prompt.lower()
@@ -278,7 +282,7 @@ def stimmen_schreiben(daten: dict):
 
 
 def betonung_lesen() -> tuple[dict, list[str]]:
-    """{ID oder Datei-Stamm: (Anweisung, Versuche)}"""
+    """{ID oder Datei-Stamm: (Anweisung, Versuche, betontes Wort)}"""
     out, fehler = {}, []
     if not BETONUNG.is_dir():
         return out, fehler
@@ -294,7 +298,8 @@ def betonung_lesen() -> tuple[dict, list[str]]:
                     v = ""
                 if id_ in out:
                     fehler.append(f"{pfad.relative_to(ROOT)}:{i}: {id_} steht doppelt")
-                out[id_] = ((z.get("Betonung") or "").strip(), int(v) if v else 0)
+                out[id_] = ((z.get("Betonung") or "").strip(), int(v) if v else 0,
+                            (z.get("Betont") or "").strip())
     return out, fehler
 
 
@@ -338,6 +343,15 @@ def anweisung(z: dict, fig: Figur, betonung: dict) -> str:
         regie = z.get("Regie", "").lower()
         teile += [t for w, t in REGIE_TON.items() if w in regie]
     return ", ".join(dict.fromkeys(t for t in teile if t))
+
+
+def betont_text(z: dict, betonung: dict, anbieter) -> str:
+    """Spalte „Betont“: das Wort oder die Wortgruppe bekommt bei Fish (Drama 3) <emphasis>."""
+    eigen = betonung.get(z["ID"]) or betonung.get(z["Basis"])
+    wort = eigen[2] if eigen and len(eigen) > 2 else ""
+    if not wort or anbieter.name != "fish" or wort not in z["Text"]:
+        return z["Text"]
+    return z["Text"].replace(wort, f"<emphasis>{wort}</emphasis>", 1)
 
 
 def versuche_fuer(z: dict, betonung: dict, standard: int) -> int:
@@ -997,14 +1011,15 @@ def befehl_erzeugen(args) -> int:
     ziel_ordner = GAME_AUDIO / "stimmen" / SPRACHE
     for n, (z, fig, sf, stimme, anbieter) in enumerate(auftraege, start=1):
         ton = anweisung(z, fig, betonung)
-        text = anbieter.text_mit_anweisung(z["Text"], ton, sf)
+        gesprochen = betont_text(z, betonung, anbieter)
+        text = anbieter.text_mit_anweisung(gesprochen, ton, sf)
         ordner = ARBEIT / "zeilen" / z["ID"]
         if ordner.exists():
             shutil.rmtree(ordner)
         ordner.mkdir(parents=True)
         versuche = versuche_fuer(z, betonung, args.versuche)
         for i in range(1, versuche + 1):
-            audio, endung = anbieter.sprechen(stimme, z["Text"], ton, sf)
+            audio, endung = anbieter.sprechen(stimme, gesprochen, ton, sf)
             roh = ordner / f"{i}_roh.{endung}"
             roh.write_bytes(audio)
             nach_ogg(roh, ordner / f"{i}.ogg", ffmpeg_filter(filter_fuer(z, fig, daten)))

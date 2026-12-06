@@ -1,7 +1,7 @@
 # Sprechanweisungen je Zeile
 
 Eine CSV-Datei je Abschnitt (`P0.csv`, `W1.csv` … `FI.csv`, `SYS.csv`) mit den Spalten
-`ID,Betonung,Versuche`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
+`ID,Betonung,Versuche,Betont`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
 die es im Skript nicht mehr gibt.
 
 - **ID:** Zeilen-ID aus dem Skript (gilt für alle Blasen einer Kaskade) oder der Dateiname einer
@@ -12,6 +12,16 @@ die es im Skript nicht mehr gibt.
   neutral, auch wenn die Regie-Spalte etwas sagt.
 - **Versuche:** wie viele Fassungen erzeugt werden (leer = Standard 1). Pointen bekommen 3, damit
   auf der Hörseite gewählt werden kann.
+- **Betont:** optional ein Wort oder eine Wortgruppe aus der Zeile, auf der die Pointe liegt.
+  Bei Fish (Drama 3) wird es als `<emphasis>…</emphasis>` gesendet, bei anderen Anbietern
+  ignoriert. Sparsam setzen, höchstens eins je Zeile.
+
+**Grundton und Format für Fish (Drama 3):** Der Grundton einer Figur steht in der Stimmentabelle
+in `04-audio.md` (Spalte Grundton) und gilt für jede ihrer Zeilen, damit die Figur im ganzen Spiel
+gleich klingt. Die Zeile geht dann als `[Grundton, Betonung] Text` an Drama 3; die Klammer ist
+eine freie englische Regieanweisung und gilt bis zur nächsten Klammer. Beispiel:
+`[dry, deadpan, lazy teen, deadpan, sighing] Und ich hab einen Balken. Wir leiden <emphasis>beide</emphasis>.`
+Die Betonung beachtet die Gesprächslage (Zeilen davor und danach), nicht nur die Zeile selbst.
 
 Zeilen ohne Eintrag bekommen eine Anweisung aus der Regie-Spalte, wenn dort ein bekanntes Wort
 steht (flüstert, ruft, seufzt, lacht …, Liste `REGIE_TON` im Werkzeug).

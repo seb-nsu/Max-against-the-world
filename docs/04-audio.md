@@ -121,9 +121,9 @@ Welcher Raum welches Stück spielt, steht beim Raum in der Welt-Tabelle (`musik:
 
 | ID | Stück | Rätsel | Muss hörbar sein | Prompt |
 | --- | --- | --- | --- | --- |
-| lied_goblin | Goblin-Arbeitslied | welt-1 R10, R11 (Passwort-Teil R11a) | Der Passwort-Teil, klar artikuliert und als Untertitel eingeblendet; die Reihenfolge der vier Teile zeigen die Goblins mit Schildern, der Rhythmus trägt sie nur zusätzlich. Gesang früh testen, bevor das Rätsel darauf gebaut wird | Grumpy work song of a choir of goblin miners, deep gruff male voices, pickaxe hits on every beat, 4/4 at 96 BPM, call and response, 30 seconds, loopable, German lyrics |
-| lied_waldemar | Waldemars Musical-Nummer | welt-1 R7; Abspann im Finale | Großer Schlusston, bei dem die Niesrosen aufgehen | Big Broadway-style show tune sung by a deep bass troll voice, piano, strings and brass, dramatic key change before the final long note, 60 seconds, German lyrics |
-| lied_werbepause | Dr. Werbepauses Jingle | welt-4 R11, R11b (Stumm bricht ihn ab) | Eingängige Hook, die beim Stummschalten abrupt abbricht | Catchy hypnotic 1980s TV commercial jingle, bright synths and cheerful choir, 120 BPM, 12 seconds, repeating hook, German lyrics |
+| lied_goblin | Goblin-Arbeitslied | welt-1 R10, R11 (Passwort-Teil R11a) | Der Passwort-Teil, klar artikuliert und als Untertitel eingeblendet; die Reihenfolge der vier Teile zeigen die Goblins mit Schildern, der Rhythmus trägt sie nur zusätzlich. Gesang früh testen, bevor das Rätsel darauf gebaut wird | Comic fantasy goblin work song deep inside a mine, a choir of small grumpy goblins with high nasal croaky raspy voices, cackling and grumbling, sung out of tune on purpose, pickaxe clangs and clinking chains on every beat, dripping cave echo, tuba, bassoon and hand drums, call and response, mischievous, 4/4 at 96 BPM, 30 seconds, loopable, German vocals (Stil von Runde 2, Fassung 2, gewählt 06.12.) |
+| lied_waldemar | Waldemars Musical-Nummer | welt-1 R7; Abspann im Finale | Großer Schlusston, bei dem die Niesrosen aufgehen | Comic fairy-tale musical number sung by a huge troll in an enchanted forest, very deep growling rumbling bass voice, clumsy but pompous, over-the-top theatrical, slow oom-pah waltz with tuba, contrabassoon, harp and pizzicato strings, birds and forest ambience, grows into a big comic finale with brass, dramatic key change before the long final note, 92 BPM, 60 seconds, German vocals (Stil von Runde 2, Fassung 1, gewählt 06.12.) |
+| lied_werbepause | Dr. Werbepauses Jingle | welt-4 R11, R11b (Stumm bricht ihn ab) | Eingängige Hook, die beim Stummschalten abrupt abbricht | Catchy hypnotic 1980s German TV commercial jingle, sugary over-cheerful backing choir and a smooth smiling announcer voice, bright cheap synths and drum machine, a slightly sinister brainwashing undertone under the cheer, 120 BPM, 12 seconds, repeating hook that can stop dead at any beat, German vocals |
 
 ## Geräusche
 
@@ -252,47 +252,47 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 
 **Stimmen (Voice Design, Sprache Deutsch):** Die Spalte „Figur“ nennt den Namen aus der Welt-Tabelle (in Klammern nur eine Erläuterung), „Kürzel“ das Sprecherkürzel der Zeilen-IDs. Dasselbe Kürzel kann in verschiedenen Abschnitten verschiedene Figuren meinen (MUT, SCH, GRI, MUS); dann entscheidet der Name. `NAR` steht für Regie- und Animationszeilen ohne Sprecher und wird nicht vertont.
 
-| Figur | Kürzel | Prompt |
-| --- | --- | --- |
-| Max | MAX | A 16-year-old German boy, slightly hoarse voice, slow and lazy delivery, dry sarcastic humor, mumbles a little, sounds like he just woke up |
-| Pixel | PIX | A middle-aged man with a deep smooth voice, very arrogant and theatrical, slightly nasal, speaks slowly as if bored by everyone, with a rarely shown, dry warmth underneath |
-| Opa (Konrad) | OPA | An old German man around 75, warm raspy voice, cheerful and a bit absent-minded, speaks with pauses |
-| Ramses | RAM | A man in his 30s with a high, hesitant voice, constantly unsure, voice cracks when he has to decide |
-| Archimedes | ARC | An excited old man, fast and breathless speech, high-pitched when enthusiastic |
-| Cicero | CIC | A pompous middle-aged man with a booming orator's voice, very long sentences, loves the sound of his own voice |
-| Leonidas | LEO | A young man shouting everything, loud and rough, very short sentences |
-| M.U.T.T.I. | MUT | A calm synthetic female voice, caring like a strict mother, slightly metallic, passive-aggressive sweetness |
-| Schmidt (Agent) | SCH | A flat monotone male voice, precise and emotionless, slightly echoing |
-| Orakel-Oma | ORA | A cheerful old woman with a soft crackling voice, knowing and amused |
-| Gerd Glück | GER | A game show host with an overexcited radio voice, big smile in every word |
-| Erzähler (Tiertort Savanne) | ERZ | An elderly man with a calm soft whispering nature documentary voice, very gentle and slow |
-| Zappmann | ZAP | A smooth showman with a velvety voice, charming but cold, later small and lonely |
-| Zeldina | ZEL | A young woman around 20, bright confident voice, fast and practical, a little bossy, laughs easily |
-| Toadi | TOA | A small nervous man with a squeaky high voice, out of breath, always slightly panicked |
-| Alwin (Grauwald) | ALW | A very old wizard with a warm wobbly voice, slow and distracted, mixes up words, kindly |
-| Gollo | GOL | A thin raspy whispering voice, switches between sly and whiny, hisses on s sounds |
-| Moderwort (Lord) | MOD | A middle-aged man trying to sound menacing, nasal stuffed-up voice from hay fever, cracks into whining when embarrassed |
-| Smaugi | SMA | A huge dragon with a deep soft voice, gentle and sentimental, sniffles, speaks slowly |
-| Humbert (Wirt) | HUM | A jolly heavyset innkeeper, loud warm voice, talks lovingly about his swords |
-| Waldemar (Troll) | WAL | A huge troll with a deep rumbling bass voice, pedantic and formal, secretly theatrical |
-| Nachrichtensprecher (im Rauschen) | NSP | A calm formal news anchor voice, very neutral, slightly distorted as if from far away (Funk-Filter in Audacity) |
-| Oma | OMA | An old German woman around 75, firm clear voice, warm but strict, short sentences, never needs to raise her voice |
-| Mutter | MUT | A tired woman in her 40s after a late shift, soft warm voice, speaks quickly, affectionate sigh at the end of sentences |
-| Modell 08/15 (Roboter-Hausmeister) | HAU | A tinny robotic male voice, exaggeratedly polite, flat and even, no regional accent (the Austrian flavour comes only from the written words), metallic echo added in Audacity |
-| Kalle | KAL | A nervous young man from the resistance, quick and cheeky, whispers as if constantly hiding, laughs at his own jokes |
-| Herr Vier | VIE | A precise friendly man with a counting rhythm in his speech, sing-song, pauses before every number, delighted by order |
-| Morphäus | MOR | A calm deep male voice speaking in riddles with long pauses, slightly amused, with the softness of a man in a cardigan |
-| Deckert | DEC | A gravelly tired detective voice, slow, narrates his own life, sounds like rain on a window |
-| Kommissar (Tiertort) | KOM | A gruff middle-aged German police inspector, dry and nasal, sighs between sentences, chews on every word |
-| Dr. Werbepause | WER | A hyperactive TV salesman, fast and loud, every sentence an exclamation, slightly hoarse from shouting prices |
-| Hyäne | HYA | A female voice held unnaturally flat and serious, lips pressed, tiny suppressed squeaks between words; bursts into wild cackling only in the marked lines |
-| Hermes | HER | A smooth fast-talking young messenger, breathless from running, salesman charm, always in a hurry |
-| Sphinx | SPH | A deep ancient female voice with a slow echo, bored and mysterious, sighs audibly at wrong answers |
-| Flimmer | FLI | A small cheerful voice made of TV static, crackly and bright, speaks in short bursts, pitch jumps like a bad signal, glitchy stutter added in Audacity |
-| Nebet (Köchin) | NEB | A busy middle-aged cook, warm husky voice, talks fast while chopping, proud of every dish, tastes words like food |
-| Sobek (Fährkrokodil) | SOB | No words, only sounds: low contented crocodile rumbles, a happy snort and a slow yawn, like a big friendly dog; generated as sound effects, not speech |
-| Tiro | TIR | A quiet overworked scribe, thin precise voice, mumbles abbreviations, speeds up when nervous, clears his throat before lying |
-| Brian | BRI | An exhausted ordinary young man, flat tired voice, relieved sighs, every sentence sounds like the end of a very long day |
+| Figur | Kürzel | Prompt | Grundton |
+| --- | --- | --- | --- |
+| Max | MAX | German boy, 16, voice just broken, slightly hoarse mid-low pitch, standard German without dialect. Lazy, unhurried tempo, words a little slurred at the ends as if he just got off the sofa. Dry, deadpan teenage sarcasm in the style of a 1990s German comedy adventure dub: never shouts unless forced, punchlines delivered flat with a tiny pause before them. Underneath, a warm, decent kid who cares about his grandpa | dry, deadpan, lazy teen |
+| Pixel | PIX | Large old tomcat speaking through a cheap collar speaker: mature male voice, deep, smooth and slightly nasal, standard German with very precise diction like an aristocratic butler. Slow, theatrical, every sentence a performance; treats everyone as staff. Condescending and vain, sighs at human stupidity, but a rare dry warmth slips through. Comedy comes from total self-importance | aristocratic, condescending, theatrical |
+| Opa (Konrad) | OPA | German man, about 75, warm raspy voice with a cheerful crack, standard German with a slight homely northern softness. Enthusiastic inventor who jumps from excitement to absent-minded pauses mid-sentence; laughs at his own ideas. Loving grandfather, a bit scatterbrained, quietly sad when his late-forgotten birthday promise comes up | warm, cheerful, scatterbrained |
+| Ramses | RAM | Young pharaoh, man in his 30s, high tenor voice, hesitant and wobbly, voice cracks upward whenever he must decide something. Nervous over-politeness, starts sentences boldly and loses courage halfway | hesitant, nervous |
+| Archimedes | ARC | Old Greek inventor, about 70, thin high voice, fast breathless speech, gets squeaky when an idea hits him. Constantly distracted by his own thoughts, mutters calculations | excited, breathless, distracted |
+| Cicero | CIC | Pompous Roman orator, man around 50, big booming resonant voice, rolls his words, enjoys long sentences and dramatic pauses. Vain, theatrical, applauds himself | pompous, booming, oratorical |
+| Leonidas | LEO | Young Spartan warrior, man in his 20s, loud rough voice, shouts almost everything like a drill sergeant, very short clipped sentences, chest voice, no subtlety at all. Comic because he is sincere | shouting, clipped, intense |
+| M.U.T.T.I. | MUT | Female computer voice, calm and synthetic, slightly metallic, perfectly even pitch. Speaks like a strict caring mother: sweet, patient, passive-aggressive, the friendlier she sounds the more dangerous | calm, synthetic, passive-aggressive sweet |
+| Schmidt (Agent) | SCH | Male agent, 40s, flat monotone voice, precise and emotionless, every word clipped, a faint echo like in a concrete room | flat, monotone, precise |
+| Orakel-Oma | ORA | Old woman, about 80, soft crackling voice, cheerful and knowing, giggles quietly, speaks as if she already knows how the sentence ends | knowing, amused, crackling |
+| Gerd Glück | GER | Game show host, man in his 50s, overexcited bright radio voice, big grin audible in every word, stretches vowels on prizes, fast patter | overexcited, showman, grinning |
+| Erzähler (Tiertort Savanne) | ERZ | Elderly man, soft hushed nature-documentary narrator, calm, very slow and gentle, close to the microphone, admiration in every word | hushed documentary, slow, gentle |
+| Zappmann | ZAP | Smooth TV showman, man in his 40s, velvety charming baritone, polished and cold underneath; later small, tired and lonely | velvety, charming, cold |
+| Zeldina | ZEL | Young woman, about 20, bright clear voice, quick practical speech, a little bossy, confident fantasy heroine who laughs easily and teases Max | bright, quick, confident |
+| Toadi | TOA | Small nervous man, squeaky high voice, out of breath, talks too fast, always on the edge of panic, little gasps between phrases | squeaky, panicky, breathless |
+| Alwin (Grauwald) | ALW | Very old wizard, warm wobbly voice, slow and distracted, mixes up words, kind grandfatherly humming between thoughts | wobbly, slow, kindly confused |
+| Gollo | GOL | Thin raspy creature voice, whispering, hisses on s sounds, switches between sly flattery and whiny self-pity | raspy, hissing, sly then whiny |
+| Moderwort (Lord) | MOD | Would-be dark lord, man in his 40s, nasal stuffed-up voice from hay fever, tries hard to sound menacing and deep, cracks into whining when embarrassed, sniffs | fake menacing, nasal, sniffly |
+| Smaugi | SMA | Huge dragon, very deep soft voice, gentle and sentimental, slow, sniffles when moved, more teddy bear than monster | deep, gentle, sentimental |
+| Humbert (Wirt) | HUM | Jolly heavyset innkeeper, loud warm voice, hearty laugh, talks about his swords like about his children | jolly, loud, hearty |
+| Waldemar (Troll) | WAL | Huge bridge troll, very deep rumbling bass, slow, pedantic like a civil servant, quotes rules and paragraphs; secretly theatrical, bursts into musical pathos | deep rumbling, pedantic, secretly theatrical |
+| Nachrichtensprecher (im Rauschen) | NSP | Calm formal news anchor, neutral male voice, very even, sounds far away through a radio (Funk-Filter in Audacity) | formal, neutral, distant |
+| Oma | OMA | German woman about 75, firm clear voice, warm but strict, short sentences, never needs to raise her voice, a hint of amusement | firm, warm, strict |
+| Mutter | MUT | Tired woman in her 40s after a late shift, soft warm voice, speaks quickly, affectionate sigh at the end of sentences | tired, warm, quick |
+| Modell 08/15 (Roboter-Hausmeister) | HAU | Tinny robotic male voice, exaggeratedly polite, flat and even, no regional accent (the Austrian flavour comes only from the written words), metallic echo added in Audacity | robotic, overly polite |
+| Kalle | KAL | Nervous young resistance fighter, man about 20, quick cheeky voice, whispers as if always hiding, laughs at his own jokes | cheeky, whispering, quick |
+| Herr Vier | VIE | Precise friendly man, sing-song counting rhythm, small pause before every number, delighted by order | sing-song, precise, delighted |
+| Morphäus | MOR | Calm deep male voice speaking in riddles, long pauses, slightly amused, soft like a man in a cardigan | calm, deep, cryptic |
+| Deckert | DEC | Gravelly tired detective, slow, narrates his own life in noir style, sounds like rain on a window | gravelly, noir, weary |
+| Kommissar (Tiertort) | KOM | Gruff middle-aged German police inspector, dry and nasal, sighs between sentences, chews on every word | gruff, dry, sighing |
+| Dr. Werbepause | WER | Hyperactive TV salesman, fast and loud, every sentence an exclamation, slightly hoarse from shouting prices | hyperactive, loud salesman |
+| Hyäne | HYA | A female voice held unnaturally flat and serious, lips pressed, tiny suppressed squeaks between words; bursts into wild cackling only in the marked lines | suppressed giggles, forced serious |
+| Hermes | HER | Smooth fast-talking young messenger, breathless from running, salesman charm, always in a hurry | fast, breathless, charming |
+| Sphinx | SPH | Deep ancient female voice with a slow echo, bored and mysterious, sighs audibly at wrong answers | ancient, bored, mysterious |
+| Flimmer | FLI | Small cheerful voice made of TV static, crackly and bright, short bursts, pitch jumps like a bad signal, glitchy stutter added in Audacity | crackly, bright, jumpy |
+| Nebet (Köchin) | NEB | Busy middle-aged cook, warm husky voice, talks fast while chopping, proud of every dish, tastes words like food | busy, warm, proud |
+| Sobek (Fährkrokodil) | SOB | No words, only sounds: low contented crocodile rumbles, a happy snort and a slow yawn, like a big friendly dog; generated as sound effects, not speech | |
+| Tiro | TIR | Quiet overworked scribe, thin precise voice, mumbles abbreviations, speeds up when nervous, clears his throat before lying | thin, mumbling, overworked |
+| Brian | BRI | Exhausted ordinary young man, flat tired voice, relieved sighs, every sentence sounds like the end of a very long day | exhausted, flat |
 
 **Nebenstimmen:** Alle übrigen Figuren mit Sprecherkürzel bekommen keinen eigenen Voice-Design-Prompt, sondern eine Variante einer Stimme oben (Tonhöhe und Tempo verändert, Filter in Audacity), Laute als Geräusch oder Brabbel-Laute. Abschnitt wie in den Welt-Tabellen.
 
