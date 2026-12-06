@@ -31,9 +31,8 @@ abschnitt_filter:
   Sphinx:
     W2: [hall]            # Hall kommt aus dem Filter, nicht aus dem Prompt (Sprachprüfung 6.12.)
 # Grundtempo je Figur (ffmpeg atempo, Tonhöhe bleibt; Varianten erben es von ihrer Hauptfigur).
-# Ramses und Archimedes sprechen langsamer (Sebastian, 6.12.2026; Ramses 0,78 nach Hörprobe).
+# Archimedes spricht langsamer (Sebastian, 6.12.2026); Ramses nicht mehr, seit er die neue Stimme hat.
 tempo:
-  Ramses: 0.78
   Archimedes: 0.85
 
 # Filter nur für einzelne Zeilen (Oma durch die Decke, Opa über die Lichterkette) stehen in
@@ -103,7 +102,7 @@ stimmen:
   Pixel:
     fish: 4edff2ef9243463ba6e16eb10d72c29a
   Ramses:
-    fish: e6b738d87b754bc09b90e1e21f50ccd2
+    fish: 485b7adfe8444156909ab060012f7e28
   Schmidt:
     fish: 712d5cf1ed24454799e16378f7dd9c00
   Smaugi:
