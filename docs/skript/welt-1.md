@@ -48,7 +48,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_PIX\_0120 | Pixel | Wasser. Es rauscht. Fische sind keine drin, ich habe nachgefragt. // Der Brunnen hat nicht geantwortet, was ich als Unhöflichkeit werte, aber auch als Bestätigung. | Ansehen: Brunnen, Pixel |
 | W1\_DORF\_PIX\_0125 | Pixel | Ich habe noch einmal hineingesehen, nur zur Sicherheit. Immer noch keine Fische. // Ich werde eine Beschwerde schreiben. An den Brunnen persönlich. | Ansehen: Brunnen, Pixel, zweites Mal |
 | W1\_DORF\_MAX\_0130 | Max | Esel, Hund, Katze und Hahn, übereinandergestapelt. Das ist eine Boyband, die sich nie auf einen Sänger einigen konnte. | Ansehen: Statue |
-| W1\_DORF\_MAX\_0135 | Max | Wenn die vier jetzt anfangen zu singen, renn ich weg. Ich hab gehört, die Räuber haben das damals genauso gemacht. | Ansehen: Statue, zweites Mal |
+| W1\_DORF\_MAX\_0135 | Max | Wenn die vier jetzt anfangen zu singen, renn ich weg. Die Räuber sind damals auch weggerannt, und die waren bewaffnet. | Ansehen: Statue, zweites Mal |
 | W1\_DORF\_PIX\_0140 | Pixel | Eine Katze, fast ganz oben. Endlich ein Denkmal, das die Verhältnisse realistisch darstellt. // Der Hahn obendrauf ist selbstverständlich ein Druckfehler. Ich würde das dem Bildhauer mitteilen, falls er noch lebt. | Ansehen: Statue, Pixel |
 | W1\_DORF\_PIX\_0145 | Pixel | Die Katze auf der Statue schaut nach links. Da ist nichts. Sie blufft. | Ansehen: Statue, Pixel, zweites Mal |
 | W1\_DORF\_MAX\_0150 | Max | Ein Dorfbrett. Das ist hier wohl das Internet: Alle pinnen was dran, und keiner liest es. | Ansehen: Dorfbrett |
@@ -330,7 +330,7 @@ Rätsel 1c: Das Rätselspiel. Max zieht die Thunfischdose auf Gollo; jeder ander
 | W1\_TAV\_PIX\_1105 | Pixel | Madame ist draußen, der Wirt ist im Keller. Jetzt guckt keiner mehr. // Außer Gollo. Und sein Ring, sagt er. | sobald R1a und R1b gelöst sind, einmalig |
 | W1\_TAV\_GOL\_1110 | Gollo | Nicht jetzt! Der Wirt! Die Katze! Alle gucken! Frag mich, wenn keiner guckt. | Thunfischdose (oder ein anderer Gegenstand) auf Gollo vor R1a oder R1b |
 | W1\_TAV\_MAX\_1120 | Max | Gollo. Ich hab ein Rätsel für dich: Was hab ich in meiner Tasche? | Thunfischdose (oder ein anderer Gegenstand) auf Gollo; nach R1a und R1b |
-| W1\_TAV\_GOL\_1130 | Gollo | Das ist keine Frage! Das ist … gemein. Ich rate. Dreimal. Das sind die Regeln. | kneift die Augen zu |
+| W1\_TAV\_GOL\_1130 | Gollo | Das ist doch kein Rätsel! Das ist … gemein. Ich rate. Dreimal. Das sind die Regeln. | kneift die Augen zu |
 | W1\_TAV\_GOL\_1140 | Gollo | Ein Ring? |  |
 | W1\_TAV\_MAX\_1150 | Max | Nein. |  |
 | W1\_TAV\_GOL\_1160 | Gollo | Ein zweiter Ring? Ein besserer? |  |
@@ -1371,7 +1371,7 @@ Rätsel 11, Teil 1: die Geheimtür. Benutzen öffnet die Eingabe: Der Spieler or
 | W1\_SMAU\_MAX\_0760 | Max | Mo-Knuddel-Puddi-Bärchen. | richtige Reihenfolge |
 | W1\_SMAU\_TUE\_0770 | Geheimtür | … Kicher. Richtig. Mama? | öffnet sich; R11 Teil 1 gelöst |
 | W1\_SMAU\_PIX\_0780 | Pixel | Die Tür hat „Mama“ gesagt. // Ich brauche einen Moment. Vielleicht auch zwei. |  |
-| W1\_SMAU\_ZEL\_0790 | Zeldina | Sieben Stockwerke, und die Tür hat einen Mutterkomplex. Ich nehme ihn trotzdem. |  |
+| W1\_SMAU\_ZEL\_0790 | Zeldina | Sieben Stockwerke, und die Tür hat einen Mutterkomplex. Ich nehme den Turm trotzdem. |  |
 | W1\_SMAU\_PIX\_0800 | Pixel | Der Drache seufzt alle dreißig Sekunden, ich habe mitgezählt. // Ich hatte sonst nichts zu tun, und du offenbar auch nicht. | Zuruf |
 | W1\_SMAU\_PIX\_0810 | Pixel | Die Besen fegen Smaugis Haufen zu Stapeln. Ordnung durch Terror. // Deine Großmutter macht das auch, wenn sich Besuch angekündigt hat. | Zuruf; vor R12 |
 | W1\_SMAU\_MAX\_0820 | Max | Erst das Ei. Von einem Dunklen Lord stand auf Opas Zettel nichts drauf. | Benutzen: offene Geheimtür; nach R11 Teil 1, vor R12 |

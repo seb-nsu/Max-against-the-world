@@ -60,7 +60,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0430 | Max | Moment. Diener? |  |
 | W2\_NIL\_PIX\_0440 | Pixel | Heiliger Diener, wenn ich bitten darf. Wenn wir das schon machen, dann machen wir es richtig. // Du trägst ab sofort mein Kissen. Es gibt zwar noch kein Kissen, aber das ist ein Problem, // das ein guter Diener ganz von selbst löst, ohne dass man ihn darauf hinweisen muss. | schwebt auf die Fähre |
 | W2\_NIL\_MAX\_0450 | Max | Ich bin jetzt offiziell das Zubehör eines Katers. Das schreib ich ganz bestimmt nicht in meinen Lebenslauf. |  |
-| W2\_NIL\_FAE\_0460 | Fährmann | Wohin soll's gehen, Erhabener? Und du, Diener, setzt dich bitte nach hinten. | Flusskarte öffnet sich |
+| W2\_NIL\_FAE\_0460 | Fährmann | Wohin soll's gehen, Erhabener? Und du, Diener, setz dich bitte nach hinten. | Flusskarte öffnet sich |
 | W2\_NIL\_MAX\_0470 | Max | Ich hab ihm den Kaugummi als Fahrgeld angeboten. Er sagt, der Fluss nimmt keine Kaugummis. Der Fluss ist ziemlich wählerisch. | Kaugummi auf Fährmann |
 | W2\_NIL\_MAX\_0480 | Max | Das Handy als Pfand? Das ist mein letzter Beweis, dass es mich gibt. | Handy auf Fährmann |
 | W2\_NIL\_FAE\_0490 | Fährmann | Eine leere Dose. Die glänzt zwar wie Silber, ist aber keins. Ich bin alt, Junge, aber nicht blind. | Thunfischdose auf Fährmann |
@@ -347,7 +347,7 @@ Szene, läuft, sobald die Botschaft gelesen und der Hofkater fort ist. Danach bl
 | W2\_AUDI\_RAM\_0010 | Ramses | Der Diener der Katze. Und die Katze. Tretet näher. Oder bleibt stehen. Nein, näher. Ja. Genau da. | winkt mit beiden Zeptern |
 | W2\_AUDI\_MAX\_0020 | Max | Hi. Ich bräuchte den Goldenen Sack Pharaonenkorn, bitte. |  |
 | W2\_AUDI\_RAM\_0030 | Ramses | Den Sack? Mein Volk würde mich auslachen. Es lacht mich schon aus. Es sagt, ich könne mich nicht entscheiden. // Das ist … teilweise … möglicherweise … | verstummt |
-| W2\_AUDI\_PIX\_0040 | Pixel | Er ist mit dem Satz noch nicht fertig. // Ich hole mir in der Zwischenzeit etwas aus der Küche und komme wieder, bevor er beim Verb angekommen ist. |  |
+| W2\_AUDI\_PIX\_0040 | Pixel | Er ist mit dem Satz noch nicht fertig. // Ich hole mir in der Zwischenzeit etwas aus der Küche und bin zurück, bevor Seine Majestät das letzte Wort gefunden hat. |  |
 | W2\_AUDI\_RAM\_0050 | Ramses | Wahr! Teilweise wahr. Ich brauche Ansehen, und Ansehen bekommt man nur durch einen Sieg. In Olympia, im Fünfkampf. Alle fünf. | Entschluss, dann Zweifel |
 | W2\_AUDI\_MAX\_0060 | Max | Ich soll also Sport machen. Fünf verschiedene Sorten. |  |
 | W2\_AUDI\_RAM\_0070 | Ramses | Du gewinnst für Ägypten, mein Volk jubelt, und ich gebe dir den Sack. Vielleicht. Nein. Ganz sicher. Vermutlich. |  |
@@ -367,7 +367,7 @@ Gesprächsbaum Ramses, nach der Audienz:
 | W2\_AUDI\_RAM\_0370 | Ramses | Der Große. Oder der Weise. Siehst du? Jetzt geht es schon wieder los. |  |
 | W2\_AUDI\_MAX\_0230 | Max | Was ist das Pharaonenkorn eigentlich? | Option Ramses |
 | W2\_AUDI\_RAM\_0240 | Ramses | Das feinste Korn des Reiches. Gemahlen, gesiebt, gesegnet, mit Siegel. Man könnte … Dinge daraus machen. Ich weiß nur nicht, welche. |  |
-| W2\_AUDI\_PIX\_0250 | Pixel | Ich weiß, welche. Dinge mit Kruste. Es steht bereits in meinem Notizbuch. // Also in deinem. Also in meinem, das du für mich führst. | nach 0240 |
+| W2\_AUDI\_PIX\_0250 | Pixel | Ich weiß, welche. Dinge mit Kruste. Dafür ist in meinem Notizbuch noch Platz. // Also in deinem. Also in meinem, das du für mich führst. | nach 0240 |
 | W2\_AUDI\_MAX\_0260 | Max | Was weißt du über den Fünfkampf? | Option Ramses |
 | W2\_AUDI\_RAM\_0270 | Ramses | Lauf, Sprung, Speer, Diskus, Ringen, an zwei Tagen. Ich reise an, mit Hofstaat, mit Wedlern, mit allem. Ich habe mich entschieden. Oder? Ja. |  |
 | W2\_AUDI\_MAX\_0380 | Max | Du kommst also ganz sicher? |  |
@@ -397,7 +397,7 @@ Köchin Nebet gibt einen ganzen Krug Olivenöl nur gegen ein neues Gericht für 
 | W2\_KUCH\_MAX\_0030 | Max | Zwei runde Lehmöfen, innen Feuer, außen heiß. Hier gibt's keinen Timer, hier gibt's nur Erfahrung und Geduld. | Ansehen: Lehmöfen |
 | W2\_KUCH\_MAX\_0035 | Max | Die Öfen knistern, und es riecht nach Brot. Ich hab Hunger, und das ist nicht mal mein Jahrtausend. | Ansehen: Lehmöfen, zweites Mal |
 | W2\_KUCH\_MAX\_0040 | Max | Brot, Zwiebeln und eine Schale Datteln. Das ist seit dreitausend Jahren das Menü. | Ansehen: Schneidetisch |
-| W2\_KUCH\_PIX\_0050 | Pixel | Das Brot hat Kruste. Ich wiederhole, damit es auch bei dir ankommt: Kruste. // Schreib das auf. Ja, ich weiß, dass es schon drinsteht. Schreib es trotzdem noch einmal hin, und zwar größer. | Ansehen: Schneidetisch, zweites Mal |
+| W2\_KUCH\_PIX\_0050 | Pixel | Das Brot hat Kruste. Ich wiederhole, damit es auch bei dir ankommt: Kruste. // Merk dir das fürs Notizbuch. Und sobald es drinsteht, schreibst du es gleich noch einmal hin, und zwar größer. | Ansehen: Schneidetisch, zweites Mal |
 | W2\_KUCH\_MAX\_0060 | Max | Hohe Tonkrüge voller Olivenöl. Es riecht wie in der Pizzeria bei uns an der Ecke, und jetzt hab ich Hunger auf Pizza. | Ansehen: Ölkrüge |
 | W2\_KUCH\_MAX\_0065 | Max | Ich zähl die Krüge und hör bei zwölf auf. In einem davon sitzt bestimmt ein Räuber. Oder gleich vierzig. | Ansehen: Ölkrüge, zweites Mal |
 | W2\_KUCH\_NEB\_0070 | Nebet | Finger weg vom Öl! Das Öl ist für Köche, und du bist kein Koch. Du bist ein Junge mit Sand im Haar. | Nehmen: Ölkrug, vor der Lösung |
@@ -520,7 +520,7 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_SPH\_0400 | Sphinx | Aus einem Handy macht man keine Sonne. Man macht die Sonne damit heller, und das ist etwas anderes. | Handy plus Kaugummi-Baustein 3 |
 | W2\_SPHX\_SPH\_0410 | Sphinx | Ein Handy schreibt nicht ohne Tintenfass, es schreibt ohne Hand. Das ist schlimmer. | Handy plus Kugelschreiber-Baustein 1 |
 | W2\_SPHX\_SPH\_0420 | Sphinx | Ein Handy klickt nicht, es summt. Deins sogar nur noch ganz leise. | Handy plus Kugelschreiber-Baustein 2 |
-| W2\_SPHX\_SPH\_0430 | Sphinx | Ein Handy ist nicht blau. Deins ist schwarz, mit Riss. | Handy plus Kugelschreiber-Baustein 3 |
+| W2\_SPHX\_SPH\_0430 | Sphinx | Ein Handy ist nicht blau. Ich weiß nicht, was ein Handy ist, aber blau ist es nicht. | Handy plus Kugelschreiber-Baustein 3 |
 | W2\_SPHX\_PIX\_0440 | Pixel | Sie hat recht. Das ist das Schlimmste daran. | nach jedem Fehlversuch, zufällig in jedem dritten Fall |
 | W2\_SPHX\_SPH\_0450 | Sphinx | Es klingelt, es leuchtet, es stirbt bei drei Prozent. Ein Tier? Ein Stern? Ein kranker Stern? Ich … ich weiß es nicht. | Handy mit drei Handy-Bausteinen |
 | W2\_SPHX\_SPH\_0460 | Sphinx | Es wird nie alle, es klebt, es wird eine Sonne. Brot? Harz? Ein klebriger Gott? Ich kenne es nicht. Ich kenne es nicht! | Kaugummi mit drei Kaugummi-Bausteinen |
@@ -530,13 +530,13 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_MAX\_0500 | Max | Ein Kaugummi. | Auflösung: Kaugummi |
 | W2\_SPHX\_MAX\_0510 | Max | Ein Kugelschreiber. | Auflösung: Kugelschreiber |
 | W2\_SPHX\_SPH\_0520 | Sphinx | Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf. | nach der Auflösung; Notizblock bekommt eine zweite Zeile |
-| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kugelschreiber |
-| W2\_SPHX\_PIX\_0532 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Handy |
-| W2\_SPHX\_PIX\_0534 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst. // Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert. | nach 0520, Lösung Kaugummi |
+| W2\_SPHX\_PIX\_0530 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst. // Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert. | nach 0520, Lösung Kugelschreiber |
+| W2\_SPHX\_PIX\_0532 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst. // Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert. | nach 0520, Lösung Handy |
+| W2\_SPHX\_PIX\_0534 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst. // Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert. | nach 0520, Lösung Kaugummi |
 | W2\_SPHX\_MAX\_0540 | Max | „Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte. | Ansehen: Schriftrolle im Inventar |
 | W2\_SPHX\_MAX\_0545 | Max | Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze. | Ansehen: Schriftrolle im Inventar, zweites Mal |
 | W2\_SPHX\_SPH\_0550 | Sphinx | Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle. | nach 0540, wenn Max bei der Sphinx steht |
-| W2\_SPHX\_MAX\_0560 | Max | Ich kann der Sphinx das Handy nicht einfach zeigen. Sie muss raten, sonst zählt es nicht. Regeln sind Regeln. | Handy, Kaugummi oder Kugelschreiber direkt auf Sphinx |
+| W2\_SPHX\_MAX\_0560 | Max | Ich kann der Sphinx die Lösung nicht einfach unter die Nase halten. Sie muss raten, sonst zählt es nicht. Regeln sind Regeln. | Handy, Kaugummi oder Kugelschreiber direkt auf Sphinx |
 | W2\_SPHX\_MAX\_0570 | Max | Die Kugel anschubsen? Nee. Ich weiß, wie das endet, nämlich mit Rennen. | Benutzen: Steinkugel |
 | W2\_SPHX\_PIX\_0580 | Pixel | Eine Sphinx. Eine Verwandte von mir, entfernt. Sehr entfernt. Mit Schreibproblemen. // Wir sprechen in der Familie nicht über sie, und ich bitte dich, das ebenfalls zu respektieren. | Pixel auf Sphinx |
 
@@ -984,7 +984,7 @@ Szene. Beginnt, sobald Startpass (3) und Hebel (5) vorhanden sind und Max die St
 | W2\_TAG1\_LEO\_0040 | Leonidas | MARATHOOON! | von weit weg, falsche Richtung |
 | W2\_TAG1\_MAX\_0050 | Max | Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn. | mit Öl; Max läuft, Sandalen flattern |
 | W2\_TAG1\_NAR\_0060 | – | Max läuft. Die Schildkröte neben der Bahn läuft auch. // Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn. | Animation Schildkröte |
-| W2\_TAG1\_PIX\_0070 | Pixel | Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass so etwas unmöglich ist. // Der Philosoph hat Max nicht gekannt. | von der Tribüne |
+| W2\_TAG1\_PIX\_0070 | Pixel | Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass ein Läufer eine Schildkröte nie einholt. // Der Philosoph hat Max nicht gekannt. | von der Tribüne |
 | W2\_TAG1\_NAR\_0080 | – | Max überquert die Ziellinie. // Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora. | mit Öl; Max läuft stolz ein |
 | W2\_TAG1\_MAX\_0090 | Max | Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's. | mit Öl |
 | W2\_TAG1\_NAR\_0100 | – | Die Riemen reißen am Start. Die Sandalen heben ab, eine Richtung Agora, eine Richtung Sonne. // Max steht barfuß im heißen Sand. | ohne Öl |
@@ -1011,7 +1011,7 @@ Max legt Gegenstände aus dem Inventar als Gegengewichte in den Korb und stellt 
 | W2\_HEBL\_ARC\_0070 | Archimedes | Ein blauer Stift. Er wiegt so viel wie eine Feder. Eine blaue Feder. | Kugelschreiber in den Korb |
 | W2\_HEBL\_ARC\_0080 | Archimedes | Kaugummi. Der wiegt noch weniger als der Gedanke an ihn. | Kaugummi in den Korb |
 | W2\_HEBL\_ARC\_0090 | Archimedes | Eine Wachstafel mit Siegel. Leicht, aber amtlich. Und amtlich ist kein Gewicht. | Startpass in den Korb |
-| W2\_HEBL\_ARC\_0100 | Archimedes | Ein Krug Öl! Gut! Schwer! Rutschig! Nicht kippen, sonst fliegt der Korb statt du. | Olivenöl in den Korb |
+| W2\_HEBL\_ARC\_0100 | Archimedes | Ein Krug Öl! Gut! Schwer! Rutschig! Nicht kippen, sonst fliegt der Korb, und du bleibst sitzen! | Olivenöl in den Korb |
 | W2\_HEBL\_ARC\_0110 | Archimedes | Meine Waage. Sie wiegt sich selbst. Das ist philosophisch, aber leider nicht viel. | Waage in den Korb |
 | W2\_HEBL\_ARC\_0120 | Archimedes | Ein Fass mit einem Tintenfisch. Wiegt wenig und spritzt viel. Der Korb wird blau, aber fliegen wirst du trotzdem nicht. | Tintenfass in den Korb |
 | W2\_HEBL\_ARC\_0130 | Archimedes | Ein voller Krug. Sehr schwer. Was ist drin? Egal. Masse ist Masse. | Traubensaft, Wein oder Essig in den Korb |
@@ -1068,7 +1068,7 @@ Gleich nach Tag 1 fehlt der offizielle Diskus. Vier Verdächtige, je zwei Aussag
 | W2\_DISK\_HER\_0240 | Hermes | Wenn ich es war, hat Leonidas zweimal die Wahrheit gesagt. Das schafft der nicht mal mit Anlauf. | Fehlversuch |
 | W2\_DISK\_MAX\_0250 | Max | Du warst es. | Anklage Sphinx |
 | W2\_DISK\_SPH\_0260 | Sphinx | Dann hätte ich zweimal gelogen. Ich lüge nur einmal, wie alle hier. Das ist das einzige Rätsel, das ich noch kann. | Fehlversuch |
-| W2\_DISK\_MAX\_0270 | Max | Du warst es. Du warst im Stadion, und Hermes war es nicht: eine Wahrheit, eine Lüge. // Und Pixels Nase hat bei dir gelogen, weil du nach Fisch riechst. | Anklage Tiro |
+| W2\_DISK\_MAX\_0270 | Max | Du warst es. Du hast gesagt, du warst nicht im Stadion: Das war die Lüge. Dass Hermes es nicht war, war die Wahrheit. // Und Pixels Nase hat bei dir gelogen, weil du nach Fisch riechst. | Anklage Tiro |
 | W2\_DISK\_TIR\_0280 | Tiro | Ich … ja. Ich brauchte eine Unterlage, eine runde, glatte, für die Kurzschrift. Er redet so schnell. // Hier, nimm ihn. Er hat Kratzer, aber das sind Abkürzungen. | gibt den Diskus; Rätsel 7 gelöst |
 | W2\_DISK\_PIX\_0290 | Pixel | Tintenfisch. Ich wusste es. Ich habe es gewusst und dann das Gegenteil gesagt. // Das nennt man Instinkt. Falschen Instinkt, zugegeben, aber Instinkt. |  |
 | W2\_DISK\_MAX\_0300 | Max | Der echte Diskus. Bronze, mit Kurzschrift zerkratzt. Jeder sagt, der fliegt am besten, und ich glaub jedem. | Ansehen: Diskus |
@@ -1428,7 +1428,7 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_1131 | Pixel | Hermes, Spiegel, Cicero, Pixel. In dieser Reihenfolge in die vier Felder. Mein Name steht zuletzt, weil der Höhepunkt zuletzt kommt. | R11a, Stufe 3 |
 | W2\_HINT\_PIX\_1112 | Pixel | Ramses will Wein, aber es gibt keinen. Es gibt Saft im Palast und Essig in der Werkstatt. // Und was gärt, reist mit der Zeit. | R11b, Stufe 1 |
 | W2\_HINT\_PIX\_1122 | Pixel | Essig war Wein, bevor er Essig wurde, und flussaufwärts wird alles jünger. // Fünfundzwanzig Jahre reichen. Nicht mehr. | R11b, Stufe 2 |
-| W2\_HINT\_PIX\_1132 | Pixel | Nimm den Essigkrug aus der Werkstatt, fahr von Syrakus nach Olympia, nicht weiter, und gib Ramses den Wein. Wer bis Ägypten fährt, hat Saft. | R11b, Stufe 3 |
+| W2\_HINT\_PIX\_1132 | Pixel | Nimm den Essigkrug aus der Werkstatt, fahr von Syrakus nach Olympia, nicht weiter, und gib Ramses den Wein. // Wer bis Ägypten fährt, hat Saft. | R11b, Stufe 3 |
 | W2\_HINT\_PIX\_1210 | Pixel | Startpass, Sandalen und ein Mann mit Hebel. // Die Spiele haben einen Anfang, und dieser Anfang hat eine Linie. | R12, Stufe 1 |
 | W2\_HINT\_PIX\_1220 | Pixel | Im Stadion ist eine Startlinie. Linien sind dafür da, dass man sich dahinterstellt. // Ich persönlich setze mich meistens drauf. Das wirkt entschlossener. | R12, Stufe 2 |
 | W2\_HINT\_PIX\_1230 | Pixel | Geh ins Stadion und benutz die Startlinie. Dann beginnt Wettkampftag 1. Öl auf den Sandalen ist freiwillig, macht dich aber schneller. | R12, Stufe 3 |

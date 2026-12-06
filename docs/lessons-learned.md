@@ -727,3 +727,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Requisiten aus Gemini-Gesten bekommen Hautfarbe.** `bew_w4.py` rechnet auf die Figurenpalette; Ei, Sack und Zelle wurden hautfarben. `--zusatzfarben` mit den Goldtönen hält sie; rote Pixel am Hals (Schuhfarbe) räumt `hals_ohne_rot` weg.
 - **Einzelbilder vergrößert ansehen, nicht nur das GIF.** Wilmas Lasso, Käsemanns Wurfhand und Toadis Lauf (drei Bilder mit einem Bein) waren erst in der Vergrößerung je Bild eindeutig. `beine_pruefen.py` hatte Toadi schon als Fehler gemeldet.
 - **Sehr große Begleiter passen nicht in kleine Innenräume.** Die XXL-Ziege ist bis 330 px breit; in Taverne, Schmiede, Laden und Klassenzimmer gibt es keinen Platz, der nichts verdeckt. Sie wartet dort draußen; mit kommt sie nur in Räume mit Marker `xxl`.
+
+## 20. Sprachprüfung vor der Vertonung (6. Dezember 2026)
+
+- **Zwei Prüfer finden Verschiedenes.** Claude fand vor allem Sprech-Probleme (225 Zeilen mit Ziffern, Kürzeln und Großbuchstaben, „dry“ als Dauerton, Hinweisstufen ohne Anweisung). Codex fand sieben echte Handlungsfehler (Amboss auf dem falschen Kanal, Sphinx kennt das Handy, Kruste zu früh). Bei großen Textprüfungen beide laufen lassen und danach vergleichen.
+- **Ein Wort für die Betonung braucht Wortgrenzen.** Der erste Treffer von „Ei“ lag in „Einzige“, „wen“ in „wenn“. Betont trifft jetzt nur ganze Wörter, `Wort#N` wählt das N-te Vorkommen, die Prüfung warnt bei Mehrfachtreffern.
+- **Bildschirmtext und Sprechtext trennen.** „1988“, „K3“, „Dr.“, „M.U.T.T.I.“ oder WÖRTER IN GROSSBUCHSTABEN liest das Modell unberechenbar (Jahreszahl oder Ziffern, buchstabiert oder gebrüllt). Die Spalte Sprechtext schreibt aus, was gemeint ist; Lautstärke kommt aus der Anweisung, nicht aus der Schreibung.
+- **Erzähler-Zeilen werden nie vertont.** Die rufende Kuckucksuhr stand als NAR im Skript und wäre stumm geblieben. Alles, was im Spiel hörbar sprechen soll, braucht einen Sprecher mit Kürzel.

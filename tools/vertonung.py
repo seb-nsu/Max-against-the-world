@@ -91,8 +91,10 @@ FILTER_WORTE = {
 FILTER_STICHWORTE = {   # Teilwort → Effekt
     "funk": "funk", "radio": "funk", "telefon": "funk", "hall": "hall", "schacht": "schacht",
     "glas": "hall", "blechern": "blech", "metallic": "blech", "elektronik": "blech",
-    "trichter": "trichter", "rauschen": "rauschen",
+    "trichter": "trichter", "rauschen": "rauschen", "dumpf": "dumpf", "durch die decke": "dumpf",
 }
+FILTER_NAMEN = {"tonhoehe", "tempo", "funk", "hall", "schacht", "blech", "trichter", "rauschen", "dumpf"}
+NICHT_SPRECHEN = "-"   # Spalte Sprechtext: Blase bleibt stumm (Pause oder Geräusch im Spiel)
 TON_WORTE = {   # deutsche Beschreibung → englische Sprechanweisung
     "schläfrig": "sleepy", "flüsternd": "whispering", "schluchzend": "sobbing",
     "monoton": "monotone", "gelangweilt": "bored", "aufgeregt": "excited",
@@ -281,8 +283,18 @@ def stimmen_schreiben(daten: dict):
     STIMMEN_YAML.write_text(neu, encoding="utf-8")
 
 
+@dataclass
+class Eintrag:
+    """Eine Zeile aus docs/audio/betonung/<Abschnitt>.csv."""
+    betonung: str = ""
+    versuche: int = 0
+    betont: str = ""        # Wort oder Wortgruppe, optional mit #N für das N-te Vorkommen
+    sprechtext: str = ""    # gesprochene Fassung statt Text DE; „-“ = nicht vertonen
+    filter: tuple = ()      # zusätzliche Effekte nur für diese Zeile (dumpf, funk …)
+
+
 def betonung_lesen() -> tuple[dict, list[str]]:
-    """{ID oder Datei-Stamm: (Anweisung, Versuche, betontes Wort)}"""
+    """{ID oder Datei-Stamm: Eintrag}"""
     out, fehler = {}, []
     if not BETONUNG.is_dir():
         return out, fehler
@@ -298,9 +310,101 @@ def betonung_lesen() -> tuple[dict, list[str]]:
                     v = ""
                 if id_ in out:
                     fehler.append(f"{pfad.relative_to(ROOT)}:{i}: {id_} steht doppelt")
-                out[id_] = ((z.get("Betonung") or "").strip(), int(v) if v else 0,
-                            (z.get("Betont") or "").strip())
+                filt = tuple(f.strip() for f in (z.get("Filter") or "").split(",") if f.strip())
+                for f_ in filt:
+                    if f_ not in FILTER_NAMEN:
+                        fehler.append(f"{pfad.relative_to(ROOT)}:{i}: Filter „{f_}“ unbekannt "
+                                      f"({', '.join(sorted(FILTER_NAMEN))})")
+                out[id_] = Eintrag((z.get("Betonung") or "").strip(), int(v) if v else 0,
+                                   (z.get("Betont") or "").strip(), (z.get("Sprechtext") or "").strip(),
+                                   tuple(f for f in filt if f in FILTER_NAMEN))
     return out, fehler
+
+
+def eintrag_fuer(z: dict, betonung: dict) -> Eintrag | None:
+    """Eintrag der Blase, leere Felder aus dem Eintrag der Grund-ID ergänzt (Kaskaden)."""
+    eigen, basis = betonung.get(z["ID"]), betonung.get(z["Basis"])
+    if not eigen or eigen is basis or not basis:
+        return eigen or basis
+    return Eintrag(eigen.betonung or basis.betonung, eigen.versuche or basis.versuche,
+                   eigen.betont or basis.betont, eigen.sprechtext, eigen.filter or basis.filter)
+
+
+def blase_nr(z: dict) -> int:
+    """1 für die erste Blase einer Kaskade (ID ohne _N), sonst N."""
+    m = re.search(r"_\d{4}_(\d+)$", z["ID"])
+    return int(m.group(1)) if m else 1
+
+
+def sprechtext(z: dict, betonung: dict) -> str | None:
+    """Was gesprochen wird: Spalte Sprechtext oder der Text. Ein Eintrag auf genau dieser Blase
+    gilt ganz; einer auf der Grund-ID einer Kaskade gilt mit „ // “ je Blase, ohne „//“ nur für
+    die erste Blase (ein einzelnes „-“ für alle). None heißt: diese Blase wird nicht vertont."""
+    eigen = betonung.get(z["ID"])
+    if eigen and eigen.sprechtext:
+        t = eigen.sprechtext.strip()
+    else:
+        basis = betonung.get(z["Basis"])
+        if z["ID"] == z["Basis"] or not basis or not basis.sprechtext:
+            return z["Text"]
+        teile = [t.strip() for t in basis.sprechtext.split("//")]
+        n = blase_nr(z)
+        if len(teile) == 1:
+            t = teile[0] if teile[0] == NICHT_SPRECHEN else z["Text"]
+        else:
+            t = teile[n - 1] if n <= len(teile) else ""
+    return None if t in (NICHT_SPRECHEN, "") else t
+
+
+def wort_muster(wort: str) -> re.Pattern:
+    """Ganzes Wort (oder Wortgruppe), nie ein Teil eines längeren Wortes."""
+    return re.compile(r"(?<![\w])" + re.escape(wort) + r"(?![\w])")
+
+
+def betont_teilen(angabe: str) -> tuple[str, int]:
+    """„Wort#2“ → („Wort“, 2); ohne #N das erste Vorkommen."""
+    m = re.fullmatch(r"(.+?)#(\d+)", angabe)
+    return (m.group(1).strip(), int(m.group(2))) if m else (angabe, 1)
+
+
+def betont_setzen(text: str, angabe: str) -> str | None:
+    """Setzt <emphasis> um das N-te ganze Vorkommen; None, wenn es das nicht gibt."""
+    wort, n = betont_teilen(angabe)
+    treffer = list(wort_muster(wort).finditer(text))
+    if len(treffer) < n:
+        return None
+    m = treffer[n - 1]
+    return f"{text[:m.start()]}<emphasis>{m.group(0)}</emphasis>{text[m.end():]}"
+
+
+def betont_pruefen(zeilen: list[dict], betonung: dict) -> tuple[list[str], list[str]]:
+    """Fehler: Betont-Wort steht in keiner Blase als ganzes Wort (nur als Wortteil) oder #N zu groß.
+    Hinweis: Wort steht mehrfach in der Blase und #N fehlt (dann gilt das erste Vorkommen)."""
+    fehler, hinweise = [], []
+    je_id: dict[str, list[str]] = {}
+    for z in zeilen:
+        e = eintrag_fuer(z, betonung)
+        if not e or not e.betont:
+            continue
+        eigen = betonung.get(z["ID"])
+        key = z["ID"] if eigen and eigen.betont else z["Basis"]
+        t = sprechtext(z, betonung)
+        if t is not None:
+            je_id.setdefault(key, []).append(t)
+    for key, texte in sorted(je_id.items()):
+        angabe = betonung[key].betont
+        wort, n = betont_teilen(angabe)
+        anzahl = [len(wort_muster(wort).findall(t)) for t in texte]
+        if not any(anzahl):
+            wo = "nur als Wortteil" if any(wort in t for t in texte) else "nicht"
+            fehler.append(f"docs/audio/betonung: {key}: Betont „{angabe}“ steht {wo} im Sprechtext")
+        elif max(anzahl) < n:
+            fehler.append(f"docs/audio/betonung: {key}: Betont „{angabe}“, das Wort steht nur "
+                          f"{max(anzahl)}-mal da")
+        elif "#" not in angabe and max(anzahl) > 1:
+            hinweise.append(f"{key}: Betont „{wort}“ steht {max(anzahl)}-mal im Satz; "
+                            f"das erste bekommt die Betonung (sonst „{wort}#2“)")
+    return fehler, hinweise
 
 
 def vertont_lesen() -> dict:
@@ -336,9 +440,9 @@ def stimm_figur(fig: Figur, daten: dict, haupt: dict) -> Figur:
 
 def anweisung(z: dict, fig: Figur, betonung: dict) -> str:
     teile = list(fig.ton)
-    eigen = betonung.get(z["ID"]) or betonung.get(z["Basis"])
-    if eigen and eigen[0]:
-        teile.append(eigen[0])
+    eigen = eintrag_fuer(z, betonung)
+    if eigen and eigen.betonung:
+        teile.append(eigen.betonung)
     elif not eigen:
         regie = z.get("Regie", "").lower()
         teile += [t for w, t in REGIE_TON.items() if w in regie]
@@ -346,22 +450,25 @@ def anweisung(z: dict, fig: Figur, betonung: dict) -> str:
 
 
 def betont_text(z: dict, betonung: dict, anbieter) -> str:
-    """Spalte „Betont“: das Wort oder die Wortgruppe bekommt bei Fish (Drama 3) <emphasis>."""
-    eigen = betonung.get(z["ID"]) or betonung.get(z["Basis"])
-    wort = eigen[2] if eigen and len(eigen) > 2 else ""
-    if not wort or anbieter.name != "fish" or wort not in z["Text"]:
-        return z["Text"]
-    return z["Text"].replace(wort, f"<emphasis>{wort}</emphasis>", 1)
+    """Sprechtext; das Wort aus Spalte „Betont“ bekommt bei Fish (Drama 3) <emphasis>, und zwar nur
+    als ganzes Wort und beim N-ten Vorkommen, wenn „Wort#N“ angegeben ist."""
+    text = sprechtext(z, betonung) or ""
+    eigen = eintrag_fuer(z, betonung)
+    if not eigen or not eigen.betont or anbieter.name != "fish":
+        return text
+    return betont_setzen(text, eigen.betont) or text
 
 
 def versuche_fuer(z: dict, betonung: dict, standard: int) -> int:
-    eigen = betonung.get(z["ID"]) or betonung.get(z["Basis"])
-    return eigen[1] if eigen and eigen[1] else standard
+    eigen = eintrag_fuer(z, betonung)
+    return eigen.versuche if eigen and eigen.versuche else standard
 
 
-def filter_fuer(z: dict, fig: Figur, daten: dict) -> list:
+def filter_fuer(z: dict, fig: Figur, daten: dict, betonung: dict | None = None) -> list:
     extra = (daten["abschnitt_filter"].get(fig.name) or {}).get(z["Abschnitt"]) or []
-    return list(fig.filter) + [(e, 1.0) for e in extra]
+    eigen = eintrag_fuer(z, betonung or {})
+    zeile = [f for f in (eigen.filter if eigen else ()) if f not in extra]
+    return list(fig.filter) + [(e, 1.0) for e in list(extra) + zeile]
 
 
 def ffmpeg_filter(filter_: list) -> str:
@@ -384,6 +491,8 @@ def ffmpeg_filter(filter_: list) -> str:
             teile.append("highpass=f=500,lowpass=f=2800,aecho=0.8:0.6:14:0.4")
         elif effekt == "rauschen":
             teile.append("highpass=f=300,lowpass=f=3500")
+        elif effekt == "dumpf":   # durch Wand oder Decke: Höhen weg, leiser, etwas Raum
+            teile.append("lowpass=f=650,volume=0.6,aecho=0.6:0.4:25:0.25")
     if abs(tempo - 1.0) > 0.01:
         teile.append(f"atempo={tempo:.3f}")
     # Stille am Anfang und Ende weg, Lautheit angleichen
@@ -804,7 +913,7 @@ def befehl_pruefen(args) -> int:
     ids = {z["ID"] for z in zeilen} | {z["Basis"] for z in zeilen}
     hinweise = []
 
-    arten, zeichen, ohne_stimme, mit_betonung, kosten_je = {}, 0, set(), 0, 0.0
+    arten, zeichen, ohne_stimme, mit_betonung, kosten_je, stumm = {}, 0, set(), 0, 0.0, 0
     for z in zeilen:
         fig = figur_fuer(z, haupt, neben)
         if not fig:
@@ -814,16 +923,37 @@ def befehl_pruefen(args) -> int:
         arten[fig.art] = arten.get(fig.art, 0) + 1
         if fig.art not in ("stimme", "variante"):
             continue
-        zeichen += len(z["Text"])
+        gesprochen = sprechtext(z, betonung)
+        if gesprochen is None:
+            stumm += 1
+            continue
+        zeichen += len(gesprochen)
         sf = stimm_figur(fig, daten, haupt)
         anb = anbieter_name(sf.name, daten)
-        kosten_je += len(z["Text"]) / 1e6 * preis_je_mio(anb, daten)
+        kosten_je += len(gesprochen) / 1e6 * preis_je_mio(anb, daten)
         if not (daten["stimmen"].get(sf.name) or {}).get(anb):
             ohne_stimme.add(sf.name)
         if z["ID"] in betonung or z["Basis"] in betonung:
             mit_betonung += 1
     for id_ in sorted(set(betonung) - ids):
         fehler.append(f"docs/audio/betonung: {id_} gibt es im Skript nicht (mehr)")
+    f3, h3 = betont_pruefen(zeilen, betonung)
+    fehler += f3
+    hinweise += h3
+    blasen = {}
+    for z in zeilen:
+        blasen[z["Basis"]] = blasen.get(z["Basis"], 0) + 1
+    for id_, e in sorted(betonung.items()):
+        if e.sprechtext and id_ in blasen and blasen[id_] > 1:
+            n = len(e.sprechtext.split("//"))
+            if n > 1 and n != blasen[id_]:
+                fehler.append(f"docs/audio/betonung: {id_}: Sprechtext hat {n} Teile, die Zeile "
+                              f"{blasen[id_]} Blasen (mit // trennen)")
+    for z in zeilen:
+        t = sprechtext(z, betonung)
+        if t and not re.search(r"\w", t):
+            hinweise.append(f"{z['ID']}: nur Satzzeichen („{t}“); Sprechtext „-“ setzen "
+                            "(stumm) oder Laute ausschreiben")
     namen = set(haupt) | {f.name for f in neben.values()}
     for name, anb in daten["anbieter_je_figur"].items():
         if anb not in ANBIETER:
@@ -843,7 +973,7 @@ def befehl_pruefen(args) -> int:
             hinweise.append(f"{f.name}: „{u}“ macht das Werkzeug nicht, von Hand nacharbeiten")
 
     vertont = vertont_lesen()
-    text_je_id = {z["ID"]: z["Text"] for z in zeilen}
+    text_je_id = {z["ID"]: sprechtext(z, betonung) or "" for z in zeilen}
     veraltet = [i for i, v in vertont.items()
                 if i in text_je_id and v["Textprüfsumme"] != pruefsumme(text_je_id[i])]
     verwaist = [i for i in vertont if i not in text_je_id]
@@ -856,6 +986,7 @@ def befehl_pruefen(args) -> int:
     print(f"  zu sprechen, Zeichen  {zeichen:6}   (grob {kosten_je:.0f} $ je Durchgang mit den "
           "eingestellten Anbietern)")
     print(f"  mit Sprechanweisung   {mit_betonung:6}")
+    print(f"  bewusst stumm         {stumm:6}   (Sprechtext „-“)")
     print(f"  vertont               {len(vertont):6}   veraltet {len(veraltet)}, ohne Zeile {len(verwaist)}")
     if ohne_stimme:
         print(f"  ohne gewählte Stimme  {len(ohne_stimme):6}   " + ", ".join(sorted(ohne_stimme)))
@@ -979,8 +1110,11 @@ def befehl_erzeugen(args) -> int:
             continue
         if args.figur and args.figur not in (fig.name, fig.kuerzel):
             continue
+        gesprochen = sprechtext(z, betonung)
+        if gesprochen is None:
+            continue
         v = vertont.get(z["ID"])
-        if v and v["Textprüfsumme"] == pruefsumme(z["Text"]) and not args.neu:
+        if v and v["Textprüfsumme"] == pruefsumme(gesprochen) and not args.neu:
             continue
         sf = stimm_figur(fig, daten, haupt)
         anbieter = anbieter_fuer(anbieter_name(sf.name, daten, args.anbieter))
@@ -996,7 +1130,7 @@ def befehl_erzeugen(args) -> int:
         return 0
     je_anbieter = {}
     for z, *_, anb in auftraege:
-        je_anbieter[anb.name] = je_anbieter.get(anb.name, 0) + len(z["Text"]) * versuche_fuer(
+        je_anbieter[anb.name] = je_anbieter.get(anb.name, 0) + len(sprechtext(z, betonung)) * versuche_fuer(
             z, betonung, args.versuche)
     zeichen = sum(je_anbieter.values())
     dollar = sum(n / 1e6 * preis_je_mio(a, daten) for a, n in je_anbieter.items())
@@ -1022,9 +1156,10 @@ def befehl_erzeugen(args) -> int:
             audio, endung = anbieter.sprechen(stimme, gesprochen, ton, sf)
             roh = ordner / f"{i}_roh.{endung}"
             roh.write_bytes(audio)
-            nach_ogg(roh, ordner / f"{i}.ogg", ffmpeg_filter(filter_fuer(z, fig, daten)))
+            nach_ogg(roh, ordner / f"{i}.ogg", ffmpeg_filter(filter_fuer(z, fig, daten, betonung)))
         (ordner / "info.json").write_text(json.dumps({
-            "ID": z["ID"], "Sprecher": z["Sprecher"], "Text": z["Text"], "Anfrage": text,
+            "ID": z["ID"], "Sprecher": z["Sprecher"], "Text": z["Text"],
+            "Sprechtext": sprechtext(z, betonung), "Anfrage": text,
             "Anbieter": anbieter.name, "Stimme": stimme,
             "Betonung": ton}, ensure_ascii=False, indent=1), encoding="utf-8")
         if versuche == 1:
@@ -1042,7 +1177,7 @@ def uebernehmen_zeile(id_: str, wahl: int, ziel_ordner: Path, vertont: dict):
     info = json.loads((ordner / "info.json").read_text(encoding="utf-8"))
     ziel_ordner.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ordner / f"{wahl}.ogg", ziel_ordner / f"{id_}.ogg")
-    vertont[id_] = {"ID": id_, "Textprüfsumme": pruefsumme(info["Text"]),
+    vertont[id_] = {"ID": id_, "Textprüfsumme": pruefsumme(info.get("Sprechtext") or info["Text"]),
                     "Anbieter": info["Anbieter"], "Stimme": info["Stimme"],
                     "Betonung": info["Betonung"], "Datum": date.today().isoformat()}
     (ordner / "gewaehlt").write_text(str(wahl), encoding="utf-8")

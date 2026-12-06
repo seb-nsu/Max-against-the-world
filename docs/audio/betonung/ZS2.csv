@@ -1,63 +1,63 @@
-ID,Betonung,Versuche,Betont
-ZS2_DACH_PIX_0020,"unsettled, theatrical",1,angesehen
-ZS2_DACH_MAX_0030,"wry, shaking out sand",1,halbe Wüste
-ZS2_DACH_OPA_0040,"ecstatic, overjoyed",3,Held
-ZS2_DACH_MAX_0050,"dry, a little proud",1,Fünfkampf
-ZS2_DACH_OPA_0060,"amazed, then proud of his invention",1,Schnellkochtopf
-ZS2_DACH_OPA_0080,"hasty, defensive",1,Ganz normal
-ZS2_DACH_PIX_0100,"sneeze, then dry one word",1,Bäckerei
-ZS2_DACH_MAX_0110,"confused",1,
-ZS2_DACH_PIX_0120,"precise, proud of his nose",1,Präzisionsinstrument
-ZS2_DACH_OPA_0130,"over-the-top, distracting, grandiose",3,ehrfürchtig
-ZS2_DACH_MAX_0140,"negotiating, casual",1,Hälfte
-ZS2_DACH_OPA_0150,"suspicious, short",1,
-ZS2_DACH_MAX_0160,"awkward, embarrassed, mumbling",3,Haushalt
-ZS2_DACH_PIX_0180,"worried, then snide",1,Kreissäge
-ZS2_DACH_OPA_0190,"hoarse, deeply moved, almost tearful",3,Freiwillig
-ZS2_DACH_MAX_0200,"embarrassed, backpedaling fast",1,Versprecher
-ZS2_DACH_OPA_0210,"gleeful, triumphant",3,Zu spät
-ZS2_DACH_MAX_0220,"sighing, resigned",1,
-ZS2_DACH_PIX_0230,"ceremonious, then wary",1,Zahlen
-ZS2_DACH_MAX_0240,"casual",1,Fehlercode
-ZS2_DACH_PIX_0250,"dripping irony",1,notiere
-ZS2_DACH_MAX_0310,"uneasy humor",1,häuslich
-ZS2_DACH_MAX_0315,"forced calm, suppressing a thought",1,gar nichts
-ZS2_DACH_PIX_0320,"pointed, promising",1,vier
-ZS2_DACH_MAX_0330,"suspicious",1,doppelt
-ZS2_DACH_MAX_0335,"uneasy",1,anschreien
-ZS2_DACH_OPA_0340,"fake casual, too quick",1,technisch
-ZS2_DACH_PIX_0350,"sly, dry",1,nahrhafter
-ZS2_DACH_MAX_0360,"tired, hungry",1,Magen
-ZS2_DACH_MAX_0365,"amused",1,Tiger
-ZS2_DACH_MAX_0370,"fond, amused",1,morgen
-ZS2_DACH_MAX_0375,"amused",1,Mono
-ZS2_DACH_MAX_0380,"suspicious, half-joking",1,Küche
-ZS2_DACH_PIX_0385,"threatening to leave, dramatic",1,Lachs
-ZS2_DACH_PIX_0390,"cryptic, coy",1,Noch nicht
-ZS2_DACH_PIX_0395,"confessing, embarrassed",1,Ruf
-ZS2_DACH_MAX_0400,"surprised at himself",1,stimmt was nicht
-ZS2_DACH_MAX_0405,"fond, thoughtful",1,länger
-ZS2_DACH_MAX_0410,"curious",1,fein wie Staub
-ZS2_DACH_OPA_0420,"dramatic, horrified",3,Alles
-ZS2_DACH_MAX_0430,"slowly, suspicious, incredulous",3,selbst zu
-ZS2_DACH_OPA_0440,"flustered, deflecting",1,klumpig
-ZS2_DACH_OPA_0510,"cheerful, proud",1,nichts weg
-ZS2_DACH_PIX_0520,"knowing, hinting",1,dankbar
-ZS2_DACH_PIX_0530,"dry, hinting",1,tauschen
-ZS2_DACH_PIX_0540,"dry, then disgusted",1,nein
-ZS2_DACH_PIX_0550,"dry",1,brennt gut
-ZS2_DACH_PIX_0560,"dry, hinting",1,gehört
-ZS2_DACH_PIX_0570,"dry",1,Antiquität
-ZS2_DACH_PIX_0580,"sly",1,Beamter
-ZS2_DACH_PIX_0590,"dismissive",1,niemanden
-ZS2_DACH_PIX_0592,"mock-admiring",1,Mut
-ZS2_DACH_PIX_0594,"dismissive",1,Kerze am Mittag
-ZS2_DACH_PIX_0596,"indifferent, dry",1,Ketchup
-ZS2_DACH_MAX_0600,"annoyed, wistful",1,Cloud
-ZS2_DACH_PIX_0610,"theatrical exhaustion",1,Mitgefühl
-ZS2_DACH_OPA_0620,"serious, short, worried",3,Hör auf dich
-ZS2_DACH_MAX_0630,"suspicious, sharp",1,schon mal
-ZS2_DACH_OPA_0640,"too fast, flustered cover-up",3,Prospekte
-ZS2_DACH_PIX_0650,"sly, filing it away",1,Später
-ZS2_DACH_MAX_0660,"determined",1,
-ZS2_DACH_PIX_0670,"suspicious, conservative grumble",1,dagegen
+ID,Betonung,Versuche,Betont,Sprechtext,Filter
+ZS2_DACH_PIX_0020,"unsettled, theatrical",1,angesehen,,
+ZS2_DACH_MAX_0030,"wry, shaking out sand",1,halbe Wüste,,
+ZS2_DACH_OPA_0040,"ecstatic, overjoyed",3,Held#2,,
+ZS2_DACH_MAX_0050,"dry, a little proud",1,Fünfkampf,,
+ZS2_DACH_OPA_0060,"amazed, then proud of his invention",1,Schnellkochtopf,,
+ZS2_DACH_OPA_0080,"hasty, defensive",1,Ganz normal,,
+ZS2_DACH_PIX_0100,"sneeze, then dry one word",3,Bäckerei,,
+ZS2_DACH_MAX_0110,confused,1,,,
+ZS2_DACH_PIX_0120,"precise, proud of his nose",1,Präzisionsinstrument,,
+ZS2_DACH_OPA_0130,"over-the-top, distracting, grandiose",3,ehrfürchtig,,
+ZS2_DACH_MAX_0140,"negotiating, casual",1,Hälfte,,
+ZS2_DACH_OPA_0150,"suspicious, short",1,,,
+ZS2_DACH_MAX_0160,"awkward, embarrassed, mumbling",3,Haushalt,,
+ZS2_DACH_PIX_0180,"worried, then snide",1,Kreissäge,,
+ZS2_DACH_OPA_0190,"hoarse, deeply moved, almost tearful",3,Freiwillig,,
+ZS2_DACH_MAX_0200,"embarrassed, backpedaling fast",1,Versprecher,,
+ZS2_DACH_OPA_0210,"gleeful, triumphant",3,Zu spät,,
+ZS2_DACH_MAX_0220,"sighing, resigned",1,,,
+ZS2_DACH_PIX_0230,"ceremonious, then wary",1,Zahlen,,
+ZS2_DACH_MAX_0240,casual,1,Fehlercode,,
+ZS2_DACH_PIX_0250,dripping irony,1,notiere,,
+ZS2_DACH_MAX_0310,uneasy humor,1,häuslich,,
+ZS2_DACH_MAX_0315,"forced calm, suppressing a thought",1,gar nichts,,
+ZS2_DACH_PIX_0320,"pointed, promising",1,vier,,
+ZS2_DACH_MAX_0330,suspicious,1,doppelt,,
+ZS2_DACH_MAX_0335,uneasy,1,anschreien,,
+ZS2_DACH_OPA_0340,"fake casual, too quick",1,technisch,,
+ZS2_DACH_PIX_0350,"sly, dry",1,nahrhafter,,
+ZS2_DACH_MAX_0360,"tired, hungry",1,Magen,,
+ZS2_DACH_MAX_0365,amused,1,Tiger,,
+ZS2_DACH_MAX_0370,"fond, amused",1,morgen,"Kanal sieben. Hermes steht immer noch da und winkt. Der merkt bestimmt erst morgen, dass ich weg bin.",
+ZS2_DACH_MAX_0375,amused,1,Mono,,
+ZS2_DACH_MAX_0380,"suspicious, half-joking",1,Küche,,
+ZS2_DACH_PIX_0385,"threatening to leave, dramatic",1,Lachs,,
+ZS2_DACH_PIX_0390,"cryptic, coy",1,Noch nicht,,
+ZS2_DACH_PIX_0395,"confessing, embarrassed",1,Ruf,,
+ZS2_DACH_MAX_0400,surprised at himself,1,stimmt was nicht,,
+ZS2_DACH_MAX_0405,"fond, thoughtful",1,länger,,
+ZS2_DACH_MAX_0410,curious,1,fein wie Staub,,
+ZS2_DACH_OPA_0420,"dramatic, horrified",3,Alles,,
+ZS2_DACH_MAX_0430,"slowly, suspicious, incredulous",3,selbst zu,,
+ZS2_DACH_OPA_0440,"flustered, deflecting",1,klumpig,,
+ZS2_DACH_OPA_0510,"cheerful, proud",1,nichts weg,,
+ZS2_DACH_PIX_0520,"knowing, hinting",1,dankbar,,
+ZS2_DACH_PIX_0530,"dry, hinting",1,tauschen,,
+ZS2_DACH_PIX_0540,"dry, then disgusted",1,nein,,
+ZS2_DACH_PIX_0550,dry,1,brennt gut,,
+ZS2_DACH_PIX_0560,"dry, hinting",1,gehört,,
+ZS2_DACH_PIX_0570,dry,1,Antiquität,,
+ZS2_DACH_PIX_0580,sly,1,Beamter,,
+ZS2_DACH_PIX_0590,dismissive,1,niemanden,,
+ZS2_DACH_PIX_0592,mock-admiring,1,Mut,,
+ZS2_DACH_PIX_0594,dismissive,1,Kerze am Mittag,,
+ZS2_DACH_PIX_0596,"indifferent, dry",1,Ketchup,,
+ZS2_DACH_MAX_0600,"annoyed, wistful",1,Cloud,,
+ZS2_DACH_PIX_0610,theatrical exhaustion,1,Mitgefühl,,
+ZS2_DACH_OPA_0620,"serious, short, worried",3,Hör auf dich,"Kanal zweiundvierzig. Die Zukunft. Dort gibt es eine … Dame, die alles besser weiß. Hör nicht auf sie. Hör auf dich.",
+ZS2_DACH_MAX_0630,"suspicious, sharp",1,schon mal,,
+ZS2_DACH_OPA_0640,"too fast, flustered cover-up",3,Prospekte,"Ich hab … Prospekte gesehen. Kanal zweiundvierzig, Max! Und bring den Kern heil zurück!",
+ZS2_DACH_PIX_0650,"sly, filing it away",1,Später,,
+ZS2_DACH_MAX_0660,determined,1,,Kanal zweiundvierzig.,
+ZS2_DACH_PIX_0670,"suspicious, conservative grumble",1,dagegen,,

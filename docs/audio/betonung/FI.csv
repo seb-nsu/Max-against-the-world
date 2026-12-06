@@ -1,295 +1,296 @@
-ID,Betonung,Versuche,Betont
-FI_DACH_PIX_0020,"disoriented, surprised by his own feeling",1,fehlt
-FI_DACH_MAX_0030,"uneasy, quiet, growing worry",3,richtig dunkel
-FI_DACH_OPA_0040,"overexcited, frazzled, laughing",1,Abend
-FI_DACH_MAX_0050,"wary, staring",1,das
-FI_DACH_OPA_0060,"proud, breathless",1,überrascht
-FI_DACH_OPA_0070,"overwhelmed, greedy, then restraining himself",3,goldene
-FI_DACH_OPA_0090,"ceremonious, counting, trembling with excitement",1,ganz
-FI_DACH_OPA_0100,"solemn, urgent, hand out",3,Jetzt
-FI_DACH_OPA_0102,"impatient, coaxing",1,Hand auf
-FI_DACH_OPA_0104,"impatient, dry",1,Dekoration
-FI_DACH_PIX_0106,"dry, impatient",1,hineingehört
-FI_DACH_OPA_0120,"triumphant, heroic",3,Zündkapsel
-FI_DACH_MAX_0130,"deadpan",1,Fernbedienung
-FI_DACH_OPA_0140,"stubborn, proud",1,Mit Tasten
-FI_DACH_MAX_0150,"stunned, deflated, a bit betrayed",3,Artefakt
-FI_DACH_PIX_0160,"nervous, glancing up, whispering the end",3,ganz leise
-FI_DACH_OPA_0200,"ecstatic, jubilant",3,Es läuft
-FI_DACH_OMA_0220,"muffled through the ceiling, warm but firm grandmother",1,früher
-FI_DACH_OPA_0230,"horrified, panicking",3,Nicht sie
-FI_DACH_OPA_0250,"panicked, catching himself mid-word",3,Sicherheitsverriegelung
-FI_DACH_MAX_0260,"alarmed, urgent",1,eingesperrt
-FI_DACH_OPA_0270,"roaring over the noise, mad-scientist panic",3,dunkles Werk
-FI_DACH_MAX_0280,"serious, then dry",1,Endgegner
-FI_RIEG_OPA_0010,"mad-scientist shout, ecstatic",3,weich
-FI_RIEG_OPA_0020,"shouting, grandiose",1,jeder
-FI_RIEG_OPA_0030,"shouting, desperate villain",1,aufgegangen
-FI_RIEG_PIX_0040,"betrayed, wounded, theatrical",3,meinen Bauch
-FI_RIEG_PIX_0050,"torn, hopeful, confused",1,welches
-FI_RIEG_OMA_0060,"muffled, suspicious, sniffing",1,verbranntem Zucker
-FI_RIEG_OMA_0070,"muffled, stern, determined",1,einfach
-FI_RIEG_MAX_0080,"frustrated",1,auslacht
-FI_RIEG_MAX_0085,"strained, then sheepish",1,gewonnen
-FI_RIEG_MAX_0090,"frustrated, annoyed",1,hasse
-FI_RIEG_PIX_0100,"dignified, firm",1,Eisen
-FI_RIEG_MAX_0110,"nervous joke",1,Lebensleiste
-FI_RIEG_MAX_0115,"nervous, half-serious",1,renne
-FI_RIEG_MAX_0120,"creeped out, uneasy",1,nicht wissen
-FI_RIEG_PIX_0125,"conflicted, hungry and scared",1,gleichzeitig
-FI_RIEG_PIX_0130,"sniffing, suspicious, coy",1,nicht nach Weltuntergang
-FI_RIEG_MAX_0140,"nervous joke",1,Sneakern
-FI_RIEG_MAX_0145,"nervous, careful",1,verstehen uns
-FI_RIEG_MAX_0150,"sarcastic, doubting",1,Was denn sonst
-FI_RIEG_MAX_0155,"dry, quoting in an old man voice",1,gefährlich
-FI_RIEG_MAX_0160,"dry, correcting himself",1,Ding
-FI_RIEG_MAX_0165,"nervous",1,freundlich
-FI_RIEG_MAX_0170,"nervous joke, worried",1,Tutorial
-FI_RIEG_MAX_0175,"suspicious, wry",1,ungefähr allem
-FI_RIEG_MAX_0180,"scared, half-joking",1,zurückfasst
-FI_RIEG_OPA_0190,"frantic, protective",3,Auf den Grad
-FI_RIEG_MAX_0200,"wistful, ironic",1,gemütlich
-FI_RIEG_MAX_0205,"dry",1,kaputtlacht
-FI_RIEG_MAX_0210,"frustrated",1,kein Ausgang
-FI_RIEG_MAX_0220,"firm, wary",1,Nein danke
-FI_RIEG_MAX_0225,"creeped out, proud",1,gelernt
-FI_RIEG_PIX_0230,"hinting, pointed",1,Eingang
-FI_RIEG_MAX_0240,"stressed, urgent",1,versteckt
-FI_RIEG_MAX_0250,"recognizing",1,Hundekuchen
-FI_RIEG_PIX_0255,"disgusted",1,ungenießbar
-FI_RIEG_MAX_0260,"thoughtful, hopeful",1,wusste
-FI_RIEG_PIX_0270,"incredulous, then mock-innocent",1,Gerücht
-FI_RIEG_MAX_0280,"fond, surprised at himself",1,auch nicht mehr
-FI_RIEG_MAX_0285,"touched, quiet",3,Nur behalten
-FI_RUF_PIX_0010,"urgent, then dry",1,von drüben
-FI_RUF_MAX_0020,"hopeful, nervous",1,Benachrichtigungen
-FI_RUF_MAX_0030,"urgent, calling out",3,Zeldina
-FI_RUF_ZEL_0040,"practical, confident princess, apartment-hunter",1,Kernkompetenz
-FI_RUF_TOA_0050,"cheerful little mushroom guy, then confused",1,da ist sie ja
-FI_RUF_ZEL_0070,"appraising, businesslike",1,Nebenkosten
-FI_RUF_MAX_0080,"exasperated",1,Notfall
-FI_RUF_ZEL_0090,"practical, rolling up sleeves",1,Wo brennt's
-FI_RUF_PIX_0100,"uneasy, dry",1,beunruhigend
-FI_RUF_MAX_0110,"calling, urgent",1,Irgendwer
-FI_RUF_ARC_0120,"enthusiastic teacher, wet, excited",1,Hebel
-FI_RUF_RAM_0130,"pompous, hopelessly indecisive",1,Ziemlich sicher vielleicht
-FI_RUF_HER_0140,"breathless, rushing past",1,Eilmeldung
-FI_RUF_MAX_0150,"sarcastic, exasperated",1,Alle
-FI_RUF_MAX_0160,"hopeful",1,Gelenken
-FI_RUF_HAU_0170,"overly polite Viennese robot, eager",1,Ordnung
-FI_RUF_HAU_0190,"proud, earnest, polite",1,Wort
-FI_RUF_KAL_0200,"nerdy, rambling, eager",1,Miau-Morse
-FI_RUF_MAX_0210,"gentle, honest",1,nicht
-FI_RUF_KAL_0220,"cheerful, supportive",1,Löffel
-FI_RUF_PIX_0230,"pointed, bureaucratic",1,Protokoll
-FI_RUF_MAX_0240,"hopeful, a bit desperate",1,Flimmer
-FI_RUF_FLI_0250,"glitchy, stuttering, enthusiastic",1,keine Daumen
-FI_RUF_GER_0260,"booming salesman",1,Gratis-Gerd
-FI_RUF_MAX_0270,"quiet, hesitant",1,
-FI_RUF_MAX_0290,"quiet, genuinely glad",3,Gut für ihn
-FI_RUF_ZEL_0300,"confident, rallying",1,reicht es hier auch
-FI_RUF_ZEL_0310,"amused, rallying",1,WG
-FI_RUF_MAX_0320,"curious",1,Zauberstab
-FI_RUF_ZEL_0330,"practical, wry",1,Vermieter
-FI_RUF_MAX_0380,"surprised",1,Vermieter
-FI_RUF_ZEL_0390,"dry, knowing",1,Kaution
-FI_RUF_MAX_0340,"curious, friendly",1,gelohnt
-FI_RUF_ZEL_0350,"fond, then restless",1,weiter
-FI_RUF_MAX_0400,"curious",1,
-FI_RUF_ZEL_0410,"practical, fond",1,Kohlen
-FI_RUF_MAX_0360,"warm, friendly",1,Gelenken
-FI_RUF_HAU_0370,"cheerful Viennese robot, proud",1,Baujahr neu
-FI_RAET_MAX_0010,"urgent",1,Luke
-FI_RAET_ZEL_0020,"amused, unimpressed",1,niedlich
-FI_RAET_ZEL_0040,"puzzled, slightly uneasy",1,Weiches
-FI_RAET_MAX_0050,"realizing, tense",1,egal
-FI_RAET_PIX_0060,"guiding, pointed",1,in der Hand
-FI_RAET_MAX_0070,"surprised, realizing",1,gar nichts
-FI_RAET_OPA_0080,"panicked, searching frantically",3,Wo
-FI_RAET_MAX_0090,"thinking aloud, worried",1,noch
-FI_RAET_MAX_0095,"thinking aloud, worried",1,noch
-FI_RAET_ZEL_0100,"practical, a warning",1,vorher
-FI_RAET_MAX_0110,"hopeful",1,halten
-FI_RAET_HAU_0120,"polite Viennese robot, dutiful",1,trotzdem
-FI_RAET_PIX_0130,"amused, then snide",1,staubsaugen
-FI_RAET_MAX_0140,"proud, a little silly",1,Bindung
-FI_RAET_PIX_0150,"moved, denying tears",3,nah dran
-FI_RAET_MAX_0160,"satisfied",1,bleibt
-FI_RAET_MAX_0170,"curious",1,keiner liest
-FI_RAET_MAX_0175,"dry",1,Mitteilungen aus
-FI_RAET_MAX_0180,"excited, then alarmed",3,weg
-FI_RAET_MAX_0190,"straining, frustrated",1,zu kurz
-FI_RAET_PIX_0200,"reluctant, vain",1,Diät
-FI_RAET_PIX_0210,"muffled, cataloguing, pleased",1,schlechte Zeiten
-FI_RAET_MAX_0220,"urgent, disgusted",1,nicht ablecken
-FI_RAET_MAX_0230,"pleased, then horrified at himself",3,wie Opa
-FI_RAET_MAX_0240,"dry",1,rote
-FI_RAET_MAX_0245,"knowing",1,zuerst
-FI_RAET_OPA_0250,"desperate, panicked",3,Nicht auf das Werk
-FI_RAET_OPA_0270,"screaming in panic",3,rote
-FI_RAET_MAX_0280,"calm, determined",1,Stopp
-FI_RAET_OPA_0300,"panicked",1,lauter
-FI_RAET_PIX_0320,"dry, pointed",1,deutlich
-FI_RAET_PIX_0340,"dry, wistful",1,jedem einzelnen Vortrag
-FI_RAET_MAX_0360,"stunned, licking lips, confused",3,Schokolade
-FI_RAET_PIX_0370,"lecturing, then curious and greedy",1,Berichte mir
-FI_RAET_OPA_0380,"indignant, vindicated",1,respektiert
-FI_RAET_MAX_0390,"dry",1,keine Maschinen
-FI_RAET_ZEL_0400,"practical, mildly offended",1,Fachleute
-FI_RAET_HAU_0410,"polite, rule-bound Viennese robot",1,ordnungsgemäß
-FI_RAET_MAX_0420,"frustrated",1,keinem
-FI_RAET_PIX_0430,"possessive, firm",1,bei Laune
-FI_RAET_OPA_0440,"frantic, lecturing",1,Nichts
-FI_RAET_MAX_0450,"frustrated, sarcastic",1,Typisch
-FI_RAET_MAX_0460,"wary, half-joking",1,Lieber nicht
-FI_RAET_OPA_0470,"eager, then shaky, giving up, trusting",3,Mach du
-FI_HINT_PIX_0010,"impatient, dry",1,nicht auf die Luke
-FI_HINT_PIX_0020,"instructing",1,fass sie an
-FI_HINT_PIX_0030,"instructing, knowing jab",1,So bist du
-FI_HINT_PIX_0040,"sly",1,Besetzung
-FI_HINT_PIX_0050,"hinting",1,Tür
-FI_HINT_PIX_0060,"instructing, then lazy-regal",1,Zusehen
-FI_HINT_PIX_0070,"hinting, then vain",1,flauschig
-FI_HINT_PIX_0080,"instructing, sly",1,Österreicher
-FI_HINT_PIX_0090,"hinting",1,klebt
-FI_HINT_PIX_0100,"instructing, fond",1,Lass ihn
-FI_HINT_PIX_0110,"instructing, approving",1,übersteht
-FI_HINT_PIX_0120,"pointed",1,Hatte
-FI_HINT_PIX_0130,"instructing",1,Sessel
-FI_HINT_PIX_0140,"instructing, then annoyed",1,hasse
-FI_HINT_PIX_0150,"dry",1,zielen und drücken
-FI_HINT_PIX_0160,"knowing",1,richtigen
-FI_HINT_PIX_0170,"instructing, then a jab",1,Nochmal
-FI_HINT_PIX_0180,"dignified, a bit sheepish",1,mit Inhalt
-FI_HINT_PIX_0190,"satisfied, smug",1,sitze schon
-FI_HINT_PIX_0200,"hinting, sly",1,leeren Händen
-FI_HINT_PIX_0210,"disgusted",1,gerochen
-FI_HINT_PIX_0220,"instructing, averting eyes",1,weg
-FI_AUFL_HAU_0020,"relieved, solemn, polite",3,Ehre
-FI_AUFL_MAX_0050,"stunned, sniffing, trailing off",3,
-FI_AUFL_PIX_0060,"tense, insistent",1,
-FI_AUFL_MAX_0070,"disbelieving, slow realization",3,Kuchen
-FI_AUFL_PIX_0080,"vindicated, then bitterly theatrical",3,Niemand
-FI_AUFL_MAX_0090,"very calm, dangerously quiet, no question intonation",3,Maschine
-FI_AUFL_OPA_0100,"tiny, ashamed, mumbling",3,Backofen
-FI_AUFL_MAX_0110,"flat, listing",1,
-FI_AUFL_OPA_0120,"small, ashamed",1,Freiland
-FI_AUFL_MAX_0130,"flat, listing",1,
-FI_AUFL_OPA_0140,"small, a flicker of pride",1,wichtig
-FI_AUFL_MAX_0150,"flat, listing",1,
-FI_AUFL_OPA_0160,"small, sheepish",1,ewig
-FI_AUFL_MAX_0170,"bitter, deadpan",1,Wohnzimmertisch
-FI_AUFL_OPA_0180,"ashamed, quiet",1,seit Wochen
-FI_AUFL_MAX_0200,"building outrage, incredulous, peaking on the last line",3,Einkaufszettel
-FI_AUFL_OPA_0210,"earnest, pleading",1,ganz anderes
-FI_AUFL_MAX_0220,"accusing, hurt",1,gefragt
-FI_AUFL_OPA_0230,"confessing, embarrassed, avoiding the cat",3,Vor dem Kater
-FI_AUFL_PIX_0240,"triumphant, vindicated",3,gewusst
-FI_AUFL_MAX_0250,"dry",1,Amboss
-FI_AUFL_PIX_0260,"indignant",1,Zensur
-FI_AUFL_MAX_0270,"insistent, curious",1,Zeit
-FI_AUFL_OPA_0280,"quiet, then a remnant of pride, then wincing",3,Auf Zappi
-FI_AUFL_OPA_0290,"rueful, sad",3,heimlich
-FI_AUFL_MAX_0300,"piecing it together, amazed",1,Vorheizen
-FI_AUFL_PIX_0310,"vindicated, smug",1,immer richtig
-FI_AUFL_MAX_0320,"exasperated, needing to know",1,Wofür
-FI_AUFL_OPA_0330,"ashamed confession, rambling, then helpless",3,vergessen
-FI_AUFL_MAX_0340,"flat, disbelieving",1,zu faul
-FI_AUFL_OPA_0350,"dignified, stubborn",1,effizient
-FI_AUFL_MAX_0360,"incredulous, half laughing",3,Supermarkt
-FI_AUFL_OPA_0370,"earnest, a little teary",3,groß gesagt
-FI_AUFL_MAX_0372,"gentle, hurt",1,fragen
-FI_AUFL_OPA_0374,"gentle, knowing",1,gesagt
-FI_AUFL_MAX_0376,"sheepish, honest after a pause",3,Wahrscheinlich nicht
-FI_AUFL_PIX_0380,"dry, theatrical retreat",1,nassem Hund
-FI_AUFL_OMA_0400,"dry, quiet, devastatingly calm",3,
-FI_AUFL_OPA_0410,"sheepish, small",1,früh
-FI_AUFL_OMA_0420,"dry, unimpressed",1,Wunder
-FI_AUFL_OMA_0430,"dry, appraising",1,Neue
-FI_AUFL_ZEL_0440,"quick, defensive",1,Wohnung
-FI_AUFL_OMA_0450,"dry, pointed, looking at Konrad",3,frei
-FI_AUFL_OMA_0460,"dry, curious",1,
-FI_AUFL_HAU_0470,"gallant Viennese robot, bowing",1,gnä' Frau
-FI_AUFL_OMA_0480,"approving, dry",1,putzt
-FI_AUFL_OMA_0490,"surprised, warm",1,gerade
-FI_AUFL_MAX_0500,"tired, wry smile",1,vier Staffeln
-FI_AUFL_MAX_0510,"shy, sincere",1,Alles Gute
-FI_AUFL_OMA_0530,"pleased, chewing",1,Mutti
-FI_AUFL_PIX_0540,"horrified, theatrical",3,Mit Genuss
-FI_AUFL_OMA_0550,"firm, commanding, dry",1,nicht auf einem Dachboden
-FI_AUFL_OMA_0555,"firm, commanding, dry",1,nicht auf einem Dachboden
-FI_AUFL_PIX_0560,"awed, reverent",3,echte Macht
-FI_WOHN_OMA_0020,"dry, grudging approval",1,aufgegangen
-FI_WOHN_OPA_0030,"eager, lecturing, cut off",1,
-FI_WOHN_OMA_0040,"pausing, dry, accusing",3,ohne Milch
-FI_WOHN_OPA_0050,"very quiet, guilty",3,keinem Kanal
-FI_WOHN_PIX_0060,"triumphant, indignant, then honest",3,jedem
-FI_WOHN_MAX_0070,"amused, warm",1,besiegt
-FI_WOHN_MAX_0075,"amused",1,entspannt
-FI_WOHN_MAX_0080,"amused",1,Tapete
-FI_WOHN_MAX_0085,"amused",1,Beide
-FI_WOHN_MAX_0090,"fond",1,langsam
-FI_WOHN_MAX_0095,"fond",1,Eselsohren
-FI_WOHN_MAX_0100,"realizing, amused",1,warum
-FI_WOHN_MAX_0105,"warm",1,lächelt
-FI_WOHN_MAX_0110,"thoughtful",1,größer
-FI_WOHN_PIX_0115,"regal, reclaiming",1,abgelaufen
-FI_WOHN_MAX_0120,"amused",1,schlimmer
-FI_WOHN_MAX_0125,"warm, a little secret joy",1,warum
-FI_WOHN_MAX_0130,"satisfied",1,ganz genau
-FI_WOHN_MAX_0135,"content sigh",1,Ich auch
-FI_WOHN_PIX_0140,"alarmed, theatrical",1,Angst
-FI_WOHN_PIX_0145,"conspiratorial",1,niemand
-FI_WOHN_MAX_0150,"amused",1,Sonnenuntergang
-FI_WOHN_MAX_0155,"touched, amused",1,Öl
-FI_WOHN_MAX_0160,"reading, then realizing, accusing",3,Opas Einkaufsliste
-FI_WOHN_MAX_0165,"touched, amused",1,Sofa für zwei
-FI_WOHN_PIX_0170,"proud, then wounded",1,nie
-FI_WOHN_MAX_0180,"curious",1,Fernsehen
-FI_WOHN_OMA_0190,"deadpan, dry, quietly romantic",3,Den nehme ich
-FI_WOHN_PIX_0420,"overwhelmed, theatrical",1,Teig
-FI_WOHN_OMA_0430,"dry, fond",1,Meistens
-FI_WOHN_MAX_0200,"curious",1,Passwort
-FI_WOHN_OPA_0210,"distracted, patting pockets",1,jeden Tag
-FI_WOHN_MUT_0230,"tired mother after late shift, warm",1,Alles Gute
-FI_WOHN_MUT_0240,"tired, dry, firm",1,morgen
-FI_WOHN_MUT_0260,"reading, exasperated with her father",1,nichts
-FI_WOHN_MUT_0270,"reading aloud, then pointed",1,Milch
-FI_WOHN_OPA_0290,"quiet, solemn, offering",3,Hier
-FI_WOHN_MAX_0310,"calm, simple, no complaint, quietly grown up",3,
-FI_WOHN_PIX_0330,"shocked, stammering, then frantic",3,aufgenommen
-FI_WOHN_OPA_0340,"puzzled, touched",1,gar nicht
-FI_WOHN_MAX_0350,"easy, confident, a smile",1,Quest
-FI_WOHN_OMA_0360,"dry, warm underneath",3,der Junge
-FI_WOHN_ZEL_0370,"eager, helpful",1,Wohnung
-FI_WOHN_MAX_0380,"friendly, teasing",1,Kaltmiete
-FI_WOHN_HAU_0390,"polite, from the kitchen",1,Geschirrtuch
-FI_WOHN_MAX_0400,"embarrassed, warm, to the audience",3,niemand
-FI_WOHN_PIX_0410,"dazed, dignified, promising",1,später
-FI_INV_MAX_0010,"careful, dry",1,Was es ist
-FI_INV_PIX_0015,"dreamy, longing",1,Vision
-FI_INV_MAX_0020,"wry",1,normal
-FI_INV_MAX_0025,"dry",1,Drache
-FI_INV_MAX_0030,"amused",1,vornehm
-FI_INV_MAX_0035,"respectful, amused",1,Respekt
-FI_INV_MAX_0040,"dry",1,Marketing
-FI_INV_PIX_0045,"smug, then catching himself",1,gerade eben
-FI_INV_MAX_0050,"hushed, a bit wistful",1,Regen
-FI_INV_MAX_0055,"amused",1,Stimmungslicht
-FI_INV_MAX_0060,"proud, cheeky",1,freuen
-FI_INV_MAX_0065,"dry, impressed",1,uns alle
-FI_INV_MAX_0070,"dry, a little sad",1,Plastik
-FI_INV_MAX_0075,"dry",1,freitags
-FI_ABSP_TOA_0020,"apologetic little mushroom guy, cheerful",3,anderen Supermarkt
-FI_ABSP_MAX_0030,"resigned sigh, but smiling",3,Natürlich
-FI_ABSP_PIX_0040,"theatrical outrage to the audience",1,hasse
-FI_SUPM_MAX_0060,"amused, warm",1,deutliches
-FI_SUPM_MAX_0065,"amused, knowing",1,Nur heute
-FI_SUPM_MAX_0070,"quiet, content, a little epic",3,ohne Drachen
-FI_SUPM_MAX_0075,"amused gamer logic",1,Schatz
-FI_SUPM_MAX_0080,"calm, peaceful, quietly moved",3,niemand
-FI_ABSP_WAL_0160,"sung, deep troll voice under a bridge, joyful musical number",3,Ich singe
-FI_ABSP_WAL_0170,"sung chorus, booming troll, big and happy",3,Milch gab es nicht
-FI_ABSP_WAL_0180,"sung, key change, rising, triumphant troll",3,singt
-FI_ABSP_WAL_0190,"sung, long held final note, troll belting",3,hooolt
-FI_ABSP_PIX_0200,"stunned, moved, then recovering into greed",3,Freiwillig
+ID,Betonung,Versuche,Betont,Sprechtext,Filter
+FI_DACH_PIX_0020,"disoriented, surprised by his own feeling",1,fehlt,,
+FI_DACH_MAX_0030,"uneasy, quiet, growing worry",3,richtig dunkel,,
+FI_DACH_OPA_0040,"overexcited, frazzled, laughing",1,Abend,,
+FI_DACH_MAX_0050,"wary, staring",1,das,,
+FI_DACH_OPA_0060,"proud, breathless",1,überrascht,,
+FI_DACH_OPA_0070,"overwhelmed, greedy, then restraining himself",3,goldene,,
+FI_DACH_OPA_0090,"ceremonious, counting, trembling with excitement",1,ganz,,
+FI_DACH_OPA_0100,"solemn, urgent, hand out",3,Jetzt,,
+FI_DACH_OPA_0102,"impatient, coaxing",1,Hand auf,,
+FI_DACH_OPA_0104,"impatient, dry",1,Dekoration,,
+FI_DACH_PIX_0106,"dry, impatient",1,hineingehört,,
+FI_DACH_OPA_0120,"triumphant, heroic",3,Zündkapsel,,
+FI_DACH_MAX_0130,deadpan,1,Fernbedienung,,
+FI_DACH_OPA_0140,"stubborn, proud",1,Mit Tasten,,
+FI_DACH_MAX_0150,"stunned, deflated, a bit betrayed",3,Artefakt,,
+FI_DACH_PIX_0160,"nervous, glancing up, whispering the end",3,ganz leise,,
+FI_DACH_OPA_0200,"ecstatic, jubilant",3,Es läuft#1,,
+FI_DACH_OMA_0220,"muffled through the ceiling, warm but firm grandmother",1,früher,,dumpf
+FI_DACH_OPA_0230,"horrified, panicking",3,Nicht sie,,
+FI_DACH_OPA_0250,"panicked, catching himself mid-word",3,Sicherheitsverriegelung,,
+FI_DACH_MAX_0260,"alarmed, urgent",1,eingesperrt,,
+FI_DACH_OPA_0270,"roaring over the noise, mad-scientist panic",3,dunkles Werk,,
+FI_DACH_MAX_0280,"serious, then dry",1,Endgegner,,
+FI_RIEG_OPA_0010,"mad-scientist shout, ecstatic",3,weich,,
+FI_RIEG_OPA_0020,"shouting, grandiose",1,jeder,,
+FI_RIEG_OPA_0030,"shouting, desperate villain",1,aufgegangen,,
+FI_RIEG_PIX_0040,"betrayed, wounded, theatrical",3,meinen Bauch,,
+FI_RIEG_PIX_0050,"torn, hopeful, confused",1,welches,,
+FI_RIEG_OMA_0060,"muffled, suspicious, sniffing",1,verbranntem Zucker,,dumpf
+FI_RIEG_OMA_0070,"muffled, stern, determined",1,einfach,,dumpf
+FI_RIEG_MAX_0080,frustrated,1,auslacht,,
+FI_RIEG_MAX_0085,"strained, then sheepish",1,gewonnen,,
+FI_RIEG_MAX_0090,"frustrated, annoyed",1,hasse,,
+FI_RIEG_PIX_0100,"dignified, firm",1,Eisen,,
+FI_RIEG_MAX_0110,nervous joke,1,Lebensleiste,,
+FI_RIEG_MAX_0115,"nervous, half-serious",1,renne,,
+FI_RIEG_MAX_0120,"creeped out, uneasy",1,nicht wissen,,
+FI_RIEG_PIX_0125,"conflicted, hungry and scared",1,gleichzeitig,,
+FI_RIEG_PIX_0130,"sniffing, suspicious, coy",1,nicht nach Weltuntergang,,
+FI_RIEG_MAX_0140,nervous joke,1,Sneakern,,
+FI_RIEG_MAX_0145,"nervous, careful",1,verstehen uns,,
+FI_RIEG_MAX_0150,"sarcastic, doubting",1,Was denn sonst,,
+FI_RIEG_MAX_0155,"dry, quoting in an old man voice",1,gefährlich,,
+FI_RIEG_MAX_0160,"dry, correcting himself",1,Ding,,
+FI_RIEG_MAX_0165,nervous,1,freundlich,,
+FI_RIEG_MAX_0170,"nervous joke, worried",1,Tutorial,,
+FI_RIEG_MAX_0175,"suspicious, wry",1,ungefähr allem,,
+FI_RIEG_MAX_0180,"scared, half-joking",1,zurückfasst,,
+FI_RIEG_OPA_0190,"frantic, protective",3,Auf den Grad,,
+FI_RIEG_MAX_0200,"wistful, ironic",1,gemütlich,,
+FI_RIEG_MAX_0205,dry,1,kaputtlacht,"Da blinkt ein Stern. Wahrscheinlich ein Satellit, der gerade Kanal neunhundertneunundneunzig guckt und sich über uns kaputtlacht.",
+FI_RIEG_MAX_0210,frustrated,1,kein Ausgang,,
+FI_RIEG_MAX_0220,"firm, wary",1,Nein danke,Der Zapp-O-Mat läuft noch. Kanal neunhundertneunundneunzig zeigt ein leeres Studio und ein goldenes Sofa. Nein danke.,
+FI_RIEG_MAX_0225,"creeped out, proud",1,gelernt,Das Sofa auf Kanal neunhundertneunundneunzig dreht sich langsam zu mir. Ich dreh mich weg. Das hab ich da drüben gelernt.,
+FI_RIEG_PIX_0230,"hinting, pointed",1,Eingang,,
+FI_RIEG_MAX_0240,"stressed, urgent",1,versteckt,,
+FI_RIEG_MAX_0250,recognizing,1,Hundekuchen,,
+FI_RIEG_PIX_0255,disgusted,1,ungenießbar,,
+FI_RIEG_MAX_0260,"thoughtful, hopeful",1,wusste,,
+FI_RIEG_PIX_0270,"incredulous, then mock-innocent",1,Gerücht,,
+FI_RIEG_MAX_0280,"fond, surprised at himself",1,auch nicht mehr,,
+FI_RIEG_MAX_0285,"touched, quiet",3,Nur behalten,,
+FI_RUF_PIX_0010,"urgent, then dry",1,von drüben,,
+FI_RUF_MAX_0020,"hopeful, nervous",1,Benachrichtigungen,,
+FI_RUF_MAX_0030,"urgent, calling out",3,Zeldina,"Kanal drei. Zeldina! Wir hängen fest, Opa ist durchgedreht und die Tür ist zu!",
+FI_RUF_ZEL_0040,"practical, confident princess, apartment-hunter",1,Kernkompetenz,,
+FI_RUF_TOA_0050,"cheerful little mushroom guy, then confused",1,da ist sie ja,,
+FI_RUF_ZEL_0070,"appraising, businesslike",1,Nebenkosten,,
+FI_RUF_MAX_0080,exasperated,1,Notfall,,
+FI_RUF_ZEL_0090,"practical, rolling up sleeves",1,Wo brennt's,,
+FI_RUF_PIX_0100,"uneasy, dry",1,beunruhigend,,
+FI_RUF_MAX_0110,"calling, urgent",1,Irgendwer,Kanal sieben. Archimedes! Ramses! Irgendwer!,
+FI_RUF_ARC_0120,"enthusiastic teacher, wet, excited",1,Hebel#2,,
+FI_RUF_RAM_0130,"pompous, hopelessly indecisive",1,Ziemlich sicher vielleicht,,
+FI_RUF_HER_0140,"breathless, rushing past",1,Eilmeldung,,
+FI_RUF_MAX_0150,"sarcastic, exasperated",1,Alle,,
+FI_RUF_MAX_0160,hopeful,1,Gelenken,Kanal zweiundvierzig. Hallo? Jemand mit Gelenken?,
+FI_RUF_HAU_0170,"politely check the latch, brighten at the prospect of a job",1,Ordnung ist,,
+FI_RUF_HAU_0190,"proud, earnest, polite",1,Wort,,
+FI_RUF_KAL_0200,"nerdy, rambling, eager",1,Miau-Morse,Max! Alter! Der Hausmeister ist unterwegs zu Konner Nummer einunddreißig. Ich kann dir Miau-Morse schicken. Hilft das?,
+FI_RUF_MAX_0210,"gentle, honest",1,nicht,,
+FI_RUF_KAL_0220,"cheerful, supportive",1,Löffel,,
+FI_RUF_PIX_0230,"pointed, bureaucratic",1,Protokoll#2,,
+FI_RUF_MAX_0240,"hopeful, a bit desperate",1,Flimmer,Kanal neunhundertneunundneunzig. Flimmer? Irgendwer?,
+FI_RUF_FLI_0250,"cheer him on, realize you have no thumbs, keep smiling",1,keine Daumen,,
+FI_RUF_GER_0260,booming salesman,1,Gratis-Gerd,,
+FI_RUF_MAX_0270,"quiet, hesitant",1,,,
+FI_RUF_MAX_0290,"quiet, genuinely glad",3,Gut für ihn,,
+FI_RUF_ZEL_0300,"confident, rallying",1,reicht es hier auch,,
+FI_RUF_ZEL_0310,"amused, rallying",1,WG,,
+FI_RUF_MAX_0320,curious,1,Zauberstab,,
+FI_RUF_ZEL_0330,"practical, wry",1,Vermieter,,
+FI_RUF_MAX_0380,surprised,1,Vermieter,,
+FI_RUF_ZEL_0390,"dry, knowing",1,Kaution,,
+FI_RUF_MAX_0340,"curious, friendly",1,gelohnt,,
+FI_RUF_ZEL_0350,"fond, then restless",1,weiter#2,,
+FI_RUF_MAX_0400,curious,1,,,
+FI_RUF_ZEL_0410,"practical, fond",1,Kohlen,,
+FI_RUF_MAX_0360,"warm, friendly",1,Gelenken,,
+FI_RUF_HAU_0370,"cheerful Viennese robot, proud",1,Baujahr neu,,
+FI_RAET_MAX_0010,urgent,1,Luke,,
+FI_RAET_ZEL_0020,"amused, unimpressed",1,niedlich,,
+FI_RAET_ZEL_0040,"puzzled, slightly uneasy",1,Weiches,,
+FI_RAET_MAX_0050,"realizing, tense",1,egal,,
+FI_RAET_PIX_0060,"guiding, pointed",1,in der Hand,,
+FI_RAET_MAX_0070,"surprised, realizing",1,gar nichts,,
+FI_RAET_OPA_0080,"panicked, searching frantically",3,Wo,,
+FI_RAET_MAX_0090,"thinking aloud, worried",1,noch,,
+FI_RAET_MAX_0095,"thinking aloud, worried",1,noch,,
+FI_RAET_ZEL_0100,"practical, a warning",1,vorher,,
+FI_RAET_MAX_0110,hopeful,1,halten,,
+FI_RAET_HAU_0120,"polite Viennese robot, dutiful",1,trotzdem,"Ich halte Türen seit Baujahr zweitausendsiebenundsiebzig. Diese hier ist warm. Ich halte sie trotzdem. Servus, Tür.",
+FI_RAET_PIX_0130,"amused, then snide",1,staubsaugen,,
+FI_RAET_MAX_0140,"proud, a little silly",1,Bindung,,
+FI_RAET_PIX_0150,"moved, denying tears",3,nah dran,,
+FI_RAET_MAX_0160,satisfied,1,bleibt,,
+FI_RAET_MAX_0170,curious,1,keiner liest,,
+FI_RAET_MAX_0175,dry,1,Mitteilungen aus,,
+FI_RAET_MAX_0180,"excited, then alarmed",3,weg,,
+FI_RAET_MAX_0190,"straining, frustrated",1,zu kurz,,
+FI_RAET_PIX_0200,"reluctant, vain",1,Diät,,
+FI_RAET_PIX_0210,"muffled, cataloguing, pleased",1,schlechte Zeiten,Staub. Eine Socke. Ein Keks von neunzehnhundertachtundneunzig. Und eine glühende Zelle.,
+FI_RAET_MAX_0220,"urgent, disgusted",1,nicht ablecken,,
+FI_RAET_MAX_0230,"pleased, then horrified at himself",3,wie Opa,,
+FI_RAET_MAX_0240,dry,1,rote#2,,
+FI_RAET_MAX_0245,knowing,1,zuerst,,
+FI_RAET_OPA_0250,"desperate, panicked",3,Nicht auf das Werk,,
+FI_RAET_OPA_0270,screaming in panic,3,rote,,
+FI_RAET_MAX_0280,"calm, determined",1,Stopp,,
+FI_RAET_OPA_0300,panicked,1,lauter,,
+FI_RAET_PIX_0320,"dry, pointed",1,sehr deutliche,,
+FI_RAET_PIX_0340,"dry, wistful",1,jedem einzelnen Vortrag,,
+FI_RAET_MAX_0360,"stunned, licking lips, confused",3,Schokolade#2,,
+FI_RAET_PIX_0370,"lecturing, then curious and greedy",1,Berichte mir,,
+FI_RAET_OPA_0380,"indignant, vindicated",1,respektiert,,
+FI_RAET_MAX_0390,dry,1,keine Maschinen,,
+FI_RAET_ZEL_0400,"practical, mildly offended",1,Fachleute,,
+FI_RAET_HAU_0410,"polite, rule-bound Viennese robot",1,ordnungsgemäß#2,,
+FI_RAET_MAX_0420,frustrated,1,keinem,,
+FI_RAET_PIX_0430,"possessive, firm",1,bei Laune,,
+FI_RAET_OPA_0440,"frantic, lecturing",1,Nichts,,
+FI_RAET_MAX_0450,"frustrated, sarcastic",1,Typisch,,
+FI_RAET_MAX_0460,"wary, half-joking",1,Lieber nicht,,
+FI_RAET_OPA_0470,"eager, then shaky, giving up, trusting",3,Mach du,,
+FI_HINT_PIX_0010,"impatient, dry",1,nicht auf die Luke,,
+FI_HINT_PIX_0020,instructing,1,fass sie an,,
+FI_HINT_PIX_0030,"instructing, knowing jab",1,So bist du,,
+FI_HINT_PIX_0040,sly,1,Besetzung,,
+FI_HINT_PIX_0050,hinting,1,eine Tür,,
+FI_HINT_PIX_0060,"instructing, then lazy-regal",1,Zusehen,,
+FI_HINT_PIX_0070,"hinting, then vain",1,flauschig,,
+FI_HINT_PIX_0080,"instructing, sly",1,Österreicher,,
+FI_HINT_PIX_0090,hinting,1,klebt,,
+FI_HINT_PIX_0100,"instructing, fond",1,Lass ihn,Rede mit Modell nullachtfünfzehn und lass ihn die Ofentür halten. Er wird sie grüßen. Lass ihn.,
+FI_HINT_PIX_0110,"instructing, approving",1,übersteht,,
+FI_HINT_PIX_0120,pointed,1,Hatte,,
+FI_HINT_PIX_0130,instructing,1,unter den Sessel,,
+FI_HINT_PIX_0140,"instructing, then annoyed",1,hasse,,
+FI_HINT_PIX_0150,dry,1,zielen und drücken,,
+FI_HINT_PIX_0160,knowing,1,richtigen,,
+FI_HINT_PIX_0170,"instructing, then a jab",1,Nochmal,,
+FI_HINT_PIX_0180,"dignified, a bit sheepish",1,mit Inhalt,,
+FI_HINT_PIX_0190,"satisfied, smug",1,sitze schon,,
+FI_HINT_PIX_0200,"hinting, sly",1,leeren Händen,,
+FI_HINT_PIX_0210,disgusted,1,gerochen,,
+FI_HINT_PIX_0220,"instructing, averting eyes",1,weg,,
+FI_AUFL_HAU_0020,"relieved, solemn, polite",3,Ehre,,
+FI_AUFL_MAX_0050,"stunned, sniffing, trailing off",3,,,
+FI_AUFL_PIX_0060,"tense, insistent",1,,,
+FI_AUFL_MAX_0070,"disbelieving, slow realization",3,Kuchen#1,,
+FI_AUFL_PIX_0080,"vindicated, then bitterly theatrical",3,Niemand,"Bäckerei. Ich habe es gesagt, nach Welt zwei, laut und deutlich, mit Niesen.",
+FI_AUFL_MAX_0090,"very calm, dangerously quiet, no question intonation",3,Maschine,,
+FI_AUFL_OPA_0100,"tiny, ashamed, mumbling",3,Backofen,,
+FI_AUFL_MAX_0110,"flat, listing",1,,,
+FI_AUFL_OPA_0120,"small, ashamed",1,Freiland,,
+FI_AUFL_MAX_0130,"flat, listing",1,,,
+FI_AUFL_OPA_0140,"small, a flicker of pride",1,wichtig,"Mehl. Type vierhundertfünf. Fein wie Staub. Das war wichtig, das mit dem Staub.",
+FI_AUFL_MAX_0150,"flat, listing",1,,,
+FI_AUFL_OPA_0160,"small, sheepish",1,ewig,"Eine Batterie. Doppel-A. Für die Fernbedienung. Sie hält ewig, wenn man sie nicht benutzt.",
+FI_AUFL_MAX_0170,"bitter, deadpan",1,Wohnzimmertisch,,
+FI_AUFL_OPA_0180,"ashamed, quiet",1,seit Wochen,,
+FI_AUFL_MAX_0200,"building outrage, incredulous, peaking on the last line",3,Einkaufszettel,,
+FI_AUFL_OPA_0210,"earnest, pleading",1,ganz anderes,,
+FI_AUFL_MAX_0220,"accusing, hurt",1,gefragt,,
+FI_AUFL_OPA_0230,"confessing, embarrassed, avoiding the cat",3,Vor dem Kater,,
+FI_AUFL_OPA_0230_2,,,,"Auf Kanal neunhundertneunundneunzig ist sie mir aus der Tasche gefallen, direkt in Zappmanns Studio.",
+FI_AUFL_PIX_0240,"triumphant, vindicated",3,gewusst,Ich hab's gewusst. Seit Kanal zweiundvierzig.,
+FI_AUFL_MAX_0250,dry,1,Amboss,,
+FI_AUFL_PIX_0260,indignant,1,Zensur,,
+FI_AUFL_MAX_0270,"insistent, curious",1,Zeit,,
+FI_AUFL_OPA_0280,"quiet, then a remnant of pride, then wincing",3,Auf Zappi,Neunzehnhundertsiebenundsiebzig. „Zappis Puppenstube.“ Ich war der Bastel-Onkel. Jeden Samstag.,
+FI_AUFL_OPA_0290,"rueful, sad",3,heimlich,,
+FI_AUFL_MAX_0300,"piecing it together, amazed",1,Vorheizen,,
+FI_AUFL_PIX_0310,"vindicated, smug",1,immer richtig,,
+FI_AUFL_MAX_0320,"exasperated, needing to know",1,Wofür,,
+FI_AUFL_OPA_0330,"ashamed confession, rambling, then helpless",3,vergessen,,
+FI_AUFL_MAX_0340,"flat, disbelieving",1,zu faul,,
+FI_AUFL_OPA_0350,"dignified, stubborn",1,effizient,,
+FI_AUFL_MAX_0360,"incredulous, half laughing",3,Supermarkt,,
+FI_AUFL_OPA_0370,"earnest, a little teary",3,groß gesagt,,
+FI_AUFL_MAX_0372,"gentle, hurt",3,fragen,,
+FI_AUFL_OPA_0374,"gentle, knowing",1,gesagt,,
+FI_AUFL_MAX_0376,"sheepish, honest after a pause",3,Wahrscheinlich nicht,,
+FI_AUFL_PIX_0380,"dry, theatrical retreat",1,nassem Hund,,
+FI_AUFL_OMA_0400,"dry, quiet, devastatingly calm",3,,,
+FI_AUFL_OPA_0410,"sheepish, small",1,früh,,
+FI_AUFL_OMA_0420,"dry, unimpressed",1,Wunder,,
+FI_AUFL_OMA_0430,"dry, appraising",1,Neue,,
+FI_AUFL_ZEL_0440,"quick, defensive",1,Wohnung,,
+FI_AUFL_OMA_0450,"dry, pointed, looking at Konrad",3,frei,,
+FI_AUFL_OMA_0460,"dry, curious",1,,,
+FI_AUFL_HAU_0470,"gallant Viennese robot, bowing",1,gnä' Frau,"Hausmeister, gnä' Frau. Modell nullachtfünfzehn. Servus.",
+FI_AUFL_OMA_0480,"approving, dry",1,putzt,,
+FI_AUFL_OMA_0490,"surprised, warm",1,gerade,,
+FI_AUFL_MAX_0500,"tired, wry smile",1,vier Staffeln,,
+FI_AUFL_MAX_0510,"shy, sincere",1,Alles Gute,,
+FI_AUFL_OMA_0530,"pleased, chewing",1,Mutti,,
+FI_AUFL_PIX_0540,"horrified, theatrical",3,Mit Genuss,,
+FI_AUFL_OMA_0550,"firm, commanding, dry",1,nicht auf einem Dachboden,,
+FI_AUFL_OMA_0555,"firm, commanding, dry",1,nicht auf einem Dachboden,,
+FI_AUFL_PIX_0560,"awed, reverent",3,echte Macht,,
+FI_WOHN_OMA_0020,"dry, grudging approval",1,aufgegangen#2,,
+FI_WOHN_OPA_0030,"eager, lecturing, cut off mid-sentence",1,,,
+FI_WOHN_OMA_0040,"pausing, dry, accusing",3,ohne Milch,,
+FI_WOHN_OPA_0050,"very quiet, guilty",3,keinem Kanal,,
+FI_WOHN_PIX_0060,"triumphant, indignant, then honest",3,jedem,,
+FI_WOHN_MAX_0070,"amused, warm",1,besiegt,,
+FI_WOHN_MAX_0075,amused,1,entspannt,,
+FI_WOHN_MAX_0080,amused,1,Tapete,,
+FI_WOHN_MAX_0085,amused,1,Beide,,
+FI_WOHN_MAX_0090,fond,1,langsam,,
+FI_WOHN_MAX_0095,fond,1,Eselsohren,,
+FI_WOHN_MAX_0100,"realizing, amused",1,warum,,
+FI_WOHN_MAX_0105,warm,1,lacht,,
+FI_WOHN_MAX_0110,thoughtful,1,größer,,
+FI_WOHN_PIX_0115,"regal, reclaiming",1,abgelaufen,,
+FI_WOHN_MAX_0120,amused,1,schlimmer,,
+FI_WOHN_MAX_0125,"warm, a little secret joy",1,warum,,
+FI_WOHN_MAX_0130,satisfied,1,ganz genau,,
+FI_WOHN_MAX_0135,content sigh,1,Ich auch,,
+FI_WOHN_PIX_0140,"alarmed, theatrical",1,Angst,,
+FI_WOHN_PIX_0145,conspiratorial,1,niemand,,
+FI_WOHN_MAX_0150,amused,1,Sonnenuntergang,,
+FI_WOHN_MAX_0155,"touched, amused",1,Öl,,
+FI_WOHN_MAX_0160,"reading, then realizing, accusing",3,Opas Einkaufsliste,"Seite drei. Ein Ei, weich. Irgendwas aus Mehl. Batterien. Milch.",
+FI_WOHN_MAX_0165,"touched, amused",1,Sofa für zwei,Ganz unten auf Seite drei steht noch: „Nächstes Jahr: Sofa für zwei.“ In Pixels Pfotenschrift.,
+FI_WOHN_PIX_0170,"proud, then wounded",1,nie,,
+FI_WOHN_MAX_0180,curious,1,Fernsehen,,
+FI_WOHN_OMA_0190,"deadpan, dry, quietly romantic",3,Den nehme ich,,
+FI_WOHN_PIX_0420,"overwhelmed, theatrical",1,Teig,,
+FI_WOHN_OMA_0430,"dry, fond",1,Meistens,,
+FI_WOHN_MAX_0200,curious,1,Passwort,,
+FI_WOHN_OPA_0210,"distracted, patting pockets",1,jeden Tag,,
+FI_WOHN_MUT_0230,"tired mother after late shift, warm",1,Alles Gute,,
+FI_WOHN_MUT_0240,"tired, dry, firm",1,morgen,,
+FI_WOHN_MUT_0260,"reading, exasperated with her father",1,nichts,,
+FI_WOHN_MUT_0270,"reading aloud, then pointed",1,Milch#2,,
+FI_WOHN_OPA_0290,"quiet, solemn, offering",3,Hier,,
+FI_WOHN_MAX_0310,"matter-of-fact, already getting up",3,,,
+FI_WOHN_PIX_0330,"shocked, stammering, then frantic",3,aufgenommen,,
+FI_WOHN_OPA_0340,"puzzled, touched",1,gar nicht,,
+FI_WOHN_MAX_0350,"easy, confident, a smile",1,Quest,,
+FI_WOHN_OMA_0360,"dry, warm underneath",3,der Junge,,
+FI_WOHN_ZEL_0370,"eager, helpful",1,Wohnung,,
+FI_WOHN_MAX_0380,"friendly, teasing",1,Kaltmiete,,
+FI_WOHN_HAU_0390,"polite, from the kitchen",1,Geschirrtuch,,
+FI_WOHN_MAX_0400,"embarrassed, warm, to the audience",3,niemand,,
+FI_WOHN_PIX_0410,"dazed, dignified, promising",1,später,,
+FI_INV_MAX_0010,"careful, dry",1,Was es ist,,
+FI_INV_PIX_0015,"dreamy, longing",1,Vision,,
+FI_INV_MAX_0020,wry,1,normal,,
+FI_INV_MAX_0025,dry,1,Drache,,
+FI_INV_MAX_0030,amused,1,vornehm,,
+FI_INV_MAX_0035,"respectful, amused",1,Respekt,,
+FI_INV_MAX_0040,dry,1,Marketing,,
+FI_INV_PIX_0045,"smug, then catching himself",1,gerade eben,,
+FI_INV_MAX_0050,"hushed, a bit wistful",1,Regen,,
+FI_INV_MAX_0055,amused,1,Stimmungslicht,,
+FI_INV_MAX_0060,"proud, cheeky",1,freuen,,
+FI_INV_MAX_0065,"dry, impressed",1,uns alle,,
+FI_INV_MAX_0070,"dry, a little sad",1,Plastik,,
+FI_INV_MAX_0075,dry,1,freitags,,
+FI_ABSP_TOA_0020,"apologetic little mushroom guy, cheerful",3,anderen Supermarkt,,
+FI_ABSP_MAX_0030,"resigned sigh, but smiling",3,Natürlich,,
+FI_ABSP_PIX_0040,theatrical outrage to the audience,1,hasse,,
+FI_SUPM_MAX_0060,"amused, warm",1,deutliches,,
+FI_SUPM_MAX_0065,"amused, knowing",1,Nur heute,,
+FI_SUPM_MAX_0070,"quiet, content, a little epic",3,ohne Drachen,,
+FI_SUPM_MAX_0075,amused gamer logic,1,Schatz,,
+FI_SUPM_MAX_0080,"calm, peaceful, quietly moved",3,niemand,,
+FI_ABSP_WAL_0160,"sung, deep troll voice under a bridge, joyful musical number",3,Ich singe,-,
+FI_ABSP_WAL_0170,"sung chorus, booming troll, big and happy",3,Milch gab es nicht,-,
+FI_ABSP_WAL_0180,"sung, key change, rising, triumphant troll",3,singt,-,
+FI_ABSP_WAL_0190,"sung, long held final note, troll belting",3,hooolt,-,
+FI_ABSP_PIX_0200,"stunned, moved, then recovering into greed",3,Freiwillig,,

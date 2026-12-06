@@ -203,7 +203,7 @@ Detektiv Deckert unter dem Vordach, Ebene: Realität. Drei Fragen, je drei Antwo
 | W3\_TEST\_MAX\_0270 | Max | Ich heul rein. Weil ich sie nicht verdient hab. | Antwort 3, menschlich; nur mit Beobachtung „weint in die Suppe“ |
 | W3\_TEST\_DEC\_0280 | Deckert | Du heulst dir die beste Suppe deines Lebens kaputt, aus Gefühl. Typisch Mensch. Notiert. | klappt den Block zu |
 | W3\_TEST\_MAX\_0290 | Max | Ich mach ein Foto und ess sie kalt. | Antwort 3, Unsinn |
-| W3\_TEST\_DEC\_0300 | Deckert | Menschlich? Das ist 2026, Junge. Durchgefallen. | Test beginnt neu |
+| W3\_TEST\_DEC\_0300 | Deckert | Menschlich? Wie im Jahr 2026, Junge. Durchgefallen. | Test beginnt neu |
 | W3\_TEST\_DEC\_0310 | Deckert | Bestanden. Hand her. | stempelt Max auf den Handrücken: MENSCH (vorläufig) |
 | W3\_TEST\_MAX\_0320 | Max | „Mensch, vorläufig.“ Steht jetzt auf meiner Hand. Die wasch ich so schnell nicht. | sieht auf die Hand |
 | W3\_TEST\_DEC\_0330 | Deckert | Die Gasse ist frei. Der Automat liest den Stempel. Und Junge: Bleib unlogisch. Es steht dir. | tritt zur Seite |
@@ -469,7 +469,7 @@ Ebene: Simulation. Die Oma backt, weiß alles vorher und sagt es auch. Pixel spr
 | W3\_KUCH\_MAX\_0600 | Max | Eine Kuckucksuhr. Gleich schlägt sie voll. Das will ich sehen. | Ansehen: Kuckucksuhr |
 | W3\_KUCH\_MAX\_0605 | Max | Der Kuckuck schaut kurz raus und geht wieder rein. Er hat sich wohl in der Zeit vertan. | Ansehen: Kuckucksuhr, zweites Mal |
 | W3\_KUCH\_NAR\_0610 | – | Die Tür der Uhr klappt auf. | Benutzen: Kuckucksuhr |
-| W3\_KUCH\_NAR\_0615 | – | Milch! Milch! Milch! | nach 0610; Sprechblase an der Kuckucksuhr, ein Geräusch ohne Sprecher (welt\_3.gd, W3-R07-02) |
+| W3\_KUCH\_KUC\_0615 | Kuckucksuhr | Milch! Milch! Milch! | nach 0610; Sprechblase an der Kuckucksuhr (welt\_3.gd, W3-R07-02), eigene kleine Stimme |
 | W3\_KUCH\_MAX\_0620 | Max | … Milch. Okay. Ich hab Fragen, aber keine davon will ich einer Uhr stellen. | nach 0610 |
 | W3\_KUCH\_PIX\_0630 | Pixel (aus dem Küchenradio) | Die Uhr weiß mehr als wir alle zusammen. // Ich weiß nicht genau, was, aber ich habe beschlossen, ihr zuzustimmen. Mit Uhren streitet man nicht. | nach 0620; Pixel auf der Leitung |
 | W3\_KUCH\_MAX\_0640 | Max | Ein Radio. Es läuft leise. Nachrichten aus einer Stadt, in der nie etwas passiert. | Ansehen: Radio; vor 0230 |
@@ -596,7 +596,7 @@ Ebene: Simulation und Realität im Wechsel. Max tippt am Terminal, Kalle liest i
 | W3\_TERM\_KAL\_0060 | Kalle (Text) | hier kalle. du steckst fest, oder. alle stecken da fest. der turm hat keinen ausgang, das ist sein ganzer witz. | Terminal-Text, Kleinbuchstaben |
 | W3\_TERM\_KAL\_0070 | Kalle (Text) | nur dein körper kann raus. der liegt hier. wir müssen deine kapsel umstecken. // drei kabel. ich kann das nicht, ich bin am tippen. der kater muss. |  |
 | W3\_TERM\_MAX\_0080 | Max | Der Kater muss. Okay, drei Kabel. Dann tipp ich ihm mal die Farben durch. | tippt |
-| W3\_TERM\_KAL\_0090 | Kalle (Text) | der kater antwortet in miau-morse. ich übersetze. ich bin fließend. fast. | nur mit Morse-Tabelle |
+| W3\_TERM\_KAL\_0090 | Kalle (Text) | der kater antwortet in miau-morse. ich übersetze. ich sprech das fließend. fast. | nur mit Morse-Tabelle |
 | W3\_TERM\_KAL\_0100 | Kalle (Text) | der kater miaut irgendwas. ich hab meine tabelle verloren. ohne tabelle ist das nur miau. kannst du ihm sagen, er soll sie suchen. | ohne Morse-Tabelle; Hinweis Rätsel 13 |
 | W3\_TERM\_MAX\_0110 | Max | Ich kann ihm gar nichts sagen. Ich bin ein Text auf einem Bildschirm. Aber er weiß sowieso immer alles besser. | nach 0100; Figurenwechsel zu Pixel möglich |
 | W3\_TERM\_MAX\_0120 | Max | Kreis auf rot. Dreieck auf grün. Quadrat auf gelb. In der Reihenfolge. Bitte. Ich schreibe einem Kater bitte. | Farbcode-Zettel auf Terminal; Max tippt ab, der Zettel bleibt am Terminal |

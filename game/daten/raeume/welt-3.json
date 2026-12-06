@@ -4208,12 +4208,12 @@
        ],
        "folge": [
         {
-         "zeile": "W3_KUCH_NAR_0615",
-         "sprecher": "NAR",
+         "zeile": "W3_KUCH_KUC_0615",
+         "sprecher": "KUC",
          "blasen": [
-          "W3_KUCH_NAR_0615"
+          "W3_KUCH_KUC_0615"
          ],
-         "bedingung_text": "Sprechblase an der Kuckucksuhr, ein Geräusch ohne Sprecher (welt_3.gd, W3-R07-02)"
+         "bedingung_text": "Sprechblase an der Kuckucksuhr (welt_3.gd, W3-R07-02), eigene kleine Stimme"
         },
         {
          "zeile": "W3_KUCH_MAX_0620",
