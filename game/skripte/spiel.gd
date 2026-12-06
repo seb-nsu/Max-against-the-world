@@ -1213,7 +1213,7 @@ func _aufheben_geste(prop: PopochiuProp, daten: Dictionary) -> void:
 func geben(sn: String) -> void:
 	if not I.is_item_in_inventory(sn, C.Max):
 		if not I.is_restoring:
-			Klang.jingle("aufgehoben")
+			Klang.geraeusch("ins_inventar")
 		var leise := _leise_an()
 		await I.add_item(I.get_item_instance(sn), 1, C.Max)
 		I.is_restoring = leise

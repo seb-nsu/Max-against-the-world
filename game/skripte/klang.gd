@@ -6,7 +6,7 @@ extends Node
 ##
 ## Dateien (Name = ID, Endung .ogg, .wav oder .mp3):
 ##   res://audio/musik/<id>          Raum-Stücke und Sonderstücke (titel, werbeblock, abspann …)
-##   res://audio/jingles/<id>        kurze Stücke ohne Schleife (aufgehoben, geloest …)
+##   res://audio/jingles/<id>        kurze Stücke ohne Schleife (welt_geschafft, lachkonserve …)
 ##   res://audio/geraeusche/<id>     Geräusche (ui_klick, wechsel, speichern …), auch die Schleifen
 ##                                   der Atmosphäre (w1_atmo, regen_strasse, uhr_ticken …)
 ##   res://audio/stimmen/<sprache>/<ZEILEN_ID>   eine Datei je Sprechblase (Kaskaden _2, _3 eigen)
@@ -77,7 +77,7 @@ const MISCHRATE := 22050.0
 var aktuelle_musik := ""
 ## Angefragte IDs ohne Datei: "musik/w1_dorf" → true
 var fehlend := {}
-## Zuletzt angefragte Klänge (für Tests): ["musik/titel", "jingle/aufgehoben", …]
+## Zuletzt angefragte Klänge (für Tests): ["musik/titel", "jingle/welt_geschafft", …]
 var protokoll: Array[String] = []
 
 ## Stimmen ohne Datei, nur für Tests: Schlüssel der Sprechblase → AudioStream
