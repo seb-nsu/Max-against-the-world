@@ -258,7 +258,8 @@ def stimmen_lesen() -> dict:
     daten.setdefault("eigene_stimme", [])
     daten.setdefault("abschnitt_filter", {})
     daten.setdefault("anbieter_je_figur", {})
-    for k in ("stimmen", "abschnitt_filter", "anbieter_je_figur"):
+    daten.setdefault("tempo", {})
+    for k in ("stimmen", "abschnitt_filter", "anbieter_je_figur", "tempo"):
         daten[k] = daten[k] or {}
     return daten
 
@@ -468,7 +469,17 @@ def filter_fuer(z: dict, fig: Figur, daten: dict, betonung: dict | None = None) 
     extra = (daten["abschnitt_filter"].get(fig.name) or {}).get(z["Abschnitt"]) or []
     eigen = eintrag_fuer(z, betonung or {})
     zeile = [f for f in (eigen.filter if eigen else ()) if f not in extra]
-    return list(fig.filter) + [(e, 1.0) for e in list(extra) + zeile]
+    grund = daten["tempo"].get(fig.name) or daten["tempo"].get(fig.eltern or "")
+    tempo = [("tempo", float(grund))] if grund else []
+    return list(fig.filter) + tempo + [(e, 1.0) for e in list(extra) + zeile]
+
+
+def pausen_setzen(text: str) -> str:
+    """„…“ (oder „...“) im Satz wird bei Fish (Drama 3) zu [pause]; am Anfang und Ende fällt es weg,
+    dort schneidet ffmpeg die Stille ohnehin ab."""
+    text = text.replace("...", "…").strip()
+    text = re.sub(r"^(?:…\s*)+|(?:\s*…)+$", "", text)
+    return re.sub(r"\s*…+(?:\s*…+)*\s*", " [pause] ", text).strip()
 
 
 def ffmpeg_filter(filter_: list) -> str:
@@ -637,6 +648,10 @@ class Fish(Anbieter):
                 return json.loads(antwort.read())["_id"]
         except urllib.error.HTTPError as e:
             raise SystemExit(f"fish: HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:400]}")
+
+    def text_mit_anweisung(self, text, anweisung, fig):
+        text = pausen_setzen(text)
+        return f"[{anweisung}] {text}" if anweisung else text
 
     def sprechen(self, stimme, text, anweisung, fig):
         modell = self.modelle.get("fish", "s2.1-pro")
@@ -959,7 +974,7 @@ def befehl_pruefen(args) -> int:
         if anb not in ANBIETER:
             fehler.append(f"docs/audio/stimmen.yaml: anbieter_je_figur {name}: „{anb}“ unbekannt")
     for name in sorted(set(daten["stimmen"]) | set(daten["eigene_stimme"]) | set(daten["abschnitt_filter"])
-                       | set(daten["anbieter_je_figur"])):
+                       | set(daten["anbieter_je_figur"]) | set(daten["tempo"])):
         if name not in namen:
             fehler.append(f"docs/audio/stimmen.yaml: Figur „{name}“ gibt es in 04-audio.md nicht")
     for name, je in daten["stimmen"].items():
