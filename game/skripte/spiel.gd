@@ -724,7 +724,6 @@ func ersatz(kuerzel := "", ansehen := false) -> void:
 		wahl = pool.pick_random()
 	_letzte_ersatz[kuerzel] = wahl
 	ersatz_gesagt.emit(kuerzel, wahl)
-	Klang.jingle("falsch")
 	if kuerzel == "MAX":
 		var art := "ansehen" if ansehen else "benutzen"
 		_ersatz_gesten[art] += 1

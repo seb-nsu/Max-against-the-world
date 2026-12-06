@@ -41,9 +41,7 @@ MUSIK_BAUSTEIN = "retro game soundtrack, warm and clean mix"
 # Jingles stehen in 04-audio.md nur als Liste; Prompts nach dem dortigen Schema.
 JINGLES = {
     "aufgehoben": ("short bright happy sting, plucked guitar and glockenspiel, item collected", 2),
-    "geloest": ("short triumphant puzzle solved sting, pizzicato strings and a bright chime", 3),
     "welt_geschafft": ("short victorious fanfare sting, brass and timpani, world completed, cheerful", 5),
-    "falsch": ("short comic failure sting, sad trombone wah wah wah", 2),
     "lachkonserve": ("studio audience laughter, 1990s sitcom laugh track, warm crowd laughing", 4),
     "gluecksrad": ("short game show prize win sting, brass fanfare, bells and applause", 4),
 }

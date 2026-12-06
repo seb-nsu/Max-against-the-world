@@ -36,13 +36,6 @@ const REZEPTE := {
 	"umschalten": [["rechteck", 900, 900, 0.02, 0.3, true], ["rauschen", 0, 0, 0.15, 0.25, true]],
 	"gong": [["glocke", 110, 110, 2.5, 0.5, true]],
 	"aufgehoben": [["sin", 523, 523, 0.09, 0.35, true], ["sin", 784, 784, 0.18, 0.35, true]],
-	"geloest":
-	[
-		["sin", 523, 523, 0.1, 0.35, true],
-		["sin", 659, 659, 0.1, 0.35, true],
-		["sin", 784, 784, 0.1, 0.35, true],
-		["sin", 1047, 1047, 0.35, 0.35, true]
-	],
 	"welt_geschafft":
 	[
 		["sin", 392, 392, 0.15, 0.35, true],
@@ -51,7 +44,6 @@ const REZEPTE := {
 		["sin", 784, 784, 0.15, 0.35, true],
 		["glocke", 1047, 1047, 0.8, 0.35, true]
 	],
-	"falsch": [["rechteck", 392, 392, 0.15, 0.2, true], ["rechteck", 311, 311, 0.3, 0.2, true]],
 	"lachkonserve":
 	[
 		["rauschen", 0, 0, 0.18, 0.3, true],
