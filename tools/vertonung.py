@@ -26,6 +26,7 @@ Aufruf:
   python3 tools/vertonung.py geraeusche [--kennung amboss] [--varianten 3] [--los]
   python3 tools/vertonung.py hoerseite               Hörseite neu schreiben
   python3 tools/vertonung.py uebernehmen [auswahl.json]   ohne Pfad: neueste aus Downloads
+  python3 tools/vertonung.py verkleinern                  Spielfassung (mono, 24 kHz, q2)
   python3 tools/vertonung.py waehlen Max --id <Stimmen-ID> [--anbieter fish]   von Hand
 
 Anbieter: elevenlabs (ELEVENLABS_API_KEY), fish (FISH_API_KEY), gemini (GEMINI_API_KEY),
@@ -662,10 +663,11 @@ class Fish(Anbieter):
         modell = self.modelle.get("fish", "s2.1-pro")
         audio = self.anfrage("https://api.fish.audio/v1/tts",
                              {"text": self.text_mit_anweisung(text, anweisung, fig),
-                              "reference_id": stimme, "format": "mp3", "language": "de"},
+                              "reference_id": stimme, "format": "wav", "sample_rate": 44100,
+                              "language": "de"},
                              {"Authorization": f"Bearer {self.schluessel}", "model": modell},
                              roh=True)
-        return audio, "mp3"
+        return audio, "wav"    # verlustfrei als Quelle für die Veröffentlichung (bleibt lokal)
 
 
 GEMINI_STIMMEN = {
@@ -894,6 +896,46 @@ def nach_ogg(quelle: Path, ziel: Path, filter_: str):
                        capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f"ffmpeg: {r.stderr.strip()[:400]}")
+
+
+# Fassung fürs Spiel und Repo: mono, 24 kHz, Vorbis q2 (etwa ein Drittel von q5 bei 44,1 kHz).
+# Die vollen Dateien (Rohdatei, bei Fish WAV, und q5-Ogg je Versuch) bleiben lokal in
+# arbeit/vertonung/zeilen/<ID>/ und sind die Quelle für die Veröffentlichung (nicht löschen).
+SPIEL_RATE, SPIEL_QUALITAET = 24000, 2
+
+
+def spiel_ogg(quelle: Path, ziel: Path):
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ziel.with_suffix(".tmp.ogg")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(quelle), "-ar", str(SPIEL_RATE),
+                        "-ac", "1", "-c:a", "libvorbis", "-q:a", str(SPIEL_QUALITAET), str(tmp)],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"ffmpeg: {r.stderr.strip()[:400]}")
+    tmp.replace(ziel)
+
+
+def abtastrate(datei: Path) -> int:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                        "stream=sample_rate", "-of", "csv=p=0", str(datei)], capture_output=True, text=True)
+    return int(r.stdout.strip() or 0)
+
+
+def befehl_verkleinern(args) -> int:
+    """Bringt schon übernommene Sprachdateien im Spiel auf die kleine Spielfassung (einmalig;
+    Dateien, die schon 24 kHz haben, bleiben unangetastet)."""
+    ffmpeg_pruefen()
+    ordner = GAME_AUDIO / "stimmen" / SPRACHE
+    vorher = nachher = n = 0
+    for datei in sorted(ordner.glob("*.ogg")):
+        if abtastrate(datei) == SPIEL_RATE:
+            continue
+        vorher += datei.stat().st_size
+        spiel_ogg(datei, datei)
+        nachher += datei.stat().st_size
+        n += 1
+    print(f"{n} Dateien verkleinert: {vorher / 1e6:.1f} MB → {nachher / 1e6:.1f} MB")
+    return 0
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1196,7 +1238,7 @@ def uebernehmen_zeile(id_: str, wahl: int, ziel_ordner: Path, vertont: dict):
     ordner = ARBEIT / "zeilen" / id_
     info = json.loads((ordner / "info.json").read_text(encoding="utf-8"))
     ziel_ordner.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ordner / f"{wahl}.ogg", ziel_ordner / f"{id_}.ogg")
+    spiel_ogg(ordner / f"{wahl}.ogg", ziel_ordner / f"{id_}.ogg")
     vertont[id_] = {"ID": id_, "Textprüfsumme": pruefsumme(info.get("Sprechtext") or info["Text"]),
                     "Anbieter": info["Anbieter"], "Stimme": info["Stimme"],
                     "Betonung": info["Betonung"], "Datum": date.today().isoformat()}
@@ -1417,6 +1459,7 @@ def main() -> int:
     u.add_parser("hoerseite")
     s = u.add_parser("uebernehmen")
     s.add_argument("datei", nargs="?")
+    u.add_parser("verkleinern", help="Sprachdateien im Spiel auf die kleine Fassung bringen")
     s = u.add_parser("waehlen")
     s.add_argument("figur")
     s.add_argument("--id", required=True)
@@ -1425,7 +1468,8 @@ def main() -> int:
     befehle = {None: befehl_pruefen, "pruefen": befehl_pruefen, "figuren": befehl_figuren,
                "vorschlagen": befehl_vorschlagen, "erzeugen": befehl_erzeugen,
                "geraeusche": befehl_geraeusche, "hoerseite": befehl_hoerseite,
-               "uebernehmen": befehl_uebernehmen, "waehlen": befehl_waehlen}
+               "uebernehmen": befehl_uebernehmen, "waehlen": befehl_waehlen,
+               "verkleinern": befehl_verkleinern}
     return befehle[args.befehl](args)
 
 
