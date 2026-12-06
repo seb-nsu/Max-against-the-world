@@ -22,6 +22,7 @@ modelle:                  # bei neuen Modellen hier umstellen
 # (zum Beispiel, wenn eine weibliche Variante einer Männerstimme nicht trägt)
 eigene_stimme:
   - Rebellin            # „Variante von Kalle, weiblich“: Tonhöhe allein macht keine Frauenstimme
+  - Philosoph           # eigener Stimmentwurf, von Sebastian gewählt (6.12.2026)
 
 # Zusätzliche Filter je Figur und Abschnitt (Effekte: funk, hall, schacht, blech, trichter, rauschen, dumpf)
 abschnitt_filter:
@@ -33,7 +34,81 @@ abschnitt_filter:
 # der Spalte „Filter“ von docs/audio/betonung/<Abschnitt>.csv (Effekte wie oben, dazu dumpf).
 
 stimmen:
+  Alwin:
+    fish: afe6ff3b61bb49f59fc3dbd508ce38d7
+  Archimedes:
+    fish: 4ef05714665c4b6ca737fd5327d12302
+  Brian:
+    fish: 9d7030b374aa4d889d9faa2a2e374720
+  Cicero:
+    fish: e79ae504665e4e9d8ce7cc8796a9d05a
+  Deckert:
+    fish: d5672b9c556246bd9b73207e0ceb7078
+  Dr. Werbepause:
+    fish: 46188a9b785146c9b320e44efe164977
+  Erzähler:
+    fish: 0242b0745d614d02a36b4b2410252a3e
+  Flimmer:
+    fish: 17dd3ccf947e43daa6b02c17a49da92a
+  Gerd Glück:
+    fish: 6a3506747bf044aa9d7352217dbcf16a
+  Gollo:
+    fish: e474dd74de9c458fb5e1035da5c75a65
+  Hermes:
+    fish: 185b5cec8be84c74881a0750947232a9
+  Herr Vier:
+    fish: 4af1ab82d0094901a06d596a51f3273e
+  Hofkater:
+    fish: 89c1e398f67648bfa4b438d09423b604
+  Humbert:
+    fish: c610a16226bf406f8462c8b0ee6b5f9b
+  Hyäne:
+    fish: e71894d10076458bbe98fd8908422c63
+  Kalle:
+    fish: 6793f1d31c654a1dbc4a2f0485708c3d
+  Kommissar:
+    fish: 5abe528a826145eba53b19b068a9e29b
+  Leonidas:
+    fish: 5a10510e86d847bf8d03012923928eea
+  M.U.T.T.I.:
+    fish: 760ac4e3e21f4b228c54098bfcfe0658
   Max:
     fish: f84a2e94c15b40c4bced9abadb5bc3de
+  Moderwort:
+    fish: 59422935b85145718eb68bcb596d3b08
+  Morphäus:
+    fish: d27df9bc46304d1a95cde900293cdb58
+  Mutter:
+    fish: c68c4bda33e24533bfb5476880d6e415
+  Nachrichtensprecher:
+    fish: c7241df30486430a995aee92635967b9
+  Nebet:
+    fish: 06308734c9d240ee91712dfc2a69db4b
+  Oma:
+    fish: 035dc69fbd224646ac6d97e97a6dadad
   Opa:
     fish: a703c3fb87c44e7a811c2f38c5d034b8
+  Orakel-Oma:
+    fish: dcd50208ed1f494fa7cbf8fbd3c9c9a8
+  Philosoph:
+    fish: a118181a96904bd3805d6ac078f99e4d
+  Pixel:
+    fish: 4edff2ef9243463ba6e16eb10d72c29a
+  Ramses:
+    fish: e6b738d87b754bc09b90e1e21f50ccd2
+  Schmidt:
+    fish: 712d5cf1ed24454799e16378f7dd9c00
+  Smaugi:
+    fish: 4fb4056a904144e9bf5f702dfeb91226
+  Sphinx:
+    fish: c22ff07a6e2a47518c9f8427ce261100
+  Tiro:
+    fish: 03317761888e4ea09e12b7773b9f9255
+  Toadi:
+    fish: 4bcd1f281d4f4c70b5828b3fb4b0b4ca
+  Waldemar:
+    fish: e9eda8e5b52741df98f9014f4a84705c
+  Zappmann:
+    fish: 0b061a7443204c6797087094bddcc6c1
+  Zeldina:
+    fish: 6620962eca7b467eba180fd575ebf3dd
