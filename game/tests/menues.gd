@@ -145,8 +145,8 @@ func _klang(klang) -> void:
 		klang.protokoll.slice(-2) == ["geraeusch/ui_klick", "jingle/welt_geschafft"],
 		"Protokoll der Klänge"
 	)
-	klang.zeile("MAX", "P0_WOHN_MAX_0010", "Ein Balken. Ein einziger Balken.")
-	pruefe(klang.fehlend.has("stimme/de/P0_WOHN_MAX_0010"), "fehlende Stimme gemerkt")
+	klang.zeile("MAX", "TEST_OHNE_MAX_0010", "Eine Zeile ohne Aufnahme.")
+	pruefe(klang.fehlend.has("stimme/de/TEST_OHNE_MAX_0010"), "fehlende Stimme gemerkt")
 	pruefe(klang.silben("Ein Balken") == 3, "Silben zählen")
 
 
