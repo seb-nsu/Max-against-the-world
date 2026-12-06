@@ -361,7 +361,7 @@ Opas Hologramm in Welt 3 ist Opas Stimme mit Funk-Filter und leichtem Rauschen i
 | `docs/04-audio.md` | Voice-Design-Prompts, Nebenstimmen als „Variante von …“, Geräusch-Prompts | von Hand (Besitzer) |
 | `docs/audio/stimmen.yaml` | gewählte Stimme je Figur und Anbieter, Anbieter je Figur, Modelle, eigene Stimmen für Nebenfiguren, Filter je Abschnitt | Block `stimmen` das Werkzeug, Rest von Hand |
 | `docs/audio/betonung/<Abschnitt>.csv` | Sprechanweisung und Zahl der Versuche je Zeilen-ID (Format in der `README.md` daneben) | Claude je Abschnitt nach dessen Review, Sebastian liest gegen |
-| `docs/audio/vertont.csv` | je fertiger Aufnahme Prüfsumme des Textes, Anbieter, Stimme, Anweisung | das Werkzeug |
+| `docs/audio/vertont.csv` (entsteht mit der ersten Aufnahme, noch nicht vorhanden) | je fertiger Aufnahme Prüfsumme des Textes, Anbieter, Stimme, Anweisung | das Werkzeug |
 | `arbeit/vertonung/` | Entwürfe, Versuche, Hörseite, Kostenprotokoll (nicht im Repo) | das Werkzeug |
 
 **Ablauf:**

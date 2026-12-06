@@ -1,6 +1,6 @@
 # Aufbau der Dokumente: wer besitzt welche Information
 
-Angelegt am 9. November 2026, zuletzt geprüft am 5. Dezember 2026. Seit 9. November ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
+Angelegt am 9. November 2026, zuletzt geprüft am 6. Dezember 2026. Seit 9. November ist dieses Repo die Hauptfassung. Das Online-Dokument ist eingefroren und dient nur noch zum Lesen; Änderungen passieren hier und laufen durch die Prüfung (`tools/alles_pruefen.py`, darin `tools/pruefen.py`).
 
 Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, aber nur so, wie der Besitzer sie festlegt; bei einem Widerspruch gilt der Besitzer, und der Fehler wird in der anderen Datei korrigiert.
 
@@ -18,7 +18,7 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Spieldaten für Godot (`game/daten/`, `game/lokalisierung/texte.csv`) | werden erzeugt (`tools/spieldaten.py`, `tools/skript_export.py`), nie von Hand bearbeitet | – |
 | Aussehen, Prompts, Zustandsbilder, Animationen | `grafik/*.md` | – |
 | Musik, Geräusche, Stimmen (Prompts, Varianten) | `04-audio.md` | – |
-| Gewählte Stimmen, Sprechanweisungen je Zeile, Stand der Aufnahmen | `audio/stimmen.yaml`, `audio/betonung/*.csv`, `audio/vertont.csv` | `tools/vertonung.py` liest und schreibt sie |
+| Gewählte Stimmen, Sprechanweisungen je Zeile, Stand der Aufnahmen | `audio/stimmen.yaml`, `audio/betonung/*.csv`, `audio/vertont.csv` (entsteht mit der ersten Aufnahme) | `tools/vertonung.py` liest und schreibt sie |
 | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata | `05-spielsysteme.md` | – |
 | Technik, Werkzeuge, Kosten, Meilensteine, Recht | `03-produktion.md` | – |
 | Steam-Seite: KI-Offenlegung, Markt und Preis, Tags, Barrierefreiheits-Felder, Errungenschaften in Steamworks, Termine der Steam-Feste | `steam-seite.md` | Bedingungen der Errungenschaften in `05-spielsysteme.md` |
