@@ -926,6 +926,9 @@ def abtastrate(datei: Path) -> int:
 
 
 def nach_flac(quelle: Path, ziel: Path, filter_: str):
+    # areverse (Stille am Ende schneiden) gibt alles als einen Block aus; FLAC verträgt höchstens
+    # 65535 Samples je Block, daher wieder in kleine Blöcke teilen.
+    filter_ = ",".join(f for f in (filter_, "asetnsamples=n=4096:p=0") if f)
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(quelle), "-af", filter_,
                         "-ar", "44100", "-ac", "1", "-c:a", "flac", str(ziel)], capture_output=True, text=True)
     if r.returncode:

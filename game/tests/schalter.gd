@@ -11,6 +11,8 @@ const EFFEKTE := "res://skripte/effekte.gd"
 const EINSATZ := "res://skripte/klang_einsatz.gd"
 const PLATZHALTER := "res://skripte/platzhalter_klang.gd"
 const ZEILE := "P0_WOHN_MAX_0010"
+## Eine Zeile, zu der es nie eine Aufnahme gibt.
+const OHNE_AUFNAHME := "TEST_OHNE_MAX_0010"
 const LIED := "W1_WALD_WAL_0490"
 
 var fehler: Array[String] = []
@@ -80,7 +82,10 @@ func _durchlauf(einst) -> void:
 		"Standard: Untertitel an, Text erscheint"
 	)
 	einst.setze("untertitel", false)
-	_pruefe(S.blase_zeigen(ZEILE, ZEILE), "Untertitel aus, Zeile ohne Aufnahme: Text bleibt")
+	_pruefe(
+		S.blase_zeigen(OHNE_AUFNAHME, OHNE_AUFNAHME),
+		"Untertitel aus, Zeile ohne Aufnahme: Text bleibt"
+	)
 	K.probe_stimmen[ZEILE] = probe
 	K.probe_stimmen[LIED] = probe
 	_pruefe(
