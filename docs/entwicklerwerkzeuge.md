@@ -82,6 +82,7 @@ ACE-Step 1.5 ist global in der Spiele-Basis eingerichtet (Anleitung `E:\Claude\S
 python E:\Claude\Spiele-Basis\werkzeuge\skripte\ace_step.py --tags "[Instrumental] <Prompt aus 04-audio.md>" --bpm 100 --tonart "C major" --sekunden 90 --aus E:\Claude\Spiele-Basis\assets\max\generiert\ace-step\<id>_v1.ogg
 ```
 
+- Auf dem Spiele-PC ist `python` nicht im PATH (öffnet nur den Store-Hinweis): dort `py` nehmen (Python 3.12), auch für die Befehle aus `ton.md` (6.12.).
 - Erst zu den Rohdaten erzeugen (`assets\max\generiert\ace-step\`), nicht direkt nach `game/`: Neben jede Datei kommt eine `.json`, und meist braucht es mehrere Versuche. Die gewählte Fassung als `game/audio/musik/<id>.ogg` kopieren (`tools/audio_liste.py --pruefen` meldet sonst falsche Namen).
 - Gesungene Stücke: `--text-datei <lied>.txt --sprache de`.
 - Die `.json` (Prompt, Seed, Modell, Datum) bleibt bei den Rohdaten; den gewählten Lauf mit `python3 tools/ki_protokoll.py eintragen --werkzeug "ACE-Step 1.5 turbo (ComfyUI)" --prompt "…" --kosten 0 --datei …` ins KI-Protokoll schreiben.
