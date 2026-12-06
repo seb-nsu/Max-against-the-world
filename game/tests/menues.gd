@@ -140,9 +140,9 @@ func _klang(klang) -> void:
 	klang.musik("gibt_es_nicht")
 	pruefe(klang.fehlend.has("musik/gibt_es_nicht"), "fehlende Musik gemerkt")
 	klang.geraeusch("ui_klick")
-	klang.jingle("geloest")
+	klang.jingle("aufgehoben")
 	pruefe(
-		klang.protokoll.slice(-2) == ["geraeusch/ui_klick", "jingle/geloest"],
+		klang.protokoll.slice(-2) == ["geraeusch/ui_klick", "jingle/aufgehoben"],
 		"Protokoll der Klänge"
 	)
 	klang.zeile("MAX", "P0_WOHN_MAX_0010", "Ein Balken. Ein einziger Balken.")

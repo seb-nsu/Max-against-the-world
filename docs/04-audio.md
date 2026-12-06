@@ -33,7 +33,7 @@ Das Audio-Gerüst steht (`game/skripte/klang.gd`, Autoload „Klang“): Jede St
 | Art | Ordner (unter `game/`) | ID | Woher |
 | --- | --- | --- | --- |
 | Musik | `audio/musik/<id>.ogg` | `titel`, `zappomat`, `werbeblock` und die Raum-Stücke | Raum-Stücke aus der Welt-Tabelle (`musik: <ID>`, `stille` = kein Stück); Stücke, die mitten in einer Szene einsetzen, stehen in `game/skripte/klang_einsatz.gd` (Tabelle `MUSIK`: Skriptzeile → Stück). Wechselt mit einer Sekunde Überblendung, dasselbe Stück läuft weiter |
-| Jingles | `audio/jingles/<id>.ogg` | `aufgehoben`, `geloest`, `welt_geschafft`, `falsch`, `lachkonserve`, `gluecksrad` | Gegenstand bekommen, Rätselschritt gelöst, Welt geschafft, Ersatzzeile |
+| Jingles | `audio/jingles/<id>.ogg` | `aufgehoben`, `welt_geschafft`, `lachkonserve`, `gluecksrad` | Gegenstand bekommen, Welt geschafft (kein Jingle für gelöste Rätsel und falsche Versuche, Sebastian 06.12.) |
 | Geräusche | `audio/geraeusche/<id>.ogg` | `ui_klick`, `inventar`, `seite`, `kombinieren`, `fehler`, `wechsel`, `hinweis`, `speichern`, `nahansicht`, `notiz`, `zappomat_sog`, `werbeblock_start`, `umschalten` (Fernbedienung), `gong` (Welt 4, Rauschen um acht) | Bedienung und Spielsysteme; dazu alle Kennungen der Tabellen unter „Geräusche“ (Welten, Atmosphäre, Schritte, Laute). Der Code ruft jede davon auf, `tools/audio_liste.py --pruefen` gleicht das ab |
 | Stimmen | `audio/stimmen/<sprache>/<ZEILEN_ID>.ogg` | Zeilen-ID der Sprechblase, Kaskaden mit `_2`, `_3` | `export/audio-zeilen.csv` aus `tools/skript_export.py`; NAR bleibt stumm |
 
@@ -115,7 +115,7 @@ Welcher Raum welches Stück spielt, steht beim Raum in der Welt-Tabelle (`musik:
 
 **Tempo im Rhythmus-Minispiel:** Erzeugte Musik hält ein Tempo nicht taktgenau. Bei `w4_mitternacht` deshalb das Tempo nach dem Erzeugen messen (Audacity, „Beat Finder“ oder von Hand) und die Taktmarken für das Minispiel von Hand setzen. Die 118 BPM im Prompt sind nur der Zielwert.
 
-**Jingles (je 2–5 Sekunden, kein Loop):** Gegenstand aufgehoben, Rätsel gelöst, Welt geschafft, falscher Versuch (komische Posaune), Lachkonserve, Glücksrad-Gewinn. Prompt-Schema: `short [Stimmung] sting, [Instrument], [Dauer] seconds, not a loop`.
+**Jingles (je 2–5 Sekunden, kein Loop):** Gegenstand aufgehoben, Welt geschafft, Lachkonserve, Glücksrad-Gewinn. Rätsel gelöst und falscher Versuch bekommen keinen Jingle (Sebastian 06.12.). Prompt-Schema: `short [Stimmung] sting, [Instrument], [Dauer] seconds, not a loop`.
 
 **Gesungene Stücke mit Rätselfunktion:** Diese drei brauchen Gesang und weichen deshalb vom Musik-Baustein ab. Die Spalte Rätsel nennt Abschnitt und Rätsel-IDs aus der Welt-Tabelle (`tools/pruefen.py` prüft sie). Am besten mit ElevenLabs Music oder ACE-Step (beide können Gesang), Text von mir, auf Deutsch. Jedes Lied im Spiel bekommt Untertitel, nicht nur diese drei: Liedzeilen erscheinen kursiv mit einem Notenzeichen davor und laufen synchron zum Gesang. Sie stehen mit gewöhnlichen Zeilen-IDs im Skript (zum Beispiel W1\_BERG\_GO1\_0620) und werden mit übersetzt; welche Zeilen gesungen sind, sagt die Liste `LIED` in `game/skripte/klang_einsatz.gd` (acht Zeilen: das Arbeitslied der Goblins, Waldemars Nummer im Zauberwald und im Abspann). Gesungene Zeilen zeigen ihren Text immer, auch wenn der Spieler Untertitel ausgeschaltet hat, damit kein Rätsel daran hängt, ob die KI-Stimme eine Silbe verschluckt. Der Werbejingle hat im Skript keine gesungene Zeile; bekommt er eine, gehört sie in dieselbe Liste.
 

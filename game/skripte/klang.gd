@@ -77,7 +77,7 @@ const MISCHRATE := 22050.0
 var aktuelle_musik := ""
 ## Angefragte IDs ohne Datei: "musik/w1_dorf" → true
 var fehlend := {}
-## Zuletzt angefragte Klänge (für Tests): ["musik/titel", "jingle/geloest", …]
+## Zuletzt angefragte Klänge (für Tests): ["musik/titel", "jingle/aufgehoben", …]
 var protokoll: Array[String] = []
 
 ## Stimmen ohne Datei, nur für Tests: Schlüssel der Sprechblase → AudioStream
