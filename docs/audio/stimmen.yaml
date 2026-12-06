@@ -23,10 +23,14 @@ modelle:                  # bei neuen Modellen hier umstellen
 eigene_stimme:
   - Rebellin            # „Variante von Kalle, weiblich“: Tonhöhe allein macht keine Frauenstimme
 
-# Zusätzliche Filter je Figur und Abschnitt (Effekte: funk, hall, schacht, blech, trichter)
+# Zusätzliche Filter je Figur und Abschnitt (Effekte: funk, hall, schacht, blech, trichter, rauschen, dumpf)
 abschnitt_filter:
   Opa:
     W3: [funk]            # Opa spricht in Welt 3 nur als Hologramm
+  Sphinx:
+    W2: [hall]            # Hall kommt aus dem Filter, nicht aus dem Prompt (Sprachprüfung 6.12.)
+# Filter nur für einzelne Zeilen (Oma durch die Decke, Opa über die Lichterkette) stehen in
+# der Spalte „Filter“ von docs/audio/betonung/<Abschnitt>.csv (Effekte wie oben, dazu dumpf).
 
 stimmen:
   Max:

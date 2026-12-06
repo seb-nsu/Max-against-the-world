@@ -373,7 +373,7 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0185 | Max | Die Flamingos tauchen ihre Schnäbel ins Wasser, alle gleichzeitig. Das sieht sehr einstudiert aus. | Ansehen: Wasserloch, zweites Mal |
 | W4\_SAV\_MAX\_0190 | Max | Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo. | Benutzen: Wasserloch |
 | W4\_SAV\_ERZ\_0200 | Erzähler | Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste. // Die Flamingos haben alles gesehen. Sie sehen immer alles. | nach 0190; Hinweis R4b, ins Notizbuch |
-| W4\_SAV\_MAX\_0210 | Max | Er kommentiert, wie ich trinke. Als Nächstes bewertet er bestimmt meinen Gang, und das wird nicht gut ausgehen. | nach 0200 |
+| W4\_SAV\_MAX\_0210 | Max | Er kommentiert, wie ich trinke. Als Nächstes bewertet er bestimmt schon wieder meinen Gang, und das wird nicht gut ausgehen. | nach 0200 |
 | W4\_SAV\_MAX\_0220 | Max | Ich leg mich kurz in die Sonne. Rein dienstlich. Der Kommissar steht ja auch nur rum. | Benutzen: Sonnenplatz am Felsen |
 | W4\_SAV\_ERZ\_0230 | Erzähler | Das Männchen ruht. Wie das Nashorn am anderen Ende der Savanne. // Dieses schlief gestern den ganzen Abend, wie es in meinem Drehbuch steht. Seite 14. | nach 0220; Hinweis R4c |
 | W4\_SAV\_MAX\_0240 | Max | Er hat ein Drehbuch. Der Erzähler einer Naturdoku hat ein Drehbuch! Hier ist nichts echt, nicht mal die Natur. | nach 0230 |
@@ -988,7 +988,7 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | W4\_EMPF\_MAX\_0330 | Max | Eine Servicetür, und dahinter geht es runter. Oben Gold, unten Beton. Den Beton zeigt er keinem. | Ansehen: Servicetür zum Keller |
 | W4\_EMPF\_MAX\_0335 | Max | An der Tür steht: „Nur für Personal.“ Darunter, gekratzt: „Und für Vergessene.“ | Ansehen: Servicetür zum Keller, zweites Mal |
 | W4\_EMPF\_MAX\_0400 | Max | Eine ON-AIR-Lampe, die nie ausgeht. Hier wird rund um die Uhr gesendet, um drei Uhr nachts eben Wiederholungen. | Ansehen: ON-AIR-Lampe |
-| W4\_EMPF\_MAX\_0405 | Max | Früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann. | Ansehen: ON-AIR-Lampe, zweites Mal |
+| W4\_EMPF\_MAX\_0405 | Max | Pixel sagt, früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann. | Ansehen: ON-AIR-Lampe, zweites Mal |
 | W4\_EMPF\_PIX\_0340 | Pixel | Halt. Wer seine Vergangenheit in den Keller schreibt, den besucht man nicht mit leeren Pfoten. // Erst ins Archiv. Dann reden wir über Aufzüge. | Benutzen: Zahlenfeld oder Aufzug ohne Archivband; nach R7 |
 | W4\_EMPF\_PIX\_0350 | Pixel | Halt. Wir wissen nicht einmal, wer dieser Mann früher war. // Frag deinen Opa. Er hat im Spukhaus eine Lichterkette und, wenn ich das anmerken darf, eindeutig zu viel Zeit. | Benutzen: Zahlenfeld oder Aufzug; vor R7; Kaskade |
 
@@ -1011,7 +1011,7 @@ Kellerarchiv.
 | W4\_ARCH\_MAX\_0080 | Max | Zappis Puppenstube. Davon haben Opas Lampen erzählt: seine erste Sendung, die keiner gesehen hat. Die nehm ich mit. | Nehmen: Archivband; nach R7 |
 | W4\_ARCH\_MAX\_0090 | Max | Ein Band mit verblasstem Etikett, irgendwas mit P. Ich kenn keinen, der so heißt, also lass ich es, wo es ist. | Ansehen: Band in der Presse; vor R7 |
 | W4\_ARCH\_MAX\_0095 | Max | Das P auf dem Etikett ist verschnörkelt. Wer schreibt ein P mit so viel Mühe? Jemand, dem es wichtig war. | Ansehen: Band in der Presse, zweites Mal; vor R7 |
-| W4\_ARCH\_PIX\_0100 | Pixel | Seine ganze Vergangenheit auf einer Kassette, und ich halte sie in der Pfote. Das ist ein Trumpf. // Oder einen Bandsalat. Bei Kassetten weiß man das immer erst hinterher. | Archivband im Inventar |
+| W4\_ARCH\_PIX\_0100 | Pixel | Seine ganze Vergangenheit auf einer Kassette, und ich halte sie in der Pfote. Das ist ein Trumpf. // Oder es ist ein Bandsalat. Bei Kassetten weiß man das immer erst hinterher. | Archivband im Inventar |
 | W4\_ARCH\_MAX\_0110 | Max | Pause. Die Wände stehen, und das Auge blinzelt nicht mehr. Das ist ein Standbild aus einem Film, den ich nie zu Ende geguckt hab. | Pause im Archiv |
 | W4\_ARCH\_MAX\_0120 | Max | Rückspulen. Die Wände fahren auseinander, die Bänder richten sich auf. // Kurz sieht es aus, als bekäme alles eine zweite Staffel. Dann nicht mehr. | Rückspulen im Archiv |
 | W4\_ARCH\_MAX\_0130 | Max | Das Drehbuch des Erzählers in die Presse? Nein. Er kann es zwar auswendig, aber so grausam bin ich nicht. | Drehbuch auf Müllpresse |
@@ -1256,7 +1256,7 @@ Drei Stufen je Rätselschritt, Pixel steht wie in den anderen Welten neben Max (
 | W4\_HINT\_PIX\_0060 | Pixel | Gerhard, das Krokodil, Vier. In der Reihenfolge. Falsch antworten kostet nichts außer Würde. | W4\_R02, Stufe 3 |
 | W4\_HINT\_PIX\_0070 | Pixel | Die Dose geht nur auf, wenn Besuch kommt. Besuch mit Mantel. Kennst du jemanden mit Mantel? | W4\_R03, Stufe 1 |
 | W4\_HINT\_PIX\_0080 | Pixel | Wer mit dir redet, wenn du umschaltest, kommt mit. Jedenfalls, wer Spuren folgt. Flimmer hat das gesagt. Du hast genickt. | W4\_R03, Stufe 2 |
-| W4\_HINT\_PIX\_0090 | Pixel | Rede in der Savanne mit dem Kommissar und schalte gleich danach in die Küche. Aber erst, wenn du weißt, wen die Dose erwartet. | W4\_R03, Stufe 3 |
+| W4\_HINT\_PIX\_0090 | Pixel | Benutz erst die Keksdose in der Küche. Der Vater sagt dir, was für Besuch er erwartet. // Dann rede in der Savanne mit dem Kommissar und schalte gleich danach zurück in die Küche. | W4\_R03, Stufe 3 |
 | W4\_HINT\_PIX\_0100 | Pixel | Vier Alibis. Eins davon ist Fernsehen. Fernsehen kann man nachschlagen. Du hast eine Zeitschrift dafür. | W4\_R04\_A, Stufe 1 |
 | W4\_HINT\_PIX\_0110 | Pixel | Die Hyäne sagt Lasagne. Sieh in der Programmzeitschrift nach, was um 20:15 wirklich auf dem Tisch stand. Dann frag die Familie. | W4\_R04\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0120 | Pixel | Es war Fondue, Folge 112. Klick die Folge an, lass dir das von der Mutter bestätigen, und halte der Hyäne die Zeitschrift unter die Nase. // Wenn alle anderen Alibis stehen. | W4\_R04\_A, Stufe 3 |

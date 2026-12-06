@@ -1123,7 +1123,7 @@ P0_TREP_MAX_0015,"Der Hut riecht nach Lötzinn und Pfefferminz, genau wie Opa, w
 P0_TREP_MAX_0020,"Draußen ist bestes Wetter. Drinnen ist es, wenn man sich die Tapete ansieht, ungefähr 1987.","The weather's glorious outside. Inside, judging by the wallpaper, it's roughly 1987."
 P0_TREP_MAX_0025,"Auf der Fensterbank stand mal ein Kaktus. Opa hat ihn jeden Tag gegossen. Ich glaube, daran ist er gestorben.",There used to be a cactus on the windowsill. Grandpa watered it every day. I think that's what killed it.
 P0_TREP_MAX_0030,"Jede Stufe knarrt in einer anderen Tonart. Opa nennt das seine Alarmanlage, und sie funktioniert.","Every step creaks in a different key. Grandpa calls it his alarm system, and it works."
-P0_TREP_MAX_0035,"Die siebte Stufe knarrt in Moll. Über die steig ich immer drüber, ohne WLAN bin ich schon traurig genug.",The seventh step creaks in a minor key. I always step over it. Without Wi-Fi I'm sad enough already.
+P0_TREP_MAX_0035,Die siebte Stufe knarrt in Moll. Über die steig ich immer drüber. Ohne WLAN bin ich schon traurig genug.,The seventh step creaks in a minor key. I always step over it. Without Wi-Fi I'm sad enough already.
 P0_TREP_MAX_0040,"Am Ende passt er mir noch, und dann muss ich auch Opas Hobbys übernehmen. Der Hut bleibt am Haken.","It might end up fitting me, and then I'd have to take over Grandpa's hobbies too. The hat stays on the hook."
 P0_TREP_MAX_0045,"Ich hab ihn kurz aufgesetzt. Er rutscht mir bis über die Augen. Opa hat einen großen Kopf. Oma sagt das auch, meint aber was anderes.","I put it on for a second. It slides right down over my eyes. Grandpa has a big head. Grandma says so too, but she means something else."
 P0_TREP_MAX_0050,"Das Fenster geht nicht auf, seit ich denken kann. Opa sagt, sonst kommt die Gegenwart rein.",That window hasn't opened for as long as I can remember. Grandpa says otherwise the present gets in.
@@ -1193,7 +1193,7 @@ P0_DACH_OPA_1360,"Alles, was du anfasst, ohne es dir vorher anzusehen. Ansehen k
 P0_DACH_MAX_1362,"Opa, was hat es mit dem roten Kreis auf sich?","Grandpa, what's the deal with the red circle?"
 P0_DACH_OPA_1364,"Der Kreis? Ach, der. Das ist … ein Kreis. Kreise sind wichtig. Sie sind rund. Ja. Genau.","The circle? Oh, that. That's … a circle. Circles are important. They're round. Yes. Exactly."
 P0_DACH_PIX_1366,"Er lügt, und ich rieche es. Lügen riechen bei Menschen immer ein wenig nach Angst.","He is lying, and I can smell it. With humans, lies always smell a little of fear."
-P0_DACH_PIX_1366_2,"Bei deinem Großvater riecht sie außerdem nach Kalender. Ich wusste nicht, dass Kalender riechen.",With your grandfather it also smells of calendar. I did not know calendars had a smell.
+P0_DACH_PIX_1366_2,"Die Lüge deines Großvaters riecht außerdem nach Kalender. Ich wusste nicht, dass Kalender riechen.",Your grandfather's lie also smells of calendar. I did not know calendars had a smell.
 P0_DACH_MAX_1370,Ich muss noch was anderes machen.,I've got something else to do.
 P0_DACH_OPA_1380,Dann mach. Der Fernseher läuft nicht weg. Hoffe ich jedenfalls.,"Off you go, then. The TV isn't going anywhere. I hope."
 P0_DACH_MAX_1390,Kommst du mit?,Are you coming along?
@@ -1220,7 +1220,8 @@ P0_DACH_MAX_0224,"Mit Ziehen wird das nichts. Pixel steht nur für eine Sache au
 P0_DACH_OPA_0230,Den kriegst du so nicht weg. Der Kater schläft wie ein Stein. Wie ein sehr beleidigter Stein.,You won't shift him like that. That cat sleeps like a rock. Like a very offended rock.
 P0_DACH_MAX_0240,"Opas Werkzeugkiste: Schraubenzieher, Draht und eine Rolle Pfefferminz. Opa hat ein ganz eigenes System.","Grandpa's toolbox: screwdrivers, wire and a roll of peppermints. Grandpa has a system all of his own."
 P0_DACH_MAX_0245,"Unter dem Draht liegt ein Zettel: „Werkzeug für Notfälle. Und für Pixel.“ Ich glaube, das meint dasselbe.","Under the wire there's a note: ""Tools for emergencies. And for Pixel."" I think that means the same thing."
-P0_DACH_MAX_0260,"Auf der Werkbank liegt ein Dosenöffner zum Kurbeln, zwischen einer halben Zahnbürste und einem halben Regenschirm. Der ist wenigstens ganz.","There's a crank tin opener lying on the workbench, between half a toothbrush and half an umbrella. At least this one is whole."
+P0_DACH_MAX_0260,"Auf der Werkbank liegt ein Dosenöffner zum Kurbeln, zwischen einer halben Zahnbürste und einem halben Regenschirm.","There's a crank tin opener lying on the workbench, between half a toothbrush and half an umbrella."
+P0_DACH_MAX_0260_2,Der Dosenöffner ist wenigstens ganz.,At least the tin opener is whole.
 P0_DACH_MAX_0270,"Die Dose ist zu, und ich hab ehrlich keine Lust, sie mit den Zähnen aufzumachen.","The tin is closed, and I honestly don't fancy opening it with my teeth."
 P0_DACH_MAX_0280,Und … Zisch.,And … pssht.
 P0_DACH_MAX_0282,"Puh, das riecht man bestimmt durchs ganze Haus. Wenn Pixel davon nicht wach wird, muss ich ihm die Dose wohl unter die Nase halten.","Phew, the whole house can smell that. If it doesn't wake Pixel, I'll have to hold the tin right under his nose."
@@ -1241,7 +1242,7 @@ P0_DACH_MAX_0362,Du hast eben noch auf einem Stromkabel geschlafen.,A minute ago
 P0_DACH_PIX_0364,"Auf einem warmen Stromkabel, das ist ein Unterschied. Ich esse von Porzellan oder gar nicht.","On a warm power cable, which is a different matter. I eat from china or not at all."
 P0_DACH_PIX_0364_2,"Weck mich wieder, wenn angerichtet ist.",Wake me again when dinner is served.
 P0_DACH_OPA_0366,"Porzellan? Das gute Geschirr hab ich vor Jahren zu Isolatoren umgebaut. Bis auf ein einziges Stück, und das rück ich nicht raus.","China? I turned the good dishes into insulators years ago. All except one single piece, and that one I'm not handing over."
-P0_DACH_MAX_0367,"Bitte sehr: Thunfisch an kaltem Tee, serviert in Opas Teetasse.","Here you go: tuna on cold tea, served in Grandpa's teacup."
+P0_DACH_MAX_0367,"Bitte sehr: Thunfisch an kaltem Tee, serviert in Opas Teetasse.","Here you go: tuna in a cold tea broth, served in Grandpa's teacup."
 P0_DACH_PIX_0368,"Fisch an Schwarztee, in Porzellan mit Goldrand. So serviert man einem Kater.","Fish on black tea, in china with a gold rim. That is how one serves a cat."
 P0_DACH_PIX_0368_2,"Gib her, bevor ich es mir anders überlege.",Hand it over before I change my mind.
 P0_DACH_OPA_0369,"Meine Teetasse! Die mit dem Goldrand, aus der trinke ich seit dreißig Jahren meinen Nachmittagstee!","My teacup! The one with the gold rim, I've been drinking my afternoon tea from it for thirty years!"
@@ -1471,7 +1472,7 @@ SYS_ERS_PIX_0220,In meiner Jugend hat man so etwas einfach vom Tisch gestoßen.,
 SYS_ERS_PIX_0220_2,"Das war keine Lösung, aber es hat ungemein entspannt.","It was no solution, but it was tremendously relaxing."
 SYS_ERS_PIX_0230,Meine Vorfahren wurden am Nil als Götter verehrt.,My ancestors were worshipped as gods on the Nile.
 SYS_ERS_PIX_0230_2,"Ich glaube kaum, dass sie dafür so etwas getan haben.",I hardly think they did things like this to earn it.
-SYS_ERS_PIX_0240,"Ich bin ein Kater, kein Schraubenzieher. Diese Verwechslung passiert in diesem Haus erstaunlich oft.","I am a cat, not a screwdriver. This mix-up happens surprisingly often in this house."
+SYS_ERS_PIX_0240,"Ich bin ein Kater, kein Schraubenzieher. Diese Verwechslung passiert dir in meiner Gegenwart erstaunlich oft.","I am a cat, not a screwdriver. You make that mix-up surprisingly often in my presence."
 SYS_ERS_PIX_0250,Das ist eine Frage für Menschen. Ich bin nur wegen des Fisches dabei.,That is a question for humans. I am only here for the fish.
 SYS_ERS_PIX_0260,"Miau. Das war übrigens ein Nein. Ein höfliches, aber ein sehr bestimmtes.","Meow. That was a no, by the way. A polite one, but a very firm one."
 SYS_ERS_PIX_0270,"Dafür müsste ich aufstehen, mich strecken und meine Haltung aufgeben.","For that I would have to get up, stretch and abandon my posture."
@@ -1509,7 +1510,7 @@ SYS_WDH_MAX_0170,"Wenn es wenigstens blinken würde. Dann wüsste ich, dass es m
 SYS_WDH_MAX_0180,Ich klick noch mal drauf. Das Universum klickt nicht zurück.,I click on it again. The universe doesn't click back.
 SYS_WDH_MAX_0190,Manche Dinge muss man dreimal ansehen. Das hier gehört nicht dazu.,Some things you have to look at three times. This isn't one of them.
 SYS_WDH_MAX_0200,Okay. Ich hab's. Ich hab's wirklich.,Okay. I've got it. I've really got it.
-SYS_WDH_PIX_0010,"Du hast es dir jetzt dreimal angesehen. Ich zähle mit,","You have now looked at it three times. I am counting,"
+SYS_WDH_PIX_0010,"Du hast es dir schon wieder angesehen. Ich zähle mit,","You have looked at it yet again. I am counting,"
 SYS_WDH_PIX_0010_2,"weil ich sonst, wie du vielleicht bemerkt hast, nichts zu tun habe.","because otherwise, as you may have noticed, I have nothing to do."
 SYS_WDH_PIX_0020,"Es ist immer noch langweilig. Ich habe dafür eigens ein Auge aufgemacht, und es hat sich nicht gelohnt.","It is still boring. I opened an eye specially for it, and it was not worth it."
 SYS_WDH_PIX_0030,"Wenn du es noch einmal ansiehst, schlafe ich ein.","If you look at it once more, I shall fall asleep."
@@ -1521,14 +1522,14 @@ SYS_WDH_PIX_0070,"Starr nicht so. Starren ist meine Disziplin,","Do not stare li
 SYS_WDH_PIX_0070_2,"und ich mache das seit Jahren auf einem Niveau, das du nicht erreichen wirst.",and I have been doing it for years at a level you will never reach.
 SYS_WDH_PIX_0080,"Nichts Neues. Wenn sich etwas ändert, sage ich Bescheid.","Nothing new. If anything changes, I shall let you know."
 SYS_WDH_PIX_0080_2,"Das ist gelogen, ich sage nie Bescheid. Aber es klingt nett.","That is a lie, I never let anyone know. But it sounds nice."
-SYS_WDH_PIX_0090,"Das ist das dritte Mal. Beim vierten Mal lege ich mich drauf, und dann gehört es mir.","That is the third time. On the fourth I shall lie down on it, and then it belongs to me."
+SYS_WDH_PIX_0090,"Schon wieder. Beim nächsten Mal lege ich mich drauf, und dann gehört es mir.","Again. Next time I shall lie down on it, and then it belongs to me."
 SYS_WDH_PIX_0100,Hinsehen wird überschätzt. Riechen ist die Zukunft.,Looking is overrated. Smelling is the future.
 SYS_PLA_MAX_0010,"Über alles Lustige haben wir geredet. Jetzt bleibt nur noch das Wichtige übrig. Langweilig, aber wichtig.","We've talked about all the fun stuff. Now only the important stuff is left. Boring, but important."
 SYS_PLA_MAX_0020,Mir gehen die Themen aus. Das passiert mir sonst nur beim Elternabend.,I'm running out of topics. That usually only happens at parents' evening.
 SYS_PLA_MAX_0030,Smalltalk aufgebraucht. Für einen Teenager war das ziemlich viel.,"Small talk used up. For a teenager, that was quite a lot."
 SYS_PLA_MAX_0040,Ich hab alle lustigen Fragen gestellt. Die ernsten heb ich mir für den Notfall auf.,I've asked all the fun questions. I'm saving the serious ones for emergencies.
 SYS_PLA_MAX_0050,Mehr Witz hab ich gerade nicht im Inventar.,I don't have any more jokes in my inventory right now.
-SYS_PLA_MAX_0060,"Okay, ich hab ihn komplett durchgefragt. Das war ein Quiz, bei dem es nichts zu gewinnen gab.","Okay, I've asked him absolutely everything. That was a quiz with nothing to win."
+SYS_PLA_MAX_0060,"Okay, ich hab wirklich alles gefragt, was man fragen kann. Das war ein Quiz, bei dem es nichts zu gewinnen gab.","Okay, I've asked absolutely everything there is to ask. That was a quiz with nothing to win."
 W1_ANK_MAX_0010,Au.,Ow.
 W1_ANK_PIX_0020,"Ich bin, wie es sich für einen Kater gehört, auf allen vier Pfoten gelandet. Du bist auf dem Gesicht gelandet.","I landed on all four paws, as befits a cat. You landed on your face."
 W1_ANK_PIX_0020_2,"Jeder, wie er kann, junger Mann. Ich urteile nicht, ich stelle nur fest.","Everyone does what they can, young man. I am not judging, I am merely observing."
@@ -1570,7 +1571,7 @@ W1_DORF_PIX_0120_2,"Der Brunnen hat nicht geantwortet, was ich als Unhöflichkei
 W1_DORF_PIX_0125,"Ich habe noch einmal hineingesehen, nur zur Sicherheit. Immer noch keine Fische.","I looked in once more, just to be sure. Still no fish."
 W1_DORF_PIX_0125_2,Ich werde eine Beschwerde schreiben. An den Brunnen persönlich.,I shall write a complaint. Addressed to the well personally.
 W1_DORF_MAX_0130,"Esel, Hund, Katze und Hahn, übereinandergestapelt. Das ist eine Boyband, die sich nie auf einen Sänger einigen konnte.","Donkey, dog, cat and rooster, stacked on top of each other. That's a boy band that never agreed on a lead singer."
-W1_DORF_MAX_0135,"Wenn die vier jetzt anfangen zu singen, renn ich weg. Ich hab gehört, die Räuber haben das damals genauso gemacht.","If those four start singing, I'm running. I hear the robbers did exactly the same back then."
+W1_DORF_MAX_0135,"Wenn die vier jetzt anfangen zu singen, renn ich weg. Die Räuber sind damals auch weggerannt, und die waren bewaffnet.","If those four start singing, I'm running. The robbers ran too back then, and they were armed."
 W1_DORF_PIX_0140,"Eine Katze, fast ganz oben. Endlich ein Denkmal, das die Verhältnisse realistisch darstellt.","A cat, almost at the top. Finally a monument that depicts the hierarchy realistically."
 W1_DORF_PIX_0140_2,"Der Hahn obendrauf ist selbstverständlich ein Druckfehler. Ich würde das dem Bildhauer mitteilen, falls er noch lebt.","The rooster on top is, of course, a misprint. I would tell the sculptor, if he is still alive."
 W1_DORF_PIX_0145,Die Katze auf der Statue schaut nach links. Da ist nichts. Sie blufft.,The cat on the statue is looking left. There is nothing there. She is bluffing.
@@ -1832,7 +1833,7 @@ W1_TAV_PIX_1105,"Madame ist draußen, der Wirt ist im Keller. Jetzt guckt keiner
 W1_TAV_PIX_1105_2,"Außer Gollo. Und sein Ring, sagt er.","Except Gollo. And his ring, he says."
 W1_TAV_GOL_1110,"Nicht jetzt! Der Wirt! Die Katze! Alle gucken! Frag mich, wenn keiner guckt.",Not now! The landlord! The cat! Everyone's watching! Ask me when nobody's watching.
 W1_TAV_MAX_1120,Gollo. Ich hab ein Rätsel für dich: Was hab ich in meiner Tasche?,Gollo. I've got a riddle for you: what have I got in my pocket?
-W1_TAV_GOL_1130,Das ist keine Frage! Das ist … gemein. Ich rate. Dreimal. Das sind die Regeln.,That's not a question! That's … mean. I'll guess. Three times. Those are the rules.
+W1_TAV_GOL_1130,Das ist doch kein Rätsel! Das ist … gemein. Ich rate. Dreimal. Das sind die Regeln.,That's not a riddle! That's … mean. I'll guess. Three times. Those are the rules.
 W1_TAV_GOL_1140,Ein Ring?,A ring?
 W1_TAV_MAX_1150,Nein.,No.
 W1_TAV_GOL_1160,Ein zweiter Ring? Ein besserer?,A second ring? A better one?
@@ -2763,7 +2764,7 @@ W1_SMAU_MAX_0760,Mo-Knuddel-Puddi-Bärchen.,Mo-Cuddles-Pudding-Teddy.
 W1_SMAU_TUE_0770,… Kicher. Richtig. Mama?,… Giggle. Correct. Mummy?
 W1_SMAU_PIX_0780,Die Tür hat „Mama“ gesagt.,"The door said ""Mummy""."
 W1_SMAU_PIX_0780_2,Ich brauche einen Moment. Vielleicht auch zwei.,I need a moment. Possibly two.
-W1_SMAU_ZEL_0790,"Sieben Stockwerke, und die Tür hat einen Mutterkomplex. Ich nehme ihn trotzdem.","Seven floors, and the door has a mother complex. I'll take it anyway."
+W1_SMAU_ZEL_0790,"Sieben Stockwerke, und die Tür hat einen Mutterkomplex. Ich nehme den Turm trotzdem.","Seven floors, and the door has a mother complex. I'll take the tower anyway."
 W1_SMAU_PIX_0800,"Der Drache seufzt alle dreißig Sekunden, ich habe mitgezählt.","The dragon sighs every thirty seconds, I have been counting."
 W1_SMAU_PIX_0800_2,"Ich hatte sonst nichts zu tun, und du offenbar auch nicht.","I had nothing else to do, and apparently neither do you."
 W1_SMAU_PIX_0810,Die Besen fegen Smaugis Haufen zu Stapeln. Ordnung durch Terror.,The brooms are sweeping Smaugi's heap into piles. Order through terror.
@@ -3070,7 +3071,7 @@ W2_NIL_PIX_0440,"Heiliger Diener, wenn ich bitten darf. Wenn wir das schon mache
 W2_NIL_PIX_0440_2,"Du trägst ab sofort mein Kissen. Es gibt zwar noch kein Kissen, aber das ist ein Problem,","From now on you carry my cushion. There is no cushion yet, but that is a problem"
 W2_NIL_PIX_0440_3,"das ein guter Diener ganz von selbst löst, ohne dass man ihn darauf hinweisen muss.","that a good servant solves all by himself, without having to be told."
 W2_NIL_MAX_0450,Ich bin jetzt offiziell das Zubehör eines Katers. Das schreib ich ganz bestimmt nicht in meinen Lebenslauf.,I'm now officially a cat's accessory. That's definitely not going on my CV.
-W2_NIL_FAE_0460,"Wohin soll's gehen, Erhabener? Und du, Diener, setzt dich bitte nach hinten.","Where to, Exalted One? And you, servant, sit at the back, please."
+W2_NIL_FAE_0460,"Wohin soll's gehen, Erhabener? Und du, Diener, setz dich bitte nach hinten.","Where to, Exalted One? And you, servant, sit at the back, please."
 W2_NIL_MAX_0470,"Ich hab ihm den Kaugummi als Fahrgeld angeboten. Er sagt, der Fluss nimmt keine Kaugummis. Der Fluss ist ziemlich wählerisch.",I offered him the gum as fare. He says the river doesn't take chewing gum. The river is pretty picky.
 W2_NIL_MAX_0480,"Das Handy als Pfand? Das ist mein letzter Beweis, dass es mich gibt.",The phone as a deposit? That's my last proof that I exist.
 W2_NIL_FAE_0490,"Eine leere Dose. Die glänzt zwar wie Silber, ist aber keins. Ich bin alt, Junge, aber nicht blind.","An empty tin. It shines like silver, but it isn't. I'm old, boy, not blind."
@@ -3352,7 +3353,7 @@ W2_AUDI_MAX_0020,"Hi. Ich bräuchte den Goldenen Sack Pharaonenkorn, bitte.","Hi
 W2_AUDI_RAM_0030,"Den Sack? Mein Volk würde mich auslachen. Es lacht mich schon aus. Es sagt, ich könne mich nicht entscheiden.",The sack? My people would laugh at me. They already laugh at me. They say I can't make up my mind.
 W2_AUDI_RAM_0030_2,Das ist … teilweise … möglicherweise …,That is … partly … possibly …
 W2_AUDI_PIX_0040,Er ist mit dem Satz noch nicht fertig.,He has not finished the sentence yet.
-W2_AUDI_PIX_0040_2,"Ich hole mir in der Zwischenzeit etwas aus der Küche und komme wieder, bevor er beim Verb angekommen ist.",I shall fetch myself something from the kitchen in the meantime and be back before he has reached the verb.
+W2_AUDI_PIX_0040_2,"Ich hole mir in der Zwischenzeit etwas aus der Küche und bin zurück, bevor Seine Majestät das letzte Wort gefunden hat.",I shall fetch myself something from the kitchen in the meantime and be back before His Majesty has found the last word.
 W2_AUDI_RAM_0050,"Wahr! Teilweise wahr. Ich brauche Ansehen, und Ansehen bekommt man nur durch einen Sieg. In Olympia, im Fünfkampf. Alle fünf.","True! Partly true. I need prestige, and you only get prestige through victory. In Olympia, in the pentathlon. All five."
 W2_AUDI_MAX_0060,Ich soll also Sport machen. Fünf verschiedene Sorten.,So I'm supposed to do sport. Five different kinds.
 W2_AUDI_RAM_0070,"Du gewinnst für Ägypten, mein Volk jubelt, und ich gebe dir den Sack. Vielleicht. Nein. Ganz sicher. Vermutlich.","You win for Egypt, my people cheer, and I give you the sack. Perhaps. No. Definitely. Probably."
@@ -3368,7 +3369,7 @@ W2_AUDI_MAX_0360,Und welcher Name hätte dir besser gefallen?,And which name wou
 W2_AUDI_RAM_0370,Der Große. Oder der Weise. Siehst du? Jetzt geht es schon wieder los.,The Great. Or the Wise. You see? Now it's starting all over again.
 W2_AUDI_MAX_0230,Was ist das Pharaonenkorn eigentlich?,What actually is pharaoh's grain?
 W2_AUDI_RAM_0240,"Das feinste Korn des Reiches. Gemahlen, gesiebt, gesegnet, mit Siegel. Man könnte … Dinge daraus machen. Ich weiß nur nicht, welche.","The finest grain in the realm. Ground, sifted, blessed, with a seal. One could make … things from it. I just don't know which."
-W2_AUDI_PIX_0250,"Ich weiß, welche. Dinge mit Kruste. Es steht bereits in meinem Notizbuch.",I know which. Things with a crust. It is already in my notebook.
+W2_AUDI_PIX_0250,"Ich weiß, welche. Dinge mit Kruste. Dafür ist in meinem Notizbuch noch Platz.",I know which. Things with a crust. There is still room for that in my notebook.
 W2_AUDI_PIX_0250_2,"Also in deinem. Also in meinem, das du für mich führst.","Well, in yours. Well, in mine, which you keep for me."
 W2_AUDI_MAX_0260,Was weißt du über den Fünfkampf?,What do you know about the pentathlon?
 W2_AUDI_RAM_0270,"Lauf, Sprung, Speer, Diskus, Ringen, an zwei Tagen. Ich reise an, mit Hofstaat, mit Wedlern, mit allem. Ich habe mich entschieden. Oder? Ja.","Running, jumping, javelin, discus, wrestling, two days. I shall come, with court, fanners, everything. I have decided. Haven't I? Yes."
@@ -3396,7 +3397,7 @@ W2_KUCH_MAX_0030,"Zwei runde Lehmöfen, innen Feuer, außen heiß. Hier gibt's k
 W2_KUCH_MAX_0035,"Die Öfen knistern, und es riecht nach Brot. Ich hab Hunger, und das ist nicht mal mein Jahrtausend.","The ovens crackle and it smells of bread. I'm hungry, and this isn't even my millennium."
 W2_KUCH_MAX_0040,"Brot, Zwiebeln und eine Schale Datteln. Das ist seit dreitausend Jahren das Menü.","Bread, onions and a bowl of dates. That's been the menu for three thousand years."
 W2_KUCH_PIX_0050,"Das Brot hat Kruste. Ich wiederhole, damit es auch bei dir ankommt: Kruste.","The bread has a crust. I repeat, so that it gets through to you: crust."
-W2_KUCH_PIX_0050_2,"Schreib das auf. Ja, ich weiß, dass es schon drinsteht. Schreib es trotzdem noch einmal hin, und zwar größer.","Write that down. Yes, I know it is already in there. Write it down again anyway, and bigger."
+W2_KUCH_PIX_0050_2,"Merk dir das fürs Notizbuch. Und sobald es drinsteht, schreibst du es gleich noch einmal hin, und zwar größer.","Remember that for the notebook. And as soon as it is in there, you write it in again, and bigger."
 W2_KUCH_MAX_0060,"Hohe Tonkrüge voller Olivenöl. Es riecht wie in der Pizzeria bei uns an der Ecke, und jetzt hab ich Hunger auf Pizza.","Tall clay jars full of olive oil. It smells like the pizzeria on our corner, and now I'm hungry for pizza."
 W2_KUCH_MAX_0065,Ich zähl die Krüge und hör bei zwölf auf. In einem davon sitzt bestimmt ein Räuber. Oder gleich vierzig.,I count the jars and stop at twelve. There's bound to be a thief sitting in one of them. Or forty.
 W2_KUCH_NEB_0070,"Finger weg vom Öl! Das Öl ist für Köche, und du bist kein Koch. Du bist ein Junge mit Sand im Haar.","Hands off the oil! The oil is for cooks, and you're no cook. You're a boy with sand in his hair."
@@ -3514,7 +3515,7 @@ W2_SPHX_MAX_0250,Ich stell dir ein Rätsel.,I'll set you a riddle.
 W2_SPHX_SPH_0255,"Ein Rätsel braucht drei Hinweise, Sterblicher. So viele hast du nicht. Sieh dir deine Wunderdinge genauer an.","A riddle needs three clues, mortal. You do not have that many. Look more closely at your wonders."
 W2_SPHX_SPH_0260,Ein Kaugummi klingelt nicht.,Chewing gum doesn't ring.
 W2_SPHX_SPH_0270,Ein Kaugummi leuchtet nicht. Nicht mal kurz.,Chewing gum doesn't glow. Not even briefly.
-W2_SPHX_SPH_0280,"Ein Kaugummi hat keine Prozente. Ein Kaugummi hat Geschmack, wenn auch nur kurz.","A chewing gum has no percent. A chewing gum has flavour, if only briefly."
+W2_SPHX_SPH_0280,"Ein Kaugummi hat keine Prozente. Ein Kaugummi hat Geschmack, wenn auch nur kurz.","Gum has no battery percentage. Gum has flavour, if only briefly."
 W2_SPHX_SPH_0290,Ein Kaugummi schreibt nicht. Er hätte auch nichts zu sagen.,A chewing gum doesn't write. It wouldn't have anything to say anyway.
 W2_SPHX_SPH_0300,Ein Kaugummi klickt nicht. Er schmatzt.,A chewing gum doesn't click. It smacks.
 W2_SPHX_SPH_0310,"Ein Kaugummi ist rosa. Du hast rosa gesagt. Also, du hast nicht rosa gesagt, aber ich weiß es trotzdem.","A chewing gum is pink. You said pink. Well, you didn't say pink, but I know it anyway."
@@ -3530,7 +3531,7 @@ W2_SPHX_SPH_0390,"Ein Handy klebt nicht unter dem Tisch. Es liegt auf dem Tisch,
 W2_SPHX_SPH_0400,"Aus einem Handy macht man keine Sonne. Man macht die Sonne damit heller, und das ist etwas anderes.","You can't make a sun out of a phone. You make the sun brighter with it, and that's something else."
 W2_SPHX_SPH_0410,"Ein Handy schreibt nicht ohne Tintenfass, es schreibt ohne Hand. Das ist schlimmer.","A phone doesn't write without an inkwell, it writes without a hand. That's worse."
 W2_SPHX_SPH_0420,"Ein Handy klickt nicht, es summt. Deins sogar nur noch ganz leise.","A phone doesn't click, it hums. Yours only very quietly now."
-W2_SPHX_SPH_0430,"Ein Handy ist nicht blau. Deins ist schwarz, mit Riss.","A phone isn't blue. Yours is black, with a crack."
+W2_SPHX_SPH_0430,"Ein Handy ist nicht blau. Ich weiß nicht, was ein Handy ist, aber blau ist es nicht.","A phone isn't blue. I don't know what a phone is, but it isn't blue."
 W2_SPHX_PIX_0440,Sie hat recht. Das ist das Schlimmste daran.,She is right. That is the worst part.
 W2_SPHX_SPH_0450,"Es klingelt, es leuchtet, es stirbt bei drei Prozent. Ein Tier? Ein Stern? Ein kranker Stern? Ich … ich weiß es nicht.","It rings, it glows, it dies at three percent. An animal? A star? A sick star? I … I don't know."
 W2_SPHX_SPH_0460,"Es wird nie alle, es klebt, es wird eine Sonne. Brot? Harz? Ein klebriger Gott? Ich kenne es nicht. Ich kenne es nicht!","It never runs out, it sticks, it becomes a sun. Bread? Resin? A sticky god? I don't know it. I don't know it!"
@@ -3541,15 +3542,15 @@ W2_SPHX_MAX_0500,Ein Kaugummi.,Chewing gum.
 W2_SPHX_MAX_0510,Ein Kugelschreiber.,A ballpoint pen.
 W2_SPHX_SPH_0520,Das gibt es nicht. Das gibt es noch nicht! Das ist … unfair. Das ist genial. Ich schreibe es auf.,That doesn't exist. That doesn't exist yet! That's … unfair. That's genius. I'm writing it down.
 W2_SPHX_PIX_0530,"Sie hat eine Schreibblockade, und du hast sie mit einem Kugelschreiber gelöst.","She has writer's block, and you solved it with a ballpoint pen."
-W2_SPHX_PIX_0530_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0530_2,"Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert.","Without any discernible intelligence, mind you. It worked anyway."
 W2_SPHX_PIX_0532,"Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst.","She has writer's block, and you solved it with a phone with no signal."
-W2_SPHX_PIX_0532_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0532_2,"Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert.","Without any discernible intelligence, mind you. It worked anyway."
 W2_SPHX_PIX_0534,"Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst.","She has writer's block, and you solved it with chewing gum."
-W2_SPHX_PIX_0534_2,Jedenfalls ohne erkennbaren Verstand. Es hat trotzdem funktioniert.,In any case without any discernible intelligence. It worked anyway.
+W2_SPHX_PIX_0534_2,"Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert.","Without any discernible intelligence, mind you. It worked anyway."
 W2_SPHX_MAX_0540,"„Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte.","""The Seven Answers."" A scroll with a red ribbon. The first three answers are done, after that come four lots of three dots."
 W2_SPHX_MAX_0545,"Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze.","Four answers are still missing. The Sphinx will wait that long, and at waiting she's almost as good as a cat."
 W2_SPHX_SPH_0550,"Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle.","The last four … I never finished. Writer's block. Get the rest at the agora, everybody talks there."
-W2_SPHX_MAX_0560,"Ich kann der Sphinx das Handy nicht einfach zeigen. Sie muss raten, sonst zählt es nicht. Regeln sind Regeln.","I can't just show the Sphinx the phone. She has to guess, otherwise it doesn't count. Rules are rules."
+W2_SPHX_MAX_0560,"Ich kann der Sphinx die Lösung nicht einfach unter die Nase halten. Sie muss raten, sonst zählt es nicht. Regeln sind Regeln.","I can't just hold the answer under the Sphinx's nose. She has to guess, otherwise it doesn't count. Rules are rules."
 W2_SPHX_MAX_0570,"Die Kugel anschubsen? Nee. Ich weiß, wie das endet, nämlich mit Rennen.","Give the ball a push? Nope. I know how that ends, namely with running."
 W2_SPHX_PIX_0580,"Eine Sphinx. Eine Verwandte von mir, entfernt. Sehr entfernt. Mit Schreibproblemen.","A sphinx. A relative of mine, distant. Very distant. With writing problems."
 W2_SPHX_PIX_0580_2,"Wir sprechen in der Familie nicht über sie, und ich bitte dich, das ebenfalls zu respektieren.","We do not talk about her in the family, and I would ask you to respect that too."
@@ -4013,7 +4014,7 @@ W2_TAG1_LEO_0040,MARATHOOON!,MARATHOOON!
 W2_TAG1_MAX_0050,Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn.,"The sandals are pulling forwards. For the first time in my life, something about me wants to go forwards."
 W2_TAG1_NAR_0060,Max läuft. Die Schildkröte neben der Bahn läuft auch.,Max runs. The tortoise beside the track runs too.
 W2_TAG1_NAR_0060_2,Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn.,The tortoise overtakes him. Briefly. Then he overtakes it. Then it overtakes him.
-W2_TAG1_PIX_0070,"Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass so etwas unmöglich ist.",A tortoise is overtaking him. A philosopher once proved that such a thing is impossible.
+W2_TAG1_PIX_0070,"Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass ein Läufer eine Schildkröte nie einholt.",A tortoise is overtaking him. A philosopher once proved that a runner can never catch a tortoise.
 W2_TAG1_PIX_0070_2,Der Philosoph hat Max nicht gekannt.,The philosopher never knew Max.
 W2_TAG1_NAR_0080,Max überquert die Ziellinie.,Max crosses the finish line.
 W2_TAG1_NAR_0080_2,"Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora.","The straps snap, and the sandals shoot into the sky. One flies towards the agora."
@@ -4039,7 +4040,7 @@ W2_HEBL_ARC_0060,Ein schwarzer Stein mit Riss. Drei Prozent von irgendwas. Und d
 W2_HEBL_ARC_0070,Ein blauer Stift. Er wiegt so viel wie eine Feder. Eine blaue Feder.,A blue pen. It weighs as much as a feather. A blue feather.
 W2_HEBL_ARC_0080,Kaugummi. Der wiegt noch weniger als der Gedanke an ihn.,Chewing gum. That weighs even less than the thought of it.
 W2_HEBL_ARC_0090,"Eine Wachstafel mit Siegel. Leicht, aber amtlich. Und amtlich ist kein Gewicht.","A wax tablet with a seal. Light, but official. And official is not a weight."
-W2_HEBL_ARC_0100,"Ein Krug Öl! Gut! Schwer! Rutschig! Nicht kippen, sonst fliegt der Korb statt du.","A jug of oil! Good! Heavy! Slippery! Don't tip it, or the basket flies instead of you."
+W2_HEBL_ARC_0100,"Ein Krug Öl! Gut! Schwer! Rutschig! Nicht kippen, sonst fliegt der Korb, und du bleibst sitzen!","A jug of oil! Good! Heavy! Slippery! Don't tip it, or the basket flies and you stay sitting!"
 W2_HEBL_ARC_0110,"Meine Waage. Sie wiegt sich selbst. Das ist philosophisch, aber leider nicht viel.","My scales. They weigh themselves. That's philosophical, but sadly not much."
 W2_HEBL_ARC_0120,"Ein Fass mit einem Tintenfisch. Wiegt wenig und spritzt viel. Der Korb wird blau, aber fliegen wirst du trotzdem nicht.","A barrel with a squid in it. Weighs little and squirts a lot. The basket turns blue, but you still won't fly."
 W2_HEBL_ARC_0130,Ein voller Krug. Sehr schwer. Was ist drin? Egal. Masse ist Masse.,A full jug. Very heavy. What's in it? Doesn't matter. Mass is mass.
@@ -4102,7 +4103,7 @@ W2_DISK_MAX_0230,Du warst es.,It was you.
 W2_DISK_HER_0240,"Wenn ich es war, hat Leonidas zweimal die Wahrheit gesagt. Das schafft der nicht mal mit Anlauf.","If it was me, Leonidas told the truth twice. He can't manage that even with a run-up."
 W2_DISK_MAX_0250,Du warst es.,It was you.
 W2_DISK_SPH_0260,"Dann hätte ich zweimal gelogen. Ich lüge nur einmal, wie alle hier. Das ist das einzige Rätsel, das ich noch kann.","Then I'd have lied twice. I only lie once, like everyone here. It's the only riddle I can still do."
-W2_DISK_MAX_0270,"Du warst es. Du warst im Stadion, und Hermes war es nicht: eine Wahrheit, eine Lüge.","It was you. You were in the stadium, and it wasn't Hermes: one truth, one lie."
+W2_DISK_MAX_0270,"Du warst es. Du hast gesagt, du warst nicht im Stadion: Das war die Lüge. Dass Hermes es nicht war, war die Wahrheit.",It was you. You said you weren't in the stadium: that was the lie. That it wasn't Hermes was the truth.
 W2_DISK_MAX_0270_2,"Und Pixels Nase hat bei dir gelogen, weil du nach Fisch riechst.",And Pixel's nose lied about you because you smell of fish.
 W2_DISK_TIR_0280,"Ich … ja. Ich brauchte eine Unterlage, eine runde, glatte, für die Kurzschrift. Er redet so schnell.","I … yes. I needed a surface, a round, smooth one, for the shorthand. He talks so fast."
 W2_DISK_TIR_0280_2,"Hier, nimm ihn. Er hat Kratzer, aber das sind Abkürzungen.","Here, take it. It's scratched, but those are abbreviations."
@@ -4516,7 +4517,8 @@ W2_HINT_PIX_1112,"Ramses will Wein, aber es gibt keinen. Es gibt Saft im Palast 
 W2_HINT_PIX_1112_2,"Und was gärt, reist mit der Zeit.",And what ferments travels with time.
 W2_HINT_PIX_1122,"Essig war Wein, bevor er Essig wurde, und flussaufwärts wird alles jünger.","Vinegar was wine before it became vinegar, and upstream everything gets younger."
 W2_HINT_PIX_1122_2,Fünfundzwanzig Jahre reichen. Nicht mehr.,Twenty-five years is enough. No more.
-W2_HINT_PIX_1132,"Nimm den Essigkrug aus der Werkstatt, fahr von Syrakus nach Olympia, nicht weiter, und gib Ramses den Wein. Wer bis Ägypten fährt, hat Saft.","Take the vinegar jug from the workshop, ride from Syracuse to Olympia, no further, and give Ramses the wine. In Egypt it would be juice."
+W2_HINT_PIX_1132,"Nimm den Essigkrug aus der Werkstatt, fahr von Syrakus nach Olympia, nicht weiter, und gib Ramses den Wein.","Take the vinegar jug from the workshop, ride from Syracuse to Olympia, no further, and give Ramses the wine."
+W2_HINT_PIX_1132_2,"Wer bis Ägypten fährt, hat Saft.",In Egypt it would be juice.
 W2_HINT_PIX_1210,"Startpass, Sandalen und ein Mann mit Hebel.","Entry pass, sandals and a man with a lever."
 W2_HINT_PIX_1210_2,"Die Spiele haben einen Anfang, und dieser Anfang hat eine Linie.","The games have a beginning, and that beginning has a line."
 W2_HINT_PIX_1220,"Im Stadion ist eine Startlinie. Linien sind dafür da, dass man sich dahinterstellt.",There is a starting line in the stadium. Lines are there for standing behind.
@@ -4712,7 +4714,7 @@ W3_TEST_DEC_0260,Nahrungsaufnahme bei Verfügbarkeit. Du klingst wie eine Bedien
 W3_TEST_MAX_0270,Ich heul rein. Weil ich sie nicht verdient hab.,I cry into it. Because I don't deserve it.
 W3_TEST_DEC_0280,"Du heulst dir die beste Suppe deines Lebens kaputt, aus Gefühl. Typisch Mensch. Notiert.","You cry all over the best soup of your life, out of feeling. Typically human. Noted."
 W3_TEST_MAX_0290,Ich mach ein Foto und ess sie kalt.,I take a photo and eat it cold.
-W3_TEST_DEC_0300,"Menschlich? Das ist 2026, Junge. Durchgefallen.","Human? That's 2026, kid. Fail."
+W3_TEST_DEC_0300,"Menschlich? Wie im Jahr 2026, Junge. Durchgefallen.","Human? Like it's 2026, kid. Fail."
 W3_TEST_DEC_0310,Bestanden. Hand her.,Passed. Give me your hand.
 W3_TEST_MAX_0320,"„Mensch, vorläufig.“ Steht jetzt auf meiner Hand. Die wasch ich so schnell nicht.","""Human, provisional."" It's on my hand now. I'm not washing that off any time soon."
 W3_TEST_DEC_0330,Die Gasse ist frei. Der Automat liest den Stempel. Und Junge: Bleib unlogisch. Es steht dir.,The alley's open. The machine reads the stamp. And kid: stay illogical. It suits you.
@@ -4964,7 +4966,7 @@ W3_KUCH_MAX_0590,"Sie biegt sich auch nicht, wenn ich sie anfasse. Sie ist eine 
 W3_KUCH_MAX_0600,Eine Kuckucksuhr. Gleich schlägt sie voll. Das will ich sehen.,A cuckoo clock. It's about to strike the hour. This I want to see.
 W3_KUCH_MAX_0605,Der Kuckuck schaut kurz raus und geht wieder rein. Er hat sich wohl in der Zeit vertan.,The cuckoo peeks out briefly and goes back in. It must have got the time wrong.
 W3_KUCH_NAR_0610,Die Tür der Uhr klappt auf.,The little door of the clock flips open.
-W3_KUCH_NAR_0615,Milch! Milch! Milch!,Milk! Milk! Milk!
+W3_KUCH_KUC_0615,Milch! Milch! Milch!,Milk! Milk! Milk!
 W3_KUCH_MAX_0620,"… Milch. Okay. Ich hab Fragen, aber keine davon will ich einer Uhr stellen.","… Milk. Okay. I have questions, but none I want to ask a clock."
 W3_KUCH_PIX_0630,Die Uhr weiß mehr als wir alle zusammen.,The clock knows more than all of us put together.
 W3_KUCH_PIX_0630_2,"Ich weiß nicht genau, was, aber ich habe beschlossen, ihr zuzustimmen. Mit Uhren streitet man nicht.","I do not know exactly what, but I have decided to agree with it. One does not argue with clocks."
@@ -5081,7 +5083,7 @@ W3_TERM_KAL_0060,"hier kalle. du steckst fest, oder. alle stecken da fest. der t
 W3_TERM_KAL_0070,nur dein körper kann raus. der liegt hier. wir müssen deine kapsel umstecken.,only your body can get out. it's lying here. we have to replug your pod.
 W3_TERM_KAL_0070_2,"drei kabel. ich kann das nicht, ich bin am tippen. der kater muss.","three cables. i can't, i'm typing. the cat has to."
 W3_TERM_MAX_0080,"Der Kater muss. Okay, drei Kabel. Dann tipp ich ihm mal die Farben durch.","The cat has to. Okay, three cables. Then I'll type the colours out for him."
-W3_TERM_KAL_0090,der kater antwortet in miau-morse. ich übersetze. ich bin fließend. fast.,the cat answers in meow morse. i translate. i'm fluent. nearly.
+W3_TERM_KAL_0090,der kater antwortet in miau-morse. ich übersetze. ich sprech das fließend. fast.,the cat answers in meow morse. i translate. i'm fluent. nearly.
 W3_TERM_KAL_0100,"der kater miaut irgendwas. ich hab meine tabelle verloren. ohne tabelle ist das nur miau. kannst du ihm sagen, er soll sie suchen.",the cat is meowing something. i lost my table. without the table it's just meow. can you tell him to look for it.
 W3_TERM_MAX_0110,Ich kann ihm gar nichts sagen. Ich bin ein Text auf einem Bildschirm. Aber er weiß sowieso immer alles besser.,I can't tell him anything. I'm text on a screen. But he always knows better anyway.
 W3_TERM_MAX_0120,Kreis auf rot. Dreieck auf grün. Quadrat auf gelb. In der Reihenfolge. Bitte. Ich schreibe einem Kater bitte.,Circle to red. Triangle to green. Square to yellow. In that order. Please. I'm saying please to a cat.
@@ -6228,7 +6230,7 @@ W4_SAV_MAX_0185,"Die Flamingos tauchen ihre Schnäbel ins Wasser, alle gleichzei
 W4_SAV_MAX_0190,Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo.,I take a sip. It definitely tastes of flamingo.
 W4_SAV_ERZ_0200,"Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste.",The male drinks. He drinks where the cheetah dozed yesterday at quarter past eight.
 W4_SAV_ERZ_0200_2,Die Flamingos haben alles gesehen. Sie sehen immer alles.,The flamingos saw everything. They always see everything.
-W4_SAV_MAX_0210,"Er kommentiert, wie ich trinke. Als Nächstes bewertet er bestimmt meinen Gang, und das wird nicht gut ausgehen.","He's commenting on how I drink. Next he'll rate my walk, and that won't end well."
+W4_SAV_MAX_0210,"Er kommentiert, wie ich trinke. Als Nächstes bewertet er bestimmt schon wieder meinen Gang, und das wird nicht gut ausgehen.","He's commenting on how I drink. Next he'll rate my walk all over again, and that won't end well."
 W4_SAV_MAX_0220,Ich leg mich kurz in die Sonne. Rein dienstlich. Der Kommissar steht ja auch nur rum.,I'll lie in the sun for a bit. Strictly on duty. The inspector's only standing around too.
 W4_SAV_ERZ_0230,Das Männchen ruht. Wie das Nashorn am anderen Ende der Savanne.,The male rests. Like the rhino at the far end of the savannah.
 W4_SAV_ERZ_0230_2,"Dieses schlief gestern den ganzen Abend, wie es in meinem Drehbuch steht. Seite 14.","That one slept all yesterday evening, as it says in my script. Page 14."
@@ -6872,7 +6874,7 @@ W4_EMPF_MAX_0325,"Im Aufzug läuft leise Musik. Sogar durch die Tür. Jemand hat
 W4_EMPF_MAX_0330,"Eine Servicetür, und dahinter geht es runter. Oben Gold, unten Beton. Den Beton zeigt er keinem.","A service door, and behind it the way goes down. Gold upstairs, concrete downstairs. He doesn't show anyone the concrete."
 W4_EMPF_MAX_0335,"An der Tür steht: „Nur für Personal.“ Darunter, gekratzt: „Und für Vergessene.“","The door says: ""Staff only."" Underneath, scratched: ""And the forgotten."""
 W4_EMPF_MAX_0400,"Eine ON-AIR-Lampe, die nie ausgeht. Hier wird rund um die Uhr gesendet, um drei Uhr nachts eben Wiederholungen.","An ON-AIR lamp that never goes off. They broadcast round the clock here, and at three in the morning it's reruns."
-W4_EMPF_MAX_0405,Früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann.,"In the old days the test card came on after closedown. With Zappmann, after Zappmann comes more Zappmann."
+W4_EMPF_MAX_0405,"Pixel sagt, früher kam nach Sendeschluss das Testbild. Bei Zappmann kommt nach Zappmann noch mal Zappmann.","Pixel says the test card used to come on after closedown. With Zappmann, after Zappmann comes more Zappmann."
 W4_EMPF_PIX_0340,"Halt. Wer seine Vergangenheit in den Keller schreibt, den besucht man nicht mit leeren Pfoten.","Stop. When someone files their past in the cellar, you do not visit them empty-pawed."
 W4_EMPF_PIX_0340_2,Erst ins Archiv. Dann reden wir über Aufzüge.,Archive first. Then we shall talk about lifts.
 W4_EMPF_PIX_0350,"Halt. Wir wissen nicht einmal, wer dieser Mann früher war.",Stop. We do not even know who this man used to be.
@@ -6895,7 +6897,7 @@ W4_ARCH_MAX_0080,"Zappis Puppenstube. Davon haben Opas Lampen erzählt: seine er
 W4_ARCH_MAX_0090,"Ein Band mit verblasstem Etikett, irgendwas mit P. Ich kenn keinen, der so heißt, also lass ich es, wo es ist.","A tape with a faded label, something with a P. I don't know anyone called that, so I'll leave it where it is."
 W4_ARCH_MAX_0095,"Das P auf dem Etikett ist verschnörkelt. Wer schreibt ein P mit so viel Mühe? Jemand, dem es wichtig war.",The P on the label is all curly. Who writes a P with that much care? Someone it mattered to.
 W4_ARCH_PIX_0100,"Seine ganze Vergangenheit auf einer Kassette, und ich halte sie in der Pfote. Das ist ein Trumpf.","His entire past on one cassette, and I am holding it in my paw. That is a trump card."
-W4_ARCH_PIX_0100_2,Oder einen Bandsalat. Bei Kassetten weiß man das immer erst hinterher.,Or a tangle of tape. With cassettes you only ever find out afterwards.
+W4_ARCH_PIX_0100_2,Oder es ist ein Bandsalat. Bei Kassetten weiß man das immer erst hinterher.,Or it is a tangle of tape. With cassettes you only ever find out afterwards.
 W4_ARCH_MAX_0110,"Pause. Die Wände stehen, und das Auge blinzelt nicht mehr. Das ist ein Standbild aus einem Film, den ich nie zu Ende geguckt hab.","Pause. The walls stop, and the eye stops blinking. It's a freeze frame from a film I never finished watching."
 W4_ARCH_MAX_0120,"Rückspulen. Die Wände fahren auseinander, die Bänder richten sich auf.","Rewind. The walls slide apart, the tapes stand up straight."
 W4_ARCH_MAX_0120_2,"Kurz sieht es aus, als bekäme alles eine zweite Staffel. Dann nicht mehr.",For a moment it looks like everything's getting a second season. Then it doesn't.
@@ -7141,7 +7143,8 @@ W4_HINT_PIX_0050,"Schwert, Krokodil, Nudeln. Mehr sage ich nicht. Das reicht fü
 W4_HINT_PIX_0060,"Gerhard, das Krokodil, Vier. In der Reihenfolge. Falsch antworten kostet nichts außer Würde.","Gerald, the crocodile, Four. In that order. A wrong answer costs nothing but dignity."
 W4_HINT_PIX_0070,"Die Dose geht nur auf, wenn Besuch kommt. Besuch mit Mantel. Kennst du jemanden mit Mantel?",The tin only opens when a visitor comes. A visitor in a coat. Know anyone in a coat?
 W4_HINT_PIX_0080,"Wer mit dir redet, wenn du umschaltest, kommt mit. Jedenfalls, wer Spuren folgt. Flimmer hat das gesagt. Du hast genickt.",Whoever is talking to you when you switch channels comes along. At least someone who follows clues does. Flimmer said so. You nodded.
-W4_HINT_PIX_0090,"Rede in der Savanne mit dem Kommissar und schalte gleich danach in die Küche. Aber erst, wenn du weißt, wen die Dose erwartet.",Talk to the inspector on the savannah and switch to the kitchen right after. But only once you know who the tin is waiting for.
+W4_HINT_PIX_0090,"Benutz erst die Keksdose in der Küche. Der Vater sagt dir, was für Besuch er erwartet.",Try the biscuit tin in the kitchen first. The father will tell you what sort of visitor he expects.
+W4_HINT_PIX_0090_2,Dann rede in der Savanne mit dem Kommissar und schalte gleich danach zurück in die Küche.,Then talk to the inspector on the savannah and switch straight back to the kitchen.
 W4_HINT_PIX_0100,Vier Alibis. Eins davon ist Fernsehen. Fernsehen kann man nachschlagen. Du hast eine Zeitschrift dafür.,Four alibis. One of them is television. You can look television up. You have got a magazine for that.
 W4_HINT_PIX_0110,"Die Hyäne sagt Lasagne. Sieh in der Programmzeitschrift nach, was um 20:15 wirklich auf dem Tisch stand. Dann frag die Familie.",The hyena says lasagne. Check the TV guide for what was really on the table at 8:15. Then ask the family.
 W4_HINT_PIX_0120,"Es war Fondue, Folge 112. Klick die Folge an, lass dir das von der Mutter bestätigen, und halte der Hyäne die Zeitschrift unter die Nase.","It was fondue, episode 112. Click the episode, get the mother to confirm it, and hold the magazine under the hyena's nose."
@@ -7289,7 +7292,7 @@ ZS1_DACH_MAX_0340,"Der rote Kreis ist immer noch da. Und wenn ich Opa so ansehe,
 ZS1_DACH_MAX_0345,"Ich hab nachgezählt, wie viele Tage es noch bis zum Kreis sind. Es sind keine mehr. Opa weiß das, deshalb schwitzt er.","I counted how many days are left until the circle. There aren't any. Grandpa knows, that's why he's sweating."
 ZS1_DACH_MAX_0350,"Kanal 3 läuft noch. Ich seh den Turm, und Zeldina hängt gerade Gardinen auf. Sieht aus, als wär sie angekommen.","Channel 3 is still on. I can see the tower, and Zeldina is putting up curtains. Looks like she's settled in."
 ZS1_DACH_PIX_0355,Sie misst die Gardinen mit dem Zollstock nach. Zweimal.,She is measuring the curtains again with a folding ruler. Twice.
-ZS1_DACH_PIX_0355_2,"So misst nur jemand, der zu lange auf einen Prinzen gewartet hat. Ich kenne das von Futterlieferungen.",Only someone who once waited too long for a prince measures like that. I know the feeling from food deliveries.
+ZS1_DACH_PIX_0355_2,"So misst nur jemand, der viel zu lange auf eine eigene Wohnung gewartet hat. Ich kenne das von Futterlieferungen.",Only someone who has waited far too long for a place of her own measures like that. I know the feeling from food deliveries.
 ZS1_DACH_PIX_0360,"Siebzehn Fernbedienungen, und dein Großvater fragt ausgerechnet dich, ob du seine gesehen hast.","Seventeen remotes, and your grandfather asks you, of all people, whether you have seen his."
 ZS1_DACH_PIX_0360_2,"Denk einmal darüber nach. Ich tue das schon länger, meistens nachts, auf genau dieser Kiste.","Think about that for a moment. I have been doing so for a while, mostly at night, on this very box."
 ZS1_DACH_PIX_0365,Eine davon hat Bissspuren. Die sind nicht von mir.,One of them has bite marks. They are not mine.
@@ -7311,7 +7314,7 @@ ZS1_DACH_MAX_0444,Wofür soll er sich denn entscheiden?,"Make up his mind about 
 ZS1_DACH_OPA_0446,"Für irgendwas. Seit Jahren. Da unten wird alles in dreifacher Ausfertigung erledigt. Nimm was mit, das Ordnung schafft.",About anything. For years. Down there everything gets done in triplicate. Take something that keeps things in order.
 ZS1_DACH_MAX_0450,"Opa, der rote Kreis im Kalender. Da sind keine Tage mehr bis dahin.","Grandpa, the red circle on the calendar. There are no days left until then."
 ZS1_DACH_OPA_0452,Ein Termin. Ein runder Termin. Deshalb ja auch der Kreis. Das ist doch völlig logisch.,"An appointment. A big one. With a nought on the end. Hence the circle. Perfectly logical, isn't it."
-ZS1_DACH_PIX_0454,Er riecht wieder nach Angst. Und wieder ein wenig nach Kuchen.,"He smells of fear again. And, once again, faintly of cake."
+ZS1_DACH_PIX_0454,Er riecht wieder nach Angst. Diesmal außerdem ein wenig nach Kuchen.,He smells of fear again. This time also faintly of cake.
 ZS1_DACH_PIX_0454_2,Zweimal dieselbe Ausrede. Beim dritten Mal trägt er sie als Feiertag in den Kalender ein.,"The same excuse twice. The third time, he will enter it in the calendar as a public holiday."
 ZS1_DACH_MAX_0460,Ich geh packen.,I'm going to pack.
 ZS1_DACH_OPA_0462,"Der Knopf wartet. Die Tasche auch, und die ist strenger als ich.","The dial is waiting. So is the bag, and it's stricter than I am."
@@ -7397,7 +7400,8 @@ ZS2_DACH_PIX_0350_2,"Und diesmal, wenn ich das ergänzen darf, auch nach Mehl. D
 ZS2_DACH_MAX_0360,"Das Licht ist orange geworden. Drüben drei Tage, hier ein Nachmittag. Mein Magen rechnet in Tagen.","The light's gone orange. Three days over there, one afternoon here. My stomach counts in days."
 ZS2_DACH_MAX_0365,"Die Sonne steht so tief, dass Pixels Schatten aussieht wie ein Tiger. Er weiß das. Er bleibt genau da liegen.",The sun is so low that Pixel's shadow looks like a tiger. He knows. He's staying exactly where he is.
 ZS2_DACH_MAX_0370,"Kanal 7. Hermes steht immer noch da und winkt. Der merkt bestimmt erst morgen, dass ich weg bin.",Channel 7. Hermes is still standing there waving. He probably won't notice I'm gone until tomorrow.
-ZS2_DACH_MAX_0375,"Im Hintergrund trainiert Leonidas. Ich hör ihn sogar durch den Lautsprecher brüllen, und der ist nur Mono.","Leonidas is training in the background. I can hear him yelling even through the speaker, and that's only mono."
+ZS2_DACH_MAX_0375,Im Hintergrund trainiert Leonidas. Ich hör ihn durch Opas Lautsprecher brüllen.,Leonidas is training in the background. I can hear him yelling through Grandpa's speaker.
+ZS2_DACH_MAX_0375_2,"Der ist nur Mono, und trotzdem klingt der eine Spartaner wie ein ganzer Fanblock.","It's only mono, and that one Spartan still sounds like an entire stand of fans."
 ZS2_DACH_MAX_0380,"Ein Eierkarton, ein Mehlsack, eine Werkbank. Wenn ich nicht wüsste, dass Opa die Welt rettet, würde ich sagen: Küche.","An egg box, a flour sack, a workbench. If I didn't know Grandpa was saving the world, I'd say: kitchen."
 ZS2_DACH_PIX_0385,"Mehl, Eier, eine Werkbank.","Flour, eggs, a workbench."
 ZS2_DACH_PIX_0385_2,"Sollte dein Großvater jetzt auch noch eine Schürze umbinden, ziehe ich aus. Zu den Nachbarn. Die haben Lachs.","Should your grandfather now put on an apron as well, I am moving out. To the neighbours. They have salmon."
@@ -7427,7 +7431,7 @@ ZS2_DACH_PIX_0580,"Der Kugelschreiber. Beamte fürchten ihn. Maschinen vermutlic
 ZS2_DACH_PIX_0590,"Der Diskus, oder was auch immer du da geworfen hast. Rund, flach, fliegt.","The discus, or whatever it was you threw. Round, flat, flies."
 ZS2_DACH_PIX_0590_2,"Wo du hinfährst, fliegt allerdings alles von selbst, sogar die Autos. Damit beeindruckst du dort niemanden.","Where you are going, though, everything flies by itself, even the cars. Nobody there will be impressed."
 ZS2_DACH_PIX_0592,Der Eimer. In der Zukunft soll es ohne Pause regnen.,"The bucket. In the future, they say, it rains without a break."
-ZS2_DACH_PIX_0592_2,Ein einzelner Eimer gegen so viel Regen. Ich bewundere seinen Mut und lasse ihn hier.,"A single bucket against that much rain. I admire its courage, and I am leaving it here."
+ZS2_DACH_PIX_0592_2,Ein einzelner Eimer gegen so viel Regen. Ich bewundere seinen Mut. Willst du ihm das wirklich antun?,A single bucket against that much rain. I admire its courage. Do you really want to put it through that?
 ZS2_DACH_PIX_0594,Der Leuchttrank leuchtet immer noch.,The glow potion is still glowing.
 ZS2_DACH_PIX_0594_2,"Die Zukunft leuchtet an jeder Hauswand, in Farben, die es gar nicht gibt. Daneben ist er eine Kerze am Mittag.","In the future every wall glows, in colours that do not even exist. Next to that, it is a candle at noon."
 ZS2_DACH_PIX_0596,"Ketchup. In der Zukunft ist vermutlich alles Soße, was man essen darf.","Ketchup. In the future, everything you are allowed to eat is probably sauce."
@@ -7541,7 +7545,7 @@ ZS3_DACH_PIX_0596,Kaugummi. Unter jedem Stuhl jeder Talkshow klebt seit Jahrzehn
 ZS3_DACH_PIX_0596_2,Du würdest also nichts Neues beitragen.,So you would not be adding anything new.
 ZS3_DACH_PIX_0597,"Der Kugelschreiber. Damit unterschreiben sie drüben Verträge, die keiner gelesen hat.",The ballpoint pen. Over there they sign contracts with it that nobody has read.
 ZS3_DACH_PIX_0597_2,Ich rate ab. Vom Lesen wie vom Unterschreiben.,I advise against it. Against the reading as much as the signing.
-ZS3_DACH_PIX_0598,"Die Scheibe, was immer sie diesmal ist. Rund, flach, fliegt.","The disc, whatever it is this time. Round, flat, flies."
+ZS3_DACH_PIX_0598,"Die Scheibe, was immer sie diesmal ist. Rund und flach genug für eine fliegende Untertasse.","The disc, whatever it is this time. Round and flat enough for a flying saucer."
 ZS3_DACH_PIX_0598_2,"Im Fernsehen fliegen nur Torten, und die treffen immer. Dagegen bist du mit dem Ding ein Anfänger.","On television only cream pies fly, and they always hit. Next to that, you and that thing are beginners."
 ZS3_DACH_MAX_0600,"Zwei Fächer, letzte Welt. Die Tasche ist immer noch hart. Von mir kann man das nach drei Welten nicht mehr behaupten.","Two pockets, last world. The bag is still tough. You can't say that about me any more after three worlds."
 ZS3_DACH_PIX_0610,Gepackt. Zum letzten Mal.,Packed. For the last time.
@@ -7577,7 +7581,7 @@ FI_DACH_MAX_0130,Das ist eine Fernbedienung.,That's a remote control.
 FI_DACH_OPA_0140,Zündkapsel. Mit Tasten.,Detonator. With buttons.
 FI_DACH_MAX_0150,"Ich bin eine ganze Welt lang hinter einer Fernbedienung hergerannt und hab gedacht, das ist ein Artefakt.",I chased a remote through a whole world and thought it was an artefact.
 FI_DACH_PIX_0160,Ei. Mehl. Batterie. Fernbedienung.,Egg. Flour. Battery. Remote.
-FI_DACH_PIX_0160_2,"Auf Kanal 999 habe ich das schon einmal laut gesagt, und dann kam ein Amboss.","On channel 999 I said that out loud once, and then came an anvil."
+FI_DACH_PIX_0160_2,"Im Comic-Kanal habe ich das schon einmal laut gesagt, und dann kam ein Amboss.","On the comic channel I said that out loud once, and then came an anvil."
 FI_DACH_PIX_0160_3,"Jetzt sage ich es noch einmal, ganz leise. Ohne Amboss, wenn ich bitten darf.","Now I am saying it again, very quietly. Without an anvil, if you please."
 FI_DACH_NAR_0190,Opa richtet die Zündkapsel auf den Empfänger und drückt. Die Maschine brummt an.,Grandpa points the detonator at the receiver and presses. The machine hums into life.
 FI_DACH_NAR_0190_2,"Lampen blinken, Rauch steigt, die Nadel am Druckmesser wandert nach rechts.","Lamps blink, smoke rises, the needle on the pressure gauge creeps to the right."
@@ -7801,7 +7805,7 @@ FI_AUFL_OPA_0230_2,"Auf Kanal 999 ist sie mir aus der Tasche gefallen, direkt in
 FI_AUFL_OPA_0230_3,"Und ich wollte nicht zugeben, wo sie liegt. Vor dem Kater schon gar nicht.",And I didn't want to admit where it was. Least of all in front of the cat.
 FI_AUFL_PIX_0240,Ich hab's gewusst. Seit Kanal 42.,I knew it. Since channel 42.
 FI_AUFL_PIX_0240_2,"Das Hologramm. „Hilf mir, Max.“ Wer hinterlässt eine Notfall-Nachricht in einer Welt, in der er angeblich nie war?","The hologram. ""Help me, Max."" Who leaves an emergency message in a world he has supposedly never been to?"
-FI_AUFL_MAX_0250,Du hast es auf Kanal 999 laut gesagt. Und dann kam der Amboss.,You said it out loud on channel 999. And then came the anvil.
+FI_AUFL_MAX_0250,Du hast es im Comic-Kanal laut gesagt. Und dann kam der Amboss.,You said it out loud on the comic channel. And then came the anvil.
 FI_AUFL_PIX_0260,"Das zählt als Zensur. Ich habe bereits eine Beschwerde im Kopf, und sie ist ausgesprochen scharf formuliert.","That counts as censorship. I already have a complaint in mind, and it is extremely sharply worded."
 FI_AUFL_MAX_0270,"Und Zappmann? Du kennst ihn. Lange Geschichte, hast du geblinkt. Ich hab Zeit.","And Zappmann? You know him. Long story, you blinked. I've got time."
 FI_AUFL_OPA_0280,1977. „Zappis Puppenstube.“ Ich war der Bastel-Onkel. Jeden Samstag.,"1977. ""Zappi's Dollhouse."" I was the crafts uncle. Every Saturday."
@@ -7861,8 +7865,8 @@ FI_WOHN_MAX_0080,"Eine Girlande. Opa hat sie aufgehängt, während ich in der An
 FI_WOHN_MAX_0085,"Die Girlande hängt schief. Opa sagt, das ist Absicht. Oma sagt, das ist Opa. Beide haben recht.",The garland is crooked. Grandpa says it's on purpose. Grandma says it's Grandpa. They're both right.
 FI_WOHN_MAX_0090,"Kleine Geschenke. Eins davon ist eine Fernbedienungshülle. Opa lernt dazu, nur eben langsam.","Little presents. One of them is a remote control cover. Grandpa's learning, just slowly."
 FI_WOHN_MAX_0095,"Ein Geschenk ist in Zeitung eingewickelt, genauer gesagt in die Programmzeitschrift. Ich erkenne Opas Eselsohren.","One present is wrapped in newspaper, the TV guide to be exact. I recognise Grandpa's dog-ears."
-FI_WOHN_MAX_0100,"Oma guckt auf jedem Foto, als hätte jemand ihren Geburtstag vergessen. Jetzt weiß ich endlich, warum.",On every photo Grandma looks like someone's forgotten her birthday. Now I finally know why.
-FI_WOHN_MAX_0105,"Daneben ist noch ein Haken frei, für das erste Foto, auf dem Oma lächelt. Opa sucht gerade die Kamera.","Next to it there's still a free hook, for the first photo where Grandma's smiling. Grandpa's just looking for the camera."
+FI_WOHN_MAX_0100,"Bis auf das Tortenfoto guckt Oma auf jedem Bild, als hätte jemand ihren Geburtstag vergessen. Jetzt weiß ich endlich, warum.","Apart from the cake photo, Grandma looks like someone's forgotten her birthday in every picture. Now I finally know why."
+FI_WOHN_MAX_0105,"Daneben ist noch ein Haken frei, für das zweite Foto, auf dem Oma lacht. Opa sucht gerade die Kamera.","Next to it there's still a free hook, for the second photo where Grandma's laughing. Grandpa's just looking for the camera."
 FI_WOHN_MAX_0110,Das Sofa sieht kleiner aus als heute Mittag. Oder ich bin größer geworden. Beides eher unwahrscheinlich.,The sofa looks smaller than at lunchtime. Or I've grown. Both fairly unlikely.
 FI_WOHN_PIX_0115,"Das Sofa. Mein Revier. Ich habe es euch Menschen ein paar Welten lang überlassen, aus reiner Großzügigkeit.","The sofa. My territory. I left it to you humans for a few worlds, out of sheer generosity."
 FI_WOHN_PIX_0115_2,Die Leihfrist ist jetzt abgelaufen.,The loan period has now expired.

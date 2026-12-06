@@ -344,6 +344,13 @@ func _process(delta: float) -> void:
 ## (wenn eingeschaltet), sonst nichts.
 func zeile(kuerzel: String, schluessel: String, text: String) -> void:
 	if kuerzel in STUMM:
+		# Stumme Figuren brabbeln nie. Hat eine einzelne Zeile doch eine Aufnahme
+		# (Bernd nach dem Tausch, W3_KAM3_BER_0230), spielt sie.
+		var einzeln := stimme_zu(schluessel)
+		if einzeln != null:
+			_stimme.stop()
+			_stimme.stream = einzeln
+			_stimme.play()
 		return
 	if CQKlangEinsatz.hat_laut(kuerzel):
 		return  # Laut statt Stimme: kommt über zeilen_klang()

@@ -106,6 +106,7 @@ const LAUT := {
 	"PIE": "piepsi",
 	"ZOM": "zombie",
 	"LOE": "loewe",
+	"NAS": "schnarchen",  # das Nashorn sagt nur „Chrrrr.“
 }
 
 ## Tonhöhe eines Lauts je Kürzel (1.0 = wie aufgenommen): Die XXL-Ziege meckert tiefer und länger.

@@ -167,7 +167,7 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | fernseher_an | old CRT television turning on with a high whine | Prolog: Fernseher im Wohnzimmer benutzen; auf dem Dachboden, wenn das Bild da ist |
 | kanal_rauschen | TV channel switching static burst | Drehknopf am Zapp-O-Mat benutzen (Prolog, Zwischenspiele, Hilferuf im Finale); Max' Griff zum Knopf vor dem Supermarkt |
 | uhr_ticken | clock ticking in a quiet living room | Grundatmosphäre der Gegenwart: Wohnzimmer, Treppenhaus, Dachboden (Schleife) |
-| schnarchen | soft comical snoring, slow and steady | Welt 1, die schnarchende Beule im Teppich (Wasserschloss); Welt 2, Ciceros Rede im Zeitraffer. Hieß `opa_schnarchen`; Opa schläft im Spiel aber nie |
+| schnarchen | soft comical snoring, slow and steady | Welt 1, die schnarchende Beule im Teppich (Wasserschloss); Welt 2, Ciceros Rede im Zeitraffer; Welt 4, das Nashorn (NAS). Hieß `opa_schnarchen`; Opa schläft im Spiel aber nie |
 | kuehlregal | supermarket refrigerated shelf hum, low and steady, loop | Finale, Supermarkt-Eingang (statt Musik, Schleife) |
 | tuergong | supermarket entrance door chime, two soft electronic notes | Finale, Supermarkt-Eingang: beim Schnitt vor die Tür und wenn sie aufgleitet |
 
@@ -254,32 +254,32 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 
 | Figur | Kürzel | Prompt | Grundton |
 | --- | --- | --- | --- |
-| Max | MAX | German boy, 16, voice just broken, slightly hoarse mid-low pitch, standard German without dialect. Lazy, unhurried tempo, words a little slurred at the ends as if he just got off the sofa. Dry, deadpan teenage sarcasm in the style of a 1990s German comedy adventure dub: never shouts unless forced, punchlines delivered flat with a tiny pause before them, but real feelings break through clearly: panic, disgust, surprise, joy, embarrassment are played out audibly, like a comic radio play. Underneath, a warm, decent kid who cares about his grandpa | lazy sarcastic teen, emotionally expressive, real reactions |
-| Pixel | PIX | Large old tomcat speaking through a cheap collar speaker: mature male voice, deep, smooth and slightly nasal, standard German with very precise diction like an aristocratic butler. Slow, theatrical, every sentence a performance; treats everyone as staff. Condescending and vain, sighs at human stupidity, but a rare dry warmth slips through. Comedy comes from total self-importance | aristocratic, theatrical, big sighs and wounded vanity |
+| Max | MAX | German boy, 16, voice just broken, slightly hoarse mid-low pitch, standard German without dialect. Lazy, unhurried tempo, words a little slurred at the ends as if he just got off the sofa. Dry, deadpan teenage sarcasm in the style of a 1990s German comedy adventure dub: never shouts unless forced, punchlines delivered flat with a tiny pause before them, but real feelings break through clearly: panic, disgust, surprise, joy, embarrassment are played out audibly, like a comic radio play. Underneath, a warm, decent kid who cares about his grandpa | lazy sarcastic teen, sixteen, big teenage reactions |
+| Pixel | PIX | Big old tomcat talking through a cheap collar speaker: mature male voice, deep, smooth, slightly nasal, with a soft cat purr in rolled r's and stretched vowels. Standard German with a light Vorarlberg lilt. Aristocratic butler diction, slow and theatrical, treats everyone as staff, sighs at human stupidity, little hiss when offended, purrs when pleased. Vain and condescending, but a rare dry warmth slips through | aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity |
 | Opa (Konrad) | OPA | German man, about 75, warm raspy voice with a cheerful crack, standard German with a slight homely northern softness. Enthusiastic inventor who jumps from excitement to absent-minded pauses mid-sentence; laughs at his own ideas. Loving grandfather, a bit scatterbrained, quietly sad when his late-forgotten birthday promise comes up | warm, bubbly, scatterbrained, big emotional swings |
 | Ramses | RAM | Young pharaoh, man in his 30s, high tenor voice, hesitant and wobbly, voice cracks upward whenever he must decide something. Nervous over-politeness, starts sentences boldly and loses courage halfway | hesitant, nervous |
 | Archimedes | ARC | Old Greek inventor, about 70, thin high voice, fast breathless speech, gets squeaky when an idea hits him. Constantly distracted by his own thoughts, mutters calculations | excited, breathless, distracted |
 | Cicero | CIC | Pompous Roman orator, man around 50, big booming resonant voice, rolls his words, enjoys long sentences and dramatic pauses. Vain, theatrical, applauds himself | pompous, booming, oratorical |
-| Leonidas | LEO | Young Spartan warrior, man in his 20s, loud rough voice, shouts almost everything like a drill sergeant, very short clipped sentences, chest voice, no subtlety at all. Comic because he is sincere | shouting, clipped, intense |
-| M.U.T.T.I. | MUT | Female computer voice, calm and synthetic, slightly metallic, perfectly even pitch. Speaks like a strict caring mother: sweet, patient, passive-aggressive, the friendlier she sounds the more dangerous | calm, synthetic, passive-aggressive sweet |
-| Schmidt (Agent) | SCH | Male agent, 40s, flat monotone voice, precise and emotionless, every word clipped, a faint echo like in a concrete room | flat, monotone, precise |
+| Leonidas | LEO | Young Spartan warrior, man in his 20s, loud rough voice, shouts almost everything like a drill sergeant, very short clipped sentences, chest voice, no subtlety at all. Comic because he is sincere | shouting drill sergeant, sincere, clipped |
+| M.U.T.T.I. | MUT | Female computer voice, calm and synthetic, slightly metallic, perfectly even pitch. Speaks like a strict caring mother: sweet, patient, passive-aggressive, the friendlier she sounds the more dangerous | sweet synthetic mother, passive-aggressive, one crack of hurt |
+| Schmidt (Agent) | SCH | Male agent, 40s, flat monotone voice, precise and emotionless, every word clipped, speaks in endless run-on sentences without taking a breath, a faint echo like in a concrete room | flat monotone, endless run-on, never breathes |
 | Orakel-Oma | ORA | Old woman, about 80, soft crackling voice, cheerful and knowing, giggles quietly, speaks as if she already knows how the sentence ends | knowing, amused, crackling |
 | Gerd Glück | GER | Game show host, man in his 50s, overexcited bright radio voice, big grin audible in every word, stretches vowels on prizes, fast patter | overexcited, showman, grinning |
 | Erzähler (Tiertort Savanne) | ERZ | Elderly man, soft hushed nature-documentary narrator, calm, very slow and gentle, close to the microphone, admiration in every word | hushed documentary, slow, gentle |
 | Zappmann | ZAP | Smooth TV showman, man in his 40s, velvety charming baritone, polished and cold underneath; later small, tired and lonely | velvety, charming, cold |
-| Zeldina | ZEL | Young woman, about 20, bright clear voice, quick practical speech, a little bossy, confident fantasy heroine who laughs easily and teases Max | bright, quick, confident |
+| Zeldina | ZEL | Young woman, about 20, bright clear voice, quick practical speech, a little bossy, confident fantasy heroine who laughs easily and teases Max | bright, practical, teasing, hands-on |
 | Toadi | TOA | Small nervous man, squeaky high voice, out of breath, talks too fast, always on the edge of panic, little gasps between phrases | squeaky, panicky, breathless |
 | Alwin (Grauwald) | ALW | Very old wizard, warm wobbly voice, slow and distracted, mixes up words, kind grandfatherly humming between thoughts | wobbly, slow, kindly confused |
-| Gollo | GOL | Thin raspy creature voice, whispering, hisses on s sounds, switches between sly flattery and whiny self-pity | raspy, hissing, sly then whiny |
+| Gollo | GOL | Thin raspy creature voice, whispering, hisses on s sounds, switches between sly flattery and whiny self-pity | raspy hissing creature, sly salesman, then whiny |
 | Moderwort (Lord) | MOD | Would-be dark lord, man in his 40s, nasal stuffed-up voice from hay fever, tries hard to sound menacing and deep, cracks into whining when embarrassed, sniffs | fake menacing, nasal, sniffly |
 | Smaugi | SMA | Huge dragon, very deep soft voice, gentle and sentimental, slow, sniffles when moved, more teddy bear than monster | deep, gentle, sentimental |
 | Humbert (Wirt) | HUM | Jolly heavyset innkeeper, loud warm voice, hearty laugh, talks about his swords like about his children | jolly, loud, hearty |
-| Waldemar (Troll) | WAL | Huge bridge troll, very deep rumbling bass, slow, pedantic like a civil servant, quotes rules and paragraphs; secretly theatrical, bursts into musical pathos | deep rumbling, pedantic, secretly theatrical |
+| Waldemar (Troll) | WAL | Huge bridge troll, very deep rumbling bass with chest resonance like a cave, slow, pedantic like a civil servant, quotes rules and paragraphs; secretly theatrical, bursts into musical pathos | huge troll bass, pedantic clerk, secret opera singer |
 | Nachrichtensprecher (im Rauschen) | NSP | Calm formal news anchor, neutral male voice, very even, sounds far away through a radio (Funk-Filter in Audacity) | formal, neutral, distant |
-| Oma | OMA | German woman about 75, firm clear voice, warm but strict, short sentences, never needs to raise her voice, a hint of amusement | firm, warm, strict |
+| Oma | OMA | German woman about 75, firm clear voice, warm but strict, short sentences, never needs to raise her voice, a hint of amusement | firm, calm, quietly powerful, dry amusement |
 | Mutter | MUT | Tired woman in her 40s after a late shift, soft warm voice, speaks quickly, affectionate sigh at the end of sentences | tired, warm, quick |
-| Modell 08/15 (Roboter-Hausmeister) | HAU | Tinny robotic male voice, exaggeratedly polite, flat and even, no regional accent (the Austrian flavour comes only from the written words), metallic echo added in Audacity | robotic, overly polite |
-| Kalle | KAL | Nervous young resistance fighter, man about 20, quick cheeky voice, whispers as if always hiding, laughs at his own jokes | cheeky, whispering, quick |
+| Modell 08/15 (Roboter-Hausmeister) | HAU | Tinny old service robot, male, exaggeratedly polite, gentle Viennese accent and melody (the text is Viennese: Servus, Bursche), cosy and servile, flat robotic rhythm with warm Viennese charm; metallic tone from the filter | polite Viennese robot, servile, cosy |
+| Kalle | KAL | Nervous young resistance fighter, man about 20, quick cheeky voice, whispers as if always hiding, laughs at his own jokes | cheeky whispering rebel, giggles at own jokes |
 | Herr Vier | VIE | Precise friendly man, sing-song counting rhythm, small pause before every number, delighted by order | sing-song, precise, delighted |
 | Morphäus | MOR | Calm deep male voice speaking in riddles, long pauses, slightly amused, soft like a man in a cardigan | calm, deep, cryptic |
 | Deckert | DEC | Gravelly tired detective, slow, narrates his own life in noir style, sounds like rain on a window | gravelly, noir, weary |
@@ -287,11 +287,12 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 | Dr. Werbepause | WER | Hyperactive TV salesman, fast and loud, every sentence an exclamation, slightly hoarse from shouting prices | hyperactive, loud salesman |
 | Hyäne | HYA | A female voice held unnaturally flat and serious, lips pressed, tiny suppressed squeaks between words; bursts into wild cackling only in the marked lines | suppressed giggles, forced serious |
 | Hermes | HER | Smooth fast-talking young messenger, breathless from running, salesman charm, always in a hurry | fast, breathless, charming |
-| Sphinx | SPH | Deep ancient female voice with a slow echo, bored and mysterious, sighs audibly at wrong answers | ancient, bored, mysterious |
+| Sphinx | SPH | Deep ancient female voice, very slow, bored and mysterious, sighs audibly at wrong answers, enjoys wordplay; the echo comes from the filter (stimmen.yaml), not from the voice | ancient, bored, mysterious, sly wordplay |
 | Flimmer | FLI | Small cheerful voice made of TV static, crackly and bright, short bursts, pitch jumps like a bad signal, glitchy stutter added in Audacity | crackly, bright, jumpy |
 | Nebet (Köchin) | NEB | Busy middle-aged cook, warm husky voice, talks fast while chopping, proud of every dish, tastes words like food | busy, warm, proud |
 | Sobek (Fährkrokodil) | SOB | No words, only sounds: low contented crocodile rumbles, a happy snort and a slow yawn, like a big friendly dog; generated as sound effects, not speech | |
 | Tiro | TIR | Quiet overworked scribe, thin precise voice, mumbles abbreviations, speeds up when nervous, clears his throat before lying | thin, mumbling, overworked |
+| Hofkater | HOF | Proud Egyptian temple cat with a voice: lean male voice, cool and sharp, slightly hissing on s, formal and haughty like a priest, clearly brighter and snappier than Pixel; deflates into small and unsure when outdone. Hisses stay sound effects | haughty temple cat, cool, deflates when outdone |
 | Brian | BRI | Exhausted ordinary young man, flat tired voice, relieved sighs, every sentence sounds like the end of a very long day | exhausted, flat |
 
 **Nebenstimmen:** Alle übrigen Figuren mit Sprecherkürzel bekommen keinen eigenen Voice-Design-Prompt, sondern eine Variante einer Stimme oben (Tonhöhe und Tempo verändert, Filter in Audacity), Laute als Geräusch oder Brabbel-Laute. Abschnitt wie in den Welt-Tabellen.
@@ -310,26 +311,25 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 | ZIE | Schmiede-Ziege | welt-1 | Laute als Geräusch (Meckern, siehe Geräusche Welt 1) |
 | XXL | XXL-Ziege | welt-1 | Laute als Geräusch (tieferes, langes Meckern) |
 | SWA | Schwan | welt-1 | Laute als Geräusch (Fauchen) |
-| BRU | Brunnen | welt-1 | Variante von Smaugi (SMA), mit Hall wie aus einem Schacht |
+| BRU | Brunnen | welt-1 | Variante von M.U.T.T.I. (MUT), Ansagestimme, Schacht-Filter |
 | GRA | Grammophon | welt-1 | Variante von Humbert (HUM), mit Trichter-Filter in Audacity |
 | SPI | Spiegel | welt-1 | Variante von Moderwort (MOD), ohne Schnupfen, mit Glas-Hall |
-| TUE | Geheimtür | welt-1 | Brabbel-Laute mit Kichern |
+| TUE | Geheimtür | welt-1 | Variante von Toadi (TOA), höher |
 | FAE | Fährmann | welt-2 | Variante von Tiro (TIR), tiefer und langsamer |
 | STM | Steinmetz | welt-2 | Variante von Leonidas (LEO), ruhiger |
-| HOF | Hofkater | welt-2 | Laute als Geräusch (Fauchen, siehe Geräusche Max und Pixel), keine Worte |
 | SCH | Schreiber | welt-2 | Variante von Tiro (TIR), höher |
 | FAW | Fächerwedler | welt-2 | Variante von Ramses (RAM), tiefer |
 | HIE | Hieron | welt-2 | Variante von Cicero (CIC), langsamer und königlich |
 | GRI | Grieche | welt-2 | Variante von Leonidas (LEO), leiser |
 | TOU | Tourist | welt-2 | Variante von Cicero (CIC), höher und schneller |
 | TOI | Römische Touristin | welt-2 | stumm (spricht nicht), keine Stimme |
-| PHI | Philosoph | welt-2 | Variante von Archimedes (ARC), langsamer |
+| PHI | Philosoph | welt-2 | Variante von Kommissar (KOM), lauter |
 | MUS | Straßenmusiker | welt-2 | stumm (spricht nicht), keine Stimme |
 | BE1 | Beamter 1 | welt-2 | Variante von Tiro (TIR), monoton |
 | BE2 | Beamter 2 | welt-2 | Variante von Tiro (TIR), tiefer und monoton |
 | SKR | Schildkröte | welt-2 | stumm (spricht nicht), keine Stimme |
 | ZER | Zeremonienmeister | welt-2 | Variante von Cicero (CIC), feierlich |
-| VOL | Ägypter | welt-2 | Brabbel-Laute (Menge) |
+| VOL | Ägypter | welt-2 | Variante von Ramses (RAM), tiefer; als Menge: zweite Fassung mit anderer Tonhöhe darunterlegen (von Hand) |
 | WEI | Weinender Mann | welt-3 | Variante von Deckert (DEC), schluchzend |
 | FRA | Frau mit Regenschirm | welt-3 | Variante von Orakel-Oma (ORA), jünger und schneller |
 | MUS | Straßenmusiker | welt-3 | Variante von Morphäus (MOR), heller |
@@ -340,7 +340,8 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 | RAD | Radio | welt-3 | Variante von Nachrichtensprecher (NSP), mit Radio-Filter |
 | KLO | Klon | welt-3 | Variante von Schmidt (SCH), etwas höher |
 | TUR | Die Tür | welt-3 | Variante von Herr Vier (VIE), aufgeregt |
-| BER | Bernd | welt-3 | stumm (seine Zeilen sind „…“), keine Stimme |
+| BER | Bernd | welt-3 | Variante von Morphäus (MOR), tiefer |
+| KUC | Kuckucksuhr | welt-3 | Variante von Orakel-Oma (ORA), höher, blechern |
 | POR | Portalgerät | welt-3 | Variante von M.U.T.T.I. (MUT), Ansagestimme mit Elektronik-Filter |
 | EXP | Trödel-Experte | welt-4 | Variante von Deckert (DEC), freundlicher |
 | VAT | Sitcom-Vater | welt-4 | Variante von Humbert (HUM), mit Lachkonserve |
@@ -349,7 +350,7 @@ Empfehlung: erst ohne Stimmen entwickeln. Entschieden wird spätestens zu Beginn
 | LOE | Löwe | welt-4 | Laute als Geräusch (Brüllen), keine Worte |
 | GEP | Gepard | welt-4 | Variante von Hermes (HER), noch schneller |
 | GEI | Geier | welt-4 | Variante von Hyäne (HYA), eitel und langsamer |
-| NAS | Nashorn | welt-4 | Variante von Waldemar (WAL), schläfrig |
+| NAS | Nashorn | welt-4 | Laute als Geräusch (Schnarchen), keine Worte |
 | FLA | Flamingos | welt-4 | Variante von Hyäne (HYA), höher, als Tratsch |
 | ZOM | Zombie | welt-4 | Laute als Geräusch (Stöhnen, siehe Geräusche Welt 4) |
 | GST | Geist | welt-4 | Brabbel-Laute („Buuh“), hoch und ängstlich |
@@ -383,7 +384,7 @@ Opas Hologramm in Welt 3 ist Opas Stimme mit Funk-Filter und leichtem Rauschen i
 4. `python3 tools/vertonung.py geraeusche --los` erzeugt alle fehlenden Geräusche aus den Tabellen oben in drei Varianten (ElevenLabs), Auswahl wieder über die Hörseite.
 5. `python3 tools/vertonung.py` (läuft auch in der CI) prüft: jede Sprechblase hat eine Figur in den Stimmen-Tabellen, jede Sprechanweisung eine Zeile im Skript. Es meldet Aufnahmen, deren Text sich seither geändert hat; `erzeugen` macht genau diese neu.
 
-**Anbieter je Figur:** `anbieter` in `stimmen.yaml` ist der Standard, `anbieter_je_figur` nennt Ausnahmen. Eingestellt (Sebastian, 6.12.2026): Alle Figuren sprechen mit Fish Drama 3, nachdem dessen Proben deutlich besser klangen (vorher, 24.11.: Max, Pixel und Opa mit ElevenLabs). Gewählt: Max „sebi“, Opa „Freundlicher Opa“ (Bibliotheksstimmen); Pixel soll eine Mischung aus „Stoische Gewohnheiten“ und dem Kater „Lauser“ mit Vorarlberger Färbung werden, das geht nur als eigene Stimme (Stimmentwurf). Varianten folgen ihrer Hauptfigur (der Sitcom-Sohn als Variante von Max also ElevenLabs). `vorschlagen` und `erzeugen` wählen den Anbieter je Figur selbst; `--anbieter` überschreibt das für einen Lauf, etwa für den Blindtest. Beide Anbieter laufen durch dieselbe Lautheitsangleichung, ein Unterschied im Klang bleibt trotzdem möglich und gehört in den Blindtest.
+**Anbieter je Figur:** `anbieter` in `stimmen.yaml` ist der Standard, `anbieter_je_figur` nennt Ausnahmen. Eingestellt (Sebastian, 6.12.2026): Alle Figuren sprechen mit Fish Drama 3, nachdem dessen Proben deutlich besser klangen (vorher, 24.11.: Max, Pixel und Opa mit ElevenLabs). Gewählt: Max „sebi“, Opa „Freundlicher Opa“ (Bibliotheksstimmen); Pixel soll eine Mischung aus „Stoische Gewohnheiten“ und dem Kater „Lauser“ mit Vorarlberger Färbung werden, das geht nur als eigene Stimme (Stimmentwurf). Varianten folgen ihrer Hauptfigur (der Sitcom-Sohn als Variante von Max spricht also mit „sebi“). `vorschlagen` und `erzeugen` wählen den Anbieter je Figur selbst; `--anbieter` überschreibt das für einen Lauf, etwa für den Blindtest. Beide Anbieter laufen durch dieselbe Lautheitsangleichung, ein Unterschied im Klang bleibt trotzdem möglich und gehört in den Blindtest.
 
 **Nebenfiguren:** Eine „Variante von …“ spricht mit der gewählten Stimme der Hauptfigur. Tonhöhe, Tempo und Filter (Hall, Funk, Blech, Trichter) setzt ffmpeg danach, Wörter wie „schläfrig“ oder „flüsternd“ werden zur Sprechanweisung. Was das Werkzeug nicht kann (Flimmers Stottern), meldet die Prüfung zum Nacharbeiten in Audacity. Trägt eine Variante nicht, kommt die Figur unter `eigene_stimme` in `stimmen.yaml` und bekommt eigene Vorschläge (Rebellin ist schon eingetragen). Laute, Brabbel-Laute und stumme Figuren werden nicht gesprochen.
 
@@ -396,7 +397,7 @@ Opas Hologramm in Welt 3 ist Opas Stimme mit Funk-Filter und leichtem Rauschen i
 | ElevenLabs TTS v4 | 80 $ je Mio. Zeichen |
 | ElevenLabs Soundeffekte | etwa 0,12 $ je Minute |
 | ElevenLabs Musik | etwa 0,14 $ je Minute |
-| Fish S2.1 Pro / Drama 3 | 15 $ / 50 $ je Mio. UTF-8-Bytes (Drama 3 bis 30.11.2026 für 10 $); Stimmentwurf 0,01 $; Abo-Credits gelten nicht für die API |
+| Fish S2.1 Pro / Drama 3 | 15 $ / 50 $ je Mio. UTF-8-Bytes (Drama 3 bis 14.12.2026 für 10 $); Stimmentwurf 0,01 $; Abo-Credits gelten nicht für die API |
 | Gemini 3.8 Flash TTS | 0,50 $ je Mio. Text-Tokens und 9 $ je Mio. Audio-Tokens (25 je Sekunde), ab 1.1.2027 das Doppelte; nur 30 feste Stimmen |
 | VoxCPM2, Stable Audio Open, ACE-Step (lokal) | 0 $, nur Strom und Zeit |
 

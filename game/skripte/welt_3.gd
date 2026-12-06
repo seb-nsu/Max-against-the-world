@@ -2140,11 +2140,11 @@ func ansehen_kochbuch(obj, _x) -> bool:
 
 
 ## Kuckucksuhr: Der Kuckuck ruft „Milch!“ als Sprechblase an der Uhr statt als Erzählzeile oben im
-## Bild (Review 20.11., W3-R07-02). Er ist ein Geräusch, keine Figur: Die Blase kommt über die
-## Objektstimme der Uhr (wie Brunnen und Spiegel in Welt 1), ohne Sprecheraufnahme.
+## Bild (Review 20.11., W3-R07-02). Die Blase kommt über die
+## Objektstimme der Uhr (wie Brunnen und Spiegel in Welt 1), mit eigener kleiner Stimme (KUC).
 func benutzen_kuckucksuhr(obj, _x) -> bool:
 	await _sag("W3_KUCH_NAR_0610")
-	const RUF := "W3_KUCH_NAR_0615"
+	const RUF := "W3_KUCH_KUC_0615"
 	Spiel.protokoll.append(RUF)
 	Spiel.zeile_gesagt.emit(RUF)
 	if not Spiel.testmodus and obj is PopochiuClickable:

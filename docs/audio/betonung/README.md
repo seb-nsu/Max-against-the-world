@@ -1,11 +1,12 @@
 # Sprechanweisungen je Zeile
 
 Eine CSV-Datei je Abschnitt (`P0.csv`, `W1.csv` … `FI.csv`, `SYS.csv`) mit den Spalten
-`ID,Betonung,Versuche,Betont`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
+`ID,Betonung,Versuche,Betont,Sprechtext,Filter`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
 die es im Skript nicht mehr gibt.
 
 - **ID:** Zeilen-ID aus dem Skript (gilt für alle Blasen einer Kaskade) oder der Dateiname einer
-  einzelnen Blase mit `_2`, `_3`.
+  einzelnen Blase mit `_2`, `_3`. Steht beides da, gilt der Eintrag der Blase; leere Felder kommen
+  aus dem Eintrag der Zeilen-ID.
 - **Betonung:** kurze englische Anweisungen mit Komma, so wie man sie einem Sprecher sagt:
   `bored, sighs`, `whispering`, `triumphant, fast`, `deadpan`, `cracks up at the end`. Englisch,
   weil die Modelle damit am verlässlichsten arbeiten (Prompt-Regel in `04-audio.md`). Leer heißt:
@@ -14,7 +15,19 @@ die es im Skript nicht mehr gibt.
   auf der Hörseite gewählt werden kann.
 - **Betont:** optional ein Wort oder eine Wortgruppe aus der Zeile, auf der die Pointe liegt.
   Bei Fish (Drama 3) wird es als `<emphasis>…</emphasis>` gesendet, bei anderen Anbietern
-  ignoriert. Sparsam setzen, höchstens eins je Zeile.
+  ignoriert. Sparsam setzen, höchstens eins je Zeile. Es zählt nur das ganze Wort, nie ein Teil
+  eines längeren Wortes („Ei“ trifft nicht „Einzige“). Steht das Wort mehrmals im Satz, gilt das
+  erste; `Wort#2` wählt das zweite. Das Wort muss so im Sprechtext stehen (also „neunzehnhundert…“
+  statt „1977“). Die Prüfung meldet Wörter, die fehlen, und weist auf Mehrfachtreffer ohne `#N` hin.
+- **Sprechtext:** optional, was gesprochen wird, wenn es vom Bildschirmtext abweicht: Zahlen und
+  Kürzel ausgeschrieben („Kanal neunhundertneunundneunzig“, „Doktor Werbepause“, „Doppel-A“),
+  Großbuchstaben als normale Schreibung (die Lautstärke steht in der Betonung, das Wort in Betont),
+  buchstabierte Lichterketten-Sätze als langsam getippte Wörter. `-` heißt: nicht vertonen (reine
+  „…“-Zeilen als Pause, Lieder kommen aus dem Lied, Fauchen als Geräusch). Auf der Zeilen-ID einer
+  Kaskade mit ` // ` je Blase; ohne `//` gilt er nur für die erste Blase. Die Prüfsumme für „veraltet“
+  rechnet mit dem Sprechtext.
+- **Filter:** optional, mit Komma: `dumpf` (durch Decke oder Tür), `funk`, `hall`, `schacht`,
+  `blech`, `trichter`, `rauschen`, `tonhoehe`, `tempo`. Kommt zu den Filtern der Figur dazu.
 
 **Grundton und Format für Fish (Drama 3):** Der Grundton einer Figur steht in der Stimmentabelle
 in `04-audio.md` (Spalte Grundton) und gilt für jede ihrer Zeilen, damit die Figur im ganzen Spiel

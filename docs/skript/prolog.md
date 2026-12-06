@@ -78,7 +78,7 @@ Durchgang zwischen Wohnzimmer und Dachboden, mehrere Ansehen-Objekte und die Tre
 | P0\_TREP\_MAX\_0020 | Max | Draußen ist bestes Wetter. Drinnen ist es, wenn man sich die Tapete ansieht, ungefähr 1987. | Ansehen: Fenster |
 | P0\_TREP\_MAX\_0025 | Max | Auf der Fensterbank stand mal ein Kaktus. Opa hat ihn jeden Tag gegossen. Ich glaube, daran ist er gestorben. | Ansehen: Fenster, zweites Mal |
 | P0\_TREP\_MAX\_0030 | Max | Jede Stufe knarrt in einer anderen Tonart. Opa nennt das seine Alarmanlage, und sie funktioniert. | Ansehen: Treppe |
-| P0\_TREP\_MAX\_0035 | Max | Die siebte Stufe knarrt in Moll. Über die steig ich immer drüber, ohne WLAN bin ich schon traurig genug. | Ansehen: Treppe, zweites Mal |
+| P0\_TREP\_MAX\_0035 | Max | Die siebte Stufe knarrt in Moll. Über die steig ich immer drüber. Ohne WLAN bin ich schon traurig genug. | Ansehen: Treppe, zweites Mal |
 | P0\_TREP\_MAX\_0040 | Max | Am Ende passt er mir noch, und dann muss ich auch Opas Hobbys übernehmen. Der Hut bleibt am Haken. | Benutzen: Hut am Haken |
 | P0\_TREP\_MAX\_0045 | Max | Ich hab ihn kurz aufgesetzt. Er rutscht mir bis über die Augen. Opa hat einen großen Kopf. Oma sagt das auch, meint aber was anderes. | Benutzen: Hut am Haken, zweites Mal |
 | P0\_TREP\_MAX\_0050 | Max | Das Fenster geht nicht auf, seit ich denken kann. Opa sagt, sonst kommt die Gegenwart rein. | Benutzen: Fenster |
@@ -161,7 +161,7 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | P0\_DACH\_OPA\_1360 | Opa | Alles, was du anfasst, ohne es dir vorher anzusehen. Ansehen kostet nichts, Junge. Anfassen manchmal die Augenbrauen. | Hinweis auf den Rechtsklick |
 | P0\_DACH\_MAX\_1362 | Max | Opa, was hat es mit dem roten Kreis auf sich? | Option Opa (bleibt); nach der Nahansicht Kalender, nur vor P3 |
 | P0\_DACH\_OPA\_1364 | Opa | Der Kreis? Ach, der. Das ist … ein Kreis. Kreise sind wichtig. Sie sind rund. Ja. Genau. | weicht aus, schaut weg |
-| P0\_DACH\_PIX\_1366 | Pixel | Er lügt, und ich rieche es. Lügen riechen bei Menschen immer ein wenig nach Angst. // Bei deinem Großvater riecht sie außerdem nach Kalender. Ich wusste nicht, dass Kalender riechen. | Hinweis auf Omas Geburtstag, Kaskade |
+| P0\_DACH\_PIX\_1366 | Pixel | Er lügt, und ich rieche es. Lügen riechen bei Menschen immer ein wenig nach Angst. // Die Lüge deines Großvaters riecht außerdem nach Kalender. Ich wusste nicht, dass Kalender riechen. | Hinweis auf Omas Geburtstag, Kaskade |
 | P0\_DACH\_MAX\_1370 | Max | Ich muss noch was anderes machen. | Option Opa, beendet das Gespräch |
 | P0\_DACH\_OPA\_1380 | Opa | Dann mach. Der Fernseher läuft nicht weg. Hoffe ich jedenfalls. | sieht den Zapp-O-Mat prüfend an |
 | P0\_DACH\_MAX\_1390 | Max | Kommst du mit? | Option Pixel; nach P1 |
@@ -189,7 +189,7 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | P0\_DACH\_OPA\_0230 | Opa | Den kriegst du so nicht weg. Der Kater schläft wie ein Stein. Wie ein sehr beleidigter Stein. | nach zwei Versuchen |
 | P0\_DACH\_MAX\_0240 | Max | Opas Werkzeugkiste: Schraubenzieher, Draht und eine Rolle Pfefferminz. Opa hat ein ganz eigenes System. | Ansehen: Werkzeugkiste |
 | P0\_DACH\_MAX\_0245 | Max | Unter dem Draht liegt ein Zettel: „Werkzeug für Notfälle. Und für Pixel.“ Ich glaube, das meint dasselbe. | Ansehen: Werkzeugkiste, zweites Mal |
-| P0\_DACH\_MAX\_0260 | Max | Auf der Werkbank liegt ein Dosenöffner zum Kurbeln, zwischen einer halben Zahnbürste und einem halben Regenschirm. Der ist wenigstens ganz. | Nehmen: Dosenöffner |
+| P0\_DACH\_MAX\_0260 | Max | Auf der Werkbank liegt ein Dosenöffner zum Kurbeln, zwischen einer halben Zahnbürste und einem halben Regenschirm. // Der Dosenöffner ist wenigstens ganz. | Nehmen: Dosenöffner |
 | P0\_DACH\_MAX\_0270 | Max | Die Dose ist zu, und ich hab ehrlich keine Lust, sie mit den Zähnen aufzumachen. | Thunfischdose auf Pixel (noch zu) |
 | P0\_DACH\_MAX\_0280 | Max | Und … Zisch. | Dosenöffner mit Thunfischdose; die Dose ist jetzt offen (Schalter P0\_DOSE\_OFFEN), Pixel schläft weiter |
 | P0\_DACH\_MAX\_0282 | Max | Puh, das riecht man bestimmt durchs ganze Haus. Wenn Pixel davon nicht wach wird, muss ich ihm die Dose wohl unter die Nase halten. | nach 0280 |
@@ -473,7 +473,7 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_PIX\_0210 | Pixel | Ich könnte dir helfen. Ich könnte aber auch schlafen. // Du darfst raten, wofür ich mich entscheide. Ein Tipp: Es hat mit Augenzumachen zu tun. |
 | SYS\_ERS\_PIX\_0220 | Pixel | In meiner Jugend hat man so etwas einfach vom Tisch gestoßen. // Das war keine Lösung, aber es hat ungemein entspannt. |
 | SYS\_ERS\_PIX\_0230 | Pixel | Meine Vorfahren wurden am Nil als Götter verehrt. // Ich glaube kaum, dass sie dafür so etwas getan haben. |
-| SYS\_ERS\_PIX\_0240 | Pixel | Ich bin ein Kater, kein Schraubenzieher. Diese Verwechslung passiert in diesem Haus erstaunlich oft. |
+| SYS\_ERS\_PIX\_0240 | Pixel | Ich bin ein Kater, kein Schraubenzieher. Diese Verwechslung passiert dir in meiner Gegenwart erstaunlich oft. |
 | SYS\_ERS\_PIX\_0250 | Pixel | Das ist eine Frage für Menschen. Ich bin nur wegen des Fisches dabei. |
 | SYS\_ERS\_PIX\_0260 | Pixel | Miau. Das war übrigens ein Nein. Ein höfliches, aber ein sehr bestimmtes. |
 | SYS\_ERS\_PIX\_0270 | Pixel | Dafür müsste ich aufstehen, mich strecken und meine Haltung aufgeben. // Also nein. |
@@ -512,7 +512,7 @@ Ab dem dritten Ansehen desselben Objekts im selben Zustand zufällig gezogen, ni
 | SYS\_WDH\_MAX\_0180 | Max | Ich klick noch mal drauf. Das Universum klickt nicht zurück. |
 | SYS\_WDH\_MAX\_0190 | Max | Manche Dinge muss man dreimal ansehen. Das hier gehört nicht dazu. |
 | SYS\_WDH\_MAX\_0200 | Max | Okay. Ich hab's. Ich hab's wirklich. |
-| SYS\_WDH\_PIX\_0010 | Pixel | Du hast es dir jetzt dreimal angesehen. Ich zähle mit, // weil ich sonst, wie du vielleicht bemerkt hast, nichts zu tun habe. |
+| SYS\_WDH\_PIX\_0010 | Pixel | Du hast es dir schon wieder angesehen. Ich zähle mit, // weil ich sonst, wie du vielleicht bemerkt hast, nichts zu tun habe. |
 | SYS\_WDH\_PIX\_0020 | Pixel | Es ist immer noch langweilig. Ich habe dafür eigens ein Auge aufgemacht, und es hat sich nicht gelohnt. |
 | SYS\_WDH\_PIX\_0030 | Pixel | Wenn du es noch einmal ansiehst, schlafe ich ein. // Aus Protest. |
 | SYS\_WDH\_PIX\_0040 | Pixel | Ich habe es mir angesehen, und es hat nicht geschnurrt. Für mich ist der Fall damit erledigt. |
@@ -520,7 +520,7 @@ Ab dem dritten Ansehen desselben Objekts im selben Zustand zufällig gezogen, ni
 | SYS\_WDH\_PIX\_0060 | Pixel | Ich kenne das schon. Ich kenne alles schon. Das bringt es mit sich, wenn man ein Kater ist. |
 | SYS\_WDH\_PIX\_0070 | Pixel | Starr nicht so. Starren ist meine Disziplin, // und ich mache das seit Jahren auf einem Niveau, das du nicht erreichen wirst. |
 | SYS\_WDH\_PIX\_0080 | Pixel | Nichts Neues. Wenn sich etwas ändert, sage ich Bescheid. // Das ist gelogen, ich sage nie Bescheid. Aber es klingt nett. |
-| SYS\_WDH\_PIX\_0090 | Pixel | Das ist das dritte Mal. Beim vierten Mal lege ich mich drauf, und dann gehört es mir. |
+| SYS\_WDH\_PIX\_0090 | Pixel | Schon wieder. Beim nächsten Mal lege ich mich drauf, und dann gehört es mir. |
 | SYS\_WDH\_PIX\_0100 | Pixel | Hinsehen wird überschätzt. Riechen ist die Zukunft. |
 
 ## 9c. Plauderoptionen erschöpft (PLA)
@@ -534,4 +534,4 @@ Einmal je Figur, beim ersten Klick auf sie, nachdem alle ihre Plauderoptionen ve
 | SYS\_PLA\_MAX\_0030 | Max | Smalltalk aufgebraucht. Für einen Teenager war das ziemlich viel. |
 | SYS\_PLA\_MAX\_0040 | Max | Ich hab alle lustigen Fragen gestellt. Die ernsten heb ich mir für den Notfall auf. |
 | SYS\_PLA\_MAX\_0050 | Max | Mehr Witz hab ich gerade nicht im Inventar. |
-| SYS\_PLA\_MAX\_0060 | Max | Okay, ich hab ihn komplett durchgefragt. Das war ein Quiz, bei dem es nichts zu gewinnen gab. |
+| SYS\_PLA\_MAX\_0060 | Max | Okay, ich hab wirklich alles gefragt, was man fragen kann. Das war ein Quiz, bei dem es nichts zu gewinnen gab. |

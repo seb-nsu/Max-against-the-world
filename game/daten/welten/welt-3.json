@@ -429,6 +429,14 @@
    "spielbar": false
   },
   {
+   "id": "kuckucksuhr",
+   "name": "Kuckucksuhr",
+   "kuerzel": "KUC",
+   "raum": "kueche_orakel",
+   "groesse_px": 0,
+   "spielbar": false
+  },
+  {
    "id": "tuer",
    "name": "Die Tür",
    "kuerzel": "TUR",
