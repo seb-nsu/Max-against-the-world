@@ -11,7 +11,7 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
 | aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |
 | godot-ai 4.4.2 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), nicht im Export |
-| ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py` | eingerichtet 5.12., noch kein Stück im Spiel |
+| ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py` | eingerichtet 5.12.; seit 6.12. Entwürfe für alle Musik, Jingles und Geräusche im Spiel (`tools/ton_ace_step.py`), Lizenz offen |
 
 ## Einrichten
 
@@ -85,6 +85,7 @@ python E:\Claude\Spiele-Basis\werkzeuge\skripte\ace_step.py --tags "[Instrumenta
 - Auf dem Spiele-PC ist `python` nicht im PATH (öffnet nur den Store-Hinweis): dort `py` nehmen (Python 3.12), auch für die Befehle aus `ton.md` (6.12.).
 - Erst zu den Rohdaten erzeugen (`assets\max\generiert\ace-step\`), nicht direkt nach `game/`: Neben jede Datei kommt eine `.json`, und meist braucht es mehrere Versuche. Die gewählte Fassung als `game/audio/musik/<id>.ogg` kopieren (`tools/audio_liste.py --pruefen` meldet sonst falsche Namen).
 - Gesungene Stücke: `--text-datei <lied>.txt --sprache de`.
+- Ganzer Stapel (6.12.): `py tools/ton_ace_step.py auftraege` liest alle Aufträge aus `04-audio.md`, `erzeugen` ruft `ace_step.py` je Auftrag auf (vorhandene `.flac` werden übersprungen), `nachbearbeiten` schneidet, normalisiert und schreibt `game/audio/**/<id>.ogg`. Stumme Läufe erkennt es und nimmt die lauteste Fassung `<id>_vN.flac`. Auf dem PC heißt Python `py`.
 - Die `.json` (Prompt, Seed, Modell, Datum) bleibt bei den Rohdaten; den gewählten Lauf mit `python3 tools/ki_protokoll.py eintragen --werkzeug "ACE-Step 1.5 turbo (ComfyUI)" --prompt "…" --kosten 0 --datei …` ins KI-Protokoll schreiben.
 - Lizenztext und Modellkarte vom Erzeugungstag neben die Musik legen (Regel aus `04-audio.md`).
 
