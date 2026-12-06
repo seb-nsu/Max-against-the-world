@@ -145,7 +145,9 @@ bei Zeilen, deren Witz im Understatement liegt, ebenfalls.
 **E. Klangbild und Stimmentwurf (je Figur, nicht je Zeile)**
 18. Passt der Prompt in der Stimmentabelle zu dem, wie die Figur im Skript tatsächlich spricht?
     Widersprüche (Prompt „flüstert immer“, Skript lauter Ausrufe)?
-19. Schreibe für jede Figur mit mehr als 10 Zeilen einen **Stimmentwurf für Fish voice-design-1**
+19. Schreibe für **jede** Figur mit Sprecherkürzel einen **Stimmentwurf**: wie sie klingt (Alter, Tonhöhe,
+    Klangfarbe, Tempo), Dialekt oder Akzent, Sprachstil, Betonungsmuster. Für Figuren mit eigener Stimme
+    dazu einen Prompt für Fish voice-design-1
     (Englisch, 1–3 Sätze, max. 400 Zeichen): Alter, Geschlecht, Tonhöhe, Klangfarbe, Tempo, Akzent,
     Eigenheiten, ein Beispielgefühl. Berücksichtige die Rückmeldungen oben (Max hörbar 16,
     Pixel katzenhaft mit Vorarlberger Färbung, Opa so lassen). Keine echten Personen nachahmen.
@@ -189,7 +191,7 @@ Codex: `E:\Codex\2026-12-06\sprachpruefung\`):
 
 **2. `abschnitte.md`**: je Abschnitt der kurze Bericht aus Schritt 4.
 
-**3. `stimmen.md`**: je Figur (mehr als 10 Zeilen) eine Tabelle: Figur, Kürzel, Zeilen, Befund zum
+**3. `stimmen.md`**: für alle Figuren eine Tabelle (Nebenstimmen dürfen kurz sein): Figur, Kürzel, Zeilen, Befund zum
 heutigen Prompt/Grundton, Stimmentwurf voice-design-1 (Englisch), neuer Grundton (falls nötig).
 
 **4. `bericht.md`** (höchstens 2 Seiten): die 10 wichtigsten Befunde, Zahlen je Schwere und Abschnitt,
