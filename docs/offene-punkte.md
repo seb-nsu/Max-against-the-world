@@ -12,6 +12,8 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 | S7 | Gewerbe und Steuer | Sebastian, vor der Steam-Seite: Gewerbe anmelden, Steuernummer, Steuerberater-Erstgespräch (Kleinunternehmerregelung, Steam-Steuerinterview) | `03-produktion.md` (Rechtliches) |
 | S10 | Registersuche zum Titel „Couch Quest“ in DPMAregister und EUIPO eSearch (Klassen 9, 28, 41) | Sebastian sucht und schickt das Ergebnis; danach mit Datum eintragen | `03-produktion.md` (Rechtliches), `01-konzept.md` (Rechtscheck) |
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
+| F1 | Test mit fünf Fremden (Prolog und Welt 1 bis R4, Telemetrie und Beobachtungsbogen) ist nie gelaufen; davon hängen P3 und P9 ab | Sebastian sucht Tester, Claude wertet mit `tools/telemetrie_auswertung.py` aus | `test/beobachtungsbogen.md`, `03-produktion.md` (Testen) |
+| F2 | Zwei Listen mit offenen Fragen stehen außerhalb dieser Datei: `grafik/gesten-regie.md` („Offene Fragen an Sebastian“, 21 Fragen, vermutlich durch den Einbau meist beantwortet) und `05-spielsysteme.md` („Offene Entscheidungen“, dort zusätzlich die Frage, ob das Zustandssystem für Code-Sicht und Fernbedienung dieselben Schalter wie Speichern und Hinweise nutzt) | Claude gleicht beide mit dem Spiel ab, streicht Beantwortetes und trägt Rest hier ein | `grafik/gesten-regie.md`, `05-spielsysteme.md` |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
 
