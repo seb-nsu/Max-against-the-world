@@ -373,4 +373,4 @@ Während einer Zwischensequenz, eines Gesprächs oder eines Minispiels merkt sic
 - [x] Text in Spielauflösung lassen oder gleich die Ebene in doppelter Auflösung bauen: entschieden am 8. November 2026, Text bleibt in Spielauflösung; die Ebene in doppelter Auflösung kommt nur als Option „Große Schrift“.
 - [ ] Wartezeiten der Hinweise (30 und 60 Sekunden) nach dem ersten Test mit Fremden anpassen
 - [ ] Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste
-- [ ] Prüfen, ob das gemeinsame Zustandssystem für Code-Sicht und Fernbedienung (Produktion, System 1) dieselben Schalter wie Speichern und Hinweise nutzt; das wäre die einfachste Lösung
+- [x] Gemeinsames Zustandssystem für Code-Sicht und Fernbedienung: geprüft am 6. Dezember 2026. Beide schreiben in den Autoload `Zustand` (`game/skripte/zustand.gd`), den auch Speichern (`Zustand.speichern()`) und Hinweise (`hinweise.gd`) lesen; es gibt keine zweiten Schalter.

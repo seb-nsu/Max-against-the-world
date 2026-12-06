@@ -98,7 +98,7 @@ func _durchlauf() -> void:
 	# Nach dem Finaltag: Jetzt gelten die anderen Zeilen.
 	Z.loese("R13")
 	await _geh("sphinx")
-	await _ansehen("nase")
+	await _ansehen("nase_im_sand")  # die Klickfläche liegt jetzt bei der Nase im Sand
 	_pruefe(_gesagt("W2_SPHX_MAX_0110"), "Sphinx nach dem Finaltag: „Die Nase liegt im Sand.“")
 	await _geh("agora")
 	await _ansehen("venusstatue")

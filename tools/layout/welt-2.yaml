@@ -190,14 +190,14 @@ sphinx:
     sphinx_figur: [424, 282]
   alias:
     sphinx: sphinx_figur
-    nase_im_sand: nase
   hotspots:
     schreibpult: {rect: [280, 178, 78, 57], gehe: [318, 270], name: Schreibpult}
     zerknuellte_papyri: {rect: [258, 220, 117, 25], gehe: [318, 270], name: Zerknüllte Papyri}
     notizblock: {rect: [310, 178, 22, 16], gehe: [318, 270], name: Notizblock}
     fussspuren: {rect: [30, 200, 120, 65], gehe: [100, 290], name: Fußspuren}
     steinkugel: {rect: [272, 60, 90, 90], gehe: [318, 270], name: Steinkugel}
-    nase: {rect: [565, 40, 35, 40], gehe: [540, 270], name: Nase}
+    nase: {rect: [565, 40, 35, 40], gehe: [540, 270], name: Nase, vor: R13}
+    nase_im_sand: {rect: [505, 243, 45, 42], gehe: [470, 290], name: Nase, nach: R13}   # abgefallen, liegt im Sand (offene Punkte, Sphinx)
   ausgaenge:
     nil_delta: {rect: [0, 140, 50, 140], gehe: [30, 300], id: ausgang_nil_delta, name: Nil-Delta}
 

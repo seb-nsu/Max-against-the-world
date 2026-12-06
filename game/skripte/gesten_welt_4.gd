@@ -26,6 +26,8 @@ const ZEILE := {
 	"W4_VERH_PIX_0200": ["PIX", "drehbuch_stibitzen", "mit"],  # nimmt das Drehbuch ins Maul
 	"W4_STUD_PIX_0120": ["PIX", "hoodie_ziehen", "mit"],  # zieht Max am Hoodie aus dem Sofa
 	"W4_FABR_PIX_0350": ["PIX", "heldenpose", "mit"],  # macht die Heldenpose nach
+	# Friedhof: ein Zombie verbeugt sich beim Zurückschieben (tools/nacharbeit/zombie_verbeugen.py, 6.12.)
+	"W4_FRIE_MAX_0090": ["ZOM", "verbeugen", "mit"],  # „Einer verbeugt sich dabei.“
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],  # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],  # Preisschild am Ärmel baumelt

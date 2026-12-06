@@ -111,13 +111,13 @@ sitcom_kueche:
   vordergrund:
     lachkonserve: {bild: res://grafik/ambiente/w4_lachkonserve.png, pos: [60, 297]}   # W4-G10: Lachkonserven-Maschine, im Hintergrund nicht gemalt
   marker:
-    start: [640, 314]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 12 px unter der Lauffläche
-    von_gluecksrad: [640, 314]
-    von_savanne: [640, 314]
-    von_friedhof: [640, 314]
-    von_kapitolis: [640, 314]
-    von_werbespot_set: [640, 314]
-    von_empfang: [640, 314]
+    start: [540, 314]   # Codex-Tiefenreview 05.12.: y=314 statt 330; 6.12. (W4-G3): x=540 statt 640, sonst steht Max dem Vater auf den Füßen
+    von_gluecksrad: [540, 314]
+    von_savanne: [540, 314]
+    von_friedhof: [540, 314]
+    von_kapitolis: [540, 314]
+    von_werbespot_set: [540, 314]
+    von_empfang: [540, 314]
   figuren:
     sitcom_vater: [700, 300]
     sitcom_mutter: [860, 300]

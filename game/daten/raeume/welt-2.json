@@ -1982,7 +1982,25 @@
        ],
        "bedingung_text": "vor dem Finaltag",
        "mal": 2
-      },
+      }
+     ],
+     "vor": "R13"
+    },
+    {
+     "id": "nase_im_sand",
+     "script_name": "NaseImSand",
+     "name_key": "UI_OBJ_NASE_IM_SAND",
+     "rect": [
+      505,
+      243,
+      45,
+      42
+     ],
+     "gehe": [
+      470,
+      290
+     ],
+     "ansehen": [
       {
        "zeile": "W2_SPHX_MAX_0110",
        "sprecher": "MAX",
@@ -2009,7 +2027,8 @@
        "bedingung_text": "nach dem Finaltag",
        "mal": 2
       }
-     ]
+     ],
+     "nach": "R13"
     }
    ],
    "props": [],
