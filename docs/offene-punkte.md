@@ -2,7 +2,7 @@
 
 Hier steht nur, was noch offen ist. Erledigtes steht in der Git-Historie, die gültigen Entscheidungen mit Begründung in `entscheidungen.md`. Ist ein Punkt erledigt, wird er hier gestrichen und, falls er etwas entscheidet, in `entscheidungen.md` und der Besitzer-Datei eingetragen.
 
-Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamtabgleich Spiel und Dokumente; Erledigtes gestrichen). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
+Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamtabgleich Spiel und Dokumente; danach F2, P8, W4-G3 und die Reste aus P15 erledigt). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
 
 ## Entscheidungen und Aufgaben von Sebastian
 
@@ -13,7 +13,6 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 | S10 | Registersuche zum Titel „Couch Quest“ in DPMAregister und EUIPO eSearch (Klassen 9, 28, 41) | Sebastian sucht und schickt das Ergebnis; danach mit Datum eintragen | `03-produktion.md` (Rechtliches), `01-konzept.md` (Rechtscheck) |
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
 | F1 | Test mit fünf Fremden (Prolog und Welt 1 bis R4, Telemetrie und Beobachtungsbogen) ist nie gelaufen; davon hängen P3 und P9 ab | Sebastian sucht Tester, Claude wertet mit `tools/telemetrie_auswertung.py` aus | `test/beobachtungsbogen.md`, `03-produktion.md` (Testen) |
-| F2 | Zwei Listen mit offenen Fragen stehen außerhalb dieser Datei: `grafik/gesten-regie.md` („Offene Fragen an Sebastian“, 21 Fragen, vermutlich durch den Einbau meist beantwortet) und `05-spielsysteme.md` („Offene Entscheidungen“, dort zusätzlich die Frage, ob das Zustandssystem für Code-Sicht und Fernbedienung dieselben Schalter wie Speichern und Hinweise nutzt) | Claude gleicht beide mit dem Spiel ab, streicht Beantwortetes und trägt Rest hier ein | `grafik/gesten-regie.md`, `05-spielsysteme.md` |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
 
@@ -31,7 +30,6 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
 | S18 | Hörtest des Goblin-Lieds | Sobald das Lied erzeugt ist: Ist der Passwort-Teil verständlich? Untertitel sind schon fest eingeplant | `04-audio.md` |
-| P8 | Bildschirm-Einblendungen des Zapp-O-Mat (80×60, im Spiel etwa 40×30): Sind Gesichter lesbar? | Test in Godot; sonst die 80×60-Fassung auch beim Ansehen nutzen | `grafik/02-prolog-und-finale.md` |
 | P9 | Wartezeiten der Hinweise (30 und 60 Sekunden) | Nach dem ersten Test mit Fremden anpassen | `05-spielsysteme.md` (Hinweissystem) |
 | P15 | Gesamtprüfung nach dem Aseprite-Durchgang | Der Aseprite-Durchgang ist erledigt (PR #70, 5. Dezember 2026). Offen ist nur die Gesamtprüfung über Grafik, Spielbarkeit, Optimierungen und Animationen mit einem anderen Modell; Sebastian startet sie nach dem Merge aller laufenden Threads | `grafik/00-stil-und-werkzeuge.md` (Ablauf) |
 | P16 | Lebendige Hintergründe (Sebastian, 13. November 2026): kleine Bewegungen im Bild, damit Räume nicht wie Standbilder wirken | Stand 13. November 2026: Ebene gebaut (`skripte/objekte/cq_ambiente.gd`, angelegt von `CQRaum.ambiente_starten()`, Eintrag `ambiente:` im Layout mit `bereich` je Baustein; im Testmodus nur auf Abruf). Erster Raum Dorfplatz mit Vogelschwarm (3 bis 6 Vögel, zwei Flügelbilder) und Windstoß mit 10 bis 16 Blättern (drei Drehstufen, fünf Herbst- und Grüntöne), gezeichnet aus Punkten der Palette. Offen: weitere Bausteine und Räume, Windgeräusch. ~~In Aseprite echte Vogel- und Blatt-Sprites~~ erledigt 5.12.: `grafik/ambiente/vogel_sprite.png` (4 Flügelbilder, 7 × 5) und `blatt_sprite.png` (4 Drehstufen, 5 × 5), weiß und grau gezeichnet und mit der Farbe des Teils eingefärbt; Quellen `assets/max/quelle/aseprite/ambiente_*.aseprite`. **Nachgerüstet 5.12. (Sebastian: „mache alle räume die dir aufgefallen sind“):** Die fünf Räume ohne Bewegung und die fünf mit nur einer haben jetzt Effekte ohne neue Bilder, alles im Layout unter `effekte`/`ambiente`: Treppenhaus (Staub im Fensterlicht, Deckenlampe pendelt), Zauberstab-Laden (Staub vom Rundfenster), Sphinx (Sand weht, Nil glitzert), Grabhügel (Pollen, Vögel, Blätter), Werkstatt (Staub, Meer und Wanne glitzern), Startbüro (Staub in den Sonnenstrahlen), Testbild (Rauschwände stören), Kapitolis (Vögel), Zappmanns Studio (einzelne Monitore stören, Glanz auf dem Sofa), Supermarkt (Laterne flackert, Motten, Staub im Türlicht). Neue Bausteine in `CQRaum`: `partikel`, `motten`, `wackeln` mit `frequenz`. Dazu im Studio das jubelnde Publikum (Silhouetten rechts der Quotensäule, solange der Applaus an ist): ein Gemini-Bild für 0,07 $ (Freigabe `lebendig-gemini`), nur die dunklen Silhouetten übernommen (`assets/max/quelle/welt4/lebendig/jubel.py`). Vorgemerkt (Sebastian, 13. November 2026): Thronsaal mit Mondlicht, also bläulicher Lichtkegel durchs Buntglasfenster mit Staub darin, ab und zu von Wolken gedämpft, Figuren im Strahl leicht bläulich; Gemini malt den Raum schon nachts. Klassenzimmer: Kessel leuchtet nach Rätsel 6 gelb (Lichteffekt). Claude: eine allgemeine Ambiente-Ebene in `CQRaum`, je Raum im Layout eingetragen (`ambiente: [...]`), Auslöser zufällig alle 15 bis 45 Sekunden, nur Optik, kein Einfluss auf Rätsel. Bausteine: Vogelschwarm quer durchs Bild, Windstoß mit Blättern oder Blüten, Glühwürmchen, Staubflocken im Lichtstrahl, flackernde Glut und Fackeln, Glitzern auf Wasser, Dampf und Blasen am Kessel, Rauch. Vorschlag je Raum: Dorfplatz Vögel und Blätter; Troll-Brücke Vögel, Bach-Glitzern, Blüten; Wasserschloss Glitzern, Vögel; Zauberwald Glühwürmchen, Lichtstrahl-Staub, Leuchtpilz-Pulsieren; Taverne und Schmiede Feuerflackern, Funken; Klassenzimmer Kesselblasen, Staub im Fensterlicht; Zauberstab-Laden Staub; Bergwerk Fackeln, rieselnder Staub; Prolog-Räume Staub im Licht, Dachboden-Uhr. Stand 15. November 2026: Plan je Raum für Welt 1 und Welt 2 in `grafik/welt-1.md` und `grafik/welt-2.md` (Abschnitt „Lebendige Hintergründe“): in Godot fließendes Wasser, wiegende Bäume, Schilf und Tücher (Shader auf ausgeschnittenen Teilen), Wolken, schaukelnde Boote, Licht und Partikel; gemalt mit dem Baustein EFFEKT Feuer, Wimpel, Brunnen, Segelboote, Schiffe, Vögel, Tiere und Statisten (W1-B61 bis B76, W2-B11 bis B31). Eingebaut wird erst auf Sebastians Zuruf. Stand 15. November 2026 abends: gemalte Bildfolgen eingebaut (Layout „effekte“ mit `art: bild`, `CQRaum._bildfolge_*`; Streifen aus den Bögen mit `tools/ambiente.py` und `tools/ambiente.yaml` nach `grafik/ambiente/`, auf die Palette des Raums gerechnet) in Taverne, Schmiede, Klassenzimmer, Zauberstab-Laden, Troll-Brücke, Zauberwald, Luftschloss, Bergwerk, Wasserschloss, Dorfplatz, Turmkeller, Abstellkammern, Thronsaal, Hafen Syrakus, Fährsteg, Palastküche, Werkstatt, Startbüro, Grabhügel, Sphinx und Thronsaal Ramses; einmalige Effekte über `CQEffekte.bildfolge()` (Bohnenranke, Niesrosen, Fluch wird Käse, Pilz, Funken, Verwandlung und Staubwolke auf der Werkbank). nach dem Merge von PR #29 auch Nil-Delta (Feluke, Fischer, Ibis, Libelle, Wasserträgerin, Sanduhr), Agora (Menge, Tauben) und Stadion (Wimpel). Mondlicht im Thronsaal seit 5.12.: Effekt `lichtkegel` (bläulich, additiv, über den Figuren, Wolken dämpfen ihn) mit Staub; nur Optik | `05-spielsysteme.md`, `grafik/00-stil-und-werkzeuge.md` |
@@ -40,11 +38,8 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 
 ## Animationen und Reste aus dem Aseprite-Durchgang (P15)
 
-Die Liste aller Nacharbeiten an den eingebauten Hintergründen (Stand je Raum vom 13. November bis 5. Dezember 2026) ist abgearbeitet und liegt seit 5. Dezember 2026 im Archiv auf dem Spiele-PC (`E:\Claude\Spiele-Basis\archiv\max\docs-alt\offene-punkte-p15-nacharbeiten.md`, in Git bis Commit 001fa2f2). Die Regel daraus steht in `grafik/00-stil-und-werkzeuge.md`: Gegenstände und Deko werden im Raum nachgemalt (Umriss in einer dunklen Raumfarbe, Licht von oben links, Kontaktschatten). Übrig sind drei Kleinigkeiten:
+Die Liste aller Nacharbeiten an den eingebauten Hintergründen (Stand je Raum vom 13. November bis 5. Dezember 2026) ist abgearbeitet und liegt seit 5. Dezember 2026 im Archiv auf dem Spiele-PC (`E:\Claude\Spiele-Basis\archiv\max\docs-alt\offene-punkte-p15-nacharbeiten.md`, in Git bis Commit 001fa2f2). Die Regel daraus steht in `grafik/00-stil-und-werkzeuge.md`: Gegenstände und Deko werden im Raum nachgemalt (Umriss in einer dunklen Raumfarbe, Licht von oben links, Kontaktschatten). Die drei Kleinigkeiten danach (Klickfläche der Sphinx-Nase, Kabel auf dem Dachboden, Prompt der Flusskarte) sind am 6. Dezember 2026 erledigt.
 
-- **Sphinx:** Die Klickfläche „Nase“ (565, 40, 35, 40) liegt nach R13 noch im Gesicht, die abgefallene Nase liegt im Sand bei etwa 505, 243 bis 550, 285 (Layout, `tools/layout/welt-2.yaml`).
-- **Dachboden:** Das neue Kabel unter Pixel nach P1 einmal im Spiel ansehen.
-- **Flusskarte:** Der Prompt in `grafik/welt-2.md` beschreibt noch den einen Fluss; im Spiel ist seit 5. Dezember die Karte mit Meer (Vorlage `assets/max/quelle/welt-2/flusskarte_meer_v2.png`).
 
 ### Animationen (komplett prüfen und überarbeiten)
 
@@ -78,7 +73,7 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 
 AP-15 bis AP-23 sind erledigt; die drei an den Klick-Durchspieltest übergebenen Funde (R5-W1-44, R5-W2-18, R5-W2-33 d) ließen sich am 4. Dezember nicht mehr nachstellen. Übrig:
 
-- **Grafikwünsche aus den Textrunden:** Ein Zombie verbeugt sich bei `W4_FRIE_MAX_0090` (noch ohne Bewegung); wahlweise eigene Grafik für das Bar-Minispiel. Zeugnis und Sobek als Folger sind erledigt.
+- **Grafikwünsche aus den Textrunden:** wahlweise eigene Grafik für das Bar-Minispiel. Zeugnis, Sobek als Folger und der Zombie, der sich bei `W4_FRIE_MAX_0090` verbeugt (6. Dezember 2026, `tools/nacharbeit/zombie_verbeugen.py`), sind erledigt.
 - **AP-23:** Brückenzeilen der Pfote (Zombies, Kellertür) und die Balken-Fläche im echten Fenster anspielen (gehört zu den Klickwegen für Welt 4).
 - **AP-25:** Die fünf gemergten Zweige sind gelöscht. Offen bei Sebastian: auf GitHub unter Settings → General „Automatically delete head branches“ einschalten (steht am 5. Dezember noch aus).
 
@@ -89,14 +84,6 @@ Restpunkte aus der Umsetzung der Arbeitspakete AP-01 bis AP-11 (Stand je Paket i
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
 | W3-14 | Rest aus AP-11 (Workflow), Stand 03.12.: erledigt sind Statusliste aus den Daten (`shot_status.py`), KI-Protokoll mit Status, Kosten und Freigabe (`tools/ki_protokoll.py`), Lauf-Rig im Repo (`tools/lauf_rig/`, AP-00), CI-Cache und Pfadfilter, Werkzeug-Schalter im `liesmich.md`. Offen: Ist-Kosten Welt 3 mit Kontostand, Originale als PNG | Sebastian: Kontostand AI Studio nennen | `lessons-learned.md` Abschnitt 8 |
-
-## Welt 4, Grafik (26. November 2026)
-
-Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/project-thread-pmnx1g`) und den Grafik-Befunden des Reviews vom 21. November 2026. W4-G1 (Käsemann nur im Comic-Kanal) und W4-G2 (Rauschen bleibt Raum) sind am 26. November entschieden, siehe `entscheidungen.md`.
-
-| Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
-| --- | --- | --- | --- |
-| W4-G3 | Sitcom-Küche, Werbespot-Set und Empfang sind jetzt 1280×360 (R5-W4-15); Layout ist verdoppelt, Anspieltest grün. Beim Einbau Laufwege und Startplätze im Spiel nachsehen | Claude beim Einbau | `tools/layout/welt-4.yaml` |
 
 ## UX-Review (27. November 2026)
 

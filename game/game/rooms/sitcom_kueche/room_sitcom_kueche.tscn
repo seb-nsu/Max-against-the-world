@@ -139,25 +139,25 @@ walk_to_point = Vector2(1, 218)
 [node name="Markers" type="Node2D" parent="." unique_id=177313105]
 
 [node name="Start" parent="Markers" unique_id=1069342547 instance=ExtResource("18_dwyf6")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonGluecksrad" parent="Markers" unique_id=581303724 instance=ExtResource("19_3opfy")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonSavanne" parent="Markers" unique_id=1226152229 instance=ExtResource("20_a85ma")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonFriedhof" parent="Markers" unique_id=633805297 instance=ExtResource("21_0h87u")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonKapitolis" parent="Markers" unique_id=87945997 instance=ExtResource("22_jx08e")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonWerbespotSet" parent="Markers" unique_id=255096302 instance=ExtResource("23_k23a5")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="VonEmpfang" parent="Markers" unique_id=1632601394 instance=ExtResource("24_fnhyr")]
-position = Vector2(640, 314)
+position = Vector2(540, 314)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1443171703]
 

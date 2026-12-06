@@ -265,29 +265,30 @@ Stand 5. Dezember 2026: eingebaut wie in Welt 3, die Zuordnung steht im Code. Ze
 
 Schon eingebaut: Max `treppe_walk`, Pixel `schlafen` und `stehen`. Schmied `haemmern` und Alwin `ruehren` sind vorbereitet, aber ausgeschaltet. „Nur Kulisse“ heißt: Die Grafik oder der Posenbogen führt die Bewegung als Kulisse oder Warten, das Skript nennt keinen Moment; Raum und Abstand sind vorgeschlagen. „Erst Welt 3 oder Finale“: Pixel `tragen`, `ohrfeige`, `vom_schrank_fallen`. Ohne eigene Bewegungen: `faecherwedler_gelb`, `max_pilz`, `sphinx_figur`.
 
-## Offene Fragen an Sebastian
+## Fragen an Sebastian (beantwortet)
 
-1. **Mechanik:** Passt die Aufteilung in `geste()` in `cq_figur.gd` und eine Tabelle `gesten_einsatz.gd` (Zeilen, Ruhe, Warten) nach dem Muster von `klang_einsatz.gd`? Dann fallen `HAEMMERN_AN` und `RUEHREN_AN` weg.
-2. **Wie oft gestikuliert Max?** Bei jedem Aufheben, jeder Ersatzzeile (`schulterzucken`) und jedem Ansehen als Pixel (`schnuppern`), oder nur jedes zweite Mal? Warte-Gesten für Max erst nach 40 bis 60 s Untätigkeit?
-3. **Schmied:** Soll er einen ganzen Arbeitszyklus spielen (hämmern, abschrecken, ins Feuer, Blasebalg, zurück zum Amboss)? Steht ein Wassereimer im Bild? Darf ein Gespräch den Zyklus hart abbrechen? Dazu: Der Aufschlag für die Funken (`AUFSCHLAG_BILD = 10`, 0,11 s) passt nicht mehr zur JSON (10 Schritte zu 100 ms), so sprühen nie Funken.
-4. **Hämmern und Rühren:** Sind die jetzigen Pakete die Fassungen mit gemalten Schlüsselposen, sodass `HAEMMERN_AN` und `RUEHREN_AN` an dürfen?
-5. **Waldemars Fußbad:** Der Eimer ist im Bild, aber bei `W1_BRUE_WAL_1000` gibt er ihn zurück. Bleibt er nach R4c sitzen, und bis wann? Wo sitzt er auf der Brücke?
-6. **Moderwort ohne Stab:** Nach dem Niesen fliegt der Stab weg, Ruhe- und Redebild zeigen ihn weiter mit Stab, ab 0290 sogar mit Kochlöffel. Braucht es eine Variante?
-7. **Humbert im Keller:** Der Krug bleibt laut Prompt auf dem Tresen. Ein Krug-Prop dazu? Wie kommt er nach R1c zurück?
-8. **Pixel umgarnt Minka:** Ist Minka in Pixels Bildern mitgemalt? Dann muss die Figur Minka während der Geste weg.
-9. **Ziegen:** Schmiede-Ziege, XXL-Ziege und Pixel als Ziege haben `walk` und `gehen`. Welche ist die aktuelle?
-10. **Hermes:** `joggen` (8 Bilder) oder `joggen_posen` (4 Bilder aus dem Posenbogen)?
-11. **Sobek im Wasser:** Die Verbeugung (R1, `W2_NIL_NAR_0110`, `W2_NIL_FAE_0410`) gibt es nur an Land. Braucht `sobek` eine Wasser-Verbeugung?
-12. **Fährfahrt:** `staken` und `faehre_ziehen` haben keinen Ort, weil die Fahrt kein Bild hat. Eine kurze Überfahrt-Szene oder die Fähre als Prop am Steg?
-13. **Tag 1 im Stadion:** Leonidas `losrennen`, die Schildkröte und Max `barfuss` brauchen eine Laufbahn mit Markern. Bisher ist der Lauf nur Text.
-14. **Stempel bei `W2_BUER_BE1_0550`:** Das Skript gibt Beamter 1 die Stempel-Animation, die gibt es nur bei Beamter 2. Wer stempelt?
-15. **Max pflanzt die Bohne:** Eine Bewegung für zwei Schritte (1110 Pflanzen, 1140 Gießen). Teilen oder nur beim Gießen?
-16. **Max melkt:** Muss die Ziege an einer festen Stelle neben Max stehen? Ist der Krug in Max' Bildern?
-17. **Goblins:** Hackt Goblin 1 schon während des Streiks oder erst nach R10?
-18. **Max auf dem Hebel:** `hinsetzen` (Kiste) oder das erste Bild von `katapult` (Sitz) für `W2_TRAI_MAX_0040`?
-19. **Pixel springt:** Enthalten die Bilder von `springen` die Höhe des Sprungs, oder springt er im Stand und `springen_zu()` bewegt ihn?
-20. **Opa an der Werkbank:** Ein vierter Platz in `OPA_PLAETZE` vor der Werkbank, nur vor P1?
-21. **Max fällt in Welt 2?** Das Skript sagt nur „setzt sich auf“ (`W2_NIL_MAX_0010`).
-22. **Fehlende Bewegungen:** Minka faucht (`W1_TAV_MIN_0910`) und der Hofkater faucht („Fsssch“) ohne eigene Bewegung; `W1_DORF_TOA_0620` (Toadi rennt auf der Stelle), `W2_NIL_FAE_0420` (Fährmann verneigt sich), Leonidas' Rückkehr außer Atem. Nachmalen oder so lassen?
-23. **Gelber Fächerwedler:** `faecherwedler_gelb` hat nur `idle` und `talk`. Wedelt er nicht?
-24. **Besen in Abstellkammer 1:** Laut Skript fegen die Besen dort Smaugis Kram; Besen-Sprites gibt es nur im Turmkeller. Sollen sie dort auch mit `fegen` stehen?
+Die 24 Fragen vom 15. November 2026 sind beantwortet: Sebastian hat sie an Claude delegiert, die Antworten stehen in `gesten-regie-entscheidungen.md` (Nummern 1 bis 16) und sind eingebaut. Abgleich mit dem Spiel am 6. Dezember 2026, auch für die Fragen ohne eigene Nummer dort:
+
+| Frage | Stand im Spiel |
+| --- | --- |
+| 1 Mechanik | `geste()`, `geste_halten()`, `rede_geste()` in `cq_figur.gd`, Tabellen `gesten_einsatz.gd` und `gesten_welt_*.gd`; `HAEMMERN_AN` und `RUEHREN_AN` gibt es nicht mehr |
+| 2 Max | Entscheidung 2 (Aufheben, Benutzen, jede zweite Ersatzzeile Schulterzucken; Pixel beim Ansehen ohne Geste) |
+| 3, 4 Schmied, Hämmern, Rühren | Entscheidung 3: Hämmern mit Funken und Rühren laufen; der Arbeitszyklus ist geprüft und bewusst nicht eingebunden (siehe „Stand“ oben) |
+| 5 Waldemars Fußbad | Entscheidung 4: bis `W1_BRUE_WAL_1000` |
+| 6 Moderwort | Entscheidung 5: keine Variante |
+| 7 Humbert | Entscheidung 6 |
+| 8 Minka | Entscheidung 7: Minka wird während der Geste ausgeblendet |
+| 9, 10 Ziegen, Hermes | Entscheidung 8 (Hermes geändert am 3. Dezember: beide Gänge) |
+| 11 Sobek | Entscheidung 9: Verbeugung nur an Land |
+| 12, 13 Fährfahrt, Tag 1 | Entscheidung 10: bewusst nicht eingebunden |
+| 14 Stempel | Entscheidung 11: Beamter 2 stempelt |
+| 15 Bohne | Entscheidung 12: alles bei 1140 |
+| 16 Melken | eingebaut: Max melkt über 0440 bis nach dem „MÄÄÄH“, die Raum-Ziege ist solange ausgeblendet, weil die Geste sie enthält (R5-AN-76, `character_schmiede_ziege.gd`) |
+| 17 Goblins | Goblin 1 hackt erst nach R10 (`gesten_welt_1.gd`, RUHE) |
+| 18 Hebel | `hinsetzen` bei `W2_TRAI_MAX_0040` und `0130` |
+| 19 Pixel springt | Entscheidung 13 |
+| 20 Opa an der Werkbank | erledigt im Codex-Tiefenreview vom 5. Dezember 2026 |
+| 21 Max in Welt 2 | er fällt nicht; bei `W2_NIL_MAX_0010` schüttelt er im Sitzen den Sneaker aus (W2-P65) |
+| 22 Fehlende Bewegungen | Entscheidung 14: nicht neu erzeugt; Toadis Keuchen ist inzwischen eingebaut (5. Dezember) |
+| 23 Gelber Fächerwedler | bleibt ohne eigene Bewegung (Zählung oben) |
+| 24 Besen in Abstellkammer 1 | Entscheidung 15: nein |
