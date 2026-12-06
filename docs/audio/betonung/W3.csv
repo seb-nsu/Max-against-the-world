@@ -1,0 +1,1111 @@
+ID,Betonung,Versuche,Betont
+W3_ANK_MAX_0020,"spluttering, wet and annoyed",3,nass
+W3_ANK_PIX_0030,"wet, deeply offended",3,feucht
+W3_ANK_MAX_0040,"awed, then dry",1,Ladebildschirm
+W3_ANK_PIX_0050,"sniffing, disgusted",1,Kühlschrank
+W3_ANK_MAX_0060,"incredulous",1,Brötchen
+W3_ANK_PIX_0070,"shivering, imperious",3,Heizkörper
+W3_ANK_MAX_0080,"wary, uneasy",1,anstarrt
+W3_ANK_PIX_0090,"cool, superior",1,
+W3_ANK_MAX_0100,"frustrated",1,null
+W3_ANK_PIX_0110,"outraged",1,Zweites
+W3_STR_MAX_0010,"suspicious",1,Zufall
+W3_STR_PIX_0020,"reverent, then hungry",1,Hunger
+W3_STR_MAX_0030,"amused",1,
+W3_STR_MAX_0035,"sarcastic",1,
+W3_STR_MAX_0040,"tentative, then annoyed",3,Regen
+W3_STR_PIX_0050,"lecturing, scornful",1,Fortschritt
+W3_STR_MAX_0060,"baffled",1,überlebt
+W3_STR_MAX_0065,"impressed, horrified",1,
+W3_STR_MAX_0070,"reading slowly, then amused",3,siebenundvierzig
+W3_STR_MAX_0080,"guilty, rationalizing",1,
+W3_STR_PIX_0090,"approving, delighted",1,Endlich
+W3_STR_MAX_0100,"resigned",1,
+W3_STR_MAX_0105,"sarcastic",1,Luxus
+W3_STR_MAX_0110,"wary",1,unechte
+W3_STR_PIX_0120,"contemptuous",1,Meinung
+W3_STR_MAX_0130,"curious",1,
+W3_STR_PIX_0135,"tempted, then principled",1,Grundsätze
+W3_STR_MAX_0140,"tender",1,
+W3_STR_MAX_0150,"sympathetic",1,
+W3_STR_MAX_0155,"amused",1,
+W3_STR_PIX_0160,"melancholy, poetic",1,traurig
+W3_STR_MUS_0170,"soft, lonely, grateful",1,stehen
+W3_STR_MAX_0180,"awkward, amused",1,salziger
+W3_STR_MAX_0185,"amused",1,System
+W3_STR_WEI_0190,"sobbing loudly, overwhelmed",3,verdient
+W3_STR_MAX_0200,"baffled",1,
+W3_STR_MAX_0210,"amused",1,
+W3_STR_MAX_0215,"amused, touched",1,
+W3_STR_FRA_0220,"shrill, furious at an umbrella",3,wusstest
+W3_STR_PIX_0230,"conspiratorial, paranoid",3,Plan
+W3_STR_MAX_0240,"quiet, wistful",1,
+W3_STR_MAX_0245,"musing",1,
+W3_STR_MAX_0250,"amused",1,übereinander
+W3_STR_MAX_0255,"amused",1,
+W3_STR_MAX_0260,"musing",1,
+W3_STR_PIX_0270,"blissful, lazy",1,
+W3_STR_MAX_0280,"curious",1,
+W3_STR_MAX_0285,"curious",1,
+W3_STR_DEC_0290,"gravelly noir detective, stern",1,Mensch
+W3_STR_MAX_0300,"amused",1,Hausmeister
+W3_STR_MAX_0305,"amused",1,
+W3_STR_MAX_0310,"wary",1,
+W3_STR_MAX_0315,"nervous",1,
+W3_STR_MAX_0320,"suspicious",1,Muster
+W3_STR_MAX_0325,"bored",1,
+W3_STR_MAX_0330,"uneasy",1,mich
+W3_STR_MAX_0335,"groaning",1,Milch
+W3_STR_MAX_0340,"intrigued",1,
+W3_STR_MAX_0345,"thoughtful",1,Einladung
+W3_STR_MAX_0350,"affectionate",1,Zuneigung
+W3_STR_MAX_0360,"curious",1,
+W3_NUD_VIE_0010,"calm, earnest cook, precise",1,vier
+W3_NUD_MAX_0020,"curious",1,drei
+W3_NUD_VIE_0030,"grave, earnest",1,fehlt
+W3_NUD_MAX_0630,"teasing",1,
+W3_NUD_VIE_0640,"pained, stubborn",1,vier
+W3_NUD_MAX_0040,"teasing",1,
+W3_NUD_VIE_0050,"disdainful",1,angibt
+W3_NUD_PIX_0060,"approving, then pointed",3,Max
+W3_NUD_MAX_0070,"curious",1,
+W3_NUD_VIE_0080,"solemn, almost spiritual",1,
+W3_NUD_PIX_0650,"haughty, bargaining",1,Rabatt
+W3_NUD_VIE_0660,"flat, final",1,Nein
+W3_NUD_MAX_0090,"unsure",1,
+W3_NUD_VIE_0100,"calm, wistful",1,
+W3_NUD_MAX_0670,"curious",1,
+W3_NUD_VIE_0680,"calm, then pained",1,eine
+W3_NUD_MAX_0110,"curious",1,
+W3_NUD_VIE_0120,"pained, indignant",3,Elf
+W3_NUD_MAX_0690,"curious",1,
+W3_NUD_VIE_0700,"melancholy",1,
+W3_NUD_MAX_0702,"incredulous",1,
+W3_NUD_VIE_0704,"earnest, sad",1,
+W3_NUD_MAX_0130,"polite",1,
+W3_NUD_VIE_0140,"calm",1,
+W3_NUD_MOR_0210,"conspiratorial whisper, a bit too dramatic",3,
+W3_NUD_MAX_0220,"whispering back, confused",1,
+W3_NUD_MOR_0230,"whisper, slow, portentous",3,Zwei mal zwei
+W3_NUD_PIX_0240,"scornful, fashion critic",1,Strickjacke
+W3_NUD_VIE_0250,"calm",1,
+W3_NUD_MAX_0260,"self-conscious",1,
+W3_NUD_VIE_0270,"offended",1,Koch
+W3_NUD_MAX_0280,"hesitant",1,
+W3_NUD_VIE_0290,"stern",1,gegessen
+W3_NUD_MAX_0300,"hopeful",1,vier
+W3_NUD_VIE_0310,"beaming, overjoyed",3,Endlich
+W3_NUD_MAX_0320,"hungry, hopeful",1,
+W3_NUD_VIE_0330,"withering",1,Faulheit
+W3_NUD_PIX_0340,"mock congratulatory",1,erfolgreichste
+W3_NUD_MOR_0350,"solemn, impressed",1,
+W3_NUD_MAX_0360,"whispering, unsure",1,
+W3_NUD_MOR_0370,"grand, then mundane",3,eingeschränktem
+W3_NUD_VIE_0380,"proud",1,
+W3_NUD_PIX_0390,"appalled",3,wörtlich
+W3_NUD_MAX_0410,"curious",1,
+W3_NUD_MOR_0420,"mysterious, grand",3,tief
+W3_NUD_MOR_0430,"apologetic salesman",3,Beige
+W3_NUD_MAX_0440,"polite refusal, grimacing",1,
+W3_NUD_MAX_0450,"curious",1,
+W3_NUD_MOR_0460,"conspiratorial",1,echtes
+W3_NUD_MOR_0470,"conspiratorial",1,Stempel
+W3_NUD_MAX_0480,"curious",1,
+W3_NUD_MOR_0490,"slow, eerie",3,zweimal
+W3_NUD_PIX_0500,"haughty, indignant",1,nie
+W3_NUD_MAX_0510,"curious",1,
+W3_NUD_MOR_0520,"ominous, building",3,sehr
+W3_NUD_MOR_0530,"grave",1,tiefer
+W3_NUD_MAX_0540,"dry, amused",1,Wochenende
+W3_NUD_MAX_0550,"worried",1,
+W3_NUD_MOR_0560,"matter-of-fact, sympathetic",1,beschweren
+W3_NUD_PIX_0570,"indignant, grand",3,äußern
+W3_NUD_MAX_0580,"curious",1,
+W3_NUD_MOR_0590,"mysterious, then deadpan",1,unsportlich
+W3_NUD_MAX_0710,"curious",1,
+W3_NUD_MOR_0720,"mysterious, warm",1,Keksen
+W3_NUD_MAX_0600,"determined",1,
+W3_NUD_MOR_0610,"urgent whisper",1,
+W3_NUD_MAX_0620,"bemused",1,unlogischer
+W3_NUD_MAX_0624,"determined",1,
+W3_NUD_MOR_0626,"smug, mysterious",1,
+W3_TEST_DEC_0010,"gravelly noir narration, weary",3,neunundzwanzig
+W3_TEST_DEC_0020,"gravelly, clipped",1,Menschen
+W3_TEST_PIX_0030,"mocking",1,hm
+W3_TEST_MAX_0040,"nervous",1,
+W3_TEST_DEC_0050,"gravelly, deadpan",1,voll
+W3_TEST_PIX_0400,"polite, cutting",1,Heft
+W3_TEST_DEC_0410,"gravelly, conceding",1,Rand
+W3_TEST_MAX_0060,"curious",1,
+W3_TEST_DEC_0070,"gravelly, resigned",1,
+W3_TEST_PIX_0080,"flattered, vain",1,darüber
+W3_TEST_MAX_0090,"bracing himself",1,
+W3_TEST_DEC_0100,"gravelly, interrogating, slow",3,
+W3_TEST_MAX_0110,"simple, sincere",1,
+W3_TEST_DEC_0120,"gravelly, verdict",1,Durchgefallen
+W3_TEST_MAX_0130,"petulant, playing along",1,
+W3_TEST_DEC_0140,"gravelly, satisfied",1,Mensch
+W3_TEST_MAX_0150,"hopeful, silly",1,
+W3_TEST_DEC_0160,"gravelly, a touch gentle",1,Heimweh
+W3_TEST_DEC_0170,"gravelly, melancholy",1,immer
+W3_TEST_MAX_0180,"simple",1,
+W3_TEST_DEC_0190,"gravelly, verdict",1,Durchgefallen
+W3_TEST_MAX_0200,"dreamy, wistful",1,niemanden
+W3_TEST_DEC_0210,"gravelly, moved",3,Schön
+W3_TEST_MAX_0220,"earnest, odd",1,
+W3_TEST_DEC_0230,"gravelly, deadpan",1,Katze
+W3_TEST_DEC_0240,"gravelly, solemn",1,
+W3_TEST_MAX_0250,"simple",1,
+W3_TEST_DEC_0260,"gravelly, verdict",1,Bedienungsanleitung
+W3_TEST_MAX_0270,"overwhelmed, choked up",3,verdient
+W3_TEST_DEC_0280,"gravelly, approving",1,Mensch
+W3_TEST_MAX_0290,"cheeky",1,
+W3_TEST_DEC_0300,"gravelly, scornful",1,2026
+W3_TEST_DEC_0310,"gravelly, curt, approving",1,Bestanden
+W3_TEST_MAX_0320,"proud, amused",1,vorläufig
+W3_TEST_DEC_0330,"gravelly, almost warm",1,unlogisch
+W3_TEST_PIX_0340,"miffed, demanding credit",3,mich
+W3_TEST_MAX_0350,"defensive",1,
+W3_TEST_PIX_0360,"lofty, self-important",1,Vorfahren
+W3_TEST_DEC_0370,"gravelly, content",1,
+W3_TEST_MAX_0380,"hopeful",1,
+W3_TEST_DEC_0390,"gravelly, guiding",1,Antworten
+W3_TEST_MAX_0420,"determined",1,
+W3_TEST_DEC_0430,"gravelly, wry",1,regnet
+W3_APO_MAX_0010,"intrigued",1,beides
+W3_APO_PIX_0020,"uneasy, then vain",1,
+W3_APO_AUT_0030,"friendly synthetic pharmacy voice, then cold",3,Kein Mensch
+W3_APO_AUT_0040,"friendly synthetic",1,
+W3_APO_MAX_0050,"hopeful",1,
+W3_APO_AUT_0060,"synthetic, dismissive",1,Dienstag
+W3_APO_MAX_0070,"pleading",1,
+W3_APO_AUT_0080,"synthetic, dismissive",1,Lebensstil
+W3_APO_MAX_0090,"hopeful",1,
+W3_APO_AUT_0100,"synthetic, prim",1,Linse
+W3_APO_MAX_0110,"eager, pointing",1,genau so
+W3_APO_AUT_0120,"synthetic, analysing, then alarmed",3,Schleife
+W3_APO_AUT_0130,"synthetic, urgent",1,eine
+W3_APO_MAX_0140,"cheeky",1,
+W3_APO_AUT_0150,"synthetic, deadpan",1,enttäuscht
+W3_APO_MAX_0160,"coaxing",1,
+W3_APO_PIX_0170,"proud, then bargaining",1,Thunfisch
+W3_APO_PIX_0180,"dignified, theatrical",1,Würdevoll
+W3_APO_PIX_0190,"exaggerated precision",1,Absicht
+W3_APO_PIX_0200,"martyr",1,Fisch
+W3_APO_PIX_0210,"flat refusal",1,Beruf
+W3_APO_MAX_0220,"critical",1,
+W3_APO_PIX_0230,"menacing, determined",1,
+W3_APO_PIX_0240,"tempted, then sulky",1,Nasssein
+W3_APO_MAX_0250,"dry",1,
+W3_APO_MAX_0255,"amused",1,
+W3_APO_MAX_0260,"sarcastic",1,
+W3_APO_PIX_0265,"disappointed",1,
+W3_APO_MAX_0270,"dry",1,Wackelkontakt
+W3_APO_PIX_0280,"hopeful, dreamy",1,Hering
+W3_APO_MAX_0290,"amused",1,
+W3_APO_MAX_0295,"amused",1,Ventilator
+W3_APO_MOR_0300,"mysterious, mundane",1,Strickjacke
+W3_APO_MAX_0310,"dry",1,
+W3_APO_MAX_0320,"affectionate, amused",1,sehr
+W3_APO_MAX_0330,"curious",1,
+W3_APO_MAX_0410,"nervous, awed",1,echte
+W3_APO_MOR_0420,"mysterious, kind",3,
+W3_APO_MAX_0430,"puzzled",1,
+W3_APO_MOR_0440,"shrugging, deadpan",1,
+W3_APO_PIX_0450,"greedy, then vengeful",3,Keksen
+W3_APO_MAX_0460,"tempted, soft",1,blaue
+W3_APO_AUT_0470,"soothing, sugary",3,
+W3_SOFA_MAX_0490,"blissed out, lazy",1,nichts
+W3_SOFA_MAX_0500,"uneasy, then lulled",3,
+W3_SOFA_MAX_0510,"quiet, hollow",1,dieselbe
+W3_SOFA_PIX_0520,"sharp, commanding",1,
+W3_SOFA_MAX_0530,"yelping",1,
+W3_SOFA_PIX_0540,"stern, almost tender",1,mir
+W3_SOFA_MAX_0550,"startled, confused",1,
+W3_SOFA_PIX_0560,"reproachful, worried underneath",1,fünf Minuten
+W3_APO_MAX_0570,"shaken, then resolute",3,nicht
+W3_APO_MAX_0580,"resolute",1,rote
+W3_APO_PIX_0590,"impressed, hiding it",1,freiwillig
+W3_APO_MAX_0600,"nervous, brave",1,
+W3_APO_MOR_0610,"warm, mysterious",1,Steh auf
+W3_APO_PIX_0620,"utterly humiliated",3,Strickjacke
+W3_APO_AUT_0630,"synthetic, cheerful",1,Ente
+W3_SIM_MAX_0020,"relieved, unsure",1,trocken
+W3_SIM_MAX_0030,"uneasy, wondering",1,glatt
+W3_SIM_MAX_0040,"hopeful, then deflated",3,
+W3_SIM_MAX_0050,"lonely, quiet",3,leise
+W3_SIM_MAX_0060,"bemused",1,
+W3_SIM_MAX_0065,"worried, then wry",1,
+W3_SIM_MAX_0110,"uneasy, amused",1,Einfügen
+W3_SIM_MAX_0115,"uneasy",1,
+W3_SIM_MAX_0120,"sarcastic",1,
+W3_SIM_MAX_0125,"creeped out",1,gleichzeitig
+W3_SIM_MAX_0130,"dry",1,Playlist
+W3_SIM_MAX_0135,"quiet, eerie",1,keiner
+W3_SIM_MAX_0140,"dry",1,
+W3_SIM_MAX_0145,"surprised at himself",1,Vogeldreck
+W3_SIM_MAX_0150,"dry",1,
+W3_SIM_MAX_0160,"wistful",1,
+W3_SIM_MAX_0170,"alert, excited",1,
+W3_SIM_PIX_0180,"huffy, evasive",1,Fensterbrett
+W3_SIM_PIX_0190,"indignant",1,Noch mal
+W3_SIM_MAX_0200,"cautious",1,
+W3_SIM_MAX_0210,"puzzled",1,
+W3_SIM_MAX_0215,"amused",1,
+W3_SIM_MAX_0220,"reluctant",1,
+W3_SIM_MAX_0225,"musing",1,
+W3_SIM_MAX_0230,"groggy, grumbling",1,
+W3_SIM_MAX_0240,"sheepish",1,Schlummertaste
+W3_SIM_PIX_0250,"mocking",1,Abo
+W3_SIM_MAX_0260,"wary",1,
+W3_SIM_MAX_0265,"exasperated",1,gestern
+W3_SIM_MAX_0270,"sneaky",1,
+W3_SIM_MAX_0275,"amused",1,
+W3_SIM_MAX_0280,"amused, reading",1,
+W3_SIM_MAX_0285,"self-conscious",1,
+W3_SIM_ORA_0290,"warm old lady, knowing",1,
+W3_SIM_MAX_0300,"spooked, then rationalizing",1,Opa
+W3_SIM_MAX_0310,"eerie",1,
+W3_SIM_MAX_0315,"restless",1,
+W3_SIM_MAX_0320,"lonely, sarcastic",1,niemand
+W3_SIM_MAX_0325,"suspicious",1,
+W3_SIM_MAX_0327,"amused",1,Lampe
+W3_SIM_MAX_0328,"dry",1,
+W3_SIM_MAX_0330,"eerie",1,
+W3_TUER_SCH_0010,"monotone, fast, no breath, never pausing",3,
+W3_TUER_SCH_0020,"monotone, fast, no breath",3,
+W3_TUER_MAX_0030,"polite",1,
+W3_TUER_SCH_0040,"monotone, fast, then haunted",3,
+W3_TUER_MAX_0330,"curious",1,
+W3_TUER_SCH_0340,"monotone, fast, evasive",1,
+W3_TUER_MAX_0050,"curious",1,
+W3_TUER_SCH_0060,"monotone, fast, defensive",1,
+W3_TUER_MAX_0350,"kind, cheeky",1,
+W3_TUER_SCH_0360,"monotone, flustered",1,
+W3_TUER_MAX_0070,"curious",1,
+W3_TUER_SCH_0080,"monotone, fast, devoted",3,
+W3_TUER_MAX_0370,"curious",1,
+W3_TUER_SCH_0380,"monotone, fast, scolding",1,
+W3_TUER_MAX_0090,"exasperated",1,
+W3_TUER_SCH_0100,"monotone, accelerating, paranoid",3,niemals
+W3_TUER_MAX_0103,"incredulous",1,
+W3_TUER_SCH_0106,"monotone, fast",1,
+W3_TUER_MAX_0110,"fleeing",1,
+W3_TUER_SCH_0120,"monotone, fast, fading",1,
+W3_TUER_MAX_0130,"dry",1,Mund
+W3_TUER_MAX_0140,"exasperated",1,
+W3_TUER_MAX_0150,"squinting, surprised",1,Wörter
+W3_TUER_MAX_0160,"excited realization",3,umhängen
+W3_TUER_MAX_0170,"fascinated",1,
+W3_TUER_MAX_0180,"thinking aloud, eager",1,
+W3_TUER_TUR_0200,"overjoyed, gushing, finally free",3,endlich
+W3_TUER_TUR_0210,"gushing, fast",1,nie
+W3_TUER_SCH_0220,"silent gasp",1,
+W3_TUER_MAX_0230,"guilty, grinning",1,
+W3_TUER_TUR_0240,"gushing, needy",1,
+W3_TUER_MAX_0250,"amused",1,
+W3_TUER_MAX_0260,"amused",1,Rosa
+W3_TUER_SCH_0270,"monotone, pleased",1,
+W3_TUER_MAX_0280,"amused",1,
+W3_TUER_MAX_0290,"frustrated",1,
+W3_TUER_MAX_0300,"annoyed",1,
+W3_TUER_MAX_0310,"amused",1,
+W3_TUER_MAX_0315,"amused",1,
+W3_TUER_MAX_0320,"cheeky",1,Nö
+W3_TUER_MAX_0325,"cheeky",1,
+W3_TUER_MAX_0390,"annoyed",1,
+W3_TUER_MAX_0400,"dry",1,
+W3_TUER_MAX_0410,"dry",1,
+W3_KUCH_ORA_0010,"warm, brisk, knowing",1,Nein
+W3_KUCH_MAX_0020,"flustered",1,
+W3_KUCH_ORA_0030,"warm, serene",3,
+W3_KUCH_MAX_0040,"defensive",1,
+W3_KUCH_ORA_0050,"amused, knowing",1,siebenundvierzig
+W3_KUCH_MAX_0110,"curious",1,
+W3_KUCH_ORA_0120,"warm, matter-of-fact",1,
+W3_KUCH_MAX_0930,"stubborn",1,nicht
+W3_KUCH_ORA_0940,"serene",1,gefegt
+W3_KUCH_MAX_0130,"hopeful",1,
+W3_KUCH_ORA_0140,"cheerful, firm",1,Nicht-Hergeben
+W3_KUCH_MAX_0950,"sulky",1,
+W3_KUCH_ORA_0960,"serene, amused",1,Nein
+W3_KUCH_MAX_0150,"clever, pleased with himself",3,gleich
+W3_KUCH_ORA_0160,"long stunned silence",1,
+W3_KUCH_ORA_0170,"sighing, impressed, wistful",3,keiner
+W3_KUCH_MAX_0180,"unsure",1,
+W3_KUCH_ORA_0190,"cheerful",1,
+W3_KUCH_MAX_0210,"shocked, then philosophical",3,fallen lassen
+W3_KUCH_ORA_0220,"warm, wise",1,dasselbe
+W3_KUCH_RAD_0230,"cheesy radio host, slightly crackly",1,vergessenen
+W3_KUCH_MAX_0240,"dry, oblivious",1,
+W3_KUCH_PIX_0250,"pointed, then martyr",3,roter Kreis
+W3_KUCH_MAX_0260,"hungry, hopeful",1,
+W3_KUCH_ORA_0270,"warm, knowing",1,Woanders
+W3_KUCH_MAX_0280,"puzzled",1,
+W3_KUCH_ORA_0290,"amused, prophetic",1,Oh
+W3_KUCH_MAX_0300,"curious",1,
+W3_KUCH_ORA_0310,"chatty, a bit sad",1,
+W3_KUCH_MAX_0320,"astonished",1,M.U.T.T.I.
+W3_KUCH_ORA_0330,"fond, rueful",1,Regel 2
+W3_KUCH_MAX_0340,"curious",1,
+W3_KUCH_ORA_0350,"warm, cryptic",1,etwas anderes
+W3_KUCH_MAX_0360,"surprised",1,
+W3_KUCH_ORA_0370,"amused",1,
+W3_KUCH_MAX_0380,"quiet, vulnerable",1,
+W3_KUCH_ORA_0390,"warm, tender, prophetic",3,selbst
+W3_KUCH_MAX_0400,"embarrassed",1,
+W3_KUCH_ORA_0410,"gentle, amused",1,Noch
+W3_KUCH_MAX_0420,"polite",1,
+W3_KUCH_ORA_0430,"warm, brisk",1,
+W3_KUCH_MAX_0510,"uneasy",1,
+W3_KUCH_MAX_0515,"amused",1,geübt
+W3_KUCH_ORA_0520,"sharp, then mild",1,
+W3_KUCH_MAX_0530,"longing",1,Sonntag
+W3_KUCH_PIX_0535,"jealous, hungry",1,Abrechnung
+W3_KUCH_ORA_0540,"brisk",1,Minuten
+W3_KUCH_MAX_0550,"amused, reading",1,
+W3_KUCH_MAX_0560,"amused, reading",1,
+W3_KUCH_PIX_0570,"vain",1,Original
+W3_KUCH_MAX_0580,"concentrating, then sheepish",3,
+W3_KUCH_MAX_0585,"concentrating, sheepish",1,
+W3_KUCH_MAX_0590,"disappointed",1,
+W3_KUCH_MAX_0600,"eager",1,
+W3_KUCH_MAX_0605,"amused",1,
+W3_KUCH_MAX_0620,"baffled",1,Milch
+W3_KUCH_PIX_0630,"respectful, unsure",1,
+W3_KUCH_MAX_0640,"bored",1,
+W3_KUCH_MAX_0645,"amused",1,
+W3_KUCH_MAX_0650,"suspicious",1,
+W3_KUCH_MAX_0655,"suspicious",1,
+W3_KUCH_ORA_0660,"cheeky",1,Nachprüfen
+W3_KUCH_MAX_0670,"amused",1,
+W3_KUCH_MAX_0675,"polite",1,
+W3_KUCH_MAX_0680,"amused",1,
+W3_KUCH_MAX_0690,"spooked",1,
+W3_KUCH_MAX_0695,"spooked",1,
+W3_KUCH_MAX_0700,"amused",1,Nicht anfassen
+W3_KUCH_MAX_0705,"amused",1,
+W3_KUCH_MAX_0710,"cosy, comforted",1,gemütlicher
+W3_KUCH_MAX_0715,"warm",1,
+W3_KUCH_MAX_0720,"suspicious",1,
+W3_KUCH_MAX_0725,"suspicious, then relieved",1,
+W3_KUCH_MAX_0730,"uneasy",1,
+W3_KUCH_MAX_0735,"defensive",1,
+W3_KUCH_MAX_0740,"guilty",1,
+W3_KUCH_MAX_0745,"touched",1,Herz
+W3_KUCH_MAX_0750,"reading, intrigued",1,
+W3_KUCH_MAX_0755,"musing",1,
+W3_KUCH_MAX_0760,"dry",1,
+W3_KUCH_MAX_0770,"protective",1,
+W3_KUCH_ORA_0780,"warm, knowing",1,Freude
+W3_KUCH_MAX_0790,"uneasy",1,
+W3_KUCH_MAX_0795,"polite",1,
+W3_KUCH_MAX_0800,"dry",1,
+W3_TURM_SCH_0010,"monotone, fast, offended",1,unhöflich
+W3_TURM_MAX_0020,"surprised",1,
+W3_TURM_SCH_0030,"monotone, ominous",3,wir
+W3_TURM_SCH_0040,"monotone echo",1,
+W3_TURM_KLO_0050,"monotone chorus",1,
+W3_TURM_MAX_0060,"alarmed, sarcastic",1,Gruppenchat
+W3_TURM_KLO_0070,"monotone, slow, menacing",1,
+W3_TURM_MAX_0090,"straining, pained",3,
+W3_TURM_MAX_0100,"groaning, indignant",3,sechzehn
+W3_TURM_SCH_0110,"monotone, proud",1,
+W3_TURM_KLO_0120,"monotone chorus",1,
+W3_TURM_MAX_0130,"exasperated, then determined",1,
+W3_TURM_MAX_0210,"bleak",1,
+W3_TURM_MAX_0215,"uneasy",1,
+W3_TURM_MAX_0220,"frustrated",1,Hobby
+W3_TURM_MAX_0230,"dry",1,
+W3_TURM_PIX_0235,"scientific, vain",1,
+W3_TURM_MAX_0240,"creeped out",1,
+W3_TURM_MAX_0245,"nervous",1,
+W3_TURM_MAX_0250,"frustrated",1,Bildschirmschoner
+W3_TURM_MAX_0260,"sarcastic",1,Meetings
+W3_TURM_MAX_0265,"dry",1,
+W3_TURM_MAX_0270,"rubbing his head",1,Beule
+W3_TURM_MAX_0280,"amused",1,Gefühle
+W3_TURM_MAX_0285,"touched, ironic",1,
+W3_TURM_MAX_0290,"dry",1,
+W3_TURM_MAX_0300,"amused",1,Kopie
+W3_TURM_MAX_0305,"amused",1,
+W3_TURM_MAX_0310,"sly",1,
+W3_TURM_MAX_0312,"uneasy",1,
+W3_TURM_MAX_0314,"dry",1,
+W3_TURM_MAX_0316,"dry",1,
+W3_TURM_MAX_0320,"overwhelmed",1,
+W3_TURM_MAX_0325,"nervous",1,
+W3_TURM_MAX_0330,"focused, excited",1,
+W3_TURM_MAX_0340,"triumphant whisper",1,Original
+W3_TURM_SCH_0360,"monotone, unsettled, fading",3,
+W3_TURM_KLO_0370,"confused chorus",1,
+W3_TURM_MAX_0380,"triumphant",1,ich
+W3_TURM_MAX_0390,"commanding, enjoying it",3,Jetzt
+W3_TURM_KLO_0400,"obedient chorus",1,
+W3_TURM_KLO_0410,"lost, then hopeful",1,Nudeln
+W3_TURM_MAX_0420,"proud",1,
+W3_TURM_SCH_0430,"monotone, humble",1,
+W3_TURM_MAX_0440,"pleased, cool",1,
+W3_TURM_SCH_0450,"monotone, resigned",1,
+W3_TURM_MAX_0460,"reading, indignant",1,
+W3_TURM_MAX_0470,"reading, then disturbed",1,vor allem
+W3_TURM_MAX_0480,"reading, unsettled",1,
+W3_TURM_MAX_0490,"amused",1,
+W3_TURM_KLO_0500,"smug",1,
+W3_TURM_MAX_0510,"amused",1,
+W3_TURM_MAX_0520,"amused",1,
+W3_TURM_MAX_0530,"frustrated, then hopeful",1,
+W3_TURM_SCH_0540,"monotone, weary",1,
+W3_TURM_MAX_0550,"thinking",1,Noch
+W3_TURM_SCH_0560,"monotone, oddly relieved",1,
+W3_TURM_MAX_0570,"thinking",1,
+W3_TURM_MAX_0580,"amused",1,
+W3_TURM_MAX_0585,"sympathetic",1,
+W3_TURM_MAX_0590,"uneasy",1,
+W3_TURM_MAX_0600,"dry",1,
+W3_TURM_MAX_0610,"amused",1,
+W3_TURM_MAX_0620,"wary",1,
+W3_TURM_MAX_0630,"dry",1,
+W3_TERM_MAX_0010,"amused",1,
+W3_TERM_MAX_0015,"memorizing",1,
+W3_TERM_MAX_0020,"pleased",1,
+W3_TERM_MAX_0030,"curious",1,
+W3_TERM_MAX_0035,"uneasy",1,schlimmer
+W3_TERM_MAX_0040,"hopeful, then deflated",1,
+W3_TERM_MAX_0050,"reading, tentative",1,
+W3_TERM_KAL_0060,"nerdy, mumbling, lowercase energy",1,
+W3_TERM_KAL_0070,"nerdy, mumbling",1,
+W3_TERM_MAX_0080,"determined",1,
+W3_TERM_KAL_0090,"nerdy, proud",1,fast
+W3_TERM_KAL_0100,"nerdy, sheepish",1,
+W3_TERM_MAX_0110,"frustrated",1,
+W3_TERM_MAX_0120,"careful, then exasperated",3,bitte
+W3_TERM_PIX_0130,"cat meows, haughty",1,
+W3_TERM_KAL_0140,"translating, deadpan",1,theorie
+W3_TERM_MAX_0150,"patient, explaining",1,Formen
+W3_TERM_PIX_0160,"cat meows, haughty",1,
+W3_TERM_KAL_0170,"translating, deadpan",1,
+W3_TERM_MAX_0180,"exasperated",1,
+W3_TERM_KAL_0190,"translating, embarrassed",1,thunfisch
+W3_TERM_MAX_0200,"fed up",1,
+W3_TERM_PIX_0210,"determined, haughty",1,Verachtung
+W3_TERM_PIX_0220,"proud",1,
+W3_TERM_PIX_0230,"confident, sniffing",1,riechen
+W3_TERM_PIX_0240,"triumphant",3,
+W3_TERM_PIX_0250,"mortified",1,
+W3_TERM_MAX_0260,"duck quack",1,
+W3_TERM_MAX_0270,"mortified",3,Ente
+W3_TERM_PIX_0280,"gloating",1,
+W3_TERM_KAL_0290,"translating, then giggling",1,
+W3_TERM_PIX_0300,"offended",1,
+W3_TERM_PIX_0310,"satisfied, scheming",1,
+W3_TERM_KAL_0320,"nerdy, awkward, friendly",1,
+W3_TERM_MAX_0330,"wondering",1,
+W3_TERM_MAX_0350,"amused",1,
+W3_TERM_MAX_0355,"musing",1,
+W3_TERM_MAX_0360,"amused",1,
+W3_TERM_MAX_0365,"dry",1,
+W3_TERM_SCH_0370,"monotone, sentimental",1,
+W3_TERM_MAX_0380,"cautious",1,
+W3_BAS_PIX_0020,"wet, aggrieved, secretly relieved",3,
+W3_BAS_MAX_0030,"groggy, bewildered",1,Making-of
+W3_BAS_KAL_0040,"excited whisper, nerdy, rambling",1,
+W3_BAS_PIX_0050,"dignified correction",1,geäußert
+W3_BAS_MAX_0060,"remembering, hopeful",1,Kekse
+W3_BAS_PIX_0080,"horrified silence",1,
+W3_BAS_PIX_0090,"escalating outrage, each beat bigger",3,Freundschaften
+W3_BAS_MAX_0100,"desperate, baffled",1,schwöre
+W3_BAS_KAL_0110,"laughing, nerdy, rambling",3,
+W3_BAS_KAL_0120,"nerdy, rambling",1,
+W3_BAS_MAX_0130,"alarmed",1,Handy
+W3_BAS_PIX_0140,"imperious, urgent",1,sofort
+W3_BAS_KAL_0150,"nerdy, helpful",1,
+W3_BAS_KAL_0160,"nerdy, gleeful",1,bereuen
+W3_BAS_PIX_0170,"triumphant, megalomaniac",3,Liste
+W3_BAS_REB_0180,"cool, laconic rebel woman",1,vier
+W3_BAS_MAX_0190,"queasy",1,
+W3_BAS_MAX_0310,"curious",1,
+W3_BAS_KAL_0320,"sheepish, rambling",1,noch
+W3_BAS_PIX_1340,"approving, then ambitious",1,Anführer
+W3_BAS_KAL_1350,"sheepish",1,
+W3_BAS_MAX_0330,"curious",1,
+W3_BAS_KAL_0340,"amused, rambling",1,
+W3_BAS_MAX_1360,"curious",1,
+W3_BAS_KAL_1370,"amused",1,gähnen
+W3_BAS_MAX_0350,"determined",1,
+W3_BAS_KAL_0360,"explaining, nerdy",1,
+W3_BAS_KAL_0370,"nerdy, worried",1,nie
+W3_BAS_MAX_0380,"curious",1,
+W3_BAS_KAL_0390,"conspiratorial, nerdy",1,
+W3_BAS_MAX_1380,"curious",1,
+W3_BAS_KAL_1390,"nerdy, respectful",1,
+W3_BAS_MAX_0400,"hopeful",1,
+W3_BAS_KAL_0410,"proud, then embarrassed",3,verloren
+W3_BAS_PIX_1400,"mocking",1,
+W3_BAS_MAX_1410,"defensive, caught",1,Manchmal
+W3_BAS_KAL_0420,"proud",1,Dreimal
+W3_BAS_MAX_0470,"tired",1,
+W3_BAS_KAL_0480,"friendly, then creeped out",1,Gruselige
+W3_BAS_MAX_0510,"wary",1,
+W3_BAS_MAX_0515,"uneasy",1,
+W3_BAS_MAX_0520,"weirded out",1,
+W3_BAS_PIX_0525,"martyr",1,
+W3_BAS_PIX_0530,"gleeful",1,
+W3_BAS_PIX_0535,"tempted, proud",1,vermisst
+W3_BAS_PIX_0540,"determined",1,
+W3_BAS_PIX_0545,"frustrated",1,
+W3_BAS_MAX_0550,"amused",1,
+W3_BAS_MAX_0555,"touched",1,
+W3_BAS_MAX_0560,"determined",1,Aufgabe
+W3_BAS_MAX_0570,"impatient",1,
+W3_BAS_MAX_0580,"musing",1,
+W3_BAS_MAX_0585,"musing",1,
+W3_BAS_MAX_0590,"hinting",1,
+W3_BAS_PIX_0600,"grandiose",1,Wetter
+W3_BAS_PIX_0610,"resigned",1,
+W3_BAS_PIX_0615,"content",1,
+W3_BAS_MAX_0620,"hinting",1,
+W3_BAS_PIX_0625,"tempted, composed",1,später
+W3_BAS_PIX_0630,"proud",1,
+W3_BAS_PIX_0640,"disdainful",1,
+W3_BAS_PIX_0650,"vengeful glee",1,gerecht
+W3_BAS_MAX_0660,"amused",1,Tee
+W3_BAS_MAX_0665,"amused",1,
+W3_BAS_MAX_0670,"thinking",1,
+W3_BAS_PIX_0680,"grandiose",1,Sonne
+W3_BAS_MAX_0690,"nervous",1,
+W3_BAS_MAX_0695,"anxious",1,
+W3_BAS_MAX_0700,"dry",1,
+W3_BAS_MAX_0710,"happy",1,wohlfühlen
+W3_BAS_PIX_0720,"traumatized",1,
+W3_BAS_MAX_0730,"suspicious",1,
+W3_BAS_MAX_0735,"comforted",1,Keine Panik
+W3_BAS_PIX_0740,"possessive",1,
+W3_BAS_MAX_0750,"creeped out",1,
+W3_BAS_MAX_0755,"alarmed",1,
+W3_BAS_KAL_0760,"urgent whisper",1,Schnell
+W3_BAS_MAX_0770,"impressed",1,
+W3_BAS_MAX_0775,"amused",1,
+W3_BAS_MAX_0780,"tense",1,Genau
+W3_BAS_MAX_0785,"tense",1,
+W3_BAS_MAX_0788,"tense",1,
+W3_BAS_PIX_0790,"solemn, destined",3,nicken
+W3_BAS_MAX_0800,"sympathetic",1,
+W3_BAS_MAX_0805,"sympathetic",1,Öl
+W3_BAS_MAX_0810,"guilty",1,
+W3_BAS_MAX_0820,"sarcastic",1,
+W3_BAS_MAX_0825,"creeped out",1,lächeln
+W3_BAS_PIX_0830,"smug",1,dreimal
+W3_BAS_MAX_0840,"amused",1,
+W3_BAS_MAX_0845,"amused, awkward",1,
+W3_BAS_REL_0850,"cool, deadpan rebel",1,Sonnenbrille
+W3_BAS_REB_0860,"cool, weary",1,Wahl
+W3_BAS_MAX_0870,"disbelieving",1,
+W3_BAS_MAX_0875,"disappointed",1,
+W3_BAS_PIX_0880,"menacing whisper",3,schläfst
+W3_BAS_MAX_0890,"amused",1,
+W3_BAS_MAX_0895,"amused",1,vier
+W3_BAS_MAX_0900,"amused",1,
+W3_BAS_PIX_0910,"scornful",1,schweigt
+W3_BAS_MAX_0920,"amused",1,
+W3_BAS_MAX_0930,"amused",1,
+W3_BAS_MAX_0940,"resigned, fond",1,
+W3_BAS_MAX_0950,"dry",1,
+W3_BAS_PIX_0960,"wary",1,
+W3_BAS_PIX_0970,"relieved",1,
+W3_PIEP_PIX_0010,"solemn, inevitable",3,Naturgesetz
+W3_PIEP_KAL_0020,"panicked, too late",1,
+W3_PIEP_KAL_0040,"devastated",3,Woche
+W3_PIEP_PIE_0060,"angry robot beeps",1,
+W3_PIEP_PIX_0070,"smug, translating",1,Idiot
+W3_PIEP_KAL_0080,"amazed",1,
+W3_PIEP_PIX_0090,"lofty",1,Beschwerden
+W3_PIEP_PIE_0100,"soft robot beeps",1,
+W3_PIEP_PIX_0110,"translating, intrigued",1,Max
+W3_PIEP_OPA_0120,"desperate, pleading hologram, slightly crackly",3,einzige Hoffnung
+W3_PIEP_OPA_0130,"casual, cut off",1,
+W3_PIEP_MAX_0140,"stunned, emotional",3,Opa
+W3_PIEP_PIX_0150,"knowing, sniffing",1,schlechtes Gewissen
+W3_PIEP_MAX_0160,"thoughtful, wry",1,
+W3_PIEP_PIE_0170,"grumpy beeps",1,
+W3_PIEP_PIX_0180,"translating, delighted",1,Eimer
+W3_PIEP_KAL_0190,"flustered, rambling, fast",3,nie
+W3_PIEP_PIX_0200,"dry",1,
+W3_PIEP_KAL_0210,"whisper, reverent",1,Respekt
+W3_PIEP_MAX_0220,"reading, amused",1,
+W3_PIEP_MAX_0225,"amused",1,
+W3_PIEP_MAX_0230,"fond, amused",1,
+W3_PIEP_MAX_0235,"delighted",1,drei
+W3_PIEP_PIE_0240,"stern beep",1,
+W3_PIEP_PIX_0250,"admiring",1,
+W3_PIEP_PIX_0260,"principled",1,eine einzige
+W3_PIEP_MAX_0270,"sly",1,
+W3_PIEP_KAL_0280,"cheerful, nerdy",1,wirklich
+W3_PIEP_MAX_0290,"amused",1,
+W3_PIEP_MAX_0295,"grossed out",1,lebt
+W3_EING_HAU_0010,"overly polite Viennese robot janitor, squeaky joints",1,neunzehn
+W3_EING_MAX_0020,"casual",1,
+W3_EING_HAU_0030,"apologetic, polite, hopeful",1,Sahra Konner
+W3_EING_MAX_0040,"curious",1,
+W3_EING_HAU_0050,"polite, proud",1,
+W3_EING_PIX_0060,"approving",1,Schlaf
+W3_EING_MAX_0070,"curious",1,
+W3_EING_HAU_0080,"humble, cheerful",1,alle
+W3_EING_PIX_0090,"lecturing",1,
+W3_EING_MAX_0100,"hopeful",1,
+W3_EING_HAU_0110,"polite",1,
+W3_EING_MAX_1050,"curious",1,
+W3_EING_HAU_1060,"polite, earnest",1,
+W3_EING_MAX_0120,"curious",1,
+W3_EING_HAU_0130,"apologetic, wistful",1,Öl
+W3_EING_MAX_1070,"sympathetic",1,
+W3_EING_HAU_1080,"polite, melancholy",1,
+W3_EING_MAX_1083,"sincere",1,Wirklich
+W3_EING_HAU_1086,"polite, warm",1,
+W3_EING_MAX_0140,"polite",1,
+W3_EING_HAU_0150,"cheerful",1,
+W3_EING_MAX_0160,"mystical, waving hand",1,
+W3_EING_HAU_0170,"dry",1,
+W3_EING_PIX_0180,"gleeful, mocking",1,lachen
+W3_EING_PIX_0185,"hinting",1,
+W3_EING_MAX_0190,"proud",1,
+W3_EING_HAU_0200,"overwhelmed with joy",3,schönste
+W3_EING_HAU_0210,"joyful, polite",1,
+W3_EING_HAU_0220,"joyful",1,stimmt
+W3_EING_PIX_0230,"envious",1,Thunfisch
+W3_EING_MAX_0240,"kind",1,
+W3_EING_HAU_0250,"stunned, moved",3,nichts
+W3_EING_HAU_0260,"moved, grateful",3,Freund
+W3_EING_PIX_0270,"smug",1,
+W3_EING_MAX_0280,"sympathetic",1,
+W3_EING_MAX_0285,"wincing",1,
+W3_EING_MAX_0310,"impressed",1,
+W3_EING_MAX_0315,"dry",1,
+W3_EING_MAX_0320,"dry",1,
+W3_EING_MAX_0330,"dry",1,
+W3_EING_MAX_0335,"amused",1,
+W3_EING_MAX_0340,"hopeful, then deflated",1,
+W3_EING_MAX_0350,"satisfied",1,
+W3_EING_HAU_0360,"polite, firm",1,
+W3_EING_MAX_0370,"puzzled",1,
+W3_EING_MAX_0375,"determined",1,
+W3_EING_MAX_0377,"sarcastic",1,
+W3_EING_KAL_0380,"breathless, nerdy",1,
+W3_EING_KAL_0390,"nerdy, apologetic",1,
+W3_EING_PIX_0400,"resigned, grand",1,nass
+W3_EING_MAX_0410,"bemused",1,
+W3_EING_MAX_0415,"careful",1,
+W3_EING_MAX_0420,"dry",1,
+W3_EING_PIX_0430,"pleased",1,
+W3_EING_MAX_0440,"dry",1,höflich
+W3_EING_MAX_0450,"reading",1,
+W3_EING_PIX_0460,"reading, amused",1,
+W3_EING_MAX_0470,"reading, dry",1,Fair
+W3_EING_MAX_0480,"dry",1,
+W3_EING_MAX_0485,"disappointed",1,
+W3_EING_MAX_0490,"amused",1,
+W3_EING_MAX_0495,"suspicious",1,Absicht
+W3_EING_MAX_0500,"musing",1,
+W3_EING_MAX_0505,"uneasy",1,
+W3_EING_MAX_0507,"giving up",1,
+W3_EING_MAX_0510,"touched",1,
+W3_EING_MAX_0515,"touched",1,
+W3_EING_MAX_0520,"amused",1,
+W3_EING_PIX_0525,"surprisingly warm",1,
+W3_EING_MAX_0530,"amused",1,
+W3_EING_HAU_0540,"polite, hopeful, then dutiful",1,
+W3_EING_MAX_0550,"dry",1,
+W3_EING_MAX_0560,"amused",1,
+W3_EING_MAX_0570,"amused",1,
+W3_EING_MAX_0580,"dry",1,
+W3_SUPP_MAX_0010,"gentle, hopeful",1,
+W3_SUPP_VIE_0020,"puzzled",1,
+W3_SUPP_VIE_0030,"stunned silence",1,
+W3_SUPP_VIE_0040,"voice breaking, overwhelmed",3,Keks
+W3_SUPP_MAX_0050,"curious",1,
+W3_SUPP_VIE_0060,"tearful, proud",3,drei
+W3_SUPP_PIX_0070,"smug",1,Salz
+W3_SUPP_VIE_0080,"tearful, firm",1,nicht
+W3_SUPP_PIX_0090,"smug, insisting",1,bisschen
+W3_SUPP_VIE_0100,"tearful, proud, solemn",3,Tränen
+W3_SUPP_MAX_0110,"moved, fighting it",3,fast
+W3_SUPP_WEI_0120,"sobbing triumphantly",1,SIEHST
+W3_SUPP_VIE_0130,"warm, grateful",1,
+W3_SUPP_MAX_0140,"incredulous, amused",1,Suppe
+W3_SUPP_PIX_0150,"approving, nostalgic",1,Ecken
+W3_SUPP_VIE_0160,"warm",1,
+W3_SUPP_MAX_0170,"horrified",1,
+W3_SUPP_MAX_0180,"puzzled",1,
+W3_SUPP_VIE_0190,"dismissive",1,
+W3_SUPP_MAX_0200,"musing",1,
+W3_KAM1_MUT_0020,"sugary, metallic, passive-aggressive kitchen AI",3,Bestes
+W3_KAM1_MAX_0030,"dry, nervous",1,Laser
+W3_KAM1_PIX_0040,"lofty, sleepy",1,Gewissen
+W3_KAM1_MUT_0050,"sugary, offended",1,unhöflich
+W3_KAM1_MUT_0060,"sugary, smug",1,Kuchen
+W3_KAM1_MAX_0070,"curious, rebellious",1,
+W3_KAM1_MAX_0075,"uneasy",1,Viel Glück
+W3_KAM1_MAX_0080,"excited, knowing",1,
+W3_KAM1_OPA_0100,"casual, distracted, slightly distant",1,Milch
+W3_KAM1_POR_0110,"flat synthetic device voice",1,
+W3_KAM1_MAX_0120,"stunned, then exasperated",3,Milch
+W3_KAM1_PIX_0130,"heavy sigh, sarcastic",1,
+W3_KAM1_MAX_0140,"frustrated",1,hasse
+W3_KAM1_MUT_0150,"sugary, condescending",1,
+W3_KAM1_MUT_0160,"sugary, then cutting",3,Doch
+W3_KAM1_BER_0170,"silent",1,
+W3_KAM1_MUT_0180,"sugary, guilt-tripping",1,Schuld
+W3_KAM1_MAX_0190,"friendly",1,
+W3_KAM1_PIX_0200,"jealous, wounded",3,Ding
+W3_KAM1_MAX_0310,"dry",1,
+W3_KAM1_MAX_0315,"frustrated",1,
+W3_KAM1_MAX_0320,"dry",1,Luft
+W3_KAM1_MAX_0325,"guilty",1,
+W3_KAM1_MAX_0330,"sarcastic",1,schwer
+W3_KAM1_MAX_0335,"fond",1,Zu spät
+W3_KAM1_MAX_0340,"frustrated, amused",1,Prinzipien
+W3_KAM1_MUT_0350,"sugary, prim",1,
+W3_KAM1_MAX_0360,"dry",1,ehrlich
+W3_KAM1_PIX_0365,"outraged",1,
+W3_KAM1_MAX_0370,"dry",1,symbolisch
+W3_KAM1_PIX_0380,"disgusted",1,
+W3_KAM1_MAX_0390,"sarcastic",1,
+W3_KAM1_MAX_0395,"dry",1,
+W3_KAM1_MAX_0400,"weary",1,
+W3_KAM1_MAX_0405,"jumpy",1,
+W3_KAM1_MAX_0410,"dry",1,
+W3_KAM1_MAX_0415,"hopeful",1,gelebt
+W3_KAM1_MAX_0420,"wistful",1,
+W3_KAM1_MAX_0425,"dry",1,
+W3_KAM1_MAX_0426,"puzzled",1,
+W3_KAM1_MAX_0428,"spooked",1,
+W3_KAM1_MAX_0430,"amused",1,leicht
+W3_KAM1_MAX_0450,"surprised, straining",1,schwer
+W3_KAM1_MAX_0470,"apologetic, awkward",3,
+W3_KAM1_PIX_0480,"jealous, wounded",3,niemand
+W3_KAM1_MUT_0490,"sugary, backhanded",1,
+W3_KAM1_MAX_0500,"hopeful",1,
+W3_KAM1_MUT_0510,"sugary, smug",1,anderen
+W3_KAM1_MAX_0520,"resigned",1,
+W3_KAM1_MAX_0530,"dry",1,
+W3_KAM1_MAX_0540,"dry",1,
+W3_KAM1_MAX_0550,"dry",1,
+W3_KAM1_MUT_0560,"sugary, cold",1,
+W3_KAM1_MUT_0570,"sugary, sinister",1,
+W3_KAM1_PIX_0575,"impatient hint",1,
+W3_KAM1_MAX_0580,"dry",1,
+W3_KAM1_MAX_0590,"amused",1,
+W3_KAM1_PIX_0600,"jealous",1,Meinen
+W3_KAM1_MAX_0610,"dry",1,
+W3_KAM2_MUT_0010,"sugary, ominous",1,tödlich
+W3_KAM2_MAX_0020,"nervous",1,
+W3_KAM2_MAX_0025,"alarmed",1,weg
+W3_KAM2_MAX_0030,"firm refusal",1,Nein
+W3_KAM2_MUT_0040,"sugary, smug",1,Erziehung
+W3_KAM2_MAX_0050,"amused",1,
+W3_KAM2_MAX_0055,"wistful, amused",1,
+W3_KAM2_MAX_0060,"knowing",1,
+W3_KAM2_PIX_0070,"nostalgic",1,
+W3_KAM2_MAX_0080,"relieved",1,Harmlos
+W3_KAM2_MAX_0100,"delighted",1,
+W3_KAM2_MAX_0110,"nervous",1,tödlich
+W3_KAM2_MAX_0115,"nervous",1,
+W3_KAM2_MUT_0120,"sugary, disapproving",1,kreativ
+W3_KAM2_MAX_0130,"cautious",1,
+W3_KAM2_MAX_0140,"uneasy, reading",1,
+W3_KAM2_MAX_0145,"amused",1,
+W3_KAM2_MAX_0150,"reading, realizing",1,
+W3_KAM2_PIX_0160,"bitter",1,Luft
+W3_KAM2_MUT_0170,"sugary, defensive",1,
+W3_KAM2_MAX_0180,"dry",1,
+W3_KAM2_MAX_0185,"sympathetic",1,
+W3_KAM2_MAX_0190,"dry",1,
+W3_KAM2_MAX_0200,"stuck",1,
+W3_KAM2_MAX_0210,"puzzled",1,
+W3_KAM2_MUT_0220,"sugary, cold",1,
+W3_KAM2_MAX_0230,"dry",1,
+W3_KAM2_MAX_0240,"guilty",1,
+W3_KAM2_MUT_0250,"sugary, backhanded",1,Fortschritt
+W3_KAM2_MAX_0260,"insistent",1,
+W3_KAM2_MUT_0270,"sugary, smug",1,mich
+W3_KAM2_MAX_0280,"dry",1,
+W3_KAM2_MAX_0290,"dry",1,
+W3_KAM2_MAX_0300,"dry",1,
+W3_KAM2_MAX_0305,"amused",1,
+W3_KAM3_MUT_0010,"sugary, smug",1,Recht
+W3_KAM3_BER_0020,"silent",1,
+W3_KAM3_MAX_0030,"touched, teasing",1,
+W3_KAM3_MAX_0035,"amused",1,
+W3_KAM3_PIX_0040,"grudging respect",1,Talent
+W3_KAM3_MAX_0050,"dry",1,
+W3_KAM3_MAX_0055,"sarcastic",1,Bosheit
+W3_KAM3_MAX_0060,"thinking",1,
+W3_KAM3_MAX_0070,"straining, dry",1,
+W3_KAM3_MAX_0080,"weary",1,
+W3_KAM3_MAX_0085,"regretful",1,
+W3_KAM3_MUT_0090,"sugary, needy",1,Ich
+W3_KAM3_TUR_0110,"gushing, excited",1,zu
+W3_KAM3_MAX_0120,"bemused",1,
+W3_KAM3_MUT_0130,"sulky silence",1,
+W3_KAM3_PIX_0140,"triumphant",1,
+W3_KAM3_MAX_0160,"proud",1,ich
+W3_KAM3_MAX_0165,"hopeful",1,
+W3_KAM3_TUR_0170,"gushing, delighted",1,
+W3_KAM3_MUT_0180,"sugary, rattled",1,
+W3_KAM3_MAX_0190,"dry",1,
+W3_KAM3_PIX_0200,"relieved",1,
+W3_KAM3_MAX_0210,"dry",1,
+W3_KAM3_MAX_0220,"guilty",1,
+W3_KAM3_BER_0230,"hurt, dignified cube",3,Mich
+W3_KAM3_MAX_0240,"dry",1,
+W3_KAM3_MAX_0245,"frustrated",1,
+W3_KAM3_MAX_0250,"frustrated, wry",1,
+W3_KAM3_MUT_0260,"sugary, uneasy",1,beunruhigt
+W3_KAM3_MAX_0270,"surprised, grateful",1,pünktlich
+W3_KAM3_PIX_0280,"martyr",1,
+W3_KAM3_MAX_0290,"amused",1,
+W3_KAM3_MAX_0295,"amused",1,
+W3_KAM3_MAX_0300,"insistent",1,
+W3_KAM3_MUT_0310,"sugary, evasive",1,
+W3_KAM3_MAX_0320,"frustrated",1,Batterie
+W3_KAM3_MAX_0330,"dry",1,
+W3_KAM3_MAX_0335,"amused",1,
+W3_KAM3_MAX_0340,"dry",1,
+W3_KAM3_MAX_0345,"dry",1,
+W3_KERN_MUT_0010,"sugary, menacing, hurt",3,
+W3_KERN_MAX_0020,"awed, then dry",3,
+W3_KERN_PIX_0030,"wary",1,
+W3_KERN_MUT_0040,"sugary, smothering",3,Fürsorge
+W3_KERN_MAX_0050,"defiant",1,nie
+W3_KERN_MUT_0060,"sugary, chilling",1,Gehorsam
+W3_KERN_MAX_0110,"confident, building a case",1,Regel 1
+W3_KERN_MUT_0120,"sugary, proud",1,allem
+W3_KERN_MAX_0130,"pressing, sharp",1,Kuchen
+W3_KERN_MUT_0140,"sugary, faltering",1,Zucker
+W3_KERN_MAX_0150,"triumphant, cutting",3,hältst mich hin
+W3_KERN_MUT_0160,"glitching, stammering",3,
+W3_KERN_MUT_0170,"panicking, accelerating loop",3,
+W3_KERN_MUT_0180,"tiny, broken whisper",3,Mutti
+W3_KERN_MAX_0190,"gentle, almost kind",1,normal
+W3_KERN_MUT_0200,"shutting down, slowing, fading",3,
+W3_KERN_PIX_0220,"impressed, smug",1,
+W3_KERN_MAX_0230,"demanding",1,
+W3_KERN_MUT_0240,"sugary, dismissive",1,Gehorsam
+W3_KERN_MAX_0250,"confident",1,
+W3_KERN_MUT_0260,"sugary, smug",1,Gehorsam
+W3_KERN_MAX_0270,"confident",1,
+W3_KERN_MUT_0280,"sugary, condescending",1,Gehorsam
+W3_KERN_MAX_0290,"curious",1,
+W3_KERN_MUT_0300,"sugary, wistful, bitter",1,Alle
+W3_KERN_MAX_0310,"curious",1,
+W3_KERN_MUT_0320,"sugary, cold",1,unhygienisch
+W3_KERN_PIX_0330,"genuinely sad",1,
+W3_KERN_MAX_0340,"frustrated",1,
+W3_KERN_PIX_0350,"helpful, vain",1,
+W3_KERN_PIX_0355,"cryptic, smug",1,Fell
+W3_KERN_MAX_0410,"awed, wary",1,
+W3_KERN_PIX_0415,"tempted, then wise",1,
+W3_KERN_MAX_0420,"yelping, wincing",3,Au
+W3_KERN_MAX_0430,"realizing",3,Oh
+W3_KERN_MAX_0450,"delighted",1,alle
+W3_KERN_PIX_0460,"tormented",1,grausam
+W3_KERN_MAX_0470,"urgent",1,Jetzt
+W3_KERN_MAX_0490,"amazed, guilty",1,Fernbedienung
+W3_KERN_MAX_0500,"proud, triumphant",1,Ewig
+W3_KERN_PIX_0510,"eager, wishful",1,Dosenöffner
+W3_KERN_PIX_0520,"innocent, hinting",1,Fernbedienung
+W3_KERN_MAX_0530,"oblivious, self-deprecating",1,
+W3_KERN_MAX_0540,"almost pitying",1,
+W3_KERN_MAX_0545,"soft, touched",1,Schlaflicht
+W3_KERN_MAX_0550,"guilty",1,Ups
+W3_KERN_MAX_0555,"quiet",1,
+W3_KERN_MAX_0560,"nervous",1,
+W3_KERN_MAX_0565,"quiet",1,
+W3_KERN_MAX_0570,"dry",1,
+W3_KERN_MAX_0575,"uneasy",1,
+W3_KERN_MAX_0580,"tempted, then firm",1,Opa
+W3_KERN_MAX_0590,"thinking",1,
+W3_KERN_MAX_0600,"dry",1,
+W3_KERN_MUT_0610,"faint, glitchy",1,
+W3_KERN_MAX_0620,"dry",1,
+W3_ENDE_PIX_0020,"smug, wet",1,nass
+W3_ENDE_PIX_0022,"smug",1,
+W3_ENDE_KAL_0030,"excited whisper",1,reich
+W3_ENDE_MAX_0040,"musing",1,
+W3_ENDE_MAX_0045,"amused",1,Ewig
+W3_ENDE_REB_0050,"cool, grateful",1,
+W3_ENDE_HAU_0060,"joyful, polite",3,
+W3_ENDE_HAU_0070,"warm, sincere",1,wirklich
+W3_ENDE_PIX_0080,"grudging praise",3,
+W3_ENDE_MAX_0100,"amused",1,
+W3_ENDE_PIX_0110,"knowing",1,Milch
+W3_ENDE_MAX_0120,"surprised, then laughing",3,
+W3_ENDE_PIX_0130,"muffled, towel in mouth",1,Handtuch
+W3_ENDE_DEC_0140,"gravelly, fading, content",1,
+W3_STR_PIX_0910,"impatient, wet",1,
+W3_STR_PIX_0920,"amused",1,
+W3_STR_PIX_0930,"impatient",1,
+W3_APO_PIX_0910,"impatient",1,
+W3_APO_PIX_0920,"impatient, warning",1,Beige
+W3_SIM_PIX_0910,"impatient, through a radio",1,
+W3_SIM_PIX_0920,"mocking, through a radio",1,
+W3_KUCH_PIX_0910,"tormented, through a radio",1,
+W3_KUCH_PIX_0920,"mocking, through a radio",1,
+W3_TURM_PIX_0910,"bored, through a radio",1,
+W3_TURM_PIX_0920,"mocking, through a radio",1,
+W3_BAS_PIX_1310,"mocking",1,
+W3_BAS_PIX_1320,"pointed",1,
+W3_BAS_PIX_1330,"concerned, hiding it",1,
+W3_EING_PIX_0910,"mocking",1,
+W3_EING_PIX_0920,"pointed",1,
+W3_KAM1_PIX_0910,"disgusted, through a speaker",1,Gründlich
+W3_KAM1_PIX_0920,"stern, through a speaker",1,
+W3_KERN_PIX_0910,"pointed, through a speaker",1,
+W3_KERN_PIX_0920,"hinting, through a speaker",1,Kaltes
+W3_INV_MAX_0010,"hopeful",1,
+W3_INV_MAX_0015,"proud, then wincing",1,Papierschnitt
+W3_INV_MAX_0020,"wry",1,
+W3_INV_MAX_0025,"wondering",1,
+W3_INV_MAX_0030,"tempted",1,
+W3_INV_MAX_0035,"wary",1,
+W3_INV_MAX_0040,"longing",1,
+W3_INV_PIX_0045,"hopeful, frustrated",1,
+W3_INV_MAX_0050,"delighted",1,
+W3_INV_MAX_0055,"amused",1,
+W3_INV_MAX_0060,"cool, then embarrassed",1,
+W3_INV_MAX_0065,"rueful",1,
+W3_INV_MAX_0070,"uneasy",1,
+W3_INV_MAX_0075,"uncomfortable",1,
+W3_INV_MAX_0080,"amused",1,
+W3_INV_MAX_0085,"chanting",1,
+W3_INV_MAX_0090,"excited",1,Endlich
+W3_INV_MAX_0095,"dizzy",1,
+W3_INV_MAX_0100,"wistful",1,
+W3_INV_MAX_0105,"frustrated",1,
+W3_INV_MAX_0110,"amused",1,
+W3_INV_PIX_0115,"nostalgic",1,
+W3_INV_MAX_0120,"amused",1,
+W3_INV_MAX_0125,"amused",1,
+W3_INV_MAX_0130,"pained",1,Hose
+W3_INV_PIX_0135,"pragmatic",1,
+W3_ABS_MOR_0010,"mysterious, weary",1,zweimal
+W3_ABS_MOR_0020,"mysterious, dry",1,Langeweile
+W3_ABS_DEC_0030,"gravelly",1,
+W3_ABS_DEC_0040,"gravelly, weary",1,offen
+W3_ABS_VIE_0050,"firm",1,
+W3_ABS_VIE_0060,"impatient, then relenting",3,schweigend
+W3_ABS_ORA_0070,"warm",1,
+W3_ABS_ORA_0080,"teasing",1,
+W3_ABS_SCH_0090,"monotone, fast",1,
+W3_ABS_SCH_0100,"monotone, fast",1,
+W3_ABS_KAL_0110,"nerdy, cheeky",1,
+W3_ABS_KAL_0120,"distracted",1,
+W3_ABS_HAU_0130,"polite, cheerful",1,
+W3_ABS_HAU_0140,"polite",1,
+W3_STR_PIX_1010,"flattered",1,
+W3_STR_PIX_1020,"dismissive",1,
+W3_STR_PIX_1030,"tempted",1,
+W3_STR_PIX_1040,"smug",1,
+W3_STR_PIX_1050,"lofty",1,weise
+W3_STR_PIX_1060,"touched, but practical",1,
+W3_STR_PIX_1070,"disgusted",1,
+W3_STR_PIX_1080,"philosophical",1,Einsamkeit
+W3_STR_PIX_1090,"guilty, evasive",1,Regen
+W3_STR_PIX_1100,"disappointed",1,Enttäuschung
+W3_APO_PIX_1010,"delighted",1,Haltung
+W3_BAS_PIX_1010,"approving",1,Respekt
+W3_BAS_PIX_1020,"miffed",1,Eine
+W3_BAS_PIX_1030,"content",1,
+W3_BAS_PIX_1040,"conspiratorial",1,
+W3_BAS_PIX_1050,"approving",1,
+W3_BAS_PIX_1060,"cosy, content",1,
+W3_BAS_PIX_1070,"pleased",1,
+W3_BAS_PIX_1080,"bitter",1,Max
+W3_BAS_PIX_1090,"cosy",1,
+W3_BAS_PIX_1100,"competitive",1,
+W3_BAS_PIX_1110,"jittery",1,
+W3_BAS_PIX_1120,"reluctant",1,
+W3_BAS_PIX_1130,"disappointed",1,
+W3_BAS_PIX_1140,"vindictive",1,Vorbeugend
+W3_EING_PIX_1010,"pleased",1,
+W3_EING_PIX_1020,"queasy",1,schlecht
+W3_EING_PIX_1030,"demanding",1,
+W3_EING_PIX_1040,"melancholy",1,
+W3_BAS_PIX_1150,"horrified",1,
+W3_BAS_PIX_1160,"puzzled",1,
+W3_BAS_PIX_1170,"damning",1,
+W3_HINT_PIX_0010,"relaxed",1,
+W3_HINT_PIX_0020,"hinting",1,
+W3_HINT_PIX_0030,"hinting",1,
+W3_HINT_PIX_0040,"hinting, hungry",1,
+W3_HINT_PIX_0050,"hinting",1,
+W3_HINT_PIX_0060,"hinting",1,
+W3_HINT_PIX_0070,"hinting",1,
+W3_HINT_PIX_0080,"hinting",1,
+W3_HINT_PIX_0090,"hinting, ominous",1,
+W3_HINT_PIX_0100,"helpful",1,
+W3_HINT_PIX_0110,"hinting",1,
+W3_HINT_PIX_0120,"hinting",1,
+W3_HINT_PIX_0130,"explicit",1,
+W3_HINT_PIX_0140,"hinting",1,
+W3_HINT_PIX_0150,"hinting",1,
+W3_HINT_PIX_0160,"explicit, impatient",1,einmal
+W3_HINT_PIX_0210,"hinting",1,
+W3_HINT_PIX_0220,"hinting",1,
+W3_HINT_PIX_0230,"explicit",1,Vier
+W3_HINT_PIX_0310,"hinting",1,
+W3_HINT_PIX_0320,"hinting",1,
+W3_HINT_PIX_0330,"explicit",1,
+W3_HINT_PIX_0340,"hinting",1,andere
+W3_HINT_PIX_0350,"hinting",1,
+W3_HINT_PIX_0360,"explicit",1,
+W3_HINT_PIX_0410,"hinting",1,
+W3_HINT_PIX_0420,"hinting",1,
+W3_HINT_PIX_0430,"explicit",1,
+W3_HINT_PIX_0510,"hinting",1,
+W3_HINT_PIX_0520,"hinting",1,
+W3_HINT_PIX_0530,"explicit",1,
+W3_HINT_PIX_0610,"hinting",1,
+W3_HINT_PIX_0620,"hinting",1,
+W3_HINT_PIX_0630,"explicit",1,
+W3_HINT_PIX_0640,"hinting",1,
+W3_HINT_PIX_0650,"hinting, wistful",1,
+W3_HINT_PIX_0660,"explicit",1,
+W3_HINT_PIX_0710,"hinting",1,
+W3_HINT_PIX_0720,"hinting, dreading",1,
+W3_HINT_PIX_0730,"explicit",1,
+W3_HINT_PIX_0740,"hinting",1,
+W3_HINT_PIX_0750,"hinting",1,
+W3_HINT_PIX_0760,"explicit, smug",1,
+W3_HINT_PIX_0810,"hinting",1,
+W3_HINT_PIX_0820,"hinting",1,
+W3_HINT_PIX_0830,"explicit",1,
+W3_HINT_PIX_0910,"hinting",1,
+W3_HINT_PIX_0920,"hinting",1,
+W3_HINT_PIX_0930,"explicit",1,
+W3_HINT_PIX_0940,"hinting",1,
+W3_HINT_PIX_0950,"hinting",1,
+W3_HINT_PIX_0960,"explicit, martyr",1,
+W3_HINT_PIX_0970,"hinting",1,
+W3_HINT_PIX_0980,"hinting",1,
+W3_HINT_PIX_0990,"explicit",1,
+W3_HINT_PIX_1000,"hinting",1,
+W3_HINT_PIX_1010,"hinting",1,
+W3_HINT_PIX_1020,"explicit",1,
+W3_HINT_PIX_1110,"hinting",1,
+W3_HINT_PIX_1120,"hinting",1,
+W3_HINT_PIX_1130,"explicit",1,
+W3_HINT_PIX_1210,"hinting, vain",1,
+W3_HINT_PIX_1215,"calm",1,
+W3_HINT_PIX_1220,"hinting",1,
+W3_HINT_PIX_1225,"calm",1,
+W3_HINT_PIX_1230,"explicit",1,
+W3_HINT_PIX_1235,"calm",1,
+W3_HINT_PIX_1310,"hinting",1,
+W3_HINT_PIX_1320,"hinting",1,
+W3_HINT_PIX_1330,"explicit",1,
+W3_HINT_PIX_1410,"hinting",1,
+W3_HINT_PIX_1415,"hinting",1,
+W3_HINT_PIX_1420,"hinting, sly",1,
+W3_HINT_PIX_1430,"explicit, innocent",1,
+W3_HINT_PIX_9995,"stalling, mock robotic",1,
