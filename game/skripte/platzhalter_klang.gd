@@ -12,6 +12,7 @@ const RATE := 22050
 const REZEPTE := {
 	"ui_klick": [["sin", 1800, 1800, 0.03, 0.5, true]],
 	"inventar": [["rauschen", 0, 0, 0.12, 0.25, true]],
+	"ins_inventar": [["sin", 880, 1320, 0.08, 0.3, true]],
 	"seite": [["rauschen", 0, 0, 0.08, 0.15, false], ["rauschen", 0, 0, 0.14, 0.2, true]],
 	"kombinieren": [["sin", 600, 600, 0.07, 0.4, true], ["sin", 900, 900, 0.12, 0.4, true]],
 	"fehler": [["rechteck", 140, 120, 0.25, 0.25, true]],
@@ -35,7 +36,6 @@ const REZEPTE := {
 	],
 	"umschalten": [["rechteck", 900, 900, 0.02, 0.3, true], ["rauschen", 0, 0, 0.15, 0.25, true]],
 	"gong": [["glocke", 110, 110, 2.5, 0.5, true]],
-	"aufgehoben": [["sin", 523, 523, 0.09, 0.35, true], ["sin", 784, 784, 0.18, 0.35, true]],
 	"welt_geschafft":
 	[
 		["sin", 392, 392, 0.15, 0.35, true],
