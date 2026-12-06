@@ -27,6 +27,7 @@ Aufruf:
   python3 tools/vertonung.py hoerseite               Hörseite neu schreiben
   python3 tools/vertonung.py uebernehmen [auswahl.json]   ohne Pfad: neueste aus Downloads
   python3 tools/vertonung.py verkleinern                  Spielfassung (mono, 24 kHz, q2)
+  python3 tools/vertonung.py meister                      FLAC-Meister nach assets/max/quelle/stimmen
   python3 tools/vertonung.py waehlen Max --id <Stimmen-ID> [--anbieter fish]   von Hand
 
 Anbieter: elevenlabs (ELEVENLABS_API_KEY), fish (FISH_API_KEY), gemini (GEMINI_API_KEY),
@@ -58,6 +59,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pfade  # noqa: E402
 DOKU = ROOT / "docs" / "04-audio.md"
 AUDIO_DOCS = ROOT / "docs" / "audio"
 STIMMEN_YAML = AUDIO_DOCS / "stimmen.yaml"
@@ -67,6 +70,7 @@ ZEILEN = ROOT / "export" / "audio-zeilen.csv"
 GAME_AUDIO = ROOT / "game" / "audio"
 ARBEIT = ROOT / "arbeit" / "vertonung"
 SPRACHE = "de"
+MEISTER = pfade.QUELLE / "stimmen" / SPRACHE   # beste Qualität für die Veröffentlichung
 
 # Abschnitt in 04-audio.md (Nebenstimmen) → Kürzel der Zeilen-IDs
 ABSCHNITT = {"prolog": ("P0", "SYS"), "welt-1": ("W1",), "welt-2": ("W2",), "welt-3": ("W3",),
@@ -921,6 +925,58 @@ def abtastrate(datei: Path) -> int:
     return int(r.stdout.strip() or 0)
 
 
+def nach_flac(quelle: Path, ziel: Path, filter_: str):
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(quelle), "-af", filter_,
+                        "-ar", "44100", "-ac", "1", "-c:a", "flac", str(ziel)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"ffmpeg: {r.stderr.strip()[:400]}")
+
+
+_ZEILEN_CACHE: dict = {}
+
+
+def _filter_fuer_id(id_: str) -> str:
+    """Filterkette einer Zeile (für Meister aus älteren Läufen ohne FLAC)."""
+    if not _ZEILEN_CACHE:
+        haupt, neben, _ = figuren_lesen()
+        _ZEILEN_CACHE.update(daten=stimmen_lesen(), betonung=betonung_lesen()[0], haupt=haupt, neben=neben,
+                             zeilen={z["ID"]: z for z in zeilen_lesen()})
+    c = _ZEILEN_CACHE
+    z = c["zeilen"][id_]
+    fig = figur_fuer(z, c["haupt"], c["neben"])
+    return ffmpeg_filter(filter_fuer(z, fig, c["daten"], c["betonung"]))
+
+
+def meister_ablegen(id_: str, wahl: int):
+    """Beste Fassung (FLAC, verlustfrei, mit Filtern) für die Veröffentlichung nach
+    assets/max/quelle/stimmen/<Sprache>/ (außerhalb des Repos)."""
+    ordner = ARBEIT / "zeilen" / id_
+    ziel = MEISTER / f"{id_}.flac"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    flac = ordner / f"{wahl}.flac"
+    if not flac.exists():
+        roh = next(ordner.glob(f"{wahl}_roh.*"), None)
+        if roh is None:
+            print(f"  {id_}: keine Rohdatei für Versuch {wahl}, kein Meister")
+            return
+        nach_flac(roh, flac, _filter_fuer_id(id_))
+    shutil.copyfile(flac, ziel)
+
+
+def befehl_meister(args) -> int:
+    """Legt für alle übernommenen Zeilen die Meister-FLACs an (auch für ältere Läufe)."""
+    ffmpeg_pruefen()
+    n = 0
+    for gew in sorted((ARBEIT / "zeilen").glob("*/gewaehlt")):
+        id_ = gew.parent.name
+        if (MEISTER / f"{id_}.flac").exists():
+            continue
+        meister_ablegen(id_, int(gew.read_text(encoding="utf-8").strip()))
+        n += 1
+    print(f"{n} Meister nach {MEISTER}")
+    return 0
+
+
 def befehl_verkleinern(args) -> int:
     """Bringt schon übernommene Sprachdateien im Spiel auf die kleine Spielfassung (einmalig;
     Dateien, die schon 24 kHz haben, bleiben unangetastet)."""
@@ -1218,7 +1274,9 @@ def befehl_erzeugen(args) -> int:
             audio, endung = anbieter.sprechen(stimme, gesprochen, ton, sf)
             roh = ordner / f"{i}_roh.{endung}"
             roh.write_bytes(audio)
-            nach_ogg(roh, ordner / f"{i}.ogg", ffmpeg_filter(filter_fuer(z, fig, daten, betonung)))
+            fk = ffmpeg_filter(filter_fuer(z, fig, daten, betonung))
+            nach_ogg(roh, ordner / f"{i}.ogg", fk)
+            nach_flac(roh, ordner / f"{i}.flac", fk)
         (ordner / "info.json").write_text(json.dumps({
             "ID": z["ID"], "Sprecher": z["Sprecher"], "Text": z["Text"],
             "Sprechtext": sprechtext(z, betonung), "Anfrage": text,
@@ -1239,6 +1297,7 @@ def uebernehmen_zeile(id_: str, wahl: int, ziel_ordner: Path, vertont: dict):
     info = json.loads((ordner / "info.json").read_text(encoding="utf-8"))
     ziel_ordner.mkdir(parents=True, exist_ok=True)
     spiel_ogg(ordner / f"{wahl}.ogg", ziel_ordner / f"{id_}.ogg")
+    meister_ablegen(id_, wahl)
     vertont[id_] = {"ID": id_, "Textprüfsumme": pruefsumme(info.get("Sprechtext") or info["Text"]),
                     "Anbieter": info["Anbieter"], "Stimme": info["Stimme"],
                     "Betonung": info["Betonung"], "Datum": date.today().isoformat()}
@@ -1460,6 +1519,7 @@ def main() -> int:
     s = u.add_parser("uebernehmen")
     s.add_argument("datei", nargs="?")
     u.add_parser("verkleinern", help="Sprachdateien im Spiel auf die kleine Fassung bringen")
+    u.add_parser("meister", help="Meister-FLACs für alle übernommenen Zeilen anlegen")
     s = u.add_parser("waehlen")
     s.add_argument("figur")
     s.add_argument("--id", required=True)
@@ -1469,7 +1529,7 @@ def main() -> int:
                "vorschlagen": befehl_vorschlagen, "erzeugen": befehl_erzeugen,
                "geraeusche": befehl_geraeusche, "hoerseite": befehl_hoerseite,
                "uebernehmen": befehl_uebernehmen, "waehlen": befehl_waehlen,
-               "verkleinern": befehl_verkleinern}
+               "verkleinern": befehl_verkleinern, "meister": befehl_meister}
     return befehle[args.befehl](args)
 
 
