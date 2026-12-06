@@ -2,7 +2,7 @@
 
 Hier steht nur, was noch offen ist. Erledigtes steht in der Git-Historie, die gültigen Entscheidungen mit Begründung in `entscheidungen.md`. Ist ein Punkt erledigt, wird er hier gestrichen und, falls er etwas entscheidet, in `entscheidungen.md` und der Besitzer-Datei eingetragen.
 
-Angelegt am 11. November 2026, zuletzt nachgeführt am 5. Dezember 2026 (Durchsicht aller Dokumente; Erledigtes gestrichen). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
+Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamtabgleich Spiel und Dokumente; Erledigtes gestrichen). Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
 
 ## Entscheidungen und Aufgaben von Sebastian
 
@@ -14,33 +14,6 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 5. Dezember 2026 (Durchsi
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
 | P4 | Vollvertonung oder Brabbel-Laute | Sebastian, spätestens zu Beginn von Stufe 5 (ab etwa 10.000 Wunschlisten Vollvertonung) | `03-produktion.md`, `04-audio.md` |
-
-## Übergabe an den Klick-Test (PR #55, Prio 1)
-
-Stand 4. Dezember 2026. Diese Notizen gibt der Thread mit den 29 Welt-4-Posenbögen als letzten Schritt an den Klick-Test-Thread (AP-24) weiter. Der Prio-1-Thread ergänzt sie, bis PR #55 gemergt ist. Belege (GIFs) liegen im Projektordner unter `prio1/`.
-
-| Bereich | Was neu ist | Im Klick-Test prüfen |
-| --- | --- | --- |
-| Gesten aller Abschnitte | Gesten aus den Posenbögen (Finale, Welt 1 bis 4), gehaltene Posen, Redegesten | Keine Figur springt nach einer Geste an einen anderen Platz; gehaltene Posen enden mit der Szene |
-| Hingehen (AP-05) | Max stellt sich neben Figuren statt hinein; Gesprächsplätze für Bernd (Kammer 3) und die Sphinx im Layout (`gespraech`) | Reden mit Bernd, Sphinx, M.U.T.T.I., Verhör und Anklage in Welt 2: Max steht frei, schaut zur Figur |
-| Effekte an Skriptzeilen | `CQEffekte.BILDER`: Welt 4 (Keksdose, Ketten, Amboss, Deckel, Stinkwolke, Quote, Stumm, WRRUMM), Welt 1 (Fußbad), Welt 3 (Dampfseufzer, schmollender Lautsprecher in Kammer 3) | Effekt erscheint an der richtigen Stelle und verschwindet wieder |
-| Welt 3 | Ankunft: Max nass in der Pfütze, Pixel springt vom Kopf (W3-F21); Büroturm: Locher des Klons mit Konfetti in der Zeitlupe (W3-G06) | Ankunft auch mit Esc überspringen: Max und Pixel stehen danach normal |
-| Welt 4 | Comic-Kanal: Max, Käsemann und Pixel mit Kontur und Rasterpunkten (Shader), Welle beim ersten Umschalten (W4-G7, W4-B40); Messingschild am Porträt als Nahansicht (W4-N02), Pausentafel vor Mitternacht (W4-N03, zählt nicht für „Neugier“), lebendige Hintergründe | Nahansichten schließen mit Klick; Erfolg „Neugier“ bei 16 Nahansichten; nach dem Verlassen des Comic-Kanals und nach dem Laden eines Spielstands dort stimmt der Look |
-| Zwischenspiele und Finale | Pixel schläft im Zwischenspiel 3 nach der Ankunft auf dem Handtuch; Finale mit Oma, Mutter, Robo, Abspann-Fotos, Werbeblock | Pixel wacht beim Figurenwechsel auf und geht normal; Finale bis zum Abspann durchspielen |
-| Nahansichten | Schrift Nunito ExtraBold, alle DE und EN neu | Texte passen in ihre Felder (Fährtafel Welt 2) |
-| Welt 4, Tag 4.12. | Tasten-Störungen beim Umschalten, Pause, Rückspulen, Suchlauf, Kanal 999; Sortier-Bildschirm der Comic-Panels; Archivband als Bild-in-Bild; Max landet liegend auf dem Testbild, Pixel auf der Brust; Lachkonserve wackelt | Panels mit Maus, Tastatur und Controller legen und zurücknehmen; Ankunft mit Esc überspringen: Pixel steht danach am Boden; Bild-in-Bild verschwindet nach W4_STUD_NAR_0260 |
-| Welt 2 und Finale, Tag 4.12. | Pixels Kletterpartie an der Säule; Oma steigt durch die Luke; Modell 08/15 hält die Ofentür bis F1d; Minka und XXL-Ziege mit neuem Gang | Pixel steht nach der Kletterpartie im Heu auf; Roboter verlässt die Tür nach F1d |
-| Welt 2, Tag 4.12. (spät) | Leonidas tritt vor Speer und Diskus rückwärts aus der Bahn und schaut dabei weiter zu Max | Finaltag mit Max nah an Leonidas starten: kein Umdrehen, Leonidas steht danach wieder in Ruhe |
-| Übergebene Funde | ~~R5-W1-44, R5-W2-18, R5-W2-33 (d)~~ am 04.12. im Klick-Durchspieltest nicht mehr nachzustellen; Nachstellungen bleiben als Tests (`game/tests/klickwege/funde/`) | – |
-
-Nachtrag Welt-4-Posenbögen (PR #61, 4.12. abends): Die Posenbögen W4-P01 bis P29 und die Bewegungen W4-B01 bis B15 sind alle eingebaut (Stand je ID in `docs/grafik/status-alle-shots.md`). Neu dazugekommen und im Klick-Test zu prüfen:
-
-| Bereich | Was neu ist | Worauf achten |
-| --- | --- | --- |
-| Welt 4, Testbild | Flimmer ist bis zur Ankunft unsichtbar (Schalter W4_FLIMMER_DA), ploppt vor TEST_FLI_0060 herein, kichert bei TEST_FLI_0120 und ploppt nach TEST_PIX_0370 rückwärts weg; Ruhe-Schleife flackert | Flimmer erscheint nur einmal; nach Laden eines Spielstands richtig sichtbar oder unsichtbar; Esc beim Hereinploppen |
-| Welt 4, Kapitolis | Sternchen kreisen über Pixel bei KAPI_MAX_0060 und KAPI_PIX_0070, Pixel schwankt benommen | Der Amboss verdeckt Pixel am Standplatz bis auf den Kopf (war vorher schon so); Sternchen verschwinden danach |
-| Welt 4, Keller und Halle | Außerhalb von Szenen zieht alle 16 bis 30 s ein halb durchsichtiger Geist quer durch den Raum, ohne Klickfläche | Geist stört keine Szene und keinen Klick; kein Geist während Dialogen |
-| Welt 4, Werbespot-Set und Fabrik | Käsemann hat Gesten: `erklaeren` (WERB_MAX_0180), `werfen` mit Stinkbombe (WERB_MAX_0190), `heldenpose` (FABR_MAX_0340, WERB_MAX_0370), `maske_ab` (FERN_MAX_0280); Variante ab FABR_PIX_0290 | Max wechselt danach sauber zurück in die normale Haltung |
 
 ## Vor der Steam-Seite auffrischen
 
@@ -60,6 +33,7 @@ Nachtrag Welt-4-Posenbögen (PR #61, 4.12. abends): Die Posenbögen W4-P01 bis P
 | P9 | Wartezeiten der Hinweise (30 und 60 Sekunden) | Nach dem ersten Test mit Fremden anpassen | `05-spielsysteme.md` (Hinweissystem) |
 | P15 | Gesamtprüfung nach dem Aseprite-Durchgang | Der Aseprite-Durchgang ist erledigt (PR #70, 5. Dezember 2026). Offen ist nur die Gesamtprüfung über Grafik, Spielbarkeit, Optimierungen und Animationen mit einem anderen Modell; Sebastian startet sie nach dem Merge aller laufenden Threads | `grafik/00-stil-und-werkzeuge.md` (Ablauf) |
 | P16 | Lebendige Hintergründe (Sebastian, 13. November 2026): kleine Bewegungen im Bild, damit Räume nicht wie Standbilder wirken | Stand 13. November 2026: Ebene gebaut (`skripte/objekte/cq_ambiente.gd`, angelegt von `CQRaum.ambiente_starten()`, Eintrag `ambiente:` im Layout mit `bereich` je Baustein; im Testmodus nur auf Abruf). Erster Raum Dorfplatz mit Vogelschwarm (3 bis 6 Vögel, zwei Flügelbilder) und Windstoß mit 10 bis 16 Blättern (drei Drehstufen, fünf Herbst- und Grüntöne), gezeichnet aus Punkten der Palette. Offen: weitere Bausteine und Räume, Windgeräusch. ~~In Aseprite echte Vogel- und Blatt-Sprites~~ erledigt 5.12.: `grafik/ambiente/vogel_sprite.png` (4 Flügelbilder, 7 × 5) und `blatt_sprite.png` (4 Drehstufen, 5 × 5), weiß und grau gezeichnet und mit der Farbe des Teils eingefärbt; Quellen `assets/max/quelle/aseprite/ambiente_*.aseprite`. **Nachgerüstet 5.12. (Sebastian: „mache alle räume die dir aufgefallen sind“):** Die fünf Räume ohne Bewegung und die fünf mit nur einer haben jetzt Effekte ohne neue Bilder, alles im Layout unter `effekte`/`ambiente`: Treppenhaus (Staub im Fensterlicht, Deckenlampe pendelt), Zauberstab-Laden (Staub vom Rundfenster), Sphinx (Sand weht, Nil glitzert), Grabhügel (Pollen, Vögel, Blätter), Werkstatt (Staub, Meer und Wanne glitzern), Startbüro (Staub in den Sonnenstrahlen), Testbild (Rauschwände stören), Kapitolis (Vögel), Zappmanns Studio (einzelne Monitore stören, Glanz auf dem Sofa), Supermarkt (Laterne flackert, Motten, Staub im Türlicht). Neue Bausteine in `CQRaum`: `partikel`, `motten`, `wackeln` mit `frequenz`. Dazu im Studio das jubelnde Publikum (Silhouetten rechts der Quotensäule, solange der Applaus an ist): ein Gemini-Bild für 0,07 $ (Freigabe `lebendig-gemini`), nur die dunklen Silhouetten übernommen (`assets/max/quelle/welt4/lebendig/jubel.py`). Vorgemerkt (Sebastian, 13. November 2026): Thronsaal mit Mondlicht, also bläulicher Lichtkegel durchs Buntglasfenster mit Staub darin, ab und zu von Wolken gedämpft, Figuren im Strahl leicht bläulich; Gemini malt den Raum schon nachts. Klassenzimmer: Kessel leuchtet nach Rätsel 6 gelb (Lichteffekt). Claude: eine allgemeine Ambiente-Ebene in `CQRaum`, je Raum im Layout eingetragen (`ambiente: [...]`), Auslöser zufällig alle 15 bis 45 Sekunden, nur Optik, kein Einfluss auf Rätsel. Bausteine: Vogelschwarm quer durchs Bild, Windstoß mit Blättern oder Blüten, Glühwürmchen, Staubflocken im Lichtstrahl, flackernde Glut und Fackeln, Glitzern auf Wasser, Dampf und Blasen am Kessel, Rauch. Vorschlag je Raum: Dorfplatz Vögel und Blätter; Troll-Brücke Vögel, Bach-Glitzern, Blüten; Wasserschloss Glitzern, Vögel; Zauberwald Glühwürmchen, Lichtstrahl-Staub, Leuchtpilz-Pulsieren; Taverne und Schmiede Feuerflackern, Funken; Klassenzimmer Kesselblasen, Staub im Fensterlicht; Zauberstab-Laden Staub; Bergwerk Fackeln, rieselnder Staub; Prolog-Räume Staub im Licht, Dachboden-Uhr. Stand 15. November 2026: Plan je Raum für Welt 1 und Welt 2 in `grafik/welt-1.md` und `grafik/welt-2.md` (Abschnitt „Lebendige Hintergründe“): in Godot fließendes Wasser, wiegende Bäume, Schilf und Tücher (Shader auf ausgeschnittenen Teilen), Wolken, schaukelnde Boote, Licht und Partikel; gemalt mit dem Baustein EFFEKT Feuer, Wimpel, Brunnen, Segelboote, Schiffe, Vögel, Tiere und Statisten (W1-B61 bis B76, W2-B11 bis B31). Eingebaut wird erst auf Sebastians Zuruf. Stand 15. November 2026 abends: gemalte Bildfolgen eingebaut (Layout „effekte“ mit `art: bild`, `CQRaum._bildfolge_*`; Streifen aus den Bögen mit `tools/ambiente.py` und `tools/ambiente.yaml` nach `grafik/ambiente/`, auf die Palette des Raums gerechnet) in Taverne, Schmiede, Klassenzimmer, Zauberstab-Laden, Troll-Brücke, Zauberwald, Luftschloss, Bergwerk, Wasserschloss, Dorfplatz, Turmkeller, Abstellkammern, Thronsaal, Hafen Syrakus, Fährsteg, Palastküche, Werkstatt, Startbüro, Grabhügel, Sphinx und Thronsaal Ramses; einmalige Effekte über `CQEffekte.bildfolge()` (Bohnenranke, Niesrosen, Fluch wird Käse, Pilz, Funken, Verwandlung und Staubwolke auf der Werkbank). nach dem Merge von PR #29 auch Nil-Delta (Feluke, Fischer, Ibis, Libelle, Wasserträgerin, Sanduhr), Agora (Menge, Tauben) und Stadion (Wimpel). Mondlicht im Thronsaal seit 5.12.: Effekt `lichtkegel` (bläulich, additiv, über den Figuren, Wolken dämpfen ihn) mit Staub; nur Optik | `05-spielsysteme.md`, `grafik/00-stil-und-werkzeuge.md` |
+| T1 | Der gesamte Ton fehlt: keine Stimmen, keine Geräusche (70 Kennungen), keine Jingles (6), keine Musikstücke (35). Es laufen nur Brabbel-Laute und Platzhalter-Töne | Entscheidung zu P4 (Vollvertonung oder Brabbel), dann Erzeugung mit `tools/vertonung.py` und ACE-Step; Musik-Lizenz klären (P13); die Dateien kommen nach `game/audio/` | `04-audio.md` |
 | P13 | Fertige Musik als Ergänzung (Humble-Bundle „The Complete Works“) | Sebastian prüft vor dem Kauf Lizenz (verkauftes Spiel erlaubt?) und Schleifen-Eignung | `04-audio.md` (Werkzeuge) |
 
 ## Animationen und Reste aus dem Aseprite-Durchgang (P15)
@@ -93,9 +67,6 @@ Schon vorgemerkt (Sebastian, 13. November 2026): Alwin rührt im Kessel (Kelle i
 | Huhn, Schwan, Schmiede-Ziege, XXL-Ziege, Pixel als Ziege | Atmen per Rig, Reden als Kopfwippen um einen Pixel (Drehen gab bei Tieren Nähte); Gehen = Atmen; Pixel im Ziegenfell lädt jetzt sein eigenes Bild (`welt_1.gd`, `CQFigur.grafik_laden(variante)`) | ~~Gehen auf vier Beinen für die Ziegen und Pixel als Ziege~~ erledigt (AP-06: `gehen` bei Schmiede-Ziege, XXL-Ziege, Pixel als Ziege); das Huhn sitzt mit eigenem Korb, der Korb im Taverne-Hintergrund ist doppelt |
 | Übrige Figuren (Welt 1 bis 4) | Noch Platzhalter; jede neue Figur bekommt beim Einbau dasselbe Grundpaket (Atmen, Reden) | Animationen von Grund auf |
 
-### Reste aus AP-05 (Standplätze, 2. Dezember 2026)
-
-
 ### Reste aus AP-02 (Reden mit dem Mund, 2. Dezember 2026)
 
 - **Stufe 1 der Lippensynchronisierung** (Review 21.11., Kapitel 3.4 der externen Quellen): Mund nach der Lautstärke-Kurve jeder Aufnahme (`mund: {zu, halb, weit}` je Figur). Vorbereitet ist nur die Länge. Sebastian (2. Dezember 2026): kommt mit der Vertonung, nicht vorher.
@@ -124,7 +95,6 @@ Aus der Vervollständigung der Prompts (`grafik/welt-4.md`, Zweig `claude/projec
 | Nr. | Was offen ist | Wer, was zu tun ist | Besitzer-Datei |
 | --- | --- | --- | --- |
 | W4-G3 | Sitcom-Küche, Werbespot-Set und Empfang sind jetzt 1280×360 (R5-W4-15); Layout ist verdoppelt, Anspieltest grün. Beim Einbau Laufwege und Startplätze im Spiel nachsehen | Claude beim Einbau | `tools/layout/welt-4.yaml` |
-| W4-G4 | Fünf neue Ansehen-Zeilen ohne Skriptzeile (ON-AIR-Lampe, Applaus-Leuchtkasten, Glühbirnenreihen, Zeitungskiosk, Band im Studio) | Sebastian gibt frei; danach Claude: Zeilen ins Skript | `skript/welt-4.md` |
 
 ## UX-Review (27. November 2026)
 

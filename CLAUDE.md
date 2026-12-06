@@ -28,7 +28,7 @@ Couch Quest ist ein Godot-4-Point-and-Click-Adventure (Popochiu, Pixel-Art 640×
 
 - Repo: `E:\Claude\Spiele-Basis\projekte\max-against-the-world`. Godot: `E:\Claude\Spiele-Basis\werkzeuge\godot\4.7.2-stable\` (Version in `.godot-version`).
 - Grafik-Quellen, KI-Rohbilder, Konzepte: `E:\Claude\Spiele-Basis\assets\max\` mit `quelle\` (Bögen, 3D, Aseprite), `generiert\gemini\welt-N\` (Rohbilder), `referenzen\` (Konzepte, Review-Belege). Skripte finden den Ordner über `tools/pfade.py` (Umgebungsvariable `CQ_ASSETS`). Ins Repo kommt nur, was das Spiel lädt.
-- Alte Stände: `E:\Claude\Spiele-Basis\archiv\max\`. Struktur von `Spiele-Basis` und `werkzeuge` nicht ändern.
+- Alte Stände: `E:\Claude\Spiele-Basis\archiv\max\` (Übersicht in `LIESMICH.md` dort; neue Ablagen nur in einen Unterordner: `docs-alt`, `grafik-alt`, `protokolle`, `claude-arbeit`). Struktur von `Spiele-Basis` und `werkzeuge` nicht ändern.
 - KI-Protokoll: `docs/ki-protokoll.csv` (`tools/ki_protokoll.py`). Gemini-Bilder über den gemeinsamen MCP-Server `gemini-bild` aus `werkzeuge`.
 
 Neue Erkenntnisse kommen nach `docs/lessons-learned.md`, nicht hierher.
