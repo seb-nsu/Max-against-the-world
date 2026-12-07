@@ -5299,7 +5299,8 @@
        "zeile": "W2_GRAB_MAX_0137",
        "sprecher": "MAX",
        "blasen": [
-        "W2_GRAB_MAX_0137"
+        "W2_GRAB_MAX_0137",
+        "W2_GRAB_MAX_0137_2"
        ],
        "bedingung": [
         {

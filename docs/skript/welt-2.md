@@ -472,7 +472,7 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_MAX\_0060 | Max | Fußspuren im Sand. Jemand ist hergekommen, hat sich das Gesicht angeguckt und ist gegangen. Rückwärts. | Ansehen: Fußspuren |
 | W2\_SPHX\_PIX\_0065 | Pixel | Die Spuren führen hin und wieder zurück, und zurück sind sie deutlich schneller. // Das ist ein Laufmuster, das ich zutiefst respektiere. Ich wende es bei Tierärzten an. | Ansehen: Fußspuren, zweites Mal |
 | W2\_SPHX\_MAX\_0070 | Max | Eine riesige Steinkugel in einer Rinne, direkt über dem Pult. Ich kenn das, und das geht nie gut aus. | Ansehen: Steinkugel |
-| W2\_SPHX\_MAX\_0075 | Max | Ich hab einen Rucksack, aber weder Hut noch Peitsche. Wenn die Kugel rollt, renn ich trotzdem, bloß deutlich uncooler. | Ansehen: Steinkugel, zweites Mal |
+| W2\_SPHX\_MAX\_0075 | Max | Ich hab eine Bauchtasche, aber weder Hut noch Peitsche. Wenn die Kugel rollt, renn ich trotzdem, bloß deutlich uncooler. | Ansehen: Steinkugel, zweites Mal |
 | W2\_SPHX\_SPH\_0080 | Sphinx | Keine Sorge. Die rollt gleich los. Schon seit dreihundert Jahren. | nach 0070 |
 | W2\_SPHX\_MAX\_0090 | Max | Ich geh trotzdem außen rum. | nach 0080; Max umgeht die Kugel bei jedem Weg zum Pult |
 | W2\_SPHX\_MAX\_0100 | Max | Die Nase ist noch dran. Noch. | Ansehen: Nase, vor dem Finaltag |
@@ -984,7 +984,7 @@ Szene. Beginnt, sobald Startpass (3) und Hebel (5) vorhanden sind und Max die St
 | W2\_TAG1\_LEO\_0040 | Leonidas | MARATHOOON! | von weit weg, falsche Richtung |
 | W2\_TAG1\_MAX\_0050 | Max | Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben will irgendwas an mir nach vorn. | mit Öl; Max läuft, Sandalen flattern |
 | W2\_TAG1\_NAR\_0060 | – | Max läuft. Die Schildkröte neben der Bahn läuft auch. // Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn. | Animation Schildkröte |
-| W2\_TAG1\_PIX\_0070 | Pixel | Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass ein Läufer eine Schildkröte nie einholt. // Der Philosoph hat Max nicht gekannt. | von der Tribüne |
+| W2\_TAG1\_PIX\_0070 | Pixel | Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass ein Läufer eine Schildkröte nie einholt. // Bei Max braucht die Schildkröte nicht einmal einen Vorsprung. | von der Tribüne |
 | W2\_TAG1\_NAR\_0080 | – | Max überquert die Ziellinie. // Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora. | mit Öl; Max läuft stolz ein |
 | W2\_TAG1\_MAX\_0090 | Max | Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's. | mit Öl |
 | W2\_TAG1\_NAR\_0100 | – | Die Riemen reißen am Start. Die Sandalen heben ab, eine Richtung Agora, eine Richtung Sonne. // Max steht barfuß im heißen Sand. | ohne Öl |
@@ -1105,7 +1105,7 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_MAX\_0125 | Max | Auf einem steht nur „War nett“. Kürzer kann man ein Leben echt nicht zusammenfassen. | Ansehen: alte Grabsteine, zweites Mal |
 | W2\_GRAB\_MAX\_0130 | Max | Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein. | Ansehen: leerer Sockel; vor R10b |
 | W2\_GRAB\_MAX\_0135 | Max | Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt. | Ansehen: leerer Sockel, zweites Mal; vor R10b |
-| W2\_GRAB\_MAX\_0137 | Max | Der Grabstein steht wieder auf seinem Sockel. Bemoost, aber den Namen kann man lesen. | Ansehen: leerer Sockel; nach R10b |
+| W2\_GRAB\_MAX\_0137 | Max | Der Grabstein steht auf seinem Sockel. Bemoost, aber Kugel und Zylinder erkennt man noch. // Mehr Name braucht Archimedes nicht. | Ansehen: leerer Sockel; nach R10b |
 | W2\_GRAB\_MAX\_0140 | Max | Zypressen. Sie zeigen alle nach oben. Ich hab nachgesehen. Da ist nichts. | Ansehen: Zypressen |
 | W2\_GRAB\_MAX\_0145 | Max | Die Zypressen wiegen sich im Takt. Die Zikaden geben ihn vor. | Ansehen: Zypressen, zweites Mal |
 | W2\_GRAB\_PIX\_0150 | Pixel | Zikaden. Sie machen den ganzen Tag dasselbe Geräusch und werden dafür von Dichtern gelobt. // Ich mache den ganzen Tag dasselbe Geräusch und werde dafür aus dem Schlafzimmer getragen. | Ansehen: Zikaden oder Zuruf Grabhügel |
@@ -1420,7 +1420,7 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_1011 | Pixel | Cicero will ein Grab, aber Archimedes lebt. Und Archimedes will sein Grab gern selbst entwerfen. // Frag ihn. Er wird empfindlich reagieren. Frag ihn trotzdem. | R10a, Stufe 1 |
 | W2\_HINT\_PIX\_1021 | Pixel | Mit dem Entwurf zu den Pyramiden-Arbeitern im Nil-Delta. Ohne Entwurf liefern sie Schotter. // Ich habe es mit eigenen Augen gesehen, und ich habe gelacht. | R10a, Stufe 2 |
 | W2\_HINT\_PIX\_1031 | Pixel | Hol den Entwurf in der Werkstatt, gib ihn dem Steinmetz am Nil, nimm den frischen Stein. Dann geht es ums Alter. | R10a, Stufe 3 |
-| W2\_HINT\_PIX\_1012 | Pixel | Hundertsiebenunddreißig Jahre, nicht eins jünger. Stein altert auf der Fähre. // Die Tafel nennt die Jahre für jede Strecke. Rechne. Ich warte so lange. | R10b, Stufe 1 |
+| W2\_HINT\_PIX\_1012 | Pixel | Hundertsiebenunddreißig Jahre, nicht eins jünger. Stein altert auf der Fähre. // Der Fährmann nennt die Jahre für jede Strecke. Rechne. Ich warte so lange. | R10b, Stufe 1 |
 | W2\_HINT\_PIX\_1022 | Pixel | Ägypten bis Olympia hundertzwölf, Olympia bis Syrakus fünfundzwanzig. Zusammen? Genau. // Der Stein muss also den ganzen Fluss hinunter. | R10b, Stufe 2 |
 | W2\_HINT\_PIX\_1032 | Pixel | Stein am Nil meißeln lassen, nach Syrakus fahren, auf den Sockel am Grabhügel stellen. // Cicero findet ihn. Archimedes steht daneben. Ich auch. | R10b, Stufe 3 |
 | W2\_HINT\_PIX\_1111 | Pixel | Der Zeremonienmeister hat dir die Ordnung genannt. Einladungen zuerst, der Spiegel braucht Mittag, die Rede braucht Leute. // Und der Gott kommt zuletzt. Der Gott bin ich. | R11a, Stufe 1 |

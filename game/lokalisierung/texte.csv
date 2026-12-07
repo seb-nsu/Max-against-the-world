@@ -174,8 +174,8 @@ UI_OBJ_LIEFERKARREN,Lieferkarren,Delivery cart
 UI_OBJ_KETCHUP_AM_KARREN,Ketchup,Ketchup
 UI_OBJ_BAEUME,Bäume,Trees
 UI_OBJ_ALTER_BAUM,Alter Baum,Old tree
-UI_OBJ_RUNE_TUER_OFFEN,Rune-Tür,Rune door
-UI_OBJ_RUNE_TUER,Rune-Tür,Rune door
+UI_OBJ_RUNE_TUER_OFFEN,Runentür,Rune door
+UI_OBJ_RUNE_TUER,Runentür,Rune door
 UI_OBJ_LOREN,Loren,Mine carts
 UI_OBJ_STREIKSCHILDER,Streikschilder,Picket signs
 UI_OBJ_STREIKPOSTEN,Streikposten,Picket line
@@ -1343,7 +1343,7 @@ P0_DACH_OPA_1676,Nicht den Hebel! Der hat noch Startfreigabe!,Not the lever! It'
 P0_DACH_MAX_1680,"Wenn ich den einschalte, hält Pixel mir das bis an sein Lebensende vor. Und Kater werden alt.","If I switch that on, Pixel will hold it against me for the rest of his life. And cats live a long time."
 P0_DACH_MAX_1685,Der Schalter hat zurückgeguckt. Ich schwör's.,The switch looked back at me. I swear.
 P0_DACH_MAX_1690,"Ich koche nicht, ich bestelle. Das ist auch eine Kunst, sie wird bloß nicht anerkannt.","I don't cook, I order. That's an art too, it just isn't recognised."
-P0_DACH_MAX_1695,Ich hab doch reingeschaut. Die Seite mit dem Schokokuchen ist voller Fettflecken und kleiner Herzchen.,I did look inside. The chocolate cake page is covered in grease stains and little hearts.
+P0_DACH_MAX_1695,Ich hab doch reingeschaut. Die Seite mit dem Eselsohr ist voller Fettflecken und kleiner Herzchen.,I did look inside. The dog-eared page is covered in grease stains and little hearts.
 P0_DACH_MAX_1700,"„Schlager für Erfinder“. Der Titel ist Warnung genug, die Platte bleibt in der Hülle.","""Hits for Inventors"". The title's warning enough. The record stays in its sleeve."
 P0_DACH_MAX_1705,"Nadel angetippt, ein einziger Ton. Und selbst der war schon Schlager.","Touched the needle, a single note. Even that one was cheesy."
 P0_DACH_OPA_1706,Lauter!,Louder!
@@ -1549,7 +1549,7 @@ W1_ANK_MAX_0110,Wo? Ich seh keinen.,Where? I don't see one.
 W1_ANK_TOA_0120,"Du! Du siehst aus wie einer! Also, fast. An der Haltung arbeiten wir noch, aber die Grundform stimmt!","You! You look like one! Well, almost. We'll work on the posture, but the basic shape is right!"
 W1_ANK_MAX_0121,Ich hab keine Haltung. Ich hab einen Hoodie.,I don't have posture. I have a hoodie.
 W1_ANK_TOA_0130,"Egal! Prinzessin Zeldina ist entführt worden! Vom Dunklen Lord! Auf Burg Brösel ist sie nicht, da hab ich schon nachgesehen!","Doesn't matter! Princess Zeldina has been kidnapped! By the Dark Lord! She's not at Castle Crumble, I already checked!"
-W1_ANK_MAX_0140,"Tut mir leid, ich bin wegen eines Eis hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab.","Sorry, I'm here for an egg. I've only ever rescued princesses when there were points for it."
+W1_ANK_MAX_0140,"Tut mir leid, ich bin wegen einem Ei hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab.","Sorry, I'm here for an egg. I've only ever rescued princesses when there were points for it."
 W1_ANK_TOA_0150,"Ein Ei? Der Dunkle Lord hat alles, was es gibt. Dein Ei bestimmt auch. Er wohnt im Dunklen Turm, da hinten, wo es violett wird.","An egg? The Dark Lord has everything there is. Probably your egg too. He lives in the Dark Tower, back there where it goes purple."
 W1_ANK_PIX_0160,"Ein Turm, der sich selbst Dunkler Turm nennt. Das ist ungefähr so unauffällig wie mein Napf, auf dem groß „Napf“ steht.","A tower that calls itself the Dark Tower. About as subtle as my bowl, which says ""Bowl"" on it in big letters."
 W1_ANK_PIX_0160_2,Ich habe den Napf trotzdem gern. Den Turm vermutlich nicht.,I am fond of the bowl anyway. Probably not of the tower.
@@ -1859,7 +1859,7 @@ W1_TAV_MAX_1330,"In Serien braucht man irgendwann alles. Vor allem das, was man 
 W1_TAV_MAX_1410,"Den nehm ich mit. Humbert sieht's nicht, der poliert.","I'll take that. Humbert won't notice, he's polishing."
 W1_TAV_PIX_1420,"Du nimmst einen Teppich mit. Ich will nicht wissen, warum.",You are taking a rug with you. I do not want to know why.
 W1_TAV_PIX_1420_2,"Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne.","That is to say, I already suspect, and I hate everything I suspect."
-W1_TAV_MAX_1422,"Ein Ei, und obendrauf Berta. Sie guckt mich an, als hätte ich schon zugegriffen.","An egg, with Berta on top. She's glaring at me like I've already grabbed it."
+W1_TAV_MAX_1422,"Ein Ei, und obendrauf ein Huhn. Es guckt mich an, als hätte ich schon zugegriffen.","An egg, with a hen on top. She's glaring at me like I've already grabbed it."
 W1_TAV_MAX_1423,"Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht.","An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_MAX_1425,"Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch.",I reach for the egg and the chicken pecks me. She sits on it like it's her savings account.
 W1_TAV_HUH_1426,Gack!,Bawk!
@@ -2139,6 +2139,7 @@ W1_HOGG_PIX_0760,"Das war das Fischöl. Ich sagte Trank, und meine Nase sagte Tr
 W1_HOGG_PIX_0760_2,"Wir stehen beide zu unseren Fehlern, aber nicht laut, und vor allem nicht vor Zeugen.","We both stand by our mistakes, but not loudly, and certainly not in front of witnesses."
 W1_HOGG_MAX_0770,"Flasche drei. Nicht am Rand, nicht groß, und das Fischöl steht rechts daneben. Pixel, du hast gelogen.","Bottle three. Not at the edge, not big, and the fish oil's right next to it on the right. Pixel, you lied."
 W1_HOGG_PIX_0780,Interpretiert.,Interpreted.
+W1_HOGG_MAX_0772,"Flasche drei. Nicht am Rand, nicht groß, und das Fischöl steht rechts daneben.","Bottle three. Not at the edge, not big, and the fish oil's right next to it on the right."
 W1_HOGG_NAR_0790,Der Kessel leuchtet gelb auf und beleuchtet das ganze Klassenzimmer.,The cauldron flares yellow and lights up the whole classroom.
 W1_HOGG_ALW_0800,"Bestanden! Der Trank des Leuchtens! Abfüllen, mitnehmen, nicht trinken. Er schmeckt nach Pfannkuchen, und das verwirrt.","Passed! The Potion of Glowing! Bottle it, take it, don't drink it. It tastes of pancake, and that's confusing."
 W1_HOGG_MAX_0810,"Ein Trank, der leuchtet. Trinken würde ich ihn trotzdem nicht. Dann leuchte ich.",A potion that glows. I still wouldn't drink it. Then I'd glow.
@@ -2151,7 +2152,8 @@ W1_HOGG_MAX_0860,"Ein Zeugnis mit Kosenamen drauf. Das ist schlimmer als jedes K
 W1_HOGG_MAX_0870,"Leuchtet im Dunkeln, steht jedenfalls drauf.","Glows in the dark, says so on the label anyway."
 W1_HOGG_MAX_0875,"Ich halt die Hand drüber, und es wird ein bisschen hell. Für ein Nachtlicht reicht's, für einen Dunklen Lord eher nicht.","I hold my hand over it, and it gets a bit brighter. Good enough for a night light, probably not for a Dark Lord."
 W1_HOGG_MAX_0880,"Die Prüfung hab ich schon bestanden. Noch ein Trank, und Alwin stellt mich am Ende noch als Lehrer ein.",I already passed the exam. One more potion and Alwin's going to hire me as a teacher.
-W1_HOGG_MAX_0890,"Bei Betragen steht eine Eins mit Sternchen, und unten drunter: „herausragend böse“. Das hat er sich bestimmt eingerahmt.","Conduct: top marks with a star, and underneath: ""outstandingly evil"". I bet he had that framed."
+W1_HOGG_MAX_0890,"Bei Betragen steht eine Eins mit Sternchen, und unten drunter: „herausragend böse“.","Conduct: top marks with a star, and underneath: ""outstandingly evil""."
+W1_HOGG_MAX_0890_2,"Das hätte er sich einrahmen können, wenn da nicht „Mo-Knuddel“ stünde.","He could have framed that, if it didn't say ""Mo-Cuddles"" on it."
 W1_HOGG_MAX_0930,"Eine Flasche ohne Etikett und ohne Garantie. Ob das mutig ist oder dumm, entscheidet gleich der Kessel.","A bottle with no label and no guarantee. Whether this is brave or stupid, the cauldron's about to decide."
 W1_HOGG_MAX_0940,"Eine Flasche pro Versuch. Wenn ich zwei auf einmal reinkippe, kommt bestimmt kein Trank raus, sondern Chaos.","One bottle per go. If I tip two in at once, I bet I won't get a potion, just chaos."
 W1_HOGG_MAX_0945,"Zurück ins Regal. Ich hab's mir anders überlegt, das darf man bei Zaubertränken.","Back on the shelf. I changed my mind, you're allowed to do that with potions."
@@ -2317,7 +2319,7 @@ W1_WASS_MAX_0115,Am Bug steht „Seerose II“. Die Seerose I liegt da hinten. U
 W1_WASS_MAX_0120,"Ein Schwan. Er guckt, als wäre ich an irgendetwas schuld.",A swan. It's looking at me like I'm to blame for something.
 W1_WASS_MAX_0125,"Er guckt immer noch. Ich hab drüber nachgedacht, und vielleicht bin ich wirklich an irgendwas schuld. Ich weiß bloß nicht, woran.","He's still looking. I've thought about it, and maybe I really am guilty of something. I just don't know what."
 W1_WASS_SWA_0130,Fauch.,Hiss.
-W1_WASS_PIX_0140,"Er sagt, die Prinzessin ist vor drei Wochen ausgezogen. Nach oben. Mit allen Kartons.",He says the princess moved out three weeks ago. Upwards. With all her boxes.
+W1_WASS_PIX_0140,"Er sagt, die Prinzessin ist vor drei Wochen ausgezogen. Nach oben. Mit allen Kartons, die sie tragen konnte.",He says the princess moved out three weeks ago. Upwards. With every box she could carry.
 W1_WASS_PIX_0140_2,"Und er sagt, ich soll aufhören, ihn anzusehen. Ich höre nicht auf, denn ich war zuerst hier. Also, fast.","And he says I should stop looking at him. I shall not stop, because I was here first. Well, almost."
 W1_WASS_MAX_0150,"Schilf. Es raschelt, aber da ist nichts drin. Ich hab nachgeguckt, Pixel nicht.","Reeds. They rustle, but there's nothing in them. I checked, Pixel didn't."
 W1_WASS_PIX_0155,Im Schilf raschelt es. Das war ich.,Something is rustling in the reeds. That was me.
@@ -2404,7 +2406,7 @@ W1_WALD_MAX_0520,"Socke auf, Pollen rein.","Sock open, pollen in."
 W1_WALD_MAX_0530,"Die Socke sortiert schon: „Pollen, Kategorie: Niesen.“ Danke, Socke.","The sock is already sorting: ""Pollen, category: sneezing."" Thanks, sock."
 W1_WALD_PIX_0540,Hatschi.,Atchoo.
 W1_WALD_PIX_0540_2,Das war nicht ich. Das war die Natur. Durch mich.,That was not me. That was nature. Through me.
-W1_WALD_WAL_0550,War es … gut? Sei ehrlich. Paragraf 12: Kritik muss konstruktiv sein.,Was it … good? Be honest. Clause 12: criticism must be constructive.
+W1_WALD_WAL_0550,War es … gut? Sei ehrlich. Paragraf dreizehn: Kritik muss konstruktiv sein.,Was it … good? Be honest. Clause 13: criticism must be constructive.
 W1_WALD_MAX_0560,"Die Rosen sind aufgegangen, Rotkäppchen klatscht, und Toadi weint. Fünf Körbe, Waldemar.","The roses opened, Little Red is clapping, and Toadi's crying. Five baskets, Waldemar."
 W1_WALD_MAX_0570,"Und du kriegst deinen Auftritt, ganz am Ende. Ich hab gute Beziehungen zum Abspann.","And you get your big number, right at the end. I've got good connections to the credits."
 W1_WALD_WAL_0580,Im Abspann! Mit Scheinwerfer? … Ich nehme auch eine Fackel.,In the credits! With a spotlight? … I'll settle for a torch.
@@ -2598,7 +2600,7 @@ W1_BERG_GRI_0650_2,Wir singen das seit zwanzig Jahren. Es ist unser bestes Lied.
 W1_BERG_PIX_0660,"Mo-Knuddel. Knuddel-Puddi. Das Puzzle setzt sich zusammen,","Mo-Cuddles. Cuddles-Pudding. The puzzle is coming together,"
 W1_BERG_PIX_0660_2,"und es ist noch peinlicher, als ich zu hoffen gewagt hatte.",and it is even more embarrassing than I dared hope.
 W1_BERG_MAX_0670,Das ist kein Passwort mehr. Das ist eine ganze Kindheit.,That's not a password any more. That's a whole childhood.
-W1_BERG_GRI_0680,Die Rune-Tür. Führt in den Keller des Turms. Wir haben sie nie benutzt. Zu dunkel.,The rune door. Leads into the tower's cellar. We never used it. Too dark.
+W1_BERG_GRI_0680,Die Runentür. Führt in den Keller des Turms. Wir haben sie nie benutzt. Zu dunkel.,The rune door. Leads into the tower's cellar. We never used it. Too dark.
 W1_BERG_MAX_0690,Jetzt nicht mehr.,Not any more.
 W1_BERG_ZEL_0700,Ein Keller. Trocken? Dann nehme ich ihn.,A cellar. Dry? Then I'll take it.
 W1_BERG_MAX_0710,"Ein Tarifvertrag mit Ketchup-Unterschrift. Rechtlich ist das wackelig, aber geschmacklich okay.","A collective agreement signed in ketchup. Legally shaky, but it tastes okay."
@@ -2773,7 +2775,7 @@ W1_SMAU_MAX_0820,Erst das Ei. Von einem Dunklen Lord stand auf Opas Zettel nicht
 W1_SMAU_ZEL_0825,"Moment. Da oben sitzt Moderwort, und er niest bei Blumen. Ohne Blumen gehe ich da nicht rein.","Hold on. Mouldword is up there, and he sneezes at flowers. I'm not going in without flowers."
 W1_SMAU_PIX_0826,"Blumen, bei denen man niest. Im Zauberwald steht ein ganzer Busch davon. Nur so ein Gedanke.",Flowers that make you sneeze. There is a whole bush of them in the enchanted forest. Just a thought.
 W1_THRO_MOD_0010,Wer wagt es … hatschi … meinen Thronsaal zu betreten?,Who dares … atchoo … enter my throne room?
-W1_THRO_MAX_0020,Ich. Wegen eines Eis. Das hab ich aber schon.,"Me. Because of an egg. Which I've already got, though."
+W1_THRO_MAX_0020,Ich. Wegen einem Ei. Das hab ich aber schon.,"Me. Because of an egg. Which I've already got, though."
 W1_THRO_MOD_0030,Dann … warum bist du hier?,Then … why are you here?
 W1_THRO_ZEL_0040,Wegen der Wohnung.,Because of the flat.
 W1_THRO_MOD_0050,DIE MAKLERIN! Sie war schon hier! Sie hat Fotos gemacht! Vom Schlafzimmer!,THE ESTATE AGENT! She's already been here! She took photos! Of the bedroom!
@@ -2891,7 +2893,7 @@ W1_INV_MAX_0115,"Er leuchtet heller, wenn ich ihn lobe. Ich hab „Guter Pilz“
 W1_INV_MAX_0120,"Alwins Hinweiszettel. Seine Handschrift wandert schräg nach oben, als würde der Zettel gleich abheben.","Alwin's hint note. His handwriting slopes upwards, like the note's about to take off."
 W1_INV_MAX_0125,"Unten hat er einen Stern mit Hut gemalt. Ein Zauberer, der Sterne mit Hut malt, kann kein schlechter Mensch sein.",At the bottom he's drawn a star with a hat. A wizard who draws stars with hats can't be a bad person.
 W1_INV_MAX_0130,Ein winziges Fläschchen. Es passt kaum ein Tropfen rein. Probiergröße.,A tiny vial. It barely holds a drop. Sample size.
-W1_INV_MAX_0135,"Auf dem Etikett steht „Trink mich“. Mach ich nicht, ich hab in Büchern gelesen, was danach passiert.","The label says ""Drink me"". Not happening, I've read in books what happens next."
+W1_INV_MAX_0135,"Kein Etikett drauf, aber in meinem Kopf steht trotzdem „Trink mich“. Mach ich nicht, ich hab in Büchern gelesen, was danach passiert.","No label, but my head still reads ""Drink me"". Not happening, I've read in books what happens next."
 W1_INV_MAX_0140,Jetzt ist das Fläschchen groß. Das ging schneller als bei mir. Und ohne Stimmbruch.,Now the vial is big. That went faster than it did for me. And without the voice breaking.
 W1_INV_PIX_0145,"Eine Flasche, die wächst. Mir wäre eine Dose lieber gewesen, die wächst,","A bottle that grows. I would have preferred a tin that grows,"
 W1_INV_PIX_0145_2,aber mich fragt ja keiner. Ich sage es nur als Anregung für den Hersteller.,but nobody asks me. I merely offer it as a suggestion to the manufacturer.
@@ -2973,7 +2975,8 @@ W1_HINT_PIX_0611_2,"Zutaten muss man sammeln. Sie kommen nicht von allein, das w
 W1_HINT_PIX_0614,"Alwin will einen Pfannkuchen, der leuchtet. Was hineingehört, weiß nur er.",Alwin wants a pancake that glows. Only he knows what goes into it.
 W1_HINT_PIX_0614_2,"Frag ihn. Zauberer reden gern über Rezepte, fast so gern wie über sich.","Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0621,"Das Ei hat Berta in der Taverne, und die gibt es nicht her. Frag mich, was sie sagt. Pilz im Zauberwald, Milch bei Tieren mit Glöckchen.",Berta in the tavern has the egg and will not give it up. Ask me what she says. Mushroom: enchanted forest. Milk: animals with bells.
-W1_HINT_PIX_0631,"Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. Dann Krug aus der Schmiede, Ziege melken, alles in den Kessel.","Berta flees from bad music, so play her something on the lute. Then the jug from the smithy, milk the goat, everything into the cauldron."
+W1_HINT_PIX_0631,"Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor.","Berta flees from bad music, so play her something on the lute."
+W1_HINT_PIX_0631_2,"Dann Krug aus der Schmiede, Ziege melken, Leuchtpilz aus dem Zauberwald, alles in den Kessel.","Then the jug from the smithy, milk the goat, a glowing mushroom from the enchanted forest, everything into the cauldron."
 W1_HINT_PIX_0612,"Sechs Flaschen, ein Zettel. Lies den Zettel. Zweimal.","Six bottles, one note. Read the note. Twice."
 W1_HINT_PIX_0612_2,"Er reimt sich, aber er lügt nicht. Im Gegensatz zu gewissen Nasen, die ich nicht näher bezeichnen möchte.","It rhymes, but it does not lie. Unlike certain noses I would rather not specify."
 W1_HINT_PIX_0622,"Nicht am Rand. Nicht die Großen, die sind Zwillinge. Und das Fischöl steht rechts neben dem Trank. Rechts von dir aus.","Not at the ends. Not the big ones, they are twins. And the fish oil stands to the right of the potion. Right as you see it."
@@ -3479,7 +3482,7 @@ W2_SPHX_MAX_0060,"Fußspuren im Sand. Jemand ist hergekommen, hat sich das Gesic
 W2_SPHX_PIX_0065,"Die Spuren führen hin und wieder zurück, und zurück sind sie deutlich schneller.","The tracks lead there and back again, and the way back is noticeably faster."
 W2_SPHX_PIX_0065_2,"Das ist ein Laufmuster, das ich zutiefst respektiere. Ich wende es bei Tierärzten an.",That is a running pattern I deeply respect. I use it on vets.
 W2_SPHX_MAX_0070,"Eine riesige Steinkugel in einer Rinne, direkt über dem Pult. Ich kenn das, und das geht nie gut aus.","A huge stone ball in a groove, right above the desk. I know this, and it never ends well."
-W2_SPHX_MAX_0075,"Ich hab einen Rucksack, aber weder Hut noch Peitsche. Wenn die Kugel rollt, renn ich trotzdem, bloß deutlich uncooler.","I've got a backpack, but no hat and no whip. If the ball rolls, I'll run anyway, just a lot less cool."
+W2_SPHX_MAX_0075,"Ich hab eine Bauchtasche, aber weder Hut noch Peitsche. Wenn die Kugel rollt, renn ich trotzdem, bloß deutlich uncooler.","I've got a bum bag, but no hat and no whip. If the ball rolls, I'll run anyway, just a lot less cool."
 W2_SPHX_SPH_0080,Keine Sorge. Die rollt gleich los. Schon seit dreihundert Jahren.,Don't worry. It'll start rolling any moment. It has for three hundred years.
 W2_SPHX_MAX_0090,Ich geh trotzdem außen rum.,I'll go round the outside anyway.
 W2_SPHX_MAX_0100,Die Nase ist noch dran. Noch.,The nose is still on. For now.
@@ -4015,7 +4018,7 @@ W2_TAG1_MAX_0050,Die Sandalen ziehen nach vorn. Zum ersten Mal in meinem Leben w
 W2_TAG1_NAR_0060,Max läuft. Die Schildkröte neben der Bahn läuft auch.,Max runs. The tortoise beside the track runs too.
 W2_TAG1_NAR_0060_2,Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn.,The tortoise overtakes him. Briefly. Then he overtakes it. Then it overtakes him.
 W2_TAG1_PIX_0070,"Eine Schildkröte überholt ihn. Ein Philosoph hat einmal bewiesen, dass ein Läufer eine Schildkröte nie einholt.",A tortoise is overtaking him. A philosopher once proved that a runner can never catch a tortoise.
-W2_TAG1_PIX_0070_2,Der Philosoph hat Max nicht gekannt.,The philosopher never knew Max.
+W2_TAG1_PIX_0070_2,Bei Max braucht die Schildkröte nicht einmal einen Vorsprung.,"With Max, the tortoise doesn't even need a head start."
 W2_TAG1_NAR_0080,Max überquert die Ziellinie.,Max crosses the finish line.
 W2_TAG1_NAR_0080_2,"Die Riemen reißen, die Sandalen schießen in den Himmel. Eine fliegt Richtung Agora.","The straps snap, and the sandals shoot into the sky. One flies towards the agora."
 W2_TAG1_MAX_0090,"Ziel. Erster. Vor einer Schildkröte und einem Mann, der gerade in Syrakus ankommt. Ich nehm's.",Finish. First. Ahead of a tortoise and a man who's just arriving in Syracuse. I'll take it.
@@ -4141,7 +4144,8 @@ W2_GRAB_MAX_0120,"Alte Grabsteine, halb im Grün versunken. Namen, die keiner me
 W2_GRAB_MAX_0125,Auf einem steht nur „War nett“. Kürzer kann man ein Leben echt nicht zusammenfassen.,"One just says ""Was nice"". You really can't sum up a life any shorter."
 W2_GRAB_MAX_0130,"Ein leerer Steinsockel auf einer Lichtung. Da fehlt eindeutig jemand drauf. Also, sein Stein.","An empty stone plinth in a clearing. There's clearly someone missing on top. Well, his stone."
 W2_GRAB_MAX_0135,"Ein Sockel ohne Stein. Das fällt so auf wie Opas Sessel, wenn Opa nicht drin sitzt.",A plinth without a stone. It stands out as much as Grandpa's armchair when Grandpa isn't in it.
-W2_GRAB_MAX_0137,"Der Grabstein steht wieder auf seinem Sockel. Bemoost, aber den Namen kann man lesen.","The gravestone is back on its plinth. Mossy, but you can read the name."
+W2_GRAB_MAX_0137,"Der Grabstein steht auf seinem Sockel. Bemoost, aber Kugel und Zylinder erkennt man noch.","The gravestone stands on its plinth. Mossy, but you can still make out the sphere and cylinder."
+W2_GRAB_MAX_0137_2,Mehr Name braucht Archimedes nicht.,Archimedes doesn't need more of a name than that.
 W2_GRAB_MAX_0140,Zypressen. Sie zeigen alle nach oben. Ich hab nachgesehen. Da ist nichts.,Cypresses. They all point upwards. I've checked. There's nothing there.
 W2_GRAB_MAX_0145,Die Zypressen wiegen sich im Takt. Die Zikaden geben ihn vor.,The cypresses sway in time. The cicadas set the beat.
 W2_GRAB_PIX_0150,Zikaden. Sie machen den ganzen Tag dasselbe Geräusch und werden dafür von Dichtern gelobt.,Cicadas. They make the same noise all day long and are praised for it by poets.
@@ -4503,7 +4507,7 @@ W2_HINT_PIX_1021,Mit dem Entwurf zu den Pyramiden-Arbeitern im Nil-Delta. Ohne E
 W2_HINT_PIX_1021_2,"Ich habe es mit eigenen Augen gesehen, und ich habe gelacht.","I saw it with my own eyes, and I laughed."
 W2_HINT_PIX_1031,"Hol den Entwurf in der Werkstatt, gib ihn dem Steinmetz am Nil, nimm den frischen Stein. Dann geht es ums Alter.","Get the design from the workshop, give it to the stonemason by the Nile, take the fresh stone. Then it is all about age."
 W2_HINT_PIX_1012,"Hundertsiebenunddreißig Jahre, nicht eins jünger. Stein altert auf der Fähre.","One hundred and thirty-seven years, not one younger. Stone ages on the ferry."
-W2_HINT_PIX_1012_2,Die Tafel nennt die Jahre für jede Strecke. Rechne. Ich warte so lange.,The board gives the years for each stretch. Do the maths. I shall wait.
+W2_HINT_PIX_1012_2,Der Fährmann nennt die Jahre für jede Strecke. Rechne. Ich warte so lange.,The ferryman gives the years for each stretch. Do the maths. I shall wait.
 W2_HINT_PIX_1022,"Ägypten bis Olympia hundertzwölf, Olympia bis Syrakus fünfundzwanzig. Zusammen? Genau.","Egypt to Olympia a hundred and twelve, Olympia to Syracuse twenty-five. Together? Exactly."
 W2_HINT_PIX_1022_2,Der Stein muss also den ganzen Fluss hinunter.,So the stone has to go all the way down the river.
 W2_HINT_PIX_1032,"Stein am Nil meißeln lassen, nach Syrakus fahren, auf den Sockel am Grabhügel stellen.","Have the stone carved at the Nile, ride to Syracuse, put it on the plinth at the burial mound."
@@ -5443,7 +5447,7 @@ W3_KAM1_MAX_0330,"Bernd. Grauer Würfel, Wackelaugen, Smiley. Er schwebt. In der
 W3_KAM1_MAX_0335,Auf seiner Seite ist ein Herz. Ich soll ihn bestimmt nicht liebhaben. Zu spät.,There's a heart on his side. I'm probably not supposed to love him. Too late.
 W3_KAM1_MAX_0340,Ich schieb ihn zum Schalter. Er schwebt zurück. Ich schieb ihn wieder. Er schwebt zurück. Bernd hat Prinzipien.,I push him to the switch. He floats back. I push him again. He floats back. Bernd has principles.
 W3_KAM1_MUT_0350,Der Würfel steht nicht auf Schaltern. Er begleitet. Lies die Stellenbeschreibung.,The cube does not stand on switches. It accompanies. Read the job description.
-W3_KAM1_MAX_0360,Ein Kuchen in der Ecke. Aus Pappe. Mit aufgemalter Kerze. Wenigstens ist sie ehrlich.,A cake in the corner. Made of cardboard. With a painted candle. At least it's honest.
+W3_KAM1_MAX_0360,Ein Kuchen in der Ecke. Aus Pappe. Mit aufgemalter Kerze. Wenigstens ist er ehrlich.,A cake in the corner. Made of cardboard. With a painted candle. At least it's honest.
 W3_KAM1_PIX_0365,"Ein Kuchen aus Pappe, sagst du.","A cake made of cardboard, you say."
 W3_KAM1_PIX_0365_2,"Das ist das Grausamste, was man einem Tier mit einer so feinen Nase wie meiner erzählen kann. Ich protestiere. Schriftlich, später.","That is the cruellest thing you can tell an animal with a nose as fine as mine. I protest. In writing, later."
 W3_KAM1_MAX_0370,Ich tipp dagegen. Er kippt um. Auf der Rückseite steht: „Kuchen (symbolisch)“.,"I tap it. It falls over. On the back it says: ""Cake (symbolic)""."
@@ -5745,7 +5749,7 @@ W3_BAS_PIX_1030,Werkzeuggürtel. Ich klettere dran hoch. Er sagt nichts. Die Son
 W3_BAS_PIX_1040,"Er piept. Ich schnurre. Wir reden eine Minute. Er hat Meinungen über Kalle, die ich nicht wiederholen werde. Aber sie sind richtig.",He beeps. I purr. We talk for a minute. He has opinions about Kalle that I will not repeat. But they are correct.
 W3_BAS_PIX_1050,"Er riecht nach Rost und ein bisschen so, als warte er seit Jahren auf Kaffee. Schlecht gelaunt, würde ich sagen. Ich mag ihn jetzt schon.","He smells of rust and a little as if he has been waiting years for coffee. Grumpy, I would say. I like him already."
 W3_BAS_PIX_1060,"Die Kapsel riecht nach dir. Nach Hoodie, Regen und dem Rest der Suppe. Ich lege mich auf den Deckel. Warm. Gut. Bleib ruhig drüben.","The pod smells of you. Of hoodie, rain and the rest of the soup. I lie down on the lid. Warm. Good. Take your time over there."
-W3_BAS_PIX_1070,"Tastatur. Warm. Genau so breit wie ich. Es wurde für mich gebaut, und jemand hat vergessen, es mir zu sagen.","Keyboard. Warm. Exactly as wide as me. It was built for me, and someone forgot to tell me."
+W3_BAS_PIX_1070,"Tastatur. Warm. Genau so breit wie ich. Sie wurde für mich gebaut, und jemand hat vergessen, es mir zu sagen.","Keyboard. Warm. Exactly as wide as me. It was built for me, and someone forgot to tell me."
 W3_BAS_PIX_1080,"Pizzakarton, leer. Der Geruch ist noch da. Ein Karton, der nach Essen riecht und keins hat. Wie ein Versprechen von Max.","Pizza box, empty. The smell is still there. A box that smells of food and has not got any. Like a promise from Max."
 W3_BAS_PIX_1090,"Ein Handtuch, trocken, Baumwolle. Ich wickle mich ein und komme nicht wieder heraus.","A towel, dry, cotton. I wrap myself up and do not come out again."
 W3_BAS_PIX_1090_2,"Ruf mich, wenn es Thunfisch gibt. Oder lass es, dann bleibe ich eben hier drin.","Call me when there is tuna. Or do not, then I shall just stay in here."
@@ -5912,7 +5916,7 @@ W4_TEST_MAX_0260,"Flimmer. Er sieht aus wie ein Ladesymbol, das irgendwann besch
 W4_TEST_MAX_0265,"Er dreht sich, wenn er nachdenkt, und er denkt viel. Oder er lädt gerade. Bei ihm weiß man das nie.","He spins when he's thinking, and he thinks a lot. Or he's loading. Honestly, with him you never know."
 W4_TEST_MAX_0270,"Ich schiebe, und nichts passiert. Die Balken sind aus Licht. Ich schiebe gerade Licht.","I push, and nothing happens. The bars are made of light. I'm pushing light."
 W4_TEST_MAX_0280,"Welcher ist heller, Lila oder Rot? Keine Ahnung. Auf dem Handy würde ich einfach einen Schwarzweißfilter drüberlegen.","Which is lighter, purple or red? No idea. On my phone I'd just slap a black-and-white filter on it."
-W4_TEST_PIX_0290,"Der da. Und der da. Und den Dunklen ganz nach hinten, da, wo bei Oma immer der Hund schlafen muss.","That one. And that one. And the dark one right at the back, where the dog always has to sleep at Grandma's."
+W4_TEST_PIX_0290,"Der da. Und der da. Und den Dunklen ganz nach hinten, da, wo bei Oma immer Opa sitzen muss.","That one. And that one. And the dark one right at the back, where Grandpa always has to sit at Grandma's."
 W4_TEST_PIX_0300,"Noch nicht. Ich sehe einen Fleck, der heller ist als sein Nachbar, und so etwas sehe ich.","Not yet. I can see a patch that is lighter than its neighbour, and I see such things."
 W4_TEST_PIX_0300_2,"Ich habe mein halbes Leben damit verbracht, Staubkörner im Sonnenlicht zu beobachten. Ich bin Profi.",I have spent half my life watching specks of dust in the sunlight. I am a professional.
 W4_TEST_PIX_0310,"Fertig. Hell nach dunkel, so ordentlich sortiert wie meine Prioritäten: Essen, Schlafen und dann lange nichts.","Done. Light to dark, sorted as neatly as my priorities: food, sleep, and then nothing for a long while."
@@ -6952,7 +6956,7 @@ W4_STUD_ZAP_0370,Null. Niemand. Nicht mal ich.,Zero. Nobody. Not even me.
 W4_STUD_MAX_0380,"Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt.","You can get up. It's honestly not hard, I've only just learned it myself."
 W4_STUD_ZAP_0390,Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen.,Here. The golden one. It fell onto my sofa a few weeks ago.
 W4_STUD_ZAP_0390_2,"Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen.",It belongs to an old man I knew back in the day. Tell him … tell him 1977 is forgiven.
-W4_STUD_MAX_0400,Der Backofen?,The oven?
+W4_STUD_MAX_0400,Der Teig?,The dough?
 W4_STUD_ZAP_0410,Lange Geschichte. Frag ihn.,Long story. Ask him.
 W4_STUD_PIX_0420,"Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen.","Egg, flour, battery, remote, oven, preheat."
 W4_STUD_PIX_0420_2,Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ.,I do not spoil things. Cats know things and keep quiet decoratively.
@@ -7168,7 +7172,7 @@ W4_HINT_PIX_0720_2,Danach lacht sie. Einmal. Das reicht für ein Geständnis.,Af
 W4_HINT_PIX_0210,Das Video läuft nur um Mitternacht. Du musst nicht warten. Du musst blättern.,The video only runs at midnight. You do not have to wait. You have to turn pages.
 W4_HINT_PIX_0220,"Klick in der Programmzeitschrift auf das Mitternachtsvideo. Du bist sofort da. Ich bleibe hier. Zombies tanzen, Katzen nicht.","Click the midnight video in the TV guide. You will be there instantly. I am staying here. Zombies dance, cats do not."
 W4_HINT_PIX_0530,"Programmzeitschrift auf, „Mitternachts-TV: Friedhofs-Funk“ anklicken. Die Uhr springt mit, du stehst auf dem Friedhof.","Open the TV guide, click ""Midnight TV: Graveyard Funk"". The clock jumps along, and you are standing in the graveyard."
-W4_HINT_PIX_0230,Die Zombies tanzen durcheinander. Durcheinander kann man nicht durcheinanderbringen. Erst müssen alle wieder liegen.,The zombies are dancing all over the place. You cannot throw a mess into a mess. First they all have to lie down again.
+W4_HINT_PIX_0230,"Die Zombies sind schon im Takt. Wer einmal im Takt ist, lässt sich nicht mehr durcheinanderbringen. Erst müssen alle wieder liegen.","The zombies are already in step. Once they're in step, you can't throw them off. First they all have to lie down again."
 W4_HINT_PIX_0240,"Spul zurück, bis kurz vor dem Refrain alle in ihren Gräbern liegen.","Rewind until just before the chorus, when they are all lying in their graves."
 W4_HINT_PIX_0240_2,"Dann stehen sie gleichzeitig auf. Dann tanz gegen den Takt, und zwar absichtlich schlecht. Das kannst du.","Then they all get up at once. Then dance against the beat, and badly, on purpose. You can do that."
 W4_HINT_PIX_0250,"Nach zwei Fehlversuchen bietet Flimmer an, die Zombies abzuschalten. Niemand erfährt davon. Außer mir. Und ich erzähle es jedem.","After two failed tries, Flimmer offers to switch the zombies off. Nobody will ever know. Except me. And I shall tell everyone."
@@ -7326,7 +7330,7 @@ ZS1_DACH_MAX_0474,"Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken
 ZS1_DACH_MAX_0476,Der Drehknopf. Mein Ticket in die nächste Welt. Ohne gepackte Tasche lässt Opa mich aber nicht einsteigen.,The dial. My ticket to the next world. But Grandpa won't let me board without a packed bag.
 ZS1_DACH_MAX_0478,"Ich wühl da nicht drin. Opa hat ein Ordnungssystem, und ich will nicht schuld sein, wenn es einstürzt.","I'm not rummaging in there. Grandpa has a filing system, and I don't want to be the one who makes it collapse."
 ZS1_DACH_MAX_0480,Ich lass das Licht an. Im Dunkeln pack ich garantiert die falsche Socke ein.,I'm leaving the light on. In the dark I'd definitely pack the wrong sock.
-ZS1_DACH_PIX_0485,Die Tasche packt sich nicht von allein. Ich hab's getestet: Ich hab mich danebengesetzt und gewartet.,The bag won't pack itself. I tested it: I sat right next to it and waited.
+ZS1_DACH_PIX_0485,Die Tasche packt sich nicht von allein. Ich habe es getestet: Ich habe mich danebengesetzt und gewartet.,The bag won't pack itself. I tested it: I sat right next to it and waited.
 ZS1_DACH_OPA_0510,"Zwei Wahlfächer, nicht mehr. Die Tasche hat Prinzipien, und die hab ich ihr beigebracht.","Two free pockets, no more. The bag has principles, and I taught it them."
 ZS1_DACH_MAX_0512,Zwei? Ich hab ungefähr ein halbes Mittelalter in den Hosentaschen.,Two? I've got about half the Middle Ages in my pockets.
 ZS1_DACH_OPA_0514,Der Rest kommt in die Fundkiste. Ich werfe nichts weg.,The rest goes in the lost-and-found box. I never throw anything away.
@@ -7418,7 +7422,7 @@ ZS2_DACH_OPA_0440,"So ist Wissenschaft. Frag nicht weiter, du bringst mich nur d
 ZS2_DACH_OPA_0510,"Die Tasche! Zwei Fächer. Was nicht mitkommt, kommt in die Fundkiste. Ich werfe nichts weg.",The bag! Two pockets. Whatever doesn't come along goes in the lost-and-found box. I never throw anything away.
 ZS2_DACH_PIX_0520,"Olivenöl. Für alles, was quietscht, auch für Blechköpfe.","Olive oil. For everything that squeaks, tin heads included."
 ZS2_DACH_PIX_0520_2,"Wo du hinfährst, quietscht vieles. Und manches, was dort quietscht, wäre für ein paar Tropfen sehr dankbar.",A lot of things squeak where you are going. And some of what squeaks there would be very grateful for a few drops.
-ZS2_DACH_PIX_0530,"Eine geflügelte Sandale. Nur eine, die andere ist inzwischen ein Religionsgegenstand.","A winged sandal. Just one, the other is a religious object by now."
+ZS2_DACH_PIX_0530,"Eine geflügelte Sandale. Nur eine, und ausgerechnet die, mit der du zum Religionsgegenstand wurdest.","A winged sandal. Just the one, and of course it's the one that turned you into a religious object."
 ZS2_DACH_PIX_0530_2,"Leicht, flattert und hat Eigenschaften. Und Eigenschaften, so sagt man, kann man tauschen.","Light, flutters and has properties. And properties, so they say, can be swapped."
 ZS2_DACH_PIX_0540,"Der Olivenkranz. Gold, das kein Gold ist, und damit passt er hervorragend zum Rest dieses Dachbodens.","The olive wreath. Gold that is not gold, which makes it a perfect match for the rest of this attic."
 ZS2_DACH_PIX_0540_2,Theoretisch essbar. Ich habe es probiert. Die Antwort ist nein.,Edible in theory. I tried. The answer is no.

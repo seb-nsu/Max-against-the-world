@@ -44,7 +44,7 @@ Rätsel 1, Ansehen und Benutzen. Als Max sind die Balken bunt und ohne erkennbar
 | W4\_TEST\_MAX\_0265 | Max | Er dreht sich, wenn er nachdenkt, und er denkt viel. Oder er lädt gerade. Bei ihm weiß man das nie. | Ansehen: Flimmer, zweites Mal |
 | W4\_TEST\_MAX\_0270 | Max | Ich schiebe, und nichts passiert. Die Balken sind aus Licht. Ich schiebe gerade Licht. | Benutzen: Balken, als Max |
 | W4\_TEST\_MAX\_0280 | Max | Welcher ist heller, Lila oder Rot? Keine Ahnung. Auf dem Handy würde ich einfach einen Schwarzweißfilter drüberlegen. | Benutzen: Balken, als Max, zweites Mal |
-| W4\_TEST\_PIX\_0290 | Pixel | Der da. Und der da. Und den Dunklen ganz nach hinten, da, wo bei Oma immer der Hund schlafen muss. | Benutzen: Balken, als Pixel; beim Ziehen |
+| W4\_TEST\_PIX\_0290 | Pixel | Der da. Und der da. Und den Dunklen ganz nach hinten, da, wo bei Oma immer Opa sitzen muss. | Benutzen: Balken, als Pixel; beim Ziehen |
 | W4\_TEST\_PIX\_0300 | Pixel | Noch nicht. Ich sehe einen Fleck, der heller ist als sein Nachbar, und so etwas sehe ich. // Ich habe mein halbes Leben damit verbracht, Staubkörner im Sonnenlicht zu beobachten. Ich bin Profi. | Balken falsch sortiert; als Pixel |
 | W4\_TEST\_PIX\_0310 | Pixel | Fertig. Hell nach dunkel, so ordentlich sortiert wie meine Prioritäten: Essen, Schlafen und dann lange nichts. | Balken richtig sortiert |
 | W4\_TEST\_NAR\_0320 | – | Die Balken rasten ein. // Der Sinuston kippt in eine Fanfare, Glitzerlicht fällt durchs Bild. | Szene, nur Animation und Ton |
@@ -1063,7 +1063,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_ZAP\_0370 | Zappmann | Null. Niemand. Nicht mal ich. | leise |
 | W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt. |  |
 | W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |
-| W4\_STUD\_MAX\_0400 | Max | Der Backofen? | nimmt die Fernbedienung |
+| W4\_STUD\_MAX\_0400 | Max | Der Teig? | nimmt die Fernbedienung |
 | W4\_STUD\_ZAP\_0410 | Zappmann | Lange Geschichte. Frag ihn. | steht langsam auf |
 | W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ. | Kaskade; Pixel-Andeutung |
 | W4\_STUD\_MAX\_0430 | Max | Die Goldene Fernbedienung. Eigentlich ist es Opas ganz normale, bloß hat sie jemand mit Gold angemalt. Und mit ziemlich viel Bedeutung. | Ansehen: Goldene Fernbedienung |
@@ -1275,7 +1275,7 @@ Drei Stufen je Rätselschritt, Pixel steht wie in den anderen Welten neben Max (
 | W4\_HINT\_PIX\_0210 | Pixel | Das Video läuft nur um Mitternacht. Du musst nicht warten. Du musst blättern. | W4\_R05\_A, Stufe 1 |
 | W4\_HINT\_PIX\_0220 | Pixel | Klick in der Programmzeitschrift auf das Mitternachtsvideo. Du bist sofort da. Ich bleibe hier. Zombies tanzen, Katzen nicht. | W4\_R05\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0530 | Pixel | Programmzeitschrift auf, „Mitternachts-TV: Friedhofs-Funk“ anklicken. Die Uhr springt mit, du stehst auf dem Friedhof. | W4\_R05\_A, Stufe 3 |
-| W4\_HINT\_PIX\_0230 | Pixel | Die Zombies tanzen durcheinander. Durcheinander kann man nicht durcheinanderbringen. Erst müssen alle wieder liegen. | W4\_R05\_B, Stufe 1 |
+| W4\_HINT\_PIX\_0230 | Pixel | Die Zombies sind schon im Takt. Wer einmal im Takt ist, lässt sich nicht mehr durcheinanderbringen. Erst müssen alle wieder liegen. | W4\_R05\_B, Stufe 1 |
 | W4\_HINT\_PIX\_0240 | Pixel | Spul zurück, bis kurz vor dem Refrain alle in ihren Gräbern liegen. // Dann stehen sie gleichzeitig auf. Dann tanz gegen den Takt, und zwar absichtlich schlecht. Das kannst du. | W4\_R05\_B, Stufe 2 |
 | W4\_HINT\_PIX\_0250 | Pixel | Nach zwei Fehlversuchen bietet Flimmer an, die Zombies abzuschalten. Niemand erfährt davon. Außer mir. Und ich erzähle es jedem. | W4\_R05\_B, Stufe 3 |
 | W4\_HINT\_PIX\_0260 | Pixel | Im Grusel geht keine Tür auf. In der Sitcom geht jede Tür auf. Die Tür ist das Problem, nicht das Schloss. | W4\_R06, Stufe 1 |

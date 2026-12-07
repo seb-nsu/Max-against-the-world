@@ -323,7 +323,7 @@ Linksklick auf Deko-Objekte: eigene Zeilen statt Ersatzzeilen, ohne Fehler-Jingl
 | P0\_DACH\_MAX\_1680 | Max | Wenn ich den einschalte, hält Pixel mir das bis an sein Lebensende vor. Und Kater werden alt. | Benutzen: Opas Staubsauger-Prototyp |
 | P0\_DACH\_MAX\_1685 | Max | Der Schalter hat zurückgeguckt. Ich schwör's. | Benutzen: Opas Staubsauger-Prototyp, zweites Mal |
 | P0\_DACH\_MAX\_1690 | Max | Ich koche nicht, ich bestelle. Das ist auch eine Kunst, sie wird bloß nicht anerkannt. | Benutzen: Kochbuch |
-| P0\_DACH\_MAX\_1695 | Max | Ich hab doch reingeschaut. Die Seite mit dem Schokokuchen ist voller Fettflecken und kleiner Herzchen. | Benutzen: Kochbuch, zweites Mal |
+| P0\_DACH\_MAX\_1695 | Max | Ich hab doch reingeschaut. Die Seite mit dem Eselsohr ist voller Fettflecken und kleiner Herzchen. | Benutzen: Kochbuch, zweites Mal |
 | P0\_DACH\_MAX\_1700 | Max | „Schlager für Erfinder“. Der Titel ist Warnung genug, die Platte bleibt in der Hülle. | Benutzen: Plattenspieler |
 | P0\_DACH\_MAX\_1705 | Max | Nadel angetippt, ein einziger Ton. Und selbst der war schon Schlager. | Benutzen: Plattenspieler, zweites Mal |
 | P0\_DACH\_OPA\_1706 | Opa | Lauter! | nach 1705 |

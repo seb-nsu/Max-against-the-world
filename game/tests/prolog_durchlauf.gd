@@ -1036,8 +1036,11 @@ func _welt_1_r5_bis_r13() -> void:
 	# Rätsel 6b: Pixel schnuppert, falsche Flasche, richtige Flasche
 	_pruefe(S.figur_wechseln() and S.ist_pixel(), "Wechsel zu Pixel im Klassenzimmer")
 	await _ansehen(_hotspot("Flasche3"), "W1_HOGG_PIX_0660")
-	await _hotspot("Flasche5").on_click()
-	_pruefe(_gesagt("W1_HOGG_PIX_0680"), "Pixel schnuppert Flasche 5 (0680)")
+	await _hotspot("Flasche4").on_click()
+	_pruefe(
+		_gesagt("W1_HOGG_PIX_0670") and Z.ist("W1_FLASCHE4_GESCHNUPPERT"),
+		"Pixel schnuppert Flasche 4 (0670), lügt"
+	)
 	await _ansehen(_hotspot("Flasche1"), "W1_HOGG_PIX_0700")
 	_pruefe(int(Z.wert("W1_SCHNUPPER", 0)) == 2, "zwei Schnupperversuche")
 	await _rundreise("R6b, Pixel aktiv")

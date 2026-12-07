@@ -32,6 +32,7 @@ weitere_schalter:
   - W1_KESSEL_PILZ           # Leuchtpilz im Kessel (HOGG 0540), R6a
   - W1_FLASCHE               # Wert: Nummer der Flasche, die Max aus dem Regal trägt (0 = keine), R6b
   - W1_SCHNUPPER             # Wert: Pixels Schnupperversuche an den Flaschen (höchstens 2, dann HOGG 0700)
+  - W1_FLASCHE4_GESCHNUPPERT # Pixel hat an Flasche 4 geschnuppert (HOGG 0670); sonst Lösung 0772 statt 0770/0780
   - W1_KETCHUP_FREI          # Rotkäppchen erlaubt den Ketchup (WALD 0230/0240)
   - W1_WALDEMAR_SINGT        # Waldemar wartet nach Option 0290 im Zauberwald auf seine Nummer (R7)
   - W1_MAKLERIN_FREI         # Max' Entwicklungsmoment (LUFT 0310): Maklerin-Optionen frei (R9)

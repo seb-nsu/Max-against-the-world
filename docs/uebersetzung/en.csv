@@ -522,7 +522,7 @@ P0_DACH_MAX_1675,"Tapped the lever, and the propeller turned once. Very slowly. 
 P0_DACH_MAX_1680,"If I switch that on, Pixel will hold it against me for the rest of his life. And cats live a long time."
 P0_DACH_MAX_1685,The switch looked back at me. I swear.
 P0_DACH_MAX_1690,"I don't cook, I order. That's an art too, it just isn't recognised."
-P0_DACH_MAX_1695,I did look inside. The chocolate cake page is covered in grease stains and little hearts.
+P0_DACH_MAX_1695,I did look inside. The dog-eared page is covered in grease stains and little hearts.
 P0_DACH_MAX_1700,"""Hits for Inventors"". The title's warning enough. The record stays in its sleeve."
 P0_DACH_MAX_1705,"Touched the needle, a single note. Even that one was cheesy."
 P0_DACH_MAX_1710,"I'm not sitting in that. I know my weaknesses, and this chair is one of them."
@@ -1360,7 +1360,8 @@ W1_HINT_PIX_0614,Alwin wants a pancake that glows. Only he knows what goes into 
 W1_HINT_PIX_0614_2,"Ask him. Wizards love talking about recipes, almost as much as about themselves."
 W1_HINT_PIX_0621,Berta in the tavern has the egg and will not give it up. Ask me what she says. Mushroom: enchanted forest. Milk: animals with bells.
 W1_HINT_PIX_0622,"Not at the ends. Not the big ones, they are twins. And the fish oil stands to the right of the potion. Right as you see it."
-W1_HINT_PIX_0631,"Berta flees from bad music, so play her something on the lute. Then the jug from the smithy, milk the goat, everything into the cauldron."
+W1_HINT_PIX_0631,"Berta flees from bad music, so play her something on the lute."
+W1_HINT_PIX_0631_2,"Then the jug from the smithy, milk the goat, a glowing mushroom from the enchanted forest, everything into the cauldron."
 W1_HINT_PIX_0632,"Bottle three. The third from the left. I would have said four, and I would have been lying. Take three."
 W1_HINT_PIX_0710,"The roses only open for singing. You do not sing, and I do not sing in public."
 W1_HINT_PIX_0710_2,So who sings around here in secret?
@@ -1460,13 +1461,15 @@ W1_HOGG_MAX_0630,"Directly to the right. Hopefully from where I'm standing, or I
 W1_HOGG_MAX_0710,In it goes.
 W1_HOGG_MAX_0720,I'm a mushroom. I feel kind of … grounded.
 W1_HOGG_MAX_0770,"Bottle three. Not at the edge, not big, and the fish oil's right next to it on the right. Pixel, you lied."
+W1_HOGG_MAX_0772,"Bottle three. Not at the edge, not big, and the fish oil's right next to it on the right."
 W1_HOGG_MAX_0810,A potion that glows. I still wouldn't drink it. Then I'd glow.
 W1_HOGG_MAX_0830,"""Herbology: fail. Potions: fail. Malice: satisfactory."" And a note: ""For my Mo-Cuddles, proud!"""
 W1_HOGG_MAX_0860,A school report with a pet name on it. That's worse than any class photo where you blinked.
 W1_HOGG_MAX_0870,"Glows in the dark, says so on the label anyway."
 W1_HOGG_MAX_0875,"I hold my hand over it, and it gets a bit brighter. Good enough for a night light, probably not for a Dark Lord."
 W1_HOGG_MAX_0880,I already passed the exam. One more potion and Alwin's going to hire me as a teacher.
-W1_HOGG_MAX_0890,"Conduct: top marks with a star, and underneath: ""outstandingly evil"". I bet he had that framed."
+W1_HOGG_MAX_0890,"Conduct: top marks with a star, and underneath: ""outstandingly evil""."
+W1_HOGG_MAX_0890_2,"He could have framed that, if it didn't say ""Mo-Cuddles"" on it."
 W1_HOGG_MAX_0930,"A bottle with no label and no guarantee. Whether this is brave or stupid, the cauldron's about to decide."
 W1_HOGG_MAX_0940,"One bottle per go. If I tip two in at once, I bet I won't get a potion, just chaos."
 W1_HOGG_MAX_0945,"Back on the shelf. I changed my mind, you're allowed to do that with potions."
@@ -1530,7 +1533,7 @@ W1_INV_MAX_0115,"It glows brighter when I praise it. I said ""good mushroom"", a
 W1_INV_MAX_0120,"Alwin's hint note. His handwriting slopes upwards, like the note's about to take off."
 W1_INV_MAX_0125,At the bottom he's drawn a star with a hat. A wizard who draws stars with hats can't be a bad person.
 W1_INV_MAX_0130,A tiny vial. It barely holds a drop. Sample size.
-W1_INV_MAX_0135,"The label says ""Drink me"". Not happening, I've read in books what happens next."
+W1_INV_MAX_0135,"No label, but my head still reads ""Drink me"". Not happening, I've read in books what happens next."
 W1_INV_MAX_0140,Now the vial is big. That went faster than it did for me. And without the voice breaking.
 W1_INV_MAX_0150,Little Red's ketchup. A tomato is laughing on the label. It doesn't know what happened to its friends.
 W1_INV_MAX_0155,"I squeezed a bit, and it made a rude noise. Little Red really could have warned me."
@@ -2010,7 +2013,7 @@ W1_TAV_MAX_1290,Cheese fondue to go. I didn't even know that was a thing.
 W1_TAV_MAX_1310,No. We're definitely going to need that.
 W1_TAV_MAX_1330,On TV you always end up needing everything. Especially the stuff you already ate.
 W1_TAV_MAX_1410,"I'll take that. Humbert won't notice, he's polishing."
-W1_TAV_MAX_1422,"An egg, with Berta on top. She's glaring at me like I've already grabbed it."
+W1_TAV_MAX_1422,"An egg, with a hen on top. She's glaring at me like I've already grabbed it."
 W1_TAV_MAX_1423,"An egg, all alone in the basket. Berta's squawking from the rafters, but she's not coming down."
 W1_TAV_MAX_1425,I reach for the egg and the chicken pecks me. She sits on it like it's her savings account.
 W1_TAV_MAX_1430,"An egg, still warm. Berta's squawking at me from the rafter. I earned that."
@@ -2308,7 +2311,7 @@ W1_WALD_WAL_0460,Here. Between the mushrooms. Is anyone watching?
 W1_WALD_WAL_0480,So nobody. Good.
 W1_WALD_WAL_0490,"I stand beside my bridge, for forty years and more … I check each little gap, in every clau-au-ause before …"
 W1_WALD_WAL_0500,"… but tonight, tonight I sing: WAAATEEER!"
-W1_WALD_WAL_0550,Was it … good? Be honest. Clause 12: criticism must be constructive.
+W1_WALD_WAL_0550,Was it … good? Be honest. Clause 13: criticism must be constructive.
 W1_WALD_WAL_0580,In the credits! With a spotlight? … I'll settle for a torch.
 W1_WASS_MAX_0010,"A castle in the middle of a lake, with a jetty and a sign. From here it already looks like water damage."
 W1_WASS_MAX_0030,I wasn't even looking for her.
@@ -2330,7 +2333,7 @@ W1_WASS_PIX_0080,"Boxes. Cats love boxes, as is common knowledge."
 W1_WASS_PIX_0080_2,"And these are taped shut. That is cruelty with sticky tape, and I take it personally."
 W1_WASS_PIX_0085,"I have scratched every single box, and not one has opened."
 W1_WASS_PIX_0085_2,"It is my worst defeat since the vacuum cleaner, and we do not talk about the vacuum cleaner."
-W1_WASS_PIX_0140,He says the princess moved out three weeks ago. Upwards. With all her boxes.
+W1_WASS_PIX_0140,He says the princess moved out three weeks ago. Upwards. With every box she could carry.
 W1_WASS_PIX_0140_2,"And he says I should stop looking at him. I shall not stop, because I was here first. Well, almost."
 W1_WASS_PIX_0155,Something is rustling in the reeds. That was me.
 W1_WASS_PIX_0155_2,"I only wanted to give you a fright, and I say with a certain satisfaction: it worked."
@@ -2805,7 +2808,8 @@ W2_GRAB_MAX_0120,"Old gravestones, half sunk in the green. Names nobody reads an
 W2_GRAB_MAX_0125,"One just says ""Was nice"". You really can't sum up a life any shorter."
 W2_GRAB_MAX_0130,"An empty stone plinth in a clearing. There's clearly someone missing on top. Well, his stone."
 W2_GRAB_MAX_0135,A plinth without a stone. It stands out as much as Grandpa's armchair when Grandpa isn't in it.
-W2_GRAB_MAX_0137,"The gravestone is back on its plinth. Mossy, but you can read the name."
+W2_GRAB_MAX_0137,"The gravestone stands on its plinth. Mossy, but you can still make out the sphere and cylinder."
+W2_GRAB_MAX_0137_2,Archimedes doesn't need more of a name than that.
 W2_GRAB_MAX_0140,Cypresses. They all point upwards. I've checked. There's nothing there.
 W2_GRAB_MAX_0145,The cypresses sway in time. The cicadas set the beat.
 W2_GRAB_MAX_0160,"The stone goes on the plinth. Weathered, mossy, one hundred and thirty-seven years old and fresh from the Nile."
@@ -3004,7 +3008,7 @@ W2_HINT_PIX_0930_2,"Seven comebacks, five insults. That is enough even for you."
 W2_HINT_PIX_1011,"Cicero wants a grave, but Archimedes is alive. And Archimedes would like to design his grave himself."
 W2_HINT_PIX_1011_2,Ask him. He will be touchy. Ask him anyway.
 W2_HINT_PIX_1012,"One hundred and thirty-seven years, not one younger. Stone ages on the ferry."
-W2_HINT_PIX_1012_2,The board gives the years for each stretch. Do the maths. I shall wait.
+W2_HINT_PIX_1012_2,The ferryman gives the years for each stretch. Do the maths. I shall wait.
 W2_HINT_PIX_1021,Take the design to the pyramid workers in the Nile delta. Without a design they deliver gravel.
 W2_HINT_PIX_1021_2,"I saw it with my own eyes, and I laughed."
 W2_HINT_PIX_1022,"Egypt to Olympia a hundred and twelve, Olympia to Syracuse twenty-five. Together? Exactly."
@@ -3520,7 +3524,7 @@ W2_SPHX_MAX_0050,"A notepad with a single word: ""Riddle"". Under it a line, and
 W2_SPHX_MAX_0055,One word and a line. The line is very straight. She's proud of that.
 W2_SPHX_MAX_0060,"Footprints in the sand. Someone came here, took a look at the face and left. Backwards."
 W2_SPHX_MAX_0070,"A huge stone ball in a groove, right above the desk. I know this, and it never ends well."
-W2_SPHX_MAX_0075,"I've got a backpack, but no hat and no whip. If the ball rolls, I'll run anyway, just a lot less cool."
+W2_SPHX_MAX_0075,"I've got a bum bag, but no hat and no whip. If the ball rolls, I'll run anyway, just a lot less cool."
 W2_SPHX_MAX_0090,I'll go round the outside anyway.
 W2_SPHX_MAX_0100,The nose is still on. For now.
 W2_SPHX_MAX_0105,"A nose as big as a bus. I've got a feeling it won't last much longer, because someone always comes past with something heavy."
@@ -3684,7 +3688,7 @@ W2_TAG1_NAR_0080_2,"The straps snap, and the sandals shoot into the sky. One fli
 W2_TAG1_NAR_0100,"The straps snap at the start. The sandals take off, one towards the agora, one towards the sun."
 W2_TAG1_NAR_0100_2,Max stands barefoot in the hot sand.
 W2_TAG1_PIX_0070,A tortoise is overtaking him. A philosopher once proved that a runner can never catch a tortoise.
-W2_TAG1_PIX_0070_2,The philosopher never knew Max.
+W2_TAG1_PIX_0070_2,"With Max, the tortoise doesn't even need a head start."
 W2_TAG1_PIX_0120,He is running exactly the way I once ran across the hot hob.
 W2_TAG1_PIX_0120_2,With the one difference that I learned something from the experience.
 W2_TAG1_PIX_0170,"Now comes the lever. You sit down, I put nothing in, and you fly nowhere."
@@ -5700,7 +5704,7 @@ W4_HINT_PIX_0190,The vulture was live in the ad break. Ask the man who does the 
 W4_HINT_PIX_0200,Switch over to Gerd Glück and ask him who was in his studio at quarter past eight. He likes talking. About everything. Especially himself.
 W4_HINT_PIX_0210,The video only runs at midnight. You do not have to wait. You have to turn pages.
 W4_HINT_PIX_0220,"Click the midnight video in the TV guide. You will be there instantly. I am staying here. Zombies dance, cats do not."
-W4_HINT_PIX_0230,The zombies are dancing all over the place. You cannot throw a mess into a mess. First they all have to lie down again.
+W4_HINT_PIX_0230,"The zombies are already in step. Once they're in step, you can't throw them off. First they all have to lie down again."
 W4_HINT_PIX_0240,"Rewind until just before the chorus, when they are all lying in their graves."
 W4_HINT_PIX_0240_2,"Then they all get up at once. Then dance against the beat, and badly, on purpose. You can do that."
 W4_HINT_PIX_0250,"After two failed tries, Flimmer offers to switch the zombies off. Nobody will ever know. Except me. And I shall tell everyone."
@@ -6242,7 +6246,7 @@ W4_STUD_MAX_0290,"He's silent, for the first time. I'd love to know what's going
 W4_STUD_MAX_0310,"I could have said that. I did, too, four worlds ago, on a different sofa."
 W4_STUD_MAX_0350,Nobody's supposed to watch. Everyone's supposed to see everything at once. Then nobody knows what to watch any more. Channel search.
 W4_STUD_MAX_0380,"You can get up. It's honestly not hard, I've only just learned it myself."
-W4_STUD_MAX_0400,The oven?
+W4_STUD_MAX_0400,The dough?
 W4_STUD_MAX_0430,"The Golden Remote. Really it's Grandpa's ordinary one, someone just painted it gold. And with quite a lot of meaning."
 W4_STUD_MAX_0435,"It feels warm in my hand, as if someone held on to it for hours. Zappmann, probably, without letting go once."
 W4_STUD_MAX_0460,The Golden one has a red button. Grandpa would say: don't press it. I'm not pressing it. Not yet.
@@ -6388,7 +6392,7 @@ W4_TEST_PIX_0225,"Greyscale. Television's finest era, if I may say so."
 W4_TEST_PIX_0225_2,"Back then the world was neatly sorted: light, dark and closedown. No decent creature needed more."
 W4_TEST_PIX_0240,The test circle. I assume it was used to check whether the television was round.
 W4_TEST_PIX_0240_2,My ancestors sat in front of it for hours. They took it for a very slow bird.
-W4_TEST_PIX_0290,"That one. And that one. And the dark one right at the back, where the dog always has to sleep at Grandma's."
+W4_TEST_PIX_0290,"That one. And that one. And the dark one right at the back, where Grandpa always has to sit at Grandma's."
 W4_TEST_PIX_0300,"Not yet. I can see a patch that is lighter than its neighbour, and I see such things."
 W4_TEST_PIX_0300_2,I have spent half my life watching specks of dust in the sunlight. I am a professional.
 W4_TEST_PIX_0310,"Done. Light to dark, sorted as neatly as my priorities: food, sleep, and then nothing for a long while."
@@ -6765,7 +6769,7 @@ ZS2_DACH_PIX_0395,"I have sorted them, by taste. The ones with rubber buttons ta
 ZS2_DACH_PIX_0395_2,Please do not tell anyone. A cat has a reputation to lose.
 ZS2_DACH_PIX_0520,"Olive oil. For everything that squeaks, tin heads included."
 ZS2_DACH_PIX_0520_2,A lot of things squeak where you are going. And some of what squeaks there would be very grateful for a few drops.
-ZS2_DACH_PIX_0530,"A winged sandal. Just one, the other is a religious object by now."
+ZS2_DACH_PIX_0530,"A winged sandal. Just the one, and of course it's the one that turned you into a religious object."
 ZS2_DACH_PIX_0530_2,"Light, flutters and has properties. And properties, so they say, can be swapped."
 ZS2_DACH_PIX_0540,"The olive wreath. Gold that is not gold, which makes it a perfect match for the rest of this attic."
 ZS2_DACH_PIX_0540_2,Edible in theory. I tried. The answer is no.
