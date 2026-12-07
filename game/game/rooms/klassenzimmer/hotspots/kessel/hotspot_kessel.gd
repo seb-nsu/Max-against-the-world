@@ -110,19 +110,21 @@ func bestanden() -> void:
 	await (
 		Spiel
 		. szene(
-			loesung
-			+ [
-				Spiel.z("NAR", "W1_HOGG_NAR_0790"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0800"),
-				_r6b_setzen,
-				Spiel.z("MAX", "W1_HOGG_MAX_0810"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0820"),
-				_zeugnis_geben,  # R5-W1-22: erst nachdem Alwin sagt, dass er es holt
-				Spiel.nahansicht_zeigen.bind("zeugnis"),
-				Spiel.z("MAX", "W1_HOGG_MAX_0830"),
-				Spiel.z("PIX", "W1_HOGG_PIX_0840"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0850"),
-			]
+			(
+				loesung
+				+ [
+					Spiel.z("NAR", "W1_HOGG_NAR_0790"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0800"),
+					_r6b_setzen,
+					Spiel.z("MAX", "W1_HOGG_MAX_0810"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0820"),
+					_zeugnis_geben,  # R5-W1-22: erst nachdem Alwin sagt, dass er es holt
+					Spiel.nahansicht_zeigen.bind("zeugnis"),
+					Spiel.z("MAX", "W1_HOGG_MAX_0830"),
+					Spiel.z("PIX", "W1_HOGG_PIX_0840"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0850"),
+				]
+			)
 		)
 	)
 	await _r6b_setzen()
