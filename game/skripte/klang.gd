@@ -350,6 +350,7 @@ func zeile(kuerzel: String, schluessel: String, text: String) -> void:
 		if einzeln != null:
 			_stimme.stop()
 			_stimme.stream = einzeln
+			stimme_schluessel = schluessel
 			_stimme.play()
 		return
 	if CQKlangEinsatz.hat_laut(kuerzel):
@@ -358,9 +359,66 @@ func zeile(kuerzel: String, schluessel: String, text: String) -> void:
 	var aufnahme := stimme_zu(schluessel)
 	if aufnahme != null:
 		_stimme.stream = aufnahme
+		stimme_schluessel = schluessel
 		_stimme.play()
 	elif Einstellungen.wert("brabbel") and not _headless():
 		brabbeln(kuerzel, text)
+
+
+#region Lippensynchronisierung #####################################################################
+## Stufe 1 (Review 21.11., Kapitel 3.4): Mund nach der Lautstärke der Aufnahme. Die Kurven schreibt
+## tools/mund_kurve.py nach daten/mund/<sprache>.json (0 zu, 1 halb, 2 offen, ein Zeichen je
+## schritt_ms), dazu daten/mund/figuren.json (welches talk-Bild zu welcher Stufe gehört).
+const MUND_ORDNER := "res://daten/mund/"
+## Sprechblase der zuletzt gestarteten Aufnahme
+var stimme_schluessel := ""
+var _mund_kurven := {}
+var _mund_sprache := ""
+var _mund_schritt := 0.06
+var _mund_figuren := {}
+
+
+## Mundstufe (0 zu, 1 halb, 2 offen) für die laufende Aufnahme dieser Sprechblase, -1 wenn sie nicht
+## läuft oder es keine Kurve gibt (dann bewegt sich der Mund wie bisher).
+func mundstufe(schluessel: String) -> int:
+	if schluessel.is_empty() or schluessel != stimme_schluessel or not _stimme.playing:
+		return -1
+	_mund_laden()
+	var kurve: String = _mund_kurven.get(schluessel, "")
+	if kurve.is_empty():
+		return -1
+	var t := _stimme.get_playback_position() + AudioServer.get_time_since_last_mix()
+	var i := clampi(int(t / _mund_schritt), 0, kurve.length() - 1)
+	return kurve.unicode_at(i) - 48
+
+
+## Mundbilder einer Figur: {"stufen": [[zu, halb, offen], …]} oder {"zu": bild}, leer ohne Eintrag.
+func mund_figur(figur_id: String) -> Dictionary:
+	_mund_laden()
+	return _mund_figuren.get(figur_id, {})
+
+
+func _mund_laden() -> void:
+	var sprache := TranslationServer.get_locale().left(2)
+	if sprache == _mund_sprache:
+		return
+	_mund_sprache = sprache
+	_mund_kurven = {}
+	var pfad := MUND_ORDNER + sprache + ".json"
+	if FileAccess.file_exists(pfad):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(pfad))
+		if typeof(d) == TYPE_DICTIONARY:
+			_mund_kurven = d.get("kurven", {})
+			_mund_schritt = float(d.get("schritt_ms", 60)) / 1000.0
+	if _mund_figuren.is_empty() and FileAccess.file_exists(MUND_ORDNER + "figuren.json"):
+		var f: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string(MUND_ORDNER + "figuren.json")
+		)
+		if typeof(f) == TYPE_DICTIONARY:
+			_mund_figuren = f
+
+
+#endregion
 
 
 ## Aufnahme zu einer Sprechblase in der aktuellen Sprache, null wenn es keine gibt.

@@ -1,0 +1,39 @@
+Couch Quest – Max against the worlds: Hinweise zu KI-Werkzeugen
+================================================================
+
+Teile dieses Spiels wurden mit KI-Werkzeugen erzeugt und danach von Hand bearbeitet.
+
+Grafik
+- Hintergründe, Figuren, Posen, Gegenstände und Nahansichten: mit Google Gemini erzeugt,
+  auf Pixel-Art verkleinert und in Aseprite von Hand nachgearbeitet.
+- Bewegungen der Figuren: aus Meshy-3D-Clips auf die gemalten Figuren übertragen.
+
+Stimmen
+- Alle Sprachaufnahmen: erzeugt mit Fish Audio (Modell Drama 3) über ein bezahltes Abo.
+  Die Nutzungsbedingungen von Fish Audio erlauben Nutzern bezahlter Dienste die kommerzielle
+  Nutzung. Die Stimmen sind eigens entworfene Stimmen, keine Nachbildungen echter Personen.
+
+Musik und Geräusche
+- Erzeugt mit ACE-Step 1.5 (ACE Music). Die Modellkarte nennt die MIT-Lizenz und erlaubt
+  die kommerzielle Nutzung der erzeugten Musik.
+
+Text und Code
+- Mit Unterstützung von Claude (Anthropic) geschrieben und geprüft.
+
+----------------------------------------------------------------
+
+Notes on AI tools
+
+Parts of this game were created with AI tools and then edited by hand.
+
+Art: backgrounds, characters, poses, items and close-ups generated with Google Gemini,
+reduced to pixel art and retouched by hand in Aseprite. Character motion transferred from
+Meshy 3D clips onto the painted characters.
+
+Voices: all voice lines generated with Fish Audio (Drama 3 model) on a paid plan, which
+permits commercial use. The voices are designed voices, not imitations of real people.
+
+Music and sound effects: generated with ACE-Step 1.5 (ACE Music). The model card states the
+MIT license and permits commercial use of the generated music.
+
+Text and code: written and reviewed with the help of Claude (Anthropic).

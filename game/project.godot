@@ -11,8 +11,11 @@ config_version=5
 [application]
 
 config/name="Couch Quest – Max against the worlds"
+config/version="0.9.0"
 run/main_scene="res://oberflaeche/hauptmenue.tscn"
 config/features=PackedStringArray("4.7")
+config/icon="res://grafik/symbol/symbol.png"
+config/windows_native_icon="res://grafik/symbol/symbol.ico"
 
 [autoload]
 

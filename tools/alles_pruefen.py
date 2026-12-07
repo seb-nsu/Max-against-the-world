@@ -37,6 +37,7 @@ SCHRITTE = [
     ("shot_status.py", True),           # Review 21.11., WF-13: Zusammenfassung der Shot-Liste
     ("ki_protokoll.py", True),           # Review 21.11., WF-12 (AP-25): Freigaben-Datei und Selbsttest
     ("lizenzen_beilegen.py", True),     # CX-4: Lizenztexte für den Reiter „Lizenzen“ (game/daten/lizenzen.json)
+    ("mund_kurve.py", True),            # Lippensync Stufe 1: Kurve je Aufnahme (game/daten/mund), braucht ffmpeg
     ("gd_pruefen.py", False),            # GDScript-Stil (gdtoolkit) mit --streng: neue Funde und Umformatierungen brechen ab
 ]
 

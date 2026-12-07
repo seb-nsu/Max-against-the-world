@@ -30,6 +30,7 @@ IM_SPIEL = {
     "nunito-OFL.txt": "Schrift Nunito (SIL Open Font License 1.1)",
     "pixelify-sans-OFL.txt": "Schrift Pixelify Sans (SIL Open Font License 1.1)",
     "dejavu-LICENSE.txt": "Schrift CQ Symbole aus DejaVu Sans (Bitstream-Vera-Lizenz)",
+    "ki-werkzeuge.txt": "KI-Werkzeuge: Gemini, Meshy, Fish Audio, ACE-Step, Claude",
 }
 
 
