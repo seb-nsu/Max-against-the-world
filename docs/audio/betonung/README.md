@@ -11,6 +11,11 @@ die es im Skript nicht mehr gibt.
   `bored, sighs`, `whispering`, `triumphant, fast`, `deadpan`, `cracks up at the end`. Englisch,
   weil die Modelle damit am verlässlichsten arbeiten (Prompt-Regel in `04-audio.md`). Leer heißt:
   neutral, auch wenn die Regie-Spalte etwas sagt.
+  Ein `!` am Anfang lässt den Grundton der Figur weg (`!sixteen, quiet, sincere`): für ernste
+  Schlüsselzeilen, bei denen der Grundton nicht passt. Die Anweisung muss dann das Alter und den
+  Klang selbst nennen. Keine deutschen Arbeitsnotizen in diese Spalte schreiben, sie gehen wörtlich
+  an die Sprach-KI; Meta-Wörter wie „punchline“ oder „joke“ und Sichtbares („eye-roll“,
+  „tail-flick“) vermeiden, sie sind nicht hörbar.
 - **Versuche:** wie viele Fassungen erzeugt werden (leer = Standard 1). Pointen bekommen 3, damit
   auf der Hörseite gewählt werden kann.
 - **Betont:** optional ein Wort oder eine Wortgruppe aus der Zeile, auf der die Pointe liegt.
