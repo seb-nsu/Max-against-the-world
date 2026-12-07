@@ -46,4 +46,6 @@ func _pixel_benutzt() -> void:
 		await Spiel.sagen("PIX", "W1_HOGG_PIX_0700")
 		return
 	Zustand.setze_wert("W1_SCHNUPPER", n + 1)
+	if nummer() == 4:
+		Zustand.setze("W1_FLASCHE4_GESCHNUPPERT")
 	await super()

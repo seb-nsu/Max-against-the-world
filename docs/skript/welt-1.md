@@ -23,7 +23,7 @@ Szene. Der Wirbel spuckt Max auf das Kopfsteinpflaster, Pixel landet auf allen v
 | W1\_ANK\_TOA\_0120 | Toadi | Du! Du siehst aus wie einer! Also, fast. An der Haltung arbeiten wir noch, aber die Grundform stimmt! | Keuchen-Animation |
 | W1\_ANK\_MAX\_0121 | Max | Ich hab keine Haltung. Ich hab einen Hoodie. |  |
 | W1\_ANK\_TOA\_0130 | Toadi | Egal! Prinzessin Zeldina ist entführt worden! Vom Dunklen Lord! Auf Burg Brösel ist sie nicht, da hab ich schon nachgesehen! |  |
-| W1\_ANK\_MAX\_0140 | Max | Tut mir leid, ich bin wegen eines Eis hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab. |  |
+| W1\_ANK\_MAX\_0140 | Max | Tut mir leid, ich bin wegen einem Ei hier. Prinzessinnen hab ich bisher nur gerettet, wenn es dafür Punkte gab. |  |
 | W1\_ANK\_TOA\_0150 | Toadi | Ein Ei? Der Dunkle Lord hat alles, was es gibt. Dein Ei bestimmt auch. Er wohnt im Dunklen Turm, da hinten, wo es violett wird. | zeigt nach rechts hinten |
 | W1\_ANK\_PIX\_0160 | Pixel | Ein Turm, der sich selbst Dunkler Turm nennt. Das ist ungefähr so unauffällig wie mein Napf, auf dem groß „Napf“ steht. // Ich habe den Napf trotzdem gern. Den Turm vermutlich nicht. |  |
 | W1\_ANK\_TOA\_0165 | Toadi | He, Held! Warte! Du weißt ja noch gar nicht, wie man zum Turm kommt! | Zuruf, sobald Max nach der Ankunft zum ersten Mal irgendwo hingegangen ist; danach 0161 bis 0200 |
@@ -358,7 +358,7 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_1410 | Max | Den nehm ich mit. Humbert sieht's nicht, der poliert. | Nehmen: Ziegenfell-Vorleger |
 | W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. // Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne. | nach 1410 |
-| W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf Berta. Sie guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
+| W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf ein Huhn. Es guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
 | W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
 | W1\_TAV\_HUH\_1426 | Huhn | Gack! | nach 1425 |
@@ -680,6 +680,7 @@ Rätsel 6, Teil 2: die sechs Flaschen. Alwins Zettel als Nahansicht, Pixels zwei
 | W1\_HOGG\_PIX\_0760 | Pixel | Das war das Fischöl. Ich sagte Trank, und meine Nase sagte Trank. // Wir stehen beide zu unseren Fehlern, aber nicht laut, und vor allem nicht vor Zeugen. | nach Fehlwahl Flasche 4 |
 | W1\_HOGG\_MAX\_0770 | Max | Flasche drei. Nicht am Rand, nicht groß, und das Fischöl steht rechts daneben. Pixel, du hast gelogen. | Flasche 3 auf Kessel; Lösung |
 | W1\_HOGG\_PIX\_0780 | Pixel | Interpretiert. |  |
+| W1\_HOGG\_MAX\_0772 | Max | Flasche drei. Nicht am Rand, nicht groß, und das Fischöl steht rechts daneben. | statt 0770 und 0780, wenn Pixel nicht an Flasche 4 geschnuppert hat |
 | W1\_HOGG\_NAR\_0790 | – | Der Kessel leuchtet gelb auf und beleuchtet das ganze Klassenzimmer. | Effekt |
 | W1\_HOGG\_ALW\_0800 | Alwin | Bestanden! Der Trank des Leuchtens! Abfüllen, mitnehmen, nicht trinken. Er schmeckt nach Pfannkuchen, und das verwirrt. | gibt den Leuchttrank |
 | W1\_HOGG\_MAX\_0810 | Max | Ein Trank, der leuchtet. Trinken würde ich ihn trotzdem nicht. Dann leuchte ich. | Inventar: Leuchttrank |
@@ -691,7 +692,7 @@ Rätsel 6, Teil 2: die sechs Flaschen. Alwins Zettel als Nahansicht, Pixels zwei
 | W1\_HOGG\_MAX\_0870 | Max | Leuchtet im Dunkeln, steht jedenfalls drauf. | Ansehen: Leuchttrank im Inventar |
 | W1\_HOGG\_MAX\_0875 | Max | Ich halt die Hand drüber, und es wird ein bisschen hell. Für ein Nachtlicht reicht's, für einen Dunklen Lord eher nicht. | Ansehen: Leuchttrank im Inventar, zweites Mal |
 | W1\_HOGG\_MAX\_0880 | Max | Die Prüfung hab ich schon bestanden. Noch ein Trank, und Alwin stellt mich am Ende noch als Lehrer ein. | Flasche auf Kessel; nach R6 |
-| W1\_HOGG\_MAX\_0890 | Max | Bei Betragen steht eine Eins mit Sternchen, und unten drunter: „herausragend böse“. Das hat er sich bestimmt eingerahmt. | Ansehen: Zeugnis im Inventar, öffnet die Nahansicht (erstes Ansehen nach der Szene) |
+| W1\_HOGG\_MAX\_0890 | Max | Bei Betragen steht eine Eins mit Sternchen, und unten drunter: „herausragend böse“. // Das hätte er sich einrahmen können, wenn da nicht „Mo-Knuddel“ stünde. | Ansehen: Zeugnis im Inventar, öffnet die Nahansicht (erstes Ansehen nach der Szene) |
 | W1\_HOGG\_MAX\_0930 | Max | Eine Flasche ohne Etikett und ohne Garantie. Ob das mutig ist oder dumm, entscheidet gleich der Kessel. | Max nimmt eine der sechs Flaschen aus dem Regal; vor R6b |
 | W1\_HOGG\_MAX\_0940 | Max | Eine Flasche pro Versuch. Wenn ich zwei auf einmal reinkippe, kommt bestimmt kein Trank raus, sondern Chaos. | Reserve, kommt nicht vor (seit Review Fund 13 tauscht Max die Flaschen, 0946) |
 | W1\_HOGG\_MAX\_0945 | Max | Zurück ins Regal. Ich hab's mir anders überlegt, das darf man bei Zaubertränken. | Max klickt mit der getragenen Flasche auf ihren leeren Platz im Regal |
@@ -880,7 +881,7 @@ Gag-Szene ohne Rätsel, erreichbar nach Rätsel 4. Zeldinas frühere Wohnung: Um
 | W1\_WASS\_MAX\_0120 | Max | Ein Schwan. Er guckt, als wäre ich an irgendetwas schuld. | Ansehen: Schwan |
 | W1\_WASS\_MAX\_0125 | Max | Er guckt immer noch. Ich hab drüber nachgedacht, und vielleicht bin ich wirklich an irgendwas schuld. Ich weiß bloß nicht, woran. | Ansehen: Schwan, zweites Mal |
 | W1\_WASS\_SWA\_0130 | Schwan | Fauch. | Pixel redet mit Schwan |
-| W1\_WASS\_PIX\_0140 | Pixel | Er sagt, die Prinzessin ist vor drei Wochen ausgezogen. Nach oben. Mit allen Kartons. // Und er sagt, ich soll aufhören, ihn anzusehen. Ich höre nicht auf, denn ich war zuerst hier. Also, fast. | Übersetzung; Hinweis auf das Luftschloss |
+| W1\_WASS\_PIX\_0140 | Pixel | Er sagt, die Prinzessin ist vor drei Wochen ausgezogen. Nach oben. Mit allen Kartons, die sie tragen konnte. // Und er sagt, ich soll aufhören, ihn anzusehen. Ich höre nicht auf, denn ich war zuerst hier. Also, fast. | Übersetzung; Hinweis auf das Luftschloss |
 | W1\_WASS\_MAX\_0150 | Max | Schilf. Es raschelt, aber da ist nichts drin. Ich hab nachgeguckt, Pixel nicht. | Ansehen: Schilf |
 | W1\_WASS\_PIX\_0155 | Pixel | Im Schilf raschelt es. Das war ich. // Ich wollte nur, dass du dich erschreckst, und ich sage mit einer gewissen Befriedigung: Es hat geklappt. | Ansehen: Schilf, zweites Mal |
 | W1\_WASS\_TOA\_0160 | Toadi | Die Katze! Sie ist mir gefolgt! Oder ich ihr! Es ist kompliziert! | Pixel auf Toadi, Wasserschloss |
@@ -970,7 +971,7 @@ Rätsel 7, die Niesrosen. Fehlversuche, dann Waldemars Musical-Nummer (ausgelös
 | W1\_WALD\_MAX\_0520 | Max | Socke auf, Pollen rein. | hält die Socke in die Wolke; Inventar: Socke voller Pollen |
 | W1\_WALD\_MAX\_0530 | Max | Die Socke sortiert schon: „Pollen, Kategorie: Niesen.“ Danke, Socke. |  |
 | W1\_WALD\_PIX\_0540 | Pixel | Hatschi. // Das war nicht ich. Das war die Natur. Durch mich. | niest |
-| W1\_WALD\_WAL\_0550 | Waldemar | War es … gut? Sei ehrlich. Paragraf 12: Kritik muss konstruktiv sein. | außer Atem, hoffnungsvoll |
+| W1\_WALD\_WAL\_0550 | Waldemar | War es … gut? Sei ehrlich. Paragraf dreizehn: Kritik muss konstruktiv sein. | außer Atem, hoffnungsvoll |
 | W1\_WALD\_MAX\_0560 | Max | Die Rosen sind aufgegangen, Rotkäppchen klatscht, und Toadi weint. Fünf Körbe, Waldemar. |  |
 | W1\_WALD\_MAX\_0570 | Max | Und du kriegst deinen Auftritt, ganz am Ende. Ich hab gute Beziehungen zum Abspann. | Versprechen; Schalter Abspann |
 | W1\_WALD\_WAL\_0580 | Waldemar | Im Abspann! Mit Scheinwerfer? … Ich nehme auch eine Fackel. | geht zurück zur Brücke, summt |
@@ -1198,7 +1199,7 @@ Das Arbeitslied (beide Wege). Zwei Goblins halten Schilder mit den Silben hoch; 
 | W1\_BERG\_GRI\_0650 | Grimmzahn | Der Herr vom Turm. Hat als Schüler mal das Bergwerk besucht, und seine Mutti hat ihn so gerufen. Vor allen. // Wir singen das seit zwanzig Jahren. Es ist unser bestes Lied. |  |
 | W1\_BERG\_PIX\_0660 | Pixel | Mo-Knuddel. Knuddel-Puddi. Das Puzzle setzt sich zusammen, // und es ist noch peinlicher, als ich zu hoffen gewagt hatte. | wenn das Zeugnis schon im Notizbuch steht |
 | W1\_BERG\_MAX\_0670 | Max | Das ist kein Passwort mehr. Das ist eine ganze Kindheit. |  |
-| W1\_BERG\_GRI\_0680 | Grimmzahn | Die Rune-Tür. Führt in den Keller des Turms. Wir haben sie nie benutzt. Zu dunkel. | Rune leuchtet auf, Tür öffnet sich |
+| W1\_BERG\_GRI\_0680 | Grimmzahn | Die Runentür. Führt in den Keller des Turms. Wir haben sie nie benutzt. Zu dunkel. | Rune leuchtet auf, Tür öffnet sich |
 | W1\_BERG\_MAX\_0690 | Max | Jetzt nicht mehr. | R10 gelöst |
 | W1\_BERG\_ZEL\_0700 | Zeldina | Ein Keller. Trocken? Dann nehme ich ihn. | wenn Zeldina im Team |
 | W1\_BERG\_MAX\_0710 | Max | Ein Tarifvertrag mit Ketchup-Unterschrift. Rechtlich ist das wackelig, aber geschmacklich okay. | Ansehen: Tarifvertrag, unterschrieben; Weg A |
@@ -1385,7 +1386,7 @@ Rätsel 13, das Bossduell, und die letzten Zeilen in Schwurbelstein. Die Rückke
 | ID | Sprecher | Text | Regie oder Auslöser |
 | --- | --- | --- | --- |
 | W1\_THRO\_MOD\_0010 | Moderwort | Wer wagt es … hatschi … meinen Thronsaal zu betreten? | Szene, Ankunft; Taschentuch |
-| W1\_THRO\_MAX\_0020 | Max | Ich. Wegen eines Eis. Das hab ich aber schon. |  |
+| W1\_THRO\_MAX\_0020 | Max | Ich. Wegen einem Ei. Das hab ich aber schon. |  |
 | W1\_THRO\_MOD\_0030 | Moderwort | Dann … warum bist du hier? | verwirrt |
 | W1\_THRO\_ZEL\_0040 | Zeldina | Wegen der Wohnung. |  |
 | W1\_THRO\_MOD\_0050 | Moderwort | DIE MAKLERIN! Sie war schon hier! Sie hat Fotos gemacht! Vom Schlafzimmer! | Zaubern-Animation, violetter Funke an die Decke |
@@ -1510,7 +1511,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W1\_INV\_MAX\_0120 | Max | Alwins Hinweiszettel. Seine Handschrift wandert schräg nach oben, als würde der Zettel gleich abheben. | Ansehen: Alwins Hinweiszettel |
 | W1\_INV\_MAX\_0125 | Max | Unten hat er einen Stern mit Hut gemalt. Ein Zauberer, der Sterne mit Hut malt, kann kein schlechter Mensch sein. | Ansehen: Alwins Hinweiszettel, zweites Mal |
 | W1\_INV\_MAX\_0130 | Max | Ein winziges Fläschchen. Es passt kaum ein Tropfen rein. Probiergröße. | Ansehen: Fläschchen, klein |
-| W1\_INV\_MAX\_0135 | Max | Auf dem Etikett steht „Trink mich“. Mach ich nicht, ich hab in Büchern gelesen, was danach passiert. | Ansehen: Fläschchen, klein, zweites Mal |
+| W1\_INV\_MAX\_0135 | Max | Kein Etikett drauf, aber in meinem Kopf steht trotzdem „Trink mich“. Mach ich nicht, ich hab in Büchern gelesen, was danach passiert. | Ansehen: Fläschchen, klein, zweites Mal |
 | W1\_INV\_MAX\_0140 | Max | Jetzt ist das Fläschchen groß. Das ging schneller als bei mir. Und ohne Stimmbruch. | Ansehen: Fläschchen, gross |
 | W1\_INV\_PIX\_0145 | Pixel | Eine Flasche, die wächst. Mir wäre eine Dose lieber gewesen, die wächst, // aber mich fragt ja keiner. Ich sage es nur als Anregung für den Hersteller. | Ansehen: Fläschchen, gross, zweites Mal |
 | W1\_INV\_MAX\_0150 | Max | Rotkäppchens Ketchup. Auf dem Etikett lacht eine Tomate. Sie weiß nicht, was mit ihren Freunden passiert ist. | Ansehen: Ketchup |
@@ -1594,7 +1595,7 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0611 | Pixel | Alwin will Ei, Milch und einen Leuchtpilz, also einen Pfannkuchen, der leuchtet. // Zutaten muss man sammeln. Sie kommen nicht von allein, das weiß ich vom Thunfisch. | R6 Teil 1, Stufe 1; nur W1\_REZEPT\_BEKANNT |
 | W1\_HINT\_PIX\_0614 | Pixel | Alwin will einen Pfannkuchen, der leuchtet. Was hineingehört, weiß nur er. // Frag ihn. Zauberer reden gern über Rezepte, fast so gern wie über sich. | R6 Teil 1, Stufe 1; ohne W1\_REZEPT\_BEKANNT |
 | W1\_HINT\_PIX\_0621 | Pixel | Das Ei hat Berta in der Taverne, und die gibt es nicht her. Frag mich, was sie sagt. Pilz im Zauberwald, Milch bei Tieren mit Glöckchen. | R6 Teil 1, Stufe 2 |
-| W1\_HINT\_PIX\_0631 | Pixel | Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. Dann Krug aus der Schmiede, Ziege melken, alles in den Kessel. | R6 Teil 1, Stufe 3 |
+| W1\_HINT\_PIX\_0631 | Pixel | Berta flieht vor schlechter Musik, also spiel ihr auf der Laute vor. // Dann Krug aus der Schmiede, Ziege melken, Leuchtpilz aus dem Zauberwald, alles in den Kessel. | R6 Teil 1, Stufe 3 |
 | W1\_HINT\_PIX\_0612 | Pixel | Sechs Flaschen, ein Zettel. Lies den Zettel. Zweimal. // Er reimt sich, aber er lügt nicht. Im Gegensatz zu gewissen Nasen, die ich nicht näher bezeichnen möchte. | R6 Teil 2, Stufe 1 |
 | W1\_HINT\_PIX\_0622 | Pixel | Nicht am Rand. Nicht die Großen, die sind Zwillinge. Und das Fischöl steht rechts neben dem Trank. Rechts von dir aus. | R6 Teil 2, Stufe 2 |
 | W1\_HINT\_PIX\_0632 | Pixel | Flasche drei. Die dritte von links. Ich hätte vier gesagt, und ich hätte gelogen. Nimm drei. | R6 Teil 2, Stufe 3 |

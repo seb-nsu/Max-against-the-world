@@ -2410,6 +2410,17 @@ func antworten_kalle_0400() -> Variant:
 	]
 
 
+## Pixels Radio-Kommentar zum Welttag der vergessenen Geburtstage (0250) nur, wenn Kalle ihn schon auf
+## die Leitung gelegt hat; die Oma ist auch beim ersten Simulationsbesuch erreichbar (Lektorat 07.12.).
+func antworten_orakel_oma_0150() -> Variant:
+	if Zustand.ist("W3_PIXEL_AUF_LEITUNG"):
+		return null
+	for o in Bauplan.dialog("OrakelOma").get("optionen", []):
+		if o.id == "0150":
+			return o.antworten.filter(func(a): return a.zeile != "W3_KUCH_PIX_0250")
+	return null
+
+
 #endregion
 
 

@@ -64,7 +64,7 @@ func falsche_flasche() -> void:
 		Spiel.z("ALW", "W1_HOGG_ALW_0750"),
 		_max_als_pilz.bind(false),
 	]
-	if vier:
+	if vier and Zustand.ist("W1_FLASCHE4_GESCHNUPPERT"):  # „Ich sagte Trank“ nur nach dem Schnuppern
 		schritte.append(Spiel.z("PIX", "W1_HOGG_PIX_0760"))
 	await Spiel.szene(schritte)
 	await flasche_zurueck()
@@ -101,23 +101,30 @@ func flasche_zurueck() -> void:
 
 
 func bestanden() -> void:
+	# „Pixel, du hast gelogen“ (0770/0780) nur, wenn Pixel an Flasche 4 geschnuppert hat; sonst 0772
+	var loesung: Array = (
+		[Spiel.z("MAX", "W1_HOGG_MAX_0770"), Spiel.z("PIX", "W1_HOGG_PIX_0780")]
+		if Zustand.ist("W1_FLASCHE4_GESCHNUPPERT")
+		else [Spiel.z("MAX", "W1_HOGG_MAX_0772")]
+	)
 	await (
 		Spiel
 		. szene(
-			[
-				Spiel.z("MAX", "W1_HOGG_MAX_0770"),
-				Spiel.z("PIX", "W1_HOGG_PIX_0780"),
-				Spiel.z("NAR", "W1_HOGG_NAR_0790"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0800"),
-				_r6b_setzen,
-				Spiel.z("MAX", "W1_HOGG_MAX_0810"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0820"),
-				_zeugnis_geben,  # R5-W1-22: erst nachdem Alwin sagt, dass er es holt
-				Spiel.nahansicht_zeigen.bind("zeugnis"),
-				Spiel.z("MAX", "W1_HOGG_MAX_0830"),
-				Spiel.z("PIX", "W1_HOGG_PIX_0840"),
-				Spiel.z("ALW", "W1_HOGG_ALW_0850"),
-			]
+			(
+				loesung
+				+ [
+					Spiel.z("NAR", "W1_HOGG_NAR_0790"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0800"),
+					_r6b_setzen,
+					Spiel.z("MAX", "W1_HOGG_MAX_0810"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0820"),
+					_zeugnis_geben,  # R5-W1-22: erst nachdem Alwin sagt, dass er es holt
+					Spiel.nahansicht_zeigen.bind("zeugnis"),
+					Spiel.z("MAX", "W1_HOGG_MAX_0830"),
+					Spiel.z("PIX", "W1_HOGG_PIX_0840"),
+					Spiel.z("ALW", "W1_HOGG_ALW_0850"),
+				]
+			)
 		)
 	)
 	await _r6b_setzen()
