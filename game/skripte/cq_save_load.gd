@@ -92,6 +92,8 @@ func save_game(slot := 1, description := "") -> bool:
 	DirAccess.make_dir_recursive_absolute(ordner)
 	var datei := {
 		version = VERSION,
+		# Spielversion (project.godot) nur zur Info, etwa für Fehlerberichte nach einem Patch
+		spielversion = ProjectSettings.get_setting("application/config/version", ""),
 		aufloesung_hoehe = _hoehe(),
 		platz = platz_name(slot),
 		beschreibung = description,

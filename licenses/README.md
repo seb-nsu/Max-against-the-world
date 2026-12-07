@@ -14,6 +14,7 @@ schreibt). Neue Fremdteile dort in `IM_SPIEL` eintragen, danach `python3 tools/a
 | Nunito ExtraBold (Latin-Teilmenge, über Fontsource) | `game/schriften/nunito-extrabold.ttf` | SIL Open Font License 1.1 | `nunito-OFL.txt` |
 | Pixelify Sans | `game/schriften/pixelify-sans.ttf` | SIL Open Font License 1.1 | `pixelify-sans-OFL.txt` |
 | CQ Symbole: acht Zeichen (✓ ✗ ♪ ● ▲ ■ ◆ ↔) aus DejaVu Sans Bold, umbenannt, gebaut von `tools/symbolschrift.py` | `game/schriften/symbole.ttf` | Bitstream-Vera-Lizenz, Änderungen von DejaVu gemeinfrei | `dejavu-LICENSE.txt` |
+| KI-Werkzeuge (Gemini, Meshy, Fish Audio, ACE-Step 1.5, Claude) | Grafik, Bewegungen, Stimmen, Musik, Geräusche | Fish Audio: kommerziell erlaubt im bezahlten Abo ([Nutzungsbedingungen](https://fish.audio/terms), Stand 7. Dezember 2026); ACE-Step 1.5: MIT, kommerzielle Nutzung der Musik laut [Modellkarte](https://huggingface.co/ACE-Step/Ace-Step1.5) erlaubt (eine LICENSE-Datei im Gewichte-Repo fehlt noch, [Diskussion 27](https://huggingface.co/ACE-Step/Ace-Step1.5/discussions/27)) | `ki-werkzeuge.txt` (Hinweis, kein Lizenztext) |
 
 Entwicklungswerkzeuge im Repo, die nicht ins Spiel kommen (in `game/export_presets.cfg` ausgeschlossen, also nicht in den Abspann):
 

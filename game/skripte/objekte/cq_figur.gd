@@ -20,6 +20,14 @@ const REDEN_MINDESTENS := 0.6
 
 ## Zählt die Sätze, damit ein alter Zeitgeber keinen neuen Satz beendet.
 var _satz_nr := 0
+## Lippensynchronisierung Stufe 1: Sprechblase, deren Aufnahme den Mund steuert (Klang.mundstufe),
+## und ob die talk-Schleife gerade dafür angehalten ist.
+var _mund_schluessel := ""
+var _mund_haelt := false
+## Sheet, das grafik_laden() zuletzt geladen hat (Figur oder Variante wie max_ente)
+var _grafik_id := ""
+## Atemlage der Mundbilder (Figuren mit drei Stufen haben zwei Lagen, Wechsel alle ATEM_SEKUNDEN)
+const ATEM_SEKUNDEN := 0.5
 
 
 func _ready() -> void:
@@ -45,6 +53,8 @@ func say(dialog: String, params: Variant = null) -> void:
 		and blick_fest.is_empty()
 	):
 		schauen_zu(C.player.global_position.x)
+	_mund_schluessel = dialog
+	_mund_folgen()
 	if not Engine.is_editor_hint() and is_inside_tree() and not PopochiuUtils.e.cutscene_skipped:
 		_mund_schliessen(_satz_nr, redezeit(PopochiuUtils.e.translate(dialog, params)), dialog)
 	# Eine Warte-Geste (Kulisse) bricht ab, sobald die Figur spricht
@@ -95,6 +105,8 @@ func mund_ohne_text() -> void:
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
 	redet_ohne_text = true
+	_mund_schluessel = Klang.stimme_schluessel
+	_mund_folgen()
 	_play_talk()
 
 
@@ -102,6 +114,58 @@ func mund_ohne_text_ende() -> void:
 	redet_ohne_text = false
 	if is_instance_valid(self) and not is_talking and not is_moving and not geste_laeuft:
 		_play_idle()
+
+
+## Lippensynchronisierung Stufe 1 (Review 21.11., Kapitel 3.4): Solange die eigene Aufnahme läuft und
+## talk spielt, folgt der Mund der Lautstärke-Kurve. Figuren mit drei gemalten Mundstufen zeigen das
+## passende Bild; alle anderen halten in Pausen (Stufe 0) auf dem talk-Bild mit geschlossenem Mund
+## und reden sonst mit ihrer Schleife weiter. Ohne Kurve bleibt alles wie bisher.
+## Läuft über SceneTree.process_frame, weil Popochiu _process der Figuren meist abschaltet; die
+## Verbindung besteht nur, solange die Figur redet.
+func _mund_folgen() -> void:
+	if Engine.is_editor_hint() or not is_inside_tree():
+		return
+	if not get_tree().process_frame.is_connected(_mund_takt):
+		get_tree().process_frame.connect(_mund_takt)
+
+
+func _mund_takt() -> void:
+	if not is_inside_tree():
+		return
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	var sprite := get_node_or_null("Sprite2D") as Sprite2D
+	if ap == null or sprite == null:
+		return
+	var redet := (is_talking or redet_ohne_text) and not geste_laeuft
+	var stufe := Klang.mundstufe(_mund_schluessel) if redet else -1
+	if stufe >= 0 and not ap.assigned_animation.begins_with("talk"):
+		stufe = -1  # Redegeste oder andere Bewegung: nicht eingreifen
+	var bilder := Klang.mund_figur(_grafik_id) if stufe >= 0 else {}
+	if bilder.is_empty():
+		if not redet and get_tree().process_frame.is_connected(_mund_takt):
+			get_tree().process_frame.disconnect(_mund_takt)
+		if _mund_haelt:
+			_mund_haelt = false
+			if not ap.assigned_animation.is_empty() and not ap.is_playing():
+				ap.play()
+		return
+	if bilder.has("stufen"):
+		var lagen: Array = bilder.stufen
+		var lage := int(Time.get_ticks_msec() / (ATEM_SEKUNDEN * 1000.0)) % lagen.size()
+		_mund_halten(ap)
+		sprite.frame = int(lagen[lage][stufe])
+	elif stufe == 0:
+		_mund_halten(ap)
+		sprite.frame = int(bilder.zu)
+	elif _mund_haelt:
+		_mund_haelt = false
+		ap.play()
+
+
+func _mund_halten(ap: AnimationPlayer) -> void:
+	if ap.is_playing():
+		ap.pause()
+	_mund_haelt = true
 
 
 ## Einzelne Posen außerhalb des Sprite-Sheets (liegen, sitzen, knien aus Gemini-Posenbögen):
@@ -452,6 +516,7 @@ func grafik_laden(variante := "") -> bool:
 		push_error("Figur %s: %s nicht lesbar" % [id, daten_pfad])
 		return false
 	var sprite: Sprite2D = get_node("Sprite2D")
+	_grafik_id = id
 	var anims: Dictionary = daten.animationen
 	var gesamt := 0
 	for a: Dictionary in anims.values():
