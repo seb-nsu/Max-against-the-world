@@ -192,17 +192,17 @@ func _durchlauf() -> void:
 
 ## Lippensync Stufe 1: Kurve zur laufenden Aufnahme, Mundbilder je Figur, Max hält in Pausen den
 ## Mund zu (daten/mund, tools/mund_kurve.py).
-func _lippensync(K) -> void:
+func _lippensync(klang) -> void:
 	var max_fig: Node = root.get_node("C").get_character("Max")
-	_pruefe(K.mund_figur("max").has("zu"), "Max: talk-Bild mit geschlossenem Mund bekannt")
+	_pruefe(klang.mund_figur("max").has("zu"), "Max: talk-Bild mit geschlossenem Mund bekannt")
 	_pruefe(
-		(K.mund_figur("cicero").get("stufen", []) as Array).size() == 2,
+		(klang.mund_figur("cicero").get("stufen", []) as Array).size() == 2,
 		"Cicero: drei gemalte Mundstufen in zwei Atemlagen"
 	)
 	var schluessel := "P0_DACH_MAX_0020"
-	_pruefe(K.mundstufe(schluessel) == -1, "Ohne laufende Aufnahme keine Mundstufe")
-	K.zeile("MAX", schluessel, "")
-	if not K._stimme.playing:
+	_pruefe(klang.mundstufe(schluessel) == -1, "Ohne laufende Aufnahme keine Mundstufe")
+	klang.zeile("MAX", schluessel, "")
+	if not klang._stimme.playing:
 		print("  (Audio spielt headless nicht, Lippensync-Ablauf übersprungen)")
 		return
 	max_fig.mund_ohne_text()
@@ -210,15 +210,17 @@ func _lippensync(K) -> void:
 	var zu_ok := true
 	var sprite: Sprite2D = max_fig.get_node("Sprite2D")
 	var ende := Time.get_ticks_msec() + 4000
-	while K._stimme.playing and Time.get_ticks_msec() < ende:
+	while klang._stimme.playing and Time.get_ticks_msec() < ende:
 		await process_frame
-		var st: int = K.mundstufe(schluessel)
+		var st: int = klang.mundstufe(schluessel)
 		gesehen[st] = true
 		if st == 0 and max_fig.get_node("AnimationPlayer").assigned_animation.begins_with("talk"):
-			zu_ok = zu_ok and sprite.frame == int(K.mund_figur("max").zu)
+			zu_ok = zu_ok and sprite.frame == int(klang.mund_figur("max").zu)
 
 	max_fig.mund_ohne_text_ende()
-	_pruefe(gesehen.has(0) and gesehen.has(2), "Kurve wechselt zwischen zu und offen %s" % [gesehen])
+	_pruefe(
+		gesehen.has(0) and gesehen.has(2), "Kurve wechselt zwischen zu und offen %s" % [gesehen]
+	)
 	_pruefe(zu_ok, "In Pausen steht Max auf dem Bild mit geschlossenem Mund")
 
 
