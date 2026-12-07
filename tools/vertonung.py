@@ -449,7 +449,10 @@ def stimm_figur(fig: Figur, daten: dict, haupt: dict) -> Figur:
 def anweisung(z: dict, fig: Figur, betonung: dict) -> str:
     teile = list(fig.ton)
     eigen = eintrag_fuer(z, betonung)
-    if eigen and eigen.betonung:
+    if eigen and eigen.betonung.startswith("!"):
+        # „!“ vorn: ohne Grundton der Figur (ernste Schlüsselzeilen, Sebastian 7.12.2026)
+        teile = [eigen.betonung[1:].strip()]
+    elif eigen and eigen.betonung:
         teile.append(eigen.betonung)
     elif not eigen:
         regie = z.get("Regie", "").lower()
