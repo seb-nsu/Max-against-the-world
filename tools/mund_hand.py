@@ -204,6 +204,7 @@ def _archimedes():
     b = _ruhe0("archimedes")
     zu = {(x, y): haut for y in (48, 49, 50) for x in range(85, 96) if b[y, x, 3]}
     zu.update(_zeile(48, 85, 94, DUNKEL)); zu.update(_zeile(49, 86, 93, lippe))
+    zu.update(_zeile(51, 87, 90, haut)); zu.update(_zeile(52, 89, 90, haut))   # Rest des Schreimunds unten
     halb = dict(zu); halb.update(_zeile(49, 87, 92, INNEN)); halb.update(_zeile(50, 87, 92, lippe))
     offen = dict(zu); offen.update(_zeile(49, 86, 93, INNEN)); offen.update(_zeile(50, 87, 92, ROT))
     offen[(86, 50)] = INNEN; offen[(93, 50)] = INNEN
@@ -380,6 +381,7 @@ def _archimedes_handtuch():
     zu = {(x, y): haut for y in (42, 43) for x in range(140, 148)}
     zu.update(_zeile(42, 141, 147, DUNKEL)); zu.update(_zeile(43, 141, 146, lippe))
     zu.update(_zeile(44, 140, 144, haut))      # Unterkante des offenen Munds wird Kinn
+    zu.update(_zeile(45, 142, 144, haut)); zu.update(_zeile(46, 143, 144, haut))
     halb = dict(zu); halb.update(_zeile(43, 142, 146, INNEN))
     offen = dict(zu); offen.update(_zeile(43, 141, 147, INNEN)); offen.update(_zeile(44, 142, 144, ROT))
     return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": offen}
