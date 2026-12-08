@@ -198,14 +198,16 @@ def _alwin():
 
 
 def _archimedes():
-    # Ruhebild: offener Mund (dunkel, Zeilen 48 bis 50, x 84 bis 95) unter dem Schnurrbart = offen; zu und halb
-    # mit Unterlippe in Hautfarbe statt Bart (Sebastian 8.12.), Kinnkante Zeile 51 bleibt
+    # Ruhebild: weit offener Mund (dunkel, Zeilen 48 bis 50, x 84 bis 95) unter dem Schnurrbart. Der wird
+    # geschlossen (Unterlippe in Hautfarbe, Sebastian 8.12.); halb und offen sind kleiner neu gemalt
     haut = (228, 166, 114, 255); lippe = (194, 133, 105, 255)
     b = _ruhe0("archimedes")
     zu = {(x, y): haut for y in (48, 49, 50) for x in range(85, 96) if b[y, x, 3]}
     zu.update(_zeile(48, 85, 94, DUNKEL)); zu.update(_zeile(49, 86, 93, lippe))
-    halb = dict(zu); halb.update(_zeile(49, 87, 92, INNEN))
-    return {"feld": _feld(89, 49), "zu": zu, "halb": halb, "offen": {}}
+    halb = dict(zu); halb.update(_zeile(49, 87, 92, INNEN)); halb.update(_zeile(50, 87, 92, lippe))
+    offen = dict(zu); offen.update(_zeile(49, 86, 93, INNEN)); offen.update(_zeile(50, 87, 92, ROT))
+    offen[(86, 50)] = INNEN; offen[(93, 50)] = INNEN
+    return {"feld": _feld(89, 49), "zu": zu, "halb": halb, "offen": offen}
 
 
 def _leonidas():
@@ -358,9 +360,9 @@ def _super_siegfried():
 def _wonder_wilma():
     # Lippen an der Profilkante (x 118 bis 120, Zeilen 75 bis 77), Mundstrich Zeile 76; links das Lächeln
     lippe = (189, 112, 100, 255); f = {"d": DUNKEL, "i": INNEN, "r": ROT, "l": lippe}
-    halb = _karte(118, 76, ["dii"], f)
-    offen = _karte(117, 76, ["diii", ".dri", "..l"], f)
-    return {"feld": _feld(119, 76), "zu": {}, "halb": halb, "offen": offen}
+    halb = _karte(117, 76, ["diii", "..ll"], f)
+    offen = _karte(116, 76, ["ddiii", ".diri", "..rri", "...ll"], f)
+    return {"feld": _feld(119, 77), "zu": {}, "halb": halb, "offen": offen}
 
 
 def _toadi():
@@ -373,13 +375,14 @@ def _toadi():
 
 
 def _archimedes_handtuch():
-    # Ruhebild schimpft: offener Mund (dunkel, Zeilen 42 und 43, x 140 bis 147) unter dem Schnurrbart,
-    # darunter Kinn und Bart. zu und halb: Unterlippe in Hautfarbe statt Bart, Kante x 148 bleibt
+    # wie Archimedes: gemalter offener Mund (Zeilen 42 und 43, x 140 bis 147) wird geschlossen, Kante x 148
     haut = (228, 166, 114, 255); lippe = (194, 133, 105, 255)
     zu = {(x, y): haut for y in (42, 43) for x in range(140, 148)}
     zu.update(_zeile(42, 141, 147, DUNKEL)); zu.update(_zeile(43, 141, 146, lippe))
+    zu.update(_zeile(44, 140, 144, haut))      # Unterkante des offenen Munds wird Kinn
     halb = dict(zu); halb.update(_zeile(43, 142, 146, INNEN))
-    return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": {}}
+    offen = dict(zu); offen.update(_zeile(43, 141, 147, INNEN)); offen.update(_zeile(44, 142, 144, ROT))
+    return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": offen}
 
 
 MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
