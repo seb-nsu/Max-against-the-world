@@ -146,32 +146,32 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| ui_klick | soft wooden UI click | Menüs und Knöpfe |
-| inventar | inventory bag rustle | ein Gegenstand kommt aus der Inventarleiste in die Hand; die Reisetasche geht auf |
-| ins_inventar | short soft pop with a tiny sparkle, item goes into a bag, under one second | ein Gegenstand kommt neu ins Inventar (ersetzt den Jingle „aufgehoben“, Sebastian 06.12.) |
-| seite | paper page turn | Notizbuch blättern |
-| kombinieren | item combine pop with a sparkle | ein Gegenstand wird auf einen anderen gezogen |
-| fehler | error buzz, soft and funny | Aktion geht nicht: Wechsel zu Pixel gerade unmöglich, Schritt im Takt beim Rhythmus-Minispiel |
-| wechsel | character switch: short whoosh with a tiny cat bell | Wechsel zwischen Max und Pixel |
-| hinweis | hint ready: soft paw tap and a light bulb ping | Hilfe-Pfote hat einen Hinweis |
-| speichern | save game: quick pencil scribble and a page flip | Spielstand gespeichert |
-| nahansicht | close-up open: paper unfolding close to the ear | Nahansicht geht auf |
-| notiz | notebook entry: pencil scratching two words | neuer Eintrag im Notizbuch |
-| zappomat_sog | rising electric hum and a whoosh as someone is sucked into a TV screen, 3 seconds | Zapp-O-Mat, Übergang in jede Welt |
-| werbeblock_start | commercial break start: cheerful TV sting cut off by static | Zwischenspiele, Beginn des Werbeblocks |
-| umschalten | remote channel change: heavy plastic click and a short static burst | Welt 4, Fernbedienung, jeder Kanalwechsel |
-| zeitfaehre | time ferry departure: hourglass flip and a deep wooden bell | Welt 2, Abfahrt der Zeitfähre an den drei Fährstegen (Nil-Delta, Olympia, Syrakus) |
-| code_sicht | code view toggle: digital shimmer rising then falling | Welt 3, Code-Sicht an (die Wort-Etiketten im Raum erscheinen zur zweistufigen Wahl) und wieder aus, wenn Max ohne Tausch schließt (Esc oder Rechtsklick); nach einem Tausch klingt stattdessen `glitch` |
-| portalgeraet | portal device battery: three rising electronic beeps | Welt 3, Portalgerät: jede Benutzung und der erste Schuss in Testkammer 1 |
+| ui_klick | Single soft wooden click of a small toggle, dry and close, very short, 0.2 seconds | Menüs und Knöpfe |
+| inventar | Small object pulled out of a canvas shoulder bag, short fabric rustle and a soft grab, 0.6 seconds | ein Gegenstand kommt aus der Inventarleiste in die Hand; die Reisetasche geht auf |
+| ins_inventar | Small object dropped into a canvas bag, quick swish and soft muffled thud, 0.5 seconds | ein Gegenstand kommt neu ins Inventar (ersetzt den Jingle „aufgehoben“, Sebastian 06.12.) |
+| seite | Single page of a thick paper notebook turned by hand, crisp but soft, 0.7 seconds | Notizbuch blättern |
+| kombinieren | Two small objects snapped together, soft plastic click followed by a tiny bright sparkle, cartoon style, 0.8 seconds | ein Gegenstand wird auf einen anderen gezogen |
+| fehler | Short comical wrong-answer sound, soft low double buzz like a toy, friendly not harsh, 0.5 seconds | Aktion geht nicht: Wechsel zu Pixel gerade unmöglich, Schritt im Takt beim Rhythmus-Minispiel |
+| wechsel | Quick soft whoosh ending in a single tiny cat collar bell jingle, 0.7 seconds | Wechsel zwischen Max und Pixel |
+| hinweis | Soft cat paw tapping on wood twice, then a gentle light bulb ping, 1 second | Hilfe-Pfote hat einen Hinweis |
+| speichern | Quick pencil scribble on paper followed by a notebook page flip, 1.2 seconds | Spielstand gespeichert |
+| nahansicht | Sheet of paper unfolded close to the microphone, soft crinkle, 0.8 seconds | Nahansicht geht auf |
+| notiz | Pencil quickly writing two short words on paper, scratchy, close, 1.2 seconds | neuer Eintrag im Notizbuch |
+| zappomat_sog | Old television powering up with a rising electric hum, then a big cartoon suction whoosh as someone is pulled into the screen, ending in a soft pop, 3 seconds | Zapp-O-Mat, Übergang in jede Welt |
+| werbeblock_start | Cheerful 1990s TV commercial sting starts and is cut off abruptly by a burst of TV static, 2 seconds | Zwischenspiele, Beginn des Werbeblocks |
+| umschalten | Chunky 1990s TV remote button press, heavy plastic click followed by a short burst of TV static, 0.8 seconds | Welt 4, Fernbedienung, jeder Kanalwechsel |
+| zeitfaehre | Large wooden hourglass turned over with a hollow wooden thunk, then one deep resonant wooden ship bell, 3 seconds | Welt 2, Abfahrt der Zeitfähre an den drei Fährstegen (Nil-Delta, Olympia, Syrakus) |
+| code_sicht | Sci-fi interface activating, digital shimmer sweep rising then falling, soft glitchy sparkle, 1.2 seconds | Welt 3, Code-Sicht an (die Wort-Etiketten im Raum erscheinen zur zweistufigen Wahl) und wieder aus, wenn Max ohne Tausch schließt (Esc oder Rechtsklick); nach einem Tausch klingt stattdessen `glitch` |
+| portalgeraet | Handheld sci-fi gadget charging, three quick rising electronic beeps, 1.2 seconds | Welt 3, Portalgerät: jede Benutzung und der erste Schuss in Testkammer 1 |
 
 **Max und Pixel, Gegenwart**
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| schritt_teppich | sneakers walking on carpet | Max läuft, Wohnzimmer |
-| schritt_stein | sneakers on stone floor | Max läuft, Räume mit Steinboden (Welt 1: Turmkeller, Abstellkammern, Thronsaal; Welt 2: alle außer Nil-Delta, Sphinx, Grabhügel und Stadion) |
-| schritt_erde | sneakers on a packed dirt track with a little gravel | Max läuft im Stadion (Welt 2) |
-| pfoten_holz | cat paws on wood | Pixel läuft, Dachboden und Treppenhaus |
+| schritt_teppich | Light footsteps of a child wearing sneakers walking slowly across a thick soft wool carpet in a quiet living room, muffled soft thuds, no echo, close perspective; one step cut out, at most 0.3 seconds | Max läuft, Wohnzimmer |
+| schritt_stein | Light footsteps of a child wearing rubber-soled sneakers walking on large stone floor tiles in an old castle hall, soft scuffing taps with a short stone room echo; one step cut out, at most 0.3 seconds | Max läuft, Räume mit Steinboden (Welt 1: Turmkeller, Abstellkammern, Thronsaal; Welt 2: alle außer Nil-Delta, Sphinx, Grabhügel und Stadion) |
+| schritt_erde | Light footsteps of a child wearing sneakers walking on a packed dirt running track with a little loose gravel, dry crunchy scuffs, outdoors in a large open stadium, no echo; one step cut out, at most 0.3 seconds | Max läuft im Stadion (Welt 2) |
+| pfoten_holz | A small house cat walking softly across old wooden attic floorboards, very light paw pads tapping and a faint creak of the boards, close, quiet; one step cut out, at most 0.18 seconds | Pixel läuft, Dachboden und Treppenhaus |
 | pixel_miau | cat meow annoyed | Pixel kann oder will etwas nicht (nehmen, Tür, Figur); Minkas „Miau“ (Welt 1) |
 | pixel_schnurren | cat purr close | Prolog, Pixel schläft („Er schnurrt im Schlaf“); Minkas „Mrrr“ (Welt 1) |
 | pixel_fauchen | cat hiss short | Minkas „Chhh!“ und der Schwan (Welt 1), das „Fsssch“ des Hofkaters (Welt 2) |
@@ -187,64 +187,64 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| zauberfunken | magic wand sparkle | Zauberstab-Laden (Max schwingt den Löffel), Klassenzimmer (der Kessel leuchtet auf), Finale (Zeldina am Riegel) |
-| korken | potion bottle uncorked | Klassenzimmer, die Flaschen im Regal: Max nimmt eine, Pixel riecht an einer |
-| ziege | goat bleat comical | Laut der Schmiede-Ziege und der XXL-Ziege statt einer Stimme; für die XXL-Ziege spielt dieselbe Datei tiefer und länger |
-| huhn | chicken cluck | Laut des Huhns in der Taverne statt einer Stimme |
-| amboss | anvil hammer strike | Schmiede (Max haut auf den Amboss; vom Dorfplatz aus hört man das Hämmern); Welt 4, der Amboss schlägt neben Dr. Werbepause ein |
-| taverne_stimmen | tavern crowd murmur loop | Taverne, Raum-Atmosphäre (Schleife) |
-| frosch | frog croak | Wasserschloss, Tupfer zur Atmosphäre: alle 14 bis 32 Sekunden ein Quaken aus dem Burggraben |
-| w1_atmo | quiet village ambience, distant birds, a light breeze and a far-off cart, very soft, loop | Grundatmosphäre Welt 1, alle Außenräume (Schleife) |
+| zauberfunken | Magic wand sparkle, bright twinkling shimmer with tiny chimes, cartoon fantasy, 1.2 seconds | Zauberstab-Laden (Max schwingt den Löffel), Klassenzimmer (der Kessel leuchtet auf), Finale (Zeldina am Riegel) |
+| korken | Cork pulled out of a small glass potion bottle, hollow pop and a faint bubbling fizz, 1 second | Klassenzimmer, die Flaschen im Regal: Max nimmt eine, Pixel riecht an einer |
+| ziege | Comical goat bleat, loud and silly, 1.5 seconds | Laut der Schmiede-Ziege und der XXL-Ziege statt einer Stimme; für die XXL-Ziege spielt dieselbe Datei tiefer und länger |
+| huhn | Chicken clucking, short indignant cluck phrase, 1.5 seconds | Laut des Huhns in der Taverne statt einer Stimme |
+| amboss | Blacksmith hammer striking an anvil once, bright metallic clang with ringing tail, 1.5 seconds | Schmiede (Max haut auf den Amboss; vom Dorfplatz aus hört man das Hämmern); Welt 4, der Amboss schlägt neben Dr. Werbepause ein |
+| taverne_stimmen | Busy medieval tavern interior, crowd murmur and indistinct chatter, mugs clinking, occasional laughter, no music, seamless loop | Taverne, Raum-Atmosphäre (Schleife) |
+| frosch | Single deep frog croak from a castle moat, 1 second | Wasserschloss, Tupfer zur Atmosphäre: alle 14 bis 32 Sekunden ein Quaken aus dem Burggraben |
+| w1_atmo | Quiet fantasy village outdoors, distant birdsong, light breeze, far-off cart wheels, very soft, seamless loop | Grundatmosphäre Welt 1, alle Außenräume (Schleife) |
 
 **Welt 2**
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| sand_schritte | sand footsteps | Max und Pixel laufen, Ägypten, Außenräume (Nil-Delta, Sphinx) |
-| krokodil_platschen | crocodile splash | Nil-Delta, Sobek hebt den Kopf aus dem Wasser |
-| sanduhr | hourglass sand trickling | Zeitfähre, während der Überfahrt; die Sanduhren an den drei Stegen benutzen |
-| stein_schleifen | stone grinding | Grabhügel, der Steinmetz macht den Grabstein |
-| diskus | bronze discus whoosh | Stadion, Diskuswurf im Finale des Fünfkampfs (auch Teller und Schallplatte) |
-| hebel | wooden catapult lever creaking and a springy thwack | Werkstatt, Katapult-Training: jeder Wurf am Hebel (AP-11) |
-| stadion_jubel | crowd cheering in a stadium | Stadion, Raum-Atmosphäre (Schleife); als einzelner Jubel bei Treffern im Rede-Ringen, beim Treffer am Hebel und an der Ziellinie |
-| badewanne | bathtub splash | Archimedes' Werkstatt: Badewanne benutzen, Krone und Barren tauchen ein |
-| w2_atmo | quiet warm ambience, soft wind over water, distant gulls and cicadas, very soft, loop | Grundatmosphäre Welt 2, alle Außenräume (Schleife) |
+| sand_schritte | Light footsteps walking slowly through dry loose desert sand, soft grainy crunch and shifting sand under each step, outdoors, no wind; one step cut out, at most 0.3 seconds | Max und Pixel laufen, Ägypten, Außenräume (Nil-Delta, Sphinx) |
+| krokodil_platschen | Large crocodile head rising out of a river, heavy water splash and dripping, 2 seconds | Nil-Delta, Sobek hebt den Kopf aus dem Wasser |
+| sanduhr | Fine sand trickling steadily through a large hourglass, soft continuous hiss, 3 seconds | Zeitfähre, während der Überfahrt; die Sanduhren an den drei Stegen benutzen |
+| stein_schleifen | Stonemason chiseling and grinding a stone slab, scraping and tapping, 3 seconds | Grabhügel, der Steinmetz macht den Grabstein |
+| diskus | Heavy bronze discus flying past, fast spinning whoosh, 1.2 seconds | Stadion, Diskuswurf im Finale des Fünfkampfs (auch Teller und Schallplatte) |
+| hebel | Wooden catapult lever pulled back with a creak, then released with a springy wooden thwack, 1.5 seconds | Werkstatt, Katapult-Training: jeder Wurf am Hebel (AP-11) |
+| stadion_jubel | Ancient stadium crowd cheering and applauding, large open-air crowd, seamless loop | Stadion, Raum-Atmosphäre (Schleife); als einzelner Jubel bei Treffern im Rede-Ringen, beim Treffer am Hebel und an der Ziellinie |
+| badewanne | Metal crown dropped into a full bathtub, splash and water sloshing over the edge, 1.5 seconds | Archimedes' Werkstatt: Badewanne benutzen, Krone und Barren tauchen ein |
+| w2_atmo | Quiet Mediterranean harbor outdoors, soft wind, gentle waves, distant gulls and cicadas, very soft, seamless loop | Grundatmosphäre Welt 2, alle Außenräume (Schleife) |
 
 **Welt 3**
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| regen_strasse | heavy rain on neon street loop | Unterstadt, Straße und Apothekengasse, Raum-Atmosphäre (Schleife) |
-| telefonzelle | phone booth ringing old-fashioned | Unterstadt (Realität), Telefonzelle: benutzen, und wenn sie klingelt |
-| radiowecker | 1980s clock radio alarm beeping, then a tinny cheerful pop tune from a small speaker | Stadtstraße (Simulation), Radiowecker benutzen |
-| eieruhr | mechanical wind-up kitchen timer ticking, then ringing | Küche der Orakel-Oma, Eieruhr benutzen |
-| schleusentor | hydraulic blast door opening | Laboreingang, die Panzertür rollt auf |
-| terminal | computer terminal beeps | Terminals benutzen (Automat in der Apothekengasse, Widerstandsbasis, Kartenleser und Datenanschluss am Laboreingang, Büroturm) |
-| laser | laser barrier hum | Testkammer 2: Raum-Atmosphäre (Schleife) und Laser benutzen |
-| gummihuhn | rubber chicken squeak | Gummihuhn: jede Benutzung und die beiden Tausche mit dem Huhn (Testkammern 2 und 3) |
-| glitch | digital glitch | Welt 3, jeder Tausch in der Code-Sicht |
-| piepsi | small robot beeping and whistling in fast rude tones (Piepsi, 6–8 Varianten) | Laut von Piepsi statt einer Stimme |
-| hologramm | hologram flicker hum with crackle | Welt 3, jedes Mal, wenn Opa spricht (Hologramm, Portal), zusätzlich zur Stimme |
-| w3_atmo | quiet low electrical hum with distant ventilation and a faint drip, very soft, loop | Grundatmosphäre Welt 3, Innenräume der Realität und Labor (Schleife) |
+| regen_strasse | Heavy rain on a neon-lit city street at night, rain on pavement and puddles, distant traffic hiss, seamless loop | Unterstadt, Straße und Apothekengasse, Raum-Atmosphäre (Schleife) |
+| telefonzelle | Old public phone booth telephone ringing with a mechanical bell, two rings, 3 seconds | Unterstadt (Realität), Telefonzelle: benutzen, und wenn sie klingelt |
+| radiowecker | 1980s clock radio alarm beeping, then a tinny cheerful pop tune from a small speaker, 4 seconds | Stadtstraße (Simulation), Radiowecker benutzen |
+| eieruhr | Mechanical wind-up kitchen egg timer ticking fast, then ringing its little bell, 4 seconds | Küche der Orakel-Oma, Eieruhr benutzen |
+| schleusentor | Heavy hydraulic blast door opening, pneumatic hiss, metal clank and low rumble, 3 seconds | Laboreingang, die Panzertür rollt auf |
+| terminal | Retro computer terminal, short series of keyboard taps and data beeps, 1.2 seconds | Terminals benutzen (Automat in der Apothekengasse, Widerstandsbasis, Kartenleser und Datenanschluss am Laboreingang, Büroturm) |
+| laser | Laser security barrier humming, steady electric buzz with slight pulsing, seamless loop | Testkammer 2: Raum-Atmosphäre (Schleife) und Laser benutzen |
+| gummihuhn | Rubber chicken toy squeezed, loud squeaky honk, 1 second | Gummihuhn: jede Benutzung und die beiden Tausche mit dem Huhn (Testkammern 2 und 3) |
+| glitch | Short digital glitch, stuttering bitcrushed data burst, 0.8 seconds | Welt 3, jeder Tausch in der Code-Sicht |
+| piepsi | Tiny cute robot speaking in fast rude beeps, chirps and whistles, 1.5 seconds | Laut von Piepsi statt einer Stimme |
+| hologramm | Hologram flickering on, electric hum with soft crackle, 1.5 seconds | Welt 3, jedes Mal, wenn Opa spricht (Hologramm, Portal), zusätzlich zur Stimme |
+| w3_atmo | Quiet underground room, low electrical hum, distant ventilation and a faint water drip, very soft, seamless loop | Grundatmosphäre Welt 3, Innenräume der Realität und Labor (Schleife) |
 
 **Welt 4**
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| rauschen | TV static loop | Rauschen zwischen den Sendern, Raum-Atmosphäre (Schleife) |
-| rueckspulen | tape rewind squeal | Fernbedienung, Taste Zurückspulen: jede Benutzung |
-| pause | pause click with a tape stop | Fernbedienung, Taste Pause: jede Benutzung |
-| gluecksrad_ticken | game show wheel ticking slowing down | Glücksrad-Studio, das Rad benutzen |
-| lachkonserve | studio audience laughter | Sitcom-Küche: „Jemand lacht“ bei der Ankunft, Lachkonserven-Maschine benutzen; ist der Jingle `lachkonserve` aus `audio/jingles/` |
-| zombie | zombie groan | Musikvideo-Friedhof: Laut der Zombies statt einer Stimme, Zusammenstoß am Ende des Rhythmus-Minispiels |
-| loewe | lion roar, short and theatrical, slightly comic | Tiertort Savanne, Laut des Löwen statt einer Stimme |
-| takt | dry rimshot click, one hit, very short | Rhythmus-Minispiel, jeder Schlag; entfällt, sobald `w4_mitternacht` den Takt selbst trägt |
-| tanz_schritt | sneaker squeak on a disco floor, one short step | Rhythmus-Minispiel, Max tritt gegen den Takt auf |
-| comic_schlag | comic punch impact | Kapitolis, der Amboss trifft Pixel |
-| lichtroehre | fluorescent tube buzzing and swooshing when swung | Lichtröhre Deluxe: jede Benutzung, auch der Röhren im Glücksrad-Studio, in der Savanne und in Kapitolis |
-| muellpresse | rusty trash compactor walls grinding with crunching video tapes | Kellerarchiv, Müllpresse: benutzen, und wenn die Wände sich bewegen |
-| gong | deep evening news gong echoing through TV static, 3 seconds | Rauschen zwischen den Sendern, um acht |
-| w4_atmo | quiet television hum with a faint high whine and soft studio air conditioning, very soft, loop | Grundatmosphäre Welt 4, alle Räume außer dem Rauschen (Schleife) |
+| rauschen | Old analog TV static between channels, white noise hiss with faint crackle, seamless loop | Rauschen zwischen den Sendern, Raum-Atmosphäre (Schleife) |
+| rueckspulen | VHS tape rewinding fast, high squealing whirr of the tape transport, 2 seconds | Fernbedienung, Taste Zurückspulen: jede Benutzung |
+| pause | Cassette deck pause button clunk and the tape slowing down with a pitch drop, 1 second | Fernbedienung, Taste Pause: jede Benutzung |
+| gluecksrad_ticken | Big game show prize wheel spinning, plastic flapper clicking fast then slowing down to a stop, 4 seconds | Glücksrad-Studio, das Rad benutzen |
+| lachkonserve | 1990s sitcom studio audience laughing out loud, warm crowd laugh track, 3 seconds | Sitcom-Küche: „Jemand lacht“ bei der Ankunft, Lachkonserven-Maschine benutzen; ist der Jingle `lachkonserve` aus `audio/jingles/` |
+| zombie | Cartoon zombie groan, low drawn-out moan, comedic not scary, 2 seconds | Musikvideo-Friedhof: Laut der Zombies statt einer Stimme, Zusammenstoß am Ende des Rhythmus-Minispiels |
+| loewe | Lion roar, short and theatrical, slightly comic, 2 seconds | Tiertort Savanne, Laut des Löwen statt einer Stimme |
+| takt | Single dry rimshot click, one hit, very short, 0.2 seconds | Rhythmus-Minispiel, jeder Schlag; entfällt, sobald `w4_mitternacht` den Takt selbst trägt |
+| tanz_schritt | A child in rubber sneakers dancing on a shiny glossy disco dance floor, short sharp sneaker squeaks and light stomps on the smooth floor, indoor club, close; one squeak cut out, at most 0.4 seconds | Rhythmus-Minispiel, Max tritt gegen den Takt auf |
+| comic_schlag | Cartoon anvil landing on someone, heavy metallic bonk with a springy boing, 1 second | Kapitolis, der Amboss trifft Pixel |
+| lichtroehre | Fluorescent tube flickering on with a buzz, then swung through the air like a sword with a humming whoosh, 2 seconds | Lichtröhre Deluxe: jede Benutzung, auch der Röhren im Glücksrad-Studio, in der Savanne und in Kapitolis |
+| muellpresse | Rusty trash compactor walls grinding together, metal creaking and plastic video cassettes crunching, 4 seconds | Kellerarchiv, Müllpresse: benutzen, und wenn die Wände sich bewegen |
+| gong | One deep evening news gong hit ringing out, with faint TV static underneath, 3 seconds | Rauschen zwischen den Sendern, um acht |
+| w4_atmo | Quiet TV studio, faint television hum, high whine and soft air conditioning, very soft, seamless loop | Grundatmosphäre Welt 4, alle Räume außer dem Rauschen (Schleife) |
 
 **Grundatmosphäre:** Je Raum läuft eine leise Schleife unter der Musik, damit kein Raum tot klingt. Welche, steht beim Raum in der Welt-Tabelle (`atmo: <Kennung>` in `welten/*.yaml`, wie `musik`): `w1_atmo` bis `w4_atmo`, in der Gegenwart `uhr_ticken`, am Supermarkt `kuehlregal`. Räume mit eigener Atmosphäre nehmen ihre statt der Grundatmosphäre (Taverne, Regen, Stadion, Rauschen, der Laser in Testkammer 2). `atmo: keine` heißt: nur Musik. Das gilt für die Innenräume von Welt 1 und 2 und für die Simulation in Welt 3, weil die Tabellen oben die Grundatmosphäre dort nicht vorsehen. `tupfer: <Kennung>` setzt einen einzelnen Laut dazu, der alle 14 bis 32 Sekunden kommt (bisher nur der Frosch am Wasserschloss). Die Schleife spielt `game/skripte/klang.gd` auf einem eigenen Abspieler, 14 dB leiser als Geräusche; die Datei muss nicht nahtlos sein, sie beginnt am Ende von vorn. `tools/pruefen.py` prüft, dass jedes `atmo` und `tupfer` in einer Tabelle oben steht.
 
