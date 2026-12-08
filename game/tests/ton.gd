@@ -67,11 +67,11 @@ func _durchlauf() -> void:
 	)
 	_pruefe(
 		(
-			E.schritt("dachboden", true) == "pfoten_holz"
+			E.schritt("dachboden", true) == ""
 			and E.schritt("sphinx", false) == "sand_schritte"
 			and E.schritt("agora", false) == "schritt_stein"
 		),
-		"Schritte: Pfoten auf Holz, Sand, Stein"
+		"Schritte: Pixel auf Holz still, Sand, Stein"
 	)
 
 	# Prolog: Atmosphäre, Fernseher, Schritte
@@ -143,15 +143,16 @@ func _durchlauf() -> void:
 	)
 	await _geh("wasserschloss")
 	_pruefe(
-		K.aktuelle_atmo == "w1_atmo" and K.aktueller_tupfer == "frosch",
-		"Wasserschloss: Grundatmosphäre mit Frosch"
+		K.aktuelle_atmo == "w1_atmo" and K.aktueller_tupfer == "",
+		"Wasserschloss: Grundatmosphäre ohne Tupfer"
 	)
 	K.protokoll.clear()
+	K.aktueller_tupfer = "amboss"  # Mechanik prüfen, auch wenn gerade kein Raum einen Tupfer hat
 	K._tupfer_in = 0.0
 	K._process(0.1)
 	_pruefe(
-		K.protokoll == ["geraeusch/frosch"] and K._tupfer_in >= K.TUPFER_ABSTAND[0],
-		"Tupfer: der Frosch quakt, der nächste kommt später"
+		K.protokoll == ["geraeusch/amboss"] and K._tupfer_in >= K.TUPFER_ABSTAND[0],
+		"Tupfer: ein Laut, der nächste kommt später"
 	)
 	await _geh("bergwerk")
 	_pruefe(
@@ -183,7 +184,7 @@ func _durchlauf() -> void:
 	Z.abschnitt = "welt-3"
 	K.protokoll.clear()
 	K.zeilen_klang("OPA", "W3_KAM1_OPA_0100")
-	_pruefe(K.protokoll == ["geraeusch/hologramm"], "Opa in Welt 3: Hologramm zur Stimme")
+	_pruefe(K.protokoll == [], "Opa in Welt 3: nur die Stimme, kein Hologramm-Geräusch")
 	K.protokoll.clear()
 	K.zeilen_klang("PIE", "W3_PIEP_PIE_0060")
 	_pruefe(K.protokoll == ["geraeusch/piepsi"], "Piepsi piept")

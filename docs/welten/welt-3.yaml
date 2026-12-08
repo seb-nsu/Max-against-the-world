@@ -33,7 +33,7 @@ raeume:
     ausgaenge: [unterstadt_strasse, kuehlung, stadtstrasse, testkammer_1]   # stadtstrasse: Ebenenwechsel (Wecker/Terminal); testkammer_1: Kalles Leitung (R9a)
     erreichbar_ab: R3b
     musik: w3_basis
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Fenster zu, Fenster offen, Tasse auf dem Tisch, Kaffee am Boden]
   - id: kuehlung
     name: Kühlung
@@ -42,7 +42,7 @@ raeume:
     ausgaenge: [widerstandsbasis]   # durch den Lüftungsschacht, nur Pixel
     erreichbar_ab: R3b
     musik: w3_basis
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Eimer voll, Eimer ausgekippt]
   - id: laboreingang
     name: Laboreingang
@@ -51,7 +51,7 @@ raeume:
     ausgaenge: [unterstadt_strasse]
     erreichbar_ab: start
     musik: w3_unterstadt
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Tür zu, Tür offen]
   # --- Simulation ---
   - id: stadtstrasse
@@ -89,7 +89,7 @@ raeume:
     ausgaenge: [testkammer_2, widerstandsbasis]   # widerstandsbasis: Ebenenwechsel über Kalles Leitung und die Kapsel
     erreichbar_ab: R9a
     musik: w3_labor
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Ausgangstür zu, Ausgangstür offen]
   - id: testkammer_2
     name: Testkammer 2
@@ -107,7 +107,7 @@ raeume:
     ausgaenge: [testkammer_2, kern]
     erreichbar_ab: R9c
     musik: w3_labor
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Tür zu, Tür offen]
   - id: kern
     name: Kern von M.U.T.T.I.
@@ -116,7 +116,7 @@ raeume:
     ausgaenge: [testkammer_3]
     erreichbar_ab: R9d
     musik: w3_kern
-    atmo: w3_atmo
+    atmo: keine
     zustaende: [Zelle glühend, Zelle vereist, Sockel leer]
 
 sonder_codes: [HINT, INV, ABS]   # INV: Inventar ansehen, ABS: Gespräch erschöpft

@@ -210,7 +210,6 @@ func _durchlauf() -> void:
 		"atmo/regen_strasse" in klaenge and "atmo/keine" in klaenge,
 		"Ton: Regen in der Unterstadt, die Simulation ohne Atmosphäre"
 	)
-	_pruefe("geraeusch/hologramm" in klaenge, "Ton: Opa spricht in Welt 3 als Hologramm")
 
 	# Radiowecker: vor dem Klingeln 0215, beim ersten Aufstehen 0230, danach 0240.
 	await _klick("radiowecker")
@@ -579,10 +578,7 @@ func _durchlauf() -> void:
 	await _zwischenspiel_ankunft(3, "energiezelle")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 3, 60.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(
-		"atmo/w3_atmo" in klaenge and "atmo/laser" in klaenge,
-		"Ton: Grundatmosphäre in Basis und Labor, Laser in Testkammer 2"
-	)
+	_pruefe("atmo/laser" in klaenge, "Ton: Laser in Testkammer 2")
 	_pruefe(int(Z.wert("ZWISCHENSPIEL", 0)) == 3, "Zwischenspiel 3")
 	_pruefe(int(Z.wert("EINKAUFSLISTE", 0)) == 3, "Einkaufsliste: dritter Wunsch")
 	_alter_spielstand()

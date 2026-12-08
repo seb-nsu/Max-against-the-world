@@ -111,7 +111,6 @@ raeume:
     erreichbar_ab: R4          # Gag-Szene ohne Rätsel
     musik: w1_dorf
     atmo: w1_atmo
-    tupfer: frosch
 
   - id: zauberwald
     name: Zauberwald

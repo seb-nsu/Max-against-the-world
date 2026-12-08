@@ -32,9 +32,9 @@ Das Audio-Gerüst steht (`game/skripte/klang.gd`, Autoload „Klang“): Jede St
 
 | Art | Ordner (unter `game/`) | ID | Woher |
 | --- | --- | --- | --- |
-| Musik | `audio/musik/<id>.ogg` | `titel`, `zappomat`, `werbeblock` und die Raum-Stücke | Raum-Stücke aus der Welt-Tabelle (`musik: <ID>`, `stille` = kein Stück); Stücke, die mitten in einer Szene einsetzen, stehen in `game/skripte/klang_einsatz.gd` (Tabelle `MUSIK`: Skriptzeile → Stück). Wechselt mit einer Sekunde Überblendung, dasselbe Stück läuft weiter |
+| Musik | `audio/musik/<id>.ogg` | `titel`, `werbeblock` und die Raum-Stücke | Raum-Stücke aus der Welt-Tabelle (`musik: <ID>`, `stille` = kein Stück); Stücke, die mitten in einer Szene einsetzen, stehen in `game/skripte/klang_einsatz.gd` (Tabelle `MUSIK`: Skriptzeile → Stück). Wechselt mit einer Sekunde Überblendung, dasselbe Stück läuft weiter |
 | Jingles | `audio/jingles/<id>.ogg` | `welt_geschafft`, `lachkonserve`, `gluecksrad` | Welt geschafft (kein Jingle für aufgehobene Gegenstände, gelöste Rätsel und falsche Versuche, Sebastian 06.12.) |
-| Geräusche | `audio/geraeusche/<id>.ogg` | `ui_klick`, `inventar`, `ins_inventar`, `seite`, `kombinieren`, `fehler`, `wechsel`, `hinweis`, `speichern`, `nahansicht`, `notiz`, `zappomat_sog`, `werbeblock_start`, `umschalten` (Fernbedienung), `gong` (Welt 4, Rauschen um acht) | Bedienung und Spielsysteme; dazu alle Kennungen der Tabellen unter „Geräusche“ (Welten, Atmosphäre, Schritte, Laute). Der Code ruft jede davon auf, `tools/audio_liste.py --pruefen` gleicht das ab |
+| Geräusche | `audio/geraeusche/<id>.ogg` | `ui_klick`, `inventar`, `ins_inventar`, `seite`, `kombinieren`, `fehler`, `wechsel`, `hinweis`, `speichern`, `notiz`, `zappomat_sog`, `umschalten` (Fernbedienung), `gong` (Welt 4, Rauschen um acht) | Bedienung und Spielsysteme; dazu alle Kennungen der Tabellen unter „Geräusche“ (Welten, Atmosphäre, Schritte, Laute). Der Code ruft jede davon auf, `tools/audio_liste.py --pruefen` gleicht das ab |
 | Stimmen | `audio/stimmen/<sprache>/<ZEILEN_ID>.ogg` | Zeilen-ID der Sprechblase, Kaskaden mit `_2`, `_3` | `export/audio-zeilen.csv` aus `tools/skript_export.py`; NAR bleibt stumm |
 
 `.wav` und `.mp3` gehen auch. `python3 tools/audio_liste.py` schreibt `export/audio-stand.csv` (welche ID gebraucht wird, wo, und ob die Datei schon da ist); mit `--pruefen` meldet es Dateien, deren Name zu keiner ID passt (läuft in GitHub Actions). Lautstärken kommen aus den Optionen über die Busse Musik, Geraeusche und Stimmen.
@@ -60,7 +60,8 @@ Nach Sebastians Bewertung auf der ersten Hörseite (23 gut, 86 nachbessern) gab 
 - **Geräusche:** ACE-Step lieferte für Geräusche oft Musik oder Stille, Fish-Geräusche gehen nur über das Abo-Guthaben (5.000 Credits je Geräusch). Deshalb sind alle Geräusche und die Lachkonserve mit **Stable Audio 3 Small SFX** erzeugt (lokal in ComfyUI, `stable_audio_3_small_sfx.safetensors` mit Textencoder `t5gemma_b_b_ul2.safetensors` aus Comfy-Org/stable-audio-3; 8 Schritte, cfg 1, Sampler lcm; Prompt endet auf „Length: N seconds“; Stability AI Community License, Ergebnisse kommerziell nutzbar unter 1 Mio. $ Jahresumsatz). Kostenlos, rund eine Sekunde für vier Fassungen. Prompts wie in der Geräusch-Tabelle; Stille vorn und hinten abgeschnitten, Dauergeräusche als Schleife mit 2 Sekunden Überblendung. **Schritte:** echte Gehgeräusche auf dem jeweiligen Boden erzeugt (Kind in Turnschuhen auf Wollteppich, auf Steinplatten mit kurzem Hall, in losem Wüstensand, auf einer Erdbahn mit Kies; Katze auf alten Dachbodendielen; Turnschuh-Quietschen auf der Disco-Tanzfläche), daraus der kräftigste Einzelschritt geschnitten (höchstens 0,3 Sekunden, Pfoten 0,18). Das Stadion hat jetzt einen eigenen Boden `schritt_erde` statt Stein.
 - **Ablage:** Skripte und Rohdateien in `E:\Claude\Spiele-Basis\assets\max\generiert\ace-step\2026-12-08\` (`_auftrag\runde4_*.py`, `_auftrag\sfx_sa3*.py`, `_auftrag\sfx_schritte.py`), die zugeschnittenen OGG aller Fassungen in `arbeit/ton-runde4/ogg/` (nicht im Repo).
 - **w4_savanne:** auf Sebastians Wunsch („mehr Naturdoku-Thema“) in einer fünften Runde neu erzeugt: Orchester im Stil einer Tierdokumentation mit Hörnern, afrikanischer Perkussion, Marimba und Kalimba, 85 BPM, D-Dur, als Schleife geschnitten.
-- **Offen:** Sebastians Notizen zu `speichern` (klingt zu ähnlich wie `notiz`) und zu den Schritten; nachgebessert wird nach dem Anspielen. Die zehn Streich-Vorschläge aus dem Thread sind noch nicht entschieden.
+- **Gestrichen (8. Dezember 2026, Sebastians Entscheidung):** `zappomat` (Musik; das Sog-Geräusch `zappomat_sog` reicht), `werbeblock_start` (lief mit Jingle und Werbespot gleichzeitig), `hologramm` (Opas Stimme hat schon den Funk-Filter), `kanal_rauschen` (der Drehknopf spielt `umschalten`), `pfoten_holz` (Pixel läuft auf Holz still), `frosch` (Tupfer am Wasserschloss), `nahansicht`, `w3_atmo` und `w4_atmo` (Räume ohne eigene Schleife sind dort still), `w2_fuenfkampf` (in den Minispielen läuft weiter `w2_olympia`).
+- **Offen:** Sebastians Notizen zu den Schritten; nachgebessert wird nach dem Anspielen.
 
 ## Prompt-Regeln
 
@@ -74,7 +75,7 @@ Nach Sebastians Bewertung auf der ersten Hörseite (23 gut, 86 nachbessern) gab 
 
 **Bei ACE-Step anders (Review 21.11., R5-EXT-05):** Der Baustein gilt für ElevenLabs. Bei ACE-Step steht im Prompt `[Instrumental]`, BPM und Tonart kommen in die eigenen Felder (nicht „in C major“ in den Text, Abweichung etwa ±2 BPM), und „seamless loop“ bewirkt keine Schleife: Die Naht wird von Hand geschnitten (auf den Takt, Überblendung oder Repaint).
 
-**Ausnahmen:** Nicht anhängen bei Stücken, die kein Loop sind: `zappomat` (4 Sekunden), `werbeblock` (5 Sekunden), `abspann` (endet auf einer Kadenz) und alle Jingles. Dort steht die Dauer im Prompt, dahinter nur `instrumental, no vocals, retro game soundtrack, warm and clean mix`.
+**Ausnahmen:** Nicht anhängen bei Stücken, die kein Loop sind: `werbeblock` (5 Sekunden), `abspann` (endet auf einer Kadenz) und alle Jingles. Dort steht die Dauer im Prompt, dahinter nur `instrumental, no vocals, retro game soundtrack, warm and clean mix`.
 
 **Leitmotiv:** Das Titelthema ist eine kurze, pfeifbare Melodie. Jede Welt spielt sie in ihrem Stil an, damit alles zusammengehört. Ein Text-Prompt kann eine Melodie nicht weitergeben: Jedes Stück würde fünf andere Töne erfinden. Deshalb sind die fünf Töne hier festgelegt und kommen nachträglich in jedes Stück.
 
@@ -91,7 +92,6 @@ Welcher Raum welches Stück spielt, steht beim Raum in der Welt-Tabelle (`musik:
 | --- | --- | --- | --- |
 | titel | Titelthema | Hauptmenü; im Finale ab der Schwarzblende am Supermarkt (FI_SUPM_NAR_0090); kein Raum-Stück | Playful adventure main theme, whistled melody over plucked guitar, upright bass and light brushed drums, 110 BPM, curious and mischievous, a short cheerful five-note motif repeated |
 | gegenwart | Opas Wohnzimmer | Prolog, Rückkehr in die Gegenwart (Zwischenspiele); im Finale nur die Heimkehr auf den Dachboden, bis die Maschine anläuft | Cozy lo-fi living room music, warm electric piano, soft vinyl crackle, slow bass, 80 BPM, lazy Sunday afternoon, slightly sleepy |
-| zappomat | Zapp-O-Mat | Übergang in jede Welt; kein Raum-Stück | Short sci-fi transition sting, rising analog synth sweep, TV static and a bright chime at the end, 4 seconds, not a loop |
 | w1_dorf | Schwurbelstein Dorf | Welt 1 | Medieval village tune, lute, recorder and tambourine, 100 BPM, cheerful and slightly silly, like a bard who knows only one song |
 | w1_schule | Zauberschule | Welt 1 | Whimsical magical school music, celesta, pizzicato strings and bassoon, 95 BPM, mysterious but funny, sparkling |
 | w1_taverne | Taverne | Welt 1 | Rowdy tavern jig, fiddle, accordion and stomping feet, 125 BPM, crowded and drunk |
@@ -102,7 +102,6 @@ Welcher Raum welches Stück spielt, steht beim Raum in der Welt-Tabelle (`musik:
 | w2_aegypten | Ägypten | Welt 2 | Ancient Egyptian court music, oud, ney flute, frame drum and sistrum, 95 BPM, sunny and pompous with a comic undertone |
 | w2_olympia | Olympia | Welt 2 | Ancient Greek sports festival music, lyre, aulos double flute and marching drums, 115 BPM, proud and energetic |
 | w2_syrakus | Syrakus | Welt 2 | Calm Mediterranean harbor music, lyre, soft hand drums and seagull ambience, 85 BPM, thoughtful, an inventor at work |
-| w2_fuenfkampf | Fünfkampf | Welt 2, Minispiele; kein Raum-Stück | Fast comic sports music, brass stabs, galloping drums and aulos, 140 BPM, tense and funny |
 | w3_unterstadt | Unterstadt | Welt 3, Realität | Melancholic synthwave in the rain, warm analog pads, slow arpeggio, deep bass, 80 BPM, lonely neon night |
 | w3_basis | Widerstandsbasis | Welt 3, Realität (Variante von Unterstadt) | Tense but hopeful underground hideout music, muted synth bass, dripping water, soft radio static and a hesitant piano, 90 BPM, same key as the rain theme |
 | w3_simulation | Simulation | Welt 3 | Cheerful too-perfect elevator muzak, bright electric piano and soft bossa nova drums, 105 BPM, slightly unsettling in its perfection |
@@ -154,11 +153,9 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | fehler | Short comical wrong-answer sound, soft low double buzz like a toy, friendly not harsh, 0.5 seconds | Aktion geht nicht: Wechsel zu Pixel gerade unmöglich, Schritt im Takt beim Rhythmus-Minispiel |
 | wechsel | Quick soft whoosh ending in a single tiny cat collar bell jingle, 0.7 seconds | Wechsel zwischen Max und Pixel |
 | hinweis | Soft cat paw tapping on wood twice, then a gentle light bulb ping, 1 second | Hilfe-Pfote hat einen Hinweis |
-| speichern | Quick pencil scribble on paper followed by a notebook page flip, 1.2 seconds | Spielstand gespeichert |
-| nahansicht | Sheet of paper unfolded close to the microphone, soft crinkle, 0.8 seconds | Nahansicht geht auf |
+| speichern | Single soft click of a small button followed by a short bright two-note chime rising upward, clean and friendly, cozy video game save confirmation, no paper, no pencil, 0.8 seconds | Spielstand gespeichert |
 | notiz | Pencil quickly writing two short words on paper, scratchy, close, 1.2 seconds | neuer Eintrag im Notizbuch |
 | zappomat_sog | Old television powering up with a rising electric hum, then a big cartoon suction whoosh as someone is pulled into the screen, ending in a soft pop, 3 seconds | Zapp-O-Mat, Übergang in jede Welt |
-| werbeblock_start | Cheerful 1990s TV commercial sting starts and is cut off abruptly by a burst of TV static, 2 seconds | Zwischenspiele, Beginn des Werbeblocks |
 | umschalten | Chunky 1990s TV remote button press, heavy plastic click followed by a short burst of TV static, 0.8 seconds | Welt 4, Fernbedienung, jeder Kanalwechsel |
 | zeitfaehre | Large wooden hourglass turned over with a hollow wooden thunk, then one deep resonant wooden ship bell, 3 seconds | Welt 2, Abfahrt der Zeitfähre an den drei Fährstegen (Nil-Delta, Olympia, Syrakus) |
 | code_sicht | Sci-fi interface activating, digital shimmer sweep rising then falling, soft glitchy sparkle, 1.2 seconds | Welt 3, Code-Sicht an (die Wort-Etiketten im Raum erscheinen zur zweistufigen Wahl) und wieder aus, wenn Max ohne Tausch schließt (Esc oder Rechtsklick); nach einem Tausch klingt stattdessen `glitch` |
@@ -171,13 +168,11 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | schritt_teppich | Light footsteps of a child wearing sneakers walking slowly across a thick soft wool carpet in a quiet living room, muffled soft thuds, no echo, close perspective; one step cut out, at most 0.3 seconds | Max läuft, Wohnzimmer |
 | schritt_stein | Light footsteps of a child wearing rubber-soled sneakers walking on large stone floor tiles in an old castle hall, soft scuffing taps with a short stone room echo; one step cut out, at most 0.3 seconds | Max läuft, Räume mit Steinboden (Welt 1: Turmkeller, Abstellkammern, Thronsaal; Welt 2: alle außer Nil-Delta, Sphinx, Grabhügel und Stadion) |
 | schritt_erde | Light footsteps of a child wearing sneakers walking on a packed dirt running track with a little loose gravel, dry crunchy scuffs, outdoors in a large open stadium, no echo; one step cut out, at most 0.3 seconds | Max läuft im Stadion (Welt 2) |
-| pfoten_holz | A small house cat walking softly across old wooden attic floorboards, very light paw pads tapping and a faint creak of the boards, close, quiet; one step cut out, at most 0.18 seconds | Pixel läuft, Dachboden und Treppenhaus |
 | pixel_miau | cat meow annoyed | Pixel kann oder will etwas nicht (nehmen, Tür, Figur); Minkas „Miau“ (Welt 1) |
 | pixel_schnurren | cat purr close | Prolog, Pixel schläft („Er schnurrt im Schlaf“); Minkas „Mrrr“ (Welt 1) |
 | pixel_fauchen | cat hiss short | Minkas „Chhh!“ und der Schwan (Welt 1), das „Fsssch“ des Hofkaters (Welt 2) |
 | dosenoeffner | manual can opener cranking around a tin lid, then a soft hiss | Prolog, Max öffnet die Thunfischdose („Und … Zisch.“) |
 | fernseher_an | old CRT television turning on with a high whine | Prolog: Fernseher im Wohnzimmer benutzen; auf dem Dachboden, wenn das Bild da ist |
-| kanal_rauschen | TV channel switching static burst | Drehknopf am Zapp-O-Mat benutzen (Prolog, Zwischenspiele, Hilferuf im Finale); Max' Griff zum Knopf vor dem Supermarkt |
 | uhr_ticken | clock ticking in a quiet living room | Grundatmosphäre der Gegenwart: Wohnzimmer, Treppenhaus, Dachboden (Schleife) |
 | schnarchen | soft comical snoring, slow and steady | Welt 1, die schnarchende Beule im Teppich (Wasserschloss); Welt 2, Ciceros Rede im Zeitraffer; Welt 4, das Nashorn (NAS). Hieß `opa_schnarchen`; Opa schläft im Spiel aber nie |
 | kuehlregal | supermarket refrigerated shelf hum, low and steady, loop | Finale, Supermarkt-Eingang (statt Musik, Schleife) |
@@ -193,7 +188,6 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | huhn | Chicken clucking, short indignant cluck phrase, 1.5 seconds | Laut des Huhns in der Taverne statt einer Stimme |
 | amboss | Blacksmith hammer striking an anvil once, bright metallic clang with ringing tail, 1.5 seconds | Schmiede (Max haut auf den Amboss; vom Dorfplatz aus hört man das Hämmern); Welt 4, der Amboss schlägt neben Dr. Werbepause ein |
 | taverne_stimmen | Busy medieval tavern interior, crowd murmur and indistinct chatter, mugs clinking, occasional laughter, no music, seamless loop | Taverne, Raum-Atmosphäre (Schleife) |
-| frosch | Single deep frog croak from a castle moat, 1 second | Wasserschloss, Tupfer zur Atmosphäre: alle 14 bis 32 Sekunden ein Quaken aus dem Burggraben |
 | w1_atmo | Quiet fantasy village outdoors, distant birdsong, light breeze, far-off cart wheels, very soft, seamless loop | Grundatmosphäre Welt 1, alle Außenräume (Schleife) |
 
 **Welt 2**
@@ -224,8 +218,6 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | gummihuhn | Rubber chicken toy squeezed, loud squeaky honk, 1 second | Gummihuhn: jede Benutzung und die beiden Tausche mit dem Huhn (Testkammern 2 und 3) |
 | glitch | Short digital glitch, stuttering bitcrushed data burst, 0.8 seconds | Welt 3, jeder Tausch in der Code-Sicht |
 | piepsi | Tiny cute robot speaking in fast rude beeps, chirps and whistles, 1.5 seconds | Laut von Piepsi statt einer Stimme |
-| hologramm | Hologram flickering on, electric hum with soft crackle, 1.5 seconds | Welt 3, jedes Mal, wenn Opa spricht (Hologramm, Portal), zusätzlich zur Stimme |
-| w3_atmo | Quiet underground room, low electrical hum, distant ventilation and a faint water drip, very soft, seamless loop | Grundatmosphäre Welt 3, Innenräume der Realität und Labor (Schleife) |
 
 **Welt 4**
 
@@ -244,9 +236,8 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | lichtroehre | Fluorescent tube flickering on with a buzz, then swung through the air like a sword with a humming whoosh, 2 seconds | Lichtröhre Deluxe: jede Benutzung, auch der Röhren im Glücksrad-Studio, in der Savanne und in Kapitolis |
 | muellpresse | Rusty trash compactor walls grinding together, metal creaking and plastic video cassettes crunching, 4 seconds | Kellerarchiv, Müllpresse: benutzen, und wenn die Wände sich bewegen |
 | gong | One deep evening news gong hit ringing out, with faint TV static underneath, 3 seconds | Rauschen zwischen den Sendern, um acht |
-| w4_atmo | Quiet TV studio, faint television hum, high whine and soft air conditioning, very soft, seamless loop | Grundatmosphäre Welt 4, alle Räume außer dem Rauschen (Schleife) |
 
-**Grundatmosphäre:** Je Raum läuft eine leise Schleife unter der Musik, damit kein Raum tot klingt. Welche, steht beim Raum in der Welt-Tabelle (`atmo: <Kennung>` in `welten/*.yaml`, wie `musik`): `w1_atmo` bis `w4_atmo`, in der Gegenwart `uhr_ticken`, am Supermarkt `kuehlregal`. Räume mit eigener Atmosphäre nehmen ihre statt der Grundatmosphäre (Taverne, Regen, Stadion, Rauschen, der Laser in Testkammer 2). `atmo: keine` heißt: nur Musik. Das gilt für die Innenräume von Welt 1 und 2 und für die Simulation in Welt 3, weil die Tabellen oben die Grundatmosphäre dort nicht vorsehen. `tupfer: <Kennung>` setzt einen einzelnen Laut dazu, der alle 14 bis 32 Sekunden kommt (bisher nur der Frosch am Wasserschloss). Die Schleife spielt `game/skripte/klang.gd` auf einem eigenen Abspieler, 14 dB leiser als Geräusche; die Datei muss nicht nahtlos sein, sie beginnt am Ende von vorn. `tools/pruefen.py` prüft, dass jedes `atmo` und `tupfer` in einer Tabelle oben steht.
+**Grundatmosphäre:** Je Raum läuft eine leise Schleife unter der Musik, damit kein Raum tot klingt. Welche, steht beim Raum in der Welt-Tabelle (`atmo: <Kennung>` in `welten/*.yaml`, wie `musik`): `w1_atmo` und `w2_atmo`, in der Gegenwart `uhr_ticken`, am Supermarkt `kuehlregal`. Räume mit eigener Atmosphäre nehmen ihre statt der Grundatmosphäre (Taverne, Regen, Stadion, Rauschen, der Laser in Testkammer 2). `atmo: keine` heißt: nur Musik. Das gilt für die Innenräume von Welt 1 und 2 und für alle Räume von Welt 3 und 4 ohne eigene Schleife (das Brummen unter Synth- und TV-Musik wurde am 8. Dezember 2026 gestrichen). `tupfer: <Kennung>` setzt einen einzelnen Laut dazu, der alle 14 bis 32 Sekunden kommt (zurzeit nutzt kein Raum das; der Frosch am Wasserschloss wurde am 8. Dezember 2026 gestrichen). Die Schleife spielt `game/skripte/klang.gd` auf einem eigenen Abspieler, 14 dB leiser als Geräusche; die Datei muss nicht nahtlos sein, sie beginnt am Ende von vorn. `tools/pruefen.py` prüft, dass jedes `atmo` und `tupfer` in einer Tabelle oben steht.
 
 ## Sprachausgabe
 

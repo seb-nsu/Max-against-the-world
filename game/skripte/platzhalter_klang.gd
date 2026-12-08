@@ -24,16 +24,8 @@ const REZEPTE := {
 		["rauschen", 0, 0, 0.05, 0.25, true],
 		["sin", 700, 1000, 0.12, 0.3, true]
 	],
-	"nahansicht": [["rauschen", 0, 0, 0.25, 0.2, true]],
 	"notiz": [["rauschen", 0, 0, 0.07, 0.2, true], ["rauschen", 0, 0, 0.09, 0.2, true]],
 	"zappomat_sog": [["sin", 100, 1200, 1.4, 0.35, false], ["rauschen", 0, 0, 0.3, 0.25, true]],
-	"werbeblock_start":
-	[
-		["sin", 523, 523, 0.1, 0.3, true],
-		["sin", 659, 659, 0.1, 0.3, true],
-		["sin", 784, 784, 0.1, 0.3, true],
-		["rauschen", 0, 0, 0.3, 0.3, true]
-	],
 	"umschalten": [["rechteck", 900, 900, 0.02, 0.3, true], ["rauschen", 0, 0, 0.15, 0.25, true]],
 	"gong": [["glocke", 110, 110, 2.5, 0.5, true]],
 	"welt_geschafft":
@@ -64,7 +56,6 @@ const REZEPTE := {
 	# Schritte: sehr kurz und leise, sie kommen mehrmals je Sekunde
 	"schritt_teppich": [["rauschen", 0, 0, 0.05, 0.07, true]],
 	"schritt_stein": [["rauschen", 0, 0, 0.04, 0.13, true]],
-	"pfoten_holz": [["rauschen", 0, 0, 0.025, 0.07, true]],
 	"sand_schritte": [["rauschen", 0, 0, 0.08, 0.09, true]],
 	"piepsi": [["sin", 1800, 2400, 0.06, 0.25, true], ["sin", 2600, 2000, 0.09, 0.25, true]],
 	"takt": [["rechteck", 1000, 1000, 0.015, 0.25, true]],
@@ -82,8 +73,6 @@ const SCHLEIFEN := {
 		["sin", 0, 0, 0.488, 0.0, false]
 	],
 	"kuehlregal": [["sin", 100, 100, 2.0, 0.08, false]],
-	"w3_atmo": [["sin", 60, 60, 2.0, 0.08, false]],
-	"w4_atmo": [["sin", 120, 120, 2.0, 0.05, false]],
 	"laser": [["rechteck", 180, 180, 2.0, 0.03, false]],
 	"regen_strasse": [["rauschen", 0, 0, 2.0, 0.06, false]],
 	"rauschen": [["rauschen", 0, 0, 2.0, 0.07, false]],
