@@ -23,10 +23,32 @@
    ]
   },
   "talk": {
-   "von": 10,
-   "bilder": 4,
-   "ms": 148,
-   "schleife": true
+   "von": 30,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   },
   "gaehnen": {
    "von": 14,
@@ -77,6 +99,18 @@
     0,
     0
    ]
+  },
+  "ruhe_gemalt": {
+   "von": 20,
+   "bilder": 10,
+   "ms": 349,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 10,
+   "bilder": 4,
+   "ms": 148,
+   "schleife": true
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (super_siegfried) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"

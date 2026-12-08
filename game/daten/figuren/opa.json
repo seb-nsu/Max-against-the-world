@@ -78,10 +78,32 @@
    "schleife": true
   },
   "talk": {
-   "von": 58,
-   "bilder": 9,
-   "ms": 140,
-   "schleife": true
+   "von": 98,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   },
   "werkbank": {
    "von": 67,
@@ -252,6 +274,18 @@
     0,
     0
    ]
+  },
+  "ruhe_gemalt": {
+   "von": 90,
+   "bilder": 8,
+   "ms": 170,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 58,
+   "bilder": 9,
+   "ms": 140,
+   "schleife": true
   }
  },
  "spalten": 89

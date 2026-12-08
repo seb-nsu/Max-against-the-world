@@ -17,10 +17,32 @@
    ]
   },
   "talk": {
-   "von": 4,
-   "bilder": 4,
-   "ms": 154,
-   "schleife": true
+   "von": 33,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   },
   "dose_umklammern": {
    "von": 8,
@@ -99,6 +121,18 @@
    "ms": 110,
    "schleife": true,
    "schritt_px": 32
+  },
+  "ruhe_gemalt": {
+   "von": 29,
+   "bilder": 4,
+   "ms": 358,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 154,
+   "schleife": true
   }
  }
 }

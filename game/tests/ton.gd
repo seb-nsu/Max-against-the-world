@@ -191,10 +191,14 @@ func _durchlauf() -> void:
 
 
 ## Lippensync Stufe 1: Kurve zur laufenden Aufnahme, Mundbilder je Figur, Max hält in Pausen den
-## Mund zu (daten/mund, tools/mund_kurve.py).
+## Mund zu (daten/mund, tools/mund_kurve.py). Seit 8.12. hat auch Max gemalte Mundstufen.
 func _lippensync(klang) -> void:
 	var max_fig: Node = root.get_node("C").get_character("Max")
-	_pruefe(klang.mund_figur("max").has("zu"), "Max: talk-Bild mit geschlossenem Mund bekannt")
+	var max_stufen: Array = klang.mund_figur("max").get("stufen", [])
+	_pruefe(max_stufen.size() == 2, "Max: drei gemalte Mundstufen in zwei Atemlagen")
+	_pruefe(
+		klang.mund_figur("hofkater").has("zu"), "Hofkater: talk-Bild mit geschlossenem Mund bekannt"
+	)
 	_pruefe(
 		(klang.mund_figur("cicero").get("stufen", []) as Array).size() == 2,
 		"Cicero: drei gemalte Mundstufen in zwei Atemlagen"
@@ -215,7 +219,7 @@ func _lippensync(klang) -> void:
 		var st: int = klang.mundstufe(schluessel)
 		gesehen[st] = true
 		if st == 0 and max_fig.get_node("AnimationPlayer").assigned_animation.begins_with("talk"):
-			zu_ok = zu_ok and sprite.frame == int(klang.mund_figur("max").zu)
+			zu_ok = zu_ok and sprite.frame in [int(max_stufen[0][0]), int(max_stufen[1][0])]
 
 	max_fig.mund_ohne_text_ende()
 	_pruefe(
