@@ -167,7 +167,7 @@ const SCHRITT_MAX := {
 	"faehrsteg_olympia": "schritt_stein",
 	"agora": "schritt_stein",
 	"startbuero": "schritt_stein",
-	"stadion": "schritt_stein",
+	"stadion": "schritt_erde",
 	"hafen_syrakus": "schritt_stein",
 	"werkstatt": "schritt_stein",
 }
