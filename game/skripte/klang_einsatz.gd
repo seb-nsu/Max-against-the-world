@@ -113,8 +113,7 @@ const LAUT := {
 const LAUT_TONHOEHE := {"XXL": 0.65}
 
 ## Laut zusätzlich zur Stimme: Abschnitt → Kürzel → Kennung
-const LAUT_DAZU := {
-}
+const LAUT_DAZU := {}
 
 const OBJEKT := {
 	# Gegenwart

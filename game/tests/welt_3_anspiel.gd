@@ -578,10 +578,7 @@ func _durchlauf() -> void:
 	await _zwischenspiel_ankunft(3, "energiezelle")
 	await _warte_bis(func(): return int(Z.wert("EINKAUFSLISTE", 0)) == 3, 60.0)
 	await _warte_auf_raum("dachboden")
-	_pruefe(
-		"atmo/laser" in klaenge,
-		"Ton: Laser in Testkammer 2"
-	)
+	_pruefe("atmo/laser" in klaenge, "Ton: Laser in Testkammer 2")
 	_pruefe(int(Z.wert("ZWISCHENSPIEL", 0)) == 3, "Zwischenspiel 3")
 	_pruefe(int(Z.wert("EINKAUFSLISTE", 0)) == 3, "Einkaufsliste: dritter Wunsch")
 	_alter_spielstand()

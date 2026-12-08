@@ -213,10 +213,7 @@ func _durchlauf() -> void:
 	)
 	_pruefe(
 		fehlt.is_empty(),
-		(
-			"Ton in Welt 2: Fähre, Sanduhr, Jubel, Atmosphäre, Wanne, Diskus %s"
-			% [fehlt]
-		)
+		"Ton in Welt 2: Fähre, Sanduhr, Jubel, Atmosphäre, Wanne, Diskus %s" % [fehlt]
 	)
 	_pruefe(
 		klaenge.find("geraeusch/zeitfaehre") < klaenge.find("geraeusch/sanduhr"),
