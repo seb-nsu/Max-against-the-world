@@ -275,6 +275,42 @@ def _steinmetz():
     return {"feld": _feld(79, 35), "zu": zu, "halb": halb, "offen": {}}
 
 
+def _opa():
+    # Ruhebild: Grinsen mit Zähnen (Zeile 52, x 124 bis 127) = halb; zu: nur der Lippenstrich in Zeile 51
+    haut = _farbe_bei("opa", 118, 52); weiss = _farbe_bei("opa", 124, 52)
+    zu = _zeile(51, 122, 127, DUNKEL); zu.update(_zeile(52, 123, 127, haut)); zu.update(_zeile(53, 124, 126, haut))
+    offen = _zeile(51, 124, 127, weiss); offen.update(_zeile(52, 124, 126, INNEN))
+    offen.update({(123, 52): DUNKEL, (127, 52): DUNKEL}); offen.update(_zeile(53, 124, 126, DUNKEL))
+    return {"feld": _feld(125, 52), "zu": zu, "halb": {}, "offen": offen}
+
+
+def _geier():
+    # Schnabel: Unterkante Zeile 16 (x 51 bis 57); offen klappt der Unterschnabel auf
+    halb = _zeile(17, 52, 56, INNEN)
+    offen = dict(_zeile(17, 52, 56, INNEN)); offen.update(_zeile(18, 52, 56, INNEN))
+    offen.update(_zeile(19, 53, 55, DUNKEL))
+    return {"feld": _feld(54, 17), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _archimedes_handtuch():
+    # wie Archimedes: Ruhebild schimpft mit offenem Mund im Bart (Zeilen 41 bis 43, x 140 bis 147) = offen
+    bart = (192, 203, 220, 255); dunkel = {(24, 20, 37), (62, 39, 49), (255, 255, 255)}
+    zu = _ersetzen("archimedes_handtuch", 140, 41, 147, 43, dunkel, bart)
+    zu.update(_zeile(41, 141, 146, DUNKEL))
+    halb = _ersetzen("archimedes_handtuch", 140, 43, 147, 43, dunkel, bart)
+    return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": {}}
+
+
+def _max():
+    # Profil nach rechts, Mundstrich Zeile 49 (x 207 bis 209) an der Kante; halb wie im alten talk gemalt
+    rot = (162, 38, 51, 255)
+    halb = {(207, 50): DUNKEL, (208, 50): rot, (209, 50): DUNKEL}
+    offen = dict(_zeile(49, 206, 209, DUNKEL))
+    offen.update({(206, 50): DUNKEL, (207, 50): rot, (208, 50): rot, (209, 50): DUNKEL,
+                  (207, 51): DUNKEL, (208, 51): rot, (209, 51): DUNKEL, (208, 52): DUNKEL})
+    return {"feld": _feld(207, 50), "zu": {}, "halb": halb, "offen": offen}
+
+
 MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
            "nebet": _nebet(), "schreiber": _schreiber(), "zeldina": _zeldina(), "touristin": _touristin(),
            "strassenmusiker": _strassenmusiker(), "goblin_1": _goblin_1(), "zeremonienmeister": _zeremonienmeister()}
@@ -286,7 +322,87 @@ MUENDER.update({f: _nach_strich(*v) for f, v in {"faecherwedler": (87, 178, 182)
 MUENDER.update({"alwin": _alwin(), "archimedes": _archimedes(), "leonidas": _leonidas(), "maklerin": _maklerin(),
                 "moderwort": _moderwort(), "philosoph": _philosoph(), "rotkaeppchen": _rotkaeppchen(),
                 "smaugi": _smaugi(), "steinmetz": _steinmetz()})
+MUENDER["opa"] = _opa()   # 8.12.
+MUENDER["max"] = _max()
+MUENDER.update({"geier": _geier(), "archimedes_handtuch": _archimedes_handtuch()})
+# 8.12.: Mundstrich im Ruhebild (Zeile, x von, x bis); Fächerwedler in Gelb ist der Kopf von faecherwedler
+MUENDER.update({f: _nach_strich(*v) for f, v in {"grimmzahn": (71, 67, 73), "stabmacher": (32, 122, 125),
+                                                 "gepard": (26, 108, 111), "faecherwedler_gelb": (46, 54, 58),
+                                                 "strassenmusiker_w3": (36, 62, 65)}.items()})
 MUENDER["faehrmann"]["zu"] = _zeile(38, 93, 96, (62, 39, 49, 255))   # unter dem Schnurrbart kein Strich gemalt
+
+
+# --- 8.12.: Figuren, deren altes talk schon ein gemaltes Mundbild hat (Ruhebild + Mund, sonst gleich) ---
+# Je Figur das Bild aus talk (nach dem Umbau: reden_pose) mit dem Sprechmund. Was es gegenüber dem Ruhebild
+# ändert, ist der Mund. Ist er höchstens zwei Zeilen hoch, gilt er als halb und offen bekommt eine Zeile mehr;
+# sonst gilt er als offen und halb verliert unten eine Zeile. zu ist das Ruhebild.
+AUS_TALK = {"pixel": 1, "schmidt": 2, "gerd_glueck": 2, "kalle": 2, "mutter": 1, "modell_0815": 2,
+            "hausmeister": 2, "orakel_oma": 2, "herr_vier": 2, "deckert": 2, "kommissar": 2, "sitcom_vater": 2,
+            "morphaeus": 2, "oma": 1, "gollo": 0, "fbi_agent": 2, "zappmann": 2, "erzaehler": 2,
+            "sitcom_mutter": 2, "super_siegfried": 2, "fledermann": 2, "sitcom_sohn": 2, "dr_werbepause": 2,
+            "klon": 2, "hyaene": 2, "rebellin": 2, "troedel_experte": 2, "sicherheitsmann": 2, "rebell": 2,
+            "frau_regenschirm": 2, "zeldina_finale": 1, "opa_hologramm": 1, "schmidt_ohne_brille": 2,
+            "kalle_ohne_laptop": 2, "sitcom_vater_kiste": 2, "junger_zappmann": 2,
+            "toadi": ("talk_alt", 2, 3), "wonder_wilma": ("talk", 2, 0),
+            "empfangsdame": ("talk", 2, 0), "wettkandidat": ("talk", 2, 0)}
+# Bildschirm statt Mund: halb ist die Mischung aus dunkel und leuchtend
+LEUCHTEN = {"modell_0815", "hausmeister"}
+
+
+def _dunkel(c):
+    return int(c[0]) + int(c[1]) + int(c[2]) < 200
+
+
+def _aus_talk(fid, k):
+    """k: Bildnummer in talk, oder (Animation, Bild, Bezugsbild): dann gilt nur, was sich gegenüber dem
+    Bezugsbild derselben Animation ändert, verschoben auf das Ruhebild (Kopf steht dort etwas anders)."""
+    d, zellen = laden(fid)
+    A = d["animationen"]
+    ruhe = bilder(d, zellen, "ruhe_gemalt" if "ruhe_gemalt" in A else "idle")[0]
+    if isinstance(k, int):
+        t = bilder(d, zellen, "reden_pose" if "reden_pose" in A else "talk")[k]
+    else:
+        anim, k, ref = k
+        anim = "reden_pose" if anim == "talk" and "reden_pose" in A else anim
+        alle = bilder(d, zellen, anim)
+        ys, xs = np.where(np.any(alle[k] != alle[ref], axis=2))
+        _, dx, dy = verschiebung(ruhe, alle[ref], int(ys.min()) - 6, int(ys.max()) + 7, int(xs.min()) - 8,
+                                 int(xs.max()) + 9, 3)
+        t = ruhe.copy()
+        t[ys + dy, xs + dx] = alle[k][ys, xs]
+    ys, xs = np.where(np.any(t != ruhe, axis=2))
+    farbe = lambda b, x, y: tuple(int(v) for v in b[y, x])   # noqa: E731
+    muster = {(int(x), int(y)): farbe(t, x, y) for x, y in zip(xs, ys)}
+    spalten = {}
+    for x, y in muster:
+        spalten.setdefault(x, []).append(y)
+    feld = _feld((int(xs.min()) + int(xs.max())) // 2, (int(ys.min()) + int(ys.max())) // 2)
+    if fid in LEUCHTEN:
+        halb = {p: tuple((int(a) + int(b)) // 2 for a, b in zip(c, farbe(ruhe, *p))) for p, c in muster.items()}
+        return {"feld": feld, "zu": {}, "halb": halb, "offen": muster}
+    hell = [c for c in muster.values() if not _dunkel(c)]
+    innen = max(set(hell), key=hell.count) if hell else INNEN
+    dunkelste = min(muster.values(), key=lambda c: sum(c[:3]))
+    rand = (min(spalten), max(spalten)) if len(spalten) > 2 else ()
+    if int(ys.max()) - int(ys.min()) <= 1:
+        offen = dict(muster)
+        for x, yy in spalten.items():
+            u = max(yy)
+            unter = ruhe[u + 1, x]
+            if x in rand or unter[3] == 0 or _dunkel(unter):
+                continue
+            if _dunkel(muster[(x, u)]):
+                offen[(x, u)] = innen
+            offen[(x, u + 1)] = dunkelste
+        return {"feld": feld, "zu": {}, "halb": muster, "offen": offen}
+    halb = dict(muster)
+    for x, yy in spalten.items():
+        u = max(yy)
+        if len(yy) >= 2:
+            halb[(x, u)] = farbe(ruhe, x, u)
+            halb[(x, u - 1)] = muster[(x, u)] if _dunkel(muster[(x, u)]) else dunkelste
+    return {"feld": feld, "zu": {}, "halb": halb, "offen": muster}
+
 
 # Reden: (Ruhebild, Stufe) je Zelle, dann die Folge in Bildern zu MS Millisekunden
 ZELLEN = [(0, "zu"), (0, "halb"), (0, "offen"), (1, "zu"), (1, "halb"), (1, "offen")]
@@ -302,7 +418,7 @@ def mund_setzen(bild, muster, dx, dy):
 
 
 def umbauen(fid):
-    m = MUENDER[fid]
+    m = MUENDER[fid] if fid in MUENDER else _aus_talk(fid, AUS_TALK[fid])
     d, zellen = laden(fid)
     A = d["animationen"]
     ruhe_von = int(A["idle"]["von"])
@@ -362,7 +478,7 @@ def main():
         i = sys.argv.index("--gif")
         gif(sys.argv[i + 1], sys.argv[i + 2])
         return 0
-    for fid in sys.argv[1:] or MUENDER:
+    for fid in sys.argv[1:] or [*MUENDER, *AUS_TALK]:
         print(umbauen(fid))
     return 0
 

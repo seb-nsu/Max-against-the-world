@@ -17,10 +17,32 @@
    ]
   },
   "talk": {
-   "von": 4,
-   "bilder": 4,
-   "ms": 132,
-   "schleife": true
+   "von": 16,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   },
   "kaugummi": {
    "von": 8,
@@ -59,6 +81,18 @@
     3,
     3
    ]
+  },
+  "ruhe_gemalt": {
+   "von": 12,
+   "bilder": 4,
+   "ms": 368,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 4,
+   "bilder": 4,
+   "ms": 132,
+   "schleife": true
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (empfangsdame) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"

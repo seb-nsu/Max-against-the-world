@@ -35,6 +35,8 @@ WELT3_BEWEGUNGEN = {
     "pixel": ["kabel", "morse", "ohrfeige", "schieben", "tasse", "tragen", "vom_schrank_fallen"],
 }
 IMMER = {"idle", "talk"}
+# Sicherung der gemalten Ruhebilder für tools/mund_hand.py (Quelle, wird nie abgespielt)
+QUELLEN = {"ruhe_gemalt"}
 # Bild-Varianten einer Figur (CQFigur.grafik_laden)
 VARIANTEN = {"kalle_ohne_laptop", "max_ente", "mutti_aus", "opa_hologramm", "schmidt_ohne_brille"}
 
@@ -58,6 +60,7 @@ ZURUECKGESTELLT = {
     "schmidt/walk": "Schmidt geht im Skript nirgends hin",
     "kalle_ohne_laptop/idle": "Stand ohne Laptop ist nur die Quelle der Gesten im Kalle-Blatt",
     "kalle_ohne_laptop/talk": "wie idle",
+    "kalle_ohne_laptop/reden_pose": "wie idle (altes Reden, seit den Mundstufen 8.12. als reden_pose)",
 }
 
 # Effekte außerhalb von Welt 3 ohne Aufruf (R5-AN-16, AP-25 Entscheidung 191): warten auf das Finale bzw. ein
@@ -105,6 +108,8 @@ def main() -> int:
         geladen = fig not in VARIANTEN or fig in skripte
         for n in WELT3_BEWEGUNGEN.get(fig, list(d["animationen"])):
             schluessel = f"{fig}/{n}"
+            if n in QUELLEN:
+                continue
             if n == "walk" and fig not in ("max", "pixel", "schwarze_katze"):   # die Katze läuft per _katze_schleife
                 da = geladen and fig in gehen
             else:
