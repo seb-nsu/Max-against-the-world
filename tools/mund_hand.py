@@ -198,11 +198,13 @@ def _alwin():
 
 
 def _archimedes():
-    # Ruhebild: Mund offen im Bart (Zeilen 48 bis 51, x 84 bis 93) = offen; darüber die Oberlippe
-    bart = (192, 203, 220, 255); dunkel = {(24, 20, 37), (62, 39, 49)}
-    zu = _ersetzen("archimedes", 84, 48, 93, 51, dunkel, bart)
-    zu.update(_zeile(48, 85, 91, DUNKEL))
-    halb = _ersetzen("archimedes", 84, 50, 93, 51, dunkel, bart)
+    # Ruhebild: offener Mund (dunkel, Zeilen 48 bis 50, x 84 bis 95) unter dem Schnurrbart = offen; zu und halb
+    # mit Unterlippe in Hautfarbe statt Bart (Sebastian 8.12.), Kinnkante Zeile 51 bleibt
+    haut = (228, 166, 114, 255); lippe = (194, 133, 105, 255)
+    b = _ruhe0("archimedes")
+    zu = {(x, y): haut for y in (48, 49, 50) for x in range(85, 96) if b[y, x, 3]}
+    zu.update(_zeile(48, 85, 94, DUNKEL)); zu.update(_zeile(49, 86, 93, lippe))
+    halb = dict(zu); halb.update(_zeile(49, 87, 92, INNEN))
     return {"feld": _feld(89, 49), "zu": zu, "halb": halb, "offen": {}}
 
 
