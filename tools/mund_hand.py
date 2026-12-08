@@ -292,15 +292,6 @@ def _geier():
     return {"feld": _feld(54, 17), "zu": {}, "halb": halb, "offen": offen}
 
 
-def _archimedes_handtuch():
-    # wie Archimedes: Ruhebild schimpft mit offenem Mund im Bart (Zeilen 41 bis 43, x 140 bis 147) = offen
-    bart = (192, 203, 220, 255); dunkel = {(24, 20, 37), (62, 39, 49), (255, 255, 255)}
-    zu = _ersetzen("archimedes_handtuch", 140, 41, 147, 43, dunkel, bart)
-    zu.update(_zeile(41, 141, 146, DUNKEL))
-    halb = _ersetzen("archimedes_handtuch", 140, 43, 147, 43, dunkel, bart)
-    return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": {}}
-
-
 def _max():
     # Profil nach rechts, Mundstrich Zeile 49 (x 207 bis 209) an der Kante; halb wie im alten talk gemalt
     rot = (162, 38, 51, 255)
@@ -309,6 +300,83 @@ def _max():
     offen.update({(206, 50): DUNKEL, (207, 50): rot, (208, 50): rot, (209, 50): DUNKEL,
                   (207, 51): DUNKEL, (208, 51): rot, (209, 51): DUNKEL, (208, 52): DUNKEL})
     return {"feld": _feld(207, 50), "zu": {}, "halb": halb, "offen": offen}
+
+
+# --- 8.12., Nacharbeit nach Sebastians Durchsicht der GIFs: Münder als kleine Karten ---
+def _karte(x0, y0, zeilen, farben):
+    """Zeilen ab (x0, y0); jedes Zeichen ist ein Schlüssel in farben, '.' lässt das Pixel, wie es ist."""
+    return {(x0 + i, y0 + j): farben[z] for j, zeile in enumerate(zeilen) for i, z in enumerate(zeile) if z != "."}
+
+
+ROT = (162, 38, 51, 255)
+
+
+def _kalle():
+    # Mund mit Zähnen (Zeile 41, x 83/84) unter dem Bartschatten, darunter das Mikrofon
+    f = {"d": DUNKEL, "z": ZAHN, "i": INNEN, "r": ROT}
+    zu = _karte(80, 41, ["ddddd"], f)
+    offen = _karte(80, 41, ["dzzzzd", "irrri", ".iri"], f)
+    return {"feld": _feld(83, 42), "zu": zu, "halb": {}, "offen": offen}
+
+
+def _gerd_glueck():
+    # Profil-Grinsen mit Zähnen (x 85 bis 90, Zeilen 34 bis 39) an der Kante x 91; zu: Lippen geschlossen
+    haut = (236, 180, 152, 255); f = {"h": haut, "d": DUNKEL, "z": ZAHN, "i": INNEN, "r": ROT}
+    zu = _karte(85, 34, ["hhhh", "hhhhhh", "hhhhhh", "dddddd", "hhhhhh", ".hhhhh"], f)
+    halb = _karte(85, 34, ["hhhh", "hddddd", "hzzzzz", "hiiiii", "hddddd", ".hhhhh"], f)
+    offen = _karte(85, 34, ["hhhh", "hddddd", "hzzzzz", "hiiiii", "hirrri", ".ddddd"], f)
+    return {"feld": _feld(88, 37), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _zappmann():
+    # Grinsen mit Zähnen (Zeilen 35 bis 37, x 105 bis 112), Kante x 113
+    haut = (230, 176, 146, 255); f = {"h": haut, "d": DUNKEL, "i": INNEN, "r": ROT}
+    zu = _karte(105, 35, ["ddddddd", ".hhhhhh", "..hhhhh"], f)
+    halb = _karte(105, 35, [".......", "..iiiii", "..ddddd"], f)
+    offen = _karte(105, 35, [".......", "..iiiii", "..rrrrr", "..dddd"], f)
+    return {"feld": _feld(108, 36), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _oma():
+    # Mundstrich Zeile 42 (x 88 bis 93), Kante x 94; offen wie im alten talk gemalt
+    f = {"d": (16, 6, 13, 255), "i": INNEN, "r": ROT}
+    halb = _karte(89, 42, ["iiiid", ".ii"], f)
+    offen = _karte(89, 42, ["iiiid", "irri", ".ii"], f)
+    return {"feld": _feld(91, 43), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _super_siegfried():
+    # Mundstrich Zeile 47 (x 86 bis 92); der Mund öffnet nach oben (Oberlippe), unten bleibt der Strich
+    f = {"d": DUNKEL, "i": INNEN, "r": ROT, "l": (62, 39, 49, 255)}
+    halb = _karte(86, 46, ["diiiiid"], f)
+    offen = _karte(86, 45, [".ddddd.", "diiiiid", "drrrrrd", ".ddddd"], f)
+    return {"feld": _feld(89, 46), "zu": {}, "halb": halb, "offen": offen}
+
+
+def _wonder_wilma():
+    # Ruhebild ohne Mund; Profil nach rechts, Kante x 120
+    f = {"l": (82, 41, 36, 255), "i": INNEN, "r": ROT}
+    zu = _karte(114, 78, ["llll"], f)
+    halb = _karte(114, 78, ["iiii", ".rr"], f)
+    offen = _karte(113, 78, ["iiiiii", "irrrri", ".iiii"], f)
+    return {"feld": _feld(116, 79), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _toadi():
+    # dicker Mundstrich Zeilen 45/46 (x 51 bis 55) im weißen Gesicht
+    weiss = (252, 246, 236, 255); f = {"w": weiss, "d": (45, 31, 37, 255), "i": INNEN, "r": (176, 70, 82, 255)}
+    zu = _karte(52, 45, ["wwww"], f)
+    halb = _karte(51, 46, ["drrrd", ".ddd"], f)
+    offen = _karte(51, 46, ["diiid", "drrrd", ".ddd"], f)
+    return {"feld": _feld(53, 46), "zu": zu, "halb": halb, "offen": offen}
+
+
+def _archimedes_handtuch():
+    # Ruhebild schimpft mit offenem Mund im Bart (Zeilen 41 bis 43, x 140 bis 148) = offen
+    f = {"b": (192, 203, 220, 255), "d": DUNKEL, "i": INNEN}
+    zu = _karte(140, 41, ["bbbbbbbb", "bdddddddb", "bbbbbbbbb"], f)
+    halb = _karte(140, 41, ["bbbbbbbb", "bdddddddb", "bbiiiiibb"], f)
+    return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": {}}
 
 
 MUENDER = {"cicero": _cicero(), "tiro": _tiro(), "brian": _brian(), "hermes": _hermes(), "humbert": _humbert(),
@@ -324,7 +392,9 @@ MUENDER.update({"alwin": _alwin(), "archimedes": _archimedes(), "leonidas": _leo
                 "smaugi": _smaugi(), "steinmetz": _steinmetz()})
 MUENDER["opa"] = _opa()   # 8.12.
 MUENDER["max"] = _max()
-MUENDER.update({"geier": _geier(), "archimedes_handtuch": _archimedes_handtuch()})
+MUENDER.update({"geier": _geier(), "archimedes_handtuch": _archimedes_handtuch(), "kalle": _kalle(),
+                "gerd_glueck": _gerd_glueck(), "zappmann": _zappmann(), "oma": _oma(),
+                "super_siegfried": _super_siegfried(), "wonder_wilma": _wonder_wilma(), "toadi": _toadi()})
 # 8.12.: Mundstrich im Ruhebild (Zeile, x von, x bis); Fächerwedler in Gelb ist der Kopf von faecherwedler
 MUENDER.update({f: _nach_strich(*v) for f, v in {"grimmzahn": (71, 67, 73), "stabmacher": (32, 122, 125),
                                                  "gepard": (26, 108, 111), "faecherwedler_gelb": (46, 54, 58),
