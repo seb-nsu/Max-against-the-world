@@ -51,6 +51,17 @@ Seit dem 6. Dezember 2026 liegt für jede Kennung eine Datei in `game/audio/`: 3
 - **Bekannte Grenzen:** Kurze Bediengeräusche (Klick, Seite, Rimshot) kann ein Musikmodell schlecht; sieben Geräusche kamen beim ersten Versuch stumm heraus. Für solche Laute sind CC0-Sammlungen (Kenney) die bessere Quelle. Die fünf Leitmotiv-Töne stecken in keinem Stück (Text-Prompts können keine Melodie vorgeben, siehe „Leitmotiv“). `w4_mitternacht` hält das Tempo nicht taktgenau; die Taktmarken für das Rhythmus-Minispiel sind noch nicht nachgemessen. Das Goblin-Lied muss den Passwort-Teil verständlich singen (S18, Hörtest offen). Raummusik (Titel, Gegenwart, Welt 1–4, Finale-Maschine) ist 60 s lang und in der `.import` auf `loop=true` gestellt; weil die Entwürfe am Ende ausblenden, entsteht beim Neustart eine kleine Lücke. Für die finale Fassung echte Schleifen erzeugen.
 - **Lizenz (Stand 6. Dezember 2026, offen):** Der Code von ACE-Step 1.5 steht unter MIT. Für die Gewichte gibt es noch keine LICENSE-Datei im Hugging-Face-Repository; das Team hat in der Diskussion 27 geantwortet, es werde eine MIT-Lizenz ergänzen und das Modell dürfe kommerziell genutzt werden, schriftlich bestätigt ist das nicht, Fragen zu Trainingsdaten und VAE sind unbeantwortet ([Diskussion 27](https://huggingface.co/ACE-Step/Ace-Step1.5/discussions/27)). Bis das geklärt ist, gehen diese Dateien nicht in eine Veröffentlichung (Demo, Steam). Vor der finalen Nutzung: LICENSE-Datei und Modellkarte vom Erzeugungstag neben die Musik legen, in die Credits eintragen und im Steam-Formular als KI-Musik offenlegen.
 
+### Runde 4 (8. Dezember 2026)
+
+Nach Sebastians Bewertung auf der ersten Hörseite (23 gut, 86 nachbessern) gab es für jede „nachbessern“-Spur neue Fassungen auf einer zweiten Hörseite (https://claude.ai/artifact/V2zpyfuGjkSA6PnVYRjtVR, Wahl im Dokument `auswahl/runde4` der Seite). Alle Spuren sind gewählt und übernommen.
+
+- **Musik:** drei Seeds je Stück mit genaueren Prompts, 72 Sekunden erzeugt und daraus eine Schleife auf ganze Takte geschnitten (rund 58 Sekunden, Naht mit 1,5 Sekunden Überblendung), damit beim Neustart keine Lücke entsteht. `w4_mitternacht` misst nach dem Schnitt 118 BPM, erster Schlag 0,02 Sekunden nach Dateianfang (eingetragen in `zombie_tanz.gd`).
+- **Lieder mit Figurenstimmen:** Die Liedzeilen singen jetzt die Fish-Stimmen der Figuren (Drama 3, zusammen 0,05 $): die Goblins mit Gollos Stimme, tiefer gestellt (GO1 0,90, GO2 0,80, dazu eine hellere Stimme im Chor), Waldemar mit seiner eigenen. Die Zeilen sind auf ganze Takte gedehnt und im Takt über ein Instrumental gelegt: `w1_bergwerk` bei den Goblins, ein neu erzeugtes Walzer-Instrumental (92 BPM, 3/4) bei Waldemar. Im Abspann läuft dieselbe Datei wie im Zauberwald, also mit dem Text aus dem Wald; die Abspann-Zeilen (FI_ABSP_WAL_0160 bis 0190) haben noch keinen eigenen Gesang.
+- **Geräusche:** ACE-Step lieferte für Geräusche oft Musik oder Stille, Fish-Geräusche gehen nur über das Abo-Guthaben (5.000 Credits je Geräusch). Deshalb sind alle Geräusche und die Lachkonserve mit **Stable Audio 3 Small SFX** erzeugt (lokal in ComfyUI, `stable_audio_3_small_sfx.safetensors` mit Textencoder `t5gemma_b_b_ul2.safetensors` aus Comfy-Org/stable-audio-3; 8 Schritte, cfg 1, Sampler lcm; Prompt endet auf „Length: N seconds“; Stability AI Community License, Ergebnisse kommerziell nutzbar unter 1 Mio. $ Jahresumsatz). Kostenlos, rund eine Sekunde für vier Fassungen. Prompts wie in der Geräusch-Tabelle; Stille vorn und hinten abgeschnitten, Dauergeräusche als Schleife mit 2 Sekunden Überblendung. **Schritte:** echte Gehgeräusche auf dem jeweiligen Boden erzeugt (Kind in Turnschuhen auf Wollteppich, auf Steinplatten mit kurzem Hall, in losem Wüstensand, auf einer Erdbahn mit Kies; Katze auf alten Dachbodendielen; Turnschuh-Quietschen auf der Disco-Tanzfläche), daraus der kräftigste Einzelschritt geschnitten (höchstens 0,3 Sekunden, Pfoten 0,18). Das Stadion hat jetzt einen eigenen Boden `schritt_erde` statt Stein.
+- **Ablage:** Skripte und Rohdateien in `E:\Claude\Spiele-Basis\assets\max\generiert\ace-step\2026-12-08\` (`_auftrag\runde4_*.py`, `_auftrag\sfx_sa3*.py`, `_auftrag\sfx_schritte.py`), die zugeschnittenen OGG aller Fassungen in `arbeit/ton-runde4/ogg/` (nicht im Repo).
+- **w4_savanne:** auf Sebastians Wunsch („mehr Naturdoku-Thema“) in einer fünften Runde neu erzeugt: Orchester im Stil einer Tierdokumentation mit Hörnern, afrikanischer Perkussion, Marimba und Kalimba, 85 BPM, D-Dur, als Schleife geschnitten.
+- **Offen:** Sebastians Notizen zu `speichern` (klingt zu ähnlich wie `notiz`) und zu den Schritten; nachgebessert wird nach dem Anspielen. Die zehn Streich-Vorschläge aus dem Thread sind noch nicht entschieden.
+
 ## Prompt-Regeln
 
 | Art | Aufbau | Länge |
@@ -157,19 +168,20 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| schritt_teppich | Single footstep of a sneaker on thick living room carpet, soft and muffled, 0.3 seconds | Max läuft, Wohnzimmer |
-| schritt_stein | Single footstep of a sneaker on a stone castle floor, light scuff with a little room echo, 0.3 seconds | Max läuft, Räume mit Steinboden (Welt 1: Turmkeller, Abstellkammern, Thronsaal; Welt 2: alle außer Nil-Delta, Sphinx und Grabhügel) |
-| pfoten_holz | Single soft cat paw step on old wooden attic floorboards, very quiet, 0.2 seconds | Pixel läuft, Dachboden und Treppenhaus |
-| pixel_miau | Annoyed grumpy house cat meow, short and complaining, 1 second | Pixel kann oder will etwas nicht (nehmen, Tür, Figur); Minkas „Miau“ (Welt 1) |
-| pixel_schnurren | Contented house cat purring close to the microphone, steady relaxed purr, 3 seconds | Prolog, Pixel schläft („Er schnurrt im Schlaf“); Minkas „Mrrr“ (Welt 1) |
-| pixel_fauchen | Angry cat hiss, short and sharp, 0.8 seconds | Minkas „Chhh!“ und der Schwan (Welt 1), das „Fsssch“ des Hofkaters (Welt 2) |
-| dosenoeffner | Manual can opener cranking around a tin of tuna, metallic ratcheting clicks, ending with a soft hiss as the lid lifts, 3 seconds | Prolog, Max öffnet die Thunfischdose („Und … Zisch.“) |
-| fernseher_an | Old CRT television switched on, mechanical click, rising high-pitched whine and crackle of static, 2.5 seconds | Prolog: Fernseher im Wohnzimmer benutzen; auf dem Dachboden, wenn das Bild da ist |
-| kanal_rauschen | Old TV channel knob turned, mechanical clunk and a short burst of static between channels, 1 second | Drehknopf am Zapp-O-Mat benutzen (Prolog, Zwischenspiele, Hilferuf im Finale); Max' Griff zum Knopf vor dem Supermarkt |
-| uhr_ticken | Old wall clock ticking slowly in a quiet living room, steady tick tock, soft room tone, seamless loop | Grundatmosphäre der Gegenwart: Wohnzimmer, Treppenhaus, Dachboden (Schleife) |
-| schnarchen | Comical cartoon snore, slow deep inhale snore and a whistling exhale, 4 seconds | Welt 1, die schnarchende Beule im Teppich (Wasserschloss); Welt 2, Ciceros Rede im Zeitraffer; Welt 4, das Nashorn (NAS). Hieß `opa_schnarchen`; Opa schläft im Spiel aber nie |
-| kuehlregal | Supermarket refrigerated shelves at night, low steady compressor hum and faint fluorescent buzz, seamless loop | Finale, Supermarkt-Eingang (statt Musik, Schleife) |
-| tuergong | Supermarket automatic door chime, two soft electronic ding dong notes, 1.5 seconds | Finale, Supermarkt-Eingang: beim Schnitt vor die Tür und wenn sie aufgleitet |
+| schritt_teppich | Light footsteps of a child wearing sneakers walking slowly across a thick soft wool carpet in a quiet living room, muffled soft thuds, no echo, close perspective; one step cut out, at most 0.3 seconds | Max läuft, Wohnzimmer |
+| schritt_stein | Light footsteps of a child wearing rubber-soled sneakers walking on large stone floor tiles in an old castle hall, soft scuffing taps with a short stone room echo; one step cut out, at most 0.3 seconds | Max läuft, Räume mit Steinboden (Welt 1: Turmkeller, Abstellkammern, Thronsaal; Welt 2: alle außer Nil-Delta, Sphinx, Grabhügel und Stadion) |
+| schritt_erde | Light footsteps of a child wearing sneakers walking on a packed dirt running track with a little loose gravel, dry crunchy scuffs, outdoors in a large open stadium, no echo; one step cut out, at most 0.3 seconds | Max läuft im Stadion (Welt 2) |
+| pfoten_holz | A small house cat walking softly across old wooden attic floorboards, very light paw pads tapping and a faint creak of the boards, close, quiet; one step cut out, at most 0.18 seconds | Pixel läuft, Dachboden und Treppenhaus |
+| pixel_miau | cat meow annoyed | Pixel kann oder will etwas nicht (nehmen, Tür, Figur); Minkas „Miau“ (Welt 1) |
+| pixel_schnurren | cat purr close | Prolog, Pixel schläft („Er schnurrt im Schlaf“); Minkas „Mrrr“ (Welt 1) |
+| pixel_fauchen | cat hiss short | Minkas „Chhh!“ und der Schwan (Welt 1), das „Fsssch“ des Hofkaters (Welt 2) |
+| dosenoeffner | manual can opener cranking around a tin lid, then a soft hiss | Prolog, Max öffnet die Thunfischdose („Und … Zisch.“) |
+| fernseher_an | old CRT television turning on with a high whine | Prolog: Fernseher im Wohnzimmer benutzen; auf dem Dachboden, wenn das Bild da ist |
+| kanal_rauschen | TV channel switching static burst | Drehknopf am Zapp-O-Mat benutzen (Prolog, Zwischenspiele, Hilferuf im Finale); Max' Griff zum Knopf vor dem Supermarkt |
+| uhr_ticken | clock ticking in a quiet living room | Grundatmosphäre der Gegenwart: Wohnzimmer, Treppenhaus, Dachboden (Schleife) |
+| schnarchen | soft comical snoring, slow and steady | Welt 1, die schnarchende Beule im Teppich (Wasserschloss); Welt 2, Ciceros Rede im Zeitraffer; Welt 4, das Nashorn (NAS). Hieß `opa_schnarchen`; Opa schläft im Spiel aber nie |
+| kuehlregal | supermarket refrigerated shelf hum, low and steady, loop | Finale, Supermarkt-Eingang (statt Musik, Schleife) |
+| tuergong | supermarket entrance door chime, two soft electronic notes | Finale, Supermarkt-Eingang: beim Schnitt vor die Tür und wenn sie aufgleitet |
 
 **Welt 1**
 
@@ -188,7 +200,7 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 
 | Kennung | Geräusch (Prompt) | Einsatz |
 | --- | --- | --- |
-| sand_schritte | Single footstep in dry desert sand, soft crunch, 0.3 seconds | Max und Pixel laufen, Ägypten, Außenräume (Nil-Delta, Sphinx) |
+| sand_schritte | Light footsteps walking slowly through dry loose desert sand, soft grainy crunch and shifting sand under each step, outdoors, no wind; one step cut out, at most 0.3 seconds | Max und Pixel laufen, Ägypten, Außenräume (Nil-Delta, Sphinx) |
 | krokodil_platschen | Large crocodile head rising out of a river, heavy water splash and dripping, 2 seconds | Nil-Delta, Sobek hebt den Kopf aus dem Wasser |
 | sanduhr | Fine sand trickling steadily through a large hourglass, soft continuous hiss, 3 seconds | Zeitfähre, während der Überfahrt; die Sanduhren an den drei Stegen benutzen |
 | stein_schleifen | Stonemason chiseling and grinding a stone slab, scraping and tapping, 3 seconds | Grabhügel, der Steinmetz macht den Grabstein |
@@ -227,7 +239,7 @@ Jedes Geräusch hat eine Kennung; die Datei heißt `audio/geraeusche/<Kennung>.o
 | zombie | Cartoon zombie groan, low drawn-out moan, comedic not scary, 2 seconds | Musikvideo-Friedhof: Laut der Zombies statt einer Stimme, Zusammenstoß am Ende des Rhythmus-Minispiels |
 | loewe | Lion roar, short and theatrical, slightly comic, 2 seconds | Tiertort Savanne, Laut des Löwen statt einer Stimme |
 | takt | Single dry rimshot click, one hit, very short, 0.2 seconds | Rhythmus-Minispiel, jeder Schlag; entfällt, sobald `w4_mitternacht` den Takt selbst trägt |
-| tanz_schritt | Single sneaker squeak on a shiny disco dance floor, 0.4 seconds | Rhythmus-Minispiel, Max tritt gegen den Takt auf |
+| tanz_schritt | A child in rubber sneakers dancing on a shiny glossy disco dance floor, short sharp sneaker squeaks and light stomps on the smooth floor, indoor club, close; one squeak cut out, at most 0.4 seconds | Rhythmus-Minispiel, Max tritt gegen den Takt auf |
 | comic_schlag | Cartoon anvil landing on someone, heavy metallic bonk with a springy boing, 1 second | Kapitolis, der Amboss trifft Pixel |
 | lichtroehre | Fluorescent tube flickering on with a buzz, then swung through the air like a sword with a humming whoosh, 2 seconds | Lichtröhre Deluxe: jede Benutzung, auch der Röhren im Glücksrad-Studio, in der Savanne und in Kapitolis |
 | muellpresse | Rusty trash compactor walls grinding together, metal creaking and plastic video cassettes crunching, 4 seconds | Kellerarchiv, Müllpresse: benutzen, und wenn die Wände sich bewegen |

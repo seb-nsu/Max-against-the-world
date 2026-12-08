@@ -11,9 +11,11 @@ extends RefCounted
 ## eintragen, den Abstand vom Dateianfang bis zum ersten Schlag als VERSATZ (04-audio.md, Tempo
 ## im Rhythmus-Minispiel). Die Runde startet das Stück dann von vorn.
 
+## Gemessen am 8.12.2026 an der gewählten Fassung (Runde 4, Schleife auf ganze Takte): 118 BPM,
+## erster Schlag 0,02 s nach Dateianfang.
 const BPM := 118.0
 ## Sekunden vom Anfang des Musikstücks bis zum ersten Schlag
-const VERSATZ := 0.0
+const VERSATZ := 0.02
 ## Schläge zum Einzählen (zählen nicht), danach die Runde
 const EINZAEHLEN := 4
 const SCHLAEGE := 24
