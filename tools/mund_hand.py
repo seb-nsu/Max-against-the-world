@@ -354,12 +354,11 @@ def _super_siegfried():
 
 
 def _wonder_wilma():
-    # Ruhebild ohne Mund; Profil nach rechts, Kante x 120
-    f = {"l": (82, 41, 36, 255), "i": INNEN, "r": ROT}
-    zu = _karte(114, 78, ["llll"], f)
-    halb = _karte(114, 78, ["iiii", ".rr"], f)
-    offen = _karte(113, 78, ["iiiiii", "irrrri", ".iiii"], f)
-    return {"feld": _feld(116, 79), "zu": zu, "halb": halb, "offen": offen}
+    # Lippen an der Profilkante (x 118 bis 120, Zeilen 75 bis 77), Mundstrich Zeile 76; links das Lächeln
+    lippe = (189, 112, 100, 255); f = {"d": DUNKEL, "i": INNEN, "r": ROT, "l": lippe}
+    halb = _karte(118, 76, ["dii"], f)
+    offen = _karte(117, 76, ["diii", ".dri", "..l"], f)
+    return {"feld": _feld(119, 76), "zu": {}, "halb": halb, "offen": offen}
 
 
 def _toadi():
@@ -372,10 +371,12 @@ def _toadi():
 
 
 def _archimedes_handtuch():
-    # Ruhebild schimpft mit offenem Mund im Bart (Zeilen 41 bis 43, x 140 bis 148) = offen
-    f = {"b": (192, 203, 220, 255), "d": DUNKEL, "i": INNEN}
-    zu = _karte(140, 41, ["bbbbbbbb", "bdddddddb", "bbbbbbbbb"], f)
-    halb = _karte(140, 41, ["bbbbbbbb", "bdddddddb", "bbiiiiibb"], f)
+    # Ruhebild schimpft: offener Mund (dunkel, Zeilen 42 und 43, x 140 bis 147) unter dem Schnurrbart,
+    # darunter Kinn und Bart. zu und halb: Unterlippe in Hautfarbe statt Bart, Kante x 148 bleibt
+    haut = (228, 166, 114, 255); lippe = (194, 133, 105, 255)
+    zu = {(x, y): haut for y in (42, 43) for x in range(140, 148)}
+    zu.update(_zeile(42, 141, 147, DUNKEL)); zu.update(_zeile(43, 141, 146, lippe))
+    halb = dict(zu); halb.update(_zeile(43, 142, 146, INNEN))
     return {"feld": _feld(144, 42), "zu": zu, "halb": halb, "offen": {}}
 
 
