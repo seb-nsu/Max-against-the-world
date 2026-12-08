@@ -208,13 +208,13 @@ func _durchlauf() -> void:
 	await S.regel("benutzen", "startlinie")
 	_pruefe(Z.geloest("R13") and _hat("olivenkranz") and _hat("paraden_plan"), "R13 Finaltag")
 	var klaenge: Array = root.get_node("Klang").protokoll
-	var fehlt := ["geraeusch/zeitfaehre", "geraeusch/sanduhr", "musik/w2_fuenfkampf", "geraeusch/stadion_jubel", "atmo/stadion_jubel", "atmo/w2_atmo", "geraeusch/badewanne", "geraeusch/diskus"].filter(
+	var fehlt := ["geraeusch/zeitfaehre", "geraeusch/sanduhr", "geraeusch/stadion_jubel", "atmo/stadion_jubel", "atmo/w2_atmo", "geraeusch/badewanne", "geraeusch/diskus"].filter(
 		func(k): return not k in klaenge
 	)
 	_pruefe(
 		fehlt.is_empty(),
 		(
-			"Ton in Welt 2: Fähre, Sanduhr, Fünfkampf-Stück, Jubel, Atmosphäre, Wanne, Diskus %s"
+			"Ton in Welt 2: Fähre, Sanduhr, Jubel, Atmosphäre, Wanne, Diskus %s"
 			% [fehlt]
 		)
 	)

@@ -21,7 +21,7 @@ const ZEILE := {
 	"P0_DACH_MAX_0280": "dosenoeffner",  # „Und … Zisch.“
 	"P0_DACH_OPA_0500": "fernseher_an",  # „Das Bild ist da!“
 	"P0_DACH_MAX_0213": "pixel_schnurren",  # „Er schnurrt im Schlaf.“
-	"FI_ABSP_NAR_0010": "kanal_rauschen",  # Max dreht im Vorbeigehen am Knopf
+	"FI_ABSP_NAR_0010": "umschalten",  # Max dreht im Vorbeigehen am Knopf
 	"FI_SUPM_NAR_0050": "tuergong",  # Schnitt vor die Ladentür
 	"FI_SUPM_NAR_0090": "tuergong",  # „Die Tür gleitet auf.“
 	# Welt 1
@@ -114,13 +114,12 @@ const LAUT_TONHOEHE := {"XXL": 0.65}
 
 ## Laut zusätzlich zur Stimme: Abschnitt → Kürzel → Kennung
 const LAUT_DAZU := {
-	"welt-3": {"OPA": "hologramm"},
 }
 
 const OBJEKT := {
 	# Gegenwart
 	"fernseher": "fernseher_an",
-	"drehknopf": "kanal_rauschen",
+	"drehknopf": "umschalten",
 	# Welt 2
 	"sanduhr": "sanduhr",
 	"sanduhr_olympia": "sanduhr",
@@ -172,8 +171,6 @@ const SCHRITT_MAX := {
 	"werkstatt": "schritt_stein",
 }
 const SCHRITT_PIXEL := {
-	"dachboden": "pfoten_holz",
-	"treppenhaus": "pfoten_holz",
 	"nil_delta": "sand_schritte",
 	"sphinx": "sand_schritte",
 }

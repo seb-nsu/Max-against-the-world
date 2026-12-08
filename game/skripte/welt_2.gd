@@ -1928,7 +1928,6 @@ func benutzen_wurfhebel(_obj, _x) -> bool:
 		GEWICHT, _liste("W2_KORB"), int(Zustand.wert("W2_WINKEL", CQHebel.MITTEL))
 	)
 	var feld := Spiel.minispiel_oeffnen(HEBEL_FELD)
-	Klang.musik("w2_fuenfkampf")
 	feld.zeigen(hebel, _hebel_taschen())
 	var ende := ""  # "treffer", "nachsicht" (Tag 1 endet) oder "zu" (später weiter)
 	while ende.is_empty():
@@ -2777,7 +2776,6 @@ func _rede_ringen() -> bool:
 	await _szene(["W2_RING_CIC_0010", "W2_RING_MAX_0020"])
 	var ringen := CQRedeRingen.new(_liste("W2_KONTER"), PASSEND)
 	var feld := Spiel.minispiel_oeffnen(RINGEN_FELD)
-	Klang.musik("w2_fuenfkampf")
 	feld.zeigen(ringen, KONTER_ZEILE)
 	var nachsicht := false
 	while not ringen.gewonnen():

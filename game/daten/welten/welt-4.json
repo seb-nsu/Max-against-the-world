@@ -15,7 +15,7 @@
    ],
    "erreichbar_ab": "start",
    "musik": "w4_testbild",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Balken durcheinander",
     "Balken geordnet",
@@ -60,7 +60,7 @@
    ],
    "erreichbar_ab": "R1",
    "musik": "w4_gluecksrad",
-   "atmo": "w4_atmo"
+   "atmo": "keine"
   },
   {
    "id": "sitcom_kueche",
@@ -79,7 +79,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "w4_sitcom",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Keksdose ganz",
     "Scherben am Boden",
@@ -104,7 +104,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "w4_savanne",
-   "atmo": "w4_atmo"
+   "atmo": "keine"
   },
   {
    "id": "friedhof",
@@ -124,7 +124,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "w4_mitternacht",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Gräber zu mit Händen",
     "Gräber offen"
@@ -143,7 +143,7 @@
    ],
    "erreichbar_ab": "R5",
    "musik": "w4_spukhaus",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Tür zu",
     "Sitcom-Tür eingesetzt"
@@ -161,7 +161,7 @@
    ],
    "erreichbar_ab": "R6",
    "musik": "w4_spukhaus",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Lichterkette aus",
     "Lichterkette blinkt"
@@ -185,7 +185,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "w4_comic",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Amboss auf der Straße",
     "Amboss weg"
@@ -203,7 +203,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "w4_comic",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Bottich zu",
     "Bottich offen"
@@ -226,7 +226,7 @@
    ],
    "erreichbar_ab": "R2",
    "musik": "lied_werbepause",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Couch-Magnet auf dem Podest",
     "Podest leer"
@@ -251,7 +251,7 @@
    ],
    "erreichbar_ab": "R11",
    "musik": "w4_zentrale",
-   "atmo": "w4_atmo"
+   "atmo": "keine"
   },
   {
    "id": "kellerarchiv",
@@ -265,7 +265,7 @@
    ],
    "erreichbar_ab": "R11",
    "musik": "w4_zentrale",
-   "atmo": "w4_atmo"
+   "atmo": "keine"
   },
   {
    "id": "zappmanns_studio",
@@ -279,7 +279,7 @@
    ],
    "erreichbar_ab": "R12",
    "musik": "w4_zappmann",
-   "atmo": "w4_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Quote hoch",
     "Quote eingebrochen"

@@ -60,7 +60,7 @@
    ],
    "erreichbar_ab": "R3b",
    "musik": "w3_basis",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Fenster zu",
     "Fenster offen",
@@ -78,7 +78,7 @@
    ],
    "erreichbar_ab": "R3b",
    "musik": "w3_basis",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Eimer voll",
     "Eimer ausgekippt"
@@ -96,7 +96,7 @@
    ],
    "erreichbar_ab": "start",
    "musik": "w3_unterstadt",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Tür zu",
     "Tür offen"
@@ -170,7 +170,7 @@
    ],
    "erreichbar_ab": "R9a",
    "musik": "w3_labor",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Ausgangstür zu",
     "Ausgangstür offen"
@@ -208,7 +208,7 @@
    ],
    "erreichbar_ab": "R9c",
    "musik": "w3_labor",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Tür zu",
     "Tür offen"
@@ -226,7 +226,7 @@
    ],
    "erreichbar_ab": "R9d",
    "musik": "w3_kern",
-   "atmo": "w3_atmo",
+   "atmo": "keine",
    "zustaende": [
     "Zelle glühend",
     "Zelle vereist",

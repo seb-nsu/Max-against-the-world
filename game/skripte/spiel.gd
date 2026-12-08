@@ -1529,7 +1529,6 @@ func nahansicht_zeigen(id: String) -> void:
 	# man darin lesen kann, bleibt im Inventar oder Notizbuch erreichbar.
 	if testmodus or E.cutscene_skipped:
 		return
-	Klang.geraeusch("nahansicht")
 	in_szene += 1
 	var n := NAHANSICHT.instantiate()
 	add_child(n)
@@ -1797,7 +1796,6 @@ func zapp_bildschirm() -> Vector2:
 ## Welt 1 auf dem Dorfplatz (Ankunft, skript/welt-1.md Abschnitt 1).
 func prolog_beenden() -> void:
 	Klang.geraeusch("zappomat_sog")
-	Klang.musik("zappomat")
 	if not testmodus:
 		await _abreise()
 	prolog_beendet.emit()
@@ -1863,7 +1861,6 @@ func abschnitt_gebaut(ab: String) -> bool:
 ## das Mitbringsel in der Ankunftsszene, das Packen der Reisetasche entscheidet später.
 func zwischenspiel_beginnen(nr: int) -> void:
 	Klang.jingle("welt_geschafft")
-	Klang.geraeusch("werbeblock_start")
 	Klang.musik("werbeblock")
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
@@ -1923,7 +1920,6 @@ func werbeblock_zeigen() -> void:
 ## der Heimkehr-Szene ab).
 func finale_beginnen() -> void:
 	Klang.jingle("welt_geschafft")
-	Klang.geraeusch("werbeblock_start")
 	Klang.musik("werbeblock")
 	if not testmodus:
 		await T.play_transition("tunnel", 1.5, T.PLAY_MODE.OUT)  # R5-AN-78: Kreis schließt sich (OUT deckt zu, IN öffnet)
