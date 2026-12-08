@@ -206,6 +206,13 @@ def _archimedes():
     zu.update(_zeile(48, 85, 94, DUNKEL)); zu.update(_zeile(49, 86, 93, lippe))
     zu.update(_zeile(51, 87, 92, haut)); zu.update(_zeile(52, 89, 91, haut))   # Rest des Schreimunds unten
     zu.update({(93, 51): DUNKEL, (92, 52): DUNKEL})                             # Kinnkante schließen
+    # unter der Lippe Bart wie bei Archimedes mit Handtuch (Sebastian 8.12.)
+    bart = (192, 203, 220, 255); hautfarben = {(228, 166, 114), (194, 133, 105)}
+    for y in range(50, 57):
+        for x in range(84, 95):
+            if (x, y) in zu and zu[(x, y)][:3] in hautfarben or (x, y) not in zu and b[y, x, 3] and tuple(
+                    int(v) for v in b[y, x, :3]) in hautfarben:
+                zu[(x, y)] = bart
     halb = dict(zu); halb.update(_zeile(49, 87, 92, INNEN)); halb.update(_zeile(50, 87, 92, lippe))
     offen = dict(zu); offen.update(_zeile(49, 86, 93, INNEN)); offen.update(_zeile(50, 87, 92, ROT))
     offen[(86, 50)] = INNEN; offen[(93, 50)] = INNEN
