@@ -1,0 +1,112 @@
+{
+ "stand": "stand.png",
+ "winkel": "../../clips/treppe_ab.json",
+ "zyklus": [
+  0,
+  16
+ ],
+ "bilder": 16,
+ "huefte": [
+  60,
+  121
+ ],
+ "huefte_fern_dx": -3,
+ "ober": {
+  "zeilen": [
+   138,
+   152
+  ],
+  "spalten": [
+   52,
+   70
+  ],
+  "laenge": 28
+ },
+ "unter": {
+  "zeilen": [
+   148,
+   170
+  ],
+  "spalten": [
+   49,
+   70
+  ],
+  "laenge": 22
+ },
+ "schuh": {
+  "zeilen": [
+   170,
+   187
+  ],
+  "spalten": [
+   50,
+   82
+  ],
+  "gelenk": [
+   59,
+   171
+  ]
+ },
+ "rumpf_bis": 138,
+ "beinfarbe": [
+  18,
+  78,
+  137
+ ],
+ "beinzone": [
+  116,
+  138
+ ],
+ "fern_dunkel": 0.6,
+ "rand": 16,
+ "ms": 95,
+ "bein_farben": [
+  [
+   18,
+   78,
+   137
+  ],
+  [
+   24,
+   20,
+   37
+  ],
+  [
+   90,
+   105,
+   136
+  ]
+ ],
+ "schuh_farben": [
+  [
+   228,
+   59,
+   68
+  ],
+  [
+   232,
+   183,
+   150
+  ],
+  [
+   24,
+   20,
+   37
+  ],
+  [
+   115,
+   62,
+   57
+  ]
+ ],
+ "umriss": [
+  38,
+  43,
+  68
+ ],
+ "dicke_ober": 14,
+ "dicke_unter": 12,
+ "dicke_saum": 15,
+ "fuss_faktor": 1.0,
+ "bob": "huefte"
+}

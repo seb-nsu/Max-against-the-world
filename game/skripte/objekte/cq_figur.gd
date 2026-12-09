@@ -1231,6 +1231,10 @@ func _stand_takt() -> void:
 		return
 	if is_instance_valid(_schatten):
 		_schatten.position.x = -_schatten_x if sp.flip_h else _schatten_x
+		# Auf der Treppe (CQRaum.stufen_anwenden versetzt das Bild auf die Stufe) mit dem Bild mitgehen; beim
+		# Steigen stehen die Füße auf zwei Stufen, dort kein Schatten
+		_schatten.position.y = sp.position.y
+		_schatten.visible = not animation_prefix.begins_with("treppe")
 	if not is_instance_valid(_atem):
 		return
 	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer

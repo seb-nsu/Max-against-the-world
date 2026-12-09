@@ -1,0 +1,208 @@
+"""Treppen-Gang für Max aus dem Lauf-Rig: Füße per IK auf echte Stufen gesetzt (Sebastian 9.12.).
+
+Vorher: treppe_walk hob den Fuß nur 14 px (im Spiel), die Stufen im Treppenhaus sind 18 bis 29 px hoch; beide Füße
+standen beim Aufsetzen auf einer Höhe, deshalb sank immer ein Fuß in die Stufe oder hing in der Luft.
+
+Hier wird die Bewegung aus der Stufengeometrie gerechnet (Sheet-Pixel, Maßstab im Treppenhaus 0,85):
+- Stufe T = 34 px breit, R = 25 px hoch (Mittel der Stufen im Treppenhaus: 29 und 21 px im Spiel);
+- ein Schritt je Stufe, 8 Bilder je Schritt, 16 je Zyklus; Bild 0 setzt das nahe Bein auf, Bild 8 das ferne;
+- der Standfuß steht flach, die Hüfte bleibt im Bild fest; der Standfuß wandert je Schritt T nach hinten und
+  R nach unten (aufwärts) bzw. oben (abwärts), so steigt der Körper gleichmäßig;
+- der Schwungfuß folgt Stützpunkten, die die Stufenkanten mit Schuhspitze und Ferse frei lassen (geprüft);
+- Knie und Unterschenkel per Zwei-Gelenk-IK (Oberschenkel 28, Unterschenkel 22 px), Knie nach vorn.
+„ab“ ist der eigene Abwärts-Gang (vorwärts hinunter, im Spiel gespiegelt nach links), nicht der Aufwärts-Gang
+rückwärts.
+
+Ausgabe: tools/lauf_rig/clips/treppe_<auf|ab>.json (Winkel), figuren/max/treppe_<auf|ab>.json (Konfiguration),
+figuren/max/treppe_<auf|ab>.png (Streifen über bein_rig.py) und _plan.json (Knöchel je Bild).
+Nach dem Einbau (tools/animation_einbau.py max) schreibt `--tabelle` game/daten/figuren_treppe.json: je Bild der
+Standfuß (Knöchel und Sohle relativ zum Figurenursprung), damit CQRaum den Körper genau auf die Stufe setzt.
+
+Aufruf:  python3 tools/lauf_rig/treppe_rig.py            (Streifen bauen und prüfen)
+         python3 tools/animation_einbau.py max
+         python3 tools/lauf_rig/treppe_rig.py --tabelle   (nach dem Einbau)
+"""
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+WURZEL = Path(__file__).resolve().parents[2]
+LR = WURZEL / "tools" / "lauf_rig"
+FIG = LR / "figuren" / "max"
+SPIEL = WURZEL / "game"
+
+T, R = 34.0, 25.0          # Stufe im Sheet (Spiel / 0,85)
+L1, L2 = 28.0, 22.0        # Ober-, Unterschenkel (konfig.json)
+SOHLE = 15.0               # Knöchel über der Sohle (Stand: Gelenk 171, Boden 186)
+FERSE, SPITZE = 9.0, 23.0  # Schuh hinter / vor dem Knöchel
+KNOECHEL_IN = 10.0         # Knöchel so weit hinter der Stufenvorderkante (Schuh 32 px auf 34 px Stufe)
+N = 8                      # Bilder je Schritt
+# Im Spiel sind die Stufen 26 bis 34 px breit (Schuh 27 px): aufwärts setzt der Knöchel 7 Sheet-px hinter der Kante
+# auf (Ferse steht 2 px über, die Spitze stößt auch auf schmalen Stufen nicht an die nächste Setzstufe); abwärts
+# 10 px, dort steht die Spitze über die Kante der unteren Stufe.
+KNOECHEL_IN_SPIEL = {"auf": 7.0, "ab": 10.0}
+
+# Lage des Knöchels zur Hüfte beim Aufsetzen (x vor, y unter der Hüfte) und Stützpunkte des Schwungfußes
+# (s, Knöchel x, Sohle über der Starttreppe) in Weltkoordinaten der Treppe; Start (KNOECHEL_IN, 0), Ziel zwei
+# Stufen weiter.
+VARIANTEN = {
+    # aufwärts: erst die Ferse heben (Spitze dreht auf der Stufe), dann Knie hoch nach vorn, Fuß über die Kante
+    "auf": {"stufe": +1, "landung": (18.0, 19.0),
+            "bahn": [(0.0, 10, 0, 0.0), (0.1, 11.5, 9, -0.4), (0.2, 16, 16.5, -0.8), (0.32, 18.5, 32, -0.9), (0.4, 21, 44, -0.7), (0.5, 40, 50, -0.4),
+                     (0.75, 58, 58, -0.15), (1.0, 78, 50, 0.0)]},
+    # abwärts: Ferse heben, Fuß gleich nach vorn über die Kante, solange die Hüfte noch hoch ist (g: Körper senkt
+    # sich erst, wenn der Schwungfuß über der Kante ist), dann hinunter, Spitze zuerst
+    "ab": {"stufe": -1, "landung": (18.0, 46.0), "senken": "weich",
+           "bahn": [(0.0, 10, 0, 0.0), (0.12, 12, 9, -0.4), (0.3, 34, 5, -0.2), (0.5, 52, -4, -0.3),
+                    (0.75, 72, -22, -0.4), (0.9, 77.5, -34, -0.3), (1.0, 78, -50, 0.0)]},
+}
+
+
+def pchip(pkte, s):
+    from scipy.interpolate import PchipInterpolator
+    ss = [p[0] for p in pkte]
+    return tuple(float(PchipInterpolator(ss, [p[j] for p in pkte])(s)) for j in (1, 2, 3))
+
+
+def g(v, phase):
+    """Anteil des Höhenwechsels nach dem Bruchteil phase eines Schritts (aufwärts gleichmäßig)."""
+    return phase * phase * (3 - 2 * phase) if v.get("senken") == "weich" else phase
+
+
+def plan(var):
+    """Knöchel je Bild (i = 0..2N-1) für beide Beine relativ zur Hüfte, Fußwinkel, Standbein."""
+    v = VARIANTEN[var]
+    rs = v["stufe"] * R
+    lx, ly = v["landung"]
+    ende_y = ly + rs                     # Hüfte über dem Knöchel am Ende der Standphase
+
+    def bein(phase):
+        if phase < 1.0:                  # Standphase: Fuß flach, wandert nach hinten
+            return (lx - T * phase, ly + rs * g(v, phase), 0.0, True)
+        s = phase - 1.0
+        x, h, f = pchip(v["bahn"], s)
+        hx = KNOECHEL_IN - (lx - T) + T * s   # Hüfte (Welt-x), Start-Knöchel bei KNOECHEL_IN
+        hh = ende_y + rs * g(v, s)      # Hüfte über dem Start-Knöchel
+        dx = x - hx
+        dy = hh - h                     # Knöchel liegt h über dem Start-Knöchel
+        return (dx, dy, f, False)
+
+    out = []
+    for i in range(2 * N):
+        t = i / N
+        out.append({"nah": bein(t % 2.0), "fern": bein((t + 1.0) % 2.0)})
+    return out
+
+
+def ik(dx, dy):
+    d = max(abs(L1 - L2) + 0.5, min(L1 + L2 - 0.01, math.hypot(dx, dy)))
+    phi = math.atan2(dx, dy)
+    alpha = math.acos(max(-1.0, min(1.0, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
+    o = phi + alpha
+    kx, ky = L1 * math.sin(o), L1 * math.cos(o)
+    u = math.atan2(dx - kx, dy - ky)
+    return o, u
+
+
+def pruefen(var, p):
+    """Füße gegen die Stufen: Standfuß flach auf der Stufe, Schwungfuß (Spitze, Ferse, Sohle) über den Kanten."""
+    v = VARIANTEN[var]
+    rs = v["stufe"] * R
+    lx, ly = v["landung"]
+    fehler = []
+    for i, e in enumerate(p):
+        t = i / N
+        # Hüfte in Welt: x = KNOECHEL_IN + T - lx + T*t, Höhe über Stufe 0 = (Knöchel der Landung) ...
+        hx = KNOECHEL_IN + T - lx + T * t
+        hh = SOHLE + rs + ly + rs * (math.floor(t) + g(v, t % 1.0))   # Hüfte über Stufe 0 (Stufe 1 bei rs)
+        for s_ in ("nah", "fern"):
+            dx, dy, f, steht = e[s_]
+            ax, ah = hx + dx, hh - dy - SOHLE   # Knöchel x, Sohle über Stufe 0
+            for px, py in ((ax - FERSE * math.cos(f), ah - FERSE * math.sin(f)), (ax, ah),
+                           (ax + SPITZE * math.cos(f), ah + SPITZE * math.sin(f))):
+                k = math.floor(px / T)
+                stufe = k * rs
+                if py < stufe - 0.6:
+                    fehler.append(f"{var} Bild {i} {s_}: x {px:.0f} Sohle {py:.1f} unter Stufe {stufe:.0f}")
+            if steht:
+                k = math.floor(ax / T)
+                if abs(ah - k * rs) > 0.6 and abs(ah - (k + 1) * rs) > 0.6:
+                    fehler.append(f"{var} Bild {i} {s_}: Standfuß {ah - k * rs:+.1f} neben der Stufe")
+    return fehler
+
+
+def bauen(var):
+    p = plan(var)
+    eintraege = []
+    for e in p + [p[0]]:
+        w = {}
+        for s_ in ("nah", "fern"):
+            dx, dy, f, _ = e[s_]
+            if s_ == "fern":
+                dx += 3.0                         # fernes Hüftgelenk sitzt 3 px weiter hinten (huefte_fern_dx)
+            o, u = ik(dx, dy)
+            w[s_] = [o, u, f]
+        w["nah_arm"] = [0.0, 0.0]; w["fern_arm"] = [0.0, 0.0]; w["rumpf"] = 0.0; w["hoehe"] = 1.0
+        eintraege.append(w)
+    clip = LR / "clips" / f"treppe_{var}.json"
+    clip.write_text(json.dumps(eintraege, indent=0), encoding="utf-8")
+    k = json.loads((FIG / "konfig.json").read_text(encoding="utf-8"))
+    k.update({"winkel": f"../../clips/treppe_{var}.json", "zyklus": [0, 2 * N], "bilder": 2 * N, "ms": 95,
+              "fuss_faktor": 1.0, "bob": "huefte"})
+    (FIG / f"treppe_{var}.json").write_text(json.dumps(k, indent=1), encoding="utf-8")
+    subprocess.run([sys.executable, str(LR / "bein_rig.py"), str(FIG / f"treppe_{var}.json"), f"treppe_{var}"],
+                   check=True)
+    (FIG / f"treppe_{var}_plan.json").write_text(json.dumps(
+        [{s_: [round(x, 2) if isinstance(x, float) else x for x in e[s_]] for s_ in ("nah", "fern")} for e in p],
+        indent=0), encoding="utf-8")
+    return pruefen(var, p)
+
+
+def tabelle():
+    """Nach dem Einbau: Standfuß je Bild in Figurenkoordinaten (Ursprung unten Mitte der Zelle, Sheet-px)."""
+    d = json.loads((SPIEL / "daten" / "figuren" / "max.json").read_text(encoding="utf-8"))
+    cw, ch = d["bild"]; sp = int(d.get("spalten", 10 ** 6))
+    blatt = np.asarray(Image.open(SPIEL / "grafik" / "figuren" / "max.png").convert("RGBA"))
+    k = json.loads((FIG / "konfig.json").read_text(encoding="utf-8"))
+    rand = k.get("rand", 16)
+    hx0, hy0 = k["huefte"][0] + rand, k["huefte"][1] + rand
+    aus = {}
+    for var, anim in (("auf", "treppe_walk"), ("ab", "treppe_ab_walk")):
+        a = d["animationen"][anim]
+        streifen = np.asarray(Image.open(FIG / f"treppe_{var}.png").convert("RGBA"))
+        p = json.loads((FIG / f"treppe_{var}_plan.json").read_text(encoding="utf-8"))
+        n = len(p); bw = streifen.shape[1] // n
+        bilder = []
+        for i in range(n):
+            nr = a["von"] + (a.get("folge") or list(range(a["bilder"])))[i]
+            r_, c_ = divmod(nr, sp)
+            zelle = blatt[r_ * ch:(r_ + 1) * ch, c_ * cw:(c_ + 1) * cw]
+            rig = streifen[:, i * bw:(i + 1) * bw]
+            zy, zx = np.nonzero(zelle[..., 3] > 0); ry, rx = np.nonzero(rig[..., 3] > 0)
+            ox, oy = zx.min() - rx.min(), zy.min() - ry.min()
+            assert (zelle[ry + oy, rx + ox, 3] > 0).all(), f"{anim} Bild {i}: Streifen liegt nicht deckungsgleich"
+            steht = "nah" if p[i]["nah"][3] else "fern"
+            dx, dy = p[i][steht][0], p[i][steht][1]
+            ax = hx0 + dx + ox - cw / 2.0
+            ay = hy0 + dy + oy - ch
+            # [Knöchel x, Sohle y] des Standfußes und welches Bein; Sohle = Knöchel + SOHLE
+            bilder.append([round(ax, 1), round(ay + SOHLE, 1), steht])
+        aus[anim] = {"landung": [0, N], "knoechel_in": KNOECHEL_IN_SPIEL[var], "stufe": [T, R], "bilder": bilder}
+    ziel = SPIEL / "daten" / "figuren_treppe.json"
+    ziel.write_text(json.dumps({"max": aus}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("geschrieben", ziel.relative_to(WURZEL))
+
+
+if __name__ == "__main__":
+    if "--tabelle" in sys.argv:
+        tabelle()
+    else:
+        alle = []
+        for var in VARIANTEN:
+            alle += bauen(var)
+        print("\n".join(alle) or "Füße frei von den Stufenkanten, Standfuß auf der Stufe")
