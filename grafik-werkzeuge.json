@@ -44,6 +44,14 @@
     "xxl_ziege/walk": [
       105,
       "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"
+    ],
+    "pixel/gehen_vorn": [
+      40,
+      "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2), wie tools/schritt.py"
+    ],
+    "pixel/gehen_hinten": [
+      40,
+      "Weg nach hinten: wie gehen_vorn (CX-2), wie tools/schritt.py"
     ]
   },
   "lauf_rig": {
