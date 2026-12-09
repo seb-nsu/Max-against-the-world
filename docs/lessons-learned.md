@@ -751,3 +751,8 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   kaum. Für ein Lauflicht die Birnen außerhalb des Bands abdunkeln (bernsteinfarben, `dunkel`), nicht grau: grau
   wirkt wie kaputte Birnen.
 
+- **Treppen nach dem Weg takten, nicht nach der Zeit, und die Füße rechnen statt schätzen.** Mit Zeittakt passte
+  die Phase der Beine nie zu den Stufen. Bewährt: Bild aus der Position auf der Stufe wählen (ein Schritt je Stufe,
+  Aufsetz-Bild an der Kante), den Körper schon vor dem Aufsetzen auf die neue Stufe heben, und zum Prüfen je Bild
+  die Schuhposition aus dem Sheet gegen die Trittfläche rechnen (Protokoll x, Bild, Sprite-Versatz). Vorher prüfen,
+  ob das Knie im Sheet überhaupt eine Stufenhöhe schafft (Max: 14 px Hub gegen 18 bis 29 px Stufe).

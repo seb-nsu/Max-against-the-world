@@ -152,45 +152,100 @@ func _process(_delta: float) -> void:
 
 ## Treppe in Seitenansicht (Layout „stufen: [[x, y], …]“, vordere Oberkanten der Trittflächen von
 ## unten nach oben): Der Laufweg ist eine glatte Schräge, die Füße sollen aber auf den Stufen stehen.
-## Das Bild der Figur wird dafür senkrecht auf die Trittfläche unter ihr versetzt; in den ersten
-## Pixeln nach einer Stufenkante hebt es sich weich auf die neue Stufe (Schritt statt Rutschen).
-const STUFE_UEBERGANG := 9.0
+## Das Bild der Figur wird dafür senkrecht auf die Trittfläche versetzt, und mit „treppe_walk“ laufen
+## die Beine nach dem Weg statt nach der Zeit: genau ein Schritt je Stufe, der vordere Fuß setzt
+## TREPPE_FUSS px hinter der Stufenkante auf (Sebastian 9.12.: „Schritte passen nicht zu den Stufen“).
+## Nachgemessen 9.12. (Schuhe je Bild im Sheet, Füße gegen die Trittflächen gerechnet, docs/pruefung-
+## 2026-12-09.md Abschnitt 8): Der Körperwechsel auf die neue Stufe liegt um das Aufsetzen herum,
+## aufwärts über STUFE_AUF px, abwärts über STUFE_AB px, und endet STUFE_NACH px nach dem Aufsetzen.
+const STUFE_AUF := 12.0
+const STUFE_AB := 4.0
+const STUFE_NACH := [4.0, 2.0]  # aufwärts, abwärts
+const TREPPE_FUSS := [2.0, 4.0]  # aufwärts, abwärts
+## Bilder von „treppe_walk“, in denen ein Fuß aufsetzt, und wie weit (Sheet-px) dieser Fuß vor der
+## Figurenmitte steht (Max: Bild 0 linker Fuß unter der Mitte, Bild 7 rechter Fuß 8,5 px davor).
+## Gerade Stufen nehmen den Schritt 0 bis 7, ungerade 7 bis zum Ende.
+const TREPPE_LANDUNG := [0, 7]
+const TREPPE_LANDUNG_DX := [0.0, 8.5]
 ## Auf der Treppe geht man langsamer und bedächtiger als auf ebenem Boden.
-const STUFE_TEMPO := 0.5  # 9.12.: vorher 0,7; mit BEINE_MAX_TREPPE etwa ein Tritt je Stufe (75 px/s, Stufen 28 px)
+const STUFE_TEMPO := 0.5  # 9.12.: vorher 0,7
 
 
 func stufen_anwenden() -> void:
 	var st: Array = bauplan().stufen
 	for c in get_characters():
-		var bild := c.get_node_or_null("Sprite2D") as Node2D
+		var bild := c.get_node_or_null("Sprite2D") as Sprite2D
 		if bild == null:
 			continue
 		var p: Vector2 = c.position
 		var dy := 0.0
+		var mit_takt := _hat_animation(c, "treppe_walk")
 		if p.y < float(st[0][1]) and p.x >= float(st[0][0]):
+			var runter := bild.flip_h
+			var e := _treppe_kanten(c, st, runter, mit_takt)
+			var w: float = STUFE_AB if runter else STUFE_AUF
+			var xv: float = p.x + STUFE_NACH[1] if runter else p.x - STUFE_NACH[0] + w
 			var k := 0
-			while k + 1 < st.size() and p.x >= float(st[k + 1][0]):
+			while k + 1 < e.size() and xv >= e[k + 1]:
 				k += 1
 			var ziel := float(st[k][1])
+			var t := 1.0
 			if k > 0:
-				var t := clampf((p.x - float(st[k][0])) / STUFE_UEBERGANG, 0.0, 1.0)
+				t = clampf((xv - e[k]) / w, 0.0, 1.0)
 				ziel = lerpf(float(st[k - 1][1]), ziel, t * t * (3.0 - 2.0 * t))
 			dy = ziel - p.y
-			if k > 0:
+			if k > 0 and not runter:
 				# Beim Hochsteigen hebt sich der Körper kurz etwas über die neue Stufe (Schwung)
-				var t2 := clampf((p.x - float(st[k][0])) / STUFE_UEBERGANG, 0.0, 1.0)
-				dy -= 2.0 * sin(t2 * PI)
+				dy -= 2.0 * sin(t * PI)
+			if mit_takt and c.is_moving:
+				_treppe_takt(c, e, p.x, runter)
 		var s := maxf(absf(c.scale.y), 0.01)
 		bild.position.y = dy / s
 		if "walk_speed_override" in c:
 			c.walk_speed_override = c.walk_speed * STUFE_TEMPO if dy != 0.0 else 0.0
 		# Eigene Treppen-Bewegung („treppe_walk“, Knie hoch), wenn die Figur eine hat
 		var auf_treppe := dy != 0.0 and p.y < float(st[0][1])
-		var praefix := "treppe_" if auf_treppe and _hat_animation(c, "treppe_walk") else ""
+		var praefix := "treppe_" if auf_treppe and mit_takt else ""
 		if c.animation_prefix != praefix:
 			c.animation_prefix = praefix
 			if c.is_moving:
 				c._play_walk(c.position)
+
+
+## Wo die Figur steht, wenn an Stufenkante j der vordere Fuß TREPPE_FUSS px hinter der Kante aufsetzt.
+## Welcher Fuß an welcher Kante aufsetzt, hängt an der Richtung (aufwärts gerade Kanten Bild 0).
+func _treppe_kanten(c: Node, st: Array, runter: bool, mit_takt: bool) -> Array:
+	var d := -1.0 if runter else 1.0
+	var fuss: float = TREPPE_FUSS[1] if runter else TREPPE_FUSS[0]
+	var e: Array = []
+	for j in st.size():
+		var dx := 0.0
+		if mit_takt:
+			dx = TREPPE_LANDUNG_DX[(j + (1 if runter else 0)) % 2] * absf(c.scale.x)
+		e.append(float(st[j][0]) - d * (dx - fuss))
+	return e
+
+
+func _treppe_takt(c: Node, e: Array, x: float, runter: bool) -> void:
+	var ap := c.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or ap.current_animation != "treppe_walk":
+		return
+	var a := ap.get_animation("treppe_walk")
+	var bilder := a.track_get_key_count(0)
+	if bilder < 2:
+		return
+	var k := 0
+	while k + 1 < e.size() and x >= e[k + 1]:
+		k += 1
+	var breite: float = (e[k + 1] - e[k]) if k + 1 < e.size() else 29.0
+	var u := clampf((x - e[k]) / breite, 0.0, 0.999) if breite > 0.0 else 0.0
+	# Abwärts (nach links) läuft dieselbe Bewegung vorwärts, die Stufe wird von rechts betreten
+	if runter:
+		u = 1.0 - u
+	var von: int = TREPPE_LANDUNG[k % 2]
+	var bis: int = TREPPE_LANDUNG[1] if k % 2 == 0 else bilder
+	ap.speed_scale = 0.0
+	ap.seek((von + u * (bis - von)) * a.length / bilder, true)
 
 
 func _hat_animation(c: Node, name: String) -> bool:
