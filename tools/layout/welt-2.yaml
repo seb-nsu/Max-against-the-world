@@ -46,6 +46,9 @@ nil_delta:
     - {art: bild, bild: res://grafik/ambiente/ibis.png, bilder: 8, pos: [490, 170], fps: 5}   # W2-B12 im Flachwasser am fernen Ufer
     - {art: bild, bild: res://grafik/ambiente/libelle.png, bilder: 4, weg: [[560, 172], [600, 160], [640, 176], [600, 186], [560, 172]], tempo: 18, fps: 14, pause: [2, 8]}   # W2-B14 am Papyrus
     - {art: bild, bild: res://grafik/ambiente/wassertraegerin.png, bilder: 8, weg: [[290, 161], [470, 160]], tempo: 7, ausblenden: 12, zurueck: true, fps: 8, pause: [15, 40]}   # W2-B36 am fernen Ufer
+    - {art: glitzern, bereich: [0, 166, 500, 10]}   # 9.12.: Nil glitzert (fernes Band)
+    - {art: glitzern, bereich: [250, 190, 240, 40]}   # 9.12.: offenes Wasser vor dem Papyrus
+    - {art: glitzern, bereich: [700, 168, 140, 20]}   # 9.12.: Wasser hinter dem Papyrus
   hintergrund: res://grafik/hintergruende/w2_bg_nil_delta_v01.png
   tiefe: 0.85
   laufbereich: [[8, 290], [480, 280], [520, 275], [720, 270], [800, 255], [1272, 255], [1272, 356], [8, 356]]
@@ -206,6 +209,9 @@ faehrsteg_olympia:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/sanduhr_gross.png, bilder: 6, pos: [80, 150], fps: 6}   # W2-B21
     - {art: bild, bild: res://grafik/ambiente/ziege_grast.png, bilder: 6, pos: [345, 243], fps: 5}   # W2-B20
+    - {art: glitzern, bereich: [0, 168, 56, 40]}   # 9.12.: Wasser links neben der Sanduhr
+    - {art: glitzern, bereich: [102, 162, 34, 22]}   # 9.12.: Sonnenspiegelung zwischen Sanduhr und Schild
+    - {art: glitzern, bereich: [214, 186, 165, 12]}   # 9.12.: Wasser unter den Bäumen
   hintergrund: res://grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png
   tiefe: 0.85
   laufbereich: [[8, 262], [632, 262], [632, 356], [8, 356]]

@@ -156,7 +156,7 @@ func _process(_delta: float) -> void:
 ## Pixeln nach einer Stufenkante hebt es sich weich auf die neue Stufe (Schritt statt Rutschen).
 const STUFE_UEBERGANG := 9.0
 ## Auf der Treppe geht man langsamer und bedächtiger als auf ebenem Boden.
-const STUFE_TEMPO := 0.7
+const STUFE_TEMPO := 0.5  # 9.12.: vorher 0,7; mit BEINE_MAX_TREPPE etwa ein Tritt je Stufe (75 px/s, Stufen 28 px)
 
 
 func stufen_anwenden() -> void:
@@ -519,7 +519,8 @@ func hinter_prop(p: Vector2) -> CQProp:
 ## Fenster), farbe, deckung (0.08), über den Figuren; alle pause [min, max] Sekunden dämpft eine Wolke ihn für
 ## dauer Sekunden auf wolke (0.3).
 ## bewegung „glanz“ (5.12., W4-B17): ein Lichtband wandert schräg über die hellen Stellen des Ausschnitts
-## (tempo in Durchläufen je Sekunde mit Pause, breite in Pixeln, schwelle der Helligkeit 0 bis 1).
+## (tempo in Durchläufen je Sekunde mit Pause, breite in Pixeln, schwelle der Helligkeit 0 bis 1;
+## dunkel 0 bis 1 färbt die hellen Stellen außerhalb des Bands bernsteinfarben: Lauflicht der Glühbirnen, 9.12.).
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -668,10 +669,20 @@ func _effekte_bewegen(delta: float) -> void:
 				if eintrag[2] <= 0.0:
 					eintrag[2] = 1.0 / float(e.get("dichte", 30.0))
 					var b: Array = e.bereich
-					var tropfen := Line2D.new()
-					tropfen.points = PackedVector2Array([Vector2.ZERO, Vector2(-1, 4)])
-					tropfen.width = 1.0
-					tropfen.default_color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
+					# Polygon2D statt Line2D: die Linie mit 1 px Breite zeichnete der Renderer nicht (9.12.:
+					# im Spiel nachgemessen, auch der Regen in der Savanne war nie zu sehen)
+					var tropfen := Polygon2D.new()
+					tropfen.polygon = PackedVector2Array(
+						[
+							Vector2(0, 0),
+							Vector2(1, 0),
+							Vector2(1, 2),
+							Vector2(0, 4),
+							Vector2(-1, 4),
+							Vector2(-1, 2)
+						]
+					)
+					tropfen.color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
 					tropfen.position = Vector2(randf_range(b[0], b[0] + b[2]), b[1])
 					n.add_child(tropfen)
 					var t := tropfen.create_tween()
@@ -855,13 +866,14 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		var sh := Shader.new()
 		sh.code = (
 			"shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float tempo = 0.25;\n"
-			+ "uniform float breite = 8.0; uniform float schwelle = 0.45;\n"
+			+ "uniform float breite = 8.0; uniform float schwelle = 0.45; uniform float dunkel = 0.0;\n"
 			+ "void fragment() { vec2 p = floor(UV * tex); COLOR = texture(TEXTURE, UV);\n"
 			+ "float s = fract(TIME * tempo) * 2.5; float bx = rect.x - breite + s * (rect.z + 2.0 * breite);\n"
 			+ "float d = abs(p.x - bx + (p.y - rect.y) * 0.5);\n"
 			+ "float band = d < breite * 0.4 ? 1.0 : (d < breite ? 0.45 : 0.0);\n"
 			+ "float hell = step(schwelle, dot(COLOR.rgb, vec3(0.3, 0.59, 0.11)));\n"
-			+ "COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.85), band * hell * 0.45); }"
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.85), band * hell * 0.45);\n"
+			+ "COLOR.rgb *= mix(vec3(1.0), vec3(1.0, 0.78, 0.42), dunkel * hell * (1.0 - band)); }"
 		)
 		mat.shader = sh
 		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
@@ -869,6 +881,7 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		mat.set_shader_parameter("tempo", float(e.get("tempo", 0.25)))
 		mat.set_shader_parameter("breite", float(e.get("breite", 8.0)))
 		mat.set_shader_parameter("schwelle", float(e.get("schwelle", 0.45)))
+		mat.set_shader_parameter("dunkel", float(e.get("dunkel", 0.0)))
 		sp.material = mat
 	get_node("Props").add_child(sp)
 	return sp
@@ -1400,6 +1413,8 @@ func _warte_gesten(delta: float) -> void:
 			continue  # die Spielfigur wartet, bis der Spieler eine Weile nichts tut
 		if c.has_method("warte_geste_erlaubt") and not c.warte_geste_erlaubt():
 			continue
+		if c.idle_animation == "sitzen":
+			continue  # eine sitzende Figur macht keine Stehgesten (Zappmann auf dem Sofa, 9.12.)
 		_warte_rest[c.script_name] = randf_range(abstand[0], abstand[1])
 		# Einträge sind Namen oder Folgen (Array: mehrere Gesten nacheinander, CQFigur.warte_folge)
 		var namen: Array = e.gesten.filter(func(g): return CQGestenEinsatz.folge_da(c, g))

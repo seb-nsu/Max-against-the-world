@@ -234,6 +234,33 @@
       15,
       40
      ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      0,
+      166,
+      500,
+      10
+     ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      250,
+      190,
+      240,
+      40
+     ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      700,
+      168,
+      140,
+      20
+     ]
     }
    ],
    "figuren": [
@@ -2155,6 +2182,33 @@
       243
      ],
      "fps": 5
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      0,
+      168,
+      56,
+      40
+     ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      102,
+      162,
+      34,
+      22
+     ]
+    },
+    {
+     "art": "glitzern",
+     "bereich": [
+      214,
+      186,
+      165,
+      12
+     ]
     }
    ],
    "figuren": [

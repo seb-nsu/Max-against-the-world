@@ -735,3 +735,19 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Ein Wort für die Betonung braucht Wortgrenzen.** Der erste Treffer von „Ei“ lag in „Einzige“, „wen“ in „wenn“. Betont trifft jetzt nur ganze Wörter, `Wort#N` wählt das N-te Vorkommen, die Prüfung warnt bei Mehrfachtreffern.
 - **Bildschirmtext und Sprechtext trennen.** „1988“, „K3“, „Dr.“, „M.U.T.T.I.“ oder WÖRTER IN GROSSBUCHSTABEN liest das Modell unberechenbar (Jahreszahl oder Ziffern, buchstabiert oder gebrüllt). Die Spalte Sprechtext schreibt aus, was gemeint ist; Lautstärke kommt aus der Anweisung, nicht aus der Schreibung.
 - **Erzähler-Zeilen werden nie vertont.** Die rufende Kuckucksuhr stand als NAR im Skript und wäre stumm geblieben. Alles, was im Spiel hörbar sprechen soll, braucht einen Sprecher mit Kürzel.
+
+## 21. Leben in Figuren und Räumen ohne neue Bilder (9. Dezember 2026)
+
+- **Popochiu schaltet `_process` der Figuren ab** (`PopochiuCharacter`, nur beim Hinschauen an). Eigene Takte in
+  `CQFigur` laufen über einen `Timer` am Sprite, nicht über `_process`.
+- **Popochiu räumt beim Raumwechsel alle direkten Kinder einer Figur ab, deren `owner` nicht die Figur ist**
+  (`exit_room`). Ein Kind, das bleiben soll (Schatten), bekommt `owner = self`; Kinder des Sprites bleiben ohnehin.
+- **Effekte erst nach ihrer Startpause prüfen.** Partikel, Glitzern, Regen und Flackern beginnen 4 bis 10 s nach dem
+  Betreten. Wer nach 1 s aufnimmt, sieht nichts und sucht einen Fehler, den es nicht gibt (`CQ_VORLAUF=11`).
+- **Eine Linie mit 1 px Breite (`Line2D`) zeichnet der Renderer nicht zuverlässig.** Der Regen-Effekt war seit P16
+  unsichtbar; der gemalte Regen im Wolkenbild hat es verdeckt. Kleine Formen als `Polygon2D`, und im Spiel nachmessen
+  (Pixel an der Stelle des Knotens), nicht nur prüfen, ob der Knoten existiert.
+- **`glanz` auf fast weißen Stellen sieht man nicht.** Ein Lichtband, das zu Weiß mischt, ändert weiße Glühbirnen
+  kaum. Für ein Lauflicht die Birnen außerhalb des Bands abdunkeln (bernsteinfarben, `dunkel`), nicht grau: grau
+  wirkt wie kaputte Birnen.
+

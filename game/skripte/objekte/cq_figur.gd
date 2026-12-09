@@ -584,6 +584,7 @@ func grafik_laden(variante := "") -> bool:
 	geste_laeuft = false
 	geste_gehalten = false
 	_play_idle()
+	_stand_einrichten(id)
 	return true
 
 
@@ -955,7 +956,12 @@ func _play_walk(target_pos: Vector2) -> void:
 		geste_laeuft = false
 		geste_gehalten = false
 	super(target_pos)
-	_gang_tempo(_bein_faktor(_gang_in_richtung(walk_animation, target_pos), current_walk_speed))
+	# Mit Präfix (Treppe: „treppe_walk“) spielt Popochiu den Gang mit Präfix; der Beinfaktor muss dessen
+	# Schrittweite nehmen, nicht die von „walk“ (Prüfung 9.12.: Max glitt mit 0,9 Tritten je Sekunde über die Treppe)
+	var gang := walk_animation
+	if not animation_prefix.is_empty() and hat_animation(animation_prefix + walk_animation):
+		gang = animation_prefix + walk_animation
+	_gang_tempo(_bein_faktor(_gang_in_richtung(gang, target_pos), current_walk_speed))
 
 
 ## Schrittweite und Lauftempo (AP-03, Review 21.11., R5-AN-09): tools/schritt.py schreibt je Gang
@@ -965,6 +971,9 @@ func _play_walk(target_pos: Vector2) -> void:
 ## verzerrt. Ohne schritt_px gilt wie bisher der Ausgleich der Raum-„skala“ (CQRaum.tiefe_anwenden).
 const BEINE_MIN := 0.6
 const BEINE_MAX := 1.6
+## Treppe (9.12.): Der Treppengang tritt je Zyklus zweimal, sein gemessenes schritt_px (34) ist aber kürzer als zwei
+## Stufen (2 × 28 px). Mit 2,2 tritt Max bei STUFE_TEMPO 0,5 etwa einmal je Stufe.
+const BEINE_MAX_TREPPE := 2.2
 
 
 ## Natürliches Tempo eines Gangs in Pixeln je Sekunde bei der aktuellen Größe (0, wenn unbekannt).
@@ -1001,7 +1010,11 @@ func _bein_faktor(gang: String, tempo: float) -> float:
 	var natuerlich := gang_tempo_natuerlich(gang)
 	if natuerlich <= 0.0 or tempo <= 0.0:
 		return float(get_meta("gang_tempo", 1.0))
-	return clampf(tempo / natuerlich, BEINE_MIN, BEINE_MAX)
+	return clampf(
+		tempo / natuerlich,
+		BEINE_MIN,
+		BEINE_MAX_TREPPE if gang.begins_with("treppe_") else BEINE_MAX
+	)
 
 
 ## Läuft die Figur im Raum schneller als ihre Größe (CQRaum.tiefe_anwenden, Raum-„skala“), laufen
@@ -1132,4 +1145,110 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 		geste_laeuft = false
 		_zur_ruhe()
 
+
 #endregion
+
+## Atmen und Kontaktschatten (Prüfung der Werkzeuge, 9.12.2026): ohne neue Bilder, mit den Maßen des
+## ersten Ruhebilds aus game/daten/figuren_stand.json (tools/stand_masse.py).
+## Atmen: Figuren mit starrer Ruhe-Schleife (höchstens 4 Bilder) heben alle ATEM_TAKT Sekunden den
+## Oberkörper um einen Pixel. Eine Kopie des Bildteils oberhalb der Brustlinie liegt dann einen Pixel
+## höher über dem Bild; die Zeile an der Brustlinie steht doppelt. Nur in der Ruhe, nicht beim Reden,
+## Gehen oder in Gesten; im Testmodus nie (Bildvergleiche). Jede Figur atmet in ihrem eigenen Takt.
+## Schatten: flache Pixel-Ellipse unter den Füßen, hinter der Figur; auch im Testmodus (steht still).
+const ATEM_TAKT := 3.2
+const ATEM_OBEN := 0.42
+const SCHATTEN_FARBE := Color(0.05, 0.04, 0.08, 0.3)
+static var _stand_masse := {}
+var _atem: Sprite2D = null
+var _atem_versatz := 0.0
+var _schatten: Polygon2D = null
+var _schatten_x := 0.0
+var _stand_timer: Timer = null
+
+
+static func stand_mass(id: String) -> Dictionary:
+	if _stand_masse.is_empty():
+		var t: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://daten/figuren_stand.json")
+		)
+		_stand_masse = t if t is Dictionary else {"": {}}
+	return _stand_masse.get(id, {})
+
+
+func _stand_einrichten(id: String) -> void:
+	for n in [_atem, _schatten, _stand_timer]:
+		if is_instance_valid(n):
+			n.queue_free()
+	_stand_timer = null
+	_atem = null
+	_schatten = null
+	var m := stand_mass(id)
+	var sp := get_node("Sprite2D") as Sprite2D
+	if m.is_empty() or sp == null or sp.texture == null:
+		return
+	if m.get("schatten", false):
+		var fuss: Array = m.fuss
+		var rx := float(fuss[1]) + 2.0
+		var ry := clampf(roundf(rx * 0.16), 2.0, 5.0)
+		_schatten = Polygon2D.new()
+		_schatten.name = "Schatten"
+		var punkte := PackedVector2Array()
+		for j in 20:
+			var w := TAU * j / 20.0
+			punkte.append(Vector2(roundf(cos(w) * rx), roundf(sin(w) * ry)))
+		_schatten.polygon = punkte
+		_schatten.color = SCHATTEN_FARBE
+		_schatten_x = float(fuss[0])
+		_schatten.position = Vector2(_schatten_x, -float(m.get("boden", 0)))
+		add_child(_schatten)
+		move_child(_schatten, 0)
+		_schatten.owner = self  # Popochiu räumt beim Raumwechsel fremde Kinder ab (exit_room)
+	if m.get("atmen", false):
+		_atem = Sprite2D.new()
+		_atem.name = "Atem"
+		_atem.texture = sp.texture
+		_atem.centered = false
+		_atem.region_enabled = true
+		_atem.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_atem.use_parent_material = true
+		_atem.visible = false
+		_atem.set_meta("brust", int(m.brust))
+		sp.add_child(_atem)
+		_atem_versatz = float(absi(hash(id + String(name))) % 1000) / 1000.0 * ATEM_TAKT
+	if _atem or _schatten:
+		_stand_timer = Timer.new()
+		_stand_timer.wait_time = 0.05
+		_stand_timer.autostart = true
+		_stand_timer.timeout.connect(_stand_takt)
+		sp.add_child(_stand_timer)
+
+
+## Popochiu schaltet _process der Figuren ab; darum ein eigener Takt (Timer am Sprite, überlebt den
+## Raumwechsel, weil Popochiu nur direkte Kinder der Figur abräumt).
+func _stand_takt() -> void:
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp == null:
+		return
+	if is_instance_valid(_schatten):
+		_schatten.position.x = -_schatten_x if sp.flip_h else _schatten_x
+	if not is_instance_valid(_atem):
+		return
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	var ruht := (
+		not Spiel.testmodus
+		and not geste_laeuft
+		and not is_talking
+		and not is_moving
+		and ap != null
+		and ap.current_animation.begins_with(idle_animation)
+	)
+	var t := fmod(Time.get_ticks_msec() / 1000.0 + _atem_versatz, ATEM_TAKT)
+	_atem.visible = ruht and t < ATEM_TAKT * ATEM_OBEN
+	if not _atem.visible:
+		return
+	var w := sp.texture.get_width() / sp.hframes
+	var h := sp.texture.get_height() / sp.vframes
+	var brust: int = _atem.get_meta("brust")
+	_atem.region_rect = Rect2((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust)
+	_atem.flip_h = sp.flip_h
+	_atem.position = Vector2(-w / 2.0, -h - 1.0) + sp.offset + Vector2(0, h / 2.0)

@@ -2267,6 +2267,54 @@
       293
      ],
      "fps": 9
+    },
+    {
+     "art": "regen",
+     "bereich": [
+      347,
+      226,
+      2,
+      76
+     ],
+     "dichte": 0.8,
+     "farbe": "#eef8ff",
+     "sonst": "W3_EIMER_GEKIPPT"
+    },
+    {
+     "art": "regen",
+     "bereich": [
+      290,
+      252,
+      58,
+      50
+     ],
+     "dichte": 1.2,
+     "farbe": "#eef8ff",
+     "sonst": "W3_EIMER_GEKIPPT"
+    },
+    {
+     "art": "regen",
+     "bereich": [
+      347,
+      226,
+      2,
+      76
+     ],
+     "dichte": 2,
+     "farbe": "#eef8ff",
+     "wenn": "W3_EIMER_GEKIPPT"
+    },
+    {
+     "art": "regen",
+     "bereich": [
+      290,
+      252,
+      58,
+      50
+     ],
+     "dichte": 3,
+     "farbe": "#eef8ff",
+     "wenn": "W3_EIMER_GEKIPPT"
     }
    ],
    "hintergrund_nach": {
@@ -5723,6 +5771,58 @@
      ],
      "fps": 8,
      "spricht": "PIX"
+    },
+    {
+     "art": "flackern",
+     "pos": [
+      514,
+      191
+     ],
+     "r": [
+      50,
+      4
+     ],
+     "farbe": "#ff3048",
+     "sonst": "R9c|W3_LASER_MATT"
+    },
+    {
+     "art": "flackern",
+     "pos": [
+      514,
+      216
+     ],
+     "r": [
+      50,
+      4
+     ],
+     "farbe": "#ff3048",
+     "sonst": "R9c|W3_LASER_MATT"
+    },
+    {
+     "art": "flackern",
+     "pos": [
+      514,
+      239
+     ],
+     "r": [
+      50,
+      4
+     ],
+     "farbe": "#ff3048",
+     "sonst": "R9c|W3_LASER_MATT"
+    },
+    {
+     "art": "flackern",
+     "pos": [
+      514,
+      264
+     ],
+     "r": [
+      50,
+      4
+     ],
+     "farbe": "#ff3048",
+     "sonst": "R9c|W3_LASER_MATT"
     }
    ],
    "hintergrund_nach": {

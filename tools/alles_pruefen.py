@@ -29,6 +29,7 @@ SCHRITTE = [
     ("prompts_zusammensetzen.py", True),
     ("reden_gesten.py", True),
     ("schritt.py", True),               # Review 21.11., AP-03: Schrittweite je Gang          # Review 21.11., AP-02: Redegesten Welt 1 und 2
+    ("stand_masse.py", True),           # 9.12.: Atmen und Kontaktschatten (game/daten/figuren_stand.json)
     ("gesten_pruefen.py", False),
     ("grafik_fundstellen.py", False),   # Review 20.11., AP-05: Welt-3-Grafik ohne Aufruf
     ("vertonung.py", False),            # Stimmen-Zuordnung, Sprechanweisungen, veraltete Aufnahmen
