@@ -1452,7 +1452,7 @@
    "bilder": 16,
    "ms": 95,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 64
   }
  },
  "spalten": 43

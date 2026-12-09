@@ -57,11 +57,11 @@ VARIANTEN = {
     # "landung": Knöchel des flach gedachten vorderen Fußes beim Aufsetzen relativ zur Hüfte.
     # aufwärts: Ferse hoch, dann Knie hoch nach vorn, Fuß über die Kante
     "auf": {"stufe": +1, "landung": (16.0, 36.0), "ferse": (0.55, -0.75),
-            "bahn": [(0.0, 16.2, 15.7, -0.75), (0.12, 17, 22, -0.85), (0.25, 18.5, 32, -0.9), (0.4, 21, 44, -0.7),
-                     (0.5, 40, 50, -0.4), (0.75, 58, 58, -0.15), (1.0, 78, 50, 0.0)]},
+            "bahn": [(0.0, 16.2, 15.7, -0.75), (0.12, 17, 21, -0.8), (0.25, 17.5, 30, -0.8), (0.4, 22, 40, -0.6),
+                     (0.55, 40, 47, -0.3), (0.7, 54, 54, -0.12), (1.0, 78, 50, 0.0)]},
     # abwärts: Ferse heben, Fuß gleich nach vorn über die Kante, solange die Hüfte noch hoch ist (g: Körper senkt
     # sich erst, wenn der Schwungfuß über der Kante ist), dann hinunter und mit der Spitze zuerst aufsetzen
-    "ab": {"stufe": -1, "landung": (18.0, 52.0), "senken": "weich", "spitze": (0.5, -0.6),
+    "ab": {"stufe": -1, "landung": (18.0, 56.0), "senken": "spaet", "spitze": (None, -0.6),
            "bahn": [(0.0, 10, 0, 0.0), (0.12, 12, 9, -0.4), (0.3, 34, 5, -0.2), (0.5, 52, -4, -0.3),
                     (0.75, 70, -20, -0.45), (0.9, 79, -30, -0.55), (1.0, 82.1, -37.0, -0.6)]},
 }
@@ -75,7 +75,11 @@ def pchip(pkte, s):
 
 def g(v, phase):
     """Anteil des Höhenwechsels nach dem Bruchteil phase eines Schritts (aufwärts gleichmäßig)."""
-    return phase * phase * (3 - 2 * phase) if v.get("senken") == "weich" else phase
+    if v.get("senken") == "weich":
+        return phase * phase * (3 - 2 * phase)
+    if v.get("senken") == "spaet":     # erst 30 % des Schritts gestreckt bleiben, dann absinken
+        return glatt((phase - 0.3) / 0.7)
+    return phase
 
 
 def glatt(u):
@@ -90,6 +94,8 @@ def fusswinkel_stand(v, phase):
         return f * glatt((phase - ab) / (1.0 - ab))
     if "spitze" in v:
         bis, f = v["spitze"]
+        if bis is None:                 # Ferse senkt sich mit dem Körper
+            return f * (1.0 - g(v, phase))
         return f * (1.0 - glatt(phase / bis))
     return 0.0
 
@@ -165,6 +171,44 @@ def pruefen(var, p):
     return fehler
 
 
+# Oberkörper (Sebastian 9.12.: „besser, aber noch nicht gut“, steif): beim Steigen lehnt man sich vor, und der
+# Körper wippt mit dem Schritt. Der Rumpf über der Hüfte wird geschert (Kopf VORLAGE px nach vorn, an der Hüfte 0)
+# und in den Bildern mit gestrecktem Standbein WIPPEN px angehoben. Die Beine bleiben, wo sie sind.
+VORLAGE = {"auf": 4, "ab": 1}
+WIPPEN = 1
+
+
+def oberkoerper(var, p, k):
+    pfad = FIG / f"treppe_{var}.png"
+    a = np.array(Image.open(pfad).convert("RGBA"))
+    n = len(p); bw = a.shape[1] // n
+    rand = k.get("rand", 16)
+    hy = k["huefte"][1] + rand
+    for i in range(n):
+        b = a[:, i * bw:(i + 1) * bw].copy()
+        ys = np.nonzero(b[..., 3].any(1))[0]
+        oben = int(ys.min())
+        steht = "nah" if p[i]["nah"][3] else "fern"
+        dx, dy, f, _ = p[i][steht]
+        gestreckt = math.hypot(dx, dy) >= L1 + L2 - 4
+        hub = WIPPEN if gestreckt else 0
+        neu = b.copy()
+        neu[:hy + 1] = 0
+        for y in range(oben, hy + 1):
+            versatz = int(round(VORLAGE[var] * (hy - y) / max(1, hy - oben)))
+            zeile = b[y]
+            ziel_y = y - hub
+            if versatz:
+                zeile = np.roll(zeile, versatz, axis=0)
+            m = zeile[..., 3] > 0
+            neu[ziel_y][m] = zeile[m]
+        if hub:  # Lücke unter dem gehobenen Rumpf mit der Zeile darunter schließen
+            m = (neu[hy, :, 3] == 0) & (b[hy, :, 3] > 0)
+            neu[hy][m] = b[hy][m]
+        a[:, i * bw:(i + 1) * bw] = neu
+    Image.fromarray(a).save(pfad)
+
+
 def bauen(var):
     p = plan(var)
     eintraege = []
@@ -186,6 +230,7 @@ def bauen(var):
     (FIG / f"treppe_{var}.json").write_text(json.dumps(k, indent=1), encoding="utf-8")
     subprocess.run([sys.executable, str(LR / "bein_rig.py"), str(FIG / f"treppe_{var}.json"), f"treppe_{var}"],
                    check=True)
+    oberkoerper(var, p, k)
     (FIG / f"treppe_{var}_plan.json").write_text(json.dumps(
         [{s_: [round(x, 2) if isinstance(x, float) else x for x in e[s_]] for s_ in ("nah", "fern")} for e in p],
         indent=0), encoding="utf-8")
