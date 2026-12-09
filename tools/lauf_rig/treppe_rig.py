@@ -51,15 +51,19 @@ KNOECHEL_IN_SPIEL = {"auf": 7.0, "ab": 10.0}
 # (s, Knöchel x, Sohle über der Starttreppe) in Weltkoordinaten der Treppe; Start (KNOECHEL_IN, 0), Ziel zwei
 # Stufen weiter.
 VARIANTEN = {
-    # aufwärts: erst die Ferse heben (Spitze dreht auf der Stufe), dann Knie hoch nach vorn, Fuß über die Kante
-    "auf": {"stufe": +1, "landung": (18.0, 19.0),
-            "bahn": [(0.0, 10, 0, 0.0), (0.1, 11.5, 9, -0.4), (0.2, 16, 16.5, -0.8), (0.32, 18.5, 32, -0.9), (0.4, 21, 44, -0.7), (0.5, 40, 50, -0.4),
-                     (0.75, 58, 58, -0.15), (1.0, 78, 50, 0.0)]},
+    # Sebastian 9.12. nachmittags: „als ob er in die Hocke geht“. Deshalb steht die Hüfte höher: Beim Aufwärtsgehen
+    # hebt der hintere Fuß vor dem Abdruck die Ferse (dreht auf der Spitze, "ferse"), abwärts setzt der vordere Fuß
+    # mit der Spitze zuerst auf und rollt ab ("spitze"). Beides verlängert das Bein um bis zu 15 px.
+    # "landung": Knöchel des flach gedachten vorderen Fußes beim Aufsetzen relativ zur Hüfte.
+    # aufwärts: Ferse hoch, dann Knie hoch nach vorn, Fuß über die Kante
+    "auf": {"stufe": +1, "landung": (16.0, 36.0), "ferse": (0.55, -0.75),
+            "bahn": [(0.0, 16.2, 15.7, -0.75), (0.12, 17, 22, -0.85), (0.25, 18.5, 32, -0.9), (0.4, 21, 44, -0.7),
+                     (0.5, 40, 50, -0.4), (0.75, 58, 58, -0.15), (1.0, 78, 50, 0.0)]},
     # abwärts: Ferse heben, Fuß gleich nach vorn über die Kante, solange die Hüfte noch hoch ist (g: Körper senkt
-    # sich erst, wenn der Schwungfuß über der Kante ist), dann hinunter, Spitze zuerst
-    "ab": {"stufe": -1, "landung": (18.0, 46.0), "senken": "weich",
+    # sich erst, wenn der Schwungfuß über der Kante ist), dann hinunter und mit der Spitze zuerst aufsetzen
+    "ab": {"stufe": -1, "landung": (18.0, 52.0), "senken": "weich", "spitze": (0.5, -0.6),
            "bahn": [(0.0, 10, 0, 0.0), (0.12, 12, 9, -0.4), (0.3, 34, 5, -0.2), (0.5, 52, -4, -0.3),
-                    (0.75, 72, -22, -0.4), (0.9, 77.5, -34, -0.3), (1.0, 78, -50, 0.0)]},
+                    (0.75, 70, -20, -0.45), (0.9, 79, -30, -0.55), (1.0, 82.1, -37.0, -0.6)]},
 }
 
 
@@ -74,6 +78,27 @@ def g(v, phase):
     return phase * phase * (3 - 2 * phase) if v.get("senken") == "weich" else phase
 
 
+def glatt(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def fusswinkel_stand(v, phase):
+    """Fußwinkel in der Standphase: aufwärts am Ende Ferse hoch, abwärts am Anfang Spitze zuerst."""
+    if "ferse" in v:
+        ab, f = v["ferse"]
+        return f * glatt((phase - ab) / (1.0 - ab))
+    if "spitze" in v:
+        bis, f = v["spitze"]
+        return f * (1.0 - glatt(phase / bis))
+    return 0.0
+
+
+def flach(dx, dy, f):
+    """Knöchel des flach gedachten Fußes (Spitze bleibt, wo sie ist): für Prüfung und Tabelle."""
+    return dx - SPITZE * (1 - math.cos(f)), dy + SPITZE * math.sin(-f)
+
+
 def plan(var):
     """Knöchel je Bild (i = 0..2N-1) für beide Beine relativ zur Hüfte, Fußwinkel, Standbein."""
     v = VARIANTEN[var]
@@ -82,8 +107,10 @@ def plan(var):
     ende_y = ly + rs                     # Hüfte über dem Knöchel am Ende der Standphase
 
     def bein(phase):
-        if phase < 1.0:                  # Standphase: Fuß flach, wandert nach hinten
-            return (lx - T * phase, ly + rs * g(v, phase), 0.0, True)
+        if phase < 1.0:                  # Standphase: Fuß wandert nach hinten, dreht ggf. auf der Spitze
+            f = fusswinkel_stand(v, phase)
+            return (lx - T * phase + SPITZE * (1 - math.cos(f)), ly + rs * g(v, phase) - SPITZE * math.sin(-f),
+                    f, True)
         s = phase - 1.0
         x, h, f = pchip(v["bahn"], s)
         hx = KNOECHEL_IN - (lx - T) + T * s   # Hüfte (Welt-x), Start-Knöchel bei KNOECHEL_IN
@@ -130,6 +157,8 @@ def pruefen(var, p):
                 if py < stufe - 0.6:
                     fehler.append(f"{var} Bild {i} {s_}: x {px:.0f} Sohle {py:.1f} unter Stufe {stufe:.0f}")
             if steht:
+                fdx, fdy = flach(dx, dy, f)
+                ax, ah = hx + fdx, hh - fdy - SOHLE
                 k = math.floor(ax / T)
                 if abs(ah - k * rs) > 0.6 and abs(ah - (k + 1) * rs) > 0.6:
                     fehler.append(f"{var} Bild {i} {s_}: Standfuß {ah - k * rs:+.1f} neben der Stufe")
@@ -187,7 +216,7 @@ def tabelle():
             ox, oy = zx.min() - rx.min(), zy.min() - ry.min()
             assert (zelle[ry + oy, rx + ox, 3] > 0).all(), f"{anim} Bild {i}: Streifen liegt nicht deckungsgleich"
             steht = "nah" if p[i]["nah"][3] else "fern"
-            dx, dy = p[i][steht][0], p[i][steht][1]
+            dx, dy = flach(*p[i][steht][:3])
             ax = hx0 + dx + ox - cw / 2.0
             ay = hy0 + dy + oy - ch
             # [Knöchel x, Sohle y] des Standfußes und welches Bein; Sohle = Knöchel + SOHLE

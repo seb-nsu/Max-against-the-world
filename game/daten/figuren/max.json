@@ -1444,14 +1444,15 @@
    "von": 369,
    "bilder": 16,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 80
   },
   "treppe_ab_walk": {
    "von": 385,
    "bilder": 16,
    "ms": 95,
    "schleife": true,
-   "schritt_px": 64
+   "schritt_px": 48
   }
  },
  "spalten": 43
