@@ -88,6 +88,46 @@
       253
      ],
      "wenn": "FI_KUCHEN_AN"
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      10,
+      50,
+      140,
+      140
+     ],
+     "tempo": [
+      1.5,
+      1.0
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 3,
+     "farbe": "#fff0c8",
+     "sonst": "FI_HEIMKEHR"
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      60,
+      220,
+      190,
+      80
+     ],
+     "tempo": [
+      1.5,
+      0.5
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 2,
+     "farbe": "#fff0c8",
+     "sonst": "FI_HEIMKEHR"
     }
    ],
    "hintergrund_nach": {
@@ -1352,6 +1392,26 @@
      ],
      "fps": 6,
      "wenn": "F1d"
+    },
+    {
+     "art": "partikel",
+     "bereich": [
+      80,
+      30,
+      170,
+      150
+     ],
+     "tempo": [
+      1.5,
+      1.0
+     ],
+     "leben": [
+      3,
+      6
+     ],
+     "dichte": 4,
+     "farbe": "#fff0c8",
+     "sonst": "FI_HEIMKEHR"
     }
    ],
    "figuren": [

@@ -168,6 +168,10 @@ kuehlung:
     - {art: flackern, pos: [249, 195], r: [6, 8], farbe: "#ff6080"}   # Statuslichter am Kühlgerät
     - {art: flackern, pos: [389, 181], r: [6, 8], farbe: "#ff6080"}
     - {art: bild, bild: res://grafik/ambiente/w3_ventilator_v02.png, bilder: 4, pos: [341, 293], fps: 9}   # W3-B25 Lüfter im Gitter
+    - {art: regen, bereich: [347, 226, 2, 76], dichte: 0.8, farbe: "#eef8ff", sonst: W3_EIMER_GEKIPPT}   # 9.12.: Tropfen vom Eiszapfen am Rohrbogen
+    - {art: regen, bereich: [290, 252, 58, 50], dichte: 1.2, farbe: "#eef8ff", sonst: W3_EIMER_GEKIPPT}   # 9.12.: Tropfen von den Zapfen an der unteren Klappe
+    - {art: regen, bereich: [347, 226, 2, 76], dichte: 2, farbe: "#eef8ff", wenn: W3_EIMER_GEKIPPT}   # aufgetaut: es tropft schneller
+    - {art: regen, bereich: [290, 252, 58, 50], dichte: 3, farbe: "#eef8ff", wenn: W3_EIMER_GEKIPPT}
   laufbereich: [[40, 300], [600, 300], [630, 356], [10, 356]]
   marker:
     start: [320, 330]
@@ -425,6 +429,11 @@ testkammer_2:
     # W3-B42 Wandlautsprecher spricht (M.U.T.T.I. oder Pixel), AP-05 (W3-08)
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer2_v02.png, bilder: 4, pos: [320, 123], fps: 8, spricht: MUT}
     - {art: bild, bild: res://grafik/ambiente/w3_lautsprecher_kammer2_v02.png, bilder: 4, pos: [320, 123], fps: 8, spricht: PIX}
+    # 9.12.: die vier Laserstrahlen flimmern, bis der Laser matt ist (danach Hintergrund laser_gestoert)
+    - {art: flackern, pos: [514, 191], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 216], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 239], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
+    - {art: flackern, pos: [514, 264], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
   laufbereich: [[30, 292], [610, 292], [635, 356], [5, 356]]
   marker:
     start: [320, 338]

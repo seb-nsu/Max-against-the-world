@@ -10,7 +10,7 @@ Grundsatz: Läuft Sebastians PC, wird dort gearbeitet, sonst in der Cloud. Desha
 | GdUnit4 6.2.3 (Addon) | Einheitstests unter `game/tests/einheit/` | ja, kopflos | ja, im Editor (Reiter „GdUnit“) oder Kommandozeile | eingebaut, ein Beispieltest |
 | Aseprite Wizard 9.8.0 (Addon) | `.aseprite` direkt als Animationen importieren | nein (kein Aseprite unter Linux) | ja, braucht den Aseprite-Pfad | eingebaut, noch nicht eingestellt |
 | aseprite-mcp | Claude arbeitet in Sebastians Aseprite | nein | ja, global in Spiele-Basis eingerichtet | kein Projekteintrag nötig |
-| godot-ai 4.4.2 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), nicht im Export |
+| godot-ai 4.5.3 (Addon) | Claude steuert den Godot-Editor über den globalen MCP-Server `godot-ai` | nein (Addon schaltet sich kopflos ab) | ja, Plugin aktiv, Server global in Spiele-Basis | eingebaut (4.12.), seit 9.12. 4.5.3, nicht im Export |
 | ACE-Step 1.5 (über ComfyUI) | Musik lokal erzeugen (`game/audio/musik/<id>.ogg`) | nein (braucht die Grafikkarte) | ja, global in Spiele-Basis: `werkzeuge\skripte\ace_step.py` | eingerichtet 5.12.; seit 6.12. Entwürfe für alle Musik, Jingles und Geräusche im Spiel (`tools/ton_ace_step.py`), Lizenz offen |
 
 ## Einrichten
@@ -93,7 +93,7 @@ python E:\Claude\Spiele-Basis\werkzeuge\skripte\ace_step.py --tags "[Instrumenta
 
 Alle MCP-Server (blender, aseprite, meshy, gemini-bild, blockbench, godot-ai) sind in `E:\Claude\Spiele-Basis\werkzeuge` global eingerichtet. Das Projekt trägt keine eigenen MCP-Einträge ein.
 
-- **godot-ai** (https://github.com/hi-godot/godot-ai, MIT): Das Addon `game/addons/godot_ai` (4.4.2, passend zum globalen Server) ist im Projekt aktiv. Es setzt das Autoload `_mcp_game_helper`, das nur mit Editor-Debugger etwas tut; sein Export-Plugin nimmt es aus jedem Export heraus, und die Export-Vorlagen schließen `addons/godot_ai/*` aus. Kopflos (CI, Tests) schaltet sich das Plugin selbst ab. Neue Version: aus `werkzeuge\godot-addons` kopieren, nicht von Hand aktualisieren.
+- **godot-ai** (https://github.com/hi-godot/godot-ai, MIT): Das Addon `game/addons/godot_ai` (4.5.3 seit 9.12., passend zum globalen Server) ist im Projekt aktiv. Es setzt das Autoload `_mcp_game_helper`, das nur mit Editor-Debugger etwas tut; sein Export-Plugin nimmt es aus jedem Export heraus, und die Export-Vorlagen schließen `addons/godot_ai/*` aus. Kopflos (CI, Tests) schaltet sich das Plugin selbst ab. Neue Version: aus `werkzeuge\godot-addons` kopieren, nicht von Hand aktualisieren.
 - **aseprite-mcp** (https://github.com/diivi/aseprite-mcp, MIT): steuert Sebastians Aseprite, braucht keinen Eintrag im Projekt.
 
 Nicht übernommen (Bewertung vom 4.12.): Blockbench-MCP, Terrain3D, ShaderAgent, Phantom Camera, LimboAI, Dialog-Systeme (Popochiu reicht), Effekseer, Jolt, Recast, BlendRelay, AnimoFlow, ozz, ProtoMotions, Animation-Magic, voxeltools, gltfpack (kein 3D im Spiel), Hunyuan3D (in der EU ausgeschlossen). Gemini-TTS und Lyria erst mit der Vertonung; ACE-Step ist seit 5.12. eingerichtet (oben).

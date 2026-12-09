@@ -164,4 +164,15 @@ const WARTEN := {
 			abstand = [20.0, 40.0]
 		}
 	],
+	# 9.12. (Prüfung der Werkzeuge): Figuren, die bisher nur ihre Ruhe-Schleife hatten. Nur Gesten,
+	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
+	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
+	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
+	"erzaehler":
+	[{gesten = ["fluestern", "drehbuch_suchen"], raum = "savanne", abstand = [20.0, 40.0]}],
+	"zombie": [{gesten = ["verbeugen"], raum = "friedhof", abstand = [30.0, 60.0]}],
+	"geist": [{gesten = ["erschrecken"], abstand = [25.0, 45.0]}],
+	# sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt), spielt CQRaum keine Warte-Geste
+	"zappmann":
+	[{gesten = ["arme_ausbreiten", "publikum"], raum = "zappmanns_studio", abstand = [20.0, 40.0]}],
 }

@@ -152,45 +152,112 @@ func _process(_delta: float) -> void:
 
 ## Treppe in Seitenansicht (Layout „stufen: [[x, y], …]“, vordere Oberkanten der Trittflächen von
 ## unten nach oben): Der Laufweg ist eine glatte Schräge, die Füße sollen aber auf den Stufen stehen.
-## Das Bild der Figur wird dafür senkrecht auf die Trittfläche unter ihr versetzt; in den ersten
-## Pixeln nach einer Stufenkante hebt es sich weich auf die neue Stufe (Schritt statt Rutschen).
-const STUFE_UEBERGANG := 9.0
+## Steht die Figur, kommt ihr Bild auf die Trittfläche unter ihr. Hat sie einen Treppengang (Max:
+## „treppe_walk“ aufwärts, „treppe_ab_walk“ abwärts, gebaut mit tools/lauf_rig/treppe_rig.py), laufen die Beine
+## nach dem Weg statt nach der Zeit, und der Körper hängt am Standfuß: Für jedes Bild steht in
+## daten/figuren_treppe.json, wo Knöchel und Sohle des Standfußes liegen; das Bild wird so versetzt, dass diese
+## Sohle genau auf ihrer Stufe steht (Sebastian 9.12.: „Schritte passen nicht zu den Stufen“).
+## Ein Schritt je Stufe: Bild 0 und 8 setzen einen Fuß auf, und zwar „knoechel_in“ Sheet-px hinter der Kante.
 ## Auf der Treppe geht man langsamer und bedächtiger als auf ebenem Boden.
-const STUFE_TEMPO := 0.7
+const STUFE_TEMPO := 0.5  # 9.12.: vorher 0,7
+static var _treppe_daten := {}
 
 
 func stufen_anwenden() -> void:
 	var st: Array = bauplan().stufen
 	for c in get_characters():
-		var bild := c.get_node_or_null("Sprite2D") as Node2D
+		var bild := c.get_node_or_null("Sprite2D") as Sprite2D
 		if bild == null:
 			continue
 		var p: Vector2 = c.position
-		var dy := 0.0
-		if p.y < float(st[0][1]) and p.x >= float(st[0][0]):
-			var k := 0
-			while k + 1 < st.size() and p.x >= float(st[k + 1][0]):
-				k += 1
-			var ziel := float(st[k][1])
-			if k > 0:
-				var t := clampf((p.x - float(st[k][0])) / STUFE_UEBERGANG, 0.0, 1.0)
-				ziel = lerpf(float(st[k - 1][1]), ziel, t * t * (3.0 - 2.0 * t))
-			dy = ziel - p.y
-			if k > 0:
-				# Beim Hochsteigen hebt sich der Körper kurz etwas über die neue Stufe (Schwung)
-				var t2 := clampf((p.x - float(st[k][0])) / STUFE_UEBERGANG, 0.0, 1.0)
-				dy -= 2.0 * sin(t2 * PI)
 		var s := maxf(absf(c.scale.y), 0.01)
-		bild.position.y = dy / s
-		if "walk_speed_override" in c:
-			c.walk_speed_override = c.walk_speed * STUFE_TEMPO if dy != 0.0 else 0.0
-		# Eigene Treppen-Bewegung („treppe_walk“, Knie hoch), wenn die Figur eine hat
-		var auf_treppe := dy != 0.0 and p.y < float(st[0][1])
-		var praefix := "treppe_" if auf_treppe and _hat_animation(c, "treppe_walk") else ""
+		var auf_treppe := p.y < float(st[0][1]) and p.x >= float(st[0][0])
+		var runter := bild.flip_h
+		var praefix := ""
+		if auf_treppe:
+			if runter and _hat_animation(c, "treppe_ab_walk"):
+				praefix = "treppe_ab_"
+			elif _hat_animation(c, "treppe_walk"):
+				praefix = "treppe_"
 		if c.animation_prefix != praefix:
 			c.animation_prefix = praefix
 			if c.is_moving:
 				c._play_walk(c.position)
+		var dy := 0.0
+		var gestellt := false
+		if auf_treppe and praefix != "" and c.is_moving:
+			gestellt = _treppe_takt(c, st, praefix + "walk", runter, s)
+		if not gestellt:
+			bild.position = Vector2(0.0, (_stufe_bei(st, p.x) - p.y) / s if auf_treppe else 0.0)
+		if "walk_speed_override" in c:
+			c.walk_speed_override = c.walk_speed * STUFE_TEMPO if auf_treppe else 0.0
+
+
+## Höhe der Trittfläche bei x (vor der ersten Stufe der Flur auf deren Höhe).
+func _stufe_bei(st: Array, x: float) -> float:
+	var k := 0
+	while k + 1 < st.size() and x >= float(st[k + 1][0]):
+		k += 1
+	return float(st[k][1])
+
+
+static func treppe_daten(id: String, anim: String) -> Dictionary:
+	if _treppe_daten.is_empty():
+		var t: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://daten/figuren_treppe.json")
+		)
+		_treppe_daten = t if t is Dictionary else {"": {}}
+	return _treppe_daten.get(id, {}).get(anim, {})
+
+
+## Bild nach dem Weg wählen und den Körper an den Standfuß hängen. false, wenn die Figur keine Tabelle hat.
+func _treppe_takt(c: Node, st: Array, anim: String, runter: bool, s: float) -> bool:
+	var ap := c.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or ap.current_animation != anim:
+		return false
+	# Varianten aus Max' Blatt (Käsemann) haben dieselben Bilder wie Max
+	var gid := str(c.get("_grafik_id"))
+	var td := treppe_daten(gid, anim)
+	if td.is_empty() and gid.begins_with("max_"):
+		td = treppe_daten("max", anim)
+	if td.is_empty():
+		return false
+	var bilder: Array = td.bilder
+	var landung: Array = td.landung
+	var d := -1.0 if runter else 1.0
+	var x: float = c.position.x
+	# Wo die Figur steht, wenn an Kante j der vordere Fuß aufsetzt (Knöchel knoechel_in hinter der Kante)
+	var e: Array = []
+	for j in st.size():
+		var fx: float = bilder[landung[j % 2]][0]
+		e.append(float(st[j][0]) + d * (float(td.knoechel_in) - fx) * s)
+	var k := 0
+	while k + 1 < e.size() and x >= e[k + 1]:
+		k += 1
+	var breite: float = (e[k + 1] - e[k]) if k + 1 < e.size() else 29.0
+	var u := clampf((x - e[k]) / breite, 0.0, 0.999) if breite > 0.0 else 0.0
+	# aufwärts: von der Landung an Kante k zur Landung an Kante k+1; abwärts umgekehrt
+	var von: int = landung[(k + 1) % 2] if runter else landung[k % 2]
+	if runter:
+		u = 1.0 - u
+	var n := bilder.size()
+	var bild_nr := (von + int(u * (n / 2.0))) % n
+	var a := ap.get_animation(anim)
+	ap.speed_scale = 0.0
+	ap.seek((bild_nr + 0.5) * a.length / a.track_get_key_count(0), true)
+	# Körper am Standfuß: Knöchel genau dort, wo er an seiner Kante aufgesetzt hat (kein Rutschen, auch wenn die
+	# Stufe schmaler oder breiter ist als der Schritt im Sheet), Sohle auf der Stufe
+	var fuss: Array = bilder[bild_nr]
+	var kante: int = k + 1 if runter else k
+	if (bild_nr - von + n) % n >= n / 2:
+		kante = k if runter else k + 1  # Bild gehört schon zur nächsten Landung (Rundung)
+	kante = clampi(kante, 0, st.size() - 1)
+	var kx: float = float(st[kante][0]) + d * float(td.knoechel_in) * s
+	var sprite := c.get_node("Sprite2D") as Sprite2D
+	sprite.position = Vector2(
+		(kx - x) / s - d * float(fuss[0]), (_stufe_bei(st, kx) - c.position.y) / s - float(fuss[1])
+	)
+	return true
 
 
 func _hat_animation(c: Node, name: String) -> bool:
@@ -519,7 +586,8 @@ func hinter_prop(p: Vector2) -> CQProp:
 ## Fenster), farbe, deckung (0.08), über den Figuren; alle pause [min, max] Sekunden dämpft eine Wolke ihn für
 ## dauer Sekunden auf wolke (0.3).
 ## bewegung „glanz“ (5.12., W4-B17): ein Lichtband wandert schräg über die hellen Stellen des Ausschnitts
-## (tempo in Durchläufen je Sekunde mit Pause, breite in Pixeln, schwelle der Helligkeit 0 bis 1).
+## (tempo in Durchläufen je Sekunde mit Pause, breite in Pixeln, schwelle der Helligkeit 0 bis 1;
+## dunkel 0 bis 1 färbt die hellen Stellen außerhalb des Bands bernsteinfarben: Lauflicht der Glühbirnen, 9.12.).
 ## Im Testmodus ohne Bewegung (Bildvergleich).
 var _effekte: Array = []
 var _effekt_zeit := 0.0
@@ -668,10 +736,20 @@ func _effekte_bewegen(delta: float) -> void:
 				if eintrag[2] <= 0.0:
 					eintrag[2] = 1.0 / float(e.get("dichte", 30.0))
 					var b: Array = e.bereich
-					var tropfen := Line2D.new()
-					tropfen.points = PackedVector2Array([Vector2.ZERO, Vector2(-1, 4)])
-					tropfen.width = 1.0
-					tropfen.default_color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
+					# Polygon2D statt Line2D: die Linie mit 1 px Breite zeichnete der Renderer nicht (9.12.:
+					# im Spiel nachgemessen, auch der Regen in der Savanne war nie zu sehen)
+					var tropfen := Polygon2D.new()
+					tropfen.polygon = PackedVector2Array(
+						[
+							Vector2(0, 0),
+							Vector2(1, 0),
+							Vector2(1, 2),
+							Vector2(0, 4),
+							Vector2(-1, 4),
+							Vector2(-1, 2)
+						]
+					)
+					tropfen.color = Color(String(e.get("farbe", "#c8d4e8")), 0.8)
 					tropfen.position = Vector2(randf_range(b[0], b[0] + b[2]), b[1])
 					n.add_child(tropfen)
 					var t := tropfen.create_tween()
@@ -855,13 +933,14 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		var sh := Shader.new()
 		sh.code = (
 			"shader_type canvas_item;\nuniform vec2 tex; uniform vec4 rect; uniform float tempo = 0.25;\n"
-			+ "uniform float breite = 8.0; uniform float schwelle = 0.45;\n"
+			+ "uniform float breite = 8.0; uniform float schwelle = 0.45; uniform float dunkel = 0.0;\n"
 			+ "void fragment() { vec2 p = floor(UV * tex); COLOR = texture(TEXTURE, UV);\n"
 			+ "float s = fract(TIME * tempo) * 2.5; float bx = rect.x - breite + s * (rect.z + 2.0 * breite);\n"
 			+ "float d = abs(p.x - bx + (p.y - rect.y) * 0.5);\n"
 			+ "float band = d < breite * 0.4 ? 1.0 : (d < breite ? 0.45 : 0.0);\n"
 			+ "float hell = step(schwelle, dot(COLOR.rgb, vec3(0.3, 0.59, 0.11)));\n"
-			+ "COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.85), band * hell * 0.45); }"
+			+ "COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.85), band * hell * 0.45);\n"
+			+ "COLOR.rgb *= mix(vec3(1.0), vec3(1.0, 0.78, 0.42), dunkel * hell * (1.0 - band)); }"
 		)
 		mat.shader = sh
 		mat.set_shader_parameter("tex", Vector2(bg.texture.get_size()))
@@ -869,6 +948,7 @@ func _ausschnitt_anlegen(e: Dictionary) -> Sprite2D:
 		mat.set_shader_parameter("tempo", float(e.get("tempo", 0.25)))
 		mat.set_shader_parameter("breite", float(e.get("breite", 8.0)))
 		mat.set_shader_parameter("schwelle", float(e.get("schwelle", 0.45)))
+		mat.set_shader_parameter("dunkel", float(e.get("dunkel", 0.0)))
 		sp.material = mat
 	get_node("Props").add_child(sp)
 	return sp
@@ -1400,6 +1480,8 @@ func _warte_gesten(delta: float) -> void:
 			continue  # die Spielfigur wartet, bis der Spieler eine Weile nichts tut
 		if c.has_method("warte_geste_erlaubt") and not c.warte_geste_erlaubt():
 			continue
+		if c.idle_animation == "sitzen":
+			continue  # eine sitzende Figur macht keine Stehgesten (Zappmann auf dem Sofa, 9.12.)
 		_warte_rest[c.script_name] = randf_range(abstand[0], abstand[1])
 		# Einträge sind Namen oder Folgen (Array: mehrere Gesten nacheinander, CQFigur.warte_folge)
 		var namen: Array = e.gesten.filter(func(g): return CQGestenEinsatz.folge_da(c, g))

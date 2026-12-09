@@ -70,6 +70,7 @@ gluecksrad:
   effekte:
     - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
     - {art: ausschnitt, rect: [430, 258, 127, 49], bewegung: glanz, tempo: 0.22, breite: 9, schwelle: 0.5}   # W4-B17: Glanz läuft um das Podest, als drehe es sich
+    - {art: ausschnitt, rect: [105, 8, 430, 84], bewegung: glanz, tempo: 0.5, breite: 30, schwelle: 0.9, dunkel: 1.0}   # 9.12.: Lauflicht: Birnen glimmen bernsteinfarben, das Band schaltet sie weiß an
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
     start: [320, 300]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 26 px unter der Lauffläche
@@ -285,6 +286,8 @@ kapitolis:
   # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
   ambiente:
     voegel: {bereich: [0, 10, 640, 30]}   # Tauben über den Dächern
+  effekte:
+    - {art: ausschnitt, rect: [113, 145, 70, 98], mitte: [148, 145], bewegung: wackeln, winkel: 1.2, frequenz: 6, pause: [3, 7], dauer: 0.8}   # 9.12.: Zeitung am Kiosk flattert im Wind
   skala: 0.95
   tiefe: 0.8
   laufbereich: [[90, 300], [230, 218], [350, 218], [600, 300], [640, 300], [640, 358], [0, 358], [0, 320]]
@@ -363,6 +366,7 @@ werbespot_set:
   laufbereich: [[230, 286], [1050, 286], [1272, 300], [1272, 356], [8, 356], [8, 320]]
   effekte:
     - {art: ausschnitt, rect: [612, 86, 90, 82], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
+    - {art: flackern, pos: [190, 128], r: [9, 7], farbe: "#ff3030"}   # 9.12.: rotes Aufnahmelicht an der Kamera
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [640, 330]

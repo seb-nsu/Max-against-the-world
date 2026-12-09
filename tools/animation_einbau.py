@@ -17,14 +17,18 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w3"))
 import figuren_einbau as fe  # noqa: E402
 
-fe.GAENGE |= {"rennen", "treppe", "rueckwaerts"}   # wie Gänge: mittig auf der Fußlinie (schritt_zurueck nicht: Rumpf bleibt über dem Stand)
+fe.GAENGE |= {"rennen", "treppe", "rueckwaerts", "treppe_walk", "treppe_ab_walk"}   # wie Gänge: mittig auf der Fußlinie (schritt_zurueck nicht: Rumpf bleibt über dem Stand)
 LR = WURZEL / "tools" / "lauf_rig" / "figuren"
 
 # Figur: [(Animation, Streifen, Bilder, ms, Schleife)]
 EINBAU = {
     # Max (Thread „Offene Grafik“, 5.12.): Füße kippen nur noch halb so weit (fuss_faktor 0.5), vorher stand der
     # hintere Schuh fast senkrecht auf der Spitze
-    "max": [("walk", LR / "max" / "gehen2.png", 8, 60, True)],
+    "max": [("walk", LR / "max" / "gehen2.png", 8, 60, True),
+            # Treppe (9.12., Sebastian: Knie zu niedrig, Fuß sank in die Stufe): Füße per IK auf die Stufen,
+            # eigener Gang abwärts; Bau und Tabelle für CQRaum in tools/lauf_rig/treppe_rig.py
+            ("treppe_walk", LR / "max" / "treppe_auf.png", 16, 95, True),
+            ("treppe_ab_walk", LR / "max" / "treppe_ab.png", 16, 95, True)],
     # Toadi (5.12.): der gemalte Lauf zeigte in drei von acht Bildern nur ein Bein und tauschte nah/fern; jetzt
     # Teile-Rig mit dem Meshy-Rennclip (tools/lauf_rig/figuren/toadi, Streifen „rennen2“)
     "toadi": [("walk", LR / "toadi" / "rennen2.png", 8, 75, True)],
