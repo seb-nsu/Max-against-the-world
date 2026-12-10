@@ -487,7 +487,7 @@ func _ebenen_bewegen() -> void:
 	for eb: Array in _ebenen:
 		var dx := -float(eb[0]) * (cx - float(eb[1]))
 		var tr: Array = eb[3]
-		if tr.size() >= 2:
+		if tr.size() >= 2 and not Spiel.testmodus:  # Testmodus: stehen lassen (Screenshot-Vergleich)
 			# Treibender Nebel: langsam hin und her (Weite in px, Dauer einer Schwingung in s)
 			dx += float(tr[0]) * sin(t * TAU / float(tr[1]))
 		dx = roundf(dx)
