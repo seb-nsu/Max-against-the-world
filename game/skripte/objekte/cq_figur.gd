@@ -179,7 +179,9 @@ func _mund_takt() -> void:
 		var lagen: Array = bilder.stufen
 		# je Figur ein eigener Takt (0,4 bis 0,6 s, fest aus dem Namen), sonst wechselten alle Redner im
 		# selben Halbsekundentakt die Haltung (Animationsprüfung 10.12.2026)
-		var takt := ATEM_SEKUNDEN * (0.8 + 0.4 * float(absi(hash(objekt_id() + "/rede")) % 1000) / 1000.0)
+		var takt := (
+			ATEM_SEKUNDEN * (0.8 + 0.4 * float(absi(hash(objekt_id() + "/rede")) % 1000) / 1000.0)
+		)
 		var lage := int(Time.get_ticks_msec() / (takt * 1000.0)) % lagen.size()
 		_mund_halten(ap)
 		sprite.frame = int(lagen[lage][stufe])
@@ -1337,7 +1339,9 @@ func _stand_einrichten(id: String) -> void:
 			_atem_material = ShaderMaterial.new()
 			_atem_material.shader = ATEM_SHADER
 			_atem_material.set_shader_parameter("schnitt", float(m.brust))
-			_atem_material.set_shader_parameter("bild_hoehe", float(sp.texture.get_height() / sp.vframes))
+			_atem_material.set_shader_parameter(
+				"bild_hoehe", float(sp.texture.get_height() / sp.vframes)
+			)
 			_atem_material.set_shader_parameter("blatt_hoehe", float(sp.texture.get_height()))
 			sp.material = _atem_material
 		else:
@@ -1388,6 +1392,8 @@ func _stand_takt() -> void:
 	var h := sp.texture.get_height() / sp.vframes
 	var brust: int = _atem.get_meta("brust")
 	# Eine Zeile mehr als die Brustlinie: Die Zeile an der Linie steht dann doppelt, ohne Lücke zum Unterkörper
-	_atem.region_rect = Rect2((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust + 1)
+	_atem.region_rect = Rect2(
+		(sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust + 1
+	)
 	_atem.flip_h = sp.flip_h
 	_atem.position = Vector2(-w / 2.0, -h - 1.0) + sp.offset + Vector2(0, h / 2.0)
