@@ -25,6 +25,10 @@ ANZAHL = int(argv[2]) if len(argv) > 2 else 16
 os.makedirs(ZIEL, exist_ok=True)
 
 ORTHO, BREITE, HOEHE, KAMERA_Z = 2.2, 480, 600, 0.95   # 272,7 px je Meter, Boden in Zeile 559
+# Meshy setzt die Fußspitzen 35 bis 50 Grad nach außen; von hinten wirken die Schuhe dann wie seitlich gesehen.
+# Gemalt sind sie von hinten kurz (Ferse). Die Unterschenkel werden darum um ihre Längsachse nach innen gedreht
+# (am Oberschenkel gedreht kippt das Knie zur Seite und der Unterschenkel schlägt seitlich aus).
+FUSS_DREHEN = float(os.environ.get("FUSS_DREHEN", "38"))
 
 
 def szene(seiten):
@@ -40,6 +44,24 @@ def szene(seiten):
     arm.animation_data.action = act
     if hasattr(arm.animation_data, "action_slot") and len(getattr(act, "slots", [])):
         arm.animation_data.action_slot = act.slots[0]
+    if FUSS_DREHEN:   # additive Spur über dem Gang (wie BUECKEN in quelle/3d/skripte/rendern.py)
+        from mathutils import Quaternion
+        arm.animation_data.action = None
+        t1 = arm.animation_data.nla_tracks.new()
+        t1.strips.new("gang", int(act.frame_range[0]), act)
+        zus = bpy.data.actions.new("fuesse_innen")
+        arm.animation_data.action = zus
+        for seite, vz in (("Left", 1), ("Right", -1)):
+            pb = arm.pose.bones[seite + "Leg"]
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = Quaternion((0, 1, 0), math.radians(vz * FUSS_DREHEN))
+            pb.keyframe_insert("rotation_quaternion", frame=1)
+        arm.animation_data.action = None
+        t2 = arm.animation_data.nla_tracks.new()
+        st = t2.strips.new("fuesse_innen", 1, zus)
+        st.blend_type = "COMBINE"
+        st.extrapolation = "HOLD"
+        st.frame_end = max(st.frame_end, act.frame_range[1] + 1)
     sc = bpy.context.scene
     cam = bpy.data.objects.new("Kamera", bpy.data.cameras.new("Kamera"))
     sc.collection.objects.link(cam)
@@ -85,7 +107,13 @@ for pass_name, seiten in (("b", False), ("s", True)):
         if not seiten:
             lf = arm.matrix_world @ arm.pose.bones["LeftFoot"].head
             rf = arm.matrix_world @ arm.pose.bones["RightFoot"].head
-            daten.append(dict(huefte_z=round(hp.z, 4), links_y=round(lf.y - hp.y, 4), rechts_y=round(rf.y - hp.y, 4)))
+            fuss = []
+            for seite in ("Left", "Right"):
+                a = arm.matrix_world @ arm.pose.bones[seite + "Foot"].head
+                b = arm.matrix_world @ arm.pose.bones[seite + "ToeBase"].tail
+                fuss.append(round(math.degrees(math.atan2(b.x - a.x, a.y - b.y)), 1))
+            print("FUSS", n, fuss)
+            daten.append(dict(fuss_grad=fuss, huefte_z=round(hp.z, 4), links_y=round(lf.y - hp.y, 4), rechts_y=round(rf.y - hp.y, 4)))
         sc.render.filepath = os.path.join(ZIEL, "%s_%03d.png" % (pass_name, n))
         bpy.ops.render.render(write_still=True)
 with open(os.path.join(ZIEL, "hinten.json"), "w", encoding="utf-8") as f:

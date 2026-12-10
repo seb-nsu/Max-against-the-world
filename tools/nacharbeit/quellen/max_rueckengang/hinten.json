@@ -6,50 +6,82 @@
  "kamera_z": 0.95,
  "bilder": [
   {
-   "huefte_z": 0.9726,
-   "links_y": 0.051,
-   "rechts_y": 0.0062
+   "fuss_grad": [
+    8.8,
+    2.6
+   ],
+   "huefte_z": 0.9791,
+   "links_y": -0.0424,
+   "rechts_y": 0.0463
   },
   {
-   "huefte_z": 0.9596,
-   "links_y": -0.3022,
-   "rechts_y": 0.1626
+   "fuss_grad": [
+    9.5,
+    -1.8
+   ],
+   "huefte_z": 0.9451,
+   "links_y": -0.3494,
+   "rechts_y": 0.206
   },
   {
-   "huefte_z": 0.9207,
-   "links_y": -0.3087,
-   "rechts_y": 0.3232
+   "fuss_grad": [
+    -1.6,
+    -2.8
+   ],
+   "huefte_z": 0.9183,
+   "links_y": -0.2746,
+   "rechts_y": 0.3526
   },
   {
-   "huefte_z": 0.9194,
-   "links_y": -0.1449,
-   "rechts_y": 0.3097
+   "fuss_grad": [
+    2.0,
+    -20.8
+   ],
+   "huefte_z": 0.9271,
+   "links_y": -0.1049,
+   "rechts_y": 0.2562
   },
   {
-   "huefte_z": 0.9564,
-   "links_y": 0.0112,
-   "rechts_y": 0.0638
+   "fuss_grad": [
+    2.9,
+    -6.1
+   ],
+   "huefte_z": 0.9623,
+   "links_y": 0.0539,
+   "rechts_y": -0.0181
   },
   {
-   "huefte_z": 0.9567,
-   "links_y": 0.1784,
-   "rechts_y": -0.2615
+   "fuss_grad": [
+    3.7,
+    -0.6
+   ],
+   "huefte_z": 0.948,
+   "links_y": 0.2221,
+   "rechts_y": -0.3087
   },
   {
-   "huefte_z": 0.9207,
-   "links_y": 0.3399,
-   "rechts_y": -0.2858
+   "fuss_grad": [
+    1.8,
+    5.0
+   ],
+   "huefte_z": 0.916,
+   "links_y": 0.3669,
+   "rechts_y": -0.2481
   },
   {
-   "huefte_z": 0.9252,
-   "links_y": 0.3105,
-   "rechts_y": -0.1327
+   "fuss_grad": [
+    12.6,
+    2.2
+   ],
+   "huefte_z": 0.9356,
+   "links_y": 0.2562,
+   "rechts_y": -0.0974
   }
  ],
  "ausschnitt": [
-  120,
+  80,
   280,
-  360,
+  400,
   600
  ]
 }

@@ -4,7 +4,8 @@ Vorher: vier gemalte Posen aus einem Gemini-Bogen, jede doppelt gezeigt, die Kon
 (Beine seitlich gespreizt statt hintereinander). Jetzt: die Beine kommen aus dem Meshy-Gang des 3D-Max, von
 hinten gerendert (`tools/lauf_rig/hinten_rendern.py`), der Oberkörper bleibt die gemalte Rückenpose. Wie beim
 Teile-Rig der Seitengänge: Jedes Bein wird für sich auf Spielgröße gebracht, in die Max-Farben gelegt
-(Jeans 124e89, Bündchen 3a4466, Schuh e43b44/a22633, Sohle 733e39) und umrandet; das Bein näher an der
+(Jeans 124e89 mit Falten 181425, Bündchen 3a4466, weiße Sohle c0cbdc/8b9bb4; der Standfuß ist der gemalte
+Schuh aus dem alten Gang mit weißem Sohlenstreifen) und umrandet; das Bein näher an der
 Kamera liegt vorn, sein Umriss trennt die Beine. Die Hüfte wippt mit, gedämpft auf 35 % (±2 px).
 
 Gilt für max (Zelle 378×200) und max_pilz (280×233, gleiche Beinlänge). max_kaesemann entsteht danach aus max
@@ -29,10 +30,11 @@ from scipy import ndimage
 R = Path(__file__).resolve().parents[2]
 SPIEL = R / "game"
 Q = Path(__file__).resolve().parent / "quellen" / "max_rueckengang"
-AUSSCHNITT = (120, 280, 360, 600)   # x0, y0, x1, y1 im Render (480×600)
+AUSSCHNITT = (80, 280, 400, 600)   # x0, y0, x1, y1 im Render (480×600)
 BILDER = range(0, 16, 2)            # 8 von 16 Renderbildern
 FARBEN = dict(J=(0x12, 0x4E, 0x89), K=(0x3A, 0x44, 0x66), D=(0x18, 0x14, 0x25), R=(0xE4, 0x3B, 0x44),
-              RD=(0xA2, 0x26, 0x33), SO=(0x73, 0x3E, 0x39), O=(0x26, 0x2B, 0x44))
+              RD=(0xA2, 0x26, 0x33), SO=(0x73, 0x3E, 0x39), O=(0x26, 0x2B, 0x44), W=(0xC0, 0xCB, 0xDC),
+              G=(0x8B, 0x9B, 0xB4), F=(0x18, 0x14, 0x25))   # F: Falte in der Jeans
 KL = list(FARBEN)
 BEIN_SKALA = 0.392   # Spiel-px je Render-px (Hüfte bis Sohle: 251 Render-px auf 98 Spiel-px)
 BREITE = 1.0         # Beinbreite wie im Render (die gemalten Beine sind ähnlich schlank)
@@ -49,12 +51,15 @@ def klassen(b):
     r, g, bl, al = [b[..., i].astype(int) for i in range(4)]
     k = np.full(r.shape, KL.index("J"))
     blau = bl > r + 25
+    k[blau & (bl < 68) & (g < 62)] = KL.index("F")   # dunkle Stellen der Jeans-Textur: Falten
     k[blau & ((g >= 62) | (bl >= 90))] = KL.index("K")
-    k[(r > 110) & (abs(r - g) < 70)] = KL.index("SO")
+    sohle = (r > 110) & (abs(r - g) < 70)   # weiße Gummisohle (im Render grau-beige)
+    k[sohle] = KL.index("G")
+    k[sohle & (r >= 160)] = KL.index("W")
     rot = (r > 90) & (r > g + 50)
     k[rot] = KL.index("RD")
     k[rot & (r >= 125)] = KL.index("R")
-    k[al < 128] = 9
+    k[al < 128] = 15
     return k
 
 
@@ -69,7 +74,7 @@ def aus_render(ordner):
         seite[(s[..., 0] > s[..., 1] + 40) & (s[..., 0] > s[..., 2] + 40)] = 1
         seite[(s[..., 1] > s[..., 0] + 40) & (s[..., 1] > s[..., 2] + 40)] = 2
         k = klassen(b)
-        wert = np.where((k < 9) & (s[..., 3] > 128), seite * 10 + k, 0).astype(np.uint8)
+        wert = np.where((k < 15) & (s[..., 3] > 128), seite * 16 + k, 0).astype(np.uint8)
         Image.fromarray(wert, "L").save(Q / f"bild_{i}.png", optimize=True)
     m = dict(meta, bilder=[meta["bilder"][n] for n in BILDER], ausschnitt=AUSSCHNITT)
     (Q / "hinten.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
@@ -82,7 +87,7 @@ def blatt(fid):
     return d, im
 
 
-def bein(k, maske, f, hr, hs, boden, zelle):
+def bein(k, maske, f, hr, hs, boden, zelle, rechts=False):
     """Ein Bein (Maske im Renderausschnitt) auf Spielgröße: Hüfte hr→hs, Sohle des Standfußes boden→Sohlenzeile,
     Mehrheit je Pixel."""
     W, H = zelle
@@ -111,7 +116,68 @@ def bein(k, maske, f, hr, hs, boden, zelle):
         gr = ndimage.sum(m, teile, range(1, n + 1))
         lab[(teile != 1 + int(np.argmax(gr))) & m] = -1
         m = lab >= 0
+    lab = schuh_malen(lab, f, rechts)
+    # Falten als kurze waagerechte Striche (gemalt: 181425-Striche an Knie und über dem Bündchen)
+    falte = lab == KL.index("F")
+    strich = falte | (np.roll(falte, 1, axis=1) & (lab == KL.index("J")))
+    lab[strich] = KL.index("F")
+    m = lab >= 0
     lab[m & ~ndimage.binary_erosion(m, border_value=0)] = KL.index("O")
+    return lab
+
+
+# Standfuß von hinten wie im gemalten Gang (altes Bild 89, linker Schuh, x 176 bis 190), mit weißem Sohlenstreifen.
+# O Umriss, D Schatten, R Rot, K Bündchen, w weiße Sohle.
+SCHUH_STEMPEL = [
+    "ODRRRRDDKKKKDDO",
+    "ODRRRRRRDDDDRRO",
+    "ODDRRRRRRRRRRRO",
+    ".ODDDRRRRRRRRRO",
+    "..OODDRRRRRRRRO",
+    "...OwwwwwwwwwwO",
+    "....OOOOOOOOOO.",
+]
+STEMPEL_KL = dict(O="O", D="D", R="R", K="K", w="W")
+SCHUH = ("R", "RD", "W", "G")
+
+
+def schuh_malen(lab, f, rechts):
+    """Steht der Fuß (Schuh reicht bis 4 px an die Sohlenzeile), ersetzt der gemalte Schuh den Renderschuh:
+    der Meshy-Schuh ist von hinten schmal und hoch (Socke, Ferse), gemalt ist er breit und flach. Eine angehobene
+    Sohle bleibt aus dem Render und ist weiß; ihr Schatten (a22633) wird dunkel (181425) wie im gemalten Gang."""
+    schuh = np.isin(lab, [KL.index(c) for c in SCHUH])
+    lab[lab == KL.index("RD")] = KL.index("D")
+    if not schuh.any():
+        return lab
+    ys, xs = np.nonzero(schuh)
+    if ys.max() < f["sohle"] - 4:
+        return lab
+    unten = ys.max()
+    bund = np.nonzero((lab == KL.index("K")).any(1))[0]
+    bund_unten = int(bund.max()) if len(bund) else int(ys.min()) - 1
+    bund_unten = min(bund_unten, unten - len(SCHUH_STEMPEL))
+    bx = np.nonzero(lab[bund_unten] == KL.index("K"))[0]
+    mitte = float(bx.mean()) if len(bx) else float(xs.mean())
+    lab[bund_unten + 1:] = -1
+    stempel = [z[::-1] for z in SCHUH_STEMPEL] if rechts else SCHUH_STEMPEL
+    breite = len(stempel[0])
+    x0 = int(round(mitte - breite / 2))
+    y0 = unten + 1 - len(stempel)
+    # Lücke zwischen Bündchen und Schuh (im Render Knöchel und Socke): die Jeans ist länger, das Bündchen rutscht
+    # nach unten auf den Schuh (Max' Jeans sind zu lang)
+    luecke = y0 - bund_unten - 1
+    if luecke > 0 and len(bund):
+        bund_oben = int(bund.min())
+        alt = lab.copy()
+        for ty in range(bund_oben, y0):
+            quelle = bund_oben - 1 if ty < bund_oben + luecke else ty - luecke
+            lab[ty] = alt[quelle]
+    reste = np.isin(lab[:y0], [KL.index("W"), KL.index("G"), KL.index("R")])   # Socke, Fersenreste
+    lab[:y0][reste] = KL.index("K")
+    for dy, zeile in enumerate(stempel):
+        for dx, c in enumerate(zeile):
+            if c != "." and 0 <= y0 + dy < lab.shape[0] and 0 <= x0 + dx < lab.shape[1]:
+                lab[y0 + dy, x0 + dx] = KL.index(STEMPEL_KL[c])
     return lab
 
 
@@ -122,7 +188,7 @@ def bild(i, oben, f, zelle):
     hz = [b["huefte_z"] for b in meta["bilder"]]
     info = meta["bilder"][i]
     wert = np.asarray(Image.open(Q / f"bild_{i}.png"))
-    seite, k = wert // 10, wert % 10
+    seite, k = wert // 16, wert % 16
     hr = meta["hoehe"] / 2 - (info["huefte_z"] - meta["kamera_z"]) * px - AUSSCHNITT[1]
     off = int(round(-(info["huefte_z"] - np.mean(hz)) * px * BEIN_SKALA * WIPPEN))
     # Hüfte im Spiel: Saum liegt 52 Render-px (20 %) unter der Hüfte
@@ -131,7 +197,7 @@ def bild(i, oben, f, zelle):
     beine = (seite == 1) | (seite == 2)
     boden = int(np.nonzero(beine.sum(1) >= 6)[0].max()) + 1
     for _ in range(4):   # Standfuß genau auf die Sohlenzeile (Fußlinie springt sonst 2 bis 4 px)
-        links, rechts = (bein(k, seite == s_, f, hr, hs, boden, zelle) for s_ in (1, 2))
+        links, rechts = (bein(k, seite == s_, f, hr, hs, boden, zelle, s_ == 2) for s_ in (1, 2))
         zeilen = np.nonzero(((links >= 0) | (rechts >= 0)).sum(1) >= 5)[0]
         luecke = f["sohle"] - int(zeilen.max())
         if luecke <= 0:

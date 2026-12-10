@@ -786,4 +786,8 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   `libegl1` und xvfb-run) gibt es acht echte Bilder für 0 Credits. Ein zweiter Pass mit Seitenfarben aus den
   Bein-Gewichten trennt linkes und rechtes Bein; jedes Bein für sich pixeln und umranden, das näher an der Kamera
   liegt vorn (`tools/nacharbeit/max_rueckengang.py`). Den Standfuß an der Sohlenzeile ausrichten, nicht am
-  theoretischen Boden des Renders, sonst schwebt die Figur 2 bis 4 px.
+  theoretischen Boden des Renders, sonst schwebt die Figur 2 bis 4 px. Meshy setzt die Füße 35 bis 50 Grad nach
+  außen: vor dem Rendern die Unterschenkel um ihre Längsachse eindrehen (am Oberschenkel kippt das Knie). Der
+  Meshy-Schuh ist von hinten schmal und hoch; den stehenden Fuß als gemalten Schuh einsetzen, sonst „passt der
+  Schuh nicht“ (Sebastian), und das Weiß der Sohle zeigen. Flache Jeans wirken glatt: dunkle Stellen der
+  Textur als kurze Faltenstriche übernehmen.
