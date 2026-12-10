@@ -44,10 +44,18 @@ func tiefe_aktiv() -> bool:
 	return bauplan().has("tiefe") and not Engine.is_editor_hint()
 
 
+## Höhen des Laufbereichs, einmal je Raum gelesen: tiefe_anwenden läuft in jedem Bild (Codex 10.12.2026).
+var _tiefe_ys: Array = []
+var _tiefe_ys_da := false
+
+
 func tiefe_anwenden() -> void:
 	if Engine.is_editor_hint():
 		return
-	var ys: Array = bauplan().get("laufbereich", []).map(func(p): return float(p[1]))
+	if not _tiefe_ys_da:
+		_tiefe_ys = bauplan().get("laufbereich", []).map(func(p): return float(p[1]))
+		_tiefe_ys_da = true
+	var ys: Array = _tiefe_ys
 	var eigene: Dictionary = bauplan().get("figur_skala", {})
 	for c in get_characters():
 		var chr := c as PopochiuCharacter
@@ -605,18 +613,14 @@ func _effekte_setzen() -> void:
 		if e.art == "bild":
 			var sp := _bildfolge_anlegen(e)
 			if sp:
+				var gleich_an: bool = e.get("ablauf", "schleife") == "schleife" and not e.has("weg")
+				var beginn := float(e.get("start", randf_range(0.5, 4.0)))
+				# Schleifen laufen sofort; „start“ ist bei ihnen der Versatz im Takt (Sekunden), damit
+				# gleiche Schleifen nebeneinander nicht im Gleichtakt winken (Friedhofshände,
+				# Animationsprüfung 10.12.2026)
+				var bild_anfang := beginn * float(e.get("fps", 8.0)) if gleich_an else 0.0
 				_effekte.append(
-					[
-						e,
-						sp,
-						float(e.get("start", randf_range(0.5, 4.0))),
-						{
-							bild = 0.0,
-							lauf = e.get("ablauf", "schleife") == "schleife" and not e.has("weg"),
-							t = 0.0,
-							hin = true
-						}
-					]
+					[e, sp, beginn, {bild = bild_anfang, lauf = gleich_an, t = 0.0, hin = true}]
 				)
 			continue
 		if e.art == "ausschnitt":
@@ -733,9 +737,17 @@ func _effekte_bewegen(delta: float) -> void:
 			"ausschnitt":
 				_ausschnitt_bewegen(e, n as Sprite2D, eintrag, delta)
 			"regen":
+				# Rest der Zeit mitnehmen: bei hoher Dichte fallen mehrere Tropfen je Bild, sonst
+				# gab es höchstens einen Tropfen je Bild (60 je Sekunde), egal wie dicht (10.12.2026)
+				var abstand := 1.0 / maxf(float(e.get("dichte", 30.0)), 0.1)
+				var b: Array = e.bereich
+				var neue := 0
+				while eintrag[2] <= 0.0 and neue < 20:
+					eintrag[2] += abstand
+					neue += 1
 				if eintrag[2] <= 0.0:
-					eintrag[2] = 1.0 / float(e.get("dichte", 30.0))
-					var b: Array = e.bereich
+					eintrag[2] = abstand  # nach einer langen Pause nicht nachholen
+				for _i in neue:
 					# Polygon2D statt Line2D: die Linie mit 1 px Breite zeichnete der Renderer nicht (9.12.:
 					# im Spiel nachgemessen, auch der Regen in der Savanne war nie zu sehen)
 					var tropfen := Polygon2D.new()

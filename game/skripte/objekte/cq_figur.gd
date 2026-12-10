@@ -61,15 +61,35 @@ func say(dialog: String, params: Variant = null) -> void:
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
 	# Redegeste (rede_geste()): eine Bewegung statt talk, nur für diesen Satz
+	var talk_vorher := _rede_geste_uebernehmen()
+	await super(dialog, params)
+	_rede_geste_satz = -1
+	if not talk_vorher.is_empty():
+		talk_animation = talk_vorher
+
+
+## Satz, für den eine Redegeste ohne Schleife läuft: Ist sie vor dem Satzende fertig, redet die Figur mit „talk“
+## weiter, statt bis zum Ende der Aufnahme starr zu stehen (Codex-Prüfung 10.12.: Kalles „fluestern“ 1,8 s bei
+## 7,1 s Aufnahme). -1: keine.
+var _rede_geste_satz := -1
+var _talk_vorher_ohne_text := ""
+
+
+## Nimmt die vorgemerkte Redegeste für den jetzt beginnenden Satz (mit oder ohne Sprechblase) und gibt die
+## bisherige talk_animation zurück ("" ohne Redegeste). Vorher verbrauchte nur say() sie; ohne Untertitel blieb sie
+## für einen späteren Satz liegen.
+func _rede_geste_uebernehmen() -> String:
 	var talk_vorher := ""
+	_rede_geste_satz = -1
 	if not _rede_ersatz.is_empty():
 		if hat_animation(_rede_ersatz) and not gesten_aus():
 			talk_vorher = talk_animation
 			talk_animation = _rede_ersatz
+			var a := (get_node("AnimationPlayer") as AnimationPlayer).get_animation(_rede_ersatz)
+			if a.loop_mode == Animation.LOOP_NONE:
+				_rede_geste_satz = _satz_nr
 		_rede_ersatz = ""
-	await super(dialog, params)
-	if not talk_vorher.is_empty():
-		talk_animation = talk_vorher
+	return talk_vorher
 
 
 ## Geschätzte Sprechdauer eines Satzes in Sekunden (BBCode zählt nicht mit).
@@ -84,6 +104,7 @@ func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
 		sekunden = aufnahme.get_length()  # eingesprochen: so lange wie die Aufnahme
 	await get_tree().create_timer(sekunden).timeout
 	if nr == _satz_nr and is_talking and is_instance_valid(self):
+		_rede_geste_satz = -1
 		_play_idle()
 
 
@@ -105,6 +126,7 @@ func mund_ohne_text() -> void:
 	if geste_laeuft and _geste_unterbrechbar:
 		geste_ende()
 	redet_ohne_text = true
+	_talk_vorher_ohne_text = _rede_geste_uebernehmen()
 	_mund_schluessel = Klang.stimme_schluessel
 	_mund_folgen()
 	_play_talk()
@@ -112,6 +134,10 @@ func mund_ohne_text() -> void:
 
 func mund_ohne_text_ende() -> void:
 	redet_ohne_text = false
+	_rede_geste_satz = -1
+	if not _talk_vorher_ohne_text.is_empty():
+		talk_animation = _talk_vorher_ohne_text
+		_talk_vorher_ohne_text = ""
 	if is_instance_valid(self) and not is_talking and not is_moving and not geste_laeuft:
 		_play_idle()
 
@@ -138,9 +164,9 @@ func _mund_takt() -> void:
 		return
 	var redet := (is_talking or redet_ohne_text) and not geste_laeuft
 	var stufe := Klang.mundstufe(_mund_schluessel) if redet else -1
-	if stufe >= 0 and not ap.assigned_animation.begins_with("talk"):
-		stufe = -1  # Redegeste oder andere Bewegung: nicht eingreifen
 	var bilder := Klang.mund_figur(_grafik_id) if stufe >= 0 else {}
+	if not bilder.is_empty() and not _mund_passt(ap, bilder):
+		bilder = {}  # Redegeste oder andere Bewegung: nicht eingreifen
 	if bilder.is_empty():
 		if not redet and get_tree().process_frame.is_connected(_mund_takt):
 			get_tree().process_frame.disconnect(_mund_takt)
@@ -151,7 +177,10 @@ func _mund_takt() -> void:
 		return
 	if bilder.has("stufen"):
 		var lagen: Array = bilder.stufen
-		var lage := int(Time.get_ticks_msec() / (ATEM_SEKUNDEN * 1000.0)) % lagen.size()
+		# je Figur ein eigener Takt (0,4 bis 0,6 s, fest aus dem Namen), sonst wechselten alle Redner im
+		# selben Halbsekundentakt die Haltung (Animationsprüfung 10.12.2026)
+		var takt := ATEM_SEKUNDEN * (0.8 + 0.4 * float(absi(hash(objekt_id() + "/rede")) % 1000) / 1000.0)
+		var lage := int(Time.get_ticks_msec() / (takt * 1000.0)) % lagen.size()
 		_mund_halten(ap)
 		sprite.frame = int(lagen[lage][stufe])
 	elif stufe == 0:
@@ -160,6 +189,36 @@ func _mund_takt() -> void:
 	elif _mund_haelt:
 		_mund_haelt = false
 		ap.play()
+
+
+## Die Mundbilder gehören zum Bereich von „talk“. Nur wenn die laufende Bewegung genau diese Bilder zeigt, darf
+## die Mundkurve sie setzen; sonst würde sie eine Redegeste (Max „talk_hand“, Pixel „talk_stehen“) mitten im
+## Satz durch das normale Redebild ersetzen (Codex-Prüfung 10.12.). Ergebnis je Bewegung zwischengespeichert.
+var _mund_bereich := {}
+
+
+func _mund_passt(ap: AnimationPlayer, bilder: Dictionary) -> bool:
+	var anim := ap.assigned_animation
+	if anim.is_empty():
+		return false
+	var schluessel := _grafik_id + "|" + anim
+	if not _mund_bereich.has(schluessel):
+		var a := ap.get_animation(anim)
+		var zeigt := {}
+		if a and a.get_track_count() > 0:
+			for k in a.track_get_key_count(0):
+				zeigt[int(a.track_get_key_value(0, k))] = true
+		var noetig: Array = []
+		if bilder.has("stufen"):
+			for lage: Array in bilder.stufen:
+				noetig.append_array(lage)
+		elif bilder.has("zu"):
+			noetig.append(bilder.zu)
+		var passt := not noetig.is_empty()
+		for nr in noetig:
+			passt = passt and zeigt.has(int(nr))
+		_mund_bereich[schluessel] = passt
+	return _mund_bereich[schluessel]
 
 
 func _mund_halten(ap: AnimationPlayer) -> void:
@@ -250,25 +309,24 @@ func springen_zu(ziel: Vector2, bogen := 30.0, dauer := 0.42) -> void:
 		t.tween_property(bild, "scale", Vector2(1.08, 0.82), 0.14)  # ducken
 		t.tween_property(bild, "scale", Vector2(0.92, 1.1), 0.06)  # abstoßen
 	var spitze := minf(start.y, ziel.y) - bogen
+	t.tween_callback(func(): in_der_luft = true)
 	t.tween_method(
 		func(k: float):
 			var x := lerpf(start.x, ziel.x, k)
-			# Parabel durch Start, Spitze und Ziel
-			var y := (
-				(1 - k) * (1 - k) * start.y
-				+ 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0)
-				+ k * k * ziel.y
-			)
+			# Parabel durch Start und Ziel mit dem Scheitel genau auf spitze
+			var y := bogen_y(start.y, ziel.y, spitze, k)
 			position = Vector2(x, y)
 			sync_buffered_position(),
 		0.0,
 		1.0,
 		dauer
 	)  # sonst setzt Popochius Anti-Gleiten die alte Stelle zurück
+	t.tween_callback(func(): in_der_luft = false)
 	if bild:
 		t.tween_property(bild, "scale", Vector2(1.1, 0.85), 0.07)  # abfedern
 		t.tween_property(bild, "scale", Vector2.ONE, 0.12)
 	await t.finished
+	in_der_luft = false
 
 
 ## Flugbahn für Würfe, Katapult und Geschosse (AP-03, für die Regie-Pakete; Review 21.11., Kapitel 1.7):
@@ -288,6 +346,9 @@ static func flugbahn(
 	var start := knoten.position
 	var winkel := knoten.rotation
 	var spitze := minf(start.y, ziel.y) - hoehe
+	var figur := knoten as CQFigur
+	if figur:
+		figur.in_der_luft = true
 	var t := knoten.create_tween()
 	(
 		t
@@ -306,17 +367,29 @@ static func flugbahn(
 		. set_ease(Tween.EASE_IN)
 	)
 	await t.finished
-	if drehung != 0.0:
+	if is_instance_valid(figur):
+		figur.in_der_luft = false
+	if drehung != 0.0 and is_instance_valid(knoten):
 		knoten.rotation = winkel
 
 
 ## Punkt der Parabel durch start, Scheitelhöhe spitze (y) und ziel bei k (0 bis 1).
 static func flugpunkt(start: Vector2, ziel: Vector2, spitze: float, k: float) -> Vector2:
-	var mitte := 2.0 * spitze - (start.y + ziel.y) / 2.0
-	return Vector2(
-		lerpf(start.x, ziel.x, k),
-		(1 - k) * (1 - k) * start.y + 2 * (1 - k) * k * mitte + k * k * ziel.y
-	)
+	return Vector2(lerpf(start.x, ziel.x, k), bogen_y(start.y, ziel.y, spitze, k))
+
+
+## Höhe einer Parabel durch y0 (k = 0) und y1 (k = 1), deren Scheitel genau auf spitze liegt
+## (Animationsprüfung 10.12.2026: die alte Formel traf spitze nur bei k = 0,5 und flog bei ungleich
+## hohen Stellen darüber hinaus). Bei gleich hohen Stellen liegt der Scheitel in der Mitte, sonst
+## näher an der höheren Stelle.
+static func bogen_y(y0: float, y1: float, spitze: float, k: float) -> float:
+	var a0 := y0 - spitze
+	var a1 := y1 - spitze
+	if a0 <= 0.0 or a1 <= 0.0:
+		return lerpf(y0, y1, k)
+	var kv := 1.0 / (1.0 + sqrt(a1 / a0))
+	var a := a0 / (kv * kv)
+	return spitze + a * (k - kv) * (k - kv)
 
 
 ## Die Figur selbst fliegt (Katapult, Rauswurf): Bild der Bewegung anim, wenn sie es hat.
@@ -419,7 +492,11 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		var vorher := walk_animation
 		walk_animation = gang
 		face_direction(ziel)
-		schauen_zu(ziel.x)
+		# fast senkrechte Wege (vorn/hinten) behalten die Blickrichtung von face_direction, sonst
+		# dreht schauen_zu die Figur bei wenigen Pixeln Versatz zur Seite (Animationsprüfung 10.12.2026)
+		var weg := ziel - position
+		if absf(weg.x) > absf(weg.y) * 0.414:
+			schauen_zu(ziel.x)
 		_play_walk(ziel)
 		walk_animation = vorher
 		if rueckwaerts:
@@ -572,7 +649,11 @@ func grafik_laden(variante := "") -> bool:
 	if not lib.has_animation("walk"):
 		for ersatz in ERSATZ_GAENGE:
 			if lib.has_animation(ersatz):
-				lib.add_animation("walk", lib.get_animation(ersatz))
+				# als Gang immer in Schleife (Wonder Wilmas „joggen“ ist als Geste einmalig und stand
+				# als Gang nach sieben Bildern still, Animationsprüfung 10.12.2026)
+				var gang := lib.get_animation(ersatz).duplicate() as Animation
+				gang.loop_mode = Animation.LOOP_LINEAR
+				lib.add_animation("walk", gang)
 				break
 	var player: AnimationPlayer = get_node("AnimationPlayer")
 	if player.has_animation_library(""):
@@ -581,6 +662,7 @@ func grafik_laden(variante := "") -> bool:
 	grafik_variante = variante
 	_echte_grafik = true
 	_bild_lagen.clear()
+	_lage_bild = null
 	geste_laeuft = false
 	geste_gehalten = false
 	_play_idle()
@@ -922,9 +1004,29 @@ func _play_idle() -> void:
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
+	# Redegeste ohne Schleife ist vor dem Satzende fertig: weiterreden statt Ruhe
+	if _rede_geste_satz == _satz_nr and (is_talking or redet_ohne_text) and hat_animation("talk"):
+		_rede_geste_satz = -1
+		var ap := get_node("AnimationPlayer") as AnimationPlayer
+		ap.play("talk")
+		return
 	var vorher := current_animation
 	super()
 	_ruhe_versetzen(vorher)
+	_ruhe_tempo()
+
+
+## Ruhe-Schleifen laufen je Figur leicht verschieden schnell (90 bis 110 %, fest aus dem Namen), damit
+## gleich lange Schleifen nebeneinander nicht im Gleichtakt bleiben (Animationsprüfung 10.12.2026).
+## Im Testmodus nicht (Bildvergleiche).
+func _ruhe_tempo() -> void:
+	if Spiel.testmodus:
+		return
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if ap == null or not ap.current_animation.begins_with(idle_animation):
+		return
+	var anteil := float(absi(hash(objekt_id() + "/takt")) % 1000) / 1000.0
+	ap.speed_scale = 0.9 + 0.2 * anteil
 
 
 ## Ruhe nicht im Gleichtakt (AP-03, Review 21.11., R5-AN-57): Beginnt die Ruhe-Schleife neu, startet sie
@@ -1064,6 +1166,8 @@ func bild_versatz(a: int, b: int) -> float:
 ## Lage jedes Bilds im Sheet (Unterkante über dem Fußpunkt, waagrechte Mitte), für Sprünge mit
 ## eingemalter Höhe. Einmal je Bild gemessen.
 var _bild_lagen := {}
+## Das Bild des Blatts für _bild_lage, einmal geholt statt je Bild (Animationsprüfung 10.12.2026).
+var _lage_bild: Image = null
 
 
 func bild_lage(bild_nr: int) -> Vector2:
@@ -1075,10 +1179,12 @@ func _bild_lage(bild_nr: int) -> Vector2:
 		return _bild_lagen[bild_nr]
 	var sp := get_node("Sprite2D") as Sprite2D
 	var lage := Vector2.ZERO
-	var img := sp.texture.get_image() if sp.texture else null
+	if _lage_bild == null and sp.texture:
+		_lage_bild = sp.texture.get_image()
+		if _lage_bild and _lage_bild.is_compressed():
+			_lage_bild.decompress()
+	var img := _lage_bild
 	if img:
-		if img.is_compressed():
-			img.decompress()
 		var w := img.get_width() / sp.hframes
 		var h := img.get_height() / sp.vframes
 		var x0 := (bild_nr % sp.hframes) * w
@@ -1115,31 +1221,32 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var spitze := minf(start.y, ziel.y) - bogen
 	var t := create_tween()
 	t.tween_callback(zeige.bind(1))  # ducken
-	t.tween_interval(0.12)
+	t.tween_interval(0.08)
+	t.tween_callback(zeige.bind(2))  # tiefster Punkt (fehlte bis 10.12.2026)
+	t.tween_interval(0.06)
 	t.tween_callback(zeige.bind(3))  # abstoßen
 	t.tween_interval(0.08)
 	t.tween_callback(zeige.bind(4))
+	t.tween_callback(func(): in_der_luft = true)
 	t.tween_method(
 		func(k: float):
 			if k > 0.45 and sp.frame == von + 4:
 				zeige.call(5)
 			var x := lerpf(start.x, ziel.x, k)
-			var y := (
-				(1 - k) * (1 - k) * start.y
-				+ 2 * (1 - k) * k * (2 * spitze - (start.y + ziel.y) / 2.0)
-				+ k * k * ziel.y
-			)
+			var y := bogen_y(start.y, ziel.y, spitze, k)
 			position = Vector2(x, y)
 			sync_buffered_position(),
 		0.0,
 		1.0,
 		dauer
 	)
+	t.tween_callback(func(): in_der_luft = false)
 	t.tween_callback(zeige.bind(6))  # Landung
 	t.tween_interval(0.1)
 	t.tween_callback(zeige.bind(0))
 	t.tween_interval(0.06)
 	await t.finished
+	in_der_luft = false
 	sp.position = lage_vorher
 	if nr == _geste_nr:
 		geste_laeuft = false
@@ -1158,9 +1265,15 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 const ATEM_TAKT := 3.2
 const ATEM_OBEN := 0.42
 const SCHATTEN_FARBE := Color(0.05, 0.04, 0.08, 0.3)
+const ATEM_SHADER := preload("res://shader/atem_schnitt.gdshader")
 static var _stand_masse := {}
 var _atem: Sprite2D = null
 var _atem_versatz := 0.0
+var _atem_takt := ATEM_TAKT
+var _atem_material: ShaderMaterial = null
+var _schatten_boden := 0.0
+## Während eines Sprungs oder Flugs (springen_zu, flugbahn) liegt kein Schatten am Boden der fliegenden Figur.
+var in_der_luft := false
 var _schatten: Polygon2D = null
 var _schatten_x := 0.0
 var _stand_timer: Timer = null
@@ -1186,6 +1299,7 @@ func _stand_einrichten(id: String) -> void:
 	var sp := get_node("Sprite2D") as Sprite2D
 	if m.is_empty() or sp == null or sp.texture == null:
 		return
+	_schatten_boden = float(m.get("boden", 0))
 	if m.get("schatten", false):
 		var fuss: Array = m.fuss
 		var rx := float(fuss[1]) + 2.0
@@ -1210,11 +1324,24 @@ func _stand_einrichten(id: String) -> void:
 		_atem.centered = false
 		_atem.region_enabled = true
 		_atem.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_atem.use_parent_material = true
 		_atem.visible = false
 		_atem.set_meta("brust", int(m.brust))
 		sp.add_child(_atem)
-		_atem_versatz = float(absi(hash(id + String(name))) % 1000) / 1000.0 * ATEM_TAKT
+		var anteil := float(absi(hash(id + String(name))) % 1000) / 1000.0
+		# Eigener Takt je Figur (2,7 bis 3,7 s), damit volle Räume nicht im Gleichschritt atmen
+		_atem_takt = ATEM_TAKT * (0.85 + 0.3 * anteil)
+		_atem_versatz = anteil * _atem_takt
+		# Oberkörper des Hauptbilds ausblenden, solange die Kopie darüber liegt (sonst bleibt die alte Kontur
+		# an Überhängen stehen). Nur ohne fremdes Material (Comic-Kanal betrifft Max und Pixel, die nicht atmen).
+		if sp.material == null or sp.material == _atem_material:
+			_atem_material = ShaderMaterial.new()
+			_atem_material.shader = ATEM_SHADER
+			_atem_material.set_shader_parameter("schnitt", float(m.brust))
+			_atem_material.set_shader_parameter("bild_hoehe", float(sp.texture.get_height() / sp.vframes))
+			_atem_material.set_shader_parameter("blatt_hoehe", float(sp.texture.get_height()))
+			sp.material = _atem_material
+		else:
+			_atem.use_parent_material = true
 	if _atem or _schatten:
 		_stand_timer = Timer.new()
 		_stand_timer.wait_time = 0.05
@@ -1233,8 +1360,10 @@ func _stand_takt() -> void:
 		_schatten.position.x = -_schatten_x if sp.flip_h else _schatten_x
 		# Auf der Treppe (CQRaum.stufen_anwenden versetzt das Bild auf die Stufe) mit dem Bild mitgehen; beim
 		# Steigen stehen die Füße auf zwei Stufen, dort kein Schatten
-		_schatten.position.y = sp.position.y
-		_schatten.visible = not animation_prefix.begins_with("treppe")
+		# Bodenabstand behalten: Bei 17 Figuren aus Welt 3 enden die Füße 8 px über der Zellunterkante; vorher
+		# setzte dieser Takt den Schatten nach 50 ms an die Unterkante (Prüfung 10.12.)
+		_schatten.position.y = sp.position.y - _schatten_boden
+		_schatten.visible = not animation_prefix.begins_with("treppe") and not in_der_luft
 	if not is_instance_valid(_atem):
 		return
 	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
@@ -1244,15 +1373,21 @@ func _stand_takt() -> void:
 		and not is_talking
 		and not is_moving
 		and ap != null
-		and ap.current_animation.begins_with(idle_animation)
+		and ap.current_animation == "idle"
+		and sp.visible
 	)
-	var t := fmod(Time.get_ticks_msec() / 1000.0 + _atem_versatz, ATEM_TAKT)
-	_atem.visible = ruht and t < ATEM_TAKT * ATEM_OBEN
+	# Nur in der echten Ruhe „idle“: Die Brustlinie ist am ersten Ruhebild gemessen; eine ersatzweise gesetzte
+	# Ruhe (Goblin „pickel“) hat eine andere Haltung (Codex-Prüfung 10.12.)
+	var t := fmod(Time.get_ticks_msec() / 1000.0 + _atem_versatz, _atem_takt)
+	_atem.visible = ruht and t < _atem_takt * ATEM_OBEN
+	if _atem_material and sp.material == _atem_material:
+		_atem_material.set_shader_parameter("aktiv", 1.0 if _atem.visible else 0.0)
 	if not _atem.visible:
 		return
 	var w := sp.texture.get_width() / sp.hframes
 	var h := sp.texture.get_height() / sp.vframes
 	var brust: int = _atem.get_meta("brust")
-	_atem.region_rect = Rect2((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust)
+	# Eine Zeile mehr als die Brustlinie: Die Zeile an der Linie steht dann doppelt, ohne Lücke zum Unterkörper
+	_atem.region_rect = Rect2((sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust + 1)
 	_atem.flip_h = sp.flip_h
 	_atem.position = Vector2(-w / 2.0, -h - 1.0) + sp.offset + Vector2(0, h / 2.0)

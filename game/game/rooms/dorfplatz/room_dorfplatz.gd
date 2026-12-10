@@ -387,7 +387,13 @@ func _lieferung(an: bool) -> void:
 		var i := 1 if has_character("SchmiedeZiege") and Zustand.ist("W1_ZIEGE_FOLGT") else 0
 		var ziel: Vector2 = WELT_1._platz(self, i, "XxlZiege")
 		if C.XxlZiege.position.distance_to(ziel) > 4.0:
-			await C.XxlZiege.laufen_zu(ziel, 80.0)
+			# Tempo höchstens so schnell, wie die Beine tragen (Beinfaktor bis BEINE_MAX); mit 80 px/s
+			# rutschten die Hufe (Animationsprüfung 10.12.2026, natürlich etwa 31 px/s)
+			var natuerlich: float = C.XxlZiege.gang_tempo_natuerlich("walk")
+			var tempo := 80.0
+			if natuerlich > 0.0:
+				tempo = minf(tempo, natuerlich * CQFigur.BEINE_MAX)
+			await C.XxlZiege.laufen_zu(ziel, tempo)
 	_zustand_anwenden()
 
 

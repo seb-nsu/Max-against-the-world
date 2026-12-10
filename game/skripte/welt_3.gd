@@ -806,6 +806,10 @@ func _katze_schleife() -> void:
 		k.update_scale()
 		k.face_left()
 		k.play_animation("walk")
+		# Beine im Takt des Wegs wie bei laufen_zu (Animationsprüfung 10.12.2026: vorher rutschten die
+		# Pfoten, weil das Tempo am Beinfaktor vorbei lief)
+		if k is CQFigur:
+			(k as CQFigur)._gang_tempo((k as CQFigur)._bein_faktor("walk", 55.0))
 		var tw := k.create_tween()
 		tw.tween_property(k, "position:x", KATZE_WEG[1], (KATZE_WEG[0] - KATZE_WEG[1]) / 55.0)
 		await tw.finished

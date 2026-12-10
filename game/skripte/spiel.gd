@@ -308,8 +308,18 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 			if not is_instance_valid(quelle):
 				await G.show_system_text(b)
 				continue
+		var mit_blase := blase_zeigen(zeile, b)
+		# Kamera zuerst zur Figur, dann der Ton (Animationsprüfung 10.12.2026: die Stimme begann
+		# vor dem Schwenk, der Mund bewegte sich erst danach)
+		var schwenk := (
+			mit_blase and not is_instance_valid(quelle) and c.is_inside_tree() and c != C.player
+		)
+		if schwenk:
+			await _sprecher_zeigen(c)
+		elif mit_blase and not is_instance_valid(quelle) and c == C.player:
+			await kamera_zurueck()
 		Klang.zeile(kuerzel, b, tr(b))
-		if not blase_zeigen(zeile, b):
+		if not mit_blase:
 			ohne_text.append(b)
 			# Mund bewegt sich auch ohne Sprechblase (Review 21.11., R5-EXT-02)
 			var redner: CQFigur = c if c is CQFigur and c.is_inside_tree() else null
@@ -335,7 +345,7 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 			_stimme_aus_dem_off(c, true)
 		elif c == C.player:
 			await kamera_zurueck()
-		else:
+		elif not schwenk:
 			await _sprecher_zeigen(c)
 		await c.say(blasen_text(zeile, b))
 		if gast:

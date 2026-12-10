@@ -50,7 +50,7 @@
    "bilder": 12,
    "ms": 80,
    "schleife": true,
-   "schritt_px": 45
+   "schritt_px": 12
   }
  }
 }

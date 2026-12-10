@@ -43,8 +43,12 @@ func _init(cfg: Dictionary = {}) -> void:
 func _process(delta: float) -> void:
 	_bis -= delta
 	# Im Testmodus nur auf Abruf (ausloesen), damit Bildschirmfotos gleich bleiben
-	if _bis <= 0.0 and not bausteine.is_empty() and not Spiel.testmodus:
-		ausloesen(bausteine.keys()[_rng.randi() % bausteine.size()])
+	if _bis <= 0.0 and not Spiel.testmodus:
+		# Schlüssel mit „_“ sind Angaben (Hintergrundbild), keine Bausteine; vorher wurde auch
+		# „_hintergrund“ ausgelost und die Pause verstrich ohne Ereignis (10.12.2026)
+		var arten := bausteine.keys().filter(func(k): return not String(k).begins_with("_"))
+		if not arten.is_empty():
+			ausloesen(arten[_rng.randi() % arten.size()])
 		_bis = _rng.randf_range(PAUSE.x, PAUSE.y)
 	if _teile.is_empty():
 		return

@@ -761,3 +761,22 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   setzt die Knöchel per IK auf Stufen (Schwungfuß über Stützpunkte, die Spitze und Ferse frei von den Kanten
   halten), und der Raum hängt den Körper je Bild an den Standfuß (Tabelle aus dem fertigen Blatt). Abwärts braucht
   einen eigenen Gang. Bei Max ist die Stufe halb so hoch wie das Bein: hohe Knie sind dort richtig.
+
+## 22. Animationsprüfung und Umsetzung (9. und 10. Dezember 2026)
+
+- **Werte, die ein Takt jedes Bild neu setzt, gehören in den Takt.** Der Kontaktschatten stand richtig auf `boden`,
+  `_stand_takt` überschrieb ihn aber alle 50 ms. Bei neuen Feldern aus `figuren_stand.json` prüfen, wer die Stelle
+  später noch schreibt.
+- **Ganze Figurenbögen als Raumeffekt: `bilder` muss die Breite glatt teilen.** Der Fächerwedler lief mit 8 statt 18
+  Bildern und zeigte zwei Figuren mit gestrichelten Konturen. Eine Rechnung über alle `art: bild` (Breite / bilder
+  = Zellbreite aus dem Figuren-JSON) findet so etwas in Sekunden.
+- **Rig-Tabellen nachmessen, nicht nur nachrechnen.** Die Treppentabelle stimmte mit dem Plan, aber nicht mit dem
+  Bild: Die Spitze lag in der Rechnung auf Knöchelhöhe (die Sohle 15 px tiefer fehlte), das Bein war beim Aufsetzen
+  länger als erlaubt (IK streckt nur bis L1 + L2), und `bob: huefte` schiebt den ganzen Streifen um einen festen
+  Betrag. Prüfen: je Bild die sichtbare Schuhkante gegen die Tabelle (Abweichung jetzt höchstens 3 Sheet-px).
+- **Bogen mit fester Scheitelhöhe nicht als quadratische Bézierkurve rechnen.** Der Mittelpunkt traf die Höhe nur
+  bei k = 0,5; bei ungleich hohen Stellen flog die Figur höher. `CQFigur.bogen_y` legt den Scheitel genau auf die
+  Höhe.
+- **Codex als Zweitprüfer lohnt bei Code-Logik.** Gefunden hat Codex vor allem Laufzeitfehler (Mund überschreibt
+  Redegesten, Schleifen ignorieren `start`, Ambiente lost `_hintergrund` aus, Ton vor dem Kameraschwenk), die eine
+  Bildanalyse nicht sieht. Umgekehrt fand die Bildanalyse Sheet-Fehler, die Codex ohne Spieltest nicht sehen kann.

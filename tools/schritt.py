@@ -45,11 +45,22 @@ FEST = {
     ("leonidas", "rueckwaerts"): (96, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
-    ("minka", "walk"): (45, "Pfoten wandern im Bild nicht nach hinten (gemalter Gang); Wert aus belege/an-a/gaenge.csv"),
+    ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "
+                       "(vorher 45 aus belege/an-a/gaenge.csv, Beine liefen zu langsam)"),
+    ("hyaene", "walk"): (40, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 4 bis 6 px je Bild, "
+                         "die Band-Messung lieferte 176 (22 px je Bild) und die Hyäne glitt"),
     # CX-2 (5.12.): Weg nach vorn/hinten, die Pfoten wandern im Bild nicht seitlich, Messung 0. Gewählt so, dass die
     # Beine bei walk_speed 110 mit etwa 45 ms je Bild laufen (statt 70 ms), nahe am Takt des Seitengangs (30 ms)
     ("pixel", "gehen_vorn"): (40, "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2)"),
     ("pixel", "gehen_hinten"): (40, "Weg nach hinten: wie gehen_vorn (CX-2)"),
+    # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
+    # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
+    ("max", "gehen_vorn"): (72, "Weg nach vorn: wie walk, damit langsame Wege die Beine verlangsamen"),
+    ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
+    ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
+                                     "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
+    ("max_kaesemann", "gehen_vorn"): (72, "wie Max"),
+    ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }
 GRENZE = 0.15
