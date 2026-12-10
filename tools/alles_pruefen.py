@@ -28,6 +28,7 @@ SCHRITTE = [
     ("abdeckung.py", True),
     ("prompts_zusammensetzen.py", True),
     ("reden_gesten.py", True),
+    ("hintergrund_rede.py", True),      # 10.12.: Cicero redet auf der Agora im Hintergrund weiter
     ("schritt.py", True),               # Review 21.11., AP-03: Schrittweite je Gang          # Review 21.11., AP-02: Redegesten Welt 1 und 2
     ("stand_masse.py", True),           # 9.12.: Atmen und Kontaktschatten (game/daten/figuren_stand.json)
     ("gesten_pruefen.py", False),

@@ -145,6 +145,8 @@ func _process(_delta: float) -> void:
 		licht_anwenden()
 	if not _effekte.is_empty():
 		_effekte_bewegen(_delta)
+	if not _ebenen.is_empty():
+		_ebenen_bewegen()
 	if not Engine.is_editor_hint():
 		_partner_folgen(_delta)
 		_warte_gesten(_delta)
@@ -379,6 +381,7 @@ func vordergrund_setzen() -> void:
 	_bedingte_anpassen()
 	_leuchten_setzen()
 	_effekte_setzen()
+	_ebenen_setzen()
 	var teile: Dictionary = bauplan().get("vordergrund", {})
 	if teile.is_empty() or Engine.is_editor_hint():
 		return
@@ -424,6 +427,87 @@ func vordergrund_setzen() -> void:
 		if t.has("nach") or t.has("vor"):
 			_bedingte_teile.append([sp, t.get("nach", ""), t.get("vor", "")])
 	_bedingte_anpassen()
+
+
+## Parallax-Vordergrund (10.12.2026, tools/parallax_ebenen.py): Layout „ebenen: [{bild, pos: [x, y], faktor,
+## anker, baseline, mitnehmen, effekte}]“. Die Ebene wird wie ein Verdecker nach ihrer Baseline mit den Figuren
+## sortiert (ohne Angabe: Unterkante, also vor allen Figuren); „hinten: true“ legt sie hinter den Hintergrund
+## (Himmel, negativer Faktor: läuft mit der Kamera mit). Sie verschiebt sich beim Scrollen um
+## faktor × Kameraweg gegen die Kamera, wirkt also näher. Bei „anker: links/rechts“ liegt sie an diesem
+## Kamera-Endpunkt genau wie im Bild, sonst in der Raummitte. „mitnehmen“ (Props oder Hotspots, z. B. der
+## klickbare Baumstamm) und „effekte“ (Effekte an diesen pos, z. B. das Eichhörnchen am Stamm) wandern mit.
+## „treiben: [weite, dauer]“ lässt die Ebene zusätzlich langsam hin und her ziehen (Nebel), „deckung“ < 1
+## macht sie durchscheinend.
+var _ebenen: Array = []
+
+
+func _ebenen_setzen() -> void:
+	if Engine.is_editor_hint() or not has_node("Props") or not _ebenen.is_empty():
+		return
+	for e: Dictionary in bauplan().get("ebenen", []):
+		if not ResourceLoader.exists(String(e.get("bild", ""))):
+			continue
+		var sp := Sprite2D.new()
+		sp.name = "Ebene_" + String(e.bild).get_file().get_basename()
+		sp.texture = load(e.bild)
+		sp.centered = false
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var oben := float(e.pos[1])
+		var basis := float(e.get("baseline", oben + sp.texture.get_height()))
+		sp.position = Vector2(float(e.pos[0]), basis)
+		sp.offset = Vector2(0, oben - basis)
+		if e.get("hinten", false):
+			# Himmel und Horizont hinter dem Hintergrund (der dort durchsichtig ist)
+			sp.z_index = -2
+			sp.position.y = oben
+			sp.offset = Vector2.ZERO
+		get_node("Props").add_child(sp)
+		var mit: Array = [[sp, sp.position.x, sp.position.x]]
+		for n in e.get("mitnehmen", []):
+			for ort in ["Props/", "Hotspots/"]:
+				var k := get_node_or_null(ort + String(n)) as Node2D
+				if k:
+					mit.append([k, k.position.x, k.position.x])
+		for p in e.get("effekte", []):
+			for eff: Array in _effekte:
+				var d: Dictionary = eff[0]
+				if d.has("pos") and int(d.pos[0]) == int(p[0]) and int(d.pos[1]) == int(p[1]):
+					var k := eff[1] as Node2D
+					k.z_index = maxi(k.z_index, 1)
+					mit.append([k, k.position.x, k.position.x])
+		var ref := width / 2.0
+		match String(e.get("anker", "mitte")):
+			"links":
+				ref = 320.0
+			"rechts":
+				ref = width - 320.0
+		sp.modulate.a = float(e.get("deckung", 1.0))
+		_ebenen.append([float(e.get("faktor", 0.3)), ref, mit, e.get("treiben", [])])
+	_ebenen_bewegen()
+
+
+func _ebenen_bewegen() -> void:
+	var cam: Camera2D = PopochiuUtils.e.camera if PopochiuUtils.e else null
+	if cam == null:
+		return
+	var cx := cam.get_screen_center_position().x
+	var t := Time.get_ticks_msec() / 1000.0
+	for eb: Array in _ebenen:
+		var dx := -float(eb[0]) * (cx - float(eb[1]))
+		var tr: Array = eb[3]
+		if tr.size() >= 2 and not Spiel.testmodus:  # Testmodus: stehen lassen (Screenshot-Vergleich)
+			# Treibender Nebel: langsam hin und her (Weite in px, Dauer einer Schwingung in s)
+			dx += float(tr[0]) * sin(t * TAU / float(tr[1]))
+		dx = roundf(dx)
+		for m: Array in eb[2]:
+			var k := m[0] as Node2D
+			if not is_instance_valid(k):
+				continue
+			# Setzt ein Effekt seinen Ort selbst neu (Bildfolge an anderer Stelle), gilt der neue als Grundort
+			if absf(k.position.x - float(m[2])) > 0.5:
+				m[1] = k.position.x
+			k.position.x = float(m[1]) + dx
+			m[2] = k.position.x
 
 
 ## Pulsierendes Leuchten (Layout „leuchten: [{pos: [x, y], r: [rx, ry], farbe: "#7fffd4", takt: 2.0}]“):

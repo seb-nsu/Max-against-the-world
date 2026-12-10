@@ -79,11 +79,11 @@ interaction_polygon = PackedVector2Array(-13.5, -19.5, 13.5, -19.5, 13.5, 19.5, 
 [node name="Hotspots" type="Node2D" parent="." unique_id=102196144]
 
 [node name="Luftschloss" parent="Hotspots" unique_id=781520882 instance=ExtResource("11_hb03t")]
-position = Vector2(763, 56)
+position = Vector2(765, 43)
 description = "UI_OBJ_LUFTSCHLOSS"
 baseline = 50
-walk_to_point = Vector2(-3, 206)
-interaction_polygon = PackedVector2Array(-56, -50, 56, -50, 56, 50, -56, 50)
+walk_to_point = Vector2(-5, 219)
+interaction_polygon = PackedVector2Array(-40, -39, 40, -39, 40, 39, -40, 39)
 
 [node name="Haeuser" parent="Hotspots" unique_id=808044248 instance=ExtResource("12_rjv5g")]
 position = Vector2(441.5, 74.5)

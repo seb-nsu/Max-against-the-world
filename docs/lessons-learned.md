@@ -791,3 +791,61 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   Meshy-Schuh ist von hinten schmal und hoch; den stehenden Fuß als gemalten Schuh einsetzen, sonst „passt der
   Schuh nicht“ (Sebastian), und das Weiß der Sohle zeigen. Flache Jeans wirken glatt: dunkle Stellen der
   Textur als kurze Faltenstriche übernehmen.
+
+## 23. Parallax-Ebenen mit Nano Banana 3 (10. Dezember 2026)
+
+- **NB3 zerlegt fertige Pixel-Hintergründe pixelgenau.** Ausschnitt 640×360 doppelt vergrößert, zwei Aufrufe über
+  `gemini-bild` (Modell `gemini-nano-banana-3`, 2K): einmal „nur Vordergrund, echtes Alpha, exact original position
+  and size“, einmal „nur Hintergrund, verdeckte Stelle aufgefüllt“. Versatz 0 px, Farbfehler unter 2/255. Der MCP
+  speichert nur das erste Bild, also je Ebene ein Aufruf. Kosten etwa 0,05 $ je Bild (2K), das Protokoll schreibt 0
+  (kein Stückpreis im MCP für NB3).
+- **Vom Modell nur Maske und Füllung nehmen.** Sichtbare Pixel bleiben Original; nur die verdeckten Stellen kommen
+  aus dem aufgefüllten Bild, auf die Farben des Raums gerechnet (`tools/parallax_ebenen.py`). Die Originale liegen
+  unter `assets\max\quelle\ebenen`, damit ein zweiter Lauf nicht vom schon aufgefüllten Bild ausgeht.
+- **Was hinter dem Vordergrund wächst, gehört in den Hintergrund.** Im Zauberwald hatte NB3 einen Farn hinter dem
+  Stamm mit in die Ebene gelegt; beim Scrollen wirkte er abgeschnitten (Sebastian). Im Prompt ausdrücklich nennen,
+  was nicht dazugehört, und Halbes per NB3-Edit ergänzen, nur die geänderte Stelle einsetzen.
+- **Am Bildrand abgeschnittene Ebenen am eigenen Rand verankern.** Liegt eine Ebene an beiden Rändern (Felsen,
+  Wolken), in Gruppen teilen (`teile`, `anker: links/rechts`): an ihrer Kamera-Endstellung liegt sie wie gemalt,
+  es entsteht keine Kante. Gras am rechten Rand wanderte sonst über die Kiste.
+- **Klickbares in der Ebene mitnehmen.** Alter Baum, Rankenende und Filmkamera sind Props oder Hotspots: `mitnehmen`
+  schiebt ihre Klickfläche mit, `effekte` (Eichhörnchen, Aufnahmelicht) ebenso.
+- **Publikum und Gras mit `baseline` sortieren.** Ohne Baseline lag die Ebene vor allen Figuren und verdeckte Max am
+  Startpunkt der Sitcom-Küche (y 314). Baseline 300 lässt Figuren auf der Bühne davor stehen.
+- **Himmel als ferne Ebene braucht keinen Überstand.** Mit negativem Faktor (läuft mit der Kamera mit) und Anker
+  links bleibt der sichtbare Ausschnitt immer innerhalb des Bilds. Der Hintergrund bekommt dort Alpha 0, auch alle
+  Varianten aus `hintergrund_nach`.
+- **Prüfen im Spiel:** `game/tests/werkzeuge/parallax_aufnahme.gd` fährt die Kamera über den Raum (mit allen Figuren)
+  und speichert jedes Bild; bei 640 breiten Räumen 12 s Zeitraffer (Nebel).
+  `stand=X` nimmt einen Zeitraffer an einer Stelle auf, `leben` schaltet die Ruhe-Schleifen der Figuren ein.
+- **Nur den Himmel wandern lassen, nicht Hügel und Wege (Sebastian, 2. Runde).** Am Dorfplatz rutschten die Wege
+  von ihren Anschlüssen weg und die Anschlagtafel schwebte, weil NB3 die Hügel zur fernen Ebene zählte. Jetzt
+  (`nur_himmel`) gilt als fern nur, was vom oberen Rand aus zusammenhängend Himmel ist, dazu ausdrücklich das
+  Luftschloss samt Wolke (`himmel_zusatz`, `himmel_kalt`: dort alles Kühle, das Spitzdach davor bleibt vorn).
+  Aufgefüllt wird die ferne Ebene nur aus hellem Himmel, sonst ziehen graue Wolkenränder Streifen.
+- **Treibender Nebel nur aus Nebelpixeln.** Im Spukhaus lagen Treppenpfosten und Türunterkante mit in der
+  NB3-Nebelebene und flimmerten beim Treiben. `nur_gruen` lässt nur grüne Pixel treiben, `ohne` hält den Nebel an
+  der Treppe ganz fest.
+- **Figuren in Popochiu-Szenen verschieben.** Die Figurenplätze im Layout (`figuren:`) gelten nur beim ersten
+  Anlegen; danach stehen sie in `game/game/rooms/<raum>/room_<raum>.tscn` und müssen dort mitgeändert werden.
+- **Hintergrund-Rede aus vorhandenen Bildern.** Cicero redet auf der Agora ständig (Mund und Arme): eine
+  Ruhe-Schleife aus talk, rede und reden_pose (`tools/hintergrund_rede.py`, RUHE in `gesten_welt_2.gd`).
+  Nur aus vorhandenen Bildern wirkte es nach einer halben Minute gleichförmig (immer derselbe Arm); drei
+  Redegesten aus einem NB3-Posenbogen (`tools/nacharbeit/quellen/cicero_redegesten.png`, Einbau über
+  `tools/animation_einbau.py`) brachten die Abwechslung. Achtung: `animation_einbau.py` legt das Blatt neu
+  an; danach `alles_pruefen.py --erzeugen`, sonst zeigen die Mundstufen auf alte Bildnummern.
+- **3. Runde Dorfplatz (Sebastian markierte Stellen im Screenshot):** Ein Weg, der hinter einem Haus endet,
+  „verschwindet“; ein Pfosten, der im Gras hinter dem Platz endet, „schwebt“; ein Schloss knapp über den
+  Dächern wirkt nah, auch wenn es mitwandert. Behoben mit NB3-Flicken (`flicken`, nur geänderte Pixel) und
+  `fern_klein` (Schloss kleiner, höher, im Himmelsdunst; leerer Himmel per NB3 für Maske und Füllung).
+  Schneller wäre gewesen, gleich nach einem markierten Screenshot zu fragen.
+- **Gegenstände im Posenbogen an eine Hand binden.** Im ersten Cicero-Bogen wanderte die Rolle in die erhobene
+  Hand und „erschien einfach“ (Sebastian). Im Prompt festlegen, welche Hand den Gegenstand hält, und das im
+  Prüfbild gegen den Stand ansehen.
+- **Atmen und Raumlicht:** Die Atem-Kopie hatte kein Material und wurde in getönten Räumen (Spukhaus,
+  Dorfplatz) heller gezeichnet als die Figur, die Figuren „wechselten die Farbe“. Jetzt läuft sie durch
+  denselben Shader (`cq_figur.gd`).
+- **Nach Bildänderungen vor der Aufnahme importieren** (`godot --headless --import --path game`): sonst zeigt
+  `parallax_aufnahme.gd` noch die alte Textur.
+- **Merge nach dem Referenzen-Lauf:** Der Bot-Commit aus `referenzen.yml` sperrt den Merge („required status
+  checks are expected“). Ein eigener Commit danach lässt die Pflicht-Checks neu laufen, dann geht der Merge.

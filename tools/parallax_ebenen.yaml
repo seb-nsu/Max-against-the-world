@@ -1,0 +1,71 @@
+# Parallax-Ebenen (tools/parallax_ebenen.py, 10.12.2026). Je Raum: Ausschnitte (x = linke Kante im Raum,
+# 640 breit), NB3-Rohbilder „vorn“ (Ebene mit Alpha) und „hinten“ (aufgefüllt), Faktor 0,3 (Sebastian 10.12.).
+zauberwald:
+  stuecke:
+    - {x: 80, vorn: nb3_zauberwald_vordergrund_v2.png, hinten: nb3_zauberwald_hintergrund_farn.png, zusatz: [380, 180, 180, 150]}
+  teile:
+    - {mitnehmen: [AlterBaum], effekte: [[418, 176]]}   # Eichhörnchen sitzt am Stamm
+sitcom_kueche:
+  stuecke:
+    - {x: 0, vorn: w4_bg_sitcom_kueche_x0_vorn.png, hinten: w4_bg_sitcom_kueche_x0_hinten.png}
+    - {x: 640, vorn: w4_bg_sitcom_kueche_x640_vorn.png, hinten: w4_bg_sitcom_kueche_x640_hinten.png}
+  teile:
+    - {baseline: 300}          # Figuren auf der Bühne stehen vor dem Publikum (Startpunkt y 314)
+bergwerk:
+  stuecke:
+    - {x: 0, vorn: w1_bg_bergwerk_x0_vorn.png, hinten: w1_bg_bergwerk_x0_hinten.png}
+    - {x: 640, vorn: w1_bg_bergwerk_x640_vorn.png, hinten: w1_bg_bergwerk_x640_hinten.png}
+  teile:                       # Felsen in drei Gruppen: Ecken bleiben an ihrem Rand, die Mitte wandert um die Raummitte
+    - {bis_x: 340, anker: links}
+    - {von_x: 340, bis_x: 920}
+    - {von_x: 920, anker: rechts}
+luftschloss:
+  stuecke:
+    - {x: 0, vorn: w1_bg_luftschloss_x0_vorn.png, hinten: w1_bg_luftschloss_x0_hinten.png}
+    - {x: 640, vorn: w1_bg_luftschloss_x640_vorn.png, hinten: w1_bg_luftschloss_x640_hinten.png}
+  teile:                       # Ranke mit Wolken links (der Ausgang wandert mit), Wolkenbank rechts
+    - {bis_x: 820, anker: links, mitnehmen: [Rankenende]}
+    - {von_x: 820, anker: rechts}
+savanne:
+  stuecke:
+    - {x: 640, vorn: w4_bg_savanne_x640_vorn.png, hinten: w4_bg_savanne_x640_hinten.png}
+  teile:
+    - {anker: rechts, baseline: 300}   # Gras am rechten Rand, darf nicht über die Kiste wandern; Max bleibt an der Lichtröhre sichtbar
+werbespot_set:
+  stuecke:
+    - {x: 0, vorn: w4_bg_werbespot_set_x0_vorn.png, hinten: w4_bg_werbespot_set_x0_hinten.png}
+  teile:
+    - {anker: links, mitnehmen: [Kamera], effekte: [[190, 128]]}   # rotes Aufnahmelicht wandert mit
+# Himmel und Horizont laufen mit der Kamera mit (Faktor −0,2): wirken weiter weg.
+dorfplatz:
+  art: himmel
+  nur_himmel: true             # Sebastian 10.12.: Wege und Anschlagtafel rutschten mit den Hügeln weg
+  himmel_zusatz: [[700, 4, 132, 76], [756, 74, 14, 10]]   # Luftschloss gehört nach hinten (ohne das Spitzdach davor)
+  himmel_kalt: [[704, 66, 124, 50]]      # Wolke unter dem Schloss, Dach (warm) bleibt vorn
+  fern_klein: {rect: [696, 0, 140, 118], skala: 0.65, ziel_y: 4, dunst: 0.3, leer: w1_bg_dorfplatz_v03_x640_ohne_schloss.png, leer_x: 640}   # 3. Runde: Luftschloss weiter weg
+  flicken:                     # 3. Runde (Sebastian): Weg endet jetzt auf dem Platz, Tafelpfosten stehen im Boden
+    - {x: 560, datei: w1_bg_dorfplatz_v03_x560_weg_pfosten.png, zone: [570, 140, 100, 145]}
+    - {x: 640, datei: w1_bg_dorfplatz_v03_x640_pfosten.png, zone: [930, 205, 75, 40]}
+  stuecke:
+    - {x: 0, nah: w1_bg_dorfplatz_v03_x0_nah.png, fern: w1_bg_dorfplatz_v03_x0_fern.png}
+    - {x: 640, nah: w1_bg_dorfplatz_v03_x640_nah.png, fern: w1_bg_dorfplatz_v03_x640_fern.png}
+nil_delta:
+  art: himmel
+  stuecke:
+    - {x: 0, nah: w2_bg_nil_delta_v01_x0_nah.png, fern: w2_bg_nil_delta_v01_x0_fern.png}
+    - {x: 640, nah: w2_bg_nil_delta_v01_x640_nah.png, fern: w2_bg_nil_delta_v01_x640_fern.png}
+agora:
+  art: himmel
+  stuecke:
+    - {x: 0, nah: w2_bg_agora_v01_x0_nah.png, fern: w2_bg_agora_v01_x0_fern.png}
+    - {x: 640, nah: w2_bg_agora_v01_x640_nah.png, fern: w2_bg_agora_v01_x640_fern.png}
+# Spukhaus-Halle (640 breit, scrollt nicht): der grüne Nebel als eigene Ebene, die langsam hin und her treibt,
+# eine zweite Kopie halb durchsichtig gegenläufig (Vorschlag Fable-Prüfung 9.12.). Hinter den Figuren.
+spukhaus_halle:
+  nur_gruen: true              # Sebastian 10.12.: Treppenpfosten flimmerte mit dem Nebel
+  ohne: [[425, 0, 215, 300]]   # Nebel an der Treppe bleibt fest (Pfosten, Geländer)
+  ausblenden: [370, 425, 300]      # gerastert in den festen Nebel übergehen, keine senkrechte Kante
+  stuecke:
+    - {x: 0, vorn: w4_bg_spukhaus_halle_v01_nebel.png, hinten: w4_bg_spukhaus_halle_v01_ohne_nebel.png}
+  teile:
+    - {faktor: 0.0, baseline: 0, treiben: [14, 7.0], kopien: [{treiben: [-11, 9.0], deckung: 0.5}]}   # 10.12.: 6 px waren kaum zu sehen

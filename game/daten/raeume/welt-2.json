@@ -119,6 +119,18 @@
      "baseline": 264
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/nil_delta_fern.png",
+     "faktor": -0.2,
+     "hinten": true,
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -2492,7 +2504,7 @@
     "muenzhut": {
      "bild": "res://grafik/props/muenzhut.png",
      "pos": [
-      990,
+      227,
       306
      ],
      "schatten": false
@@ -2508,6 +2520,18 @@
      "baseline": 240
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/agora_fern.png",
+     "faktor": -0.2,
+     "hinten": true,
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -2524,8 +2548,8 @@
      "bild": "res://grafik/ambiente/tauben_picken.png",
      "bilder": 6,
      "pos": [
-      540,
-      296
+      470,
+      300
      ],
      "fps": 6
     },
@@ -2534,8 +2558,8 @@
      "bild": "res://grafik/ambiente/taube_fliegt.png",
      "bilder": 6,
      "pos": [
-      600,
-      300
+      490,
+      302
      ],
      "fps": 8,
      "ablauf": "einmalig",
@@ -2563,31 +2587,34 @@
      "id": "tiro",
      "script_name": "Tiro",
      "pos": [
-      840,
-      300
-     ]
+      850,
+      286
+     ],
+     "blick": "links"
     },
     {
      "id": "tourist",
      "script_name": "Tourist",
      "pos": [
-      1040,
-      308
-     ]
+      975,
+      292
+     ],
+     "blick": "links"
     },
     {
      "id": "touristin",
      "script_name": "Touristin",
      "pos": [
-      1100,
-      308
-     ]
+      1030,
+      296
+     ],
+     "blick": "links"
     },
     {
      "id": "philosoph",
      "script_name": "Philosoph",
      "pos": [
-      480,
+      580,
       306
      ]
     },
@@ -2595,17 +2622,19 @@
      "id": "brian",
      "script_name": "Brian",
      "pos": [
-      590,
-      300
-     ]
+      380,
+      294
+     ],
+     "blick": "rechts"
     },
     {
      "id": "strassenmusiker",
      "script_name": "Strassenmusiker",
      "pos": [
-      955,
-      304
-     ]
+      190,
+      298
+     ],
+     "blick": "rechts"
     }
    ],
    "hotspots": [
@@ -2878,13 +2907,13 @@
      "script_name": "Tonne",
      "name_key": "UI_OBJ_TONNE",
      "rect": [
-      425,
+      525,
       258,
       110,
       50
      ],
      "gehe": [
-      480,
+      580,
       322
      ],
      "ansehen": [

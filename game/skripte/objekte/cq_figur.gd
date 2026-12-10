@@ -1344,6 +1344,11 @@ func _stand_einrichten(id: String) -> void:
 			)
 			_atem_material.set_shader_parameter("blatt_hoehe", float(sp.texture.get_height()))
 			sp.material = _atem_material
+			# Die Kopie läuft durch denselben Shader (nie ausgeblendet): ohne Material zeichnete Godot sie
+			# heller als das Hauptbild, sobald der Raum die Figuren tönt (Spukhaus, Dorfplatz; Sebastian 10.12.)
+			var kopie := _atem_material.duplicate() as ShaderMaterial
+			kopie.set_shader_parameter("aktiv", 0.0)
+			_atem.material = kopie
 		else:
 			_atem.use_parent_material = true
 	if _atem or _schatten:
