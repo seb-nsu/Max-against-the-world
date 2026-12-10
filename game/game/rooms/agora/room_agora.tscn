@@ -99,7 +99,7 @@ walk_to_point = Vector2(0, 107.5)
 interaction_polygon = PackedVector2Array(-95, -52.5, 95, -52.5, 95, 52.5, -95, 52.5)
 
 [node name="Tonne" parent="Hotspots" unique_id=1216927206 instance=ExtResource("12_m7pfn")]
-position = Vector2(480, 283)
+position = Vector2(580, 283)
 description = "UI_OBJ_TONNE"
 baseline = 25
 walk_to_point = Vector2(0, 39)
@@ -177,10 +177,10 @@ position = Vector2(975, 292)
 position = Vector2(1030, 296)
 
 [node name="CharacterPhilosoph *" parent="Characters" unique_id=1903863663 instance=ExtResource("27_todoh")]
-position = Vector2(480, 306)
+position = Vector2(580, 306)
 
 [node name="CharacterBrian *" parent="Characters" unique_id=1249299369 instance=ExtResource("28_stnbd")]
-position = Vector2(640, 290)
+position = Vector2(380, 294)
 
 [node name="CharacterStrassenmusiker *" parent="Characters" unique_id=686969109 instance=ExtResource("29_uutwu")]
-position = Vector2(205, 298)
+position = Vector2(190, 298)

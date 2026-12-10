@@ -2504,7 +2504,7 @@
     "muenzhut": {
      "bild": "res://grafik/props/muenzhut.png",
      "pos": [
-      242,
+      227,
       306
      ],
      "schatten": false
@@ -2548,8 +2548,8 @@
      "bild": "res://grafik/ambiente/tauben_picken.png",
      "bilder": 6,
      "pos": [
-      540,
-      296
+      470,
+      300
      ],
      "fps": 6
     },
@@ -2558,8 +2558,8 @@
      "bild": "res://grafik/ambiente/taube_fliegt.png",
      "bilder": 6,
      "pos": [
-      600,
-      300
+      490,
+      302
      ],
      "fps": 8,
      "ablauf": "einmalig",
@@ -2614,7 +2614,7 @@
      "id": "philosoph",
      "script_name": "Philosoph",
      "pos": [
-      480,
+      580,
       306
      ]
     },
@@ -2622,8 +2622,8 @@
      "id": "brian",
      "script_name": "Brian",
      "pos": [
-      640,
-      290
+      380,
+      294
      ],
      "blick": "rechts"
     },
@@ -2631,7 +2631,7 @@
      "id": "strassenmusiker",
      "script_name": "Strassenmusiker",
      "pos": [
-      205,
+      190,
       298
      ],
      "blick": "rechts"
@@ -2907,13 +2907,13 @@
      "script_name": "Tonne",
      "name_key": "UI_OBJ_TONNE",
      "rect": [
-      425,
+      525,
       258,
       110,
       50
      ],
      "gehe": [
-      480,
+      580,
       322
      ],
      "ansehen": [

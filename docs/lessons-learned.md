@@ -839,5 +839,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   Dächern wirkt nah, auch wenn es mitwandert. Behoben mit NB3-Flicken (`flicken`, nur geänderte Pixel) und
   `fern_klein` (Schloss kleiner, höher, im Himmelsdunst; leerer Himmel per NB3 für Maske und Füllung).
   Schneller wäre gewesen, gleich nach einem markierten Screenshot zu fragen.
+- **Gegenstände im Posenbogen an eine Hand binden.** Im ersten Cicero-Bogen wanderte die Rolle in die erhobene
+  Hand und „erschien einfach“ (Sebastian). Im Prompt festlegen, welche Hand den Gegenstand hält, und das im
+  Prüfbild gegen den Stand ansehen.
+- **Atmen und Raumlicht:** Die Atem-Kopie hatte kein Material und wurde in getönten Räumen (Spukhaus,
+  Dorfplatz) heller gezeichnet als die Figur, die Figuren „wechselten die Farbe“. Jetzt läuft sie durch
+  denselben Shader (`cq_figur.gd`).
 - **Nach Bildänderungen vor der Aufnahme importieren** (`godot --headless --import --path game`): sonst zeigt
   `parallax_aufnahme.gd` noch die alte Textur.
