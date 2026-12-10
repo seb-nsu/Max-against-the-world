@@ -847,3 +847,5 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   denselben Shader (`cq_figur.gd`).
 - **Nach Bildänderungen vor der Aufnahme importieren** (`godot --headless --import --path game`): sonst zeigt
   `parallax_aufnahme.gd` noch die alte Textur.
+- **Merge nach dem Referenzen-Lauf:** Der Bot-Commit aus `referenzen.yml` sperrt den Merge („required status
+  checks are expected“). Ein eigener Commit danach lässt die Pflicht-Checks neu laufen, dann geht der Merge.
