@@ -482,6 +482,20 @@ def _aus_talk(fid, k):
             if _dunkel(muster[(x, u)]):
                 offen[(x, u)] = innen
             offen[(x, u + 1)] = dunkelste
+        if offen == muster:
+            # Animationsprüfung 10.12.2026 (Deckert, Herr Vier, Hyäne): unter dem Mund liegt Kontur oder Bart,
+            # offen konnte nicht nach unten wachsen und war gleich halb. Dann ist der gemalte Mund „offen“ und
+            # halb ist schmaler: die äußeren Spalten bleiben wie im Ruhebild, bei zwei Zeilen auch die untere.
+            halb = dict(muster)
+            if int(ys.max()) > int(ys.min()):
+                for x, yy in spalten.items():
+                    if len(yy) >= 2:
+                        halb[(x, max(yy))] = farbe(ruhe, x, max(yy))
+            elif rand:
+                for x in rand:
+                    for y in spalten[x]:
+                        halb[(x, y)] = farbe(ruhe, x, y)
+            return {"feld": feld, "zu": {}, "halb": halb, "offen": muster}
         return {"feld": feld, "zu": {}, "halb": muster, "offen": offen}
     halb = dict(muster)
     for x, yy in spalten.items():

@@ -49,7 +49,7 @@
    "bilder": 8,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 176
+   "schritt_px": 40
   },
   "lachen": {
    "von": 16,

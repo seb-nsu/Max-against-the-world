@@ -1,0 +1,87 @@
+{
+ "glb": "max_gehen.glb",
+ "ortho": 2.2,
+ "breite": 480,
+ "hoehe": 600,
+ "kamera_z": 0.95,
+ "bilder": [
+  {
+   "fuss_grad": [
+    8.8,
+    2.6
+   ],
+   "huefte_z": 0.9791,
+   "links_y": -0.0424,
+   "rechts_y": 0.0463
+  },
+  {
+   "fuss_grad": [
+    9.5,
+    -1.8
+   ],
+   "huefte_z": 0.9451,
+   "links_y": -0.3494,
+   "rechts_y": 0.206
+  },
+  {
+   "fuss_grad": [
+    -1.6,
+    -2.8
+   ],
+   "huefte_z": 0.9183,
+   "links_y": -0.2746,
+   "rechts_y": 0.3526
+  },
+  {
+   "fuss_grad": [
+    2.0,
+    -20.8
+   ],
+   "huefte_z": 0.9271,
+   "links_y": -0.1049,
+   "rechts_y": 0.2562
+  },
+  {
+   "fuss_grad": [
+    2.9,
+    -6.1
+   ],
+   "huefte_z": 0.9623,
+   "links_y": 0.0539,
+   "rechts_y": -0.0181
+  },
+  {
+   "fuss_grad": [
+    3.7,
+    -0.6
+   ],
+   "huefte_z": 0.948,
+   "links_y": 0.2221,
+   "rechts_y": -0.3087
+  },
+  {
+   "fuss_grad": [
+    1.8,
+    5.0
+   ],
+   "huefte_z": 0.916,
+   "links_y": 0.3669,
+   "rechts_y": -0.2481
+  },
+  {
+   "fuss_grad": [
+    12.6,
+    2.2
+   ],
+   "huefte_z": 0.9356,
+   "links_y": 0.2562,
+   "rechts_y": -0.0974
+  }
+ ],
+ "ausschnitt": [
+  80,
+  280,
+  400,
+  600
+ ]
+}

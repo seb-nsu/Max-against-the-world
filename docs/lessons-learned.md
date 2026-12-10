@@ -761,3 +761,33 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   setzt die Knöchel per IK auf Stufen (Schwungfuß über Stützpunkte, die Spitze und Ferse frei von den Kanten
   halten), und der Raum hängt den Körper je Bild an den Standfuß (Tabelle aus dem fertigen Blatt). Abwärts braucht
   einen eigenen Gang. Bei Max ist die Stufe halb so hoch wie das Bein: hohe Knie sind dort richtig.
+
+## 22. Animationsprüfung und Umsetzung (9. und 10. Dezember 2026)
+
+- **Werte, die ein Takt jedes Bild neu setzt, gehören in den Takt.** Der Kontaktschatten stand richtig auf `boden`,
+  `_stand_takt` überschrieb ihn aber alle 50 ms. Bei neuen Feldern aus `figuren_stand.json` prüfen, wer die Stelle
+  später noch schreibt.
+- **Ganze Figurenbögen als Raumeffekt: `bilder` muss die Breite glatt teilen.** Der Fächerwedler lief mit 8 statt 18
+  Bildern und zeigte zwei Figuren mit gestrichelten Konturen. Eine Rechnung über alle `art: bild` (Breite / bilder
+  = Zellbreite aus dem Figuren-JSON) findet so etwas in Sekunden.
+- **Rig-Tabellen nachmessen, nicht nur nachrechnen.** Die Treppentabelle stimmte mit dem Plan, aber nicht mit dem
+  Bild: Die Spitze lag in der Rechnung auf Knöchelhöhe (die Sohle 15 px tiefer fehlte), das Bein war beim Aufsetzen
+  länger als erlaubt (IK streckt nur bis L1 + L2), und `bob: huefte` schiebt den ganzen Streifen um einen festen
+  Betrag. Prüfen: je Bild die sichtbare Schuhkante gegen die Tabelle (Abweichung jetzt höchstens 3 Sheet-px).
+- **Bogen mit fester Scheitelhöhe nicht als quadratische Bézierkurve rechnen.** Der Mittelpunkt traf die Höhe nur
+  bei k = 0,5; bei ungleich hohen Stellen flog die Figur höher. `CQFigur.bogen_y` legt den Scheitel genau auf die
+  Höhe.
+- **Codex als Zweitprüfer lohnt bei Code-Logik.** Gefunden hat Codex vor allem Laufzeitfehler (Mund überschreibt
+  Redegesten, Schleifen ignorieren `start`, Ambiente lost `_hintergrund` aus, Ton vor dem Kameraschwenk), die eine
+  Bildanalyse nicht sieht. Umgekehrt fand die Bildanalyse Sheet-Fehler, die Codex ohne Spieltest nicht sehen kann.
+- **Gänge nach vorn/hinten aus dem vorhandenen 3D-Modell rendern, nicht neu kaufen.** Max' Rückengang hatte vier
+  gemalte Posen doppelt, die Kontaktposen breit wie ein V. Das Meshy-Modell mit Gang lag schon vor; von hinten
+  gerendert (`tools/lauf_rig/hinten_rendern.py`, `pip install bpy` reicht in der Cloud, Workbench braucht
+  `libegl1` und xvfb-run) gibt es acht echte Bilder für 0 Credits. Ein zweiter Pass mit Seitenfarben aus den
+  Bein-Gewichten trennt linkes und rechtes Bein; jedes Bein für sich pixeln und umranden, das näher an der Kamera
+  liegt vorn (`tools/nacharbeit/max_rueckengang.py`). Den Standfuß an der Sohlenzeile ausrichten, nicht am
+  theoretischen Boden des Renders, sonst schwebt die Figur 2 bis 4 px. Meshy setzt die Füße 35 bis 50 Grad nach
+  außen: vor dem Rendern die Unterschenkel um ihre Längsachse eindrehen (am Oberschenkel kippt das Knie). Der
+  Meshy-Schuh ist von hinten schmal und hoch; den stehenden Fuß als gemalten Schuh einsetzen, sonst „passt der
+  Schuh nicht“ (Sebastian), und das Weiß der Sohle zeigen. Flache Jeans wirken glatt: dunkle Stellen der
+  Textur als kurze Faltenstriche übernehmen.

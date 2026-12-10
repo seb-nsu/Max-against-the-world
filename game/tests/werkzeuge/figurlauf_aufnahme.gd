@@ -2,7 +2,8 @@ extends SceneTree
 ## Werkzeug Figurenlauf-Aufnahme (kein CI-Test, Prio 1 03.12.): eine Figur in ihrem Raum läuft mit ihrer
 ## Gangart von x1 nach x2; alle 60 ms ein Bild des Kameraausschnitts. Für GIFs in Spieltempo vor dem Zeigen.
 ##   godot --path game --resolution 640x360 -s res://tests/werkzeuge/figurlauf_aufnahme.gd -- \
-##       AUSGABE WELT RAUM FIGUR X1 X2 [TEMPO] [ANIM] [SCHALTER,…] [VARIANTE] [Y]
+##       AUSGABE WELT RAUM FIGUR X1 X2 [TEMPO] [ANIM] [SCHALTER,…] [VARIANTE] [Y] [Y2]
+## Y2: Ziel-Fußlinie für Wege in die Tiefe (Gang nach vorn/hinten prüfen).
 ## SCHALTER sind Rätsel-IDs, die vorher als gelöst gelten (z. B. R6), oder Zustände mit „=“ (W4_X=1).
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
@@ -59,11 +60,12 @@ func _lauf() -> void:
 	for i in 10:
 		await process_frame
 	_aufnehmen(figur, 12.0)
-	if x1 == x2:  # gleiche Stelle: die Bewegung „anim“ als Geste abspielen (Gesten in Spieltempo prüfen)
+	var y2 := float(a[11]) if a.size() > 11 else y
+	if x1 == x2 and y2 == y:  # gleiche Stelle: die Bewegung „anim“ als Geste abspielen (Gesten in Spieltempo prüfen)
 		await create_timer(0.3).timeout
 		await f.geste(anim)
 	else:
-		await f.laufen_zu(Vector2(x2, y), tempo, anim)
+		await f.laufen_zu(Vector2(x2, y2), tempo, anim)
 	await create_timer(0.4).timeout
 	laeuft = false
 	await create_timer(0.2).timeout
