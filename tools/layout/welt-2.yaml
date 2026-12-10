@@ -264,15 +264,20 @@ agora:
     abwurf: [900, 315]
   figuren:
     cicero: [760, 239]             # auf der Rednertribüne hinter dem Pult (Pult als Vordergrund)
-    tiro: [840, 300]
-    tourist: [1040, 308]
-    touristin: [1100, 308]
+    tiro: [850, 286]               # Sebastian 10.12.: niemand steht einfach mitten auf dem Platz
+    tourist: [335, 292]            # Touristen besichtigen die Venusstatue (er liest aus dem Reiseführer vor)
+    touristin: [398, 296]
     philosoph: [480, 306]
-    brian: [590, 300]
-    strassenmusiker: [955, 304]
+    brian: [640, 290]              # hört Ciceros Rede zu
+    strassenmusiker: [1130, 286]   # spielt am Rand vor den Marktständen
+  blick:
+    tiro: links                    # schreibt Ciceros Rede mit
+    tourist: links
+    touristin: links
+    brian: rechts
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
-    muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [990, 306], schatten: false}   # Hut des Straßenmusikers
+    muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [1094, 294], schatten: false}   # Hut des Straßenmusikers
     rednerpult: {bild: res://grafik/props/rednerpult_vorn.png, rect: [730, 176, 56, 65], baseline: 240}
   alias:
     tonne_mit_max: tonne

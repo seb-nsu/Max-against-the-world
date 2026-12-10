@@ -787,3 +787,16 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   Varianten aus `hintergrund_nach`.
 - **Prüfen im Spiel:** `game/tests/werkzeuge/parallax_aufnahme.gd` fährt die Kamera über den Raum (mit allen Figuren)
   und speichert jedes Bild; bei 640 breiten Räumen 12 s Zeitraffer (Nebel).
+  `stand=X` nimmt einen Zeitraffer an einer Stelle auf, `leben` schaltet die Ruhe-Schleifen der Figuren ein.
+- **Nur den Himmel wandern lassen, nicht Hügel und Wege (Sebastian, 2. Runde).** Am Dorfplatz rutschten die Wege
+  von ihren Anschlüssen weg und die Anschlagtafel schwebte, weil NB3 die Hügel zur fernen Ebene zählte. Jetzt
+  (`nur_himmel`) gilt als fern nur, was vom oberen Rand aus zusammenhängend Himmel ist, dazu ausdrücklich das
+  Luftschloss samt Wolke (`himmel_zusatz`, `himmel_kalt`: dort alles Kühle, das Spitzdach davor bleibt vorn).
+  Aufgefüllt wird die ferne Ebene nur aus hellem Himmel, sonst ziehen graue Wolkenränder Streifen.
+- **Treibender Nebel nur aus Nebelpixeln.** Im Spukhaus lagen Treppenpfosten und Türunterkante mit in der
+  NB3-Nebelebene und flimmerten beim Treiben. `nur_gruen` lässt nur grüne Pixel treiben, `ohne` hält den Nebel an
+  der Treppe ganz fest.
+- **Figuren in Popochiu-Szenen verschieben.** Die Figurenplätze im Layout (`figuren:`) gelten nur beim ersten
+  Anlegen; danach stehen sie in `game/game/rooms/<raum>/room_<raum>.tscn` und müssen dort mitgeändert werden.
+- **Hintergrund-Rede aus vorhandenen Bildern.** Cicero redet auf der Agora ständig (Mund und Arme): eine
+  Ruhe-Schleife aus talk, rede und reden_pose (`tools/hintergrund_rede.py`, RUHE in `gesten_welt_2.gd`).

@@ -39,6 +39,9 @@ werbespot_set:
 # Himmel und Horizont laufen mit der Kamera mit (Faktor −0,2): wirken weiter weg.
 dorfplatz:
   art: himmel
+  nur_himmel: true             # Sebastian 10.12.: Wege und Anschlagtafel rutschten mit den Hügeln weg
+  himmel_zusatz: [[700, 4, 132, 76], [756, 74, 14, 10]]   # Luftschloss gehört nach hinten (ohne das Spitzdach davor)
+  himmel_kalt: [[704, 66, 124, 50]]      # Wolke unter dem Schloss, Dach (warm) bleibt vorn
   stuecke:
     - {x: 0, nah: w1_bg_dorfplatz_v03_x0_nah.png, fern: w1_bg_dorfplatz_v03_x0_fern.png}
     - {x: 640, nah: w1_bg_dorfplatz_v03_x640_nah.png, fern: w1_bg_dorfplatz_v03_x640_fern.png}
@@ -55,6 +58,8 @@ agora:
 # Spukhaus-Halle (640 breit, scrollt nicht): der grüne Nebel als eigene Ebene, die langsam hin und her treibt,
 # eine zweite Kopie halb durchsichtig gegenläufig (Vorschlag Fable-Prüfung 9.12.). Hinter den Figuren.
 spukhaus_halle:
+  nur_gruen: true              # Sebastian 10.12.: Treppenpfosten flimmerte mit dem Nebel
+  ohne: [[440, 0, 200, 300]]   # Nebel an der Treppe bleibt fest (Pfosten, Geländer)
   stuecke:
     - {x: 0, vorn: w4_bg_spukhaus_halle_v01_nebel.png, hinten: w4_bg_spukhaus_halle_v01_ohne_nebel.png}
   teile:

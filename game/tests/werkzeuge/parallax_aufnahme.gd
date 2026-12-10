@@ -4,6 +4,8 @@ extends SceneTree
 ## allen Figuren als GIF in Spieltempo prüfen lassen (Bilder zusammensetzen: tools/parallax_gif.py).
 ##
 ##   godot --path game -s res://tests/werkzeuge/parallax_aufnahme.gd -- ABSCHNITT AUSGABE nur=raum,raum [schritt=8]
+##   [stand=X]  statt der Fahrt 12 s Zeitraffer mit der Kamera bei X
+##   [leben]    Ruhe-Schleifen der Figuren an (sonst Testmodus: feste Bilder)
 ## Ausgabe: AUSGABE/<raum>/bild_000.png …
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
@@ -11,6 +13,8 @@ var aus := ""
 var welt := ""
 var nur: Array = []
 var schritt := 8
+var stand := -1
+var leben := false
 
 
 func _initialize() -> void:
@@ -25,6 +29,10 @@ func _lauf() -> void:
 			nur = Array(a.trim_prefix("nur=").split(","))
 		elif a.begins_with("schritt="):
 			schritt = int(a.trim_prefix("schritt="))
+		elif a.begins_with("stand="):
+			stand = int(a.trim_prefix("stand="))
+		elif a == "leben":
+			leben = true
 		elif bp.plaene.has(a):
 			welt = a
 		else:
@@ -49,7 +57,11 @@ func _lauf() -> void:
 		if _raum_id() != r.id:
 			print("FEHLER: Raum %s nicht erreicht" % r.id)
 			continue
+		if leben:
+			spiel.testmodus = false
+			root.get_node("R").current.ruhe_anwenden()
 		await _fahrt(r.id)
+		spiel.testmodus = true
 	print("FERTIG")
 	quit(0)
 
@@ -70,14 +82,15 @@ func _fahrt(rid: String) -> void:
 	var wege: Array = range(320, breite - 320 + 1, schritt)
 	if wege.is_empty() or wege[-1] != breite - 320:
 		wege.append(breite - 320)
-	if breite <= 640:
+	var zeitraffer := breite <= 640 or stand >= 0
+	if zeitraffer:
 		wege = []  # Raum scrollt nicht: 12 s Zeitraffer im Stand (treibender Nebel), alle 0,1 s ein Bild
 		for k in 120:
-			wege.append(320)
+			wege.append(stand if stand >= 0 else 320)
 	for cx in wege:
 		kam.position = Vector2(cx, kam.position.y)
 		kam.reset_smoothing()
-		if breite <= 640 and n > 0:
+		if zeitraffer and n > 0:
 			await create_timer(0.1).timeout
 		for i in 20 if n == 0 else 2:
 			await process_frame

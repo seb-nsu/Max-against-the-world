@@ -2504,8 +2504,8 @@
     "muenzhut": {
      "bild": "res://grafik/props/muenzhut.png",
      "pos": [
-      990,
-      306
+      1094,
+      294
      ],
      "schatten": false
     },
@@ -2587,25 +2587,28 @@
      "id": "tiro",
      "script_name": "Tiro",
      "pos": [
-      840,
-      300
-     ]
+      850,
+      286
+     ],
+     "blick": "links"
     },
     {
      "id": "tourist",
      "script_name": "Tourist",
      "pos": [
-      1040,
-      308
-     ]
+      335,
+      292
+     ],
+     "blick": "links"
     },
     {
      "id": "touristin",
      "script_name": "Touristin",
      "pos": [
-      1100,
-      308
-     ]
+      398,
+      296
+     ],
+     "blick": "links"
     },
     {
      "id": "philosoph",
@@ -2619,16 +2622,17 @@
      "id": "brian",
      "script_name": "Brian",
      "pos": [
-      590,
-      300
-     ]
+      640,
+      290
+     ],
+     "blick": "rechts"
     },
     {
      "id": "strassenmusiker",
      "script_name": "Strassenmusiker",
      "pos": [
-      955,
-      304
+      1130,
+      286
      ]
     }
    ],

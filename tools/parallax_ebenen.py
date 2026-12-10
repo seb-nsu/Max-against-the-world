@@ -84,6 +84,41 @@ def himmel_bauen(name: str, r: dict, layout: dict) -> list:
         fern[:, x0:x0 + 640] = auf_palette(klein(ROH / s["fern"]), pal)
     if r.get("ab_y"):
         nah[int(r["ab_y"]):] = True       # unterhalb sicher nah (Boden)
+    if r.get("nur_himmel"):
+        # Nur der Himmel wandert (Dorfplatz, Sebastian 10.12.): Hügel und Wege hängen am Platz, sonst
+        # rutschen Weganschlüsse und Anschlagtafel weg. Je Spalte von oben der zusammenhängende
+        # Himmelslauf (blau oder Wolkenweiß), dazu „himmel_zusatz“ (Luftschloss auf der Wolke).
+        rgb = o[..., :3].astype(int)
+        r_, g_, b_ = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        blau = (b_ > r_ + 25) & (b_ >= g_)
+        wolke = (r_ > 150) & (g_ > 150) & (b_ > 170) & (b_ >= r_) & (b_ >= g_)
+        himmel = blau | wolke
+        for zx, zy, zw, zh in r.get("himmel_zusatz", []):
+            himmel[zy:zy + zh, zx:zx + zw] = True
+        # Wolkenrand unter dem Schloss: alles Kühle (graue Schattierung), nur Warmes (Dach) bleibt vorn
+        for zx, zy, zw, zh in r.get("himmel_kalt", []):
+            warm = wachsen((r_ > b_ + 15)[zy:zy + zh, zx:zx + zw], 2)   # Dach samt dunkler Kontur
+            himmel[zy:zy + zh, zx:zx + zw] |= ~warm
+        # Zusammenhängend vom oberen Rand aus (auch Himmel zwischen den Statuen), Fenster bleiben vorn
+        from scipy import ndimage
+        teile, _ = ndimage.label(himmel)
+        oben = set(np.unique(teile[0])) - {0}
+        lauf = np.isin(teile, list(oben))
+        nah = ~lauf
+        # Ferne Ebene: Himmel, nach unten zeilenweise mit dem nächsten Himmelspixel aufgefüllt
+        fern = o[..., :3].copy()
+        quelle = lauf & blau & (b_ > 200)   # nur heller Himmel als Füllung, keine grauen Wolkenränder
+        for y in range(h):
+            xs = np.nonzero(quelle[y])[0]
+            if len(xs) == 0:
+                fern[y] = fern[y - 1] if y else fern[y]
+                continue
+            idx = np.searchsorted(xs, np.arange(w)).clip(0, len(xs) - 1)
+            links = xs[(idx - 1).clip(0)]
+            rechts = xs[idx]
+            naeher = np.where(np.abs(np.arange(w) - links) <= np.abs(rechts - np.arange(w)), links, rechts)
+            zeile = o[y, naeher, :3]
+            fern[y] = np.where(lauf[y][:, None], o[y, :, :3], zeile)
     # Was nicht nah ist, zeigt die ferne Ebene; dort sind die Originalpixel die bessere Fassung
     fern[~nah] = o[~nah][:, :3]
     ZIEL.mkdir(parents=True, exist_ok=True)
@@ -118,6 +153,12 @@ def raum_bauen(name: str, r: dict, layout: dict) -> dict:
         hinten_bild = klein(ROH / s["hinten"])
         hinten = auf_palette(hinten_bild, pal)
         m = wachsen(vorn, int(r.get("rand", 1)))
+        if r.get("nur_gruen"):
+            # Nur grüner Nebel treibt; Tür und Treppenpfosten bleiben im Hintergrund (sonst flimmern sie)
+            rgb = o[:, x0:x0 + 640, :3].astype(int)
+            m &= (rgb[..., 1] > rgb[..., 0] + 6) & (rgb[..., 1] > rgb[..., 2] + 6)
+        for zx, zy, zw, zh in r.get("ohne", []):
+            m[zy:zy + zh, max(0, zx - x0):max(0, zx - x0 + zw)] = False   # bleibt fest im Hintergrund
         maske[:, x0:x0 + 640] |= m
         teil = fuell[:, x0:x0 + 640]
         teil[m] = hinten[m]

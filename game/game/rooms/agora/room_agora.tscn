@@ -168,19 +168,19 @@ position = Vector2(900, 315)
 position = Vector2(760, 239)
 
 [node name="CharacterTiro *" parent="Characters" unique_id=815292910 instance=ExtResource("24_f6p4t")]
-position = Vector2(840, 300)
+position = Vector2(850, 286)
 
 [node name="CharacterTourist *" parent="Characters" unique_id=1077957333 instance=ExtResource("25_t8h36")]
-position = Vector2(1040, 308)
+position = Vector2(335, 292)
 
 [node name="CharacterTouristin *" parent="Characters" unique_id=1553414570 instance=ExtResource("26_vrssr")]
-position = Vector2(1100, 308)
+position = Vector2(398, 296)
 
 [node name="CharacterPhilosoph *" parent="Characters" unique_id=1903863663 instance=ExtResource("27_todoh")]
 position = Vector2(480, 306)
 
 [node name="CharacterBrian *" parent="Characters" unique_id=1249299369 instance=ExtResource("28_stnbd")]
-position = Vector2(590, 300)
+position = Vector2(640, 290)
 
 [node name="CharacterStrassenmusiker *" parent="Characters" unique_id=686969109 instance=ExtResource("29_uutwu")]
-position = Vector2(955, 304)
+position = Vector2(1130, 286)

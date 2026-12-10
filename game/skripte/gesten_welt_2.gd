@@ -177,6 +177,9 @@ const ZEILE := {
 }
 
 const RUHE := {
+	# Sebastian 10.12.: Cicero hält auf der Agora seine Rede, auch im Hintergrund (Mund und Arme);
+	# Schleife aus vorhandenen Bildern, tools/hintergrund_rede.py
+	"cicero": [{geste = "rede_hintergrund", raum = "agora"}],
 	"faecherwedler": [{geste = "faecheln"}],
 	# Sebastian 3.12. (R5-AN-14, „Beide: Stelle und Strecke“): auf der Stelle die vier gemalten Posen
 	# (Knie hoch), „joggen“ (8 Bilder) nur auf Wegen über Strecke (Bahn, Auf- und Abgänge)
@@ -210,11 +213,7 @@ const WARTEN := {
 	[{gesten = ["schild_richten", "seufzen"], raum = "agora", vor = "R6a", abstand = [15.0, 30.0]}],
 	"cicero":
 	[
-		{
-			gesten = ["rede", "rede", "raeuspern", "toga_zupfen", "armreif"],
-			raum = "agora",
-			abstand = [8.0, 15.0]
-		},
+		{gesten = ["raeuspern", "toga_zupfen", "armreif"], raum = "agora", abstand = [15.0, 30.0]},
 		{gesten = ["armreif"], raum = "stadion", abstand = [20.0, 35.0]}
 	],
 	"faecherwedler": [{gesten = ["arm_ausschuetteln", "bauch"], abstand = [20.0, 35.0]}],
