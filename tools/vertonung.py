@@ -18,7 +18,10 @@ Hauptfigur; Tonhöhe, Tempo und Filter setzt ffmpeg danach (tiefer, schneller, H
 Alles, was Geld kostet, läuft erst mit --los und bricht über --grenze (Dollar) ab.
 
 Aufruf:
-  python3 tools/vertonung.py                         Stand und Prüfung (wie in der CI)
+  python3 tools/vertonung.py                         Stand und Prüfung aller Sprachen (wie in der CI)
+  python3 tools/vertonung.py --sprache en erzeugen …  jeder Befehl auch für Englisch: Text EN, Spalten
+                                                     „Betont EN“/„Sprechtext EN“, game/audio/stimmen/en,
+                                                     docs/audio/vertont-en.csv, arbeit/vertonung-en
   python3 tools/vertonung.py figuren                 Zuordnung Sprecher → Stimme, Filter, Zeilen
   python3 tools/vertonung.py vorschlagen [--figur Max] [--anbieter elevenlabs] [--los]
   python3 tools/vertonung.py erzeugen --abschnitt P0 [--figur Max] [--versuche 1]
@@ -71,6 +74,21 @@ GAME_AUDIO = ROOT / "game" / "audio"
 ARBEIT = ROOT / "arbeit" / "vertonung"
 SPRACHE = "de"
 MEISTER = pfade.QUELLE / "stimmen" / SPRACHE   # beste Qualität für die Veröffentlichung
+SPRACHEN = ("de", "en")
+# Spalten in docs/audio/betonung/<Abschnitt>.csv, die je Sprache gelten. Betonung, Versuche und
+# Filter gelten für beide Sprachen; Betont und Sprechtext hängen am Wortlaut.
+SPALTE = {"de": {"Betont": "Betont", "Sprechtext": "Sprechtext"},
+          "en": {"Betont": "Betont EN", "Sprechtext": "Sprechtext EN"}}
+
+
+def sprache_setzen(sprache: str):
+    """Stellt Pfade und Spalten auf eine Sprache um (--sprache). Deutsch bleibt wie bisher;
+    Englisch hat eigene Arbeits-, Meister- und Belegdateien, damit sich nichts überschreibt."""
+    global SPRACHE, MEISTER, VERTONT, ARBEIT
+    SPRACHE = sprache
+    MEISTER = pfade.QUELLE / "stimmen" / sprache
+    VERTONT = AUDIO_DOCS / ("vertont.csv" if sprache == "de" else f"vertont-{sprache}.csv")
+    ARBEIT = ROOT / "arbeit" / ("vertonung" if sprache == "de" else f"vertonung-{sprache}")
 
 # Abschnitt in 04-audio.md (Nebenstimmen) → Kürzel der Zeilen-IDs
 ABSCHNITT = {"prolog": ("P0", "SYS"), "welt-1": ("W1",), "welt-2": ("W2",), "welt-3": ("W3",),
@@ -99,6 +117,8 @@ FILTER_STICHWORTE = {   # Teilwort → Effekt
     "trichter": "trichter", "rauschen": "rauschen", "dumpf": "dumpf", "durch die decke": "dumpf",
 }
 FILTER_NAMEN = {"tonhoehe", "tempo", "funk", "hall", "schacht", "blech", "roboter", "trichter", "rauschen", "dumpf"}
+SPRECHER = {"de": "German speaker.", "en": "Native English speaker."}
+SPRACHNAME = {"de": "German", "en": "English"}
 NICHT_SPRECHEN = "-"   # Spalte Sprechtext: Blase bleibt stumm (Pause oder Geräusch im Spiel)
 TON_WORTE = {   # deutsche Beschreibung → englische Sprechanweisung
     "schläfrig": "sleepy", "flüsternd": "whispering", "schluchzend": "sobbing",
@@ -235,6 +255,9 @@ def zeilen_lesen() -> list[dict]:
     with ZEILEN.open(encoding="utf-8") as f:
         zeilen = list(csv.DictReader(f))
     for z in zeilen:
+        z["Text DE"] = z["Text"]
+        if SPRACHE != "de":
+            z["Text"] = z.get(f"Text {SPRACHE.upper()}") or ""
         z["ID"] = Path(z["Datei"]).stem
         z["Basis"] = re.sub(r"_\d+$", "", z["ID"]) if re.search(r"_\d{4}_\d+$", z["ID"]) else z["ID"]
     return zeilen
@@ -277,6 +300,11 @@ def anbieter_name(figur: str, daten: dict, vorgabe: str | None = None) -> str:
 
 
 def preis_je_mio(name: str, daten: dict) -> float:
+    """Dollar je 1 Mio. Bytes (Fish rechnet UTF-8-Bytes der ganzen Anfrage samt Anweisung).
+    Ein Eintrag „preis_je_mio“ in stimmen.yaml geht vor (zum Beispiel ein Aktionspreis)."""
+    eigen = (daten.get("preis_je_mio") or {}).get(name)
+    if eigen is not None:
+        return float(eigen)
     if name == "fish" and str(daten["modelle"].get("fish", "")).startswith("drama"):
         return 50.0
     return PREIS_JE_MIO.get(name, 0.0)
@@ -323,8 +351,12 @@ def betonung_lesen() -> tuple[dict, list[str]]:
                     if f_ not in FILTER_NAMEN:
                         fehler.append(f"{pfad.relative_to(ROOT)}:{i}: Filter „{f_}“ unbekannt "
                                       f"({', '.join(sorted(FILTER_NAMEN))})")
+                spalte = SPALTE[SPRACHE]
+                sprech = (z.get(spalte["Sprechtext"]) or "").strip()
+                if not sprech and SPRACHE != "de" and (z.get("Sprechtext") or "").strip() == NICHT_SPRECHEN:
+                    sprech = NICHT_SPRECHEN   # stumm (Lied, Geräusch) gilt in jeder Sprache
                 out[id_] = Eintrag((z.get("Betonung") or "").strip(), int(v) if v else 0,
-                                   (z.get("Betont") or "").strip(), (z.get("Sprechtext") or "").strip(),
+                                   (z.get(spalte["Betont"]) or "").strip(), sprech,
                                    tuple(f for f in filt if f in FILTER_NAMEN))
     return out, fehler
 
@@ -348,12 +380,11 @@ def sprechtext(z: dict, betonung: dict) -> str | None:
     """Was gesprochen wird: Spalte Sprechtext oder der Text. Ein Eintrag auf genau dieser Blase
     gilt ganz; einer auf der Grund-ID einer Kaskade gilt mit „ // “ je Blase, ohne „//“ nur für
     die erste Blase (ein einzelnes „-“ für alle). None heißt: diese Blase wird nicht vertont."""
-    eigen = betonung.get(z["ID"])
-    if eigen and eigen.sprechtext:
+    eigen, basis = betonung.get(z["ID"]), betonung.get(z["Basis"])
+    if eigen and eigen.sprechtext and (eigen is not basis or "//" not in eigen.sprechtext):
         t = eigen.sprechtext.strip()
     else:
-        basis = betonung.get(z["Basis"])
-        if z["ID"] == z["Basis"] or not basis or not basis.sprechtext:
+        if not basis or not basis.sprechtext:
             return z["Text"]
         teile = [t.strip() for t in basis.sprechtext.split("//")]
         n = blase_nr(z)
@@ -468,6 +499,18 @@ def betont_text(z: dict, betonung: dict, anbieter) -> str:
     if not eigen or not eigen.betont or anbieter.name != "fish":
         return text
     return betont_setzen(text, eigen.betont) or text
+
+
+class _FishName:
+    name = "fish"
+
+
+def anfrage_bytes(z: dict, fig: Figur, betonung: dict) -> int:
+    """So viele Bytes gehen je Versuch an den Anbieter: Anweisung in Klammern, Text mit
+    <emphasis> und [pause]. Grundlage der Kostenschätzung (nur Zeichen zu zählen war ~2× zu wenig)."""
+    ton = anweisung(z, fig, betonung)
+    text = pausen_setzen(betont_text(z, betonung, _FishName))
+    return len((f"[{ton}] {text}" if ton else text).encode("utf-8"))
 
 
 def versuche_fuer(z: dict, betonung: dict, standard: int) -> int:
@@ -603,7 +646,7 @@ class ElevenLabs(Anbieter):
     def entwuerfe(self, fig, probe):
         modell = self.modelle.get("elevenlabs_entwurf", "eleven_ttv_v3")
         antwort = self.anfrage(f"{self.basis}/text-to-voice/design",
-                               {"voice_description": f"{fig.prompt}. Speaks German.",
+                               {"voice_description": f"{fig.prompt}. Speaks {SPRACHNAME[SPRACHE]}.",
                                 "model_id": modell, "text": probe},
                                self.kopf())
         return [(base64.b64decode(p["audio_base_64"]), "mp3", p["generated_voice_id"])
@@ -634,8 +677,8 @@ class Fish(Anbieter):
 
     def entwuerfe(self, fig, probe):
         antwort = self.anfrage("https://api.fish.audio/v1/voice-design",
-                               {"instruction": f"{fig.prompt}. German speaker."[:2000],
-                                "reference_text": probe[:150], "language": "de", "n": 3},
+                               {"instruction": f"{fig.prompt}. {SPRECHER[SPRACHE]}"[:2000],
+                                "reference_text": probe[:150], "language": SPRACHE, "n": 3},
                                {"Authorization": f"Bearer {self.schluessel}",
                                 "model": "voice-design-1"})
         return [(base64.b64decode(k["audio_base64"]), "wav", k["id"])
@@ -671,7 +714,7 @@ class Fish(Anbieter):
         audio = self.anfrage("https://api.fish.audio/v1/tts",
                              {"text": self.text_mit_anweisung(text, anweisung, fig),
                               "reference_id": stimme, "format": "wav", "sample_rate": 44100,
-                              "language": "de"},
+                              "language": SPRACHE},
                              {"Authorization": f"Bearer {self.schluessel}", "model": modell},
                              roh=True)
         return audio, "wav"    # verlustfrei als Quelle für die Veröffentlichung (bleibt lokal)
@@ -696,7 +739,7 @@ class Gemini(Anbieter):
 
     @staticmethod
     def stil(anweisung, fig):
-        return ". ".join(t for t in (fig.prompt, anweisung) if t) + ". German speaker."
+        return ". ".join(t for t in (fig.prompt, anweisung) if t) + f". {SPRECHER[SPRACHE]}"
 
     def sprechen(self, stimme, text, anweisung, fig):
         antwort = self.anfrage(
@@ -820,7 +863,7 @@ class VoxCPM(Lokal):
         return self.als_wav(werte, rate), "wav"
 
     def entwuerfe(self, fig, probe):
-        beschreibung = f"{fig.prompt}. German speaker, speaks German"
+        beschreibung = f"{fig.prompt}. {SPRECHER[SPRACHE]} Speaks {SPRACHNAME[SPRACHE]}"
         return [(*self.erzeugen(text=f"({beschreibung}){probe}", seed=s), str(s)) for s in (11, 22, 33)]
 
     def entwurf_speichern(self, fig, entwurf_id, audio):
@@ -1038,6 +1081,7 @@ def befehl_pruefen(args) -> int:
     hinweise = []
 
     arten, zeichen, ohne_stimme, mit_betonung, kosten_je, stumm = {}, 0, set(), 0, 0.0, 0
+    bytes_gesamt = 0
     for z in zeilen:
         fig = figur_fuer(z, haupt, neben)
         if not fig:
@@ -1054,7 +1098,9 @@ def befehl_pruefen(args) -> int:
         zeichen += len(gesprochen)
         sf = stimm_figur(fig, daten, haupt)
         anb = anbieter_name(sf.name, daten)
-        kosten_je += len(gesprochen) / 1e6 * preis_je_mio(anb, daten)
+        byte_mit_versuchen = anfrage_bytes(z, fig, betonung) * versuche_fuer(z, betonung, 1)
+        bytes_gesamt += byte_mit_versuchen
+        kosten_je += byte_mit_versuchen / 1e6 * preis_je_mio(anb, daten)
         if not (daten["stimmen"].get(sf.name) or {}).get(anb):
             ohne_stimme.add(sf.name)
         if z["ID"] in betonung or z["Basis"] in betonung:
@@ -1107,8 +1153,8 @@ def befehl_pruefen(args) -> int:
     print("Vertonung (Stand):")
     print(f"  Sprechblasen          {len(zeilen):6}   davon " +
           ", ".join(f"{k} {v}" for k, v in sorted(arten.items())))
-    print(f"  zu sprechen, Zeichen  {zeichen:6}   (grob {kosten_je:.0f} $ je Durchgang mit den "
-          "eingestellten Anbietern)")
+    print(f"  zu sprechen, Zeichen  {zeichen:6}   ({bytes_gesamt} Bytes mit Anweisungen und allen "
+          f"Versuchen, grob {kosten_je:.0f} $ für alles mit den eingestellten Anbietern und Preisen)")
     print(f"  mit Sprechanweisung   {mit_betonung:6}")
     print(f"  bewusst stumm         {stumm:6}   (Sprechtext „-“)")
     print(f"  vertont               {len(vertont):6}   veraltet {len(veraltet)}, ohne Zeile {len(verwaist)}")
@@ -1253,12 +1299,12 @@ def befehl_erzeugen(args) -> int:
         print("Nichts zu erzeugen.")
         return 0
     je_anbieter = {}
-    for z, *_, anb in auftraege:
-        je_anbieter[anb.name] = je_anbieter.get(anb.name, 0) + len(sprechtext(z, betonung)) * versuche_fuer(
+    for z, fig, _sf, _st, anb in auftraege:
+        je_anbieter[anb.name] = je_anbieter.get(anb.name, 0) + anfrage_bytes(z, fig, betonung) * versuche_fuer(
             z, betonung, args.versuche)
     zeichen = sum(je_anbieter.values())
     dollar = sum(n / 1e6 * preis_je_mio(a, daten) for a, n in je_anbieter.items())
-    if not freigabe(f"{len(auftraege)} Sprechblasen, {zeichen} Zeichen mit allen Versuchen ("
+    if not freigabe(f"{len(auftraege)} Sprechblasen ({SPRACHE}), {zeichen} Bytes mit allen Versuchen ("
                     + ", ".join(f"{a} {n}" for a, n in sorted(je_anbieter.items())) + ")",
                     dollar, args.grenze, args.los):
         return 0
@@ -1497,6 +1543,9 @@ def befehl_waehlen(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--sprache", choices=SPRACHEN,
+                   help="Sprache der Aufnahmen (Text, Betont/Sprechtext-Spalten, Ablage); Standard de, "
+                        "die Prüfung ohne Angabe prüft alle Sprachen")
     u = p.add_subparsers(dest="befehl")
     u.add_parser("pruefen")
     u.add_parser("figuren")
@@ -1531,6 +1580,14 @@ def main() -> int:
     s.add_argument("--id", required=True)
     s.add_argument("--anbieter", choices=ANBIETER)
     args = p.parse_args()
+    if args.befehl in (None, "pruefen") and not args.sprache:
+        ergebnis = 0
+        for sprache in SPRACHEN:
+            print(f"== Sprache {sprache} ==")
+            sprache_setzen(sprache)
+            ergebnis = max(ergebnis, befehl_pruefen(args))
+        return ergebnis
+    sprache_setzen(args.sprache or "de")
     befehle = {None: befehl_pruefen, "pruefen": befehl_pruefen, "figuren": befehl_figuren,
                "vorschlagen": befehl_vorschlagen, "erzeugen": befehl_erzeugen,
                "geraeusche": befehl_geraeusche, "hoerseite": befehl_hoerseite,
