@@ -4,7 +4,7 @@
 
 2D-Point-and-Click-Adventure mit **Max**, einem 16-jährigen Couch-Potato, und **Pixel**, dem sprechenden Kater seines Opas. Über Opas Röhrenfernseher „Zapp-O-Mat 3000“ reisen die beiden durch vier Welten – Fantasy, Antike, Zukunft und eine Fernsehwelt –, um vier legendäre Gegenstände zu holen. Am Ende stellt sich heraus, wofür Opa sie wirklich braucht.
 
-**Technik:** Godot 4 mit Popochiu, Pixel-Art in 640×360; Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite; Audio (Stimmen, Geräusche, Musik) ist mit ElevenLabs und ACE-Step geplant; das Spiel läuft bis dahin mit Brabbel-Lauten und Platzhalter-Tönen.
+**Technik:** Godot 4 mit Popochiu, Pixel-Art in 640×360; Hintergründe mit Gemini und `tools/pixelieren.py`, Figuren, Posen und Gegenstände mit Gemini (auch über Meshy), Gänge von Menschen aus Meshy-Bewegungen mit dem Teile-Rig (`tools/lauf_rig/`), Nacharbeit in Aseprite; Stimmen aller Figuren mit Fish Audio (Drama 3), Musik, Lieder und Geräusche mit ACE-Step 1.5. Welches KI-Werkzeug wofür eingesetzt wurde, steht in [licenses/ki-werkzeuge.txt](licenses/ki-werkzeuge.txt). Spielversion 0.9.0.
 
 ## Spielen
 
@@ -50,17 +50,19 @@ Jede Information hat genau einen Besitzer; welche Datei was besitzt, steht in [d
 | [docs/grafik/](docs/grafik/) | Stil, Steckbriefe Max und Pixel, Szenen-, Figuren- und Gegenstands-Prompts je Welt |
 | [docs/grafik/status-alle-shots.md](docs/grafik/status-alle-shots.md) | Gesamtliste aller Shot-IDs mit Stand (im Spiel, offen, zurückgestellt) |
 | [docs/anspielungsregister.md](docs/anspielungsregister.md) | Fundstellen der Anspielungen im Skript mit Prüfbedarf |
-| [docs/04-audio.md](docs/04-audio.md) | Musik, Geräusche, Stimmen mit Prompts |
+| [docs/04-audio.md](docs/04-audio.md) | Musik, Geräusche, Stimmen mit Prompts; Stimmen, Betonung und Vertonungsliste in [docs/audio/](docs/audio/) |
 | [docs/05-spielsysteme.md](docs/05-spielsysteme.md) | Dialogsystem, Schrift, UI, Hinweissystem, Speichern, ID-Schemata |
 | [docs/03-produktion.md](docs/03-produktion.md) | Technik, Werkzeuge, Kosten, Meilensteine, Recht und Markt |
+| [docs/steam-seite.md](docs/steam-seite.md) | Alles für Steam-Seite und Steamworks: KI-Offenlegung, Markt, Tags, Errungenschaften, Termine |
 | [docs/entscheidungen.md](docs/entscheidungen.md) | Alle geltenden Entscheidungen mit Begründung |
 | [docs/offene-punkte.md](docs/offene-punkte.md) | Alles, was noch offen ist |
 | [docs/entwicklerwerkzeuge.md](docs/entwicklerwerkzeuge.md) | Entwicklerwerkzeuge, Tests (was läuft wo), MCP-Server am PC |
 | [docs/lessons-learned.md](docs/lessons-learned.md) | Was funktioniert hat, wo es mehrere Runden brauchte, Kosten; vor Grafik, Animation und Einbau lesen |
 | [docs/quellen.md](docs/quellen.md) | Externe Quellen und was daraus übernommen wurde |
 | [docs/uebersetzung/](docs/uebersetzung/) | Englischer Wortlaut je Schlüssel, Menü- und Systemtexte |
-| [docs/test/beobachtungsbogen.md](docs/test/beobachtungsbogen.md) | Ablauf eines Playtests, Beobachtungsbogen |
+| [docs/test/](docs/test/) | [Anleitung für den Test mit Fremden](docs/test/tester-anleitung.md), [Ablauf eines Playtests und Beobachtungsbogen](docs/test/beobachtungsbogen.md) |
 | [docs/review/](docs/review/) | Review vom 21.11.2026 mit Bericht, Arbeitspaketen und Kontrollpunkten; ältere Reviews im Archiv ([LIESMICH](docs/review/LIESMICH.md)); Belege auf dem Spiele-PC ([LIESMICH](docs/review/LIESMICH.md)) |
+| [licenses/](licenses/) | Lizenzen der Engine, Addons und Schriften, Hinweise zu KI-Werkzeugen; liegen auch neben dem Build |
 | [game/](game/README.md) | Godot-Projekt (Popochiu): Räume, Figuren, Grafik, erzeugte Spieldaten |
 | [tests/bildschirm/](tests/bildschirm/) | Screenshot-Referenzen für die Bildschirmtests (nur unter Linux aufnehmen) |
 | [docs/grafik/konzepte/](docs/grafik/konzepte/) | Freigegebene Konzeptbilder (Vorlage für Prompts) |
