@@ -1,7 +1,7 @@
 # Sprechanweisungen je Zeile
 
 Eine CSV-Datei je Abschnitt (`P0.csv`, `W1.csv` … `FI.csv`, `SYS.csv`) mit den Spalten
-`ID,Betonung,Versuche,Betont,Sprechtext,Filter`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
+`ID,Betonung,Versuche,Betont,Sprechtext,Filter,Betont EN,Sprechtext EN`. `tools/vertonung.py` liest sie beim Erzeugen; die Prüfung meldet IDs,
 die es im Skript nicht mehr gibt.
 
 - **ID:** Zeilen-ID aus dem Skript (gilt für alle Blasen einer Kaskade) oder der Dateiname einer
@@ -31,6 +31,11 @@ die es im Skript nicht mehr gibt.
   „…“-Zeilen als Pause, Lieder kommen aus dem Lied, Fauchen als Geräusch). Auf der Zeilen-ID einer
   Kaskade mit ` // ` je Blase; ohne `//` gilt er nur für die erste Blase. Die Prüfsumme für „veraltet“
   rechnet mit dem Sprechtext.
+- **Betont EN, Sprechtext EN:** dasselbe für die englische Fassung (`vertonung.py --sprache en`).
+  Betonung, Versuche und Filter gelten für beide Sprachen. Englische Zahlen ausgeschrieben
+  („channel nine-nine-nine“, „nineteen seventy-seven“, „Model oh-eight-fifteen“, „double A“),
+  Großbuchstaben als normale Schreibung, Namen wie „Syracuse“ groß. Ein leerer Sprechtext EN
+  übernimmt ein `-` aus der deutschen Spalte (Lieder und Geräusche bleiben in beiden Sprachen stumm).
 - **Filter:** optional, mit Komma: `dumpf` (durch Decke oder Tür), `funk`, `hall`, `schacht`,
   `blech`, `trichter`, `rauschen`, `tonhoehe`, `tempo`. Kommt zu den Filtern der Figur dazu.
 

@@ -9,6 +9,11 @@ anbieter_je_figur: {}     # Ausnahmen vom Standard; Varianten folgen ihrer Haupt
                           # Sprache komplett mit Fish Drama 3 (Sebastian, 6.12.2026)
 geraeusch_anbieter: elevenlabs   # Standard für geraeusche (lokal: stableaudio)
 
+# Dollar je 1 Mio. Bytes, wenn der Listenpreis im Werkzeug nicht gilt. Fish Drama 3 kostet im
+# Aktionspreis 10 $ bis 15.12.2026 08:00 UTC, danach 50 $ (dann diesen Eintrag löschen).
+preis_je_mio:
+  fish: 10.0
+
 modelle:                  # bei neuen Modellen hier umstellen
   elevenlabs: eleven_v4
   elevenlabs_entwurf: eleven_ttv_v3

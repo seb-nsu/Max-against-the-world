@@ -849,3 +849,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   `parallax_aufnahme.gd` noch die alte Textur.
 - **Merge nach dem Referenzen-Lauf:** Der Bot-Commit aus `referenzen.yml` sperrt den Merge („required status
   checks are expected“). Ein eigener Commit danach lässt die Pflicht-Checks neu laufen, dann geht der Merge.
+
+## 24. Englische Vertonung vorbereiten (10. Dezember 2026)
+
+- Fish Drama 3 rechnet nach UTF-8-Bytes der ganzen Anfrage, also mit `[Anweisung]`, `<emphasis>` und jedem Versuch. Gemessen: genau 10 $ je Mio. Bytes im Aktionspreis. Die alte Schätzung nach Zeichen lag deshalb um die Hälfte zu niedrig; `vertonung.py` rechnet jetzt in Bytes (`preis_je_mio` in `stimmen.yaml`).
+- Eine Stimmprobe geht am billigsten über den Fish-MCP (`text_to_speech`, ein paar Cent für acht Figuren). Die Audio-Links (`platform.r2.fish.audio`) sind in der Cloud und in der PC-VM gesperrt, also nur als Link an Sebastian schicken.
+- Die deutsch entworfenen Stimmen tragen auch Englisch; neue Entwürfe waren nicht nötig.
+- Betonung in mehrblasigen Zeilen: Die Wortwahl braucht den Text aller Blasen, nicht nur der ersten. Eine Liste nur mit der ersten Blase führte bei 371 Zeilen zu falschen Wörtern.
+- Fehler gefunden: Ein Sprechtext mit `//` auf der Zeilen-ID wurde für die erste Blase ganz gesprochen (beide Teile). Behoben in `sprechtext()`; betroffen war im Deutschen nur W3_HINT_PIX_1020.
+
