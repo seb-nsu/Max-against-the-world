@@ -173,9 +173,10 @@ def main():
             continue
         for i, b in enumerate(blasen(z["de"])):
             k = schluessel(z["id"], i)
-            audio.append([f"{k}.ogg", z["abschnitt"], z["sprecher"], z["sprecher_name"], b, z["regie"]])
+            audio.append([f"{k}.ogg", z["abschnitt"], z["sprecher"], z["sprecher_name"], b, z["regie"],
+                          en.get(k, "")])
     (EXPORT / "audio-zeilen.csv").write_text(csv_text(
-        ["Datei", "Abschnitt", "Kürzel", "Sprecher", "Text", "Regie"], audio), encoding="utf-8")
+        ["Datei", "Abschnitt", "Kürzel", "Sprecher", "Text", "Regie", "Text EN"], audio), encoding="utf-8")
 
     n_blasen = sum(len(blasen(z["de"])) for z in alle)
     print(f"{len(alle)} Skriptzeilen, {n_blasen} Sprechblasen, {len(audio)} Audiodateien")
