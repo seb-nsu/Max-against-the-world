@@ -67,15 +67,34 @@ def wachsen(maske: np.ndarray, px: int) -> np.ndarray:
     return np.asarray(m) > 0
 
 
+def flicken(o: np.ndarray, r: dict, pal: Image.Image) -> np.ndarray:
+    """NB3-Ausbesserungen (Sebastian 10.12.: Wegende, Pfosten der Anschlagtafel): nur die geänderten Pixel
+    in der Zone übernehmen, auf die Palette des Raums gebracht."""
+    o = o.copy()
+    for f in r.get("flicken", []):
+        x0 = int(f["x"])
+        roh = klein(ROH / f["datei"])
+        neu = auf_palette(roh, pal)
+        zx, zy, zw, zh = f["zone"]
+        zone = np.zeros((360, 640), bool)
+        zone[zy:zy + zh, zx - x0:zx - x0 + zw] = True
+        alt = o[:, x0:x0 + 640, :3].astype(int)
+        anders = (np.abs(np.asarray(roh.convert("RGB")).astype(int) - alt).mean(-1) > 25) & zone
+        anders = wachsen(anders, 2) & zone
+        teil = o[:, x0:x0 + 640]
+        teil[anders, :3] = neu[anders]
+    return o
+
+
 def himmel_bauen(name: str, r: dict, layout: dict) -> list:
     """Ferne Ebene (Himmel, Hügel, Horizont): NB3 liefert „nah“ (alles Nahe mit Alpha) und „fern“ (nur Himmel
     und Horizont, nach unten aufgefüllt). Der Hintergrund bekommt Alpha 0, wo nur Fernes war; die ferne Ebene
     liegt dahinter und läuft mit der Kamera mit (negativer Faktor, Anker links: braucht keinen Überstand)."""
     bg_pfad = res_pfad(layout["hintergrund"])
     orig = original(bg_pfad)
-    o = np.asarray(orig).copy()
-    h, w = o.shape[:2]
     pal = palette_von(orig)
+    o = flicken(np.asarray(orig), r, pal)
+    h, w = o.shape[:2]
     nah = np.zeros((h, w), bool)
     fern = np.zeros((h, w, 3), np.uint8)
     for s in r["stuecke"]:
@@ -108,24 +127,58 @@ def himmel_bauen(name: str, r: dict, layout: dict) -> list:
         # Ferne Ebene: Himmel, nach unten zeilenweise mit dem nächsten Himmelspixel aufgefüllt
         fern = o[..., :3].copy()
         quelle = lauf & blau & (b_ > 200)   # nur heller Himmel als Füllung, keine grauen Wolkenränder
+        fuell = fern.copy()
         for y in range(h):
             xs = np.nonzero(quelle[y])[0]
             if len(xs) == 0:
                 fern[y] = fern[y - 1] if y else fern[y]
+                fuell[y] = fuell[y - 1] if y else fuell[y]
                 continue
             idx = np.searchsorted(xs, np.arange(w)).clip(0, len(xs) - 1)
             links = xs[(idx - 1).clip(0)]
             rechts = xs[idx]
             naeher = np.where(np.abs(np.arange(w) - links) <= np.abs(rechts - np.arange(w)), links, rechts)
             zeile = o[y, naeher, :3]
+            fuell[y] = zeile
             fern[y] = np.where(lauf[y][:, None], o[y, :, :3], zeile)
     # Was nicht nah ist, zeigt die ferne Ebene; dort sind die Originalpixel die bessere Fassung
     fern[~nah] = o[~nah][:, :3]
+    if r.get("fern_klein"):
+        # Luftschloss weiter weg (Sebastian 10.12.: „wirkt zu sehr im Vordergrund“): kleiner, höher und im
+        # Dunst des Himmels. Die alte Stelle füllt der Himmel.
+        k = r["fern_klein"]
+        zx, zy, zw, zh = k["rect"]
+        teil = fern[zy:zy + zh, zx:zx + zw].copy()
+        # Leerer Himmel von NB3 („leer“, Schloss samt Wolke entfernt); Schloss und Wolke = was sich davon abhebt
+        lx = int(k["leer_x"])
+        leer = auf_palette(klein(ROH / k["leer"]), pal)[zy:zy + zh, zx - lx:zx - lx + zw]
+        maske = np.abs(teil.astype(int) - leer.astype(int)).sum(-1) > 24
+        maske = wachsen(maske, 1)
+        # ganzer Ausschnitt (sonst bleiben Ränder der alten Wolke), aber nur wo Himmel ist: hinter dem Dach
+        # Himmelsfüllung, sonst taucht beim Scrollen ein Stück Dach in der fernen Ebene auf
+        fern[zy:zy + zh, zx:zx + zw] = np.where(lauf[zy:zy + zh, zx:zx + zw, None], leer,
+                                                fuell[zy:zy + zh, zx:zx + zw])
+        nw, nh = max(1, round(zw * k["skala"])), max(1, round(zh * k["skala"]))
+        bild = Image.fromarray(teil).resize((nw, nh), Image.BOX)
+        m = Image.fromarray((maske * 255).astype(np.uint8)).resize((nw, nh), Image.BOX)
+        bild = np.asarray(bild).astype(float)
+        m = np.asarray(m) > 100
+        from scipy import ndimage
+        stuecke, anzahl = ndimage.label(m)
+        if anzahl > 1:   # nur das Schloss mit Wolke, keine losen Wolkenfetzen
+            groesse = ndimage.sum(m, stuecke, range(1, anzahl + 1))
+            m = stuecke == (int(np.argmax(groesse)) + 1)
+        nx, ny = zx + (zw - nw) // 2 + int(k.get("dx", 0)), int(k.get("ziel_y", zy))
+        hinter = fern[ny:ny + nh, nx:nx + nw].astype(float)
+        dunst = float(k.get("dunst", 0.35))
+        neu = bild * (1 - dunst) + hinter * dunst
+        neu = auf_palette(Image.fromarray(neu.astype(np.uint8)), pal)
+        fern[ny:ny + nh, nx:nx + nw] = np.where(m[..., None], neu, fern[ny:ny + nh, nx:nx + nw])
     ZIEL.mkdir(parents=True, exist_ok=True)
     datei = ZIEL / f"{name}_fern.png"
     Image.fromarray(fern).save(datei)
     for pfad in [bg_pfad] + [res_pfad(v) for v in (layout.get("hintergrund_nach") or {}).values()]:
-        v = np.asarray(original(pfad)).copy()
+        v = flicken(np.asarray(original(pfad)), r, pal)
         v[..., 3] = np.where(nah, 255, 0)
         Image.fromarray(v).save(pfad)
     faktor = float(r.get("faktor", -0.2))
@@ -172,6 +225,18 @@ def raum_bauen(name: str, r: dict, layout: dict) -> dict:
             anders = (np.abs(roh - alt).mean(-1) > 25) & zone
             anders = wachsen(anders, 2) & zone
             teil[anders] = hinten[anders]
+    if r.get("ausblenden"):
+        # Weicher Übergang zum festen Teil (Spukhaus: Nebel an der Treppe): im Bereich [von, bis] wird die
+        # Ebene durchsichtig (ein Raster sah gepunktet aus); darunter bleibt der Hintergrund wie gemalt.
+        von, bis, bis_y = (list(r["ausblenden"]) + [h])[:3]
+        yy, xx = np.mgrid[0:h, 0:w]
+        anteil = np.clip((xx - von) / float(bis - von), 0, 1)   # 0 = ganz Ebene, 1 = ganz fest
+        band = (anteil > 0) & maske & (yy < bis_y)
+        alpha_ebene = np.where(band, np.round(255 * (1 - anteil)), 255).astype(np.uint8)
+        maske = maske & ~(band & (anteil >= 1))
+        fuell[band] = o[band][:, :3]     # darunter der gemalte Nebel, die Ebene blendet weich aus
+    else:
+        alpha_ebene = np.full((h, w), 255, np.uint8)
     # Ebenen: Original-Pixel unter der Maske. „teile“ trennt nach x-Bereich, jeder Teil mit eigenem Anker:
     # links/rechts = an dieser Kamera-Endstellung liegt die Ebene genau wie im Bild (Gras am rechten Rand
     # wandert nicht über die Kiste), mitte = in der Raummitte. Wo ein Teil am Bildrand abgeschnitten ist und
@@ -194,7 +259,7 @@ def raum_bauen(name: str, r: dict, layout: dict) -> dict:
         rechts = int(np.ceil(max(0.0, *[-d for d in dxs]) + amp)) + 2 if tm[:, -1].any() else 0
         ebene = np.zeros((h, w + links + rechts, 4), np.uint8)
         ebene[:, links:links + w][tm] = o[tm]
-        ebene[:, links:links + w][tm, 3] = 255
+        ebene[:, links:links + w][tm, 3] = alpha_ebene[tm]
         if links:
             ebene[:, :links] = ebene[:, links:2 * links][:, ::-1]
         if rechts:

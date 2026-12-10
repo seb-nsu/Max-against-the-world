@@ -47,6 +47,10 @@ EINBAU = {
     # der Clip „step back“ als Schleife rutschte)
     "leonidas": [("walk", LR / "leonidas" / "gehen2.png", 8, 100, True),
                  ("rueckwaerts", LR / "leonidas" / "rueckwaerts.png", 8, 100, True)],
+    # Cicero (10.12., Sebastian „brauchen wir zusätzliche Animationen, wenn er so redet?“): drei Redegesten
+    # aus einem NB3-Posenbogen (Arme ausbreiten, ins Volk zeigen, Rolle schwenken), Einsatz in der
+    # Hintergrund-Rede (tools/hintergrund_rede.py)
+    "cicero": [("redegesten", WURZEL / "tools/nacharbeit/quellen/cicero_redegesten.png", 3, 120, False)],
     "hausmeister": [("walk", WURZEL / "game/grafik/ambiente/w3_hausmeister_rollen.png", 6, 110, True)],
 }
 # Figuren, die nach dem Einbau das Blatt einer anderen Figur bekommen (Finale, PC-Liste Zeile 23:

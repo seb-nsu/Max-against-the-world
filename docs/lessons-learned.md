@@ -830,3 +830,14 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   Anlegen; danach stehen sie in `game/game/rooms/<raum>/room_<raum>.tscn` und müssen dort mitgeändert werden.
 - **Hintergrund-Rede aus vorhandenen Bildern.** Cicero redet auf der Agora ständig (Mund und Arme): eine
   Ruhe-Schleife aus talk, rede und reden_pose (`tools/hintergrund_rede.py`, RUHE in `gesten_welt_2.gd`).
+  Nur aus vorhandenen Bildern wirkte es nach einer halben Minute gleichförmig (immer derselbe Arm); drei
+  Redegesten aus einem NB3-Posenbogen (`tools/nacharbeit/quellen/cicero_redegesten.png`, Einbau über
+  `tools/animation_einbau.py`) brachten die Abwechslung. Achtung: `animation_einbau.py` legt das Blatt neu
+  an; danach `alles_pruefen.py --erzeugen`, sonst zeigen die Mundstufen auf alte Bildnummern.
+- **3. Runde Dorfplatz (Sebastian markierte Stellen im Screenshot):** Ein Weg, der hinter einem Haus endet,
+  „verschwindet“; ein Pfosten, der im Gras hinter dem Platz endet, „schwebt“; ein Schloss knapp über den
+  Dächern wirkt nah, auch wenn es mitwandert. Behoben mit NB3-Flicken (`flicken`, nur geänderte Pixel) und
+  `fern_klein` (Schloss kleiner, höher, im Himmelsdunst; leerer Himmel per NB3 für Maske und Füllung).
+  Schneller wäre gewesen, gleich nach einem markierten Screenshot zu fragen.
+- **Nach Bildänderungen vor der Aufnahme importieren** (`godot --headless --import --path game`): sonst zeigt
+  `parallax_aufnahme.gd` noch die alte Textur.

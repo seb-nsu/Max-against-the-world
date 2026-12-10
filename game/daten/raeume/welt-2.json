@@ -2504,8 +2504,8 @@
     "muenzhut": {
      "bild": "res://grafik/props/muenzhut.png",
      "pos": [
-      1094,
-      294
+      242,
+      306
      ],
      "schatten": false
     },
@@ -2596,7 +2596,7 @@
      "id": "tourist",
      "script_name": "Tourist",
      "pos": [
-      335,
+      975,
       292
      ],
      "blick": "links"
@@ -2605,7 +2605,7 @@
      "id": "touristin",
      "script_name": "Touristin",
      "pos": [
-      398,
+      1030,
       296
      ],
      "blick": "links"
@@ -2631,9 +2631,10 @@
      "id": "strassenmusiker",
      "script_name": "Strassenmusiker",
      "pos": [
-      1130,
-      286
-     ]
+      205,
+      298
+     ],
+     "blick": "rechts"
     }
    ],
    "hotspots": [

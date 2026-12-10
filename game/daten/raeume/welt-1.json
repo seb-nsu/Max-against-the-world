@@ -211,6 +211,9 @@
      "pos": [
       0,
       0
+     ],
+     "mitnehmen": [
+      "Luftschloss"
      ]
     }
    ],
@@ -280,10 +283,10 @@
      "script_name": "Luftschloss",
      "name_key": "UI_OBJ_LUFTSCHLOSS",
      "rect": [
-      707,
-      6,
-      112,
-      100
+      725,
+      4,
+      80,
+      78
      ],
      "gehe": [
       760,

@@ -266,8 +266,8 @@ spukhaus_halle:
   farbe: '#403848'
   hintergrund: res://grafik/hintergruende/w4_bg_spukhaus_halle_v01.png
   ebenen:                     # Nebel treibt (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
-    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', faktor: 0.0, pos: [-8, 196], treiben: [6, 9.0]}
-    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', deckung: 0.5, faktor: 0.0, pos: [-8, 196], treiben: [-5, 13.0]}
+    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', faktor: 0.0, pos: [-16, 204], treiben: [14, 7.0]}
+    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', deckung: 0.5, faktor: 0.0, pos: [-16, 204], treiben: [-11, 9.0]}
   skala: 0.9
   tiefe: 0.85
   effekte:

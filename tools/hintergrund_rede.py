@@ -17,11 +17,13 @@ WURZEL = Path(__file__).resolve().parent.parent
 FIGUREN = WURZEL / "game" / "daten" / "figuren"
 
 # Figur: (neue Animation, ms je Schritt, Abfolge der Teile). Jeder Teil nimmt die Bildfolge einer
-# vorhandenen Animation einmal durch.
+# vorhandenen Animation einmal durch; „name:k*n“ hält Bild k von name n Schritte (Redegesten aus dem
+# NB3-Posenbogen, tools/animation_einbau.py).
 SCHLEIFEN = {
     "cicero": ("rede_hintergrund", 115,
-               ["talk", "talk", "rede", "talk", "reden_pose", "reden_pose", "talk", "talk", "rede",
-                "reden_pose", "talk"]),
+               ["talk", "talk", "redegesten:0*16", "talk", "rede", "talk", "redegesten:1*14", "talk",
+                "reden_pose", "reden_pose", "talk", "redegesten:2*12", "talk", "talk", "rede", "reden_pose",
+                "talk"]),
 }
 
 
@@ -30,8 +32,17 @@ def bilder_von(a: dict) -> list:
     return [a["von"] + i for i in folge]
 
 
+def teil_bilder(anims: dict, t: str) -> list:
+    """„talk“ = ganze Animation; „redegesten:1*14“ = Bild 1 dieser Animation, 14 Schritte gehalten."""
+    if ":" not in t:
+        return bilder_von(anims[t])
+    name, rest = t.split(":")
+    k, n = (rest.split("*") + ["1"])[:2]
+    return [anims[name]["von"] + int(k)] * int(n)
+
+
 def schleife(anims: dict, teile: list, ms: int) -> dict:
-    absolut = [b for t in teile for b in bilder_von(anims[t])]
+    absolut = [b for t in teile for b in teil_bilder(anims, t)]
     von = min(absolut)
     return {"von": von, "bilder": max(absolut) - von + 1, "ms": ms, "schleife": True,
             "folge": [b - von for b in absolut]}
