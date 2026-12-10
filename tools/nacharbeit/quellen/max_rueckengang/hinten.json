@@ -1,0 +1,55 @@
+{
+ "glb": "max_gehen.glb",
+ "ortho": 2.2,
+ "breite": 480,
+ "hoehe": 600,
+ "kamera_z": 0.95,
+ "bilder": [
+  {
+   "huefte_z": 0.9726,
+   "links_y": 0.051,
+   "rechts_y": 0.0062
+  },
+  {
+   "huefte_z": 0.9596,
+   "links_y": -0.3022,
+   "rechts_y": 0.1626
+  },
+  {
+   "huefte_z": 0.9207,
+   "links_y": -0.3087,
+   "rechts_y": 0.3232
+  },
+  {
+   "huefte_z": 0.9194,
+   "links_y": -0.1449,
+   "rechts_y": 0.3097
+  },
+  {
+   "huefte_z": 0.9564,
+   "links_y": 0.0112,
+   "rechts_y": 0.0638
+  },
+  {
+   "huefte_z": 0.9567,
+   "links_y": 0.1784,
+   "rechts_y": -0.2615
+  },
+  {
+   "huefte_z": 0.9207,
+   "links_y": 0.3399,
+   "rechts_y": -0.2858
+  },
+  {
+   "huefte_z": 0.9252,
+   "links_y": 0.3105,
+   "rechts_y": -0.1327
+  }
+ ],
+ "ausschnitt": [
+  120,
+  280,
+  360,
+  600
+ ]
+}

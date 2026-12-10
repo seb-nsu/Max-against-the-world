@@ -1,0 +1,194 @@
+"""Max geht vom Betrachter weg (`gehen_hinten`) mit acht echten Bildern (Animationsprüfung 10. Dezember 2026).
+
+Vorher: vier gemalte Posen aus einem Gemini-Bogen, jede doppelt gezeigt, die Kontaktposen breit wie ein V
+(Beine seitlich gespreizt statt hintereinander). Jetzt: die Beine kommen aus dem Meshy-Gang des 3D-Max, von
+hinten gerendert (`tools/lauf_rig/hinten_rendern.py`), der Oberkörper bleibt die gemalte Rückenpose. Wie beim
+Teile-Rig der Seitengänge: Jedes Bein wird für sich auf Spielgröße gebracht, in die Max-Farben gelegt
+(Jeans 124e89, Bündchen 3a4466, Schuh e43b44/a22633, Sohle 733e39) und umrandet; das Bein näher an der
+Kamera liegt vorn, sein Umriss trennt die Beine. Die Hüfte wippt mit, gedämpft auf 35 % (±2 px).
+
+Gilt für max (Zelle 378×200) und max_pilz (280×233, gleiche Beinlänge). max_kaesemann entsteht danach aus max
+mit tools/grafik_w4/kaesemann.py.
+
+Quellen (im Repo, klein): quellen/max_rueckengang/bild_N.png (Klasse + Seite je Renderpixel, Ausschnitt),
+hinten.json (Hüfthöhe, Fußtiefe), oberkoerper_max.png, oberkoerper_pilz.png (gemalte Rückenpose bis zum Saum).
+
+Aufruf:
+  python3 tools/nacharbeit/max_rueckengang.py                     # aus den Quellen einbauen (wiederholbar)
+  python3 tools/nacharbeit/max_rueckengang.py --aus-render DIR    # Quellen aus einem neuen Render erzeugen
+danach python3 tools/grafik_w4/kaesemann.py und python3 tools/schritt.py
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+R = Path(__file__).resolve().parents[2]
+SPIEL = R / "game"
+Q = Path(__file__).resolve().parent / "quellen" / "max_rueckengang"
+AUSSCHNITT = (120, 280, 360, 600)   # x0, y0, x1, y1 im Render (480×600)
+BILDER = range(0, 16, 2)            # 8 von 16 Renderbildern
+FARBEN = dict(J=(0x12, 0x4E, 0x89), K=(0x3A, 0x44, 0x66), D=(0x18, 0x14, 0x25), R=(0xE4, 0x3B, 0x44),
+              RD=(0xA2, 0x26, 0x33), SO=(0x73, 0x3E, 0x39), O=(0x26, 0x2B, 0x44))
+KL = list(FARBEN)
+BEIN_SKALA = 0.392   # Spiel-px je Render-px (Hüfte bis Sohle: 251 Render-px auf 98 Spiel-px)
+BREITE = 1.0         # Beinbreite wie im Render (die gemalten Beine sind ähnlich schlank)
+WIPPEN = 0.35        # Hüftwippen gedämpft (Pixel-Stil, sonst ±7 px)
+
+# Figur: Zelle, Saum (letzte Zeile des Oberkörpers), Beinmitte x, Sohle (unterste Zeile), Bild 0 im Blatt
+FIGUREN = {
+    "max": dict(saum=121, mitte=193.5, sohle=199),
+    "max_pilz": dict(saum=155, mitte=144.0, sohle=232),
+}
+
+
+def klassen(b):
+    r, g, bl, al = [b[..., i].astype(int) for i in range(4)]
+    k = np.full(r.shape, KL.index("J"))
+    blau = bl > r + 25
+    k[blau & ((g >= 62) | (bl >= 90))] = KL.index("K")
+    k[(r > 110) & (abs(r - g) < 70)] = KL.index("SO")
+    rot = (r > 90) & (r > g + 50)
+    k[rot] = KL.index("RD")
+    k[rot & (r >= 125)] = KL.index("R")
+    k[al < 128] = 9
+    return k
+
+
+def aus_render(ordner):
+    ordner = Path(ordner)
+    meta = json.loads((ordner / "hinten.json").read_text(encoding="utf-8"))
+    x0, y0, x1, y1 = AUSSCHNITT
+    for i, n in enumerate(BILDER):
+        b = np.asarray(Image.open(ordner / f"b_{n:03d}.png").convert("RGBA"))[y0:y1, x0:x1]
+        s = np.asarray(Image.open(ordner / f"s_{n:03d}.png").convert("RGBA"))[y0:y1, x0:x1].astype(int)
+        seite = np.full(s.shape[:2], 3)
+        seite[(s[..., 0] > s[..., 1] + 40) & (s[..., 0] > s[..., 2] + 40)] = 1
+        seite[(s[..., 1] > s[..., 0] + 40) & (s[..., 1] > s[..., 2] + 40)] = 2
+        k = klassen(b)
+        wert = np.where((k < 9) & (s[..., 3] > 128), seite * 10 + k, 0).astype(np.uint8)
+        Image.fromarray(wert, "L").save(Q / f"bild_{i}.png", optimize=True)
+    m = dict(meta, bilder=[meta["bilder"][n] for n in BILDER], ausschnitt=AUSSCHNITT)
+    (Q / "hinten.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
+    print("Quellen geschrieben:", Q)
+
+
+def blatt(fid):
+    d = json.loads((SPIEL / "daten" / "figuren" / f"{fid}.json").read_text(encoding="utf-8"))
+    im = Image.open(SPIEL / "grafik" / "figuren" / f"{fid}.png").convert("RGBA")
+    return d, im
+
+
+def bein(k, maske, f, hr, hs, boden, zelle):
+    """Ein Bein (Maske im Renderausschnitt) auf Spielgröße: Hüfte hr→hs, Sohle des Standfußes boden→Sohlenzeile,
+    Mehrheit je Pixel."""
+    W, H = zelle
+    meta = json.loads((Q / "hinten.json").read_text(encoding="utf-8"))
+    mitte_r = meta["breite"] / 2 - AUSSCHNITT[0]
+    sy = (boden - hr) / (f["sohle"] + 1 - hs)
+    sx = 1 / (BEIN_SKALA * BREITE)
+    lab = np.full((H, W), -1)
+    for ty in range(int(hs) + 8, f["sohle"] + 1):
+        r0 = hr + (ty - hs) * sy
+        r1 = r0 + sy
+        if r1 <= 0 or r0 >= k.shape[0]:
+            continue
+        ra, rb = max(0, int(r0)), max(int(r0) + 1, int(r1))
+        for tx in range(int(f["mitte"]) - 45, int(f["mitte"]) + 46):
+            c0 = mitte_r + (tx - f["mitte"]) * sx
+            ca, cb = max(0, int(c0)), max(int(c0) + 1, int(c0 + sx))
+            mb = maske[ra:rb, ca:cb]
+            if mb.size == 0 or mb.mean() < 0.45:
+                continue
+            kb = k[ra:rb, ca:cb][mb]
+            lab[ty, tx] = np.bincount(kb).argmax()
+    m = lab >= 0
+    teile, n = ndimage.label(m)
+    if n > 1:   # nur das größte Stück (Schnürsenkel, Kantenreste weg)
+        gr = ndimage.sum(m, teile, range(1, n + 1))
+        lab[(teile != 1 + int(np.argmax(gr))) & m] = -1
+        m = lab >= 0
+    lab[m & ~ndimage.binary_erosion(m, border_value=0)] = KL.index("O")
+    return lab
+
+
+def bild(i, oben, f, zelle):
+    W, H = zelle
+    meta = json.loads((Q / "hinten.json").read_text(encoding="utf-8"))
+    px = meta["hoehe"] / meta["ortho"]
+    hz = [b["huefte_z"] for b in meta["bilder"]]
+    info = meta["bilder"][i]
+    wert = np.asarray(Image.open(Q / f"bild_{i}.png"))
+    seite, k = wert // 10, wert % 10
+    hr = meta["hoehe"] / 2 - (info["huefte_z"] - meta["kamera_z"]) * px - AUSSCHNITT[1]
+    off = int(round(-(info["huefte_z"] - np.mean(hz)) * px * BEIN_SKALA * WIPPEN))
+    # Hüfte im Spiel: Saum liegt 52 Render-px (20 %) unter der Hüfte
+    hs = (f["saum"] - 0.207 * (f["sohle"] + 1)) / 0.793 + off
+    # Standfuß: unterste Renderzeile mit mindestens 6 Beinpixeln (der offene Schnürsenkel ist dünner)
+    beine = (seite == 1) | (seite == 2)
+    boden = int(np.nonzero(beine.sum(1) >= 6)[0].max()) + 1
+    for _ in range(4):   # Standfuß genau auf die Sohlenzeile (Fußlinie springt sonst 2 bis 4 px)
+        links, rechts = (bein(k, seite == s_, f, hr, hs, boden, zelle) for s_ in (1, 2))
+        zeilen = np.nonzero(((links >= 0) | (rechts >= 0)).sum(1) >= 5)[0]
+        luecke = f["sohle"] - int(zeilen.max())
+        if luecke <= 0:
+            break
+        boden -= luecke * (boden - hr) / (f["sohle"] + 1 - hs)
+    nah, fern = (links, rechts) if info["links_y"] > info["rechts_y"] else (rechts, links)
+    lab = fern.copy()
+    lab[nah >= 0] = nah[nah >= 0]
+    lab[: f["saum"] + 1 + off] = -1
+    for ty in range(f["saum"] + 1 + off, f["saum"] + 6 + off):   # Schritt unter dem Saum schließen
+        xs = np.nonzero(lab[ty] >= 0)[0]
+        if len(xs):
+            seg = lab[ty, xs[0]: xs[-1] + 1]
+            seg[seg < 0] = KL.index("J")
+            if ty < f["saum"] + 3 + off:
+                seg[seg == KL.index("O")] = KL.index("J")
+                seg[0] = seg[-1] = KL.index("O")
+    out = np.zeros((H, W, 4), np.uint8)
+    for j, key in enumerate(KL):
+        out[lab == j] = (*FARBEN[key], 255)
+    o = oben.copy()
+    o[f["saum"] + 1:] = 0
+    sh = np.zeros_like(o)
+    if off <= 0:
+        sh[: H + off] = o[-off:]
+    else:
+        sh[off:] = o[: H - off]
+    mo = sh[..., 3] > 0
+    out[mo] = sh[mo]
+    return out
+
+
+def einbauen(fid):
+    f = FIGUREN[fid]
+    d, im = blatt(fid)
+    W, H = d["bild"]
+    spalten = d.get("spalten", im.width // W)
+    oben_datei = Q / f"oberkoerper_{fid.replace('max_', '') if fid != 'max' else 'max'}.png"
+    oben = np.asarray(Image.open(oben_datei).convert("RGBA"))
+    a = d["animationen"]["gehen_hinten"]
+    for i in range(8):
+        b = Image.fromarray(bild(i, oben, f, (W, H)))
+        n = a["von"] + i
+        x, y = (n % spalten) * W, (n // spalten) * H
+        im.paste(Image.new("RGBA", (W, H), (0, 0, 0, 0)), (x, y))
+        im.paste(b, (x, y))
+    a.pop("folge", None)
+    a["bilder"] = 8
+    im.save(SPIEL / "grafik" / "figuren" / f"{fid}.png", optimize=True)
+    (SPIEL / "daten" / "figuren" / f"{fid}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n",
+                                                             encoding="utf-8")
+    print(fid, "gehen_hinten: 8 Bilder neu")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--aus-render":
+        aus_render(sys.argv[2])
+    else:
+        for fid in FIGUREN:
+            einbauen(fid)

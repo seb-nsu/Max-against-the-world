@@ -780,3 +780,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Codex als Zweitprüfer lohnt bei Code-Logik.** Gefunden hat Codex vor allem Laufzeitfehler (Mund überschreibt
   Redegesten, Schleifen ignorieren `start`, Ambiente lost `_hintergrund` aus, Ton vor dem Kameraschwenk), die eine
   Bildanalyse nicht sieht. Umgekehrt fand die Bildanalyse Sheet-Fehler, die Codex ohne Spieltest nicht sehen kann.
+- **Gänge nach vorn/hinten aus dem vorhandenen 3D-Modell rendern, nicht neu kaufen.** Max' Rückengang hatte vier
+  gemalte Posen doppelt, die Kontaktposen breit wie ein V. Das Meshy-Modell mit Gang lag schon vor; von hinten
+  gerendert (`tools/lauf_rig/hinten_rendern.py`, `pip install bpy` reicht in der Cloud, Workbench braucht
+  `libegl1` und xvfb-run) gibt es acht echte Bilder für 0 Credits. Ein zweiter Pass mit Seitenfarben aus den
+  Bein-Gewichten trennt linkes und rechtes Bein; jedes Bein für sich pixeln und umranden, das näher an der Kamera
+  liegt vorn (`tools/nacharbeit/max_rueckengang.py`). Den Standfuß an der Sohlenzeile ausrichten, nicht am
+  theoretischen Boden des Renders, sonst schwebt die Figur 2 bis 4 px.
