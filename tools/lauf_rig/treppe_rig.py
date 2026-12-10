@@ -55,14 +55,18 @@ VARIANTEN = {
     # hebt der hintere Fuß vor dem Abdruck die Ferse (dreht auf der Spitze, "ferse"), abwärts setzt der vordere Fuß
     # mit der Spitze zuerst auf und rollt ab ("spitze"). Beides verlängert das Bein um bis zu 15 px.
     # "landung": Knöchel des flach gedachten vorderen Fußes beim Aufsetzen relativ zur Hüfte.
+    # 10.12.2026 (Animationsprüfung): mit der Sohle in der Rechnung reichte das Bein abwärts beim Aufsetzen nicht
+    # bis zur Stufe (Hüfte 56 px darüber, Bein höchstens 50), aufwärts beim Abdruck knapp nicht; der Fuß hing in
+    # der Luft. Hüfte abwärts 6,5 px, aufwärts 1 px tiefer, so erreicht das Standbein in jedem Bild die Stufe.
     # aufwärts: Ferse hoch, dann Knie hoch nach vorn, Fuß über die Kante
-    "auf": {"stufe": +1, "landung": (16.0, 36.0), "ferse": (0.55, -0.75),
+    "auf": {"stufe": +1, "landung": (16.0, 35.0), "ferse": (0.55, -0.75),
             "bahn": [(0.0, 16.2, 15.7, -0.75), (0.12, 17, 21, -0.8), (0.25, 17.5, 30, -0.8), (0.4, 22, 40, -0.6),
                      (0.55, 40, 47, -0.3), (0.7, 54, 54, -0.12), (1.0, 78, 50, 0.0)]},
-    # abwärts: Ferse heben, Fuß gleich nach vorn über die Kante, solange die Hüfte noch hoch ist (g: Körper senkt
+    # abwärts: Ferse heben, Fuß gleich nach vorn über die Kante (10.12.: Fuß beim Abheben nur halb so weit gekippt,
+    # mit der Sohle in der Rechnung stieß sonst die Ferse in die obere Stufe), solange die Hüfte noch hoch ist (g: Körper senkt
     # sich erst, wenn der Schwungfuß über der Kante ist), dann hinunter und mit der Spitze zuerst aufsetzen
-    "ab": {"stufe": -1, "landung": (18.0, 56.0), "senken": "spaet", "spitze": (None, -0.6),
-           "bahn": [(0.0, 10, 0, 0.0), (0.12, 12, 9, -0.4), (0.3, 34, 5, -0.2), (0.5, 52, -4, -0.3),
+    "ab": {"stufe": -1, "landung": (18.0, 49.5), "senken": "spaet", "spitze": (None, -0.6),
+           "bahn": [(0.0, 10, 0, 0.0), (0.12, 12, 9, -0.2), (0.3, 34, 5, -0.2), (0.5, 52, -4, -0.3),
                     (0.75, 70, -20, -0.45), (0.9, 79, -30, -0.55), (1.0, 82.1, -37.0, -0.6)]},
 }
 
@@ -100,9 +104,27 @@ def fusswinkel_stand(v, phase):
     return 0.0
 
 
+def spitze_vektor(f):
+    """Vom Knöchel zur Schuhspitze an der Sohle (x vor, y nach unten), Fuß um f gedreht (f < 0: Ferse hoch).
+
+    Animationsprüfung 10.12.2026: Vorher lag die Spitze in der Rechnung auf Knöchelhöhe. bein_rig.py dreht den Schuh
+    aber um den Knöchel, und die Sohle liegt SOHLE tiefer; mit gehobener Ferse stand die sichtbare Spitze darum bis
+    zu 8 px über der Stufe (im Spiel: Max schwebte kurz vor jedem Schritt).
+    """
+    a = -f
+    return SPITZE * math.cos(a) - SOHLE * math.sin(a), SPITZE * math.sin(a) + SOHLE * math.cos(a)
+
+
+def sohlenpunkt(px, f):
+    """Punkt der Sohle px vor dem Knöchel (Ferse: -FERSE), Fuß um f gedreht: Versatz x vor, y nach unten."""
+    a = -f
+    return px * math.cos(a) - SOHLE * math.sin(a), px * math.sin(a) + SOHLE * math.cos(a)
+
+
 def flach(dx, dy, f):
-    """Knöchel des flach gedachten Fußes (Spitze bleibt, wo sie ist): für Prüfung und Tabelle."""
-    return dx - SPITZE * (1 - math.cos(f)), dy + SPITZE * math.sin(-f)
+    """Knöchel des flach gedachten Fußes (Spitze an der Sohle bleibt, wo sie ist): für Prüfung und Tabelle."""
+    sx, sy = spitze_vektor(f)
+    return dx + sx - SPITZE, dy + sy - SOHLE
 
 
 def plan(var):
@@ -113,10 +135,10 @@ def plan(var):
     ende_y = ly + rs                     # Hüfte über dem Knöchel am Ende der Standphase
 
     def bein(phase):
-        if phase < 1.0:                  # Standphase: Fuß wandert nach hinten, dreht ggf. auf der Spitze
+        if phase < 1.0:                  # Standphase: Fuß wandert nach hinten, dreht ggf. auf der Spitze (Sohle)
             f = fusswinkel_stand(v, phase)
-            return (lx - T * phase + SPITZE * (1 - math.cos(f)), ly + rs * g(v, phase) - SPITZE * math.sin(-f),
-                    f, True)
+            sx, sy = spitze_vektor(f)
+            return (lx - T * phase + SPITZE - sx, ly + rs * g(v, phase) + SOHLE - sy, f, True)
         s = phase - 1.0
         x, h, f = pchip(v["bahn"], s)
         hx = KNOECHEL_IN - (lx - T) + T * s   # Hüfte (Welt-x), Start-Knöchel bei KNOECHEL_IN
@@ -155,9 +177,12 @@ def pruefen(var, p):
         hh = SOHLE + rs + ly + rs * (math.floor(t) + g(v, t % 1.0))   # Hüfte über Stufe 0 (Stufe 1 bei rs)
         for s_ in ("nah", "fern"):
             dx, dy, f, steht = e[s_]
-            ax, ah = hx + dx, hh - dy - SOHLE   # Knöchel x, Sohle über Stufe 0
-            for px, py in ((ax - FERSE * math.cos(f), ah - FERSE * math.sin(f)), (ax, ah),
-                           (ax + SPITZE * math.cos(f), ah + SPITZE * math.sin(f))):
+            ax, ah = hx + dx, hh - dy - SOHLE   # Knöchel x, Sohle über Stufe 0 (flacher Fuß)
+            punkte = []
+            for p_ in (-FERSE, 0.0, SPITZE):
+                ox, oy = sohlenpunkt(p_, f)
+                punkte.append((hx + dx + ox, hh - dy - oy))
+            for px, py in punkte:
                 k = math.floor(px / T)
                 stufe = k * rs
                 if py < stufe - 0.6:
@@ -237,6 +262,25 @@ def bauen(var):
     return pruefen(var, p)
 
 
+SOHLE_SICHT = __import__("os").environ.get("TREPPE_SOHLE") == "sicht"
+
+
+def schuh_unten(f):
+    """Tiefster Pixel des Schuhs unter dem Knöchel, wenn bein_rig.py ihn um f dreht (+1 für den Umriss)."""
+    k = json.loads((FIG / "konfig.json").read_text(encoding="utf-8"))
+    sc = k["schuh"]
+    st = np.asarray(Image.open(FIG / k["stand"]).convert("RGBA"))
+    roh = st[sc["zeilen"][0]:sc["zeilen"][1], sc["spalten"][0]:sc["spalten"][1]].copy()
+    gx, gy = sc["gelenk"][0] - sc["spalten"][0], sc["gelenk"][1] - sc["zeilen"][0]
+    h, w = roh.shape[:2]
+    gr = int(math.hypot(h, w)) * 2 + 4
+    gross = np.zeros((gr, gr, 4), np.uint8)
+    gross[gr // 2 - gy:gr // 2 - gy + h, gr // 2 - gx:gr // 2 - gx + w] = roh
+    img = np.asarray(Image.fromarray(gross).rotate(math.degrees(f), resample=Image.NEAREST,
+                                                    center=(gr // 2, gr // 2)))
+    return float(np.nonzero(img[..., 3].any(1))[0].max() - gr // 2 + 1)
+
+
 def tabelle():
     """Nach dem Einbau: Standfuß je Bild in Figurenkoordinaten (Ursprung unten Mitte der Zelle, Sheet-px)."""
     d = json.loads((SPIEL / "daten" / "figuren" / "max.json").read_text(encoding="utf-8"))
@@ -251,7 +295,7 @@ def tabelle():
         streifen = np.asarray(Image.open(FIG / f"treppe_{var}.png").convert("RGBA"))
         p = json.loads((FIG / f"treppe_{var}_plan.json").read_text(encoding="utf-8"))
         n = len(p); bw = streifen.shape[1] // n
-        bilder = []
+        bilder, sicht = [], []
         for i in range(n):
             nr = a["von"] + (a.get("folge") or list(range(a["bilder"])))[i]
             r_, c_ = divmod(nr, sp)
@@ -261,11 +305,34 @@ def tabelle():
             ox, oy = zx.min() - rx.min(), zy.min() - ry.min()
             assert (zelle[ry + oy, rx + ox, 3] > 0).all(), f"{anim} Bild {i}: Streifen liegt nicht deckungsgleich"
             steht = "nah" if p[i]["nah"][3] else "fern"
-            dx, dy = flach(*p[i][steht][:3])
+            # Knöchel dort, wo das Rig ihn wirklich zeichnet: Ist das Bein zu kurz für den Plan (abwärts kurz nach
+            # dem Aufsetzen, aufwärts beim Abdruck), streckt die IK es nur bis L1 + L2; der Fuß hängt dann über der
+            # Stufe. Vorwärts gerechnet aus den Winkeln (Animationsprüfung 10.12.2026), sonst schwebte Max dort.
+            pdx, pdy, pf = p[i][steht][:3]
+            versatz = 3.0 if steht == "fern" else 0.0     # fernes Hüftgelenk (wie in bauen)
+            o, u = ik(pdx + versatz, pdy)
+            rdx = L1 * math.sin(o) + L2 * math.sin(u) - versatz
+            rdy = L1 * math.cos(o) + L2 * math.cos(u)
+            dx, dy = flach(rdx, rdy, pf)
+            # Sohle unter der Hüfte: geplant (Spitze dreht auf der Stufe; gleichmäßiger Körperweg) oder der tiefste
+            # gezeichnete Schuhpunkt (TREPPE_SOHLE=sicht, nur zum Vergleich)
+            sohle = rdy + schuh_unten(pf) if SOHLE_SICHT else dy + SOHLE
             ax = hx0 + dx + ox - cw / 2.0
             ay = hy0 + dy + oy - ch
-            # [Knöchel x, Sohle y] des Standfußes und welches Bein; Sohle = Knöchel + SOHLE
-            bilder.append([round(ax, 1), round(ay + SOHLE, 1), steht])
+            # [Knöchel x, Sohle y] des Standfußes und welches Bein. Sohle = tiefster Punkt des gezeichneten Schuhs
+            # (10.12.2026; vorher Knöchel + SOHLE des flach gedachten Fußes, mit gehobener Ferse lag die Spitze höher)
+            bilder.append([round(ax, 1), round(hy0 + sohle + oy - ch, 1), steht])
+            # sichtbare Schuhunterkante im Spitzenbereich dieses Bilds (für den Versatz unten)
+            sx = int(round(ax + cw / 2.0))
+            spitze = np.nonzero((zelle[:, sx + 8:sx + 26, 3] > 0).any(1))[0]
+            sicht.append(bilder[-1][1] - (float(spitze.max()) + 1.0 - ch))
+        # bein_rig.py (bob "huefte") schiebt den ganzen Streifen um einen festen Betrag nach unten, damit der
+        # tiefste Fuß den Boden berührt; die Hüfte liegt dann nicht mehr bei hy0. Der Betrag ist für alle Bilder
+        # gleich: aus dem Median der Abweichung zur sichtbaren Schuhkante (ganze Pixel). Vorher fehlte er, Max
+        # schwebte auf der Treppe 3 bis 5 Sheet-px über den Stufen (Animationsprüfung 10.12.2026).
+        versatz_y = round(float(np.median(sicht)))
+        for b_ in bilder:
+            b_[1] = round(b_[1] - versatz_y, 1)
         aus[anim] = {"landung": [0, N], "knoechel_in": KNOECHEL_IN_SPIEL[var], "stufe": [T, R], "bilder": bilder}
     ziel = SPIEL / "daten" / "figuren_treppe.json"
     ziel.write_text(json.dumps({"max": aus}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

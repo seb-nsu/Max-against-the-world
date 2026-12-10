@@ -259,9 +259,19 @@ func _durchlauf(einst) -> void:
 		"Ruhe beginnt an der Stelle aus dem Namen (%.2f s)" % soll
 	)
 	var p_mitte: Vector2 = mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, 0.5)
+	var hoechster := 1000.0
+	for i in 101:
+		hoechster = minf(
+			hoechster, mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, i / 100.0).y
+		)
+	var ende: Vector2 = mf.flugpunkt(Vector2(0, 300), Vector2(200, 280), 200.0, 1.0)
 	_pruefe(
-		is_equal_approx(p_mitte.y, 200.0) and is_equal_approx(p_mitte.x, 100.0),
-		"Flugbahn: Scheitel in der Mitte"
+		(
+			absf(hoechster - 200.0) < 0.1
+			and is_equal_approx(p_mitte.x, 100.0)
+			and is_equal_approx(ende.y, 280.0)
+		),
+		"Flugbahn: Scheitel genau auf der angegebenen Höhe, auch bei ungleich hohen Stellen"
 	)
 
 	print("Figuren-Position (AP-04)")
