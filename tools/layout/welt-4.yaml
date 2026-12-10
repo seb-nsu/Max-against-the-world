@@ -99,6 +99,8 @@ sitcom_kueche:
   ohne: [option, lac, hinweis_r3]
   farbe: '#d8b070'
   hintergrund: res://grafik/hintergruende/w4_bg_sitcom_kueche_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {baseline: 300, bild: 'res://grafik/hintergruende/ebenen/sitcom_kueche_vorn.png', faktor: 0.3, pos: [-98, 303]}
   hintergrund_nach:
     R3: res://grafik/hintergruende/w4_bg_sitcom_kueche_scherben_v01.png
     R6: res://grafik/hintergruende/w4_bg_sitcom_kueche_tuer_weg_v01.png
@@ -143,6 +145,8 @@ savanne:
   alias: {regenwolke_ueber_dem_schlagzeug: regenwolke, kiste_mit_krabbeltieren: kiste, drehbuch_beim_erzaehler: drehbuch}
   farbe: '#c8a050'
   hintergrund: res://grafik/hintergruende/w4_bg_savanne_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: rechts, baseline: 300, bild: 'res://grafik/hintergruende/ebenen/savanne_vorn.png', faktor: 0.3, pos: [1072, 132]}
   skala: 0.9
   tiefe: 0.75
   laufbereich: [[0, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [0, 358]]
@@ -261,6 +265,9 @@ spukhaus_halle:
   alias: {kellertuer_von_oben: ausgang_spukhaus_keller}
   farbe: '#403848'
   hintergrund: res://grafik/hintergruende/w4_bg_spukhaus_halle_v01.png
+  ebenen:                     # Nebel treibt (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', faktor: 0.0, pos: [-8, 189], treiben: [6, 9.0]}
+    - {baseline: 0, bild: 'res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png', deckung: 0.5, faktor: 0.0, pos: [-8, 189], treiben: [-5, 13.0]}
   skala: 0.9
   tiefe: 0.85
   effekte:
@@ -359,6 +366,8 @@ werbespot_set:
   alias: {podest: produktpodest}
   farbe: '#e0e0f0'
   hintergrund: res://grafik/hintergruende/w4_bg_werbespot_set_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/werbespot_set_vorn.png', effekte: [[190, 128]], faktor: 0.3, mitnehmen: [Kamera], pos: [-2, 23]}
   hintergrund_nach:
     R11c: res://grafik/hintergruende/w4_bg_werbespot_set_leer_v01.png
   skala: 0.9

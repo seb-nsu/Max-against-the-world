@@ -49,6 +49,8 @@ dorfplatz:
   # Bohnenranke, Läden am Rand vor einer Mauer, Weg nach Hoggelwarz zwischen den Läden). Koordinaten aus dem Bild; übernommen mit --cq-layout=dorfplatz. Die Häuser stehen
   # hinten, deshalb starke Tiefe: Max ist vorn 100 Prozent groß und an den Ladentüren etwa halb so groß.
   hintergrund: res://grafik/hintergruende/w1_bg_dorfplatz_v03.png
+  ebenen:                     # Himmel/Horizont läuft mit (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/dorfplatz_fern.png', faktor: -0.2, hinten: true, pos: [0, 0]}
   tiefe: 0.4
   skala: 0.72                   # alle Figuren 28 Prozent kleiner: Max war fast so hoch wie der Ring-Laden (Sebastian, 13. November 2026); 0.8 → 0.72, weil Max an den Ladentüren noch größer als die Tür war (Review Fund 26)
   # Lebendiger Hintergrund (P16): Vögel am Himmel über den Hügeln, Windstoß mit Blättern über den Platz
@@ -372,6 +374,8 @@ zauberwald:
   # Die Weggabelung hinter dem Baum (alter Weg zur Brücke) hat Gemini entfernt, es gibt nur einen Weg.
   # Koordinaten aus dem Bild; übernommen mit --cq-layout=zauberwald.
   hintergrund: res://grafik/hintergruende/w1_bg_zauberwald_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {bild: 'res://grafik/hintergruende/ebenen/zauberwald_vorn.png', effekte: [[418, 176]], faktor: 0.3, mitnehmen: [AlterBaum], pos: [208, 0]}
   tiefe: 0.5
   laufbereich: [[0, 242], [150, 238], [330, 240], [372, 240], [440, 248],
                 [504, 244], [574, 258], [639, 262], [664, 254], [816, 254], [896, 254], [902, 236], [972, 232],
@@ -420,6 +424,10 @@ bergwerk:
   # Hintergrund mit geschlossener Rune-Tür; die offene Tür ist ein eigenes Prop (rune_tuer_offen), das
   # room_bergwerk.gd nach Rätsel 10 einblendet. Koordinaten aus dem Bild; übernommen mit --cq-layout=bergwerk.
   hintergrund: res://grafik/hintergruende/w1_bg_bergwerk_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/bergwerk_vorn_1.png', faktor: 0.3, pos: [-2, 246]}
+    - {bild: 'res://grafik/hintergruende/ebenen/bergwerk_vorn_2.png', faktor: 0.3, pos: [431, 290]}
+    - {anker: rechts, bild: 'res://grafik/hintergruende/ebenen/bergwerk_vorn_3.png', faktor: 0.3, pos: [1023, 267]}
   stimmung: dunkel             # Stollen, Licht nur von Fackeln und Eingang (P15, Aseprite-Durchgang 5.12.: gewollt)
   tiefe: 0.6
   laufbereich: [[20, 215], [120, 215], [200, 242], [395, 242], [420, 236], [865, 236], [870, 240], [935, 240],
@@ -466,6 +474,9 @@ luftschloss:
   # Spiegel (luftschloss_sebastian_rechts_v1); Naht an der Turmkante bei x 640, Boden 40 Pixel überblendet
   # und farblich angeglichen (luftschloss_breit_v1.png). Die Wolken vorn sind nicht begehbar.
   hintergrund: res://grafik/hintergruende/w1_bg_luftschloss_v01.png
+  ebenen:                     # Parallax-Vordergrund (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/luftschloss_vorn_1.png', faktor: 0.3, mitnehmen: [Rankenende], pos: [-2, 0]}
+    - {anker: rechts, bild: 'res://grafik/hintergruende/ebenen/luftschloss_vorn_2.png', faktor: 0.3, pos: [922, 177]}
   tiefe: 0.6
   laufbereich: [[150, 262], [205, 228], [340, 224], [345, 272], [445, 272], [450, 220], [640, 216], [1230, 214], [1200, 246], [1080, 286], [960, 326],
                 [860, 344], [600, 344], [330, 334], [180, 300]]

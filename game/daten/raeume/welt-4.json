@@ -1023,6 +1023,17 @@
      ]
     }
    },
+   "ebenen": [
+    {
+     "baseline": 300,
+     "bild": "res://grafik/hintergruende/ebenen/sitcom_kueche_vorn.png",
+     "faktor": 0.3,
+     "pos": [
+      -98,
+      303
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -1636,6 +1647,18 @@
    },
    "tiefe": 0.75,
    "skala": 0.9,
+   "ebenen": [
+    {
+     "anker": "rechts",
+     "baseline": 300,
+     "bild": "res://grafik/hintergruende/ebenen/savanne_vorn.png",
+     "faktor": 0.3,
+     "pos": [
+      1072,
+      132
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "regen",
@@ -3418,6 +3441,35 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "ebenen": [
+    {
+     "baseline": 0,
+     "bild": "res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png",
+     "faktor": 0.0,
+     "pos": [
+      -8,
+      189
+     ],
+     "treiben": [
+      6,
+      9.0
+     ]
+    },
+    {
+     "baseline": 0,
+     "bild": "res://grafik/hintergruende/ebenen/spukhaus_halle_vorn.png",
+     "deckung": 0.5,
+     "faktor": 0.0,
+     "pos": [
+      -8,
+      189
+     ],
+     "treiben": [
+      -5,
+      13.0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -4850,6 +4902,26 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/werbespot_set_vorn.png",
+     "effekte": [
+      [
+       190,
+       128
+      ]
+     ],
+     "faktor": 0.3,
+     "mitnehmen": [
+      "Kamera"
+     ],
+     "pos": [
+      -2,
+      23
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "ausschnitt",

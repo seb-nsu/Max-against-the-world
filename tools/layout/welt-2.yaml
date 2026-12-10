@@ -50,6 +50,8 @@ nil_delta:
     - {art: glitzern, bereich: [250, 190, 240, 40]}   # 9.12.: offenes Wasser vor dem Papyrus
     - {art: glitzern, bereich: [700, 168, 140, 20]}   # 9.12.: Wasser hinter dem Papyrus
   hintergrund: res://grafik/hintergruende/w2_bg_nil_delta_v01.png
+  ebenen:                     # Himmel/Horizont läuft mit (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/nil_delta_fern.png', faktor: -0.2, hinten: true, pos: [0, 0]}
   tiefe: 0.85
   laufbereich: [[8, 290], [480, 280], [520, 275], [720, 270], [800, 255], [1272, 255], [1272, 356], [8, 356]]
   faehre: [faehrsteg_olympia, hafen_syrakus]
@@ -244,6 +246,8 @@ agora:
     - {art: bild, bild: res://grafik/ambiente/tauben_picken.png, bilder: 6, pos: [540, 296], fps: 6}   # W2-B28
     - {art: bild, bild: res://grafik/ambiente/taube_fliegt.png, bilder: 6, pos: [600, 300], fps: 8, ablauf: einmalig, pause: [15, 40]}   # W2-B29
   hintergrund: res://grafik/hintergruende/w2_bg_agora_v01.png
+  ebenen:                     # Himmel/Horizont läuft mit (tools/parallax_ebenen.py, NB3-Zerlegung 10.12.2026)
+    - {anker: links, bild: 'res://grafik/hintergruende/ebenen/agora_fern.png', faktor: -0.2, hinten: true, pos: [0, 0]}
   hintergrund_nach:
     R12: res://grafik/hintergruende/w2_bg_agora_sandale_v01.png        # Sandale nach dem Lauf an Tag 1 auf der Adlersäule
     R6a: res://grafik/hintergruende/w2_bg_agora_v01.png               # Pixel hat die Sandale geholt: Adler wieder leer (Review 17.11., W2-26)

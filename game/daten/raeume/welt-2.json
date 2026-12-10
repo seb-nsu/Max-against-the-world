@@ -119,6 +119,18 @@
      "baseline": 264
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/nil_delta_fern.png",
+     "faktor": -0.2,
+     "hinten": true,
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -2508,6 +2520,18 @@
      "baseline": 240
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/agora_fern.png",
+     "faktor": -0.2,
+     "hinten": true,
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",

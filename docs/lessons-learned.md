@@ -761,3 +761,29 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
   setzt die Knöchel per IK auf Stufen (Schwungfuß über Stützpunkte, die Spitze und Ferse frei von den Kanten
   halten), und der Raum hängt den Körper je Bild an den Standfuß (Tabelle aus dem fertigen Blatt). Abwärts braucht
   einen eigenen Gang. Bei Max ist die Stufe halb so hoch wie das Bein: hohe Knie sind dort richtig.
+
+## 22. Parallax-Ebenen mit Nano Banana 3 (10. Dezember 2026)
+
+- **NB3 zerlegt fertige Pixel-Hintergründe pixelgenau.** Ausschnitt 640×360 doppelt vergrößert, zwei Aufrufe über
+  `gemini-bild` (Modell `gemini-nano-banana-3`, 2K): einmal „nur Vordergrund, echtes Alpha, exact original position
+  and size“, einmal „nur Hintergrund, verdeckte Stelle aufgefüllt“. Versatz 0 px, Farbfehler unter 2/255. Der MCP
+  speichert nur das erste Bild, also je Ebene ein Aufruf. Kosten etwa 0,05 $ je Bild (2K), das Protokoll schreibt 0
+  (kein Stückpreis im MCP für NB3).
+- **Vom Modell nur Maske und Füllung nehmen.** Sichtbare Pixel bleiben Original; nur die verdeckten Stellen kommen
+  aus dem aufgefüllten Bild, auf die Farben des Raums gerechnet (`tools/parallax_ebenen.py`). Die Originale liegen
+  unter `assets\max\quelle\ebenen`, damit ein zweiter Lauf nicht vom schon aufgefüllten Bild ausgeht.
+- **Was hinter dem Vordergrund wächst, gehört in den Hintergrund.** Im Zauberwald hatte NB3 einen Farn hinter dem
+  Stamm mit in die Ebene gelegt; beim Scrollen wirkte er abgeschnitten (Sebastian). Im Prompt ausdrücklich nennen,
+  was nicht dazugehört, und Halbes per NB3-Edit ergänzen, nur die geänderte Stelle einsetzen.
+- **Am Bildrand abgeschnittene Ebenen am eigenen Rand verankern.** Liegt eine Ebene an beiden Rändern (Felsen,
+  Wolken), in Gruppen teilen (`teile`, `anker: links/rechts`): an ihrer Kamera-Endstellung liegt sie wie gemalt,
+  es entsteht keine Kante. Gras am rechten Rand wanderte sonst über die Kiste.
+- **Klickbares in der Ebene mitnehmen.** Alter Baum, Rankenende und Filmkamera sind Props oder Hotspots: `mitnehmen`
+  schiebt ihre Klickfläche mit, `effekte` (Eichhörnchen, Aufnahmelicht) ebenso.
+- **Publikum und Gras mit `baseline` sortieren.** Ohne Baseline lag die Ebene vor allen Figuren und verdeckte Max am
+  Startpunkt der Sitcom-Küche (y 314). Baseline 300 lässt Figuren auf der Bühne davor stehen.
+- **Himmel als ferne Ebene braucht keinen Überstand.** Mit negativem Faktor (läuft mit der Kamera mit) und Anker
+  links bleibt der sichtbare Ausschnitt immer innerhalb des Bilds. Der Hintergrund bekommt dort Alpha 0, auch alle
+  Varianten aus `hintergrund_nach`.
+- **Prüfen im Spiel:** `game/tests/werkzeuge/parallax_aufnahme.gd` fährt die Kamera über den Raum (mit allen Figuren)
+  und speichert jedes Bild; bei 640 breiten Räumen 12 s Zeitraffer (Nebel).

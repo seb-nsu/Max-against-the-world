@@ -202,6 +202,18 @@
      "schatten": false
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/dorfplatz_fern.png",
+     "faktor": -0.2,
+     "hinten": true,
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -4855,6 +4867,25 @@
      "nach": "R7"
     }
    },
+   "ebenen": [
+    {
+     "bild": "res://grafik/hintergruende/ebenen/zauberwald_vorn.png",
+     "effekte": [
+      [
+       418,
+       176
+      ]
+     ],
+     "faktor": 0.3,
+     "mitnehmen": [
+      "AlterBaum"
+     ],
+     "pos": [
+      208,
+      0
+     ]
+    }
+   ],
    "licht": "#d2dcc8",
    "leuchten": [
     {
@@ -5510,6 +5541,29 @@
     ]
    },
    "tiefe": 0.6,
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/luftschloss_vorn_1.png",
+     "faktor": 0.3,
+     "mitnehmen": [
+      "Rankenende"
+     ],
+     "pos": [
+      -2,
+      0
+     ]
+    },
+    {
+     "anker": "rechts",
+     "bild": "res://grafik/hintergruende/ebenen/luftschloss_vorn_2.png",
+     "faktor": 0.3,
+     "pos": [
+      922,
+      177
+     ]
+    }
+   ],
    "effekte": [
     {
      "art": "bild",
@@ -5946,6 +6000,34 @@
      ]
     }
    },
+   "ebenen": [
+    {
+     "anker": "links",
+     "bild": "res://grafik/hintergruende/ebenen/bergwerk_vorn_1.png",
+     "faktor": 0.3,
+     "pos": [
+      -2,
+      246
+     ]
+    },
+    {
+     "bild": "res://grafik/hintergruende/ebenen/bergwerk_vorn_2.png",
+     "faktor": 0.3,
+     "pos": [
+      431,
+      290
+     ]
+    },
+    {
+     "anker": "rechts",
+     "bild": "res://grafik/hintergruende/ebenen/bergwerk_vorn_3.png",
+     "faktor": 0.3,
+     "pos": [
+      1023,
+      267
+     ]
+    }
+   ],
    "licht": "#c8b4a8",
    "effekte": [
     {
