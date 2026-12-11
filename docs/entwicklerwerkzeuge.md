@@ -97,3 +97,8 @@ Alle MCP-Server (blender, aseprite, meshy, gemini-bild, blockbench, godot-ai) si
 - **aseprite-mcp** (https://github.com/diivi/aseprite-mcp, MIT): steuert Sebastians Aseprite, braucht keinen Eintrag im Projekt.
 
 Nicht übernommen (Bewertung vom 4.12.): Blockbench-MCP, Terrain3D, ShaderAgent, Phantom Camera, LimboAI, Dialog-Systeme (Popochiu reicht), Effekseer, Jolt, Recast, BlendRelay, AnimoFlow, ozz, ProtoMotions, Animation-Magic, voxeltools, gltfpack (kein 3D im Spiel), Hunyuan3D (in der EU ausgeschlossen). Gemini-TTS und Lyria erst mit der Vertonung; ACE-Step ist seit 5.12. eingerichtet (oben).
+
+## Prüfpaket für externe KI-Modelle
+
+Stand 11. Dezember 2026. `python3 tools/pruefpaket.py ZIELORDNER [--oberflaeche ORDNER]` baut ein Paket zum Hochladen in Gemini, ChatGPT oder eine frische Claude-Sitzung: sechs Prüfaufträge (Spiel, Rätsel, Skript, Sprache, Grafik, Animation) mit den passenden Texten, Raumfotos, Hintergrund-, Figuren- und Animationsbögen, dazu eine ZIP. Die Prompts liegen in `docs/pruefpaket/` und werden beim Bauen nur kopiert. Raumfotos kommen aus den Screenshot-Referenzen (`tests/bildschirm/referenz/`), Bildschirmfotos der Oberfläche aus `game/tests/bildschirmfoto*.gd` (unter Linux mit `xvfb-run`, Aufruf im Kopf der Skripte). Das Paket gehört in den Projektordner, nicht ins Repo (rund 80 MB).
+
