@@ -274,12 +274,25 @@ def raumfotos(ziel: Path) -> list[str]:
     return boegen
 
 
+def genutzte_hintergruende() -> set[str]:
+    """Dateinamen der Hintergründe, die Raumdaten, Skripte oder Szenen laden (alte Fassungen fallen weg)."""
+    namen = {p.name for p in (GRAFIK / "hintergruende").glob("*.png")}
+    genutzt = set()
+    for datei in (WURZEL / "game").rglob("*"):
+        if datei.suffix not in (".json", ".gd", ".tscn", ".tres") or "addons" in datei.parts:
+            continue
+        text = datei.read_text(encoding="utf-8", errors="ignore")
+        genutzt.update(n for n in namen if n in text)
+    return genutzt
+
+
 def hintergruende(ziel: Path) -> list[str]:
-    """Alle Hintergründe mit Zuständen, je Welt Bögen in halber Größe; Einzelbilder in voller Größe."""
+    """Hintergründe, die das Spiel lädt, mit Zuständen, je Welt Bögen in halber Größe; Einzelbilder in voller Größe."""
     gruppen = {"w0": "prolog_finale", "w1": "welt-1", "w2": "welt-2", "w3": "welt-3", "w4": "welt-4"}
     dateien = []
+    genutzt = genutzte_hintergruende()
     for vorsilbe, kurz in gruppen.items():
-        pngs = sorted((GRAFIK / "hintergruende").glob(f"{vorsilbe}_*.png"))
+        pngs = sorted(p for p in (GRAFIK / "hintergruende").glob(f"{vorsilbe}_*.png") if p.name in genutzt)
         kacheln = []
         for png in pngs:
             b = Image.open(png).convert("RGBA")
