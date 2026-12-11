@@ -4,11 +4,11 @@
 
 | Durchgang | Dateien |
 | :--- | :--- |
-| A Prolog und Welt 1 | `1_prolog_und_welt_1.md`, `hilfe_pfote_1_prolog.md`, `hilfe_pfote_2_welt-1.md`, `weltdaten_1_prolog.md`, `weltdaten_2_welt-1.md` |
-| B Welt 2 | `2_welt_2.md`, `hilfe_pfote_3_welt-2.md`, `weltdaten_3_welt-2.md` |
-| C Welt 3 | `3_welt_3.md`, `hilfe_pfote_4_welt-3.md`, `weltdaten_4_welt-3.md` |
-| D Welt 4 | `4_welt_4.md`, `hilfe_pfote_5_welt-4.md`, `weltdaten_5_welt-4.md` |
-| E Zwischenspiele und Finale | `5_finale.md`, `hilfe_pfote_6_finale.md`, `weltdaten_6_finale.md` |
+| A Prolog und Welt 1 | `1_prolog_und_welt_1.md`, `hilfe_pfote_prolog.md`, `hilfe_pfote_welt-1.md`, `weltdaten_prolog.md`, `weltdaten_welt-1.md` |
+| B Welt 2 | `2_welt_2.md`, `hilfe_pfote_welt-2.md`, `weltdaten_welt-2.md` |
+| C Welt 3 | `3_welt_3.md`, `hilfe_pfote_welt-3.md`, `weltdaten_welt-3.md` |
+| D Welt 4 | `4_welt_4.md`, `hilfe_pfote_welt-4.md`, `weltdaten_welt-4.md` |
+| E Zwischenspiele und Finale | `5_finale.md`, `hilfe_pfote_finale.md`, `weltdaten_finale.md` |
 
 Hilfreich, wenn Platz ist: die Raumübersicht des Abschnitts aus `1_spiel/` (`uebersicht_raeume_*.png`). Nach Durchgang A schreibst du: „Weiter mit Durchgang B, Dateien hängen an.“
 

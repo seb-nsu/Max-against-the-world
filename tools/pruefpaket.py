@@ -109,13 +109,18 @@ def texte_lesen() -> dict[str, tuple[str, str]]:
         return {z["keys"]: (z["de"], z["en"]) for z in csv.DictReader(f)}
 
 
-def sprecher_namen() -> dict[str, str]:
-    namen = {"NAR": "Erzähltext", "SYS": "System"}
+def sprecher_namen() -> dict[str, dict[str, str]]:
+    """Kürzel → Name je Abschnitt; Kürzel gelten abschnittsweise (SCH ist in Welt 2 der Schreiber,
+    in Welt 3 Schmidt). Kürzel ohne eigenen Eintrag im Abschnitt fallen auf den ersten Fund zurück."""
+    alle = {"NAR": "Erzähltext", "SYS": "System"}
+    je = {}
     for _, w, *_ in ABSCHNITTE:
+        je[w] = {}
         for fig in welt(w).get("figuren", []):
             if fig.get("kuerzel"):
-                namen.setdefault(fig["kuerzel"], fig["name"])
-    return namen
+                je[w].setdefault(fig["kuerzel"], fig["name"])
+                alle.setdefault(fig["kuerzel"], fig["name"])
+    return {w: {**alle, **n} for w, n in je.items()}
 
 
 def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
@@ -129,7 +134,7 @@ def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
         kuerzel = teile[2] if teile[0] != "SYS" else (teile[2] if len(teile) > 3 else "SYS")
         datei = "SYS" if teile[0] == "SYS" else teile[0]
         datei = {"ZS1": "ZS", "ZS2": "ZS", "ZS3": "ZS"}.get(datei, datei)
-        gruppen.setdefault(datei, []).append((key, namen.get(kuerzel, kuerzel), de, en))
+        gruppen.setdefault(datei, []).append((key, namen[ID_ABSCHNITT[teile[0]]].get(kuerzel, kuerzel), de, en))
     reihenfolge = ["P0", "W1", "W2", "W3", "W4", "ZS", "FI", "SYS"]
     zahlen = {}
     for nr, kurz in enumerate(reihenfolge, 1):
@@ -148,6 +153,24 @@ def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
     return zahlen
 
 
+def _blasen(texte: dict, zeile: str) -> str:
+    """Ganze Zeile mit allen Folgeblasen (_2, _3 …), Blasen durch „ / “ getrennt."""
+    teile = [texte.get(zeile, ("(fehlt)", ""))[0]]
+    n = 2
+    while f"{zeile}_{n}" in texte:
+        teile.append(texte[f"{zeile}_{n}"][0])
+        n += 1
+    return " / ".join(t.replace("//", "/") for t in teile)
+
+
+# Hinweise, die nicht in der Hinweis-Datei stehen, sondern im Gespräch (Prolog: Opa zum Napf,
+# game/game/dialogs/opa/dialog_opa.gd, NAPF_HINWEISE).
+ZUSATZ_HINWEISE = {
+    "prolog": [("P1, zweiter Teil: der Napf (Opa im Gespräch, sobald Pixel die Dose abgelehnt hat)",
+                ["P0_DACH_OPA_1520", "P0_DACH_OPA_1524", "P0_DACH_OPA_1528"])],
+}
+
+
 def hilfe_pfote_md(texte: dict, abschnitt: str, ziel: Path) -> None:
     quelle = WURZEL / "game" / "daten" / "hinweise" / f"{abschnitt}.json"
     if not quelle.exists():
@@ -155,15 +178,27 @@ def hilfe_pfote_md(texte: dict, abschnitt: str, ziel: Path) -> None:
     daten = json.loads(quelle.read_text(encoding="utf-8"))
     aus = [f"# Hilfe-Pfote {abschnitt}: Hinweise je Rätselschritt\n",
            "Pixel gibt auf Wunsch Hinweise in Stufen (1 sanft, 2 deutlicher, 3 fast die Lösung). "
-           "Ein Schritt ist offen, sobald die Schritte unter „offen wenn“ gelöst sind.\n"]
+           "Mehrere Sprechblasen einer Zeile sind durch „ / “ getrennt. Steht bei einer Stufe eine "
+           "Bedingung, gibt es zwei Fassungen, und das Spiel wählt die passende.\n",
+           "„Voraussetzungen“ sagt, wann die Pfote einen Schritt als offen behandelt: Rätsel-IDs "
+           "müssen gelöst sein, Gegenstände müssen nur erreichbar sein (ihr Fundort ist zugänglich). "
+           "Man muss sie noch nicht besitzen.\n"]
     for s in daten.get("schritte", []):
         if not s.get("hinweise"):
             continue
-        bed = ", ".join(s.get("offen_wenn", []) + s.get("offen_wenn_eins_von", [])) or "von Anfang an"
-        aus.append(f"\n## {s['schritt']} {s.get('ziel', '')} (Raum: {s.get('raum', '')}; offen wenn: {bed})\n")
+        bed = ", ".join(s.get("offen_wenn", []))
+        eins = ", ".join(s.get("offen_wenn_eins_von", []))
+        if eins:
+            bed = (bed + "; " if bed else "") + f"eins von: {eins}"
+        aus.append(f"\n## {s['schritt']} {s.get('ziel', '')} "
+                   f"(Raum: {s.get('raum', '')}; Voraussetzungen: {bed or 'keine'})\n")
         for h in s["hinweise"]:
-            de = texte.get(h["zeile"], ("(fehlt)", ""))[0].replace("//", " ")
-            aus.append(f"- Stufe {h['stufe']} `{h['zeile']}`: {de}")
+            zusatz = f" ({h['bedingung']})" if h.get("bedingung") else ""
+            aus.append(f"- Stufe {h['stufe']}{zusatz} `{h['zeile']}`: {_blasen(texte, h['zeile'])}")
+    for titel, zeilen in ZUSATZ_HINWEISE.get(abschnitt, []):
+        aus.append(f"\n## {titel}\n")
+        for stufe, z in enumerate(zeilen, 1):
+            aus.append(f"- Stufe {stufe} `{z}`: {_blasen(texte, z)}")
     ziel.write_text("\n".join(aus) + "\n", encoding="utf-8")
 
 
@@ -239,12 +274,25 @@ def raumfotos(ziel: Path) -> list[str]:
     return boegen
 
 
+def genutzte_hintergruende() -> set[str]:
+    """Dateinamen der Hintergründe, die Raumdaten, Skripte oder Szenen laden (alte Fassungen fallen weg)."""
+    namen = {p.name for p in (GRAFIK / "hintergruende").glob("*.png")}
+    genutzt = set()
+    for datei in (WURZEL / "game").rglob("*"):
+        if datei.suffix not in (".json", ".gd", ".tscn", ".tres") or "addons" in datei.parts:
+            continue
+        text = datei.read_text(encoding="utf-8", errors="ignore")
+        genutzt.update(n for n in namen if n in text)
+    return genutzt
+
+
 def hintergruende(ziel: Path) -> list[str]:
-    """Alle Hintergründe mit Zuständen, je Welt Bögen in halber Größe; Einzelbilder in voller Größe."""
+    """Hintergründe, die das Spiel lädt, mit Zuständen, je Welt Bögen in halber Größe; Einzelbilder in voller Größe."""
     gruppen = {"w0": "prolog_finale", "w1": "welt-1", "w2": "welt-2", "w3": "welt-3", "w4": "welt-4"}
     dateien = []
+    genutzt = genutzte_hintergruende()
     for vorsilbe, kurz in gruppen.items():
-        pngs = sorted((GRAFIK / "hintergruende").glob(f"{vorsilbe}_*.png"))
+        pngs = sorted(p for p in (GRAFIK / "hintergruende").glob(f"{vorsilbe}_*.png") if p.name in genutzt)
         kacheln = []
         for png in pngs:
             b = Image.open(png).convert("RGBA")
@@ -573,9 +621,9 @@ def main() -> int:
             md_kopie(DOCS / "raetsel" / f"{r}.md", o2 / f"{nr}_{r.replace('-', '_')}.md")
             gesehen.add(r)
             nr += 1
-    for i, (kurz, w, *_rest) in enumerate(ABSCHNITTE, 1):
-        hilfe_pfote_md(texte, kurz, o2 / f"hilfe_pfote_{i}_{kurz}.md")
-        yaml_als_md(DOCS / "welten" / f"{w}.yaml", o2 / f"weltdaten_{i}_{kurz}.md", f"Weltdaten {kurz}")
+    for kurz, w, *_rest in ABSCHNITTE:
+        hilfe_pfote_md(texte, kurz, o2 / f"hilfe_pfote_{kurz}.md")
+        yaml_als_md(DOCS / "welten" / f"{w}.yaml", o2 / f"weltdaten_{kurz}.md", f"Weltdaten {kurz}")
 
     # 3 Skript
     o3 = paket / "3_skript"
