@@ -109,13 +109,18 @@ def texte_lesen() -> dict[str, tuple[str, str]]:
         return {z["keys"]: (z["de"], z["en"]) for z in csv.DictReader(f)}
 
 
-def sprecher_namen() -> dict[str, str]:
-    namen = {"NAR": "Erzähltext", "SYS": "System"}
+def sprecher_namen() -> dict[str, dict[str, str]]:
+    """Kürzel → Name je Abschnitt; Kürzel gelten abschnittsweise (SCH ist in Welt 2 der Schreiber,
+    in Welt 3 Schmidt). Kürzel ohne eigenen Eintrag im Abschnitt fallen auf den ersten Fund zurück."""
+    alle = {"NAR": "Erzähltext", "SYS": "System"}
+    je = {}
     for _, w, *_ in ABSCHNITTE:
+        je[w] = {}
         for fig in welt(w).get("figuren", []):
             if fig.get("kuerzel"):
-                namen.setdefault(fig["kuerzel"], fig["name"])
-    return namen
+                je[w].setdefault(fig["kuerzel"], fig["name"])
+                alle.setdefault(fig["kuerzel"], fig["name"])
+    return {w: {**alle, **n} for w, n in je.items()}
 
 
 def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
@@ -129,7 +134,7 @@ def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
         kuerzel = teile[2] if teile[0] != "SYS" else (teile[2] if len(teile) > 3 else "SYS")
         datei = "SYS" if teile[0] == "SYS" else teile[0]
         datei = {"ZS1": "ZS", "ZS2": "ZS", "ZS3": "ZS"}.get(datei, datei)
-        gruppen.setdefault(datei, []).append((key, namen.get(kuerzel, kuerzel), de, en))
+        gruppen.setdefault(datei, []).append((key, namen[ID_ABSCHNITT[teile[0]]].get(kuerzel, kuerzel), de, en))
     reihenfolge = ["P0", "W1", "W2", "W3", "W4", "ZS", "FI", "SYS"]
     zahlen = {}
     for nr, kurz in enumerate(reihenfolge, 1):
