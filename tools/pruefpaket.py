@@ -148,6 +148,24 @@ def blasen_csv(texte: dict, ziel: Path) -> dict[str, int]:
     return zahlen
 
 
+def _blasen(texte: dict, zeile: str) -> str:
+    """Ganze Zeile mit allen Folgeblasen (_2, _3 …), Blasen durch „ / “ getrennt."""
+    teile = [texte.get(zeile, ("(fehlt)", ""))[0]]
+    n = 2
+    while f"{zeile}_{n}" in texte:
+        teile.append(texte[f"{zeile}_{n}"][0])
+        n += 1
+    return " / ".join(t.replace("//", "/") for t in teile)
+
+
+# Hinweise, die nicht in der Hinweis-Datei stehen, sondern im Gespräch (Prolog: Opa zum Napf,
+# game/game/dialogs/opa/dialog_opa.gd, NAPF_HINWEISE).
+ZUSATZ_HINWEISE = {
+    "prolog": [("P1, zweiter Teil: der Napf (Opa im Gespräch, sobald Pixel die Dose abgelehnt hat)",
+                ["P0_DACH_OPA_1520", "P0_DACH_OPA_1524", "P0_DACH_OPA_1528"])],
+}
+
+
 def hilfe_pfote_md(texte: dict, abschnitt: str, ziel: Path) -> None:
     quelle = WURZEL / "game" / "daten" / "hinweise" / f"{abschnitt}.json"
     if not quelle.exists():
@@ -155,15 +173,27 @@ def hilfe_pfote_md(texte: dict, abschnitt: str, ziel: Path) -> None:
     daten = json.loads(quelle.read_text(encoding="utf-8"))
     aus = [f"# Hilfe-Pfote {abschnitt}: Hinweise je Rätselschritt\n",
            "Pixel gibt auf Wunsch Hinweise in Stufen (1 sanft, 2 deutlicher, 3 fast die Lösung). "
-           "Ein Schritt ist offen, sobald die Schritte unter „offen wenn“ gelöst sind.\n"]
+           "Mehrere Sprechblasen einer Zeile sind durch „ / “ getrennt. Steht bei einer Stufe eine "
+           "Bedingung, gibt es zwei Fassungen, und das Spiel wählt die passende.\n",
+           "„Voraussetzungen“ sagt, wann die Pfote einen Schritt als offen behandelt: Rätsel-IDs "
+           "müssen gelöst sein, Gegenstände müssen nur erreichbar sein (ihr Fundort ist zugänglich). "
+           "Man muss sie noch nicht besitzen.\n"]
     for s in daten.get("schritte", []):
         if not s.get("hinweise"):
             continue
-        bed = ", ".join(s.get("offen_wenn", []) + s.get("offen_wenn_eins_von", [])) or "von Anfang an"
-        aus.append(f"\n## {s['schritt']} {s.get('ziel', '')} (Raum: {s.get('raum', '')}; offen wenn: {bed})\n")
+        bed = ", ".join(s.get("offen_wenn", []))
+        eins = ", ".join(s.get("offen_wenn_eins_von", []))
+        if eins:
+            bed = (bed + "; " if bed else "") + f"eins von: {eins}"
+        aus.append(f"\n## {s['schritt']} {s.get('ziel', '')} "
+                   f"(Raum: {s.get('raum', '')}; Voraussetzungen: {bed or 'keine'})\n")
         for h in s["hinweise"]:
-            de = texte.get(h["zeile"], ("(fehlt)", ""))[0].replace("//", " ")
-            aus.append(f"- Stufe {h['stufe']} `{h['zeile']}`: {de}")
+            zusatz = f" ({h['bedingung']})" if h.get("bedingung") else ""
+            aus.append(f"- Stufe {h['stufe']}{zusatz} `{h['zeile']}`: {_blasen(texte, h['zeile'])}")
+    for titel, zeilen in ZUSATZ_HINWEISE.get(abschnitt, []):
+        aus.append(f"\n## {titel}\n")
+        for stufe, z in enumerate(zeilen, 1):
+            aus.append(f"- Stufe {stufe} `{z}`: {_blasen(texte, z)}")
     ziel.write_text("\n".join(aus) + "\n", encoding="utf-8")
 
 
@@ -573,9 +603,9 @@ def main() -> int:
             md_kopie(DOCS / "raetsel" / f"{r}.md", o2 / f"{nr}_{r.replace('-', '_')}.md")
             gesehen.add(r)
             nr += 1
-    for i, (kurz, w, *_rest) in enumerate(ABSCHNITTE, 1):
-        hilfe_pfote_md(texte, kurz, o2 / f"hilfe_pfote_{i}_{kurz}.md")
-        yaml_als_md(DOCS / "welten" / f"{w}.yaml", o2 / f"weltdaten_{i}_{kurz}.md", f"Weltdaten {kurz}")
+    for kurz, w, *_rest in ABSCHNITTE:
+        hilfe_pfote_md(texte, kurz, o2 / f"hilfe_pfote_{kurz}.md")
+        yaml_als_md(DOCS / "welten" / f"{w}.yaml", o2 / f"weltdaten_{kurz}.md", f"Weltdaten {kurz}")
 
     # 3 Skript
     o3 = paket / "3_skript"
