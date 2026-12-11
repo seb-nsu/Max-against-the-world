@@ -27,6 +27,7 @@ Jede Information hat genau einen Besitzer. Andere Dateien dürfen sie nennen, ab
 | Stand jeder Shot-ID (Posen, Bewegungen, Effekte, lebendige Hintergründe) | `grafik/status-alle-shots.md` (die Zusammenfassung schreibt `tools/shot_status.py`, die CI prüft sie) | `offene-punkte.md` verweist nur |
 | Erfahrungen aus der Arbeit (was funktioniert hat, Kosten, Thread-Aufteilung) | `lessons-learned.md` | `CLAUDE.md` nennt nur die festen Regeln |
 | Externe Quellen und was daraus übernommen wurde | `quellen.md` | – |
+| Prüfaufträge für externe KI-Modelle (Spiel, Rätsel, Skript, Sprache, Grafik, Animation) | `pruefpaket/` (Prompts und LIESMICH; das Paket mit Dateien und Bildern baut `tools/pruefpaket.py`); einzelne ältere Aufträge `lektorat-prompt.md`, `gesamtpruefung-prompt.md` | Ergebnisse bewertet Claude im Projekt, Umsetzung über `offene-punkte.md` |
 | Reviews (Bericht, Arbeitspakete, Kontrollpunkte, Fernsteuerung) | `review/` (nur das Review vom 21. November 2026; ältere im Archiv, siehe `review/LIESMICH.md`) | Restpunkte stehen in `offene-punkte.md` |
 | Entscheidungen mit Begründung (Kurzfassung) | `entscheidungen.md` | – |
 | Was noch offen ist | `offene-punkte.md` | – |
