@@ -61,6 +61,8 @@ FEST = {
                                      "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
     ("max_kaesemann", "gehen_vorn"): (72, "wie Max"),
     ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
+    ("max_pilz", "gehen_vorn"): (72, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
+    ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }
 GRENZE = 0.15

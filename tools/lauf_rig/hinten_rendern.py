@@ -29,6 +29,8 @@ ORTHO, BREITE, HOEHE, KAMERA_Z = 2.2, 480, 600, 0.95   # 272,7 px je Meter, Bode
 # Gemalt sind sie von hinten kurz (Ferse). Die Unterschenkel werden darum um ihre Längsachse nach innen gedreht
 # (am Oberschenkel gedreht kippt das Knie zur Seite und der Unterschenkel schlägt seitlich aus).
 FUSS_DREHEN = float(os.environ.get("FUSS_DREHEN", "38"))
+# ANSICHT=vorn: von vorn (Max geht auf den Betrachter zu, gehen_vorn; Prüffund Nr 799, 12.12.2026)
+VORN = os.environ.get("ANSICHT", "hinten") == "vorn"
 
 
 def szene(seiten):
@@ -68,7 +70,8 @@ def szene(seiten):
     cam.data.type = "ORTHO"
     cam.data.ortho_scale = ORTHO
     cam.data.clip_end = 100
-    cam.rotation_euler = (math.radians(90), 0, math.radians(180))   # von hinten: Kamera bei +Y, Blick nach −Y
+    # von hinten: Kamera bei +Y, Blick nach −Y; von vorn: Kamera bei −Y, Blick nach +Y
+    cam.rotation_euler = (math.radians(90), 0, 0 if VORN else math.radians(180))
     sc.camera = cam
     sc.render.resolution_x, sc.render.resolution_y = BREITE, HOEHE
     sc.render.film_transparent = True
@@ -103,7 +106,7 @@ for pass_name, seiten in (("b", False), ("s", True)):
         f = f0 + (f1 - f0) * n / ANZAHL
         sc.frame_set(int(f), subframe=f - int(f))
         hp = arm.matrix_world @ huefte.head
-        cam.location = (hp.x, hp.y + 10, KAMERA_Z)   # folgt der Hüfte: Gehen auf der Stelle
+        cam.location = (hp.x, hp.y + (-10 if VORN else 10), KAMERA_Z)   # folgt der Hüfte: Gehen auf der Stelle
         if not seiten:
             lf = arm.matrix_world @ arm.pose.bones["LeftFoot"].head
             rf = arm.matrix_world @ arm.pose.bones["RightFoot"].head
