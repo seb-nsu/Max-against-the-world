@@ -399,6 +399,62 @@ def nr_944():
     a["folge"] = [4 if i == 3 else i for i in a["folge"]]
 
 
+def _zopf_stelle(c, tm):
+    """Ort des Haarbüschels (Form von Bild 0) im Bild suchen; Rückgabe (Trefferquote, dx, dy)."""
+    a = c[..., 3] > 0
+    best = (0.0, 0, 0)
+    for dy in range(-12, 30):
+        for dx in range(-25, 25):
+            y0, x0 = 15 + dy, 84 + dx
+            if y0 < 0 or x0 < 0:
+                continue
+            w = a[y0:y0 + 14, x0:x0 + 13]
+            if w.shape != tm.shape:
+                continue
+            q = (w == tm).mean()
+            if q > best[0]:
+                best = (q, dx, dy)
+    return best
+
+
+def nr_379():
+    """Moderwort eigenständiger: Büschel nach oben abgewinkelt mit violettem Band, helle Rückenkante an der Robe."""
+    b = bogen("moderwort")
+    robe = np.array([104, 56, 108])
+    hell = np.array([158, 98, 162])
+    neu_robe = np.array([118, 66, 122])   # Robe eine Stufe heller (Nr 1: Abstand zum dunklen Thron)
+    tm = b.get("idle", 0)[15:29, 84:97, 3] > 0
+    for k in range(b.im.shape[1] // b.W):
+        x = k * b.W
+        c = b.im[:, x:x + b.W].copy()
+        a = c[..., 3] > 0
+        q, dx, dy = _zopf_stelle(c, tm)
+        if q >= 0.8:
+            x0, x1, y0, y1 = 84 + dx, 97 + dx, 15 + dy, 29 + dy
+            alt = c[y0:y1, x0:x1].copy()
+            c[y0:y1, x0:x1] = 0
+            for yy in range(y0, y1):   # an der Ansatzzeile spiegeln: hängt nicht mehr, steht schräg nach oben
+                m = alt[yy - y0, :, 3] > 0
+                c[36 + 2 * dy - yy, x0:x1][m] = alt[yy - y0][m]
+            for yy in range(16 + dy, 20 + dy):
+                c[yy, 95 + dx, :3] = hell
+                c[yy, 96 + dx, :3] = robe   # wird unten mit der Robe aufgehellt
+                c[yy, 95 + dx:97 + dx, 3] = 255
+        # Rückenkante: Robenpixel hinter der Kontur, davor leer -> zwei Pixel heller
+        ist_robe = (c[..., :3] == robe).all(-1)
+        kontur = a & (c[..., :3].astype(int).sum(-1) < 160)
+        links_kontur = np.zeros_like(a)
+        links_kontur[:, 1:] = kontur[:, :-1]
+        links_leer = np.ones_like(a)
+        links_leer[:, 2:] = ~a[:, :-2]
+        rand = ist_robe & links_kontur & links_leer
+        rand2 = np.zeros_like(rand)
+        rand2[:, 1:] = rand[:, :-1]
+        c[ist_robe, :3] = neu_robe
+        c[(rand | (rand2 & ist_robe)), :3] = hell
+        b.im[:, x:x + b.W] = c
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
