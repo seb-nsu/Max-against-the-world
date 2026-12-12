@@ -1357,6 +1357,83 @@ def nr_1006():
         b.put("hut_zurechtruecken", i, c)
 
 
+def nr_1199():
+    """Kommissar walk: An jedem Bein hingen zwei Schuhe, weil der Rig-Ausschnitt im Stand beide überlappenden Schuhe
+    griff. Neu: Gang aus dem Teile-Rig mit einem einzelnen Schuh als Muster (konfig.json schuh_muster, Farben aus
+    dem Stand)."""
+    b = bogen("kommissar")
+    rig = np.asarray(Image.open(R / "tools/lauf_rig/figuren/kommissar/gehen.png").convert("RGBA"))
+    w = rig.shape[1] // 8
+    for i in range(8):
+        b.put("walk", i, rig[16:16 + b.H, i * w + 16:i * w + 16 + b.W].copy())
+
+
+def nr_1192():
+    """Geist schweben: Die Stoffbahnen endeten unten an einer geraden Schnittkante (größere Zeichnung als das
+    Bildfeld). Neu aus den Ruhebildern: gleicher Saum und gleiche Größe wie im Stand, beim Schweben nach vorn
+    geneigt (Saum bleibt bis 4 px zurück) und 0–2 px auf und ab."""
+    b = bogen("geist")
+    for i, (q, hub) in enumerate(zip((0, 1, 2, 3), (0, 1, 2, 1))):
+        c = b.get("idle", q)
+        ys = np.nonzero((c[..., 3] > 0).any(1))[0]
+        oben, unten = int(ys.min()), int(ys.max())
+        n = np.zeros_like(c)
+        for y in range(oben, unten + 1):
+            dx = -round(4 * (y - oben) / (unten - oben))
+            zy = y + hub
+            if 0 <= zy < b.H:
+                n[zy] = np.roll(c[y], dx, 0)
+        b.put("schweben", i, n)
+
+
+def _schuerze(c, farben, zeilen):
+    """Größte zusammenhängende Fläche in Schürzenfarben innerhalb der Zeilen (Maske)."""
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= (np.abs(c[..., :3].astype(int) - np.array(f)).sum(2) < 6) & (c[..., 3] > 0)
+    m[:zeilen[0]] = False
+    m[zeilen[1]:] = False
+    lab, n = ndimage.label(m)
+    if not n:
+        return m
+    gr = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    return lab == (int(np.argmax(gr)) + 1)
+
+
+def nr_1216():
+    """Sitcom-Mutter augen_verdrehen, lachen, reden_huefte: In 1 war die Schürze einfarbig, in 2 großfleckig, im
+    Stand fein gepunktet. Neu: das Punktmuster des Stands wird ab dem Bund (oben links der Schürze) auf die Schürze
+    jedes Gestenbilds gelegt."""
+    b = bogen("sitcom_mutter")
+    farben = [(249, 189, 159), (236, 167, 140), (241, 184, 155)]
+    S = b.get("idle", 0)
+    ms = _schuerze(S, farben, (90, 160))
+    ys, xs = np.nonzero(ms)
+    y0, x0 = ys.min(), xs.min()
+    hs, ws = ys.max() - y0 + 1, xs.max() - x0 + 1
+    for an, bilder in (("augen_verdrehen", (1, 2)), ("lachen", (1, 2)), ("reden_huefte", (1,))):
+        for i in bilder:
+            c = b.get(an, i)
+            m = _schuerze(c, farben, (90, 160))
+            ty, tx = np.nonzero(m)
+            oy, ox = ty.min(), tx.min()
+            for y, x in zip(ty, tx):
+                qy, qx = y0 + (y - oy) % hs, x0 + (x - ox) % ws
+                c[y, x] = S[qy, qx] if ms[qy, qx] else (249, 189, 159, 255)
+            lab, n = ndimage.label(c[..., 3] > 0, np.ones((3, 3)))   # lose Pixel (am Dutt, Nr 1340) weg
+            for l, gr in enumerate(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)), 1):
+                if gr < 4:
+                    c[lab == l] = 0
+            b.put(an, i, c)
+
+
+def nr_1195():
+    """Gerd Glück rad_drehen: In 2 hielt er ein kleines eingebranntes Rad, das in keinem anderen Bild vorkam und
+    nicht zum großen Glücksrad im Raum passt. Neu (Gemini aus Bild 2): Rad entfernt, Gerd stößt mit weit
+    ausgestrecktem Arm zum Andrehen nach vorn, Mikrofon bleibt in der hinteren Hand."""
+    _gemini_bild("gerd_glueck", "rad_drehen", 2)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
