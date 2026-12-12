@@ -81,7 +81,7 @@
   "schmiede_ziege": {"brust": 43, "fuss": [-16.5, 29.5], "boden": 0, "atmen": true, "schatten": true},
   "schreiber": {"brust": 77, "fuss": [14.0, 43.0], "boden": 1, "atmen": true, "schatten": true},
   "schwan": {"brust": 35, "fuss": [-23.0, 53.0], "boden": 0, "atmen": true, "schatten": false},
-  "schwarze_katze": {"brust": 20, "fuss": [-1.5, 21.5], "boden": 0, "atmen": true, "schatten": true},
+  "schwarze_katze": {"brust": 23, "fuss": [-2.0, 14.0], "boden": 0, "atmen": true, "schatten": true},
   "sicherheitsmann": {"brust": 93, "fuss": [3.5, 26.5], "boden": 0, "atmen": true, "schatten": true},
   "sitcom_mutter": {"brust": 83, "fuss": [4.5, 14.5], "boden": 0, "atmen": true, "schatten": true},
   "sitcom_sohn": {"brust": 81, "fuss": [8.0, 19.0], "boden": 0, "atmen": true, "schatten": true},
