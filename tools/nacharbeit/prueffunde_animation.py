@@ -455,6 +455,35 @@ def nr_379():
         b.im[:, x:x + b.W] = c
 
 
+def nr_815():
+    """Opa, Bild 1 von fernbedienung_zielen, ei_einsetzen, batterie_einlegen, klein, zettel_reichen (Nr 815, 845,
+    846, 848, 849): Die Sohle hing eine leere Zeile unter dem Schuh, dazwischen weiße Reste. Lücke schließen (die
+    Figur rückt dafür nach unten, der Boden bleibt), Weiß unten wird Sohlenrot, der überstehende Sohlenstrich weg."""
+    from collections import Counter
+    b = bogen("opa")
+    for an in ("fernbedienung_zielen", "ei_einsetzen", "batterie_einlegen", "klein", "zettel_reichen"):
+        f0, f = b.get(an, 0), b.get(an, 1)
+        H = f.shape[0]
+        al = f[..., 3] > 0
+        unten = [y for y in range(H - 14, H) if al[y].any()]
+        luecke = [y for y in range(H - 14, H) if not al[y].any() and min(unten) < y < max(unten)]
+        if luecke:
+            n = np.zeros_like(f)
+            n[len(luecke):] = f[[y for y in range(H) if y not in luecke]]
+            f = n
+        a0 = f0[H - 12:]
+        farben = Counter(map(tuple, a0[a0[..., 3] > 0][:, :3]))
+        sohle = min((c for c in farben if c[0] > 100 and c[1] < 80), key=sum)
+        zone = f[H - 22:]
+        weiss = (zone[..., 3] > 0) & (zone[..., :3].min(-1) > 200)
+        zone[weiss, :3] = sohle
+        al = f[..., 3] > 0
+        schuh = al[H - 8:H - 2].any(0)          # Spalten mit Schuh über dem Sohlenstrich
+        for y in (H - 2, H - 1):
+            f[y, ~schuh] = 0
+        b.put(an, 1, f)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
