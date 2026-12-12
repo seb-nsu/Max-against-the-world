@@ -230,11 +230,13 @@ def maske(b, orig, fest=None):
     lp = np.pad(loch, 1)
     um_loch = feld & (lp[:-2, 1:-1] | lp[2:, 1:-1] | lp[1:-1, :-2] | lp[1:-1, 2:])
     b[rand | um_loch, :3] = GELB_K
-    # ein Käseloch hinter dem Auge (Seitenansicht)
+    # ein Käseloch hinter dem Auge (Seitenansicht), dunkel wie die Kontur, damit es als Loch lesbar ist (Prüffund 54)
     if not frontal:
         for y, x in ((ay - 2, ax - 5), (ay + 1, ax - 6), (ay - 1, ax - 6)):
             if 0 <= y < b.shape[0] and 0 <= x < b.shape[1] and feld[y, x] and not (rand | um_loch)[y, x]:
-                b[y, x, :3] = GELB_D
+                b[y, x, :3] = GELB_K
+                if y + 1 < b.shape[0] and feld[y + 1, x] and not (rand | um_loch)[y + 1, x]:
+                    b[y + 1, x, :3] = GELB_D
                 break
         # dünnes Band durchs Haar nach hinten, Knoten am Hinterkopf
         hinten = np.nonzero(kopf[max(0, ay - 2):ay + 2].any(0))[0]
@@ -285,13 +287,33 @@ def umhang(b, welle):
     for y, x in zip(ny, nx):
         if x + 1 < m.shape[1] and m[y, x + 1] and not neu[y, x + 1] and y > y0 + 2:
             b[y, x, :3] = WEISS_S
-    # zwei Falten: schräge Schattenlinien von halber Höhe nach unten
-    for f in (4, 9):
-        for y in range(y0 + (y1 - y0) // 3, y1):
-            t = (y - y0) / max(1, y1 - y0)
-            x = int(round(xn - 2 - (12 + welle) * t * (f / 14.0))) - 1
-            if 0 <= x < m.shape[1] and neu[y, x]:
-                b[y, x, :3] = WEISS_S
+    # Prüffund 54: eine durchgehende Falte vom Nacken bis zum Saum (statt zwei kurzen Strichen ab halber Höhe)
+    for y in range(y0 + 3, y1 + 1):
+        t = (y - y0) / max(1, y1 - y0)
+        x = int(round(xn - 2 - (12 + welle) * t * 0.5)) - 1
+        if 0 <= x < m.shape[1] and neu[y, x]:
+            b[y, x, :3] = WEISS_S
+            if t > 0.45 and x - 1 >= 0 and neu[y, x - 1]:
+                b[y, x - 1, :3] = WEISS_S
+    # versetzte Saumecke: außen hängt der Saum tiefer als am Körper (keine waagerechte Unterkante)
+    ecke = np.zeros(m.shape, bool)
+    for k in range(1, 6):
+        y = y1 + k
+        if y >= m.shape[0]:
+            break
+        z = np.nonzero(neu[y1])[0]
+        if len(z) == 0:
+            break
+        xa = int(z.min())
+        breite = int(round((z.max() - xa + 1) * (1 - k / 6.0) * 0.7))
+        for x in range(xa + (k + 1) // 2, xa + (k + 1) // 2 + breite):
+            if 0 <= x < m.shape[1] and not m[y, x]:
+                ecke[y, x] = True
+    if ecke.any():
+        b[ecke] = (*WEISS, 255)
+        neu = neu | ecke
+        nm = np.pad(neu, 1)
+        rand = neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:])
     b[rand, :3] = KONTUR
 
 
