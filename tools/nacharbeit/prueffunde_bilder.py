@@ -334,6 +334,118 @@ def nr_8():
     a[...] = np.where(gew[..., None] > 0, auf, grund).astype(np.uint8)
 
 
+def nr_41():
+    """Sphinx ohne Nase: beim Nasenbruch änderte sich das halbe Bild (Wolken, Sand, Hellflächen am Körper).
+    Jetzt ist der Zustand das Grundbild, nur das beschädigte Profil und die Nase im Sand samt Schatten kommen
+    aus der zweiten Fassung (Maske aus dem Pixelvergleich in zwei Kästen, geschlossen, kleine Flecken weg).
+    Die Steinkugel bleibt (Nr 65 lassen: sie ist der Gag W2_SPHX_MAX_0070 und hat einen Hotspot)."""
+    from scipy import ndimage
+    grund = bild("game/grafik/hintergruende/w2_bg_sphinx_v01.png")
+    a = bild("game/grafik/hintergruende/w2_bg_sphinx_ohne_nase_v01.png")
+    d = np.abs(grund[..., :3].astype(int) - a[..., :3].astype(int)).sum(2)
+    kaesten = ((515, 40, 615, 150), (490, 235, 600, 300))
+    m = np.zeros(d.shape, bool)
+    box = np.zeros(d.shape, bool)
+    for x0, y0, x1, y1 in kaesten:
+        m[y0:y1, x0:x1] = d[y0:y1, x0:x1] > 45
+        box[y0:y1, x0:x1] = True
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=3))
+    lab, n = ndimage.label(m)
+    groesse = ndimage.sum(m, lab, range(1, n + 1))
+    m = ndimage.binary_dilation(np.isin(lab, 1 + np.nonzero(groesse >= 30)[0]), iterations=2) & box
+    a[...] = np.where(m[..., None], a, grund)
+
+
+def nr_43():
+    """Stadion zur Parade: das ganze Panorama war neu gemalt (Köpfe, Zelt, Steine weicher, 64 % geändert). Jetzt ist
+    das Grundbild die Unterlage; aus der Paradefassung kommen nur Girlanden (grünes Laub samt Blüten), Wimpel,
+    Konfetti, der schiefe Glockenturm, der Wurfhebel und die Wimpelleine rechts, jeweils mit ihren dunklen Umrissen.
+    Kleine bunte Reste mitten in der Menge (halbe Fahnen) bleiben weg."""
+    from scipy import ndimage
+    grund = bild("game/grafik/hintergruende/w2_bg_stadion_v01.png")
+    a = bild("game/grafik/hintergruende/w2_bg_stadion_parade_v01.png")
+    g, p = grund[..., :3].astype(int), a[..., :3].astype(int)
+    d = np.abs(g - p).sum(2)
+    satt = lambda x: x.max(2) - x.min(2)  # noqa: E731
+    sp = satt(p)
+    rot, gruen, blau = p[..., 0], p[..., 1], p[..., 2]
+    laub = (gruen > rot + 8) & (gruen > blau + 8) & (d > 40)
+    bunt = (d > 70) & (sp - satt(g) > 45) & (sp > 70)
+    lab, n = ndimage.label(bunt)
+    if n:
+        groesse = ndimage.sum(bunt, lab, range(1, n + 1))
+        ys = ndimage.center_of_mass(bunt, lab, range(1, n + 1))
+        weg = [i + 1 for i in range(n) if groesse[i] < 30 and 95 < ys[i][0] < 150]
+        bunt &= ~np.isin(lab, weg)
+    kern = ndimage.binary_closing(laub | bunt, iterations=1)
+    dunkel = p.sum(2) < 330
+    m = kern | (ndimage.binary_dilation(kern, iterations=2) & (d > 50) & dunkel)
+    leine = ndimage.binary_dilation(bunt, structure=np.ones((3, 9), bool)) & (d > 60) & dunkel
+    m |= leine
+    boden = np.zeros_like(m)                                 # Konfetti: kleine Flecken auf dem Sand
+    boden[185:] = d[185:] > 80
+    lab, n = ndimage.label(boden)
+    if n:
+        groesse = ndimage.sum(boden, lab, range(1, n + 1))
+        m |= np.isin(lab, 1 + np.nonzero(groesse <= 12)[0])
+    for x0, y0, x1, y1 in ((80, 165, 175, 225), (1185, 0, 1250, 140), (1070, 160, 1280, 235)):
+        m[y0:y1, x0:x1] |= d[y0:y1, x0:x1] > 30
+    a[..., :3] = np.where(m[..., None], p, g).astype(np.uint8)
+
+
+def nr_220():
+    """Kanal-7-Rückkehr (Hermes winkt, Zweibild-Schleife): in Bild 2 stand zwischen den linken Säulen eine kleine
+    braune Figur, die in Bild 1 fehlt, und blinkte deshalb. Die Figur ist weg; an ihrer Stelle steht der
+    Hintergrund (Bäume, Boden zwischen den Säulen) aus Bild 1."""
+    from scipy import ndimage
+    eins = bild("game/grafik/einblendungen/kanal7_rueckkehr_1.png")
+    a = bild("game/grafik/einblendungen/kanal7_rueckkehr_2.png")
+    d = np.abs(eins.astype(int) - a.astype(int)).sum(2)
+    m = np.zeros(d.shape, bool)
+    m[64:98, 4:21] = d[64:98, 4:21] > 40
+    m = ndimage.binary_dilation(ndimage.binary_closing(m, iterations=2), iterations=1)
+    m[:, :4] = False
+    a[m] = eins[m]
+
+
+def nr_212():
+    """Fondue-Fabrik (zu und offen): eine 1 px breite dunkle Montagenaht bei x 320 lief über den Boden (y 225 bis
+    359). Wo die Spalte deutlich dunkler ist als beide Nachbarn, übernimmt sie den linken Nachbarpixel."""
+    for name in ("w4_bg_fondue_fabrik_v01", "w4_bg_fondue_fabrik_offen_v01"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        h = hell(a)
+        naht = (h[:, 320] < h[:, 319] - 25) & (h[:, 320] < h[:, 321] - 25)
+        naht[:200] = False
+        a[naht, 320] = a[naht, 319]
+
+
+def nr_49():
+    """Geordnetes Testbild: die sortierten Balken trugen in den obersten Zeilen Reste fremder Balkenfarben, in den
+    Flächen steckten helle Punkte. Je Balken (Vorderseite und Schattenseite) bilden die zwei häufigsten Farben die
+    Fläche; was ganz von ihr umschlossen ist oder in den obersten zwei Zeilen liegt, nimmt die Farbe des nächsten
+    Flächenpixels an. Geometrie, Kanten und das Wandrauschen bleiben."""
+    from scipy import ndimage
+    a = bild("game/grafik/hintergruende/w4_bg_testbild_geordnet_v01.png")
+    rgb = a[..., :3].astype(int)
+    for x0, x1 in ((109, 162), (171, 224), (233, 284), (295, 345), (357, 407), (416, 469), (478, 531)):
+        feld = rgb[:262, x0:x1]
+        f, n = np.unique(feld[20:240].reshape(-1, 3), axis=0, return_counts=True)
+        haupt = f[np.argsort(-n)[:2]]
+        nah = np.min([np.abs(feld - c).sum(2) for c in haupt], axis=0) <= 45
+        flaeche = ndimage.binary_opening(nah, iterations=1)
+        loch = ndimage.binary_fill_holes(flaeche) & ~nah
+        oben = np.zeros_like(nah)
+        oben[:2] = ndimage.binary_dilation(flaeche, iterations=3)[:2] & ~nah[:2]
+        hellwert = feld @ np.array([299, 587, 114]) // 1000
+        grell = (hellwert > (haupt @ np.array([299, 587, 114]) // 1000).max() + 50) \
+            & ndimage.binary_dilation(flaeche, iterations=2)
+        fehler = loch | oben | ndimage.binary_dilation(grell, iterations=1) & ~flaeche | grell
+        quelle = flaeche & ~fehler
+        _, (iy, ix) = ndimage.distance_transform_edt(~quelle, return_indices=True)
+        teil = a[:262, x0:x1]
+        teil[fehler] = teil[iy[fehler], ix[fehler]]
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
