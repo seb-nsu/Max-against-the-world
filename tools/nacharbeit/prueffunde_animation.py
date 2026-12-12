@@ -960,6 +960,147 @@ def nr_1018():
         b.put(an, i, o)
 
 
+def nr_1153():
+    """Weinender Mann talk 1: durchsichtige Schnittzeile quer durch die Schulter mit der Zeile darüber füllen."""
+    b = bogen("weinender_mann")
+    c = b.get("talk", 1)
+    for y in range(1, b.H - 1):
+        loch = (c[y, :, 3] == 0) & (c[y - 1, :, 3] > 0) & (c[y + 1, :, 3] > 0)
+        if loch.sum() >= 8:
+            c[y, loch] = c[y - 1, loch]
+    b.put("talk", 1, c)
+
+
+def nr_1197():
+    """Hyäne lachen 4: frei schwebende Pfote neben der Schnauze entfernen (nur der Körper bleibt)."""
+    b = bogen("hyaene")
+    c = b.get("lachen", 4)
+    lab, n = ndimage.label(c[..., 3] > 0)
+    groesse = ndimage.sum(c[..., 3] > 0, lab, range(1, n + 1))
+    c[(lab != int(np.argmax(groesse)) + 1) & (lab > 0)] = 0
+    b.put("lachen", 4, c)
+
+
+def nr_1185():
+    """Dr. Werbepause ausrutschen 2: zweites Megafon über der Schulter und das lose graue Stück entfernen, Schulter-
+    kontur schließen. Dazu Nr 1411: Bild 2 gespiegelt, damit er in Fallrichtung (Kopf rechts) liegt."""
+    b = bogen("dr_werbepause")
+    c = b.get("ausrutschen", 2)
+    c[:194, 100:170] = 0
+    c[194:196, 126:142] = np.where((c[194:196, 126:142, :3].astype(int).sum(-1) > 300)[..., None], 0,
+                                   c[194:196, 126:142])
+    c[140:160, 190:215] = 0
+    dunkel = np.array([24, 26, 40, 255], np.uint8)
+    for x in range(120, 175):
+        ys = np.nonzero(c[:, x, 3])[0]
+        if len(ys) and c[ys[0], x, :3].astype(int).sum() > 150:
+            c[ys[0], x] = dunkel
+    b.put("ausrutschen", 2, c[:, ::-1].copy())
+
+
+def nr_1111():
+    """Hausmeister rede_geste 1: Die ganze Kopffront war ausgetauscht (beiger Fleck). Jetzt Bild 0 mit leuchtendem
+    Lautsprechergitter im Mundfeld; der Redeakzent entsteht nur dort."""
+    for fid in ("hausmeister", "modell_0815"):   # Hausmeister ist eine Kopie von Modell 08/15 (auch Nr 1371)
+        b = bogen(fid)
+        c = b.get("rede_geste", 0)
+        feld = c[61:70, 96:105]
+        feld[(feld[..., :3] == (114, 110, 128)).all(-1)] = (240, 170, 80, 255)
+        feld[(feld[..., :3] == (112, 89, 96)).all(-1)] = (254, 231, 97, 255)
+        b.put("rede_geste", 1, c)
+
+
+def _schieben(c, dx):
+    n = np.zeros_like(c)
+    if dx >= 0:
+        n[:, dx:] = c[:, :c.shape[1] - dx]
+    else:
+        n[:, :dx] = c[:, -dx:]
+    return n
+
+
+def nr_1348():
+    """Modell 08/15 (und Hausmeister) wischen: Der Roboter sprang mit dem Mopp bis 26 px hin und her. Sockel und
+    Räder an den Stand angleichen (0: +25 px, 2: +9 px), der Wischweg bleibt in Armen und Mopp. Dazu Nr 1355:
+    lesen 1/2 um 5 px zurück und den angeschnittenen Moppkopf aus lesen 0 unter den gekippten Stiel setzen."""
+    for fid in ("hausmeister", "modell_0815"):
+        b = bogen(fid)
+        for i, dx in ((0, 25), (2, 9)):
+            b.put("wischen", i, _schieben(b.get("wischen", i), dx))
+        kopf = b.get("lesen", 0)[199:222, 95:141].copy()
+        for i in (1, 2):
+            c = _schieben(b.get("lesen", i), -5)
+            c[201:222, 100:] = 0
+            ziel = c[199:222, 104:150]
+            setzen = kopf[..., 3] > 0
+            ziel[setzen] = kopf[setzen]
+            b.put("lesen", i, c)
+
+
+def nr_1194():
+    """Gerd Glück: Jackett in den Gestenbildern 1 und 2 durchlöchert (auch Abgleich A8). Eingeschlossene und
+    schmale offene Löcher (nach Schließen mit 2 px) mit der Jackettfarbe des nächsten Nachbarn füllen."""
+    b = bogen("gerd_glueck")
+    for an in ("winken", "laecheln_einfrieren", "eigenwerbung", "preisschild", "praesentieren"):
+        for i in (1, 2):
+            c = b.get(an, i)
+            a = c[..., 3] > 0
+            zu = ndimage.binary_fill_holes(ndimage.binary_closing(a, np.ones((3, 3)), iterations=2)) & ~a
+            r, g, bl = (c[..., k].astype(int) for k in range(3))
+            violett = a & (bl > g + 40) & (r > g + 20)
+            _, (iy, ix) = ndimage.distance_transform_edt(~violett, return_indices=True)
+            nah = ndimage.distance_transform_edt(~violett) <= 4
+            loch = zu & nah
+            c[loch] = c[iy[loch], ix[loch]]
+            b.put(an, i, c)
+
+
+def nr_1191():
+    """Geier eincremen 1: Ast und Krallen wechselten mit dem Flügel. Unterteil (Beine, Krallen, Ast, Schwanz) aus
+    Bild 0 übernehmen, darüber die Pose aus Bild 1."""
+    b = bogen("geier")
+    c0, c1 = b.get("eincremen", 0), b.get("eincremen", 1)
+    n = c0.copy()
+    n[:80] = c1[:80]
+    oben = c1[78:80, :, 3] > 0
+    n[80:82][oben & (n[80:82, :, 3] == 0)] = c1[78:80][oben & (n[80:82, :, 3] == 0)]
+    b.put("eincremen", 1, n)
+
+
+def nr_1189():
+    """FBI-Agent lesen 2: hautfarbener Fleck statt Revers und heller Keil an der Tasche. Unterhalb des Halses Bild 1
+    übernehmen, nur der Kopf (Blick ins Notizbuch) bleibt aus Bild 2."""
+    b = bogen("fbi_agent")
+    c = b.get("lesen", 2)
+    c1 = b.get("lesen", 1)
+    c[48:] = c1[48:]
+    c[34:48, :54] = c1[34:48, :54]
+    b.put("lesen", 2, c)
+
+
+def nr_1413():
+    """Wonder Wilma seil_schwingen 1–4: Sie hielt zusätzlich zur geschwungenen Schlaufe noch das ganze aufgerollte
+    Seil. Die Rolle aus der hängenden Hand nehmen, die Faust unten mit Kontur schließen."""
+    b = bogen("wonder_wilma")
+    seil = [(38, 43, 68), (243, 128, 185), (251, 236, 171)]
+    for i in range(1, 5):
+        c = b.get("seil_schwingen", i)
+        feld = c[128:172, 50:82]
+        weg = np.zeros(feld.shape[:2], bool)
+        for f in seil:
+            weg |= (feld[..., :3] == f).all(-1)
+        feld[weg] = 0
+        lab, n = ndimage.label(feld[..., 3] > 0)
+        for k in range(1, n + 1):
+            if (lab == k).sum() < 6:
+                feld[lab == k] = 0
+        haut = feld[..., 3] > 0
+        rand = ndimage.binary_dilation(haut) & ~haut
+        rand[:8] = False
+        feld[rand] = (52, 14, 54, 255)
+        b.put("seil_schwingen", i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
