@@ -522,6 +522,87 @@ def nr_802():
     b.put("entsetzt", 1, f)
 
 
+def _boden_dx(ref, c, zeilen=24, bereich=40):
+    """Waagerechter Versatz, der die untersten Zeilen von c (Füße, Sockel, Sitz) am besten auf ref legt."""
+    a, b = ref[..., 3] > 0, c[..., 3] > 0
+    u = int(np.nonzero(a.any(1))[0].max())
+    za, zb = a[u - zeilen:u + 1], b[u - zeilen:u + 1]
+    return max(range(-bereich, bereich + 1), key=lambda dx: ((np.roll(zb, dx, 1) & za).sum(), -abs(dx)))
+
+
+def _gespiegelt_auf(ref, c):
+    """c waagerecht spiegeln und mit den untersten Zeilen auf ref legen."""
+    m = c[:, ::-1].copy()
+    return _verschieben(m, _boden_dx(ref, m))
+
+
+def nr_1357():
+    """Zeldina (Finale) zauberstab_einsetzen: der Stern (Bild 2) stand fünf Takte, jetzt zwei."""
+    bogen("zeldina_finale").anim("zauberstab_einsetzen")["folge"] = [0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0]
+
+
+def nr_1377():
+    """Mutter liste_lesen: die tiefe Handstellung (3) führt in die Aktion und wieder heraus."""
+    bogen("mutter").anim("liste_lesen")["folge"] = [0, 3, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 0]
+
+
+def nr_1127():
+    """Hausmeister wischen: 0-2-1-2 statt 0-1-2-1, der Mopp schwingt durch."""
+    bogen("hausmeister").anim("wischen")["folge"] = [0, 2, 1, 2]
+
+
+def nr_1123():
+    """Schwarze Katze: Ruhebild = Gangbild 3 (Größe, Beine und Augen passen zum Gang)."""
+    b = bogen("schwarze_katze")
+    b.put("idle", 0, b.get("walk", 3))
+
+
+def nr_1105():
+    """Klon walk: die acht Gehbilder lagen gegenüber dem Stand waagerecht versetzt; Mitte auf den Stand legen."""
+    b = bogen("klon")
+
+    def mitte(c):
+        xs = np.nonzero(c[..., 3].any(0))[0]
+        return (xs.min() + xs.max()) / 2.0
+
+    s = b.get("idle", 0)
+    dx = int(round(mitte(s) - np.mean([mitte(b.get("walk", i)) for i in range(8)])))
+    for i in range(8):
+        b.put("walk", i, _verschieben(b.get("walk", i), dx))
+
+
+def nr_1222():
+    """Zappmann: die gebückte Pose (gesicht_haende 2, fernbedienung 1) auf den Sitzpunkt von gesicht_haende 1."""
+    b = bogen("zappmann")
+    ref = b.get("gesicht_haende", 1)
+    for an, i in (("gesicht_haende", 2), ("fernbedienung", 1), ("fernbedienung", 2)):
+        c = b.get(an, i)
+        b.put(an, i, _verschieben(c, _boden_dx(ref, c)))
+
+
+def nr_1372():
+    """Modell 08/15 warten: Unterbau in 1 und 2 auf den von 0."""
+    b = bogen("modell_0815")
+    ref = b.get("warten", 0)
+    for i in (1, 2):
+        c = b.get("warten", i)
+        b.put("warten", i, _verschieben(c, _boden_dx(ref, c)))
+
+
+def nr_1186():
+    """Dr. Werbepause sprung: 2 und 3 blickten in die Gegenrichtung; gespiegelt, Hocke auf derselben Bodenachse."""
+    b = bogen("dr_werbepause")
+    ref = b.get("sprung", 1)
+    for i in (2, 3):
+        b.put("sprung", i, _gespiegelt_auf(ref, b.get("sprung", i)))
+
+
+def nr_1223():
+    """Dr. Werbepause handy_nehmen: Bild 2 gespiegelt, Blickrichtung und Requisitenseite wie 0 und 1."""
+    b = bogen("dr_werbepause")
+    b.put("handy_nehmen", 2, _gespiegelt_auf(b.get("handy_nehmen", 1), b.get("handy_nehmen", 2)))
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
