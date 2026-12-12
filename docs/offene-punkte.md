@@ -2,7 +2,7 @@
 
 Hier steht nur, was noch offen ist. Erledigtes steht in der Git-Historie, die gültigen Entscheidungen mit Begründung in `entscheidungen.md`. Ist ein Punkt erledigt, wird er hier gestrichen und, falls er etwas entscheidet, in `entscheidungen.md` und der Besitzer-Datei eingetragen.
 
-Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamtabgleich Spiel und Dokumente; danach F2, P8, W4-G3 und die Reste aus P15 erledigt); P4 und T1 (Stimmen) am 12. Dezember 2026 nach der Nachvertonung der Prüffunde. Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
+Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamtabgleich Spiel und Dokumente; danach F2, P8, W4-G3 und die Reste aus P15 erledigt); P4 und T1 (Stimmen) am 12. Dezember 2026 nach der Nachvertonung der Prüffunde und der Übernahme der englischen Nebenfiguren. Kennungen: S = zurückgestellte Punkte aus Gutachten 4, A = Automatisierung, P = weitere Punkte, K = Abgleich zwischen Dateien.
 
 ## Entscheidungen und Aufgaben von Sebastian
 
@@ -14,7 +14,7 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 | P1 | Anwaltsstunde für Figurenliste und Titel | Sebastian, vor der Veröffentlichung (Budget 200 bis 350 €) | `03-produktion.md` (Rechtliches, Kosten) |
 | F1 | Test mit fünf Fremden (Prolog und Welt 1 bis R4, Telemetrie und Beobachtungsbogen) ist nie gelaufen; davon hängen P3 und P9 ab. Ablauf und Vorlesetext: `test/tester-anleitung.md` | Sebastian sucht Tester, Claude wertet mit `tools/telemetrie_auswertung.py` aus | `test/beobachtungsbogen.md`, `03-produktion.md` (Testen) |
 | P3 | Zwei-Klick-Steuerung bestätigen oder doch eine Verbenleiste | Sebastian nach dem ersten Test | `05-spielsysteme.md` (UI) |
-| P4 | Vollvertonung oder Brabbel-Laute. Stand 12. Dezember 2026: Das Spiel ist in beiden Sprachen voll vertont (Fish Drama 3; Englisch seit PR #116, Lippensync-Kurven PR #117). Die Textänderungen aus den Prüffunden (PR #120) sind am 12. Dezember nachvertont: 64 betroffene Gespräche ganz neu (DE 14, EN 50) und 303 Einzelsätze, Fassungen von Sebastian auf der Hörseite gewählt, Übergänge auf Tonhöhe und Lautheit geprüft (`04-audio.md`) | Sebastian: förmlich festlegen, ob die Vollvertonung bleibt (spätestens zu Beginn von Stufe 5); die Wahl der 251 englischen Nebenfiguren-Zeilen vom 10. Dezember (erster Reiter der Hörseite) steht noch aus | `03-produktion.md`, `04-audio.md` |
+| P4 | Vollvertonung oder Brabbel-Laute. Stand 12. Dezember 2026: Das Spiel ist in beiden Sprachen voll vertont (Fish Drama 3; Englisch seit PR #116, Lippensync-Kurven PR #117). Die Textänderungen aus den Prüffunden (PR #120) sind am 12. Dezember nachvertont: 64 betroffene Gespräche ganz neu (DE 14, EN 50) und 303 Einzelsätze, Fassungen von Sebastian auf der Hörseite gewählt, Übergänge auf Tonhöhe und Lautheit geprüft (`04-audio.md`). Die 251 englischen Nebenfiguren-Zeilen vom 10. Dezember sind erledigt: 60 mit den Prüffunden, 191 am 12. Dezember nach Messung übernommen (85 davon mit Klangvorlage nachgebessert, Lautheit bei 27 angeglichen) | Sebastian: förmlich festlegen, ob die Vollvertonung bleibt (spätestens zu Beginn von Stufe 5) | `03-produktion.md`, `04-audio.md` |
 
 ## Vor der Steam-Seite auffrischen
 
