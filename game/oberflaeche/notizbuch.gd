@@ -58,13 +58,21 @@ func _ready() -> void:
 	_rolle.add_child(_inhalt)
 	_zurueck = _knopf(wurzel, "UI_SEITE_ZURUECK", Vector2(16, 256))
 	_zurueck.pressed.connect(func(): blaettern(-1))
-	_weiter = _knopf(wurzel, "UI_SEITE_WEITER", Vector2(380, 256))
-	_weiter.pressed.connect(func(): blaettern(1))
-	var zu := _knopf(wurzel, "UI_SCHLIESSEN", Vector2(200, 256))
+	# Schließen, Zeigen, Weiter in einer Reihe mit festem Abstand: Mit großer Schrift liefen die Wörter
+	# bei festen Positionen ineinander (Prüffund 64, „SchließenZeigen“)
+	var reihe := HBoxContainer.new()
+	reihe.position = Vector2(208, 260)
+	reihe.size = Vector2(290, 0)
+	reihe.alignment = BoxContainer.ALIGNMENT_END
+	reihe.add_theme_constant_override("separation", 18)
+	wurzel.add_child(reihe)
+	var zu := _knopf(reihe, "UI_SCHLIESSEN", Vector2.ZERO)
 	zu.pressed.connect(schliessen)
 	# „Zeigen“: nimmt das Notizbuch in die Hand, dann das Ziel anklicken (FBI-Agent, Hyäne, Geier)
-	var zeigen_knopf := _knopf(wurzel, "UI_NOTIZBUCH_ZEIGEN", Vector2(290, 256))
+	var zeigen_knopf := _knopf(reihe, "UI_NOTIZBUCH_ZEIGEN", Vector2.ZERO)
 	zeigen_knopf.pressed.connect(_zeigen_in_die_hand)
+	_weiter = _knopf(reihe, "UI_SEITE_WEITER", Vector2.ZERO)
+	_weiter.pressed.connect(func(): blaettern(1))
 	zeigen()
 
 

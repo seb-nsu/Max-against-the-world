@@ -99,9 +99,15 @@ func _lauf() -> void:
 	for sn in ["Kochloeffel", "Socke", "Eimer", "Zeugnis", "ZiegenfellVorleger", "Ketchup"]:
 		spiel.geben(sn)
 	inv.is_restoring = false
+	# Zeiger in die Mitte: oben klappte er die Leiste über die Kopfzeilen der Tasche auf
+	var mitte := InputEventMouseMotion.new()
+	mitte.position = Vector2(320, 200)
+	mitte.global_position = mitte.position
+	Input.parse_input_event(mitte)
 	root.get_node("R").goto_room("Dachboden")
 	await _warte(4.0)
 	var tasche = load("res://skripte/reisetasche.gd").new(1)  # erst zur Laufzeit: braucht die Autoloads
+	root.get_node("G").block()  # wie Spiel.reisetasche_packen: Leiste zu, sonst lag sie über den Kopfzeilen
 	spiel.hud.visible = false
 	var n = spiel.REISETASCHE.instantiate()
 	spiel.add_child(n)
@@ -111,6 +117,7 @@ func _lauf() -> void:
 	await _foto("foto_4_reisetasche")
 	n.queue_free()
 	spiel.hud.visible = true
+	root.get_node("G").unblock()
 	einst.setze("grosse_schrift", false)
 	einst.setze("steuerung_hinweis", hinweis_vorher)
 	quit(0)
