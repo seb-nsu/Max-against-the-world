@@ -12,15 +12,16 @@ extends CQMinispiel
 const ARENA := Rect2(0, 0, 640, 360)
 const PANEL := Rect2(0, 194, 640, 166)
 ## In der Szene: Boden, erste Linie, Abstand der Linien, Mauer (Steinkante der Bahn), Max, Pixel
-const BODEN := 174.0
-const LINIE_X := 214.0
-const LINIE_AB := 50.0
-const MAUER_X := 462.0
-const MAX_X := 120.0
-const PIXEL_X := 58.0
+const BODEN := 182.0
+const LINIE_X := 126.0
+const LINIE_AB := 40.0
+const MAUER_X := 320.0
+const MAX_X := 76.0
+const PIXEL_X := 24.0
 const FIGUR_GROESSE := Vector2(28, 58)
 ## Maßstab der gemalten Figuren (Bogenhöhe 200 -> 64 Pixel)
-const MASS := 0.5
+## Maßstab wie im Stadion an der Sprunggrube (Tiefe 0,8 bis 1,0, dort 0,82)
+const MASS := 0.82
 const GOLD := Color("fee761")
 const HIMMEL := Color("9fd3e8")
 const SAND := Color("d6b46a")
@@ -31,13 +32,14 @@ const KOEPFE := 28
 const PUBLIKUM := preload("res://grafik/ambiente/w2_publikum_einschlafen.png")
 ## Hintergrund: Ausschnitt aus dem Stadion (Ränge mit Publikum und Sand)
 const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
-## 16 Pixel tiefer angesetzt, damit der Sand über dem Konter-Panel liegt
-const STADION_AUSSCHNITT := Rect2(608, 16, 640, 344)
+## Die Sandgrube des Stadions (Rede-Ringen in der Sandgrube), Bild 1:1 wie im Raum
+## 50 Pixel Himmel oben weggelassen, damit die Grube über dem Konter-Panel liegt
+const STADION_AUSSCHNITT := Rect2(130, 50, 640, 310)
 const KREIDE := Color(1, 1, 1, 0.75)
 const STEIN := Color("d9cdb0")
 const STEIN_DUNKEL := Color("9c8a6c")
 const PUBLIKUM_BILD := Vector2(90, 81)
-const PUBLIKUM_POS := Vector2(0, 132)
+const PUBLIKUM_POS := Vector2(520, 100)
 
 var ringen: CQRedeRingen
 ## Konter-Nummer → Zeilen-ID des Konters
@@ -59,7 +61,8 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 	texte = konter_texte
 	_cicero_x = _x_der_linie(r.linie)
 	_arena = szene_anlegen(_zeichnen)
-	var p := STIL.panel(PANEL.position, PANEL.size)
+	_arena.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var p := leiste(PANEL.position, PANEL.size)
 	add_child(p)
 	var titel := STIL.label(tr("UI_MS_RINGEN_TITEL"), 9, STIL.GELB)
 	titel.position = Vector2(8, 1)
@@ -70,7 +73,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 	var hoehe := minf(25.0, (PANEL.size.y - 21.0) / maxf(1.0, r.konter.size()))
 	for i in r.konter.size():
 		var k: int = r.konter[i]
-		var knopf := STIL.knopf(tr(texte.get(k, "")), 8)
+		var knopf := textknopf(tr(texte.get(k, "")), 9)
 		knopf.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		knopf.clip_text = true
 		knopf.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -85,7 +88,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 
 ## Sprechblasen von Max und Cicero über ihre Figuren in der Grube legen.
 func blasen_setzen() -> void:
-	var kopf := ARENA.position.y + BODEN - 200.0 * MASS - 4.0
+	var kopf := ARENA.position.y + BODEN - 190.0 * MASS
 	blase("Max", Vector2(ARENA.position.x + MAX_X, kopf))
 	blase("Cicero", Vector2(ARENA.position.x + _cicero_x, kopf))
 
@@ -204,11 +207,11 @@ func _zeichnen() -> void:
 			Rect2(Vector2.ZERO, ARENA.size), Color(Color("f08a4b"), 0.45 * sin(_sonne * PI))
 		)
 	if _jubel > 0.0:  # Jubel: die Ränge leuchten kurz auf
-		a.draw_rect(Rect2(0, 0, breite, 190), Color(GOLD, 0.22 * minf(1.0, _jubel)))
+		a.draw_rect(Rect2(0, 0, breite, 180), Color(GOLD, 0.22 * minf(1.0, _jubel)))
 	if _schlaf:
-		for x in [200.0, 420.0]:
+		for x in [160.0, 420.0]:
 			a.draw_string(
-				schrift(), Vector2(x, 120), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE
+				schrift(), Vector2(x, 24), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE
 			)
 	# Schrittlinien mit Kreide in den Sand gezogen, schräg wie der Boden; die Nummer davor
 	for l in range(1, CQRedeRingen.LINIEN + 1):
@@ -219,18 +222,18 @@ func _zeichnen() -> void:
 			a.draw_colored_polygon(
 				PackedVector2Array(
 					[
-						Vector2(x - 22, BODEN - 10),
-						Vector2(x + 18, BODEN - 10),
-						Vector2(x + 12, BODEN + 12),
-						Vector2(x - 28, BODEN + 12)
+						Vector2(x - 16, BODEN - 24),
+						Vector2(x + 16, BODEN - 24),
+						Vector2(x + 12, BODEN + 4),
+						Vector2(x - 20, BODEN + 4)
 					]
 				),
 				Color(GOLD, minf(0.6, gold))
 			)
-		a.draw_line(Vector2(x + 3, BODEN - 10), Vector2(x - 3, BODEN + 12), farbe, 2.0)
+		a.draw_line(Vector2(x + 3, BODEN - 24), Vector2(x - 2, BODEN + 4), farbe, 2.0)
 		a.draw_string(
 			schrift(),
-			Vector2(x - 9, BODEN + 21),
+			Vector2(x + 4, BODEN - 22),
 			str(l),
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
@@ -240,32 +243,32 @@ func _zeichnen() -> void:
 	# Mauer: niedrige Steinbrüstung wie die Einfassung der Bahn
 	var glanz := minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0)
 	for j in 3:
-		var stein := Rect2(MAUER_X - 2 + j * 2, BODEN - 22 + j * 10, 14, 10)
+		var stein := Rect2(MAUER_X - 2 + j * 2, BODEN - 32 + j * 12, 16, 12)
 		a.draw_rect(stein, STEIN.lerp(GOLD, glanz))
 		a.draw_rect(stein, STEIN_DUNKEL, false, 1.0)
 	if _schlaf:
 		publikum_zeichnen(a)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
 	var pix := "schlafen" if _schlaf else "idle"
-	schatten(a, Vector2(PIXEL_X, BODEN + 10), 44.0)
-	figur_bild(a, Vector2(PIXEL_X, BODEN + 10), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
+	schatten(a, Vector2(PIXEL_X, BODEN + 6), 60.0)
+	figur_bild(a, Vector2(PIXEL_X, BODEN + 6), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
 	if _schlaf:
 		a.draw_string(
 			schrift(),
-			Vector2(PIXEL_X - 6, BODEN - 30),
+			Vector2(PIXEL_X - 6, BODEN - 50),
 			"z z",
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
 			10,
 			Color.WHITE
 		)
-	schatten(a, Vector2(MAX_X, BODEN), 44.0)
+	schatten(a, Vector2(MAX_X, BODEN), 60.0)
 	figur_bild(a, Vector2(MAX_X, BODEN), "max", "idle", takt("max", "idle"), 200.0 * MASS)
 	var kippt := 0.0
 	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:
 		kippt = 0.25 * signf(_x_der_linie(ringen.linie) - _cicero_x)  # stolpert in Laufrichtung
 	var cic := "rede" if kippt == 0.0 else "idle"
-	schatten(a, Vector2(_cicero_x, BODEN), 44.0)
+	schatten(a, Vector2(_cicero_x, BODEN), 60.0)
 	figur_bild(
 		a, Vector2(_cicero_x, BODEN), "cicero", cic, takt("cicero", cic), 200.0 * MASS, true, kippt
 	)

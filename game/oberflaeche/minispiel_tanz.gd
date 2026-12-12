@@ -29,17 +29,18 @@ const BODEN := 280.0
 const TANZFLAECHE := [Vector2(238, 230), Vector2(405, 230), Vector2(432, 272), Vector2(212, 272)]
 ## Plätze der Zombies auf der Tanzfläche (hintere Reihe etwas kleiner) und Max am Rand
 const PLAETZE := [
-	Vector3(268, 242, 0.9),
-	Vector3(322, 242, 0.9),
-	Vector3(376, 242, 0.9),
-	Vector3(244, 268, 1.0),
-	Vector3(322, 268, 1.0),
-	Vector3(400, 268, 1.0)
+	Vector3(270, 240, 0.94),
+	Vector3(322, 240, 0.94),
+	Vector3(374, 240, 0.94),
+	Vector3(244, 266, 1.0),
+	Vector3(322, 266, 1.0),
+	Vector3(400, 266, 1.0)
 ]
 const MAX_PLATZ := Vector2(150, 282)
 ## Hintergrund: Ausschnitt aus dem Musikvideo-Friedhof, Maßstab der gemalten Figuren
 const FRIEDHOF := preload("res://grafik/hintergruende/w4_bg_friedhof_v01.png")
-const MASS := 0.5
+## Maßstab wie im Friedhofsraum an der Tanzfläche (Skala 0,85, Tiefe 0,8)
+const MASS := 0.68
 
 var tanz: CQZombieTanz
 
@@ -63,7 +64,7 @@ var ohne_rhythmus := false
 func zeigen(t: CQZombieTanz) -> void:
 	tanz = t
 	_bild = szene_anlegen(_bild_zeichnen)
-	_fenster = STIL.panel(FENSTER.position, FENSTER.size)
+	_fenster = leiste(FENSTER.position, FENSTER.size)
 	add_child(_fenster)
 	var titel := STIL.label(tr("UI_MS_TANZ_TITEL"), 9, STIL.GELB)
 	titel.position = Vector2(8, 1)
@@ -76,7 +77,7 @@ func zeigen(t: CQZombieTanz) -> void:
 	_fenster.add_child(_leiste)
 	# Rückmeldung groß über der Tanzfläche, im Bild
 	_rueckmeldung = STIL.label("", 10)
-	_rueckmeldung.position = Vector2(80, 128)
+	_rueckmeldung.position = Vector2(80, 56)
 	_rueckmeldung.size = Vector2(480, 18)
 	_rueckmeldung.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rueckmeldung.add_theme_constant_override("outline_size", 4)
@@ -87,14 +88,14 @@ func zeigen(t: CQZombieTanz) -> void:
 	hilfe.size = Vector2(FENSTER.size.x - 16, 14)
 	hilfe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fenster.add_child(hilfe)
-	var ohne := STIL.knopf(tr("UI_MS_TANZ_OHNE_RHYTHMUS"), 8)
+	var ohne := textknopf(tr("UI_MS_TANZ_OHNE_RHYTHMUS"), 8)
 	ohne.position = Vector2(FENSTER.size.x - 168, 1)
 	ohne.size = Vector2(160, 16)
 	ohne.focus_mode = Control.FOCUS_NONE  # Leertaste und Enter bleiben fürs Auftreten
 	ohne.pressed.connect(_ohne_rhythmus)
 	_fenster.add_child(ohne)
-	blase("Max", MAX_PLATZ + Vector2(0, -104))
-	blase("Zombie", Vector2(322, 242 - 96))
+	blase("Max", MAX_PLATZ + Vector2(0, -190 * MASS))
+	blase("Zombie", Vector2(322, 240 - 190 * MASS))
 
 
 ## Eine Runde tanzen: true, wenn die Zombies übereinander liegen. Im Testmodus kommt der Ausgang
@@ -241,7 +242,7 @@ func _bild_zeichnen() -> void:
 			if _haufen <= 0.0:
 				b.draw_string(
 					schrift(),
-					Vector2(x - 6, y - 100 * p.z),
+					Vector2(x - 6, y - 196 * MASS * p.z - 4),
 					"?!",
 					HORIZONTAL_ALIGNMENT_LEFT,
 					-1,
@@ -254,7 +255,7 @@ func _bild_zeichnen() -> void:
 			dreh = lerpf(dreh, PI / 2.0 * (1.0 if i % 2 == 0 else -1.0), _haufen)
 			hoch = _haufen * i * 7.0
 			x_wiegen *= 1.0 - _haufen
-		schatten(b, Vector2(x, y), 40.0 * p.z, 0.4 - hoch * 0.02)
+		schatten(b, Vector2(x, y), 50.0 * p.z, 0.4 - hoch * 0.02)
 		figur_bild(
 			b,
 			Vector2(x + x_wiegen, y - hoch),
@@ -266,7 +267,7 @@ func _bild_zeichnen() -> void:
 			dreh
 		)
 	# Max am Rand der Tanzfläche: springt bei jedem eigenen Schritt
-	schatten(b, MAX_PLATZ, 40.0)
+	schatten(b, MAX_PLATZ, 50.0)
 	figur_bild(
 		b,
 		MAX_PLATZ - Vector2(0, _schritt_blitz * 10.0),

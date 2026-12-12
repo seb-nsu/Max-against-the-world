@@ -241,3 +241,28 @@ func szene_anlegen(zeichnen: Callable) -> Control:
 	s.draw.connect(zeichnen)
 	add_child(s)
 	return s
+
+
+## Leiste wie die Gesprächsauswahl des Spiels: dunkles Band ohne Rahmen über die ganze Breite
+## (Sebastian 12.12.: die Menüs der Minispiele wirkten wie ein eigenes Programm).
+static func leiste(pos: Vector2, groesse: Vector2) -> Panel:
+	var p := STIL.panel(pos, groesse)
+	var s := STIL.flaeche(STIL.DUNKEL, STIL.DUNKEL, 0)
+	p.add_theme_stylebox_override("panel", s)
+	return p
+
+
+## Knopf als Textzeile wie eine Gesprächsoption: weiße Schrift ohne Kasten, gelb unter dem Zeiger
+## oder mit Fokus, eingerastet orange (Winkel), gesperrt grau.
+static func textknopf(text: String, groesse := 10) -> Button:
+	var k := STIL.knopf(text, groesse)
+	var leer := StyleBoxEmpty.new()
+	leer.content_margin_left = 2
+	leer.content_margin_right = 2
+	for zustand in ["normal", "hover", "focus", "pressed", "disabled", "hover_pressed"]:
+		k.add_theme_stylebox_override(zustand, leer)
+	k.add_theme_color_override("font_color", Color.WHITE)
+	k.add_theme_color_override("font_pressed_color", STIL.ORANGE)
+	k.add_theme_color_override("font_hover_pressed_color", STIL.ORANGE)
+	k.add_theme_color_override("font_disabled_color", STIL.HOVER)
+	return k

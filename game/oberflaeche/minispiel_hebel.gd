@@ -12,12 +12,14 @@ extends CQMinispiel
 const FENSTER := Rect2(0, 254, 640, 106)
 const BILD := Rect2(0, 0, 640, 360)
 ## Hebel in der Szene: links vor der Sprunggrube des Stadions
-const DREHPUNKT := Vector2(136, 204)
-const ARM := 64.0
+const DREHPUNKT := Vector2(112, 206)
+const ARM := 80.0
 ## Sprunggrube im Hintergrundbild (innen) und die Fahne, hinter der Max landen soll
 const GRUBE_X := 196.0
 const GRUBE_BREITE := 236.0
 const BODEN_Y := 236.0
+## Archimedes steht rechts vor dem Kampfrichterzelt (links verdeckte ihn der Korb)
+const ARCHIMEDES_X := 484.0
 ## Neigung des Balkens je Winkelstufe (Grad): Der Korb hinten steht höher, je steiler
 const NEIGUNG := [10.0, 22.0, 34.0]
 const FELD := 30
@@ -28,7 +30,8 @@ const GRUBE := Color("c49a52")
 const HOLZ := Color("8b5a2b")
 ## Hintergrund: Ausschnitt aus dem Stadion, Maßstab der gemalten Figuren
 const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
-const MASS := 0.5
+## Maßstab wie im Stadion an der Sprunggrube (Tiefe 0,8 bis 1,0, dort 0,82)
+const MASS := 0.82
 const KORB_FARBE := Color("b0895a")
 const KORB_DUNKEL := Color("6e5134")
 
@@ -55,7 +58,8 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 	hebel = h
 	taschen = in_taschen.duplicate()
 	_bild = szene_anlegen(_zeichnen)
-	_fenster = STIL.panel(FENSTER.position, FENSTER.size)
+	_bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_fenster = leiste(FENSTER.position, FENSTER.size)
 	add_child(_fenster)
 	var titel := STIL.label(tr("UI_MS_HEBEL_TITEL"), 9, STIL.GELB)
 	titel.position = Vector2(8, 1)
@@ -68,7 +72,7 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 	wl.position = Vector2(412, 2)
 	_fenster.add_child(wl)
 	for i in CQHebel.WINKEL.size():
-		var w := STIL.knopf(tr("UI_MS_WINKEL_" + str(CQHebel.WINKEL_NAMEN[i]).to_upper()), 8)
+		var w := textknopf(tr("UI_MS_WINKEL_" + str(CQHebel.WINKEL_NAMEN[i]).to_upper()), 8)
 		w.toggle_mode = true
 		w.pressed.connect(zug_melden.bind(["winkel", i]))
 		_fenster.add_child(w)  # erst im Baum gilt die Schrift des Themas
@@ -92,14 +96,14 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 		_knoepfe["sprung"].grab_focus.call_deferred()
 	# Archimedes steht im Raum dahinter; seine Kommentare kommen in die freie Fläche zwischen Taschen und
 	# Korb (über dem Hebel liefen zwei Zeilen aus dem Bild und über die Knöpfe, Prüffund 64)
-	blase("Archimedes", Vector2(26, BODEN_Y - 104))
-	blase("Max", Vector2(200, 100))
+	blase("Archimedes", Vector2(ARCHIMEDES_X, BODEN_Y - 180 * MASS))
+	blase("Max", Vector2(DREHPUNKT.x + ARM, BODEN_Y - 200 * MASS))
 
 
 func _knopf(
 	zug_name: String, text_key: String, pos: Vector2, groesse: Vector2, schrift_groesse: int
 ) -> void:
-	var k := STIL.knopf(tr(text_key), schrift_groesse)
+	var k := textknopf(tr(text_key), schrift_groesse)
 	k.pressed.connect(zug_melden.bind([zug_name]))
 	_fenster.add_child(k)
 	k.position = pos
@@ -240,10 +244,15 @@ func _zeichnen() -> void:
 		),
 		Color("e43b44")
 	)
-	# Archimedes schaut links neben dem Hebel zu
-	schatten(b, Vector2(26, boden), 40.0)
+	# Archimedes schaut rechts vor dem Kampfrichterzelt zu
+	schatten(b, Vector2(ARCHIMEDES_X, boden), 56.0)
 	figur_bild(
-		b, Vector2(46, boden), "archimedes", "idle", takt("archimedes", "idle"), 198.0 * MASS
+		b,
+		Vector2(ARCHIMEDES_X, boden),
+		"archimedes",
+		"idle",
+		takt("archimedes", "idle"),
+		198.0 * MASS
 	)
 	# Balken: vor dem Absprung steht der Korb hinten hoch, danach schlägt er um
 	var grad: float = NEIGUNG[hebel.winkel]
@@ -271,16 +280,16 @@ func _zeichnen() -> void:
 	b.draw_line(hinten, vorne, HOLZ, 5.0)
 	b.draw_line(hinten + Vector2(0, -1), vorne + Vector2(0, -1), HOLZ.lightened(0.25), 1.0)
 	b.draw_circle(DREHPUNKT, 3.0, FIGUR_RAND)
-	_korb_zeichnen(b, hinten)
+	_korb_zeichnen(b, hinten, grad)
 	# Max vorne auf dem Balken oder im Flug
 	var max_pos := vorne
 	if _flug >= 0.0:
 		# oberes Ende nach dem Umschlagen
 		var start := DREHPUNKT + Vector2.from_angle(deg_to_rad(-NEIGUNG[hebel.winkel])) * ARM
 		var ziel_x := lerpf(start.x, GRUBE_X + GRUBE_BREITE * _flug_ziel, _flug)
-		var hoehe := sin(PI * _flug) * (16.0 + 60.0 * _flug_ziel)
+		var hoehe := sin(PI * _flug) * (24.0 + 70.0 * _flug_ziel)
 		max_pos = Vector2(ziel_x, lerpf(start.y, boden, _flug) - hoehe)
-		schatten(b, Vector2(ziel_x, boden), 40.0, 0.2 + 0.2 * _flug)
+		schatten(b, Vector2(ziel_x, boden), 56.0, 0.2 + 0.2 * _flug)
 		var bilder := 17
 		figur_bild(
 			b, max_pos, "max", "katapult", mini(int(_flug * bilder), bilder - 1), 200.0 * MASS
@@ -289,48 +298,47 @@ func _zeichnen() -> void:
 		figur_bild(b, max_pos, "max", "idle", takt("max", "idle"), 200.0 * MASS)
 
 
-## Geflochtener Korb hinten am Balken; darin liegen die Gegenstände selbst (statt einer Zahl)
-func _korb_zeichnen(b: CanvasItem, hinten: Vector2) -> void:
-	var unten := hinten + Vector2(0, -2)
+## Geflochtener Korb hinten auf dem Balken (steht auf ihm und kippt mit); darin liegen die
+## Gegenstände selbst statt einer Zahl
+func _korb_zeichnen(b: CanvasItem, hinten: Vector2, grad: float) -> void:
 	var breit := 40.0
 	var hoch := 24.0
 	var dinge: Array = hebel.korb
+	var w := deg_to_rad(grad)
+	b.draw_set_transform(hinten + Vector2(12, 0).rotated(w), w, Vector2.ONE)
+	var boden := -3.0  # Oberkante des Balkens
 	# Gegenstände ragen oben aus dem Korb, leicht versetzt übereinander
 	for j in dinge.size():
 		var tex: Texture2D = _bild_je_id.get(dinge[j])
 		if tex == null:
 			continue
 		var g := 22.0
-		var x := unten.x - breit / 2.0 + 4.0 + fmod(j * 11.0, breit - g - 4.0)
-		var y := unten.y - hoch - g * 0.55 - floorf(j / 3.0) * 6.0
+		var x := -breit / 2.0 + 3.0 + fmod(j * 11.0, breit - g - 4.0)
+		var y := boden - hoch - g * 0.5 - floorf(j / 3.0) * 6.0
 		b.draw_texture_rect(tex, Rect2(x, y, g, g), false)
 	var korb := PackedVector2Array(
 		[
-			unten + Vector2(-breit / 2.0, -hoch),
-			unten + Vector2(breit / 2.0, -hoch),
-			unten + Vector2(breit / 2.0 - 5.0, 0),
-			unten + Vector2(-breit / 2.0 + 5.0, 0)
+			Vector2(-breit / 2.0, boden - hoch),
+			Vector2(breit / 2.0, boden - hoch),
+			Vector2(breit / 2.0 - 5.0, boden),
+			Vector2(-breit / 2.0 + 5.0, boden)
 		]
 	)
 	b.draw_colored_polygon(korb, KORB_FARBE)
 	for r in 4:  # Flechtwerk
-		var y := unten.y - hoch + 5.0 + r * 5.0
+		var y := boden - hoch + 5.0 + r * 5.0
 		b.draw_line(
-			Vector2(unten.x - breit / 2.0 + 2.0 + r, y),
-			Vector2(unten.x + breit / 2.0 - 2.0 - r, y),
-			KORB_DUNKEL,
-			1.0
+			Vector2(-breit / 2.0 + 2.0 + r, y), Vector2(breit / 2.0 - 2.0 - r, y), KORB_DUNKEL, 1.0
 		)
 	for k in 6:
-		var x := unten.x - breit / 2.0 + 5.0 + k * 6.0
-		b.draw_line(
-			Vector2(x, unten.y - hoch), Vector2(x + (k - 2.5) * 0.6, unten.y), KORB_DUNKEL, 1.0
-		)
+		var x := -breit / 2.0 + 5.0 + k * 6.0
+		b.draw_line(Vector2(x, boden - hoch), Vector2(x + (k - 2.5) * 0.6, boden), KORB_DUNKEL, 1.0)
 	korb.append(korb[0])
 	b.draw_polyline(korb, FIGUR_RAND, 1.0)
 	b.draw_line(
-		unten + Vector2(-breit / 2.0 - 1, -hoch),
-		unten + Vector2(breit / 2.0 + 1, -hoch),
+		Vector2(-breit / 2.0 - 1, boden - hoch),
+		Vector2(breit / 2.0 + 1, boden - hoch),
 		KORB_DUNKEL,
 		2.0
 	)
+	b.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
