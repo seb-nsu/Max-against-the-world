@@ -53,16 +53,18 @@ FEST = {
     # Beine bei walk_speed 110 mit etwa 45 ms je Bild laufen (statt 70 ms), nahe am Takt des Seitengangs (30 ms)
     ("pixel", "gehen_vorn"): (40, "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2)"),
     ("pixel", "gehen_hinten"): (40, "Weg nach hinten: wie gehen_vorn (CX-2)"),
+    ("pixel_ziege", "gehen"): (70, "Prüffund 1410, Sebastian 12.12.: der schnelle Takt (30 ms) passte nicht, der langsame "
+                                  "schon; 80 ms je Bild bei Pixels 110 px/s, die kurzen Beine gleiten dabei etwas"),
     # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
     # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
-    ("max", "gehen_vorn"): (108, "Weg nach vorn: neuer Gang 12.12.2026 mit 90 ms je Bild; 108 px hält wie walk "
-                              "150 px/s bei Beinfaktor 1 (Sebastian: mit 60 ms zu schnell)"),
+    ("max", "gehen_vorn"): (86, "Weg nach vorn: neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
+                             "zu schnell); senkrecht gilt 0,6 × 150 px/s (CQFigur.TIEFE_TEMPO), 86 px halten Beinfaktor 1"),
     ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
     ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
                                      "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
-    ("max_kaesemann", "gehen_vorn"): (108, "wie Max"),
+    ("max_kaesemann", "gehen_vorn"): (86, "wie Max"),
     ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
-    ("max_pilz", "gehen_vorn"): (108, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
+    ("max_pilz", "gehen_vorn"): (86, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }

@@ -250,8 +250,9 @@ def nr_1410():
     a = S[..., 3] > 0
     UMRISS = (38, 43, 68, 255)
     # Beinzonen im Ruhebild: x von, x bis, erste Beinzeile (darüber Körper), Phase im Zyklus (Bilder), nahe Seite
-    beine = {"hinten_nah": (28, 41, 53, 0, True), "vorn_nah": (75, 86, 53, 2, True),
-             "hinten_fern": (41, 52, 55, 4, False), "vorn_fern": (64, 75, 55, 6, False)}
+    # (12.12. abends: vorn nah ist das Bein bei x 64–75, es reicht bis zur untersten Zeile; vorher vertauscht)
+    beine = {"hinten_nah": (28, 41, 53, 0, True), "vorn_nah": (64, 77, 54, 2, True),
+             "hinten_fern": (41, 52, 54, 4, False), "vorn_fern": (77, 87, 54, 6, False)}
     stuecke, ansatz = {}, {}
     koerper = S.copy()
     for name, (x0, x1, oben, _, _) in beine.items():
@@ -266,23 +267,46 @@ def nr_1410():
         an[oben - 4:oben, x0:x1] = S[oben - 4:oben, x0:x1]       # Ansatz unter dem Fell, liegt hinter dem Körper
         ansatz[name] = an
         koerper[m] = 0
-        # Körper unten schließen, wo das Bein abging
-        for x in range(x0, x1):
+        # Körper unten schließen, wo ein nahes Bein abging (ferne Beine liegen dahinter und schließen selbst)
+        for x in (range(x0, x1) if beine[name][4] else ()):
             if a[oben - 1, x] and m[oben, x]:
                 koerper[oben, x] = UMRISS
-    stand, schwung, weg = 5, 3, 12   # 12 px Standweg = 24 px je Zyklus, wie Pixels Katzengang (walk_speed 110)
+    # Sebastian 12.12. 16:12: die Beine müssen fest am Körper ansitzen, und der Gang war zu schnell. Deshalb
+    # werden die Beine nicht mehr verschoben, sondern um die Hüfte geschert: die oberste Zeile bleibt am Körper
+    # (und federt mit ihm), nach unten wächst der Versatz bis zum Fuß; im Schwung wird das Bein von unten gestaucht.
+    stand, schwung, weg = 5, 3, 10
     hub = [2, 3, 2]
     federn = [0, -1, -1, 0, 0, -1, -1, 0]
+    BODEN = int(np.nonzero(a.any(1))[0].max())
 
     def lage(name, f):
         ph = (f - beine[name][3]) % 8
         if ph < stand:
-            return round(weg / 2 - weg * ph / (stand - 1)), 0
+            return weg / 2 - weg * ph / (stand - 1), 0
         k = ph - stand + 1
-        return round(-weg / 2 + weg * k / (schwung + 1)), -hub[k - 1]
+        return -weg / 2 + weg * k / (schwung + 1), hub[k - 1]
 
-    def legen(n, bild, dx, dy, vorne):
-        st = np.roll(np.roll(bild, dx, 1), dy, 0)
+    def bein(name, f):
+        x0, x1, oben, _, _ = beine[name]
+        hufte = oben - 4
+        st = stuecke[name].copy()
+        st[hufte:oben] = ansatz[name][hufte:oben]
+        dx, hoch = lage(name, f)
+        aus = np.zeros_like(S)
+        # Zielzeile -> Quellzeile (umgekehrt abgebildet, damit beim Stauchen keine Zeile leer bleibt)
+        quellen = np.arange(hufte, BODEN + 1)
+        tt = (quellen - hufte) / (BODEN - hufte)
+        ziele = quellen + federn[f] * (1 - tt) - hoch * tt
+        for yy in range(hufte - 1, BODEN + 1):
+            if yy < ziele[0] - 0.5 or yy > ziele[-1] + 0.5:
+                continue
+            i = int(np.argmin(np.abs(ziele - yy)))
+            neu_z = np.roll(st[quellen[i]], round(dx * tt[i]), 0)
+            m = neu_z[..., 3] > 0
+            aus[yy][m] = neu_z[m]
+        return aus
+
+    def legen(n, st, vorne):
         m = st[..., 3] > 0
         if not vorne:
             m &= n[..., 3] == 0
@@ -290,18 +314,62 @@ def nr_1410():
 
     for f in range(8):
         n = np.zeros_like(S)
-        k = np.roll(koerper, federn[f], 0)
-        legen(n, k, 0, 0, True)
-        for name in beine:                                   # Ansätze und ferne Beine hinter den Körper
-            dx, dy = lage(name, f)
-            legen(n, ansatz[name], dx, dy, False)
+        legen(n, np.roll(koerper, federn[f], 0), True)
+        for name in beine:                                   # ferne Beine hinter den Körper
             if not beine[name][4]:
-                legen(n, stuecke[name], dx, dy, False)
+                legen(n, bein(name, f), False)
         for name in ("hinten_nah", "vorn_nah"):              # nahe Beine vor den Körper
-            dx, dy = lage(name, f)
-            legen(n, stuecke[name], dx, dy, True)
+            legen(n, bein(name, f), True)
         b.put("gehen", f, n)
-    b.anim("gehen")["ms"] = 30       # wie Pixels walk; CQFigur passt das Beintempo über schritt_px an
+    b.anim("gehen")["ms"] = 80       # Sebastian 12.12.: 30 ms zu schnell, die langsame Fassung passte
+
+
+def _verschieben(c, dx):
+    n = np.zeros_like(c)
+    if dx >= 0:
+        n[:, dx:] = c[:, :c.shape[1] - dx]
+    else:
+        n[:, :dx] = c[:, -dx:]
+    return n
+
+
+def _entsprenkeln(c, palette):
+    """Einzelne dunkle Sprenkel im Inneren (Reste der Verkleinerung) durch die Nachbarfarbe ersetzen und alle Farben
+    auf die nächste Farbe der Ruhebild-Palette setzen, damit die Bilder farblich zum Ruhebild passen."""
+    n = c.copy()
+    a = c[..., 3] > 0
+    rgb = c[..., :3].astype(int)
+    dunkel = a & (rgb.sum(2) < 200)
+    innen = ndimage.binary_erosion(a, np.ones((3, 3)))
+    nachbarn = ndimage.convolve(dunkel.astype(int), np.ones((3, 3), int), mode="constant") - dunkel
+    sprenkel = dunkel & innen & (nachbarn <= 1)
+    for y, x in zip(*np.nonzero(sprenkel)):
+        feld = rgb[y - 1:y + 2, x - 1:x + 2].reshape(-1, 3)
+        hell = feld[feld.sum(1) >= 200]
+        if len(hell):
+            n[y, x, :3] = np.median(hell, 0).astype(np.uint8)
+    pal = palette.astype(int)
+    farben = n[..., :3].reshape(-1, 3).astype(int)
+    idx = np.argmin(((farben[:, None, :] - pal[None, :, :]) ** 2).sum(2), 1)
+    n[..., :3] = np.where(a[..., None], pal[idx].reshape(n.shape[0], n.shape[1], 3), n[..., :3]).astype(np.uint8)
+    return n
+
+
+def nr_944():
+    """Smaugi kram_hergeben (Sebastian 12.12. 16:12: das Kännchen sprang, die Bilder wirkten mit den schwarzen
+    Stellen farblich anders als das Ruhebild). Bild 0 ist wieder das gemalte Bücken zum Kännchen am Boden, um 23 px
+    nach rechts unter Bild 1 gesetzt (Schwanz und Sitzfläche deckungsgleich, Codex-Fund); danach alle sechs Bilder
+    5 px nach links, damit sie auf dem Ruhebild sitzen. Sprenkel weg, Farben auf die Ruhebild-Palette."""
+    b = bogen("smaugi")
+    S = b.get("idle", 0)
+    farben, anzahl = np.unique(S[S[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    palette = farben[anzahl >= 20]
+    for i in range(6):
+        c = b.get("kram_hergeben", i)
+        if i == 0:
+            c = _verschieben(c, 23)
+        c = _verschieben(c, -5)
+        b.put("kram_hergeben", i, _entsprenkeln(c, palette))
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}

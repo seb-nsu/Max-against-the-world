@@ -28,7 +28,7 @@ R = Path(__file__).resolve().parents[2]
 SPIEL = R / "game"
 Q = Path(__file__).resolve().parent / "quellen" / "max_vorngang"
 ANIM = "gehen_vorn"
-MS = 90   # Sebastian 12.12.: mit 60 ms wirkte der neue Vorwärtsgang zu schnell (schritt.py: 108 px)
+MS = 120  # Sebastian 12.12.: mit 60 und 90 ms wirkte der neue Vorwärtsgang zu schnell (schritt.py: 86 px)
 AUSSCHNITT = (80, 280, 400, 600)   # x0, y0, x1, y1 im Render (480×600)
 BILDER = range(0, 16, 2)            # 8 von 16 Renderbildern
 FARBEN = dict(J=(0x12, 0x4E, 0x89), K=(0x3A, 0x44, 0x66), D=(0x18, 0x14, 0x25), R=(0xE4, 0x3B, 0x44),
