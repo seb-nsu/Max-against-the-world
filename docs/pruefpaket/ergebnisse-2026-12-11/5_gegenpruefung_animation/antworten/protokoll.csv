@@ -1,0 +1,9 @@
+2026-12-12 13:49;A;gemini-4-neon;40994;51925;0.902;FinishReason.STOP;384s
+2026-12-12 13:56;B;gemini-4-neon;56589;55199;0.998;FinishReason.STOP;400s
+2026-12-12 14:04;C;gemini-4-neon;64001;65536;1.175;FinishReason.MAX_TOKENS;485s
+2026-12-12 14:11;D;gemini-4-neon;54559;59333;1.054;FinishReason.STOP;426s
+2026-12-12 14:17;E1;gemini-4-neon;49189;46652;0.847;FinishReason.STOP;350s
+2026-12-12 14:24;E2;gemini-4-neon;55535;56002;1.007;FinishReason.STOP;397s
+2026-12-12 14:28;F;gemini-4-neon;22777;34518;0.586;FinishReason.STOP;257s
+2026-12-12 14:30;Schluss;gemini-4-neon;39248;13848;0.325;;
+2026-12-12 14:31;C-Fortsetzung;gemini-4-neon;66347;8729;0.330;FinishReason.STOP;

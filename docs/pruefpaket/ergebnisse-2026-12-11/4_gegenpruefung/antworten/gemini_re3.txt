@@ -1,0 +1,1014 @@
+Firefox   about:blank
+
+          Du bist erfahrene:r Producer:in und Lektor:in für Adventure-
+          Spiele und prüfst die Arbeit eines Kolle
+
+          https://gemini.google.com/app/5b50dd7a2324bc2a
+
+          User prompt: Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele und prüfst die Arbeit eines Kollegen. Er hat Prüfberichte
+          zweier KI-Modelle (Codex und Gemini) zu einem deutschen Point-and-Click-Adventure zusammengeführt, jeden Fund beurteilt und dem
+          Entwickler eine Empfehlung gegeben. Deine Aufgabe: Finde, wo er falsch liegt. Sei streng und konkret. Lob brauche ich nicht. Ich schicke
+          dir die Tabelle in Durchgängen mit dem passenden Material; prüfe nur, was angehängt ist, und sag am Ende, welcher Durchgang fertig ist.
+          ## Das Spiel „Couch Quest – Max against the Worlds“, Point-and-Click im Stil der 1990er, Pixel-Art 640 × 360. Max, 16, reist mit Opas
+          sprechendem Kater Pixel durch einen alten Fernseher in vier Welten. Deutsch ist die Hauptsprache, Englisch (britisch) die zweite. Beide
+          Sprachen sind voll vertont (rund 6.600 Aufnahmen je Sprache). Geplant: Steam-Seite und Demo aus Prolog und Welt 1, danach Release.
+          Einzelentwickler mit KI-Werkzeugen. ## So liest du die Tabelle Eine Zeile je Fund. Funde, die beide Modelle an derselben Stelle zum selben
+          Problem hatten, stehen als eine Zeile mit Quelle „beide“. | Spalte | Bedeutung | | :--- | :--- | | Nr | laufende Nummer, nenne sie in jeder
+          Antwort | | Bereich, Auftrag, Abschnitt | Spiel, Rätsel, Skript, Sprache, Grafik; Auftrag 1 bis 5; Prolog, Welt 1 usw. | | Ort_IDs | Zeilen-IDs,
+          Rätselnummern oder Bilddateien | | Quelle | Codex, Gemini oder beide | | Codex_Schwere, Gemini_Schwere | wie die Modelle den Fund
+          eingestuft haben | | Befund | was falsch sein soll | | Urteil | berechtigt, teilweise (Kern stimmt, Schwere oder Vorschlag daneben),
+          Geschmack, falsch | | Empfehlung, Prio | umsetzen (A = vor Steam-Seite und Demo, B = vor Release, C = Feinschliff), prüfen (der
+          Entwickler entscheidet), nicht umsetzen | | Aenderung | konkreter Vorschlag, bei Text mit neuem Wortlaut | | Text_IDs, Vertonung_DE,
+          Vertonung_EN, Zeichen_neu | welche Zeilen sich ändern und wie viele Aufnahmen neu nötig sind | | Grafik | Layout (nur Position oder
+          Größe), nachbessern, neu | | Code, Aufwand | nötige Codeänderung; S unter 15 Minuten, M bis 2 Stunden, L mehr | Funde mit Quelle
+          „Gemini“ können aus einem früheren Chat von dir stammen. Verteidige sie nicht aus Prinzip, prüfe sie wie alle anderen. ## Was du prüfst 1.
+          **Urteil:** Ist der Fund am Material wirklich so? Stimmt das Zitat, gibt es die Stelle, das Bilddetail, die Bedingung im Rätsel? Wurde ein
+          echter Fehler als „Geschmack“ oder „falsch“ abgetan, oder ein Geschmacksurteil zum Fehler gemacht? 2. **Empfehlung und Priorität:**
+          Lohnt die Änderung den Aufwand? Gehört sie wirklich vor die Demo (A), vor den Release (B) oder ist sie Feinschliff (C)? Fehlt bei „nicht
+          umsetzen“ etwas, das Spieler stören wird? 3. **Vorschlag:** Ist die Änderung besser als das Original? Geht eine Pointe, ein Wortspiel oder
+          eine Anspielung verloren? Passt sie zur Figur und zum Glossar? Gibt es eine einfachere Lösung (zum Beispiel per Code statt
+          Neuaufnahme)? 4. **Folgen:** Fehlen betroffene IDs (gleiche Begriffe an anderer Stelle, Oberflächentexte, Hinweise der Hilfe-Pfote)?
+          Stimmen die Zahlen zur Neuvertonung grob? Ist „Layout“ wirklich nur ein Layout-Wert, oder muss das Bild geändert werden? 5.
+          **Abgleich:** Sind zwei Zeilen in Wahrheit derselbe Fund (doppelt gezählt) oder widersprechen sich zwei Empfehlungen? 6. **Lücken:**
+          Siehst du im angehängten Material einen schweren Fehler, den keine Zeile nennt? Nur Fehler, die ein Spieler bemerkt oder die ein Rätsel
+          unlösbar machen. Höchstens fünf je Durchgang. ## Feste Regeln 1. **Jede Abweichung nennt die Nr und belegt sie am Material**
+          (wörtliches Zitat mit ID, Rätselschritt oder Bildstelle). Ohne Beleg zählt sie nicht. 2. **Nur abweichen, wenn du es begründen kannst.**
+          Zeilen, bei denen du zustimmst, nennst du nicht einzeln; zähle sie nur. 3. **Text nie kürzen.** Ist eine Zeile zu lang, schlag eine Teilung mit
+          `//` vor. Keine Pointe darf verloren gehen; zweite Sätze nicht glatter machen. 4. **Jede Textänderung heißt neu vertonen** in einer oder
+          beiden Sprachen. Was funktioniert, bleibt. 5. Was im Glossar steht, ist richtig. Die Simulation in Welt 3, die Sitcom und der Comic-Kanal in
+          Welt 4 sind bewusst flach oder künstlich gezeichnet. 6. Hinweise der Hilfe-Pfote haben Folgeblasen (`_2`, `_3`), die im Spiel mitlaufen, auch
+          wenn eine Datei nur die erste zeigt. „offen wenn“ verlangt, dass ein Gegenstand erreichbar ist, nicht, dass Max ihn besitzt. 7. Eigene Texte
+          ohne Gedankenstriche als Satzzeichen und ohne Schablonen („nicht X, sondern Y“, Dreierreihen). ## Ausgabe pro Durchgang 1.
+          **Zusammenfassung in höchstens 6 Sätzen:** Wie verlässlich ist die Tabelle in diesem Durchgang? Wo liegt sie systematisch daneben (zu
+          streng, zu nachsichtig, Prioritäten verschoben)? 2. **Zählung:** Zahl der Zeilen, denen du zustimmst, und Zahl der Abweichungen je Art
+          (Urteil, Empfehlung/Prio, Vorschlag, Folgen, Abgleich). 3. **Abweichungstabelle**, sortiert nach Wichtigkeit: | Nr | Art (1–5) | Tabelle sagt |
+          Du sagst | Beleg (Zitat mit ID oder Bildstelle) | Neue Empfehlung und Prio | Besserer Vorschlag (falls nötig) | | :--- | :--- | :--- | :--- | :--- | :--- |
+          :--- | 4. **Lücken:** höchstens fünf neue schwere Funde mit Beleg, in derselben Form wie die Tabelle (Ort, Befund, Empfehlung, Prio,
+          Folgen). Nach dem letzten Durchgang zusätzlich ein **Schlussurteil in höchstens 8 Sätzen:** Kann der Entwickler die Prio-A- und Prio-B-
+          Liste so umsetzen? Welche drei Empfehlungen würdest du vor allem ändern? Stimmt die Einschätzung zu Kosten und Aufwand in
+          `UEBERSICHT_FOLGEN_UND_KOSTEN.md` grob? Wenn du nicht alles in einer Antwort schaffst, hör nach einer vollständigen
+          Tabellenzeile auf und schreib, mit welcher Nr du weitermachst.
+
+          Response: 1. Zusammenfassung
+
+          Die Tabelle trennt im Großen und Ganzen zuverlässig zwischen echten Übersetzungsfehlern und den zahlreichen Fehlalarmen der KI-
+          Berichte, liegt aber an drei Stellen systematisch daneben. Erstens behandelt sie die Demo so, als bestünde sie nur aus dem Prolog: Alle
+          vier Prio-A-Einträge liegen in P0, während grammatisch kaputtes Englisch, falsche Pronomen und unvertonte Textfehler in Welt 1 in Prio B
+          oder sogar Prio C landen. Zweitens verkennt sie bei vier noch unvertonten englischen Zeilen in Welt 1 die Produktionslogik, denn eine
+          Korrektur in Prio C würde kostenlose Textänderungen nach der Demo-Vertonung in bezahlte Neuaufnahmen verwandeln. Drittens gibt sie
+          bei Prio C zu viele Neuaufnahmen für reine Geschmacks- und Musterfunde frei (insgesamt über zwanzig vermeidbare Takes), während sie
+          einzelne echte Fehler wie abgebrochene Rückbezüge oder Folgesätze im Kontext übersieht. Zudem widersprechen sich mehrere
+          Zeilenpaare in ihrer Priorität, obwohl sie technisch oder inhaltlich aneinanderhängen. Vor der Umsetzung müssen deshalb die Prioritäten für
+          Welt 1 nachgezogen, die überflüssigen Muster-Takes gestrichen und vier fehlerhafte Vorschläge korrigiert werden.
+
+          2. Zählung
+
+              • Geprüfte Zeilen gesamt: 137
+
+              • Zustimmung: 103 Zeilen
+
+              • Abweichungen gesamt: 34 Zeilen
+
+                      ◦ Urteil (1): 5
+
+                      ◦ Empfehlung / Prio (2): 19
+
+                      ◦ Vorschlag (3): 3
+
+                      ◦ Folgen (4): 4
+
+                      ◦ Abgleich (5): 3
+
+1 von 13  11.12.2026, 22:12
+Firefox                                                                                                                                  about:blank
+
+          3. Abweichungstabelle
+
+                  Art               Du sagst                    Beleg (Zitat mit ID oder           Neue              Besserer Vorschlag
+          Nr (1– Tabelle sagt                                   Bildstelle)                        Empfehlung        (falls nötig)
+                                                                                                   und Prio
+                  5)
+                                    Welt 1 ist Teil der Demo.   W1_HINT_PIX_0111_2 EN:             umsetzen, Prio A  Tabellen-Vorschlag
+          103 2 umsetzen, Prio B    „Charming distracting.“     „Charming distracting. I name                        übernehmen
+                                    ist kaputtes Englisch in    no names, but one of them          umsetzen, Prio A
+          104 2 umsetzen, Prio B    einem zentralen Hinweis     begins with P.“                                      Tabellen-Vorschlag
+                                    und darf so nicht in die                                       umsetzen, Prio A  übernehmen
+          102 2 umsetzen, Prio B    Demo.                       W1_STAB_MAX_0565 EN: „It
+                                                                just sorted itself by colour …“;   umsetzen, Prio A  Tabellen-Vorschlag
+          95 2 umsetzen, Prio B     Gehört vor die Demo.        direkt danach                      umsetzen, Prio A  übernehmen
+          105 2 umsetzen, Prio B    Max nennt die Socke         W1_STAB_PIX_0570 EN: „She          umsetzen, Prio A
+          101 2 umsetzen, Prio B    direkt davor dreimal „it“,  has just sorted me, under                            Tabellen-Vorschlag
+                                    Pixel nennt sie viermal     "Noble".“ und                      umsetzen, Prio A  übernehmen
+          107 2 umsetzen, Prio B    „She/her“; englische        W1_STAB_PIX_0570_2 EN: „I          umsetzen, Prio A
+                                    Demospieler suchen          like her.“                         (0 Takes)         Tabellen-Vorschlag
+          277 2  umsetzen, Prio C   eine Person.                                                   umsetzen, Prio A  übernehmen
+                 (EN noch nicht                                 W1_HINT_PIX_0415 EN: „The          (0 Takes)
+                 vertont, 0 Takes)  Gehört vor die Demo         goats have to say their lines.                       Tabellen-Vorschlag
+                                    (Welt 1).                   Which ones is on the sign,                           übernehmen
+          281 2  umsetzen, Prio C   W1_HINT_PIX_0415            and goats don't read.“;
+                 (EN noch nicht     enthält einen groben        W1_HINT_PIX_0414 EN:                                 Tabellen-Vorschlag
+                 vertont, 0 Takes)  Grammatikfehler, 0414       „You've read paragraph 1, he                         übernehmen
+                                    bricht mit dem              knows it by heart.“
+                                    Satzungsbegriff „Clause                                                          Tabellen-Vorschlag
+                                    1“, alle acht Zeilen        P0_DACH_PIX_0420_2 EN:                               übernehmen
+                                    brechen Pixels              „Then came the hiss, and
+                                    Kurzform-Regel.             decent people went to bed. I                         Tabellen-Vorschlag
+                                                                watched it instead. For                              übernehmen
+                                    Echter Sinnfehler im        hours.“
+                                    Prolog der Demo: Man
+                                    kann kein Zischen           W1_DORF_MAX_0790 DE:
+                                    („hiss“) stundenlang        „Dass Pixel mal still ist.“ / EN:
+                                    ansehen („I watched it“).   „That Pixel shuts up for
+                                    Wiegt klar schwerer als     once.“
+                                    der Stilfund in Nr 24.
+                                                                W1_ANK_TOA_0200 EN:
+                                    Ungrammatischer             „Maybe she's up there in the
+                                    deutscher Satzbau           castle in the clouds.“ gegen
+                                    mitten in der Welt-1-       UI_RAUM_LUFTSCHLOSS EN:
+                                    Demo; muss vor die          „Castle in the air“ und
+                                    Demo.                       W1_HOGG_ALW_0960 EN: „In a
+                                                                castle in the air. So,
+                                    Direkter UI- und            nowhere.“
+                                    Glossarbruch in der
+                                    Welt-1-Demo; nach           W1_BRUE_WAL_1230 EN: „Out
+                                    demselben Maßstab wie       loud and with feeling, as the
+                                    Nr 23 und Nr 25 gehört      charter says.“ gegen
+                                    das vor die Demo.           UI_OBJ_MAERCHEN_SATZUNG
+
+                                    Direkter Glossarbruch       W1_BRUE_WAL_0222 EN:
+                                    („charter“ gegen „Fairy     „Then I'll stand in your way.
+                                    Tale Statutes“) in einer    Very politely, but very widely.“
+                                    zentralen Demo-Szene
+                                    an der Brücke; gehört zu    W1_DORF_TOA_0880 EN: „I'll
+                                    Prio A.                     fetch … I have nothing to
+                                                                fetch. I'll fetch my breath.“
+                                    Produktionsfehler: Eine
+                                    noch unvertonte
+                                    englische Zeile aus Welt
+                                    1 (Demo) gehört vor die
+                                    Erstvertonung in Prio A.
+                                    In Prio C wird sie erst
+                                    falsch vertont und
+                                    danach kostenpflichtig
+                                    korrigiert.
+
+                                    Wie Nr 277: Noch
+                                    unvertonte Demo-Zeile
+                                    mit unidiomatischem
+                                    „fetch my breath“. Muss
+                                    vor der Demo-Aufnahme
+
+2 von 13                                                                                                             11.12.2026, 22:12
+Firefox                                                                                                                                        about:blank
+
+                  Art               Du sagst                      Beleg (Zitat mit ID oder         Neue              Besserer Vorschlag
+          Nr (1– Tabelle sagt                                     Bildstelle)                      Empfehlung        (falls nötig)
+                                    in Prio A korrigiert                                           und Prio
+                  5)                werden, damit sie
+                                    kostenlos bleibt.
+
+          284 2  umsetzen, Prio C   Wie Nr 277: Noch              W1_BRUE_WAL_0460_2 EN:           umsetzen, Prio A Tabellen-Vorschlag
+                 (EN noch nicht     unvertonte Demo-Zeile         „No. Doesn't say so
+                 vertont, 0 Takes)  mit falschem Idiom            anywhere. Admitted. With a       (0 Takes)         übernehmen
+                                    („With a stomach              stomach ache.“
+                                    ache.“). Muss vor der
+                                    Demo-Aufnahme in Prio
+                                    A.
+
+          292 2  umsetzen, Prio C   Doppelt falsch                W1_BRUE_WAL_0260 DE:             umsetzen, Prio A  Tabellen-Vorschlag
+                 (EN noch nicht     eingestuft: Die Zeile ist in  „Nichts! Schlager!               (0 Takes)         übernehmen
+                 vertont, 0 Takes)  Welt 1 noch unvertont         Marschmusik! Trollmusik!“ /
+                                    (gehört vor                   EN: „Nothing! Folk songs!
+                                    Erstvertonung in Prio A)      Marching music! Troll music!“
+                                    und widerspricht in der
+                                    Prio zudem Nr 93 (Prio
+                                    B), die sie als Folgezeile
+                                    führt.
+
+          109 4  umsetzen, Prio B;  Drei Mängel:                  W1_THRO_MOD_0197 EN:             umsetzen, Prio A  W1_HINT_PIX_1320 EN:
+                 V_EN: 3; nur       W1_THRO_MOD_0197 sagt         „Give me back my wand!           (V_EN: 2, 0197    „Sock open, he sneezes,
+                 Hinweis            bereits „wand“, und           Without it I'm just a man with   nur Text, 0270    his wand goes flying.
+                 „einheitlich wand  „achoo“ zu „atchoo“           a … achoo … hanky.“;             vor               Then he needs a
+                 und atchoo“        klingt identisch (wie Nr      W1_HINT_PIX_1320 EN:             Erstvertonung)    replacement. You have a
+                                    307 nur Untertitel, also      „Sock open, he sneezes, the                        spoon with cheese still
+                                    V_EN: 2). Für das im          staff flies.“                                      stuck to it.“
+                                    Befund gerügte „the staff
+                                    flies“ in 1320 fehlt der
+                                    neue Wortlaut.
+                                    Außerdem muss das
+                                    unvertonte 0270 vor der
+                                    Demo-Aufnahme in Prio
+                                    A.
+
+          113 4  umsetzen, Prio B;  Die Folgeblase                W2_NIL_PIX_0225_2 DE: „Ich       umsetzen, Prio B  DE: „Früher hat man den
+                 DE „man sich …                                   lege niemandem etwas unter       (V_DE: 1,         Leuten für den
+                 unter die Zunge“,  W2_NIL_PIX_0225_2             die Zunge. Dafür hat man         V_EN: 1, 0225_2   Fährmann eine Münze
+                 EN „under one's    wurde vergessen. Mit          Sparschweine erfunden.“ /        bleibt intakt)    unter die Zunge gelegt,
+                 tongue“            „sich selbst unter die        EN: „I put nothing under                           und zwar meistens,
+                                    Zunge“ hängt Pixels           anyone's tongue. That is what                      wenn sie tot waren.“ /
+                                    direkter Nachsatz „Ich        piggy banks were invented                          EN: „In the old days one
+                                    lege niemandem etwas          for.“                                              put a coin under
+                                    unter die Zunge“ in der                                                          people's tongues for the
+                                    Luft.                                                                            ferryman, usually when
+                                                                                                                     they were dead.“
+
+          300 4  teilweise,         Der Fehler steckt             W2_PARA_PIX_0320 DE:             umsetzen, Prio B  DE: „Nichts. Geh schon.“
+                 umsetzen, Prio C;  genauso im Deutschen.         „Nichts. Fahr.“ / EN: „Nothing.  (V_DE: 1,         / EN: „Nothing. Carry
+                 nur EN (V_DE: 0,   Max steht nach der            Drive.“; danach                  V_EN: 1)          on.“
+                 V_EN: 1)           Parade zu Fuß im              W2_PARA_MAX_0360 DE:
+                                    Stadion und kündigt erst      „Zurück zur Fähre, dann zum
+                                    vier Zeilen später den        Werbeblock, dann zum Sofa.“
+                                    Weg zur Fähre an;
+                                    „Nichts. Fahr.“ ergibt
+                                    auch auf Deutsch keinen
+                                    Sinn. Urteil berechtigt,
+                                    beide Sprachen ändern.
+
+          717 1  Geschmack, nicht   Echter Fehler (Urteil         W1_STAB_STA_0222 DE: „Der        umsetzen, Prio B  EN: „And how will I know
+                 umsetzen           berechtigt). Die              Löffel hat sich dazu noch        (V_EN: 1)         when it comments?“
+                                    Tabelle hat die Vorzeile      nicht geäußert.“ / EN: „The
+                                                                  spoon hasn't commented
+                                    W1_STAB_STA_0222              yet.“; W1_STAB_MAX_0224 EN:
+                                    übersehen: Auf Deutsch        „And how will I know when it's
+                                    greift Max das Verb des       expressed itself?“
+                                    Stabmachers auf, auf
+                                    Englisch zerstört
+                                    „expressed itself“ sowohl
+                                    die Idiomatik als auch
+                                    den direkten Rückbezug
+                                    auf „commented“.
+
+3 von 13                                                                                                                         11.12.2026, 22:12
+Firefox                                                                                                                                          about:blank
+
+                  Art                 Du sagst                    Beleg (Zitat mit ID oder        Neue              Besserer Vorschlag
+          Nr (1– Tabelle sagt                                     Bildstelle)                     Empfehlung        (falls nötig)
+                                                                                                  und Prio
+                  5)
+
+          718 1  falsch, nicht        Urteil falsch ist           W1_THRO_MAX_0020 EN: „Me.       umsetzen, Prio B  0020 EN: „Me. About an
+          441 1  umsetzen             unhaltbar, der Fund ist     Because of an egg. Which        (V_EN: 2)         egg. Which I've already
+          295 5                       berechtigt. „Wegen          I've already got, though.“;                       got, though.“; 0040 EN:
+          442 5                       der Wohnung“ bei einer      W1_THRO_ZEL_0040 EN:                              „About the flat.“
+          308 5                       Wohnungsbesichtigung        „Because of the flat.“ (darauf
+          282 3                       heißt auf Englisch „About   0050: „THE ESTATE
+          305 3                       the flat.“, und auch auf    AGENT!“)
+                                      Moderworts „Who dares
+                                      enter?“ ist „Because of
+                                      an egg.“ klare Interferenz
+                                      aus dem Deutschen.
+
+                 teilweise, prüfen    „plug out“ existiert im     P0_DACH_MAX_1840 DE: „Ich       umsetzen, Prio B  EN: „I'm not plugging
+                                      Englischen als Verb nicht   steck da nichts ein und nichts  (V_EN: 1)         anything in or
+                                      (berechtigt). Diesen        aus.“ / EN: „I'm not plugging                     unplugging anything. I
+                                      klaren Sprachfehler im      anything in or out. I respect                     respect electricity, and
+                                      Prolog auf prüfen zu        electricity, and Grandpa even                     Grandpa even more.“
+                                      parken, während             more.“
+                                      funktionierendes
+                                      Englisch wie Nr 94 in
+                                      Prio B neu vertont wird,
+                                      ist unstimmig.
+
+                 umsetzen, Prio C     Widerspruch zu Nr 110       W2_SPHX_SPH_0300 EN: „A         mit Nr 110        In Nr 110 direkt
+                 (V_EN: 0, bei Nr     (Prio B). Nr 110 nimmt      chewing gum doesn't click. It   zusammenlegen,    vorgeben:
+                 110 mitnehmen)                                   smacks.“ (gelistet in Nr 110    Prio B (V_EN: 0)  W2_SPHX_SPH_0300 EN:
+                                      W2_SPHX_SPH_0300            und Nr 295)                                       „Chewing gum doesn't
+                                      bereits in Prio B neu auf,                                                    click. It squelches.“
+                                      erwähnt „It squelches.“
+                                      dort aber nicht. Bleibt Nr
+                                      295 in Prio C, wird die
+                                      Zeile erst falsch neu
+                                      vertont und später
+                                      vergessen oder doppelt
+                                      aufgenommen.
+
+                 teilweise, prüfen    Direkter Widerspruch zu     P0_HINT_PIX_0225 EN: „The       umsetzen, Prio B  Tabellen-Vorschlag
+                                      Nr 96                       wire in your bag usually holds  (V_EN: 1,         übernehmen
+                                      (P0_HINT_PIX_0235,          up shirts.“ direkt vor          zusammen mit
+                                      Prio B). Beide Hinweise     P0_HINT_PIX_0235 EN: „Put       Nr 96)
+                                      stehen unmittelbar          the coat hanger from your
+                                      hintereinander in           bag on top of the TV.“
+                                      derselben Kleiderbügel-
+                                      Kette, bevor Max Opas
+                                      Reisetasche erhält
+                                      (P0_DACH_OPA_0810).
+                                      Wer nur Nr 96 ändert,
+                                      sagt in Stufe 2 „bag“ und
+                                      in Stufe 3 „pocket“.
+
+                 umsetzen, Prio C     Priorität steht im          W2_HAFS_PIX_0020 DE: „Hier      umsetzen, Prio B  Tabellen-Vorschlag
+                                      Widerspruch zu Nr 100       ist Sendeschluss, und du        (zusammen mit     übernehmen
+                                      (P0_DACH_PIX_0420,          weißt nicht einmal, was das     Nr 100)
+                                      Prio B). In P0 trägt „the   ist.“ / EN: „This is where the
+                                      programmes ended“ den       broadcast ends, and you do
+                                      Satz noch; in               not even know what that is.“
+
+                                      W2_HAFS_PIX_0020
+                                      scheitert die Pointe („you
+                                      do not even know what
+                                      that is“) ohne das
+                                      Substantiv „closedown“.
+
+                 umsetzen, Prio C;    Der Vorschlag macht         W1_HOGG_ALW_0620 DE: „Die       umsetzen, Prio C  EN: „The fish oil that
+                 EN „… quite near.    den Rätselhinweis           zwei Riesen sind gleich bis                       stinks stands just right of
+                 The two giants are   („gleich bis zum Rand“)     zum Rand.“;                                       the potion, I say. The two
+                 twins, both as full  zur nichtssagenden          W1_HOGG_ALW_0620_2 EN:                            giants are twins, filled
+                 as they appear.“     Tautologie („so voll, wie   „… what you're after, I fear.                     right up to the brim the
+                                      sie aussehen“) und baut     That's all of my rhymes, so                       same way.“
+                                      mit 0620_2 (fear / tear)    don't shed a tear.“
+                                      vier identische -ear-
+                                      Reime hintereinander.
+
+                 umsetzen, Prio C;    Sinnverschiebung:           W2_SPHX_MAX_0035 DE: „Hier      umsetzen, Prio C  EN: „A desk for a
+                 EN „Someone's        „written a whole lot of     hat jemand sehr viel nicht                        human, in front of a
+                 written a whole lot  nothing“ bedeutet,          geschrieben.“; Kontext                            sphinx. Someone's done
+
+4 von 13                                                                                                            11.12.2026, 22:12
+Firefox                                                                                                                                               about:blank
+
+                  Art                       Du sagst                   Beleg (Zitat mit ID oder         Neue              Besserer Vorschlag
+          Nr (1– Tabelle sagt                                          Bildstelle)                      Empfehlung        (falls nötig)
+                                            jemand habe viel leeres                                     und Prio
+                  5)                        Gerede verfasst.                                                              a whole lot of not writing
+                                            Gemeint ist aber           W2_SPHX_PIX_0534 DE: „Sie                          here.“
+                         of nothing here.“  Schreibblockade (sehr      hat eine Schreibblockade …“
+                                            viel nicht
+                                            geschrieben).
+
+          24 2   umsetzen, Prio A           Überpriorisiert.           P0_DACH_OPA_0010 EN:             umsetzen, Prio B Tabellen-Vorschlag
+                                            „Humanity stands at the    „Max! There you are at last!                               übernehmen
+                                            abyss“ ist verständlich    Humanity stands at the
+                                            und nur leicht wörtlich;   abyss, and you turn up in
+                                            gegenüber echten           socks!“
+                                            Demo-Fehlern (Nr 95,
+                                            102, 103, 104, 105)
+                                            gehört das in Prio B.
+
+          708 4  falsch, nicht              Die Tabelle benennt die    UI_OBJ_ENERGIEZELLE EN:          umsetzen, Prio B  UI_OBJ_ENERGIEZELLE
+                 umsetzen                   betroffene UI-Zeile nicht  „Eternal energy cell“;           (0 Takes, reine   EN: „Eternal Energy
+                 („allenfalls die           und übersieht, dass        P0_DACH_OPA_0080 DE:             Textkorrektur)    Cell“;
+                 eine                                                  „Drittens eine ewige                               P0_DACH_OPA_0080 DE:
+                 kleingeschriebene          P0_DACH_OPA_0080           Energiezelle.“ gegen                               „Drittens eine Ewige
+                 Stelle anderswo            selbst die einzige         W3_ANK_MAX_0060 DE: „eine                          Energiezelle. Und
+                 angleichen“)               deutsche Zeile mit         Ewige Energiezelle“                                viertens die Goldene
+                                            kleingeschriebener                                                            Fernbedienung. Genau
+                                            „ewige Energiezelle“ ist.                                                     in der Reihenfolge.“
+                                            Beide Korrekturen
+                                            kosten 0 Takes.
+
+          273 1  teilweise,                 Der Befund stimmt          P0_TREP_MAX_0115 DE: „Am         nicht umsetzen    entfällt
+                 umsetzen, Prio C           sachlich nicht: Keine der  Griff hängt ein Schild:          (spart 2 Takes)
+                 (V_DE: 1, V_EN:            beiden Zeilen beginnt mit  „Prototyp 2. Nicht öffnen.“ Bei
+                 1)                         „Bei Opa“, die Wendung     Opa heißt das: Lauf.“;
+                                            steht erst im zweiten      P0_TREP_MAX_0120 DE: „Im
+                                            Satz, und im Englischen    Haus aufspannen bringt
+                                            lautet sie ohnehin         Unglück. Bei Opa kommt
+                                            verschieden („With         wahrscheinlich noch ein
+                                            Grandpa“ gegen „At         Propeller dazu.“
+                                            Grandpa's“). Reiner
+                                            Geschmack.
+
+          271 2  berechtigt,                Aufwand und Nutzen         P0_DACH_MAX_0220 EN: „He         nicht umsetzen    entfällt
+                 umsetzen, Prio C           stehen im                  weighs about as much as a        (spart 6 Takes)
+                 (V_EN: 6)                  Missverhältnis. „moving    full moving box, and he's
+                                            box“ ist auch im           holding on to the cable.“;
+                                            Britischen verständlich;   UI_OBJ_UMZUGSKARTONS EN:
+                                            sechs Neuaufnahmen         „Moving boxes“
+                                            über vier Sprecher
+                                            widersprechen der
+                                            eigenen Linie bei Nr 704
+                                            (sunscreen) und Nr 741
+                                            (guy).
+
+          94 1   teilweise,                 Reiner Geschmack.          P0_WOHN_MAX_0040 DE:             nicht umsetzen    entfällt
+                 umsetzen, Prio B           „Can't science come        „Kann die Wissenschaft nicht     (spart 1 Take)
+                 (V_EN: 1)                  down? I've only just got   runterkommen? Ich hab
+                                            comfy.“ klingt für einen   gerade die perfekte
+                                            16-Jährigen frischer und   Liegeposition gefunden.“ /
+                                            knapper als der            EN: „Can't science come
+                                            Vorschlag „found the       down? I've only just got
+                                            perfect position on this   comfy.“
+                                            sofa“. Was funktioniert,
+                                            bleibt.
+
+          272 2  teilweise,                 Vier Neuaufnahmen für      P0_DACH_MAX_1665 DE: „Ich        nicht umsetzen    entfällt
+                 umsetzen, Prio C           ein statistisches Muster   hab die Ecke wieder              (spart 4 Takes)
+                 (V_DE: 2, V_EN:            über optionale             festgedrückt. Das ist bis jetzt
+                 2)                         Zweitklicks lohnen nicht.  mein größter Beitrag zur
+                                            Zudem entkräftet das       Rettung der Welt.“
+                                            Passiv in 1665 („Die
+                                            Ecke ist wieder
+                                            festgedrückt.“) den
+                                            Bezug zu Max' stolzem
+                                            Folgesatz.
+
+5 von 13                                                                                                                            11.12.2026, 22:12
+Firefox                                                                                                                                    about:blank
+
+                  Art                  Du sagst                    Beleg (Zitat mit ID oder          Neue              Besserer Vorschlag
+          Nr (1– Tabelle sagt                                      Bildstelle)                       Empfehlung        (falls nötig)
+                                                                                                     und Prio
+                  5)
+
+          309 2      teilweise,        Vier Neuaufnahmen für       W2_STAD_MAX_0040 DE: „Die         nicht umsetzen    entfällt
+          279 3      umsetzen, Prio C  ein wiederholtes            haben hier eindeutig den          (spart 4 Takes)
+          293 2      (V_DE: 2, V_EN:   „eindeutig“ in getrennten   besten Job.“;                                       DE unverändert lassen;
+          294 2      2)                Räumen sind reiner          W2_BUER_MAX_0125 DE: „Er          umsetzen, Prio C  EN: „She manages it in a
+          287 2                        Geschmack; zudem fehlt      hat hier eindeutig das            (nur EN, V_DE:    second. That is not
+          288 2      teilweise,        in der Spalte Aenderung     spannendste Leben von             0, V_EN: 1)       loyalty, that is toadying.“
+                     umsetzen, Prio C  jeder konkrete Wortlaut.    allen.“
+                     (V_DE: 1, V_EN:                                                                 nicht umsetzen    entfällt
+                     1)                Im Englischen ist           W1_SCHM_PIX_0300_2 DE:            (spart 2 Takes)
+                                       „sucking up“ für Pixel      „Sie schafft das in einer                           entfällt
+                     teilweise,        tatsächlich zu salopp, die  Sekunde. Das ist keine            nicht umsetzen
+                     umsetzen, Prio C  deutsche Zeile sitzt aber   Treue, das ist Anbiederung.“ /    (spart 2 Takes)   entfällt
+                     (V_DE: 1, V_EN:   scharf und wird durch die   EN: „She manages it in a
+                     1)                Umformulierung nur          second. That is not loyalty,      nicht umsetzen    entfällt
+                                       geglättet. Deutsche         that is sucking up.“              (spart 2 Takes)
+                     teilweise,        Neuaufnahme streichen
+                     umsetzen, Prio C  (V_DE: 0).                                                    nicht umsetzen
+                     (V_EN: 2)                                                                       (spart 1 Take)
+                                       Reiner Geschmack. Der       W1_WALD_PIX_0135_2 DE:
+                     berechtigt,       Vorschlag „That has         „Das ist keine Mode, das ist
+                     umsetzen, Prio C  stopped being fashion.“     ein Röntgenbild, und ich
+                     (V_EN: 2)         schwächt die Pointe und     wollte niemandes Zehen so
+                                       unterstellt nebenbei, es    genau kennen.“ / EN: „That is
+                     berechtigt,       sei früher einmal Mode      not fashion, it is an X-ray, and
+                     umsetzen, Prio C  gewesen. Zwei Takes         I never wished to know
+                     (V_EN: 1)         ohne Gewinn.                anyone's toes that well.“
+
+                                       Reiner Geschmack. Zwei      W1_TAV_MAX_1310 EN: „No.
+                                       von zehn „definitely“-      We're definitely going to need
+                                       Stellen in verschiedenen    that.“; W1_DORF_MAX_0225
+                                       Räumen neu                  EN: „Whoever lives up there
+                                       einzusprechen, bringt im    definitely doesn't need a
+                                       Spiel keinen hörbaren       hammock any more.“
+                                       Vorteil.
+
+                                       Widerspricht der eigenen    W1_DORF_MAX_0130 EN:
+                                       Linie zu harmlosen US-      „Donkey, dog, cat and
+                                       Varianten (Nr 704, Nr       rooster, stacked on top of
+                                       740). „rooster“ ist im      each other.“;
+                                       Britischen geläufig und     W1_DORF_PIX_0140_2 EN:
+                                       rechtfertigt keine zwei     „The rooster on top is, of
+                                       Neuaufnahmen.               course, a misprint.“
+
+                                       Reiner Geschmack. „to       W1_TAV_MAX_1290 DE:
+                                       go“ ist auch im             „Käsefondue zum
+                                       Vereinigten Königreich      Mitnehmen. Ich wusste gar
+                                       alltagstauglich, und        nicht, dass das geht.“ / EN:
+                                       „Cheese fondue to go.“      „Cheese fondue to go. I didn't
+                                       hat besseren                even know that was a thing.“
+                                       Sprachrhythmus als
+                                       „Takeaway cheese
+                                       fondue.“.
+
+          4. Lücken
+
+          Ort                          Befund                                      Empfehlung             Prio Folgen
+
+                                       EN „Kidnapped looks different.“ ist eine
+
+                                       schiefe Lehnübersetzung von „Entführt       umsetzen; EN:
+
+                                       sieht anders aus.“ und klingt für englische „Short hair, crown        W1_LUFT_MAX_0160;
+                                                                                                             Vertonung_DE: 0,
+          W1_LUFT_MAX_0160             Demospieler unfreiwillig falsch. Selbst Nr tied on with string,       Vertonung_EN: 1, Zeichen_neu:
+          (2_W1_de_en.csv, Welt 1 /                                                                          103, Aufwand S
+          Demo)                        271 las diese Zeile wegen „moving box“ moving box under A
+                                                                                                             4 Zeilen (W2_PARA_ZER_0040_2;
+          W2_PARA_ZER_0040_2;          und übersah den eigentlichen Fehler.        her arm. That             W2_PARA_MAX_0050;
+          W2_PARA_MAX_0050;                                                                                  W2_PARA_MAX_0055;
+          W2_PARA_MAX_0055;            Beleg: W1_LUFT_MAX_0160 EN: „Short          doesn't look like a       W2_PARA_MAX_0056);
+          W2_PARA_MAX_0056                                                                                   Vertonung_DE: 0,
+          (3_W2_de_en.csv, Welt 2)     hair, crown tied on with string, moving box kidnapping.“              Vertonung_EN: 4, Aufwand M
+
+                                       under her arm. Kidnapped looks different.“
+
+                                       In der Anleitung zum Paraden-Plan in        umsetzen; EN           B
+
+                                       Olympia wird „Feld“ (ein Platz im Zeitplan) einheitlich „slots“ /
+
+                                       viermal wörtlich als „field“ übersetzt. Im  „slot two“ statt
+
+                                       Kontext eines Stadions weckt „four fields“ „fields“ / „field two“
+
+                                       / „field two“ falsche Assoziationen
+
+                                       (Spielfeld/Acker) und stört das
+
+6 von 13                                                                                                               11.12.2026, 22:12
+Firefox                                                                                                                                            about:blank
+
+          Ort                       Befund                                     Empfehlung      Prio Folgen
+
+          W2_PARA_PIX_0210_2        Rätselverständnis. Beleg:                                           (zugehörige UI-Beschriftungen
+          (3_W2_de_en.csv, Welt 2)  W2_PARA_ZER_0040_2 EN: „Here is the                                 des Paraden-Plans mitprüfen)
+                                    plan, four fields. Fill them.“;
+                                    W2_PARA_MAX_0055 EN: „The sun over         umsetzen; EN:        W2_PARA_PIX_0210_2;
+                                    field two is painted in gold.“             „You have seen B     Vertonung_DE: 0,
+                                                                               the hourglass. I     Vertonung_EN: 1, Zeichen_neu:
+                                    EN „I saw you seeing it.“ ist              saw you notice it.“  50, Aufwand S
+                                    ungrammatisch (Zustandsverb „see“ in
+                                    der Verlaufsform nach „saw“) und fällt in
+                                    Pixels gehobenem Englisch deutlich auf.
+                                    Beleg: W2_PARA_PIX_0210_2 DE: „Du
+                                    hast die Sanduhr gesehen. Ich habe
+                                    gesehen, wie du sie gesehen hast.“ / EN:
+                                    „You have seen the hourglass. I saw you
+                                    seeing it.“
+
+          Durchgang 3 (Sprache P0, W1, W2) ist fertig.
+
+          User prompt: mache weiter, du hast die dateien
+
+          Response: Die Textdateien 4_W3_de_en.csv bis 9_oberflaeche_de_en.csv liegen hier tatsächlich schon vor. Es fehlt nur die nächste
+          Prüftabelle (durchgang_4_...csv), denn bisher wurde ausschließlich durchgang_3_sprache_P0_W1_W2.csv mit allen 137 Zeilen
+          angehängt und komplett geprüft.
+
+          Lade bitte die Tabelle für Durchgang 4 hoch (und falls es der letzte Durchgang ist, auch UEBERSICHT_FOLGEN_UND_KOSTEN.md), dann prüfe
+          ich sofort weiter.
+
+          Response: 1. Zusammenfassung
+
+          Die Tabelle trennt in Durchgang 4 die echten Übersetzungsfehler sauber von den meisten Fehlalarmen, hat aber vier wiederkehrende
+          Schwächen. Erstens blendet sie aus, dass Systemtexte (SYS) und Oberfläche (UI) bereits in der Demo aktiv sind: Globale Fehler im
+          Ersatzpool, im Optionenmenü, in der Taschenhilfe und auf dem Titelbildschirm landen in Prio B, Prio C oder ohne Priorität. Zweitens
+          entstehen mehrere offene Brüche zur vorherigen Tabelle aus Durchgang 3, darunter ein direkter Widerspruch beim Küchen-Rückruf
+          (FI_RAET_MAX_0140), eine doppelte UI-Zeile (UI_ZIEL_W2_R3B) und gegenläufige Urteile zu UI_OBJ_UMZUGSKARTONS sowie zu Pixels
+          Gebrauch von „TV“. Drittens genehmigt die Tabelle 23 vermeidbare Neuaufnahmen für reine Geschmacks- und Musterfunde, während sie
+          bei W3_HINT_PIX_1415_2 eine bereits vertonte identische Audiodatei als kostenlose Lösung übersieht. Viertens rutschen ein
+          Markenrechtsproblem („wheel of fortune“), irreführende Rätselhinweise und falsche Hotspot-Namen in den optionalen Feinschliff (Prio C).
+          Nach Korrektur dieser Prioritäten, der Abgleichfehler und der überflüssigen Muster-Takes ist der Bestand für W3 bis UI belastbar.
+
+          2. Zählung
+
+              • Geprüfte Zeilen gesamt: 137
+
+              • Zustimmung: 103 Zeilen
+
+              • Abweichungen gesamt: 34 Zeilen
+
+                      ◦ Urteil (1): 10
+
+                      ◦ Empfehlung / Prio (2): 16
+
+                      ◦ Vorschlag (3): 2
+
+                      ◦ Folgen (4): 0
+
+                      ◦ Abgleich (5): 6
+
+          3. Abweichungstabelle
+
+                  Art Tabelle       Du sagst                   Beleg (Zitat mit ID oder        Neue Empfehlung   Besserer Vorschlag
+          Nr (1– sagt                                          Bildstelle)                     und Prio          (falls nötig)
+
+                  5)                                                                                             Tabellen-Vorschlag
+                                                                                                                 übernehmen
+          132 2  umsetzen,          Globale Standard-          SYS_ERS_PIX_0180_2 DE: „Und     umsetzen, Prio A
+                 Prio B             Ablehnung von Pixel, die   was man nicht beschlafen kann,
+                                    ab dem Prolog und in       hat in meinen Augen keinen
+                                    ganz Welt 1 (Demo)         Zweck.“ (vgl. P0_DACH_PIX_1420
+                                    abgespielt wird. Dieselbe  in Nr 26, Prio A)
+                                    „beschlafen“-Lesart
+                                    stufte die Tabelle in
+                                    Durchgang 3 (Nr 26) als
+
+7 von 13                                                                                                         11.12.2026, 22:12
+Firefox                                                                                                                                 about:blank
+
+                  Art Tabelle  Du sagst                   Beleg (Zitat mit ID oder            Neue Empfehlung      Besserer Vorschlag
+          Nr (1– sagt                                     Bildstelle)                         und Prio             (falls nötig)
+
+                  5)                                                                                               Tabellen-Vorschlag
+                                                                                                                   übernehmen
+                               Prio A ein; beide Stellen
+                               gehören vor die Demo.                                                               Vor Steam-Seite und
+                                                                                                                   Demo einheitlich
+          133 2  umsetzen,     Globale Standard-          SYS_ERS_PIX_0280 EN: „I do not      umsetzen, Prio A     festlegen
+                 Prio B        Ablehnung von Pixel im     feel addressed. I rarely feel
+                               englischen Demo-           addressed at all,“                                       Tabellen-Vorschlag
+                               Kernpool. Kaputtes                                                                  übernehmen
+                               Englisch („I do not feel
+                               addressed“) bei häufigen                                                            Tabellen-Vorschlag
+                               Fehlkombinationen muss                                                              übernehmen
+                               vor die Demo.
+                                                                                                                   Tabellen-Vorschlag
+          461 2  Geschmack,    Der Untertitel erscheint   UI_SPIELUNTERTITEL DE: „Max         prüfen, Prio A (0    übernehmen
+                 prüfen        auf der Steam-Seite, im    gegen die Welten“ / EN: „Max        Takes)
+                 (ohne Prio)   Logo und auf dem           against the worlds“                                      Tabellen-Vorschlag
+                               Demo-Titelbildschirm.                                                               übernehmen
+                               Diese
+                               Redaktionsentscheidung                                                              Tabellen-Vorschlag
+                               darf nicht ohne Priorität                                                           übernehmen
+                               stehen bleiben und
+                               kostet 0 Takes.                                                                     Tabellen-Vorschlag
+                                                                                                                   übernehmen
+          134 2  umsetzen,     Die Reisetasche erhält     UI_TASCHE_HILFE DE:                 umsetzen, Prio A (0  Tabellen-Vorschlag
+                 Prio B        Max bereits im Prolog      „Auswählen packt ein oder aus.      Takes)               übernehmen
+                               (P0_DACH_OPA_0810),        Ansehen: Pixel fragen.“ / EN:
+                               die Taschen-               „Select to pack or unpack. Look to
+                               Überlagerung ist Teil der  ask Pixel.“
+                               Demo. Als reine UI-
+                               Korrektur (0 Takes)
+                               gehört sie vor die Demo.
+
+          135 2  umsetzen,     Hauptmenü und              UI_MENUE_HAUPTMENUE_SICHER          umsetzen, Prio A (0
+                 Prio B        Speicherabfragen           EN: „Click again: anything          Takes)
+                               begegnen Controller-       unsaved will be lost.“ gegen
+                               Spielern schon in der
+                               Demo. Die kostenlose       UI_MENUE_NEUES_SPIEL_SICHER
+                               Anpassung auf „wählen /    EN: „Select again to start a new
+                               Select“ (0 Takes) gehört   game.“
+                               in Prio A.
+
+          357 2  umsetzen,     Glossarbruch („Help        UI_PFOTE EN: „Help paw“ und         umsetzen, Prio A (0
+                 Prio C        paw“ gegen „Paw“) direkt   UI_STEUERHILFE_PFOTE_PAD EN:        Takes)
+                               in der Demo-Oberfläche     „Help paw“ gegen
+                               und der Controller-        UI_STEUERHILFE_PFOTE EN: „Paw
+                               Steuerhilfe (0 Takes).     at the top right“
+                               Gehört vor die Demo
+                               statt in Prio C.
+
+          354 2  umsetzen,     Rechtschreibfehler im      UI_OPT_LIZENZEN DE: „Lizenzen“      umsetzen, Prio A (0
+                 Prio C        britischen Englisch im     / EN: „Licenses“                    Takes)
+                               Demo-Optionenmenü (0
+                               Takes). Kostenlose
+                               Korrektur gehört in Prio
+                               A.
+
+          356 2  umsetzen,     Falsch beschriebene        UI_OPT_FARBENBLIND_HILFE DE:        umsetzen, Prio A (0
+                 Prio C        Barrierefreiheits-Option   „Name vor jeder Sprechblase,        Takes)
+                               im Demo-Menü (0            Formen zu den Farben“ / EN:
+                               Takes). Gehört vor die     „Speaker names in speech
+                               Demo.                      bubbles, shapes next to colours“
+
+          360 2  umsetzen,     Interne Tastennamen wie    UI_TASTENAME_CAPSLOCK EN:           umsetzen, Prio A (0
+                 Prio C        „CapsLock“ und             „CapsLock“;                         Takes)
+                               „PageUp“ erscheinen in     UI_TASTENAME_PAGEUP EN:
+                               der Demo-                  „PageUp“;
+                               Steuerungsanzeige (0       UI_TASTENAME_PAGEDOWN EN:
+                               Takes). Gehört in Prio A.  „PageDown“
+
+          332 2  umsetzen,     „Wheel of Fortune“ ist     W4_GLUE_MAX_0420 EN: „The           umsetzen, Prio B
+                 Prio C        ein geschützter Showtitel  wheel of fortune. Twelve
+                               und genau deshalb im       segments, and not a single one
+                               Glossar ausgeschlossen.    says "Exit".“ gegen
+                               Ein Markenrechts- und      UI_OBJ_GLUECKSRAD EN: „Lucky
+                               Glossarbruch gehört        wheel“
+                               verbindlich vor Release
+
+8 von 13                                                                                                           11.12.2026, 22:12
+Firefox                                                                                                                                         about:blank
+
+                  Art Tabelle  Du sagst                    Beleg (Zitat mit ID oder               Neue Empfehlung      Besserer Vorschlag
+          Nr (1– sagt                                      Bildstelle)                            und Prio             (falls nötig)
+
+                  5)
+
+                               (Prio B).
+
+          457 1  teilweise,    Die Behauptung, das         W4_HINT_PIX_0180 DE: „Wechsel          umsetzen, Prio B     DE unverändert
+                 prüfen        Deutsche habe dieselbe      zu mir und benutze das Drehbuch        (V_DE: 0, V_EN:      lassen; EN: „Switch to
+                 (V_DE: 1,     Unschärfe, trifft am        beim Erzähler. Ich stibitze es.“ /     1)                   me and use the
+                 V_EN: 1)      Material daneben. „das      EN: „Switch to me and use the                               narrator's script. I
+                               Drehbuch beim Erzähler“     script on the narrator. I shall swipe                       shall swipe it. Page 14
+                               benennt im Deutschen        it.“                                                        is the alibi.“
+                               klar den Ort; „use the
+                               script on the narrator“
+                               klingt im Englischen
+                               nach einer falschen
+                               Inventar-Kombination
+                               (Use X on Y), obwohl
+                               Max das Drehbuch noch
+                               gar nicht hat. Echter
+                               Übersetzungsfehler
+                               (berechtigt), nur EN
+                               ändern.
+
+          329 2  teilweise,    Grober Sinnfehler im        W4_PIXM_PIX_0050_2 DE: „Ich            umsetzen, Prio B     Tabellen-Vorschlag
+                 umsetzen,     Englischen: „I confessed    habe gestanden, dass ich die                                übernehmen
+                 Prio C        that I was not the biscuit  Keksdose nicht war, und er glaubt
+                               tin“ behauptet wörtlich,    mir nicht.“ / EN: „I confessed that I
+                               Pixel sei kein              was not the biscuit tin, and he
+                               Blechbehälter. Gehört       does not believe me.“
+                               als berechtigt in Prio
+                               B.
+
+          330 2  teilweise,    Ein Rätselhinweis der       W4_HINT_PIX_0910 DE: „Die              umsetzen, Prio B     Tabellen-Vorschlag
+                 umsetzen,     Hilfe-Pfote, der durch      Zombies kriegst du nur von vorn.                            übernehmen
+                 Prio C        „from the front“ räumlich   Also von vorher.“ / EN: „You only
+                               fehlleitet, statt das       get the zombies from the front.
+                               Zurückspulen                Meaning from before.“
+                               anzudeuten, gehört als
+                               berechtigt vor Release
+                               in Prio B.
+
+          370 2  umsetzen,     UI_OBJ_DACHBALKEN           UI_OBJ_DACHBALKEN EN: „Ceiling         umsetzen:            Tabellen-Vorschlag
+                 Prio C        („Ceiling beams“ gegen      beams“ gegen W1_TAV_MAX_0260           UI_OBJ_DACHBALKEN    übernehmen, bei
+                               W1_TAV_MAX_0260 „Roof       EN: „Roof beams.“;                     Prio A, übrige vier  UI_OBJ_PINNWAND
+                               beams“) gehört zu Welt      UI_OBJ_REDNERPULT EN:                  Prio B (0 Takes)     und
+                               1 (Demo, Prio A, 0          „Lectern“ gegen                                             UI_OBJ_DORFBRETT
+                               Takes);                     W2_AGOR_MAX_0080 EN: „A                                     eine Schreibung
+                                                           speaker's platform.“;                                       wählen
+                               UI_OBJ_REDNERPULT           UI_OBJ_DORFBRETT EN: „Notice
+                               („Lectern“) ist laut        board“
+                               Befund sachlich falsch
+                               (Prio B, 0 Takes). Zudem
+                               weicht der Vorschlag
+                               „Noticeboard“ von
+
+                               UI_OBJ_DORFBRETT
+                               („Notice board“) ab.
+
+          362 2  umsetzen,     Sachlich falscher           UI_OBJ_GLAESER_AUF_DEM_REGAL           umsetzen, Prio B (0  Tabellen-Vorschlag
+                 Prio C        Hotspot-Name                DE: „Gläser auf dem Regal“ / EN:       Takes)               übernehmen
+                               („Glasses“ für              „Glasses on the shelf“
+                               Vorratsgläser) direkt
+                               neben
+
+                               W3_KUCH_MAX_0700
+                               („Jars with labels“),
+                               kostenlos änderbar (0
+                               Takes). Gehört in Prio B.
+
+          363 2  teilweise,    Sachlich falscher           UI_OBJ_WETTKANDIDAT DE:                umsetzen, Prio B (0  EN: „Contestant“
+                 umsetzen,     Hotspot-Name („Rival        „Wettkandidat“ / EN: „Rival            Takes)
+                 Prio C        contestant“ erfindet        contestant“
+                               einen Gegner) ohne
+                               Vertonungsaufwand (0
+                               Takes). Gehört in Prio B.
+
+          345 5  berechtigt,   Direkter Widerspruch zu     FI_RAET_MAX_0140 EN: „The              nicht umsetzen       entfällt
+                 umsetzen,     Durchgang 3 Nr 728          wooden spoon is wedged in the          (spart 1 Take)
+                 Prio C        (W1_STAB_MAX_0550,          oven door, it sticks, and it holds. I
+                 (V_EN: 1)     Geschmack, nicht            call that a bond.“ gegen
+                               umsetzen). Dort behielt     W1_STAB_MAX_0550 EN: „Sticky. I
+
+9 von 13                                                                                                                         11.12.2026, 22:12
+Firefox                                                                                                                                     about:blank
+
+                   Art Tabelle   Du sagst                   Beleg (Zitat mit ID oder              Neue Empfehlung       Besserer Vorschlag
+           Nr (1– sagt                                      Bildstelle)                           und Prio              (falls nötig)
+                                 die Tabelle ausdrücklich
+                   5)            „I call that a bond“, um   call that a bond.“
+                                 den Rückruf zwischen
+                                 Welt 1 und Finale zu
+                                 wahren. Wer Nr 345
+                                 allein ändert, zerreißt
+                                 genau diesen Rückruf.
+
+           364 5  berechtigt,    Exaktes Duplikat zu        UI_ZIEL_W2_R3B DE: „Einen             streichen (durch Nr   entfällt
+                  umsetzen,      Durchgang 3 Nr 114         Startpass bekommen“ / EN: „Get a      114 in Prio B
+                  Prio C         (W2_NIL_HER_0975;          starting pass“ (identisch in Nr 114   erledigt)
+                                 UI_ZIEL_W2_R3B), wo        gelistet)
+                                 dieselbe Änderung (Get
+                                 an entry pass) bereits
+                                 in Prio B steht.
+
+           785 5  teilweise,     Widerspricht Durchgang     UI_OBJ_UMZUGSKARTONS DE:              streichen und mit Nr  entfällt
+                  nicht          3 Nr 271, die              „Umzugskartons“ / EN: „Moving         271 einheitlich auf
+                  umsetzen                                  boxes“ (ebenfalls in Text_IDs von     nicht umsetzen
+                                 UI_OBJ_UMZUGSKARTONS       Nr 271)                               setzen
+                                 zusammen mit sechs
+                                 Sprechzeilen auf
+                                 umsetzen (Prio C)
+                                 gesetzt hat.
+                                 Doppelzählung
+                                 bereinigen und
+                                 einheitlich bei nicht
+                                 umsetzen bleiben.
+
+           784 5  Geschmack,     Doppelzählung innerhalb    UI_ZIEL_W3_R7B DE: „Die Kabel         streichen (über Nr    entfällt
+                  nicht          von Durchgang 4.           umstecken (als Pixel)“ / EN:          451 abgedeckt)
+                  umsetzen       Dieselbe ID                „Replug the cables (as Pixel)“ (in
+                                 UI_ZIEL_W3_R7B steht       Nr 451 und Nr 784)
+                                 bereits in Nr 451
+                                 (prüfen) in Ort_IDs und
+                                 Text_IDs.
+
+           758 5  falsch, nicht  Falsche Begründung und     W4_RAU_PIX_0035_2 EN: „Every          Urteil auf Geschmack  entfällt
+                  umsetzen       Widerspruch zu             cat who ever fell asleep in front of  korrigieren, nicht
+                  („Pixel sagt   Durchgang 3 Nr 96          a TV knows that.“;                    umsetzen behalten
+                  auch sonst     (P0_HINT_PIX_0235,         W4_FERN_PIX_0090_2 EN:
+                  ‚TV‘.“)        Prio B) und Nr 286         „anything that was on TV
+                                 (W1_THRO_PIX_0590,         afterwards.“
+                                 Prio C). Außer in
+                                 Eigennamen (TV guide,
+                                 Midnight TV) nutzt
+                                 Pixel nirgends sonst
+                                 alleinstehend „TV“,
+                                 außer an den zwei
+                                 bereits geänderten
+                                 Stellen. Urteil ist
+                                 Geschmack, wegen 2
+                                 Takes bleibt nicht
+                                 umsetzen aber
+                                 vernünftig.
+
+           361 5  teilweise,     Überschneidet sich mit     UI_OBJ_ENERGIEZELLE EN:               umsetzen, Prio B (0   Tabellen-Vorschlag
+                  umsetzen,      Durchgang 3 Nr 708         „Eternal energy cell“;                Takes)                übernehmen
+                  Prio C         (dort ohne ID erwähnt).
+                                 Da die Angleichung 0       UI_OBJ_GOLDENE_FERNBEDIENUNG
+                                 Takes kostet, zusammen     EN: „Golden remote“ (vgl.
+                                 mit der fehlenden DE-      P0_DACH_OPA_0080 DE: „ewige
+                                 Großschreibung in          Energiezelle“)
+                                 P0_DACH_OPA_0080 in
+                                 Prio B erledigen.
+
+           317 3  berechtigt,    Eine Neuaufnahme ist       W3_HINT_PIX_1410_2 EN: „The           umsetzen, Prio B      Text in
+                  umsetzen,      unnötig. Der gewünschte    rusty bucket in the corner has a      (V_EN: 0, Audio aus   W3_HINT_PIX_1415_2
+                  Prio C         englische Zielsatz ist in  copy. He just needs a reason to       1410_2                anpassen und
+                  (V_EN: 1)                                 wake up.“; W3_HINT_PIX_1415_2         übernehmen)           Audiodatei von
+                                 W3_HINT_PIX_1410_2         EN: „The rusty bucket in the                                W3_HINT_PIX_1410_2
+                                 bereits                    corner has a copy. It just needs a                          wiederverwenden
+                                 buchstabengetreu           reason to wake up.“
+                                 vorhanden und vertont;
+                                 es genügt, den Text
+                                 anzupassen und die
+
+10 von 13                                                                                                                         11.12.2026, 22:12
+Firefox                                                                                                                                 about:blank
+
+                   Art Tabelle  Du sagst                   Beleg (Zitat mit ID oder           Neue Empfehlung    Besserer Vorschlag
+           Nr (1– sagt                                     Bildstelle)                        und Prio           (falls nötig)
+
+                   5)                                                                                            EN: „The applause
+                                                                                                                 track drowns
+                                bestehende Audiodatei                                                            everything out. He's
+                                von                                                                              saying something,
+                                W3_HINT_PIX_1410_2 zu                                                            and nobody's heard it
+                                verknüpfen.                                                                      for years, probably.
+                                                                                                                 Mute.“
+           333 3  teilweise,    Der Vorschlag bleibt bei   W4_STUD_MAX_0270 EN: „The tape     umsetzen, Prio C
+                  umsetzen,     „claps over everything“    is clapping everything away. He's                     entfällt
+                  Prio C; EN    holprig und übernimmt      saying something, and nobody
+                  „The tape     im zweiten Satz den        hears it, probably for years now.                     entfällt
+                  claps over    deutschen Zeitfehler       Mute.“
+                  everything.   („nobody hears it,                                                               entfällt
+                  He's saying   probably for years now“).
+                  something,                                                                                     entfällt
+                  …“
+
+           321 1  berechtigt,   Kein Fehler, sondern       W4_HALL_MAX_0190 EN: „A-R-E Y-     nicht umsetzen
+                  umsetzen,     Geschmack. Pixels          O-U O-K.“ und                      (spart 1 Take und
+                  Prio C        Hinweis                    W4_HALL_MAX_0220 EN: „L-A-T-E-     Codeprüfung)
+                  (V_EN: 1,     W4_HINT_PIX_0540 /         R.“ gegen W4_HINT_PIX_0540_2
+                  Aufwand M)    0540_2 fasst die           EN: „is everything okay, see you
+                                Optionen sinngemäß         later.“
+                                zusammen; Max
+                                buchstabiert auch in
+                                0120 („H-O-W D-O Y-O-
+                                U K-N-O-W.“) und 0190
+                                („A-R-E Y-O-U O-K.“)
+                                gekürzte
+                                Telegrammformen. „L-A-
+                                T-E-R.“ folgt demselben
+                                Prinzip und lohnt weder
+                                Take noch
+                                Animationsprüfung.
+
+           338 1  berechtigt,   Der Befund ordnet          W4_FERN_MAX_0200 DE: „„Tiertort:   nicht umsetzen
+                  umsetzen,                                Der Fall der fehlenden Krone“. …   (spart 4 Takes)
+                  Prio C        W4_FERN_MAX_0200           Krimis hören offenbar einfach nie
+                  (V_DE: 2,     (Fernsehzeitschrift)       auf.“; W4_FRIE_MAX_0180 DE: „In
+                  V_EN: 2)      fälschlich dem Friedhof-   den 80ern hatten sie offenbar nur
+                                Musikvideo zu. Zudem       zwei Farben, aber dafür keine
+                                sind vier Neuaufnahmen     Angst.“
+                                für ein harmloses
+                                „offenbar“ in optionalen
+                                Ansehen-Zeilen reiner
+                                Geschmack.
+
+           339 1  berechtigt,   Reiner Geschmack und       W4_FERN_MAX_0210 EN: „Honestly,    nicht umsetzen
+                  umsetzen,     inkonsequent zur           that explains a lot.“;             (spart 3 Takes)
+                  Prio C        eigenen Entscheidung in    W4_HALL_MAX_0340 EN: „Honestly,
+                  (V_EN: 3)     Nr 759                     I don't get much more alien than
+                                (W4_FRIE_PIX_0400_2,       that.“; Nr 759
+                                dort bei „Honestly“ als    (W4_FRIE_PIX_0400_2)
+                                Geschmack / nicht
+                                umsetzen abgelehnt).
+                                Weitere Stellen wie
+
+                                W4_HALL_MAX_0340
+                                bleiben ohnehin stehen.
+
+           340 1  berechtigt,   Der Befund überzeichnet    ZS2_DACH_PIX_0580 DE: „Der         nicht umsetzen
+                  umsetzen,     das Muster:                Kugelschreiber. Beamte fürchten    (spart 4 Takes)
+                  Prio C                                   ihn. Maschinen vermutlich nicht
+                  (V_DE: 2,     ZS2_DACH_PIX_0580          …“; ZS2_DACH_PIX_0670 DE: „Die
+                  V_EN: 2)      sagt gar kein „In der      Zukunft. Dort gibt es vermutlich
+                                Zukunft“,                  Dosenfutter aus dem Drucker.“
+
+                                ZS2_DACH_PIX_0670
+                                nennt keinen
+                                Gegenstand. Vier
+                                Neuaufnahmen für
+                                optionale Pack-
+                                Kommentare mit
+                                „vermutlich“ sind reiner
+                                Geschmack.
+
+11 von 13                                                                                                        11.12.2026, 22:12
+Firefox                                                                                                                                 about:blank
+
+                   Art Tabelle     Du sagst                    Beleg (Zitat mit ID oder            Neue Empfehlung  Besserer Vorschlag
+           Nr (1– sagt                                         Bildstelle)                         und Prio         (falls nötig)
+                                                                                                                    entfällt
+                   5)
+                                                                                                                    entfällt
+           347 1      berechtigt,  Reiner Geschmack. Das       FI_RUF_PIX_0230_2 DE: „Ich          nicht umsetzen
+                      umsetzen,    Original sitzt scharf in    sage das nicht als Vorwurf. Ich     (spart 2 Takes)  entfällt
+                      Prio C       Pixels Ton und schwächt     sage es fürs Protokoll, und das                      entfällt
+                      (V_DE: 1,    den Eier-Rückruf aus        Protokoll vergisst nichts.“                          entfällt
+                      V_EN: 1)                                                                                      entfällt
+                                   ZS1_DACH_PIX_0324
+                                   keineswegs; der
+                                   Vorschlag („Nimm es
+                                   nicht persönlich“) glättet
+                                   die Zeile.
+
+           452 1      teilweise,   Reiner Geschmack. Drei      W3_KUCH_MAX_0740 DE: „Ich           nicht umsetzen
+                      prüfen       „glaub ich“ über fünf       glaub, die liegen da als Beweis.“;  (spart 2 Takes)
+                      (V_DE: 1,    getrennte Hotspot-Klicks    W3_KUCH_MAX_0745 DE: „Mit
+                      V_EN: 1)     sind normales               Absicht, wetten?“
+                                   Jugenddeutsch; der
+                                   Vorschlag („Ich wette“)
+                                   baut stattdessen eine
+                                   direkte Wiederholung zur
+                                   Nachbarzeile
+                                   W3_KUCH_MAX_0745 („Mit
+                                   Absicht, wetten?“).
+
+           453 1      teilweise,   Reiner Geschmack.           W4_FABR_PIX_0250_2 DE: „Ich         nicht umsetzen
+                      prüfen       Dass Pixel zweimal in       sage das sehr ungern so deutlich,   (spart 2 Takes)
+                      (V_DE: 1,    ganz Welt 4 eine ähnlich    weil es nach Hilfe klingt, und ich
+                      V_EN: 1)     trockene Ausrede für        helfe grundsätzlich nur nebenbei.“
+                                   seine Hilfe bringt, ist
+                                   konsistente
+                                   Figurenstimme und lohnt
+                                   keine zwei Takes.
+
+           459 1      teilweise,   Reiner Geschmack. Die       SYS_ERS_PIX_0210_2 DE: „Du          nicht umsetzen
+                      prüfen       trockene Herablassung       darfst raten, wofür ich mich        (spart 2 Takes)
+                      (V_DE: 1,    von „Ein Tipp: Es hat mit   entscheide. Ein Tipp: Es hat mit
+                      V_EN: 1)     Augenzumachen zu tun.“      Augenzumachen zu tun.“
+                                   funktioniert als Pixel-
+                                   Pointe einwandfrei.
+
+           460 1      teilweise,   Reiner Geschmack. Zwei      SYS_WDH_MAX_0120 DE: „Hier          nicht umsetzen
+                      prüfen       verwandte Pointen in        gibt's nichts mehr zu entdecken,    (spart 2 Takes)
+                      (V_DE: 1,    einem 20-teiligen           außer vielleicht meiner Ungeduld.“
+                      V_EN: 1)     Zufallspool fallen kaum
+                                   auf, und „Mein
+                                   Klickfinger zuckt schon“
+                                   wirkt gekünstelter als
+                                   das Original.
+
+           325 2      teilweise,   Eine komplette              W4_STUD_PIX_0440_2 EN: „I am        nicht umsetzen
+                      umsetzen,    Neuaufnahme für ein         … impressed. It will not happen     (spart 1 Take)
+                      Prio C       einzelnes                   again, neither the being impressed
+                      (V_EN: 1)    eingeschobenes „of“         nor the admitting it.“
+                                   („nor the admitting it“ zu
+                                   „nor the admitting of it“)
+                                   in einer bewusst
+                                   gespreizten Pixel-Zeile
+                                   lohnt den Aufwand nicht.
+
+           4. Lücken
+
+           Ort                     Befund                                                Empfehlung  Prio Folgen
+
+           ZS2_DACH_OPA_0620       In einer Pflichtzeile von Opa als Einleitung zu Welt
+           (6_ZS_de_en.csv,
+           Zwischenspiel 2)        3 wird „die alles besser weiß“ wörtlich als „who      umsetzen; EN:              ZS2_DACH_OPA_0620;
+                                   knows everything better“ übersetzt. Diese             „Channel 42. The           Vertonung_DE: 0,
+                                   Wendung ist deutsches Lehnenglisch und klingt         future. There's a …        Vertonung_EN: 1,
+                                   für englische Spieler sofort falsch. Beleg:           lady there who thinks B    Zeichen_neu: 114,
+                                   ZS2_DACH_OPA_0620 DE: „Dort gibt es eine …            she knows best. Don't      Aufwand S
+                                   Dame, die alles besser weiß.“ / EN: „Channel 42.      listen to her. Listen to
+                                   The future. There's a … lady there who knows          yourself.“
+                                   everything better. Don't listen to her. Listen to
+
+                                   yourself.“
+
+12 von 13                                                                                                           11.12.2026, 22:12
+Firefox                                                                                                                         about:blank
+
+           Ort               Befund                                                 Empfehlung  Prio Folgen
+
+           W4_HALL_AGE_0470  Falscher Freund mit Sinnverschiebung: „Melden          umsetzen; EN:            W4_HALL_AGE_0470;
+           (5_W4_de_en.csv,  Sie sich nicht bei mir.“ wurde als „Don't report to    „Colleague! Which        Vertonung_DE: 0,
+           Welt 4)           me.“ übersetzt. Im Englischen heißt „report to         department? Never        Vertonung_EN: 1,
+                             someone“ jemandem dienstlich unterstellt sein,         mind, the glasses say B  Zeichen_neu: 121,
+                             gemeint ist „keinen Kontakt aufnehmen“. Beleg:         it all. Here, official   Aufwand S
+                             W4_HALL_AGE_0470 DE: „Hier, Dienstausrüstung.          equipment. Don't
+                             Melden Sie sich nicht bei mir. Ich bin nicht hier.“ /  contact me. I'm not
+                             EN: „Here, official equipment. Don't report to me.     here.“
+                             I'm not here.“
+
+           Durchgang 4 (Sprache W3, W4, ZS, FI, SYS, UI) ist fertig.
+
+13 von 13                                                                                                    11.12.2026, 22:12
+

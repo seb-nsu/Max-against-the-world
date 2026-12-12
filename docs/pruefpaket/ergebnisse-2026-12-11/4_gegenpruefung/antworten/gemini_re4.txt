@@ -1,0 +1,1593 @@
+Firefox                                                                                                                                                                                          about:blank
+
+          Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele und prüfst die Arbeit
+          eines Kolle
+
+          https://gemini.google.com/app/14172829d75de65b
+
+          User prompt: Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele und prüfst die Arbeit eines Kollegen. Er hat Prüfberichte zweier KI-Modelle (Codex und Gemini) zu einem deutschen
+          Point-and-Click-Adventure zusammengeführt, jeden Fund beurteilt und dem Entwickler eine Empfehlung gegeben. Deine Aufgabe: Finde, wo er falsch liegt. Sei streng und konkret. Lob brauche ich
+          nicht. Ich schicke dir die Tabelle in Durchgängen mit dem passenden Material; prüfe nur, was angehängt ist, und sag am Ende, welcher Durchgang fertig ist. ## Das Spiel „Couch Quest – Max
+          against the Worlds“, Point-and-Click im Stil der 1990er, Pixel-Art 640 × 360. Max, 16, reist mit Opas sprechendem Kater Pixel durch einen alten Fernseher in vier Welten. Deutsch ist die
+          Hauptsprache, Englisch (britisch) die zweite. Beide Sprachen sind voll vertont (rund 6.600 Aufnahmen je Sprache). Geplant: Steam-Seite und Demo aus Prolog und Welt 1, danach Release.
+          Einzelentwickler mit KI-Werkzeugen. ## So liest du die Tabelle Eine Zeile je Fund. Funde, die beide Modelle an derselben Stelle zum selben Problem hatten, stehen als eine Zeile mit Quelle „beide“.
+          | Spalte | Bedeutung | | :--- | :--- | | Nr | laufende Nummer, nenne sie in jeder Antwort | | Bereich, Auftrag, Abschnitt | Spiel, Rätsel, Skript, Sprache, Grafik; Auftrag 1 bis 5; Prolog, Welt 1 usw. | |
+          Ort_IDs | Zeilen-IDs, Rätselnummern oder Bilddateien | | Quelle | Codex, Gemini oder beide | | Codex_Schwere, Gemini_Schwere | wie die Modelle den Fund eingestuft haben | | Befund | was
+          falsch sein soll | | Urteil | berechtigt, teilweise (Kern stimmt, Schwere oder Vorschlag daneben), Geschmack, falsch | | Empfehlung, Prio | umsetzen (A = vor Steam-Seite und Demo, B = vor Release,
+          C = Feinschliff), prüfen (der Entwickler entscheidet), nicht umsetzen | | Aenderung | konkreter Vorschlag, bei Text mit neuem Wortlaut | | Text_IDs, Vertonung_DE, Vertonung_EN, Zeichen_neu |
+          welche Zeilen sich ändern und wie viele Aufnahmen neu nötig sind | | Grafik | Layout (nur Position oder Größe), nachbessern, neu | | Code, Aufwand | nötige Codeänderung; S unter 15 Minuten, M
+          bis 2 Stunden, L mehr | Funde mit Quelle „Gemini“ können aus einem früheren Chat von dir stammen. Verteidige sie nicht aus Prinzip, prüfe sie wie alle anderen. ## Was du prüfst 1. **Urteil:** Ist
+          der Fund am Material wirklich so? Stimmt das Zitat, gibt es die Stelle, das Bilddetail, die Bedingung im Rätsel? Wurde ein echter Fehler als „Geschmack“ oder „falsch“ abgetan, oder ein
+          Geschmacksurteil zum Fehler gemacht? 2. **Empfehlung und Priorität:** Lohnt die Änderung den Aufwand? Gehört sie wirklich vor die Demo (A), vor den Release (B) oder ist sie Feinschliff (C)?
+          Fehlt bei „nicht umsetzen“ etwas, das Spieler stören wird? 3. **Vorschlag:** Ist die Änderung besser als das Original? Geht eine Pointe, ein Wortspiel oder eine Anspielung verloren? Passt sie zur
+          Figur und zum Glossar? Gibt es eine einfachere Lösung (zum Beispiel per Code statt Neuaufnahme)? 4. **Folgen:** Fehlen betroffene IDs (gleiche Begriffe an anderer Stelle, Oberflächentexte,
+          Hinweise der Hilfe-Pfote)? Stimmen die Zahlen zur Neuvertonung grob? Ist „Layout“ wirklich nur ein Layout-Wert, oder muss das Bild geändert werden? 5. **Abgleich:** Sind zwei Zeilen in Wahrheit
+          derselbe Fund (doppelt gezählt) oder widersprechen sich zwei Empfehlungen? 6. **Lücken:** Siehst du im angehängten Material einen schweren Fehler, den keine Zeile nennt? Nur Fehler, die ein
+          Spieler bemerkt oder die ein Rätsel unlösbar machen. Höchstens fünf je Durchgang. ## Feste Regeln 1. **Jede Abweichung nennt die Nr und belegt sie am Material** (wörtliches Zitat mit ID,
+          Rätselschritt oder Bildstelle). Ohne Beleg zählt sie nicht. 2. **Nur abweichen, wenn du es begründen kannst.** Zeilen, bei denen du zustimmst, nennst du nicht einzeln; zähle sie nur. 3. **Text nie
+          kürzen.** Ist eine Zeile zu lang, schlag eine Teilung mit `//` vor. Keine Pointe darf verloren gehen; zweite Sätze nicht glatter machen. 4. **Jede Textänderung heißt neu vertonen** in einer oder
+          beiden Sprachen. Was funktioniert, bleibt. 5. Was im Glossar steht, ist richtig. Die Simulation in Welt 3, die Sitcom und der Comic-Kanal in Welt 4 sind bewusst flach oder künstlich gezeichnet. 6.
+          Hinweise der Hilfe-Pfote haben Folgeblasen (`_2`, `_3`), die im Spiel mitlaufen, auch wenn eine Datei nur die erste zeigt. „offen wenn“ verlangt, dass ein Gegenstand erreichbar ist, nicht, dass Max
+          ihn besitzt. 7. Eigene Texte ohne Gedankenstriche als Satzzeichen und ohne Schablonen („nicht X, sondern Y“, Dreierreihen). ## Ausgabe pro Durchgang 1. **Zusammenfassung in höchstens 6
+          Sätzen:** Wie verlässlich ist die Tabelle in diesem Durchgang? Wo liegt sie systematisch daneben (zu streng, zu nachsichtig, Prioritäten verschoben)? 2. **Zählung:** Zahl der Zeilen, denen du
+          zustimmst, und Zahl der Abweichungen je Art (Urteil, Empfehlung/Prio, Vorschlag, Folgen, Abgleich). 3. **Abweichungstabelle**, sortiert nach Wichtigkeit: | Nr | Art (1–5) | Tabelle sagt | Du sagst |
+          Beleg (Zitat mit ID oder Bildstelle) | Neue Empfehlung und Prio | Besserer Vorschlag (falls nötig) | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | 4. **Lücken:** höchstens fünf neue schwere Funde mit Beleg, in
+          derselben Form wie die Tabelle (Ort, Befund, Empfehlung, Prio, Folgen). Nach dem letzten Durchgang zusätzlich ein **Schlussurteil in höchstens 8 Sätzen:** Kann der Entwickler die Prio-A- und
+          Prio-B-Liste so umsetzen? Welche drei Empfehlungen würdest du vor allem ändern? Stimmt die Einschätzung zu Kosten und Aufwand in `UEBERSICHT_FOLGEN_UND_KOSTEN.md` grob?
+          Wenn du nicht alles in einer Antwort schaffst, hör nach einer vollständigen Tabellenzeile auf und schreib, mit welcher Nr du weitermachst.
+
+          Response: 1. Zusammenfassung
+
+          Von den 71 Zeilen in durchgang_5a_grafik_A_B_pruefen.csv sind mit den angehängten Dateien nur 18 Zeilen vollständig am Bildmaterial prüfbar, weil sämtliche Raumbilder mit Figuren, die
+          Welt-4-Hintergründe, die Figurenaufstellungen sowie die Gegenstände und Nahansichten fehlen. In den prüfbaren Zeilen erkennt die Tabelle echte Bildfehler zuverlässig, versagt aber systematisch
+          beim Zusammenführen von Codex und Gemini. Unbereinigte Doppelvorschläge in Aenderung widersprechen oft direkt der Spalte Code oder der eigenen DE/EN-Regel gegen Text in
+          Hintergrundbildern und Sprites. Mehrfach stuft die Tabelle echte Bildbearbeitungen fälschlich als reines Layout ein und übersieht betroffene Zustandsbilder oder parallele Einträge auf derselben
+          Datei. Zudem rutschen demo-kritische Prüfungen wie die komplette Benutzeroberfläche auf Prio B oder bleiben ohne Priorität.
+
+          2. Zählung
+
+              • Vollständig am angehängten Bildmaterial geprüft: 18 von 71 Zeilen
+
+                      ◦ Zustimmung: 9 Zeilen (Nr 8, 41, 43, 44, 45, 47, 67, 377, 383)
+
+                      ◦ Abweichungen (bildbelegt): 9 Zeilen (Nr 7, 9, 16, 18, 42, 65, 66, 68, 376)
+
+              • Zielbilder noch nicht angehängt: 53 von 71 Zeilen
+
+                      ◦ Vorab beanstandet (über angehängte Hintergründe, stilregeln.md oder interne Tabellenwidersprüche; Sichtprüfung der fehlenden Zielbilder bleibt offen): 8 Zeilen (Nr 1, 5, 38, 39, 64,
+                         373, 384, 386)
+
+                      ◦ Komplett offen bis zum Nachreichen der fehlenden Bildpakete: 45 Zeilen
+
+              • Abweichungen gesamt (17 Zeilen) nach Hauptart:
+
+                      ◦ Urteil (1): 3 (Nr 9, 42, 384)
+
+                      ◦ Empfehlung/Prio (2): 3 (Nr 64, 373, 376)
+
+                      ◦ Vorschlag (3): 4 (Nr 7, 18, 66, 386)
+
+                      ◦ Folgen (4): 4 (Nr 1, 5, 16, 38)
+
+                      ◦ Abgleich (5): 3 (Nr 39, 65, 68)
+
+          3. Abweichungstabelle
+
+                  Art                      Du sagst                          Beleg (Zitat mit ID oder Bildstelle)        Neue Empfehlung und Prio         Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt
+
+                  5)
+
+          64 2   umsetzen, Prio B (vor     Die Benutzeroberfläche ist ab     Tabelle Nr 64: „Der Ordner mit              umsetzen, Prio A                 Captures in 1920×1080 für DE und EN
+          373 2  Release) für fehlende     dem ersten Klick der Demo und     Oberflächenbildern fehlt im Prüfpaket.                                       zwingend vor Steam-Seite und Demo
+          14     Oberflächen-Abnahme       auf Steam-Screenshots             Lesbarkeit von Dialog, Inventarleiste,      prüfen (Frist vor Demo / Prio    abnehmen.
+                                           sichtbar. Eine ungeprüfte UI      Hotspotnamen und Menüs im laufenden         A), Grafik leer oder prüfen, ob
+                                           erst nach Demo und Steam-         Spiel ist damit nicht abgenommen.“          Asset schon im Build liegt       Im Build prüfen, ob die definierte
+                                           Seite abzunehmen, ist                                                                                          Sofapose vorhanden ist. Wenn ja, per
+                                           fahrlässig.                                                                   umsetzen, Prio A (Layout nur     room_wohnzimmer.gd zum Einstieg
+                                                                                                                         für Max' Position); Robenärmel   setzen und TV erst danach einschalten
+                 prüfen ohne Prio,         Interner Widerspruch und          Tabelle Nr 373 Befund: „oder Liegepose      aus Nr 1 streichen und komplett  (Aufwand: S).
+                 Grafik: neu, Aufwand M    fehlende Demo-Frist: Es           mit Handy neu zeichnen“ gegen               bei Nr 379 bündeln
+                                           handelt sich um den allerersten   Aenderung: „die vorhandene Sofapose                                          marker.start im Thronsaal auf die
+                                           Moment des Prologs.               und den ausgeschalteten Bildschirm                                           ruhige Wandfläche rechts der Vasen
+                                           Außerdem widerspricht             wählen“; stilregeln.md: „Max | Auf dem                                       setzen (Sichtprüfung am fehlenden
+                                           Grafik: neu der eigenen           Sofa | 4 | Schleife | Standbild A (Prolog,                                   raeume/welt-1_thronsaal.png noch
+                                           Spalte Aenderung und den          Welt 3): Max lying flat on a sofa“                                           offen).
+                                           Stilregeln.
+
+                 umsetzen, Prio A,         Zwei Fehler: Links der Vasen      hintergruende_welt-1_1.png,
+                 Grafik: Layout,           liegt die offene Tür statt einer  thronsaal_v01 (unten links): links direkt
+                 Aufwand S; Max links der  ruhigen Wand. Zudem verlangt      neben den drei Blumen-Vasen sitzt
+                 Vasen rücken und          Aenderung eine Sprite-            unmittelbar die offene Holztür samt
+                 Robenärmel aufhellen      Nachbesserung an Moderworts       Rahmen; die ruhige graue Steinwand
+                                           Robe, was Grafik: Layout          beginnt erst rechts der Vasen. Tabelle Nr
+                                           unterschlägt und sich mit Nr      1 Aenderung: „und am rückwärtigen
+                                           379 doppelt.                      Robenärmel eine vorhandene hellere
+                                                                             Stoffstufe einsetzen“ gegen Grafik:
+                                                                             Layout und Nr 379 (Grafik:
+                                                                             nachbessern, Aufwand M).
+
+1 von 15                                                                                                                                                  11.12.2026, 22:30
+Firefox                                                                                                                                                                                                about:blank
+
+                  Art                        Du sagst                            Beleg (Zitat mit ID oder Bildstelle)        Neue Empfehlung und Prio          Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt
+
+                  5)
+
+          54     umsetzen, Prio A,           Grafik: Layout unterschlägt         hintergruende_welt-1_2.png,                 umsetzen, Prio A (Layout-Teil in  In Nr 5 nur marker.start auf den
+          16 4   Grafik: Layout,             zwei echte Bildbearbeitungen        wasserschloss_v01 (oben Mitte): rechts      Nr 5); leeres Torschild als       Sandweg rechts vom Schilf und
+          18 3   Aufwand S; Schilfhalme      aus Aenderung. Wandert Max          neben dem Schilf liegt freier Sandweg zur   eigene nachbessern-Aufgabe        Skalierung anpassen, Schilf
+          73     kürzen, Torschild           auf den Sandweg rechts vom          Brücke; über dem Burgtor hängt ein          zu Nr 18 ziehen                   unverändert lassen. Torschild
+          91     beschriften, Max            Schilf, braucht das Schilf gar      großes leeres Holzschild. Tabelle Nr 5                                        sprachneutral mit Wappen oder Symbol
+                 versetzen                   keinen Eingriff; das leere          Code: „Leeres Torschild wäre                                                  füllen (mit Nr 18 bündeln).
+                                             Torschild ist dagegen echte         nachbessern.“
+                                             Nacharbeit und darf wegen DE/
+                                             EN keinen Text tragen.
+
+                 umsetzen, Prio A,           Es fehlen die beiden anderen        hintergruende_prolog_finale_1.png,          umsetzen, Prio A                  Tapetenkanten in allen drei
+                 Grafik: nachbessern         Wohnzimmer-Zustände.                untere Reihe (wohnzimmer_v03,               (wohnzimmer_v03),                 Wohnzimmer-Dateien gleich weich
+                 nur für raeume/             Sowohl das helle                    wohnzimmer_abend_v01,                       Folgezustände abend und           abstufen und Tischfleck in
+                 prolog_wohnzimmer.png       Tapetenrechteck als auch die        wohnzimmer_geburtstag_v01): in allen        geburtstag im selben              wohnzimmer_v03 sowie
+                                             Tischstelle liegen identisch in     drei Fassungen hebt sich das scharfe        Arbeitsschritt mitziehen          wohnzimmer_abend_v01 mit
+                                             wohnzimmer_abend_v01 und            Tapetenrechteck rechts neben den                                              Holzmaserung übermalen.
+                                             wohnzimmer_geburtstag_v01           Bilderrahmen um über 50
+                                             vor und springen sonst beim         Helligkeitsstufen von der Umgebung ab;
+                                             Zustandswechsel wieder ins          der Tischfleck ist auch in
+                                             Bild.                               wohnzimmer_abend_v01 sichtbar.
+
+                 umsetzen, Prio A,           Aenderung widerspricht der          hintergruende_welt-1_1.png,                 umsetzen, Prio A, Aufwand M       Auf das Kammer-1-Schild sprachneutral
+                 Grafik: nachbessern;        eigenen Spalte Code und             abstellkammer_1_v01 (oben links:            (inkl. Torschild aus Nr 5 und     nur eine klare „1“ oder „1/6“ samt
+                 Kammer-1-Schild             übersieht dorfplatz_v03. Auf        kleines Hängeschild ca. 60 px breit) und    Anschlagbrett aus                 angedeuteten Linien pixeln (den
+                 beschriften, Brückenschild  das rund 60 px breite               dorfplatz_v03 (Mitte rechts neben           dorfplatz_v03)                    Wortlaut liest Max beim Ansehen vor,
+                 mit Zeilen/                 Hängeschild in                      Brunnen: großes leeres Anschlagbrett                                          laut stilregeln.md). Brückenschild,
+                 Paragrafenzeichen           abstellkammer_1_v01 passt           plus leere Staffelei links). Tabelle Nr 18                                    Dorfplatz-Tafeln und Wasserschloss-
+                                             der 31 Zeichen lange deutsche       Aenderung: „Kammer-1-Schild                                                   Torschild mit Symbolen oder Zettel-
+                                             Text weder grafisch noch            beschriften“ gegen Code: „Wegen DE/EN                                         Andeutungen füllen.
+                                             zweisprachig; außerdem fehlt        Symbole statt Wörter“.
+                                             die leere Anschlagtafel aus
+                                             dorfplatz_v03 im Befund.
+
+                 umsetzen, Prio A,           Unbereinigter Doppelvorschlag       hintergruende_welt-1_1.png,                 umsetzen, Prio A                  Bodennaht bei x≈640 verblenden und
+                 Grafik: nachbessern;        mit Sprachbruch: Deutsche           bergwerk_v01 (Reihe 2 links): Bodennaht                                       Schienenende klar schließen. Auf die
+                 Naht verblenden,            Streikparolen auf den drei          bei x≈640 bestätigt, in der Mitte stehen                                      drei Schilder sprachneutrale Symbole
+                 Schienenende zeichnen,      Schildern im Hintergrundbild        drei blanke Holzschilder. Tabelle Nr 7                                        (durchgestrichene Spitzhacke, Faust,
+                 laut Gemini-Zusatz          laufen in der englischen            Aenderung: „Schilder mit kurzen                                               Ausrufezeichen) statt Wörtern setzen.
+                 „Schilder mit kurzen        Fassung falsch und                  Streikparolen beschriften.“
+                 Streikparolen beschriften“  widersprechen der eigenen DE/
+                                             EN-Linie aus Nr 4, 18, 50 und
+                                             66.
+
+                 berechtigt, umsetzen,       Falsche Erwartung an das            hintergruende_welt-1_1.png,                 nicht umsetzen (oder              Kein Wort und kein Kürzel ins
+                 Prio A, Grafik:             Hintergrundbild und deutlich zu     luftschloss_v01 (Reihe 3 links): Herz       höchstens umsetzen, Prio C für    Hintergrundbild pixeln. Die Lesbarkeit
+                 nachbessern; Kürzel         hohe Priorität: Die Kritzelei       und Kreidestriche sind rechts vom           leicht höheren Kontrast der       der Endung löst allein Nr 12 in der
+                 sauber pixeln oder          neben dem Tor ist laut Nr 12        Torbogen als Hotspot erkennbar.             vorhandenen Kritzelei)            Nahansicht.
+                 zweites Bildzeichen         eine bewusst verwischte             stilregeln.md: „Was der Spieler für ein
+                 ergänzen                    Kreideschrift („-Bärchen war        Rätsel oder das Notizbuch lesen muss
+                                             hier.“), die der Spieler über ihre  (Kalender, Satzung, Kritzeleien,
+                                             640×360-Nahansicht liest. Ein       Hinweiszettel, Tafeln), bekommt zusätzlich
+                                             lesbares Kürzel im Hintergrund      eine Nahansicht in 640×360“.
+                                             verletzt stilregeln.md und
+                                             DE/EN.
+
+          376 2  teilweise, prüfen ohne      w1_bg_bergwerk_v01.png              hintergruende_welt-1_1.png,                 prüfen (Frist vor Demo / Prio     Vor Demo-Export prüfen, ob ein Godot-
+          42 1   Prio, Grafik:               gehört zu Welt 1 und damit zur      bergwerk_v01 (Reihe 2 links, ganz rechts    A)                                Sprite die Stelle überdeckt. Falls die
+          68 5   nachbessern                 Demo. Der flache lila Fleck auf     an der Wand): einfarbiger violetter Fleck                                     Stelle frei bleibt, mit Facetten als Kristall
+                                             der rechten Steintür fällt als      mitten auf einer rechteckigen Steinplatte.                                    oder klar als Sockel nachpixeln.
+                 berechtigt, umsetzen,       unfertiges Detail auf und
+                 Prio B; „Beschlaggruppe     braucht eine Klärung vor der                                                                                      Ein festes Grundbild
+                 der Bodenluke“ und          Demo.                                                                                                             dachboden_finale_v01 erstellen
+                 „Lukenumriss“ in beiden                                                                                                                       (grüner Sessel aus Nr 68, ruhigeres
+                 Finalbildern verankern      Halbe Diagnose und direkter         hintergruende_prolog_finale_1.png,          umsetzen, Prio B (mit Nr 68 zu    Bodenlicht, Entscheidung für Bodenluke
+                                             Widerspruch zu Nr 68: In            dachboden_v03 (Reihe 2 rechts: klare        einem einzigen Arbeitspaket       aus dachboden_v03 oder fixiertes
+                 Abschnitt Prolog,           beiden Finalbildern ist die         Rechteckluke vor dem Sessel) gegen          zusammenlegen)                    Werkzeug) und finale2_v01 daraus
+                 teilweise, umsetzen,        Bodenluke aus dachboden_v03         dachboden_finale_v01 und                                                      streng per Maske über Ofentür und
+                 Prio B; „Luke und linke     vollständig verschwunden und        dachboden_finale2_v01 (Reihe 1 Mitte                                          Lichtwechsel erzeugen.
+                 Seite nicht anfassen“       durch dunkles Werkzeug              und links: statt der Luke liegt dunkles
+                                             ersetzt, das zwischen               Werkzeug auf blanken Dielen und                                               Sessel auf das Olivgrün von
+                                             finale_v01 und finale2_v01          verschiebt sich nach links).                                                  dachboden_v03 zurückfärben, orange
+                                             nach links wandert. Zudem                                                                                         Bodenbänder glätten und Bodenbereich
+                                             ändern sich zwischen beiden                                                                                       mit Nr 42 in einem Durchgang
+                                             Bildern über 42 % der Pixel.                                                                                      verankern.
+
+                                             Falscher Abschnitt (Prolog          hintergruende_prolog_finale_1.png,          Mit Nr 42 zusammenlegen
+                                             statt Finale),                      dachboden_finale_v01 / finale2_v01          (Abschnitt Finale, einmal
+                                             Doppelbearbeitung derselben         gegen dachboden_v03: Sessel wechselt        umsetzen, Prio B,
+                                             Dateien wie Nr 42 und direkter      von Olivgrün auf Graubeige, Bodenluke       Gesamtaufwand M)
+                                             Widerspruch zu Nr 42 durch          verschwindet. Tabelle Nr 68 Abschnitt:
+                                             „Luke nicht anfassen“, obwohl       „Prolog“ gegen Nr 42 „Finale“; Nr 68
+                                             die Luke aus dachboden_v03          Aenderung: „Luke und linke Seite nicht
+                                             tatsächlich fehlt.                  anfassen“ gegen Nr 42 „Gemeinsame
+                                                                                 Grundplatte in beiden Bildern“.
+
+          65 5   berechtigt, umsetzen,       Paralleler Eingriff auf exakt       hintergruende_welt-2_1.png                  Mit Nr 41 zusammenlegen           Reihenfolge festschreiben: zuerst in
+                 Prio B, Aufwand M           denselben zwei Sphinx-Dateien       (sphinx_ohne_nase_v01, unten rechts)        (umsetzen, Prio B,                w2_bg_sphinx_v01.png die Steinkugel
+          66 3   (separat neben Nr 41 mit    wie Nr 41 ohne Reihenfolge.         und hintergruende_welt-2_2.png              Gesamtaufwand einmal M statt      übermalen, danach
+          38 4   ebenfalls Aufwand M)        Wer erst Nr 41 maskiert und         (sphinx_v01, oben links): in beiden         zweimal M)                        w2_bg_sphinx_ohne_nase_v01.png
+                                             danach Nr 65 umsetzt, macht         Dateien sitzt dieselbe große glatte                                           aus diesem bereinigten Grundbild per
+                                             die Arbeit zweimal.                 Steinkugel auf dem Rücken der Sphinx.       umsetzen, Prio B                  lokaler Nasen-Maske zusammensetzen.
+                                                                                 Tabelle Nr 41 und Nr 65 nennen beide
+                                                                                 w2_bg_sphinx_v01 und                        umsetzen, Prio B                  Vorschlag in Aenderung bereinigen: ein
+                                                                                 _ohne_nase_v01.                                                               sprachneutrales Einkaufswagen-
+                                                                                                                                                               Emblem oder „24/7“-Leuchtzeichen plus
+                 berechtigt, umsetzen,       Widerspruch zwischen                hintergruende_prolog_finale_1.png,                                            Preisstriche auf dem kleinen Schild
+                 Prio B; Aenderung schlägt   Aenderung und Code: Das             supermarkt_v01 (Reihe 3 links): breite                                        einsetzen.
+                 „SUPERMARKT“ oder           deutsche Wort                       leere Ladenblende über dem Eingang.
+                 Wortspiel vor, Code         „SUPERMARKT“ funktioniert in        Tabelle Nr 66 Aenderung: „etwa                                                testkammer_3 explizit in Code und --
+                 verlangt sprachneutrales    der englischen Version (britisch    ‚SUPERMARKT‘“ gegen Code: „Wegen                                              cq-
+                 Logo                        „SUPERMARKET“) als festes           DE/EN Symbol oder sprachneutrales                                             layout=testkammer_1,testkammer_3
+                                             Hintergrundbild nicht.              Logo statt Wort“.
+
+                 umsetzen, Prio B,           testkammer_3 geht in der            Tabelle Nr 38 Aenderung: „In Kammer 3
+                 Grafik: Layout,             Umsetzungsanweisung                 schneidet Max' Kopf das Lüftergitter,
+                 Aufwand S; Aenderung        verloren. Wer die Spalte Code       ebenfalls Startpunkt verschieben.“ gegen
+
+2 von 15                                                                                                                                                       11.12.2026, 22:30
+Firefox                                                                                                                                                                                                about:blank
+
+                  Art                            Du sagst                        Beleg (Zitat mit ID oder Bildstelle)        Neue Empfehlung und Prio        Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt
+                                                 abarbeitet, verschiebt nur den  Code: „Raum testkammer_1: marker.start                                      ergänzen (Sichtprüfung am fehlenden
+                  5)                             Startpunkt in Testkammer 1.     ändern … (--cq-layout=testkammer_1)“.                                       raeume/welt-3_testkammer_3.png
+                                                                                                                                                             bleibt offen).
+                         nennt Testkammer 1 und  Direkter Richtungswiderspruch
+                         Testkammer 3, Code nur  im eigenen Vorschlag und
+                         Testkammer 1            Doppelzählung mit Nr 50: Das
+                                                 klatschende Händepaar auf
+          39 5       umsetzen, Prio B,           dem Applaus-Schild ist keine    Tabelle Nr 39 Aenderung: „Einstieg rechts   umsetzen, Prio B (nur Layout    Schild-Hinweis aus Nr 39 streichen
+                     Grafik: Layout,             Layout-Änderung und steht       um eine Schulterbreite verschieben“ direkt  nach Klärung der Richtung am    (liegt in Nr 50; dort wiederum den
+                     Aufwand S; Einstieg laut    bereits als eigene              vor „Max eine Schulterbreite nach links.    fehlenden Raumbild)             Gemini-Wortwunsch „APPLAUS“
+                     Codex nach rechts, laut     Nachbesserung in Nr 50.         Ins Schild ein Symbol (klatschende                                          entfernen). Richtung anhand raeume/
+                     Gemini nach links; zudem                                    Hände) statt Wort.“ gegen Nr 50                                             welt-4_zappmanns_studio.png
+                     Schild mit Händen füllen    Direkter Logikbruch in einer    (w4_bg_zappmanns_studio_v01.png,                                            eindeutig festlegen.
+                                                 Zeile: Wenn der weiche          Grafik: nachbessern).
+                                                 Lichtfleck gegen das
+          384 1      Urteil: falsch,             Verlaufsverbot aus              Tabelle Nr 384: Urteil: falsch neben        Urteil auf teilweise            Entweder als teilweise prüfen und
+                     Empfehlung: prüfen,         stilregeln.md verstößt und      Grafik: nachbessern und Aenderung:          korrigieren (prüfen,            harte Pixelkanten setzen oder bei
+                     Grafik: nachbessern,        nachgebessert werden soll,      „Untere Kante des Lichtflecks               Sichtprüfung am fehlenden       echtem falsch auf nicht umsetzen
+                     Aufwand S                   passt Urteil: falsch nicht.     unregelmäßig auslaufen lassen, Kisten im                                    ohne Grafik-Eintrag stellen.
+                                                                                 Lichtbereich deckend nachmalen.“;           hintergruende_welt-4_2.png
+                                                 Sprachbruch mit hohen           stilregeln.md: „Kantenglättung: Keine;      bleibt offen)
+                                                 Folgekosten: Das deutsche       saubere Pixelgruppen ohne Farbverläufe“.
+                                                 Wort „STREIK“ stimmt in der
+          386 3      teilweise, prüfen,          englischen Fassung              Tabelle Nr 386 Aenderung: „Optional: ein    nicht umsetzen (falls           Wenn das Schild geändert wird, nur ein
+                     Grafik: nachbessern;        („STRIKE“) nicht und würde für  kurzes Wort wie STREIK in Pixelschrift      Kritzelzeilen sauber wirken)    sprachneutrales Symbol (z. B.
+                     „Optional: ein kurzes Wort  eine animierte Figur doppelte   statt der Kritzel.“ (Sichtprüfung am        oder prüfen ohne                durchgestrichene Spitzhacke)
+                     wie STREIK in               Sprite- und Animationsbögen     fehlenden figuren_aufstellung_1.png         Textvorschlag                   verwenden.
+                     Pixelschrift“               erzwingen.                      bleibt offen.)
+
+          4. Lücken
+
+          Ort                                          Befund                                                                    Empfehlung     Prio Folgen
+
+          hintergruende_welt-2_1.png:                  Alle drei Fährstationen von Welt 2 zeigen im Vordergrund direkt           umsetzen                Grafik: nachbessern, Aufwand M.
+          faehrsteg_olympia_v02, hafen_syrakus_v02,    neben der Sanduhr ein großes, völlig leeres Holzschild                                            Sprachneutrale Symbole (Boot, Sanduhr-
+          nil_delta_v01 (sowie Wandpergament in        (faehrsteg_olympia_v02 links, hafen_syrakus_v02 links unten,                             B Striche, angedeutete Zeilen) wegen DE/EN
+          startbuero_v02 auf                           nil_delta_v01 links), und im Startbüro hängt ein blankes                                          einpixeln, da die Fährtafel ein zentraler
+          hintergruende_welt-2_2.png)                  Wandpergament neben der Tür. Leere Schilder in Welt 1 (Nr 18)                                     Rätsel-Hotspot ist.
+                                                       und im Finale (Nr 66) werden beanstandet, diese vier Stellen fehlen
+          hintergruende_welt-2_1.png und               komplett.                                                                                         Grafik: nachbessern, Aufwand M. Beim
+          hintergruende_welt-2_2.png:                                                                                                                    Raumwechsel entsteht ein harter Stil- und
+          faehrsteg_olympia_v02, hafen_syrakus_v02,    Alle drei v02-Hintergründe wirken wie von einem milchigen Schleier        prüfen (falls           Kontrastbruch; dunkle Figuren-Sprites
+          startbuero_v02 gegen ihre v01-Fassungen und  überzogen, blass und kontrastarm gegenüber v01 sowie                      v02 im Spiel   B heben sich fremdartig vom verwaschenen
+          die übrigen Griechenland-Räume               gegenüber agora_v01, grabhuegel_v01, stadion_v01 und                      aktiv:                  Hintergrund ab. Entweder Tonwerte an v01
+                                                       werkstatt_v01. In startbuero_v02 verschwinden zudem die                   umsetzen)               und den Rest von Welt 2 angleichen oder
+                                                       zwei wartenden Figuren auf der linken Bank ersatzlos.                                             auf v01 zurückgreifen.
+
+          Status Durchgang 5a: Teilprüfung für die angehängten Hintergründe (Prolog/Finale und Welt 1 bis 3) sowie stilregeln.md abgeschlossen. Durchgang 5a ist damit noch nicht vollständig fertig;
+          für die verbleibenden 45 offenen Zeilen (und die visuelle Restprüfung der 8 vorab beanstandeten Zeilen) fehlen noch die Bildpakete hintergruende_welt-4_*.png, raeume/*.png (Räume beim
+          Betreten), figuren_aufstellung_1/2.png, gegenstaende_1/2/3.png, nahansichten_1/2.png und einblendungen_1.png. Schick als Nächstes das nächste Bildpaket zu
+          durchgang_5a_grafik_A_B_pruefen.csv, dann prüfe ich die offenen Zeilen direkt weiter.
+
+          Response: 1. Zusammenfassung
+
+          Mit den zehn nachgereichten Bögen lassen sich 26 weitere Zeilen vollständig am Bildmaterial prüfen; davon bestätigen sich 12 Zeilen, während 14 Zeilen spürbare Mängel aufweisen. Die
+          Schwächen aus dem ersten Teil setzen sich fort: Der Kollege übernimmt widersprüchliche Gemini-Zusätze ungefiltert, vergisst dabei betroffene Zustands- und Nachbardateien und lässt Welt-1-
+          Figuren der Demo ohne Demo-Frist oder auf Prio B stehen. Besonders schwer wiegen zwei glatte Fehldiagnosen am Bild: Bei Nr 62 verlangt die Tabelle eine zweite Sandale, die im Icon längst
+          gezeichnet ist, und bei Nr 49 würde der übernommene Grauwert-Vorschlag die Helligkeitsreihenfolge des Testbild-Rätsels beschädigen. Daneben übersieht die Tabelle im Material gravierende
+          eigene Fehler wie einen doppelten Archimedes-Sprite ohne Handtuch und zwei pixelgleiche Energiezellen.
+
+          2. Zählung
+
+              • In diesem Paket neu am Bild geprüft: 26 Zeilen (davon 2 aus dem ersten Paket nun visuell abgeschlossen)
+                      ◦ Zustimmung: 12 Zeilen
+                      ◦ Abweichungen: 14 Zeilen
+                             ▪ Urteil (1): 4 (Nr 62, 381, 384, 386)
+                             ▪ Empfehlung/Prio (2): 3 (Nr 53, 379, 380)
+                             ▪ Vorschlag (3): 3 (Nr 46, 49, 378)
+                             ▪ Folgen (4): 4 (Nr 50, 51, 58, 63)
+                             ▪ Abgleich (5): 0
+
+              • Gesamtstand Durchgang 5a: 44 von 71 Zeilen vollständig geprüft, 27 Zeilen noch offen (20 Raumbilder beim Betreten, 6 Nahansichten, 1 Oberflächen-Abnahme).
+
+          3. Abweichungstabelle
+
+                  Art                              Du sagst                                Beleg (Zitat mit ID oder Bildstelle)            Neue Empfehlung Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                                              und Prio
+
+                  5)
+
+          53 2       berechtigt, umsetzen, Prio B  Minka gehört zu Welt 1 und damit zur    figuren_aufstellung_1.png, Reihe 1:             umsetzen, Prio A  Schattenstufe an Brust, Bauch und
+                     (vor Release) für Minka       Demo. Ein von Codex als „sofort         Beschriftung unter minka lautet welt-1; 60,6                      Flanke vor Demo-Release einpixeln
+                                                   sichtbar“ eingestufter Qualitätsmangel  % der Vordergrundpixel sind reines Weiß                           und in Minkas Animationsbögen
+                                                   einer Welt-1-Figur darf erst nach der   RGB (255, 255, 255).                                              übernehmen.
+                                                   Demo nicht liegen bleiben.
+
+3 von 15                                                                                                                                                     11.12.2026, 22:30
+Firefox                                                                                                                                                                                       about:blank
+
+                  Art                              Du sagst                                 Beleg (Zitat mit ID oder Bildstelle)            Neue Empfehlung Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                                               und Prio
+
+                  5)
+
+          50 4   umsetzen, Prio B nur für          Es fehlen die beiden anderen             hintergruende_welt-4_3.png: vier                umsetzen, Prio B   Wortwunsch aus Aenderung
+          62 1   zappmanns_studio_v01 und          Zustandsbilder desselben Studios.        Zustände (zappmanns_studio_v01,                 (alle vier         streichen. Ein klatschendes
+          49 3   _applaus_aus_v01;                 Werden sie ausgelassen, springt das      _applaus_aus_v01, _quote_rot_v01,               Zustände)          Händepaar in v01 und
+          46 3   Aenderung nennt zusätzlich        Schild bei roter Quote zurück in den     _applaus_aus_quote_rot_v01); das Schild                            quote_rot_v01 setzen sowie in
+          58 4   „APPLAUS in Pixelschrift“         leeren Urzustand. Zudem widerspricht     ist zwischen v01 und quote_rot sowie                               applaus_aus_v01 und
+          379 2                                    der Gemini-Wortwunsch der eigenen        zwischen applaus_aus und                                           applaus_aus_quote_rot_v01
+          380 2                                    Spalte Code.                             applaus_aus_quote_rot zu 100 %                                     komplett abdunkeln.
+          378 3                                                                             pixelgleich. Tabelle Nr 50 Code: „Symbol statt
+          386 1                                                                             Wort wegen DE/EN“.                                                 Keine Änderung nötig.
+          384 1
+          63 4   berechtigt, umsetzen, Prio B;     Faktisch falsch. Die geforderte zweite   gegenstaende_2.png, Z5/S2 (sandale,             Urteil: falsch,    Grauwert von Balken 1 unverändert
+          51 4   „Beide Icons lesen sich als eine  versetzte Sandale samt zweitem           84×84 px doppelt groß) gegen Z5/S3              nicht umsetzen     lassen, höchstens seine Außenkante
+          381 1  Sandale mit zwei Flügeln“,        Flügelpaar und hinterer Ferse ist im     (sandalen, 84×96 px): Die vordere Sandale                          mit einer 1-px-Kontur gegen das
+                 versetzte zweite Ferse            Icon sandalen längst vorhanden.          ist zu 100 % deckungsgleich, dahinter liegt                        Wand-Rauschen absetzen. In
+                 ergänzen                                                                   eine komplette zweite Sandale um 12                                testbild_geordnet_v01 die
+                                                                                            Doppelpixel versetzt (+30,5 %                                      fremden Oberkanten-Pixel
+                                                                                            Vordergrundpixel).                                                 bereinigen.
+
+                 umsetzen, Prio B; laut Gemini-    Der Vorschlag gefährdet die              hintergruende_welt-4_2.png,                     umsetzen, Prio B   friedhof_graeber_offen_v01 als
+                 Zusatz in                         Helligkeitslogik des Rätsels. Balken 1   testbild_graustufen_v01 (Reihe 3                                   unveränderte Grundplatte
+                                                   (Grauwert ~114) liegt bereits 27 Stufen  rechts): mittlere RGB-Werte Wand links                             übernehmen und ausschließlich die
+                 testbild_graustufen_v01           unter der Wand (~141): 25 Stufen         [141, 141, 141], Balken 1 [114, 114,                               aufgeklappten Torflügel samt
+                 den linken Balken um etwa 25      heller (~139) verschmelzen ihn exakt     114], Balken 2 [244, 244, 244], Balken 3                           Wegstück per lokaler Maske
+                 Grauwerte von der Wand            mit der Wand, 25 Stufen dunkler (~89)    [49, 49, 49]. Tabelle Nr 49 Code: „Pixel                           einsetzen.
+                 absetzen                          rücken ihn gefährlich nah an Balken 5    sortiert nach Helligkeit“.
+                                                   (Rot, ~85).                                                                                                 abspann_foto_1 ausdrücklich in
+                                                                                                                                                               Code aufnehmen: Figur sauber ins
+                 umsetzen, Prio B;                 Unbereinigter Doppelvorschlag mit        hintergruende_welt-4_1.png, Reihe 2             umsetzen, Prio B   TV-Glas setzen, Pixel komplett über
+                 Hauptvorschlag von Codex hellt    übersehenem Zustandsbruch:               links (friedhof_graeber_offen_v01)                                 den unteren Rahmen heben und in
+                 nur Weg und Torflügel auf, Code   Zwischen                                 gegen Mitte (friedhof_tor_offen_v01):                              beiden 4b-Fotos das Schild durch
+                 bleibt leer                       friedhof_graeber_offen_v01 und           klare Farbfelder der Tanzfläche werden im                          einen Schlüsselbund ersetzen.
+                                                   friedhof_tor_offen_v01 springen          offenen Zustand zu verschobenen Mustern
+                                                   14,1 % des Bildes und 45,4 % der         mit gelbgrünen Ringen.                                             Vor der Demo entscheiden, ob die
+                                                   Tanzfläche (Kachelfarben und Formen                                                                         purpurne Ärmelkante für den
+                                                   verzerren sich).                                                                                            Thronsaal (Nr 1) aufgehellt wird;
+                                                                                                                                                               wegen Vorlagennähe ist kein Umbau
+                 umsetzen, Prio B; Aenderung       abspann_foto_1 fällt in der              einblendungen_1.png, abspann_foto_1             umsetzen, Prio B   nötig.
+                 übernimmt Geminis Korrekturen     Arbeitsanweisung unter den Tisch,        (Reihe 1 links): Die kleine Figur im Fernseher  (inkl.
+                 zu abspann_foto_1, Code           obwohl beide von Gemini genannten        rechts ragt über die obere Gehäusekante         abspann_foto_1)    Hauptfigur im laufenden
+                 nennt aber nur beide 4b-          Fehler klar im Bild stecken.             hinaus, und Pixel ist am unteren Bildrand                          Produktionsstand belassen und
+                 Fassungen                                                                  mitten durch die Brust abgeschnitten. Tabelle                      Arbeitszeit in echte Spiel- und
+                                                                                            Nr 58 Code: „Beide Fassungen                                       Sichtfehler stecken.
+                                                                                            abspann_foto_4b_0815 und _4b_pixel“.
+                                                                                                                                                               Verbot „Keine Umfärbung“ streichen.
+                 Geschmack, prüfen ohne Prio       Moderwort ist eine zentrale Welt-1-      figuren_aufstellung_1.png, Reihe 1:             prüfen (Frist vor  Wenn der Entwickler die Löwen
+                                                   Figur der Demo, und die Aufhellung       moderwort trägt welt-1, purpurne Robe,          Demo / Prio A)     anpasst, müssen Mähnenfarbe und
+                                                   seines Robenärmels überschneidet         schwarzen Pferdeschwanz und grünliche                              Kopfform zwischen loewe und
+                                                   sich direkt mit Nr 1 (Prio A). Eine      Haut. stilregeln.md: „mindestens zwei                              loewe_krone konsequent
+                                                   Prüfung ohne Frist verzögert die         sichtbaren Merkmalen vom Vorbild                                   angeglichen werden.
+                                                   Demo-Abnahme; zudem erfüllt die          unterscheidet“.
+                                                   Figur die Parodie-Regel bereits durch                                                                       Kritzelzeilen genau so belassen.
+                                                   drei eigene Merkmale.
+                                                                                                                                                               Lichtkegel der Sitcom-Tür in zwei bis
+                 teilweise, prüfen ohne Prio,      Unverhältnismäßiger Aufwand für          figuren_aufstellung_1.png, Reihe 1              nicht umsetzen     drei harte Pixelstufen aus der
+                 Aufwand L (alle                   einen von Codex als „Feinschliff“        (pixel): Ohrkerbe am linken Ohr bei y=209       (höchstens Prio C  Raumpalette umsetzen, ohne die
+                 Animationsbögen von Pixel         eingestuften 4-Pixel-Detailpunkt an      bis 212 klar abgesetzt; Cyan-Lichtpunkt am      nach Release)      Treppe zu ändern.
+                 ändern)                           einer 61-Pixel-Figur. Die Ohrkerbe ist   roten Halsband auf Anhieb lesbar. Tabelle Nr
+                                                   im Sprite sichtbar.                      380 Code: „Änderung am Halsband zieht alle                         Beide weiteren rundschreiben-
+                                                                                            Animationsbögen nach“.                                             Zustände (Z4/S10 und Z5/S1) im
+                                                                                                                                                               selben Arbeitsschritt auf ein klares
+                 teilweise, prüfen; Gemini-        Der Gemini-Zusatz widerspricht dem       figuren_aufstellung_2.png, Reihe 3              prüfen (Frist vor  Dokument-Grundmotiv mit
+                 Zusatz fordert                    Befund am Bild und Codex’ Vorschlag.     (loewe gegen loewe_krone): loewe hat eine       Release / Prio B)  sichtbarem Text- oder
+                 „Schnauzenlänge um wenige         Beide Löwen tragen deutlich              dunkelbraune Mähne und runde Wangen,                               Stempelunterschied bringen.
+                 Pixel an loewe angleichen.        verschiedene Mähnenfarben und            loewe_krone eine blasse ockerfarbene
+                 Keine Umfärbung.“                 Kopfformen und wirken dadurch wie        Mähne fast im Fellton und eine lange kantige                       weinender_mann aus Ort_IDs und
+                                                   zwei unterschiedliche Figuren.           Schnauze.                                                          Aenderung streichen und die Arbeit
+                                                                                                                                                               auf strassenmusiker_w3
+                 teilweise, prüfen, Grafik:        Am Bild endgültig widerlegt: Geminis     figuren_aufstellung_1.png, Reihe 1              Urteil: falsch,    beschränken.
+                 nachbessern; „drei                Befund „komplett leeres Holzschild“      (grimmzahn, welt-1): Holzschild mit zwei        nicht umsetzen
+                 Kritzelzeilen“, optional          stimmt nicht, das Schild trägt zwei      dunklen Kritzelzeilen bei y=147–148 und                            Icons unverändert lassen.
+                 „STREIK“ einpixeln                (statt drei) saubere Kritzelzeilen.      y=159–160.
+                                                   Deutsches „STREIK“ zerstört die
+                                                   englische Version („STRIKE“) und
+                                                   zieht alle Animationen einer Welt-1-
+                                                   Figur nach.
+
+                 Urteil: falsch,                   Visuell bestätigt als halbberechtigter   hintergruende_welt-4_2.png,                     Urteil:
+                 Empfehlung: prüfen,               Fund: Treppe (3 Stufen) und Zettel       spukhaus_keller_sitcomtuer_v01 gegen            teilweise,
+                 Grafik: nachbessern               treffen nicht zu, aber der Türschein     spukhaus_keller_v01: Im Lichtbereich links      umsetzen, Prio C
+                                                   legt tatsächlich weiche Farbverläufe     steigt die Zahl der RGB-Farben von 6.571 auf    (oder prüfen)
+                                                   über Kisten und Boden. Das verstößt      8.434 (weiche Verlaufskante).
+                                                   gegen stilregeln.md und macht            stilregeln.md: „saubere Pixelgruppen
+                                                   Urteil: falsch unhaltbar.                ohne Farbverläufe“.
+
+                 umsetzen, Prio B; Code listet     Gemini G5-4 meldet alle drei             gegenstaende_2.png, Z4/S9                       umsetzen, Prio B
+                 nur morse_tabelle_normal,         rundschreiben_* (Z4/S9, Z4/S10, Z5/      (rundschreiben_gefunden, braunrunder
+                 programmzeitschrift und           S1). Die beiden in Code                  Kreis), Z4/S10 und Z5/S1 (beide
+                 rundschreiben_gefunden            weggelassenen Nachbar-Icons Z4/S10       rundschreiben_..., zerfetzte Karten mit
+                                                   und Z5/S1 bestehen aus chaotischem       dunklen blauen Klecksen).
+                                                   blauem Gekritzel und sind ebenso
+                                                   schwer als Rundschreiben erkennbar.
+
+                 umsetzen, Prio B; Aenderung       Unsaubere Übergabe zwischen              figuren_aufstellung_2.png, Reihe 1 ganz         umsetzen, Prio B
+                 enthält Gemini-Aufgabe „beim      Aenderung und Code. Am Bild zeigt        rechts (strassenmusiker_w3: zerrissene
+                 weinenden Mann wenige Falten      weinender_mann eine normale,             helle Außenkontur) gegen Reihe 2 ganz links
+                 zusammenfassen“, Code nennt       sauber schattierte Jacke ohne Fehler;    (weinender_mann: geschlossene, lesbare
+                 nur strassenmusiker_w3            nur der Regenmantel des                  Mantelfalten).
+                                                   Straßenmusikers ist defekt.
+
+                 teilweise, prüfen, Grafik:        Fehlerhaftes Zitat und unnötige Arbeit:  gegenstaende_1.png, Z3/S2                       Urteil:
+                 nachbessern für sechs beige       Bogen 1 Z3/S2 (drehbuch_normal) ist      (drehbuch_normal: weiß/schwarz), Z4/S1          Geschmack, nicht
+                 Dokumente                         ein weißes gebundenes Heft mit           (entwurf: waagerecht offen);                    umsetzen
+                                                   dunklem Rand. Die übrigen fünf Icons     gegenstaende_2.png, Z2/S4
+                                                   unterscheiden sich bereits klar durch    (leeres_formular: flaches Rechteck), Z4/
+                                                   Form (flaches Blatt gegen gerollte       S1 (paraden_plan: schräge Rolle mit
+                                                   Röhre), Bänder und Siegel.               blauem Band), Z6/S5–6
+
+4 von 15                                                                                                                                                       11.12.2026, 22:30
+Firefox                                                                                                                                                                                                  about:blank
+
+                   Art                                     Du sagst                           Beleg (Zitat mit ID oder Bildstelle)               Neue Empfehlung Besserer Vorschlag (falls nötig)
+           Nr (1– Tabelle sagt                                                                                                                   und Prio
+                                                                                              (tarifvertrag_leer gegen
+                   5)                                                                         _unterschrieben mit Text und rotem
+                                                                                              Siegel).
+          4. Lücken
+
+          Ort                                              Befund                                                                   Empfehlung Prio Folgen
+
+                                                           Beide Sprites sind augenscheinlich identisch: dieselbe Haltung,                       Grafik: nachbessern, Aufwand M. Sprite
+
+          figuren_aufstellung_1.png, Reihe 2 ganz          dasselbe kurze weiße Gewand und derselbe Zirkel in der Hand. Im                       archimedes_handtuch samt betroffenen
+          rechts (archimedes) und Reihe 3 ganz links
+          (archimedes_handtuch)                            Zustand archimedes_handtuch ist kein Handtuch erkennbar, sodass umsetzen B Animationsbögen mit klar erkennbarem
+                                                                                                                                                 umgewickeltem Handtuch und nassen Haaren
+                                                           der visuelle Gag der Bad-Szene in Welt 2 verpufft.
+                                                                                                                                                 von archimedes absetzen.
+
+                                                           Beide Icons sind zu 100,0 % pixelgleich (0,00 % Differenz bei                         Grafik: nachbessern, Aufwand S. Einem
+
+          gegenstaende_1.png, Z3/S8                        identischen 84×56 Pixeln). Wie bei den identischen Krügen aus Nr 59                   der beiden Zustände ein klares visuelles
+          (energiezelle_einzeln) und Z3/S9 (direkt
+          rechts daneben, zweite orange Energiezelle)      kann der Spieler beide Zustände im Inventar optisch nicht                umsetzen B Merkmal geben (etwa veränderte
+
+                                                           unterscheiden.                                                                        Füllstandsanzeige, Funken oder
+
+                                                                                                                                                 Gehäusemarkierung).
+
+          hintergruende_welt-4_1.png                       Vier zentrale Räume in Welt 4 zeigen große leere Schilder mitten im                   Grafik: nachbessern, Aufwand M.
+                                                           Blickfeld: der leere rosa Show-Rahmen über dem Pult in
+          (gluecksrad_v01, empfang_v01, savanne_v01) gluecksrad_v01, die weiße Leuchttafel an der gelben Wand in allen                           Sprachneutrale Symbole, Ziffern oder Studio-
+
+          und hintergruende_welt-4_2.png                   vier sitcom_kueche-Fassungen, die leere Goldplakette über                umsetzen B Embleme wegen DE/EN einpixeln; bei
+
+          (sitcom_kueche_v01 samt allen drei               Zappmanns Porträt plus blanke Aufzugsanzeige in empfang_v01                           sitcom_kueche identisch in alle vier
+
+          Folgezuständen)                                  sowie das leere Holzschild auf der Kiste in savanne_v01.                              Zustandsdateien übernehmen.
+
+                                                           Hinter dem mittleren Goblin hängt ein Schild mit verzerrter KI-Schrift                Grafik: nachbessern, Aufwand S.
+
+          einblendungen_1.png, abspann_foto_4a (Reihe („KNUD … PUDDI“), die direkt von Kopf und Ohren des Goblins                                Unlesbare Generatorschrift vom Schild
+                                                           durchschnitten wird. Das verstößt gegen das Schriftverbot für            umsetzen B entfernen und durch ein sprachneutrales
+          1 ganz rechts, „Knuddel-Puddi, hau den Teig.“)
+                                                           Generatoren in stilregeln.md und gegen die englische
+                                                                                                                                                 Symbol (etwa Keks oder Nudelholz) ersetzen.
+                                                           Lokalisierung.
+
+          Status Durchgang 5a: Nach den beiden Bildpaketen sind 44 von 71 Zeilen vollständig geprüft. Durchgang 5a ist noch nicht abgeschlossen; es fehlen noch die 20 Raumbilder beim Betreten
+          (raeume/*.png), die 2 Nahansichten-Bögen (nahansichten_1.png, nahansichten_2.png für 6 Zeilen) sowie die fehlenden Oberflächen-Captures (Nr 64). Schick als Nächstes die Nahansichten
+          und die Raumbilder, dann schließe ich Durchgang 5a ab.
+
+          User prompt: hast du die raumbilder nicht schon?
+          Response: Nein, die Raumbilder beim Betreten fehlen noch. Angehängt waren bisher nur die reinen Hintergründe ohne Figuren (hintergruende_*.png), die Figurenaufstellungen, die
+          Gegenstände, die Einblendungen und jetzt die Nahansichten. Die In-Game-Ansichten mit Max, Pixel und den Nebenfiguren auf ihren Startmarkern (raeume/*.png und uebersicht_raeume_*.png)
+          liegen noch nicht vor. Außerdem fehlen für Welt 3 noch hintergruende_welt-3_4.png und hintergruende_welt-3_5.png (Testkammer 3, Widerstandsbasis, Unterstadtstraße).
+          Im Folgenden schließe ich zuerst die 6 Nahansichten aus Durchgang 5a ab und prüfe danach alle 94 am aktuellen Material prüfbaren Zeilen aus Durchgang 5b.
+
+          Nachtrag Durchgang 5a (Nahansichten: Nr 12, 13, 14, 55, 56, 60)
+
+          1. Zusammenfassung
+
+          Die sechs Nahansichten-Funde aus Durchgang 5a treffen am Bild alle zu, und ihre Prioritäten sitzen richtig. Zwei Zeilen brauchen trotzdem Nacharbeit bei den Folgen und beim Vorschlag: Bei Nr 60
+          fehlt der zwingende Hinweis auf beide Sprachfassungen (DE und EN) sowie die Zusammenlegung mit der doppelten Bearbeitung in Durchgang 5b (Nr 218). Bei Nr 13 kollidiert der angehängte
+          Gemini-Zusatz direkt mit der Zeilenaufteilung von Codex.
+
+          2. Zählung (Nachtrag 5a)
+
+              • Neu geprüft: 6 Zeilen
+              • Zustimmung: 4 Zeilen (Nr 12, 14, 55, 56)
+              • Abweichungen: 2 Zeilen (Vorschlag: 1, Folgen: 1)
+              • Gesamtstand 5a: 50 von 71 Zeilen vollständig geprüft; 21 Zeilen bleiben offen (20 Raumbilder aus raeume/*.png, plus die fehlenden Oberflächen-Captures in Nr 64).
+
+          3. Abweichungstabelle (Nachtrag 5a)
+
+                Art  Tabelle sagt                          Du sagst                           Beleg (Zitat mit ID oder Bildstelle)               Neue Empfehlung   Besserer Vorschlag (falls nötig)
+          Nr (1–                                                                                                                                 und Prio
+                                                                                                                                                                   Regel 3 und handgepixelte
+                5)                                                                                                                                                 Kuchenzeile in einem Durchgang für
+                                                                                                                                                                   DE und EN umsetzen.
+          60 4       umsetzen, Prio B für                  Der zwingende Hinweis auf beide    nahansichten_1.png,                                umsetzen, Prio B
+                     kritzelei_kammer_2; Code              Sprachfassungen (DE und EN)        kritzelei_kammer_2 (unten Mitte):                  (mit 5b Nr 218    Widersprüchlichen Gemini-Zusatz
+                     nennt nur „Regel 3 ist für R9 nötig“  fehlt, obwohl alle übrigen Text-   deutscher Text „Regel 3: Zucker ist                zusammenlegen)    streichen. § 1 etwas höher unter den
+                                                           Nahansichten in 5a ihn tragen.     gesundheitsschädlich und verboten. Gez.                              Titel rücken, dann jeden Bock in § 2
+                                                           Zudem wird exakt dasselbe Bild in  M.U.T.T.I.“; Tabelle Nr 60 ohne DE/EN, gegen                         auf eine eigene Zeile setzen und den
+                                                           5b Nr 218 ein zweites Mal          Nr 12, 13, 14, 55 („DE und EN“) und 5b Nr                            unteren Block sauber auf eine
+                                                           angefasst.                         218 („Regel 3 etwas größer“).                                        beruhigte Brettfläche ziehen (DE und
+                                                                                                                                                                   EN).
+          13 3       umsetzen, Prio A; Codex setzt         Unbereinigter Widerspruch in       nahansichten_2.png, maerchen_satzung               umsetzen, Prio A
+                     jeden Bock auf eine eigene Zeile,     Aenderung: Drei eigene Zeilen für  (oben links): § 2 füllt bereits drei volle Zeilen
+                     Gemini-Zusatz sagt „Nur in der        die Böcke in § 2 brauchen nach     auf dem mittleren Brett, darunter liegt nur ein
+                     Satzung den unteren Block nach        unten mehr Platz und kollidieren   schmaler Abstand bis § 3, und § 14b sitzt
+                     oben rücken“                          unmittelbar mit dem Hochrücken     dicht am unteren Schildrand.
+                                                           von § 3, § 12 und § 14b.
+
+          Durchgang 5b (durchgang_5b_grafik_C_und_abgelehnt.csv)
+
+          1. Zusammenfassung
+
+          Bei den 94 prüfbaren Zeilen aus Durchgang 5b erkennt der Kollege falsche KI-Vorwürfe zuverlässig und bewahrt das Projekt vor viel unnötiger Neuzeichnung. Systematisch versagt die Tabelle
+          jedoch beim Abgleich: Mehrere Befunde aus 5a und 5b werden doppelt gezählt (am deutlichsten Nr 189 und Nr 222 mit wortgleichem Text auf demselben Fund G5-15), und bei vier echten Mängeln
+          drückt die Tabelle die Priorität zu tief auf C oder lehnt sie ab (blinkende Figur in kanal7_rueckkehr_2, geschrumpfter sitcom_vater_kiste, Bodennaht in fondue_fabrik, kaputte KI-Schrift in
+          abspann_foto_4a). Gleichzeitig fehlen in Code durchgängig zwei teure Folgekosten: Bei allen fünf Text-Nahansichten fehlt der Hinweis auf DE und EN, und bei 17 von 19 umzusetzenden Figuren
+          steht Aufwand: S ohne die betroffenen Animationsbögen. Auch die aus 5a bekannte DE/EN-Kollision zwischen Aenderung (Wortvorschlag) und Code (Symbolpflicht) wiederholt sich bei den
+          Schildern in Welt 2 und 4.
+
+          2. Zählung (Durchgang 5b)
+
+              • Vollständig am Material geprüft: 94 von 140 Zeilen (46 Zeilen noch offen: 42 zu raeume/*.png, 4 zu hintergruende_welt-3_4.png und _5.png in Nr 207, 499, 500, 501)
+
+5 von 15                                                                                                                                                                          11.12.2026, 22:30
+Firefox                                                                                                                                                                                                  about:blank
+
+              • Zustimmung: 69 Zeilen
+              • Abweichungen: 25 Zeilen
+
+                      ◦ Urteil (1): 4 (Nr 162, 212, 475, 512)
+                      ◦ Empfehlung/Prio (2): 4 (Nr 171, 194, 217, 220)
+                      ◦ Vorschlag (3): 5 (Nr 204, 208, 209, 210, 492)
+                      ◦ Folgen (4): 5 (Nr 178, 179, 180, 181, 182)
+                      ◦ Abgleich (5): 7 (Nr 183, 187, 189, 205, 218, 222, 471)
+          3. Abweichungstabelle (Durchgang 5b)
+
+                   Art                                Du sagst                  Beleg (Zitat mit ID oder Bildstelle)                    Neue Empfehlung und Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                                           Prio
+
+                   5)
+
+          220 2   teilweise, umsetzen, Prio C für     Eine Person, die in       einblendungen_2.png, Reihe 3 Spalte 3 und 4             umsetzen, Prio B       Die aufploppende Hintergrundfigur aus
+          217 2   kanal7_rueckkehr_1 und _2           einer 2-Bild-             (kanal7_rueckkehr_1 gegen _2): Links zwischen                                  kanal7_rueckkehr_2 entfernen
+          475 1                                       Schleife bei jedem        den Säulen erscheint in _2 eine braune Figur (483                              (Aufwand: S).
+          212 1                                       Frame an und aus          abweichende Pixel, 18,6 % dieses Streifens), die
+          162 1                                       blinkt, ist ein           in _1 komplett fehlt.
+          194 2                                       sichtbarer
+          189, 5                                      Animationsfehler.
+          222                                         Das gehört vor den
+          183 5                                       Release, zumal die
+                                                      Korrektur nur
+                                                      Minuten dauert.
+
+                  teilweise, umsetzen, Prio C für     Der Größenfehler          figuren_aufstellung_2.png, Reihe 3                      umsetzen, Prio B       sitcom_vater_kiste samt betroffenen
+                  sitcom_vater_kiste                  ist zu stark für          (sitcom_vater gegen sitcom_vater_kiste):                                       Animationsbögen auf die Kopf- und
+                                                      optionalen                Gesichtshöhe schrumpft von 49 px auf 34 px (-31                                Körpergröße von sitcom_vater bringen
+                                                      Feinschliff:              %), Gesichtsbreite von 50 px auf 29 px (-42 %).                                (Aufwand: M).
+                                                      Dieselbe Figur
+                                                      schrumpft beim
+                                                      Hinsetzen im
+                                                      selben Raum um
+                                                      rund ein Drittel.
+
+                  Geschmack, nicht umsetzen für       Übersehener               einblendungen_1.png, abspann_foto_4a (Reihe             Urteil: teilweise,     Kaputte Generatorschrift vom Schild
+                  abspann_foto_4a                     Regelverstoß am           1 rechts): Holzschild hinter dem orangefarbenen         umsetzen, Prio B       entfernen und durch ein sprachneutrales
+                                                      Bild: Hinter dem          Goblin trägt zerbrochene deutsche Buchstaben                                   Symbol (Keks oder Nudelholz) ersetzen
+                                                      mittleren Goblin          („KNUD … PUDDI“). stilregeln.md: „Schilder …                                   (Aufwand: S).
+                                                      hängt ein Schild mit      ohne Text erzeugen“.
+                                                      verzerrter KI-
+                                                      Schrift, die vom
+                                                      Kopf
+                                                      durchschnitten wird
+                                                      und in der
+                                                      englischen
+                                                      Fassung falsch
+                                                      läuft.
+
+                  Urteil: Geschmack, umsetzen,        Eine harte                hintergruende_welt-4_1.png,                             Urteil: teilweise,     Montagenaht bei x=320 in
+                  Prio C nur für                      senkrechte 1-px-          fondue_fabrik_v01 und                                   umsetzen, Prio B       w4_bg_fondue_fabrik_v01.png und
+                  w4_bg_fondue_fabrik_offen_v01       Montagenaht quer          fondue_fabrik_offen_v01 (Reihe 1 Mitte und              (beide Zustände)       w4_bg_fondue_fabrik_offen_v01.png
+                                                      über den gesamten         rechts): In beiden Dateien fällt die Spaltenhelligkeit                         übermalen (Aufwand: S).
+                                                      Boden ist ein             bei x=320 (Vollgröße) von rund 145 abrupt auf
+                                                      technischer Fehler        123,4 ab.
+                                                      wie die Bergwerk-
+                                                      Naht (5a Nr 7), kein
+                                                      Geschmack.
+                                                      Zudem sitzt sie
+                                                      identisch im
+                                                      Grundzustand v01.
+
+                  berechtigt, umsetzen, Prio C,       Wenn das Spiel            hintergruende_welt-2_2.png, startbuero_v02              Urteil: teilweise,     v01-Entwürfe aus der Ablage entfernen
+                  Grafik leer („Nur Ablage            v02 nutzt, reicht         (Reihe 2 Mitte): 5. Helligkeitsperzentil liegt bei      umsetzen, Prio B       und in startbuero_v02 (optional auch
+                  aufräumen, keine Grafikarbeit“)     das Löschen von           133,3 (Kontrast-Standardabweichung 27,5),               (Grafik:               hafen_syrakus_v02) Schwarzpunkt und
+                                                      v01 bei                   während alle übrigen Welt-2-Räume ihr 5.                nachbessern,           Kontrast an die übrigen Griechenland-
+                                                      startbuero_v02            Perzentil zwischen 27,0 und 92,3 haben.                 Aufwand: S)            Räume angleichen.
+                                                      nicht. Das Bild liegt
+                                                      wie unter einem
+                                                      milchigen Schleier
+                                                      und reißt optisch
+                                                      aus dem Rest von
+                                                      Welt 2 heraus.
+
+                  teilweise, umsetzen, Prio C,        Widerspruch zur           gegenstaende_1.png, Z3/S8–9: beide orangen              prüfen (Frist Prio B)  Erst im Skript klären, ob beide Zustände
+                  Grafik leer für                     eigenen Spalte            Energiezellen sind zu 100,0 % pixelgleich (0,00 %                              im Inventar vorkommen. Wenn ja,
+                  energiezelle_ewig und               Code: Dort steht          Differenz auf 84×56 px). Tabelle Nr 194 Code:                                  Grafik: nachbessern (Prio B);
+                  _gluehend                           eine offene               „Prüfen, ob der Zustand ‚ewig‘ im Spiel verwendet                              fremden olivenoel-Satz aus
+                                                      Prüfung, keine            wird“.                                                                         Aenderung streichen.
+                                                      feste Umsetzung.
+                                                      Werden beide
+                                                      Zustände im Spiel
+                                                      angezeigt, liegt ein
+                                                      Prio-B-
+                                                      Inventarfehler wie
+                                                      bei Nr 59 vor.
+
+                  Zwei getrennte umsetzen-Zeilen      100-prozentige            Tabelle Nr 189 und Nr 222 enthalten beide Gemini        Zusammenlegen zu       Nr 222 als eigene Zeile streichen oder Nr
+                  (Prio C) mit Aufwand S (Nr 189)     Doppelzählung             G5-15 und exakt denselben Satz: „Bügel als              einer einzigen Zeile   189 ausschließlich auf
+                  und Aufwand M (Nr 222)              desselben Fundes          Antenne mit Haken oben, Kronleuchter                    (umsetzen, Prio C,     taste_untertitel_normal begrenzen
+                                                                                vereinfachen, Datteln-Fleck entfernen, Untertitel-      Aufwand M)             und den doppelten Text entfernen.
+                                                      Gemini G5-15              Taste mit zwei Textstrichen. Rest lassen.“
+                                                      samt wortgleicher
+                                                      Aenderung für
+                                                      dieselben vier
+                                                      Icons.
+
+                  Eigene umsetzen-Zeile (Prio C) für  Direkte                   einblendungen_1.png, abspann_foto_1: Pixel              Mit 5a Nr 58           Nr 183 streichen und alle Korrekturen an
+                  abspann_foto_1 mit komplettem       Doppelzählung mit         am unteren Rand abgeschnitten, Flimmer ragt             zusammenlegen (ein     abspann_foto_1 und 4b gesammelt
+                  Gemini G5-9-Text                    5a Nr 58 (Prio B):        über das TV-Gehäuse hinaus. Tabelle 5a Nr 58            Durchgang auf          unter Nr 58 abarbeiten.
+                                                      Beide tragen              und 5b Nr 183 führen beide Gemini G5-9                  einblendungen_1.png,
+                                                      Gemini G5-9 und           wortgleich.                                             Prio B)
+                                                      verlangen
+                                                      dieselben
+                                                      Änderungen an
+
+6 von 15                                                                                                                                                       11.12.2026, 22:30
+Firefox                                                                                                                                                                                                about:blank
+
+                   Art                                 Du sagst              Beleg (Zitat mit ID oder Bildstelle)                  Neue Empfehlung und Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                                      Prio
+
+                   5)
+
+                                                       abspann_foto_1
+                                                       und 4b.
+
+          205 5   Eigene umsetzen-Zeile (Prio C) für   Doppelbearbeitung     hintergruende_welt-2_2.png, stadion_v01               Mit 5a Nr 43           Zuerst den äußeren Sonnenring in
+                  stadion_v01 und                      derselben zwei        und stadion_parade_v01 (Reihe 1 rechts und            zusammenlegen          stadion_v01 entfernen, danach
+                  stadion_parade_v01                   Dateien wie 5a Nr     Mitte): Tabelle 5a Nr 43 und 5b Nr 205 verlangen      (umsetzen, Prio B)     stadion_parade_v01 daraus
+                                                       43 (Prio B). Wird     beide das Neuzusammensetzen von                                              maskieren.
+                                                       erst Nr 43            stadion_parade_v01 aus stadion_v01.
+                                                       zusammengesetzt
+                                                       und danach in Nr
+                                                       205 der Sonnenring
+                                                       geändert, entsteht
+                                                       doppelte Arbeit.
+
+          218 5   Eigene umsetzen-Zeile (Prio C) für   Doppelbearbeitung     nahansichten_1.png, kritzelei_kammer_2                Mit 5a Nr 60           Beide Änderungen an
+                  kritzelei_kammer_2 ohne DE/          desselben Bildes      (unten Mitte): „DER KUCHEN EXISTIERT NICHT.“          zusammenlegen          kritzelei_kammer_2 in einem Schritt
+                  EN-Hinweis                           wie 5a Nr 60 (Prio    in sauberer Groteskschrift neben Regel 3. Tabelle     (umsetzen, Prio B, DE  für DE und EN erledigen.
+                                                       B), außerdem fehlt    Nr 218 wiederholt „Regel 3 etwas größer (wie          und EN)
+                                                       wie in Nr 60 die      Codex)“.
+                                                       englische
+                                                       Sprachfassung.
+
+          187 5   umsetzen, Prio C für olivenoel,      Unbereinigt           Tabelle Nr 187 Aenderung: „Bei den Zellen nur         umsetzen, Prio C       Zweiten Satz aus Aenderung streichen
+                  aber Aenderung enthält               übernommener          prüfen, ob ‚ewig‘ überhaupt verwendet wird.“          (bereinigt)            und nur den Öltropfen am
+                  Energiezellen-Prüfung                Sammelfund            (identisch mit Nr 194).                                                      angebrochenen Krug umsetzen.
+                                                       Gemini G5-11: Die
+                                                       Energiezellen-
+                                                       Prüfung gehört
+                                                       allein zu Nr 194.
+
+          171 2   teilweise, umsetzen, Prio C,         Unterbewerteter       figuren_aufstellung_1.png, Reihe 1 (opa):             nicht umsetzen         Opa im aktuellen Produktionsstand
+                  Aufwand M für Opas                   Aufwand und           Werkzeugknäuel in den Taschen um (122, 177)           (Aufwand wäre L)       lassen.
+                  Jackentaschen                        inkonsequent          sind als Erfinder-Detail erkennbar. Tabelle Nr 171
+                                                       gegenüber 5a Nr       Code: „Sprite opa und alle Animationsbögen“
+                                                       380 (pixel,           gegen Nr 380 (Aufwand: L).
+                                                       ebenfalls
+                                                       Hauptfigur mit allen
+                                                       Animationsbögen,
+                                                       dort Aufwand: L).
+                                                       Alle Bögen einer
+                                                       Hauptfigur für
+                                                       winzige
+                                                       Taschenwerkzeuge
+                                                       umzuzeichnen,
+                                                       lohnt sich nicht.
+
+          178,    Fünf umsetzen-Zeilen (Prio C) für    Alle fünf Bilder      nahansichten_2.png (morse_tabelle,                    umsetzen, Prio C (mit  In allen fünf Zeilen das jeweilige Schrift-
+          179,    Text-Nahansichten mit komplett       enthalten             schmidts_akte, programmzeitschrift) und               DE und EN in Code)     Skript sowie DE und EN in Code
+          180, 4  leerer Spalte Code                   lokalisierten Text,   nahansichten_3.png (telefonbuchseite,                                        eintragen und die überkreuz kopierten
+          181,                                         sodass jede           zeugnis, dort liest sich der Stern bei „Betragen 1*“                         Gemini G5-7-Sätze in Nr 179 und Nr
+          182                                          Änderung doppelt      wirklich wie „1#“).                                                          180 bereinigen.
+                                                       (DE und EN)
+                                                       anfallen muss.
+                                                       Zudem kopieren Nr
+                                                       179 und Nr 180
+                                                       gegenseitig den
+                                                       jeweils anderen
+                                                       Text aus Gemini
+                                                       G5-7.
+
+          208,    umsetzen, Prio C für leere Schilder  Alle drei Zeilen      hintergruende_welt-4_1.png (empfang_v01,              umsetzen, Prio C (für  Wortvorschläge aus Aenderung
+          209, 3  in sitcom_kueche, empfang,           widersprechen in      gluecksrad_v01) und                                   sitcom_kueche alle     streichen und konsequent
+          210     gluecksrad                                                 hintergruende_welt-4_2.png                            vier Zustände nennen)  sprachneutrale Symbole, Ziffern oder
+                                                       Aenderung             (sitcom_kueche_v01, _scherben_v01,                                           Logos vorgeben.
+                                                       (Wortvorschläge       _tuer_weg_v01, _scherben_tuer_weg_v01).
+                                                       wie „ON AIR“,
+                                                       „ZAPPMANN“,
+                                                       „Showtitel“) der
+                                                       eigenen Spalte
+                                                       Code („Wegen DE/
+                                                       EN Symbol/Logo
+                                                       statt Wort“). Bei Nr
+                                                       208 fehlen zudem
+                                                       die drei
+                                                       Folgezustände der
+                                                       Sitcom-Küche.
+
+          204 3   umsetzen, Prio C für                 Vorschlag „kurzes     hintergruende_welt-2_1.png, nil_delta_v01             umsetzen, Prio C       Nur ein sprachneutrales Symbol (Boot
+                  w2_bg_nil_delta_v01; „Schild mit     Wort“ bricht die      (unten links): leeres Holzschild neben der                                   oder Sanduhr-Striche) einsetzen und
+                  kurzem Wort oder Symbol              Zweisprachigkeit      Sanduhr.                                                                     Kratzspur rechts übermalen.
+                  versehen“                            (DE/EN), da der
+                                                       Hintergrund für
+                                                       beide Sprachen
+                                                       gilt.
+
+          512 1   Urteil: Geschmack, nicht             Reines Schwarz        figuren_aufstellung_1.png (kalle: 17,0 %              Urteil: teilweise,     Falls gewünscht, per Skript alle Pixel
+                  umsetzen für kalle, rebell,          widerspricht          unter RGB 15) und figuren_aufstellung_2.png           nicht umsetzen (oder   unter #181425 automatisch auf #181425
+                  rebellin                             ausdrücklich den      (rebell: 771 rein schwarze Pixel, 27,4 % unter        Prio C per einfachem   mappen (Aufwand: S).
+                                                       Stilregeln. Das       RGB 15; rebellin: 299 rein schwarze Pixel, 24,1       Farbtausch)
+                                                       Urteil darf nicht     % unter RGB 15; zum Vergleich max: 0 %).
+                                                       Geschmack lauten,     stilregeln.md: „nicht reines Schwarz“.
+                                                       auch wenn man
+                                                       den Aufwand
+                                                       gering hält.
+
+          471 5   Eigene Zeile (teilweise, nicht       Reine Teilmenge       Tabelle Nr 471 (w0_bg_dachboden_v03.png,              Mit Nr 472             Nr 471 als Duplikat streichen.
+                  umsetzen) für 2 Hintergründe über    von Nr 472 (70 von    w1_bg_abstellkammern_aufgeraeumt_v01.png)             zusammenlegen
+                  32 Farben                            125 Hintergründen     gegen Nr 472 („70 von 125 Hintergrund-PNGs            (nicht umsetzen)
+                                                       über 32 Farben) mit   überschreiten den Richtwert von 32“).
+                                                       wortgleicher
+                                                       Aenderung.
+
+          492 3   Urteil: falsch, nicht umsetzen       Widerspruch           hintergruende_welt-3_3.png,                           nicht umsetzen (ohne   Aenderung auf „Nichts tun
+                  für w3_bg_stadtstrasse_v02 und       innerhalb der Zeile:  stadtstrasse_nacht_v02 (Reihe 1 Mitte);               offene Aufgaben in     (Schattenblock siehe Nr 377)“
+                  _nacht_v02, aber Aenderung           Eine abgelehnte       Tabelle Nr 492 Aenderung: „Lichtkegel auf drei        Aenderung)             bereinigen.
+                  fordert Bildarbeit                   Zeile mit Urteil:     harte Stufen vereinfachen, Schattenblock links
+                                                       falsch darf keine     vorn an das Objekt binden oder entfernen“ gegen
+                                                       konkreten             5a Nr 377.
+
+7 von 15                                                                                                                                                                                  11.12.2026, 22:30
+Firefox                                                                                                                                                                                                   about:blank
+
+                   Art                                 Du sagst               Beleg (Zitat mit ID oder Bildstelle)  Neue Empfehlung und Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                       Prio
+
+                   5)
+
+                                                       Retusche-
+                                                       Anweisungen
+                                                       („Lichtkegel auf drei
+                                                       harte Stufen
+                                                       vereinfachen“)
+                                                       mitschleppen. Der
+                                                       erwähnte
+                                                       Schattenblock liegt
+                                                       zudem schon in 5a
+                                                       Nr 377.
+
+          4. Lücken (Stand nach 5a + 5b)
+
+          Vier meiner früheren Lücken aus Teil 5a (energiezelle, leere Schilder in sitcom_kueche/empfang/gluecksrad, abspann_foto_4a, Welt-2-v02) tauchten jetzt in 5b auf und sind oben direkt in den
+          jeweiligen Zeilen bewertet. Weiterhin komplett ungemeldet bleiben in beiden Tabellen diese zwei Fehler (in den neuen Nahansichten und einblendungen_3.png gibt es keine weiteren schweren
+          Lücken):
+
+          Ort                                          Befund                                                       Empfehlung Prio                          Folgen
+
+          figuren_aufstellung_1.png, Reihe 2 rechts    Beide Sprites zeigen exakt dieselbe Pose, dieselbe kurze     umsetzen               B                 Grafik: nachbessern, Aufwand M
+          (archimedes) gegen Reihe 3 links             Tunika und denselben Zirkel. Ein Handtuch ist bei                                                     (Sprite samt betroffenen
+          (archimedes_handtuch)                        archimedes_handtuch nicht erkennbar, sodass der Witz der                            B (oder mit Nr    Animationsbögen mit
+                                                       Badszene visuell ausfällt.                                                          204 auf C         umgewickeltem Handtuch
+          hintergruende_welt-2_1.png:                                                                                                      angleichen)       absetzen).
+          faehrsteg_olympia_v02 und hafen_syrakus_v02  Nr 204 bemängelt das leere Fährschild in nil_delta_v01,      umsetzen
+          (sowie Wandpergament in startbuero_v02 auf   aber dieselben prominenten leeren Fährschilder direkt neben                                           Grafik: nachbessern, Aufwand S.
+          hintergruende_welt-2_2.png)                  der Sanduhr in faehrsteg_olympia_v02 und                                                              Sprachneutrale Symbole oder
+                                                       hafen_syrakus_v02 fehlen in 5a und 5b komplett.                                                       angedeutete Zeilen einpixeln.
+
+          Status Durchgang 5a und 5b: Alle Hintergründe außer Welt 3 Teil 4/5, alle Figuren, alle Gegenstände, alle Nahansichten und alle Einblendungen sind fertig geprüft (50 von 71 Zeilen in 5a, 94 von
+          140 Zeilen in 5b). Beide Durchgänge sind noch nicht abgeschlossen, weil die Raumbilder beim Betreten (raeume/*.png bzw. uebersicht_raeume_*.png für 20 Zeilen in 5a und 42 Zeilen in
+          5b) sowie hintergruende_welt-3_4.png und hintergruende_welt-3_5.png (4 Zeilen in 5b) fehlen. Schick mir als Nächstes die Raumbilder und die beiden fehlenden Welt-3-Hintergrundbögen,
+          dann schließe ich 5a und 5b endgültig ab.
+
+          Response: 1. Zusammenfassung
+
+          Mit diesen zehn Raumbildern lassen sich 14 weitere Zeilen direkt am Spielbild prüfen (8 aus 5a und 6 aus 5b). Die Diagnosen zu Positionen, Skalierungen und Objekten treffen fast durchweg zu,
+          doch bei zwei konkreten Stellen liegen die Vorschläge oder der Abgleich daneben. Im Dachboden (Nr 2) würde der reine marker.start-Vorschlag Max auf den Bodenklappenring und vor den
+          Staubsauger schieben, während Opa am Kalender kleben bleibt. Beim Supermarkt-Schlussbild spaltet die Tabelle exakt dieselbe Layout-Verschiebung auf zwei gegensätzliche Einträge auf (5a Nr
+          374 als prüfen ohne Priorität gegen 5b Nr 156 als umsetzen Prio C). Im Treppenhaus (Nr 197) rutscht ein schneller 2-Minuten-Layoutfix aus dem Demo-Prolog unnötig auf Prio C, obwohl
+          gleichwertige Kopf-Überschneidungen in der Demo auf Prio A stehen.
+
+          2. Zählung (Paket Raumbilder 1: Prolog, Finale, Welt 1 Teil 1)
+
+              • In diesem Paket geprüft: 14 Zeilen (8 aus 5a, 6 aus 5b; bei 5b Nr 468 ist der Teil welt-1_dorfplatz.png geprüft, welt-4_testbild.png bleibt noch offen)
+              • Zustimmung: 7 Zeilen (5a: Nr 4, 17, 383; 5b: Nr 198, 468 [Teil dorfplatz], 481, 486)
+              • Bereits zuvor beanstandet und am Raumbild voll bestätigt: 3 Zeilen (5a: Nr 16, 66, 373; bei Nr 66 zeigt finale_supermarkt.png zusätzlich zu den zwei genannten Schildern ein drittes
+
+                 leeres Quadrat-Schild auf der rechten Glastür)
+              • Neu festgestellte Abweichungen: 4 Zeilen
+
+                      ◦ Urteil (1): 0
+                      ◦ Empfehlung/Prio (2): 1 (5b Nr 197)
+                      ◦ Vorschlag (3): 1 (5a Nr 2)
+                      ◦ Folgen (4): 0 (mitbehandelt in Nr 2 und Nr 374)
+                      ◦ Abgleich (5): 2 (5a Nr 374, 5b Nr 156)
+
+          3. Abweichungstabelle
+
+                  Art                                  Du sagst                              Beleg (Zitat mit ID oder Bildstelle)          Neue Empfehlung und Besserer Vorschlag (falls
+          Nr (1– Tabelle sagt
+                                                                                                                                           Prio                  nötig)
+                  5)
+
+          23     umsetzen, Prio A, Grafik: Layout;     Der Vorschlag schiebt die falsche     prolog_dachboden.png: Abstand zwischen        umsetzen, Prio A      In tools/layout/
+          (5a)   Aenderung: „Max etwa 18 px nach       Figur und vergisst Opa in Code. Max   Opas Gesicht (x=498,5) und Max’ Gesicht                             prolog.yaml vor allem Opas
+          197 2  rechts setzen und Opas Kopf knapp     steht bei x=508 bis 529 direkt neben  (x=505) beträgt nur 6,5 Spielpixel; Opas                            Position rund 20 bis 25 px
+          (5b)   seitlich unter dem Kalender halten“;  dem Bodenklappenring und vor dem      weißes Haar (y=133 bis 164) schneidet den                           nach links (Richtung
+          374 5  Code: nur marker.start ändern         Staubsauger; 18 bis 20 px nach        unteren Kalenderrand (y=99 bis 144) an;                             Fernseher) versetzen und
+          (5a)                                         rechts stellen ihn auf den Ring und   direkt rechts von Max’ Schuhen (x=508 bis                           marker.start höchstens um
+                                                       in den Staubsauger, während Opa       529) liegt der Klappenring.                                         5 bis 8 px nach rechts
+                                                       weiter in den Kalender ragt.                                                                              anpassen.
+
+                 teilweise, umsetzen, Prio C für       Zu niedrig priorisiert im Vergleich   prolog_treppenhaus.png: Max steht bei         umsetzen, Prio A      marker.start in tools/
+                 prolog_treppenhaus.png                zur eigenen Demo-Linie. Das           x=174 Spielpixeln exakt vor dem dunklen                             layout/prolog.yaml um
+                 (Aufwand: S)                          Treppenhaus ist der zweite Raum       Hut der Garderobe (x=150 bis 214); erst                             rund 40 px nach rechts (auf
+                                                       der Demo, und Max’ Kopf               rechts davon liegt helle Wand bis zum                               etwa x=214) vor die helle
+                                                       verschmilzt dort ähnlich stark mit    Treppenpfosten (ab x≈245).                                          Tapete verschieben
+                                                       dem braunen Hut wie in Nr 2 und Nr                                                                        (Aufwand: S).
+                                                       4 (beide Prio A, Aufwand: S).
+                                                                                                                                                                 marker.start in tools/
+                 teilweise, prüfen ohne Prio,          Doppelt gezählt mit 5b Nr 156 und     finale_supermarkt.png: Max steht links        Layout-Verschiebung   layout/finale.yaml sofort
+                 Grafik: Layout, Aufwand M;            falsche Spalte Grafik. Am Bild        im Dunkeln bei x=161,5 (vor den               als umsetzen, Prio B  an den Rand des warmen
+                 Endpose näher ans Licht,              klebt Max tatsächlich im dunklen      Einkaufswagen), Pixel sitzt direkt rechts an  (mit Nr 156           Türlichts setzen (Aufwand:
+                 Begleitkater prüfen                   Bereich vor den Einkaufswagen und     seinen Füßen. stilregeln.md führt unter       zusammenlegen);       S). Im Build prüfen, ob Pixel
+                                                       Pixel sitzt neben ihm; das            „Vom Sofa aufstehen“ bereits „Finale: endet   Endpose und Pixel-    im Finale-Schnitt
+                                                       Verschieben von marker.start ans      in der aufrechten Pose“.                      Prüfung als prüfen    ausgeblendet werden muss
+                                                       Türlicht ist eine klare umsetzen-                                                   (Prio B)              und ob die aufrechte Endpose
+                                                       Aufgabe, während eine fehlende                                                                            aus dem Sofa-Aufstehen
+                                                       aufrechte Endpose Grafik: neu                                                                             schon existiert.
+                                                       wäre.
+
+8 von 15                                                                                                                                                                 11.12.2026, 22:30
+Firefox                                                                                                                                                                                              about:blank
+
+                  Art                                 Du sagst                           Beleg (Zitat mit ID oder Bildstelle)                 Neue Empfehlung und Besserer Vorschlag (falls
+          Nr (1– Tabelle sagt
+                                                                                                                                              Prio                nötig)
+                  5)
+
+          156 5  Eigene umsetzen-Zeile (Prio C,       Reine Doppelzählung zu 5a Nr 374:  Tabelle 5b Nr 156 Code: „tools/layout/               Mit 5a Nr 374       Nr 156 als eigene Zeile
+          (5b)   Grafik: Layout, Aufwand S) für       Beide ändern exakt denselben       finale.yaml, Raum supermarkt: marker.start           zusammenlegen (als  streichen.
+                 finale_supermarkt.png                marker.start im Raum               ändern … (gemeinsam mit dem Fund zur                 eine umsetzen-
+                                                      supermarkt mit demselben Ziel      Endpose)“ gegen 5a Nr 374.                           Aufgabe, Prio B)
+                                                      („an den Rand des warmen
+                                                      Lichtkegels“).
+
+          4. Lücken
+
+          Keine neuen schweren Fehler in diesen zehn Raumbildern. Alle auffälligen Mängel in den Bildern (prolog_wohnzimmer.png mit Tischfleck, Tapetenrechteck und aktivem TV,
+          finale_supermarkt.png mit leeren Schildern, welt-1_dorfplatz.png mit Staffelei, welt-1_bergwerk.png mit kleinem Max) sind bereits über die bestehenden Zeilen erfasst.
+
+          Stand Durchgang 5a und 5b:
+
+              • Durchgang 5a: 54 von 71 Zeilen vollständig geprüft; offen bleiben 16 Raumbilder-Zeilen (Welt 1 Rest: thronsaal, trollbruecke, zauberwald, wasserschloss, zauberstabladen; Welt 2:
+                 sphinx, hafen_syrakus; Welt 3: uebersicht_raeume_welt-3 bzw. die 7 Simulationsräume, kuehlung, apothekengasse, laboreingang, testkammer_1, testkammer_3; Welt 4:
+                 gluecksrad, kellerarchiv, spukhaus_keller, fondue_fabrik, zappmanns_studio) sowie die fehlenden Oberflächen-Captures (Nr 64).
+
+              • Durchgang 5b: 100 von 140 Zeilen vollständig geprüft (Nr 468 zur Hälfte); offen bleiben 36 Raumbilder-Zeilen (einschließlich der zweiten Hälfte von Nr 468 zu welt-4_testbild.png) sowie
+                 4 Hintergrund-Zeilen zu hintergruende_welt-3_4.png und hintergruende_welt-3_5.png (Nr 207, 499, 500, 501).
+
+          Schick als Nächstes das nächste Paket der raeume/*.png-Dateien (und hintergruende_welt-3_4/5.png), dann prüfe ich nahtlos weiter.
+
+          Response: 1. Zusammenfassung
+
+          Die beiden Dateien welt-1_klassenzimmer_2.png und welt-1_luftschloss_2.png sind pixelgleich zu den Vorgängern aus dem letzten Paket; mit den übrigen acht Raumbildern ist der gesamte
+          Demo-Umfang (Prolog, Welt 1 und Finale) jetzt vollständig am In-Game-Bild geprüft. Die Tabelle erkennt die echten Positions- und Größenprobleme in Welt 1 zwar im Kern, scheitert aber
+          überraschend oft an den konkreten Raumgegebenheiten im Bild. Gleich dreimal schlägt sie räumlich unmögliche oder proportionenzersprengende Änderungen vor: Im Thronsaal gibt es links der
+          Vasen keine ruhige Wand, in der Taverne existiert unter dem Deckenbalken kein tieferer Balken, und auf der Trollbrücke würde ein 150 Pixel großer Max den nur 107 Pixel hohen Troll überragen.
+          Der schwerste blinde Fleck betrifft alle Rechtseingänge von Welt 1: Nr 6 verlangt völlig zu Recht das Drehen von Max im Zauberstab-Laden, während derselbe Fehler in welt-1_taverne.png und
+          welt-1_schmiede.png komplett übersehen wird.
+
+          2. Zählung (Paket Raumbilder 2: Welt 1 Rest)
+
+              • In diesem Paket geprüft: 9 Zeilen (4 aus 5a, 5 aus 5b)
+              • Zustimmung: 2 Zeilen (5b: Nr 480, 487)
+              • Abweichungen: 7 Zeilen (5a: Nr 1 [nun am Raumbild bestätigt], 3, 5 [am Raumbild erweitert], 6; 5b: Nr 140, 152, 488)
+
+                      ◦ Urteil (1): 1 (Nr 488)
+                      ◦ Empfehlung/Prio (2): 0
+                      ◦ Vorschlag (3): 3 (Nr 1, 3, 140)
+                      ◦ Folgen (4): 3 (Nr 5, 6, 152)
+                      ◦ Abgleich (5): 0
+
+          3. Abweichungstabelle
+
+                  Art                                 Du sagst                                    Beleg (Zitat mit ID oder Bildstelle)        Neue              Besserer Vorschlag (falls nötig)
+          Nr (1– Tabelle sagt                                                                                                                 Empfehlung
+                                                                                                                                              und Prio
+                  5)
+
+          64     umsetzen, Prio A, Grafik: Layout     Es fehlen zwei weitere Demo-Räume aus       welt-1_zauberstabladen.png (Max             umsetzen, Prio    Startblickrichtung in tools/layout/
+          (5a)   nur für                              Welt 1 mit exakt demselben Fehler. In       bei x=587 bis 606 blickt rechts in die      A (auf alle drei  welt-1.yaml bzw. den
+          488 1  welt-1_zauberstabladen.png           welt-1_taverne.png und                      Tür), welt-1_taverne.png (Max bei           Räume             Raumskripten gemeinsam für
+          (5b)                                        welt-1_schmiede.png tritt Max ebenfalls     x=597 bis 616 starrt rechts in die          ausweiten)        zauberstabladen, taverne und
+          33                                          rechts durch die Tür ein und starrt nach    geschlossene Holztür, Humbert, Gollo                          schmiede nach links setzen
+          (5a)                                        rechts gegen die Tür oder nach draußen,     und Minka hinter ihm),                                        (Aufwand: S).
+          13                                          mit dem Rücken zum ganzen Raum und          welt-1_schmiede.png (Max bei x=597
+          (5a)                                        allen Gesprächspartnern.                    bis 616 blickt rechts aus der offenen Tür,
+          54                                                                                      Schmied und Ziege hinter ihm).
+          (5a)
+                 Geschmack, nicht umsetzen für        Übersehener Demo-Fehler direkt am Bild:     welt-1_schmiede.png: Max steht              Urteil:           Startblickrichtung von Max (und
+                 welt-1_schmiede.png („Nichts         Max steht im rechten Türrahmen mit          rechts bei x=597 bis 616 mit dem            teilweise,        Pixel) nach links in die Schmiede
+                 nötig. Eintritt durch die Tür ist    Blickrichtung nach rechts hinaus, weg       Gesicht nach rechts aus der Tür heraus;     umsetzen,         drehen und marker.start rund 20
+                 logisch.“)                           vom Schmied und der Esse. Denselben         auch Pixel sitzt vor ihm mit Blick nach     Prio A (mit Nr    px nach links aus dem Türrahmen
+                                                      Fehler stuft der Kollege in Nr 6 und Nr     rechts gegen seine Knöchel.                 6 bündeln)        ziehen (Aufwand: S).
+                                                      487 als Prio A ein.
+
+                 umsetzen, Prio A, Grafik: Layout;    Die Vorgabe „Max mindestens etwa 150        welt-1_trollbruecke.png: Max bei            umsetzen, Prio    In trollbruecke die Raumskala für
+                 Code: „trollbruecke (tiefe 0.4) und  px“ sprengt auf der Trollbrücke das         x=18 bis 28 misst 87 px (y=104 bis 191),    A                 alle Figuren gemeinsam moderat
+                 zauberwald: tiefe bzw. skala         Größenverhältnis zum Troll. Waldemar        Waldemar auf der Brücke misst 107 px                          anheben (Max auf etwa 110 bis 120
+                 anheben (Max mindestens etwa 150     misst auf der Brücke nur 107 px (in         (y=62 bis 168); links der Brücke steht                        px, Waldemar proportional auf etwa
+                 px), marker.start 30 bis 50 px ins   figuren_aufstellung_1.png ist er mit        das Holzschild bei x=90 bis 164.                              145 bis 155 px) und marker.start
+                 Bild“                                278 px rund 1,47-mal so groß wie Max).      welt-1_zauberwald.png: Max misst                              auf x≈55 bis 65 setzen (noch klar
+                                                      Ein 150 px großer Max würde den             122 px (y=144 bis 266).                                       links vom Schild). In zauberwald
+                                                      Riesentroll um 40 % überragen; skaliert     figuren_aufstellung_1.png:                                    Max auf etwa 140 bis 150 px heben
+                                                      man Waldemar im selben Faktor mit auf       Waldemar 278 px gegen Max 189 px.                             und 30 bis 50 px auf den Weg
+                                                      rund 220 px, stößt er oben aus dem Bild.                                                                  rücken.
+
+                 umsetzen, Prio A, Grafik: Layout;    Am Raumbild endgültig widerlegt: Links      welt-1_thronsaal.png: Max steht bei         umsetzen, Prio    marker.start im Thronsaal auf die
+                 Max „vor die ruhige Wand links der   der Vasen (x=40 bis 95) liegt direkt das    x≈105 bis 140 genau zwischen offenem        A (nur Layout     freie Wandfläche rechts der Vasen
+                 Vasen rücken“ und Moderworts         offene Türblatt samt brennender             Türblatt (x=40 bis 95) und linker           für Max;          (etwa x=230 bis 250) legen.
+                 Robenärmel aufhellen                 Wandfackel, es gibt dort keine ruhige       Blumenvase (x=128 bis 208); die ruhige      Robenärmel zu
+                                                      Wand. Die leere ruhige Steinwand liegt      Steinwand beginnt rechts der Vasen bei      Nr 379
+                                                      erst rechts der Vasen. Zudem bleibt die     x=215 bis 275. Moderworts Torso steht       verschieben)
+                                                      Robenärmel-Änderung Sprite-Arbeit           bei x≈375 bis 422 frei vor mittelgrauer
+                                                      (nachbessern, doppelt mit Nr 379).          Wand.
+
+                 umsetzen, Prio A, Grafik: Layout;    Am Raumbild zeigt sich ein zweiter          welt-1_wasserschloss.png: Max bei           umsetzen, Prio    marker.start auf den freien
+                 Code: „marker.start auf den          Haken neben der bereits gerügten            x=28 bis 42 misst 128 px (y=170 bis         A (nur Layout     Sandweg rechts vom Schilf setzen,
+                 Sandweg rechts vom Schilf, tiefe/    Layout/Nachbessern-Vermischung (leeres      298), Toadi rechts misst 77 px (y=245 bis   in Nr 5;          Schilf nicht kürzen und die
+                 skala für Max anheben“               Torschild): Max (128 px) und Toadi (77      322). Rechts vom Schilf liegt ein breiter   Torschild in Nr   Tiefenskala entweder so lassen oder
+                                                      px) stehen bereits im exakten               freier Sandweg (x≈110 bis 240).             18)               für den gesamten Raum (inkl. Toadi
+                                                      Originalverhältnis (0,60 gegen 0,58 in der                                                                und Pixel) leicht anheben.
+                                                      Aufstellung). Hebt man die Skala nur für
+                                                      Max an, wirkt Toadi auf dem rechten Ufer
+                                                      winzig und das Ruderboot zu klein.
+
+9 von 15                                                                                                                                                                  11.12.2026, 22:30
+Firefox                                                                                                                                                                                                       about:blank
+
+                   Art                                   Du sagst                                          Beleg (Zitat mit ID oder Bildstelle)       Neue            Besserer Vorschlag (falls nötig)
+           Nr (1– Tabelle sagt                                                                                                                        Empfehlung
+                                                                                                                                                      und Prio
+                   5)
+
+           140 3      umsetzen, Prio C, Grafik: Layout   Der Vorschlag ist am Hintergrundbild              welt-1_taverne.png: Pixel sitzt bei        umsetzen, Prio  Pixel entweder auf die Oberkante des
+           (5b)       für welt-1_taverne.png; „auf       unmöglich. Alle Deckenbalken laufen auf           x=321 bis 353 auf dem waagerechten         C (nach         Drachenbild-Rahmens (y≈65) setzen
+           152 4      einen etwas tieferen               einer Ebene ganz oben am Bildrand (y=0            Deckenbalken, sein oberes Ohr endet        Skriptprüfung   oder ganz auf den Tresen bzw.
+           (5b)       Balkenabschnitt setzen“            bis 46); direkt darunter beginnen glatte          bei y=6 (nur 6 Spielpixel unter dem        zum Hochsitz)   Boden verlegen, falls kein Dialogtext
+                                                         Holzwand und der Rahmen des                       oberen Rand); darunter folgt ab y≈65                       den Deckenbalken zwingend
+                      umsetzen, Prio C, Grafik:          Drachenbildes, es gibt keinen tieferen            das gerahmte Drachenbild ohne              umsetzen, Prio  verlangt.
+                      nachbessern, Aufwand: S, Code      Balken.                                           weiteren Balken.                           C
+                      leer; „Zange bzw. das Werkzeug“,                                                                                                                Entweder auf die reine Hintergrund-
+                      Werkzeugkante mit Reflex versehen  Ungenaues Objekt und unterschlagene               welt-1_schmiede.png: Der gespiegelte                       Aufhellung hinter Arm und
+                      und Bretterfuge schließen          Animationsfolgen: Der Schmied hält einen          Schmied hält bei x≈305 bis 355 einen                       Hammerstiel beschränken
+                                                         Hammer, keine Zange. Ein neuer                    Hammer vor seiner dunklen                                  (w1_bg_schmiede_v01.png,
+                                                         Lichtreflex auf der Werkzeugkante ändert          Lederschürze; der Stiel ragt rechts vor                    Aufwand: S) oder für die
+                                                         den Schmied-Sprite und zieht dessen               die dunkle Holzwand.                                       Hammerkante den Schmied-Sprite
+                                                         Animationsbögen nach (Aufwand: M),                                                                           samt Animationsbögen in Code und
+                                                         während das Schließen der Bretterfuge                                                                        Aufwand: M ausweisen.
+                                                         im Hintergrundbild liegt.
+
+           4. Lücken
+
+           Ort                       Befund                                                                               Empfehlung Prio Folgen
+
+           welt-1_taverne.png        Max steht beim Betreten der Taverne direkt vor der geschlossenen Holztür und blickt                              Grafik: Layout, Aufwand: S. Startblickrichtung in
+           (rechter Rand, x=597 bis
+           616)                      nach rechts gegen das Türblatt, mit dem Rücken zu Humbert, Gollo, Minka und dem umsetzen A tools/layout/welt-1.yaml bzw. im Raumskript
+                                     gesamten Raum. In keiner Zeile von 5a oder 5b wird das bemängelt (anders als beim                                taverne nach links drehen (gemeinsam mit Nr 6
+
+                                     identischen Fehler in Nr 6 für zauberstabladen).                                                                 und schmiede).
+
+           Stand Durchgang 5a und 5b (Prolog, Welt 1 und Finale komplett geprüft):
+
+               • Durchgang 5a: 58 von 71 Zeilen vollständig geprüft. Offen bleiben 12 Raumbilder-Zeilen (Welt 2: sphinx, hafen_syrakus; Welt 3: uebersicht_raeume_welt-3 bzw. die 7
+                  Simulationsräume, kuehlung, apothekengasse, laboreingang, testkammer_1, testkammer_3; Welt 4: gluecksrad, kellerarchiv, spukhaus_keller, fondue_fabrik,
+                  zappmanns_studio) sowie die fehlenden Oberflächen-Captures (Nr 64).
+
+               • Durchgang 5b: 105 von 140 Zeilen vollständig geprüft. Offen bleiben 31 Raumbilder-Zeilen (Welt 2, 3 und 4) sowie 4 Hintergrund-Zeilen zu hintergruende_welt-3_4.png und
+                  hintergruende_welt-3_5.png (Nr 207, 499, 500, 501).
+
+           Schick als Nächstes die Raumbilder von Welt 2 (oder Welt 3/4), dann prüfe ich nahtlos weiter.
+
+           Response: 1. Zusammenfassung
+
+           Mit diesen zehn Raumbildern ist Welt 2 bis auf welt-2_werkstatt.png vollständig am Spielbild geprüft. Die Tabelle deckt hier die gravierendste Schwäche des Kollegen auf: Er hat die Einzelurteile
+           der beiden Prüfbögen (Hintergründe/Figuren gegen Raumbilder) nicht miteinander abgeglichen und widerspricht sich innerhalb derselben Datei durchgang_5b gleich viermal direkt. Dasselbe
+           Fenster im Ramses-Thronsaal, dasselbe Schild im Nildelta, derselbe Leonidas-Anzug und dieselben Wartenden im Startbüro erhalten je zwei gegensätzliche Empfehlungen. Gleichzeitig übersieht
+           die Tabelle erneut zwei sofort sichtbare Startfehler an Rechtseingängen (agora und stadion, wo Max aus dem Bild hinaus starrt) sowie die fehlerhaft platzierte, über dem Meer schwebende Fähre
+           im Hafen von Syrakus.
+
+           2. Zählung (Paket Raumbilder 3: Welt 2 ohne Werkstatt)
+
+               • In diesem Paket geprüft: 9 Raumbilder-Zeilen (2 aus 5a, 7 aus 5b; plus Raum-Gegenprüfung zu 5b Nr 158)
+               • Zustimmung: 2 Zeilen (5a: Nr 375; 5b: Nr 482)
+               • Bereits zuvor beanstandet und am Raumbild bestätigt: 1 Zeile (5a: Nr 65, Steinkugel auf der Sphinx)
+               • Neu festgestellte Abweichungen: 6 Zeilen (alle 5b: Nr 138, 150, 151, 153, 483, 484)
+
+                       ◦ Urteil (1): 0
+                       ◦ Empfehlung/Prio (2): 1 (Nr 138)
+                       ◦ Vorschlag (3): 1 (Nr 151)
+                       ◦ Folgen (4): 1 (Nr 153)
+                       ◦ Abgleich (5): 3 (Nr 150, 483, 484)
+
+           3. Abweichungstabelle
+
+                   Art                                             Du sagst                                Beleg (Zitat mit ID oder Bildstelle)       Neue Empfehlung         Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                                        und Prio                nötig)
+
+                   5)
+
+           138 2      teilweise, umsetzen, Prio C, Grafik:         Zu niedrig priorisiert und Ursache zu   welt-2_agora.png (links): Cicero reicht    umsetzen, Prio B        In tools/layout/
+           (5b)       nachbessern, Aufwand: S, Code leer           eng gefasst: Codex stuft den Fehler     von y=83 bis y=204 (121 px sichtbar), das  (Layout und ggf.        welt-2.yaml prüfen, ob
+           484 5      für Cicero in welt-2_agora.png               zu Recht als „sofort sichtbar“ ein.     Steinstufen-Podest beginnt erst bei        nachbessern im Build    Cicero schlicht zu hoch steht
+           (5b)                                                    Ciceros Toga reißt bei y=204 mitten     y=232; links und rechts neben der          klären)                 oder durch eine falsche
+           483 5      Urteil: falsch, nicht umsetzen für           in der Luft ab (28 px über der          schmalen Steinsäule ragt die weiße Toga                            Vordergrundmaske
+           (5b)       das Fenster in                               Podestfläche bei y=232), und seine      ins Leere.                                 Widerspruch zwischen    abgeschnitten wird; Füße bis
+                      welt-2_thronsaal_ramses.png („Das            Beine fehlen völlig. Das wirkt wie ein                                             Nr 206 und Nr 484       auf die Podestkante setzen
+                      Fenster hat 8 Felder, ist schlicht, aber     kaputter Ebenen-Zuschnitt, kein         welt-2_thronsaal_ramses.png (rechts        auflösen: eine einzige  oder Rednerpult sauber
+                      kein Stilbruch. Nichts nötig.“)              optionaler Feinschliff.                 zwischen den Säulen, x=455 bis 510,        Entscheidung            breiter ziehen.
+                                                                                                           y=100 bis 220): Rechteckfenster mit        festlegen (am
+                      Urteil: falsch, nicht umsetzen für           Direkter Widerspruch innerhalb          genau 2 Spalten und 4 Reihen (8 Felder).   saubersten beide auf    Falls der Entwickler das
+                      welt-2_nil_delta.png („Das                   derselben CSV zu 5b Nr 206                                                         nicht umsetzen)         Sprossenfenster doch
+                      Holzschild links ist die Fährtafel, die als  (Urteil: berechtigt, umsetzen,          welt-2_nil_delta.png (links neben der                              umbauen will, Nr 484
+                      Nahansicht mit Text existiert. Nichts        Prio C: „Modernes 12-Felder-            Sanduhr): großes leeres Holzschild         Mit Nr 204 und Nr 158   streichen und in Nr 206 „12-
+                      ändern.“)                                    Sprossenfenster … Gitter zu             identischer Bauart wie in                  einheitlich abgleichen  Felder“ auf „8-Felder“
+                                                                   Steinschlitzen oder Lotosstreben        welt-2_faehrsteg_olympia.png und                                   korrigieren.
+                                                                   umzeichnen“). Am Bild hat das           welt-2_hafen_syrakus.png.
+                                                                   Fenster tatsächlich 8 Felder (2 × 4);                                                                      Eine klare Regel für alle drei
+                                                                   Nr 206 zählt falsch.                                                                                       Fährschilder (nil_delta,
+                                                                                                                                                                              faehrsteg_olympia,
+                                                                   Direkter Widerspruch innerhalb                                                                             hafen_syrakus): entweder
+                                                                   derselben CSV zu 5b Nr 204                                                                                 alle drei mit demselben
+                                                                   (umsetzen, Prio C: „Schild mit                                                                             sprachneutralen Symbol
+                                                                   kurzem Wort oder Symbol                                                                                    (Boot/Sanduhr-Striche)
+                                                                   versehen“) und zu 5b Nr 158                                                                                versehen oder alle drei leer
+                                                                   (faehrsteg_olympia, ebenfalls                                                                              lassen.
+                                                                   „Schild mit Symbol“).
+
+10 von 15                                                                                                                                                                     11.12.2026, 22:30
+Firefox                                                                                                                                                                                            about:blank
+
+                   Art                                         Du sagst                              Beleg (Zitat mit ID oder Bildstelle)     Neue Empfehlung         Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                                und Prio                nötig)
+
+                   5)
+
+           150 5      umsetzen, Prio C, Aufwand: M, Code:      Direkter Widerspruch und              welt-2_stadion.png (Mitte): Leonidas     Nr 150 und Nr 214       Eindeutig festlegen, ob nur
+           (5b)       „Sprite des Trainers (Blau entsättigen,  Doppelzählung zu 5b Nr 214            im leuchtend blauen Trainingsanzug mit   zusammenlegen           die Kontur ausgedünnt/
+           151 3      Kontur dunkelblau)“                      (leonidas, umsetzen, Prio C,          weißem Streifen; derselbe Sprite wie     (eine Entscheidung,     umgefärbt wird oder auch das
+           (5b)                                                Aufwand: S: „Außenkontur              leonidas auf                             einmal Aufwand: M       Blau gedämpft wird, und den
+           153 4                                               ausdünnen. Blau und Pose              figuren_aufstellung_1.png.               inkl. Animationsbögen)  zweiten Eintrag streichen.
+           (5b)                                                lassen.“). Zudem fehlen in Code von
+                                                               Nr 150 die betroffenen
+                                                               Animationsbögen.
+
+                      umsetzen, Prio C, Grafik: Layout für     Der Vorschlag tauscht eine            welt-2_faehrsteg_olympia.png (links):    umsetzen, Prio C        Fährmann weiter nach links
+                      welt-2_faehrsteg_olympia.png;            Überschneidung gegen eine             Sanduhren-Säule bei x=60 bis 104,                                vor den Steg (ca. x=45 bis
+                      „Fährmann um etwa 16 px stegwärts        größere aus. Der Fährmann berührt     Fährmann bei x=86 bis 158, Holzschild                            55, links der Sanduhr) oder
+                      rücken und die Hand frei vor Wasser      mit Hut und Rücken (x=86 bis 104)     bei x=137 bis 212.                                               nach rechts neben das Schild
+                      stellen“                                 bereits die Sanduhren-Säule (x=60                                                                      setzen und marker.start
+                                                               bis 104); 16 px nach links                                                                             von Max passend mitrücken.
+                                                               (stegwärts) schieben seinen
+                                                               gesamten Körper mitten vor die
+                                                               Sanduhr.
+
+                      umsetzen, Prio C, Grafik: Layout,        Unbereinigter Doppelvorschlag mit     welt-2_startbuero.png (links): Pixel     umsetzen, Prio C        Den Satz zum Vergrößern
+                      Aufwand: S; Aenderung enthält Gemini-    zwei Fehlern: Das Vergrößern der      sitzt über den Füßen und Knien der       (reines Layout, ohne    der Wartenden aus
+                      Zusatz „Wartende um etwa 15 bis 20       Hintergrund-Wartenden ist Bildarbeit  beiden Wartenden, Max steht eng vor der  Hintergrund-Eingriff)   Aenderung streichen und nur
+                      Prozent vergrößern“                      (nachbessern), kein Layout, und       linken Person.                                                   marker.start in tools/
+                                                               widerspricht direkt 5b Nr 496 (nicht                                                                   layout/welt-2.yaml nach
+                                                               umsetzen für genau diese                                                                               rechts vorn auf den freien
+                                                               Wartenden). Am Raumbild löst das                                                                       Fliesenboden verlegen.
+                                                               Vorziehen von Max und Pixel das
+                                                               Problem allein, weil Pixel derzeit
+                                                               direkt auf den Beinen beider
+                                                               Sitzenden hockt.
+
+           4. Lücken
+
+           Ort                                                 Befund                                                                   Empfehlung Prio Folgen
+
+           welt-2_agora.png (rechts, x=550 bis 596) und        Beim Betreten beider Räume von rechts stehen Max und Pixel am                  Grafik: Layout, Aufwand: S.
+           welt-2_stadion.png (rechts, x=535 bis 594)
+                                                               rechten Bildrand und blicken nach rechts aus dem Bild hinaus, mit              Startblickrichtung von Max (und Pixel) in
+           welt-2_hafen_syrakus.png (links, x=50 bis 188,
+           y=110 bis 188) und                                  dem Rücken zu Cicero, Tiro, den Touristen, Leonidas und dem              umsetzen B tools/layout/welt-2.yaml bzw. den
+           welt-2_faehrsteg_olympia.png (linker Rand,
+           x=0 bis 78, y=160 bis 238)                          gesamten Raum. Derselbe Fehler wird in Welt 1 (zauberstabladen,                Raumskripten agora und stadion nach links
+
+                                                               Nr 6) als Prio A behoben, hier aber komplett übersehen.                        drehen.
+
+                                                               Das Fähren-Sprite schwebt in hafen_syrakus losgelöst auf Höhe der              Grafik: Layout (Position und Z-Sortierung
+
+                                                               Horizontlinie über offenem Wasser und 18 Pixel über dem Holzsteg,              der Fähre in tools/layout/welt-2.yaml
+
+                                                               wird senkrecht von der Sanduhren-Säule zerschnitten und zeigt ein        umsetzen B bzw. im Raumskript korrigieren; falls das
+
+                                                               abgeschnittenes gelbes Quadrat darüber. In faehrsteg_olympia ragt              Sprite selbst transparent zerfranst ist,
+
+                                                               es ebenso hart angeschnitten hinter dem Steg vom linken Rand ins               nachbessern), Aufwand: S bis M.
+
+                                                               Bild.
+
+           Stand Durchgang 5a und 5b:
+
+               • Durchgang 5a: 60 von 71 Zeilen vollständig geprüft. Offen bleiben 10 Raumbilder-Zeilen (Welt 3: uebersicht_raeume_welt-3 bzw. die 7 Simulationsräume, kuehlung, apothekengasse,
+                  laboreingang, testkammer_1, testkammer_3; Welt 4: gluecksrad, kellerarchiv, spukhaus_keller, fondue_fabrik, zappmanns_studio) sowie die fehlenden Oberflächen-Captures (Nr
+                  64).
+
+               • Durchgang 5b: 113 von 140 Zeilen vollständig geprüft. Offen bleiben 23 Raumbilder-Zeilen (welt-2_werkstatt.png sowie Welt 3 und Welt 4) und 4 Hintergrund-Zeilen zu
+                  hintergruende_welt-3_4.png und hintergruende_welt-3_5.png (Nr 207, 499, 500, 501).
+
+           Schick als Nächstes welt-2_werkstatt.png, die Welt-3-Raumbilder und hintergruende_welt-3_4/5.png, dann prüfe ich direkt weiter.
+
+           Response: 1. Zusammenfassung
+
+           Mit diesen zehn Raumbildern sind Welt 2 vollständig und Welt 3 bis auf drei Räume am Spielbild geprüft. Die großen spielmechanischen Fehler in Welt 3 (Pixel in sechs Simulationsräumen in Nr 30,
+           Max statt Pixel in der Kühlung in Nr 31, verdeckte Druckplatte und Automat in Nr 33 und Nr 38) treffen alle voll zu. Das Hauptproblem der Tabelle bleibt die fehlende Kontrolle der konkreten
+           Verschieberichtung: In werkstatt, laboreingang und buero_50 schieben die Vorschläge Max oder den Agenten direkt vor das nächste Objekt oder auf eine Wandfläche, die im Bild gar nicht
+           existiert. Zudem übersieht die Tabelle erneut zwei falsche Startblickrichtungen (werkstatt und kueche_orakel), und in werkstatt widersprechen sich Nr 154 und Nr 489 direkt. Die Tagesprüfung
+           aus 5a Nr 377 erledigt sich nebenbei positiv, weil der Nachttisch in welt-3_stadtstrasse.png bündig auf seinem Bodenschatten sitzt.
+
+           2. Zählung (Paket Raumbilder 4: Werkstatt und Welt 3 Teil 1)
+
+               • In diesem Paket geprüft: 12 Zeilen (5 aus 5a, 7 aus 5b; plus Tages-Gegenprüfung zu 5a Nr 377)
+               • Zustimmung: 8 Zeilen (5a: Nr 30 [6 von 7 Simulationsräumen bestätigt], 31, 33, 38 [Teil testkammer_1 bestätigt]; 5b: Nr 141, 478, 479, 485)
+               • Abweichungen: 4 Zeilen
+
+                       ◦ Urteil (1): 0
+                       ◦ Empfehlung/Prio (2): 0
+                       ◦ Vorschlag (3): 3 (5a Nr 36; 5b Nr 145, 154)
+                       ◦ Folgen (4): 0
+                       ◦ Abgleich (5): 1 (5b Nr 489)
+
+           3. Abweichungstabelle
+
+                   Art                                    Du sagst                                Beleg (Zitat mit ID oder Bildstelle)       Neue Empfehlung         Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                               und Prio                nötig)
+
+                   5)                                                                                                                                                Startblickrichtung in tools/
+                                                                                                                                                                     layout/welt-2.yaml bzw. im
+           154 3      teilweise, umsetzen, Prio C,        Zwei Mängel am Bild: Eine               welt-2_werkstatt.png: Max steht rechts     umsetzen, Prio B        Raumskript werkstatt nach
+           (5b)       Grafik: Layout; „Max rund eine      Kopfbreite weiter links (x≈570 bis      bei x=597 bis 618 mit Blick nach rechts                            links in den Raum drehen und
+                      Kopfbreite weiter links auf der     580) stellt Max mitten vor die          gegen die Tür; direkt links neben ihm                              marker.start entweder knapp
+                      freien Bodenfläche starten lassen“  Amphore mit Gesicht und an den          stehen Amphore (x≈560 bis 595) und                                 vor der Tür belassen oder ganz
+                                                          Spiegelständer; freier Boden beginnt    Standspiegel (x≈505 bis 575).                                      links vom Spiegel (x≈490) auf die
+                                                          erst links vom Spiegel. Noch                                                                               freie Bodenfläche setzen.
+                                                          wichtiger: Max blickt rechts direkt in
+                                                          die geschlossene Holztür, mit dem
+                                                          Rücken zu Archimedes und Hieron.
+
+11 von 15                                                                                                                                                                      11.12.2026, 22:30
+Firefox                                                                                                                                                                                                    about:blank
+
+                   Art                                   Du sagst                                Beleg (Zitat mit ID oder Bildstelle)          Neue Empfehlung          Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                                 und Prio                 nötig)
+
+                   5)
+
+           489 5      Urteil: falsch, nicht              Direkter Widerspruch innerhalb von      welt-2_werkstatt.png: Unter dem Hebel         Widerspruch auflösen:    Satz „Max steht rechts … Nichts
+           (5b)       umsetzen für                       5b zu Nr 154 (umsetzen, Max steht       liegt ein klarer ovaler Bodenschatten; Max    Schatten-Teil auf nicht  nötig“ durch Verweis auf Nr 154
+           36 3       welt-2_werkstatt.png („Max         schlecht zwischen Spiegel und           steht bei x=597 bis 618 mit dem Gesicht       umsetzen lassen,         ersetzen.
+           (5a)       steht rechts vor heller Wand und   Amphore) und blinder Fleck für die      zur geschlossenen Tür.                        Positions- und
+           145 3      ist gut lesbar. Nichts nötig.“)    falsche Startblickrichtung nach rechts                                                Blickrichtungs-Aussage
+           (5b)                                          in die Tür. Nur die Ablehnung von                                                     streichen und auf Nr
+                      umsetzen, Prio B, Grafik:          Geminis Schatten-Vorwurf am Hebel                                                     154 verweisen
+                      Layout; „Max beim Eintritt rechts  stimmt.
+                      außerhalb des Türradius
+                      aufstellen“                        Zu ungenau am Raumlayout: Direkt        welt-3_laboreingang.png: Rundtür              umsetzen, Prio B         marker.start rechts hinter den
+                                                         rechts neben dem Radius der             endet bei x≈413, unmittelbar daneben sitzt                             Kartenleser (x≈475 bis 490)
+                      umsetzen, Prio C, Grafik:          Rundtür hängt auf Kopfhöhe der          der Kartenleser bei x≈424 bis 446 (y≈162                               legen und Max beim Eintritt nach
+                      Layout; Codex will den hinteren    Kartenleser als zentraler Rätsel-       bis 193); freie Wand beginnt erst bei x≈450                            links Richtung Tresortür und
+                      Agenten „vor eine freie helle      Hotspot. Zudem würde Max dort           bis 550.                                                               Hausmeister-Roboter drehen.
+                      Türfläche rücken“, Gemini schlägt  weiter nach rechts in die leere
+                      vor, „Max etwas nach links“ zu     Seitenwand blicken, weg vom
+                      setzen                             Roboter und der Tür.
+
+                                                         Beide Vorschläge scheitern am Bild:     welt-3_buero_50.png: Vorderer Agent           umsetzen, Prio C (mit    marker.start von Max nach
+                                                         Im tiefen Flur gibt es nur schmale      steht bei x≈260 bis 295, Max bei x=317 bis    Nr 160 gemeinsam         rechts auf den freien Boden
+                                                         dunkle Türstreifen hinter               337 direkt vor dem hinteren Agenten           abstimmen)               (x≈395 bis 420) versetzen oder
+                                                         Topfpflanzen ohne helle Türfläche,      (x≈312 bis 338); das dritte, gelbe Codefeld                            zuerst die Startkamera aus Nr
+                                                         und Max nach links zu schieben          rechts ist bei x=607 bis 639 abgeschnitten                             160 nach rechts verschieben,
+                                                         drückt ihn direkt auf den vorderen      (bestätigt Nr 160).                                                    damit beide Agenten links frei
+                                                         Agenten mit Kaffeetasse. Tatsächlich                                                                           stehen und das gelbe Codefeld
+                                                         verdeckt Max’ Kopf gerade den                                                                                  komplett im Bild liegt.
+                                                         Oberkörper des hinteren Agenten.
+
+           4. Lücken
+
+           Ort                       Befund                                                               Empfehlung Prio Folgen
+
+           welt-3_kueche_orakel.png  Max steht beim Betreten der Küche direkt vor dem Esstisch, verdeckt                               Grafik: Layout, Aufwand: S. marker.start in tools/
+           (Mitte, x=327 bis 348)    das offene Kochbuch (Rätsel-Nahansicht) und blickt nach rechts zur   umsetzen B layout/welt-3.yaml rechts neben den Stuhl vor die Tür
+                                     geschlossenen Tür, mit dem Rücken zu Orakel-Oma am Herd. Keine
+                                     Zeile in 5a oder 5b nennt diesen Fehler.                                                          (x≈460 bis 490) legen und die Startblickrichtung nach links
+                                                                                                                                       zu Orakel-Oma drehen.
+
+           Stand Durchgang 5a und 5b (Prolog, Welt 1, Welt 2 und Finale komplett geprüft):
+
+               • Durchgang 5a: 64 von 71 Zeilen vollständig geprüft. Offen bleiben 6 Raumbilder-Zeilen (welt-3_testkammer_3 als letzter offener Raum aus Nr 30 und Nr 38; Welt 4: gluecksrad,
+                  kellerarchiv, spukhaus_keller, fondue_fabrik, zappmanns_studio) sowie die Oberflächen-Captures (Nr 64).
+
+               • Durchgang 5b: 120 von 140 Zeilen vollständig geprüft. Offen bleiben 16 Raumbilder-Zeilen (Welt 3 Rest: testkammer_3, widerstandsbasis, unterstadt_strasse; Welt 4: 12 Zeilen) und
+                  4 Hintergrund-Zeilen zu hintergruende_welt-3_4.png und hintergruende_welt-3_5.png (Nr 207, 499, 500, 501).
+
+           Schick als Nächstes die restlichen Welt-3-Dateien (testkammer_3, widerstandsbasis, unterstadt_strasse, hintergruende_welt-3_4/5.png) und die Welt-4-Raumbilder, dann schließe ich 5a
+           und 5b ab.
+
+           Response: 1. Zusammenfassung
+
+           Mit diesen zehn Raumbildern sind Welt 3 vollständig und Welt 4 zu großen Teilen am Spielbild geprüft. Die spielentscheidenden Mängel in den Prio-B-Zeilen von Durchgang 5a bestätigen sich klar
+           (auch Testkammer 3 zeigt Pixel im Bild und macht Nr 30 für alle sieben Simulationsräume komplett). Das Hauptmuster in diesem Paket sind fehlende Abgleiche zwischen den einzelnen Prüfbögen:
+           Gleich sechs Zeilen doppeln sich über 5a und 5b hinweg oder widersprechen sich direkt, am krassesten beim Rauschraum (Nr 201 verlangt harte Stufen, Nr 502 lehnt exakt denselben Eingriff ab).
+           Außerdem fehlen bei zwei Prio-B-Layoutvorschlägen die räumlichen Gegenprüfungen: Im Glücksrad-Studio schiebt der empfohlene Versatz Max mitten in die Holzkiste vor dem Rad, und im
+           Kellerarchiv deckt der neue Standpunkt unnötig das Aktenregal ab, obwohl rechts neben der Treppe freier Platz liegt. Im Empfang übersieht die Tabelle zudem, dass Max das kleine Messingschild
+           unter Zappmanns Porträt verdeckt.
+
+           2. Zählung (Paket Raumbilder 5: Welt 3 Rest und Welt 4 Teil 1)
+
+               • In diesem Paket geprüft: 13 Zeilen (5 aus 5a, 8 aus 5b)
+               • Zustimmung: 4 Zeilen (5a: Nr 30 [nun 7/7 Simulationsräume bestätigt], 37; 5b: Nr 144, 491)
+               • Abweichungen: 9 Zeilen
+
+                       ◦ Urteil (1): 0
+                       ◦ Empfehlung/Prio (2): 0
+                       ◦ Vorschlag (3): 2 (5a Nr 32, 34)
+                       ◦ Folgen (4): 1 (5b Nr 149)
+                       ◦ Abgleich (5): 6 (5a Nr 38; 5b Nr 142, 143, 146, 196, 201)
+
+           3. Abweichungstabelle
+
+                     Art                                       Du sagst                              Beleg (Zitat mit ID oder Bildstelle)      Neue Empfehlung          Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                                 und Prio                 nötig)
+
+                     5)                                                                                                                                                 Gerd hinter das Moderationspult
+                                                                                                                                                                        rechts (x≈375) versetzen und
+           32 3       umsetzen, Prio B, Grafik: Layout;        Der vorgeschlagene Versatz trifft     welt-4_gluecksrad.png: Max’ Schuhe        umsetzen, Prio B         Max bei x≈295 frei davor starten
+           (5a)       Max „rund 75 bis 90 px weiter links auf  keine freie Fläche. Max steht bei     liegen bei x=317 bis 335 (y=285 bis 295)                           lassen, oder Max links vor das
+           34 3       die freie Bühnenfläche vor das Rad       x=317 bis 335; 75 bis 90 px nach      direkt neben Gerd (x=279 bis 314); die                             Rad nahe dem Bühneneingang
+           (5a)       legen“                                   links setzen ihn auf x=235 bis 250,   Holzkiste belegt x=200 bis 282 (y=283                              (x≈85 bis 100) platzieren.
+                                                               direkt mitten in die gelbe Holzkiste  bis 311), das Rad reicht bis x=240.
+                      umsetzen, Prio B, Grafik: Layout;        auf dem Bühnenboden und an den                                                                           Den Satz zur Rechteckkante aus
+                      „Max links vor das Regal setzen und die  Rand des Glücksrads.                  welt-4_kellerarchiv.png: Regal bei        umsetzen, Prio B         Nr 34 streichen. marker.start
+                      helle Rechteckkante gegen die Bänder                                           x=98 bis 196, Kassettenbehälter bei       (reines Layout,          auf die freie Fläche rechts neben
+                      freistellen“                             Zwei Mängel: Das Freistellen der      x=212 bis 428, freie dunkle               Bildarbeit nur in Nr     dem Behälter (x≈455 bis 470)
+                                                               Kassettenkante ist reine              Marmorwand bei x=430 bis 485 direkt       48)                      setzen und Max nach links
+                                                               Hintergrundarbeit aus 5a Nr 48        vor der Treppe (x=485 bis 615).                                    drehen.
+                                                               und gehört nicht in eine Layout-
+                                                               Zeile. Außerdem stellt „links vor
+                                                               das Regal“ Max vor das nächste
+                                                               ansehbare Möbel, obwohl rechts
+                                                               neben dem Behälter direkt am Fuß
+                                                               der Eingangstreppe eine freie
+                                                               Wandfläche liegt.
+
+12 von 15                                                                                                                                                               11.12.2026, 22:30
+Firefox                                                                                                                                                                                              about:blank
+
+                     Art                                     Du sagst                              Beleg (Zitat mit ID oder Bildstelle)     Neue Empfehlung        Besserer Vorschlag (falls
+           Nr (1– Tabelle sagt                                                                                                              und Prio               nötig)
+
+                     5)
+
+           201 5    teilweise, umsetzen, Prio C, Grafik:     Direkter Widerspruch innerhalb von    welt-4_rauschen.png (linker und          Widerspruch            Eine einheitliche Linie für
+           (5b)     nachbessern für                          Durchgang 5b zu Nr 502                rechter Rand): dieselben beiden weich    zwischen Nr 201 und    w4_bg_rauschen_v01 festlegen;
+                    welt-4_rauschen.png: „Lichthof auf 2     (w4_bg_rauschen_v01,                  leuchtenden Portalrahmen wie in          Nr 502 auflösen: Nr    im verrauschten Zwischenraum
+           149 4    bis 3 harte Stufen reduzieren“           Geschmack, nicht umsetzen: „Die       w4_bg_rauschen_v01 aus                   201 auf nicht          stört der weiche Lichthof kaum,
+           (5b)                                              beiden Portale glühen weich, der      hintergruende_welt-4_1.png.              umsetzen stellen       sodass nicht umsetzen Arbeit
+                                                             ganze Raum ist ohnehin                                                         (oder Nr 502           spart.
+           146 5                                             verrauscht … Belassen.“). Beide                                                streichen)
+           (5b)                                              Zeilen beurteilen exakt dieselben
+                                                             Türhöfe derselben Datei.
+           38
+           (5a), 5  teilweise, umsetzen, Prio C, Grafik:     Drei Fehler in einer Zeile: Die       welt-4_empfang.png: Max steht bei        umsetzen, Prio C (für  Gemini-Satz zu Plakette und
+           142      nachbessern, Aufwand: S, Code leer;      Stuhlkante liegt auf dem Sprite       x=318 bis 334 direkt über der            Max’ Startpunkt Prio   Aufzugsfeld aus Nr 149
+           (5b)     Stuhl der Empfangsdame aufhellen,        empfangsdame (samt                    Absperrkordel; das goldene               B erwägen); Plakette/  streichen. marker.start in
+                    Plakette/Aufzugsfeld füllen, „Max nicht  Animationsbögen, Code fehlt),         Messingschild (x=303 bis 334, y=222 bis  Aufzug nur in Nr 209   tools/layout/welt-4.yaml
+           143      verschieben“                             Plakette und Aufzugsfeld sind eine    232) ragt nur noch wenige Pixel links    führen                 seitlich neben die Kordel (x≈230
+           (5b), 5                                           volle Doppelzählung zu 5b Nr 209,     und rechts unter seinem Kopf hervor.                            oder x≈420) rücken, damit das
+           196                                               und „Max nicht verschieben“                                                                           Messingschild frei liegt, und
+           (5b)                                              übersieht, dass Max’ Kapuze direkt                                                                    empfangsdame samt
+                                                             das rätselrelevante Messingschild                                                                     Animationen in Code eintragen.
+                                                             unter dem Porträt verdeckt.
+
+                    teilweise, umsetzen, Prio C, Grafik:     Mehrfach-Doppelung ohne               welt-4_kapitolis.png:                    Sprite-Teil mit 5b Nr  Sprechblasen-Satz aus Nr 146
+                    nachbessern, Aufwand: M; Lichtsaum       Verweis: Der Sprite                   fledermann_kopfueber hängt als           168                    streichen (liegt in Nr 385). Beide
+                    und Faltenlichter an                     fledermann_kopfueber wird             schwarze Silhouette direkt über Max’     zusammenlegen          Änderungen an
+                    fledermann_kopfueber,                    bereits in 5b Nr 168                  Kopf am Laternenpfahl; im Hintergrund    (inkl. Animationen),   fledermann_kopfueber (Nr 146
+                    marker.start vom Pfahl weg,              (nachbessern, Aufwand: S)             liegen die neun leeren Sprechblasen      Layout-Teil            und Nr 168) in einem einzigen
+                    Sprechblasen als Geschmack               bearbeitet, und in Code fehlen        aus Nr 385.                              (marker.start vom      Arbeitsschritt erledigen.
+                                                             seine Animationsbögen. Die leeren                                              Pfahl weg) sauber
+                                                             Sprechblasen hängen bereits als                                                abtrennen
+                                                             offene Prüfzeile in 5a Nr 385.
+
+                    5a Nr 38 (umsetzen, Prio B) verlangt in  Doppelzählung über beide              welt-3_testkammer_3.png: Max’            Bereinigen: 5a Nr 38   Den Satz zu Kammer 3 aus 5a
+                    Aenderung den Startpunkt-Versatz auch    Durchgänge mit abweichender           Haarspitze bei y≈168 schneidet deutlich  nur auf                Nr 38 streichen, damit keine zwei
+                    für Testkammer 3 (Code nennt nur         Priorität (B gegen C). Am Raumbild    in die untere Kante des runden           testkammer_1           offenen Einträge für denselben
+                    Kammer 1); 5b Nr 142 (umsetzen, Prio     bestätigt sich der Befund klar: Max’  Lüftergitters (bis y≈213); direkt links  begrenzen und 5b Nr    Marker existieren.
+                    C) führt Testkammer 3 nochmals als       Haare ragen rund 45 Pixel tief in     neben dem Gitter liegt freie weiße       142 für
+                    eigene Zeile                             das dunkle Lüftergitter.              Wand.                                    testkammer_3
+                                                                                                                                            behalten (oder beide
+                                                                                                                                            in Nr 38 bündeln)
+
+                    Zwei getrennte umsetzen-Zeilen (beide    Beide Zeilen verschieben              welt-3_widerstandsbasis.png: Max         Nr 143 und Nr 196      In einem Durchgang für tools/
+                    Prio C, Layout, Aufwand: S) auf          marker.start von Max neben den        bei x=317 bis 337 deckt die linke        zusammenlegen zu
+                    welt-3_widerstandsbasis.png; Nr          Rechner in exakt demselben Raum       Monitorhälfte; am rechten Rand (x=610    einer einzigen         layout/welt-3.yaml
+                    196 spricht von einer „Figur mit Tasse“  und derselben Datei. Außerdem         bis 639) steht rebell mit brauner        Layout-Zeile           (widerstandsbasis)
+                    am rechten Rand                          verkennt Nr 196 das Objekt der        Nudelbox und Stäbchen.                   (umsetzen, Prio C,     marker.start auf den freien
+                                                             angeschnittenen Figur rechts: Dort                                             Aufwand: S)            Wandstreifen links vom Tisch
+                                                             steht rebell mit einer Nudelbox                                                                       (x≈260) legen und die Position
+                                                             und Stäbchen, keine Tasse.                                                                            von rebell bzw. den
+                                                                                                                                                                   Startausschnitt leicht anpassen.
+
+           4. Lücken
+
+           Keine neuen schweren Lücken in diesen zehn Raumbildern. Alle ins Auge fallenden Mängel (wie das verdeckte Messingschild im Empfang oder der verdeckte Rechner in der Widerstandsbasis)
+           hängen unmittelbar an den oben geprüften Zeilen.
+
+           Stand Durchgang 5a und 5b (Prolog, Welt 1, Welt 2 und Welt 3 Raumbilder komplett geprüft):
+
+               • Durchgang 5a: 68 von 71 Zeilen vollständig geprüft. Es fehlen nur noch 2 Raumbilder aus Welt 4 (welt-4_spukhaus_keller.png für Nr 35, welt-4_zappmanns_studio.png für Nr 39)
+                  sowie die fehlenden Oberflächen-Captures (Nr 64).
+
+               • Durchgang 5b: 128 von 140 Zeilen vollständig geprüft. Es fehlen noch 8 Raumbilder-Zeilen aus Welt 4 (welt-4_zappmanns_studio.png, welt-4_sitcom_kueche.png,
+                  welt-4_savanne.png, welt-4_werbespot_set.png, welt-4_testbild.png, welt-4_spukhaus_halle.png) sowie 4 Hintergrund-Zeilen zu hintergruende_welt-3_4.png und
+                  hintergruende_welt-3_5.png (Nr 207, 499, 500, 501).
+
+           Schick als Nächstes die restlichen sechs Welt-4-Raumbilder (und gern hintergruende_welt-3_4.png / _5.png), dann sind Durchgang 5a und 5b komplett fertig.
+
+           Response: 1. Zusammenfassung
+
+           Mit diesen neun Dateien sind alle verbleibenden 14 offenen Zeilen aus Durchgang 5a und 5b vollständig am Bildmaterial geprüft (Nr 64 zur fehlenden Oberfläche bleibt mangels Captures
+           bauartbedingt offen). In diesem Schlusspaket fallen drei eklatante Sehfehler des Kollegen auf: Im Testbild (Nr 200) verwechselt er die Seitenflächen der Farbbalken komplett und übersieht die Ein-
+           Punkt-Perspektive, in der Savanne (Nr 148 und Nr 199) hält er den Kommissar für den Erzähler und behauptet eine Handüberschneidung, die bei 14 Pixeln Abstand gar nicht existiert. Auch bei zwei
+           Prio-B-Layoutvorschlägen in 5a fehlt die räumliche Gegenprüfung am Bild: In Zappmanns Studio (Nr 39) schiebt Geminis Richtung Max direkt auf den Wettkandidaten, und im Spukhaus-Keller (Nr
+           35) legt der 80-Pixel-Versatz Max auf die VHS-Kassette am Boden. Bei Nr 207 fordert die Tabelle Bodenfugen für alle drei Testkammern, obwohl Testkammer 1 längst ein klares Fugenraster hat.
+           Dazu kommen zwei weitere Doppelzählungen innerhalb von 5b (Nr 147 mit Nr 208 sowie Nr 490 mit Nr 505).
+
+           2. Zählung (Schlusspaket: Welt 4 Rest und Hintergründe Welt 3 Teil 4/5)
+
+               • In diesem Paket geprüft: 14 Zeilen (2 aus 5a, 12 aus 5b)
+               • Zustimmung: 6 Zeilen (5b: Nr 139, 155, 468 [Teil welt-4_testbild.png], 499, 500, 501)
+               • Abweichungen: 8 Zeilen (5a: Nr 35, 39; 5b: Nr 147, 148, 199, 200, 207, 490)
+
+                       ◦ Urteil (1): 3 (Nr 148, 199, 200)
+                       ◦ Empfehlung/Prio (2): 0
+                       ◦ Vorschlag (3): 2 (Nr 35, 39)
+                       ◦ Folgen (4): 1 (Nr 207)
+                       ◦ Abgleich (5): 2 (Nr 147, 490)
+
+           3. Abweichungstabelle
+
+                   Art                                  Du sagst                                Beleg (Zitat mit ID oder Bildstelle)     Neue              Besserer Vorschlag (falls nötig)
+           Nr (1– Tabelle sagt                                                                                                           Empfehlung und
+                                                                                                                                         Prio
+                   5)
+
+           39 3     umsetzen, Prio B, Grafik:           Richtungswiderspruch am Raumbild        welt-4_zappmanns_studio.png:             umsetzen, Prio B  Gemini-Richtung und Schild-Satz
+           (5a)     Layout; Codex verschiebt den        endgültig geklärt: Der Mann mit         wettkandidat steht links bei x=265       (nur Layout)      komplett streichen; marker.start rund
+                    Einstieg nach rechts, Gemini setzt  Augenbinde (wettkandidat) steht         bis 313, Max bei x=317 bis 335,                            25 bis 35 px nach rechts (x≈350 bis 360)
+                    Max nach links und will Hände ins   links von Max. Geminis Vorschlag        Zappmanns Hand beginnt erst bei                            in die Lücke zwischen Wettkandidat und
+                    Applaus-Schild                      („Max eine Schulterbreite nach links“)  x=395.                                                     Zappmann setzen.
+
+13 von 15                                                                                                                                                          11.12.2026, 22:30
+Firefox                                                                                                                                                                                            about:blank
+
+                   Art                                Du sagst                                Beleg (Zitat mit ID oder Bildstelle)     Neue              Besserer Vorschlag (falls nötig)
+           Nr (1– Tabelle sagt                                                                                                         Empfehlung und
+                                                      schiebt Max mitten auf den                                                       Prio
+                   5)                                 Kandidaten. Zudem bleibt das
+                                                      Applaus-Schild Doppelarbeit zu Nr
+                                                      50.
+
+           35 3   umsetzen, Prio B, Grafik:           80 px nach links treffen keinen freien  welt-4_spukhaus_keller.png: Max          umsetzen, Prio B  marker.start noch weiter links direkt vor
+           (5a)   Layout; Gemini-Zusatz:              Boden, sondern verdecken das            steht bei x=317 bis 335 (Geist bei                         die Kellertreppe (x≈185 bis 210) legen,
+                  „Startpunkt rund 80 px nach links   nächste aufhebbare Objekt. Max          x=283 bis 318); exakt 80 px links                          damit Geist, Fernseher und VHS-Kassette
+                  auf den freien Boden“               wandert damit genau vor die weiße       (x≈245) liegt die VHS-Kassette am                          frei sichtbar bleiben.
+                                                      VHS-Kassette am Boden und den           Boden (x=242 bis 260, y=259 bis 272).
+                                                      verhängten Sessel.
+
+           200 1  teilweise, umsetzen, Prio C,        Faktisch umgedreht und Perspektive      welt-4_testbild.png (Scan bei            umsetzen, Prio C  Falls nachgebessert wird, ausschließlich
+           (5b)   Grafik: nachbessern; „Rot,          verkannt: Fünf Balken zeigen bereits    y=120): Weiß mit grauer Seitenfläche     (oder nicht       dem Magenta-Balken eine 5 px dunkle
+                  Cyan, Grün und Magenta haben        perspektivisch saubere Seitenflächen    x=219 bis 223, Blau mit dunkelblauer     umsetzen)         rechte Seitenfläche geben und dabei
+                  schmale dunkle Seitenflächen,       zum zentralen Fluchtpunkt (Weiß und     x=280 bis 283, Gelb mittig x=295 bis                       w4_bg_testbild_geordnet_v01.png
+                  Weiß, Blau und Gelb nicht.          Blau rechts, Rot, Cyan und Grün         343, Rot links x=356 bis 359, Cyan                         sowie _graustufen_v01.png mitprüfen.
+                  Seitenkante bei Weiß, Blau, Gelb    links), Gelb steht frontal in der       links x=416 bis 420, Grün links x=477
+                  ergänzen“                           Bildmitte ohne Seitenkante.             bis 482; Magenta x=110 bis 162
+                                                      Ausschließlich Magenta ganz links       komplett einfarbig.
+                                                      fehlt seine rechte Seitenfläche.
+
+           147 5  berechtigt, umsetzen, Prio C,       Drei Fehler in einer Zeile: Das         welt-4_sitcom_kueche.png: Rechter        umsetzen, Prio B  Schild-Satz aus Nr 147 streichen und
+           (5b)   Grafik: Layout; Aenderung           deutsche Wort „APPLAUS“ bricht DE/      Bildrand (x=615 bis 639) schneidet       (reines Layout,   Startkamera bzw. Position von
+                  ergänzt Gemini-Vorschlag „Schild    EN, widerspricht der eigenen Spalte     sitcom_mutter senkrecht durch das        Schild nur in Nr  sitcom_mutter in tools/layout/
+                  entweder beschriften (etwa          Code von 5b Nr 208 („Symbol statt       Gesicht; das weiße Schild über dem       208 führen)       welt-4.yaml so verschieben, dass die
+                  ‚APPLAUS‘)“                         Wort“) und doppelt Nr 208 komplett.     Herd ist dasselbe Motiv wie in Nr 208.                     Figur ganz sichtbar oder sauber
+                                                      Zudem ist eine quer durch das                                                                      außerhalb des ersten Ausschnitts steht.
+                                                      Gesicht abgeschnittene Hauptfigur
+                                                      am rechten Startbildrand ein klarer
+                                                      Release-Fehler.
+
+           207 4  teilweise, umsetzen, Prio C,        Falscher Arbeitsumfang: Testkammer      hintergruende_welt-3_3.png               umsetzen, Prio C  testkammer_1 aus Aenderung und Code
+           (5b)   Grafik: nachbessern, Aufwand        1 hat bereits deutliche graue           (testkammer_1_v02, Boden-                (Aufwand eher S   streichen und das vorhandene
+                  M; „Boden in allen drei             Bodenfugen im gesamten Raum. Nur        Standardabweichung 47,5) und             bis M, nur 2      Bodenraster von Testkammer 1 auf die je
+                  Testkammern mit wenigen             Testkammer 2 und Testkammer 3           welt-3_testkammer_1.png (klares          Räume)            zwei Zustände von testkammer_2 und
+                  hellgrauen Fugenlinien gliedern“    besitzen eine leere weiße               Fliesenraster) gegen                                       testkammer_3 übertragen.
+                  (Code: alle drei Testkammern        Bodenfläche.                            testkammer_2_v02 (Std 6,2) und
+                  gleich)
+                                                                                              hintergruende_welt-3_4.png
+                                                                                              (testkammer_3_v02, Std 10,7).
+
+           199 1  teilweise, umsetzen, Prio C,        Zwei falsche Bildbeobachtungen und      welt-4_savanne.png: Max’ Gesicht         Urteil: falsch,   Abstand zwischen Max und Kommissar ist
+           (5b)   Grafik: Layout; „Max steht sehr     schlechter Versatz: Die Figur ist       endet bei x=338, der Zeigefinger von     nicht umsetzen    als Gesprächsstellung völlig normal; keine
+                  dicht am Erzähler, dessen Hand      kommissar (Glatze, Brille,              kommissar beginnt erst bei x=352 (14                       Layoutänderung nötig.
+                  vor Max’ Gesicht liegt. Max 30 bis  Schnurrbart, Trenchcoat), der           px Abstand); Felsen reicht rechts bis
+                  40 px nach links.“                  Erzähler trägt einen Tropenhut. Seine   x=309; Abgleich Figur gegen
+                                                      Hand liegt frei 14 px rechts von Max’   figuren_aufstellung_2.png Reihe
+                                                      Gesicht. Ein Versatz um 30 bis 40 px    3 Spalte 2 (kommissar).
+                                                      nach links (x≈285 bis 295) schiebt
+                                                      Max direkt auf die rechte Flanke des
+                                                      Löwenfelsens (bis x=309).
+
+           148 1  teilweise, umsetzen, Prio C,        Falsche Figur und übertriebene          welt-4_savanne.png (Mitte rechts bei     Urteil: falsch,   Busch hinter dem Kommissar unverändert
+           (5b)   Grafik: nachbessern; „Der           Diagnose: Dort steht kommissar mit      x≈352 bis 395): kommissar mit hellem     nicht umsetzen    lassen.
+                  braune Kopf und die dünnen Arme     heller Glatze und beigem Trenchcoat,    Gesicht, Glatze und beigem Mantel
+                  des Erzählers gehen im              der sich sauber vom dunkelgrünen        klar lesbar vor dunkelgrünem
+                  kleinteiligen Laub auf“             Laub abhebt; ein brauner Kopf           Gebüsch; Abgleich gegen
+                                                      existiert nicht.
+                                                                                              figuren_aufstellung_2.png
+                                                                                              (kommissar gegen erzaehler).
+
+           490 5  Urteil: Geschmack, nicht            Reine Doppelzählung zu 5b Nr 505        welt-4_spukhaus_halle.png:               Mit Nr 505        Nr 490 als Duplikat streichen oder Urteil
+           (5b)   umsetzen für                        (w4_bg_spukhaus_halle_v01,              dieselbe 23-teilige Lichterkette an der  zusammenlegen     einheitlich auf falsch stellen.
+                  welt-4_spukhaus_halle.png           Urteil: falsch, nicht umsetzen)         Wand wie in                              (Urteil:
+                  („14 identische Gefäße“ sind 23     mit inkonsistentem Urteil: Glühbirnen   w4_bg_spukhaus_halle_v01 (Nr 505).       falsch, nicht
+                  Glühbirnen)                         als Gefäße zu bezeichnen ist faktisch                                            umsetzen)
+                                                      falsch, kein Geschmack.
+
+           4. Lücken
+
+           Keine neuen schweren Fehler in diesen neun Dateien. Alle sichtbaren Mängel der Bilder sind über die bestehenden Zeilen von 5a und 5b abgedeckt.
+
+           Fertigstellungsstatus: Durchgang 5a (durchgang_5a_grafik_A_B_pruefen.csv, alle 71 Zeilen; Nr 64 mangels Oberflächen-Captures dokumentiert offen) und Durchgang 5b
+           (durchgang_5b_grafik_C_und_abgelehnt.csv, alle 140 Zeilen) sind jetzt vollständig geprüft und fertig. Falls danach noch weitere Durchgänge oder UEBERSICHT_FOLGEN_UND_KOSTEN.md für
+           das abschließende Gesamturteil folgen, schick sie einfach als Nächstes.
+
+           Response: 1. Zusammenfassung
+
+           Die zehn Minispiel-Screenshots zeigen erstmals laufende Spieloberflächen aus Welt 2 und Welt 4 und fehlen im gesamten Prüfbestand von Durchgang 5a und 5b. Sie belegen eindrücklich, wie
+           wichtig Nr 64 aus Durchgang 5a ist, decken diese Zeile aber noch lange nicht ab: Normale Raumszenen, Hauptmenü, Optionen, Großschrift und die englische Fassung fehlen weiterhin. Der Befund
+           am Material selbst ist gravierend, weil alle drei Minispiele optisch noch auf frühem Prototyp-Stand aus grauen, grünen und türkisen Platzhalterkästen stehen. Noch schwerer wiegen für das Spielen
+           harte Fehler im Dialog-Overlay, das über Schaltflächen und über die Außenkanten der Minispiel-Fenster hinausragt. Dazu schlagen Cursor- und Interaktionssymbole aus dem darunterliegenden
+           Raum sichtbar durch die Minispiel-Oberfläche.
+
+           2. Zählung (Nachtrag Oberfläche und Minispiele zu Durchgang 5a)
+
+               • Betroffene Zeilen aus 5a / 5b: 1 Zeile (5a Nr 64, weiterhin nur teilweise bedient)
+
+               • Zustimmung: 0
+
+               • Abweichungen: 1 Zeile (5a Nr 64: Folgen und Prüfumfang konkretisiert)
+
+               • Neue schwere Lücken: 3 (alle drei Minispiele fehlten im bisherigen Prüfpaket komplett)
+
+           3. Abweichungstabelle
+
+                    Art                      Du sagst                                         Beleg (Zitat mit ID oder Bildstelle)          Neue Empfehlung und       Besserer Vorschlag
+           Nr (1– Tabelle sagt                                                                                                              Prio                      (falls nötig)
+                                             Die nachgereichten Minispiel-Captures
+                    5)                       decken die normalen Demo-Oberflächen
+                                             (Prolog und Welt 1) weiter nicht ab, decken
+           64 4   umsetzen, Prio B (bereits  aber sofort schwere Overlay-Fehler bei           minispiel_1_hebel.png bis                     umsetzen, Prio A für      Prüfkatalog in Code
+           (5a)   auf Prio A hochgestuft);                                                    minispiel_10_tanz_haufen.png (1280×720,       Demo-UI (Prolog/Welt 1),  von Nr 64 explizit um
+                  fordert 1920×1080-                                                          nur Welt 2 und Welt 4, nur DE; weder normale  Prio B für die            alle drei Minispiele in
+                  Captures für Standard-/                                                     Raum-Dialoge noch Menüs enthalten)            Nachabnahme der           DE und EN (inkl.
+
+14 von 15                                                                                                                                                             11.12.2026, 22:30
+Firefox                                                                                                                                                                                             about:blank
+
+                    Art                             Du sagst                                       Beleg (Zitat mit ID oder Bildstelle)    Neue Empfehlung und        Besserer Vorschlag
+           Nr (1– Tabelle sagt                                                                                                             Prio                       (falls nötig)
+
+                    5)
+
+                      Großschrift, Inventarleiste,  Sprechtexten und Mauszeigern auf. Damit                                                korrigierten Minispiel-    aktiver Dialogzeilen)
+                      Menüs (DE/EN)                 gehört die Abnahme aller Minispiel-Overlays                                            Overlays (Welt 2 und Welt  erweitern.
+                                                    zusätzlich fest in den Prüfkatalog von Nr 64.                                          4)
+
+           4. Lücken
+
+           Ort                                          Befund                                                                             Empfehlung Prio Folgen
+
+                                                                                                                                           Grafik: neu, Aufwand: L.
+
+                                                        Sämtliche Figuren (MAX, PIX, CIC, ZOM) und Spielfelder bestehen aus                Vorhandene Sprites (Max, Pixel,
+
+           minispiel_1_hebel.png bis                    einfarbigen Platzhalter-Rechtecken mit weißer Textaufschrift und braunen           Cicero, Zombie) und die passende
+           minispiel_10_tanz_haufen.png (alle drei
+           Minispiele: Archimedes’ Hebel, Rede-Ringen,  Publikumskreisen. Selbst im Inventarfeld „Taschen“ des Hebel-Spiels erscheint      Pixel-Art-Bühne (für Rede-Ringen
+           Zombie-Tanz)
+                                                        Pixel als grünes Kästchen PIX. In minispiel_8_ringen_zeitraffer.png                umsetzen B liegt nahansichten_2.png ->
+
+                                                        stehen oben links drei fertig gepixelte schlafende Zuschauer unmittelbar neben     sandgrube bereits vor) in alle drei
+
+                                                        den abstrakten braunen Kreisen und grauen Figurenblöcken, was den                  Minispiele einbinden sowie ein echtes
+
+                                                        unfertigen Zustand offenlegt.                                                      Pixel-Icon für die Taschen-Leiste
+
+                                                                                                                                           einsetzen.
+
+                                                        Die Dialogtexte liegen ohne eigenen Kasten quer über den Bedienelementen
+
+                                                        und brechen aus dem Fensterrahmen aus. In                                          Code (Dialog-Positionierung,
+
+                                                        minispiel_2_hebel_kommentar.png verdeckt „Ein Krug Öl! Gut! Schwer!                maximale Zeilenbreite und Clamping
+
+           minispiel_2_hebel_kommentar.png,             Rutschig! Nicht kippen, sonst fliegt der Korb, un“ die Winkel-Buttons (flach,      innerhalb der Minispiel-Fenster),
+
+           minispiel_5_ringen_cicero.png,               mittel, steil) sowie den oberen Rand von „Abspringen!“ und ragt rechts 21 umsetzen B Aufwand: S bis M. Eigene feste
+
+           minispiel_6_ringen_max.png (Dialogzeilen im Spielpixel über den Rahmen (x=619 gegen Rahmenende x=597). In                       Textzone oberhalb oder unterhalb der
+
+           Minispiel-Overlay)                           minispiel_6_ringen_max.png läuft „Ein Argument, so dünn, dass man den              Buttons einrichten, damit kein Text
+
+                                                        Redner / dahinter sieht.“ links 36 Spielpixel über den Spielfeldrand hinaus (Text  Schaltflächen oder Figuren
+
+                                                        ab x=5, Rahmen ab x=41); in minispiel_5_ringen_cicero.png verdeckt                 überdeckt.
+
+                                                        Ciceros Text die Köpfe von MAX und CIC.
+
+                                                        UI-Symbole schlagen fehlerhaft durch oder kleben auf den Antwortzeilen. In
+
+                                                        minispiel_1_hebel.png schweben unter der roten Fahne mitten auf dem                Code (Raum-Hotspots während
+
+           minispiel_1_hebel.png,                       dunklen Rahmen über dem Messbecher ein kleines Sprechblasen- und ein               offener Minispiele sauber sperren,
+           minispiel_2_hebel_kommentar.png,
+           minispiel_4_ringen.png bis                   Augen-Symbol. In minispiel_5_ringen_cicero.png und                                 Wartecursor sauber positionieren,
+           minispiel_8_ringen_zeitraffer.png
+           (Overlay-Abdeckung und Cursor-Symbole)       minispiel_6_ringen_max.png liegt das Sanduhr-Wartesymbol mitten auf dem umsetzen B Spalt zwischen den beiden Rede-
+                                                        Wort „Satzes“ im ersten Antwort-Button, während oben gleichzeitig ein Maus-
+                                                                                                                                           Ringen-Containern schließen),
+                                                        Klick-Icon erscheint. Zudem bleibt in minispiel_4 bis minispiel_8 zwischen
+                                                                                                                                           Aufwand: S.
+                                                        oberem Spielfeld (y=155) und unterem Auswahlkasten (y=158) ein Spalt offen,
+
+                                                        durch den der Stadion-Hintergrund samt Leonidas durchscheint.
+
+           Status: Durchgang 5a und 5b bleiben abgeschlossen; dieser Nachtrag dokumentiert die drei schweren Lücken aus den nachgereichten Minispiel-Captures und ergänzt den Prüfumfang von 5a Nr
+           64. Für die noch fehlende normale Oberfläche (Prolog/Welt-1-Raum mit Dialog, Inventarleiste, Menüs, Großschrift, DE/EN) oder für das Schlussurteil mit UEBERSICHT_FOLGEN_UND_KOSTEN.md
+           schick einfach die nächsten Dateien.
+
+15 von 15                                                                                                                                                              11.12.2026, 22:30
+

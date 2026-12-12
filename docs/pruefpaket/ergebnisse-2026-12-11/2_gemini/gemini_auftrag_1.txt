@@ -1,0 +1,563 @@
+Firefox  about:blank
+
+         Adventure-Game-Beratung vor Steam-
+
+         Launch
+
+         https://gemini.google.com/app/c88c16f6976b1830
+
+         User prompt: Du bist erfahrene:r Game Designer:in und Redakteur:in für Point-and-Click-
+         Adventures und berätst einen Solo-Entwickler kurz vor dem Steam-Start. Bewerte das
+         angehängte Spiel ehrlich und konkret. Lob brauche ich nur dort, wo es mir hilft zu entscheiden,
+         was bleiben soll. Ich brauche Schwachstellen, Risiken und Änderungen, die sich lohnen. ## Das
+         Spiel in drei Sätzen „Couch Quest – Max against the Worlds“ ist ein deutsches Point-and-Click-
+         Adventure im Stil der 1990er (Vorbilder Monkey Island, Day of the Tentacle, Simon the
+         Sorcerer), Pixel-Art in 640 × 360, deutsch und englisch vertont, für Steam zu 17,99 €. Max, 16
+         und Couch-Potato, reist mit Opas sprechendem Kater Pixel durch einen alten Röhrenfernseher
+         in vier Welten (Märchen, Antike, Zukunft, Fernsehwelt) und holt für Opa vier legendäre
+         Gegenstände. Rund 8 Stunden Spielzeit, 53 Rätsel, drei Zwischenspiele auf Opas Dachboden
+         und ein Finale, in dem sich zeigt, wofür Opa die Gegenstände wirklich braucht. ## Was in den
+         Dateien steht - `1_konzept.md`: das gültige Konzept. Geschichte, Figuren, Running Gags, die
+         vier Welten, Finale und Rechtscheck der Namen. - `2_anspielungsregister.md`: Anspielungen,
+         die Absicht sind. - `4_entscheidungen.md`: was schon entschieden ist, mit Begründung. Prüfe
+         hier, bevor du etwas vorschlägst. - `3_spielsysteme_bedienung.md`: Bedienung,
+         Hinweissystem, Speichern, Übersetzungsglossar. - `5_steam_seite.md`: Markt, Vergleichstitel,
+         Preis, Tags, KI-Offenlegung. - Die Bilder zeigen jeden Raum beim ersten Betreten, so wie er im
+         Spiel aussieht. ## Was du bewertest Gib jedem Punkt eine Note von 1 (schwach) bis 10 (stark)
+         und begründe sie in 2 bis 5 Sätzen mit Bezug auf eine konkrete Stelle im Konzept oder auf ein
+         Bild. 1. **Idee und Hook:** Versteht man das Spiel in einem Satz? Hebt es sich auf Steam von
+         anderen Retro-Adventures ab? 2. **Rahmenhandlung und roter Faden:** Trägt die Geschichte
+         über vier sehr verschiedene Welten? Ist das Finale vorbereitet, ohne dass man es zu früh errät,
+         und lohnt es sich? 3. **Max' Entwicklung:** Glaubwürdig und sichtbar, oder nur behauptet? 4.
+         **Figuren:** Pixel, Opa, Oma und die Nebenfiguren. Bleiben sie hängen? Sind sie mehr als ein
+         Witz? 5. **Humor:** Trocken und selbstironisch ist gewollt. Wie oft sitzt er? Sind die Running
+         Gags gut dosiert? Funktioniert der Witz ohne die Anspielungen? 6. **Welten:** Hat jede Welt
+         eine eigene Idee, eigene Regeln und eigene Rätselsorten? Welche ist die stärkste, welche die
+         schwächste, und warum? 7. **Rätselkonzept im Überblick:** Passen die Rätsel zur Geschichte
+         und zu den Welten? (Die Einzelprüfung macht ein anderer Auftrag.) 8. **Umfang und Tempo:**
+         8 Stunden, 53 Rätsel, Zwischenspiele. Wo zieht es sich, wo geht es zu schnell? 9.
+         **Präsentation:** Wirkt das Spiel auf den Raumbildern wie aus einem Guss? Ist es lesbar und
+         einladend? Was fällt sofort auf? 10. **Zielgruppe:** Gedacht ist es für Adventure-Fans zwischen
+         25 und 45, nebenbei für Jugendliche ab 12; Freigabe-Ziel USK 6. Trifft das Spiel beide
+         Gruppen? Passt der Ton zu beiden? 11. **Markt und Preis:** Ist 17,99 € sinnvoll für Umfang und
+         Aufmachung? Mit welchen Spielen konkurriert es, und was kann es besser oder schlechter als
+         diese? 12. **Rechte und Anspielungen:** Siehst du Namen, Figuren oder Bilder, die zu nah an
+         geschützten Vorlagen liegen? ## Regeln für dich - Prüfe vor jedem Vorschlag, ob das Konzept
+         ihn schon enthält oder `4_entscheidungen.md` ihn bewusst abgelehnt hat. Hältst du eine
+         Entscheidung trotzdem für falsch, sag das ausdrücklich und begründe es. - Halte auseinander,
+         was in den Dateien steht und was du vermutest. Erfinde keine Szenen und keine Funktionen. -
+         Das Spiel ist fertig gebaut und vertont. Jede Änderung an Text oder Ablauf kostet neue
+         Sprachaufnahmen in zwei Sprachen. Schätze den Aufwand deshalb ehrlich ab. - Schreib auf
+         Deutsch und ohne Marketingsprache. ## Ausgabe 1. **Urteil in höchstens 8 Sätzen:** Was ist
+         der stärkste, was der schwächste Teil? Würdest du es so veröffentlichen? 2. **Notentabelle**
+         (Punkt, Note, Begründung). 3. **Die 5 größten Risiken** für den Erfolg, jeweils mit
+         Wahrscheinlichkeit (hoch, mittel, niedrig) und einer Gegenmaßnahme. 4. **10 konkrete
+         Änderungen**, sortiert nach Wirkung, jeweils mit Aufwand (klein, mittel, groß) und der
+         betroffenen Stelle. 5. **Was weg kann:** Szenen, Figuren oder Gags, die du streichen würdest,
+
+1 von 9  11.12.2026, 17:05
+Firefox                                                                                         about:blank
+
+         mit Begründung. 6. **Fragen für einen Fremdtest:** 8 bis 10 Fragen, die ein Test mit echten
+         Spieler:innen beantworten sollte, weil man sie auf dem Papier nicht klären kann.
+
+         Response: 1. Urteil
+
+         „Couch Quest – Max against the worlds“ hat ein erstaunlich sauberes Fundament aus
+         Rahmenhandlung, Figuren-Duo und spielerfreundlichen Rätselmechaniken, das deutlich
+         strukturierter geplant ist als bei den meisten Solo-Adventures. Der stärkste Teil ist die
+         Verzahnung aus Zapp-O-Mat-Motiv, den vier mechanisch eigenständigen Welten (vor allem
+         Kanal 999) und der sauber vorbereiteten Back-Pointe im Finale. Die schwächsten Stellen sind
+         die uneinheitliche Raum- und Sprite-Optik samt sichtbaren Bild- und Platzierungsfehlern, die
+         rechtliche Angriffsfläche im US-Markt (besonders bei der Portal-Optik und Einzelzitaten) sowie
+         die Spannung zwischen 17,99 € Kaufpreis und KI-Offenlegung für Grafik und Sprachausgabe.
+         Dazu kommt ein ungünstiges Demo-Problem: Welt 1 ist konzeptionell die generischste und
+         optisch schwankendste Welt, soll aber auf dem Steam Next Fest die Wunschlisten einfahren. In
+         genau diesem Zustand würde ich das Spiel noch nicht veröffentlichen, allerdings braucht es
+         keinen Umbau und kaum neue Sprachaufnahmen. Ein gezielter Feinschliff-Sprint für Grafik-
+         Patzer, die visuelle Entschärfung der heikelsten Parodien, eine auf US-DMCA-Risiken
+         ausgeweitete Anwaltsprüfung und ein echter Fremdtest reichen aus, um die größten
+         Stolpersteine zu beseitigen. Danach steht ein rundes, charmantes Adventure, das auf Steam
+         bestehen kann – vorausgesetzt, die KI-Vertonung überzeugt beim Hören und der Preis passt
+         zur Erwartung der Zielgruppe.
+
+         2. Bewertung im Detail
+
+         Punkt  Note Begründung
+
+         1. Idee und Hook 7  Der Einstieg („fauler Teenager zappt mit Opas sprechendem
+                             Kater durch einen Röhrenfernseher in vier Welten“) ist in einem
+         2.                  Satz klar und sofort bildhaft. Der Fernseher als verbindendes
+         Rahmenhandlung 8    Motiv hebt sich angenehm vom üblichen Portal-Hopping ab und
+         und roter Faden     zahlt in Welt 4 stark ein. Auf Steam konkurriert „90er-Pixel-Art-
+                             Comedy voller Popkultur-Parodien“ allerdings mit sehr vielen
+                             ähnlichen Titeln, und der eigentliche Twist (Einkaufsliste/
+                             Kuchen) lässt sich im Marketing nicht spoilern. Die Store-Seite
+                             muss deshalb ganz über das Duo Max/Pixel und die Fernseh-
+                             Mechanik verkaufen.
+
+                             Die drei Zwischenspiele auf dem Dachboden (abnehmendes
+                             Tageslicht, größer werdender Kalenderkreis, schrumpfende
+                             Artefakte auf der Werkbank, Packen der Reisetasche) halten
+                             vier sehr unterschiedliche Welten vorbildlich zusammen. Das
+                             Finale löst offene Fäden (Opas 1977er-Backunfall mit
+                             Zappmann, verschwundene Fernbedienung, M.U.T.T.I.s
+                             Kuchen) sauber auf und ist sympathisch statt zynisch. Einziges
+                             Risiko: Weil das Konzept bewusst zulässt, dass aufmerksame
+                             Spieler den Back-Twist ab Welt 2 („Type 405“) durchschauen,
+                             kann Stufe 1 im Finale („Opa als Bösewicht“) etwas konstruiert
+                             wirken, wenn Spieler längst Bescheid wissen, während Max
+                             noch rätselt. Auch das WLAN-Passwort trägt als alleiniger
+                             Ansporn über acht Stunden nur knapp.
+
+2 von 9                          11.12.2026, 17:05
+Firefox                                                                                              about:blank
+
+            Punkt        Note Begründung
+            3. Max'
+            Entwicklung           Auf dem Papier ist der Bogen sauber in Einzelschritte zerlegt: je
+                                  Welt ein Moment gegen die Bequemlichkeit, am Ende holt er
+            4. Figuren            freiwillig die Milch. In Welt 1 (Zeldina helfen) und Welt 2
+                                  (Training mit Archimedes) fallen diese Momente aber mit
+            5. Humor              Pflichtschritten der Handlung zusammen – Spieler erleben sie
+                         6 eher als Rätsel-Fortschritt denn als bewusste
+            6. Welten             Charakterentscheidung. Wirklich spürbar wird der Bogen erst
+                                  bei der Pastillenwahl (Welt 3) und Zappmann als negativem
+                                  Spiegelbild (Welt 4). Zudem verspricht 4_entscheidungen.md
+                                  ab Rückkehr 3 eine sichtbar aufrechtere Haltung, im Raumbild
+                                  supermarkt steht Max aber noch genauso leicht gebeugt mit
+                                  Händen in den Taschen wie im Prolog.
+
+                            Pixel trägt das Spiel: hochnäsig, verfressen, als zweite
+
+                            Spielfigur und Hinweissystem verzahnt – das bleibt hängen.
+
+                            Auch Opa Konrad und Zappmann funktionieren über den reinen
+
+                            Gag hinaus, weil sie eine gemeinsame Vorgeschichte haben,
+
+                            und die Regel „mindestens zwei eigene Figuren pro Welt“ (z. B.
+
+                         7  Waldemar, Flimmer, Humbert) tut dem Spiel spürbar gut.
+
+                            Dennoch droht die Masse an Ein-Witz-Parodiefiguren (Toadi,
+
+                            Gollo, Leonidas, Brian, Deckert, Superhelden-Trio) die eigenen
+
+                            Figuren zu erdrücken. Oma Hildegard taucht erst ganz am
+
+                            Ende kurz auf, was dem emotionalen Anlass („Omas
+
+                            Geburtstag retten“) etwas Gewicht nimmt.
+
+                            Die wenigen Beispielzeilen im Konzept („Nächste Folge in fünf
+
+                            Sekunden. Endlich mal eine ehrliche Drohung.“) sind trocken
+
+                            und treffsicher, und die konsequente Durchsicht gegen KI-
+
+                            Floskeln in 4_entscheidungen.md zeigt gutes Gespür für
+
+                            Rhythmus. Da das komplette Skript nicht beiliegt, bleibt die
+
+                            Qualität über alle 5.690 Zeilen jedoch Annahme. Zwei klare
+
+                         6  Risiken stehen schon im Konzept: Erstens listet
+
+                            2_anspielungsregister.md 116 Anspielungscluster auf rund
+
+                            acht Stunden – das ist etwa ein Popkultur-Verweis alle vier
+
+                            Minuten und droht, die eigene Stimme zu überlagern. Zweitens
+
+                            laufen fünf parallele Running Gags über alle Welten
+
+                            (Prinzessin-Satz, Essensliste, Radio-Halbsatz, Opas Backsatz,
+
+                            Milch-Spot), was ab Welt 3 leicht nach Schema F wirkt.
+
+                            Jede Welt bringt eine eigene Spielmechanik statt nur neuer
+
+                            Kulissen: Figurenwechsel (W1), Zeitfähre (W2), Zwei-Ebenen-
+
+                            Code-Sicht (W3) und Genre-Zapping (W4). Stärkste Welt ist
+
+                            Welt 4 (Kanal 999): Sie verknüpft die Rahmenidee am besten,
+
+                            liefert mit der Sitcom-Tür im Spukhaus und dem Comic-Kanal
+
+                         8  die originellsten Ideen und den stärksten Gegenspieler.
+
+                            Schwächste Welt ist Welt 1 (Schwurbelstein): Die Mischung
+
+                            aus Zauberschule, Ringträger, Drache und Märchenbrücke ist
+
+                            im Indie-Adventure-Bereich stark abgenutzt, und optisch klaffen
+
+                            Innenräume (schmiede, taverne) und Pastell-Schlösser
+
+                            (luftschloss) am stärksten auseinander.
+
+3 von 9                                                                                   11.12.2026, 17:05
+Firefox                                                                                             about:blank
+
+         Punkt             Note Begründung
+         7. Rätselkonzept
+         im Überblick               Aus den Dokumenten spricht hohe Fairness: keine
+                                    Sackgassen, Reisegepäck nur als Bonus/Abkürzung, kein
+         8. Umfang und              harter Zeitdruck, großzügige Minispiel-Nachsicht nach zwei
+         Tempo                      Fehlversuchen, farbenblindsichere Symbole und die Umstellung
+                                    der Code-Sicht auf echtes zweistufiges Tauschen. Die
+         9. Präsentation   8 Mechaniken passen organisch zu ihren Welten (Alterung auf
+                                    dem Fluss, Eigenschaftstausch in der Simulation, Genre-
+                                    Regeln im TV). Zwei kleine Reibungspunkte bleiben: Die
+                                    30-/60-Sekunden-Wartezeit an der Hilfe-Pfote kann
+                                    festgefahrene Spieler eher nerven als bremsen, und in Welt 2
+                                    liegt mit der Siegesparade bewusst noch ein mittleres Rätsel
+                                    nach dem Fünfkampf-Höhepunkt.
+
+                                    Acht Stunden, 53 Rätsel, drei Zwischenspiele und das Finale
+                                    sind ein vollwertiger, runder Umfang. Längen drohen an drei
+                                    Stellen: Welt 1 hat 14 Räume inklusive der rätsellosen
+                                    abstellkammer_1, Welt 3 setzt drei optisch fast gleiche weiße
+                           7 Testkammern hintereinander, und Welt 2 bremst nach dem
+                                    Fünfkampf mit der Siegesparade noch einmal ab. Umgekehrt
+                                    könnten knapp 5.700 vertonte Zeilen (samt Zweitzeile für jeden
+                                    Hotspot) das Spiel spürbar redseliger und langsamer machen
+                                    als geschätzt, während das Finale im Wohnzimmer/Supermarkt
+                                    nach sieben Stunden Aufbau eher kurz ausfällt.
+
+                              Viele Räume sind atmosphärisch stark, einladend und gut
+
+                              lesbar – etwa dachboden, schmiede, zauberwald,
+
+                              palastkueche, apothekengasse, spukhaus_halle, friedhof,
+
+                              zappmanns_studio und vor allem M.U.T.T.I. als
+
+                              Küchenmaschine in kern. „Wie aus einem Guss“ wirkt das Spiel
+
+                              aber nicht: Zwischen malerischen Räumen und extrem flachen
+
+                              Flächen (luftschloss, stadtstrasse, testkammer_1–3)
+
+                           6  sowie hart umrandeten NPCs (agora, stadion, Smaugi) gibt es
+
+                              spürbare Stilbrüche. Sofort fallen zudem handwerkliche Patzer
+
+                              ins Auge: leeres Supermarkt-Schild (supermarkt), Neon-Pizza-
+
+                              Schild über der Nudelbude (unterstadt_strasse), Pixel auf
+
+                              dem Deckenbalken (taverne), Max überlappt Gerd Glück
+
+                              (gluecksrad), leere weiße Sprechblasen im Himmel
+
+                              (kapitolis) und ein zerlumpter bärtiger Fährmann statt Sobek
+
+                              an allen drei Stegen in Welt 2.
+
+4 von 9                                                                                11.12.2026, 17:05
+Firefox                                                                                                    about:blank
+
+         Punkt           Note Begründung
+         10. Zielgruppe
+                            Adventure-Fans zwischen 25 und 45 trifft das Spiel punktgenau:
+         11. Markt und
+         Preis              Tempo, Humor, Monkey-Island-Referenzen, 90er-Fernsehen
+
+         12. Rechte und     und Filmzitate sprechen diese Gruppe direkt an. Der
+         Anspielungen
+                            familienfreundliche Ton (Pastillen statt Pillen, kein Alkohol,
+
+                            gewaltfreie Bosskämpfe) passt problemlos zu USK 6.
+
+                         7  Jugendliche ab 12 allein auf Steam zu erreichen, ist jedoch
+
+                            optimistisch: Ein Großteil der Vorlagen (Columbo, Wetten,
+
+                            dass..?, Das Leben des Brian, Blade Runner, Akte X, Testbild)
+
+                            liegt weit vor ihrer Lebenswelt, und Point-and-Click-Pixel-Art
+
+                            kauft diese Gruppe selten selbstständig. Realistischer
+
+                            funktioniert sie als „Gemeinsam spielen“-Zielgruppe mit Eltern.
+
+                            Hinweis: 5_steam_seite.md lag den Anhängen nicht bei; diese
+
+                            Einschätzung stützt sich daher nur auf den Prompt und
+
+                            4_entscheidungen.md (17,99 €, Demo zum Next Fest, 10–15
+
+                            % Startrabatt, Ziel 10.000 Wunschlisten, offene KI-Angabe). Für
+
+                            acht Stunden Umfang und Vollvertonung liegt 17,99 € im
+
+                            üblichen Bereich von Indie-Adventures wie Loco Motive, Lucy
+
+                         6  Dreaming oder The Excavation of Hob's Barrow. Genau dort
+
+                            liegt aber das Problem: Diese Konkurrenz ist handanimiert und
+
+                            von Menschen vertont. Mit transparenter KI-Offenlegung für
+
+                            Grafik und ElevenLabs-Stimmen löst 17,99 € bei der sehr KI-
+
+                            sensiblen Steam-Adventure-Community schnell Skepsis aus,
+
+                            weshalb auch 10.000 Wunschlisten ohne Publisher sportlich
+
+                            sind.
+
+                                  Der Aufwand im Rechtscheck, die Umbenennungen und der
+                                  Marketing-Ausschluss von Toadi und Zeldina sind deutlich
+                                  umsichtiger als bei den meisten Indie-Projekten. Dennoch stützt
+                                  sich die Einschätzung fast nur auf deutsches/EU-Recht (§ 51a
+                                  UrhG, EuGH Pelham II), während Steam ein US-Marktplatz ist,
+                                  auf dem DMCA-Meldungen sofort greifen. Visuell liegen
+                                  testkammer_1–3 (weiße Kacheln, orange Streifen, roter
+                         5 Schalter, Würfel, Schokokuchen mit Kerze) gefährlich nah an
+                                  Portal – ausgerechnet auf Valves eigener Plattform. Dazu
+                                  kommen im Rechtscheck nicht erfasste Ähnlichkeiten in den
+                                  Bildern: Opa Konrad mit weißer Strubbelfrisur und Fliegerbrille
+                                  (Doc Brown, dachboden), der Schwerter-Thron (thronsaal),
+                                  Pride Rock mit Löwe (savanne) sowie das im eigenen
+                                  Rechtscheck als US-Marke gefundene Zitat F.373 („Es ist
+                                  gefährlich, allein zu gehen“) und Asterix-Motive (2.91, 2.358,
+                                  2.1313).
+
+         3. Die 5 größten Risiken
+
+             1. KI-Ablehnung und Preis-Reibung auf Steam (17,99 € bei KI-Grafik und ElevenLabs-
+                Stimmen) — Wahrscheinlichkeit: hoch
+
+                     ◦ Gegenmaßnahme: Die Preisentscheidung in 4_entscheidungen.md noch einmal
+                        kritisch prüfen (eher 14,99 € oder 15–20 % Startrabatt), in Store-Screenshots und
+
+5 von 9                                                                                     11.12.2026, 17:05
+Firefox  about:blank
+
+                        Trailer ausschließlich die stärksten, sauber nachbearbeiteten Räume zeigen (nie
+                        luftschloss oder stadtstrasse) und die KI-Sprachausgabe im Fremdtest hart auf
+                        Monotonie prüfen; falls sie nicht durchgehend überzeugt, die Brabbel-Option gut
+                        sichtbar anbieten.
+
+             2. Sichtbare Bild- und Layout-Fehler wecken sofort den Verdacht auf ungeprüfte KI-
+                Erzeugung — Wahrscheinlichkeit: hoch
+
+                     ◦ Gegenmaßnahme: Vor Demo und Launch einen kompletten visuellen Durchlauf
+                        aller 50+ Räume machen und die offensichtlichen Patzer (Pizza-Schild über der
+                        Nudelbude, leeres Supermarkt-Schild, Pixel auf dem Deckenbalken, Max über Gerd
+                        Glück, leere Sprechblasen im Himmel, fehlender Sobek) konsequent beheben.
+
+             3. Schwacher Ersteindruck durch die Demo (Prolog + Welt 1) — Wahrscheinlichkeit:
+                hoch
+
+                     ◦ Gegenmaßnahme: Da Welt 1 konzeptionell am generischsten und optisch am
+                        uneinheitlichsten ist, luftschloss und wasserschloss farblich beruhigen und ans
+                        Ende der Demo einen kurzen, knackigen 25-Sekunden-Zusammenschnitt der
+                        eigenständigeren Welten 2 bis 4 (Zeitfähre, M.U.T.T.I.-Mixer, Kanal 999) hängen.
+
+             4. US-DMCA-Takedown oder rechtlicher Ärger trotz § 51a UrhG — Wahrscheinlichkeit:
+                mittel
+
+                     ◦ Gegenmaßnahme: Die geplante Anwaltsstunde explizit auch auf US-Plattform- und
+                        Markenrisiken ausweiten; vorab visuell testkammer_1–3, den Schwerter-Thron in
+                        thronsaal, den Felsen in savanne und Opas Fliegerbrille entschärfen sowie
+                        rechtlich unnötig scharfe Einzelzitate (F.373, 1.1241, 4.975) streichen.
+
+             5. Dialog- und Gag-Ermüdung über acht Stunden (5.690 Zeilen, 116
+                Anspielungscluster) — Wahrscheinlichkeit: mittel
+
+                     ◦ Gegenmaßnahme: Im Fremdtest per Telemetrie erfassen, ab welcher Welt Spieler
+                        Zeilen wegklicken, und die geplante Muttersprachler-Prüfung der englischen
+                        Fassung ernst nehmen – Humor-Übersetzungen mit britischem Konversationswitz
+                        kippen leicht ins Steife, wenn sie nicht von einem echten Comedy-Muttersprachler
+                        geglättet werden.
+
+         4. Die 10 wirkungsvollsten Änderungen (sortiert nach
+         Wirkung)
+
+             1. Konkrete Raum-, Prop- und Spawn-Bugs sofort beheben
+
+                     ◦ Aufwand: klein (reine Bildretusche + Koordinaten im Layout; keine Neuvertonung)
+
+                     ◦ Betroffene Stelle: taverne (Pixel vom Deckenbalken holen, Max vom rechten
+                        Rand wegrücken), gluecksrad (Max' Start-X von Gerd Glück trennen),
+                        unterstadt_strasse (Neon-Pizza-Schild zu Nudelschale/Stäbchen ändern),
+                        supermarkt (Supermarkt-Schild beschriften), kapitolis (leere weiße Sprechblasen
+                        aus dem Himmel entfernen).
+
+             2. Visuelle Rechts-Hotspots entschärfen (Portal, Game of Thrones, Doc Brown, König
+                der Löwen)
+
+6 von 9  11.12.2026, 17:05
+Firefox  about:blank
+
+                 ◦ Aufwand: mittel (Grafik-Nacharbeit in sechs Räumen + Opa-Sprite; keine
+                   Neuvertonung)
+
+                 ◦ Betroffene Stelle: testkammer_1 bis 3 (statt Portal-Kacheln und Schokokuchen mit
+                   Kerze stärker die eigene „Küchenmaschinen-Labor“-Ästhetik aus kern übernehmen,
+                   etwa Edelstahl/Küchenfliesen-Look und eigene Markierungen), thronsaal (Thron
+                   ohne Schwerter), savanne (Felsenform vom ikonischen Pride-Rock-Profil lösen),
+                   dachboden/Opa-Sprite (Fliegerbrille weglassen, damit Opa nicht wie Doc Brown
+                   wirkt).
+
+         3. Demo-Fokus schärfen: Welt-1-Ausreißer glätten und Welten-Teaser anhängen
+
+                 ◦ Aufwand: klein bis mittel (Farb-/Kontrastabgleich in zwei Räumen + Demo-
+                   Endsequenz aus bestehendem Material; keine Neuvertonung)
+
+                 ◦ Betroffene Stelle: luftschloss und wasserschloss (Welt 1, Sättigung/
+                   Schattierung an den Rest von Schwurbelstein annähern), Demo-Abschluss
+                   (welt_1.gd) sowie Steam-Screenshot-Auswahl.
+
+         4. Preisentscheidung (17,99 €) wegen KI-Offenlegung neu bewerten (widerspricht
+            bewusst 4_entscheidungen.md)
+
+                 ◦ Aufwand: klein (Steamworks-Einstellung; kein Eingriff ins Spiel)
+
+                 ◦ Betroffene Stelle: 5_steam_seite.md / Steamworks und 4_entscheidungen.md
+                   („Titel, Recht und Markt“). Begründung: 17,99 € fordert den direkten Vergleich mit
+                   handgezeichneten, menschlich vertonten Genre-Referenzen heraus; 14,99 € (oder
+                   ein stärkerer Startrabatt) senkt die Kritik-Schwelle beim KI-Hinweis spürbar.
+
+         5. Sobek das Fährkrokodil an den Fährstegen sichtbar in den Vordergrund holen
+
+                 ◦ Aufwand: mittel (Grafik-Korrektur an den Stegen; keine Neuvertonung, da Skript
+                   und Konzept bereits mit Sobek arbeiten)
+
+                 ◦ Betroffene Stelle: nil_delta, faehrsteg_olympia, hafen_syrakus (Welt 2).
+                   Derzeit dominiert auf allen drei Bildern derselbe zerlumpter bärtige Mann mit Stab,
+                   während Sobek gar nicht oder kaum sichtbar ist – das irritiert beim ersten Betreten
+                   massiv.
+
+         6. Rechtlich riskante Einzelzitate ersatzlos streichen
+
+                 ◦ Aufwand: klein bis mittel (Streichen einzelner Zeilen/Optionen spart neue
+                   Sprachaufnahmen; lediglich Code-Referenzen und Anschlusszeilen prüfen)
+
+                 ◦ Betroffene Stelle: 2_anspielungsregister.md / zugehörige Skriptzeilen: F.373
+                   („Es ist gefährlich, allein zu gehen“ – laut eigenem Rechtscheck markenrechtlich
+                   vorbelastet), 1.1241 („Hei-ho“), 4.975 („Video Killed the Radio Star“) sowie nach
+                   Anwalts-Rückmeldung ggf. 2.91 (Obelix-Streifenhose) und 2.358 („Die spinnen…“).
+
+         7. Wartezeit der Hilfe-Pfote (30 s / 60 s) auf 5 bis 10 Sekunden reduzieren
+
+                 ◦ Aufwand: klein (Timer-Konstante im Code; bereits als offener Punkt in
+                   3_spielsysteme_bedienung.md vorgesehen)
+
+                 ◦ Betroffene Stelle: game/skripte/hinweise.gd (3_spielsysteme_bedienung.md,
+                   Abschnitt „Hinweissystem“). Wer bewusst Hilfe sucht, empfindet eine volle Minute
+
+7 von 9  11.12.2026, 17:05
+Firefox  about:blank
+
+                        Sperre oft als unnötige Bremse.
+
+             8. Max' aufrechtere Haltung ab Rückkehr 3 / Finale tatsächlich sichtbar umsetzen
+
+                     ◦ Aufwand: mittel (eine angepasste Idle-Pose für Max in Aseprite; keine
+                        Neuvertonung)
+
+                     ◦ Betroffene Stelle: Max-Sprite ab Rückkehr 3 und Finale (supermarkt,
+                        uebersicht_raeume_finale.png, 4_entscheidungen.md). Derzeit ist die
+                        angekündigte visuelle Entwicklung nicht erkennbar.
+
+             9. Ausreißer bei NPC-Outlines und flachen Kulissen nacharbeiten
+
+                     ◦ Aufwand: mittel bis groß (gezielte Aseprite-Nachbearbeitung ausgewählter Sprites
+                        und Hintergründe; keine Neuvertonung)
+
+                     ◦ Betroffene Stelle: NPCs in agora und stadion (Welt 2) sowie Smaugi in
+                        abstellkammern (Welt 1) weicher schattieren, damit sie nicht wie aufgeklebte
+                        Sticker wirken; stadtstrasse (Welt 3) trotz gewollter Sterilität etwas mehr Tiefe/
+                        Textur geben.
+
+           10. Siegesparade in Welt 2 nur dann umbauen, wenn der Fremdtest einen Durchhänger
+                zeigt (hinterfragt bewusst 4_entscheidungen.md)
+
+                     ◦ Aufwand: groß (Ablauf- und Textumbau mit potenzieller Neuvertonung in DE und
+                        EN – deshalb erst nach echtem Test-Beleg anfassen)
+
+                     ◦ Betroffene Stelle: Welt 2, Abschluss nach dem Finaltag (raetsel/welt-2.md,
+                        skript/welt-2.md, 4_entscheidungen.md). In Welt 1 wurde Smaugi aus gutem
+                        Grund vor den Höhepunkt gezogen; in Welt 2 ein mittleres Rätsel nach dem
+                        Fünfkampf stehenzulassen, widerspricht genau dieser guten Dramaturgie-Regel.
+
+         5. Was weg kann
+
+             • Abstellkammer 1 als eigener leerer Übergangsraum (abstellkammer_1, Welt 1): Laut
+                4_entscheidungen.md ein betretbarer Raum ohne Rätsel. In einer ohnehin 14 Räume
+                großen ersten Welt verlängert ein reiner Deko-Korridor nur die Laufwege; sofern keine
+                Pflichtzeilen darin stecken, kann der Übergang direkt zu Smaugi führen.
+
+             • Die Wiederholung des „Prinzessin in einem anderen Schloss“-Gags in Welt 3 und
+                Welt 4: In Welt 1 trägt der Gag den Zeldina-Strang, im Abspann („Milch im anderen
+                Supermarkt“) bildet er eine runde Klammer. Dazwischen noch drei weitere Variationen
+                einzubauen (besonders bei M.U.T.T.I., die ohnehin den Portal-Kuchen trägt), nutzt die
+                Pointe ab. Einzelne Zusatzzeilen zu streichen kostet keine neuen Aufnahmen.
+
+             • Zwei der drei 5-Sekunden-Milch-Werbeblöcke in den Zwischenspielen (widerspricht
+                bewusst 4_entscheidungen.md): Zusammen mit den vier Radio-Momenten, Pixels
+                Einkaufsliste, Opas Backsätzen und dem „Type 405“-Siegel bekommt der Spieler das
+                Back-Thema ohnehin permanent serviert. Behältst du den Milch-Spot nur einmal (z. B.
+                nach Welt 2) und streichst ihn in Zwischenspiel 1 und 3, wirkt der Hinweis subtiler und das
+                Zwischenspiel-Tempo knackiger – ohne neue Aufnahmen.
+
+             • Rechtlich unnötige Einmal-Zitate ohne Rätselbezug: Neben F.373, 1.1241 und 4.975
+                auch lose Einwürfe wie 4.1319 („Ich habe gesprochen“). Sie tragen keine Figur, erhöhen
+
+8 von 9  11.12.2026, 17:05
+Firefox  about:blank
+
+                nur das rechtliche Rauschen und die Zitat-Dichte.
+
+             • Die leeren weißen Sprechblasen im Himmel von kapitolis (Welt 4): Optischer
+                Ballast, der im Spiel direkt mit den echten Nunito-Sprechblasen kollidiert.
+
+         6. Fragen für einen Fremdtest
+
+             1. Trägt die ElevenLabs-Sprachausgabe über mehrere Stunden – sowohl auf Deutsch
+                als auch auf Englisch? Wirken Ironie, Pausen und Pixels hochnäsiger Ton natürlich, oder
+                schalten Tester nach 30 Minuten ab?
+
+             2. Fehlen akustische Rückmeldungen (Jingles)? Da in 4_entscheidungen.md (6.
+                Dezember) alle Jingles für Aufheben, gelöste Rätsel und Fehlversuche gestrichen wurden:
+                Merken Tester im Spiel immer sofort, dass ein Schritt geglückt ist?
+
+             3. Verstehen neue Spieler die Doppelrolle von Pixel ohne Erklärung? Trennen sie intuitiv
+                zwischen „zu Pixel wechseln (Tab/Porträt)“ und „Pixel als Inventar-Gegenstand auf etwas
+                anwenden“?
+
+             4. Ab wann erraten Spieler den Back-Twist – und funktioniert Stufe 1 im Finale („Opa
+                als Bösewicht“) danach noch? Lachen sie über Max' Ahnungslosigkeit, oder wirkt er ab
+                Welt 3 schlicht zu begriffsstutzig?
+
+             5. Wie oft klicken Tester die Hilfe-Pfote – und wie reagieren sie auf die 30-/60-
+                Sekunden-Wartezeit? Nutzen sie die Wartezeit zum Weiterdenken, oder frustriert sie die
+                Sperre?
+
+             6. Ab welcher Welt steigt die Dialog-Überspringrate (Skip-Rate)? Bei knapp 5.700 Zeilen
+                und zwei Ansehen-Zeilen pro Hotspot zeigt die Telemetrie schnell, ob das Spiel ab der
+                Mitte zu redselig wirkt.
+
+             7. Funktioniert der Humor bei Testern unter 20 Jahren, die Columbo, Leben des Brian,
+                Blade Runner und Wetten, dass..? nicht kennen? Lachen sie über Max und Pixel an
+                sich, oder fühlen sie sich von den Insidern ausgeschlossen?
+
+             8. Sind die Sonderoberflächen von Welt 3 (zweistufige Code-Sicht) und Welt 4
+                (Programmzeitschrift + Fernbedienung) beim ersten Einsatz selbsterklärend?
+                Merken Tester sofort, was passiert, wenn das Tausch-Budget in Welt 3 aufgebraucht ist?
+
+             9. Empfinden Tester das Siegesparade-Rätsel nach dem Fünfkampf in Welt 2 als guten
+                Ausklang oder als unnötige Bremse?
+
+           10. Würden Tester nach dem Durchspielen der Demo (Prolog + Welt 1) das Spiel für
+                17,99 € auf die Wunschliste setzen – auch nach dem Lesen der KI-Offenlegung? Und
+                welche zwei Dinge nennen sie spontan als Hauptgrund dafür oder dagegen?
+
+9 von 9  11.12.2026, 17:05
+
