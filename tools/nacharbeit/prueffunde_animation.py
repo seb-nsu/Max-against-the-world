@@ -1232,6 +1232,131 @@ def nr_1354():
         _gemini_bild(fid, "verbeugen", 2, "modell_0815")
 
 
+def _kriechgang(S, beine, bilder, stand, weg, hub, federn, umriss=(38, 43, 68, 255)):
+    """Gang aus einem Ruhebild: Beinzonen (x von, x bis, erste Beinzeile, Phase, nahe Seite) werden um die Hüfte
+    geschert wie bei Nr 1410. Liefert die Liste der Bilder."""
+    a = S[..., 3] > 0
+    BODEN = int(np.nonzero(a.any(1))[0].max())
+    stuecke, ansatz, koerper = {}, {}, S.copy()
+    for name, (x0, x1, oben, _, nah) in beine.items():
+        m = np.zeros(a.shape, bool)
+        m[oben:, x0:x1] = a[oben:, x0:x1]
+        lab, _ = ndimage.label(m)
+        m = np.isin(lab, [l for l in np.unique(lab[BODEN - 4:]) if l])
+        st = np.zeros_like(S)
+        st[m] = S[m]
+        stuecke[name] = st
+        an = np.zeros_like(S)
+        an[oben - 4:oben, x0:x1] = S[oben - 4:oben, x0:x1]
+        ansatz[name] = an
+        koerper[m] = 0
+        if nah:
+            for x in range(x0, x1):
+                if a[oben - 1, x] and m[oben, x]:
+                    koerper[oben, x] = umriss
+    schwung = bilder - stand
+
+    def lage(name, f):
+        ph = (f - beine[name][3]) % bilder
+        if ph < stand:
+            return weg / 2 - weg * ph / max(1, stand - 1), 0
+        k = ph - stand + 1
+        return -weg / 2 + weg * k / (schwung + 1), hub[k - 1]
+
+    def bein(name, f):
+        x0, x1, oben, _, _ = beine[name]
+        hufte = oben - 4
+        st = stuecke[name].copy()
+        st[hufte:oben] = ansatz[name][hufte:oben]
+        dx, hoch = lage(name, f)
+        aus = np.zeros_like(S)
+        quellen = np.arange(hufte, BODEN + 1)
+        tt = (quellen - hufte) / (BODEN - hufte)
+        ziele = quellen + federn[f] * (1 - tt) - hoch * tt
+        for yy in range(hufte - 1, BODEN + 1):
+            if yy < ziele[0] - 0.5 or yy > ziele[-1] + 0.5:
+                continue
+            i = int(np.argmin(np.abs(ziele - yy)))
+            neu_z = np.roll(st[quellen[i]], round(dx * tt[i]), 0)
+            m = neu_z[..., 3] > 0
+            aus[yy][m] = neu_z[m]
+        return aus
+
+    def legen(n, st, vorne):
+        m = st[..., 3] > 0
+        if not vorne:
+            m &= n[..., 3] == 0
+        n[m] = st[m]
+
+    aus = []
+    for f in range(bilder):
+        n = np.zeros_like(S)
+        legen(n, np.roll(koerper, federn[f], 0), True)
+        for name in beine:
+            if not beine[name][4]:
+                legen(n, bein(name, f), False)
+        for name in beine:
+            if beine[name][4]:
+                legen(n, bein(name, f), True)
+        # Lücken zwischen Körper und geschertem Bein (eingeschlossen oder bis 1 px breit) mit der Farbe darüber füllen
+        a = n[..., 3] > 0
+        zu = ndimage.binary_closing(a, np.ones((1, 3))) | ndimage.binary_fill_holes(a)
+        for y, x in zip(*np.nonzero(zu & ~a)):
+            if y > 0 and n[y - 1, x, 3]:
+                n[y, x] = n[y - 1, x]
+        aus.append(n)
+    return aus
+
+
+def nr_1020():
+    """Sobek an Land kriechen (mit Nr 1005): Die Kriechbilder waren eine kleinere Zeichnung mit eingerolltem Schwanz,
+    beim Los- und Anhalten sprangen Größe und Schwanz um bis zu 49 px. Neu: vier Bilder aus dem Ruhebild S, die vier
+    Beine diagonal paarweise um die Hüfte geschert (vorn nah + hinten fern, dann hinten nah + vorn fern), Fuß im
+    Stand 6 px je Bild nach hinten wie der Vorschub (schritt_px 24), im Schwung 2 px angehoben, Körper federt 1 px."""
+    b = bogen("sobek_land")
+    S = b.get("idle", 0)
+    beine = {"hinten_nah": (62, 90, 52, 2, True), "vorn_nah": (108, 138, 52, 0, True),
+             "hinten_fern": (90, 108, 54, 0, False), "vorn_fern": (138, 154, 54, 2, False)}
+    for f, n in enumerate(_kriechgang(S, beine, 4, 2, 6, [2, 2], [0, -1, 0, -1])):
+        b.put("kriechen", f, n)
+
+
+def _sobek_quelle(name):
+    return np.asarray(Image.open(GEMINI_R1 / f"sobek_land_{name}.png").convert("RGBA")).copy()
+
+
+def nr_1005():
+    """Sobek an Land gaehnen: Bilder 0–3 waren eine kleinere Zeichnung mit eingerolltem Schwanz, beim Ein- und
+    Ausstieg sprang die hintere Körperhälfte um 42 px. Neu aus dem Ruhebild S: nur der Kopf wird mit Gemini
+    nachgemalt (halb offen, weit offen), Körper und Schwanz bleiben S. Folge: halb, weit, halb, S."""
+    b = bogen("sobek_land")
+    S = b.get("idle", 0)
+    for i, c in enumerate((_sobek_quelle("gaehnen_halb"), _sobek_quelle("gaehnen_weit"), _sobek_quelle("gaehnen_halb"), S)):
+        b.put("gaehnen", i, c)
+
+
+def nr_1004():
+    """Sobek an Land verbeugen: Vorderpfote stand 18 px neben S, Schluss auf 2 mit anderem Schwanz und Hut. Neu:
+    alle Bilder auf S, nur Kopf und Hut gesenkt (Gemini, halb und tief), Schluss zurück auf S."""
+    b = bogen("sobek_land")
+    S = b.get("idle", 0)
+    halb, tief = _sobek_quelle("verbeugen_halb"), _sobek_quelle("verbeugen_tief")
+    for i, c in enumerate((S, halb, tief, halb, S)):
+        b.put("verbeugen", i, c)
+    b.anim("verbeugen")["folge"] = [0, 0, 0, 1, 1] + [2] * 10 + [3, 3, 4, 4]
+
+
+def nr_1006():
+    """Sobek an Land hut_zurechtruecken: In 3 schwebte eine Pfote ohne Arm über dem Hut, der Hut war heller als in
+    S. Neu: S, dann das nahe Vorderbein vom Hals bis an die Krempe, Hut gekippt, Blick nach oben (Gemini, aus S),
+    zurück auf S. Zwischenstufen von Gemini setzten die Pfote an die ferne Seite und wurden verworfen."""
+    b = bogen("sobek_land")
+    S = b.get("idle", 0)
+    hoch = _sobek_quelle("hut_hoch")
+    for i, c in enumerate((S, hoch, hoch, hoch, hoch, S, S)):
+        b.put("hut_zurechtruecken", i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
