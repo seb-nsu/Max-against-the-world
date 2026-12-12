@@ -186,6 +186,133 @@ def _tapete_weich(a):
             a[y0 + y, x0 + x, :3] = ((feld[y, x] * 2 + feld[~hell].mean(0)) / 3).astype(np.uint8)
 
 
+GLYPHEN = {
+    "1": [".#.", "##.", ".#.", ".#.", "###"],
+    "/": ["..#", "..#", ".#.", "#..", "#.."],
+    "6": [".##", "#..", "##.", "#.#", ".#."],
+    "§": [".##", "#..", ".#.", "#.#", ".#.", "..#", "##."],
+}
+
+
+def _zeichen(a, x, y, text, farbe, schraeg=0.0, s=1):
+    """Kleine gemalte Zeichen (3 px breit, mal s) ins Bild; schraeg: Höhenversatz je Pixel nach rechts."""
+    x_anf = x
+    for ch in text:
+        g = GLYPHEN[ch]
+        for dy, z in enumerate(g):
+            for dx, c in enumerate(z):
+                if c == "#":
+                    for sy in range(s):
+                        for sx in range(s):
+                            xx = x + dx * s + sx
+                            a[y + dy * s + sy + round((xx - x_anf) * schraeg), xx, :3] = farbe
+        x += (len(g[0]) + 1) * s
+
+
+def _zeilen(a, x0, x1, y0, n, abstand, farbe, schraeg, rng, luecken=True):
+    """Angedeutete Schriftzeilen: gebrochene 1-px-Striche entlang der Schildneigung."""
+    for i in range(n):
+        x = x0
+        while x < x1:
+            lang = int(rng.integers(3, 8))
+            for xx in range(x, min(x + lang, x1)):
+                a[y0 + i * abstand + round((xx - x0) * schraeg), xx, :3] = farbe
+            x += lang + (int(rng.integers(2, 4)) if luecken else 1)
+
+
+def nr_18():
+    """Leere Schilder in Welt 1 (Gemini G2-19): sprachneutral füllen, keine Wörter ins Hintergrundbild (DE/EN).
+    Abstellkammer 1: „1/6“ (den Wortlaut liest Max beim Ansehen); Brückenschild der Trollbrücke: Paragrafenzeichen
+    und angedeutete Zeilen (es ist die Märchen-Satzung); Torschild am Wasserschloss: angedeutete Zeilen."""
+    rng = np.random.default_rng(18)
+    a = bild("game/grafik/hintergruende/w1_bg_abstellkammer_1_v01.png")
+    _zeichen(a, 231, 101, "1/6", (40, 26, 24), schraeg=-0.08, s=2)
+    a = bild("game/grafik/hintergruende/w1_bg_trollbruecke_v01.png")
+    hell = (226, 206, 160)                                   # aufgemalte helle Schrift, hebt sich von der Maserung ab
+    _zeichen(a, 97, 122, "§", hell, schraeg=-0.17, s=2)
+    _zeilen(a, 108, 158, 124, 3, 9, hell, -0.17, rng)
+    a = bild("game/grafik/hintergruende/w1_bg_wasserschloss_v01.png")
+    _zeilen(a, 312, 350, 114, 2, 6, (70, 46, 30), -0.1, rng)
+
+
+def nr_7():
+    """Goblin-Bergwerk: im dunklen Vordergrund wechselt die Bodentönung genau auf der Bildmitte (Naht der zwei
+    Bildhälften), die Schienen enden fast auf derselben Achse. Die Helligkeit wird zeilenweise über 48 px beiderseits
+    der Naht angeglichen (je Seite die halbe Differenz, nach außen auslaufend); die Schienen bekommen einen
+    Prellbock aus Holz als klares Ende. Die Streikschilder bleiben leer, die Streiklinie am Boden bleibt."""
+    a = bild("game/grafik/hintergruende/w1_bg_bergwerk_v01.png")
+    from scipy import ndimage as nd
+    f = a[..., :3].astype(float)
+    links = f[:, 616:640].mean(1)
+    rechts = f[:, 640:664].mean(1)
+    links = nd.uniform_filter1d(links, 15, axis=0)
+    rechts = nd.uniform_filter1d(rechts, 15, axis=0)
+    mitte = (links + rechts) / 2
+    B = 48
+    for y in range(195, 360):
+        for x in range(640 - B, 640 + B):
+            if x < 640:
+                gew = (x - (640 - B)) / B
+                ziel = mitte[y] / np.maximum(links[y], 1)
+            else:
+                gew = ((640 + B) - x) / B
+                ziel = mitte[y] / np.maximum(rechts[y], 1)
+            k = 1 + (ziel - 1) * gew
+            a[y, x, :3] = np.clip(f[y, x] * k, 0, 255).astype(np.uint8)
+    # Prellbock am Schienenende: Querbalken mit Umriss, dahinter zwei kurze Streben
+    holz, hell, umriss = (104, 72, 46), (140, 102, 66), (30, 20, 16)
+    for y in range(232, 251):
+        for x in range(666, 673):
+            rand = x in (666, 672) or y in (232, 250)
+            a[y, x, :3] = umriss if rand else (hell if x == 667 else holz)
+    for i in range(6):
+        a[238 + i, 673 + i // 2, :3] = umriss
+        a[244 + i, 673 + i // 2, :3] = umriss
+
+
+def nr_376():
+    """Rune an der Rune-Tür (Bergwerk): ein fast einfarbiger lila Fleck ohne Form. Der Fleck wird Tür und darauf
+    eine eingeritzte, leuchtende Rune gemalt: Stab und zwei gerade Facetten nach oben, dunkle Kerbe, helle Lichtkante rechts.
+    Die offene Tür (Prop rune_tuer_offen) zeigt das Türinnere, dort gehört keine Rune hin."""
+    a = bild("game/grafik/hintergruende/w1_bg_bergwerk_v01.png")
+    x0, x1, y0, y1 = 1105, 1145, 138, 178
+    feld = a[y0:y1, x0:x1]
+    lila = (np.abs(feld[..., :3].astype(int) - (114, 76, 142)).sum(2) < 60) | \
+           ((feld[..., 2].astype(int) - feld[..., 1].astype(int)) > 25)
+    from scipy import ndimage as nd
+    lila = nd.binary_dilation(lila, np.ones((3, 3))) & ~((feld[..., :3].astype(int).sum(2)) < 120)
+    feld[lila, :3] = (91, 76, 69)                            # Türholz
+    kerbe, leuchten, licht = (70, 40, 110), (150, 100, 210), (215, 190, 245)
+    def strich(p, q):
+        n = max(abs(q[0] - p[0]), abs(q[1] - p[1])) + 1
+        for i in range(n):
+            x = round(p[0] + (q[0] - p[0]) * i / max(n - 1, 1))
+            y = round(p[1] + (q[1] - p[1]) * i / max(n - 1, 1))
+            a[y, x, :3] = kerbe
+            a[y, x + 1, :3] = leuchten
+            a[y, x + 2, :3] = licht
+    strich((1120, 146), (1120, 172))                        # Stab
+    strich((1119, 157), (1113, 148))                        # zwei Facetten nach oben (wie die Rune Algiz,
+    strich((1121, 157), (1127, 148))                        # kein lateinischer Buchstabe)
+
+
+def nr_8():
+    """Smaugis Abstellkammern, aufgeräumt: im ganzen Raum änderten sich 50,6 % der Pixel, die Fackel war weg.
+    Jetzt kommen nur die zwei Lagerflächen (Kisten links, Kisten rechts neben der Tür) aus der aufgeräumten
+    Fassung, alles andere (Fackel mit Schein, Tür, Gold, Bodenplatten, Balken) aus dem Grundbild. An den Rändern
+    der Lagerflächen werden die Fassungen über 4 px gemischt."""
+    grund = bild("game/grafik/hintergruende/w1_bg_abstellkammern_v01.png").astype(float)
+    a = bild("game/grafik/hintergruende/w1_bg_abstellkammern_aufgeraeumt_v01.png")
+    auf = a.astype(float)
+    gew = np.zeros(a.shape[:2])
+    for x0, y0, x1, y1 in ((82, 138, 268, 232), (468, 140, 512, 222)):
+        gew[y0:y1, x0:x1] = 1.0
+    from scipy import ndimage as nd
+    gew = nd.uniform_filter(gew, 5)
+    gew = np.where(gew > 0.98, 1.0, gew)
+    a[...] = np.clip(grund * (1 - gew[..., None]) + auf * gew[..., None], 0, 255).astype(np.uint8)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
