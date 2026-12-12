@@ -89,6 +89,28 @@ def nr_15():
         x = 26 - (y - 6) + 3
         if tuple(a[y, x, :3]) == schirm:
             a[y, x] = (58, 68, 102, 255)
+    _kontur_aufhellen(a)
+
+
+def _kontur_aufhellen(a):
+    """Prüffund 64: Die Außenkontur dunkler Gegenstände war fast so dunkel wie die Leiste (24, 20, 37), auf dunklem
+    Grund verschwand die Form. Die äußere Pixelreihe wird, wo sie dunkel ist, blaugrau, oben/links heller
+    (Licht von oben links)."""
+    deckend = a[..., 3] > 0
+    rand = np.zeros_like(deckend)
+    rand[1:] |= ~deckend[:-1]
+    rand[:-1] |= ~deckend[1:]
+    rand[:, 1:] |= ~deckend[:, :-1]
+    rand[:, :-1] |= ~deckend[:, 1:]
+    for y, x in zip(*np.nonzero(deckend & rand & (hell(a) < 60))):
+        oben_links = (y == 0 or not deckend[y - 1, x]) or (x == 0 or not deckend[y, x - 1])
+        a[y, x] = (90, 105, 136, 255) if oben_links else (58, 68, 102, 255)
+
+
+def nr_64():
+    """Dunkle Gegenstände in der Leiste (Sichtprüfung der Oberfläche): Kontur wie beim Handy."""
+    for name in ("fackel_buendel", "flasche_gross", "flasche_klein", "bananenschale_faulig", "schallplatte"):
+        _kontur_aufhellen(bild(f"game/grafik/gegenstaende/{name}.png"))
 
 
 def _klinge_senken(c, dy=3):
