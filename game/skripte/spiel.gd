@@ -376,6 +376,10 @@ func _sprecher_zeigen(c: Node2D) -> void:
 		or not c.visible
 	):
 		return
+	# Im Minispiel liegen die Blasen fest auf der Spielfläche (CQMinispiel.blase); ein Kameraschwenk
+	# verschob sie über die Knöpfe (Prüffund 64, Hebel: Archimedes' Kommentar über „Abschießen“)
+	if is_instance_valid(minispiel):
+		return
 	var breite := float(R.current.width)
 	if breite <= 640.0:
 		return

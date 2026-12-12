@@ -84,9 +84,10 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 	aktualisieren()
 	if not Spiel.testmodus:
 		_knoepfe["sprung"].grab_focus.call_deferred()
-	# Archimedes steht im Raum dahinter; seine Kommentare kommen über dem Hebel
-	blase("Archimedes", FENSTER.position + BILD.position + Vector2(BILD.size.x / 2.0, 64))
-	blase("Max", FENSTER.position + BILD.position + Vector2(BILD.size.x / 2.0, 72))
+	# Archimedes steht im Raum dahinter; seine Kommentare kommen in die freie Fläche zwischen Taschen und
+	# Korb (über dem Hebel liefen zwei Zeilen aus dem Bild und über die Knöpfe, Prüffund 64)
+	blase("Archimedes", FENSTER.position + Vector2(FENSTER.size.x / 2.0, 300))
+	blase("Max", FENSTER.position + Vector2(FENSTER.size.x / 2.0, 300))
 
 
 func _knopf(
