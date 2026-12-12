@@ -108,6 +108,8 @@ def hinweise_lesen(ab, raetsel_ids):
             continue
         zellen = [c.strip() for c in z.strip().strip("|").split(" | ")]
         zid, ausl = zellen[0].replace("\\_", "_"), zellen[-1]
+        if "Reserve, kommt nicht vor" in ausl:
+            continue   # Prüffund 246: ausgemusterte Pfotenzeile, ID bleibt vergeben
         stufe = re.search(r"Stufe (\d)", ausl)
         if not stufe:
             if ausl.startswith("Wegweiser"):
@@ -121,13 +123,16 @@ def hinweise_lesen(ab, raetsel_ids):
         if rid is None:
             fehler.append(f"{zid}: Schritt in „{ausl}“ nicht erkannt")
             continue
-        eintrag = {"stufe": int(stufe.group(1)), "zeile": zid}
+        # „Stufe 1 bis 3“: eine Zeile gilt für alle Stufen (Finale F2, Prüffund 246)
+        bis = re.search(r"Stufe (\d) bis (\d)", ausl)
+        stufen = range(int(bis.group(1)), int(bis.group(2)) + 1) if bis else [int(stufe.group(1))]
+        eintrag = {"stufe": stufen[0], "zeile": zid}
         if bedingung:
             if not BEDINGUNG_RE.match(bedingung):
                 fehler.append(f"{zid}: Bedingung „{bedingung}“ versteht das Spiel nicht (nur <Schalter> oder ohne <Schalter>)")
                 continue
             eintrag["bedingung"] = bedingung
-        schritte.setdefault(rid, []).append(eintrag)
+        schritte.setdefault(rid, []).extend(dict(eintrag, stufe=st) for st in stufen)
     for rid, ids in FESTE_HINWEISE.get(ab, {}).items():
         schritte[rid] = [{"stufe": i + 1, "zeile": z} for i, z in enumerate(ids)]
     return schritte, sonder, fehler

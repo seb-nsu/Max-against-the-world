@@ -118,7 +118,7 @@ Szene, läuft beim ersten Betreten des Nil-Deltas nach der ersten Fährfahrt. He
 | W2\_NIL\_OPA\_0940 | Opa (gelesen) | „Fein muss es sein. Fein wie Staub. Wie die Welt, wenn ich versage.“ | Max liest, Opas Stimme |
 | W2\_NIL\_MAX\_0950 | Max | Er klingt jedes Mal ein bisschen böser. Ich hoffe, das liegt an der Zustellung. |  |
 | W2\_NIL\_PIX\_0960 | Pixel | Fein wie Staub. Der Mann plant etwas, und ich tippe auf Weltherrschaft. // Oder auf Frühjahrsputz, was für Katzen ungefähr auf dasselbe hinausläuft. // Beides endet damit, dass man mich von meinem Lieblingskissen hebt. |  |
-| W2\_NIL\_HER\_0970 | Hermes | Ich muss weiter, Termine! Und falls ihr nach Olympia wollt: Euer Startpass ist in einem anderen Büro. | rennt los, bleibt stehen |
+| W2\_NIL\_HER\_0970 | Hermes | Ich muss weiter, Termine! Und falls ihr nach Olympia wollt: Euer Startpass ist in einem anderen Büro. | rennt los, bleibt stehen; entfällt (mit 0980, 0990), wenn Hermes es im Amt schon gesagt hat (0330, Prüffund 415) |
 | W2\_NIL\_MAX\_0980 | Max | Ich hab doch noch gar keinen Startpass. |  |
 | W2\_NIL\_HER\_0990 | Hermes | Eben! | weg |
 | W2\_NIL\_HER\_0975 | Hermes | Ich muss weiter, Termine! Und euer Startpass … ach, den habt ihr schon. Dann vergesst, was ich nicht gesagt habe. | statt 0970 bis 0990, wenn Max den Startpass schon hat; rennt los |
@@ -324,7 +324,7 @@ Der Hofkater zweifelt Pixels Gottstatus an. Pixel fordert ihn heraus: Wer mehr V
 | W2\_DUEL\_MAX\_0220 | Max | Okay. Ein Wunder, bitte sehr. | Kaugummi benutzen im Thronsaal; Kaugummi wird verbraucht; Notizbuch: Baustein „Sonne“ |
 | W2\_DUEL\_NAR\_0230 | – | Max kaut. Eine rosa Blase wächst, löst sich, steigt auf und schwebt leuchtend unter die Decke. | Effekt Kaugummi-Sonne |
 | W2\_DUEL\_HOF\_0240 | Hofkater | Eine kleine Sonne. Rosa. Sie schwebt. Ich … ich habe keine Sonne. | starrt nach oben |
-| W2\_DUEL\_MAX\_0250 | Max | Hier. Ein Spiegel und die Sonne, und schon hab ich eine antike Taschenlampe. | Brennspiegel benutzen im Thronsaal; nur wenn der Kaugummi schon weg ist |
+| W2\_DUEL\_MAX\_0250 | Max | Hier. Ein Spiegel und die Sonne, und schon hab ich eine antike Taschenlampe. | Brennspiegel benutzen im Thronsaal (jederzeit, auch mit Kaugummi in der Tasche) |
 | W2\_DUEL\_NAR\_0260 | – | Ein Lichtstrahl schießt vom Spiegel über die Säulen und endet in einem weißen Blitz. // Der Hofkater fällt vom Kissen. | Effekt Brennspiegel |
 | W2\_DUEL\_PIX\_0265 | Pixel | Der teurere Trick. Aber du hast den Kaugummi noch. Klug, für einen Menschen. | Effekt Brennspiegel, Kaugummi noch in der Tasche |
 | W2\_DUEL\_RAM\_0270 | Ramses | Ein Wunder! Oder ein Unfall! Oder … nein. Ein Wunder. Ich habe mich entschieden. Fast. | vom Thron |
@@ -534,7 +534,7 @@ Die Sphinx gibt ihre Schriftrolle nur gegen ein Rätsel, das sie nicht lösen ka
 | W2\_SPHX\_PIX\_0532 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Telefon ohne Netz gelöst. // Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert. | nach 0520, Lösung Handy |
 | W2\_SPHX\_PIX\_0534 | Pixel | Sie hat eine Schreibblockade, und du hast sie mit einem Kaugummi gelöst. // Ohne erkennbaren Verstand, wohlgemerkt. Es hat trotzdem funktioniert. | nach 0520, Lösung Kaugummi |
 | W2\_SPHX\_MAX\_0540 | Max | „Die sieben Antworten.“ Eine Schriftrolle mit rotem Band. Die ersten drei Antworten sind fertig, danach kommen viermal drei Punkte. | Ansehen: Schriftrolle im Inventar |
-| W2\_SPHX\_MAX\_0545 | Max | Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze. | Ansehen: Schriftrolle im Inventar, zweites Mal |
+| W2\_SPHX\_MAX\_0545 | Max | Vier Antworten fehlen noch. Die Sphinx wartet so lange, und im Warten ist sie fast so gut wie eine Katze. | Ansehen: Schriftrolle im Inventar, zweites Mal, vor Rätsel 9 |
 | W2\_SPHX\_SPH\_0550 | Sphinx | Die letzten vier … habe ich nie fertig bekommen. Schreibblockade. Hol dir den Rest auf der Agora, da reden alle. | nach 0540, wenn Max bei der Sphinx steht |
 | W2\_SPHX\_MAX\_0560 | Max | Ich kann der Sphinx die Lösung nicht einfach unter die Nase halten. Sie muss raten, sonst zählt es nicht. Regeln sind Regeln. | Handy, Kaugummi oder Kugelschreiber direkt auf Sphinx |
 | W2\_SPHX\_MAX\_0570 | Max | Die Kugel anschubsen? Nee. Ich weiß, wie das endet, nämlich mit Rennen. | Benutzen: Steinkugel |
@@ -738,7 +738,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | W2\_BUER\_MAX\_0310 | Max | Ich überleg mir was. | Option Beamter 2, beendet das Gespräch |
 | W2\_BUER\_BE2\_0320 | Beamter 2 | Die Bank ist frei. Ab übermorgen. |  |
 | W2\_BUER\_HER\_0330 | Hermes | Hallo! Da seid ihr ja! Ich hab's rausgefunden: Euer Startpass ist in einem anderen Büro! | stürmt herein, nach dem ersten Gespräch mit einem Beamten |
-| W2\_BUER\_HER\_0332 | Hermes | Da seid ihr ja! Neuigkeiten vom anderen Büro: Es ist immer noch das andere! | statt 0330, wenn W2_NIL_HER_0970 schon lief |
+| W2\_BUER\_HER\_0332 | Hermes | Da seid ihr ja! Neuigkeiten vom anderen Büro: Es ist immer noch das andere! | statt 0330, wenn Hermes am Nil schon vom anderen Büro erzählt hat (0970) |
 | W2\_BUER\_MAX\_0340 | Max | Es gibt hier aber kein anderes Büro. |  |
 | W2\_BUER\_HER\_0350 | Hermes | Dann ist er da! | zeigt auf eine Wand |
 | W2\_BUER\_PIX\_0360 | Pixel | Der Mann hat geflügelte Schuhe und ist trotzdem immer zu spät. // Das ist Charakter. Dagegen helfen keine Federn. |  |
@@ -966,7 +966,7 @@ Laufbahn, Sandgrube, Kampfrichterzelt, Zuschauerränge, im Hintergrund der Glock
 | W2\_STAD\_MAX\_0270 | Max | Der Hebel steht neben der Sandgrube. Archimedes hat ihn ganz allein hergeschleppt. Mit einem Hebel. | Ansehen: Wurfhebel im Stadion; nach dem Training |
 | W2\_STAD\_MAX\_0275 | Max | Der Hebel wirft einen Schatten bis zur Tribüne, und Archimedes steht daneben und guckt stolz. Zu Recht. | Ansehen: Wurfhebel im Stadion, zweites Mal; nach dem Training |
 | W2\_STAD\_MAX\_0280 | Max | Ohne Startpass lassen die mich nicht mal an die Linie. In Olympia ist das Amt stärker als jeder Athlet. | Benutzen: Startlinie ohne Startpass |
-| W2\_STAD\_MAX\_0285 | Max | Die Riemen sind knochentrocken. Die fliegen mir beim ersten Schritt weg. Egal, oder? | einmal, erstes Benutzen der Startlinie ohne W2_SANDALEN_GEOELT |
+| W2\_STAD\_MAX\_0285 | Max | Die Riemen sind knochentrocken. Die fliegen mir beim ersten Schritt weg. Egal, oder? | Benutzen: Startlinie mit Startpass nach Rätsel 5, ohne geölte Sandalen (nur beim ersten Mal, danach startet Tag 1) |
 | W2\_STAD\_MAX\_0290 | Max | Den Startpass hab ich. Aber fünf Disziplinen ohne Trainer? Ich brauch jemanden, der mir das Fliegen beibringt. | Benutzen: Startlinie mit Startpass, vor Rätsel 5 |
 | W2\_STAD\_MAX\_0300 | Max | Diskus, Konter, Gegner. Fehlt eins davon, wäre das kein Finale, sondern bloß dummes Rumstehen in Sandalen. | Benutzen: Startlinie nach Tag 1, solange der Finaltag noch nicht bereit ist |
 | W2\_STAD\_MAX\_0301 | Max | Und der Diskus fehlt immer noch. Irgendwer hier hat ihn. | nach 0300, solange Rätsel 7 offen ist |
@@ -1059,7 +1059,8 @@ Gleich nach Tag 1 fehlt der offizielle Diskus. Vier Verdächtige, je zwei Aussag
 | W2\_DISK\_TIR\_0130 | Tiro | Ich war heute Nacht nicht im Stadion. | räuspert sich; Aussage 1; Notizbuch |
 | W2\_DISK\_TIR\_0140 | Tiro | Hermes war es nicht. Der war zu spät, wie immer. | Aussage 2; Notizbuch |
 | W2\_DISK\_PIX\_0150 | Pixel | Er riecht nach … Tintenfisch. Eindeutig nach Tintenfisch. // Also ist er ganz sicher unschuldig. Meine Nase ist sich da sehr sicher. Ausgesprochen sicher. | Pixel schnuppert an Tiro; Nase lügt bei Fischgeruch |
-| W2\_DISK\_MAX\_0160 | Max | Deine Nase war in Schwurbelstein auch sehr sicher. Bei den Flaschen, wenn ich mich recht erinnere. | nach 0150 |
+| W2\_DISK\_MAX\_0160 | Max | Deine Nase war in Schwurbelstein auch sehr sicher. Bei den Flaschen, wenn ich mich recht erinnere. | nach 0150, nur wenn Pixel in Welt 1 an Flasche 4 geschnuppert hat (W1\_FLASCHE4\_GESCHNUPPERT) |
+| W2\_DISK\_MAX\_0165 | Max | „Ausgesprochen sicher.“ Pixel, das klingt nach Fisch, selbst ohne Katzennase. | nach 0150, statt 0160 ohne W1\_FLASCHE4\_GESCHNUPPERT (Prüffund 413) |
 | W2\_DISK\_MAX\_0170 | Max | Sphinx, wo warst du heute Nacht? | Verhör Sphinx, Ägypten |
 | W2\_DISK\_SPH\_0180 | Sphinx | Ich war es nicht. Ich war hier. Ich bin immer hier, ich bin aus Stein. | Aussage 1; Notizbuch |
 | W2\_DISK\_SPH\_0190 | Sphinx | Leonidas war es. Er brüllt viel zu laut, um unschuldig zu sein. | Aussage 2; Notizbuch |
@@ -1158,7 +1159,7 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | --- | --- | --- | --- |
 | W2\_RING\_CIC\_0010 | Cicero | In die Grube, Junge. Hier ringt man nicht mit den Armen, hier ringt man mit dem Wort. Und das Wort gehört mir. | Start des Minispiels |
 | W2\_RING\_MAX\_0020 | Max | Ein Wortgefecht im Sand. Okay. Ich hab schon Kommentarbereiche überlebt, das hier schaff ich auch. |  |
-| W2\_RING\_MAX\_0030 | Max | Konter eins: „Wer so lange redet, hat Angst vor dem Ende des Satzes.“ // Zwei: „Ein Argument, so dünn, dass man den Redner dahinter sieht.“ Drei: „Du zitierst dich selbst. Der Einzige, der dir noch zuhört.“ | Ansehen: Schriftrolle, zweites Mal (nach W2\_SPHX\_MAX\_0540); liest die Konter vor |
+| W2\_RING\_MAX\_0030 | Max | Konter eins: „Wer so lange redet, hat Angst vor dem Ende des Satzes.“ // Zwei: „Ein Argument, so dünn, dass man den Redner dahinter sieht.“ Drei: „Du zitierst dich selbst. Der Einzige, der dir noch zuhört.“ | Ansehen: Schriftrolle, zweites Mal, nach Rätsel 9 (nach W2\_SPHX\_MAX\_0540); liest die Konter vor (Prüffund 417: vorher kommt 0545) |
 | W2\_RING\_CIC\_0040 | Cicero | Du bist ein Junge in einem Sack, und der Sack hat mehr Form als dein Verstand! | Beleidigung 1; passend: Konter 7 oder 2 |
 | W2\_RING\_CIC\_0050 | Cicero | Was hat Rom euch je gegeben? Geist, Recht und große Worte! Mit profanem Alltagskram geben wir Römer uns nicht ab! | Beleidigung 2; passend: Konter 4 |
 | W2\_RING\_CIC\_0060 | Cicero | Wie ich schon in meiner dritten Rede sagte, und in der vierten, und in der fünften. Und wie ich selbst stets wiederhole … | Beleidigung 3; passend: Konter 3 oder 6 |
@@ -1206,7 +1207,7 @@ Ramses' Volk ist unbeeindruckt und will Brot und Spiele. Die Parade findet in Ol
 | W2\_PARA\_HER\_0060 | Hermes | Einladungen? Ich! Das kann ich! Zu spät, aber das kann ich! | Hermes in Feld 1 |
 | W2\_PARA\_HER\_0070 | Hermes | Die Einladungen nach den Gästen? Dann lade ich Leute ein, die schon da sind. Das ist sogar für mich zu spät. | Hermes in Feld 2 bis 4 |
 | W2\_PARA\_ARC\_0080 | Archimedes | Mittagssonne! Spiegel! Lichtstrahl über das ganze Stadion! Niemand verbrennt! Fast niemand! | Brennspiegel in Feld 2 |
-| W2\_PARA\_ARC\_0085 | Archimedes | Guter Plan. Ich bin zwar kein Packesel, aber meinen Spiegel hab ich zum Glück dabei. // Ein Erfinder ohne Spiegel ist nämlich bloß ein Mann mit Ideen. | Plan richtig gelegt, Brennspiegel nicht im Inventar |
+| W2\_PARA\_ARC\_0085 | Archimedes | Guter Plan. Ich bin zwar kein Packesel, aber meinen Spiegel hab ich zum Glück dabei. // Ein Erfinder ohne Spiegel ist nämlich bloß ein Mann mit Ideen. | Plan richtig gelegt, Brennspiegel nicht im Inventar; Archimedes bringt seinen eigenen, die Parade läuft weiter |
 | W2\_PARA\_ARC\_0090 | Archimedes | Ohne Mittagssonne ist mein Spiegel nur ein Teller. Ein glänzender Teller. Und Teller hatte ich heute genug. | Brennspiegel in Feld 1, 3 oder 4 |
 | W2\_PARA\_CIC\_0100 | Cicero | Eine Rede vor vollen Rängen. Kurz. Ich verspreche es: kurz. Also, kürzer. | Cicero in Feld 3 |
 | W2\_PARA\_CIC\_0110 | Cicero | Eine Rede vor leeren Rängen? Das habe ich hundertmal gemacht. Es zählt nicht, das weiß ich inzwischen. | Cicero in Feld 1 oder 2 |

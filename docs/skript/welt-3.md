@@ -17,7 +17,7 @@ Szene beim Eintritt aus Kanal 42. Max und Pixel landen in einer Pfütze vor der 
 | W3\_ANK\_PIX\_0070 | Pixel | Ich hingegen will ein Handtuch, einen Heizkörper und eine Erklärung, warum ich überhaupt hier bin. // In genau dieser Reihenfolge. Die Erklärung darf gern ausfallen, wenn der Heizkörper groß genug ist. |  |
 | W3\_ANK\_MAX\_0080 | Max | Erst mal ins Trockene. Da drüben ist ein Vordach, und drunter steht ein Typ mit Hut, der uns die ganze Zeit anstarrt. | sieht zu Deckert hinüber |
 | W3\_ANK\_PIX\_0090 | Pixel | Er starrt nicht, er prüft. Genau so sehe ich Hundefutter an, kurz bevor ich es ablehne. |  |
-| W3\_ANK\_MAX\_0100 | Max | Da hinten dampft ein Topf, und ganz am Ende der Straße ist eine Tür, die aussieht wie ein Tresor. Drei Wege und null Netz. | Handy raus, Handy wieder rein |
+| W3\_ANK\_MAX\_0100 | Max | Da hinten dampft ein Topf, und ganz am Ende der Straße ist eine Tür, die aussieht wie ein Tresor. Drei Wege und null Netz. | Handy raus, Handy wieder rein (nur mit Handy im Inventar) |
 | W3\_ANK\_PIX\_0110 | Pixel | Du hast den Topf als Zweites genannt. Als Zweites! | setzt sich unter das Vordach |
 
 ### Ansehen und Benutzen auf der Straße
@@ -266,7 +266,7 @@ Szene nach der Diagnose. Zwei Pastillen liegen im Fach. Die Zeilen 0410 bis 0450
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
 | W3\_APO\_MAX\_0410 | Max | Zwei Pastillen, eine blaue und eine rote, und ich darf wählen. Kein Knopf für „irgendwas Zufälliges“. Eine echte Wahl. | sieht ins Fach |
-| W3\_APO\_MOR\_0420 | Morphäus | Bevor du wählst: Nimm die hier. Eine Probe von einer alten Dame, die alles vorher weiß. // Sie sagte, du brauchst sie. Sie sagte auch, du würdest fragen, warum. | reicht eine Tüte Kekse; Inventar: Omas Kekse; Schalter FI\_KEKSE\_DABEI gesetzt |
+| W3\_APO\_MOR\_0420 | Morphäus | Bevor du wählst: Nimm die hier. Eine Probe von einer alten Dame, die alles vorher weiß. // Sie sagte, du brauchst sie. Sie sagte auch, du würdest fragen, warum. | reicht eine Tüte Kekse; Inventar: Omas Kekse (den Schalter FI\_KEKSE\_DABEI setzt erst das Finale, Prüffund 791) |
 | W3\_APO\_MAX\_0430 | Max | Warum? |  |
 | W3\_APO\_MOR\_0440 | Morphäus | Sie sagte, das würdest du fragen. Mehr sagte sie nicht. | zuckt mit den Schultern |
 | W3\_APO\_PIX\_0450 | Pixel | Kekse. In einer Tüte. Außerhalb meiner Reichweite. // Ich merke mir das, Strickjacke. Ich merke mir alles, was mit Keksen zu tun hat, und ich vergebe sehr langsam. | gierig |
@@ -281,7 +281,7 @@ Szene nach der Diagnose. Zwei Pastillen liegen im Fach. Die Zeilen 0410 bis 0450
 | W3\_SOFA\_PIX\_0540 | Pixel | Das war von Opa. Das hier ist von mir. | zweite Ohrfeige |
 | W3\_SOFA\_MAX\_0550 | Max | Okay! Okay. Ich bin wach. Ich glaube. Bin ich? | setzt sich auf, Bild flackert |
 | W3\_SOFA\_PIX\_0560 | Pixel | Du hast in einer Gasse gelegen und gelächelt. Im Regen. // Ich habe dich angestupst, und du hast „noch fünf Minuten“ gesagt. | zurück in der Gasse; Szene beginnt neu beim Fach |
-| W3\_APO\_MAX\_0570 | Max | Das war … voll gemütlich. Ich wär fast liegen geblieben. Die nicht. | sieht auf die rote Pastille; Entwicklungsmoment |
+| W3\_APO\_MAX\_0570 | Max | Das war … voll gemütlich. Ich wär fast liegen geblieben. Die nicht. | sieht beim „Die nicht.“ auf die blaue Pastille und greift dann zur roten (Prüffund 258); Entwicklungsmoment |
 | W3\_APO\_MAX\_0580 | Max | Die rote. | Benutzen: rote Pastille |
 | W3\_APO\_PIX\_0590 | Pixel | Du wählst freiwillig das Unbequeme. Das muss ich mir notieren, mit Datum. // Ich habe kein Datum. Ich notiere also den Regen, der ist ohnehin jeden Tag derselbe. |  |
 | W3\_APO\_MAX\_0600 | Max | Ich weiß nicht, was drüben ist. Das Sofa kenn ich auswendig. | schluckt; Animation Pastille schlucken |
@@ -372,7 +372,7 @@ Eingang des Büroturms auf der Stadtstraße. Agent Schmidt bewacht die verschlos
 | W3\_TUER\_SCH\_0120 | Schmidt | Gehen Sie ruhig, ich rede weiter, und falls Sie zurückkommen, habe ich den Faden noch, ich verliere nie den Faden | redet im Hintergrund stumm weiter |
 | W3\_TUER\_MAX\_0130 | Max | Eine Glastür, verschlossen. Und davor ein Mann, bei dem gar nichts verschlossen ist, am wenigsten der Mund. | Ansehen: Tür |
 | W3\_TUER\_MAX\_0140 | Max | Zu, natürlich. Und er redet immer noch. Er hat nicht mal gemerkt, dass ich's probiert hab. | Benutzen: Tür; vor dem Tausch |
-| W3\_TUER\_MAX\_0150 | Max | Moment. Wenn ich die Augen zusammenkneife … Da hängen Wörter dran. An der Tür, an ihm, in grün, wie Preisschilder. | Ansehen: Tür, zweites Mal; Animation Code-Sicht einschalten; Code-Sicht freigeschaltet |
+| W3\_TUER\_MAX\_0150 | Max | Moment. Wenn ich die Augen zusammenkneife … Da hängen Wörter dran. An der Tür, an ihm, in grün, wie Preisschilder. | Ansehen: Tür, direkt nach 0130 (erstes Ansehen) oder nach 0260 am Büroturm-Eingang (Prüffund 76); Animation Code-Sicht einschalten; Code-Sicht freigeschaltet |
 | W3\_TUER\_MAX\_0160 | Max | „Verschlossen.“ „Gesprächig.“ Das steht da einfach dran. Und ich glaube, ich kann das … umhängen. | Code-Sicht zum ersten Mal geöffnet (gleich nach 0150, die Wörter stehen schon da); Tutorial |
 | W3\_TUER\_MAX\_0170 | Max | Die Tür sagt: verschlossen, grau. Er sagt: gesprächig, Hausschuhe. Der Baum sagt grün, das Auto rot. Hier lügt keiner. Es steht ja dran. | Code-Sicht: Etiketten ansehen |
 | W3\_TUER\_MAX\_0180 | Max | Ich klick zwei Wörter an, und sie tauschen die Plätze, wie vertauschte Namensschilder auf einer Hochzeit. // Ich hab zwei Versuche. Und wenn ich die Wörter wieder brauch, fass ich einfach was an, an dem welche hängen. | Code-Sicht: vor der ersten Wahl (erst ein Wort an einem Ding anklicken, dann eins an einem anderen) |
@@ -1118,7 +1118,7 @@ Gespräch mit M.U.T.T.I. Die drei Regeln sind Optionen, sobald sie im Notizbuch 
 | W3\_KERN\_PIX\_0330 | Pixel (aus dem Lautsprecher) | Keine Umarmungen. Das ist trauriger als ein Hundekuchen in einer Kekstüte, und den habe ich mit eigenen Augen gesehen. | nach 0320 |
 | W3\_KERN\_MAX\_0340 | Max | Ich hab noch nicht alle Regeln. Sie hält mich hin, und ich kann nicht sagen, womit. | Reden: M.U.T.T.I. mit weniger als drei Regeln im Notizbuch |
 | W3\_KERN\_PIX\_0350 | Pixel (aus dem Lautsprecher) | Die fehlenden Regeln liegen nicht im Labor. Wechsle zu mir, dann schüttle ich deine Kapsel. // Und zwar mit einem Vergnügen, das ich nicht im Geringsten zu verbergen gedenke. | nach 0340, nur wenn Regel 2 fehlt (oder Regel 1 ohne Akte); Hinweis auf den Rückweg aus dem Labor |
-| W3\_KERN\_PIX\_0357 | Pixel | Eine Regel hängt noch an einer Wand. In der Kammer mit dem Gekritzel. | nach 0340, nur wenn allein W3_REGEL_3 fehlt |
+| W3\_KERN\_PIX\_0357 | Pixel | Eine Regel hängt noch an einer Wand. In der Kammer mit dem Gekritzel. | nach 0340, nur wenn allein Regel 3 fehlt |
 | W3\_KERN\_PIX\_0355 | Pixel (aus dem Lautsprecher) | Was du suchst, trägst du schon mit dir herum. // Ich trage auch immer alles mit mir herum. Hauptsächlich Fell. | nach 0340, wenn Regel 1 fehlt und Max die Akte bei sich hat |
 
 ### Rätsel 11: Der glühende Kern
@@ -1129,7 +1129,7 @@ Gespräch mit M.U.T.T.I. Die drei Regeln sind Optionen, sobald sie im Notizbuch 
 | W3\_KERN\_PIX\_0415 | Pixel (aus dem Lautsprecher) | Das Ding glüht wie ein Heizkissen, sagst du. Wäre ich da, würde ich mich sofort drauflegen. // Ungefähr eine halbe Sekunde lang. Danach würde ich mich, glaube ich, umentscheiden. | Ansehen: Energiezelle, glühend, zweites Mal |
 | W3\_KERN\_MAX\_0420 | Max | Au. Nein. Au. Ich hab sie nicht mal berührt, und es tut schon weh. Das ist wie bei Omas Herd: Man weiß es und macht's trotzdem. | Benutzen: Energiezelle, heiß |
 | W3\_KERN\_MAX\_0430 | Max | „Heiß.“ Steht an der Zelle. Und an den Keksen in meiner Tasche steht: „kalt“. Oma hat gesagt, ich würde „Oh“ sagen. Oh. | Code-Sicht: Zelle und Kekse ansehen |
-| W3\_KERN\_NAR\_0440 | – | Die Zelle wird matt und frostig. Aus Max' Tasche steigt Dampf. | Code-Sicht: Lösung A; nur bei FI\_KEKSE\_DABEI; Inventar: Omas Kekse, ofenwarm (Schalter bleibt gesetzt, für das Finale) |
+| W3\_KERN\_NAR\_0440 | – | Die Zelle wird matt und frostig. Aus Max' Tasche steigt Dampf. | Code-Sicht: Lösung A; nur mit Omas Keksen im Inventar; Inventar: Omas Kekse, ofenwarm (Prüffund 791) |
 | W3\_KERN\_MAX\_0450 | Max | Die Zelle ist kalt. Die Kekse sind warm. // Zum ersten Mal in dieser Welt hat ein Tausch alle glücklich gemacht. Außer Pixel. Pixel kriegt keinen. | nimmt die Zelle |
 | W3\_KERN\_PIX\_0460 | Pixel (aus dem Lautsprecher) | Ofenwarme Kekse. In deiner Tasche. Für Menschen. Ich rieche sie durch den Lautsprecher. Das ist technisch unmöglich und trotzdem grausam. |  |
 | W3\_KERN\_MAX\_0470 | Max | Kein Tausch mehr übrig, und die Zelle glüht. Also brauch ich Wetter. Pixel. Fenster. Jetzt. | Code-Sicht: Budget im Kern verbraucht, Zelle noch heiß; Hinweis Lösung B, Figurenwechsel |
@@ -1233,8 +1233,8 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W3\_INV\_PIX\_0115 | Pixel | Ein Huhn aus Gummi mit einem Loch in der Mitte. // Ich habe einmal so eines gejagt, im Wohnzimmer, eine ganze Nacht lang. Es hat bei jedem Biss geschrien. Ich habe gewonnen. | Ansehen: Gummihuhn, harmlos, zweites Mal |
 | W3\_INV\_MAX\_0120 | Max | Die Energiezelle. Jetzt frostig und harmlos. Ich trag den Endgegner in der Hosentasche, und er ist kalt wie ein Eis am Stiel. | Ansehen: Energiezelle, vereist |
 | W3\_INV\_MAX\_0125 | Max | Sie beschlägt meine Tasche von innen. Ich hab jetzt eine Hose mit Klimaanlage. | Ansehen: Energiezelle, vereist, zweites Mal |
-| W3\_INV\_MAX\_0130 | Max | Die Zelle glüht in meiner Tasche. Ich spüre sie durch drei Schichten Stoff. Opa, du schuldest mir eine Hose. | Ansehen: Energiezelle, gluehend |
-| W3\_INV\_PIX\_0135 | Pixel | Du klingst nach Bügeleisen. Wenn du zurück bist, setze ich mich trotzdem auf dich. // Wärme ist Wärme, und ich bin gerade nicht in der Position, wählerisch zu sein. | Ansehen: Energiezelle, gluehend, zweites Mal |
+| W3\_INV\_MAX\_0130 | Max | Die Zelle glüht in meiner Tasche. Ich spüre sie durch drei Schichten Stoff. Opa, du schuldest mir eine Hose. | Reserve, kommt nicht vor: die Zelle kommt nur kalt ins Inventar (W3\_ZELLE\_KALT, Prüffund 422); war „Ansehen: Energiezelle, glühend“ |
+| W3\_INV\_PIX\_0135 | Pixel | Du klingst nach Bügeleisen. Wenn du zurück bist, setze ich mich trotzdem auf dich. // Wärme ist Wärme, und ich bin gerade nicht in der Position, wählerisch zu sein. | Reserve, kommt nicht vor: wie 0130 (Prüffund 422) |
 
 ## 18c. Gespräch erschöpft (ABS)
 

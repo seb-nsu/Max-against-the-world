@@ -26,6 +26,13 @@ func antworten(id: String) -> Array:
 	return super(id)
 
 
+## Prüffund 86: Opa hat erklärt, wie man zurückkommt (1320); sonst holt prolog_beenden das nach.
+func _nach_option(id: String) -> bool:
+	if id == "1310":
+		Zustand.setze("P0_WERBEBLOCK_GEHOERT")
+	return await super(id)
+
+
 #region Zwischenspiele ############################################################################
 ## Gesprächsbaum der freien Phase in Zwischenspiel 1 (skript/zwischenspiele-und-finale.md,
 ## Abschnitt 1). Die Prolog-Optionen gelten dort nicht; die Abschiedszeilen bleiben die des

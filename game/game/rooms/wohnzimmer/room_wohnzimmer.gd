@@ -21,10 +21,12 @@ func _zustand_anwenden() -> void:
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
 	_prop_zeigen("Teetasse", not prolog_vorbei())  # Opas Tasse ging in P1 an Pixel
-	_fernseher_an(Zustand.abschnitt == "prolog" and not Zustand.ist("FINALE"))
+	# Prüffund 373 (Sebastian 12.12.2026): Beim Prolog-Einstieg ist der Fernseher aus, wie Regie und
+	# P0_WOHN_MAX_0170 („geht wieder aus“) sagen. Die Tierdoku bleibt für später vorbereitet.
+	_fernseher_an(false)
 
 
-## Opas Fernseher läuft im Prolog ohne Ton: Tierdoku als Schleife auf dem gemalten Bildschirm
+## Opas Fernseher (derzeit aus, Prüffund 373) lief im Prolog ohne Ton: Tierdoku als Schleife auf dem gemalten Bildschirm
 ## (grafik/02-prolog-und-finale.md, Bildschirm-Einblendungen). Die 4:3-Fassung wird mittig auf den
 ## fast quadratischen Bildschirm (x 450–503, y 153–205) zugeschnitten.
 const TV_BILDER := ["tv_tierdoku_1", "tv_tierdoku_2"]

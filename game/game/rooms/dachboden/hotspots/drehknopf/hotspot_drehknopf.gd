@@ -17,6 +17,7 @@ func _on_click() -> void:
 		return
 	if not Zustand.geloest("P2", "prolog"):
 		await Spiel.sagen("OPA", "P0_DACH_OPA_1140")
+		Zustand.setze("P0_WERBEBLOCK_GEHOERT")  # Prüffund 86
 	elif Zustand.geloest("P3", "prolog"):
 		await Spiel.ersatz()
 	elif not "kalender" in Zustand.nahansichten:

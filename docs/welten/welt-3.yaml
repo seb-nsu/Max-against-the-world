@@ -493,7 +493,7 @@ raetsel:
     name: Die Testkammern, Kammer 1
     raum: testkammer_1
     objekte: [bernd, bodenschalter]   # Hilfe-Pfote: Objekte im Raum, die zum Schritt gehören (Max zeigt darauf)
-    benoetigt: [R9a]
+    benoetigt: [R9a, R5]   # Prüffund 77: ohne Code-Sicht (R5) führt die Pfote erst zur Glastür
     ergibt: []
     schalter: [W3_KAMMER_1_GELOEST]
     optional: false

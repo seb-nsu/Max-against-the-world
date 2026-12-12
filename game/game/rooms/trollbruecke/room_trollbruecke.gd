@@ -219,7 +219,7 @@ func vorlesen() -> void:
 	Zustand.setze("W1_SATZUNG_VORGELESEN")
 
 
-## R4b: Pixel übersetzt; der erste Versuch je Ziege geht schief (0680–0810).
+## R4b: Pixel übersetzt; der erste Versuch je Ziege geht schief, der zweite folgt direkt (0680–0810).
 func _uebersetzen(sn: String) -> void:
 	var schluessel := "W1_R4B_ZIE_VERSUCHE" if sn == "SchmiedeZiege" else "W1_R4B_XXL_VERSUCHE"
 	var n: int = int(Zustand.wert(schluessel, 0))
@@ -248,10 +248,13 @@ func _uebersetzen(sn: String) -> void:
 			[["PIX", "W1_BRUE_PIX_0790"], ["XXL", "W1_BRUE_XXL_0800"], ["WAL", "W1_BRUE_WAL_0810"]],
 		],
 	}
+	# Prüffund 223: Nach dem missglückten ersten Versuch (0710 bzw. 0780) folgt der zweite gleich,
+	# statt auf einen weiteren Klick zu warten.
 	var schritte := []
-	for zl in zeilen[sn][n]:
-		schritte.append(Spiel.z(zl[0], zl[1]))
-	Zustand.setze_wert(schluessel, n + 1)
+	for v in range(n, 2):
+		for zl in zeilen[sn][v]:
+			schritte.append(Spiel.z(zl[0], zl[1]))
+	Zustand.setze_wert(schluessel, 2)
 	await Spiel.szene(schritte)
 	if (
 		int(Zustand.wert("W1_R4B_ZIE_VERSUCHE", 0)) >= 2

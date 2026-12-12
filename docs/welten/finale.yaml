@@ -5,6 +5,7 @@ sonder_codes: [HINT, INV]            # INV: Inventar ansehen; ZS1_HINT_* und FI_
 sonder_sprecher: [NAR]               # Regie- und Animationszeilen ohne Sprecher
 # Hilfsschalter und -werte ohne eigenes Rätsel (05-spielsysteme.md, Speichern)
 weitere_schalter:
+  - FI_OMA_ERSTE_REIHE       # Omas Geschichte von der ersten Reihe gespielt (FI_WOHN 0180–0430, Prüffund 429)
   - ZWISCHENSPIEL            # Wert: laufendes Zwischenspiel (1 bis 3); fehlt im Finale
   - ZS1_EI_ABGEGEBEN         # Opa hat das Drachenei genommen (Übergabe ZS1_DACH 0080–0142); alter Name, gilt wie ZS1_MITBRINGSEL_ABGEGEBEN
   # Ankunft geteilt (AP-09), je Zwischenspiel n (im Code „ZS%d_…“): ZSn_ANKUNFT (Teil 1 gespielt),

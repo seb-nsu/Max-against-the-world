@@ -32,7 +32,7 @@ Rätsel 1, Ansehen und Benutzen. Als Max sind die Balken bunt und ohne erkennbar
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W4\_TEST\_MAX\_0210 | Max | Sieben Balken: Weiß, Gelb, Türkis, Grün, Lila, Rot, Blau. // Komplett durcheinander, und ich hab keine Ahnung, welche Reihenfolge die richtige wäre. | Ansehen: Balken |
+| W4\_TEST\_MAX\_0210 | Max | Sieben Balken: Lila, Weiß, Blau, Gelb, Rot, Türkis, Grün. // Komplett durcheinander, und ich hab keine Ahnung, welche Reihenfolge die richtige wäre. | Ansehen: Balken |
 | W4\_TEST\_MAX\_0215 | Max | Ich hab so lange auf die Balken gestarrt, bis sie sich bewegt haben. Dann hab ich gemerkt, dass ich das war. Mir ist leicht schwindelig. | Ansehen: Balken, zweites Mal |
 | W4\_TEST\_PIX\_0220 | Pixel | Sieben Grautöne, sauber zu unterscheiden. Der hellste gehört nach links, der dunkelste nach rechts. // Das sieht doch jedes Kind, wie man so sagt. Oder ein Kater, wir sind da großzügig. | Ansehen: Balken; als Pixel; Kaskade |
 | W4\_TEST\_PIX\_0225 | Pixel | Graustufen. Die schönste Zeit des Fernsehens, wenn ich das anmerken darf. // Damals war die Welt noch klar sortiert: hell, dunkel und Sendeschluss. Mehr brauchte kein anständiges Wesen. | Ansehen: Balken, zweites Mal; als Pixel; Kaskade |
@@ -1006,11 +1006,11 @@ Kellerarchiv.
 | W4\_ARCH\_MAX\_0055 | Max | Flacker, flacker, an. Flacker. Die Röhre versucht es noch. Seit 1977. | Ansehen: Neonröhre, zweites Mal |
 | W4\_ARCH\_MAX\_0060 | Max | Die Wände rücken ein Stück vor und dann wieder zurück. Die Presse hat Zeit, und gegen eine Presse, die Zeit hat, gewinnt keiner. | Ansehen: Müllpresse |
 | W4\_ARCH\_MAX\_0065 | Max | Die Wände atmen, rein und raus. Ich halt die Luft an, rein aus Solidarität. | Ansehen: Müllpresse, zweites Mal |
-| W4\_ARCH\_MAX\_0070 | Max | Da ragt ein Band heraus. Handschrift auf dem Etikett: „Zappis Puppenstube, 1977“. | Ansehen: Band in der Presse; nach R7 |
-| W4\_ARCH\_MAX\_0075 | Max | „Zappis Puppenstube, 1977.“ Mit Filzstift, und über dem i ist ein Stern. Den hat er selbst gemalt. | Ansehen: Band in der Presse, zweites Mal; nach R7 |
-| W4\_ARCH\_MAX\_0080 | Max | Zappis Puppenstube. Davon haben Opas Lampen erzählt: seine erste Sendung, die keiner gesehen hat. Die nehm ich mit. | Nehmen: Archivband; nach R7 |
-| W4\_ARCH\_MAX\_0090 | Max | Ein Band mit verblasstem Etikett, irgendwas mit P. Ich kenn keinen, der so heißt, also lass ich es, wo es ist. | Ansehen: Band in der Presse; vor R7 |
-| W4\_ARCH\_MAX\_0095 | Max | Das P auf dem Etikett ist verschnörkelt. Wer schreibt ein P mit so viel Mühe? Jemand, dem es wichtig war. | Ansehen: Band in der Presse, zweites Mal; vor R7 |
+| W4\_ARCH\_MAX\_0070 | Max | Da ragt ein Band heraus. Handschrift auf dem Etikett: „Zappis Puppenstube, 1977“. | Ansehen: Band in der Presse; nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397 |
+| W4\_ARCH\_MAX\_0075 | Max | „Zappis Puppenstube, 1977.“ Mit Filzstift, und über dem i ist ein Stern. Den hat er selbst gemalt. | Ansehen: Band in der Presse, zweites Mal; nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397 |
+| W4\_ARCH\_MAX\_0080 | Max | Zappis Puppenstube. Davon haben Opas Lampen erzählt: seine erste Sendung, die keiner gesehen hat. Die nehm ich mit. | Nehmen: Archivband; nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397 |
+| W4\_ARCH\_MAX\_0090 | Max | Ein Band mit verblasstem Etikett, irgendwas mit P. Ich kenn keinen, der so heißt, also lass ich es, wo es ist. | Ansehen: Band in der Presse; vor Opas Antwort zu Zappmann (Nachricht 2), Prüffund 397 |
+| W4\_ARCH\_MAX\_0095 | Max | Das P auf dem Etikett ist verschnörkelt. Wer schreibt ein P mit so viel Mühe? Jemand, dem es wichtig war. | Ansehen: Band in der Presse, zweites Mal; vor Opas Antwort zu Zappmann (Nachricht 2), Prüffund 397 |
 | W4\_ARCH\_PIX\_0100 | Pixel | Seine ganze Vergangenheit auf einer Kassette, und ich halte sie in der Pfote. Das ist ein Trumpf. // Oder es ist ein Bandsalat. Bei Kassetten weiß man das immer erst hinterher. | Archivband im Inventar |
 | W4\_ARCH\_MAX\_0110 | Max | Pause. Die Wände stehen, und das Auge blinzelt nicht mehr. Das ist ein Standbild aus einem Film, den ich nie zu Ende geguckt hab. | Pause im Archiv |
 | W4\_ARCH\_MAX\_0120 | Max | Rückspulen. Die Wände fahren auseinander, die Bänder richten sich auf. // Kurz sieht es aus, als bekäme alles eine zweite Staffel. Dann nicht mehr. | Rückspulen im Archiv |
@@ -1065,7 +1065,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |
 | W4\_STUD\_MAX\_0400 | Max | Der Teig? | nimmt die Fernbedienung |
 | W4\_STUD\_ZAP\_0410 | Zappmann | Lange Geschichte. Frag ihn. | steht langsam auf |
-| W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ. | Kaskade; Pixel-Andeutung |
+| W4\_STUD\_PIX\_0420 | Pixel | Ei, Mehl, Batterie, Fernbedienung, Backofen, Vorheizen. // Ich spoilere nicht. Kater wissen Dinge und schweigen dekorativ. | Ansehen: Goldene Fernbedienung, zweites Mal, direkt nach 0435 (einmalig, Regeln Welt 4; Prüffund 435: nicht mehr in der Siegszene); Pixel-Andeutung |
 | W4\_STUD\_MAX\_0430 | Max | Die Goldene Fernbedienung. Schwer, glänzend und mit ordentlich viel Bedeutung aufgemotzt. // Seltsam nur, dass die Tasten exakt so liegen wie bei Opa. | Ansehen: Goldene Fernbedienung |
 | W4\_STUD\_MAX\_0435 | Max | Sie liegt warm in der Hand, als hätte sie jemand stundenlang festgehalten. Zappmann wahrscheinlich, ohne einmal loszulassen. | Ansehen: Goldene Fernbedienung, zweites Mal |
 | W4\_STUD\_PIX\_0440 | Pixel | Die Lösung musste ich dir hier kein einziges Mal vorsagen. // Ich bin … beeindruckt. Das wird nicht wieder vorkommen, weder das Beeindrucktsein noch das Zugeben. | Abschluss R13; nur wenn Stufe 3 in Welt 4 nie genutzt wurde |

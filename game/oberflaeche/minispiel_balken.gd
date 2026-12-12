@@ -159,8 +159,19 @@ func _input(event: InputEvent) -> void:
 
 
 func _auffrischen() -> void:
+	# Prüffund 393: Mit der Farbenblind-Hilfe steht auf jedem Balken seine Helligkeitsstufe (1 = hellster)
+	var stufen := []
+	for i in knoepfe.size():
+		stufen.append(balken.grau(i))
+	stufen.sort()
+	stufen.reverse()
+	var ziffern: bool = Einstellungen.wert("farbenblind")
 	for i in knoepfe.size():
 		var g := balken.grau(i)
+		knoepfe[i].text = str(stufen.find(g) + 1) if ziffern else ""
+		var schrift := Color.BLACK if g > 0.5 else Color.WHITE
+		for f in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+			knoepfe[i].add_theme_color_override(f, schrift)
 		var farbe := Color(g, g, g)
 		var rand := STIL.GELB if i == _gewaehlt else STIL.RAND
 		knoepfe[i].add_theme_stylebox_override("normal", STIL.flaeche(farbe, rand, 2))

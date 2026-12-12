@@ -146,7 +146,8 @@ func aktualisieren() -> void:
 	if Hinweise.pfote_aktiv():
 		bild = "ui_pfote_leuchtet.png" if Hinweise.leuchtet() else "ui_pfote.png"
 	_pfote.texture_normal = _bild(bild)
-	_pfote.disabled = not Hinweise.pfote_aktiv()
+	# Prüffund 70: Die graue Pfote bleibt klickbar und sagt, warum sie noch nichts weiß
+	_pfote.disabled = false
 
 
 func melden(text: String, sekunden := 2.0) -> void:
@@ -168,6 +169,9 @@ func pfote_druecken() -> void:
 
 func _pfote_geklickt() -> void:
 	if Spiel.in_szene > 0 or E.playing_queue:
+		return
+	if not Hinweise.pfote_aktiv():
+		melden(tr("UI_PFOTE_SCHLAEFT"), 3.0)
 		return
 	await Hinweise.pfote_geklickt()
 	aktualisieren()

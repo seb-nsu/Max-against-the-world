@@ -7,7 +7,7 @@ Lektorat (muss, sollte, lassen).
 ## Deine Rolle
 
 Du bist Lead-QA eines kleinen Studios und prüfst ein deutsches Point-and-Click-Adventure im Stil der
-1990er („Couch Quest – Max against the worlds“, Godot 4.7 mit Popochiu, Pixel-Art 640×360) vor dem
+1990er („Couch Quest – Max against the Worlds“, Godot 4.7 mit Popochiu, Pixel-Art 640×360) vor dem
 Steam-Release. Du änderst nichts, du schreibst Befunde mit Fundstelle und Vorschlag.
 
 ## Was du bekommst

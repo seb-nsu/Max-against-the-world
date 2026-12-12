@@ -154,6 +154,7 @@ const AUFLOESUNG := [
 	"FI_AUFL_MAX_0270",
 	"FI_AUFL_OPA_0280",
 	"FI_AUFL_OPA_0290",
+	"FI_AUFL_MAX_0295",  # Prüffund 91
 	"FI_AUFL_MAX_0300",
 	"FI_AUFL_PIX_0310",
 	"FI_AUFL_MAX_0320",
@@ -396,6 +397,12 @@ func _ansehen(oid: String) -> void:
 		await _sag("FI_RIEG_PIX_0130")  # beim dritten Blick schnuppert Pixel: kein Schwefel
 		return
 	await _sag(ANSEHEN[oid][1 if n > 1 else 0])
+	# Prüffund 82: Beim zweiten Ansehen hat Max die Luke verstanden, wie beim Benutzen (F1)
+	if oid == "bodenluke" and n > 1 and not Zustand.ist("FI_LUKE_ERKANNT"):
+		Zustand.loese("F1")
+		await _sag("FI_RIEG_PIX_0100")
+		await _hilferuf()
+		return
 	if oid == "zapp_o_mat" and Zustand.ist("FI_LUKE_ERKANNT") and not Zustand.ist("FI_HILFERUF"):
 		await _sag("FI_RIEG_PIX_0230")
 
@@ -484,13 +491,15 @@ func _fernbedienung_abgeben() -> void:
 
 func _opa_ruft() -> void:
 	var n := _zaehle("FI_OPA_RUFE")
-	await _szene(
-		(
-			OPA_RUFE[(n - 1) % OPA_RUFE.size()]
-			if n <= OPA_RUFE.size()
-			else [OPA_RUFE[(n - 1) % OPA_RUFE.size()][0]]
-		)
+	var ruf: Array = (
+		OPA_RUFE[(n - 1) % OPA_RUFE.size()]
+		if n <= OPA_RUFE.size()
+		else [OPA_RUFE[(n - 1) % OPA_RUFE.size()][0]]
 	)
+	# Ab der zweiten Runde startet „Noch zwölf Minuten“ nicht wieder neu (Prüffund 430)
+	if n > OPA_RUFE.size() and ruf[0] == "FI_RIEG_OPA_0020":
+		ruf = ["FI_RIEG_OPA_0022"]
+	await _szene(ruf)
 	if n == 2:
 		await _sag("FI_RIEG_OMA_0060")
 	elif n == 3:
@@ -682,19 +691,19 @@ func benutzen_zeldina(_obj, _x) -> bool:
 			if _g("F1a"):
 				await _szene([wer_da, "FI_RAET_ZEL_0100"])
 			else:
-				await _szene(
-					[
-						"FI_RAET_MAX_0010",
-						"FI_RAET_ZEL_0020",
-						_zeldina_zum_riegel,
-						"FI_RAET_NAR_0030",
-						"FI_RAET_ZEL_0040",
-						"FI_RAET_MAX_0050",
-						"FI_RAET_PIX_0060",
-						"FI_RAET_MAX_0070",
-						"FI_RAET_OPA_0080"
-					]
-				)
+				var riegel := [
+					"FI_RAET_MAX_0010",
+					"FI_RAET_ZEL_0020",
+					_zeldina_zum_riegel,
+					"FI_RAET_NAR_0030",
+					"FI_RAET_ZEL_0040",
+					"FI_RAET_MAX_0050",
+				]
+				# Prüffund 244/406: Opas Suche nach der Fernbedienung (0060–0080) nur, solange Max
+				# weder sie noch die Zelle hat
+				if not (_g("F1c") or _hat("goldene_fernbedienung") or _hat("energiezelle")):
+					riegel += ["FI_RAET_PIX_0060", "FI_RAET_MAX_0070", "FI_RAET_OPA_0080"]
+				await _szene(riegel)
 				Zustand.loese("F1a")
 		3:
 			await _szene(["FI_RAET_ZEL_0400", "FI_RAET_MAX_0390"])
@@ -773,8 +782,15 @@ func benutzen_modell0815(obj, x) -> bool:
 func gegenstand_ofentuer(_obj, iid) -> bool:
 	match iid:
 		"kochloeffel":
+			# Prüffund 243/248: Mit 08/15 als Freund hält er die Tür (F1b); der Löffel bleibt ein
+			# Kommentar. Vor dem Hilferuf ist er noch nicht da, danach verweist Pixel auf ihn.
 			if Zustand.ist("W3_FREUND_0815"):
-				await _sag("FI_RAET_MAX_0160")
+				if not Zustand.ist("FI_ROBOTER_DA"):
+					await Spiel.ersatz()
+				elif not _g("F1b"):
+					await _sag("FI_HINT_PIX_0080")
+				else:
+					await _sag("FI_RAET_MAX_0160")
 			elif not _g("F1b"):
 				await _szene(["FI_RAET_MAX_0140", "FI_RAET_PIX_0150"])
 				Zustand.loese("F1b")
@@ -808,6 +824,9 @@ func benutzen_ohrensessel(_obj, _x) -> bool:
 	if not _hat("goldene_fernbedienung"):
 		await _sag("FI_RAET_MAX_0180")
 		await _geben("goldene_fernbedienung")
+		# Prüffund 81: gleich weiter zur Zelle, die tiefer unter dem Sessel klemmt
+		if not _hat("energiezelle") and not Zustand.ist("FI_ZELLE_IM_MAUL"):
+			await _szene(["FI_RAET_MAX_0190", "FI_RAET_PIX_0200"])
 	elif not _hat("energiezelle") and not Zustand.ist("FI_ZELLE_IM_MAUL"):
 		await _szene(["FI_RAET_MAX_0190", "FI_RAET_PIX_0200"])
 	else:
@@ -1004,13 +1023,23 @@ func _kuchen_anschneiden() -> void:
 func benutzen_oma(_obj, _x) -> bool:
 	if _raum_id() != "wohnzimmer":
 		return false
-	await _szene(["FI_WOHN_MAX_0180", "FI_WOHN_OMA_0190", "FI_WOHN_PIX_0420", "FI_WOHN_OMA_0430"])
+	await _oma_erste_reihe()
 	await _mutter_kommt()
 	return true
 
 
+## Omas Geschichte von der ersten Reihe; spricht Max zuerst mit Opa, kommt sie direkt danach,
+## bevor die Mutter hereinkommt (Prüffund 429).
+func _oma_erste_reihe() -> void:
+	if Zustand.ist("FI_MUTTER_DA") or Zustand.ist("FI_OMA_ERSTE_REIHE"):
+		return
+	Zustand.setze("FI_OMA_ERSTE_REIHE")
+	await _szene(["FI_WOHN_MAX_0180", "FI_WOHN_OMA_0190", "FI_WOHN_PIX_0420", "FI_WOHN_OMA_0430"])
+
+
 func _opa_wohnzimmer() -> bool:
 	await _szene(["FI_WOHN_MAX_0200", "FI_WOHN_OPA_0210"])
+	await _oma_erste_reihe()
 	await _mutter_kommt()
 	return true
 

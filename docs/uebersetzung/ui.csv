@@ -41,6 +41,7 @@ UI_ZIEL_P0_P1,Der schlafende Kater,The sleeping cat
 UI_ZIEL_P0_P2,Nur Rauschen,Just static
 UI_ZIEL_P0_P3,Der richtige Kanal,The right channel
 UI_PFOTE,Hilfe-Pfote,Paw
+UI_PFOTE_SCHLAEFT,Pixel schläft noch. Frag Opa.,Pixel is still asleep. Ask Grandpa.
 UI_NOTIZBUCH_ZIELE,Ziele,Goals
 UI_NOTIZBUCH_REGELN,Regeln und Passwort-Teile,Rules and password pieces
 UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
@@ -422,7 +423,7 @@ UI_OPT_HOTSPOT_NAMEN,Namen zu den Hotspots zeigen,Show hotspot names
 UI_OPT_WACKELN_AUS,Bildschirmwackeln aus,Screen shake off
 UI_OPT_FLACKERN_REDUZIEREN,Flackern reduzieren,Reduce flicker
 UI_OPT_FARBENBLIND,Farbenblind-Hilfe,Colour-blind aid
-UI_OPT_FARBENBLIND_HILFE,"Name vor jeder Sprechblase, Formen zu den Farben",A name before each speech bubble and a shape beside each colour
+UI_OPT_FARBENBLIND_HILFE,"Name vor jeder Sprechblase, Kennbuchstaben an Farben, Stufen an Graubalken","A name before each speech bubble, a letter beside each colour, levels on grey bars"
 UI_OPT_BLASEN_HINTERGRUND,Hintergrund der Sprechblasen,Speech bubble background
 UI_OPT_RHYTHMUS_UEBERSPRINGEN,Rhythmus-Minispiel überspringen,Skip rhythm minigame
 UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE,Der Zombie-Tanz in Welt 4 gilt sofort als geschafft.,The zombie dance in World 4 counts as won straight away.
@@ -828,6 +829,10 @@ UI_W3_ZIEL_LABOR,Ins Labor,Into the lab
 UI_W3_BUCHSE_ROT,Buchse Rot,Red socket
 UI_W3_BUCHSE_GRUEN,Buchse Grün,Green socket
 UI_W3_BUCHSE_GELB,Buchse Gelb,Yellow socket
+UI_FARBZEICHEN_ROT,[R],[R]
+UI_FARBZEICHEN_GRUEN,[Gr],[G]
+UI_FARBZEICHEN_GELB,[Ge],[Y]
+UI_FARBZEICHEN_BLAU,[B],[B]
 UI_RAUM_TESTBILD,Testbild,Test card
 UI_RAUM_RAUSCHEN,Rauschen zwischen den Sendern,Static between channels
 UI_RAUM_GLUECKSRAD,Glücksrad-Studio,Lucky wheel studio
@@ -880,6 +885,13 @@ UI_OBJ_FONDUE_KAESE,Fondue-Käse,Fondue cheese
 UI_OBJ_FONDUE_KAESE_AUF_MITTERNACHTS_TV,Fondue-Käse auf Mitternachts-TV,Fondue cheese on Midnight TV
 UI_OBJ_FONDUE_KAESE_IM_COMIC_KANAL,Fondue-Käse im Comic-Kanal,Fondue cheese on the comic channel
 UI_OBJ_GEIER,Geier,Vulture
+UI_W2_NB_DISKUS,"Alle vier befragen (%d von %d), dann anklagen oder Ersatz nehmen","Question all four (%d of %d), then accuse someone or take a substitute"
+UI_W4_NB_COUCHMAGNET,Werbespot: Dr. Werbepause präsentiert den Couch-Magnet 3000,Advert: Dr. Adbreak presents the Couch Magnet 3000
+UI_W4_NB_GENREKETTE,"Grusel, dann Comic: Das verändert Dinge.","Horror first, then comics: that changes things."
+UI_W4_GAST_MITNEHMEN,"Jetzt umschalten: Der Kommissar kommt mit.","Switch channels now: the inspector comes along."
+UI_W4_NB_ALIBIS,Alibis der Verdächtigen:,The suspects' alibis:
+UI_W4_NB_GEPRUEFT,geprüft,checked
+UI_W4_NB_OFFEN,noch offen,still open
 UI_OBJ_GEIST,Geist,Ghost
 UI_OBJ_GEISTER,Geister,Ghosts
 UI_OBJ_GEISTERBILDER_IM_RAUSCHEN,Geisterbilder im Rauschen,Ghost images in the static
@@ -1007,6 +1019,7 @@ UI_MS_BALKEN_FERTIG,Fertig,Done
 UI_MS_BALKEN_HILFE,"Einen Balken auf einen anderen ziehen oder beide nacheinander anklicken, dann tauschen sie den Platz.","Drag one bar onto another, or click both in turn, and they swap places."
 UI_MS_TANZ_TITEL,Zombie-Tanz,Zombie Dance
 UI_MS_TANZ_HILFE,"Tritt zwischen zwei Schlägen auf: Klick, Leertaste oder A.","Step between two beats: click, space bar or A."
+UI_MS_TANZ_OHNE_RHYTHMUS,Ohne Rhythmus spielen,Play without rhythm
 UI_MS_TANZ_ZAEHLER,Durcheinander,Confusion
 UI_MS_TANZ_EINZAEHLEN,Gleich geht es los …,Here we go …
 UI_RAUM_SUPERMARKT,Supermarkt,Supermarket

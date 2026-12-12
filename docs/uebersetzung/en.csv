@@ -2642,6 +2642,7 @@ W2_DISK_MAX_0040,Where were you last night?
 W2_DISK_MAX_0080,"Hermes, where were you last night?"
 W2_DISK_MAX_0120,"Tiro, where were you last night?"
 W2_DISK_MAX_0160,"Your nose was very sure in Waffleton too. With the bottles, if I remember right."
+W2_DISK_MAX_0165,"""Exceptionally sure."" Pixel, that sounds fishy, even without a cat's nose."
 W2_DISK_MAX_0170,"Sphinx, where were you last night?"
 W2_DISK_MAX_0210,It was you.
 W2_DISK_MAX_0230,It was you.
@@ -6383,7 +6384,7 @@ W4_TEST_MAX_0092,We're looking for channel 999.
 W4_TEST_MAX_0096,And how do you get to a channel nobody can find?
 W4_TEST_MAX_0110,And what order are they supposed to go in?
 W4_TEST_MAX_0130,Can't see colours. Who do I know who …
-W4_TEST_MAX_0210,"Seven bars: white, yellow, turquoise, green, purple, red, blue."
+W4_TEST_MAX_0210,"Seven bars: purple, white, blue, yellow, red, turquoise, green."
 W4_TEST_MAX_0210_2,"All jumbled up, and I've no idea which order would be right."
 W4_TEST_MAX_0215,I stared at the bars until they moved. Then I realised that was me. I'm a bit dizzy.
 W4_TEST_MAX_0230,A circle with crosshairs. Looks like someone wanted to aim at us and then couldn't be bothered.

@@ -181,6 +181,10 @@ func _bedingung_text(text: String) -> Variant:
 			return not Zustand.ist("W1_BERTA_WEG")
 		"Berta auf dem Dachbalken":
 			return Zustand.ist("W1_BERTA_WEG")
+		"mit Zeldina":
+			return Zustand.ist("W1_ZELDINA_FOLGT")
+		"ohne Zeldina":
+			return not Zustand.ist("W1_ZELDINA_FOLGT")
 	return null
 
 
@@ -229,3 +233,21 @@ static func passwort_fehlt() -> String:
 	if not "luftschloss_kritzelei" in Zustand.nahansichten:
 		return "W1_SMAU_PIX_0724"
 	return ""
+
+
+## Treppe im Turmkeller, solange sie gesperrt ist: Ohne Zeldina (Weg A vor Rätsel 9) kommt die
+## Besen-Zeile 0115 statt 0110, die Zeldina nennt (Prüffund 787). Sonst wie im Bauplan.
+func ereignis(art: String, obj: Variant, _item: Variant) -> bool:
+	if (
+		art in ["ausgang", "ansehen"]
+		and obj is Object
+		and obj.has_method("objekt_id")
+		and obj.objekt_id() == "treppe_nach_oben"
+		and obj.has_method("offen")
+		and not obj.offen()
+		and not Zustand.ist("W1_ZELDINA_FOLGT")
+	):
+		await Spiel.hingehen(obj)
+		await Spiel.sagen("MAX", "W1_TURM_MAX_0115")
+		return true
+	return false

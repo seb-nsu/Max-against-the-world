@@ -255,7 +255,7 @@ Edit this image. Keep the exact same room: same camera position, framing, perspe
 
 Je Bild den Block in Gemini kopieren und anhängen, was dabei steht. Umwandeln mit `python3 tools/pixelieren.py original.png ziel.png 160 120`. Bei zwei Bildern das zweite im selben Chat aus dem ersten (Block „Zweites Bild“).
 
-**Wohnzimmer-Fernseher, Prolog Szene 1, Welt 3 Sofa-Szene (Tierdoku ohne Ton)** · **Bilder:** 2, Schleife · **Anhängen:** –
+**Wohnzimmer-Fernseher, Welt 3 Sofa-Szene (Tierdoku ohne Ton); im Prolog seit 12.12.2026 aus (Prüffund 373)** · **Bilder:** 2, Schleife · **Anhängen:** –
 
 ```text
 STYLE: Picture shown on an old tube TV screen, 4:3, filling the frame edge to edge, slight curved-glass vignette and faint horizontal scanlines, warm hand-painted look like classic 1990s point-and-click adventure games, simple readable shapes with large flat color areas so it still reads at 160x120 pixels, characters shown only from the chest up and exactly as on the attached character sheets, light from upper left, no text, no letters, no logos.

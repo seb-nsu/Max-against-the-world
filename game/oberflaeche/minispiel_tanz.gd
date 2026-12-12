@@ -38,6 +38,9 @@ var _schlag := -99
 var _schritt_blitz := 0.0
 var _schritt_gut := false
 var _haufen := 0.0
+## „Ohne Rhythmus spielen“ gedrückt (Prüffund 395): dieselbe Wirkung wie die Option
+## „Rhythmus-Minispiel überspringen“, direkt an der Tanzfläche angeboten
+var ohne_rhythmus := false
 
 
 func zeigen(t: CQZombieTanz) -> void:
@@ -70,6 +73,12 @@ func zeigen(t: CQZombieTanz) -> void:
 	hilfe.size = Vector2(536, 20)
 	hilfe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fenster.add_child(hilfe)
+	var ohne := STIL.knopf(tr("UI_MS_TANZ_OHNE_RHYTHMUS"), 8)
+	ohne.position = Vector2(FENSTER.size.x - 150, 2)
+	ohne.size = Vector2(142, 16)
+	ohne.focus_mode = Control.FOCUS_NONE  # Leertaste und Enter bleiben fürs Auftreten
+	ohne.pressed.connect(_ohne_rhythmus)
+	_fenster.add_child(ohne)
 	blase("Max", FENSTER.position + BILD.position + Vector2(70, BODEN - 66))
 	blase("Zombie", FENSTER.position + BILD.position + Vector2(300, BODEN - 66))
 
@@ -105,6 +114,14 @@ func runde() -> bool:
 			await t.finished
 		_haufen = 1.0
 	return gewonnen
+
+
+func _ohne_rhythmus() -> void:
+	if not _laeuft:
+		return
+	ohne_rhythmus = true
+	_laeuft = false
+	runde_vorbei.emit(false)
 
 
 ## Max tritt auf (Klick, Leertaste, Enter oder A).

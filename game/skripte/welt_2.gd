@@ -183,7 +183,7 @@ const VERDAECHTIGE := {
 	"tiro":
 	{
 		"verhoer": ["W2_DISK_MAX_0120", "W2_DISK_TIR_0130", "W2_DISK_TIR_0140"],
-		"nase": ["W2_DISK_PIX_0150", "W2_DISK_MAX_0160"],
+		"nase": ["W2_DISK_PIX_0150", "W2_DISK_MAX_0160"],  # 0160 nur nach Flasche 4 in Welt 1, sonst 0165
 		"anklage": []
 	},
 	"sphinx_figur":
@@ -320,6 +320,15 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 ## Notizbuch Seite 2: die gehörten Aussagen der Diskus-Verdächtigen (Review 17.11., W2-34)
 func _verhoer_notizen() -> Array:
 	var out := []
+	# Prüffund 226: Ziel mit Zähler, solange der Diskus fehlt
+	if _diskus_offen():
+		var n := 0
+		for k in VERDAECHTIGE:
+			var gefragt: String = "W2_VERHOERT_" + str(k).to_upper()
+			if Zustand.ist(gefragt):
+				n += 1
+		if n > 0:
+			out.append(tr("UI_W2_NB_DISKUS") % [n, VERDAECHTIGE.size()])
 	for id in VERDAECHTIGE:
 		var verhoert: String = "W2_VERHOERT_" + id.to_upper()
 		if not Zustand.ist(verhoert):
@@ -672,11 +681,19 @@ func nach_uebergang_nil_delta(_raum, _x) -> bool:
 		await _szene(["W2_NIL_HER_0910", "W2_NIL_MAX_0920"])
 		await _geben("opas_papyrus")
 		# R5-W2-19: Hat Max den Startpass schon, passt Hermes' Büro-Hinweis nicht mehr (0975 statt 0970–0990)
+		# Prüffund 415: Hat Hermes den Startpass schon im Amt verkündet (0330), sagt er es hier nicht
+		# noch einmal; erzählt er es hier zuerst, kommt im Amt 0332 statt 0330.
 		var schluss := (
 			["W2_NIL_HER_0975"]
 			if _hat("startpass")
-			else ["W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"]
+			else (
+				[]
+				if Zustand.ist("W2_HERMES_IM_BUERO")
+				else ["W2_NIL_HER_0970", "W2_NIL_MAX_0980", "W2_NIL_HER_0990"]
+			)
 		)
+		if not schluss.is_empty() and schluss[0] == "W2_NIL_HER_0970":
+			Zustand.setze("W2_HERMES_BUERO_GESAGT")
 		await _szene(
 			["W2_NIL_HER_0930", "W2_NIL_OPA_0940", "W2_NIL_MAX_0950", "W2_NIL_PIX_0960"] + schluss
 		)
@@ -1342,7 +1359,8 @@ func _hermes_im_buero() -> void:
 	if not _einmal("W2_HERMES_IM_BUERO"):
 		return
 	Spiel.regel_wert("zustand_anwenden", R.current)
-	await _szene(["W2_BUER_HER_0330", "W2_BUER_MAX_0340", "W2_BUER_HER_0350", "W2_BUER_PIX_0360"])
+	var gruss := "W2_BUER_HER_0332" if Zustand.ist("W2_HERMES_BUERO_GESAGT") else "W2_BUER_HER_0330"
+	await _szene([gruss, "W2_BUER_MAX_0340", "W2_BUER_HER_0350", "W2_BUER_PIX_0360"])
 
 
 func ansehen_aushang(obj, _x) -> bool:
@@ -1748,6 +1766,9 @@ func benutzen_startlinie(_obj, _x) -> bool:
 			await Spiel.ersatz()
 		elif not Zustand.geloest("R5"):
 			await _sag("W2_STAD_MAX_0290")
+		elif not Zustand.ist("W2_SANDALEN_GEOELT") and _einmal("W2_RIEMEN_ERINNERT"):
+			# Prüffund 73: einmal an die trockenen Riemen erinnern, beim zweiten Mal startet Tag 1
+			await _sag("W2_STAD_MAX_0285")
 		else:
 			await _tag_1()
 		return true
@@ -2297,7 +2318,11 @@ func _hermes_geht() -> void:
 
 func _pixel_auf_figur(id: String) -> bool:
 	if _diskus_offen() and id in VERDAECHTIGE:
-		await _szene(VERDAECHTIGE[id].nase)
+		var nase: Array = VERDAECHTIGE[id].nase.duplicate()
+		# Prüffund 413: An Pixels falsche Nase bei den Flaschen erinnert Max nur, wenn es sie gab
+		if "W2_DISK_MAX_0160" in nase and not Zustand.ist("W1_FLASCHE4_GESCHNUPPERT"):
+			nase[nase.find("W2_DISK_MAX_0160")] = "W2_DISK_MAX_0165"
+		await _szene(nase)
 		return true
 	if id in PIXEL_AUF:
 		await _sag(PIXEL_AUF[id])
@@ -2892,8 +2917,8 @@ func parade_planen() -> void:
 	if plan != PARADE:
 		return
 	if not _hat("brennspiegel"):
-		await _sag("W2_PARA_ARC_0085")  # der Spiegel liegt noch in der Werkstatt (Review 17.11., W2-36)
-		return
+		# Prüffund 74: Archimedes hat seinen Spiegel selbst dabei, der Plan gilt trotzdem
+		await _sag("W2_PARA_ARC_0085")
 	await _szene(["W2_PARA_ZER_0150", "W2_PARA_RAM_0160"])
 	Zustand.loese("R11a")
 

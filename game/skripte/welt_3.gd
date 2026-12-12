@@ -380,6 +380,13 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	return false
 
 
+## Prüffund 75: Im Büro im 50. Stock kommt Max allein nicht weiter (der Turm hat keinen Ausgang);
+## dort darf der Spieler auch vor dem ersten Aufwachen zu Pixel wechseln. Die Szene „erstes
+## Aufwachen“ holt das Spiel nach R7b ohnehin nach.
+func _wechsel_aus_buero() -> bool:
+	return str(Zustand.wert("W3_MAX_RAUM", "")) == "buero_50"
+
+
 func wert(art: String, obj: Variant, item: Variant) -> Variant:
 	match art:
 		"zustand":
@@ -403,11 +410,17 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 		"wechsel_moeglich":
 			# R5-W3-19: Vor dem ersten Aufwachen weiß Max nichts von der Basis; kein Blick dorthin
 			if getrennt():
-				return Zustand.ist("W3_ERSTES_AUFWACHEN")
+				return Zustand.ist("W3_ERSTES_AUFWACHEN") or _wechsel_aus_buero()
 			return null
 		"wechsel_gesperrt":
 			return (
-				"W3_SIM_MAX_0065" if getrennt() and not Zustand.ist("W3_ERSTES_AUFWACHEN") else null
+				"W3_SIM_MAX_0065"
+				if (
+					getrennt()
+					and not Zustand.ist("W3_ERSTES_AUFWACHEN")
+					and not _wechsel_aus_buero()
+				)
+				else null
 			)
 		"pixel_ausgang":
 			# Pixel geht sonst durch keine Tür; Schacht und Kühlung sind seine (W3-01)
@@ -1734,14 +1747,15 @@ func ansehen_ausgang_widerstandsbasis(_obj, _x) -> bool:
 
 
 #region Code-Sicht und Tausche ######################################################################
-## Rätsel 5: Beim zweiten Ansehen der Tür am Glaseingang schaltet Max die Code-Sicht frei und sieht
+## Rätsel 5: Beim ersten Ansehen der Tür am Glaseingang schaltet Max die Code-Sicht frei und sieht
 ## die Wörter gleich (Regie 0150–0180). Die Glasfläche gehört zur Tür: Ansehen des Ausgangs zählt
 ## vor der Freischaltung mit (Review 20.11., W3-R06-01, ansehen_ausgang_buero_50()).
-func ansehen_tuer(_obj, _x) -> bool:
+func ansehen_tuer(_obj, _x, erste_zeile := "W3_TUER_MAX_0130") -> bool:
 	if _raum_id() != "stadtstrasse" or Zustand.ist("W3_CODE_SICHT"):
 		return false
+	# Prüffund 76: schon beim ersten Ansehen schaltet Max die Code-Sicht frei (0130, dann 0150)
 	if _einmal("W3_TUER_ANGESEHEN"):
-		return false
+		await _sag(erste_zeile)
 	await _sag("W3_TUER_MAX_0150")
 	Zustand.setze("W3_CODE_SICHT")
 	_code_frisch = true
@@ -1750,11 +1764,11 @@ func ansehen_tuer(_obj, _x) -> bool:
 
 
 ## Die Glastür ist zugleich der Ausgang zum Büroturm; vor der Freischaltung zählt ihr Ansehen wie
-## das der Tür (erstes Mal die Zeile des Ausgangs, zweites Mal die Freischaltung).
+## das der Tür (erstes Mal die Zeile des Ausgangs, gleich danach die Freischaltung, Prüffund 76).
 func ansehen_ausgang_buero_50(obj, x) -> bool:
 	if _raum_id() != "stadtstrasse" or Zustand.ist("W3_CODE_SICHT"):
 		return false
-	return await ansehen_tuer(obj, x)
+	return await ansehen_tuer(obj, x, "W3_SIM_MAX_0260")
 
 
 ## Sprechanlage der Glastür (Klickfläche kommt mit dem Layout, siehe AP-02-Antwort): wie die Tür.
@@ -2649,12 +2663,15 @@ func benutzen_mutti(_obj, _x) -> bool:
 
 
 ## Pixels Zeile, wenn Max M.U.T.T.I. mit zu wenigen Regeln anspricht: ungelesene Akte (Regel 1)
-## vor dem Kochbuch (Regel 2); fehlt nur Regel 3 (Kritzelei im Labor), sagt Pixel nichts.
+## vor dem Kochbuch (Regel 2); fehlt nur Regel 3 (Kritzelei im Labor), zeigt Pixel auf die
+## Kammer mit dem Gekritzel (Prüffund 78).
 func _regel_fehlt_zeile() -> String:
 	if not Zustand.ist("W3_REGEL_1") and _hat("schmidts_akte"):
 		return "W3_KERN_PIX_0355"
 	if not Zustand.ist("W3_REGEL_1") or not Zustand.ist("W3_REGEL_2"):
 		return "W3_KERN_PIX_0350"
+	if not Zustand.ist("W3_REGEL_3"):
+		return "W3_KERN_PIX_0357"
 	return ""
 
 

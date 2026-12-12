@@ -50,18 +50,28 @@ func _zustand_anwenden() -> void:
 
 
 ## Ankunft (SMAU 0010–0070): Humbert bringt Fondue, Grimmzahn kommt je nach Goblin-Weg mit.
+## Ohne Zeldina (Weg A vor Rätsel 9) fehlen Humberts Fondue und ihre Antwort; beides kommt beim
+## ersten Betreten, wenn sie da ist (Prüffund 787, W1_SMAU_FONDUE).
 func _nach_uebergang() -> void:
+	var zeldina := Zustand.ist("W1_ZELDINA_FOLGT")
+	var fondue := [Spiel.z("HUM", "W1_SMAU_HUM_0040"), Spiel.z("ZEL", "W1_SMAU_ZEL_0050")]
 	if not _erster_besuch:
+		if zeldina and not Zustand.ist("W1_SMAU_FONDUE"):
+			Zustand.setze("W1_SMAU_FONDUE")
+			await Spiel.szene(fondue)
 		return
 	_erster_besuch = false
 	var schritte := [
 		Spiel.z("SMA", "W1_SMAU_SMA_0010"),
 		Spiel.z("MAX", "W1_SMAU_MAX_0020"),
 		Spiel.z("SMA", "W1_SMAU_SMA_0030"),
-		Spiel.z("HUM", "W1_SMAU_HUM_0040"),
-		Spiel.z("ZEL", "W1_SMAU_ZEL_0050"),
-		Spiel.z("GRI", "W1_SMAU_GRI_0060" if Zustand.geloest("R10b") else "W1_SMAU_GRI_0070"),
 	]
+	if zeldina:
+		Zustand.setze("W1_SMAU_FONDUE")
+		schritte += fondue
+	schritte.append(
+		Spiel.z("GRI", "W1_SMAU_GRI_0060" if Zustand.geloest("R10b") else "W1_SMAU_GRI_0070")
+	)
 	await Spiel.szene(schritte)
 
 

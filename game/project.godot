@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Couch Quest – Max against the worlds"
+config/name="Couch Quest – Max against the Worlds"
 config/version="0.9.0"
 run/main_scene="res://oberflaeche/hauptmenue.tscn"
 config/features=PackedStringArray("4.7")

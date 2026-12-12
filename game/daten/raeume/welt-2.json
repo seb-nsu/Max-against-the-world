@@ -3886,6 +3886,19 @@
        ]
       },
       {
+       "zeile": "W2_STAD_MAX_0285",
+       "sprecher": "MAX",
+       "blasen": [
+        "W2_STAD_MAX_0285"
+       ],
+       "bedingung": [
+        {
+         "art": "hat_nicht",
+         "gegenstand": "sandalen"
+        }
+       ]
+      },
+      {
        "zeile": "W2_STAD_MAX_0290",
        "sprecher": "MAX",
        "blasen": [
@@ -5863,7 +5876,8 @@
      "zeile": "W2_NIL_MAX_0725",
      "sprecher": "MAX",
      "blasen": [
-      "W2_NIL_MAX_0725"
+      "W2_NIL_MAX_0725",
+      "W2_NIL_MAX_0725_2"
      ],
      "mal": 2,
      "raum": "nil_delta"
@@ -8435,6 +8449,12 @@
      "blasen": [
       "W2_SPHX_MAX_0545"
      ],
+     "bedingung": [
+      {
+       "art": "vor",
+       "raetsel": "R9"
+      }
+     ],
      "mal": 2
     },
     {
@@ -8444,7 +8464,13 @@
       "W2_RING_MAX_0030",
       "W2_RING_MAX_0030_2"
      ],
-     "bedingung_text": "liest die Konter vor",
+     "bedingung": [
+      {
+       "art": "nach",
+       "raetsel": "R9"
+      }
+     ],
+     "bedingung_text": "liest die Konter vor (Prüffund 417: vorher kommt 0545)",
      "mal": 2
     }
    ],

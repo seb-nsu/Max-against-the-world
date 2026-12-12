@@ -14,6 +14,7 @@ werte:
 
 # Schalter und Werte der Rätsellogik (game/skripte/welt_2.gd), die keinem Rätselschritt gehören
 weitere_schalter:
+  - W2_HERMES_BUERO_GESAGT   # Hermes hat am Nil vom anderen Büro erzählt (0970); im Amt dann 0332 statt 0330 (Prüffund 415)
   - W2_WECHSEL_FREI          # Figurenwechsel frei (Ankunft im Nil-Delta)
   - W2_FAHRTEN               # Wert: Zahl der Fährfahrten (Opas Papyrus nach der ersten)
   - W2_SOBEK_FOLGT           # Sobek kriecht Pixel hinterher (Gefolge im Götter-Duell), bis 2b

@@ -7841,8 +7841,7 @@
      "blasen": [
       "W3_TUER_MAX_0150"
      ],
-     "bedingung_text": "Animation Code-Sicht einschalten, Code-Sicht freigeschaltet",
-     "mal": 2,
+     "bedingung_text": "direkt nach 0130 oder nach 0260 am Büroturm-Eingang, Animation Code-Sicht einschalten, Code-Sicht freigeschaltet",
      "raum": "stadtstrasse"
     },
     {
@@ -8767,24 +8766,6 @@
      ],
      "mal": 2,
      "zustand": "vereist"
-    },
-    {
-     "zeile": "W3_INV_MAX_0130",
-     "sprecher": "MAX",
-     "blasen": [
-      "W3_INV_MAX_0130"
-     ],
-     "zustand": "gluehend"
-    },
-    {
-     "zeile": "W3_INV_PIX_0135",
-     "sprecher": "PIX",
-     "blasen": [
-      "W3_INV_PIX_0135",
-      "W3_INV_PIX_0135_2"
-     ],
-     "mal": 2,
-     "zustand": "gluehend"
     },
     {
      "zeile": "W3_BAS_PIX_1170",

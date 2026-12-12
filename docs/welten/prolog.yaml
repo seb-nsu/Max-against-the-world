@@ -4,6 +4,7 @@ skript_praefix: [P0, SYS]    # SYS_ERS_*: Ersatzpool für das ganze Spiel (steht
 sonder_codes: [HINT, ERS, WDH, PLA, INV, ABS]   # PLA: Plauder-Pool; ABS: Gespräch erschöpft; P0_HINT_*: Hilfe-Pfote; ERS: Ersatzpool; WDH: Wiederholungs-Pool fürs Ansehen; INV: Inventar ansehen
 sonder_sprecher: [NAR]       # Regie- und Animationszeilen ohne Sprecher
 weitere_schalter:             # Hilfsschalter und -werte ohne eigenes Rätsel (05-spielsysteme.md, Speichern)
+  - P0_WERBEBLOCK_GEHOERT     # Opas Werbeblock-Erklärung gehört (1140 oder 1320); sonst kommt sie vor der ersten Reise (Prüffund 86)
   - P0_SCHNEE_GESEHEN         # erstes Ansehen des rauschenden Zapp-O-Mat gespielt (0420–0440)
   - P0_PIXEL_WECKVERSUCHE     # Wert: Zahl der Weckversuche vor P1 (Opa kommentiert beim zweiten)
   - P0_DRAHTKLEIDERBUEGEL     # Wert: gerade oder antenne
@@ -73,7 +74,7 @@ figuren:
 gegenstaende:
   - id: thunfischdose
     name: Thunfischdose
-    herkunft: treppenhaus            # steckt in Opas Mantel „man weiß ja nie“
+    herkunft: treppenhaus            # liegt im Karton unter der Treppe
     zustaende: [zu, offen, leer]     # nach P1 leer; reist leer weiter
     verwendet_in: [P1]               # danach Welt 1 R1c, Welt 2 Wunderding
     reist_mit: true                  # Pflichtfach

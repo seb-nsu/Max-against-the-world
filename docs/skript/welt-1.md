@@ -1183,7 +1183,7 @@ Weg A: Leuchttrank und Ketchup. Fehlversuche inklusive.
 | W1\_BERG\_GRI\_0550 | Grimmzahn | Jetzt der Vertrag. Blut. Hier unten, neben dem Kreuz. | hält den Tarifvertrag hin |
 | W1\_BERG\_GRI\_0560 | Grimmzahn | Erst Licht, dann Blut. Wir sind traditionell. | Ketchup auf Grimmzahn vor dem Leuchttrank |
 | W1\_BERG\_MAX\_0570 | Max | Unterschrift. In Rot, schön dickflüssig. Solange keiner dran riecht, passt das. | Ketchup auf Tarifvertrag |
-| W1\_BERG\_GRI\_0580 | Grimmzahn | Riecht nach … Sieg. Angenommen! | schnuppert, unterschreibt selbst mit dem Daumen, den er nicht hat |
+| W1\_BERG\_GRI\_0580 | Grimmzahn | Riecht nach … Sieg. Angenommen! | schnuppert, unterschreibt sichtbar mit dem wiedergefundenen Daumen (0520, Prüffund 252) |
 | W1\_BERG\_PIX\_0590 | Pixel | Er hat Ketchup als Blut akzeptiert. // Ich habe gerade mehr Respekt vor Goblins verloren, als ich jemals hatte, und das ist eine beachtliche Leistung. | Weg A gewählt; weiter mit 0610 |
 | W1\_BERG\_GRI\_0600 | Grimmzahn | Fisch? Wir sind Goblins, keine Möwen. | Thunfischdose auf Grimmzahn |
 | W1\_BERG\_GRI\_0605 | Grimmzahn | Ein Zauberstab! Zauberer! Noch so einer! Weg damit, ich hab schlechte Erfahrungen! | Kochlöffel-Zauberstab auf Grimmzahn |
@@ -1234,7 +1234,7 @@ Rätsel 11, Teil 2. Drei verzauberte Besen fegen feste Routen (gerade, Zickzack,
 | W1\_TURM\_MAX\_0095 | Max | Die Besen sind verzaubert. Jetzt müsste ein alter Meister mit Hut reinkommen und „Halt“ rufen. Kommt aber keiner. | Ansehen: Besen, zweites Mal |
 | W1\_TURM\_PIX\_0100 | Pixel | Er sieht mich an. Genauer gesagt sieht er mein Fell an. // Ich fühle mich gleichzeitig wie Beute und wie Werkzeug, und keins von beidem steht mir. | Ansehen: Besen, Pixel |
 | W1\_TURM\_PIX\_0105 | Pixel | Er hat schon wieder mein Fell angesehen. Wenn er mich erwischt, bin ich danach sehr glatt. // Und sehr wütend. Ich weiß nicht, welches von beiden ihm mehr Sorgen machen sollte. | Ansehen: Besen, Pixel, zweites Mal |
-| W1\_TURM\_MAX\_0110 | Max | Eine Wendeltreppe nach oben. Die Besen lassen keinen durch, nicht mal Zeldina mit ihrem Karton. | Ansehen: Treppe nach oben; vor Lösung |
+| W1\_TURM\_MAX\_0110 | Max | Eine Wendeltreppe nach oben. Die Besen lassen keinen durch, nicht mal Zeldina mit ihrem Karton. | Ansehen: Treppe nach oben; vor Lösung, mit Zeldina |
 | W1\_TURM\_MAX\_0115 | Max | Auf der dritten Stufe sitzt ein Besen und guckt runter. Er hält Wache, mit Borsten. | Ansehen: Treppe nach oben, zweites Mal; vor Lösung |
 | W1\_TURM\_MAX\_0120 | Max | Eine Tür, einen Spalt offen. Eine Abstellkammer, also genau da, wo Gerümpel hingehört. Oder Besen. | Ansehen: Kammertür |
 | W1\_TURM\_MAX\_0125 | Max | Durch den Spalt seh ich Staub, sehr viel Staub. Die Kammer ist eine einzige Einladung für alles, was fegt. | Ansehen: Kammertür, zweites Mal |
@@ -1274,7 +1274,7 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_SMA\_0010 | Smaugi | Nicht anfassen! Das … das ist alles noch gut. | Szene, Ankunft; Staubwedel erhoben |
 | W1\_SMAU\_MAX\_0020 | Max | Ein Drache mit Kopftuch, der vor einem Haufen Gerümpel sitzt. Das hab ich mir anders vorgestellt. |  |
 | W1\_SMAU\_SMA\_0030 | Smaugi | Seit die Besen da sind, finde ich alles. Das ist noch schlimmer. | seufzt, Rauchwölkchen |
-| W1\_SMAU\_HUM\_0040 | Humbert | Fondue-Lieferung für eine Einweihung! Wer hat bestellt? | kommt die Treppe hoch, Topf in den Armen |
+| W1\_SMAU\_HUM\_0040 | Humbert | Fondue-Lieferung für eine Einweihung! Wer hat bestellt? | kommt die Treppe hoch, Topf in den Armen; mit 0050 nur, wenn Zeldina da ist, sonst beim ersten Betreten danach (Prüffund 787) |
 | W1\_SMAU\_ZEL\_0050 | Zeldina | Ich. Vorsichtshalber. |  |
 | W1\_SMAU\_GRI\_0060 | Grimmzahn | Ich besichtige meinen Arbeitsplatz. Es ist eine Katastrophe. Ich liebe sie. | Weg B |
 | W1\_SMAU\_GRI\_0070 | Grimmzahn | Keiner hat mich gefragt! Ich beschwere mich trotzdem. Formal. Schriftlich. Mit Ketchup. | Weg A |
@@ -1285,9 +1285,9 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_PIX\_0095 | Pixel | Ich habe darüber nachgedacht. Drei Minuten sind zu lang, zweieinhalb sind richtig. // Ich bin Feinschmecker, und Feinschmecker irren sich nur beim Essen anderer Leute. | Ansehen: Drachenei, Pixel, zweites Mal; Andeutung Finale |
 | W1\_SMAU\_MAX\_0100 | Max | Gold, haufenweise. Und er sitzt darauf, als wäre es ein Sitzsack. | Ansehen: Goldhaufen |
 | W1\_SMAU\_MAX\_0105 | Max | Eine Münze rollt den Haufen runter, und Smaugi zuckt. Ich wette, er zählt sie sogar im Schlaf. | Ansehen: Goldhaufen, zweites Mal |
-| W1\_SMAU\_MAX\_0110 | Max | Ein schiefer Kronleuchter. Zeldina misst schon die Decke aus. | Ansehen: Kronleuchter |
-| W1\_SMAU\_MAX\_0108 | Max | Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch. | Kronleuchter ansehen ohne W1_ZELDINA_FOLGT |
-| W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal |
+| W1\_SMAU\_MAX\_0110 | Max | Ein schiefer Kronleuchter. Zeldina misst schon die Decke aus. | Ansehen: Kronleuchter, mit Zeldina |
+| W1\_SMAU\_MAX\_0108 | Max | Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch. | Ansehen: Kronleuchter, ohne Zeldina |
+| W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal, mit Zeldina |
 | W1\_SMAU\_MAX\_0120 | Max | Ein Bündel rostiger Schwerter ohne Namen. Für Humbert wäre das ein Tierheim voller Welpen. | Ansehen: Schwerter-Bündel |
 | W1\_SMAU\_MAX\_0125 | Max | An einem Schwert hängt noch ein Preisschild: „Wie neu.“ Es ist nicht wie neu, es ist wie alt. | Ansehen: Schwerter-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0130 | Max | Alte Fackeln, ausgebrannt. Für die Goblins sind die trotzdem noch besser als ihre eigenen. | Ansehen: Fackel-Bündel |

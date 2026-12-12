@@ -6965,7 +6965,7 @@
        "blasen": [
         "W1_TURM_MAX_0110"
        ],
-       "bedingung_text": "vor Lösung"
+       "bedingung_text": "vor Lösung, mit Zeldina"
       },
       {
        "zeile": "W1_TURM_MAX_0115",
@@ -7569,7 +7569,16 @@
        "sprecher": "MAX",
        "blasen": [
         "W1_SMAU_MAX_0110"
-       ]
+       ],
+       "bedingung_text": "mit Zeldina"
+      },
+      {
+       "zeile": "W1_SMAU_MAX_0108",
+       "sprecher": "MAX",
+       "blasen": [
+        "W1_SMAU_MAX_0108"
+       ],
+       "bedingung_text": "ohne Zeldina"
       },
       {
        "zeile": "W1_SMAU_MAX_0115",
@@ -7577,6 +7586,7 @@
        "blasen": [
         "W1_SMAU_MAX_0115"
        ],
+       "bedingung_text": "mit Zeldina",
        "mal": 2
       }
      ],
