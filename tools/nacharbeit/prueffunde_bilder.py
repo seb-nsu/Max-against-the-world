@@ -446,6 +446,65 @@ def nr_49():
         teil[fehler] = teil[iy[fehler], ix[fehler]]
 
 
+def nr_44():
+    """Vereiste Energiezelle im Kern: der Reif war weiß auf weißer Wand und las sich als grauer Stab. In der
+    oberen Hälfte des Glases wird der Reif hellcyan (Halbtöne kühler Mittelton), an der Fassung sitzen zwei
+    kleine Eiskristalle."""
+    a = bild("game/grafik/hintergruende/w3_bg_kern_vereist_v02.png")
+    feld = a[166:197, 309:331]
+    h = hell(feld)
+    feld[h >= 225, :3] = (176, 228, 242)
+    feld[(h >= 130) & (h < 225), :3] = (110, 190, 222)
+    farben = {"c": (70, 160, 205), "w": (176, 228, 242), "k": (5, 7, 20)}
+    _muster(a, 304, 209, ["..k.", ".kwk", "kwck", "kcck", ".kk."], farben)       # Kristall links an der Fassung
+    _muster(a, 331, 210, [".k..", "kwk.", "kcwk", "kcck", ".kk."], farben)       # rechts
+
+
+def nr_42():
+    """Finale Dachboden, Bodenluke: zwischen finale und finale2 wanderte die Riegelgruppe nach links, der
+    Lukenumriss lag anders. Jetzt hat finale2 den Riegel und die Luke aus finale (gemeinsame Grundplatte),
+    abgedunkelt mit dem Helligkeitsverhältnis beider Bilder (in finale2 brennt kein warmes Licht), am Rand
+    weich in finale2 übergeleitet und auf dessen Farben gerechnet. Die Lampe bleibt die ausgeschaltete aus
+    finale2 (die blinkende Lampe ist ein Effekt im Layout, pos 507/290)."""
+    from scipy import ndimage
+    an = bild("game/grafik/hintergruende/w0_bg_dachboden_finale_v01.png")[..., :3].astype(float)
+    b = bild("game/grafik/hintergruende/w0_bg_dachboden_finale2_v01.png")
+    bn = b[..., :3].astype(float)
+    weich = lambda x: np.stack([ndimage.gaussian_filter(x[..., c], 10) for c in range(3)], -1) + 1  # noqa: E731
+    dunkel = weich(bn) / weich(an)
+    kern = np.zeros(an.shape[:2])
+    kern[272:336, 418:620] = 1
+    w = np.clip(ndimage.gaussian_filter(kern, 5) * 2, 0, 1)
+    m = w > 0.02
+    neu = w[m, None] * np.clip(an[m] * dunkel[m], 0, 255) + (1 - w[m, None]) * bn[m]
+    pal = np.unique(bn.reshape(-1, 3), axis=0)
+    idx = np.concatenate([((neu[i:i + 4000, None, :] - pal[None]) ** 2).sum(-1).argmin(1)
+                          for i in range(0, len(neu), 4000)])
+    lampe = bn[268:298, 496:522].copy()
+    b[..., :3][m] = pal[idx].astype(np.uint8)
+    b[268:298, 494:520, :3] = lampe.astype(np.uint8)
+
+
+def nr_68():
+    """Finale Dachboden (beide Fassungen): der Ohrensessel war graubeige statt olivgrün wie im Prolog. Im Umriss
+    des Sessels (Staubsauger, Umrisslinien und sehr dunkle Pixel ausgenommen) bekommt jeder Pixel den
+    Olivton des Prolog-Sessels (Farbton 45°, Sättigung ×1,2), Helligkeit und Schattierung bleiben."""
+    from PIL import ImageDraw
+    umriss = [(488, 157), (495, 155), (538, 156), (543, 160), (547, 166), (547, 205), (540, 211), (527, 226),
+              (521, 240), (518, 256), (505, 253), (475, 253), (463, 256), (461, 248), (458, 225), (454, 214),
+              (456, 204), (463, 201), (487, 201), (487, 165)]
+    maske = Image.new("L", (640, 360), 0)
+    ImageDraw.Draw(maske).polygon(umriss, fill=1)
+    m = np.asarray(maske).astype(bool)
+    for name in ("w0_bg_dachboden_finale_v01", "w0_bg_dachboden_finale2_v01"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        hsv = np.asarray(Image.fromarray(a[..., :3]).convert("HSV")).astype(float)
+        sel = m & (a[..., 0] >= a[..., 2]) & (hsv[..., 1] < 0.6 * 255) & (hsv[..., 2] > 45)
+        hsv[..., 0][sel] = 45 / 360 * 255
+        hsv[..., 1][sel] = np.clip(hsv[..., 1][sel] * 1.2, 0, 255)
+        a[..., :3][sel] = np.asarray(Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB"))[sel]
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
