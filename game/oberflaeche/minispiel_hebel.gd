@@ -12,14 +12,14 @@ extends CQMinispiel
 const FENSTER := Rect2(0, 254, 640, 106)
 const BILD := Rect2(0, 0, 640, 360)
 ## Hebel in der Szene: links vor der Sprunggrube des Stadions
-const DREHPUNKT := Vector2(112, 206)
-const ARM := 80.0
+const DREHPUNKT := Vector2(148, 210)
+const ARM := 62.0
 ## Sprunggrube im Hintergrundbild (innen) und die Fahne, hinter der Max landen soll
 const GRUBE_X := 196.0
 const GRUBE_BREITE := 236.0
 const BODEN_Y := 236.0
-## Archimedes steht rechts vor dem Kampfrichterzelt (links verdeckte ihn der Korb)
-const ARCHIMEDES_X := 484.0
+## Archimedes steht links hinter dem Korb und grübelt mit dem Zirkel (Blick zum Hebel und zur Grube)
+const ARCHIMEDES_X := 36.0
 ## Neigung des Balkens je Winkelstufe (Grad): Der Korb hinten steht höher, je steiler
 const NEIGUNG := [10.0, 22.0, 34.0]
 const FELD := 30
@@ -30,8 +30,8 @@ const GRUBE := Color("c49a52")
 const HOLZ := Color("8b5a2b")
 ## Hintergrund: Ausschnitt aus dem Stadion, Maßstab der gemalten Figuren
 const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
-## Maßstab wie im Stadion an der Sprunggrube (Tiefe 0,8 bis 1,0, dort 0,82)
-const MASS := 0.82
+## Maßstab der Figuren: etwas kleiner als im Raum, damit Zelt und Grube dazu passen (Sebastian 12.12.)
+const MASS := 0.64
 const KORB_FARBE := Color("b0895a")
 const KORB_DUNKEL := Color("6e5134")
 
@@ -244,14 +244,14 @@ func _zeichnen() -> void:
 		),
 		Color("e43b44")
 	)
-	# Archimedes schaut rechts vor dem Kampfrichterzelt zu
-	schatten(b, Vector2(ARCHIMEDES_X, boden), 56.0)
+	# Archimedes grübelt links neben dem Hebel
+	schatten(b, Vector2(ARCHIMEDES_X, boden), 46.0)
 	figur_bild(
 		b,
 		Vector2(ARCHIMEDES_X, boden),
 		"archimedes",
-		"idle",
-		takt("archimedes", "idle"),
+		"gruebeln",
+		takt("archimedes", "gruebeln"),
 		198.0 * MASS
 	)
 	# Balken: vor dem Absprung steht der Korb hinten hoch, danach schlägt er um
@@ -289,7 +289,7 @@ func _zeichnen() -> void:
 		var ziel_x := lerpf(start.x, GRUBE_X + GRUBE_BREITE * _flug_ziel, _flug)
 		var hoehe := sin(PI * _flug) * (24.0 + 70.0 * _flug_ziel)
 		max_pos = Vector2(ziel_x, lerpf(start.y, boden, _flug) - hoehe)
-		schatten(b, Vector2(ziel_x, boden), 56.0, 0.2 + 0.2 * _flug)
+		schatten(b, Vector2(ziel_x, boden), 46.0, 0.2 + 0.2 * _flug)
 		var bilder := 17
 		figur_bild(
 			b, max_pos, "max", "katapult", mini(int(_flug * bilder), bilder - 1), 200.0 * MASS

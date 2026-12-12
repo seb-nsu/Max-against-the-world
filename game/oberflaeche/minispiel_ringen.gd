@@ -20,8 +20,8 @@ const MAX_X := 76.0
 const PIXEL_X := 24.0
 const FIGUR_GROESSE := Vector2(28, 58)
 ## Maßstab der gemalten Figuren (Bogenhöhe 200 -> 64 Pixel)
-## Maßstab wie im Stadion an der Sprunggrube (Tiefe 0,8 bis 1,0, dort 0,82)
-const MASS := 0.82
+## Maßstab der Figuren: etwas kleiner als im Raum, damit Zelt und Grube dazu passen (Sebastian 12.12.)
+const MASS := 0.64
 const GOLD := Color("fee761")
 const HIMMEL := Color("9fd3e8")
 const SAND := Color("d6b46a")
@@ -36,8 +36,6 @@ const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
 ## 50 Pixel Himmel oben weggelassen, damit die Grube über dem Konter-Panel liegt
 const STADION_AUSSCHNITT := Rect2(130, 50, 640, 310)
 const KREIDE := Color(1, 1, 1, 0.75)
-const STEIN := Color("d9cdb0")
-const STEIN_DUNKEL := Color("9c8a6c")
 const PUBLIKUM_BILD := Vector2(90, 81)
 const PUBLIKUM_POS := Vector2(520, 100)
 
@@ -240,17 +238,25 @@ func _zeichnen() -> void:
 			10,
 			GOLD if l == ringen.linie else KREIDE
 		)
-	# Mauer: niedrige Steinbrüstung wie die Einfassung der Bahn
+	# Mauer: die Steinkante am Ende der Grube (im Bild); leuchtet golden, wenn Cicero darüber muss
 	var glanz := minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0)
-	for j in 3:
-		var stein := Rect2(MAUER_X - 2 + j * 2, BODEN - 32 + j * 12, 16, 12)
-		a.draw_rect(stein, STEIN.lerp(GOLD, glanz))
-		a.draw_rect(stein, STEIN_DUNKEL, false, 1.0)
+	if glanz > 0.0:
+		a.draw_colored_polygon(
+			PackedVector2Array(
+				[
+					Vector2(MAUER_X - 4, BODEN - 30),
+					Vector2(MAUER_X + 8, BODEN - 30),
+					Vector2(MAUER_X + 6, BODEN + 12),
+					Vector2(MAUER_X - 6, BODEN + 12)
+				]
+			),
+			Color(GOLD, 0.6 * glanz)
+		)
 	if _schlaf:
 		publikum_zeichnen(a)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
 	var pix := "schlafen" if _schlaf else "idle"
-	schatten(a, Vector2(PIXEL_X, BODEN + 6), 60.0)
+	schatten(a, Vector2(PIXEL_X, BODEN + 6), 48.0)
 	figur_bild(a, Vector2(PIXEL_X, BODEN + 6), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
 	if _schlaf:
 		a.draw_string(
@@ -262,13 +268,13 @@ func _zeichnen() -> void:
 			10,
 			Color.WHITE
 		)
-	schatten(a, Vector2(MAX_X, BODEN), 60.0)
+	schatten(a, Vector2(MAX_X, BODEN), 48.0)
 	figur_bild(a, Vector2(MAX_X, BODEN), "max", "idle", takt("max", "idle"), 200.0 * MASS)
 	var kippt := 0.0
 	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:
 		kippt = 0.25 * signf(_x_der_linie(ringen.linie) - _cicero_x)  # stolpert in Laufrichtung
 	var cic := "rede" if kippt == 0.0 else "idle"
-	schatten(a, Vector2(_cicero_x, BODEN), 60.0)
+	schatten(a, Vector2(_cicero_x, BODEN), 48.0)
 	figur_bild(
 		a, Vector2(_cicero_x, BODEN), "cicero", cic, takt("cicero", cic), 200.0 * MASS, true, kippt
 	)
