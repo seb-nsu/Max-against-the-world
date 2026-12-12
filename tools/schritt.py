@@ -55,13 +55,14 @@ FEST = {
     ("pixel", "gehen_hinten"): (40, "Weg nach hinten: wie gehen_vorn (CX-2)"),
     # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
     # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
-    ("max", "gehen_vorn"): (72, "Weg nach vorn: wie walk, damit langsame Wege die Beine verlangsamen"),
+    ("max", "gehen_vorn"): (108, "Weg nach vorn: neuer Gang 12.12.2026 mit 90 ms je Bild; 108 px hält wie walk "
+                              "150 px/s bei Beinfaktor 1 (Sebastian: mit 60 ms zu schnell)"),
     ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
     ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
                                      "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
-    ("max_kaesemann", "gehen_vorn"): (72, "wie Max"),
+    ("max_kaesemann", "gehen_vorn"): (108, "wie Max"),
     ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
-    ("max_pilz", "gehen_vorn"): (72, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
+    ("max_pilz", "gehen_vorn"): (108, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }

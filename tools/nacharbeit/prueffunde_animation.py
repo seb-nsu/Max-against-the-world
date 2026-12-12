@@ -149,7 +149,7 @@ def nr_812():
     Haar (Handblock 1–2 px auf und ab, Handgelenk wächst mit), Rückweg über 3 vor 2."""
     b = bogen("opa")
     c3 = b.get("kopf_kratzen", 3)
-    x0, x1, y0, y1 = 100, 113, 24, 42
+    x0, x1, y0, y1 = 99, 108, 24, 42      # nur Hand und Finger, das Brillenband (ab x 108) bleibt liegen
     for i, dy in zip((4, 5, 6, 7), (1, 2, 1, 2)):
         n = c3.copy()
         blk = c3[y0:y1, x0:x1]
@@ -238,65 +238,70 @@ def nr_912():
 
 
 def nr_1410():
-    """Pixel im Ziegenfell, gehen (mit Nr 936): Im Ruhebild trägt Pixel einen langen, nach oben geschwungenen Schwanz,
-    in den acht Gehbildern nur einen Stummel; dazu liefen dunkelviolette Linien über Stirn und Wange.
-    Neu: der Schwanz aus dem Ruhebild in jedes Gehbild, am Hinterteil angesetzt (linke Kante in Zeile 30) und mit
-    leichtem Nachschwingen (±1 px); Violett am Kopf in die Farben des Ruhebilds (Lidstrich dunkel, Kragenschatten,
-    Fellschatten). Nr 936 (eckiger Fellblock in Bild 4) liegt im Hinterbein: obere Kante an die Bauchzacken aus 3."""
+    """Pixel im Ziegenfell, gehen (mit Nr 936): Im Ruhebild trägt Pixel einen langen Schwanz, in den Gehbildern nur
+    einen Stummel; dazu violette Linien am Kopf und ein eckiger Fellblock in Bild 4. Sebastian 12.12.: die Beine
+    bewegten sich nur auf der Stelle. Neu: alle acht Gehbilder aus dem Ruhebild S (Schwanz, Kopf und Fell wie S),
+    die vier kurzen Beine einzeln als Gang im Passgang-Takt (hinten nah, vorn nah, hinten fern, vorn fern, je zwei
+    Bilder versetzt): fünf Bilder Stand, der Fuß wandert dabei 12 px nach hinten, drei Bilder Schwung mit
+    Anheben 2–3 px nach vorn. Der Körper federt 1 px. Gemalte Meshy-Versuche (12.12., 81 Credits) hielten die
+    Beine nicht ein, deshalb dieser Weg."""
     b = bogen("pixel_ziege")
     S = b.get("idle", 0)
-    VIOLETT, ORANGE, ROT = (104, 56, 108), (228, 166, 114), (162, 38, 51)
-    sa = S[..., 3] > 0
-    s_links = int(np.nonzero(sa[30])[0].min())
-    schwanz_bis = s_links                     # Spalten links vom Hinterteil im Ruhebild = Schwanz
-    schwanz = S[26:60, :schwanz_bis].copy()
-    schwing = [0, -1, -1, 0, 0, 1, 1, 0]
-    for i in range(8):
-        c = b.get("gehen", i)
-        a = c[..., 3] > 0
-        dx = int(np.nonzero(a[30])[0].min()) - s_links
-        dy = schwing[i]
-        n = c.copy()
-        grenze = schwanz_bis + dx
-        n[36:59, :min(grenze, 24)] = 0        # Stummel weg (die Hinterpfote beginnt frühestens bei x 24)
-        for y in range(schwanz.shape[0]):
-            for x in range(schwanz.shape[1]):
-                if schwanz[y, x, 3] and 0 <= 26 + y + dy < b.H and 0 <= x + dx < b.W:
-                    n[26 + y + dy, x + dx] = schwanz[y, x]
-        # Violett am Kopf
-        kopf = n[:37, 66:]
-        rgb = kopf[..., :3]
-        vi = np.all(rgb == VIOLETT, -1)
-        ys, xs = np.nonzero(vi)
-        neu = rgb.copy()
-        for y, x in zip(ys, xs):
-            unter = tuple(rgb[y + 1, x]) if y + 1 < rgb.shape[0] else None
-            nb = [tuple(rgb[yy, xx]) for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))
-                  if 0 <= yy < rgb.shape[0] and 0 <= xx < rgb.shape[1]]
-            if unter == ORANGE:
-                neu[y, x] = (58, 68, 102)
-            elif ROT in nb:
-                neu[y, x] = (90, 105, 136)
-            else:
-                neu[y, x] = (139, 155, 180)
-        kopf[..., :3] = neu
-        b.put("gehen", i, n)
-    # Nr 936: in Bild 4 endete das Bauchfell mit gerader Kante auf dem dunklen Vorderbein. Wie in 3 und 5 laufen
-    # die Fellzacken jetzt über die Oberkante (je Spalte 1 bis 4 px in der Fellfarbe darüber).
-    c4 = b.get("gehen", 4)
-    zacken = [1, 3, 4, 2, 1, 2, 4, 3]
-    for x in range(58, 84):
-        spalte = c4[38:52, x]
-        dunkel = np.nonzero(np.all(spalte[:, :3] == (90, 105, 136), -1))[0]
-        if not len(dunkel) or dunkel[0] == 0:
-            continue
-        t = 38 + dunkel[0]
-        ueber = c4[t - 1, x]
-        if ueber[3] and ueber[:3].min() >= 139:
-            for y in range(t, t + zacken[x % len(zacken)]):
-                if np.all(c4[y, x, :3] == (90, 105, 136)):
-                    c4[y, x] = ueber
-    b.put("gehen", 4, c4)
+    a = S[..., 3] > 0
+    UMRISS = (38, 43, 68, 255)
+    # Beinzonen im Ruhebild: x von, x bis, erste Beinzeile (darüber Körper), Phase im Zyklus (Bilder), nahe Seite
+    beine = {"hinten_nah": (28, 41, 53, 0, True), "vorn_nah": (75, 86, 53, 2, True),
+             "hinten_fern": (41, 52, 55, 4, False), "vorn_fern": (64, 75, 55, 6, False)}
+    stuecke, ansatz = {}, {}
+    koerper = S.copy()
+    for name, (x0, x1, oben, _, _) in beine.items():
+        m = np.zeros(a.shape, bool)
+        m[oben:, x0:x1] = a[oben:, x0:x1]
+        lab, _ = ndimage.label(m)
+        m = np.isin(lab, [l for l in np.unique(lab[57:]) if l])   # nur Stücke, die bis zum Boden reichen
+        st = np.zeros_like(S)
+        st[m] = S[m]
+        stuecke[name] = st
+        an = np.zeros_like(S)
+        an[oben - 4:oben, x0:x1] = S[oben - 4:oben, x0:x1]       # Ansatz unter dem Fell, liegt hinter dem Körper
+        ansatz[name] = an
+        koerper[m] = 0
+        # Körper unten schließen, wo das Bein abging
+        for x in range(x0, x1):
+            if a[oben - 1, x] and m[oben, x]:
+                koerper[oben, x] = UMRISS
+    stand, schwung, weg = 5, 3, 12   # 12 px Standweg = 24 px je Zyklus, wie Pixels Katzengang (walk_speed 110)
+    hub = [2, 3, 2]
+    federn = [0, -1, -1, 0, 0, -1, -1, 0]
+
+    def lage(name, f):
+        ph = (f - beine[name][3]) % 8
+        if ph < stand:
+            return round(weg / 2 - weg * ph / (stand - 1)), 0
+        k = ph - stand + 1
+        return round(-weg / 2 + weg * k / (schwung + 1)), -hub[k - 1]
+
+    def legen(n, bild, dx, dy, vorne):
+        st = np.roll(np.roll(bild, dx, 1), dy, 0)
+        m = st[..., 3] > 0
+        if not vorne:
+            m &= n[..., 3] == 0
+        n[m] = st[m]
+
+    for f in range(8):
+        n = np.zeros_like(S)
+        k = np.roll(koerper, federn[f], 0)
+        legen(n, k, 0, 0, True)
+        for name in beine:                                   # Ansätze und ferne Beine hinter den Körper
+            dx, dy = lage(name, f)
+            legen(n, ansatz[name], dx, dy, False)
+            if not beine[name][4]:
+                legen(n, stuecke[name], dx, dy, False)
+        for name in ("hinten_nah", "vorn_nah"):              # nahe Beine vor den Körper
+            dx, dy = lage(name, f)
+            legen(n, stuecke[name], dx, dy, True)
+        b.put("gehen", f, n)
+    b.anim("gehen")["ms"] = 30       # wie Pixels walk; CQFigur passt das Beintempo über schritt_px an
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
