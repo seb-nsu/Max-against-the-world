@@ -348,6 +348,17 @@ def _entsprenkeln(c, palette):
         hell = feld[feld.sum(1) >= 200]
         if len(hell):
             n[y, x, :3] = np.median(hell, 0).astype(np.uint8)
+    # Innere Linien (Sebastian 12.12. 16:27: dunkle Ränder an Armen, Beinen, Gesicht, Kännchen, Wedel und
+    # Stacheln störten): fast schwarze Pixel im Inneren werden eine dunklere Stufe der Nachbarfarbe, wie im
+    # gemalten Ruhebild; nur der Außenumriss bleibt dunkel.
+    rgb = n[..., :3].astype(int)
+    dunkel = a & (rgb.sum(2) < 200)
+    aussen = a & ~ndimage.binary_erosion(a, np.ones((3, 3)))
+    for y, x in zip(*np.nonzero(dunkel & ~aussen)):
+        feld = rgb[max(0, y - 2):y + 3, max(0, x - 2):x + 3].reshape(-1, 3)
+        hell = feld[feld.sum(1) >= 200]
+        if len(hell):
+            n[y, x, :3] = (np.median(hell, 0) * 0.62).astype(np.uint8)
     pal = palette.astype(int)
     farben = n[..., :3].reshape(-1, 3).astype(int)
     idx = np.argmin(((farben[:, None, :] - pal[None, :, :]) ** 2).sum(2), 1)
@@ -370,6 +381,10 @@ def nr_944():
             c = _verschieben(c, 23)
         c = _verschieben(c, -5)
         b.put("kram_hergeben", i, _entsprenkeln(c, palette))
+    # Bild 3: die Hand geht zur Brust, der Wedel hing ohne Griff vor dem Bauch (Codex-Fund, Sebastian 16:27
+    # „der Wischmop schwebt“). Bild 3 fällt aus der Folge, 4 hält den Wedel mit der Hand.
+    a = b.anim("kram_hergeben")
+    a["folge"] = [4 if i == 3 else i for i in a["folge"]]
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}

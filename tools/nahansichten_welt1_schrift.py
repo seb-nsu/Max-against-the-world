@@ -139,15 +139,23 @@ def alle(sprache):
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
     KREIDE = (255, 255, 255)
-    SCHATTEN = (150, 136, 170)
+    SCHATTEN = (92, 60, 128)      # Prüffund Nr 12/387 (12.12.): kräftige violette Unterkante statt Blassviolett
     KREIDE2 = (196, 186, 214)
     f = font(18)
     for dx in range(0, 46, 4):                                   # weggewischter Anfang: Kreideschlieren
         d.line((282 + dx, 196 - (dx % 8) // 4, 286 + dx, 192), fill=KREIDE2)
-    for (ox, oy, c) in ((1, 1, SCHATTEN), (0, 0, KREIDE)):
+    for (ox, oy, c) in ((0, 1, SCHATTEN), (1, 1, SCHATTEN), (0, 0, KREIDE)):
         d.text((334 + ox, 180 + oy), T["kritzelei"], font=f, fill=c)
     # Strichmännchen ohne Nase rechts unter dem Text
     x, y = 492, 224
+    schatten_strich = ImageDraw.Draw(im)   # dieselbe Unterkante für das Männchen, 1 px nach rechts unten
+    for (ox, oy) in ((1, 1),):
+        sx, sy = x + ox, y + oy
+        schatten_strich.ellipse((sx - 6, sy - 6, sx + 6, sy + 6), outline=SCHATTEN, width=1)
+        schatten_strich.line((sx, sy + 6, sx, sy + 26), fill=SCHATTEN, width=1)
+        schatten_strich.line((sx - 9, sy + 13, sx + 9, sy + 13), fill=SCHATTEN, width=1)
+        schatten_strich.line((sx, sy + 26, sx - 7, sy + 38), fill=SCHATTEN, width=1)
+        schatten_strich.line((sx, sy + 26, sx + 7, sy + 38), fill=SCHATTEN, width=1)
     d.ellipse((x - 6, y - 6, x + 6, y + 6), outline=KREIDE, width=1)
     d.line((x, y + 6, x, y + 26), fill=KREIDE, width=1)
     d.line((x - 9, y + 13, x + 9, y + 13), fill=KREIDE, width=1)

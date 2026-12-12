@@ -60,7 +60,7 @@
    "bilder": 8,
    "ms": 120,
    "schleife": true,
-   "schritt_px": 86
+   "schritt_px": 58
   },
   "gehen_hinten": {
    "von": 30,
