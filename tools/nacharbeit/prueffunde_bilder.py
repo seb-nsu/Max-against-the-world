@@ -507,19 +507,19 @@ def nr_68():
 
 def nr_47():
     """Testkammer 2 (beide Fassungen): Kritzelei und Regeltafel bestanden nur aus Wellen und Punkten. Jetzt steht
-    links neben der Kritzelei ein eigenes Zeichen (Torte mit drei Kerzen, die Kuchenbotschaft) und oben auf der
+    links neben der Kritzelei ein eigenes Zeichen (durchgestrichene Torte mit Kerze, wie auf der Nahansicht) und oben auf der
     Regeltafel eine große fette 3 (Regel 3). Wortlaut weiter über die Nahansicht."""
-    torte = ["...k...k...k...",
-             "...k...k...k...",
-             "..kkk.kkk.kkk..",
+    torte = ["k......k......k",          # Torte mit Kerze, durchgestrichen wie auf der Nahansicht
+             ".k.....k.....k.",
+             "..k...kkk...k..",
              ".kkkkkkkkkkkkk.",
-             ".k...........k.",
+             ".k..k.....k..k.",
              ".k.k.k.k.k.k.k.",
-             ".kk.k.k.k.k.kk.",
-             ".k...........k.",
+             ".kk.k.kkk.k.kk.",
+             ".k....k.k....k.",
              ".kkkkkkkkkkkkk.",
-             ".k...........k.",
-             ".k...........k.",
+             ".k.k.......k.k.",
+             ".kk.........kk.",
              "kkkkkkkkkkkkkkk"]
     drei = ["kkkkkk", "kkkkkk", "....kk", "..kkkk", "..kkkk", "....kk", "....kk", "kkkkkk", "kkkkkk"]
     for name in ("w3_bg_testkammer_2_v02", "w3_bg_testkammer_2_laser_gestoert_v02"):
