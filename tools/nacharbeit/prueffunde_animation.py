@@ -484,6 +484,20 @@ def nr_815():
         b.put(an, 1, f)
 
 
+def nr_801():
+    """Opa zuendkapsel_hoch (Nr 801): Bild 1 blickte nach links, Bild 0 nach rechts; der Wechsel drehte ihn um.
+    Bild 1 spiegeln und die Mitte der Füße auf die von Bild 0 stellen."""
+    b = bogen("opa")
+    f0, f1 = b.get("zuendkapsel_hoch", 0), b.get("zuendkapsel_hoch", 1)[:, ::-1].copy()
+
+    def fussmitte(c):
+        xs = np.nonzero(c[-6:, :, 3].any(0))[0]
+        return (xs.min() + xs.max()) / 2.0
+
+    dx = int(round(fussmitte(f0) - fussmitte(f1)))
+    b.put("zuendkapsel_hoch", 1, _verschieben(f1, dx))
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
