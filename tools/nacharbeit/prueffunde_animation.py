@@ -417,6 +417,55 @@ def _zopf_stelle(c, tm):
     return best
 
 
+def _taschentuch(c):
+    """Moderworts linke Hand mit Taschentuch (Sebastian 12.12.: Hand und Tuch lasen sich als eine Masse, beide in
+    Hautfarbe). Der helle Fleck unten am linken Ärmel wird geteilt: oberste zehn Zeilen bleiben Hand und bekommen
+    Fingerglieder, darunter wird er ein weißes Tuch mit grauen Falten, dazwischen eine Kontur."""
+    G, F = np.array([186, 200, 175]), np.array([150, 159, 145])
+    W1, W2, K = np.array([236, 234, 228]), np.array([190, 188, 202]), np.array([24, 20, 37])
+    o = c.copy()
+    rgb, al = c[..., :3], c[..., 3] > 0
+    m = al & ((rgb == G).all(-1) | (rgb == F).all(-1))
+    m[:130] = False
+    m[:, 145:] = False
+    lab, n = ndimage.label(m, np.ones((3, 3)))
+    teile = []
+    for j in range(1, n + 1):
+        ys, xs = np.nonzero(lab == j)
+        if len(ys) < 25 or (ys.min() < 138 and xs.min() >= 128 and len(ys) < 60):   # Hand am Stab
+            continue
+        teile.append((xs.min(), lab == j))
+    if any(x < 118 for x, _ in teile):
+        teile = [t for t in teile if t[0] < 118]
+    if not teile:
+        return o
+    blob = np.any([t for _, t in teile], 0)
+    ys, xs = np.nonzero(blob)
+    y0, x1, x2 = ys.min(), xs.min(), xs.max()
+    hand = blob & (np.arange(c.shape[0])[:, None] <= y0 + 9)
+    tuch = blob & ~hand
+    o[tuch & (rgb == G).all(-1), :3] = W1
+    o[tuch & (rgb == F).all(-1), :3] = W2
+    for y in range(y0 + 10, ys.max() + 1):          # dunkle Flecken mitten im Tuch werden Faltenschatten
+        for x in range(x1, x2 + 1):
+            if tuch[y, x] or not al[y, x] or not (rgb[y, x] == K).all():
+                continue
+            if tuch[y, max(x - 3, 0):x].any() and tuch[y, x + 1:x + 4].any() and (
+                    tuch[max(y - 2, 0):y, x].any() or tuch[y + 1:y + 3, x].any()):
+                o[y, x, :3] = W2
+    for y in range(y0 + 8, y0 + 11):                # Kontur zwischen Hand und Tuch
+        for x in range(x1, x2 + 1):
+            if hand[y, x] and tuch[y + 1, x]:
+                o[y, x, :3] = K
+    hx = np.nonzero(hand[y0 + 7])[0]                # Fingerglieder
+    if len(hx) >= 6:
+        for x in range(hx.min() + 2, hx.max() - 1, 3):
+            for y in (y0 + 6, y0 + 7):
+                if hand[y, x] and hand[y, x - 1] and hand[y, x + 1]:
+                    o[y, x, :3] = K
+    return o
+
+
 def nr_379():
     """Moderwort eigenständiger: Büschel nach oben abgewinkelt mit violettem Band, helle Rückenkante an der Robe."""
     b = bogen("moderwort")
@@ -452,7 +501,7 @@ def nr_379():
         rand2[:, 1:] = rand[:, :-1]
         c[ist_robe, :3] = neu_robe
         c[(rand | (rand2 & ist_robe)), :3] = hell
-        b.im[:, x:x + b.W] = c
+        b.im[:, x:x + b.W] = _taschentuch(c)
 
 
 def nr_815():
@@ -520,6 +569,102 @@ def nr_802():
         if len(ys):
             f[85 + ys[0], x, :3] = kontur
     b.put("entsetzt", 1, f)
+
+
+def _lose_teile_weg(f, bis=150):
+    """Entfernt kleine Teile, die mit dem Körper nirgends (auch nicht schräg) verbunden sind."""
+    al = f[..., 3] > 0
+    lab, n = ndimage.label(al, structure=np.ones((3, 3)))
+    groesse = ndimage.sum(al, lab, range(1, n + 1))
+    for i, g in enumerate(groesse, start=1):
+        if g < bis:
+            f[lab == i] = 0
+    return f
+
+
+def nr_850():
+    """Opa mehl_lachen, Bild 1 (Nr 850): unter den Schuhen hing ein loser Sohlenstreifen (98 Pixel, eine leere
+    Zeile tiefer). Er fällt weg, die Schuhe darüber sind geschlossen."""
+    b = bogen("opa")
+    b.put("mehl_lachen", 1, _lose_teile_weg(b.get("mehl_lachen", 1)))
+
+
+def nr_851():
+    """Opa suchen, Bild 1 (Nr 851): unter den Händen lag ein abgetrenntes dunkles Stück dicht über dem Boden."""
+    b = bogen("opa")
+    b.put("suchen", 1, _lose_teile_weg(b.get("suchen", 1)))
+
+
+def _risse_fuellen(f, x0, x1, y0, y1, breite=2):
+    """Schließt schmale durchsichtige Risse im Körper: ein leeres Pixel, das links und rechts (bis `breite`
+    Pixel weit) Farbe hat, bekommt die Farbe seines linken Nachbarn."""
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if f[y, x, 3]:
+                continue
+            links = next((x - k for k in range(1, breite + 1) if f[y, x - k, 3]), None)
+            rechts = next((x + k for k in range(1, breite + 1) if f[y, x + k, 3]), None)
+            if links is not None and rechts is not None:
+                f[y, x] = f[y, links]
+    return f
+
+
+def nr_1002():
+    """Sobek an Land, talk Bild 3 (Nr 1002): ein durchsichtiger Schnitt vom Rückenkamm zum Vorderbein blinkte
+    mitten in der grünen Fläche. Der Schnitt wird mit der Farbe daneben geschlossen."""
+    b = bogen("sobek_land")
+    b.put("talk", 3, _risse_fuellen(b.get("talk", 3), 100, 126, 6, 40))
+
+
+def nr_1013():
+    """Fährmann muenze, Bild 2 (Nr 1013): unter dem gehobenen Unterarm hing noch der Rest der offenen Hand aus
+    Bild 1 (Stummel mit Handansatz). Der Rest fällt weg, die Unterkante des Arms wird durchgehende Kontur."""
+    b = bogen("faehrmann")
+    f = b.get("muenze", 2)
+    f[88:98, 77:101] = 0
+    kontur = f[f[..., 3] > 0][np.argmin(f[f[..., 3] > 0][:, :3].astype(int).sum(1))]
+    for x in range(77, 101):
+        if f[87, x, 3]:
+            f[87, x] = kontur
+    b.put("muenze", 2, f)
+
+
+def nr_1016():
+    """Steinmetz meisseln (Nr 1016): im Schlagbild blieb zwischen Schlägel (Unterkante Zeile 63) und Meißelkopf
+    (Zeile 67) ein Spalt. Der Meißel ragt jetzt 3 Pixel weiter aus der Faust und wird getroffen; oben steht der
+    Schlägel kürzer (4 statt 5 Takte)."""
+    b = bogen("steinmetz")
+    f = b.get("meisseln", 1)
+    block = f[67:74, 134:146].copy()
+    f[64:71, 134:146] = block
+    f[71:74, 134:146] = block[4:7]
+    b.put("meisseln", 1, f)
+    b.anim("meisseln")["folge"] = [0, 0, 0, 0, 1, 1]
+
+
+def nr_1007():
+    """Archimedes im Handtuch, heureka_posen (Nr 1007): die Schlusspose (Sprung, beide Füße in der Luft) stand
+    0,96 s und sprang dann in den Stand. Jetzt zwei Takte Sprung, Landung auf Bild 2 (Fuß am Boden), dann Stand."""
+    a = bogen("archimedes_handtuch").anim("heureka_posen")
+    a["folge"] = [0, 0, 0] + [1] * 13 + [2] * 6 + [3, 3, 2, 2, 0, 0]
+
+
+def nr_1014():
+    """Gelber Fächerwedler im Thronsaal (Nr 1014): stand nur mit dem Fächer hinter dem Kopf. Er bekommt die acht
+    faecheln-Bilder des blauen Wedlers (gleicher Maßstab, Fußpunkt in der Bildmitte), Kopftuch blau → gelb.
+    Eigener Streifen für den Raumeffekt, weil der ausgestreckte Fächer nicht ins 78 px breite Figurenbild passt."""
+    b = bogen("faecherwedler")
+    blau, gelb = (0, 153, 219), (254, 231, 97)
+    mitte = b.W // 2
+    x0, x1, y0 = mitte - 121, mitte + 121, b.H - 192
+    bilder = []
+    for i in range(b.anim("faecheln")["bilder"]):
+        f = b.get("faecheln", i)[y0:, x0:x1].copy()
+        m = (f[..., 3] > 0) & np.all(f[..., :3] == blau, -1)
+        f[m, :3] = gelb
+        bilder.append(f)
+    Image.fromarray(np.concatenate(bilder, 1)).save(
+        R / "game/grafik/ambiente/faecherwedler_gelb_faecheln.png", optimize=True)
 
 
 def _boden_dx(ref, c, zeilen=24, bereich=40):

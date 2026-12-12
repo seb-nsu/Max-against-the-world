@@ -750,10 +750,9 @@
     },
     {
      "art": "bild",
-     "bild": "res://grafik/figuren/faecherwedler_gelb.png",
-     "bilder": 18,
-     "nur": 4,
-     "fps": 3,
+     "bild": "res://grafik/ambiente/faecherwedler_gelb_faecheln.png",
+     "bilder": 8,
+     "fps": 9,
      "pos": [
       842,
       284

@@ -141,7 +141,7 @@
 | cicero | raeuspern | 2 Bilder, 19 Schritte × 120 ms = 2,3 s, einmalig | Vorschlag: vor `W2_AGOR_CIC_0240` (Gesprächseinstieg); sonst Kulisse | Tabelle `ZEILE`; Tabelle `WARTEN` | `vor` zur Zeile; zufällige Warte-Geste | – |
 | cicero | toga_zupfen | 3 Bilder, 33 Schritte × 120 ms = 4,0 s, einmalig | Kulisse auf der Agora; Vorschlag vor `W2_GRAB_CIC_0190` (gefundenes Grab, „Wie passend!“) | Tabelle `WARTEN`; `welt_2.gd`, `gegenstand_sockel()` | Zufällige Warte-Geste; einmalig | – |
 | cicero | armreif | 2 Bilder, 27 Schritte × 120 ms = 3,2 s, einmalig | Kulisse: zufällige Warte-Geste auf der Agora und im Stadion | Tabelle `WARTEN` | Zufällige Warte-Geste | – |
-| faecherwedler | faecheln | 3 Bilder, 10 Schritte × 120 ms = 1,2 s, Schleife | Kulisse im Thronsaal; Finaltag `W2_FINA_FAW_0030` („wedeln im Takt“) und nach R6b im Stadion | Tabelle `RUHE`; `welt_2.gd`, `_finaltag()` | Als `idle_animation` | Der gelbe Wedler (`faecherwedler_gelb`) steht seit 3.12. als Kulisse links neben Ramses (Layout-Effekt, nur `idle`). |
+| faecherwedler | faecheln | 3 Bilder, 10 Schritte × 120 ms = 1,2 s, Schleife | Kulisse im Thronsaal; Finaltag `W2_FINA_FAW_0030` („wedeln im Takt“) und nach R6b im Stadion | Tabelle `RUHE`; `welt_2.gd`, `_finaltag()` | Als `idle_animation` | Der gelbe Wedler (`faecherwedler_gelb`) steht seit 3.12. als Kulisse links neben Ramses (Layout-Effekt); seit 12.12. fächelt er mit den faecheln-Bildern des blauen (Streifen `ambiente/faecherwedler_gelb_faecheln.png`, Prüffund 1014). |
 | faecherwedler | arm_ausschuetteln | 5 Bilder, 31 Schritte × 120 ms = 3,7 s, einmalig | Kulisse: zufällige Warte-Geste im Thronsaal und im Stadion | Tabelle `WARTEN` | Zufällige Warte-Geste alle 20 bis 35 s | – |
 | faecherwedler | bauch | 3 Bilder, 23 Schritte × 120 ms = 2,8 s, einmalig | `W2_THRO_FAW_0160` („Für Feigen würden wir besser wedeln“); sonst Kulisse bis R6b | `welt_2.gd`, `benutzen_faecherwedler()`; Tabelle `WARTEN` | `vor` zur Zeile; zufällige Warte-Geste | – |
 | faehrmann | muenze | 4 Bilder, 33 Schritte × 120 ms = 4,0 s, einmalig | R1, `W2_NIL_FAE_0490` (prüft die Dose: „glänzt wie Silber, ist aber keins“); Vorschlag auch zu `W2_NIL_MAX_0470` (Kaugummi als Fahrgeld) | Tabelle `ZEILE` (Gegenstand auf Fährmann) | `vor` zur Zeile | – |
@@ -263,7 +263,7 @@ Stand 5. Dezember 2026: eingebaut wie in Welt 3, die Zuordnung steht im Code. Ze
 | Max und Pixel weltenübergreifend | 26 | 2 | 18 | 1 | 2 | 3 |
 | **Summe** | **172** | **3** | **82** | **70** | **14** | **3** |
 
-Schon eingebaut: Max `treppe_walk`, Pixel `schlafen` und `stehen`. Schmied `haemmern` und Alwin `ruehren` sind vorbereitet, aber ausgeschaltet. „Nur Kulisse“ heißt: Die Grafik oder der Posenbogen führt die Bewegung als Kulisse oder Warten, das Skript nennt keinen Moment; Raum und Abstand sind vorgeschlagen. „Erst Welt 3 oder Finale“: Pixel `tragen`, `ohrfeige`, `vom_schrank_fallen`. Ohne eigene Bewegungen: `faecherwedler_gelb`, `max_pilz`, `sphinx_figur`.
+Schon eingebaut: Max `treppe_walk`, Pixel `schlafen` und `stehen`. Schmied `haemmern` und Alwin `ruehren` sind vorbereitet, aber ausgeschaltet. „Nur Kulisse“ heißt: Die Grafik oder der Posenbogen führt die Bewegung als Kulisse oder Warten, das Skript nennt keinen Moment; Raum und Abstand sind vorgeschlagen. „Erst Welt 3 oder Finale“: Pixel `tragen`, `ohrfeige`, `vom_schrank_fallen`. Ohne eigene Bewegungen: `max_pilz`, `sphinx_figur`.
 
 ## Fragen an Sebastian (beantwortet)
 

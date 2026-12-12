@@ -16,6 +16,8 @@ R = Path(__file__).resolve().parents[2]
 FOLGEN = {
     "tippen": [0, 0, 0, 1, 1, 2, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 0, 0, 0],
     "katapult": [0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12],
+    # Nr 806: endet kniend mit Pixel auf dem Kopf; Max' Ruhebild und Pixels Absprung (welt_2.gd) kommen im selben Bild
+    "aufrappeln": [1, 1, 2, 2, 2, 2, 2, 2],
     "sneaker": [1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 3, 3, 3, 4, 4, 3, 3, 2, 2, 5, 5, 5, 5, 5, 1, 1],
 }
 
