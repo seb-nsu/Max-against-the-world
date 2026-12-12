@@ -802,6 +802,12 @@ def nr_1186():
     ref = b.get("sprung", 1)
     for i in (2, 3):
         b.put("sprung", i, _gespiegelt_auf(ref, b.get("sprung", i)))
+    # Sebastian 12.12. „wirkt, als ob er schwebt“: im Stand lag unter den Schuhen ein gezeichneter Bodenstrich
+    # (unterste Zeile, 109 statt 32 Pixel breit). Nur was direkt unter dem Schuh liegt, bleibt (Sohle).
+    for k in range(b.im.shape[1] // b.W):
+        c = b.im[:, k * b.W:(k + 1) * b.W]
+        unten, drueber = c[b.H - 1, :, 3] > 0, c[b.H - 2, :, 3] > 0
+        c[b.H - 1, unten & ~drueber] = 0
 
 
 def nr_1223():

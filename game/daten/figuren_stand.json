@@ -9,7 +9,7 @@
   "brian": {"brust": 85, "fuss": [7.5, 25.5], "boden": 0, "atmen": true, "schatten": true},
   "cicero": {"brust": 86, "fuss": [-10.5, 26.5], "boden": 0, "atmen": true, "schatten": true},
   "deckert": {"brust": 92, "fuss": [-3.0, 24.5], "boden": 8, "atmen": true, "schatten": true},
-  "dr_werbepause": {"brust": 146, "fuss": [-4.5, 54.5], "boden": 0, "atmen": true, "schatten": true},
+  "dr_werbepause": {"brust": 146, "fuss": [-7.5, 16.5], "boden": 0, "atmen": true, "schatten": true},
   "empfangsdame": {"brust": 66, "fuss": [20.0, 31.0], "boden": 0, "atmen": true, "schatten": true},
   "erzaehler": {"brust": 65, "fuss": [6.5, 13.5], "boden": 0, "atmen": true, "schatten": true},
   "fabrikarbeiter": {"brust": 85, "fuss": [-1.0, 20.0], "boden": 0, "atmen": true, "schatten": true},
