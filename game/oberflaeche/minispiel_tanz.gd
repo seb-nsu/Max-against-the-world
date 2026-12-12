@@ -12,9 +12,11 @@ extends CQMinispiel
 
 signal runde_vorbei(gewonnen: bool)
 
-const FENSTER := Rect2(40, 6, 560, 348)
-const BILD := Rect2(8, 22, 544, 200)
-const BALKEN := Rect2(40, 244, 480, 22)
+## Bedienleiste unten über dem bildfüllenden Friedhof
+const FENSTER := Rect2(0, 286, 640, 74)
+const BILD := Rect2(0, 0, 640, 360)
+## Taktbalken in der Leiste
+const BALKEN := Rect2(80, 18, 480, 16)
 const NACHT := Color("3a2a50")
 const FLIESE := Color("5a4a80")
 const FLIESE_AN := Color("f6d743")
@@ -22,11 +24,22 @@ const ZOMBIE := Color("6f8f6a")
 const GUT := Color("63c74d")
 const SCHLECHT := Color("e43b44")
 const ZOMBIES := 6
-const BODEN := 168.0
+const BODEN := 280.0
+## Tanzfläche im Hintergrundbild: Ecken oben links, oben rechts, unten rechts, unten links
+const TANZFLAECHE := [Vector2(238, 230), Vector2(405, 230), Vector2(432, 272), Vector2(212, 272)]
+## Plätze der Zombies auf der Tanzfläche (hintere Reihe etwas kleiner) und Max am Rand
+const PLAETZE := [
+	Vector3(268, 242, 0.9),
+	Vector3(322, 242, 0.9),
+	Vector3(376, 242, 0.9),
+	Vector3(244, 268, 1.0),
+	Vector3(322, 268, 1.0),
+	Vector3(400, 268, 1.0)
+]
+const MAX_PLATZ := Vector2(150, 282)
 ## Hintergrund: Ausschnitt aus dem Musikvideo-Friedhof, Maßstab der gemalten Figuren
 const FRIEDHOF := preload("res://grafik/hintergruende/w4_bg_friedhof_v01.png")
-const FRIEDHOF_AUSSCHNITT := Rect2(0, 100, 640, 235)
-const MASS := 0.34
+const MASS := 0.5
 
 var tanz: CQZombieTanz
 
@@ -49,43 +62,39 @@ var ohne_rhythmus := false
 
 func zeigen(t: CQZombieTanz) -> void:
 	tanz = t
+	_bild = szene_anlegen(_bild_zeichnen)
 	_fenster = STIL.panel(FENSTER.position, FENSTER.size)
 	add_child(_fenster)
 	var titel := STIL.label(tr("UI_MS_TANZ_TITEL"), 9, STIL.GELB)
 	titel.position = Vector2(8, 1)
 	_fenster.add_child(titel)
-	_bild = Control.new()
-	_bild.position = BILD.position
-	_bild.size = BILD.size
-	_bild.clip_contents = true
-	_bild.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bild.draw.connect(_bild_zeichnen)
-	_fenster.add_child(_bild)
 	_leiste = Control.new()
-	_leiste.position = Vector2(0, 226)
-	_leiste.size = Vector2(FENSTER.size.x, 80)
+	_leiste.position = Vector2.ZERO
+	_leiste.size = FENSTER.size
 	_leiste.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_leiste.draw.connect(_leiste_zeichnen)
 	_fenster.add_child(_leiste)
+	# Rückmeldung groß über der Tanzfläche, im Bild
 	_rueckmeldung = STIL.label("", 10)
-	_rueckmeldung.position = Vector2(40, 300)
+	_rueckmeldung.position = Vector2(80, 128)
 	_rueckmeldung.size = Vector2(480, 18)
 	_rueckmeldung.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_fenster.add_child(_rueckmeldung)
-	var hilfe := STIL.label(tr("UI_MS_TANZ_HILFE"), 8, STIL.GRAU)
-	hilfe.position = Vector2(12, 322)
-	hilfe.size = Vector2(536, 20)
+	_rueckmeldung.add_theme_constant_override("outline_size", 4)
+	_rueckmeldung.add_theme_color_override("font_outline_color", Color("1b1430"))
+	add_child(_rueckmeldung)
+	var hilfe := STIL.label(tr("UI_MS_TANZ_HILFE"), 7, STIL.GRAU)
+	hilfe.position = Vector2(8, 58)
+	hilfe.size = Vector2(FENSTER.size.x - 16, 14)
 	hilfe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fenster.add_child(hilfe)
 	var ohne := STIL.knopf(tr("UI_MS_TANZ_OHNE_RHYTHMUS"), 8)
-	ohne.position = Vector2(FENSTER.size.x - 150, 2)
-	ohne.size = Vector2(142, 16)
+	ohne.position = Vector2(FENSTER.size.x - 168, 1)
+	ohne.size = Vector2(160, 16)
 	ohne.focus_mode = Control.FOCUS_NONE  # Leertaste und Enter bleiben fürs Auftreten
 	ohne.pressed.connect(_ohne_rhythmus)
 	_fenster.add_child(ohne)
-	blase("Max", FENSTER.position + BILD.position + Vector2(70, BODEN - 66))
-	blase("Zombie", FENSTER.position + BILD.position + Vector2(300, BODEN - 66))
+	blase("Max", MAX_PLATZ + Vector2(0, -104))
+	blase("Zombie", Vector2(322, 242 - 96))
 
 
 ## Eine Runde tanzen: true, wenn die Zombies übereinander liegen. Im Testmodus kommt der Ausgang
@@ -199,55 +208,73 @@ func _puls() -> float:
 func _bild_zeichnen() -> void:
 	var b := _bild
 	var puls := _puls()
-	hintergrund(b, FRIEDHOF, FRIEDHOF_AUSSCHNITT, Rect2(Vector2.ZERO, BILD.size))
-	# Leuchtfliesen: blinken auf jeden Schlag
-	for i in 10:
-		var an := FLIESE.lerp(FLIESE_AN, puls * (0.9 if i % 2 == (_schlag & 1) else 0.35))
-		b.draw_rect(Rect2(22 + i * 50, BODEN, 48, 18), Color(an, 0.75))
-		b.draw_rect(Rect2(22 + i * 50, BODEN, 48, 18), FIGUR_RAND, false, 1.0)
-	# Zombies: hüpfen auf den Schlag; je Punkt gerät einer mehr aus dem Tritt
+	b.draw_texture(FRIEDHOF, Vector2.ZERO)
+	# Die Fliesen der Tanzfläche im Bild leuchten auf jeden Schlag, schachbrettartig im Wechsel
+	var e: Array = TANZFLAECHE
+	for zy in 3:
+		for zx in 4:
+			var ecken := PackedVector2Array()
+			for q in [
+				Vector2(zx, zy), Vector2(zx + 1, zy), Vector2(zx + 1, zy + 1), Vector2(zx, zy + 1)
+			]:
+				var oben: Vector2 = e[0].lerp(e[1], q.x / 4.0)
+				var unten: Vector2 = e[3].lerp(e[2], q.x / 4.0)
+				ecken.append(oben.lerp(unten, q.y / 3.0))
+			var an := (zx + zy) % 2 == (_schlag & 1)
+			b.draw_colored_polygon(ecken, Color(FLIESE_AN, puls * (0.45 if an else 0.12)))
+	# Zombies: tanzen auf den Schlag (hüpfen, wiegen sich, wechseln das Bild);
+	# je Punkt gerät einer mehr aus dem Tritt
 	var wirr := int(floor(float(tanz.punkte) * ZOMBIES / CQZombieTanz.ZIEL))
-	for i in ZOMBIES:
-		var x := 190.0 + i * 58.0
-		var hoch := puls * 8.0
-		var dreh := 0.0
+	var reihenfolge := [0, 1, 2, 3, 4, 5]  # hintere Reihe zuerst
+	for i in reihenfolge:
+		var p: Vector3 = PLAETZE[i]
+		var x := p.x
+		var y := p.y
+		var takt_seite := 1.0 if (_schlag + i) % 2 == 0 else -1.0
+		var hoch := puls * 7.0
+		var dreh := 0.07 * takt_seite
+		var x_wiegen := 3.0 * takt_seite
 		if i < wirr:
-			dreh = 0.3 * (1.0 if i % 2 == 0 else -1.0)
-			hoch = (1.0 - puls) * 8.0  # tritt jetzt auch daneben
+			dreh = 0.28 * (1.0 if i % 2 == 0 else -1.0)
+			hoch = (1.0 - puls) * 7.0  # tritt jetzt auch daneben
+			x_wiegen = -x_wiegen
 			if _haufen <= 0.0:
 				b.draw_string(
 					schrift(),
-					Vector2(x - 6, BODEN - 70),
+					Vector2(x - 6, y - 100 * p.z),
 					"?!",
 					HORIZONTAL_ALIGNMENT_LEFT,
 					-1,
-					10,
+					12,
 					FLIESE_AN
 				)
 		if _haufen > 0.0:
-			x = lerpf(x, 335.0 + (i - 2.5) * 8.0, _haufen)
+			x = lerpf(x, 322.0 + (i - 2.5) * 9.0, _haufen)
+			y = lerpf(y, 262.0, _haufen)
 			dreh = lerpf(dreh, PI / 2.0 * (1.0 if i % 2 == 0 else -1.0), _haufen)
-			hoch = _haufen * i * 5.0
+			hoch = _haufen * i * 7.0
+			x_wiegen *= 1.0 - _haufen
+		schatten(b, Vector2(x, y), 40.0 * p.z, 0.4 - hoch * 0.02)
 		figur_bild(
 			b,
-			Vector2(x, BODEN + 2 - hoch),
+			Vector2(x + x_wiegen, y - hoch),
 			"zombie",
 			"idle",
-			i + _schlag,
-			198.0 * MASS,
-			false,
+			i + maxi(_schlag, 0),
+			198.0 * MASS * p.z,
+			i % 2 == 1,
 			dreh
 		)
-	# Max links: springt bei jedem eigenen Schritt
+	# Max am Rand der Tanzfläche: springt bei jedem eigenen Schritt
+	schatten(b, MAX_PLATZ, 40.0)
 	figur_bild(
 		b,
-		Vector2(70, BODEN + 2 - _schritt_blitz * 10.0),
+		MAX_PLATZ - Vector2(0, _schritt_blitz * 10.0),
 		"max",
 		"idle",
 		takt("max", "idle"),
 		200.0 * MASS
 	)
-	b.draw_rect(Rect2(Vector2.ZERO, BILD.size), FIGUR_RAND, false, 1.0)
 
 
 func _leiste_zeichnen() -> void:
@@ -265,7 +292,7 @@ func _leiste_zeichnen() -> void:
 	l.draw_rect(mitte, GUT, false, 1.0)
 	l.draw_string(
 		schrift(),
-		Vector2(mitte.get_center().x - 4, r.position.y + 15),
+		Vector2(mitte.get_center().x - 4, r.position.y + 12),
 		"◆",
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
@@ -282,7 +309,7 @@ func _leiste_zeichnen() -> void:
 	# Anzeige „Durcheinander“ und verbleibende Schläge
 	l.draw_string(
 		schrift(),
-		Vector2(r.position.x, r.end.y + 20),
+		Vector2(r.position.x, r.end.y + 15),
 		tr("UI_MS_TANZ_ZAEHLER"),
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
@@ -290,13 +317,13 @@ func _leiste_zeichnen() -> void:
 		Color.WHITE
 	)
 	for i in CQZombieTanz.ZIEL:
-		var p := Vector2(r.position.x + 150 + i * 16, r.end.y + 15)
+		var p := Vector2(r.position.x + 150 + i * 16, r.end.y + 11)
 		if i < tanz.punkte:
 			l.draw_circle(p, 5, FLIESE_AN)
 		l.draw_arc(p, 5, 0, TAU, 16, Color.WHITE, 1.0)
 	var rest := 1.0
 	if _laeuft and _t > 0.0:
 		rest = clampf(1.0 - _t / tanz.dauer(), 0.0, 1.0)
-	var zeit := Rect2(r.position.x + 300, r.end.y + 11, 180, 8)
+	var zeit := Rect2(r.position.x + 300, r.end.y + 7, 180, 7)
 	l.draw_rect(Rect2(zeit.position, Vector2(zeit.size.x * rest, zeit.size.y)), STIL.GRAU)
 	l.draw_rect(zeit, STIL.AKTIV, false, 1.0)

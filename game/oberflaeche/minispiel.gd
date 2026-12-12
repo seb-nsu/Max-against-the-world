@@ -220,3 +220,24 @@ static func takt(id: String, bewegung: String) -> int:
 static func hintergrund(auf: CanvasItem, bild: Texture2D, quelle: Rect2, ziel: Rect2) -> void:
 	if bild:
 		auf.draw_texture_rect_region(bild, ziel, quelle)
+
+
+## Weicher Schatten unter einer Figur (sie steht auf dem Boden statt darüber zu schweben)
+static func schatten(auf: CanvasItem, fuss: Vector2, breite: float, staerke := 0.35) -> void:
+	auf.draw_set_transform(fuss, 0.0, Vector2(1.0, 0.28))
+	auf.draw_circle(Vector2.ZERO, breite / 2.0, Color(0.05, 0.03, 0.1, staerke))
+	auf.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Bildfüllende Szene hinter der Bedienleiste (Sebastian 12.12.: kein kleines Fenster, sondern
+## das normale Bild). Liegt unter allen Knöpfen und fängt keine Klicks.
+func szene_anlegen(zeichnen: Callable) -> Control:
+	var s := Control.new()
+	s.position = Vector2.ZERO
+	s.size = Vector2(640, 360)
+	s.clip_contents = true
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	s.draw.connect(zeichnen)
+	add_child(s)
+	return s

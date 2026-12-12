@@ -8,18 +8,19 @@ extends CQMinispiel
 ## Graubox: Figuren und Grube sind gezeichnete Platzhalter, bis es die Grafik gibt
 ## (grafik/welt-2.md, Sandgrube).
 
-const ARENA := Rect2(40, 4, 560, 152)
-const PANEL := Rect2(40, 158, 560, 198)
-## Im Arena-Feld: Boden, erste Linie, Abstand der Linien, Mauer, Max, Pixel
-const BODEN := 120.0
-const LINIE_X := 176.0
-const LINIE_AB := 74.0
-const MAUER_X := 508.0
-const MAX_X := 92.0
-const PIXEL_X := 40.0
+## Bildfüllend: das Stadion als Szene, unten das Konter-Panel (Sebastian 12.12.)
+const ARENA := Rect2(0, 0, 640, 360)
+const PANEL := Rect2(0, 194, 640, 166)
+## In der Szene: Boden, erste Linie, Abstand der Linien, Mauer (Steinkante der Bahn), Max, Pixel
+const BODEN := 174.0
+const LINIE_X := 214.0
+const LINIE_AB := 50.0
+const MAUER_X := 462.0
+const MAX_X := 120.0
+const PIXEL_X := 58.0
 const FIGUR_GROESSE := Vector2(28, 58)
 ## Maßstab der gemalten Figuren (Bogenhöhe 200 -> 64 Pixel)
-const MASS := 0.32
+const MASS := 0.5
 const GOLD := Color("fee761")
 const HIMMEL := Color("9fd3e8")
 const SAND := Color("d6b46a")
@@ -30,9 +31,13 @@ const KOEPFE := 28
 const PUBLIKUM := preload("res://grafik/ambiente/w2_publikum_einschlafen.png")
 ## Hintergrund: Ausschnitt aus dem Stadion (Ränge mit Publikum und Sand)
 const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
-const STADION_AUSSCHNITT := Rect2(480, 30, 740, 201)
+## 16 Pixel tiefer angesetzt, damit der Sand über dem Konter-Panel liegt
+const STADION_AUSSCHNITT := Rect2(608, 16, 640, 344)
+const KREIDE := Color(1, 1, 1, 0.75)
+const STEIN := Color("d9cdb0")
+const STEIN_DUNKEL := Color("9c8a6c")
 const PUBLIKUM_BILD := Vector2(90, 81)
-const PUBLIKUM_POS := Vector2(-12, 0)
+const PUBLIKUM_POS := Vector2(0, 132)
 
 var ringen: CQRedeRingen
 ## Konter-Nummer → Zeilen-ID des Konters
@@ -53,14 +58,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 	ringen = r
 	texte = konter_texte
 	_cicero_x = _x_der_linie(r.linie)
-	_arena = Control.new()
-	_arena.position = ARENA.position
-	_arena.size = ARENA.size
-	_arena.clip_contents = true
-	_arena.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_arena.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_arena.draw.connect(_zeichnen)
-	add_child(_arena)
+	_arena = szene_anlegen(_zeichnen)
 	var p := STIL.panel(PANEL.position, PANEL.size)
 	add_child(p)
 	var titel := STIL.label(tr("UI_MS_RINGEN_TITEL"), 9, STIL.GELB)
@@ -69,7 +67,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 	var hilfe := STIL.label(tr("UI_MS_RINGEN_HILFE"), 7, STIL.GRAU)
 	hilfe.position = Vector2(120, 4)
 	p.add_child(hilfe)
-	var hoehe := minf(25.0, (PANEL.size.y - 22.0) / maxf(1.0, r.konter.size()))
+	var hoehe := minf(25.0, (PANEL.size.y - 21.0) / maxf(1.0, r.konter.size()))
 	for i in r.konter.size():
 		var k: int = r.konter[i]
 		var knopf := STIL.knopf(tr(texte.get(k, "")), 8)
@@ -87,7 +85,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 
 ## Sprechblasen von Max und Cicero über ihre Figuren in der Grube legen.
 func blasen_setzen() -> void:
-	var kopf := ARENA.position.y + BODEN - FIGUR_GROESSE.y - 4.0
+	var kopf := ARENA.position.y + BODEN - 200.0 * MASS - 4.0
 	blase("Max", Vector2(ARENA.position.x + MAX_X, kopf))
 	blase("Cicero", Vector2(ARENA.position.x + _cicero_x, kopf))
 
@@ -199,72 +197,75 @@ func publikum_zeichnen(a: Control) -> void:
 func _zeichnen() -> void:
 	var a := _arena
 	var breite := ARENA.size.x
-	hintergrund(a, STADION, STADION_AUSSCHNITT, Rect2(Vector2.ZERO, ARENA.size))
+	hintergrund(a, STADION, STADION_AUSSCHNITT, Rect2(Vector2.ZERO, STADION_AUSSCHNITT.size))
 	# Im Zeitraffer wird es Abend und wieder Tag
 	if _sonne >= 0.0:
 		a.draw_rect(
 			Rect2(Vector2.ZERO, ARENA.size), Color(Color("f08a4b"), 0.45 * sin(_sonne * PI))
 		)
-		var s := _sonne
-		a.draw_circle(Vector2(30 + 500 * s, 28 - 18 * sin(PI * s)), 8, GOLD)
 	if _jubel > 0.0:  # Jubel: die Ränge leuchten kurz auf
-		a.draw_rect(Rect2(0, 0, breite, 62), Color(GOLD, 0.25 * minf(1.0, _jubel)))
+		a.draw_rect(Rect2(0, 0, breite, 190), Color(GOLD, 0.22 * minf(1.0, _jubel)))
 	if _schlaf:
-		for x in [250.0, 410.0]:
+		for x in [200.0, 420.0]:
 			a.draw_string(
-				schrift(), Vector2(x, 47), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FIGUR_RAND
+				schrift(), Vector2(x, 120), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE
 			)
-	# Boden, Grube, Schrittlinien, Mauer
-	a.draw_rect(Rect2(LINIE_X - 44, BODEN - 12, MAUER_X - LINIE_X + 44, 30), GRUBE)
+	# Schrittlinien mit Kreide in den Sand gezogen, schräg wie der Boden; die Nummer davor
 	for l in range(1, CQRedeRingen.LINIEN + 1):
 		var x := _x_der_linie(l)
 		var gold: float = _gold.get(l, 0.0)
-		if gold > 0.0:  # goldenes Band, breiter als die Figur davor
-			a.draw_rect(Rect2(x - 24, BODEN - 12, 48, 30), Color(GOLD, minf(1.0, gold * 1.5)))
-		var farbe := Color.WHITE.lerp(GOLD, minf(1.0, gold * 2.0))
-		a.draw_line(Vector2(x, BODEN - 12), Vector2(x, BODEN + 18), farbe, 2.0)
+		var farbe := KREIDE.lerp(GOLD, minf(1.0, gold * 2.0))
+		if gold > 0.0:  # goldener Schein, breiter als die Figur davor
+			a.draw_colored_polygon(
+				PackedVector2Array(
+					[
+						Vector2(x - 22, BODEN - 10),
+						Vector2(x + 18, BODEN - 10),
+						Vector2(x + 12, BODEN + 12),
+						Vector2(x - 28, BODEN + 12)
+					]
+				),
+				Color(GOLD, minf(0.6, gold))
+			)
+		a.draw_line(Vector2(x + 3, BODEN - 10), Vector2(x - 3, BODEN + 12), farbe, 2.0)
 		a.draw_string(
 			schrift(),
-			Vector2(x - 3, BODEN + 28),
+			Vector2(x - 9, BODEN + 21),
 			str(l),
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			8,
-			GOLD if l == ringen.linie else FIGUR_RAND
+			10,
+			GOLD if l == ringen.linie else KREIDE
 		)
-	var mauer := Color("8b7355").lerp(
-		GOLD, minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0)
-	)
-	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), mauer)
-	a.draw_rect(Rect2(MAUER_X, BODEN - 26, 12, 44), FIGUR_RAND, false, 1.0)
+	# Mauer: niedrige Steinbrüstung wie die Einfassung der Bahn
+	var glanz := minf(1.0, float(_gold.get(CQRedeRingen.LINIEN + 1, 0.0)) * 2.0)
+	for j in 3:
+		var stein := Rect2(MAUER_X - 2 + j * 2, BODEN - 22 + j * 10, 14, 10)
+		a.draw_rect(stein, STEIN.lerp(GOLD, glanz))
+		a.draw_rect(stein, STEIN_DUNKEL, false, 1.0)
 	if _schlaf:
 		publikum_zeichnen(a)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
 	var pix := "schlafen" if _schlaf else "idle"
-	figur_bild(a, Vector2(PIXEL_X, BODEN + 14), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
+	schatten(a, Vector2(PIXEL_X, BODEN + 10), 44.0)
+	figur_bild(a, Vector2(PIXEL_X, BODEN + 10), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
 	if _schlaf:
 		a.draw_string(
 			schrift(),
-			Vector2(PIXEL_X - 6, BODEN - 8),
+			Vector2(PIXEL_X - 6, BODEN - 30),
 			"z z",
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
-			9,
-			FIGUR_RAND
+			10,
+			Color.WHITE
 		)
-	figur_bild(a, Vector2(MAX_X, BODEN + 4), "max", "idle", takt("max", "idle"), 200.0 * MASS)
+	schatten(a, Vector2(MAX_X, BODEN), 44.0)
+	figur_bild(a, Vector2(MAX_X, BODEN), "max", "idle", takt("max", "idle"), 200.0 * MASS)
 	var kippt := 0.0
 	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:
 		kippt = 0.25 * signf(_x_der_linie(ringen.linie) - _cicero_x)  # stolpert in Laufrichtung
 	var cic := "rede" if kippt == 0.0 else "idle"
+	schatten(a, Vector2(_cicero_x, BODEN), 44.0)
 	figur_bild(
-		a,
-		Vector2(_cicero_x, BODEN + 4),
-		"cicero",
-		cic,
-		takt("cicero", cic),
-		200.0 * MASS,
-		true,
-		kippt
+		a, Vector2(_cicero_x, BODEN), "cicero", cic, takt("cicero", cic), 200.0 * MASS, true, kippt
 	)
-	a.draw_rect(Rect2(Vector2.ZERO, ARENA.size), FIGUR_RAND, false, 2.0)
