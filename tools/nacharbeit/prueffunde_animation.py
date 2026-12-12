@@ -1554,31 +1554,26 @@ def _minka_kopf_halsband(b):
         nb = np.pad(dunkel, 1)
         zahl = nb[:-2, 1:-1].astype(int) + nb[2:, 1:-1] + nb[1:-1, :-2] + nb[1:-1, 2:]
         f[reg & dunkel & ndimage.binary_erosion(m) & (zahl >= 3), :3] = (246, 117, 122)
-    for k in range(0, 13):
+    # Sitzend: Gesicht rechts nachgezeichnet (Wange, rosa Nase, Mundstrich) statt gerader Kante. Bild 0-8 haben
+    # denselben Kopf (Ohrspitze y 2). Putzen 9-12 bleibt wie gezeichnet, nur Bild 9 bekommt die Nase.
+    w_, r_ = (255, 255, 255, 255), (246, 117, 122, 255)
+    kk = (*k_, 255)
+    sitz = {  # Zeile: (x ab, Pixel)  W weiß, R rosa, K Kontur, E Auge (Kontur), . leer
+        8: (63, "WWWWWWWK.."), 9: (63, "WWWWWWWWK."), 10: (63, "WWEEEWWWK."), 11: (63, "WWEEEWWWK."),
+        12: (63, "WWWWWWWWK."), 13: (63, "WWWWWWWRRK"), 14: (63, "WWWWWWWKWK"), 15: (63, "WWWWWWWWK."),
+        16: (63, "WWWWWWK..."),
+    }
+    farbe = {"W": w_, "R": r_, "K": kk, "E": kk, ".": (0, 0, 0, 0)}
+    for k in range(0, 9):
         f = b.im[:, k * W:(k + 1) * W]
-        m = f[..., 3] > 0
-        top = ohr(f)
-        rx = [int(np.nonzero(m[y])[0].max()) if m[y].any() else -1 for y in range(top, top + 22)]
-        best, i = (0, 0), 0
-        while i < len(rx):
-            j = i
-            while j + 1 < len(rx) and rx[j + 1] == rx[i]:
-                j += 1
-            if j - i + 1 > best[1] - best[0]:
-                best = (i, j + 1)
-            i = j + 1
-        n = best[1] - best[0]
-        if n < 6:
-            continue
-        x = rx[best[0]]
-        for t in range(n):
-            y = top + best[0] + t
-            d = int(round(2.4 * np.sin(np.pi * (t + 0.5) / n) ** 0.7))
-            if d <= 0:
-                continue
-            f[y, x:x + d] = (255, 255, 255, 255)
-            f[y, x + d] = (*k_, 255)
-            f[y, x, :3] = (255, 255, 255) if f[y, x - 1, 3] > 0 else k_
+        dy = ohr(f) - 2
+        for y, (x0, zeile) in sitz.items():
+            for i, ch in enumerate(zeile):
+                f[y + dy, x0 + i] = farbe[ch]
+    f = b.im[:, 9 * W:10 * W]
+    for x in (63, 64):
+        if tuple(f[15, x, :3]) == (255, 255, 255):
+            f[15, x] = r_
 
 
 def nr_53():
