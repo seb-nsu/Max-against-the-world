@@ -1176,6 +1176,62 @@ def nr_1109():
         b.put("kehren", i, c)
 
 
+GEMINI_R1 = R / "tools/nacharbeit/quellen/gemini_runde1"
+
+
+def _gemini_bild(fid, an, i, quelle=None):
+    """Bild aus quellen/gemini_runde1 einsetzen. Die Quellen sind Gemini-Nachmalungen (nano-banana-2.1), auf die
+    Palette von Ruhebild + Originalbild gebracht; nur der geänderte Ausschnitt weicht vom Original ab."""
+    b = bogen(fid)
+    c = np.asarray(Image.open(GEMINI_R1 / f"{quelle or fid}_{an}_{i}.png").convert("RGBA")).copy()
+    b.put(an, i, c)
+
+
+def nr_1101():
+    """Herr Vier vier_finger 1/2: Der vordere Arm hing zusätzlich an der Schürze (drei Hände). Neu: Zählhand am
+    vorderen Arm angeschlossen, Kellenhand bleibt, herabhängender Arm weg."""
+    for i in (1, 2):
+        _gemini_bild("herr_vier", "vier_finger", i)
+
+
+def nr_1008():
+    """Ägypter klatschen 1: Arme waren noch verschränkt. Neu: Unterarme vor der Brust, Hände eine Handbreit offen."""
+    _gemini_bild("aegypter", "klatschen", 1)
+
+
+def nr_1114():
+    """Rebell essen 1: Bild 1 war eine abweichende Zeichnung, die Stäbchen erreichten nie den Mund. Neu aus Bild 0:
+    Stäbchen mit Bissen an den Lippen, Karton tiefer."""
+    _gemini_bild("rebell", "essen", 1)
+
+
+def nr_1115():
+    """Kalle zeigen 2: Der vordere Ärmel zeigte, der Laptop hing ohne Hand. Neu: Laptoparm wie in 1, der hintere Arm
+    zeigt auf Schulterhöhe."""
+    _gemini_bild("kalle", "zeigen", 2)
+
+
+def nr_1349():
+    """Modell 08/15 + Hausmeister wischen 0: Hintere Klaue hing offen neben dem Stiel. Neu: Stiel steiler durch beide
+    Greifer (nach Nr 1348, Sockel bleibt verschoben)."""
+    for fid in ("hausmeister", "modell_0815"):
+        _gemini_bild(fid, "wischen", 0, "modell_0815")
+
+
+def nr_1350():
+    """Modell 08/15 + Hausmeister arm_drehen 3: Arm endete als Zylinder am Stiel. Neu: Unterarm gekürzt, Greifer
+    wie in 4 am Stiel, beide Hände getrennt."""
+    for fid in ("hausmeister", "modell_0815"):
+        _gemini_bild(fid, "arm_drehen", 3, "modell_0815")
+
+
+def nr_1354():
+    """Modell 08/15 + Hausmeister verbeugen 2: Front war violett mit dunklem Oval, Unterkante gekerbt. Neu: helle Front
+    mit gelbem Auge, perspektivisch schmaler, Kante vor dem Stiel geschlossen."""
+    for fid in ("hausmeister", "modell_0815"):
+        _gemini_bild(fid, "verbeugen", 2, "modell_0815")
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
