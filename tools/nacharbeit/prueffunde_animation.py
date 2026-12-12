@@ -498,6 +498,30 @@ def nr_801():
     b.put("zuendkapsel_hoch", 1, _verschieben(f1, dx))
 
 
+def nr_802():
+    """Pixel entsetzt, Bild 1 (Nr 802): zwei Schwänze (eingerollt vor den Pfoten und ein aufrechter Stummel links)
+    und ein loses graues Reststück rechts. Der Stummel und das Reststück fallen weg; der eingerollte Schwanz bleibt
+    wie in Bild 0, oben bekommt er seine Kontur."""
+    b = bogen("pixel")
+    f = b.get("entsetzt", 1)
+    al = f[..., 3] > 0
+    lab, n = ndimage.label(al)
+    groesse = ndimage.sum(al, lab, range(1, n + 1))
+    for i, g in enumerate(groesse, start=1):
+        if g < 60:
+            f[lab == i] = 0
+    f[55:85, 48:67] = 0                                     # aufrechter Stummel
+    rgb = f[..., :3].astype(int)
+    kontur = tuple(f[al][np.argmin(rgb[al].sum(1))][:3])
+    f[85:88, 48:62] = 0                                     # Ansatz des Stummels, Schwanzoberkante gerundet
+    f[88, 48:54] = 0
+    for x in range(48, 67):                                 # oberste Reihe des Schwanzes wird Kontur
+        ys = np.nonzero(f[85:, x, 3] > 0)[0]
+        if len(ys):
+            f[85 + ys[0], x, :3] = kontur
+    b.put("entsetzt", 1, f)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
