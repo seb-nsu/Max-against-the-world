@@ -572,9 +572,15 @@ def nr_379():
     koerper = z0[..., 3] > 0
     koerper[:52] = False
     koerper[95:170, 127:] = False
+    # Kopf ebenfalls aus Bild 0 (Sebastian 18:30: violett verschmierte Augen passten nicht zum Stand),
+    # nur der Stab bleibt davor stehen
+    kopf = z0[..., 3] > 0
+    kopf[52:] = False
     for i in (1, 2, 3):
         f = b.get("zaubern", i)
         f[koerper] = z0[koerper]
+        k = kopf & ~(f[..., :3] == [62, 39, 49]).all(-1)
+        f[k] = z0[k]
         b.put("zaubern", i, f)
 
 
