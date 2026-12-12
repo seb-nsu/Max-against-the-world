@@ -1532,6 +1532,34 @@ def nr_217():
     b.im, b.H = neu, nh
     b.d["bild"] = [b.W, nh]
 
+def nr_53():
+    """Minka war fast nur Weiß mit dünnem Innenstrich und wirkte neben Pixel unfertig. Neu: eine kühle Schattenform
+    (das Hellblau ihrer Schwanzunterseite) auf allem Weiß, das weit vom Licht oben links liegt (mindestens 10 px
+    schräg nach oben links bis zum Umriss), zwischen Brust (42 Prozent der Höhe) und Schwanz (80 Prozent).
+    Sitzend reicht sie von der Brust über die Vorderbeine zur Hinterpfote, im Gang liegt sie unter dem Bauch;
+    Oberseite, Kopf und Schleife bleiben weiß. In allen Bildern gleich gerechnet, damit nichts flackert."""
+    b = bogen("minka")
+    n = b.im.shape[1] // b.W
+    for k in range(n):
+        x0 = k * b.W
+        fr = b.im[:, x0:x0 + b.W]
+        m = fr[..., 3] > 0
+        ys = np.nonzero(m.any(1))[0]
+        if len(ys) == 0:
+            continue
+        top, bot = ys.min(), ys.max()
+        weiss = (fr[..., :3] == 255).all(-1) & m
+        dist = np.zeros(m.shape, int)
+        for y in range(1, b.H):
+            dist[y, 1:] = np.where(m[y, 1:] & m[y - 1, :-1], np.minimum(dist[y - 1, :-1] + 1, 20), 0)
+        schatten = weiss & (dist >= 10)
+        h = bot - top
+        schatten[:top + int(h * 0.42)] = False
+        schatten[top + int(h * 0.80):] = False
+        schatten = ndimage.binary_opening(schatten, np.ones((2, 2))) & weiss
+        fr[schatten, :3] = (192, 203, 220)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
