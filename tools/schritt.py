@@ -39,7 +39,8 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
-    ("opa", "walk"): (79, "im Spiel geprüft: 55 px/s, Füße halten (12 Bilder zu 120 ms)"),
+    ("opa", "walk"): (50, "Prüffund 823 (12.12.2026): Standfuß wandert je Zyklus rund 50 px (Band-Messung 48, Codex 50–55); "
+                          "der frühere Wert 79 ließ den Fuß bei 55 px/s etwa 8 px vorrutschen"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
     ("leonidas", "rueckwaerts"): (96, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"),
