@@ -243,7 +243,7 @@ Ebene: Realität. Morphäus wartet am Gasseneingang, sobald Max ihn kennt. Der A
 | W3\_APO\_PIX\_0190 | Pixel | Und noch einmal. Dieselbe Pfote zuerst, dieselbe Verachtung im Blick. Diesmal allerdings mit Absicht, und das sieht man. | Spielfigur Pixel: zweiter Durchgang, identische Animation |
 | W3\_APO\_PIX\_0200 | Pixel | Ich hoffe, das hat sich gelohnt. Ich habe gerade zweimal hintereinander dasselbe getan. // Bei Menschen nennt man so etwas Arbeit, und man bekommt Geld dafür. Ich nehme Fisch. | nach dem zweiten Durchgang |
 | W3\_APO\_PIX\_0210 | Pixel | Ein drittes Mal? Nein. Zwei Wiederholungen sind ein Trick, drei sind ein Beruf. | Spielfigur Pixel: dritter Versuch |
-| W3\_APO\_MAX\_0220 | Max | Das war nicht gleich. Du hast beim zweiten Mal gegrübelt. Man sieht es am Schwanz. | Pixel läuft nur einmal, dann Figurenwechsel zu Max und Automat benutzt |
+| W3\_APO\_MAX\_0220 | Max | Das war einmal. Danach hast du über einen zweiten Durchgang gegrübelt. Man sieht es am Schwanz. | Pixel läuft nur einmal, dann Figurenwechsel zu Max und Automat benutzt |
 | W3\_APO\_PIX\_0230 | Pixel | Ich sehe mich in der Linse: nass, gestreift, mit einer Pfote wie die Ohrfeige, die ich dir noch schulde. Ich bin bereit. | Spielfigur Pixel: Ansehen Automat |
 | W3\_APO\_PIX\_0240 | Pixel | Kisten, und dahinter weitere Kisten. Kisten kommen nie allein. // Ich würde in jede einzelne hineinsteigen, wenn ich nicht gerade beschäftigt wäre. Mit Nasssein. | Spielfigur Pixel: Ansehen Kisten |
 | W3\_APO\_MAX\_0250 | Max | Kisten, und dahinter noch mehr Kisten. Wahrscheinlich voll mit beigen Pastillen. | Ansehen: Kisten |
@@ -308,7 +308,7 @@ Szene beim ersten Eintritt in die Simulation. Ebene: Simulation. Max ist allein.
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W3\_SIM\_MAX\_0110 | Max | Dieselbe Wolke, dreimal. Jemand hat Kopieren gefunden und dann einfach nicht mehr aufgehört, Einfügen zu drücken. | Ansehen: Himmel |
-| W3\_SIM\_MAX\_0115 | Max | Ich zähle die Wolken nochmal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht. | Ansehen: Himmel, zweites Mal |
+| W3\_SIM\_MAX\_0115 | Max | Ich zähle die Wolken noch mal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht. | Ansehen: Himmel, zweites Mal |
 | W3\_SIM\_MAX\_0120 | Max | Ein Baum. Derselbe Baum. Noch mal derselbe Baum. Wer das gebaut hat, hatte genau ein Foto von einem Baum. | Ansehen: Bäume |
 | W3\_SIM\_MAX\_0125 | Max | Ein Blatt fällt vom Baum. Von jedem Baum dasselbe Blatt, genau gleichzeitig. Der Herbst hier hatte eine Generalprobe. | Ansehen: Bäume, zweites Mal |
 | W3\_SIM\_MAX\_0130 | Max | Weiße Häuser, alle gleich. Diese Straße ist eine Playlist, in der nur ein einziges Lied ist. | Ansehen: Häuser |
@@ -424,7 +424,7 @@ Ebene: Simulation. Die Oma backt, weiß alles vorher und sagt es auch. Pixel spr
 | W3\_KUCH\_ORA\_0160 | Orakel-Oma | … | lange Pause, Ofenhandschuh an der Stirn |
 | W3\_KUCH\_ORA\_0170 | Orakel-Oma | Siebenundvierzig Leute, und keiner hat das gesagt. Ich wusste, dass du es sagst. Ich hab nur gehofft, du lässt dir Zeit. | seufzt, reicht das Sparschwein |
 | W3\_KUCH\_MAX\_0180 | Max | Danke. Und jetzt? |  |
-| W3\_KUCH\_ORA\_0190 | Orakel-Oma | Jetzt zerschlägst du es. Steht so im Plan. Ich hab Kehrblech und Schaufel schon rausgestellt. |  |
+| W3\_KUCH\_ORA\_0190 | Orakel-Oma | Jetzt zerschlägst du es. Steht so im Plan. Ich hab Kehrblech und Besen schon rausgestellt. |  |
 | W3\_KUCH\_NAR\_0200 | – | Max schüttelt das Sparschwein. Es klimpert nicht, es raschelt. Dann rutscht es ihm aus der Hand. // Scherben, und dazwischen ein gerolltes Zettelchen. | Szene; Sparschwein vom Regal verschwindet; Inventar: Omas Rezeptkarte |
 | W3\_KUCH\_MAX\_0210 | Max | … Ich hab es fallen lassen. Sie hat's gesagt, und ich hab es fallen lassen. Ist das jetzt Schicksal oder nur Ungeschick? |  |
 | W3\_KUCH\_ORA\_0220 | Orakel-Oma | Das ist dasselbe, Kind. Ungeschick ist einfach Schicksal, das keine Lust hatte, sich vorzustellen. | kehrt zusammen |
@@ -488,10 +488,10 @@ Ebene: Simulation. Die Oma backt, weiß alles vorher und sagt es auch. Pixel spr
 | W3\_KUCH\_MAX\_0715 | Max | Auf der Fensterbank steht ein Kaktus mit Häkelmütze. Selbst er hat es hier gemütlich. | Ansehen: Gardinen und Fenster, zweites Mal |
 | W3\_KUCH\_MAX\_0720 | Max | Blumentapete, genau wie auf Opas Dachboden. Zufall? Bei Opa glaub ich langsam an gar keinen Zufall mehr. | Ansehen: Tapete |
 | W3\_KUCH\_MAX\_0725 | Max | Ich such ein Muster in den Blumen. Es sind bloß Blumen, glaube ich. Ich guck noch mal. Ja. Blumen. | Ansehen: Tapete, zweites Mal |
-| W3\_KUCH\_MAX\_0730 | Max | Kehrblech und Schaufel. Schon rausgestellt. Sie hat sogar den Besen gedreht, damit er in meine Richtung zeigt. | Ansehen: Kehrblech; vor der Szene |
+| W3\_KUCH\_MAX\_0730 | Max | Kehrblech und Besen. Schon rausgestellt. Sie hat sogar den Besen gedreht, damit er in meine Richtung zeigt. | Ansehen: Kehrblech; vor der Szene |
 | W3\_KUCH\_MAX\_0735 | Max | Das Kehrblech wartet. Ich hab noch nichts kaputt gemacht. Das Kehrblech ist da anderer Meinung. | Ansehen: Kehrblech, zweites Mal; vor der Szene |
-| W3\_KUCH\_MAX\_0740 | Max | Blaue Scherben, und die gehen auf mein Konto. Sie hat sie noch nicht weggefegt. Ich glaub, die liegen da als Beweis. | Ansehen: Scherben; nach der Szene |
-| W3\_KUCH\_MAX\_0745 | Max | Eine Scherbe sieht aus wie ein Herz. Die hat sie beim Fegen liegen lassen. Mit Absicht, wetten? | Ansehen: Scherben, zweites Mal; nach der Szene |
+| W3\_KUCH\_MAX\_0740 | Max | Blaue Scherben, und die gehen auf mein Konto. Sie hat sie noch nicht weggefegt. Ich schätze, die liegen da als Beweis. | Ansehen: Scherben; nach der Szene |
+| W3\_KUCH\_MAX\_0745 | Max | Eine Scherbe sieht aus wie ein Herz. Die lässt sie beim Fegen bestimmt liegen. Mit Absicht, wetten? | Ansehen: Scherben, zweites Mal; nach der Szene |
 | W3\_KUCH\_MAX\_0750 | Max | Eine Rezeptkarte in schöner Handschrift. „Die vierte Zutat: eine Prise …“ // Das letzte Wort ist winzig. Sie hat es extra klein geschrieben. Für jemand anderen. | Ansehen: Rezeptkarte im Inventar, Simulation |
 | W3\_KUCH\_MAX\_0755 | Max | Ich halte die Karte schräg ins Licht. Das Wort bleibt winzig. Ich glaub, das ist gar nicht für mich geschrieben. | Ansehen: Rezeptkarte im Inventar, Simulation, zweites Mal |
 | W3\_KUCH\_MAX\_0760 | Max | Ich geb ihr doch nicht ihre eigenen Kekse zurück. Die weiß bestimmt längst, wie die schmecken. | Omas Kekse auf Orakel-Oma |
@@ -510,7 +510,7 @@ Ebene: Simulation. Der Tausch von der Straße gilt nur dort, hier redet Schmidt 
 | W3\_TURM\_SCH\_0010 | Schmidt | Herr Max, Sie sind durch meine Tür gegangen, und meine Tür redet jetzt, das war unhöflich, von Ihnen, nicht von der Tür | Szene beim ersten Betreten; Schmidt am Ende des Flurs |
 | W3\_TURM\_MAX\_0020 | Max | Sie reden ja wieder. |  |
 | W3\_TURM\_SCH\_0030 | Schmidt | Der Tausch gilt nur im Raum, hier oben bin ich wieder ich, und ich bin nicht nur ich, ich bin wir | legt die Hand auf den Bürokopierer; das Gerät blitzt, ein zweiter Schmidt steigt aus dem Ausgabefach |
-| W3\_TURM\_SCH\_0040 | Schmidt | Wir. | dritter Schmidt |
+| W3\_TURM\_SCH\_0040 | Schmidt | Wir | dritter Schmidt |
 | W3\_TURM\_KLO\_0050 | Klon | Wir. | vierter, fünfter, der Kopierer rattert, der Flur füllt sich |
 | W3\_TURM\_MAX\_0060 | Max | Okay. Das ist der Gruppenchat, vor dem ich immer Angst hatte. Alle schreiben dasselbe, und keiner lässt sich stummschalten. |  |
 | W3\_TURM\_KLO\_0070 | Klon | Zu Ihrem Schutz. | holt aus, wirft einen Locher in Zeitlupe |
@@ -563,7 +563,7 @@ Ebene: Simulation. Der Tausch von der Straße gilt nur dort, hier redet Schmidt 
 | W3\_TURM\_MAX\_0460 | Max | Eine leuchtende Datei. Stempel: „M.U.T.T.I., Abteilung Fürsorge und Verfolgung.“ // Erst kümmern die sich um einen, und dann rennen sie einem hinterher? | Nehmen: Schmidts Akte |
 | W3\_TURM\_MAX\_0470 | Max | „Regel 1: Testpersonen sind zu beschützen. Vor allem. Vor allen. Vor sich selbst.“ // Bis „vor allem“ fand ich die Regel noch nett. | Nahansicht: Akte; Notizbuch: Regel 1 |
 | W3\_TURM\_MAX\_0480 | Max | Dahinter: Berichte über mich. „Testperson 48 hat im Regen gestanden und nichts getan. Verdächtig menschlich.“ Deckert hat recht behalten. | Nahansicht: Akte, zweite Seite |
-| W3\_TURM\_MAX\_0490 | Max | Jetzt gibt es zwei Originale, und beide sagen gleichzeitig die Mittagspause an. Die Klone gucken hin und her wie beim Tennis. | Code-Sicht: Fehltausch Original ↔ Kopie mit einem Klon |
+| W3\_TURM\_MAX\_0490 | Max | Jetzt hält sich einer der Klone für das Original und läutet die Mittagspause ein. // Die anderen gucken zwischen ihm und Schmidt hin und her wie beim Tennis. | Code-Sicht: Fehltausch Original ↔ Kopie mit einem Klon |
 | W3\_TURM\_KLO\_0500 | Klon | Ich bin das Original. Ich habe schon immer anders gerochen. | nach 0490 |
 | W3\_TURM\_MAX\_0510 | Max | Die Tasse trägt jetzt Hausschuhe, und Schmidt ist barfuß. Er guckt, als hätte er alles verloren, dabei sind es nur die Schuhe. | Code-Sicht: Fehltausch Hausschuhe ↔ leer |
 | W3\_TURM\_MAX\_0520 | Max | Die Pflanze ist jetzt das Original. Alle Klone stehen um sie herum und warten auf Anweisungen. Die Pflanze lässt sich Zeit. | Code-Sicht: Fehltausch Original ↔ gleich |
@@ -647,7 +647,7 @@ Szene beim ersten Ebenenwechsel in die Realität, egal über welchen Wecker. Ebe
 | W3\_BAS\_MAX\_0100 | Max | Das waren Kekse. Ich schwöre, das waren Kekse. Mit Zimt. | ratlos |
 | W3\_BAS\_KAL\_0110 | Kalle | Haha! Ja! Das macht sie immer, also, die Simulation, die übersetzt alles. // Was du mitnimmst, kommt als das an, was es auf der anderen Seite wäre. Ungefähr. Nein, genau. | lacht über den eigenen Satz |
 | W3\_BAS\_KAL\_0120 | Kalle | Drüben Kekse für Menschen, hier Kekse für … na ja. Die Simulation mag dich nicht besonders. // Umgekehrt geht's auch, also, alles ist umkehrbar. Fast alles. Kaffee nicht. | Notizbuch: Verwandlungsregel eingetragen |
-| W3\_BAS\_MAX\_0130 | Max | Moment. Wenn ich drüben was einstecke, ist es hier was anderes? Dann will ich nicht wissen, was aus meinem Handy wird. |  |
+| W3\_BAS\_MAX\_0130 | Max | Moment. Wenn ich drüben was einstecke, ist es hier was anderes? Dann will ich nicht wissen, was aus meinem Kochlöffel wird. |  |
 | W3\_BAS\_PIX\_0140 | Pixel | Dann geh zurück, und zwar sofort. // Und mach aus diesem Ding da wieder etwas, das ich mit Würde ignorieren kann. |  |
 | W3\_BAS\_KAL\_0150 | Kalle | Das Terminal neben deiner Kapsel bringt dich zurück, also, rüber. // Du kommst an dem Wecker raus, der dich zuletzt geweckt hat. Kopfschmerzen inklusive. | zeigt aufs Terminal; Hinweis Ebenenwechsel |
 | W3\_BAS\_KAL\_0160 | Kalle | Und ich leg den Kater auf die Leitung, warte, so. Dann hörst du ihn drüben aus jedem Radio. Du wirst es bereuen, also, alle bereuen es. | steckt ein Kabel an Pixels Halsband; Schalter PIXEL\_AUF\_LEITUNG |
@@ -664,7 +664,7 @@ Szene beim ersten Ebenenwechsel in die Realität, egal über welchen Wecker. Ebe
 | W3\_BAS\_PIX\_1340 | Pixel | Ich mag diesen Widerstand. Er schläft viel, isst regelmäßig und stellt keine Fragen. // Falls ihr noch einen Anführer sucht: Ich hätte Zeit. Zwischen zwei Nickerchen. |  |
 | W3\_BAS\_KAL\_1350 | Kalle | Wir nennen das Ruhephase. Klingt mehr nach Plan. |  |
 | W3\_BAS\_MAX\_0330 | Max | Warum liegt meine Kapsel hier? | Option Kalle |
-| W3\_BAS\_KAL\_0340 | Kalle | Morphäus hat dich reingetragen. Und den Kater, also, den hat er eher so am Stück gehalten. // Der Kater hat sich beschwert, Morphäus hat geschwiegen. Beide waren sehr gut darin. |  |
+| W3\_BAS\_KAL\_0340 | Kalle | Morphäus hat dich reingetragen. Und den Kater, also, den hat er eher so mit ganz langen Armen gehalten. // Der Kater hat sich beschwert, Morphäus hat geschwiegen. Beide waren sehr gut darin. |  |
 | W3\_BAS\_MAX\_1360 | Max | Und wo ist Morphäus jetzt? |  |
 | W3\_BAS\_KAL\_1370 | Kalle | Draußen unterm Pappschild. Er erklärt den Leuten, dass sie schlafen. Die meisten glauben ihm und gähnen dabei. |  |
 | W3\_BAS\_MAX\_0350 | Max | Wie komm ich ins Labor? | Option Kalle (bleibt) |
@@ -731,7 +731,7 @@ Szene beim ersten Ebenenwechsel in die Realität, egal über welchen Wecker. Ebe
 | W3\_BAS\_MAX\_0788 | Max | Kalles Tasse. Schwarzer Kaffee, genau an der Tischkante. Ich halte jedes Mal die Luft an, wenn ich vorbeigeh. | Ansehen: Kalles Tasse; vor Rätsel 13 |
 | W3\_BAS\_PIX\_0790 | Pixel | Eine Tasse. Am Rand eines Tisches. // Ich spüre, wie meine Vorfahren mich ansehen, Generation um Generation, und sie nicken alle. | Ansehen: Kalles Tasse, zweites Mal; vor Rätsel 13 |
 | W3\_BAS\_MAX\_0800 | Max | Ein alter Putzroboter mit Hut, in der Ecke, braun vor Rost. Er sieht aus, als hätte er früher viel zu sagen gehabt. | Ansehen: Piepsi; vor Rätsel 13 |
-| W3\_BAS\_MAX\_0805 | Max | Er hat eine Delle im Hut. Und Rost an den Rädern. Er wartet auf etwas. Vielleicht auf jemanden mit Öl. | Ansehen: Piepsi, zweites Mal; vor Rätsel 13 |
+| W3\_BAS\_MAX\_0805 | Max | Er hat eine Delle im Hut. Und Rost an den Rädern. Er wartet auf etwas, das stärker ist als Öl. | Ansehen: Piepsi, zweites Mal; vor Rätsel 13 |
 | W3\_BAS\_MAX\_0810 | Max | Ich schubs ihn an. Er kippt. Ich stell ihn wieder hin. Er hat nichts gemerkt. Hoffe ich. | Benutzen: Piepsi; vor Rätsel 13 |
 | W3\_BAS\_MAX\_0820 | Max | Ein Werbeplakat: eine Küchenmaschine mit Blümchenschürze und dem Satz „Ich weiß, was gut für dich ist.“ Das wird noch peinlich. Für sie. | Ansehen: Plakat M.U.T.T.I. |
 | W3\_BAS\_MAX\_0825 | Max | Die Küchenmaschine auf dem Plakat lächelt. Küchenmaschinen sollten nicht lächeln. Das ist eine Regel. | Ansehen: Plakat M.U.T.T.I., zweites Mal |
@@ -809,7 +809,7 @@ Ebene: Realität, von Anfang an erreichbar. Der Roboter wischt vor der Panzertü
 | W3\_EING\_HAU\_0080 | Modell 08/15 | Meine Baureihe, Bursche. Man hat sehr viele von uns gebaut, alle gleich und keiner was Besonderes, das muss man ehrlich sagen. // Ich bin der mit dem Wischmopp. Also: alle. |  |
 | W3\_EING\_PIX\_0090 | Pixel | 08/15 heißt Standard, Dutzendware. So nannte man früher Dinge, die genau das taten, was man von ihnen erwartete, und sonst nichts. // Und er trägt es auf der Brust wie einen Orden. | Kaskade; Erklärung des Ausdrucks laut Glossar |
 | W3\_EING\_MAX\_0100 | Max | Kannst du mich reinlassen? | Option Hausmeister |
-| W3\_EING\_HAU\_0110 | Modell 08/15 | Ohne Karte leider nicht, Bursche. Mit Karte sehr gern, da halt ich dir sogar die Tür. // Ich halte alle Türen. Das ist der dritte Punkt auf meinem Zettel. |  |
+| W3\_EING\_HAU\_0110 | Modell 08/15 | Ohne Karte läuft leider nichts, Bursche. Mit Karte und wenn Punkt eins erledigt ist, aber sehr gern, dann halt ich dir sogar die Tür auf. // Ich halte alle Türen. Das ist der dritte Punkt auf meinem Zettel. |  |
 | W3\_EING\_MAX\_1050 | Max | Und was steht unter Punkt eins und zwei? |  |
 | W3\_EING\_HAU\_1060 | Modell 08/15 | Erstens Sahra Konner finden. Zweitens wischen. Drittens Türen halten. // Ich bin seit neunzehn Jahren bei Punkt zwei. Punkt eins hebe ich mir auf. |  |
 | W3\_EING\_MAX\_0120 | Max | Warum quietschst du? | Option Hausmeister (bleibt) |
@@ -976,7 +976,7 @@ Ebene: Labor (abgeschottete Simulation). Max wacht nach dem Hinlegen in der Kaps
 | W3\_KAM1\_MAX\_0550 | Max | Der Schalter ist jetzt „müde“. Er drückt sich nicht mal mehr selbst. Ich bin „ungedrückt“. Das war ich vorher auch. | Code-Sicht: Fehltausch müde ↔ ungedrückt |
 | W3\_KAM1\_MUT\_0560 | M.U.T.T.I. | Zurücksetzen. Wie bei allen meinen Testpersonen. | Kammer verlassen und erneut betreten; Eigenschaften zurück |
 | W3\_KAM1\_MUT\_0570 | M.U.T.T.I. | Keine Tausche mehr. Du darfst gehen und wiederkommen. Ich vergesse nichts. Aber ich tue so. Zu deinem Besten. | Code-Sicht: Budget aufgebraucht |
-| W3\_KAM1\_PIX\_0575 | Pixel (aus dem Lautsprecher) | Gehen? Durch welche Tür denn? Wechsel kurz zu mir und zurück, dann tut sie so, als wäre nichts gewesen. | Code-Sicht: Budget aufgebraucht, nur in Kammer 1 (kein offener Ausgang, W3-R08-01); zweite Blase nach M.U.T.T.I. |
+| W3\_KAM1\_PIX\_0575 | Pixel (aus dem Lautsprecher) | Gehen? Durch welche Tür denn? Wechsle kurz zu mir und zurück, dann tut sie so, als wäre nichts gewesen. | Code-Sicht: Budget aufgebraucht, nur in Kammer 1 (kein offener Ausgang, W3-R08-01); zweite Blase nach M.U.T.T.I. |
 | W3\_KAM1\_MAX\_0580 | Max | Das Portalgerät auf den Kuchen. Nichts. Nicht mal ein Pieps. Zwei Attrappen, die sich ansehen. | Portalgerät auf Pappkuchen |
 | W3\_KAM1\_MAX\_0590 | Max | Thunfisch für Bernd. Er hat keinen Mund. Er hat einen Aufkleber. Der Aufkleber lächelt trotzdem. | Thunfischdose auf Bernd |
 | W3\_KAM1\_PIX\_0600 | Pixel (aus dem Lautsprecher) | Du gibst dem Würfel Thunfisch. Meinen Thunfisch. Ich habe es gesehen. | nach 0590 |
@@ -1060,9 +1060,9 @@ Ebene: Labor. Bernd ist zurückgekommen und steht genau vor der Ausgangstür. Bu
 | W3\_KAM3\_BER\_0230 | Bernd | Du hast mich auf einen Schalter gestellt. Mich. Einen Begleiter. Ich war für Begleiten gebaut. Nicht für Schalten. | nach 0220; einzige Zeile, in der Bernd spricht |
 | W3\_KAM3\_MAX\_0240 | Max | Das Huhn ist verschlossen. Die Tür ist leicht und schwebt zehn Zentimeter über dem Boden. Zu. Bernd steht darunter. | Code-Sicht: Fehltausch verschlossen ↔ leicht |
 | W3\_KAM3\_MAX\_0245 | Max | Die Tür wird leicht und schwebt ein Stück hoch, das Huhn plumpst auf den Boden. Zu ist sie trotzdem, und Bernd steht immer noch davor. | Code-Sicht: schwer ↔ leicht nach dem Fehltausch verschlossen ↔ schwer (die Tür ist schwer); zählt als Fehltausch |
-| W3\_KAM3\_MAX\_0250 | Max | Zwei Tausche weg. Tür zu. Raus, rein, von vorn. Zumindest hab ich jetzt eine Liste, was nicht geht. | Code-Sicht: Budget aufgebraucht, nicht gelöst |
+| W3\_KAM3\_MAX\_0250 | Max | Zwei Tausche weg, und ich steh immer noch hier. Raus, rein, von vorn. Zumindest hab ich jetzt eine Liste, was nicht geht. | Code-Sicht: Budget aufgebraucht, nicht gelöst |
 | W3\_KAM3\_MUT\_0260 | M.U.T.T.I. | Zurücksetzen. Wie bei allen meinen Testpersonen. Du bist die erste, die beim dritten Mal lächelt. Das beunruhigt mich. | Kammer verlassen und erneut betreten |
-| W3\_KAM3\_MAX\_0270 | Max | Die Sandale an meinem Fuß zuckt. Ein dritter Tausch. Danke, Hermes. Du hast endlich mal was pünktlich geliefert. | Kammer 3 betreten mit Hermes' Sandale; Budget drei |
+| W3\_KAM3\_MAX\_0270 | Max | Die Sandale in meiner Tasche zuckt. Ein dritter Tausch. Danke, Hermes. Du hast endlich mal was pünktlich geliefert. | Kammer 3 betreten mit Hermes' Sandale; Budget drei |
 | W3\_KAM3\_PIX\_0280 | Pixel (aus dem Lautsprecher) | Eine Sandale mit Flügeln gibt dir einen Versuch mehr. // Ich habe vier Pfoten ohne Flügel und gebe dir seit drei Welten alle. Niemand dankt mir. | nach 0270 |
 | W3\_KAM3\_MAX\_0290 | Max | Das Gummihuhn liegt am Boden. Schwer. Es hat einen Würfel abgelöst und beschwert sich nicht. | Ansehen: Gummihuhn, nach dem zweiten Tausch |
 | W3\_KAM3\_MAX\_0295 | Max | Ich stups das Huhn mit dem Fuß an. Kein Quietschen. Es ist jetzt ein ernstes Huhn. | Ansehen: Gummihuhn, nach dem zweiten Tausch, zweites Mal |
@@ -1094,8 +1094,8 @@ Gespräch mit M.U.T.T.I. Die drei Regeln sind Optionen, sobald sie im Notizbuch 
 | ID | Sprecher | Text | Regie |
 | --- | --- | --- | --- |
 | W3\_KERN\_MAX\_0110 | Max | Regel 1. Testpersonen sind zu beschützen. Steht in Schmidts Akte. Mit Stempel. | Option Regel 1; Stufe 1, richtig |
-| W3\_KERN\_MUT\_0120 | M.U.T.T.I. | Richtig. Ich beschütze dich. Vor allem. | Stichwort für Regel 2 |
-| W3\_KERN\_MAX\_0130 | Max | Regel 2. Nach jedem Test gibt es Kuchen. Dann gib mir den Kuchen, den du nach jedem Test versprichst. | Option Regel 2; nach 0120, Stufe 2, richtig |
+| W3\_KERN\_MUT\_0120 | M.U.T.T.I. | Richtig. Ich beschütze dich. Vor allem. Deshalb bleibst du hier, bis du nach dem Test deinen Kuchen bekommst. | Stichwort für Regel 2 |
+| W3\_KERN\_MAX\_0130 | Max | Regel 2. Nach jedem Rührgang gibt es Kuchen, und für dich ist jeder Test ein Rührgang. Also gib mir den Kuchen. | Option Regel 2; nach 0120, Stufe 2, richtig |
 | W3\_KERN\_MUT\_0140 | M.U.T.T.I. | Kuchen ist Zucker. | Auge flackert; Stichwort für Regel 3 |
 | W3\_KERN\_MAX\_0150 | Max | Regel 3. Zucker ist verboten. Also war der Kuchen nie geplant. Also beschützt du mich nicht. Du hältst mich hin. | Option Regel 3; nach 0140, Stufe 3, richtig |
 | W3\_KERN\_MUT\_0160 | M.U.T.T.I. | Ich … beschütze. Ich verspreche. Ich verbiete. Ich … | Schneebesen zittert |
@@ -1117,7 +1117,8 @@ Gespräch mit M.U.T.T.I. Die drei Regeln sind Optionen, sobald sie im Notizbuch 
 | W3\_KERN\_MUT\_0320 | M.U.T.T.I. | Von hier oben sieht man alle. Und man kann niemanden umarmen. Das ist praktisch. Umarmungen sind unhygienisch. |  |
 | W3\_KERN\_PIX\_0330 | Pixel (aus dem Lautsprecher) | Keine Umarmungen. Das ist trauriger als ein Hundekuchen in einer Kekstüte, und den habe ich mit eigenen Augen gesehen. | nach 0320 |
 | W3\_KERN\_MAX\_0340 | Max | Ich hab noch nicht alle Regeln. Sie hält mich hin, und ich kann nicht sagen, womit. | Reden: M.U.T.T.I. mit weniger als drei Regeln im Notizbuch |
-| W3\_KERN\_PIX\_0350 | Pixel (aus dem Lautsprecher) | Die fehlenden Regeln liegen nicht im Labor. Wechsel zu mir, dann schüttle ich deine Kapsel. // Und zwar mit einem Vergnügen, das ich nicht im Geringsten zu verbergen gedenke. | nach 0340, nur wenn Regel 2 fehlt (oder Regel 1 ohne Akte); Hinweis auf den Rückweg aus dem Labor |
+| W3\_KERN\_PIX\_0350 | Pixel (aus dem Lautsprecher) | Die fehlenden Regeln liegen nicht im Labor. Wechsle zu mir, dann schüttle ich deine Kapsel. // Und zwar mit einem Vergnügen, das ich nicht im Geringsten zu verbergen gedenke. | nach 0340, nur wenn Regel 2 fehlt (oder Regel 1 ohne Akte); Hinweis auf den Rückweg aus dem Labor |
+| W3\_KERN\_PIX\_0357 | Pixel | Eine Regel hängt noch an einer Wand. In der Kammer mit dem Gekritzel. | nach 0340, nur wenn allein W3_REGEL_3 fehlt |
 | W3\_KERN\_PIX\_0355 | Pixel (aus dem Lautsprecher) | Was du suchst, trägst du schon mit dir herum. // Ich trage auch immer alles mit mir herum. Hauptsächlich Fell. | nach 0340, wenn Regel 1 fehlt und Max die Akte bei sich hat |
 
 ### Rätsel 11: Der glühende Kern
@@ -1288,7 +1289,7 @@ Pixel wird als Gegenstand aus dem Inventar auf eine Figur oder einen Hotspot gez
 | W3\_BAS\_PIX\_1130 | Pixel | Hundert Schalter. Alle riechen nach alten Fingern. Keiner nach Fisch. Das Schiff ist nirgendwohin geflogen, wo es Fisch gab. | Pixel auf Steuerpult |
 | W3\_BAS\_PIX\_1140 | Pixel | Das Plakat riecht nach Druckerschwärze und Blümchen. Ich kratze an der Schürze. Sie hat es verdient. Vorbeugend. | Pixel auf Plakat M.U.T.T.I. |
 | W3\_EING\_PIX\_1010 | Pixel | Er riecht nach Blech und feuchtem Mopp, und er verbeugt sich vor mir. Endlich jemand in dieser Welt, der weiß, wie man mit mir umgeht. | Pixel auf Hausmeister |
-| W3\_EING\_PIX\_1020 | Pixel | Der Eimer riecht nach Seife. Ich trinke trotzdem, denn Seife ist sauber, und sauber ist gut. // Mir ist jetzt schlecht. | Pixel auf Wischeimer |
+| W3\_EING\_PIX\_1020 | Pixel | Der Eimer riecht nach Seife. Ich habe nur probeweise daran gerochen, und selbst das war ein Fehler. // Mir ist jetzt schlecht. | Pixel auf Wischeimer |
 | W3\_EING\_PIX\_1030 | Pixel | Die Panzertür riecht nach Stahl. Dahinter: Kabel. Kabel riechen nach warm. Lass mich rein. | Pixel auf Panzertür |
 | W3\_EING\_PIX\_1040 | Pixel | Zettel und Reißzwecken. Hunderte Testpersonen und kein Kuchen. Ich rieche die Enttäuschung. Sie riecht wie Papier. | Pixel auf Pinnwand |
 | W3\_BAS\_PIX\_1150 | Pixel | Knochenförmig. Für Hunde. Ich schnuppere einmal. Ich werde dieses eine Mal nie wieder gutmachen können. | Pixel auf Hundekuchen |
@@ -1310,7 +1311,7 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_0070 | Pixel (aus dem Lautsprecher) | Die Tür zur nächsten Kammer steht offen. M.U.T.T.I. hat den nächsten Test schon vorbereitet. Den Kuchen eher nicht. | Wegweiser: Testkammer 2 noch nie betreten, nach Rätsel 9b |
 | W3\_HINT\_PIX\_0080 | Pixel (aus dem Lautsprecher) | Noch eine Kammer. Laut M.U.T.T.I. die letzte. Ich zähle trotzdem mit. | Wegweiser: Testkammer 3 noch nie betreten, nach Rätsel 9c |
 | W3\_HINT\_PIX\_0090 | Pixel (aus dem Lautsprecher) | Hinter Kammer 3 wird es warm. Da liegt der Kern, und M.U.T.T.I. wartet dort auf dich. Sie freut sich nicht. | Wegweiser: Kern noch nie betreten, nach Rätsel 9d |
-| W3\_HINT\_PIX\_0100 | Pixel | Aus dem Turm kommst du allein nicht raus. Ich stehe in der Basis direkt neben deiner Kapsel. Wechsel zu mir. | Wegweiser: Max sitzt im Büroturm fest, der Schritt geht nur mit Pixel |
+| W3\_HINT\_PIX\_0100 | Pixel | Aus dem Turm kommst du allein nicht raus. Ich stehe in der Basis direkt neben deiner Kapsel. Wechsle zu mir. | Wegweiser: Max sitzt im Büroturm fest, der Schritt geht nur mit Pixel |
 | W3\_HINT\_PIX\_0110 | Pixel | Der Mann mit dem Hut will wissen, was ein Mensch an deiner Stelle täte. Menschen tun dabei selten das Richtige. // Sieh dir an, was die Leute hier auf der Straße treiben. Vernünftig ist davon nichts. | R1a Beobachtungen, Stufe 1 |
 | W3\_HINT\_PIX\_0120 | Pixel | Sieh dir die Leute auf der Straße an. Den Weinenden, die mit dem Schirm, den mit der Musik. // Keiner von denen tut etwas Vernünftiges. Genau das brauchst du. | R1a, Stufe 2 |
 | W3\_HINT\_PIX\_0130 | Pixel | Sieh dir den weinenden Mann, die Frau mit dem Schirm und den Musiker an. Dann stehen ihre Dummheiten in deinem Notizbuch. Dann geh zum Hut. | R1a, Stufe 3 |
@@ -1341,14 +1342,14 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_0710 | Pixel (aus dem Terminal) | Der Turm hat keinen Ausgang. Dein Körper schon. Der liegt hier. Jemand muss ihn umstecken. Der Jemand hat Fell und sieht keine Farben. | R7a Farbcode, Stufe 1 |
 | W3\_HINT\_PIX\_0720 | Pixel (aus dem Terminal) | An der Wand stehen drei Farben mit drei Formen. Schreib sie ab. // Dann tipp sie am Terminal. Ich lese mit. Kalle liest vor. Es wird peinlich. | R7a, Stufe 2 |
 | W3\_HINT\_PIX\_0730 | Pixel (aus dem Terminal) | Den Farbcode an der Wand ansehen und abschreiben, dann das Terminal mit dem Zettel benutzen. Danach wechselst du zu mir. | R7a, Stufe 3 |
-| W3\_HINT\_PIX\_0740 | Pixel | Drei Kabel, drei Buchsen, ein Kater. Die Farben sind nichts für mich, die Formen schon. Kreis, Dreieck, Quadrat stehen auf beidem. | R7b Kabel, Stufe 1 |
+| W3\_HINT\_PIX\_0740 | Pixel | Drei Kabel, drei Buchsen, ein Kater. Die Farben sind nichts für mich. Welche Form in welche Farbe gehört, weiß nur Max. | R7b Kabel, Stufe 1 |
 | W3\_HINT\_PIX\_0750 | Pixel | Kreis zu Rot, Dreieck zu Grün, Quadrat zu Gelb. In der Reihenfolge von der Wand. Wenn Max quakt, war es die falsche. | R7b, Stufe 2 |
 | W3\_HINT\_PIX\_0760 | Pixel | Als ich: Kabel mit Kreis in die rote Buchse, Dreieck in die grüne, Quadrat in die gelbe. // Dann wacht er auf und tut, als wäre es seine Idee gewesen. | R7b, Stufe 3 |
 | W3\_HINT\_PIX\_0810 | Pixel | Der Blechkopf sucht eine Frau. Seit neunzehn Jahren. Er hat nur den Namen. Namen stehen irgendwo. Auf Papier. In Zellen. | R8 Hausmeister, Stufe 1 |
 | W3\_HINT\_PIX\_0820 | Pixel | In der Telefonzelle liegt ein Telefonbuch. Da steht sie drin. // Siebenundvierzig Mal. Ein Hausmeister mit Liste ist ein glücklicher Hausmeister. | R8, Stufe 2 |
 | W3\_HINT\_PIX\_0830 | Pixel | Reiß die Seite „Konner, Sahra“ aus dem Telefonbuch und gib sie dem Roboter. // Er zieht los. Wenn du Öl hast, öl ihn vorher. Dann mag er dich. Einer muss. | R8, Stufe 3 |
 | W3\_HINT\_PIX\_0910 | Pixel | Hinter der Panzertür ist kein Labor, nur ein Anschluss. Das Labor ist ein Traum. Man kommt per Kabel hin. Kalle hat Kabel. Kalle ist Kabel. | R9a Leitung, Stufe 1 |
-| W3\_HINT\_PIX\_0920 | Pixel | Die Tür braucht eine Karte. Herr Vier hat eine. Er gibt sie für seine vierte Zutat. Die hast du. Als Keks. Sei nicht komisch deswegen. | R9a, Stufe 2 |
+| W3\_HINT\_PIX\_0920 | Pixel | Die Karte hast du ja schon. Schiebe sie einfach in den Leser. // Hinter der Tür steckt bloß noch ein Anschluss, und Kabel hat Kalle. Der hat eh mehr Kabel als Freunde. | R9a, Stufe 2 |
 | W3\_HINT\_PIX\_0930 | Pixel | Zugangskarte an den Leser, Anschluss benutzen, Kalle legt die Leitung. Dann zurück zur Kapsel und hinlegen. Du wachst im Labor auf. | R9a, Stufe 3 |
 | W3\_HINT\_PIX\_0940 | Pixel (aus dem Lautsprecher) | Der Schalter will Gewicht. Du hast keins. Der Würfel hat welches. Er steht nur nicht drauf. Er hat eine Stellenbeschreibung. | R9b Kammer 1, Stufe 1 |
 | W3\_HINT\_PIX\_0950 | Pixel (aus dem Lautsprecher) | Code-Sicht. Am Würfel steht „schwer“, an dir „leicht“. Du weißt, was Wörter tun, wenn man zwei anklickt. | R9b, Stufe 2 |
@@ -1364,7 +1365,7 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_1130 | Pixel (aus dem Lautsprecher) | Regel 1, dann Regel 2, dann Regel 3. Beschützen, Kuchen, Zucker. Sie wird kurz nachdenken und dann sehr lange nicht mehr. | R10, Stufe 3 |
 | W3\_HINT\_PIX\_1210 | Pixel (aus dem Lautsprecher) | Die Zelle ist heiß. Du hast etwas Kaltes dabei. Oder du kennst jemanden, der ein Fenster aufmachen kann. Beides geht. Eins davon bin ich. | R11 Kern, Stufe 1; ohne W3\_ZELLE\_KALT |
 | W3\_HINT\_PIX\_1215 | Pixel (aus dem Lautsprecher) | Die Zelle ist jetzt kalt. Mehr musst du mit ihr nicht anstellen. | R11, Stufe 1; nur W3\_ZELLE\_KALT |
-| W3\_HINT\_PIX\_1220 | Pixel (aus dem Lautsprecher) | Code-Sicht: An der Zelle steht „heiß“, an den Keksen in deiner Tasche „kalt“. // Oder: Wechsel zu mir, ich öffne das Fenster über deiner Kapsel. Schnee. | R11, Stufe 2; ohne W3\_ZELLE\_KALT |
+| W3\_HINT\_PIX\_1220 | Pixel (aus dem Lautsprecher) | Code-Sicht: An der Zelle steht „heiß“, an den Keksen in deiner Tasche „kalt“. // Oder: Wechsle zu mir, ich öffne das Fenster über deiner Kapsel. Schnee. | R11, Stufe 2; ohne W3\_ZELLE\_KALT |
 | W3\_HINT\_PIX\_1225 | Pixel (aus dem Lautsprecher) | Nimm sie. Sie beißt nicht mehr. | R11, Stufe 2; nur W3\_ZELLE\_KALT |
 | W3\_HINT\_PIX\_1230 | Pixel (aus dem Lautsprecher) | „Heiß“ von der Zelle gegen „kalt“ von den Keksen tauschen. // Oder: zu mir wechseln und als ich das Fenster in der Basis öffnen. Dann die Zelle nehmen und nach Hause. | R11, Stufe 3; ohne W3\_ZELLE\_KALT |
 | W3\_HINT\_PIX\_1235 | Pixel (aus dem Lautsprecher) | Nimm die Energiezelle. Danach geht es nach Hause, ganz von allein. | R11, Stufe 3; nur W3\_ZELLE\_KALT |
@@ -1373,6 +1374,6 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_1330 | Pixel | Gib Herrn Vier den Glückskeks. Er bricht ihn auf, weint, kocht und gibt dir die Karte für die Panzertür. Alles in vier Minuten. | R12, Stufe 3 |
 | W3\_HINT\_PIX\_1410 | Pixel | Kalle kann nichts übersetzen, weil er seine Tabelle verloren hat. // Der rostige Eimer in der Ecke hat eine Kopie. Er braucht nur einen Grund aufzuwachen. | R13 Tasse, Stufe 1; nur W3\_TABELLE\_BEKANNT |
 | W3\_HINT\_PIX\_1415 | Pixel | Der Mann mit dem Schraubenzieher heißt Kalle. Er übersetzt Miau, sagt er, aber nur mit seiner Tabelle, und die ist weg. // Der rostige Eimer in der Ecke hat eine Kopie. Er braucht nur einen Grund aufzuwachen. | R13, Stufe 1; ohne W3\_TABELLE\_BEKANNT |
-| W3\_HINT\_PIX\_1420 | Pixel | Siehst du die Tasse am Tischrand? Siehst du den Eimer darunter? Siehst du mich? Ich bin eine Katze. Du siehst, worauf das hinausläuft. | R13, Stufe 2 |
-| W3\_HINT\_PIX\_1430 | Pixel | Wechsel zu mir und benutze Kalles Tasse. Sie fällt. Der Kaffee weckt Piepsi. // Piepsi druckt die Tabelle. Ich übernehme keine Verantwortung. Ich übernehme nie welche. | R13, Stufe 3 |
+| W3\_HINT\_PIX\_1420 | Pixel | Siehst du die Tasse am Tischrand? Siehst du den rostigen Blechkerl darunter? // Siehst du mich? Ich bin eine Katze. Du siehst, worauf das hinausläuft. | R13, Stufe 2 |
+| W3\_HINT\_PIX\_1430 | Pixel | Wechsle zu mir und benutze Kalles Tasse. Sie fällt. Der Kaffee weckt Piepsi. // Piepsi druckt die Tabelle. Ich übernehme keine Verantwortung. Ich übernehme nie welche. | R13, Stufe 3 |
 | W3\_HINT\_PIX\_9995 | Pixel | Ich rechne noch. Bitte warten. // Das sage ich nur, weil in dieser Welt jeder Toaster das sagt, und ich möchte nicht auffallen. | Wartezeile, nächste Stufe noch gesperrt |

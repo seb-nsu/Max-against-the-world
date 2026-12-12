@@ -31,7 +31,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0210 | Max | Eine Fähre aus Holz, gezogen von einem Krokodil. Die Sicherheitseinweisung lass ich mir lieber gar nicht erst erklären. | Ansehen: Fähre |
 | W2\_NIL\_PIX\_0215 | Pixel | Ein Boot mit eingebautem Krokodil. Endlich ein Verkehrsmittel, das versteht, dass man Respekt auch mit Zähnen ausdrücken kann. | Ansehen: Fähre, zweites Mal |
 | W2\_NIL\_MAX\_0220 | Max | Ein alter Mann mit einer Stange und einer offenen Hand. Die Hand hält er so, wie andere ein Kartenlesegerät hinhalten. | Ansehen: Fährmann |
-| W2\_NIL\_PIX\_0225 | Pixel | Früher hat man dem Fährmann eine Münze unter die Zunge gelegt, und zwar meistens, wenn man tot war. // Ich lege niemandem etwas unter die Zunge. Dafür hat man Sparschweine erfunden. | Ansehen: Fährmann, zweites Mal |
+| W2\_NIL\_PIX\_0225 | Pixel | Früher hat man den Leuten für den Fährmann eine Münze unter die Zunge gelegt, und zwar meistens, wenn sie tot waren. // Ich lege niemandem etwas unter die Zunge. Dafür hat man Sparschweine erfunden. | Ansehen: Fährmann, zweites Mal |
 | W2\_NIL\_MAX\_0230 | Max | Das Krokodil trägt einen Hut aus Schilf und guckt genau so, wie ich im Matheunterricht gucke. | Ansehen: Sobek |
 | W2\_NIL\_PIX\_0240 | Pixel | Ein Teenager, ganz eindeutig. Man erkennt es am Augenrollen und, wenn ich das anmerken darf, am Hut. // Dieser Hut ist kein Kleidungsstück. Dieser Hut ist ein Hilfeschrei. | Ansehen: Sobek, zweites Mal |
 | W2\_NIL\_MAX\_0250 | Max | Ich würde gern mitfahren. | Reden: Fährmann, Einstieg |
@@ -88,7 +88,7 @@ Der Fährmann will einen Obolus. Max hat keinen. Sobek verneigt sich vor Pixel, 
 | W2\_NIL\_MAX\_0710 | Max | Der Bauplan liegt im Feld, verkehrt herum. Keiner traut sich, ihn umzudrehen. | Ansehen: Bauplan, verkehrt herum gehalten |
 | W2\_NIL\_MAX\_0715 | Max | Ich leg den Kopf schief. Jetzt steht die Pyramide richtig, und ich steh falsch. | Ansehen: Bauplan, verkehrt herum gehalten, zweites Mal |
 | W2\_NIL\_MAX\_0720 | Max | Ein Pyramiden-Arbeiter. Er grinst ohne Zähne und mit Hammer, und das beruhigt mich nicht so richtig. | Ansehen: Steinmetz |
-| W2\_NIL\_MAX\_0725 | Max | Er klopft im Akkord. Wenn der Stein fertig ist, holt ihn bestimmt ein Dicker mit Streifenhose ab und trägt ihn heim. | Ansehen: Steinmetz, zweites Mal |
+| W2\_NIL\_MAX\_0725 | Max | Er klopft im Akkord. // Wenn der Stein fertig ist, holt ihn bestimmt ein Riese mit Streifenhose und Zöpfen ab und trägt ihn heim. | Ansehen: Steinmetz, zweites Mal |
 | W2\_NIL\_MAX\_0730 | Max | Ein Sandweg, der nach rechts führt. Wo ein Weg ist, wohnt meistens jemand Wichtiges. | Ansehen: Sandweg |
 | W2\_NIL\_MAX\_0735 | Max | Der Sand weiß, wohin er will. Nach rechts. Wie alle hier. | Ansehen: Sandweg, zweites Mal |
 | W2\_NIL\_MAX\_0740 | Max | Hallo. Baut ihr die Pyramide gerade ab oder auf? | Reden: Steinmetz, Einstieg |
@@ -575,7 +575,7 @@ Archimedes steht an der Werkbank, König Hieron mit verschränkten Armen daneben
 | W2\_WERK\_MAX\_0180 | Max | Bronzeröhren, ein Wasserkessel und Tasten. Ein Synthesizer mit Wasserkocher. Archimedes wär in den Achtzigern ein Star gewesen. | Ansehen: Wasserorgel |
 | W2\_WERK\_MAX\_0185 | Max | Auf eine Taste hat jemand „Nicht drücken“ gekritzelt. Natürlich ist das die abgenutzteste. | Ansehen: Wasserorgel, zweites Mal |
 | W2\_WERK\_ARC\_0190 | Archimedes | Die Orgel? Die spielt den Olympischen Boten, also die Nachrichten. Hör zu. | Benutzen: Wasserorgel |
-| W2\_WERK\_ARC\_0200 | Archimedes | „Milchpreise in Syrakus auf Rekordhoch. Und: Ein Erfinder vergisst den Geburtstag seiner Frau, der Stadtrat ist entsetzt.“ | nach 0190 |
+| W2\_WERK\_ARC\_0200 | Archimedes | „Milchpreise in Syrakus auf Rekordhoch. Und: Ein Erfinder bittet den Stadtrat, gestern nachträglich zum Feiertag zu erklären.“ | nach 0190 |
 | W2\_WERK\_MAX\_0210 | Max | Nachrichten aus einer Wasserorgel. Und die klingen genau wie die, die Opa immer laufen hat. | nach 0200 |
 | W2\_WERK\_PIX\_0220 | Pixel | Milchpreise. Immer Milchpreise, in jeder Welt, zu jeder Zeit. // Ich fange an, ein Muster zu erkennen. Und ich habe beschlossen, es mit aller Kraft zu ignorieren. | nach 0210 |
 | W2\_WERK\_MAX\_0230 | Max | Ein Bauplan für eine Maschine mit Kessel und Kolben, also eine Dampfmaschine. Er ist zweitausend Jahre zu früh dran. | Ansehen: Bauplan Dampfmaschine |
@@ -708,7 +708,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | W2\_BUER\_MAX\_0110 | Max | Eine Bank mit Wartenden. Einer hat einen Bart bis zum Boden, und der sitzt hier bestimmt seit Nummer eins. | Ansehen: Bank mit Wartenden |
 | W2\_BUER\_PIX\_0115 | Pixel | Der Mann mit dem Bart wartet seit Nummer eins. Ich warte seit fünf Minuten. // Und ich kann dir versichern, dass wir beide gleich weit am Ende sind. | Ansehen: Bank mit Wartenden, zweites Mal |
 | W2\_BUER\_MAX\_0120 | Max | Staub in den Sonnenstrahlen. Der schwebt so langsam, dass man fast zugucken kann, wie die Zeit vergeht. | Ansehen: Staub |
-| W2\_BUER\_MAX\_0125 | Max | Der Staub tanzt im Licht. Er hat hier eindeutig das spannendste Leben von allen. | Ansehen: Staub, zweites Mal |
+| W2\_BUER\_MAX\_0125 | Max | Der Staub tanzt im Licht. Er hat hier mit Abstand das spannendste Leben von allen. | Ansehen: Staub, zweites Mal |
 | W2\_BUER\_MAX\_0130 | Max | Hallo. Ich bräuchte einen Startpass. | Reden: Beamter 1, Einstieg |
 | W2\_BUER\_BE1\_0140 | Beamter 1 | Bürgerschein. | ohne aufzuwachen |
 | W2\_BUER\_MAX\_0150 | Max | Hab ich nicht. |  |
@@ -738,6 +738,7 @@ Beamter 1 (Startschalter) verlangt einen Bürgerschein, Beamter 2 (Bürgerschalt
 | W2\_BUER\_MAX\_0310 | Max | Ich überleg mir was. | Option Beamter 2, beendet das Gespräch |
 | W2\_BUER\_BE2\_0320 | Beamter 2 | Die Bank ist frei. Ab übermorgen. |  |
 | W2\_BUER\_HER\_0330 | Hermes | Hallo! Da seid ihr ja! Ich hab's rausgefunden: Euer Startpass ist in einem anderen Büro! | stürmt herein, nach dem ersten Gespräch mit einem Beamten |
+| W2\_BUER\_HER\_0332 | Hermes | Da seid ihr ja! Neuigkeiten vom anderen Büro: Es ist immer noch das andere! | statt 0330, wenn W2_NIL_HER_0970 schon lief |
 | W2\_BUER\_MAX\_0340 | Max | Es gibt hier aber kein anderes Büro. |  |
 | W2\_BUER\_HER\_0350 | Hermes | Dann ist er da! | zeigt auf eine Wand |
 | W2\_BUER\_PIX\_0360 | Pixel | Der Mann hat geflügelte Schuhe und ist trotzdem immer zu spät. // Das ist Charakter. Dagegen helfen keine Federn. |  |
@@ -926,7 +927,7 @@ Laufbahn, Sandgrube, Kampfrichterzelt, Zuschauerränge, im Hintergrund der Glock
 | W2\_STAD\_MAX\_0025 | Max | Ich guck die Bahn entlang. Am Ende ist das Ziel, am Anfang steh ich. Dazwischen steht eine Schildkröte und dehnt sich. | Ansehen: Laufbahn, zweites Mal |
 | W2\_STAD\_MAX\_0030 | Max | Eine Sandgrube mit Mauer. Hier wird gerungen, mit Armen oder, wie ich gehört hab, mit Wörtern. | Ansehen: Sandgrube |
 | W2\_STAD\_MAX\_0035 | Max | Im Sand sind lauter Abdrücke von Rücken. Ich fühl mit jedem einzelnen mit. | Ansehen: Sandgrube, zweites Mal |
-| W2\_STAD\_MAX\_0040 | Max | Ein weißes Zelt für die Kampfrichter. Drinnen Schatten, draußen Mittag. Die haben hier eindeutig den besten Job. | Ansehen: Kampfrichterzelt |
+| W2\_STAD\_MAX\_0040 | Max | Ein weißes Zelt für die Kampfrichter. Drinnen Schatten, draußen Mittag. Wetten, die haben hier den besten Job? | Ansehen: Kampfrichterzelt |
 | W2\_STAD\_PIX\_0045 | Pixel | Ein Zelt mit Schatten. Ich beantrage dort hiermit einen Platz. // Als Kampfrichter für das Nickerchen. Ich bin streng, aber gerecht, und ich bewerte vor allem die Haltung. | Ansehen: Kampfrichterzelt, zweites Mal |
 | W2\_STAD\_MAX\_0050 | Max | Steinränge voller Leute, die schon jubeln, bevor überhaupt was passiert. Die haben alle Sonnenbrand und trotzdem gute Laune. | Ansehen: Zuschauerränge |
 | W2\_STAD\_PIX\_0060 | Pixel | Steinstufen in der Sonne. Warm, breit und leider hart. Sieben Punkte. // Ich verteile heute sehr großzügig Punkte. Das liegt an der Hitze, nicht an meiner Güte. | Ansehen: Zuschauerränge, zweites Mal |
@@ -965,10 +966,11 @@ Laufbahn, Sandgrube, Kampfrichterzelt, Zuschauerränge, im Hintergrund der Glock
 | W2\_STAD\_MAX\_0270 | Max | Der Hebel steht neben der Sandgrube. Archimedes hat ihn ganz allein hergeschleppt. Mit einem Hebel. | Ansehen: Wurfhebel im Stadion; nach dem Training |
 | W2\_STAD\_MAX\_0275 | Max | Der Hebel wirft einen Schatten bis zur Tribüne, und Archimedes steht daneben und guckt stolz. Zu Recht. | Ansehen: Wurfhebel im Stadion, zweites Mal; nach dem Training |
 | W2\_STAD\_MAX\_0280 | Max | Ohne Startpass lassen die mich nicht mal an die Linie. In Olympia ist das Amt stärker als jeder Athlet. | Benutzen: Startlinie ohne Startpass |
+| W2\_STAD\_MAX\_0285 | Max | Die Riemen sind knochentrocken. Die fliegen mir beim ersten Schritt weg. Egal, oder? | einmal, erstes Benutzen der Startlinie ohne W2_SANDALEN_GEOELT |
 | W2\_STAD\_MAX\_0290 | Max | Den Startpass hab ich. Aber fünf Disziplinen ohne Trainer? Ich brauch jemanden, der mir das Fliegen beibringt. | Benutzen: Startlinie mit Startpass, vor Rätsel 5 |
-| W2\_STAD\_MAX\_0300 | Max | Kein Diskus, keine Konter, kein Gegner. Das wär kein Finale, das wär bloß Rumstehen in Sandalen. | Benutzen: Startlinie nach Tag 1, solange der Finaltag noch nicht bereit ist |
+| W2\_STAD\_MAX\_0300 | Max | Diskus, Konter, Gegner. Fehlt eins davon, wäre das kein Finale, sondern bloß dummes Rumstehen in Sandalen. | Benutzen: Startlinie nach Tag 1, solange der Finaltag noch nicht bereit ist |
 | W2\_STAD\_MAX\_0301 | Max | Und der Diskus fehlt immer noch. Irgendwer hier hat ihn. | nach 0300, solange Rätsel 7 offen ist |
-| W2\_STAD\_MAX\_0302 | Max | Mit Cicero in den Ring, ohne einen einzigen Konter? Lieber nicht. | nach 0300, Rätsel 7 gelöst, Rätsel 9 offen |
+| W2\_STAD\_MAX\_0302 | Max | Mich auf ein Wortgefecht mit Cicero einlassen, obwohl mir für seine Sprüche noch Konter fehlen? Lieber nicht. | nach 0300, Rätsel 7 gelöst, Rätsel 9 offen |
 | W2\_STAD\_MAX\_0303 | Max | Cicero kommt erst, wenn er sein Grab hat. Also brauch ich einen Grabstein. | nach 0300, Rätsel 7 und 9 gelöst, Rätsel 10 offen |
 | W2\_STAD\_MAX\_0310 | Max | Alles bereit. Nur die Wedler wedeln, wie sie wollen, und mit frischen Feigen würden sie gerade wedeln. // Ich könnte aber auch einfach so werfen. | Benutzen: Startlinie, erstes Mal, wenn der Finaltag bereit ist und die Wedler nicht bestochen sind; beim nächsten Benutzen beginnt der Finaltag |
 
@@ -1095,7 +1097,7 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_MAX\_0055 | Max | Ich schüttel den Beutel, und er klappert. Für Grabschotter ganz schön gesprächig. | Ansehen: zerbröselter Haufen, zweites Mal |
 | W2\_GRAB\_PIX\_0060 | Pixel | Du hast „irgendwas“ bestellt, und du hast „irgendwas“ bekommen. // Die Antike liefert ausgesprochen genau. Das sollte man sich für die nächste Bestellung merken. | nach 0050 |
 | W2\_GRAB\_STM\_0070 | Steinmetz | Noch mal? Diesmal mit Plan? Pläne sind gut. Außer verkehrt herum. | zweite Bestellung |
-| W2\_GRAB\_MAX\_0080 | Max | Ein frischer Grabstein, weiß, scharfkantig, mit Kugel im Zylinder. Der sieht aus wie gestern gemacht, weil er gestern gemacht wurde. | Ansehen: frischer Grabstein; Sanduhr-Symbol |
+| W2\_GRAB\_MAX\_0080 | Max | Ein frischer Grabstein, weiß, scharfkantig, mit Kugel im Zylinder. Der sieht aus wie gerade eben gemacht, weil er gerade eben gemacht wurde. | Ansehen: frischer Grabstein; Sanduhr-Symbol |
 | W2\_GRAB\_MAX\_0085 | Max | Die Kanten sind so scharf, dass ich mich fast am Respekt schneide. | Ansehen: frischer Grabstein, zweites Mal; Sanduhr-Symbol |
 | W2\_GRAB\_MAX\_0090 | Max | Hundertsiebenunddreißig Jahre. Ägypten bis Olympia hundertzwölf, Olympia bis Syrakus fünfundzwanzig. // Das ist Mathe, die ich sogar gern mache. | Notizbuch, nach Steinmetz-Gespräch und Tafel |
 | W2\_GRAB\_MAX\_0100 | Max | Ein überwucherter Hügel mit Dornen, Brombeeren und alten Steinen. Hier liegen Leute, die keiner mehr sucht. Außer Cicero. | erstes Betreten Grabhügel |
@@ -1158,7 +1160,7 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | W2\_RING\_MAX\_0020 | Max | Ein Wortgefecht im Sand. Okay. Ich hab schon Kommentarbereiche überlebt, das hier schaff ich auch. |  |
 | W2\_RING\_MAX\_0030 | Max | Konter eins: „Wer so lange redet, hat Angst vor dem Ende des Satzes.“ // Zwei: „Ein Argument, so dünn, dass man den Redner dahinter sieht.“ Drei: „Du zitierst dich selbst. Der Einzige, der dir noch zuhört.“ | Ansehen: Schriftrolle, zweites Mal (nach W2\_SPHX\_MAX\_0540); liest die Konter vor |
 | W2\_RING\_CIC\_0040 | Cicero | Du bist ein Junge in einem Sack, und der Sack hat mehr Form als dein Verstand! | Beleidigung 1; passend: Konter 7 oder 2 |
-| W2\_RING\_CIC\_0050 | Cicero | Was hat deine Welt je hervorgebracht? Nichts! Wir Römer brachten Ordnung, Recht und Größe! | Beleidigung 2; passend: Konter 4 |
+| W2\_RING\_CIC\_0050 | Cicero | Was hat Rom euch je gegeben? Geist, Recht und große Worte! Mit profanem Alltagskram geben wir Römer uns nicht ab! | Beleidigung 2; passend: Konter 4 |
 | W2\_RING\_CIC\_0060 | Cicero | Wie ich schon in meiner dritten Rede sagte, und in der vierten, und in der fünften. Und wie ich selbst stets wiederhole … | Beleidigung 3; passend: Konter 3 oder 6 |
 | W2\_RING\_CIC\_0070 | Cicero | Und so stehe ich hier vor euch und sage euch und sage es wieder // und werde es weiter sagen ohne Pause ohne Punkt ohne Komma bis … | Beleidigung 4; passend: Konter 5 |
 | W2\_RING\_CIC\_0080 | Cicero | Ich werde reden, bis die Sonne untergeht und wieder aufgeht und wieder untergeht! | Beleidigung 5; passend: Konter 1 |
@@ -1204,7 +1206,7 @@ Ramses' Volk ist unbeeindruckt und will Brot und Spiele. Die Parade findet in Ol
 | W2\_PARA\_HER\_0060 | Hermes | Einladungen? Ich! Das kann ich! Zu spät, aber das kann ich! | Hermes in Feld 1 |
 | W2\_PARA\_HER\_0070 | Hermes | Die Einladungen nach den Gästen? Dann lade ich Leute ein, die schon da sind. Das ist sogar für mich zu spät. | Hermes in Feld 2 bis 4 |
 | W2\_PARA\_ARC\_0080 | Archimedes | Mittagssonne! Spiegel! Lichtstrahl über das ganze Stadion! Niemand verbrennt! Fast niemand! | Brennspiegel in Feld 2 |
-| W2\_PARA\_ARC\_0085 | Archimedes | Ein guter Plan. Nur liegt mein Spiegel noch in der Werkstatt in Syrakus. Ich bin Erfinder, kein Packesel. | Plan richtig gelegt, Brennspiegel nicht im Inventar |
+| W2\_PARA\_ARC\_0085 | Archimedes | Guter Plan. Ich bin zwar kein Packesel, aber meinen Spiegel hab ich zum Glück dabei. // Ein Erfinder ohne Spiegel ist nämlich bloß ein Mann mit Ideen. | Plan richtig gelegt, Brennspiegel nicht im Inventar |
 | W2\_PARA\_ARC\_0090 | Archimedes | Ohne Mittagssonne ist mein Spiegel nur ein Teller. Ein glänzender Teller. Und Teller hatte ich heute genug. | Brennspiegel in Feld 1, 3 oder 4 |
 | W2\_PARA\_CIC\_0100 | Cicero | Eine Rede vor vollen Rängen. Kurz. Ich verspreche es: kurz. Also, kürzer. | Cicero in Feld 3 |
 | W2\_PARA\_CIC\_0110 | Cicero | Eine Rede vor leeren Rängen? Das habe ich hundertmal gemacht. Es zählt nicht, das weiß ich inzwischen. | Cicero in Feld 1 oder 2 |
@@ -1387,7 +1389,7 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_0231 | Pixel | Mann, Katze, Pharao, Ohr. Du dienst der Katze und bittest um Gehör. Ich habe nichts gegen diesen Satz. | R02a, Stufe 3 |
 | W2\_HINT\_PIX\_0212 | Pixel | Der Hofkater will drei Dinge sehen: Opfergabe, Gefolge, Wunder. Er selbst hat zwei. // Wir brauchen also drei. Ich habe es nachgerechnet, damit du es nicht musst. | R02b, Stufe 1 |
 | W2\_HINT\_PIX\_0222 | Pixel | Die Dose glänzt wie eine Opfergabe, und das Krokodil läuft mir ohnehin hinterher. // Fehlt nur noch ein Wunder. Etwas, das leuchtet oder schwebt. | R02b, Stufe 2 |
-| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann kau den Kaugummi. Klick ihn dafür in der Tasche zweimal an. // Oder Archimedes' Spiegel in die Sonne, wenn der Kaugummi weg ist. | R02b, Stufe 3 |
+| W2\_HINT\_PIX\_0232 | Pixel | Zeig die Dose, hol Sobek vom Steg, und dann kau den Kaugummi. Klick ihn dafür in der Tasche zweimal an. // Oder Archimedes' Spiegel in die Sonne, wenn du den Kaugummi lieber behältst. | R02b, Stufe 3 |
 | W2\_HINT\_PIX\_0311 | Pixel | Schalter eins will, was Schalter zwei hat, und umgekehrt. Ein Kreis. // Lies einmal, was dort an der Wand hängt. Es hängt da nicht zur Zierde. | R03a, Stufe 1 |
 | W2\_HINT\_PIX\_0321 | Pixel | Ein neues Rundschreiben gilt sofort. Und wer schreibt die Rundschreiben? Niemand weiß es. // Also kannst genauso gut du es sein. | R03a, Stufe 2 |
 | W2\_HINT\_PIX\_0331 | Pixel | Nimm ein Formular und den Kugelschreiber. Oder Papyrus vom Nil und Tinte vom Tintenfisch im Hafen. // Verlang etwas, das es nicht gibt. Sie stempeln alles, nur damit du gehst. | R03a, Stufe 3 |
@@ -1401,23 +1403,24 @@ Drei Stufen je Rätselschritt für die Hilfe-Pfote, Wartezeiten laut Spielsystem
 | W2\_HINT\_PIX\_0435 | Pixel | Gib ihr den Kaugummi als ewiges Brot. Oder back Brot mit Datteln und Zwiebeln im Ofen, so wie ich es sage. // Das Öl hebst du auf, bis du Sandalen hast, die weglaufen wollen. | R04, Stufe 3; ohne W2\_R03\_B\_GELOEST |
 | W2\_HINT\_PIX\_0510 | Pixel | Krone und Barren wiegen gleich viel, die Waage sagt also nichts. // Aber Archimedes ärgert sich jedes Mal, wenn die Wanne überläuft. Was glaubst du, warum? | R05, Stufe 1 |
 | W2\_HINT\_PIX\_0520 | Pixel | Gleich schwer, aber was größer ist, macht mehr nass. // Miss mit dem Becher, wie viel Wasser überläuft. Ich sehe dir dabei zu, aus sicherer Entfernung. | R05, Stufe 2 |
-| W2\_HINT\_PIX\_0530 | Pixel | Krone in die Wanne, Becher dran. Barren in die Wanne, Becher dran. // Mehr Wasser bei der Krone heißt: gefälscht. Dann sag es ihm. Er rennt dann. Nackt. | R05, Stufe 3 |
+| W2\_HINT\_PIX\_0530 | Pixel | Krone in die Wanne, dann den Messbecher an die Wanne. Danach dasselbe mit dem Barren. // Was mehr Wasser verdrängt, ist kein reines Gold. Erzähl das ruhig Archimedes, auf die Gefahr hin, dass er sofort wieder losrennt. Nackt. | R05, Stufe 3 |
 | W2\_HINT\_PIX\_0611 | Pixel | Eine Sandale hängt oben auf der Säule, und die Menge hält sie für heilig. // Du kannst nicht klettern. Ich schon. Ich sage das ohne jeden Hochmut. | R06a, Stufe 1 |
-| W2\_HINT\_PIX\_0621 | Pixel | Wechsel zu mir, Säule hoch, Sandale runter. Dann ziehst du sie an. Dann bist du heilig. Es wird nicht lange halten. | R06a, Stufe 2 |
+| W2\_HINT\_PIX\_0621 | Pixel | Wechsle zu mir, Säule hoch, Sandale runter. Dann ziehst du sie an. Dann bist du heilig. Es wird nicht lange halten. | R06a, Stufe 2 |
 | W2\_HINT\_PIX\_0631 | Pixel | Ich hole sie, du ziehst sie an, Brian hängt dir sein Schild um, und die Menge schenkt dir Dinge. Nimm alles. Besonders das mit Blättern. | R06a, Stufe 3 |
 | W2\_HINT\_PIX\_0612 | Pixel | Die Wedler wollen reife Feigen, und du hast einen Setzling. // Dazwischen liegen Jahre. Oder, wenn man es geschickt anstellt, eine Fährfahrt. | R06b, Stufe 1 |
-| W2\_HINT\_PIX\_0622 | Pixel | Flussabwärts wird alles älter, auch Pflanzen im Topf. Das steht auf der Tafel. // Und Syrakus liegt flussabwärts. | R06b, Stufe 2 |
-| W2\_HINT\_PIX\_0632 | Pixel | Fahr den Setzling nach Syrakus, pflück die Feigen vom Baum, fahr zurück. // Gepflücktes altert nicht mehr. Gib den Wedlern die Feigen. Nicht mir. Leider. | R06b, Stufe 3 |
+| W2\_HINT\_PIX\_0622 | Pixel | Was im Topf Wurzeln hat, wächst flussabwärts. Siehst du die Sanduhr? // Und Syrakus liegt flussabwärts. | R06b, Stufe 2 |
+| W2\_HINT\_PIX\_0632 | Pixel | Fahr den Setzling nach Syrakus, pflück die Feigen vom Baum, fahr zurück. // Gepflücktes altert nicht mehr. Gib die Feigen den Wedlern im Thronsaal. Nicht mir. Leider. | R06b, Stufe 3 |
 | W2\_HINT\_PIX\_0710 | Pixel | Vier Verdächtige, je zwei Aussagen, und jeder lügt genau einmal. // Schreib alles auf, und streich dann durch, was nicht aufgeht. So mache ich es mit meinen Feinden. | R07, Stufe 1 |
 | W2\_HINT\_PIX\_0720 | Pixel | Prüf jeden als Dieb: Stimmt dann bei jedem genau eine Aussage? // Und ganz unter uns: Meine Nase lügt bei Fisch. Einer riecht nach Fisch. | R07, Stufe 2 |
 | W2\_HINT\_PIX\_0730 | Pixel | Tiro. Er war im Stadion, Hermes war es nicht. Eine Lüge, eine Wahrheit. Klag ihn an. Er gibt den Diskus her. Mit Kratzern. | R07, Stufe 3 |
 | W2\_HINT\_PIX\_0810 | Pixel | Die Sphinx will ein Rätsel, das sie nicht lösen kann. Sie kennt alles aus ihrer Zeit. // Du dagegen trägst Dinge aus deiner Zeit mit dir herum. Ziemlich nutzlose Dinge, aber immerhin. | R08, Stufe 1 |
 | W2\_HINT\_PIX\_0820 | Pixel | Wähl ein Wunderding und drei Hinweise aus dem Notizbuch, die nur darauf passen. // Die Hinweise sammelst du, wenn du deine Sachen ansiehst oder Leute damit überraschst. | R08, Stufe 2 |
-| W2\_HINT\_PIX\_0830 | Pixel | Zum Handy: klingelt, leuchtet, drei Prozent. Zum Kaugummi: nie alle, klebt, Sonne. // Zum Stift: ohne Tintenfass, klickt, blau. Drei, die zusammengehören. | R08, Stufe 3 |
+| W2\_HINT\_PIX\_0830 | Pixel | Zum Handy: klingelt, leuchtet, drei Prozent. Zum Kaugummi: nie alle, klebt, Sonne. // Zum Stift: ohne Tintenfass, klickt, blau. Drei, die zusammengehören. // Fehlt dir ein Hinweis? Sieh dir das Handy zweimal an und sprich am Nil mit dem Fährmann. | R08, Stufe 3 |
 | W2\_HINT\_PIX\_0910 | Pixel | Cicero redet, und du brauchst Antworten. Die Rolle hat drei, der Rest fehlt noch. // Auf der Agora reden alle. Hör einfach mal zu. Das wäre auch für mich eine schöne Abwechslung. | R09, Stufe 1 |
 | W2\_HINT\_PIX\_0920 | Pixel | Die Griechen schimpfen über die Römer, und der Mann in der Tonne schimpft über alle. // Einer von uns beiden passt in diese Tonne. Rate, wer. | R09, Stufe 2 |
 | W2\_HINT\_PIX\_0930 | Pixel | Rede mit den Griechen in der Menge, dann wechsel zu mir und schick mich in die Tonne. // Sieben Konter, fünf Beleidigungen. Das reicht sogar für dich. | R09, Stufe 3 |
 | W2\_HINT\_PIX\_1011 | Pixel | Cicero will ein Grab, aber Archimedes lebt. Und Archimedes will sein Grab gern selbst entwerfen. // Frag ihn. Er wird empfindlich reagieren. Frag ihn trotzdem. | R10a, Stufe 1 |
+| W2\_HINT\_PIX\_1005 | Pixel | Frag erst Cicero auf der Agora, was er hier sucht. Dann frag Archimedes. Er wird empfindlich reagieren. | Wegweiser R10a: solange W2\_CICERO\_FORDERUNG fehlt, vor den Stufen (welt\_2.gd hinweis\_vorher) |
 | W2\_HINT\_PIX\_1021 | Pixel | Mit dem Entwurf zu den Pyramiden-Arbeitern im Nil-Delta. Ohne Entwurf liefern sie Schotter. // Ich habe es mit eigenen Augen gesehen, und ich habe gelacht. | R10a, Stufe 2 |
 | W2\_HINT\_PIX\_1031 | Pixel | Hol den Entwurf in der Werkstatt, gib ihn dem Steinmetz am Nil, nimm den frischen Stein. Dann geht es ums Alter. | R10a, Stufe 3 |
 | W2\_HINT\_PIX\_1012 | Pixel | Hundertsiebenunddreißig Jahre, nicht eins jünger. Stein altert auf der Fähre. // Der Fährmann nennt die Jahre für jede Strecke. Rechne. Ich warte so lange. | R10b, Stufe 1 |

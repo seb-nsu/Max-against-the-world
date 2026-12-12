@@ -303,6 +303,11 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return true
 		"notizbuch_zusatz":
 			return _verhoer_notizen()
+		"hinweis_vorher":
+			# Prüffund 230: Vor dem Grab-Rätsel erst zu Cicero schicken, solange seine Forderung fehlt
+			if str(obj) == "R10a" and not Zustand.ist("W2_CICERO_FORDERUNG"):
+				return "W2_HINT_PIX_1005"
+			return null
 		"folge_ok":
 			# R5-W2-52: Archimedes kommentiert Brennspiegel und Essig nur, wenn er in der Werkstatt
 			# steht (nach R13 ist er im Stadion).

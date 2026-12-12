@@ -48,7 +48,7 @@ Szene. Einstieg: Das Bild ist schwarz, Max spricht drei Zeilen aus dem Off (0002
 | P0\_WOHN\_MAX\_0190 | Max | Ich lass das Bild lieber hängen. Oma merkt, wenn eins schief hängt. Sogar aus dem Urlaub. | Benutzen: Familienfoto |
 | P0\_WOHN\_MAX\_0195 | Max | Ich hab es gerade gerückt. Jetzt hängen alle anderen schief. Ich lass das ab sofort. | Benutzen: Familienfoto, zweites Mal |
 | P0\_WOHN\_MAX\_0200 | Max | Ich wisch den Staub nicht weg. Falls die Fernbedienung entführt wurde, ist das ein Beweisstück. | Benutzen: Leerer Platz auf dem Couchtisch |
-| P0\_WOHN\_MAX\_0205 | Max | Ich hab aus Versehen reingepustet. Jetzt ist der Tatort ruiniert, und ich bin der Hauptverdächtige. | Benutzen: Leerer Platz auf dem Couchtisch, zweites Mal |
+| P0\_WOHN\_MAX\_0205 | Max | Ich hab aus Versehen draufgepustet. Eine Ecke vom Tatort ist verwischt, und ich bin jetzt der Hauptverdächtige. | Benutzen: Leerer Platz auf dem Couchtisch, zweites Mal |
 
 **Weitere Dinge im Wohnzimmer:**
 
@@ -60,7 +60,7 @@ Szene. Einstieg: Das Bild ist schwarz, Max spricht drei Zeilen aus dem Off (0002
 | P0\_WOHN\_MAX\_0325 | Max | Okay, einen Spalt. Ein Bügelbrett kippt mir entgegen, ganz langsam, als wollte es reden. Ich mach wieder zu. | Benutzen: Schrank, zweites Mal |
 | P0\_WOHN\_MAX\_0330 | Max | Eine Stehlampe mit Fransen. Sie macht genau so viel Licht, dass man den Staub sieht, aber nicht genug zum Lesen. | Ansehen: Stehlampe |
 | P0\_WOHN\_MAX\_0335 | Max | Am Fuß klebt ein Zettel: „Nicht ausschalten. Wackelkontakt.“ Seit wann, steht da leider nicht. | Ansehen: Stehlampe, zweites Mal |
-| P0\_WOHN\_MAX\_0340 | Max | Ich lass sie an. Auf dem Zettel steht nicht, was sonst passiert, und ich will nicht der sein, der es rausfindet. | Benutzen: Stehlampe |
+| P0\_WOHN\_MAX\_0340 | Max | Ich lass sie an. Am Fuß steht „Nicht ausschalten“. Was dann passiert, steht da leider nicht, und ich will nicht der sein, der es rausfindet. | Benutzen: Stehlampe |
 | P0\_WOHN\_MAX\_0345 | Max | Ich hab doch kurz gewackelt. Im Keller ist was angegangen. | Benutzen: Stehlampe, zweites Mal |
 | P0\_WOHN\_MAX\_0350 | Max | Opas Zeitung. Er löst das Kreuzworträtsel immer mit Kugelschreiber, auch die Kästchen, bei denen er falschliegt. | Ansehen: Zeitung |
 | P0\_WOHN\_MAX\_0355 | Max | „Gerät mit Bildschirm, sieben Buchstaben“: Opa hat „ZAPPOMAT“ eingetragen und für den achten einfach ein Kästchen dazugemalt. | Ansehen: Zeitung, zweites Mal |
@@ -92,7 +92,7 @@ Durchgang zwischen Wohnzimmer und Dachboden, mehrere Ansehen-Objekte und die Tre
 | --- | --- | --- | --- |
 | P0\_TREP\_MAX\_0110 | Max | Ein Regenschirm. Der lehnt hier schon immer, und draußen war er, glaub ich, noch nie. | Ansehen: Regenschirm |
 | P0\_TREP\_MAX\_0115 | Max | Am Griff hängt ein Schild: „Prototyp 2. Nicht öffnen.“ Bei Opa heißt das: Lauf. | Ansehen: Regenschirm, zweites Mal |
-| P0\_TREP\_MAX\_0120 | Max | Im Haus aufspannen bringt Unglück. Bei Opa kommt wahrscheinlich noch ein Propeller dazu. | Benutzen: Regenschirm |
+| P0\_TREP\_MAX\_0120 | Max | Im Haus aufspannen bringt Unglück. Opas Modell hat wahrscheinlich noch einen Propeller dazu. | Benutzen: Regenschirm |
 | P0\_TREP\_MAX\_0125 | Max | Na gut, ein kleines Stück. Es fängt an zu surren. Ich mach ihn sofort wieder zu. | Benutzen: Regenschirm, zweites Mal |
 | P0\_TREP\_OPA\_0126 | Opa (von oben) | Finger weg vom Schirm! | nach 0125 |
 | P0\_TREP\_MAX\_0130 | Max | Opas Mäntel. Einer für Regen, einer für Sonne und einer für „man weiß ja nie“. Den trägt er am häufigsten. | Ansehen: Mäntel |
@@ -107,8 +107,8 @@ Durchgang zwischen Wohnzimmer und Dachboden, mehrere Ansehen-Objekte und die Tre
 | P0\_TREP\_MAX\_0175 | Max | Auf der größten steht „Erfindungen, halb“. Die ist so voll, dass der Deckel nicht mehr zugeht. | Ansehen: Kisten, zweites Mal |
 | P0\_TREP\_MAX\_0180 | Max | Was Opa unter die Treppe stellt, soll da bleiben. Meistens aus gutem Grund. Manchmal mit Zähnen. | Benutzen: Kisten |
 | P0\_TREP\_MAX\_0185 | Max | Ich hab gegen eine gestupst, und drinnen hat etwas „Hallo“ gesagt. Ich geh jetzt einfach ganz normal weiter. | Benutzen: Kisten, zweites Mal |
-| P0\_TREP\_MAX\_0190 | Max | Aus dem offenen Karton guckt eine Dose Thunfisch, und sie ist nicht mal abgelaufen. // Opa hortet Notproviant für den Weltuntergang. Also vermutlich für heute. | Nehmen: Thunfischdose |
-| P0\_TREP\_MAX\_0195 | Max | Opas Notproviant. Der Weltuntergang muss heute ohne Thunfisch auskommen. | statt 0190, wenn die Dose schon angesehen ist (prop_thunfischdose.gd) |
+| P0\_TREP\_MAX\_0190 | Max | Aus dem offenen Karton guckt eine Dose Thunfisch, und sie ist nicht mal abgelaufen. // Opa hortet Notproviant für den Weltuntergang. Bei Opa ist der ungefähr jeden Dienstag. | Nehmen: Thunfischdose |
+| P0\_TREP\_MAX\_0195 | Max | Opas Notproviant. Der nächste Weltuntergang muss ohne Thunfisch auskommen. | statt 0190, wenn die Dose schon angesehen ist (prop_thunfischdose.gd) |
 
 ## 2. Dachboden: Opas Auftrag
 
@@ -123,7 +123,7 @@ Szene beim ersten Betreten. Opa steht vor dem Zapp-O-Mat, Pixel schläft auf dem
 | P0\_DACH\_MAX\_0050 | Max | Opa. Das ist ein Fernseher. |  |
 | P0\_DACH\_OPA\_0060 | Opa | Das ist ein Fernseher, durch den man durchgehen kann. Zu einem Flugzeug sagst du ja auch nicht Bus. |  |
 | P0\_DACH\_OPA\_0070 | Opa | Ich brauche vier Dinge. Erstens ein Drachenei. Zweitens einen goldenen Sack Pharaonenkorn. | zählt an den Fingern |
-| P0\_DACH\_OPA\_0080 | Opa | Drittens eine ewige Energiezelle. Und viertens die Goldene Fernbedienung. Genau in der Reihenfolge. |  |
+| P0\_DACH\_OPA\_0080 | Opa | Drittens eine Ewige Energiezelle. Und viertens die Goldene Fernbedienung. Genau in der Reihenfolge. |  |
 | P0\_DACH\_MAX\_0085 | Max | Und wofür genau braucht man das alles zusammen? |  |
 | P0\_DACH\_OPA\_0090 | Opa | Damit heute Abend nicht die Welt untergeht. Zumindest nicht meine. | leiser, Blick zum Kalender |
 | P0\_DACH\_MAX\_0100 | Max | Das klingt nach einer Serie, die nach der dritten Staffel hätte aufhören sollen. |  |
@@ -169,7 +169,7 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | P0\_DACH\_MAX\_1402 | Max | Also ja. |  |
 | P0\_DACH\_PIX\_1404 | Pixel | Also ja. Aber unter Protest. |  |
 | P0\_DACH\_MAX\_1410 | Max | Was weißt du über Opas Erfindungen? | Option Pixel (bleibt); nach P1 |
-| P0\_DACH\_PIX\_1420 | Pixel | Ich habe sie alle beschlafen, eine nach der anderen, und kann dir daher Folgendes sagen: // Alle halten wunderbar warm. Keine einzige funktioniert. Und eine davon fliegt. | Hinweis auf den Toaster, Kaskade |
+| P0\_DACH\_PIX\_1420 | Pixel | Ich habe auf jeder einzelnen geschlafen, eine nach der anderen, und kann dir daher Folgendes sagen: // Alle halten wunderbar warm. Keine einzige funktioniert. Und eine davon fliegt. | Hinweis auf den Toaster, Kaskade |
 | P0\_DACH\_MAX\_1490 | Max | Welche fliegt? |  |
 | P0\_DACH\_PIX\_1500 | Pixel | Der Toaster dort drüben. Er steht da und tut, als wäre er bloß ein Toaster. // Glaub ihm kein Wort. Ich habe ihn einmal fliegen sehen, und seitdem frühstücke ich nicht mehr in seiner Nähe. |  |
 | P0\_DACH\_MAX\_1430 | Max | Schlaf ruhig weiter. | Option Pixel, beendet das Gespräch |
@@ -206,7 +206,7 @@ Reden mit Opa und Pixel auf dem Dachboden. Max stellt die Frage, die Antwort fol
 | P0\_DACH\_PIX\_0364 | Pixel | Auf einem warmen Stromkabel, das ist ein Unterschied. Ich esse von Porzellan oder gar nicht. // Weck mich wieder, wenn angerichtet ist. | legt den Kopf wieder ab, bleibt auf dem Kabel |
 | P0\_DACH\_OPA\_0366 | Opa | Porzellan? Das gute Geschirr hab ich vor Jahren zu Isolatoren umgebaut. Bis auf ein einziges Stück, und das rück ich nicht raus. | brummt |
 | P0\_DACH\_MAX\_0367 | Max | Bitte sehr: Thunfisch an kaltem Tee, serviert in Opas Teetasse. | Gefüllte Teetasse auf Pixel; löst P1, weiter mit 0368 bis 0390 |
-| P0\_DACH\_PIX\_0368 | Pixel | Fisch an Schwarztee, in Porzellan mit Goldrand. So serviert man einem Kater. // Gib her, bevor ich es mir anders überlege. | frisst, wechselt vom Kabel auf die Werkbank |
+| P0\_DACH\_PIX\_0368 | Pixel | Fisch an kaltem Tee, in Porzellan mit Goldrand. So bewirtet man einen Kater von Welt. Den Tee lasse ich selbstverständlich stehen. // Gib her, bevor ich es mir anders überlege. | frisst, wechselt vom Kabel auf die Werkbank |
 | P0\_DACH\_OPA\_0369 | Opa | Meine Teetasse! Die mit dem Goldrand, aus der trinke ich seit dreißig Jahren meinen Nachmittagstee! // Die spül ich dreimal. Mindestens. | sieht Pixel aus der Tasse fressen |
 | P0\_DACH\_OPA\_0370 | Opa | Er ist wach! Wunderbar. Pixel kommt mit dir, Max. Er kennt jede Sendung, die je gelaufen ist, und er kennt alle Antworten. | schaltet nebenbei den Zapp-O-Mat ein, der Bildschirm rauscht |
 | P0\_DACH\_PIX\_0380 | Pixel | Ich kenne tatsächlich alle Antworten. Ich gebe sie nur ungern heraus, denn Wissen sollte man, genau wie Thunfisch, nicht verschwenden. // Wer also festhängt, darf meine Pfote drücken. Höflich, bitte. Und nicht zu oft. | Hilfe-Pfote leuchtet zum ersten Mal auf, Kaskade |
@@ -316,7 +316,7 @@ Linksklick auf Deko-Objekte: eigene Zeilen statt Ersatzzeilen, ohne Fehler-Jingl
 | P0\_DACH\_MAX\_1650 | Max | Ich drück auf allen rum. Irgendwo in der Nachbarschaft geht ein Garagentor auf. Wir haben keine Garage. | Benutzen: Kiste mit Fernbedienungen |
 | P0\_DACH\_MAX\_1655 | Max | Noch mal gedrückt, und im Haus gegenüber geht das Licht aus. Ich hör jetzt besser auf. | Benutzen: Kiste mit Fernbedienungen, zweites Mal |
 | P0\_DACH\_MAX\_1660 | Max | Ich lass das Poster hängen. Die Kreuze darauf hat Opa gemacht, und die sollen bleiben, wo sie sind. | Benutzen: Poster |
-| P0\_DACH\_MAX\_1665 | Max | Ich hab die Ecke wieder festgedrückt. Das ist bis jetzt mein größter Beitrag zur Rettung der Welt. | Benutzen: Poster, zweites Mal |
+| P0\_DACH\_MAX\_1665 | Max | Die Ecke ist wieder festgedrückt. Das ist bis jetzt mein größter Beitrag zur Rettung der Welt. | Benutzen: Poster, zweites Mal |
 | P0\_DACH\_MAX\_1670 | Max | Brot hab ich eh keins dabei. Und wenn das Ding abhebt, will ich nicht schuld sein. | Benutzen: Toaster |
 | P0\_DACH\_MAX\_1675 | Max | Hebel angetippt, und der Propeller hat sich einmal gedreht. Ganz langsam. Wie eine Drohung. | Benutzen: Toaster, zweites Mal |
 | P0\_DACH\_OPA\_1676 | Opa | Nicht den Hebel! Der hat noch Startfreigabe! | nach 1675 |
@@ -345,7 +345,7 @@ Linksklick auf Deko-Objekte: eigene Zeilen statt Ersatzzeilen, ohne Fehler-Jingl
 | P0\_DACH\_MAX\_1810 | Max | Kartons bis unters Dach, und auf allen steht „Später“. | Ansehen: Umzugskartons |
 | P0\_DACH\_MAX\_1815 | Max | Auf dem untersten steht „Später, wirklich“. Der ist von 1979. | Ansehen: Umzugskartons, zweites Mal |
 | P0\_DACH\_MAX\_1820 | Max | Aufräumen? Ich bin zu Besuch, und Besuch räumt nicht auf. Das ist praktisch ein Gesetz. | Benutzen: Umzugskartons |
-| P0\_DACH\_MAX\_1825 | Max | Ich hab einen hochgehoben, und er war leer. Opa hebt leere Kartons auf, falls er mal Kartons braucht. | Benutzen: Umzugskartons, zweites Mal |
+| P0\_DACH\_MAX\_1825 | Max | Einen hab ich hochgehoben, und der war leer. Opa hebt leere Kartons auf, falls er mal Kartons braucht. | Benutzen: Umzugskartons, zweites Mal |
 | P0\_DACH\_MAX\_1830 | Max | Eine Steckdose. Da hängt der ganze Zapp-O-Mat dran, also im Grunde auch die Rettung der Welt. | Ansehen: Steckdose |
 | P0\_DACH\_MAX\_1835 | Max | Daneben hat Opa geschrieben: „230 Volt. Nicht lecken.“ Ich will nicht wissen, für wen das gedacht war. | Ansehen: Steckdose, zweites Mal |
 | P0\_DACH\_MAX\_1840 | Max | Ich steck da nichts ein und nichts aus. Ich hab Respekt vor Strom, und noch mehr vor Opa. | Benutzen: Steckdose |
@@ -403,7 +403,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Das Notizbuch öffnet si
 | P0\_INV\_MAX\_0012 | Max | Hinten steht: „Nach dem Öffnen rasch verbrauchen.“ Bei Pixel mach ich mir da keine Sorgen. | Ansehen: Thunfischdose, zu, zweites Mal |
 | P0\_INV\_MAX\_0016 | Max | Die Dose ist offen, und meine Bauchtasche riecht jetzt für immer nach Fisch. Das war es hoffentlich wert. | Ansehen: Thunfischdose, offen |
 | P0\_INV\_MAX\_0018 | Max | Ich halt sie lieber gerade. Lake in der Bauchtasche hatte ich noch nie, und das soll auch so bleiben. | Ansehen: Thunfischdose, offen, zweites Mal |
-| P0\_INV\_MAX\_0020 | Max | Leer. Pixel hat sie so blank geleckt, dass ich mich nicht traue, sie zu spülen. | Ansehen: Thunfischdose, leer |
+| P0\_INV\_MAX\_0020 | Max | Leer. Ich hab jeden Krümel in Opas Tasse gekratzt. Die Dose ist jetzt sauberer als die Tasse. | Ansehen: Thunfischdose, leer |
 | P0\_INV\_MAX\_0025 | Max | Ich hab reingeschaut und sehe mich im Boden spiegeln. Ich sehe hungrig aus. Pixel übrigens auch. | Ansehen: Thunfischdose, leer, zweites Mal |
 | P0\_INV\_MAX\_0030 | Max | Ein Dosenöffner. Opa nennt ihn Notfallwerkzeug, Pixel betet ihn vermutlich an. | Ansehen: Dosenöffner |
 | P0\_INV\_MAX\_0035 | Max | Eine Kurbel und ein Zahn. Opa sagt, mehr braucht man nicht im Leben. Opa hat außerdem einen Akkuschrauber. | Ansehen: Dosenöffner, zweites Mal |
@@ -467,10 +467,10 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_PIX\_0150 | Pixel | Versuch es mit Thunfisch. Ich sage das nicht aus Eigennutz, // sondern weil die Erfahrung lehrt, dass sich fast jedes Problem mit Thunfisch lösen lässt. |
 | SYS\_ERS\_PIX\_0160 | Pixel | Ich habe das gesehen, und ich werde es leider nie wieder vergessen. // Dabei vergesse ich sonst alles, was man nicht essen kann. |
 | SYS\_ERS\_PIX\_0170 | Pixel | Nein. Und ich sage das als jemand, der seit Jahren beruflich Nein sagt. |
-| SYS\_ERS\_PIX\_0180 | Pixel | Darauf kann man nicht schlafen. Ich habe es nicht ausprobiert, aber ich sehe so etwas. // Und was man nicht beschlafen kann, hat in meinen Augen keinen Zweck. |
+| SYS\_ERS\_PIX\_0180 | Pixel | Darauf kann man nicht schlafen. Ich habe es nicht ausprobiert, aber ich sehe so etwas. // Und worauf man nicht schlafen kann, hat in meinen Augen keinen Zweck. |
 | SYS\_ERS\_PIX\_0190 | Pixel | Ich kannte einmal eine Katze, die genau das versucht hat. // Sie spricht bis heute nicht darüber, und wir respektieren das alle. |
 | SYS\_ERS\_PIX\_0200 | Pixel | Das riecht nach einem Fehler. Und bevor du fragst: Ja, Fehler haben einen Geruch, // und meine Nase gehört zu den besten dieses Landkreises. |
-| SYS\_ERS\_PIX\_0210 | Pixel | Ich könnte dir helfen. Ich könnte aber auch schlafen. // Du darfst raten, wofür ich mich entscheide. Ein Tipp: Es hat mit Augenzumachen zu tun. |
+| SYS\_ERS\_PIX\_0210 | Pixel | Ich könnte dir helfen. Ich könnte aber auch schlafen. // Du darfst raten, wofür ich mich entscheide. Weck mich bitte erst, wenn du die Antwort hast. |
 | SYS\_ERS\_PIX\_0220 | Pixel | In meiner Jugend hat man so etwas einfach vom Tisch gestoßen. // Das war keine Lösung, aber es hat ungemein entspannt. |
 | SYS\_ERS\_PIX\_0230 | Pixel | Meine Vorfahren wurden am Nil als Götter verehrt. // Ich glaube kaum, dass sie dafür so etwas getan haben. |
 | SYS\_ERS\_PIX\_0240 | Pixel | Ich bin ein Kater, kein Schraubenzieher. Diese Verwechslung passiert dir in meiner Gegenwart erstaunlich oft. |
@@ -503,7 +503,7 @@ Ab dem dritten Ansehen desselben Objekts im selben Zustand zufällig gezogen, ni
 | SYS\_WDH\_MAX\_0090 | Max | Nichts Neues. Das ist die Wiederholung vom Sonntagnachmittag. |
 | SYS\_WDH\_MAX\_0100 | Max | Ich guck es mir noch mal an. Nur für die Statistik. |
 | SYS\_WDH\_MAX\_0110 | Max | Ich glaube, wir zwei haben uns alles gesagt. |
-| SYS\_WDH\_MAX\_0120 | Max | Hier gibt's nichts mehr zu entdecken, außer vielleicht meiner Ungeduld. |
+| SYS\_WDH\_MAX\_0120 | Max | Immer noch nichts zu entdecken. Mein Klickfinger zuckt schon, wenn ich das Ding nur sehe. |
 | SYS\_WDH\_MAX\_0130 | Max | Wenn ich noch öfter hingucke, muss ich dem Ding einen Namen geben. |
 | SYS\_WDH\_MAX\_0140 | Max | Gesehen, verstanden, abgehakt. Na ja, fast. |
 | SYS\_WDH\_MAX\_0150 | Max | Ich hab mir das gemerkt, ehrlich. Ich guck nur, ob es sich auch gemerkt hat, dass ich es mir gemerkt hab. |

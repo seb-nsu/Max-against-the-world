@@ -80,7 +80,7 @@ P0_DACH_OPA_0040,"proud, showman, presenting like a TV host",3,dreitausend,"Darf
 P0_DACH_MAX_0050,deadpan,3,Fernseher,,,TV,
 P0_DACH_OPA_0060,"lecturing, offended",,durchgehen,,,walk through,
 P0_DACH_OPA_0070,"counting, enthusiastic",,,,,,
-P0_DACH_OPA_0080,"counting, emphatic on the last item",,,,,,
+P0_DACH_OPA_0080,"counting, emphatic on the last item",,,Drittens eine ewige Energiezelle. Und viertens die Goldene Fernbedienung. Genau in der Reihenfolge.,,,
 P0_DACH_MAX_0085,skeptical,,,,,,
 P0_DACH_OPA_0090,"quiet, serious, a little sad",3,meine,,,Mine,
 P0_DACH_MAX_0100,sarcastic,2,,,,,
@@ -203,7 +203,7 @@ P0_DACH_PIX_0946,"spooked, then stern",,,,,,
 P0_DACH_MAX_0948,dry,,,,,,
 P0_DACH_PIX_0950,"knowing, lofty",,,,,,
 P0_DACH_PIX_0955,"soft, touched, then suspicious",,,,,,
-P0_DACH_MAX_0960,"dry, quietly horrified",,schlimmer,"Eine Platte: „Schlager für Erfinder, Folge drei“. Das heißt, irgendwo gibt es noch zwei, die schlimmer sind.",,even worse,"A record: ""Hits for Inventors, Volume three"". Which means there are two more somewhere that are even worse."
+P0_DACH_MAX_0960,"dry, quietly horrified",,schlimmer,"Eine Platte: „Schlager für Erfinder, Folge drei“. Das heißt, irgendwo gibt es noch zwei, die schlimmer sind.",,even worse,"A record called ""Cheesy Listening for Inventors, Volume three"". Which means there are two more somewhere that are even worse."
 P0_DACH_MAX_0965,"reading aloud, dread",,,,,,
 P0_DACH_MAX_0970,amused,,,,,,
 P0_DACH_MAX_0975,"hopeful, then disappointed",,,,,,
