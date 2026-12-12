@@ -1560,6 +1560,30 @@ def nr_53():
         fr[schatten, :3] = (192, 203, 220)
 
 
+def nr_51():
+    """Straßenmusiker W3: Der durchsichtige Regenmantel bestand nur aus unterbrochenen hellen Linien, die um die
+    Oberschenkel liefen. Neu: die Fläche zwischen Mantelkontur und Körper (links vom Körper, Kapuze bis Saum) bekommt
+    einen einheitlichen Durchsichtston (hellblau, Deckkraft 90/255), der äußere Umriss wird durchgezogen."""
+    b = bogen("strassenmusiker_w3")
+    n = b.im.shape[1] // b.W
+    for k in range(n):
+        x0 = k * b.W
+        fr = b.im[:, x0:x0 + b.W]
+        m = fr[..., 3] > 0
+        zu = ndimage.binary_closing(np.pad(m, 6), np.ones((7, 7)))[6:-6, 6:-6]
+        mantel = ndimage.binary_fill_holes(zu) & ~m
+        mantel[:, 58:] = False
+        mantel[150:] = False
+        mantel[:35] = False
+        lab, anz = ndimage.label(mantel)
+        if anz:
+            gr = ndimage.sum(mantel, lab, range(1, anz + 1))
+            mantel = np.isin(lab, [i + 1 for i, g in enumerate(gr) if g >= 30])
+        fr[mantel] = (205, 218, 232, 90)
+        ges = m | mantel
+        fr[ges & ~ndimage.binary_erosion(ges) & mantel] = (38, 43, 68, 255)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
