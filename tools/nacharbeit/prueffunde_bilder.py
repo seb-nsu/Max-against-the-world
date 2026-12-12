@@ -114,7 +114,9 @@ def _klinge_senken(c, dy=3):
     n[klinge] = 0
     n[fell] = (255, 255, 255, 255)
     teil = np.roll(teil, dy, 0)
-    m = (teil[..., 3] > 0) & (n[..., 3] == 0)
+    vor_kopf = np.zeros_like(a)
+    vor_kopf[:, front + 2:] = True                              # vor der Schnauze liegt die Klinge vorn (sonst Lücke)
+    m = (teil[..., 3] > 0) & ((n[..., 3] == 0) | vor_kopf)
     n[m] = teil[m]
     # Schnauze vorn wieder mit Umriss schließen, wo vorher die Klinge anlag
     leer = n[..., 3] == 0
@@ -299,18 +301,15 @@ def nr_376():
 def nr_8():
     """Smaugis Abstellkammern, aufgeräumt: im ganzen Raum änderten sich 50,6 % der Pixel, die Fackel war weg.
     Jetzt kommen nur die zwei Lagerflächen (Kisten links, Kisten rechts neben der Tür) aus der aufgeräumten
-    Fassung, alles andere (Fackel mit Schein, Tür, Gold, Bodenplatten, Balken) aus dem Grundbild. An den Rändern
-    der Lagerflächen werden die Fassungen über 4 px gemischt."""
+    Fassung, alles andere (Fackel mit Schein, Tür, Gold, Bodenplatten, Balken) aus dem Grundbild."""
     grund = bild("game/grafik/hintergruende/w1_bg_abstellkammern_v01.png").astype(float)
     a = bild("game/grafik/hintergruende/w1_bg_abstellkammern_aufgeraeumt_v01.png")
     auf = a.astype(float)
     gew = np.zeros(a.shape[:2])
     for x0, y0, x1, y1 in ((82, 138, 268, 232), (468, 140, 512, 222)):
         gew[y0:y1, x0:x1] = 1.0
-    from scipy import ndimage as nd
-    gew = nd.uniform_filter(gew, 5)
-    gew = np.where(gew > 0.98, 1.0, gew)
-    a[...] = np.clip(grund * (1 - gew[..., None]) + auf * gew[..., None], 0, 255).astype(np.uint8)
+    # harte Kante statt Mischung: die Raumbilder haben eine feste Palette (tools/raumfarben.py)
+    a[...] = np.where(gew[..., None] > 0, auf, grund).astype(np.uint8)
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}

@@ -367,22 +367,34 @@ def _entsprenkeln(c, palette):
 
 
 def nr_944():
-    """Smaugi kram_hergeben (Sebastian 12.12. 16:12: das Kännchen sprang, die Bilder wirkten mit den schwarzen
-    Stellen farblich anders als das Ruhebild). Bild 0 ist wieder das gemalte Bücken zum Kännchen am Boden, um 23 px
-    nach rechts unter Bild 1 gesetzt (Schwanz und Sitzfläche deckungsgleich, Codex-Fund); danach alle sechs Bilder
-    5 px nach links, damit sie auf dem Ruhebild sitzen. Sprenkel weg, Farben auf die Ruhebild-Palette."""
+    """Smaugi kram_hergeben. Sebastian 12.12.: das Kännchen sprang, die Bilder wirkten mit schwarzen Stellen und
+    verschwimmenden Übergängen anders als das Ruhebild. Die sechs Bilder sind mit Gemini im Stil des Ruhebilds neu
+    gemalt (Vorlagen: Ruhebild, alter Bogen je Bild; Bild 1 als Zwischenbild aus 0 und 2), freigestellt, auf
+    Spielgröße gebracht und an Schwanz und Boden des Ruhebilds ausgerichtet (Quellen: quellen/smaugi_kram/,
+    Rohbilder unter assets/max/generiert/gemini/welt-1/smaugi_kram). Hier nur Farben: je Bild 40 Farben, Farben
+    nahe am Ruhebild werden zu dessen Farbe. Bild 3 (Wedel ohne Griff) ist Bild 4, die Folge bleibt wie gehabt."""
     b = bogen("smaugi")
     S = b.get("idle", 0)
     farben, anzahl = np.unique(S[S[..., 3] > 0][:, :3], axis=0, return_counts=True)
-    palette = farben[anzahl >= 20]
-    for i in range(6):
-        c = b.get("kram_hergeben", i)
-        if i == 0:
-            c = _verschieben(c, 23)
-        c = _verschieben(c, -5)
-        b.put("kram_hergeben", i, _entsprenkeln(c, palette))
-    # Bild 3: die Hand geht zur Brust, der Wedel hing ohne Griff vor dem Bauch (Codex-Fund, Sebastian 16:27
-    # „der Wischmop schwebt“). Bild 3 fällt aus der Folge, 4 hält den Wedel mit der Hand.
+    ruhe = farben[anzahl >= 8].astype(int)
+    q = Path(__file__).resolve().parent / "quellen" / "smaugi_kram"
+    for i, datei in enumerate(("kram_0", "kram_1", "kram_2", "kram_4", "kram_4", "kram_5")):
+        c = np.asarray(Image.open(q / f"{datei}.png").convert("RGBA")).copy()
+        if datei in ("kram_1", "kram_2"):
+            # Gemini malte Schwanz und Sitzfläche dieser zwei Bilder grob gerastert: Unterkörper aus Bild 4
+            # (gleiche Sitzhaltung), Bild selbst wie die anderen ohne Seitenversatz
+            c = _verschieben(c, 5)
+            unten = np.asarray(Image.open(q / "kram_4.png").convert("RGBA"))
+            c[178:, :150] = unten[178:, :150]
+        a = c[..., 3] > 0
+        rgb = Image.fromarray(c[..., :3]).quantize(40, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        rgb = np.asarray(rgb.convert("RGB")).astype(int)
+        flach = rgb.reshape(-1, 3)
+        dist = ((flach[:, None, :] - ruhe[None]) ** 2).sum(2)
+        nah = dist.min(1) < 30 ** 2
+        flach[nah] = ruhe[dist.argmin(1)[nah]]
+        c[..., :3] = np.where(a[..., None], flach.reshape(rgb.shape), 0).astype(np.uint8)
+        b.put("kram_hergeben", i, c)
     a = b.anim("kram_hergeben")
     a["folge"] = [4 if i == 3 else i for i in a["folge"]]
 
