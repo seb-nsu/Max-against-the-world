@@ -1532,6 +1532,55 @@ def nr_217():
     b.im, b.H = neu, nh
     b.d["bild"] = [b.W, nh]
 
+def _minka_kopf_halsband(b):
+    """Sebastian 12.12.: Im Gang war Minkas Halsband mit Schleife dunkel statt rosa, sitzend endete das Gesicht
+    rechts an einer geraden Kante (abgeschnitten). Gang: dicke dunkle Stellen in Halsband und Schleife (mindestens
+    drei dunkle Nachbarn, also nicht die Kontur) werden rosa wie sitzend. Sitzend: die längste gerade rechte Kante
+    am Kopf wölbt sich bis 2 px nach außen (Wange und Schnauze), mit Kontur."""
+    W = b.W
+    k_ = (38, 43, 68)
+
+    def ohr(f):
+        return int(np.nonzero(f[..., 3].any(1))[0].min())
+    ref = ohr(b.im[:, 13 * W:14 * W])
+    for k in range(13, 25):
+        f = b.im[:, k * W:(k + 1) * W]
+        dy = ohr(f) - ref
+        m = f[..., 3] > 0
+        dunkel = (f[..., 0] < 100) & m
+        reg = np.zeros(m.shape, bool)
+        reg[21 + dy:28 + dy, 57:72] = True
+        reg[16 + dy:25 + dy, 56:62] = True
+        nb = np.pad(dunkel, 1)
+        zahl = nb[:-2, 1:-1].astype(int) + nb[2:, 1:-1] + nb[1:-1, :-2] + nb[1:-1, 2:]
+        f[reg & dunkel & ndimage.binary_erosion(m) & (zahl >= 3), :3] = (246, 117, 122)
+    for k in range(0, 13):
+        f = b.im[:, k * W:(k + 1) * W]
+        m = f[..., 3] > 0
+        top = ohr(f)
+        rx = [int(np.nonzero(m[y])[0].max()) if m[y].any() else -1 for y in range(top, top + 22)]
+        best, i = (0, 0), 0
+        while i < len(rx):
+            j = i
+            while j + 1 < len(rx) and rx[j + 1] == rx[i]:
+                j += 1
+            if j - i + 1 > best[1] - best[0]:
+                best = (i, j + 1)
+            i = j + 1
+        n = best[1] - best[0]
+        if n < 6:
+            continue
+        x = rx[best[0]]
+        for t in range(n):
+            y = top + best[0] + t
+            d = int(round(2.4 * np.sin(np.pi * (t + 0.5) / n) ** 0.7))
+            if d <= 0:
+                continue
+            f[y, x:x + d] = (255, 255, 255, 255)
+            f[y, x + d] = (*k_, 255)
+            f[y, x, :3] = (255, 255, 255) if f[y, x - 1, 3] > 0 else k_
+
+
 def nr_53():
     """Minka war fast nur Weiß mit dünnem Innenstrich und wirkte neben Pixel unfertig. Neu: eine kühle Schattenform
     (das Hellblau ihrer Schwanzunterseite) auf allem Weiß, das weit vom Licht oben links liegt (mindestens 10 px
@@ -1539,6 +1588,7 @@ def nr_53():
     Sitzend reicht sie von der Brust über die Vorderbeine zur Hinterpfote, im Gang liegt sie unter dem Bauch;
     Oberseite, Kopf und Schleife bleiben weiß. In allen Bildern gleich gerechnet, damit nichts flackert."""
     b = bogen("minka")
+    _minka_kopf_halsband(b)
     n = b.im.shape[1] // b.W
     for k in range(n):
         x0 = k * b.W
