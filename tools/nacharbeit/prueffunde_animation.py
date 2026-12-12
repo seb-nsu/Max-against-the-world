@@ -417,15 +417,15 @@ def _zopf_stelle(c, tm):
     return best
 
 
-def _taschentuch(c):
-    """Moderworts linke Hand mit Taschentuch (Sebastian 12.12.: Hand und Tuch lasen sich als eine Masse, beide in
-    Hautfarbe). Der helle Fleck unten am linken Ärmel wird geteilt: oberste zehn Zeilen bleiben Hand und bekommen
-    Fingerglieder, darunter wird er ein weißes Tuch mit grauen Falten, dazwischen eine Kontur."""
-    G, F = np.array([186, 200, 175]), np.array([150, 159, 145])
-    W1, W2, K = np.array([236, 234, 228]), np.array([190, 188, 202]), np.array([24, 20, 37])
-    o = c.copy()
+TUCH_QUELLE = R / "tools/nacharbeit/quellen/moderwort_hand/hand_tuch_gemini.png"
+TUCH_KASTEN = (118, 192, 80, 122)   # y0, y1, x0, x1 im Ruhebild
+G_HAUT, F_HAUT = np.array([186, 200, 175]), np.array([150, 159, 145])
+
+
+def _haut_fleck(c):
+    """Lage des hellen Flecks (Hand und Tuch) unten am linken Ärmel: (x, y) der linken oberen Ecke oder None."""
     rgb, al = c[..., :3], c[..., 3] > 0
-    m = al & ((rgb == G).all(-1) | (rgb == F).all(-1))
+    m = al & ((rgb == G_HAUT).all(-1) | (rgb == F_HAUT).all(-1))
     m[:130] = False
     m[:, 145:] = False
     lab, n = ndimage.label(m, np.ones((3, 3)))
@@ -434,36 +434,78 @@ def _taschentuch(c):
         ys, xs = np.nonzero(lab == j)
         if len(ys) < 25 or (ys.min() < 138 and xs.min() >= 128 and len(ys) < 60):   # Hand am Stab
             continue
-        teile.append((xs.min(), lab == j))
+        teile.append((xs.min(), ys.min()))
     if any(x < 118 for x, _ in teile):
         teile = [t for t in teile if t[0] < 118]
     if not teile:
-        return o
-    blob = np.any([t for _, t in teile], 0)
-    ys, xs = np.nonzero(blob)
-    y0, x1, x2 = ys.min(), xs.min(), xs.max()
-    hand = blob & (np.arange(c.shape[0])[:, None] <= y0 + 9)
-    tuch = blob & ~hand
-    o[tuch & (rgb == G).all(-1), :3] = W1
-    o[tuch & (rgb == F).all(-1), :3] = W2
-    for y in range(y0 + 10, ys.max() + 1):          # dunkle Flecken mitten im Tuch werden Faltenschatten
-        for x in range(x1, x2 + 1):
-            if tuch[y, x] or not al[y, x] or not (rgb[y, x] == K).all():
+        return None
+    return min(x for x, _ in teile), min(y for _, y in teile)
+
+
+def _tuch_flicken(ruhe):
+    """Hand mit Taschentuch, von Gemini im Ruhebild neu gemalt (Sebastian 12.12.: Hand und Tuch lasen sich als
+    eine Masse). Vorlage war das Ruhebild 4-fach auf 256er Magenta-Fläche (Versatz 21, 24); Gemini liefert 768 px,
+    also drei Bildpunkte je Spielpixel. Je Spielpixel der Median, dann auf die Figurenpalette plus Tuchweiß.
+    Ergebnis: Flicken (RGBA) und Maske der geänderten Pixel im TUCH_KASTEN."""
+    g = np.asarray(Image.open(TUCH_QUELLE).convert("RGB")).astype(int)
+    y0, y1, x0, x1 = TUCH_KASTEN
+    pal = sorted(set(map(tuple, ruhe[ruhe[..., 3] > 0][:, :3].tolist())))
+    pal = np.array(pal + [(236, 234, 228), (190, 188, 202), (150, 148, 165)])
+    flick = ruhe[y0:y1, x0:x1].copy()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            blk = g[(y + 24) * 3:(y + 24) * 3 + 3, (x + 21) * 3:(x + 21) * 3 + 3].reshape(-1, 3)
+            px = np.median(blk, 0)
+            if np.abs(px - [255, 0, 255]).sum() < 150:
+                flick[y - y0, x - x0] = 0
+            else:
+                flick[y - y0, x - x0, :3] = pal[((pal - px) ** 2).sum(1).argmin()]
+                flick[y - y0, x - x0, 3] = 255
+    geaendert = (flick != ruhe[y0:y1, x0:x1]).any(-1)
+    return flick, geaendert
+
+
+def _taschentuch(c, flick, geaendert, ref):
+    """Setzt den Flicken an die Stelle, an der der Hautfleck in diesem Bild liegt (bezogen auf das Ruhebild)."""
+    lage = _haut_fleck(c)
+    if lage is None:
+        return c
+    dx, dy = lage[0] - ref[0], lage[1] - ref[1]
+    y0, y1, x0, x1 = TUCH_KASTEN
+    # Dazu alle Reste des alten Flecks in diesem Bild (Haut und dunkle Tupfen darin, einen Pixel erweitert),
+    # sonst bleiben in abweichenden Bildern helle Krümel neben der neuen Hand stehen
+    rgb = c[..., :3]
+    alt = (c[..., 3] > 0) & ((rgb == G_HAUT).all(-1) | (rgb == F_HAUT).all(-1))
+    alt[:118] = False
+    alt[:, 120 + max(dx, 0):] = False
+    alt = ndimage.binary_closing(alt, np.ones((3, 3)), iterations=2)
+    alt = ndimage.binary_dilation(alt, np.ones((3, 3)))
+    geaendert = geaendert.copy()
+    for y, x in zip(*np.nonzero(alt)):
+        yy, xx = y - y0 - dy, x - x0 - dx
+        if 0 <= yy < geaendert.shape[0] and 0 <= xx < geaendert.shape[1]:
+            geaendert[yy, xx] = True
+    ys, xs = np.nonzero(geaendert)
+    for y, x in zip(ys, xs):
+        yy, xx = y0 + y + dy, x0 + x + dx
+        if 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]:
+            c[yy, xx] = flick[y, x]
+    return c
+
+
+def _gemini_figur(pfad, pal, h, w):
+    """Gemini-Bild (Vorlage: Figurenbild 4-fach auf 256er Magenta-Fläche, Versatz 21, 24; Antwort 768 px) zurück
+    auf Spielpixel: Median je 3x3, Magenta wird durchsichtig, Farben auf die Palette."""
+    g = np.asarray(Image.open(pfad).convert("RGB")).astype(int)
+    k = np.zeros((h, w, 4), np.uint8)
+    for y in range(h):
+        for x in range(w):
+            px = np.median(g[(y + 24) * 3:(y + 24) * 3 + 3, (x + 21) * 3:(x + 21) * 3 + 3].reshape(-1, 3), 0)
+            if np.abs(px - [255, 0, 255]).sum() < 150:
                 continue
-            if tuch[y, max(x - 3, 0):x].any() and tuch[y, x + 1:x + 4].any() and (
-                    tuch[max(y - 2, 0):y, x].any() or tuch[y + 1:y + 3, x].any()):
-                o[y, x, :3] = W2
-    for y in range(y0 + 8, y0 + 11):                # Kontur zwischen Hand und Tuch
-        for x in range(x1, x2 + 1):
-            if hand[y, x] and tuch[y + 1, x]:
-                o[y, x, :3] = K
-    hx = np.nonzero(hand[y0 + 7])[0]                # Fingerglieder
-    if len(hx) >= 6:
-        for x in range(hx.min() + 2, hx.max() - 1, 3):
-            for y in (y0 + 6, y0 + 7):
-                if hand[y, x] and hand[y, x - 1] and hand[y, x + 1]:
-                    o[y, x, :3] = K
-    return o
+            k[y, x, :3] = pal[((pal - px) ** 2).sum(1).argmin()]
+            k[y, x, 3] = 255
+    return k
 
 
 def nr_379():
@@ -501,7 +543,27 @@ def nr_379():
         rand2[:, 1:] = rand[:, :-1]
         c[ist_robe, :3] = neu_robe
         c[(rand | (rand2 & ist_robe)), :3] = hell
-        b.im[:, x:x + b.W] = _taschentuch(c)
+        b.im[:, x:x + b.W] = c
+    ruhe = b.get("idle", 0)
+    flick, geaendert = _tuch_flicken(ruhe)
+    ref = _haut_fleck(ruhe)
+    for k in range(b.im.shape[1] // b.W):
+        x = k * b.W
+        b.im[:, x:x + b.W] = _taschentuch(b.im[:, x:x + b.W].copy(), flick, geaendert, ref)
+    # zaubern 2 und 3 (Sebastian 12.12.): der Stab wechselte nach dem Hochheben in die andere Hand und das Tuch
+    # nach vorn. Von Gemini neu gemalt: Stab in derselben Hand wie beim Hochheben, Tuch hinten wie im Stand.
+    # Bild 3 = Bild 2 plus Funken; von Bild 3 nur Stabspitze und Funken übernehmen (Rest wie Bild 2).
+    alt3 = b.get("zaubern", 3)
+    pal = np.array(sorted(set(map(tuple, ruhe[ruhe[..., 3] > 0][:, :3].tolist()))
+                          | set(map(tuple, alt3[alt3[..., 3] > 0][:, :3].tolist()))
+                          | {(236, 234, 228), (190, 188, 202), (150, 148, 165)}))
+    q = R / "tools/nacharbeit/quellen/moderwort_hand"
+    z2 = _gemini_figur(q / "zaubern_2_gemini.png", pal, b.H, b.W)
+    z3 = z2.copy()
+    neu3 = _gemini_figur(q / "zaubern_3_gemini.png", pal, b.H, b.W)
+    z3[:85, 165:] = neu3[:85, 165:]
+    b.put("zaubern", 2, z2)
+    b.put("zaubern", 3, z3)
 
 
 def nr_815():
