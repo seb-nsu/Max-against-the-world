@@ -32,7 +32,7 @@ def speichern():
     for pfad, (mode, a) in _bilder.items():
         ziel = R / pfad
         alt = np.asarray(Image.open(ziel).convert("RGBA"))
-        if not np.array_equal(alt, a):
+        if alt.shape != a.shape or not np.array_equal(alt, a):
             Image.fromarray(a).convert(mode).save(ziel, optimize=True)
             print("geschrieben:", pfad)
 
@@ -534,27 +534,12 @@ def nr_47():
 
 def nr_50():
     """Zappmanns Studio, Applausschild: die Leuchtfläche war leer, „Applaus aus“ änderte nur einen Streifen. Jetzt
-    zeigt die rote Fläche zwei klatschende Hände mit Schwunglinien (kein Wort, DE und EN gleich); in den beiden
-    Applaus-aus-Fassungen ist das ganze Schild samt Händen dunkel (aus dem Grundbild, Helligkeit × 0,42)."""
-    haende = ["..k.k.k.....k.k.k..",
-              ".khkhkhk...khkhkhk.",
-              ".khhhhhhk.khhhhhhk.",
-              "..khhhhhhkhhhhhhk..",
-              "kk.khhhhhkhhhhhk.kk",
-              "khkkhhhhhkhhhhhkkhk",
-              ".khhhhhhkkkhhhhhhk.",
-              "..khhhhk...khhhhk..",
-              "...khhk.....khhk...",
-              "....kk.......kk...."]
-    linien = {(-4, 1): 1, (-5, 4): 1, (-4, 7): 1, (21, 1): 1, (22, 4): 1, (21, 7): 1}
-    farben = {"k": (120, 40, 44), "h": (255, 240, 196)}
-    x0, y0 = 444, 110
+    zeigt die rote Fläche zwei klatschende Hände mit Schwunglinien (Gemini, kein Wort, DE und EN gleich); in den
+    beiden Applaus-aus-Fassungen ist das ganze Schild samt Händen dunkel (Helligkeit × 0,42)."""
     leuchtend = {}
     for name in ("w4_bg_zappmanns_studio_v01", "w4_bg_zappmanns_studio_quote_rot_v01"):
         a = bild(f"game/grafik/hintergruende/{name}.png")
-        _muster(a, x0, y0, haende, farben)
-        for (dx, dy) in linien:
-            a[y0 + dy, x0 + dx:x0 + dx + 2, :3] = (255, 220, 120)
+        _gemini_einbau(a, "50_applaus", (400, 88, 496, 142), (424, 107, 483, 123))
         leuchtend[name] = a
     for aus, an in (("w4_bg_zappmanns_studio_applaus_aus_v01", "w4_bg_zappmanns_studio_v01"),
                     ("w4_bg_zappmanns_studio_applaus_aus_quote_rot_v01", "w4_bg_zappmanns_studio_quote_rot_v01")):
@@ -660,6 +645,42 @@ def nr_67():
     jetzt rechts neben dem Ring an der Wand, mit Scharnieren am Ring (Gemini); der Serverschrank dahinter bleibt."""
     a = bild("game/grafik/hintergruende/w3_bg_laboreingang_offen_v02.png")
     _gemini_einbau(a, "67_laboreingang", (230, 90, 550, 270), (395, 90, 550, 270))
+
+
+def nr_57():
+    """Abspann-Foto 2 (Zeldina und Oma messen den Dachboden): zwischen den Händen war freie Wand, jede hielt ein
+    kurzes loses Stück. Jetzt läuft ein durchgehendes gelbes Maßband von Zeldinas zu Omas innerer Hand (Gemini)."""
+    a = bild("game/grafik/einblendungen/abspann_foto_2.png")
+    _gemini_einbau(a, "57_abspann2", (180, 130, 460, 260), (180, 130, 460, 260))
+
+
+def nr_58():
+    """Abspann-Foto 4b (beide Fassungen): Grimmzahn hielt ein großes leeres Schild hoch, laut Regie prüft er mit einem
+    Schlüsselbund den Ofen. Schild und Stiel sind weg, er hält einen Ring mit drei Schlüsseln (Gemini, in beiden
+    Fotos dieselbe Hand; die Fotos sind in diesem Ausschnitt gleich)."""
+    for name in ("abspann_foto_4b_0815", "abspann_foto_4b_pixel"):
+        a = bild(f"game/grafik/einblendungen/{name}.png")
+        _gemini_einbau(a, "58_grimmzahn", (212, 130, 380, 256), (212, 130, 380, 256))
+
+
+def nr_66():
+    """Supermarkt (Finale): das große Schild über dem Eingang war eine leere Fläche. Jetzt leuchtet darauf ein
+    Einkaufswagen-Zeichen (Gemini, ohne Wort, DE und EN gleich)."""
+    a = bild("game/grafik/hintergruende/w0_bg_supermarkt_v01.png")
+    _gemini_einbau(a, "66_supermarkt", (160, 10, 480, 190), (195, 22, 455, 88))
+
+
+def nr_63():
+    """Inventarsymbole aus Papier: die Morse-Tabelle sah aus wie ein Matrixcode, die Programmzeitschrift war ein leeres
+    Blatt, das gefundene Rundschreiben eine runde Scheibe, die beiden beschriebenen Fassungen ein anderes Blatt.
+    Neu (Gemini, auf Magenta gemalt, auf das Pixelraster zurückgerechnet, Magentasaum entfernt): Morse-Tabelle als
+    Blatt mit eingerolltem Kopf und drei großen Punkt-Strich-Zeilen, Programmzeitschrift mit bunter Kopfleiste,
+    Rundschreiben in allen drei Zuständen dasselbe Blatt mit rotem Siegel (gefunden, Kugelschreiber, Tinte)."""
+    for name in ("morse_tabelle_normal", "programmzeitschrift_normal", "rundschreiben_gefunden",
+                 "rundschreiben_mit_kugelschreiber", "rundschreiben_mit_tinte"):
+        pfad = f"game/grafik/gegenstaende/{name}.png"
+        mode = _bilder[pfad][0] if pfad in _bilder else (bild(pfad), _bilder[pfad][0])[1]
+        _bilder[pfad] = (mode, np.asarray(Image.open(QUELLEN_GEMINI / f"63_{name}.png").convert("RGBA")).copy())
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
