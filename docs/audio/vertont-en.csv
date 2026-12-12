@@ -4,6 +4,7 @@ FI_ABSP_PIX_0040,20333d76c0b7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 FI_ABSP_PIX_0040_2,2c149778f775,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, theatrical outrage to the audience",2026-12-10
 FI_ABSP_PIX_0200,de41b696f221,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, stunned, moved, then recovering into greed",2026-12-10
 FI_ABSP_PIX_0200_2,0877ffc34872,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, stunned, moved, then recovering into greed",2026-12-10
+FI_ABSP_TOA_0020,e0b80569784a,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, apologetic little mushroom guy, cheerful",2026-12-12
 FI_AUFL_HAU_0020,7ad1e9bc6825,fish,fec5f5fa362f4b138f0c71d9b1f392fe,"polite Viennese robot, servile, cosy, stuttering mechanical hiccups, relieved, solemn, polite",2026-12-12
 FI_AUFL_HAU_0470,36f92d00b2e5,fish,fec5f5fa362f4b138f0c71d9b1f392fe,"polite Viennese robot, servile, cosy, stuttering mechanical hiccups, gallant Viennese robot, bowing",2026-12-12
 FI_AUFL_MAX_0050,d2bccce5aa21,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, stunned, sniffing, trailing off",2026-12-12
@@ -368,7 +369,9 @@ P0_DACH_MAX_0282,3a506cffe599,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_DACH_MAX_0285,2e942ac8aecb,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, coaxing, soft",2026-12-10
 P0_DACH_MAX_0330,32aa7096f996,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, startled, voice cracking, half a step back, disbelieving",2026-12-10
 P0_DACH_MAX_0350,fd3ebc05e5a1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, flat",2026-12-10
+P0_DACH_MAX_0362,f345e30df964,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan",2026-12-12
 P0_DACH_MAX_0367,03d4d1b08da8,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, mock waiter, deadpan",2026-12-10
+P0_DACH_MAX_0390,1d40610774a6,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-12
 P0_DACH_MAX_0400,b3d5a36439f4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, matter-of-fact",2026-12-10
 P0_DACH_MAX_0405,a2b2cc1e8fcf,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan",2026-12-10
 P0_DACH_MAX_0410,d264a1d4b797,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
@@ -383,6 +386,7 @@ P0_DACH_MAX_0480,bd32a86b7c67,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_DACH_MAX_0620,30eae2158879,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious, dry",2026-12-10
 P0_DACH_MAX_0630,599a974e6d0b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, quiet, squinting at tiny pencil writing",2026-12-10
 P0_DACH_MAX_0670,14ba6e790995,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, satisfied",2026-12-10
+P0_DACH_MAX_0680,bd53cb45ec84,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, bored, deadpan, then a teenager's eye-roll",2026-12-12
 P0_DACH_MAX_0692,707efaa5db37,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-12
 P0_DACH_MAX_0694,fe67e91a321a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, thinking aloud",2026-12-10
 P0_DACH_MAX_0694_2,6ec5e8356996,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, thinking aloud",2026-12-12
@@ -462,9 +466,11 @@ P0_DACH_MAX_1745,8c14c693bc89,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_DACH_MAX_1750,1648152525da,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan",2026-12-10
 P0_DACH_MAX_1755,748301abdaff,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 P0_DACH_MAX_1810,ef96e064d495,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
+P0_DACH_MAX_1815,66e0a5d35618,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan, then a beat before the year",2026-12-12
 P0_DACH_MAX_1820,6804b0b92439,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, lazy, confident",2026-12-10
 P0_DACH_MAX_1825,695ea7a6588e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-12
 P0_DACH_MAX_1830,aa6e0c66841c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, mock important",2026-12-10
+P0_DACH_MAX_1835,0487a738d01e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, then wary, a little grossed out",2026-12-12
 P0_DACH_MAX_1840,befb2384a8bc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, respectful",2026-12-12
 P0_DACH_MAX_1845,4d0e0c21924e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unsure",2026-12-10
 P0_DACH_OPA_0010,dae64685f745,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbly, scatterbrained, big emotional swings, excited, theatrical, scolding",2026-12-12
@@ -643,7 +649,9 @@ P0_TREP_OPA_0126,dd867ffd020b,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbl
 P0_WOHN_MAX_0002,030d9d41d968,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, narrating, close to the microphone, unimpressed",2026-12-10
 P0_WOHN_MAX_0002_2,a0f75f80f91c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, narrating, close to the microphone, unimpressed",2026-12-10
 P0_WOHN_MAX_0004,4e252f48f2ff,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, narrating, shrugging",2026-12-10
+P0_WOHN_MAX_0006,1efa205a65df,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, narrating, flat, short pause before it",2026-12-12
 P0_WOHN_MAX_0010,5b8906600586,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, lying down, bored, frustrated, slow",2026-12-10
+P0_WOHN_MAX_0020,42f00f1f013f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan",2026-12-12
 P0_WOHN_MAX_0040,88009cdf8152,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, calling back lazily, not moving",2026-12-10
 P0_WOHN_MAX_0044,5240c52f9ce5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan, sighing",2026-12-10
 P0_WOHN_MAX_0070,5a5c51c4c237,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, resigned, grudging respect",2026-12-10
@@ -654,6 +662,7 @@ P0_WOHN_MAX_0125,4673be8e76e1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_WOHN_MAX_0130,9d4617f139c2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, matter-of-fact",2026-12-10
 P0_WOHN_MAX_0135,36dbc0b5e971,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, mock solemn, eulogy",2026-12-10
 P0_WOHN_MAX_0140,ed207e0685f4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-10
+P0_WOHN_MAX_0145,6c4124f2cd49,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, mock crime-drama, ominous",2026-12-12
 P0_WOHN_MAX_0150,f5754df391e0,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, nostalgic, lazy",2026-12-10
 P0_WOHN_MAX_0150_2,aeba364b8eea,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, nostalgic, lazy",2026-12-10
 P0_WOHN_MAX_0155,8c48dc205c3a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, longing, mock sentimental",2026-12-10
@@ -673,9 +682,11 @@ P0_WOHN_MAX_0325,35b29e5477c3,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_WOHN_MAX_0330,eb04e4b02173,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unimpressed",2026-12-10
 P0_WOHN_MAX_0335,153bda2505de,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, then dry",2026-12-12
 P0_WOHN_MAX_0340,71c83d589926,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, cautious",2026-12-12
+P0_WOHN_MAX_0345,6e971dc1e85c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, guilty, quiet",2026-12-12
 P0_WOHN_MAX_0350,84b395ca2cb7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, fond, dry",2026-12-10
 P0_WOHN_MAX_0355,b89d9ce0e305,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, amused, says the word Zappomat like a crossword answer",2026-12-10
 P0_WOHN_MAX_0360,c8b1361a537d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic",2026-12-12
+P0_WOHN_MAX_0365,c6d13243fbc1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, then deadpan",2026-12-12
 P0_WOHN_MAX_1220,6fa2e35bb7d7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, lazy, mock scientific",2026-12-10
 P0_WOHN_OPA_0030,10dadb9a0416,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbly, scatterbrained, big emotional swings, shouting from upstairs, muffled, excited",2026-12-10
 P0_WOHN_OPA_0042,6f3dbd17b71d,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbly, scatterbrained, big emotional swings, shouting, indignant",2026-12-10
@@ -857,6 +868,8 @@ W1_BERG_GO2_0190,d70a31485525,fish,e474dd74de9c458fb5e1035da5c75a65,"sleepy gobl
 W1_BERG_GO2_0540,042b307934b5,fish,e474dd74de9c458fb5e1035da5c75a65,"squinting, grumpy",2026-12-10
 W1_BERG_GRI_0010,ff0547323f18,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, goblin union boss, shouting, gruff",2026-12-10
 W1_BERG_GRI_0180,e70ce76588d2,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, agitator, outraged",2026-12-10
+W1_BERG_GRI_0320,50dd255265a1,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, angry, ranting, then pained",2026-12-12
+W1_BERG_GRI_0320_2,b7dc6a16af9c,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, angry, ranting, then pained",2026-12-12
 W1_BERG_GRI_0322,0abfea1b44ec,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, bitter, spitting",2026-12-10
 W1_BERG_GRI_0340,ea075fe47d27,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, demanding, proud",2026-12-10
 W1_BERG_GRI_0360,22cccf38ffcd,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, shrugging",2026-12-10
@@ -865,9 +878,11 @@ W1_BERG_GRI_0400,7b6af3000914,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, suspi
 W1_BERG_GRI_0420,e5a881699320,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, triumphant, union announcement",2026-12-10
 W1_BERG_GRI_0425,ed7cfa7d5ea0,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, brisk, dismissive",2026-12-10
 W1_BERG_GRI_0440,b928c99737f1,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, stubborn",2026-12-10
+W1_BERG_GRI_0520,dc982117ace8,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, amazed, overjoyed",2026-12-12
 W1_BERG_GRI_0550,2d97166674aa,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, businesslike",2026-12-10
 W1_BERG_GRI_0560,0b3da3c68d67,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, strict",2026-12-10
 W1_BERG_GRI_0580,6205e4902670,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, sniffing, triumphant",2026-12-10
+W1_BERG_GRI_0600,384c9c20433c,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, offended",2026-12-12
 W1_BERG_GRI_0605,ea26977e9e09,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, alarmed, paranoid",2026-12-10
 W1_BERG_GRI_0610,c17ec1f86aad,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, shouting, festive",2026-12-10
 W1_BERG_GRI_0650,1d55806cdabb,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, gleeful, nostalgic",2026-12-10
@@ -1022,6 +1037,8 @@ W1_BRUE_PIX_1130_2,3cb4abf0b138,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W1_BRUE_WAL_0040,2548c8550ba3,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, reading aloud, slow, official",2026-12-10
 W1_BRUE_WAL_0050,182e8171b47d,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, reading aloud, official, doing the voices",2026-12-10
 W1_BRUE_WAL_0050_2,1a723774cb07,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, reading aloud, official, doing the voices",2026-12-10
+W1_BRUE_WAL_0060,761ba28a94c6,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, reading aloud, official, then wounded",2026-12-12
+W1_BRUE_WAL_0180,7ac30d1c8d0e,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, pedantic, slightly bitter",2026-12-12
 W1_BRUE_WAL_0220,8a5f93f5dbee,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, tapping the rulebook, firm, slow",2026-12-12
 W1_BRUE_WAL_0222,fcc2f52c5b29,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, polite, immovable",2026-12-12
 W1_BRUE_WAL_0240,075acce89d05,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, clearing throat, official, then faltering",2026-12-12
@@ -1044,11 +1061,15 @@ W1_BRUE_WAL_0520,571b23a3b709,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll 
 W1_BRUE_WAL_0530,4b2f94d8f4c0,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, official, getting nervous",2026-12-12
 W1_BRUE_WAL_0620,defdd7043df3,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, pedantic, strict",2026-12-10
 W1_BRUE_WAL_0670,21552422d527,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, grudging, official",2026-12-10
+W1_BRUE_WAL_0700,f84cc7f89c48,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, outraged, clutching his book",2026-12-12
 W1_BRUE_WAL_0740,400a7ec9d300,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, approving, official",2026-12-10
+W1_BRUE_WAL_0770,ad0029cb8baf,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, exasperated",2026-12-12
+W1_BRUE_WAL_0810,1a065d76b0c8,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, official, then backing off, nervous",2026-12-12
 W1_BRUE_WAL_0910,023689172e90,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, trembling, solemn",2026-12-10
 W1_BRUE_WAL_0920,6e48827e4c2c,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, crumbling, ashamed",2026-12-10
 W1_BRUE_WAL_0940,1d11c7991aa4,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, pedantic",2026-12-10
 W1_BRUE_WAL_0960,d1ce9a4f61a0,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, slowly realizing, relieved",2026-12-10
+W1_BRUE_WAL_0970,16db443319e7,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, blissful sigh",2026-12-12
 W1_BRUE_WAL_1000,3704b3c1a3b0,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, official, then pointed",2026-12-10
 W1_BRUE_WAL_1050,3a6ddf5a8b24,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, tempted, then strict",2026-12-10
 W1_BRUE_WAL_1060,9c640a18a243,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, pedantic",2026-12-10
@@ -1136,6 +1157,7 @@ W1_DORF_MAX_1015,4e631300942c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W1_DORF_MAX_1105,250df4bad8e0,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, a little impatient, teenager explaining the obvious",2026-12-10
 W1_DORF_MAX_1110,0989202e4f8b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, mock proud",2026-12-10
 W1_DORF_MAX_1130,1545e82086c4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, exasperated, short",2026-12-10
+W1_DORF_MAX_1140,ea3533b93f07,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, patient, then cut off mid-word, startled",2026-12-12
 W1_DORF_MAX_1160,3d9df74ede2d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, impressed, dry",2026-12-10
 W1_DORF_MAX_1190,b6ea400aaa82,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, skeptical, a bit mean, teenage",2026-12-10
 W1_DORF_MAX_1210,1e5a51679f05,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sighing",2026-12-10
@@ -1185,6 +1207,7 @@ W1_DORF_PIX_1330,df6cd7a1237e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W1_DORF_PIX_1330_2,db0373e9c95e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, gently mocking",2026-12-10
 W1_DORF_ROT_0930,2f8e65b4244d,fish,6620962eca7b467eba180fd575ebf3dd,"cheerful delivery girl, chatty",2026-12-10
 W1_DORF_ROT_0960,6e07cfb1e287,fish,6620962eca7b467eba180fd575ebf3dd,"brisk, routine",2026-12-10
+W1_DORF_ROT_0980,0f885a37d30f,fish,6620962eca7b467eba180fd575ebf3dd,"cheerful, leaving, slightly ominous",2026-12-12
 W1_DORF_TOA_0430,57828b1dbfd3,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, nervous, squeaky, alarmed",2026-12-10
 W1_DORF_TOA_0520,37ffc619ebca,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, hopping, nervous, gossipy",2026-12-12
 W1_DORF_TOA_0522,e1f820c0c409,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, whispering, horrified, then sad",2026-12-12
@@ -1301,8 +1324,10 @@ W1_HOGG_ALW_0380,bca250561f3c,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slo
 W1_HOGG_ALW_0380_2,0d5542183f41,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, sheepish, then proud",2026-12-10
 W1_HOGG_ALW_0400,830ce7cf4aa6,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, reminiscing, gossipy, then wistful",2026-12-10
 W1_HOGG_ALW_0400_2,6c71c11e91b5,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, reminiscing, gossipy, then wistful",2026-12-10
+W1_HOGG_ALW_0402,04fe19f9d24f,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, guilty, wistful, cleaning glasses",2026-12-12
 W1_HOGG_ALW_0420,e103432c2cd9,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, rambling, puzzled",2026-12-10
 W1_HOGG_ALW_0440,143dd1317b07,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, rambling, amused",2026-12-10
+W1_HOGG_ALW_0550,89ff5c255bb2,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, horrified, shouting",2026-12-12
 W1_HOGG_ALW_0580,237eeb43a59a,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, solemn, then cheerful",2026-12-10
 W1_HOGG_ALW_0610,3506cadc199d,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, reciting a poem, singsong",2026-12-10
 W1_HOGG_ALW_0620,06b1acb747b2,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, reciting a poem, singsong, then grumpy",2026-12-12
@@ -1312,6 +1337,7 @@ W1_HOGG_ALW_0800,032bc0b5bfb4,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slo
 W1_HOGG_ALW_0820,5f3c5ed0d0ae,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, stern, cautionary",2026-12-10
 W1_HOGG_ALW_0850,5da07fea2cb9,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, sympathetic, sad",2026-12-12
 W1_HOGG_ALW_0960,aa877784e46a,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, wistful",2026-12-10
+W1_HOGG_ALW_0980,279d91448b09,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, offended artist",2026-12-12
 W1_HOGG_ALW_0987,bb66c4447556,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, defeated",2026-12-10
 W1_HOGG_ALW_1000,ef5693fa97df,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"wobbly, slow, kindly confused, dry, kindly",2026-12-10
 W1_HOGG_MAX_0040,06f025da49e0,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, dry",2026-12-12
@@ -1402,6 +1428,7 @@ W1_HOGG_PIX_0910_2,af1fc37d2dc5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W1_HOGG_PIX_0920,5d6d0b6bfdb0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, uneasy, vain",2026-12-10
 W1_HOGG_PIX_0920_2,609f4c6dbfad,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, uneasy, vain",2026-12-10
 W1_HOGG_PIX_0990,708a3c3043ba,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, perfectly still, haughty",2026-12-10
+W1_HOGG_TOA_0730,6752ee6fd6df,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, hopeful, squeaky",2026-12-12
 W1_INV_MAX_0010,6db6e1fe2807,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, alarmed, then dry",2026-12-10
 W1_INV_MAX_0020,219d19d0cff7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic, eye-roll, grinning at the punchline",2026-12-10
 W1_INV_MAX_0025,11128b7510c4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, thinking",2026-12-10
@@ -1444,9 +1471,11 @@ W1_INV_PIX_0145_2,8cb338db363f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrat
 W1_INV_PIX_0175,e69bef6ee0ec,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, stubborn gourmet",2026-12-10
 W1_INV_PIX_0175_2,2ad924759d86,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, stubborn gourmet",2026-12-10
 W1_LUFT_MAK_0030,5fbd7fd5fb0e,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, busy real estate agent, rattling off",2026-12-10
+W1_LUFT_MAK_0180,8186c8aeda26,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, curt, calculating",2026-12-12
 W1_LUFT_MAK_0420,778f8ba8515a,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, curt, writing",2026-12-10
 W1_LUFT_MAK_0450,16160672e944,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, rattling off surcharges",2026-12-10
 W1_LUFT_MAK_0490,93639544b405,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, greedy, eyes widening",2026-12-10
+W1_LUFT_MAK_0500,a239062ed757,fish,6620962eca7b467eba180fd575ebf3dd,"salesy, ecstatic, rushing off",2026-12-12
 W1_LUFT_MAX_0010,63693457baef,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amazed, dry",2026-12-10
 W1_LUFT_MAX_0040,0eb2e1a66b0c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, nervous, peeking down",2026-12-10
 W1_LUFT_MAX_0045,f93b30be3ea2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, queasy",2026-12-10
@@ -1513,8 +1542,13 @@ W1_LUFT_PIX_0820_2,30dc3f07d8da,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W1_LUFT_SPI_0100,b4fc727dd569,fish,59422935b85145718eb68bcb596d3b08,"clear-voiced, magic mirror, flattering, exaggerated",2026-12-10
 W1_LUFT_SPI_0120,65bef16c7ab9,fish,59422935b85145718eb68bcb596d3b08,"clear-voiced, magic mirror, gushing",2026-12-10
 W1_LUFT_TOA_0600,e1aa40922b31,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, panting, rehearsed",2026-12-10
+W1_LUFT_TOA_0620,81ac6b4643c2,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, confused, then ecstatic",2026-12-12
+W1_LUFT_TOA_0640,4b98ce7a4c62,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, proud, earnest",2026-12-12
 W1_LUFT_ZEL_0190,e5c79d71491f,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, friendly, then amused",2026-12-10
+W1_LUFT_ZEL_0220,73ac354753a6,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, brisk, matter-of-fact",2026-12-12
 W1_LUFT_ZEL_0240,1b85591112c0,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, fond, teasing",2026-12-10
+W1_LUFT_ZEL_0260,279038cd1ac7,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, explaining, proud of the trick",2026-12-12
+W1_LUFT_ZEL_0260_2,6aff26cde132,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, explaining, proud of the trick",2026-12-12
 W1_LUFT_ZEL_0290,eaf81969f06b,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, frustrated, wry",2026-12-10
 W1_LUFT_ZEL_0330,5dbb7fb37248,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, dry",2026-12-10
 W1_LUFT_ZEL_0430,03a646dc46e8,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, tired, dry",2026-12-10
@@ -1529,6 +1563,7 @@ W1_LUFT_ZEL_0740,ee11d7f38c78,fish,6620962eca7b467eba180fd575ebf3dd,"bright, pra
 W1_LUFT_ZEL_0742,7d9093867997,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, shrugging, wry",2026-12-10
 W1_LUFT_ZEL_0760,eefec299d22f,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, hinting, casual",2026-12-10
 W1_LUFT_ZEL_0780,616b7ceb93e1,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, brisk",2026-12-10
+W1_LUFT_ZEL_0840,03811cd1d640,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, dry, practical",2026-12-12
 W1_LUFT_ZEL_0860,5b9b35cfe491,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, amused, exasperated",2026-12-10
 W1_LUFT_ZEL_0880,6fe09ed63dd2,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, amused, wincing",2026-12-10
 W1_LUFT_ZEL_0900,f502e14178ff,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, coy",2026-12-10
@@ -1582,6 +1617,7 @@ W1_SCHM_PIX_0610,6e43cf1f78d3,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W1_SCHM_PIX_0610_2,d7ba96d2f6dc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, bored",2026-12-10
 W1_SCHM_PIX_0620,225e8e0172fa,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, sleepy, teasing",2026-12-10
 W1_SCHM_PIX_0620_2,282c77b053fe,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, sleepy, teasing",2026-12-10
+W1_SCHM_SCH_0100,e08874ce3687,fish,c610a16226bf406f8462c8b0ee6b5f9b,"gruff, deeply weary",2026-12-12
 W1_SCHM_SCH_0140,6e76c5e0fe8a,fish,c610a16226bf406f8462c8b0ee6b5f9b,"gruff, then warm",2026-12-10
 W1_SCHM_SCH_0220,3ecea47dca00,fish,c610a16226bf406f8462c8b0ee6b5f9b,"sighing, resigned",2026-12-12
 W1_SCHM_SCH_0222,b50853f6720b,fish,c610a16226bf406f8462c8b0ee6b5f9b,"bitter, gruff",2026-12-12
@@ -1593,6 +1629,7 @@ W1_SCHM_SCH_0480,5df4cb0f0ffb,fish,c610a16226bf406f8462c8b0ee6b5f9b,"from the ba
 W1_SCHM_SCH_0710,fac1b2533142,fish,c610a16226bf406f8462c8b0ee6b5f9b,"hammering, gruff salesman, then bitter",2026-12-10
 W1_SCHM_SCH_0730,62cba5fdb480,fish,c610a16226bf406f8462c8b0ee6b5f9b,"gruff, sad",2026-12-10
 W1_SCHM_SCH_0760,1393fcd9be3e,fish,c610a16226bf406f8462c8b0ee6b5f9b,resigned,2026-12-12
+W1_SMAU_GRI_0060,ac7fde904744,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, gruff, delighted",2026-12-12
 W1_SMAU_GRI_0070,e3eacf3cd554,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, indignant",2026-12-10
 W1_SMAU_GRI_0550,421a9fb5a4ef,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, ecstatic, shouting",2026-12-10
 W1_SMAU_GRI_0570,fbec8179bc8c,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, gruff",2026-12-10
@@ -1667,12 +1704,15 @@ W1_SMAU_PIX_0826,aeb4254c18ff,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W1_SMAU_PIX_0870,f30939a019a3,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, conspiratorial, proud",2026-12-10
 W1_SMAU_PIX_0870_2,66d77b1bb1cf,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, conspiratorial, proud",2026-12-10
 W1_SMAU_SMA_0010,24c0802bce40,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, panicked hoarder, protective",2026-12-10
+W1_SMAU_SMA_0030,8d5bbcddc3fd,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, sighing, puffing smoke, sad",2026-12-12
 W1_SMAU_SMA_0220,98f1fa60c0d6,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, tempted, then sad",2026-12-10
 W1_SMAU_SMA_0320,9f9687745551,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, possessive, anxious",2026-12-10
 W1_SMAU_SMA_0340,d50efa37f1e2,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, shocked, possessive, then soft",2026-12-10
 W1_SMAU_SMA_0340_2,1c6dbe167669,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, shocked, possessive, then soft",2026-12-10
 W1_SMAU_SMA_0342,b2c79aac25d3,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, shy, hesitant",2026-12-10
 W1_SMAU_SMA_0360,02842afd939d,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, weary",2026-12-10
+W1_SMAU_SMA_0380,155be1ac8242,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, sniffling, defensive, escalating",2026-12-12
+W1_SMAU_SMA_0400,e716bad42766,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, torn, fussing",2026-12-12
 W1_SMAU_SMA_0510,fda3d9eb8546,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, anxious, sincere",2026-12-10
 W1_SMAU_SMA_0540,49f232214a49,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, sniffling, moved",2026-12-10
 W1_SMAU_SMA_0560,fda3d9eb8546,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, anxious",2026-12-10
@@ -1683,9 +1723,11 @@ W1_SMAU_SMA_0680,a34332b03a30,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentl
 W1_SMAU_SMA_0840,376a24498d1d,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, earnest",2026-12-10
 W1_SMAU_SMA_0860,6ba6b53060ca,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, helpless",2026-12-10
 W1_SMAU_SMA_0880,9d0b50267bf7,fish,4fb4056a904144e9bf5f702dfeb91226,"deep, gentle, sentimental, excited, greedy",2026-12-10
+W1_SMAU_TUE_0710,e8ad6b31bbac,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"giggling door, says the word ""Kicher"" aloud, then giggles",2026-12-12
 W1_SMAU_TUE_0720,7dd84f96e7e5,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,giggling door,2026-12-10
 W1_SMAU_TUE_0730,cfc326d477c9,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"giggling door, mocking",2026-12-10
 W1_SMAU_TUE_0750,a6bc50dc298a,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"giggling door, condescending",2026-12-10
+W1_SMAU_TUE_0770,9ebd1734fb81,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"giggle softly, accept the password, then a small hopeful question",2026-12-12
 W1_SMAU_ZEL_0050,d1c41c01428d,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, dry",2026-12-10
 W1_SMAU_ZEL_0580,ea2b45c44c5d,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, delighted, decisive",2026-12-10
 W1_SMAU_ZEL_0600,8e474b162fad,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, warm",2026-12-10
@@ -1769,6 +1811,7 @@ W1_STAB_STA_0282,72d080bbae78,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, opt
 W1_STAB_STA_0300,41810faa3e86,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, cryptic warning",2026-12-12
 W1_STAB_STA_0420,8f413bd53945,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, dry",2026-12-10
 W1_STAB_STA_0450,7840cf2548d6,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, hinting, sly",2026-12-10
+W1_STAB_STA_0510,4797fc908ed7,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, moved to tears, ecstatic",2026-12-12
 W1_STAB_STA_0530,f7ebbc58a572,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, solemn, emotional",2026-12-10
 W1_STAB_STA_0710,ad9a2532c0a9,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, peering, eccentric",2026-12-10
 W1_STAB_STA_0730,b824d5f412b2,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, ominous, amused",2026-12-10
@@ -1777,6 +1820,7 @@ W1_STAB_STA_0780,f0e41261c8f2,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"steady, pro
 W1_TAV_GOL_0070,1476c5210ef3,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, hissing whisper, paranoid",2026-12-10
 W1_TAV_GOL_0410,6d594ea56c9f,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, hissing, gloomy",2026-12-10
 W1_TAV_GOL_0720,d90908370897,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, hissing, clutching, whiny",2026-12-10
+W1_TAV_GOL_0722,c897aaac6286,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, whispering, haunted",2026-12-12
 W1_TAV_GOL_0740,ca2b8b27f506,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, excited, then panicky, ashamed",2026-12-10
 W1_TAV_GOL_0760,1c97767c7fff,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, giggling, eager",2026-12-10
 W1_TAV_GOL_0780,51a25a9a14d3,fish,e474dd74de9c458fb5e1035da5c75a65,"raspy hissing creature, sly salesman, then whiny, triumphant, then sulky",2026-12-10
@@ -1797,6 +1841,7 @@ W1_TAV_HUM_0400,6531e881848b,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud,
 W1_TAV_HUM_0520,84672e3cac56,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, proud, chatty",2026-12-10
 W1_TAV_HUM_0522,49adbdaee3e9,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, warning, a little scared of the cat",2026-12-10
 W1_TAV_HUM_0540,e3248039d685,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, proud, introducing family",2026-12-10
+W1_TAV_HUM_0560,e3213c8a5411,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, genuinely shocked",2026-12-12
 W1_TAV_HUM_0580,63cd16dff5fb,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, listing, then confiding",2026-12-10
 W1_TAV_HUM_0580_2,5e6d0c6d487e,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, listing, then confiding",2026-12-10
 W1_TAV_HUM_0582,5990d564a73d,fish,c610a16226bf406f8462c8b0ee6b5f9b,"jolly, loud, hearty, matter-of-fact, ominous",2026-12-10
@@ -1967,14 +2012,19 @@ W1_THRO_MAX_0580,8dfbbf03eb80,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W1_THRO_MAX_0600,02618d1d21af,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, resolute, quick decision",2026-12-12
 W1_THRO_MOD_0010,6361ca13aaa9,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, menacing dark lord, interrupted by a sneeze",2026-12-12
 W1_THRO_MOD_0030,989eaf63de32,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, confused, deflated",2026-12-12
+W1_THRO_MOD_0050,37a8ebe2dc06,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, shrieking, outraged, paranoid",2026-12-12
 W1_THRO_MOD_0190,a9f698a837fd,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, shrieking, sneezing",2026-12-10
 W1_THRO_MOD_0197,948cab3be7ee,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, whiny, sneezing",2026-12-12
 W1_THRO_MOD_0210,cc84c199b882,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, mocking, then sneezing",2026-12-12
 W1_THRO_MOD_0220,3ff05114ec64,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, whiny, sniffling",2026-12-10
+W1_THRO_MOD_0250,460b8426d41a,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, panicking, building up to a giant sneeze",2026-12-12
 W1_THRO_MOD_0270,27f0ec8b142b,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, panicked, whiny, sneezing",2026-12-12
 W1_THRO_MOD_0290,4ec24894af59,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, booming dark spell",2026-12-10
+W1_THRO_MOD_0300,37c7e8fe65ed,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, baffled, small voice",2026-12-12
 W1_THRO_MOD_0320,a90a8e1c3542,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, booming spell, cut off",2026-12-10
 W1_THRO_MOD_0340,e04b787296a6,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, ranting, then sneezing",2026-12-10
+W1_THRO_MOD_0360,87fadcb9018e,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, very quiet, shaken",2026-12-12
+W1_THRO_MOD_0380,9c4f8229a2da,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, sad, small, sincere",2026-12-12
 W1_THRO_MOD_0400,07b4d77a162c,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, slowly accepting, hopeful",2026-12-12
 W1_THRO_MOD_0410,471bed00a6e5,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, resigned",2026-12-10
 W1_THRO_MOD_0520,c0eb11911c46,fish,59422935b85145718eb68bcb596d3b08,"fake menacing, nasal, sniffly, sniffling, concerned",2026-12-10
@@ -2000,10 +2050,13 @@ W1_THRO_PIX_0710,bdf7a257e0b8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W1_THRO_PIX_0710_2,b03d3641721b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, mock tragic",2026-12-10
 W1_THRO_PIX_0720,64b7726d1f41,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, hinting",2026-12-10
 W1_THRO_PIX_0720_2,67e575e326d3,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, calling, hinting",2026-12-10
+W1_THRO_TOA_0540,88a40ef8528f,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"squeaky, panicky, breathless, panting, rehearsed, then astonished",2026-12-12
 W1_THRO_ZEL_0040,4f53e09ddff5,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, matter-of-fact",2026-12-12
 W1_THRO_ZEL_0260,794bc9a7059b,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, triumphant, casual",2026-12-10
 W1_THRO_ZEL_0390,53d19f603658,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, kind, practical",2026-12-10
 W1_THRO_ZEL_0510,ac6ec252745f,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, businesslike, satisfied",2026-12-10
+W1_THRO_ZEL_0530,cd71006a820f,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, dry",2026-12-12
+W1_THRO_ZEL_0550,0e1348974bc8,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, dry, relieved",2026-12-12
 W1_THRO_ZEL_0620,5d24b6fe730d,fish,6620962eca7b467eba180fd575ebf3dd,"bright, practical, teasing, hands-on, warm, confident",2026-12-10
 W1_TURM_GRI_0040,0369e5cf65ee,fish,e474dd74de9c458fb5e1035da5c75a65,"grim, gruff, making it up",2026-12-10
 W1_TURM_MAX_0010,3e3bb06f1fdc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, teenage deadpan, enjoying the joke",2026-12-10
@@ -2154,6 +2207,7 @@ W1_WALD_ROT_0760,5e4de31490c6,fish,6620962eca7b467eba180fd575ebf3dd,matter-of-fa
 W1_WALD_ROT_0780,595b649b5254,fish,6620962eca7b467eba180fd575ebf3dd,breezy,2026-12-12
 W1_WALD_WAL_0460,5aea14609717,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, nervous whisper",2026-12-10
 W1_WALD_WAL_0480,9e9a16b5d376,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, nervous, convincing himself",2026-12-10
+W1_WALD_WAL_0550,0e5de288f0eb,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, out of breath, hopeful, shy",2026-12-12
 W1_WALD_WAL_0580,7b3b55284ea5,fish,e9eda8e5b52741df98f9014f4a84705c,"huge troll bass, pedantic clerk, secret opera singer, thrilled, humming",2026-12-10
 W1_WASS_MAX_0010,e4781f0cdaf6,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, dry",2026-12-10
 W1_WASS_MAX_0030,7986e8cfa053,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, confused",2026-12-10
@@ -2229,9 +2283,22 @@ W2_ABS_SPH_0130,59614b040e68,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bor
 W2_ABS_SPH_0140,d937d2ed5c14,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, deep, slow",2026-12-10
 W2_ABS_STM_0030,95fb296f5cf4,fish,5a10510e86d847bf8d03012923928eea,"calm, brisk, grumpy",2026-12-10
 W2_ABS_STM_0040,49af24696b37,fish,5a10510e86d847bf8d03012923928eea,"calm, brisk",2026-12-10
+W2_AGOR_CIC_0240,e41b123231c8,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand orator, booming",2026-12-12
+W2_AGOR_CIC_0240_2,f363180e2967,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand orator, booming",2026-12-12
+W2_AGOR_CIC_0260,a8e75401ea2a,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, precise",2026-12-12
+W2_AGOR_CIC_0260_2,8cbd12e2b1cb,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, precise",2026-12-12
+W2_AGOR_CIC_0280,312424db02d5,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, dismissive, pompous",2026-12-12
+W2_AGOR_CIC_0280_2,5f8334d19c7f,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, dismissive, pompous",2026-12-12
+W2_AGOR_CIC_0310,82027056c88f,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, then frustrated",2026-12-12
+W2_AGOR_CIC_0310_2,3abc1759eb44,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, then frustrated",2026-12-12
+W2_AGOR_CIC_0330,a2e1afa23f6d,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, losing the thread, then brightly restarting",2026-12-12
+W2_AGOR_CIC_0350,dc9b660737ab,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand rhetorical",2026-12-12
+W2_AGOR_CIC_0610,0277e7fc845a,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, then sniffly",2026-12-12
 W2_AGOR_CIC_0630,acbd8043c549,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, lecturing, grand",2026-12-10
 W2_AGOR_GRI_0400,65bc6d7589ba,fish,5a10510e86d847bf8d03012923928eea,"quiet, indignant, ranting",2026-12-10
 W2_AGOR_GRI_0400_2,1941b90f5178,fish,5a10510e86d847bf8d03012923928eea,"quiet, indignant, ranting",2026-12-10
+W2_AGOR_GRI_0410,ba59742ef3bc,fish,5a10510e86d847bf8d03012923928eea,"quiet, grudging, then defiant",2026-12-12
+W2_AGOR_GRI_0410_2,016100e6c816,fish,5a10510e86d847bf8d03012923928eea,"quiet, grudging, then defiant",2026-12-12
 W2_AGOR_GRI_0420,b112bb73db52,fish,5a10510e86d847bf8d03012923928eea,"quiet, conspiratorial",2026-12-10
 W2_AGOR_GRI_0420_2,94d979479992,fish,5a10510e86d847bf8d03012923928eea,"quiet, conspiratorial",2026-12-10
 W2_AGOR_GRI_0440,4a90f5501223,fish,5a10510e86d847bf8d03012923928eea,"quiet, suspicious, teasing",2026-12-10
@@ -2286,6 +2353,8 @@ W2_AGOR_MAX_0590,9cdc49ed2496,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W2_AGOR_MAX_0600,af0571475ff8,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-10
 W2_AGOR_MAX_0620,046238ac83d8,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, puzzled",2026-12-10
 W2_AGOR_MAX_0650,e6a18b2701b6,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, noting",2026-12-10
+W2_AGOR_PHI_0460,ea7fd2042841,fish,a118181a96904bd3805d6ac078f99e4d,"loud, grumpy cynic, furious shouting, insulting, insults with relish",2026-12-12
+W2_AGOR_PHI_0490,b5707d4cffa6,fish,a118181a96904bd3805d6ac078f99e4d,"loud, grumpy cynic, delighted, gruff, insults with relish",2026-12-12
 W2_AGOR_PHI_0530,f541a0aa59ad,fish,a118181a96904bd3805d6ac078f99e4d,"loud, grumpy cynic, shouting, gleeful, insults with relish",2026-12-10
 W2_AGOR_PIX_0050,ebddfa139daf,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, connoisseur",2026-12-10
 W2_AGOR_PIX_0050_2,e8879aed2c1a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, connoisseur",2026-12-10
@@ -2307,6 +2376,8 @@ W2_AGOR_PIX_0510_2,a33aaa482f36,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W2_AGOR_PIX_0510_3,c51f8cd6c6db,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, proud, reciting",2026-12-10
 W2_AGOR_PIX_0640,40edf168a51a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, amused, then self-pitying",2026-12-10
 W2_AGOR_PIX_0640_2,a4e835c2d660,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, amused, then self-pitying",2026-12-10
+W2_AGOR_TIR_0370,cfc625fa3fef,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, thin, shy scribe, trailing off",2026-12-12
+W2_AGOR_TIR_0370_2,a519ece5e60e,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, thin, shy scribe, trailing off",2026-12-12
 W2_AGOR_TIR_0380,41167bcbf8b9,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, awed, wistful",2026-12-10
 W2_AGOR_TOU_0140,9976725930c1,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"tour-guide husband, chatty",2026-12-10
 W2_AUDI_MAX_0020,3fc59a2d57a7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, casual, polite",2026-12-10
@@ -2335,6 +2406,7 @@ W2_AUDI_RAM_0010,2ddba5ce48af,fish,485b7adfe8444156909ab060012f7e28,"majestic ph
 W2_AUDI_RAM_0030,47bc9d3e592c,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, anxious, trailing off",2026-12-10
 W2_AUDI_RAM_0030_2,6f1e0a97d571,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, anxious, trailing off",2026-12-10
 W2_AUDI_RAM_0050,466bcba83d60,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, decisive, then doubtful",2026-12-10
+W2_AUDI_RAM_0070,4df41b044424,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering",2026-12-12
 W2_AUDI_RAM_0100,9fa68c10f6c1,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering",2026-12-10
 W2_AUDI_RAM_0220,a5849f44364d,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, wistful, dithering",2026-12-10
 W2_AUDI_RAM_0240,55b84c7e2162,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, proud, then lost",2026-12-10
@@ -2342,7 +2414,9 @@ W2_AUDI_RAM_0270,f1c4449317e8,fish,485b7adfe8444156909ab060012f7e28,"majestic ph
 W2_AUDI_RAM_0290,33a28100d6d7,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, generous, sincere",2026-12-10
 W2_AUDI_RAM_0290_2,606d1fbe278f,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, generous, sincere",2026-12-10
 W2_AUDI_RAM_0310,80c42f8746e8,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, distressed",2026-12-10
+W2_AUDI_RAM_0330,dff9f3d61b29,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, earnest",2026-12-12
 W2_AUDI_RAM_0350,cbf569efe8b8,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, ecstatic, flustered, overwhelmed",2026-12-10
+W2_AUDI_RAM_0370,7f2e07ad384c,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, then despairing",2026-12-12
 W2_AUDI_RAM_0390,82beb912e5c7,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, proud",2026-12-12
 W2_AUDI_RAM_0410,5aa8a52b7a8d,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dignified, then unsure",2026-12-10
 W2_AUDI_RAM_0430,b631f3161cde,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, excited, then dithering",2026-12-10
@@ -2358,9 +2432,17 @@ W2_BUER_BE1_0590,8154a54a2184,fish,03317761888e4ea09e12b7773b9f9255,monotone,202
 W2_BUER_BE1_0670,ad48a9007744,fish,03317761888e4ea09e12b7773b9f9255,"monotone, monotone, hint of advice",2026-12-10
 W2_BUER_BE1_0690,d451503a903c,fish,03317761888e4ea09e12b7773b9f9255,monotone,2026-12-10
 W2_BUER_BE2_0240,edbff97ad4e5,fish,03317761888e4ea09e12b7773b9f9255,"monotone, nasal, prim bureaucrat",2026-12-10
+W2_BUER_BE2_0260,242121f6a321,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, quietly proud",2026-12-12
+W2_BUER_BE2_0260_2,82c199450c7c,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, quietly proud",2026-12-12
 W2_BUER_BE2_0280,08d6be00098c,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, deadpan",2026-12-10
+W2_BUER_BE2_0300,d8334346e75f,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, then trembling with longing",2026-12-12
+W2_BUER_BE2_0300_2,9ff784d10dad,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, then trembling with longing",2026-12-12
 W2_BUER_BE2_0320,b2b4467cbd3b,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, deadpan",2026-12-10
+W2_BUER_BE2_0460,a66dd47fbf76,fish,03317761888e4ea09e12b7773b9f9255,"monotone, reading, growing unease",2026-12-12
+W2_BUER_BE2_0480,9e13341d14bd,fish,03317761888e4ea09e12b7773b9f9255,"monotone, panicking, rising",2026-12-12
+W2_BUER_BE2_0510,fae6065d1a8a,fish,03317761888e4ea09e12b7773b9f9255,"monotone, rushed, pleading at the end",2026-12-12
 W2_BUER_BE2_0540,6287430ee644,fish,03317761888e4ea09e12b7773b9f9255,"monotone, reading, baffled",2026-12-10
+W2_BUER_BE2_0560,c88def1933ee,fish,03317761888e4ea09e12b7773b9f9255,"monotone, scandalized, then delighted",2026-12-12
 W2_BUER_BE2_0710,dd86e7abb22d,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, matter-of-fact",2026-12-10
 W2_BUER_BE2_0730,eef53fa75c60,fish,03317761888e4ea09e12b7773b9f9255,"monotone, prim, reverent",2026-12-10
 W2_BUER_HER_0330,724b2b6a4190,fish,185b5cec8be84c74881a0750947232a9,"fast, breathless, charming, breathless, overeager, fast",2026-12-10
@@ -2432,6 +2514,8 @@ W2_BUER_PIX_0680,284d442906f6,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W2_DISK_HER_0090,a0dba5ef9d18,fish,185b5cec8be84c74881a0750947232a9,"fast, breathless, charming, breathless, fast",2026-12-10
 W2_DISK_HER_0100,fa0670815e89,fish,185b5cec8be84c74881a0750947232a9,"fast, breathless, charming, breathless, unsure, rushing off",2026-12-10
 W2_DISK_HER_0240,39d7cee796d7,fish,185b5cec8be84c74881a0750947232a9,"fast, breathless, charming, breathless, amused",2026-12-10
+W2_DISK_LEO_0010,6202fd6b3e19,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, outraged",2026-12-12
+W2_DISK_LEO_0010_2,bfe68ee8da23,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, outraged",2026-12-12
 W2_DISK_LEO_0050,18bd2384d430,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming accusation",2026-12-10
 W2_DISK_LEO_0060,a88e7da7884f,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming denial",2026-12-10
 W2_DISK_LEO_0220,a2ba0a6c35c0,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, indignant",2026-12-10
@@ -2473,6 +2557,8 @@ W2_DISK_SPH_0190,a5b26670a8d7,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bo
 W2_DISK_SPH_0260,32288d8576ad,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, deep, slow, melancholy",2026-12-10
 W2_DISK_TIR_0130,bb7d889d2856,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, nervous, thin",2026-12-10
 W2_DISK_TIR_0140,bde2689a3f88,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, nervous",2026-12-10
+W2_DISK_TIR_0280,3940090dc6a7,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, guilty, stammering",2026-12-12
+W2_DISK_TIR_0280_2,fa612a3eee30,fish,03317761888e4ea09e12b7773b9f9255,"thin, mumbling, overworked, guilty, stammering",2026-12-12
 W2_DUEL_HOF_0050,64ef6ccf4f28,fish,89c1e398f67648bfa4b438d09423b604,"haughty temple cat, cool, deflates when outdone, haughty, coolly dismissive, looking down on him",2026-12-10
 W2_DUEL_HOF_0070,452d697a1f6e,fish,89c1e398f67648bfa4b438d09423b604,"haughty temple cat, cool, deflates when outdone, tinny, cool, dismissive",2026-12-10
 W2_DUEL_HOF_0140,da95cc741b3d,fish,89c1e398f67648bfa4b438d09423b604,"haughty temple cat, cool, deflates when outdone, flat, contemptuous",2026-12-12
@@ -2569,8 +2655,12 @@ W2_FINA_PIX_0140,4f4fd6ef934a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W2_FINA_PIX_0140_2,e05995588ee5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, distancing",2026-12-10
 W2_FINA_RAM_0010,b782e972a293,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, indecisive",2026-12-10
 W2_FINA_RAM_0100,604e55b71333,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, hasty",2026-12-10
+W2_FINA_RAM_0190,d524b37b9215,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, then anxious",2026-12-12
 W2_GRAB_ARC_0180,f433386d7413,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, dry, deadpan",2026-12-10
 W2_GRAB_ARC_0210,82e783093d74,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, hurt, petty",2026-12-10
+W2_GRAB_CIC_0170,1deb80636ed1,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, ecstatic, grand",2026-12-12
+W2_GRAB_CIC_0190,48e42b892d6c,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, moved",2026-12-12
+W2_GRAB_CIC_0190_2,9e0fb843ffdd,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, moved",2026-12-12
 W2_GRAB_CIC_0240,f83c87c4970c,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, scornful, grand",2026-12-10
 W2_GRAB_MAX_0010,040f59d902e4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, polite",2026-12-10
 W2_GRAB_MAX_0030,61342cfe212b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unsure",2026-12-10
@@ -2647,6 +2737,7 @@ W2_HEBL_ARC_0170,27b348bf71cc,fish,4ef05714665c4b6ca737fd5327d12302,"excited, br
 W2_HEBL_ARC_0180,13ed5866d921,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, fascinated, then flat",2026-12-10
 W2_HEBL_ARC_0190,ad0041facc87,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, delighted",2026-12-12
 W2_HEBL_ARC_0310,765c9e7da52e,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, ecstatic, then proud",2026-12-10
+W2_HEBL_CIC_0260,5b3113a417fa,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, seamlessly incorporating",2026-12-12
 W2_HEBL_LEO_0330,6a807850aebb,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, out of breath",2026-12-10
 W2_HEBL_MAX_0220,7cb24335ed09,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, embarrassed",2026-12-10
 W2_HEBL_MAX_0240,74e212f52e22,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, wet, dazed",2026-12-10
@@ -2657,6 +2748,8 @@ W2_HEBL_PIX_0030_2,c1879f0b232f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W2_HEBL_PIX_0200,56ca4714362a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, offended, haughty",2026-12-10
 W2_HEBL_PIX_0200_2,bb0120840db9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, offended, haughty",2026-12-10
 W2_HEBL_PIX_0200_3,1311d04851b7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, offended, haughty",2026-12-12
+W2_HEBL_RAM_0270,e626cedddc18,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, indecisive",2026-12-12
+W2_HEBL_RAM_0320,2cb06d41fa7c,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, indecisive",2026-12-12
 W2_HIER_MAX_0010,1b43c9a9cf75,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, polite",2026-12-10
 W2_HIER_MAX_0030,7ffc3c08921b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, a little giggle on the punchline",2026-12-10
 W2_HIER_MAX_0035,5e82314847ec,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unimpressed, teenage eye-roll",2026-12-10
@@ -2903,6 +2996,7 @@ W2_INV_PIX_0545,be9779c98fe0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W2_INV_PIX_0545_2,b44be1ee8491,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, predatory, patient",2026-12-10
 W2_KRON_ARC_0060,9f2d9f24fb60,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, frustrated, then fond",2026-12-10
 W2_KRON_ARC_0120,4480cf8b77ad,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, escalating excitement, breathless",2026-12-10
+W2_KRON_ARC_0130,5f93c9fe15e8,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, ecstatic shout",2026-12-12
 W2_KRON_HIE_0140,c80779f3ebc0,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"regal, weary, deadpan",2026-12-12
 W2_KRON_HIE_0170,78172460d5b8,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"regal, grim, then dry",2026-12-10
 W2_KRON_HIE_0170_2,1072613ca620,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"regal, grim, then dry",2026-12-10
@@ -2986,6 +3080,7 @@ W2_KUCH_NEB_0220,d45ed7e0120f,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm,
 W2_KUCH_NEB_0240,1d2525851264,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, bossy, sly",2026-12-10
 W2_KUCH_NEB_0260,fd6aed9f0f4e,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, curt",2026-12-10
 W2_KUCH_NEB_0280,97f07864037b,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, chewing, skeptical",2026-12-10
+W2_KUCH_NEB_0290,c166f6e72f5b,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, chewing, increasingly ecstatic",2026-12-12
 W2_KUCH_NEB_0310,86bb684b6848,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, ecstatic, generous",2026-12-10
 W2_KUCH_NEB_0410,111c523f5eef,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, delighted, tasting",2026-12-10
 W2_KUCH_NEB_0500,effe99cdd872,fish,06308734c9d240ee91712dfc2a69db4b,"busy, warm, proud, wary, intrigued",2026-12-12
@@ -3165,10 +3260,14 @@ W2_PARA_PIX_0320,586f7d54c3be,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W2_PARA_PIX_0330,39ff78c5d20e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hurt, then proud",2026-12-10
 W2_PARA_PIX_0330_2,5c2a3b2acfeb,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hurt, then proud",2026-12-10
 W2_PARA_PIX_0330_3,e294941be940,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hurt, then proud",2026-12-10
+W2_PARA_RAM_0030,e45e2d44ef41,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, suddenly inspired, then helpless",2026-12-12
+W2_PARA_RAM_0030_2,49849046649f,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, suddenly inspired, then helpless",2026-12-12
 W2_PARA_RAM_0160,1d227ff16a39,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, whiny, demanding",2026-12-10
 W2_PARA_RAM_0180,f4d37e33b6e9,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, delighted, then dubious",2026-12-10
 W2_PARA_RAM_0190,645ccc00f9b5,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, offended, searching",2026-12-10
 W2_PARA_RAM_0200,70d456d45235,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, glum",2026-12-10
+W2_PARA_RAM_0270,12345d5a679f,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, joyful, confused, then proud",2026-12-12
+W2_PARA_RAM_0270_2,25ef78cc01cd,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, joyful, confused, then proud",2026-12-12
 W2_PARA_VOL_0010,762f0a600d7f,fish,485b7adfe8444156909ab060012f7e28,grumbling crowd,2026-12-10
 W2_PARA_VOL_0020,ffdeec5f39d7,fish,485b7adfe8444156909ab060012f7e28,"one clear voice starts the chant, the crowd joins on Brot",2026-12-10
 W2_PARA_VOL_0230,c21a8b184f98,fish,485b7adfe8444156909ab060012f7e28,cheering crowd,2026-12-10
@@ -3179,10 +3278,13 @@ W2_RING_CIC_0010,fbc7b187b9c4,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, bo
 W2_RING_CIC_0040,195b8e573e30,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand insult",2026-12-10
 W2_RING_CIC_0050,ccdf60efdfc1,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, proud",2026-12-12
 W2_RING_CIC_0060,b68a1e28a048,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, pompous, droning",2026-12-10
+W2_RING_CIC_0070,dfe7404cd6fe,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, breathless, no pauses at all, accelerating, running out of air at the end",2026-12-12
+W2_RING_CIC_0070_2,c6e29b115226,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, breathless, no pauses at all, accelerating, running out of air at the end",2026-12-12
 W2_RING_CIC_0080,b508af468baf,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, grand, threatening",2026-12-10
 W2_RING_CIC_0120,7f75cc89100b,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, flustered",2026-12-10
 W2_RING_CIC_0160,9e4a2b9e68ab,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, gasping, lost",2026-12-10
 W2_RING_CIC_0180,fbf2de306c3d,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, triumphant, grand",2026-12-10
+W2_RING_CIC_0240,c6a2639a3aa4,fish,e79ae504665e4e9d8ce7cc8796a9d05a,"pompous, booming, oratorical, defeated, dazed",2026-12-12
 W2_RING_MAX_0020,a83d472e7ce2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, brave, dry",2026-12-10
 W2_RING_MAX_0030,8ef23044d189,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading, rehearsing",2026-12-10
 W2_RING_MAX_0030_2,8047a6770c83,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading, rehearsing",2026-12-10
@@ -3206,10 +3308,12 @@ W2_RING_PIX_0290,bf3e61ec4ec9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W2_RING_PIX_0290_2,e68306db03f4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grudgingly impressed, then denying",2026-12-10
 W2_RING_PIX_0290_3,62b4ec9a6e38,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grudgingly impressed, then denying",2026-12-10
 W2_RING_RAM_0220,1850eed8d8f8,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, pompous, indecisive",2026-12-10
+W2_RING_RAM_0270,e9e604775c61,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, ecstatic, confused",2026-12-12
 W2_SAND_BRI_0060,d017461992f7,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, weary, exhausted",2026-12-10
 W2_SAND_BRI_0080,0c4756b47df5,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, weary, sighing",2026-12-10
 W2_SAND_BRI_0100,6685fe1aa1ed,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, weary, longing",2026-12-10
 W2_SAND_BRI_0120,3bb33e2f6c56,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, touched, weary",2026-12-10
+W2_SAND_BRI_0230,75c3dacbbe25,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, relieved, weary, finally free",2026-12-12
 W2_SAND_BRI_0410,91b4719e6b00,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, weary",2026-12-10
 W2_SAND_BRI_0430,edeacb1ac97e,fish,9d7030b374aa4d889d9faa2a2e374720,"exhausted, flat, weary, bitter",2026-12-10
 W2_SAND_FAW_0280,28d0618a9d4f,fish,485b7adfe8444156909ab060012f7e28,"whiny, demanding",2026-12-10
@@ -3309,6 +3413,7 @@ W2_SPHX_PIX_0580_2,9b5a89066649,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W2_SPHX_PIX_0610,6ac5a54a4367,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, mocking",2026-12-10
 W2_SPHX_PIX_0610_2,1d04559204e9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, mocking",2026-12-10
 W2_SPHX_SPH_0080,5e3d7cf41db3,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, slow, huge, ancient, calmly reassuring",2026-12-12
+W2_SPHX_SPH_0120,233473a13df2,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, wounded",2026-12-12
 W2_SPHX_SPH_0140,a8d21fbdc30c,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, sighing, echoing, depressed",2026-12-10
 W2_SPHX_SPH_0140_2,515bb4182963,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, sighing, echoing, depressed",2026-12-10
 W2_SPHX_SPH_0160,e7e098102f43,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, proud",2026-12-10
@@ -3338,14 +3443,24 @@ W2_SPHX_SPH_0400,2940f8095c53,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bo
 W2_SPHX_SPH_0410,f10b3b2437e3,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, smug",2026-12-10
 W2_SPHX_SPH_0420,82d361f158fd,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, smug",2026-12-10
 W2_SPHX_SPH_0430,915947fc580f,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, smug",2026-12-10
+W2_SPHX_SPH_0450,f1264b0c6910,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, increasingly baffled, panicking",2026-12-12
+W2_SPHX_SPH_0460,8be6d5b60389,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, increasingly baffled, panicking",2026-12-12
+W2_SPHX_SPH_0470,fd4d9d2f711d,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, increasingly baffled, panicking",2026-12-12
+W2_SPHX_SPH_0480,a6bfdeb576da,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, defeated, near tears",2026-12-12
+W2_SPHX_SPH_0520,05ee38debecc,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, outraged, then delighted",2026-12-12
 W2_SPHX_SPH_0550,ece8b18fb56f,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, sheepish",2026-12-10
+W2_SPHX_SPH_0600,0704c6501af2,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, dry",2026-12-12
+W2_SPHX_SPH_0640,786ae5b198f7,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, philosophical",2026-12-12
 W2_SPHX_SPH_0660,a33776e66171,fish,c22ff07a6e2a47518c9f8427ce261100,"ancient, bored, mysterious, sly wordplay, echoing, satisfied",2026-12-10
+W2_STAD_LEO_0130,c71f447d1e0a,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming shout, Spartan drill sergeant, shouting every word",2026-12-12
 W2_STAD_LEO_0150,59c300886bc9,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, outraged",2026-12-10
+W2_STAD_LEO_0170,9c6ae89dfcb1,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, bark the denial, explain just as loudly",2026-12-12
 W2_STAD_LEO_0190,27660b14719c,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, listing",2026-12-10
 W2_STAD_LEO_0210,ce630c814b1e,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming",2026-12-10
 W2_STAD_LEO_0230,7ce3b63bebf4,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, then proud",2026-12-10
 W2_STAD_LEO_0330,370170dbf92e,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming, delighted",2026-12-10
 W2_STAD_LEO_0350,685ddf6fde09,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, booming",2026-12-10
+W2_STAD_LEO_0370,ff1c85207130,fish,5a10510e86d847bf8d03012923928eea,"shouting drill sergeant, sincere, clipped, suddenly quiet, then booming again",2026-12-12
 W2_STAD_MAX_0010,a4269c0afc38,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, teenage disgust at sport",2026-12-10
 W2_STAD_MAX_0020,97c1201a180c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unimpressed, teenage eye-roll",2026-12-10
 W2_STAD_MAX_0025,a7e08cc32a33,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, teenage deadpan, enjoying the joke",2026-12-10
@@ -3471,7 +3586,9 @@ W2_THRO_PIX_0310,dc2b27582981,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W2_THRO_PIX_0310_2,00603a05d01c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, then threatening",2026-12-10
 W2_THRO_PIX_0325,139e33789bb9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, eager",2026-12-10
 W2_THRO_PIX_0325_2,7ae258959e8d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, eager",2026-12-10
+W2_THRO_RAM_0020,ecddabc517fc,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, anxious, dithering pharaoh, overwhelmed",2026-12-12
 W2_THRO_RAM_0055,d670ec9d3285,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, then decided",2026-12-10
+W2_THRO_RAM_0340,032b6deb24ac,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, then relieved",2026-12-12
 W2_THRO_SCH_0050,f92bd98a71bb,fish,03317761888e4ea09e12b7773b9f9255,"bored scribe, monotone, then catching himself",2026-12-10
 W2_THRO_SCH_0050_2,64441ef7c58d,fish,03317761888e4ea09e12b7773b9f9255,"bored scribe, monotone, then catching himself",2026-12-10
 W2_TRAI_ARC_0010,6717e506f793,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, enthusiastic coach",2026-12-10
@@ -3497,12 +3614,16 @@ W2_WERK_ARC_0160,27396fc0b306,fish,4ef05714665c4b6ca737fd5327d12302,"excited, br
 W2_WERK_ARC_0190,d55ce54bf47a,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, proud, excitable",2026-12-10
 W2_WERK_ARC_0200,e0104a53fb15,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, imitating a news announcer",2026-12-12
 W2_WERK_ARC_0280,7ff8eb799c6e,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, delighted, then hasty",2026-12-10
+W2_WERK_ARC_0320,48aaf4ea0133,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, scattered, rapid, flailing",2026-12-12
 W2_WERK_ARC_0340,c636265d97b0,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, stressed, rapid",2026-12-10
 W2_WERK_ARC_0360,ed098e76ff0c,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, frustrated, thinking aloud",2026-12-10
 W2_WERK_ARC_0360_2,e339e01a4f8a,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, frustrated, thinking aloud",2026-12-10
 W2_WERK_ARC_0380,58f647ad5955,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, frustrated, losing the thought",2026-12-10
 W2_WERK_ARC_0380_2,9cf4136abe19,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, frustrated, losing the thought",2026-12-10
 W2_WERK_ARC_0400,d99d115a72cb,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, proud, then sheepish",2026-12-10
+W2_WERK_ARC_0420,5fa00c8b020b,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, indignant, then enthusiastic",2026-12-12
+W2_WERK_ARC_0420_2,77bc68a1dbf2,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, indignant, then enthusiastic",2026-12-12
+W2_WERK_ARC_0420_3,5be587266351,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, indignant, then enthusiastic",2026-12-12
 W2_WERK_ARC_0440,336527cc4e80,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, flustered",2026-12-10
 W2_WERK_ARC_0540,581a11de458e,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, competitive, delighted",2026-12-10
 W2_WERK_ARC_0560,029d9d5dda53,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, dismissive, then intrigued",2026-12-10
@@ -3609,6 +3730,7 @@ W3_ABS_ORA_0080,8430ce4dd5fe,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amu
 W3_ABS_SCH_0090,e069a20f0c74,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast",2026-12-10
 W3_ABS_SCH_0100,4f41725201f7,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast",2026-12-10
 W3_ABS_VIE_0050,a17ac5fe7f48,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, firm",2026-12-10
+W3_ABS_VIE_0060,4b3baae941a0,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, impatient, then relenting",2026-12-12
 W3_ANK_MAX_0020,a5634b1eb570,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, spluttering, wet and annoyed",2026-12-10
 W3_ANK_MAX_0040,78e9cc3ca08e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, awed, then dry",2026-12-10
 W3_ANK_MAX_0060,d2c9fe22ec9a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, incredulous",2026-12-10
@@ -3622,10 +3744,12 @@ W3_ANK_PIX_0070,92b1342cf3da,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W3_ANK_PIX_0070_2,a719fc92ee99,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, shivering, imperious",2026-12-10
 W3_ANK_PIX_0090,ec4073f609f2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, cool, superior",2026-12-10
 W3_ANK_PIX_0110,4d7813f71073,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, outraged",2026-12-10
+W3_APO_AUT_0030,360c66849055,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, friendly synthetic pharmacy voice, then cold",2026-12-12
 W3_APO_AUT_0040,e17d5c561668,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, friendly synthetic",2026-12-10
 W3_APO_AUT_0060,cea1dd0ca1b7,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, dismissive",2026-12-10
 W3_APO_AUT_0080,6d79bd1b11cc,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, dismissive",2026-12-10
 W3_APO_AUT_0100,90b0a6a7b0b6,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, prim",2026-12-10
+W3_APO_AUT_0120,915b51ccecac,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, analysing, then alarmed",2026-12-12
 W3_APO_AUT_0130,3a46b4f7ab61,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, urgent",2026-12-10
 W3_APO_AUT_0150,53462ebff0d7,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, synthetic, deadpan",2026-12-10
 W3_APO_AUT_0470,6723c79c8cb5,fish,760ac4e3e21f4b228c54098bfcfe0658,"cold, soothing, sugary",2026-12-12
@@ -3700,6 +3824,8 @@ W3_BAS_KAL_0370,727961809ca4,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whisp
 W3_BAS_KAL_0370_2,f626c8d805d1,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, nerdy, worried",2026-12-10
 W3_BAS_KAL_0390,fda6e981e4b4,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, conspiratorial, nerdy",2026-12-10
 W3_BAS_KAL_0390_2,123f602e4b6b,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, conspiratorial, nerdy",2026-12-10
+W3_BAS_KAL_0410,c2578d162c9c,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, proud, then embarrassed",2026-12-12
+W3_BAS_KAL_0410_2,d96f25001cce,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, proud, then embarrassed",2026-12-12
 W3_BAS_KAL_0420,b9f3c3a06361,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, proud",2026-12-10
 W3_BAS_KAL_0480,c6e1ebcca200,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, friendly, then creeped out",2026-12-10
 W3_BAS_KAL_0760,db3255b5989d,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, urgent whisper",2026-12-10
@@ -4137,9 +4263,12 @@ W3_KAM1_MAX_0550,ef9e93c327c1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W3_KAM1_MAX_0580,21162b6edda5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, flat, half-bored, then a small smirk",2026-12-10
 W3_KAM1_MAX_0590,21e21f5d8d97,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W3_KAM1_MAX_0610,f74bbd3d00f9,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, unimpressed, teenage eye-roll",2026-12-10
+W3_KAM1_MUT_0020,9c7c508da339,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, welcome the test subject with a motherly smile",2026-12-12
+W3_KAM1_MUT_0020_2,2e6a65849c3b,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, welcome the test subject with a motherly smile",2026-12-12
 W3_KAM1_MUT_0050,0bd1e50a9fb2,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, offended",2026-12-10
 W3_KAM1_MUT_0060,437c89a51b0c,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, smug",2026-12-10
 W3_KAM1_MUT_0150,4f4b3bcc58e6,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, condescending",2026-12-10
+W3_KAM1_MUT_0160,c3f5cb2cb64c,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, then cutting",2026-12-12
 W3_KAM1_MUT_0180,ec07473700f8,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, guilt-tripping",2026-12-10
 W3_KAM1_MUT_0350,0520bb69d4d4,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, prim",2026-12-10
 W3_KAM1_MUT_0490,34c114a34d96,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, backhanded",2026-12-10
@@ -4199,6 +4328,7 @@ W3_KAM2_MUT_0270,ef01a139d45a,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synth
 W3_KAM2_PIX_0070,ab6aa768d7ee,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, nostalgic",2026-12-10
 W3_KAM2_PIX_0160,c7d5d414cf98,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bitter",2026-12-10
 W3_KAM2_PIX_0160_2,f4f89d090b29,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bitter",2026-12-10
+W3_KAM3_BER_0230,3f715a7bef59,fish,d27df9bc46304d1a95cde900293cdb58,"offended, prim, wounded dignity",2026-12-12
 W3_KAM3_MAX_0030,100587addfd9,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, touched, teasing",2026-12-10
 W3_KAM3_MAX_0035,f8911c7c7b5b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W3_KAM3_MAX_0050,830750a70e5b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious, looking closely, a bit wary",2026-12-10
@@ -4274,6 +4404,10 @@ W3_KERN_MAX_0590,b6921a086ece,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W3_KERN_MAX_0600,c2e0d1b1a24f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reasoning it out, slightly exasperated",2026-12-10
 W3_KERN_MAX_0600_2,b4359f7130ad,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reasoning it out, slightly exasperated",2026-12-12
 W3_KERN_MAX_0620,02e52bc44646,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, resolute, quick decision",2026-12-10
+W3_KERN_MUT_0010,324407cae3b7,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, menacing, hurt",2026-12-12
+W3_KERN_MUT_0010_2,bfaacc3748ad,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, menacing, hurt",2026-12-12
+W3_KERN_MUT_0040,748bd7fe0264,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, smothering",2026-12-12
+W3_KERN_MUT_0040_2,7d44c03d6d11,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, smothering",2026-12-12
 W3_KERN_MUT_0060,b7e00f2180c2,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, chilling",2026-12-10
 W3_KERN_MUT_0120,f9051f4065cb,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, proud",2026-12-12
 W3_KERN_MUT_0140,532ca529c9d5,fish,760ac4e3e21f4b228c54098bfcfe0658,"sweet synthetic mother, passive-aggressive, one crack of hurt, sugary, faltering",2026-12-12
@@ -4306,6 +4440,7 @@ W3_KERN_PIX_0510_2,a5789e596a0b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W3_KERN_PIX_0520,d482f39504fd,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, innocent, hinting",2026-12-10
 W3_KERN_PIX_0910,1cf8cdde1c4f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pointed, through a speaker",2026-12-10
 W3_KERN_PIX_0920,c02551e13a23,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, through a speaker",2026-12-10
+W3_KUCH_KUC_0615,f22acbe0a3c7,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"cuckoo clock shouting instead of cuckooing, mechanical, three times",2026-12-12
 W3_KUCH_MAX_0020,732e15f4d89a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, flustered",2026-12-10
 W3_KUCH_MAX_0040,4efa5b537001,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, defensive",2026-12-10
 W3_KUCH_MAX_0110,418451f6497a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-10
@@ -4365,10 +4500,13 @@ W3_KUCH_MAX_0800,0b86a4e1b06e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W3_KUCH_MAX_0930,55c5ffc40903,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, stubborn",2026-12-10
 W3_KUCH_MAX_0950,7c4cbf507241,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sulky",2026-12-10
 W3_KUCH_ORA_0010,13a852c164b9,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, brisk, knowing",2026-12-10
+W3_KUCH_ORA_0030,e7b54a300858,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, serene",2026-12-12
+W3_KUCH_ORA_0030_2,26a593bff96b,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, serene",2026-12-12
 W3_KUCH_ORA_0050,e2b940f8fbbc,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, amused, knowing",2026-12-10
 W3_KUCH_ORA_0120,26c18128bf36,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, matter-of-fact",2026-12-10
 W3_KUCH_ORA_0120_2,fa9601d4021f,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, matter-of-fact",2026-12-10
 W3_KUCH_ORA_0140,14306173ecca,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, cheerful, firm",2026-12-10
+W3_KUCH_ORA_0170,966f4f7ddb0c,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, sighing, impressed, wistful",2026-12-12
 W3_KUCH_ORA_0190,28e244256d17,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, cheerful",2026-12-10
 W3_KUCH_ORA_0220,14245ba2d927,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, wise",2026-12-10
 W3_KUCH_ORA_0270,d3781e68e70a,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, knowing",2026-12-10
@@ -4379,6 +4517,7 @@ W3_KUCH_ORA_0310_2,d7878aebb061,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, 
 W3_KUCH_ORA_0330,b4f252eae69a,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, fond, rueful",2026-12-10
 W3_KUCH_ORA_0350,6e97a0be6bc6,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, cryptic",2026-12-10
 W3_KUCH_ORA_0370,e41805609d97,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, amused",2026-12-10
+W3_KUCH_ORA_0390,f304ecdcf184,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, tender, prophetic",2026-12-12
 W3_KUCH_ORA_0410,fab46812e8bf,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, gentle, amused",2026-12-10
 W3_KUCH_ORA_0430,9e2e59e0973b,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, brisk",2026-12-10
 W3_KUCH_ORA_0430_2,3bd786341b2b,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"knowing, amused, crackling, warm, brisk",2026-12-10
@@ -4432,8 +4571,13 @@ W3_NUD_MOR_0210,bd42432202e0,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, 
 W3_NUD_MOR_0230,7b64914b04a3,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, whisper, slow, portentous",2026-12-12
 W3_NUD_MOR_0350,1ec70c15fd01,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, solemn, impressed",2026-12-12
 W3_NUD_MOR_0370,1b8be74ff7e8,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, grand, then mundane",2026-12-12
+W3_NUD_MOR_0420,ccf96939c270,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, mysterious, grand",2026-12-12
+W3_NUD_MOR_0430,55eb35b30e1d,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, apologetic salesman",2026-12-12
 W3_NUD_MOR_0460,108b33660a38,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, conspiratorial",2026-12-10
 W3_NUD_MOR_0470,118758f7c4f7,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, conspiratorial",2026-12-10
+W3_NUD_MOR_0490,84202bc2417f,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, slow, eerie",2026-12-12
+W3_NUD_MOR_0520,5b606aba356b,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, ominous, building",2026-12-12
+W3_NUD_MOR_0520_2,b63838af7790,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, ominous, building",2026-12-12
 W3_NUD_MOR_0530,632f01de1dc7,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, grave",2026-12-10
 W3_NUD_MOR_0560,ddeaeb43ce1f,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, matter-of-fact, sympathetic",2026-12-10
 W3_NUD_MOR_0590,00748c58b943,fish,d27df9bc46304d1a95cde900293cdb58,"calm, deep, cryptic, mysterious, then deadpan",2026-12-10
@@ -4458,6 +4602,7 @@ W3_NUD_VIE_0030,6361a56129f4,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, p
 W3_NUD_VIE_0050,8286ccf900e8,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, disdainful",2026-12-10
 W3_NUD_VIE_0080,a088844b6040,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, solemn, almost spiritual",2026-12-10
 W3_NUD_VIE_0100,fa65d6114127,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, calm, wistful",2026-12-10
+W3_NUD_VIE_0120,d93413838c49,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, pained, indignant",2026-12-12
 W3_NUD_VIE_0140,dfaee3f807cb,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, calm",2026-12-10
 W3_NUD_VIE_0250,47235a30d4be,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, calm",2026-12-12
 W3_NUD_VIE_0270,83d36a6ed5bb,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, offended",2026-12-12
@@ -4472,7 +4617,9 @@ W3_NUD_VIE_0700,2f60c9bb78d2,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, p
 W3_NUD_VIE_0700_2,8fdeae711de4,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, melancholy",2026-12-10
 W3_NUD_VIE_0704,04656db4dbf4,fish,4af1ab82d0094901a06d596a51f3273e,"sing-song, precise, delighted, earnest, sad",2026-12-10
 W3_PIEP_KAL_0020,275a13143497,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, panicked, too late",2026-12-10
+W3_PIEP_KAL_0040,1c3d07fa881c,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, devastated",2026-12-12
 W3_PIEP_KAL_0080,706a508f0a47,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, amazed",2026-12-10
+W3_PIEP_KAL_0190,01ceef37a6ec,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, flustered, rambling, fast",2026-12-12
 W3_PIEP_KAL_0210,9b61782ac53f,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, whisper, reverent",2026-12-10
 W3_PIEP_KAL_0280,044e8d95fd35,fish,6793f1d31c654a1dbc4a2f0485708c3d,"cheeky whispering rebel, giggles at own jokes, cheerful, nerdy",2026-12-10
 W3_PIEP_MAX_0140,c49786ab17a4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, stunned, emotional",2026-12-10
@@ -4557,6 +4704,7 @@ W3_SOFA_PIX_0540,b85282d9617e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W3_SOFA_PIX_0560,20e132c99d15,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, reproachful, worried underneath",2026-12-12
 W3_SOFA_PIX_0560_2,748fbbe22320,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, reproachful, worried underneath",2026-12-12
 W3_STR_DEC_0290,7d704d64a9f8,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly noir detective, stern",2026-12-10
+W3_STR_FRA_0220,27aa5899b53a,fish,dcd50208ed1f494fa7cbf8fbd3c9c9a8,"shrill, furious at an umbrella",2026-12-12
 W3_STR_MAX_0010,87c442748b89,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, suspicious",2026-12-10
 W3_STR_MAX_0030,34b614efe1cd,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W3_STR_MAX_0035,c0e96377af57,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic",2026-12-10
@@ -4631,6 +4779,7 @@ W3_STR_PIX_1070_2,101076a03d0b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrat
 W3_STR_PIX_1080,241acab30979,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, philosophical",2026-12-10
 W3_STR_PIX_1090,ae632b775b96,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, guilty, evasive",2026-12-10
 W3_STR_PIX_1100,a0a9d2e12465,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
+W3_STR_WEI_0190,a8f088f202d3,fish,d5672b9c556246bd9b73207e0ceb7078,"sobbing, sobbing loudly, overwhelmed",2026-12-12
 W3_SUPP_MAX_0010,8a63d7d618dc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, gentle, hopeful",2026-12-12
 W3_SUPP_MAX_0050,89511a76c8cb,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-12
 W3_SUPP_MAX_0110,3816d3b4cb0d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, moved, fighting it",2026-12-12
@@ -4701,18 +4850,22 @@ W3_TERM_PIX_0300,c9677c4a2ae2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W3_TERM_PIX_0310,ed1cf3a926d2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, satisfied, scheming",2026-12-12
 W3_TERM_PIX_0310_2,901f1df1849a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, satisfied, scheming",2026-12-12
 W3_TERM_SCH_0370,644ccf020eaf,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, sentimental",2026-12-10
+W3_TEST_DEC_0010,71ae28c6a4a5,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly noir narration, weary",2026-12-12
 W3_TEST_DEC_0020,9d77e1e9e0b7,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, clipped",2026-12-10
 W3_TEST_DEC_0050,50cda9b2fa98,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, deadpan",2026-12-10
 W3_TEST_DEC_0070,f591c1fe4f75,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, resigned",2026-12-10
+W3_TEST_DEC_0100,7a6bb287347f,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, interrogating, slow",2026-12-12
 W3_TEST_DEC_0120,81d0abf0a376,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, verdict",2026-12-10
 W3_TEST_DEC_0140,d4537421df77,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, satisfied",2026-12-10
 W3_TEST_DEC_0160,cc944504c64a,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, a touch gentle",2026-12-10
 W3_TEST_DEC_0170,e29fa8d031bb,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, melancholy",2026-12-10
 W3_TEST_DEC_0190,9133fc4104ad,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, verdict",2026-12-10
+W3_TEST_DEC_0210,8707d72a5ca7,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, moved",2026-12-12
 W3_TEST_DEC_0230,84661bd8085a,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, deadpan",2026-12-10
 W3_TEST_DEC_0240,0745552b896f,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, solemn",2026-12-10
 W3_TEST_DEC_0260,1a0568c2026e,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, verdict",2026-12-10
 W3_TEST_DEC_0280,a5298a06ce74,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, approving",2026-12-10
+W3_TEST_DEC_0300,7668284806b7,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, scornful",2026-12-12
 W3_TEST_DEC_0310,fde58149d799,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, curt, approving",2026-12-10
 W3_TEST_DEC_0330,c954b8e6c121,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, almost warm",2026-12-10
 W3_TEST_DEC_0370,9b93bbbf6a1c,fish,d5672b9c556246bd9b73207e0ceb7078,"gravelly, noir, weary, gravelly, content",2026-12-10
@@ -4773,13 +4926,24 @@ W3_TUER_MAX_0370,a763089dd3df,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W3_TUER_MAX_0390,4c17956d46e5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, annoyed",2026-12-10
 W3_TUER_MAX_0400,5045338a719f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reasoning it out, slightly exasperated",2026-12-10
 W3_TUER_MAX_0410,4e85284df85f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reasoning it out, slightly exasperated",2026-12-10
+W3_TUER_SCH_0010,2bca6b1e6128,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, no breath, never pausing",2026-12-12
+W3_TUER_SCH_0010_2,99d382111c0c,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, no breath, never pausing",2026-12-12
+W3_TUER_SCH_0020,d2975a44f8d2,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, no breath",2026-12-12
+W3_TUER_SCH_0020_2,cd10ddd3cac1,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, no breath",2026-12-12
+W3_TUER_SCH_0040,31e413c80b8c,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, then haunted",2026-12-12
+W3_TUER_SCH_0040_2,d7016817b6f5,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, then haunted",2026-12-12
 W3_TUER_SCH_0060,306a4d228919,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, defensive",2026-12-10
+W3_TUER_SCH_0080,c71a145c7131,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, devoted",2026-12-12
+W3_TUER_SCH_0080_2,2f8bf8f8b61d,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, devoted",2026-12-12
+W3_TUER_SCH_0100,ad297a8b10b5,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, accelerating, paranoid",2026-12-12
+W3_TUER_SCH_0100_2,ca6c081c6c50,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, accelerating, paranoid",2026-12-12
 W3_TUER_SCH_0106,2c1128ebf821,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast",2026-12-10
 W3_TUER_SCH_0120,ccf2c853ae81,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, fading",2026-12-10
 W3_TUER_SCH_0270,748a98fd203b,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, private thought, quietly pleased, one continuous breath",2026-12-10
 W3_TUER_SCH_0340,f7b5fbee7cec,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, evasive",2026-12-10
 W3_TUER_SCH_0360,29a86471c42a,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, flustered",2026-12-10
 W3_TUER_SCH_0380,e426fa35fbf8,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, scolding",2026-12-10
+W3_TUER_TUR_0200,7f2ca7ec57ce,fish,4af1ab82d0094901a06d596a51f3273e,"excited, overjoyed, gushing, finally free",2026-12-12
 W3_TUER_TUR_0210,74f71a89bf25,fish,4af1ab82d0094901a06d596a51f3273e,"excited, gushing, fast",2026-12-10
 W3_TUER_TUR_0240,e9cbc73169d5,fish,4af1ab82d0094901a06d596a51f3273e,"excited, gushing, needy",2026-12-10
 W3_TURM_KLO_0050,2c2ad73cb3ef,fish,712d5cf1ed24454799e16378f7dd9c00,monotone chorus,2026-12-10
@@ -4847,8 +5011,10 @@ W3_TURM_PIX_0235_2,2221f0de67f0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W3_TURM_PIX_0910,5b8b74a2df7a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bored, through a radio",2026-12-10
 W3_TURM_PIX_0920,f662a6a1b173,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, mocking, through a radio",2026-12-10
 W3_TURM_SCH_0010,cd5f5dcafccb,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, fast, offended",2026-12-10
+W3_TURM_SCH_0030,620ca36dd558,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, ominous",2026-12-12
 W3_TURM_SCH_0040,2c2ad73cb3ef,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone echo",2026-12-10
 W3_TURM_SCH_0110,afd4c1927fb6,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, proud",2026-12-10
+W3_TURM_SCH_0360,c27e661d7bd7,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, unsettled, fading",2026-12-12
 W3_TURM_SCH_0430,e110c4a8c686,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, humble",2026-12-10
 W3_TURM_SCH_0450,5e0457f86a53,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, resigned",2026-12-10
 W3_TURM_SCH_0540,c7e3dcda3bcf,fish,712d5cf1ed24454799e16378f7dd9c00,"flat monotone, endless run-on, never breathes, monotone, weary",2026-12-10
@@ -4897,6 +5063,8 @@ W4_ARCH_PIX_0025,a545aab75777,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W4_ARCH_PIX_0025_2,90c08961a29b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, approving, refined",2026-12-10
 W4_ARCH_PIX_0100,800e462a83ae,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, triumphant, then dryly skeptical",2026-12-10
 W4_ARCH_PIX_0100_2,b6ecd41fcb81,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, triumphant, then dryly skeptical",2026-12-10
+W4_BONU_GER_0020,c44c65fea525,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, booming, fanfare energy",2026-12-12
+W4_BONU_GER_0020_2,65f4e8023ec1,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, booming, fanfare energy",2026-12-12
 W4_BONU_GER_0040,7437fa55243b,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, quizmaster",2026-12-10
 W4_BONU_GER_0060,5d7573ec123f,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, mock outrage",2026-12-10
 W4_BONU_GER_0070,4b3fe58f9bda,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, indignant",2026-12-10
@@ -4911,6 +5079,8 @@ W4_BONU_GER_0160,39f62caea1c4,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited
 W4_BONU_GER_0170,5680cea19bca,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, self-promoting",2026-12-10
 W4_BONU_GER_0180,642235423408,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, self-promoting",2026-12-10
 W4_BONU_GER_0190,b512364445c8,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, booming",2026-12-10
+W4_BONU_GER_0210,18daf8ba8a0a,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, ecstatic",2026-12-12
+W4_BONU_GER_0210_2,b2267bdf18d9,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, ecstatic",2026-12-12
 W4_BONU_GER_0230,4a8b72dac2ee,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, triumphant",2026-12-10
 W4_BONU_GER_0250,8a0dccac4fae,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, booming",2026-12-12
 W4_BONU_GER_0260,74c852aaec7c,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, helpful host",2026-12-10
@@ -4935,6 +5105,7 @@ W4_EMPF_EMP_0040,1eaf7871f519,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, bore
 W4_EMPF_EMP_0060,98bc2139af75,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, bored, chewing, utterly unimpressed",2026-12-10
 W4_EMPF_EMP_0080,c0281ba89571,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, bored, chewing, faintly enjoying the denial",2026-12-10
 W4_EMPF_EMP_0100,e73b3b23d928,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, bored, chewing",2026-12-10
+W4_EMPF_EMP_0120,8e06df2577a7,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, monotone, chewing, quietly hopeless",2026-12-12
 W4_EMPF_EMP_0140,c5786fe6f0e9,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, flat, bored",2026-12-10
 W4_EMPF_EMP_0370,ad19446de550,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, flat, chewing, deadpan",2026-12-10
 W4_EMPF_EMP_0390,7aa5b1f66658,fish,760ac4e3e21f4b228c54098bfcfe0658,"bored, bored, deadpan",2026-12-10
@@ -5159,6 +5330,7 @@ W4_GLUE_GER_0320,92b7c214608e,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited
 W4_GLUE_GER_0340,8333548bc579,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, enthusiastic, envious",2026-12-10
 W4_GLUE_GER_0340_2,bcae34aba7f8,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, enthusiastic, envious",2026-12-10
 W4_GLUE_GER_0370,d24221cdddf7,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, charming, slick",2026-12-10
+W4_GLUE_GER_0390,b1ffeafee131,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, gushing, then nervous, faltering",2026-12-12
 W4_GLUE_GER_0410,8d1ff0a767fb,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, desperate cheer",2026-12-10
 W4_GLUE_GER_0590,8de3690e0203,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, enthusiastic",2026-12-10
 W4_GLUE_GER_0610,9da78f898c82,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, slick",2026-12-10
@@ -5219,6 +5391,7 @@ W4_HALL_AGE_0350_2,e8137b452f96,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid,
 W4_HALL_AGE_0370,31cfbcc9e373,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, intense, haunted",2026-12-10
 W4_HALL_AGE_0390,dc54e47a6e67,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, weary",2026-12-10
 W4_HALL_AGE_0410,62ab62afd4e7,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, firm, principled",2026-12-10
+W4_HALL_AGE_0430,b5a514f5bdd6,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, trembling, ecstatic",2026-12-12
 W4_HALL_AGE_0450,8e31a77b085f,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, thrilled, conspiratorial",2026-12-10
 W4_HALL_AGE_0450_2,fa371548add2,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, thrilled, conspiratorial",2026-12-10
 W4_HALL_AGE_0470,3cfee706ccd1,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, conspiratorial, urgent",2026-12-10
@@ -5547,6 +5720,7 @@ W4_KELL_PIX_0350_2,4d623e1d31d5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W4_KELL_SMU_0250,4ca1a27111df,fish,c68c4bda33e24533bfb5476880d6e415,"loud, cheerful, sitcom mom, dreamy",2026-12-10
 W4_KELL_SOH_0240,35e3388d0561,fish,0e6207e3836c4fde8dc72da647a2a749,"cheeky, slacker, outraged",2026-12-10
 W4_KELL_VAT_0280,8ac6ecfe08ce,fish,c610a16226bf406f8462c8b0ee6b5f9b,"sitcom dad, cheery catchphrase",2026-12-10
+W4_KELL_VAT_0310,aa6cfe435731,fish,c610a16226bf406f8462c8b0ee6b5f9b,"confused, increasingly scared",2026-12-12
 W4_KELL_VAT_0330,eea9905e5b7b,fish,c610a16226bf406f8462c8b0ee6b5f9b,sulky,2026-12-10
 W4_KELL_VAT_0370,d15bbdbe4b40,fish,c610a16226bf406f8462c8b0ee6b5f9b,hopeful,2026-12-10
 W4_KELL_VAT_0375,847d11d0e2a7,fish,c610a16226bf406f8462c8b0ee6b5f9b,wistful,2026-12-12
@@ -5612,6 +5786,7 @@ W4_RAU_FLI_0050_2,5c11ca18f0f8,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, b
 W4_RAU_FLI_0050_3,a5c7efc8ff97,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, explaining",2026-12-10
 W4_RAU_FLI_0230,62348c3e7d2a,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, hospitable",2026-12-10
 W4_RAU_FLI_0250,a029e746c796,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, wistful",2026-12-10
+W4_RAU_FLI_0270,f4ac75015736,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, scared, stuttering harder",2026-12-12
 W4_RAU_FLI_0300,9a2aca5eb3bf,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, helpful",2026-12-10
 W4_RAU_FLI_0320,609a73799634,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, cheerful, then sad",2026-12-10
 W4_RAU_MAX_0060,e66035d65d29,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry, distant",2026-12-10
@@ -5659,6 +5834,8 @@ W4_RAU_PIX_0330,a07955258acc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W4_RAU_PIX_0330_2,b2e768efa1d8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disdainful, then fond",2026-12-10
 W4_RAU_PIX_0335,fd51cc43ce03,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, proud",2026-12-10
 W4_RAU_PIX_0335_2,0c4637759f2a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, proud",2026-12-10
+W4_SAV_ERZ_0010,182cd9fe83d6,fish,0242b0745d614d02a36b4b2410252a3e,"hushed documentary, slow, gentle, hushed nature documentary narrator",2026-12-12
+W4_SAV_ERZ_0010_2,77c18dcf98ae,fish,0242b0745d614d02a36b4b2410252a3e,"hushed documentary, slow, gentle, hushed nature documentary narrator",2026-12-12
 W4_SAV_ERZ_0030,014bff4e0d48,fish,0242b0745d614d02a36b4b2410252a3e,"hushed documentary, slow, gentle, hushed narrator",2026-12-10
 W4_SAV_ERZ_0045,aaf626ae5a31,fish,0242b0745d614d02a36b4b2410252a3e,"hushed documentary, slow, gentle, hushed, knowing",2026-12-10
 W4_SAV_ERZ_0200,c4580d8e181e,fish,0242b0745d614d02a36b4b2410252a3e,"hushed documentary, slow, gentle, hushed narrator, hinting",2026-12-10
@@ -5890,6 +6067,8 @@ W4_STUD_PIX_0450_2,50370d2cd8a3,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W4_STUD_PIX_0600,523d76c00cc2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, melancholy, dignified",2026-12-10
 W4_STUD_PIX_0600_2,c706f0415835,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, melancholy, dignified",2026-12-10
 W4_STUD_WET_0650,019af4df15d6,fish,4bcd1f281d4f4c70b5828b3fb4b0b4ca,"intensely concentrating, sucking a crayon, wrong but certain",2026-12-12
+W4_STUD_ZAP_0010,23c7f5f5bc2a,fish,0b061a7443204c6797087094bddcc6c1,"velvety, charming, cold, slick showman, huge welcoming, playing to the audience",2026-12-12
+W4_STUD_ZAP_0030,04c2e8b6f449,fish,0b061a7443204c6797087094bddcc6c1,"velvety, charming, cold, smooth, seductive, patting the sofa",2026-12-12
 W4_STUD_ZAP_0050,e8b783db4211,fish,0b061a7443204c6797087094bddcc6c1,"velvety, charming, cold, soft, hypnotic, seductive whisper",2026-12-12
 W4_STUD_ZAP_0050_2,ef81d25fd034,fish,0b061a7443204c6797087094bddcc6c1,"velvety, charming, cold, soft, hypnotic, seductive whisper",2026-12-12
 W4_STUD_ZAP_0140,7dc12cd6c249,fish,0b061a7443204c6797087094bddcc6c1,"velvety, charming, cold, smooth, patronizing",2026-12-12
@@ -5932,11 +6111,15 @@ W4_TAST_MAX_0210,7f8afe165cf4,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W4_TAST_MAX_0220,6ec770b65c0e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_TAST_PIX_0140,03861213990e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, offended, haughty",2026-12-10
 W4_TAST_PIX_0140_2,462211580c9b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, offended, haughty",2026-12-10
+W4_TEST_FLI_0060,e1ab38cb4b8d,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, stuttering, hyperactive",2026-12-12
 W4_TEST_FLI_0075,03c1bbe2f13b,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, offended, glitchy",2026-12-10
 W4_TEST_FLI_0080,7a975b297a45,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, proud host",2026-12-10
 W4_TEST_FLI_0094,3402f503b0f0,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, awed, conspiratorial",2026-12-10
 W4_TEST_FLI_0098,3bdb02601039,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, excited",2026-12-10
 W4_TEST_FLI_0100,60497f8db8f9,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, explaining",2026-12-10
+W4_TEST_FLI_0120,1b817f2c3268,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, giggling, glitchy",2026-12-12
+W4_TEST_FLI_0330,6e1c518cd66d,fish,17dd3ccf947e43daa6b02c17a49da92a,"crackly, bright, jumpy, glitchy, cheering, then dreading",2026-12-12
+W4_TEST_GER_0350,2a554099a466,fish,6a3506747bf044aa9d7352217dbcf16a,"overexcited, showman, grinning, booming overexcited gameshow host, salesman",2026-12-12
 W4_TEST_MAX_0010,1aa48f9aa59d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, groaning",2026-12-10
 W4_TEST_MAX_0030,9e3d9241aa4f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dazed, wincing",2026-12-10
 W4_TEST_MAX_0050,5369ef175d00,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, incredulous",2026-12-10
@@ -5992,6 +6175,8 @@ W4_VERH_GEP_0160,e00232704cee,fish,185b5cec8be84c74881a0750947232a9,"panting, la
 W4_VERH_GEP_0160_2,8724bd8b5fca,fish,185b5cec8be84c74881a0750947232a9,"panting, lazy",2026-12-10
 W4_VERH_HYA_0310,cf1735a1e55b,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, stiff, overly serious, suppressing",2026-12-10
 W4_VERH_HYA_0330,4579a51be5a7,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, stiff, curt",2026-12-10
+W4_VERH_HYA_0350,96c4efe50c67,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, cracking, then bursting into hysterical laughter",2026-12-12
+W4_VERH_HYA_0400,58a57e654c3e,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, giggling helplessly",2026-12-12
 W4_VERH_HYA_0440,5f674e22ea86,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, stiff, smug",2026-12-12
 W4_VERH_HYA_0440_2,f6af928806cc,fish,e71894d10076458bbe98fd8908422c63,"suppressed giggles, forced serious, stiff, smug",2026-12-12
 W4_VERH_KOM_0020,d7371a491137,fish,5abe528a826145eba53b19b068a9e29b,"gruff, dry, sighing, raspy, listing",2026-12-10
@@ -6104,9 +6289,15 @@ W4_WERB_PIX_0310_2,1da645f2ab9f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W4_WERB_PIX_0510,3f6c7e1c5ac1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, teasing, aristocratic mockery",2026-12-10
 W4_WERB_PIX_0510_2,6f017ed30a66,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, teasing, aristocratic mockery",2026-12-10
 W4_WERB_SIE_0340,18657aef9ef9,fish,5a10510e86d847bf8d03012923928eea,"sleepy, sleepy, defeated yawn",2026-12-10
+W4_WERB_WER_0010,21ece2e18a51,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, frantic infomercial villain, shouting",2026-12-12
 W4_WERB_WER_0030,f228e3013b32,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, frantic, delighted",2026-12-10
+W4_WERB_WER_0060,47eeadf42192,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, pushy, then disgusted",2026-12-12
+W4_WERB_WER_0062,2baeb6d1e053,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, pushy, then baffled",2026-12-12
+W4_WERB_WER_0062_2,4accf97977a8,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, pushy, then baffled",2026-12-12
 W4_WERB_WER_0080,147f2f8fc49e,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, frantic",2026-12-10
+W4_WERB_WER_0120,c53f8b1ad204,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, outraged, then vain",2026-12-12
 W4_WERB_WER_0170,90a7f3aaab37,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, dazed, pitching",2026-12-10
+W4_WERB_WER_0210,d9b893717e35,fish,46188a9b785146c9b320e44efe164977,"hyperactive, loud salesman, fleeing in panic, gagging, shouting the threat back over his shoulder",2026-12-12
 W4_WERB_WIL_0250,086ca65dafa8,fish,035dc69fbd224646ac6d97e97a6dadad,"energetic, tough, wry, pointing the way",2026-12-10
 W4_WERB_WIL_0380,7bfc50e60809,fish,035dc69fbd224646ac6d97e97a6dadad,"energetic, wry, grudging respect, a hint of warmth",2026-12-10
 W4_ZURF_AGE_0150,a7fc5e2e38e8,fish,6793f1d31c654a1dbc4a2f0485708c3d,"paranoid, whispering, paranoid whisper",2026-12-10
