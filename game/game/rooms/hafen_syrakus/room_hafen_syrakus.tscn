@@ -37,12 +37,12 @@ texture = ExtResource("4_pkdoj")
 description = "UI_RAUM_HAFEN_SYRAKUS"
 
 [node name="Tintenfass" parent="Props" unique_id=587912893 instance=ExtResource("5_b8ud4")]
-position = Vector2(267.5, 193)
+position = Vector2(266.5, 202)
 texture = ExtResource("6_6pk2n")
 description = "UI_OBJ_TINTENFASS"
-baseline = 11
-walk_to_point = Vector2(-5.5, 57)
-interaction_polygon = PackedVector2Array(-12.5, -11, 12.5, -11, 12.5, 11, -12.5, 11)
+baseline = 20
+walk_to_point = Vector2(-4.5, 48)
+interaction_polygon = PackedVector2Array(-22.5, -20, 22.5, -20, 22.5, 20, -22.5, 20)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1083178277]
 
