@@ -564,6 +564,18 @@ def nr_379():
     z3[:85, 165:] = neu3[:85, 165:]
     b.put("zaubern", 2, z2)
     b.put("zaubern", 3, z3)
+    # Sebastian 12.12. 18:22: in Bild 1 bis 3 kam der Stabarm über die Brust von der vorderen Schulter, während
+    # dieselbe (vordere) Hand unten das Tuch hält: zwei gleiche Hände. Der Stab gehört in die hintere Hand.
+    # Darum Körper ab dem Hals aus Bild 0 (Stabhand und Stab dort ausgespart) über das Bild legen: der Arm
+    # kommt dann hinter der Brust hervor, die vordere Hand hängt weiter mit dem Tuch.
+    z0 = b.get("zaubern", 0)
+    koerper = z0[..., 3] > 0
+    koerper[:52] = False
+    koerper[95:170, 127:] = False
+    for i in (1, 2, 3):
+        f = b.get("zaubern", i)
+        f[koerper] = z0[koerper]
+        b.put("zaubern", i, f)
 
 
 def nr_815():
@@ -765,17 +777,14 @@ def nr_1123():
 
 
 def nr_1105():
-    """Klon walk: die acht Gehbilder lagen gegenüber dem Stand waagerecht versetzt; Mitte auf den Stand legen."""
+    """Klon walk (Nr 1105, Sebastian 12.12.: Hausschuhe nicht zu erkennen, wirkt wie mehr Beine): Gang neu aus dem
+    Teile-Rig (tools/lauf_rig/figuren/klon, Clip max_gang), Hose und Hausschuhe aus dem Standbild, zwei klar
+    getrennte Beine. Der Rig-Streifen hat 16 px Rand je Seite."""
     b = bogen("klon")
-
-    def mitte(c):
-        xs = np.nonzero(c[..., 3].any(0))[0]
-        return (xs.min() + xs.max()) / 2.0
-
-    s = b.get("idle", 0)
-    dx = int(round(mitte(s) - np.mean([mitte(b.get("walk", i)) for i in range(8)])))
+    rig = np.asarray(Image.open(R / "tools/lauf_rig/figuren/klon/gehen.png").convert("RGBA"))
+    w = rig.shape[1] // 8
     for i in range(8):
-        b.put("walk", i, _verschieben(b.get("walk", i), dx))
+        b.put("walk", i, rig[16:16 + b.H, i * w + 16:i * w + 16 + b.W].copy())
 
 
 def nr_1222():
