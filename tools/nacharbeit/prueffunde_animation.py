@@ -1101,6 +1101,81 @@ def nr_1413():
         b.put("seil_schwingen", i, c)
 
 
+def nr_1376():
+    """Mutter liste_lesen 2: Mundstrich unter der Nase fehlte (aus Bild 3 übernommen, an die Gesichtskante gesetzt)."""
+    b = bogen("mutter")
+    c = b.get("liste_lesen", 2)
+    c[35, 69:72] = (63, 35, 28, 255)
+    c[35, 72] = (204, 148, 135, 255)
+    b.put("liste_lesen", 2, c)
+
+
+def nr_1389():
+    """Zeldina (Finale) zauberstab_einsetzen 3: Nachpose stand 4 px höher als der Stand und sackte danach ab. Kopf
+    und Hals 4 px senken (vier Zeilen an der Schulter entfallen), Lächeln bleibt."""
+    b = bogen("zeldina_finale")
+    c = b.get("zauberstab_einsetzen", 3)
+    n = c.copy()
+    n[:4] = 0
+    n[4:56] = c[0:52]
+    b.put("zauberstab_einsetzen", 3, n)
+
+
+def nr_1219():
+    """Trödel-Experte schaetzen 1/2: Die violette Linse der Lupe fehlte (Glas zeigte den Hintergrund). Das runde
+    Loch im Lupenring mit der Linsenfarbe des Stands füllen."""
+    b = bogen("troedel_experte")
+    for i in (1, 2):
+        c = b.get("schaetzen", i)
+        a = c[..., 3] > 0
+        lab, n = ndimage.label(ndimage.binary_fill_holes(a) & ~a)
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if 40 <= (lab == k).sum() <= 150 and 0.7 <= h / w <= 1.5:
+                c[lab == k] = (170, 141, 248, 255)
+        b.put("schaetzen", i, c)
+
+
+def nr_1351():
+    """Mutter walk: Vom Jackensaum hing vorn ein dünner dunkler Strich ins Freie (zweite, leere Beinkontur).
+    Unterhalb des Saums schmale freie Läufe (≤ 2 px) rechts vom Körper entfernen."""
+    b = bogen("mutter")
+    for i in range(b.anim("walk")["bilder"]):
+        c = b.get("walk", i)
+        for y in range(103, 140):
+            a = c[y, :, 3] > 0
+            lab, n = ndimage.label(a)
+            if n < 2:
+                continue
+            laenge = ndimage.sum(a, lab, range(1, n + 1))
+            haupt = int(np.argmax(laenge)) + 1
+            rechts = np.nonzero(lab == haupt)[0].max()
+            for k in range(1, n + 1):
+                xs = np.nonzero(lab == k)[0]
+                if k != haupt and xs.min() > rechts and len(xs) <= 2:
+                    c[y, xs] = 0
+        b.put("walk", i, c)
+
+
+def nr_1109():
+    """Orakel-Oma kehren: Die Schuhe rutschten beim Fegen mit (hintere Ferse x 37/31/35 statt 44 wie im Stand).
+    Bilder 1–3 so setzen, dass die Ferse stehen bleibt. Im Dutt Schattentöne aus Bild 2 statt Rosa (3) und Blau (4)."""
+    b = bogen("orakel_oma")
+    for i, dx in ((1, 7), (2, 13), (3, 9)):
+        b.put("kehren", i, _schieben(b.get("kehren", i), dx))
+    grau, schatten, haut = (198, 197, 196), (147, 140, 149), (249, 200, 172)
+    tausch = {3: {(195, 139, 133): schatten, (243, 168, 156): grau},
+              4: {(119, 149, 180): schatten, (164, 209, 233): grau, (159, 201, 224): grau}}
+    for i, karte in tausch.items():
+        c = b.get("kehren", i)
+        n_haut = ndimage.convolve(_gleich(c, haut).astype(int), np.ones((3, 3)), mode="constant")
+        for falsch, richtig in karte.items():
+            dutt = _gleich(c, falsch) & (n_haut == 0)
+            dutt[56:] = False
+            c[dutt] = (*richtig, 255)
+        b.put("kehren", i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
