@@ -3,9 +3,12 @@ extends SceneTree
 ##
 ## Aufruf (aus dem Ordner game/, unter Linux ohne Bildschirm mit xvfb-run):
 ##   xvfb-run -s "-screen 0 1920x1080x24" godot --path . --rendering-driver opengl3 \
-##       --resolution 1920x1080 -s res://tests/bildschirmfoto.gd -- ZIELORDNER [--sprache=en]
-## Schreibt foto_1_sprechblase.png, foto_2_leiste.png, foto_3_gespraech.png und
+##       --resolution 1920x1080 -s res://tests/bildschirmfoto.gd -- ZIELORDNER [--sprache=en] [--grossschrift]
+## Schreibt foto_1_sprechblase.png, foto_2_leiste.png, foto_3_gespraech.png,
 ## foto_4_reisetasche.png (Zwischenspiel 1, Reisetasche mit Pixels Kommentar) und foto_5_notizbuch.png.
+## Mit --dunkel stattdessen nur foto_6_dunkel_handy.png (dunkle Apothekengasse in Welt 3, Zeiger auf dem
+## Handy; Prüffund 64).
+## --grossschrift schaltet die Einstellung „Große Schrift“ für den Lauf ein und am Ende wieder aus.
 
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
 var ziel := "user://fotos/"
@@ -17,14 +20,33 @@ func _initialize() -> void:
 
 func _lauf() -> void:
 	await process_frame
+	var gross := false
+	var dunkel := false
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--sprache="):
+		if a == "--dunkel":
+			dunkel = true
+		elif a == "--grossschrift":
+			gross = true
+		elif a.begins_with("--sprache="):
 			TranslationServer.set_locale(a.trim_prefix("--sprache="))  # z. B. --sprache=en
 		else:
 			ziel = a.trim_suffix("/") + "/"
 	DirAccess.make_dir_recursive_absolute(ziel)
+	var einst = root.get_node("Einstellungen")
+	einst.setze("grosse_schrift", gross)
+	var hinweis_vorher = einst.wert("steuerung_hinweis")
+	einst.setze("steuerung_hinweis", false)  # die Tafel „So wird gespielt“ verdeckte sonst foto_2
 	root.get_node("E").settings.auto_continue_text = false
 	CQSaveLoad.ordner = "user://foto_saves/"
+	if dunkel:
+		root.get_node("Spiel").testmodus = true
+		change_scene_to_file(STARTRAUM)
+		await _warte(3.0)
+		await _dunkel_handy(root.get_node("Spiel"))
+		einst.setze("grosse_schrift", false)
+		einst.setze("steuerung_hinweis", hinweis_vorher)
+		quit(0)
+		return
 	change_scene_to_file(STARTRAUM)
 	# Intro: Opa ruft aus dem Off, Max antwortet; die erste Blase abwarten
 	await _warte(5.0)
@@ -87,7 +109,47 @@ func _lauf() -> void:
 	tasche.beruehren("Socke")
 	await _warte(1.5)
 	await _foto("foto_4_reisetasche")
+	n.queue_free()
+	spiel.hud.visible = true
+	einst.setze("grosse_schrift", false)
+	einst.setze("steuerung_hinweis", hinweis_vorher)
 	quit(0)
+
+
+## Dunkle Szene (Prüffund 64): Apothekengasse in Welt 3, dunkelster Raum; Leiste offen, Zeiger auf dem Handy.
+## Läuft als eigener Durchgang (--dunkel) ab dem Testmodus-Start: Nach Gespräch und Reisetasche blieben
+## deren Flächen stehen und verdeckten den Raum.
+func _dunkel_handy(sp) -> void:
+	var z3 = root.get_node("Zustand")
+	z3.abschnitt = "welt-3"
+	z3.setze_wert("W3_EBENE", "realitaet")
+	var i3 = root.get_node("I")
+	i3.is_restoring = true
+	sp.geben("Handy")
+	i3.is_restoring = false
+	sp.herkunft_raum = ""
+	root.get_node("R").goto_room("Apothekengasse")
+	for t in 40:
+		if (
+			root.get_node("E").in_room
+			and str(root.get_node("R").current.script_name) == "Apothekengasse"
+		):
+			break
+		await _warte(0.25)
+	for t in 80:  # Ankunftsszene (Kamerafahrt zum Automaten) abwarten
+		if sp.in_szene == 0 and not root.get_node("E").playing_queue:
+			break
+		await _warte(0.25)
+	await _warte(1.0)
+	var zeiger := InputEventMouseMotion.new()
+	zeiger.position = Vector2(320, 7)
+	zeiger.global_position = zeiger.position
+	Input.parse_input_event(zeiger)
+	await _warte(1.0)
+	var handy = i3.get_item_instance("Handy")
+	root.get_node("G").show_hover_text(tr(handy.description) if handy else "Handy")
+	await _foto("foto_6_dunkel_handy")
+	root.get_node("G").show_hover_text()
 
 
 func _warte(s: float) -> void:
