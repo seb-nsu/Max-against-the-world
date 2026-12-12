@@ -58,14 +58,16 @@
   "gehen_vorn": {
    "von": 22,
    "bilder": 8,
-   "ms": 60,
-   "schleife": true
+   "ms": 120,
+   "schleife": true,
+   "schritt_px": 86
   },
   "gehen_hinten": {
    "von": 30,
    "bilder": 8,
    "ms": 60,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 72
   }
  }
 }

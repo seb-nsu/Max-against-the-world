@@ -1,0 +1,382 @@
+"""Animationsfunde aus der externen Prüfung (ALLE_FUNDE.csv, Teil H) an den Figurenbögen beheben (ab 12.12.2026).
+
+Jede Korrektur ist eine Funktion mit der Fundnummer. Das Skript liest die Bögen und Figurendaten aus dem Stand vor
+der Nacharbeit (Git-Stand BASIS) und wendet alle Korrekturen der Reihe nach an; es ist damit wiederholbar und
+überschreibt nur die Figuren, die es selbst bearbeitet. Neue Gänge aus dem 3D-Modell stehen in eigenen Skripten
+(max_vorngang.py), Gänge aus dem Teile-Rig in tools/lauf_rig/.
+
+Aufruf: python3 tools/nacharbeit/prueffunde_animation.py   (wendet immer alle Korrekturen an)
+Danach: python3 tools/schritt.py (Schrittweiten), python3 tools/alles_pruefen.py --erzeugen
+"""
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+R = Path(__file__).resolve().parents[2]
+BASIS = "2953638e"   # main vor der Nacharbeit (PR 120)
+_bogen = {}
+
+
+def _git(pfad):
+    return subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:{pfad}"], capture_output=True, check=True).stdout
+
+
+class Bogen:
+    def __init__(self, fid):
+        self.fid = fid
+        self.d = json.loads(_git(f"game/daten/figuren/{fid}.json"))
+        self.W, self.H = self.d["bild"]
+        self.im = np.asarray(Image.open(io.BytesIO(_git(f"game/grafik/figuren/{fid}.png"))).convert("RGBA")).copy()
+        self.orig = self.im.copy()
+        self.sp = self.d.get("spalten", self.im.shape[1] // self.W)
+
+    def _xy(self, an, i):
+        k = self.d["animationen"][an]["von"] + i
+        return (k % self.sp) * self.W, (k // self.sp) * self.H
+
+    def get(self, an, i):
+        x, y = self._xy(an, i)
+        return self.im[y:y + self.H, x:x + self.W].copy()
+
+    def put(self, an, i, c):
+        x, y = self._xy(an, i)
+        self.im[y:y + self.H, x:x + self.W] = c
+
+    def anim(self, an):
+        return self.d["animationen"][an]
+
+    def speichern(self):
+        if not np.array_equal(self.im, self.orig):
+            Image.fromarray(self.im).save(R / "game/grafik/figuren" / f"{self.fid}.png", optimize=True)
+        (R / "game/daten/figuren" / f"{self.fid}.json").write_text(
+            json.dumps(self.d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def bogen(fid):
+    if fid not in _bogen:
+        _bogen[fid] = Bogen(fid)
+    return _bogen[fid]
+
+
+def unten(c):
+    return int(np.nonzero(c[..., 3].any(1))[0].max())
+
+
+def strecken(c, cut, d):
+    """Zeilen ab cut um d nach unten schieben, die Lücke mit Zeile cut füllen (Beine länger, Fuß auf den Boden)."""
+    if d <= 0:
+        return c
+    n = c.copy()
+    n[cut + d:] = c[cut:c.shape[0] - d]
+    n[cut:cut + d] = c[cut]
+    return n
+
+
+def gruen(c):
+    c = c.astype(int)
+    return (c[..., 3] > 0) & (c[..., 1] > c[..., 0] + 30)
+
+
+# ---------------------------------------------------------------- Stufe A (Demo: Prolog und Welt 1)
+
+def nr_906():
+    """Waldemar Fußbad: Einstieg 0–1 nur einmal, danach nur die Badeposen, am Ende über 1 heraus; Zuber in 1 an den
+    Zuber von 2 (21 px nach links)."""
+    b = bogen("waldemar")
+    c = b.get("fussbad", 1).astype(int)
+    H, W = c.shape[:2]
+    a = c[..., 3] > 0
+    g = gruen(c)
+    nah = ndimage.binary_dilation(g, iterations=2)
+    yy, xx = np.mgrid[0:H, 0:W]
+    zuber = a & (xx >= 176) & (yy >= 261) & ~g & ~(nah & (yy < 269))
+    lab, n = ndimage.label(zuber)
+    zuber = lab == 1 + int(np.argmax(ndimage.sum(zuber, lab, range(1, n + 1))))
+    dx = -21
+    neu = c.copy()
+    neu[zuber] = 0
+    versetzt, m = np.zeros_like(c), np.zeros_like(zuber)
+    versetzt[:, :W + dx], m[:, :W + dx] = c[:, -dx:], zuber[:, -dx:]
+    setzen = m & ~g & (neu[..., 3] == 0)
+    neu[setzen] = versetzt[setzen]
+    b.put("fussbad", 1, neu.astype(np.uint8))
+    a = b.anim("fussbad")
+    a["folge"] = [0, 1, 1, 2, 3, 3, 2, 4, 4, 2, 5, 5, 5, 2, 3, 3, 2, 4, 2, 1]   # 3,2 s wie die Geste
+    a["schleife"] = False
+
+
+def nr_929():
+    """Humbert Keller: Bild 4 (Rücken) aus der Folge."""
+    bogen("humbert").anim("keller")["folge"] = [0, 0, 1, 2, 3, 5, 5, 6, 7, 8, 9, 9]
+
+
+def nr_942():
+    """Schmied Schweiß abwischen: in 1–6 standen die Stiefel 3 bis 4 px höher als in 0; Beine bis zum Boden."""
+    b = bogen("schmied")
+    b0 = unten(b.get("schweiss_abwischen", 0))
+    for i in range(1, 7):
+        c = b.get("schweiss_abwischen", i)
+        b.put("schweiss_abwischen", i, strecken(c, 196, b0 - unten(c)))
+
+
+def nr_902():
+    """Huhn plustern: Auge und dunkle Federgruppen aus 0 in 1 und 2 übernehmen (Kopf in 1 eine Spalte links und
+    drei Zeilen höher), nur auf Pixel innerhalb der Silhouette."""
+    b = bogen("huhn")
+    c0 = b.get("plustern", 0).astype(int)
+    dunkel = (c0[..., 3] > 0) & (np.abs(c0[..., :3] - (62, 39, 49)).sum(2) == 0)
+    innen = {(190, 74, 47), (115, 62, 57)}
+    for i, (kdx, kdy) in ((1, (-1, -3)), (2, (0, 0))):
+        c = b.get("plustern", i)
+        for y, x in zip(*np.nonzero(dunkel)):
+            dx, dy = (kdx, kdy) if (17 <= y <= 22 and 31 <= x <= 40) else (0, 0)
+            ty, tx = y + dy, x + dx
+            if not (17 <= y <= 22 and 31 <= x <= 40) and not (33 <= y <= 46 and 8 <= x <= 32):
+                continue
+            if 0 <= ty < c.shape[0] and 0 <= tx < c.shape[1] and tuple(c[ty, tx, :3]) in innen and c[ty, tx, 3]:
+                c[ty, tx] = (62, 39, 49, 255)
+        b.put("plustern", i, c)
+
+
+def nr_812():
+    """Opa kopf_kratzen: In 4–7 stand der Arm gestreckt in der Luft. Neu: Kontaktpose 3 halten, die Finger kratzen im
+    Haar (Handblock 1–2 px auf und ab, Handgelenk wächst mit), Rückweg über 3 vor 2."""
+    b = bogen("opa")
+    c3 = b.get("kopf_kratzen", 3)
+    x0, x1, y0, y1 = 99, 108, 24, 42      # nur Hand und Finger, das Brillenband (ab x 108) bleibt liegen
+    for i, dy in zip((4, 5, 6, 7), (1, 2, 1, 2)):
+        n = c3.copy()
+        blk = c3[y0:y1, x0:x1]
+        n[y0 - dy:y1 - dy, x0:x1] = np.where(blk[..., 3:4] > 0, blk, n[y0 - dy:y1 - dy, x0:x1])
+        for y in range(y1 - dy, y1):
+            n[y, x0:x1] = np.where(c3[y1 - 1, x0:x1, 3:4] > 0, c3[y1 - 1, x0:x1], n[y, x0:x1])
+        b.put("kopf_kratzen", i, n)
+    b.anim("kopf_kratzen")["folge"] = [0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 3, 2, 1, 0]
+
+
+def nr_813():
+    """Pixel aufwachen/hinlegen (auch Nr 814): Bild 3 sackte nach dem halben Aufrichten wieder ab. Es entfällt in
+    beiden Richtungen; die Zeit geht an das Bild mit der vorgestellten Pfote."""
+    b = bogen("pixel")
+    for an, weg, mehr in (("aufwachen", 3, 4), ("hinlegen", 7, 6)):
+        f = b.anim(an)["folge"]
+        n = f.count(weg)
+        f = [k for k in f if k != weg]
+        i = f.index(mehr)
+        b.anim(an)["folge"] = f[:i] + [mehr] * n + f[i:]
+
+
+def nr_898():
+    """Zauberbesen max_wegfegen: Zwischen 3 (Besen liegt links unter Max' Schuh) und 4 (Besen steht rechts aufrecht)
+    fehlte der Weg. Bild 4 bekommt den Besen auf halber Strecke, noch geneigt (der aufrechte Besen aus 4, um 35 Grad
+    gekippt); aufrecht steht er erst in 5."""
+    b = bogen("zauberbesen")
+    c = b.get("max_wegfegen", 4)
+    lab, _ = ndimage.label(c[..., 3] > 0)
+    besen = lab == lab[175, 150]
+    ys, xs = np.nonzero(besen)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    stueck = np.where(besen[y0:y1, x0:x1, None], c[y0:y1, x0:x1], 0).astype(np.uint8)
+    rest = c.copy()
+    rest[besen] = 0
+    # Drehpunkt unten Mitte; im Bild nach rechts kippen (Stiel zeigt nach rechts oben wie in 3)
+    gross = Image.fromarray(stueck)
+    pad = Image.new("RGBA", (gross.width * 4, gross.height * 2), (0, 0, 0, 0))
+    px, py = pad.width // 2 - gross.width // 2, pad.height // 2 - gross.height
+    pad.paste(gross, (px, py))
+    gedreht = np.asarray(pad.rotate(-35, resample=Image.NEAREST, center=(pad.width // 2, pad.height // 2)))
+    gy, gx = np.nonzero(gedreht[..., 3] > 0)
+    # tiefster Punkt auf den Boden, Besenkopf auf halber Strecke zwischen 3 (≈60) und 5 (≈150)
+    unten_y = gy.max()
+    kopf_x = int(gx[gy >= unten_y - 20].mean())
+    neu = rest.copy()
+    dx, dy = 104 - kopf_x, (y1 - 1) - unten_y
+    for yy, xx in zip(gy, gx):
+        ty, tx = yy + dy, xx + dx
+        if 0 <= ty < c.shape[0] and 0 <= tx < c.shape[1] and neu[ty, tx, 3] == 0:
+            neu[ty, tx] = gedreht[yy, xx]
+    b.put("max_wegfegen", 4, neu)
+
+
+def nr_911():
+    """Zeldina kiste_schwert: Absetzen, Loslassen und Hochführen fielen auf eine Bildgrenze (2 → 3), und die ganze
+    Folge stand 10 px links vom Ruhebild. Neu: Hinweg 2 → 7 → 6 → 3 (Kontaktpose mit Schwert an der Kiste, rückwärts);
+    alle Bilder 10 px nach rechts auf Saum und Stiefel des Ruhebilds, Bild 7 nur 6 px (dort stand die Kiste 4 px
+    weiter rechts als in 3–6). In 7 ragte die Klinge dann über den Zellrand; sie wird um 6 px gekürzt (Spitze bleibt, ein Stück Klinge vor der Spitze fällt weg)."""
+    b = bogen("zeldina")
+    for i in range(b.anim("kiste_schwert")["bilder"]):
+        c = b.get("kiste_schwert", i)
+        dx = 6 if i == 7 else 10   # in 7 stand die Kiste 4 px weiter rechts als in 3–6
+        n = np.zeros_like(c)
+        n[:, dx:] = c[:, :-dx]
+        if i == 7:
+            n[:163, 170:] = c[:163, 170:]
+            n[:163, 170:][c[:163, 170:, 3] == 0] = 0
+        assert c[..., 3][:, -dx:].sum() == 0 or i == 7, f"Bild {i} ragt über den Rand"
+        b.put("kiste_schwert", i, n)
+    b.anim("kiste_schwert")["folge"] = [0, 1, 2, 7, 6, 3, 4, 4, 5, 6, 7, 8, 9, 9]
+
+
+def nr_912():
+    """Toadi walk: Im Spiel ist „walk“ nur sein Rennen (Dorfplatz, Regie „Rennen-Animation von rechts“, Tempo ×2),
+    die Flugphase bleibt also. In den Kontaktbildern 2 und 6 schwebte aber auch der tiefste Schuh 3 bzw. 4 px über
+    der Bodenlinie des Ruhebilds; dort sitzt die Figur jetzt auf (ganzes Bild tiefer, Körper federt beim Aufsetzen)."""
+    b = bogen("toadi")
+    boden = unten(b.get("idle", 0))
+    for i in (2, 6):
+        c = b.get("walk", i)
+        d = boden - unten(c)
+        n = np.zeros_like(c)
+        n[d:] = c[:c.shape[0] - d]
+        b.put("walk", i, n)
+
+
+def nr_1410():
+    """Pixel im Ziegenfell, gehen (mit Nr 936): Im Ruhebild trägt Pixel einen langen Schwanz, in den Gehbildern nur
+    einen Stummel; dazu violette Linien am Kopf und ein eckiger Fellblock in Bild 4. Sebastian 12.12.: die Beine
+    bewegten sich nur auf der Stelle. Neu: alle acht Gehbilder aus dem Ruhebild S (Schwanz, Kopf und Fell wie S),
+    die vier kurzen Beine einzeln als Gang im Passgang-Takt (hinten nah, vorn nah, hinten fern, vorn fern, je zwei
+    Bilder versetzt): fünf Bilder Stand, der Fuß wandert dabei 12 px nach hinten, drei Bilder Schwung mit
+    Anheben 2–3 px nach vorn. Der Körper federt 1 px. Gemalte Meshy-Versuche (12.12., 81 Credits) hielten die
+    Beine nicht ein, deshalb dieser Weg."""
+    b = bogen("pixel_ziege")
+    S = b.get("idle", 0)
+    a = S[..., 3] > 0
+    UMRISS = (38, 43, 68, 255)
+    # Beinzonen im Ruhebild: x von, x bis, erste Beinzeile (darüber Körper), Phase im Zyklus (Bilder), nahe Seite
+    # (12.12. abends: vorn nah ist das Bein bei x 64–75, es reicht bis zur untersten Zeile; vorher vertauscht)
+    beine = {"hinten_nah": (28, 41, 53, 0, True), "vorn_nah": (64, 77, 54, 2, True),
+             "hinten_fern": (41, 52, 54, 4, False), "vorn_fern": (77, 87, 54, 6, False)}
+    stuecke, ansatz = {}, {}
+    koerper = S.copy()
+    for name, (x0, x1, oben, _, _) in beine.items():
+        m = np.zeros(a.shape, bool)
+        m[oben:, x0:x1] = a[oben:, x0:x1]
+        lab, _ = ndimage.label(m)
+        m = np.isin(lab, [l for l in np.unique(lab[57:]) if l])   # nur Stücke, die bis zum Boden reichen
+        st = np.zeros_like(S)
+        st[m] = S[m]
+        stuecke[name] = st
+        an = np.zeros_like(S)
+        an[oben - 4:oben, x0:x1] = S[oben - 4:oben, x0:x1]       # Ansatz unter dem Fell, liegt hinter dem Körper
+        ansatz[name] = an
+        koerper[m] = 0
+        # Körper unten schließen, wo ein nahes Bein abging (ferne Beine liegen dahinter und schließen selbst)
+        for x in (range(x0, x1) if beine[name][4] else ()):
+            if a[oben - 1, x] and m[oben, x]:
+                koerper[oben, x] = UMRISS
+    # Sebastian 12.12. 16:12: die Beine müssen fest am Körper ansitzen, und der Gang war zu schnell. Deshalb
+    # werden die Beine nicht mehr verschoben, sondern um die Hüfte geschert: die oberste Zeile bleibt am Körper
+    # (und federt mit ihm), nach unten wächst der Versatz bis zum Fuß; im Schwung wird das Bein von unten gestaucht.
+    stand, schwung, weg = 5, 3, 10
+    hub = [2, 3, 2]
+    federn = [0, -1, -1, 0, 0, -1, -1, 0]
+    BODEN = int(np.nonzero(a.any(1))[0].max())
+
+    def lage(name, f):
+        ph = (f - beine[name][3]) % 8
+        if ph < stand:
+            return weg / 2 - weg * ph / (stand - 1), 0
+        k = ph - stand + 1
+        return -weg / 2 + weg * k / (schwung + 1), hub[k - 1]
+
+    def bein(name, f):
+        x0, x1, oben, _, _ = beine[name]
+        hufte = oben - 4
+        st = stuecke[name].copy()
+        st[hufte:oben] = ansatz[name][hufte:oben]
+        dx, hoch = lage(name, f)
+        aus = np.zeros_like(S)
+        # Zielzeile -> Quellzeile (umgekehrt abgebildet, damit beim Stauchen keine Zeile leer bleibt)
+        quellen = np.arange(hufte, BODEN + 1)
+        tt = (quellen - hufte) / (BODEN - hufte)
+        ziele = quellen + federn[f] * (1 - tt) - hoch * tt
+        for yy in range(hufte - 1, BODEN + 1):
+            if yy < ziele[0] - 0.5 or yy > ziele[-1] + 0.5:
+                continue
+            i = int(np.argmin(np.abs(ziele - yy)))
+            neu_z = np.roll(st[quellen[i]], round(dx * tt[i]), 0)
+            m = neu_z[..., 3] > 0
+            aus[yy][m] = neu_z[m]
+        return aus
+
+    def legen(n, st, vorne):
+        m = st[..., 3] > 0
+        if not vorne:
+            m &= n[..., 3] == 0
+        n[m] = st[m]
+
+    for f in range(8):
+        n = np.zeros_like(S)
+        legen(n, np.roll(koerper, federn[f], 0), True)
+        for name in beine:                                   # ferne Beine hinter den Körper
+            if not beine[name][4]:
+                legen(n, bein(name, f), False)
+        for name in ("hinten_nah", "vorn_nah"):              # nahe Beine vor den Körper
+            legen(n, bein(name, f), True)
+        b.put("gehen", f, n)
+    b.anim("gehen")["ms"] = 80       # Sebastian 12.12.: 30 ms zu schnell, die langsame Fassung passte
+
+
+def _verschieben(c, dx):
+    n = np.zeros_like(c)
+    if dx >= 0:
+        n[:, dx:] = c[:, :c.shape[1] - dx]
+    else:
+        n[:, :dx] = c[:, -dx:]
+    return n
+
+
+def _entsprenkeln(c, palette):
+    """Einzelne dunkle Sprenkel im Inneren (Reste der Verkleinerung) durch die Nachbarfarbe ersetzen und alle Farben
+    auf die nächste Farbe der Ruhebild-Palette setzen, damit die Bilder farblich zum Ruhebild passen."""
+    n = c.copy()
+    a = c[..., 3] > 0
+    rgb = c[..., :3].astype(int)
+    dunkel = a & (rgb.sum(2) < 200)
+    innen = ndimage.binary_erosion(a, np.ones((3, 3)))
+    nachbarn = ndimage.convolve(dunkel.astype(int), np.ones((3, 3), int), mode="constant") - dunkel
+    sprenkel = dunkel & innen & (nachbarn <= 1)
+    for y, x in zip(*np.nonzero(sprenkel)):
+        feld = rgb[y - 1:y + 2, x - 1:x + 2].reshape(-1, 3)
+        hell = feld[feld.sum(1) >= 200]
+        if len(hell):
+            n[y, x, :3] = np.median(hell, 0).astype(np.uint8)
+    pal = palette.astype(int)
+    farben = n[..., :3].reshape(-1, 3).astype(int)
+    idx = np.argmin(((farben[:, None, :] - pal[None, :, :]) ** 2).sum(2), 1)
+    n[..., :3] = np.where(a[..., None], pal[idx].reshape(n.shape[0], n.shape[1], 3), n[..., :3]).astype(np.uint8)
+    return n
+
+
+def nr_944():
+    """Smaugi kram_hergeben (Sebastian 12.12. 16:12: das Kännchen sprang, die Bilder wirkten mit den schwarzen
+    Stellen farblich anders als das Ruhebild). Bild 0 ist wieder das gemalte Bücken zum Kännchen am Boden, um 23 px
+    nach rechts unter Bild 1 gesetzt (Schwanz und Sitzfläche deckungsgleich, Codex-Fund); danach alle sechs Bilder
+    5 px nach links, damit sie auf dem Ruhebild sitzen. Sprenkel weg, Farben auf die Ruhebild-Palette."""
+    b = bogen("smaugi")
+    S = b.get("idle", 0)
+    farben, anzahl = np.unique(S[S[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    palette = farben[anzahl >= 20]
+    for i in range(6):
+        c = b.get("kram_hergeben", i)
+        if i == 0:
+            c = _verschieben(c, 23)
+        c = _verschieben(c, -5)
+        b.put("kram_hergeben", i, _entsprenkeln(c, palette))
+
+
+KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
+
+if __name__ == "__main__":
+    for nr in sorted(KORREKTUREN):
+        KORREKTUREN[nr]()
+    for b in _bogen.values():
+        b.speichern()
+    print("Korrekturen:", ", ".join(f"Nr {n}" for n in sorted(KORREKTUREN)), "| Bögen:", ", ".join(sorted(_bogen)))

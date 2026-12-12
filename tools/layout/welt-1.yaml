@@ -61,7 +61,7 @@ dorfplatz:
                 [640, 250], [648, 262], [752, 262], [756, 252], [818, 252], [822, 266], [912, 266], [916, 240],
                 [1000, 232], [1160, 244], [1180, 230], [1279, 232], [1279, 357]]
   marker:
-    start: [430, 320]             # weiter links, damit die Taverne beim Ankommen im Bild ist (Review Fund 26)
+    start: [380, 320]             # weiter links, damit die Taverne beim Ankommen im Bild ist (Review Fund 26)
     von_taverne: [165, 300]
     von_schmiede: [1075, 258]
     von_zauberstabladen: [681, 268]
@@ -293,14 +293,14 @@ trollbruecke:
   # linkes Ufer, Weg über Rampen auf das Brückendeck, rechtes Ufer. Das Deck liegt weit hinten,
   # deshalb starke Tiefe wie am Dorfplatz.
   hintergrund: res://grafik/hintergruende/w1_bg_trollbruecke_v01.png
-  tiefe: 0.4
+  tiefe: 0.58
   laufbereich: [[0, 178], [120, 178], [152, 168], [430, 168], [470, 183], [530, 203], [639, 212],
                 [639, 359], [450, 359], [432, 330], [410, 300], [400, 268], [470, 238], [525, 218],
                 [445, 188], [160, 188], [125, 200], [150, 230], [230, 280], [212, 320], [180, 359],
                 [0, 359]]
   marker:
-    start: [20, 192]
-    von_dorfplatz: [20, 192]
+    start: [60, 192]
+    von_dorfplatz: [60, 192]
     von_zauberwald: [615, 228]
     von_wasserschloss: [488, 196]
     ziegen: [110, 196]            # Dorfende der Brücke: hier warten die Ziegen
@@ -339,8 +339,8 @@ wasserschloss:
   laufbereich: [[0, 240], [40, 238], [62, 290], [250, 298], [298, 215], [352, 215], [398, 298], [470, 300],
                 [560, 290], [639, 278], [639, 359], [0, 359]]
   marker:
-    start: [30, 300]
-    von_trollbruecke: [30, 300]
+    start: [150, 315]
+    von_trollbruecke: [150, 315]
     tor: [324, 226]
   figuren:
     schwan: [520, 265]
@@ -429,7 +429,7 @@ bergwerk:
     - {bild: 'res://grafik/hintergruende/ebenen/bergwerk_vorn_2.png', faktor: 0.3, pos: [431, 290]}
     - {anker: rechts, bild: 'res://grafik/hintergruende/ebenen/bergwerk_vorn_3.png', faktor: 0.3, pos: [1023, 267]}
   stimmung: dunkel             # Stollen, Licht nur von Fackeln und Eingang (P15, Aseprite-Durchgang 5.12.: gewollt)
-  tiefe: 0.6
+  tiefe: 0.7
   laufbereich: [[20, 215], [120, 215], [200, 242], [395, 242], [420, 236], [865, 236], [870, 240], [935, 240],
                 [940, 236], [1085, 236], [1095, 228], [1150, 228], [1170, 240], [1260, 250], [1279, 300],
                 [1279, 359], [0, 359], [0, 300]]
@@ -628,8 +628,8 @@ thronsaal:
   tiefe: 0.8
   laufbereich: [[0, 359], [0, 300], [100, 262], [420, 256], [470, 262], [560, 292], [639, 302], [639, 359]]
   marker:
-    start: [120, 290]
-    von_abstellkammern: [120, 290]
+    start: [107, 290]
+    von_abstellkammern: [107, 290]
   figuren:
     moderwort: [400, 296]
   alias:

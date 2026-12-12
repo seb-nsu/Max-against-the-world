@@ -476,6 +476,7 @@ func walk(target_pos: Vector2) -> void:
 ## (etwa „joggen“ bei Hermes, „barfuss“ bei Max), sonst „walk“.
 ## rueckwaerts: die Figur behält ihre Blickrichtung und tritt rückwärts (Leonidas vor dem Wurf, R5-AN-68).
 func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := false) -> void:
+	tempo *= tiefen_faktor(ziel - position)  # Wege in die Tiefe langsamer (Prüffund 799)
 	if not Engine.is_editor_hint() and self == C.player:
 		Spiel.kamera_zurueck()
 	if PopochiuUtils.e.cutscene_skipped or Spiel.testmodus or not is_inside_tree():
@@ -1108,6 +1109,28 @@ func _gang_in_richtung(gang: String, ziel: Vector2) -> String:
 	if ap and ap.has_animation(richtung) and ap.get_animation(richtung).has_meta("schritt_px"):
 		return richtung
 	return gang
+
+
+## Tiefe (Prüffund 799, Sebastian 12.12.: „Max läuft gefühlt immer noch zu schnell“): Ein Pixel nach
+## vorn oder hinten ist im Raum ein viel längerer Weg als ein Pixel zur Seite. Mit demselben Tempo wie
+## seitlich rannte Max den Dachboden in einer halben Sekunde hinunter. Auf senkrechten Wegen gilt deshalb
+## TIEFE_TEMPO des Tempos, auf schrägen anteilig (nach dem Quadrat des Höhenanteils).
+const TIEFE_TEMPO := 0.6
+
+
+func get_current_walk_speed() -> float:
+	var v := super()
+	if _navigation_path.is_empty():
+		return v
+	return v * tiefen_faktor(_navigation_path[0] - get_buffered_position())
+
+
+## Anteil des Tempos auf einem Weg in Richtung d (1 seitlich, TIEFE_TEMPO senkrecht); gilt auch für laufen_zu.
+static func tiefen_faktor(d: Vector2) -> float:
+	var l2 := d.length_squared()
+	if l2 < 1.0:
+		return 1.0
+	return 1.0 - (1.0 - TIEFE_TEMPO) * d.y * d.y / l2
 
 
 func _bein_faktor(gang: String, tempo: float) -> float:

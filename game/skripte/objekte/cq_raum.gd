@@ -286,15 +286,20 @@ func _on_room_entered() -> void:
 	var erster_besuch := not Zustand.war_in(raum_id())
 	Telemetrie.raum_betreten(raum_id())
 	Zustand.besuche(raum_id())
+	var gestellt := false
 	if not Spiel.herkunft_raum.is_empty() and has_marker("Von" + Spiel.herkunft_raum):
 		Spiel.hinstellen(C.player, get_marker_position("Von" + Spiel.herkunft_raum))
+		gestellt = true
 	elif erster_besuch and has_marker("Start"):
 		Spiel.hinstellen(C.player, get_marker_position("Start"))
+		gestellt = true
 	# Beim Laden steht der Begleiter schon an seinem gespeicherten Platz; neben Max' alte Lage gestellt,
 	# stand Pixel nach dem Laden woanders als beim Speichern (Klick-Durchspieltest AP-24, Ladeprobe Welt 1).
 	partner_aufstellen(E.loaded_game.is_empty())
 	_zustand_anwenden()
 	tiefe_anwenden()
+	if gestellt:
+		max_in_den_raum_drehen()
 	blicke_anpassen()
 	ambiente_starten()
 	vordergrund_setzen()
@@ -340,6 +345,24 @@ func _on_restore_from_savegame() -> void:
 	Spiel.pixel_feld_pruefen()
 	await Spiel.regel("nach_laden", self)
 	await _nach_laden()
+
+
+## Prüffund Nr 6 (12.12.): Beim Betreten schaut Max in den Raum, nicht zurück in die Tür. Ziel sind die
+## sichtbaren Figuren (Mittel ihrer x-Werte), sonst die Raummitte. Raumskripte, die danach eine eigene
+## Richtung setzen (_raum_betreten, Regeln), gewinnen weiterhin.
+func max_in_den_raum_drehen() -> void:
+	if not is_instance_valid(C.player) or not C.player is CQFigur:
+		return
+	var summe := 0.0
+	var n := 0
+	for c in get_characters():
+		if c == C.player or c.script_name in ["Max", "Pixel"] or not c.visible:
+			continue
+		summe += c.global_position.x
+		n += 1
+	var breite := float(width) if width > 0 else 640.0
+	var ziel := summe / n if n > 0 else breite / 2.0
+	C.player.schauen_zu(ziel)
 
 
 ## Blickrichtung der Figuren: fest aus dem Layout („blick:“), sonst zu Max hin. Die Begleiter

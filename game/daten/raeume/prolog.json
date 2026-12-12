@@ -691,7 +691,7 @@
    ],
    "marker": {
     "start": [
-     173,
+     213,
      310
     ],
     "von_wohnzimmer": [
@@ -1312,11 +1312,11 @@
    ],
    "marker": {
     "start": [
-     527,
+     533,
      315
     ],
     "von_treppenhaus": [
-     527,
+     533,
      315
     ],
     "fernseher": [
@@ -1427,7 +1427,7 @@
      "id": "opa",
      "script_name": "Opa",
      "pos": [
-      460,
+      442,
       322
      ]
     }

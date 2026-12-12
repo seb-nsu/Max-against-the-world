@@ -224,9 +224,9 @@
   "gehen_vorn": {
    "von": 95,
    "bilder": 8,
-   "ms": 60,
+   "ms": 120,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 86
   },
   "wackeln": {
    "von": 103,

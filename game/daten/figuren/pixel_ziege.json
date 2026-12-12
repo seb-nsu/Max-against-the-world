@@ -25,8 +25,9 @@
   "gehen": {
    "von": 12,
    "bilder": 8,
-   "ms": 110,
-   "schleife": true
+   "ms": 80,
+   "schleife": true,
+   "schritt_px": 70
   }
  }
 }
