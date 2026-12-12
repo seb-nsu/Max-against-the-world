@@ -1472,6 +1472,24 @@ def nr_52():
             b.put(an, i, c)
 
 
+def nr_1104():
+    """Kalle entsetzt, jubel, kabel, tabelle: Der Laptop unter dem Arm verschwand mit dem ersten Gestenbild und war
+    am Ende wieder da. Neu: Bild 0 jeder Abfolge ist eine Ablegepose (Gemini aus dem Stand: tiefe Hocke, Laptop
+    hinter den Fersen auf den Boden gestellt, Hand noch darauf); in allen weiteren Bildern steht der Laptop dort
+    (hinter der Figur). Die Folgen beginnen und enden ohnehin auf 0, also Ablegen am Anfang und Aufheben am Ende."""
+    b = bogen("kalle")
+    ablegen = np.asarray(Image.open(GEMINI_R1 / "kalle_ablegen.png").convert("RGBA")).copy()
+    laptop = np.asarray(Image.open(GEMINI_R1 / "kalle_laptop_boden.png").convert("RGBA"))
+    lm = laptop[..., 3] > 0
+    for an in ("entsetzt", "jubel", "kabel", "tabelle"):
+        b.put(an, 0, ablegen)
+        for i in range(1, b.anim(an)["bilder"]):
+            c = b.get(an, i)
+            frei = lm & (c[..., 3] == 0)
+            c[frei] = laptop[frei]
+            b.put(an, i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
