@@ -122,3 +122,101 @@ static func figur_zeichnen(
 		Color.WHITE
 	)
 	auf.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Gemalte Figuren statt Platzhalter-Kästen (Prüffund 794, Sebastian 12.12.): Bogen und Bewegungen
+## aus grafik/figuren/<id>.png und daten/figuren/<id>.json, Bild für Bild wie im Raum.
+static var _figuren := {}
+
+
+static func _figur_daten(id: String) -> Dictionary:
+	if _figuren.has(id):
+		return _figuren[id]
+	var d := {}
+	var bild := "res://grafik/figuren/%s.png" % id
+	var daten := "res://daten/figuren/%s.json" % id
+	if ResourceLoader.exists(bild) and FileAccess.file_exists(daten):
+		var j = JSON.parse_string(FileAccess.get_file_as_string(daten))
+		if j is Dictionary:
+			var tex: Texture2D = load(bild)
+			var w := int(j.bild[0])
+			d = {
+				"tex": tex,
+				"w": w,
+				"h": int(j.bild[1]),
+				"spalten": int(j.get("spalten", tex.get_width() / w)),
+				"anim": j.animationen,
+				"unten": {},
+			}
+	_figuren[id] = d
+	return d
+
+
+## Abstand der Füße zur Unterkante und Mitte der Figur in Bild k (aus den gemalten Pixeln)
+static func _figur_lage(d: Dictionary, k: int) -> Vector2:
+	if d.unten.has(k):
+		return d.unten[k]
+	var lage := Vector2(0, 0)
+	if not d.has("img"):
+		var img: Image = d.tex.get_image()
+		if img and img.is_compressed():
+			img.decompress()
+		d["img"] = img
+	var img: Image = d.img
+	if img:
+		var x0: int = (k % d.spalten) * d.w
+		var y0: int = (k / d.spalten) * d.h
+		var r := img.get_region(Rect2i(x0, y0, d.w, d.h)).get_used_rect()
+		if r.size.x > 0:
+			lage = Vector2(r.position.x + r.size.x / 2.0 - d.w / 2.0, d.h - r.end.y)
+	d.unten[k] = lage
+	return lage
+
+
+## Figur zeichnen: Füße bei fuss, Höhe des Bildes hoehe Pixel. nr zählt durch die Bilder der
+## Bewegung (wird umgebrochen). Ohne Bogen fällt sie auf den Platzhalter-Kasten zurück.
+static func figur_bild(
+	auf: CanvasItem,
+	fuss: Vector2,
+	id: String,
+	bewegung: String,
+	nr: int,
+	hoehe: float,
+	spiegeln := false,
+	drehung := 0.0,
+	farbe := Color.WHITE
+) -> void:
+	var d := _figur_daten(id)
+	if d.is_empty():
+		figur_zeichnen(auf, fuss, Vector2(hoehe * 0.45, hoehe), id.left(3).to_upper())
+		return
+	var a: Dictionary = d.anim.get(bewegung, d.anim.get("idle", {}))
+	var n := int(a.get("bilder", 1))
+	var i := posmod(nr, n)
+	if a.has("folge"):
+		var f: Array = a.folge
+		i = int(f[posmod(nr, f.size())])
+	var k := int(a.get("von", 0)) + i
+	var s := hoehe / float(d.h)
+	var lage := _figur_lage(d, k)
+	var quelle := Rect2((k % d.spalten) * d.w, (k / d.spalten) * d.h, d.w, d.h)
+	auf.draw_set_transform(fuss, drehung, Vector2(-s if spiegeln else s, s))
+	auf.draw_texture_rect_region(
+		d.tex, Rect2(Vector2(-d.w / 2.0 - lage.x, -d.h + lage.y), Vector2(d.w, d.h)), quelle, farbe
+	)
+	auf.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Laufendes Bild einer Bewegung nach der Uhr (für Figuren, die im Minispiel stehen und atmen)
+static func takt(id: String, bewegung: String) -> int:
+	var d := _figur_daten(id)
+	var ms := 160.0
+	if not d.is_empty():
+		ms = float(d.anim.get(bewegung, d.anim.get("idle", {})).get("ms", 160))
+	return int(Time.get_ticks_msec() / maxf(ms, 40.0))
+
+
+## Ausschnitt eines Raumbildes als Hintergrund der Spielfläche
+static func hintergrund(auf: CanvasItem, bild: Texture2D, quelle: Rect2, ziel: Rect2) -> void:
+	if bild:
+		auf.draw_texture_rect_region(bild, ziel, quelle)

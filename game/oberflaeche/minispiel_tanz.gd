@@ -23,6 +23,10 @@ const GUT := Color("63c74d")
 const SCHLECHT := Color("e43b44")
 const ZOMBIES := 6
 const BODEN := 168.0
+## Hintergrund: Ausschnitt aus dem Musikvideo-Friedhof, Maßstab der gemalten Figuren
+const FRIEDHOF := preload("res://grafik/hintergruende/w4_bg_friedhof_v01.png")
+const FRIEDHOF_AUSSCHNITT := Rect2(0, 100, 640, 235)
+const MASS := 0.34
 
 var tanz: CQZombieTanz
 
@@ -54,6 +58,7 @@ func zeigen(t: CQZombieTanz) -> void:
 	_bild.position = BILD.position
 	_bild.size = BILD.size
 	_bild.clip_contents = true
+	_bild.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bild.draw.connect(_bild_zeichnen)
 	_fenster.add_child(_bild)
@@ -194,14 +199,11 @@ func _puls() -> float:
 func _bild_zeichnen() -> void:
 	var b := _bild
 	var puls := _puls()
-	b.draw_rect(Rect2(Vector2.ZERO, BILD.size), NACHT)
-	b.draw_circle(Vector2(470, 40), 22, Color("e8e4c9"))
-	for i in 5:  # Grabsteine
-		b.draw_rect(Rect2(150 + i * 80, 96, 22, 30), Color("4a4466"))
+	hintergrund(b, FRIEDHOF, FRIEDHOF_AUSSCHNITT, Rect2(Vector2.ZERO, BILD.size))
 	# Leuchtfliesen: blinken auf jeden Schlag
 	for i in 10:
 		var an := FLIESE.lerp(FLIESE_AN, puls * (0.9 if i % 2 == (_schlag & 1) else 0.35))
-		b.draw_rect(Rect2(22 + i * 50, BODEN, 48, 18), an)
+		b.draw_rect(Rect2(22 + i * 50, BODEN, 48, 18), Color(an, 0.75))
 		b.draw_rect(Rect2(22 + i * 50, BODEN, 48, 18), FIGUR_RAND, false, 1.0)
 	# Zombies: hüpfen auf den Schlag; je Punkt gerät einer mehr aus dem Tritt
 	var wirr := int(floor(float(tanz.punkte) * ZOMBIES / CQZombieTanz.ZIEL))
@@ -226,9 +228,25 @@ func _bild_zeichnen() -> void:
 			x = lerpf(x, 335.0 + (i - 2.5) * 8.0, _haufen)
 			dreh = lerpf(dreh, PI / 2.0 * (1.0 if i % 2 == 0 else -1.0), _haufen)
 			hoch = _haufen * i * 5.0
-		figur_zeichnen(b, Vector2(x, BODEN + 2 - hoch), Vector2(26, 58), "ZOM", ZOMBIE, dreh)
+		figur_bild(
+			b,
+			Vector2(x, BODEN + 2 - hoch),
+			"zombie",
+			"idle",
+			i + _schlag,
+			198.0 * MASS,
+			false,
+			dreh
+		)
 	# Max links: springt bei jedem eigenen Schritt
-	figur_zeichnen(b, Vector2(70, BODEN + 2 - _schritt_blitz * 10.0), Vector2(26, 58), "MAX")
+	figur_bild(
+		b,
+		Vector2(70, BODEN + 2 - _schritt_blitz * 10.0),
+		"max",
+		"idle",
+		takt("max", "idle"),
+		200.0 * MASS
+	)
 	b.draw_rect(Rect2(Vector2.ZERO, BILD.size), FIGUR_RAND, false, 1.0)
 
 

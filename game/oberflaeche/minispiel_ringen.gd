@@ -18,6 +18,8 @@ const MAUER_X := 508.0
 const MAX_X := 92.0
 const PIXEL_X := 40.0
 const FIGUR_GROESSE := Vector2(28, 58)
+## Maßstab der gemalten Figuren (Bogenhöhe 200 -> 64 Pixel)
+const MASS := 0.32
 const GOLD := Color("fee761")
 const HIMMEL := Color("9fd3e8")
 const SAND := Color("d6b46a")
@@ -26,6 +28,9 @@ const RAENGE := Color("fff08a")
 const KOEPFE := 28
 ## W2-P17: drei Zuschauer auf der Bank nicken im Zeitraffer ein (tools/nacharbeit/publikum_ringen.py)
 const PUBLIKUM := preload("res://grafik/ambiente/w2_publikum_einschlafen.png")
+## Hintergrund: Ausschnitt aus dem Stadion (Ränge mit Publikum und Sand)
+const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
+const STADION_AUSSCHNITT := Rect2(480, 30, 740, 201)
 const PUBLIKUM_BILD := Vector2(90, 81)
 const PUBLIKUM_POS := Vector2(-12, 0)
 
@@ -52,6 +57,7 @@ func zeigen(r: CQRedeRingen, konter_texte: Dictionary) -> void:
 	_arena.position = ARENA.position
 	_arena.size = ARENA.size
 	_arena.clip_contents = true
+	_arena.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_arena.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_arena.draw.connect(_zeichnen)
 	add_child(_arena)
@@ -193,30 +199,22 @@ func publikum_zeichnen(a: Control) -> void:
 func _zeichnen() -> void:
 	var a := _arena
 	var breite := ARENA.size.x
-	# Himmel: im Zeitraffer wird es Abend und wieder Tag
-	var himmel := HIMMEL
+	hintergrund(a, STADION, STADION_AUSSCHNITT, Rect2(Vector2.ZERO, ARENA.size))
+	# Im Zeitraffer wird es Abend und wieder Tag
 	if _sonne >= 0.0:
-		himmel = HIMMEL.lerp(Color("f08a4b"), sin(_sonne * PI))
-	a.draw_rect(Rect2(0, 0, breite, 36), himmel)
-	var s := _sonne if _sonne >= 0.0 else 0.25
-	a.draw_circle(Vector2(30 + 500 * s, 28 - 18 * sin(PI * s)), 8, GOLD)
-	# Zuschauerränge mit Köpfen; beim Jubel hüpfen sie
-	a.draw_rect(Rect2(0, 36, breite, 28), RAENGE)
-	a.draw_rect(Rect2(0, 36, breite, 28), FIGUR_RAND, false, 1.0)
-	for i in KOEPFE:
-		var hoch := 0.0
-		if _jubel > 0.0:
-			hoch = absf(sin((_jubel * 9.0) + i)) * 5.0
-		a.draw_circle(
-			Vector2(12 + i * 20, 53 - hoch + (4.0 if _schlaf else 0.0)), 5, Color("b0895a")
+		a.draw_rect(
+			Rect2(Vector2.ZERO, ARENA.size), Color(Color("f08a4b"), 0.45 * sin(_sonne * PI))
 		)
+		var s := _sonne
+		a.draw_circle(Vector2(30 + 500 * s, 28 - 18 * sin(PI * s)), 8, GOLD)
+	if _jubel > 0.0:  # Jubel: die Ränge leuchten kurz auf
+		a.draw_rect(Rect2(0, 0, breite, 62), Color(GOLD, 0.25 * minf(1.0, _jubel)))
 	if _schlaf:
 		for x in [250.0, 410.0]:
 			a.draw_string(
 				schrift(), Vector2(x, 47), "z z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, FIGUR_RAND
 			)
 	# Boden, Grube, Schrittlinien, Mauer
-	a.draw_rect(Rect2(0, 64, breite, ARENA.size.y - 64), SAND)
 	a.draw_rect(Rect2(LINIE_X - 44, BODEN - 12, MAUER_X - LINIE_X + 44, 30), GRUBE)
 	for l in range(1, CQRedeRingen.LINIEN + 1):
 		var x := _x_der_linie(l)
@@ -242,7 +240,8 @@ func _zeichnen() -> void:
 	if _schlaf:
 		publikum_zeichnen(a)
 	# Figuren: Pixel am Rand, Max links, Cicero auf seiner Linie
-	figur_zeichnen(a, Vector2(PIXEL_X, BODEN + 14), Vector2(30, 16), "PIX", PIXEL_FARBE)
+	var pix := "schlafen" if _schlaf else "idle"
+	figur_bild(a, Vector2(PIXEL_X, BODEN + 14), "pixel", pix, takt("pixel", pix), 103.0 * MASS)
 	if _schlaf:
 		a.draw_string(
 			schrift(),
@@ -253,9 +252,19 @@ func _zeichnen() -> void:
 			9,
 			FIGUR_RAND
 		)
-	figur_zeichnen(a, Vector2(MAX_X, BODEN + 4), FIGUR_GROESSE, "MAX")
+	figur_bild(a, Vector2(MAX_X, BODEN + 4), "max", "idle", takt("max", "idle"), 200.0 * MASS)
 	var kippt := 0.0
 	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:
 		kippt = 0.25 * signf(_x_der_linie(ringen.linie) - _cicero_x)  # stolpert in Laufrichtung
-	figur_zeichnen(a, Vector2(_cicero_x, BODEN + 4), FIGUR_GROESSE, "CIC", FIGUR, kippt)
+	var cic := "rede" if kippt == 0.0 else "idle"
+	figur_bild(
+		a,
+		Vector2(_cicero_x, BODEN + 4),
+		"cicero",
+		cic,
+		takt("cicero", cic),
+		200.0 * MASS,
+		true,
+		kippt
+	)
 	a.draw_rect(Rect2(Vector2.ZERO, ARENA.size), FIGUR_RAND, false, 2.0)

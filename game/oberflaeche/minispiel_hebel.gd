@@ -21,6 +21,10 @@ const JE_ZEILE := 12
 const SAND := Color("d6b46a")
 const GRUBE := Color("c49a52")
 const HOLZ := Color("8b5a2b")
+## Hintergrund: Ausschnitt aus dem Stadion, Maßstab der gemalten Figuren
+const STADION := preload("res://grafik/hintergruende/w2_bg_stadion_v01.png")
+const STADION_AUSSCHNITT := Rect2(560, 30, 500, 237)
+const MASS := 0.24
 
 var hebel: CQHebel
 ## Gegenstand-IDs, die in Max' Taschen liegen und ein Gewicht haben (ohne den Korb)
@@ -54,6 +58,7 @@ func zeigen(h: CQHebel, in_taschen: Array) -> void:
 	_bild.position = BILD.position
 	_bild.size = BILD.size
 	_bild.clip_contents = true
+	_bild.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bild.draw.connect(_zeichnen)
 	_fenster.add_child(_bild)
@@ -212,15 +217,18 @@ func neu_aufstellen() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _flug >= 0.0 and is_instance_valid(_bild):
+	if is_instance_valid(_bild):  # auch im Stand: die Figuren atmen
 		_bild.queue_redraw()
 
 
 func _zeichnen() -> void:
 	var b := _bild
-	b.draw_rect(Rect2(Vector2.ZERO, BILD.size), Color("9fd3e8"))
 	var boden := DREHPUNKT.y + 46.0
-	b.draw_rect(Rect2(0, boden, BILD.size.x, BILD.size.y - boden), SAND)
+	hintergrund(b, STADION, STADION_AUSSCHNITT, Rect2(Vector2.ZERO, BILD.size))
+	# Archimedes schaut links neben dem Hebel zu
+	figur_bild(
+		b, Vector2(26, boden + 4), "archimedes", "idle", takt("archimedes", "idle"), 198.0 * MASS
+	)
 	# Sandgrube mit der Markierung, hinter der Max landen soll
 	b.draw_rect(Rect2(196, boden, 110, 8), GRUBE)
 	b.draw_line(Vector2(256, boden - 16), Vector2(256, boden + 8), Color.WHITE, 2.0)
@@ -264,5 +272,11 @@ func _zeichnen() -> void:
 		var ziel_x := lerpf(start.x, 196 + 110 * _flug_ziel, _flug)
 		var hoehe := sin(PI * _flug) * (6.0 + 22.0 * _flug_ziel)
 		max_pos = Vector2(ziel_x, lerpf(start.y, boden, _flug) - hoehe)
-	figur_zeichnen(b, max_pos, Vector2(18, 40), "MAX")
+	if _flug >= 0.0:
+		var bilder := 17
+		figur_bild(
+			b, max_pos, "max", "katapult", mini(int(_flug * bilder), bilder - 1), 200.0 * MASS
+		)
+	else:
+		figur_bild(b, max_pos, "max", "idle", takt("max", "idle"), 200.0 * MASS)
 	b.draw_rect(Rect2(Vector2.ZERO, BILD.size), FIGUR_RAND, false, 1.0)
