@@ -4076,8 +4076,8 @@
     "faehre": {
      "bild": "res://grafik/props/krokodil_faehre.png",
      "pos": [
-      118,
-      178
+      66,
+      192
      ],
      "skala": 0.75,
      "schatten": false
@@ -4247,9 +4247,9 @@
      "name_key": "UI_OBJ_FAEHRE",
      "rect": [
       0,
-      165,
-      170,
-      40
+      130,
+      140,
+      50
      ],
      "gehe": [
       100,
@@ -4263,9 +4263,9 @@
      "name_key": "UI_OBJ_MEER",
      "rect": [
       0,
-      120,
-      160,
-      45
+      100,
+      170,
+      30
      ],
      "gehe": [
       100,

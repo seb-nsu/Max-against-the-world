@@ -412,15 +412,15 @@ hafen_syrakus:
   figuren:
     faehrmann: [205, 258]          # neben dem Steg, die Fähre dahinter bleibt sichtbar
   vordergrund:
-    faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [118, 178], skala: 0.75, schatten: false}
+    faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [66, 192], skala: 0.75, schatten: false}   # Prüffund 793: tiefer im Wasser am Steg, Dach ganz links der Sanduhr
     sanduhr: {bild: res://grafik/props/syrakus_sanduhr_vorn.png, rect: [56, 92, 44, 172], baseline: 262}   # Sanduhr und Tafel vor der Fähre
   alias:
     sanduhr: sanduhr_syrakus
     tintenfisch_aus_dem_netz: tintenfass
     tintenfisch: tintenfass
   hotspots:
-    faehre: {rect: [0, 165, 170, 40], gehe: [100, 250], name: Fähre}
-    meer: {rect: [0, 120, 160, 45], gehe: [100, 250], name: Meer}
+    faehre: {rect: [0, 130, 140, 50], gehe: [100, 250], name: Fähre}   # Prüffund 793: Fähre liegt tiefer am Steg
+    meer: {rect: [0, 100, 170, 30], gehe: [100, 250], name: Meer}   # über der Fähre
     fischernetze: {rect: [160, 95, 160, 120], gehe: [240, 250], name: Fischernetze}
     amphoren_am_kai: {rect: [390, 170, 135, 55], gehe: [455, 250], name: Amphoren}
     sanduhr_syrakus: {rect: [58, 92, 40, 160], gehe: [110, 262], name: Sanduhr}
