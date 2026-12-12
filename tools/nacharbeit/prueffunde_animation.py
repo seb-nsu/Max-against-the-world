@@ -1490,6 +1490,48 @@ def nr_1104():
             b.put(an, i, c)
 
 
+def _oberkoerper_groesser(fr, hoehe, cx, sitz, schulter, hals, s_rumpf, s_kopf):
+    """Verzieht ein Einzelbild so, dass ab der Sitzfläche nach oben alles wächst: unter `sitz` Maß 1, bis
+    `schulter` linear auf s_rumpf, bis `hals` auf s_kopf, darüber s_kopf. Wachstum um die Spalte cx, nach oben
+    (Füße und Kiste bleiben stehen). Nächster Nachbar, also keine neuen Farben."""
+    H, W = fr.shape[:2]
+
+    def mass(y):
+        if y >= sitz:
+            return 1.0
+        if y >= schulter:
+            return 1 + (s_rumpf - 1) * (sitz - y) / (sitz - schulter)
+        if y >= hals:
+            return s_rumpf + (s_kopf - s_rumpf) * (schulter - y) / (schulter - hals)
+        return s_kopf
+    out = np.zeros((hoehe, W, 4), np.uint8)
+    ys = H - 1.0 + 0.5
+    for oy in range(hoehe - 1, -1, -1):
+        sy = int(np.floor(ys))
+        if sy < 0:
+            break
+        m = mass(sy)
+        xs = np.round(cx + (np.arange(W) + 0.5 - cx) / m - 0.5).astype(int)
+        ok = (xs >= 0) & (xs < W)
+        out[oy, ok] = fr[sy, xs[ok]]
+        ys -= 1.0 / m
+    return out
+
+
+def nr_217():
+    """Sitcom-Vater auf der Kiste: Kopf und Oberkörper waren kleiner als im Stand (Kopfbreite 29 statt 36 px), die
+    Sitzhöhe samt Kiste stimmt aber. Darum wachsen nur Rumpf (bis 1,12) und Kopf (1,22) nach oben; Kiste, Beine
+    und Hände auf den Knien bleiben. Der Bogen wird dafür 14 px höher."""
+    b = bogen("sitcom_vater_kiste")
+    nh = b.H + 14
+    n = b.im.shape[1] // b.W
+    neu = np.zeros((nh, b.im.shape[1], 4), np.uint8)
+    for i in range(n):
+        fr = b.im[:, i * b.W:(i + 1) * b.W]
+        neu[:, i * b.W:(i + 1) * b.W] = _oberkoerper_groesser(fr, nh, 70, 88, 56, 36, 1.12, 1.22)
+    b.im, b.H = neu, nh
+    b.d["bild"] = [b.W, nh]
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
