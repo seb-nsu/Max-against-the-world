@@ -214,6 +214,7 @@ flowchart TD
   R8 --> R9a
   R12 -->|"Zugangskarte"| R9a
   R9a --> R9b
+  R5 --> R9b
   R9b --> R9c
   R9c --> R9d
   R4 --> R10

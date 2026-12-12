@@ -326,6 +326,16 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	if art in ["nach_option", "nach_einstieg"]:
 		if oid == "kommissar":
 			Zustand.setze("W4_KOMMISSAR_FOLGT")  # wer beim Umschalten mit Max redet, kommt mit (R3)
+			# Prüffund 394: Weiß Max, wen die Dose erwartet, sagt einmal ein Hinweis, dass Umschalten
+			# jetzt den Kommissar mitnimmt (vorher wirkte die Taste wie gesperrt)
+			if (
+				Zustand.ist("W4_BESUCH_BEKANNT")
+				and not _g("R3")
+				and _hat("billig_fernbedienung")
+				and _einmal("W4_GAST_HINWEIS")
+				and Spiel.hud != null
+			):
+				Spiel.hud.melden(tr("UI_W4_GAST_MITNEHMEN"), 4.0)
 		var m: String = ("option_%s_%s" % [oid, iid]) if art == "nach_option" else "einstieg_" + oid
 		return bool(await call(m)) if has_method(m) else false
 	if art == "raum_betreten":
@@ -344,6 +354,18 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		return await _taste(oid, "")
 	if art == "gegenstand" and str(iid) in TASTEN:
 		return await _taste(str(iid), oid)
+	# Prüffund 398: Das Archivband auf Zappmann oder die Monitorwand gezogen wirkt im Kampf wie der
+	# Splitscreen-Adapter (Pfote 0510 und Rätseldatei sprechen vom Einlegen des Bands)
+	if (
+		art == "gegenstand"
+		and str(iid) == "archivband"
+		and oid in ["zappmann", "monitorwand"]
+		and _hat("splitscreen_adapter")
+		and _raum_id() == "zappmanns_studio"
+		and int(Zustand.wert("W4_KAMPF", 0)) > 0
+		and not _g("R13")
+	):
+		return await _taste("splitscreen_adapter", oid)
 	# Pixel mit Max' Inventar: im Rauschen Korrespondent, sonst fehlen die Daumen
 	if Spiel.ist_pixel() and art == "benutzen_inventar":
 		await _sag("W4_RAU_PIX_0140" if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else "W4_PIXM_PIX_0280")
@@ -398,7 +420,33 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return _hinweis_rang(str(obj), str(item))
 		"hinweis_vorher":
 			return _hinweis_vorher(str(obj))
+		"notizbuch_zusatz":
+			return _alibi_notizen()  # mit dem Werbespot-Eintrag (Prüffund 240)
 	return null
+
+
+## Prüffund 80: Nach der Aussage beim Kommissar listet das Notizbuch die vier Alibis und welche
+## schon geprüft sind; so sieht man, warum die Hyäne noch „einfach nur ernst“ ist.
+func _alibi_notizen() -> Array:
+	var out := []
+	# Prüffund 240: Was im Werbespot lief, steht für die Bonusrunde im Notizbuch
+	if _g("R11a") and not _g("R9"):
+		out.append(tr("UI_W4_NB_COUCHMAGNET"))
+	# Prüffund 396: nach der ersten Verwandlung, bis Käse und Banane beide gebraucht sind
+	if Zustand.ist("W4_GENRE_GEMERKT") and not (_g("R10a") and _g("R11c")):
+		out.append(tr("UI_W4_NB_GENREKETTE"))
+	if _g("R4") or not Zustand.ist("W4_AUSSAGE_VERDAECHTIGE"):
+		return out
+	out.append(tr("UI_W4_NB_ALIBIS"))
+	for e in [
+		["R4a", "UI_OBJ_HYAENE"],
+		["R4b", "UI_OBJ_GEPARD"],
+		["R4c", "UI_OBJ_NASHORN"],
+		["R4d", "UI_OBJ_GEIER"]
+	]:
+		var stand := "UI_W4_NB_GEPRUEFT" if _g(e[0]) else "UI_W4_NB_OFFEN"
+		out.append("%s: %s" % [tr(e[1]), tr(stand)])
+	return out
 
 
 ## Hilfe-Pfote nach Ort (Review 21.11., R5-W4-06): erst der Sender, in dem Max steht, dann
@@ -704,6 +752,8 @@ func _genre_anwenden(genre: String) -> Array:
 			if _hat("bananenschale") and _zustand_gegenstand("bananenschale") == "faulig":
 				Zustand.setze_wert("W4_BANANE", "Stinkbombe")
 				zeilen.append("W4_KAPI_MAX_0620")
+	if not zeilen.is_empty():
+		Zustand.setze("W4_GENRE_GEMERKT")  # Notizbuch: die Kette Grusel, dann Comic (Prüffund 396)
 	return zeilen
 
 
@@ -1071,6 +1121,9 @@ func benutzen_inventar_programmzeitschrift(_obj, _x) -> bool:
 	var texte: Array = ZEITSCHRIFT.map(func(e): return e[1])
 	if _g("R12a"):
 		texte[5] = "UI_W4_ZS_KANAL_999"
+	# Prüffund 79: Fehlt vor der Tür im Spukhauskeller nur noch der Werbespot, ist der Kasten markiert
+	if _g("R3") and _g("R4") and not _g("R11a"):
+		texte[2] = "» " + tr(texte[2])
 	texte.append("UI_MENUE_ZURUECK")
 	var wahl := await Spiel.auswahl(texte)
 	if wahl < 0 or wahl >= ZEITSCHRIFT.size():
@@ -1416,6 +1469,9 @@ func _bonus_pause() -> void:
 	await _sag("W4_BONU_MAX_0150")
 	var werbung := ["W4_BONU_GER_0160", "W4_BONU_GER_0170", "W4_BONU_GER_0180"]
 	await _sag(werbung[(_zaehle("W4_BONUS_PAUSEN") - 1) % werbung.size()])
+	# Prüffund 240: Wegschalten heißt nachsehen; die Programmzeitschrift geht dabei auf
+	if _hat("programmzeitschrift"):
+		await Spiel.nahansicht_zeigen("programmzeitschrift")
 	await _sag("W4_BONU_GER_0190")
 	if _einmal("W4_BONUS_KATER_UNTER_MENSCHEN"):
 		await _sag("W4_BONU_PIX_0200")
@@ -1778,9 +1834,14 @@ func _tanzflaeche() -> bool:
 	var feld := Spiel.minispiel_oeffnen(TANZ_FELD)
 	feld.zeigen(CQZombieTanz.new())
 	var gewonnen: bool = await feld.runde()
+	var ohne: bool = feld.ohne_rhythmus
 	if gewonnen:
 		await _sag("W4_FRIE_ZOM_0250")
 	Spiel.minispiel_schliessen()
+	if ohne:  # Prüffund 395: wie die Option „Rhythmus-Minispiel überspringen“
+		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
+		await _r5_geloest()
+		return true
 	if gewonnen:
 		await _szene(["W4_FRIE_MAX_0260", "W4_FRIE_PIX_0270"])
 		await _r5_geloest()
@@ -2278,9 +2339,15 @@ func benutzen_zahlenfeld_mit_code(_obj, _x) -> bool:
 	return true
 
 
-## Das Archivband nimmt Max erst, wenn er von der Lichterkette weiß, was es ist.
+## Das Archivband nimmt Max erst, wenn er von der Lichterkette weiß, was es ist: Opas Antwort auf
+## „Wer ist Zappmann“ (Nachricht 2) nennt die Puppenstube. Vorher hing das an ganz R7, und wer die
+## Antwort schon kannte, hörte trotzdem „Ich kenn keinen, der so heißt“ (Prüffund 397).
+func _band_bekannt() -> bool:
+	return _g("R7") or 1 in _liste("W4_NACHRICHTEN")
+
+
 func benutzen_archivband(_obj, _x) -> bool:
-	if _g("R7"):
+	if _band_bekannt():
 		return false  # Nehmen aus dem Bauplan (0080)
 	await _sag("W4_ARCH_MAX_0090")
 	return true
@@ -2288,7 +2355,7 @@ func benutzen_archivband(_obj, _x) -> bool:
 
 func ansehen_band_in_der_presse(_obj, _x) -> bool:
 	var zweites := _zaehle("W4_ANSEHEN_BAND") > 1
-	if _g("R7"):
+	if _band_bekannt():
 		await _sag("W4_ARCH_MAX_0075" if zweites else "W4_ARCH_MAX_0070")
 	else:
 		await _sag("W4_ARCH_MAX_0095" if zweites else "W4_ARCH_MAX_0090")
@@ -2481,8 +2548,7 @@ func _sieg() -> void:
 		"W4_STUD_MAX_0400",
 		_geben.bind("goldene_fernbedienung"),
 		_zappmann_sitzt.bind(false, true),
-		"W4_STUD_ZAP_0410",
-		"W4_STUD_PIX_0420"
+		"W4_STUD_ZAP_0410"
 	]
 	if not _hinweis_stufe_3():
 		zeilen.append("W4_STUD_PIX_0440")
@@ -2492,6 +2558,21 @@ func _sieg() -> void:
 	# Pixels vierter Wunsch auf Seite 3: Milch (W4_STUD_PIX_0450)
 	Zustand.setze_wert("EINKAUFSLISTE", maxi(int(Zustand.wert("EINKAUFSLISTE", 0)), 4))
 	Zustand.loese("R13")
+
+
+## Goldene Fernbedienung ansehen: beim zweiten Mal (0435) zählt Pixel einmal die Backzutaten auf
+## (0420). Stand vorher in der Pflichtszene nach dem Sieg und nahm Opas Auftritt im Finale
+## vorweg (Prüffund 435, Sebastian 12.12.2026).
+func ansehen_inventar_goldene_fernbedienung(_obj, _x) -> bool:
+	var n := int(Zustand.wert("W4_GOLD_ANGESEHEN", 0)) + 1
+	Zustand.setze_wert("W4_GOLD_ANGESEHEN", n)
+	if n == 1:
+		await _sag("W4_STUD_MAX_0430")
+		return true
+	await _sag("W4_STUD_MAX_0435")
+	if n == 2:
+		await _sag("W4_STUD_PIX_0420")
+	return true
 
 
 func gegenstand_zappmann(_obj, iid) -> bool:

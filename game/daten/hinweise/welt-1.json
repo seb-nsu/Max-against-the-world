@@ -516,7 +516,13 @@
     },
     {
      "stufe": 2,
-     "zeile": "W1_HINT_PIX_0920"
+     "zeile": "W1_HINT_PIX_0920",
+     "bedingung": "nur HAT_STECKBRIEF"
+    },
+    {
+     "stufe": 2,
+     "zeile": "W1_HINT_PIX_0925",
+     "bedingung": "ohne HAT_STECKBRIEF"
     },
     {
      "stufe": 3,

@@ -9,8 +9,8 @@ extends RefCounted
 ## - flackern_erlaubt(): false bei „Flackern reduzieren“; dann die weiche Variante zeigen
 ##   (Lampe dimmt langsam statt zu flackern, Umschalt-Störung als kurze Blende)
 ## - weich_blinken(): Helligkeit für eine flackernde Lichtquelle, mit der Option als sanftes Pulsieren
-## - farbsymbol(): Zeichen zu einer Farbe für die Farbenblind-Hilfe (Welt 3, Rätsel 7: Kreis auf
-##   Rot, Dreieck auf Grün, Quadrat auf Gelb), leer, solange die Hilfe aus ist
+## - farbsymbol(): Kennbuchstabe einer Farbe für die Farbenblind-Hilfe (Welt 3, Rätsel 7: Buchsen
+##   Rot, Grün, Gelb), leer, solange die Hilfe aus ist
 ## - mit_sprecher(): setzt mit der Farbenblind-Hilfe den Namen der Figur vor ihre Sprechblase.
 ##   Wer spricht, zeigt sonst nur die Farbe der Schrift.
 ## - lied_text(): Liedzeilen kursiv mit einer Note davor (Untertitel, die immer erscheinen)
@@ -18,7 +18,15 @@ extends RefCounted
 ##   Thema eine kursive Schrift
 
 ## Wie im Kabelrätsel von Welt 3 (raetsel/welt-3.md, R7); Blau hat dort keine Buchse.
-const SYMBOLE := {rot = "●", gruen = "▲", gelb = "■", blau = "◆"}
+## Kennbuchstabe je Farbe (UI_FARBZEICHEN_*, DE „Gr“/„Ge“, EN „G“/„Y“). Bewusst keine Formen: Die
+## Kabel tragen Kreis, Dreieck und Quadrat, gleiche Zeichen an den Buchsen nähmen Rätsel 7 den
+## Farbcode der Wand ab (Prüffund 391).
+const SYMBOLE := {
+	rot = "UI_FARBZEICHEN_ROT",
+	gruen = "UI_FARBZEICHEN_GRUEN",
+	gelb = "UI_FARBZEICHEN_GELB",
+	blau = "UI_FARBZEICHEN_BLAU"
+}
 
 ## Wackeln, das an einer Skriptzeile hängt: Zeilen-ID → [Stärke, Dauer in Sekunden]. Es beginnt
 ## mit der Zeile. tools/audio_liste.py prüft die IDs gegen das Skript.
@@ -138,10 +146,12 @@ static func weich_blinken(t: float, takt := 8.0) -> float:
 
 
 static func farbsymbol(farbe: String) -> String:
-	return SYMBOLE.get(farbe, "") if Einstellungen.wert("farbenblind") else ""
+	if not Einstellungen.wert("farbenblind") or not SYMBOLE.has(farbe):
+		return ""
+	return TranslationServer.translate(SYMBOLE[farbe])
 
 
-## Auswahl mit dem Zeichen der Farbe davor („● Buchse Rot (Kreis)“), solange die Farbenblind-Hilfe
+## Auswahl mit dem Zeichen der Farbe davor („[R] Buchse Rot“), solange die Farbenblind-Hilfe
 ## an ist: dann der fertige Text, sonst der Schlüssel unverändert (Spiel.auswahl übersetzt ihn).
 static func mit_farbsymbol(farbe: String, schluessel: String) -> String:
 	var z := farbsymbol(farbe)

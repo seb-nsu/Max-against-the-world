@@ -399,6 +399,7 @@ const REDE_MAX := {
 	"W2_DISK_MAX_0080": ["MAX", "talk_hand", "statt_talk"],
 	"W2_DISK_MAX_0120": ["MAX", "talk_hand", "statt_talk"],
 	"W2_DISK_MAX_0160": ["MAX", "talk_hand", "statt_talk"],
+	"W2_DISK_MAX_0165": ["MAX", "talk_hand", "statt_talk"],
 	"W2_DISK_MAX_0340": ["MAX", "talk_hand", "statt_talk"],
 	"W2_GRAB_MAX_0090": ["MAX", "talk_hand", "statt_talk"],
 	"W2_GRAB_MAX_0260": ["MAX", "talk_hand", "statt_talk"],
@@ -628,10 +629,17 @@ static func hat_zeile(id: String) -> bool:
 	return not zeilen_eintrag(id).is_empty()
 
 
+## Geste nur mit diesem Gegenstand im Inventar (Zeile → Gegenstand-ID)
+const NUR_MIT := {"W3_ANK_MAX_0100": "handy"}
+
+
 ## Mit dem Beginn einer Skriptzeile (Spiel.sagen): Geste vor, mit oder statt der Redebewegung.
 static func zeile(id: String) -> void:
 	var e := zeilen_eintrag(id)
 	if e.is_empty() or CQFigur.gesten_aus():
+		return
+	# Prüffund 88: Gesten mit einem Gegenstand nur, wenn Max ihn wirklich hat
+	if NUR_MIT.has(id) and not I.is_item_in_inventory(Bauplan.gegenstand_script_name(NUR_MIT[id])):
 		return
 	# Bewegt sich bei Max' Satz eine andere Figur (Fährmann prüft die Münze), redet Max trotzdem
 	# mit der Hand, wenn die Zeile dafür ausgewählt ist.

@@ -417,7 +417,7 @@ gegenstaende:
     nahansicht: false
   - id: archivband
     name: Archivband
-    herkunft: kellerarchiv             # „Zappis Puppenstube, 1977“, nehmbar erst nach R7
+    herkunft: kellerarchiv             # „Zappis Puppenstube, 1977“, nehmbar ab Opas Antwort zu Zappmann (Nachricht 2 an der Lichterkette, Prüffund 397)
     zustaende: [normal]
     verwendet_in: [R12b, R13]
     reist_mit: false
@@ -651,6 +651,9 @@ raetsel:
     optional: false
 
 weitere_schalter:
+  - W4_GENRE_GEMERKT           # erste Genre-Verwandlung von Käse oder Banane; Notizbuch nennt die Kette (Prüffund 396)
+  - W4_GOLD_ANGESEHEN          # Wert: wie oft die Goldene Fernbedienung angesehen wurde (0420 beim zweiten Mal, Prüffund 435)
+  - W4_GAST_HINWEIS            # Hinweis „Jetzt umschalten“ im Kommissar-Gespräch gezeigt (Prüffund 394)
   - W4_ANKUNFT                 # Ankunftsszene im Testbild gespielt
   - W4_WECHSEL_FREI            # Figurenwechsel freigeschaltet (Ankunft)
   - W4_FLIMMER_DA              # Flimmer ist aus dem Rauschen geploppt (W4_TEST_FLI_0060, W4-B02)

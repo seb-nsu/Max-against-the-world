@@ -2,8 +2,8 @@
  "abschnitt": "finale",
  "sonderzeilen": {
   "zwischenspiel": "ZS1_HINT_PIX_0010",
-  "wartezeile": "FI_HINT_PIX_0180",
-  "nichts_offen": "FI_HINT_PIX_0190"
+  "nichts_offen": "FI_HINT_PIX_0190",
+  "wartezeile": "FI_HINT_PIX_0180"
  },
  "schritte": [
   {
@@ -187,7 +187,7 @@
    "hinweise": [
     {
      "stufe": 1,
-     "zeile": "FI_HINT_PIX_0200"
+     "zeile": "FI_HINT_PIX_0210"
     },
     {
      "stufe": 2,
@@ -195,7 +195,7 @@
     },
     {
      "stufe": 3,
-     "zeile": "FI_HINT_PIX_0220"
+     "zeile": "FI_HINT_PIX_0210"
     }
    ]
   }

@@ -237,7 +237,7 @@ W3_SIM_MAX_0050,"!sixteen-year-old boy, lonely, quiet",3,leise,,,quiet,
 W3_SIM_MAX_0060,bemused,1,,,,,
 W3_SIM_MAX_0065,"worried, then wry",1,,,,,
 W3_SIM_MAX_0110,"uneasy, amused",1,Einfügen,,,paste,
-W3_SIM_MAX_0115,uneasy,1,,,,,
+W3_SIM_MAX_0115,uneasy,1,,Ich zähle die Wolken nochmal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht.,,,
 W3_SIM_MAX_0120,sarcastic,1,,,,,
 W3_SIM_MAX_0125,creeped out,1,gleichzeitig,,,same time,
 W3_SIM_MAX_0130,"uneasy, a little creeped out",1,Playlist,,,playlist,
@@ -405,7 +405,7 @@ W3_KUCH_MAX_0800,"uneasy, a little creeped out",1,,,,,
 W3_TURM_SCH_0010,"monotone, fast, offended",1,unhöflich,,,rude,
 W3_TURM_MAX_0020,surprised,1,,,,,
 W3_TURM_SCH_0030,"monotone, ominous",3,wir,,,us,
-W3_TURM_SCH_0040,monotone echo,1,,,,,
+W3_TURM_SCH_0040,monotone echo,1,,Wir.,,,Us.
 W3_TURM_KLO_0050,monotone chorus,1,,,,,
 W3_TURM_MAX_0060,"alarmed, sarcastic",1,Gruppenchat,,,group chat,
 W3_TURM_KLO_0070,"monotone, slow, menacing",1,,,,,
@@ -475,7 +475,7 @@ W3_TERM_MAX_0035,uneasy,1,schlimmer,,,worse,
 W3_TERM_MAX_0040,"hopeful, then deflated",1,,"Erst mal das Handy dranhalten, vielleicht … Nein. Kein Netz. Nicht mal im Jahr zweitausendneunundneunzig.",,,"First let's hold the phone up to it, maybe … No. No signal. Not even in twenty ninety-nine."
 W3_TERM_MAX_0050,"reading, tentative",1,,,,,
 W3_TERM_KAL_0060,"nerdy, mumbling while typing, low energy, flat",1,,,,,"Kalle here. You're stuck, right. Everyone gets stuck there. The tower has no exit, that's the whole joke."
-W3_TERM_KAL_0070,"nerdy, mumbling",1,,,,,"Only your body can get out. It's lying here. We have to replug your pod. // Three cables. I can't, i'm typing. The cat has to."
+W3_TERM_KAL_0070,"nerdy, mumbling",1,,,,,"Only your body can get out. It's lying here. We have to switch your pod's plug. // Three cables. I can't, i'm typing. The cat has to."
 W3_TERM_MAX_0080,determined,1,,,,,
 W3_TERM_KAL_0090,"nerdy, proud",1,fast,,,Nearly,The cat answers in meow morse. I translate. I'm fluent. Nearly.
 W3_TERM_KAL_0100,"nerdy, sheepish",1,,,,,The cat is meowing something. I lost my table. Without the table it's just meow. Can you tell him to look for it.
@@ -509,7 +509,7 @@ W3_TERM_MAX_0365,"bored, mildly annoyed, sighing",1,,,,,
 W3_TERM_SCH_0370,"monotone, sentimental",1,,,,,
 W3_TERM_MAX_0380,cautious,1,,,,,
 W3_BAS_PIX_0020,"wet, aggrieved, secretly relieved",3,,,,,
-W3_BAS_MAX_0030,"groggy, bewildered",1,Making-of,,,making-of,
+W3_BAS_MAX_0030,"groggy, bewildered",1,Making-of,,,behind-the-scenes,
 W3_BAS_KAL_0040,"excited whisper, nerdy, rambling",1,,,,,
 W3_BAS_PIX_0050,dignified correction,1,geäußert,,,expressed,
 W3_BAS_MAX_0060,"remembering, hopeful",1,Kekse,,,biscuits,
@@ -518,7 +518,7 @@ W3_BAS_PIX_0090,"escalating outrage, each beat bigger",3,Freundschaften,,,friend
 W3_BAS_MAX_0100,"desperate, baffled",1,schwöre,,,swear,
 W3_BAS_KAL_0110,"laughing, nerdy, rambling",3,,,,,
 W3_BAS_KAL_0120,"nerdy, rambling",1,,,,,
-W3_BAS_MAX_0130,alarmed,1,Handy,,,phone,
+W3_BAS_MAX_0130,alarmed,1,Kochlöffel,,,wooden spoon,
 W3_BAS_PIX_0140,"imperious, urgent",1,sofort,,,right now,
 W3_BAS_KAL_0150,"nerdy, helpful",1,,,,,
 W3_BAS_KAL_0160,"nerdy, gleeful",1,bereuen#1,,,regret,
@@ -883,12 +883,12 @@ W3_KERN_MAX_0050,defiant,1,nie,,,never,
 W3_KERN_MUT_0060,"sugary, chilling",1,Gehorsam,,,obedience,
 W3_KERN_MAX_0110,"confident, building a case",1,Regel eins,Regel eins. Testpersonen sind zu beschützen. Steht in Schmidts Akte. Mit Stempel.,,Rule one,Rule one. Test subjects are to be protected. It's in Schmidt's file. With a stamp.
 W3_KERN_MUT_0120,"sugary, proud",1,allem,,,everything,
-W3_KERN_MAX_0130,"pressing, sharp",1,Kuchen#2,"Regel zwei. Nach jedem Test gibt es Kuchen. Dann gib mir den Kuchen, den du nach jedem Test versprichst.",,cake#2,Rule two. After every test there is cake. Then give me the cake you promise after every test.
+W3_KERN_MAX_0130,"pressing, sharp",1,Kuchen#2,"Regel zwei. Nach jedem Rührgang gibt es Kuchen, und für dich ist jeder Test ein Rührgang. Also gib mir den Kuchen.",,cake#2,"Rule two. After every mixing cycle there is cake, and to you every test is a mixing cycle. So give me the cake."
 W3_KERN_MUT_0140,"sugary, faltering",1,Zucker,,,sugar,
 W3_KERN_MAX_0150,"triumphant, cutting",3,hältst mich hin,Regel drei. Zucker ist verboten. Also war der Kuchen nie geplant. Also beschützt du mich nicht. Du hältst mich hin.,,stringing me along,Rule three. Sugar is forbidden. So the cake was never planned. So you're not protecting me. You're stringing me along.
 W3_KERN_MUT_0160,"glitching, stammering",3,,,,,
 W3_KERN_MUT_0170,"panicking, accelerating loop",3,,,,,
-W3_KERN_MUT_0180,"tiny, broken whisper",3,Mutti,,,mum,
+W3_KERN_MUT_0180,"tiny, broken whisper",3,Mutti,,,mother,
 W3_KERN_MAX_0190,"gentle, almost kind",1,normal,,,normal,
 W3_KERN_MUT_0200,"shutting down, slowing, fading",3,,,,,
 W3_KERN_PIX_0220,"impressed, smug",1,,,,,
@@ -905,6 +905,7 @@ W3_KERN_MUT_0320,"sugary, cold",1,unhygienisch,,,unhygienic,
 W3_KERN_PIX_0330,genuinely sad,1,,,,,
 W3_KERN_MAX_0340,frustrated,1,,,,,
 W3_KERN_PIX_0350,"helpful, vain",1,,,,,
+W3_KERN_PIX_0357,"helpful, vain",1,,,,,
 W3_KERN_PIX_0355,"cryptic, smug",1,Fell,,,fur,
 W3_KERN_MAX_0410,"awed, wary",1,,,,,
 W3_KERN_PIX_0415,"tempted, then wise",1,,,,,
@@ -1045,7 +1046,7 @@ W3_HINT_PIX_0050,"bored, sly, teasing, enjoys knowing more, lazy cat drawl",1,,,
 W3_HINT_PIX_0060,"bored, sly, teasing, enjoys knowing more, lazy cat drawl",1,,,,,
 W3_HINT_PIX_0070,"bored, sly, teasing, enjoys knowing more, lazy cat drawl",1,,Die Tür zur nächsten Kammer steht offen. Mutti hat den nächsten Test schon vorbereitet. Den Kuchen eher nicht.,,,"The door to the next chamber is open. M.O.T.H.E.R. Has the next test ready. The cake, probably not."
 W3_HINT_PIX_0080,"bored, sly, teasing, enjoys knowing more, lazy cat drawl",1,,Noch eine Kammer. Laut Mutti die letzte. Ich zähle trotzdem mit.,,,
-W3_HINT_PIX_0090,"bored, sly, teasing, enjoys knowing more, lazy cat drawl, ominous",1,,"Hinter Kammer drei wird es warm. Da liegt der Kern, und Mutti wartet dort auf dich. Sie freut sich nicht.",,,"It gets warm past chamber three. That's the core, and M.O.T.H.E.R. Is waiting for you there. She is not pleased."
+W3_HINT_PIX_0090,"bored, sly, teasing, enjoys knowing more, lazy cat drawl, ominous",1,,"Hinter Kammer drei wird es warm. Da liegt der Kern, und Mutti wartet dort auf dich. Sie freut sich nicht.",,,"It gets warm past chamber three. That is the core, and M.O.T.H.E.R. is waiting for you there. She is not pleased."
 W3_HINT_PIX_0100,helpful,1,,,,,
 W3_HINT_PIX_0110,"bored, sly, teasing, enjoys knowing more, lazy cat drawl",1,,,,,
 W3_HINT_PIX_0120,"impatient, theatrical sigh first, tail-flick irritation",1,,,,,

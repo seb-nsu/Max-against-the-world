@@ -141,7 +141,7 @@ Picture shown on an old tube TV screen, 4:3, filling the frame edge to edge, sli
 
 | Kanal | Anlass | Bilder | Anhängen | Motiv |
 | --- | --- | --- | --- | --- |
-| Wohnzimmer-Fernseher | Prolog Szene 1, Welt 3 Sofa-Szene (Tierdoku ohne Ton) | 2, Schleife | – | A calm nature documentary: a giraffe slowly chewing leaves from an acacia tree on a sunny savanna, wide shot. Second frame: the jaw moved |
+| Wohnzimmer-Fernseher | Welt 3 Sofa-Szene (Tierdoku ohne Ton); im Prolog seit 12.12.2026 aus (Prüffund 373) | 2, Schleife | – | A calm nature documentary: a giraffe slowly chewing leaves from an acacia tree on a sunny savanna, wide shot. Second frame: the jaw moved |
 | Falscher Kanal | Prolog P3, Drehknopf auf Kanal 4 | 1 | – | A dull test pattern of seven flat colored vertical bars with a blank grey circle in the middle |
 | 3 | Rückkehr 1, Ansehen | 1 | Zeldinas Konzeptblatt | A dark stone wizard tower on a green hill under a friendly blue sky; in a top window a young princess with a short brown bob and a small golden tiara tied on with string, in a deep teal gown, hangs up flowered curtains |
 | 3 | Finale, Hilferuf | 2, Schleife | Zeldinas Finale-Blatt (PF-F14), Toadis Konzeptblatt | Zeldina close to the screen: a young princess with a short brown bob, freckles, a small golden tiara tied on with string and a deep teal gown with puffed sleeves, holding a black crooked wand, determined grin; behind her a tiny nervous servant with a big blue-and-white striped mushroom hat with a floppy brim. Second frame: Zeldina leaning closer, the wand raised |

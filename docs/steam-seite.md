@@ -37,28 +37,28 @@ Strategie wie am 9. November 2026 entschieden (`entscheidungen.md`): offen und k
 | Gemini (nano-banana 2.1, 3 Pro Image) | 752 | Hintergründe, Figurenblätter, Posenbögen, Gegenstände, Nahansichten |
 | Meshy | 16 | Bewegungen aus Text (Vorlage für Gänge und Ganzkörper-Bewegungen), Posen als Bild aus dem Stand-Sprite |
 | Retro Diffusion | 0 | Nur vor dem 13. November für die Farbreduktion einiger früher Hintergründe; seit dem 10. November ersetzt durch `tools/pixelieren.py` |
-| Stimmen, Geräusche, Musik | 0 | Noch nichts erzeugt. Eingestellt: Max, Pixel, Opa mit ElevenLabs, die übrigen Figuren mit Fish Audio, Geräusche ElevenLabs, Musik ElevenLabs oder ACE-Step (`04-audio.md`, `audio/stimmen.yaml`) |
+| Stimmen, Geräusche, Musik | 6.610 DE / 6.359 EN Sprachaufnahmen | Alle Stimmen mit Fish Audio (Drama 3, beschriebene Stimmen; `docs/audio/vertont.csv`, `vertont-en.csv`). Geräusche und Musik: Entwürfe mit ACE-Step; vor dem Einreichen nur nennen, was ausgeliefert wird (Prüffund 788) (`04-audio.md`, `audio/stimmen.yaml`) |
 
 Text (Dialoge mit Claude als Schreibpartner, englische Fassung von Claude übersetzt) steht nicht im Protokoll, gehört aber ins Formular: Steam nennt „narrative“ und „localization“ ausdrücklich.
 
 **Angaben im Steam-Formular (vorab erzeugt):**
 
 - Grafik: Hintergründe, Figuren, Posen und Gegenstände mit Gemini erzeugt, Hintergründe mit einem eigenen Werkzeug auf Pixel-Art verkleinert, in Aseprite von Hand nachgearbeitet. Bewegungen der Figuren aus Meshy-3D-Clips auf die gemalten Figuren übertragen. Kapselbilder und Key-Art ebenfalls mit Gemini (sobald sie entstehen).
-- Audio: Stimmen mit ElevenLabs und Fish Audio aus beschriebenen Stimmen, keine geklonte Stimme einer echten Person; Geräusche und Musik mit ElevenLabs und ACE-Step, Nacharbeit in Audacity; Liedtexte von Sebastian.
-- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt und von einem Muttersprachler geprüft.
+- Audio: alle Stimmen mit Fish Audio aus beschriebenen Stimmen, keine geklonte Stimme einer echten Person; Geräusche und Musik mit ACE-Step, Nacharbeit in Audacity; Liedtexte von Sebastian.
+- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt (Satz zur Muttersprachler-Prüfung erst einsetzen, wenn sie erfolgt ist).
 - Code: mit Claude Code geschrieben (freiwillige Angabe).
 - Live erzeugt: nein.
 - Nachweis: KI-Protokoll mit Datum, Werkzeug, Prompt und Datei für jedes Bild.
 
-Vor dem Einreichen gegen den Stand prüfen: Sind Max, Pixel und Opa von Hand nachgezeichnet (S16)? Wurde wirklich mit ElevenLabs, Fish Audio und ACE-Step vertont, oder kam es zu Brabbel-Lauten (P4)? Hat ein Muttersprachler die englische Fassung geprüft? Steckt Retro Diffusion noch in einem ausgelieferten Bild? Was nicht stimmt, fliegt aus dem Text.
+Vor dem Einreichen gegen den Stand prüfen: Sind Max, Pixel und Opa von Hand nachgezeichnet (S16)? Stammen ausgelieferte Geräusche und Musik wirklich aus ACE-Step (Stimmen: nur Fish Audio)? Hat ein Muttersprachler die englische Fassung geprüft? Steckt Retro Diffusion noch in einem ausgelieferten Bild? Was nicht stimmt, fliegt aus dem Text.
 
 **Store-Text, deutsch (Entwurf, mit /humanizer geprüft):**
 
-> Couch Quest mache ich allein. Geschichte, Welten, Figuren und Rätsel habe ich mir ausgedacht. Die Grafik ist mit KI-Bildwerkzeugen entstanden (Gemini, Meshy): Ich beschreibe jedes Bild genau, wähle aus, verkleinere es auf Pixel-Art und überarbeite es, wo nötig, von Hand. Stimmen, Geräusche und Musik kommen aus KI-Werkzeugen (ElevenLabs, Fish Audio, ACE-Step); keine Stimme gehört einer echten Person. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, die englische Fassung hat Claude übersetzt und ein Muttersprachler geprüft. Beim Spielen erzeugt das Spiel nichts mit KI.
+> Couch Quest mache ich allein. Geschichte, Welten, Figuren und Rätsel habe ich mir ausgedacht. Die Grafik ist mit KI-Bildwerkzeugen entstanden (Gemini, Meshy): Ich beschreibe jedes Bild genau, wähle aus, verkleinere es auf Pixel-Art und überarbeite es, wo nötig, von Hand. Stimmen, Geräusche und Musik kommen aus KI-Werkzeugen (Fish Audio, ACE-Step); keine Stimme gehört einer echten Person. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, die englische Fassung hat Claude übersetzt. Beim Spielen erzeugt das Spiel nichts mit KI.
 
 **Store-Text, englisch (Entwurf):**
 
-> I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools (Gemini, Meshy): I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music come from AI tools (ElevenLabs, Fish Audio, ACE-Step); none of the voices belongs to a real person. I drafted the dialogue with Claude as a writing partner and edited it myself; Claude translated the English version and a native speaker checked it. The game generates nothing with AI while you play.
+> I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools (Gemini, Meshy): I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music come from AI tools (Fish Audio, ACE-Step); none of the voices belongs to a real person. I drafted the dialogue with Claude as a writing partner and edited it myself; Claude translated the English version. The game generates nothing with AI while you play.
 
 Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein; „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa erst wieder aufnehmen, wenn S16 erledigt ist. Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
 
@@ -95,6 +95,22 @@ Loco Motive und Kathy Rain 2 zeigen, was ein gut bewertetes Pixel-Adventure mit 
 **Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich weiter klar. Die Vollvertonung lohnt sich ab etwa 10.000 Wunschlisten zu Beginn von Stufe 5; darunter Hauptfiguren vertont und der Rest als Brabbel-Laute (P4).
 
 Quellen: [games-stats.com Point & Click](https://games-stats.com/steam/?tag=point-click), [Loco Motive](https://games-stats.com/steam/game/loco-motive/), [Kathy Rain 2](https://games-stats.com/steam/game/kathy-rain-2-soothsayer/), [Lucy Dreaming](https://games-stats.com/steam/game/lucy-dreaming/), [Sam & Max: Beyond Time and Space](https://games-stats.com/steam/game/sam-max-beyond-time-and-space/), [Frog Detective 3](https://games-stats.com/steam/game/frog-detective-3-corruption-at-cowboy-county/), [GameDiscoverCo via GameDev Reports](https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam), [Steam Page Analyzer: Conversion](https://www.steampageanalyzer.com/blog/steam-wishlist-conversion-rates), [Steam Page Analyzer: Wishlists vor dem Start](https://www.steampageanalyzer.com/blog/how-many-wishlists-before-launch), [Wikipedia: Unforeseen Incidents](https://en.wikipedia.org/wiki/Unforeseen_Incidents).
+
+### Store-Kurztext, Trailer, Anwaltsstunde (Prüffunde 437, 21, 22, 12.12.2026)
+
+Kurztext (Entwurf):
+
+> Max will Opas WLAN-Passwort. Dafür muss er mit Kater Pixel durch Opas alten Fernseher steigen und vier Dinge besorgen, von denen angeblich die Welt abhängt.
+
+> Max wants Grandpa's Wi-Fi password. To get it, he has to climb through Grandpa's old TV with Pixel the cat and fetch four things the world supposedly depends on.
+
+Trailer: mit einem echten Ursache-Wirkung-Moment beginnen (Drehknopf, Pixel am Stromkasten, Ergebnis im Bild), vorhandene Stimmen. Ein Teaser am Demo-Ende (Welt 1) wird getrennt geprüft.
+
+Für die Anwaltsstunde (P1) ein Deckblatt mitnehmen:
+
+- Titel „Couch Quest – Max against the Worlds“ gegen den Steam-Titel „Kid on Couch Quest“ (App 5581770, EU-Markenanmeldung 019443667 laut Anbieter), mit Logos; vorher DPMA- und EUIPO-Recherche.
+- Drei Spielsituationen mit Bild und DE/EN-Wortlaut: Toadis Schlossmeldung, Labor mit Bernd und Kuchen, FI\_RIEG\_MAX\_0155.
+- Ausdrücklich fragen: US-Markenrecht, DMCA-Meldungen und Fair Use für die F- und T-Reihen im Anspielungsregister (Steam ist ein US-Marktplatz; die bisherige Prüfung stützt sich auf § 51a UrhG).
 
 ## Tags
 
@@ -136,7 +152,7 @@ Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlag
 | Save Anytime | ja | zwölf Plätze, Schnellspeicher und Autospeicher in eigenem Platz; gesperrt nur während Zwischensequenzen und Gesprächen, das erlaubt Steam |
 | Custom Volume Controls | ja | Gesamt, Musik, Geräusche, Stimmen. Steam empfiehlt zusätzlich einen eigenen Regler für Atmosphäre; die läuft bei uns unter Musik |
 | Adjustable Text Size | ja | große Schrift: 12 auf 15 Pixel bei 640×360, also 45 Pixel bei 1080p (Steam verlangt mindestens 38) |
-| Color Alternatives | ja | Farbenblind-Hilfe mit Namen vor jeder Blase und Formen ● ▲ ■ |
+| Color Alternatives | ja | Farbenblind-Hilfe mit Namen vor jeder Blase und Kennbuchstaben an farbigen Buchsen ([R], [G], [Y]) |
 | Camera Comfort | ja | Bildschirmwackeln aus; die Kamera folgt sonst ruhig |
 | Mouse Only Option | ja | alles mit der Maus |
 | Playable at Your Own Pace | ja | keine Zeitgrenzen bei Rätseln und Gesprächen, Text weiter per Klick; der Zombie-Tanz verlangt Rhythmus, lässt sich nach zwei Fehlversuchen überspringen |

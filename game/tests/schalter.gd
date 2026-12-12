@@ -172,11 +172,19 @@ func _durchlauf(einst) -> void:
 	einst.setze("farbenblind", true)
 	_pruefe(F.mit_sprecher("Opa", "Hallo.") == "Opa: Hallo.", "Hilfe an: Name vor der Sprechblase")
 	_pruefe(
-		F.farbsymbol("rot") == "●" and F.farbsymbol("gruen") == "▲" and F.farbsymbol("gelb") == "■",
-		"Hilfe an: Kreis auf Rot, Dreieck auf Grün, Quadrat auf Gelb wie im Kabelrätsel"
+		(
+			F.farbsymbol("rot") == tr("UI_FARBZEICHEN_ROT")
+			and F.farbsymbol("gruen") == tr("UI_FARBZEICHEN_GRUEN")
+			and F.farbsymbol("gelb") == tr("UI_FARBZEICHEN_GELB")
+			and F.farbsymbol("gelb") != "■"
+		),
+		"Hilfe an: Kennbuchstabe je Farbe, keine Kabelform (Prüffund 391)"
 	)
 	_pruefe(
-		F.mit_farbsymbol("gelb", "UI_W3_BUCHSE_GELB") == "■ " + tr("UI_W3_BUCHSE_GELB"),
+		(
+			F.mit_farbsymbol("gelb", "UI_W3_BUCHSE_GELB")
+			== tr("UI_FARBZEICHEN_GELB") + " " + tr("UI_W3_BUCHSE_GELB")
+		),
 		"Hilfe an: Buchse mit Zeichen davor"
 	)
 	E.history.clear()

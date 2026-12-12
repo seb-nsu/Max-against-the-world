@@ -40,12 +40,13 @@ UI_OBJ_OPAS_ZETTEL,Opas Zettel,Grandpa's note
 UI_ZIEL_P0_P1,Der schlafende Kater,The sleeping cat
 UI_ZIEL_P0_P2,Nur Rauschen,Just static
 UI_ZIEL_P0_P3,Der richtige Kanal,The right channel
-UI_PFOTE,Hilfe-Pfote,Help paw
+UI_PFOTE,Hilfe-Pfote,Paw
+UI_PFOTE_SCHLAEFT,Pixel schläft noch. Frag Opa.,Pixel is still asleep. Ask Grandpa.
 UI_NOTIZBUCH_ZIELE,Ziele,Goals
 UI_NOTIZBUCH_REGELN,Regeln und Passwort-Teile,Rules and password pieces
 UI_NOTIZBUCH_EINKAUF,Pixels Einkaufsliste,Pixel's shopping list
 UI_NOTIZBUCH_ZEIGEN,Zeigen,Show
-UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,Nothing is open right now.
+UI_NOTIZBUCH_LEER,Gerade ist nichts offen.,No outstanding goals at the moment.
 UI_NOTIZBUCH_LEER_REGELN,Noch keine Regeln notiert.,No rules noted yet.
 UI_NOTIZBUCH_LEER_EINKAUF,Thunfisch. Sonst noch nichts.,Tuna. Nothing else yet.
 UI_NB_SATZUNG_1,"§ 1: klein, mittel, groß über die Brücke","Clause 1: little, middle, big across the bridge"
@@ -125,8 +126,8 @@ UI_OBJ_RING_LADEN,Ring-Laden,Ring shop
 UI_OBJ_ERDFLECK,Erdfleck,Patch of soil
 UI_OBJ_BRUNNEN,Brunnen,Well
 UI_OBJ_STATUE,Statue,Statue
-UI_OBJ_DORFBRETT,Dorfbrett,Notice board
-UI_OBJ_DACHBALKEN,Dachbalken,Ceiling beams
+UI_OBJ_DORFBRETT,Dorfbrett,Noticeboard
+UI_OBJ_DACHBALKEN,Dachbalken,Roof beams
 UI_OBJ_TRESEN,Tresen,Bar
 UI_OBJ_FISCHSUPPE,Fischsuppe,Fish soup
 UI_OBJ_FLASCHE_VIELSAFT_LIMO,Vielsaft-Limo,Manyjuice Lemonade
@@ -162,7 +163,7 @@ UI_OBJ_WILDBLUMEN,Wildblumen,Wildflowers
 UI_OBJ_SCHILF,Schilf,Reeds
 UI_OBJ_RUDERBOOT,Ruderboot,Rowing boat
 UI_OBJ_SCHILD_AM_TOR,Schild,Sign
-UI_OBJ_UMZUGSKARTONS,Umzugskartons,Moving boxes
+UI_OBJ_UMZUGSKARTONS,Umzugskartons,Removal boxes
 UI_OBJ_TEPPICH,Teppich,Rug
 UI_OBJ_STOLLENEINGANG,Stolleneingang,Mine entrance
 UI_OBJ_RIESENPILZE,Riesenpilze,Giant mushrooms
@@ -266,7 +267,7 @@ UI_ZIEL_W2_R1,Über den Nil kommen,Get across the Nile
 UI_ZIEL_W2_R2A,Eine Audienz bei Ramses bekommen,Get an audience with Ramses
 UI_ZIEL_W2_R2B,Das Götter-Duell gegen den Hofkater gewinnen,Win the god duel against the court cat
 UI_ZIEL_W2_R3A,Die zwei Schalter im Startbüro austricksen,Outwit the two counters at the registration office
-UI_ZIEL_W2_R3B,Einen Startpass bekommen,Get a starting pass
+UI_ZIEL_W2_R3B,Einen Startpass bekommen,Get an entry pass
 UI_ZIEL_W2_R4,Olivenöl besorgen,Get some olive oil
 UI_ZIEL_W2_R5,Archimedes bei der Krone helfen,Help Archimedes with the crown
 UI_ZIEL_W2_R12,Wettkampftag 1 überstehen,Get through competition day 1
@@ -282,7 +283,7 @@ UI_ZIEL_W2_R11A,Die Siegesparade ordnen,Arrange the victory parade
 UI_ZIEL_W2_R11B,Wein für Ramses auftreiben,Find wine for Ramses
 UI_ZIEL_W3_R1A,"Herausfinden, was ein Mensch hier täte",Find out what a human would do here
 UI_ZIEL_W3_R1B,Den Mensch-Test bestehen,Pass the human test
-UI_ZIEL_W3_R2,An der Nudelbude das Richtige bestellen,Order the right thing at the noodle stand
+UI_ZIEL_W3_R2,An der Nudelbude das Richtige bestellen,Order the right thing at the noodle stall
 UI_ZIEL_W3_R3A,Dem Automaten ein Symptom zeigen,Show the machine a symptom
 UI_ZIEL_W3_R3B,Eine Pastille wählen,Choose a lozenge
 UI_ZIEL_W3_R4,Das Sparschwein der Orakel-Oma bekommen,Get the Oracle Granny's piggy bank
@@ -290,7 +291,7 @@ UI_ZIEL_W3_R5,Durch die verschlossene Tür kommen,Get through the locked door
 UI_ZIEL_W3_R6A,Das Original unter den Klonen finden,Find the original among the clones
 UI_ZIEL_W3_R6B,Die Klone loswerden,Get rid of the clones
 UI_ZIEL_W3_R7A,Einen Ausgang aus dem 50. Stock finden,Find a way out of the 50th floor
-UI_ZIEL_W3_R7B,Die Kabel umstecken (als Pixel),Replug the cables (as Pixel)
+UI_ZIEL_W3_R7B,Die Kabel umstecken (als Pixel),Switch the cables (as Pixel)
 UI_ZIEL_W3_R8,Dem Hausmeister bei seiner Suche helfen,Help the caretaker with his search
 UI_ZIEL_W3_R9A,Ins Labor kommen,Get into the lab
 UI_ZIEL_W3_R9B,Durch Kammer 1 kommen,Get through chamber 1
@@ -305,7 +306,7 @@ UI_PASSWORT_TEIL_KNUDDEL,Knuddel,Cuddles
 UI_PASSWORT_TEIL_PUDDI,Puddi,Pudding
 UI_PASSWORT_TEIL_BAERCHEN,Bärchen,Teddy
 UI_TELEMETRIE_TITEL,Testversion: Darf das Spiel mitschreiben?,Test build: may the game keep a log?
-UI_TELEMETRIE_FRAGE,"Das Spiel kann ein anonymes Protokoll schreiben: welche Räume, wie lange je Rätsel, welche Hinweise, welche Klicks ins Leere. Keine Namen, nichts über dich. Die Datei bleibt auf deinem Rechner, bis du sie selbst schickst. Ändern geht jederzeit in den Einstellungen.","The game can keep an anonymous log: which rooms, how long each puzzle takes, which hints, which clicks hit nothing. No names, nothing about you. The file stays on your computer until you send it yourself. You can change this any time in the settings."
+UI_TELEMETRIE_FRAGE,"Das Spiel kann anonym festhalten, welche Räume du besuchst, wie lange du für jedes Rätsel brauchst, welche Hinweise du nutzt und wann du ins Leere klickst. Dein Name steht nicht im Protokoll. Die Datei bleibt auf deinem Rechner, bis du sie selbst verschickst. Unter Optionen kannst du deine Wahl jederzeit ändern.","The game can anonymously record which rooms you visit, how long each puzzle takes you, which hints you use and when you click on nothing. Your name is not in the log. The file stays on your computer until you send it yourself. You can change your choice any time under Options."
 UI_TELEMETRIE_JA,"Ja, mitschreiben","Yes, keep a log"
 UI_TELEMETRIE_NEIN,Nein danke,No thanks
 UI_TELEMETRIE_DANKE,Danke! Das Protokoll läuft.,Thanks! The log is running.
@@ -319,9 +320,9 @@ UI_TASCHE_PFLICHT,Pflichtfach,Always packed
 UI_TASCHE_WAHL,Zwei Wahlfächer,Two free pockets
 UI_TASCHE_AUSLAGE,Daneben liegt,Also here
 UI_TASCHE_FERTIG,Fertig gepackt,Done packing
-UI_TASCHE_HILFE,Auswählen packt ein oder aus. Ansehen: Pixel fragen.,Select to pack or unpack. Look to ask Pixel.
+UI_TASCHE_HILFE,Wähle einen Gegenstand zum Einpacken oder Auspacken. Mit „Ansehen“ fragst du Pixel danach.,"Select an item to pack or unpack it. Use ""Look at"" to ask Pixel about it."
 UI_SPIELTITEL,Couch Quest,Couch Quest
-UI_SPIELUNTERTITEL,Max gegen die Welten,Max against the worlds
+UI_SPIELUNTERTITEL,Max gegen die Welten,Max against the Worlds
 UI_KANAL,Kanal,Channel
 UI_MENUE_FORTSETZEN,Fortsetzen,Continue
 UI_MENUE_NEUES_SPIEL,Neues Spiel,New game
@@ -333,7 +334,7 @@ UI_MENUE_PAUSE,Pause,Paused
 UI_MENUE_WEITER,Weiterspielen,Resume
 UI_MENUE_HAUPTMENUE,Hauptmenü,Main menu
 UI_MENUE_NEUES_SPIEL_SICHER,Noch mal wählen: Es beginnt ein neues Spiel. Deine Spielstände bleiben erhalten.,Select again to start a new game. Your saved games are kept.
-UI_MENUE_HAUPTMENUE_SICHER,"Noch mal klicken: Was nicht gespeichert ist, geht verloren.",Click again: anything unsaved will be lost.
+UI_MENUE_HAUPTMENUE_SICHER,Wähle noch einmal Hauptmenü. Dabei geht dein ungespeicherter Fortschritt verloren.,Select Main menu again. You'll lose any progress you haven't saved.
 UI_MENUE_ZURUECK,Zurück,Back
 UI_KANAL_FORTSETZEN,"Weiter, wo du aufgehört hast.",Pick up where you left off.
 UI_KANAL_NEUES_SPIEL,"Kein WLAN, ein Dachboden und ein Opa mit einer Erfindung.","No Wi-Fi, an attic and a grandpa with an invention."
@@ -349,21 +350,21 @@ UI_ERR_EMPFANG_TEXT,"Den Prolog beendet, der Fernseher läuft.","Finished the pr
 UI_ERR_ZIEGENFLUESTERER,Ziegenflüsterer,Goat Whisperer
 UI_ERR_ZIEGENFLUESTERER_TEXT,Alle drei Ziegen über die Brücke gebracht.,Got all three goats across the bridge.
 UI_ERR_OHNE_PFOTE_1,Ohne Pfote: Welt 1,No Paw: World 1
-UI_ERR_OHNE_PFOTE_1_TEXT,Welt 1 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 1 without a solution hint from the help paw.
+UI_ERR_OHNE_PFOTE_1_TEXT,Welt 1 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 1 without a solution hint from the Paw.
 UI_ERR_FUENFKAMPF,Fünfkampf,Pentathlon
 UI_ERR_FUENFKAMPF_TEXT,Alle fünf Disziplinen in Welt 2 mit Bestleistung.,All five events in World 2 with a personal best.
 UI_ERR_OHNE_PFOTE_2,Ohne Pfote: Welt 2,No Paw: World 2
-UI_ERR_OHNE_PFOTE_2_TEXT,Welt 2 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 2 without a solution hint from the help paw.
+UI_ERR_OHNE_PFOTE_2_TEXT,Welt 2 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 2 without a solution hint from the Paw.
 UI_ERR_DEJA_VU,Déjà-vu,Déjà Vu
 UI_ERR_DEJA_VU_TEXT,Die Simulation in Welt 3 zum dritten Mal betreten.,Entered the simulation in World 3 for the third time.
 UI_ERR_FREUND_0815,Freund 08/15,Friend 08/15
 UI_ERR_FREUND_0815_TEXT,Modell 08/15 als Freund gewonnen.,Made a friend of Model 08/15.
 UI_ERR_OHNE_PFOTE_3,Ohne Pfote: Welt 3,No Paw: World 3
-UI_ERR_OHNE_PFOTE_3_TEXT,Welt 3 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 3 without a solution hint from the help paw.
+UI_ERR_OHNE_PFOTE_3_TEXT,Welt 3 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 3 without a solution hint from the Paw.
 UI_ERR_ZAPP_MEISTER,Zapp-Meister,Zap Master
 UI_ERR_ZAPP_MEISTER_TEXT,Alle Kanäle der Programmzeitschrift gefunden.,Found every channel in the TV guide.
 UI_ERR_OHNE_PFOTE_4,Ohne Pfote: Welt 4,No Paw: World 4
-UI_ERR_OHNE_PFOTE_4_TEXT,Welt 4 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 4 without a solution hint from the help paw.
+UI_ERR_OHNE_PFOTE_4_TEXT,Welt 4 ohne Lösungs-Hinweis der Hilfe-Pfote geschafft.,Finished World 4 without a solution hint from the Paw.
 UI_ERR_EINKAUFSLISTE,Einkaufsliste komplett,Shopping List Complete
 UI_ERR_EINKAUFSLISTE_TEXT,Alle Wünsche von Pixel stehen im Notizbuch.,All of Pixel's wishes are in the notebook.
 UI_ERR_NEUGIER,Neugier,Curiosity
@@ -371,25 +372,25 @@ UI_ERR_NEUGIER_TEXT,Jede Nahansicht im Spiel geöffnet.,Opened every close-up in
 UI_ERR_WELT_GERETTET,Welt gerettet,World Saved
 UI_ERR_WELT_GERETTET_TEXT,Das Finale gesehen.,Watched the finale.
 UI_EPILEPSIE_TITEL,Bevor es losgeht,Before you start
-UI_EPILEPSIE,"Bei sehr wenigen Menschen können blinkende Lichter oder schnelle Bildwechsel epileptische Anfälle auslösen, auch ohne dass sie vorher davon wussten. Wenn dir beim Spielen schwindelig wird oder du Zuckungen bemerkst, hör sofort auf. In den Optionen unter Barrierefreiheit kannst du Flackern und Bildschirmwackeln abschalten.","In a very small number of people, flashing lights or rapid image changes can trigger epileptic seizures, even if they have never had one before. If you feel dizzy or notice twitching while playing, stop right away. Under Options › Accessibility you can turn off flicker and screen shake."
+UI_EPILEPSIE,"Bei sehr wenigen Menschen können blinkende Lichter oder schnelle Bildwechsel epileptische Anfälle auslösen. Das kann auch passieren, wenn du bisher nichts von dieser Empfindlichkeit wusstest. Wenn dir beim Spielen schwindelig wird oder du Zuckungen bemerkst, hör sofort auf. Unter Optionen › Barrierefreiheit kannst du Flackern reduzieren und Bildschirmwackeln abschalten.","In a very small number of people, flashing lights or rapid image changes can trigger epileptic seizures. This can happen even if you didn't know you were sensitive to these effects. If you feel dizzy or notice twitching while playing, stop right away. Under Options › Accessibility you can reduce flicker and turn off screen shake."
 UI_VERSTANDEN,Verstanden,Got it
 UI_PLATZ_LEER,leer,empty
 UI_PLATZ_NR,Platz %d,Slot %d
 UI_PLATZ_SCHNELL,Schnellspeicher,Quicksave
 UI_PLATZ_AUTO,Autospeicher %d,Autosave %d
-UI_UEBERSCHREIBEN,Belegt. Noch mal klicken zum Überschreiben.,In use. Click again to overwrite.
+UI_UEBERSCHREIBEN,Dieser Platz ist belegt. Zum Überschreiben noch einmal auswählen.,This slot is in use. Select it again to overwrite the save.
 UI_LOESCHEN,Löschen,Delete
 UI_LOESCHEN_ABBRECHEN,Nicht löschen,Don't delete
 UI_LOESCHEN_WAEHLEN,Welchen Spielstand löschen? Platz wählen.,Which save should go? Pick a slot.
-UI_LOESCHEN_SICHER,Wirklich löschen? Noch mal klicken.,Really delete? Click again.
+UI_LOESCHEN_SICHER,Diesen Spielstand wirklich löschen? Zum Bestätigen noch einmal auswählen.,Delete this save? Select it again to confirm.
 UI_GELOESCHT,Spielstand gelöscht,Save deleted
 UI_OPT_AUDIO,Audio,Audio
 UI_OPT_ANZEIGE,Anzeige,Display
 UI_OPT_SPIEL,Spiel,Game
 UI_OPT_STEUERUNG,Steuerung,Controls
 UI_OPT_BARRIEREFREI,Barrierefreiheit,Accessibility
-UI_OPT_LIZENZEN,Lizenzen,Licenses
-UI_OPT_LIZENZEN_HILFE,"Couch Quest nutzt diese freien Teile. Danke an alle, die sie gebaut haben.","Couch Quest uses these free components. Thanks to everyone who built them."
+UI_OPT_LIZENZEN,Lizenzen,Licences
+UI_OPT_LIZENZEN_HILFE,"Couch Quest nutzt diese freien Teile. Danke an alle, die sie gebaut haben.",Couch Quest uses these free components. Thanks to everyone who built them.
 UI_OPT_GESAMT,Gesamtlautstärke,Master volume
 UI_OPT_MUSIK,Musik,Music
 UI_OPT_GERAEUSCHE,Geräusche,Sound effects
@@ -413,7 +414,7 @@ UI_OPT_TEXT_WEITER,Text weiter,Advance text
 UI_OPT_PER_KLICK,per Klick,on click
 UI_OPT_AUTOMATISCH,automatisch,automatically
 UI_OPT_UNTERTITEL,Untertitel,Subtitles
-UI_OPT_UNTERTITEL_HILFE,Zeilen ohne Aufnahme und Lieder behalten ihren Text.,Lines without a recording and songs keep their text.
+UI_OPT_UNTERTITEL_HILFE,"Bei Liedern und bei Zeilen ohne Sprachaufnahme siehst du die Untertitel auch dann, wenn du sie ausschaltest.",Songs and lines without a voice recording still show subtitles when you turn this off.
 UI_OPT_BRABBEL,Brabbel-Laute,Babble voices
 UI_OPT_PLATZHALTER_KLANG,Platzhalter-Töne,Placeholder sounds
 UI_OPT_GROSSE_SCHRIFT,Große Schrift,Large text
@@ -422,7 +423,7 @@ UI_OPT_HOTSPOT_NAMEN,Namen zu den Hotspots zeigen,Show hotspot names
 UI_OPT_WACKELN_AUS,Bildschirmwackeln aus,Screen shake off
 UI_OPT_FLACKERN_REDUZIEREN,Flackern reduzieren,Reduce flicker
 UI_OPT_FARBENBLIND,Farbenblind-Hilfe,Colour-blind aid
-UI_OPT_FARBENBLIND_HILFE,"Name vor jeder Sprechblase, Formen zu den Farben","Speaker names in speech bubbles, shapes next to colours"
+UI_OPT_FARBENBLIND_HILFE,"Name vor jeder Sprechblase, Kennbuchstaben an Farben, Stufen an Graubalken","A name before each speech bubble, a letter beside each colour, levels on grey bars"
 UI_OPT_BLASEN_HINTERGRUND,Hintergrund der Sprechblasen,Speech bubble background
 UI_OPT_RHYTHMUS_UEBERSPRINGEN,Rhythmus-Minispiel überspringen,Skip rhythm minigame
 UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE,Der Zombie-Tanz in Welt 4 gilt sofort als geschafft.,The zombie dance in World 4 counts as won straight away.
@@ -444,7 +445,7 @@ UI_TASTE_SCHNELLSPEICHERN,Schnellspeichern,Quicksave
 UI_TASTE_SCHNELLLADEN,Schnellladen,Quickload
 UI_TASTENAME_SPACE,Leertaste,Space
 UI_TASTENAME_SHIFT,Umschalt,Shift
-UI_TASTENAME_ESCAPE,Esc,Escape
+UI_TASTENAME_ESCAPE,Esc,Esc
 UI_TASTENAME_ENTER,Eingabe,Enter
 UI_TASTENAME_BACKSPACE,Rücktaste,Backspace
 UI_TASTENAME_CTRL,Strg,Ctrl
@@ -452,13 +453,13 @@ UI_TASTENAME_DELETE,Entf,Delete
 UI_TASTENAME_INSERT,Einfg,Insert
 UI_TASTENAME_HOME,Pos1,Home
 UI_TASTENAME_END,Ende,End
-UI_TASTENAME_PAGEUP,Bild auf,PageUp
-UI_TASTENAME_PAGEDOWN,Bild ab,PageDown
+UI_TASTENAME_PAGEUP,Bild auf,Page Up
+UI_TASTENAME_PAGEDOWN,Bild ab,Page Down
 UI_TASTENAME_UP,Pfeil hoch,Up
 UI_TASTENAME_DOWN,Pfeil runter,Down
 UI_TASTENAME_LEFT,Pfeil links,Left
 UI_TASTENAME_RIGHT,Pfeil rechts,Right
-UI_TASTENAME_CAPSLOCK,Feststell,CapsLock
+UI_TASTENAME_CAPSLOCK,Feststell,Caps Lock
 UI_BENUTZEN_MIT,{a} benutzen mit {b},Use {a} with {b}
 UI_RAUM_NIL_DELTA,Nil-Delta,Nile delta
 UI_RAUM_THRONSAAL_RAMSES,Thronsaal,Throne room
@@ -521,7 +522,7 @@ UI_OBJ_HOHE_SAEULE_MIT_ADLER,Säule mit Adler,Eagle column
 UI_OBJ_SANDALE_AUF_DER_SAEULE,Sandale,Sandal
 UI_OBJ_HEUHAUFEN,Heuhaufen,Haystack
 UI_OBJ_VENUSSTATUE,Venusstatue,Statue of Venus
-UI_OBJ_REDNERPULT,Rednerpult,Lectern
+UI_OBJ_REDNERPULT,Rednerpult,Speaker's platform
 UI_OBJ_MARKTSTAENDE,Marktstände,Market stalls
 UI_OBJ_TONNE,Tonne,Barrel
 UI_OBJ_MENGE,Menge,Crowd
@@ -558,7 +559,7 @@ UI_OBJ_WASSERORGEL,Wasserorgel,Water organ
 UI_OBJ_BAUPLAN_DAMPFMASCHINE,Bauplan Dampfmaschine,Steam engine plan
 UI_OBJ_MODELL_SCHIEFER_TURM,Modell,Model
 UI_OBJ_SKIZZE_KUGEL_UND_ZYLINDER,Skizze,Sketch
-UI_OBJ_ZAHNRAEDER,Zahnräder,Gears
+UI_OBJ_ZAHNRAEDER,Zahnräder,Cogwheels
 UI_OBJ_SOCKEL,Sockel,Plinth
 UI_OBJ_BROMBEEREN,Brombeeren,Brambles
 UI_OBJ_ALTE_GRABSTEINE,Alte Grabsteine,Old gravestones
@@ -673,8 +674,8 @@ UI_W2_FELD_4,Feld 4: Höhepunkt,Box 4: Climax
 UI_WELT_2_ENDE,Hier endet diese Fassung. Welt 3 folgt.,This version ends here. World 3 to follow.
 UI_W2_REDEN,Reden,Talk
 UI_WELT_3_ENDE,Hier endet diese Fassung. Welt 4 folgt.,This version ends here. World 4 to follow.
-UI_RAUM_UNTERSTADT_STRASSE,"Unterstadt, Straße","Undertown, street"
-UI_RAUM_APOTHEKENGASSE,Apothekengasse mit Pastillenautomat,Pharmacy alley
+UI_RAUM_UNTERSTADT_STRASSE,"Unterstadt, Straße","Undercity, street"
+UI_RAUM_APOTHEKENGASSE,Apothekengasse mit Pastillenautomat,Pharmacy alley with lozenge machine
 UI_RAUM_WIDERSTANDSBASIS,Widerstandsbasis,Resistance base
 UI_RAUM_KUEHLUNG,Kühlung,Cooling room
 UI_RAUM_LABOREINGANG,Laboreingang,Lab entrance
@@ -697,7 +698,7 @@ UI_OBJ_DECKENLAMPE,Deckenlampe,Ceiling lamp
 UI_OBJ_DECKERT,Deckert,Deckert
 UI_OBJ_EINGANG,Eingang,Entrance
 UI_OBJ_ENDLOS_TREPPE,Endlos-Treppe,Endless staircase
-UI_OBJ_ENERGIEZELLE,Ewige Energiezelle,Eternal energy cell
+UI_OBJ_ENERGIEZELLE,Ewige Energiezelle,Eternal Energy Cell
 UI_OBJ_FARBCODE_AN_DER_WAND,Farbcode an der Wand,Colour code on the wall
 UI_OBJ_FARBCODE_ZETTEL,Farbcode-Zettel,Colour code note
 UI_OBJ_FLUR,Flur,Corridor
@@ -706,7 +707,7 @@ UI_OBJ_GABEL,Gabel,Fork
 UI_OBJ_GANG,Gang,Passage
 UI_OBJ_GARDINEN_UND_FENSTER,Gardinen und Fenster,Curtains and window
 UI_OBJ_GEHWEG,Gehweg,Pavement
-UI_OBJ_GLAESER_AUF_DEM_REGAL,Gläser auf dem Regal,Glasses on the shelf
+UI_OBJ_GLAESER_AUF_DEM_REGAL,Gläser auf dem Regal,Jars on the shelf
 UI_OBJ_GROSSRECHNER,Großrechner,Mainframe
 UI_OBJ_GUMMIHUHN,Gummihuhn,Rubber chicken
 UI_OBJ_HALTERUNG,Halterung,Mount
@@ -737,7 +738,7 @@ UI_OBJ_MORPHAEUS,Morphäus,Morphaeus
 UI_OBJ_MORSE_TABELLE,Morse-Tabelle,Morse table
 UI_OBJ_MUTTI,M.U.T.T.I.,M.O.T.H.E.R.
 UI_OBJ_NEON_PIZZA_PLAKAT,Neon-Pizza-Plakat,Neon pizza poster
-UI_OBJ_NUDELBUDE,Nudelbude,Noodle stand
+UI_OBJ_NUDELBUDE,Nudelbude,Noodle stall
 UI_OBJ_OFEN,Ofen,Oven
 UI_OBJ_OMAS_KEKSE,Omas Kekse,Granny's biscuits
 UI_OBJ_ORAKEL_OMA,Orakel-Oma,Oracle Granny
@@ -748,7 +749,7 @@ UI_OBJ_PASTILLENAUTOMAT,Pastillenautomat,Lozenge machine
 UI_OBJ_PATCH_PANEL,Patch-Panel,Patch panel
 UI_OBJ_PFUETZEN,Pfützen,Puddles
 UI_OBJ_PIEPSI,Piepsi,Piepsi
-UI_OBJ_PINNWAND,Pinnwand,Pinboard
+UI_OBJ_PINNWAND,Pinnwand,Noticeboard
 UI_OBJ_PIZZAKARTONS,Pizzakartons,Pizza boxes
 UI_OBJ_PLAKAT,Plakat M.U.T.T.I.,M.O.T.H.E.R. poster
 UI_OBJ_PLATZ_DES_HAUSMEISTERS,Platz des Hausmeisters,Caretaker's spot
@@ -784,7 +785,7 @@ UI_OBJ_TROPFENDES_ROHR,Tropfendes Rohr,Dripping pipe
 UI_OBJ_TUER,Die Tür,The Door
 UI_OBJ_TUEREN,Türen,Doors
 UI_OBJ_SPARSCHWEIN,Sparschwein,Piggy bank
-UI_OBJ_VORDACH,Vordach,Awning
+UI_OBJ_VORDACH,Vordach,Canopy
 UI_OBJ_WANDLAMPE,Wandlampe,Wall lamp
 UI_OBJ_WANDPLATTEN,Wandplatten,Wall panels
 UI_OBJ_EIERUHR,Eieruhr,Egg timer
@@ -819,15 +820,19 @@ UI_W3_TAUSCH_TUER_HUHN,Tür: verschlossen ↔ Gummihuhn: leicht,Door: locked ↔
 UI_W3_TAUSCH_ZELLE_KEKSE,Energiezelle: heiß ↔ Omas Kekse: kalt,Energy cell: hot ↔ Granny's biscuits: cold
 UI_W3_TAUSCH_ZELLE_MAX,Energiezelle: heiß ↔ Max: müde,Energy cell: hot ↔ Max: tired
 UI_W3_CODE_WAHL_1,Code-Sicht: ein Wort anklicken · Rechtsklick schließt,Code view: click a word · right-click closes
-UI_W3_CODE_WAHL_2,"„%s“ tauschen mit … · Rechtsklick: anderes Wort","Swap “%s” with … · right-click: other word"
+UI_W3_CODE_WAHL_2,„%s“ tauschen mit … · Rechtsklick: anderes Wort,"Swap ""%s"" with … · right-click: other word"
 UI_W3_REGEL_1,Regel 1 vorhalten,Quote rule 1
 UI_W3_REGEL_2,Regel 2 vorhalten,Quote rule 2
 UI_W3_REGEL_3,Regel 3 vorhalten,Quote rule 3
 UI_W3_ZIEL_STADT,Zurück in die Stadt,Back to the city
 UI_W3_ZIEL_LABOR,Ins Labor,Into the lab
-UI_W3_BUCHSE_ROT,Buchse Rot (Kreis),Red socket (circle)
-UI_W3_BUCHSE_GRUEN,Buchse Grün (Dreieck),Green socket (triangle)
-UI_W3_BUCHSE_GELB,Buchse Gelb (Quadrat),Yellow socket (square)
+UI_W3_BUCHSE_ROT,Buchse Rot,Red socket
+UI_W3_BUCHSE_GRUEN,Buchse Grün,Green socket
+UI_W3_BUCHSE_GELB,Buchse Gelb,Yellow socket
+UI_FARBZEICHEN_ROT,[R],[R]
+UI_FARBZEICHEN_GRUEN,[Gr],[G]
+UI_FARBZEICHEN_GELB,[Ge],[Y]
+UI_FARBZEICHEN_BLAU,[B],[B]
 UI_RAUM_TESTBILD,Testbild,Test card
 UI_RAUM_RAUSCHEN,Rauschen zwischen den Sendern,Static between channels
 UI_RAUM_GLUECKSRAD,Glücksrad-Studio,Lucky wheel studio
@@ -853,7 +858,7 @@ UI_OBJ_BANANENSCHALE,Bananenschale,Banana peel
 UI_OBJ_BANANENSCHALE_AUF_MITTERNACHTS_TV,Bananenschale auf Mitternachts-TV,Banana peel on Midnight TV
 UI_OBJ_BANANENSCHALE_IM_COMIC_KANAL,Frische Bananenschale im Comic-Kanal,Fresh banana peel on the comic channel
 UI_OBJ_BANANENSCHALE_IM_KELLER,Bananenschale im Keller,Banana peel in the cellar
-UI_OBJ_BAND_IN_DER_PRESSE,Band in der Presse,Tape in the press
+UI_OBJ_BAND_IN_DER_PRESSE,Band in der Presse,Tape in the compactor
 UI_OBJ_BETTLAKEN,Bettlaken,Bedsheet
 UI_OBJ_BILLIG_FERNBEDIENUNG,Billig-Fernbedienung,Cheap remote
 UI_OBJ_BOTTICHE,Bottiche,Vats
@@ -874,12 +879,19 @@ UI_OBJ_FABRIKARBEITER,Fabrikarbeiter,Factory worker
 UI_OBJ_FBI_AGENT,FBI-Agent,FBI agent
 UI_OBJ_FELSENTHRON,Felsenthron,Rock throne
 UI_OBJ_FLAMINGOS,Flamingos,Flamingos
-UI_OBJ_FLEDERMANN,Fledermann,Fledermann
+UI_OBJ_FLEDERMANN,Fledermann,Batbloke
 UI_OBJ_FLIMMER,Flimmer,Flimmer
 UI_OBJ_FONDUE_KAESE,Fondue-Käse,Fondue cheese
 UI_OBJ_FONDUE_KAESE_AUF_MITTERNACHTS_TV,Fondue-Käse auf Mitternachts-TV,Fondue cheese on Midnight TV
 UI_OBJ_FONDUE_KAESE_IM_COMIC_KANAL,Fondue-Käse im Comic-Kanal,Fondue cheese on the comic channel
 UI_OBJ_GEIER,Geier,Vulture
+UI_W2_NB_DISKUS,"Alle vier befragen (%d von %d), dann anklagen oder Ersatz nehmen","Question all four (%d of %d), then accuse someone or take a substitute"
+UI_W4_NB_COUCHMAGNET,Werbespot: Dr. Werbepause präsentiert den Couch-Magnet 3000,Advert: Dr. Adbreak presents the Couch Magnet 3000
+UI_W4_NB_GENREKETTE,"Grusel, dann Comic: Das verändert Dinge.","Horror first, then comics: that changes things."
+UI_W4_GAST_MITNEHMEN,"Jetzt umschalten: Der Kommissar kommt mit.","Switch channels now: the inspector comes along."
+UI_W4_NB_ALIBIS,Alibis der Verdächtigen:,The suspects' alibis:
+UI_W4_NB_GEPRUEFT,geprüft,checked
+UI_W4_NB_OFFEN,noch offen,still open
 UI_OBJ_GEIST,Geist,Ghost
 UI_OBJ_GEISTER,Geister,Ghosts
 UI_OBJ_GEISTERBILDER_IM_RAUSCHEN,Geisterbilder im Rauschen,Ghost images in the static
@@ -891,7 +903,7 @@ UI_OBJ_GLUECKSRAD,Glücksrad,Lucky wheel
 UI_OBJ_GLUEHBIRNE,Glühbirne,Light bulb
 UI_OBJ_GLUEHBIRNENREIHEN,Glühbirnenreihen,Rows of bulbs
 UI_OBJ_GOLDENES_SOFA,Goldenes Sofa,Golden sofa
-UI_OBJ_GOLDENE_FERNBEDIENUNG,Goldene Fernbedienung,Golden remote
+UI_OBJ_GOLDENE_FERNBEDIENUNG,Goldene Fernbedienung,Golden Remote
 UI_OBJ_GRAEBER,Gräber,Graves
 UI_OBJ_HEBEL,Hebel,Lever
 UI_OBJ_HINTERGRUND,Hintergrund,Backdrop
@@ -901,7 +913,7 @@ UI_OBJ_KAMERA,Kamera,Camera
 UI_OBJ_KANDIDATENPODEST,Kandidatenpodest,Contestant's podium
 UI_OBJ_KAPUTTES_RADIO,Kaputtes Radio,Broken radio
 UI_OBJ_KASSETTEN,Kassetten-Sammlung,Cassette collection
-UI_OBJ_KEKSDOSE,Keksdose,Biscuit tin
+UI_OBJ_KEKSDOSE,Keksdose,Biscuit jar
 UI_OBJ_KELLERFENSTER,Kellerfenster,Cellar window
 UI_OBJ_KETTEN,Ketten,Chains
 UI_OBJ_KIOSK,Kiosk,Kiosk
@@ -915,7 +927,7 @@ UI_OBJ_LATERNE,Laterne,Street lamp
 UI_OBJ_LAUFBAND,Laufband,Conveyor belt
 UI_OBJ_LAUFSTEG,Laufsteg,Catwalk
 UI_OBJ_LEUCHTFLIESEN,Leuchtfliesen,Light-up tiles
-UI_OBJ_LICHTERKETTE,Lichterkette,String lights
+UI_OBJ_LICHTERKETTE,Lichterkette,Fairy lights
 UI_OBJ_LICHTROEHRE,Lichtröhre,Light tube
 UI_OBJ_LICHTROEHRE_DELUXE,Lichtröhre Deluxe,Light tube deluxe
 UI_OBJ_LICHTROEHRE_IM_COMIC_KANAL,Lichtröhre im Comic-Kanal,Light tube on the comic channel
@@ -951,7 +963,7 @@ UI_OBJ_REGIESTUHL,Regiestuhl,Director's chair
 UI_OBJ_ROEHRENFERNSEHER,Röhrenfernseher mit Rauschen,CRT TV with static
 UI_OBJ_SAMTKORDELN,Samtkordeln,Velvet ropes
 UI_OBJ_SCHEINWERFER,Scheinwerfer,Spotlight
-UI_OBJ_SCHERBEN_DER_KEKSDOSE,Scherben der Keksdose,Shards of the biscuit tin
+UI_OBJ_SCHERBEN_DER_KEKSDOSE,Scherben der Keksdose,Shards of the biscuit jar
 UI_OBJ_SICHERHEITSMANN,Sicherheitsmann,Security man
 UI_OBJ_SITCOM_MUTTER,Sitcom-Mutter,Sitcom mum
 UI_OBJ_SITCOM_SOHN,Sitcom-Sohn,Sitcom son
@@ -972,14 +984,14 @@ UI_OBJ_TASTE_UNTERTITEL,Taste Untertitel,Subtitles button
 UI_OBJ_TELEFON_LEUCHTSCHRIFT,Telefon-Leuchtschrift,Neon phone sign
 UI_OBJ_TESTKREIS,Testkreis,Test circle
 UI_OBJ_TROEDEL_EXPERTE,Trödel-Experte,Antiques expert
-UI_OBJ_UMHAENGE_SCHILD_NICHT_DER_FLEDERMANN,Umhänge-Schild „Nicht der Fledermann“,"Sign ""Not the Fledermann"""
+UI_OBJ_UMHAENGE_SCHILD_NICHT_DER_FLEDERMANN,Umhänge-Schild „Nicht der Fledermann“,"Wearable sign reading ""Not the Batbloke"""
 UI_OBJ_VERKETTETE_TUER,Verkettete Tür,Chained door
 UI_OBJ_WAND_MIT_GOLDENEN_SCHALLPLATTEN,Wand mit goldenen Schallplatten,Wall of gold records
 UI_OBJ_WARNSCHILDER,Warnschilder,Warning signs
 UI_OBJ_WASSERLOCH,Wasserloch,Watering hole
 UI_OBJ_WASSERTURM_MIT_SPINNENNETZ,Wasserturm mit Spinnennetz,Water tower with cobweb
 UI_OBJ_WERBEPAUSE,Werbepause,Ad break
-UI_OBJ_WETTKANDIDAT,Wettkandidat,Rival contestant
+UI_OBJ_WETTKANDIDAT,Wettkandidat,Contestant
 UI_OBJ_WOLKENKRATZER,Wolkenkratzer,Skyscrapers
 UI_OBJ_WONDER_WILMA,Wonder-Wilma,Wonder-Wilma
 UI_OBJ_ZAHLENFELD_MIT_CODE,Zahlenfeld mit Code,Keypad
@@ -1007,6 +1019,7 @@ UI_MS_BALKEN_FERTIG,Fertig,Done
 UI_MS_BALKEN_HILFE,"Einen Balken auf einen anderen ziehen oder beide nacheinander anklicken, dann tauschen sie den Platz.","Drag one bar onto another, or click both in turn, and they swap places."
 UI_MS_TANZ_TITEL,Zombie-Tanz,Zombie Dance
 UI_MS_TANZ_HILFE,"Tritt zwischen zwei Schlägen auf: Klick, Leertaste oder A.","Step between two beats: click, space bar or A."
+UI_MS_TANZ_OHNE_RHYTHMUS,Ohne Rhythmus spielen,Play without rhythm
 UI_MS_TANZ_ZAEHLER,Durcheinander,Confusion
 UI_MS_TANZ_EINZAEHLEN,Gleich geht es los …,Here we go …
 UI_RAUM_SUPERMARKT,Supermarkt,Supermarket
@@ -1033,7 +1046,7 @@ UI_FI_TASTE_LAUTER,Lauter,Volume up
 UI_FI_TASTE_PROGRAMM,Programm,Channel
 UI_FI_TASTE_STUMM,Stumm,Mute
 UI_FI_TASTE_ROT,Rote Taste,Red button
-UI_FI_ZELDINA_OFEN,Kannst du die Ofentür aufhebeln?,Can you pry the oven door open?
+UI_FI_ZELDINA_OFEN,Kannst du die Ofentür aufhebeln?,Can you prise the oven door open?
 UI_FI_ROBOTER_LUKE,Kannst du die Luke öffnen?,Can you open the hatch?
 UI_OBJ_PORTALGERAET,Portalgerät,Portal device
 UI_WELTNAME_PROLOG,Opas Dachboden,Grandpa's attic
@@ -1064,7 +1077,7 @@ UI_STEUERHILFE_AUSGANG,Sofort in den nächsten Raum,Go straight to the next room
 UI_STEUERHILFE_ZIEL,dann aufs Ziel klicken (Rechtsklick legt ihn zurück),then click the target (right click puts it back)
 UI_STEUERHILFE_HOTSPOTS,"Halten: alles zeigen, was man anklicken kann",Hold: show everything you can click
 UI_STEUERHILFE_HILFE,"Hilfe, wenn du nicht weiterkommst",Help when you are stuck
-UI_STEUERHILFE_PFOTE_PAD,Hilfe-Pfote,Help paw
+UI_STEUERHILFE_PFOTE_PAD,Hilfe-Pfote,Paw
 UI_STEUERHILFE_PAUSE,"Pausemenü, Szene überspringen","Pause menu, skip a scene"
 UI_STEUERHILFE_ZEIGER,Zeiger bewegen,Move the pointer
 UI_STEUERHILFE_SPRINGEN,Zum nächsten Hotspot springen,Jump to the next hotspot

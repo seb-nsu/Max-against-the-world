@@ -90,6 +90,16 @@ func _foto_raum(ab: String, r: Dictionary) -> Image:
 	if not ResourceLoader.exists(szene):
 		return null
 	_zustand().abschnitt = ab
+	# Welt 3: In Simulation und Labor ist Max ohne Pixel (welt_3.gd, getrennt()); ohne die Ebene
+	# stand der Kater auf den Raumfotos neben ihm (Prüffund 436)
+	if ab == "welt-3":
+		var w3: GDScript = load("res://skripte/welt_3.gd")
+		var ebene := "realitaet"
+		if r.id in w3.SIMULATION:
+			ebene = "simulation"
+		elif r.id in w3.LABOR:
+			ebene = "labor"
+		_zustand().setze_wert("W3_EBENE", ebene)
 	_spiel().herkunft_raum = ""
 	root.get_node("R").goto_room(r.script_name)
 	var da := await _warte_bis(

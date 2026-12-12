@@ -8,6 +8,7 @@ sonder_codes: [WECH, HINT, INV, ABS]
 sonder_sprecher: [NAR]
 # Hilfsschalter und -werte ohne eigenes Rätsel (05-spielsysteme.md, Speichern)
 weitere_schalter:
+  - W1_SMAU_FONDUE           # Humberts Fondue und Zeldinas Antwort (SMAU 0040/0050) gespielt; ohne Zeldina nachgeholt (Prüffund 787)
   - W1_WECHSEL_FREI          # Figurenwechsel freigeschaltet (erstes Betreten der Taverne)
   - W1_ANK_NACHTRAG          # Toadis Weg-Zuruf steht noch aus (nach dem ersten Gang auf dem Dorfplatz, Review 17.11.)
   - W1_TAVERNE_WECHSEL       # Wert: erste Wechsel in der Taverne gespielt (TAV 0080, 0090)

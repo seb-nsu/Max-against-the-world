@@ -231,7 +231,7 @@ Ansehen in der Taverne:
 | W1\_TAV\_MAX\_0200 | Max | Ein Kaminfeuer. Zu Hause läuft das als Zehn-Stunden-Video. | Kamin |
 | W1\_TAV\_MAX\_0205 | Max | Auf dem Sims steht ein Pokal: „Zweiter Platz, Armdrücken gegen Troll.“ Mehr als zwei Teilnehmer hatte das Turnier wohl nicht. | Kamin, zweites Mal |
 | W1\_TAV\_MAX\_0210 | Max | Rostige Schwerter mit Namensschildern: Gerhard, Birgit, Gerhard der Zweite. Humbert hat eindeutig Lieblinge. | Schwerter-Sammlung |
-| W1\_TAV\_MAX\_0215 | Max | Birgit hängt ein Stück höher als die anderen und ist als Einzige poliert. Über Birgit redet hier keiner schlecht. | Schwerter-Sammlung, zweites Mal |
+| W1\_TAV\_MAX\_0215 | Max | Birgit hängt ein Stück höher als die anderen. So blank, dass Gerhard sich drin spiegeln kann. Über Birgit redet hier keiner schlecht. | Schwerter-Sammlung, zweites Mal |
 | W1\_TAV\_MAX\_0220 | Max | Leere Namensschilder. Entweder wartet Humbert auf neue Schwerter, oder er hat die Namen schon und wartet nur noch auf die Schwerter. | Leere Schilder |
 | W1\_TAV\_MAX\_0225 | Max | Auf der Rückseite von einem Schild steht mit Bleistift: „Gerhard der Dritte?“ Er plant voraus. | Leere Schilder, zweites Mal |
 | W1\_TAV\_MAX\_0230 | Max | Eine Laute mit einem Becher davor. Soll ich dem Barden eine Münze reinwerfen? Ich hab genau eine, und die brauch ich noch. | Laute mit Münzbecher; mit Goldmünze |
@@ -664,7 +664,7 @@ Rätsel 6, Teil 2: die sechs Flaschen. Alwins Zettel als Nahansicht, Pixels zwei
 | --- | --- | --- | --- |
 | W1\_HOGG\_ALW\_0610 | Alwin (Zettel) | Sechs Flaschen im Regal, so lautet die Zahl: ein Trank, ein Öl, zweimal Gift, zweimal Saft. Mehr hat mein Regal nie geschafft. | Nahansicht Hinweiszettel, Strophe 1 |
 | W1\_HOGG\_ALW\_0620 | Alwin (Zettel) |  Das Fischöl, das stinkt, steht gleich rechts neben dem Trank. Die zwei Riesen sind gleich bis zum Rand. // Und am Rand des Regals steht nie, was du suchst. Mehr reimt sich nicht, auch wenn du fluchst.  | Nahansicht Hinweiszettel, Strophe 2; Notizbuch trägt die drei Regeln ein |
-| W1\_HOGG\_MAX\_0630 | Max | Rechts daneben. Hoffentlich von mir aus gesehen, sonst werd ich gleich ein Pilz. | Nahansicht, Max |
+| W1\_HOGG\_MAX\_0630 | Max | Rechts daneben, von mir aus gesehen. Meint Alwin das andersrum, werd ich auf der Stelle zum Pilz. | Nahansicht, Max |
 | W1\_HOGG\_PIX\_0640 | Pixel | Brennnessel. So riechen Pflanzen, wenn sie beleidigt sind, und diese hier ist sehr beleidigt. | Pixel schnuppert: Flasche 1 |
 | W1\_HOGG\_PIX\_0650 | Pixel | Pilz, und zwar bitter. Wer das trinkt, wird selbst einer. // Ich habe das soeben erfunden und bin mir trotzdem vollkommen sicher. | Pixel schnuppert: Flasche 2 |
 | W1\_HOGG\_PIX\_0660 | Pixel | Zitrone und Honig. Dahinter kommt noch etwas, das mir nicht gefällt. Das könnte alles Mögliche sein. // Ich lege mich nicht fest. Das machen nur Hunde. | Pixel schnuppert: Flasche 3 |
@@ -780,7 +780,7 @@ Rätsel 3, dritte Ziege: Der Ziegenfell-Vorleger kommt auf Pixel. Danach Rätsel
 | W1\_BRUE\_WAL\_0460 | Waldemar | … Ich prüfe. // Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen. | blättert im Regelbuch |
 | W1\_BRUE\_MAX\_0465 | Max | Erst an der Brücke. Bis dahin hätte Pixel es dreimal abgeschüttelt. | Ziegenfell-Vorleger auf Pixel, nicht an der Troll-Brücke |
 | W1\_BRUE\_MAX\_0467 | Max | Die braucht kein Kostüm. Mir fehlt die kleine Ziege, nicht noch eine große. | Ziegenfell-Vorleger auf XXL-Ziege |
-| W1\_BRUE\_MAX\_0470 | Max | Ich hab zwei Ziegen und einen Kater. Der Troll will aber drei Ziegen, also fehlt mir entweder eine Ziege oder ein Teppich. | Benutzen: Ziege, bevor alle drei da sind |
+| W1\_BRUE\_MAX\_0470 | Max | Der Troll will drei Ziegen, und so viele hab ich noch nicht. Mir fehlt noch was mit Hörnern. Oder wenigstens mit Fell. | Benutzen: Ziege, bevor alle drei da sind |
 | W1\_BRUE\_WAL\_0480 | Waldemar | HALT! Paragraf eins! Der Kleine zuerst! Alle zurück auf Anfang! | falsche Ziege zuerst; Ziegen kehren um |
 | W1\_BRUE\_WAL\_0490 | Waldemar | HALT! Nach dem Kleinen der Mittlere! Nicht der Große! Wir sind hier in einem Märchen! | falsche Reihenfolge an zweiter Stelle |
 | W1\_BRUE\_PIX\_0500 | Pixel | Ich gehe. Auf allen vieren. In einem Teppich. // Wenn das irgendjemand filmt, wechsle ich den Haushalt, und zwar noch heute. | Pixel-Ziege betritt die Brücke |
@@ -941,7 +941,7 @@ Gespräch mit Rotkäppchen:
 | W1\_WALD\_MAX\_0230 | Max | Kann ich eine Flasche Ketchup haben? | Option Rotkäppchen (bleibt) |
 | W1\_WALD\_ROT\_0240 | Rotkäppchen | Der ist für die Goblins. Die bestellen jede Woche Ketchup und nie Pommes. Nimm eine, die merken's nicht. Die zählen in Fackeln. | gibt den Ketchup frei |
 | W1\_WALD\_MAX\_0241 | Max | Die Goblins zählen in Fackeln? |  |
-| W1\_WALD\_ROT\_0242 | Rotkäppchen | Sie haben nur eine. Also zählen sie bis eins, dann ist es dunkel, und sie fangen von vorne an. | Hinweis R10 |
+| W1\_WALD\_ROT\_0242 | Rotkäppchen | Sie haben nur eine, die noch richtig brennt. Also zählen sie bis eins, dann ist es dunkel, und sie fangen von vorne an. | Hinweis R10 |
 | W1\_WALD\_MAX\_0250 | Max | Hast du keine Angst vor dem Wolf? | Option Rotkäppchen |
 | W1\_WALD\_ROT\_0260 | Rotkäppchen | Welcher Wolf? Ach, der. Der ist Kunde. Bestellt immer Nachthemden in Oma-Größe. Ich frag nicht. Trinkgeld stimmt. |  |
 | W1\_WALD\_MAX\_0770 | Max | Und die Großmutter? |  |
@@ -1183,7 +1183,7 @@ Weg A: Leuchttrank und Ketchup. Fehlversuche inklusive.
 | W1\_BERG\_GRI\_0550 | Grimmzahn | Jetzt der Vertrag. Blut. Hier unten, neben dem Kreuz. | hält den Tarifvertrag hin |
 | W1\_BERG\_GRI\_0560 | Grimmzahn | Erst Licht, dann Blut. Wir sind traditionell. | Ketchup auf Grimmzahn vor dem Leuchttrank |
 | W1\_BERG\_MAX\_0570 | Max | Unterschrift. In Rot, schön dickflüssig. Solange keiner dran riecht, passt das. | Ketchup auf Tarifvertrag |
-| W1\_BERG\_GRI\_0580 | Grimmzahn | Riecht nach … Sieg. Angenommen! | schnuppert, unterschreibt selbst mit dem Daumen, den er nicht hat |
+| W1\_BERG\_GRI\_0580 | Grimmzahn | Riecht nach … Sieg. Angenommen! | schnuppert, unterschreibt sichtbar mit dem wiedergefundenen Daumen (0520, Prüffund 252) |
 | W1\_BERG\_PIX\_0590 | Pixel | Er hat Ketchup als Blut akzeptiert. // Ich habe gerade mehr Respekt vor Goblins verloren, als ich jemals hatte, und das ist eine beachtliche Leistung. | Weg A gewählt; weiter mit 0610 |
 | W1\_BERG\_GRI\_0600 | Grimmzahn | Fisch? Wir sind Goblins, keine Möwen. | Thunfischdose auf Grimmzahn |
 | W1\_BERG\_GRI\_0605 | Grimmzahn | Ein Zauberstab! Zauberer! Noch so einer! Weg damit, ich hab schlechte Erfahrungen! | Kochlöffel-Zauberstab auf Grimmzahn |
@@ -1234,14 +1234,14 @@ Rätsel 11, Teil 2. Drei verzauberte Besen fegen feste Routen (gerade, Zickzack,
 | W1\_TURM\_MAX\_0095 | Max | Die Besen sind verzaubert. Jetzt müsste ein alter Meister mit Hut reinkommen und „Halt“ rufen. Kommt aber keiner. | Ansehen: Besen, zweites Mal |
 | W1\_TURM\_PIX\_0100 | Pixel | Er sieht mich an. Genauer gesagt sieht er mein Fell an. // Ich fühle mich gleichzeitig wie Beute und wie Werkzeug, und keins von beidem steht mir. | Ansehen: Besen, Pixel |
 | W1\_TURM\_PIX\_0105 | Pixel | Er hat schon wieder mein Fell angesehen. Wenn er mich erwischt, bin ich danach sehr glatt. // Und sehr wütend. Ich weiß nicht, welches von beiden ihm mehr Sorgen machen sollte. | Ansehen: Besen, Pixel, zweites Mal |
-| W1\_TURM\_MAX\_0110 | Max | Eine Wendeltreppe nach oben. Die Besen lassen keinen durch, nicht mal Zeldina mit ihrem Karton. | Ansehen: Treppe nach oben; vor Lösung |
+| W1\_TURM\_MAX\_0110 | Max | Eine Wendeltreppe nach oben. Die Besen lassen keinen durch, nicht mal Zeldina mit ihrem Karton. | Ansehen: Treppe nach oben; vor Lösung, mit Zeldina |
 | W1\_TURM\_MAX\_0115 | Max | Auf der dritten Stufe sitzt ein Besen und guckt runter. Er hält Wache, mit Borsten. | Ansehen: Treppe nach oben, zweites Mal; vor Lösung |
 | W1\_TURM\_MAX\_0120 | Max | Eine Tür, einen Spalt offen. Eine Abstellkammer, also genau da, wo Gerümpel hingehört. Oder Besen. | Ansehen: Kammertür |
 | W1\_TURM\_MAX\_0125 | Max | Durch den Spalt seh ich Staub, sehr viel Staub. Die Kammer ist eine einzige Einladung für alles, was fegt. | Ansehen: Kammertür, zweites Mal |
 | W1\_TURM\_MAX\_0130 | Max | Die Treppe zurück ins Bergwerk. Da unten singen sie immer noch. | Ansehen: Kellertreppe |
 | W1\_TURM\_MAX\_0135 | Max | Von unten hört man ein leises, aber eindeutiges „Hei-ho“. Die singen jetzt bezahlt. | Ansehen: Kellertreppe, zweites Mal |
 | W1\_TURM\_MAX\_0140 | Max | Ich hab keine Haare zum Verlieren. Also schon, aber nicht so viele, und nicht so freiwillig. | Max benutzt Kreuzung |
-| W1\_TURM\_PIX\_0150 | Pixel | Wechsel zu mir. Ich habe Haare, ich habe Würde, // und für diese Aufgabe opfere ich genau eines von beiden. Rate, welches. Kleiner Hinweis: Es ist nicht die Würde. | nach 0140; Hinweis |
+| W1\_TURM\_PIX\_0150 | Pixel | Wechsle zu mir. Ich habe Haare, ich habe Würde, // und für diese Aufgabe opfere ich genau eines von beiden. Rate, welches. Kleiner Hinweis: Es ist nicht die Würde. | nach 0140; Hinweis |
 | W1\_TURM\_NAR\_0160 | – | Ein Besen erwischt Max und fegt ihn in einem Schwung zurück zur Treppe. | Besen trifft Max |
 | W1\_TURM\_PIX\_0170 | Pixel | Du wurdest gefegt, junger Mann. Wie Staub. // Ich habe nichts dagegen unternommen, weil es sehr lehrreich war. Für mich. | nach 0160, erstes Mal |
 | W1\_TURM\_PIX\_0180 | Pixel | Schon wieder. Du bist der am häufigsten gefegte Mensch dieser Welt. // Das ist ein Titel. Kein schöner, aber immerhin einer. | nach 0160, ab dem zweiten Mal |
@@ -1274,7 +1274,7 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_SMA\_0010 | Smaugi | Nicht anfassen! Das … das ist alles noch gut. | Szene, Ankunft; Staubwedel erhoben |
 | W1\_SMAU\_MAX\_0020 | Max | Ein Drache mit Kopftuch, der vor einem Haufen Gerümpel sitzt. Das hab ich mir anders vorgestellt. |  |
 | W1\_SMAU\_SMA\_0030 | Smaugi | Seit die Besen da sind, finde ich alles. Das ist noch schlimmer. | seufzt, Rauchwölkchen |
-| W1\_SMAU\_HUM\_0040 | Humbert | Fondue-Lieferung für eine Einweihung! Wer hat bestellt? | kommt die Treppe hoch, Topf in den Armen |
+| W1\_SMAU\_HUM\_0040 | Humbert | Fondue-Lieferung für eine Einweihung! Wer hat bestellt? | kommt die Treppe hoch, Topf in den Armen; mit 0050 nur, wenn Zeldina da ist, sonst beim ersten Betreten danach (Prüffund 787) |
 | W1\_SMAU\_ZEL\_0050 | Zeldina | Ich. Vorsichtshalber. |  |
 | W1\_SMAU\_GRI\_0060 | Grimmzahn | Ich besichtige meinen Arbeitsplatz. Es ist eine Katastrophe. Ich liebe sie. | Weg B |
 | W1\_SMAU\_GRI\_0070 | Grimmzahn | Keiner hat mich gefragt! Ich beschwere mich trotzdem. Formal. Schriftlich. Mit Ketchup. | Weg A |
@@ -1285,8 +1285,9 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_PIX\_0095 | Pixel | Ich habe darüber nachgedacht. Drei Minuten sind zu lang, zweieinhalb sind richtig. // Ich bin Feinschmecker, und Feinschmecker irren sich nur beim Essen anderer Leute. | Ansehen: Drachenei, Pixel, zweites Mal; Andeutung Finale |
 | W1\_SMAU\_MAX\_0100 | Max | Gold, haufenweise. Und er sitzt darauf, als wäre es ein Sitzsack. | Ansehen: Goldhaufen |
 | W1\_SMAU\_MAX\_0105 | Max | Eine Münze rollt den Haufen runter, und Smaugi zuckt. Ich wette, er zählt sie sogar im Schlaf. | Ansehen: Goldhaufen, zweites Mal |
-| W1\_SMAU\_MAX\_0110 | Max | Ein schiefer Kronleuchter. Zeldina misst schon die Decke aus. | Ansehen: Kronleuchter |
-| W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal |
+| W1\_SMAU\_MAX\_0110 | Max | Ein schiefer Kronleuchter. Zeldina misst schon die Decke aus. | Ansehen: Kronleuchter, mit Zeldina |
+| W1\_SMAU\_MAX\_0108 | Max | Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch. | Ansehen: Kronleuchter, ohne Zeldina |
+| W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal, mit Zeldina |
 | W1\_SMAU\_MAX\_0120 | Max | Ein Bündel rostiger Schwerter ohne Namen. Für Humbert wäre das ein Tierheim voller Welpen. | Ansehen: Schwerter-Bündel |
 | W1\_SMAU\_MAX\_0125 | Max | An einem Schwert hängt noch ein Preisschild: „Wie neu.“ Es ist nicht wie neu, es ist wie alt. | Ansehen: Schwerter-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0130 | Max | Alte Fackeln, ausgebrannt. Für die Goblins sind die trotzdem noch besser als ihre eigenen. | Ansehen: Fackel-Bündel |
@@ -1478,7 +1479,7 @@ Zeilen, die in jedem Raum von Welt 1 gelten: beim Wechsel zwischen Max und Pixel
 | W1\_WECH\_MAX\_0104 | Max | Ich sag lieber nichts. Der sucht sowieso schon einen Schuldigen. | Max spricht den Schwan an |
 | W1\_WECH\_MAX\_0106 | Max | Pixel. Seit wir im Fernseher sind, tut er, als wär das hier sein Revier. Zu Hause macht er das allerdings auch. | Max sieht Pixel an (Welt 1, überall) |
 | W1\_WECH\_MAX\_0108 | Max | Pixel lässt sich nicht kraulen. Er hat zu tun, sagt er. Was genau, sagt er nicht. | Max klickt Pixel an (Welt 1, ohne Gegenstand) |
-| W1\_WECH\_PIX\_0110 | Pixel | Ich rede nicht mit Menschen, ich lasse mich von ihnen kommentieren. // Wechsel zu Max, wenn du Wörter brauchst. Er hat welche, wenn auch keine besonders schönen. | Pixel redet mit einer Figur ohne eigene Pixel-Zeile |
+| W1\_WECH\_PIX\_0110 | Pixel | Ich rede nicht mit Menschen, ich lasse mich von ihnen kommentieren. // Wechsle zu Max, wenn du Wörter brauchst. Er hat welche, wenn auch keine besonders schönen. | Pixel redet mit einer Figur ohne eigene Pixel-Zeile |
 
 ## 15b. Inventar ansehen (INV)
 
@@ -1563,8 +1564,8 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | ID | Sprecher | Text | Schritt |
 | --- | --- | --- | --- |
 | W1\_HINT\_PIX\_0111 | Pixel | Die Wirtskatze lässt dich nicht an den Topf. Sie braucht Ablenkung. // Charmante Ablenkung. Ich nenne keine Namen, aber einer davon fängt mit P an. | R1a, Stufe 1 |
-| W1\_HINT\_PIX\_0121 | Pixel | Ich könnte mit Minka reden, unter Katzen sozusagen. Wechsel zu mir, falls du dich traust. | R1a, Stufe 2 |
-| W1\_HINT\_PIX\_0131 | Pixel | Wechsel zu mir und sprich mit Minka. Ich locke sie raus. Mein Charme ist eine Naturgewalt. | R1a, Stufe 3 |
+| W1\_HINT\_PIX\_0121 | Pixel | Ich könnte mit Minka reden, unter Katzen sozusagen. Wechsle zu mir, falls du dich traust. | R1a, Stufe 2 |
+| W1\_HINT\_PIX\_0131 | Pixel | Wechsle zu mir und sprich mit Minka. Ich locke sie raus. Mein Charme ist eine Naturgewalt. | R1a, Stufe 3 |
 | W1\_HINT\_PIX\_0112 | Pixel | Der Wirt klebt am Topf wie ich an der Heizung. Er braucht einen Grund zu gehen. // Einen, der möglichst weit weg liegt. Möglichst tief unten. | R1b, Stufe 1 |
 | W1\_HINT\_PIX\_0122 | Pixel | Wirf einen Blick auf die Weinkarte. Da steht etwas, das ganz hinten im Keller liegt. | R1b, Stufe 2 |
 | W1\_HINT\_PIX\_0132 | Pixel | Bestell den Jahrgang Schicksalsberg. Den holt er aus dem Keller, und das dauert. | R1b, Stufe 3 |
@@ -1606,17 +1607,18 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0820 | Pixel | Pflanzen und gießen. Zum Gießen braucht es den Eimer vom Brunnen. Mit Wasser drin, wenn man ihn hineinhält. | R8, Stufe 2 |
 | W1\_HINT\_PIX\_0830 | Pixel | Bohne in den Erdfleck, Eimer am Brunnen füllen, Wasser auf die Bohne. Dann klettern. Du. Ich werde getragen. | R8, Stufe 3 |
 | W1\_HINT\_PIX\_0910 | Pixel | Die Maklerin will Provision. Feilschen bringt nichts, Haustiere bringen Zuschläge. Sie will etwas verkaufen. Gib ihr etwas zu verkaufen. | R9, Stufe 1 |
-| W1\_HINT\_PIX\_0920 | Pixel | Du hast einen Steckbrief in der Tasche. Eine Maklerin liest so etwas als Exposé. | R9, Stufe 2 |
+| W1\_HINT\_PIX\_0920 | Pixel | Du hast einen Steckbrief in der Tasche. Eine Maklerin liest so etwas als Exposé. | R9, Stufe 2; nur HAT\_STECKBRIEF |
+| W1\_HINT\_PIX\_0925 | Pixel | Am Dorfbrett hängt ein Steckbrief mit Adresse. Eine Maklerin liest so etwas als Exposé. | R9, Stufe 2; ohne HAT\_STECKBRIEF |
 | W1\_HINT\_PIX\_0930 | Pixel | Zeig der Maklerin Moderworts Steckbrief und preis ihr den Turm an. Sieben Stockwerke, Turmlage. Ich sage so etwas nie wieder. | R9, Stufe 3 |
 | W1\_HINT\_PIX\_1010 | Pixel | Die Goblins wollen Licht und eine Unterschrift. Oder eine Karriere. Grimmzahn ist käuflich, nur nicht mit Geld. | R10, Stufe 1 |
 | W1\_HINT\_PIX\_1020 | Pixel | Weg eins: Der Leuchttrank aus Hoggelwarz ist eine Fackel, und Ketchup sieht aus wie Blut. Weg zwei: Zeldina braucht einen Hausmeister. | R10, Stufe 2 |
-| W1\_HINT\_PIX\_1030 | Pixel | Gib Grimmzahn den Leuchttrank und unterschreib den Vertrag mit Ketchup. Oder biete ihm mit Zeldina den Hausmeisterposten an. Eins reicht. | R10, Stufe 3 |
+| W1\_HINT\_PIX\_1030 | Pixel | Gib Grimmzahn den Leuchttrank und unterschreib den Vertrag mit Ketchup. Oder biete ihm mit Zeldina den Hausmeisterposten an. Eins reicht. // Den Ketchup hat Rotkäppchen am Lieferkarren im Zauberwald. Frag sie vorher, sie ist da eigen. | R10, Stufe 3 |
 | W1\_HINT\_PIX\_1111 | Pixel | Vier Teile, eine Reihenfolge. Jeder Fundort verrät, was an was hängt. Schau ins Notizbuch, nicht in die Luft. | R11 Teil 1, Stufe 1 |
 | W1\_HINT\_PIX\_1121 | Pixel | Mo ist der Anfang, sagt Zeldina. Jeder Fundort hängt ein Stück an ein anderes. // Das Zeugnis und das Lied verbinden die Mitte, und die Wand verrät, was am Ende steht. | R11 Teil 1, Stufe 2 |
 | W1\_HINT\_PIX\_1131 | Pixel | Mo-Knuddel-Puddi-Bärchen. Sag es der Tür. Sag es nie mir. | R11 Teil 1, Stufe 3 |
 | W1\_HINT\_PIX\_1112 | Pixel | Drei Besen, drei Routen. Sie fegen, was sich bewegt. Am liebsten Haare. Ich habe Haare. Ich sehe, worauf das hinausläuft. | R11 Teil 2, Stufe 1 |
-| W1\_HINT\_PIX\_1122 | Pixel | Wechsel zu mir und such die Stellen, wo sich die Fliesenwege kreuzen. Eine pro Route. Dort schüttle ich mich. Unter Protest. | R11 Teil 2, Stufe 2 |
-| W1\_HINT\_PIX\_1132 | Pixel | Wechsel zu mir und klick die drei Kreuzungen an. Die Besen rennen in die Kammer, du machst die Tür zu. Und du kaufst mir eine Bürste. | R11 Teil 2, Stufe 3 |
+| W1\_HINT\_PIX\_1122 | Pixel | Wechsle zu mir und such die Stellen, wo sich die Fliesenwege kreuzen. Eine pro Route. Dort schüttle ich mich. Unter Protest. | R11 Teil 2, Stufe 2 |
+| W1\_HINT\_PIX\_1132 | Pixel | Wechsle zu mir und klick die drei Kreuzungen an. Die Besen rennen in die Kammer, du machst die Tür zu. Und du kaufst mir eine Bürste. | R11 Teil 2, Stufe 3 |
 | W1\_HINT\_PIX\_1210 | Pixel | Smaugi gibt nichts her, außer jemand braucht es wirklich. // Und hier stehen drei Leute herum, die ziemlich dringend etwas brauchen. Mich ausgenommen, ich brauche nur Fisch. | R12, Stufe 1 |
 | W1\_HINT\_PIX\_1220 | Pixel | Humbert sammelt Schwerter, Grimmzahn braucht Fackeln, Zeldina will einen Kronleuchter. Smaugis Haufen hat alle drei. | R12, Stufe 2 |
 | W1\_HINT\_PIX\_1230 | Pixel | Schwerter zu Humbert, Fackeln zu Grimmzahn, Kronleuchter zu Zeldina. Dann gibt er das Ei. Und ich will es weich. | R12, Stufe 3 |
@@ -1626,7 +1628,7 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_0010 | Pixel | Gerade ist nichts offen. Geh irgendwohin, wo du noch nicht warst, // oder dorthin, wo es etwas zu essen gibt. Beides zählt, aber das Zweite zählt mehr. | kein offener Schritt in Welt 1 |
 | W1\_HINT\_PIX\_0020 | Pixel | Wir sind hier fremd. Fremde fragen im Märchen immer zuerst in der Taverne. // Außerdem riecht es da nach Essen. | Wegweiser: Taverne noch nie betreten |
 | W1\_HINT\_PIX\_0030 | Pixel | Die Brücke ist frei. Dahinter fängt der Zauberwald an. Ich gehe da nicht gern rein, aber du hast ja mich. | Wegweiser: Zauberwald noch nie betreten, nach Rätsel 4 |
-| W1\_HINT\_PIX\_0040 | Pixel | Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Kletter. | Wegweiser: Luftschloss noch nie betreten, nach Rätsel 8 |
+| W1\_HINT\_PIX\_0040 | Pixel | Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Klettere. | Wegweiser: Luftschloss noch nie betreten, nach Rätsel 8 |
 | W1\_HINT\_PIX\_0050 | Pixel | Hinter dem Zauberwald klopft und flucht es. Goblins. Goblins haben immer ein Problem, bei dem man ihnen helfen soll. | Wegweiser: Bergwerk noch nie betreten, nach Rätsel 9 |
 | W1\_HINT\_PIX\_0060 | Pixel | Das Bergwerk hat einen Hinterausgang, und der führt natürlich direkt unter den Dunklen Turm. | Wegweiser: Turmkeller noch nie betreten, nach Rätsel 10 |
 | W1\_HINT\_PIX\_9995 | Pixel | Ich überlege noch. Hier hat sogar das Nachdenken eine Satzung. Paragraf eins: nicht drängeln. | Wartezeile, nächste Stufe noch gesperrt |

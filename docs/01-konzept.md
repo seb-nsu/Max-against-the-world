@@ -6,7 +6,7 @@ Nov 4, 2026 · @Sebastian
 
 ## Überblick
 
-Titel: Couch Quest – Max against the worlds (festgelegt am 9. November 2026). Ein Point-and-Click-Adventure mit eingestreuten Minispielen: Ein ganz normaler Junge reist durch vier Welten, sammelt vier legendäre Gegenstände und erfährt am Ende, wofür sie wirklich gebraucht werden. Der Humor ist trocken und selbstironisch, wie bei *Simon the Sorcerer*, und Anspielungen sind Bonus, nie Pflicht zum Verständnis.
+Titel: Couch Quest – Max against the Worlds (festgelegt am 9. November 2026). Ein Point-and-Click-Adventure mit eingestreuten Minispielen: Ein ganz normaler Junge reist durch vier Welten, sammelt vier legendäre Gegenstände und erfährt am Ende, wofür sie wirklich gebraucht werden. Der Humor ist trocken und selbstironisch, wie bei *Simon the Sorcerer*, und Anspielungen sind Bonus, nie Pflicht zum Verständnis.
 
 | Element | Idee (Arbeitstitel) |
 | --- | --- |
@@ -365,7 +365,7 @@ Ergebnis einer Online-Recherche, keine Rechtsberatung. § 51a UrhG erlaubt Karik
 | Leonidas der Lautstarke | 300 (Warner), historische Figur | Historischer Name frei; das Design war die Filmfigur | Bleibt, Design geändert (Grafik Welt 2) |
 | M.U.T.T.I. | GLaDOS (Valve) | Eigener Name, eigenes Design (Küchenmaschine) | Bleibt |
 | Frisbee | Marke von Wham-O | Markenname als Gattungsbegriff | Ersetzt durch „Wurfscheibe“ |
-| Couch Quest – Max against the worlds | Titel des Spiels | Titel festgelegt am 9. November 2026; Websuche ohne Spiel gleichen Namens, Registersuche in DPMA und EUIPO macht Sebastian | Aufgabe in [Produktion](03-produktion.md) |
+| Couch Quest – Max against the Worlds | Titel des Spiels | Titel festgelegt am 9. November 2026; Websuche ohne Spiel gleichen Namens, Registersuche in DPMA und EUIPO macht Sebastian | Aufgabe in [Produktion](03-produktion.md) |
 | Kommissar (Welt 4, Tiertort Savanne) | Columbo (Universal) | Kein Name übernommen; Anspielung nur über Regenmantel und „Nur noch eine Frage“-Haltung | Bleibt. Zwei eigene Merkmale: Glatze mit grauem Haarkranz und dicker grauer Walrossschnurrbart; beiger Regenmantel über braunem Anzug mit schmaler Krawatte, kurze Zigarre (Grafik Welt 4, mit „Not a likeness of any real actor“) |
 | FBI-Agent (Welt 4) | Akte X (20th Television) | Kein Name übernommen; Anspielung über Genre und Ausrüstung | Bleibt. Eigene Merkmale: roter Bürstenschnitt, Sommersprossen, dunkle Augenringe; langer grauer Trenchcoat, lockere Krawatte, piepsendes Gerät mit grünem Licht (Grafik Welt 4) |
 

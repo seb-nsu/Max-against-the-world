@@ -64,6 +64,8 @@ var _letzter_zuruf := ""
 ## Läuft gerade ein Zuruf (Pixel oder Max nach ZURUF_NACH s ohne Eingabe)? Solange zählt die Ruhe
 ## nicht weiter, damit sich keine Zurufe stapeln (Review 21.11., R5-W2-21).
 var zuruf_laeuft := false
+## Höchstzahl Sprechblasen für den nächsten sagen()-Aufruf (0 = alle), gesetzt von z_erste()
+var _blasen_grenze := 0
 var _zuruf_zeile := ""
 var _zuruf_abbruch := false
 var _ruhe := 0.0
@@ -289,7 +291,11 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	CQEffekte.zeilen_bild(zeile)
 	await CQGestenEinsatz.zeile(zeile)
 	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
-	for b in blasen(zeile):
+	var liste := blasen(zeile)
+	if _blasen_grenze > 0:
+		liste = liste.slice(0, _blasen_grenze)
+		_blasen_grenze = 0
+	for b in liste:
 		if ist_zuruf and _zuruf_abbruch:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
 		protokoll.append(b)
@@ -553,6 +559,14 @@ func sagen_eintrag(e: Dictionary) -> void:
 ## Kurzform für Szenen: Spiel.z("OPA", "P0_DACH_OPA_0010")
 func z(kuerzel: String, zeile: String) -> Callable:
 	return func(): await sagen(kuerzel, zeile)
+
+
+## Wie z(), aber nur die erste Sprechblase einer Kaskade (Prüffund 19: Pixel wacht vom Duft der
+## Tasse auf, die Frage nach der Dose in 0340_2 passt dann nicht).
+func z_erste(kuerzel: String, zeile: String) -> Callable:
+	return func():
+		_blasen_grenze = 1
+		await sagen(kuerzel, zeile)
 
 
 ## Spricht eine Figur, die nicht im Raum steht (Opa „von oben“ im Wohnzimmer), wird sie
@@ -1805,6 +1819,11 @@ func zapp_bildschirm() -> Vector2:
 ## Ende des Prologs: Max wird in den Fernseher gesaugt (Platzhalter-Übergang) und landet in
 ## Welt 1 auf dem Dorfplatz (Ankunft, skript/welt-1.md Abschnitt 1).
 func prolog_beenden() -> void:
+	# Prüffund 86: W1_THRO_MAX_0600 („zurück holt uns der Werbeblock“) braucht Opas Erklärung; wer
+	# weder die Opa-Option 1310 noch den Drehknopf vor P2 hatte, hört sie vor der Abreise.
+	if not Zustand.ist("P0_WERBEBLOCK_GEHOERT"):
+		Zustand.setze("P0_WERBEBLOCK_GEHOERT")
+		await szene([z("MAX", "P0_DACH_MAX_1310"), z("OPA", "P0_DACH_OPA_1320")])
 	Klang.geraeusch("zappomat_sog")
 	if not testmodus:
 		await _abreise()

@@ -191,7 +191,7 @@ func _hauptmenue(spiel, einst) -> void:
 		"Zeigertext als ganzer Satz (GD-P-02): " + satz
 	)
 	TranslationServer.set_locale("en")
-	pruefe(opt_skript.tasten_text("Escape") == "Escape", "Tastennamen englisch unverändert")
+	pruefe(opt_skript.tasten_text("Escape") == "Esc", "Tastennamen englisch")
 	satz = zeiger.zeigertext("Use UI_OBJ_ZEUGNIS with UI_OBJ_MODERWORT")
 	pruefe(satz == "Use Mouldword's school report with Mouldword", "Zeigertext englisch: " + satz)
 	TranslationServer.set_locale(sprache_vorher)

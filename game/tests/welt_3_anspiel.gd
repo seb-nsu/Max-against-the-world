@@ -163,22 +163,22 @@ func _durchlauf() -> void:
 		not _hat("blaue_pastille"), "Die blaue Pastille bleibt nach der Wahl zurück (W3-R02-03)"
 	)
 
-	# R5: Die Glasfläche (Ausgang zum Büroturm) zählt wie die Tür (W3-R06-01): zweimal ansehen schaltet
-	# frei, und die Code-Sicht öffnet sich gleich. Per Maus (W3-03): zwei Wörter am selben Ding kosten
+	# R5: Die Glasfläche (Ausgang zum Büroturm) zählt wie die Tür (W3-R06-01): einmal ansehen schaltet
+	# frei (Prüffund 76), und die Code-Sicht öffnet sich gleich. Per Maus (W3-03): zwei Wörter am selben Ding kosten
 	# nichts, Rechtsklick nimmt das erste Wort zurück, dann ein Fehltausch mit Pointe (grau ↔ rot).
 	_leeren()
-	await _ansehen("ausgang_buero_50")
-	_pruefe(
-		_gesagt("W3_SIM_MAX_0260") and not Z.ist("W3_CODE_SICHT"),
-		"Glasfläche, erstes Mal: Zeile des Ausgangs"
-	)
 	await _code_sicht(
 		func(): await _objekt("ausgang_buero_50").on_right_click(),
 		["tuer:verschlossen", "rechts", "tuer:verschlossen", "tuer:grau", "tuer:grau", "auto:rot"]
 	)
 	_pruefe(
-		Z.ist("W3_CODE_SICHT") and _gesagt("W3_TUER_MAX_0150") and _gesagt("W3_TUER_MAX_0180"),
-		"Glasfläche, zweites Mal: Code-Sicht frei und gleich offen, mit Einführung"
+		(
+			_gesagt("W3_SIM_MAX_0260")
+			and Z.ist("W3_CODE_SICHT")
+			and _gesagt("W3_TUER_MAX_0150")
+			and _gesagt("W3_TUER_MAX_0180")
+		),
+		"Glasfläche, erstes Mal: Zeile des Ausgangs, dann Code-Sicht frei und offen (Prüffund 76)"
 	)
 	_pruefe(
 		(

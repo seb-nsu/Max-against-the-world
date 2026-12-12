@@ -438,7 +438,8 @@
    "ziel": "Die Testkammern, Kammer 1",
    "raum": "testkammer_1",
    "offen_wenn": [
-    "R9a"
+    "R9a",
+    "R5"
    ],
    "offen_wenn_eins_von": [],
    "geloest_schalter": [

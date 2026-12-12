@@ -6203,12 +6203,7 @@
        "blasen": [
         "W4_ARCH_MAX_0070"
        ],
-       "bedingung": [
-        {
-         "art": "nach",
-         "raetsel": "R7"
-        }
-       ]
+       "bedingung_text": "nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397"
       },
       {
        "zeile": "W4_ARCH_MAX_0075",
@@ -6216,12 +6211,7 @@
        "blasen": [
         "W4_ARCH_MAX_0075"
        ],
-       "bedingung": [
-        {
-         "art": "nach",
-         "raetsel": "R7"
-        }
-       ],
+       "bedingung_text": "nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397",
        "mal": 2
       },
       {
@@ -6230,12 +6220,7 @@
        "blasen": [
         "W4_ARCH_MAX_0090"
        ],
-       "bedingung": [
-        {
-         "art": "vor",
-         "raetsel": "R7"
-        }
-       ]
+       "bedingung_text": "vor Opas Antwort zu Zappmann (Nachricht 2), Prüffund 397"
       },
       {
        "zeile": "W4_ARCH_MAX_0095",
@@ -6243,12 +6228,7 @@
        "blasen": [
         "W4_ARCH_MAX_0095"
        ],
-       "bedingung": [
-        {
-         "art": "vor",
-         "raetsel": "R7"
-        }
-       ],
+       "bedingung_text": "vor Opas Antwort zu Zappmann (Nachricht 2), Prüffund 397",
        "mal": 2
       }
      ]
@@ -6278,12 +6258,7 @@
       "blasen": [
        "W4_ARCH_MAX_0080"
       ],
-      "bedingung": [
-       {
-        "art": "nach",
-        "raetsel": "R7"
-       }
-      ]
+      "bedingung_text": "nach Opas Antwort zu Zappmann (Nachricht 2) oder R7, Prüffund 397"
      }
     }
    ],
@@ -8146,10 +8121,21 @@
    "icons": {},
    "ansehen": [
     {
+     "zeile": "W4_STUD_PIX_0420",
+     "sprecher": "PIX",
+     "blasen": [
+      "W4_STUD_PIX_0420",
+      "W4_STUD_PIX_0420_2"
+     ],
+     "bedingung_text": "direkt nach 0435 (einmalig, Regeln Welt 4, Prüffund 435: nicht mehr in der Siegszene), Pixel-Andeutung",
+     "mal": 2
+    },
+    {
      "zeile": "W4_STUD_MAX_0430",
      "sprecher": "MAX",
      "blasen": [
-      "W4_STUD_MAX_0430"
+      "W4_STUD_MAX_0430",
+      "W4_STUD_MAX_0430_2"
      ]
     },
     {

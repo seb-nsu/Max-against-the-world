@@ -471,7 +471,7 @@ func p1_loesen() -> void:
 			Spiel.z("PIX", "P0_DACH_PIX_0310"),
 			Spiel.z("PIX", "P0_DACH_PIX_0320"),
 			Spiel.z("MAX", "P0_DACH_MAX_0330"),
-			Spiel.z("PIX", "P0_DACH_PIX_0340"),
+			Spiel.z_erste("PIX", "P0_DACH_PIX_0340"),  # ohne 0340_2: es gibt keine Dose (Prüffund 19)
 		]
 	if schritte.is_empty():
 		schritte = [_pixel_wacht_auf]  # schlief nach dem Blech wieder: hebt den Kopf zur Tasse
