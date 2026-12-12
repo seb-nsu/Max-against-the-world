@@ -1,0 +1,597 @@
+Firefox  about:blank
+
+         Du bist erfahrene:r Producer:in und Lektor:in für Adventure-
+         Spiele und prüfst die Arbeit eines Kolle
+
+         https://gemini.google.com/app/f9d01210c6eb579f
+
+         User prompt: Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele und prüfst die Arbeit eines Kollegen. Er hat Prüfberichte
+         zweier KI-Modelle (Codex und Gemini) zu einem deutschen Point-and-Click-Adventure zusammengeführt, jeden Fund beurteilt und dem
+         Entwickler eine Empfehlung gegeben. Deine Aufgabe: Finde, wo er falsch liegt. Sei streng und konkret. Lob brauche ich nicht. Ich schicke dir
+         die Tabelle in Durchgängen mit dem passenden Material; prüfe nur, was angehängt ist, und sag am Ende, welcher Durchgang fertig ist. ##
+         Das Spiel „Couch Quest – Max against the Worlds“, Point-and-Click im Stil der 1990er, Pixel-Art 640 × 360. Max, 16, reist mit Opas
+         sprechendem Kater Pixel durch einen alten Fernseher in vier Welten. Deutsch ist die Hauptsprache, Englisch (britisch) die zweite. Beide
+         Sprachen sind voll vertont (rund 6.600 Aufnahmen je Sprache). Geplant: Steam-Seite und Demo aus Prolog und Welt 1, danach Release.
+         Einzelentwickler mit KI-Werkzeugen. ## So liest du die Tabelle Eine Zeile je Fund. Funde, die beide Modelle an derselben Stelle zum selben
+         Problem hatten, stehen als eine Zeile mit Quelle „beide“. | Spalte | Bedeutung | | :--- | :--- | | Nr | laufende Nummer, nenne sie in jeder Antwort
+         | | Bereich, Auftrag, Abschnitt | Spiel, Rätsel, Skript, Sprache, Grafik; Auftrag 1 bis 5; Prolog, Welt 1 usw. | | Ort_IDs | Zeilen-IDs,
+         Rätselnummern oder Bilddateien | | Quelle | Codex, Gemini oder beide | | Codex_Schwere, Gemini_Schwere | wie die Modelle den Fund
+         eingestuft haben | | Befund | was falsch sein soll | | Urteil | berechtigt, teilweise (Kern stimmt, Schwere oder Vorschlag daneben),
+         Geschmack, falsch | | Empfehlung, Prio | umsetzen (A = vor Steam-Seite und Demo, B = vor Release, C = Feinschliff), prüfen (der
+         Entwickler entscheidet), nicht umsetzen | | Aenderung | konkreter Vorschlag, bei Text mit neuem Wortlaut | | Text_IDs, Vertonung_DE,
+         Vertonung_EN, Zeichen_neu | welche Zeilen sich ändern und wie viele Aufnahmen neu nötig sind | | Grafik | Layout (nur Position oder
+         Größe), nachbessern, neu | | Code, Aufwand | nötige Codeänderung; S unter 15 Minuten, M bis 2 Stunden, L mehr | Funde mit Quelle
+         „Gemini“ können aus einem früheren Chat von dir stammen. Verteidige sie nicht aus Prinzip, prüfe sie wie alle anderen. ## Was du prüfst 1.
+         **Urteil:** Ist der Fund am Material wirklich so? Stimmt das Zitat, gibt es die Stelle, das Bilddetail, die Bedingung im Rätsel? Wurde ein
+         echter Fehler als „Geschmack“ oder „falsch“ abgetan, oder ein Geschmacksurteil zum Fehler gemacht? 2. **Empfehlung und Priorität:**
+         Lohnt die Änderung den Aufwand? Gehört sie wirklich vor die Demo (A), vor den Release (B) oder ist sie Feinschliff (C)? Fehlt bei „nicht
+         umsetzen“ etwas, das Spieler stören wird? 3. **Vorschlag:** Ist die Änderung besser als das Original? Geht eine Pointe, ein Wortspiel oder
+         eine Anspielung verloren? Passt sie zur Figur und zum Glossar? Gibt es eine einfachere Lösung (zum Beispiel per Code statt
+         Neuaufnahme)? 4. **Folgen:** Fehlen betroffene IDs (gleiche Begriffe an anderer Stelle, Oberflächentexte, Hinweise der Hilfe-Pfote)?
+         Stimmen die Zahlen zur Neuvertonung grob? Ist „Layout“ wirklich nur ein Layout-Wert, oder muss das Bild geändert werden? 5. **Abgleich:**
+         Sind zwei Zeilen in Wahrheit derselbe Fund (doppelt gezählt) oder widersprechen sich zwei Empfehlungen? 6. **Lücken:** Siehst du im
+         angehängten Material einen schweren Fehler, den keine Zeile nennt? Nur Fehler, die ein Spieler bemerkt oder die ein Rätsel unlösbar
+         machen. Höchstens fünf je Durchgang. ## Feste Regeln 1. **Jede Abweichung nennt die Nr und belegt sie am Material** (wörtliches Zitat
+         mit ID, Rätselschritt oder Bildstelle). Ohne Beleg zählt sie nicht. 2. **Nur abweichen, wenn du es begründen kannst.** Zeilen, bei denen du
+         zustimmst, nennst du nicht einzeln; zähle sie nur. 3. **Text nie kürzen.** Ist eine Zeile zu lang, schlag eine Teilung mit `//` vor. Keine Pointe
+         darf verloren gehen; zweite Sätze nicht glatter machen. 4. **Jede Textänderung heißt neu vertonen** in einer oder beiden Sprachen. Was
+         funktioniert, bleibt. 5. Was im Glossar steht, ist richtig. Die Simulation in Welt 3, die Sitcom und der Comic-Kanal in Welt 4 sind bewusst flach
+         oder künstlich gezeichnet. 6. Hinweise der Hilfe-Pfote haben Folgeblasen (`_2`, `_3`), die im Spiel mitlaufen, auch wenn eine Datei nur die
+         erste zeigt. „offen wenn“ verlangt, dass ein Gegenstand erreichbar ist, nicht, dass Max ihn besitzt. 7. Eigene Texte ohne Gedankenstriche als
+         Satzzeichen und ohne Schablonen („nicht X, sondern Y“, Dreierreihen). ## Ausgabe pro Durchgang 1. **Zusammenfassung in höchstens 6
+         Sätzen:** Wie verlässlich ist die Tabelle in diesem Durchgang? Wo liegt sie systematisch daneben (zu streng, zu nachsichtig, Prioritäten
+         verschoben)? 2. **Zählung:** Zahl der Zeilen, denen du zustimmst, und Zahl der Abweichungen je Art (Urteil, Empfehlung/Prio, Vorschlag,
+         Folgen, Abgleich). 3. **Abweichungstabelle**, sortiert nach Wichtigkeit: | Nr | Art (1–5) | Tabelle sagt | Du sagst | Beleg (Zitat mit ID oder
+         Bildstelle) | Neue Empfehlung und Prio | Besserer Vorschlag (falls nötig) | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | 4. **Lücken:** höchstens fünf
+         neue schwere Funde mit Beleg, in derselben Form wie die Tabelle (Ort, Befund, Empfehlung, Prio, Folgen). Nach dem letzten Durchgang
+         zusätzlich ein **Schlussurteil in höchstens 8 Sätzen:** Kann der Entwickler die Prio-A- und Prio-B-Liste so umsetzen? Welche drei
+         Empfehlungen würdest du vor allem ändern? Stimmt die Einschätzung zu Kosten und Aufwand in
+         `UEBERSICHT_FOLGEN_UND_KOSTEN.md` grob? Wenn du nicht alles in einer Antwort schaffst, hör nach einer vollständigen
+         Tabellenzeile auf und schreib, mit welcher Nr du weitermachst.
+
+         Response: 1. Zusammenfassung
+
+         Die Tabelle sortiert das Grundrauschen der beiden KI-Berichte solide aus, patzt jedoch mehrfach an spielentscheidenden Stellen im
+         Detailabgleich mit den Skripten. Schwer wiegen falsche Sachbehauptungen zum Ebenen- und Szenenablauf: In Nr 655 wird die
+         Apothekengasse fälschlich in die Simulation verlegt, und in Nr 266 sowie Nr 427 verlangen die Code-Vorschläge Aktionen nach dem Beginn
+         reiner Endsequenzen. Systematisch daneben liegt die Priorisierung für den Demo-Umfang, da berechtigte Kontinuitätsfehler und
+         Rätselspoiler in Prolog und Welt 1 erst in Prio B oder C landen. Bei den Textvorschlägen überschreitet die Tabelle wiederholt das Blasenlimit
+         von rund 120 Zeichen ohne Trennung per //, während betroffene Folgezeilen oder Hinweise fehlen. Zudem widerspricht sich der Umgang
+         mit den Final-Spoilern, weil explizite Geburtstags- und Ofenhinweise (Nr 645 und 663) auf „nicht umsetzen“ stehen, während schwächere
+         Andeutungen im Prüf-Cluster bleiben.
+
+         2. Zählung
+
+             • Geprüfte Zeilen insgesamt: 143
+
+             • Zustimmung: 118 Zeilen
+
+             • Abweichungen: 25 Zeilen (Mehrfachnennung der Arten bei kombinierten Fehlern)
+
+                     ◦ Art 1 (Urteil): 4
+
+                     ◦ Art 2 (Empfehlung/Prio): 12
+
+                     ◦ Art 3 (Vorschlag): 16
+
+                     ◦ Art 4 (Folgen): 7
+
+                     ◦ Art 5 (Abgleich): 2
+
+1 von 7  11.12.2026, 22:11
+Firefox                                                                                                                                         about:blank
+
+         3. Abweichungstabelle
+
+                 Art                      Du sagst              Beleg (Zitat mit ID oder Bildstelle)    Neue        Besserer Vorschlag
+         Nr (1 Tabelle sagt                                                                             Empfehlung  (falls nötig)
+                                                                                                        und Prio
+                 bis
+                 5)
+
+         655 1,      falsch; nicht        Berechtigter          4_welt_3.md, Abschnitt 4: „Ebene:       umsetzen,   Die Kekstüte erst in der
+                 2   umsetzen („die       Logikfehler. Die      Realität.“ W3_APO_MOR_0420: „reicht     Prio B      Simulation (Küche der
+                     Gasse liegt in der   Apothekengasse        eine Tüte Kekse“; W3_APO_PIX_0450:                  Orakel-Oma) übergeben
+                 2,  Simulation“)         liegt laut Skript     „Kekse. In einer Tüte.“ Erst danach                 lassen und
+         266 3,                           ausdrücklich in der   W3_APO_MAX_0580 (rote Pastille) und                 W3_APO_MOR_0420 bis
+                                          Realität. Max         Abschnitt 5: „Szene beim ersten                     0450 dorthin verlagern
+                 4                        bekommt dort vor      Eintritt in die Simulation.“ Später                 (sowie
+                                          dem Schlucken der     W3_BAS_KAL_0120: „Drüben Kekse                      W3_KUCH_ORA_0270
+                                          roten Pastille Kekse  für Menschen, hier Kekse für … na                   anpassen). So bleibt der
+                                          für Menschen, die     ja.“                                                Verwandlungs-Gag in der
+                                          nach der Rückkehr                                                         Basis
+                                          in dieselbe Realität                                                      (W3_BAS_NAR_0070)
+                                          (Basis) plötzlich                                                         logisch sauber.
+                                          Hundekuchen sind.
+                                                                                                                    FI_HINT_PIX_0200 und
+                     teilweise;           Der Code-             6_zwischenspiele_und_finale.md,         umsetzen,   FI_HINT_PIX_0220
+                     umsetzen, Prio C;    Vorschlag macht       Abschnitt 8: FI_AUFL_OPA_0330 liegt     Prio B      spoilerfrei umformulieren
+                     nur Code (Hinweis    die gesamte Bonus-    in der durchlaufenden Auflösungs-                   (2 DE / 2 EN). 0200:
+                     erst nach            Hinweiskette          Szene, danach kommt Oma                             „Unten steht deine
+                                          unerreichbar, weil    (FI_AUFL_NAR_0390),                                 Großmutter vor der Tür. //
+                     FI_AUFL_OPA_0330     nach                  FI_AUFL_MAX_0510 überreicht die                     Mit leeren Händen lässt
+                     freischalten), 0                           Kekse „automatisch nach 0500“, dann                 man sie besser nicht
+                     Aufnahmen            FI_AUFL_OPA_0330      Wechsel ins Wohnzimmer                              herein. Sagt man.“ 0220:
+                                          keine Rückkehr zur    (0550/0555). FI_HINT_PIX_0220:                      „Benutz die Fundkiste
+                                          Fundkiste mehr        „Den Rest erledigt der Geburtstag.“                 und nimm die Tüte mit.
+                                          möglich ist.                                                              Den Rest erledigt deine
+                                          Außerdem spoilert                                                         Großmutter. Ich schaue
+                                          auch                                                                      dabei weg.“
+
+                                          FI_HINT_PIX_0220                                                          Per Code entweder bei
+                                          den Geburtstag; als                                                       0340 nur Blase 1 spielen
+                                          Final-Spoiler gehört                                                      (0340_2 zusammen mit
+                                          der Fund vor den                                                          0350 bis 0366
+                                          Release (Prio B).                                                         überspringen) oder das
+                                                                                                                    Umfüllen
+         19 3        berechtigt;          Der Ablauf erzeugt    P0_DACH_PIX_0340: „Der redet seit       umsetzen,   (P0_INV_MAX_0072) erst
+                     umsetzen, Prio A;    einen hörbaren        Jahren. Es hat ihm bisher bloß          Prio A      nach P0_PIXEL_GEWECKT
+                     0290 bis 0340        Anschlussfehler,      niemand zugehört, und das trage ich                 erlauben und vorher
+                     abspielen, 0350 bis  weil                  keinem nach. Fast keinem. // Aber                   P0_INV_MAX_0070
+                     0366 überspringen,                         genug von mir. Ist das Thunfisch in                 („Thunfisch in Opas
+                     dann 0367/0368       P0_DACH_PIX_0340      Lake oder in Öl?“ Direkt danach                     Teetasse? So tief bin ich
+                                          in der zweiten        P0_DACH_MAX_0367: „Bitte sehr:                      noch nicht gesunken.“)
+                                          Blase direkt nach     Thunfisch an kaltem Tee, serviert in                abspielen. Beides kostet
+                                          Lake oder Öl fragt    Opas Teetasse.“                                     0 Aufnahmen.
+                                          und 0367 diese
+                                          Frage ignoriert.                                                          Cicero snobistisch über
+                                                                                                                    praktischen Alltagskram
+         87 3        berechtigt;          Der Vorschlag         W2_RING_MAX_0110: „Außer dem            umsetzen,   spotten lassen, sodass
+                     umsetzen, Prio B;    widerspricht sich im  Kalender, der Fußbodenheizung und       Prio B      ihn genau die
+                                          eigenen Satz. Der     dem Beton?“ W2_RING_CIC_0120:                       handwerklichen
+                     W2_RING_CIC_0050     Römer Cicero sagt     „Der Kalender … gut, der Kalender.                  Leistungen Roms treffen.
+                     ändern zu „Was hat   „Nichts!“ über Rom    Und die Fußbodenheizung. Aber                       DE: „Wir Römer brachten
+                     Rom dir je           und preist Rom im     sonst? Sonst!“                                      Geist, Recht und große
+                     gegeben, das du zu   nächsten Satz,                                                            Worte! Mit profanem
+                     würdigen wüsstest?   sodass Max'                                                               Alltagskram geben wir
+                     Nichts! Wir Römer    Aufzählung                                                                uns gar nicht ab!“ EN:
+                     brachten Ordnung,    römischer                                                                 „We Romans brought
+                     Recht und Größe!“    Erfindungen (0110)                                                        intellect, law and grand
+                                          und Ciceros „Aber                                                         words! We don't stoop to
+                                          sonst?“ (0120)                                                            mundane everyday
+                                          weiterhin unlogisch                                                       contraptions!“
+                                          bleiben.
+                                                                                                                    Statt 1320 isoliert
+         86 2, berechtigt;                Der Fehler betrifft P0_DACH_OPA_1320: „Ein Fernseher, umsetzen,           einzuschieben, vor der
+                                                                                                                    Abreise nur den
+         3 umsetzen, Prio B; den Übergang von der dich dahin schickt, wo die                            Prio A      vollständigen Rückweg-
+                                                                                                                    Hinweis einbauen:
+                     P0_DACH_OPA_1320 Prolog zu Welt 1          Sendung spielt. Zurück holt dich der
+
+                     ohne Frage vor der und damit die           Werbeblock, und frag mich bitte nicht,
+
+                     ersten Reise         Demo (Prio A).        warum.“ W1_THRO_MAX_0600: „Opa
+
+2 von 7                                                                                                             11.12.2026, 22:11
+Firefox                                                                                                                                             about:blank
+
+                 Art                    Du sagst                Beleg (Zitat mit ID oder Bildstelle)    Neue          Besserer Vorschlag
+         Nr (1 Tabelle sagt                                                                             Empfehlung    (falls nötig)
+                                                                                                        und Prio
+                 bis
+                 5)                     Zudem ist               hat gesagt, zurück holt uns der                       Entweder
+                                                                Werbeblock.“                                          P0_DACH_OPA_0845 um
+                        abspielen       P0_DACH_OPA_1320                                                              den Werbeblock-Satz
+                                        eine verblose                                                                 ergänzen (1 DE / 1 EN)
+                                        Antwort auf die                                                               oder per Code
+                                        Frage 1310 („Was                                                              P0_DACH_MAX_1310 und
+                                        genau ist der Zapp-                                                           1320 gemeinsam
+                                        O-Mat?“) und hängt                                                            abspielen, falls noch
+                                        allein abgespielt                                                             ungehört.
+                                        grammatisch in der
+                                        Luft.
+
+         85 2       berechtigt;         Der Prolog ist          P0_INV_MAX_0020: „Leer. Pixel hat       umsetzen,     Vorschlag der Tabelle
+                    umsetzen, Prio B    Bestandteil der         sie so blank geleckt, dass ich mich     Prio A        übernehmen (93
+                                        Demo. Ein direkter      nicht traue, sie zu spülen.“ gegen                    Zeichen, passt).
+                                        Kontinuitätsfehler      P0_DACH_PIX_0360: „Aus dem Blech
+                                        im ersten Tutorial-     esse ich nicht, das liegt unter meinem
+                                        Rätsel (P1) darf        Niveau.“
+                                        nicht erst nach der
+                                        Demo behoben
+                                        werden.
+
+         255 2      berechtigt;         Die Zeile steht in      W1_BRUE_MAX_0470: „Ich hab zwei         umsetzen,     Vorschlag der Tabelle
+                    umsetzen, Prio C    Welt 1 (Demo),          Ziegen und einen Kater. Der Troll will  Prio A        übernehmen.
+                                        behauptet bei nur       aber drei Ziegen, also fehlt mir
+                                        einer Ziege falsch      entweder eine Ziege oder ein
+                                        „Ich hab zwei           Teppich.“ (Auslöser: „Benutzen:
+                                        Ziegen“ und verrät      Ziege, bevor alle drei da sind“)
+                                        der Spielerin
+                                        ungefragt die
+                                        Lösung („oder ein
+                                        Teppich“). Das ist
+                                        ein Demo-
+                                        Rätselfehler, kein
+                                        später Feinschliff.
+
+         254 3,     berechtigt;         „herausragend           W1_HOGG_MAX_0890: „Bei Betragen         umsetzen,     Bubble 1 DE: „Bei
+                 4  umsetzen, Prio C;   höflich“ bricht die     steht eine Eins mit Sternchen, und      Prio C (Prio  Betragen steht eine Eins
+                    Bubble 1 ändern zu  Pointe von Bubble       unten drunter: ‚herausragend böse‘. //  A, falls      mit Sternchen, und unten
+                    „herausragend       2, da ein Dunkler       Das hätte er sich einrahmen können,     Grafik        drunter: ‚herausragend
+                    höflich“; keine     Lord sich kein Lob      wenn da nicht ‚Mo-Knuddel‘ stünde.“     geändert      furchteinflößend‘.“ EN:
+                    Grafikfolgen        für Höflichkeit         Auslöser: „öffnet die Nahansicht“       wird)         „Conduct: top marks with
+                                        einrahmen würde.                                                              a star, and underneath:
+                                        Zudem fehlt der                                                               'outstandingly terrifying'.“
+                                        Abgleich mit der                                                              Zusätzlich prüfen, ob der
+                                        Zeugnis-Nahansicht                                                            Text auf der Nahansicht-
+                                        (öffnet die                                                                   Grafik steht.
+                                        Nahansicht).
+
+         248 3,     berechtigt;         Wenn Max die Tür        FI_AUFL_HAU_0020: „Druck normal.        umsetzen,     Entweder den Kochlöffel
+                 4  umsetzen, Prio C;   trotz                   Ich lasse jetzt los. Servus, Tür.“      Prio C        bei W3_FREUND_0815 erst
+                    Kochlöffel-Lösung                           (Auslöser: nur W3_FREUND_0815);                       nach 08/15s Einsatz mit
+                    0140/0150 auch mit  W3_FREUND_0815          FI_AUFL_NAR_0030: „Der Kochlöffel                     0160 quittieren (vorher
+                    W3_FREUND_0815      mit dem Kochlöffel      fällt aus der Tür…“ (Auslöser: ohne                   allgemeine Ersatzzeile
+                    zulassen            sichert, spielt in der  W3_FREUND_0815)                                       aus SYS_ERS ausgeben)
+                                        Auflösung trotzdem                                                            oder für
+                                                                                                                      FI_AUFL_HAU_0020/0030
+                                        FI_AUFL_HAU_0020                                                              und FI_HINT_PIX_0080
+                                        (08/15 lässt die Tür                                                          bis 0110 einen eigenen
+                                        los), weil die                                                                Lösungs-Schalter
+                                        Auflösung nur                                                                 einführen.
+
+                                        W3_FREUND_0815
+                                        abfragt. Außerdem
+                                        entwertet der
+                                        Vorschlag die
+                                        Belohnung für das
+                                        Ölen in Welt 3.
+
+         90 3       berechtigt;         Der Vorschlag           W4_STUD_ZAP_0390: „Sie gehört           umsetzen,     Mit // teilen und
+                    umsetzen, Prio B;   sprengt mit 169         einem alten Mann, den ich von früher    Prio B        Zappmanns Hinweis
+                    neuer Text für      Zeichen ohne //         kenne. Sag ihm … sag ihm, 1977 ist                    respektieren: „Die
+                                        das Blasenlimit von     verziehen.“ Limit laut 1_prolog.md:                   Goldene Fernbedienung.
+                    W4_STUD_MAX_0430    etwa 120 Zeichen.       „etwa 120 Zeichen; ‚//‘ trennt in                     Schwer, glänzend und
+                    mit 169 Zeichen     Inhaltlich wirkt        Folgeblasen“.                                         das edelste Stück
+                    ohne //             „Komisch nur, dass                                                            Fernsehtechnik, das ich
+                                        die Tasten genau                                                              je in der Hand hatte. //
+                                        so liegen wie bei                                                             Kein Wunder, dass Opa
+
+3 von 7                                                                                                               11.12.2026, 22:11
+Firefox                                                                                                                                          about:blank
+
+                 Art                    Du sagst                Beleg (Zitat mit ID oder Bildstelle)       Neue        Besserer Vorschlag
+         Nr (1 Tabelle sagt                                                                                Empfehlung  (falls nötig)
+                                                                                                           und Prio
+                 bis
+                 5)
+
+                                        Opa“ seltsam, weil                                                             die unbedingt
+                                        Zappmann drei                                                                  zurückwollte.“
+                                        Zeilen zuvor schon
+                                        gesagt hat, dass sie
+                                        Opa gehört.
+
+         415 1,     teilweise; prüfen;  Die Prämisse ist        3_welt_2.md, Abschnitt 4: „Szene,          umsetzen,   Per Code beide
+                 3  nur                 falsch.                 läuft beim ersten Betreten des Nil-        Prio C      Reihenfolgen absichern:
+                                                                Deltas nach der ersten Fährfahrt.“                     War 0330 schon dran,
+                    W2_BUER_HER_0332    W2_NIL_HER_0970         W2_NIL_HER_0975: „statt 0970 bis                       am Nil 0970 bis 0990
+                    nach 0970 („weil    läuft erst beim         0990, wenn Max den Startpass schon                     überspringen (Hermes
+                    0970 zuerst         Zurückkehren ins        hat“                                                   eilt nach 0960 weiter);
+                    kommt“)             Nil-Delta nach der                                                             war 0970 schon dran,
+                                        ersten Fährfahrt.
+                                        Wer zuerst nach                                                                W2_BUER_HER_0332
+                                        Olympia fährt und                                                              spielen.
+                                        ins Startbüro geht,
+                                        hört 0330 zuerst
+                                        und ohne Startpass
+                                        danach 0970. Der
+                                        Fund ist berechtigt,
+                                        und die Lösung
+                                        braucht beide
+                                        Richtungen.
+
+         427 2,     Geschmack;          Nach                    FI_WOHN_OPA_0340: „Max. Das                nicht       Keine Änderung.
+                 3  prüfen; Code:                               Passwort. Du hast es ja gar nicht          umsetzen
+                    0340/0350 nur bei   FI_WOHN_MAX_0310        genommen.“ (Regie: „hält den Zettel
+                    erneutem Ansehen    („Ich hol sie.“) gibt   noch in der Luft“);
+                    des Zettels         es keine freie          FI_WOHN_MAX_0350: „zieht die Jacke
+                    abspielen           Spielphase mehr, in     an“; FI_WOHN_NAR_0320 bis 0410
+                                        der Max den Zettel      laufen direkt weiter.
+                                        in Opas Hand
+                                        anklicken könnte.
+                                        Ein Abbruch nach
+                                        0310 würde zudem
+                                        den Rest der
+                                        Schlussszene
+                                        (0320 bis 0410)
+                                        abschneiden. Als
+                                        reine
+                                        Geschmacksfrage
+                                        bleibt der Ablauf
+                                        unverändert.
+
+         406 1,     teilweise; prüfen;  Bei ausdrücklich        6_zwischenspiele_und_finale.md,            umsetzen,   Per Code
+                 2  Aufwand M           freier Schrittfolge im  Abschnitt 7: „Vier Schritte, die in jeder  Prio C      FI_RAET_PIX_0060 bis
+                                        Finale ist das          Reihenfolge begonnen, aber nur in                      FI_RAET_OPA_0080
+                                        panische Suchen         einer beendet werden können.“                          überspringen, sobald
+                                        nach der bereits        FI_RAET_OPA_0080: „Die                                 Max die Fernbedienung
+                                        gefundenen              Zündkapsel! Wo ist die Zündkapsel?“                    unter dem Sessel bereits
+                                        Zündkapsel ein                                                                 aufgenommen hat (0
+                                        klarer Ablaufbruch.                                                            Aufnahmen, Aufwand S).
+                                        Da eine einfache
+                                        Code-Abfrage ohne
+                                        Neuaufnahme
+                                        genügt, gehört der
+                                        Fund umgesetzt
+                                        statt nur geprüft
+                                        (Aufwand S).
+
+         645 2,     Geschmack; nicht    Widerspruch im          W3_KUCH_PIX_0250: „Vergessene              prüfen      In das gemeinsame
+                 5  umsetzen            Abgleich zum            Geburtstage. Sagt dir das irgendwas?                   Spoiler-Paket (414, 420,
+                                        Spoiler-Cluster         Ein roter Kreis vielleicht? Ein                        426, 433, 434)
+                                        (414, 420, 426, 433,    Kalender?“                                             aufnehmen. Falls
+                                        434 auf prüfen).                                                               entschärfen, Bubble 1
+                                        W3_KUCH_PIX_0250                                                               DE: „Vergessene
+                                        verknüpft                                                                      Geburtstage. Warum
+                                        „vergessene                                                                    blickst du plötzlich so
+                                        Geburtstage“                                                                   nachdenklich? // Nein?
+                                        ausdrücklich mit                                                               Gut. Dann sage ich auch
+                                        rotem Kreis und                                                                nichts.“
+                                        Kalender und ist
+                                        deutlicher als etwa
+                                        Nr 434.
+
+4 von 7                                                                                                                                 11.12.2026, 22:11
+Firefox                                                                                                                                          about:blank
+
+                 Art                        Du sagst               Beleg (Zitat mit ID oder Bildstelle)   Neue         Besserer Vorschlag
+         Nr (1 Tabelle sagt                                                                               Empfehlung   (falls nötig)
+                                                                                                          und Prio
+                 bis
+                 5)
+
+         663 2,      Geschmack; nicht       Derselbe Abgleich-     W4_RAU_NSP_0150: „Großväter            prüfen       In das gemeinsame
+                 5   umsetzen               Widerspruch zum        vergessen weiterhin Geburtstage.“                   Spoiler-Paket
+                                            Spoiler-Cluster.       W4_RAU_NSP_0170: „Eilmeldung: In       prüfen       aufnehmen. Falls
+         432 4                              Zwei Durchsagen        einem Dachboden wurde ein Ofen                      entschärfen, 0170
+                                            nennen Großväter,      gesichtet.“                            umsetzen,    allgemeiner halten („In
+         83 4                               vergessene                                                    Prio B       einem Dachboden wurde
+                                            Geburtstage und                                               (Code);      ein verdächtig warmes
+                 1,                         einen Ofen im                                                 prüfen/Prio  Gerät gesichtet.“) und
+         260 2,                             Dachboden im                                                  C (Hinweis-  0150 auf die Milchpreise
+                                            Klartext. Werden                                              Text)        beschränken.
+                 3                          die fünf Prüf-Funde
+                                            entschärft, macht                                             nicht        FI_RAET_MAX_0175 in
+         251 2,                             Nr 663 diese Arbeit                                           umsetzen     Text_IDs ergänzen (DE
+                 3                          zunichte.                                                                  2 / EN 2). Vorschlag
+                                                                                                          nicht        0175: „Es glänzt immer
+         428 2,      teilweise; prüfen;     Die Zweitzeile         FI_RAET_MAX_0175: „Es blinkt immer     umsetzen     noch rot im Blinklicht.
+                 3   nur                                           noch. Eine ungelesene Nachricht                     Eine ungelesene
+                                            FI_RAET_MAX_0175       unter dem Sessel, und Opa hat die      nicht        Nachricht unter dem
+                     FI_RAET_MAX_0170       spricht ebenfalls      Mitteilungen aus.“                     umsetzen     Sessel, und Opa hat die
+                     in Text_IDs (DE 1 /    vom Blinken unter                                                          Mitteilungen aus.“
+                     EN 1)                  dem Sessel. Wird
+                                            nur 0170 geändert,                                                         W2_HINT_PIX_0232_2
+                                            entsteht sofort ein                                                        als betroffene ID in
+                                            neuer Widerspruch                                                          Folgen führen (optional
+                                            beim zweiten Klick.                                                        DE 1 / EN 1): „Oder
+                                                                                                                       Archimedes' Spiegel in
+                     berechtigt;            Der Stufe-3-           W2_HINT_PIX_0232: „Oder                             die Sonne, wenn du den
+                     umsetzen, Prio B;      Hinweis                Archimedes' Spiegel in die Sonne,                   Kaugummi lieber
+                     „Kein Text“,                                  wenn der Kaugummi weg ist.“                         behältst.“
+                     Text_IDs leer          W2_HINT_PIX_0232
+                                            enthält weiterhin die                                                      Keine Änderung (Urteil
+                                            gestrichene                                                                teilweise statt
+                                            Einschränkung                                                              berechtigt).
+                                            „wenn der
+                                            Kaugummi weg ist“                                                          Keine Änderung.
+                                            und leitet Spieler
+                                            bei der Suche nach                                                         Keine Änderung. Falls
+                                            dem Wunderding-                                                            dennoch geändert wird,
+                                            Bonus fehl.                                                                zwingend mit // vor „Bei
+                                                                                                                       der Fernbedienung“
+                     berechtigt;            Die Jahreszahl         FI_RAET_HAU_0120: „Ich halte Türen                  trennen.
+                     umsetzen, Prio C;      „2077“ ist eine klare  seit Baujahr 2077.“ gegen
+                     „Baujahr 2077“ zu      Cyberpunk-2077-        W3_EING_HAU_0130: „Und ich denke
+                     „Baujahr 2080“         Anspielung. Sie für    seit neunzehn Jahren.“ (Baujahr und
+                     ändern                 eine 3-Jahres-         Inbetriebnahme müssen nicht
+                                            Differenz zwischen     identisch sein.)
+                                            zwei Welten zu
+                                            streichen, opfert
+                                            eine Pointe und
+                                            kostet zwei
+                                            Neuaufnahmen
+                                            ohne spürbaren
+                                            Nutzen.
+
+                     teilweise;             Der Vorschlag          P0_WOHN_MAX_0205: „Ich hab aus
+                     umsetzen, Prio C;      schwächt eine          Versehen reingepustet. Jetzt ist der
+                                            sitzende               Tatort ruiniert, und ich bin der
+                     P0_WOHN_MAX_0205       Übertreibung („Jetzt   Hauptverdächtige.“
+                     zu „Eine Ecke vom      ist der Tatort
+                     Tatort ist verwischt“  ruiniert“) zugunsten
+                     glätten                eines optionalen
+                                            Zweitblick-Details
+                                            vier Welten später
+                                            ab und kostet zwei
+                                            Neuaufnahmen.
+
+                     Geschmack;             Der Fund ist zu        FI_AUFL_OPA_0370: „Wenn sie es
+                     prüfen;                Recht als              merkt, geht die Welt unter. Meine
+                     FI_AUFL_OPA_0370                              jedenfalls. Das war nie gelogen, Max.
+                     neu mit 159            Geschmack              Nichts davon war gelogen. Nur …
+                     Zeichen ohne //        eingestuft, da sich    groß gesagt.“
+                                            „Das war nie
+                                            gelogen“ erkennbar
+                                            auf den drohenden
+                                            Weltuntergang
+                                            bezieht. Der
+
+5 von 7                                                                                                                11.12.2026, 22:11
+Firefox                                                                                                                                                about:blank
+
+                 Art                    Du sagst               Beleg (Zitat mit ID oder Bildstelle)    Neue        Besserer Vorschlag
+         Nr (1 Tabelle sagt                                                                            Empfehlung  (falls nötig)
+                                                                                                       und Prio
+                 bis
+                 5)
+
+                                        Textvorschlag
+                                        sprengt zudem mit
+                                        159 Zeichen ohne
+                                        // das Blasenlimit
+                                        und zerredet die
+                                        emotionale Pointe.
+
+         409 3,     teilweise; prüfen;  Der Fisch wurde        P0_INV_MAX_0072: „Thunfisch zum         prüfen      Entweder unverändert
+                 4  nur                 laut Skript direkt in  kalten Tee.“ P0_INV_MAX_0090:           (Tendenz:   lassen oder Max den Tee
+                                        den kalten Tee         „Thunfisch in kaltem Tee.“              nicht       beim Kombinieren erst
+                    P0_DACH_PIX_0368    gekippt und            P0_DACH_MAX_0367: „Bitte sehr:          umsetzen)   wegschütten lassen,
+                    ändern („Den Tee    schwimmt darin.        Thunfisch an kaltem Tee, serviert in                dann alle fünf Zeilen
+                    lasse ich stehen,   „Den Tee lasse ich     Opas Teetasse.“                                     (P0_INV_MAX_0072,
+                    den Fisch nehme     stehen“ passt nicht                                                        0090, 0095,
+                    ich.“)              zu den Inventar-                                                           P0_DACH_MAX_0367,
+                                        und                                                                        0368) als Paket mit 5 DE
+                                        Übergabezeilen.                                                            / 5 EN kalkulieren.
+                                        Eine echte
+                                        Entschärfung
+                                        beträfe fünf Zeilen
+                                        (0072, 0090, 0095,
+                                        0367, 0368), sonst
+                                        bleibt der Cartoon-
+                                        Gag besser stehen.
+
+         250 3      berechtigt;         Der neue Text          1_prolog.md: „Eine Sprechblase          umsetzen,   Mit // teilen: „Ich lass sie
+                    umsetzen, Prio C;   überschreitet das      fasst bis zu drei Zeilen (etwa 120      Prio C      an. Am Fuß steht ‚Nicht
+                    P0_WOHN_MAX_0340    Blasenlimit von        Zeichen); ‚//‘ trennt in Folgeblasen.“              ausschalten‘. // Was
+                    mit 140 Zeichen     rund 120 Zeichen       Vorschlag DE: 140 Zeichen, EN: 138                  dann passiert, steht da
+                    ohne //             ohne Trennung per      Zeichen.                                            leider nicht, und ich will
+                                        //.                                                                        nicht der sein, der es
+                                                                                                                   rausfindet.“ (EN
+                                                                                                                   entsprechend vor „It
+                                                                                                                   doesn't say“.)
+
+         257 3      berechtigt;         Der neue Text          1_prolog.md: Blasenlimit etwa 120       umsetzen,   Mit // teilen: „Ein frischer
+                    umsetzen, Prio C;   überschreitet das      Zeichen; Vorschlag DE: 140 Zeichen,     Prio C      Grabstein, weiß,
+                    W2_GRAB_MAX_0080    Blasenlimit von        EN: 134 Zeichen.                                    scharfkantig, mit Kugel
+                    mit 140 Zeichen     rund 120 Zeichen                                                           im Zylinder. // Der sieht
+                    ohne //             ohne Trennung per                                                          aus wie gerade eben
+                                        //.                                                                        gemacht, weil er gerade
+                                                                                                                   eben gemacht wurde.“
+                                                                                                                   (EN entsprechend vor „It
+                                                                                                                   looks like“.)
+
+         264 3      berechtigt;         Der neue Text          1_prolog.md: Blasenlimit etwa 120       umsetzen,   Mit // teilen:
+                    umsetzen, Prio C;   überschreitet das      Zeichen; Vorschlag DE: 145 Zeichen.     Prio C      „Moderworts. Den hab
+                    FI_RUF_ZEL_0330     Blasenlimit von                                                            ich im Duell gefangen,
+                    mit 145 Zeichen     rund 120 Zeichen                                                           und zurückhaben wollte
+                    ohne //             ohne Trennung per                                                          er ihn dann nicht mehr. //
+                                        //.                                                                        Ich benutze ihn für
+                                                                                                                   klemmende Türen. Und
+                                                                                                                   für Vermieter.“
+
+         422 4      teilweise; prüfen;  Falsche ID in der      W3_INV_PIX_0135 (Pixel): „Du klingst    prüfen      Ort_IDs auf
+                    Ort_IDs nennt       Tabelle:               nach Bügeleisen. Wenn du zurück                     W3_INV_PIX_0135
+                    W3_INV_MAX_0135                            bist, setze ich mich trotzdem auf                   korrigieren.
+                                        W3_INV_MAX_0135        dich.“
+                                        existiert im Skript
+                                        nicht, die zweite
+                                        Zeile spricht Pixel
+                                        unter
+                                        W3_INV_PIX_0135.
+
+         4. Lücken
+
+         Ort                            Befund (mit Beleg)                              Empfehlung Prio Folgen
+
+         Welt 1: W1_TURM_MAX_0110       Zeldina-Kontinuitätsbruch bei Goblin-Weg A vor  umsetzen A Per Code den Zugang zu
+         und Abschnitt 13               dem Luftschloss (R9). Im Bergwerk                                            Smaugis Kammer (oder die
+         (W1_SMAU_ZEL_0050,             (W1_BERG_ZEL_0700) und im Turmkeller                                         Runentür) erst nach R9 freigeben
+         W1_SMAU_MAX_0110,              (W1_TURM_ZEL_0030, 0260) steht ausdrücklich                                  oder eine Bedingung samt
+         W1_SMAU_ZEL_0580 bis           wenn Zeldina folgt, weil Weg A (Leuchttrank                                  Blocker vor der Treppe setzen.
+
+6 von 7                                                                                                                             11.12.2026, 22:11
+Firefox                                                                                                                          about:blank
+
+         Ort                          Befund (mit Beleg)                                Empfehlung Prio Folgen
+
+         0600, W1_SMAU_MAX_0645,      und Ketchup) ohne R9 lösbar ist. Trotzdem nennt   Bei W1_TURM_MAX_0110
+         W1_SMAU_ZEL_0825)            W1_TURM_MAX_0110 ohne Bedingung „nicht mal        Bedingung prüfen (ggf. 1 kurze
+                                      Zeldina mit ihrem Karton“, und in Smaugis         Neuaufnahme DE/EN oder
+         Welt 2: W2_SPHX (Rätsel 8),  Abstellkammern (W1_SMAU) steht Zeldina            Ersatzzeile). Code M.
+         W2_NIL_MAX_0270,             plötzlich einfach da („Humbert, Grimmzahn und
+         W2_INV_MAX_0010 bis          Zeldina sind schon da“), nimmt den Kronleuchter
+         0060, W2_BUER_MAX_0380       für R12 an und spricht über ihre Wohnung,
+                                      obwohl Max sie nie kennengelernt hat.
+         Welt 3 / Finale:
+         W3_APO_MOR_0420,             Echter Softlock bei der Pflicht-Sphinx (R8).
+         W3_KERN_NAR_0440,
+         FI_RIEG_MAX_0260,            Kaugummi (W2_KUCH_NEB_0290 oder
+         FI_AUFL_MAX_0510,
+         FI_HINT_PIX_0200 bis         W2_DUEL_MAX_0220) und Kugelschreiber              0 Neuaufnahmen. Per Code
+         0220
+                                      (W2_BUER_MAX_0380) werden verbraucht;             (Aufwand S) den Baustein „stirbt
+         Welt 3: W3_SIM_MAX_0065,
+         W3_TURM_MAX_0530,            wurden ihre Ansehen- oder Tiro-Bausteine          bei drei Prozent“ zusätzlich beim
+         W3_TERM_MAX_0110,
+         W3_TERM_MAX_0380             vorher nicht gesammelt (W2_INV_MAX_0040,          ersten Ansehen des Handys
+
+                                      0060, W2_AGOR_TIR_0380), sind beide dauerhaft umsetzen B (W2_INV_MAX_0010, das „Drei
+
+                                      unlösbar. Beim unverbrauchbaren Handy liegt       Prozent“ bereits nennt) ins
+
+                                      der dritte Baustein („stirbt bei drei Prozent“)   Notizbuch eintragen. Damit bleibt
+
+                                      ausschließlich im Einstiegsgespräch mit dem       Handy bis zur Parade immer als
+
+                                      Fährmann (W2_NIL_MAX_0270, vor R1), das           sichere Sphinx-Lösung verfügbar.
+
+                                      Spieler überspringen, wenn sie Pixel direkt auf
+
+                                      die Fähre setzen (W2_NIL_MAX_0400).
+
+                                      Direkter Schalter-Widerspruch bei
+
+                                      FI_KEKSE_DABEI. In Welt 3 setzt
+
+                                      W3_APO_MOR_0420 den Schalter schon bei
+
+                                      Übergabe („Schalter FI_KEKSE_DABEI gesetzt“,      0 Neuaufnahmen. Per Code
+
+                                      und W3_KERN_NAR_0440: „Schalter bleibt gesetzt,   (Aufwand S) FI_KEKSE_DABEI in
+
+                                      für das Finale“). Laut Finale-Kopfzeile und       Zwischenspiel 3 beim Ablegen in
+
+                                      FI_RIEG_MAX_0260 soll FI_KEKSE_DABEI aber umsetzen B die Fundkiste zurücksetzen oder
+                                      erst gelten, wenn die Tüte im Inventar liegt.
+                                                                                        im Finale direkt über den
+                                      Bleibt sie in Zwischenspiel 3 in der Fundkiste,
+                                                                                        Inventarbesitz der Tüte prüfen.
+                                      überreicht Max in FI_AUFL_MAX_0510
+
+                                      Hundekuchen aus leerer Tasche, und der
+
+                                      Fundkisten-Bonus (FI_RIEG_MAX_0260,
+
+                                      Hinweise 0200 bis 0220) wird umgangen.
+
+                                      Softlock-Risiko und Wissensbruch im Büroturm
+
+                                      vor dem ersten Aufwachen. Laut                    0 Neuaufnahmen. Per Code
+
+                                      W3_SIM_MAX_0065 bleibt der Wechsel zu Pixel       (Aufwand S) entweder die Tür
+
+                                      gesperrt, „solange Max noch nie aufgewacht ist“.  zum Büroturm (oder R5) erst
+
+                                      Geht Max nach Rätsel 5 sofort in den Büroturm     nach dem ersten Aufwachen in
+
+                                      (der laut W3_TURM_MAX_0530 keinen offenen         umsetzen B der Basis freigeben oder den
+
+                                      Rückweg hat), blockiert diese Sperre sowohl den   Figurenwechsel spätestens im
+
+                                      Budget-Reset (W3_TURM_MAX_0530) als auch          Büroturm freischalten und
+
+                                      den Pflicht-Ausgang Rätsel 7                      W3_TERM_MAX_0380 an den
+
+                                      (W3_TERM_MAX_0110). Zudem nennt                   Erstkontakt mit Kalle
+
+                                      W3_TERM_MAX_0380 bereits „Kalle“ samt             (W3_TERM_KAL_0060) binden.
+
+                                      „Headset“, bevor Max Kalle je begegnet ist.
+
+         Durchgang 2 (Skript) ist fertig geprüft.
+
+7 von 7                                                                                                              11.12.2026, 22:11
+

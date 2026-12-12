@@ -1,0 +1,2089 @@
+[
+ {
+  "nr": 1,
+  "durchgang": 1,
+  "id": "P0_DACH_PIX_1420",
+  "sprache": "DE",
+  "schwere": "hoch",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Ich habe sie alle beschlafen, eine nach der anderen, und kann dir daher Folgendes sagen:“",
+  "gemini_problem_vorschlag": "„jemanden beschlafen“ heißt Geschlechtsverkehr haben; bei Erfindungen entsteht eine unfreiwillig sexuelle Doppeldeutigkeit (EN hat nur „slept on“). „Ich habe auf jeder einzelnen von ihnen genächtigt, eine nach der anderen, und kann dir daher Folgendes sagen:“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Ich habe sie alle beschlafen, eine nach der anderen, und kann dir daher Folgendes sagen:",
+   "en": "I have slept on every one of them, one after another, and can therefore tell you the following:",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 2,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_1840",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I'm not plugging anything in or out. I respect electricity, and Grandpa even more.“",
+  "gemini_problem_vorschlag": "„plug out“ existiert im Englischen nicht; 1:1-Übertragung von „ein- und ausstecken“. „I'm not plugging anything in or unplugging anything. I respect electricity, and Grandpa even more.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich steck da nichts ein und nichts aus. Ich hab Respekt vor Strom, und noch mehr vor Opa.",
+   "en": "I'm not plugging anything in or out. I respect electricity, and Grandpa even more.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 3,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0692",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„A big dial on the Zapp-O- Mat. As long as the box shows nothing, it's just decoration with grooves.“",
+  "gemini_problem_vorschlag": "Deutscher Gerätename Zapp-O- Mat im Englischen stehen geblieben; sonst überall Zap-O- Matic. „A big dial on the Zap-O-Matic. While the box is showing nothing, it's just decoration with grooves.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein großer Drehknopf am Zapp-O-Mat. Solange der Kasten nichts zeigt, ist er nur Deko mit Rillen.",
+   "en": "A big dial on the Zapp-O-Mat. As long as the box shows nothing, it's just decoration with grooves.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_DACH_MAX_0692` | EN | DE „Ein großer Drehknopf am Zapp-O-Mat. Solange der Kasten nichts zeigt, ist er nur Deko mit Rillen.“<br>EN “A big dial on the Zapp-O-Mat. As long as the box shows nothing, it's just decoration with grooves.” | 7 | mittel | Der deutsche Gerätename ist in die englische Aufnahme gerutscht. Auf dem Hotspot und bei der Vorstellung durch Opa steht „Zap-O-Matic“. | A big dial on the Zap-O-Matic. As long as the box shows nothing, it's just decoration with grooves. |"
+  ]
+ },
+ {
+  "nr": 4,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0418",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„Antenna on, picture's there. Progress. Sadly, nothing on is worth having got up for.“",
+  "gemini_problem_vorschlag": "Amerikanismus Antenna bricht mit 7× britischem aerial; außerdem gestelztes KI-„Sadly“ und holpriges „worth having got up for“. „Aerial's on, picture's up. Progress. Shame there's nothing on worth getting up for.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Antenne drauf, Bild da. Ein Fortschritt. Leider läuft gerade nichts, wofür sich das Aufstehen gelohnt hätte.",
+   "en": "Antenna on, picture's there. Progress. Sadly, nothing on is worth having got up for.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_DACH_MAX_0418` | EN | DE „Antenne drauf, Bild da. Ein Fortschritt. Leider läuft gerade nichts, wofür sich das Aufstehen gelohnt hätte.“<br>EN “Antenna on, picture's there. Progress. Sadly, nothing on is worth having got up for.” | 4, 7 | mittel | Beim montierten Kleiderbügel wechselt Max zu „Antenna“. Der englische Gegenstandsname ist „aerial“. „worth having got up for“ bremst den Nachsatz. | Aerial’s on. We’ve got a picture. Getting somewhere. Pity there’s nothing on I’d get off the sofa for. |"
+  ]
+ },
+ {
+  "nr": 5,
+  "durchgang": 1,
+  "id": "P0_DACH_PIX_0420_2",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Then came the hiss, and decent people went to bed. I watched it instead. For hours.“",
+  "gemini_problem_vorschlag": "hiss ist rein akustisch, man kann es nicht ansehen („watched it“); Verwechslung beim deutschen „Rauschen“ (Ton + Bild). „Then came the static, and decent people went to bed. I watched it instead. For hours.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Dann kam das Rauschen, und anständige Leute gingen schlafen. Ich habe stattdessen zugesehen. Stundenlang.",
+   "en": "Then came the hiss, and decent people went to bed. I watched it instead. For hours.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 6,
+  "durchgang": 1,
+  "id": "P0_TREP_MAX_0045",
+  "sprache": "DE",
+  "schwere": "hoch",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Ich hab ihn kurz aufgesetzt. Er rutscht mir bis über die Augen. Opa hat einen großen Kopf. Oma sagt das auch, meint aber was anderes.“",
+  "gemini_problem_vorschlag": "Falsche Redewendung (Lehnübersetzung von engl. „big head“): „einen großen Kopf haben“ hat im Deutschen keinen figurativen Doppelsinn. „Einen dicken Kopf“ trägt beides (Hutgröße + Dickkopf). „Ich hab ihn kurz aufgesetzt. Er rutscht mir bis über die Augen. Opa hat einen dicken Kopf. Oma sagt das auch, meint aber was anderes.“ P0_DACH_MAX_0840 DE / EN „Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Spoiler, den es gibt.“ / „A note I'm not allowed to read. Grandpa, that's the meanest spoiler there is.“ 1, 6 hoch Sachfehler/schiefes Bild: Ein Spoiler verrät etwas vorab; ein versiegelter Zettel hält die Lösung zurück, das ist ein Cliffhanger. DE: „Ein Zettel, den ich nicht lesen darf. Opa, das ist der fieseste Cliffhanger, den es gibt.“ / EN: „A note I'm not allowed to read. Grandpa, that's the cruellest cliffhanger there is.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich hab ihn kurz aufgesetzt. Er rutscht mir bis über die Augen. Opa hat einen großen Kopf. Oma sagt das auch, meint aber was anderes.",
+   "en": "I put it on for a second. It slides right down over my eyes. Grandpa has a big head. Grandma says so too, but she means something else.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 7,
+  "durchgang": 1,
+  "id": "P0_HINT_PIX_0225",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„The wire in your bag usually holds up shirts. It works for televisions too, especially on top.“",
+  "gemini_problem_vorschlag": "Falscher Freund für Tasche: Max erhält die Reisetasche erst nach dem Antennen-Rätsel (P0_DACH_OPA_0810), davor trägt er alles in seiner Bauchtasche (hoodie pocket in P0_INV_MAX_0016). „The wire in your pocket usually holds up shirts. It works for televisions too, especially on top.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Der Draht in deiner Tasche hängt sonst Hemden auf. Für Fernseher taugt er auch, vor allem oben drauf.",
+   "en": "The wire in your bag usually holds up shirts. It works for televisions too, especially on top.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 8,
+  "durchgang": 1,
+  "id": "P0_HINT_PIX_0235",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "2, 4, 7",
+  "gemini_zitat": "„Put the coat hanger from your bag on top of the TV.“",
+  "gemini_problem_vorschlag": "Doppelter Fehler: bag statt pocket (siehe 0225), und Pixel sagt in allen anderen 8 Zeilen konsequent television, nur hier bricht TV aus seiner förmlichen Sprache. „Place the coat hanger from your pocket on top of the television.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Steck den Kleiderbügel aus deiner Tasche oben auf den Fernseher.",
+   "en": "Put the coat hanger from your bag on top of the TV.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 9,
+  "durchgang": 1,
+  "id": "P0_TREP_MAX_0025",
+  "sprache": "DE",
+  "schwere": "mittel",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Auf der Fensterbank stand mal ein Kaktus. Opa hat ihn jeden Tag gegossen. Ich glaube, daran ist er gestorben.“",
+  "gemini_problem_vorschlag": "Schiefer Pronomenbezug: „er“ zeigt grammatikalisch auf das letzte Subjekt „Opa“, nicht auf den Kaktus. „Auf der Fensterbank stand mal ein Kaktus. Opa hat ihn jeden Tag gegossen. Ich glaub, genau das hat den Kaktus umgebracht.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Auf der Fensterbank stand mal ein Kaktus. Opa hat ihn jeden Tag gegossen. Ich glaube, daran ist er gestorben.",
+   "en": "There used to be a cactus on the windowsill. Grandpa watered it every day. I think that's what killed it.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 10,
+  "durchgang": 1,
+  "id": "P0_WOHN_MAX_0195",
+  "sprache": "DE",
+  "schwere": "mittel",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Ich hab es gerade gerückt. Jetzt hängen alle anderen schief. Ich lass das ab sofort.“",
+  "gemini_problem_vorschlag": "Getrenntschreibung gerade gerückt liest sich zeitlich („eben verschoben“) statt als „begradigt“ (EN: „straightened“). „Ich hab es geradegerückt. Jetzt hängen alle anderen schief. Ich lass das ab sofort.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich hab es gerade gerückt. Jetzt hängen alle anderen schief. Ich lass das ab sofort.",
+   "en": "I just straightened it. Now all the others are crooked. I'm done with this.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 11,
+  "durchgang": 1,
+  "id": "P0_HINT_PIX_0220",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„There is all manner of bent wire hanging in your grandfather's cupboard. He calls it his wardrobe.“",
+  "gemini_problem_vorschlag": "Irreführung im Rätsel-Hinweis: Der Wohnzimmerschrank heißt cupboard (P0_WOHN_MAX_0310), der Kleiderschrank auf dem Dachboden wardrobe (P0_DACH_MAX_0450). „There is all manner of bent wire hanging in your grandfather's wardrobe. He calls it his attire.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Im Schrank deines Großvaters hängt allerlei gebogener Draht. Er nennt das Garderobe.",
+   "en": "There is all manner of bent wire hanging in your grandfather's cupboard. He calls it his wardrobe.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 12,
+  "durchgang": 1,
+  "id": "P0_DACH_PIX_0368",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„Fish on black tea, in china with a gold rim. That is how one serves a cat.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von gastronomischem „an“: Fish on black tea klingt nach kaputtem Englisch und verschenkt die Sternekoch-Parodie. „Fish in a black tea broth, in gold- rimmed china. That is how one serves a cat.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Fisch an Schwarztee, in Porzellan mit Goldrand. So serviert man einem Kater.",
+   "en": "Fish on black tea, in china with a gold rim. That is how one serves a cat.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 13,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0150",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„No. Since when has it been gone?“",
+  "gemini_problem_vorschlag": "Deutscher Satzbau („Seit wann ist die weg?“); im Englischen fragt man mit „How long“. „No. How long has it been missing?“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Nein. Seit wann ist die denn weg?",
+   "en": "No. Since when has it been gone?",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 14,
+  "durchgang": 1,
+  "id": "P0_WOHN_MAX_0335",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "3, 4",
+  "gemini_zitat": "„There's a note stuck to the base: \"Don't switch off. Loose connection.\" Since when, it sadly doesn't say.“",
+  "gemini_problem_vorschlag": "Deutscher Satzbau („Seit wann, steht da leider nicht.“) plus gestelztes sadly für Max. „There's a note stuck to the base: \"Don't switch off. Loose connection.\" Doesn't say since when, though.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Am Fuß klebt ein Zettel: „Nicht ausschalten. Wackelkontakt.“ Seit wann, steht da leider nicht.",
+   "en": "There's a note stuck to the base: \"Don't switch off. Loose connection.\" Since when, it sadly doesn't say.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 15,
+  "durchgang": 1,
+  "id": "P0_WOHN_MAX_0360",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Read a newspaper? You can't even comment underneath that it's all wrong.“",
+  "gemini_problem_vorschlag": "Unidiomatischer Germanismus („drunter kommentieren, dass…“). „Read a newspaper? You can't even leave a comment underneath saying it's all wrong.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Zeitung lesen? Da kann man nicht mal drunter kommentieren, dass alles falsch ist.",
+   "en": "Read a newspaper? You can't even comment underneath that it's all wrong.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 16,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_0060",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„That's a TV you can walk through. You don't call an aeroplane a bus either.“",
+  "gemini_problem_vorschlag": "either nach nicht-verneintem Vorsatz ist ein Germanismus für „ja auch nicht“. „That's a TV you can walk through. You wouldn't call an aeroplane a bus, would you?“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Das ist ein Fernseher, durch den man durchgehen kann. Zu einem Flugzeug sagst du ja auch nicht Bus.",
+   "en": "That's a TV you can walk through. You don't call an aeroplane a bus either.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 17,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_1520",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„His lordship requires china. I know of exactly one piece in this house, but my heart is attached to it. And my afternoon.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von „an dem hängt mein Herz“; „my heart is attached to it“ ist kein englisches Idiom. „His lordship requires china. I know of just one piece in this house, and it's dear to my heart. And my afternoons.“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Der Herr wünscht Porzellan. Ich wüsste da genau ein Stück im Haus, aber an dem hängt mein Herz. Und mein Nachmittag.",
+   "en": "His lordship requires china. I know of exactly one piece in this house, but my heart is attached to it. And my afternoon.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 18,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_1326",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„And the tin is closed, of course. Sweet talk won't help there, only cranking will.“",
+  "gemini_problem_vorschlag": "Eine ungeöffnete Konservendose ist sealed oder shut, nicht closed; only cranking will hängt ohne Objekt in der Luft. „And the tin is sealed, of course. Sweet talk won't open it, you'll have to crank it.“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Und die Dose ist natürlich zu. Da hilft kein gutes Zureden, da hilft nur Kurbeln.",
+   "en": "And the tin is closed, of course. Sweet talk won't help there, only cranking will.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 19,
+  "durchgang": 1,
+  "id": "P0_WOHN_MAX_0040",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "6",
+  "gemini_zitat": "„Can't science come down? I've only just got comfy.“",
+  "gemini_problem_vorschlag": "46 % kürzer als DE (50 vs. 93 Zeichen) und bügelt die trockene Pointe („die perfekte Liegeposition gefunden“) zu blassem „got comfy“ platt. „Can't science come down? I've only just perfected my lying-down position.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Kann die Wissenschaft nicht runterkommen? Ich hab gerade die perfekte Liegeposition gefunden.",
+   "en": "Can't science come down? I've only just got comfy.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_WOHN_MAX_0040` | EN | DE „Kann die Wissenschaft nicht runterkommen? Ich hab gerade die perfekte Liegeposition gefunden.“<br>EN “Can't science come down? I've only just got comfy.” | 5, 6 | mittel | „got comfy“ verliert die mühsam gefundene perfekte Liegeposition. Erst Max’ Größenvergleich zwischen seiner Position auf dem Sofa und dem Dienst an der Wissenschaft macht die Ausrede frech. | Can’t science come downstairs? I’ve only just found the perfect position on this sofa. |"
+  ]
+ },
+ {
+  "nr": 20,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_0810",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "5",
+  "gemini_zitat": "„My travel bag. The notebook and the tuna always travel with you, that's the mandatory pocket. Everything else is up to you.“",
+  "gemini_problem_vorschlag": "Das deutsche Doppel-Wortspiel Pflichtfach (Taschenfach + Schulfach) geht in mandatory pocket komplett verloren. „My travel bag. Notebook and tuna always come along, that's compulsory kit. Everything else is up to you.“ (Hinweis: „kit“ greift britisches „compulsory school kit“ und Reisegepäck auf; das Taschenfach selbst tritt etwas zurück.)",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Meine Reisetasche. Notizbuch und Thunfisch reisen immer mit, das ist das Pflichtfach. Alles andere entscheidest du.",
+   "en": "My travel bag. The notebook and the tuna always travel with you, that's the mandatory pocket. Everything else is up to you.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 21,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0960",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "5",
+  "gemini_zitat": "„A record: \"Hits for Inventors, Volume 3\". Which means there are two more somewhere that are even worse.“",
+  "gemini_problem_vorschlag": "„Hits“ ist neutral und liefert keinen Fremdscham-Witz wie „Schlager“; dadurch hängen auch P0_DACH_MAX_1700 und P0_DACH_MAX_1705 in der Luft. „A record: \"Easy Listening for Inventors, Volume 3\". Which means there are two more somewhere that are even worse.“ (Entsprechend P0_DACH_MAX_1700: „\"Easy Listening for Inventors\". The title's warning enough…“)",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Eine Platte: „Schlager für Erfinder, Folge 3“. Das heißt, irgendwo gibt es noch zwei, die schlimmer sind.",
+   "en": "A record: \"Hits for Inventors, Volume 3\". Which means there are two more somewhere that are even worse.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_DACH_MAX_0960` | EN | DE „Eine Platte: „Schlager für Erfinder, Folge 3“. Das heißt, irgendwo gibt es noch zwei, die schlimmer sind.“<br>EN “A record: \"Hits for Inventors, Volume 3\". Which means there are two more somewhere that are even worse.” | 4, 5, 7 | mittel | „Hits“ verspricht Erfolge. Was Max am Plattentitel schon vor dem Auflegen graust, ist die Art von Musik. Derselbe Titel kommt beim Benutzen wieder. | A record called “Cheesy Listening for Inventors, Volume 3”. Somewhere out there are two even worse ones. |"
+  ]
+ },
+ {
+  "nr": 22,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_1705",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "5",
+  "gemini_zitat": "„Touched the needle, a single note. Even that one was cheesy.“",
+  "gemini_problem_vorschlag": "Verliert den Rückbezug auf den Plattentitel, weil „Hits“ nichts mit „cheesy“ verbindet. „Touched the needle, one single note. Even that sounded like lift music.“ (oder bei „Easy Listening“: „Even that single note was pure easy listening.“)",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Nadel angetippt, ein einziger Ton. Und selbst der war schon Schlager.",
+   "en": "Touched the needle, a single note. Even that one was cheesy.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 23,
+  "durchgang": 1,
+  "id": "P0_DACH_PIX_0420",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„That is called snow, young man. In the old days, when television still had manners, the programmes ended at some point in the night.“",
+  "gemini_problem_vorschlag": "Flache Umschreibung für „Sendeschluss“ statt des passenden britischen Fernsehbegriffs closedown. „That is called snow, young man. In the old days, when television still had manners, there was a closedown at night.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Das nennt man Schnee, junger Mann. Früher, als das Fernsehen noch Anstand hatte, war nachts irgendwann Sendeschluss.",
+   "en": "That is called snow, young man. In the old days, when television still had manners, the programmes ended at some point in the night.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 24,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0020",
+  "sprache": "DE",
+  "schwere": "mittel",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„Hi, Opa. Ich bin wegen des Passworts hier, nur damit das von Anfang an klar ist.“",
+  "gemini_problem_vorschlag": "Schriftsprachlicher Genitiv wegen des Passworts passt nicht zum 16-jährigen Max, der sonst Dativ spricht (vom Passwort in 0120). „Hi, Opa. Ich bin wegen dem Passwort hier, nur damit das direkt klar ist.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Hi, Opa. Ich bin wegen des Passworts hier, nur damit das von Anfang an klar ist.",
+   "en": "Hi, Grandpa. I'm here for the password, just so that's clear from the start.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 25,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0210",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "2, 3",
+  "gemini_zitat": "„Pixel's lying on the power cable. He's unerringly picked the warmest spot in the whole house. Respect.“",
+  "gemini_problem_vorschlag": "unerringly ist gestelztes KI-/ Erwachsenen-Vokabular, völlig fremd für einen 16-Jährigen. „Pixel's lying on the power cable. He's gone straight for the warmest spot in the whole house. Respect.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Pixel liegt auf dem Stromkabel. Er hat sich zielsicher den wärmsten Platz im ganzen Haus ausgesucht. Respekt.",
+   "en": "Pixel's lying on the power cable. He's unerringly picked the warmest spot in the whole house. Respect.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 26,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0694_2",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I could go through every channel. Or I could find out which one is meant.“",
+  "gemini_problem_vorschlag": "Germanismus which one is meant für „welcher gemeint ist“. „I could flick through every channel. Or I could find out which one we actually need.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich könnte durch alle Kanäle drehen. Oder ich finde raus, welcher gemeint ist.",
+   "en": "I could go through every channel. Or I could find out which one is meant.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 27,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_1830",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A socket. The whole Zap- O-Matic is plugged into it, so basically the saving of the world is too.“",
+  "gemini_problem_vorschlag": "Hölzerne Übersetzung (the saving of the world is too). „A plug socket. The whole Zap-O- Matic runs off it, so saving the world is hanging on this plug too.“ P0_DACH_PIX_0360_2 DE / EN „Und dann auch noch aus der Dose. Aus dem Blech esse ich nicht, das liegt unter meinem Niveau.“ / „And out of the tin at that. I do not eat from tinplate, it is beneath me.“ 1, 4 niedrig DE: schiefe Redewendung (liegt statt ist unter meinem Niveau). EN: tinplate ist Werkstoff-Jargon (Weißblech), kein gesprochenes Wort für einen snobistischen Kater. DE: „Und dann auch noch aus der Dose. Aus dem Blech esse ich nicht, das ist unter meinem Niveau.“ / EN: „And out of the tin at that. I do not dine from bare metal, it is beneath me.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Eine Steckdose. Da hängt der ganze Zapp-O-Mat dran, also im Grunde auch die Rettung der Welt.",
+   "en": "A socket. The whole Zap-O-Matic is plugged into it, so basically the saving of the world is too.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 28,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_0010",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Max! There you are at last! Humanity stands at the abyss, and you turn up in socks!“",
+  "gemini_problem_vorschlag": "Wörtliche Übertragung stands at the abyss statt idiomatischem on the brink of the abyss. „Max! There you are at last! Humanity stands on the brink of the abyss, and you turn up in socks!“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Max! Da bist du ja endlich! Die Menschheit steht am Abgrund, und du kommst in Socken!",
+   "en": "Max! There you are at last! Humanity stands at the abyss, and you turn up in socks!",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_DACH_OPA_0010` | EN | DE „Max! Da bist du ja endlich! Die Menschheit steht am Abgrund, und du kommst in Socken!“<br>EN “Max! There you are at last! Humanity stands at the abyss, and you turn up in socks!” | 4 | mittel | „stands at the abyss“ übersetzt das deutsche Bild Wort für Wort. Opa braucht den englischen Weltuntergangston, damit der Blick auf Max’ Füße die Fallhöhe hat. | Max! There you are at last! Humanity’s on the brink of disaster and you turn up in socks! |"
+  ]
+ },
+ {
+  "nr": 29,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_0366",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„China? I turned the good dishes into insulators years ago. All except one single piece, and that one I'm not handing over.“",
+  "gemini_problem_vorschlag": "Amerikanismus the good dishes statt britischem the good crockery, plus deutsche Satzstellung that one I'm not handing over. „China? I turned the good crockery into insulators years ago. All except one single piece, and I'm not parting with that one.“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Porzellan? Das gute Geschirr hab ich vor Jahren zu Isolatoren umgebaut. Bis auf ein einziges Stück, und das rück ich nicht raus.",
+   "en": "China? I turned the good dishes into insulators years ago. All except one single piece, and that one I'm not handing over.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 30,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0220",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I can't lift him. He weighs about as much as a full moving box, and he's holding on to the cable.“",
+  "gemini_problem_vorschlag": "Amerikanismus moving box; im britischen Englisch removal box. „I can't lift him. He weighs about as much as a packed removal box, and he's holding on to the cable.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich krieg ihn nicht hoch. Er wiegt ungefähr so viel wie ein voller Umzugskarton, und er hält sich am Kabel fest.",
+   "en": "I can't lift him. He weighs about as much as a full moving box, and he's holding on to the cable.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 31,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0620",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A calendar, and one day is circled in thick red. Either a birthday or a dentist appointment. Grandpa would look like that for both.“",
+  "gemini_problem_vorschlag": "Amerikanismus dentist appointment; im britischen Englisch dentist's appointment. „A calendar, and one day is circled in thick red. Either a birthday or a dentist's appointment. Grandpa would look like that for both.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Kalender, und ein Tag ist dick rot eingekreist. Entweder ein Geburtstag oder ein Zahnarzttermin. Bei beiden würde Opa so gucken.",
+   "en": "A calendar, and one day is circled in thick red. Either a birthday or a dentist appointment. Grandpa would look like that for both.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": [
+   "| `P0_DACH_MAX_0620` | EN | DE „Ein Kalender, und ein Tag ist dick rot eingekreist. Entweder ein Geburtstag oder ein Zahnarzttermin. Bei beiden würde Opa so gucken.“<br>EN “A calendar, and one day is circled in thick red. Either a birthday or a dentist appointment. Grandpa would look like that for both.” | 4 | niedrig | „circled in thick red“ lässt das Farbwort ohne Träger stehen. Den dicken roten Kreis braucht man später am Drehknopf. | A calendar. One date’s got a whopping red circle round it. Birthday or a trip to the dentist. Grandpa pulls that face for both. |"
+  ]
+ },
+ {
+  "nr": 32,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0935",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Grandpa's written in the margin: \"Sunscreen. Tuna. Max?\" So I'm on a packing list. With a question mark.“",
+  "gemini_problem_vorschlag": "Amerikanismus Sunscreen; britischer wäre Sun cream. „Grandpa's written in the margin: \"Sun cream. Tuna. Max?\" So I'm on a packing list. With a question mark.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Am Rand hat Opa notiert: „Sonnencreme. Thunfisch. Max?“ Ich stehe also auf einer Packliste. Mit Fragezeichen.",
+   "en": "Grandpa's written in the margin: \"Sunscreen. Tuna. Max?\" So I'm on a packing list. With a question mark.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 33,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_1655",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Pressed again, and the light goes out in the house across the street. I'd better stop now.“",
+  "gemini_problem_vorschlag": "Amerikanismus across the street direkt nach britischem neighbourhood (1650). „Pressed again, and the light goes out in the house across the road. I'd better stop now.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Noch mal gedrückt, und im Haus gegenüber geht das Licht aus. Ich hör jetzt besser auf.",
+   "en": "Pressed again, and the light goes out in the house across the street. I'd better stop now.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 34,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_1690",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I don't cook, I order. That's an art too, it just isn't recognised.“",
+  "gemini_problem_vorschlag": "I order ohne Objekt klingt deutsch („ich bestelle“); britisch ist order in oder get takeaway. „I don't cook, I order takeaway. That's an art too, it just isn't recognised.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich koche nicht, ich bestelle. Das ist auch eine Kunst, sie wird bloß nicht anerkannt.",
+   "en": "I don't cook, I order. That's an art too, it just isn't recognised.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 35,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0415",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Without an aerial there's only snow. Grandpa says something about \"model coat hanger\". I really hope he meant that figuratively.“",
+  "gemini_problem_vorschlag": "Tempusbruch (says neben meant) und wörtliche Nachbildung model coat hanger (ebenso in P0_DACH_OPA_0440). „Without an aerial there's only snow. Grandpa mentioned something called the \"Coat Hanger model\". I really hope he meant that figuratively.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ohne Antenne gibt's nur Schnee. Opa sagt was von „Modell Kleiderbügel“. Ich hoffe sehr, das war bildlich gemeint.",
+   "en": "Without an aerial there's only snow. Grandpa says something about \"model coat hanger\". I really hope he meant that figuratively.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 36,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_0080",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Third, an Eternal Energy Cell. And fourth, the Golden Remote. In exactly that order.“",
+  "gemini_problem_vorschlag": "Uneinheitliche Groß-/ Kleinschreibung der vier Suchobjekte gegenüber dragon egg und golden sack of pharaoh's grain in P0_DACH_OPA_0070. Entweder alle vier als Eigennamen groß oder unbestimmte klein: „Third, an eternal energy cell. And fourth, the Golden Remote. In exactly that order.“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Drittens eine ewige Energiezelle. Und viertens die Goldene Fernbedienung. Genau in der Reihenfolge.",
+   "en": "Third, an Eternal Energy Cell. And fourth, the Golden Remote. In exactly that order.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 37,
+  "durchgang": 1,
+  "id": "P0_DACH_MAX_0390",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„Ein Kater mit eingebauter Hilfefunktion. Ich hab schon Schlimmeres heruntergeladen.“",
+  "gemini_problem_vorschlag": "heruntergeladen wirkt direkt nach umgangssprachlichem Ich hab schriftsprachlich. „Ein Kater mit eingebauter Hilfefunktion. Ich hab schon Schlimmeres runtergeladen.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Kater mit eingebauter Hilfefunktion. Ich hab schon Schlimmeres heruntergeladen.",
+   "en": "A cat with a built-in help function. I've downloaded worse.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 38,
+  "durchgang": 1,
+  "id": "P0_DACH_OPA_1324_2",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„Emergency rations, lad. In the boxes under the stairs, where else.“",
+  "gemini_problem_vorschlag": "Fehlendes Fragezeichen nach where else; außerdem boxes gegenüber Crates in P0_TREP_MAX_0170. „Emergency rations, lad. In the boxes under the stairs, where else?“",
+  "csv": {
+   "sprecher": "Opa",
+   "de": "Notproviant, Junge. In den Kisten unter der Treppe, wo auch sonst.",
+   "en": "Emergency rations, lad. In the boxes under the stairs, where else.",
+   "datei": "1_P0_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 39,
+  "durchgang": 2,
+  "id": "W1_BRUE_WAL_0222",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Then I'll stand in your way. Very politely, but very widely.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von „sehr breit“; very widely heißt „weit verbreitet“, nicht „raumfüllend/ breit“. „Then I'll stand in your way. Very politely, and very broadly.“ W1_STAB_PIX_0570 / 0570_2 / 0575 / 0575_2 EN „She has just sorted me, under \"Noble\".“ / „I like her. Nobody else in this kingdom has an eye for quality.“ / „She has sorted me a second time, this time under \"Priceless\".“ / „I shall be loyal to her forever. Or at least until the next tuna.“ 4, 7 hoch Deutscher Genus-Fehler (die Socke -> She/her); in allen anderen Zeilen (auch bei Max, dem Stabmacher und Pixel selbst in W1_HOGG_PIX_0190) ist die Socke it. 0570: „It has just sorted me, under \"Noble\".“ / 0570_2: „I like it. Nobody else in this kingdom has an eye for quality.“ / 0575: „It has sorted me a second time, this time under \"Priceless\".“ / 0575_2: „I shall be loyal to it forever. Or at least until the next tuna.“",
+  "csv": {
+   "sprecher": "Waldemar",
+   "de": "Dann stelle ich mich in den Weg. Sehr höflich, aber sehr breit.",
+   "en": "Then I'll stand in your way. Very politely, but very widely.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 40,
+  "durchgang": 2,
+  "id": "W1_THRO_PIX_0330",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„He is cursing cheese. I am switching sides, I now stand beside him.“",
+  "gemini_problem_vorschlag": "Wörtliche Übertragung von „Er flucht Käse.“ He is cursing cheese heißt im Englischen, er beschimpft Käse, statt dass seine Flüche Käse herbeizaubern. „His curses conjure cheese. I am switching sides, I now stand beside him.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Er flucht Käse. Ich wechsle die Seite, ich stehe jetzt neben ihm.",
+   "en": "He is cursing cheese. I am switching sides, I now stand beside him.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 41,
+  "durchgang": 2,
+  "id": "W1_HINT_PIX_0414",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "2, 7",
+  "gemini_zitat": "„The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it.“",
+  "gemini_problem_vorschlag": "Doppelter Fehler: falscher Rechtsbegriff paragraph 1 (überall an der Brücke heißt es Clause 1) und untypische Verb- Kurzform You've für den förmlichen Pixel. „The troll is a stickler for rules. You have read clause 1, he knows it by heart. Stick to it.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Der Troll ist ein Paragrafenreiter. Paragraf 1 hast du gelesen, er kennt ihn auswendig. Halt dich dran.",
+   "en": "The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": [
+   "| `W1_HINT_PIX_0414` | EN | DE „Der Troll ist ein Paragrafenreiter. Paragraf 1 hast du gelesen, er kennt ihn auswendig. Halt dich dran.“<br>EN “The troll is a stickler for rules. You've read paragraph 1, he knows it by heart. Stick to it.” | 2, 4, 7 | mittel | Pixel spricht hier selbst. Die Kurzform fällt aus seinem ausdrücklich festgelegten englischen Register. Die Satzung im Notizbuch verwendet außerdem „Clause 1“. | The troll is a stickler for rules. You have read clause one. He knows it by heart. Do as it says. |"
+  ]
+ },
+ {
+  "nr": 42,
+  "durchgang": 2,
+  "id": "W1_THRO_MOD_0400",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Hogglewarz … for those who failed. … Yes. Yes, that's me.“",
+  "gemini_problem_vorschlag": "Bricht das wörtliche Wegweiser- Zitat (W1_DORF_MAX_0290: \"Hogglewarz for Dropouts\", W1_HOGG_ALW_0050: dropout), obwohl Zeldina unmittelbar davor (0390) auf den Wegweiser verweist. „Hogglewarz … for dropouts. … Yes. Yes, that's me.“ W1_DORF_MAX_0790 EN „That Pixel shuts up for once.“ 4 hoch Deutscher Satzbau („Dass Pixel mal still ist.“); im Englischen muss der Wunsch als Infinitivkonstruktion stehen. „For Pixel to shut up for once.“",
+  "csv": {
+   "sprecher": "Moderwort",
+   "de": "Hoggelwarz … für Durchgefallene. … Ja. Ja, das bin ich.",
+   "en": "Hogglewarz … for those who failed. … Yes. Yes, that's me.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 43,
+  "durchgang": 2,
+  "id": "W1_SCHM_PIX_0300_2",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "2, 3",
+  "gemini_zitat": "„She manages it in a second. That is not loyalty, that is sucking up.“",
+  "gemini_problem_vorschlag": "sucking up ist Teenager-Slang und fällt krass aus Pixels förmlich-herablassendem Register; zudem KI-Antithese. „She manages it in a second. Loyalty looks different. That is pure toadying.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Sie schafft das in einer Sekunde. Das ist keine Treue, das ist Anbiederung.",
+   "en": "She manages it in a second. That is not loyalty, that is sucking up.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 44,
+  "durchgang": 2,
+  "id": "W1_TAV_MAX_1500",
+  "sprache": "DE",
+  "schwere": "hoch",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Ein Eimer voll Käse wäre schon verlockend. Aber Humbert hat eine Schwertersammlung, und ich will keins davon näher kennenlernen.“",
+  "gemini_problem_vorschlag": "Falscher grammatischer Bezug: keins davon (Neutrum) hat kein grammatisches Bezugswort, weil „Schwerter“ im femininen Kompositum Schwertersammlung steckt. „Ein Eimer voll Käse wäre schon verlockend. Aber Humbert sammelt Schwerter, und ich will keins davon näher kennenlernen.“ W1_HINT_PIX_0040 DE / EN „Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Kletter.“ / „The beanstalk reaches the clouds. There's a castle up there, and princesses live in castles. Climb.“ 1, 2 hoch DE: Falscher/ umgangssprachlicher Imperativ Kletter. passt nicht zu Pixel (kein bekannter Wechsel-Fall). EN: Verb-Kurzform There's bricht Pixels formelle Sprache. DE: „Die Ranke reicht bis in die Wolken. Oben steht ein Schloss, und in Schlössern wohnen Prinzessinnen. Klettere.“ / EN: „The beanstalk reaches the clouds. There is a castle up there, and princesses live in castles. Climb.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Eimer voll Käse wäre schon verlockend. Aber Humbert hat eine Schwertersammlung, und ich will keins davon näher kennenlernen.",
+   "en": "A bucket full of cheese would be tempting. But Humbert has a sword collection, and I don't want to get to know any of them better.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 45,
+  "durchgang": 2,
+  "id": "W1_TAV_PIX_1470",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„Her name is Berta. She has been laying for as long as she can think, and she does not think much.“",
+  "gemini_problem_vorschlag": "Lehnübersetzung von „seit sie denken kann“; die englische Redewendung lautet for as long as she can remember, as long as she can think existiert so nicht. „Her name is Berta. She has been laying since she first had a thought, and she does not have many.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Sie heißt Berta. Sie legt, seit sie denken kann, und sie denkt nicht viel.",
+   "en": "Her name is Berta. She has been laying for as long as she can think, and she does not think much.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 46,
+  "durchgang": 2,
+  "id": "W1_STAB_MAX_0430",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "5",
+  "gemini_zitat": "„Two metres unfolded. I just feel measured.“",
+  "gemini_problem_vorschlag": "Das deutsche Doppel-Wortspiel vermessen (ausgemessen + anmaßend) verpufft in I just feel measured komplett. „Two metres unfolded. Doesn't look like it's choosing me, I just feel ruled out.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Zwei Meter ausgeklappt. Ich fühl mich bloß vermessen.",
+   "en": "Two metres unfolded. I just feel measured.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 47,
+  "durchgang": 2,
+  "id": "W1_DORF_TOA_0880",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„A bean! A real one! Plant it! Water it! I'll fetch … I have nothing to fetch. I'll fetch my breath.“",
+  "gemini_problem_vorschlag": "fetch my breath ist eine wörtliche Übersetzung von „Luft holen“; im Englischen heißt die Wendung catch my breath. „A bean! A real one! Plant it! Water it! I'll catch … I have nothing to catch. I'll catch my breath.“ W1_HOGG_ALW_0620 / W1_HOGG_ALW_0620_2 EN „The fish oil that stinks stands just right of the potion, quite near. The two giants are 4, 5 mittel brim hat keinen Reimpartner; das angeklebte quite near ist reines Reimfüllsel und 0620: „The fish oil that stinks stands just right of the potion you need.  twins, filled up to the brim.“ / „And the ends of the shelf never hold what you're after, I fear. That's all of my rhymes, so don't shed a tear.“ verwässert die exakte Rätsel- Positionsangabe („gleich rechts neben“). The two giants are twins, filled right up to the rim.“ // 0620_2: „And the ends of the shelf never hold what you seek, take heed. That's all of my rhymes, and the rest is quite grim.“",
+  "csv": {
+   "sprecher": "Toadi",
+   "de": "Eine Bohne! Eine echte! Einpflanzen! Gießen! Ich hole … ich habe nichts zum Holen. Ich hole Luft.",
+   "en": "A bean! A real one! Plant it! Water it! I'll fetch … I have nothing to fetch. I'll fetch my breath.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 48,
+  "durchgang": 2,
+  "id": "W1_WALD_WAL_0490",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„I stand beside my bridge, for forty years and more … I check each little gap, in every clau-au-ause before …“",
+  "gemini_problem_vorschlag": "in every clause before ergibt keinen Sinn und ist reiner Not-Reim auf more. „I stand beside my bridge, for forty years and more … I check each tiny loophole, in every rule of la-a-aw …“",
+  "csv": {
+   "sprecher": "Waldemar",
+   "de": "Ich steh an meiner Brücke, seit vierzig Jahren schon … ich prüfe jede Lücke, in jedem Paragraf-o-on …",
+   "en": "I stand beside my bridge, for forty years and more … I check each little gap, in every clau-au-ause before …",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 49,
+  "durchgang": 2,
+  "id": "W1_STAB_MAX_0224",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„And how will I know when it's expressed itself?“",
+  "gemini_problem_vorschlag": "Steifer Germanismus („sich geäußert“) und Bruch zum commented des Stabmachers in W1_STAB_STA_0222. „And how will I know when it speaks up?“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Und woran merk ich, wenn er sich äußert?",
+   "en": "And how will I know when it's expressed itself?",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 50,
+  "durchgang": 2,
+  "id": "W1_TAV_MAX_0990",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I only understand meow, but that was a very convinced meow.“",
+  "gemini_problem_vorschlag": "Falscher Freund (überzeugt -> convinced); im Englischen unidiomatisch. „I only understand meow, but that meow meant business.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich versteh nur Miau, aber das war ein sehr überzeugtes Miau.",
+   "en": "I only understand meow, but that was a very convinced meow.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 51,
+  "durchgang": 2,
+  "id": "W1_BRUE_WAL_0460_2",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„No. Doesn't say so anywhere. Admitted. With a stomach ache.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von „Mit Bauchschmerzen“; stomach ache trägt im Englischen nicht die bildliche Bedeutung „mit Bedenken“. „No. Doesn't say so anywhere. Admitted. With severe indigestion.“",
+  "csv": {
+   "sprecher": "Waldemar",
+   "de": "Nein. Steht nirgends. Zugelassen. Mit Bauchschmerzen.",
+   "en": "No. Doesn't say so anywhere. Admitted. With a stomach ache.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 52,
+  "durchgang": 2,
+  "id": "W1_BRUE_WAL_1230",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Then you're stopped as a precaution. The sign there explains it all. Go on, I'll read along. Out loud and with feeling, as the charter says.“",
+  "gemini_problem_vorschlag": "Begriffswechsel zu charter; in allen anderen 9 Zeilen der Szene heißt Satzung konsequent statutes. „Then you're stopped as a precaution. The sign there explains it all. Go on, I'll read along. Out loud and with feeling, as the statutes require.“ W1_THRO_MAX_0020 / W1_THRO_ZEL_0040 EN „Me. Because of an egg. Which I've already got, though.“ / „Because of the flat.“ 4 mittel Wörtliche Übersetzung von „Wegen …“; im Englischen antwortet man auf die Frage nach dem Grund des Besuchs mit About … oder For …. 0020: „Me. About an egg. Which I've already got, though.“ / 0040: „About the flat.“",
+  "csv": {
+   "sprecher": "Waldemar",
+   "de": "Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Geh hin, ich lese mit. Laut und mit Betonung, so will es die Satzung.",
+   "en": "Then you're stopped as a precaution. The sign there explains it all. Go on, I'll read along. Out loud and with feeling, as the charter says.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": [
+   "| `W1_BRUE_WAL_1230` | EN | DE „Dann bist du vorsorglich angehalten. Das Schild dort erklärt alles. Geh hin, ich lese mit. Laut und mit Betonung, so will es die Satzung.“<br>EN “Then you're stopped as a precaution. The sign there explains it all. Go on, I'll read along. Out loud and with feeling, as the charter says.” | 4, 7 | mittel | Das am Schild benannte Regelwerk heißt „Fairy Tale Statutes“. Bei der Aufforderung zum Vorlesen wechselt Waldemar zu „charter“. Sein Amtsdeutsch braucht gerade den Namen der Vorschrift, deren Vortrag er überwacht. | DE „Dann bist du vorsorglich angehalten. Das S"
+  ]
+ },
+ {
+  "nr": 53,
+  "durchgang": 2,
+  "id": "W1_BERG_MAX_0140",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I'm not blowing into other people's torches. They've got it hard enough already.“",
+  "gemini_problem_vorschlag": "Germanismus blowing into („in Fackeln pusten“); im Englischen blow on (oder blow out). „I'm not blowing on other people's torches. They've got it hard enough already.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug.",
+   "en": "I'm not blowing into other people's torches. They've got it hard enough already.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 54,
+  "durchgang": 2,
+  "id": "W1_TAV_PIX_1300",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Give. It. A pawful, that is all I ask.“",
+  "gemini_problem_vorschlag": "Give. It. klingt abgeschnitten und unnatürlich für „Gib. Her.“ „Hand. It. Over. A pawful, that is all I ask.“ W1_THRO_MOD_0197 / 0210 / 0270 / W1_HINT_PIX_1320 EN 0197: „Give me back my wand! Without it I'm just a man with a … achoo … hanky.“ / 0210: „… I have a real staff! …“ / 0270: „My staff! Give it … atchoo … back! …“ / 1320: „Sock open, he sneezes, the staff flies. …“ 4, 7 mittel Moderworts Zauberstab wechselt mitten in derselben Szene zwischen wand (0195, 0197, 0620) und staff (0210, 0270, 1320). Zudem steht in 0197 amerikanisches achoo statt überall sonst britischem atchoo, und the staff flies (1320) ist ein Germanismus. Einheitlich wand und atchoo verwenden; in 1320: „Sock open, he sneezes, the wand goes flying. Then he needs a replacement. You have a spoon with cheese still stuck to it.“ W1_TAV_PIX_1105 / W1_BERG_PIX_0135_2 / W1_HINT_PIX_0315 / 0415 / 0020 / 0030 EN 1105: „… Nobody's watching now.“ / 0135_2: „… I'm stepping down.“ / 0315: „… I'm almost proud.“ / 0415: „… Which ones is on the sign, and goats don't read.“ / 0020: „We're strangers here. …“ / 0030: „… I don't like going in there, but you've got me.“ 2, 4 mittel Bruch in Pixels englischer Figurensprache: In 479 von 487 Zeilen meidet er Verb- Kurzformen konsequent, nur in diesen 6 Zeilen (plus 0414 und 0040) rutschen sie hinein. In 0415 zudem holpriges Which ones is on the sign. Alle Verb-Kurzformen auflösen (Nobody is, I am, do not, We are, you have); 0415: „The goats have to say their lines. The wording is on the sign, and goats do not read.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Gib. Her. Ein Pfötchen voll, mehr verlange ich nicht.",
+   "en": "Give. It. A pawful, that is all I ask.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 55,
+  "durchgang": 2,
+  "id": "W1_THRO_PIX_0590",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "2, 7",
+  "gemini_zitat": "„Back through the television. I hate TV travel.“",
+  "gemini_problem_vorschlag": "Inkonsistenz in derselben Zeile und zum Prolog (P0_DACH_PIX_0850_3: television travel); Pixel sagt sonst durchgängig television. „Back through the television. I hate television travel.“ W1_HINT_PIX_0720 DE / EN „Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Und hab die Socke dabei.“ / „There is music under the bridge. The troll does not just listen to it. Ask him. And have the sock on you.“ 1, 2, 4 mittel DE: Imperativ hab … dabei klingt unnatürlich und zu flapsig für Pixel. EN: have the sock on you klingt nach Polizeikontrolle. DE: „Unter der Brücke läuft Musik. Der Troll hört sie nicht nur. Frag ihn. Und nimm die Socke mit.“ / EN: „There is music under the bridge. The troll does not merely listen to it. Ask him. And bring the sock along.“  W1_DORF_MAX_0130 / W1_DORF_PIX_0140_2 EN „Donkey, dog, cat and rooster, stacked on top of each other. …“ / „The rooster on top is, of course, a misprint. …“ 4 niedrig Amerikanismus rooster; britisches Englisch verwendet cockerel. rooster in beiden Zeilen durch cockerel ersetzen. W1_DORF_TOA_0540 / W1_WASS_MAX_0070 / W1_LUFT_MAX_0160 EN 0540: „… Moving boxes everywhere, no princess anywhere.“ / 0070: „Moving boxes labelled \"Crowns\", …“ / 0160: „… moving box under her arm. …“ 4, 7 niedrig Amerikanismus moving box(es) neben britischem Removal firms in derselben Szene (W1_LUFT_ZEL_0260). removal box / Removal boxes.",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Zurück durch den Fernseher. Ich hasse Fernsehreisen.",
+   "en": "Back through the television. I hate TV travel.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 56,
+  "durchgang": 2,
+  "id": "W1_TAV_MAX_1290",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Cheese fondue to go. I didn't even know that was a thing.“",
+  "gemini_problem_vorschlag": "Amerikanismus to go statt britischem takeaway. „Takeaway cheese fondue. I didn't even know that was a thing.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Käsefondue zum Mitnehmen. Ich wusste gar nicht, dass das geht.",
+   "en": "Cheese fondue to go. I didn't even know that was a thing.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 57,
+  "durchgang": 2,
+  "id": "W1_TAV_MAX_0360",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A small man in a much-too- big coat. He's clutching his little box like a phone at one percent.“",
+  "gemini_problem_vorschlag": "Amerikanische Zusammenschreibung percent statt britischem per cent sowie schwerfälliges much-too-big. „A small man in a coat far too big for him. He's clutching his little box like a phone on one per cent.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein kleiner Mann in einem viel zu großen Mantel. Er hält sein Kästchen fest wie ein Handy bei einem Prozent.",
+   "en": "A small man in a much-too-big coat. He's clutching his little box like a phone at one percent.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 58,
+  "durchgang": 2,
+  "id": "W1_SCHM_MAX_0030",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„An anvil. Heavy, black and quiet. The two of us would have got along great.“",
+  "gemini_problem_vorschlag": "Amerikanische Fügung got along great. „An anvil. Heavy, black and quiet. The two of us would have got on brilliantly.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Amboss. Schwer, schwarz und schweigsam. Wir zwei hätten uns bestimmt gut verstanden.",
+   "en": "An anvil. Heavy, black and quiet. The two of us would have got along great.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 59,
+  "durchgang": 2,
+  "id": "W1_HOGG_ALW_0070",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A wooden spoon! Finally someone with a sense for the essentials. The exam may begin.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von „Sinn für das Wesentliche“ (a sense for the essentials). „A wooden spoon! Finally someone with an eye for the essentials. The exam may begin.“",
+  "csv": {
+   "sprecher": "Alwin",
+   "de": "Ein Kochlöffel! Endlich einer mit Sinn für das Wesentliche. Die Prüfung kann beginnen.",
+   "en": "A wooden spoon! Finally someone with a sense for the essentials. The exam may begin.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 60,
+  "durchgang": 2,
+  "id": "W1_BRUE_MAX_1047",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„Die XXL-Ziege steht da, als gehöre ihr die Brücke. Waldemar widerspricht ihr lieber nicht.“",
+  "gemini_problem_vorschlag": "Schriftsprachlicher Konjunktiv I gehöre fällt aus der Sprache des 16-jährigen Max. „Die XXL-Ziege steht da, als würde ihr die Brücke gehören. Waldemar widerspricht ihr lieber nicht.“ W1_WALD_PIX_0440_2 DE / EN „Im Hinterhof war ich legendär. Die Nachbarn haben jede Nacht Schuhe nach mir geworfen, aus reiner Begeisterung.“ / „In the back yard I was legendary. The neighbours threw shoes at me every night, out of sheer enthusiasm.“ 3 niedrig KI-Modewort legendär / legendary. DE: „Im Hinterhof war ich eine feste Größe. Die Nachbarn haben jede Nacht Schuhe nach mir geworfen, aus reiner Begeisterung.“ / EN: „In the back yard I was an institution. The neighbours threw shoes at me every night, out of sheer enthusiasm.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Die XXL-Ziege steht da, als gehöre ihr die Brücke. Waldemar widerspricht ihr lieber nicht.",
+   "en": "The XXL goat stands there like she owns the bridge. Waldemar wisely doesn't argue.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 61,
+  "durchgang": 2,
+  "id": "W1_INV_MAX_0165",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Section one: \"Breaks.\" Section two: \"More breaks.\" Section three is missing. I guess they took a break.“",
+  "gemini_problem_vorschlag": "Paragraf wird hier als Section übersetzt, an der Brücke als Clause (und in 0414 als paragraph). „Clause one: \"Breaks.\" Clause two: \"More breaks.\" Clause three is missing. I guess they took a break.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Paragraf eins: „Pausen.“ Paragraf zwei: „Mehr Pausen.“ Paragraf drei fehlt. Da wollten sie wohl eine Pause machen.",
+   "en": "Section one: \"Breaks.\" Section two: \"More breaks.\" Section three is missing. I guess they took a break.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 62,
+  "durchgang": 2,
+  "id": "W1_HINT_PIX_0631_2",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Then the jug from the smithy, milk the goat, a glowing mushroom from the enchanted forest, everything into the cauldron.“",
+  "gemini_problem_vorschlag": "Abweichender Gegenstandsname glowing mushroom statt glow mushroom (W1_HOGG_ALW_0320, 0342, W1_WALD_MAX_0030, W1_INV_MAX_0110, W1_HINT_PIX_0611). „Then the jug from the smithy, milk the goat, a glow mushroom from the enchanted forest, everything into the cauldron.“ W1_WECH_MAX_0060 DE / EN „Ich hab mich ohne mich irgendwie komisch gefühlt.“ / „I felt kind of weird without me.“ 3, 4 niedrig Füllwort irgendwie und amerikanisches kind of (ebenso W1_HOGG_MAX_0720). DE: „Ich hab mich ohne mich ganz schön komisch gefühlt.“ / EN: „I felt a bit weird without me.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Dann Krug aus der Schmiede, Ziege melken, Leuchtpilz aus dem Zauberwald, alles in den Kessel.",
+   "en": "Then the jug from the smithy, milk the goat, a glowing mushroom from the enchanted forest, everything into the cauldron.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 63,
+  "durchgang": 2,
+  "id": "W1_ANK_PIX_0020",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "6",
+  "gemini_zitat": "„I landed on all four paws, as befits a cat. You landed on your face.“",
+  "gemini_problem_vorschlag": "38 % kürzer als DE (68 vs. 110 Zeichen), wirkt im Vergleich zum deutschen Rhythmus knapper. „I landed, as befits a cat of my standing, on all four paws. You landed on your face.“ (nur ändern, falls Timing/ Vertonung es erfordert). W1_DORF_XXL_0940, 0990, W1_SCHM_ZIE_0290, 0410, 0450, 0740, W1_BRUE_ZIE_0610, 0690, 0730, W1_BRUE_XXL_0760, 0800, W1_BRUE_PIX_0660, 0680, 0720, 0750, 0790, W1_WECH_MAX_0102 EN z. B. W1_DORF_XXL_0940: „Baa.“ / W1_BRUE_PIX_0680: „Ba-baa, baaa baa.“ 4 niedrig Baa ist im Englischen der Laut von Schafen; Ziegen meckern dort typischerweise Maa oder Meh. Bei Neuaufnahme ggf. auf Maa / Ma-maa umstellen.",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Ich bin, wie es sich für einen Kater gehört, auf allen vier Pfoten gelandet. Du bist auf dem Gesicht gelandet.",
+   "en": "I landed on all four paws, as befits a cat. You landed on your face.",
+   "datei": "2_W1_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 64,
+  "durchgang": 3,
+  "id": "W2_TAG1_PIX_0070_2",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "2, 7",
+  "gemini_zitat": "„With Max, the tortoise doesn't even need a head start.“",
+  "gemini_problem_vorschlag": "Verstoß gegen Pixels feste Tonfall-Regel (keine Kurzformen außer in wörtlichen Zitaten). „With Max, the tortoise does not even need a head start.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Bei Max braucht die Schildkröte nicht einmal einen Vorsprung.",
+   "en": "With Max, the tortoise doesn't even need a head start.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": [
+   "| `W2_TAG1_PIX_0070_2` | EN | DE „Bei Max braucht die Schildkröte nicht einmal einen Vorsprung.“<br>EN “With Max, the tortoise doesn't even need a head start.” | 2 | mittel | Pixel spricht hier selbst. Die Kurzform fällt aus seinem ausdrücklich festgelegten englischen Register. | With Max, the tortoise does not even need a head start. |"
+  ]
+ },
+ {
+  "nr": 65,
+  "durchgang": 3,
+  "id": "W2_HINT_PIX_0415",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "2, 7",
+  "gemini_zitat": "„Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt a tuna.“",
+  "gemini_problem_vorschlag": "Verstoß gegen Pixels feste Tonfall-Regel (keine Kurzformen); zudem jug gegenüber jar in der Küche (W2_KUCH_MAX_0430). „Nebet has a whole jar of olive oil. I do not know yet what you need it for, but oil never hurt a tuna.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch keinem Thunfisch geschadet.",
+   "en": "Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt a tuna.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": [
+   "| `W2_HINT_PIX_0415` | EN | DE „Nebet hat einen ganzen Krug Olivenöl. Wofür du den brauchst, weiß ich noch nicht, aber Öl hat noch keinem Thunfisch geschadet.“<br>EN “Nebet has a whole jug of olive oil. I don't know yet what you need it for, but oil never hurt a tuna.” | 2 | mittel | Pixel spricht hier selbst. Die Kurzform fällt aus seinem ausdrücklich festgelegten englischen Register. | Nebet has a whole jug of olive oil. I do not know yet what you need it for, but oil never hurt a tuna. |"
+  ]
+ },
+ {
+  "nr": 66,
+  "durchgang": 3,
+  "id": "W2_NIL_HER_0975",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„Got to go, appointments! And your starting pass... oh, you've already got it. Then forget what I didn't say.“",
+  "gemini_problem_vorschlag": "Doppelter Bruch: starting pass statt überall sonst entry pass (19×) und drei ASCII- Punkte ... statt typografischer Ellipse …. „Got to go, appointments! And your entry pass … oh, you've already got it. Then forget what I didn't say.“",
+  "csv": {
+   "sprecher": "Hermes",
+   "de": "Ich muss weiter, Termine! Und euer Startpass … ach, den habt ihr schon. Dann vergesst, was ich nicht gesagt habe.",
+   "en": "Got to go, appointments! And your starting pass... oh, you've already got it. Then forget what I didn't say.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 67,
+  "durchgang": 3,
+  "id": "W2_BUER_BE2_0280",
+  "sprache": "DE",
+  "schwere": "hoch",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Das ist Verwaltung. Dasselbe Wort, nur länger.“",
+  "gemini_problem_vorschlag": "Logikfehler in der Pointe: „Verwaltung“ (10 Buchstaben) ist kürzer als „Endlosschleife“ (14 Buchstaben) aus W2_BUER_MAX_0270. „Das ist Verwaltung. Dasselbe Wort, nur mit Stempel.“ (Hinweis: Der Längen-Witz weicht einem Amts-Witz, weil „Verwaltung“ kürzer ist; alternativ „Bürokratieverwaltung“ sprengt den Rhythmus.)",
+  "csv": {
+   "sprecher": "Beamter 2",
+   "de": "Das ist Verwaltung. Dasselbe Wort, nur länger.",
+   "en": "That's administration. Same word, only longer.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 68,
+  "durchgang": 3,
+  "id": "W2_SPHX_SPH_0080",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Don't worry. It'll start rolling any moment. It has for three hundred years.“",
+  "gemini_problem_vorschlag": "Grammatikalisch unvollständig: It has greift start rolling falsch auf und behauptet, die Kugel rolle schon seit 300 Jahren. „Don't worry. It'll start rolling any moment. It's been about to for three hundred years.“",
+  "csv": {
+   "sprecher": "Sphinx",
+   "de": "Keine Sorge. Die rollt gleich los. Schon seit dreihundert Jahren.",
+   "en": "Don't worry. It'll start rolling any moment. It has for three hundred years.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 69,
+  "durchgang": 3,
+  "id": "W2_PARA_PIX_0290",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„Four hundred and five. Sounds like an oven setting.“",
+  "gemini_problem_vorschlag": "Amerikanische Fahrenheit- Logik: Britische Backöfen reichen bis ca. 250 °C, „405“ ist dort keine Ofentemperatur (und verfehlt zugleich den deutschen Mehl-Typ-405- Bezug aus Backzahl). „Four hundred and five. Sounds like a baking grade.“ (oder „Sounds like a baker's number.“)",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Vierhundertfünf. Klingt nach einer Backzahl.",
+   "en": "Four hundred and five. Sounds like an oven setting.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 70,
+  "durchgang": 3,
+  "id": "W2_KUCH_MAX_0490",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Back home there's pizza Hawaii. That's where Italy meets pineapple, and everyone's been arguing about it ever since.“",
+  "gemini_problem_vorschlag": "Germanismus pizza Hawaii; im britischen Englisch heißt die Sorte Hawaiian pizza. „Back home there's Hawaiian pizza. That's where Italy meets pineapple, and everyone's been arguing about it ever since.“ W2_THRO_MAX_0120 / W2_AUDI_MAX_0210 EN 0120: „Ramses the Undecided. …“ / 0210: „Why do they call you the 7 mittel Ramses' Beiname wechselt zwischen the Undecided und the Indecisive. Durchgängig Ramses the Indecisive (0120 angleichen).  Indecisive?“ W2_SPHX_MAX_0010 / W2_FINA_NAR_0120_2 EN 0010: „Has a riddle on its face and no clue in its head.“ / 0120_2: „In the distance, the Sphinx loses its nose. …“ 7 mittel Genus-Wechsel bei der Sphinx: In allen übrigen 11 Zeilen ist die Sphinx weiblich (she/her), nur in diesen beiden its. 0010: „Has a riddle on her face and no clue in her head.“ / 0120_2: „In the distance, the Sphinx loses her nose. Throw two: over the agora.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Bei uns gibt es Pizza Hawaii. Da trifft Italien auf Ananas, und seitdem streiten sich alle darüber.",
+   "en": "Back home there's pizza Hawaii. That's where Italy meets pineapple, and everyone's been arguing about it ever since.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 71,
+  "durchgang": 3,
+  "id": "W2_SPHX_MAX_0035",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„A desk for a human, in front of a sphinx. Someone has not written a great deal here.“",
+  "gemini_problem_vorschlag": "Max spricht hier wie Pixel: unkontrahiertes has not (entgegen der Tonfall-Regel) und steifes a great deal. „A desk for a human, in front of a sphinx. Someone hasn't written a whole lot here.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Pult für einen Menschen, vor einer Sphinx. Hier hat jemand sehr viel nicht geschrieben.",
+   "en": "A desk for a human, in front of a sphinx. Someone has not written a great deal here.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 72,
+  "durchgang": 3,
+  "id": "W2_SPHX_SPH_0480",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Three hundred years, and then a boy in a hoodie beats me. Take the scroll. Take it, before I cry. Stone cries badly.“",
+  "gemini_problem_vorschlag": "Wörtliche Übersetzung von „Stein weint schlecht“; cries badly klingt nach schlechter Schauspielerei. „Three hundred years, and then a boy in a hoodie beats me. Take the scroll. Take it, before I cry. Stone isn't made for crying.“",
+  "csv": {
+   "sprecher": "Sphinx",
+   "de": "Dreihundert Jahre, und dann schlägt mich ein Junge im Hoodie. Nimm die Rolle. Nimm sie, bevor ich weine. Stein weint schlecht.",
+   "en": "Three hundred years, and then a boy in a hoodie beats me. Take the scroll. Take it, before I cry. Stone cries badly.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 73,
+  "durchgang": 3,
+  "id": "W2_KRON_HIE_0140",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„He's done it again. Every time the same. Half the city only knows him like this.“",
+  "gemini_problem_vorschlag": "Deutscher Satzbau (Every time the same. für „Jedes Mal dasselbe.“). „He's done it again. Same thing every time. Half the city only knows him like this.“",
+  "csv": {
+   "sprecher": "Hieron",
+   "de": "Er hat es wieder getan. Jedes Mal dasselbe. Die halbe Stadt kennt ihn nur so.",
+   "en": "He's done it again. Every time the same. Half the city only knows him like this.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 74,
+  "durchgang": 3,
+  "id": "W2_INV_MAX_0350",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„An onion. It's in my bag and my eyes are still watering. It has long-range effect.“",
+  "gemini_problem_vorschlag": "Hölzerner Germanismus ohne Artikel (has long-range effect für „hat Fernwirkung“). „An onion. It's in my bag and my eyes are still watering. It works at long range.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Eine Zwiebel. Sie liegt in meiner Tasche, und mir tränen trotzdem die Augen. Die hat Fernwirkung.",
+   "en": "An onion. It's in my bag and my eyes are still watering. It has long-range effect.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 75,
+  "durchgang": 3,
+  "id": "W2_INV_MAX_0355",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Onions have layers. Someone big and green once explained that to me, and he seemed very convinced.“",
+  "gemini_problem_vorschlag": "Falscher Freund/ Germanismus (seemed very convinced ohne Objekt für „wirkte sehr überzeugt“). „Onions have layers. Someone big and green once explained that to me, and he sounded dead sure of it.“ W2_HINT_PIX_0632, W2_HINT_PIX_1032, W2_HINT_PIX_1132 EN 0632: „Take the sapling to Syracuse, pick the figs off the tree, ride back.“ / 1032: „… ride to Syracuse, …“ / 1132: „… ride from Syracuse to Olympia, …“ 4 mittel ride passt zu Pferden/ Fahrrädern, nicht zu einer Flussfähre (Germanismus für „fahren“). sail back / sail to Syracuse / sail from Syracuse to Olympia (oder take the ferry). W2_SPHX_SPH_0255, 0375, W2_PARA_PIX_0260, W2_HINT_PIX_0820 EN 0255: „… your wonders.“ / 0375: „… your wonder thing.“ / 0260: „… miracle things, …“ / 0820: „… a miracle thing …“ 7 mittel Der Rätselbegriff Wunderding(e) wechselt im Englischen dreimal (wonders, wonder thing, miracle thing(s)). Einheitlich wonder(s) oder modern marvel(s) verwenden (klingt zudem natürlicher als wonder thing / miracle thing). W2_HEBL_ARC_0190 / W2_HEBL_PIX_0200_3 EN 0190: „… As heavy as a full moving box. Just right.“ / 0200_3: „And nobody ever mentions the moving box again.“ 4 niedrig Amerikanismus moving box; britisches Englisch verwendet removal box. 0190: „… As heavy as a packed removal box. Just right.“ / 0200_3: „And nobody ever mentions the removal box again.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Zwiebeln haben Schichten. Das hat mir mal jemand Großes, Grünes erklärt, und er wirkte sehr überzeugt.",
+   "en": "Onions have layers. Someone big and green once explained that to me, and he seemed very convinced.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 76,
+  "durchgang": 3,
+  "id": "W2_NIL_MAX_0050",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„You've never been here. You've never even been in the garden, because grass on your paws grosses you out.“",
+  "gemini_problem_vorschlag": "US-Jugendslang grosses you out neben sonst britischem Vokabular (bloke, hob, bum bag, chip shop). „You've never been here. You've never even been in the garden, because grass on your paws disgusts you.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Du warst nie hier. Du warst ja nicht mal im Garten, weil du Gras an den Pfoten eklig findest.",
+   "en": "You've never been here. You've never even been in the garden, because grass on your paws grosses you out.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 77,
+  "durchgang": 3,
+  "id": "W2_NIL_MAX_0615",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A handprint in the wheat. All that's missing is a guy in armour looking sad while violins start up somewhere.“",
+  "gemini_problem_vorschlag": "US-Wort guy gegenüber britischem bloke kurz danach in W2_NIL_MAX_0725. „A handprint in the wheat. All that's missing is a bloke in armour looking sad while violins start up somewhere.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Handabdruck im Korn. Fehlt eigentlich nur noch einer in Rüstung, der traurig guckt, während irgendwo Geigen einsetzen.",
+   "en": "A handprint in the wheat. All that's missing is a guy in armour looking sad while violins start up somewhere.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 78,
+  "durchgang": 3,
+  "id": "W2_KUCH_PIX_0010_3",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "3",
+  "gemini_zitat": "„but this is exactly how it must feel to finally come home after a long journey.“",
+  "gemini_problem_vorschlag": "KI-Modewort journey. „but this is exactly how it must feel to finally come home after a long voyage.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "aber genau so muss es sich anfühlen, wenn man nach einer langen Reise endlich heimkehrt.",
+   "en": "but this is exactly how it must feel to finally come home after a long journey.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 79,
+  "durchgang": 3,
+  "id": "W2_NIL_MAX_0725",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„He's chiselling like it's piecework. When the stone is finished, a fat bloke in striped trousers will probably come and carry it home.“",
+  "gemini_problem_vorschlag": "like it's piecework ist eine umständliche Lehnübersetzung von „im Akkord“. „He's chiselling flat out. When the stone is finished, a fat bloke in striped trousers will probably come and carry it home.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Er klopft im Akkord. Wenn der Stein fertig ist, holt ihn bestimmt ein Dicker mit Streifenhose ab und trägt ihn heim.",
+   "en": "He's chiselling like it's piecework. When the stone is finished, a fat bloke in striped trousers will probably come and carry it home.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 80,
+  "durchgang": 3,
+  "id": "W2_HIER_SCH_0260",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Grammatically clean, strange in content. I'll put it in.“",
+  "gemini_problem_vorschlag": "I'll put it in trifft „Ich trag's rein“ (zum Pharao bringen / einreichen) nur unscharf. „Grammatically sound, strange in content. I'll take it in.“ W2_BUER_MAX_0525, W2_PARA_ARC_0080, W2_ZURU_PIX_0040 EN 0525: „… spelled wrong …“ / 0080: „Nobody gets burned! …“ / 0040: „It has smelled of bread …“ 4 niedrig Amerikanische -ed-Formen statt der im britischen Englisch gängigeren -t-Formen. spelt, burnt, smelt.  W2_TAG1_MAX_0160, W2_FINA_NAR_0040_2, 0070 EN 0160: „Hermes's sandals …“ / 0040_2: „… Leonidas's lunch plate …“ / 0070: „… Leonidas's plate …“ 7 niedrig Uneinheitlicher Genitiv bei antiken Namen auf -s: Hermes' (W2_SAND_MAX_0010), Ramses' (W2_THRO_PIX_0200) und Archimedes' (W2_INV_MAX_0420, 0460, W2_HINT_PIX_0232_2) stehen ohne s, diese drei mit 's. Einheitlich auf Hermes' und Leonidas' ohne zweites s angleichen (klassische Konvention bei antiken Namen).",
+  "csv": {
+   "sprecher": "Schmied",
+   "de": "Grammatisch sauber, inhaltlich seltsam. Ich trag's rein.",
+   "en": "Grammatically clean, strange in content. I'll put it in.",
+   "datei": "3_W2_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 81,
+  "durchgang": 4,
+  "id": "W3_EING_MAX_0500",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„A passage under the city. Neon behind me, concrete ahead. The city has a basement, and the basement has a door.“",
+  "gemini_problem_vorschlag": "Direkter Verstoß gegen das Glossar (Keller -> cellar, nie basement). „A passage under the city. Neon behind me, concrete ahead. The city has a cellar, and the cellar has a door.“ W3_BAS_PIX_0535, W3_HINT_PIX_0080, 0090, 0100, 0360, 1215, 1225, 1415 EN 0535: „… then he'd think I missed him.“ / 0080: „… I'm counting anyway.“ / 0090: „… That's the core, …“ / 0100: „You won't get out … I'm in the base, …“ / 0360: „… and it's swallowed.“ / 1215: „… You don't need …“ / 1225: „… It doesn't bite any more.“ / 1415: „… and that's gone.“ 2, 7 hoch Acht Verstöße gegen Pixels verbindliche Tonfall-Regel im Englischen (keine Kurzformen außer in wörtlichen Zitaten). Alle Verb-Kurzformen auflösen (he would, I am, That is, will not, it is, do not, does not, that is). W3_KUCH_ORA_0190 / W3_KUCH_MAX_0730 DE 0190: „Jetzt zerschlägst du es. Steht so im Plan. Ich hab Kehrblech und Schaufel schon rausgestellt.“ / 0730: „Kehrblech und Schaufel. Schon rausgestellt. Sie hat sogar den Besen gedreht, damit er in meine Richtung zeigt.“ 1 hoch Pleonasmus/Wortfehler: Kehrblech und Schaufel bezeichnen dasselbe Teil; in 0730 wird im zweiten Satz direkt vom Besen gesprochen, und EN hat korrekt dustpan and brush. 0190: „Jetzt zerschlägst du es. Steht so im Plan. Ich hab Handfeger und Kehrblech schon rausgestellt.“ / 0730: „Handfeger und Kehrblech. Schon rausgestellt. Sie hat sogar den Besen gedreht, damit er in meine Richtung zeigt.“ W3_KUCH_MAX_0745 DE / EN „Eine Scherbe sieht aus wie ein Herz. Die hat sie beim Fegen liegen lassen. Mit Absicht, wetten?“ / „One shard looks like a heart. She left that one when she swept up. On purpose, I bet.“ 1, 6 hoch Logischer Widerspruch zur Erstklick-Zeile direkt darüber (W3_KUCH_MAX_0740: „Sie hat sie noch nicht weggefegt.“ / „She hasn't swept them up yet.“). DE: „Eine Scherbe sieht aus wie ein Herz. Genau die hat sie beim Zerschlagen schon geahnt. Mit Absicht, wetten?“ / EN: „One shard looks like a heart. I bet she knew it'd break like that. On purpose, too.“ (Alternativ DE: „… Die lässt sie beim Fegen bestimmt liegen.“)",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ein Gang unter der Stadt. Hinter mir Neon, vor mir Beton. Die Stadt hat einen Keller, und der Keller hat eine Tür.",
+   "en": "A passage under the city. Neon behind me, concrete ahead. The city has a basement, and the basement has a door.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": [
+   "| `W3_EING_MAX_0500` | EN | DE „Ein Gang unter der Stadt. Hinter mir Neon, vor mir Beton. Die Stadt hat einen Keller, und der Keller hat eine Tür.“<br>EN “A passage under the city. Neon behind me, concrete ahead. The city has a basement, and the basement has a door.” | 4, 7 | mittel | Für „Keller“ schreibt das Glossar „cellar“ vor. Die Wiederaufnahme am Schluss gehört zum Blick auf die Tür. | A passage under the city. Neon behind me, concrete ahead. Turns out the city’s got a cellar. And the cellar’s got a door. |"
+  ]
+ },
+ {
+  "nr": 82,
+  "durchgang": 4,
+  "id": "W3_KUCH_MAX_0705",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„\"Do not touch\" is underlined in pencil. Twice. I won't touch it. Three times won't.“",
+  "gemini_problem_vorschlag": "Kaputte 1:1-Übersetzung von „Dreimal nicht.“ (Three times won't ist ungrammatisch). „\"Do not touch\" is underlined in pencil. Twice. I won't touch it. Not in a million years.“ (oder mit Zahlenspiel: „I won't touch it. Not once, not twice, not three times.“) W3_TURM_SCH_0040 DE / EN „Wir.“ / „Us.“ 2, 7 mittel Einzige Zeile von Agent Schmidt mit Punkt; verstößt gegen seine feste Figurenregel („Schmidt redet ohne Punkt“), die kurz vorher in W3_TUER_MAX_0103/0106 ausdrücklich thematisiert wird. DE: „Wir“ / EN: „Us“ (oder mit Auslassungspunkten, falls die Klone einsetzen). W3_KERN_MUT_0180 EN „… I'm not a good mum.“ 5, 7 mittel Verschenkt die direkte Akronym- Pointe: Im Deutschen sagt M.U.T.T.I. „keine gute Mutti“, im Englischen heißt sie M.O.T.H.E.R., sodass mum den Rückbezug kappt. „… I'm not a good mother.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "„Nicht anfassen“ ist mit Bleistift unterstrichen. Zweimal. Ich fass es nicht an. Dreimal nicht.",
+   "en": "\"Do not touch\" is underlined in pencil. Twice. I won't touch it. Three times won't.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 83,
+  "durchgang": 4,
+  "id": "W3_BAS_MAX_0770",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The wreck's control desk. A hundred switches, no screen. Flying used to be handicraft.“",
+  "gemini_problem_vorschlag": "Falscher Freund (Handarbeit - > handicraft heißt Kunsthandwerk/Basteln, nicht manuelle Arbeit). „The wreck's control desk. A hundred switches, no screen. Flying used to be hands-on work.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Das Steuerpult des Wracks. Hundert Schalter, kein Bildschirm. Fliegen war früher Handarbeit.",
+   "en": "The wreck's control desk. A hundred switches, no screen. Flying used to be handicraft.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 84,
+  "durchgang": 4,
+  "id": "W3_EING_MAX_0480",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Yellow and black stripes on the floor. They say: caution. Caution of what, they don't say, and that's called design.“",
+  "gemini_problem_vorschlag": "Ungrammatischer Germanismus Caution of what („Wovor, sagen sie nicht“). „Yellow and black stripes on the floor. They say: caution. What to look out for, they don't say, and that's called design.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Gelb-schwarze Streifen am Boden. Sie sagen: Achtung. Wovor, sagen sie nicht, und das nennt man dann Design.",
+   "en": "Yellow and black stripes on the floor. They say: caution. Caution of what, they don't say, and that's called design.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 85,
+  "durchgang": 4,
+  "id": "W3_BAS_MAX_0665",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The tea fuse is taped down extra. So nobody takes it out. Me, for example.“",
+  "gemini_problem_vorschlag": "Deutscher Satzbau (taped down extra für „extra festgeklebt“). „The tea fuse has extra tape on it. So nobody takes it out. Me, for example.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Die Tee-Sicherung ist extra festgeklebt. Damit die bloß keiner rausnimmt. Zum Beispiel ich.",
+   "en": "The tea fuse is taped down extra. So nobody takes it out. Me, for example.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 86,
+  "durchgang": 4,
+  "id": "W3_SUPP_MAX_0140",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A lab access card. From a noodle stall. This city's security concept is a soup.“",
+  "gemini_problem_vorschlag": "Denglisch security concept („Sicherheitskonzept“). „A lab access card. From a noodle stall. This city's security setup is a soup.“ W3_TERM_KAL_0070, W3_BAS_MAX_0700, W3_HINT_PIX_0710 EN 0070: „… we have to replug your pod.“ / 0700: „I'm not re- plugging myself. …“ / 0710: „… Someone has to replug it. …“ 4, 7 mittel Unidiomatisches replug / re- plugging (zudem einmal mit, einmal ohne Bindestrich) für „umstecken“. 0070: „… we have to rewire your pod.“ / 0700: „I'm not rewiring myself. …“ / 0710: „… Someone has to rewire it. …“ (oder swap the plugs on).",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Eine Zugangskarte fürs Labor. Aus einer Nudelbude. Das Sicherheitskonzept dieser Stadt ist eine Suppe.",
+   "en": "A lab access card. From a noodle stall. This city's security concept is a soup.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 87,
+  "durchgang": 4,
+  "id": "W3_KAM3_MAX_0335",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 7",
+  "gemini_zitat": "„The door is open and telling the speaker all about me. He can't get away. She's enjoying it.“",
+  "gemini_problem_vorschlag": "Deutscher Genus-Transfer beim Wandlautsprecher (der Lautsprecher -> He), obwohl die Tür selbst ihn in W3_KAM3_TUR_0170 korrekt als It anspricht (It can't say anything). „The door is open and telling the speaker all about me. It can't get away. She's enjoying it.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Die Tür steht offen und erzählt dem Lautsprecher von mir. Er kann nicht weg. Sie genießt das.",
+   "en": "The door is open and telling the speaker all about me. He can't get away. She's enjoying it.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 88,
+  "durchgang": 4,
+  "id": "W3_HINT_PIX_1415_2",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„The rusty bucket in the corner has a copy. It just needs a reason to wake up.“",
+  "gemini_problem_vorschlag": "Inkonsistentes Pronomen für Piepsi gegenüber dem wortgleichen deutschen Satz in W3_HINT_PIX_1410_2 (He just needs a reason to wake up.) und allen anderen Piepsi- Zeilen (He/His). „The rusty bucket in the corner has a copy. He just needs a reason to wake up.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Der rostige Eimer in der Ecke hat eine Kopie. Er braucht nur einen Grund aufzuwachen.",
+   "en": "The rusty bucket in the corner has a copy. It just needs a reason to wake up.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 89,
+  "durchgang": 4,
+  "id": "W3_STR_PIX_1080",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The receiver smells of a thousand ears. I listen in. Rain. Someone is calling to play the rain. That is art or loneliness.“",
+  "gemini_problem_vorschlag": "play the rain klingt wie ein Musikinstrument; in W3_STR_MAX_0040 steht treffender play me rain. „The receiver smells of a thousand ears. I listen in. Rain. Someone is calling to play rain down the line. That is art or loneliness.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Der Hörer riecht nach tausend Ohren. Ich höre rein. Regen. Jemand ruft an, um Regen vorzuspielen. Das ist Kunst oder Einsamkeit.",
+   "en": "The receiver smells of a thousand ears. I listen in. Rain. Someone is calling to play the rain. That is art or loneliness.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 90,
+  "durchgang": 4,
+  "id": "W3_KERN_MAX_0600_2",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„I could carry it and melt while doing so. That's a swap for people without a plan B.“",
+  "gemini_problem_vorschlag": "Steifes Papierenglisch while doing so passt nicht zu Max. „I could carry it and melt on the way. That's a swap for people without a plan B.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich könnte sie tragen und würde dabei schmelzen. Das ist ein Tausch für Leute ohne Plan B.",
+   "en": "I could carry it and melt while doing so. That's a swap for people without a plan B.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 91,
+  "durchgang": 4,
+  "id": "W3_TURM_MAX_0490",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Now there are two originals, and both announce the lunch break at once. The clones look back and forth like at a tennis match.“",
+  "gemini_problem_vorschlag": "Holprige Präpositionsfolge like at a tennis match. „Now there are two originals, and both announce the lunch break at once. The clones look back and forth like they're watching tennis.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Jetzt gibt es zwei Originale, und beide sagen gleichzeitig die Mittagspause an. Die Klone gucken hin und her wie beim Tennis.",
+   "en": "Now there are two originals, and both announce the lunch break at once. The clones look back and forth like at a tennis match.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 92,
+  "durchgang": 4,
+  "id": "W3_KERN_PIX_0030",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„She looks like that thing on Grandma's kitchen counter.“",
+  "gemini_problem_vorschlag": "US-Ausdruck kitchen counter statt britischem kitchen worktop. „She looks like that thing on Grandma's kitchen worktop.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Sie sieht aus wie das Ding, das bei Oma auf der Anrichte steht.",
+   "en": "She looks like that thing on Grandma's kitchen counter.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 93,
+  "durchgang": 4,
+  "id": "W3_SIM_MAX_0115",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "1, 7",
+  "gemini_zitat": "„Ich zähle die Wolken nochmal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht.“",
+  "gemini_problem_vorschlag": "Zusammenschreibung nochmal weicht von überall sonst noch mal (und zähle statt Max' sonstigem zähl — minor) ab. „Ich zähl die Wolken noch mal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Ich zähle die Wolken nochmal. Drei. Immer noch dieselbe. Sie hat sich nicht mal gedreht.",
+   "en": "I count the clouds again. Three. Still the same one. It hasn't even turned.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 94,
+  "durchgang": 4,
+  "id": "W3_BAS_PIX_0530_2",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Mentally, of course. For ever. I shall look at it on bad days.“",
+  "gemini_problem_vorschlag": "Getrenntschreibung For ever neben zusammengeschriebenem forever in W3_BAS_MAX_0585 und W3_KERN_MAX_0490. Einheitlich Forever. (oder überall for ever).",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Innerlich, natürlich. Für immer. Ich werde mir das Bild an schlechten Tagen ansehen.",
+   "en": "Mentally, of course. For ever. I shall look at it on bad days.",
+   "datei": "4_W3_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 95,
+  "durchgang": 5,
+  "id": "W4_HINT_PIX_0180",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 6",
+  "gemini_zitat": "„Switch to me and use the script on the narrator. I shall swipe it. Page 14 is the alibi.“",
+  "gemini_problem_vorschlag": "Rätsel-irreführende Übersetzung von „benutze das Drehbuch beim Erzähler“: use X on Y klingt nach Inventarkombination, obwohl der Spieler den Hotspot neben dem Erzähler anklicken soll. „Switch to me and interact with the narrator's script. I shall swipe it. Page 14 is the alibi.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Wechsel zu mir und benutze das Drehbuch beim Erzähler. Ich stibitze es. Seite 14 ist das Alibi.",
+   "en": "Switch to me and use the script on the narrator. I shall swipe it. Page 14 is the alibi.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 96,
+  "durchgang": 5,
+  "id": "W4_HINT_PIX_0910",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„You only get the zombies from the front. Meaning from before. You need a button for that, and someone who collects evidence has it.“",
+  "gemini_problem_vorschlag": "Falscher Freund für „von vorn“ („vom Anfang“): from the front bedeutet im Englischen nur räumlich „von vorne“, zerstört das Wortspiel mit „von vorher“ und führt beim Rätsel in die Irre. „You can only catch the zombies from the start. Meaning from before. You need a button for that, and someone who collects evidence has it.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Die Zombies kriegst du nur von vorn. Also von vorher. Dafür fehlt dir eine Taste, und die hat jemand, der Beweise sammelt.",
+   "en": "You only get the zombies from the front. Meaning from before. You need a button for that, and someone who collects evidence has it.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 97,
+  "durchgang": 5,
+  "id": "W4_KAPI_WIL_0130_2",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„You've got zero. Good start, it can only go uphill.“",
+  "gemini_problem_vorschlag": "Falscher Freund für „da kann es nur bergauf gehen“: Im Englischen bedeutet uphill „mühsam/schwierig“ (Gegenteil der deutschen Redewendung). „You've got zero. Good start, the only way is up.“ W4_EMPF_MAX_0275 DE / EN „Aus dem Radio kommt ein letzter Ton. Er klingt wie ein Lied über einen Videostar, der jemanden umgebracht hat.“ / „One last sound comes out of the radio. It sounds like a song about a video star who killed someone.“ 1, 6 hoch Verdrehte Popkultur- Anspielung in beiden Sprachen: Der Hit heißt Video Killed the Radio Star — das Video hat den Radiostar umgebracht, nicht ein „Videostar“ jemanden. DE: „Aus dem Radio kommt ein letzter Ton. Er klingt wie ein Lied darüber, wie das Fernsehen den Radiostar umgebracht hat.“ / EN: „One last sound comes out of the radio. It sounds like a song about video killing a radio star.“ W4_HINT_PIX_0230, W4_HINT_PIX_0450, W4_HINT_PIX_0920 EN 0230: „… Once they're in step, you can't throw them off. …“ / 0450: „… while he's still clean.“ / 0920: „This door won't open from here. …“ 2, 7 hoch Verstöße gegen Pixels feste Tonfall-Regel im Englischen (keine Verb-Kurzformen außer in wörtlichen Zitaten). Alle vier Kurzformen auflösen: they are, cannot, he is, will not.",
+  "csv": {
+   "sprecher": "Wonder-Wilma",
+   "de": "Du hast null. Guter Start, da kann es nur bergauf gehen.",
+   "en": "You've got zero. Good start, it can only go uphill.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 98,
+  "durchgang": 5,
+  "id": "W4_GLUE_MAX_0420",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„The wheel of fortune. Twelve segments, and not a single one says \"Exit\". I counted twice.“",
+  "gemini_problem_vorschlag": "Stößt direkt an die Glossar- Regel („nicht ‚Wheel of Fortune‘, das ist im Englischen ein eingetragener Sendungstitel“) und bricht mit Lucky Wheel Shopping. „The lucky wheel. Twelve segments, and not a single one says \"Exit\". I counted twice.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Das Glücksrad. Zwölf Felder, und kein einziges davon heißt „Ausgang“. Ich hab zweimal nachgezählt.",
+   "en": "The wheel of fortune. Twelve segments, and not a single one says \"Exit\". I counted twice.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 99,
+  "durchgang": 5,
+  "id": "W4_SIT_MAX_0720",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "6, 7",
+  "gemini_zitat": "„A raincoat. Okay, noted. That narrows it down to half the city.“",
+  "gemini_problem_vorschlag": "Widerspruch zur unmittelbar vorausgehenden Zeile W4_SIT_VAT_0420_2 (he wears a coat); Max nennt hier plötzlich raincoat und verrät den Kommissar- Hinweis vorab. „A coat. Okay, noted. That narrows it down to half the city.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Mantel. Okay, merk ich mir. Das grenzt es ja schon mal auf die halbe Stadt ein.",
+   "en": "A raincoat. Okay, noted. That narrows it down to half the city.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 100,
+  "durchgang": 5,
+  "id": "W4_STUD_MAX_0270",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The tape is clapping everything away. He's saying something, and nobody hears it, probably for years now. Mute.“",
+  "gemini_problem_vorschlag": "Unidiomatischer Germanismus (clapping everything away für „klatscht alles weg“). „The tape is drowning everything out. He's saying something, and nobody hears it, probably for years now. Mute.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Das Band klatscht alles weg. Er sagt was, und keiner hört es, vermutlich schon seit Jahren. Stumm.",
+   "en": "The tape is clapping everything away. He's saying something, and nobody hears it, probably for years now. Mute.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 101,
+  "durchgang": 5,
+  "id": "W4_BONU_GER_0250",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 5",
+  "gemini_zitat": "„Stay tuned! After the bonus round is before the bonus round! Well, not really, but that's what we say!“",
+  "gemini_problem_vorschlag": "Wörtliche Übertragung der deutschen Fußballfloskel („Nach dem Spiel ist vor dem Spiel“), die im Englischen nicht existiert. „Stay tuned! One bonus round ends, the next one begins! Well, not really, but that's what we say!“",
+  "csv": {
+   "sprecher": "Gerd Glück",
+   "de": "Bleiben Sie dran! Nach der Bonusrunde ist vor der Bonusrunde! Also nicht, aber das sagt man so!",
+   "en": "Stay tuned! After the bonus round is before the bonus round! Well, not really, but that's what we say!",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 102,
+  "durchgang": 5,
+  "id": "W4_SIT_MAX_0170",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A coat and tie. Where am I supposed to find someone like that at this hour? I don't even know anyone with a shirt.“",
+  "gemini_problem_vorschlag": "Falscher Freund für „mit Hemd“ (Oberhemd): with a shirt schließt im Englischen T-Shirts ein und macht die Pointe unscharf. „A coat and tie. Where am I supposed to find someone like that at this hour? I don't even know anyone who owns a proper shirt.“ W4_RAU_PIX_0035_2, W4_FERN_PIX_0090_2 EN 0035_2: „… Every cat who ever fell asleep in front of a TV knows that.“ / 0090_2: „… anything that was on TV afterwards.“ 2, 7 mittel Pixel sagt sonst durchgängig television (7× in W4, durchgängig in P0–W3); TV bricht hier sein gehobenes Register (bei festen Namen wie TV guide / Midnight TV ist TV hingegen in Ordnung). TV in beiden Zeilen durch television ersetzen.",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Mantel und Krawatte. Wo krieg ich um diese Uhrzeit so jemanden her? Ich kenn nicht mal jemanden mit Hemd.",
+   "en": "A coat and tie. Where am I supposed to find someone like that at this hour? I don't even know anyone with a shirt.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 103,
+  "durchgang": 5,
+  "id": "W4_FRIE_PIX_0400_2",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "2, 3",
+  "gemini_zitat": "„That is either horror or Swiss craftsmanship. Honestly, I would rather not find out which.“",
+  "gemini_problem_vorschlag": "Unmotiviert eingeschobenes KI-Füllwort Honestly, (fehlt im Deutschen), klingt zu salopp für Pixel. „That is either horror or Swiss craftsmanship. I would rather not find out which.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Das ist entweder Horror oder Schweizer Qualitätsarbeit. Ich möchte nicht herausfinden, was von beidem.",
+   "en": "That is either horror or Swiss craftsmanship. Honestly, I would rather not find out which.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 104,
+  "durchgang": 5,
+  "id": "W4_FABR_MAX_0360",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The vat is open, but my cheese is just normal cheese. Whoever falls into normal cheese doesn't become a hero, but dinner.“",
+  "gemini_problem_vorschlag": "Deutscher Satzbau („wird kein Held, sondern Abendessen“ → doesn't become X, but Y). „The vat is open, but my cheese is just normal cheese. Fall into normal cheese and you don't become a hero, you become dinner.“  W4_SIT_MAX_0240, 0245, W4_FRIE_MAX_0390, W4_KELL_MAX_0400, W4_KAPI_MAX_0610, 0615, W4_WERB_NAR_0160, W4_WERB_MAX_0180, W4_HINT_PIX_0430, 0650 EN z. B. W4_SIT_MAX_0240: „A banana peel on the floor, in the middle of a sitcom. That's not a peel, that's a cue.“ 4 niedrig Amerikanismus banana peel; der klassische Slapstick- Begriff im britischen Englisch ist banana skin. Einheitlich banana skin / skin (falls auch ui.csv so heißt). W4_SIT_KOM_0510 / W4_STUD_ZAP_0240 DE / EN 0510: „Wo bin ich. …“ / „Where am I. …“; 0240: „Wo hast du das her. …“ / „Where did you get that. …“ 1, 4 niedrig Fehlende Fragezeichen nach direkten W-Fragen (bei der gelangweilten Empfangsdame in W4_EMPF_EMP_0040 funktioniert der Punkt als Stilmittel, hier nicht). 0510: „Wo bin ich?“ / „Where am I?“; 0240: „Wo hast du das her?“ / „Where did you get that?“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Der Bottich ist offen, aber mein Käse ist nur normaler Käse. Wer in normalen Käse fällt, wird kein Held, sondern Abendessen.",
+   "en": "The vat is open, but my cheese is just normal cheese. Whoever falls into normal cheese doesn't become a hero, but dinner.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 105,
+  "durchgang": 5,
+  "id": "W4_STUD_MAX_0645",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Er hat bei „Dunkelgrün“ gezögert. Ich hab gesehen, wie er gelitten hat. Top, die Wette gilt nicht.“",
+  "gemini_problem_vorschlag": "Rechtschreibfehler: Die Wettformel schreibt sich mit Doppel-p (Topp). „Er hat bei „Dunkelgrün“ gezögert. Ich hab gesehen, wie er gelitten hat. Topp, die Wette gilt nicht.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Er hat bei „Dunkelgrün“ gezögert. Ich hab gesehen, wie er gelitten hat. Top, die Wette gilt nicht.",
+   "en": "He hesitated at \"dark green\". I saw him suffer. Sorry, mate, bet's off.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 106,
+  "durchgang": 5,
+  "id": "W4_STUD_MAX_0160",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„Nein. Ich hab in letzter Zeit Dinge getan. Ich habe eine Hyäne überführt und getanzt.“",
+  "gemini_problem_vorschlag": "Unruhiger Registerwechsel zwischen Ich hab und Ich habe in zwei direkten Nachbarsätzen von Max. „Nein. Ich hab in letzter Zeit Dinge getan. Ich hab eine Hyäne überführt und getanzt.“ W4_SIT_MAX_0290 / W4_KELL_VAT_0280 DE 0290: „… Sie hat immer Recht, …“ / 0280: „Schatz, ich bin zuhause!“ 7 niedrig Einheitlichkeit der Rechtschreibung: Recht gegenüber recht in W4_SIT_SOH_0750 und W4_TAST_MAX_0180; zuhause gegenüber 7× zu Hause. 0290: recht; 0280: zu Hause.",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Nein. Ich hab in letzter Zeit Dinge getan. Ich habe eine Hyäne überführt und getanzt.",
+   "en": "No. I've been doing things lately. I exposed a hyena and I danced.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 107,
+  "durchgang": 5,
+  "id": "W4_STUD_NAR_0360",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„… the lion roars, the zombies dance, VROOOM. …“",
+  "gemini_problem_vorschlag": "Abweichende Lautmalerei VROOOM gegenüber VRRROOM in W4_KAPI_MAX_0590 und W4_TAST_MAX_0170 (DE überall WRRUMM). VRRROOM.",
+  "csv": {
+   "sprecher": "Erzähltext",
+   "de": "Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände.",
+   "en": "Every channel plays at once: Gerd is selling, the laugh track is laughing, the lion roars, the zombies dance, VROOOM. The ratings drop to zero. Zappmann lowers his arms, sits down and buries his face in his hands.",
+   "datei": "5_W4_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 108,
+  "durchgang": 6,
+  "id": "SYS_ERS_PIX_0180_2",
+  "sprache": "DE",
+  "schwere": "hoch",
+  "pruefpunkt": "1",
+  "gemini_zitat": "„Und was man nicht beschlafen kann, hat in meinen Augen keinen Zweck.“",
+  "gemini_problem_vorschlag": "Wie schon in W1: „beschlafen“ heißt Geschlechtsverkehr haben und erzeugt eine unfreiwillig sexuelle Doppeldeutigkeit. „Und worauf man nicht nächtigen kann, hat in meinen Augen keinen Zweck.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Und was man nicht beschlafen kann, hat in meinen Augen keinen Zweck.",
+   "en": "And what cannot be slept on serves, in my view, no purpose.",
+   "datei": "8_SYS_de_en.csv"
+  },
+  "codex": [
+   "| `SYS_ERS_PIX_0180_2` | DE | DE „Und was man nicht beschlafen kann, hat in meinen Augen keinen Zweck.“<br>EN “And what cannot be slept on serves, in my view, no purpose.” | 1, 2 | hoch | „beschlafen“ hat im heutigen Deutsch eine sexuelle Lesart. Die zieht die Aufmerksamkeit vom Kater ab, der eben noch einen Schlafplatz begutachtet hat. | Und wenn ich mich darauf nicht einmal für ein Nickerchen ausstrecken kann, wozu soll es dann gut sein? |"
+  ]
+ },
+ {
+  "nr": 109,
+  "durchgang": 6,
+  "id": "ZS1_DACH_MAX_0474",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„Grandpa stares at the Zapp-O-Mat as if he could glare it onto the right channel.“",
+  "gemini_problem_vorschlag": "Deutscher Gerätename Zapp-O-Mat im Englischen stehen geblieben; Glossar und Rest des Spiels verwenden Zap-O-Matic. „Grandpa stares at the Zap-O- Matic as if he could glare it onto the right channel.“ FI_RUF_HAU_0170, FI_RAET_HAU_0120, 0410, FI_AUFL_HAU_0020, 0470, FI_WOHN_MAX_0155 EN z. B. FI_RAET_HAU_0120: „… Servus, door.“ / FI_WOHN_MAX_0155: „He dries every cup separately and says \"Servus\" to each one. …“ 4, 7 hoch Sechs Verstöße gegen das Glossar („Servus“ → „Greetings“ im Englischen). Durchgängig Greetings einsetzen, z. B. FI_RAET_HAU_0120: „… Greetings, door.“ / FI_WOHN_MAX_0155: „He dries every cup separately and says \"Greetings\" to each one. Grandma gave him an apron. He's weeping oil.“ ZS1_DACH_PIX_0485, ZS2_DACH_PIX_0530, FI_DACH_PIX_0106 EN 0485: „The bag won't pack itself. …“ / 0530: „… of course it's the one …“ / 0106: „He's holding his hand out. …“ 2, 7 hoch Drei Verstöße gegen Pixels verbindliche Tonfall-Regel im Englischen (keine Kurzformen außer in wörtlichen Zitaten). 0485: will not; 0530: it is; 0106: He is. UI_OBJ_GLAESER_AUF_DEM_REGAL EN „Glasses on the shelf“ 4, 8 hoch Falscher Freund in der Oberfläche: In der Orakel- Küche (W3_KUCH_MAX_0700) sind es Vorratsgläser mit Zimt und Zucker (Jars with labels), keine Trinkgläser (Glasses). „Jars on the shelf“ UI_OBJ_WETTKANDIDAT EN „Rival contestant“ 4, 8 hoch Falscher Freund (Wettkandidat aus Wetten, dass..? ≠ „Wettbewerbs-Rivale“); der Mann tritt nicht gegen Max an, sondern wettet auf Buntstift-Geschmack (W4_STUD_MAX_0640/0645). „Betting contestant“ (oder „Challenger“) UI_OPT_LIZENZEN EN „Licenses“ 4, 8 hoch Amerikanische Schreibweise im Haupt-/ „Licences“  Optionsmenü; im britischen Englisch schreibt sich das Substantiv Licences. UI_TELEMETRIE_FRAGE DE / EN „… Ändern geht jederzeit in den Einstellungen.“ / „… You can change this any time in the settings.“ 7, 8 hoch Falsche Menübezeichnung in der Oberfläche: Der Menüpunkt heißt überall Optionen / Options (UI_MENUE_OPTIONEN, UI_EPILEPSIE), nicht Einstellungen / settings. DE: „… Ändern geht jederzeit in den Optionen.“ / EN: „… You can change this any time in the options.“ UI_ZIEL_W2_R3B EN „Get a starting pass“ 7, 8 hoch Weicht vom eigenen Inventarnamen (UI_OBJ_STARTPASS: Entry pass) und 19× entry pass in Welt 2 ab. „Get an entry pass“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken auf den richtigen Kanal zwingen.",
+   "en": "Grandpa stares at the Zapp-O-Mat as if he could glare it onto the right channel.",
+   "datei": "6_ZS_de_en.csv"
+  },
+  "codex": [
+   "| `ZS1_DACH_MAX_0474` | EN | DE „Opa starrt auf den Zapp-O-Mat, als könnte er ihn mit Blicken auf den richtigen Kanal zwingen.“<br>EN “Grandpa stares at the Zapp-O-Mat as if he could glare it onto the right channel.” | 7 | mittel | Der deutsche Gerätename ist in die englische Aufnahme gerutscht. Auf dem Hotspot und bei der Vorstellung durch Opa steht „Zap-O-Matic“. | Grandpa stares at the Zap-O-Matic as if he could glare it onto the right channel. |"
+  ]
+ },
+ {
+  "nr": 110,
+  "durchgang": 6,
+  "id": "SYS_ERS_PIX_0280",
+  "sprache": "EN",
+  "schwere": "hoch",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„I do not feel addressed. I rarely feel addressed at all,“",
+  "gemini_problem_vorschlag": "Unidiomatischer Germanismus („fühle mich nicht angesprochen“); feel addressed klingt nach einem Briefumschlag. „I do not believe that is directed at me. Very little ever is,“ FI_AUFL_MAX_0376 DE / EN „… Nein. Wahrscheinlich nicht.“ / „… No. Probably not.“ 1, 6 mittel Schiefer Dialoganschluss: Auf Opas Frage „Und was hättest du gesagt?“ (FI_AUFL_OPA_0374) passt „Nein“, aber nachgeschobenes „Wahrscheinlich nicht.“ beantwortet eine Ja/Nein- Frage statt einer Was- Frage. DE: „… Nein. Ziemlich sicher Nein.“ / EN: „… No. Almost certainly no.“ ZS1_DACH_OPA_0390 / ZS1_DACH_MAX_0400 EN 0390: „A work. A great, dark, warm work. I'm not saying more, or it'll fall flat.“ / 0400: „\"Fall flat\"? You mean like a plan falls flat. Right?“ 5 mittel Das deutsche Doppel- Wortspiel „aufgehen“ (Plan geht auf / Kuchenteig geht auf) kippt in fall flat (weder für Pläne idiomatisch noch klar für Teig), zudem verliert 0400 die Teig-Anspielung. 0390: „A work. A great, dark, warm work. I'm not saying more, or it won't rise to the occasion.“ / 0400: „\"Rise\"? You mean like a plan rises to the occasion. Right?“ (Alternativ näher am Teig: „… or it'll sink without trace.“) FI_ABSP_WAL_0160 / 0160_2 EN „I stood so long under the bridge, counting rules and counting goats …“ / „But today, my friends, today I chose: I'll sing! And nobody falls in the water!“ 5 mittel Im Deutschen reimen sich gezählt und gewählt (wie alle anderen Strophen des Abspannlieds); im Englischen reimt Strophe 1 gar nicht (goats / chose / water). 0160: „I stood so long beneath the bridge, with rules and goats to mind …“ / 0160_2: „Yet today, my friends, today I sing, and leave the brook behind!“ (Hinweis: nobody falls in the water steckt abgeschwächt in leave the brook behind; will man das Wasser wörtlich halten: „I stood so long beneath my bridge, a troll of rules and law … // Yet today, my friends, I sing out loud, and stay dry on the shore!“)",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Ich fühle mich davon nicht angesprochen. Ich fühle mich grundsätzlich selten angesprochen,",
+   "en": "I do not feel addressed. I rarely feel addressed at all,",
+   "datei": "8_SYS_de_en.csv"
+  },
+  "codex": [
+   "| `SYS_ERS_PIX_0280` | EN | DE „Ich fühle mich davon nicht angesprochen. Ich fühle mich grundsätzlich selten angesprochen,“<br>EN “I do not feel addressed. I rarely feel addressed at all,” | 4, 5 | mittel | „I do not feel addressed“ übersetzt eine deutsche Redensart. Der englische Anfang muss offen genug bleiben, damit das Geräusch einer sich öffnenden Dose in der Folgeblase wie ein Ruf klingt. | I believe you are addressing the wrong cat. Very little ever calls to me personally, |"
+  ]
+ },
+ {
+  "nr": 111,
+  "durchgang": 6,
+  "id": "FI_RUF_KAL_0200",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„Max! Dude! The caretaker is on his way to Konner number 31. I can send you meow Morse. Does that help?“",
+  "gemini_problem_vorschlag": "Amerikanismus Dude! fällt aus dem britischen Englisch des Spiels. „Max! Mate! The caretaker is on his way to Konner number 31. I can send you meow Morse. Does that help?“ UI_OBJ_LICHTERKETTE EN „String lights“ 4, 7, 8 mittel Amerikanismus String lights und Bruch zum Spieltext von Welt 4, in dem die Lichterkette durchgängig fairy lights heißt (9× in W4_HALL/W4_RAU/W4_ZURF/ W4_HINT). „Fairy lights“ UI_OBJ_MUELLPRESSE / UI_OBJ_BAND_IN_DER_PRESSE EN MUELLPRESSE: „Trash compactor“ / BAND_IN_DER_PRESSE: „Tape in the press“ 4, 7, 8 mittel Amerikanismus Trash und uneinheitliche Benennung desselben Geräts (compactor vs. press, im Spieltext W4_ARCH/W4_HINT stets compactor). UI_OBJ_MUELLPRESSE: „Rubbish compactor“ (oder „Waste compactor“) / UI_OBJ_BAND_IN_DER_PRESSE: „Tape in the compactor“ UI_OBJ_KEKSDOSE / UI_OBJ_SCHERBEN_DER_KEKSDOSE EN „Biscuit tin“ / „Shards of the biscuit tin“ 4, 7, 8 mittel Derselbe Keramik- Widerspruch wie in W4: Eine Blechdose (tin) bildet keine Shards. „Biscuit jar“ / „Shards of the biscuit jar“  UI_RAUM_UNTERSTADT_STRASSE EN „Undertown, street“ 7, 8 mittel Im Spieltext (W3_HINT_PIX_0050) heißt die Unterstadt undercity, hier Undertown. „Undercity, street“ UI_OBJ_NUDELBUDE / UI_ZIEL_W3_R2 EN „Noodle stand“ / „Order the right thing at the noodle stand“ 7, 8 mittel Im Spieltext (W3_STR_MAX_0010, W3_SUPP_MAX_0140) heißt die Bude noodle stall, hier noodle stand. „Noodle stall“ / „Order the right thing at the noodle stall“",
+  "csv": {
+   "sprecher": "Kalle",
+   "de": "Max! Alter! Der Hausmeister ist unterwegs zu Konner Nummer 31. Ich kann dir Miau-Morse schicken. Hilft das?",
+   "en": "Max! Dude! The caretaker is on his way to Konner number 31. I can send you meow Morse. Does that help?",
+   "datei": "7_FI_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 112,
+  "durchgang": 6,
+  "id": "UI_ZIEL_W3_R7B",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 7, 8",
+  "gemini_zitat": "„Replug the cables (as Pixel)“",
+  "gemini_problem_vorschlag": "Unidiomatisches Replug (wie in W3 gemeldet). „Rewire the cables (as Pixel)“",
+  "csv": {
+   "sprecher": "",
+   "de": "Die Kabel umstecken (als Pixel)",
+   "en": "Replug the cables (as Pixel)",
+   "datei": "9_oberflaeche_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 113,
+  "durchgang": 6,
+  "id": "UI_FI_ZELDINA_OFEN",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4, 8",
+  "gemini_zitat": "„Can you pry the oven door open?“",
+  "gemini_problem_vorschlag": "Amerikanismus pry; Pixel nutzt 5 Zeilen daneben im Finale britisches prise (FI_HINT_PIX_0060). „Can you prise the oven door open?“",
+  "csv": {
+   "sprecher": "",
+   "de": "Kannst du die Ofentür aufhebeln?",
+   "en": "Can you pry the oven door open?",
+   "datei": "9_oberflaeche_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 114,
+  "durchgang": 6,
+  "id": "UI_W3_CODE_WAHL_2",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7, 8",
+  "gemini_zitat": "„Swap “%s” with … · right-click: other word“",
+  "gemini_problem_vorschlag": "Einzige Stelle in der gesamten englischen UI mit typografischen Anführungszeichen “%s” statt geraden \"%s\". „Swap \"%s\" with … · right-click: other word“",
+  "csv": {
+   "sprecher": "",
+   "de": "„%s“ tauschen mit … · Rechtsklick: anderes Wort",
+   "en": "Swap “%s” with … · right-click: other word",
+   "datei": "9_oberflaeche_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 115,
+  "durchgang": 6,
+  "id": "SYS_ERS_PIX_0330",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„That is far beneath my level. My level is, roughly speaking, at the height of the food tins.“",
+  "gemini_problem_vorschlag": "Wörtliche Übertragung von „unter meinem Niveau“ (beneath my level); idiomatisch ist beneath me oder below my standards (dazu Wortspiel-Brücke zu height). „That is far below my standard. My standard sits, roughly speaking, at the height of the food tins.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Das liegt weit unter meinem Niveau. Mein Niveau liegt, grob gesagt, auf Höhe der Futterdosen.",
+   "en": "That is far beneath my level. My level is, roughly speaking, at the height of the food tins.",
+   "datei": "8_SYS_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 116,
+  "durchgang": 6,
+  "id": "ZS1_DACH_PIX_0590",
+  "sprache": "EN",
+  "schwere": "mittel",
+  "pruefpunkt": "7",
+  "gemini_zitat": "„The glowing potion. It glows, and that is all. Where we are going, the sun is shining anyway. Do the maths.“",
+  "gemini_problem_vorschlag": "Abweichender Gegenstandsname glowing potion statt glow potion (UI_OBJ_LEUCHTTRANK, ZS2_DACH_PIX_0594, ZS3_DACH_PIX_0592). „The glow potion. It glows, and that is all. Where we are going, the sun is shining anyway. Do the maths.“ ZS2_DACH_PIX_0550 / ZS3_DACH_MAX_0050_2 EN 0550: „… against a kitchen appliance.“ / 0050_2: „… involving a kitchen appliance …“ 7 niedrig In W3 heißt Küchenmaschine fast durchgängig food mixer (10×), hier wieder kitchen appliance. food mixer. FI_RAET_MAX_0360 / FI_AUFL_MAX_0090 DE / EN 0360: „… Warum ist der Weltuntergang aus Schokolade.“ / „… Why is the end of the world made of chocolate.“; 0090: „Opa. Was ist das für eine Maschine.“ / „Grandpa. What kind of machine is that.“ 1, 4 niedrig Fehlende Fragezeichen nach direkten Fragen (nur falls nicht bewusst als tonlose Resignation gesetzt). Fragezeichen am Satzende ergänzen.",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Der Leuchttrank. Er leuchtet, das ist alles. Wo wir hinfahren, scheint ohnehin die Sonne. Rechne selbst.",
+   "en": "The glowing potion. It glows, and that is all. Where we are going, the sun is shining anyway. Do the maths.",
+   "datei": "6_ZS_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 117,
+  "durchgang": 6,
+  "id": "FI_HINT_PIX_0170",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "1, 7",
+  "gemini_zitat": "„Richte die Zündkapsel auf den Empfänger und drück die rote Taste. Stopp. Vorher die Ofentür sichern, sonst isst du Teig. Nochmal.“",
+  "gemini_problem_vorschlag": "Zusammenschreibung Nochmal. weicht von überall sonst Noch mal. ab. „… sonst isst du Teig. Noch mal.“",
+  "csv": {
+   "sprecher": "Pixel",
+   "de": "Richte die Zündkapsel auf den Empfänger und drück die rote Taste. Stopp. Vorher die Ofentür sichern, sonst isst du Teig. Nochmal.",
+   "en": "Point the detonator at the receiver and press the red button. Stop. Secure the oven door first, or you will be eating dough. Again.",
+   "datei": "7_FI_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 118,
+  "durchgang": 6,
+  "id": "FI_RUF_ZEL_0040",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„A locked door, a landlord who's lost it and an attic? I'm coming. That's my core competence.“",
+  "gemini_problem_vorschlag": "Denglisch core competence („Kernkompetenz“); im Englischen sagt man core competency oder idiomatischer my speciality / right up my street. „A locked door, a landlord who's lost it and an attic? I'm coming. That's my speciality.“",
+  "csv": {
+   "sprecher": "Zeldina",
+   "de": "Eine verschlossene Tür, ein durchgedrehter Vermieter und ein Dachboden? Ich komme. Das ist meine Kernkompetenz.",
+   "en": "A locked door, a landlord who's lost it and an attic? I'm coming. That's my core competence.",
+   "datei": "7_FI_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 119,
+  "durchgang": 6,
+  "id": "FI_WOHN_MAX_0075",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "4",
+  "gemini_zitat": "„The cake is still steaming. It's been through four worlds, a dragon and a final battle. It looks very relaxed for that.“",
+  "gemini_problem_vorschlag": "Germanismus for that am Satzende („sieht dafür sehr entspannt aus“). „The cake is still steaming. It's been through four worlds, a dragon and a final battle. It looks remarkably relaxed about it.“",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Der Kuchen dampft noch. Er hat vier Welten, einen Drachen und einen Endkampf hinter sich. Er sieht dafür sehr entspannt aus.",
+   "en": "The cake is still steaming. It's been through four worlds, a dragon and a final battle. It looks very relaxed for that.",
+   "datei": "7_FI_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 120,
+  "durchgang": 6,
+  "id": "SYS_ERS_MAX_0100",
+  "sprache": "DE",
+  "schwere": "niedrig",
+  "pruefpunkt": "2",
+  "gemini_zitat": "„Das lade ich lieber nicht herunter.“",
+  "gemini_problem_vorschlag": "herunter klingt für den 16- jährigen Max schriftsprachlich (wie heruntergeladen im Prolog). „Das lad ich lieber nicht runter.“  UI_OBJ_UMZUGSKARTONS EN „Moving boxes“ 4, 8 niedrig Amerikanismus (wie in W1/ W2 gemeldet). „Removal boxes“ UI_OBJ_VORDACH, UI_OBJ_PINNWAND, UI_OBJ_REDNERPULT, UI_OBJ_DACHBALKEN, UI_OBJ_ZAHNRAEDER EN VORDACH: Awning (W3- Text: canopy); PINNWAND: Pinboard (W3-Text: noticeboard); REDNERPULT: Lectern (W2-Text: speaker's platform); DACHBALKEN: Ceiling beams (W1-Text: Roof beams); ZAHNRAEDER: Gears (W2-Text: Cogwheels). 7, 8 niedrig Kleinere Abweichungen zwischen Hotspot-Name in der UI und der Bezeichnung in Max' zugehöriger Ansehen-Zeile. An den Spieltext angleichen (Canopy, Noticeboard, Speaker's platform, Roof beams, Cogwheels), falls eindeutig gewünscht. UI_OBJ_BANANENSCHALE (4 Einträge) EN Banana peel / Banana peel on Midnight TV / Fresh banana peel on the comic channel / Banana peel in the cellar 4, 8 niedrig Amerikanismus banana peel; im Britischen banana skin (analog zu W4). Bei Umstellung in W4 auf Banana skin mitziehen.",
+  "csv": {
+   "sprecher": "Max",
+   "de": "Das lade ich lieber nicht herunter.",
+   "en": "I'd rather not download that.",
+   "datei": "8_SYS_de_en.csv"
+  },
+  "codex": []
+ },
+ {
+  "nr": 121,
+  "durchgang": 6,
+  "id": "UI_SPIELUNTERTITEL",
+  "sprache": "EN",
+  "schwere": "niedrig",
+  "pruefpunkt": "7, 8",
+  "gemini_zitat": "„Max against the worlds“",
+  "gemini_problem_vorschlag": "Spieltitel in der Spielbeschreibung schreibt Worlds groß (Couch Quest – Max against the Worlds); in der UI klein (worlds). Großschreibung prüfen: „Max against the Worlds“ (Title Case) oder bewusst klein lassen. UI_MENUE_NEUES_SPIEL_SICHER / UI_MENUE_HAUPTMENUE_SICHER DE / EN NEUES_SPIEL: „Noch mal wählen: …“ / „Select again …“ vs. HAUPTMENUE: „Noch mal klicken: …“ / „Click again: …“ 8 niedrig Da das Spiel vollständig mit Controller spielbar ist, passt wählen / Select (NEUES_SPIEL) deutlich besser als reines klicken / Click (HAUPTMENUE, auch UI_UEBERSCHREIBEN, UI_LOESCHEN_SICHER). Einheitlich neutral auf Noch mal wählen / Select again umstellen. UI_RAUM_APOTHEKENGASSE DE / EN DE: „Apothekengasse mit Pastillenautomat“ / EN: „Pharmacy alley“ 6, 8 niedrig DE ist mehr als doppelt so lang wie EN (36 vs. 14 Zeichen) und für einen Raumnamen/Ausgang unnötig vollgepackt. DE: „Apothekengasse“",
+  "csv": {
+   "sprecher": "",
+   "de": "Max gegen die Welten",
+   "en": "Max against the worlds",
+   "datei": "9_oberflaeche_de_en.csv"
+  },
+  "codex": [
+   "| `UI_SPIELUNTERTITEL` | EN | DE „Max gegen die Welten“<br>EN “Max against the worlds” | 7, 8 | niedrig | Auftragstitel und UI unterscheiden sich im großen W. Das Konzept schreibt wie die UI „worlds“ klein. Für diesen Auftrag ist die Titelangabe der Redaktion maßgeblich; die Entscheidung betrifft auch den späteren Store-Abgleich. | Max against the Worlds |"
+  ]
+ }
+]

@@ -1,0 +1,2855 @@
+Firefox   about:blank
+
+          Couch Quest - Rätselkritik
+
+          https://gemini.google.com/app/ca9c05dc7f12f7f5
+
+          User prompt: Du bist Rätseldesigner:in für klassische Point-and-Click-Adventures und hast viele Spiele vor dem
+          Start getestet. Prüfe die Rätsel des angehängten Spiels so, wie eine Spielerin sie erlebt, die das Spiel zum
+          ersten Mal spielt und die Lösung nicht kennt. Sei streng und lass Lob weg. Gesucht sind Stellen, an denen Leute
+          hängen bleiben, sich ärgern oder raten müssen, jeweils mit Vorschlag. ## Das Spiel „Couch Quest – Max
+          against the Worlds“ ist ein deutsches Point-and-Click-Adventure im Stil der 1990er. Max, 16, reist mit Opas
+          sprechendem Kater Pixel durch einen alten Fernseher in vier Welten und holt vier legendäre Gegenstände. Ab
+          Welt 1 kann man zwischen Max und Pixel wechseln, und beide können unterschiedliche Dinge. Bedienung ohne
+          Verbenleiste: Linksklick tut das Naheliegende (benutzen, nehmen, reden), Rechtsklick sieht an, ein Gegenstand
+          aus dem Inventar wird angeklickt und dann auf ein Ziel oder einen anderen Gegenstand angewendet. Eine Taste
+          zeigt alle Hotspots im Raum. Die Hilfe-Pfote gibt auf Wunsch Hinweise in drei Stufen. ## Was in den Dateien
+          steht - `0_abhaengigkeiten.md`: welches Rätsel welches voraussetzt, über das ganze Spiel. - Rätseldatei des
+          Abschnitts: jedes Rätsel mit ID (R1, R1a …), Ziel, Lösungsweg, Gegenständen und Hinweisen im Raum. -
+          `hilfe_pfote_*.md`: die Hinweise der drei Stufen je Rätselschritt im Wortlaut. - `weltdaten_*.md`: Räume mit
+          Ausgängen, Figuren, Gegenstände mit Herkunft und Verwendung, die Rätselkette als Daten. ## Was du prüfst
+          Geh jedes Rätsel durch und prüfe diese Punkte. Melde nur echte Funde. 1. **Logik:** Ist die Lösung im Rahmen
+          der Welt nachvollziehbar? Würde man ohne Lösungsbuch darauf kommen? Wo ist es „Mondlogik“? 2.
+          **Fairness:** Wird jeder nötige Schritt vorher angedeutet, durch eine Zeile, ein Bild oder einen Kommentar? Gibt
+          es Pixel-Suche nach winzigen Hotspots? 3. **Ziel klar:** Weiß man zu jeder Zeit, was man gerade will und
+          warum? Gibt es Phasen ohne erkennbares Ziel? 4. **Reihenfolge:** Gibt es Engstellen, an denen nur ein
+          einziges Rätsel offen ist? Laufen genug Stränge gleichzeitig, damit man bei einem Hänger etwas anderes tun
+          kann? 5. **Sackgassen und Fallen:** Kann man einen Gegenstand verbrauchen, verlieren oder zu früh
+          benutzen? Muss man etwas tun, bevor man weiß, wozu? 6. **Schwierigkeitskurve:** Steigt sie über die Welten
+          an? Welche Rätsel sind zu leicht, welche zu schwer für ihre Stelle? 7. **Abwechslung:** Wiederholen sich
+          Rätseltypen zu oft (Gegenstand gegen Gegenstand tauschen, Figur ablenken)? Nutzt jede Welt ihre eigenen
+          Regeln und den Wechsel zwischen Max und Pixel gut? 8. **Belohnung:** Ist die Lösung witzig oder
+          befriedigend? Hängt sie an der Geschichte, oder ist sie nur Hindernis? 9. **Gegenstände:** Zu viele, rote
+          Heringe ohne Witz, Gegenstände, die zu lange ungenutzt im Inventar liegen, unklare Kombinationen? 10.
+          **Hilfe-Pfote:** Führt Stufe 1 sanft hin, Stufe 2 deutlicher, Stufe 3 fast zur Lösung? Verrät eine Stufe zu viel oder
+          zu wenig? Passt jeder Hinweis zum Rätsel? 11. **Minispiele:** Passen sie ins Adventure, sind sie für Leute ohne
+          Reaktionsspiel-Erfahrung schaffbar, gibt es einen Ausweg? 12. **Zugänglichkeit:** Rätsel, die nur mit
+          Farbsehen, Gehör, schneller Reaktion oder Englischkenntnissen lösbar sind. ## Regeln für dich - Lies den
+          Lösungsweg erst, nachdem du dir überlegt hast, wie du ohne ihn vorgehen würdest. Beschreibe diesen
+          Gedankengang kurz, wenn du eine Stelle für unfair hältst. - Halte auseinander, was in den Dateien steht und was
+          du vermutest. Erfinde keine Hotspots, Zeilen oder Regeln. - Das Spiel ist fertig gebaut und vertont. Ein neuer
+          Hinweis im Raum ist billig, ein umgebautes Rätsel teuer (neue Grafik, neue Sprachaufnahmen in zwei
+          Sprachen). Schlag deshalb zuerst die kleinste Änderung vor, die das Problem löst. - Schreib auf Deutsch. ##
+          Ausgabe pro Durchgang 1. **Zusammenfassung in höchstens 8 Sätzen:** Wo bleiben Leute am ehesten
+          hängen? Gesamteindruck der Schwierigkeit. 2. **Tabelle aller Rätsel** des Abschnitts: Rätsel-ID, Name, Logik
+          (1–5), Fairness (1–5), Spaß (1–5), ein Satz Begründung. 3. **Fundtabelle**, sortiert nach Schwere (blockiert,
+          ärgert, Feinschliff): | Rätsel-ID | Prüfpunkt (1–12) | Schwere | Problem | Kleinste Lösung | Aufwand (klein, mittel,
+          groß) | | :--- | :--- | :--- | :--- | :--- | :--- | 4. **Hilfe-Pfote:** Hinweise, die zu viel oder zu wenig verraten, mit ID und
+          besserer Fassung. 5. **Die 3 schwächsten Rätsel** des Abschnitts mit Vorschlag, wie man sie mit wenig
+          Aufwand verbessert. Nach dem letzten Durchgang zusätzlich: die Schwierigkeitskurve über das ganze Spiel in
+          einer kleinen Tabelle (Abschnitt, Zahl der Rätsel, schwerste, leichteste, Durchschnitt) und die 5 Stellen, an denen
+          du im ganzen Spiel am ehesten aufgehört hättest. Wenn du nicht alles in einer Antwort schaffst, hör nach einem
+          vollständigen Rätsel auf und schreib, mit welcher ID du weitermachst.
+
+          Response: 1. Zusammenfassung: Prolog und Welt 1
+
+          Der Einstieg im Prolog bleibt sehr einfach, bremst aber in P1 durch unnötiges Hin- und Herlaufen und die
+          künstliche Kombination aus Thunfisch und kaltem Tee. In Welt 1 liegen die schwersten Hänger nicht in zu
+          kniffligen Kopfnüssen, sondern in unklaren Bedienungs- und Informationslücken. Spielerinnen bleiben am
+          ehesten bei R1c (Rätselfrage über Inventar-Gegenstand statt Dialog), bei R4b (dieselbe Aktion zweimal
+          ausführen) und vor allem im Dunklen Turm (R11a/R11b) hängen, wenn sie über Goblin-Weg B das
+          Klassenzimmer übersprungen oder die Luftschloss-Kritzelei nicht in der Nahansicht betrachtet haben. Auch die
+          Kombination aus R7 und R13 ist schlecht verzahnt, weil man im Zauberwald ohne Motivation Pollen sammeln
+          soll, den Thronsaal aber ohne diese Pollen betreten kann. Die Schwierigkeitskurve steigt bis R6b an, flacht dann
+          ab und bricht mit R12 direkt vor dem Endboss komplett ein. Zudem weist die Hilfe-Pfote gravierende Mängel auf:
+
+1 von 40  11.12.2026, 17:06
+Firefox                                                                                                             about:blank
+
+          Mehrere Stufe-3-Hinweise sind abgeschnitten oder unvollständig (P1, R3, R6a), und fehlende Fundorte (R9,
+          R10, R11a) werden gar nicht abgedeckt. Insgesamt schwankt der Abschnitt zwischen zu leichten Routine-
+          Schritten und einzelnen unfairen Blockaden.
+
+          2. Bewertung aller Rätsel (Prolog und Welt 1)
+
+          Rätsel- Name          Logik Fairness Spaß Begründung
+          ID
+
+          P1 Der schlafende 3 3               Thunfisch in eine mit kaltem Tee gefüllte Tasse zu
+                       Kater
+                                           3  kippen wirkt künstlich, und ohne blindes
+
+                                              Mitnehmen läuft man zweimal hinunter.
+
+                                              Opa nennt das Wort „Kleiderbügel“ sofort beim
+
+          P2   Nur Rauschen     5    5     2  Ansehen, sodass kaum eigene Denkleistung
+
+                                              entsteht.
+
+          P3   Der richtige Kanal 5  5     2 Kalender ansehen und Zahl am Drehknopf
+                                                     einstellen ist reine Hotspot-Routine.
+
+                                              Klarer Einstieg in den Figurenwechsel, aber die
+
+          R1a  Minka            5    4     4  Mechanik schaltet erst in der Taverne frei und die
+
+                                              Fisch-Lektion ist als Bonus-Gag markiert.
+
+          R1b Jahrgang          5    5     3 Nachvollziehbare Ablenkung über die Weinkarte,
+               Schicksalsberg                        allerdings ohne Überraschung.
+
+                                              Eine mündliche Rätselfrage per Gegenstand-auf-
+
+          R1c  Das Rätselspiel  2    2     3  Gollo-Ziehen auszulösen widerspricht dem
+
+                                              normalen Dialogsystem.
+
+          R2 Der Zauberstab 3 3               Käsefondue statt Honig funktioniert als Gag, aber
+                       wählt den Zauberer
+                                           4  nichts erklärt, warum nur der Kochlöffel und nicht
+
+                                              Zahnstocher oder Zollstock zählt.
+
+                                              Pixel als kleine Ziege ist eine schlüssige Idee,
+
+          R3   Drei Ziegenböcke 4    3     4  doch die Ortsbindung des Fells an die Brücke
+
+                                              provoziert unnötige Fehlversuche.
+
+          R4a  Die Reihenfolge  5    4     3 Durch die Satzung eindeutig vorgegeben,
+                                                     spielerisch aber bloßes Abarbeiten.
+
+                                              Dieselbe Übersetzungsaktion zweimal auslösen
+
+          R4b  Ziegisch         3    2     3  zu müssen bricht Adventure-Erwartungen, und
+
+                                              „Satzung vorlesen“ ist ohne Verbenleiste unklar.
+
+          R4c  Ins Wasser       5    4     5 Die wörtliche Auslegung der Regel als Fußbad im
+                                                     Eimer funktioniert ohne Logikbruch.
+
+          R5 Der Brunnen der 4 5              Bei drei straffreien Dialogoptionen und Toadis
+                       Wünsche
+                                           3  Dauer-Hinweis eher eine Gag-Szene als ein
+
+                                              Rätsel.
+
+                                              Die Melk-Sperre vor Rezeptkenntnis ist künstlich,
+
+          R6a  Die Zutaten      4    3     3  und Gollos Laute fehlt in den Gegenstands- und
+
+                                              Weltdaten.
+
+                                              Das Logikrätsel ist mathematisch eindeutig, aber
+
+          R6b  Die Flaschenwahl 5    3     4  Pixels Fischöl-Lüge wird unfair, wenn die
+
+                                              Fischsuppe in R1a optional blieb.
+
+2 von 40                                                                                    11.12.2026, 17:06
+Firefox                                                                                                          about:blank
+
+          Rätsel- Name               Logik Fairness Spaß Begründung
+          ID
+
+                                                Im Zauberwald fehlt jedes Ziel für Niespollen, und
+
+          R7   Die Niesrosen         3  2    3  eine Stoffsocke als Pollensammler grenzt an
+
+                                                Mondlogik.
+
+          R8   Die Bohnenranke 5        5    2 Bohne in den offensichtlichen Erdfleck stecken
+                                                       und gießen bietet keinerlei Widerstand.
+
+                                                Wer den Steckbrief am Dorfbrett nicht blind
+
+          R9   Prinzessin Zeldina 3     3    4  einsteckt, sucht bei „Objekt“ eher im
+
+                                                Wasserschloss oder leeren Ringladen.
+
+                                                Leuchttrank als Fackel und Ketchup als Blut
+
+          R10a Weg A, Tarifvertrag 5    4    4  ergeben ein stimmiges Paar, nur der Ketchup-
+
+                                                Fundort fehlt in der Hilfe-Pfote.
+
+                                                Deutlich leichter als Weg A, erzählerisch verfrüht
+
+          R10b Weg B, Karriere       3  4    3  (Turm gehört Moderwort noch) und reißt
+
+                                                Informationslücken in R11 auf.
+
+                                                Über Weg B fehlt die gesamte Haare-Lektion aus
+
+          R11b Die Besen             4  2    3  Hoggelwarz, und leere Fliesen-Kreuzungen als
+
+                                                Pixel-Hotspots sind schwer zu erahnen.
+
+                                                Die Überlappungslogik ist sauber, aber fehlende
+
+          R11a Das Passwort          4  2    3  Teile (Zeugnis, Luftschloss-Nahansicht) führen zu
+
+                                                blindem Absuchen der gesamten Welt.
+
+          R12  Smaugi räumt auf 2       4              Drei Abnehmer tauchen konstruiert im 6. Stock
+                                             2 des Feindesturms auf, und das triviale 1:1-
+
+                                                       Zuordnen lässt die Spannung vor dem Finale
+                                                       abreißen.
+
+          R13  Lord Moderwort        3  2              Ohne R7 betretbar, Heuschnupfen vorab nicht
+                                             3 etabliert, und den bereits entwaffneten Gegner
+
+                                                       noch mit einem Kochlöffel zu bewaffnen wirkt
+                                                       erzwungen.
+
+          3. Fundtabelle
+
+          Rätsel- Prüfpunkt Schwere Problem                             Kleinste Lösung          Aufwand
+          ID
+                                                                                                 mittel (klein,
+          R11b 2, 4       blockiert     Weg B umgeht den einzigen       Beim ersten Betreten     falls rein
+                                        Hinweis auf Besen und           des Turmkellers eine     über
+                                        Katzenhaare: Laut               kurze visuelle Reaktion  vorhandenen
+                                        Abhängigkeitsgraph lässt sich   einbauen (ein Besen      Text/
+                                        der Turmkeller über R9 →        schnappt kurz nach       Animation
+                                        R10b betreten, ohne jemals      einem losen Haar von     lösbar)
+                                        das Klassenzimmer (R6)          Pixel) oder eine
+                                        besucht zu haben.               bestehende
+                                        Gedankengang ohne               Kommentarzeile von
+                                        Lösung: Ich stehe vor drei      Pixel/Alwin auch ohne
+                                        patrouillierenden Besen und     R6 im Keller triggern;
+                                        habe nie gehört, dass Besen     alternativ R6-Besuch
+                                        auf Katzenhaare reagieren; auf  (erstes Betreten des
+                                        die Idee, mit Pixel auf leere   Klassenzimmers, nicht
+                                        Fliesenkreuzungen zu klicken,   das Lösen) für den
+                                        komme ich nur durch Raten       Hinweis im Dialog
+
+3 von 40                                                                                         11.12.2026, 17:06
+Firefox                                                                                                           about:blank
+
+          Rätsel- Prüfpunkt Schwere  Problem                           Kleinste Lösung            Aufwand
+          ID
+
+                                     oder die Hilfe-Pfote.             erwähnen.
+
+          R11a 2, 10  blockiert      Fehlende Passwort-Teile           Die Luftschloss-Kritzelei  klein (Logik +
+                                     ohne Fundort-Hinweis: Die         bereits beim normalen      Text), mittel
+                                     Geheimtür meldet bei              Ansehen (nicht erst in     bei neuer
+                                     fehlenden Teilen nur              der Nahansicht) ins        Vertonung
+                                     „Unvollständig“.                  Notizbuch übernehmen;
+                                     Gedankengang ohne                 bei der Geheimtür im
+                                     Lösung: Wer über Weg B ins        Notizbuch-Eintrag oder
+                                     Bergwerk kam, ahnt nicht, dass    per Hilfe-Pfote
+                                     Moderworts Zeugnis in             (Textanpassung) je
+                                     Hoggelwarz nach der               fehlendem Teil den
+                                     Aufnahmeprüfung liegt (vorher     konkreten Raum/
+                                     erwähnt das niemand); wer die     Personenkreis nennen
+                                     Luftschloss-Kritzelei nur normal  (Hoggelwarz /
+                                     ansah oder übersah, klettert      Luftschloss).
+                                     nicht noch einmal hoch. Selbst
+                                     die Hilfe-Pfote nennt keine
+                                     Fundorte, sondern nur das
+                                     fertige Wort, das ohne
+                                     Notizbuch-Einträge gar nicht
+                                     wählbar ist.
+
+          R1c  1, 2   blockiert      Frage nur per Inventar-Aktion     Sobald R1a und R1b         klein (UI/
+                                     auf Gollo: Um das Rätselspiel     gelöst sind, eine          Skript-
+                                     („Was hab ich in meiner           reguläre Dialogoption      Trigger),
+                                     Tasche?“) zu starten, muss die    bei Gollo freischalten     mittel falls
+                                     Spielerin einen Gegenstand        (oder im bestehenden       neue
+                                     aus dem Inventar auf Gollo        Gespräch den Übergang      Dialogzeile
+                                     ziehen. Gedankengang ohne         automatisch triggern,      nötig
+                                     Lösung: Gollo will ein            sobald man ihn
+                                     Rätselspiel, also klicke ich ihn  anspricht) und das
+                                     an, um im Dialog eine Frage zu    Ziehen der Dose nur als
+                                     stellen; einen Gegenstand auf     alternativen Auslöser
+                                     ihn zu ziehen bedeutet in         behalten.
+                                     jedem Adventure „geben“ oder
+                                     „zeigen“, was bei einer
+                                     Taschen-Ratefrage widersinnig
+                                     ist.
+
+          R13 / 3, 5  blockiert      Thronsaal ohne Pollen             Auf Moderworts             klein (Text/
+          R7                         betretbar und fehlende            Steckbrief (Text/          Flag), mittel
+                                     Heuschnupfen-Motivation:          Untertitel) den Hinweis    bei neuer
+                                     Laut Weltdaten öffnet der         auf Heuschnupfen           Vertonung
+                                     Thronsaal nach R11a und R12,      ergänzen (oder in
+                                     ohne R7 vorauszusetzen.           Zeldinas Gespräch in
+                                     Gleichzeitig wird Moderworts      R9/vor der Geheimtür
+                                     Heuschnupfen laut den Dateien     erwähnen) und Max vor
+                                     vor R13 nirgends etabliert (der   dem Durchschreiten der
+                                     Steckbrief nennt nur              Geheimtür ohne Pollen-
+                                     Kosenamen). Gedankengang          Socke warnen, bzw.
+                                     ohne Lösung: Im Zauberwald        sicherstellen, dass man
+                                     ignoriere ich die Niesrosen       den Thronsaal jederzeit
+                                     mangels Ziel, stehe dann beim     verlassen kann.
+                                     Endboss ohne das nötige Item
+                                     und muss entweder quer durch
+                                     die ganze Welt zurücklaufen
+                                     oder stecke im schlimmsten
+                                     Fall fest (in den Dateien ist
+                                     nicht dokumentiert, ob der
+
+4 von 40                                                                                          11.12.2026, 17:06
+Firefox                                                                                                           about:blank
+
+          Rätsel- Prüfpunkt Schwere  Problem                           Kleinste Lösung            Aufwand
+          ID
+
+                                     Thronsaal wieder verlassbar
+                                     ist).
+
+          P1 / R2   blockiert        Verdächtige „offen wenn“-         Im Engine-Code prüfen,     klein (Code-
+          / R3 /                     Bedingungen in der Hilfe-         ob offen wenn für die      Check /
+          R5 /                       Pfote: In beiden Hilfe-Pfote-     Hilfe-Pfote nur auf        Datenfix)
+          R6a / 10                   Dateien sind bei fast allen       Rätsel-IDs/Raumzugang
+          R8 / R9                    Schritten die gesuchten           prüft und nicht auf
+          / R11a /                   Gegenstände selbst unter          Gegenstandsbesitz; für
+          R12                        offen wenn gelistet (z. B. P1:    R9 und P1 eigene
+                                     thunfischdose,                    Fallbacks schalten,
+                                     dosenoeffner, teetasse,           solange der Gegenstand
+                                     R9: steckbrief, R11a:             noch im Herkunftsraum
+                                     zeugnis). Abgrenzung:             liegt.
+                                     Vermutlich wurden diese Listen
+                                     automatisch aus benoetigt
+                                     der YAML-Daten erzeugt; falls
+                                     die Spiel-Engine jedoch genau
+                                     diese Bedingung prüft, sperrt
+                                     die Hilfe-Pfote Hinweise genau
+                                     dann, wenn man die
+                                     Gegenstände noch sucht.
+
+          P1  10    blockiert        Zweiter Teil von P1 fehlt in      Prüfen, ob die Zeilen      klein
+                                     der Hilfe-Pfote: In               1520–1528 im Spiel
+                                     1_prolog_und_welt_1.md gibt       wirklich verknüpft sind,
+                                     es eigene Hinweisstufen für       und den Napf-Block im
+                                     den Napf (Teetasse), und          Hilfe-Pfote-System
+                                                                       ergänzen.
+                                     weltdaten_1_prolog.md
+                                     nennt P0_NAPF_STUFE. In
+                                     hilfe_pfote_1_prolog.md
+                                     fehlt dieser komplette Block;
+                                     dort endet P1 beim Öffnen der
+                                     Dose.
+
+          R3 / 10   blockiert        Kaputte/abgeschnittene            Stufe-3-Hinweise in R3     mittel (neue
+          R6a                        Stufe-3-Hinweise: Bei R3          und R6a                    Vertonung
+                                     lautet Stufe 3 nur „Hol die       vervollständigen oder      für 2 Zeilen)
+                                     Schmiede-Ziege.“ (weniger Info    nach noch fehlendem
+                                     als Stufe 2; Dorfbrett und        Teilziel verzweigen
+                                     Ziegenfell fehlen komplett). Bei  (Ziege 1/2/3 bzw. Ei/
+                                     R6a nennt Stufe 3 nur Berta +     Milch/Pilz).
+                                     Laute und verschweigt Krug/
+                                     Ziege und Leuchtpilz komplett.
+
+          R6b / 2   ärgert           Fisch-Lügen-Regel ist als         Pixels Schnuppern an       klein (Skript-
+          R1a                        optionaler Bonus-Gag              der Fischsuppe (inkl.      Trigger,
+                                     klassifiziert: In R1a heißt es,   „Deine Nase lügt bei       Zeilen
+                                     Pixel schnuppere vorher an        Fisch“) zwingend als Teil  existieren
+                                     Humberts Fischsuppe, damit        der ersten Tavernen-       bereits)
+                                     die Regel für R6 bekannt sei;     Einführung (R1a)
+                                     weiter unten steht Humberts       ablaufen lassen, sobald
+                                     Fischsuppe jedoch unter           man zu Pixel wechselt.
+                                     „Bonus-Gags ohne
+                                     Rätselfunktion“.
+                                     Gedankengang ohne
+                                     Lösung: Wer die Suppe in der
+                                     Taverne übersieht, vertraut in
+                                     R6b Pixels Schnupper-
+                                     Ergebnis „Der Trank!“ an
+
+5 von 40                                                                                                 11.12.2026, 17:06
+Firefox                                                                                                       about:blank
+
+          Rätsel- Prüfpunkt Schwere  Problem                           Kleinste Lösung             Aufwand
+          ID
+
+                                     Flasche 4 und wird ohne
+                                     Vorwarnung zum Pilz.
+
+          R4b  1, 2   ärgert         Zwang zur identischen             Pixel am Ende des           klein
+                                     Wiederholung und unklare          ersten
+                                     Aktion „Vorlesen“: Pixel          Übersetzungsversuchs
+                                     übersetzt den Ziegen beim         klar signalisieren lassen,
+                                     ersten Versuch falsch; die        dass er es jetzt ernst
+                                     Spielerin muss exakt dieselbe     meint („Okay, okay, noch
+                                     Aktion ein zweites Mal            mal…“ – falls nicht
+                                     auslösen                          schon in der
+                                     (W1_R4B_ZIE_VERSUCHE).            bestehenden Zeile),
+                                     Gedankengang ohne                 oder den zweiten
+                                     Lösung: Nach einem witzigen       Durchlauf direkt
+                                     Fehlversuch gehe ich davon        automatisch als Gag-
+                                     aus, dass mir etwas fehlt, statt  Sequenz an den ersten
+                                     dasselbe blind erneut             hängen; Vorlesen
+                                     anzuklicken. Außerdem ist bei     sowohl über Schild-
+                                     einer Bedienung ohne              Linksklick als auch
+                                     Verbenleiste unklar, ob           Notizbuch auf Ziegen
+                                     „Satzung vorlesen“ per            zulassen.
+                                     Linksklick aufs Schild, per
+                                     Notizbuch auf die Ziegen oder
+                                     per Dialog ausgelöst wird.
+
+          R13  1, 8   ärgert         Unlogischer Pflichtschritt mit    Entweder greift             klein bis
+                                     dem Kochlöffel: Nachdem           Moderwort nach dem          mittel
+                                     Moderwort niest und Zeldina       Niesen nach einem
+                                     seinen Stab fängt, ist er         Ersatzstab/will Zauber
+                                     entwaffnet. Dennoch ist die       ohne Stab wirken
+                                     finale Spitznamen-Option          (sodass der Kochlöffel
+                                     (0350) gesperrt, bis Max ihm      als Ablenkung nötig
+                                     den Kochlöffel zuschiebt          wird), oder die
+                                     (W1_MOD_KAESE).                   Spitznamen-Option
+                                     Gedankengang ohne                 bleibt offen und führt
+                                     Lösung: Warum sollte ich          erst nach einem
+                                     einem wehrlosen Gegner einen      gescheiterten Käse-
+                                     neuen Zauberstab geben?           Fluch zum Ziel (minimal:
+                                                                       Moderwort ruft spöttisch
+                                                                       nach seinem Stab, damit
+                                                                       klar ist, dass man ihm
+                                                                       etwas in die Hand
+                                                                       drücken soll).
+
+          R9   2, 10  ärgert         Steckbrief als „Objekt“           Beim Ansehen des            klein
+                                     schwer zu erraten, wenn           Steckbriefs am Dorfbrett
+                                     nicht schon eingesteckt: Wer      Max den Steckbrief
+                                     den Steckbrief am Dorfbrett nur   automatisch mitnehmen
+                                     ansah, aber nicht mitnahm,        lassen (da ohnehin frei
+                                     hört von der Maklerin „Bring mir  nehmbar und kein
+                                     ein Objekt, dann reden wir“.      Rätsel im Nehmen
+                                     Gedankengang ohne                 steckt) oder beim
+                                     Lösung: Bei „Objekt“ denke ich    Wasserschloss/
+                                     an das Wasserschloss („Zu         Ringladen eine klare
+                                     vermieten“) oder den leeren       Reaktion einbauen, die
+                                     Ringladen am Dorfplatz, nicht     auf den Turm/Steckbrief
+                                     an einen Fahndungszettel.         verweist; Hilfe-Pfote-
+                                     Hilfe-Pfote Stufe 2 behauptet     Text um „vom Dorfbrett“
+                                     zudem fälschlich, man habe ihn    ergänzen.
+                                     schon in der Tasche, und nennt
+
+6 von 40                                                                                                  11.12.2026, 17:06
+Firefox                                                                                                  about:blank
+
+          Rätsel- Prüfpunkt Schwere  Problem                          Kleinste Lösung           Aufwand
+          ID
+
+                                     das Dorfbrett nie.
+
+          P1   2, 5     ärgert       Widersprüchlicher Fundort        Fundort in Doku, Grafik   klein
+                                     der Thunfischdose und            und Hilfetexten
+                                     Backtracking:                    abgleichen; die Teetasse
+                                     1_prolog_und_welt_1.md und       im Wohnzimmer beim
+                                     hilfe_pfote_1_prolog.md          Vorbeigehen durch
+                                     verorten die Dose in Kartons     einen auffälligeren
+                                     unter der Treppe,                Kommentar markieren
+                                     weltdaten_1_prolog.md in         oder den Hinweis auf
+                                     Opas Mantel. Zudem muss          „Porzellan“ schon vor
+                                     man, wenn man Dose und           dem ersten Runterlaufen
+                                     kalte Teetasse beim ersten       andeuten, damit man
+                                     Hochlaufen nicht blind           nicht zweimal geht.
+                                     einsteckt, bis zu zweimal vom
+                                     Dachboden durchs
+                                     Treppenhaus ins Wohnzimmer
+                                     zurücklaufen.
+
+          R2   1, 2, 9  ärgert       Zahnstocher und Zollstock        Zahnstocher und           klein
+                                     ohne Erklärung und fehlend       Zollstock nur als
+                                     in Weltdaten: Laut Rätseldatei   Ansehen-Hotspots mit
+                                     darf Max alle drei Stäbe vom     Gag-Kommentar
+                                     Kissen nehmen, aber nur der      belassen (nicht ins
+                                     Kochlöffel zählt. In             Inventar nehmen) oder
+                                                                      beim Versuch mit Käse
+                                     weltdaten_2_welt-1.md            klar begründen, dass
+                                     fehlen Zahnstocher und           nur der Kochlöffel genug
+                                     Zollstock komplett. Wenn sie     Fläche/Griff hat.
+                                     benutzbar sind, ist unklar,
+                                     warum Käsefondue nur am
+                                     Kochlöffel funktioniert.
+
+          R3   2, 5     ärgert       Ziegenfell-Vorleger nur an       Das Anlegen des Fells     klein
+                                     der Brücke anlegbar: Laut        auf Pixel überall
+                                     Beschreibung legt Max Pixel      erlauben (sobald man
+                                     das Fell an der Brücke um.       an der Brücke war und
+                                     Gedankengang ohne                das Ziel kennt), oder
+                                     Lösung: Wenn ich die Idee        außerhalb der Brücke
+                                     schon in der Taverne oder am     einen expliziten
+                                     Dorfplatz habe und das Fell      Kommentar von Pixel
+                                     dort auf Pixel ziehe, hält mich  ausspielen („Erst an der
+                                     eine Standard-Ablehnung von      Brücke, ich laufe so
+                                     der richtigen Lösung ab.         nicht durchs Dorf“).
+
+          R6a  2        ärgert       Gollos Laute fehlt in            Sicherstellen, dass die   klein
+                                     Weltdaten und drohende           Laute als klar benannter
+                                     Verwechslung bei „schlechte      Hotspot neben Gollo/in
+                                     Musik“: Berta flieht vor         der Taverne über die
+                                     schlechter Musik, gelöst über    Hotspot-Taste sichtbar
+                                     Gollos Laute – diese taucht      ist und beim Ansehen
+                                     aber weder im Inventar noch in   kommentiert wird („Ich
+                                     weltdaten_2_welt-1.md auf.       kann überhaupt nicht
+                                     Gleichzeitig steht im Inventar   spielen“); Doku-
+                                     widersprüchlich, das Ei sei      Widerspruch beim Ei
+                                     „direkt nehmbar“. Wer die        bereinigen.
+                                     Laute in der Taverne als Deko
+                                     abhakt, sucht bei „Musik“ eher
+                                     am Grammophon unter der
+                                     Brücke.
+
+7 von 40                                                                                               11.12.2026, 17:06
+Firefox                                                                                                      about:blank
+
+          Rätsel- Prüfpunkt Schwere Problem                           Kleinste Lösung             Aufwand
+          ID
+
+          R12  1, 6, 8  ärgert       Konstruierter Raum und           Siehe Vorschlag unter       klein bis
+                                     Spannungsabfall vor dem          Punkt 5 (minimale           mittel
+                                     Boss: Wirt Humbert steht         Aufwertung über
+                                     unmotiviert im 6. Stock des      Smaugis Haufen/Dialog-
+                                     Dunklen Turms, noch vor          Reihenfolge oder
+                                     Moderworts Sturz, nur damit      glaubwürdigere
+                                     Max nicht ins Dorf laufen muss.  Begründung für
+                                     Das eigentliche Rätsel ist ein   Humberts Anwesenheit).
+                                     triviales 1:1-Zuordnen dreier
+                                     Items im selben Raum,
+                                     während Humberts Schwert-
+                                     Sammlung nur über einen
+                                     Bonus-Gag in der Taverne
+                                     eingeführt wurde.
+
+          R1a  2, 4     ärgert       Figurenwechsel erst in der       Den Figurenwechsel          klein
+                                     Taverne freigeschaltet:          direkt nach Toadis
+                                     W1_WECHSEL_FREI aktiviert sich   Ankunfts-Szene auf dem
+                                     erst beim ersten Betreten der    Dorfplatz freischalten
+                                     Taverne. Wer zuerst Schmiede,    (oder Toadi explizit
+                                     Brücke oder Klassenzimmer        zuerst in die Taverne
+                                     besucht, kann nicht zu Pixel     schicken).
+                                     wechseln und lernt dessen
+                                     Tier- und Schnupperfähigkeiten
+                                     zu spät kennen.
+
+          R6b  2        Feinschliff  Mehrdeutigkeit bei „rechts       Auf Alwins Hinweiszettel    klein
+                                     neben“ und begrenztes            im Text „von dir aus
+                                     Schnuppern: Der Reim sagt        rechts“ ergänzen;
+                                     nur „gleich rechts neben dem     alternativ Flaschen 2
+                                     Trank“ ohne Blickrichtungs-      und 5 klar per Tooltip als
+                                     Hinweis (dieser kommt erst in    „große Flasche“
+                                     Hilfe-Pfote Stufe 2). Zudem      kennzeichnen (hilft auch
+                                     verbrauchen zwei beliebige       für Zugänglichkeit).
+                                     Schnupperversuche an
+                                     Flasche 1 und 2 das Limit
+                                     (W1_SCHNUPPER), bevor man
+                                     die Fischöl-Falle überhaupt
+                                     erlebt.
+
+          R10b / 6, 9   Feinschliff  Unausgewogene                    Bei Weg B Zeldina           klein bis
+          R10a                       Alternativwege und Inventar-     zumindest eine kleine       mittel
+                                     Ballast: Weg B kostet nur ein    Rückfrage/Bedingung
+          Welt 1 7                   Gespräch mit Zeldina, Weg A      stellen lassen (z. B.
+          gesamt                     eine ganze Rätselkette plus      Nachweis, dass
+                                     Ketchup. Außerdem liegen         Moderwort bald weg ist
+                                     Sortierende Socke (R2 bis R7/    oder ein Symbol für den
+                                     R13), Ziegenfell-Vorleger (nach  Vertrag); den Ziegenfell-
+                                     R4) und bei Weg B                Vorleger nach R4 in der
+                                     Leuchttrank/Ketchup lange        Taverne/an der Brücke
+                                     ungenutzt im Inventar.           ablegen, falls er in
+                                                                      späteren Welten nicht
+                                                                      wirklich zwingend
+                                                                      gebraucht wird.
+
+                        Feinschliff  Pixel wird in der zweiten        Keine billige               groß (für
+                                     Hälfte kaum noch genutzt:        Nachrüstung möglich         Welt 1
+                                     Nach R6b kommt der               ohne Rätselumbau; im        belassen)
+                                     Figurenwechsel in R7, R8, R9,    Hinterkopf behalten, falls
+                                     R10, R12 und R13 gar nicht       spätere Welten Pixel
+
+8 von 40                                                                                                 11.12.2026, 17:06
+Firefox                                                                                                about:blank
+
+          Rätsel- Prüfpunkt Schwere  Problem                        Kleinste Lösung           Aufwand
+          ID
+                                     mehr zum Einsatz (nur noch in
+                                     R11b).                         ähnlich vernachlässigen.
+
+          4. Hilfe-Pfote: Mängel und bessere Fassungen
+
+          Hinweis zu einem möglichen Daten-/Engine-Fehler: In hilfe_pfote_1_prolog.md und
+          hilfe_pfote_2_welt-1.md stehen unter offen wenn: regelmäßig Gegenstände, die das Rätsel erst sucht (z.
+          B. thunfischdose, steckbrief, zeugnis). Falls das Spiel diese Liste wirklich als Freischaltbedingung liest,
+          müssen alle Gegenstände aus den Trigger-Bedingungen entfernt werden.
+
+          Konkrete Textfehler:
+
+              • P1 (P0_DACH_OPA_1324–1328 + fehlender Napf-Teil): Stufe 1 und 2 verschweigen den Fundort der Dose,
+                 Stufe 3 vergisst das Hinhalten an Pixel, und der gesamte zweite Teil (Teetasse) fehlt in
+                 hilfe_pfote_1_prolog.md.
+
+                      ◦ Bessere Fassung (Teil 1, Stufe 2): „Im Treppenhaus steht noch mein Notproviant in den Kisten. Und
+                         für Blech hängt ein Öffner an der Werkbank.“
+
+                      ◦ Bessere Fassung (Teil 1, Stufe 3): „Hol die Thunfischdose unter der Treppe, mach sie mit dem
+                         Dosenöffner an der Werkbank auf und halt sie Pixel unter die Nase.“
+
+                      ◦ Ergänzung (Teil 2, Napf): Die in 1_prolog_und_welt_1.md bereits entworfenen drei Stufen
+                         (Porzellan → Teetasse im Wohnzimmer → Thunfisch hineinfüllen und Pixel hinstellen) sauber in die
+                         Hilfe-Pfote einbinden.
+
+              • P2 (P0_HINT_PIX_0210): Stufe 1 wiederholt nur, was Opa beim Ansehen ohnehin sagt („Ein Fernseher
+                 ohne Antenne…“).
+
+                      ◦ Bessere Fassung (Stufe 1): „Ein Fernseher ohne Antenne zeigt nur Schnee. Opa bastelt sowas gern
+                         aus Alltagskram – schau dich mal im Dachboden um.“
+
+              • R1c (W1_HINT_PIX_0123): Stufe 2 deutet nicht an, dass man einen Gegenstand auf Gollo ziehen muss
+                 statt mit ihm zu reden.
+
+                      ◦ Bessere Fassung (Stufe 2): „Er verliert nur bei einer Frage nach etwas, das du in der Tasche hast.
+                         Benutz mal einen deiner Gegenstände mit Gollo, um das Spiel zu starten.“
+
+              • R2 (W1_HINT_PIX_0210): Stufe 1 ist gegenüber der Design-Doku abgeschnitten und liefert null Hinweis.
+
+                      ◦ Bessere Fassung (Stufe 1): „Der Stabmacher sagt, der Stab wählt den Zauberer. Klingt, als bräuchte
+                         der Stab einen Grund, an dir zu kleben.“
+
+              • R3 (W1_HINT_PIX_0330): Stufe 3 („Hol die Schmiede-Ziege.“) ist kaputt und verrät weniger als Stufe 2.
+
+                      ◦ Bessere Fassung (Stufe 3): „Hol die Ziege vom Schmied, bestell die zweite mit dem Zettel vom
+                         Dorfbrett und zieh mir an der Brücke den Ziegenfell-Vorleger aus der Taverne über. Ich hasse es
+                         schon jetzt.“
+
+              • R6a (W1_HINT_PIX_0631): Stufe 3 löst nur das Ei und ignoriert Milch/Krug und Leuchtpilz komplett.
+
+                      ◦ Bessere Fassung (Stufe 3): „Spiel Berta auf der Laute vor und nimm das Ei, melk die Schmiede-
+                         Ziege in den Krug aus der Schmiede und hol den Leuchtpilz aus dem Zauberwald. Alles in den
+                         Kessel.“
+
+              • R8 (W1_HINT_PIX_0810): Stufe 1 verrät bereits den genauen Hotspot (zu viel für Stufe 1).
+
+                      ◦ Bessere Fassung (Stufe 1): „Eine Bohne wächst nicht in deiner Tasche. Schau dich am Dorfplatz
+                         nach einer passenden Stelle um.“
+
+              • R9 (W1_HINT_PIX_0920, 0930): Kein Hinweis nennt das Dorfbrett; Stufe 2 geht fälschlich davon aus, dass
+
+9 von 40                                                                                      11.12.2026, 17:06
+Firefox    about:blank
+
+                  Max den Steckbrief schon trägt.
+
+                       ◦ Bessere Fassung (Stufe 2): „Am Dorfbrett hing ein Steckbrief mit einer sehr großen Immobilie drauf.
+                          Eine Maklerin liest so etwas als Exposé.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Hol Moderworts Steckbrief vom Dorfbrett, zeig ihn der Maklerin und
+                          preis ihr den Dunklen Turm an.“
+
+               • R10 (W1_HINT_PIX_1020, 1030): Weder Stufe 2 noch Stufe 3 nennen den Fundort des Ketchups.
+
+                       ◦ Bessere Fassung (Stufe 2): „Weg eins: Der Leuchttrank aus Hoggelwarz taugt als Fackel, und im
+                          Zauberwald gibt es etwas Rotes, das wie Blut aussieht. Weg zwei: Zeldina braucht einen
+                          Hausmeister.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Gib Grimmzahn den Leuchttrank, hol Ketchup von Rotkäppchens Karren
+                          im Zauberwald und unterschreib damit. Oder biete ihm mit Zeldina den Hausmeisterposten an.“
+
+               • R11a (W1_HINT_PIX_1111, 1121, 1131): Kein Hinweis hilft Spielerinnen, denen Teile im Notizbuch fehlen;
+                  Stufe 3 nennt das Passwort, das ohne die fehlenden Teile gar nicht auswählbar ist.
+
+                       ◦ Bessere Fassung (Stufe 2): „Mo kommt von Zeldina, der Rest aus Moderworts Zeugnis in
+                          Hoggelwarz, dem Goblin-Lied und einer Wandkritzelei im Luftschloss. Jeder Fundort verrät, welches
+                          Stück an welches hängt.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Falls dir Teile fehlen: Zeugnis aus Hoggelwarz und Wandkritzelei im
+                          Luftschloss ansehen. Die Reihenfolge ist Mo-Knuddel-Puddi-Bärchen.“
+
+               • R13 (W1_HINT_PIX_1310): Stufe 1 verrät bereits komplett den ersten Schritt inkl. Gegenstand.
+
+                       ◦ Bessere Fassung (Stufe 1): „Er hat zwar keine Nase, aber offenbar gewaltigen Heuschnupfen. Hast
+                          du etwas dabei, das ihn aus dem Konzept bringt?“
+
+           5. Die 3 schwächsten Rätsel des Abschnitts
+
+               1. R1c – Das Rätselspiel: Ein klassisches Dialogrätsel hinter einer Gegenstand-auf-Figur-Aktion zu
+                  verstecken, bricht die Bedienlogik des Spiels und erzeugt unnötigen Frust direkt am Anfang von Welt 1.
+
+                       ◦ Kleinste Verbesserung: Sobald Minka und Humbert weg sind, beim normalen Ansprechen von Gollo
+                          direkt die Rätselspiel-Dialogoption freischalten (oder Gollo die Frage selbst anstoßen lassen, solange
+                          die Thunfischdose im Inventar ist), während das Ziehen der Dose auf Gollo als zweiter, gleichwertiger
+                          Weg erhalten bleibt. Kein Grafik- oder großer Vertonungsaufwand.
+
+               2. R12 – Smaugi räumt auf: Direkt vor dem Endboss bricht die Spannung weg: Alle drei Abnehmer stehen
+                  konstruiert im selben Raum im 6. Stock des Feindesturms, und das Rätsel besteht nur aus drei
+                  offensichtlichen Klicks ohne jede Hürde.
+
+                       ◦ Kleinste Verbesserung: Ohne neue Grafiken oder Räume lässt sich das Rätsel straffen, indem
+                          Smaugi erst nach einer kleinen Dialog-Überzeugung pro Gegenstand (z. B. ein konkretes Detail aus
+                          dem bisherigen Spiel abfragen: wie Humberts Lieblingsschwert heißt, warum die Goblins Fackeln
+                          brauchen, wozu Zeldina den Kronleuchter nutzt) loslässt – und Humbert in einer kurzen Zeile erklärt,
+                          dass er sich von den streikenden/neuen Goblins heimlich am Turmkeller vorbei hat führen lassen,
+                          weil Zeldina schon vorbestellt hatte.
+
+               3. R13 – Lord Moderwort (im Verbund mit R7): Der Endkampf leidet unter drei vermeidbaren Schwächen:
+                  Man kann ihn ohne die Pollen aus R7 betreten, Moderworts Heuschnupfen ist vorher nicht etabliert
+                  (weshalb R7 im Zauberwald ziellos wirkt), und das Zuschieben des Kochlöffels nach der Entwaffnung
+                  widerspricht dem gesunden Menschenverstand.
+
+                       ◦ Kleinste Verbesserung: Erstens im Text des Steckbriefs am Dorfbrett (oder in Zeldinas Dialog)
+                          Moderworts Pollenallergie kurz erwähnen, damit R7 ein klares Ziel bekommt. Zweitens an der
+                          Geheimtür im Turm prüfen, ob R7 gelöst ist (falls nicht, ein kurzer Hinweis von Pixel/Zeldina, dass
+                          Moderworts Stab zu gefährlich ist und man erst etwas gegen seinen Heuschnupfen braucht). Drittens
+                          nach dem Niesen im Text/Skript verdeutlichen, dass Moderwort sofort nach irgendeinem
+                          stabförmigen Ersatz tastet, um weiterzuzaubern – dann ergibt der Kochlöffel-Tausch sofort Sinn.
+
+10 von 40  11.12.2026, 17:06
+Firefox                                                                                                                     about:blank
+
+           Prolog und Welt 1 sind damit vollständig geprüft; als Nächstes folgen Welt 2 (Antikodonien) ab R1, sobald die
+           entsprechenden Dateien vorliegen.
+
+           Response: 1. Zusammenfassung: Welt 2 (Antikodonien)
+
+           Welt 2 erhöht den Anspruch gegenüber Welt 1, erzeugt aber an mehreren Stellen unnötige Blockaden durch
+           versteckte Auslöser, fehlende Zielhinweise und unvollständige Hilfe-Pfote-Texte. Am ehesten bleiben
+           Spielerinnen bei der Sphinx (R8) hängen, weil Pflicht-Bausteine erst durch zweimaliges Ansehen desselben
+           Inventargegenstands freigeschaltet werden und keine Hinweisstufe Fundorte nennt. Eine zweite harte Hürde
+           bildet das Götter-Duell (R2b), das zum Kaugummi-Kauen einen nirgends eingeführten Doppelklick im Inventar
+           verlangt und bei bereits verbrauchtem Kaugummi in der Hilfe-Pfote den Brennspiegel verschweigt. Freiwillige
+           Rätsel wie Olivenöl (R4) und Feigen (R6b) hängen ohne klaren Zielauslöser in abgelegenen Räumen, während
+           Tag 1 (R12) im Gegensatz zum Finaltag (R13) vor dem Start keine Warnung bei fehlendem Öl ausgibt. Beim
+           Diskus-Diebstahl (R7) entwertet die Wurfscheibe aus Max' Tasche das Logikrätsel, da sie trotz Aufgebens
+           dieselbe Bestleistung erzielt wie der echte Diskus. Gegen Ende stört zweifaches direktes Backtracking vom
+           Stadion in dieselbe Werkstatt in Syrakus (erst für den Brennspiegel in R11a, danach für den Essigkrug in R11b).
+           Insgesamt liegt die Schwierigkeit im oberen Mittelfeld, schwankt aber stark zwischen leichten Routine-Schritten
+           (R1, R10b) und unfairen Bedien- oder Informationslücken (R2b, R8), während die beiden Minispiele ohne
+           Zeitdruck niemanden blockieren.
+
+           2. Bewertung aller Rätsel (Welt 2)
+
+           Rätsel- Name                Logik Fairness Spaß Begründung
+           ID
+
+                                                Klarer Einstieg in die Katzengott-Regel, aber
+
+           R1   Die Krokodil-Fähre     5  4  3  Hilfe-Pfote Stufe 1 wiederholt nur die
+
+                                                Ausgangslage.
+
+           R2a Die Hieroglyphen-                Das Vorlesen falscher Sätze macht die Regel
+                        Botschaft
+                                       4  4  4  lernbar, doch vor R1 fehlt noch der Kontext,
+
+                                                warum Max „Diener der Katze“ ist.
+
+                                                Doppelklick im Inventar für den Kaugummi bricht
+
+           R2b  Das Götter-Duell       3  2  3  die Steuerung, und der Brennspiegel-Ersatzweg
+
+                                                fehlt in der Hilfe-Pfote komplett.
+
+           R3a Das neue                5  4            Aushang plus Formular und Kugelschreiber
+                        Rundschreiben        4 funktioniert schlüssig, ist aber für die Einstufung
+
+                                                       „schwer“ zu direkt und bei Weg B etwas dünn
+                                                       angedeutet.
+
+                                                Nach R3a ein reiner Abgabeschritt, während
+
+           R3b  Der Passierschein      4  3  3  Weg C (Sphinx-Empfehlung) ohne Anlass zum
+
+                                                Zurücklaufen nach R8 kaum entdeckt wird.
+
+           R4   Das Olivenöl           3  3            Die Küche ist ab Start offen, lange bevor der
+                                             3 Zweck des Öls bekannt ist, und die feste
+
+                                                       Zutaten-Reihenfolge beim Fladen bestraft
+                                                       naheliegende Kombinationen.
+
+                                                Physikalisches Prinzip stimmt, aber das Zwei-
+
+           R5   Archimedes' Krone      5  3  4  Schritt-Klicken („in die Wanne, Becher dran“) ist
+
+                                                bedientechnisch unklar formuliert.
+
+           R12  Wettkampftag 1         4  3            Der Hebel ohne Zeitdruck ist fair, doch im
+                                             4 Gegensatz zum Finaltag fehlt an der Startlinie
+
+                                                       eine Warnung vor dem Start ohne geölte
+                                                       Sandalen.
+
+11 von 40                                                                                     11.12.2026, 17:06
+Firefox                                                                                                                 about:blank
+
+           Rätsel- Name                   Logik Fairness Spaß Begründung
+           ID
+           R6a Das Zeichen der                                      Sichtbares Ziel auf der Agora mit klarem Pixel-
+
+                        Sandale           4  4  4                   Einsatz, der direkte Zusammenhang zum
+           R6b Frische Feigen für
+                                                                    Feigensetzling erschließt sich aber erst später.
+                        die Fächerwedler
+           R7 Der Diskus-                                           Niemand schickt die Spielerin nach Tag 1 zurück
+
+                        Diebstahl         4  2  3                   in den ägyptischen Thronsaal zu den
+
+                                                                    Fächerwedlern, und Stufe 3 nennt das Ziel nicht.
+
+                                          5  3            Das Logikrätsel ist mathematisch eindeutig, wird
+                                                4 aber durch die gleichwertige Bestleistung der
+
+                                                          Wurfscheibe und unklare „Taschen
+                                                          durchsuchen“-Bedienung geschwächt.
+
+           R8 Die Sphinx mit              3  1            Zweimaliges Ansehen von Inventargegenständen
+                        Schreibblockade         3 als Pflicht-Trigger widerspricht Adventure-
+
+                                                          Gewohnheiten, und die Hilfe-Pfote verschweigt
+                                                          alle Fundorte.
+
+                                                                    Abwechslungsreich durch Dialog und Pixel-
+
+           R9    Konter sammeln           4  4  4                   Einsatz, allerdings sind die Hintergrund-Griechen
+
+                                                                    ohne eigenes Sprite leicht zu übersehen.
+
+                 Ein Grab für                                       Logische Kette, aber Ciceros vorgelagerte
+                 Archimedes
+           R10a                           4  3  3                   Forderung auf der Agora fehlt in den
+
+                                                                    Voraussetzungen der Hilfe-Pfote.
+
+                 Das Alter des                                      Löst sich zwangsläufig von allein, sobald man
+                 Grabsteins
+           R10b                           5  5  3                   den Stein auf dem einzig möglichen Weg vom
+
+                                                                    Nil-Delta nach Syrakus fährt.
+
+                                                                    Das Rede-Ringen ist dank Ausgrauen falscher
+
+           R13   Finaltag                 4  4  4                   Konter und großzügiger Wertung fair, nur
+
+                                                                    wiederholte Zeitraffer-Reden könnten aufhalten.
+
+           R11a Die Siegesparade          4  3            Das Planungsrätsel selbst ist eher leicht,
+                                                3 erzwingt aber kurz vor Schluss lästiges
+
+                                                          Backtracking nach Syrakus, wenn der
+                                                          Brennspiegel noch dort liegt.
+
+                                                                    Die Rückwärts-Alterung von Essig zu Wein nutzt
+
+           R11b Wein für Ramses           4  3  4                   die Zeitfähre clever, zwingt aber direkt nach R11a
+
+                                                                    zu einer zweiten Fahrt in dieselbe Werkstatt.
+
+           3. Fundtabelle
+
+           Rätsel- Prüfpunkt Schwere Problem                              Kleinste Lösung                 Aufwand
+           ID
+
+           R8    2, 5, 10 blockiert Pflicht-Bausteine hinter              Alle zwei Ansehen-              klein
+
+                                             zweimaligem Inventar-        Bausteine pro                   (Trigger-
+
+                                             Ansehen und verpassbarem Wunderding bereits                  Änderung),
+
+                                             Fährmann-Dialog versteckt: beim ersten Ansehen mittel für
+
+                                             Selbst für das angeblich immer ins Notizbuch eintragen neue Hilfe-
+
+                                             lösbare Handy-Wort muss die  (oder beim Gespräch             Vertonung
+
+                                             Spielerin das Handy zweimal im mit der Sphinx über
+
+                                             Inventar ansehen („Es leuchtet fehlende Bausteine
+
+                                             im Dunkeln“) und mit dem     einen direkten Verweis
+
+                                             Fährmann über das Fahrgeld   im UI/Notizbuch geben);
+
+12 von 40                                                                                                        11.12.2026, 17:06
+Firefox                                                                                                            about:blank
+
+           Rätsel- Prüfpunkt Schwere  Problem                           Kleinste Lösung            Aufwand
+           ID
+
+                                      reden („Es stirbt bei drei        sicherstellen, dass das
+                                      Prozent“). Gedankengang           Fährmann-Gespräch
+                                      ohne Lösung: Kein normales        über Geld nach R1 offen
+                                      Adventure verlangt zweimaliges    bleibt; Hilfe-Pfote Stufe
+                                      Rechtsklicken auf denselben       2/3 um die Fundorte
+                                      Inventargegenstand (das Spiel     ergänzen.
+                                      hat sogar einen Wiederholungs-
+                                      Pool WDH). Wer den Fährmann in
+                                      R1 sofort mit Pixel umgeht,
+                                      verpasst zudem Baustein 3 –
+                                      und keine einzige Stufe der
+                                      Hilfe-Pfote verrät, wo fehlende
+                                      Bausteine herkommen.
+                                      Prüfpunkt 5 (offen aus den
+                                      Dateien): Es muss sichergestellt
+                                      sein, dass die Fahrgeld-
+                                      Gesprächsoption beim
+                                      Fährmann auch nach R1 noch
+                                      verfügbar bleibt.
+
+           R2b  1, 2, 10 blockiert    Unbekannter Doppelklick im        Kaugummi-Anwenden          klein (Skript-
+                                      Inventar und verschwiegener       auf Hofkater, Pixel oder   Trigger),
+                                      Alternativweg: Laut Hilfe-Pfote   Max (im Thronsaal)         mittel für
+                                      Stufe 3 muss der Kaugummi         direkt als Blasen-         Hilfe-
+                                      zum Kauen „in der Tasche          Wunder akzeptieren,        Vertonung
+                                      zweimal angeklickt“ werden –      nicht nur Doppelklick im
+                                      eine Mechanik, die nirgends im    Inventar; Hilfe-Pfote
+                                      Grundsystem („Gegenstand          Stufe 2 und 3 um den
+                                      anklicken und auf Ziel            Brennspiegel aus
+                                      anwenden“) vorgesehen ist.        Archimedes' Werkstatt
+                                      Gedankengang ohne Lösung:         ergänzen.
+                                      Ich ziehe den Kaugummi auf
+                                      den Hofkater, auf Pixel oder auf
+                                      Max, aber klicke ihn nicht
+                                      doppelt im Inventar an.
+                                      Schlimmer: Wer den Kaugummi
+                                      schon in R4 bei Nebet
+                                      ausgegeben hat, bekommt in
+                                      Stufe 3 eine unlösbare
+                                      Anweisung, weil der
+                                      Brennspiegel in keiner
+                                      Hinweisstufe vorkommt.
+
+           R2a /       blockiert      Gegenstände als offen wenn-       In der Hilfe-Pfote-Logik   klein
+           R2b /                      Bedingung in der Hilfe-Pfote:     sicherstellen, dass
+           R3a /                      Wie schon in Welt 1 sind in       offen wenn nur gelöste
+           R4 / R5 10                 hilfe_pfote_3_welt-2.md bei       Vorgänger-Rätsel und
+           / R6b /                    fast allen Rätseln die erst noch  Raumzugänge prüft,
+           R10a /                     zu suchenden Gegenstände als      nicht den Besitz von
+           R11a /                     Freischaltbedingung genannt (z.   Rätsel-Gegenständen.
+           R11b                       B. R2a bildtafel, R4 fladen,
+                                      R6b feigen, R10a entwurf,
+                                      R11a brennspiegel, R11b
+                                      essigkrug). Abgrenzung: Falls
+                                      die Engine diese Datenliste 1:1
+                                      auswertet, bleiben die Hinweise
+                                      gesperrt, solange die Spielerin
+                                      das gesuchte Objekt noch nicht
+                                      besitzt.
+
+13 von 40                                                                                                 11.12.2026, 17:06
+Firefox                                                                                                      about:blank
+
+           Rätsel- Prüfpunkt Schwere Problem                         Kleinste Lösung            Aufwand
+           ID
+
+           R6b  2, 3, 10 ärgert  Fächerwedler-Wunsch ohne            Entweder in der            klein bis
+                                 Spiel-Auslöser und ungenaue         Ankunfts-/End-Szene        mittel
+                                 Hilfe: Nach Tag 1 besteht kein      von Tag 1 (oder beim
+                                 Grund mehr, den ägyptischen         Aufheben des Setzlings
+                                 Thronsaal erneut zu betreten –      in R6a) eine kurze
+                                 nur dort stehen die                 Textzeile/Notiz
+                                 Fächerwedler zwischen den           einblenden, dass
+                                 Wettkampftagen.                     Ramses' Fächerwedler
+                                 Gedankengang ohne Lösung:           im Thronsaal auf Feigen
+                                 Ich bekomme auf der Agora           stehen; Hilfe-Pfote Stufe
+                                 einen Feigensetzling, habe aber     3 um „in den Thronsaal
+                                 keine Ahnung, wer Feigen will,      nach Ägypten“
+                                 und erfahre erst an der Startlinie  ergänzen.
+                                 vor dem Finaltag vom
+                                 Versäumnis. Selbst Hilfe-Pfote
+                                 Stufe 3 sagt nur „fahr zurück“,
+                                 ohne den Thronsaal in Ägypten
+                                 zu nennen.
+
+           R11a / 4, 8  ärgert   Zweifaches direktes                 Den Brennspiegel           klein bis
+           R11b                  Backtracking nach Syrakus           entweder bei               mittel
+                                 im Welt-Finale: Wer in R2b den      Archimedes im Stadion
+                                 Kaugummi genutzt hat, muss          (er ist am Finaltag
+                                 bei der Parade (R11a) vom           ohnehin dort!) verfügbar
+                                 Stadion nach Syrakus in             machen, sobald R11a
+                                 Archimedes' Werkstatt fahren,       startet, oder bereits
+                                 um den Brennspiegel zu holen –      nach R5/bei der
+                                 und direkt nach dem                 Übergabe des Hebels
+                                 Planungsrätsel (R11b) erneut        automatisch/
+                                 denselben Weg in exakt              prominenter ins
+                                 dieselbe Werkstatt antreten, um     Gespräch bringen; Hilfe-
+                                 den Essigkrug zu holen. Zudem       Pfote R11a um den
+                                 erwähnt die Hilfe-Pfote zu R11a     Fundort ergänzen.
+                                 den Fundort des Brennspiegels
+                                 gar nicht.
+
+           R4 / 5, 9    ärgert   Freiwillige Welt-2-Rätsel           Im Packbildschirm nach     klein
+           R6a                   liefern Reise-Items für Welt 3:     Welt 2 (Zwischenspiel)     (Prüfung in
+                                 Laut Weltdaten sind R4              und in Welt 3              Welt 3)
+                                 (olivenoel) und R6a (sandale)       sicherstellen, dass
+                                 optional (optional: true),          beide Gegenstände dort
+                                 gleichzeitig steht bei beiden       reine Abkürzungen/
+                                 Gegenständen im Kommentar           Bonuswege sind und
+                                 eine konkrete Verwendung in         niemals Pflicht.
+                                 Welt 3 (Hausmeister Modell
+                                 08/15 bzw. Testkammer 3).
+                                 Abgrenzung: Ob Welt 3
+                                 alternative Lösungen ohne diese
+                                 Items bietet, prüfen wir im
+                                 nächsten Durchgang; falls dort
+                                 Spielerinnen überrascht werden
+                                 oder sich benachteiligt fühlen,
+                                 weil sie optionale Rätsel
+                                 ausließen, entsteht Frust.
+
+           R12  5       ärgert   Fehlende Warnung vor Tag 1          An der Startlinie vor Tag  klein
+                                 ohne geölte Sandalen: Am            1 dieselbe einmalige
+                                 Finaltag (R13) erinnert Max         Sicherheitsabfrage wie
+                                 beim ersten Klick auf die           vor dem Finaltag
+
+14 von 40                                                                                              11.12.2026, 17:06
+Firefox                                                                                                     about:blank
+
+           Rätsel- Prüfpunkt Schwere  Problem                            Kleinste Lösung           Aufwand
+           ID
+
+                                      Startlinie daran, wenn die         einbauen, wenn
+                                      freiwilligen Feigen noch fehlen.   W2_SANDALEN_GEOELT
+                                      An Tag 1 (R12) fehlt laut Doku     noch nicht gesetzt ist.
+                                      eine solche Sicherheitsabfrage
+                                      für das Olivenöl; wer nach R3b
+                                      direkt ins Stadion geht, verliert
+                                      unwiderruflich die Bestleistung
+                                      im Lauf.
+
+           R4  1, 3, 5  ärgert        Früher Kaugummi-Köder und          Im Inventar beide         klein
+                                      starre Fladen-Reihenfolge:         Reihenfolgen
+                                      Nebets Küche ist ab Spielstart     (Brot+Datteln+Zwiebel
+                                      offen, lange bevor man Hermes'     und
+                                      Sandalen kennt. Wer früh           Brot+Zwiebel+Datteln)
+                                      experimentiert, verbraucht dort    erlauben; vor dem
+                                      womöglich seinen Kaugummi,         erstmaligen Ausgeben
+                                      ohne zu wissen, dass               eines Wunderdings eine
+                                      Wunderdinge einmalig sind und      kurze Warnzeile von
+                                      direkt nebenan in R2b nützlich     Pixel einbauen, dass es
+                                      wären. Beim Alternativweg ist      danach weg ist (falls
+                                      die Inventar-Kombination           nicht schon im Skript).
+                                      unnötig starr („erst Brot mit
+                                      Datteln, dann Zwiebeln“).
+                                      Gedankengang ohne Lösung:
+                                      Wenn ich Brot mit Zwiebeln
+                                      kombiniere und das scheitert,
+                                      verwerfe ich die eigentlich
+                                      richtige Koch-Idee.
+
+           R7  2, 8     ärgert        Wurfscheibe entwertet              Bestleistung im Diskus    klein
+                                      Logikrätsel und unklarer           nur für den echten
+                                      Zugang zu Ersatz-Items: Die        Diskus von Tiro werten
+                                      Wurfscheibe aus Max'               (Wurfscheibe als guter
+                                      Bauchtasche fliegt genauso weit    Zweitplatzierter ohne
+                                      wie Tiros echter Diskus und        Bestleistung); das
+                                      zählt ebenfalls als Bestleistung   Finden von Schallplatte/
+                                      – das Lösen des als „schwer“       Wurfscheibe
+                                      markierten Logikrätsels bringt     automatisch triggern,
+                                      spielerisch keinen Vorteil         sobald man bei
+                                      gegenüber dem Aufgeben.            Leonidas nach Ersatz
+                                      Zudem ist unklar, wie              fragt, statt über eine
+                                      „Durchsuchen seiner Taschen        versteckte Taschen-
+                                      nach Tag 1“ im verbenlosen         Aktion.
+                                      Interface ausgelöst wird.
+
+           R5  2, 10    ärgert        Unklare Zwei-Schritt-              Wenn Max den              klein
+                                      Bedienung mit dem                  Messbecher bereits im
+                                      Messbecher: Laut Hilfe-Pfote       Inventar hat, beim
+                                      („Krone in die Wanne, Becher       Eintauchen in die
+                                      dran“) und Schalterliste           Wanne automatisch
+                                      (W2_GETAUCHT,                      messen lassen (oder
+                                      W2_KRONE_GEMESSEN) muss            beim Versuch, das
+                                      nach jedem Eintauchen separat      zweite Objekt
+                                      der Messbecher angewendet          einzutauchen,
+                                      werden. Gedankengang ohne          Archimedes eine klare
+                                      Lösung: Tauche ich erst die        Erinnerung sagen
+                                      Krone und direkt danach den        lassen, erst den Stand
+                                      Goldbarren in die Wanne, ohne      mit dem Messbecher zu
+                                      zwischendurch den Becher           prüfen).
+                                      anzuklicken, passiert keine
+
+15 von 40                                                                                                 11.12.2026, 17:06
+Firefox                                                                                                            about:blank
+
+           Rätsel- Prüfpunkt Schwere  Problem                            Kleinste Lösung             Aufwand
+           ID                         Messung.
+
+           R2a  1, 3   ärgert         Lösbar vor R1 ohne                 Nicht sperren, aber den     klein
+                                      etablierten „Diener der            Schreiber oder Pixel
+                                      Katze“-Kontext: Man kann R2a       beim ersten Blick auf
+                                      vor der Krokodil-Fähre lösen,      die Bildtafel vor R1
+                                      doch die Rolle als „Diener der     einen kurzen Satz über
+                                      Katze“ wird erst in R1             Pixels Göttlichkeit fallen
+                                      eingeführt. Wer direkt in den      lassen (oder die
+                                      Thronsaal läuft, rät Feld 2 („wem  Hieroglyphen-Kachel-
+                                      er dient“) ohne storyseitige       Auswahl nach
+                                      Basis.                             Fehlversuch mit einem
+                                                                         klaren Kommentar von
+                                                                         Pixel begleiten).
+
+           R10a 2, 10  Feinschliff    Abhängigkeit von Ciceros           In Hilfe-Pfote R10a         klein
+                                      Forderung fehlt in Hilfe-Pfote     Stufe 1/2 kurz
+                                      und Graph: Archimedes gibt         ergänzen, dass man
+                                      den Entwurf erst nach              erst mit Cicero auf der
+                                      W2_CICERO_FORDERUNG auf der        Agora gesprochen
+                                      Agora heraus, aber weder das       haben muss (und
+                                      Abhängigkeitsdiagramm noch         Archimedes bei frühem
+                                      Hilfe-Pfote R10a erwähnen          Besuch auf Cicero
+                                      Cicero auf der Agora. Wer nach     verweisen lassen).
+                                      Tag 1 direkt zu Archimedes
+                                      fährt, fragt sich, warum kein
+                                      Entwurf kommt.
+
+           R3b  2      Feinschliff    Weg C (Sphinx-Empfehlung)          Bei R8 die Sphinx am        mittel (neue
+                                      ohne Hinweis beim frühen           Ende kurz fallen lassen,    Sprachzeile)
+                                      Lösen von R8: Löst man R8          dass sie bei Papierkram
+                                      vor dem Besuch im Startbüro,       auch gern ein
+                                      erfährt man nicht, dass die        Empfehlungsschreiben
+                                      Sphinx auch                        aufsetzt (oder im
+                                      Empfehlungsschreiben ausstellt,    Startbüro einen
+                                      und hat keinen Anlass, später      Beamten erwähnen
+                                      nochmal in die Wüste               lassen, dass
+                                      zurückzukehren.                    Empfehlungen „von
+                                                                         höheren Wesen“
+                                                                         ziehen).
+
+           Welt 2 9    Feinschliff    Aufgeblähtes Inventar und          Reine Gag-/Ersatz-          klein
+           gesamt                     irreführende Handy-                Items (Zerbröselter
+                                      Beschreibung: Mit über 30          Haufen, nicht gewählte
+                                      Gegenständen (inkl. Gags wie       Diskus-Ersätze nach
+                                      Brians Schild, Opas Papyrus,       Tag 2) nach
+                                      Zerbröselter Haufen,               Verwendung bzw.
+                                      unbenutzter Diskus-Ersätze und     Raumaustritt
+                                      falschem Traubensaft) wird die     aufräumen;
+                                      Inventarleiste unübersichtlich.    Beschreibung des
+                                      Außerdem verspricht                Handys im UI/Inventar-
+                                      2_welt_2.md beim Handy             Text auf das reduzieren,
+                                      „Taschenlampe, Fotoapparat         was im Spiel wirklich
+                                      oder Musik“, genutzt wird aber     vorkommt.
+                                      nur die Taschenlampe als Bonus
+                                      in R11.
+
+           R9   2      Feinschliff    Hintergrund-Griechen ohne          Im Notizbuch bei den        klein
+                                      eigenes Sprite und fehlender       Kontern klar
+                                      Fortschritts-Hinweis: Die          kennzeichnen, wie viele
+
+16 von 40                                                                                                   11.12.2026, 17:06
+Firefox                                                                                                     about:blank
+
+           Rätsel- Prüfpunkt Schwere  Problem                           Kleinste Lösung            Aufwand
+           ID
+                                      Griechen auf der Agora sind Teil
+                                      des Hintergrunds (groesse_px:     Antworten für Cicero
+                                      0) und können ohne Hotspot-       noch fehlen (z. B. „3 von
+                                      Taste leicht untergehen; zudem    5 Antworten bereit“),
+                                      ist unklar, ob das Notizbuch      und den Agora-Hotspot
+                                      zeigt, wie viele Konter man       der Griechen großzügig
+                                      mindestens braucht.               markieren.
+
+           4. Hilfe-Pfote: Mängel und bessere Fassungen
+
+           Systemischer Hinweis wie in Welt 1: Bei R2a, R2b, R3a, R3b, R4, R5, R6b, R8, R9, R10a, R10b, R11a, R11b,
+           R12 und R13 stehen die gesuchten Gegenstände selbst unter offen wenn: – unbedingt prüfen, ob die Engine
+           diese Gegenstands-IDs ignoriert, sonst bleiben Hinweise vor dem Finden gesperrt.
+
+           Konkrete Textfehler:
+
+               • R1 (W2_HINT_PIX_0110): Stufe 1 wiederholt nur die offensichtliche Ausgangssituation ohne Stups.
+
+                       ◦ Bessere Fassung (Stufe 1): „Der Fährmann will Geld, das du nicht hast – aber hast du gesehen, wie
+                          mich das Krokodil anschaut?“
+
+               • R2a (W2_HINT_PIX_0221): Stufe 2 nennt nur drei der vier Felder und lässt das vierte (die Tat / das
+                  Körperteil) weg.
+
+                       ◦ Bessere Fassung (Stufe 2): „Die Grammatik steht an der Wand neben den Säulen: wer handelt, wem
+                          er dient, wen er bittet – und ganz am Ende die Bitte als Körperteil.“
+
+               • R2b (W2_HINT_PIX_0222, W2_HINT_PIX_0232): Stufe 2 vergisst das Wunder; Stufe 3 nennt nur den
+                  Kaugummi (inkl. unüblichem Doppelklick) und lässt alle hängen, die den Kaugummi schon in R4
+                  verbraucht haben.
+
+                       ◦ Bessere Fassung (Stufe 2): „Die Dose glänzt wie eine Opfergabe, Sobek läuft mir hinterher – fehlt
+                          nur noch ein kleines Wunder aus deiner Tasche oder aus Syrakus.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Zeig die Dose, hol Sobek vom Steg und mach ein Wunder: entweder mit
+                          dem Kaugummi oder mit Archimedes' Brennspiegel aus seiner Werkstatt in Syrakus.“
+
+               • R3a (W2_HINT_PIX_0311, W2_HINT_PIX_0331): Stufe 1 beschreibt nur die Schleife ohne Stups zum
+                  Aushang; Stufe 3 nennt das Kombinieren nicht und unterschlägt Weg D (Sortierende Socke).
+
+                       ◦ Bessere Fassung (Stufe 1): „Schalter eins will, was Schalter zwei hat, und umgekehrt. In solchen
+                          Ämtern hängt meistens irgendwo das Kleingedruckte an der Wand.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Nimm ein leeres Formular und beschreib es mit dem Kugelschreiber –
+                          oder kombinier Papyrus aus dem Nil-Schilf mit Tinte vom Tintenfisch am Hafen von Syrakus. Falls du
+                          die Sortierende Socke dabei hast, wirf sie auf den Formularberg.“
+
+               • R5 (W2_HINT_PIX_0530): „Becher dran“ ist als Bedienungsanweisung missverständlich.
+
+                       ◦ Bessere Fassung (Stufe 3): „Leg die Krone in die Badewanne und miss das Wasser mit dem
+                          Messbecher an der Wanne. Danach dasselbe mit dem Goldbarren.“
+
+               • R6a (W2_HINT_PIX_0621): Stufe 2 verrät bereits den kompletten Ablauf statt nur eines Hinweises.
+
+                       ◦ Bessere Fassung (Stufe 2): „Auf die Säule kommst du nicht hoch, ich schon. Und wenn du trägst,
+                          was die Menge anbetet, wird sie ziemlich großzügig.“
+
+               • R6b (W2_HINT_PIX_0632): Stufe 3 („fahr zurück“) verschweigt, dass die Fächerwedler im Thronsaal in
+                  Ägypten stehen und nicht in Olympia.
+
+                       ◦ Bessere Fassung (Stufe 3): „Fahr den Setzling nach Syrakus, pflück die Feigen vom Baum, fahr
+
+17 von 40                                                                                          11.12.2026, 17:06
+Firefox    about:blank
+
+                          zurück nach Ägypten und gib sie den Fächerwedlern im Thronsaal.“
+
+               • R7 (W2_HINT_PIX_0720, W2_HINT_PIX_0730): Keine Stufe weist darauf hin, dass alle vier Verdächtigen
+                  (inkl. Sphinx in Ägypten) verhört werden müssen, bevor Anklage oder Ersatz möglich sind.
+
+                       ◦ Bessere Fassung (Stufe 2): „Verhör erst alle vier – auch die Sphinx in Ägypten. Dann prüf jeden als
+                          Dieb: Stimmt bei jedem genau eine Aussage? Und meine Nase lügt bei Fisch, denk dran.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Wenn alle vier verhört sind, klag Tiro an – er riecht nach Tintenfisch und
+                          lügt genau einmal. Oder hol dir bei Leonidas einen Ersatz aus dem Palast oder deinen Taschen.“
+
+               • R8 (W2_HINT_PIX_0820, W2_HINT_PIX_0830): Kein Hinweis verrät, wie man fehlende Bausteine
+                  überhaupt bekommt (der größte Blocker der Welt).
+
+                       ◦ Bessere Fassung (Stufe 2): „Wähl ein Wunderding und drei Hinweise aus dem Notizbuch. Fehlen dir
+                          welche, schau dir deine modernen Gegenstände in der Tasche mehrmals genau an und red mit dem
+                          Fährmann übers Fahrgeld.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Fürs Handy brauchst du ‚klingelt‘, ‚leuchtet‘ (Handy zweimal im Inventar
+                          ansehen) und ‚drei Prozent‘ (Fährmann aufs Fahrgeld ansprechen). Leg alle drei bei der Sphinx zum
+                          Wort Handy.“
+
+               • R10a (W2_HINT_PIX_1011, W2_HINT_PIX_1031): Keine Stufe erwähnt, dass Cicero auf der Agora zuerst
+                  nach dem Grab verlangen muss, bevor Archimedes den Entwurf herausrückt.
+
+                       ◦ Bessere Fassung (Stufe 1): „Cicero auf der Agora tritt erst an, wenn er Archimedes' Grab gefunden
+                          hat – aber Archimedes lebt noch und hat eigene Vorstellungen von seinem Grabstein.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Sprich erst mit Cicero auf der Agora, hol dann den Entwurf bei
+                          Archimedes in der Werkstatt und gib ihn dem Steinmetz im Nil-Delta.“
+
+               • R11a (W2_HINT_PIX_1121, W2_HINT_PIX_1131): Beide Stufen verschweigen, dass der Brennspiegel aus
+                  Archimedes' Werkstatt im Inventar sein muss.
+
+                       ◦ Bessere Fassung (Stufe 2): „Über dem zweiten Feld ist eine Sonne, also gehört Archimedes'
+                          Brennspiegel aus seiner Werkstatt in Syrakus dorthin.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Hol notfalls erst den Brennspiegel aus Archimedes' Werkstatt in
+                          Syrakus. Dann ordne den Plan so: Hermes, Brennspiegel, Cicero, Pixel.“
+
+           5. Die 3 schwächsten Rätsel des Abschnitts
+
+               1. R8 – Die Sphinx mit Schreibblockade: Die eigentliche Rätselidee ist schlüssig, scheitert in der Praxis
+                  aber an der versteckten Beschaffung der Bausteine: Zweimaliges Rechtsklicken auf denselben
+                  Inventargegenstand und ein leicht verpassbares Nebengespräch beim Fährmann werden nirgends
+                  angekündigt – nicht einmal in Stufe 3 der Hilfe-Pfote.
+
+                       ◦ Kleinste Verbesserung: Die beiden Ansehen-Bausteine pro Wunderding sofort beim ersten Ansehen
+                          ins Notizbuch eintragen, das Fährmann-Gespräch über Geld dauerhaft nach R1 offenhalten und bei
+                          der Sphinx im UI bzw. in der Hilfe-Pfote klar auf fehlende Bausteine und ihre Quelle hinweisen. Kein
+                          Grafikumbau nötig.
+
+               2. R2b – Das Götter-Duell: Der Kaugummi-Schritt bricht die Spielsteuerung (Doppelklick im Inventar statt
+                  Anwendung auf Figur/Ziel), und wer den Kaugummi bereits in der offenen Palastküche (R4) verbraucht hat,
+                  wird von der Hilfe-Pfote in eine scheinbare Sackgasse geschickt, weil der Brennspiegel komplett fehlt.
+
+                       ◦ Kleinste Verbesserung: Im Thronsaal das Anwenden des Kaugummis auf Hofkater, Pixel oder Max
+                          genauso akzeptieren wie den Doppelklick, und die Hilfe-Pfote-Texte (Stufe 2 und 3) um den
+                          Brennspiegel aus Archimedes' Werkstatt ergänzen.
+
+               3. R6b – Frische Feigen für die Fächerwedler: Das Rätsel hängt ohne erzählerischen Auslöser in der Luft,
+                  weil man nach Tag 1 keinen Grund hat, den ägyptischen Thronsaal erneut aufzusuchen, und selbst Stufe 3
+                  der Hilfe-Pfote das Ziel „Thronsaal“ verschweigt. Zudem besteht das Risiko eines Welt-3-Konflikts, da das
+                  freiwillige Vorrätsel R6a laut Weltdaten die geflügelte Sandale für Welt 3 liefert.
+
+18 von 40  11.12.2026, 17:06
+Firefox                                                                                                                    about:blank
+
+                       ◦ Kleinste Verbesserung: Beim Erhalt des Feigensetzlings auf der Agora (oder am Ende von Tag 1)
+                          eine knappe Hinweiszeile/Notiz ausgeben, dass Ramses' Fächerwedler im ägyptischen Thronsaal für
+                          frische Feigen alles tun, und Hilfe-Pfote Stufe 3 präzisieren („zurück nach Ägypten in den
+                          Thronsaal“).
+
+           Welt 2 ist damit vollständig geprüft; als Nächstes folgt Welt 3 (Neo-Neustadt 2099) ab R1a, sobald die
+           zugehörigen Dateien vorliegen.
+
+           Response: Für Welt 3 fehlen noch zwei der vier Dateien: Statt der Hilfe-Pfote und der Weltdaten zu Welt 3
+           wurden versehentlich erneut hilfe_pfote_3_welt-2_2.md und weltdaten_3_welt-2_2.md angehängt.
+
+           Ohne die Welt-3-Fassungen kann ich weder Prüfpunkt 10 / Abschnitt 4 („Hilfe-Pfote“) noch die genauen Raum-,
+           Schalter- und Gegenstandsdaten abgleichen. Willst du die beiden fehlenden Welt-3-Dateien kurz nachreichen,
+           oder soll ich Welt 3 vorab nur auf Basis von 3_welt_3.md und 0_abhaengigkeiten_3.md prüfen?
+
+           Response: 1. Zusammenfassung: Welt 3 (Neo-Neustadt 2099)
+
+           Welt 3 leidet weniger an unlogischen Ideen als an offenen Lücken in der Abhängigkeitslogik, versteckten
+           Bedienauslösern und abgeschnittenen Hilfetexten. Am schwersten wiegen zwei Strukturfehler im Rätselnetz:
+           Man kann über R4, R12 und R8 das gesamte Labor erreichen, ohne jemals die Code-Sicht in R5 freigeschaltet
+           zu haben, und ein Eintritt in den ausgangslosen Büroturm vor dem ersten Aufwachen riskiert laut
+           Schalterbeschreibung eine Sackgasse beim Figurenwechsel. Zudem versteckt R5 die zentrale Welt-Mechanik
+           hinter dem zweimaligen Ansehen derselben Tür, und R3b verlangt wie schon in Welt 2 einen im Interface nie
+           eingeführten Doppelklick im Inventar. In R7 hebelt die geplante Farbenblindheits-Hilfe das gesamte Farbcode-
+           und Morse-Rätsel logisch aus, weil dieselben drei Formen laut Hinweistext schon auf Kabeln und Buchsen
+           stehen. Im Kern (R10) kann Max ankommen, ohne Schmidts Akte (R6b) oder eine der drei Regel-Nahansichten
+           gesehen zu haben, was ohne Fundorthinweis in der Hilfe-Pfote zähes Ebenen-Backtracking auslöst. Die
+           Schwierigkeitskurve zieht im Mittelteil an, fällt aber im als „schwer“ eingestuften Paradoxon-Finale (R10) und
+           beim Abkühlen des Kerns (R11) deutlich ab. In der Hilfe-Pfote brechen erneut zwei Stufe-3-Hinweise
+           unvollständig ab (R6a, R9d), und mehrere Hinweise verraten zu früh alles oder lösen das falsche Rätsel.
+
+           2. Bewertung aller Rätsel (Welt 3)
+
+           Rätsel- Name  Logik Fairness Spaß Begründung
+           ID
+
+           R1a Der Mensch-Test, 4 4          Drei Passanten auf derselben Straße
+                        Beobachtungen
+                                          3  anzusehen ist fair, aber rein mechanisches
+
+                                             Abklappern.
+
+           R1b Der Mensch-Test, die 4 5      Unlogische Antworten aus Beobachtungen
+                        drei Fragen
+                                          4  abzuleiten passt zum Setting und bleibt dank
+
+                                             straffreiem Neustart fair.
+
+           R2  Die Nudelbude „Vier“ 5  5  2 „Zwei mal zwei“ als „Vier“ zu bestellen bietet
+                                                    kaum Rätseltiefe.
+
+           R3a Der Pastillenautomat, 4 3            Die Matrix-Idee funktioniert, aber das
+                        Déjà-vu           4 Zusammenspiel aus Pixel-Aktion und
+
+                                                    Automaten-Meldung ist im verbenlosen
+                                                    Interface unklar formuliert.
+
+           R3b Der Pastillenautomat, 4 2     Die Wahl selbst ist offensichtlich, wird aber
+                        die Wahl
+                                          3  durch einen uneinheitlichen Doppelklick im
+
+                                             Inventar gestört.
+
+19 von 40                                                                                   11.12.2026, 17:06
+Firefox                                                                                                about:blank
+
+           Rätsel- Name            Logik Fairness Spaß Begründung
+           ID
+
+           R4 Das Sparschwein des 4 3          Die umgedrehte Prophezeiung trägt als
+                        Orakels
+                                            4  Dialogrätsel, doch die Pflicht-Nahansicht fürs
+
+                                               Kochbuch (Regel 2) geht nebenbei leicht unter.
+
+                                               Das zweimalige Ansehen derselben Tür als
+
+           R5   Die gesprächige Tür 3  1    3  Auslöser für die Code-Sicht ist ohne Hilfe-Pfote
+
+                                               reines Raten.
+
+           R6a Die Agenten-Klone, 3 3          Der Tausch selbst ist originell, doch es bleibt
+                        Original und Kopie
+                                            4  unklar, warum eine Kaffeetasse die Eigenschaft
+           R6b Die Agenten-Klone, 5 4
+                        Mittagspause           „Kopie“ trägt, und Hilfe-Pfote Stufe 3 bricht ab.
+
+           R7a Der Ausgang im 50. 3 2       4 Die Tasse nach dem Tausch auf die Klone
+                        Stock, Farbcode               anzuwenden folgt schlüssig aus R6a.
+
+                                                      Abhängig von R13 ohne entsprechenden
+                                            3 Hinweis, und die Weitergabe der Morse-Tabelle
+
+                                                      als Inventar-Item bei eingesperrtem Max bleibt
+                                                      unklar.
+
+           R7b Der Ausgang im 50. 1 2          Wenn Kreis, Dreieck und Quadrat bereits auf
+                        Stock, Kabel
+                                            3  Kabeln und Buchsen stehen, ist der gesamte
+           R8 Der Hausmeister 5 5
+                        Modell 08/15           Farbcode aus dem 50. Stock überflüssig.
+
+           R9a Die Testkammern, die 4 3     3 Telefonbuchseite aus der Zelle für den Roboter
+                        Leitung                       ist sauber angedeutet, aber sehr leicht.
+
+                                               Der Ablauf über Karte, Anschluss und
+
+                                            3  Rückkehr zur Kapsel ist machbar, aber R5 fehlt
+
+                                               als Voraussetzung für das folgende Labor.
+
+           R9b Die Testkammern, 4 3                   Klarer Einstieg in die Labor-Code-Sicht, doch
+                        Kammer 1            4 das Zurücksetzen des Budgets per
+
+                                                      Figurenwechsel und die fehlende R5-Sperre
+                                                      trüben den Ablauf.
+
+           R9c Die Testkammern, 5 3                   Laser und Gummihuhn zu tauschen ist witzig,
+                        Kammer 2            5 aber wer vor dem Aufheben tauscht, macht das
+
+                                                      Huhn im Raum unantastbar, und die Kritzelei ist
+                                                      leicht zu übersehen.
+
+           R9d Die Testkammern, 3 3            Wiederholt bekannte Tausche, bestraft logische
+                        Kammer 3
+                                            3  Alternativen (Tür verliert „verschlossen“) und
+
+                                               hat eine abgebrochene Hilfe-Pfote Stufe 3.
+
+           R10 Das M.U.T.T.I.-     4   2              Als „schwer“ eingestuft, aber spielerisch nur
+                        Paradoxon           3 1-2-3-Dialogklicken – während fehlende Akten
+
+                                                      oder Nahansichten zu zähem Backtracking
+                                                      zwingen.
+
+                                               Zwei schlüssige Lösungswege über Kekse oder
+
+           R11  Der glühende Kern 5    4    4  Schneefenster, aber Hilfe-Pfote Stufe 1 verrät
+
+                                               beide sofort und Stufe 3 vergisst den Zweitweg.
+
+                                               Nutzt die Gegenstands-Verwandlung
+
+           R12  Die vierte Zutat   5   5    4  (Rezeptkarte zu Glückskeks) verständlich und
+
+                                               ohne Umwege.
+
+20 von 40                                                                                  11.12.2026, 17:06
+Firefox                                                                                                              about:blank
+
+           Rätsel- Name     Logik Fairness Spaß Begründung
+           ID
+
+                                                                    Typische Katzenaktion mit guter Pointe, nur die
+
+           R13        Kalles Morse-Tabelle 5  4              4      Bezeichnung „Eimer“ für Piepsi in der Hilfe-
+
+                                                                    Pfote irritiert.
+
+           3. Fundtabelle
+
+           Rätsel-ID  Prüfpunkt Schwere Problem                             Kleinste Lösung        Aufwand
+           R9a / R9b
+                                              Labor erreichbar ohne
+           R5 / R7a
+           R5                                 freigeschaltete Code-
+
+                                              Sicht (R5): Laut              Im Code prüfen, ob
+
+                                              Abhängigkeitsgraph und W3_CODE_SICHT vor
+                                              Weltdaten führt R3b → R4 R9a/R9b zwingend ist;
+                                              → R12 → R9a (mit R8) kleinste Lösung:
+                                              direkt in Testkammer 1, entweder beim
+                                              ohne dass R5 jemals
+                                                                            Betreten von
+                                              vorausgesetzt wird.
+                                                                            Testkammer 1 (oder
+                      4, 5 blockiert Gedankengang ohne am Laboreingang) die klein (Code-
+                                              Lösung: Wer zuerst die Code-Sicht ebenfalls Trigger)
+                                              Küche der Orakel-Oma freischalten, falls noch
+                                              und den Laboreingang
+                                                                            nicht geschehen, oder
+                                              löst, steht in Testkammer Kalle vor dem Legen
+                                              1 vor einem Code-Sicht- der Leitung auf den
+                                              Rätsel, ohne die
+                                                                            ungelösten Büroturm
+                                              Mechanik überhaupt zu hinweisen lassen.
+                                              besitzen – und weder R9a
+
+                                              noch R9b verweisen auf
+
+                                              den Büroturm.
+
+                                              Mögliche Sackgasse im
+
+                                              Büroturm vor dem
+
+                                              ersten Aufwachen: Laut
+
+                                              weltdaten_4_welt-3.md
+
+                                              schaltet
+
+                                              W3_ERSTES_AUFWACHEN In welt_3.gd
+                                              den „Figurenwechsel aus sicherstellen, dass der
+                                              der Simulation“ erst nach Wechsel zu Pixel im
+                                              dem ersten Aufwachen in Büroturm (spätestens
+                                              der Basis frei. Gleichzeitig nach R6b oder schon
+                                              ist buero_50 ab R5
+                                                                            beim Betreten)
+                      4, 5  blockiert betretbar und eine                                           klein
+                                                                            unabhängig von
+                                              Einbahnstraße ohne
+                                                                            W3_ERSTES_AUFWACHEN
+                                              Wecker. Gedankengang erlaubt ist – oder R5
+                                              ohne Lösung: Betrete ich erst freischalten, wenn
+                                              den Büroturm, bevor der Max mindestens einmal
+                                              Radiowecker nach 30
+                                                                            aufgewacht ist.
+                                              Sekunden geklingelt hat
+
+                                              (und ohne Omas Eieruhr
+
+                                              genutzt zu haben), sitze
+
+                                              ich im 50. Stock fest, falls
+
+                                              der Wechsel zu Pixel
+
+                                              wirklich noch gesperrt ist.
+
+                      2     blockiert Zentrale Welt-Mechanik Code-Sicht bereits                    klein (Skript-
+
+                                              hinter zweimaligem            beim ersten Ansehen Trigger)
+
+                                              Ansehen versteckt: Die (oder ersten
+
+                                              Code-Sicht schaltet sich erfolglosen Benutzen)
+
+21 von 40                                                                                                   11.12.2026, 17:06
+Firefox                                                                                                           about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere  Problem                     Kleinste Lösung            Aufwand
+           R7a / R7b
+                                         erst frei, wenn Max die     der Glastür
+                                         Glastür am Büroturm zum     freischalten, sobald
+                                         zweiten Mal ansieht.        Max mit Schmidt
+                                         Gedankengang ohne           gesprochen hat (oder
+                                         Lösung: Ich schaue mir      direkt beim ersten
+                                         die verschlossene Tür       Ansehen).
+                                         einmal an, lese die
+                                         Beschreibung, versuche
+                                         mit Schmidt zu reden und
+                                         Gegenstände
+                                         anzuwenden – auf die
+                                         Idee, dieselbe Tür ohne
+                                         neuen Anlass ein zweites
+                                         Mal per Rechtsklick
+                                         anzusehen, komme ich
+                                         nie.
+
+                      1, 12  blockiert   Barrierefreiheits-          Auf den Buchsen            klein (Tooltip +
+                                         Symbole hebeln das          (Grafik/Tooltip) statt     Text), mittel
+                                         gesamte Farbcode-/          Kreis/Dreieck/Quadrat      falls Grafik
+                                         Morse-Rätsel aus: Laut      eindeutige Farbkürzel      angepasst wird
+                                         3_welt_3.md trägt jede      oder Buchstaben/
+                                         Buchse neben ihrer Farbe    Muster anbringen (z. B.
+                                         auch ihr Symbol, und        R / G / Y oder „Rot“ /
+                                         Hilfe-Pfote R7b Stufe 1     „Grün“ / „Gelb“ als
+                                         sagt ausdrücklich: „Kreis,  Tooltip), sodass
+                                         Dreieck, Quadrat stehen     Farbenblinde die
+                                         auf beidem.“ Wenn           Buchsen erkennen,
+                                         sowohl die Kabel als auch   aber die Zuordnung
+                                         die Buchsen bereits mit     (Kreis = Rot usw.)
+                                         Kreis, Dreieck und          weiterhin von Max aus
+                                         Quadrat beschriftet sind,   dem 50. Stock
+                                         muss man nur Kreis in       brauchen; Stufe 1 von
+                                         Kreis stecken – der         R7b textlich korrigieren.
+                                         Farbcode an der Wand im
+                                         50. Stock, das Terminal
+                                         und Kalles Morse-Tabelle
+                                         (R13) sind komplett
+                                         nutzlos.
+
+22 von 40                                                                                                11.12.2026, 17:06
+Firefox                                                                                                          about:blank
+
+           Rätsel-ID Prüfpunkt Schwere Problem                     Kleinste Lösung            Aufwand
+
+           R10  2, 4, 10   blockiert  Kern ohne Schmidts           Prüfen, ob                 klein (Skript-
+                                      Akte (R6b) oder Regel-                                  Prüfung +
+                           blockiert  Nahansichten                 schmidts_akte              Text), mittel für
+                           blockiert  erreichbar: Da               wirklich im Inventar ist,  neue
+                           blockiert  raum_kern nach R9d           bevor Pixel die Akten-     Vertonung
+                                      öffnet, kann Max im Kern     Andeutung sagt (sonst
+                                      stehen, ohne R6b gelöst      auf den Büroturm
+                                      zu haben – dennoch           verweisen); das
+                                      behauptet 3_welt_3.md,       normale Ansehen von
+                                      Pixel sage bei fehlender     Kochbuch, Akte und
+                                      Regel 1 pauschal, Max        Kritzelei bereits die
+                                      trage sie „in der Akte       jeweilige Regel ins
+                                      schon bei sich“. Ebenso      Notizbuch eintragen
+                                      können Spielerinnen im       lassen (nicht erst das
+                                      Kern ankommen, ohne          Schließen/Öffnen einer
+                                      die Nahansicht von Omas      separaten Nahansicht);
+                                      Kochbuch (R4) oder der       Hilfe-Pfote R10 um
+                                      Kritzelei (R9c) geöffnet zu  Fundorte ergänzen.
+                                      haben, und keine Stufe
+                                      der Hilfe-Pfote R10 nennt
+                                      die Fundorte.
+
+           R3b  2                     Widerspruch bei              Die Pastille entweder      klein
+                                      Pastillen-Bedienung          direkt beim Nehmen
+                                      (Doppelklick im              aus dem Fach
+                                      Inventar): 3_welt_3.md       schlucken (oder beim
+                                      beschreibt „Die Pastillen    Anwenden auf Max im
+                                      werden sofort geschluckt“,   Raum schlucken
+                                      Hilfe-Pfote R3b Stufe 3      lassen), statt einen
+                                      verlangt dagegen:            undokumentierten
+                                      „Zweimal in der Tasche       Doppelklick im Inventar
+                                      anklicken, dann ist sie      zu verlangen.
+                                      geschluckt.“
+                                      Gedankengang ohne
+                                      Lösung: Die
+                                      Spielsteuerung kennt
+                                      keinen Doppelklick im
+                                      Inventar; ich ziehe die
+                                      Pastille auf Max oder auf
+                                      den Automaten.
+
+           R6a / R9d 10               Abgeschnittene Stufe-3-      Beide Stufe-3-Zeilen       mittel (neue
+                                      Hinweise: Bei R6a            vervollständigen (siehe    Vertonung für 2
+           R3b / R6a / 10             besteht Stufe 3 nur aus      Abschnitt 4).              Zeilen)
+           R7a / R8 /                 „Nimm die Tasse vom
+           R9a / R9c /                Wasserspender.“ und
+           R9d / R10                  verschweigt den Code-
+                                      Sicht-Tausch komplett.
+                                      Bei R9d nennt Stufe 3 nur
+                                      den ersten Tausch
+                                      („verschlossen“ gegen
+                                      „gesprächig“) und lässt
+                                      den zweiten (Bernd/
+                                      Gummihuhn) komplett
+                                      weg.
+
+                                      Gegenstände als offen        Sicherstellen, dass die    klein
+                                      wenn-Bedingung in der        Hilfe-Pfote-Engine
+                                      Hilfe-Pfote: Wie in den      Gegenstands-IDs in
+                                      ersten Welten stehen         offen wenn nicht als
+
+23 von 40                                                                                              11.12.2026, 17:06
+Firefox                                                                                               about:blank
+
+           Rätsel-ID Prüfpunkt Schwere  Problem                     Kleinste Lösung          Aufwand
+
+                                        gesuchte Objekte unter      Sperre gegen noch        klein
+                                        offen wenn: (z. B. R6a      ungelöste Suchen         klein
+                                        kaffeetasse, R7a            nutzt; für R7a explizit
+                                        farbcode_zettel,            auf R13 verweisen,
+                                        morse_tabelle, R8           solange
+                                        telefonbuchseite, R9a       W3_MORSE_TABELLE
+                                        zugangskarte, R10           fehlt.
+                                        schmidts_akte).
+                                        Abgrenzung: Falls die
+                                        Engine dies strikt
+                                        auswertet, bleiben
+                                        Hinweise gesperrt,
+                                        solange die Items noch
+                                        fehlen – besonders
+                                        kritisch bei R7a (wenn
+                                        morse_tabelle aus R13
+                                        noch fehlt) und R9a (wo
+                                        Stufe 2 sogar erklärt, wie
+                                        man die Zugangskarte
+                                        erst bekommt).
+
+           R7a / R13 4, 5     ärgert    Unklare Übergabe der        Im Code sicherstellen,
+                                        Morse-Tabelle, wenn         dass R7a allein den
+                                        Max im 50. Stock wartet:    Schalter
+                                        Laut 3_welt_3.md löst
+                                        Pixel R13 zwischendurch,    W3_MORSE_TABELLE
+                                        während Max im              (Kalle hat die Tabelle)
+                                        Büroturm feststeckt. In     abfragt und kein
+                                                                    physisches Item in
+                                        weltdaten_4_welt-3.md       Max' Inventar braucht.
+                                        ist morse_tabelle aber
+                                        ein regulärer Inventar-
+                                        Gegenstand mit
+                                        verwendet_in: [R7a].
+                                        Gedankengang ohne
+                                        Lösung: Wenn Max im
+                                        50. Stock festsitzt, kann
+                                        er keine Tabelle aus der
+                                        Widerstandsbasis
+                                        einsammeln – falls R7a
+                                        den Gegenstand in Max'
+                                        Inventar statt nur den
+                                        Schalter
+                                        W3_MORSE_TABELLE prüft,
+                                        steckt man fest.
+
+           R3b /        2, 3  ärgert    Unsichtbare 30-             Beim frühen Anklicken
+                                        Sekunden-Wartezeit am       des Weckers (vor 6:00)
+           Stadtstraße                  Radiowecker: Beim           Max oder die Anzeige
+                                        ersten Betreten der         klar signalisieren
+                                        Simulation klingelt der     lassen, dass er gleich
+                                        Radiowecker erst nach 30    klingelt („5:59… gleich
+                                        Sekunden; klickt man ihn    geht das Ding los“),
+                                        vorher an, „tippt Max nur   oder die Wartezeit auf
+                                        auf die Anzeige“.           wenige Sekunden
+                                        Gedankengang ohne           verkürzen.
+                                        Lösung: Ich klicke den
+                                        Wecker an, nichts passiert
+                                        – also hake ich ihn als
+                                        Gag ab und merke erst
+                                        viel später (oder gar
+                                        nicht), dass er der
+
+24 von 40                                                                                             11.12.2026, 17:06
+Firefox                                                                                                          about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere  Problem                      Kleinste Lösung          Aufwand
+           R5 / R9d
+                                         Ausgang in die Realität
+           R9c                           ist.
+           R3a
+                      1, 2   ärgert      Künstliche Tür-Regel in      Beim Fehltausch an       klein (Text/
+                                         der Code-Sicht: Laut         der Tür klar             Untertitel),
+                                         3_welt_3.md bleibt eine      kommentieren, dass       mittel bei neuer
+                                         Tür verschlossen, selbst     sie ohne verschlossen    Vertonung
+                                         wenn man ihr das Etikett     zwar entriegelt, aber
+                                         verschlossen wegnimmt        mangels Griff/Schalter
+                                         und gegen etwas anderes      immer noch zu ist (sie
+                                         (z. B. leicht in Kammer 3)   muss sich selbst
+                                         tauscht – sie öffnet sich    aufquasseln), damit die
+                                         nur mit gesprächig.          Regel nachvollziehbar
+                                         Gedankengang ohne            wird.
+                                         Lösung: Wenn ich in
+                                         Kammer 3 verschlossen
+                                         von der Tür auf das Huhn
+                                         schiebe, ist die Tür laut
+                                         Code nicht mehr
+                                         verschlossen; dass sie
+                                         trotzdem zu bleibt und mir
+                                         1 von 2 Tauschen
+                                         abbucht, wirkt wie
+                                         Mondlogik.
+
+                      2, 5   ärgert      Gummihuhn-                   Das Gummihuhn direkt     klein
+                                         Reihenfolgefalle in          beim Betreten von
+                                         Kammer 2: Tauscht die        Kammer 2 auffällig
+                                         Spielerin tödlich (Laser)    anpreisen oder beim
+                                         gegen harmlos                Tausch im Raum
+                                         (Gummihuhn), bevor sie       automatisch einstecken
+                                         das Huhn vom Sockel          lassen – oder den
+                                         genommen hat, darf           Rückweg-Reset klar
+                                         niemand das Huhn mehr        durch einen
+                                         anfassen.                    Kommentar von Max/
+                                         Gedankengang ohne            Pixel andeuten („Erst
+                                         Lösung: Ich löse den         mal raus, dann vergisst
+                                         Raum sofort über Code-       die Simulation das
+                                         Sicht und wundere mich,      vielleicht“).
+                                         warum ich das Huhn jetzt
+                                         nicht nehmen kann (erst
+                                         nach Verlassen und
+                                         Wiederbetreten des
+                                         Raums wird es harmlos,
+                                         wenn die Reset-Logik
+                                         greift).
+
+                      2, 10  ärgert      Unklare Bedienung für        Alle naheliegenden       klein
+                                         Pixels Déjà-vu-              Bedienwege (Max nutzt
+                                         Durchgang: Die Quellen       Pixel-Feld auf
+                                         widersprechen sich leicht:   Automaten, Max spricht
+                                         3_welt_3.md spricht von      Pixel in der Gasse an,
+                                         „Bitte an Pixel“ und Option  Pixel benutzt den
+                                         „Déjà-vu“, weltdaten         Automaten zweimal)
+                                         listet W3_PIXEL_EINMAL       denselben Ablauf
+                                         („Pixel hat den Automaten    auslösen lassen; Hilfe-
+                                         einmal bedient“), Hilfe-     Pfote Stufe 3
+                                         Pfote Stufe 3 sagt „Benutz   präzisieren.
+                                         mich hier in der Gasse“.
+                                         Ohne Verbenleiste bleibt
+                                         unklar, ob man als Max
+
+25 von 40                                                                                               11.12.2026, 17:06
+Firefox                                                                                                            about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere   Problem                       Kleinste Lösung           Aufwand
+           R9b / R6a
+           R10                            auf Pixel klickt, das Pixel-
+           R9d                            Inventarfeld auf den
+           R13                            Automaten zieht oder zu
+                                          Pixel wechselt und den
+                                          Automaten zweimal
+                                          anklickt.
+
+                                          Unintuitiver Budget-
+
+                                          Reset per
+
+                                          Figurenwechsel und            In der Code-Sicht-
+
+                                          Kaffeetasse als „Kopie“: Oberfläche einen
+                                          Wenn im Büroturm oder in simplen
+                                          Kammer 1 das Tausch- „Zurücksetzen“-Knopf
+                                          Budget aufgebraucht ist, ergänzen, sobald das
+                      2 ärgert muss man „kurz zu Pixel Budget auf 0 ist; bei klein
+                                          wechseln“, um den Raum der Kaffeetasse beim
+                                          zurückzusetzen – eine
+                                                                        Ansehen kurz auf
+                                          systemfremde Aktion.
+                                                                        „Einwegbecher /
+                                          Zudem bleibt in R6a
+                                                                        Massenware / billige
+                                          unmotiviert, warum eine Kopie“ verweisen.
+                                          gewöhnliche Kaffeetasse
+
+                                          die Code-Eigenschaft
+
+                                          Kopie besitzt.
+
+                                          Zu leichtes Welt-Finale
+
+                                          für Einstufung                Ohne Umbau kaum zu
+
+                                          „schwer“: Das                 ändern; zumindest
+
+                                          Paradoxon gegen               sicherstellen, dass
+
+                                          M.U.T.T.I. gibt bei jeder     M.U.T.T.I.s Stichworte klein (UI-
+
+                                          Antwort das direkte           nicht zu plump            Beschriftung
+
+                      6, 8 Feinschliff Stichwort für die nächste formuliert sind und die der
+                                          Regel vor und bestraft        drei Regeln im Dialog Dialogoptionen)
+
+                                          falsche Reihenfolgen          nicht schon mit „Regel
+
+                                          nicht – damit ist der         1 / 2 / 3“
+
+                                          Höhepunkt der Welt            durchnummeriert
+
+                                          deutlich leichter als R6      erscheinen.
+
+                                          oder R9d.
+
+                                          Schwache Belohnung
+
+                                          für Hermes' Sandale aus Falls die Sandale in
+
+                                          Welt 2: Ein zusätzlicher Kammer 3 dabei ist,
+
+                                          Tausch in Kammer 3 (3 eine kleine zusätzliche
+
+                                          statt 2) bringt kaum          Gag-Zeile oder visuelle
+
+                      8      Feinschliff Vorteil, weil man die          Abkürzung (z. B. Max klein
+
+                                          Kammer zum kostenlosen überspringt das Hin-
+
+                                          Zurücksetzen jederzeit in und Herlaufen)
+
+                                          zwei Sekunden nach            belohnen; für das
+
+                                          Kammer 2 verlassen und Kerndesign kein Muss.
+
+                                          wieder betreten kann.
+
+                      2, 10  Feinschliff  Irreführender Begriff         In Hilfe-Pfote R13 Stufe  mittel (falls
+                                          „Eimer“ für Piepsi: Hilfe-    2 „Eimer“ durch           vertont), klein
+                                          Pfote R13 Stufe 2             „Blechkerl“ oder          als Text
+                                          bezeichnet den                „Putzroboter“ ersetzen.
+                                          Putzroboter Piepsi als
+                                          „den Eimer darunter“,
+                                          obwohl direkt nebenan in
+                                          der Kühlung tatsächlich
+                                          ein Eimer steht
+                                          (W3_EIMER_GEKIPPT).
+
+26 von 40                                                                                                  11.12.2026, 17:06
+Firefox    about:blank
+
+           4. Hilfe-Pfote: Mängel und bessere Fassungen
+
+           Systemischer Hinweis wie in Welt 1 und 2: Bei R3b, R6a, R6b, R7a, R8, R9a, R9c, R9d, R10, R11 und R12
+           stehen gesuchte Gegenstände unter offen wenn: – unbedingt prüfen, dass diese keine Hinweise blockieren,
+           solange das Item noch fehlt.
+
+           Konkrete Textfehler:
+
+               • R3a (W3_HINT_PIX_0330): „Benutz mich hier in der Gasse“ ist im verbenlosen Interface unpräzise und
+                  unterschlägt das anschließende Melden des Symptoms am Automaten.
+
+                       ◦ Bessere Fassung (Stufe 3): „Wechsel zu mir und benutz den Automaten zweimal hintereinander
+                          (oder zieh mein Symbol auf den Automaten), dann melde ihm ein Déjà-vu.“
+
+               • R3b (W3_HINT_PIX_0360): Fordert einen sonst nicht existierenden Doppelklick im Inventar.
+
+                       ◦ Bessere Fassung (Stufe 3): „Nimm die rote Pastille und benutz sie mit dir (oder klick sie an), dann
+                          schluckst du sie.“ (An die tatsächliche, korrigierte Steuerung anpassen.)
+
+               • R6a (W3_HINT_PIX_0630): Stufe 3 ist abgeschnitten („Nimm die Tasse vom Wasserspender.“) und verrät
+                  die eigentliche Lösung nicht.
+
+                       ◦ Bessere Fassung (Stufe 3): „Nimm die Tasse vom Wasserspender, öffne die Code-Sicht und tausche
+                          ‚Original‘ von Agent Schmidt gegen ‚Kopie‘ von der Tasse.“
+
+               • R7a (W3_HINT_PIX_0710–0730): Keine Stufe weist auf Kalles fehlende Morse-Tabelle (R13) hin, falls der
+                  Spieler sie noch nicht geholt hat.
+
+                       ◦ Bessere Fassung (Stufe 2): „An der Wand stehen drei Farben mit drei Formen. Schreib sie ab und
+                          schick sie übers Terminal – falls Kalle nichts übersetzen kann, wechsel zu mir und hilf ihm erst bei
+                          seiner Morse-Tabelle.“
+
+               • R7b (W3_HINT_PIX_0740, 0750): Stufe 1 bestätigt den Logikfehler („Kreis, Dreieck, Quadrat stehen auf
+                  beidem“), und Stufe 2 verrät bereits die komplette Lösung von Stufe 3.
+
+                       ◦ Bessere Fassung (Stufe 1): „Drei Kabel mit Formen, drei Buchsen mit Farben und Kennzeichnung.
+                          Ich sehe keine Farben, aber die Zuordnung hast du drüben an der Wand abgelesen.“
+
+                       ◦ Bessere Fassung (Stufe 2): „Schau in dein Notizbuch, welche Form zu welcher Farbe gehört, und
+                          steck die drei Kabel am Patch-Panel entsprechend um. Wenn Max quakt, war es falsch.“
+
+               • R9a (W3_HINT_PIX_0920): Stufe 2 löst eigentlich R12 („Die hast du. Als Keks.“), obwohl R9a
+                  zugangskarte voraussetzt – im Schritt R9a selbst fehlt damit ein mittlerer Hinweis zum Kartenleser/
+                  Datenanschluss.
+
+                       ◦ Bessere Fassung (Stufe 2): „Mit der Zugangskarte von Herrn Vier öffnest du die Panzertür am
+                          Laboreingang. Danach braucht Kalle nur noch das Zeichen am Datenanschluss.“
+
+               • R9d (W3_HINT_PIX_1020): Stufe 3 ist abgeschnitten und unterschlägt den gesamten zweiten Tausch
+                  (Bernd/Gummihuhn).
+
+                       ◦ Bessere Fassung (Stufe 3): „Tausch ‚verschlossen‘ an der Tür gegen ‚gesprächig‘ am Lautsprecher,
+                          und ‚schwer‘ an Bernd gegen ‚leicht‘ am Gummihuhn aus Kammer 2.“
+
+               • R10 (W3_HINT_PIX_1110, 1120): Keine Stufe verrät die Fundorte der drei Regeln, falls der Spieler eine
+                  Nahansicht verpasst oder den Büroturm ausgelassen hat.
+
+                       ◦ Bessere Fassung (Stufe 1): „Sie hält sich an drei Regeln – aus Schmidts Akte, Omas Kochbuch und
+                          der Wand in Kammer 2. Schau sie dir genau an und halt sie ihr im Gespräch vor.“
+
+                       ◦ Bessere Fassung (Stufe 2): „Wenn alle drei Regeln im Notizbuch stehen, fang mit dem Beschützen
+                          an. Ihre Antwort liefert dir das Stichwort für die nächste.“
+
+               • R11 (W3_HINT_PIX_1210, 1230): Stufe 1 verrät bereits beide Lösungswege; Stufe 3 nennt nur die Kekse
+                  und lässt alle hängen, die ihren einen Tausch schon verbraucht haben.
+
+27 von 40  11.12.2026, 17:06
+Firefox    about:blank
+
+                       ◦ Bessere Fassung (Stufe 1): „Die Zelle ist zu heiß zum Anfassen. Entweder kühlst du sie drinnen mit
+                          Code-Sicht ab, oder du lässt draußen in der Basis kaltes Wetter rein.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Tausch ‚heiß‘ an der Zelle gegen ‚kalt‘ an Omas Keksen in deiner
+                          Tasche – oder wechsel zu mir und öffne das Fenster über deiner Kapsel.“
+
+               • R13 (W3_HINT_PIX_1420): „den Eimer darunter“ verwechselt Piepsi sprachlich mit dem echten Eimer im
+                  Nachbarraum kuehlung.
+
+                       ◦ Bessere Fassung (Stufe 2): „Siehst du die Tasse am Tischrand? Siehst du den eingerosteten
+                          Putzroboter darunter? Siehst du mich? Ich bin eine Katze.“
+
+           5. Die 3 schwächsten Rätsel des Abschnitts
+
+               1. R7 (R7a/R7b) – Der Ausgang im 50. Stock: Das Rätsel scheitert an seinem eigenen Barrierefreiheits-
+                  Ansatz: Wenn Kreis, Dreieck und Quadrat bereits auf Kabeln und Buchsen stehen, verliert der gesamte
+                  Farbcode im 50. Stock samt Morse-Übersetzung jede logische Funktion. Dazu kommen das mögliche
+                  Softlock-Risiko über W3_ERSTES_AUFWACHEN vor dem ersten Aufwachen und die unklare Verknüpfung zur
+                  Morse-Tabelle (R13).
+
+                       ◦ Kleinste Verbesserung: Die Buchsen am Patch-Panel statt mit Kreis/Dreieck/Quadrat nur mit Farb-
+                          Kürzeln/Tooltips („Rot / R“, „Grün / G“, „Gelb / Y“) kennzeichnen, sodass Farbenblinde sie sicher
+                          unterscheiden, die Zuordnung aber zwingend aus dem 50. Stock kommt. Im Skript den Pixel-Wechsel
+                          im Büroturm unabhängig von W3_ERSTES_AUFWACHEN erlauben und R7a rein über den Schalter
+                          W3_MORSE_TABELLE (ohne Inventar-Übergabe) prüfen.
+
+               2. R5 – Die gesprächige Tür: Ausgerechnet die Einführung der besten Spielmechanik (Code-Sicht) ist hinter
+                  einem unfairen Doppel-Ansehen derselben Tür versteckt – und das ganze Labor-Kapitel (R9a/R9b)
+                  vergisst im Abhängigkeitsnetz, R5 überhaupt vorauszusetzen.
+
+                       ◦ Kleinste Verbesserung: Code-Sicht schon beim ersten Ansehen (oder ersten Benutzungsversuch)
+                          der Glastür auslösen, statt zwei Rechtsklicks zu verlangen, und vor dem Betreten von Testkammer 1
+                          prüfen, ob W3_CODE_SICHT aktiv ist (notfalls direkt am Laboreingang oder in Kammer 1 ebenfalls
+                          freischalten).
+
+               3. R10 – Das M.U.T.T.I.-Paradoxon: Als schweres Welt-Finale angekündigt, reduziert es sich mechanisch auf
+                  das straffreie Abklicken dreier offensichtlich verknüpfter Dialogzeilen, während verpasste Nahansichten
+                  (Kochbuch, Akte, Kritzelei) oder ein ausgelassener Büroturm ohne klare Hilfe-Pfote-Fundorte zu
+                  frustrierendem Ebenen-Backtracking führen.
+
+                       ◦ Kleinste Verbesserung: Alle drei Regeln bereits beim normalen Ansehen (nicht erst in separaten
+                          Nahansichten) ins Notizbuch übernehmen, im Kern die fehlende Akte sauber abfangen (nicht
+                          behaupten, Max trage sie schon bei sich, wenn R6b offen ist), die Fundorte in Hilfe-Pfote R10 Stufe 1
+                          ergänzen und die Dialogoptionen im Paradoxon ohne verräterische Nummerierung („Regel 1/2/3“)
+                          anzeigen.
+
+           Welt 3 ist damit vollständig geprüft; als Nächstes folgen Welt 4 (Kanal 999) und das Finale samt
+           Gesamtauswertung, sobald die zugehörigen Dateien vorliegen.
+
+           Response: Durchgang: Welt 4 (Kanal 999)
+
+           1. Zusammenfassung: Welt 4
+
+           Welt 4 zieht den Schwierigkeitsgrad spürbar an, überfordert Spielerinnen aber vor allem durch versteckte
+           Freischaltketten, mangelhaft eingeführte Genre-Regeln und lückenhafte Hilfetexte. Die größten Abbruchrisiken
+           liegen an der Horror-Kellertür (R6), deren Lösung hinter einer unangekündigten Bonusrunde (R9) und einem
+           leicht übersehbaren Werbespot-Kasten in der Programmzeitschrift (R11a) steckt, sowie bei den beiden Genre-
+           Ketten (R10a, R11c), die ohne klares Vorwissen das Umschalten auf die Mitternachts-Pausentafel verlangen. Im
+           Finale vor Zappmanns Aufzug (R12b) rächt sich zudem die Sonnenbrillen-Abkürzung aus R8: Wer R7
+           übersprungen hat, lässt das Pflicht-Archivband im Kellerarchiv unkommentiert liegen, während die Hilfe-Pfote zu
+
+28 von 40  11.12.2026, 17:06
+Firefox                                                                                                               about:blank
+
+           R12b das Kellerarchiv überhaupt nicht erwähnt. Das Rhythmus-Minispiel (R5b) verlangt mit 118 Schlägen pro
+           Minute ungewohnt schnelle Reaktionen für ein Adventure, rettet sich aber durch die Nachsicht nach zwei
+           Fehlversuchen. In Tiertort Savanne (R4) bremst der Zwang, drei Unschuldige zu prüfen, selbst nachdem die
+           Hyäne bereits der Lüge überführt ist. Wie in den Vorwelten sind mehrere Stufe-3-Hinweise der Hilfe-Pfote
+           abgeschnitten oder falsch gewichtet (R3, R5b, R6, R11c, R12b). Insgesamt bietet die Welt das höchste
+           Anspruchsniveau, scheitert aber an mehreren kritischen Informationsübergängen.
+
+           2. Bewertung aller Rätsel (Welt 4)
+
+           Rätsel- Name               Logik Fairness Spaß Begründung
+           ID
+
+           R1   Raus aus dem Testbild 4  3            Gute Nutzung des Figurenwechsels, aber
+                                            4 ohne Hinweis auf „links hell, rechts dunkel“
+
+                                                      probiert man leicht rückwärts und braucht
+                                                      gute Graustufen-Erkennung.
+
+                                               Fragt mit „Gerhard“ einen optionalen Bonus-
+
+           R2   Glücksrad-Shopping    4  2  3  Gag aus Welt 1 ab, was ohne Strafe zu
+
+                                               bloßem Durchklicken verkommt.
+
+           R3   Besuch in der Sitcom  4  2            Witzige Genre-Kollision, aber frühe
+                                            4 Gespräche mit dem Kommissar vor der
+
+                                                      Keksdose verdecken die Umschalt-Regel
+                                                      und Hilfe-Pfote Stufe 3 ist kaputt.
+
+           R4a Das Alibi der Hyäne 5 4         Programmzeitschrift und Sitcom-Bestätigung
+                        prüfen
+                                            4  greifen sauber ineinander, nur Hilfe-Pfote
+           R4b Das Alibi des Geparden 4 4
+                        prüfen                 Stufe 3 greift der Gesamtlösung vor.
+
+           R4c Das Alibi des Nashorns 4 4      Schlüssige Pixel-Aufgabe, doch 20
+                        prüfen
+                                            3  Sekunden auf einen Sprint zu warten zieht
+           R4d Das Alibi des Geiers 5 4
+                        prüfen                 sich ohne klares Auslöse-Feedback.
+
+                                               Drehbuch-Diebstahl durch Pixel ist
+
+                                            4  nachvollziehbar, leidet aber in den Daten
+
+                                               unter dem offen wenn-Fehler.
+
+                                               Einfacher Sender-Check bei Gerd Glück,
+
+                                            3  aber strikt an vorherige Kommissar-
+
+                                               Dialogoption gebunden.
+
+           R4   Tiertort Savanne      3  3            Künstliche Sperre zwingt zur Prüfung aller
+                                            4 Unschuldigen trotz überführter Lüge, und
+
+                                                      das Notizbuch wird erstmals als Inventar-
+                                                      Item auf Figuren gezogen.
+
+                Zur                         3 Saubere, direkte Anwendung der
+                                                      Programmzeitschrift.
+           R5a  Mitternachtssendung   5  5
+
+                kommen
+
+           R5b  An den Zombies vorbei 4  3            Das 118-BPM-Rhythmusspiel ist für Nicht-
+                                            3 Actionspieler sehr knapp getaktet, und Hilfe-
+           R6   Die Genre-Tür         4  1
+                                                      Pfote Stufe 3 erklärt das Spiel nicht, sondern
+           R7   Die Lichterkette      5  5            verweist nur auf den Skip.
+
+                                                      Starke Bild-in-Bild-Idee, aber komplett
+                                            4 blockiert durch unangekündigte
+
+                                                      Abhängigkeit von R9/R11a und eine kaputte
+                                                      Hilfe-Pfote.
+
+                                            3 Reines Durchklicken von Dialogoptionen
+                                                      ohne echten Rätselwiderstand.
+
+29 von 40                                                                             11.12.2026, 17:06
+Firefox                                                                                                about:blank
+
+           Rätsel- Name                 Logik Fairness Spaß Begründung
+           ID
+           R8 Ein Beweis für den        4  3              Notizbuch-auf-Figur-Bedienung ist
+                                                3 ungewohnt, und die Sonnenbrillen-
+                        Agenten
+                                                          Abkürzung erzeugt später eine
+                                                          Verwirrungsfalle in R12b.
+
+                                                   Kein Signal im Spiel meldet die
+
+           R9    Der Hauptgewinn        4  2    3  Freischaltung nach R3/R4/R11a, und
+
+                                                   Verlassen zum Nachschlagen ist gesperrt.
+
+                 Den Käse zum                      Ohne klare Einführung wirkt das Tragen von
+                 Wunderkäse machen
+           R10a                         2  2    3  Käse über die Mitternachts-Pausentafel in
+
+                                                   den Comic-Kanal wie reine Mondlogik.
+
+                 Einen Superhelden-                Bettlaken mit Pixel im Inventar zu
+                 Anzug besorgen
+           R10b                         3  3    3  kombinieren ist bedientechnisch unklar, und
+           R10c  Den Unfall in der
+           R11a  Fondue-Fabrik                     Hilfe-Pfote Stufe 2 fällt hinter Stufe 1 zurück.
+           R11b  erwischen
+                                                   Einzelbild-Auswahl ohne Zeitdruck ist fair,
+                 Dr. Werbepauses Spot
+                 finden                 4  4    4  nur Stufe 2 der Hilfe-Pfote spoilert schon die
+
+                 Den Countdown                     komplette Lösung.
+                 brechen
+                                                   Versteckt in den rechten Detailkästen statt in
+
+                                        4  3    3  den fünf Senderspalten, aber für R9 und R6
+
+                                                   kritisch.
+
+                                        5  5    4 Jingle per Stumm-Taste abbrechen ist direkt,
+                                                          logisch und befriedigend.
+
+           R11c  Dr. Werbepause         2  2              Dieselbe schwer erahnbare Genre-Kette wie
+                 vertreiben                     3 R10a, künstliche Käsemann-Sperre fürs
+
+                                                          Werfen und abgeschnittene Hilfe-Pfote Stufe
+                                                          3.
+
+                 Die Comic-Panels                  Drei redundante Bildhinweise (Uhr, Schmutz,
+                 ordnen
+           R11d                         5  5    4  Sprechblasen) machen das Sortieren
+           R12a  Den versteckten Kanal
+           R12b  finden                            eindeutig und fair.
+
+                 Mit dem Aufzug nach    5  5    3 Offensichtliche Nutzung der frisch erhaltenen
+                 oben                                     Sendersuchlauf-Taste.
+
+                                                   Code per Untertitel und Pause auf Wachen
+
+                                        4  2    4  sind stark, aber das Pflicht-Archivband (samt
+
+                                                   R7-Zwang) fehlt in der Hilfe-Pfote komplett.
+
+           R13   Intendant Zappmann     4  4              Alle Tasten mit klarem Anlass und ohne
+                                                4 Strafe einzusetzen funktioniert gut, nur die
+
+                                                          Bedienung von Adapter plus Band und Stufe
+                                                          1 der Hilfe-Pfote hängen etwas.
+
+           3. Fundtabelle (Welt 4)
+
+           Rätsel-ID Prüfpunkt Schwere Problem     Kleinste Lösung                     Aufwand
+
+30 von 40                                                                                    11.12.2026, 17:06
+Firefox                                                                                                           about:blank
+
+           Rätsel-ID Prüfpunkt Schwere Problem                             Kleinste Lösung            Aufwand
+
+           R6 / R9 /  2, 3, 10  blockiert  Unauffindbare                   Beim Betreten des          klein
+           R11a                            Freischaltkette für die         Kellers ohne Adapter       (Trigger/
+                                blockiert  Genre-Tür und kaputte           eine klare Notiz/Reaktion  Notiz),
+                                blockiert  Hilfe-Pfote: R6 verlangt den    auslösen (oder sobald      mittel für
+                                           Splitscreen-Adapter aus R9,     R3+R4+R11a erfüllt sind,   Hilfe-
+                                           R9 startet aber erst nach R3,   eine kurze Notizbuch-/     Vertonung
+                                           R4 und einem Besuch in Dr.      Flimmer-Meldung für
+                                           Werbepauses Spot (R11a          Gerds Bonusrunde
+                                           über die rechten Detailkästen   ausgeben); Hilfe-Pfote
+                                           der Programmzeitschrift).       R6 Stufe 2 und 3 um den
+                                           Gedankengang ohne               Verweis auf Gerds
+                                           Lösung: Ich stehe vor der       Bonusrunde (und ggf.
+                                           verschlossenen Kellertür im     Werbepauses Spot in der
+                                           Spukhaus und habe keinerlei     Zeitschrift) ergänzen.
+                                           Hinweis, dass Gerd Glück
+                                           jetzt plötzlich eine
+                                           Bonusrunde anbietet oder
+                                           dass ich dafür einen
+                                           Werbespot-Kasten rechts in
+                                           der Zeitschrift anklicken
+                                           muss. Hilfe-Pfote R6 Stufe 2
+                                           bricht nach einem Satz ab
+                                           („Die Küchentür ist zu groß
+                                           zum Mitnehmen.“), und Stufe
+                                           3 nennt den Splitscreen-
+                                           Adapter ohne Fundort.
+
+           R12b / R8 2, 4, 10              Kellerarchiv und R7-Pflicht     Beim Ansehen des           klein bis
+                                           fehlen in der Hilfe-Pfote       Bands in der Müllpresse    mittel
+                                           trotz R8-Abkürzung: Wer in      ohne R7 Max oder Pixel
+                                           R8 Agent Schmidts               einen klaren Hinweis
+                                           Sonnenbrille nutzt, erhält die  aufs Spukhaus/Opa
+                                           Untertitel-Taste, ohne die      geben lassen (oder Pixel
+                                           Lichterkette (R7) gespielt zu   beim Zurückhalten am
+                                           haben. Im Kellerarchiv lässt    Aufzug das Kellerarchiv
+                                           Max das Archivband dann         bzw. die Lichterkette
+                                           ohne R7 einfach liegen, Pixel   benennen); Hilfe-Pfote
+                                           blockiert den Aufzug, und       R12b um Kellerarchiv
+                                           Hilfe-Pfote R12b erwähnt        und R7 ergänzen.
+                                           weder das Kellerarchiv noch
+                                           das Archivband noch R7 mit
+                                           einem einzigen Wort.
+                                           Gedankengang ohne
+                                           Lösung: Ich habe Code
+                                           1988, halte die Wachen an
+                                           und stehe vor einem
+                                           blockierten Aufzug, ohne zu
+                                           ahnen, dass ich zurück ins
+                                           Spukhaus zur Lichterkette
+                                           muss.
+
+           R3         2, 10                Verdeckte Kommissar-            Die Umschalten-Taste im    klein
+                                           Regel und kaputte Hilfe-        Gespräch mit dem           (Logik),
+                                           Pfote Stufe 3: Der              Kommissar auch vor         mittel für
+                                           Kommissar folgt erst beim                                  Vertonung
+                                           Umschalten, wenn Max zuvor      W4_BESUCH_BEKANNT
+                                           die Keksdose benutzt oder       schon aktiv oder mit
+                                           den Vater gefragt hat           eigenem Kommentar
+                                           (W4_BESUCH_BEKANNT).            belassen („Er hat noch
+                                           Gedankengang ohne               keine Spur in einem
+                                                                           anderen Sender“); Hilfe-
+
+31 von 40                                                                                             11.12.2026, 17:06
+Firefox                                                                                                               about:blank
+
+           Rätsel-ID    Prüfpunkt Schwere   Problem                          Kleinste Lösung            Aufwand
+
+           R10a /                           Lösung: Spreche ich zuerst       Pfote R3 Stufe 3           klein (Text/
+           R11c                             mit dem Kommissar in der         vollständig neu fassen.    Trigger),
+                                            Savanne, ist die Umschalten-                                mittel für
+           R3 / R4a /                       Taste wie bei allen anderen                                 Vertonung
+           R4c / R4d                        Figuren ausgegraut – ich
+           / R4 / R5a                       lerne also fälschlich, dass                                 klein
+           / R5b / R6                       auch er nicht mitkommt, und
+           / R8 / R9 /                      probiere es nach der
+           R10a /                           Keksdose nicht erneut.
+           R10c /                           Zudem bricht Hilfe-Pfote R3
+           R11a /                           Stufe 3 komplett ab („Benutz
+           R11b /                           erst die Keksdose…“) und
+           R11c /                           nennt weder den Kommissar
+           R12a /                           noch das Umschalten im
+           R12b /                           Gespräch.
+           R13
+                        1, 2, 10 blockiert  Genre-Ketten als                 Beim ersten Mitnehmen
+                                            Mondlogik plus                   von Käse oder Banane
+                                            abgebrochene Hilfe-Pfote         im Grusel-Sender/
+                                            R11c: Sowohl Wunderkäse          Comic-Kanal (oder über
+                                            (R10a) als auch Stinkbombe       Flimmer im Rauschen)
+                                            (R11c) verlangen, dass Max       die mehrstufige
+                                            ein Sitcom-Objekt erst in den    Verwandlung klar
+                                            Grusel-Sender (selbst die        aussprechen lassen;
+                                            leere Pausentafel zählt!) und    beim Versuch, die
+                                            danach in den Comic-Kanal        Stinkbombe ohne
+                                            trägt. Gedankengang ohne         Käsemann zu werfen,
+                                            Lösung: Nichts im Spiel          eine klare Begründung
+                                            erklärt mir, dass                ausgeben (z. B.
+                                            Gegenstände sich über            Werbepause hält
+                                            mehrere Sender hinweg            normale Leute auf
+                                            zweistufig verwandeln – und      Abstand); Hilfe-Pfote
+                                            erst recht nicht, dass eine      R11c Stufe 3
+                                            statische Pausentafel mit        vervollständigen.
+                                            schlafendem Geist als
+                                            Grusel-Genre wirkt. In R11c
+                                            weigert sich Max zudem
+                                            grundlos, eine fertige
+                                            Stinkbombe zu werfen, bevor
+                                            er Käsemann ist, und Hilfe-
+                                            Pfote R11c Stufe 3 vergisst
+                                            sowohl das Werfen als auch
+                                            R10.
+
+                        10  blockiert       Systemischer offen wenn-         In der Hilfe-Pfote-Engine
+                                            Fehler in der Hilfe-Pfote:       sicherstellen, dass
+                                            Wie in den Welten 1 bis 3        Gegenstands-IDs unter
+                                            stehen bei fast allen Schritten  offen wenn keine
+                                            die erst noch gesuchten          fehlenden Funde
+                                            Gegenstände/Tasten selbst        blockieren und optionale
+                                            als Bedingung unter offen        Abkürzungen wie
+                                            wenn: (besonders kritisch:       sonnenbrille nie als
+                                            drehbuch in R4c,                 Pflicht geprüft werden.
+                                            splitscreen_adapter in
+                                            R6, sonnenbrille in R8,
+                                            bananenschale in R11c,
+                                            archivband in R12b).
+                                            Abgrenzung: Falls die Engine
+                                            dies strikt als UND-
+                                            Bedingung liest, sperrt sie die
+                                            Hinweise genau dann, wenn
+
+32 von 40                                                                                               11.12.2026, 17:06
+Firefox                                                                                                              about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere  Problem                          Kleinste Lösung             Aufwand
+           R5b        10, 11, 12 ärgert
+                                         man sie braucht (bei R8 z. B.
+           R4                            für alle ohne Sonnenbrille
+           R2                            aus Welt 3!).
+           R1
+                                         Knappes 118-BPM-                 Das Tempo leicht            klein
+                                         Rhythmusspiel ohne               entschärfen (z. B. 95–      (Konstante
+                                         Spielerklärung in Hilfe-         100 BPM) oder das           im
+                                         Pfote Stufe 3: Alle 0,5          Trefferfenster etwas        Minispiel-
+                                         Sekunden ein Beat mit            großzügiger ansetzen; in    Skript)
+                                         Trefferfenster in der mittleren  Hilfe-Pfote Stufe 3 kurz
+                                         Hälfte (~250 ms) überfordert     Rückspulen und Gegen-
+                                         reine Point-and-Click-           den-Takt-Klicken
+                                         Spielerinnen und Personen        nennen, bevor der Skip
+                                         mit motorischen                  erwähnt wird.
+                                         Einschränkungen. Die
+                                         Nachsicht nach zwei
+                                         Fehlversuchen verhindert
+                                         zwar einen Hänger, aber
+                                         Hilfe-Pfote Stufe 3
+                                         verschweigt die eigentliche
+                                         Mechanik (zurückspulen +
+                                         gegen den Takt klicken) und
+                                         bewirbt nur das
+                                         Überspringen.
+
+                      1, 2   ärgert      Künstlicher Zwang zur            Den Kommissar bei           klein
+                                         Prüfung Unschuldiger und         verfrühter Anklage klar
+                                         neue Notizbuch-                  die Regel nennen lassen
+                                         Bedienung: Selbst wenn           („Dienstvorschrift: Alle
+                                         man die Hyäne in R4a direkt      vier Alibis müssen im
+                                         beim Lügen ertappt, muss         Protokoll stehen!“);
+                                         man erst Gepard, Nashorn         zusätzlich zur Inventar-
+                                         und Geier abarbeiten, bevor      Aktion (Notizbuch/
+                                         R4 lösbar ist. Außerdem          Zeitschrift auf Hyäne
+                                         muss das Notizbuch (bisher       bzw. Agent) eine
+                                         reines Menü) in R4 und R8        normale Dialogoption zur
+                                         erstmals wie ein Gegenstand      Konfrontation
+                                         auf Figuren gezogen werden.      freischalten, sobald die
+                                                                          Beweise vorliegen.
+
+                      2, 6   ärgert      Quizfrage nach einem             Die erste Quizfrage im      mittel (falls
+                                         optionalen Bonus-Gag aus         Skript/UI durch ein         vertont),
+                                         Welt 1: Gerd Glück fragt         echtes Welt-1-              klein als
+                                         nach dem Namen von               Pflichtelement ersetzen     Antworttext
+                                         Humberts Schwert                 (z. B. den Namen des
+                                         („Gerhard“), der in Welt 1       Trolls Waldemar oder
+                                         ausdrücklich als „Bonus-Gag      das Käsefondue) – falls
+                                         ohne Rätselfunktion“             wegen Vertonung fix,
+                                         deklariert war. Spielerinnen,    zumindest die
+                                         die das Schwert nie              Antwortmöglichkeiten so
+                                         angeklickt haben, müssen         offensichtlich komisch
+                                         raten.                           gestalten, dass
+                                                                          „Gerhard“ ins Auge
+                                                                          springt.
+
+                      2, 12  ärgert      Unklare Sortierrichtung          Im Testbild-Minispiel eine  klein
+                                         und Graustufen-Kontrast          subtile visuelle
+                                         im Testbild: Weder ein           Orientierung (z. B.
+                                         Raumhinweis noch Pixels          Sonne/Mond oder Hell-
+                                         erste Zeile nennen die           zu-Dunkel-Keil am Rand)
+                                         Richtung „links hell, rechts     oder eine klare
+
+33 von 40                                                                                                    11.12.2026, 17:06
+Firefox                                                                                                      about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere  Problem                        Kleinste Lösung             Aufwand
+
+           R10b                          dunkel“; wer nicht weiß, wie   Richtungseinblendung im
+           R9                            ein EBU-Testbild aufgebaut     UI-Kopf („Hell →
+           R13                           ist, sortiert erst von dunkel  Dunkel“) ergänzen und
+           Rauschen                      nach hell. Zudem verlangen     bei dunkler-zu-heller
+                                         sieben reine Graustufen gute   Lösung entweder beides
+                                         Kontrastwahrnehmung.           akzeptieren oder eine
+                                                                        kurze Meldung
+                                                                        („Andersrum!“) anzeigen.
+
+                                         Unklare Kombination
+
+                                         „Bettlaken mit Pixel“ und
+
+                                         unklarer Pixel-Status: Das
+
+                                         Bettlaken wird im Inventar mit Sowohl „Bettlaken auf
+
+                                         Pixel kombiniert („mit Pixel Pixel im Raum“ als auch
+
+                                         kombiniert heißt es            „Bettlaken mit Pixel-Feld
+
+                                         Superhelden-Anzug“), aber im Inventar“ akzeptieren
+
+                      2, 5  ärgert       es bleibt unklar, wie das ohne und sicherstellen, dass klein
+
+                                         Verbenleiste ausgelöst wird Pixel jederzeit normal
+
+                                         (Bettlaken auf Pixel im        spielbar bleibt, solange
+
+                                         Raum? Pixel-Feld auf           Max nicht im Käsemann-
+
+                                         Bettlaken?) und ob Pixel       Modus der Fabrik steckt.
+
+                                         danach weiterhin frei
+
+                                         steuerbar bleibt (z. B. falls
+
+                                         R4b/R4c noch offen sind!).
+
+                                         Bonusrunde nicht               Den Produktnamen
+
+                                         verlassbar trotz               „Couch-Magnet 3000“
+
+                                         vergessbarem Detail:           beim Betreten von R11a
+
+                                         Während der Bonusrunde         automatisch ins
+
+                                         kann Max die Szene nicht       Notizbuch eintragen (so
+
+                      2, 5  ärgert       verlassen, um Dr.              wie „Fräulein Pokerface“) klein
+
+                                         Werbepauses Produkt            oder im TV-Guide-
+
+                                         („Couch-Magnet 3000“) noch Kasten jederzeit
+                                         einmal nachzusehen, falls er während der Runde
+                                         es beim Kurzbesuch R11a
+                                                                        nachschlagbar halten.
+                                         überlesen hat.
+
+                                         Unklare Bedienung von
+
+                                         „Adapter mit Band“ im
+
+                                         Finale: Bild-in-Bild ist als   Im Studio beim Schritt 2
+
+                                         feste Szene ohne eigene        sowohl „Splitscreen-
+
+                                         Fernbedienungstaste            Adapter auf Bildschirm/
+
+                                         beschrieben, Hilfe-Pfote       Zappmann“ (mit
+
+                                         Stufe 3 sagt aber „Adapter automatischem Einlegen
+
+                      2     Feinschliff mit Band“. Ohne klare           des Bands), „Archivband klein
+
+                                         Führung könnte man im          auf Adapter“ als auch
+
+                                         Studio erst das Band auf       „Archivband auf
+
+                                         Zappmann, dann den             Zappmann/Bildschirm“
+
+                                         Adapter auf die                als gültigen Auslöser
+
+                                         Fernbedienung und dann         zulassen.
+
+                                         beides im Inventar
+
+                                         ausprobieren.
+
+                      7     Feinschliff Pixels Rauschen-Mechanik Kein Umbau nötig (zu               klein
+
+                                         ohne Rätselfunktion: Das teuer), aber im Spiel-
+
+                                         Krabbeln durch das             Tutorial nicht als Rätsel-
+
+                                         Rauschen zwischen den          Pflicht überhöhen, damit
+
+                                         Sendern wird als große neue Spielerinnen im
+
+                                         Mechanik eingeführt, löst      Rauschen nicht
+
+                                         aber kein einziges Rätsel,     vergeblich nach
+
+                                         weil Max ab R2 selbst frei     Lösungen suchen.
+
+34 von 40                                                                                                  11.12.2026, 17:06
+Firefox                                                                              about:blank
+
+           Rätsel-ID  Prüfpunkt Schwere  Problem           Kleinste Lösung  Aufwand
+                                         umschalten kann.
+
+           4. Hilfe-Pfote (Welt 4): Mängel und bessere Fassungen
+
+           Systemischer Hinweis wie in Welt 1–3: Bei 18 Schritten stehen gesuchte Gegenstände/Tasten (oder die
+           optionale sonnenbrille in R8) unter offen wenn: – unbedingt im Code sicherstellen, dass sie keine Hinweise
+           blockieren.
+
+           Konkrete Textfehler:
+
+               • R3 (W4_HINT_PIX_0090): Stufe 3 ist abgeschnitten und beschreibt nur die Voraussetzung statt der Lösung.
+
+                       ◦ Bessere Fassung (Stufe 3): „Benutz erst die Keksdose in der Sitcom, damit der Vater vom Besuch
+                          erzählt. Dann schalte in die Savanne, rede mit dem Kommissar und schalte mitten im Gespräch
+                          zurück in die Sitcom.“
+
+               • R4a (W4_HINT_PIX_0120): Stufe 3 fordert zum Konfrontieren der Hyäne auf, obwohl das erst in R4 nach
+                  allen vier Alibis klappt.
+
+                       ◦ Bessere Fassung (Stufe 3): „Es war Fondue, Folge 112. Klick die 20:15-Folge in der Zeitschrift an
+                          und lass dir das Fondue von der Sitcom-Mutter bestätigen.“
+
+               • R5b (W4_HINT_PIX_0250): Stufe 3 erklärt die eigentliche Lösung (Zurückspulen + gegen den Takt klicken)
+                  nicht mehr, sondern nur den Skip.
+
+                       ◦ Bessere Fassung (Stufe 3): „Spul zurück, bis die Zombies in den Gräbern liegen, und klick im
+                          Taktbalken immer zwischen zwei Schlägen, wenn der Zeiger in der Mitte ist. Nach zwei
+                          Fehlversuchen bietet Flimmer dir sonst an, sie abzuschalten.“
+
+               • R6 (W4_HINT_PIX_0270, 0280): Stufe 2 bricht ohne Hinweis ab; Stufe 3 verschweigt komplett, woher der
+                  Splitscreen-Adapter kommt.
+
+                       ◦ Bessere Fassung (Stufe 2): „Die Küchentür ist zu groß zum Mitnehmen – du brauchst etwas, das
+                          zwei Sender gleichzeitig nebeneinander zeigt. Schau noch mal bei Gerd Glück vorbei, wenn du
+                          Sitcom, Savanne und Werbepauses Spot kennst.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Gewinn erst den Splitscreen-Adapter in Gerd Glücks Bonusrunde,
+                          benutz ihn dann im Spukhaus-Keller und schieb die Sitcom-Küchentür über den Bildrand.“
+
+               • R7 (W4_HINT_PIX_0540): Stufe 3 nennt nur drei der fünf Nachrichten und vergisst den Abschied „BIS
+                  SPAETER“.
+
+                       ◦ Bessere Fassung (Stufe 3): „Benutz die Lichterkette, wähl alle fünf Gesprächsoptionen der Reihe
+                          nach aus und sag zum Schluss ‚BIS SPAETER‘.“
+
+               • R10b (W4_HINT_PIX_0580): Stufe 2 ist vager als Stufe 1.
+
+                       ◦ Bessere Fassung (Stufe 2): „Lass dir von Wilma erklären, was ein Anführer braucht, und sprich den
+                          Fledermann auf sein altes Kostüm an – dazu brauchst du noch ein tierisches Maskottchen.“
+
+               • R10c (W4_HINT_PIX_0390): Stufe 2 verrät schon die komplette Lösung statt eines mittleren Hinweises.
+
+                       ◦ Bessere Fassung (Stufe 2): „Halt die Szene an der Stelle an, an der der Käsebottich gerade offen ist
+                          – aber erst, wenn dein Käse und dein Anzug fertig sind.“
+
+               • R11c (W4_HINT_PIX_0650): Stufe 3 bricht ab und verschweigt sowohl das Werfen als auch die Käsemann-
+                  Voraussetzung (R10).
+
+                       ◦ Bessere Fassung (Stufe 3): „Trag die Bananenschale aus der Sitcom erst zu Mitternachts-TV und
+                          dann in den Comic-Kanal, damit sie zur Stinkbombe wird. Wirf sie dann als Käsemann (Rätsel in der
+                          Fondue-Fabrik) auf Dr. Werbepause.“
+
+               • R12b (W4_HINT_PIX_0480, 0690): Stufe 2 verrät bereits den vollen Aufzugsablauf, und alle drei Stufen
+
+35 von 40                                                                   11.12.2026, 17:06
+Firefox    about:blank
+
+                  vergessen das Pflicht-Archivband aus dem Kellerarchiv (samt R7).
+
+                       ◦ Bessere Fassung (Stufe 2): „Benutz Untertitel auf die Empfangsdame für den Code und Pause für die
+                          Wachen. Aber ohne Beweis aus dem Kellerarchiv (durch die Servicetür) lass ich dich nicht nach
+                          oben.“
+
+                       ◦ Bessere Fassung (Stufe 3): „Hol erst ‚Zappis Puppenstube‘ aus dem Kellerarchiv (dafür musst du mit
+                          Opa an der Lichterkette gesprochen haben), lies per Untertitel 1988 bei der Dame ab, tipp den Code
+                          ein und drück Pause bei den Wachen.“
+
+               • R13 (W4_HINT_PIX_0490): Stufe 1 („Das Sofa ist ein Angebot.“) liefert keinerlei Stups.
+
+                       ◦ Bessere Fassung (Stufe 1): „Das goldene Sofa ist eine Falle. Überleg dir gut, ob du wirklich sitzen
+                          bleiben willst – oder endlich aufstehst.“
+
+           5. Die 3 schwächsten Rätsel (Welt 4)
+
+               1. R6 – Die Genre-Tür (im Verbund mit R9/R11a): Die Bild-in-Bild-Lösung scheitert in der Praxis an
+                  fehlender Wegführung: Spielerinnen stehen vor der verschlossenen Kellertür, ohne zu wissen, dass Gerd
+                  Glück jetzt eine Bonusrunde anbietet, dass diese einen Klick in die rechten Detailkästen der
+                  Programmzeitschrift (R11a) voraussetzt – und selbst die Hilfe-Pfote zu R6 bricht ab und verschweigt den
+                  Adapter-Fundort.
+
+                       ◦ Kleinste Verbesserung: Sobald R3, R4 und R11a erfüllt sind, automatisch eine kurze Flimmer-/
+                          Notizbuch-Meldung ausspielen („Gerd Glück ruft zur Bonusrunde!“), im Spukhaus-Keller ohne
+                          Adapter explizit auf Gerds Hauptgewinn verweisen und die Hilfe-Pfote zu R6 vervollständigen.
+
+               2. R10a / R11c – Die Genre-Ketten (Wunderkäse und Stinkbombe): Zweistufige Sender-Verwandlungen
+                  über die leere Mitternachts-Pausentafel in den Comic-Kanal wirken ohne explizite Einführung im Spiel wie
+                  Mondlogik; in R11c kommen die willkürliche Käsemann-Sperre beim Werfen und eine abgeschnittene Hilfe-
+                  Pfote Stufe 3 hinzu.
+
+                       ◦ Kleinste Verbesserung: Flimmer oder Max beim ersten Umschalten mit Käse/Banane eine klare
+                          Regelzeile über mehrstufige Genre-Veränderungen geben, beim frühen Wurfversuch in R11c eine
+                          nachvollziehbare In-World-Begründung nennen und Hilfe-Pfote R11c Stufe 3 komplettieren.
+
+               3. R12b – Mit dem Aufzug nach oben (im Verbund mit R8): Die Sonnenbrillen-Abkürzung aus Welt 3 in R8
+                  wird zur Falle, weil R12b trotzdem stillschweigend die Lichterkette (R7) verlangt, damit Max das
+                  Archivband im Kellerarchiv mitnimmt – während keine einzige Stufe der Hilfe-Pfote R12b das Kellerarchiv
+                  oder das Band überhaupt erwähnt.
+
+                       ◦ Kleinste Verbesserung: Beim Betrachten des Bands ohne R7 (und an der Aufzugs-Sperre durch
+                          Pixel) klar benennen, was fehlt („Kellerarchiv“ bzw. „die Lichterkette im Spukhaus“), und Hilfe-Pfote
+                          R12b um Kellerarchiv und R7 ergänzen.
+
+           Durchgang: Zwischenspiele und Finale
+
+           1. Zusammenfassung: Zwischenspiele und Finale
+
+           Die drei Zwischenspiele sind rätselfreie Übergangsphasen mit Pack-Auswahl, die ohne Sackgassen-Risiko
+           ablaufen, im Ablauf aber kaum spielerischen Widerstand bieten. Das eigentliche Finale (F1 bis F1d) bleibt sehr
+           leicht und erinnert eher an einen interaktiven Epilog als an ein großes Abschlussrätsel. Zwei konkrete
+           Reibungspunkte stören den Fluss: Die als „freiwillig“ markierte Zeldina-Interaktion (F1a) ist die einzige Stelle, an
+           der Opa den Verlust der Zündkapsel überhaupt bemerkt und der Teig-Druck als Problem etabliert wird, und beim
+           Ohrensessel (F1c) muss die Spielerin denselben Hotspot ohne klare Vorwarnung zweimal benutzen, um nach
+           der Fernbedienung auch die Batterie zu entdecken. Dazu kommen künstliche Zeitdruck-Signale (Opas 15-
+           Sekunden-Rufe, Omas 60-Sekunden-Gang die Treppe hoch), die Hektik erzeugen, obwohl kein echtes Scheitern
+           existiert. Bei F2 (Hundekuchen) beißt sich die Hilfe-Pfote-Bedingung (offen wenn: omas_kekse) mit dem
+           Hinweis, die Tüte erst aus der Fundkiste zu holen, und birgt das Risiko, während des Maschinen-Finales falsche
+           Bonus-Tipps auszuspielen. Die finale Auflösung verbindet alle vier Gegenstände schlüssig, verlangt aber kaum
+           noch eigene Denkleistung.
+
+           2. Bewertung aller Rätsel (Zwischenspiele und Finale)
+
+36 von 40  11.12.2026, 17:06
+Firefox                                                                                                               about:blank
+
+           Rätsel- Name                  Logik Fairness Spaß Begründung
+           ID
+           F1 Verriegelt (Luke                         Die bereits sichtbar verriegelte Luke noch einmal
+
+                         erkennen)       3  3  2       anklicken zu müssen, um den Hilferuf
+           F1a Der Riegel
+                                                       freizuschalten, ist eine künstliche Türschwelle.
+                         (Zeldina)
+           F1b Die Ofentür                             Als optional markiert, liefert aber den
+
+                         halten          4  3  4       entscheidenden Hinweis auf Teig-Druck und
+
+                                                       verlorene Zündkapsel.
+
+                                                       Mit Roboter 08/15 offensichtlich, ohne ihn hängt
+
+                                         3  3  4       der Kochlöffel-Weg an einer Klebe-Eigenschaft, die
+
+                                                       drei Welten lang nicht mehr erwähnt wurde.
+
+                                                       Gute letzte Nutzung des Figurenwechsels, aber
+
+           F1c  Die Zündkapsel           4  2  4       das zweimalige Benutzen desselben Ohrensessels
+
+                                                       provoziert unnötiges Suchen im restlichen Raum.
+
+           F1d  Die rote Taste           5  5  4 Witzige Pointe, spielerisch aber nach Opas
+                                                         Schreien sofort gelöst.
+
+           F2 Hundekuchen                              Lustiger Bonus-Gag, aber seine Hilfe-Pfote-
+                         zum Geburtstag
+                                         4  3  4       Einbindung widerspricht der eigenen Bedingung
+
+                                                       und lenkt im Finale ab.
+
+           3. Fundtabelle (Zwischenspiele und Finale)
+
+           Rätsel- Prüfpunkt Schwere Problem                                     Kleinste Lösung            Aufwand
+           ID
+
+           F1c  2     ärgert                Zweimaliges Benutzen desselben       Max schon beim ersten      klein
+                      ärgert                Hotspots nötig: Beim ersten          Herausziehen der           (Skript-
+                                            Benutzen des Ohrensessels zieht      Fernbedienung (in          Ablauf,
+                                            Max die leere Fernbedienung          derselben Szene/Zeile)     ohne
+                                            heraus; erst ein zweites Benutzen    bemerken lassen, dass      neue
+                                            desselben Sessels lässt ihn die      ganz hinten unter dem      Grafik)
+                                            glühende Energiezelle dahinter       Sessel noch etwas
+                                            entdecken. Gedankengang ohne         orange glüht und sein      klein
+                                            Lösung: Ich habe gerade die          Arm zu kurz ist, sodass
+                                            Fernbedienung unter dem Sessel       man sofort zu Pixel
+                                            hervorgeholt – für mein Adventure-   wechseln kann.
+                                            Verständnis ist der Sessel damit
+                                            „leer“, und ich suche die fehlende
+                                            Batterie auf der Werkbank oder in
+                                            der Fundkiste.
+
+           F1a  3, 4                        Optionaler Schritt trägt zentrale    Entweder F1a als
+                                            Zielinformationen (und mögliche      kleinen Pflicht-Start vor
+                                            Dialog-Asynchronität): F1a ist       F1b/F1c bzw. als
+                                            optional, doch erst dort merkt Opa,  automatische kurze
+                                            dass ihm die Zündkapsel fehlt, und   Reaktion Zeldinas nach
+                                            erst dort wird der Teig-Druck        dem Hilferuf auslösen,
+                                            (Anlass für F1b) erklärt. Umgekehrt  oder sicherstellen, dass
+                                            ist nicht dokumentiert, ob F1a       Opa den Verlust der
+                                            sinnvoll abläuft, falls Max die      Zündkapsel auch beim
+                                            Zündkapsel aus F1c schon             ersten Klick auf die
+                                            gefunden hat, bevor er mit Zeldina   Maschine bemerkt und
+                                            spricht.                             F1a sauber reagiert,
+                                                                                 wenn Max die Kapsel
+                                                                                 schon hält.
+
+37 von 40                                                                                                   11.12.2026, 17:06
+Firefox                                                                                                     about:blank
+
+           Rätsel- Prüfpunkt Schwere Problem                            Kleinste Lösung            Aufwand
+           ID
+
+                                   Künstliche Gate-Aktion an der        Auch das Benutzen der
+
+                                   Luke und falscher Zeitdruck:         Maschine oder
+
+                                   Obwohl die Spielerin gerade          Ansprechen von Opa
+
+                                   gesehen hat, wie die Maschine die (oder spätestens Omas
+                                   Luke verriegelt, startet der Hilferuf zweiter Ruf) sollte Max
+                                   erst nach einem Klick auf die Luke. an die verriegelte Luke
+           F1 2, 3, 11 ärgert Gleichzeitig erzeugen Opas 15- erinnern bzw. direkt den klein
+                                   Sekunden-Rufe (laut Weltdaten in Hilferuf triggern;
+                                   der Graubox bereits auf „pro Klick“ sicherstellen, dass die
+                                   geändert) und Omas 60-Sekunden- 15-Sekunden-Schleife
+                                                                        dauerhaft deaktiviert
+                                   Gang die Treppe hoch unnötige
+                                                                        bleibt (nur pro Klick wie
+                                   Zeitdruck-Panik.
+                                                                        in den Weltdaten).
+
+           F2   10    ärgert       Widersprüchliche offen wenn-         F2 komplett aus der        klein
+                                   Bedingung und störende Bonus-        Hilfe-Pfote entfernen
+                                   Hinweise im Finale:                  (ein Bonus-Gag braucht
+                                   hilfe_pfote_6_finale.md listet       keine 3-stufige
+                                   offen wenn: omas_kekse,              Lösungshilfe) oder strikt
+                                   während Stufe 2 und 3 dazu           erst dann anzeigen,
+                                   auffordern, omas_kekse erst aus      wenn keine
+                                   der Fundkiste zu nehmen. Zudem       Hauptschritte mehr
+                                   sollte die Hilfe-Pfote während des   offen sind – was im
+                                   aktiven Maschinen-Notfalls keinen    Finale ohnehin nicht
+                                   optionalen Gag priorisieren.         vorkommt, weil F1d
+                                                                        sofort die Auflösung
+                                                                        startet.
+
+           F1b  1, 2  Feinschliff  Vergessene Klebe-Eigenschaft         Im Inventar-Ansehen-       klein
+                                   des Kochlöffels (ohne Roboter        Text des Kochlöffels im
+                                   08/15): Wer Welt 2 R4 (Olivenöl)     Finale (oder in einer
+                                   oder das Einpacken in ZS2            kurzen Zeile an der
+                                   ausgelassen hat, muss die Ofentür    Ofentür) kurz
+                                   mit dem Kochlöffel aus Welt 1        erwähnen, dass noch
+                                   sichern, weil dieser „klemmt und     Käsereste daran kleben
+                                   klebt“. Da das Käsefondue seit Welt  und er stabil genug zum
+                                   1 R2 (vor drei Welten) keine Rolle   Verklemmen ist.
+                                   mehr spielte, ist der Klebe-Effekt
+                                   kaum noch präsent.
+
+           F1d  10    Feinschliff  Widersprüchlicher Nachsatz in        Den Warn-Nachsatz in       klein
+                                   Hilfe-Pfote F1d Stufe 3:             Stufe 3 nur ausspielen,
+                                                                        wenn F1b noch nicht
+                                   hilfe_pfote_6_finale.md              gelöst ist (d. h. F1d-
+                                   schaltet F1d erst frei, wenn F1b     Hinweise schon ab F1c
+                                   gelöst ist (offen wenn: F1b,         zulassen) oder den
+                                   F1c, goldene_fernbedienung),         Nachsatz aus
+                                   warnt in Stufe 3 aber noch: „Vorher
+                                   die Ofentür sichern, sonst isst du   FI_HINT_PIX_0170
+                                   Teig.“                               streichen.
+
+38 von 40                                                                                                 11.12.2026, 17:06
+Firefox                                                                                             about:blank
+
+           Rätsel- Prüfpunkt Schwere Problem                       Kleinste Lösung         Aufwand
+           ID                                                                              klein
+                                                                   Nach Bestätigung der
+           ZS1– 2  Feinschliff  Doppeltes Drehen am Kanal-         gepackten Tasche klar
+           ZS3                  Knopf beim Aufbruch: In den        anzeigen, dass der
+                                Zwischenspielen öffnet der erste   neue Kanal bereitsteht
+                                Klick auf den Drehknopf das Pack-  (oder optional direkt
+                                Menü, danach muss die Spielerin    eine „Los geht’s“-
+                                den Drehknopf ein zweites Mal      Schaltfläche anbieten,
+                                benutzen, um tatsächlich           falls niemand mehr auf
+                                loszureisen.                       dem Dachboden
+                                                                   bleiben will).
+
+           4. Hilfe-Pfote (Finale): Mängel und bessere Fassungen
+
+               • F1d (FI_HINT_PIX_0170): Warnt vor ungesicherter Ofentür, obwohl offen wenn: F1b, F1c F1b bereits
+                  voraussetzt.
+
+                       ◦ Bessere Fassung (Stufe 3): „Richte die Zündkapsel auf den Empfänger und drück die rote Taste.
+                          Stopp. Und dann atmen wir beide erst mal durch.“ (Oder F1b aus offen wenn streichen, dann passt
+                          der bisherige Text.)
+
+               • F2 (FI_HINT_PIX_0200–0220): Bedingung offen wenn: omas_kekse widerspricht dem Text („In der
+                  Fundkiste liegt Omas Kekstüte… nimm die Tüte mit“), und ein optionaler Bonus-Gag gehört im Finale nicht
+                  in die normale Hilfe-Priorisierung.
+
+                       ◦ Bessere Fassung: Komplett aus der Hilfe-Pfote-Rotation entfernen, damit Pixel im Finale
+                          ausschließlich bei F1 bis F1d hilft.
+
+           5. Die 3 schwächsten Rätsel (Finale)
+
+               1. F1c – Die Zündkapsel: Zwar das einzige echte Kombinations- und Figurenwechsel-Rätsel des Finales,
+                  aber durch das unnötige zweimalige Benutzen desselben Ohrensessels künstlich verkompliziert.
+
+                       ◦ Kleinste Verbesserung: Max schon beim ersten Herausziehen der Fernbedienung die tief unterm
+                          Sessel glühende Zelle bemerken lassen, damit die Spielerin ohne Raten direkt zu Pixel wechselt.
+
+               2. F1 – Verriegelt (Luke erkennen): Den bereits in der vorigen Zwischensequenz klar gezeigten Riegel noch
+                  einmal anklicken zu müssen, um überhaupt den Hilferuf auszulösen, wirkt wie ein unnötiger Formalismus
+                  unter künstlichem Zeitdruck.
+
+                       ◦ Kleinste Verbesserung: Auch ein Klick auf die laufende Maschine oder ein Gespräch mit Opa triggert
+                          Pixels Einsicht, dass man Hilfe durch den Fernseher holen muss; die 15-Sekunden-Schleife
+                          dauerhaft durch Klick-Trigger ersetzen.
+
+               3. F1a – Der Riegel (Zeldina): Als optionales Rätsel ausgezeichnet, trägt es aber zentrale Informationen für
+                  F1b und F1c (Teig-Druck, fehlende Zündkapsel) und droht bei späterem Auslösen unlogisch zu werden,
+                  falls F1c schon erledigt ist.
+
+                       ◦ Kleinste Verbesserung: Zeldina nach dem Hilferuf den Riegel-Versuch entweder automatisch (oder
+                          als klaren ersten Impuls) anbieten lassen und Opa den Verlust der Zündkapsel auch außerhalb von
+                          F1a bemerken lassen.
+
+           Gesamtauswertung über das ganze Spiel
+
+           Schwierigkeitskurve über alle Abschnitte
+
+           (Durchschnittliche Schwierigkeit aus Spielerinnen-Sicht auf einer Skala von 1 = sehr leicht bis 5 = sehr schwer;
+           gezählt sind die Haupt-Rätsel laut Spieldesign sowie in Klammern die tatsächlich bewerteten Einzel-/Teilschritte.)
+
+39 von 40                                                                                  11.12.2026, 17:06
+Firefox                                                                                                           about:blank
+
+           Abschnitt           Zahl der          Schwerste               Leichteste            Durchschnitt
+                               Rätsel
+
+           Prolog (Opas        3 (3 Schritte) P1 Der schlafende Kater P2 Nur Rauschen, P3 1,5
+           Dachboden)                                                                         Der richtige Kanal
+
+           Welt 1              13 (20 Schritte) R6b Flaschenwahl, R11a/  R5 Wunschbrunnen, R8
+           (Schwurbelstein)                            b Dunkler Turm
+                                                                         Bohnenranke, R12      2,5
+           Welt 2
+           (Antikodonien)                                                Smaugi
+
+           Welt 3 (Neo-        11 + 2            R8 Sphinx, R7 Diskus-   R1 Krokodil-Fähre,
+           Neustadt 2099)
+                               Wettkämpfe        Diebstahl, R3a/b        R10b Alter des        3,1
+           Welt 4 (Kanal 999)
+                               (18 Schritte)     Passierschein           Grabsteins
+           Zwischenspiele &
+           Finale              13 (20 Schritte)  R6a/b Agenten-Klone,    R2 Nudelbude „Vier“, 3,0
+                                                 R9d Testkammer 3, R5    R8 Hausmeister 08/15
+                                                 Tür (unfair)
+
+                                                 R6 Genre-Tür (Kette),   R7 Lichterkette, R2
+
+                               13 (24 Schritte) R10a/R11c Genre-Ketten, Glücksrad, R12a 3,6
+                                                 R4 Savanne, R5b Zombie- Versteckter Kanal
+                                                 Tanz
+
+                               1 + Bonus (6      F1c Die Zündkapsel      F1 Verriegelt, F1d Die 1,8
+                               Schritte)                                 rote Taste
+
+           Die Kurve steigt von Prolog über Welt 1 zu Welt 2 ordentlich an, stagniert in Welt 3 (deren Finale R10 deutlich
+           leichter ausfällt als angekündigt) und erreicht ihren echten Gipfel in Welt 4, bevor das Finale bewusst leicht
+           ausläuft. Das größte übergreifende Qualitätsproblem ist kein zu hoher Anspruch, sondern eine Reihe
+           systemischer Defekte: wiederholte Doppelklick-/Doppel-Ansehen-Auslöser (W2 R2b/R8, W3 R3b/R5, Finale
+           F1c), abgeschnittene Stufe-3-Hinweise in fast jeder Welt und die wiederkehrende Listung gesuchter
+           Gegenstände in den offen wenn-Bedingungen der Hilfe-Pfote.
+
+           Die 5 Stellen im ganzen Spiel, an denen ich am ehesten aufgehört hätte
+
+               1. Welt 2, R8 – Die Sphinx mit Schreibblockade: Selbst für das angeblich immer lösbare Handy-Wort muss
+                  man das Handy zweimal im Inventar rechtsklicken und ein leicht verpassbares Nebengespräch beim
+                  Fährmann führen – und keine einzige Stufe der Hilfe-Pfote verrät, wo fehlende Bausteine überhaupt zu
+                  finden sind.
+
+               2. Welt 3, R5 & R9a/b – Die gesprächige Tür und das Labor ohne Code-Sicht: Die zentrale Mechanik der
+                  gesamten Welt versteckt sich hinter einem völlig unmotivierten zweimaligen Ansehen derselben Glastür,
+                  während der parallele Strang (R4 → R12 → R9a) die Spielerin sogar ohne freigeschaltete Code-Sicht
+                  direkt in Testkammer 1 laufen lässt.
+
+               3. Welt 4, R6 / R9 / R11a – Die Genre-Tür und die unsichtbare Bonusrunde: Man steht vor der dauerhaft
+                  verschlossenen Horror-Kellertür ohne Idee, wo der Splitscreen-Adapter steckt; dass Gerd Glücks
+                  Bonusrunde stillschweigend nach einem Klick in die rechten Detailkästen der Programmzeitschrift (R11a)
+                  freischaltet, verrät weder das Spiel noch die abgebrochene Hilfe-Pfote zu R6.
+
+               4. Welt 1, R11a / R11b über Goblin-Weg B – Der Dunkle Turm: Wer das Klassenzimmer (R6) dank Weg B
+                  übersprungen hat, steht im Keller ohne jedes Wissen über Besen und Katzenhaare vor leeren
+                  Fliesenkreuzungen und oben vor einer Geheimtür, deren fehlende Passwort-Teile (Zeugnis in Hoggelwarz,
+                  Nahansicht-Kritzelei im Luftschloss) nicht einmal von Hilfe-Pfote Stufe 3 verortet werden.
+
+               5. Welt 2, R2b – Das Götter-Duell (Kaugummi-Doppelklick & fehlender Brennspiegel-Hinweis): Zum
+                  Auslösen des Wunders verlangt das Spiel einen sonst nirgends eingeführten Doppelklick im Inventar – und
+                  wer den Kaugummi bereits in der ab Start offenen Palastküche (R4) verbraucht hat, wird von Hilfe-Pfote
+                  Stufe 3 in eine scheinbare Sackgasse geschickt, weil der Brennspiegel aus Syrakus in allen drei
+                  Hinweisstufen fehlt.
+
+40 von 40                                                                                                         11.12.2026, 17:06
+

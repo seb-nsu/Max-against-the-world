@@ -1,0 +1,826 @@
+Firefox   about:blank
+
+          Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele
+          und prüfst die Arbeit eines Kolle
+
+          https://gemini.google.com/app/79341bdfcc7484b4
+
+          User prompt: Du bist erfahrene:r Producer:in und Lektor:in für Adventure-Spiele und prüfst die Arbeit eines Kollegen. Er hat Prüfberichte
+          zweier KI-Modelle (Codex und Gemini) zu einem deutschen Point-and-Click-Adventure zusammengeführt, jeden Fund beurteilt und dem
+          Entwickler eine Empfehlung gegeben. Deine Aufgabe: Finde, wo er falsch liegt. Sei streng und konkret. Lob brauche ich nicht. Ich schicke dir
+          die Tabelle in Durchgängen mit dem passenden Material; prüfe nur, was angehängt ist, und sag am Ende, welcher Durchgang fertig ist. ## Das
+          Spiel „Couch Quest – Max against the Worlds“, Point-and-Click im Stil der 1990er, Pixel-Art 640 × 360. Max, 16, reist mit Opas sprechendem
+          Kater Pixel durch einen alten Fernseher in vier Welten. Deutsch ist die Hauptsprache, Englisch (britisch) die zweite. Beide Sprachen sind voll
+          vertont (rund 6.600 Aufnahmen je Sprache). Geplant: Steam-Seite und Demo aus Prolog und Welt 1, danach Release. Einzelentwickler mit KI-
+          Werkzeugen. ## So liest du die Tabelle Eine Zeile je Fund. Funde, die beide Modelle an derselben Stelle zum selben Problem hatten, stehen
+          als eine Zeile mit Quelle „beide“. | Spalte | Bedeutung | | :--- | :--- | | Nr | laufende Nummer, nenne sie in jeder Antwort | | Bereich, Auftrag,
+          Abschnitt | Spiel, Rätsel, Skript, Sprache, Grafik; Auftrag 1 bis 5; Prolog, Welt 1 usw. | | Ort_IDs | Zeilen-IDs, Rätselnummern oder Bilddateien |
+          | Quelle | Codex, Gemini oder beide | | Codex_Schwere, Gemini_Schwere | wie die Modelle den Fund eingestuft haben | | Befund | was falsch
+          sein soll | | Urteil | berechtigt, teilweise (Kern stimmt, Schwere oder Vorschlag daneben), Geschmack, falsch | | Empfehlung, Prio | umsetzen (A
+          = vor Steam-Seite und Demo, B = vor Release, C = Feinschliff), prüfen (der Entwickler entscheidet), nicht umsetzen | | Aenderung | konkreter
+          Vorschlag, bei Text mit neuem Wortlaut | | Text_IDs, Vertonung_DE, Vertonung_EN, Zeichen_neu | welche Zeilen sich ändern und wie viele
+          Aufnahmen neu nötig sind | | Grafik | Layout (nur Position oder Größe), nachbessern, neu | | Code, Aufwand | nötige Codeänderung; S unter
+          15 Minuten, M bis 2 Stunden, L mehr | Funde mit Quelle „Gemini“ können aus einem früheren Chat von dir stammen. Verteidige sie nicht aus
+          Prinzip, prüfe sie wie alle anderen. ## Was du prüfst 1. **Urteil:** Ist der Fund am Material wirklich so? Stimmt das Zitat, gibt es die Stelle, das
+          Bilddetail, die Bedingung im Rätsel? Wurde ein echter Fehler als „Geschmack“ oder „falsch“ abgetan, oder ein Geschmacksurteil zum Fehler
+          gemacht? 2. **Empfehlung und Priorität:** Lohnt die Änderung den Aufwand? Gehört sie wirklich vor die Demo (A), vor den Release (B) oder
+          ist sie Feinschliff (C)? Fehlt bei „nicht umsetzen“ etwas, das Spieler stören wird? 3. **Vorschlag:** Ist die Änderung besser als das Original?
+          Geht eine Pointe, ein Wortspiel oder eine Anspielung verloren? Passt sie zur Figur und zum Glossar? Gibt es eine einfachere Lösung (zum
+          Beispiel per Code statt Neuaufnahme)? 4. **Folgen:** Fehlen betroffene IDs (gleiche Begriffe an anderer Stelle, Oberflächentexte, Hinweise
+          der Hilfe-Pfote)? Stimmen die Zahlen zur Neuvertonung grob? Ist „Layout“ wirklich nur ein Layout-Wert, oder muss das Bild geändert werden?
+          5. **Abgleich:** Sind zwei Zeilen in Wahrheit derselbe Fund (doppelt gezählt) oder widersprechen sich zwei Empfehlungen? 6. **Lücken:**
+          Siehst du im angehängten Material einen schweren Fehler, den keine Zeile nennt? Nur Fehler, die ein Spieler bemerkt oder die ein Rätsel
+          unlösbar machen. Höchstens fünf je Durchgang. ## Feste Regeln 1. **Jede Abweichung nennt die Nr und belegt sie am Material** (wörtliches
+          Zitat mit ID, Rätselschritt oder Bildstelle). Ohne Beleg zählt sie nicht. 2. **Nur abweichen, wenn du es begründen kannst.** Zeilen, bei denen
+          du zustimmst, nennst du nicht einzeln; zähle sie nur. 3. **Text nie kürzen.** Ist eine Zeile zu lang, schlag eine Teilung mit `//` vor. Keine Pointe
+          darf verloren gehen; zweite Sätze nicht glatter machen. 4. **Jede Textänderung heißt neu vertonen** in einer oder beiden Sprachen. Was
+          funktioniert, bleibt. 5. Was im Glossar steht, ist richtig. Die Simulation in Welt 3, die Sitcom und der Comic-Kanal in Welt 4 sind bewusst flach
+          oder künstlich gezeichnet. 6. Hinweise der Hilfe-Pfote haben Folgeblasen (`_2`, `_3`), die im Spiel mitlaufen, auch wenn eine Datei nur die
+          erste zeigt. „offen wenn“ verlangt, dass ein Gegenstand erreichbar ist, nicht, dass Max ihn besitzt. 7. Eigene Texte ohne Gedankenstriche als
+          Satzzeichen und ohne Schablonen („nicht X, sondern Y“, Dreierreihen). ## Ausgabe pro Durchgang 1. **Zusammenfassung in höchstens 6
+          Sätzen:** Wie verlässlich ist die Tabelle in diesem Durchgang? Wo liegt sie systematisch daneben (zu streng, zu nachsichtig, Prioritäten
+          verschoben)? 2. **Zählung:** Zahl der Zeilen, denen du zustimmst, und Zahl der Abweichungen je Art (Urteil, Empfehlung/Prio, Vorschlag,
+          Folgen, Abgleich). 3. **Abweichungstabelle**, sortiert nach Wichtigkeit: | Nr | Art (1–5) | Tabelle sagt | Du sagst | Beleg (Zitat mit ID oder
+          Bildstelle) | Neue Empfehlung und Prio | Besserer Vorschlag (falls nötig) | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | 4. **Lücken:** höchstens fünf
+          neue schwere Funde mit Beleg, in derselben Form wie die Tabelle (Ort, Befund, Empfehlung, Prio, Folgen). Nach dem letzten Durchgang
+          zusätzlich ein **Schlussurteil in höchstens 8 Sätzen:** Kann der Entwickler die Prio-A- und Prio-B-Liste so umsetzen? Welche drei
+          Empfehlungen würdest du vor allem ändern? Stimmt die Einschätzung zu Kosten und Aufwand in
+          `UEBERSICHT_FOLGEN_UND_KOSTEN.md` grob? Wenn du nicht alles in einer Antwort schaffst, hör nach einer vollständigen Tabellenzeile
+          auf und schreib, mit welcher Nr du weitermachst. Wenn du weitere datei
+
+          Response: Zusammenfassung
+
+          Die Tabelle ist im Faktenabgleich der verworfenen KI-Funde solide, liegt aber bei Prioritäten, Kostendisziplin und internem Abgleich
+          systematisch daneben. Schwerster Fehler ist die fehlende Demo-Priorisierung: Keine einzige Spiel- oder Rätseländerung aus Prolog und Welt
+          1 trägt Prio A, obwohl genau diese Abschnitte die Demo bilden. Gleichzeitig kippt die Tabelle bei den Hinweiszeilen ins Gegenteil, weil sie für
+          bloßen Feinschliff in Welt 2 bis 4 neue DE- und EN-Aufnahmen auf Prio C setzt, denselben Fehlertyp in Welt 1 aber als Geschmack abtut.
+          Mehrere Dopplungen und Widersprüche zwischen Auftrag 1 und Auftrag 2 blieben unbereinigt, was Aufwand und Codefolgen verzerrt.
+          Schließlich verstecken sich unter „prüfen“ und „nicht umsetzen“ einzelne Pflichtaufgaben vor Store-Start und Release, während einzelne
+          Textvorschläge neue Logikfehler oder Spoiler einführen.
+
+          Zählung
+
+              • Zustimmung: 131 von 158 Zeilen
+
+              • Abweichungen: 27 Zeilen (insgesamt 39 Einzelabweichungen nach Art)
+
+                      ◦ Art 1 (Urteil): 5
+
+                      ◦ Art 2 (Empfehlung und Prio): 19
+
+                      ◦ Art 3 (Vorschlag): 4
+
+                      ◦ Art 4 (Folgen): 3
+
+                      ◦ Art 5 (Abgleich): 8
+
+          Abweichungen
+
+1 von 10  11.12.2026, 22:11
+Firefox                                                                                                                                            about:blank
+
+                  Art                        Du sagst                 Beleg (Zitat mit ID oder          Neue Empfehlung Besserer Vorschlag
+          Nr (1– Tabelle sagt                                         Bildstelle)
+                                                                                                        und Prio          (falls nötig)
+                  5)
+
+          69 2 umsetzen, Prio B              Prio A. Welt 1 ist Teil  hilfe_pfote_2_welt-1.md,          umsetzen, Prio A  Vorschlag
+                                             der Demo; eine           R9, W1_HINT_PIX_0920: „Du                           (W1_HINT_PIX_0925) vor
+                                             falsche Behauptung       hast einen Steckbrief in der                        Demo umsetzen;
+                                             der Hilfe-Pfote („in     Tasche.“;                                           W1_HINT_PIX_0930 („Zeig
+                                             der Tasche“) darf        weltdaten_2_welt-1.md:                              der Maklerin Moderworts
+                                             nicht in die Demo        steckbrief hat herkunft:                            Steckbrief“) danach
+                                             gelangen.                dorfplatz (ohne Besitz                              gegenprüfen.
+                                                                      offen).
+
+          70 2        umsetzen, Prio B       Prio A. Der Prolog       1_prolog_und_welt_1.md            umsetzen, Prio A  Vorschlag
+                                             eröffnet die Demo;       (Prolog, Hinweisstufen):                            (UI_PFOTE_SCHLAEFT plus
+          437 2       prüfen, ohne Prio      die stumme graue         „deshalb gibt Opa die                               Hervorhebung) vor Demo
+                                             Pfote trifft den         Hinweise zu P1 über die                             umsetzen.
+          407 2,      prüfen, ohne Prio;     ersten möglichen         Gesprächsoption ‚Wie krieg
+                  3   Vorschlag nennt        Hänger und kostet        ich Pixel vom Kabel?‘; die                          Trailer-Start und Store-
+                      „legendärer            null Neuaufnahmen.       Hilfe-Pfote ist bis dahin                           Kurztext als Prio A fest
+                  1,  Schneebesen“                                    ausgegraut.“                                        einplanen; optionalen
+          391 2,                                                                                                          Demo-Ende-Teaser
+                      teilweise, prüfen,     umsetzen, Prio A.        5_steam_seite.md                  umsetzen, Prio A  getrennt prüfen.
+                  5   ohne Prio              Beide Modelle            (Termine): „Store-Seite zur
+                                             melden hohes             Prüfung einreichen und                              DE: „Ein legendäres Ei
+          234 4,      umsetzen, Prio C;      Risiko für Store-        veröffentlichen: März 2027“;                        und ein legendäres Mehl.
+                  5   0760 bleibt            Seite und Demo;          Nr 437: Codex und Gemini je                         Fehlt nur noch eine
+                                             Trailer-Einstieg und     „Risiko hoch“.                                      legendäre
+          72 3        umsetzen, Prio B;      Kurztext müssen vor                                                          Gebrauchsanweisung.“
+                      0302 nennt „Für zwei   Veröffentlichung                                                             EN: „A legendary egg and
+                      von Ciceros Reden ...  stehen und                                                                   a legendary flour. All that's
+                                             brauchen null                                                                missing is a legendary
+                                             Aufnahmen.                                                                   instruction manual.“
+                                                                                                                          Zudem
+                                             umsetzen, Prio B;        1_konzept.md (Quellen zum         umsetzen, Prio B  FI_RIEG_MAX_0155 aus
+                                             Vorschlag verdirbt       Rechtscheck):                                       dem Deckblatt in Nr 21
+                                             den Twist von Stufe      „Markeneintrag IT'S                                 entfernen.
+                                             1. Das eigene            DANGEROUS TO GO
+                                             Konzept verlinkt den     ALONE“; 1_konzept.md                                Formzusätze aus
+                                             US-Markeneintrag;        (Finale, Stufe 1): „Max                             UI_W3_BUCHSE_*
+                                             für einen                versteht Weltherrschaft, Opa                        streichen, Farbkürzel für
+                                             verzichtbaren Gag        meint Schokokuchen ... die                          Bedienhilfe setzen,
+                                             lohnt keine              Pointe lebt davon, wie Max                          W3_HINT_PIX_0760 aus
+                                             Anwaltszeit. Zudem       es erfährt.“                                        Nr 234 mitprüfen und
+                                             glaubt Max in                                                                5_steam_seite.md
+                                             FI_RIEG_* noch an                                                            abgleichen.
+                                             Weltherrschaft und
+                                             darf keinen                                                                  Gemeinsam mit Nr 391
+                                             Schneebesen                                                                  umsetzen und
+                                             nennen.                                                                      W3_HINT_PIX_0760 um
+                                                                                                                          die Form-Farb-Zuordnung
+                                             berechtigt,              Nr 391 Befund: „Buchse Rot        umsetzen, Prio B  ergänzen, sobald die
+                                             umsetzen, Prio B.        (Kreis)“, „Grün (Dreieck)“,                         Buchsen nur noch Farben
+                                             Buchsennamen mit         „Gelb (Quadrat)“; Nr 234                            tragen.
+                                             Formzusatz verraten      Befund: „0760 passt zur
+                                             die gesamte R7b-         Beschriftung ‚Buchse Rot                            Entweder
+                                             Zuordnung.               (Kreis)‘“;                                          W2_STAD_MAX_0302
+                                             Widerspricht direkt      5_steam_seite.md: Color                             allgemein halten: DE „Für
+                                             Nr 234 (dort stützt      Alternatives: „Formen ●
+                                             sich 0760 bleibt         ▲ ■“.
+                                             genau auf diesen
+                                             Formzusatz) und
+                                             berührt
+                                             5_steam_seite.md.
+
+                                             Widerspruch zu Nr        Nr 234 Befund: „Codex'            umsetzen, Prio B
+                                             391 und fehlende         zweiter Punkt (Stufe 3 nenne      (mit Nr 391
+                                             Folgezeile               nur Farben) trifft nicht: 0760    bündeln)
+                                             W3_HINT_PIX_0760.        passt zur Beschriftung
+                                             Entfallen die            ‚Buchse Rot (Kreis)‘.“ gegen
+                                             Formzusätze an den       Nr 391 Änderung: „ohne
+                                             Buchsen durch Nr         Formzusatz“.
+                                             391, reicht eine
+                                             reine Farbnennung
+                                             in 0760 für Stufe 3
+                                             nicht mehr aus.
+
+                                             Vorschlag erzeugt        2_welt_2.md (Rätsel 9): „Die      umsetzen, Prio B
+                                             einen neuen              Schriftrolle liefert drei Konter
+                                             Logikfehler. Fehlt an    (1 bis 3), die Griechen zwei
+
+2 von 10                                                                                                                                 11.12.2026, 22:11
+Firefox                                                                                                                                               about:blank
+
+                  Art                       Du sagst               Beleg (Zitat mit ID oder          Neue Empfehlung Besserer Vorschlag
+          Nr (1– Tabelle sagt                                      Bildstelle)
+                                                                                                     und Prio             (falls nötig)
+                  5)
+                                            der Startlinie noch    (4 und 5)“;                                            Ciceros Reden fehlen mir
+                         Die Griechen“      die Sphinx (R8,        0_abhaengigkeiten.md: R8                               noch passende Antworten.
+                                            Schriftrolle mit drei  --> R9, R9 --> R13.                                    Ich brauch mehr Konter.“
+                                            Kontern) oder hat                                                             EN „I'm still short of proper
+                                            Max die Griechen                                                              answers for Cicero's
+                                            schon belauscht,                                                              speeches. I need more
+                                            stimmt „Für zwei“                                                             comebacks.“ Oder per
+                                            samt Verweis auf die                                                          Code nach
+                                            Griechen erneut
+                                            nicht.                                                                        W2_R08_GELOEST
+                                                                                                                          verzweigen.
+
+          92 5       eigene Zeile:          Doppelzählung zu       Nr 92 Änderung: „Wortlaut         mit Nr 74            Nr 92 streichen, Quelle in
+                     umsetzen, Prio B,      Nr 74. Beide Zeilen    und Aufnahme siehe Zeile          zusammenführen       Nr 74 auf „beide“ setzen
+                     Aufwand M              beschreiben            Auftrag 2, Welt 2 (R11a/R11b                           und 2_welt_2.md (R11a,
+                                            denselben Fund,        Parade,                                                Inventar Brennspiegel) als
+                                            dieselbe               W2_PARA_ARC_0085)“; Nr                                 betroffene Doku
+                                            Codeänderung und       74 Befund: „Deckt sich mit                             ergänzen.
+                                            dieselbe ID            Codex Auftrag 1, Änderung
+                                            W2_PARA_ARC_0085;      5.“
+                                            Aufwand M wird
+                                            dadurch doppelt
+                                            gezählt.
+
+          440 5      eigene Zeile: prüfen,  Doppelzählung zu       Nr 440 Befund: „Gleicher          mit Nr 389           Nr 440 streichen und
+                     Aufwand S              Nr 389. Identischer    Kern wie Codex Auftrag 2          zusammenführen       Quelle in Nr 389 auf
+                                            Kern (hinweise.gd      (P1/R6b, Prolog/Welt 1).“                              „beide“ setzen.
+                                            wartezeit),
+                                            identisches Urteil,
+                                            identische
+                                            Empfehlung.
+
+          683 1,     Geschmack, nicht       Empfehlung             5_steam_seite.md (KI-             prüfen (Preis); KI-  Preisfrage als prüfen
+                  2  umsetzen; wirft        widerspricht der       Offenlegung): „Eingestellt:       Text in              nach Fremdtest führen;
+                     Gemini falsche         eigenen Änderung       Max, Pixel, Opa mit               5_steam_seite.md     falls tatsächlich nur Fish
+                     Nennung von            („Im Fremdtest         ElevenLabs, die übrigen           auf Prio A prüfen    Audio vertont wurde,
+                     ElevenLabs vor         Frage 10 stellen und   Figuren mit Fish Audio“;                               ElevenLabs vor Store-
+                                            danach                 Store-Text DE: „(ElevenLabs,                           Start aus
+                                            entscheiden“ =         Fish Audio, ACE-Step)“.
+                                            prüfen). Zudem                                                                5_steam_seite.md
+                                            nennt                                                                         streichen.
+
+                                            5_steam_seite.md
+                                            ElevenLabs
+                                            ausdrücklich;
+                                            Geminis Hinweis
+                                            war am Material
+                                            richtig.
+
+          387 2 prüfen, ohne Prio           umsetzen, Prio A.      1_prolog_und_welt_1.md            umsetzen, Prio A     Kontrast der Kritzelei im
+                                            Welt 1 gehört zur      (Inventar Welt 1, Notizbuch):                          Luftschloss und in der
+                                            Demo, und die          „Satzung, Zettel, Zeugnis                              Nahansicht vor Demo
+                                            Kreidekritzelei muss   und Luftschloss-Kritzelei                              erhöhen.
+                                            in der Nahansicht      müssen in der Nahansicht
+                                            betrachtet werden,     angesehen werden, erst
+                                            sonst fehlt der        dann stehen sie im
+                                            Passwort-Teil im       Notizbuch“.
+                                            Turm.
+                                            Kontrastanhebung
+                                            braucht null
+                                            Neuaufnahmen.
+
+          435 2      berechtigt, prüfen,    umsetzen, Prio B.      1_konzept.md (Dramatische         umsetzen, Prio B     W4_STUD_PIX_0420 und
+                     ohne Prio              Codex stuft den        Ironie): „als Pixel in Welt 4                          0420_2 wie
+                                            Fund als hohes         laut zählt (‚Ei, Mehl, Batterie,                       vorgeschlagen aus
+                                            Risiko ein, weil       Fernbedienung … Moment                                 _sieg() in das zweite
+                                            „Backofen,             mal‘), fällt ihm ein Amboss                            Ansehen der
+                                            Vorheizen“ in der      auf den Kopf“; Finale Stufe 1:                         Fernbedienung
+                                            Pflichtsequenz vor     „Max versteht Weltherrschaft,                          verschieben.
+                                            der Heimkehr die       Opa meint Schokokuchen“.
+                                            Stufe-1-
+                                            Überraschung im
+                                            Finale zerstört;
+                                            Verschieben kostet
+                                            null Aufnahmen
+                                            (Aufwand: S).
+
+3 von 10                                                                                                                                 11.12.2026, 22:11
+Firefox                                                                                                                                             about:blank
+
+                  Art                       Du sagst               Beleg (Zitat mit ID oder        Neue Empfehlung Besserer Vorschlag
+          Nr (1– Tabelle sagt                                      Bildstelle)
+                                                                                                   und Prio          (falls nötig)
+                  5)
+
+          226 2      umsetzen, Prio C       Prio B. Stiller        2_welt_2.md (Der Diskus-        umsetzen, Prio B  Vorschlag
+          230 2,                            Rückfall ohne          Diebstahl): „Anklagen oder                        (UI_W2_DISKUS_VERHOER)
+                                            Rückmeldung bei        einen Ersatz nehmen kann                          auf Prio B hochstufen.
+                  4                         einem der drei         Max erst, wenn er alle vier
+          393 2                             schweren Rätsel        verhört hat und alle acht                         Per Code den R10a-
+          395 3                             von Welt 2 ist kein    Aussagen im Notizbuch                             Hinweis erst nach
+          462 2                             Feinschliff; der UI-   stehen.“                                          W2_CICERO_FORDERUNG
+          388 2,                            Eintrag kostet null                                                      auf Archimedes lenken
+                                            Aufnahmen                                                                (davor Wegweiser zu
+                  3                         (Aufwand: S).                                                            Cicero) oder Archimedes
+                                                                                                                     die Option direkt freigeben
+                     umsetzen, Prio C; nur  Prio B, da R10a        2_welt_2.md (Rätsel 10):        umsetzen, Prio B  lassen; spart DE: 1, EN:
+                     W2_HINT_PIX_1011_2     Pflichträtsel vor dem  „Den Entwurf gibt er heraus,                      1.
+                     neu (DE: 1, EN: 1)     Finaltag ist. Zudem    sobald Cicero das Grab
+                                            deckt eine Änderung    verlangt hat, die Krone (5)                       umsetzen, Prio B
+                                            allein in Stufe 1      geprüft ist und Tag 1 vorbei
+                                            (1011_2) die Stufen    ist.“;                                            Nur Knopf „Ohne
+                                            2 und 3 nicht ab;      0_abhaengigkeiten.md: R5                          Rhythmus spielen“ an der
+                                            eine Code-Lösung       --> R10a, R12 --> R10a.                           Tanzanleitung einbauen.
+                                            spart beide                                                              Falls 0250 doch neu
+                                            Aufnahmen.                                                               vertont wird, mit // teilen:
+                                                                                                                     „Spul zurück, bis alle
+                                            umsetzen, Prio B.                                                        liegen. Dann tritt zwischen
+                                                                                                                     zwei Schlägen, wenn der
+                                            Die Store-Seite wirbt                                                    Zeiger in der Mitte steht. //
+                                                                                                                     Nach zwei Fehlversuchen
+                                            ausdrücklich mit                                                         bietet Flimmer an, die
+                                                                                                                     Zombies abzuschalten.“
+                                            Color                  5_steam_seite.md
+                                            Alternatives;                                                            Opa und Thron ins
+                     prüfen, ohne Prio Ziffern 1 bis 7 hinter (Barrierefreiheit): `Color ja`.                        Anspielungsregister
+                                                                   Alternatives                                      aufnehmen und mit Nr 21
+                                            dem Bedienhilfe-                                                         zur Anwaltsstunde geben;
+                                                                                                                     keine Grafikarbeit.
+                                            Schalter kosten null
+                                                                                                                     Bestehende Aufnahme
+                                            Aufnahmen                                                                W1_HOGG_MAX_0630
+                                                                                                                     unverändert lassen.
+                                            (Aufwand: S).
+
+                     prüfen; optional       Der Textvorschlag      Nr 395 Änderung: „Spul          umsetzen, Prio B
+                     W4_HINT_PIX_0250       sprengt eine           zurück, bis alle liegen. Dann   (nur Code-Knopf,
+                     neu (169 Zeichen DE    einzelne               tritt zwischen zwei Schlägen,   DE: 0, EN: 0)
+                     / 167 Zeichen EN)      Sprechblase ohne       wenn der Zeiger in der Mitte
+                                            // (Maximum in         steht. Nach zwei
+                                            Prolog und Welt 1      Fehlversuchen bietet
+                                            liegt bei 138          Flimmer an, die Zombies
+                                            Zeichen). Zudem        abzuschalten.“ (169
+                                            genügt der Code-       Zeichen);
+                                            Knopf an der           hilfe_pfote_2_welt-1.md:
+                                            Anleitung ganz ohne    längste Zeile
+                                            Neuaufnahme.           W1_HINT_PIX_0730 (138
+                                                                   Zeichen).
+
+                     teilweise, nicht       Empfehlung             1_konzept.md (Überblick):       umsetzen, Prio A
+                     umsetzen; Änderung     widerspricht der       „Opa Konrad ... (Doc Brown      (nur Register-
+                     fordert Nachtrag ins   eigenen Änderung.      trifft Professor Bienlein)“;    Nachtrag)
+                     Register               Opa und der            fehlt in der Tabelle
+                                            Thronsaal              „Rechtscheck der Namen“.
+                                            erscheinen in der
+                                            Demo; der Register-
+                                            Nachtrag für die
+                                            Prio-A-
+                                            Anwaltsstunde darf
+                                            nicht unter „nicht
+                                            umsetzen“
+                                            verschwinden.
+
+                     prüfen, DE: 1, EN:     nicht umsetzen.        1_prolog_und_welt_1.md          nicht umsetzen
+                     1                      Max' bestehende        (Rätsel 6): „Wer falsch wählt,
+                                            Zeile nennt die        wird kurz zu einem braunen
+                                            Blickrichtung bereits  Pilz, und die Flasche steht
+                                            als trockene Pointe;   danach wieder im Regal“;
+                                            eine Fehlwahl kostet   hilfe_pfote_2_welt-1.md,
+                                            nur einen kurzen       W1_HINT_PIX_0622: „Und
+                                            Pilz-Gag, und Stufe    das Fischöl steht rechts
+                                            2 klärt es             neben dem Trank. Rechts
+                                            ausdrücklich. Der      von dir aus.“
+                                            Vorschlag macht die
+                                            Pointe glatter und
+                                            verursacht unnötige
+                                            Neuvertonung.
+
+4 von 10                                                                                                                            11.12.2026, 22:11
+Firefox                                                                                                                                       about:blank
+
+                  Art                       Du sagst               Beleg (Zitat mit ID oder         Neue Empfehlung Besserer Vorschlag
+          Nr (1– Tabelle sagt                                      Bildstelle)
+                                                                                                    und Prio        (falls nötig)
+                  5)
+
+          224 2      umsetzen, Prio C, DE:  nicht umsetzen         hilfe_pfote_2_welt-1.md,         nicht umsetzen  Keine neue Folgeblase
+                     1, EN: 1               (oder Prio A, falls    W1_HINT_PIX_1030: „Gib                           vertonen.
+          229 1,                            man es für wichtig     Grimmzahn den Leuchttrank
+                  2                         hält; Prio C für eine  und unterschreib den Vertrag                     Bestehende Aufnahme
+                                            Demo-Welt ist          mit Ketchup. Oder biete ihm                      W2_HINT_PIX_0622
+          233 2                             inkonsequent). Stufe   mit Zeldina den                                  behalten.
+                                            3 liefert mit Weg B    Hausmeisterposten an. Eins
+          232 2,                            über Zeldina bereits   reicht.“                                         Keine neue Zeile
+                  5                         eine vollständige                                                       W2_HINT_PIX_0336
+                                            Lösung; niemand                                                         anlegen.
+          241 2,                            bleibt stecken.
+                  5                                                                                                 Bestehende Aufnahme
+                     teilweise, umsetzen,   Geschmack, nicht       2_welt_2.md (Die Zeitfähre):     nicht umsetzen  W2_HINT_PIX_0621
+          527 1,     Prio C, DE: 1, EN:     umsetzen. Eine         „Was wächst, gärt oder                           behalten und für alle
+                  5  1                      leichte                verwittert, reist mit der Zeit.                  „Stufe 1/2 zu deutlich“-
+                                            Verallgemeinerung      Was du selbst pflückst,                          Funde eine einheitliche
+                                            in Stufe 2 eines       bleibt. Der Rest ist der Zeit                    Linie ohne Neuvertonung
+                                            freiwilligen Rätsels   egal.“; „6b (Feigen,                             fahren.
+                                            lohnt keine            freiwillig)“.
+                                            Neuaufnahme in                                                          Bestehende Aufnahme
+                                            beiden Sprachen;                                                        W4_HINT_PIX_0390
+                                            Tafel am Fährsteg                                                       behalten.
+                                            und Sanduhr
+                                            erklären die Regel                                                      Urteil auf berechtigt
+                                            eindeutig.                                                              angleichen; wegen
+                                                                                                                    Neuvertonung bewusst
+                     umsetzen, Prio C, DE:  nicht umsetzen.        2_welt_2.md (Rätsel 3):          nicht umsetzen  keine Textänderung.
+                     1, EN: 1               Stufe 3 nennt          Weg A (Kugelschreiber),
+                                            bereits zwei           Weg B (Tinte und
+                                            komplette              Papyrusblatt), Weg D
+                                            Lösungswege            (Sortierende Socke optional);
+                                            (Kugelschreiber und    1_konzept.md: „Pflicht ist
+                                            Tinte); für eine       keiner davon“.
+                                            freiwillige Bonus-
+                                            Abkürzung aus Welt
+                                            1 lohnt keine
+                                            bedingte
+                                            Neuvertonung.
+
+                     berechtigt, umsetzen,  nicht umsetzen;        2_welt_2.md (Rätsel 6):          nicht umsetzen
+                     Prio C, DE: 1, EN:     ungleicher Maßstab     „Freiwillig wie Rätsel 4“;
+                     1                      zu Nr 527. Hier wird   Gegenbeleg
+                                            ein freiwilliges
+                                            Welt-2-Rätsel          hilfe_pfote_2_welt-1.md
+                                            wegen einer zu         (Nr 527): W1_HINT_PIX_1220
+                                            deutlichen Stufe 2     wiederholt inhaltlich 1230.
+                                            neu vertont,
+                                            während dieselbe
+                                            Schwäche bei
+                                            Welt-1-Pflichträtseln
+                                            (Nr 527) liegen
+                                            bleibt.
+
+                     berechtigt, umsetzen,  nicht umsetzen;        Vergleich Nr 241                 nicht umsetzen
+                     Prio C, DE: 1, EN:     derselbe               (W4_HINT_PIX_0390,
+                     1                      Doppelstandard wie     umsetzen C) gegen Nr 527
+                                            bei Nr 232             (W1_HINT_PIX_1220, nicht
+                                            gegenüber Nr 527       umsetzen) und Nr 588
+                                            und Nr 588. Eine zu    (W4_HINT_PIX_0440, nicht
+                                            deutliche Stufe 2      umsetzen).
+                                            blockiert niemanden
+                                            und rechtfertigt
+                                            keine
+                                            Neuaufnahme.
+
+                     Geschmack, nicht       Urteil auf             1_prolog_und_welt_1.md           nicht umsetzen
+                     umsetzen               berechtigt ändern      (Hilfesystem): „1. Stups:
+                                            (Empfehlung bleibt     Pixel lenkt den Blick, ohne
+                                            nicht umsetzen).       etwas zu verraten“;
+                                            W1_HINT_PIX_1220       hilfe_pfote_2_welt-1.md,
+                                            verrät auf Stufe 2     W1_HINT_PIX_1310: „Und du
+                                            alle drei Lösungen,    hast eine Socke voller
+                                            1310 nennt im Stups    Pollen.“
+                                            sofort Pollen und
+                                            Socke; derselbe
+                                            Fund heißt in Nr
+
+5 von 10                                                                                                                           11.12.2026, 22:11
+Firefox                                                                                                                                            about:blank
+
+                  Art                        Du sagst                 Beleg (Zitat mit ID oder      Neue Empfehlung     Besserer Vorschlag
+          Nr (1– Tabelle sagt                                         Bildstelle)                   und Prio            (falls nötig)
+                                             232, 241, 399 und
+                  5)                         401 berechtigt.                                        nicht umsetzen      Reine Doku-Korrekturen
+                                                                                                    (fürs Spiel; Doku   (Nr 225, 242, 546, 560)
+          546 1,     falsch, nicht umsetzen  Urteil auf               2_welt_2.md (Bestleistung):   einheitlich mit Nr  nach einer einheitlichen
+                  5                          teilweise ändern.        „wenn ... der Diskus mit dem  225 und 242         Regel einstufen.
+                                             Geminis Fund             echten Diskus oder der        pflegen)
+                                             stimmt am                Wurfscheibe geworfen                              Vertonung_DE: 2,
+                                             gelieferten Text         wurde“.                       prüfen              Vertonung_EN: 2
+                                             wörtlich; die Tabelle                                                      nachtragen (oder für alle
+                                             bewertet dieselbe                                      prüfen              prüfen-Zeilen eine
+                                             Lage („Doku                                                                einheitliche Zählregel
+                                             veraltet, Code                                                             festlegen).
+                                             stimmt“) in Nr 225
+                                             und Nr 242 als                                                             Auf prüfen umstellen,
+                                             teilweise und                                                              damit der Punkt beim
+                                             umsetzen C.                                                                Hörtest nicht untergeht.
+
+          390 4      prüfen,                 Zählfehler in den        Nr 390 Änderung: „bei
+                     Vertonung_DE: 0,        Folgespalten. Alle       Umsetzung 2 Zeilen DE und
+                     Vertonung_EN: 0,        anderen prüfen-          EN neu“ gegen Spalten
+                     Zeichen_neu: 0          Zeilen mit               Vertonung_DE: 0,
+                                             Textvorschlag (Nr        Vertonung_EN: 0.
+                                             388, 391, 392, 395,
+                                             399 bis 402, 407)
+                                             zählen ihre
+                                             Aufnahmen ein; Nr
+                                             390 unterschlägt
+                                             zwei DE- und zwei
+                                             EN-Aufnahmen.
+
+          598 2      Geschmack, nicht        prüfen. Wenn die         Nr 598 Änderung: „Erst nach
+                     umsetzen                Entscheidung erst        Hörtest von Foto, Lied und
+                                             nach dem Hörtest         Stimme entscheiden.“
+                                             fallen soll, gehört die
+                                             Zeile wie Nr 389,
+                                             408 und 439 in
+                                             prüfen.
+
+          Lücken
+
+          Ort                                Befund                                              Empfehlung Prio Folgen
+
+          Welt 1, R10 und R10b               bergwerk ist laut Weltdaten erst ab R4
+          (weltdaten_2_welt-1.md,
+          0_abhaengigkeiten.md,              erreichbar (erreichbar_ab: R4), doch R10b                     docs/welten/welt-1.yaml (R4
+          hilfe_pfote_2_welt-1.md)
+                                             (raum: bergwerk) verlangt nur benoetigt:                      bei R10b und R10 ergänzen),
+          Welt 1, abstellkammern / R12
+          Smaugi                             [R9] ohne R4; damit gilt Weg B schon vor der                  game/daten/hinweise/
+          (weltdaten_2_welt-1.md,
+          1_prolog_und_welt_1.md,            Troll-Brücke als erreichbar. Zudem nennt                      welt-1.json (R10 ab R4
+          0_abhaengigkeiten.md)
+                                             hilfe_pfote_2_welt-1.md bei R10 als                 umsetzen A öffnen),
+          Store-Seite, KI-Offenlegung
+          (5_steam_seite.md)                 Bedingung offen wenn: R10a, R10b: Da R10                      0_abhaengigkeiten.md neu
+
+                                             mit dem Lösen von R10a oder R10b selbst                       erzeugen; Aufwand S, keine
+
+                                             bereits gelöst ist, sperrt sich der Hinweis selbst            Neuvertonung.
+
+                                             oder bleibt für Spieler stumm, die direkt nach
+
+                                             R4 vor den Goblins stehen.
+
+                                             abstellkammern öffnet nach R11b (benötigt
+
+                                             nur R10). Wer R10 über Weg A (R10a:                           Verhalten in abstellkammern
+
+                                             Leuchttrank und Ketchup) vor R9 löst, betritt                 ohne W1_R09_GELOEST im Spiel
+
+                                             Smaugis Kammer, bevor Zeldina im                              prüfen und sauber abfangen
+
+                                             Luftschloss überhaupt getroffen wurde. Laut         umsetzen  A (fehlende Zeldina samt
+
+                                             1_prolog_und_welt_1.md (Rätsel 12) steht                      Einweihungsdialog
+
+                                             Zeldina dort aber neben Max, Humbert bringt                   berücksichtigen oder klaren
+
+                                             Fondue „für Zeldinas Einweihung“, und der                     Wegweiser zum Luftschloss
+
+                                             Kronleuchter lässt sich ohne R9 nicht abgeben                 setzen); Aufwand M.
+
+                                             (auch die R12-Pfote bleibt zu).
+
+                                             Die deutschen und englischen Store-Entwürfe
+
+                                             in 5_steam_seite.md nennen ElevenLabs bei                     Formular-Angaben und Store-
+
+                                             den Stimmen („ElevenLabs, Fish Audio“) und                    Texte DE/EN in
+
+                                             behaupten in der Vergangenheit, ein                           5_steam_seite.md vor dem
+
+                                             Muttersprachler habe die englische Fassung umsetzen A Einreichen bei Valve an den
+
+                                             geprüft („a native speaker checked it“). Laut Nr              realen Stand angleichen;
+
+                                             683 wurden die Stimmen ausschließlich mit                     Aufwand S, keine
+
+                                             Fish Audio erzeugt, und laut Nr 439 steht die                 Neuvertonung.
+
+                                             Muttersprachler-Prüfung noch aus.
+
+6 von 10                                                                                                                             11.12.2026, 22:11
+Firefox                                                                                                                                            about:blank
+
+          Durchgang 1 (Spiel und Rätsel) ist fertig.
+
+          Response: Zusammenfassung (Nachtrag zu Durchgang 1: Welt 2 bis Finale)
+
+          Die nachgereichten Rätsel-, Weltdaten- und Pfotendateien zu Welt 2 bis Finale bestätigen das Muster aus dem ersten Teil und legen weitere
+          Widersprüche offen. Besonders auffällig ist der direkte Doppelstandard bei identischen Befunden: „Zweimal in der Tasche anklicken“ wird in
+          Welt 2 (Nr 227) mit zwei Neuaufnahmen korrigiert und in Welt 3 (Nr 566) bei identischer Code-Lage als „falsch“ verworfen. Auch bei zu
+          deutlichen Hinweisstufen schwankt die Tabelle ohne feste Linie zwischen „umsetzen C“, „prüfen“ und „nicht umsetzen“. Im Gegenzug stuft sie
+          einen nachweislich sachlich falschen Hinweis auf einem Pflichträtsel (Nr 238) zu niedrig ein und übersieht einen neuen Logikfehler im eigenen
+          Textvorschlag (Nr 400). Dank des Originalwortlauts von W3_HINT_PIX_0760 nehme ich zudem meinen früheren Einwand zur fehlenden
+          Folgezeile in Nr 234 zurück. In den nachgereichten Weltdaten tauchen zwei weitere fehlende Raum-Abhängigkeiten auf, die Hinweise zu
+          unerreichbaren Räumen freischalten.
+
+          Zählung (Durchgang 1 gesamt, aktualisiert)
+
+              • Zustimmung: 123 von 158 Zeilen
+
+              • Abweichungen: 35 Zeilen (8 neu in diesem Nachtrag; 3 aus dem ersten Teil am neuen Material präzisiert oder korrigiert: Nr 230, 234,
+                 391), insgesamt 54 Einzelabweichungen nach Art:
+
+                      ◦ Art 1 (Urteil): 7
+
+                      ◦ Art 2 (Empfehlung und Prio): 26
+
+                      ◦ Art 3 (Vorschlag): 6
+
+                      ◦ Art 4 (Folgen): 3
+
+                      ◦ Art 5 (Abgleich): 12
+
+          Abweichungen (Nachtrag und Korrekturen zu Welt 2 bis Finale)
+
+                  Art                          Du sagst                   Beleg (Zitat mit ID oder         Neue        Besserer Vorschlag
+          Nr (1– Tabelle sagt                                             Bildstelle)                      Empfehlung  (falls nötig)
+                                                                                                           und Prio
+                  5)
+
+          238 2       berechtigt, umsetzen,    Prio B. Sobald R9a         weltdaten_4_welt-3.md:           umsetzen,   Den vorgeschlagenen
+                      Prio C                   offen ist, ist R12         zugangskarte hat herkunft:       Prio B      Wortlaut für
+                  1,                           zwingend gelöst und        R12, R9a hat benoetigt: [R8,                 W3_HINT_PIX_0920 auf
+          391 2,                               der Glückskeks bereits     zugangskarte];                               Prio B hochstufen.
+                                               verbraucht. Ein            hilfe_pfote_4_welt-3.md,
+                  4,                           sachlich falscher          W3_HINT_PIX_0920: „Herr Vier                 Formzusätze aus
+                  5                            Hinweis auf einem          hat eine. Er gibt sie für seine              UI_W3_BUCHSE_*
+                                               Pflichträtsel ist kein     vierte Zutat. Die hast du. Als               streichen, Farbkürzel für
+          230 2,                               bloßer Feinschliff.        Keks.“                                       die Bedienhilfe wählen,
+                  4                                                                                                    W3_HINT_PIX_0740 wie
+                      teilweise, prüfen, ohne  (Präzisierung)             3_welt_3.md (Rätsel 7): „Jede    umsetzen,   vorgeschlagen neu
+          227 1,      Prio                     berechtigt, umsetzen,      Buchse trägt neben ihrer Farbe   Prio B      aufnehmen und
+                  2,                           Prio B. Das Material       auch ihr Symbol, damit das                   3_welt_3.md (Rätsel 7)
+                  5                            bestätigt den Befund       Rätsel bei Farbenblindheit                   sowie 5_steam_seite.md
+                                               vollständig: Die           funktioniert.“;                              anpassen.
+                                               Buchsen tragen             hilfe_pfote_4_welt-3.md,
+                                               dieselben drei Formen      W3_HINT_PIX_0740: „Kreis,                    Per Code den Entwurf bei
+                                               wie die Kabel, womit       Dreieck, Quadrat stehen auf                  Archimedes direkt nach
+                                               der Farbcode aus dem       beidem.“                                     R5 und Tag 1 freigeben
+                                               Turm umgangen wird.                                                     (oder die Pfote vor
+                                               Bei den Folgen fehlt                                                    W2_CICERO_FORDERUNG
+                                               3_welt_3.md neben                                                       auf Cicero lenken). Das
+                                               5_steam_seite.md.                                                       heilt alle drei Stufen und
+                                                                                                                       spart beide
+                      umsetzen, Prio C; nur    (Geschärft am              hilfe_pfote_3_welt-2.md,         umsetzen,   Neuaufnahmen.
+                      W2_HINT_PIX_1011_2       Originaltext) Prio B,      R10a, W2_HINT_PIX_1031: „Hol     Prio B
+                      neu (DE: 1, EN: 1)       und eine reine             den Entwurf in der Werkstatt,                Bestehende Aufnahme
+                                               Änderung an Stufe 1        gib ihn dem Steinmetz am Nil,                W2_HINT_PIX_0232
+                                               reicht nicht. Auch Stufe   nimm den frischen Stein. Dann                behalten, da sowohl
+                                               3 schickt den Spieler      geht es ums Alter.“                          Doppelklick als auch das
+                                               direkt zu Archimedes,
+                                               ohne Ciceros
+                                               Forderung zu nennen;
+                                               wer R10a früh anklickt,
+                                               scheitert selbst mit der
+                                               Lösungsstufe.
+
+                      teilweise, umsetzen,     Geschmack, nicht           hilfe_pfote_3_welt-2.md,         nicht
+                      Prio C, DE: 1, EN: 1;    umsetzen. Die              W2_HINT_PIX_0232: „Klick ihn     umsetzen
+                      behauptet „hängt         Prämisse stimmt am         dafür in der Tasche zweimal
+                      davon sonst kein         Material nicht, weil Welt  an.“; Gegenbeleg
+
+7 von 10                                                                                                               11.12.2026, 22:11
+Firefox                                                                                                                                             about:blank
+
+                  Art                         Du sagst                  Beleg (Zitat mit ID oder        Neue            Besserer Vorschlag
+          Nr (1– Tabelle sagt                                           Bildstelle)                     Empfehlung      (falls nötig)
+                                                                                                        und Prio
+                  5)                                                                                                    Ziehen auf Figuren
+                                              3 genau dieselbe          hilfe_pfote_4_welt-3.md,                        funktionieren (spart DE:
+                         Rätsel ab“           Formulierung              W3_HINT_PIX_0360: „Zweimal                      1, EN: 1).
+                                              verwendet. Zudem          in der Tasche anklicken, dann
+                                              widerspricht die          ist sie geschluckt.“                            Urteil an Nr 227
+                                              Empfehlung direkt Nr                                                      angleichen und beide
+                                              566, wo identische                                                        Fälle einheitlich ohne
+                                              Technik und Wortwahl                                                      Neuvertonung belassen.
+                                              als „falsch“ abgewiesen
+                                              werden.                                                                   archivband in _kampf
+                                                                                                                        Schritt 2 direkt als Alias
+          566 1,     falsch, nicht umsetzen   Urteil auf teilweise      hilfe_pfote_4_welt-3.md,        nicht           für
+                  5                           oder Geschmack            W3_HINT_PIX_0360: „Nimm die     umsetzen        splitscreen_adapter
+                                              ändern (Empfehlung        rote. Zweimal in der Tasche                     umsetzen.
+                                              bleibt nicht              anklicken, dann ist sie
+                                              umsetzen). Geminis        geschluckt.“                                    Falls neu vertont wird: DE
+                                              Zitat steht wörtlich in                                                   „Der Agent will Beweise
+                                              der Pfote, und die                                                        für Kontakt mit der
+                                              Tabelle bewertet genau                                                    anderen Seite. Oder
+                                              dieselbe Lage in Nr                                                       jemanden, der aussieht
+                                              227 als echten Fehler.                                                    wie ein Kollege.“ EN „The
+                                                                                                                        agent wants proof of
+          398 2      teilweise, prüfen, ohne  umsetzen, Prio B.         4_welt_4.md (Rätsel 13): „Max   umsetzen,       contact with the other
+                     Prio                     Sowohl das                legt das Archivband aus dem     Prio B          side. Or someone who
+                                              Rätseldokument als        Keller (12) ein“;                               looks like a colleague.“
+                                              auch Pfote Stufe 3        hilfe_pfote_5_welt-4.md,
+                                              nennen das Band           W4_HINT_PIX_0510: „Pause,                       Bestehende Aufnahme
+                                              ausdrücklich für Schritt  Adapter mit Band, Stumm,                        W3_HINT_PIX_0750
+                                              2. Ein Alias für das      Untertitel, Sendersuchlauf.“                    behalten (spart DE: 1,
+                                              Archivband im Code                                                        EN: 1); Begründung zu
+                                              kostet unter 15 Minuten                                                   0760 an Nr 391
+                                              und null                                                                  anpassen.
+                                              Neuaufnahmen.
+                                                                                                                        Bestehende Aufnahme
+          400 3      teilweise, prüfen, DE:   Der Vorschlag behebt      weltdaten_5_welt-4.md: R8       prüfen (oder    W4_HINT_PIX_0130
+                     1, EN: 1; Vorschlag      den eigenen Befund        hat benoetigt_eins_von:         per Code        behalten.
+                     fragt „Wer hat dir       nicht. Ist R8 über        [R7, sonnenbrille];             ohne R7
+                     zuletzt von drüben       sonnenbrille vor R7       hilfe_pfote_5_welt-4.md,        direkt auf die  Bestehende Aufnahme
+                     geantwortet?“            offen, hat im Spukhaus    W4_HINT_PIX_0310: „Der          Sonnenbrille    W4_HINT_PIX_0480
+                                              noch niemand von          Agent will Beweise für Kontakt  verweisen)      behalten.
+                                              drüben geantwortet; die   mit der anderen Seite. Du
+                                              neue Frage setzt R7       hattest gerade welchen.“
+                                              weiterhin voraus.
+
+          234 2,     teilweise, umsetzen,     (Korrektur zu Teil 1)     hilfe_pfote_4_welt-3.md,        nicht
+                  5  Prio C; 0760 bleibt                                W3_HINT_PIX_0760: „Als ich:     umsetzen
+                     wegen „Buchse Rot        W3_HINT_PIX_0760          Kabel mit Kreis in die rote
+                     (Kreis)“                 nennt Kabelform und       Buchse, Dreieck in die grüne,   nicht
+                                              Buchsenfarbe bereits      Quadrat in die gelbe.“;         umsetzen
+                                              beide und bleibt auch     W3_HINT_PIX_0750: „Kreis zu
+                                              nach Nr 391 brauchbar;    Rot, Dreieck zu Grün, Quadrat   nicht
+                                              mein früherer Folge-      zu Gelb.“                       umsetzen
+                                              Einwand entfällt. Die
+                                              Begründung
+                                              widerspricht aber
+                                              weiter Nr 391, und für
+                                              0750 gilt derselbe
+                                              Maßstab wie in Nr 527.
+
+          399 2,     berechtigt, prüfen, DE:  nicht umsetzen. Ein zu    hilfe_pfote_5_welt-4.md,
+                  5  1, EN: 1                 deutlicher Stups          W4_HINT_PIX_0130: „Der
+                                              blockiert niemanden       Erzähler hat gesagt, wie lange
+                                              und wird in Welt 1 (Nr    er das durchhält. Zwanzig
+                                              527, 528) und Welt 4      Sekunden. Dann liegt er.“
+                                              (Nr 588) ebenfalls ohne
+                                              Neuvertonung
+                                              belassen.
+
+          401 2,     berechtigt, prüfen, DE:  nicht umsetzen.           hilfe_pfote_5_welt-4.md,
+                  5  1, EN: 1                 Derselbe                  W4_HINT_PIX_0480: „Untertitel
+                                              Doppelstandard wie in     auf die Dame: 1988. Code
+                                              Nr 232, 241 und 399       tippen, dann kommen die
+                                              gegenüber Nr 527 und      beiden Schränke, und für die
+                                              588: Eine zu deutliche    hast du Pause.“
+                                              Stufe 2 rechtfertigt
+                                              keine Neuaufnahme.
+
+8 von 10                                                                                                                11.12.2026, 22:11
+Firefox                                                                                                                                           about:blank
+
+                  Art                    Du sagst                  Beleg (Zitat mit ID oder              Neue        Besserer Vorschlag
+          Nr (1– Tabelle sagt                                      Bildstelle)                           Empfehlung  (falls nötig)
+                                                                                                         und Prio
+                  5)
+
+          402 2,     teilweise, prüfen,  nicht umsetzen. Im        4_welt_4.md (Rätsel 13):              nicht       Keine
+                  3  Aufwand: M, DE: 2,  Bosskampf gegen           „Jede falsche Taste bekommt           umsetzen    kampfschrittabhängige
+                     EN: 2               Zappmann gibt es kein     eine Reaktion, die sagt, was                      Logik und keine vier
+                                         Scheitern, und jede       fehlt ... Scheitern gibt es nicht.“;              neuen Aufnahmen
+                                         falsche Taste erklärt     hilfe_pfote_5_welt-4.md,                          anlegen.
+                                         sofort, was fehlt.        W4_HINT_PIX_0510: „Falsche
+                                         Zudem decken die          Tasten kosten nichts, außer
+                                         vorgeschlagenen zwei      dass er sich bedankt.“
+                                         Zwischenzeilen nur
+                                         Schritt 3 und 5 von fünf
+                                         Kampfschritten ab.
+
+          Lücken (Nachtrag: Funde 4 und 5 von 5 für Durchgang 1)
+
+          Ort                            Befund                                              Empfehlung Prio Folgen
+
+          Welt 4, R13 Intendant          zappmanns_studio ist laut Weltdaten erst ab R12
+          Zappmann
+          (weltdaten_5_welt-4.md,        erreichbar (erreichbar_ab: R12), doch R13
+          hilfe_pfote_5_welt-4.md,
+          0_abhaengigkeiten.md)          führt R12 (bzw. R12b) nicht unter benoetigt auf
+
+          Welt 2, R9 Konter sammeln      (benoetigt: [R7, billig_fernbedienung,                                    docs/welten/welt-4.yaml
+          (weltdaten_3_welt-2.md,
+          hilfe_pfote_3_welt-2.md,       taste_pause, splitscreen_adapter,                                         (R12 bei R13 ergänzen), game/
+          0_abhaengigkeiten.md)
+                                         archivband, taste_stumm,                                                  daten/hinweise/
+                                         taste_untertitel, taste_sendersuchlauf]).
+                                                                                             umsetzen B welt-4.json aktualisieren,
+                                         Da archivband im ab R11 offenen
+                                                                                                                   0_abhaengigkeiten.md neu
+                                         kellerarchiv liegt und taste_sendersuchlauf
+                                                                                                                   erzeugen; Aufwand S, keine
+                                         aus R11 stammt, sind nach R11 (mit R3, R7, R8)
+                                                                                                                   Neuvertonung.
+                                         sämtliche Voraussetzungen von R13 erreichbar.
+
+                                         Die Hilfe-Pfote kann damit vor R12a und R12b den
+
+                                         Endkampf samt Sofa-Angebot und Tastenfolge
+
+                                         verraten.
+
+                                         R8 (Sphinx) darf ausdrücklich vor R1 (Krokodil-                           docs/welten/welt-2.yaml
+
+                                         Fähre) gelöst werden (benoetigt: []). R9 spielt                           (R1 bei R9 ergänzen), game/
+
+                                         aber auf der agora, die erst ab R1 erreichbar ist                         daten/hinweise/
+
+                                         (erreichbar_ab: R1), verlangt jedoch nur            umsetzen B welt-2.json aktualisieren,
+
+                                         benoetigt: [R8, schriftrolle] ohne R1.                                    0_abhaengigkeiten.md neu
+
+                                         Wer die Sphinx vor der Fähre löst, schaltet damit                         erzeugen; Aufwand S, keine
+
+                                         R9 in der Hilfe-Pfote frei und erhält Hinweise auf                        Neuvertonung.
+
+                                         die unerreichbare Agora.
+
+          Durchgang 1 (Spiel und Rätsel, vollständig samt Welt 2 bis Finale) ist fertig.
+
+          Response: Zusammenfassung (Abschlussnachtrag zu Durchgang 1: Finale)
+
+          Die beiden fehlenden Finaldateien bestätigen fast alle Urteile der Tabelle zum Finale, legen aber zwei handwerkliche Lücken in den eigenen
+          Änderungsvorschlägen frei. Bei Nr 246 streicht die Tabelle zwar den Geburtstagsspoiler aus Stufe 1, zieht jedoch mit Stufe 3 exakt denselben
+          Spoiler auf Stufe 2 vor. Bei Nr 243 übersieht der Codevorschlag den Schalter FI_ROBOTER_DA, sodass Pixel vor dem Hilferuf auf einen Roboter
+          zeigt, der den Dachboden noch gar nicht betreten hat. Die übrigen Finaleinträge (insbesondere Nr 81, 82, 242, 244, 247 und 590 bis 595)
+          decken sich mit dem Wortlaut der Hilfe-Pfote und den Weltdaten. Damit ist Durchgang 1 vollständig gegen das gesamte Material geprüft.
+
+          Zählung (Durchgang 1 gesamt, endgültig)
+
+              • Zustimmung: 121 von 158 Zeilen
+              • Abweichungen: 37 Zeilen (2 neu in diesem Nachtrag: Nr 246 und Nr 243), insgesamt 58 Einzelabweichungen nach Art:
+
+                      ◦ Art 1 (Urteil): 7
+                      ◦ Art 2 (Empfehlung und Prio): 27
+                      ◦ Art 3 (Vorschlag): 8
+                      ◦ Art 4 (Folgen): 4
+                      ◦ Art 5 (Abgleich): 12
+
+          Abweichungen (Nachtrag Finale)
+
+          Nr Art Tabelle sagt            Du sagst                  Beleg (Zitat mit ID oder              Neue        Besserer Vorschlag
+                  (1–                                              Bildstelle)
+                                                                                                         Empfehlung (falls nötig)
+
+9 von 10                                                                                                                            11.12.2026, 22:11
+Firefox                                                                                                                                        about:blank
+
+           5)                                                                                               und Prio
+
+           246 3,     teilweise, umsetzen,  Der Vorschlag behebt den     hilfe_pfote_6_finale.md,           umsetzen,  Auch aus
+                   4  Prio C;               eigenen Befund nicht und     F2, FI_HINT_PIX_0220:              Prio C     FI_HINT_PIX_0220
+                                            übersieht                    „Benutz die Fundkiste und nimm                den mittleren Satz
+                      FI_HINT_PIX_0200      FI_HINT_PIX_0220. Auch       die Tüte mit. Den Rest erledigt               „Den Rest erledigt der
+                      streichen, 0210 wird  0220 verrät den Geburtstag   der Geburtstag. Ich schaue                    Geburtstag.“ per
+                      Stufe 1, 0220 wird    vor Opas Geständnis; das     dabei weg.“                                   Audioschnitt entfernen
+                      Stufe 2 und 3         Aufrücken auf Stufe 2 zieht                                                (neuer Text: „Benutz
+                                            den Spoiler sogar vor.                                                     die Fundkiste und
+                                                                                                                       nimm die Tüte mit. Ich
+           243 2,     berechtigt,           Prio B, da eine falsche      weltdaten_6_finale.md:             umsetzen,  schaue dabei weg.“)
+                   3  umsetzen, Prio C;     Zustandsmeldung auf          eigener Schalter                   Prio B     oder F2 allein mit
+                      0160 nur nach         einem Pflichtschritt im      FI_ROBOTER_DA („Modell 08/15                  FI_HINT_PIX_0210
+                      gelöstem F1b, davor   Finale null Neuaufnahmen     ist gekommen (nur mit                         betreiben.
+                      beim Löffelversuch    kostet. Zudem übersieht der  W3_FREUND_0815)“);
+                                            Vorschlag den Schalter       hilfe_pfote_6_finale.md,                      FI_HINT_PIX_0080
+                      FI_HINT_PIX_0080      FI_ROBOTER_DA: Prüft         FI_HINT_PIX_0080: „Hier steht                 beim Löffelversuch nur
+                      abspielen             gegenstand_ofentuer wie      ein Roboter, der Türen hält, seit             ausspielen, wenn
+                                            bisher nur                   er gebaut wurde.“                             FI_ROBOTER_DA
+                                            W3_FREUND_0815, meldet                                                     gesetzt und F1b offen
+                                            auch FI_HINT_PIX_0080                                                      ist; vor dem Hilferuf
+                                            vor dem Hilferuf fälschlich                                                normal ablehnen.
+                                            einen anwesenden Roboter.
+
+           Lücken
+
+           Keine weiteren Lücken (das Kontingent von fünf Lücken für Durchgang 1 ist ausgeschöpft; hilfe_pfote_6_finale.md und
+           weltdaten_6_finale.md zeigen über Nr 243 und Nr 246 hinaus keine neuen schweren Spielfehler).
+
+           Durchgang 1 (Spiel und Rätsel, komplett) ist fertig.
+
+10 von 10                                                                                                                       11.12.2026, 22:11
+
