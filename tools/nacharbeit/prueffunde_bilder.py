@@ -505,6 +505,163 @@ def nr_68():
         a[..., :3][sel] = np.asarray(Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB"))[sel]
 
 
+def nr_47():
+    """Testkammer 2 (beide Fassungen): Kritzelei und Regeltafel bestanden nur aus Wellen und Punkten. Jetzt steht
+    links neben der Kritzelei ein eigenes Zeichen (Torte mit drei Kerzen, die Kuchenbotschaft) und oben auf der
+    Regeltafel eine große fette 3 (Regel 3). Wortlaut weiter über die Nahansicht."""
+    torte = ["...k...k...k...",
+             "...k...k...k...",
+             "..kkk.kkk.kkk..",
+             ".kkkkkkkkkkkkk.",
+             ".k...........k.",
+             ".k.k.k.k.k.k.k.",
+             ".kk.k.k.k.k.kk.",
+             ".k...........k.",
+             ".kkkkkkkkkkkkk.",
+             ".k...........k.",
+             ".k...........k.",
+             "kkkkkkkkkkkkkkk"]
+    drei = ["kkkkkk", "kkkkkk", "....kk", "..kkkk", "..kkkk", "....kk", "....kk", "kkkkkk", "kkkkkk"]
+    for name in ("w3_bg_testkammer_2_v02", "w3_bg_testkammer_2_laser_gestoert_v02"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        papier = tuple(int(v) for v in a[237, 360, :3])
+        a[236:247, 358:375, :3] = papier
+        farben = {"k": (19, 21, 35)}
+        _muster(a, 360, 237, drei, farben)
+        _muster(a, 368, 241, ["kkkkk"], farben)
+        _muster(a, 272, 226, torte, farben)
+
+
+def nr_50():
+    """Zappmanns Studio, Applausschild: die Leuchtfläche war leer, „Applaus aus“ änderte nur einen Streifen. Jetzt
+    zeigt die rote Fläche zwei klatschende Hände mit Schwunglinien (kein Wort, DE und EN gleich); in den beiden
+    Applaus-aus-Fassungen ist das ganze Schild samt Händen dunkel (aus dem Grundbild, Helligkeit × 0,42)."""
+    haende = ["..k.k.k.....k.k.k..",
+              ".khkhkhk...khkhkhk.",
+              ".khhhhhhk.khhhhhhk.",
+              "..khhhhhhkhhhhhhk..",
+              "kk.khhhhhkhhhhhk.kk",
+              "khkkhhhhhkhhhhhkkhk",
+              ".khhhhhhkkkhhhhhhk.",
+              "..khhhhk...khhhhk..",
+              "...khhk.....khhk...",
+              "....kk.......kk...."]
+    linien = {(-4, 1): 1, (-5, 4): 1, (-4, 7): 1, (21, 1): 1, (22, 4): 1, (21, 7): 1}
+    farben = {"k": (120, 40, 44), "h": (255, 240, 196)}
+    x0, y0 = 444, 110
+    leuchtend = {}
+    for name in ("w4_bg_zappmanns_studio_v01", "w4_bg_zappmanns_studio_quote_rot_v01"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        _muster(a, x0, y0, haende, farben)
+        for (dx, dy) in linien:
+            a[y0 + dy, x0 + dx:x0 + dx + 2, :3] = (255, 220, 120)
+        leuchtend[name] = a
+    for aus, an in (("w4_bg_zappmanns_studio_applaus_aus_v01", "w4_bg_zappmanns_studio_v01"),
+                    ("w4_bg_zappmanns_studio_applaus_aus_quote_rot_v01", "w4_bg_zappmanns_studio_quote_rot_v01")):
+        a = bild(f"game/grafik/hintergruende/{aus}.png")
+        schild = leuchtend[an][103:126, 418:489, :3].astype(float)
+        a[103:126, 418:489, :3] = (schild * 0.42).astype(np.uint8)
+
+
+def nr_59():
+    """Essigkrug aus der Werkstatt und Traubensaftkrug aus der Palastküche waren pixelgleich. Der Werkstattkrug
+    (essigkrug_*, alle drei Zustände) bekommt ein bleibendes weißes Band um den Hals (zwei Zeilen hell, eine
+    Schattenzeile darunter, nur auf Tonpixeln, der Umriss bleibt)."""
+    for zustand in ("essig", "wein", "traubensaft"):
+        a = bild(f"game/grafik/gegenstaende/essigkrug_{zustand}.png")
+        for y, farbe in ((8, (244, 240, 226)), (9, (244, 240, 226)), (10, (196, 188, 172))):
+            zeile = a[y, 8:17]
+            ton = (zeile[:, 3] > 0) & (zeile[:, :3].astype(int).sum(1) > 300)
+            zeile[ton, :3] = farbe
+
+
+def nr_61():
+    """Fladen roh: sah aus wie der Fladen mit Datteln. Zwei klar getrennte helle Zwiebelringe (hell lila-weiß, unten
+    rechts ein Schattenton) liegen jetzt in den freien Teigflächen rechts. Am Fladen mit Kruste ist die Kerbe im
+    linken Rand (Zeilen 14 bis 17) mit dem Krustenrand darunter geschlossen."""
+    a = bild("game/grafik/gegenstaende/fladen_roh.png")
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    for cx, cy in ((34.5, 9.5), (34.0, 25.0)):
+        r = np.hypot(xx - cx, yy - cy)
+        rand = (r > 2.5) & (r <= 3.3) & (a[..., 3] > 0)
+        ring = (r >= 1.5) & (r <= 2.5) & (a[..., 3] > 0)
+        a[rand, :3] = (138, 92, 146)
+        a[ring, :3] = (246, 236, 250)
+    k = bild("game/grafik/gegenstaende/fladen_mit_kruste.png")
+    k[14:18, 0:8] = k[21, 0:8]
+
+
+QUELLEN_GEMINI = R / "tools/nacharbeit/quellen/gemini_bilder"
+
+
+def _gemini_einbau(a, name, kasten, maske_kasten, grund=None, schwelle=60):
+    """Gemini-Nachmalung eines Ausschnitts einsetzen (Quelle schon auf Ausschnittgröße verkleinert, siehe
+    docs/ki-protokoll.csv, Freigabe grafik-animation-gemini): auf die Farben des Bilds rechnen, nur Pixel, die
+    sich deutlich ändern, im Maskenkasten (geschlossen, Löcher gefüllt, kleine Flecken weg) übernehmen.
+    grund: Bild, gegen das verglichen wird (sonst a selbst)."""
+    from scipy import ndimage
+    x0, y0, x1, y1 = kasten
+    grund = a if grund is None else grund
+    t = grund[y0:y1, x0:x1, :3].astype(float)
+    g = np.asarray(Image.open(QUELLEN_GEMINI / f"{name}.png").convert("RGB")).astype(float)
+    pal = np.unique(grund[..., :3].reshape(-1, 3), axis=0).astype(float)
+    q = g.reshape(-1, 3)
+    idx = np.concatenate([((q[i:i + 4000, None, :] - pal[None]) ** 2).sum(-1).argmin(1) for i in range(0, len(q), 4000)])
+    gq = pal[idx].reshape(g.shape).astype(np.uint8)
+    m = np.abs(gq.astype(int) - t.astype(int)).sum(2) > schwelle
+    mb = np.zeros_like(m)
+    bx0, by0, bx1, by1 = maske_kasten
+    mb[by0 - y0:by1 - y0, bx0 - x0:bx1 - x0] = True
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m & mb, iterations=2))
+    lab, n = ndimage.label(m)
+    if n:
+        groesse = ndimage.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, 1 + np.nonzero(groesse >= 8)[0])
+    m = ndimage.binary_dilation(m, iterations=1) & mb
+    teil = a[y0:y1, x0:x1]
+    if grund is not a:
+        teil[..., :3] = grund[y0:y1, x0:x1, :3]
+    teil[..., :3][m] = gq[m]
+
+
+def nr_40():
+    """Spukhaus-Halle: der grüne Bodennebel rechts begann an einer senkrechten Kante und endete waagerecht. Gemini
+    hat die Kanten durch versetzte Nebelballen ersetzt und den Boden fortgesetzt; übernommen nur im Bodenbereich."""
+    a = bild("game/grafik/hintergruende/w4_bg_spukhaus_halle_v01.png")
+    _gemini_einbau(a, "40_spukhaus", (320, 160, 640, 340), (320, 205, 640, 340))
+
+
+def nr_45():
+    """Kühlung getaut: die langen Eiszapfen vorn blieben fast gleich. Die drei längsten in der Mitte sind jetzt kürzer,
+    darunter ein Tropfen (Gemini, nur der Zapfensaum der Front)."""
+    a = bild("game/grafik/hintergruende/w3_bg_kuehlung_taut_v02.png")
+    _gemini_einbau(a, "45_kuehlung", (230, 120, 422, 228), (262, 128, 365, 205))
+
+
+def nr_46():
+    """Friedhof, Tor offen: dunkle Streben füllten den Durchlass, die Tanzfläche wich von graeber_offen ab. Jetzt ist
+    graeber_offen die Grundplatte; eingesetzt sind nur die nach außen aufgeklappten Torflügel und ein heller
+    Steinweg dahinter (Gemini)."""
+    grund = bild("game/grafik/hintergruende/w4_bg_friedhof_graeber_offen_v01.png")
+    a = bild("game/grafik/hintergruende/w4_bg_friedhof_tor_offen_v01.png")
+    a[..., :3] = grund[..., :3]
+    _gemini_einbau(a, "46_friedhof", (224, 100, 416, 208), (250, 100, 400, 208), grund=grund.copy())
+
+
+def nr_48():
+    """Kellerarchiv: Bänder, Kabel und Kassetten hatten dieselbe Kontur. Zwei Spulen mit Nabe und eine Kassette mit
+    heller Außenkante liegen jetzt vorn, die übrigen Bänder eine Stufe dunkler (Gemini, nur der Behälterinhalt)."""
+    a = bild("game/grafik/hintergruende/w4_bg_kellerarchiv_v01.png")
+    _gemini_einbau(a, "48_kellerarchiv", (200, 140, 440, 320), (225, 165, 425, 250))
+
+
+def nr_67():
+    """Laboreingang offen: das Türblatt der Tresortür fehlte, nur der Ring blieb. Das aufgeschwungene Türblatt steht
+    jetzt rechts neben dem Ring an der Wand, mit Scharnieren am Ring (Gemini); der Serverschrank dahinter bleibt."""
+    a = bild("game/grafik/hintergruende/w3_bg_laboreingang_offen_v02.png")
+    _gemini_einbau(a, "67_laboreingang", (230, 90, 550, 270), (395, 90, 550, 270))
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
