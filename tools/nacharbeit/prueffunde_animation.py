@@ -1434,6 +1434,44 @@ def nr_1195():
     _gemini_bild("gerd_glueck", "rad_drehen", 2)
 
 
+def _schilder(c):
+    """Weiße Preisschilder (kleine, hohe weiße Flächen unterhalb der Schultern) als (x0, y0, x1, y1)."""
+    weiss = (c[..., 3] > 0) & (c[..., :3].astype(int).min(2) > 225)
+    lab, n = ndimage.label(weiss)
+    aus = []
+    for sl in ndimage.find_objects(lab):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if 5 <= h <= 14 and 2 <= w <= 7 and h > w and sl[0].start > 50:
+            aus.append((sl[1].start, sl[0].start, sl[1].stop - 1, sl[0].stop - 1))
+    return aus
+
+
+def nr_52():
+    """Gerd Glück (mit Nr 1242): Das Preisschild schwebte mit Lücke unter Hand und Ärmel, in praesentieren hing ein
+    zweites Schild unter der offenen Hand. Neu: in jedem Bild ein dunkelvioletter Faden von der oberen Schildkante
+    senkrecht bis zum Ärmel bzw. zur Hand darüber (Lücke bis 14 px); das zweite Schild in praesentieren fällt weg."""
+    b = bogen("gerd_glueck")
+    FADEN = (100, 42, 144, 255)
+    for an, d in b.d["animationen"].items():
+        for i in range(d["bilder"]):
+            c = b.get(an, i)
+            for x0, y0, x1, y1 in _schilder(c):
+                if an == "praesentieren" and x0 > 110:
+                    blk = c[y0 - 2:y1 + 3, x0 - 2:x1 + 3]
+                    blk[...] = 0
+                    continue
+                x = (x0 + x1) // 2
+                y = y0 - 1
+                while y > 0 and c[y, x, 3] > 0 and y >= y0 - 2:   # Umriss des Schilds überspringen
+                    y -= 1
+                luecke = 0
+                while y - luecke > 0 and c[y - luecke, x, 3] == 0:
+                    luecke += 1
+                if 1 <= luecke <= 14:
+                    c[y - luecke + 1:y + 1, x] = FADEN
+            b.put(an, i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
