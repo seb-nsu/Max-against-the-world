@@ -831,6 +831,134 @@ def nr_1223():
     b = bogen("dr_werbepause")
     b.put("handy_nehmen", 2, _gespiegelt_auf(b.get("handy_nehmen", 1), b.get("handy_nehmen", 2)))
 
+def nr_1102():
+    """Herr Vier kochen_strahlend: unter dem Topf wuchs in Bild 2 ein drittes Bein. Unterhalb der Topfkante Bild 1
+    übernehmen (Bild 2 steht 10 px weiter links)."""
+    b = bogen("herr_vier")
+    c1, c2 = b.get("kochen_strahlend", 1), b.get("kochen_strahlend", 2)
+    ab = 147
+    c2[ab:] = 0
+    c2[ab:, :b.W - 10] = c1[ab:, 10:]
+    b.put("kochen_strahlend", 2, c2)
+
+
+def nr_1110():
+    """Herr Vier kochen_weinend: dunkle Herdplatte unter dem getragenen Topf in Bild 2 entfernen."""
+    b = bogen("herr_vier")
+    c = b.get("kochen_weinend", 2)
+    c[130:133, 96:] = 0
+    schuerze = 60
+    for y in range(133, 142):
+        c[y, 56:schuerze + 1] = c[143, 56:schuerze + 1]
+        c[y, schuerze + 1:] = 0
+    topf = [x for x in range(schuerze + 2, b.W) if c[128, x, 3] > 0]
+    c[133, topf[1:-1]] = (18, 13, 22, 255)   # Bodenkante des Topfs, Ecken rund
+    c[129:134, topf[-1]:] = 0
+    b.put("kochen_weinend", 2, c)
+
+
+
+_PH = {"robe": (90, 105, 136), "haar": (192, 203, 220), "weiss": (255, 255, 255), "gelb": (254, 231, 97),
+       "haut": (228, 166, 114), "innen": (62, 39, 49), "holz": (115, 62, 57), "hell": (184, 111, 80)}
+
+
+def _gleich(c, farbe):
+    return (c[..., :3] == farbe).all(-1) & (c[..., 3] > 0)
+
+
+def _ring_ellipse(c):
+    """Achsparallele Ellipse durch den hellen Innenring des Fasses (größte Hautfarben-Fläche nach Höhe)."""
+    lab, n = ndimage.label(_gleich(c, _PH["haut"]))
+    hoehe = [sl[0].stop - sl[0].start for sl in ndimage.find_objects(lab)]
+    ys, xs = np.nonzero(lab == int(np.argmax(hoehe)) + 1)
+    p, q, r, t = np.linalg.lstsq(np.c_[xs ** 2, ys ** 2, xs, ys], np.ones(len(xs)), rcond=None)[0]
+    cx, cy = -r / (2 * p), -t / (2 * q)
+    k = 1 + p * cx * cx + q * cy * cy
+    return cx, cy, np.sqrt(k / p), np.sqrt(k / q)
+
+
+def _fass_figur(c, ell):
+    """Maske des Philosophen in einem Fassbild: Figurfarben samt Umriss, innerhalb der Öffnung auch
+    Schattentöne der Haut; der Fassring selbst bleibt draußen."""
+    cx, cy, a, bb = ell
+    yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+    rr = np.sqrt(((xx - cx) / a) ** 2 + ((yy - cy) / bb) ** 2)
+    innen = rr < 1 - 3.0 / min(a, bb)
+    rand = np.abs(rr - 1) <= 4.0 / min(a, bb)
+    kern = np.zeros(c.shape[:2], bool)
+    for f in ("robe", "haar", "weiss", "gelb", "haut"):
+        kern |= _gleich(c, _PH[f])
+    kern &= ~rand
+    m = ndimage.binary_dilation(kern, iterations=1) & (c[..., 3] > 0) & ~rand
+    hinten = _gleich(c, _PH["innen"]) | _gleich(c, _PH["holz"]) | _gleich(c, _PH["hell"])
+    m |= innen & (c[..., 3] > 0) & ndimage.binary_dilation(kern, iterations=2) & ~hinten
+    loch = ndimage.binary_fill_holes(m) & ~m
+    ll, nn = ndimage.label(loch)
+    for k in range(1, nn + 1):
+        if (ll == k).sum() <= 40:
+            m[ll == k] = True
+    lab, n = ndimage.label(m)
+    behalten = np.zeros_like(m)
+    for k in range(1, n + 1):
+        t = lab == k
+        if (t & _gleich(c, _PH["robe"])).sum() > 20 or (t & _gleich(c, _PH["haar"])).sum() > 20 or (t & innen).sum() > 15:
+            behalten |= t
+    return behalten
+
+
+def nr_1018():
+    """Philosoph: Das Fass wechselte in jeder Geste Form und Helligkeit (auch Nr 1003, 1055). Jetzt steht in allen
+    Gestenbildern das Fass aus dem Ruhebild; nur die Figur kommt aus dem jeweiligen Bild (an Füßen und Robenmitte
+    ausgerichtet). In laterne_putzen 2 und 3 hält er den Laternenkasten aus Bild 1 zwischen den Fingern."""
+    b = bogen("philosoph")
+    S = b.get("idle", 0)
+    yy, xx = np.mgrid[0:b.H, 0:b.W]
+    oeffnung = ((xx - 114) / 33.0) ** 2 + ((yy - 68) / 58.0) ** 2 <= 1
+    fass = ((xx - 114) / 42.0) ** 2 + ((yy - 68) / 67.0) ** 2 <= 1
+    ruhe_ell = (114, 68, 36, 61)
+    fS = _fass_figur(S, ruhe_ell)
+    # leeres Fass: Öffnung dunkel, Zeigehand und Füße über dem Rand durch das Holz darüber/darunter ersetzen
+    leer = S.copy()
+    leer[oeffnung] = (*_PH["innen"], 255)
+    weg = fS.copy()
+    weg[40:63, 138:] |= S[40:63, 138:, 3] > 0
+    for f in ("robe", "haar", "haut", "weiss", "gelb"):
+        weg |= _gleich(S, _PH[f]) & fass
+    weg &= ~oeffnung
+    for y, x in zip(*np.nonzero(weg)):
+        if not fass[y, x]:
+            leer[y, x] = 0
+            continue
+        for d in range(1, 12):
+            q = [y2 for y2 in (y - d, y + d) if 0 <= y2 < b.H and not weg[y2, x] and not oeffnung[y2, x]]
+            if q:
+                leer[y, x] = S[q[0], x]
+                break
+    robe_x = np.nonzero(_gleich(S, _PH["robe"]) & fS)[1].mean()
+    fuss_y = np.nonzero(fS)[0].max()
+    sonder = {("laterne_putzen", 4): ruhe_ell, ("reden_pose", 1): (111.5, 70, 38.5, 65)}
+    neu = {}
+    for an, bilder in (("laterne_putzen", (1, 2, 3, 4)), ("bart_kratzen", (1, 2)), ("laterne_spaehen", (1, 2)),
+                       ("reden_pose", (0, 1, 2))):
+        for i in bilder:
+            c = b.get(an, i)
+            f = _fass_figur(c, sonder.get((an, i)) or _ring_ellipse(c))
+            dy = fuss_y - np.nonzero(f)[0].max()
+            dx = int(round(robe_x - np.nonzero(_gleich(c, _PH["robe"]) & f)[1].mean()))
+            f2 = np.roll(np.roll(f, dy, 0), dx, 1)
+            c2 = np.roll(np.roll(c, dy, 0), dx, 1)
+            o = leer.copy()
+            o[f2] = c2[f2]
+            neu[(an, i)] = o
+    kasten = neu[("laterne_putzen", 1)][66:85, 130:144].copy()
+    for i, (x0, y0) in ((2, (125, 33)), (3, (128, 30))):
+        o = neu[("laterne_putzen", i)]
+        ziel = o[y0:y0 + kasten.shape[0], x0:x0 + kasten.shape[1]]
+        setzen = (kasten[..., 3] > 0) & ~_gleich(ziel, _PH["haut"])
+        ziel[setzen] = kasten[setzen]
+    for (an, i), o in neu.items():
+        b.put(an, i, o)
+
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
