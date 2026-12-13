@@ -46,7 +46,7 @@ def einsetzen(c, q, m):
     umriss = randfarbe(c)
     n = c.copy()
     n[m] = q[m]
-    naht = ndimage.binary_dilation(m, np.ones((3, 3), bool), iterations=2)
+    naht = ndimage.binary_dilation(m, np.ones((3, 3), bool), iterations=3)
     zu = umriss_schliessen(n, umriss)
     n[naht] = zu[naht]
     return krumen_weg(n, 4)
@@ -333,8 +333,13 @@ def _alwin_farben(c, figur):
             anteil_hut = (um & hut).sum() / um.sum()
             if anteil_rock > 0.3 and anteil_hut < 0.4 and t.sum() <= 30:
                 n[t] = (*ALWIN_STERN, 255)                  # Stern im Rock
+            elif f != (38, 43, 68) and anteil_hut > anteil_rock and anteil_hut > 0.3:
+                ys, xs = np.nonzero(t)
+                flaechig = t.sum() > 10 and t.sum() / ((np.ptp(ys) + 1) * (np.ptp(xs) + 1)) > 0.45
+                # Mützenfalte: dunkle Linie wie im Stand; flächige Stellen als Mützenschatten
+                n[t] = (*ALWIN_SCHATTEN, 255) if flaechig else (24, 20, 37, 255)
             elif f != (38, 43, 68) and (anteil_rock + anteil_hut) > 0.3:
-                n[t] = (*ALWIN_SCHATTEN, 255)               # Flicken, Mützenfalte
+                n[t] = (*ALWIN_SCHATTEN, 255)               # Flicken
     # braun gemalte Sterne (kompakte Flecken mitten im Rock) wie im Stand grau
     for f in (ALWIN_SCHATTEN, ALWIN_HUT, (62, 39, 49)):
         lab, z = ndimage.label(farbe(n, f) & figur & ~rand, k)
@@ -368,10 +373,53 @@ def nr_919():
             figur = np.ones(c.shape[:2], bool)
             if an == "ruehren":
                 figur[136:, 108:] = False
-            c = _alwin_farben(c, figur)
             if an == "ruehren":
                 c = _alwin_haar_hinten(c)
+            c = _alwin_farben(c, figur)
+            if an == "ruehren":
+                c = _alwin_loeffel(c)
             b.put(an, i, c)
+
+
+def _alwin_loeffel(c):
+    """Alwin ruehren: In den ersten Bildern war der Rührstiel braun wie Holz, in den späteren grau. Im Stand hält er
+    eine Metallkelle (Sebastian 13.12.: „Rührer stimmt nicht mit dem überein, den er davor in der Hand hat“). Der
+    sichtbare Stiel über dem Kesselrand ist jetzt überall Kellengrau mit dunklem Umriss wie im Stand."""
+    c = c.copy()
+    rand = 133
+    for y in range(60, rand + 1):
+        a = c[y, :, 3] > 0
+        x = 125
+        while x < c.shape[1]:
+            if not a[x]:
+                x += 1
+                continue
+            x1 = x
+            while x1 < c.shape[1] and a[x1]:
+                x1 += 1
+            lauf = c[y, x:x1, :3]
+            haut = np.any(np.all(lauf == (232, 183, 150), -1))
+            if x1 - x <= 5 and not haut:
+                if x1 - x >= 3:
+                    c[y, x, :3] = c[y, x1 - 1, :3] = (38, 43, 68)
+                    c[y, x + 1:x1 - 1, :3] = (192, 203, 220)
+                    if x1 - x >= 4:
+                        c[y, x1 - 2, :3] = (139, 155, 180)
+                else:
+                    c[y, x:x1, :3] = (192, 203, 220)
+            x = x1
+    # Holzblatt am Kesselrand: braune Fläche, die an den Stiel grenzt, wird zur grauen Kelle
+    braun = farbe(c, (184, 111, 80)) | farbe(c, (115, 62, 57))
+    zone = np.zeros(braun.shape, bool)
+    zone[120:150, 128:] = True
+    lab, z = ndimage.label(braun & zone, np.ones((3, 3), bool))
+    stiel = ndimage.binary_dilation(farbe(c, (192, 203, 220)) & zone, np.ones((3, 3), bool), iterations=3)
+    for i in range(1, z + 1):
+        t = lab == i
+        if (t & stiel).any() and t.sum() <= 120:
+            c[t & farbe(c, (184, 111, 80)), :3] = (192, 203, 220)
+            c[t & ~farbe(c, (192, 203, 220)), :3] = (139, 155, 180)
+    return c
 
 
 def _alwin_haar_hinten(c):
@@ -381,9 +429,13 @@ def _alwin_haar_hinten(c):
     c = c.copy()
     lab, n = ndimage.label(farbe(c, (58, 68, 102)), np.ones((3, 3), bool))
     for k in range(1, n + 1):
-        ys, _ = np.nonzero(lab == k)
+        t = lab == k
+        ys, _ = np.nonzero(t)
+        um = ndimage.binary_dilation(t, np.ones((3, 3), bool)) & ~t & (c[..., 3] > 0)
+        hut = (um & (farbe(c, ALWIN_HUT) | farbe(c, ALWIN_SCHATTEN))).sum()
         if ys.min() < 60 and ys.max() < 80:
-            c[lab == k, :3] = (139, 155, 180)
+            # unter der Krempe Haar (grau), an der Mützenwand Mützenschatten (dunkelbraun wie im Stand)
+            c[t, :3] = (139, 155, 180) if hut < 0.2 * max(1, um.sum()) else ALWIN_SCHATTEN
     return c
 
 
@@ -557,6 +609,8 @@ def _maklerin_kopf(b):
                 m = kopf_alt[k][27:35, 30:50]
                 return np.mean(np.any(m != mund, -1))
             k = min(kopf_neu, key=abstand)
+            if an == "talk":
+                k = "offen" if i in (1, 2, 5) else "zu"   # Folge wechselt so etwa alle zwei Takte
             c[y0:hoehe + dy, x0:x0 + 70] = kopf_neu[k][y0 - dy:hoehe, :stueck.shape[1]]
             # Kinnunterseite und Hals bis zum Kragen (rechts vom Kragen) ebenfalls aus dem neuen Kopf
             c[hoehe + dy:44 + dy, x0 + 33:x0 + 62] = kopf_neu[k][hoehe:44, 33:62]
@@ -565,6 +619,7 @@ def _maklerin_kopf(b):
     haar = lambda x: (farbe(x, (139, 155, 180)) | farbe(x, (90, 105, 136)))[0:30]
     h0 = haar(np.pad(kopf_neu["offen"], ((0, 0), (10, 0), (0, 0)))[:, :80])
     for i in range(b.anim("reden_pose")["bilder"]):
+        k = "offen" if i % 2 == 0 else "zu"       # Mund geht beim Reden auf und zu (Sebastian 13.12.)
         c = b.get("reden_pose", i)
         hc = haar(c)[:, :80]
         best = max(((np.roll(np.roll(h0, dy, 0), dx, 1) & hc).sum() / max(1, (np.roll(np.roll(h0, dy, 0), dx, 1) | hc).sum()),
@@ -572,8 +627,8 @@ def _maklerin_kopf(b):
         _, dy, dx = best
         y0, x0 = max(0, dy), 10 + dx
         n = c.copy()
-        n[y0:hoehe + dy, x0:x0 + 70] = kopf_neu["offen"][y0 - dy:hoehe, :70]
-        n[hoehe + dy:41 + dy, x0 + 33:x0 + 62] = kopf_neu["offen"][hoehe:41, 33:62]
+        n[y0:hoehe + dy, x0:x0 + 70] = kopf_neu[k][y0 - dy:hoehe, :70]
+        n[hoehe + dy:41 + dy, x0 + 33:x0 + 62] = kopf_neu[k][hoehe:41, 33:62]
         # Hand oder Stift, die im alten Bild vor dem Kopfbereich lagen, bleiben vorn
         vorn = np.zeros(c.shape[:2], bool)
         vorn[:, x0 + 58:] = True
@@ -590,6 +645,8 @@ def nr_931():
     b = bogen("maklerin")
     _maklerin_kinn(b)
     _maklerin_kopf(b)
+    # Gehen: 50 ms je Bild wirkte hektisch (Sebastian 13.12.: „runder/langsamer laufen“)
+    b.anim("walk")["ms"] = 80
     # Gesicht in 1 und 2 war von graublauen Haarstrichen durchzogen (Sebastian 13.12.): Kopf neu (Gemini, nach dem
     # Stand), Körper bleibt. Bild 1 vor dem Anhängen, damit die neue Schreibpose denselben Kopf hat.
     for i, name in ((1, "931_maklerin_n1"), (2, "931_maklerin_n2")):
@@ -636,6 +693,9 @@ def nr_960():
         q = quelle(f"960_grimmzahn_{i}")
         if i == 1:
             c[:ab, :80] = q[:ab, :80]
+            # Oberkörper links vom erhobenen Arm (Schulter, Hemdflecken, Weste, Hüfthand) pixelgleich aus 0, 2 px
+            # höher wie der Kopf (Sebastian 13.12.: Farben an Ohr, Schulter und Weste wichen ab)
+            c[40:117, :80] = s[42:119, :80]
             # Kopf pixelgenau aus dem Stand (gleiche Kopfhaltung, im Bild 2 px höher)
             kopf = np.zeros(c.shape[:2], bool)
             kopf[44:81, 47:80] = True

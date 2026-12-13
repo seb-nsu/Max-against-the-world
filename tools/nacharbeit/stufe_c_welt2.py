@@ -6,7 +6,7 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben  # noqa: F401
+from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen, quelle  # noqa: F401
 
 RUHE = ("idle", "ruhe_gemalt", "talk")
 
@@ -191,6 +191,47 @@ def nr_1028():
     m = fuss & ~papier
     n[m] = a[m]
     b.put("gaehnen", 1, n)
+    _beamter_reden(b)
+
+
+def _versatz(c, ref, ys, xs, weite=6):
+    """Verschiebung (dx, dy), bei der die Deckmaske von c im Kasten ys/xs am besten auf ref passt."""
+    best = None
+    t = ref[ys, xs, 3] > 0
+    for dy in range(-3, 4):
+        for dx in range(-weite, weite + 1):
+            a = schieben(c, -dx, -dy)[ys, xs, 3] > 0
+            q = (a ^ t).mean()
+            if best is None or q < best[0]:
+                best = (q, dx, dy)
+    return best[1], best[2]
+
+
+def _beamter_reden(b):
+    """Beamter 1, Reden (Sebastian 13.12.): Das Auge war je Bild anders (dunkler Fleck ohne Lid, blaue Pupille), an
+    Sandale und Riemen lagen braune Flecken, und in Bild 2 sprang die ganze Figur samt Hocker vier Pixel nach rechts.
+    Jetzt steht Bild 2 wieder auf dem Hocker der anderen, Auge mit Lid und Sandalen kommen pixelgleich aus dem Stand."""
+    s = b.get("idle", 0)
+    papier = (234, 212, 170)
+    for i in range(b.anim("reden_pose")["bilder"]):
+        c = b.get("reden_pose", i)
+        dx, _ = _versatz(c, s, slice(134, 149), slice(52, 86))
+        if dx:
+            c = schieben(c, -dx, 0)
+        # Auge mit Lid und Schatten aus dem Stand, am Kopf ausgerichtet
+        kx, ky = _versatz(c, s, slice(5, 30), slice(25, 72))
+        for y in range(15, 23):
+            for x in range(46, 55):
+                if c[y + ky, x + kx, 3] and s[y, x, 3]:
+                    c[y + ky, x + kx] = s[y, x]
+        # Sandalen und Knöchel aus dem Stand, das Blatt in der Hand bleibt vorn
+        blatt = ndimage.binary_dilation(_ist(c, papier) | _ist(s, papier), K8, iterations=1)
+        kasten = np.zeros(c.shape[:2], bool)
+        kasten[131:150, 53:70] = True
+        kasten[137:150, 70:88] = True
+        m = kasten & ~blatt
+        c[m] = s[m]
+        b.put("reden_pose", i, c)
 
 
 def nr_1039():
@@ -201,6 +242,39 @@ def nr_1039():
     for k in range(1, len(f) - 1):
         if f[k - 1] == 1 and f[k] == 0 and f[k + 1] == 3:
             a["folge"] = f[:k] + f[k + 1:]
+            break
+    _leonidas_pfeife()
+
+
+def _leonidas_pfeife():
+    """Leonidas, Brüllen (Sebastian 13.12.): Die Trillerpfeife sprang von der Kette direkt in den Mund. Zwei Zwischenbilder
+    (Gemini, nur der rechte Arm): die Hand greift die Pfeife an der Brust, dann führt sie sie an die Lippen. Bild A hat
+    Kopf und Körper aus Bild 4 (Mund zu, Pfeife an der Kette), Bild B Kopf und Körper aus Bild 3 (Pfeife im Mund).
+    Statt der zweiten Brüllpose vor dem Handheben läuft jetzt 2 → A → A → B → 3."""
+    b = bogen("leonidas")
+    umriss = (24, 20, 37)
+
+    def bau(basis, gem, kasten, weg):
+        c = basis.copy()
+        for y0, y1, x0, x1 in weg:
+            c[y0:y1, x0:x1] = 0
+        y0, y1, x0, x1 = kasten
+        c[y0:y1, x0:x1] = gem[y0:y1, x0:x1]
+        neu = np.zeros(c.shape[:2], bool)
+        neu[y0:y1, x0:x1] = True
+        al = c[..., 3] > 0
+        rand = al & ~ndimage.binary_erosion(al) & neu
+        c[rand, :3] = umriss
+        return krumen_weg(c)
+
+    a = bau(b.get("bruellen", 4), quelle("1039_leo_a"), (56, 118, 95, 170), [(20, 56, 136, 198), (56, 118, 95, 198)])
+    p = bau(b.get("bruellen", 3), quelle("1039_leo_b"), (38, 118, 118, 170), [(0, 38, 132, 198), (38, 118, 118, 198)])
+    ia, ib = anhaengen(b, "bruellen", [a, p])
+    an = b.anim("bruellen")
+    f = an["folge"]
+    for k in range(1, len(f)):
+        if f[k - 1] == 1 and f[k] == 3:
+            an["folge"] = f[:k - 1] + [ia, ia, ib] + f[k:]
             break
 
 
@@ -232,12 +306,43 @@ def _beine_nach(c, ziel, y0, yf, teilung):
     return n
 
 
+def _beine_scheren(c, ziel, y0, yf, teilung):
+    """Beine in c unterhalb y0 seitlich scheren, ab yf (Knöchel) parallel verschieben, sodass die eigenen Füße von c
+    dort stehen, wo die Füße in ziel stehen: hinterer Fuß an der Ferse (linke Kante), vorderer an der Spitze
+    (rechte Kante), gemessen auf der untersten Zeile. Die Fußform bleibt die von c."""
+    n = c.copy()
+    n[y0:] = 0
+    unten = max(np.nonzero(c[..., 3].any(1))[0])
+
+    def kante(b, links):
+        xs = np.nonzero(b[unten, :, 3] > 0)[0]
+        xs = xs[xs < teilung] if links else xs[xs >= teilung]
+        return xs.min() if links else xs.max()
+
+    for links in (True, False):
+        dx_ziel = kante(ziel, links) - kante(c, links)
+        for y in range(y0, c.shape[0]):
+            t = min(1.0, (y - y0) / (yf - y0))
+            dx = int(round(dx_ziel * (3 * t * t - 2 * t ** 3)))
+            zeile = c[y].copy()
+            if links:
+                zeile[teilung:] = 0
+            else:
+                zeile[:teilung] = 0
+            zeile = np.roll(zeile, dx, axis=0)
+            m = zeile[:, 3] > 0
+            n[y, m] = zeile[m]
+    return n
+
+
 def nr_1026():
     """Archimedes, Grübeln und Kopfkratzen: In Bild 1 rückten die Füße zusammen (vorderer Fuß neun Pixel weiter links).
-    Jetzt stehen die Füße pixelgleich wie in Bild 0, die Beine darüber sind vom Saum bis zum Knöchel nachgeführt."""
+    Jetzt stehen die Füße an den Stellen aus Bild 0, die Beine darüber sind vom Saum bis zum Knöchel nachgeführt."""
     b = bogen("archimedes")
     for an in ("gruebeln", "kopf_kratzen"):
-        b.put(an, 1, _beine_nach(b.get(an, 1), b.get(an, 0), 148, 186, 58))
+        # Sebastian 13.12.: Der Fuß aus 0 passte nicht an das gerade Bein (Ferse stand ab). Jetzt bleiben die
+        # flachen Füße aus 1 und stehen an den Stellen der Füße aus 0 (Ferse hinten, Spitze vorn).
+        b.put(an, 1, _beine_scheren(b.get(an, 1), b.get(an, 0), 148, 186, 58))
 
 
 def _linie(c, p0, p1, f, breite=1):
@@ -287,3 +392,19 @@ def nr_1027():
     m = _kleinteile(zwei, 185, 100) & (drei[..., 3] == 0)
     drei[m] = zwei[m]
     b.put("zirkel", 3, drei)
+    _archimedes_zirkelhand(b)
+
+
+def _archimedes_zirkelhand(b):
+    """Archimedes, Zirkel (Sebastian 13.12.): Im Stand und in Bild 2 und 3 hält der vordere Arm den Zirkel, in Bild 1 hielt
+    ihn plötzlich der hintere, der vordere lag am Rücken. Bild 1 ist oberhalb der Füße per Gemini neu gemalt: der vordere
+    Arm hängt zum Zirkel, der hintere liegt hinter dem Rücken, nur die Hand schaut an der Hüfte hervor. Füße und Boden
+    bleiben pixelgleich."""
+    alt = b.get("zirkel", 1)
+    c = quelle("1027_zirkel_1")
+    c[170:] = alt[170:]
+    al = c[..., 3] > 0
+    rand = al & ~ndimage.binary_erosion(al)
+    rand[170:] = False
+    c[rand, :3] = (24, 20, 37)
+    b.put("zirkel", 1, krumen_weg(c))

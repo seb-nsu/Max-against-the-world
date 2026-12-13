@@ -17,8 +17,8 @@
    "schleife": true
   },
   "bruellen": {
-   "von": 8,
-   "bilder": 6,
+   "von": 56,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -39,7 +39,9 @@
     2,
     2,
     2,
-    1,
+    6,
+    6,
+    7,
     3,
     3,
     3,
