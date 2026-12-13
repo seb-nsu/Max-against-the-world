@@ -207,7 +207,7 @@ def maske(b, orig, fest=None):
         mitte_x = (ax + ax_l) / 2.0
         ellipsen = [(ax_l + 0.5, ay, 4.2, 4.0), (ax - 0.5, ay, 4.2, 4.0), (mitte_x, ay - 0.5, 3.0, 1.6)]
     else:
-        ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6)]
+        ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6), (ax + 0.5, ay - 0.3, 5.5, 4.0)]   # vorn bis an die Gesichtskontur (Sebastian 12.12.)
     for y in range(max(0, ay - 6), min(b.shape[0], ay + 7)):
         vorn = vorn_in(y) if m[y, ax] else ax + 4
         for x in range(max(links - 1, ax - 10), min(b.shape[1], vorn + 1)):
@@ -221,6 +221,11 @@ def maske(b, orig, fest=None):
                 feld[y, x] = True
     if not feld.any():
         return stand
+    if not frontal:                      # nur das zusammenhängende Maskenfeld (keine abgelösten Ecken vor dem Auge)
+        lab, n = ndimage.label(feld)
+        if n > 1:
+            groesse = ndimage.sum(feld, lab, range(1, n + 1))
+            feld = lab == (int(np.argmax(groesse)) + 1)
     # Füllung mit Licht oben und Schatten unten, Kontur rundum und um die Augenlöcher
     fy, fx = np.nonzero(feld)
     for y, x in zip(fy, fx):
