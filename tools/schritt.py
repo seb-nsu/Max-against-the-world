@@ -39,6 +39,9 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
+    ("dr_werbepause", "rennen"): (204, "Prüffund 1187 (13.12.2026): Lauf-Rig rennen_meshy, Standfuß nach dem Clip "
+                                       "rund 204 px je Zyklus; das Blatt schaut nach links, die Band-Messung "
+                                       "greift nur gespiegelt und schwankt bei flachen Sohlen (120 bis 128)"),
     ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
                                      "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
                                      "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),

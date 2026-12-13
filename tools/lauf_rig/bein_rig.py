@@ -32,6 +32,8 @@ Konfiguration (Pfade relativ zur Konfiguration), Beispiele unter tools/lauf_rig/
   "alte_loecher_fuellen": true (auch Lücken füllen, die schon das Stand-Sprite hat; Verhalten der älteren Kopien).
   Seit 13.12. (Nr 1352): "abrollen": true setzt den Standfuß flach auf den Boden (Knöchelhöhe statt tiefstem
     Pixel) und dreht einen Schuh nur so weit, dass Spitze oder Ferse nicht unter den Boden geraten.
+  "bein_vor": Bogenmaß, dreht Ober- und Unterschenkel im ganzen Zyklus nach vorn.
+  "knie_strecken": 0..1, streckt das Knie des vorderen Beins (Fuß setzt vor der Hüfte auf).
   "knie_schwung": Bogenmaß, zusätzliche Kniebeuge des Schwungbeins (freier Fuß hebt ab).
   Seit 03.12. (Oma und Mutter wirkten steif, Schuhe passten nicht):
   "schuh_muster": {"zeilen": ["..MMD..", …], "farben": {"M": [r, g, b], …}, "gelenk": [x, y]} zeichnet den Schuh
@@ -68,6 +70,11 @@ for s_ in ("nah", "fern"):
     mo = versatz[s_]
     for e in daten:
         e[s_] = [e[s_][0] - mo, e[s_][1] - mo, min(0.0, e[s_][2] - ref) * ff]
+_vor = k.get("bein_vor", 0.0)              # ganzes Bein um diesen Winkel nach vorn drehen (Bogenmaß, Nr 1187)
+if _vor:
+    for e in daten:
+        for s_ in ("nah", "fern"):
+            e[s_] = [e[s_][0] + _vor, e[s_][1] + _vor, e[s_][2]]
 
 
 def wert(t):
@@ -94,6 +101,16 @@ def fuss_x(t):
 def knie_beugen(t, w_):
     """"knie_schwung" (Bogenmaß): das Schwungbein (Fuß wandert nach vorn) beugt das Knie zusätzlich, je schneller
     der Fuß nach vorn wandert, desto mehr; so hebt der freie Fuß sichtbar ab (Nr 1352)."""
+    st_ = k.get("knie_strecken")         # Bein vorn (Oberschenkel nach vorn): Unterschenkel zum Oberschenkel hin
+    if st_:                              # strecken, damit der Fuß vor der Hüfte aufsetzt (Nr 1187)
+        om = getattr(knie_beugen, "_om", None)
+        if om is None:
+            om = knie_beugen._om = max(max(wert(tt)[s_][0] for s_ in ("nah", "fern")) for tt in np.linspace(a0, a1, 64))
+        for s_ in ("nah", "fern"):
+            o_, u_, f_ = w_[s_]
+            q = st_ * max(0.0, o_) / om if om > 0 else 0.0
+            if u_ < o_:
+                w_[s_] = [o_, u_ + q * (o_ - u_), f_]
     ks = k.get("knie_schwung")
     if not ks:
         return w_
