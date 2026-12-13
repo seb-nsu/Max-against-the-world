@@ -1939,6 +1939,30 @@ def nr_1188():
         b.put(an, 1, _verschieben(n, _boden_dx(b.get(an, 0), n)))
 
 
+def nr_1236():
+    """Fledermann kopfüber, reden_finger und laken_werfen (Nr 1236): in Bild 1 war die Figur 16 px kürzer, der
+    Kopf rückte hoch, wurde rötlich und verlor Monokel und hellen Augenrand. Bild 1 wird von den Schuhen aus auf die
+    Länge von Bild 0 gestreckt (Mantel, Flügel), dann sitzt der Kopf aus Bild 0 an seiner Stelle."""
+    b = bogen("fledermann_kopfueber")
+    for an in ("reden_finger", "laken_werfen"):
+        c0, c1 = b.get(an, 0), b.get(an, 1)
+        u0 = int(np.nonzero((c0[..., 3] > 0).any(1))[0].max())
+        u1 = int(np.nonzero((c1[..., 3] > 0).any(1))[0].max())
+        if an == "laken_werfen":                 # das Laken hängt bis zum Bildrand; Länge am Kopf messen
+            u0, u1 = 170, 155
+        oben = 2
+        n = np.zeros_like(c1)
+        f = (u1 - oben) / (u0 - oben)
+        for y in range(oben, b.H):
+            q = oben + int(round((y - oben) * f))
+            if q < b.H:
+                n[y] = c1[q]
+        n[:oben] = c1[:oben]
+        k = c0[136:177, 70:105]
+        n[136:177, 70:105][k[..., 3] > 0] = k[k[..., 3] > 0]
+        b.put(an, 1, n)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
