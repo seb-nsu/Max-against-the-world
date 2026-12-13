@@ -1997,8 +1997,12 @@ def nr_1218():
     diesem Stand (Hose und Hausschuh pixelgenau aus dem Stand, wie walk). welt_4.gd schaltet nach dem Zerspringen um. In arme_hoch 2 fliegt ein Flügel
     der Dose rechts oben aus dem Bild."""
     b = bogen("sitcom_vater")
-    _rig_zellen("sitcom_vater", "walk")      # Scher-Gang (tools/lauf_rig/scher_gang.py), Nr 1217
-    b.anim("walk")["schritt_px"] = 48
+    # Scher-Gang (tools/lauf_rig/scher_gang.py), Nr 1217: 12 Bilder je Schritt (Sebastian „runder“), gleiche Dauer
+    s = np.asarray(Image.open(R / "tools/nacharbeit/quellen/rig_zellen/sitcom_vater_walk.png").convert("RGBA"))
+    alt = b.anim("walk")
+    b.im[:, alt["von"] * b.W:(alt["von"] + alt["bilder"]) * b.W] = 0    # alte Zellen leeren
+    _anhaengen(b, "walk", [s[:, i * b.W:(i + 1) * b.W] for i in range(s.shape[1] // b.W)])
+    b.anim("walk").update(ms=73, schritt_px=48)
     leer = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/stand.png").convert("RGBA"))
     alt0 = b.get("idle", 0)
 
