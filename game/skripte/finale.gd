@@ -1204,7 +1204,7 @@ func nach_uebergang_supermarkt(_raum, _x) -> bool:
 		m.idle_animation = "stand_aufrecht"
 		m.talk_animation = "talk_aufrecht"
 		if not m.is_moving and not m.is_talking:
-			await m.idle()
+			m.idle()  # nicht abwarten: die Erzählzeile mit dem Türgong folgt sofort
 	if Zustand.ist("FI_SUPERMARKT"):
 		return false
 	Zustand.setze("FI_SUPERMARKT")
