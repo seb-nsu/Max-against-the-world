@@ -7,7 +7,8 @@ sinkt bei gespreizten Beinen um 1 Pixel.
 
 Eingabe <ordner>/konfig.json, Abschnitt "scher": {"huefte": Zeile, "saum": letzte Hosenzeile, "schuh": [x0, y0, x1, y1]
 des nahen Schuhs im Stand, "schuh_frei": [[x, y bis], …] Spalten ab x bis Zeile y gehören nicht zum Schuh,
-"bein_frei": [[x, y ab], …] dasselbe für das Hosenbein,
+"bein_frei": [[x, y ab], …] dasselbe für das Hosenbein, "trennlinie": [[y, x], …] Kontur zwischen nahem und
+fernem Bein im Stand (rechts davon fällt weg; das ferne Bein ist das abgedunkelte nahe),
 "ausschlag": px am Saum, "heben": px, "fern_dx": px, "fern_dunkel": Faktor, "bilder": n}.
 Schreibt <ordner>/gehen_scher.png (n Zellen in Standgröße nebeneinander).
 
@@ -33,6 +34,14 @@ def main():
     rumpf[hy:] = 0
     bein = np.zeros_like(st)
     bein[hy:sy + 1] = st[hy:sy + 1]
+    if "trennlinie" in s:                   # der Stand zeigt beide Beine übereinander: nur das nahe Bein bis zur Linie
+        ys_, xs_ = zip(*s["trennlinie"])
+        umriss = np.array(s.get("umriss", [38, 43, 68]), np.uint8)
+        for y in range(ys_[0], sy + 1):
+            x = int(round(np.interp(y, ys_, xs_)))
+            bein[y, x + 1:] = 0
+            if bein[y, x, 3] and int(bein[y, x, :3].astype(int).sum()) > 200:   # Schnittkante bekommt Kontur
+                bein[y, x, :3] = umriss
     for fx, fy in s.get("bein_frei", []):    # ab Spalte fx, ab Zeile fy: ferner Schuh des Stands, nicht Hose
         bein[fy:sy + 1, fx:] = 0
     x0, y0, x1, y1 = s["schuh"]
