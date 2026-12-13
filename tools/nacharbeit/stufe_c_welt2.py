@@ -3,6 +3,7 @@
 Wird von stufe_c.py geladen (gleicher Bogen-Speicher, gleiche BASIS); jede Korrektur ist eine Funktion nr_<Fundnummer>.
 """
 import numpy as np
+from PIL import Image
 
 from scipy import ndimage
 
@@ -441,6 +442,27 @@ def nr_1064():
             c[y, x + 1:115] = 0
             c[y, x] = umriss
         b.put(an, 1, c)
+    _nebet_rock(b)
+
+
+def _nebet_rock(b, ab=89):
+    """Sebastian 13.12.: Beim Abschmecken und Probieren war der Übergang unsauber. Ab dem Gürtel (Zeile 89) waren
+    Rock und Schürze in 1 und 2 eine andere Zeichnung als im Stand (breiter, ohne Flecken). Ab Zeile 89 kommt jetzt
+    alles aus Bild 0; beim Probieren bleibt die Hand an der Hüfte (Haut links der Schürze samt Umriss)."""
+    for an in ("abschmecken", "probieren"):
+        s = b.get(an, 0)
+        for i in (1, 2):
+            c = b.get(an, i)
+            m = np.zeros(c.shape[:2], bool)
+            m[ab:] = True
+            if an == "probieren":
+                r, g, bl = (c[..., k].astype(int) for k in range(3))
+                haut = (r > 150) & (bl < 130) & (g < 160) & (g > 90)
+                haut[:ab - 15] = False
+                haut[:, 60:] = False
+                m &= ~(ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (c[..., 3] > 0))
+            c[m] = s[m]
+            b.put(an, i, c)
 
 
 def nr_1044():
@@ -471,29 +493,43 @@ def nr_1044():
         b.put("zepter_tauschen", i, n)
 
 
+def _drehen(teil, winkel, px, py, s=8):
+    """Pixelgrafik um (px, py) drehen: 8-fach vergrößert drehen, je Zelle die Mitte abtasten (keine Mischfarben)."""
+    h, w = teil.shape[:2]
+    gross = Image.fromarray(teil).resize((w * s, h * s), Image.NEAREST)
+    gross = np.asarray(gross.rotate(-winkel, resample=Image.NEAREST, center=(px * s + s // 2, py * s + s // 2)))
+    mitte = gross[s // 2::s, s // 2::s]
+    return mitte[:h, :w].copy()
+
+
 def nr_1024():
     """Ägypter, Fußtippen: In 2 war der freie Fuß schon wieder ganz zurückgezogen, das Tippen zielte auf nichts.
-    Bild 2 ist jetzt Bild 1 mit gestrecktem Fuß: Ferse bleibt oben, die Spitze setzt auf dem Boden auf (Zeile 188).
-    Fuß ab Zeile 170 neu gezeichnet (Haut, Schatten hinten und unten wie am Schienbein, Umriss rundum)."""
+    Bild 2 ist jetzt Bild 1 mit gestrecktem Fuß: der gezeichnete Fuß aus 1 (ab Zeile 165) um 45° ums Sprunggelenk
+    gedreht, Ferse oben, Zehen auf dem Boden. Innenlinien der Drehung durch Hautfarbe ersetzt, Umriss neu darum."""
     b = bogen("aegypter")
     c1 = b.get("fuss_tippen", 1)
-    haut, schatten, umriss = (215, 118, 67, 255), (190, 74, 47, 255), (24, 20, 37, 255)
-    links = [(170, 54), (175, 53), (179, 54), (183, 60), (187, 66), (188, 69)]
-    rechts = [(170, 62), (173, 64), (180, 70), (186, 75), (188, 76)]
+    oben, umriss, haut = 165, (24, 20, 37, 255), (215, 118, 67, 255)
+    fuss = np.zeros(c1.shape[:2], bool)
+    fuss[oben:, 54:] = c1[oben:, 54:, 3] > 0
+    teil = c1.copy()
+    teil[~fuss] = 0
+    r = _drehen(teil, 45, 59, 167)
     n = c1.copy()
-    n[170:, 54:] = 0
-    fuss = np.zeros(n.shape[:2], bool)
-    for y in range(170, 189):
-        x0 = round(np.interp(y, [p[0] for p in links], [p[1] for p in links]))
-        x1 = round(np.interp(y, [p[0] for p in rechts], [p[1] for p in rechts]))
-        fuss[y, x0:x1 + 1] = True
-    hinten = fuss & ~np.roll(fuss, 2, axis=1)
-    unten = fuss & ~np.roll(fuss, -1, axis=0)
-    n[fuss] = haut
-    n[hinten | unten] = schatten
-    bereich = np.zeros_like(fuss)
-    bereich[169:, 52:] = True
-    rand = ndimage.binary_dilation(fuss, np.ones((3, 3), bool)) & ~fuss & bereich & (n[..., 3] == 0)
+    n[fuss] = 0
+    m = (r[..., 3] > 0) & (n[..., 3] == 0)
+    n[m] = r[m]
+    bereich = np.zeros(fuss.shape, bool)
+    bereich[oben - 2:190, 53:] = True
+    a = n[..., 3] > 0
+    dunkel = a & (n[..., :3].astype(int).sum(-1) < 150)
+    _, idx = ndimage.distance_transform_edt(~(a & ~dunkel), return_indices=True)
+    x = bereich & dunkel
+    n[x] = n[idx[0][x], idx[1][x]]
+    a = n[..., 3] > 0
+    zu = ndimage.binary_closing(a & bereich, np.ones((2, 2), bool)) & bereich & ~a
+    n[zu] = haut
+    a = n[..., 3] > 0
+    rand = ndimage.binary_dilation(a & bereich, np.ones((3, 3), bool)) & ~a & bereich
     n[rand] = umriss
     b.put("fuss_tippen", 2, n)
 
@@ -501,7 +537,9 @@ def nr_1024():
 def nr_1047():
     """Schreiber, Schreiben: Bild 1 stand 2,40 s still, ohne Strich. Neues Bild 2 = Bild 1 mit dem Schreibrohr um
     2 px nach rechts und 1 px nach unten (es läuft hinter die Fingerknöchel). Im langen Halt wechseln 1 und 2 alle
-    zwei bis drei Takte, das liest sich als kurze Striche."""
+    zwei bis drei Takte, das liest sich als kurze Striche. Sebastian 13.12.: Der Stift sprang vom Ohr in die Hand.
+    Neues Zwischenbild 3 (Gemini, Hand holt den Stift hinter dem Ohr hervor) vor und nach dem Schreiben, ebenso
+    beim Stiftkauen."""
     b = bogen("schreiber")
     c = b.get("schreiben", 1)
     n = c.copy()
@@ -514,10 +552,17 @@ def nr_1047():
     for y, x in zip(*np.nonzero(stift)):
         if n[y + 1, x + 2, 3] == 0:
             n[y + 1, x + 2] = c[y, x]
-    (i,) = anhaengen(b, "schreiben", [n])
+    ohr = quelle("1047_schreiber_ohr")
+    i, o = anhaengen(b, "schreiben", [n, ohr])
     an = b.anim("schreiben")
-    halt = [1, 1, 1, i, i, 1, 1, i, i, i, 1, 1, i, i, 1, 1, 1, i, i, 1]
-    an["folge"] = [0, 0, 0] + halt + [0, 0, 0]
+    halt = [1, 1, 1, i, i, 1, 1, i, i, i, 1, 1, i, i, 1, 1, 1, i]
+    an["folge"] = [0, 0, o, o] + halt + [o, o, 0, 0]
+    # Stift kauen: auch hier holt er den Stift erst hinter dem Ohr hervor und steckt ihn danach zurück.
+    (o,) = anhaengen(b, "stift_kauen", [ohr])
+    an = b.anim("stift_kauen")
+    f = an["folge"]
+    k, e = f.index(1), len(f) - 1 - f[::-1].index(1)
+    an["folge"] = f[:k - 1] + [o] + f[k:e + 1] + [o] + f[e + 2:]
 
 
 def nr_1042():
@@ -542,7 +587,9 @@ def nr_1042():
 def nr_1017():
     """Tourist, Hut fächeln: Der Hut stand 2,16 s still vor dem Gesicht, das las sich als Hutabnehmen. Zwei neue
     Bilder kippen Hut und Unterarm um das Handgelenk (Zeile 68) nach außen und innen: geschert, oben ±3 px, unten 0,
-    damit keine Drehkanten entstehen. Im langen Halt wechseln Mitte, außen, Mitte, innen."""
+    damit keine Drehkanten entstehen. Im langen Halt wechseln Mitte, außen, Mitte, innen. Sebastian 13.12.: Das
+    Buch sprang von der hinteren in die vordere Hand. Neues Zwischenbild (Gemini, ab Zeile 30 eingesetzt): beide
+    Hände halten das Buch vor dem Bauch, der Hut sitzt noch; auch vor und nach dem Stirnwischen."""
     b = bogen("tourist")
     c = b.get("hut_faecheln", 1)
     unten = 68
@@ -563,8 +610,14 @@ def nr_1017():
             if n[y, x + dx, 3] == 0:
                 n[y, x + dx] = c[y, x]
         neu.append(n)
-    a, i = anhaengen(b, "hut_faecheln", neu)
+    wechsel = quelle("1017_tourist_wechsel")
+    a, i, w = anhaengen(b, "hut_faecheln", neu + [wechsel])
     an = b.anim("hut_faecheln")
     halt = [1, 1, a, a, 1, 1, i, i, 1, 1, a, a, 1, 1, i, i, 1, 1]
+    an["folge"] = [0, w, w] + halt + [w, w, 0, 0]
+    # Stirn wischen: gleiche Übergabe des Buchs in die vordere Hand.
+    (w,) = anhaengen(b, "stirn_wischen", [wechsel])
+    an = b.anim("stirn_wischen")
     f = an["folge"]
-    an["folge"] = f[:3] + halt + f[-4:]
+    k, e = f.index(1), len(f) - 1 - f[::-1].index(1)
+    an["folge"] = f[:k - 2] + [w, w] + f[k:e + 1] + [w] + f[e + 2:]
