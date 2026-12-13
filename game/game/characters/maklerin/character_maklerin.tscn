@@ -5,7 +5,7 @@
 
 [node name="CharacterMaklerin" type="Area2D" unique_id=94772486]
 script = ExtResource("1_q0jry")
-walk_speed = 180.0
+walk_speed = 112.0
 dialog_pos = Vector2(0, -205)
 script_name = "Maklerin"
 description = "UI_OBJ_MAKLERIN"

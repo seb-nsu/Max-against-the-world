@@ -49,7 +49,7 @@ REDEGESTEN = {
     "hermes": ["reden_pose", "tasche"],
     "hieron": ["bart_streichen", "ungeduld", "finger_trommeln"],
     "leonidas": ["bruellen", "pfeife_drehen"],
-    "maklerin": ["notieren"],
+    "maklerin": ["notieren_reden"],  # notieren mit Mundbewegung (Stufe C, Sebastian 13.12.)
     "moderwort": ["zaubern", "nase_putzen"],
     "nebet": ["reden_pose", "abschmecken"],
     "philosoph": ["schimpfen", "bart_kratzen"],

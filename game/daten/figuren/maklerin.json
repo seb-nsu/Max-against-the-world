@@ -19,13 +19,13 @@
   "walk": {
    "von": 8,
    "bilder": 8,
-   "ms": 50,
+   "ms": 80,
    "schleife": true,
    "schritt_px": 72
   },
   "notieren": {
-   "von": 16,
-   "bilder": 3,
+   "von": 33,
+   "bilder": 4,
    "ms": 140,
    "schleife": true,
    "folge": [
@@ -35,10 +35,9 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    0,
+    3,
+    3,
+    3,
     2,
     2,
     2,
@@ -107,6 +106,29 @@
     3,
     3,
     2,
+    2
+   ]
+  },
+  "notieren_reden": {
+   "von": 37,
+   "bilder": 8,
+   "ms": 140,
+   "schleife": true,
+   "folge": [
+    0,
+    4,
+    0,
+    5,
+    1,
+    5,
+    3,
+    7,
+    3,
+    6,
+    2,
+    6,
+    2,
+    6,
     2
    ]
   }

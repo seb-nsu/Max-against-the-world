@@ -24,7 +24,7 @@
   },
   "fauchen": {
    "von": 12,
-   "bilder": 3,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -38,8 +38,8 @@
     2,
     2,
     2,
-    2,
-    2,
+    3,
+    3,
     1,
     1,
     1,
