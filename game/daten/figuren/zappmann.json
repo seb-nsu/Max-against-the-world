@@ -113,8 +113,8 @@
    ]
   },
   "hinsetzen": {
-   "von": 16,
-   "bilder": 3,
+   "von": 47,
+   "bilder": 4,
    "ms": 130,
    "schleife": false,
    "folge": [
@@ -123,9 +123,10 @@
     1,
     1,
     2,
-    2,
-    2,
-    2
+    3,
+    3,
+    3,
+    3
    ]
   },
   "starren": {

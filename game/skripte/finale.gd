@@ -1197,6 +1197,14 @@ func _abspann_szene() -> void:
 
 
 func nach_uebergang_supermarkt(_raum, _x) -> bool:
+	# Prüffunde 371/374: vor dem Supermarkt steht Max gerade, die Hände aus den Taschen
+	# (tools/nacharbeit/max_aufrecht.py); gilt bei jedem Betreten, auch nach dem Laden
+	var m := C.Max as CQFigur
+	if is_instance_valid(m) and m.hat_animation("stand_aufrecht"):
+		m.idle_animation = "stand_aufrecht"
+		m.talk_animation = "talk_aufrecht"
+		if not m.is_moving and not m.is_talking:
+			m.idle()  # nicht abwarten: die Erzählzeile mit dem Türgong folgt sofort
 	if Zustand.ist("FI_SUPERMARKT"):
 		return false
 	Zustand.setze("FI_SUPERMARKT")

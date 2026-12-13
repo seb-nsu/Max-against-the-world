@@ -101,6 +101,14 @@ func _foto_raum(ab: String, r: Dictionary) -> Image:
 			ebene = "labor"
 		_zustand().setze_wert("W3_EBENE", ebene)
 	_spiel().herkunft_raum = ""
+	# Prüffund 31: In die Kühlung kommt nur Pixel, durch den Schacht aus der Basis. Das Foto zeigt ihn
+	# deshalb als aktive Figur am Schachtausgang statt Max am Standardplatz.
+	var c_knoten = root.get_node("C")
+	if r.id == "kuehlung":
+		c_knoten.player = c_knoten.get_character("Pixel")
+		_spiel().herkunft_raum = "Widerstandsbasis"
+	elif c_knoten.player.script_name != "Max":
+		c_knoten.player = c_knoten.get_character("Max")
 	root.get_node("R").goto_room(r.script_name)
 	var da := await _warte_bis(
 		func(): return _raum_id() == r.id and root.get_node("E").in_room, 20.0

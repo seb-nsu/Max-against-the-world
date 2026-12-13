@@ -1748,7 +1748,7 @@ func _katapult_flug(nr: int) -> void:
 		2:
 			await mx.geste("wackeln")
 		_:
-			pass
+			mx.geste_ende()  # Prüffund 809: nicht in der Flugpose stehen bleiben, die Folge endet am Scheitel
 
 
 #endregion

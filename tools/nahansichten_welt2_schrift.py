@@ -114,8 +114,25 @@ def mittig(d, text, f, x0, x1, y, farbe, kerbe=None):
     schreiben(d, (x, y), text, f, farbe)
 
 
+SANDSTEIN = (226, 192, 134)       # Prüffund 56: Zeichen hell auf den dunklen Plättchen, Innenlinien dunkel
+SANDSTEIN_TIEF = (196, 156, 102)
+LINIE = (44, 26, 18)
+
+
 def glyphe(im, name, groesse, x0, y0, x1, y1):
     g = Image.open(S + f"hiero{groesse}/{name}.png").convert("RGBA")
+    px = g.load()
+    for gy in range(g.height):
+        for gx in range(g.width):
+            r, gr, b, a = px[gx, gy]
+            if a == 0:
+                continue
+            if r + gr + b < 60:
+                px[gx, gy] = (*LINIE, a)
+            elif b > r:          # blaue Füllung
+                px[gx, gy] = (*SANDSTEIN_TIEF, a)
+            else:                # rote Füllung
+                px[gx, gy] = (*SANDSTEIN, a)
     im.alpha_composite(g, (int((x0 + x1 - g.width) / 2), int((y0 + y1 - g.height) / 2)))
 
 
@@ -173,12 +190,25 @@ def alle(sprache):
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
     felder = [(166, 140, 422, 176), (166, 186, 422, 220), (166, 230, 422, 265)]
+    # Prüffund 55: Maserung hinter den Textblöcken eine Tonstufe ruhiger (Abstand zum Mittelwert halbiert)
+    for x0, y0, x1, y1 in felder + [(166, 96, 422, 128)]:
+        feld = im.crop((x0 + 4, y0 + 3, x1 - 4, y1 - 3))
+        mitte = [sum(k) / len(k) for k in zip(*feld.getdata())]
+        feld = Image.eval(feld, lambda v: v)   # Kopie
+        feld.putdata([tuple(int(m + (v - m) * 0.5) for v, m in zip(p, mitte)) for p in feld.getdata()])
+        im.paste(feld, (x0 + 4, y0 + 3))
     for (x0, y0, x1, y1), text in zip(felder, T["tafel"]):
         f = font(11)
         zeilen = [t.strip() for t in text.split("|")] if "|" in text else umbrechen(d, text, f, x1 - x0 - 56)
         h = 13 * len(zeilen)
         for i, z in enumerate(zeilen):
             mittig(d, z, f, x0, x1, (y0 + y1 - h) / 2 + i * 13 - 1, KERBE, KERBE_HELL)
+            if any(ch.isdigit() for ch in z):   # Prüffund 55: die Jahre fett (Ziffern 1 px versetzt nachgezogen)
+                x = (x0 + x1 - d.textlength(z, font=f)) / 2
+                y = (y0 + y1 - h) / 2 + i * 13 - 1
+                for k, ch in enumerate(z):
+                    if ch.isdigit():
+                        d.text((x + d.textlength(z[:k], font=f) + 1, y), ch, font=f, fill=KERBE)
     oben_einritzen(d, T["tafel_oben"])
     im.save(Z + "faehrtafel" + ENDUNG)
 

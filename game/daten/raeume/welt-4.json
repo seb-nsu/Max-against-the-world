@@ -538,7 +538,7 @@
    ],
    "marker": {
     "start": [
-     320,
+     295,
      300
     ],
     "von_testbild": [
@@ -623,7 +623,7 @@
      "id": "gerd_glueck",
      "script_name": "GerdGlueck",
      "pos": [
-      300,
+      375,
       298
      ]
     },
@@ -2831,7 +2831,7 @@
    ],
    "marker": {
     "start": [
-     320,
+     195,
      330
     ],
     "von_friedhof": [
@@ -4320,7 +4320,7 @@
    ],
    "marker": {
     "start": [
-     320,
+     180,
      330
     ],
     "von_kapitolis": [
@@ -4371,7 +4371,7 @@
      "id": "super_siegfried",
      "script_name": "SuperSiegfried",
      "pos": [
-      375,
+      360,
       300
      ]
     },
@@ -4387,7 +4387,7 @@
      "id": "wonder_wilma",
      "script_name": "WonderWilma",
      "pos": [
-      520,
+      530,
       300
      ]
     },
@@ -5979,7 +5979,7 @@
    ],
    "marker": {
     "start": [
-     320,
+     455,
      330
     ],
     "von_empfang": [
@@ -6331,7 +6331,7 @@
    ],
    "marker": {
     "start": [
-     320,
+     355,
      330
     ],
     "von_empfang": [

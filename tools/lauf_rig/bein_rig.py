@@ -24,12 +24,17 @@ Konfiguration (Pfade relativ zur Konfiguration), Beispiele unter tools/lauf_rig/
   {"achse": [[x0,y0],[x1,y1]], "breite"} für schräge Teile, "schuh": {"zeilen", "spalten", "gelenk"},
   "rumpf_bis", "loeschen", "beinfarbe"/"beinzone", "behalten", "behalten_ohne_bein", "gesaess",
   "hinter_beinen", "kante_schliessen", "bein_farben", "schuh_farben", "ober_farben", "unter_farben",
-  "umriss", "dicke_ober", "dicke_unter", "dicke_saum", "fern_dunkel", "rand", "fuss_faktor", "zentrieren",
+  "umriss", "dicke_ober", "dicke_unter", "dicke_saum", "schuh_vorn", "fern_dunkel", "rand", "fuss_faktor", "zentrieren",
   "ausschlag", "symmetrisch", "schwingen",
   aus den Figuren-Kopien: "rumpf_bild" (vorbereitetes Körperbild), "bein_bild" (Textur für Schenkel und Schuh),
   "farbe_loeschen" {"zone", "farben"}, "bein_loeschen" {"zone", "farben", "umriss", "kleid"},
   "bob": "huefte" (Körper wippt mit der Hüfthöhe aus dem Clip, "bob_faktor"),
   "alte_loecher_fuellen": true (auch Lücken füllen, die schon das Stand-Sprite hat; Verhalten der älteren Kopien).
+  Seit 13.12. (Nr 1352): "abrollen": true setzt den Standfuß flach auf den Boden (Knöchelhöhe statt tiefstem
+    Pixel) und dreht einen Schuh nur so weit, dass Spitze oder Ferse nicht unter den Boden geraten.
+  "bein_vor": Bogenmaß, dreht Ober- und Unterschenkel im ganzen Zyklus nach vorn.
+  "knie_strecken": 0..1, streckt das Knie des vorderen Beins (Fuß setzt vor der Hüfte auf).
+  "knie_schwung": Bogenmaß, zusätzliche Kniebeuge des Schwungbeins (freier Fuß hebt ab).
   Seit 03.12. (Oma und Mutter wirkten steif, Schuhe passten nicht):
   "schuh_muster": {"zeilen": ["..MMD..", …], "farben": {"M": [r, g, b], …}, "gelenk": [x, y]} zeichnet den Schuh
     als Seitenansicht aus einem Muster (Spitze nach rechts) statt ihn aus dem Stand zu schneiden, wenn der Stand die
@@ -65,6 +70,11 @@ for s_ in ("nah", "fern"):
     mo = versatz[s_]
     for e in daten:
         e[s_] = [e[s_][0] - mo, e[s_][1] - mo, min(0.0, e[s_][2] - ref) * ff]
+_vor = k.get("bein_vor", 0.0)              # ganzes Bein um diesen Winkel nach vorn drehen (Bogenmaß, Nr 1187)
+if _vor:
+    for e in daten:
+        for s_ in ("nah", "fern"):
+            e[s_] = [e[s_][0] + _vor, e[s_][1] + _vor, e[s_][2]]
 
 
 def wert(t):
@@ -81,6 +91,41 @@ def wert(t):
         out["fern"] = wert(t2)["nah"]
         wert._innen = False
     return out
+
+
+def fuss_x(t):
+    w_ = wert(t)
+    return {s_: math.sin(w_[s_][0]) * k["ober"]["laenge"] + math.sin(w_[s_][1]) * k["unter"]["laenge"] for s_ in ("nah", "fern")}
+
+
+def knie_beugen(t, w_):
+    """"knie_schwung" (Bogenmaß): das Schwungbein (Fuß wandert nach vorn) beugt das Knie zusätzlich, je schneller
+    der Fuß nach vorn wandert, desto mehr; so hebt der freie Fuß sichtbar ab (Nr 1352)."""
+    st_ = k.get("knie_strecken")         # Bein vorn (Oberschenkel nach vorn): Unterschenkel zum Oberschenkel hin
+    if st_:                              # strecken, damit der Fuß vor der Hüfte aufsetzt (Nr 1187)
+        om = getattr(knie_beugen, "_om", None)
+        if om is None:
+            om = knie_beugen._om = max(max(wert(tt)[s_][0] for s_ in ("nah", "fern")) for tt in np.linspace(a0, a1, 64))
+        for s_ in ("nah", "fern"):
+            o_, u_, f_ = w_[s_]
+            q = st_ * max(0.0, o_) / om if om > 0 else 0.0
+            if u_ < o_:
+                w_[s_] = [o_, u_ + q * (o_ - u_), f_]
+    ks = k.get("knie_schwung")
+    if not ks:
+        return w_
+    d_ = 0.5
+    v = {s_: fuss_x(min(t + d_, a1))[s_] - fuss_x(max(t - d_, a0))[s_] for s_ in ("nah", "fern")}
+    vmax = getattr(knie_beugen, "_vmax", None)
+    if vmax is None:
+        vmax = max(max(fuss_x(min(tt + d_, a1))[s_] - fuss_x(max(tt - d_, a0))[s_] for s_ in ("nah", "fern"))
+                   for tt in np.linspace(a0, a1, 64))
+        knie_beugen._vmax = vmax
+    for s_ in ("nah", "fern"):
+        q = max(0.0, v[s_] / vmax) if vmax > 0 else 0.0
+        o_, u_, f_ = w_[s_]
+        w_[s_] = [o_, u_ - ks * q, f_]
+    return w_
 
 
 def farbmaske(img, farben, tol=10):
@@ -282,7 +327,12 @@ def kapsel(rgba, A, winkel, L, r0, r1, tex, dunkel):
     return A[0] + d[0] * L, A[1] + d[1] * L
 
 
-def schuh(rgba, winkel, ziel, dunkel):
+def schuh(rgba, winkel, ziel, dunkel, grund=None):
+    if grund is not None:              # "abrollen": Spitze/Ferse nicht unter den Boden drehen, Drehung verkleinern
+        for _q in (1.0, 0.8, 0.6, 0.4, 0.2, 0.0):
+            if schuh_unten(winkel * _q, ziel) <= grund:
+                break
+        winkel = winkel * _q
     h, w = schuh_roh.shape[:2]
     gr = int(math.hypot(h, w)) * 2 + 4
     gross = np.zeros((gr, gr, 4), np.uint8)
@@ -297,14 +347,31 @@ def schuh(rgba, winkel, ziel, dunkel):
                 rgba[y0 + yy, x0 + xx, 3] = 255
 
 
-def bein(winkel, hx, hy, dunkel):
+def schuh_unten(winkel, ziel):
+    """Unterste Zeile des gedrehten Schuhs (Leinwand), ohne zu zeichnen."""
+    ys, xs = np.nonzero(schuh_roh[..., 3] > 0)
+    dx, dy = xs - SG[0], ys - SG[1]
+    c, s_ = math.cos(winkel), math.sin(winkel)
+    return ziel[1] + float((-dx * s_ + dy * c).max())
+
+
+def knoechel(winkel, hx, hy):
+    o, u, f = winkel
+    kx, ky = hx + math.sin(o) * OB["laenge"], hy + math.cos(o) * OB["laenge"]
+    return kx + math.sin(u) * UN["laenge"], ky + math.cos(u) * UN["laenge"]
+
+
+def bein(winkel, hx, hy, dunkel, grund=None):
     o, u, f = winkel
     rgba = np.zeros((CH, CW, 4), np.uint8)
     ro = k["dicke_ober"] / 2; ru = k["dicke_unter"] / 2; rs = k.get("dicke_saum", k["dicke_unter"]) / 2
     kx, ky = kapsel(rgba, (hx, hy), o, OB["laenge"], ro, (ro + ru) / 2, T_OBER, dunkel)
     fx = kx + math.sin(u) * UN["laenge"]; fy = ky + math.cos(u) * UN["laenge"]
-    schuh(rgba, f, (fx, fy), dunkel)
+    if not k.get("schuh_vorn"):
+        schuh(rgba, f, (fx, fy), dunkel, grund)
     kapsel(rgba, (kx, ky), u, UN["laenge"], (ro + ru) / 2, rs, T_UNTER, dunkel)
+    if k.get("schuh_vorn"):            # Schuh über dem Hosensaum (weite Hose, deren Saumrundung sonst den Schuh deckt)
+        schuh(rgba, f, (fx, fy), dunkel, grund)
     m = rgba[..., 3] > 0
     ring = ndimage.binary_dilation(m, KREUZ) & ~m
     rgba[ring] = (*UM, 255)
@@ -317,10 +384,17 @@ bilder, bericht, fuss_dx = [], [], []
 lagen = []
 for i in range(n):
     t_ = a0 + (a1 - a0) * i / n
-    w = wert(t_)
-    fern = bein(w["fern"], hx0 + k.get("huefte_fern_dx", -3), hy0, k.get("fern_dunkel", 0.6))
-    nah = bein(w["nah"], hx0, hy0, 1.0)
+    w = knie_beugen(t_, wert(t_))
+    grund = None
+    if k.get("abrollen"):              # Standfuß flach auf den Boden, Spitze des abrollenden Fußes nicht darunter
+        sohle = schuh_unten(0.0, (0.0, 0.0))
+        grund = max(knoechel(w[s_], hx0 + (k.get("huefte_fern_dx", -3) if s_ == "fern" else 0), hy0)[1]
+                    for s_ in ("nah", "fern")) + sohle
+    fern = bein(w["fern"], hx0 + k.get("huefte_fern_dx", -3), hy0, k.get("fern_dunkel", 0.6), grund)
+    nah = bein(w["nah"], hx0, hy0, 1.0, grund)
     tief = max(np.nonzero(fern[..., 3].any(1))[0].max(), np.nonzero(nah[..., 3].any(1))[0].max())
+    if grund is not None:
+        tief = int(round(grund))
     hoehe = 0.0
     if k.get("bob") == "huefte":       # Hüfthöhe aus dem Clip (Feld "hoehe" der Winkeldatei)
         ii = int(math.floor(t_)); f_ = t_ - ii
@@ -349,6 +423,8 @@ for i in range(n):
     bild = Image.new("RGBA", (CW, CH))
     for ebene in (hb, fern, nah, r):
         bild.alpha_composite(Image.fromarray(ebene), (0, dy))
+    if k.get("abrollen"):              # der Rumpf sinkt mit gespreizten Beinen: Saum am Boden abschneiden
+        _b = np.array(bild); _b[boden + 2:] = 0; bild = Image.fromarray(_b)
     # Prüfung: sichtbare Beinflächen unterhalb des Rumpfs (zusammenhängende Teile aus nah/fern, die nicht verdeckt sind)
     a = np.array(bild)
     sichtbar = 0

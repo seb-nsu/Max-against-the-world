@@ -111,6 +111,8 @@ static func figuren_anwenden(raum: PopochiuRoom) -> void:
 		):
 			C.Pixel.grafik_laden(soll)
 		var eigenes_bild: bool = C.Pixel.grafik_variante == "pixel_ziege"
+		# Prüffund 1410 (Sebastian 12.12.): im Fell wirkte Pixel auf dem Dorfplatz zu schnell
+		C.Pixel.set_meta("tempo_variante", 0.55 if eigenes_bild else 1.0)
 		C.Pixel.modulate = FELL_FARBE if fell and not eigenes_bild else Color.WHITE
 
 

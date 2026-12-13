@@ -224,9 +224,9 @@
   "gehen_vorn": {
    "von": 95,
    "bilder": 8,
-   "ms": 60,
+   "ms": 120,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 58
   },
   "wackeln": {
    "von": 103,
@@ -731,23 +731,22 @@
     1,
     2,
     2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
     2,
     2,
     2,
+    1,
+    1,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    1,
     2,
     1,
     1,
@@ -830,17 +829,17 @@
    ]
   },
   "fernbedienung_schuetteln": {
-   "von": 211,
-   "bilder": 2,
+   "von": 401,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
+    2,
     1,
-    1,
-    1,
+    3,
     1,
     0,
     0
@@ -982,14 +981,7 @@
     9,
     10,
     11,
-    12,
-    11,
-    13,
-    10,
-    13,
-    11,
-    12,
-    11
+    12
    ]
   },
   "diskus": {
@@ -1170,8 +1162,7 @@
     2,
     2,
     2,
-    0,
-    0
+    2
    ]
   },
   "sneaker": {
@@ -1199,7 +1190,8 @@
     4,
     3,
     3,
-    3,
+    2,
+    2,
     5,
     5,
     5,
@@ -1457,8 +1449,42 @@
    "schleife": true,
    "schritt_px": 64
   },
+  "stand_aufrecht": {
+   "von": 405,
+   "bilder": 1,
+   "ms": 400,
+   "schleife": true
+  },
+  "talk_aufrecht": {
+   "von": 406,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
   "heldenpose": {
-   "von": 401,
+   "von": 412,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -1475,7 +1501,7 @@
    ]
   },
   "voran": {
-   "von": 403,
+   "von": 414,
    "bilder": 2,
    "ms": 110,
    "schleife": false,
@@ -1492,8 +1518,8 @@
    ]
   },
   "maske_ab": {
-   "von": 405,
-   "bilder": 3,
+   "von": 425,
+   "bilder": 5,
    "ms": 130,
    "schleife": false,
    "folge": [
@@ -1502,22 +1528,27 @@
     1,
     1,
     1,
-    1,
-    1,
     2,
     2,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
    ]
   },
   "erklaeren": {
-   "von": 408,
+   "von": 419,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -1539,7 +1570,7 @@
    ]
   },
   "werfen": {
-   "von": 411,
+   "von": 422,
    "bilder": 3,
    "ms": 100,
    "schleife": false,

@@ -527,9 +527,12 @@ def kritzelei(t):
     d.ellipse((cx - 2, cy - 24, cx + 2, cy - 19), fill=(247, 118, 34))
     d.line((cx - 30, cy + 22, cx + 30, cy - 22), fill=MARKER, width=3)
     d.line((cx - 30, cy - 18, cx + 30, cy + 24), fill=MARKER, width=3)
-    # Rätseltext klein in Druckschrift daneben: dunkel (Tinte statt Grau) und 2 px höher als die übrige Schrift
-    posten = [(508, 190 + i * 16, maske_text(z, font(12), hoeher=2), TINTE)
-              for i, z in enumerate(umbrechen_eng(t["regel3"], font(12), 124))]
+    # Rätseltext in Druckschrift daneben: dunkel (Tinte statt Grau). Prüffund 60: eine Platte weiter links (Paneel
+    # 318 bis 497 statt ganz rechts), größer, die Überschrift „Regel 3:“ fett in eigener Zeile
+    kopf, rest = t["regel3"].split(":", 1)
+    posten = [(336, 176, maske_text(kopf + ":", font(14), fett=True, hoeher=2), TINTE)]
+    posten += [(336, 198 + i * 18, maske_text(z, font(14), hoeher=2), TINTE)
+               for i, z in enumerate(umbrechen_eng(rest.strip(), font(14), 148))]
     W, H = im.size
     return Image.fromarray(setzen(np.asarray(im).copy(), [(0, 0), (W, 0), (W, H), (0, H)], W, H, posten))
 

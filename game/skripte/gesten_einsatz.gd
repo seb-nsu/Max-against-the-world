@@ -54,13 +54,13 @@ const NACH_SATZ := 4.0
 
 const ZEILE := {
 	# Prolog: Opas Auftrag (erklaeren als Redebewegung), Panik, Kopfkratzen
-	"P0_DACH_OPA_0030": ["OPA", "erklaeren", "statt_talk"],  # dramatisch
+	# 12.12.: nicht mehr sieben Zeilen mit erhobenen Händen; erklaeren nur beim Vorstellen und Aufzählen
+	"P0_DACH_OPA_0030": ["OPA", "reden_pose", "statt_talk"],  # dramatisch
 	"P0_DACH_OPA_0040": ["OPA", "erklaeren", "statt_talk"],  # zeigt auf den Fernseher
-	"P0_DACH_OPA_0060": ["OPA", "erklaeren", "statt_talk"],
 	"P0_DACH_OPA_0070": ["OPA", "erklaeren", "statt_talk"],  # zählt an den Fingern
-	"P0_DACH_OPA_0080": ["OPA", "erklaeren", "statt_talk"],
-	"P0_DACH_OPA_0110": ["OPA", "erklaeren", "statt_talk"],
-	"P0_DACH_OPA_0130": ["OPA", "erklaeren", "statt_talk"],
+	"P0_DACH_OPA_0080": ["OPA", "erklaeren", "statt_talk"],  # zählt weiter
+	"P0_DACH_OPA_0110": ["OPA", "reden_pose", "statt_talk"],  # Ehrenwort
+	"P0_DACH_OPA_0130": ["OPA", "dirigieren", "vor"],  # „Erst die vier Dinge“, Zeigefinger
 	"ZS1_DACH_OPA_0100": ["OPA", "erklaeren", "statt_talk"],  # „Für Spezialzwecke“
 	"P0_DACH_OPA_0690": ["OPA", "panik", "statt_talk"],  # „Halt! Erst die Tasche!“
 	"P0_DACH_OPA_1676": ["OPA", "panik", "statt_talk"],  # „Nicht den Hebel!“

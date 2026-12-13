@@ -29,7 +29,7 @@ FIGUREN = {
     "goblin_2": ("gehen2", "goblin_2", "walk"), "gollo": ("gehen2", "gollo", "walk"),
     "moderwort": ("gehen2", "moderwort", "walk"), "waldemar": ("gehen2", "waldemar", "walk"),
     "faehrmann": ("gehen2", "faehrmann", "walk"), "hermes": ("joggen2", "hermes", "joggen"),
-    "archimedes_handtuch": ("heureka2", "archimedes_handtuch", "heureka"),
+    "archimedes_handtuch": ("heureka3", "archimedes_handtuch", "heureka"),
     "toadi": ("rennen2", "toadi", "walk"),
 }
 

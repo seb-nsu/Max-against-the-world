@@ -50,8 +50,10 @@ func zeigen(t: CQReisetasche) -> void:
 	_panel.add_theme_stylebox_override("panel", grund)
 	add_child(_panel)
 	_label(tr("UI_TASCHE_TITEL"), Vector2(16, 4), 12)
-	var hilfe := _label(tr("UI_TASCHE_HILFE"), Vector2(160, 8), 8)
+	# Umbrechen statt über den Rand laufen (Prüffund 64: der Satz lief rechts aus dem Fenster)
+	var hilfe := _label(tr("UI_TASCHE_HILFE"), Vector2(150, 3), 8, 334.0)
 	hilfe.modulate = Color(1, 1, 1, 0.7)
+	hilfe.add_theme_constant_override("line_spacing", -2)
 	_label(tr("UI_TASCHE_PFLICHT"), Vector2(16, 32), 8)
 	_label(tr("UI_TASCHE_WAHL"), Vector2(200, 32), 8)
 	_label(tr("UI_TASCHE_AUSLAGE"), Vector2(16, 112), 8)
@@ -76,8 +78,11 @@ func zeigen(t: CQReisetasche) -> void:
 	_aufbauen()
 
 
-func _label(text: String, pos: Vector2, groesse: int) -> Label:
+func _label(text: String, pos: Vector2, groesse: int, breite := 0.0) -> Label:
 	var l := Label.new()
+	if breite > 0.0:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = breite
 	l.text = text
 	l.position = pos
 	l.add_theme_font_size_override("font_size", Einstellungen.schrift(groesse))

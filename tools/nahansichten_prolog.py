@@ -131,10 +131,12 @@ def kalender(sprache="de"):
                for t in range(0, 380, 8)]
         d.line(pts, fill=ROT, width=3 if k == 0 else 2)
     # Bleistiftnotiz im rechten Rand, mit kleinem Pfeil zum Kreis
-    nx = gx + 7 * cw + 6
-    for i, z in enumerate(("K3 –", "Schwur-", "belstein") if sprache == "de" else ("Ch3 –", "Waffle-", "ton")):
-        d.text((nx, kreis[1] - 26 + i * 11), z, font=font(10), fill=BLEI)
-    d.line((nx - 2, kreis[1] + 10, kreis[0] + 22, kreis[1] + 4), fill=BLEI)
+    # Prüffund Nr 14 (12.12.): Ziel „K3“ direkt am Ende der Hinweislinie, der Ort ungebrochen darunter
+    nx = gx + 7 * cw + 4
+    ziel, ort = ("K3", "Schwurbelstein") if sprache == "de" else ("Ch3", "Waffleton")
+    d.line((kreis[0] + 20, kreis[1] + 7, nx + 1, kreis[1] + 9), fill=BLEI)   # unter der 15 hindurch
+    d.text((nx + 4, kreis[1] + 1), ziel, font=font(11), fill=BLEI)
+    d.text((nx - 2, kreis[1] + 16), ort, font=font(9.5), fill=BLEI)
     im.save(Z / ("kalender.png" if sprache == "de" else "kalender_en.png"))
     print("Kalender")
 

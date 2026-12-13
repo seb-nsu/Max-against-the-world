@@ -858,3 +858,9 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - Betonung in mehrblasigen Zeilen: Die Wortwahl braucht den Text aller Blasen, nicht nur der ersten. Eine Liste nur mit der ersten Blase führte bei 371 Zeilen zu falschen Wörtern.
 - Fehler gefunden: Ein Sprechtext mit `//` auf der Zeilen-ID wurde für die erste Blase ganz gesprochen (beide Teile). Behoben in `sprechtext()`; betroffen war im Deutschen nur W3_HINT_PIX_1020.
 
+
+## 25. Grafik- und Animationsfunde der Prüfung umsetzen (12. und 13. Dezember 2026)
+
+- **Gang einer Figur mit langem Mantel oder weiter Hose:** Ein Teile-Rig mit neu gezeichneten Beinen passte nie zum Stand-Bild (Hose anders, Bund schloss nicht ab). Gut ging erst `tools/lauf_rig/scher_gang.py`: Das nahe Bein kommt pixelgenau aus dem Stand, das ferne ist eine abgedunkelte Kopie, beide werden um die Hüfte geschert. Eine Trennlinie zwischen den Beinen ist nötig, sonst wirkt es wie vier Beine. Runder wurde der Gang mit Knieknick, leichtem Wippen und 12 statt 8 Bildern bei gleicher Schrittdauer.
+- **`prueffunde_animation.py` setzt jeden berührten Bogen auf den Grundstand zurück.** Spätere Läufe deshalb als Zellenstreifen in `tools/nacharbeit/quellen/rig_zellen/` ablegen und im `nr_<n>` wieder einsetzen; danach immer `tools/schritt.py`.
+- **Gemini-Nachmalungen:** Nur den geänderten Ausschnitt mit der Palette des Bogens einsetzen. Der Maskenkasten darf keinen negativen Index bekommen, sonst bleibt die Maske leer und nichts ändert sich.

@@ -116,11 +116,11 @@
    ]
   },
   "walk": {
-   "von": 21,
-   "bilder": 8,
-   "ms": 110,
+   "von": 39,
+   "bilder": 12,
+   "ms": 73,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 48
   },
   "ruhe_gemalt": {
    "von": 29,
@@ -133,6 +133,53 @@
    "bilder": 4,
    "ms": 154,
    "schleife": true
+  },
+  "idle_leer": {
+   "von": 51,
+   "bilder": 4,
+   "ms": 358,
+   "schleife": true,
+   "folge": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "talk_leer": {
+   "von": 55,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "walk_leer": {
+   "von": 61,
+   "bilder": 12,
+   "ms": 73,
+   "schleife": true,
+   "schritt_px": 48
   }
  }
 }

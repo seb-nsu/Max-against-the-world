@@ -132,7 +132,7 @@ interaction_polygon = PackedVector2Array(-20, -95, 20, -95, 20, 95, -20, 95)
 [node name="Markers" type="Node2D" parent="." unique_id=1956236562]
 
 [node name="Start" parent="Markers" unique_id=773035343 instance=ExtResource("17_8180v")]
-position = Vector2(320, 330)
+position = Vector2(180, 330)
 
 [node name="VonKapitolis" parent="Markers" unique_id=352019766 instance=ExtResource("18_16xte")]
 position = Vector2(600, 300)
@@ -140,13 +140,13 @@ position = Vector2(600, 300)
 [node name="Characters" type="Node2D" parent="." unique_id=518787569]
 
 [node name="CharacterSuperSiegfried *" parent="Characters" unique_id=2002910130 instance=ExtResource("19_ov7rh")]
-position = Vector2(375, 300)
+position = Vector2(360, 300)
 
 [node name="CharacterFledermann *" parent="Characters" unique_id=1569251706 instance=ExtResource("20_0prqf")]
 position = Vector2(445, 296)
 
 [node name="CharacterWonderWilma *" parent="Characters" unique_id=284281013 instance=ExtResource("21_fwv1d")]
-position = Vector2(520, 300)
+position = Vector2(530, 300)
 
 [node name="CharacterFabrikarbeiter *" parent="Characters" unique_id=1254480709 instance=ExtResource("22_q4633")]
 position = Vector2(598, 300)

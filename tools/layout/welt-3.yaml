@@ -90,7 +90,7 @@ apothekengasse:
     - {art: bild, bild: res://grafik/ambiente/w3_regen.png, bilder: 4, pos: [960, 360], fps: 14, z: 50}
   laufbereich: [[8, 300], [1272, 300], [1272, 356], [8, 356]]
   marker:
-    start: [640, 326]
+    start: [495, 326]   # Prüffund 33: links vom Automaten, Fenster und beide Ausgaben frei
     von_unterstadt_strasse: [165, 312]
   figuren:
     morphaeus: [424, 312]            # Rohbau: rechts neben den Kisten, Automat frei
@@ -194,7 +194,7 @@ laboreingang:
     - {art: bild, bild: res://grafik/ambiente/w3_kartenleser_v02.png, bilder: 4, pos: [435, 192], fps: 3}   # W3-B40 Kartenleser blinkt
   laufbereich: [[30, 300], [120, 290], [560, 292], [610, 320], [620, 356], [10, 356]]
   marker:
-    start: [330, 330]
+    start: [482, 330]   # Prüffund 36: rechts neben dem Kartenleser vor der freien Wand
     von_unterstadt_strasse: [90, 312]
   figuren:
     hausmeister: [236, 314]          # Rohbau: vor Pinnwand und Tür
@@ -320,7 +320,7 @@ kueche_orakel:
   # Tisch und Stuhl (x 236–436) ausgespart: dahinter stünde Max über den Möbeln
   laufbereich: [[80, 285], [236, 285], [236, 322], [436, 322], [436, 285], [560, 285], [600, 320], [630, 356], [10, 356], [50, 320]]
   marker:
-    start: [330, 342]
+    start: [475, 342]   # Prüffund 792: rechts neben dem Stuhl, Tisch und Kochbuch frei
     von_stadtstrasse: [520, 310]
     von_zelle: [480, 330]
   figuren:
@@ -395,7 +395,7 @@ testkammer_1:
   laufbereich: [[30, 290], [520, 290], [520, 308], [580, 308], [580, 290], [610, 290], [635, 356], [5, 356]]
   wechsel: [widerstandsbasis]
   marker:
-    start: [320, 338]
+    start: [215, 338]   # Prüffund 38: links neben der Platte, Oberseite frei
     von_testkammer_2: [470, 306]
     von_widerstandsbasis: [113, 306]
     von_kapsel: [113, 306]
