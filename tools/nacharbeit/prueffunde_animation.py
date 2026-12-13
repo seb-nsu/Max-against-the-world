@@ -1924,6 +1924,21 @@ def nr_1221():
     b.anim("hinsetzen")["folge"] = [0, 0, 1, 1, 2, 3, 3, 3, 3]
 
 
+def nr_1188():
+    """Erzähler fluestern, drehbuch_suchen, drehbuch_zurueck (Nr 1188): die tiefe Hocke (Bild 1) war rund ein Viertel
+    größer gezeichnet als der Stand, Hut und Kopf blieben fast auf Stehhöhe. Bild 1 auf 0,76 verkleinert (nächster
+    Nachbar), unten angesetzt, Schuhe per Bodenabgleich auf Bild 0; Kopf und Schultern sinken so mit."""
+    b = bogen("erzaehler")
+    for an in ("fluestern", "drehbuch_suchen", "drehbuch_zurueck"):
+        c = b.get(an, 1)
+        nw, nh = int(b.W * 0.76), int(b.H * 0.76)
+        r = np.asarray(Image.fromarray(c).resize((nw, nh), Image.NEAREST))
+        n = np.zeros_like(c)
+        x0 = (b.W - nw) // 2
+        n[b.H - nh:, x0:x0 + nw] = r
+        b.put(an, 1, _verschieben(n, _boden_dx(b.get(an, 0), n)))
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
