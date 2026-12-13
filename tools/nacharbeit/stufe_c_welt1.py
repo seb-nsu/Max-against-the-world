@@ -685,11 +685,11 @@ def _maklerin_kopf(b):
         b.put("reden_pose", i, n)
 
 
-def _maklerin_brett(b):
+def _maklerin_brett(b, an="reden_pose", i=0):
     """Maklerin Reden, Bild 0 (Sebastian 13.12.: „wirkt, als ob sie 3 Hände hätte“): Die Finger am rechten Brettrand
     waren von der Handfläche unten durch die Brettkante getrennt und lasen sich als zweite Hand. Klemmbrett und haltende
     Hand kommen jetzt aus dem Stand, am Brett ausgerichtet; der erhobene Arm mit Stift bleibt dahinter."""
-    s, r = b.get("idle", 0), b.get("reden_pose", 0)
+    s, r = b.get("idle", 0), b.get(an, i)
     weiss = lambda c: farbe(c, (255, 255, 255))
     haut = lambda c: farbe(c, (232, 183, 150)) | farbe(c, (194, 133, 105))
     umr = lambda c: farbe(c, (24, 20, 37)) | farbe(c, (38, 43, 68))
@@ -728,7 +728,7 @@ def _maklerin_brett(b):
     al = n[..., 3] > 0
     loch = (ndimage.binary_fill_holes(al) | huelle) & ~al & (ss[..., 3] > 0)
     n[loch] = ss[loch]
-    b.put("reden_pose", 0, n)
+    b.put(an, i, krumen_weg(n, 20))   # abgerissene Stiftreste unter der Hand
 
 
 def nr_931():
@@ -768,6 +768,9 @@ def nr_931():
     if f[k - 1] == 0:
         del f[k - 1]
     a["folge"] = f
+    # Notieren 2 (Brille richten): Der Block schwebte über der Hand, die unten den Stift hielt (Sebastian 13.12.).
+    # Block und haltende Hand wie im Stand.
+    _maklerin_brett(b, "notieren", 2)
     _maklerin_notieren_reden(b)
 
 
