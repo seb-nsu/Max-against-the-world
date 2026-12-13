@@ -1135,8 +1135,7 @@
        "zeile": "W2_THRO_PIX_0325",
        "sprecher": "PIX",
        "blasen": [
-        "W2_THRO_PIX_0325",
-        "W2_THRO_PIX_0325_2"
+        "W2_THRO_PIX_0325"
        ],
        "mal": 2
       }
@@ -9667,8 +9666,7 @@
        "zeile": "W2_WERK_PIX_0550",
        "sprecher": "PIX",
        "blasen": [
-        "W2_WERK_PIX_0550",
-        "W2_WERK_PIX_0550_2"
+        "W2_WERK_PIX_0550"
        ],
        "regie": ""
       },

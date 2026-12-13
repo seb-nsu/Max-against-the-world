@@ -344,8 +344,7 @@
        "zeile": "W3_STR_PIX_1070",
        "sprecher": "PIX",
        "blasen": [
-        "W3_STR_PIX_1070",
-        "W3_STR_PIX_1070_2"
+        "W3_STR_PIX_1070"
        ],
        "figur": "PIX"
       }
@@ -878,8 +877,7 @@
      "zeile": "W3_STR_PIX_0910",
      "sprecher": "PIX",
      "blasen": [
-      "W3_STR_PIX_0910",
-      "W3_STR_PIX_0910_2"
+      "W3_STR_PIX_0910"
      ]
     },
     {
@@ -1165,8 +1163,7 @@
        "zeile": "W3_APO_PIX_0265",
        "sprecher": "PIX",
        "blasen": [
-        "W3_APO_PIX_0265",
-        "W3_APO_PIX_0265_2"
+        "W3_APO_PIX_0265"
        ],
        "mal": 2
       }
@@ -1651,8 +1648,7 @@
        "zeile": "W3_BAS_PIX_0625",
        "sprecher": "PIX",
        "blasen": [
-        "W3_BAS_PIX_0625",
-        "W3_BAS_PIX_0625_2"
+        "W3_BAS_PIX_0625"
        ],
        "mal": 2
       },

@@ -85,7 +85,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_MAX\_0310 | Max | Runde Häuser, schiefe Dächer. Hier hat noch nie jemand eine Wasserwaage besessen. | Ansehen: Häuser |
 | W1\_DORF\_MAX\_0315 | Max | Aus einem Schornstein kommt Rauch in Herzform. Der daneben macht einen Totenkopf. Nachbarn. | Ansehen: Häuser, zweites Mal |
 | W1\_DORF\_MAX\_0320 | Max | Ein Fleck Erde zwischen den Pflastersteinen. Der sieht aus, als würde er auf irgendwas warten. | Ansehen: Erdfleck links vom Brunnen; vor R8 |
-| W1\_DORF\_MAX\_0325 | Max | Der Erdfleck ist genau bohnengroß. Ich sag ja nur. | Ansehen: Erdfleck links vom Brunnen, zweites Mal; vor R8 |
+| W1\_DORF\_MAX\_0325 | Max | Eine kahle Stelle, genau so groß wie eine Bohne. Im Märchen pflanzt man da was ein, und plötzlich hat man Riesen-Ärger. | Ansehen: Erdfleck links vom Brunnen, zweites Mal; vor R8 |
 | W1\_DORF\_MAX\_0330 | Max | Eine Bohnenranke bis in die Wolken. Eine Treppe hätte es auch getan. | Ansehen: Bohnenranke; nach R8 |
 | W1\_DORF\_MAX\_0335 | Max | Ganz oben bewegt sich was. Hoffentlich nur ein Riese, der kurz Hallo sagen will und dann wieder geht. | Ansehen: Bohnenranke, zweites Mal; nach R8 |
 | W1\_DORF\_PIX\_0340 | Pixel | Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch. // Genauer gesagt: Ich lasse sie hochhalten. Von dir. | Ansehen: Bohnenranke, Pixel; nach R8 |
@@ -357,7 +357,7 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_1410 | Max | Den nehm ich mit. Humbert sieht's nicht, der poliert. | Nehmen: Ziegenfell-Vorleger |
-| W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. // Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne. | nach 1410 |
+| W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. | nach 1410 |
 | W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf ein Huhn. Es guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
 | W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
@@ -899,7 +899,7 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | W1\_WALD\_MAX\_0025 | Max | Sie leuchten heller, wenn ich flüstere. Ich hab „Hallo“ geflüstert, und jetzt hab ich Freunde. | Ansehen: Leuchtpilze, zweites Mal |
 | W1\_WALD\_MAX\_0030 | Max | Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“. | Nehmen: Leuchtpilz |
 | W1\_WALD\_MAX\_0032 | Max | Einer kommt mit. Im Zauberwald weiß man nie, wann man ein Nachtlicht braucht. | statt 0030, solange Max Alwins Rezept noch nicht kennt (R5-W1-15) |
-| W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. // Es hilft ein bisschen. Nicht viel, aber ein bisschen. | nach 0030 |
+| W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. | nach 0030 |
 | W1\_WALD\_MAX\_0050 | Max | Ein Busch voller rosa Rosen. Alle zu. Wie ein Chat, in dem keiner zuerst schreibt. | Ansehen: Niesrosen, geschlossen |
 | W1\_WALD\_MAX\_0055 | Max | Eine Rose zuckt, wenn ich hingucke. Sie ist kurz davor, so wie ich kurz vor einem Niesen. | Ansehen: Niesrosen, geschlossen, zweites Mal |
 | W1\_WALD\_PIX\_0060 | Pixel | Niesrosen. Ich rieche sie nicht, weil sie zu sind. // Und das ist das Einzige, was ich an ihnen mag. Blumen gehören in Vasen, nicht in Nasen. | Ansehen: Niesrosen, Pixel |
@@ -1138,7 +1138,7 @@ Rätsel 10 mit zwei Lösungswegen. Weg A: Leuchttrank als Fackel, Tarifvertrag m
 | W1\_BERG\_MAX\_0120 | Max | Ein runder Goblin mit Becher, der im Stehen schläft. Respekt, das schaff ich nur im Liegen. | Ansehen: Goblin-Arbeiter 2 |
 | W1\_BERG\_MAX\_0125 | Max | Er hat im Schlaf „mehr Urlaub“ gemurmelt. Manche Träume muss man einfach laut sagen. | Ansehen: Goblin-Arbeiter 2, zweites Mal |
 | W1\_BERG\_MAX\_0127 | Max | Er schläft im Stehen. Ihn zu wecken wär unhöflich und außerdem Arbeit. | Max spricht Goblin-Arbeiter 2 an |
-| W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. // Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann. | Ansehen: Goblin 2, Pixel |
+| W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. | Ansehen: Goblin 2, Pixel |
 | W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Wenn er jetzt noch anfängt zu schnurren, trete ich zurück. | Ansehen: Goblin 2, Pixel, zweites Mal |
 | W1\_BERG\_MAX\_0140 | Max | Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug. | Benutzen: Fackeln |
 | W1\_BERG\_MAX\_0150 | Max | Sie zischt mich an. Verstanden: kein Kaffee. | Benutzen: Kaffeemaschine |
@@ -1289,7 +1289,7 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_MAX\_0108 | Max | Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch. | Ansehen: Kronleuchter, ohne Zeldina |
 | W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal, mit Zeldina |
 | W1\_SMAU\_MAX\_0120 | Max | Ein Bündel rostiger Schwerter ohne Namen. Für Humbert wäre das ein Tierheim voller Welpen. | Ansehen: Schwerter-Bündel |
-| W1\_SMAU\_MAX\_0125 | Max | An einem Schwert hängt noch ein Preisschild: „Wie neu.“ Es ist nicht wie neu, es ist wie alt. | Ansehen: Schwerter-Bündel, zweites Mal |
+| W1\_SMAU\_MAX\_0125 | Max | Hier hängt noch ein Zettel dran: „Nur einmal benutzt.“ Ich tippe auf den Drachen. Schlechte Bilanz. | Ansehen: Schwerter-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0130 | Max | Alte Fackeln, ausgebrannt. Für die Goblins sind die trotzdem noch besser als ihre eigenen. | Ansehen: Fackel-Bündel |
 | W1\_SMAU\_MAX\_0135 | Max | Ich hab an einer gerochen: Rauch und Ruß. Grimmzahn hat auch gerochen. Er hat Tränen in den Augen. | Ansehen: Fackel-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0140 | Max | Wenn ich da reinblase, fängt's bestimmt an zu regnen. | Ansehen: Okarina |
@@ -1620,7 +1620,7 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_1122 | Pixel | Wechsle zu mir und such die Stellen, wo sich die Fliesenwege kreuzen. Eine pro Route. Dort schüttle ich mich. Unter Protest. | R11 Teil 2, Stufe 2 |
 | W1\_HINT\_PIX\_1132 | Pixel | Wechsle zu mir und klick die drei Kreuzungen an. Die Besen rennen in die Kammer, du machst die Tür zu. Und du kaufst mir eine Bürste. | R11 Teil 2, Stufe 3 |
 | W1\_HINT\_PIX\_1210 | Pixel | Smaugi gibt nichts her, außer jemand braucht es wirklich. // Und hier stehen drei Leute herum, die ziemlich dringend etwas brauchen. Mich ausgenommen, ich brauche nur Fisch. | R12, Stufe 1 |
-| W1\_HINT\_PIX\_1220 | Pixel | Humbert sammelt Schwerter, Grimmzahn braucht Fackeln, Zeldina will einen Kronleuchter. Smaugis Haufen hat alle drei. | R12, Stufe 2 |
+| W1\_HINT\_PIX\_1220 | Pixel | Humbert, Grimmzahn und Zeldina wollen alle irgendwas, das bei Smaugi herumliegt. Frag sie am besten mal, was genau. | R12, Stufe 2 |
 | W1\_HINT\_PIX\_1230 | Pixel | Schwerter zu Humbert, Fackeln zu Grimmzahn, Kronleuchter zu Zeldina. Dann gibt er das Ei. Und ich will es weich. | R12, Stufe 3 |
 | W1\_HINT\_PIX\_1310 | Pixel | Er hat keine Nase, aber Heuschnupfen. Und du hast eine Socke voller Pollen. // Ich bin kein Mathematiker, aber das kann sogar ich ausrechnen. | R13, Stufe 1 |
 | W1\_HINT\_PIX\_1320 | Pixel | Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. Du hast einen Löffel, an dem noch Käse klebt. | R13, Stufe 2 |

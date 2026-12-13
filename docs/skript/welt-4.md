@@ -195,7 +195,7 @@ Ansehen und Benutzen der beiden Werkzeuge der Welt. Die Programmzeitschrift ist 
 | W4\_FERN\_MAX\_0025 | Max | Ich drück abwechselnd auf beide. Es passiert nichts, aber es fühlt sich trotzdem ein bisschen nach Macht an. | Ansehen: Fernbedienung, zwei Tasten, zweites Mal |
 | W4\_FERN\_MAX\_0030 | Max | Fast voll. Opa hätte längst Klebeband drumgewickelt, damit nichts rausfällt. Und dann noch mal, aus Liebe. | Ansehen: Fernbedienung, fünf oder sechs Tasten |
 | W4\_FERN\_MAX\_0035 | Max | Die Tasten haben alle verschiedene Farben. Der Hersteller konnte sich nicht entscheiden und hat dann einfach alle genommen. | Ansehen: Fernbedienung, fünf oder sechs Tasten, zweites Mal |
-| W4\_FERN\_PIX\_0040 | Pixel | Alle Tasten, vollständig. Und keine davon heißt „Futter“. // Jede Technik hat eine Lücke, und diese ist besonders schmerzhaft. | Ansehen: Fernbedienung, alle Tasten; Pixel |
+| W4\_FERN\_PIX\_0040 | Pixel | Alle Tasten, vollständig. Und keine davon heißt „Futter“. | Ansehen: Fernbedienung, alle Tasten; Pixel |
 | W4\_FERN\_PIX\_0045 | Pixel | Ich habe nachgezählt, es sind alle da. Ich verlange trotzdem eine Taste für Leckerli. // Ich werde dem Hersteller einen Brief schreiben. Du schreibst, ich diktiere, und wir beginnen mit „Sehr enttäuschte Damen und Herren“. | Ansehen: Fernbedienung, alle Tasten, zweites Mal; Pixel |
 | W4\_FERN\_MAX\_0050 | Max | Umschalten. Zapp. Das kann ich. Das ist das Einzige, wofür ich nie eine Anleitung gebraucht hab. | Benutzen: Umschalten, erstes Mal |
 | W4\_FERN\_NAR\_0060 | – | Rauschen wischt übers Bild. Der neue Sender steht. | Umschalt-Effekt, jedes Mal |
@@ -266,7 +266,7 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_MAX\_0210 | Max | Ein Topf geschmolzener Käse, der blubbert und nach zu viel Wein riecht. Opa würde sagen, das ist kein Essen, das ist ein Ereignis. | Ansehen: Fondue-Topf |
 | W4\_SIT\_PIX\_0215 | Pixel | Geschmolzener Käse. Eine Mahlzeit, die schon tot ist und trotzdem blubbert. // Ich bin gleichzeitig fasziniert und angewidert, und das passiert mir sonst nur bei Hundefutter. | Ansehen: Fondue-Topf, zweites Mal |
 | W4\_SIT\_MAX\_0220 | Max | Ein Stück Käse für unterwegs. Es tropft. Alles tropft, was ich mitnehme. | Nehmen: Fondue-Käse |
-| W4\_SIT\_PIX\_0230 | Pixel | Käse! Endlich etwas Essbares in diesem Inventar. // Nicht für mich, versteht sich. Katzen vertragen das nicht, und ich vertrage es noch schlechter als andere. Aber das Prinzip stimmt. | Fondue-Käse im Inventar; Pixel |
+| W4\_SIT\_PIX\_0230 | Pixel | Käse! Endlich etwas Essbares in diesem Inventar. | Fondue-Käse im Inventar; Pixel |
 | W4\_SIT\_MAX\_0240 | Max | Eine Bananenschale auf dem Boden, mitten in einer Sitcom. Das ist keine Schale, das ist ein Stichwort. | Ansehen: Bananenschale |
 | W4\_SIT\_MAX\_0245 | Max | Die Schale liegt genau da, wo gleich jemand langläuft. Hier wird nichts dem Zufall überlassen, außer vielleicht der Würde. | Ansehen: Bananenschale, zweites Mal |
 | W4\_SIT\_MAX\_0250 | Max | Ich heb sie auf, bevor es jemand anders tut. Also bevor jemand drauftritt, meine ich. Oder beides. | Nehmen: Bananenschale |
@@ -364,12 +364,12 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0125 | Max | Er seufzt, und die ganze Mähne seufzt mit. Statt einem Kreis des Lebens hat er jetzt einen Kreis aus Absperrband. | Ansehen: Löwe, zweites Mal |
 | W4\_SAV\_LOE\_0130 | Löwe | GROAR. Grrr. | Reden: Löwe, als Max |
 | W4\_SAV\_MAX\_0140 | Max | Ich glaube, das hieß Nein. Oder Mittagessen. Bei Löwen ist das oft dasselbe. | nach 0130 |
-| W4\_SAV\_MAX\_0150 | Max | Der Löwe kriegt ein eigenes Mikro. Ich krieg hier nicht mal WLAN. | Ansehen: Mikrofonangel |
+| W4\_SAV\_MAX\_0150 | Max | Sogar der Löwe hat ein eigenes Mikro. Schmollen in Stereo, sehr professionell. | Ansehen: Mikrofonangel |
 | W4\_SAV\_MAX\_0155 | Max | Das Mikro hängt über dem Löwen wie eine Wolke mit Ohren. Er tut so, als würde er es nicht bemerken. Echter Profi. | Ansehen: Mikrofonangel, zweites Mal |
 | W4\_SAV\_MAX\_0160 | Max | Gelbes Band um einen Busch. Der Busch ist der Tatort. Der Busch verweigert die Aussage. | Ansehen: Absperrband |
 | W4\_SAV\_MAX\_0165 | Max | Ein Blatt vom Busch liegt am Boden, Beweismittel Nummer eins. Ich fass das nicht an, ich hab genug Krimis gesehen. | Ansehen: Absperrband, zweites Mal |
 | W4\_SAV\_KOM\_0170 | Kommissar | Hinter dem Band bleiben. Das Band ist das Einzige hier, das Regeln hat. | Benutzen: Absperrband |
-| W4\_SAV\_MAX\_0180 | Max | Ein Wasserloch mit drei Flamingos, die die ganze Zeit tuscheln. Die Savanne hat also auch einen Gruppenchat. | Ansehen: Wasserloch |
+| W4\_SAV\_MAX\_0180 | Max | Drei tuschelnde Flamingos. Kaum dreh ich mich um, stehen alle auf einem Bein und gucken unschuldig. | Ansehen: Wasserloch |
 | W4\_SAV\_MAX\_0185 | Max | Die Flamingos tauchen ihre Schnäbel ins Wasser, alle gleichzeitig. Das sieht sehr einstudiert aus. | Ansehen: Wasserloch, zweites Mal |
 | W4\_SAV\_MAX\_0190 | Max | Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo. | Benutzen: Wasserloch |
 | W4\_SAV\_ERZ\_0200 | Erzähler | Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste. // Die Flamingos haben alles gesehen. Sie sehen immer alles. | nach 0190; Hinweis R4b, ins Notizbuch |
@@ -382,7 +382,7 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0260 | Max | Es regnet nur auf das Schlagzeug. Irgendjemand hat das bestimmt genau so gewollt. | Ansehen: Regenwolke über dem Schlagzeug |
 | W4\_SAV\_MAX\_0265 | Max | Ein Tropfen landet auf der Snare. Ba-dum-tss. Selbst das Wetter macht hier Pointen. | Ansehen: Regenwolke über dem Schlagzeug, zweites Mal |
 | W4\_SAV\_PIX\_0270 | Pixel | Eine Wolke, die ausschließlich über einem Schlagzeug regnet. // Das ist entweder Rhythmus oder Rache, und wenn ich mir die Wolke so ansehe, tippe ich auf Rache. | Ansehen: Regenwolke, drittes Mal |
-| W4\_SAV\_MAX\_0280 | Max | Eine Kiste voller Krabbeltiere mit einem Sternchen-Schild. Da greif ich nicht rein, nicht mal für eine Million Follower. | Ansehen: Kiste mit Krabbeltieren |
+| W4\_SAV\_MAX\_0280 | Max | Da krabbelt's drin, und ein Sternchen hängt dran. Nee danke, im Fernsehen kriegen die Leute wenigstens Geld, wenn sie da reingreifen. | Ansehen: Kiste mit Krabbeltieren |
 | W4\_SAV\_MAX\_0285 | Max | Auf der Kiste steht „Prüfung 3“. Ich hab nichts gewonnen und will trotzdem schon raus hier. | Ansehen: Kiste mit Krabbeltieren, zweites Mal |
 | W4\_SAV\_PIX\_0290 | Pixel | Ich schon. | nach 0280 |
 | W4\_SAV\_PIX\_0300 | Pixel | Knusprig, mit einer leicht nussigen Note. Fragt bitte nicht weiter, ich bin ein Kater von Welt. | Benutzen: Kiste, als Pixel |
@@ -440,7 +440,7 @@ Vier Alibis. Gepard und Nashorn prüft Pixel, Geier und Hyäne prüft Max über 
 | W4\_VERH\_GEP\_0140 | Gepard | Hhhh … grrr … hhh. | Reden: Gepard als Max; unverständlich |
 | W4\_VERH\_PIX\_0150 | Pixel | Du liegst da wie ein nasser Teppich, mein Freund, und das sage ich mit Respekt unter Raubtieren. // Wo warst du gestern um Viertel nach acht? | Reden: Gepard, als Pixel |
 | W4\_VERH\_GEP\_0160 | Gepard | Am Wasserloch. Gedöst. Ich döse jeden Abend von acht bis neun. // Danach noch mal. Frag die Flamingos, die tratschen eh über alles. | für Pixel verständlich |
-| W4\_VERH\_PIX\_0170 | Pixel | Ein Raubtier mit festen Schlafzeiten. Das respektiere ich zutiefst. // Ich respektiere sonst kaum etwas, das solltest du wissen. Aber geregelter Schlaf ist die Grundlage jeder Zivilisation. |  |
+| W4\_VERH\_PIX\_0170 | Pixel | Ein Raubtier mit festen Schlafzeiten. Das respektiere ich zutiefst. |  |
 | W4\_VERH\_FLA\_0180 | Flamingos | Der Gepard? Lag hier. Den ganzen Abend. Hat geschnarcht. Hat im Schlaf „Schneller“ gesagt. Dreimal. | Reden: Flamingos, nach 0160; Alibi Gepard bestätigt, ins Notizbuch |
 | W4\_VERH\_MAX\_0190 | Max | Drei Flamingos als Zeugen. Das hält vor keinem Gericht, aber hier gibt es ja auch kein Gericht, nur einen Busch. |  |
 | W4\_VERH\_PIX\_0200 | Pixel | Darf ich mal? Ich bin Kater, und wir lesen grundsätzlich alles, worauf man sich setzen kann. // Zeitungen, Briefe, Hausaufgaben. Besonders gern Hausaufgaben. | Benutzen: Drehbuch, als Pixel |
@@ -811,7 +811,7 @@ In der Fabrik läuft ein Unfall als Schleife. Rückspulen hält an vier festen E
 | --- | --- | --- | --- |
 | W4\_FABR\_MAX\_0010 | Max | Eine Käsefabrik mit Bottichen, Laufband und Warnschildern ohne Text. Und alle paar Sekunden passiert genau derselbe Unfall. | erstes Betreten |
 | W4\_FABR\_NAR\_0020 | – | Schleife: Ein Arbeiter winkt, zieht den Hebel, der Bottich klappt auf, Käse spritzt, das Laufband rast. Dann von vorn. | Szene, Dauerschleife |
-| W4\_FABR\_MAX\_0030 | Max | Das ist ein GIF. Ich stehe in einem GIF. |  |
+| W4\_FABR\_MAX\_0030 | Max | Der Typ winkt jedes Mal, als sähen wir uns zum ersten Mal. Inzwischen wink ich einfach zurück. |  |
 | W4\_FABR\_PIX\_0040 | Pixel | Wenn es so penetrant nach Käse riecht, ist der Held nicht weit. // Oder ein Fondue-Abend. Bei meinem Glück beides. | Ansehen: Käse-Suchscheinwerfer am Himmel |
 | W4\_FABR\_PIX\_0045 | Pixel | Ein Käse am Himmel. Das ist die schönste Wolke, die ich je gesehen habe. // Ich setze mich hierhin und warte, bis sie herunterfällt. Ich habe Zeit, ich bin Katze. | Ansehen: Käse-Suchscheinwerfer am Himmel, zweites Mal |
 | W4\_FABR\_MAX\_0050 | Max | Ein Scheinwerfer, der einen Käse an den Himmel wirft. Die Stadt ruft nach jemandem, und zwar offenbar nach einem Käse. | Ansehen: Suchscheinwerfer, drittes Mal |
@@ -943,7 +943,7 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | --- | --- | --- | --- |
 | W4\_EMPF\_NAR\_0010 | – | Sendersuchlauf: Alle Sender flackern durchs Bild, dann rastet ein goldener Kanal ein: 999. | Sendersuchlauf außerhalb der Zentrale, erstes Mal |
 | W4\_EMPF\_MAX\_0020 | Max | Kanal 999. Schwarzer Marmor, Gold und Fahrstuhlmusik. Hier wohnt also der Mann, der alles sendet, und es sieht aus wie in einer Bank. | erstes Betreten |
-| W4\_EMPF\_PIX\_0030 | Pixel | Es riecht nach Teppichreiniger und Macht. // Beides vertrage ich nicht, und von beidem gibt es hier entschieden zu viel. |  |
+| W4\_EMPF\_PIX\_0030 | Pixel | Es riecht nach Teppichreiniger und Macht. |  |
 | W4\_EMPF\_EMP\_0040 | Empfangsdame | Haben Sie einen Termin. | kaut Kaugummi, ohne Fragezeichen |
 | W4\_EMPF\_MAX\_0050 | Max | Ich habe eine Fernbedienung. |  |
 | W4\_EMPF\_EMP\_0060 | Empfangsdame | Das haben alle. Setzen Sie sich. Der Intendant empfängt niemanden. Er sendet nur. |  |
@@ -1040,7 +1040,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_ZAP\_0140 | Zappmann | Siehst du? Es tut gar nicht weh. Also? | nach dem Albtraum |
 | W4\_STUD\_ZAP\_0150 | Zappmann | Für immer. Das ist der Deal. Immer ist hier nicht lang. Immer ist nur bis zum Sendeschluss, und den habe ich abgeschafft. | nach Option 2; zurück zur Auswahl |
 | W4\_STUD\_MAX\_0160 | Max | Nein. Ich hab in letzter Zeit Dinge getan. Ich habe eine Hyäne überführt und getanzt. // Ich bin gerade erst aufgestanden. Ich setz mich nicht wieder hin. | nach Option 3 |
-| W4\_STUD\_PIX\_0170 | Pixel | Das war fast eine Rede. Ich bin erschüttert. // Positiv erschüttert, aber hauptsächlich erschüttert. Ich brauche gleich ein Kissen. |  |
+| W4\_STUD\_PIX\_0170 | Pixel | Das war fast eine Rede. Ich bin erschüttert. |  |
 | W4\_STUD\_ZAP\_0180 | Zappmann | Dann bleiben wir eben auf Sendung. LIVE! Die Zappmann-Show, ohne Pause, ohne Ende! | Band spielt, Kameras schwenken, Zappmann redet ins Publikum |
 | W4\_STUD\_MAX\_0190 | Max | Er hört nicht mehr zu. Er sendet. | Kampf beginnt; sichtbarer Grund: Live-Show läuft |
 | W4\_STUD\_NAR\_0200 | – | Pause. Band, Kameras und Publikum frieren ein. Nur Zappmann blinzelt. | Pause im Kampf, Schritt 1 |
@@ -1141,7 +1141,7 @@ Pixel wird als Gegenstand auf eine Figur oder einen Gegenstand gezogen (eine Zei
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W4\_PIXM\_PIX\_0010 | Pixel | Er hat mich gestreichelt und dabei einen Preis genannt. // Ich bin jetzt offenbar im Angebot, und zwar deutlich unter Wert. Das kränkt mich mehr als das Streicheln. | Pixel auf Gerd Glück |
-| W4\_PIXM\_PIX\_0020 | Pixel | Der Mann hält eine Keksdose fester als mich. // Ich respektiere Prioritäten, wirklich, aber diese nicht. // Eine Keksdose schnurrt nicht, sie wärmt nicht, und sie verurteilt einen nicht stumm. | Pixel auf Sitcom-Vater |
+| W4\_PIXM\_PIX\_0020 | Pixel | Der Mann hält eine Keksdose fester als mich. // Ich respektiere Prioritäten, wirklich, aber diese nicht. | Pixel auf Sitcom-Vater |
 | W4\_PIXM\_PIX\_0030 | Pixel | Sie hat mir Käse angeboten, und ich habe höflich abgelehnt. // Daraufhin hat das Band gelacht. Ich verstehe diesen Sender nicht, und er versteht mich auch nicht. | Pixel auf Sitcom-Mutter |
 | W4\_PIXM\_PIX\_0040 | Pixel | Er will mich auf dem Skateboard fotografieren, für seine Follower. // Er hat keine Follower, und ich habe auch keine. Das verbindet, aber nicht genug für ein Skateboard. | Pixel auf Sitcom-Sohn |
 | W4\_PIXM\_PIX\_0050 | Pixel | Er hat mich befragt, zwanzig Minuten lang, mit Zigarre. // Ich habe gestanden, dass ich die Keksdose nicht war, und er glaubt mir nicht. Mein erstes Verhör, und ich war brillant. | Pixel auf Kommissar |
@@ -1181,7 +1181,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W4\_INV\_MAX\_0020 | Max | Mein Superhelden-Anzug mit Umhang, aus einem Bettlaken. Ich trag Bettwäsche, und sie steht mir auch noch. | Ansehen: Bettlaken, Superhelden-Anzug |
 | W4\_INV\_MAX\_0025 | Max | Auf der Brust ist ein Fondue-Topf aufgemalt. Jeder Held braucht ein Wappen, und meins blubbert. | Ansehen: Bettlaken, Superhelden-Anzug, zweites Mal |
 | W4\_INV\_MAX\_0030 | Max | Ein Videoband aus dem Kellerarchiv: „Zappis Puppenstube, 1977.“ Ich halte es wie ein rohes Ei. Wenn das Band reißt, hab ich nichts. | Ansehen: Archivband |
-| W4\_INV\_PIX\_0035 | Pixel | Ein Band. Wenn du es ansiehst, klingelt in sieben Tagen das Telefon. // Das war ein Scherz. Wahrscheinlich. Ich würde trotzdem nicht rangehen. | Ansehen: Archivband, zweites Mal |
+| W4\_INV\_PIX\_0035 | Pixel | Ein Band. Wenn du es ansiehst, klingelt in sieben Tagen das Telefon. | Ansehen: Archivband, zweites Mal |
 
 ## 18c. Gespräch erschöpft (ABS)
 
@@ -1315,7 +1315,7 @@ Drei Stufen je Rätselschritt, Pixel steht wie in den anderen Welten neben Max (
 | W4\_HINT\_PIX\_0670 | Pixel | Drück den Sendersuchlauf. Irgendwo, nur nicht in der Zentrale. Er findet, was sich versteckt. | W4\_R12\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0680 | Pixel | Sendersuchlauf drücken, Kanal 999 rastet ein. // Danach steht er angekreuzt in der Programmzeitschrift, falls du noch mal hinmusst. | W4\_R12\_A, Stufe 3 |
 | W4\_HINT\_PIX\_0470 | Pixel | Die Empfangsdame sagt den Code nicht. Sie denkt ihn. Du hast eine Taste, die Gedanken zeigt. // Die Wachen stehen im Weg. Du hast eine Taste, die Dinge anhält. | W4\_R12\_B, Stufe 1 |
-| W4\_HINT\_PIX\_0480 | Pixel | Untertitel auf die Dame: 1988. Code tippen, dann kommen die beiden Schränke, und für die hast du Pause. // Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
+| W4\_HINT\_PIX\_0480 | Pixel | Die Dame hat eine Jahreszahl im Kopf, und mit deiner Taste kannst du einfach mitlesen. // Für die zwei Schränke danach gibt es auch noch eine eigene Taste. // Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
 | W4\_HINT\_PIX\_0690 | Pixel | Untertitel auf die Empfangsdame, 1988 ins Zahlenfeld, Pause auf die Sicherheitsleute. // Und vorher das Band aus der Presse im Kellerarchiv. Ohne Band fahre ich nicht mit. | W4\_R12\_B, Stufe 3 |
 | W4\_HINT\_PIX\_0490 | Pixel | Das Sofa ist ein Angebot. // Du hast drei Welten lang gelernt, was man mit Angeboten macht, die zu gut klingen. Ich hoffe, wenigstens das ist hängen geblieben. | W4\_R13, Stufe 1 |
 | W4\_HINT\_PIX\_0500 | Pixel | Sag Nein. Zweimal, wenn es sein muss. Dann fängt er an zu senden, und du fängst an zu drücken. // Jede Taste hat ihren Moment, und der Moment steht im Bild. Gerade läuft die Show, und er hört nicht zu. | W4\_R13, Stufe 2 |

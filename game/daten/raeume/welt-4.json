@@ -7917,8 +7917,7 @@
      "zeile": "W4_SIT_PIX_0230",
      "sprecher": "PIX",
      "blasen": [
-      "W4_SIT_PIX_0230",
-      "W4_SIT_PIX_0230_2"
+      "W4_SIT_PIX_0230"
      ],
      "figur": "PIX"
     }
@@ -8033,8 +8032,7 @@
      "zeile": "W4_INV_PIX_0035",
      "sprecher": "PIX",
      "blasen": [
-      "W4_INV_PIX_0035",
-      "W4_INV_PIX_0035_2"
+      "W4_INV_PIX_0035"
      ],
      "mal": 2
     }

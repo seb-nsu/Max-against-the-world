@@ -229,9 +229,7 @@ FI_RIEG_OPA_0190,75f024b67fe9,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbl
 FI_RIEG_PIX_0040,61e20436d3cc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, betrayed, wounded, theatrical",2026-12-10
 FI_RIEG_PIX_0040_2,d6b5dabfded4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, betrayed, wounded, theatrical",2026-12-10
 FI_RIEG_PIX_0050,a2e0ac0b1778,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, torn, hopeful, confused",2026-12-12
-FI_RIEG_PIX_0050_2,0229c8633f4d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, torn, hopeful, confused",2026-12-10
 FI_RIEG_PIX_0100,2e18d1107550,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dignified, firm",2026-12-10
-FI_RIEG_PIX_0100_2,cdc9edd6da42,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dignified, firm",2026-12-10
 FI_RIEG_PIX_0125,4fa35bccdc21,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, conflicted, hungry and scared",2026-12-10
 FI_RIEG_PIX_0125_2,9669a4573a51,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, conflicted, hungry and scared",2026-12-10
 FI_RIEG_PIX_0130,707aef2b48bb,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, suspicious, coy",2026-12-10
@@ -239,7 +237,6 @@ FI_RIEG_PIX_0130_2,8e0ed7301010,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 FI_RIEG_PIX_0230,04a46a3d654c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, pointed",2026-12-10
 FI_RIEG_PIX_0230_2,856751de6127,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, pointed",2026-12-10
 FI_RIEG_PIX_0255,add4c9271346,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted",2026-12-10
-FI_RIEG_PIX_0255_2,955fdeb0d1d2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted",2026-12-10
 FI_RIEG_PIX_0270,c1f5268f6f9f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, incredulous, then mock-innocent",2026-12-10
 FI_RIEG_PIX_0270_2,555a36f8b9fe,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, incredulous, then mock-innocent",2026-12-10
 FI_RUF_ARC_0120,1129b7aa3332,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, enthusiastic teacher, wet, excited",2026-12-12
@@ -608,7 +605,7 @@ P0_INV_MAX_0050,623fb605f8d5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sna
 P0_INV_MAX_0055,43af324d4609,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 P0_INV_MAX_0060,2e6e9840f1cf,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, fond, dry",2026-12-10
 P0_INV_MAX_0065,a001ee8b9928,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, then unsure",2026-12-10
-P0_INV_MAX_0070,533927a0f899,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, refusing, mock proud",2026-12-10
+P0_INV_MAX_0070,f41a621b716c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry, matter-of-fact",2026-12-13
 P0_INV_MAX_0072,3d85a94ac723,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, disgusted, amused",2026-12-10
 P0_INV_MAX_0080,561069a55bee,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, careful, fond",2026-12-10
 P0_INV_MAX_0085,78141d822008,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, disgusted, amused",2026-12-10
@@ -685,7 +682,7 @@ P0_WOHN_MAX_0340,71c83d589926,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 P0_WOHN_MAX_0345,6e971dc1e85c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, guilty, quiet",2026-12-12
 P0_WOHN_MAX_0350,84b395ca2cb7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, fond, dry",2026-12-10
 P0_WOHN_MAX_0355,b89d9ce0e305,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, amused, says the word Zappomat like a crossword answer",2026-12-10
-P0_WOHN_MAX_0360,c8b1361a537d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic",2026-12-12
+P0_WOHN_MAX_0360,aa6ef06973a5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic",2026-12-13
 P0_WOHN_MAX_0365,c6d13243fbc1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reading aloud, then deadpan",2026-12-12
 P0_WOHN_MAX_1220,6fa2e35bb7d7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, lazy, mock scientific",2026-12-10
 P0_WOHN_OPA_0030,10dadb9a0416,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubbly, scatterbrained, big emotional swings, shouting from upstairs, muffled, excited",2026-12-10
@@ -697,7 +694,7 @@ SYS_ERS_MAX_0020,4bcd13b89072,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 SYS_ERS_MAX_0030,0ffa514b4e87,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, annoyed, short",2026-12-10
 SYS_ERS_MAX_0040,19ef6970bd72,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, lazy, shrugging",2026-12-10
 SYS_ERS_MAX_0050,c7a2718ebca9,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic, talking to himself",2026-12-10
-SYS_ERS_MAX_0060,2e1eaa042604,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, wary, a bit embarrassed",2026-12-10
+SYS_ERS_MAX_0060,b03c08b03ba0,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, wary, a bit embarrassed",2026-12-13
 SYS_ERS_MAX_0070,7b05b3d69af2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry, self-deprecating",2026-12-10
 SYS_ERS_MAX_0080,41b237091553,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 SYS_ERS_MAX_0090,3bd9550f4756,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sighing",2026-12-10
@@ -722,7 +719,6 @@ SYS_ERS_PIX_0110_2,c726a5a8e190,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 SYS_ERS_PIX_0120,ac3daea339fd,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, haughty, aristocratic",2026-12-10
 SYS_ERS_PIX_0120_2,b65ac67bab91,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, haughty, aristocratic",2026-12-10
 SYS_ERS_PIX_0130,8d9b30bc231c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dismissive, lofty",2026-12-10
-SYS_ERS_PIX_0130_2,e1d04274f93f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dismissive, lofty",2026-12-10
 SYS_ERS_PIX_0140,06f725f8f51f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grand, then mischievous",2026-12-10
 SYS_ERS_PIX_0140_2,07f5d959c750,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grand, then mischievous",2026-12-10
 SYS_ERS_PIX_0150,9950e472c4f1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sly, self-serving, lofty",2026-12-10
@@ -731,7 +727,6 @@ SYS_ERS_PIX_0160,a3ffd2e01458,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 SYS_ERS_PIX_0160_2,ba5176872f77,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted, theatrical",2026-12-10
 SYS_ERS_PIX_0170,ce469be34eda,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, curt, professional",2026-12-10
 SYS_ERS_PIX_0180,3d14030866d4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dismissive",2026-12-10
-SYS_ERS_PIX_0180_2,69dc23a31c53,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dismissive",2026-12-10
 SYS_ERS_PIX_0190,a855b0e214c0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grave, dramatic",2026-12-10
 SYS_ERS_PIX_0190_2,71bfedfee608,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, grave, dramatic",2026-12-10
 SYS_ERS_PIX_0200,2c116e1ac238,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pompous, proud of his nose",2026-12-10
@@ -936,7 +931,6 @@ W1_BERG_PIX_0060_2,a4180c27976c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W1_BERG_PIX_0065,b04014b13efe,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, hostile",2026-12-10
 W1_BERG_PIX_0065_2,58ce9a346e36,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, hostile",2026-12-10
 W1_BERG_PIX_0130,6e9bdf91c343,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring",2026-12-10
-W1_BERG_PIX_0130_2,4d9d35857a1f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring",2026-12-10
 W1_BERG_PIX_0135,aca700d3be35,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring, threatened",2026-12-10
 W1_BERG_PIX_0135_2,026e46e5cdf1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring, threatened",2026-12-12
 W1_BERG_PIX_0590,4732e689b82e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, appalled, disillusioned",2026-12-10
@@ -1122,7 +1116,7 @@ W1_DORF_MAX_0305,82350c5a1f42,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W1_DORF_MAX_0310,d418fb58e378,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, looking around",2026-12-10
 W1_DORF_MAX_0315,16dec5932c23,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan",2026-12-10
 W1_DORF_MAX_0320,df9de5ed408e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious, thoughtful",2026-12-10
-W1_DORF_MAX_0325,d54039794d88,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, knowing, deadpan",2026-12-10
+W1_DORF_MAX_0325,41dbea675a70,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, knowing, deadpan",2026-12-13
 W1_DORF_MAX_0330,d456f884647c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, looking up, unimpressed",2026-12-10
 W1_DORF_MAX_0335,a8eea1bf11d3,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, uneasy, hopeful",2026-12-10
 W1_DORF_MAX_0348,7a3128d0d8e5,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, thoughtful, a little wistful",2026-12-10
@@ -1303,7 +1297,7 @@ W1_HINT_PIX_1131,58eb36e318ff,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W1_HINT_PIX_1132,709aaf4ad039,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, blunt, exasperated, dry",2026-12-10
 W1_HINT_PIX_1210,33c1957c41db,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, sly, condescending",2026-12-10
 W1_HINT_PIX_1210_2,951383d69f86,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, sly, condescending",2026-12-10
-W1_HINT_PIX_1220,3fd9279b5df1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, helpful, a little impatient",2026-12-10
+W1_HINT_PIX_1220,a0fdf7af9aae,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, helpful, a little impatient",2026-12-13
 W1_HINT_PIX_1230,886b1b2087c7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, blunt, exasperated, dry",2026-12-10
 W1_HINT_PIX_1310,e9c543eade52,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, sly, condescending",2026-12-10
 W1_HINT_PIX_1310_2,21bab3e68999,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hinting, sly, condescending",2026-12-10
@@ -1647,7 +1641,7 @@ W1_SMAU_MAX_0108,b4db0bb90f36,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W1_SMAU_MAX_0110,72b76b8b7399,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, fond, warm smile",2026-12-10
 W1_SMAU_MAX_0115,089459e8ae06,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, a little giggle on the punchline",2026-12-10
 W1_SMAU_MAX_0120,5c76b1969d19,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, teenage deadpan, enjoying the joke",2026-12-10
-W1_SMAU_MAX_0125,c32e6ef8c672,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic, eye-roll, grinning at the punchline",2026-12-10
+W1_SMAU_MAX_0125,de3407098735,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sarcastic, eye-roll, grinning at the punchline",2026-12-13
 W1_SMAU_MAX_0130,2d61725b04ea,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, reasoning it out, slightly exasperated",2026-12-10
 W1_SMAU_MAX_0135,7ba897789d9b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W1_SMAU_MAX_0140,0b309a75ecbc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, nervous, quick, half-joking",2026-12-10
@@ -1970,7 +1964,6 @@ W1_TAV_PIX_1300,4e9806a673f1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W1_TAV_PIX_1300_2,c8346f3de0cc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, demanding, word by word, then dramatic",2026-12-12
 W1_TAV_PIX_1320,b8b3b04f17ab,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sulky",2026-12-12
 W1_TAV_PIX_1420,4f87e290dd20,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, weary, foreboding",2026-12-10
-W1_TAV_PIX_1420_2,979cbdcc4d73,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, weary, foreboding",2026-12-10
 W1_TAV_PIX_1427,708412fd9184,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, businesslike",2026-12-10
 W1_TAV_PIX_1427_2,f2716fb6c323,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, businesslike",2026-12-10
 W1_TAV_PIX_1450,3f8792f8ba76,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dreamy, then possessive",2026-12-10
@@ -2166,7 +2159,6 @@ W1_WALD_MAX_0730,06f9a3e455f3,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W1_WALD_MAX_0750,30e8d6d4e1e2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-10
 W1_WALD_MAX_0770,83308caedcb1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-12
 W1_WALD_PIX_0040,37b47002f418,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, self-restraint, tense",2026-12-10
-W1_WALD_PIX_0040_2,8d2d8b55dad9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, self-restraint, tense",2026-12-10
 W1_WALD_PIX_0060,c4abf4c7a4da,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disdainful",2026-12-10
 W1_WALD_PIX_0060_2,affbf7fa2532,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disdainful",2026-12-10
 W1_WALD_PIX_0065,7fa493aaf1fa,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, vain",2026-12-10
@@ -2303,7 +2295,7 @@ W2_AGOR_GRI_0420,b112bb73db52,fish,5a10510e86d847bf8d03012923928eea,"quiet, cons
 W2_AGOR_GRI_0420_2,94d979479992,fish,5a10510e86d847bf8d03012923928eea,"quiet, conspiratorial",2026-12-10
 W2_AGOR_GRI_0440,4a90f5501223,fish,5a10510e86d847bf8d03012923928eea,"quiet, suspicious, teasing",2026-12-10
 W2_AGOR_GRI_0660,ffc2a73131f7,fish,5a10510e86d847bf8d03012923928eea,"quiet, warning, amused",2026-12-10
-W2_AGOR_MAX_0010,d4ddbc73e592,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
+W2_AGOR_MAX_0010,fb62f67f7d3c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-13
 W2_AGOR_MAX_0020,9c0aa77c9d6b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious, looking closely, a bit wary",2026-12-10
 W2_AGOR_MAX_0025,5b944326deff,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, mocking",2026-12-10
 W2_AGOR_MAX_0030,8ed4b57fa612,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious",2026-12-10
@@ -3585,7 +3577,6 @@ W2_THRO_PIX_0290_2,71286fae617c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W2_THRO_PIX_0310,dc2b27582981,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, then threatening",2026-12-10
 W2_THRO_PIX_0310_2,00603a05d01c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, then threatening",2026-12-10
 W2_THRO_PIX_0325,139e33789bb9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, eager",2026-12-10
-W2_THRO_PIX_0325_2,7ae258959e8d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, eager",2026-12-10
 W2_THRO_RAM_0020,ecddabc517fc,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, anxious, dithering pharaoh, overwhelmed",2026-12-12
 W2_THRO_RAM_0055,d670ec9d3285,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, then decided",2026-12-10
 W2_THRO_RAM_0340,032b6deb24ac,fish,485b7adfe8444156909ab060012f7e28,"majestic pharaoh, stately, royal pride, nervous and indecisive underneath, dithering, then relieved",2026-12-12
@@ -3606,8 +3597,7 @@ W2_TRAI_MAX_0170,089cc06d0527,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W2_TRAI_PIX_0060,424d45d6f70c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, merciless",2026-12-10
 W2_TRAI_PIX_0120,df5b263ce72e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, stunned",2026-12-10
 W2_TRAI_PIX_0140,74fb333d1d4e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, flabbergasted, building",2026-12-10
-W2_TRAI_PIX_0140_2,bdfbe58f1d5a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, flabbergasted, building",2026-12-10
-W2_TRAI_PIX_0140_3,4c13b49a2dd5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, flabbergasted, building",2026-12-10
+W2_TRAI_PIX_0140_2,4c13b49a2dd5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, flabbergasted, building",2026-12-10
 W2_TRAI_PIX_0180,c305bed47883,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, gleeful",2026-12-10
 W2_WERK_ARC_0080,1fec5810d0be,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, excitable old genius, rapid, then sheepish",2026-12-10
 W2_WERK_ARC_0160,27396fc0b306,fish,4ef05714665c4b6ca737fd5327d12302,"excited, breathless, distracted, distracted, rapid",2026-12-10
@@ -3696,7 +3686,6 @@ W2_WERK_PIX_0220_2,d3d5622b7347,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W2_WERK_PIX_0295,4c20e888bbcb,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, menacing",2026-12-10
 W2_WERK_PIX_0295_2,7375de46061b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, menacing",2026-12-10
 W2_WERK_PIX_0550,97c7f5dffa8e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dry",2026-12-10
-W2_WERK_PIX_0550_2,57515746170f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dry",2026-12-10
 W2_ZURU_PIX_0010,7db36fcb31b4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient",2026-12-10
 W2_ZURU_PIX_0010_2,4f63333952ff,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient",2026-12-10
 W2_ZURU_PIX_0020,a6aeeaa5f120,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, smug",2026-12-10
@@ -3795,13 +3784,11 @@ W3_APO_PIX_0230,883d6a6861b1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W3_APO_PIX_0240,ce0fef256d14,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, tempted, then sulky",2026-12-10
 W3_APO_PIX_0240_2,c43e017c8614,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, tempted, then sulky",2026-12-10
 W3_APO_PIX_0265,6e9833aa25ca,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
-W3_APO_PIX_0265_2,9590e0dad70a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
 W3_APO_PIX_0280,1707d06eb6e9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hopeful, dreamy",2026-12-10
 W3_APO_PIX_0280_2,0ede267fd063,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, hopeful, dreamy",2026-12-10
 W3_APO_PIX_0450,57fe1ea13246,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, greedy, then vengeful",2026-12-12
 W3_APO_PIX_0450_2,0b651d28b392,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, greedy, then vengeful",2026-12-12
 W3_APO_PIX_0590,0dfc64364fc0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impressed, hiding it",2026-12-12
-W3_APO_PIX_0590_2,e6755142bbea,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impressed, hiding it",2026-12-12
 W3_APO_PIX_0620,5f0860a19e60,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, utterly humiliated",2026-12-12
 W3_APO_PIX_0620_2,bcf5cb3cbc2e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, utterly humiliated",2026-12-12
 W3_APO_PIX_0910,6b82e07865ab,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient",2026-12-10
@@ -3915,7 +3902,6 @@ W3_BAS_PIX_0610,ccadeedcb38e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W3_BAS_PIX_0610_2,edb08844fcd4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, resigned",2026-12-10
 W3_BAS_PIX_0615,23af82265321,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, content",2026-12-10
 W3_BAS_PIX_0625,d6c37a1be68c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, tempted, composed",2026-12-10
-W3_BAS_PIX_0625_2,711dc61d78a2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, tempted, composed",2026-12-10
 W3_BAS_PIX_0630,abfb956f0e2c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, proud",2026-12-10
 W3_BAS_PIX_0630_2,7034039a416d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, proud",2026-12-10
 W3_BAS_PIX_0640,5c292a9cb137,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disdainful",2026-12-10
@@ -4145,7 +4131,7 @@ W3_HINT_PIX_0720,452cf9f03da9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W3_HINT_PIX_0720_2,5f17d83d582b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient, theatrical sigh first, tail-flick irritation, dreading",2026-12-10
 W3_HINT_PIX_0730,87bf67a3914f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pained but gracious, spelling it out slowly, wounded dignity",2026-12-10
 W3_HINT_PIX_0740,7e6d63b0d872,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bored, sly, teasing, enjoys knowing more, lazy cat drawl",2026-12-12
-W3_HINT_PIX_0750,aea80d5d4cef,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bored, sly, teasing, enjoys knowing more, lazy cat drawl",2026-12-10
+W3_HINT_PIX_0750,592660b8eaa8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bored, sly, teasing, enjoys knowing more, lazy cat drawl",2026-12-13
 W3_HINT_PIX_0760,12c2979f8c68,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pained but gracious, spelling it out slowly, wounded dignity, smug",2026-12-10
 W3_HINT_PIX_0760_2,825c0b399a23,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pained but gracious, spelling it out slowly, wounded dignity, smug",2026-12-10
 W3_HINT_PIX_0810,f90f9c124f29,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, bored, sly, teasing, enjoys knowing more, lazy cat drawl",2026-12-10
@@ -4225,7 +4211,6 @@ W3_INV_PIX_0045_2,7b3c54e2f185,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrat
 W3_INV_PIX_0115,43a1b9ac5b0d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, nostalgic",2026-12-10
 W3_INV_PIX_0115_2,5b590b1d9cb1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, nostalgic",2026-12-10
 W3_INV_PIX_0135,4b8fd4bd01a8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pragmatic",2026-12-10
-W3_INV_PIX_0135_2,a32cefad0f26,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pragmatic",2026-12-10
 W3_KAM1_MAX_0030,66fd41a61e04,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry, nervous",2026-12-10
 W3_KAM1_MAX_0070,4a62e16e7adc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, curious, rebellious",2026-12-10
 W3_KAM1_MAX_0075,eb7d87d89a2a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, uneasy",2026-12-10
@@ -4428,7 +4413,6 @@ W3_KERN_PIX_0220,2f9a121c46c5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W3_KERN_PIX_0220_2,6fc357dfb3b5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impressed, smug",2026-12-12
 W3_KERN_PIX_0330,c322e33a4f14,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, genuinely sad",2026-12-12
 W3_KERN_PIX_0350,50c0d5b91f2a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, helpful, vain",2026-12-12
-W3_KERN_PIX_0350_2,8ff816988b7d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, helpful, vain",2026-12-12
 W3_KERN_PIX_0355,c5a13f5f87c7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, cryptic, smug",2026-12-12
 W3_KERN_PIX_0355_2,2d2d44e38233,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, cryptic, smug",2026-12-12
 W3_KERN_PIX_0357,5e42bf84a161,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, helpful, vain",2026-12-12
@@ -4643,7 +4627,6 @@ W3_PIEP_PIX_0150,3cc26a9e2d3c,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W3_PIEP_PIX_0180,dc06d0d16454,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, translating, delighted",2026-12-10
 W3_PIEP_PIX_0200,df354505b091,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dry",2026-12-10
 W3_PIEP_PIX_0250,38585745a807,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring",2026-12-10
-W3_PIEP_PIX_0250_2,e1416bea25fe,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, admiring",2026-12-10
 W3_PIEP_PIX_0260,d77654472374,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, principled",2026-12-10
 W3_PIEP_PIX_0260_2,b9e3addd0b57,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, principled",2026-12-10
 W3_SIM_MAX_0020,1d31b8ba88d2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, relieved, unsure",2026-12-10
@@ -4762,7 +4745,6 @@ W3_STR_PIX_0230_2,396656a96978,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrat
 W3_STR_PIX_0270,039704bbffb2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, blissful, lazy",2026-12-10
 W3_STR_PIX_0270_2,893023c85f26,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, blissful, lazy",2026-12-10
 W3_STR_PIX_0910,be045e770790,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient, wet",2026-12-10
-W3_STR_PIX_0910_2,a9a0ec1ffabb,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient, wet",2026-12-10
 W3_STR_PIX_0920,4a893cad6097,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, amused",2026-12-10
 W3_STR_PIX_0930,8399a88fb538,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient",2026-12-10
 W3_STR_PIX_0930_2,e65eafa8bfed,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, impatient",2026-12-10
@@ -4775,7 +4757,6 @@ W3_STR_PIX_1040,f9e7f77dcebf,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic
 W3_STR_PIX_1050,df84b6a59221,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, lofty",2026-12-10
 W3_STR_PIX_1060,b29929738dec,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, touched, but practical",2026-12-10
 W3_STR_PIX_1070,5eb7318e9b74,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted",2026-12-10
-W3_STR_PIX_1070_2,101076a03d0b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted",2026-12-10
 W3_STR_PIX_1080,241acab30979,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, philosophical",2026-12-10
 W3_STR_PIX_1090,ae632b775b96,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, guilty, evasive",2026-12-10
 W3_STR_PIX_1100,a0a9d2e12465,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
@@ -5143,7 +5124,6 @@ W4_EMPF_MAX_0380,263e76e45e7f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W4_EMPF_MAX_0400,2ca8458b1b4a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_EMPF_MAX_0405,512b25dbeca3,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, try out Pixel’s TV lore, then needle the boss",2026-12-10
 W4_EMPF_PIX_0030,b447fe58f1e2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted, delicate nose wrinkle, wounded vanity",2026-12-10
-W4_EMPF_PIX_0030_2,0311fa4a7ef2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disgusted, delicate nose wrinkle, wounded vanity",2026-12-10
 W4_EMPF_PIX_0260,aa450b7b7e2a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, smug, conspiratorial, savoring the memory",2026-12-10
 W4_EMPF_PIX_0260_2,e036bca44039,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, smug, conspiratorial, savoring the memory",2026-12-10
 W4_EMPF_PIX_0280,69b90d71cdba,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, long-suffering sigh, aristocratic",2026-12-10
@@ -5158,7 +5138,7 @@ W4_EMPF_SIC_0180,6534c4f95c5b,fish,e9eda8e5b52741df98f9014f4a84705c,"curt, two d
 W4_EMPF_SIC_0220,d28330b42c7b,fish,e9eda8e5b52741df98f9014f4a84705c,"curt, deep, flat grunt",2026-12-10
 W4_FABR_FLE_0330,62a47b423cc7,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"posh, shouting, enthusiastic",2026-12-10
 W4_FABR_MAX_0010,9c76af4b1951,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
-W4_FABR_MAX_0030,28bbe9a9643e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, realizing, incredulous",2026-12-10
+W4_FABR_MAX_0030,b83ae908240b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, deadpan",2026-12-13
 W4_FABR_MAX_0050,810cfc3cb5cc,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W4_FABR_MAX_0060,0b022b0b8d8f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, wary",2026-12-10
 W4_FABR_MAX_0065,25f4027a3d6b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, creeped out",2026-12-10
@@ -5243,7 +5223,6 @@ W4_FERN_MAX_0250,a609044f82c2,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W4_FERN_MAX_0270,7f0bbce1fbb8,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_FERN_MAX_0280,13549eda535f,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, relieved",2026-12-10
 W4_FERN_PIX_0040,809d938ac2d9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
-W4_FERN_PIX_0040_2,ecf870a065dc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, disappointed",2026-12-10
 W4_FERN_PIX_0045,2bdb21979453,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, indignant",2026-12-10
 W4_FERN_PIX_0045_2,5b4f17a66be5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, indignant",2026-12-10
 W4_FERN_PIX_0090,d360a17d2d22,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, nostalgic",2026-12-10
@@ -5526,8 +5505,9 @@ W4_HINT_PIX_0450,78fbcd0c7828,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W4_HINT_PIX_0460,4b81cd12aee7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sly",2026-12-10
 W4_HINT_PIX_0470,dd83ebcc5c86,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sly",2026-12-10
 W4_HINT_PIX_0470_2,c31dd916d6c7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sly",2026-12-10
-W4_HINT_PIX_0480,8ad8f42478a7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, instructing",2026-12-10
-W4_HINT_PIX_0480_2,f2bddadf1803,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, instructing",2026-12-10
+W4_HINT_PIX_0480,b5add68e7d7d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, instructing",2026-12-13
+W4_HINT_PIX_0480_2,aba90773815b,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, instructing",2026-12-13
+W4_HINT_PIX_0480_3,f2bddadf1803,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, instructing",2026-12-10
 W4_HINT_PIX_0490,2fa696060d1e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, serious, a little hopeful",2026-12-10
 W4_HINT_PIX_0490_2,995201a6bf24,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, serious, a little hopeful",2026-12-10
 W4_HINT_PIX_0500,3a972edf696f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, serious, encouraging",2026-12-10
@@ -5575,7 +5555,6 @@ W4_INV_MAX_0020,152e712cc8ce,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sna
 W4_INV_MAX_0025,b06c45951c0c,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, proud, grinning",2026-12-10
 W4_INV_MAX_0030,0eb8bbea4823,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, careful, tense",2026-12-10
 W4_INV_PIX_0035,cf949192a62a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, spooky, then unsure",2026-12-10
-W4_INV_PIX_0035_2,03fb4ddcca1d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, spooky, then unsure",2026-12-10
 W4_KAPI_FLE_0100,07ebd5e58d10,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"posh, eccentric rich man, upside down, shouting",2026-12-12
 W4_KAPI_FLE_0310,8922cdd00431,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"posh, shouting, defensive",2026-12-10
 W4_KAPI_FLE_0330,01b39c68c424,fish,afe6ff3b61bb49f59fc3dbd508ce38d7,"posh, shouting, proud",2026-12-10
@@ -5728,7 +5707,6 @@ W4_PIXM_PIX_0010,29058a547472,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrati
 W4_PIXM_PIX_0010_2,548ad1700200,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, deeply offended, wounded vanity",2026-12-10
 W4_PIXM_PIX_0020,53e61f12b5c0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, jealous, wounded, theatrical",2026-12-12
 W4_PIXM_PIX_0020_2,3466454f2fc9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, jealous, wounded, theatrical",2026-12-10
-W4_PIXM_PIX_0020_3,635074a9482d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, jealous, wounded, theatrical",2026-12-12
 W4_PIXM_PIX_0030,77200e131fb7,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, baffled, indignant",2026-12-10
 W4_PIXM_PIX_0030_2,38ab66e23a85,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, baffled, indignant",2026-12-10
 W4_PIXM_PIX_0040,37a87b7315d2,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, dry, faintly melancholy",2026-12-10
@@ -5858,11 +5836,11 @@ W4_SAV_MAX_0115,8a5eab405602,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sna
 W4_SAV_MAX_0120,63edbebff9b7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, sympathetic",2026-12-10
 W4_SAV_MAX_0125,d1b587e67648,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W4_SAV_MAX_0140,c5b959a6900b,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, wary",2026-12-12
-W4_SAV_MAX_0150,817728aa1961,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, jealous",2026-12-10
+W4_SAV_MAX_0150,ecb8a8250cd9,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused, deadpan",2026-12-13
 W4_SAV_MAX_0155,1ec77185e80e,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W4_SAV_MAX_0160,c3af8f33a4f1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_SAV_MAX_0165,a3174e1ed02d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, cautious",2026-12-10
-W4_SAV_MAX_0180,765adc4579f1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
+W4_SAV_MAX_0180,f4b8738e952a,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-13
 W4_SAV_MAX_0185,263e8ba9f1d9,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W4_SAV_MAX_0190,68330c5a6be1,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, grossed out",2026-12-10
 W4_SAV_MAX_0210,466064c7baa7,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, annoyed",2026-12-10
@@ -5872,7 +5850,7 @@ W4_SAV_MAX_0250,f292b776a6df,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sna
 W4_SAV_MAX_0255,a692f73d0e22,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_SAV_MAX_0260,e429805991ae,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, dry",2026-12-10
 W4_SAV_MAX_0265,a12140bcae29,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, deadpan, mimicking a rimshot",2026-12-10
-W4_SAV_MAX_0280,4e746b64c93d,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, disgusted",2026-12-10
+W4_SAV_MAX_0280,ad0354e0c318,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, disgusted",2026-12-13
 W4_SAV_MAX_0285,03d06faac610,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, anxious",2026-12-10
 W4_SAV_MAX_0310,fb97147a7aaf,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
 W4_SAV_MAX_0310_2,90b19cd1aa96,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, snarky and insolent, cocky smirk in every line, talks back, mocking, never polite or well-behaved, lazy, big teenage reactions, amused",2026-12-10
@@ -5968,7 +5946,6 @@ W4_SIT_PIX_0130_2,6e5add78d2f8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocrat
 W4_SIT_PIX_0215,e7b8e3a4ae43,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, fascinated, disgusted",2026-12-10
 W4_SIT_PIX_0215_2,63fbaf412e8e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, fascinated, disgusted",2026-12-10
 W4_SIT_PIX_0230,2e14742c0b80,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, excited, then sensible",2026-12-10
-W4_SIT_PIX_0230_2,d871e7d430f4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, excited, then sensible",2026-12-10
 W4_SIT_SMU_0010,cc98d026fbce,fish,c68c4bda33e24533bfb5476880d6e415,"loud, cheerful, shrill sitcom mom, playing to laugh track",2026-12-12
 W4_SIT_SMU_0050,dc3ddabc693d,fish,c68c4bda33e24533bfb5476880d6e415,"loud, cheerful, sitcom mom",2026-12-12
 W4_SIT_SMU_0330,74fd1805222a,fish,c68c4bda33e24533bfb5476880d6e415,"loud, cheerful, sitcom mom, indignant",2026-12-10
@@ -6056,7 +6033,6 @@ W4_STUD_PIX_0060_2,36f2a6f50f0d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocra
 W4_STUD_PIX_0120,85d94e5c5b4d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, panicked, shouting, then indignant",2026-12-12
 W4_STUD_PIX_0120_2,9946492f7f52,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, panicked, shouting, then indignant",2026-12-12
 W4_STUD_PIX_0170,d6fb51352710,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, catch your breath, cover the pride, ask for the cushion",2026-12-12
-W4_STUD_PIX_0170_2,78dd5c195adc,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, catch your breath, cover the pride, ask for the cushion",2026-12-12
 W4_STUD_PIX_0320,c958a2c05262,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, solemn, dignified, quietly proud",2026-12-12
 W4_STUD_PIX_0420,30d86005333f,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, mysterious, smug",2026-12-10
 W4_STUD_PIX_0420_2,2a010f79f2d0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, mysterious, smug",2026-12-10
@@ -6219,7 +6195,6 @@ W4_VERH_MAX_0530,8130c237bbcd,fish,0e6207e3836c4fde8dc72da647a2a749,"sixteen, sn
 W4_VERH_PIX_0150,c2adb56873c6,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, predator to predator, respectful",2026-12-10
 W4_VERH_PIX_0150_2,c5015478c049,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, predator to predator, respectful",2026-12-10
 W4_VERH_PIX_0170,c15c45846aaf,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, deeply respectful",2026-12-10
-W4_VERH_PIX_0170_2,d1fac35810e0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, deeply respectful",2026-12-10
 W4_VERH_PIX_0200,d7e98ec27865,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, innocent, sly",2026-12-10
 W4_VERH_PIX_0200_2,27e5ab4a550a,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, innocent, sly",2026-12-10
 W4_VERH_PIX_0220,07be231d73f1,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, reading, triumphant",2026-12-10
@@ -6394,7 +6369,6 @@ ZS1_DACH_OPA_0650,b00746d5f20a,fish,a703c3fb87c44e7a811c2f38c5d034b8,"warm, bubb
 ZS1_DACH_PIX_0020,3eb1133630da,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, shaking himself off, indignant, theatrical",2026-12-10
 ZS1_DACH_PIX_0020_2,87c783782464,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, shaking himself off, indignant, theatrical",2026-12-10
 ZS1_DACH_PIX_0040,62e8e079eac0,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, lofty lecture, condescending",2026-12-10
-ZS1_DACH_PIX_0040_2,3bbd1bb48fa5,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, lofty lecture, condescending",2026-12-10
 ZS1_DACH_PIX_0140,ade36e09d425,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sardonic, pointed, theatrical restraint",2026-12-10
 ZS1_DACH_PIX_0140_2,262a278a1a7e,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sardonic, pointed, theatrical restraint",2026-12-10
 ZS1_DACH_PIX_0140_3,f95e1856fad6,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sardonic, pointed, theatrical restraint",2026-12-10
@@ -6413,7 +6387,6 @@ ZS1_DACH_PIX_0355_2,b87aa09f732d,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocr
 ZS1_DACH_PIX_0360,4c5f023558d9,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pointed, insinuating",2026-12-10
 ZS1_DACH_PIX_0360_2,57679e7dfee8,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, pointed, insinuating",2026-12-10
 ZS1_DACH_PIX_0365,ce7704fa39ae,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, defensive, preemptive",2026-12-10
-ZS1_DACH_PIX_0365_2,aa8cc0e844d4,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, defensive, preemptive",2026-12-10
 ZS1_DACH_PIX_0410,96c4e1a82cee,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, sniffing, dripping irony",2026-12-12
 ZS1_DACH_PIX_0436,d40f0cabe784,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, complaining, theatrical",2026-12-12
 ZS1_DACH_PIX_0436_2,f0ea44fec455,fish,4edff2ef9243463ba6e16eb10d72c29a,"aristocratic tomcat, purring vowels, theatrical sighs, wounded vanity, complaining, theatrical",2026-12-12
