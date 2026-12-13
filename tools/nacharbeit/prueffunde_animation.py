@@ -1715,6 +1715,106 @@ def nr_1011():
         b.put("joggen", i, c)
 
 
+def _vier_beine_gang(S, beine, n=8, stand=5, weg=20, hub=(2, 4, 2), federn=(0, -1, -1, 0, 0, -1, -1, 0),
+                     umriss=(38, 43, 68, 255), grenzen=None):
+    """Gang aus einem Standbild mit vier senkrechten Beinen (wie nr_1410): jedes Bein ist das Stück unterhalb seiner
+    Ansatzzeile in seiner Spalte, das bis zum Boden reicht. Standphase: um die Hüfte geschert, der Fuß wandert
+    gleichmäßig um `weg` nach hinten; Schwungphase: von unten gestaucht (Anheben) und nach vorn. beine:
+    name -> (x0, x1, oben, phase, nah)."""
+    a = S[..., 3] > 0
+    grenzen = grenzen or {}
+    BODEN = int(np.nonzero(a.any(1))[0].max())
+    schwung = n - stand
+    stuecke, ansatz = {}, {}
+    koerper = S.copy()
+    for name, (x0, x1, oben, _, nah) in beine.items():
+        m = np.zeros(a.shape, bool)
+        m[oben:, x0:x1] = a[oben:, x0:x1]
+        for y_ab, xa, xb in grenzen.get(name, ()):          # Pfoten, die unten in die Nachbarspalte reichen
+            m[y_ab:] = False
+            m[y_ab:, xa:xb] = a[y_ab:, xa:xb]
+        for y_ab, xa, xb in grenzen.get(name, ()):          # Pfoten, die unten in die Nachbarspalte reichen
+            m[y_ab:] = False
+            m[y_ab:, xa:xb] = a[y_ab:, xa:xb]
+        lab, _ = ndimage.label(m)
+        m = np.isin(lab, [l for l in np.unique(lab[BODEN - 3:]) if l])
+        st = np.zeros_like(S)
+        st[m] = S[m]
+        stuecke[name] = st
+        an = np.zeros_like(S)
+        an[oben - 4:oben, x0:x1] = S[oben - 4:oben, x0:x1]
+        ansatz[name] = an
+        koerper[m] = 0
+        if nah:
+            for x in range(x0, x1):
+                if a[oben - 1, x] and m[oben, x]:
+                    koerper[oben, x] = umriss
+
+    def lage(name, f):
+        ph = (f - beine[name][3]) % n
+        if ph < stand:
+            return weg / 2 - weg * ph / (stand - 1), 0
+        k = ph - stand + 1
+        return -weg / 2 + weg * k / (schwung + 1), hub[k - 1]
+
+    def bein(name, f):
+        x0, x1, oben, _, _ = beine[name]
+        hufte = oben - 4
+        st = stuecke[name].copy()
+        st[hufte:oben] = ansatz[name][hufte:oben]
+        dx, hoch = lage(name, f)
+        aus = np.zeros_like(S)
+        quellen = np.arange(hufte, BODEN + 1)
+        tt = (quellen - hufte) / (BODEN - hufte)
+        ziele = quellen + federn[f] * (1 - tt) - hoch * tt
+        for yy in range(hufte - 1, BODEN + 1):
+            if yy < ziele[0] - 0.5 or yy > ziele[-1] + 0.5:
+                continue
+            i = int(np.argmin(np.abs(ziele - yy)))
+            z = np.roll(st[quellen[i]], round(dx * tt[i]), 0)
+            mm = z[..., 3] > 0
+            aus[yy][mm] = z[mm]
+        return aus
+
+    bilder = []
+    for f in range(n):
+        out = np.zeros_like(S)
+        k = np.roll(koerper, federn[f], 0)
+        out[k[..., 3] > 0] = k[k[..., 3] > 0]
+        for name in beine:
+            if not beine[name][4]:
+                bb = bein(name, f)
+                mm = (bb[..., 3] > 0) & (out[..., 3] == 0)
+                out[mm] = bb[mm]
+        for name in beine:
+            if beine[name][4]:
+                bb = bein(name, f)
+                mm = bb[..., 3] > 0
+                out[mm] = bb[mm]
+        bilder.append(out)
+    return bilder
+
+
+def nr_1198():
+    """Hyäne walk: Die gemalten Gangbilder hielten die vordere Pfote drei Bilder still und ließen sie dann um 23 px
+    springen, Rumpf und Größe schwankten. Neu: ein Standbild mit vier senkrechten Beinen (Gemini aus Gangbild 1,
+    quellen/hyaene/stand_gemini.png, auf die Palette der Gangbilder gerundet) und daraus der Gang wie bei der
+    Ziege: Standphase 5 Bilder, die Pfote wandert gleichmäßig 5 px je Bild nach hinten, 3 Bilder Schwung."""
+    b = bogen("hyaene")
+    q = np.asarray(Image.open(R / "tools/nacharbeit/quellen/hyaene/stand_gemini.png").convert("RGBA"))
+    S = np.zeros((b.H, b.W, 4), np.uint8)
+    unten_alt = unten(b.get("walk", 0))
+    y0 = unten_alt - (q.shape[0] - 1)
+    x0 = (b.W - q.shape[1]) // 2
+    S[max(0, y0):y0 + q.shape[0], x0:x0 + q.shape[1]] = q[max(0, -y0):]
+    beine = {"hinten_nah": (41 + x0, 59 + x0, 69 + y0, 0, True), "vorn_nah": (87 + x0, 107 + x0, 65 + y0, 2, True),
+             "hinten_fern": (15 + x0, 41 + x0, 69 + y0, 4, False), "vorn_fern": (72 + x0, 87 + x0, 65 + y0, 6, False)}
+    grenzen = {"vorn_fern": [(93 + y0, 72 + x0, 91 + x0)], "vorn_nah": [(93 + y0, 91 + x0, 107 + x0)],
+               "hinten_fern": [(93 + y0, 15 + x0, 37 + x0)], "hinten_nah": [(93 + y0, 37 + x0, 59 + x0)]}
+    for i, c in enumerate(_vier_beine_gang(S, beine, umriss=(36, 24, 20, 255), grenzen=grenzen)):
+        b.put("walk", i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
