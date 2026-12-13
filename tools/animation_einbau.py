@@ -33,7 +33,8 @@ EINBAU = {
     # Teile-Rig mit dem Meshy-Rennclip (tools/lauf_rig/figuren/toadi, Streifen „rennen2“)
     "toadi": [("walk", LR / "toadi" / "rennen2.png", 8, 75, True)],
     "kommissar": [("walk", LR / "kommissar" / "gehen2.png", 8, 100, True)],
-    "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen2.png", 8, 110, True)],
+    # Prüffund 1217 (13.12.): ohne Querlinie unter der Weste, je Fuß ein Pantoffel (schuh_muster)
+    "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen3.png", 8, 110, True)],
     # Stand schaut nach links: Rig auf dem gespiegelten Stand, Bilder einzeln zurückgespiegelt
     "dr_werbepause": [("rennen", LR / "dr_werbepause" / "rennen2_links.png", 8, 80, True)],
     # Rollt auf Rädern (R5-AN-65): Roll-Streifen aus tools/grafik_w3/hausmeister_rollen.py als Gang

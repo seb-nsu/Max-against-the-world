@@ -120,7 +120,7 @@
    "bilder": 8,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 48
   },
   "ruhe_gemalt": {
    "von": 29,
