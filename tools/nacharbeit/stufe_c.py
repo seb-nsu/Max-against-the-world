@@ -1414,7 +1414,9 @@ if __name__ == "__main__":
     sys.modules.setdefault("stufe_c", sys.modules[__name__])
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stufe_c_welt1
-    KORREKTUREN.update({int(n[3:]): f for n, f in vars(stufe_c_welt1).items() if n.startswith("nr_") and callable(f)})
+    import stufe_c_welt2
+    for modul in (stufe_c_welt1, stufe_c_welt2):
+        KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
     augen_angleichen()

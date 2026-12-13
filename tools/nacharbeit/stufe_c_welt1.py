@@ -6,7 +6,7 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, umriss_schliessen, krumen_weg, schieben  # noqa: F401
+from stufe_c import bogen, umriss_schliessen, krumen_weg, schieben, quelle, farbe  # noqa: F401
 
 # Grundfarben, die in den Welt-1-Bögen gemeinsam vorkommen
 FARBEN = {"A": (38, 43, 68)}
@@ -26,6 +26,32 @@ def malen(c, x, y, zeilen, pal):
     return c
 
 
+def randfarbe(c):
+    """Häufigste Farbe am Außenrand der Figur (ihre Umrissfarbe)."""
+    a = c[..., 3] > 0
+    rand = a & ndimage.binary_dilation(~a, np.ones((3, 3), bool))
+    farben, anzahl = np.unique(c[rand][:, :3], axis=0, return_counts=True)
+    return (*[int(v) for v in farben[anzahl.argmax()]], 255)
+
+
+def umriss_eigen(c, ref=None):
+    """Umriss schließen in der Umrissfarbe der Figur (ref oder c), statt fest im Standard-Blau; sonst bekäme eine
+    Figur mit anderer Randfarbe einen zweiten Rand rundum."""
+    return umriss_schliessen(c, randfarbe(c if ref is None else ref))
+
+
+def einsetzen(c, q, m):
+    """Ausschnitt m aus der Nachmalung q einsetzen; Umriss nur an den Nahtstellen schließen (in der häufigsten
+    dunklen Randfarbe der Figur), der Rest der Figur bleibt pixelgleich."""
+    umriss = randfarbe(c)
+    n = c.copy()
+    n[m] = q[m]
+    naht = ndimage.binary_dilation(m, np.ones((3, 3), bool), iterations=2)
+    zu = umriss_schliessen(n, umriss)
+    n[naht] = zu[naht]
+    return krumen_weg(n, 4)
+
+
 # ---------------------------------------------------------------- Huhn
 
 HUHN = {"A": (38, 43, 68), "R": (115, 62, 57), "O": (190, 74, 47), "D": (215, 118, 67), "E": (228, 166, 114)}
@@ -36,6 +62,10 @@ def nr_901():
     Zehen nach hinten angewinkelt und enden einen Pixel über der Bodenlinie (das Sprite selbst steigt nicht, springen_zu
     rechnet die Höhe heraus)."""
     b = bogen("huhn")
+    # Sprungbilder 1–5 hatten keine Innenzeichnung (Auge, Schnabel, Flügelkontur fehlten, nur helles Rauschen;
+    # Sebastian 13.12.): neu gemalt im Stil des Stands (Gemini, Umriss und Haltung wie vorher)
+    for i, name in ((1, "huhn_spr1"), (2, "huhn_spr1"), (5, "huhn_spr1"), (3, "huhn_spr3"), (4, "huhn_spr4")):
+        b.put("springen", i, krumen_weg(umriss_eigen(quelle(name), b.get("springen", 0)), 3))
     for i, dx in ((3, 0), (4, 1)):
         c = b.get("springen", i)
         c[44:48, 13:30] = 0
@@ -90,6 +120,73 @@ def nr_956():
         o = np.all(c[..., :3] == (247, 118, 34), axis=-1) & (c[..., 3] > 0)
         c[o] = (228, 166, 114, 255)
         b.put("fauchen", i, c)
+    # Beim Zurück auf 1 klappte der hohe Flügel in einem Takt zusammen: neues Zwischenbild mit halb gesenkten Flügeln
+    # (Gemini aus Bild 2), es ersetzt die letzten beiden Takte von 2
+    from stufe_c import anhaengen
+    (n,) = anhaengen(b, "fauchen", [krumen_weg(umriss_eigen(quelle("956_schwan_halb"), b.get("fauchen", 2)), 4)])
+    f = b.anim("fauchen")["folge"]
+    letzte = max(k for k, v in enumerate(f) if v == 2)
+    f[letzte - 1:letzte + 1] = [n, n]
+
+
+def nr_921():
+    """Goblin 1 pickel: Beim Schlag (2) rückten beide Stiefel zur Mitte und der vordere verlor seine breite Abstützung.
+    Beine und Stiefel in 2 neu (Gemini): vorderer Stiefel bleibt breit vorn stehen, das Knie darüber gebeugt; Oberkörper
+    und Pickel in der tiefen Endstellung bleiben."""
+    b = bogen("goblin_1")
+    c = b.get("pickel", 2)
+    q = quelle("921_goblin_2")
+    m = np.zeros(c.shape[:2], bool)
+    m[85:, :78] = True
+    b.put("pickel", 2, einsetzen(c, q, m))
+
+
+def nr_923():
+    """Goblin 2 reden_pose: Der Becher sprang in einem Wechsel vom Bauch an den Mund und ebenso zurück. Neues
+    Zwischenbild mit halb gehobenem Becher vor der Brust (Gemini), beim Heben und beim Senken."""
+    from stufe_c import anhaengen
+    b = bogen("goblin_2")
+    (n,) = anhaengen(b, "reden_pose", [krumen_weg(umriss_eigen(quelle("923_goblin2_zwischen"), b.get("reden_pose", 1)), 4)])
+    b.anim("reden_pose")["folge"] = [0, 0, 0, 1, 1, n, 2, 2, 2, 2, n, 3, 3]
+
+
+TOADI_HAND = {"A": (45, 31, 37), "D": (243, 230, 216), "E": (226, 214, 200), "B": (176, 163, 167)}
+
+
+def nr_961():
+    """Toadi haende_ringen: Die Fäuste lagen fast deckungsgleich vor dem Kittel. Jetzt sind es zwei getrennte Fäuste:
+    in 2 steht die obere schräg über der unteren, in 4 ist die vordere Hand tiefer gedreht (von Hand gesetzt; die
+    Gemini-Hände waren doppelt so groß wie Toadis Hände)."""
+    b = bogen("toadi")
+    muster = {2: (55, [" AA   ",
+                       "ADDA  ",
+                       "ADDDA ",
+                       "AEDDA ",
+                       "AAAAAA",
+                       "ADEEEA",
+                       "AEEEDA",
+                       "AAEEA ",
+                       " AAA  "]),
+              4: (57, [" AAA  ",
+                       "ADDDA ",
+                       "ADDEA ",
+                       "AAAAA ",
+                       " AEEEA",
+                       " AEDEA",
+                       " AEEDA",
+                       " AAAA "])}
+    for i, (y0, zeilen) in muster.items():
+        c = b.get("haende_ringen", i)
+        feld = np.zeros(c.shape[:2], bool)
+        feld[55:65, 47:60] = True
+        hell = feld & (farbe(c, TOADI_HAND["D"]) | farbe(c, TOADI_HAND["E"]))
+        aussen = np.zeros_like(feld)
+        aussen[55:65, 51:60] = True
+        c[hell & ~aussen] = (225, 203, 164, 255)          # alte Handreste vor dem Kittel: Kittelstoff
+        c[aussen & (hell | farbe(c, TOADI_HAND["A"]))] = 0
+        malen(c, 50, y0, zeilen, TOADI_HAND)
+        b.put("haende_ringen", i, c)
+
 
 
 # ---------------------------------------------------------------- Minka
@@ -165,12 +262,23 @@ def nr_918():
         setzen = m0 & ((np.arange(b.H)[:, None] >= rand0 + 3) | (c[..., 3] == 0))
         c[setzen] = k0[setzen]
         b.put("ruehren", i, krumen_weg(c, 4))
+    # Bild 2: Der Löffel sah aus, als wechsle er in die untere Hand (Sebastian 13.12.). Arme und Löffel neu
+    # (Gemini): Löffel bleibt in der oberen Hand wie in 1 und 3, die andere Hand liegt offen über dem Rand.
+    c = b.get("ruehren", 2)
+    q = quelle("918_alwin_r2")
+    m = np.zeros(c.shape[:2], bool)
+    m[60:136, 92:180] = True
+    holz = (q[..., 3] > 0) & ~farbe(q, (58, 68, 102)) & ~farbe(q, (62, 39, 49))
+    m[136:150, 135:165] = holz[136:150, 135:165]
+    c[m] = q[m]
+    b.put("ruehren", 2, krumen_weg(umriss_eigen(c, b.get("ruehren", 1)), 4))
 
 
 def nr_917():
     """Alwin kochbuch: Der Löffel hing in 2 und 4 in der freien Hand neben dem Rock und war in 3 und 5, wenn beide Hände
     am Buch sind, verschwunden. Dort steckt er jetzt an derselben Stelle in der Schürze: Stiel und Laffe aus 2, soweit
-    sie neben dem Schürzenrand liegen, der Stiel reicht bis an den Schürzenrand."""
+    sie neben dem Schürzenrand liegen; der Stiel läuft am Schürzenrand hoch und hakt im Bund ein (Sebastian 13.12.:
+    vorher schwebte die Kelle)."""
     b = bogen("alwin")
     q = b.get("kochbuch", 2)
     m = np.zeros((b.H, b.W), bool)
@@ -181,13 +289,138 @@ def nr_917():
         c = b.get("kochbuch", i)
         setzen = loeffel & (c[..., 3] == 0)
         c[setzen] = q[setzen]
-        # Stiel nach links oben bis in den Schürzenrand verlängern (steckt dort im Bund)
+        # Stiel bis hinauf in den Schürzenbund führen und dort einhaken (sonst schwebt die Kelle, wenn beide Hände
+        # am Buch sind): von der Stielspitze schräg nach oben bis zur Bundzeile, oben ein kleiner Haken nach links
         ys, xs = np.nonzero(setzen)
-        y, x = ys.min(), xs[ys == ys.min()].min()
-        while c[y - 1, x - 1, 3] == 0 and c[y - 1, x, 3] == 0:
-            y, x = y - 1, x - 1
+        y0 = ys.min()
+        x0 = xs[ys == y0].min()
+        bund = 110
+        for y in range(y0 - 1, bund - 1, -1):
+            x = int(round(x0 - (x0 - (x0 - 2)) * (y0 - y) / (y0 - bund)))
             c[y, x:x + 2] = (38, 43, 68, 255)
+        c[bund - 1, x - 2:x + 1] = (38, 43, 68, 255)
+        c[bund, x - 2] = (38, 43, 68, 255)
         b.put("kochbuch", i, c)
+
+ALWIN_HUT = (184, 111, 80)
+ALWIN_SCHATTEN = (115, 62, 57)
+ALWIN_STERN = (139, 155, 180)
+ALWIN_ROCK = (254, 174, 52)
+ALWIN_LINIE = (24, 20, 37)
+
+
+def _alwin_farben(c, figur):
+    """Farben einer Alwin-Geste an den Stand angleichen (Sebastian 13.12.: Mütze, Flicken und Rocksaum wechselten die
+    Farbe). Die Gesten wurden einzeln gemalt und nutzen für dieselben Stellen andere Töne: Sterne dunkelblau statt
+    grau, Flicken und Mützenfalten blau oder violett statt dunkelbraun. Nur innerhalb der Figurmaske (Kessel bleibt)."""
+    a = c[..., 3] > 0
+    k = np.ones((3, 3), bool)
+    rand = a & ndimage.binary_dilation(~a, k)            # Pixel am Umriss
+    rock = farbe(c, ALWIN_ROCK)
+    hut = farbe(c, ALWIN_HUT) | farbe(c, ALWIN_SCHATTEN)
+    n = c.copy()
+    for f in ((58, 68, 102), (62, 39, 49), (38, 43, 68)):
+        m = farbe(c, f) & figur
+        if f != (58, 68, 102):
+            m &= ~rand
+        lab, z = ndimage.label(m, k)
+        for i in range(1, z + 1):
+            t = lab == i
+            um = ndimage.binary_dilation(t, k) & ~t & a
+            if not um.any():
+                continue
+            anteil_rock = (um & rock).sum() / um.sum()
+            anteil_hut = (um & hut).sum() / um.sum()
+            if anteil_rock > 0.3 and anteil_hut < 0.4 and t.sum() <= 30:
+                n[t] = (*ALWIN_STERN, 255)                  # Stern im Rock
+            elif f != (38, 43, 68) and (anteil_rock + anteil_hut) > 0.3:
+                n[t] = (*ALWIN_SCHATTEN, 255)               # Flicken, Mützenfalte
+    # braun gemalte Sterne (kompakte Flecken mitten im Rock) wie im Stand grau
+    for f in (ALWIN_SCHATTEN, ALWIN_HUT, (62, 39, 49)):
+        lab, z = ndimage.label(farbe(n, f) & figur & ~rand, k)
+        for i in range(1, z + 1):
+            t = lab == i
+            ys, xs = np.nonzero(t)
+            hb, bb = np.ptp(ys) + 1, np.ptp(xs) + 1
+            um = ndimage.binary_dilation(t, k) & ~t & a
+            if 5 <= t.sum() <= 30 and max(hb, bb) <= 7 and t.sum() / (hb * bb) > 0.4 \
+                    and (um & farbe(n, ALWIN_ROCK)).sum() / um.sum() > 0.75:
+                n[t] = (*ALWIN_STERN, 255)
+    # violette Umrisslinie der Figur wie im Stand
+    n[farbe(c, (62, 39, 49)) & figur & rand] = (*ALWIN_LINIE, 255)
+    return n
+
+
+def nr_919():
+    """Alwin reden_pose 3: Die Kelle lag mit der Laffe rechts unten, obwohl sie in 2 nach links oben über der Faust
+    stand. Bild 3 hat jetzt Arm und Kelle aus einer Gemini-Nachmalung (Laffe oben, Griff in derselben Faust).
+    Außerdem: Mütze, Flicken und Sterne aller Gesten in den Farben des Stands (Sebastian 13.12.)."""
+    b = bogen("alwin")
+    c = b.get("reden_pose", 3)
+    q = quelle("919_alwin_3")
+    m = np.zeros(c.shape[:2], bool)
+    m[0:100, 120:] = True
+    c[m] = q[m]
+    b.put("reden_pose", 3, krumen_weg(umriss_eigen(c, b.get("reden_pose", 2)), 4))
+    for an in ("kochbuch", "ruehren", "reden_pose"):
+        for i in range(b.anim(an)["bilder"]):
+            c = b.get(an, i)
+            figur = np.ones(c.shape[:2], bool)
+            if an == "ruehren":
+                figur[136:, 108:] = False
+            b.put(an, i, _alwin_farben(c, figur))
+
+
+def _maklerin_kinn(b):
+    """Maklerin: Unter dem Kinn hing in Stand, Sprechen, Gehen und am Anfang von notieren ein weißer Fleck wie ein
+    Bart (Sebastian 13.12.: „weißer Hintergrund am Gesicht“). Der Fleck saß zwischen
+    Halslinie und einer zweiten Kinnlinie: beide weg, das Kinn hat eine geschlossene Umrisslinie.
+    Der Fleck sitzt je Bild etwas anders (Atmen, Gehen): Versatz über den Abgleich der Gesichtspartie mit dem Stand."""
+    ref = b.get("idle", 0)
+    kopf = ref[5:31, 25:65]
+    ka = kopf[..., 3] > 0
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            best = None
+            for dy in range(-4, 5):
+                for dx in range(-6, 7):
+                    t = c[5 + dy:31 + dy, 25 + dx:65 + dx]
+                    if t.shape != kopf.shape:
+                        continue
+                    q = np.mean(np.any(t != kopf, -1) & (ka | (t[..., 3] > 0)))
+                    if best is None or q < best[0]:
+                        best = (q, dy, dx)
+            if best[0] > 0.25:
+                continue                       # anderer Kopf (notieren, reden_pose): kein Fleck
+            _, dy, dx = best
+            m = np.zeros(c.shape[:2], bool)
+            m[31 + dy:44 + dy, 43 + dx:58 + dx] = True
+            m &= farbe(c, (255, 255, 255))
+            # nur der Fleck, der bis unter das Kinn reicht; Zähne im offenen Mund bleiben
+            lab, z = ndimage.label(m, np.ones((3, 3), bool))
+            m = np.isin(lab, [j for j in range(1, z + 1) if np.nonzero(lab == j)[0].max() >= 37 + dy])
+            m[:33 + dy, :55 + dx] = False
+            if not m.any():
+                continue
+            # Fleck weg; die äußere Kinnlinie, die ihn umrandete, steht danach frei und geht mit weg (nur Linienpixel
+            # ohne Füllnachbarn); das Kinn darüber bekommt eine Umrisslinie
+            c[m] = 0
+            box = np.zeros(c.shape[:2], bool)
+            box[29 + dy:46 + dy, 40 + dx:62 + dx] = True
+            linie = farbe(c, (24, 20, 37)) | farbe(c, (38, 43, 68))
+            k3 = np.ones((3, 3), bool)
+            for _ in range(3):
+                fuell = (c[..., 3] > 0) & ~linie
+                frei = box & linie & ~ndimage.binary_dilation(fuell, k3)
+                c[frei] = 0
+                linie &= ~frei
+            fuell = (c[..., 3] > 0) & ~linie
+            neu = box & ~(c[..., 3] > 0) & ndimage.binary_dilation(fuell & farbe(c, (232, 183, 150)), k3)
+            neu &= ndimage.binary_dilation(m, k3)
+            c[neu] = (24, 20, 37, 255)
+            b.put(an, i, c)
+
 
 
 # ---------------------------------------------------------------- Goblin, Toadi
@@ -277,6 +510,14 @@ def nr_931():
     über der Hand nach rechts kippt (die Spitze bleibt am Block, der Stift bewegt sich beim Schreiben), und der Rücksprung über 0 vor 2 ist gestrichen."""
     from stufe_c import anhaengen
     b = bogen("maklerin")
+    _maklerin_kinn(b)
+    # Gesicht in 1 und 2 war von graublauen Haarstrichen durchzogen (Sebastian 13.12.): Kopf neu (Gemini, nach dem
+    # Stand), Körper bleibt. Bild 1 vor dem Anhängen, damit die neue Schreibpose denselben Kopf hat.
+    for i, name in ((1, "931_maklerin_n1"), (2, "931_maklerin_n2")):
+        c = b.get("notieren", i)
+        q = quelle(name)
+        c[:40] = q[:40]
+        b.put("notieren", i, krumen_weg(umriss_eigen(c, b.get("notieren", 0)), 4))
     c = b.get("notieren", 1)
     # Stiftende über der Hand (frei vor dem Hintergrund) kippt um 2 px nach rechts, die Spitze bleibt in der Hand
     stift = np.zeros(c.shape[:2], bool)
@@ -302,19 +543,32 @@ def nr_931():
 
 def nr_960():
     """Grimmzahn protest: Beim Heben des Schilds (1, 2) wurden Knie und Stiefel fast einfarbig dunkel (andere Hosenfarbe,
-    keine Faltenzeichnung). Beine und Stiefel kommen jetzt in 1 und 2 aus 0; in 2 sitzt die Weste 5 px tiefer, dort
-    bekommt der Hosenbund darüber die Hosenfarbe aus 0. In 2 trennt ein dunkler Rand die erhobene Faust vom Gesicht."""
+    keine Faltenzeichnung). Beine und Stiefel kommen jetzt in 1 und 2 aus 0; der Hosenbund darüber bekommt die
+    Hosenfarbe aus 0. Gesicht und Hemd waren in 1 und 2 von dunkelblauen Flecken durchzogen und wechselten die Farbe
+    (Sebastian 13.12.): Kopf und Hemd neu nach dem Stand (Gemini); in 1 bleiben erhobener Arm und Schild wie gezeichnet,
+    in 2 kommt der ganze Oberkörper samt Hand am Kinn aus der Nachmalung."""
     b = bogen("grimmzahn")
     s = b.get("protest", 0)
     for i, ab in ((1, 119), (2, 124)):
         c = b.get("protest", i)
+        q = quelle(f"960_grimmzahn_{i}")
+        if i == 1:
+            c[:ab, :80] = q[:ab, :80]
+            # Kopf pixelgenau aus dem Stand (gleiche Kopfhaltung, im Bild 2 px höher)
+            kopf = np.zeros(c.shape[:2], bool)
+            kopf[44:81, 47:80] = True
+            kopf[60:68, 40:47] = True
+            kopf[70:81, :55] = False
+            kopf &= (s[..., 3] > 0) & ~farbe(s, (139, 155, 180))
+            ys, xs = np.nonzero(kopf)
+            c[ys - 2, xs] = s[ys, xs]
+            # Schildtafel in der Farbe des Stands (war heller)
+            c[farbe(c, (234, 212, 170)) & (np.arange(b.H)[:, None] < 70)] = (214, 198, 160, 255)
+        else:
+            c[:ab] = q[:ab]
         c[ab:, 34:94] = s[ab:, 34:94]
         bund = np.zeros(c.shape[:2], bool)
         bund[105:ab, 34:94] = True
         bund &= np.all(c[..., :3] == (74, 52, 48), axis=-1)
         c[bund] = (115, 62, 57, 255)
-        if i == 2:
-            # Die erhobene Faust vor dem Gesicht bekommt rechts einen dunklen Rand (Knöchel gegen Wange)
-            gruen = np.all(c[70:83, 66, :3] == (62, 137, 72), axis=-1)
-            c[70:83, 66][gruen] = (38, 43, 68, 255)
-        b.put("protest", i, c)
+        b.put("protest", i, krumen_weg(umriss_eigen(c, s), 4))
