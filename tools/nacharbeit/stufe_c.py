@@ -541,6 +541,51 @@ def nr_829():
     b.put("tragen", 3, krumen_weg(c))
 
 
+def nr_835():
+    """Max speer: Aus geschlossenen Füßen kam in einem Bild der breite Stand mit erhobenem Speer, nach dem Wurf schloss
+    sich der Stand ebenso abrupt. Bild 1 neu (Gemini): Speer tief in der Hand, Vorderfuß gesetzt. Neues Bild nach 10
+    (Gemini): halber Schritt zurück, Hinterfuß auf der Spitze."""
+    b = bogen("max")
+    b.put("speer", 1, quelle("835_speer_1"))
+    (k,) = anhaengen(b, "speer", [quelle("835_speer_10b")])
+    f = b.anim("speer")["folge"]
+    i = f.index(11)
+    b.anim("speer")["folge"] = f[:i] + [k] + f[i:]
+
+
+def nr_843():
+    """Max lichtroehre_schwingen (auch Käsemann, Nr 1275): Die Röhre sprang von hinter der Schulter direkt in die tiefe
+    Diagonale. Neues Zwischenbild (Gemini): Röhre waagerecht vor dem Körper, beide Hände am Griff. Es nimmt zwei Takte
+    der langen Tiefpose."""
+    b = bogen("max")
+    (k,) = anhaengen(b, "lichtroehre_schwingen", [quelle("843_lichtroehre_mitte")])
+    b.anim("lichtroehre_schwingen")["folge"] = [0, 0, 1, 1, 1, 1, 1, k, k, 2, 2, 3, 3, 3, 3, 3, 0, 0]
+
+
+def nr_1274():
+    """Max und Käsemann erstarren: Aus dem Stand mit geschlossenen Füßen kam schlagartig ein Schritt mit vorgezogenem
+    Fuß, nach knapp 2 s schnappte er zurück. Bild 1 neu (Gemini): dieselbe erschrockene Dreiviertelansicht, aber
+    beide Füße bleiben nebeneinander auf der Stelle; Kopf bis zum Hals aus dem alten Bild 1. Der Käsemann folgt über kaesemann_nachziehen()."""
+    bogen("max").put("erstarren", 1, quelle("1274_erstarren_1"))
+
+
+def nr_1294():
+    """Käsemann werfen: Zwischen 600 ms Ausholen und 600 ms Nachwurf gab es keine Zwischenlage des Arms. Neues Bild
+    (Gemini): Wurfhand mit der Kugel über der Schulter, vorderer Fuß schon wie in 2. Es nimmt zwei Takte des
+    Ausholens."""
+    b = bogen("max_kaesemann")
+    (k,) = anhaengen(b, "werfen", [quelle("1294_werfen_mitte")])
+    b.anim("werfen")["folge"] = [0, 0, 1, 1, 1, 1, k, k, 2, 2, 2, 2, 2, 2, 0, 0]
+
+
+def nr_863():
+    """Max kochloeffel: In 9 hing der Löffel noch neben der Hand und verschwand beim Wechsel zum Stand. Neues Schlussbild
+    (Gemini, Kopf aus Bild 9): Hand mit dem Löffel an der Bauchtasche, der Löffel geht hinein."""
+    b = bogen("max")
+    (k,) = anhaengen(b, "kochloeffel", [quelle("863_kochloeffel_ende")])
+    b.anim("kochloeffel")["folge"] = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, k, k]
+
+
 def nr_838():
     """Pixel gezogen: Aus 550 ms Ducken lag der Kater im nächsten Takt lang gestreckt in der Luft. Neues Bild dazwischen
     (Gemini): Hinterpfoten und Schwanz noch am Boden, Kopf und Vorderkörper schon in Zugrichtung gestreckt."""
@@ -713,7 +758,75 @@ def pulli_flecken_alle(fid):
     return gesamt
 
 
+def augen_angleichen():
+    """Sebastian 13.12.: „die Augen innerhalb der Posen bei Max anschauen“. In rund 40 Bewegungen waren die Augen
+    anders gezeichnet als im Stand (groß und blau, ohne Lichtpunkt, unter dem Haar). Gemini hat sie auf Kopfbögen im
+    Stand-Stil neu gemalt (Lid, kleine dunkle Iris, ein weißer Lichtpunkt); je Bewegung wurde das beste Auge
+    gewählt und mit dem Kopfversatz in alle ihre Bilder gestempelt, damit es nicht flackert. Ausdrucksbilder
+    (Schreck, Grimasse, Speer vor dem Gesicht, Vorderansicht) bleiben. Quellen: quellen/stufe_c/augen/<bewegung>_<i>.png
+    (nur die geänderten Pixel eines 60×50-Kopfausschnitts), Lage in lage.json."""
+    b = bogen("max")
+    lage = json.loads((QUELLEN / "augen" / "lage.json").read_text(encoding="utf-8"))
+    for schluessel, (x0, y0) in lage.items():
+        an, i = schluessel.split(":")
+        c = b.get(an, int(i))
+        ov = np.asarray(Image.open(QUELLEN / "augen" / f"{an}_{i}.png").convert("RGBA"))
+        h, w = ov.shape[:2]
+        feld = c[y0:y0 + h, x0:x0 + w]
+        m = ov[..., 3] > 0
+        feld[m] = ov[m]
+        b.put(an, int(i), c)
+
+
+PIXEL_AUGEN = [("springen", i) for i in range(7)] + [("kriechen", i) for i in range(3)] + [
+    ("schieben", 1), ("hebel", 1), ("hoodie_ziehen", 1)]
+
+
+def _orange(c):
+    r, g, b = (c[..., j].astype(int) for j in range(3))
+    return (c[..., 3] > 0) & (r > 180) & (g > 70) & (g < 210) & (b < 110) & (r - b > 120)
+
+
+def pixel_augen():
+    """Sebastian 13.12.: Augen in den Posen bei Pixel. In Sprung, Kriechen, Schieben, Hebel und Pulli-Ziehen war das
+    Auge ein großer oranger Fleck statt des Stand-Auges (dunkles Lid über einem kurzen orangen Strich). Das Stand-Auge
+    aus idle 0 (Zeilen 56–58, Spalten 102–106) wird auf die Mitte des alten Flecks gesetzt; alte Augenfarben im Umfeld
+    werden zu Fell. Ausdrucksbilder (Schreck, kerzengerade, gezogen, fauchen) und Dreiviertelansichten bleiben."""
+    b = bogen("pixel")
+    vorlage = b.get("idle", 0)[56:59, 102:107].copy()
+    oy, ox = np.argwhere(_orange(vorlage)).mean(0)
+    fell = vorlage[0, 0].copy() if vorlage[0, 0, 0] > 150 else np.array([192, 203, 220, 255], np.uint8)
+    th, tw = vorlage.shape[:2]
+    for an, i in PIXEL_AUGEN:
+        c = b.get(an, i)
+        o = _orange(c)
+        lab, n = ndimage.label(o, np.ones((3, 3)))
+        if n == 0:
+            continue
+        k = int(np.argmax(ndimage.sum(o, lab, range(1, n + 1)))) + 1
+        m = lab == k
+        cy, cx = np.argwhere(m).mean(0)
+        y0, x0 = int(round(cy - oy)), int(round(cx - ox))
+        rand = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
+        r, g, bl = (c[..., j].astype(int) for j in range(3))
+        fremd = (ndimage.binary_dilation(m, np.ones((5, 5), bool)) & (c[..., 3] > 0) & ~rand
+                 & (((r > 180) & (bl < 130)) | ((r > 240) & (g > 240) & (bl > 240)) | ((r < 60) & (g < 60) & (bl < 80))))
+        nah = np.zeros_like(fremd)
+        nah[max(0, y0 - 3):y0 + th + 3, max(0, x0 - 2):x0 + tw + 2] = True
+        c[fremd & nah] = fell
+        for y in range(th):
+            for x in range(tw):
+                Y, X = y0 + y, x0 + x
+                if 0 <= Y < b.H and 0 <= X < b.W and vorlage[y, x, 3] and c[Y, X, 3] and not rand[Y, X]:
+                    c[Y, X] = vorlage[y, x]
+        b.put(an, i, c)
+
+
 KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith("nr_") and callable(f)}
+
+# Augenlage (y, x vorn, x hinten) für neue Bilder in Dreiviertelansicht, in denen die Suche nur ein Auge findet
+AUGE_FEST_C = {("erstarren", 1): (40, 214, 203)}
+
 
 def kaesemann_nachziehen():
     """Der Käsemann (max_kaesemann) ist Max' Blatt mit Maske und Umhang (tools/grafik_w4/kaesemann.py). Für jede hier
@@ -744,7 +857,8 @@ def kaesemann_nachziehen():
                 K.umhang_gebeugt(b)
             else:
                 K.umhang(b, 2 if name.startswith("walk") and i % 2 else 0)
-            K.maske(b, c, K.AUGE_FEST.get((name, i)))
+            K.maske(b, c, AUGE_FEST_C.get((name, i), K.AUGE_FEST.get((name, i))))
+            _maske_lose_teile_weg(K, b, c)
             bilder.append(b)
         ka = k.d["animationen"][name]
         alt_n = ka["bilder"]
@@ -757,6 +871,25 @@ def kaesemann_nachziehen():
                 ka[schluessel] = a[schluessel]
 
 
+def _maske_lose_teile_weg(K, b, c):
+    """Seit den neuen Augen liegt das Maskenband in einzelnen Bildern mit einem kurzen Stück hinter dem Haar frei
+    (aufheben 2, hinknien_dose 2, hinknien_tasse 2). Maskenteile ohne Kontakt zu Haut oder Haar werden wieder zum
+    Max-Bild (dieselbe Regel wie tools/kaesemann_pruefen.py)."""
+    gelb = np.zeros(b.shape[:2], bool)
+    for f in (K.GELB, K.GELB_D, K.GELB_K):
+        gelb |= K.farbe(b, f)
+    maske = gelb & (b[..., :3] != c[..., :3]).any(-1) & (c[..., 3] > 0)
+    k = K.kopf_von_max(c)
+    if not maske.any() or k is None:
+        return
+    nachbar = ndimage.binary_dilation(k[0] | K.haut(c))
+    lab, n = ndimage.label(maske, structure=np.ones((3, 3)))
+    for i in range(1, n + 1):
+        teil = lab == i
+        if not (nachbar & teil).any():
+            b[teil] = c[teil]
+
+
 def _zelle(im, b, n):
     return im[(n // b.sp) * b.H:(n // b.sp + 1) * b.H, (n % b.sp) * b.W:(n % b.sp + 1) * b.W]
 
@@ -764,6 +897,8 @@ def _zelle(im, b, n):
 if __name__ == "__main__":
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
+    augen_angleichen()
+    pixel_augen()
     kaesemann_nachziehen()
     print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():

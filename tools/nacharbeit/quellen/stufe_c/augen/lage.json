@@ -1,0 +1,486 @@
+{
+"aufheben:1": [
+183,
+27
+],
+"aufheben:2": [
+188,
+34
+],
+"aufheben:4": [
+181,
+25
+],
+"aufheben:5": [
+180,
+19
+],
+"aufheben:6": [
+166,
+15
+],
+"aufheben:7": [
+188,
+34
+],
+"benutzen:1": [
+167,
+15
+],
+"benutzen:2": [
+167,
+16
+],
+"benutzen:3": [
+169,
+16
+],
+"benutzen:4": [
+168,
+15
+],
+"benutzen:5": [
+167,
+15
+],
+"benutzen:6": [
+167,
+15
+],
+"kopf_kratzen:1": [
+163,
+13
+],
+"kopf_kratzen:2": [
+168,
+13
+],
+"kopf_kratzen:5": [
+164,
+13
+],
+"kopf_kratzen:6": [
+164,
+13
+],
+"schulterzucken:1": [
+166,
+16
+],
+"schulterzucken:2": [
+168,
+15
+],
+"schulterzucken:3": [
+164,
+12
+],
+"vom_sofa_aufstehen:0": [
+135,
+43
+],
+"vom_sofa_aufstehen:1": [
+173,
+28
+],
+"vom_sofa_aufstehen:2": [
+183,
+29
+],
+"vom_sofa_aufstehen:3": [
+184,
+28
+],
+"vom_sofa_aufstehen:4": [
+179,
+21
+],
+"vom_sofa_aufstehen:5": [
+173,
+17
+],
+"vom_sofa_aufstehen:6": [
+167,
+16
+],
+"vom_sofa_aufstehen:8": [
+164,
+13
+],
+"vom_sofa_aufstehen:9": [
+168,
+15
+],
+"wackeln:1": [
+165,
+13
+],
+"wackeln:2": [
+164,
+15
+],
+"wackeln:3": [
+162,
+15
+],
+"wackeln:4": [
+161,
+15
+],
+"wackeln:5": [
+159,
+15
+],
+"wackeln:6": [
+158,
+15
+],
+"speer:6": [
+174,
+13
+],
+"speer:8": [
+184,
+13
+],
+"speer:9": [
+178,
+13
+],
+"speer:10": [
+178,
+13
+],
+"talk_hand:0": [
+163,
+14
+],
+"talk_hand:1": [
+164,
+15
+],
+"talk_hand:2": [
+163,
+14
+],
+"talk_hand:3": [
+163,
+14
+],
+"talk_hand:4": [
+164,
+14
+],
+"talk_hand:5": [
+164,
+14
+],
+"gedankentrick:1": [
+164,
+13
+],
+"gedankentrick:2": [
+164,
+13
+],
+"hexenschuss_gehen:0": [
+158,
+9
+],
+"hexenschuss_gehen:1": [
+159,
+17
+],
+"hexenschuss_gehen:2": [
+158,
+14
+],
+"hexenschuss_gehen:3": [
+158,
+13
+],
+"hexenschuss_gehen:4": [
+158,
+11
+],
+"hexenschuss_gehen:5": [
+159,
+18
+],
+"hexenschuss_gehen:6": [
+158,
+13
+],
+"hexenschuss_gehen:7": [
+158,
+13
+],
+"hochhalten:1": [
+161,
+13
+],
+"hochhalten:2": [
+166,
+6
+],
+"kapsel_aussteigen:0": [
+184,
+58
+],
+"kapsel_aussteigen:2": [
+171,
+28
+],
+"kapsel_aussteigen:3": [
+177,
+21
+],
+"kapsel_einsteigen:1": [
+184,
+58
+],
+"kapsel_einsteigen:2": [
+177,
+21
+],
+"kapsel_einsteigen:3": [
+171,
+28
+],
+"portalgeraet:1": [
+168,
+13
+],
+"regen_wischen:1": [
+164,
+13
+],
+"ruecken_halten:1": [
+166,
+13
+],
+"ruecken_halten:2": [
+164,
+13
+],
+"schlucken:1": [
+163,
+13
+],
+"schlucken:2": [
+163,
+13
+],
+"tasche:1": [
+167,
+13
+],
+"tasche:2": [
+168,
+14
+],
+"lichtroehre_schwingen:1": [
+170,
+9
+],
+"lichtroehre_schwingen:2": [
+181,
+21
+],
+"lichtroehre_heben:1": [
+169,
+9
+],
+"hinsetzen:1": [
+166,
+13
+],
+"hinsetzen:2": [
+166,
+22
+],
+"hinsetzen:3": [
+162,
+30
+],
+"hinsetzen:4": [
+143,
+32
+],
+"hinsetzen:5": [
+147,
+32
+],
+"hinsetzen:6": [
+145,
+36
+],
+"hinsetzen:7": [
+147,
+35
+],
+"hinsetzen:8": [
+142,
+38
+],
+"diskus:2": [
+166,
+15
+],
+"diskus:3": [
+172,
+19
+],
+"diskus:4": [
+176,
+19
+],
+"diskus:5": [
+176,
+21
+],
+"diskus:6": [
+176,
+23
+],
+"hinknien_dose:1": [
+183,
+27
+],
+"hinknien_dose:2": [
+188,
+34
+],
+"hinknien_dose:3": [
+177,
+70
+],
+"hinknien_tasse:1": [
+183,
+27
+],
+"hinknien_tasse:2": [
+188,
+34
+],
+"hinknien_tasse:3": [
+175,
+70
+],
+"goldene_fernbedienung:1": [
+165,
+13
+],
+"kaugummi:1": [
+170,
+13
+],
+"kaugummi:2": [
+170,
+16
+],
+"kaugummi:3": [
+181,
+13
+],
+"kochloeffel:1": [
+166,
+15
+],
+"kochloeffel:2": [
+169,
+15
+],
+"kochloeffel:5": [
+168,
+8
+],
+"kochloeffel:6": [
+165,
+14
+],
+"kochloeffel:7": [
+167,
+14
+],
+"kochloeffel:8": [
+167,
+14
+],
+"kochloeffel:9": [
+164,
+14
+],
+"pastille:1": [
+163,
+13
+],
+"pastille:2": [
+165,
+13
+],
+"kopf_schuetteln:1": [
+165,
+13
+],
+"kopf_schuetteln:2": [
+167,
+17
+],
+"haende_ansehen:1": [
+174,
+15
+],
+"haende_ansehen:2": [
+174,
+15
+],
+"nudeln:1": [
+164,
+13
+],
+"nudeln:2": [
+165,
+13
+],
+"nudeln:3": [
+166,
+13
+],
+"mit_drachenei:1": [
+166,
+13
+],
+"mit_kornsack:1": [
+177,
+16
+],
+"mit_energiezelle:1": [
+168,
+7
+],
+"vom_boden_aufstehen:2": [
+88,
+91
+],
+"vom_boden_aufstehen:3": [
+153,
+82
+],
+"vom_boden_aufstehen:4": [
+141,
+58
+],
+"vom_boden_aufstehen:5": [
+165,
+47
+],
+"vom_boden_aufstehen:6": [
+187,
+22
+],
+"vom_boden_aufstehen:7": [
+168,
+18
+]
+}
