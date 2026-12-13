@@ -2279,7 +2279,11 @@ func _verdaechtiger(id: String) -> bool:
 	match texte[w] if w >= 0 else "":
 		"UI_W2_ANKLAGEN":
 			if id == "tiro":
-				await _szene(["W2_DISK_MAX_0270", "W2_DISK_TIR_0280", "W2_DISK_PIX_0290"])
+				# Prüffund 1415: Von Pixels Nase reden Max und Pixel nur, wenn Pixel an Tiro geschnuppert hat
+				if Zustand.ist("W2_TIRO_GESCHNUPPERT"):
+					await _szene(["W2_DISK_MAX_0270", "W2_DISK_TIR_0280", "W2_DISK_PIX_0290"])
+				else:
+					await _szene([Spiel.z_erste("MAX", "W2_DISK_MAX_0270"), "W2_DISK_TIR_0280"])
 				await _geben("diskus")
 				Zustand.loese("R7")
 				await _hermes_geht()
@@ -2323,6 +2327,8 @@ func _pixel_auf_figur(id: String) -> bool:
 		if "W2_DISK_MAX_0160" in nase and not Zustand.ist("W1_FLASCHE4_GESCHNUPPERT"):
 			nase[nase.find("W2_DISK_MAX_0160")] = "W2_DISK_MAX_0165"
 		await _szene(nase)
+		if id == "tiro":
+			Zustand.setze("W2_TIRO_GESCHNUPPERT")
 		return true
 	if id in PIXEL_AUF:
 		await _sag(PIXEL_AUF[id])
@@ -2829,15 +2835,13 @@ func _rede_ringen() -> bool:
 			break
 	Spiel.minispiel_schliessen()
 	Klang.raum_musik(_raum_id())
-	await _szene(
-		[
-			"W2_RING_NAR_0230",
-			"W2_RING_CIC_0240",
-			"W2_RING_MAX_0250",
-			"W2_RING_PIX_0260",
-			"W2_RING_RAM_0270"
-		]
-	)
+	# Prüffund 1414: „Sätze aus einer Tonne“ und Pixels „Zwei dieser Sätze stammen von mir“ nur, wenn
+	# Pixel in der Tonne war (Konter 6 und 7)
+	var sieg := ["W2_RING_NAR_0230", "W2_RING_CIC_0240"]
+	if 6 in _liste("W2_KONTER"):
+		sieg.append_array(["W2_RING_MAX_0250", "W2_RING_PIX_0260"])
+	sieg.append("W2_RING_RAM_0270")
+	await _szene(sieg)
 	await _geben("olivenkranz")
 	return nachsicht
 

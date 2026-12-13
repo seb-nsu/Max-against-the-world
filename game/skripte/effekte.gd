@@ -160,9 +160,13 @@ static func mit_farbsymbol(farbe: String, schluessel: String) -> String:
 	return "%s %s" % [z, TranslationServer.translate(schluessel)]
 
 
-## Sprechblase mit dem Namen der Figur davor („Opa: …“), solange die Farbenblind-Hilfe an ist.
+## Sprechblase mit dem Namen der Figur davor („Opa: …“), solange die Farbenblind-Hilfe oder der
+## eigene Schalter „Sprechername“ an ist (Prüffund 1418).
 static func mit_sprecher(name: String, text: String) -> String:
-	if name.is_empty() or not Einstellungen.wert("farbenblind"):
+	if (
+		name.is_empty()
+		or not (Einstellungen.wert("farbenblind") or Einstellungen.wert("sprechername"))
+	):
 		return text
 	return "%s: %s" % [name, text]
 

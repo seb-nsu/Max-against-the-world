@@ -59,6 +59,7 @@ const STANDARD := {
 	wackeln_aus = false,
 	flackern_reduzieren = false,
 	farbenblind = false,
+	sprechername = false,  # Name vor der Sprechblase auch ohne Farbenblind-Hilfe (Prüffund 1418)
 	blasen_hintergrund = 0,  # Deckkraft des dunklen Kastens hinter Sprechblasen, 0 = keiner
 	rhythmus_ueberspringen = false,  # Zombie-Tanz gilt sofort als geschafft (Flimmer schaltet ab)
 	brabbel = true,  # Brabbel-Laute statt Stille, solange es keine Stimmdateien gibt (P4)

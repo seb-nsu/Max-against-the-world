@@ -8,6 +8,7 @@ signal geschlossen
 const S := preload("res://oberflaeche/menue_stil.gd")
 const SPIELSTAENDE := preload("res://oberflaeche/spielstaende.gd")
 const OPTIONEN := preload("res://oberflaeche/optionen.gd")
+const VERLAUF := preload("res://oberflaeche/verlauf.gd")
 
 var _haupt: Control
 var _unter: Control
@@ -27,7 +28,7 @@ func _ready() -> void:
 	_haupt.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_haupt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_haupt)
-	var p := S.panel(Vector2(220, 53), Vector2(200, 253))
+	var p := S.panel(Vector2(220, 38), Vector2(200, 284))
 	_haupt.add_child(p)
 	var titel := S.label(tr("UI_MENUE_PAUSE"), 12)
 	titel.set_meta("schluessel", "UI_MENUE_PAUSE")
@@ -35,7 +36,7 @@ func _ready() -> void:
 	p.add_child(titel)
 	var liste := VBoxContainer.new()
 	liste.position = Vector2(16, 37)
-	liste.size = Vector2(168, 173)
+	liste.size = Vector2(168, 204)
 	liste.add_theme_constant_override("separation", 5)
 	p.add_child(liste)
 	var eintraege := [
@@ -43,6 +44,7 @@ func _ready() -> void:
 		["UI_MENUE_SPEICHERN", _unter_zeigen.bind("speichern")],
 		["UI_MENUE_LADEN", _unter_zeigen.bind("laden")],
 		["UI_MENUE_OPTIONEN", _unter_zeigen.bind("optionen")],
+		["UI_MENUE_VERLAUF", _unter_zeigen.bind("verlauf")],
 		["UI_MENUE_HAUPTMENUE", _zum_hauptmenue],
 	]
 	for e in eintraege:
@@ -52,7 +54,7 @@ func _ready() -> void:
 		liste.add_child(k)
 	_hauptmenue_knopf = liste.get_child(liste.get_child_count() - 1)
 	_hinweis = S.label("", 8, S.GELB)
-	_hinweis.position = Vector2(13, 213)
+	_hinweis.position = Vector2(13, 244)
 	_hinweis.size = Vector2(173, 35)
 	_hinweis.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(_hinweis)
@@ -63,6 +65,8 @@ func _unter_zeigen(art: String) -> void:
 	_haupt.hide()
 	if art == "optionen":
 		_unter = OPTIONEN.new()
+	elif art == "verlauf":
+		_unter = VERLAUF.new()
 	else:
 		_unter = SPIELSTAENDE.new()
 		_unter.modus = art

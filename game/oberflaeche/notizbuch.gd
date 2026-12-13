@@ -192,6 +192,9 @@ func _tinte(c: Control) -> void:
 		c.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
 		c.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 		c.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		# Gesperrt (Zurück auf der ersten Seite) ohne dunklen Kasten, nur blasser (Prüffund 1439)
+		c.add_theme_stylebox_override("disabled", StyleBoxEmpty.new())
+		c.add_theme_color_override("font_disabled_color", Color(TINTE, 0.35))
 
 
 func _unhandled_input(event: InputEvent) -> void:

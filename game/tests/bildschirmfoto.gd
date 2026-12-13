@@ -71,7 +71,22 @@ func _lauf() -> void:
 	bewegung.global_position = bewegung.position
 	Input.parse_input_event(bewegung)
 	await _warte(1.0)
-	root.get_node("G").show_hover_text("Sofa")
+	# Zeigertext zum Gegenstand unter dem Zeiger (Prüffund 1424: vorher stand „Sofa“ neben der
+	# Maus über der Wand): Zeiger auf den ersten Gegenstand der Leiste, dessen Name als Text
+	var name_unter := ""
+	var leiste := root.find_child("SimpleClickBar", true, false)
+	var box: Control = leiste.get("box") if leiste else null
+	for k in box.get_children() if box else []:
+		if k is Control and k.visible and k.size.x > 0.0:
+			var mitte: Vector2 = (k as Control).get_global_rect().get_center()
+			bewegung = InputEventMouseMotion.new()
+			bewegung.position = mitte
+			bewegung.global_position = mitte
+			Input.parse_input_event(bewegung)
+			name_unter = tr(str(k.get("description")))
+			break
+	await _warte(0.5)
+	root.get_node("G").show_hover_text(name_unter)
 	await _foto("foto_2_leiste")
 	# Gespräch mit Opa: Auswahl unten
 	root.get_node("G").show_hover_text()

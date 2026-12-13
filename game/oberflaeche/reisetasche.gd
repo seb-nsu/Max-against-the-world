@@ -142,6 +142,10 @@ func _feld(sn: String, pos: Vector2, wahlfach: bool) -> void:
 	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var item := I.get_item_instance(sn)
 	if is_instance_valid(item):
+		# Gegenstände außerhalb der Leiste haben ihr Bild noch nicht geladen (Prüffund 1420: grüne
+		# Platzhalter „Not“, „Thu“, „Dos“), also erst an den Zustand anpassen.
+		if item.has_method("aussehen_anpassen"):
+			item.aussehen_anpassen()
 		bild.texture = item.texture
 	bild.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bild.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

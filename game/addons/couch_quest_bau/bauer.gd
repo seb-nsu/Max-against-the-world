@@ -74,7 +74,7 @@ func bauen() -> int:
 			script_name = "PixelFeld",
 			id = "pixel_feld",
 			name_key = "UI_OBJ_PIXEL_FELD",
-			icon = "res://grafik/platzhalter/ui_pixel_feld.png",
+			icon = "res://grafik/oberflaeche/pixel_feld.png",  # Pixel-Kopf (Prüffund 1421)
 		}
 	)
 	gesehen.inventory_items.append("PixelFeld")

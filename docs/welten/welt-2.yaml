@@ -41,6 +41,7 @@ weitere_schalter:
   - W2_DISKUS_FALSCH_ANGEKLAGT  # Max hat einen Falschen beschuldigt (nur Merker; den Ersatz bietet Leonidas seit 05.12. schon nach allen acht Aussagen an)
   - W2_BAUSTEINE             # Wert: gefundene Rätsel-Bausteine der Sphinx
   - W2_KONTER                # Wert: gesammelte Konter 1 bis 7
+  - W2_TIRO_GESCHNUPPERT     # Pixel hat an Tiro geschnuppert (DISK 0150); sonst bei der Anklage nur DISK 0270 ohne _2 und 0290 (Prüffund 1415)
   - W2_CICERO_FORDERUNG      # Cicero hat das Grab verlangt (AGOR 0260)
   - W2_WUNDERDINGE_BEHALTEN  # Handy, Kaugummi und Kugelschreiber bis zur Parade behalten
   - W2_GESCHAFFT             # Welt 2 abgeschlossen (PARA 0360)

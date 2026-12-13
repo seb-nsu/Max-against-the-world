@@ -169,6 +169,12 @@ func _durchlauf(einst) -> void:
 		),
 		"Hilfe aus: kein Name, kein Zeichen"
 	)
+	einst.setze("sprechername", true)
+	_pruefe(
+		F.mit_sprecher("Opa", "Hallo.") == "Opa: Hallo." and F.farbsymbol("rot") == "",
+		"Sprechername allein: Name vor der Blase, keine Farbzeichen (Prüffund 1418)"
+	)
+	einst.setze("sprechername", false)
 	einst.setze("farbenblind", true)
 	_pruefe(F.mit_sprecher("Opa", "Hallo.") == "Opa: Hallo.", "Hilfe an: Name vor der Sprechblase")
 	_pruefe(

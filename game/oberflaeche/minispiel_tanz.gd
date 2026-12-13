@@ -89,11 +89,12 @@ func zeigen(t: CQZombieTanz) -> void:
 	hilfe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fenster.add_child(hilfe)
 	var ohne := textknopf(tr("UI_MS_TANZ_OHNE_RHYTHMUS"), 8)
-	ohne.position = Vector2(FENSTER.size.x - 168, 1)
-	ohne.size = Vector2(160, 16)
 	ohne.focus_mode = Control.FOCUS_NONE  # Leertaste und Enter bleiben fürs Auftreten
 	ohne.pressed.connect(_ohne_rhythmus)
 	_fenster.add_child(ohne)
+	# Bündig mit dem Ende des Taktbalkens statt am Fensterrand (Prüffund 1423)
+	ohne.size = Vector2(ohne.get_combined_minimum_size().x, 16)
+	ohne.position = Vector2(BALKEN.end.x - ohne.size.x, 0)
 	blase("Max", MAX_PLATZ + Vector2(0, -190 * MASS))
 	blase("Zombie", Vector2(322, 240 - 190 * MASS))
 
