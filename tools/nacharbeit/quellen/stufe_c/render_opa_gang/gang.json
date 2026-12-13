@@ -1,0 +1,90 @@
+{
+ "quelle": "quelle/3d/opa/opa_animationen.glb, Aktion Casual_Walk_inplace, ein Schritt-Zyklus (33,3 Bilder) in 24 Render-Bildern, jedes zweite (tools/lauf_rig/seite_rendern.py)",
+ "klassen": "0 Luft, 1 Körper, 2 nahe Hose, 3 naher Schuh, 4 ferne Hose, 5 ferner Schuh",
+ "bilder": [
+  {
+   "render_bild": 1,
+   "k_nah": -0.0175,
+   "k_fern": -0.1337,
+   "heben": -2,
+   "arm_grad": 11.27
+  },
+  {
+   "render_bild": 3,
+   "k_nah": -0.0287,
+   "k_fern": 0.0686,
+   "heben": -1,
+   "arm_grad": 9.73
+  },
+  {
+   "render_bild": 5,
+   "k_nah": -0.063,
+   "k_fern": 0.0847,
+   "heben": -1,
+   "arm_grad": 5.58
+  },
+  {
+   "render_bild": 7,
+   "k_nah": 0.45,
+   "k_fern": 0.0826,
+   "heben": 0,
+   "arm_grad": -0.07
+  },
+  {
+   "render_bild": 9,
+   "k_nah": 0.45,
+   "k_fern": 0.0903,
+   "heben": 0,
+   "arm_grad": -5.69
+  },
+  {
+   "render_bild": 11,
+   "k_nah": 0.1722,
+   "k_fern": 0.0938,
+   "heben": 0,
+   "arm_grad": -9.79
+  },
+  {
+   "render_bild": 13,
+   "k_nah": -0.1666,
+   "k_fern": 0.0686,
+   "heben": -2,
+   "arm_grad": -11.27
+  },
+  {
+   "render_bild": 15,
+   "k_nah": -0.1134,
+   "k_fern": -0.0539,
+   "heben": -2,
+   "arm_grad": -9.73
+  },
+  {
+   "render_bild": 17,
+   "k_nah": -0.0196,
+   "k_fern": -0.3549,
+   "heben": -1,
+   "arm_grad": -5.58
+  },
+  {
+   "render_bild": 19,
+   "k_nah": -0.0133,
+   "k_fern": 0.45,
+   "heben": -1,
+   "arm_grad": 0.07
+  },
+  {
+   "render_bild": 21,
+   "k_nah": -0.0133,
+   "k_fern": 0.45,
+   "heben": 0,
+   "arm_grad": 5.69
+  },
+  {
+   "render_bild": 23,
+   "k_nah": -0.0133,
+   "k_fern": -0.1022,
+   "heben": 0,
+   "arm_grad": 9.79
+  }
+ ]
+}

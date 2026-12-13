@@ -714,111 +714,23 @@ def nr_852():
             sp = np.pad(schuh, 1)
             c[(c[..., 3] == 0) & (sp[:-2, 1:-1] | sp[2:, 1:-1] | sp[1:-1, :-2] | sp[1:-1, 2:])] = kontur
             b.put(an, i, c)
-    # Runde 5 (Sebastian: im Gang sieht es nach mehr Beinen aus): Das ferne Hosenbein hatte unten einen dunklen
-    # Block und eine Querkante, die Schuhe waren flache rote Platten; zusammen las sich das wie ein drittes Bein.
-    # Hosenbeine unterhalb der Hand und Schuhe aller 12 Bilder neu (Gemini auf dem Bildstreifen, Stand als Vorlage):
-    # nahes Bein hell, fernes im Schatten, je ein durchgehendes Rohr bis zum Saum auf dem eigenen Schuh, Schuhe wie
-    # im Stand. Umriss, Stellung und Länge bleiben. Zeilen 160–208 aus quellen/stufe_c/852_opa_walk_<i>.png.
-    for i in range(b.anim("walk")["bilder"]):
-        c = b.get("walk", i)
-        c[160:209] = quelle(f"852_opa_walk_{i}")
-        b.put("walk", i, c)
-    # Runde 6 (Sebastian: Opas Hand schwebt unpassend, die Schuhe sehen wie Texturmatsch aus, war das das
-    # ursprüngliche Modell?): Die Hand blieb im Gehen an derselben Stelle, während die Beine darunter durchschwangen;
-    # sie hing vor dem fernen Bein oder in der Luft. Jetzt liegt sie in jedem Bild wie im Stand am nahen Oberschenkel
-    # (ragt 7 Pixel vor die Beinkante). Der nahe Schuh war in Runde 5 von Gemini nachgemalt und hatte das Karomuster
-    # der Stand-Hausschuhe verwischt. Er ist jetzt der Stand-Schuh selbst (idle 0, Zeilen 196–208, die Trennlinie der
-    # zwei übereinanderliegenden Stand-Schuhe entfernt, Fersenkappe ergänzt), je Bild an den alten Schuh angepasst
-    # (Lage und Neigung per Deckungssuche, Neigung als Spaltenversatz). Der ferne Schuh bleibt dunkel im Schatten.
-    w0 = b.get("walk", 0)
-    hand = _opa_handstempel(w0)
-    schuh = _opa_stand_schuh(b.get("idle", 0))
-    for i in range(b.anim("walk")["bilder"]):
-        c = _opa_schuh_setzen(_opa_hand_ans_bein(b.get("walk", i), w0, hand), schuh)
-        lab, n = ndimage.label(c[..., 3] > 0, np.ones((3, 3)))
-        for k in range(1, n + 1):                         # einzelne Reste der alten Hand- und Sohlenkante
-            t = lab == k
-            if t.sum() < 30 and np.nonzero(t)[0].min() >= 140:
-                c[t] = 0
-        b.put("walk", i, c)
-
+    # Runde 7 (Sebastian nach Runde 6: Opas Hand ist immer noch nicht behoben, Beine und Oberkörper passen nicht
+    # zusammen, durch die Hosenfalten wirkt es doppelt). Ursache: Der Oberkörper war starr, die Hand ein Stempel ohne
+    # Arm, die Beine begannen weit vor dem hinteren Jackensaum, und im nahen Bein lag die Stand-Trennlinie der zwei
+    # Stand-Beine als zweite Linie neben dem Umriss. Neu aus einem Seiten-Render des 3D-Opa (Casual-Walk, Lage in
+    # quellen/stufe_c/render_opa_gang): Hüfte und Gesäß füllen den ganzen Saum, die Beine wechseln sich ab (nahes hell,
+    # fernes im Schatten dahinter), je Bein ein Umriss, eine kurze Knie-Falte und die Schattenkante hinten wie im
+    # Stand, Stand-Hausschuhe nach der Fußneigung gedreht. Die Hand kommt mit einem Ärmelende aus dem Saum und
+    # schwingt gegenläufig zum nahen Bein; der Oberkörper hebt und senkt sich zweimal je Doppelschritt.
+    _opa_gang_aus_render(b)
 
 OPA_HOSE, OPA_LINIE, OPA_UMRISS, OPA_SCHATTEN = (232, 183, 150), (24, 20, 37), (38, 43, 68), (194, 133, 105)
 
 
-def _px(c, y, x):
-    return tuple(int(v) for v in c[y, x, :3]) if c[y, x, 3] > 0 else None
 
 
-def _opa_vorderkante(c, y):
-    for x in range(60, 130):
-        if _px(c, y, x) == OPA_HOSE:
-            return x
-    return None
 
 
-def _opa_fingeroben(c):
-    m = (c[138:160, 70:100, :3] == OPA_LINIE).all(-1) & (c[138:160, 70:100, 3] > 0)
-    return int(np.nonzero(m)[0].min()) + 138
-
-
-def _opa_handstempel(c0, y0=143, y1=155, x1=96):
-    """Maske der Hand in Opas Gang-Bild 0 (Zeilen 143–154): je Zeile ab dem ersten Hand-/Hosenpixel bis Spalte 95."""
-    m = np.zeros(c0.shape[:2], bool)
-    hand = {OPA_HOSE, OPA_LINIE, OPA_UMRISS, OPA_SCHATTEN}
-    for y in range(y0, y1):
-        x = 78
-        while x < x1 and not (_px(c0, y, x) in hand and _px(c0, y, x + 1) in (OPA_HOSE, OPA_LINIE)):
-            x += 1
-        m[y, x:x1] = True
-    return m
-
-
-def _opa_hand_ans_bein(c, c0, m0, vor=7):
-    """Die Hand (aus Bild 0, Maske m0) wandert in Zeile mit dem Körper auf und ab (wie bisher) und liegt waagerecht
-    wie im Stand `vor` Pixel vor der Vorderkante des nahen Hosenbeins. Wo sie vorher lag, werden fernes Bein (Rand,
-    Füllung, Rand aus der Zeile darüber) und nahes Bein (verschoben) zwischen den Zeilen über und unter der Hand
-    nachgezogen."""
-    c = c.copy()
-    H, W = c.shape[:2]
-    dy = _opa_fingeroben(c) - _opa_fingeroben(c0)
-    ys, xs = np.nonzero(m0)
-    y0, y1, x0, x1 = ys.min() + dy, ys.max() + dy + 1, xs.min(), xs.max() + 1
-    alt = np.zeros_like(m0)
-    alt[y0:y1] = m0[y0 - dy:y1 - dy]
-    oben, unten = _opa_vorderkante(c, y0 - 1), _opa_vorderkante(c, y1)
-
-    def linker_rand(r):
-        for x in range(60, 130):
-            if r[x, 3] > 0:
-                return x
-
-    o_r, u_r = c[y0 - 1].copy(), c[y1].copy()
-    lo, lu = linker_rand(o_r), linker_rand(u_r)
-    for y in range(y0, y1):
-        f = (y - y0 + 1) / (y1 - y0 + 1)
-        e = round(oben + (unten - oben) * f)
-        lx = round(lo + (lu - lo) * f)
-        neu = np.zeros((W, 4), np.uint8)
-        for x in range(e, W):
-            neu[x] = o_r[min(x - (e - oben), W - 1)]
-        n = e - lx
-        if n > 0:
-            if oben - lo >= 3:
-                seg = o_r[lo:oben]
-                for j in range(n):
-                    neu[lx + j] = seg[j] if j < 2 else seg[len(seg) - (n - j)] if j >= n - 2 else seg[len(seg) // 2]
-            else:
-                seg = u_r[lu:unten]
-                for j in range(n):
-                    neu[lx + j] = seg[min(int(j * len(seg) / n), len(seg) - 1)]
-        for x in range(x0 - 3, x1 + 1):
-            if alt[y, x] or x < x0:
-                c[y, x] = neu[x]
-    dx = (round((oben + unten) / 2) - vor) - x0
-    for y, x in zip(*np.nonzero(m0)):
-        c[y + dy, x + dx] = c0[y, x]
-    return c
 
 
 OPA_SCHUH_LINKS = {196: 100, 197: 97, 198: 98, 199: 94, 200: 92, 201: 92, 202: 91, 203: 90, 204: 90, 205: 89,
@@ -850,94 +762,104 @@ def _opa_stand_schuh(idle):
     return S
 
 
-def _scheren(S, k):
-    h, w = S.shape[:2]
-    ex = int(abs(k) * w) + 2
-    T = np.zeros((h + 2 * ex, w, 4), np.uint8)
-    for j in range(w):
-        d = round(k * j)
-        T[ex + d:ex + d + h, j] = S[:, j]
-    return T, ex
 
 
-def _opa_schuh_setzen(c, S):
-    """Nahen Schuh durch den Stand-Schuh ersetzen. Suche: Neigung −0,2…0,7 (Spaltenversatz), Lage so, dass der Stempel
-    die hellen Schuhfarben des alten Schuhs möglichst deckt und wenig Luft trifft. Danach alte helle Reste und lose
-    Sohlenstriche um den neuen Schuh weg (der ferne dunkle Schuh bleibt), Saum der Hose bleibt vorn."""
+GANG_RENDER_OPA = QUELLEN / "render_opa_gang"
+OPA_FERN, OPA_FERN_SCHATTEN = (139, 109, 90), (116, 79, 63)
+OPA_JACKE, OPA_JACKE_SCHATTEN = (184, 111, 80), (115, 62, 57)
+
+
+def _opa_hand_mit_aermel(idle):
+    """Stand-Hand (Zeilen 143–157 bis Spalte 94, rechts ein Umriss gegen die gleichfarbige Hose) mit vier Zeilen
+    Ärmelende darüber (Jacke, Schatten, Saumlinie). Spalte 0 des Stempels = Spalte 74 im Bild."""
+    hand = np.zeros((15, 24, 4), np.uint8)
+    for y in range(143, 158):
+        x0 = next(x for x in range(70, 100) if idle[y, x, 3] > 0)
+        hand[y - 143, x0 - 74:21] = idle[y, x0:95]
+        hand[y - 143, 21] = (*OPA_UMRISS, 255)
+    xs = np.nonzero(hand[0, :, 3] > 0)[0]
+    a, e = xs.min() - 1, xs.max() + 1
+    aermel = np.zeros((4, 24, 4), np.uint8)
+    for r in range(4):
+        aermel[r, a:e + 1] = (*(OPA_JACKE if r < 2 else OPA_JACKE_SCHATTEN), 255)
+        aermel[r, a] = aermel[r, e] = (*OPA_LINIE, 255)
+    aermel[3, a:e + 1] = (*OPA_LINIE, 255)
+    return np.concatenate([aermel, hand], 0)
+
+
+def _opa_beine(c, klassen, schuh, k_nah, k_fern):
+    """Beine aus den Render-Klassen: fernes Bein (dunkel) zuerst, dann das nahe. Je Bein Füllung, zwei Pixel
+    Schattenkante hinten, Umriss, eine kurze Falte in der Kniemitte, Stand-Hausschuh nach der Neigung gedreht.
+    Kleine abgetrennte Stücke des fernen Beins (zwischen den nahen Beinteilen) fallen weg."""
+    import render_gang as RG
+    k = klassen.copy()
+    sicht = (k == 4) | (k == 5)
+    lab, n = ndimage.label(sicht)
+    if n > 1:
+        gr = ndimage.sum(sicht, lab, range(1, n + 1))
+        for i, g in enumerate(gr, 1):
+            if g < 0.25 * gr.max():
+                k[lab == i] = 0
     c = c.copy()
-    H, W = c.shape[:2]
-    rgb, al = c[..., :3], c[..., 3] > 0
-
-    def farbmaske(*fs):
-        m = np.zeros((H, W), bool)
-        for f in fs:
-            m |= al & (rgb == f).all(-1)
-        return m
-
-    hell = farbmaske((162, 38, 51), OPA_SCHATTEN)
-    hell_s = hell.copy()
-    hell_s[:180] = False
-    best = None
-    for k in [round(v * 0.05, 2) for v in range(-4, 15)]:
-        T, ex = _scheren(S, k)
-        m = T[..., 3] > 0
-        innen = m & ~(T[..., :3] == OPA_UMRISS).all(-1)
-        h, w = T.shape[:2]
-        for y0 in range(160 - ex, 206 - ex):
-            if y0 < 0 or y0 + h > H:
-                continue
-            for x0 in range(55, 110):
-                wert = (innen & hell_s[y0:y0 + h, x0:x0 + w]).sum() - 2 * (m & ~al[y0:y0 + h, x0:x0 + w]).sum()
-                if best is None or wert > best[0]:
-                    best = (wert, k, y0, x0)
-    _, k, y0, x0 = best
-    T, ex = _scheren(S, k)
-    h, w = T.shape[:2]
-    neu = np.zeros((H, W), bool)
-    neu[y0:y0 + h, x0:x0 + w] = T[..., 3] > 0
-    hose = farbmaske(OPA_HOSE, (139, 109, 90), (116, 79, 63))
-    unten = np.full(W, -1)
-    for x in range(W):
-        yy = np.nonzero(hose[:190, x])[0]
-        if len(yy):
-            unten[x] = yy.max()
-    dunk = farbmaske((97, 22, 30), (58, 13, 18))
-    umr = farbmaske(OPA_UMRISS, OPA_LINIE)
-    lab, n = ndimage.label(dunk & ~neu, np.ones((3, 3)))
-    fern = np.zeros((H, W), bool)
-    for i in range(1, n + 1):
-        t = lab == i
-        if t.sum() >= 25:
-            fern |= t
-    um = ndimage.binary_dilation(neu, np.ones((5, 5), bool))
-    weg = (hell | (umr & ~ndimage.binary_dilation(fern, np.ones((3, 3), bool))) | (dunk & ~fern)) & um & ~neu
-    for y, x in zip(*np.nonzero(weg)):
-        if y > unten[x] + 1:
-            c[y, x] = 0
-    for ty, tx in zip(*np.nonzero(T[..., 3] > 0)):
-        y, x = y0 + ty, x0 + tx
-        if hose[y, x] and y <= unten[x]:
-            continue
-        c[y, x] = T[ty, tx]
-    for _ in range(2):
-        al = c[..., 3] > 0
-        lab, n = ndimage.label(al, np.ones((3, 3)))
-        groesse = ndimage.sum(al, lab, range(1, n + 1))
-        for i, g in enumerate(groesse, 1):
-            if g < 15:
-                t = lab == i
-                if np.nonzero(t)[0].min() >= 180:
-                    c[t] = 0
-        al = c[..., 3] > 0
-        for y in range(184, H - 1):
-            for x in range(1, W - 1):
-                if al[y, x]:
-                    continue
-                nb = [tuple(c[y + a, x + b]) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if al[y + a, x + b]]
-                if len(nb) >= 3:
-                    farben = [p for p in nb if p[:3] not in (OPA_UMRISS, OPA_LINIE)] or nb
-                    c[y, x] = max(set(farben), key=farben.count)
+    frei = c[..., 3] == 0
+    leer = np.zeros(k.shape + (4,), np.uint8)
+    fs = RG.schuh_lage(k == 5, RG.drehen(RG.dunkel(schuh), k_fern)) if (k == 5).sum() >= 25 else leer
+    ns = RG.schuh_lage(k == 3, RG.drehen(schuh, k_nah)) if (k == 3).sum() >= 25 else leer
+    fs, ns = RG.auf_boden([fs, ns], c.shape[0] - 1)
+    fern = None
+    for hose_m, s_bild, fuell, schatten in ((RG.glatt(k == 4), fs, OPA_FERN, OPA_FERN_SCHATTEN),
+                                            (RG.glatt(k == 2), ns, OPA_HOSE, OPA_SCHATTEN)):
+        darf, vorn = (frei, np.zeros_like(frei)) if fern is None else (frei | fern, fern)
+        sm = s_bild[..., 3] > 0
+        h = RG.bein_anschliessen(hose_m, sm) & darf
+        c[h] = (*fuell, 255)
+        for y in np.nonzero(h.any(1))[0]:
+            x0 = np.nonzero(h[y])[0].min()
+            c[y, x0 + 1:x0 + 3] = (*schatten, 255)
+        c[RG.rand(h)] = (*OPA_UMRISS, 255)
+        ys = np.nonzero(h.any(1))[0]
+        if len(ys) > 10:
+            yk = int(ys.min() + (ys.max() - ys.min()) * 0.5)
+            for dy in (0, 1, 2):
+                xs = np.nonzero(h[yk + dy])[0]
+                if len(xs) > 8:
+                    c[yk + dy, (xs.min() + xs.max()) // 2] = (*OPA_LINIE, 255)
+        s2 = sm & ~h & (darf | vorn)
+        c[s2] = s_bild[s2]
+        fern = h | s2
     return c
+
+
+def _opa_gang_aus_render(b, saum=131):
+    import math
+    import sys
+    sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+    import render_gang as RG
+    meta = json.loads((GANG_RENDER_OPA / "gang.json").read_text(encoding="utf-8"))["bilder"]
+    w0 = b.get("walk", 0)
+    torso = w0.copy()
+    torso[saum + 1:] = 0                                  # Oberkörper bis zur Saumlinie aus Gang-Bild 0
+    idle = b.get("idle", 0)
+    schuh = _opa_stand_schuh(idle)
+    hand = _opa_hand_mit_aermel(idle)
+    for i, m in enumerate(meta):
+        klassen = np.asarray(Image.open(GANG_RENDER_OPA / f"k_{i}.png"))
+        dy = m["heben"]
+        t = np.zeros_like(torso)
+        if dy < 0:
+            t[:dy] = torso[-dy:]
+        else:
+            t[dy:] = torso[:t.shape[0] - dy]
+        c = _opa_beine(t, klassen, schuh, m["k_nah"], m["k_fern"])
+        a = m["arm_grad"]
+        h = RG.rotsprite(hand, a * 0.5) if abs(a * 0.5) > 3 else hand
+        x0 = 74 + round(24 * math.sin(math.radians(a))) - (h.shape[1] - hand.shape[1]) // 2
+        y0 = saum + dy - 1
+        hm = h[..., 3] > 0
+        c[y0:y0 + h.shape[0], x0:x0 + h.shape[1]][hm] = h[hm]
+        tm = t[..., 3] > 0                                # Ärmelende steckt unter dem Saum
+        c[tm] = t[tm]
+        b.put("walk", i, c)
 
 
 def nr_203():
@@ -1087,127 +1009,63 @@ def nr_862():
     # streifen). Eingepasst: Palette des Bogens, nahes Bein hell, fernes dunkel, Rand zur Luft als Kontur. In Bohne
     # 1–3 liegt der ganze Eimer aus Bild 0 mit seinem Umriss vorn, so trennt eine Linie Eimer und Schuh; Eimer,
     # Hand, Pfütze und Wasser bleiben pixelgenau. Zeilen 150–199 aus quellen/stufe_c/862_<animation>_<i>.png.
-    for an in ("walk", "treppe_walk", "treppe_ab_walk", "bohne"):
+    for an in ("treppe_walk", "treppe_ab_walk", "bohne"):
         for i in range(b.anim(an)["bilder"]):
             if an == "bohne" and i == 0:
                 continue                                   # Bild 0 zeigt schon den Stand-Schuh
             c = b.get(an, i)
             c[150:200] = quelle(f"862_{an}_{i}")
             b.put(an, i, c)
-    # Runde 6 (Sebastian: im Gang wirkt es immer noch, als wären mehrere Beine da): Jedes Hosenbein hatte zwei bis drei
-    # lange senkrechte Konturlinien im Inneren, dazu Splitter der fernen Hose außen am nahen Bein und Häkchen am Rand.
-    # Zusammen lasen sich die Streifen als weitere Beine. Jetzt hat jedes Bein nur seinen Umriss, die Naht zwischen
-    # nahem und fernem Bein bleibt, kurze Falten bis 3 Pixel bleiben. Käsemann übernimmt das über nr_1288.
-    for i in range(b.anim("walk")["bilder"]):
-        b.put("walk", i, _beine_klar(b.get("walk", i)))
+    # Runde 7 (Sebastian nach Runde 6: an den Schuhen wirkt es immer noch wie mehrere Beine, die Hose hat keine Falten
+    # mehr). Ursache war der Aufbau selbst: Der Seitengang war ein Teile-Rig aus gedrehten Stand-Beinstücken; Falten
+    # drehten mit, Umschläge und Schuhe lagen ohne Tiefe übereinander. Die Beine sind jetzt neu aus einem Seiten-Render
+    # des 3D-Modells gemalt (render_gang.py, Lage aus quellen/stufe_c/render_max_gang): je Bein ein Umriss, Umschlag,
+    # zwei kurze Falten, der Stand-Schuh nach der Fußneigung gedreht, fernes Bein dunkel dahinter. Pulli, Arme und
+    # Kopf bleiben. Käsemann übernimmt das über nr_1288.
+    _max_gang_aus_render(b)
 
 
 JEANS_NAH, JEANS_FERN = (18, 78, 137), (10, 46, 82)
-HOSE_UMRISS = ((38, 43, 68), (24, 20, 37), (14, 12, 22))
 
 
-def _beine_klar(c, y0=120, y1=200, strich=3):
-    """Hosenbeine im Gang aufräumen, damit genau zwei Beine zu sehen sind (Runde 6 zu 862/1288):
-    1. Konturlinien im Inneren eines Beins (links und rechts dieselbe Beinfarbe) länger als `strich` werden Beinfarbe.
-    2. Je Zeile: fremde Pixel bis 2 px zwischen gleicher Beinfarbe werden Beinfarbe; ein 1-px-Beinsplitter zwischen
-       Umriss und Luft verschwindet samt äußerem Umriss.
-    3. Umriss-Häkchen (Bein oben, unten und auf einer Seite) werden Beinfarbe."""
+GANG_RENDER = QUELLEN / "render_max_gang"
+MAX_HOODIE = (58, 68, 102)
+MAX_BEINFARBEN = [(18, 78, 137), (10, 46, 82), (90, 105, 136), (54, 63, 81), (38, 43, 68), (24, 20, 37),
+                  (14, 12, 22), (228, 59, 68), (162, 38, 51), (232, 183, 150), (194, 133, 105), (139, 109, 90),
+                  (192, 203, 220), (139, 155, 180), (116, 27, 36), (97, 22, 30), (136, 35, 40), (115, 62, 57),
+                  (69, 37, 34)]
+
+
+def _max_rumpf(c, y_ab=130):
+    """Max ohne Beine: unterhalb y_ab gehen alle Bein- und Schuhfarben weg, Pulli und sein Umriss bleiben,
+    ab Zeile 165 alles."""
+    import render_gang as RG
     c = c.copy()
-    H, W = c.shape[:2]
-
-    def klassen(a):
-        z = np.zeros((H, W), np.int8)          # 0 sonst, 1 nah, 2 fern, 3 Umriss, 4 Luft, 5 Umschlag dunkel
-        z[farbe(a, JEANS_NAH)] = 1
-        z[farbe(a, JEANS_FERN)] = 2
-        for f in HOSE_UMRISS:
-            z[farbe(a, f)] = 3
-        z[a[..., 3] == 0] = 4
-        z[farbe(a, (54, 63, 81))] = 5
-        return z
-
-    bein_farbe = {1: JEANS_NAH, 2: JEANS_FERN}
-    z = klassen(c)
-    bein = (z == 1) | (z == 2)
-    bein[:y0] = bein[y1:] = False
-    zone = ndimage.binary_dilation(bein, np.ones((5, 5), bool))
-    # 1. lange Innenlinien
-    intern = np.zeros((H, W), bool)
-    klasse = np.zeros((H, W), np.int8)
-    for y, x in zip(*np.nonzero((z == 3) & zone)):
-        if tuple(c[y, x, :3]) == HOSE_UMRISS[0]:
-            continue                           # Außenumriss der Hose
-        seiten = []
-        for d in (-1, 1):
-            k = 0
-            for s in (1, 2, 3):
-                xx = x + d * s
-                if not 0 <= xx < W:
-                    break
-                if z[y, xx] == 3 and tuple(c[y, xx, :3]) != HOSE_UMRISS[0]:
-                    continue
-                k = z[y, xx] if z[y, xx] in (1, 2) else 0
-                break
-            seiten.append(k)
-        if seiten[0] and seiten[0] == seiten[1]:
-            intern[y, x] = True
-            klasse[y, x] = seiten[0]
-    weg = np.zeros((H, W), bool)
-    for struktur in (np.array([[0, 1, 0], [0, 1, 0], [0, 1, 0]]), np.ones((3, 3))):
-        lab, n = ndimage.label(intern, struktur)
-        for i in range(1, n + 1):
-            t = lab == i
-            ys = np.nonzero(t)[0]
-            if ys.max() - ys.min() + 1 > strich or t.sum() > strich:
-                weg |= t
-    for k, f in bein_farbe.items():
-        c[weg & (klasse == k), :3] = f
-    # 2. und 3. zeilenweise, dreimal
-    for _ in range(3):
-        z = klassen(c)
-        neu = c.copy()
-        for y in range(y0, min(y1, H - 1)):
-            x = 1
-            while x < W - 1:
-                k, x2 = z[y, x], x
-                while x2 + 1 < W and z[y, x2 + 1] == k:
-                    x2 += 1
-                links, rechts = z[y, x - 1], (z[y, x2 + 1] if x2 + 1 < W else 4)
-                if zone[y, x] and k in (2, 3, 5) and x2 - x < 2 and links == rechts and links in (1, 2) and k != links:
-                    if k != 3 or not (z[y - 1, x] == 3 and z[y + 1, x] == 3):
-                        neu[y, x:x2 + 1, :3] = bein_farbe[links]
-                if zone[y, x] and k in (1, 2) and x2 == x and links == 3 and rechts == 3:
-                    for xa, xb in ((x2 + 1, x2 + 2), (x - 1, x - 2)):
-                        if 0 <= xb < W and z[y, xb] == 4:
-                            neu[y, x] = 0
-                            neu[y, xa] = 0
-                            break
-                x = x2 + 1
-        z2 = klassen(neu)
-        for y in range(max(y0, 1), min(y1, H - 1)):
-            for x in range(1, W - 1):
-                if z2[y, x] != 3 or not zone[y, x]:
-                    continue
-                for k in (1, 2):
-                    if z2[y - 1, x] == k and z2[y + 1, x] == k and k in (z2[y, x - 1], z2[y, x + 1]) \
-                            and 3 in (z2[y, x - 1], z2[y, x + 1]):
-                        neu[y, x, :3] = bein_farbe[k]
-        c = neu
-    # 4. Umriss-Zacken nach außen (Umrisspixel mit Luft auf drei Seiten) weg
-    for _ in range(2):
-        z = klassen(c)
-        luft = np.pad(z == 4, 1, constant_values=True)
-        n_luft = luft[:-2, 1:-1].astype(int) + luft[2:, 1:-1] + luft[1:-1, :-2] + luft[1:-1, 2:]
-        zacke = (z == 3) & zone & (n_luft >= 3)
-        zacke[:y0] = zacke[y1:] = False
-        c[zacke] = 0
-    # 5. Wo ein Bein jetzt ohne Umriss an die Luft grenzt, bekommt die Luft daneben den Umriss
-    z = klassen(c)
-    bein = (z == 1) | (z == 2)
-    bp = np.pad(bein, 1)
-    offen = (z == 4) & zone & (bp[:-2, 1:-1] | bp[2:, 1:-1] | bp[1:-1, :-2] | bp[1:-1, 2:])
-    offen[:y0] = offen[y1:] = False
-    c[offen] = (*HOSE_UMRISS[0], 255)
+    h = c.shape[0]
+    pulli = RG.ist(c, MAX_HOODIE)
+    linie = RG.ist(c, (38, 43, 68)) | RG.ist(c, (24, 20, 37)) | RG.ist(c, (14, 12, 22))
+    behalten = pulli | (linie & ndimage.binary_dilation(pulli, np.ones((3, 3), bool)))
+    behalten[:y_ab] = True
+    bein = np.zeros(c.shape[:2], bool)
+    for f in MAX_BEINFARBEN:
+        bein |= RG.ist(c, f)
+    weg = (c[..., 3] > 0) & ~behalten & (bein | (np.arange(h)[:, None] >= 165))
+    c[weg] = 0
     return c
+
+
+def _max_gang_aus_render(b):
+    import sys
+    sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+    import render_gang as RG
+    meta = json.loads((GANG_RENDER / "gang.json").read_text(encoding="utf-8"))["bilder"]
+    schuh = b.get("idle", 0)[184:200, 180:218]          # Stand-Schuh mit Umschlagkante
+    farben = (JEANS_NAH, JEANS_FERN, (90, 105, 136), (54, 63, 81))
+    for i, m in enumerate(meta):
+        klassen = np.asarray(Image.open(GANG_RENDER / f"k_{i}.png"))
+        rumpf = _max_rumpf(b.get("walk", i))
+        b.put("walk", i, RG.beine_malen(rumpf, klassen, schuh, m["k_nah"], m["k_fern"], farben))
+HOSE_UMRISS = ((38, 43, 68), (24, 20, 37), (14, 12, 22))
 
 
 def nr_807():
