@@ -688,8 +688,10 @@ def nr_852():
             c[205, 118] = kontur
             b.put(an, i, c)
     # Außerdem in allen Bildern (auch Gehen): einzelne Löcher im Schuh schließen, Schuhrot an leeren Nachbarn mit
-    # Kontur abschließen.
+    # Kontur abschließen. walk_alt (alter Gang, im Spiel nicht mehr benutzt) bleibt unverändert.
     for an, a in b.d["animationen"].items():
+        if an == "walk_alt":
+            continue
         for i in range(a["bilder"]):
             c = b.get(an, i)
             y0 = b.H - 14
@@ -758,10 +760,12 @@ def nr_869():
         unten = c[b.H - 1]
         unten[unten[:, 3] > 0] = kontur
         b.put("minka_umgarnen", i, c)
-    # Sebastian 13.12. (Runde 3): beim Anschmiegen hatten weder Pixel noch Minka ein Gesicht. Pixel bekommt das
-    # Stand-Auge (idle 0, Zeilen 56–58, Spalten 102–106) über der Schnauze, Minka in 3 ein dunkles Auge wie in 0.
+    # Sebastian 13.12. (Runde 3/4): beim Anschmiegen hatten weder Pixel noch Minka ein Gesicht. Pixel bekommt das
+    # Stand-Auge (idle 0, Zeilen 56–58, Spalten 102–106), jeweils über der weißen Schnauze, damit es mit dem Kopf
+    # mitgeht: in 1 schaut er nach vorn (zwei Augen), in 2 hat er im Bogen schon ein geschlossenes Auge, in 3 und
+    # im Zwischenbild ein Auge im Profil. Minka in 3 ein dunkles Auge wie in 0.
     vorlage = b.get("idle", 0)[56:59, 102:107]
-    for i, (y0, x0) in ((1, (50, 74)), (2, (51, 83)), (3, (55, 82)), (k, (56, 87))):
+    for i, (y0, x0) in ((1, (51, 72)), (1, (51, 82)), (3, (56, 82)), (k, (61, 88))):
         c = b.get("minka_umgarnen", i)
         t = c[y0:y0 + 3, x0:x0 + 5]
         setzen = (vorlage[..., 3] > 0) & (t[..., 3] > 0)
@@ -769,6 +773,22 @@ def nr_869():
         if i == 3:
             c[45:47, 101:103] = kontur
         b.put("minka_umgarnen", i, c)
+    # Runde 4: Minka hatte in 1 und 2 nur einen blaugrauen Fleck statt Auge, Pixel in 2 (Kopf an Minka gedrückt) nur
+    # zwei dunkle Pixel. Minka bekommt das dunkle 2×2-Auge wie in 3, Pixel ein geschlossenes, zufriedenes Auge (Bogen).
+    weiss = np.array([255, 255, 255, 255], np.uint8)
+    for i, (y0, x0) in ((1, (44, 98)), (2, (44, 106))):
+        c = b.get("minka_umgarnen", i)
+        fleck = c[43:48, x0 - 2:x0 + 3]
+        grau = (fleck[..., :3] == (90, 105, 136)).all(-1) | (fleck[..., :3] == (139, 155, 180)).all(-1) \
+            | (fleck[..., :3] == (168, 180, 201)).all(-1)
+        fleck[grau] = weiss
+        c[y0:y0 + 2, x0:x0 + 2] = kontur
+        b.put("minka_umgarnen", i, c)
+    c = b.get("minka_umgarnen", 2)
+    c[51, 89:91] = c[51, 92]                               # alte Striche weg (Fellfarbe daneben)
+    for y, x in ((51, 88), (52, 89), (52, 90), (51, 91)):
+        c[y, x] = kontur
+    b.put("minka_umgarnen", 2, c)
 
 
 
@@ -831,6 +851,19 @@ def nr_862():
         c[(rgb == (192, 203, 220)).all(-1) & nah, :3] = (232, 183, 150)
         c[(rgb == (139, 155, 180)).all(-1) & nah, :3] = (194, 133, 105)
         b.put("bohne", i, c)
+    # Runde 4 (Sebastian: Schuhe sehen in Bewegung immer noch anders aus, Eimerbraun geht in die Schuhe über):
+    # Die Schuhe in Gang, Treppe hoch/runter und Bohne sind nach dem Stand neu gemalt (Gemini auf Bildstreifen mit dem
+    # Stand-Schuh als Vorlage: roter Hightop, Knöchel über dem Schuh, Schnürband diagonal, kleine beige Kappe, Sohlen-
+    # streifen). Eingepasst: Palette des Bogens, nahes Bein hell, fernes dunkel, Rand zur Luft als Kontur. In Bohne
+    # 1–3 liegt der ganze Eimer aus Bild 0 mit seinem Umriss vorn, so trennt eine Linie Eimer und Schuh; Eimer,
+    # Hand, Pfütze und Wasser bleiben pixelgenau. Zeilen 150–199 aus quellen/stufe_c/862_<animation>_<i>.png.
+    for an in ("walk", "treppe_walk", "treppe_ab_walk", "bohne"):
+        for i in range(b.anim(an)["bilder"]):
+            if an == "bohne" and i == 0:
+                continue                                   # Bild 0 zeigt schon den Stand-Schuh
+            c = b.get(an, i)
+            c[150:200] = quelle(f"862_{an}_{i}")
+            b.put(an, i, c)
 
 
 def nr_807():
@@ -926,23 +959,24 @@ def nr_876():
 
 def nr_819():
     """Max gehen_hinten: Der rechte Fuß zeigte in 3 und 4 seine Sohle (groß, dann beim Absenken), der linke nur in 7.
-    Bild 0 bekommt die Beine aus 4 gespiegelt (Achse so, dass der Standfuß auf dem Standfuß von 0 steht): jetzt senkt
-    sich auch der linke Fuß über ein Sohlenbild ab, beide Halbschritte haben denselben Akzent. Oberkörper bleibt.
-    Sebastian 13.12.: Die Hose passte nicht zum Oberkörper (Bruch in den Oberschenkeln bei Zeile 128). Jetzt kommt die
-    ganze Hose ab dem Bund (Zeile 121, direkt unter dem Pullisaum) gespiegelt aus 4."""
+    Bild 0 bekommt die Beine aus 4 gespiegelt: jetzt senkt sich auch der linke Fuß über ein Sohlenbild ab, beide
+    Halbschritte haben denselben Akzent. Oberkörper bleibt.
+    Sebastian 13.12. (drei Runden: Hose passte nicht, stand links, dann rechts über): Der Hosenbund ist nicht
+    symmetrisch (er steht in allen Bildern links drei Pixel über den Pulli). Deshalb kommt der Bund (Zeilen 121–125)
+    ungespiegelt aus 4, nur die Beine ab Zeile 126 gespiegelt, mit der Achse x' = 387 - x, die sie mittig unter den
+    Saum legt."""
     b = bogen("max")
     c0, c4 = b.get("gehen_hinten", 0), b.get("gehen_hinten", 4)
     neu = c0.copy()
     neu[121:] = 0
-    gespiegelt = c4[121:, ::-1]
-    # x' = 388 - x: Runde 3 (Sebastian: Hose passt immer noch nicht): mit 385 saß die Hose drei Pixel links vom Pulli;
-    # 388 legt sie wie in 4 mittig unter den Saum (Füße 3 px weiter rechts, schritt.py rechnet nach)
-    verschub = 388 - (b.W - 1)
+    neu[121:126] = c4[121:126]
+    gespiegelt = c4[126:, ::-1]
+    verschub = 387 - (b.W - 1)
     for y in range(gespiegelt.shape[0]):
         for x in range(b.W):
             xs = x - verschub
             if 0 <= xs < b.W and gespiegelt[y, xs, 3]:
-                neu[121 + y, x] = gespiegelt[y, xs]
+                neu[126 + y, x] = gespiegelt[y, xs]
     b.put("gehen_hinten", 0, neu)
 
 
@@ -1328,6 +1362,15 @@ def kaesemann_flugumhang():
                 c[y, x, :3] = K.WEISS_S
     nm = np.pad(neu, 1)
     c[neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:]), :3] = K.KONTUR
+    # Runde 4 (Sebastian: „fehlt noch die Halterung der Maske“): Von vorn läuft das Band von beiden Gläsern seitlich
+    # über Schläfe und Haar bis an den Kopfumriss.
+    def haar_oder_haut(p):
+        return p[3] > 0 and ((tuple(p[:3]) == (115, 62, 57)) or (p[0] > 200 and p[1] > 150 and p[2] < 190))
+    for start, schritt in ((306, -1), (324, 1)):
+        x = start
+        while 0 <= x < b.W and haar_oder_haut(c[90, x]):
+            c[90, x, :3] = K.GELB_K
+            x += schritt
     b.put("gezogen", 2, c)
 
 

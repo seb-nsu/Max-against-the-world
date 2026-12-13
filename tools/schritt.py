@@ -71,6 +71,9 @@ FEST = {
     ("max", "gehen_vorn"): (58, "Weg nach vorn: neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
                              "zu schnell); senkrecht gilt 0,4 × 150 px/s (CQFigur.TIEFE_TEMPO), 58 px halten Beinfaktor 1"),
     ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
+    ("max", "treppe_walk"): (32, "Prüffund 862 Runde 4 (13.12.2026): Schuhe nach dem Stand neu gemalt, Beine und Takt "
+                                 "gleich; die Band-Messung liefert mit der neuen Sohle 48 statt 32"),
+    ("max_kaesemann", "treppe_walk"): (32, "wie max treppe_walk (Prüffund 862)"),
     ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
                                      "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
     ("max_kaesemann", "gehen_vorn"): (58, "wie Max"),
