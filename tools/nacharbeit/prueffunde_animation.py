@@ -1963,6 +1963,13 @@ def nr_1236():
         b.put(an, 1, n)
 
 
+def nr_1107():
+    """Morphäus kater_halten (Nr 1107): nach dem Hochgreifen (2) kamen die Hände in 3 leer zurück, erst 4 hielt den
+    Kater. Bild 3 entfällt in der Folge: vom Griff nach oben direkt zum Kater im Arm. welt_3.gd blendet Pixel nach
+    7 Takten (0,84 s) aus, genau mit Bild 4."""
+    bogen("morphaeus").anim("kater_halten")["folge"] = [0, 0, 1, 1, 2, 2, 2] + [4] * 20
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
