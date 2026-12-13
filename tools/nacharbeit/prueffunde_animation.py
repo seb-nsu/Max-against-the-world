@@ -1645,6 +1645,76 @@ def nr_1364():
         b.put("walk", i, strecken(hoch, 165 - d, d))
 
 
+def _drehen(c, maske, px, py, grad):
+    """Pixel der Maske um (px, py) drehen (grad > 0: im Uhrzeigersinn auf dem Bildschirm), inverse Abbildung mit
+    nächstem Nachbarn, damit keine Löcher entstehen."""
+    out = c.copy()
+    out[maske] = 0
+    t = np.radians(grad)
+    ct, st = np.cos(t), np.sin(t)
+    ys, xs = np.nonzero(maske)
+    H, W = maske.shape
+    zx = px + (xs - px) * ct - (ys - py) * st
+    zy = py + (xs - px) * st + (ys - py) * ct
+    x0, x1 = int(min(zx.min(), xs.min())) - 1, int(max(zx.max(), xs.max())) + 2
+    y0, y1 = int(min(zy.min(), ys.min())) - 1, int(max(zy.max(), ys.max())) + 2
+    for y in range(max(0, y0), min(H, y1)):
+        for x in range(max(0, x0), min(W, x1)):
+            ix = int(round(px + (x - px) * ct + (y - py) * st))
+            iy = int(round(py - (x - px) * st + (y - py) * ct))
+            if 0 <= ix < W and 0 <= iy < H and maske[iy, ix]:
+                out[y, x] = c[iy, ix]
+    return out
+
+
+def _haut_maske(c, box):
+    x0, y0, x1, y1 = box
+    m = np.zeros(c.shape[:2], bool)
+    m[y0:y1, x0:x1] = c[y0:y1, x0:x1, 3] > 0
+    r, g, bl = (c[..., i].astype(int) for i in range(3))
+    m &= ((r > 180) & (g > 120) & (bl > 80) & (bl < 190) & (r - bl > 40)) | ((r < 60) & (g < 60) & (bl < 70))
+    lab, n = ndimage.label(m)
+    if not n:
+        return m
+    return lab == int(np.argmax(ndimage.sum(m, lab, range(1, n + 1)))) + 1
+
+
+def _flicken(c, box, umriss):
+    """Nach dem Drehen: 1-px-Spalten im Umriss schließen, Splitter unter 6 px entfernen."""
+    x0, y0, x1, y1 = box
+    a = c[..., 3] > 0
+    zu = ndimage.binary_closing(a, np.ones((3, 3))) & ~a
+    zu[:y0] = False
+    zu[y1:] = False
+    zu[:, :x0] = False
+    zu[:, x1:] = False
+    c[zu] = (*umriss, 255)
+    a = c[..., 3] > 0
+    lab, n = ndimage.label(a)
+    for i, g in enumerate(ndimage.sum(a, lab, range(1, n + 1))):
+        if g < 6:
+            c[lab == i + 1] = 0
+
+
+def nr_1011():
+    """Hermes joggen: Fäuste und Tasche standen in allen Bildern still, nur die Beine liefen. Jetzt pendeln beide Arme
+    gegenläufig zu den Beinen: der vordere Unterarm mit Faust um den Ellbogen (±10 Grad), der hintere Arm um die
+    Schulter (±8 Grad), je Bild mit dem Wippen des Körpers mitgeführt. Die Füße bleiben wie gezeichnet (ein
+    flacher Fuß aus dem Muster sah neben dem gemalten Fuß schlechter aus)."""
+    b = bogen("hermes")
+    oben = lambda c: int(np.nonzero(c[..., 3].any(1))[0].min())  # noqa: E731
+    t0 = oben(b.get("joggen", 0))
+    for i in range(b.anim("joggen")["bilder"]):
+        c = b.get("joggen", i)
+        dy = oben(c) - t0
+        ph = np.cos(2 * np.pi * i / 8)
+        c = _drehen(c, _haut_maske(c, (93, 58 + dy, 125, 94 + dy)), 91, 88 + dy, 10 * ph)
+        _flicken(c, (86, 55 + dy, 128, 96 + dy), (24, 20, 37))
+        c = _drehen(c, _haut_maske(c, (22, 68 + dy, 48, 108 + dy)), 49, 66 + dy, -8 * ph)
+        _flicken(c, (18, 62 + dy, 52, 112 + dy), (24, 20, 37))
+        b.put("joggen", i, c)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
