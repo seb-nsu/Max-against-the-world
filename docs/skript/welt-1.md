@@ -85,7 +85,7 @@ Der Dorfplatz ist die Drehscheibe der Welt: Rätsel 3 (Bestellung), 5 (Brunnen) 
 | W1\_DORF\_MAX\_0310 | Max | Runde Häuser, schiefe Dächer. Hier hat noch nie jemand eine Wasserwaage besessen. | Ansehen: Häuser |
 | W1\_DORF\_MAX\_0315 | Max | Aus einem Schornstein kommt Rauch in Herzform. Der daneben macht einen Totenkopf. Nachbarn. | Ansehen: Häuser, zweites Mal |
 | W1\_DORF\_MAX\_0320 | Max | Ein Fleck Erde zwischen den Pflastersteinen. Der sieht aus, als würde er auf irgendwas warten. | Ansehen: Erdfleck links vom Brunnen; vor R8 |
-| W1\_DORF\_MAX\_0325 | Max | Der Erdfleck ist genau bohnengroß. Ich sag ja nur. | Ansehen: Erdfleck links vom Brunnen, zweites Mal; vor R8 |
+| W1\_DORF\_MAX\_0325 | Max | Eine kahle Stelle, genau so groß wie eine Bohne. Im Märchen pflanzt man da was ein, und plötzlich hat man Riesen-Ärger. | Ansehen: Erdfleck links vom Brunnen, zweites Mal; vor R8 |
 | W1\_DORF\_MAX\_0330 | Max | Eine Bohnenranke bis in die Wolken. Eine Treppe hätte es auch getan. | Ansehen: Bohnenranke; nach R8 |
 | W1\_DORF\_MAX\_0335 | Max | Ganz oben bewegt sich was. Hoffentlich nur ein Riese, der kurz Hallo sagen will und dann wieder geht. | Ansehen: Bohnenranke, zweites Mal; nach R8 |
 | W1\_DORF\_PIX\_0340 | Pixel | Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch. // Genauer gesagt: Ich lasse sie hochhalten. Von dir. | Ansehen: Bohnenranke, Pixel; nach R8 |
@@ -1289,7 +1289,7 @@ Rätsel 12 und Rätsel 11, Teil 1, in der obersten Kammer (Ebene 6). Smaugi sitz
 | W1\_SMAU\_MAX\_0108 | Max | Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch. | Ansehen: Kronleuchter, ohne Zeldina |
 | W1\_SMAU\_MAX\_0115 | Max | Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung. | Ansehen: Kronleuchter, zweites Mal, mit Zeldina |
 | W1\_SMAU\_MAX\_0120 | Max | Ein Bündel rostiger Schwerter ohne Namen. Für Humbert wäre das ein Tierheim voller Welpen. | Ansehen: Schwerter-Bündel |
-| W1\_SMAU\_MAX\_0125 | Max | An einem Schwert hängt noch ein Preisschild: „Wie neu.“ Es ist nicht wie neu, es ist wie alt. | Ansehen: Schwerter-Bündel, zweites Mal |
+| W1\_SMAU\_MAX\_0125 | Max | Hier hängt noch ein Zettel dran: „Nur einmal benutzt.“ Ich tippe auf den Drachen. Schlechte Bilanz. | Ansehen: Schwerter-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0130 | Max | Alte Fackeln, ausgebrannt. Für die Goblins sind die trotzdem noch besser als ihre eigenen. | Ansehen: Fackel-Bündel |
 | W1\_SMAU\_MAX\_0135 | Max | Ich hab an einer gerochen: Rauch und Ruß. Grimmzahn hat auch gerochen. Er hat Tränen in den Augen. | Ansehen: Fackel-Bündel, zweites Mal |
 | W1\_SMAU\_MAX\_0140 | Max | Wenn ich da reinblase, fängt's bestimmt an zu regnen. | Ansehen: Okarina |
@@ -1620,7 +1620,7 @@ Drei Stufen je Rätselschritt. Die Texte zu Rätsel 1 bis 4 sind die Slice-Hinwe
 | W1\_HINT\_PIX\_1122 | Pixel | Wechsle zu mir und such die Stellen, wo sich die Fliesenwege kreuzen. Eine pro Route. Dort schüttle ich mich. Unter Protest. | R11 Teil 2, Stufe 2 |
 | W1\_HINT\_PIX\_1132 | Pixel | Wechsle zu mir und klick die drei Kreuzungen an. Die Besen rennen in die Kammer, du machst die Tür zu. Und du kaufst mir eine Bürste. | R11 Teil 2, Stufe 3 |
 | W1\_HINT\_PIX\_1210 | Pixel | Smaugi gibt nichts her, außer jemand braucht es wirklich. // Und hier stehen drei Leute herum, die ziemlich dringend etwas brauchen. Mich ausgenommen, ich brauche nur Fisch. | R12, Stufe 1 |
-| W1\_HINT\_PIX\_1220 | Pixel | Humbert sammelt Schwerter, Grimmzahn braucht Fackeln, Zeldina will einen Kronleuchter. Smaugis Haufen hat alle drei. | R12, Stufe 2 |
+| W1\_HINT\_PIX\_1220 | Pixel | Humbert, Grimmzahn und Zeldina wollen alle irgendwas, das bei Smaugi herumliegt. Frag sie am besten mal, was genau. | R12, Stufe 2 |
 | W1\_HINT\_PIX\_1230 | Pixel | Schwerter zu Humbert, Fackeln zu Grimmzahn, Kronleuchter zu Zeldina. Dann gibt er das Ei. Und ich will es weich. | R12, Stufe 3 |
 | W1\_HINT\_PIX\_1310 | Pixel | Er hat keine Nase, aber Heuschnupfen. Und du hast eine Socke voller Pollen. // Ich bin kein Mathematiker, aber das kann sogar ich ausrechnen. | R13, Stufe 1 |
 | W1\_HINT\_PIX\_1320 | Pixel | Socke auf, er niest, der Stab fliegt. Dann braucht er Ersatz. Du hast einen Löffel, an dem noch Käse klebt. | R13, Stufe 2 |

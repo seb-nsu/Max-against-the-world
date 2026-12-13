@@ -64,7 +64,7 @@ Szene. Einstieg: Das Bild ist schwarz, Max spricht drei Zeilen aus dem Off (0002
 | P0\_WOHN\_MAX\_0345 | Max | Ich hab doch kurz gewackelt. Im Keller ist was angegangen. | Benutzen: Stehlampe, zweites Mal |
 | P0\_WOHN\_MAX\_0350 | Max | Opas Zeitung. Er löst das Kreuzworträtsel immer mit Kugelschreiber, auch die Kästchen, bei denen er falschliegt. | Ansehen: Zeitung |
 | P0\_WOHN\_MAX\_0355 | Max | „Gerät mit Bildschirm, sieben Buchstaben“: Opa hat „ZAPPOMAT“ eingetragen und für den achten einfach ein Kästchen dazugemalt. | Ansehen: Zeitung, zweites Mal |
-| P0\_WOHN\_MAX\_0360 | Max | Zeitung lesen? Da kann man nicht mal drunter kommentieren, dass alles falsch ist. | Benutzen: Zeitung |
+| P0\_WOHN\_MAX\_0360 | Max | Zeitung lesen? Die ist von letzter Woche. Für Opa ist das noch druckfrisch. | Benutzen: Zeitung |
 | P0\_WOHN\_MAX\_0365 | Max | Senkrecht drei: „Funknetz, vier Buchstaben“. Opa hat „NEIN“ eingetragen. Das erklärt einiges über den Empfang in diesem Haus. | Benutzen: Zeitung, zweites Mal |
 
 ## 1b. Treppenhaus: Durchgang
@@ -413,7 +413,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Das Notizbuch öffnet si
 | P0\_INV\_MAX\_0055 | Max | Wenn ich ihn hochhalte, empfange ich vielleicht Radio, Außerirdische oder Opas Lieblingssender. Bei Opa ist das alles dasselbe. | Ansehen: Drahtkleiderbügel, antenne, zweites Mal |
 | P0\_INV\_MAX\_0060 | Max | Opas Reisetasche. Sie riecht nach altem Leder und ganz leicht nach Thunfisch. Ich glaube, Pixel hat schon mal drin geschlafen. | Ansehen: Reisetasche |
 | P0\_INV\_MAX\_0065 | Max | Innen klebt ein Zettel: „Max. Nicht verlieren.“ Ich weiß nicht genau, ob die Tasche gemeint ist oder ich. | Ansehen: Reisetasche, zweites Mal |
-| P0\_INV\_MAX\_0070 | Max | Thunfisch in Opas Teetasse? So tief bin ich noch nicht gesunken. | Geschlossene Thunfischdose mit Teetasse |
+| P0\_INV\_MAX\_0070 | Max | Die Dose ist noch zu. Erst mal aufmachen, dann reden wir über Geschirr. | Geschlossene Thunfischdose mit Teetasse |
 | P0\_INV\_MAX\_0072 | Max | Thunfisch zum kalten Tee. Das ist jetzt entweder ein Napf oder das schlimmste Getränk der Welt. | Offene Thunfischdose mit Teetasse, jederzeit; die Tasse ist danach gefüllt |
 | P0\_INV\_MAX\_0080 | Max | Opas Teetasse, mit kaltem Tee und einem halben Keks am Grund. Ich trag sie so vorsichtig wie ein rohes Ei. | Ansehen: Teetasse, kalt |
 | P0\_INV\_MAX\_0085 | Max | Innen hat die Tasse braune Ränder wie die Jahresringe von einem Baum. Oma sagt, Opa spült sie nur zu Weihnachten. | Ansehen: Teetasse, kalt, zweites Mal |
@@ -440,7 +440,7 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_MAX\_0030 | Max | Funktioniert nicht. |
 | SYS\_ERS\_MAX\_0040 | Max | Ich könnte. Aber warum sollte ich? |
 | SYS\_ERS\_MAX\_0050 | Max | Netter Versuch, Max. Nein, eigentlich gar nicht. |
-| SYS\_ERS\_MAX\_0060 | Max | Das lass ich lieber. Sonst steht's morgen in den Kommentaren. |
+| SYS\_ERS\_MAX\_0060 | Max | Das lass ich mal lieber. Opa hat wegen genau solcher Ideen eine ganze Schublade voller Pflaster. |
 | SYS\_ERS\_PIX\_0110 | Pixel | Interessant. Nein, Moment, ich habe es mir genauer angesehen. // Doch nicht interessant. Entschuldige die Aufregung. |
 | SYS\_ERS\_PIX\_0120 | Pixel | Ich bin viel zu wichtig für so etwas. // Frag mich wieder, wenn es um Fisch geht oder um ein Kissen. |
 | SYS\_ERS\_PIX\_0130 | Pixel | Das ist weder essbar noch zum Draufschlafen geeignet. |

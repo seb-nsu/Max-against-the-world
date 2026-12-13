@@ -1129,7 +1129,7 @@ P0_WOHN_MAX_0340,"Ich lass sie an. Am Fuß steht „Nicht ausschalten“. Was da
 P0_WOHN_MAX_0345,Ich hab doch kurz gewackelt. Im Keller ist was angegangen.,I did give it a little wiggle. Something's come on in the cellar.
 P0_WOHN_MAX_0350,"Opas Zeitung. Er löst das Kreuzworträtsel immer mit Kugelschreiber, auch die Kästchen, bei denen er falschliegt.","Grandpa's newspaper. He always does the crossword in pen, even the squares he gets wrong."
 P0_WOHN_MAX_0355,"„Gerät mit Bildschirm, sieben Buchstaben“: Opa hat „ZAPPOMAT“ eingetragen und für den achten einfach ein Kästchen dazugemalt.","""Device with a screen, eight letters"": Grandpa wrote ""ZAPOMATIC"" and simply drew an extra box for the ninth."
-P0_WOHN_MAX_0360,"Zeitung lesen? Da kann man nicht mal drunter kommentieren, dass alles falsch ist.",Read a newspaper? You can't even leave a comment underneath saying it's all wrong.
+P0_WOHN_MAX_0360,Zeitung lesen? Die ist von letzter Woche. Für Opa ist das noch druckfrisch.,Read the paper? It's from last week. For Grandpa that's hot off the press.
 P0_WOHN_MAX_0365,"Senkrecht drei: „Funknetz, vier Buchstaben“. Opa hat „NEIN“ eingetragen. Das erklärt einiges über den Empfang in diesem Haus.","Three down: ""Wireless network, four letters"". Grandpa wrote ""NOPE"". That explains a lot about the reception in this house."
 P0_TREP_MAX_0010,"Opas Hut. Am Band steckt eine Feder. Fasan, sagt Opa. Das Kopfkissen im Gästezimmer hat seitdem ein Loch.","Grandpa's hat. There's a feather in the band. Pheasant, says Grandpa. The pillow in the spare room has had a hole in it ever since."
 P0_TREP_MAX_0015,"Der Hut riecht nach Lötzinn und Pfefferminz, genau wie Opa, wenn man ihn umarmt.","The hat smells of solder and peppermint, exactly like Grandpa when you hug him."
@@ -1427,7 +1427,7 @@ P0_INV_MAX_0050,"Jetzt ist er eine Antenne. Oder moderne Kunst. Hauptsache, er h
 P0_INV_MAX_0055,"Wenn ich ihn hochhalte, empfange ich vielleicht Radio, Außerirdische oder Opas Lieblingssender. Bei Opa ist das alles dasselbe.","If I hold it up, maybe I'll pick up radio, aliens or Grandpa's favourite station. With Grandpa, that's all the same thing."
 P0_INV_MAX_0060,"Opas Reisetasche. Sie riecht nach altem Leder und ganz leicht nach Thunfisch. Ich glaube, Pixel hat schon mal drin geschlafen.",Grandpa's travel bag. It smells of old leather and very faintly of tuna. I think Pixel has slept in it before.
 P0_INV_MAX_0065,"Innen klebt ein Zettel: „Max. Nicht verlieren.“ Ich weiß nicht genau, ob die Tasche gemeint ist oder ich.","There's a note stuck inside: ""Max. Don't lose."" I'm not quite sure whether it means the bag or me."
-P0_INV_MAX_0070,Thunfisch in Opas Teetasse? So tief bin ich noch nicht gesunken.,Tuna in Grandpa's teacup? I haven't sunk that low yet.
+P0_INV_MAX_0070,"Die Dose ist noch zu. Erst mal aufmachen, dann reden wir über Geschirr.","The tin's still shut. Open it first, then we can talk about crockery."
 P0_INV_MAX_0072,Thunfisch zum kalten Tee. Das ist jetzt entweder ein Napf oder das schlimmste Getränk der Welt.,Tuna into the cold tea. That's now either a food bowl or the worst drink in the world.
 P0_INV_MAX_0080,"Opas Teetasse, mit kaltem Tee und einem halben Keks am Grund. Ich trag sie so vorsichtig wie ein rohes Ei.","Grandpa's teacup, with cold tea and half a biscuit at the bottom. I'm carrying it as carefully as a raw egg."
 P0_INV_MAX_0085,"Innen hat die Tasse braune Ränder wie die Jahresringe von einem Baum. Oma sagt, Opa spült sie nur zu Weihnachten.","Inside, the cup has brown rings like the growth rings of a tree. Grandma says Grandpa only washes it at Christmas."
@@ -1440,7 +1440,7 @@ SYS_ERS_MAX_0020,"Das ergibt nicht mal in einer Serie Sinn, und da ergibt wenig 
 SYS_ERS_MAX_0030,Funktioniert nicht.,Doesn't work.
 SYS_ERS_MAX_0040,Ich könnte. Aber warum sollte ich?,I could. But why would I?
 SYS_ERS_MAX_0050,"Netter Versuch, Max. Nein, eigentlich gar nicht.","Nice try, Max. No, actually, not at all."
-SYS_ERS_MAX_0060,Das lass ich lieber. Sonst steht's morgen in den Kommentaren.,I'd rather not. Otherwise it'll be in the comments tomorrow.
+SYS_ERS_MAX_0060,Das lass ich mal lieber. Opa hat wegen genau solcher Ideen eine ganze Schublade voller Pflaster.,I'd better not. Grandpa has a whole drawer full of plasters because of ideas exactly like that.
 SYS_ERS_PIX_0110,"Interessant. Nein, Moment, ich habe es mir genauer angesehen.","Interesting. No, wait, I have taken a closer look."
 SYS_ERS_PIX_0110_2,Doch nicht interessant. Entschuldige die Aufregung.,Not interesting after all. Forgive the excitement.
 SYS_ERS_PIX_0120,Ich bin viel zu wichtig für so etwas.,I am far too important for that sort of thing.
@@ -1624,7 +1624,7 @@ W1_DORF_MAX_0305,"Auf einem Stein am Weg ist ein Smiley eingeritzt, mit Hauern. 
 W1_DORF_MAX_0310,"Runde Häuser, schiefe Dächer. Hier hat noch nie jemand eine Wasserwaage besessen.","Round houses, crooked roofs. Nobody here has ever owned a spirit level."
 W1_DORF_MAX_0315,Aus einem Schornstein kommt Rauch in Herzform. Der daneben macht einen Totenkopf. Nachbarn.,One chimney is puffing heart-shaped smoke. The one next door is doing a skull. Neighbours.
 W1_DORF_MAX_0320,"Ein Fleck Erde zwischen den Pflastersteinen. Der sieht aus, als würde er auf irgendwas warten.",A patch of earth between the cobblestones. It looks like it's waiting for something.
-W1_DORF_MAX_0325,Der Erdfleck ist genau bohnengroß. Ich sag ja nur.,The patch of earth is exactly bean-sized. Just saying.
+W1_DORF_MAX_0325,"Eine kahle Stelle, genau so groß wie eine Bohne. Im Märchen pflanzt man da was ein, und plötzlich hat man Riesen-Ärger.","A bare patch, exactly the size of a bean. In fairy tales you plant something there and suddenly you've got giant trouble."
 W1_DORF_MAX_0330,Eine Bohnenranke bis in die Wolken. Eine Treppe hätte es auch getan.,A beanstalk up into the clouds. A staircase would have done.
 W1_DORF_MAX_0335,"Ganz oben bewegt sich was. Hoffentlich nur ein Riese, der kurz Hallo sagen will und dann wieder geht.",Something's moving right at the top. Hopefully just a giant who wants to say hi and then leave.
 W1_DORF_PIX_0340,"Ich klettere nicht. Ich werde getragen. Das ist eine alte Tradition meiner Vorfahren, und ich halte sie hoch.","I do not climb. I am carried. It is an old tradition of my ancestors, and I uphold it."
@@ -2698,7 +2698,7 @@ W1_SMAU_MAX_0110,Ein schiefer Kronleuchter. Zeldina misst schon die Decke aus.,A
 W1_SMAU_MAX_0108,Ein schiefer Kronleuchter. Der hängt hier und wartet auf jemanden mit Esstisch.,"A crooked chandelier. It's just hanging here, waiting for someone with a dining table."
 W1_SMAU_MAX_0115,"Eine Kerze ist schief. Zeldina hat sie schon zweimal angeguckt, sie plant eine Renovierung.","One candle's crooked. Zeldina's looked at it twice already, she's planning a renovation."
 W1_SMAU_MAX_0120,Ein Bündel rostiger Schwerter ohne Namen. Für Humbert wäre das ein Tierheim voller Welpen.,"A bundle of rusty swords with no names. For Humbert, that would be a shelter full of puppies."
-W1_SMAU_MAX_0125,"An einem Schwert hängt noch ein Preisschild: „Wie neu.“ Es ist nicht wie neu, es ist wie alt.","One sword still has a price tag on it: ""As new."" It's not as new, it's as old."
+W1_SMAU_MAX_0125,Hier hängt noch ein Zettel dran: „Nur einmal benutzt.“ Ich tippe auf den Drachen. Schlechte Bilanz.,"There's still a tag on this one: ""Used only once."" My guess: on the dragon. Bad track record."
 W1_SMAU_MAX_0130,"Alte Fackeln, ausgebrannt. Für die Goblins sind die trotzdem noch besser als ihre eigenen.","Old torches, burnt out. For the goblins they're still better than their own."
 W1_SMAU_MAX_0135,Ich hab an einer gerochen: Rauch und Ruß. Grimmzahn hat auch gerochen. Er hat Tränen in den Augen.,I sniffed one: smoke and soot. Grimtooth had a sniff too. He's got tears in his eyes.
 W1_SMAU_MAX_0140,"Wenn ich da reinblase, fängt's bestimmt an zu regnen.","If I blow into that, it'll probably start raining."
@@ -3014,7 +3014,7 @@ W1_HINT_PIX_1122,"Wechsle zu mir und such die Stellen, wo sich die Fliesenwege k
 W1_HINT_PIX_1132,"Wechsle zu mir und klick die drei Kreuzungen an. Die Besen rennen in die Kammer, du machst die Tür zu. Und du kaufst mir eine Bürste.","Switch to me and click the three crossings. The brooms run into the storeroom, you shut the door. And you buy me a brush."
 W1_HINT_PIX_1210,"Smaugi gibt nichts her, außer jemand braucht es wirklich.",Smaugi will not give anything away unless someone really needs it.
 W1_HINT_PIX_1210_2,"Und hier stehen drei Leute herum, die ziemlich dringend etwas brauchen. Mich ausgenommen, ich brauche nur Fisch.","And there are three people standing around here who need something rather urgently. Not counting me, I only need fish."
-W1_HINT_PIX_1220,"Humbert sammelt Schwerter, Grimmzahn braucht Fackeln, Zeldina will einen Kronleuchter. Smaugis Haufen hat alle drei.","Humbert collects swords, Grimtooth needs torches, Zeldina wants a chandelier. Smaugi's heap has all three."
+W1_HINT_PIX_1220,"Humbert, Grimmzahn und Zeldina wollen alle irgendwas, das bei Smaugi herumliegt. Frag sie am besten mal, was genau.","Humbert, Grimtooth and Zeldina all want something that is lying around at Smaugi's. Best ask them what exactly."
 W1_HINT_PIX_1230,"Schwerter zu Humbert, Fackeln zu Grimmzahn, Kronleuchter zu Zeldina. Dann gibt er das Ei. Und ich will es weich.","Swords to Humbert, torches to Grimtooth, chandelier to Zeldina. Then he will give you the egg. And I want it soft-boiled."
 W1_HINT_PIX_1310,"Er hat keine Nase, aber Heuschnupfen. Und du hast eine Socke voller Pollen.","He has no nose, but he does have hay fever. And you have a sock full of pollen."
 W1_HINT_PIX_1310_2,"Ich bin kein Mathematiker, aber das kann sogar ich ausrechnen.","I am no mathematician, but even I can work that out."
@@ -3806,7 +3806,7 @@ W2_BUER_MAX_0630,"Ein Schluck Öl auf die Riemen. Jetzt sitzen sie, hoffentlich 
 W2_BUER_PIX_0640,"Du ölst Schuhe. Ich öle mich nie, und bin trotzdem geschmeidig.","You are oiling shoes. I never oil myself, and I am still supple."
 W2_BUER_PIX_0640_2,"Das nennt man Veranlagung. Man hat sie, oder man hat Olivenöl.","That is called natural talent. Either you have it, or you have olive oil."
 W2_BUER_HER_0650,"Die Römer? Die haben die Post schneller gemacht. Die war vorher mein Job. Ich meine, sie ist es noch. Ich muss los!","The Romans? They made the post faster. That used to be my job. I mean, it still is. I have to go!"
-W2_AGOR_MAX_0010,"Ein Marktplatz, auf dem alle gleichzeitig reden und keiner zuhört. Ich bin quasi in einem Kommentarbereich gelandet.",A marketplace where everyone talks at once and nobody listens. I've basically landed in a comments section.
+W2_AGOR_MAX_0010,"Ein ganzer Platz voller Leute, die gleichzeitig reden und nicht zuhören. Bei uns in der Schule nennt man das Gruppenarbeit.",A whole square full of people talking at once and not listening. At my school we call that group work.
 W2_AGOR_MAX_0020,"Eine Säulenhalle, weiß, kühl und schattig. Hier hängen die Leute ab, die zu klug für Sport sind.","A colonnade, white, cool and shady. This is where the people hang out who are too clever for sport."
 W2_AGOR_MAX_0025,Im Schatten sitzen Männer und denken laut. Philosophie klingt erstaunlich ähnlich wie Schnarchen.,Men are sitting in the shade thinking out loud. Philosophy sounds amazingly like snoring.
 W2_AGOR_MAX_0030,"Eine hohe Säule mit einem Steinadler obendrauf. Und unten liegt ein Heuhaufen, genau darunter.","A tall column with a stone eagle on top. And at the bottom there's a haystack, right underneath."
@@ -5835,7 +5835,7 @@ W3_HINT_PIX_0720,An der Wand stehen drei Farben mit drei Formen. Schreib sie ab.
 W3_HINT_PIX_0720_2,Dann tipp sie am Terminal. Ich lese mit. Kalle liest vor. Es wird peinlich.,Then type them at the terminal. I shall read along. Kalle will read it out. It will be embarrassing.
 W3_HINT_PIX_0730,"Den Farbcode an der Wand ansehen und abschreiben, dann das Terminal mit dem Zettel benutzen. Danach wechselst du zu mir.","Look at the colour code on the wall and copy it down, then use the terminal with the note. After that you switch to me."
 W3_HINT_PIX_0740,"Drei Kabel, drei Buchsen, ein Kater. Die Farben sind nichts für mich. Welche Form in welche Farbe gehört, weiß nur Max.","Three cables, three sockets, one cat. The colours are no use to me. Only Max knows which shape goes in which colour."
-W3_HINT_PIX_0750,"Kreis zu Rot, Dreieck zu Grün, Quadrat zu Gelb. In der Reihenfolge von der Wand. Wenn Max quakt, war es die falsche.","Circle to red, triangle to green, square to yellow. In the order on the wall. If Max quacks, it was the wrong one."
+W3_HINT_PIX_0750,"Buchsen und Kabel haben dieselben Symbole. Max muss mir bloß durchgeben, welche Farbe wo sitzt. Quakt er, war es verkehrt.","The sockets and the cables have the same symbols. Max only has to tell me which colour is where. If he quacks, it was wrong."
 W3_HINT_PIX_0760,"Als ich: Kabel mit Kreis in die rote Buchse, Dreieck in die grüne, Quadrat in die gelbe.","As me: cable with the circle into the red socket, triangle into green, square into yellow."
 W3_HINT_PIX_0760_2,"Dann wacht er auf und tut, als wäre es seine Idee gewesen.",Then he wakes up and acts as if it was his idea.
 W3_HINT_PIX_0810,Der Blechkopf sucht eine Frau. Seit neunzehn Jahren. Er hat nur den Namen. Namen stehen irgendwo. Auf Papier. In Zellen.,The tin head is looking for a woman. For nineteen years. He only has her name. Names are written down somewhere. On paper. In boxes.
@@ -6234,12 +6234,12 @@ W4_SAV_MAX_0120,"Der Löwe. Große Mähne, keine Krone, das Kinn auf den Pfoten.
 W4_SAV_MAX_0125,"Er seufzt, und die ganze Mähne seufzt mit. Statt einem Kreis des Lebens hat er jetzt einen Kreis aus Absperrband.","He sighs, and the whole mane sighs with him. Instead of a circle of life he now has a circle of police tape."
 W4_SAV_LOE_0130,GROAR. Grrr.,GROAR. Grrr.
 W4_SAV_MAX_0140,"Ich glaube, das hieß Nein. Oder Mittagessen. Bei Löwen ist das oft dasselbe.",I think that meant no. Or lunch. With lions those are often the same thing.
-W4_SAV_MAX_0150,Der Löwe kriegt ein eigenes Mikro. Ich krieg hier nicht mal WLAN.,The lion gets his own mic. I don't even get Wi-Fi here.
+W4_SAV_MAX_0150,"Sogar der Löwe hat ein eigenes Mikro. Schmollen in Stereo, sehr professionell.","Even the lion has his own mic. Sulking in stereo, very professional."
 W4_SAV_MAX_0155,"Das Mikro hängt über dem Löwen wie eine Wolke mit Ohren. Er tut so, als würde er es nicht bemerken. Echter Profi.",The mic hangs over the lion like a cloud with ears. He pretends not to notice. A real pro.
 W4_SAV_MAX_0160,Gelbes Band um einen Busch. Der Busch ist der Tatort. Der Busch verweigert die Aussage.,Yellow tape around a bush. The bush is the crime scene. The bush refuses to make a statement.
 W4_SAV_MAX_0165,"Ein Blatt vom Busch liegt am Boden, Beweismittel Nummer eins. Ich fass das nicht an, ich hab genug Krimis gesehen.","A leaf from the bush is lying on the ground, exhibit number one. I'm not touching it, I've seen enough crime shows."
 W4_SAV_KOM_0170,"Hinter dem Band bleiben. Das Band ist das Einzige hier, das Regeln hat.",Stay behind the tape. The tape is the only thing here that has rules.
-W4_SAV_MAX_0180,"Ein Wasserloch mit drei Flamingos, die die ganze Zeit tuscheln. Die Savanne hat also auch einen Gruppenchat.",A watering hole with three flamingos whispering the whole time. So the savannah has a group chat too.
+W4_SAV_MAX_0180,"Drei tuschelnde Flamingos. Kaum dreh ich mich um, stehen alle auf einem Bein und gucken unschuldig.","Three whispering flamingos. The moment I turn round, they're all standing on one leg looking innocent."
 W4_SAV_MAX_0185,"Die Flamingos tauchen ihre Schnäbel ins Wasser, alle gleichzeitig. Das sieht sehr einstudiert aus.","The flamingos dip their beaks into the water, all at the same time. That looks very rehearsed."
 W4_SAV_MAX_0190,Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo.,I take a sip. It definitely tastes of flamingo.
 W4_SAV_ERZ_0200,"Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste.",The male drinks. He drinks where the cheetah dozed yesterday at quarter past eight.
@@ -6255,7 +6255,7 @@ W4_SAV_MAX_0260,Es regnet nur auf das Schlagzeug. Irgendjemand hat das bestimmt 
 W4_SAV_MAX_0265,Ein Tropfen landet auf der Snare. Ba-dum-tss. Selbst das Wetter macht hier Pointen.,A drop lands on the snare. Ba-dum-tss. Even the weather does punchlines here.
 W4_SAV_PIX_0270,"Eine Wolke, die ausschließlich über einem Schlagzeug regnet.",A cloud that rains exclusively over a drum kit.
 W4_SAV_PIX_0270_2,"Das ist entweder Rhythmus oder Rache, und wenn ich mir die Wolke so ansehe, tippe ich auf Rache.","That is either rhythm or revenge, and looking at the cloud, I would say revenge."
-W4_SAV_MAX_0280,"Eine Kiste voller Krabbeltiere mit einem Sternchen-Schild. Da greif ich nicht rein, nicht mal für eine Million Follower.","A box full of creepy-crawlies with a star-shaped sign. I'm not reaching in there, not even for a million followers."
+W4_SAV_MAX_0280,"Da krabbelt's drin, und ein Sternchen hängt dran. Nee danke, im Fernsehen kriegen die Leute wenigstens Geld, wenn sie da reingreifen.",Something's crawling in there and it's got a little star on it. No thanks. On TV people at least get paid to reach in there.
 W4_SAV_MAX_0285,Auf der Kiste steht „Prüfung 3“. Ich hab nichts gewonnen und will trotzdem schon raus hier.,"The box says ""Trial 3"". I haven't won anything and I already want to get out of here."
 W4_SAV_PIX_0290,Ich schon.,I would.
 W4_SAV_PIX_0300,"Knusprig, mit einer leicht nussigen Note. Fragt bitte nicht weiter, ich bin ein Kater von Welt.","Crunchy, with a slightly nutty note. Please do not ask further, I am a cat of the world."
@@ -6688,7 +6688,7 @@ W4_KAPI_MAX_0650,Pause. Der Fledermann hängt jetzt still da. Das ist kein groß
 W4_KAPI_MAX_0660,Untertitel bei Siegfried: „Schlafen. Schlafen. Katze auf Baum. Schlafen.“ Wir haben denselben Bildschirmschoner.,"Subtitles on Siegfried: ""Sleep. Sleep. Cat in tree. Sleep."" We have the same screensaver."
 W4_FABR_MAX_0010,"Eine Käsefabrik mit Bottichen, Laufband und Warnschildern ohne Text. Und alle paar Sekunden passiert genau derselbe Unfall.","A cheese factory with vats, a conveyor belt and warning signs without text. And every few seconds exactly the same accident happens."
 W4_FABR_NAR_0020,"Schleife: Ein Arbeiter winkt, zieht den Hebel, der Bottich klappt auf, Käse spritzt, das Laufband rast. Dann von vorn.","Loop: a worker waves, pulls the lever, the vat flips open, cheese splashes, the conveyor races. Then from the top."
-W4_FABR_MAX_0030,Das ist ein GIF. Ich stehe in einem GIF.,It's a GIF. I'm standing in a GIF.
+W4_FABR_MAX_0030,"Der Typ winkt jedes Mal, als sähen wir uns zum ersten Mal. Inzwischen wink ich einfach zurück.",The guy waves every time like we're meeting for the first time. By now I just wave back.
 W4_FABR_PIX_0040,"Wenn es so penetrant nach Käse riecht, ist der Held nicht weit.","When it smells this strongly of cheese, a hero is never far away."
 W4_FABR_PIX_0040_2,Oder ein Fondue-Abend. Bei meinem Glück beides.,"Or a fondue night. With my luck, both."
 W4_FABR_PIX_0045,"Ein Käse am Himmel. Das ist die schönste Wolke, die ich je gesehen habe.",A cheese in the sky. That is the most beautiful cloud I have ever seen.
@@ -7240,7 +7240,7 @@ W4_HINT_PIX_0680,"Sendersuchlauf drücken, Kanal 999 rastet ein.","Press Channel
 W4_HINT_PIX_0680_2,"Danach steht er angekreuzt in der Programmzeitschrift, falls du noch mal hinmusst.","After that it is ticked in the TV guide, in case you need to go back."
 W4_HINT_PIX_0470,"Die Empfangsdame sagt den Code nicht. Sie denkt ihn. Du hast eine Taste, die Gedanken zeigt.",The receptionist will not say the code. She thinks it. You have a button that shows thoughts.
 W4_HINT_PIX_0470_2,"Die Wachen stehen im Weg. Du hast eine Taste, die Dinge anhält.",The guards are in the way. You have a button that stops things.
-W4_HINT_PIX_0480,"Untertitel auf die Dame: 1988. Code tippen, dann kommen die beiden Schränke, und für die hast du Pause.","Subtitles on the lady: 1988. Type the code, then the two wardrobes come, and for them you have Pause."
+W4_HINT_PIX_0480,"Die Dame hat eine Jahreszahl im Kopf, und mit deiner Taste kannst du einfach mitlesen. Für die zwei Schränke danach gibt es auch noch eine eigene Taste.","The lady has a year in her head, and with your button you can simply read along. For the two wardrobes afterwards there is a button of its own as well."
 W4_HINT_PIX_0480_2,"Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen.",And first take the tape with puppets on it out of the compactor.
 W4_HINT_PIX_0690,"Untertitel auf die Empfangsdame, 1988 ins Zahlenfeld, Pause auf die Sicherheitsleute.","Subtitles on the receptionist, 1988 into the keypad, Pause on the security guards."
 W4_HINT_PIX_0690_2,Und vorher das Band aus der Presse im Kellerarchiv. Ohne Band fahre ich nicht mit.,"And before that, the tape from the compactor in the cellar archive. I am not riding up without the tape."

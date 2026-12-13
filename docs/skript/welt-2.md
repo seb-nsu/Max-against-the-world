@@ -781,7 +781,7 @@ Marktplatz neben dem Stadion. Cicero redet am Pult vor römischen Touristen, Tir
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W2\_AGOR\_MAX\_0010 | Max | Ein Marktplatz, auf dem alle gleichzeitig reden und keiner zuhört. Ich bin quasi in einem Kommentarbereich gelandet. | erstes Betreten |
+| W2\_AGOR\_MAX\_0010 | Max | Ein ganzer Platz voller Leute, die gleichzeitig reden und nicht zuhören. Bei uns in der Schule nennt man das Gruppenarbeit. | erstes Betreten |
 | W2\_AGOR\_MAX\_0020 | Max | Eine Säulenhalle, weiß, kühl und schattig. Hier hängen die Leute ab, die zu klug für Sport sind. | Ansehen: Säulenhalle |
 | W2\_AGOR\_MAX\_0025 | Max | Im Schatten sitzen Männer und denken laut. Philosophie klingt erstaunlich ähnlich wie Schnarchen. | Ansehen: Säulenhalle, zweites Mal |
 | W2\_AGOR\_MAX\_0030 | Max | Eine hohe Säule mit einem Steinadler obendrauf. Und unten liegt ein Heuhaufen, genau darunter. | Ansehen: hohe Säule mit Adler |

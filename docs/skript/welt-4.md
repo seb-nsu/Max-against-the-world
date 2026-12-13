@@ -364,12 +364,12 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0125 | Max | Er seufzt, und die ganze Mähne seufzt mit. Statt einem Kreis des Lebens hat er jetzt einen Kreis aus Absperrband. | Ansehen: Löwe, zweites Mal |
 | W4\_SAV\_LOE\_0130 | Löwe | GROAR. Grrr. | Reden: Löwe, als Max |
 | W4\_SAV\_MAX\_0140 | Max | Ich glaube, das hieß Nein. Oder Mittagessen. Bei Löwen ist das oft dasselbe. | nach 0130 |
-| W4\_SAV\_MAX\_0150 | Max | Der Löwe kriegt ein eigenes Mikro. Ich krieg hier nicht mal WLAN. | Ansehen: Mikrofonangel |
+| W4\_SAV\_MAX\_0150 | Max | Sogar der Löwe hat ein eigenes Mikro. Schmollen in Stereo, sehr professionell. | Ansehen: Mikrofonangel |
 | W4\_SAV\_MAX\_0155 | Max | Das Mikro hängt über dem Löwen wie eine Wolke mit Ohren. Er tut so, als würde er es nicht bemerken. Echter Profi. | Ansehen: Mikrofonangel, zweites Mal |
 | W4\_SAV\_MAX\_0160 | Max | Gelbes Band um einen Busch. Der Busch ist der Tatort. Der Busch verweigert die Aussage. | Ansehen: Absperrband |
 | W4\_SAV\_MAX\_0165 | Max | Ein Blatt vom Busch liegt am Boden, Beweismittel Nummer eins. Ich fass das nicht an, ich hab genug Krimis gesehen. | Ansehen: Absperrband, zweites Mal |
 | W4\_SAV\_KOM\_0170 | Kommissar | Hinter dem Band bleiben. Das Band ist das Einzige hier, das Regeln hat. | Benutzen: Absperrband |
-| W4\_SAV\_MAX\_0180 | Max | Ein Wasserloch mit drei Flamingos, die die ganze Zeit tuscheln. Die Savanne hat also auch einen Gruppenchat. | Ansehen: Wasserloch |
+| W4\_SAV\_MAX\_0180 | Max | Drei tuschelnde Flamingos. Kaum dreh ich mich um, stehen alle auf einem Bein und gucken unschuldig. | Ansehen: Wasserloch |
 | W4\_SAV\_MAX\_0185 | Max | Die Flamingos tauchen ihre Schnäbel ins Wasser, alle gleichzeitig. Das sieht sehr einstudiert aus. | Ansehen: Wasserloch, zweites Mal |
 | W4\_SAV\_MAX\_0190 | Max | Ich trinke einen Schluck. Es schmeckt eindeutig nach Flamingo. | Benutzen: Wasserloch |
 | W4\_SAV\_ERZ\_0200 | Erzähler | Das Männchen trinkt. Es trinkt, wo gestern um Viertel nach acht der Gepard döste. // Die Flamingos haben alles gesehen. Sie sehen immer alles. | nach 0190; Hinweis R4b, ins Notizbuch |
@@ -382,7 +382,7 @@ Ansehen und Benutzen in der Savanne.
 | W4\_SAV\_MAX\_0260 | Max | Es regnet nur auf das Schlagzeug. Irgendjemand hat das bestimmt genau so gewollt. | Ansehen: Regenwolke über dem Schlagzeug |
 | W4\_SAV\_MAX\_0265 | Max | Ein Tropfen landet auf der Snare. Ba-dum-tss. Selbst das Wetter macht hier Pointen. | Ansehen: Regenwolke über dem Schlagzeug, zweites Mal |
 | W4\_SAV\_PIX\_0270 | Pixel | Eine Wolke, die ausschließlich über einem Schlagzeug regnet. // Das ist entweder Rhythmus oder Rache, und wenn ich mir die Wolke so ansehe, tippe ich auf Rache. | Ansehen: Regenwolke, drittes Mal |
-| W4\_SAV\_MAX\_0280 | Max | Eine Kiste voller Krabbeltiere mit einem Sternchen-Schild. Da greif ich nicht rein, nicht mal für eine Million Follower. | Ansehen: Kiste mit Krabbeltieren |
+| W4\_SAV\_MAX\_0280 | Max | Da krabbelt's drin, und ein Sternchen hängt dran. Nee danke, im Fernsehen kriegen die Leute wenigstens Geld, wenn sie da reingreifen. | Ansehen: Kiste mit Krabbeltieren |
 | W4\_SAV\_MAX\_0285 | Max | Auf der Kiste steht „Prüfung 3“. Ich hab nichts gewonnen und will trotzdem schon raus hier. | Ansehen: Kiste mit Krabbeltieren, zweites Mal |
 | W4\_SAV\_PIX\_0290 | Pixel | Ich schon. | nach 0280 |
 | W4\_SAV\_PIX\_0300 | Pixel | Knusprig, mit einer leicht nussigen Note. Fragt bitte nicht weiter, ich bin ein Kater von Welt. | Benutzen: Kiste, als Pixel |
@@ -811,7 +811,7 @@ In der Fabrik läuft ein Unfall als Schleife. Rückspulen hält an vier festen E
 | --- | --- | --- | --- |
 | W4\_FABR\_MAX\_0010 | Max | Eine Käsefabrik mit Bottichen, Laufband und Warnschildern ohne Text. Und alle paar Sekunden passiert genau derselbe Unfall. | erstes Betreten |
 | W4\_FABR\_NAR\_0020 | – | Schleife: Ein Arbeiter winkt, zieht den Hebel, der Bottich klappt auf, Käse spritzt, das Laufband rast. Dann von vorn. | Szene, Dauerschleife |
-| W4\_FABR\_MAX\_0030 | Max | Das ist ein GIF. Ich stehe in einem GIF. |  |
+| W4\_FABR\_MAX\_0030 | Max | Der Typ winkt jedes Mal, als sähen wir uns zum ersten Mal. Inzwischen wink ich einfach zurück. |  |
 | W4\_FABR\_PIX\_0040 | Pixel | Wenn es so penetrant nach Käse riecht, ist der Held nicht weit. // Oder ein Fondue-Abend. Bei meinem Glück beides. | Ansehen: Käse-Suchscheinwerfer am Himmel |
 | W4\_FABR\_PIX\_0045 | Pixel | Ein Käse am Himmel. Das ist die schönste Wolke, die ich je gesehen habe. // Ich setze mich hierhin und warte, bis sie herunterfällt. Ich habe Zeit, ich bin Katze. | Ansehen: Käse-Suchscheinwerfer am Himmel, zweites Mal |
 | W4\_FABR\_MAX\_0050 | Max | Ein Scheinwerfer, der einen Käse an den Himmel wirft. Die Stadt ruft nach jemandem, und zwar offenbar nach einem Käse. | Ansehen: Suchscheinwerfer, drittes Mal |
@@ -1315,7 +1315,7 @@ Drei Stufen je Rätselschritt, Pixel steht wie in den anderen Welten neben Max (
 | W4\_HINT\_PIX\_0670 | Pixel | Drück den Sendersuchlauf. Irgendwo, nur nicht in der Zentrale. Er findet, was sich versteckt. | W4\_R12\_A, Stufe 2 |
 | W4\_HINT\_PIX\_0680 | Pixel | Sendersuchlauf drücken, Kanal 999 rastet ein. // Danach steht er angekreuzt in der Programmzeitschrift, falls du noch mal hinmusst. | W4\_R12\_A, Stufe 3 |
 | W4\_HINT\_PIX\_0470 | Pixel | Die Empfangsdame sagt den Code nicht. Sie denkt ihn. Du hast eine Taste, die Gedanken zeigt. // Die Wachen stehen im Weg. Du hast eine Taste, die Dinge anhält. | W4\_R12\_B, Stufe 1 |
-| W4\_HINT\_PIX\_0480 | Pixel | Untertitel auf die Dame: 1988. Code tippen, dann kommen die beiden Schränke, und für die hast du Pause. // Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
+| W4\_HINT\_PIX\_0480 | Pixel | Die Dame hat eine Jahreszahl im Kopf, und mit deiner Taste kannst du einfach mitlesen. Für die zwei Schränke danach gibt es auch noch eine eigene Taste. // Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen. | W4\_R12\_B, Stufe 2 |
 | W4\_HINT\_PIX\_0690 | Pixel | Untertitel auf die Empfangsdame, 1988 ins Zahlenfeld, Pause auf die Sicherheitsleute. // Und vorher das Band aus der Presse im Kellerarchiv. Ohne Band fahre ich nicht mit. | W4\_R12\_B, Stufe 3 |
 | W4\_HINT\_PIX\_0490 | Pixel | Das Sofa ist ein Angebot. // Du hast drei Welten lang gelernt, was man mit Angeboten macht, die zu gut klingen. Ich hoffe, wenigstens das ist hängen geblieben. | W4\_R13, Stufe 1 |
 | W4\_HINT\_PIX\_0500 | Pixel | Sag Nein. Zweimal, wenn es sein muss. Dann fängt er an zu senden, und du fängst an zu drücken. // Jede Taste hat ihren Moment, und der Moment steht im Bild. Gerade läuft die Show, und er hört nicht zu. | W4\_R13, Stufe 2 |

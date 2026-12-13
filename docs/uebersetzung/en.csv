@@ -679,7 +679,7 @@ P0_INV_MAX_0050,Now it's an aerial. Or modern art. As long as it gets reception.
 P0_INV_MAX_0055,"If I hold it up, maybe I'll pick up radio, aliens or Grandpa's favourite station. With Grandpa, that's all the same thing."
 P0_INV_MAX_0060,Grandpa's travel bag. It smells of old leather and very faintly of tuna. I think Pixel has slept in it before.
 P0_INV_MAX_0065,"There's a note stuck inside: ""Max. Don't lose."" I'm not quite sure whether it means the bag or me."
-P0_INV_MAX_0070,Tuna in Grandpa's teacup? I haven't sunk that low yet.
+P0_INV_MAX_0070,"The tin's still shut. Open it first, then we can talk about crockery."
 P0_INV_MAX_0072,Tuna into the cold tea. That's now either a food bowl or the worst drink in the world.
 P0_INV_MAX_0080,"Grandpa's teacup, with cold tea and half a biscuit at the bottom. I'm carrying it as carefully as a raw egg."
 P0_INV_MAX_0085,"Inside, the cup has brown rings like the growth rings of a tree. Grandma says Grandpa only washes it at Christmas."
@@ -757,7 +757,7 @@ P0_WOHN_MAX_0340,"I'm leaving it on. The base says ""Don't switch off"". It does
 P0_WOHN_MAX_0345,I did give it a little wiggle. Something's come on in the cellar.
 P0_WOHN_MAX_0350,"Grandpa's newspaper. He always does the crossword in pen, even the squares he gets wrong."
 P0_WOHN_MAX_0355,"""Device with a screen, eight letters"": Grandpa wrote ""ZAPOMATIC"" and simply drew an extra box for the ninth."
-P0_WOHN_MAX_0360,Read a newspaper? You can't even leave a comment underneath saying it's all wrong.
+P0_WOHN_MAX_0360,Read the paper? It's from last week. For Grandpa that's hot off the press.
 P0_WOHN_MAX_0365,"Three down: ""Wireless network, four letters"". Grandpa wrote ""NOPE"". That explains a lot about the reception in this house."
 P0_WOHN_MAX_1220,"Without Wi-Fi, time passes more slowly. I'm pretty sure that's physics."
 P0_WOHN_OPA_0030,Maaax! Come up here! I need you for science!
@@ -769,7 +769,7 @@ SYS_ERS_MAX_0020,"That wouldn't even make sense in a TV show, and not much makes
 SYS_ERS_MAX_0030,Doesn't work.
 SYS_ERS_MAX_0040,I could. But why would I?
 SYS_ERS_MAX_0050,"Nice try, Max. No, actually, not at all."
-SYS_ERS_MAX_0060,I'd rather not. Otherwise it'll be in the comments tomorrow.
+SYS_ERS_MAX_0060,I'd better not. Grandpa has a whole drawer full of plasters because of ideas exactly like that.
 SYS_ERS_MAX_0070,"That's an idea I wouldn't even tell Pixel, and he already thinks nothing of me."
 SYS_ERS_MAX_0080,I saw that in a show once. It got cancelled afterwards.
 SYS_ERS_MAX_0090,There's bound to be an app for that. Just not here.
@@ -1198,7 +1198,7 @@ W1_DORF_MAX_0305,Someone's carved a smiley with tusks into a stone by the path. 
 W1_DORF_MAX_0310,"Round houses, crooked roofs. Nobody here has ever owned a spirit level."
 W1_DORF_MAX_0315,One chimney is puffing heart-shaped smoke. The one next door is doing a skull. Neighbours.
 W1_DORF_MAX_0320,A patch of earth between the cobblestones. It looks like it's waiting for something.
-W1_DORF_MAX_0325,The patch of earth is exactly bean-sized. Just saying.
+W1_DORF_MAX_0325,"A bare patch, exactly the size of a bean. In fairy tales you plant something there and suddenly you've got giant trouble."
 W1_DORF_MAX_0330,A beanstalk up into the clouds. A staircase would have done.
 W1_DORF_MAX_0335,Something's moving right at the top. Hopefully just a giant who wants to say hi and then leave.
 W1_DORF_MAX_0348,A wooden bucket on the edge of the well. It's hauled up a lot of wishes.
@@ -1384,7 +1384,7 @@ W1_HINT_PIX_1131,Mo-Cuddles-Pudding-Teddy. Say it to the door. Never say it to m
 W1_HINT_PIX_1132,"Switch to me and click the three crossings. The brooms run into the storeroom, you shut the door. And you buy me a brush."
 W1_HINT_PIX_1210,Smaugi will not give anything away unless someone really needs it.
 W1_HINT_PIX_1210_2,"And there are three people standing around here who need something rather urgently. Not counting me, I only need fish."
-W1_HINT_PIX_1220,"Humbert collects swords, Grimtooth needs torches, Zeldina wants a chandelier. Smaugi's heap has all three."
+W1_HINT_PIX_1220,"Humbert, Grimtooth and Zeldina all want something that is lying around at Smaugi's. Best ask them what exactly."
 W1_HINT_PIX_1230,"Swords to Humbert, torches to Grimtooth, chandelier to Zeldina. Then he will give you the egg. And I want it soft-boiled."
 W1_HINT_PIX_1310,"He has no nose, but he does have hay fever. And you have a sock full of pollen."
 W1_HINT_PIX_1310_2,"I am no mathematician, but even I can work that out."
@@ -1736,7 +1736,7 @@ W1_SMAU_MAX_0110,A crooked chandelier. Zeldina's already measuring the ceiling.
 W1_SMAU_MAX_0108,"A crooked chandelier. It's just hanging here, waiting for someone with a dining table."
 W1_SMAU_MAX_0115,"One candle's crooked. Zeldina's looked at it twice already, she's planning a renovation."
 W1_SMAU_MAX_0120,"A bundle of rusty swords with no names. For Humbert, that would be a shelter full of puppies."
-W1_SMAU_MAX_0125,"One sword still has a price tag on it: ""As new."" It's not as new, it's as old."
+W1_SMAU_MAX_0125,"There's still a tag on this one: ""Used only once."" My guess: on the dragon. Bad track record."
 W1_SMAU_MAX_0130,"Old torches, burnt out. For the goblins they're still better than their own."
 W1_SMAU_MAX_0135,I sniffed one: smoke and soot. Grimtooth had a sniff too. He's got tears in his eyes.
 W1_SMAU_MAX_0140,"If I blow into that, it'll probably start raining."
@@ -2406,7 +2406,7 @@ W2_AGOR_GRI_0420,"And when one of them talks, he talks. For hours."
 W2_AGOR_GRI_0420_2,Only one thing helps: ask whether he ever takes a breath. That throws them off their rhythm.
 W2_AGOR_GRI_0440,And don't you dare tell me you're Roman. You don't look like a Roman. You look like someone who's been indoors too long.
 W2_AGOR_GRI_0660,"But don't ask too loudly, or he'll give a speech about breathing."
-W2_AGOR_MAX_0010,A marketplace where everyone talks at once and nobody listens. I've basically landed in a comments section.
+W2_AGOR_MAX_0010,A whole square full of people talking at once and not listening. At my school we call that group work.
 W2_AGOR_MAX_0020,"A colonnade, white, cool and shady. This is where the people hang out who are too clever for sport."
 W2_AGOR_MAX_0025,Men are sitting in the shade thinking out loud. Philosophy sounds amazingly like snoring.
 W2_AGOR_MAX_0030,"A tall column with a stone eagle on top. And at the bottom there's a haystack, right underneath."
@@ -4311,7 +4311,7 @@ W3_HINT_PIX_0720,There are three colours with three shapes on the wall. Copy the
 W3_HINT_PIX_0720_2,Then type them at the terminal. I shall read along. Kalle will read it out. It will be embarrassing.
 W3_HINT_PIX_0730,"Look at the colour code on the wall and copy it down, then use the terminal with the note. After that you switch to me."
 W3_HINT_PIX_0740,"Three cables, three sockets, one cat. The colours are no use to me. Only Max knows which shape goes in which colour."
-W3_HINT_PIX_0750,"Circle to red, triangle to green, square to yellow. In the order on the wall. If Max quacks, it was the wrong one."
+W3_HINT_PIX_0750,"The sockets and the cables have the same symbols. Max only has to tell me which colour is where. If he quacks, it was wrong."
 W3_HINT_PIX_0760,"As me: cable with the circle into the red socket, triangle into green, square into yellow."
 W3_HINT_PIX_0760_2,Then he wakes up and acts as if it was his idea.
 W3_HINT_PIX_0810,The tin head is looking for a woman. For nineteen years. He only has her name. Names are written down somewhere. On paper. In boxes.
@@ -5356,7 +5356,7 @@ W4_EMPF_SIC_0180,"Stop. No entry. Not with a code, not without."
 W4_EMPF_SIC_0220,Mhm.
 W4_FABR_FLE_0330,A leader with a sheet! I'll follow him! From a headstand!
 W4_FABR_MAX_0010,"A cheese factory with vats, a conveyor belt and warning signs without text. And every few seconds exactly the same accident happens."
-W4_FABR_MAX_0030,It's a GIF. I'm standing in a GIF.
+W4_FABR_MAX_0030,The guy waves every time like we're meeting for the first time. By now I just wave back.
 W4_FABR_MAX_0050,"A searchlight throwing a cheese into the sky. The city is calling for someone, and apparently for a cheese."
 W4_FABR_MAX_0060,Huge vats full of yellow stuff that bubbles. Maybe it's even alive.
 W4_FABR_MAX_0065,"One vat is making bubbles shaped like faces. I count three, and they're all smiling. I'm not."
@@ -5739,7 +5739,7 @@ W4_HINT_PIX_0450,The banana has to be on the ground before anything goes bang in
 W4_HINT_PIX_0460,The boss broadcasts on a channel that is not in any magazine. You find hidden channels with the button Dr. Adbreak lost.
 W4_HINT_PIX_0470,The receptionist will not say the code. She thinks it. You have a button that shows thoughts.
 W4_HINT_PIX_0470_2,The guards are in the way. You have a button that stops things.
-W4_HINT_PIX_0480,"Subtitles on the lady: 1988. Type the code, then the two wardrobes come, and for them you have Pause."
+W4_HINT_PIX_0480,"The lady has a year in her head, and with your button you can simply read along. For the two wardrobes afterwards there is a button of its own as well."
 W4_HINT_PIX_0480_2,And first take the tape with puppets on it out of the compactor.
 W4_HINT_PIX_0490,The sofa is an offer.
 W4_HINT_PIX_0490_2,For three worlds you have learned what to do with offers that sound too good. I hope at least that stuck.
@@ -6079,11 +6079,11 @@ W4_SAV_MAX_0115,"There's a round mark on the rock, as if someone once held a lio
 W4_SAV_MAX_0120,"The lion. Big mane, no crown, chin on his paws. He looks like someone just cancelled his favourite show."
 W4_SAV_MAX_0125,"He sighs, and the whole mane sighs with him. Instead of a circle of life he now has a circle of police tape."
 W4_SAV_MAX_0140,I think that meant no. Or lunch. With lions those are often the same thing.
-W4_SAV_MAX_0150,The lion gets his own mic. I don't even get Wi-Fi here.
+W4_SAV_MAX_0150,"Even the lion has his own mic. Sulking in stereo, very professional."
 W4_SAV_MAX_0155,The mic hangs over the lion like a cloud with ears. He pretends not to notice. A real pro.
 W4_SAV_MAX_0160,Yellow tape around a bush. The bush is the crime scene. The bush refuses to make a statement.
 W4_SAV_MAX_0165,"A leaf from the bush is lying on the ground, exhibit number one. I'm not touching it, I've seen enough crime shows."
-W4_SAV_MAX_0180,A watering hole with three flamingos whispering the whole time. So the savannah has a group chat too.
+W4_SAV_MAX_0180,"Three whispering flamingos. The moment I turn round, they're all standing on one leg looking innocent."
 W4_SAV_MAX_0185,"The flamingos dip their beaks into the water, all at the same time. That looks very rehearsed."
 W4_SAV_MAX_0190,I take a sip. It definitely tastes of flamingo.
 W4_SAV_MAX_0210,"He's commenting on how I drink. Next he'll rate my walk all over again, and that won't end well."
@@ -6093,7 +6093,7 @@ W4_SAV_MAX_0250,"Acacias, flat on top like tables. The giraffes would have the b
 W4_SAV_MAX_0255,"There's a sign on one acacia: ""Giraffe from 8 pm"". It's not coming."
 W4_SAV_MAX_0260,It's only raining on the drum kit. Someone definitely wanted it exactly like that.
 W4_SAV_MAX_0265,A drop lands on the snare. Ba-dum-tss. Even the weather does punchlines here.
-W4_SAV_MAX_0280,"A box full of creepy-crawlies with a star-shaped sign. I'm not reaching in there, not even for a million followers."
+W4_SAV_MAX_0280,Something's crawling in there and it's got a little star on it. No thanks. On TV people at least get paid to reach in there.
 W4_SAV_MAX_0285,"The box says ""Trial 3"". I haven't won anything and I already want to get out of here."
 W4_SAV_MAX_0310,"The narrator. He crouches behind the bush, whispers into the mic and pretends he isn't there at all."
 W4_SAV_MAX_0310_2,My mum does exactly that at parents' evening.
