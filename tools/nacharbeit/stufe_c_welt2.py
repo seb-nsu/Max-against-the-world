@@ -408,3 +408,163 @@ def _archimedes_zirkelhand(b):
     rand[170:] = False
     c[rand, :3] = (24, 20, 37)
     b.put("zirkel", 1, krumen_weg(c))
+
+
+def nr_1033():
+    """Fächerwedler, Bauch: In Bild 1 war der Federbusch ein kompaktes, fleckiges Oval, in 0 und 2 hat er einzelne
+    Federn. Der Busch aus 2 sitzt jetzt, an der Deckung ausgerichtet, auch in 1."""
+    b = bogen("faecherwedler")
+    c1, c2 = b.get("bauch", 1), b.get("bauch", 2)
+    feld = np.zeros(c1.shape[:2], bool)
+    feld[30:95, 60:157] = True
+    m1, m2 = (c1[..., 3] > 0) & feld, (c2[..., 3] > 0) & feld
+    _, dx, dy = max(((np.roll(np.roll(m2, dy, 0), dx, 1) & m1).sum() / (np.roll(np.roll(m2, dy, 0), dx, 1) | m1).sum(), dx, dy)
+                    for dy in range(-10, 11) for dx in range(-12, 13))
+    s2, ms = schieben(c2, dx, dy), schieben(m2[..., None].astype(np.uint8), dx, dy)[..., 0] > 0
+    n = c1.copy()
+    n[m1] = 0
+    n[ms] = s2[ms]
+    b.put("bauch", 1, n)
+
+
+def nr_1064():
+    """Nebet, Abschmecken und Probieren: In Bild 1 stand außen am erhobenen Unterarm ein eckiger Hautrest der alten
+    Hand über. Die Außenkante des Unterarms läuft jetzt von Zeile 51 bis 64 gerade durch, was rechts davon lag, ist weg."""
+    b = bogen("nebet")
+    umriss = (24, 20, 37, 255)
+    for an in ("abschmecken", "probieren"):
+        c = b.get(an, 1)
+        rand = lambda y: max(x for x in range(90, 115) if c[y, x, 3] and tuple(c[y, x, :3]) == umriss[:3])
+        x0, x1 = rand(51), rand(64)
+        for y in range(52, 64):
+            x = round(x0 + (x1 - x0) * (y - 51) / 13)
+            c[y, x + 1:115] = 0
+            c[y, x] = umriss
+        b.put(an, 1, c)
+
+
+def nr_1044():
+    """Ramses, Zepter tauschen: In 1–4 waren Gesichtsschatten, Augen und die Streifen des Kopftuchs dunkler und
+    dicker als in 0 und im Stand. Kopf (bis Zeile 44) und Halskragen kommen jetzt pixelgleich aus Bild 0, an der
+    Kopfdeckung ausgerichtet; Hände, Haken und Stab bleiben wie gezeichnet."""
+    b = bogen("ramses")
+    s = b.get("zepter_tauschen", 0)
+    y = 44
+    for i in range(1, 5):
+        c = b.get("zepter_tauschen", i)
+        m0, m1 = s[:y, :, 3] > 0, c[:y, :, 3] > 0
+        _, dx, dy = max(((np.roll(np.roll(m0, dy, 0), dx, 1) & m1).sum() / (np.roll(np.roll(m0, dy, 0), dx, 1) | m1).sum(),
+                         dx, dy) for dy in range(-6, 7) for dx in range(-8, 9))
+        ss = schieben(s, dx, dy)
+        n = c.copy()
+        kopf = np.zeros(c.shape[:2], bool)
+        kopf[:y + dy, :92] = True
+        n[kopf] = 0
+        m = kopf & (ss[..., 3] > 0)
+        n[m] = ss[m]
+        m = kopf & (c[..., 3] > 0) & (ss[..., 3] == 0)
+        n[m] = c[m]
+        kragen = np.zeros_like(kopf)
+        kragen[y + dy:62 + dy, 30:79] = True
+        m = kragen & (ss[..., 3] > 0) & (c[..., 3] > 0)
+        n[m] = ss[m]
+        b.put("zepter_tauschen", i, n)
+
+
+def nr_1024():
+    """Ägypter, Fußtippen: In 2 war der freie Fuß schon wieder ganz zurückgezogen, das Tippen zielte auf nichts.
+    Bild 2 ist jetzt Bild 1 mit gestrecktem Fuß: Ferse bleibt oben, die Spitze setzt auf dem Boden auf (Zeile 188).
+    Fuß ab Zeile 170 neu gezeichnet (Haut, Schatten hinten und unten wie am Schienbein, Umriss rundum)."""
+    b = bogen("aegypter")
+    c1 = b.get("fuss_tippen", 1)
+    haut, schatten, umriss = (215, 118, 67, 255), (190, 74, 47, 255), (24, 20, 37, 255)
+    links = [(170, 54), (175, 53), (179, 54), (183, 60), (187, 66), (188, 69)]
+    rechts = [(170, 62), (173, 64), (180, 70), (186, 75), (188, 76)]
+    n = c1.copy()
+    n[170:, 54:] = 0
+    fuss = np.zeros(n.shape[:2], bool)
+    for y in range(170, 189):
+        x0 = round(np.interp(y, [p[0] for p in links], [p[1] for p in links]))
+        x1 = round(np.interp(y, [p[0] for p in rechts], [p[1] for p in rechts]))
+        fuss[y, x0:x1 + 1] = True
+    hinten = fuss & ~np.roll(fuss, 2, axis=1)
+    unten = fuss & ~np.roll(fuss, -1, axis=0)
+    n[fuss] = haut
+    n[hinten | unten] = schatten
+    bereich = np.zeros_like(fuss)
+    bereich[169:, 52:] = True
+    rand = ndimage.binary_dilation(fuss, np.ones((3, 3), bool)) & ~fuss & bereich & (n[..., 3] == 0)
+    n[rand] = umriss
+    b.put("fuss_tippen", 2, n)
+
+
+def nr_1047():
+    """Schreiber, Schreiben: Bild 1 stand 2,40 s still, ohne Strich. Neues Bild 2 = Bild 1 mit dem Schreibrohr um
+    2 px nach rechts und 1 px nach unten (es läuft hinter die Fingerknöchel). Im langen Halt wechseln 1 und 2 alle
+    zwei bis drei Takte, das liest sich als kurze Striche."""
+    b = bogen("schreiber")
+    c = b.get("schreiben", 1)
+    n = c.copy()
+    stift = np.zeros(c.shape[:2], bool)
+    for y in range(97, 107):
+        for x in range(74, 90):
+            if c[y, x, 3] and int(c[y, x, :3].astype(int).sum()) < 200:
+                stift[y, x] = True
+    n[stift] = 0
+    for y, x in zip(*np.nonzero(stift)):
+        if n[y + 1, x + 2, 3] == 0:
+            n[y + 1, x + 2] = c[y, x]
+    (i,) = anhaengen(b, "schreiben", [n])
+    an = b.anim("schreiben")
+    halt = [1, 1, 1, i, i, 1, 1, i, i, i, 1, 1, i, i, 1, 1, 1, i, i, 1]
+    an["folge"] = [0, 0, 0] + halt + [0, 0, 0]
+
+
+def nr_1042():
+    """Philosoph, Schimpfen: Die Zwischenbilder 1 und 3 waren verwaschen (Haar, Bart, untere Hand in groben
+    Flecken). Kopf (Zeilen 8–63) und untere Hand (Zeilen 64–99) kommen jetzt aus dem Nachbar-Schlüsselbild
+    (1 aus 2, 3 aus 4, beide liegen deckungsgleich); die Zeigearme bleiben wie gezeichnet (x ab 124).
+    Der ausgestreckte Zeigearm in 3 steht einen Takt länger, 4 dafür einen kürzer."""
+    b = bogen("philosoph")
+    for z, q in ((1, 2), (3, 4)):
+        c, s = b.get("schimpfen", z), b.get("schimpfen", q)
+        c[8:64, 82:124] = s[8:64, 82:124]
+        c[64:100, 60:124] = s[64:100, 60:124]
+        b.put("schimpfen", z, c)
+    an = b.anim("schimpfen")
+    f = an["folge"]
+    k = f.index(3)
+    if f[k + 1] == 4:
+        an["folge"] = f[:k] + [3] + f[k:k + 1] + f[k + 1:]
+        an["folge"].remove(4)
+
+
+def nr_1017():
+    """Tourist, Hut fächeln: Der Hut stand 2,16 s still vor dem Gesicht, das las sich als Hutabnehmen. Zwei neue
+    Bilder kippen Hut und Unterarm um das Handgelenk (Zeile 68) nach außen und innen: geschert, oben ±3 px, unten 0,
+    damit keine Drehkanten entstehen. Im langen Halt wechseln Mitte, außen, Mitte, innen."""
+    b = bogen("tourist")
+    c = b.get("hut_faecheln", 1)
+    unten = 68
+    hut = np.zeros(c.shape[:2], bool)
+    for y in range(unten):
+        luecke = False
+        for x in range(56, c.shape[1]):
+            if not c[y, x, 3]:
+                luecke = True
+            elif luecke and x >= 68:
+                hut[y, x] = True
+    neu = []
+    for weite in (3, -3):
+        n = c.copy()
+        n[hut] = 0
+        for y, x in zip(*np.nonzero(hut)):
+            dx = int(round(weite * (unten - y) / unten))
+            if n[y, x + dx, 3] == 0:
+                n[y, x + dx] = c[y, x]
+        neu.append(n)
+    a, i = anhaengen(b, "hut_faecheln", neu)
+    an = b.anim("hut_faecheln")
+    halt = [1, 1, a, a, 1, 1, i, i, 1, 1, a, a, 1, 1, i, i, 1, 1]
+    f = an["folge"]
+    an["folge"] = f[:3] + halt + f[-4:]
