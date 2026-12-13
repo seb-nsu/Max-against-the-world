@@ -161,6 +161,7 @@ def auf_fuss(c, ref):
 
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+GANG_UNVERAENDERT = ("walk", "walk_alt")   # Gänge bleiben wie vor Stufe C (eigener Punkt, 13.12.)
 
 
 def quelle(name):
@@ -677,6 +678,8 @@ def nr_852():
     c0 = b.get("reden_pose", 0)
     rot, kontur = c0[206, 110].copy(), c0[203, 118].copy()
     for an, a in b.d["animationen"].items():
+        if an in GANG_UNVERAENDERT:
+            continue
         for i in range(a["bilder"]):
             c = b.get(an, i)
             if not ((c[203, 118] == kontur).all() and (c[204, 115:119, 3] == 0).all() and (c[205, 116] == kontur).all()
@@ -687,10 +690,10 @@ def nr_852():
             c[205, 116:118] = rot
             c[205, 118] = kontur
             b.put(an, i, c)
-    # Außerdem in allen Bildern (auch Gehen): einzelne Löcher im Schuh schließen, Schuhrot an leeren Nachbarn mit
-    # Kontur abschließen. walk_alt (alter Gang, im Spiel nicht mehr benutzt) bleibt unverändert.
+    # Außerdem in allen Bildern außer den Gängen: einzelne Löcher im Schuh schließen, Schuhrot an leeren Nachbarn mit
+    # Kontur abschließen.
     for an, a in b.d["animationen"].items():
-        if an == "walk_alt":
+        if an in GANG_UNVERAENDERT:
             continue
         for i in range(a["bilder"]):
             c = b.get(an, i)
@@ -714,152 +717,8 @@ def nr_852():
             sp = np.pad(schuh, 1)
             c[(c[..., 3] == 0) & (sp[:-2, 1:-1] | sp[2:, 1:-1] | sp[1:-1, :-2] | sp[1:-1, 2:])] = kontur
             b.put(an, i, c)
-    # Runde 7 (Sebastian nach Runde 6: Opas Hand ist immer noch nicht behoben, Beine und Oberkörper passen nicht
-    # zusammen, durch die Hosenfalten wirkt es doppelt). Ursache: Der Oberkörper war starr, die Hand ein Stempel ohne
-    # Arm, die Beine begannen weit vor dem hinteren Jackensaum, und im nahen Bein lag die Stand-Trennlinie der zwei
-    # Stand-Beine als zweite Linie neben dem Umriss. Neu aus einem Seiten-Render des 3D-Opa (Casual-Walk, Lage in
-    # quellen/stufe_c/render_opa_gang): Hüfte und Gesäß füllen den ganzen Saum, die Beine wechseln sich ab (nahes hell,
-    # fernes im Schatten dahinter), je Bein ein Umriss, eine kurze Knie-Falte und die Schattenkante hinten wie im
-    # Stand, Stand-Hausschuhe nach der Fußneigung gedreht. Die Hand kommt mit einem Ärmelende aus dem Saum und
-    # schwingt gegenläufig zum nahen Bein; der Oberkörper hebt und senkt sich zweimal je Doppelschritt.
-    _opa_gang_aus_render(b)
-
-OPA_HOSE, OPA_LINIE, OPA_UMRISS, OPA_SCHATTEN = (232, 183, 150), (24, 20, 37), (38, 43, 68), (194, 133, 105)
-
-
-
-
-
-
-
-
-OPA_SCHUH_LINKS = {196: 100, 197: 97, 198: 98, 199: 94, 200: 92, 201: 92, 202: 91, 203: 90, 204: 90, 205: 89,
-                   206: 89, 207: 89, 208: 90}
-
-
-def _opa_stand_schuh(idle):
-    """Stand-Hausschuh als Stempel (13×31): Zeilen 196–208 ab der Fersenkante, ohne Hosensaum. Die Trennlinie der zwei
-    im Stand übereinanderliegenden Schuhe (Spalte 107 unten, Zehenkante Zeile 204) wird Schuhrot, die vom Saum
-    verdeckte Fersenkappe (Zeilen 196–202 links) wird ergänzt."""
-    S = np.zeros((13, 31, 4), np.uint8)
-    for y, xl in OPA_SCHUH_LINKS.items():
-        for x in range(xl, 119):
-            if idle[y, x, 3] > 0:
-                S[y - 196, x - 88] = idle[y, x]
-    rot, sohle, umriss = (162, 38, 51, 255), (97, 22, 30, 255), (*OPA_UMRISS, 255)
-    for y in range(204, 208):
-        S[y - 196, 107 - 88] = rot if y < 207 else sohle
-    for x in range(101, 108):
-        if tuple(S[8, x - 88, :3]) == OPA_UMRISS:
-            S[8, x - 88] = rot
-    for y in range(196, 203):
-        for x in range(91, OPA_SCHUH_LINKS[y]):
-            if S[y - 196, x - 88, 3] == 0:
-                S[y - 196, x - 88] = rot
-        if S[y - 196, 2, 3] == 0:
-            S[y - 196, 2] = umriss
-    S[0, 2:OPA_SCHUH_LINKS[196] - 87] = umriss
-    return S
-
-
-
-
-GANG_RENDER_OPA = QUELLEN / "render_opa_gang"
-OPA_FERN, OPA_FERN_SCHATTEN = (139, 109, 90), (116, 79, 63)
-OPA_JACKE, OPA_JACKE_SCHATTEN = (184, 111, 80), (115, 62, 57)
-
-
-def _opa_hand_mit_aermel(idle):
-    """Stand-Hand (Zeilen 143–157 bis Spalte 94, rechts ein Umriss gegen die gleichfarbige Hose) mit vier Zeilen
-    Ärmelende darüber (Jacke, Schatten, Saumlinie). Spalte 0 des Stempels = Spalte 74 im Bild."""
-    hand = np.zeros((15, 24, 4), np.uint8)
-    for y in range(143, 158):
-        x0 = next(x for x in range(70, 100) if idle[y, x, 3] > 0)
-        hand[y - 143, x0 - 74:21] = idle[y, x0:95]
-        hand[y - 143, 21] = (*OPA_UMRISS, 255)
-    xs = np.nonzero(hand[0, :, 3] > 0)[0]
-    a, e = xs.min() - 1, xs.max() + 1
-    aermel = np.zeros((4, 24, 4), np.uint8)
-    for r in range(4):
-        aermel[r, a:e + 1] = (*(OPA_JACKE if r < 2 else OPA_JACKE_SCHATTEN), 255)
-        aermel[r, a] = aermel[r, e] = (*OPA_LINIE, 255)
-    aermel[3, a:e + 1] = (*OPA_LINIE, 255)
-    return np.concatenate([aermel, hand], 0)
-
-
-def _opa_beine(c, klassen, schuh, k_nah, k_fern):
-    """Beine aus den Render-Klassen: fernes Bein (dunkel) zuerst, dann das nahe. Je Bein Füllung, zwei Pixel
-    Schattenkante hinten, Umriss, eine kurze Falte in der Kniemitte, Stand-Hausschuh nach der Neigung gedreht.
-    Kleine abgetrennte Stücke des fernen Beins (zwischen den nahen Beinteilen) fallen weg."""
-    import render_gang as RG
-    k = klassen.copy()
-    sicht = (k == 4) | (k == 5)
-    lab, n = ndimage.label(sicht)
-    if n > 1:
-        gr = ndimage.sum(sicht, lab, range(1, n + 1))
-        for i, g in enumerate(gr, 1):
-            if g < 0.25 * gr.max():
-                k[lab == i] = 0
-    c = c.copy()
-    frei = c[..., 3] == 0
-    leer = np.zeros(k.shape + (4,), np.uint8)
-    fs = RG.schuh_lage(k == 5, RG.drehen(RG.dunkel(schuh), k_fern)) if (k == 5).sum() >= 25 else leer
-    ns = RG.schuh_lage(k == 3, RG.drehen(schuh, k_nah)) if (k == 3).sum() >= 25 else leer
-    fs, ns = RG.auf_boden([fs, ns], c.shape[0] - 1)
-    fern = None
-    for hose_m, s_bild, fuell, schatten in ((RG.glatt(k == 4), fs, OPA_FERN, OPA_FERN_SCHATTEN),
-                                            (RG.glatt(k == 2), ns, OPA_HOSE, OPA_SCHATTEN)):
-        darf, vorn = (frei, np.zeros_like(frei)) if fern is None else (frei | fern, fern)
-        sm = s_bild[..., 3] > 0
-        h = RG.bein_anschliessen(hose_m, sm) & darf
-        c[h] = (*fuell, 255)
-        for y in np.nonzero(h.any(1))[0]:
-            x0 = np.nonzero(h[y])[0].min()
-            c[y, x0 + 1:x0 + 3] = (*schatten, 255)
-        c[RG.rand(h)] = (*OPA_UMRISS, 255)
-        ys = np.nonzero(h.any(1))[0]
-        if len(ys) > 10:
-            yk = int(ys.min() + (ys.max() - ys.min()) * 0.5)
-            for dy in (0, 1, 2):
-                xs = np.nonzero(h[yk + dy])[0]
-                if len(xs) > 8:
-                    c[yk + dy, (xs.min() + xs.max()) // 2] = (*OPA_LINIE, 255)
-        s2 = sm & ~h & (darf | vorn)
-        c[s2] = s_bild[s2]
-        fern = h | s2
-    return c
-
-
-def _opa_gang_aus_render(b, saum=131):
-    import math
-    import sys
-    sys.path.insert(0, str(R / "tools" / "nacharbeit"))
-    import render_gang as RG
-    meta = json.loads((GANG_RENDER_OPA / "gang.json").read_text(encoding="utf-8"))["bilder"]
-    w0 = b.get("walk", 0)
-    torso = w0.copy()
-    torso[saum + 1:] = 0                                  # Oberkörper bis zur Saumlinie aus Gang-Bild 0
-    idle = b.get("idle", 0)
-    schuh = _opa_stand_schuh(idle)
-    hand = _opa_hand_mit_aermel(idle)
-    for i, m in enumerate(meta):
-        klassen = np.asarray(Image.open(GANG_RENDER_OPA / f"k_{i}.png"))
-        dy = m["heben"]
-        t = np.zeros_like(torso)
-        if dy < 0:
-            t[:dy] = torso[-dy:]
-        else:
-            t[dy:] = torso[:t.shape[0] - dy]
-        c = _opa_beine(t, klassen, schuh, m["k_nah"], m["k_fern"])
-        a = m["arm_grad"]
-        h = RG.rotsprite(hand, a * 0.5) if abs(a * 0.5) > 3 else hand
-        x0 = 74 + round(24 * math.sin(math.radians(a))) - (h.shape[1] - hand.shape[1]) // 2
-        y0 = saum + dy - 1
-        hm = h[..., 3] > 0
-        c[y0:y0 + h.shape[0], x0:x0 + h.shape[1]][hm] = h[hm]
-        tm = t[..., 3] > 0                                # Ärmelende steckt unter dem Saum
-        c[tm] = t[tm]
-        b.put("walk", i, c)
+    # Die Gänge (walk) bleiben wie vor Stufe C (Sebastian 13.12. 18:50 nach sieben Runden: Gänge zurück, eigener
+    # Punkt mit neuem Verfahren).
 
 
 def nr_203():
@@ -943,7 +802,6 @@ def nr_869():
     b.put("minka_umgarnen", 2, c)
 
 
-
 def _umschlag_wie_stand(c, behalten=4):
     rgb = c[..., :3]
     for farben, jeans in ((((90, 105, 136), (58, 68, 102)), (18, 78, 137)), (((54, 63, 81),), (10, 46, 82))):
@@ -986,7 +844,7 @@ def nr_862():
     # In Gang, Treppe hoch und Bohne war der Hosenumschlag bis zu 12 Pixel hoch statt 4 wie im Stand, der hintere
     # Schuh hatte eine braune Sohle. Je Spalte bleiben die untersten vier Umschlagpixel, darüber wird es Jeans
     # (vorn hell, hinten dunkel) mit einer Saumlinie; die braune Sohle (139,109,90) wird zum Sohlen-Schattenbeige.
-    for an in ("walk", "walk_alt", "treppe_walk", "bohne"):
+    for an in ("walk_alt", "treppe_walk", "bohne"):
         for i in range(b.anim(an)["bilder"]):
             b.put(an, i, _umschlag_wie_stand(b.get(an, i)))
     # Sebastian 13.12.: Die Schuhe hatten blaue Stellen. Sohle und Spitze waren in vielen Bildern hellblau-grau
@@ -1016,56 +874,8 @@ def nr_862():
             c = b.get(an, i)
             c[150:200] = quelle(f"862_{an}_{i}")
             b.put(an, i, c)
-    # Runde 7 (Sebastian nach Runde 6: an den Schuhen wirkt es immer noch wie mehrere Beine, die Hose hat keine Falten
-    # mehr). Ursache war der Aufbau selbst: Der Seitengang war ein Teile-Rig aus gedrehten Stand-Beinstücken; Falten
-    # drehten mit, Umschläge und Schuhe lagen ohne Tiefe übereinander. Die Beine sind jetzt neu aus einem Seiten-Render
-    # des 3D-Modells gemalt (render_gang.py, Lage aus quellen/stufe_c/render_max_gang): je Bein ein Umriss, Umschlag,
-    # zwei kurze Falten, der Stand-Schuh nach der Fußneigung gedreht, fernes Bein dunkel dahinter. Pulli, Arme und
-    # Kopf bleiben. Käsemann übernimmt das über nr_1288.
-    _max_gang_aus_render(b)
-
-
-JEANS_NAH, JEANS_FERN = (18, 78, 137), (10, 46, 82)
-
-
-GANG_RENDER = QUELLEN / "render_max_gang"
-MAX_HOODIE = (58, 68, 102)
-MAX_BEINFARBEN = [(18, 78, 137), (10, 46, 82), (90, 105, 136), (54, 63, 81), (38, 43, 68), (24, 20, 37),
-                  (14, 12, 22), (228, 59, 68), (162, 38, 51), (232, 183, 150), (194, 133, 105), (139, 109, 90),
-                  (192, 203, 220), (139, 155, 180), (116, 27, 36), (97, 22, 30), (136, 35, 40), (115, 62, 57),
-                  (69, 37, 34)]
-
-
-def _max_rumpf(c, y_ab=130):
-    """Max ohne Beine: unterhalb y_ab gehen alle Bein- und Schuhfarben weg, Pulli und sein Umriss bleiben,
-    ab Zeile 165 alles."""
-    import render_gang as RG
-    c = c.copy()
-    h = c.shape[0]
-    pulli = RG.ist(c, MAX_HOODIE)
-    linie = RG.ist(c, (38, 43, 68)) | RG.ist(c, (24, 20, 37)) | RG.ist(c, (14, 12, 22))
-    behalten = pulli | (linie & ndimage.binary_dilation(pulli, np.ones((3, 3), bool)))
-    behalten[:y_ab] = True
-    bein = np.zeros(c.shape[:2], bool)
-    for f in MAX_BEINFARBEN:
-        bein |= RG.ist(c, f)
-    weg = (c[..., 3] > 0) & ~behalten & (bein | (np.arange(h)[:, None] >= 165))
-    c[weg] = 0
-    return c
-
-
-def _max_gang_aus_render(b):
-    import sys
-    sys.path.insert(0, str(R / "tools" / "nacharbeit"))
-    import render_gang as RG
-    meta = json.loads((GANG_RENDER / "gang.json").read_text(encoding="utf-8"))["bilder"]
-    schuh = b.get("idle", 0)[184:200, 180:218]          # Stand-Schuh mit Umschlagkante
-    farben = (JEANS_NAH, JEANS_FERN, (90, 105, 136), (54, 63, 81))
-    for i, m in enumerate(meta):
-        klassen = np.asarray(Image.open(GANG_RENDER / f"k_{i}.png"))
-        rumpf = _max_rumpf(b.get("walk", i))
-        b.put("walk", i, RG.beine_malen(rumpf, klassen, schuh, m["k_nah"], m["k_fern"], farben))
-HOSE_UMRISS = ((38, 43, 68), (24, 20, 37), (14, 12, 22))
+    # Der Gang (walk) bleibt wie vor Stufe C (Sebastian 13.12. 18:50: Gänge zurück, eigener Punkt mit neuem
+    # Verfahren); Käsemann übernimmt ihn über nr_1288.
 
 
 def nr_807():

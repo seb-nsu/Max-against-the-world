@@ -1449,7 +1449,7 @@
    "bilder": 8,
    "ms": 60,
    "schleife": true,
-   "schritt_px": 80
+   "schritt_px": 72
   },
   "treppe_walk": {
    "von": 369,

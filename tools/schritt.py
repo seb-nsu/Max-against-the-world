@@ -49,9 +49,8 @@ FEST = {
     ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
                                      "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
                                      "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),
-    ("opa", "walk"): (90, "Prüffund 852 Runde 7 (13.12.2026): Gang neu aus dem Seiten-Render, der nahe Hausschuh "
-                          "steht in Bild 6 bis 2 und wandert dabei 53 px in 7 Bildern zurück (7,6 px je Bild, "
-                          "rund 90 px je Zyklus); vorher 50 für den alten Teile-Gang (Prüffund 823)"),
+    ("opa", "walk"): (50, "Prüffund 823 (12.12.2026): Standfuß wandert je Zyklus rund 50 px (Band-Messung 48, Codex 50–55); "
+                          "der frühere Wert 79 ließ den Fuß bei 55 px/s etwa 8 px vorrutschen"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
     ("leonidas", "rueckwaerts"): (96, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"),

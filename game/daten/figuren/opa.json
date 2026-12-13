@@ -37,7 +37,7 @@
    "bilder": 12,
    "ms": 120,
    "schleife": true,
-   "schritt_px": 90
+   "schritt_px": 50
   },
   "walk_alt": {
    "von": 24,
