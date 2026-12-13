@@ -683,6 +683,17 @@ def nr_63():
         _bilder[pfad] = (mode, np.asarray(Image.open(QUELLEN_GEMINI / f"63_{name}.png").convert("RGBA")).copy())
 
 
+def nr_138():
+    """Agora (Nr 138): Rechts neben dem Rednerpult hing der Toga-Saum von Cicero frei über dem Podest, weil das Pult
+    (Vordergrund) nur 56 px breit war. Die Seitenfläche des Pults wird um 10 px breiter (Spalte 40 wiederholt,
+    Kopf- und Fußplatte wachsen mit); das Pult steht damit tiefer und deckt den Saum. Rechteck in
+    tools/layout/welt-2.yaml auf 66 px Breite."""
+    pfad = "game/grafik/props/rednerpult_vorn.png"
+    a = bild(pfad)
+    neu = np.concatenate([a[:, :40], np.repeat(a[:, 40:41], 10, 1), a[:, 40:]], 1)
+    _bilder[pfad] = (_bilder[pfad][0], neu)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":

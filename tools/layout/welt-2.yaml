@@ -280,7 +280,7 @@ agora:
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
     muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [227, 306], schatten: false}   # Hut des Straßenmusikers
-    rednerpult: {bild: res://grafik/props/rednerpult_vorn.png, rect: [730, 176, 56, 65], baseline: 240}
+    rednerpult: {bild: res://grafik/props/rednerpult_vorn.png, rect: [730, 176, 66, 65], baseline: 240}   # Nr 138: 10 px breiter, deckt den Toga-Saum
   alias:
     tonne_mit_max: tonne
     saeule_mit_max: hohe_saeule_mit_adler
