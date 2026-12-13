@@ -113,3 +113,177 @@ def nr_1057():
                 if len(ys) < 12 and ys.min() >= b.H - 2:
                     c[lab == k] = 0
             b.put(an, i, c)
+
+
+K8 = np.ones((3, 3), bool)
+
+
+def _ist(c, f):
+    return (c[..., :3] == f).all(-1) & (c[..., 3] > 0)
+
+
+def _haut_wie_stand(c, mitte, licht, schatten, schatten_alt, umriss=(24, 20, 37), papier=None):
+    """Gestenbilder mit dunklerer Hautpalette an den Stand angleichen: der mittlere Hautton wird zum Lichtton des Stands,
+    braune Flächen, die überwiegend an Haut grenzen, werden zum Hautschatten des Stands (Holz bleibt braun). Mit papier
+    werden Lichtton-Flecken, die überwiegend an Papier grenzen, zu Papier (sonst läge nach dem Angleichen ein
+    Hautstreifen auf dem Blatt)."""
+    c = c.copy()
+    if papier is not None:
+        for _ in range(2):
+            frei = _ist(c, licht) & ~ndimage.binary_dilation(_ist(c, mitte))
+            lab, n = ndimage.label(frei)
+            for k in range(1, n + 1):
+                m = lab == k
+                rand = ndimage.binary_dilation(m, K8) & ~m
+                pr = (_ist(c, papier) & rand).sum()
+                if pr >= 3 and pr > 2 * (_ist(c, mitte) & rand).sum():
+                    c[m, :3] = papier
+    haut = _ist(c, mitte) | _ist(c, licht)
+    lab, n = ndimage.label(_ist(c, schatten_alt), K8)
+    for k in range(1, n + 1):
+        m = lab == k
+        rand = ndimage.binary_dilation(m, K8) & ~m
+        h = (haut & rand).sum()
+        if h >= max(1, 0.3 * rand.sum()) or h > 0.5 * (_ist(c, umriss) & rand).sum():
+            c[m, :3] = schatten
+    c[_ist(c, mitte), :3] = licht
+    return c
+
+
+BEAMTER_HAUT = dict(mitte=(228, 166, 114), licht=(232, 183, 150), schatten=(194, 133, 105), schatten_alt=(184, 111, 80),
+                    papier=(234, 212, 170))
+
+
+def nr_1028():
+    """Beamter 1, Gähnen: Hocker und Füße rückten drei Pixel nach links und waren anders gezeichnet, die Haut war in allen
+    Gestenbildern dunkler als im Stand. Jetzt steht das Gähnbild drei Pixel weiter rechts, Hocker und belasteter Fuß
+    kommen pixelgleich aus Bild 0, die Haut hat in Gähnen, Eindösen und Reden die Farben des Stands."""
+    b = bogen("beamter_1")
+    for an in ("gaehnen", "eindoesen", "reden_pose"):
+        for i in range(b.anim(an)["bilder"]):
+            c = b.get(an, i)
+            if _ist(c, BEAMTER_HAUT["mitte"]).sum() > 500:
+                b.put(an, i, _haut_wie_stand(c, **BEAMTER_HAUT))
+    a = b.get("gaehnen", 0)
+    s = schieben(b.get("gaehnen", 1), 3, 0)
+    braun = (184, 111, 80), (115, 62, 57)
+    umriss = (24, 20, 37)
+
+    def stuhl(c):
+        br = _ist(c, braun[0]) | _ist(c, braun[1])
+        anderes = (c[..., 3] > 0) & ~br & ~_ist(c, umriss)
+        return br | (_ist(c, umriss) & ndimage.binary_dilation(br, K8) & ~ndimage.binary_dilation(anderes, K8))
+
+    ys, ya = 95, 132
+    st0, st1 = stuhl(a), stuhl(s)
+    vorn1 = (s[..., 3] > 0) & ~st1
+    unten = np.zeros(a.shape[:2], bool)
+    unten[ys:] = True
+    n = s.copy()
+    m = unten & st0 & ~vorn1
+    n[m] = a[m]
+    m = unten & st1 & (a[..., 3] == 0) & ~st0
+    n[m] = 0
+    papier = _ist(s, (234, 212, 170))
+    papier = papier | (ndimage.binary_dilation(papier, K8) & _ist(s, umriss))
+    fuss = np.zeros_like(unten)
+    fuss[ya:, 45:85] = True
+    m = fuss & ~papier
+    n[m] = a[m]
+    b.put("gaehnen", 1, n)
+
+
+def nr_1039():
+    """Leonidas, Brüllen: Zwischen Kopf-Zurückwerfen und Handheben blitzte für 120 ms die Hüftstütze 0 auf. Die einzelne 0
+    zwischen 1 und 3 ist aus der Folge genommen, der Stand am Schluss bleibt."""
+    a = bogen("leonidas").anim("bruellen")
+    f = a["folge"]
+    for k in range(1, len(f) - 1):
+        if f[k - 1] == 1 and f[k] == 0 and f[k + 1] == 3:
+            a["folge"] = f[:k] + f[k + 1:]
+            break
+
+
+def _beine_nach(c, ziel, y0, yf, teilung):
+    """Beine in c unterhalb y0 so scheren, dass sie bei yf genau über den Füßen von ziel stehen; ab yf kommen die Füße
+    pixelgleich aus ziel. teilung trennt hinteres (links) und vorderes Bein (rechts)."""
+    n = c.copy()
+    n[y0:] = 0
+
+    def mitte(b, y, links):
+        xs = np.nonzero(b[y, :, 3] > 0)[0]
+        xs = xs[xs < teilung] if links else xs[xs >= teilung]
+        return (xs.min() + xs.max()) / 2
+
+    for links in (True, False):
+        dx_ziel = mitte(ziel, yf, links) - mitte(c, yf, links)
+        for y in range(y0, yf):
+            t = (y - y0) / (yf - y0)
+            dx = int(round(dx_ziel * (3 * t * t - 2 * t ** 3)))
+            zeile = c[y].copy()
+            if links:
+                zeile[teilung:] = 0
+            else:
+                zeile[:teilung] = 0
+            zeile = np.roll(zeile, dx, axis=0)
+            m = zeile[:, 3] > 0
+            n[y, m] = zeile[m]
+    n[yf:] = ziel[yf:]
+    return n
+
+
+def nr_1026():
+    """Archimedes, Grübeln und Kopfkratzen: In Bild 1 rückten die Füße zusammen (vorderer Fuß neun Pixel weiter links).
+    Jetzt stehen die Füße pixelgleich wie in Bild 0, die Beine darüber sind vom Saum bis zum Knöchel nachgeführt."""
+    b = bogen("archimedes")
+    for an in ("gruebeln", "kopf_kratzen"):
+        b.put(an, 1, _beine_nach(b.get(an, 1), b.get(an, 0), 148, 186, 58))
+
+
+def _linie(c, p0, p1, f, breite=1):
+    (y0, x0), (y1, x1) = p0, p1
+    k = max(abs(y1 - y0), abs(x1 - x0))
+    for i in range(k + 1):
+        y = round(y0 + (y1 - y0) * i / k)
+        x = round(x0 + (x1 - x0) * i / k)
+        c[y, x:x + breite] = (*f, 255)
+
+
+def nr_1025():
+    """Archimedes, Kopfkratzen: In Bild 1 war der Zirkel verschwunden und kam beim Rückweg unvermittelt wieder. Jetzt hält
+    die Hand hinter der Hüfte den Zirkel weiter: Gelenkkopf über der Faust, zwei dunkle Spitzen schräg nach unten."""
+    b = bogen("archimedes")
+    c = b.get("kopf_kratzen", 1)
+    d = (24, 20, 37)
+    holz = (115, 62, 57)
+    # Gelenkkopf links an der Faust
+    c[104:107, 19:22] = (*d, 255)
+    c[105, 20] = (*holz, 255)
+    # zwei Schenkel nach unten, leicht gespreizt
+    n = c.copy()
+    _linie(n, (107, 20), (122, 15), d)
+    _linie(n, (107, 21), (123, 21), d)
+    frei = c[..., 3] == 0
+    c[frei] = n[frei]
+    b.put("kopf_kratzen", 1, c)
+
+
+def _kleinteile(c, y_ab, x_ab, groesse=40):
+    lab, n = ndimage.label(c[..., 3] > 0, K8)
+    m = np.zeros(c.shape[:2], bool)
+    for k in range(1, n + 1):
+        ys, xs = np.nonzero(lab == k)
+        if len(ys) < groesse and ys.min() >= y_ab and xs.min() >= x_ab:
+            m |= lab == k
+    return m
+
+
+def nr_1027():
+    """Archimedes, Zirkel: Die mit dem Zirkel gezogene Bodenlinie aus Bild 2 zerfiel in Bild 3 zu abgerissenen Stücken
+    rechts vom Fuß. Jetzt liegt in Bild 3 dieselbe Linie an derselben Stelle wie in Bild 2."""
+    b = bogen("archimedes")
+    zwei, drei = b.get("zirkel", 2), b.get("zirkel", 3)
+    drei[_kleinteile(drei, 185, 85)] = 0
+    m = _kleinteile(zwei, 185, 100) & (drei[..., 3] == 0)
+    drei[m] = zwei[m]
+    b.put("zirkel", 3, drei)

@@ -368,7 +368,23 @@ def nr_919():
             figur = np.ones(c.shape[:2], bool)
             if an == "ruehren":
                 figur[136:, 108:] = False
-            b.put(an, i, _alwin_farben(c, figur))
+            c = _alwin_farben(c, figur)
+            if an == "ruehren":
+                c = _alwin_haar_hinten(c)
+            b.put(an, i, c)
+
+
+def _alwin_haar_hinten(c):
+    """Alwin ruehren: Das Haar am Hinterkopf unter der Mütze war dunkelblau gemalt (im Stand grau) und las sich wie
+    eine blau werdende Mütze (Sebastian 13.12.). Dunkelblaue Flächen oben am Kopf werden zum Haargrau des Stands; der
+    dunkelblaue Kessel unten bleibt."""
+    c = c.copy()
+    lab, n = ndimage.label(farbe(c, (58, 68, 102)), np.ones((3, 3), bool))
+    for k in range(1, n + 1):
+        ys, _ = np.nonzero(lab == k)
+        if ys.min() < 60 and ys.max() < 80:
+            c[lab == k, :3] = (139, 155, 180)
+    return c
 
 
 def _maklerin_kinn(b):
@@ -504,6 +520,68 @@ def nr_938():
 
 # ---------------------------------------------------------------- Maklerin
 
+def _maklerin_kopf(b):
+    """Maklerin: Gesicht im Stand, Sprechen und Gehen neu gezeichnet (Sebastian 13.12.: „genauer zeichnen, bei notieren
+    passt es“). Zwei Köpfe aus einer Gemini-Nachmalung nach dem Stand (Mund zu, Mund offen mit Zähnen): glatte
+    Kinnlinie, Auge hinter runder Brille wie in notieren. Je Bild wird der Kopf über den Abgleich mit dem Stand
+    versetzt (Atmen, Gehen) und der Kopf gewählt, dessen Mund dem bisherigen am nächsten ist."""
+    kopf_alt = {"zu": b.get("idle", 0)[0:50, 10:80].copy(), "offen": b.get("talk_alt", 0)[0:50, 10:80].copy()}
+    kopf_neu = {"zu": quelle("931_mk_kopf_zu"), "offen": quelle("931_mk_kopf_offen")}
+    ref = kopf_alt["zu"][5:31, 15:55]
+    ra = ref[..., 3] > 0
+    hoehe = 37
+    for an, a in b.d["animationen"].items():
+        if an == "reden_pose":
+            continue
+        for i in range(a["bilder"]):
+            if an == "notieren" and i > 0:
+                continue
+            c = b.get(an, i)
+            best = None
+            for dy in range(-4, 5):
+                for dx in range(-6, 7):
+                    t = c[5 + dy:31 + dy, 25 + dx:65 + dx]
+                    if t.shape != ref.shape:
+                        continue
+                    q = np.mean(np.any(t != ref, -1) & (ra | (t[..., 3] > 0)))
+                    if best is None or q < best[0]:
+                        best = (q, dy, dx)
+            if best[0] > 0.25:
+                continue
+            _, dy, dx = best
+            y0, x0 = max(0, dy), 10 + dx
+            stueck = c[y0:hoehe + dy, x0:x0 + 70]
+            mund = stueck[27 - (y0 - dy):35 - (y0 - dy), 30:50]
+
+            def abstand(k):
+                m = kopf_alt[k][27:35, 30:50]
+                return np.mean(np.any(m != mund, -1))
+            k = min(kopf_neu, key=abstand)
+            c[y0:hoehe + dy, x0:x0 + 70] = kopf_neu[k][y0 - dy:hoehe, :stueck.shape[1]]
+            # Kinnunterseite und Hals bis zum Kragen (rechts vom Kragen) ebenfalls aus dem neuen Kopf
+            c[hoehe + dy:44 + dy, x0 + 33:x0 + 62] = kopf_neu[k][hoehe:44, 33:62]
+            b.put(an, i, c)
+    # Reden: eigener, grob gezeichneter Kopf mit verzerrtem Kiefer; Versatz über die Haarfläche, Mund offen
+    haar = lambda x: (farbe(x, (139, 155, 180)) | farbe(x, (90, 105, 136)))[0:30]
+    h0 = haar(np.pad(kopf_neu["offen"], ((0, 0), (10, 0), (0, 0)))[:, :80])
+    for i in range(b.anim("reden_pose")["bilder"]):
+        c = b.get("reden_pose", i)
+        hc = haar(c)[:, :80]
+        best = max(((np.roll(np.roll(h0, dy, 0), dx, 1) & hc).sum() / max(1, (np.roll(np.roll(h0, dy, 0), dx, 1) | hc).sum()),
+                    dy, dx) for dy in range(-4, 5) for dx in range(-8, 9))
+        _, dy, dx = best
+        y0, x0 = max(0, dy), 10 + dx
+        n = c.copy()
+        n[y0:hoehe + dy, x0:x0 + 70] = kopf_neu["offen"][y0 - dy:hoehe, :70]
+        n[hoehe + dy:41 + dy, x0 + 33:x0 + 62] = kopf_neu["offen"][hoehe:41, 33:62]
+        # Hand oder Stift, die im alten Bild vor dem Kopfbereich lagen, bleiben vorn
+        vorn = np.zeros(c.shape[:2], bool)
+        vorn[:, x0 + 58:] = True
+        vorn &= c[..., 3] > 0
+        n[vorn] = c[vorn]
+        b.put("reden_pose", i, n)
+
+
 def nr_931():
     """Maklerin notieren: Die Stiftspitze stand 840 ms reglos auf dem Block, danach sprang die Hand für 140 ms in 0
     zurück und dann erst zur Brille. Die zweite Hälfte der Schreibpose ist jetzt ein neues Bild, in dem das Stiftende
@@ -511,6 +589,7 @@ def nr_931():
     from stufe_c import anhaengen
     b = bogen("maklerin")
     _maklerin_kinn(b)
+    _maklerin_kopf(b)
     # Gesicht in 1 und 2 war von graublauen Haarstrichen durchzogen (Sebastian 13.12.): Kopf neu (Gemini, nach dem
     # Stand), Körper bleibt. Bild 1 vor dem Anhängen, damit die neue Schreibpose denselben Kopf hat.
     for i, name in ((1, "931_maklerin_n1"), (2, "931_maklerin_n2")):
@@ -541,6 +620,9 @@ def nr_931():
 
 # ---------------------------------------------------------------- Grimmzahn
 
+KINN_960 = 66
+
+
 def nr_960():
     """Grimmzahn protest: Beim Heben des Schilds (1, 2) wurden Knie und Stiefel fast einfarbig dunkel (andere Hosenfarbe,
     keine Faltenzeichnung). Beine und Stiefel kommen jetzt in 1 und 2 aus 0; der Hosenbund darüber bekommt die
@@ -562,10 +644,29 @@ def nr_960():
             kopf &= (s[..., 3] > 0) & ~farbe(s, (139, 155, 180))
             ys, xs = np.nonzero(kopf)
             c[ys - 2, xs] = s[ys, xs]
+            # Hand und Stiel pixelgleich aus 0 (Stiel gestreift, Fingerlinien dunkel), um 5 px nach rechts und 6 px
+            # nach oben an den gestreckten Arm gesetzt (Sebastian 13.12.: Halter und Hand wechselten die Farbe)
+            alt = np.zeros(c.shape[:2], bool)
+            alt[55:, 99:] = True
+            alt &= (c[..., 3] > 0) & ~farbe(c, (214, 198, 160)) & ~farbe(c, (234, 212, 170))
+            alt[:66] &= ~ndimage.binary_dilation(farbe(c, (214, 198, 160)), np.ones((3, 3), bool))[:66]
+            c[alt] = 0
+            block = np.zeros(c.shape[:2], bool)
+            block[63:112, 93:117] = True
+            block &= s[..., 3] > 0
+            ys, xs = np.nonzero(block)
+            c[ys - 6, xs + 5] = s[ys, xs]
             # Schildtafel in der Farbe des Stands (war heller)
             c[farbe(c, (234, 212, 170)) & (np.arange(b.H)[:, None] < 70)] = (214, 198, 160, 255)
         else:
             c[:ab] = q[:ab]
+            # Gesicht oberhalb der Hand pixelgenau aus dem Stand (Helm sitzt 2 px tiefer)
+            kopf = np.zeros(c.shape[:2], bool)
+            kopf[44:KINN_960, 47:80] = True
+            kopf[60:68, 40:47] = True
+            kopf &= (s[..., 3] > 0) & ~farbe(s, (139, 155, 180))
+            ys, xs = np.nonzero(kopf)
+            c[ys + 2, xs] = s[ys, xs]
         c[ab:, 34:94] = s[ab:, 34:94]
         bund = np.zeros(c.shape[:2], bool)
         bund[105:ab, 34:94] = True
