@@ -771,6 +771,28 @@ def nr_869():
         b.put("minka_umgarnen", i, c)
 
 
+
+def _umschlag_wie_stand(c, behalten=4):
+    rgb = c[..., :3]
+    for farben, jeans in ((((90, 105, 136), (58, 68, 102)), (18, 78, 137)), (((54, 63, 81),), (10, 46, 82))):
+        m = np.zeros(c.shape[:2], bool)
+        for f in farben:
+            m |= (rgb == f).all(-1)
+        m[:140] = False
+        schuh = (rgb == (228, 59, 68)).all(-1) | (rgb == (136, 35, 40)).all(-1) | (rgb == (162, 38, 51)).all(-1)
+        m &= ndimage.binary_dilation(schuh, np.ones((31, 11), bool))     # nur der Umschlag über dem Schuh, kein Pulli
+        for x in range(c.shape[1]):
+            ys = np.nonzero(m[:, x])[0]
+            if len(ys) > behalten:
+                for y in ys[:-behalten]:
+                    c[y, x, :3] = jeans
+                c[ys[-behalten] - 1, x, :3] = (38, 43, 68)
+    sohle = (rgb == (139, 109, 90)).all(-1)
+    sohle[:150] = False
+    c[sohle, :3] = (194, 133, 105)
+    return c
+
+
 def nr_862():
     """Max bohne: Der abgestellte Eimer schwebte in 0–3 zwölf Pixel über Max' Sohlenlinie; ab dem Knien (4) stand er
     auf dem Boden. Der Eimer aus Bild 0 rutscht in 0–3 auf die Bodenlinie; verdeckte Teile von Max bleiben vorn. Nach
@@ -788,6 +810,13 @@ def nr_862():
             if y + 12 < b.H and (c[y + 12, x, 3] == 0 or m[y + 12, x]):
                 c[y + 12, x] = alt[y, x]
         b.put("bohne", i, c)
+    # Runde 3 (Sebastian: in Bewegung sehen Schuhe und Hosenlänge anders aus als im Stand; 1288 Beine wirken dick):
+    # In Gang, Treppe hoch und Bohne war der Hosenumschlag bis zu 12 Pixel hoch statt 4 wie im Stand, der hintere
+    # Schuh hatte eine braune Sohle. Je Spalte bleiben die untersten vier Umschlagpixel, darüber wird es Jeans
+    # (vorn hell, hinten dunkel) mit einer Saumlinie; die braune Sohle (139,109,90) wird zum Sohlen-Schattenbeige.
+    for an in ("walk", "walk_alt", "treppe_walk", "bohne"):
+        for i in range(b.anim(an)["bilder"]):
+            b.put(an, i, _umschlag_wie_stand(b.get(an, i)))
     # Sebastian 13.12.: Die Schuhe hatten blaue Stellen. Sohle und Spitze waren in vielen Bildern hellblau-grau
     # (192,203,220 / 139,155,180) statt im Sohlenbeige des Stands; nahe am Schuhrot werden sie Beige bzw. Beigeschatten.
     # Bild 10 (Wasserstrahl am Fuß) bleibt.
@@ -1224,7 +1253,7 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"]:
+        if name not in k.d["animationen"] or name == "walk":     # walk baut nr_1288 (Umhang schwingt nach)
             continue
         bilder = []
         for i, c in enumerate(neu):
