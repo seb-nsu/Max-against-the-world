@@ -160,6 +160,27 @@ def auf_fuss(c, ref):
     return schieben(c, x2 - x1, u2 - u1)
 
 
+QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+
+
+def quelle(name):
+    """Zelle aus quellen/stufe_c (Gemini-Nachmalung, auf Zellgröße, Palette und Fußlinie zurückgerechnet)."""
+    return np.asarray(Image.open(QUELLEN / f"{name}.png").convert("RGBA")).copy()
+
+
+def kopf_behalten(neu, alt, bis=60):
+    """Kopf aus dem alten Bild über das nachgemalte legen (Gesicht bleibt pixelgenau wie gezeichnet)."""
+    ka, kn = _kopf(alt, bis), _kopf(neu, bis)
+    dy, dx = [int(round(v)) for v in np.mean(np.nonzero(kn), axis=1) - np.mean(np.nonzero(ka), axis=1)]
+    weg = ndimage.binary_dilation(kn, iterations=2)
+    weg[bis:] = False
+    neu = neu.copy()
+    neu[weg & ~farbe(neu, (58, 68, 102))] = 0
+    ys, xs = np.nonzero(ka)
+    neu[ys + dy, xs + dx] = alt[ys, xs]
+    return umriss_schliessen(krumen_weg(neu))
+
+
 def bereich(c, x0, y0, x1, y1):
     m = np.zeros(c.shape[:2], bool)
     m[y0:y1, x0:x1] = True
@@ -169,43 +190,16 @@ def bereich(c, x0, y0, x1, y1):
 # ---------------------------------------------------------------- Max, Pixel und Prolog
 
 def nr_820():
-    """Max barfuß: Der ferne Fuß war in Erdbraun gemalt und las sich als Schuh. Seine Haut eine Palettenstufe
-    heller (Schattenton der nahen Haut). In 1 und 5 beugt die Zehenspitze des abhebenden Fußes leicht nach vorn."""
+    """Max barfuß: Der ferne Fuß war in Erdbraun gemalt und las sich als Schuh, die Füße waren formlose Keile.
+    Sebastian 13.12.: „barfuß ist der Lauf noch etwas komisch und die Füße“. Füße aller 8 Bilder neu (Gemini auf
+    dem Bildstreifen des Laufs: Ferse, Gewölbe, Knöchel, Zehen; Aufsetzen mit der Ferse, Abdruck über die Zehen),
+    eingepasst auf Palette und Umriss, Jeans und Knöchelansatz bleiben. Die Zeilen 140–199 kommen aus
+    quellen/stufe_c/820_barfuss_<i>.png."""
     b = bogen("max")
     for i in range(b.anim("barfuss")["bilder"]):
         c = b.get("barfuss", i)
-        unten_m = np.zeros(c.shape[:2], bool)
-        unten_m[150:] = True
-        c = umfaerben(c, {(139, 109, 90): (194, 133, 105), (116, 79, 63): (184, 111, 80)}, unten_m)
+        c[140:200] = quelle(f"820_barfuss_{i}")
         b.put("barfuss", i, c)
-    for i in (1, 5):
-        c = b.get("barfuss", i)
-        _zehen_vor(c)
-        b.put("barfuss", i, c)
-
-
-def _zehen_vor(c):
-    """Die beiden untersten Zeilen der tiefsten Spitze (abhebender Fuß, nicht der Standfuß) einen Pixel nach vorn."""
-    haut = np.zeros(c.shape[:2], bool)
-    for f in ((232, 183, 150), (194, 133, 105), (184, 111, 80)):
-        haut |= farbe(c, f)
-    lab, n = ndimage.label(ndimage.binary_dilation(haut, iterations=1) & (c[..., 3] > 0))
-    best = None
-    for k in range(1, n + 1):
-        ys, xs = np.nonzero(lab == k)
-        if len(ys) < 20:
-            continue
-        # der abhebende Fuß steht schräg: seine Höhe ist größer als beim flachen Standfuß
-        h = ys.max() - ys.min()
-        if best is None or h > best[0]:
-            best = (h, k)
-    if best is None:
-        return
-    m = lab == best[1]
-    ys, xs = np.nonzero(m)
-    tief = ys.max()
-    spitze = m & (np.arange(c.shape[0])[:, None] >= tief - 2)
-    c[:] = umriss_schliessen(verschieben(c, spitze, 1, -1))
 
 
 def nr_830():
@@ -522,6 +516,203 @@ def nr_859():
     b.put("suchlauf", 1, c)
 
 
+def nr_834():
+    """Max wackeln: Aus dem ruhigen Stand (1) ging es ohne Vorstufe in die Ein-Bein-Haltung. Bild 1 neu (Gemini aus
+    Bild 1 und 2, Freigabe stufe-c-gemini): die hintere Ferse hebt ab, der nahe Arm hebt sich zum Ausgleich; der Kopf
+    bleibt aus dem alten Bild."""
+    b = bogen("max")
+    alt = b.get("wackeln", 1)
+    b.put("wackeln", 1, kopf_behalten(quelle("834_wackeln_1"), alt))
+
+
+def auf_boden(c, boden):
+    return schieben(c, 0, boden - fusspunkt(c)[0])
+
+
+def nr_829():
+    """Pixel tragen: Der Schwanz stand in 3 fast senkrecht und lag in 4 sofort wieder waagerecht. In 3 jetzt nur
+    leicht angehoben (Gemini, nur der Schwanz übernommen; Körper und Beine bleiben)."""
+    b = bogen("pixel")
+    c, g = b.get("tragen", 3), quelle("829_tragen_3")
+    feld = np.zeros(c.shape[:2], bool)
+    feld[:80, :] = True
+    c[feld] = 0
+    c[feld & (g[..., 3] > 0)] = g[feld & (g[..., 3] > 0)]
+    b.put("tragen", 3, krumen_weg(c))
+
+
+def nr_838():
+    """Pixel gezogen: Aus 550 ms Ducken lag der Kater im nächsten Takt lang gestreckt in der Luft. Neues Bild dazwischen
+    (Gemini): Hinterpfoten und Schwanz noch am Boden, Kopf und Vorderkörper schon in Zugrichtung gestreckt."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "gezogen", [auf_boden(quelle("838_gezogen_1b"), 102)])
+    b.anim("gezogen")["folge"] = [1, 1, 1, 1, k, 2, 2, 2, 2]
+
+
+def nr_868():
+    """Pixel ohrfeige: Aus der Schlaghaltung in der Luft ging es direkt in den ruhigen Sitz. Neues Landebild (Gemini):
+    Vorderkörper tief, die Schlagpfote neben der Standpfote."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "ohrfeige", [auf_boden(quelle("868_ohrfeige_2b"), 102)])
+    b.anim("ohrfeige")["folge"] = [0, 1, 2, 2, 2, 1, k, k, 3, 3, 3, 0]
+
+
+def nr_870():
+    """Pixel aufstehen: In 3 stand keine Pfote auf der Bodenlinie (2 px zu hoch), der Schwanz sprang von tief hinten
+    steil nach oben. Bild 3 neu (Gemini): Hinterpfote trägt, Schwanz auf halber Höhe."""
+    b = bogen("pixel")
+    b.put("aufstehen", 3, auf_boden(quelle("870_aufstehen_3"), 102))
+
+
+def nr_872():
+    """Pixel kabel: In 2 hing nur ein Stecker unter dem Kinn, das lange Kabel aus 1 war weg. Bild 2 neu (Gemini):
+    der Stecker bleibt an derselben Maulseite, das Kabel läuft über die Brust zum Boden nach links unten."""
+    b = bogen("pixel")
+    b.put("kabel", 2, auf_boden(quelle("872_kabel_2"), 102))
+
+
+def nr_875():
+    """Pixel haare: Die losen Büschel hingen beim Schütteln fest am Fell, danach lag plötzlich ein Haufen am Boden.
+    In 2 bleibt ein Büschel hinter dem Rücken in der Luft, in 3 sinkt es tiefer Richtung Haufen (Stelle aus 4)."""
+    b = bogen("pixel")
+    vier = b.get("haare", 4)
+    # Haufen in 4: kleine Fläche links am Boden, getrennt vom Kater
+    lab, n = ndimage.label(vier[..., 3] > 0, structure=np.ones((3, 3), bool))
+    groesse = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+    haufen = lab == (int(np.argsort(groesse)[-2]) + 1) if n > 1 else None
+    hy, hx = (np.mean(np.nonzero(haufen), axis=1).astype(int) if haufen is not None else (98, 40))
+    bueschel = np.array([[0, 1, 1, 0], [1, 2, 2, 1], [0, 1, 1, 1]])
+    farben = {1: (38, 43, 68, 255), 2: (192, 203, 220, 255)}
+    for i, (y, x) in ((2, (52, hx + 14)), (3, (74, hx + 6))):
+        c = b.get("haare", i)
+        for dy in range(3):
+            for dx in range(4):
+                v = bueschel[dy, dx]
+                if v and c[y + dy, x + dx, 3] == 0:
+                    c[y + dy, x + dx] = farben[v]
+        b.put("haare", i, c)
+
+
+def nr_1272():
+    """Max/Käsemann fernbedienung_druecken: Die Fernbedienung war in der waagerechten Hand nur ein Strich. Jetzt ein
+    durchgehender dunkler Gerätekörper (3 px hoch) vor den Fingern mit hellem Tastenpunkt; der Käsemann übernimmt es
+    über kaesemann_nachziehen()."""
+    b = bogen("max")
+    c = b.get("fernbedienung_druecken", 1)
+    x0, x1, y0, y1 = 250, 264, 69, 74
+    c[y0:y1, x0:x1] = (24, 20, 37, 255)
+    c[y0 + 1:y1 - 1, x0 + 1:x1 - 1] = (58, 68, 102, 255)
+    c[y0 + 2, x1 - 5] = (192, 203, 220, 255)
+    b.put("fernbedienung_druecken", 1, c)
+
+
+def nr_856():
+    """Max haende_ansehen: In 1 verdickte sich die dunkle Linie an Auge, Haaransatz und Kapuzensaum unvermittelt. Kopf
+    und Kapuze aus 2 (feinere Zeichnung) jetzt auch in 1; Hände und Blickrichtung des Körpers bleiben."""
+    b = bogen("max")
+    eins, zwei = b.get("haende_ansehen", 1), b.get("haende_ansehen", 2)
+    eins[:62] = zwei[:62]   # Kopf und Kapuze oberhalb der Hände sind in beiden Bildern gleich gestellt
+    b.put("haende_ansehen", 1, eins)
+
+
+PULLI = [(58, 68, 102), (38, 43, 68)]
+HAAR = (115, 62, 57)
+PULLI_HELL = (90, 105, 136)
+HAUT = (232, 183, 150)
+HAUT_WARM = (228, 166, 114)      # Hautton der Bilder aus vom_boden_aufstehen
+
+
+def _farbmaske(c, farben):
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= (c[..., :3] == f).all(-1) & (c[..., 3] > 0)
+    return m
+
+
+def pulli_flecken(c, farben=((HAAR, 0.3, 60),), bis_unter_kapuze=45):
+    """Haarbraune Reste auf Kapuze und Schultern (aus aufgesetzten Köpfen) bekommen die Pullifarbe ihrer Nachbarn.
+    Ein Fleck zählt nur, wenn er im oberen Pullibereich liegt (bis 45 Zeilen unter der Kapuzenkante), ringsum
+    überwiegend an Pulli grenzt, höchstens zu 30 % an den Hintergrund, mindestens 3 px von Haut entfernt ist (Brauen,
+    Schläfen) und kein langer dünner Strich ist."""
+    c = c.copy()
+    pulli = _farbmaske(c, PULLI)
+    if not pulli.any():
+        return c, 0
+    fuellung = _farbmaske(c, PULLI[:1])          # Pulli-Grundton; der dunkle Ton ist zugleich Umriss in den Haaren
+    if not fuellung.any():
+        return c, 0
+    oben = int(np.nonzero(fuellung.any(1))[0].min())
+    haut_nah = ndimage.binary_dilation(_farbmaske(c, [HAUT, HAUT_WARM]), np.ones((7, 7), bool))
+    leer = c[..., 3] == 0
+    fleck = np.zeros(pulli.shape, bool)
+    region = ndimage.binary_fill_holes(ndimage.binary_closing(fuellung, np.ones((7, 7), bool)))
+    for farbe, anteil, maxg in farben:
+        fm = _farbmaske(c, [farbe])
+        dicht = ndimage.uniform_filter(fm.astype(float), 5) > 0.5     # mitten im Haarschopf
+        kand = fm & ~haut_nah & ~dicht
+        lab, n = ndimage.label(kand, structure=np.ones((3, 3)))
+        for i, sl in enumerate(ndimage.find_objects(lab), 1):
+            if sl[0].start > oben + bis_unter_kapuze:
+                continue
+            comp = lab == i
+            g = int(comp.sum())
+            if g > maxg:
+                continue
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if max(h, w) >= 10 and g <= 2.5 * max(h, w):
+                continue
+            ring = ndimage.binary_dilation(comp, np.ones((3, 3), bool)) & ~comp
+            r = int(ring.sum())
+            rr = c[ring][:, :3].astype(int)
+            if ((rr[:, 0] > 150) & (rr[:, 1] > 110) & (rr[:, 2] < 90)).any():   # Käsemann-Maskenband
+                continue
+            innen = (region & comp).sum() / g >= 0.5
+            if r and (innen or (fuellung & ring).sum() / r >= anteil) and (leer & ring).sum() <= 0.3 * r:
+                fleck |= comp
+    if not fleck.any():
+        return c, 0
+    # Farbe: häufigste Pullifarbe in der Nachbarschaft, von außen nach innen auffüllen
+    offen = fleck.copy()
+    while offen.any():
+        rand = offen & ndimage.binary_dilation(~offen & pulli, np.ones((3, 3), bool))
+        if not rand.any():
+            break
+        for y, x in np.argwhere(rand):
+            fenster = c[max(0, y - 2):y + 3, max(0, x - 2):x + 3]
+            pm = _farbmaske(fenster, PULLI) & ~offen[max(0, y - 2):y + 3, max(0, x - 2):x + 3]
+            werte = [tuple(v) for v in fenster[pm][:, :3]]
+            c[y, x, :3] = max(set(werte), key=werte.count)
+        offen &= ~rand
+        pulli = _farbmaske(c, PULLI) & ~offen
+    return c, int(fleck.sum())
+
+
+# Ausnahmen: Haar in der Kapuze (liegend), Speerschaft, Kornsack, Fernbedienung/Handy/Löffel/Bohnen in der Hand,
+# Brauen und Brillen dicht am Gesicht (am 13.12. Bild für Bild durchgesehen)
+PULLI_OHNE = {"fallen", "katapult", "speer", "mit_kornsack", "fernbedienung_schuetteln", "erstarren", "handy",
+              "bohne", "kochloeffel", "melken", ("vom_sofa_aufstehen", 7), ("heisser_sand", 2), ("talk_hand", 1)}
+
+# Bilder mit hellgrauen Sprenkeln mitten im Pulli (Sebastian zu 841/842)
+HELLE_SPRENKEL = {("kapsel_aussteigen", 0), ("kapsel_einsteigen", 1)}
+
+
+def pulli_flecken_alle(fid):
+    """Sebastian 13.12.: braune Flecken (860, 866, 840, 855) und helle Flecken (841, 842) auf dem Pulli, in allen
+    Max- und Käsemann-Bildern bereinigt (nach kaesemann_nachziehen, damit nachgearbeitete Käsemann-Gesten bleiben)."""
+    b = bogen(fid)
+    gesamt = 0
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if an in PULLI_OHNE or (an, i) in PULLI_OHNE:
+                continue
+            farben = ((HAAR, 0.3, 60),) + (((PULLI_HELL, 0.5, 8),) if (an, i) in HELLE_SPRENKEL else ())
+            neu, n = pulli_flecken(b.get(an, i), farben, 45 if len(farben) == 1 else 200)
+            if n:
+                b.put(an, i, neu)
+                gesamt += n
+    return gesamt
+
+
 KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith("nr_") and callable(f)}
 
 def kaesemann_nachziehen():
@@ -574,6 +765,7 @@ if __name__ == "__main__":
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
     kaesemann_nachziehen()
+    print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():
         b.speichern()
     print("Korrekturen:", ", ".join(f"Nr {n}" for n in sorted(KORREKTUREN)), "| Bögen:", ", ".join(sorted(_bogen)))
