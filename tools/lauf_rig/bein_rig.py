@@ -24,7 +24,7 @@ Konfiguration (Pfade relativ zur Konfiguration), Beispiele unter tools/lauf_rig/
   {"achse": [[x0,y0],[x1,y1]], "breite"} für schräge Teile, "schuh": {"zeilen", "spalten", "gelenk"},
   "rumpf_bis", "loeschen", "beinfarbe"/"beinzone", "behalten", "behalten_ohne_bein", "gesaess",
   "hinter_beinen", "kante_schliessen", "bein_farben", "schuh_farben", "ober_farben", "unter_farben",
-  "umriss", "dicke_ober", "dicke_unter", "dicke_saum", "fern_dunkel", "rand", "fuss_faktor", "zentrieren",
+  "umriss", "dicke_ober", "dicke_unter", "dicke_saum", "schuh_vorn", "fern_dunkel", "rand", "fuss_faktor", "zentrieren",
   "ausschlag", "symmetrisch", "schwingen",
   aus den Figuren-Kopien: "rumpf_bild" (vorbereitetes Körperbild), "bein_bild" (Textur für Schenkel und Schuh),
   "farbe_loeschen" {"zone", "farben"}, "bein_loeschen" {"zone", "farben", "umriss", "kleid"},
@@ -367,8 +367,11 @@ def bein(winkel, hx, hy, dunkel, grund=None):
     ro = k["dicke_ober"] / 2; ru = k["dicke_unter"] / 2; rs = k.get("dicke_saum", k["dicke_unter"]) / 2
     kx, ky = kapsel(rgba, (hx, hy), o, OB["laenge"], ro, (ro + ru) / 2, T_OBER, dunkel)
     fx = kx + math.sin(u) * UN["laenge"]; fy = ky + math.cos(u) * UN["laenge"]
-    schuh(rgba, f, (fx, fy), dunkel, grund)
+    if not k.get("schuh_vorn"):
+        schuh(rgba, f, (fx, fy), dunkel, grund)
     kapsel(rgba, (kx, ky), u, UN["laenge"], (ro + ru) / 2, rs, T_UNTER, dunkel)
+    if k.get("schuh_vorn"):            # Schuh über dem Hosensaum (weite Hose, deren Saumrundung sonst den Schuh deckt)
+        schuh(rgba, f, (fx, fy), dunkel, grund)
     m = rgba[..., 3] > 0
     ring = ndimage.binary_dilation(m, KREUZ) & ~m
     rgba[ring] = (*UM, 255)
