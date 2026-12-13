@@ -614,6 +614,24 @@ def nr_815():
         b.put(an, 1, f)
 
 
+def nr_800():
+    """Opa suchen (Nr 800): vom Stand ging es ohne Zwischenbild auf alle viere und zurück. Neu: tiefes Bücken mit
+    hängender Hand (Gemini, Quelle quellen/opa_beuge/beuge.png, Füße per Bodenabgleich auf den Stand) als Bild 2,
+    hin und zurück. Die Animation zieht auf freie Zellen ab 104; Bild 1 bleibt das Knien (Nr 851 räumt es auf)."""
+    b = bogen("opa")
+    z0, z1 = b.get("suchen", 0), _lose_teile_weg(b.get("suchen", 1))
+    q = np.asarray(Image.open(R / "tools/nacharbeit/quellen/opa_beuge/beuge.png").convert("RGBA"))
+    c = np.zeros_like(z0)
+    c[b.H - q.shape[0]:, 26:26 + q.shape[1]] = q
+    rechts = int(np.nonzero(c[..., 3].any(0))[0].max())
+    c = _verschieben(c, min(_boden_dx(z0, c), b.W - 3 - rechts))     # Kopf bleibt im Bild
+    a = b.anim("suchen")
+    a["von"], a["bilder"] = 104, 3
+    for i, z in enumerate((z0, z1, c)):
+        b.put("suchen", i, z)
+    a["folge"] = [0, 0, 2, 2, 1, 1, 1, 1, 2, 2, 0, 0]
+
+
 def nr_801():
     """Opa zuendkapsel_hoch (Nr 801): Bild 1 blickte nach links, Bild 0 nach rechts; der Wechsel drehte ihn um.
     Bild 1 spiegeln und die Mitte der Füße auf die von Bild 0 stellen."""

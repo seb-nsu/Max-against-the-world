@@ -179,17 +179,21 @@
    ]
   },
   "suchen": {
-   "von": 78,
-   "bilder": 2,
+   "von": 104,
+   "bilder": 3,
    "ms": 140,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    2,
     1,
     1,
     1,
     1,
+    2,
+    2,
     0,
     0
    ]
