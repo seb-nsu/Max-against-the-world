@@ -2,14 +2,15 @@
 malt die Hosenbeine aus einem schmalen Streifen nach und sah dadurch anders aus als der Stand. Hier bleiben Hose
 und Hausschuh pixelgenau aus dem Stand: das Hosenbein (Zeilen huefte..saum) wird je Bild um die Hüfte geschert,
 der Schuh fährt mit dem Saum mit, das Schwungbein hebt sich etwas (ganzes Bein nach oben, oben verdeckt die Weste).
-Das ferne Bein ist dasselbe Bein, abgedunkelt und leicht nach hinten versetzt. Der Oberkörper bleibt stehen und
-sinkt bei gespreizten Beinen um 1 Pixel.
+Das ferne Bein ist dasselbe Bein, abgedunkelt und leicht nach hinten versetzt. Im Schwung knickt das Knie ein (der
+Unterschenkel hängt zurück), der Oberkörper sinkt bei gespreizten Beinen weich ab.
 
 Eingabe <ordner>/konfig.json, Abschnitt "scher": {"huefte": Zeile, "saum": letzte Hosenzeile, "schuh": [x0, y0, x1, y1]
 des nahen Schuhs im Stand, "schuh_frei": [[x, y bis], …] Spalten ab x bis Zeile y gehören nicht zum Schuh,
 "bein_frei": [[x, y ab], …] dasselbe für das Hosenbein, "trennlinie": [[y, x], …] Kontur zwischen nahem und
 fernem Bein im Stand (rechts davon fällt weg; das ferne Bein ist das abgedunkelte nahe),
-"ausschlag": px am Saum, "heben": px, "fern_dx": px, "fern_dunkel": Faktor, "bilder": n}.
+"ausschlag": px am Saum, "heben": px, "knie": Zeile, "knick": px (Unterschenkel im Schwung zurück),
+"federn": px (Oberkörper bei gespreizten Beinen tiefer), "fern_dx": px, "fern_dunkel": Faktor, "bilder": n}.
 Schreibt <ordner>/gehen_scher.png (n Zellen in Standgröße nebeneinander).
 
 Aufruf: python3 tools/lauf_rig/scher_gang.py <ordner>/konfig.json
@@ -57,17 +58,20 @@ def main():
         lagen = []
         for seite, phase in (("fern", math.pi), ("nah", 0.0)):
             off = s["ausschlag"] * math.sin(p + phase)                  # Saum vor (+) oder zurück (−)
-            heben = int(round(s["heben"] * max(0.0, math.cos(p + phase))))   # Schwungbein: Fuß wandert nach vorn
-            lagen.append((seite, off, heben))
-        for seite, off, heben in lagen:
+            schwung = max(0.0, math.cos(p + phase))                     # Schwungbein: Fuß wandert nach vorn
+            heben = int(round(s["heben"] * schwung))
+            knick = s.get("knick", 0) * schwung                           # Unterschenkel hängt im Schwung zurück
+            lagen.append((seite, off, heben, knick))
+        kn = s.get("knie", sy)
+        for seite, off, heben, knick in lagen:
             schicht = np.zeros_like(st)
             for y in range(hy, sy + 1):
-                dx = int(round(off * (y - hy) / (sy - hy)))
+                dx = int(round(off * (y - hy) / (sy - hy) - (knick * (y - kn) / (sy - kn) if y > kn else 0)))
                 zeile = np.roll(bein[y], dx, axis=0)
                 ziel = y - heben
                 m = zeile[:, 3] > 0
                 schicht[ziel][m] = zeile[m]
-            dxs = int(round(off))
+            dxs = int(round(off - knick))
             sch = np.roll(np.roll(schuh, dxs, axis=1), -heben, axis=0)
             m = sch[..., 3] > 0
             schicht[m] = sch[m]
@@ -77,7 +81,7 @@ def main():
                 schicht[..., :3] = (schicht[..., :3] * s["fern_dunkel"]).astype(np.uint8)
             m = schicht[..., 3] > 0
             bild[m] = schicht[m]
-        federn = 1 if abs(math.sin(p)) >= 0.5 else 0      # Beine gespreizt: Oberkörper 1 px tiefer
+        federn = int(round(s.get("federn", 1) * math.sin(p) ** 2))   # Beine gespreizt: Oberkörper tiefer, weich
         r = np.roll(rumpf, federn, axis=0)
         m = r[..., 3] > 0
         bild[m] = r[m]
