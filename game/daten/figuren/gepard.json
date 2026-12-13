@@ -46,9 +46,10 @@
   },
   "rennen": {
    "von": 8,
-   "bilder": 8,
-   "ms": 60,
-   "schleife": true
+   "bilder": 4,
+   "ms": 80,
+   "schleife": true,
+   "schritt_px": 32
   },
   "hinlegen": {
    "von": 16,

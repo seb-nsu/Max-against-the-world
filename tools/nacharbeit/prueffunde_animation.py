@@ -1815,6 +1815,27 @@ def nr_1198():
         b.put("walk", i, c)
 
 
+def nr_1193():
+    """Gepard rennen: Die gemalten Galoppbilder hatten keine durchgehende Beinfolge (Pfoten sprangen, Vorder- und
+    Hinterbeine tauschten ohne Übergang). Neu: vier Galopp-Phasen aus einem Gemini-Posenbogen (quellen/gepard/
+    galopp_1..4.png, auf die Palette des Bogens gerundet) in der Reihenfolge gestreckte Flugphase, Vorderpfote setzt
+    auf, gesammelt, Hinterpfoten stoßen ab. Stirnband an derselben Stelle, Flugphase 8 px über dem Boden."""
+    b = bogen("gepard")
+    folge = [(2, 96), (3, 104), (4, 104), (1, 104)]
+    for i, (n, boden) in enumerate(folge):
+        q = np.asarray(Image.open(R / f"tools/nacharbeit/quellen/gepard/galopp_{n}.png").convert("RGBA"))
+        rot = (q[..., 0] > 180) & (q[..., 1] < 90) & (q[..., 2] < 120) & (q[..., 3] > 0)
+        x0 = 169 - int(np.nonzero(rot)[1].max())
+        y0 = boden - (q.shape[0] - 1)
+        c = np.zeros((b.H, b.W, 4), np.uint8)
+        xa, xb = max(0, x0), min(b.W, x0 + q.shape[1])
+        c[y0:y0 + q.shape[0], xa:xb] = q[:, xa - x0:xb - x0]
+        b.put("rennen", i, c)
+    for i in range(4, 8):
+        b.put("rennen", i, np.zeros((b.H, b.W, 4), np.uint8))
+    b.anim("rennen").update(bilder=4, ms=80)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
