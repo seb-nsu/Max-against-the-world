@@ -1,0 +1,10 @@
+{"stand": "stand.png", "winkel": "../../clips/max_gang.json", "zyklus": [5, 32], "bilder": 8,
+ "huefte": [62, 124], "huefte_fern_dx": -4,
+ "ober": {"zeilen": [124, 160], "spalten": [48, 80], "laenge": 36},
+ "unter": {"zeilen": [160, 194], "spalten": [48, 80], "laenge": 34},
+ "schuh": {"zeilen": [192, 210], "spalten": [48, 92], "gelenk": [62, 196]},
+ "rumpf_bis": 123, "zentrieren": "voll", "ausschlag": 0.7, "fuss_faktor": 0.6, "fern_dunkel": 0.62,
+ "rand": 16, "ms": 100,
+ "bein_farben": [[132, 91, 61], [136, 94, 61], [106, 62, 47], [117, 77, 48], [84, 43, 30], [120, 80, 48], [135, 92, 59], [94, 52, 39], [18, 3, 3], [126, 85, 54], [132, 89, 57]],
+ "schuh_farben": [[225, 130, 171], [244, 188, 161], [176, 83, 139], [37, 3, 15], [18, 3, 3], [189, 135, 141], [31, 7, 5], [52, 8, 37]],
+ "umriss": [38, 43, 68], "dicke_ober": 24, "dicke_unter": 20, "dicke_saum": 19}

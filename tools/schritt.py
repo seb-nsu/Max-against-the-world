@@ -39,7 +39,18 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
-    ("opa", "walk"): (79, "im Spiel geprüft: 55 px/s, Füße halten (12 Bilder zu 120 ms)"),
+    ("sitcom_vater", "walk"): (48, "Prüffund 1218 (13.12.2026): breitere Hose und Hausschuh aus dem Stand, gleicher Gang "
+                                   "wie vorher; Sebastian fand das Schritttempo mit 48 gut, die Band-Messung liefert "
+                                   "mit dem neuen Schuh 40"),
+    ("sitcom_vater", "walk_leer"): (48, "wie walk (Vater ohne Keksdose, Prüffund 1218)"),
+    ("dr_werbepause", "rennen"): (204, "Prüffund 1187 (13.12.2026): Lauf-Rig rennen_meshy, Standfuß nach dem Clip "
+                                       "rund 204 px je Zyklus; das Blatt schaut nach links, die Band-Messung "
+                                       "greift nur gespiegelt und schwankt bei flachen Sohlen (120 bis 128)"),
+    ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
+                                     "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
+                                     "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),
+    ("opa", "walk"): (50, "Prüffund 823 (12.12.2026): Standfuß wandert je Zyklus rund 50 px (Band-Messung 48, Codex 50–55); "
+                          "der frühere Wert 79 ließ den Fuß bei 55 px/s etwa 8 px vorrutschen"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
     ("leonidas", "rueckwaerts"): (96, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (96 px)"),
@@ -53,14 +64,19 @@ FEST = {
     # Beine bei walk_speed 110 mit etwa 45 ms je Bild laufen (statt 70 ms), nahe am Takt des Seitengangs (30 ms)
     ("pixel", "gehen_vorn"): (40, "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2)"),
     ("pixel", "gehen_hinten"): (40, "Weg nach hinten: wie gehen_vorn (CX-2)"),
+    ("pixel_ziege", "gehen"): (70, "Prüffund 1410, Sebastian 12.12.: der schnelle Takt (30 ms) passte nicht, der langsame "
+                                  "schon; 80 ms je Bild bei Pixels 110 px/s, die kurzen Beine gleiten dabei etwas"),
     # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
     # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
-    ("max", "gehen_vorn"): (72, "Weg nach vorn: wie walk, damit langsame Wege die Beine verlangsamen"),
+    ("max", "gehen_vorn"): (58, "Weg nach vorn: neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
+                             "zu schnell); senkrecht gilt 0,4 × 150 px/s (CQFigur.TIEFE_TEMPO), 58 px halten Beinfaktor 1"),
     ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
     ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
                                      "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
-    ("max_kaesemann", "gehen_vorn"): (72, "wie Max"),
+    ("max_kaesemann", "gehen_vorn"): (58, "wie Max"),
     ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
+    ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
+    ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
 }
 GRENZE = 0.15

@@ -33,15 +33,17 @@ EINBAU = {
     # Teile-Rig mit dem Meshy-Rennclip (tools/lauf_rig/figuren/toadi, Streifen „rennen2“)
     "toadi": [("walk", LR / "toadi" / "rennen2.png", 8, 75, True)],
     "kommissar": [("walk", LR / "kommissar" / "gehen2.png", 8, 100, True)],
-    "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen2.png", 8, 110, True)],
+    # Prüffund 1217 (13.12.): ohne Querlinie unter der Weste, je Fuß ein Pantoffel (schuh_muster)
+    # sitcom_vater walk kommt seit 13.12.2026 aus tools/lauf_rig/scher_gang.py (prueffunde_animation nr_1218), nicht aus gehen3
+    "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen3.png", 8, 110, True)],
     # Stand schaut nach links: Rig auf dem gespiegelten Stand, Bilder einzeln zurückgespiegelt
-    "dr_werbepause": [("rennen", LR / "dr_werbepause" / "rennen2_links.png", 8, 80, True)],
+    "dr_werbepause": [("rennen", LR / "dr_werbepause" / "rennen3_links.png", 8, 80, True)],
     # Rollt auf Rädern (R5-AN-65): Roll-Streifen aus tools/grafik_w3/hausmeister_rollen.py als Gang
     # Finale (PF-F06/F07): Oma mit „elderly shaky walk“, Mutter mit „walking woman“
     "oma": [("walk", LR / "oma" / "gehen2.png", 8, 120, True)],
     "mutter": [("walk", LR / "mutter" / "gehen2.png", 8, 95, True)],
     # Zeldina im Finale (PF-F14, Kleid ohne Umzugskarton): Rig aus Zeldinas Welt-1-Rig, Clip „casual walk“
-    "zeldina_finale": [("walk", LR / "zeldina_finale" / "gehen2.png", 8, 100, True)],
+    "zeldina_finale": [("walk", LR / "zeldina_finale" / "gehen3.png", 8, 100, True)],
     # Welt 2 (PC-Liste Zeile 24, R5-AN-68): Leonidas tritt vor dem Wurf rückwärts aus der Bahn. Rückwärts = sein
     # Gang (Clip max_gang) in umgekehrter Bildfolge, so stehen die Füße beim Rückwärtsgehen fest (4.12., Sebastian:
     # der Clip „step back“ als Schleife rutschte)

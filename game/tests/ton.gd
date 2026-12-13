@@ -215,11 +215,16 @@ func _lippensync(klang) -> void:
 	var zu_ok := true
 	var sprite: Sprite2D = max_fig.get_node("Sprite2D")
 	var ende := Time.get_ticks_msec() + 4000
+	# Die Figur setzt ihr Bild im eigenen _process, also mit der Stufe des Vorbilds.
+	# Geprüft wird darum nur, wenn die Stufe schon im Bild davor 0 war (kein Wechsel-Bild).
+	var vorher := -1
 	while klang._stimme.playing and Time.get_ticks_msec() < ende:
 		await process_frame
 		var st: int = klang.mundstufe(schluessel)
 		gesehen[st] = true
-		if st == 0 and max_fig.get_node("AnimationPlayer").assigned_animation.begins_with("talk"):
+		var stabil := st == 0 and vorher == 0
+		vorher = st
+		if stabil and max_fig.get_node("AnimationPlayer").assigned_animation.begins_with("talk"):
 			zu_ok = zu_ok and sprite.frame in [int(max_stufen[0][0]), int(max_stufen[1][0])]
 
 	max_fig.mund_ohne_text_ende()

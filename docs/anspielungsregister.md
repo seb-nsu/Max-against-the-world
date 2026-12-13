@@ -4,7 +4,7 @@ Fundstellen aller erkennbaren Anspielungen im Skript, mit Zugänglichkeit und ei
 
 **Vor der Steam-Seite:** Die Reihen mit F oder T (57 Stück) gehen zusammen mit dem Markencheck und der Anwaltsstunde für Figurenliste und Titel ([03-produktion.md](03-produktion.md)) durch. Neu gegenüber der Namenstabelle sind vor allem Zitate, Titel und Szenen: Hei-ho, „Die spinnen …“ und der Passierschein, die Römer-Szenen nach „Das Leben des Brian“, Walk like an Egyptian, „Video Killed the Radio Star“, „Ich habe gesprochen“, „Es ist gefährlich, allein zu gehen“, der Kuchen, Gedankentrick und Hologramm, das Handtuch, Glücksrad, Wetten, dass..?, Dschungelcamp, Stranger Things, The Ring und die Superhelden in Kapitolis.
 
-Neue Anspielungen im Skript hier nachtragen (Stelle als Abschnitt.Skriptzeile, wie unten erklärt).
+Neue Anspielungen im Skript hier nachtragen (Stelle als Abschnitt.Skriptzeile, wie unten erklärt). Anspielungen, die nur im Bild stecken, stehen am Ende als „Grafik“ mit Abschnitt und Raum.
 
 Jede Stelle nennt Abschnitt und aktuelle Skriptzeile. P und S stehen für Prolog und Standardantworten, 1–4 für die Welten, Z1–Z3 für die Rückkehren, F und A für Finale und Abspann. UI verweist auf die Zeile in der Laufzeit-CSV. Gleiche Motive sind zusammengefasst. Die Zuordnungen der ersten 95 Reihen sind im historischen Register **schon bekannt**, hier mit den heutigen Fundstellen und einer eigenen Einschätzung. Genreverwandtschaften ohne erkennbaren Einzelbeleg bleiben beim Konzept.
 
@@ -130,3 +130,5 @@ Jede Stelle nennt Abschnitt und aktuelle Skriptzeile. P und S stehen für Prolog
 | A.694 | Heureka in der Badewanne | Archimedes-Legende | B | G |
 | 4.767 | Transport in Fernsehgenres | Stay Tuned, Motiv laut Konzept | Z | M |
 | F.561 | Bastel-Onkel in der Puppenstube | Kinderfernsehen der 1970er, konkrete Sendung unsicher | Z | G |
+| Grafik P (Dachboden, Opa) | Erfinder mit Strubbelhaar und Fliegerbrille | Doc Brown (Zurück in die Zukunft), laut Konzept gemischt mit Professor Bienlein | Z | M |
+| Grafik 1 (Thronsaal) | Zackenthron | Eiserner Thron (Game of Thrones), aber ohne Schwerter | Z | M |

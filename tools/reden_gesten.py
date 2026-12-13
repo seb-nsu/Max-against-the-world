@@ -29,6 +29,7 @@ REDEGESTEN = {
     # Welt 1
     "alwin": ["kochbuch"],
     "goblin_1": ["reden_pose", "pickel"],
+    "grimmzahn": ["talk_geste"],  # Prüffund 252: Faust, Daumen, Schild heben (Streik-Geste „protest“ bleibt Handarbeit)
     "goblin_2": ["reden_pose", "gaehnen"],
     "humbert": ["reden_pose", "polieren"],
     "schmied": ["reden_pose", "schweiss_abwischen"],

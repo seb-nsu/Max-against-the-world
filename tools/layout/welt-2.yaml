@@ -94,9 +94,10 @@ thronsaal_ramses:
   licht: "#f2e2cc"            # Raumlicht für die Figuren (Review 17.11., X-02)
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/fackel.png, bilder: 8, pos: [1170, 126], fps: 9}   # W1-B70
-    # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text,
-    # steht (idle, die ersten 4 von 8 Bildern des Figurenbogens), der blaue bleibt rechts
-    - {art: bild, bild: res://grafik/figuren/faecherwedler_gelb.png, bilder: 18, nur: 4, fps: 3, pos: [842, 284], skala: 0.87, figur: true}
+    # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text, der blaue
+    # bleibt rechts. Fächelt Ramses zu (Prüffund 1014, 12.12.): faecheln des blauen Wedlers, Kopftuch gelb
+    # (tools/nacharbeit/prueffunde_animation.py nr_1014), Fußpunkt wie zuvor
+    - {art: bild, bild: res://grafik/ambiente/faecherwedler_gelb_faecheln.png, bilder: 8, fps: 9, pos: [842, 284], skala: 0.87, figur: true}
   hintergrund: res://grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png
   tiefe: 0.85
   laufbereich: [[8, 292], [1272, 292], [1272, 356], [8, 356]]
@@ -279,7 +280,7 @@ agora:
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
     muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [227, 306], schatten: false}   # Hut des Straßenmusikers
-    rednerpult: {bild: res://grafik/props/rednerpult_vorn.png, rect: [730, 176, 56, 65], baseline: 240}
+    rednerpult: {bild: res://grafik/props/rednerpult_vorn.png, rect: [730, 176, 66, 65], baseline: 240}   # Nr 138: 10 px breiter, deckt den Toga-Saum
   alias:
     tonne_mit_max: tonne
     saeule_mit_max: hohe_saeule_mit_adler
@@ -397,9 +398,6 @@ hafen_syrakus:
     - {art: bild, bild: res://grafik/ambiente/moewe_fliegt.png, bilder: 5, weg: [[-20, 62], [320, 34], [660, 10]], tempo: 34, fps: 8, pause: [8, 20]}   # W2-B16
     - {art: bild, bild: res://grafik/ambiente/moewe_pfahl.png, bilder: 6, pos: [51, 167], baseline: 201, fps: 6, ablauf: einmalig, ruhe_sichtbar: true, pause: [10, 25]}   # W2-B17
     - {art: bild, bild: res://grafik/ambiente/hafenarbeiter.png, bilder: 8, weg: [[352, 180], [372, 154], [386, 132]], tempo: 9, ausblenden: 8, fps: 8, pause: [15, 35]}   # W2-B18, den Pfad hinauf
-    - {art: bild, bild: res://grafik/ambiente/tintenfisch.png, bilder: 6, pos: [268, 205], baseline: 206, an: Tintenfass, fps: 7}   # W2-B19, solange er im Netz hängt
-  vordergrund:                  # Steg, Pfähle und Sanduhr vor Segelschiff und Ruderboot (Wasser und Himmel durchsichtig)
-    vor_dem_meer: {bild: res://grafik/ambiente/hafen_vor_dem_meer.png, rect: [0, 85, 340, 130], baseline: 200}
   hintergrund: res://grafik/hintergruende/w2_bg_hafen_syrakus_v02.png
   tiefe: 0.75
   laufbereich: [[8, 215], [560, 215], [575, 245], [620, 245], [632, 300], [632, 356], [8, 356]]
@@ -411,21 +409,22 @@ hafen_syrakus:
     von_grabhuegel: [372, 240]
   figuren:
     faehrmann: [205, 258]          # neben dem Steg, die Fähre dahinter bleibt sichtbar
-  vordergrund:
-    faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [118, 178], skala: 0.75, schatten: false}
+  vordergrund:                  # Steg, Pfähle und Sanduhr vor Segelschiff, Ruderboot und Fähre (Wasser und Himmel durchsichtig)
+    vor_dem_meer: {bild: res://grafik/ambiente/hafen_vor_dem_meer.png, rect: [0, 85, 340, 130], baseline: 200}
+    faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [66, 195], baseline: 190, skala: 0.75, schatten: false}   # Sebastian 12.12.: lag auf dem Steg; jetzt hinter dem Steg, die Planken verdecken den Rumpf unten
     sanduhr: {bild: res://grafik/props/syrakus_sanduhr_vorn.png, rect: [56, 92, 44, 172], baseline: 262}   # Sanduhr und Tafel vor der Fähre
   alias:
     sanduhr: sanduhr_syrakus
     tintenfisch_aus_dem_netz: tintenfass
     tintenfisch: tintenfass
   hotspots:
-    faehre: {rect: [0, 165, 170, 40], gehe: [100, 250], name: Fähre}
-    meer: {rect: [0, 120, 160, 45], gehe: [100, 250], name: Meer}
+    faehre: {rect: [0, 130, 140, 50], gehe: [100, 250], name: Fähre}   # Prüffund 793: Fähre liegt tiefer am Steg
+    meer: {rect: [0, 100, 170, 30], gehe: [100, 250], name: Meer}   # über der Fähre
     fischernetze: {rect: [160, 95, 160, 120], gehe: [240, 250], name: Fischernetze}
     amphoren_am_kai: {rect: [390, 170, 135, 55], gehe: [455, 250], name: Amphoren}
     sanduhr_syrakus: {rect: [58, 92, 40, 160], gehe: [110, 262], name: Sanduhr}
   props:
-    tintenfass: {rect: [255, 182, 25, 22], gehe: [262, 250]}
+    tintenfass: {rect: [244, 182, 45, 40], gehe: [262, 250]}   # Sebastian 12.12.: liegt im Netz (Gemini, tools/nacharbeit/quellen/hafen)
   ausgaenge:
     werkstatt: {rect: [520, 110, 120, 130], gehe: [590, 255], id: gasse_zur_werkstatt, name: Gasse zur Werkstatt}
     grabhuegel: {rect: [335, 100, 75, 80], gehe: [372, 232], id: pfad_zum_grabhuegel, name: Pfad zum Grabhügel}

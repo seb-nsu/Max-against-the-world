@@ -135,8 +135,9 @@ const RUHE := {
 const WARTEN := {
 	"gerd_glueck":
 	[{gesten = ["praesentieren", "preisschild"], raum = "gluecksrad", abstand = [15.0, 30.0]}],
+	# Die Keksdose zerspringt in R3 (Nr 1218): danach kein Streicheln mehr
 	"sitcom_vater":
-	[{gesten = ["dose_streicheln"], raum = "sitcom_kueche", abstand = [15.0, 35.0]}],
+	[{gesten = ["dose_streicheln"], raum = "sitcom_kueche", vor = "R3", abstand = [15.0, 35.0]}],
 	"sitcom_mutter":
 	[{gesten = ["augen_verdrehen"], raum = "sitcom_kueche", abstand = [20.0, 40.0]}],
 	"sitcom_sohn":

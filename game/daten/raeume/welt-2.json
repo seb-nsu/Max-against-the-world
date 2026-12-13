@@ -750,10 +750,9 @@
     },
     {
      "art": "bild",
-     "bild": "res://grafik/figuren/faecherwedler_gelb.png",
-     "bilder": 18,
-     "nur": 4,
-     "fps": 3,
+     "bild": "res://grafik/ambiente/faecherwedler_gelb_faecheln.png",
+     "bilder": 8,
+     "fps": 9,
      "pos": [
       842,
       284
@@ -2513,7 +2512,7 @@
      "rect": [
       730,
       176,
-      56,
+      66,
       65
      ],
      "baseline": 240
@@ -4072,12 +4071,23 @@
    },
    "tiefe": 0.75,
    "vordergrund": {
+    "vor_dem_meer": {
+     "bild": "res://grafik/ambiente/hafen_vor_dem_meer.png",
+     "rect": [
+      0,
+      85,
+      340,
+      130
+     ],
+     "baseline": 200
+    },
     "faehre": {
      "bild": "res://grafik/props/krokodil_faehre.png",
      "pos": [
-      118,
-      178
+      66,
+      195
      ],
+     "baseline": 190,
      "skala": 0.75,
      "schatten": false
     },
@@ -4215,18 +4225,6 @@
       15,
       35
      ]
-    },
-    {
-     "art": "bild",
-     "bild": "res://grafik/ambiente/tintenfisch.png",
-     "bilder": 6,
-     "pos": [
-      268,
-      205
-     ],
-     "baseline": 206,
-     "an": "Tintenfass",
-     "fps": 7
     }
    ],
    "figuren": [
@@ -4246,9 +4244,9 @@
      "name_key": "UI_OBJ_FAEHRE",
      "rect": [
       0,
-      165,
-      170,
-      40
+      130,
+      140,
+      50
      ],
      "gehe": [
       100,
@@ -4262,9 +4260,9 @@
      "name_key": "UI_OBJ_MEER",
      "rect": [
       0,
-      120,
-      160,
-      45
+      100,
+      170,
+      30
      ],
      "gehe": [
       100,
@@ -4394,10 +4392,10 @@
      "script_name": "Tintenfass",
      "name_key": "UI_OBJ_TINTENFASS",
      "rect": [
-      255,
+      244,
       182,
-      25,
-      22
+      45,
+      40
      ],
      "gehe": [
       262,

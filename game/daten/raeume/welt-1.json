@@ -128,7 +128,7 @@
    ],
    "marker": {
     "start": [
-     430,
+     380,
      320
     ],
     "von_taverne": [
@@ -3822,11 +3822,11 @@
    ],
    "marker": {
     "start": [
-     20,
+     60,
      192
     ],
     "von_dorfplatz": [
-     20,
+     60,
      192
     ],
     "von_zauberwald": [
@@ -3854,7 +3854,7 @@
      330
     ]
    },
-   "tiefe": 0.4,
+   "tiefe": 0.58,
    "effekte": [
     {
      "art": "glitzern",
@@ -4395,12 +4395,12 @@
    ],
    "marker": {
     "start": [
-     30,
-     300
+     150,
+     315
     ],
     "von_trollbruecke": [
-     30,
-     300
+     150,
+     315
     ],
     "tor": [
      324,
@@ -5970,7 +5970,7 @@
      250
     ]
    },
-   "tiefe": 0.6,
+   "tiefe": 0.7,
    "vordergrund": {
     "streik_goblin_1": {
      "bild": "res://grafik/props/streik_goblin_1.png",
@@ -7840,11 +7840,11 @@
    ],
    "marker": {
     "start": [
-     120,
+     107,
      290
     ],
     "von_abstellkammern": [
-     120,
+     107,
      290
     ]
    },

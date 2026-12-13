@@ -73,7 +73,7 @@ gluecksrad:
     - {art: ausschnitt, rect: [105, 8, 430, 84], bewegung: glanz, tempo: 0.5, breite: 30, schwelle: 0.9, dunkel: 1.0}   # 9.12.: Lauflicht: Birnen glimmen bernsteinfarben, das Band schaltet sie weiß an
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
   marker:
-    start: [320, 300]   # Codex-Tiefenreview 05.12.: alle Ankunftsmarker vorher y=330, 26 px unter der Lauffläche
+    start: [295, 300]   # Prüffund 29/32: frei vor dem Pult, Gerd dahinter
     von_testbild: [62, 296]
     von_sitcom_kueche: [320, 300]
     von_savanne: [320, 300]
@@ -82,7 +82,7 @@ gluecksrad:
     von_werbespot_set: [320, 300]
     von_empfang: [320, 300]
   figuren:
-    gerd_glueck: [300, 298]
+    gerd_glueck: [375, 298]
     troedel_experte: [585, 300]
   hotspots:
     gluecksrad: {rect: [100, 110, 145, 170], gehe: [170, 295]}
@@ -239,7 +239,7 @@ spukhaus_keller:
     - {art: bild, bild: 'res://grafik/ambiente/w4_roehrenfernseher.png', bilder: 4, pos: [323, 213], fps: 8}   # W4-B27: Röhrenfernseher rauscht
     - {art: bild, bild: 'res://grafik/ambiente/w4_lampenflackern.png', bilder: 4, pos: [320, 84], fps: 5}   # W4-B47: Glühbirne flackert
   marker:
-    start: [320, 330]
+    start: [195, 330]   # Prüffund 35: vor der Kellertreppe, Geist, Fernseher und Kassette frei
     von_friedhof: [470, 304]
     von_spukhaus_halle: [110, 288]
   figuren:
@@ -341,12 +341,12 @@ fondue_fabrik:
     - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
     - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
-    start: [320, 330]
+    start: [180, 330]   # Prüffund 37: links vor den Bottichen
     von_kapitolis: [600, 300]
   figuren:
-    super_siegfried: [375, 300]
+    super_siegfried: [360, 300]
     fledermann: [445, 296]
-    wonder_wilma: [520, 300]
+    wonder_wilma: [530, 300]
     fabrikarbeiter: [598, 300]
   hotspots:
     suchscheinwerfer: {rect: [160, 0, 115, 65], gehe: [220, 290]}
@@ -452,7 +452,7 @@ kellerarchiv:
     - {art: ausschnitt, rect: [208, 170, 226, 150], bewegung: brummen, senkrecht: false, pause: [5.0, 10.0], dauer: 0.8}   # W4-B51: die Presse ruckt
     - {art: blinzeln, pos: [348.5, 139], groesse: [15, 16], farbe: '#a39684', pause: [2.5, 6.0]}   # W4-B51: das Auge blinzelt
   marker:
-    start: [320, 330]
+    start: [455, 330]   # Prüffund 34: rechts neben dem Behälter am Fuß der Treppe
     von_empfang: [560, 300]
   hotspots:
     auge: {rect: [340, 140, 30, 40], gehe: [330, 316]}
@@ -484,7 +484,7 @@ zappmanns_studio:
   tiefe: 0.85
   laufbereich: [[100, 294], [560, 294], [600, 320], [636, 356], [4, 356], [4, 310]]
   marker:
-    start: [320, 330]
+    start: [355, 330]   # Prüffund 39: Lücke zwischen Wettkandidat und Zappmann
     von_empfang: [70, 306]
   figuren:
     zappmann: [450, 306]

@@ -37,7 +37,7 @@
    "bilder": 12,
    "ms": 120,
    "schleife": true,
-   "schritt_px": 79
+   "schritt_px": 50
   },
   "walk_alt": {
    "von": 24,
@@ -66,6 +66,10 @@
     5,
     6,
     7,
+    4,
+    5,
+    6,
+    3,
     2,
     1,
     0
@@ -175,17 +179,21 @@
    ]
   },
   "suchen": {
-   "von": 78,
-   "bilder": 2,
+   "von": 104,
+   "bilder": 3,
    "ms": 140,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    2,
     1,
     1,
     1,
     1,
+    2,
+    2,
     0,
     0
    ]

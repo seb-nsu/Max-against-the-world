@@ -98,7 +98,7 @@ walk_to_point = Vector2(-16, 98)
 [node name="Markers" type="Node2D" parent="." unique_id=128221402]
 
 [node name="Start" parent="Markers" unique_id=319387991 instance=ExtResource("12_wyslj")]
-position = Vector2(320, 330)
+position = Vector2(355, 330)
 
 [node name="VonEmpfang" parent="Markers" unique_id=882459596 instance=ExtResource("13_8c3ar")]
 position = Vector2(70, 306)

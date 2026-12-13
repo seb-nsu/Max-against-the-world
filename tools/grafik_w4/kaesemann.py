@@ -207,7 +207,7 @@ def maske(b, orig, fest=None):
         mitte_x = (ax + ax_l) / 2.0
         ellipsen = [(ax_l + 0.5, ay, 4.2, 4.0), (ax - 0.5, ay, 4.2, 4.0), (mitte_x, ay - 0.5, 3.0, 1.6)]
     else:
-        ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6)]
+        ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6), (ax + 0.5, ay - 0.3, 5.5, 4.0)]   # vorn bis an die Gesichtskontur (Sebastian 12.12.)
     for y in range(max(0, ay - 6), min(b.shape[0], ay + 7)):
         vorn = vorn_in(y) if m[y, ax] else ax + 4
         for x in range(max(links - 1, ax - 10), min(b.shape[1], vorn + 1)):
@@ -221,6 +221,11 @@ def maske(b, orig, fest=None):
                 feld[y, x] = True
     if not feld.any():
         return stand
+    if not frontal:                      # nur das zusammenhängende Maskenfeld (keine abgelösten Ecken vor dem Auge)
+        lab, n = ndimage.label(feld)
+        if n > 1:
+            groesse = ndimage.sum(feld, lab, range(1, n + 1))
+            feld = lab == (int(np.argmax(groesse)) + 1)
     # Füllung mit Licht oben und Schatten unten, Kontur rundum und um die Augenlöcher
     fy, fx = np.nonzero(feld)
     for y, x in zip(fy, fx):
@@ -230,11 +235,13 @@ def maske(b, orig, fest=None):
     lp = np.pad(loch, 1)
     um_loch = feld & (lp[:-2, 1:-1] | lp[2:, 1:-1] | lp[1:-1, :-2] | lp[1:-1, 2:])
     b[rand | um_loch, :3] = GELB_K
-    # ein Käseloch hinter dem Auge (Seitenansicht)
+    # ein Käseloch hinter dem Auge (Seitenansicht), dunkel wie die Kontur, damit es als Loch lesbar ist (Prüffund 54)
     if not frontal:
         for y, x in ((ay - 2, ax - 5), (ay + 1, ax - 6), (ay - 1, ax - 6)):
             if 0 <= y < b.shape[0] and 0 <= x < b.shape[1] and feld[y, x] and not (rand | um_loch)[y, x]:
-                b[y, x, :3] = GELB_D
+                b[y, x, :3] = GELB_K
+                if y + 1 < b.shape[0] and feld[y + 1, x] and not (rand | um_loch)[y + 1, x]:
+                    b[y + 1, x, :3] = GELB_D
                 break
         # dünnes Band durchs Haar nach hinten, Knoten am Hinterkopf
         hinten = np.nonzero(kopf[max(0, ay - 2):ay + 2].any(0))[0]
@@ -285,14 +292,96 @@ def umhang(b, welle):
     for y, x in zip(ny, nx):
         if x + 1 < m.shape[1] and m[y, x + 1] and not neu[y, x + 1] and y > y0 + 2:
             b[y, x, :3] = WEISS_S
-    # zwei Falten: schräge Schattenlinien von halber Höhe nach unten
-    for f in (4, 9):
+    # Prüffund 54: eine durchgehende Falte vom Nacken bis zum Saum (statt zwei kurzen Strichen ab halber Höhe)
+    for y in range(y0 + 3, y1 + 1):
+        t = (y - y0) / max(1, y1 - y0)
+        x = int(round(xn - 2 - (12 + welle) * t * 0.5)) - 1
+        if 0 <= x < m.shape[1] and neu[y, x]:
+            b[y, x, :3] = WEISS_S
+            if t > 0.45 and x - 1 >= 0 and neu[y, x - 1]:
+                b[y, x - 1, :3] = WEISS_S
+    # versetzte Saumecke: außen hängt der Saum tiefer als am Körper (keine waagerechte Unterkante)
+    ecke = np.zeros(m.shape, bool)
+    for k in range(1, 6):
+        y = y1 + k
+        if y >= m.shape[0]:
+            break
+        z = np.nonzero(neu[y1])[0]
+        if len(z) == 0:
+            break
+        xa = int(z.min())
+        breite = int(round((z.max() - xa + 1) * (1 - k / 6.0) * 0.7))
+        for x in range(xa + (k + 1) // 2, xa + (k + 1) // 2 + breite):
+            if 0 <= x < m.shape[1] and not m[y, x]:
+                ecke[y, x] = True
+    if ecke.any():
+        b[ecke] = (*WEISS, 255)
+        neu = neu | ecke
+        nm = np.pad(neu, 1)
+        rand = neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:])
+    b[rand, :3] = KONTUR
+
+
+def _umhang_kontur(b, neu):
+    nm = np.pad(neu, 1)
+    rand = neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:])
+    b[rand, :3] = KONTUR
+
+
+def umhang_ruecken(b):
+    """Gang von hinten (Prüffund 1258): Der Umhang hängt mittig unter der Kapuze über dem Rücken (vor der Figur),
+    von den Schultern bis über die Knie, nach unten etwas breiter, mit zwei Falten."""
+    m = b[..., 3] > 0
+    ys = np.nonzero(m.any(1))[0]
+    if len(ys) == 0:
+        return
+    oben, unten = ys.min(), ys.max()
+    hoehe = unten - oben + 1
+    y0, y1 = oben + int(hoehe * 0.21), oben + int(hoehe * 0.72)
+    z0 = np.nonzero(m[oben + int(hoehe * 0.26)])[0]
+    if len(z0) == 0:
+        return
+    xl, xr = z0.min(), z0.max()
+    cx, hw0 = (xl + xr) / 2.0, (xr - xl) / 2.0 - 2
+    neu = np.zeros(m.shape, bool)
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / max(1, y1 - y0)
+        hw = hw0 * min(1.0, 0.55 + 3.0 * t) + 4 * t
+        neu[y, max(0, int(round(cx - hw))):int(round(cx + hw)) + 1] = True
+    b[neu] = (*WEISS, 255)
+    for f in (-0.35, 0.35):
         for y in range(y0 + (y1 - y0) // 3, y1):
             t = (y - y0) / max(1, y1 - y0)
-            x = int(round(xn - 2 - (12 + welle) * t * (f / 14.0))) - 1
-            if 0 <= x < m.shape[1] and neu[y, x]:
+            x = int(round(cx + f * (hw0 + 4 * t)))
+            if neu[y, x]:
                 b[y, x, :3] = WEISS_S
-    b[rand, :3] = KONTUR
+    _umhang_kontur(b, neu)
+
+
+def umhang_gebeugt(b):
+    """Tiefe Hocke (Prüffund 1412): Umhang als geraffte Falte über dem gebeugten Rücken statt eines Rests unter dem
+    Gesäß. Auf jeder Zeile vom Nacken bis zur Hüfte ein Streifen über der Rückenkante (links, der Rücken)."""
+    m = b[..., 3] > 0
+    ys = np.nonzero(m.any(1))[0]
+    if len(ys) == 0:
+        return
+    oben, unten = ys.min(), ys.max()
+    hoehe = unten - oben + 1
+    y0, y1 = oben + int(hoehe * 0.30), oben + int(hoehe * 0.72)
+    neu = np.zeros(m.shape, bool)
+    for y in range(y0, y1 + 1):
+        z = np.nonzero(m[y])[0]
+        if len(z) == 0:
+            continue
+        xl = z.min()
+        t = (y - y0) / max(1, y1 - y0)
+        neu[y, max(0, xl - 1 - int(3 * t)):xl + 5] = True
+    b[neu] = (*WEISS, 255)
+    ny, nx = np.nonzero(neu)
+    for y, x in zip(ny, nx):
+        if x + 1 < m.shape[1] and not neu[y, x + 1]:
+            b[y, x, :3] = WEISS_S
+    _umhang_kontur(b, neu)
 
 
 def eigene_gesten_behalten(sp, d, gesamt, w, h, spalten):
@@ -344,7 +433,12 @@ def main():
         b = sp[r * h:(r + 1) * h, c * w:(c + 1) * w]
         name, i = nach_bild.get(n, ("", 0))
         welle = 2 if name.startswith("walk") and i % 2 else 0
-        umhang(b, welle)
+        if name == "gehen_hinten":
+            umhang_ruecken(b)
+        elif (name, i) == ("aufheben", 3):
+            umhang_gebeugt(b)
+        else:
+            umhang(b, welle)
         o = original[r * h:(r + 1) * h, c * w:(c + 1) * w]
         maske(b, o, AUGE_FEST.get((name, i)))
     sp = eigene_gesten_behalten(sp, d, gesamt, w, h, spalten)

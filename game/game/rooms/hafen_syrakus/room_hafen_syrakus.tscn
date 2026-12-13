@@ -37,28 +37,28 @@ texture = ExtResource("4_pkdoj")
 description = "UI_RAUM_HAFEN_SYRAKUS"
 
 [node name="Tintenfass" parent="Props" unique_id=587912893 instance=ExtResource("5_b8ud4")]
-position = Vector2(267.5, 193)
+position = Vector2(266.5, 202)
 texture = ExtResource("6_6pk2n")
 description = "UI_OBJ_TINTENFASS"
-baseline = 11
-walk_to_point = Vector2(-5.5, 57)
-interaction_polygon = PackedVector2Array(-12.5, -11, 12.5, -11, 12.5, 11, -12.5, 11)
+baseline = 20
+walk_to_point = Vector2(-4.5, 48)
+interaction_polygon = PackedVector2Array(-22.5, -20, 22.5, -20, 22.5, 20, -22.5, 20)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1083178277]
 
 [node name="Faehre" parent="Hotspots" unique_id=733345143 instance=ExtResource("7_tveto")]
-position = Vector2(85, 185)
+position = Vector2(70, 155)
 description = "UI_OBJ_FAEHRE"
-baseline = 20
-walk_to_point = Vector2(15, 65)
-interaction_polygon = PackedVector2Array(-85, -20, 85, -20, 85, 20, -85, 20)
+baseline = 25
+walk_to_point = Vector2(30, 95)
+interaction_polygon = PackedVector2Array(-70, -25, 70, -25, 70, 25, -70, 25)
 
 [node name="Meer" parent="Hotspots" unique_id=201160652 instance=ExtResource("8_mg004")]
-position = Vector2(80, 142.5)
+position = Vector2(85, 115)
 description = "UI_OBJ_MEER"
-baseline = 22
-walk_to_point = Vector2(20, 107.5)
-interaction_polygon = PackedVector2Array(-80, -22.5, 80, -22.5, 80, 22.5, -80, 22.5)
+baseline = 15
+walk_to_point = Vector2(15, 135)
+interaction_polygon = PackedVector2Array(-85, -15, 85, -15, 85, 15, -85, 15)
 
 [node name="Fischernetze" parent="Hotspots" unique_id=112592016 instance=ExtResource("9_ink40")]
 position = Vector2(240, 155)

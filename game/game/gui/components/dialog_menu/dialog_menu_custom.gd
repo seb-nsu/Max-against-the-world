@@ -71,6 +71,8 @@ func _hoehe_anpassen() -> void:
 	hoehe += dialog_options_container.get_theme_constant("separation") * maxi(zeilen - 1, 0)
 	var stil := panel_container.get_theme_stylebox(&"panel")
 	var rand := stil.get_margin(SIDE_TOP) + stil.get_margin(SIDE_BOTTOM) + 1.0 if stil else 0.0
+	# Mit „Große Schrift“ mitwachsen (112 → 140), sonst rollte schon die fünfte Zeile (Prüffund 64)
+	max_height = Einstellungen.schrift(84)
 	panel_container.size.y = minf(hoehe + rand, float(max_height))
 	panel_container.position.y = PopochiuUtils.e.height - panel_container.size.y
 
