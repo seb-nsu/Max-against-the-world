@@ -586,6 +586,212 @@ def nr_863():
     b.anim("kochloeffel")["folge"] = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, k, k]
 
 
+# --- Welt 1: Takt-Korrekturen (nur folge) ---
+
+def nr_925():
+    """Gollo ring_werfen: Nach den Händen vor dem Gesicht (5) lag er unvermittelt in S. Ein Takt 0 als Rücknahme."""
+    bogen("gollo").anim("ring_werfen")["folge"] = [0, 0, 1, 2, 3, 4, 5, 5, 5, 0]
+
+
+def nr_937():
+    """Rotkäppchen pakete: Die Fangpose 2 stand 360 ms eingefroren, dann ging es erst zurück in 1 und danach in die
+    Beuge 3. Jetzt fängt 2 direkt in 3 ab, erst danach zurück in 1."""
+    bogen("rotkaeppchen").anim("pakete")["folge"] = [0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 1, 1]
+
+
+def nr_947():
+    """Toadi auf_max_zeigen: Der ausgestreckte Finger bekam nur 140 ms und sprang dann an die Brust. 5 hält zwei Takte,
+    danach 4, 2, 0 als kurze Rücknahme."""
+    bogen("toadi").anim("auf_max_zeigen")["folge"] = [0, 1, 2, 3, 4, 5, 5, 4, 2, 0]
+
+
+def nr_949():
+    """Übungsbesen jagen: Die gestauchte Pose 4 stand 960 ms und schnappte dann in S. 4 ist kürzer, danach 2 und 1."""
+    bogen("uebungsbesen").anim("jagen")["folge"] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 2, 1]
+
+
+def nr_959():
+    """Zauberbesen max_wegfegen: Max lag in 6 flach und saß in 7 unvermittelt aufrecht. Ein Takt von 7 wird zu 5
+    (auf den Ellbogen gestützt) als Zwischenstufe beim Aufrichten."""
+    bogen("zauberbesen").anim("max_wegfegen")["folge"] = [0, 0, 0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6, 6, 5, 7, 7, 7, 7, 7,
+                                                            7, 7]
+
+
+def nr_852():
+    """Opa reden_pose: Beim Senken liefen die Hände übereinander, in 3–5 zerfiel die hintere Hand zu einer kleinen
+    dunklen Gruppe und verschmolz mit dem Ärmel. Ihre Innenpixel (fast schwarz) werden zum Hautschatten; die Kante zur
+    vorderen Hand und zum Hintergrund bleibt dunkel, so liest sie sich wieder als Hand hinter der hellen."""
+    b = bogen("opa")
+    dunkel, schatten, hell = np.array([24, 20, 37]), np.array([194, 133, 105]), np.array([232, 183, 150])
+    for i, (y0, y1, x0, x1) in {3: (119, 128, 108, 121), 4: (120, 128, 108, 121), 5: (121, 130, 108, 118)}.items():
+        c = b.get("reden_pose", i)
+        ist_d = (c[..., :3] == dunkel).all(-1) & (c[..., 3] > 0)
+        nah_hell = ndimage.binary_dilation((c[..., :3] == hell).all(-1), np.ones((3, 3), bool))
+        nah_leer = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
+        feld = np.zeros_like(ist_d)
+        feld[y0:y1, x0:x1] = True
+        c[feld & ist_d & ~nah_hell & ~nah_leer, :3] = schatten
+        b.put("reden_pose", i, c)
+
+
+def nr_203():
+    """Prolog Wohnzimmer (Geburtstag): Die Streupixel auf dem Teppich lasen sich als Krümel. Kleine dunkle Punkte auf
+    dem Boden (bis 8 Pixel, mindestens 35 Helligkeitsstufen dunkler als die Umgebung) werden zu jedem dritten Konfetti
+    in Rot, Gelb oder Blau aus der Raumpalette, die übrigen verschwinden im Teppich."""
+    pfad = "game/grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png"
+    a = np.asarray(Image.open(io.BytesIO(_git(pfad))).convert("RGB")).astype(int)
+    h, w = a.shape[:2]
+    boden = np.zeros((h, w), bool)
+    boden[256:360, 60:560] = True
+    boden[:312, :232] = False             # Sofa
+    boden[:274, 266:400] = False          # Tischplatte
+    boden[:312, 268:290] = False          # Tischbeine
+    boden[:312, 370:392] = False
+    boden[:290, 430:560] = False          # Fernsehschrank
+    hell = a.sum(-1)
+    dunkel = boden & (hell < ndimage.median_filter(hell, size=7) - 35)
+    lab, n = ndimage.label(dunkel)
+    groesse = ndimage.sum(dunkel, lab, range(1, n + 1))
+    punkte = [i + 1 for i, x in enumerate(groesse) if x <= 8]
+    farben = [(145, 55, 32), (250, 200, 46), (70, 87, 112)]
+    umgebung = np.stack([ndimage.median_filter(a[..., j], size=5) for j in range(3)], -1)
+    out = a.copy()
+    for k, i in enumerate(punkte):
+        m = lab == i
+        out[m] = farben[(k // 3) % 3] if k % 3 == 0 else umgebung[m]
+    pal = np.unique(a.reshape(-1, 3), axis=0)
+    neu = (out != a).any(-1)
+    out[neu] = pal[((out[neu][:, None, :] - pal[None]) ** 2).sum(-1).argmin(1)]
+    Image.fromarray(out.astype(np.uint8)).save(R / pfad)
+
+
+def nr_869():
+    """Pixel minka_umgarnen: Von 3 (aufrecht an Minka geschmiegt) sprang Pixel in 4 waagerecht vor sie, Schwanz und Rücken
+    wechselten schlagartig. Neues Zwischenbild (Gemini): Pixel macht einen halben Schritt vor Minka, sie sitzt noch.
+    In 4–7 und im neuen Bild enden die Pfoten jetzt mit der Kontur statt an einer flachen Schnittkante."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "minka_umgarnen", [quelle("869_minka_zwischen")])
+    b.anim("minka_umgarnen")["folge"] = [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, k, k, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7]
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    for i in (4, 5, 6, 7, k):
+        c = b.get("minka_umgarnen", i)
+        unten = c[b.H - 1]
+        unten[unten[:, 3] > 0] = kontur
+        b.put("minka_umgarnen", i, c)
+
+
+def nr_862():
+    """Max bohne: Der abgestellte Eimer schwebte in 0–3 zwölf Pixel über Max' Sohlenlinie; ab dem Knien (4) stand er
+    auf dem Boden. Der Eimer aus Bild 0 rutscht in 0–3 auf die Bodenlinie; verdeckte Teile von Max bleiben vorn. Nach
+    12 bleibt es beim Wechsel zu S: der leere Eimer geht ins Inventar (W1_EIMER „leer“)."""
+    b = bogen("max")
+    c0 = b.get("bohne", 0)
+    lab, _ = ndimage.label(c0[..., 3] > 0, np.ones((3, 3)))
+    eimer = lab == lab[170, 230]
+    for i in range(4):
+        c = b.get("bohne", i)
+        m = eimer & (c == c0).all(-1)
+        alt = c.copy()
+        c[m] = 0
+        for y, x in zip(*np.nonzero(m)):
+            if y + 12 < b.H and (c[y + 12, x, 3] == 0 or m[y + 12, x]):
+                c[y + 12, x] = alt[y, x]
+        b.put("bohne", i, c)
+
+
+def nr_807():
+    """Pixel springen: In 0–3 schnitt die Zellkante Pfoten und Bauch flach ab. Die unterste Zeile bekommt die Kontur,
+    so endet die Figur geschlossen. Die Höhe von 6 bleibt (springen_zu rechnet sie heraus)."""
+    b = bogen("pixel")
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    for i in range(4):
+        c = b.get("springen", i)
+        unten = c[b.H - 1]
+        unten[unten[:, 3] > 0] = kontur
+        b.put("springen", i, c)
+
+
+def nr_827():
+    """Pixel gehen_hinten: Der Schwanz sprang von außen in die Mitte und zur anderen Seite und gab so den Takt vor. In 1
+    und 5 liegt die Spitze jetzt zwischen Außenlage und Mitte (Gemini), einen Takt hinter der Hüfte."""
+    b = bogen("pixel")
+    b.put("gehen_hinten", 1, quelle("827_gehen_hinten_1"))
+    b.put("gehen_hinten", 5, quelle("827_gehen_hinten_5"))
+
+
+def nr_828():
+    """Pixel kriechen: Die gestreckte Pfote zog sich über dasselbe Bild 1 zurück, der Schwanz rutschte in den Sitzumriss.
+    Das zweite Vorkommen von 1 ist jetzt eine Variante (Gemini) mit der anderen Vorderpfote unter der Brust und
+    gestrecktem Schwanz."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "kriechen", [quelle("828_kriechen_3")])
+    b.anim("kriechen")["folge"] = [0, 1, 2, k]
+
+
+def nr_837():
+    """Max gezogen: Aus dem Zurücklehnen (1) ging es ohne Übergang in die waagerechte Flugpose. Das letzte Vorkommen von 1
+    ist jetzt eine Variante (Gemini): Rumpf schon vorgekippt, hintere Ferse gelöst, nur die vordere Spitze am Boden."""
+    b = bogen("max")
+    (k,) = anhaengen(b, "gezogen", [quelle("837_gezogen_3")])
+    b.anim("gezogen")["folge"] = [1, 1, 1, 1, k, 2, 2, 2, 2]
+
+
+def nr_876():
+    """Pixel hoodie_ziehen: Während der ganzen Zugphase blieb die Schritthaltung gleich. Zwei mittlere Takte zeigen jetzt
+    den Zug (Gemini): Hinterpfoten fest, Hüfte zurück, der Stoff straff."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "hoodie_ziehen", [quelle("876_hoodie_ziehen_2")])
+    b.anim("hoodie_ziehen")["folge"] = [0, 0, 1, 1, k, k, 1, 0, 0]
+
+
+def nr_819():
+    """Max gehen_hinten: Der rechte Fuß zeigte in 3 und 4 seine Sohle (groß, dann beim Absenken), der linke nur in 7.
+    Bild 0 bekommt die Beine aus 4 gespiegelt (Achse so, dass der Standfuß auf dem Standfuß von 0 steht): jetzt senkt
+    sich auch der linke Fuß über ein Sohlenbild ab, beide Halbschritte haben denselben Akzent. Oberkörper bleibt."""
+    b = bogen("max")
+    c0, c4 = b.get("gehen_hinten", 0), b.get("gehen_hinten", 4)
+    neu = c0.copy()
+    neu[128:] = 0
+    gespiegelt = c4[128:, ::-1]
+    verschub = 385 - (b.W - 1)          # x' = 385 - x
+    for y in range(gespiegelt.shape[0]):
+        for x in range(b.W):
+            xs = x - verschub
+            if 0 <= xs < b.W and gespiegelt[y, xs, 3]:
+                neu[128 + y, x] = gespiegelt[y, xs]
+    b.put("gehen_hinten", 0, neu)
+
+
+def nr_826():
+    """Pixel gehen_vorn: Der Durchschwung der Vorderpfoten war von vorn kaum zu sehen. In 2 und 6 hebt sich die
+    entlastete Vorderpfote drei Pixel höher (in 2 einen Pixel weiter unter die Brust)."""
+    b = bogen("pixel")
+    for i, (x0, x1, dx) in {2: (75, 87, 1), 6: (88, 99, 0)}.items():
+        c = b.get("gehen_vorn", i)
+        teil = c[90:, x0:x1].copy()
+        c[90:, x0:x1] = 0
+        for y, x in zip(*np.nonzero(teil[..., 3])):
+            c[90 + y - 3, x0 + x + dx] = teil[y, x]
+        b.put("gehen_vorn", i, c)
+
+
+def nr_1288():
+    """Käsemann walk: Der Umhang sprang jedes zweite Bild zwischen zwei Weiten (welle 0/2), der weiße Saum änderte
+    seine Breite ruckweise. Jetzt schwingt die Kante gleichmäßig und einen Takt hinter den Schritten nach
+    (welle 1, 2, 3, 2 je Halbschritt). Beine und Arme bleiben wie bei Max."""
+    import sys
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K
+    m, k = bogen("max"), bogen("max_kaesemann")
+    for i, welle in enumerate([1, 2, 3, 2, 1, 2, 3, 2]):
+        c = m.get("walk", i)
+        b = c.copy()
+        K.umhang(b, welle)
+        K.maske(b, c, AUGE_FEST_C.get(("walk", i), K.AUGE_FEST.get(("walk", i))))
+        _maske_lose_teile_weg(K, b, c)
+        k.put("walk", i, b)
+
+
 def nr_838():
     """Pixel gezogen: Aus 550 ms Ducken lag der Kater im nächsten Takt lang gestreckt in der Luft. Neues Bild dazwischen
     (Gemini): Hinterpfoten und Schwanz noch am Boden, Kopf und Vorderkörper schon in Zugrichtung gestreckt."""

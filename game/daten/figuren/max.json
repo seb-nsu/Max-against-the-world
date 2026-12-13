@@ -522,7 +522,7 @@
    ]
   },
   "kapsel_aussteigen": {
-   "von": 24,
+   "von": 73,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -540,7 +540,7 @@
    ]
   },
   "kapsel_einsteigen": {
-   "von": 73,
+   "von": 77,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -902,7 +902,7 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 77,
+   "von": 118,
    "bilder": 5,
    "ms": 110,
    "schleife": false,
@@ -1098,8 +1098,8 @@
    ]
   },
   "gezogen": {
-   "von": 271,
-   "bilder": 3,
+   "von": 24,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -1107,7 +1107,7 @@
     1,
     1,
     1,
-    1,
+    3,
     2,
     2,
     2,
@@ -1263,7 +1263,7 @@
    ]
   },
   "kochloeffel": {
-   "von": 118,
+   "von": 443,
    "bilder": 11,
    "ms": 110,
    "schleife": false,

@@ -1098,8 +1098,8 @@
    ]
   },
   "gezogen": {
-   "von": 271,
-   "bilder": 3,
+   "von": 118,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -1107,7 +1107,7 @@
     1,
     1,
     1,
-    1,
+    3,
     2,
     2,
     2,
@@ -1263,7 +1263,7 @@
    ]
   },
   "kochloeffel": {
-   "von": 118,
+   "von": 465,
    "bilder": 11,
    "ms": 110,
    "schleife": false,
