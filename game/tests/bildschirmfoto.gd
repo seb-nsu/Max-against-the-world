@@ -25,6 +25,11 @@ func _lauf() -> void:
 	DirAccess.make_dir_recursive_absolute(ziel)
 	root.get_node("E").settings.auto_continue_text = false
 	CQSaveLoad.ordner = "user://foto_saves/"
+	# Steuerungshilfe aus, sonst verdeckt sie Leiste, Gespräch und Notizbuch (eigenes Foto in
+	# bildschirmfoto_menues.gd); eigene Einstellungsdatei, damit die echte unberührt bleibt
+	var einst = root.get_node("Einstellungen")
+	einst.datei = "user://foto_settings.cfg"
+	einst.setze("steuerung_hinweis", false)
 	change_scene_to_file(STARTRAUM)
 	# Intro: Opa ruft aus dem Off, Max antwortet; die erste Blase abwarten
 	await _warte(5.0)
