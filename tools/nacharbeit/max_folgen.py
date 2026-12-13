@@ -6,6 +6,8 @@ Wiederholbar: Abfolgen werden fest gesetzt, Ausrichtungen nur verschoben, solang
   Nr 810 sneaker: Sitzpunkt von Bild 4 auf Bild 3 ausgerichtet; vor 5 einmal Bild 2 (Hände am Schuh am Fuß).
   Nr 803 hexenschuss_gehen: in Bild 4 bis 7 tauschen nahes und fernes Bein die Farben (Jeans, Schuh, Sohle, Umriss),
     damit im zweiten weiten Schritt (Bild 5) das andere Bein führt; nur solange in Bild 5 der vordere Schuh hell ist.
+  Nr 804 heisser_sand: Bild 5 und 6 (in der Folge immer nach 3/4) zeigen die Beine gespiegelt (Achse x 191,5,
+    ab Zeile 100), damit im Wechsel das andere Knie hochgeht; nur solange der gehobene Fuß noch rechts steht.
 Aufruf: python3 tools/nacharbeit/max_folgen.py, danach python3 tools/schritt.py
 """
 import json
@@ -54,6 +56,9 @@ def main():
     if beine_tauschen(im, d, zelle):
         Image.fromarray(im).save(pp, optimize=True)
         print("hexenschuss_gehen Bild 4-7: Beine getauscht")
+    if sand_beine(im, d, zelle):
+        Image.fromarray(im).save(pp, optimize=True)
+        print("heisser_sand Bild 5-6: Beine gespiegelt")
     pj.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -94,6 +99,24 @@ def beine_tauschen(im, d, zelle):
         neu[um_fern, :3] = NAH[3]
         c[saum:] = neu
     return True
+
+
+def sand_beine(im, d, zelle, achse=191.5, ab=100):
+    w, h = d["bild"]
+    geaendert = False
+    for i in (5, 6):
+        y, x = zelle("heisser_sand", i)
+        c = im[y:y + h, x:x + w]
+        if not c[140:152, 210:, 3].any():
+            continue                                    # schon gespiegelt
+        reg = c[ab:].copy()
+        c[ab:] = 0
+        for xx in range(w):
+            x2 = int(round(2 * achse - xx))
+            if 0 <= x2 < w:
+                c[ab:, x2] = reg[:, xx]
+        geaendert = True
+    return geaendert
 
 
 if __name__ == "__main__":
