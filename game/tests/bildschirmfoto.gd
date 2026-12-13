@@ -32,10 +32,13 @@ func _lauf() -> void:
 		else:
 			ziel = a.trim_suffix("/") + "/"
 	DirAccess.make_dir_recursive_absolute(ziel)
+	# Steuerungshilfe aus, sonst verdeckt sie Leiste, Gespräch und Notizbuch (eigenes Foto in
+	# bildschirmfoto_menues.gd); eigene Einstellungsdatei, damit die echte unberührt bleibt
 	var einst = root.get_node("Einstellungen")
+	einst.datei = "user://foto_settings.cfg"
 	einst.setze("grosse_schrift", gross)
 	var hinweis_vorher = einst.wert("steuerung_hinweis")
-	einst.setze("steuerung_hinweis", false)  # die Tafel „So wird gespielt“ verdeckte sonst foto_2
+	einst.setze("steuerung_hinweis", false)
 	root.get_node("E").settings.auto_continue_text = false
 	CQSaveLoad.ordner = "user://foto_saves/"
 	if dunkel:
