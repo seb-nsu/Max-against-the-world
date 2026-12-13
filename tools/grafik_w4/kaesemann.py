@@ -210,7 +210,7 @@ def maske(b, orig, fest=None):
         ellipsen = [(ax - 2.5, ay - 0.3, 6.6, 4.6), (ax + 0.5, ay - 0.3, 5.5, 4.0)]   # vorn bis an die Gesichtskontur (Sebastian 12.12.)
     for y in range(max(0, ay - 6), min(b.shape[0], ay + 7)):
         vorn = vorn_in(y) if m[y, ax] else ax + 4
-        for x in range(max(links - 1, ax - 10), min(b.shape[1], vorn + 1)):
+        for x in range(max(links - 1, (ax_l if frontal else ax) - 10), min(b.shape[1], vorn + 1)):
             if not m[y, x] or stoff[y, x] or (not frontal and x >= vorn):   # Seitenansicht: Gesichtskontur bleibt
                 continue
             if not any(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0 for cx, cy, rx, ry in ellipsen):

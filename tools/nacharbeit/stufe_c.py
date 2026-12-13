@@ -699,6 +699,13 @@ def nr_852():
                     if not voll[y, x] and voll[y - 1, x] and voll[y + 1, x] and voll[y, x - 1] and voll[y, x + 1]:
                         nb = [tuple(c[y + dy, x + dx]) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))]
                         c[y, x] = max(set(nb), key=nb.count)
+            # Runde 3: im Gehen war der hintere Schuh teils braun (139,95,75) wie halb ausgemalt; nahe am Schuhrot wird
+            # das Braun zu Schuhrot
+            roh = c[..., :3]
+            rot = (roh == (162, 38, 51)).all(-1) | (roh == (116, 27, 36)).all(-1) | (roh == (97, 22, 30)).all(-1)
+            nah = ndimage.binary_dilation(rot, np.ones((5, 5), bool))
+            nah[:b.H - 18] = False
+            c[(roh == (139, 95, 75)).all(-1) & nah, :3] = (162, 38, 51)
             rgb = c[..., :3].astype(int)
             schuh = (c[..., 3] > 0) & (rgb[..., 0] > 85) & (rgb[..., 1] < 60) & (rgb[..., 2] < 70)
             schuh[:y0] = False
@@ -750,6 +757,17 @@ def nr_869():
         c = b.get("minka_umgarnen", i)
         unten = c[b.H - 1]
         unten[unten[:, 3] > 0] = kontur
+        b.put("minka_umgarnen", i, c)
+    # Sebastian 13.12. (Runde 3): beim Anschmiegen hatten weder Pixel noch Minka ein Gesicht. Pixel bekommt das
+    # Stand-Auge (idle 0, Zeilen 56–58, Spalten 102–106) über der Schnauze, Minka in 3 ein dunkles Auge wie in 0.
+    vorlage = b.get("idle", 0)[56:59, 102:107]
+    for i, (y0, x0) in ((1, (50, 74)), (2, (51, 83)), (3, (55, 82)), (k, (56, 87))):
+        c = b.get("minka_umgarnen", i)
+        t = c[y0:y0 + 3, x0:x0 + 5]
+        setzen = (vorlage[..., 3] > 0) & (t[..., 3] > 0)
+        t[setzen] = vorlage[setzen]
+        if i == 3:
+            c[45:47, 101:103] = kontur
         b.put("minka_umgarnen", i, c)
 
 
@@ -845,7 +863,21 @@ def nr_837():
         nb = [tuple(c[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2) if not rot[yy, xx] and c[yy, xx, 3]]
         c[y, x] = max(set(nb), key=nb.count)
     c[51:59, 204:214] = c1[40:48, 161:171]
+    # Runde 3 (Sebastian: „in den Augen fehlt das Weiß“): Augenweiß unter dem Lid, Pupille vorn
+    weiss = np.array([255, 255, 255, 255], np.uint8)
+    for y, x in ((53, 209), (53, 210), (54, 209), (54, 210)):
+        c[y, x] = weiss
     b.put("gezogen", k, c)
+    # Flugbild 2: Gesicht von vorn, die runden Augen waren innen hautfarben. Innen weiß, Pupille nach rechts.
+    c = b.get("gezogen", 2)
+    for y in range(90, 94):
+        for x in range(309, 312):
+            c[y, x] = weiss
+    for y, x in ((91, 311), (92, 311)):
+        c[y, x] = c[89, 310]
+    for y, x in ((90, 319), (90, 320), (90, 321), (91, 319), (91, 321), (92, 319)):
+        c[y, x] = weiss
+    b.put("gezogen", 2, c)
     # In 1 (hinterer Schuh) und 2 (beide Schuhe) waren die Schuhe braun statt rot wie im Stand und im neuen Bild.
     braun, schuhrot = np.array([115, 62, 57, 255], np.uint8), np.array([228, 59, 68, 255], np.uint8)
     for i, (y0, y1, x0, x1) in ((1, (176, 200, 130, 160)), (2, (100, 175, 145, 200))):
@@ -874,7 +906,9 @@ def nr_819():
     neu = c0.copy()
     neu[121:] = 0
     gespiegelt = c4[121:, ::-1]
-    verschub = 385 - (b.W - 1)          # x' = 385 - x
+    # x' = 388 - x: Runde 3 (Sebastian: Hose passt immer noch nicht): mit 385 saß die Hose drei Pixel links vom Pulli;
+    # 388 legt sie wie in 4 mittig unter den Saum (Füße 3 px weiter rechts, schritt.py rechnet nach)
+    verschub = 388 - (b.W - 1)
     for y in range(gespiegelt.shape[0]):
         for x in range(b.W):
             xs = x - verschub
@@ -1169,7 +1203,7 @@ def pixel_augen():
 KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith("nr_") and callable(f)}
 
 # Augenlage (y, x vorn, x hinten) für neue Bilder in Dreiviertelansicht, in denen die Suche nur ein Auge findet
-AUGE_FEST_C = {("erstarren", 1): (40, 214, 203), ("gezogen", 3): (54, 209)}
+AUGE_FEST_C = {("erstarren", 1): (40, 214, 203), ("gezogen", 3): (54, 210), ("gezogen", 2): (91, 320, 310)}
 
 
 def kaesemann_nachziehen():
@@ -1238,12 +1272,43 @@ def _zelle(im, b, n):
     return im[(n // b.sp) * b.H:(n // b.sp + 1) * b.H, (n % b.sp) * b.W:(n % b.sp + 1) * b.W]
 
 
+def kaesemann_flugumhang():
+    """Sebastian 13.12. (837): Im Flugbild von gezogen fehlte dem Käsemann der Umhang (der Umhang hängt sonst senkrecht
+    hinter dem Rücken und findet bei waagerechtem Körper keinen Platz). Hier liegt er auf dem Rücken und weht vom Nacken
+    nach hinten, mit zwei Falten und eingekerbtem Ende; Kopf und Haut bleiben frei."""
+    import sys
+    from PIL import ImageDraw
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K
+    b = bogen("max_kaesemann")
+    c = b.get("gezogen", 2)
+    umriss = [(100, 284), (102, 264), (105, 244), (104, 226), (101, 210), (106, 214), (108, 202), (114, 210),
+              (119, 226), (124, 244), (123, 262), (115, 278), (106, 288)]
+    maske = Image.new("L", (b.W, b.H), 0)
+    ImageDraw.Draw(maske).polygon([(x, y) for y, x in umriss], fill=1)
+    neu = np.asarray(maske).astype(bool)
+    rgb = c[..., :3].astype(int)
+    haut = (rgb[..., 0] > 200) & (rgb[..., 1] > 150) & (rgb[..., 2] > 100) & (rgb[..., 2] < 190)
+    neu &= ~haut & ~(rgb == (115, 62, 57)).all(-1)
+    c[neu] = (*K.WEISS, 255)
+    for (y0, x0), (y1, x1) in (((104, 280), (106, 226)), ((112, 276), (116, 224))):
+        n = max(abs(y1 - y0), abs(x1 - x0))
+        for t in range(n + 1):
+            y, x = round(y0 + (y1 - y0) * t / n), round(x0 + (x1 - x0) * t / n)
+            if neu[y, x]:
+                c[y, x, :3] = K.WEISS_S
+    nm = np.pad(neu, 1)
+    c[neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:]), :3] = K.KONTUR
+    b.put("gezogen", 2, c)
+
+
 if __name__ == "__main__":
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
     augen_angleichen()
     pixel_augen()
     kaesemann_nachziehen()
+    kaesemann_flugumhang()
     print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():
         b.speichern()
