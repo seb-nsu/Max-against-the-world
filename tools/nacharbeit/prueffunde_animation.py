@@ -1902,6 +1902,28 @@ def nr_825():
         b.put("walk", i, c)
 
 
+def _anhaengen(b, an, zellen):
+    """Animation an das Blattende verlegen (neue Zellen rechts, nur bei einzeiligen Blättern ohne "spalten")."""
+    assert "spalten" not in b.d and b.im.shape[0] == b.H
+    von = b.im.shape[1] // b.W
+    b.im = np.concatenate([b.im] + [z for z in zellen], 1)
+    b.sp = b.im.shape[1] // b.W
+    a = b.anim(an)
+    a["von"], a["bilder"] = von, len(zellen)
+
+
+def nr_1221():
+    """Zappmann hinsetzen (Nr 1221): von fast gestreckten Beinen sprang er direkt in den Sitz. Neu dazwischen die
+    gebeugte Pose aus halb_aufstehen 2, mit den Füßen auf den Stand von Bild 1 gelegt; die Animation zieht dafür
+    ans Blattende (vier Zellen)."""
+    b = bogen("zappmann")
+    z = [b.get("hinsetzen", i) for i in range(3)]
+    hocke = b.get("halb_aufstehen", 2)
+    hocke = _verschieben(hocke, _boden_dx(z[1], hocke))
+    _anhaengen(b, "hinsetzen", [z[0], z[1], hocke, z[2]])
+    b.anim("hinsetzen")["folge"] = [0, 0, 1, 1, 2, 3, 3, 3, 3]
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
