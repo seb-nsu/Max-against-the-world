@@ -572,6 +572,34 @@ def nr_938():
 
 # ---------------------------------------------------------------- Maklerin
 
+_MAKLERIN_OFFEN = {}
+
+
+def _maklerin_notieren_reden(b):
+    """Maklerin: Ihre Redegeste „notieren“ läuft mit dem Satz, der Mund stand dabei still (Sebastian 13.12.: „sie soll
+    auch den Mund bewegen beim Reden“). notieren_reden sind dieselben Bilder, je einmal mit geschlossenem und einmal
+    mit offenem Mund; die Folge wechselt den Mund mit jedem Takt. notieren selbst bleibt mit geschlossenem Mund für die
+    stillen Warte-Gesten."""
+    from stufe_c import anhaengen
+    zu = [b.get("notieren", i) for i in range(b.anim("notieren")["bilder"])]
+    lippe, innen = (62, 39, 49, 255), (24, 20, 37, 255)
+    offen = [_MAKLERIN_OFFEN[0]]
+    for i in range(1, len(zu)):
+        c = zu[i].copy()
+        if i in (1, 3, 4):   # Blick nach unten, Mundlinie Zeile 36 am Profil
+            c[37, 57:59] = innen
+            c[38, 57] = lippe
+        elif i == 2:         # Hand an der Brille, Mundlinie Zeile 31
+            c[32, 51:54] = innen
+            c[33, 51:53] = lippe
+        offen.append(c)
+    b.d["animationen"]["notieren_reden"] = {"von": 0, "bilder": 0, "ms": 140, "schleife": True}
+    anhaengen(b, "notieren_reden", zu + offen)
+    n = len(zu)
+    folge = b.anim("notieren")["folge"]
+    b.anim("notieren_reden")["folge"] = [f + n if k % 2 else f for k, f in enumerate(folge)]
+
+
 def _maklerin_mund_offen(kopf):
     """Sprechmund aus dem Kopf mit geschlossenem Mund: Der Gemini-Mund mit Zahnreihe und hochgezogenem Winkel wirkte wie
     Lachen (Sebastian 13.12.). Jetzt ein kleiner offener Mund am Profil, Mundwinkel gerade."""
@@ -624,6 +652,13 @@ def _maklerin_kopf(b):
             k = min(kopf_neu, key=abstand)
             if an == "talk":
                 k = "offen" if i in (1, 2, 5) else "zu"   # Folge wechselt so etwa alle zwei Takte
+            if an == "notieren":
+                # Warte-Geste: Mund zu; die offene Fassung braucht notieren_reden (_maklerin_notieren_reden)
+                o = c.copy()
+                o[y0:hoehe + dy, x0:x0 + 70] = kopf_neu["offen"][y0 - dy:hoehe, :stueck.shape[1]]
+                o[hoehe + dy:44 + dy, x0 + 33:x0 + 62] = kopf_neu["offen"][hoehe:44, 33:62]
+                _MAKLERIN_OFFEN[0] = o
+                k = "zu"
             c[y0:hoehe + dy, x0:x0 + 70] = kopf_neu[k][y0 - dy:hoehe, :stueck.shape[1]]
             # Kinnunterseite und Hals bis zum Kragen (rechts vom Kragen) ebenfalls aus dem neuen Kopf
             c[hoehe + dy:44 + dy, x0 + 33:x0 + 62] = kopf_neu[k][hoehe:44, 33:62]
@@ -733,6 +768,7 @@ def nr_931():
     if f[k - 1] == 0:
         del f[k - 1]
     a["folge"] = f
+    _maklerin_notieren_reden(b)
 
 
 # ---------------------------------------------------------------- Grimmzahn
