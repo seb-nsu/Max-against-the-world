@@ -161,6 +161,7 @@ def auf_fuss(c, ref):
 
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+GANG_UNVERAENDERT = ("walk", "walk_alt")   # Gänge bleiben wie vor Stufe C (eigener Punkt, 13.12.)
 
 
 def quelle(name):
@@ -586,6 +587,467 @@ def nr_863():
     b.anim("kochloeffel")["folge"] = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, k, k]
 
 
+# --- Welt 1: Takt-Korrekturen (nur folge) ---
+
+def nr_925():
+    """Gollo ring_werfen: Nach den Händen vor dem Gesicht (5) lag er unvermittelt in S. Ein Takt 0 als Rücknahme."""
+    bogen("gollo").anim("ring_werfen")["folge"] = [0, 0, 1, 2, 3, 4, 5, 5, 5, 0]
+
+
+def nr_937():
+    """Rotkäppchen pakete: Die Fangpose 2 stand 360 ms eingefroren, dann ging es erst zurück in 1 und danach in die
+    Beuge 3. Jetzt fängt 2 direkt in 3 ab, erst danach zurück in 1."""
+    bogen("rotkaeppchen").anim("pakete")["folge"] = [0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 1, 1]
+
+
+def nr_947():
+    """Toadi auf_max_zeigen: Der ausgestreckte Finger bekam nur 140 ms und sprang dann an die Brust. 5 hält zwei Takte,
+    danach 4, 2, 0 als kurze Rücknahme."""
+    b = bogen("toadi")
+    b.anim("auf_max_zeigen")["folge"] = [0, 1, 2, 3, 4, 5, 5, 4, 2, 0]
+    # Sebastian 13.12.: Die Schuhe waren nicht zu Ende gezeichnet: an der Spitze und unten fehlte die Kontur. In allen
+    # Bildern mit diesen Schuhen bekommen die braunen Schuhpixel (unterste 14 Zeilen) eine Kontur zu leeren Nachbarn,
+    # Schuhpixel in der letzten Zeile werden Sohle.
+    dunkel, braun = np.array([45, 31, 37, 255], np.uint8), (109, 77, 58)
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            s = (c[..., :3] == braun).all(-1)
+            s[:b.H - 14] = False
+            if not s.any():
+                continue
+            sp = np.pad(s, 1)
+            nb = sp[:-2, 1:-1] | sp[2:, 1:-1] | sp[1:-1, :-2] | sp[1:-1, 2:]
+            c[(c[..., 3] == 0) & nb] = dunkel
+            c[b.H - 1][s[b.H - 1]] = dunkel
+            b.put(an, i, c)
+
+
+def nr_949():
+    """Übungsbesen jagen: Die gestauchte Pose 4 stand 960 ms und schnappte dann in S. 4 ist kürzer, danach 2 und 1."""
+    b = bogen("uebungsbesen")
+    b.anim("jagen")["folge"] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 2, 1]
+    # Sebastian 13.12.: „beim Besen fehlt das Gesicht?“ Laut Figurenblatt hat er „a small wide-eyed face on the
+    # binding“; im Bogen stand nur ein weißer Glanzfleck. Der Fleck wird zum Auge (Pupille unten vorn), daneben ein
+    # zweites Auge, wo der Körper Platz hat, darunter ein kurzer Mund. Gilt für alle Bewegungen.
+    dunkel, weiss = np.array([38, 43, 68, 255], np.uint8), np.array([255, 255, 255, 255], np.uint8)
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            w = (c[..., :3] > 235).all(-1) & (c[..., 3] > 0)
+            lab, n = ndimage.label(w)
+            if n == 0:
+                continue
+            k = int(np.argmax(ndimage.sum(w, lab, range(1, n + 1)))) + 1
+            ys, xs = np.nonzero(lab == k)
+            y1, x1 = ys.max(), xs.max()
+            c[y1, x1] = dunkel
+            ex = x1 + 2
+            if all(c[y, x, 3] > 0 for y in (y1 - 1, y1) for x in (ex, ex + 1, ex + 2)):
+                c[y1 - 1:y1 + 1, ex:ex + 2] = weiss
+                c[y1, ex + 1] = dunkel
+            mund = c[y1 + 3, x1:x1 + 3]
+            mund[mund[:, 3] > 0] = dunkel
+            b.put(an, i, c)
+
+
+def nr_959():
+    """Zauberbesen max_wegfegen: Max lag in 6 flach und saß in 7 unvermittelt aufrecht. Ein Takt von 7 wird zu 5
+    (auf den Ellbogen gestützt) als Zwischenstufe beim Aufrichten."""
+    bogen("zauberbesen").anim("max_wegfegen")["folge"] = [0, 0, 0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6, 6, 5, 7, 7, 7, 7, 7,
+                                                            7, 7]
+
+
+def nr_852():
+    """Opa reden_pose: Beim Senken liefen die Hände übereinander, in 3–5 zerfiel die hintere Hand zu einer kleinen
+    dunklen Gruppe und verschmolz mit dem Ärmel. Ihre Innenpixel (fast schwarz) werden zum Hautschatten; die Kante zur
+    vorderen Hand und zum Hintergrund bleibt dunkel, so liest sie sich wieder als Hand hinter der hellen."""
+    b = bogen("opa")
+    dunkel, schatten, hell = np.array([24, 20, 37]), np.array([194, 133, 105]), np.array([232, 183, 150])
+    for i, (y0, y1, x0, x1) in {3: (119, 128, 108, 121), 4: (120, 128, 108, 121), 5: (121, 130, 108, 118)}.items():
+        c = b.get("reden_pose", i)
+        ist_d = (c[..., :3] == dunkel).all(-1) & (c[..., 3] > 0)
+        nah_hell = ndimage.binary_dilation((c[..., :3] == hell).all(-1), np.ones((3, 3), bool))
+        nah_leer = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
+        feld = np.zeros_like(ist_d)
+        feld[y0:y1, x0:x1] = True
+        c[feld & ist_d & ~nah_hell & ~nah_leer, :3] = schatten
+        b.put("reden_pose", i, c)
+    # Sebastian 13.12.: Der rechte Schuh war nicht komplett. An der Spitze hing die obere Kontur (Zeile 203) frei,
+    # darunter fehlten in 204/205 die Pixel bis zur Kontur. Gilt für jedes Bild mit dieser Lücke an der Spitze.
+    c0 = b.get("reden_pose", 0)
+    rot, kontur = c0[206, 110].copy(), c0[203, 118].copy()
+    for an, a in b.d["animationen"].items():
+        if an in GANG_UNVERAENDERT:
+            continue
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            if not ((c[203, 118] == kontur).all() and (c[204, 115:119, 3] == 0).all() and (c[205, 116] == kontur).all()
+                    and (c[206, 118] == kontur).all()):
+                continue
+            c[204, 114:118] = rot
+            c[204, 118] = kontur
+            c[205, 116:118] = rot
+            c[205, 118] = kontur
+            b.put(an, i, c)
+    # Außerdem in allen Bildern außer den Gängen: einzelne Löcher im Schuh schließen, Schuhrot an leeren Nachbarn mit
+    # Kontur abschließen.
+    for an, a in b.d["animationen"].items():
+        if an in GANG_UNVERAENDERT:
+            continue
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            y0 = b.H - 14
+            voll = c[..., 3] > 0
+            for y in range(y0, b.H - 1):
+                for x in range(1, b.W - 1):
+                    if not voll[y, x] and voll[y - 1, x] and voll[y + 1, x] and voll[y, x - 1] and voll[y, x + 1]:
+                        nb = [tuple(c[y + dy, x + dx]) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                        c[y, x] = max(set(nb), key=nb.count)
+            # Runde 3: im Gehen war der hintere Schuh teils braun (139,95,75) wie halb ausgemalt; nahe am Schuhrot wird
+            # das Braun zu Schuhrot
+            roh = c[..., :3]
+            rot = (roh == (162, 38, 51)).all(-1) | (roh == (116, 27, 36)).all(-1) | (roh == (97, 22, 30)).all(-1)
+            nah = ndimage.binary_dilation(rot, np.ones((5, 5), bool))
+            nah[:b.H - 18] = False
+            c[(roh == (139, 95, 75)).all(-1) & nah, :3] = (162, 38, 51)
+            rgb = c[..., :3].astype(int)
+            schuh = (c[..., 3] > 0) & (rgb[..., 0] > 85) & (rgb[..., 1] < 60) & (rgb[..., 2] < 70)
+            schuh[:y0] = False
+            sp = np.pad(schuh, 1)
+            c[(c[..., 3] == 0) & (sp[:-2, 1:-1] | sp[2:, 1:-1] | sp[1:-1, :-2] | sp[1:-1, 2:])] = kontur
+            b.put(an, i, c)
+    # Die Gänge (walk) bleiben wie vor Stufe C (Sebastian 13.12. 18:50 nach sieben Runden: Gänge zurück, eigener
+    # Punkt mit neuem Verfahren).
+
+
+def nr_203():
+    """Prolog Wohnzimmer (Geburtstag): Die Streupixel auf dem Teppich lasen sich als Krümel. Kleine dunkle Punkte auf
+    dem Boden (bis 8 Pixel, mindestens 35 Helligkeitsstufen dunkler als die Umgebung) werden zu jedem dritten Konfetti
+    in Rot, Gelb oder Blau aus der Raumpalette, die übrigen verschwinden im Teppich."""
+    pfad = "game/grafik/hintergruende/w0_bg_wohnzimmer_geburtstag_v01.png"
+    a = np.asarray(Image.open(io.BytesIO(_git(pfad))).convert("RGB")).astype(int)
+    h, w = a.shape[:2]
+    boden = np.zeros((h, w), bool)
+    boden[256:360, 60:560] = True
+    boden[:312, :232] = False             # Sofa
+    boden[:274, 266:400] = False          # Tischplatte
+    boden[:312, 268:290] = False          # Tischbeine
+    boden[:312, 370:392] = False
+    boden[:290, 430:560] = False          # Fernsehschrank
+    hell = a.sum(-1)
+    dunkel = boden & (hell < ndimage.median_filter(hell, size=7) - 35)
+    lab, n = ndimage.label(dunkel)
+    groesse = ndimage.sum(dunkel, lab, range(1, n + 1))
+    punkte = [i + 1 for i, x in enumerate(groesse) if x <= 8]
+    farben = [(145, 55, 32), (250, 200, 46), (70, 87, 112)]
+    umgebung = np.stack([ndimage.median_filter(a[..., j], size=5) for j in range(3)], -1)
+    out = a.copy()
+    for k, i in enumerate(punkte):
+        m = lab == i
+        out[m] = farben[(k // 3) % 3] if k % 3 == 0 else umgebung[m]
+    pal = np.unique(a.reshape(-1, 3), axis=0)
+    neu = (out != a).any(-1)
+    out[neu] = pal[((out[neu][:, None, :] - pal[None]) ** 2).sum(-1).argmin(1)]
+    Image.fromarray(out.astype(np.uint8)).save(R / pfad)
+
+
+def nr_869():
+    """Pixel minka_umgarnen: Von 3 (aufrecht an Minka geschmiegt) sprang Pixel in 4 waagerecht vor sie, Schwanz und Rücken
+    wechselten schlagartig. Neues Zwischenbild (Gemini): Pixel macht einen halben Schritt vor Minka, sie sitzt noch.
+    In 4–7 und im neuen Bild enden die Pfoten jetzt mit der Kontur statt an einer flachen Schnittkante."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "minka_umgarnen", [quelle("869_minka_zwischen")])
+    b.anim("minka_umgarnen")["folge"] = [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, k, k, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7]
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    for i in (4, 5, 6, 7, k):
+        c = b.get("minka_umgarnen", i)
+        unten = c[b.H - 1]
+        unten[unten[:, 3] > 0] = kontur
+        b.put("minka_umgarnen", i, c)
+    # Sebastian 13.12. (Runde 3/4): beim Anschmiegen hatten weder Pixel noch Minka ein Gesicht. Pixel bekommt das
+    # Stand-Auge (idle 0, Zeilen 56–58, Spalten 102–106), jeweils über der weißen Schnauze, damit es mit dem Kopf
+    # mitgeht. In 1 schaut er halb nach vorn: zwei Augen links und rechts über der Schnauze, beide im Kopf (Runde 5:
+    # das zweite Auge lag außerhalb des Kopfs auf der Schleife, das erste über der Mitte, Pixel wirkte einäugig);
+    # in 3 und im Zwischenbild ein Auge im Profil, in 2 ein geschlossenes Auge. Minka in 3 ein dunkles Auge wie in 0.
+    vorlage = b.get("idle", 0)[56:59, 102:107]
+    # Runde 6 (Sebastian: Positionierung passt immer noch nicht): In 1 ist der Kopf eine Dreiviertelansicht nach
+    # rechts, die weiße Schnauze sitzt rechts (Spalten 73–79). Das nahe Auge liegt jetzt links neben der Schnauze
+    # (67–71), das ferne schmaler (3 Spalten) rechts darüber am Kopfrand (77–79), beide eine Zeile über der Schnauze.
+    for i, (y0, x0), breite in ((1, (51, 67), 5), (1, (51, 77), 3), (3, (56, 82), 5), (k, (61, 88), 5)):
+        c = b.get("minka_umgarnen", i)
+        t = c[y0:y0 + 3, x0:x0 + breite]
+        v = vorlage[:, :breite] if breite == 5 else vorlage[:2, [0, 1, 4]]
+        t = t[:v.shape[0]]
+        setzen = (v[..., 3] > 0) & (t[..., 3] > 0)
+        t[setzen] = v[setzen]
+        if i == 3:
+            c[45:47, 101:103] = kontur
+        b.put("minka_umgarnen", i, c)
+    # Runde 4: Minka hatte in 1 und 2 nur einen blaugrauen Fleck statt Auge, Pixel in 2 (Kopf an Minka gedrückt) nur
+    # zwei dunkle Pixel. Minka bekommt das dunkle 2×2-Auge wie in 3, Pixel ein geschlossenes, zufriedenes Auge (Bogen).
+    weiss = np.array([255, 255, 255, 255], np.uint8)
+    for i, (y0, x0) in ((1, (44, 98)), (2, (44, 106))):
+        c = b.get("minka_umgarnen", i)
+        fleck = c[43:48, x0 - 2:x0 + 3]
+        grau = (fleck[..., :3] == (90, 105, 136)).all(-1) | (fleck[..., :3] == (139, 155, 180)).all(-1) \
+            | (fleck[..., :3] == (168, 180, 201)).all(-1)
+        fleck[grau] = weiss
+        c[y0:y0 + 2, x0:x0 + 2] = kontur
+        b.put("minka_umgarnen", i, c)
+    c = b.get("minka_umgarnen", 2)
+    c[51, 89:91] = c[51, 92]                               # alte Striche weg (Fellfarbe daneben)
+    for y, x in ((51, 88), (52, 89), (52, 90), (51, 91)):
+        c[y, x] = kontur
+    b.put("minka_umgarnen", 2, c)
+
+
+def _umschlag_wie_stand(c, behalten=4):
+    rgb = c[..., :3]
+    for farben, jeans in ((((90, 105, 136), (58, 68, 102)), (18, 78, 137)), (((54, 63, 81),), (10, 46, 82))):
+        m = np.zeros(c.shape[:2], bool)
+        for f in farben:
+            m |= (rgb == f).all(-1)
+        m[:140] = False
+        schuh = (rgb == (228, 59, 68)).all(-1) | (rgb == (136, 35, 40)).all(-1) | (rgb == (162, 38, 51)).all(-1)
+        m &= ndimage.binary_dilation(schuh, np.ones((31, 11), bool))     # nur der Umschlag über dem Schuh, kein Pulli
+        for x in range(c.shape[1]):
+            ys = np.nonzero(m[:, x])[0]
+            if len(ys) > behalten:
+                for y in ys[:-behalten]:
+                    c[y, x, :3] = jeans
+                c[ys[-behalten] - 1, x, :3] = (38, 43, 68)
+    sohle = (rgb == (139, 109, 90)).all(-1)
+    sohle[:150] = False
+    c[sohle, :3] = (194, 133, 105)
+    return c
+
+
+def nr_862():
+    """Max bohne: Der abgestellte Eimer schwebte in 0–3 zwölf Pixel über Max' Sohlenlinie; ab dem Knien (4) stand er
+    auf dem Boden. Der Eimer aus Bild 0 rutscht in 0–3 auf die Bodenlinie; verdeckte Teile von Max bleiben vorn. Nach
+    12 bleibt es beim Wechsel zu S: der leere Eimer geht ins Inventar (W1_EIMER „leer“)."""
+    b = bogen("max")
+    c0 = b.get("bohne", 0)
+    lab, _ = ndimage.label(c0[..., 3] > 0, np.ones((3, 3)))
+    eimer = lab == lab[170, 230]
+    for i in range(4):
+        c = b.get("bohne", i)
+        m = eimer & (c == c0).all(-1)
+        alt = c.copy()
+        c[m] = 0
+        for y, x in zip(*np.nonzero(m)):
+            if y + 12 < b.H and (c[y + 12, x, 3] == 0 or m[y + 12, x]):
+                c[y + 12, x] = alt[y, x]
+        b.put("bohne", i, c)
+    # Runde 3 (Sebastian: in Bewegung sehen Schuhe und Hosenlänge anders aus als im Stand; 1288 Beine wirken dick):
+    # In Gang, Treppe hoch und Bohne war der Hosenumschlag bis zu 12 Pixel hoch statt 4 wie im Stand, der hintere
+    # Schuh hatte eine braune Sohle. Je Spalte bleiben die untersten vier Umschlagpixel, darüber wird es Jeans
+    # (vorn hell, hinten dunkel) mit einer Saumlinie; die braune Sohle (139,109,90) wird zum Sohlen-Schattenbeige.
+    for an in ("walk_alt", "treppe_walk", "bohne"):
+        for i in range(b.anim(an)["bilder"]):
+            b.put(an, i, _umschlag_wie_stand(b.get(an, i)))
+    # Sebastian 13.12.: Die Schuhe hatten blaue Stellen. Sohle und Spitze waren in vielen Bildern hellblau-grau
+    # (192,203,220 / 139,155,180) statt im Sohlenbeige des Stands; nahe am Schuhrot werden sie Beige bzw. Beigeschatten.
+    # Bild 10 (Wasserstrahl am Fuß) bleibt.
+    for i in range(b.anim("bohne")["bilder"]):
+        if i == 10:
+            continue
+        c = b.get("bohne", i)
+        rgb = c[..., :3]
+        rot = (rgb == (228, 59, 68)).all(-1) | (rgb == (162, 38, 51)).all(-1)
+        nah = ndimage.binary_dilation(rot, np.ones((5, 5), bool))
+        nah[:170] = False
+        c[(rgb == (192, 203, 220)).all(-1) & nah, :3] = (232, 183, 150)
+        c[(rgb == (139, 155, 180)).all(-1) & nah, :3] = (194, 133, 105)
+        b.put("bohne", i, c)
+    # Runde 4 (Sebastian: Schuhe sehen in Bewegung immer noch anders aus, Eimerbraun geht in die Schuhe über):
+    # Die Schuhe in Gang, Treppe hoch/runter und Bohne sind nach dem Stand neu gemalt (Gemini auf Bildstreifen mit dem
+    # Stand-Schuh als Vorlage: roter Hightop, Knöchel über dem Schuh, Schnürband diagonal, kleine beige Kappe, Sohlen-
+    # streifen). Eingepasst: Palette des Bogens, nahes Bein hell, fernes dunkel, Rand zur Luft als Kontur. In Bohne
+    # 1–3 liegt der ganze Eimer aus Bild 0 mit seinem Umriss vorn, so trennt eine Linie Eimer und Schuh; Eimer,
+    # Hand, Pfütze und Wasser bleiben pixelgenau. Zeilen 150–199 aus quellen/stufe_c/862_<animation>_<i>.png.
+    for an in ("treppe_walk", "treppe_ab_walk", "bohne"):
+        for i in range(b.anim(an)["bilder"]):
+            if an == "bohne" and i == 0:
+                continue                                   # Bild 0 zeigt schon den Stand-Schuh
+            c = b.get(an, i)
+            c[150:200] = quelle(f"862_{an}_{i}")
+            b.put(an, i, c)
+    # Der Gang (walk) bleibt wie vor Stufe C (Sebastian 13.12. 18:50: Gänge zurück, eigener Punkt mit neuem
+    # Verfahren); Käsemann übernimmt ihn über nr_1288.
+
+
+def nr_807():
+    """Pixel springen: In 0–3 schnitt die Zellkante Pfoten und Bauch flach ab. Die unterste Zeile bekommt die Kontur,
+    so endet die Figur geschlossen. Die Höhe von 6 bleibt (springen_zu rechnet sie heraus)."""
+    b = bogen("pixel")
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    for i in range(4):
+        c = b.get("springen", i)
+        unten = c[b.H - 1]
+        unten[unten[:, 3] > 0] = kontur
+        b.put("springen", i, c)
+    # Sebastian 13.12.: Halsband nicht ganz durchgezeichnet. In der Landung (6) war nur das Stück am Anhänger da; das
+    # Band läuft jetzt zwei Pixel breit am Kinn entlang nach hinten bis unters Ohr, unten mit Schattenrot.
+    c = b.get("springen", 6)
+    rot, schatten = c[57, 114].copy(), np.array([162, 38, 51, 255], np.uint8)
+    for k in range(9):
+        y, x = 57 - k, int(round(112 - k * 0.75))
+        for xx in (x - 1, x):
+            if c[y, xx, 3] and not (c[y, xx, :3] < 60).all():
+                c[y, xx] = rot
+        if k and c[y + 1, x - 1, 3] and not (c[y + 1, x - 1, :3] < 60).all():
+            c[y + 1, x - 1] = schatten
+    b.put("springen", 6, c)
+
+
+def nr_827():
+    """Pixel gehen_hinten: Der Schwanz sprang von außen in die Mitte und zur anderen Seite und gab so den Takt vor. In 1
+    und 5 liegt die Spitze jetzt zwischen Außenlage und Mitte (Gemini), einen Takt hinter der Hüfte."""
+    b = bogen("pixel")
+    b.put("gehen_hinten", 1, quelle("827_gehen_hinten_1"))
+    b.put("gehen_hinten", 5, quelle("827_gehen_hinten_5"))
+
+
+def nr_828():
+    """Pixel kriechen: Die gestreckte Pfote zog sich über dasselbe Bild 1 zurück, der Schwanz rutschte in den Sitzumriss.
+    Das zweite Vorkommen von 1 ist jetzt eine Variante (Gemini) mit der anderen Vorderpfote unter der Brust und
+    gestrecktem Schwanz."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "kriechen", [quelle("828_kriechen_3")])
+    b.anim("kriechen")["folge"] = [0, 1, 2, k]
+
+
+def nr_837():
+    """Max gezogen: Aus dem Zurücklehnen (1) ging es ohne Übergang in die waagerechte Flugpose. Das letzte Vorkommen von 1
+    ist jetzt eine Variante (Gemini): Rumpf schon vorgekippt, hintere Ferse gelöst, nur die vordere Spitze am Boden."""
+    b = bogen("max")
+    (k,) = anhaengen(b, "gezogen", [quelle("837_gezogen_3")])
+    b.anim("gezogen")["folge"] = [1, 1, 1, 1, k, 2, 2, 2, 2]
+    # Sebastian 13.12.: Augen prüfen, Schuhe wechseln die Farbe. Im Gemini-Bild waren die Augen rote Streupunkte; das
+    # angestrengte Auge aus 1 (Zeilen 40–47, Spalten 161–170) sitzt jetzt um (11, 43) versetzt im Gesicht, rote
+    # Streupixel im Kopf nehmen die häufigste Nachbarfarbe an.
+    c1, c = b.get("gezogen", 1), b.get("gezogen", k)
+    r, g, bl = (c[..., j].astype(int) for j in range(3))
+    rot = (c[..., 3] > 0) & (r > 200) & (g < 90) & (bl < 90)
+    rot[:, :180] = False
+    rot[75:] = False
+    for y, x in zip(*np.nonzero(rot)):
+        nb = [tuple(c[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2) if not rot[yy, xx] and c[yy, xx, 3]]
+        c[y, x] = max(set(nb), key=nb.count)
+    c[51:59, 204:214] = c1[40:48, 161:171]
+    # Runde 3 (Sebastian: „in den Augen fehlt das Weiß“): Augenweiß unter dem Lid, Pupille vorn
+    weiss = np.array([255, 255, 255, 255], np.uint8)
+    for y, x in ((53, 209), (53, 210), (54, 209), (54, 210)):
+        c[y, x] = weiss
+    b.put("gezogen", k, c)
+    # Flugbild 2: Gesicht von vorn, die runden Augen waren innen hautfarben. Innen weiß, Pupille nach rechts.
+    c = b.get("gezogen", 2)
+    for y in range(90, 94):
+        for x in range(309, 312):
+            c[y, x] = weiss
+    for y, x in ((91, 311), (92, 311)):
+        c[y, x] = c[89, 310]
+    for y, x in ((90, 319), (90, 320), (90, 321), (91, 319), (91, 321), (92, 319)):
+        c[y, x] = weiss
+    b.put("gezogen", 2, c)
+    # In 1 (hinterer Schuh) und 2 (beide Schuhe) waren die Schuhe braun statt rot wie im Stand und im neuen Bild.
+    braun, schuhrot = np.array([115, 62, 57, 255], np.uint8), np.array([228, 59, 68, 255], np.uint8)
+    for i, (y0, y1, x0, x1) in ((1, (176, 200, 130, 160)), (2, (100, 175, 145, 200))):
+        c = b.get("gezogen", i)
+        t = c[y0:y1, x0:x1]
+        t[(t == braun).all(-1)] = schuhrot
+        b.put("gezogen", i, c)
+
+
+def nr_876():
+    """Pixel hoodie_ziehen: Während der ganzen Zugphase blieb die Schritthaltung gleich. Zwei mittlere Takte zeigen jetzt
+    den Zug (Gemini): Hinterpfoten fest, Hüfte zurück, der Stoff straff."""
+    b = bogen("pixel")
+    (k,) = anhaengen(b, "hoodie_ziehen", [quelle("876_hoodie_ziehen_2")])
+    b.anim("hoodie_ziehen")["folge"] = [0, 0, 1, 1, k, k, 1, 0, 0]
+
+
+def nr_819():
+    """Max gehen_hinten: Der rechte Fuß zeigte in 3 und 4 seine Sohle (groß, dann beim Absenken), der linke nur in 7.
+    Bild 0 bekommt die Beine aus 4 gespiegelt: jetzt senkt sich auch der linke Fuß über ein Sohlenbild ab, beide
+    Halbschritte haben denselben Akzent. Oberkörper bleibt.
+    Sebastian 13.12. (drei Runden: Hose passte nicht, stand links, dann rechts über): Der Hosenbund ist nicht
+    symmetrisch (er steht in allen Bildern links drei Pixel über den Pulli). Deshalb kommt der Bund (Zeilen 121–125)
+    ungespiegelt aus 4, nur die Beine ab Zeile 126 gespiegelt, mit der Achse x' = 387 - x, die sie mittig unter den
+    Saum legt."""
+    b = bogen("max")
+    c0, c4 = b.get("gehen_hinten", 0), b.get("gehen_hinten", 4)
+    neu = c0.copy()
+    neu[121:] = 0
+    neu[121:126] = c4[121:126]
+    gespiegelt = c4[126:, ::-1]
+    verschub = 387 - (b.W - 1)
+    for y in range(gespiegelt.shape[0]):
+        for x in range(b.W):
+            xs = x - verschub
+            if 0 <= xs < b.W and gespiegelt[y, xs, 3]:
+                neu[126 + y, x] = gespiegelt[y, xs]
+    b.put("gehen_hinten", 0, neu)
+    # Runde 5 (Sebastian: „die Hose steht immer noch über“): In allen acht Bildern war der Jeansbund 3 px links und
+    # 1 px rechts breiter als der Pullisaum darüber. Der Bund wird je Bild auf die Breite der untersten Saumzeile
+    # beschnitten, die neue Außenkante bekommt die Jeanskontur.
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    jeans = [(18, 78, 137), (10, 46, 82)]
+    for i in range(b.anim("gehen_hinten")["bilder"]):
+        c = b.get("gehen_hinten", i)
+        rgb = c[..., :3]
+        j = np.zeros(c.shape[:2], bool)
+        for f in jeans:
+            j |= (rgb == f).all(-1)
+        j[:100] = False
+        erste = int(np.nonzero(j.any(1))[0].min())
+        xs = np.nonzero(c[erste - 1, :, 3] > 0)[0]
+        links, rechts = int(xs.min()), int(xs.max())
+        for y in range(erste, erste + 7):
+            c[y, :links, 3] = 0
+            c[y, :links, :3] = 0
+            c[y, rechts + 1:] = 0
+            for x in (links, rechts):
+                if c[y, x, 3]:
+                    c[y, x] = kontur
+        b.put("gehen_hinten", i, c)
+
+
+def nr_826():
+    """Pixel gehen_vorn: Der Durchschwung der Vorderpfoten war von vorn kaum zu sehen. In 2 und 6 hebt sich die
+    entlastete Vorderpfote drei Pixel höher (in 2 einen Pixel weiter unter die Brust)."""
+    b = bogen("pixel")
+    for i, (x0, x1, dx) in {2: (75, 87, 1), 6: (88, 99, 0)}.items():
+        c = b.get("gehen_vorn", i)
+        teil = c[90:, x0:x1].copy()
+        c[90:, x0:x1] = 0
+        for y, x in zip(*np.nonzero(teil[..., 3])):
+            c[90 + y - 3, x0 + x + dx] = teil[y, x]
+        b.put("gehen_vorn", i, c)
+
+
+def nr_1288():
+    """Käsemann walk: Der Umhang sprang jedes zweite Bild zwischen zwei Weiten (welle 0/2), der weiße Saum änderte
+    seine Breite ruckweise. Jetzt schwingt die Kante gleichmäßig und einen Takt hinter den Schritten nach
+    (welle 1, 2, 3, 2 je Halbschritt). Beine und Arme bleiben wie bei Max."""
+    import sys
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K
+    m, k = bogen("max"), bogen("max_kaesemann")
+    for i, welle in enumerate([1, 2, 3, 2, 1, 2, 3, 2]):
+        c = m.get("walk", i)
+        b = c.copy()
+        K.umhang(b, welle)
+        # Sebastian 13.12.: Maske besser an die Augen. Im Gehen liegt die Gesichtskante nur drei Pixel vor dem Auge,
+        # die Maske saß dadurch hinter dem Auge; ihre Mitte rückt einen Pixel nach vorn, das Auge liegt im Glas.
+        ay, ax = K.maske(c.copy(), c, None)
+        K.maske(b, c, (ay, ax + 1))
+        _maske_lose_teile_weg(K, b, c)
+        k.put("walk", i, b)
+
+
 def nr_838():
     """Pixel gezogen: Aus 550 ms Ducken lag der Kater im nächsten Takt lang gestreckt in der Luft. Neues Bild dazwischen
     (Gemini): Hinterpfoten und Schwanz noch am Boden, Kopf und Vorderkörper schon in Zugrichtung gestreckt."""
@@ -779,7 +1241,10 @@ def augen_angleichen():
 
 
 PIXEL_AUGEN = [("springen", i) for i in range(7)] + [("kriechen", i) for i in range(3)] + [
-    ("schieben", 1), ("hebel", 1), ("hoodie_ziehen", 1)]
+    ("schieben", 1), ("hebel", 1), ("hoodie_ziehen", 1)] + [
+    # Sebastian 13.12. zu 869: am Ende von minka_umgarnen war das Auge ein rosa-oranger Fleck; Suchfeld nur um Pixels
+    # Kopf, damit Minkas Schleife und Halsband nicht als Auge gelten
+    ("minka_umgarnen", i, (60, 76, 98, 114)) for i in (4, 5, 6, 7)]
 
 
 def _orange(c):
@@ -797,9 +1262,14 @@ def pixel_augen():
     oy, ox = np.argwhere(_orange(vorlage)).mean(0)
     fell = vorlage[0, 0].copy() if vorlage[0, 0, 0] > 150 else np.array([192, 203, 220, 255], np.uint8)
     th, tw = vorlage.shape[:2]
-    for an, i in PIXEL_AUGEN:
+    for an, i, *feld in PIXEL_AUGEN:
         c = b.get(an, i)
         o = _orange(c)
+        if feld:
+            y0, y1, x0, x1 = feld[0]
+            nur = np.zeros_like(o)
+            nur[y0:y1, x0:x1] = True
+            o &= nur
         lab, n = ndimage.label(o, np.ones((3, 3)))
         if n == 0:
             continue
@@ -814,6 +1284,12 @@ def pixel_augen():
         nah = np.zeros_like(fremd)
         nah[max(0, y0 - 3):y0 + th + 3, max(0, x0 - 2):x0 + tw + 2] = True
         c[fremd & nah] = fell
+        if feld:
+            fy0, fy1, fx0, fx1 = feld[0]
+            t = c[fy0:fy1, fx0:fx1]
+            rr, gg, bb = (t[..., j].astype(int) for j in range(3))
+            um = ndimage.binary_dilation(m, np.ones((7, 7), bool))[fy0:fy1, fx0:fx1]
+            t[um & (t[..., 3] > 0) & (rr > 200) & (gg < 170) & (bb < 180) & (rr - gg > 60)] = fell
         for y in range(th):
             for x in range(tw):
                 Y, X = y0 + y, x0 + x
@@ -825,7 +1301,7 @@ def pixel_augen():
 KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith("nr_") and callable(f)}
 
 # Augenlage (y, x vorn, x hinten) für neue Bilder in Dreiviertelansicht, in denen die Suche nur ein Auge findet
-AUGE_FEST_C = {("erstarren", 1): (40, 214, 203)}
+AUGE_FEST_C = {("erstarren", 1): (40, 214, 203), ("gezogen", 3): (54, 210), ("gezogen", 2): (91, 320, 310)}
 
 
 def kaesemann_nachziehen():
@@ -846,7 +1322,7 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"]:
+        if name not in k.d["animationen"] or name == "walk":     # walk baut nr_1288 (Umhang schwingt nach)
             continue
         bilder = []
         for i, c in enumerate(neu):
@@ -894,12 +1370,52 @@ def _zelle(im, b, n):
     return im[(n // b.sp) * b.H:(n // b.sp + 1) * b.H, (n % b.sp) * b.W:(n % b.sp + 1) * b.W]
 
 
+def kaesemann_flugumhang():
+    """Sebastian 13.12. (837): Im Flugbild von gezogen fehlte dem Käsemann der Umhang (der Umhang hängt sonst senkrecht
+    hinter dem Rücken und findet bei waagerechtem Körper keinen Platz). Hier liegt er auf dem Rücken und weht vom Nacken
+    nach hinten, mit zwei Falten und eingekerbtem Ende; Kopf und Haut bleiben frei."""
+    import sys
+    from PIL import ImageDraw
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K
+    b = bogen("max_kaesemann")
+    c = b.get("gezogen", 2)
+    umriss = [(100, 284), (102, 264), (105, 244), (104, 226), (101, 210), (106, 214), (108, 202), (114, 210),
+              (119, 226), (124, 244), (123, 262), (115, 278), (106, 288)]
+    maske = Image.new("L", (b.W, b.H), 0)
+    ImageDraw.Draw(maske).polygon([(x, y) for y, x in umriss], fill=1)
+    neu = np.asarray(maske).astype(bool)
+    rgb = c[..., :3].astype(int)
+    haut = (rgb[..., 0] > 200) & (rgb[..., 1] > 150) & (rgb[..., 2] > 100) & (rgb[..., 2] < 190)
+    neu &= ~haut & ~(rgb == (115, 62, 57)).all(-1)
+    c[neu] = (*K.WEISS, 255)
+    for (y0, x0), (y1, x1) in (((104, 280), (106, 226)), ((112, 276), (116, 224))):
+        n = max(abs(y1 - y0), abs(x1 - x0))
+        for t in range(n + 1):
+            y, x = round(y0 + (y1 - y0) * t / n), round(x0 + (x1 - x0) * t / n)
+            if neu[y, x]:
+                c[y, x, :3] = K.WEISS_S
+    nm = np.pad(neu, 1)
+    c[neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:]), :3] = K.KONTUR
+    # Runde 4 (Sebastian: „fehlt noch die Halterung der Maske“): Von vorn läuft das Band von beiden Gläsern seitlich
+    # über Schläfe und Haar bis an den Kopfumriss.
+    def haar_oder_haut(p):
+        return p[3] > 0 and ((tuple(p[:3]) == (115, 62, 57)) or (p[0] > 200 and p[1] > 150 and p[2] < 190))
+    for start, schritt in ((306, -1), (324, 1)):
+        x = start
+        while 0 <= x < b.W and haar_oder_haut(c[90, x]):
+            c[90, x, :3] = K.GELB_K
+            x += schritt
+    b.put("gezogen", 2, c)
+
+
 if __name__ == "__main__":
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
     augen_angleichen()
     pixel_augen()
     kaesemann_nachziehen()
+    kaesemann_flugumhang()
     print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():
         b.speichern()

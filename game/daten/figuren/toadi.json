@@ -20,7 +20,19 @@
    "von": 8,
    "bilder": 6,
    "ms": 140,
-   "schleife": false
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    4,
+    2,
+    0
+   ]
   },
   "haende_ringen": {
    "von": 14,

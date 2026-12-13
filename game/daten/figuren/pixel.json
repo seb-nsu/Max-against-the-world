@@ -99,7 +99,7 @@
   },
   "minka_umgarnen": {
    "von": 26,
-   "bilder": 8,
+   "bilder": 9,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -116,8 +116,8 @@
     3,
     3,
     3,
-    3,
-    4,
+    8,
+    8,
     4,
     5,
     5,
@@ -132,7 +132,7 @@
    ]
   },
   "ohrfeige": {
-   "von": 188,
+   "von": 192,
    "bilder": 5,
    "ms": 110,
    "schleife": false,
@@ -325,17 +325,17 @@
    ]
   },
   "kriechen": {
-   "von": 102,
-   "bilder": 3,
+   "von": 184,
+   "bilder": 4,
    "ms": 140,
    "schleife": true,
    "folge": [
     0,
     1,
     2,
-    1
+    3
    ],
-   "schritt_px": 36
+   "schritt_px": 28
   },
   "morse": {
    "von": 105,
@@ -378,7 +378,7 @@
    ]
   },
   "tasse": {
-   "von": 34,
+   "von": 197,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -465,8 +465,8 @@
    ]
   },
   "hoodie_ziehen": {
-   "von": 123,
-   "bilder": 2,
+   "von": 35,
+   "bilder": 3,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -474,8 +474,8 @@
     0,
     1,
     1,
-    1,
-    1,
+    2,
+    2,
     1,
     0,
     0
@@ -499,7 +499,7 @@
    ]
   },
   "gezogen": {
-   "von": 184,
+   "von": 188,
    "bilder": 4,
    "ms": 110,
    "schleife": false,
