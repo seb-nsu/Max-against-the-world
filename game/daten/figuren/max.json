@@ -1448,6 +1448,40 @@
    "ms": 95,
    "schleife": true,
    "schritt_px": 64
+  },
+  "stand_aufrecht": {
+   "von": 405,
+   "bilder": 1,
+   "ms": 400,
+   "schleife": true
+  },
+  "talk_aufrecht": {
+   "von": 406,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   }
  },
  "spalten": 43

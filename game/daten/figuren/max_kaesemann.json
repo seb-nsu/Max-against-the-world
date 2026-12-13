@@ -1449,8 +1449,42 @@
    "schleife": true,
    "schritt_px": 64
   },
-  "heldenpose": {
+  "stand_aufrecht": {
    "von": 405,
+   "bilder": 1,
+   "ms": 400,
+   "schleife": true
+  },
+  "talk_aufrecht": {
+   "von": 406,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "heldenpose": {
+   "von": 412,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -1467,7 +1501,7 @@
    ]
   },
   "voran": {
-   "von": 407,
+   "von": 414,
    "bilder": 2,
    "ms": 110,
    "schleife": false,
@@ -1484,7 +1518,7 @@
    ]
   },
   "maske_ab": {
-   "von": 409,
+   "von": 416,
    "bilder": 3,
    "ms": 130,
    "schleife": false,
@@ -1509,7 +1543,7 @@
    ]
   },
   "erklaeren": {
-   "von": 412,
+   "von": 419,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -1531,7 +1565,7 @@
    ]
   },
   "werfen": {
-   "von": 415,
+   "von": 422,
    "bilder": 3,
    "ms": 100,
    "schleife": false,
