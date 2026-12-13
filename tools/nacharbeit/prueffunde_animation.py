@@ -1836,6 +1836,43 @@ def nr_1193():
     b.anim("rennen").update(bilder=4, ms=80)
 
 
+def nr_1012():
+    """Archimedes heureka (Nr 1012): Über den laufenden Beinen blieb der gebeugte Zeichner-Oberkörper wie im Stand.
+    Neu aus dem Lauf-Rig mit vorgeneigtem Oberkörper (tools/nacharbeit/archimedes_vorneigen.py -> stand_lauf.png,
+    6 Grad um die Handtuchkante), Zirkel bleibt in der Hand. Platz im Bild wie der alte Rig-Streifen (41, -8)."""
+    b = bogen("archimedes_handtuch")
+    s = np.asarray(Image.open(R / "tools/lauf_rig/figuren/archimedes_handtuch/heureka3.png").convert("RGBA"))
+    w = s.shape[1] // 8
+    for i in range(8):
+        c = np.zeros((b.H, b.W, 4), np.uint8)
+        f = s[8:8 + b.H, i * w:(i + 1) * w]
+        c[:f.shape[0], 41:41 + w] = f
+        lab, n = ndimage.label(c[..., 3] > 0)       # abgelöste Pixel der Drehung (Haarspitzen, Kniekante)
+        for j, g in enumerate(ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1)), 1):
+            if g <= 3:
+                c[lab == j] = 0
+        b.put("heureka", i, c)
+
+
+def _rig_zellen(fid, an):
+    """Fertig eingesetzte Rig-Bilder (Streifen aus Zellen in Bildgröße) zurück ins Blatt; die Streifen entstehen
+    aus dem Lauf-Rig plus tools/animation_einbau.py und liegen unter quellen/rig_zellen/."""
+    b = bogen(fid)
+    s = np.asarray(Image.open(R / f"tools/nacharbeit/quellen/rig_zellen/{fid}_{an}.png").convert("RGBA"))
+    for i in range(s.shape[1] // b.W):
+        b.put(an, i, s[:, i * b.W:(i + 1) * b.W])
+
+
+def nr_1187():
+    """Dr. Werbepause rennen (Nr 1187): Lauf-Rig mit knie_strecken/bein_vor, Fuß setzt vor der Hüfte auf."""
+    _rig_zellen("dr_werbepause", "rennen")
+
+
+def nr_1352():
+    """Zeldina Finale walk (Nr 1352): Lauf-Rig mit abrollen/knie_schwung, Standfuß flach, freier Fuß hebt ab."""
+    _rig_zellen("zeldina_finale", "walk")
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
