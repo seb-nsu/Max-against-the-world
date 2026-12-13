@@ -240,7 +240,7 @@ Ansehen im Thronsaal:
 | W2\_THRO\_MAX\_0300 | Max | Eine hohe Tür. Dahinter klappert es, und es riecht nach Zwiebeln. Das ist die Küche. | Ansehen: Tür zur Küche |
 | W2\_THRO\_PIX\_0310 | Pixel | Zwiebeln, Brot, Datteln und Fett. Ich will dir nicht vorschreiben, wohin du gehst. // Aber wenn du nicht sofort da entlang gehst, gehe ich allein, und ich komme nicht wieder. | Ansehen: Tür zur Küche, zweites Mal |
 | W2\_THRO\_MAX\_0320 | Max | Ein goldener Teller neben dem Thron, leer. Das ist quasi ein Napf für Götter. | Ansehen: Pharaonenteller |
-| W2\_THRO\_PIX\_0325 | Pixel | Ein goldener Napf, und er ist leer. Das ist eine Einladung. // Eine, die hier offenbar keiner annimmt. Ich schon. Ich nehme Einladungen immer an. | Ansehen: Pharaonenteller, zweites Mal |
+| W2\_THRO\_PIX\_0325 | Pixel | Ein goldener Napf, und er ist leer. Das ist eine Einladung. | Ansehen: Pharaonenteller, zweites Mal |
 | W2\_THRO\_MAX\_0330 | Max | Ich nehm den Teller mit. Falls irgendwer Gold in Scheibenform braucht. | Nehmen: Pharaonenteller; nach der Audienz |
 | W2\_THRO\_RAM\_0340 | Ramses | Der Teller? Nimm ihn. Oder nicht. Nein, nimm ihn. Oder … ach, er ist schon weg. Gut. Dann ist das entschieden. | nach 0330 |
 | W2\_THRO\_MAX\_0350 | Max | Fackeln und Sonnenstrahlen gleichzeitig. Bei uns heißt das Stimmungsbeleuchtung und kostet extra. | Ansehen: Fackeln |
@@ -597,7 +597,7 @@ Archimedes steht an der Werkbank, König Hieron mit verschränkten Armen daneben
 | W2\_WERK\_ARC\_0540 | Archimedes | Dann bist du schlauer als ich, und ich trainiere dich aus reiner Eifersucht. Abgemacht. |  |
 | W2\_WERK\_MAX\_0350 | Max | Was ist mit der Krone? | Option Archimedes (bleibt) |
 | W2\_WERK\_ARC\_0360 | Archimedes | Der Goldschmied hat vielleicht Silber untergemischt. Die Krone wiegt genau so viel wie der Barren, den er bekam. // Wiegen hilft also nicht. Ich brauche … etwas anderes. Ich weiß nur nicht, was. | Hinweis Rätsel 5 |
-| W2\_WERK\_PIX\_0550 | Pixel | Etwas anderes als wiegen. Ich würde sie vom Tisch werfen. // Bei mir hilft das bei fast allem, und wenn nicht, war der Gegenstand ohnehin nicht wichtig. |  |
+| W2\_WERK\_PIX\_0550 | Pixel | Etwas anderes als wiegen. Ich würde sie vom Tisch werfen. |  |
 | W2\_WERK\_ARC\_0560 | Archimedes | Runterwerfen … Nein. Obwohl … Nein. Aber du denkst in die richtige Richtung, Kater. Nach unten. |  |
 | W2\_WERK\_MAX\_0370 | Max | Warum sind deine Haare nass? | Option Archimedes (bleibt) |
 | W2\_WERK\_ARC\_0380 | Archimedes | Ich denke in der Wanne, heute schon dreimal. Jedes Mal läuft Wasser über, und jedes Mal ärgere ich mich. // Dabei müsste ich … nein. Weg. Weg ist der Gedanke. | Hinweis Rätsel 5, Stufe 2 |
@@ -678,7 +678,7 @@ Szene nach Rätsel 5. Archimedes kommt zurück, in ein Handtuch gewickelt, und b
 | W2\_TRAI\_MAX\_0110 | Max | Noch mal. | steht von selbst auf, klopft den Sand ab |
 | W2\_TRAI\_PIX\_0120 | Pixel | Verzeihung. Was hast du da gerade gesagt? |  |
 | W2\_TRAI\_MAX\_0130 | Max | Noch mal. Der Winkel war fast richtig. | setzt sich hin, dritter Versuch |
-| W2\_TRAI\_PIX\_0140 | Pixel | Er hat „noch mal“ gesagt. Freiwillig. Beim Sport. // Ich kenne diesen Jungen seit vierzehn Jahren, und ich habe ihn auf jedem Sofa dieses Hauses liegen sehen. // Er hat noch nie „noch mal“ gesagt. Nicht einmal beim Nachtisch. | fassungslos, Schwanz gesträubt |
+| W2\_TRAI\_PIX\_0140 | Pixel | Er hat „noch mal“ gesagt. Freiwillig. Beim Sport. // Er hat noch nie „noch mal“ gesagt. Nicht einmal beim Nachtisch. | fassungslos, Schwanz gesträubt |
 | W2\_TRAI\_NAR\_0150 | – | Max fliegt. Landet. Steht. | Animation; Max' Haltung in dieser Szene etwas aufrechter |
 | W2\_TRAI\_ARC\_0160 | Archimedes | Perfekt! Also: gut. Also: brauchbar. Der Hebel kommt mit nach Olympia, und du bist mein Schüler. // Ich hatte nie einen Schüler. Du bist der erste. Enttäusch mich nicht. | Wurfhebel ins Stadion; Tag 1 vorbereitet |
 | W2\_TRAI\_MAX\_0170 | Max | Das bleibt unter uns. Das mit dem „Noch mal“. |  |

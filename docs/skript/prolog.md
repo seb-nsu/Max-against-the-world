@@ -443,7 +443,7 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_MAX\_0060 | Max | Das lass ich lieber. Sonst steht's morgen in den Kommentaren. |
 | SYS\_ERS\_PIX\_0110 | Pixel | Interessant. Nein, Moment, ich habe es mir genauer angesehen. // Doch nicht interessant. Entschuldige die Aufregung. |
 | SYS\_ERS\_PIX\_0120 | Pixel | Ich bin viel zu wichtig für so etwas. // Frag mich wieder, wenn es um Fisch geht oder um ein Kissen. |
-| SYS\_ERS\_PIX\_0130 | Pixel | Das ist weder essbar noch zum Draufschlafen geeignet. // Damit fällt es in die große Kategorie der Dinge, die mich nichts angehen. |
+| SYS\_ERS\_PIX\_0130 | Pixel | Das ist weder essbar noch zum Draufschlafen geeignet. |
 | SYS\_ERS\_PIX\_0140 | Pixel | Meine Pfoten sind für Größeres bestimmt. // Für Thunfisch zum Beispiel, oder für das gelegentliche Umwerfen einer Vase. |
 | SYS\_ERS\_MAX\_0070 | Max | Das ist eine Idee, die ich nicht mal Pixel erzählen würde, und der hält eh schon nichts von mir. |
 | SYS\_ERS\_MAX\_0080 | Max | Hab ich mal in einer Serie gesehen. Die wurde danach abgesetzt. |
@@ -467,7 +467,7 @@ Zufällig gezogen, wenn nichts Spezielles passt; gelten für das ganze Spiel. Ma
 | SYS\_ERS\_PIX\_0150 | Pixel | Versuch es mit Thunfisch. Ich sage das nicht aus Eigennutz, // sondern weil die Erfahrung lehrt, dass sich fast jedes Problem mit Thunfisch lösen lässt. |
 | SYS\_ERS\_PIX\_0160 | Pixel | Ich habe das gesehen, und ich werde es leider nie wieder vergessen. // Dabei vergesse ich sonst alles, was man nicht essen kann. |
 | SYS\_ERS\_PIX\_0170 | Pixel | Nein. Und ich sage das als jemand, der seit Jahren beruflich Nein sagt. |
-| SYS\_ERS\_PIX\_0180 | Pixel | Darauf kann man nicht schlafen. Ich habe es nicht ausprobiert, aber ich sehe so etwas. // Und worauf man nicht schlafen kann, hat in meinen Augen keinen Zweck. |
+| SYS\_ERS\_PIX\_0180 | Pixel | Darauf kann man nicht schlafen. Ich habe es nicht ausprobiert, aber ich sehe so etwas. |
 | SYS\_ERS\_PIX\_0190 | Pixel | Ich kannte einmal eine Katze, die genau das versucht hat. // Sie spricht bis heute nicht darüber, und wir respektieren das alle. |
 | SYS\_ERS\_PIX\_0200 | Pixel | Das riecht nach einem Fehler. Und bevor du fragst: Ja, Fehler haben einen Geruch, // und meine Nase gehört zu den besten dieses Landkreises. |
 | SYS\_ERS\_PIX\_0210 | Pixel | Ich könnte dir helfen. Ich könnte aber auch schlafen. // Du darfst raten, wofür ich mich entscheide. Weck mich bitte erst, wenn du die Antwort hast. |

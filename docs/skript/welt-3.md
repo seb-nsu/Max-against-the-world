@@ -249,7 +249,7 @@ Ebene: Realität. Morphäus wartet am Gasseneingang, sobald Max ihn kennt. Der A
 | W3\_APO\_MAX\_0250 | Max | Kisten, und dahinter noch mehr Kisten. Wahrscheinlich voll mit beigen Pastillen. | Ansehen: Kisten |
 | W3\_APO\_MAX\_0255 | Max | Eine Kiste ist offen, und da drin ist noch eine Kiste. Diese Gasse hat ein Problem. | Ansehen: Kisten, zweites Mal |
 | W3\_APO\_MAX\_0260 | Max | Ein Rohr, das tropft. Im Jahr 2099. Unser Vermieter sagt seit drei Jahren, er kümmert sich. Der hier offenbar auch. | Ansehen: Tropfendes Rohr |
-| W3\_APO\_PIX\_0265 | Pixel | Das Rohr tropft in eine Dose. Die Dose ist leer, ich habe es geprüft. Zweimal. // Beim zweiten Mal hatte ich noch Hoffnung. Das war ein Fehler, den ich heute nicht wiederholen werde. | Ansehen: Tropfendes Rohr, zweites Mal |
+| W3\_APO\_PIX\_0265 | Pixel | Das Rohr tropft in eine Dose. Die Dose ist leer, ich habe es geprüft. Zweimal. | Ansehen: Tropfendes Rohr, zweites Mal |
 | W3\_APO\_MAX\_0270 | Max | Eine Lampe, die flackert. Wenn sie es im Takt täte, wäre es Atmosphäre. So ist es ein Wackelkontakt. | Ansehen: Wandlampe |
 | W3\_APO\_PIX\_0280 | Pixel | Die Lampe flackert in Morse. Sie sagt „Hilfe“. Oder „Hering“. // Ich höre immer, was ich hören will, und meistens ist es Hering. | Ansehen: Wandlampe, zweites Mal |
 | W3\_APO\_MAX\_0290 | Max | Morphäus. Steht in der Gasse, wartet und sieht dabei weise aus. Das kann nicht jeder. | Ansehen: Morphäus in der Gasse |
@@ -283,7 +283,7 @@ Szene nach der Diagnose. Zwei Pastillen liegen im Fach. Die Zeilen 0410 bis 0450
 | W3\_SOFA\_PIX\_0560 | Pixel | Du hast in einer Gasse gelegen und gelächelt. Im Regen. // Ich habe dich angestupst, und du hast „noch fünf Minuten“ gesagt. | zurück in der Gasse; Szene beginnt neu beim Fach |
 | W3\_APO\_MAX\_0570 | Max | Das war … voll gemütlich. Ich wär fast liegen geblieben. Die nicht. | sieht beim „Die nicht.“ auf die blaue Pastille und greift dann zur roten (Prüffund 258); Entwicklungsmoment |
 | W3\_APO\_MAX\_0580 | Max | Die rote. | Benutzen: rote Pastille |
-| W3\_APO\_PIX\_0590 | Pixel | Du wählst freiwillig das Unbequeme. Das muss ich mir notieren, mit Datum. // Ich habe kein Datum. Ich notiere also den Regen, der ist ohnehin jeden Tag derselbe. |  |
+| W3\_APO\_PIX\_0590 | Pixel | Du wählst freiwillig das Unbequeme. Das muss ich mir notieren, mit Datum. |  |
 | W3\_APO\_MAX\_0600 | Max | Ich weiß nicht, was drüben ist. Das Sofa kenn ich auswendig. | schluckt; Animation Pastille schlucken |
 | W3\_APO\_MOR\_0610 | Morphäus | Dann lass dich überraschen. Und wenn drüben ein Wecker klingelt: Steh auf. Ich bringe den Kater zu den anderen. Er wird sich äußern. | fängt Pixel auf |
 | W3\_APO\_PIX\_0620 | Pixel | Nass. Getragen. Von einem Mann in Strickjacke. // Ich dachte, mein Tiefpunkt läge hinter mir. Wie sich zeigt, liegt er in einer Strickjacke. | Bild wird grün und zu sauber |
@@ -705,7 +705,7 @@ Szene beim ersten Ebenenwechsel in die Realität, egal über welchen Wecker. Ebe
 | W3\_BAS\_PIX\_0610 | Pixel | Fenster zu. Ich bin nass, wie immer. // Wenn diese Welt ein Motto hätte, dann dieses: Pixel ist nass. | Spielfigur Pixel: Fenster schließen |
 | W3\_BAS\_PIX\_0615 | Pixel | Das Fenster bleibt offen. Max ist drüben noch nicht fertig, und ich bin gerade so schön kalt. | Spielfigur Pixel: Fenster schließen, solange Max im Labor ist und die Zelle glüht |
 | W3\_BAS\_MAX\_0620 | Max | Ein Lüftungsschacht. Offen. Katzengroß. Das ist eine Einladung, und sie ist nicht an mich gerichtet. | Ansehen: Lüftungsschacht |
-| W3\_BAS\_PIX\_0625 | Pixel | Der Schacht ruft mich. Ich höre es deutlich. Er sagt: Krabbel. // Ich sage: später. Ein Profi lässt sich nicht von jedem Loch in der Wand herumkommandieren. | Ansehen: Lüftungsschacht, zweites Mal |
+| W3\_BAS\_PIX\_0625 | Pixel | Der Schacht ruft mich. Ich höre es deutlich. Er sagt: Krabbel. | Ansehen: Lüftungsschacht, zweites Mal |
 | W3\_BAS\_PIX\_0630 | Pixel | Ein Schacht, eng, dunkel und aus Metall. Jede Katze würde da hineingehen. // Ich bin nicht jede Katze. Ich gehe trotzdem, aber aus ganz anderen, viel besseren Gründen. | Spielfigur Pixel: Benutzen Lüftungsschacht; Animation Schacht kriechen |
 | W3\_BAS\_PIX\_0640 | Pixel | Der Schacht führt zur Kühlung: Rohre, Ventile und ein Eimer Wasser. Jemand hat hier einmal geputzt und dann aufgegeben. | Spielfigur Pixel: Ende des Schachts |
 | W3\_BAS\_PIX\_0650 | Pixel | Ich kippe den Eimer über die Kühlung. Drüben regnet es jetzt, und zwar drinnen. // Ich finde, das ist nur gerecht. Warum sollte ich als Einziger nass sein? | Spielfigur Pixel: Benutzen Wassereimer auf Kühlung; Simulation: Regen in Räumen |
@@ -786,7 +786,7 @@ Ebene: Realität, Spielfigur Pixel. Die Tasse steht am Tischrand, Piepsi rostet 
 | W3\_PIEP\_MAX\_0230 | Max | Piepsi. Weiß, rund, Hut, drei Räder. Wie ein Eimer mit Karriere. Sag ich ihm aber nicht. | Ansehen: Piepsi, nach Rätsel 13 |
 | W3\_PIEP\_MAX\_0235 | Max | Er fährt einen kleinen Kreis, wenn er sich freut. Gerade fährt er drei. | Ansehen: Piepsi, nach Rätsel 13, zweites Mal |
 | W3\_PIEP\_PIE\_0240 | Piepsi | Piiiep. | Benutzen: Piepsi, nach Rätsel 13 |
-| W3\_PIEP\_PIX\_0250 | Pixel | Er sagt: „Fass mich nicht an.“ Ein Piep, eine ganze Haltung. // Ich lerne gerade sehr viel von ihm, und das sage ich nicht oft über jemanden aus Blech. | nach 0240 |
+| W3\_PIEP\_PIX\_0250 | Pixel | Er sagt: „Fass mich nicht an.“ Ein Piep, eine ganze Haltung. | nach 0240 |
 | W3\_PIEP\_PIX\_0260 | Pixel | Ich werfe nichts vom Tisch, was nicht am Rand steht. Ich habe Regeln. // Genau genommen habe ich eine einzige, und es ist diese. Sie hat sich bisher bestens bewährt. | Spielfigur Pixel: Benutzen Tisch ohne Tasse |
 | W3\_PIEP\_MAX\_0270 | Max | Ich könnt sie runterwerfen. Aber bei mir wär's Absicht. Pixel kann das besser. | Benutzen: Kalles Tasse als Max; vor Rätsel 13 |
 | W3\_PIEP\_KAL\_0280 | Kalle | Ich mach mir neuen Kaffee. Der braucht eine Woche. Ich sag Bescheid, wenn er steht. Er steht dann wirklich. | Reden: Kalle, nach Rätsel 13 |
@@ -1117,7 +1117,7 @@ Gespräch mit M.U.T.T.I. Die drei Regeln sind Optionen, sobald sie im Notizbuch 
 | W3\_KERN\_MUT\_0320 | M.U.T.T.I. | Von hier oben sieht man alle. Und man kann niemanden umarmen. Das ist praktisch. Umarmungen sind unhygienisch. |  |
 | W3\_KERN\_PIX\_0330 | Pixel (aus dem Lautsprecher) | Keine Umarmungen. Das ist trauriger als ein Hundekuchen in einer Kekstüte, und den habe ich mit eigenen Augen gesehen. | nach 0320 |
 | W3\_KERN\_MAX\_0340 | Max | Ich hab noch nicht alle Regeln. Sie hält mich hin, und ich kann nicht sagen, womit. | Reden: M.U.T.T.I. mit weniger als drei Regeln im Notizbuch |
-| W3\_KERN\_PIX\_0350 | Pixel (aus dem Lautsprecher) | Die fehlenden Regeln liegen nicht im Labor. Wechsle zu mir, dann schüttle ich deine Kapsel. // Und zwar mit einem Vergnügen, das ich nicht im Geringsten zu verbergen gedenke. | nach 0340, nur wenn Regel 2 fehlt (oder Regel 1 ohne Akte); Hinweis auf den Rückweg aus dem Labor |
+| W3\_KERN\_PIX\_0350 | Pixel (aus dem Lautsprecher) | Die fehlenden Regeln liegen nicht im Labor. Wechsle zu mir, dann schüttle ich deine Kapsel. | nach 0340, nur wenn Regel 2 fehlt (oder Regel 1 ohne Akte); Hinweis auf den Rückweg aus dem Labor |
 | W3\_KERN\_PIX\_0357 | Pixel | Eine Regel hängt noch an einer Wand. In der Kammer mit dem Gekritzel. | nach 0340, nur wenn allein Regel 3 fehlt |
 | W3\_KERN\_PIX\_0355 | Pixel (aus dem Lautsprecher) | Was du suchst, trägst du schon mit dir herum. // Ich trage auch immer alles mit mir herum. Hauptsächlich Fell. | nach 0340, wenn Regel 1 fehlt und Max die Akte bei sich hat |
 
@@ -1182,7 +1182,7 @@ Pixel kommentiert ungefragt, wenn der Spieler 45 Sekunden nichts tut. Zufällig 
 
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
-| W3\_STR\_PIX\_0910 | Pixel | Es regnet. Immer noch. Ich dachte, ich sage es mal, falls es dir entgangen ist. // Mir ist es nicht entgangen. Mir entgeht nie etwas, das mich nass macht. | Straße, Realität |
+| W3\_STR\_PIX\_0910 | Pixel | Es regnet. Immer noch. Ich dachte, ich sage es mal, falls es dir entgangen ist. | Straße, Realität |
 | W3\_STR\_PIX\_0920 | Pixel | Der Mann mit dem Hut starrt dich immer noch an. Einer von euch beiden muss irgendwann blinzeln, und er wird es nicht sein. | Straße, vor Rätsel 1 |
 | W3\_STR\_PIX\_0930 | Pixel | Herr Vier zählt mit, wie lange du schon da stehst. In Vierteln. // Beim vierten Viertel kocht er dir etwas, ob du willst oder nicht. | Straße |
 | W3\_APO\_PIX\_0910 | Pixel | Der Automat wartet, und ich warte. Nur der Regen wartet nicht, der macht einfach weiter, wie er es seit Jahren tut. | Apothekengasse |
@@ -1234,7 +1234,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W3\_INV\_MAX\_0120 | Max | Die Energiezelle. Jetzt frostig und harmlos. Ich trag den Endgegner in der Hosentasche, und er ist kalt wie ein Eis am Stiel. | Ansehen: Energiezelle, vereist |
 | W3\_INV\_MAX\_0125 | Max | Sie beschlägt meine Tasche von innen. Ich hab jetzt eine Hose mit Klimaanlage. | Ansehen: Energiezelle, vereist, zweites Mal |
 | W3\_INV\_MAX\_0130 | Max | Die Zelle glüht in meiner Tasche. Ich spüre sie durch drei Schichten Stoff. Opa, du schuldest mir eine Hose. | Reserve, kommt nicht vor: die Zelle kommt nur kalt ins Inventar (W3\_ZELLE\_KALT, Prüffund 422); war „Ansehen: Energiezelle, glühend“ |
-| W3\_INV\_PIX\_0135 | Pixel | Du klingst nach Bügeleisen. Wenn du zurück bist, setze ich mich trotzdem auf dich. // Wärme ist Wärme, und ich bin gerade nicht in der Position, wählerisch zu sein. | Reserve, kommt nicht vor: wie 0130 (Prüffund 422) |
+| W3\_INV\_PIX\_0135 | Pixel | Du klingst nach Bügeleisen. Wenn du zurück bist, setze ich mich trotzdem auf dich. | Reserve, kommt nicht vor: wie 0130 (Prüffund 422) |
 
 ## 18c. Gespräch erschöpft (ABS)
 
@@ -1269,7 +1269,7 @@ Pixel wird als Gegenstand aus dem Inventar auf eine Figur oder einen Hotspot gez
 | W3\_STR\_PIX\_1040 | Pixel | Er weint in die Nudeln, und ich sitze daneben. Er hört kurz auf. Dann weint er lauter. Ich habe diese Wirkung. | Pixel auf weinenden Mann |
 | W3\_STR\_PIX\_1050 | Pixel | Sie streitet mit dem Schirm. Ich stelle mich auf die Seite des Schirms. Sie hält mich für unhöflich. Der Schirm hält mich für weise. | Pixel auf Frau mit Regenschirm |
 | W3\_STR\_PIX\_1060 | Pixel | Er spielt für mich. Ein Lied. Es heißt „Katze im Regen“. Ich bin gerührt und würde trotzdem lieber drinnen sein. | Pixel auf Straßenmusiker |
-| W3\_STR\_PIX\_1070 | Pixel | Brühe, Nudeln, vier Stück. Ich habe nur am Dampf gerochen und habe jetzt weniger Hunger als vorher. // Das muss man erst mal schaffen. | Pixel auf Nudeltopf |
+| W3\_STR\_PIX\_1070 | Pixel | Brühe, Nudeln, vier Stück. Ich habe nur am Dampf gerochen und habe jetzt weniger Hunger als vorher. | Pixel auf Nudeltopf |
 | W3\_STR\_PIX\_1080 | Pixel | Der Hörer riecht nach tausend Ohren. Ich höre rein. Regen. Jemand ruft an, um Regen vorzuspielen. Das ist Kunst oder Einsamkeit. | Pixel auf Telefonzelle |
 | W3\_STR\_PIX\_1090 | Pixel | Ein nasses Papiereinhorn. Ich habe nur geschnuppert, und schon knickt das Horn ab. Das war der Regen, falls jemand fragt. | Pixel auf Origami-Einhorn |
 | W3\_STR\_PIX\_1100 | Pixel | Das Plakat riecht nach nichts. Pizza, die nach nichts riecht. Das ist die Zukunft, und sie ist eine Enttäuschung. | Pixel auf Pizza-Plakat |

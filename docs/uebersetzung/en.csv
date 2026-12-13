@@ -281,9 +281,7 @@ FI_RIEG_OPA_0190,Hands off! That's set to the exact degree! The exact degree!
 FI_RIEG_PIX_0040,I always thought he was harmless. For fourteen years.
 FI_RIEG_PIX_0040_2,"Fourteen years, young man. I slept on his lap. I showed him my belly."
 FI_RIEG_PIX_0050,"""Soft and warm."" That is either the end of the world or something one could lie on most comfortably."
-FI_RIEG_PIX_0050_2,And I honestly do not know which of the two to wish for.
 FI_RIEG_PIX_0100,"I would fit under a door. Through iron, sadly not."
-FI_RIEG_PIX_0100_2,"I have never tried, and I am not trying now either. There are limits, and one of them is iron."
 FI_RIEG_PIX_0125,Something brown that grows and smells warm. I am hungry and frightened at the same time.
 FI_RIEG_PIX_0125_2,"Those are, incidentally, my two favourite feelings. Usually I have them one after the other."
 FI_RIEG_PIX_0130,It smells. It does not smell like the end of the world.
@@ -291,7 +289,6 @@ FI_RIEG_PIX_0130_2,"The end of the world smells of sulphur, every tomcat knows t
 FI_RIEG_PIX_0230,"The television is the only way out up here. And, let it be stressed, also the only way in."
 FI_RIEG_PIX_0230_2,"Think about who tends to come in through ways in. Old acquaintances, for example."
 FI_RIEG_PIX_0255,The dog biscuits survived the journey. Sadly.
-FI_RIEG_PIX_0255_2,"Some things are more eternal than any energy cell, and nearly all of them are inedible."
 FI_RIEG_PIX_0270,You are taking the dog biscuits. Now. While your grandmother is coming up the stairs.
 FI_RIEG_PIX_0270_2,I saw nothing. I was not here. I am a rumour.
 FI_RUF_ARC_0120,"Eureka! No, wait, wrong occasion. A locked attic? A lever! You need a lever!"
@@ -797,7 +794,6 @@ SYS_ERS_PIX_0110_2,Not interesting after all. Forgive the excitement.
 SYS_ERS_PIX_0120,I am far too important for that sort of thing.
 SYS_ERS_PIX_0120_2,Ask me again when it concerns fish or a cushion.
 SYS_ERS_PIX_0130,That is neither edible nor suitable for sleeping on.
-SYS_ERS_PIX_0130_2,Which puts it in the large category of things that are none of my business.
 SYS_ERS_PIX_0140,My paws are destined for greater things.
 SYS_ERS_PIX_0140_2,"For tuna, for example, or for the occasional knocking over of a vase."
 SYS_ERS_PIX_0150,"Try tuna. I do not say this out of self-interest,"
@@ -806,7 +802,6 @@ SYS_ERS_PIX_0160,"I saw that, and unfortunately I shall never be able to forget 
 SYS_ERS_PIX_0160_2,Even though I normally forget everything one cannot eat.
 SYS_ERS_PIX_0170,No. And I say that as someone who has been saying no professionally for years.
 SYS_ERS_PIX_0180,"One cannot sleep on that. I have not tried, but I can tell these things."
-SYS_ERS_PIX_0180_2,"And what cannot be slept on serves, in my view, no purpose."
 SYS_ERS_PIX_0190,I once knew a cat who tried exactly that.
 SYS_ERS_PIX_0190_2,"She does not talk about it to this day, and we all respect that."
 SYS_ERS_PIX_0200,"That smells like a mistake. And before you ask: yes, mistakes have a smell,"
@@ -1013,7 +1008,6 @@ W1_BERG_PIX_0060_2,I recognise it by the smell. Your grandfather makes his coffe
 W1_BERG_PIX_0065,"I smelled the coffee again, and it smelled back."
 W1_BERG_PIX_0065_2,"We do not respect each other, the coffee and I, and we never shall."
 W1_BERG_PIX_0130,He smells of coffee and is asleep anyway. This goblin has his life under control.
-W1_BERG_PIX_0130_2,"He has grasped what matters, which is more than I can say of most humans."
 W1_BERG_PIX_0135,"He rolled over in his sleep and simply carried on sleeping, without a cushion."
 W1_BERG_PIX_0135_2,"That is true greatness. If he starts purring now, I am stepping down."
 W1_BERG_PIX_0590,He accepted ketchup as blood.
@@ -2076,7 +2070,6 @@ W1_TAV_PIX_1300,"Hand. It. Over. A pawful, that is all I ask."
 W1_TAV_PIX_1300_2,"I lured the cat away, at great risk to my heart, and that gives me a claim."
 W1_TAV_PIX_1320,You do not even know what for yet.
 W1_TAV_PIX_1420,You are taking a rug with you. I do not want to know why.
-W1_TAV_PIX_1420_2,"That is to say, I already suspect, and I hate everything I suspect."
 W1_TAV_PIX_1427,"Why not ask her what she wants first? I translate, for a fee."
 W1_TAV_PIX_1427_2,"The fee is tuna. You know that, and Berta suspects it."
 W1_TAV_PIX_1450,An egg. Soft-boiled. For breakfast. That is going on my list.
@@ -2274,7 +2267,6 @@ W1_WALD_MAX_0750,The goblins are on strike?
 W1_WALD_MAX_0770,And the grandmother?
 W1_WALD_NAR_0510,The roses open one after another. A pink cloud rises.
 W1_WALD_PIX_0040,"Do not eat. I am saying that to myself, out loud."
-W1_WALD_PIX_0040_2,"It helps a little. Not much, but a little."
 W1_WALD_PIX_0060,"Sneezeroses. I cannot smell them, because they are closed."
 W1_WALD_PIX_0060_2,"And that is the only thing I like about them. Flowers belong in vases, not in noses."
 W1_WALD_PIX_0065,"I look at them, and they look at me. We have made a pact:"
@@ -3755,7 +3747,6 @@ W2_THRO_PIX_0290_2,At last a language that has understood what matters in life.
 W2_THRO_PIX_0310,"Onions, bread, dates and fat. I do not wish to tell you where to go."
 W2_THRO_PIX_0310_2,"But if you do not go that way immediately, I shall go alone, and I will not be coming back."
 W2_THRO_PIX_0325,"A golden bowl, and it is empty. That is an invitation."
-W2_THRO_PIX_0325_2,One nobody here seems to accept. I do. I always accept invitations.
 W2_THRO_RAM_0020,Who is that? A visitor? Or a petitioner? Or … could it be both? Oh no. That's too much.
 W2_THRO_RAM_0055,"Your message has reached me. Loudly, with feeling. First the cat, then me. Or the other way round? No. First the cat."
 W2_THRO_RAM_0340,"The plate? Take it. Or don't. No, take it. Or … oh, it's already gone. Good. Then that's decided."
@@ -3779,8 +3770,7 @@ W2_TRAI_NAR_0150,Max flies. Lands. Stands.
 W2_TRAI_PIX_0060,Two metres. A hare jumps further. A hare who does not feel like it.
 W2_TRAI_PIX_0120,I beg your pardon. What did you just say?
 W2_TRAI_PIX_0140,"He said ""again"". Voluntarily. During sport."
-W2_TRAI_PIX_0140_2,"I have known this boy for fourteen years, and I have seen him lying on every sofa in that house."
-W2_TRAI_PIX_0140_3,"He has never said ""again"". Not even at pudding."
+W2_TRAI_PIX_0140_2,"He has never said ""again"". Not even at pudding."
 W2_TRAI_PIX_0180,"I shall tell everyone. Starting with the crocodile, because he listens so nicely."
 W2_WERK_ARC_0080,"Take it, take it! But don't point it at ships. That caused trouble last time."
 W2_WERK_ARC_0160,"The vinegar? That used to be wine, twenty-five years ago. I forgot about it. I forget everything that can't be calculated."
@@ -3869,7 +3859,6 @@ W2_WERK_PIX_0220_2,I am beginning to recognise a pattern. And I have decided to 
 W2_WERK_PIX_0295,The gulls here are insolent. They look at me as if I were the fish.
 W2_WERK_PIX_0295_2,"When I get out of here, we shall have a conversation between hunters. It will be brief."
 W2_WERK_PIX_0550,Something other than weighing. I would knock it off the table.
-W2_WERK_PIX_0550_2,"With me that helps with almost everything, and if it does not, the object was not important anyway."
 W2_ZURU_PIX_0010,"The river flows, the sand trickles, and you stand."
 W2_ZURU_PIX_0010_2,"Two out of three things here are moving, and I regret to inform you which one is not."
 W2_ZURU_PIX_0020,The crocodile has just bowed to me. Not to you. It thinks you are driftwood.
@@ -3969,13 +3958,11 @@ W3_APO_PIX_0230,"I see myself in the lens: wet, striped, with a paw like the sla
 W3_APO_PIX_0240,"Boxes, and behind them more boxes. Boxes never come alone."
 W3_APO_PIX_0240_2,I would climb into every single one if I were not busy right now. Being wet.
 W3_APO_PIX_0265,"The pipe drips into a tin. The tin is empty, I checked. Twice."
-W3_APO_PIX_0265_2,The second time I still had hope. That was a mistake I will not repeat today.
 W3_APO_PIX_0280,"The lamp is flickering in Morse. It says ""help"". Or ""herring""."
 W3_APO_PIX_0280_2,"I always hear what I want to hear, and usually it is herring."
 W3_APO_PIX_0450,Biscuits. In a bag. Out of my reach.
 W3_APO_PIX_0450_2,"I shall remember this, Cardigan. I remember everything to do with biscuits, and I forgive very slowly."
 W3_APO_PIX_0590,"You are choosing the uncomfortable option of your own free will. I must make a note of that, with the date."
-W3_APO_PIX_0590_2,"I have no date. So I shall note the rain, it is the same every day anyway."
 W3_APO_PIX_0620,Wet. Carried. By a man in a cardigan.
 W3_APO_PIX_0620_2,"I thought I had already hit rock bottom. As it turns out, rock bottom wears a cardigan."
 W3_APO_PIX_0910,"The machine is waiting, and I am waiting. Only the rain is not waiting, it just carries on, as it has for years."
@@ -4092,7 +4079,6 @@ W3_BAS_PIX_0610,"Window shut. I am wet, as always."
 W3_BAS_PIX_0610_2,"If this world had a motto, it would be this: Pixel is wet."
 W3_BAS_PIX_0615,"The window stays open. Max is not finished over there, and I am finally nice and cold."
 W3_BAS_PIX_0625,The shaft is calling me. I can hear it clearly. It says: crawl.
-W3_BAS_PIX_0625_2,I say: later. A professional does not let every hole in the wall order him about.
 W3_BAS_PIX_0630,"A shaft, narrow, dark and made of metal. Any cat would go in there."
 W3_BAS_PIX_0630_2,"I am not any cat. I am going in anyway, but for entirely different, much better reasons."
 W3_BAS_PIX_0640,"The shaft leads to the cooling system: pipes, valves and a bucket of water. Someone once cleaned here and then gave up."
@@ -4405,7 +4391,6 @@ W3_INV_PIX_0045_2,Every rustle could be tuna. It is never tuna.
 W3_INV_PIX_0115,A rubber chicken with a hole in the middle.
 W3_INV_PIX_0115_2,"I once hunted one of those, in the living room, all night long. It screamed with every bite. I won."
 W3_INV_PIX_0135,"You sound like an iron. When you are back, I am sitting on you anyway."
-W3_INV_PIX_0135_2,"Warmth is warmth, and I am in no position to be choosy right now."
 W3_KAM1_BER_0170,…
 W3_KAM1_MAX_0030,"She sounds like the school secretary, only with lasers."
 W3_KAM1_MAX_0070,"A device on the wall. White, with a handle and an orange tip. It looks like I'm not allowed to touch it. So I'm touching it."
@@ -4623,7 +4608,6 @@ W3_KERN_PIX_0220,You switched off a food mixer with three sentences.
 W3_KERN_PIX_0220_2,"Normally I need a paw, a table edge and a good moment for that."
 W3_KERN_PIX_0330,"No hugs. That is sadder than a dog biscuit in a biscuit bag, and I have seen one with my own eyes."
 W3_KERN_PIX_0350,"The missing rules are not in the lab. Switch to me, then I shall shake your pod."
-W3_KERN_PIX_0350_2,And with a pleasure I have not the slightest intention of hiding.
 W3_KERN_PIX_0357,One rule is still hanging on a wall. In the chamber with the scribbles.
 W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
 W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
@@ -4848,7 +4832,6 @@ W3_PIEP_PIX_0150,"He has been here before, you can smell it on the message. Cake
 W3_PIEP_PIX_0180,"He says: ""Here. The table. And never call me bucket again."" Nobody called him bucket. He holds grudges. I like him."
 W3_PIEP_PIX_0200,You just spent three minutes sorting a table you supposedly never needed.
 W3_PIEP_PIX_0250,"He says: ""Don't touch me."" One beep, a whole attitude."
-W3_PIEP_PIX_0250_2,"I am learning a great deal from him right now, and I do not often say that about someone made of tin."
 W3_PIEP_PIX_0260,I do not push anything off a table that is not standing at the edge. I have rules.
 W3_PIEP_PIX_0260_2,"Strictly speaking I have only one, and this is it. It has served me extremely well so far."
 W3_SIM_MAX_0020,"Okay, dry. That's progress, even if I don't know towards what."
@@ -4971,7 +4954,6 @@ W3_STR_PIX_0230_2,"Ask a vacuum cleaner what it is planning. It will not tell yo
 W3_STR_PIX_0270,"Warm, and dry from below. I am staying here."
 W3_STR_PIX_0270_2,Call me when the world is saved or when someone hands out tuna. I do not care which comes first.
 W3_STR_PIX_0910,It is raining. Still. I thought I would mention it in case it escaped you.
-W3_STR_PIX_0910_2,It has not escaped me. Nothing that makes me wet ever escapes me.
 W3_STR_PIX_0920,"The man in the hat is still staring at you. One of you has to blink eventually, and it will not be him."
 W3_STR_PIX_0930,Mr Four is counting how long you have been standing there. In quarters.
 W3_STR_PIX_0930_2,"At the fourth quarter he will cook you something, whether you like it or not."
@@ -4984,7 +4966,6 @@ W3_STR_PIX_1040,He is crying into his noodles and I am sitting next to him. He s
 W3_STR_PIX_1050,She is arguing with the umbrella. I take the umbrella's side. She thinks I am rude. The umbrella thinks I am wise.
 W3_STR_PIX_1060,"He is playing for me. A song. It is called ""Cat in the Rain"". I am touched and would still rather be indoors."
 W3_STR_PIX_1070,"Broth, noodles, four of them. I only sniffed the steam and now I am less hungry than before."
-W3_STR_PIX_1070_2,That takes some doing.
 W3_STR_PIX_1080,The receiver smells of a thousand ears. I listen in. Rain. Someone is calling to play the rain. That is art or loneliness.
 W3_STR_PIX_1090,"A wet paper unicorn. I only sniffed it, and the horn snaps off. That was the rain, in case anyone asks."
 W3_STR_PIX_1100,"The poster smells of nothing. Pizza that smells of nothing. That is the future, and it is a disappointment."
@@ -5361,7 +5342,6 @@ W4_EMPF_MAX_0405,"Pixel says the test card used to come on after closedown. With
 W4_EMPF_NAR_0010,"Channel search: every channel flickers across the screen, then a golden channel clicks into place: 999."
 W4_EMPF_NAR_0200,Pause. Both security men freeze mid-step. Max walks between them.
 W4_EMPF_PIX_0030,It smells of carpet cleaner and power.
-W4_EMPF_PIX_0030_2,"I cannot stand either, and there is decidedly too much of both here."
 W4_EMPF_PIX_0260,And whoever has that sort of thing on tape wins.
 W4_EMPF_PIX_0260_2,"I speak from experience. I once saw your grandfather dance, and I have been getting double treats ever since."
 W4_EMPF_PIX_0280,Nothing but hits nobody remembers.
@@ -5471,7 +5451,6 @@ W4_FERN_MAX_0270,"Switching doesn't work here. The studio has no neighbours, it'
 W4_FERN_MAX_0280,"Mask off, sheet folded. Cheeseman only exists in comics. Out there I'm Max again, and he's enough."
 W4_FERN_NAR_0060,Static wipes across the picture. The new channel is on.
 W4_FERN_PIX_0040,"All buttons, complete. And none of them says ""Food""."
-W4_FERN_PIX_0040_2,"Every technology has a gap, and this one is particularly painful."
 W4_FERN_PIX_0045,"I counted, they are all there. I still demand a button for treats."
 W4_FERN_PIX_0045_2,"I shall write to the manufacturer. You write, I dictate, and we begin with ""Deeply disappointed Sir or Madam""."
 W4_FERN_PIX_0090,"Rewind. People used to do that with a pencil, in a cassette, turn by turn."
@@ -5809,7 +5788,6 @@ W4_INV_MAX_0020,"My superhero suit with cape, made from a bedsheet. I'm wearing 
 W4_INV_MAX_0025,"There's a fondue pot painted on the chest. Every hero needs an emblem, and mine bubbles."
 W4_INV_MAX_0030,"A videotape from the cellar archive: ""Zappi's Dollhouse, 1977."" I'm holding it like a raw egg. If the tape snaps, I've got nothing."
 W4_INV_PIX_0035,"A tape. If you look at it, the phone rings in seven days."
-W4_INV_PIX_0035_2,That was a joke. Probably. I still would not pick up.
 W4_KAPI_FLE_0100,I'm hanging here and I can hear everything! Mostly the blood in my ears!
 W4_KAPI_FLE_0310,"I'm a bat! Bats hang! I spent a lot of money on this, and I'm hanging until it's paid off!"
 W4_KAPI_FLE_0330,"I have money, a butler and forty-seven umbrellas. Sewn together. That's a superpower if you're rich enough."
@@ -5969,7 +5947,6 @@ W4_PIXM_PIX_0010,He stroked me and named a price while doing it.
 W4_PIXM_PIX_0010_2,"Apparently I am on special offer now, and well below value. That hurts more than the stroking."
 W4_PIXM_PIX_0020,The man holds a biscuit jar tighter than me.
 W4_PIXM_PIX_0020_2,"I respect priorities, really, but not these."
-W4_PIXM_PIX_0020_3,"A biscuit jar does not purr, it does not keep you warm, and it does not silently judge you."
 W4_PIXM_PIX_0030,"She offered me cheese, and I politely declined."
 W4_PIXM_PIX_0030_2,"Whereupon the tape laughed. I do not understand this channel, and it does not understand me either."
 W4_PIXM_PIX_0040,"He wants to photograph me on the skateboard, for his followers."
@@ -6214,7 +6191,6 @@ W4_SIT_PIX_0130_2,"An audience on my level. I would love to perform for them, bu
 W4_SIT_PIX_0215,Melted cheese. A meal that is already dead and still bubbles.
 W4_SIT_PIX_0215_2,"I am fascinated and disgusted at the same time, and that otherwise only happens to me with dog food."
 W4_SIT_PIX_0230,Cheese! Finally something edible in this inventory.
-W4_SIT_PIX_0230_2,"Not for me, of course. Cats cannot take it, and I take it even worse than most. But the principle is sound."
 W4_SIT_SMU_0010,"Honey, the fondue's burning!"
 W4_SIT_SMU_0050,The neighbours must have sent him. They're always sending someone.
 W4_SIT_SMU_0330,Fondue! Episode 112! Anyone who says it was lasagne didn't watch the episode. Or has no taste.
@@ -6312,7 +6288,6 @@ W4_STUD_PIX_0060_2,I just hope not the episode where you tried to make toast in 
 W4_STUD_PIX_0120,Max. Max! You have grown into the sofa!
 W4_STUD_PIX_0120_2,"I always said so, but I meant it as an insult, not as a weather forecast."
 W4_STUD_PIX_0170,That was almost a speech. I am shaken.
-W4_STUD_PIX_0170_2,"Shaken in a good way, but mostly shaken. I shall need a cushion in a moment."
 W4_STUD_PIX_0320,I am not saying anything now. That is my contribution. It is bigger than it looks.
 W4_STUD_PIX_0420,"Egg, flour, battery, remote, oven, preheat."
 W4_STUD_PIX_0420_2,I do not spoil things. Cats know things and keep quiet decoratively.
@@ -6480,7 +6455,6 @@ W4_VERH_NAR_0360,A little golden crown falls out of the hyena's fur and rolls al
 W4_VERH_PIX_0150,"You are lying there like a wet rug, my friend, and I say that with respect, predator to predator."
 W4_VERH_PIX_0150_2,Where were you yesterday at quarter past eight?
 W4_VERH_PIX_0170,A predator with fixed sleeping hours. I respect that deeply.
-W4_VERH_PIX_0170_2,"I respect hardly anything else, you should know that. But regular sleep is the foundation of all civilisation."
 W4_VERH_PIX_0200,"May I? I am a cat, and we read everything you can sit on, on principle."
 W4_VERH_PIX_0200_2,"Newspapers, letters, homework. Homework especially."
 W4_VERH_PIX_0220,"Page 14, 8:15 pm: ""At the other end of the savannah, a rhino sleeps."""
@@ -6677,7 +6651,6 @@ ZS1_DACH_OPA_0650,"By messenger. He'll be late, but he'll get there. Channel 7, 
 ZS1_DACH_PIX_0020,"Milk. Five seconds of nothing but milk, a glass and a cow."
 ZS1_DACH_PIX_0020_2,"And nobody in this household wonders why. Nobody except me, as usual."
 ZS1_DACH_PIX_0040,"You humans never see the adverts, only the programme."
-ZS1_DACH_PIX_0040_2,"That is, if I may point it out, your entire problem as a species. One of several."
 ZS1_DACH_PIX_0140,Yesterday it was free-range with its own dragon as security. Today it is in an egg box.
 ZS1_DACH_PIX_0140_2,I am not saying anything. I am just a cat.
 ZS1_DACH_PIX_0140_3,"A cat, mind you, with two very good eyes."
@@ -6696,7 +6669,6 @@ ZS1_DACH_PIX_0355_2,Only someone who has waited far too long for a place of her 
 ZS1_DACH_PIX_0360,"Seventeen remotes, and your grandfather asks you, of all people, whether you have seen his."
 ZS1_DACH_PIX_0360_2,"Think about that for a moment. I have been doing so for a while, mostly at night, on this very box."
 ZS1_DACH_PIX_0365,One of them has bite marks. They are not mine.
-ZS1_DACH_PIX_0365_2,"I mention it purely as a precaution, because someone is about to ask. Someone always asks, and it always lands on the cat."
 ZS1_DACH_PIX_0410,Like a plan. Naturally. How else.
 ZS1_DACH_PIX_0436,"Mine too. All four of them, in chorus."
 ZS1_DACH_PIX_0436_2,"I am an indoor cat. My paws are built for carpet, and over there it was three days of moats and goat tracks."

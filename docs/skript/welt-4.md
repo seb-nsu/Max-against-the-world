@@ -195,7 +195,7 @@ Ansehen und Benutzen der beiden Werkzeuge der Welt. Die Programmzeitschrift ist 
 | W4\_FERN\_MAX\_0025 | Max | Ich drück abwechselnd auf beide. Es passiert nichts, aber es fühlt sich trotzdem ein bisschen nach Macht an. | Ansehen: Fernbedienung, zwei Tasten, zweites Mal |
 | W4\_FERN\_MAX\_0030 | Max | Fast voll. Opa hätte längst Klebeband drumgewickelt, damit nichts rausfällt. Und dann noch mal, aus Liebe. | Ansehen: Fernbedienung, fünf oder sechs Tasten |
 | W4\_FERN\_MAX\_0035 | Max | Die Tasten haben alle verschiedene Farben. Der Hersteller konnte sich nicht entscheiden und hat dann einfach alle genommen. | Ansehen: Fernbedienung, fünf oder sechs Tasten, zweites Mal |
-| W4\_FERN\_PIX\_0040 | Pixel | Alle Tasten, vollständig. Und keine davon heißt „Futter“. // Jede Technik hat eine Lücke, und diese ist besonders schmerzhaft. | Ansehen: Fernbedienung, alle Tasten; Pixel |
+| W4\_FERN\_PIX\_0040 | Pixel | Alle Tasten, vollständig. Und keine davon heißt „Futter“. | Ansehen: Fernbedienung, alle Tasten; Pixel |
 | W4\_FERN\_PIX\_0045 | Pixel | Ich habe nachgezählt, es sind alle da. Ich verlange trotzdem eine Taste für Leckerli. // Ich werde dem Hersteller einen Brief schreiben. Du schreibst, ich diktiere, und wir beginnen mit „Sehr enttäuschte Damen und Herren“. | Ansehen: Fernbedienung, alle Tasten, zweites Mal; Pixel |
 | W4\_FERN\_MAX\_0050 | Max | Umschalten. Zapp. Das kann ich. Das ist das Einzige, wofür ich nie eine Anleitung gebraucht hab. | Benutzen: Umschalten, erstes Mal |
 | W4\_FERN\_NAR\_0060 | – | Rauschen wischt übers Bild. Der neue Sender steht. | Umschalt-Effekt, jedes Mal |
@@ -266,7 +266,7 @@ Ansehen, Benutzen und Gespräche in der Küche.
 | W4\_SIT\_MAX\_0210 | Max | Ein Topf geschmolzener Käse, der blubbert und nach zu viel Wein riecht. Opa würde sagen, das ist kein Essen, das ist ein Ereignis. | Ansehen: Fondue-Topf |
 | W4\_SIT\_PIX\_0215 | Pixel | Geschmolzener Käse. Eine Mahlzeit, die schon tot ist und trotzdem blubbert. // Ich bin gleichzeitig fasziniert und angewidert, und das passiert mir sonst nur bei Hundefutter. | Ansehen: Fondue-Topf, zweites Mal |
 | W4\_SIT\_MAX\_0220 | Max | Ein Stück Käse für unterwegs. Es tropft. Alles tropft, was ich mitnehme. | Nehmen: Fondue-Käse |
-| W4\_SIT\_PIX\_0230 | Pixel | Käse! Endlich etwas Essbares in diesem Inventar. // Nicht für mich, versteht sich. Katzen vertragen das nicht, und ich vertrage es noch schlechter als andere. Aber das Prinzip stimmt. | Fondue-Käse im Inventar; Pixel |
+| W4\_SIT\_PIX\_0230 | Pixel | Käse! Endlich etwas Essbares in diesem Inventar. | Fondue-Käse im Inventar; Pixel |
 | W4\_SIT\_MAX\_0240 | Max | Eine Bananenschale auf dem Boden, mitten in einer Sitcom. Das ist keine Schale, das ist ein Stichwort. | Ansehen: Bananenschale |
 | W4\_SIT\_MAX\_0245 | Max | Die Schale liegt genau da, wo gleich jemand langläuft. Hier wird nichts dem Zufall überlassen, außer vielleicht der Würde. | Ansehen: Bananenschale, zweites Mal |
 | W4\_SIT\_MAX\_0250 | Max | Ich heb sie auf, bevor es jemand anders tut. Also bevor jemand drauftritt, meine ich. Oder beides. | Nehmen: Bananenschale |
@@ -440,7 +440,7 @@ Vier Alibis. Gepard und Nashorn prüft Pixel, Geier und Hyäne prüft Max über 
 | W4\_VERH\_GEP\_0140 | Gepard | Hhhh … grrr … hhh. | Reden: Gepard als Max; unverständlich |
 | W4\_VERH\_PIX\_0150 | Pixel | Du liegst da wie ein nasser Teppich, mein Freund, und das sage ich mit Respekt unter Raubtieren. // Wo warst du gestern um Viertel nach acht? | Reden: Gepard, als Pixel |
 | W4\_VERH\_GEP\_0160 | Gepard | Am Wasserloch. Gedöst. Ich döse jeden Abend von acht bis neun. // Danach noch mal. Frag die Flamingos, die tratschen eh über alles. | für Pixel verständlich |
-| W4\_VERH\_PIX\_0170 | Pixel | Ein Raubtier mit festen Schlafzeiten. Das respektiere ich zutiefst. // Ich respektiere sonst kaum etwas, das solltest du wissen. Aber geregelter Schlaf ist die Grundlage jeder Zivilisation. |  |
+| W4\_VERH\_PIX\_0170 | Pixel | Ein Raubtier mit festen Schlafzeiten. Das respektiere ich zutiefst. |  |
 | W4\_VERH\_FLA\_0180 | Flamingos | Der Gepard? Lag hier. Den ganzen Abend. Hat geschnarcht. Hat im Schlaf „Schneller“ gesagt. Dreimal. | Reden: Flamingos, nach 0160; Alibi Gepard bestätigt, ins Notizbuch |
 | W4\_VERH\_MAX\_0190 | Max | Drei Flamingos als Zeugen. Das hält vor keinem Gericht, aber hier gibt es ja auch kein Gericht, nur einen Busch. |  |
 | W4\_VERH\_PIX\_0200 | Pixel | Darf ich mal? Ich bin Kater, und wir lesen grundsätzlich alles, worauf man sich setzen kann. // Zeitungen, Briefe, Hausaufgaben. Besonders gern Hausaufgaben. | Benutzen: Drehbuch, als Pixel |
@@ -943,7 +943,7 @@ Der Sendersuchlauf findet Kanal 999. Im Empfang liest Max den Aufzugscode in den
 | --- | --- | --- | --- |
 | W4\_EMPF\_NAR\_0010 | – | Sendersuchlauf: Alle Sender flackern durchs Bild, dann rastet ein goldener Kanal ein: 999. | Sendersuchlauf außerhalb der Zentrale, erstes Mal |
 | W4\_EMPF\_MAX\_0020 | Max | Kanal 999. Schwarzer Marmor, Gold und Fahrstuhlmusik. Hier wohnt also der Mann, der alles sendet, und es sieht aus wie in einer Bank. | erstes Betreten |
-| W4\_EMPF\_PIX\_0030 | Pixel | Es riecht nach Teppichreiniger und Macht. // Beides vertrage ich nicht, und von beidem gibt es hier entschieden zu viel. |  |
+| W4\_EMPF\_PIX\_0030 | Pixel | Es riecht nach Teppichreiniger und Macht. |  |
 | W4\_EMPF\_EMP\_0040 | Empfangsdame | Haben Sie einen Termin. | kaut Kaugummi, ohne Fragezeichen |
 | W4\_EMPF\_MAX\_0050 | Max | Ich habe eine Fernbedienung. |  |
 | W4\_EMPF\_EMP\_0060 | Empfangsdame | Das haben alle. Setzen Sie sich. Der Intendant empfängt niemanden. Er sendet nur. |  |
@@ -1040,7 +1040,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_ZAP\_0140 | Zappmann | Siehst du? Es tut gar nicht weh. Also? | nach dem Albtraum |
 | W4\_STUD\_ZAP\_0150 | Zappmann | Für immer. Das ist der Deal. Immer ist hier nicht lang. Immer ist nur bis zum Sendeschluss, und den habe ich abgeschafft. | nach Option 2; zurück zur Auswahl |
 | W4\_STUD\_MAX\_0160 | Max | Nein. Ich hab in letzter Zeit Dinge getan. Ich habe eine Hyäne überführt und getanzt. // Ich bin gerade erst aufgestanden. Ich setz mich nicht wieder hin. | nach Option 3 |
-| W4\_STUD\_PIX\_0170 | Pixel | Das war fast eine Rede. Ich bin erschüttert. // Positiv erschüttert, aber hauptsächlich erschüttert. Ich brauche gleich ein Kissen. |  |
+| W4\_STUD\_PIX\_0170 | Pixel | Das war fast eine Rede. Ich bin erschüttert. |  |
 | W4\_STUD\_ZAP\_0180 | Zappmann | Dann bleiben wir eben auf Sendung. LIVE! Die Zappmann-Show, ohne Pause, ohne Ende! | Band spielt, Kameras schwenken, Zappmann redet ins Publikum |
 | W4\_STUD\_MAX\_0190 | Max | Er hört nicht mehr zu. Er sendet. | Kampf beginnt; sichtbarer Grund: Live-Show läuft |
 | W4\_STUD\_NAR\_0200 | – | Pause. Band, Kameras und Publikum frieren ein. Nur Zappmann blinzelt. | Pause im Kampf, Schritt 1 |
@@ -1141,7 +1141,7 @@ Pixel wird als Gegenstand auf eine Figur oder einen Gegenstand gezogen (eine Zei
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W4\_PIXM\_PIX\_0010 | Pixel | Er hat mich gestreichelt und dabei einen Preis genannt. // Ich bin jetzt offenbar im Angebot, und zwar deutlich unter Wert. Das kränkt mich mehr als das Streicheln. | Pixel auf Gerd Glück |
-| W4\_PIXM\_PIX\_0020 | Pixel | Der Mann hält eine Keksdose fester als mich. // Ich respektiere Prioritäten, wirklich, aber diese nicht. // Eine Keksdose schnurrt nicht, sie wärmt nicht, und sie verurteilt einen nicht stumm. | Pixel auf Sitcom-Vater |
+| W4\_PIXM\_PIX\_0020 | Pixel | Der Mann hält eine Keksdose fester als mich. // Ich respektiere Prioritäten, wirklich, aber diese nicht. | Pixel auf Sitcom-Vater |
 | W4\_PIXM\_PIX\_0030 | Pixel | Sie hat mir Käse angeboten, und ich habe höflich abgelehnt. // Daraufhin hat das Band gelacht. Ich verstehe diesen Sender nicht, und er versteht mich auch nicht. | Pixel auf Sitcom-Mutter |
 | W4\_PIXM\_PIX\_0040 | Pixel | Er will mich auf dem Skateboard fotografieren, für seine Follower. // Er hat keine Follower, und ich habe auch keine. Das verbindet, aber nicht genug für ein Skateboard. | Pixel auf Sitcom-Sohn |
 | W4\_PIXM\_PIX\_0050 | Pixel | Er hat mich befragt, zwanzig Minuten lang, mit Zigarre. // Ich habe gestanden, dass ich die Keksdose nicht war, und er glaubt mir nicht. Mein erstes Verhör, und ich war brillant. | Pixel auf Kommissar |
@@ -1181,7 +1181,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W4\_INV\_MAX\_0020 | Max | Mein Superhelden-Anzug mit Umhang, aus einem Bettlaken. Ich trag Bettwäsche, und sie steht mir auch noch. | Ansehen: Bettlaken, Superhelden-Anzug |
 | W4\_INV\_MAX\_0025 | Max | Auf der Brust ist ein Fondue-Topf aufgemalt. Jeder Held braucht ein Wappen, und meins blubbert. | Ansehen: Bettlaken, Superhelden-Anzug, zweites Mal |
 | W4\_INV\_MAX\_0030 | Max | Ein Videoband aus dem Kellerarchiv: „Zappis Puppenstube, 1977.“ Ich halte es wie ein rohes Ei. Wenn das Band reißt, hab ich nichts. | Ansehen: Archivband |
-| W4\_INV\_PIX\_0035 | Pixel | Ein Band. Wenn du es ansiehst, klingelt in sieben Tagen das Telefon. // Das war ein Scherz. Wahrscheinlich. Ich würde trotzdem nicht rangehen. | Ansehen: Archivband, zweites Mal |
+| W4\_INV\_PIX\_0035 | Pixel | Ein Band. Wenn du es ansiehst, klingelt in sieben Tagen das Telefon. | Ansehen: Archivband, zweites Mal |
 
 ## 18c. Gespräch erschöpft (ABS)
 

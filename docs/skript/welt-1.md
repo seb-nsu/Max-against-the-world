@@ -357,7 +357,7 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | ID | Sprecher | Text | Auslöser |
 | --- | --- | --- | --- |
 | W1\_TAV\_MAX\_1410 | Max | Den nehm ich mit. Humbert sieht's nicht, der poliert. | Nehmen: Ziegenfell-Vorleger |
-| W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. // Das heißt, ich ahne es bereits, und ich hasse alles, was ich ahne. | nach 1410 |
+| W1\_TAV\_PIX\_1420 | Pixel | Du nimmst einen Teppich mit. Ich will nicht wissen, warum. | nach 1410 |
 | W1\_TAV\_MAX\_1422 | Max | Ein Ei, und obendrauf ein Huhn. Es guckt mich an, als hätte ich schon zugegriffen. | Ansehen: Ei; solange Berta draufsitzt |
 | W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
@@ -899,7 +899,7 @@ Hier liegen der Leuchtpilz (Rätsel 6), der Ketchup (Rätsel 10, Weg A) und die 
 | W1\_WALD\_MAX\_0025 | Max | Sie leuchten heller, wenn ich flüstere. Ich hab „Hallo“ geflüstert, und jetzt hab ich Freunde. | Ansehen: Leuchtpilze, zweites Mal |
 | W1\_WALD\_MAX\_0030 | Max | Einer reicht. Alwin hat „ein Leuchtpilz“ gesagt und nicht „eine Lichterkette“. | Nehmen: Leuchtpilz |
 | W1\_WALD\_MAX\_0032 | Max | Einer kommt mit. Im Zauberwald weiß man nie, wann man ein Nachtlicht braucht. | statt 0030, solange Max Alwins Rezept noch nicht kennt (R5-W1-15) |
-| W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. // Es hilft ein bisschen. Nicht viel, aber ein bisschen. | nach 0030 |
+| W1\_WALD\_PIX\_0040 | Pixel | Nicht essen. Ich sage das zu mir selbst, und zwar laut. | nach 0030 |
 | W1\_WALD\_MAX\_0050 | Max | Ein Busch voller rosa Rosen. Alle zu. Wie ein Chat, in dem keiner zuerst schreibt. | Ansehen: Niesrosen, geschlossen |
 | W1\_WALD\_MAX\_0055 | Max | Eine Rose zuckt, wenn ich hingucke. Sie ist kurz davor, so wie ich kurz vor einem Niesen. | Ansehen: Niesrosen, geschlossen, zweites Mal |
 | W1\_WALD\_PIX\_0060 | Pixel | Niesrosen. Ich rieche sie nicht, weil sie zu sind. // Und das ist das Einzige, was ich an ihnen mag. Blumen gehören in Vasen, nicht in Nasen. | Ansehen: Niesrosen, Pixel |
@@ -1138,7 +1138,7 @@ Rätsel 10 mit zwei Lösungswegen. Weg A: Leuchttrank als Fackel, Tarifvertrag m
 | W1\_BERG\_MAX\_0120 | Max | Ein runder Goblin mit Becher, der im Stehen schläft. Respekt, das schaff ich nur im Liegen. | Ansehen: Goblin-Arbeiter 2 |
 | W1\_BERG\_MAX\_0125 | Max | Er hat im Schlaf „mehr Urlaub“ gemurmelt. Manche Träume muss man einfach laut sagen. | Ansehen: Goblin-Arbeiter 2, zweites Mal |
 | W1\_BERG\_MAX\_0127 | Max | Er schläft im Stehen. Ihn zu wecken wär unhöflich und außerdem Arbeit. | Max spricht Goblin-Arbeiter 2 an |
-| W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. // Er hat begriffen, worauf es ankommt, und das ist mehr, als ich von den meisten Menschen sagen kann. | Ansehen: Goblin 2, Pixel |
+| W1\_BERG\_PIX\_0130 | Pixel | Er riecht nach Kaffee und schläft trotzdem. Dieser Goblin hat sein Leben im Griff. | Ansehen: Goblin 2, Pixel |
 | W1\_BERG\_PIX\_0135 | Pixel | Er hat sich im Schlaf umgedreht und einfach weitergeschlafen, ganz ohne Kissen. // Das ist wahre Größe. Wenn er jetzt noch anfängt zu schnurren, trete ich zurück. | Ansehen: Goblin 2, Pixel, zweites Mal |
 | W1\_BERG\_MAX\_0140 | Max | Ich puste nicht in fremde Fackeln. Die haben's schon schwer genug. | Benutzen: Fackeln |
 | W1\_BERG\_MAX\_0150 | Max | Sie zischt mich an. Verstanden: kein Kaffee. | Benutzen: Kaffeemaschine |

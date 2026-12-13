@@ -11,7 +11,7 @@ Szene. Fünf Sekunden Werbeblock auf dem Zapp-O-Mat (Milchglas, Kuh, Preisschild
 | ZS1\_DACH\_NAR\_0010 | – | Werbeblock: Milchglas, Kuh, leeres Preisschild, Blitz. Fünf Sekunden, dann Rauschen. | Effekt Werbeblock, Jingle Werbeblock-Spot |
 | ZS1\_DACH\_PIX\_0020 | Pixel | Milch. Fünf Sekunden lang nichts als Milch, ein Glas und eine Kuh. // Und niemand in diesem Haushalt fragt sich, warum. Niemand außer mir, wie üblich. | kommt aus dem Bildschirm, schüttelt sich |
 | ZS1\_DACH\_MAX\_0030 | Max | Welche Milch? Ich hab nur Rauschen gesehen und dann den Boden. Der kam übrigens ziemlich schnell näher. | landet auf dem Boden, Ei im Arm |
-| ZS1\_DACH\_PIX\_0040 | Pixel | Ihr Menschen seht nie die Werbung, immer nur das Programm. // Das ist, wenn ich das anmerken darf, euer ganzes Problem als Spezies. Eins von mehreren. |  |
+| ZS1\_DACH\_PIX\_0040 | Pixel | Ihr Menschen seht nie die Werbung, immer nur das Programm. |  |
 | ZS1\_DACH\_OPA\_0050 | Opa | Max! Das Ei! Du hast das Ei! Ist es ganz? Sag mir, dass es ganz ist, ich kann nicht hinsehen! | stürzt heran, Hände zittern |
 | ZS1\_DACH\_MAX\_0060 | Max | Es ist ganz. Ich übrigens auch, falls das jemanden interessiert. Drei Tage Mittelalter, und keiner fragt nach mir. |  |
 | ZS1\_DACH\_OPA\_0070 | Opa | Natürlich interessiert mich das! Beides interessiert mich! Nur eben in dieser Reihenfolge. | nimmt das Ei wie ein Baby |
@@ -57,7 +57,7 @@ Ansehen auf dem Dachboden, Zustand später Nachmittag. Alle Prolog-Zeilen der un
 | ZS1\_DACH\_MAX\_0350 | Max | Kanal 3 läuft noch. Ich seh den Turm, und Zeldina hängt gerade Gardinen auf. Sieht aus, als wär sie angekommen. | Ansehen: Zapp-O-Mat |
 | ZS1\_DACH\_PIX\_0355 | Pixel | Sie misst die Gardinen mit dem Zollstock nach. Zweimal. // So misst nur jemand, der viel zu lange auf eine eigene Wohnung gewartet hat. Ich kenne das von Futterlieferungen. | Ansehen: Zapp-O-Mat, zweites Mal |
 | ZS1\_DACH\_PIX\_0360 | Pixel | Siebzehn Fernbedienungen, und dein Großvater fragt ausgerechnet dich, ob du seine gesehen hast. // Denk einmal darüber nach. Ich tue das schon länger, meistens nachts, auf genau dieser Kiste. | Ansehen: Kiste mit Fernbedienungen |
-| ZS1\_DACH\_PIX\_0365 | Pixel | Eine davon hat Bissspuren. Die sind nicht von mir. // Ich sage das nur vorsorglich, weil gleich jemand fragt. Es fragt immer jemand, und es trifft immer den Kater. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
+| ZS1\_DACH\_PIX\_0365 | Pixel | Eine davon hat Bissspuren. Die sind nicht von mir. | Ansehen: Kiste mit Fernbedienungen, zweites Mal |
 | ZS1\_DACH\_MAX\_0370 | Max | Der Sessel ist noch bequemer als heute Mittag. Er hat geübt. | Ansehen: Ohrensessel |
 | ZS1\_DACH\_MAX\_0375 | Max | Ich setz mich da nicht rein. Wer sich da reinsetzt, wacht in drei Jahren mit Bart auf und hat drei Staffeln verpasst. | Ansehen: Ohrensessel, zweites Mal |
 
@@ -356,13 +356,13 @@ Spielphase. Max muss die Luke und die Maschine untersuchen, während Opa seine S
 | FI\_RIEG\_OPA\_0022 | Opa | Auf meiner Uhr sind das immer noch zwölf Minuten! Wer hat den Kurzzeitwecker an die Verriegelung angeschlossen? | Zuruf, Variante beim zweiten Durchlauf der Verriegelung |
 | FI\_RIEG\_OPA\_0030 | Opa | Keiner verlässt diesen Dachboden, bis es aufgegangen ist! | Zuruf 3 |
 | FI\_RIEG\_PIX\_0040 | Pixel | Ich habe ihn immer für harmlos gehalten. Vierzehn Jahre lang. // Vierzehn Jahre, junger Mann. Ich habe auf seinem Schoß geschlafen. Ich habe ihm meinen Bauch gezeigt. | nach Zuruf 1; Mimik entsetzt |
-| FI\_RIEG\_PIX\_0050 | Pixel | „Weich und warm.“ Das ist entweder das Ende der Welt oder etwas, worauf man sich wunderbar legen kann. // Und ich weiß ehrlich nicht, welches von beiden ich mir wünschen soll. | nach Zuruf 2 |
+| FI\_RIEG\_PIX\_0050 | Pixel | „Weich und warm.“ Das ist entweder das Ende der Welt oder etwas, worauf man sich wunderbar legen kann. | nach Zuruf 2 |
 | FI\_RIEG\_OMA\_0060 | Oma (von unten) | Konrad? Warum riecht es hier im ganzen Treppenhaus nach verbranntem Zucker? | nach Opas zweitem Zuruf |
 | FI\_RIEG\_OMA\_0070 | Oma (von unten) | Ich komme jetzt hoch. Ich zähle nicht bis drei. Ich komme einfach. | nach Opas drittem Zuruf; kurzer Schnitt ins Treppenhaus (Abend, Luke oben zu): Oma steigt die Treppe hinauf (Animation Treppe steigen), dann zurück auf den Dachboden; sie wartet ab jetzt unter der Luke |
 | FI\_RIEG\_MAX\_0080 | Max | Die Luke. Ein Eisenriegel, so dick wie mein Arm, und eine rote Lampe, die mich auslacht. | Ansehen: Bodenluke |
 | FI\_RIEG\_MAX\_0085 | Max | Ich hab am Riegel gezogen, und der Riegel hat zurückgezogen. Er hat gewonnen, und ich hab jetzt einen Abdruck an der Hand. | Ansehen: Bodenluke, zweites Mal |
 | FI\_RIEG\_MAX\_0090 | Max | Verriegelt. Richtig verriegelt. Das ist kein Bug, das ist ein Feature, und ich hasse es. | Benutzen: Bodenluke; setzt FI\_LUKE\_ERKANNT |
-| FI\_RIEG\_PIX\_0100 | Pixel | Unter einer Tür würde ich durchpassen. Durch Eisen leider nicht. // Ich habe es nie probiert, und ich probiere es auch jetzt nicht. Es gibt Grenzen, und eine davon ist Eisen. | nach Benutzen: Bodenluke |
+| FI\_RIEG\_PIX\_0100 | Pixel | Unter einer Tür würde ich durchpassen. Durch Eisen leider nicht. | nach Benutzen: Bodenluke |
 | FI\_RIEG\_MAX\_0110 | Max | Opas Werk: Kupferrohre, Nieten, ein Manometer im roten Bereich und ein kleines rundes Fenster. Fehlt nur die Lebensleiste. | Ansehen: Maschine |
 | FI\_RIEG\_MAX\_0115 | Max | Wenn das Ding eine zweite Phase hat, renne ich. Endgegner haben immer eine zweite Phase, und die ist immer schlimmer. | Ansehen: Maschine, zweites Mal |
 | FI\_RIEG\_MAX\_0120 | Max | Hinter dem Fenster bläht sich etwas Braunes auf. Es wächst. Ob es mich sieht, weiß ich nicht, und ich will es auch nicht wissen. | Ansehen: Ofentür |
@@ -386,7 +386,7 @@ Spielphase. Max muss die Luke und die Maschine untersuchen, während Opa seine S
 | FI\_RIEG\_PIX\_0230 | Pixel | Der Fernseher ist der einzige Ausgang hier oben. Und, das sei betont, auch der einzige Eingang. // Denk einmal darüber nach, wer durch Eingänge so alles hereinkommt. Gute Bekannte zum Beispiel. | nach Ansehen: Zapp-O-Mat; nur mit FI\_LUKE\_ERKANNT |
 | FI\_RIEG\_MAX\_0240 | Max | Die Zeit läuft, Oma kommt, und die Luke ist zu. Das ist eine Folge, bei der jemand die Pause-Taste versteckt hat. | wenn Max den Drehknopf vor der Luke benutzt (Regeln Finale) |
 | FI\_RIEG\_MAX\_0250 | Max | Opas Fundkiste. Ganz oben liegt eine Tüte Hundekuchen. Die aus der Zukunft, die da drüben noch Kekse waren. | Ansehen: Fundkiste; nur wenn Omas Kekse darin liegen; gilt auch in Abschnitt 6 und 7 |
-| FI\_RIEG\_PIX\_0255 | Pixel | Die Hundekuchen haben die Reise überlebt. Leider. // Manche Dinge sind ewiger als jede Energiezelle, und fast alle davon sind ungenießbar. | Ansehen: Fundkiste, zweites Mal; nur wenn Omas Kekse darin liegen; gilt auch in Abschnitt 6 und 7 |
+| FI\_RIEG\_PIX\_0255 | Pixel | Die Hundekuchen haben die Reise überlebt. Leider. | Ansehen: Fundkiste, zweites Mal; nur wenn Omas Kekse darin liegen; gilt auch in Abschnitt 6 und 7 |
 | FI\_RIEG\_MAX\_0260 | Max | Die Kekse von der alten Dame, die alles vorher weiß. Vielleicht wusste sie auch, wofür ich die mal brauche. | Benutzen: Fundkiste; nur wenn Omas Kekse darin liegen; Tüte ins Inventar, setzt FI\_KEKSE\_DABEI |
 | FI\_RIEG\_PIX\_0270 | Pixel | Du nimmst die Hundekuchen mit. Jetzt. Während deine Großmutter die Treppe heraufkommt. // Ich habe nichts gesehen. Ich war nicht hier. Ich bin ein Gerücht. | nach 0260; Mimik entsetzt |
 | FI\_RIEG\_MAX\_0280 | Max | Opas Fundkiste. Er wirft wirklich nichts weg. Und ich inzwischen auch nicht mehr, wie es aussieht. | Ansehen: Fundkiste; ohne Kekse darin |

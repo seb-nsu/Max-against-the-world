@@ -1917,8 +1917,7 @@
         "zeile": "W1_TAV_PIX_1420",
         "sprecher": "PIX",
         "blasen": [
-         "W1_TAV_PIX_1420",
-         "W1_TAV_PIX_1420_2"
+         "W1_TAV_PIX_1420"
         ]
        }
       ]
@@ -5300,8 +5299,7 @@
         "zeile": "W1_WALD_PIX_0040",
         "sprecher": "PIX",
         "blasen": [
-         "W1_WALD_PIX_0040",
-         "W1_WALD_PIX_0040_2"
+         "W1_WALD_PIX_0040"
         ]
        }
       ]
@@ -8946,8 +8944,7 @@
      "zeile": "W1_BERG_PIX_0130",
      "sprecher": "PIX",
      "blasen": [
-      "W1_BERG_PIX_0130",
-      "W1_BERG_PIX_0130_2"
+      "W1_BERG_PIX_0130"
      ],
      "figur": "PIX",
      "raum": "bergwerk"
