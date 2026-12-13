@@ -42,7 +42,7 @@ EINBAU = {
     "oma": [("walk", LR / "oma" / "gehen2.png", 8, 120, True)],
     "mutter": [("walk", LR / "mutter" / "gehen2.png", 8, 95, True)],
     # Zeldina im Finale (PF-F14, Kleid ohne Umzugskarton): Rig aus Zeldinas Welt-1-Rig, Clip „casual walk“
-    "zeldina_finale": [("walk", LR / "zeldina_finale" / "gehen2.png", 8, 100, True)],
+    "zeldina_finale": [("walk", LR / "zeldina_finale" / "gehen3.png", 8, 100, True)],
     # Welt 2 (PC-Liste Zeile 24, R5-AN-68): Leonidas tritt vor dem Wurf rückwärts aus der Bahn. Rückwärts = sein
     # Gang (Clip max_gang) in umgekehrter Bildfolge, so stehen die Füße beim Rückwärtsgehen fest (4.12., Sebastian:
     # der Clip „step back“ als Schleife rutschte)

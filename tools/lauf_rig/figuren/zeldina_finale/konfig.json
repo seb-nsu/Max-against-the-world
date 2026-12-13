@@ -154,5 +154,7 @@
  ],
  "dicke_ober": 10,
  "dicke_unter": 10,
- "dicke_saum": 10
+ "dicke_saum": 10,
+ "abrollen": true,
+ "knie_schwung": 0.65
 }
