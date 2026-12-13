@@ -829,17 +829,17 @@
    ]
   },
   "fernbedienung_schuetteln": {
-   "von": 211,
-   "bilder": 2,
+   "von": 401,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
+    2,
     1,
-    1,
-    1,
+    3,
     1,
     0,
     0

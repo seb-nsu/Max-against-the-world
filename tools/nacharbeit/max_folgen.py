@@ -8,6 +8,8 @@ Wiederholbar: Abfolgen werden fest gesetzt, Ausrichtungen nur verschoben, solang
     damit im zweiten weiten Schritt (Bild 5) das andere Bein führt; nur solange in Bild 5 der vordere Schuh hell ist.
   Nr 804 heisser_sand: Bild 5 und 6 (in der Folge immer nach 3/4) zeigen die Beine gespiegelt (Achse x 191,5,
     ab Zeile 100), damit im Wechsel das andere Knie hochgeht; nur solange der gehobene Fuß noch rechts steht.
+  Nr 811 fernbedienung_schuetteln: die Hand mit dem Gerät kippt im Halten zweimal hin und her (Bild 2: 12 Grad zum
+    Kopf, Bild 3: 10 Grad weg, Drehpunkt Handgelenk); die Animation zieht dafür an das Blattende (freie Zellen).
 Aufruf: python3 tools/nacharbeit/max_folgen.py, danach python3 tools/schritt.py
 """
 import json
@@ -56,6 +58,9 @@ def main():
     if beine_tauschen(im, d, zelle):
         Image.fromarray(im).save(pp, optimize=True)
         print("hexenschuss_gehen Bild 4-7: Beine getauscht")
+    if fernbedienung(im, d, zelle):
+        Image.fromarray(im).save(pp, optimize=True)
+        print("fernbedienung_schuetteln: zwei Kippbilder am Blattende")
     if sand_beine(im, d, zelle):
         Image.fromarray(im).save(pp, optimize=True)
         print("heisser_sand Bild 5-6: Beine gespiegelt")
@@ -98,6 +103,38 @@ def beine_tauschen(im, d, zelle):
         neu[um_nah, :3] = FERN[3]
         neu[um_fern, :3] = NAH[3]
         c[saum:] = neu
+    return True
+
+
+def fernbedienung(im, d, zelle):
+    a = d["animationen"]["fernbedienung_schuetteln"]
+    if a["bilder"] != 2:
+        return False
+    w, h = d["bild"]
+    sp = d.get("spalten", im.shape[1] // w)
+    frei = max(v["von"] + v["bilder"] for v in d["animationen"].values())
+    if frei + 4 > sp * (im.shape[0] // h):
+        raise SystemExit("fernbedienung_schuetteln: kein Platz am Blattende")
+    alt = [im[y:y + h, x:x + w].copy() for y, x in (zelle("fernbedienung_schuetteln", i) for i in range(2))]
+
+    def drehe(c, grad, box=(226, 30, 246, 56), piv=(232, 55), z=8):
+        x0, y0, x1, y1 = box
+        reg = np.zeros_like(c)
+        reg[y0:y1, x0:x1] = c[y0:y1, x0:x1]
+        n = c.copy()
+        n[y0:y1, x0:x1] = 0
+        g = Image.fromarray(reg).resize((w * z, h * z), Image.NEAREST).rotate(
+            grad, resample=Image.NEAREST, center=(piv[0] * z + z // 2, piv[1] * z + z // 2))
+        r = np.asarray(g)[z // 2::z, z // 2::z]
+        m = r[..., 3] > 0
+        n[m] = r[m]
+        return n
+
+    a["von"], a["bilder"] = frei, 4
+    a["folge"] = [0, 0, 1, 2, 1, 3, 1, 0, 0]      # Haltezeit wie vorher 5 Takte (550 ms), darin zweimal gekippt
+    for i, c in enumerate([alt[0], alt[1], drehe(alt[1], 12), drehe(alt[1], -10)]):
+        y, x = zelle("fernbedienung_schuetteln", i)
+        im[y:y + h, x:x + w] = c
     return True
 
 
