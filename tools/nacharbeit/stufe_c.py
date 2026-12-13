@@ -714,6 +714,15 @@ def nr_852():
             sp = np.pad(schuh, 1)
             c[(c[..., 3] == 0) & (sp[:-2, 1:-1] | sp[2:, 1:-1] | sp[1:-1, :-2] | sp[1:-1, 2:])] = kontur
             b.put(an, i, c)
+    # Runde 5 (Sebastian: im Gang sieht es nach mehr Beinen aus): Das ferne Hosenbein hatte unten einen dunklen
+    # Block und eine Querkante, die Schuhe waren flache rote Platten; zusammen las sich das wie ein drittes Bein.
+    # Hosenbeine unterhalb der Hand und Schuhe aller 12 Bilder neu (Gemini auf dem Bildstreifen, Stand als Vorlage):
+    # nahes Bein hell, fernes im Schatten, je ein durchgehendes Rohr bis zum Saum auf dem eigenen Schuh, Schuhe wie
+    # im Stand. Umriss, Stellung und Länge bleiben. Zeilen 160–208 aus quellen/stufe_c/852_opa_walk_<i>.png.
+    for i in range(b.anim("walk")["bilder"]):
+        c = b.get("walk", i)
+        c[160:209] = quelle(f"852_opa_walk_{i}")
+        b.put("walk", i, c)
 
 
 def nr_203():
@@ -762,10 +771,11 @@ def nr_869():
         b.put("minka_umgarnen", i, c)
     # Sebastian 13.12. (Runde 3/4): beim Anschmiegen hatten weder Pixel noch Minka ein Gesicht. Pixel bekommt das
     # Stand-Auge (idle 0, Zeilen 56–58, Spalten 102–106), jeweils über der weißen Schnauze, damit es mit dem Kopf
-    # mitgeht: in 1 schaut er nach vorn (zwei Augen), in 2 hat er im Bogen schon ein geschlossenes Auge, in 3 und
-    # im Zwischenbild ein Auge im Profil. Minka in 3 ein dunkles Auge wie in 0.
+    # mitgeht. In 1 schaut er halb nach vorn: zwei Augen links und rechts über der Schnauze, beide im Kopf (Runde 5:
+    # das zweite Auge lag außerhalb des Kopfs auf der Schleife, das erste über der Mitte, Pixel wirkte einäugig);
+    # in 3 und im Zwischenbild ein Auge im Profil, in 2 ein geschlossenes Auge. Minka in 3 ein dunkles Auge wie in 0.
     vorlage = b.get("idle", 0)[56:59, 102:107]
-    for i, (y0, x0) in ((1, (51, 72)), (1, (51, 82)), (3, (56, 82)), (k, (61, 88))):
+    for i, (y0, x0) in ((1, (51, 64)), (1, (51, 75)), (3, (56, 82)), (k, (61, 88))):
         c = b.get("minka_umgarnen", i)
         t = c[y0:y0 + 3, x0:x0 + 5]
         setzen = (vorlage[..., 3] > 0) & (t[..., 3] > 0)
@@ -978,6 +988,29 @@ def nr_819():
             if 0 <= xs < b.W and gespiegelt[y, xs, 3]:
                 neu[126 + y, x] = gespiegelt[y, xs]
     b.put("gehen_hinten", 0, neu)
+    # Runde 5 (Sebastian: „die Hose steht immer noch über“): In allen acht Bildern war der Jeansbund 3 px links und
+    # 1 px rechts breiter als der Pullisaum darüber. Der Bund wird je Bild auf die Breite der untersten Saumzeile
+    # beschnitten, die neue Außenkante bekommt die Jeanskontur.
+    kontur = np.array([38, 43, 68, 255], np.uint8)
+    jeans = [(18, 78, 137), (10, 46, 82)]
+    for i in range(b.anim("gehen_hinten")["bilder"]):
+        c = b.get("gehen_hinten", i)
+        rgb = c[..., :3]
+        j = np.zeros(c.shape[:2], bool)
+        for f in jeans:
+            j |= (rgb == f).all(-1)
+        j[:100] = False
+        erste = int(np.nonzero(j.any(1))[0].min())
+        xs = np.nonzero(c[erste - 1, :, 3] > 0)[0]
+        links, rechts = int(xs.min()), int(xs.max())
+        for y in range(erste, erste + 7):
+            c[y, :links, 3] = 0
+            c[y, :links, :3] = 0
+            c[y, rechts + 1:] = 0
+            for x in (links, rechts):
+                if c[y, x, 3]:
+                    c[y, x] = kontur
+        b.put("gehen_hinten", i, c)
 
 
 def nr_826():
