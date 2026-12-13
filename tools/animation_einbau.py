@@ -34,6 +34,7 @@ EINBAU = {
     "toadi": [("walk", LR / "toadi" / "rennen2.png", 8, 75, True)],
     "kommissar": [("walk", LR / "kommissar" / "gehen2.png", 8, 100, True)],
     # Prüffund 1217 (13.12.): ohne Querlinie unter der Weste, je Fuß ein Pantoffel (schuh_muster)
+    # sitcom_vater walk kommt seit 13.12.2026 aus tools/lauf_rig/scher_gang.py (prueffunde_animation nr_1218), nicht aus gehen3
     "sitcom_vater": [("walk", LR / "sitcom_vater" / "gehen3.png", 8, 110, True)],
     # Stand schaut nach links: Rig auf dem gespiegelten Stand, Bilder einzeln zurückgespiegelt
     "dr_werbepause": [("rennen", LR / "dr_werbepause" / "rennen3_links.png", 8, 80, True)],

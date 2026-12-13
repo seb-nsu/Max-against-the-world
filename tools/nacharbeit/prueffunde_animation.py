@@ -1993,11 +1993,11 @@ def nr_1218():
     im Stand, beim Reden und im Gang wieder im Arm. Neu am Blattende: idle_leer, talk_leer, walk_leer. Grundbild
     ist der Stand mit den Händen auf dem Bauch (Gemini, nur der Ausschnitt um Arme und Dose übernommen,
     tools/lauf_rig/figuren/sitcom_vater_leer/stand.png). Atmen und Mundbilder kommen aus den alten Bildern
-    (Oberkörper eine Zeile tiefer bzw. die geänderten Mundpixel), der Gang aus dem Lauf-Rig mit diesem Stand
-    (gleicher Ausschnitt wie walk). welt_4.gd schaltet nach dem Zerspringen um. In arme_hoch 2 fliegt ein Flügel
+    (Oberkörper eine Zeile tiefer bzw. die geänderten Mundpixel), der Gang aus tools/lauf_rig/scher_gang.py mit
+    diesem Stand (Hose und Hausschuh pixelgenau aus dem Stand, wie walk). welt_4.gd schaltet nach dem Zerspringen um. In arme_hoch 2 fliegt ein Flügel
     der Dose rechts oben aus dem Bild."""
     b = bogen("sitcom_vater")
-    _rig_zellen("sitcom_vater", "walk")      # Lauf-Rig aus Nr 1217 (Stand nach Basis)
+    _rig_zellen("sitcom_vater", "walk")      # Scher-Gang (tools/lauf_rig/scher_gang.py), Nr 1217
     b.anim("walk")["schritt_px"] = 48
     leer = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/stand.png").convert("RGBA"))
     alt0 = b.get("idle", 0)
@@ -2027,10 +2027,10 @@ def nr_1218():
         a = b.anim(an)
         anims[an + "_leer"] = dict(a, von=b.sp + len(zellen))
         zellen += [umbauen(b.get(an, i)) for i in range(a["bilder"])]
-    g = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/gehen3.png").convert("RGBA"))
+    g = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/gehen_scher.png").convert("RGBA"))
     a = b.anim("walk")
     anims["walk_leer"] = dict(a, von=b.sp + len(zellen))
-    zellen += [g[16:16 + b.H, i * 180 + 13:i * 180 + 13 + b.W] for i in range(a["bilder"])]
+    zellen += [g[:, i * b.W:(i + 1) * b.W] for i in range(a["bilder"])]
     b.im = np.concatenate([b.im] + zellen, 1)
     b.sp = b.im.shape[1] // b.W
     b.d["animationen"].update(anims)

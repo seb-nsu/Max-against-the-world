@@ -1,0 +1,81 @@
+"""Scher-Gang für Figuren mit weiter Hose (Sitcom-Vater, Prüffunde 1217/1218, Sebastian 13.12.2026): Das Teile-Rig
+malt die Hosenbeine aus einem schmalen Streifen nach und sah dadurch anders aus als der Stand. Hier bleiben Hose
+und Hausschuh pixelgenau aus dem Stand: das Hosenbein (Zeilen huefte..saum) wird je Bild um die Hüfte geschert,
+der Schuh fährt mit dem Saum mit, das Schwungbein hebt sich etwas (ganzes Bein nach oben, oben verdeckt die Weste).
+Das ferne Bein ist dasselbe Bein, abgedunkelt und leicht nach hinten versetzt. Der Oberkörper bleibt stehen und
+sinkt bei gespreizten Beinen um 1 Pixel.
+
+Eingabe <ordner>/konfig.json, Abschnitt "scher": {"huefte": Zeile, "saum": letzte Hosenzeile, "schuh": [x0, y0, x1, y1]
+des nahen Schuhs im Stand, "schuh_frei": [[x, y bis], …] Spalten ab x bis Zeile y gehören nicht zum Schuh,
+"bein_frei": [[x, y ab], …] dasselbe für das Hosenbein,
+"ausschlag": px am Saum, "heben": px, "fern_dx": px, "fern_dunkel": Faktor, "bilder": n}.
+Schreibt <ordner>/gehen_scher.png (n Zellen in Standgröße nebeneinander).
+
+Aufruf: python3 tools/lauf_rig/scher_gang.py <ordner>/konfig.json
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+
+def main():
+    kp = Path(sys.argv[1])
+    k = json.loads(kp.read_text(encoding="utf-8"))
+    s = k["scher"]
+    st = np.asarray(Image.open(kp.parent / k["stand"]).convert("RGBA"))
+    H, W = st.shape[:2]
+    hy, sy = s["huefte"], s["saum"]
+    rumpf = st.copy()
+    rumpf[hy:] = 0
+    bein = np.zeros_like(st)
+    bein[hy:sy + 1] = st[hy:sy + 1]
+    for fx, fy in s.get("bein_frei", []):    # ab Spalte fx, ab Zeile fy: ferner Schuh des Stands, nicht Hose
+        bein[fy:sy + 1, fx:] = 0
+    x0, y0, x1, y1 = s["schuh"]
+    schuh = np.zeros_like(st)
+    schuh[y0:y1, x0:x1] = st[y0:y1, x0:x1]
+    for fx, fy in s.get("schuh_frei", []):
+        schuh[y0:fy + 1, fx:x1] = 0
+    n = s.get("bilder", 8)
+    zellen = []
+    for i in range(n):
+        p = 2 * math.pi * i / n
+        bild = np.zeros_like(st)
+        lagen = []
+        for seite, phase in (("fern", math.pi), ("nah", 0.0)):
+            off = s["ausschlag"] * math.sin(p + phase)                  # Saum vor (+) oder zurück (−)
+            heben = int(round(s["heben"] * max(0.0, math.cos(p + phase))))   # Schwungbein: Fuß wandert nach vorn
+            lagen.append((seite, off, heben))
+        for seite, off, heben in lagen:
+            schicht = np.zeros_like(st)
+            for y in range(hy, sy + 1):
+                dx = int(round(off * (y - hy) / (sy - hy)))
+                zeile = np.roll(bein[y], dx, axis=0)
+                ziel = y - heben
+                m = zeile[:, 3] > 0
+                schicht[ziel][m] = zeile[m]
+            dxs = int(round(off))
+            sch = np.roll(np.roll(schuh, dxs, axis=1), -heben, axis=0)
+            m = sch[..., 3] > 0
+            schicht[m] = sch[m]
+            if seite == "fern":                # nach unten zunehmend nach hinten, oben deckungsgleich mit dem nahen Bein
+                for y in range(hy - heben, H):
+                    schicht[y] = np.roll(schicht[y], int(round(s["fern_dx"] * min(1.0, (y - hy) / (sy - hy)))), axis=0)
+                schicht[..., :3] = (schicht[..., :3] * s["fern_dunkel"]).astype(np.uint8)
+            m = schicht[..., 3] > 0
+            bild[m] = schicht[m]
+        federn = 1 if abs(math.sin(p)) >= 0.5 else 0      # Beine gespreizt: Oberkörper 1 px tiefer
+        r = np.roll(rumpf, federn, axis=0)
+        m = r[..., 3] > 0
+        bild[m] = r[m]
+        zellen.append(bild)
+    Image.fromarray(np.concatenate(zellen, 1)).save(kp.parent / "gehen_scher.png", optimize=True)
+    print("gehen_scher", n, "Bilder", W, "x", H)
+
+
+if __name__ == "__main__":
+    main()
