@@ -7240,8 +7240,9 @@ W4_HINT_PIX_0680,"Sendersuchlauf drücken, Kanal 999 rastet ein.","Press Channel
 W4_HINT_PIX_0680_2,"Danach steht er angekreuzt in der Programmzeitschrift, falls du noch mal hinmusst.","After that it is ticked in the TV guide, in case you need to go back."
 W4_HINT_PIX_0470,"Die Empfangsdame sagt den Code nicht. Sie denkt ihn. Du hast eine Taste, die Gedanken zeigt.",The receptionist will not say the code. She thinks it. You have a button that shows thoughts.
 W4_HINT_PIX_0470_2,"Die Wachen stehen im Weg. Du hast eine Taste, die Dinge anhält.",The guards are in the way. You have a button that stops things.
-W4_HINT_PIX_0480,"Die Dame hat eine Jahreszahl im Kopf, und mit deiner Taste kannst du einfach mitlesen. Für die zwei Schränke danach gibt es auch noch eine eigene Taste.","The lady has a year in her head, and with your button you can simply read along. For the two wardrobes afterwards there is a button of its own as well."
-W4_HINT_PIX_0480_2,"Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen.",And first take the tape with puppets on it out of the compactor.
+W4_HINT_PIX_0480,"Die Dame hat eine Jahreszahl im Kopf, und mit deiner Taste kannst du einfach mitlesen.","The lady has a year in her head, and with your button you can simply read along."
+W4_HINT_PIX_0480_2,Für die zwei Schränke danach gibt es auch noch eine eigene Taste.,For the two wardrobes afterwards there is a button of its own as well.
+W4_HINT_PIX_0480_3,"Und nimm vorher das Band aus der Presse, auf dem Puppen draufstehen.",And first take the tape with puppets on it out of the compactor.
 W4_HINT_PIX_0690,"Untertitel auf die Empfangsdame, 1988 ins Zahlenfeld, Pause auf die Sicherheitsleute.","Subtitles on the receptionist, 1988 into the keypad, Pause on the security guards."
 W4_HINT_PIX_0690_2,Und vorher das Band aus der Presse im Kellerarchiv. Ohne Band fahre ich nicht mit.,"And before that, the tape from the compactor in the cellar archive. I am not riding up without the tape."
 W4_HINT_PIX_0490,Das Sofa ist ein Angebot.,The sofa is an offer.
