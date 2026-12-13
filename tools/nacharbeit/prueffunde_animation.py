@@ -1629,6 +1629,22 @@ def nr_51():
         fr[ges & ~ndimage.binary_erosion(ges) & mantel] = (38, 43, 68, 255)
 
 
+def nr_1364():
+    """Oma walk: Im Gang begann der Dutt bei y 6 bis 7 statt 2 wie im Stand, die Figur wurde beim Losgehen kürzer.
+    Jedes Gangbild wird so weit angehoben, dass der Scheitel wieder auf Standhöhe liegt, und die Unterschenkel werden
+    um denselben Betrag verlängert (Schnitt in Schienbeinhöhe), damit die Sohlen auf dem Boden bleiben."""
+    b = bogen("oma")
+    stand_oben = int(np.nonzero(b.get("idle", 0)[..., 3].any(1))[0].min())
+    for i in range(b.anim("walk")["bilder"]):
+        c = b.get("walk", i)
+        d = int(np.nonzero(c[..., 3].any(1))[0].min()) - stand_oben
+        if d <= 0:
+            continue
+        hoch = np.zeros_like(c)
+        hoch[:-d] = c[d:]
+        b.put("walk", i, strecken(hoch, 165 - d, d))
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
