@@ -4,6 +4,8 @@ Wiederholbar: Abfolgen werden fest gesetzt, Ausrichtungen nur verschoben, solang
   Nr 805 tippen: statt 20 Takten in Bild 2 kurze Anschläge 2/1 im Wechsel, letzter Anschlag kurz, dann zu 0.
   Nr 809 katapult: nach dem Scheitel (12) Schluss, kein Auf und Ab der gleichen Zeichnung mehr.
   Nr 810 sneaker: Sitzpunkt von Bild 4 auf Bild 3 ausgerichtet; vor 5 einmal Bild 2 (Hände am Schuh am Fuß).
+  Nr 803 hexenschuss_gehen: in Bild 4 bis 7 tauschen nahes und fernes Bein die Farben (Jeans, Schuh, Sohle, Umriss),
+    damit im zweiten weiten Schritt (Bild 5) das andere Bein führt; nur solange in Bild 5 der vordere Schuh hell ist.
 Aufruf: python3 tools/nacharbeit/max_folgen.py, danach python3 tools/schritt.py
 """
 import json
@@ -49,7 +51,49 @@ def main():
         im[y4:y4 + h, x4:x4 + w] = np.roll(c, best, 1)
         Image.fromarray(im).save(pp, optimize=True)
         print("sneaker Bild 4 um", best, "px verschoben")
+    if beine_tauschen(im, d, zelle):
+        Image.fromarray(im).save(pp, optimize=True)
+        print("hexenschuss_gehen Bild 4-7: Beine getauscht")
     pj.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+NAH = [(18, 78, 137), (228, 59, 68), (90, 105, 136), (38, 43, 68)]
+FERN = [(10, 46, 82), (136, 35, 40), (54, 63, 81), (22, 25, 40)]
+
+
+def _gleich(z, col):
+    return np.all(z[..., :3] == col, -1)
+
+
+def beine_tauschen(im, d, zelle):
+    from scipy import ndimage
+    w, h = d["bild"]
+    y5, x5 = zelle("hexenschuss_gehen", 5)
+    c5 = im[y5:y5 + h, x5:x5 + w]
+    rot_nah, rot_fern = np.nonzero(_gleich(c5, NAH[1]))[1], np.nonzero(_gleich(c5, FERN[1]))[1]
+    if not len(rot_nah) or not len(rot_fern) or rot_nah.max() < rot_fern.max():
+        return False                                # schon getauscht
+    for i in range(4, 8):
+        y, x = zelle("hexenschuss_gehen", i)
+        c = im[y:y + h, x:x + w]
+        zeilen = np.nonzero(_gleich(c, (58, 68, 102)).sum(1) > 10)[0]
+        saum = int(zeilen.max()) + 1 if len(zeilen) else 130
+        z = c[saum:]
+        m_nah = np.zeros(z.shape[:2], bool)
+        m_fern = np.zeros(z.shape[:2], bool)
+        for a_, b_ in zip(NAH[:3], FERN[:3]):
+            m_nah |= _gleich(z, a_)
+            m_fern |= _gleich(z, b_)
+        um_nah = _gleich(z, NAH[3]) & ndimage.binary_dilation(m_nah, np.ones((3, 3)))
+        um_fern = _gleich(z, FERN[3]) & ndimage.binary_dilation(m_fern, np.ones((3, 3)))
+        neu = z.copy()
+        for a_, b_ in zip(NAH[:3], FERN[:3]):
+            neu[_gleich(z, a_), :3] = b_
+            neu[_gleich(z, b_), :3] = a_
+        neu[um_nah, :3] = FERN[3]
+        neu[um_fern, :3] = NAH[3]
+        c[saum:] = neu
+    return True
 
 
 if __name__ == "__main__":
