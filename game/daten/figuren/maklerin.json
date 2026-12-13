@@ -24,8 +24,8 @@
    "schritt_px": 72
   },
   "notieren": {
-   "von": 16,
-   "bilder": 3,
+   "von": 33,
+   "bilder": 4,
    "ms": 140,
    "schleife": true,
    "folge": [
@@ -35,10 +35,9 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    0,
+    3,
+    3,
+    3,
     2,
     2,
     2,
