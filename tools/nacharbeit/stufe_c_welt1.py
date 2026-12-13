@@ -685,11 +685,30 @@ def _maklerin_kopf(b):
         b.put("reden_pose", i, n)
 
 
+def _brett_eine_hand(s):
+    """Stand der Maklerin: Den Block halten zwei Hände, die nahe von unten, die Finger der fernen liegen am rechten
+    Blockrand. Hebt sie den fernen Arm (Brille, Stift), blieben diese Finger als dritte Hand am Block (Sebastian
+    13.12.). Hier sind sie entfernt: Die rechte Blockkante läuft wie darüber schräg weiter bis zur Ecke auf der nahen
+    Hand, die Fläche dahinter ist weißes Papier."""
+    s = s.copy()
+    weiss, dunkel, kante, umr = (255, 255, 255, 255), (24, 20, 37, 255), (194, 133, 105, 255), (38, 43, 68, 255)
+    for y in range(69, 80):
+        x0 = 148 - y          # Kante D E D B rückt je Zeile 1 px nach links (wie in Zeile 66–68)
+        if y <= 77:
+            for x in range(60, x0):
+                p = tuple(int(v) for v in s[y, x, :3])
+                if p in ((232, 183, 150), (194, 133, 105), (62, 39, 49)) or (p == (24, 20, 37) and x >= 66 and y <= 75):
+                    s[y, x] = weiss
+        s[y, x0], s[y, x0 + 1], s[y, x0 + 2], s[y, x0 + 3] = dunkel, kante, dunkel, umr
+        s[y, x0 + 4:] = 0
+    return s
+
+
 def _maklerin_brett(b, an="reden_pose", i=0):
     """Maklerin Reden, Bild 0 (Sebastian 13.12.: „wirkt, als ob sie 3 Hände hätte“): Die Finger am rechten Brettrand
     waren von der Handfläche unten durch die Brettkante getrennt und lasen sich als zweite Hand. Klemmbrett und haltende
     Hand kommen jetzt aus dem Stand, am Brett ausgerichtet; der erhobene Arm mit Stift bleibt dahinter."""
-    s, r = b.get("idle", 0), b.get(an, i)
+    s, r = _brett_eine_hand(b.get("idle", 0)), b.get(an, i)
     weiss = lambda c: farbe(c, (255, 255, 255))
     haut = lambda c: farbe(c, (232, 183, 150)) | farbe(c, (194, 133, 105))
     umr = lambda c: farbe(c, (24, 20, 37)) | farbe(c, (38, 43, 68))
