@@ -35,6 +35,10 @@ const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
 var testmodus := false
 ## Alle gesagten Sprechblasen-Schlüssel in Reihenfolge (für Tests und Telemetrie)
 var protokoll: Array[String] = []
+## Gesprächsverlauf für das Pausemenü (Prüffund 1441): je Sprechblase {k: Kürzel, z: Zeilen-ID},
+## die neuesten VERLAUF_LAENGE; Regie (NAR) zählt nicht.
+const VERLAUF_LAENGE := 40
+var verlauf: Array[Dictionary] = []
 ## Zähler laufender Szenen, Gespräche und Überlagerungen (Speichern wartet darauf)
 var in_szene := 0
 ## Gegenstand „Pixel-Feld“: Pixel als Gegenstand ganz links in Max' Inventarleiste
@@ -201,6 +205,7 @@ func pause_offen() -> bool:
 ## „Laden“ im Pausemenü: Menü zu, dann laden.
 func pause_laden(slot: int) -> void:
 	pause_schliessen()
+	verlauf.clear()  # Gespräche des alten Stands gehören nicht in den Verlauf
 	Spielstand.laden.call_deferred(slot)
 
 
@@ -299,6 +304,10 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 		if ist_zuruf and _zuruf_abbruch:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
 		protokoll.append(b)
+		if kuerzel != "NAR":
+			verlauf.append({k = kuerzel, z = b})
+			if verlauf.size() > VERLAUF_LAENGE:
+				verlauf.pop_front()
 		zeile_gesagt.emit(b)
 		_zeile_gesehen(b)
 		if testmodus:

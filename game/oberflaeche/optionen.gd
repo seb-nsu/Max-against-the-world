@@ -185,7 +185,7 @@ func _steuerung(g: GridContainer) -> void:
 
 func _barrierefrei(g: GridContainer) -> void:
 	for k in ["grosse_schrift", "hotspots_dauerhaft", "hotspot_namen", "wackeln_aus",
-			"flackern_reduzieren", "farbenblind"]:
+			"flackern_reduzieren", "farbenblind", "sprechername"]:
 		_schalter(g, "UI_OPT_" + k.to_upper(), k)
 	_regler(g, "UI_OPT_BLASEN_HINTERGRUND", "blasen_hintergrund")
 	_schalter(g, "UI_OPT_RHYTHMUS_UEBERSPRINGEN", "rhythmus_ueberspringen")
@@ -229,7 +229,11 @@ func _schalter(g: GridContainer, text_key: String, schluessel: String) -> void:
 		var spalte := VBoxContainer.new()
 		spalte.add_theme_constant_override("separation", -3)
 		spalte.add_child(S.label(tr(text_key)))
-		spalte.add_child(S.label(tr(ERKLAERUNG[schluessel]), 7, S.GRAU))
+		# Umbrechen, sonst schob die lange Erklärung die Schalter über den Rahmen (Prüffund 1423)
+		var hilfe := S.label(tr(ERKLAERUNG[schluessel]), 7, S.GRAU)
+		hilfe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hilfe.custom_minimum_size.x = 280
+		spalte.add_child(hilfe)
 		g.add_child(spalte)
 	else:
 		g.add_child(S.label(tr(text_key)))

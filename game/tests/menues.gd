@@ -334,6 +334,22 @@ func _pausemenue(spiel) -> void:
 	)
 	p._unter_schliessen()
 	await _warten()
+	# Gesprächsverlauf (Prüffund 1441): Name und Text je Blase, Regie zählt nicht
+	spiel.verlauf.clear()
+	spiel.verlauf.append({k = "MAX", z = "P0_WOHN_MAX_0010"})
+	p._unter_zeigen("verlauf")
+	await _warten()
+	var verlauf_zeilen: Array = p._unter.eintraege_text()
+	pruefe(
+		(
+			verlauf_zeilen.size() == 1
+			and verlauf_zeilen[0].ends_with(tr("P0_WOHN_MAX_0010"))
+			and verlauf_zeilen[0].begins_with(tr(spiel.figur("MAX").description) + ": ")
+		),
+		"Verlauf: „Max: …“ im Pausemenü"
+	)
+	p._unter_schliessen()
+	await _warten()
 	p._zum_hauptmenue()
 	pruefe(not spiel.hauptmenue_angefragt, "Hauptmenü erst beim zweiten Klick")
 	p.schliessen()

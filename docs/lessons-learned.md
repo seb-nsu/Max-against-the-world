@@ -864,3 +864,9 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Gang einer Figur mit langem Mantel oder weiter Hose:** Ein Teile-Rig mit neu gezeichneten Beinen passte nie zum Stand-Bild (Hose anders, Bund schloss nicht ab). Gut ging erst `tools/lauf_rig/scher_gang.py`: Das nahe Bein kommt pixelgenau aus dem Stand, das ferne ist eine abgedunkelte Kopie, beide werden um die Hüfte geschert. Eine Trennlinie zwischen den Beinen ist nötig, sonst wirkt es wie vier Beine. Runder wurde der Gang mit Knieknick, leichtem Wippen und 12 statt 8 Bildern bei gleicher Schrittdauer.
 - **`prueffunde_animation.py` setzt jeden berührten Bogen auf den Grundstand zurück.** Spätere Läufe deshalb als Zellenstreifen in `tools/nacharbeit/quellen/rig_zellen/` ablegen und im `nr_<n>` wieder einsetzen; danach immer `tools/schritt.py`.
 - **Gemini-Nachmalungen:** Nur den geänderten Ausschnitt mit der Palette des Bogens einsetzen. Der Maskenkasten darf keinen negativen Index bekommen, sonst bleibt die Maske leer und nichts ändert sich.
+
+## 26. Offene Funde, Phase 1 (13. Dezember 2026)
+
+- **Neue UI-Schlüssel:** Nach Änderungen an `docs/uebersetzung/ui.csv` erst `godot --headless --path game --import`, sonst zeigen Bildschirmfotos und Tests den rohen Schlüssel (`UI_OPT_SPRECHERNAME`).
+- **Symbole in Überlagerungen:** Wer `item.texture` direkt zeigt (Reisetasche, Hebel, Fundkiste), muss vorher `aussehen_anpassen()` rufen, sonst erscheint das Platzhalter-Symbol aus der Szene.
+- **Optionale Vorstufen im Gespräch:** Zeilen, die auf eine freiwillige Handlung anspielen (Tonne, Schnuppern), brauchen einen Schalter; die Prüfung fand zwei solche Stellen erst über das Gesamtskript.

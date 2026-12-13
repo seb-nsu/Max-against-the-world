@@ -1265,7 +1265,11 @@ func _fundkiste_obenauf() -> void:
 	add_child(knoten)
 	for i in oben.size():
 		var gegenstand: PopochiuInventoryItem = I.get_item_instance(str(oben[i]))
-		if not is_instance_valid(gegenstand) or gegenstand.texture == null:
+		if not is_instance_valid(gegenstand):
+			continue
+		if gegenstand.has_method("aussehen_anpassen"):
+			gegenstand.aussehen_anpassen()  # Bild wie in der Leiste (Prüffund 1420)
+		if gegenstand.texture == null:
 			continue
 		var bild := Sprite2D.new()
 		bild.texture = gegenstand.texture

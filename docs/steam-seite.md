@@ -1,6 +1,6 @@
 # Steam-Seite: KI-Offenlegung, Markt, Tags, Errungenschaften
 
-Stand 5. Dezember 2026. Diese Datei besitzt alles, was auf der Steam-Seite und in Steamworks eingetragen wird: KI-Offenlegung, Marktzahlen und Preis, Tags, Barrierefreiheits-Angaben, die Einrichtung der Errungenschaften in Steamworks und die Termine der Steam-Feste. Die Bedingungen der Errungenschaften im Spiel gehören weiter `05-spielsysteme.md`, Kosten, Meilensteine und Recht `03-produktion.md`. Trailer, Kapselbilder und Screenshots macht Sebastian; dafür gilt die Parodien-Regel aus `03-produktion.md` (Toadi und Zeldina erscheinen in keinem Marketing-Material).
+Stand 5. Dezember 2026, Termine, Altersfreigabe, Markt und Barrierefreiheit nachgezogen am 13. Dezember 2026 (Prüffunde 1425 bis 1430). Diese Datei besitzt alles, was auf der Steam-Seite und in Steamworks eingetragen wird: KI-Offenlegung, Marktzahlen und Preis, Tags, Barrierefreiheits-Angaben, die Einrichtung der Errungenschaften in Steamworks und die Termine der Steam-Feste. Die Bedingungen der Errungenschaften im Spiel gehören weiter `05-spielsysteme.md`, Kosten, Meilensteine und Recht `03-produktion.md`. Trailer, Kapselbilder und Screenshots macht Sebastian; dafür gilt die Parodien-Regel aus `03-produktion.md` (Toadi und Zeldina erscheinen in keinem Marketing-Material).
 
 ## Was sich seit November geändert hat
 
@@ -20,15 +20,34 @@ Die Store-Seite braucht für jedes Fest die Prüfung durch Valve, und die dauert
 | --- | --- |
 | Gewerbe, Steuernummer, Steuerinterview, 100 $ Steam-Direct-Gebühr (S7 in `offene-punkte.md`) | Februar 2027, weil Valve die Einrichtung neuer Partner gerade langsamer abwickelt |
 | Store-Seite zur Prüfung einreichen und veröffentlichen | März 2027; je früher, desto mehr Wunschlisten vor dem Fest |
-| Anmeldung zum Next Fest | 25. April 2027 |
-| Store-Seite für die Pressevorschau geprüft | 17. Mai 2027 (Pressevorschau ab 3. Juni) |
-| Demo (Prolog und Welt 1) als eigene Demo-Seite geprüft und live | vor dem 14. Juni 2027, 19 Uhr deutscher Zeit |
+| Anwaltsstunde (P1) und Fremdtest der Demo erledigt | vor dem Einreichen der Store-Seite; beide sind Schranken, keine Kür (Prüffund 1426) |
+| Anmeldung zum Next Fest, öffentlicher Trailer auf der Seite | 25. April 2027, 8:59 Uhr deutscher Zeit am 26. April |
+| Valve holt Trailer für den offiziellen Fest-Trailer | 3. Mai 2027 |
+| Demo und Store-Seite zur Prüfung eingereicht, damit die Demo zur Pressevorschau läuft | 10. Mai 2027 |
+| Alles Nötige zur Prüfung eingereicht (letzter Termin) | 24. Mai 2027 |
+| Pressevorschau beginnt (bis dahin Trailer-Freigabe zurückziehbar) | 3. Juni 2027, 19 Uhr deutscher Zeit |
+| Demo (Prolog und Welt 1) als eigene Demo-Seite geprüft und live | vor dem 14. Juni 2027, 19 Uhr deutscher Zeit; Fest bis 21. Juni |
+
+Die Prüftermine sind uneinheitlich veröffentlicht: Eine ältere Fassung der Steamworks-Seite nannte 17. und 31. Mai, die Fest-Kalender von Next Wishlist und Market Your Indie nennen 10. und 24. Mai (abgerufen 13.12.2026). Wir planen mit den früheren Tagen und prüfen die Steamworks-Seite vor der Anmeldung noch einmal ([Next Wishlist](https://nextwishlist.com/guides/steam-next-fest-dates), [Market Your Indie](https://marketyourindie.com/learn/steam-next-fest-dates-and-deadlines)).
 
 Die Demo darf laut Valve kein „Prolog oder Kapitel 1“ sein, das schon verkauft wird. Unsere Demo ist kostenlos und wird nicht getrennt verkauft, sie passt also. GameDiscoverCo fand bei den Spielen, die über den Erwartungen starteten, im Mittel 214 Tage zwischen Seite und Veröffentlichung, bei den schwachen 411 Tage. Das ist ein Zusammenhang, keine Regel; ein Start im Herbst 2027 nach einer Seite ab März 2027 läge im guten Bereich.
 
+## Altersfreigabe für Deutschland
+
+Für Steam in Deutschland gilt nicht IARC (Prüffund 1425). Es gibt zwei Wege: eine echte USK-Prüfung oder Steams eigene Einstufung über den Inhaltsfragebogen in Steamworks, den man vollständig und wahrheitsgemäß ausfüllt; Steam vergibt die Freigabe dann selbst. Eine USK-Einstufung, die über IARC in einem anderen Shop entstanden ist, darf auf Steam nicht eingetragen werden ([Steamworks: Alterseinstufung Deutschland](https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany?l=english)). Wir nehmen den Steam-Weg: kostenlos, ohne eigene Prüfung. Ziel bleibt eine Einstufung ab 6, ab 12 ist akzeptiert.
+
+Für den Fragebogen ehrlich angeben (Stichpunkte aus der Bewertung vom 13.12.2026):
+
+- Alkohol: Ramses verlangt Wein (W2_PARA_RAM_0160), Wein ist Rätselgegenstand; Max trinkt nicht (W2_INV_MAX_0400).
+- Tabak: der Kommissar kaut eine Zigarre (W4_SAV_KOM_0050).
+- Arzneimittel: Pastillen aus der Apothekendose in Welt 3, keine Pillen.
+- Gewalt und Grusel: Slapstick ohne Blut; Grimmzahns „Blut“-Unterschrift ist Ketchup (W1_BERG_MAX_0570, W1_BERG_PIX_0590); Grusel-Kanal mit Zombies und Vampir.
+
+Ob sich die Antworten später ändern lassen, sagt die Steamworks-Seite nicht; beim Ausfüllen in der Hilfe nachlesen (Prüffund 1435).
+
 ## KI-Offenlegung
 
-Strategie wie am 9. November 2026 entschieden (`entscheidungen.md`): offen und konkret, weder versteckt noch entschuldigend. Das Spiel hat nur vorab erzeugte Inhalte. Steam zeigt den Text des Formulars öffentlich unter „About This Game“ als „AI Generated Content Disclosure“ und erlaubt Änderungen jederzeit. Der Abspann nennt die Werkzeuge.
+Strategie wie am 9. November 2026 entschieden (`entscheidungen.md`): offen und konkret, weder versteckt noch entschuldigend. Das Spiel hat nur vorab erzeugte Inhalte. Steam zeigt den Text des Formulars öffentlich unter „About This Game“ als „AI Generated Content Disclosure“. Der Abspann nennt die Werkzeuge.
 
 **Was laut KI-Protokoll tatsächlich benutzt wurde** (`docs/ki-protokoll.csv`, 13. November bis 5. Dezember 2026, 768 Einträge):
 
@@ -50,7 +69,7 @@ Text (Dialoge mit Claude als Schreibpartner, englische Fassung von Claude übers
 - Live erzeugt: nein.
 - Nachweis: KI-Protokoll mit Datum, Werkzeug, Prompt und Datei für jedes Bild.
 
-Vor dem Einreichen gegen den Stand prüfen: Sind Max, Pixel und Opa von Hand nachgezeichnet (S16)? Stammen ausgelieferte Geräusche und Musik wirklich aus ACE-Step (Stimmen: nur Fish Audio)? Hat ein Muttersprachler die englische Fassung geprüft? Steckt Retro Diffusion noch in einem ausgelieferten Bild? Was nicht stimmt, fliegt aus dem Text.
+Vor dem Einreichen gegen den Stand prüfen: Stammen ausgelieferte Geräusche und Musik wirklich aus ACE-Step (Stimmen: nur Fish Audio)? Hat ein Muttersprachler die englische Fassung geprüft? Steckt Retro Diffusion noch in einem ausgelieferten Bild? Was nicht stimmt, fliegt aus dem Text.
 
 **Store-Text, deutsch (Entwurf, mit /humanizer geprüft):**
 
@@ -60,7 +79,7 @@ Vor dem Einreichen gegen den Stand prüfen: Sind Max, Pixel und Opa von Hand nac
 
 > I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools (Gemini, Meshy): I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music come from AI tools (Fish Audio, ACE-Step); none of the voices belongs to a real person. I drafted the dialogue with Claude as a writing partner and edited it myself; Claude translated the English version. The game generates nothing with AI while you play.
 
-Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein; „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa erst wieder aufnehmen, wenn S16 erledigt ist. Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
+Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein, „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa raus (S16 ist entfallen, `entscheidungen.md`). Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
 
 ## Markt
 
@@ -70,29 +89,32 @@ Stand 5. Dezember 2026. Verkaufszahlen sind Schätzungen von Analyse-Seiten (gam
 | --- | --- | --- | --- | --- |
 | Loco Motive (Nov. 2024, Chucklefish) | Comedy, Pixel-Art, klassisches Point-and-Click; bester Vergleich | 17,99 $ | 1.282, 9/10 | etwa 440.000 $ |
 | Kathy Rain 2 (Mai 2025) | Pixel-Art-Adventure, kleines Studio, ernster Ton | 19,99 $ | 1.307, 10/10 | etwa 500.000 $ |
-| Lucy Dreaming (Okt. 2022) | Pixel-Art, Comedy, sehr kleines Studio | 18,99 $ | 278, 9/10 | etwa 100.000 $ |
+| Lucy Dreaming (Okt. 2022, Tall Story Games) | Pixel-Art, Comedy, Zwei-Personen-Studio; erste kommerzielle Veröffentlichung nach dem kostenlosen Jam-Spiel „Hair of the Dog“ (2020) | 18,99 $ | 278, 9/10 | etwa 100.000 $ |
+| Heir of the Dog (29. Okt. 2026, Tall Story Games) | Comedy-Point-and-Click desselben Studios, voll vertont; zu neu für belastbare Zahlen, ab Frühjahr 2027 nachsehen | 18,99 $ / 17,99 € | – | – |
 | Sam & Max: Beyond Time and Space (Remaster, Dez. 2021) | Comedy-Adventure mit Popkultur-Humor | 19,99 $ | 511, 10/10 | etwa 200.000 $ |
 | Frog Detective 3 (Okt. 2022) | kurzes Comedy-Adventure | 4,99 $ | 1.890, 10/10 | etwa 180.000 $ |
 | Unforeseen Incidents (2018) | deutsches Studio mit Publisher | – | – | keine öffentlichen Zahlen; Metacritic 80, später auf Switch |
 
-Loco Motive und Kathy Rain 2 zeigen, was ein gut bewertetes Pixel-Adventure mit Publisher oder bekanntem Vorgänger erreicht. Lucy Dreaming zeigt, wo ein Erstlingswerk ohne Publisher landet. Couch Quest liegt dazwischen.
+Loco Motive und Kathy Rain 2 zeigen, was ein gut bewertetes Pixel-Adventure mit Publisher oder bekanntem Vorgänger erreicht. Lucy Dreaming zeigt, wo ein kleines Studio ohne Publisher mit der ersten kommerziellen Veröffentlichung landet, obwohl es mit dem Jam-Spiel schon Spieler hatte. Für Couch Quest ist Lucy Dreaming der ehrlichere Vergleich als Loco Motive.
+
+Die Liste ist zu freundlich (Prüffund 1430): Sie enthält nur Spiele, die man kennt, weil sie sich verkauft haben. Viele Pixel-Adventures von Einzelentwicklern verkaufen nur wenige hundert Stück, und günstige Solo-Titel zu 9,99 bis 14,99 € fehlen hier. Vor der Preisentscheidung zwei bis drei solche Titel mit Zahlen ergänzen (Quelle wie oben, games-stats.com, Filter Point & Click, Preis unter 15 $).
 
 **Wunschlisten und Verkäufe:**
 
 - GameDiscoverCo (Spiele aus August bis Oktober 2024): In der ersten Woche verkaufen Spiele im Mittel 10,5 Prozent ihrer Wunschlisten, mit sehr großer Spanne (10. Perzentil 1,9 Prozent, 75. Perzentil 26 Prozent). Bei Spielen über 10 $ liegt der Mittelwert bei 0,10 Verkäufen je Wunschliste (Studie 2025). Für den ersten Monat rechnet GameDiscoverCo inzwischen mit 13 bis 14 Prozent statt früher 20.
 - Chris Zukowski (Umfrage Oktober 2026): Spiele aus 2023 bis 2025 verkaufen im ersten Monat 0,22 je Wunschliste, Spiele aus 2020 bis 2022 noch 0,45. Er nennt das Wunschlisten-Inflation; die Stichprobe ist klein.
-- Untergrenze für einen ernsthaften Start: 5.000 Wunschlisten, empfohlen 7.000; ab etwa 7.000 erscheint ein Spiel in „Beliebte kommende Spiele“, je nach Woche.
+- Untergrenze für einen ernsthaften Start: 5.000 Wunschlisten, empfohlen 7.000. Die oft genannte Faustregel, ab etwa 7.000 erscheine ein Spiel in „Beliebte kommende Spiele“, ist nicht von Valve bestätigt und hängt von der Woche ab; vor dem Start mit aktuellen Zahlen prüfen.
 - Die Spiele, die über den Erwartungen starteten, hatten nach sieben Tagen im Mittel 91 Prozent positive Rezensionen, die schwachen 67 Prozent. Für uns heißt das: Politur und Fremdtests vor dem Start zahlen sich direkt in Verkäufen aus.
 
 **Preis:** 17,99 € bzw. 17,99 $ zum Start, Demo kostenlos, 10 bis 15 Prozent Startrabatt (Entscheidung vom 9. November 2026). Loco Motive startete zum selben Preis, die anderen Vergleichstitel liegen bei 19 bis 20 $.
 
-**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel USK 6 und PEGI 7, `03-produktion.md`, Rechtliches). Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
+**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel ab 6 über Steams eigenen Fragebogen, siehe Altersfreigabe). Die Bewertung vom 13.12.2026 sieht den Kern eher bei 30 bis 50; das entscheidet Sebastian mit Kurztext und Tags (Prüffund 1433). Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
 
 **Wunschlisten-Ziel:** 10.000 zum Start, mindestens 7.000 (unverändert). Bei 10.000 Wunschlisten sind nach den neuen Zahlen etwa 1.000 bis 2.200 Verkäufe im ersten Monat realistisch (vorher 1.200 bis 2.500) und 3.000 bis 6.000 im ersten Jahr.
 
-**Rechnung:** 5.000 Kopien zu durchschnittlich 14 $ nach Rabatten ergeben 70.000 $ brutto, nach dem Steam-Anteil von 30 Prozent rund 49.000 $ vor Steuern. Die Kosten von 5.000 bis 9.000 $ (`03-produktion.md`, Kosten) sind nach etwa 500 bis 950 Kopien gedeckt.
+**Rechnung:** 5.000 Kopien zu durchschnittlich 14 $ nach Rabatten ergeben 70.000 $ Ladenpreis. Darin steckt in der EU und vielen anderen Ländern die Umsatzsteuer, die Valve abführt (bei 19 Prozent ein Sechstel des Preises, über alle Länder gemischt grob 10 bis 15 Prozent), dazu kommen Rückgaben (grob 5 bis 10 Prozent). Nach dem Steam-Anteil von 30 Prozent bleiben damit rund 38.000 bis 42.000 $, vor der Einkommensteuer (Prüffund 1430; vorher stand hier 49.000 $ ohne Steuer und Rückgaben). Die Kosten von 5.000 bis 9.000 $ (`03-produktion.md`, Kosten) sind nach etwa 600 bis 1.150 Kopien gedeckt.
 
-**Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich weiter klar. Die Vollvertonung lohnt sich ab etwa 10.000 Wunschlisten zu Beginn von Stufe 5; darunter Hauptfiguren vertont und der Rest als Brabbel-Laute (P4).
+**Folgen für offene Entscheidungen:** Die englische Fassung lohnt sich weiter klar. P4 (Vollvertonung erst ab 10.000 Wunschlisten) ist erledigt: Das Spiel ist seit Dezember 2026 auf Deutsch und Englisch voll vertont (6.610 und 6.359 Aufnahmen).
 
 Quellen: [games-stats.com Point & Click](https://games-stats.com/steam/?tag=point-click), [Loco Motive](https://games-stats.com/steam/game/loco-motive/), [Kathy Rain 2](https://games-stats.com/steam/game/kathy-rain-2-soothsayer/), [Lucy Dreaming](https://games-stats.com/steam/game/lucy-dreaming/), [Sam & Max: Beyond Time and Space](https://games-stats.com/steam/game/sam-max-beyond-time-and-space/), [Frog Detective 3](https://games-stats.com/steam/game/frog-detective-3-corruption-at-cowboy-county/), [GameDiscoverCo via GameDev Reports](https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam), [Steam Page Analyzer: Conversion](https://www.steampageanalyzer.com/blog/steam-wishlist-conversion-rates), [Steam Page Analyzer: Wishlists vor dem Start](https://www.steampageanalyzer.com/blog/how-many-wishlists-before-launch), [Wikipedia: Unforeseen Incidents](https://en.wikipedia.org/wiki/Unforeseen_Incidents).
 
@@ -143,16 +165,16 @@ Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlag
 
 ## Funktionen und Barrierefreiheit
 
-**Funktionen (Basic Info in Steamworks):** Einzelspieler, Steam-Errungenschaften, volle Controller-Unterstützung, Steam Cloud (erst wenn eingerichtet, siehe unten), Familienbibliothek. Sprachen: Deutsch und Englisch für Oberfläche und Untertitel; Sprachausgabe erst ankreuzen, wenn sie da ist (P4). Steam Deck: Valve prüft selbst, sobald ein Build hochgeladen ist.
+**Funktionen (Basic Info in Steamworks):** Einzelspieler, Steam-Errungenschaften, volle Controller-Unterstützung, Steam Cloud (erst wenn eingerichtet, siehe unten), Familienbibliothek. Sprachen: Deutsch und Englisch für Oberfläche, Untertitel und Sprachausgabe (voll vertont). Steam Deck: Valve prüft selbst, sobald ein Build hochgeladen ist.
 
-**Barrierefreiheit:** abgeglichen mit den 22 Feldern von Steam ([Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features?l=english)) und dem, was in `05-spielsysteme.md` (Optionen) gebaut ist.
+**Barrierefreiheit:** abgeglichen mit den Feldern von Steam (19 im Oktober 2026) ([Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features?l=english)) und dem, was in `05-spielsysteme.md` (Optionen) gebaut ist.
 
 | Feld | Ankreuzen? | Begründung |
 | --- | --- | --- |
-| Save Anytime | ja | zwölf Plätze, Schnellspeicher und Autospeicher in eigenem Platz; gesperrt nur während Zwischensequenzen und Gesprächen, das erlaubt Steam |
+| Save Anytime | ja, nach Prüfung | zwölf Plätze, Schnellspeicher und Autospeicher in eigenem Platz; gesperrt während Zwischensequenzen und Gesprächen. Steam empfiehlt, Speichern überall zu erlauben außer beim Laden oder wo es das Spiel kaputt machen würde. Ob unsere Sperre in Gesprächen dazu passt, beim Ausfüllen an der Steam-Beschreibung prüfen; im Zweifel nicht ankreuzen (Prüffund 1427) |
 | Custom Volume Controls | ja | Gesamt, Musik, Geräusche, Stimmen. Steam empfiehlt zusätzlich einen eigenen Regler für Atmosphäre; die läuft bei uns unter Musik |
-| Adjustable Text Size | ja | große Schrift: 12 auf 15 Pixel bei 640×360, also 45 Pixel bei 1080p (Steam verlangt mindestens 38) |
-| Color Alternatives | ja | Farbenblind-Hilfe mit Namen vor jeder Blase und Kennbuchstaben an farbigen Buchsen ([R], [G], [Y]) |
+| Adjustable Text Size | ja | „Große Schrift“ vergrößert alle Texte um ein Viertel (`einstellungen.gd`, GROSS_FAKTOR 1,25). Steam empfiehlt, auf mindestens 38 Pixel Höhe bei 1080p skalieren zu können. Gemessene Werte stehen in `05-spielsysteme.md` (Schrift, Prüffund 1443) |
+| Color Alternatives | ja | Farbenblind-Hilfe mit Namen vor jeder Blase und Kennbuchstaben an farbigen Buchsen ([R], [G], [Y]); der Name vor der Blase geht auch allein (Schalter „Sprechername vor der Blase“, Prüffund 1418) |
 | Camera Comfort | ja | Bildschirmwackeln aus; die Kamera folgt sonst ruhig |
 | Mouse Only Option | ja | alles mit der Maus |
 | Playable at Your Own Pace | ja | keine Zeitgrenzen bei Rätseln und Gesprächen, Text weiter per Klick; der Zombie-Tanz verlangt Rhythmus, lässt sich nach zwei Fehlversuchen überspringen |
@@ -173,12 +195,12 @@ Die 13 Errungenschaften und ihre Bedingungen besitzt `05-spielsysteme.md`; die I
 | --- | --- | --- |
 | EMPFANG | sichtbar | |
 | ZIEGENFLUESTERER | sichtbar | |
-| OHNE\_PFOTE\_1 bis \_4 | sichtbar | Spieler sollen vorher wissen, dass die Pfote zählt |
+| OHNE\_PFOTE\_1 bis \_4 | sichtbar | Spieler sollen vorher wissen, dass die Pfote zählt. Die Beschreibung sagt „ohne Lösungs-Hinweis der Hilfe-Pfote“, Stufe 1 und 2 sind also erlaubt; der Titel „Ohne Pfote“ bleibt kurz (Prüffund 1428) |
 | FUENFKAMPF | sichtbar | Bestleistung muss man vorher kennen |
 | DEJA\_VU | Spoiler | verrät, dass man die Simulation mehrfach betritt |
 | FREUND\_0815 | Spoiler | verrät eine Figur aus Welt 3 |
 | ZAPP\_MEISTER | sichtbar | |
-| EINKAUFSLISTE | sichtbar | |
+| EINKAUFSLISTE | Spoiler | Name verrät die Einkaufsliste der Auflösung (Prüffund 1428) |
 | NEUGIER | sichtbar | |
 | WELT\_GERETTET | sichtbar | |
 
@@ -188,7 +210,7 @@ Was für die Einrichtung noch fehlt:
 2. GodotSteam einbinden. `errungenschaften.gd` meldet schon an Steam, sobald das Singleton `Steam` da ist; bis dahin passiert nichts.
 3. In Steamworks Deutsch und Englisch als Sprachen anlegen und Namen und Beschreibungen aus `ui.csv` per Lokalisierungs-CSV einspielen. Die Freigabe-Checkliste verlangt einen Namen je Sprache und ein Symbol je Errungenschaft.
 4. Unter Basic Info „Steam Achievements“ ankreuzen.
-5. Demo: Sie ist bei Steam eine eigene App. Prüfen, ob die Demo eigene Errungenschaften bekommt oder ob `errungenschaften.gd` dort nichts meldet; die Freischaltungen aus der Demo landen sonst nicht im Hauptspiel.
+5. Demo: Sie ist bei Steam eine eigene App. Entschieden nach Valves Empfehlung (Prüffund 1428): Die Demo bekommt keine eigenen Errungenschaften, `errungenschaften.gd` meldet in der Demo nichts an Steam. Wer mit dem Demo-Spielstand im Hauptspiel weiterspielt, bekommt die bis dahin verdienten Errungenschaften beim ersten Start nachgetragen. Beides wird mit GodotSteam gebaut.
 6. Steam Cloud: Auto-Cloud auf `user://` einrichten (Spielstände und `errungenschaften.cfg`), dann unter Funktionen ankreuzen.
 
 Neue Errungenschaften schlage ich nicht vor: Jede braucht neue UI-Zeilen, und 13 passen zu einem Spiel dieser Länge.

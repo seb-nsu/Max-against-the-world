@@ -31,8 +31,8 @@ def bild(pfad):
 def speichern():
     for pfad, (mode, a) in _bilder.items():
         ziel = R / pfad
-        alt = np.asarray(Image.open(ziel).convert("RGBA"))
-        if alt.shape != a.shape or not np.array_equal(alt, a):
+        alt = np.asarray(Image.open(ziel).convert("RGBA")) if ziel.exists() else None
+        if alt is None or alt.shape != a.shape or not np.array_equal(alt, a):
             Image.fromarray(a).convert(mode).save(ziel, optimize=True)
             print("geschrieben:", pfad)
 
@@ -692,6 +692,46 @@ def nr_138():
     a = bild(pfad)
     neu = np.concatenate([a[:, :40], np.repeat(a[:, 40:41], 10, 1), a[:, 40:]], 1)
     _bilder[pfad] = (_bilder[pfad][0], neu)
+
+
+def nr_1421():
+    """Pixel-Feld der Inventarleiste (Nr 1421, Bewertung 13.12.): statt des Platzhalters „PIX“ ein Pixel-Kopf aus dem
+    Leisten-Porträt (oberflaeche/portraet_pixel.png). Rahmen und Grund fallen weg, der Körper wird unter dem Halsband
+    abgeschnitten (Anhänger bleibt), die Schnittkanten bekommen den dunklen Umriss. Neues Bild
+    game/grafik/oberflaeche/pixel_feld.png, die Szene des Gegenstands zeigt darauf."""
+    from scipy import ndimage
+    a = bild("game/grafik/oberflaeche/portraet_pixel.png")[2:46, 2:46].copy()
+    grund = (a[..., :3] == (58, 68, 102)).all(-1)
+    lab, _ = ndimage.label(grund)
+    rand = (set(lab[0]) | set(lab[:, -1]) | set(lab[:, 0])) - {0}
+    a[np.isin(lab, list(rand)), 3] = 0
+    rot = (a[..., 0] > 200) & (a[..., 1] < 60)
+    ry, rx = np.where(rot)
+    cyan = (a[..., 0] < 120) & (a[..., 2] > 200) & (a[..., 1] > 180)
+    cy, cx = np.where(cyan)
+    out = a.copy()
+    for x in range(a.shape[1]):
+        halsband = np.where(rot[:, x])[0]
+        if len(halsband):
+            out[halsband.max() + 2:, x, 3] = 0
+        elif x < 16:
+            out[:, x, 3] = 0
+        elif x < rx.min():
+            out[ry.min() + 1:, x, 3] = 0
+        else:
+            out[cy.max() + 2:, x, 3] = 0
+    ys, ye, xs, xe = cy.min() - 1, cy.max() + 2, cx.min() - 1, cx.max() + 2
+    out[ys:ye, xs:xe] = a[ys:ye, xs:xe]
+    o = np.pad(out, ((1, 1), (1, 1), (0, 0)))
+    fell = (o[..., 3] > 0) & (o[..., :3].astype(int).sum(-1) >= 200)
+    nb = np.zeros_like(fell)
+    nb[1:] |= fell[:-1]
+    nb[:-1] |= fell[1:]
+    nb[:, 1:] |= fell[:, :-1]
+    nb[:, :-1] |= fell[:, 1:]
+    o[nb & (o[..., 3] == 0)] = (24, 20, 37, 255)
+    ys, xs = np.where(o[..., 3] > 0)
+    _bilder["game/grafik/oberflaeche/pixel_feld.png"] = ("RGBA", o[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy())
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
