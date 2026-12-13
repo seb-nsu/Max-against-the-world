@@ -572,13 +572,26 @@ def nr_938():
 
 # ---------------------------------------------------------------- Maklerin
 
+def _maklerin_mund_offen(kopf):
+    """Sprechmund aus dem Kopf mit geschlossenem Mund: Der Gemini-Mund mit Zahnreihe und hochgezogenem Winkel wirkte wie
+    Lachen (Sebastian 13.12.). Jetzt ein kleiner offener Mund am Profil, Mundwinkel gerade."""
+    k = kopf.copy()
+    haut, lippe, innen = (232, 183, 150, 255), (62, 39, 49, 255), (24, 20, 37, 255)
+    k[30, 41] = haut
+    k[30, 42:45] = lippe
+    k[31, 42] = lippe
+    k[31, 43:45] = innen
+    k[32, 43:45] = lippe
+    return k
+
+
 def _maklerin_kopf(b):
     """Maklerin: Gesicht im Stand, Sprechen und Gehen neu gezeichnet (Sebastian 13.12.: „genauer zeichnen, bei notieren
     passt es“). Zwei Köpfe aus einer Gemini-Nachmalung nach dem Stand (Mund zu, Mund offen mit Zähnen): glatte
     Kinnlinie, Auge hinter runder Brille wie in notieren. Je Bild wird der Kopf über den Abgleich mit dem Stand
     versetzt (Atmen, Gehen) und der Kopf gewählt, dessen Mund dem bisherigen am nächsten ist."""
     kopf_alt = {"zu": b.get("idle", 0)[0:50, 10:80].copy(), "offen": b.get("talk_alt", 0)[0:50, 10:80].copy()}
-    kopf_neu = {"zu": quelle("931_mk_kopf_zu"), "offen": quelle("931_mk_kopf_offen")}
+    kopf_neu = {"zu": quelle("931_mk_kopf_zu"), "offen": _maklerin_mund_offen(quelle("931_mk_kopf_zu"))}
     ref = kopf_alt["zu"][5:31, 15:55]
     ra = ref[..., 3] > 0
     hoehe = 37
@@ -637,6 +650,52 @@ def _maklerin_kopf(b):
         b.put("reden_pose", i, n)
 
 
+def _maklerin_brett(b):
+    """Maklerin Reden, Bild 0 (Sebastian 13.12.: „wirkt, als ob sie 3 Hände hätte“): Die Finger am rechten Brettrand
+    waren von der Handfläche unten durch die Brettkante getrennt und lasen sich als zweite Hand. Klemmbrett und haltende
+    Hand kommen jetzt aus dem Stand, am Brett ausgerichtet; der erhobene Arm mit Stift bleibt dahinter."""
+    s, r = b.get("idle", 0), b.get("reden_pose", 0)
+    weiss = lambda c: farbe(c, (255, 255, 255))
+    haut = lambda c: farbe(c, (232, 183, 150)) | farbe(c, (194, 133, 105))
+    umr = lambda c: farbe(c, (24, 20, 37)) | farbe(c, (38, 43, 68))
+    ws, wr = weiss(s), weiss(r)
+    ws[:52] = False
+    wr[:52] = False
+    best = None
+    for dy in range(-8, 9):
+        for dx in range(-12, 13):
+            v = np.roll(np.roll(ws, dy, 0), dx, 1)
+            q = (v & wr).sum() / (v | wr).sum()
+            if best is None or q > best[0]:
+                best = (q, dx, dy)
+    _, dx, dy = best
+    ss = schieben(s, dx, dy)
+    feld = np.zeros(s.shape[:2], bool)
+    feld[54:93, 55:96] = True
+    kern = feld & (haut(s) | weiss(s) | farbe(s, (139, 155, 180)))
+    kern[:, :54] = False
+    lab, k = ndimage.label(kern, np.ones((3, 3), bool))
+    gr = np.bincount(lab.ravel())
+    kern = np.isin(lab, [i for i in range(1, k + 1) if gr[i] >= 12])
+    teile = kern | (ndimage.binary_dilation(kern, np.ones((3, 3), bool)) & umr(s) & feld)
+    ms = schieben(teile[..., None].astype(np.uint8), dx, dy)[..., 0] > 0
+    n = r.copy()
+    alt = haut(r) | weiss(r) | farbe(r, (139, 155, 180))
+    alt[:56] = False
+    alt[:, :62] = False
+    n[alt | (ndimage.binary_dilation(alt, np.ones((3, 3), bool)) & umr(r))] = 0
+    n[ms] = ss[ms]
+    huelle = np.zeros_like(ms)
+    for y in range(ms.shape[0]):
+        xs = np.nonzero(ms[y])[0]
+        if len(xs):
+            huelle[y, xs.min():xs.max() + 1] = True
+    al = n[..., 3] > 0
+    loch = (ndimage.binary_fill_holes(al) | huelle) & ~al & (ss[..., 3] > 0)
+    n[loch] = ss[loch]
+    b.put("reden_pose", 0, n)
+
+
 def nr_931():
     """Maklerin notieren: Die Stiftspitze stand 840 ms reglos auf dem Block, danach sprang die Hand für 140 ms in 0
     zurück und dann erst zur Brille. Die zweite Hälfte der Schreibpose ist jetzt ein neues Bild, in dem das Stiftende
@@ -645,6 +704,7 @@ def nr_931():
     b = bogen("maklerin")
     _maklerin_kinn(b)
     _maklerin_kopf(b)
+    _maklerin_brett(b)
     # Gehen: 50 ms je Bild wirkte hektisch (Sebastian 13.12.: „runder/langsamer laufen“)
     b.anim("walk")["ms"] = 80
     # Gesicht in 1 und 2 war von graublauen Haarstrichen durchzogen (Sebastian 13.12.): Kopf neu (Gemini, nach dem
