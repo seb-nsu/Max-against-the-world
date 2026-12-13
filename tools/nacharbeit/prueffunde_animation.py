@@ -1988,6 +1988,68 @@ def nr_1107():
     bogen("morphaeus").anim("kater_halten")["folge"] = [0, 0, 1, 1, 2, 2, 2] + [4] * 20
 
 
+def nr_1218():
+    """Sitcom-Vater ohne Keksdose (Nr 1218): bei W4_SIT_VAT_0570 zerspringt die Hühner-Keksdose, danach hielt er sie
+    im Stand, beim Reden und im Gang wieder im Arm. Neu am Blattende: idle_leer, talk_leer, walk_leer. Grundbild
+    ist der Stand mit den Händen auf dem Bauch (Gemini, nur der Ausschnitt um Arme und Dose übernommen,
+    tools/lauf_rig/figuren/sitcom_vater_leer/stand.png). Atmen und Mundbilder kommen aus den alten Bildern
+    (Oberkörper eine Zeile tiefer bzw. die geänderten Mundpixel), der Gang aus dem Lauf-Rig mit diesem Stand
+    (gleicher Ausschnitt wie walk). welt_4.gd schaltet nach dem Zerspringen um. In arme_hoch 2 fliegt ein Flügel
+    der Dose rechts oben aus dem Bild."""
+    b = bogen("sitcom_vater")
+    _rig_zellen("sitcom_vater", "walk")      # Lauf-Rig aus Nr 1217 (Stand nach Basis)
+    b.anim("walk")["schritt_px"] = 48
+    leer = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/stand.png").convert("RGBA"))
+    alt0 = b.get("idle", 0)
+
+    def atmen(c):
+        n = c.copy()
+        n[1:117] = c[:116]
+        n[0] = 0
+        return n
+
+    def umbauen(c):
+        if (c != alt0).any(-1).sum() > (c != atmen(alt0)).any(-1).sum():
+            grund, neu = atmen(alt0), atmen(leer)
+        else:
+            grund, neu = alt0, leer.copy()
+        anders = (c != grund).any(-1)
+        anders[46:] = False                  # nur Kopf und Mund, Reste der Dose bleiben weg
+        lab, n = ndimage.label(anders)
+        for k in range(1, n + 1):
+            if (lab == k).sum() < 4:
+                anders[lab == k] = False
+        neu[anders] = c[anders]
+        return neu
+
+    zellen, anims = [], {}
+    for an in ("idle", "talk"):
+        a = b.anim(an)
+        anims[an + "_leer"] = dict(a, von=b.sp + len(zellen))
+        zellen += [umbauen(b.get(an, i)) for i in range(a["bilder"])]
+    g = np.asarray(Image.open(R / "tools/lauf_rig/figuren/sitcom_vater_leer/gehen3.png").convert("RGBA"))
+    a = b.anim("walk")
+    anims["walk_leer"] = dict(a, von=b.sp + len(zellen))
+    zellen += [g[16:16 + b.H, i * 180 + 13:i * 180 + 13 + b.W] for i in range(a["bilder"])]
+    b.im = np.concatenate([b.im] + zellen, 1)
+    b.sp = b.im.shape[1] // b.W
+    b.d["animationen"].update(anims)
+
+    # Flügel: linke untere Hälfte der Dose aus arme_hoch 1, gedreht, rechts oben angeschnitten
+    c1, c2 = b.get("arme_hoch", 1), b.get("arme_hoch", 2)
+    teil = c1[20:39, 113:131].copy()
+    haut = np.all(teil[..., :3] == (234, 184, 159), -1) | np.all(teil[..., :3] == (220, 177, 156), -1)
+    teil[haut] = 0
+    teil = np.asarray(Image.fromarray(teil).rotate(-35, Image.NEAREST, expand=True))
+    h, w = teil.shape[:2]
+    x0, y0 = b.W - w + 6, 0
+    ziel = c2[y0:y0 + h, x0:b.W]
+    stueck = teil[:, :b.W - x0]
+    m = (stueck[..., 3] > 0) & (ziel[..., 3] == 0)
+    ziel[m] = stueck[m]
+    b.put("arme_hoch", 2, c2)
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":

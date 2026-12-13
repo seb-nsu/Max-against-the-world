@@ -787,6 +787,7 @@ func ansehen_inventar_bananenschale(_obj, _x) -> bool:
 func _bildvarianten(rid: String) -> void:
 	_variante("Fledermann", "fledermann_kopfueber" if rid == "kapitolis" else "")
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
+	_vater_ohne_dose()
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
@@ -827,6 +828,31 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 
 
 ## Figur sn auf eine Bildvariante setzen (leer = ihr normales Blatt), nur wenn sie im Raum steht.
+## Prüffund 1218: Nach W4_SIT_VAT_0570 ist die Hühner-Keksdose zersprungen. Im normalen Bild steht, redet und
+## geht der Vater danach mit leeren Händen (idle_leer, talk_leer, walk_leer aus
+## tools/nacharbeit/prueffunde_animation.py nr_1218); die Kisten-Variante hat ohnehin keine Dose.
+func _dose_zerspringt() -> void:
+	Zustand.setze("W4_KEKSDOSE_KAPUTT")
+	_vater_ohne_dose()
+
+
+func _vater_ohne_dose() -> void:
+	var v = C.get_character("SitcomVater")
+	if not v is CQFigur or not v.is_inside_tree():
+		return
+	var leer: bool = (
+		(Zustand.ist("W4_KEKSDOSE_KAPUTT") or _g("R3")) and v.hat_animation("idle_leer")
+	)
+	var idle_soll := "idle_leer" if leer else "idle"
+	if v.idle_animation == idle_soll:
+		return
+	v.idle_animation = idle_soll
+	v.talk_animation = "talk_leer" if leer else "talk"
+	v.walk_animation = "walk_leer" if leer else "walk"
+	if not v.is_moving and not v.is_talking:
+		v.idle()
+
+
 func _variante(sn: String, variante: String) -> void:
 	var c = C.get_character(sn)
 	if not c is CQFigur or not c.is_inside_tree():
@@ -1630,6 +1656,7 @@ func _besuch_r3() -> void:
 			"W4_SIT_VAT_0550",
 			"W4_SIT_SOH_0560",
 			"W4_SIT_VAT_0570",
+			_dose_zerspringt,
 			"W4_SIT_NAR_0580",
 			"W4_SIT_MAX_0590",
 			_geben.bind("taste_pause"),
@@ -1923,8 +1950,10 @@ func _vater_kommt_herein() -> void:
 		return
 	if v.grafik_variante != "":
 		v.grafik_laden("")
+	_vater_ohne_dose()
 	await v.laufen_zu(platz, 80.0)
 	_variante("SitcomVater", "sitcom_vater_kiste")
+	_vater_ohne_dose()
 
 
 ## W4-B13 ohne eigene Bilder: Der Geist schwebt im Keller sacht auf und ab und ein Stück hin und her (Tween auf dem
