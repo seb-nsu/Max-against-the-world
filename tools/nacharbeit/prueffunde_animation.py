@@ -10,6 +10,7 @@ Danach: python3 tools/schritt.py (Schrittweiten), python3 tools/alles_pruefen.py
 """
 import io
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -1871,6 +1872,34 @@ def nr_1187():
 def nr_1352():
     """Zeldina Finale walk (Nr 1352): Lauf-Rig mit abrollen/knie_schwung, Standfuß flach, freier Fuß hebt ab."""
     _rig_zellen("zeldina_finale", "walk")
+
+
+def nr_825():
+    """Pixel walk (Nr 825): Bei 30 ms je Bild lasen sich die Beine als Trippeln, weil Rücken und Schwanz fast still
+    standen. Im Spieltempo (Beinfaktor 1,1) ist der Takt für eine kleine Katze richtig, daher bleibt er. Neu: der
+    Körper hebt sich zwischen den Kontaktbildern um 1 px mehr (Beine darunter gestreckt), und der Schwanz pendelt
+    einmal je Zyklus um bis zu 2 px an der Spitze."""
+    b = bogen("pixel")
+    cut, hub = 90, [0, 1, 1, 1, 0, 1, 1, 1]
+    for i in range(8):
+        c = b.get("walk", i)
+        d = hub[i]
+        if d:
+            n = c.copy()
+            n[:cut - d] = c[d:cut]
+            n[cut - d:cut] = c[cut]
+            c = n
+        sw = 2.0 * math.sin(2 * math.pi * i / 8)
+        oben, basis, x0, x1 = 34, 74, 46, 74
+        t = c[oben:basis, x0:x1].copy()
+        c[oben:basis, x0:x1] = 0
+        for y in range(oben, basis):
+            dx = int(round(sw * (basis - y) / (basis - oben)))
+            zeile = t[y - oben]
+            for x in range(x0, x1):
+                if zeile[x - x0, 3] and 0 <= x + dx < b.W and not c[y, x + dx, 3]:
+                    c[y, x + dx] = zeile[x - x0]
+        b.put("walk", i, c)
 
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
