@@ -41,8 +41,8 @@
    "schritt_px": 104
   },
   "aufheben": {
-   "von": 24,
-   "bilder": 7,
+   "von": 430,
+   "bilder": 8,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -52,6 +52,8 @@
     3,
     3,
     3,
+    7,
+    7,
     4,
     5,
     6,
@@ -167,8 +169,8 @@
    ]
   },
   "vom_sofa_aufstehen": {
-   "von": 73,
-   "bilder": 9,
+   "von": 438,
+   "bilder": 10,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -181,10 +183,12 @@
     4,
     5,
     6,
+    9,
     7,
     7,
     7,
     7,
+    9,
     6,
     8
    ]
@@ -517,8 +521,8 @@
    ]
   },
   "kapsel_aussteigen": {
-   "von": 169,
-   "bilder": 2,
+   "von": 24,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -526,19 +530,25 @@
     0,
     0,
     0,
+    2,
+    2,
+    3,
     1,
     1,
     1
    ]
   },
   "kapsel_einsteigen": {
-   "von": 171,
-   "bilder": 2,
+   "von": 73,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
+    3,
     1,
     1,
     1,
@@ -1137,7 +1147,11 @@
     3,
     3,
     3,
-    3
+    3,
+    2,
+    2,
+    1,
+    1
    ]
   },
   "landung": {

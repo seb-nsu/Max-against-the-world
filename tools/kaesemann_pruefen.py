@@ -1,6 +1,7 @@
 """Prüft, ob die Käsemaske in game/grafik/figuren/max_kaesemann.png auf Max' Gesicht sitzt (Durchsicht 4.12.).
 
-Je Bild aus max.png (die Gesten aus gesten_w4.py danach im Blatt bleiben außen vor) wird die Maske gesucht: Pixel,
+Je Bild einer Bewegung aus max.png und dasselbe Bild derselben Bewegung im Käsemann-Blatt (eigene Gesten aus
+gesten_w4.py bleiben außen vor) wird die Maske gesucht: Pixel,
 die gegenüber max.png die Maskenfarben aus tools/grafik_w4/kaesemann.py tragen. Fehler, wenn
 - ein Maskenteil nicht an Haut oder Haar von Max grenzt (Maske auf Kater, Hoodie, Gegenstand),
 - die Maskenmitte außerhalb von Max' Kopf liegt (Haarrahmen aus kaesemann.kopf_von_max, nach unten bis
@@ -33,10 +34,19 @@ def pruefen(blatt):
     sp, spk = int(d.get("spalten", 0)) or 10 ** 6, int(dk.get("spalten", 0)) or 10 ** 6
     mx = np.asarray(Image.open(K.FIG / "max.png").convert("RGBA"))
     km = np.asarray(Image.open(blatt).convert("RGBA"))
-    gesamt = max(int(a["von"]) + int(a["bilder"]) for a in d["animationen"].values())
+    # Bildpaare je Animation: Max-Bild i und Käsemann-Bild i derselben Bewegung (die Zellen müssen nicht gleich
+    # liegen, seit Max-Bewegungen Zwischenbilder bekommen und dafür umziehen, Stufe C 13.12.)
+    paare = set()
+    for name, ak in dk["animationen"].items():
+        am = d["animationen"].get(name)
+        if am is None:
+            continue
+        for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
+            paare.add((int(am["von"]) + i, int(ak["von"]) + i))
+    gesamt = len(paare)
     fehler, mit = [], 0
-    for n in range(gesamt):
-        r, c = divmod(n, sp)
+    for nm, n in sorted(paare, key=lambda p: p[1]):
+        r, c = divmod(nm, sp)
         rk, ck = divmod(n, spk)
         a = mx[r * h:(r + 1) * h, c * w:(c + 1) * w]
         b = km[rk * h:(rk + 1) * h, ck * w:(ck + 1) * w]
