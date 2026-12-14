@@ -37,18 +37,20 @@
  "schuh": {
   "muster": {
    "zeilen": [
-    "...aaaaaa...............",
-    "...kkkkkkaaaaa..........",
-    ".aakkkkkkebeeeaaaa......",
-    ".abkkkkkkebeeebeeeaa....",
-    ".acbbbcbbbcbbbcbbbcbaa..",
-    "aabeeebedebeeebedebeeea.",
-    "aebeeebedebeeebedebeeeba",
-    "aeeeeeeeeeeeeeeeeeeeeeea",
-    "aeeeeeeeeeeeeeeeeeeeeeea",
-    "aeeeeeeeeeeeeeeeeeeeeeea",
-    "affffffffffffffffffffffa",
-    ".aaaaaaaaaaaaaaaaaaaaaa."
+    "..akkkkkkkkaaa............",
+    "..akkkkaeekeeeaa..........",
+    "..akaaaeeekebbeeaaaaa.....",
+    ".akkkeeeekeeebbbbbeeeaa...",
+    ".aeebffcefeebeeebeebbbea..",
+    ".abbeeebffeebeeebeeebbbea.",
+    ".abbbbbbeeefffbbbeeeeebba.",
+    ".aeeeebbbbebbefbebbbeeebfa",
+    ".aeeeeeeeebbbeefeeebfffffa",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "affffffffffffffffffffffffa",
+    ".aaaaaaaaaaaaaaaaaaaaaaaa."
    ],
    "farben": {
     "a": [
@@ -80,27 +82,22 @@
      24,
      20,
      37
-    ],
-    "d": [
-     97,
-     22,
-     30
     ]
    }
   },
   "knoechel": [
-   0,
+   3,
    1
   ],
   "ferse": [
    1,
-   11
+   13
   ],
   "spitze": [
-   21,
-   11
+   24,
+   13
   ],
-  "sohle": 11
+  "sohle": 13
  },
  "farben": {
   "hose": [
@@ -316,7 +313,9 @@
    ]
   ],
   "oben": 134,
-  "ausschlag": 5
+  "ausschlag": 3,
+  "starr": true,
+  "heben": 1
  },
  "rund": true,
  "saum_tiefer": 2,

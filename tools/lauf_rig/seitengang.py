@@ -369,10 +369,17 @@ class Seitengang:
         teil = np.zeros_like(self.st)
         tm = np.zeros(mm.shape, bool)
         for y in ys:
-            dx = int(round(faktor * a["ausschlag"] * max(0.0, (y - y0) / (y1 - y0))))
+            if a.get("starr"):
+                # Hand als festes Stück (Opa, Sebastian 14.12.: gescherte Hand wirkte gummiartig): ganze Hand
+                # verschiebt sich, an den Umkehrpunkten des Pendels etwas höher (Kreisbogen um die Schulter)
+                dx = int(round(faktor * a["ausschlag"]))
+                dy = -int(round(abs(faktor) * a.get("heben", 0)))
+            else:
+                dx = int(round(faktor * a["ausschlag"] * max(0.0, (y - y0) / (y1 - y0))))
+                dy = 0
             xs = np.nonzero(mm[y])[0]
-            yy = y + bob
-            if not (0 <= yy < self.H):
+            yy = y + bob + dy
+            if not (0 <= yy < self.H) or yy < y0 + bob:     # kommt unter dem Jackensaum hervor
                 continue
             teil[yy, xs + dx] = self.st[y, xs]
             tm[yy, xs + dx] = True
