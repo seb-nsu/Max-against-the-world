@@ -161,7 +161,8 @@ def auf_fuss(c, ref):
 
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
-GANG_UNVERAENDERT = ("walk", "walk_alt")   # Gänge bleiben wie vor Stufe C (eigener Punkt, 13.12.)
+GANG_UNVERAENDERT = ("walk", "walk_alt")   # Gänge bleiben wie vor Stufe C (eigener Punkt, 13.12.; walk seit 14.12.
+#                                            neu aus max_seitengang, die Pixelkorrekturen gelten dort nicht)
 
 
 def quelle(name):
@@ -1036,7 +1037,12 @@ def nr_1288():
     sys.path.insert(0, str(R / "tools" / "grafik_w4"))
     import kaesemann as K
     m, k = bogen("max"), bogen("max_kaesemann")
-    for i, welle in enumerate([1, 2, 3, 2, 1, 2, 3, 2]):
+    n = m.anim("walk")["bilder"]
+    if k.anim("walk")["bilder"] < n:                          # Seitengang mit 16 Bildern (max_seitengang, 14.12.)
+        anhaengen(k, "walk", [m.get("walk", i) for i in range(k.anim("walk")["bilder"], n)])
+    k.anim("walk")["ms"] = m.anim("walk")["ms"]
+    wellen = [1, 2, 3, 2] * 2 if n == 8 else [1, 1, 2, 2, 3, 3, 2, 2] * (n // 8)
+    for i, welle in enumerate(wellen):
         c = m.get("walk", i)
         b = c.copy()
         K.umhang(b, welle)
@@ -1298,6 +1304,25 @@ def pixel_augen():
         b.put(an, i, c)
 
 
+def max_seitengang():
+    """Max walk neu (Thread „Seitengänge neu bauen“, Sebastian 14.12.): 16 Bilder aus tools/lauf_rig/seitengang.py.
+    Fußbahn nach Sebastians Gemini-Vorlage (Ferse setzt auf, rollt über die Spitze ab, Fuß schwingt hinten hoch),
+    Rumpf, Kopf und Schuh sind Pixel aus dem Stand, die Hose wird aus dem Querprofil des Stands gefärbt. 96 px je
+    Doppelschritt, 44 ms je Bild ≈ 135 px/s (walk_speed, Sebastian 14.12.), dabei stehen die Füße fest. Ersetzt die acht alten Bilder."""
+    import sys
+    sys.path.insert(0, str(R / "tools" / "lauf_rig"))
+    import seitengang as SG
+    sg = SG.Seitengang(R / "tools/lauf_rig/figuren/max/seitengang.json")
+    bilder = [sg.bild(p)[0] for p in SG.posen_aus_bahn(sg)]
+    b = bogen("max")
+    a = b.anim("walk")
+    if a["bilder"] < len(bilder):
+        anhaengen(b, "walk", bilder[a["bilder"]:])
+    for i, c in enumerate(bilder):
+        b.put("walk", i, c)
+    a["ms"] = sg.k["bahn"]["ms"]
+
+
 KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith("nr_") and callable(f)}
 
 # Augenlage (y, x vorn, x hinten) für neue Bilder in Dreiviertelansicht, in denen die Suche nur ein Auge findet
@@ -1417,6 +1442,7 @@ if __name__ == "__main__":
     import stufe_c_welt2
     for modul in (stufe_c_welt1, stufe_c_welt2):
         KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
+    max_seitengang()
     for nr in sorted(KORREKTUREN):
         KORREKTUREN[nr]()
     augen_angleichen()
