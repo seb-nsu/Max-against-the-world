@@ -463,6 +463,20 @@ def _nebet_rock(b, ab=89):
                 m &= ~(ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (c[..., 3] > 0))
             c[m] = s[m]
             b.put(an, i, c)
+    _nebet_kopf(b)
+
+
+def _nebet_kopf(b, bis=40, rechts=90):
+    """Sebastian 14.12.: In Bild 1 von Abschmecken und Probieren war das Gesicht eine Mischung (Auge halb zu,
+    Trennlinie quer über den Kopf). Kopf bis zum Kinn (Zeile 40, links von x 90, also ohne Löffel) kommt jetzt
+    pixelgleich aus Bild 0, am Kopftuch ausgerichtet; Bild 2 behält den Kopf mit geschlossenen Augen."""
+    for an in ("abschmecken", "probieren"):
+        s, c = b.get(an, 0), b.get(an, 1)
+        _, dx, dy = max(((np.roll(np.roll(s[:bis, :rechts], dy, 0), dx, 1)[..., :3] == c[:bis, :rechts, :3]).all(-1).mean(),
+                         dx, dy) for dy in range(-4, 5) for dx in range(-4, 5))
+        ss = np.roll(np.roll(s, dy, 0), dx, 1)
+        c[:bis, :rechts] = ss[:bis, :rechts]
+        b.put(an, 1, c)
 
 
 def nr_1044():
@@ -519,7 +533,7 @@ def nr_1024():
     m = (r[..., 3] > 0) & (n[..., 3] == 0)
     n[m] = r[m]
     bereich = np.zeros(fuss.shape, bool)
-    bereich[oben - 2:190, 53:] = True
+    bereich[oben - 2:191, 53:] = True
     a = n[..., 3] > 0
     dunkel = a & (n[..., :3].astype(int).sum(-1) < 150)
     _, idx = ndimage.distance_transform_edt(~(a & ~dunkel), return_indices=True)
@@ -531,6 +545,21 @@ def nr_1024():
     a = n[..., 3] > 0
     rand = ndimage.binary_dilation(a & bereich, np.ones((3, 3), bool)) & ~a & bereich
     n[rand] = umriss
+    # Sprunggelenk (Zeilen 158–179) glätten: Kerbe hinten und Absatz vorn, wo Wade und gedrehter Fuß aneinanderstoßen.
+    band = np.zeros(fuss.shape, bool)
+    band[158:180, 50:] = True
+    a = n[..., 3] > 0
+    form = ndimage.binary_opening(ndimage.binary_closing(a, np.ones((5, 5), bool)) | a, np.ones((3, 3), bool))
+    dunkel = a & (n[..., :3].astype(int).sum(-1) < 150)
+    _, idx = ndimage.distance_transform_edt(~(a & ~dunkel), return_indices=True)
+    dazu, weg = band & form & ~a, band & a & ~form
+    n[weg] = 0
+    x = band & dunkel
+    n[x] = n[idx[0][x], idx[1][x]]
+    n[dazu] = n[idx[0][dazu], idx[1][dazu]]
+    n[dazu, 3] = 255
+    a = n[..., 3] > 0
+    n[band & a & ndimage.binary_dilation(~a, np.ones((3, 3), bool))] = umriss
     b.put("fuss_tippen", 2, n)
 
 
@@ -538,8 +567,7 @@ def nr_1047():
     """Schreiber, Schreiben: Bild 1 stand 2,40 s still, ohne Strich. Neues Bild 2 = Bild 1 mit dem Schreibrohr um
     2 px nach rechts und 1 px nach unten (es läuft hinter die Fingerknöchel). Im langen Halt wechseln 1 und 2 alle
     zwei bis drei Takte, das liest sich als kurze Striche. Sebastian 13.12.: Der Stift sprang vom Ohr in die Hand.
-    Neues Zwischenbild 3 (Gemini, Hand holt den Stift hinter dem Ohr hervor) vor und nach dem Schreiben, ebenso
-    beim Stiftkauen."""
+    Neues Zwischenbild 3 (Gemini, Hand holt den Stift hinter dem Ohr hervor) vor und nach dem Schreiben."""
     b = bogen("schreiber")
     c = b.get("schreiben", 1)
     n = c.copy()
@@ -557,12 +585,8 @@ def nr_1047():
     an = b.anim("schreiben")
     halt = [1, 1, 1, i, i, 1, 1, i, i, i, 1, 1, i, i, 1, 1, 1, i]
     an["folge"] = [0, 0, o, o] + halt + [o, o, 0, 0]
-    # Stift kauen: auch hier holt er den Stift erst hinter dem Ohr hervor und steckt ihn danach zurück.
-    (o,) = anhaengen(b, "stift_kauen", [ohr])
-    an = b.anim("stift_kauen")
-    f = an["folge"]
-    k, e = f.index(1), len(f) - 1 - f[::-1].index(1)
-    an["folge"] = f[:k - 1] + [o] + f[k:e + 1] + [o] + f[e + 2:]
+    # Stift kauen bekommt dieses Zwischenbild nicht: dort führt die andere Hand den Stift zum Mund
+    # (Sebastian 14.12.). Dafür braucht es ein eigenes Zwischenbild mit dieser Hand.
 
 
 def nr_1042():
