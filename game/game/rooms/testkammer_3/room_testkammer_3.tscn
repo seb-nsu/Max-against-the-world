@@ -62,7 +62,7 @@ interaction_polygon = PackedVector2Array(-53, -93, 53, -93, 53, 93, -53, 93)
 [node name="Markers" type="Node2D" parent="." unique_id=838827215]
 
 [node name="Start" parent="Markers" unique_id=1908889921 instance=ExtResource("8_pnfsm")]
-position = Vector2(300, 338)
+position = Vector2(240, 338)
 
 [node name="VonTestkammer2" parent="Markers" unique_id=1768377504 instance=ExtResource("9_fao46")]
 position = Vector2(113, 306)

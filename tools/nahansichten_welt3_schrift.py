@@ -494,7 +494,19 @@ def kochbuch(t):
     f.block(t["koch2"], font(12), 14, 112, W - 20, "grau", 14)
     farben = {"tinte": TINTE, "rot": ROT, "grau": GRAU}
     Q = [(342, 44), (553, 44), (557, 294), (346, 296)]
-    return f.schrift(auflegen(im, Q, f.p, [(m, farben[k]) for k, m in f.m.items()]), Q, farben)
+    return kochbuch_striche_weg(f.schrift(auflegen(im, Q, f.p, [(m, farben[k]) for k, m in f.m.items()]), Q, farben))
+
+
+def kochbuch_striche_weg(im):
+    """Stufe C 191: rechts neben dem Warnkasten blieben am Rand der aufgelegten Seite einzelne senkrechte schwarze
+    Striche stehen, die keiner Falte folgen. Dunkle Pixel mit Papier links und rechts bekommen die Papierfarbe."""
+    a = np.asarray(im.convert("RGB")).copy()
+    s = a.astype(int).sum(-1)
+    for y in range(100, 300):
+        for x in range(545, 561):
+            if s[y, x] < 150 and s[y, x - 1] > 650 and s[y, x + 1] > 650:
+                a[y, x] = a[y, x - 1]
+    return Image.fromarray(a)
 
 
 def kritzelei(t):

@@ -139,7 +139,7 @@ walk_to_point = Vector2(1, 218)
 [node name="Markers" type="Node2D" parent="." unique_id=177313105]
 
 [node name="Start" parent="Markers" unique_id=1069342547 instance=ExtResource("18_dwyf6")]
-position = Vector2(540, 314)
+position = Vector2(575, 314)
 
 [node name="VonGluecksrad" parent="Markers" unique_id=581303724 instance=ExtResource("19_3opfy")]
 position = Vector2(540, 314)

@@ -51,6 +51,10 @@ class Bogen:
         return self.d["animationen"][an]
 
     def speichern(self):
+        # Mehrzeilige Bögen brauchen „spalten“, sonst rechnet cq_figur.gd alle Bilder in eine Zeile und zeigt die
+        # Figur doppelt hoch (seit anhaengen() Bögen um eine Zeile wachsen lässt, Fund 14.12.)
+        if self.im.shape[0] > self.H:
+            self.d["spalten"] = self.sp
         if not np.array_equal(self.im, self.orig):
             Image.fromarray(self.im).save(R / "game/grafik/figuren" / f"{self.fid}.png", optimize=True)
         (R / "game/daten/figuren" / f"{self.fid}.json").write_text(
@@ -1441,9 +1445,13 @@ if __name__ == "__main__":
     import sys
     sys.modules.setdefault("stufe_c", sys.modules[__name__])
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stufe_c_finale
+    import stufe_c_uebergreifend
     import stufe_c_welt1
     import stufe_c_welt2
-    for modul in (stufe_c_welt1, stufe_c_welt2):
+    import stufe_c_welt3
+    import stufe_c_welt4
+    for modul in (stufe_c_welt1, stufe_c_welt2, stufe_c_welt3, stufe_c_welt4, stufe_c_finale, stufe_c_uebergreifend):
         KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
     seitengang("max")
     seitengang("opa")
