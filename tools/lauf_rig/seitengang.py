@@ -361,9 +361,16 @@ class Seitengang:
         Umgebung wieder mit der Umrissfarbe geschlossen."""
         from PIL import ImageDraw
         a = self.k["arm"]
-        maske = Image.new("L", (self.W, self.H), 0)
-        ImageDraw.Draw(maske).polygon([tuple(q) for q in a["polygon"]], fill=1)
-        mm = np.array(maske, bool) & (self.st[..., 3] > 0)
+        if "zeilen" in a:
+            # genaue Maske je Zeile: {"y": [x0, x1]} (beide einschließlich), Pixel für Pixel aus dem Stand freigestellt
+            mm = np.zeros((self.H, self.W), bool)
+            for y, (x0, x1) in a["zeilen"].items():
+                mm[int(y), x0:x1 + 1] = True
+        else:
+            maske = Image.new("L", (self.W, self.H), 0)
+            ImageDraw.Draw(maske).polygon([tuple(q) for q in a["polygon"]], fill=1)
+            mm = np.array(maske, bool)
+        mm &= self.st[..., 3] > 0
         ys = np.nonzero(mm.any(1))[0]
         y0, y1 = a["oben"], ys.max()
         teil = np.zeros_like(self.st)
