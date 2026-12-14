@@ -33,11 +33,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 12,
-   "bilder": 12,
-   "ms": 120,
+   "von": 107,
+   "bilder": 16,
+   "ms": 64,
    "schleife": true,
-   "schritt_px": 50
+   "schritt_px": 72
   },
   "walk_alt": {
    "von": 24,

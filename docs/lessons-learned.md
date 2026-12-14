@@ -56,13 +56,14 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 
 ### Seitengang nach Bewegungsvorlage (14.12., Max)
 
-Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `max_seitengang()` in `tools/nacharbeit/stufe_c.py`.
+Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `seitengang(fid)` in `tools/nacharbeit/stufe_c.py`.
 - **Bewegung aus einem KI-GIF, Pixel aus dem Stand.** Sebastian lässt Gemini aus dem Stand-Sprite (6-fach, weiß) ein GIF „auf der Stelle“ machen. Daraus kommen nur Schrittmuster, Wippen und Takt, nie Pixel.
 - **Fußbahn statt Winkel:** Der Standfuß wandert gleichmäßig nach hinten. Er setzt mit der Ferse auf, rollt ab und kippt beim Abrollen um einen festen Punkt an Ferse oder Spitze. Knie per IK. Dann rutscht nichts, und der Bodenkontakt lässt sich je Bild nachmessen.
 - **Hose je Pixel aus dem Querprofil** (Umriss, Naht, Linie, Umschlag), Schuh = Stand-Schuh mit RotSprite gekippt. Den Umschlag 2 px in den Schuh ziehen, sonst sieht man die gerade Oberkante des gekippten Schuhs.
 - **Tempo:** Im Spiel bewegt sich die Figur laufend, das Bild steht aber je Takt still. 100 ms je Bild bei 12 px je Bild wirkte „schwebend“. Lösung: 16 Bilder aus derselben Bahn (44 ms, 6 px je Bild). Max geht jetzt 135 px/s, 96 px je Doppelschritt (Sebastians Wahl).
 - **Vorschau-Ausschnitte breit genug wählen.** Ein zu schmaler Ausschnitt hat Fußspitzen abgeschnitten, und Sebastian hielt das für einen Fehler im Gang.
 - **Vergleich immer im echten Spieltempo** mit laufender Figur im Raum (20-ms-Takt) zeigen, alt und neu übereinander.
+- **Opa (7 Entwürfe):** Hand nie verbiegen (Scherung wirkte „gummiartig“, „wie ein Pendel“) und nie ohne Handrücken (dann „schwebt“ sie). Gelungen: Maske Pixel für Pixel je Zeile (`arm.zeilen`), Finger als festes Stück, Handrücken oben fest am Jackensaum und nach unten mitgezogen (`starr_ab`). Pantoffel nicht frei erfinden („Farbpansche“), sondern aus den Stand-Pixeln schneiden und nur kürzen; kaum kippen. Beine nicht vor die Jacke ragen lassen (Hüfte gegen den alten Gang messen). Saum hinten tiefer und leicht ausgestellt wie im Stand. `schritt_px` bei überlappenden Schuhen fest eintragen (Band-Messung 64 statt gebauter 72).
 
 ### Posenbögen richtig bestellen
 
