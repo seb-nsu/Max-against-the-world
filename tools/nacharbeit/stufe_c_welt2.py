@@ -570,11 +570,10 @@ def nr_1024():
     hell[:165] = False
     n[hell, :3] = (190, 74, 47)
     b.put("fuss_tippen", 2, n)
-    # Ende runder: nach dem letzten Tippen erst Bild 1 (Fuß gehoben), dann zurück in den Stand.
-    an = b.anim("fuss_tippen")
-    f = an["folge"]
-    k = len(f) - 1 - f[::-1].index(2)
-    an["folge"] = f[:k + 1] + [1, 1] + f[k + 1:]
+    # Sebastian 14.12. 9:22: Der gedrehte Fuß sieht weiter nicht wie sein Fuß aus (zu klobig, Spitze abgehackt).
+    # Bis das Zwischenbild neu gezeichnet ist (Gemini, Fuß aus dem Stand als Vorlage), tippt er mit dem ganzen
+    # Fuß: gehoben (1) und flach aufgesetzt wie im Stand (0), nur gezeichnete Bilder. Bild 2 bleibt im Bogen.
+    b.anim("fuss_tippen")["folge"] = [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0]
 
 
 def nr_1047():
@@ -951,6 +950,18 @@ def nr_1032():
             if o[y, x, 3] and s0[y, x, 3]:
                 o[y, x] = s0[y, x]
     b.put("arm_ausschuetteln", 4, o)
+    # Sebastian 14.12. 9:22: Bild 2 hatte drei Arme: hängender Arm, vorderer Arm mit Hand am Stab in Hüfthöhe und
+    # dazu noch die Faust aus dem Stand an der Brust (Zeilen 119–128, x 164–176). Die Faust ist weg: Brust bis
+    # zur Vorderkante x 172 Haut, Umriss dort, Stab (Schräge 0,58 px je Zeile) neu durchgezogen.
+    z = b.get("arm_ausschuetteln", 2)
+    o = z.copy()
+    haut, dunkel, stab = (228, 166, 114, 255), (62, 39, 49, 255), (184, 111, 80, 255)
+    for y in range(119, 129):
+        for x in range(164, 181):
+            o[y, x] = haut if x < 172 else (dunkel if x == 172 else (0, 0, 0, 0))
+        xc = int(round(167 + 0.58 * (y - 119)))
+        o[y, xc - 1], o[y, xc], o[y, xc + 1] = dunkel, stab, dunkel
+    b.put("arm_ausschuetteln", 2, o)
 
 
 def nr_1045():
