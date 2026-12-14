@@ -1,0 +1,260 @@
+{
+ "stand": "seitengang_stand.png",
+ "rumpf_bis": 133,
+ "rumpf_rechts_bis": [],
+ "rumpf_dazu": [
+  [
+   75,
+   131
+  ],
+  [
+   86,
+   133
+  ],
+  [
+   86,
+   141
+  ],
+  [
+   97,
+   144
+  ],
+  [
+   98,
+   152
+  ],
+  [
+   95,
+   158
+  ],
+  [
+   86,
+   160
+  ],
+  [
+   78,
+   158
+  ],
+  [
+   74,
+   151
+  ]
+ ],
+ "huefte": [
+  96,
+  128
+ ],
+ "huefte_fern_dx": -2,
+ "ober": 33,
+ "unter": 36,
+ "breite_ober": 24,
+ "breite_unter": 22,
+ "breite_umschlag": 25,
+ "umschlag_laenge": 6,
+ "profil_hinten": [
+  "umriss",
+  "schatten",
+  "schatten"
+ ],
+ "profil_vorn": [
+  "umriss",
+  "hose",
+  "hose",
+  "hose",
+  "schatten",
+  "linie"
+ ],
+ "umschlag_hinten": [
+  "umriss",
+  "schatten",
+  "schatten",
+  "schatten"
+ ],
+ "boden": 208,
+ "knoechel_tief": 2,
+ "schuh": {
+  "feld": [
+   194,
+   209,
+   84,
+   124
+  ],
+  "knoechel": [
+   98,
+   196
+  ],
+  "maske": [
+   [
+    99,
+    194
+   ],
+   [
+    123,
+    194
+   ],
+   [
+    123,
+    209
+   ],
+   [
+    89,
+    209
+   ],
+   [
+    89,
+    203
+   ],
+   [
+    91,
+    200
+   ],
+   [
+    96,
+    197
+   ]
+  ],
+  "ferse": [
+   92,
+   208
+  ],
+  "spitze": [
+   116,
+   208
+  ],
+  "sohle": 208
+ },
+ "farben": {
+  "hose": [
+   232,
+   183,
+   150
+  ],
+  "schatten": [
+   194,
+   133,
+   105
+  ],
+  "linie": [
+   24,
+   20,
+   37
+  ],
+  "umriss": [
+   38,
+   43,
+   68
+  ],
+  "umschlag": [
+   232,
+   183,
+   150
+  ]
+ },
+ "farben_fern": {
+  "hose": [
+   204,
+   156,
+   126
+  ],
+  "schatten": [
+   168,
+   112,
+   88
+  ],
+  "linie": [
+   20,
+   16,
+   30
+  ],
+  "umriss": [
+   30,
+   32,
+   52
+  ],
+  "umschlag": [
+   204,
+   156,
+   126
+  ]
+ },
+ "schuh_fern": [
+  [
+   [
+    162,
+    38,
+    51
+   ],
+   [
+    128,
+    30,
+    42
+   ]
+  ],
+  [
+   [
+    194,
+    133,
+    105
+   ],
+   [
+    168,
+    112,
+    88
+   ]
+  ],
+  [
+   [
+    97,
+    22,
+    30
+   ],
+   [
+    76,
+    18,
+    25
+   ]
+  ],
+  [
+   [
+    38,
+    43,
+    68
+   ],
+   [
+    30,
+    32,
+    52
+   ]
+  ]
+ ],
+ "bahn": {
+  "bilder": 16,
+  "ms": 45,
+  "schritt": 20,
+  "ferse_grad": 6,
+  "spitze_grad": -14,
+  "schwung": [
+   {
+    "x": -12,
+    "hoch": 4,
+    "grad": -16
+   },
+   {
+    "x": -2,
+    "hoch": 4,
+    "grad": -6
+   },
+   {
+    "x": 13,
+    "hoch": 2,
+    "grad": 4
+   }
+  ],
+  "bob": [
+   1,
+   1,
+   0,
+   0
+  ]
+ }
+}
