@@ -645,3 +645,313 @@ def nr_1017():
     f = an["folge"]
     k, e = f.index(1), len(f) - 1 - f[::-1].index(1)
     an["folge"] = f[:k - 2] + [w, w] + f[k:e + 1] + [w] + f[e + 2:]
+
+
+def nr_1037():
+    """Hofkater, Abziehen: Die Geste endete auf dem gehenden Bild 3, danach saß der Kater ohne Übergang wieder
+    (im Spiel folgt erst nach der nächsten Zeile der Gang). Am Ende jetzt über 2 und 1 zurück zum Sitzen (0)."""
+    b = bogen("hofkater")
+    an = b.anim("abziehen")
+    f = an["folge"]
+    while f and f[-1] == 3:
+        f.pop()
+    an["folge"] = f + [3, 3, 3, 2, 2, 1, 1, 0, 0]
+
+
+def nr_1038():
+    """Hofkater, Reden: Beim Heben der Schnauze sprang der um die Pfoten gelegte Schwanz in einem Takt zu einem
+    großen Haken hinter dem Rücken und zurück. In 2 und 3 liegt der Schwanz jetzt wie in 0 und 1 um die Pfoten:
+    Haken links vom Körper entfernt, Pfoten und Schwanzring ab Zeile 62 aus Bild 1 (an den Pfoten ausgerichtet)."""
+    b = bogen("hofkater")
+    f1 = b.get("talk", 1)
+    unten = 62
+    for i in (2, 3):
+        c = b.get("talk", i)
+        a = c[..., 3] > 0
+        koerper = ndimage.binary_opening(a, np.ones((4, 4), bool))
+        lab, n = ndimage.label(koerper)
+        k = int(np.argmax(ndimage.sum(koerper, lab, range(1, n + 1)))) + 1
+        koerper = ndimage.binary_dilation(lab == k, np.ones((3, 3), bool)) & a
+        haken = a & ~koerper
+        haken[:30] = False
+        c[haken] = 0
+        m1 = f1[unten:, :, 3] > 0
+        mc = c[unten:, :, 3] > 0
+        _, dx = max(((np.roll(m1, dx, 1) & mc).sum() / (np.roll(m1, dx, 1) | mc).sum(), dx) for dx in range(-6, 10))
+        s = np.roll(f1, dx, 1)
+        c[unten:] = np.where(s[unten:, :, 3:] > 0, s[unten:], 0)
+        b.put("talk", i, c)
+
+
+def nr_1035():
+    """Hermes, Redepose: Im Stand (idle/talk) federt Hermes im Laufschritt auf den Fußspitzen, in reden_pose stand
+    er plötzlich mit gestreckten Beinen da. Die Beine unter dem Saum kommen jetzt aus dem Stand (am Saum
+    ausgerichtet), ebenso die Saumecken der letzten drei Zeilen, wo die Redepose nichts hat."""
+    b = bogen("hermes")
+    s = b.get("idle", 0)
+
+    def blau(z):
+        return (z[..., 2].astype(int) > 150) & (z[..., 0].astype(int) < 120) & (z[..., 3] > 0)
+
+    hs = int(np.nonzero(blau(s).any(1))[0].max())
+    xs = np.nonzero(blau(s)[hs - 3:hs + 1].any(0))[0].mean()
+    for i in range(b.anim("reden_pose")["bilder"]):
+        c = b.get("reden_pose", i)
+        hc = int(np.nonzero(blau(c).any(1))[0].max())
+        xc = np.nonzero(blau(c)[hc - 3:hc + 1].any(0))[0].mean()
+        ss = np.roll(np.roll(s, hc - hs, 0), int(round(xc - xs)), 1)
+        c[hc + 1:] = ss[hc + 1:]
+        saum = np.zeros(c.shape[:2], bool)
+        saum[hc - 3:hc + 1] = True
+        m = saum & (c[..., 3] == 0) & (ss[..., 3] > 0)
+        c[m] = ss[m]
+        b.put("reden_pose", i, c)
+
+
+def nr_1030():
+    """Brian, Schild richten: Das Schild hing in 1 schon gerade, Richten und Festhalten sahen gleich aus. Neues
+    Bild vor 1: Schild mit beiden Händen schief (linke Seite 3 px höher), Spalten senkrecht geschert, der linke
+    Unterarm biegt sich mit; frei gewordene dunkle Kanten unter dem Schild werden Hemdfarbe."""
+    b = bogen("brian")
+    c = b.get("schild_richten", 1)
+    o = c.copy()
+    hemd = c[92, 60].copy()
+    y0, y1 = 63, 92
+    for x in range(44, 85):
+        k = int(round(-3 * (84 - x) / 28)) if x >= 56 else int(round(-3 * (x - 44) / 12))
+        if k == 0:
+            continue
+        o[y0:y1 + k, x] = c[y0 - k:y1, x]
+        for y in range(y1 + k, y1):
+            if o[y, x, 3] and int(o[y, x, :3].sum()) < 400:
+                o[y, x] = hemd
+    (s,) = anhaengen(b, "schild_richten", [o])
+    an = b.anim("schild_richten")
+    an["folge"] = [0, 0, 0, s, s, s, s, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+
+
+def nr_1043():
+    """Ramses, Zepter wiegen: Haken und Geißel standen 2,16 s gleich hoch, das Wiegen war nicht zu sehen. Neues
+    Bild: der Haken (von der verdeckten hinteren Hand gehalten) sinkt 3 px, die Geißel in der vorderen Hand bleibt.
+    Im Halt wechseln oben und unten, so geht das Gewicht hin und her."""
+    b = bogen("ramses")
+    c = b.get("zepter_wiegen", 1)
+    m = np.zeros(c.shape[:2], bool)
+    m[46:66, 79:96] = True
+    m[66:75, 79:87] = True
+    m &= c[..., 3] > 0
+    lab, _ = ndimage.label(m, np.ones((3, 3)))
+    haken = lab == lab[49, 86]
+    o = c.copy()
+    o[haken] = 0
+    for y, x in zip(*np.nonzero(haken)):
+        if o[y + 3, x, 3] == 0:
+            o[y + 3, x] = c[y, x]
+    (u,) = anhaengen(b, "zepter_wiegen", [o])
+    an = b.anim("zepter_wiegen")
+    an["folge"] = [0, 0, 0, 1, 1, 1, 1, u, u, u, u, 1, 1, 1, 1, u, u, u, u, 1, 1, 0, 0, 0, 0]
+
+
+def _griffel_kippen(c, y0, y1, x0, x1, ende, hand):
+    """Tiro: Griffel (dunkle Linie über dem Hemd, Zeilen y0..y1) neu ziehen, vom Handpunkt bis zum neuen oberen
+    Ende, je Zeile 3 px breit wie gezeichnet. Frei gewordene Pixel werden Hemdfarbe."""
+    hemd = np.array([234, 212, 170, 255], c.dtype)
+    n = c.copy()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if c[y, x, 3] and int(c[y, x, :3].astype(int).sum()) < 120:
+                n[y, x] = hemd
+    (ex, ey), (hx, hy) = ende, hand
+    for y in range(ey, hy):
+        xm = int(round(ex + (hx - ex) * (y - ey) / (hy - ey)))
+        n[y, xm - 1:xm + 2] = c[y1 - 1, x0:x1][c[y1 - 1, x0:x1, :3].astype(int).sum(1) < 120][0]
+    return n
+
+
+def nr_1051():
+    """Tiro, Kritzeln: Bild 1 stand 1,92 s still, ohne Strich. Neues Bild mit gekipptem Griffel (oberes Ende 2 px
+    weiter rechts und 1 px höher, an der Hand fest), im Halt im Wechsel mit 1: das liest sich als Kritzeln. Dieselbe Variante
+    bekommt Schreiben in seinem langen Halt von Bild 1."""
+    b = bogen("tiro")
+    k = _griffel_kippen(b.get("kritzeln", 1), 54, 60, 68, 79, (72, 54), (75, 60))
+    (v,) = anhaengen(b, "kritzeln", [k])
+    an = b.anim("kritzeln")
+    an["folge"] = [0, 0, 0, 1, 1, v, v, 1, 1, v, 1, 1, v, v, 1, 1, v, 1, 1, 0, 0, 0, 0]
+    s = _griffel_kippen(b.get("schreiben", 1), 51, 56, 70, 80, (74, 51), (77, 56))
+    (v,) = anhaengen(b, "schreiben", [s])
+    an = b.anim("schreiben")
+    f = an["folge"]
+    k = f.index(1)
+    e = f.index(2)
+    an["folge"] = f[:k] + [1, 1, v, v, 1, 1, v, 1, 1, v, v, 1][: e - k] + f[e:]
+
+
+_NEBET_SCHUERZE = (254, 174, 52)
+_NEBET_FLECK = (215, 118, 67)
+
+
+def _schuerze_zeile(z, y):
+    """Nebet: linke und rechte Kante der Schürze in Zeile y (längster Lauf aus Schürzen- und Fleckfarbe)."""
+    m = (z[y, :, :3] == _NEBET_SCHUERZE).all(-1) | (z[y, :, :3] == _NEBET_FLECK).all(-1)
+    best, x = (0, 0), 55
+    while x < 100:
+        if m[x]:
+            e = x
+            while e < 100 and m[e]:
+                e += 1
+            if e - x > best[1] - best[0]:
+                best = (x, e)
+            x = e
+        else:
+            x += 1
+    return best[0], best[1] - 1
+
+
+def _schuerze_hoehe(z):
+    m = (z[..., :3] == _NEBET_SCHUERZE).all(-1) | (z[..., :3] == _NEBET_FLECK).all(-1)
+    ys = np.nonzero(m[:, 60:100].any(1))[0]
+    ys = ys[ys >= 100]
+    return ys.min(), ys.max()
+
+
+def nr_1041():
+    """Nebet, Teig kneten: Der am Gürtel hängende Löffel war nur in 1 und 4 zu sehen, in 2 und 3 fehlte er. Er
+    kommt aus 1 in 2 und 3 (Schürzenkante liegt in allen Bildern auf derselben Spalte). Die Schürzenflecken aus
+    dem Stand fehlten ab dem ersten Knetbild: sie werden zeilenweise auf die Schürze von 1 bis 4 übertragen
+    (Kanten je Zeile, nur auf die glatte Schürzenfarbe, Falten bleiben)."""
+    b = bogen("nebet")
+    s = b.get("teig_kneten", 0)
+    eins = b.get("teig_kneten", 1)
+    weiss = np.array([255, 255, 255])
+    fleck = (s[..., :3] == _NEBET_FLECK).all(-1)
+    fleck[:100] = False
+    a0, a1 = _schuerze_hoehe(s)
+    for k in (1, 2, 3, 4):
+        z = b.get("teig_kneten", k).copy()
+        if k in (2, 3):
+            for y in range(88, 125):
+                links = _schuerze_zeile(eins, y)[0] - 1
+                for x in range(58, links):
+                    p = eins[y, x]
+                    if p[3] and not (p[:3] == weiss).all():
+                        z[y, x] = p
+        c0, c1 = _schuerze_hoehe(z)
+        for y, x in zip(*np.nonzero(fleck)):
+            l, r = _schuerze_zeile(s, y)
+            yy = int(round(c0 + (y - a0) * (c1 - c0) / (a1 - a0)))
+            ll, rr = _schuerze_zeile(z, yy)
+            xx = int(round(ll + (x - l) * (rr - ll) / max(1, r - l)))
+            if (z[yy, xx, :3] == _NEBET_SCHUERZE).all():
+                z[yy, xx, :3] = _NEBET_FLECK
+        b.put("teig_kneten", k, z)
+
+
+def nr_1040():
+    """Nebet, Rühren: Der Löffel ging nur zwischen zwei Stellungen hin und her. Neue dritte Stellung am hinteren
+    Rand des Topfs: der Löffel aus 0 unter der Hand (ab Zeile 86) auf drei Viertel verkürzt, er zeigt vom
+    Betrachter weg. Folge läuft im Kreis 0 → 1 → hinten → 0."""
+    b = bogen("nebet")
+    c = b.get("ruehren", 0)
+    n = c.copy()
+    y0, y1, x0, x1 = 86, 108, 115, 140
+    n[y0:y1, x0:x1] = 0
+    for y in range(y0, y1):
+        q = y0 + int(round((y - y0) / 0.75))
+        if q < y1:
+            n[y, x0:x1] = c[q, x0:x1]
+    (h,) = anhaengen(b, "ruehren", [n])
+    b.anim("ruehren")["folge"] = [0, 0, 0, 1, 1, 1, h, h]
+
+
+def nr_1053():
+    """Zeremonienmeister, Ankündigen: In 2 sprang der Stab auf die andere Körperseite bis zum Boden, und die
+    Rolle war schon offen. Bild 2 ist jetzt die Haltung aus reden_pose 2 (Stab bleibt rechts erhoben, Rolle
+    offen), am Gewand auf den Stand ausgerichtet (+2 px). So schließen 1 und 3 ohne Seitenwechsel an."""
+    b = bogen("zeremonienmeister")
+    b.put("ankuendigen", 2, schieben(b.get("reden_pose", 2), 2, 0))
+
+
+def nr_1049():
+    """Straßenmusiker, Lyra: In der Spielhaltung lag die Hand 1,7 s still vor den Saiten. Neues Bild: die Faust
+    (Hautfläche über Zeile 63 samt Umriss, ohne Lyra-Holz) 2 px weiter über die Saiten gezogen. Im Halt von 1
+    kurz eingeschoben, das liest sich als Zupfen."""
+    b = bogen("strassenmusiker")
+    c = b.get("lyra", 1)
+    haut = np.array([232, 183, 150])
+    holz = np.array([184, 111, 80])
+    box = np.zeros(c.shape[:2], bool)
+    box[53:63, 58:72] = True
+    lab, _ = ndimage.label((c[..., :3] == haut).all(-1) & box)
+    faust = lab == lab[60, 64]
+    m = ndimage.binary_dilation(faust, np.ones((3, 3))) & box & (c[..., 3] > 0) & ~(c[..., :3] == holz).all(-1)
+    n = c.copy()
+    n[m] = 0
+    for y, x in zip(*np.nonzero(m)):
+        n[y, x + 2] = c[y, x]
+    (z,) = anhaengen(b, "lyra", [n])
+    an = b.anim("lyra")
+    f = an["folge"]
+    k = f.index(1)
+    e = len(f) - 1 - f[::-1].index(1)
+    an["folge"] = f[:k] + [1, 1, 1, z, z, 1, 1, 1, z, 1, 1, z, z, 1][: e - k + 1] + f[e + 1:]
+
+
+_FEDER = [(228, 166, 114), (62, 39, 49), (184, 111, 80), (194, 133, 105), (115, 62, 57), (104, 56, 108), (24, 20, 37)]
+
+
+def _federbusch(z):
+    """Fächerwedler: Federbusch-Maske (Federfarben links vom blauen Kopftuch, Zeilen 35–84)."""
+    m = np.zeros(z.shape[:2], bool)
+    for y in range(35, 85):
+        row = z[y]
+        blau = [x for x in range(110, 190) if row[x, 3] and row[x, 2] > 150 and row[x, 0] < 120]
+        r = min(blau) if blau else 190
+        for x in range(105, r):
+            if row[x, 3] and tuple(int(v) for v in row[x, :3]) in _FEDER:
+                m[y, x] = True
+    return m
+
+
+def nr_1032():
+    """Fächerwedler, Arm ausschütteln: Der Federbusch war in 1 und 4 ein verschmierter Klumpen. Innerhalb des
+    Umrisses von 1 und 4 kommen die Federn jetzt aus dem Nachbarbild mit klaren Federn (1 aus 0, um −2/+1 px
+    versetzt; 4 aus 3, um 0/−1 px, per Flächendeckung gesucht). Übrige Schmierfarbe wird Federdunkel."""
+    b = bogen("faecherwedler")
+    for k, q, dx, dy in ((1, 0, -2, 1), (4, 3, 0, -1)):
+        z = b.get("arm_ausschuetteln", k).copy()
+        mq = np.roll(np.roll(_federbusch(b.get("arm_ausschuetteln", q)), dy, 0), dx, 1)
+        qz = np.roll(np.roll(b.get("arm_ausschuetteln", q), dy, 0), dx, 1)
+        mk = _federbusch(z)
+        beide = mk & mq
+        z[beide] = qz[beide]
+        rest = mk & ~mq & (z[..., :3] == (115, 62, 57)).all(-1)
+        z[rest, :3] = (62, 39, 49)
+        b.put("arm_ausschuetteln", k, z)
+
+
+def nr_1045():
+    """Schildkröte (Funde 1045/1046): Der Stand hatte einen fein gekritzelten Panzer, alle Gesten und der Gang
+    einen glatten; beim Wechsel sprang die Zeichnung. Der glatte Panzer aus laufen 0 (Zeilen 0–26, links von
+    Spalte 40, Hals und Beine bleiben) sitzt jetzt auch auf idle 0–3, talk 0–3 und kopf_einziehen 0
+    (Deckung je Bild gesucht, alle 0/0)."""
+    b = bogen("schildkroete")
+    lauf = b.get("laufen", 0)
+
+    def panzer(z):
+        a = z[..., 3] > 0
+        r = np.zeros_like(a)
+        r[:27, :40] = a[:27, :40]
+        return r
+
+    ml = panzer(lauf)
+    ziele = [("idle", i) for i in range(4)] + [("talk", i) for i in range(4)] + [("kopf_einziehen", 0)]
+    for an, i in ziele:
+        z = b.get(an, i).copy()
+        mz = panzer(z)
+        _, dx, dy = max((((mz & np.roll(np.roll(ml, dy, 0), dx, 1)).sum()
+                          / (mz | np.roll(np.roll(ml, dy, 0), dx, 1)).sum()), dx, dy)
+                        for dx in range(-4, 5) for dy in range(-4, 5))
+        ls, ms = np.roll(np.roll(lauf, dy, 0), dx, 1), np.roll(np.roll(ml, dy, 0), dx, 1)
+        z[mz & ~ms] = 0
+        z[ms] = ls[ms]
+        b.put(an, i, z)

@@ -96,15 +96,18 @@
    ]
   },
   "schild_richten": {
-   "von": 15,
-   "bilder": 2,
+   "von": 29,
+   "bilder": 3,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
-    1,
+    2,
+    2,
+    2,
+    2,
     1,
     1,
     1,

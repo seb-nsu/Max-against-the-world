@@ -136,19 +136,19 @@
    ]
   },
   "ruehren": {
-   "von": 20,
-   "bilder": 2,
+   "von": 37,
+   "bilder": 3,
    "ms": 130,
    "schleife": true,
    "folge": [
     0,
     0,
     0,
-    0,
     1,
     1,
     1,
-    1
+    2,
+    2
    ]
   },
   "teig_kneten": {
