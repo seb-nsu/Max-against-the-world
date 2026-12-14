@@ -102,6 +102,11 @@ class Seitengang:
         self.rumpf = self._rumpf()
         sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
         sch = st[sy0:sy1, sx0:sx1].copy()
+        if "maske" in k["schuh"]:        # nur Pixel innerhalb des Polygons gehören zum Schuh (Hosensaum liegt darüber)
+            from PIL import ImageDraw
+            maske = Image.new("L", (self.W, self.H), 0)
+            ImageDraw.Draw(maske).polygon([tuple(q) for q in k["schuh"]["maske"]], fill=1)
+            sch[~np.array(maske, bool)[sy0:sy1, sx0:sx1]] = 0
         self.schuh = sch
         self.schuh_anker = (k["schuh"]["knoechel"][0] - sx0, k["schuh"]["knoechel"][1] - sy0)
         self.pal = {n: farbe(f) for n, f in k["farben"].items()}
@@ -117,6 +122,12 @@ class Seitengang:
             r[y_, x_ + 1:] = 0
         for y_, x_ in k.get("rumpf_links_ab", []):
             r[y_, :x_] = 0
+        if "rumpf_dazu" in k:            # Polygon (z. B. Hand vor dem Bein): diese Stand-Pixel bleiben vorn
+            from PIL import ImageDraw
+            maske = Image.new("L", (self.W, self.H), 0)
+            ImageDraw.Draw(maske).polygon([tuple(q) for q in k["rumpf_dazu"]], fill=1)
+            mm = np.array(maske, bool) & (self.st[..., 3] > 0)
+            r[mm] = self.st[mm]
         return r
 
     # ---------------------------------------------------------------- Bein
@@ -157,24 +168,36 @@ class Seitengang:
         b = np.where(unten, b2, b1)
         hinten = -s + b / 2           # Abstand zur Hinterkante
         vorn = s + b / 2              # Abstand zur Vorderkante
-        # Naht hinten (Linie im Abstand naht_hinten) und Schattenlinie vorn
-        nh = k["naht_hinten"]
-        naht = m & (hinten >= nh) & (hinten < nh + 1)
-        if k.get("naht_luecken"):
-            tt = np.where(unten, t2 + L1, t1)
-            for a_, b_ in k["naht_luecken"]:
-                naht &= ~((tt >= a_) & (tt < b_))
-        img[naht] = P["linie"]
-        vs = k["schatten_vorn"]
-        schat = m & (vorn >= vs) & (vorn < vs + 1)
-        img[schat] = P["linie"]
-        # Umschlag
-        um = unten & (t2 > L2 - um_len)
-        img[um] = P["umschlag"]
-        oben_um = unten & (t2 > L2 - um_len) & (t2 <= L2 - um_len + 1)
-        img[oben_um] = P["linie"]
-        um_vs = um & (vorn >= vs) & (vorn < vs + 1)
-        img[um_vs] = P["linie"]
+        if "profil_hinten" in k:
+            # Querprofil als Farbschlüssel je Pixelabstand von Hinter- bzw. Vorderkante (Index 0 = Umriss)
+            for j, f in enumerate(k["profil_hinten"]):
+                img[m & (hinten >= j) & (hinten < j + 1)] = P[f]
+            for j, f in enumerate(k["profil_vorn"]):
+                img[m & (vorn >= j) & (vorn < j + 1)] = P[f]
+            if um_len:
+                um = unten & (t2 > L2 - um_len)
+                if k.get("umschlag_hinten"):
+                    for j, f in enumerate(k["umschlag_hinten"]):
+                        img[um & (hinten >= j) & (hinten < j + 1)] = P[f]
+        else:
+            # Naht hinten (Linie im Abstand naht_hinten) und Schattenlinie vorn
+            nh = k["naht_hinten"]
+            naht = m & (hinten >= nh) & (hinten < nh + 1)
+            if k.get("naht_luecken"):
+                tt = np.where(unten, t2 + L1, t1)
+                for a_, b_ in k["naht_luecken"]:
+                    naht &= ~((tt >= a_) & (tt < b_))
+            img[naht] = P["linie"]
+            vs = k["schatten_vorn"]
+            schat = m & (vorn >= vs) & (vorn < vs + 1)
+            img[schat] = P["linie"]
+            # Umschlag
+            um = unten & (t2 > L2 - um_len)
+            img[um] = P["umschlag"]
+            oben_um = unten & (t2 > L2 - um_len) & (t2 <= L2 - um_len + 1)
+            img[oben_um] = P["linie"]
+            um_vs = um & (vorn >= vs) & (vorn < vs + 1)
+            img[um_vs] = P["linie"]
         # Umriss: Maskenpixel mit Nachbar außerhalb (4er)
         aussen = ~m
         rand = m & (ndimage.binary_dilation(aussen, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)))

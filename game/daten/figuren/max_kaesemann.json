@@ -41,7 +41,7 @@
    "schritt_px": 104
   },
   "aufheben": {
-   "von": 434,
+   "von": 446,
    "bilder": 8,
    "ms": 110,
    "schleife": false,
@@ -169,7 +169,7 @@
    ]
   },
   "vom_sofa_aufstehen": {
-   "von": 442,
+   "von": 454,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -294,7 +294,7 @@
    ]
   },
   "speer": {
-   "von": 452,
+   "von": 464,
    "bilder": 13,
    "ms": 100,
    "schleife": false,
@@ -1263,7 +1263,7 @@
    ]
   },
   "kochloeffel": {
-   "von": 465,
+   "von": 477,
    "bilder": 11,
    "ms": 110,
    "schleife": false,
@@ -1445,11 +1445,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 361,
-   "bilder": 8,
-   "ms": 60,
+   "von": 430,
+   "bilder": 16,
+   "ms": 44,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 96
   },
   "treppe_walk": {
    "von": 369,
@@ -1586,7 +1586,7 @@
    ]
   },
   "werfen": {
-   "von": 430,
+   "von": 361,
    "bilder": 4,
    "ms": 100,
    "schleife": false,
