@@ -100,9 +100,22 @@ class Seitengang:
         self.st = st
         self.H, self.W = st.shape[:2]
         self.rumpf = self._rumpf()
-        sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
-        sch = st[sy0:sy1, sx0:sx1].copy()
-        if "maske" in k["schuh"]:        # nur Pixel innerhalb des Polygons gehören zum Schuh (Hosensaum liegt darüber)
+        if "muster" in k["schuh"]:
+            # Schuh als eigene Pixelzeichnung (Spitze rechts), Punkte in Musterkoordinaten
+            mu = k["schuh"]["muster"]
+            zeilen = mu["zeilen"]
+            st_ = np.zeros((len(zeilen), max(len(z) for z in zeilen), 4), np.uint8)
+            for y_, z in enumerate(zeilen):
+                for x_, ch in enumerate(z):
+                    if ch in mu["farben"]:
+                        st_[y_, x_] = list(mu["farben"][ch]) + [255]
+            k["schuh"]["feld"] = [0, st_.shape[0], 0, st_.shape[1]]
+            sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
+            sch = st_
+        else:
+            sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
+            sch = st[sy0:sy1, sx0:sx1].copy()
+        if "maske" in k["schuh"] and "muster" not in k["schuh"]:        # nur Pixel innerhalb des Polygons gehören zum Schuh (Hosensaum liegt darüber)
             from PIL import ImageDraw
             maske = Image.new("L", (self.W, self.H), 0)
             ImageDraw.Draw(maske).polygon([tuple(q) for q in k["schuh"]["maske"]], fill=1)
@@ -160,12 +173,40 @@ class Seitengang:
         in1 = (t1 >= -6) & (t1 <= L1) & (np.abs(s1) <= b1 / 2)
         knie = (cx - kx) ** 2 + (cy - ky) ** 2 <= (b_un / 2) ** 2
         m = in1 | in2 | knie
-        img = np.zeros((H, W, 4), np.uint8)
-        img[m] = P["hose"]
         # Teil je Pixel: Unterschenkel, wo t2 >= 0 (unterhalb des Knies), sonst Oberschenkel
         unten = (t2 >= -0.5) & m
         s = np.where(unten, s2, s1)
         b = np.where(unten, b2, b1)
+        if k.get("rund"):
+            # Weiche Hose (Opa, Sebastian 14.12.): Beinachse als Bogen durch Hüfte, Knie und Knöchel statt zweier
+            # Strecken; Querabstand und Länge je Pixel zum nächsten Punkt des Bogens
+            Cx, Cy = 2 * kx - (hx + ax) / 2, 2 * ky - (hy + ay) / 2
+            tt = np.linspace(0, 1, 96)
+            bx = (1 - tt) ** 2 * hx + 2 * (1 - tt) * tt * Cx + tt ** 2 * ax
+            by = (1 - tt) ** 2 * hy + 2 * (1 - tt) * tt * Cy + tt ** 2 * ay
+            tx, ty = np.gradient(bx), np.gradient(by)
+            tl = np.hypot(tx, ty)
+            tx, ty = tx / tl, ty / tl
+            bogen = np.concatenate([[0], np.cumsum(np.hypot(np.diff(bx), np.diff(by)))])
+            L = bogen[-1]
+            dx_ = cx[..., None] - bx
+            dy_ = cy[..., None] - by
+            j = np.argmin(dx_ ** 2 + dy_ ** 2, axis=-1)
+            ddx, ddy = np.take_along_axis(dx_, j[..., None], -1)[..., 0], np.take_along_axis(dy_, j[..., None], -1)[..., 0]
+            vor = ddx * tx[j] + ddy * ty[j]
+            s = -(ddx * ty[j] - ddy * tx[j])
+            tlen = bogen[j] + vor
+            L1 = L * k["ober"] / (k["ober"] + k["unter"])
+            L2 = L - L1
+            t2 = tlen - L1
+            b1 = b_ob + (b_un - b_ob) * np.clip(tlen / L1, 0, 1)
+            b2 = np.where(t2 > L2 - um_len, b_um, b_un)
+            unten = t2 >= 0
+            b = np.where(unten, b2, b1)
+            m = (tlen >= -6) & (tlen <= L + 0.5) & (np.abs(s) <= b / 2)
+            unten &= m
+        img = np.zeros((H, W, 4), np.uint8)
+        img[m] = P["hose"]
         hinten = -s + b / 2           # Abstand zur Hinterkante
         vorn = s + b / 2              # Abstand zur Vorderkante
         if "profil_hinten" in k:

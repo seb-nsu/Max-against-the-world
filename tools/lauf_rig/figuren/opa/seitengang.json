@@ -11,8 +11,8 @@
  "unter": 36,
  "breite_ober": 28,
  "breite_unter": 22,
- "breite_umschlag": 25,
- "umschlag_laenge": 6,
+ "breite_umschlag": 23,
+ "umschlag_laenge": 5,
  "profil_hinten": [
   "umriss",
   "schatten",
@@ -33,57 +33,66 @@
   "schatten"
  ],
  "boden": 208,
- "knoechel_tief": 2,
+ "knoechel_tief": 0,
  "schuh": {
-  "feld": [
-   194,
-   209,
-   84,
-   124
-  ],
+  "muster": {
+   "zeilen": [
+    "...aaaa...................",
+    "..affeea......aaaaaa......",
+    "..affeeaaaaaaaggggggaaa...",
+    ".aafeeggggggggggggggggga..",
+    ".aeegggggggggggggggggggga.",
+    "aggggggggggggggggggggggga.",
+    "adddddddddddddddddddddddda",
+    "ahhhhhhhhhhhhhhhhhhhhhhhha",
+    ".aaaaaaaaaaaaaaaaaaaaaaaa."
+   ],
+   "farben": {
+    "a": [
+     38,
+     43,
+     68
+    ],
+    "g": [
+     162,
+     38,
+     51
+    ],
+    "d": [
+     128,
+     30,
+     42
+    ],
+    "h": [
+     97,
+     22,
+     30
+    ],
+    "f": [
+     232,
+     183,
+     150
+    ],
+    "e": [
+     194,
+     133,
+     105
+    ]
+   }
+  },
   "knoechel": [
-   98,
-   196
-  ],
-  "maske": [
-   [
-    99,
-    194
-   ],
-   [
-    123,
-    194
-   ],
-   [
-    123,
-    209
-   ],
-   [
-    89,
-    209
-   ],
-   [
-    89,
-    203
-   ],
-   [
-    91,
-    200
-   ],
-   [
-    96,
-    197
-   ]
+   4,
+   1
   ],
   "ferse": [
-   92,
-   208
+   1,
+   8
   ],
   "spitze": [
-   117,
-   208
+   24,
+   8
   ],
-  "sohle": 208
+  "sohle": 8
  },
  "farben": {
   "hose": [
@@ -154,6 +163,18 @@
   ],
   [
    [
+    128,
+    30,
+    42
+   ],
+   [
+    104,
+    24,
+    34
+   ]
+  ],
+  [
+   [
     194,
     133,
     105
@@ -162,6 +183,18 @@
     168,
     112,
     88
+   ]
+  ],
+  [
+   [
+    232,
+    183,
+    150
+   ],
+   [
+    204,
+    156,
+    126
    ]
   ],
   [
@@ -191,7 +224,7 @@
  ],
  "bahn": {
   "bilder": 16,
-  "ms": 91,
+  "ms": 71,
   "schritt": 20,
   "ferse_grad": 6,
   "spitze_grad": -20,
@@ -252,5 +285,6 @@
   ],
   "oben": 134,
   "ausschlag": 6
- }
+ },
+ "rund": true
 }
