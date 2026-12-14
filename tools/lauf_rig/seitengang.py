@@ -203,7 +203,14 @@ class Seitengang:
             b2 = np.where(t2 > L2 - um_len, b_um, b_un)
             unten = t2 >= 0
             b = np.where(unten, b2, b1)
-            m = (tlen >= -6) & (tlen <= L + 0.5) & (np.abs(s) <= b / 2)
+            # Saum wie im Stand: reicht "saum_tiefer" px über den Knöchel und weitet sich nach hinten glockig
+            # um bis zu "saum_glocke" px (Mitte verschiebt sich, damit nur die Hinterkante wandert)
+            tief = k.get("saum_tiefer", 0)
+            frac = np.clip((t2 - (L2 - um_len)) / max(um_len + tief, 1), 0, 1) * unten
+            gl = k.get("saum_glocke", 0) * frac ** 1.5
+            b = b + gl
+            s = s - gl / 2           # s positiv = hinten (links)
+            m = (tlen >= -6) & (tlen <= L + 0.5 + tief * np.clip(0.5 + s / b, 0, 1)) & (np.abs(s) <= b / 2)   # hinten tiefer
             unten &= m
         img = np.zeros((H, W, 4), np.uint8)
         img[m] = P["hose"]
@@ -220,6 +227,10 @@ class Seitengang:
                 if k.get("umschlag_hinten"):
                     for j, f in enumerate(k["umschlag_hinten"]):
                         img[um & (hinten >= j) & (hinten < j + 1)] = P[f]
+                if k.get("saum_falte"):
+                    # gestrichelte Faltenlinie am oberen Saumrand (wie im alten Gang)
+                    falte = um & (t2 <= L2 - um_len + 1) & (hinten >= 2) & (vorn >= 2) & ((xx // 2) % 3 != 2)
+                    img[falte] = P["linie"]
         else:
             # Naht hinten (Linie im Abstand naht_hinten) und Schattenlinie vorn
             nh = k["naht_hinten"]

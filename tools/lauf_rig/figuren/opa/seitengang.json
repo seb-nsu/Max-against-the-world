@@ -3,16 +3,16 @@
  "rumpf_bis": 133,
  "rumpf_rechts_bis": [],
  "huefte": [
-  95,
+  91,
   128
  ],
  "huefte_fern_dx": -2,
  "ober": 33,
  "unter": 36,
- "breite_ober": 28,
+ "breite_ober": 26,
  "breite_unter": 22,
- "breite_umschlag": 23,
- "umschlag_laenge": 5,
+ "breite_umschlag": 22,
+ "umschlag_laenge": 6,
  "profil_hinten": [
   "umriss",
   "schatten",
@@ -37,15 +37,18 @@
  "schuh": {
   "muster": {
    "zeilen": [
-    "...aaaa...................",
-    "..affeea......aaaaaa......",
-    "..affeeaaaaaaaggggggaaa...",
-    ".aafeeggggggggggggggggga..",
-    ".aeegggggggggggggggggggga.",
-    "aggggggggggggggggggggggga.",
-    "adddddddddddddddddddddddda",
-    "ahhhhhhhhhhhhhhhhhhhhhhhha",
-    ".aaaaaaaaaaaaaaaaaaaaaaaa."
+    "...aaaaaa...............",
+    "...kkkkkkaaaaa..........",
+    ".aakkkkkkebeeeaaaa......",
+    ".abkkkkkkebeeebeeeaa....",
+    ".acbbbcbbbcbbbcbbbcbaa..",
+    "aabeeebedebeeebedebeeea.",
+    "aebeeebedebeeebedebeeeba",
+    "aeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeea",
+    "affffffffffffffffffffffa",
+    ".aaaaaaaaaaaaaaaaaaaaaa."
    ],
    "farben": {
     "a": [
@@ -53,46 +56,51 @@
      43,
      68
     ],
-    "g": [
+    "e": [
      162,
      38,
      51
     ],
-    "d": [
-     128,
-     30,
-     42
-    ],
-    "h": [
+    "f": [
      97,
      22,
      30
     ],
-    "f": [
+    "b": [
+     194,
+     133,
+     105
+    ],
+    "c": [
      232,
      183,
      150
     ],
-    "e": [
-     194,
-     133,
-     105
+    "k": [
+     24,
+     20,
+     37
+    ],
+    "d": [
+     97,
+     22,
+     30
     ]
    }
   },
   "knoechel": [
-   4,
+   0,
    1
   ],
   "ferse": [
    1,
-   8
+   11
   ],
   "spitze": [
-   24,
-   8
+   21,
+   11
   ],
-  "sohle": 8
+  "sohle": 11
  },
  "farben": {
   "hose": [
@@ -220,34 +228,46 @@
     32,
     52
    ]
+  ],
+  [
+   [
+    24,
+    20,
+    37
+   ],
+   [
+    20,
+    16,
+    30
+   ]
   ]
  ],
  "bahn": {
   "bilder": 16,
-  "ms": 71,
-  "schritt": 20,
-  "ferse_grad": 6,
-  "spitze_grad": -20,
+  "ms": 64,
+  "schritt": 18,
+  "ferse_grad": 3,
+  "spitze_grad": -12,
   "schwung": [
    {
-    "x": -11,
-    "hoch": 4,
-    "grad": -20
+    "x": -10,
+    "hoch": 3,
+    "grad": -12
    },
    {
     "x": -1,
-    "hoch": 5,
-    "grad": -8
+    "hoch": 4,
+    "grad": -5
    },
    {
-    "x": 13,
+    "x": 11,
     "hoch": 2,
-    "grad": 4
+    "grad": 2
    }
   ],
   "bob": [
-   3,
-   3,
+   2,
+   2,
    1,
    1
   ]
@@ -255,8 +275,12 @@
  "arm": {
   "polygon": [
    [
-    76,
-    143
+    82,
+    134
+   ],
+   [
+    96,
+    134
    ],
    [
     97,
@@ -279,12 +303,23 @@
     158
    ],
    [
-    74,
+    76,
     151
+   ],
+   [
+    80,
+    146
+   ],
+   [
+    81,
+    140
    ]
   ],
   "oben": 134,
-  "ausschlag": 6
+  "ausschlag": 5
  },
- "rund": true
+ "rund": true,
+ "saum_tiefer": 2,
+ "saum_glocke": 2,
+ "saum_falte": true
 }
