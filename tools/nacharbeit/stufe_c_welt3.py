@@ -288,3 +288,26 @@ def nr_1128():
     """ofentuer_halten: Die Haltepose ist dunkler und gekörnt gezeichnet als der Stand. Alle drei Bilder auf die
     Standpalette (Augenlicht und Mopp brauchen eine Neuzeichnung)."""
     stand_palette(bogen("hausmeister"), ["ofentuer_halten"], fremd=60)
+
+
+def nr_1113():
+    """kalle tippen: Im langen Halt von Bild 2 (2,88 s) schlug Kalle keine Taste an. Neues Bild 3 = Bild 2 mit der
+    tippenden Hand 1 px tiefer; im Halt wechseln 2 und 3 unregelmäßig (Anschläge), Kopf und Laptop bleiben."""
+    b = bogen("kalle")
+    c = b.get("tippen", 2)
+    neu = c.copy()
+    x0, x1, y0, y1 = 78, 96, 85, 98
+    neu[y0 + 1:y1 + 1, x0:x1] = c[y0:y1, x0:x1]
+    (k,) = anhaengen(b, "tippen", [neu])
+    halt = [2, 2, k, 2, 2, 2, k, 2, k, 2, 2, 2, 2, k, 2, 2, k, 2, 2, 2, k, 2, 2, 2]
+    b.anim("tippen")["folge"] = [0, 0, 0, 1, 1] + halt + [1, 1, 0, 0, 0]
+
+
+def nr_1116():
+    """bernd davonschweben: Bild 3 war eine größere, andere Zeichnung (Größenstoß). Die Drehung schließt jetzt mit
+    Bild 0 (gleiche Kantenlängen), und Bernd steigt dabei stufenweise: 1 um 1 px, 2 um 2 px, 3 um 4 px."""
+    b = bogen("bernd")
+    c0 = b.get("davonschweben", 0)
+    for i, dy in ((1, 1), (2, 2)):
+        b.put("davonschweben", i, schieben(b.get("davonschweben", i), 0, -dy))
+    b.put("davonschweben", 3, schieben(c0, 0, -4))

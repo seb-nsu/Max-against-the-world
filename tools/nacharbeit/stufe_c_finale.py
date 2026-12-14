@@ -101,3 +101,16 @@ def nr_1375():
         c[schwarz & ~rand] = (193, 193, 196, 255)
         c[zone & farbe(c, (34, 4, 31))] = (178, 178, 190, 255)
         b.put(an, 1, c)
+
+
+def nr_1369():
+    """walk: Radkörper und Nabe wechselten zwischen den Fahrbildern die Seite (liest sich als Kippeln). Radzone ab
+    Zeile 209 in beiden Bildern aus Bild 0, in Bild 1 nur die helle Nabe des vorderen Rads um 180° gedreht, damit
+    sich das Rad sichtbar weiterdreht."""
+    b = bogen("modell_0815")
+    c0 = b.get("walk", 0)
+    c1 = b.get("walk", 1)
+    c1[209:] = c0[209:]
+    nabe = c0[210:216, 54:62].copy()  # nach nr_1368 (2 px nach links)
+    c1[210:216, 54:62] = nabe[::-1, ::-1]
+    b.put("walk", 1, c1)

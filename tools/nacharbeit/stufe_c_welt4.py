@@ -39,3 +39,41 @@ def nr_1234():
     """flamingos tuscheln: Beim Tuscheln dreht sich ein ganzer Vogel samt Standfuß um. Die drei Standbeine bleiben
     wie in Bild 0, nur Hals und Körper drehen."""
     fest_aus(bogen("flamingos"), "tuscheln", (1, 2, 3, 4), 0, 58, 96, 88)
+
+
+
+def nr_1295():
+    """nashorn schnarchen: Bild 1 und 2 waren eine andere Zeichnung (verrauschte Fläche, Konturen fehlen, Farben
+    wechseln bei jedem Atemzug). Jetzt aus Bild 0 gebaut: der Körper über der Bauchlinie wird um 1 bzw. 2 px
+    nach oben gedehnt (Luftholen), Beine und Füße bleiben stehen. Konturen und Farben damit wie im Stand."""
+    b = bogen("nashorn")
+    c0 = b.get("schnarchen", 0)
+    a = c0[..., 3] > 0
+    reihen = np.nonzero(a.any(1))[0]
+    bauch = int(reihen[0] + (reihen[-1] - reihen[0]) * 0.62)
+    for i, k in ((1, 1), (2, 2)):
+        c = c0.copy()
+        for r in range(0, bauch):
+            alt = bauch - (bauch - r) * bauch / (bauch + k)
+            q = int(round(alt))
+            c[r] = c0[q] if 0 <= q < b.H else 0
+        b.put("schnarchen", i, c)
+
+
+def nr_1243():
+    """hyaene walk: Rückenflecken und Mähne wechselten je Bild die Form, vor der Nase stand in 0/4/6 eine dunkle
+    Schlaufe, die Schwanzspitze schlug in 2 hoch. Kopf, Rücken (Zeilen < 52) und Schwanz (x < 26, Zeilen < 84) in
+    allen Bildern aus Bild 7 (saubere Nase), mit dem Auf und Ab des jeweiligen Bilds (0 oder 1 px)."""
+    b = bogen("hyaene")
+    ref = b.get("walk", 7)
+
+    def oben(c):
+        return int(np.nonzero((c[..., 3] > 0)[:, 100])[0][0])
+
+    for i in range(7):
+        c = b.get("walk", i)
+        dy = oben(c) - oben(ref)
+        r = np.roll(ref, dy, axis=0)
+        c[:52] = r[:52]
+        c[52:84, :26] = r[52:84, :26]
+        b.put("walk", i, c)
