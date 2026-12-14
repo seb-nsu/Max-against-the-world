@@ -112,7 +112,10 @@ def zeilen_schieben(c, x0, x1, y0, y1, dy, fuellen_mit=None):
 
 def nr_1129():
     """kopf_schuetteln: Die Kelle wackelt mit dem Kopf und hat eine graue Trennfuge. Kelle aus Bild 0."""
-    fest_aus(bogen("herr_vier"), "kopf_schuetteln", (1, 2, 3), 66, 40, 103, 72)
+    b = bogen("herr_vier")
+    fest_aus(b, "kopf_schuetteln", (1, 2, 3), 66, 40, 103, 72)
+    # Hemdkragen bewegt sich mit dem Kopf: Kragen und Schultern (unter dem Kinn) aus Bild 0
+    fest_aus(b, "kopf_schuetteln", (1, 2, 3), 10, 58, 60, 80)
 
 
 def nr_1156():
@@ -149,6 +152,27 @@ def nr_1103():
         breiter(o, s.W)
     a = s.anim("akte")
     neue_bewegung(o, "akte", [s.get("akte", i) for i in range(a["bilder"])], a["ms"], list(a["folge"]))
+    _schmidt_mund(o)
+
+
+def _schmidt_mund(o):
+    """Ohne Brille fehlt in allen Bildern mit geschlossenem Mund die Mundlinie (mit Brille: Zeile 36, x 68-71,
+    drei Pixel unter der Nase). Linie in der eigenen Mundfarbe nachziehen, nur auf Haut. Akte 1: Kopf gesenkt
+    (Nase 3 tiefer, 4 weiter links)."""
+    mund = (62, 39, 49, 255)
+    stellen = [("idle", 0), ("idle", 1), ("talk", 0), ("talk", 3), ("ruhe_gemalt", 0), ("ruhe_gemalt", 1),
+               ("reden_pose", 0), ("akte", 0)]
+    for an, i in stellen:
+        c = o.get(an, i)
+        for x in range(68, 72):
+            if c[36, x, 3] and int(c[36, x, :3].sum()) > 500:
+                c[36, x] = mund
+        o.put(an, i, c)
+    c = o.get("akte", 1)
+    for x in range(64, 68):
+        if c[39, x, 3] and int(c[39, x, :3].sum()) > 500:
+            c[39, x] = mund
+    o.put("akte", 1, c)
 
 
 def nr_1137():
@@ -240,8 +264,13 @@ def nr_1148():
     for an, bilder in (("talk", (1,)), ("beleidigt", (1,)), ("herunterfahren", (1, 2))):
         stand_palette(b, [an], bilder)
         fest_aus(b, an, bilder, 58, 0, 135, 58, von=("idle", 0))
-        if an != "herunterfahren":   # dort sinkt der Rührbesen mit dem Kopf
-            fest_aus(b, an, bilder, 112, 236, 187, 344, von=("idle", 0))
+        # Der Rührbesen bleibt aus dem jeweiligen Bild (bewegt sich mit dem Kopf, Runde 3 auf Sebastians
+        # Rückmeldung); nur sein violettes Dunkel bekommt das Dunkelbraun des Stands.
+        for i in bilder:
+            c = b.get(an, i)
+            m = kasten(b.H, b.W, 100, 230, b.W, b.H) & farbe(c, (41, 8, 34))
+            c[m] = (31, 13, 24, 255)
+            b.put(an, i, c)
 
 
 def nr_1149():
