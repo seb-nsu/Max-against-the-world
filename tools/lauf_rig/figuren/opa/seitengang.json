@@ -1,0 +1,395 @@
+{
+ "stand": "seitengang_stand.png",
+ "rumpf_bis": 133,
+ "rumpf_rechts_bis": [],
+ "huefte": [
+  88,
+  128
+ ],
+ "huefte_fern_dx": -2,
+ "ober": 33,
+ "unter": 36,
+ "breite_ober": 26,
+ "breite_unter": 22,
+ "breite_umschlag": 22,
+ "umschlag_laenge": 6,
+ "profil_hinten": [
+  "umriss",
+  "schatten",
+  "schatten"
+ ],
+ "profil_vorn": [
+  "umriss",
+  "hose",
+  "hose",
+  "hose",
+  "schatten",
+  "linie"
+ ],
+ "umschlag_hinten": [
+  "umriss",
+  "schatten",
+  "schatten",
+  "schatten"
+ ],
+ "boden": 208,
+ "knoechel_tief": 0,
+ "schuh": {
+  "muster": {
+   "zeilen": [
+    "..akkkkkkkkaaa............",
+    "..akkkkaeekeeeaa..........",
+    "..akaaaeeekebbeeaaaaa.....",
+    ".akkkeeeekeeebbbbbeeeaa...",
+    ".aeebffcefeebeeebeebbbea..",
+    ".abbeeebffeebeeebeeebbbea.",
+    ".abbbbbbeeefffbbbeeeeebba.",
+    ".aeeeebbbbebbefbebbbeeebfa",
+    ".aeeeeeeeebbbeefeeebfffffa",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "aeeeeeeeeeeeeeeeeeeeeeeeea",
+    "affffffffffffffffffffffffa",
+    ".aaaaaaaaaaaaaaaaaaaaaaaa."
+   ],
+   "farben": {
+    "a": [
+     38,
+     43,
+     68
+    ],
+    "e": [
+     162,
+     38,
+     51
+    ],
+    "f": [
+     97,
+     22,
+     30
+    ],
+    "b": [
+     194,
+     133,
+     105
+    ],
+    "c": [
+     232,
+     183,
+     150
+    ],
+    "k": [
+     24,
+     20,
+     37
+    ]
+   }
+  },
+  "knoechel": [
+   3,
+   1
+  ],
+  "ferse": [
+   1,
+   13
+  ],
+  "spitze": [
+   24,
+   13
+  ],
+  "sohle": 13
+ },
+ "farben": {
+  "hose": [
+   232,
+   183,
+   150
+  ],
+  "schatten": [
+   194,
+   133,
+   105
+  ],
+  "linie": [
+   24,
+   20,
+   37
+  ],
+  "umriss": [
+   38,
+   43,
+   68
+  ],
+  "umschlag": [
+   232,
+   183,
+   150
+  ]
+ },
+ "farben_fern": {
+  "hose": [
+   204,
+   156,
+   126
+  ],
+  "schatten": [
+   168,
+   112,
+   88
+  ],
+  "linie": [
+   20,
+   16,
+   30
+  ],
+  "umriss": [
+   30,
+   32,
+   52
+  ],
+  "umschlag": [
+   204,
+   156,
+   126
+  ]
+ },
+ "schuh_fern": [
+  [
+   [
+    162,
+    38,
+    51
+   ],
+   [
+    128,
+    30,
+    42
+   ]
+  ],
+  [
+   [
+    128,
+    30,
+    42
+   ],
+   [
+    104,
+    24,
+    34
+   ]
+  ],
+  [
+   [
+    194,
+    133,
+    105
+   ],
+   [
+    168,
+    112,
+    88
+   ]
+  ],
+  [
+   [
+    232,
+    183,
+    150
+   ],
+   [
+    204,
+    156,
+    126
+   ]
+  ],
+  [
+   [
+    97,
+    22,
+    30
+   ],
+   [
+    76,
+    18,
+    25
+   ]
+  ],
+  [
+   [
+    38,
+    43,
+    68
+   ],
+   [
+    30,
+    32,
+    52
+   ]
+  ],
+  [
+   [
+    24,
+    20,
+    37
+   ],
+   [
+    20,
+    16,
+    30
+   ]
+  ]
+ ],
+ "bahn": {
+  "bilder": 16,
+  "ms": 64,
+  "schritt": 18,
+  "ferse_grad": 3,
+  "spitze_grad": -12,
+  "schwung": [
+   {
+    "x": -10,
+    "hoch": 3,
+    "grad": -12
+   },
+   {
+    "x": -1,
+    "hoch": 4,
+    "grad": -5
+   },
+   {
+    "x": 11,
+    "hoch": 2,
+    "grad": 2
+   }
+  ],
+  "bob": [
+   2,
+   2,
+   1,
+   1
+  ]
+ },
+ "arm": {
+  "zeilen": {
+   "135": [
+    82,
+    93
+   ],
+   "136": [
+    82,
+    93
+   ],
+   "137": [
+    82,
+    93
+   ],
+   "138": [
+    82,
+    93
+   ],
+   "139": [
+    82,
+    93
+   ],
+   "140": [
+    82,
+    93
+   ],
+   "141": [
+    82,
+    94
+   ],
+   "142": [
+    82,
+    94
+   ],
+   "143": [
+    82,
+    94
+   ],
+   "144": [
+    82,
+    94
+   ],
+   "145": [
+    82,
+    94
+   ],
+   "146": [
+    82,
+    95
+   ],
+   "147": [
+    82,
+    95
+   ],
+   "148": [
+    82,
+    95
+   ],
+   "149": [
+    81,
+    95
+   ],
+   "150": [
+    80,
+    94
+   ],
+   "151": [
+    79,
+    93
+   ],
+   "152": [
+    79,
+    93
+   ],
+   "153": [
+    80,
+    93
+   ],
+   "154": [
+    82,
+    92
+   ],
+   "155": [
+    82,
+    91
+   ],
+   "156": [
+    82,
+    91
+   ],
+   "157": [
+    84,
+    90
+   ]
+  },
+  "oben": 135,
+  "starr": true,
+  "ausschlag": 3,
+  "heben": 0,
+  "starr_ab": 135
+ },
+ "rund": true,
+ "saum_tiefer": 2,
+ "saum_glocke": 2,
+ "saum_falte": true,
+ "rumpf_dazu": [
+  [
+   76,
+   134
+  ],
+  [
+   96,
+   134
+  ],
+  [
+   96,
+   136
+  ],
+  [
+   76,
+   136
+  ]
+ ]
+}

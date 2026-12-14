@@ -7,7 +7,7 @@ Seit 2. Dezember 2026 (AP-00, Review 21.11., WF-15) im Repo. Vorher lagen die Sk
 | `bein_rig.py` | baut aus Stand-Sprite und Clip-Winkeln einen Gang (8 Bilder), schreibt Streifen, GIF, Kontaktbogen und `pruefung.txt` |
 | `beine_pruefen.py` | Pflichtprüfung auf einem **fertigen Sheet im Spiel** (zwei Beine, keine Löcher, keine Streupixel, Fußlinie); `--beine 4` für Vierbeiner |
 | `alle_bauen.py` | alle Gänge neu bauen und mit dem Spiel-Sheet vergleichen (ersetzt `alle_v2.sh`) |
-| `seitengang.py` | Seitengang nach fester Fußbahn (Bewegungsvorlage aus einem KI-GIF): IK-Knie, Hose aus dem Querprofil, Stand-Schuh per RotSprite, beliebig viele Bilder; seit 14.12. für Max (`figuren/max/seitengang.json`) |
+| `seitengang.py` | Seitengang nach fester Fußbahn (Bewegungsvorlage aus einem KI-GIF): IK-Knie, Hose aus dem Querprofil, Stand-Schuh per RotSprite, beliebig viele Bilder; seit 14.12. für Max und Opa (`figuren/<fid>/seitengang.json`; Opa mit eigenem Pantoffel-Muster, runden Hosenbeinen, ausgestelltem Saum und mitschwingender Hand) |
 | `winkel_aus_clip.py` | Blender-Skript: Bein- und Armwinkel aus einem Meshy-GLB in eine Winkeldatei (`clips/`) |
 | `clips/*.json` | Winkeldateien der vorhandenen Clips (kosten nichts, auf jedes Sprite anwendbar) |
 | `figuren/<id>/` | `konfig.json` und Stand-Sprite je Figur (Stand vom 15.11.) |
