@@ -249,8 +249,11 @@ func _durchlauf(einst) -> void:
 	var skala := absf(mf.scale.x)
 	var natur: float = mf.gang_tempo_natuerlich("walk")
 	_pruefe(
-		absf(natur / skala - 150.0) < 8.0,
-		"Max: Schrittweite passt zu 150 px/s bei Größe 1 (%.0f)" % (natur / skala)
+		absf(natur / skala - mf.walk_speed) < 8.0,
+		(
+			"Max: Schrittweite passt zu walk_speed %.0f px/s bei Größe 1 (%.0f)"
+			% [mf.walk_speed, natur / skala]
+		)
 	)
 	_pruefe(
 		(

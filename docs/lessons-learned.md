@@ -54,6 +54,16 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 7. Lauftempo an die Schrittlänge anpassen, sonst rutschen die Füße (Max: 150 px/s war der Kompromiss).
 8. Kontaktbogen mit allen Einzelbildern plus GIF alt/neu an Sebastian, erst nach OK einbauen.
 
+### Seitengang nach Bewegungsvorlage (14.12., Max)
+
+Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `max_seitengang()` in `tools/nacharbeit/stufe_c.py`.
+- **Bewegung aus einem KI-GIF, Pixel aus dem Stand.** Sebastian lässt Gemini aus dem Stand-Sprite (6-fach, weiß) ein GIF „auf der Stelle“ machen. Daraus kommen nur Schrittmuster, Wippen und Takt, nie Pixel.
+- **Fußbahn statt Winkel:** Der Standfuß wandert gleichmäßig nach hinten. Er setzt mit der Ferse auf, rollt ab und kippt beim Abrollen um einen festen Punkt an Ferse oder Spitze. Knie per IK. Dann rutscht nichts, und der Bodenkontakt lässt sich je Bild nachmessen.
+- **Hose je Pixel aus dem Querprofil** (Umriss, Naht, Linie, Umschlag), Schuh = Stand-Schuh mit RotSprite gekippt. Den Umschlag 2 px in den Schuh ziehen, sonst sieht man die gerade Oberkante des gekippten Schuhs.
+- **Tempo:** Im Spiel bewegt sich die Figur laufend, das Bild steht aber je Takt still. 100 ms je Bild bei 12 px je Bild wirkte „schwebend“. Lösung: 16 Bilder aus derselben Bahn (44 ms, 6 px je Bild). Max geht jetzt 135 px/s, 96 px je Doppelschritt (Sebastians Wahl).
+- **Vorschau-Ausschnitte breit genug wählen.** Ein zu schmaler Ausschnitt hat Fußspitzen abgeschnitten, und Sebastian hielt das für einen Fehler im Gang.
+- **Vergleich immer im echten Spieltempo** mit laufender Figur im Raum (20-ms-Takt) zeigen, alt und neu übereinander.
+
 ### Posenbögen richtig bestellen
 
 - **Vorlage ist immer das saubere Konzeptblatt**, nie das Spiel-Sprite. Mit Sprite-Vorlage malt Gemini Pixel-Art nach, die beim Verkleinern verschwimmt.
