@@ -86,7 +86,9 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 ## Geste „stab_fangen“: Hand hoch, dann den Stab stolz vor der Brust). Der Stab ist aus Pose 1 des Bogens
 ## geschnitten (props/w1_zauberstab.png) und steht im Maßstab der Figur.
 const STAB := "res://grafik/props/w1_zauberstab.png"
-const STAB_IN_DER_HAND := Vector2(43, -188)  # Mitte des Stabs in Pose 1, vom Fußpunkt aus (Blattpixel)
+const STAB_IN_DER_HAND := Vector2(50, -146)  # Mitte des Stabs in der Faust (Pose 2), vom Fußpunkt aus (Blattpixel)
+const STAB_DREHUNG := 0.8  # Neigung des Stabs in Pose 2 gegenüber dem Stab-Bild (Bogenmaß)
+const STAB_FLUG := 0.72  # Pose 0 (120 ms) + fünf Takte offene Hand: der Stab landet, wenn die Faust (Pose 2) kommt
 
 
 func _stab_fliegt() -> void:
@@ -120,9 +122,14 @@ func _stab_fliegt() -> void:
 	var oben: Vector2 = a.lerp(hand, 0.5) + Vector2(0, -60)
 	var tw := stab.create_tween()
 	tw.tween_method(
-		func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t), 0.0, 1.0, 0.65
+		func(t: float): stab.position = a.lerp(oben, t).lerp(oben.lerp(hand, t), t),
+		0.0,
+		1.0,
+		STAB_FLUG
 	)
-	tw.parallel().tween_property(stab, "rotation", TAU * 2.0 * (-1.0 if links else 1.0), 0.65)
+	tw.parallel().tween_property(
+		stab, "rotation", (TAU * 2.0 + STAB_DREHUNG) * (-1.0 if links else 1.0), STAB_FLUG
+	)
 	await tw.finished
 	stab.queue_free()  # ab hier hält Zeldina ihn in der Geste
 	await get_tree().create_timer(1.2).timeout

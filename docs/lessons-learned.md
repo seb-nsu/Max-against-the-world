@@ -54,6 +54,16 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 7. Lauftempo an die Schrittlänge anpassen, sonst rutschen die Füße (Max: 150 px/s war der Kompromiss).
 8. Kontaktbogen mit allen Einzelbildern plus GIF alt/neu an Sebastian, erst nach OK einbauen.
 
+### Seitengang nach Bewegungsvorlage (14.12., Max)
+
+Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `max_seitengang()` in `tools/nacharbeit/stufe_c.py`.
+- **Bewegung aus einem KI-GIF, Pixel aus dem Stand.** Sebastian lässt Gemini aus dem Stand-Sprite (6-fach, weiß) ein GIF „auf der Stelle“ machen. Daraus kommen nur Schrittmuster, Wippen und Takt, nie Pixel.
+- **Fußbahn statt Winkel:** Der Standfuß wandert gleichmäßig nach hinten. Er setzt mit der Ferse auf, rollt ab und kippt beim Abrollen um einen festen Punkt an Ferse oder Spitze. Knie per IK. Dann rutscht nichts, und der Bodenkontakt lässt sich je Bild nachmessen.
+- **Hose je Pixel aus dem Querprofil** (Umriss, Naht, Linie, Umschlag), Schuh = Stand-Schuh mit RotSprite gekippt. Den Umschlag 2 px in den Schuh ziehen, sonst sieht man die gerade Oberkante des gekippten Schuhs.
+- **Tempo:** Im Spiel bewegt sich die Figur laufend, das Bild steht aber je Takt still. 100 ms je Bild bei 12 px je Bild wirkte „schwebend“. Lösung: 16 Bilder aus derselben Bahn (44 ms, 6 px je Bild). Max geht jetzt 135 px/s, 96 px je Doppelschritt (Sebastians Wahl).
+- **Vorschau-Ausschnitte breit genug wählen.** Ein zu schmaler Ausschnitt hat Fußspitzen abgeschnitten, und Sebastian hielt das für einen Fehler im Gang.
+- **Vergleich immer im echten Spieltempo** mit laufender Figur im Raum (20-ms-Takt) zeigen, alt und neu übereinander.
+
 ### Posenbögen richtig bestellen
 
 - **Vorlage ist immer das saubere Konzeptblatt**, nie das Spiel-Sprite. Mit Sprite-Vorlage malt Gemini Pixel-Art nach, die beim Verkleinern verschwimmt.
@@ -876,3 +886,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **„Mehrere Beine“ im Gang (Runde 6 zu 862/1288):** Der Eindruck kam nicht von der Beinstellung, sondern von langen senkrechten Konturlinien im Inneren jedes Hosenbeins, 1-px-Splittern der fernen Hose außen am nahen Bein und Häkchen am Rand. `_beine_klar()` in `stufe_c.py` lässt je Bein nur den Umriss, die Naht zwischen nah und fern und kurze Falten bis 3 px stehen. Prüfen in 8–10facher Vergrößerung mit Pixelkarte, nicht nur im GIF.
 - **Gemini malt Muster nicht treu nach (Opa-Hausschuhe):** Das Karomuster der Stand-Schuhe wurde im Gemini-Gang zu „Texturmatsch“. Besser den Stand-Schuh selbst als Stempel nehmen und je Bild per Deckungssuche (Lage, Neigung als Spaltenversatz) einsetzen. Statische Teile wie eine hängende Hand an das Bein binden, das sich darunter bewegt, sonst schwebt sie.
 - **Seitengänge nicht in Stufe-C-Runden flicken (862/1288/852, sieben Runden):** Pixelkorrektur am Teile-Rig-Gang (Umschlag kürzen, Innenlinien weg, Gemini-Schuhe, Stand-Schuh als Stempel) und danach ein Neuaufbau aus dem Seiten-Render der 3D-Modelle (Beinlage aus der Klassenmaske, Stand-Schuh per RotSprite nach Fußneigung gedreht, Opa-Hand mit Ärmelende) haben Sebastian nicht überzeugt: Fuß und Bein passten nicht zueinander, Opas Hand hing weiter ohne Arm, Beine und Oberkörper passten nicht. Direkt aus dem Render gefärbte Schuhe waren bei Spielgröße zu klein und grob. Ergebnis: Gänge auf den Stand vor Stufe C zurück (Sebastian 13.12. 18:50), eigener Punkt mit neuem Verfahren, das zuerst an EINEM Bild überzeugen muss. Werkzeuge und Zwischenstand liegen im Projektordner `offene-funde-2026-12-13/stufe-c/runde7/werkzeug/` (seite_rendern.py für bpy-Seitenrender, render_gang.py, Klassenmasken). Lehre: Nach zwei Runden ohne Fortschritt an einem Gang das Verfahren wechseln oder die Entscheidung vorlegen, statt weiter zu flicken.
+
+## 27. Stufe C, Welt 1 und Anfang Welt 2 (13. Dezember 2026)
+
+- **Erst prüfen, ob eine Bewegung im Spiel läuft.** Bei der Maklerin gingen zwei Runden in `reden_pose`, die im Spiel nie vorkommt (ihre Redegeste ist `notieren`, siehe `tools/reden_gesten.py` und `game/skripte/gesten_welt_N.gd`). Vor dem Zeigen die Liste der tatsächlich genutzten Bewegungen nennen.
+- **„Dritte Hand“:** Jede Hautfläche einem Arm zuordnen, bevor man ändert. Im Stand der Maklerin halten zwei Hände den Block (nahe von unten, Finger der fernen am Rand). Hebt sie den fernen Arm, bleiben dessen Finger als dritte Hand stehen. Teile aus dem Stand umzukopieren half nicht, erst das Entfernen der fernen Finger (`_brett_eine_hand`).
+- **Gemini-Sprechmund mit Zahnreihe wirkt wie Lachen.** Ein kleiner offener Mund mit geradem Mundwinkel, von Hand aus dem geschlossenen Kopf gezeichnet, liest sich als Sprechen.
+- **Redegesten mit Satz („mit“) stehen ohne Mundbewegung.** Wer beim Reden eine Geste macht, braucht eine eigene Fassung mit wechselndem Mund (`notieren_reden`); die stille Warte-Geste behält den geschlossenen Mund.
+- **Arm-Wechsel bei Zwischenbildern:** Gemini lässt beim Umbau eines Arms gern den alten stehen (drei Arme). Zweiter Schritt im selben Bild: „exactly TWO arms“, den überzähligen ausdrücklich benennen. Vorher prüfen, welche Bilder überhaupt falsch sind (bei Archimedes war es nur eines).
+- **Umrissfarbe je Figur verschieden** (Toadi (36,33,61), Goblin (24,20,37)): Gemini-Einsätze am Rand mit der Umrissfarbe der Figur schließen, nicht mit einer festen.
