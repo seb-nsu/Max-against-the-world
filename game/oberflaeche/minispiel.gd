@@ -33,9 +33,24 @@ func _ready() -> void:
 	sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sperre.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(sperre)
+	get_tree().process_frame.connect(_zeiger_halten)
+
+
+## Prüffund 796: Über der Spielfläche zeigte der Zeiger die Symbole der Raum-Hotspots dahinter
+## (Auge und Sprechblase über der Fahne) oder die Sanduhr, während das Spiel auf einen Zug wartete.
+## Solange ein Zug erwartet wird, gilt der Oberflächenzeiger, während einer Zeile die Sanduhr.
+func _zeiger_halten() -> void:
+	var z: Node = PopochiuUtils.cursor
+	if not is_instance_valid(z) or not z.main_cursor.visible:
+		return
+	var soll := &"gui" if wartet else &"wait"
+	if z.main_cursor.animation != soll:
+		z.show_cursor(soll, true)
 
 
 func _exit_tree() -> void:
+	if get_tree().process_frame.is_connected(_zeiger_halten):
+		get_tree().process_frame.disconnect(_zeiger_halten)
 	blasen_zurueck()
 
 
