@@ -221,27 +221,27 @@
  ],
  "posen": [
   {
-   "bob": 1,
+   "bob": 2,
    "nah": {
     "art": "ferse",
-    "x": 21,
+    "x": 24,
     "grad": 12
    },
    "fern": {
     "art": "spitze",
-    "x": -5,
-    "grad": -24
+    "x": -8,
+    "grad": -26
    }
   },
   {
-   "bob": 2,
+   "bob": 3,
    "nah": {
     "art": "flach",
-    "x": 10.5
+    "x": 12.0
    },
    "fern": {
     "art": "luft",
-    "x": -15,
+    "x": -17,
     "hoch": 8,
     "grad": -34
    }
@@ -263,39 +263,39 @@
    "bob": 0,
    "nah": {
     "art": "flach",
-    "x": -10.5
+    "x": -12.0
    },
    "fern": {
     "art": "luft",
-    "x": 17,
+    "x": 19,
     "hoch": 3,
     "grad": 8
    }
   },
   {
-   "bob": 1,
+   "bob": 2,
    "nah": {
     "art": "spitze",
-    "x": -5,
-    "grad": -24
+    "x": -8,
+    "grad": -26
    },
    "fern": {
     "art": "ferse",
-    "x": 21,
+    "x": 24,
     "grad": 12
    }
   },
   {
-   "bob": 2,
+   "bob": 3,
    "nah": {
     "art": "luft",
-    "x": -15,
+    "x": -17,
     "hoch": 8,
     "grad": -34
    },
    "fern": {
     "art": "flach",
-    "x": 10.5
+    "x": 12.0
    }
   },
   {
@@ -315,13 +315,13 @@
    "bob": 0,
    "nah": {
     "art": "luft",
-    "x": 17,
+    "x": 19,
     "hoch": 3,
     "grad": 8
    },
    "fern": {
     "art": "flach",
-    "x": -10.5
+    "x": -12.0
    }
   }
  ]
