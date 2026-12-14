@@ -96,7 +96,7 @@
  "unter": 28,
  "breite_ober": 18,
  "breite_unter": 16,
- "breite_umschlag": 17,
+ "breite_umschlag": 18,
  "umschlag_laenge": 6,
  "naht_hinten": 4,
  "schatten_vorn": 2,
@@ -111,7 +111,16 @@
   "knoechel": [
    194,
    183
-  ]
+  ],
+  "ferse": [
+   194,
+   199
+  ],
+  "spitze": [
+   209,
+   199
+  ],
+  "sohle": 199
  },
  "farben": {
   "hose": [
@@ -219,110 +228,36 @@
    ]
   ]
  ],
- "posen": [
-  {
-   "bob": 2,
-   "nah": {
-    "art": "ferse",
-    "x": 24,
-    "grad": 12
-   },
-   "fern": {
-    "art": "spitze",
-    "x": -8,
-    "grad": -26
-   }
-  },
-  {
-   "bob": 3,
-   "nah": {
-    "art": "flach",
-    "x": 12.0
-   },
-   "fern": {
-    "art": "luft",
-    "x": -17,
-    "hoch": 8,
-    "grad": -34
-   }
-  },
-  {
-   "bob": 1,
-   "nah": {
-    "art": "flach",
-    "x": 0
-   },
-   "fern": {
-    "art": "luft",
-    "x": -5,
-    "hoch": 5,
-    "grad": -18
-   }
-  },
-  {
-   "bob": 0,
-   "nah": {
-    "art": "flach",
-    "x": -12.0
-   },
-   "fern": {
-    "art": "luft",
-    "x": 19,
-    "hoch": 3,
-    "grad": 8
-   }
-  },
-  {
-   "bob": 2,
-   "nah": {
-    "art": "spitze",
-    "x": -8,
-    "grad": -26
-   },
-   "fern": {
-    "art": "ferse",
-    "x": 24,
-    "grad": 12
-   }
-  },
-  {
-   "bob": 3,
-   "nah": {
-    "art": "luft",
+ "knoechel_tief": 2,
+ "bahn": {
+  "bilder": 16,
+  "schritt": 24,
+  "ferse_dx": 0,
+  "ferse_grad": 12,
+  "spitze_dx": 15,
+  "spitze_grad": -26,
+  "schwung": [
+   {
     "x": -17,
     "hoch": 8,
     "grad": -34
    },
-   "fern": {
-    "art": "flach",
-    "x": 12.0
-   }
-  },
-  {
-   "bob": 1,
-   "nah": {
-    "art": "luft",
+   {
     "x": -5,
     "hoch": 5,
     "grad": -18
    },
-   "fern": {
-    "art": "flach",
-    "x": 0
-   }
-  },
-  {
-   "bob": 0,
-   "nah": {
-    "art": "luft",
+   {
     "x": 19,
     "hoch": 3,
     "grad": 8
-   },
-   "fern": {
-    "art": "flach",
-    "x": -12.0
    }
-  }
- ]
+  ],
+  "bob": [
+   2,
+   3,
+   1,
+   0
+  ]
+ }
 }

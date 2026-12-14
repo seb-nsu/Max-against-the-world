@@ -228,17 +228,23 @@ class Seitengang:
             kx = hx + fuss["x"]
             ox = int(round(kx)) - axr
             oy = boden - fuss.get("hoch", 0) - ys.max()
-        elif art == "ferse":
-            # Ferse (tiefstes Pixel in der hinteren Hälfte) auf den Boden, an Bodenpunkt x
-            fy = ys.max()                       # tiefster Punkt (bei gehobener Spitze die Ferse)
-            fx = xs[ys == fy].min()
-            ox = int(round(hx + fuss["x"])) - fx
-            oy = boden - fy
-        elif art == "spitze":
-            fy = ys.max()                       # tiefster Punkt (bei gehobener Ferse die Spitze)
-            fx = xs[ys == fy].max()
-            ox = int(round(hx + fuss["x"])) - fx
-            oy = boden - fy
+        elif art in ("ferse", "spitze"):
+            # fester Punkt der Sohle (Ferse bzw. Spitze im flachen Schuh) bleibt beim Kippen am Boden liegen
+            px_, py_ = k["schuh"][art]
+            fx0, fy0 = k["schuh"]["feld"][2], k["schuh"]["feld"][0]
+            u = px_ - fx0 - self.schuh_anker[0]
+            v = py_ - fy0 - self.schuh_anker[1]
+            t = math.radians(g)
+            c, s_ = math.cos(t), math.sin(t)
+            rx, ry = axr + c * u + s_ * v, ayr - s_ * u + c * v
+            ziel_x = hx + fuss["x"]
+            ziel_y = boden - (k["schuh"]["sohle"] - py_)
+            ox = int(round(ziel_x - rx))
+            oy = int(round(ziel_y - ry))
+        elif art == "knoechel":
+            # Knöchel direkt vorgegeben (Zwischenbilder im Schwung, aus Schlüsselstellungen interpoliert)
+            ox = int(round(fuss["ax"])) - axr
+            oy = int(round(fuss["ay"])) - ayr
         else:
             raise ValueError(art)
         return a, ox, oy, ox + axr, oy + ayr
@@ -273,12 +279,65 @@ class Seitengang:
         return out, [t[5] for t in teile]
 
 
+def posen_aus_bahn(sg):
+    """Fußbahn als Funktion der Phase p in [0, 8) (8 = ein Doppelschritt), "bilder" gleichmäßig verteilt.
+    Stand (p 0..4): Ferse setzt auf und senkt die Spitze (0..1), flach (1..3), Abrollen über die Spitze (3..4);
+    der Bodenpunkt wandert dabei gleichmäßig um S/2 je Phaseneinheit nach hinten, die Füße rutschen nicht.
+    Schwung (p 4..8): Knöchel und Neigung durch die Schlüsselstellungen "schwung" (Catmull-Rom)."""
+    k = sg.k
+    b = k["bahn"]
+    S = b["schritt"]
+    v = S / 2.0
+    hx, boden = k["huefte"][0], k["boden"]
+
+    def stand(p):
+        kn = k["schuh"]["knoechel"][0]
+        if p < 1:
+            return {"art": "ferse", "x": S - p * v + k["schuh"]["ferse"][0] - kn, "grad": b["ferse_grad"] * (1 - p)}
+        if p <= 3:
+            return {"art": "flach", "x": S - p * v}
+        return {"art": "spitze", "x": S - p * v + k["schuh"]["spitze"][0] - kn, "grad": b["spitze_grad"] * (p - 3)}
+
+    def knoechel(f):
+        _, _, _, ax, ay = sg.fuss_lage(f, False)
+        return ax - hx, ay, f.get("grad", 0)
+
+    keys = [knoechel(stand(4.0))] + [knoechel(dict(f, art="luft")) for f in b["schwung"]] + [knoechel(stand(0.0))]
+    # Phasen der Schlüssel: 4, 5, 6, 7, 8
+    def schwung(p):
+        t = p - 4.0
+        i = min(int(math.floor(t)), 3)
+        u = t - i
+        P = [keys[max(0, i - 1)], keys[i], keys[i + 1], keys[min(4, i + 2)]]
+        out = []
+        for j in range(3):
+            p0, p1, p2, p3 = (q[j] for q in P)
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                              + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+        return {"art": "knoechel", "ax": hx + out[0], "ay": out[1],
+                "grad": out[2]}
+
+    def fuss(p):
+        p = p % 8.0
+        return stand(p) if p <= 4.0 else schwung(p)
+
+    bob_k = b["bob"]          # Hüfthöhe an p = 0, 1, 2, 3 (wiederholt sich je Schritt)
+    def bob(p):
+        q = p % 4.0
+        i = int(math.floor(q)); u = q - i
+        return int(round(bob_k[i] * (1 - u) + bob_k[(i + 1) % 4] * u))
+
+    n = b["bilder"]
+    return [{"bob": bob(8.0 * i / n), "nah": fuss(8.0 * i / n), "fern": fuss(8.0 * i / n + 4.0)} for i in range(n)]
+
+
 def main():
     konf, ziel = sys.argv[1], Path(sys.argv[2])
     ziel.mkdir(parents=True, exist_ok=True)
     sg = Seitengang(konf)
     bilder = []
-    for i, pose in enumerate(sg.k["posen"]):
+    posen = posen_aus_bahn(sg) if "bahn" in sg.k else sg.k["posen"]
+    for i, pose in enumerate(posen):
         b, reach = sg.bild(pose)
         bilder.append(b)
         print(i, "Reichweite fern %.2f nah %.2f" % tuple(reach))
