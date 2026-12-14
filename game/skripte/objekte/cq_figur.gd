@@ -1303,6 +1303,10 @@ var _schatten_boden := 0.0
 var in_der_luft := false
 var _schatten: Polygon2D = null
 var _schatten_x := 0.0
+## Stelle der letzten Bodenprobe für die Schatten-Deckkraft (Fund 1436)
+var _schatten_probe := Vector2(INF, INF)
+## Hintergrundbild des aktuellen Raums zum Abtasten der Bodenhelligkeit (nur eines im Speicher)
+static var _boden_bild := {}
 var _stand_timer: Timer = null
 
 
@@ -1344,6 +1348,7 @@ func _stand_einrichten(id: String) -> void:
 		add_child(_schatten)
 		move_child(_schatten, 0)
 		_schatten.owner = self  # Popochiu räumt beim Raumwechsel fremde Kinder ab (exit_room)
+		_schatten_probe = Vector2(INF, INF)
 	if m.get("atmen", false):
 		_atem = Sprite2D.new()
 		_atem.name = "Atem"
@@ -1384,6 +1389,42 @@ func _stand_einrichten(id: String) -> void:
 		sp.add_child(_stand_timer)
 
 
+## Fund 1436 (Stufe C): Auf hellem Sand und Marmor (Stadion, Agora) war der Schatten mit Deckkraft 0,3 kaum zu
+## sehen. Die Deckkraft folgt der Bodenhelligkeit unter den Füßen: 0,3 auf dunklem und mittlerem Boden, bis 0,45
+## auf sehr hellem.
+func _schatten_deckkraft() -> void:
+	if not is_instance_valid(R.current) or not R.current.has_node("Props/Background"):
+		return
+	# Background ist ein PopochiuProp (Area2D) mit zentriertem Sprite, kein Sprite2D
+	var bg := R.current.get_node("Props/Background") as Node2D
+	var tex = bg.get("texture") if bg else null
+	if not tex is Texture2D:
+		return
+	var pfad: String = tex.resource_path
+	var bild: Image = _boden_bild.get(pfad)
+	if bild == null:
+		bild = tex.get_image()
+		if bild == null:
+			return
+		if bild.is_compressed():
+			bild.decompress()
+		_boden_bild = {pfad: bild}
+	var p := global_position - bg.global_position + Vector2(bild.get_size()) / 2.0
+	var summe := 0.0
+	var n := 0
+	for dx: int in [-6, 0, 6]:
+		for dy: int in [-1, 2]:
+			var x := int(p.x) + dx
+			var y := int(p.y) + dy
+			if x >= 0 and y >= 0 and x < bild.get_width() and y < bild.get_height():
+				summe += bild.get_pixel(x, y).get_luminance()
+				n += 1
+	if n == 0:
+		return
+	var hell := clampf((summe / n - 0.55) / 0.35, 0.0, 1.0)
+	_schatten.color.a = lerpf(SCHATTEN_FARBE.a, 0.45, hell)
+
+
 ## Popochiu schaltet _process der Figuren ab; darum ein eigener Takt (Timer am Sprite, überlebt den
 ## Raumwechsel, weil Popochiu nur direkte Kinder der Figur abräumt).
 func _stand_takt() -> void:
@@ -1398,6 +1439,9 @@ func _stand_takt() -> void:
 		# setzte dieser Takt den Schatten nach 50 ms an die Unterkante (Prüfung 10.12.)
 		_schatten.position.y = sp.position.y - _schatten_boden
 		_schatten.visible = not animation_prefix.begins_with("treppe") and not in_der_luft
+		if global_position.distance_to(_schatten_probe) > 6.0:
+			_schatten_probe = global_position
+			_schatten_deckkraft()
 	if not is_instance_valid(_atem):
 		return
 	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer

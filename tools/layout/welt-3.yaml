@@ -122,7 +122,7 @@ widerstandsbasis:
   wechsel: [stadtstrasse, testkammer_1]
   laufbereich: [[60, 330], [105, 318], [230, 305], [985, 305], [990, 318], [1100, 318], [1110, 320], [1272, 322], [1272, 356], [30, 356]]
   marker:
-    start: [640, 336]
+    start: [618, 336]   # Stufe C 143/196: vor dem Wandstreifen links vom Rechner; Rebell ganz außerhalb des ersten Bilds
     von_unterstadt_strasse: [95, 338]
     von_kuehlung: [1158, 330]
     von_stadtstrasse: [277, 316]
@@ -356,7 +356,7 @@ buero_50:
   # Vorraum; Kopierer (x 345–495) ausgespart, der Flur in die Tiefe bleibt den Klonen
   laufbereich: [[20, 300], [345, 300], [345, 314], [495, 314], [495, 296], [790, 296], [1010, 304], [1050, 314], [1272, 316], [1272, 356], [8, 356]]
   marker:
-    start: [640, 330]
+    start: [730, 330]   # Stufe C 145/160: Max rechts auf freiem Boden, beide Agenten frei, Formcode ganz im ersten Bild
     von_stadtstrasse: [235, 318]
   figuren:
     klon: [600, 282]                 # vorn im Flur
@@ -436,7 +436,7 @@ testkammer_2:
     - {art: flackern, pos: [514, 264], r: [50, 4], farbe: "#ff3048", sonst: "R9c|W3_LASER_MATT"}
   laufbereich: [[30, 292], [610, 292], [635, 356], [5, 356]]
   marker:
-    start: [320, 338]
+    start: [412, 338]   # Stufe C 141: rechts neben dem Wandhinweis, Kritzelei am Stück frei
     von_testkammer_1: [113, 306]
     von_testkammer_3: [506, 306]
   figuren:
@@ -468,7 +468,7 @@ testkammer_3:
     - {art: bild, bild: res://grafik/ambiente/w3_tuer_kammer3_redet_v02.png, bilder: 5, pos: [473, 216], fps: 8, spricht: TUR, sonst: W3_KAM3_TUER}
   laufbereich: [[30, 294], [610, 294], [635, 356], [5, 356]]
   marker:
-    start: [300, 338]
+    start: [240, 338]   # Stufe C 142: einen Schritt links, Kopf vor freier Wand statt am Lüftergitter
     von_testkammer_2: [113, 306]
     von_kern: [475, 306]
   figuren:

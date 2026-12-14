@@ -56,13 +56,14 @@ Wir haben fünf Wege ausprobiert. Geblieben ist eine Aufteilung nach Art der Bew
 
 ### Seitengang nach Bewegungsvorlage (14.12., Max)
 
-Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `max_seitengang()` in `tools/nacharbeit/stufe_c.py`.
+Nach sieben gescheiterten Runden mit Clip-Winkeln, Render und Pixelflicken hat Sebastian den neuen Max-Gang in drei Runden abgenommen. Werkzeug: `tools/lauf_rig/seitengang.py`, Einbau über `seitengang(fid)` in `tools/nacharbeit/stufe_c.py`.
 - **Bewegung aus einem KI-GIF, Pixel aus dem Stand.** Sebastian lässt Gemini aus dem Stand-Sprite (6-fach, weiß) ein GIF „auf der Stelle“ machen. Daraus kommen nur Schrittmuster, Wippen und Takt, nie Pixel.
 - **Fußbahn statt Winkel:** Der Standfuß wandert gleichmäßig nach hinten. Er setzt mit der Ferse auf, rollt ab und kippt beim Abrollen um einen festen Punkt an Ferse oder Spitze. Knie per IK. Dann rutscht nichts, und der Bodenkontakt lässt sich je Bild nachmessen.
 - **Hose je Pixel aus dem Querprofil** (Umriss, Naht, Linie, Umschlag), Schuh = Stand-Schuh mit RotSprite gekippt. Den Umschlag 2 px in den Schuh ziehen, sonst sieht man die gerade Oberkante des gekippten Schuhs.
 - **Tempo:** Im Spiel bewegt sich die Figur laufend, das Bild steht aber je Takt still. 100 ms je Bild bei 12 px je Bild wirkte „schwebend“. Lösung: 16 Bilder aus derselben Bahn (44 ms, 6 px je Bild). Max geht jetzt 135 px/s, 96 px je Doppelschritt (Sebastians Wahl).
 - **Vorschau-Ausschnitte breit genug wählen.** Ein zu schmaler Ausschnitt hat Fußspitzen abgeschnitten, und Sebastian hielt das für einen Fehler im Gang.
 - **Vergleich immer im echten Spieltempo** mit laufender Figur im Raum (20-ms-Takt) zeigen, alt und neu übereinander.
+- **Opa (7 Entwürfe):** Hand nie verbiegen (Scherung wirkte „gummiartig“, „wie ein Pendel“) und nie ohne Handrücken (dann „schwebt“ sie). Gelungen: Maske Pixel für Pixel je Zeile (`arm.zeilen`), Finger als festes Stück, Handrücken oben fest am Jackensaum und nach unten mitgezogen (`starr_ab`). Pantoffel nicht frei erfinden („Farbpansche“), sondern aus den Stand-Pixeln schneiden und nur kürzen; kaum kippen. Beine nicht vor die Jacke ragen lassen (Hüfte gegen den alten Gang messen). Saum hinten tiefer und leicht ausgestellt wie im Stand. `schritt_px` bei überlappenden Schuhen fest eintragen (Band-Messung 64 statt gebauter 72).
 
 ### Posenbögen richtig bestellen
 
@@ -898,3 +899,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Gegenstand wechselt die Hand oder kommt aus dem Nichts:** Beim Prüfen jeder Geste fragen, wo ein gehaltener Gegenstand im Stand ist (Buch des Touristen, Stift hinter dem Ohr des Schreibers). Springt er beim Übergang, braucht es ein Zwischenbild (Gemini aus Stand und Zielbild, nur die Arme einsetzen).
 - **Teilweise neu gezeichnete Gesten:** Bei Nebet war in den Gestenbildern nur der Unterkörper eine andere Zeichnung als im Stand (breiterer Rock, Schürze ohne Flecken). Vor dem Zeigen Stand und Gestenbild übereinanderlegen und alles, was sich nicht bewegen soll, aus dem Stand übernehmen.
 - **Füße nicht als Polygon nachzeichnen.** Ein gezeichneter Spitzfuß las sich nicht als Fuß. Besser den vorhandenen Fuß ums Sprunggelenk drehen (8-fach vergrößert, Mitte abtasten), Innenlinien durch Haut ersetzen und den Umriss neu ziehen (`_drehen` in `stufe_c_welt2.py`). Gemini änderte den Fuß bei „nur den Fuß ändern“ gar nicht.
+
+## 28. Stufe C, Welt 3, 4, Finale und übergreifend, Cloud-Teil (14. Dezember 2026)
+
+- **Erst sortieren, dann flicken.** Von rund 150 Funden in Welt 3, 4 und Finale war nur gut ein Drittel per Pixel lösbar (Bildfolge, Teile aus dem Stand, Farben, Startpunkte). Wo ein Gegenstand die Hand wechselt, eine Zwischenpose fehlt oder ein Bild ganz anders gezeichnet ist (Kommissar, Zappmann), gleich auf die Gemini-Liste setzen statt zu flicken.
+- **Unterkörper aus dem Stand** ist bei Gesten, in denen nur Arme und Kopf arbeiten, der schnellste saubere Fix (Oma, Zeldina, Mutter, Modell 08/15): Zeile festlegen, ab der alles aus dem Standbild kommt, und am GIF prüfen, dass die Naht nicht springt.
+- **Startpunkte zusammen mit den Szenen ändern.** `tools/godot_raeume.py` schreibt nur `game/daten/raeume/*.json`; der Startmarker steht zusätzlich in `room_<id>.tscn`. Der Bau mit `--cq-bauen` schreibt dabei viele Standard-Eigenschaften in die Szene, darum nur die `position` des Markers `Start` ändern. Danach Raumbild im Spiel ansehen: Die Kamera folgt Max, der Ausschnitt verschiebt sich mit.
+- **GDScript-Fehler fängt `alles_pruefen.py` nicht.** gdformat und gdlint waren grün, Godot brach trotzdem ab („Cannot infer the type of x“ bei `for dx in [...]`, und `Props/Background` ist ein PopochiuProp, kein Sprite2D). Nach jeder .gd-Änderung `tools/godot_tests.py` oder den Bildschirmtest laufen lassen.
+- **Ein Icon mit heller Kontur ist nicht immer ein Fehler.** Die Sonnenbrille mit dunkler Außenkontur verschmolz zu einem Fleck; vorher in Inventargröße ansehen, dann entscheiden.
+- **Gewachsene Bögen brauchen „spalten“.** `anhaengen()` hängt bei vollem Bogen eine Zeile an, schrieb aber `spalten` nicht in die JSON. `cq_figur.gd` rechnete dann alle Bilder in eine Zeile und zeigte 14 Figuren doppelt übereinander (Nebet, Schreiber, Schwan, Klon u. a., seit PR 131/132 auf main). `Bogen.speichern()` setzt `spalten` jetzt selbst. Beim Prüfen im Raum nach jedem neuen Bild auf doppelte Figuren achten; lokal nach Bildänderungen `godot --headless --path game --import`, sonst zeigt Godot die alte Textur.

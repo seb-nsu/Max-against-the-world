@@ -1,6 +1,6 @@
 {
  "bild": [
-  66,
+  114,
   217
  ],
  "animationen": {
@@ -55,6 +55,26 @@
    "bilder": 4,
    "ms": 140,
    "schleife": true
+  },
+  "akte": {
+   "von": 14,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
   }
- }
+ },
+ "spalten": 14
 }

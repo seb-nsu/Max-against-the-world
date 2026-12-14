@@ -100,9 +100,22 @@ class Seitengang:
         self.st = st
         self.H, self.W = st.shape[:2]
         self.rumpf = self._rumpf()
-        sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
-        sch = st[sy0:sy1, sx0:sx1].copy()
-        if "maske" in k["schuh"]:        # nur Pixel innerhalb des Polygons gehören zum Schuh (Hosensaum liegt darüber)
+        if "muster" in k["schuh"]:
+            # Schuh als eigene Pixelzeichnung (Spitze rechts), Punkte in Musterkoordinaten
+            mu = k["schuh"]["muster"]
+            zeilen = mu["zeilen"]
+            st_ = np.zeros((len(zeilen), max(len(z) for z in zeilen), 4), np.uint8)
+            for y_, z in enumerate(zeilen):
+                for x_, ch in enumerate(z):
+                    if ch in mu["farben"]:
+                        st_[y_, x_] = list(mu["farben"][ch]) + [255]
+            k["schuh"]["feld"] = [0, st_.shape[0], 0, st_.shape[1]]
+            sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
+            sch = st_
+        else:
+            sy0, sy1, sx0, sx1 = k["schuh"]["feld"]
+            sch = st[sy0:sy1, sx0:sx1].copy()
+        if "maske" in k["schuh"] and "muster" not in k["schuh"]:        # nur Pixel innerhalb des Polygons gehören zum Schuh (Hosensaum liegt darüber)
             from PIL import ImageDraw
             maske = Image.new("L", (self.W, self.H), 0)
             ImageDraw.Draw(maske).polygon([tuple(q) for q in k["schuh"]["maske"]], fill=1)
@@ -160,12 +173,47 @@ class Seitengang:
         in1 = (t1 >= -6) & (t1 <= L1) & (np.abs(s1) <= b1 / 2)
         knie = (cx - kx) ** 2 + (cy - ky) ** 2 <= (b_un / 2) ** 2
         m = in1 | in2 | knie
-        img = np.zeros((H, W, 4), np.uint8)
-        img[m] = P["hose"]
         # Teil je Pixel: Unterschenkel, wo t2 >= 0 (unterhalb des Knies), sonst Oberschenkel
         unten = (t2 >= -0.5) & m
         s = np.where(unten, s2, s1)
         b = np.where(unten, b2, b1)
+        if k.get("rund"):
+            # Weiche Hose (Opa, Sebastian 14.12.): Beinachse als Bogen durch Hüfte, Knie und Knöchel statt zweier
+            # Strecken; Querabstand und Länge je Pixel zum nächsten Punkt des Bogens
+            Cx, Cy = 2 * kx - (hx + ax) / 2, 2 * ky - (hy + ay) / 2
+            tt = np.linspace(0, 1, 96)
+            bx = (1 - tt) ** 2 * hx + 2 * (1 - tt) * tt * Cx + tt ** 2 * ax
+            by = (1 - tt) ** 2 * hy + 2 * (1 - tt) * tt * Cy + tt ** 2 * ay
+            tx, ty = np.gradient(bx), np.gradient(by)
+            tl = np.hypot(tx, ty)
+            tx, ty = tx / tl, ty / tl
+            bogen = np.concatenate([[0], np.cumsum(np.hypot(np.diff(bx), np.diff(by)))])
+            L = bogen[-1]
+            dx_ = cx[..., None] - bx
+            dy_ = cy[..., None] - by
+            j = np.argmin(dx_ ** 2 + dy_ ** 2, axis=-1)
+            ddx, ddy = np.take_along_axis(dx_, j[..., None], -1)[..., 0], np.take_along_axis(dy_, j[..., None], -1)[..., 0]
+            vor = ddx * tx[j] + ddy * ty[j]
+            s = -(ddx * ty[j] - ddy * tx[j])
+            tlen = bogen[j] + vor
+            L1 = L * k["ober"] / (k["ober"] + k["unter"])
+            L2 = L - L1
+            t2 = tlen - L1
+            b1 = b_ob + (b_un - b_ob) * np.clip(tlen / L1, 0, 1)
+            b2 = np.where(t2 > L2 - um_len, b_um, b_un)
+            unten = t2 >= 0
+            b = np.where(unten, b2, b1)
+            # Saum wie im Stand: reicht "saum_tiefer" px über den Knöchel und weitet sich nach hinten glockig
+            # um bis zu "saum_glocke" px (Mitte verschiebt sich, damit nur die Hinterkante wandert)
+            tief = k.get("saum_tiefer", 0)
+            frac = np.clip((t2 - (L2 - um_len)) / max(um_len + tief, 1), 0, 1) * unten
+            gl = k.get("saum_glocke", 0) * frac ** 1.5
+            b = b + gl
+            s = s - gl / 2           # s positiv = hinten (links)
+            m = (tlen >= -6) & (tlen <= L + 0.5 + tief * np.clip(0.5 + s / b, 0, 1)) & (np.abs(s) <= b / 2)   # hinten tiefer
+            unten &= m
+        img = np.zeros((H, W, 4), np.uint8)
+        img[m] = P["hose"]
         hinten = -s + b / 2           # Abstand zur Hinterkante
         vorn = s + b / 2              # Abstand zur Vorderkante
         if "profil_hinten" in k:
@@ -179,6 +227,10 @@ class Seitengang:
                 if k.get("umschlag_hinten"):
                     for j, f in enumerate(k["umschlag_hinten"]):
                         img[um & (hinten >= j) & (hinten < j + 1)] = P[f]
+                if k.get("saum_falte"):
+                    # gestrichelte Faltenlinie am oberen Saumrand (wie im alten Gang)
+                    falte = um & (t2 <= L2 - um_len + 1) & (hinten >= 2) & (vorn >= 2) & ((xx // 2) % 3 != 2)
+                    img[falte] = P["linie"]
         else:
             # Naht hinten (Linie im Abstand naht_hinten) und Schattenlinie vorn
             nh = k["naht_hinten"]
@@ -299,7 +351,57 @@ class Seitengang:
             r[bob:] = 0
         sel = r[..., 3] > 0
         out[sel] = r[sel]
+        if "arm" in k:
+            self.arm_setzen(out, pose.get("arm", 0.0), bob)
         return out, [t[5] for t in teile]
+
+    def arm_setzen(self, out, faktor, bob):
+        """Hängender Arm (Polygon "arm.polygon" aus dem Stand) pendelt: Zeilen ab "arm.oben" werden nach unten
+        zunehmend verschoben (Scherung, unterste Zeile um faktor × "arm.ausschlag" px), danach wird sein Rand zur
+        Umgebung wieder mit der Umrissfarbe geschlossen."""
+        from PIL import ImageDraw
+        a = self.k["arm"]
+        if "zeilen" in a:
+            # genaue Maske je Zeile: {"y": [x0, x1]} (beide einschließlich), Pixel für Pixel aus dem Stand freigestellt
+            mm = np.zeros((self.H, self.W), bool)
+            for y, (x0, x1) in a["zeilen"].items():
+                mm[int(y), x0:x1 + 1] = True
+        else:
+            maske = Image.new("L", (self.W, self.H), 0)
+            ImageDraw.Draw(maske).polygon([tuple(q) for q in a["polygon"]], fill=1)
+            mm = np.array(maske, bool)
+        mm &= self.st[..., 3] > 0
+        ys = np.nonzero(mm.any(1))[0]
+        y0, y1 = a["oben"], ys.max()
+        teil = np.zeros_like(self.st)
+        tm = np.zeros(mm.shape, bool)
+        for y in ys:
+            if a.get("starr"):
+                # Hand als festes Stück (Opa, Sebastian 14.12.: gescherte Hand wirkte gummiartig): Finger ab Zeile
+                # "starr_ab" verschieben sich ganz, an den Umkehrpunkten des Pendels etwas höher (Kreisbogen um die
+                # Schulter); der Handrücken darüber bleibt oben am Jackensaum und folgt nach unten der Hand (Handgelenk)
+                sa = a.get("starr_ab", y0)
+                anteil = 1.0 if y >= sa else max(0.0, (y - y0) / max(sa - y0, 1))
+                dx = int(round(faktor * a["ausschlag"] * anteil))
+                dy = -int(round(abs(faktor) * a.get("heben", 0))) if y >= sa else 0
+            else:
+                dx = int(round(faktor * a["ausschlag"] * max(0.0, (y - y0) / (y1 - y0))))
+                dy = 0
+            xs = np.nonzero(mm[y])[0]
+            yy = y + bob + dy
+            if not (0 <= yy < self.H) or yy < y0 + bob:     # kommt unter dem Jackensaum hervor
+                continue
+            teil[yy, xs + dx] = self.st[y, xs]
+            tm[yy, xs + dx] = True
+        um = np.array(self.k["farben"]["umriss"] + [255], np.uint8)
+        kreuz = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+        # Rand nur dort schließen, wo neben der Hand nichts liegt (über der Hose bleibt sie wie im Stand offen)
+        leer = (out[..., 3] == 0) & ~tm
+        rand = tm & ndimage.binary_dilation(leer, structure=kreuz)
+        rand[: a.get("rand_ab", 0) + bob] = False
+        hell = teil[..., :3].astype(int).sum(-1) > 300
+        teil[rand & hell] = um
+        out[tm] = teil[tm]
 
 
 def posen_aus_bahn(sg):
@@ -351,7 +453,12 @@ def posen_aus_bahn(sg):
         return int(round(bob_k[i] * (1 - u) + bob_k[(i + 1) % 4] * u))
 
     n = b["bilder"]
-    return [{"bob": bob(8.0 * i / n), "nah": fuss(8.0 * i / n), "fern": fuss(8.0 * i / n + 4.0)} for i in range(n)]
+    arm_phase = b.get("arm_phase", 4.0)       # Arm vorn, wenn das nahe Bein hinten ist (Gegenschwung)
+    def arm(p):
+        return math.cos(2 * math.pi * (p - arm_phase) / 8.0)
+
+    return [{"bob": bob(8.0 * i / n), "nah": fuss(8.0 * i / n), "fern": fuss(8.0 * i / n + 4.0), "arm": arm(8.0 * i / n)}
+            for i in range(n)]
 
 
 def main():
