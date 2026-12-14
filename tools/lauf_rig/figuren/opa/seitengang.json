@@ -3,7 +3,7 @@
  "rumpf_bis": 133,
  "rumpf_rechts_bis": [],
  "huefte": [
-  91,
+  88,
   128
  ],
  "huefte_fern_dx": -2,
@@ -271,6 +271,14 @@
  },
  "arm": {
   "zeilen": {
+   "135": [
+    82,
+    93
+   ],
+   "136": [
+    82,
+    93
+   ],
    "137": [
     82,
     93
@@ -356,13 +364,32 @@
     90
    ]
   },
-  "oben": 137,
+  "oben": 135,
   "starr": true,
   "ausschlag": 3,
-  "heben": 1
+  "heben": 0,
+  "starr_ab": 135
  },
  "rund": true,
  "saum_tiefer": 2,
  "saum_glocke": 2,
- "saum_falte": true
+ "saum_falte": true,
+ "rumpf_dazu": [
+  [
+   76,
+   134
+  ],
+  [
+   96,
+   134
+  ],
+  [
+   96,
+   136
+  ],
+  [
+   76,
+   136
+  ]
+ ]
 }

@@ -377,10 +377,13 @@ class Seitengang:
         tm = np.zeros(mm.shape, bool)
         for y in ys:
             if a.get("starr"):
-                # Hand als festes Stück (Opa, Sebastian 14.12.: gescherte Hand wirkte gummiartig): ganze Hand
-                # verschiebt sich, an den Umkehrpunkten des Pendels etwas höher (Kreisbogen um die Schulter)
-                dx = int(round(faktor * a["ausschlag"]))
-                dy = -int(round(abs(faktor) * a.get("heben", 0)))
+                # Hand als festes Stück (Opa, Sebastian 14.12.: gescherte Hand wirkte gummiartig): Finger ab Zeile
+                # "starr_ab" verschieben sich ganz, an den Umkehrpunkten des Pendels etwas höher (Kreisbogen um die
+                # Schulter); der Handrücken darüber bleibt oben am Jackensaum und folgt nach unten der Hand (Handgelenk)
+                sa = a.get("starr_ab", y0)
+                anteil = 1.0 if y >= sa else max(0.0, (y - y0) / max(sa - y0, 1))
+                dx = int(round(faktor * a["ausschlag"] * anteil))
+                dy = -int(round(abs(faktor) * a.get("heben", 0))) if y >= sa else 0
             else:
                 dx = int(round(faktor * a["ausschlag"] * max(0.0, (y - y0) / (y1 - y0))))
                 dy = 0
