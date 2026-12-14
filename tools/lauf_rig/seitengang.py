@@ -299,7 +299,40 @@ class Seitengang:
             r[bob:] = 0
         sel = r[..., 3] > 0
         out[sel] = r[sel]
+        if "arm" in k:
+            self.arm_setzen(out, pose.get("arm", 0.0), bob)
         return out, [t[5] for t in teile]
+
+    def arm_setzen(self, out, faktor, bob):
+        """Hängender Arm (Polygon "arm.polygon" aus dem Stand) pendelt: Zeilen ab "arm.oben" werden nach unten
+        zunehmend verschoben (Scherung, unterste Zeile um faktor × "arm.ausschlag" px), danach wird sein Rand zur
+        Umgebung wieder mit der Umrissfarbe geschlossen."""
+        from PIL import ImageDraw
+        a = self.k["arm"]
+        maske = Image.new("L", (self.W, self.H), 0)
+        ImageDraw.Draw(maske).polygon([tuple(q) for q in a["polygon"]], fill=1)
+        mm = np.array(maske, bool) & (self.st[..., 3] > 0)
+        ys = np.nonzero(mm.any(1))[0]
+        y0, y1 = a["oben"], ys.max()
+        teil = np.zeros_like(self.st)
+        tm = np.zeros(mm.shape, bool)
+        for y in ys:
+            dx = int(round(faktor * a["ausschlag"] * max(0.0, (y - y0) / (y1 - y0))))
+            xs = np.nonzero(mm[y])[0]
+            yy = y + bob
+            if not (0 <= yy < self.H):
+                continue
+            teil[yy, xs + dx] = self.st[y, xs]
+            tm[yy, xs + dx] = True
+        um = np.array(self.k["farben"]["umriss"] + [255], np.uint8)
+        kreuz = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+        # Rand nur dort schließen, wo neben der Hand nichts liegt (über der Hose bleibt sie wie im Stand offen)
+        leer = (out[..., 3] == 0) & ~tm
+        rand = tm & ndimage.binary_dilation(leer, structure=kreuz)
+        rand[: a.get("rand_ab", 0) + bob] = False
+        hell = teil[..., :3].astype(int).sum(-1) > 300
+        teil[rand & hell] = um
+        out[tm] = teil[tm]
 
 
 def posen_aus_bahn(sg):
@@ -351,7 +384,12 @@ def posen_aus_bahn(sg):
         return int(round(bob_k[i] * (1 - u) + bob_k[(i + 1) % 4] * u))
 
     n = b["bilder"]
-    return [{"bob": bob(8.0 * i / n), "nah": fuss(8.0 * i / n), "fern": fuss(8.0 * i / n + 4.0)} for i in range(n)]
+    arm_phase = b.get("arm_phase", 4.0)       # Arm vorn, wenn das nahe Bein hinten ist (Gegenschwung)
+    def arm(p):
+        return math.cos(2 * math.pi * (p - arm_phase) / 8.0)
+
+    return [{"bob": bob(8.0 * i / n), "nah": fuss(8.0 * i / n), "fern": fuss(8.0 * i / n + 4.0), "arm": arm(8.0 * i / n)}
+            for i in range(n)]
 
 
 def main():

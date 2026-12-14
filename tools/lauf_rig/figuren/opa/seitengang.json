@@ -2,52 +2,14 @@
  "stand": "seitengang_stand.png",
  "rumpf_bis": 133,
  "rumpf_rechts_bis": [],
- "rumpf_dazu": [
-  [
-   75,
-   131
-  ],
-  [
-   86,
-   133
-  ],
-  [
-   86,
-   141
-  ],
-  [
-   97,
-   144
-  ],
-  [
-   98,
-   152
-  ],
-  [
-   95,
-   158
-  ],
-  [
-   86,
-   160
-  ],
-  [
-   78,
-   158
-  ],
-  [
-   74,
-   151
-  ]
- ],
  "huefte": [
-  96,
+  95,
   128
  ],
  "huefte_fern_dx": -2,
  "ober": 33,
  "unter": 36,
- "breite_ober": 24,
+ "breite_ober": 28,
  "breite_unter": 22,
  "breite_umschlag": 25,
  "umschlag_laenge": 6,
@@ -118,7 +80,7 @@
    208
   ],
   "spitze": [
-   116,
+   117,
    208
   ],
   "sohle": 208
@@ -229,20 +191,20 @@
  ],
  "bahn": {
   "bilder": 16,
-  "ms": 45,
+  "ms": 91,
   "schritt": 20,
   "ferse_grad": 6,
-  "spitze_grad": -14,
+  "spitze_grad": -20,
   "schwung": [
    {
-    "x": -12,
+    "x": -11,
     "hoch": 4,
-    "grad": -16
+    "grad": -20
    },
    {
-    "x": -2,
-    "hoch": 4,
-    "grad": -6
+    "x": -1,
+    "hoch": 5,
+    "grad": -8
    },
    {
     "x": 13,
@@ -251,10 +213,44 @@
    }
   ],
   "bob": [
+   3,
+   3,
    1,
-   1,
-   0,
-   0
+   1
   ]
+ },
+ "arm": {
+  "polygon": [
+   [
+    76,
+    143
+   ],
+   [
+    97,
+    144
+   ],
+   [
+    98,
+    152
+   ],
+   [
+    95,
+    158
+   ],
+   [
+    86,
+    160
+   ],
+   [
+    78,
+    158
+   ],
+   [
+    74,
+    151
+   ]
+  ],
+  "oben": 134,
+  "ausschlag": 6
  }
 }
