@@ -560,7 +560,21 @@ def nr_1024():
     n[dazu, 3] = 255
     a = n[..., 3] > 0
     n[band & a & ndimage.binary_dilation(~a, np.ones((3, 3), bool))] = umriss
+    # Sebastian 14.12.: Zehenspitze runder. Die senkrechte Kante (x 74, Zeilen 184–187) verliert ihre Ecken,
+    # die Unterkante läuft schräg aus; zwei hellbraune Pixel an der Ferse werden Hautschatten.
+    for y, x in ((184, 74), (187, 74), (188, 73), (189, 72)):
+        n[y, x] = 0
+    for y, x in ((187, 73), (188, 72)):
+        n[y, x] = umriss
+    hell = (n[..., :3] == (184, 111, 80)).all(-1)
+    hell[:165] = False
+    n[hell, :3] = (190, 74, 47)
     b.put("fuss_tippen", 2, n)
+    # Ende runder: nach dem letzten Tippen erst Bild 1 (Fuß gehoben), dann zurück in den Stand.
+    an = b.anim("fuss_tippen")
+    f = an["folge"]
+    k = len(f) - 1 - f[::-1].index(2)
+    an["folge"] = f[:k + 1] + [1, 1] + f[k + 1:]
 
 
 def nr_1047():
@@ -681,31 +695,6 @@ def nr_1038():
         s = np.roll(f1, dx, 1)
         c[unten:] = np.where(s[unten:, :, 3:] > 0, s[unten:], 0)
         b.put("talk", i, c)
-
-
-def nr_1035():
-    """Hermes, Redepose: Im Stand (idle/talk) federt Hermes im Laufschritt auf den Fußspitzen, in reden_pose stand
-    er plötzlich mit gestreckten Beinen da. Die Beine unter dem Saum kommen jetzt aus dem Stand (am Saum
-    ausgerichtet), ebenso die Saumecken der letzten drei Zeilen, wo die Redepose nichts hat."""
-    b = bogen("hermes")
-    s = b.get("idle", 0)
-
-    def blau(z):
-        return (z[..., 2].astype(int) > 150) & (z[..., 0].astype(int) < 120) & (z[..., 3] > 0)
-
-    hs = int(np.nonzero(blau(s).any(1))[0].max())
-    xs = np.nonzero(blau(s)[hs - 3:hs + 1].any(0))[0].mean()
-    for i in range(b.anim("reden_pose")["bilder"]):
-        c = b.get("reden_pose", i)
-        hc = int(np.nonzero(blau(c).any(1))[0].max())
-        xc = np.nonzero(blau(c)[hc - 3:hc + 1].any(0))[0].mean()
-        ss = np.roll(np.roll(s, hc - hs, 0), int(round(xc - xs)), 1)
-        c[hc + 1:] = ss[hc + 1:]
-        saum = np.zeros(c.shape[:2], bool)
-        saum[hc - 3:hc + 1] = True
-        m = saum & (c[..., 3] == 0) & (ss[..., 3] > 0)
-        c[m] = ss[m]
-        b.put("reden_pose", i, c)
 
 
 def nr_1030():
@@ -874,9 +863,19 @@ def nr_1053():
 def nr_1049():
     """Straßenmusiker, Lyra: In der Spielhaltung lag die Hand 1,7 s still vor den Saiten. Neues Bild: die Faust
     (Hautfläche über Zeile 63 samt Umriss, ohne Lyra-Holz) 2 px weiter über die Saiten gezogen. Im Halt von 1
-    kurz eingeschoben, das liest sich als Zupfen."""
+    kurz eingeschoben, das liest sich als Zupfen. Sebastian 14.12.: In 1 und 2 fehlten die Augen. 1 bekommt das
+    geschlossene Auge aus dem Stand (Zeilen 21–22, 1 px weiter rechts wie Braue und Nase), in 2 (Kopf im
+    Nacken) wird der 2-px-Rest zu einem geschlossenen Lid von 4 px verlängert."""
     b = bogen("strassenmusiker")
-    c = b.get("lyra", 1)
+    dunkel, umriss = (62, 39, 49, 255), (24, 20, 37, 255)
+    c = b.get("lyra", 1).copy()
+    c[21, 51] = dunkel
+    c[22, 49:52] = umriss
+    b.put("lyra", 1, c)
+    zwei = b.get("lyra", 2).copy()
+    zwei[19, 37:41] = umriss
+    zwei[18, 36] = dunkel
+    b.put("lyra", 2, zwei)
     haut = np.array([232, 183, 150])
     holz = np.array([184, 111, 80])
     box = np.zeros(c.shape[:2], bool)
@@ -927,6 +926,31 @@ def nr_1032():
         rest = mk & ~mq & (z[..., :3] == (115, 62, 57)).all(-1)
         z[rest, :3] = (62, 39, 49)
         b.put("arm_ausschuetteln", k, z)
+    # Sebastian 14.12.: „3 Hände in Bild 4“. Neben der Hand am Stab hing unter dem Kinn noch ein Hautstreifen
+    # vor dem Stab (Rest der Hand an der Schulter aus 3), und oben am Schurz lagen braune Flecken einer Hand.
+    # Streifen weg (Zeilen 107–121 rechts der Brustkante, Kopftuch bleibt), Stab dort neu durchgezogen,
+    # Halsunterkante bekommt Umriss, Schurz Zeilen 139–164 aus Bild 0.
+    z = b.get("arm_ausschuetteln", 4).copy()
+    s0 = b.get("arm_ausschuetteln", 0)
+    o = z.copy()
+    for y in range(107, 122):
+        for x in range(166, 175):
+            if z[y, x, 3] and not (z[y, x, 2] > 150 and z[y, x, 0] < 120):
+                o[y, x] = 0
+    for y in range(107, 124):
+        xc = 172 - 0.45 * (124 - y)
+        for x in range(int(xc) - 1, int(xc) + 2):
+            if not o[y, x, 3] or x >= 166:
+                o[y, x] = z[124, 172] if abs(x - xc) < 0.8 else z[124, 171]
+    for x in range(166, 176):
+        for y in range(100, 110):
+            if o[y, x, 3] and not o[y + 1, x, 3] and not (o[y, x, 2] > 150 and o[y, x, 0] < 120):
+                o[y, x, :3] = (62, 39, 49)
+    for y in range(139, 165):
+        for x in range(146, 169):
+            if o[y, x, 3] and s0[y, x, 3]:
+                o[y, x] = s0[y, x]
+    b.put("arm_ausschuetteln", 4, o)
 
 
 def nr_1045():
