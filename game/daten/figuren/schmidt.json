@@ -64,8 +64,8 @@
    ]
   },
   "brille_ab": {
-   "von": 8,
-   "bilder": 5,
+   "von": 44,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -86,11 +86,11 @@
     4,
     4,
     4,
-    4,
-    4,
-    4,
-    4,
-    4
+    5,
+    5,
+    5,
+    5,
+    5
    ]
   },
   "fliege": {

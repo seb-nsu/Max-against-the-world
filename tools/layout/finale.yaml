@@ -22,7 +22,7 @@ supermarkt:
   - [632, 356]
   - [8, 356]
   marker:
-    start: [160, 320]
+    start: [235, 320]   # Stufe C 156: am Rand des warmen Lichtkegels
   hotspots:
     aufsteller_mit_milch_sonderangebot:
       rect: [200, 188, 60, 80]
