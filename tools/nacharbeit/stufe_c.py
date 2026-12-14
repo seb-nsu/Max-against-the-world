@@ -51,6 +51,10 @@ class Bogen:
         return self.d["animationen"][an]
 
     def speichern(self):
+        # Mehrzeilige Bögen brauchen „spalten“, sonst rechnet cq_figur.gd alle Bilder in eine Zeile und zeigt die
+        # Figur doppelt hoch (seit anhaengen() Bögen um eine Zeile wachsen lässt, Fund 14.12.)
+        if self.im.shape[0] > self.H:
+            self.d["spalten"] = self.sp
         if not np.array_equal(self.im, self.orig):
             Image.fromarray(self.im).save(R / "game/grafik/figuren" / f"{self.fid}.png", optimize=True)
         (R / "game/daten/figuren" / f"{self.fid}.json").write_text(
