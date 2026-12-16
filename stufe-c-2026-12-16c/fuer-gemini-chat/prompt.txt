@@ -1,0 +1,18 @@
+Für Sebastians Gemini-Chat (kostenlos). Beide Bilder hochladen: bild1_leonidas.png, bild2_posen.png.
+
+=== Prompt 1: Laufzyklus als Bildbogen (empfohlen) ===
+
+Image 1 shows my game character as pixel-art sprites: a stocky bald man with a white crest on a bronze head, black beard, light-blue tracksuit jacket with white double stripes on the sleeves, white undershirt, whistle on a cord, blue tracksuit trousers with white double stripes, brown sandals. Image 2 is a pose mannequin with the 8 poses of one complete running cycle.
+
+Draw a pixel-art sprite sheet: ONE horizontal row of exactly 8 figures of the character from image 1, in exactly his pixel-art style, palette, outline and proportions, each posed EXACTLY like the mannequin above it in image 2 (same order left to right, same limb angles, same knee and elbow bends, same short stride, same foot positions). His look comes from image 1, his arm and leg positions come only from image 2.
+
+Colour code of the mannequin: LIGHT blue limbs with a white line = his NEAR arm and NEAR leg (viewer's side), draw them bright light blue with the white double stripes visible, in front of the torso. DARK navy limbs = his FAR arm and FAR leg, draw them in a darker blue, partly hidden behind the torso. In poses 3, 4, 5 and 6 the striped near arm swings FORWARD across the chest with the fist near the chin. The arm forward is always the opposite side of the leg forward.
+
+Running to the right, pure side profile, facing right, fists clenched, determined face, body leaning slightly forward. All figures the same size; standing feet on one common ground line; the figures in poses 4 and 8 float slightly above it. Each figure in its own column with clear empty space between the columns. Flat solid magenta #FF00FF background, no mannequin lines, no text, no shadows, no frame borders.
+
+--- Nachfassen, falls ein Bild falsch ist (im selben Chat) ---
+Keep all poses exactly as they are except pose N. In pose N the [dark / light striped] leg must be in front and the [light striped / dark] arm must be forward, exactly like mannequin N in image 2. Change only that figure.
+
+=== Prompt 2: als Video (falls Gemini Video kann; ich schneide daraus die Bilder) ===
+
+Animate this pixel-art character (image 1, the running figure on the right) running in place to the right in a seamless loop, side view, camera fixed, flat magenta background, no camera movement, no background change. A real running cycle: legs and arms alternate, the left arm swings forward when the right leg is forward and vice versa, short quick steps, slight up and down bounce. Keep the pixel-art style, the white crest, the light-blue tracksuit with white double stripes and the sandals. 2 seconds.

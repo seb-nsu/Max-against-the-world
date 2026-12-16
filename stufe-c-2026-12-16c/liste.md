@@ -91,3 +91,15 @@ Sebastian: „die weggehen animation ist irgendwie noch nicht richtig“. Nachge
 4. Bleibt: Bild 3 und 4 ähneln sich (kurzes Stocken), Bild 5 hat einen etwas kleineren Kopf.
 
 Neue Dateien: `hilfen/losrennen_8_bogen_v2.png` (zum Einbau), `hilfen/lauf_260.gif`, `hilfen/lauf_520.gif`, `hilfen/montage2.py`.
+
+## Aus Sebastians Gemini-Chat (16.12., 15:39, kostenlos) – derzeit beste Fassung
+
+`aus-gemini-chat/Gemini_Generated_Gif_d3d63dca68bc4e19.gif`: 30 Bilder, 640×360, 100 ms, Lauf auf der Stelle,
+Kopf steht fest. Ein Zyklus dauert 10 Bilder (Bild 10–19, Bild 20 ≈ Bild 10). Arme und Beine wechseln richtig;
+der Oberkörper dreht dabei leicht zwischen Profil und Dreiviertel.
+
+Daraus `aus-gemini-chat/gemini_chat_10_bogen.png`: 10 Zellen 198×223, Faktor 0,64, Magenta entfernt, Farben auf die
+Palette der bisherigen Laufbilder (17–20) gesetzt. Das Standbein wandert ~27 px je Bild → **passt zu ~265 px/s bei
+100 ms**, die Füße rutschen also bei den eingestellten 260 px/s kaum. Für den Einbau: `losrennen` auf 10 Bilder,
+100 ms, `schritt_px` ≈ 260 (ein Zyklus = 1,0 s). Vorschau: `gemini_chat_10_stand.gif` (auf der Stelle, 2×),
+`gemini_chat_lauf_100ms.gif` (über Boden, 265 px/s), `gemini_chat_lauf_260.gif`. Skript: `gifbau.py`.
