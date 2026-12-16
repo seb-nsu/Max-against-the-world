@@ -541,8 +541,12 @@ def nr_1047():
     an["folge"] = [0, 0, o, o] + halt + [o, o, 0, 0]
     # Stift kauen: dort führt die nahe Hand den Stift zum Mund. Eigenes Zwischenbild (Gemini, 16.12.): dieselbe Hand
     # holt den Stift hinterm Ohr hervor. Oberkörper auf die Kopfhöhe des Stands gestaucht, ab Zeile 118 der Stand.
-    (z,) = anhaengen(b, "stift_kauen", [quelle("1047_schreiber_ohr_kauen")])
-    b.anim("stift_kauen")["folge"] = [0, 0, 0, z, z] + [1] * 14 + [z, z, 0, 0, 0]
+    # Sebastian 16.12. mittags: Am Mund hielt dann doch die andere Hand den Stift. Bild 1 neu (Gemini): dieselbe nahe
+    # Hand hält das Stiftende zwischen den Lippen; dazu ein Zwischenbild mit dem Stift vor der Wange. Weg hin und
+    # zurück: Ohr → Wange → Mund. Oberkörper beider Bilder auf die Kopfhöhe des Stands, ab Zeile 118 der Stand.
+    b.put("stift_kauen", 1, quelle("1047_stift_kauen_nah"))
+    z, w = anhaengen(b, "stift_kauen", [quelle("1047_schreiber_ohr_kauen"), quelle("1047_stift_wange")])
+    b.anim("stift_kauen")["folge"] = [0, 0, 0, z, z, w, w] + [1] * 12 + [w, w, z, z, 0, 0, 0]
 
 
 def nr_1042():
@@ -796,10 +800,16 @@ def nr_1040():
     b.anim("ruehren")["folge"] = [0, 0, 0, 1, 1, 1, h, h]
     # Übergang zum Teig kneten (Gemini, 16.12.): Löffel in den Schürzengurt, ferne Hand greift vor (Z1); beide Hände
     # am Teig (Z2). Dann wie gezeichnet weiter.
-    z1, z2 = anhaengen(b, "teig_kneten", [quelle("1040_loeffel_gurt"), quelle("1040_teig_greifen")])
+    # Sebastian 16.12. mittags: Der Teig verschwand am Ende einfach, der Löffel sprang in die Hand. Neues Bild
+    # (Gemini): beide Hände tief vor den Hüften, der Teig sinkt in den Kochtopf vor ihr (im Raum hinter dem Topfrand).
+    # Hin: Löffel in den Gurt → Teig aus dem Topf → heben; zurück: Teig in den Topf → Löffel aus dem Gurt.
+    z1, z2, t = anhaengen(b, "teig_kneten", [quelle("1040_loeffel_gurt"), quelle("1040_teig_greifen"),
+                                             quelle("1040_teig_senken")])
     f = b.anim("teig_kneten")["folge"]
     k = f.index(1)
-    b.anim("teig_kneten")["folge"] = f[:k] + [z1, z1, z2, z2] + f[k:]
+    while f and f[-1] == 0:
+        f = f[:-1]
+    b.anim("teig_kneten")["folge"] = f[:k] + [z1, z1, t, t, z2, z2] + f[k:] + [z2, t, t, t, z1, z1, 0, 0]
 
 
 def nr_1053():
@@ -961,10 +971,63 @@ def _tiro_tafel(b):
 def nr_1052():
     """Zeremonienmeister, Federkrone: In 1 stand der Stab frei und die Rolle war weg. Neu (Gemini, 16.12.): Stab
     lehnt an der Schulter, Rolle unter den Arm geklemmt, beide Hände an der Krone."""
-    bogen("zeremonienmeister").put("federkrone", 1, quelle("1052_krone_stab_schulter"))
+    b = bogen("zeremonienmeister")
+    b.put("federkrone", 1, _rolle_in_scharpe(quelle("1052_krone_stab_schulter")))
+
+
+def _rolle_in_scharpe(k):
+    """Sebastian 16.12.: Mit beiden Armen oben schwebte die Rolle unter der Achsel. Die Rolle (Zeilen 75–85, x 19–32)
+    steckt jetzt hinten in der Schärpe (24 tiefer, 20 weiter rechts); wo ihr vorderes Ende vor der Brust lag
+    (Zeilen 80–92, x 28–46), wird Gewand daraus: Weiß, Grau am Rand, Umriss außen, Stab und sein Umriss bleiben."""
+    gold_f, dunkel, weiss, grau = (254, 174, 52), (62, 39, 49), (255, 255, 255), (192, 203, 220)
+    k = k.copy()
+    rolle = np.zeros(k.shape[:2], bool)
+    rolle[75:86, 19:33] = True
+    rolle &= k[..., 3] > 0
+    teil = k.copy()
+    k[rolle] = 0
+    gold = (k[..., :3] == gold_f).all(-1)
+    nahe = ndimage.binary_dilation(gold, np.ones((3, 3), bool))
+    for y in range(80, 93):
+        for x in range(28, 47):
+            if not k[y, x, 3] or gold[y, x]:
+                continue
+            c = tuple(int(v) for v in k[y, x, :3])
+            if c == dunkel and nahe[y, x]:
+                continue
+            if x < 33 and y < 87 and c in ((44, 232, 245), dunkel, grau):
+                k[y, x] = 0
+                continue
+            k[y, x, :3] = weiss
+    a = k[..., 3] > 0
+    rand2 = ~ndimage.binary_erosion(a, np.ones((5, 5), bool))
+    rand1 = ~ndimage.binary_erosion(a, np.ones((3, 3), bool))
+    for y in range(80, 93):
+        for x in range(28, 47):
+            if a[y, x] and rand2[y, x] and tuple(int(v) for v in k[y, x, :3]) == weiss:
+                k[y, x, :3] = grau
+            if a[y, x] and rand1[y, x] and not gold[y, x]:
+                k[y, x, :3] = dunkel
+    for y in range(76, 94):
+        xs = np.nonzero(a[y, 14:60])[0]
+        if len(xs):
+            k[y, 14 + xs[0], :3] = dunkel
+    for y, x in zip(*np.nonzero(rolle)):
+        k[y + 24, x + 20] = teil[y, x]
+    return k
 
 
 def nr_1065():
     """Nebet, Mehl wischen: In 1 lagen Hand und Löffel übereinander. Neu (Gemini aus Bild 0 und 2, 16.12.): ferne
     Hand hält den Löffel aufrecht, nahe Hand steigt zur Wange."""
-    bogen("nebet").put("mehl_wischen", 1, quelle("1065_mehl_wischen_1"))
+    b = bogen("nebet")
+    b.put("mehl_wischen", 1, quelle("1065_mehl_wischen_1"))
+    # Sebastian 16.12.: Der Löffel in der Hand war gelb wie die Schürze, der im Gurt beim Teig kneten ist aus
+    # braunem Holz. Stiel (Schürzengelb rechts der Schürze, x ab 96) in 1 und 2 auf das Holzbraun.
+    for k in (1, 2):
+        c = b.get("mehl_wischen", k).copy()
+        m = np.zeros(c.shape[:2], bool)
+        m[38:100, 96:140] = True
+        m &= (c[..., :3] == (254, 174, 52)).all(-1)
+        c[m, :3] = (215, 118, 67)
+        b.put("mehl_wischen", k, c)
