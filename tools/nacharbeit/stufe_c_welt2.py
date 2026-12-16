@@ -1094,6 +1094,31 @@ def nr_1010():
         b.put("rueckwaerts", len(neu) - 1 - i, c)
 
 
+def nr_1022():
+    """Leonidas, losrennen (Nr 1022/1023; Sebastian 16.12.: „das rechte Bein ist immer vorne und links immer hinten“,
+    „die arme gehen auch nicht mit“): Die vier gemalten Bilder hatten immer denselben Arm und dasselbe Bein vorn.
+    Lauf-Rig- und Seitengang-Beine unter dem gemalten Rumpf hat Sebastian verworfen. Neu: ein ganzer Laufzyklus aus
+    Sebastians Gemini-GIF (Chat, 16.12.), ein Durchgang mit 10 Bildern, auf Spielgröße (0,64) und die Farben der alten
+    Laufbilder gebracht (quellen/stufe_c/1022_losrennen.png). Hier: Fußlinie auf Zeile 222 (alle Bilder 3 px tiefer,
+    das Wippen bleibt) und Außenkante in der Umrissfarbe wie bei den gemalten Bildern. 100 ms, 260 px/s."""
+    q = quelle("1022_losrennen")
+    b = bogen("leonidas")
+    H, W = b.H, b.W
+    bilder = []
+    for i in range(q.shape[1] // W):
+        c = np.zeros((H, W, 4), np.uint8)
+        c[3:] = q[:H - 3, i * W:(i + 1) * W]
+        m = c[..., 3] > 0
+        rand = m & ndimage.binary_dilation(~m, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
+        c[rand, :3] = (24, 20, 37)
+        bilder.append(c)
+    a = b.anim("losrennen")
+    for i in range(a["bilder"]):
+        b.put("losrennen", i, bilder[i])
+    anhaengen(b, "losrennen", bilder[a["bilder"]:])
+    b.anim("losrennen")["ms"] = 100
+
+
 def _stab_linie(c, holz):
     """Mittellinie des Fährmann-Stabs x = a*y + b aus den Zeilen unter der Hand (100–188, rechter Holzlauf)."""
     ys, xs = [], []

@@ -53,7 +53,8 @@ FEST = {
                           "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
                           "Pantoffeln nicht sauber"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
-    ("leonidas", "losrennen"): (208, "im Spiel geprüft: 260 px/s, Füße halten (Flugphase)"),
+    ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
+                                                "Standbein wandert ~27 px je Bild"),
     ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
