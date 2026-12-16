@@ -19,3 +19,13 @@ END POSE: image C (sunglasses off, held in front of her face); do not draw that 
 ```
 
 Rückgabe: Rohbild(er) + kurze Notiz nach `rueckgabe-touristin-1001/` auf diesem Zweig, Kosten in `docs/ki-protokoll.csv` im PC-Klon (uncommittet lassen wie bisher).
+
+## Nachtrag 2: Übergabe des Fächers (eine Pose)
+
+Problem in Bogen 3: In Z hält die quer über der Brust liegende Hand den zugeklappten Fächer, in P1 hängt er plötzlich an der ANDEREN Hand an der Hüfte. Es fehlt die Übergabe.
+Anhängen: A (Konzeptblatt wie vorhin), `Z_x8.png` (Bild Z), `P1_x8.png` (Bild P1, eingebaute Fassung). Im selben Chat wie Bogen 3, falls noch offen, sonst neu.
+
+```text
+Draw ONE single pose of the tourist woman, exactly halfway between image Z and image P1, same pixel-art style, size, colors, feet, baseline and head as image Z. The arm that lies across her chest in image Z (holding the folded fan) has moved down to her right hip, still holding the folded closed fan by its thin dark cord. Her other hand has come out of the purple wrap at her right side, at hip height, and grabs the same cord just below it, so both hands touch the cord at the hip. The amphora stays tucked under her arm exactly as in image P1. Sunglasses on her face. Exactly TWO arms and TWO hands. Solid flat magenta #ff00ff background.
+```
+Kosten: 1 Bild + höchstens 1 Wiederholung, Grenze 0,25 $. Rückgabe nach `rueckgabe-touristin-1001/` (`touristin_uebergabe_<n>.png`, notiz.md ergänzen).
