@@ -75,3 +75,19 @@ haben funktioniert.
   and the OTHER leg forward …“
 - Einzelbearbeitung (B1_einzel_pro_2, B3_einzel_pro_3): „Keep the head, torso, jacket, both ARMS … Change only the legs
   into the CONTACT/PUSH-OFF pose: …“
+
+## Nachbesserung v2 (16.12., 15:45, ohne neue KI-Kosten)
+
+Sebastian: „die weggehen animation ist irgendwie noch nicht richtig“. Nachgemessen:
+
+1. **Füße rutschen.** Das Standbein wandert in den Bildern 0→2 (und 4→6) im Bild um ~104 px nach hinten, also in 0,2 s.
+   Damit der Fuß am Boden stehen bleibt, braucht die Figur ~520 px/s. Bei den eingestellten 260 px/s (schritt_px 208)
+   gleitet jeder Fuß pro Schritt ~50 px nach hinten weg – wirkt wie Laufband. Vergleich: `hilfen/lauf_260.gif` und
+   `hilfen/lauf_520.gif`. Empfehlung: `schritt_px` ≈ 416 (520 px/s) oder die Schrittweite der Bilder halbieren.
+2. **Kopf springt seitlich** um bis zu 23 px zwischen den Bildern (v1). v2 setzt den Helmbusch in jedem Bild auf dieselbe x-Stelle.
+3. **Größe und Wippen unregelmäßig** (v1: Bild 7 um 15 px größer, Bild 5 = Abfedern höher als Kontakt).
+   v2 skaliert auf feste Höhen: Kontakt/Abdruck 202, Abfedern 194/196, Flug 202 und 5 px angehoben →
+   Kopf-Oberkante 17, 25, 17, 12, 17, 23, 17, 12 (gleichmäßiges Auf und Ab).
+4. Bleibt: Bild 3 und 4 ähneln sich (kurzes Stocken), Bild 5 hat einen etwas kleineren Kopf.
+
+Neue Dateien: `hilfen/losrennen_8_bogen_v2.png` (zum Einbau), `hilfen/lauf_260.gif`, `hilfen/lauf_520.gif`, `hilfen/montage2.py`.
