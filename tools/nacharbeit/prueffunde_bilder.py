@@ -16,13 +16,17 @@ from PIL import Image
 
 R = Path(__file__).resolve().parents[2]
 BASIS = "2953638e"   # main vor der Nacharbeit (PR 120)
+# Bilder, die nach BASIS von anderen Werkzeugen geändert wurden (Hafen: Tintenfisch als Gegenstand im Netz, 12.12.;
+# Stadion-Parade): für sie ist der spätere Stand die Grundlage, sonst kämen deren Änderungen wieder weg.
+STAND = {"game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png": "3de718bd",
+         "game/grafik/hintergruende/w2_bg_stadion_parade_v01.png": "3de718bd"}
 _bilder = {}
 
 
 def bild(pfad):
     """Bild aus dem Git-Stand BASIS (RGBA-Feld zum Bearbeiten), einmal je Lauf."""
     if pfad not in _bilder:
-        roh = subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:{pfad}"], capture_output=True, check=True).stdout
+        roh = subprocess.run(["git", "-C", str(R), "show", f"{STAND.get(pfad, BASIS)}:{pfad}"], capture_output=True, check=True).stdout
         im = Image.open(io.BytesIO(roh))
         _bilder[pfad] = (im.mode, np.asarray(im.convert("RGBA")).copy())
     return _bilder[pfad][1]
@@ -772,22 +776,6 @@ def nr_158():
     _ringe_weich(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 148, 48, 100, 4, innen=34)
 
 
-def nr_159():
-    """Hafen Syrakus: Der graue Tintenfisch in der Netzmulde lief links ohne Kante in die Netzfäden. Er bekommt rundum
-    eine dunkle Kontur (nur wo noch keine dunkle Linie liegt). Die Krüge haben schon durchgehende Konturen am Hals."""
-    a = bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png")
-    t = a[184:209, 252:283, :3].astype(int)
-    k = (abs(t[..., 0] - t[..., 1]) < 14) & (t[..., 2] >= t[..., 0] - 4) & (t.sum(-1) > 230) & (t.sum(-1) < 520)
-    k[:, :2] = False
-    nb = np.zeros_like(k)
-    nb[1:] |= k[:-1]
-    nb[:-1] |= k[1:]
-    nb[:, 1:] |= k[:, :-1]
-    nb[:, :-1] |= k[:, 1:]
-    rand = nb & ~k & (t.sum(-1) >= 200)
-    a[184:209, 252:283, :3][rand] = (52, 38, 34)
-
-
 def _boot_tafel(a, x0, y0, x1, y1):
     """Leere Holztafel: eingeschnitztes Bootszeichen und drei angedeutete Zeilen (kein Wort, DE und EN gleich), mittig
     auf dem Brett, dunkelste Holzfarbe, darunter eine Kante in hellem Holz."""
@@ -813,24 +801,10 @@ def _boot_tafel(a, x0, y0, x1, y1):
 
 
 def nr_204():
-    """Nildelta: rechts im Sand (x 1112–1180, y 203–258) lag eine krallenartige Kratzspur ohne Verursacher. Sie ist mit
-    dem Sand ringsum übermalt (Median 21 px, dann 9 px, auf die Farben des Ausschnitts). Die Pyramide auf der Spitze
-    bleibt (Gag). Die leeren Fährtafeln (Nildelta, Fährsteg Olympia, Hafen Syrakus) tragen jetzt einheitlich ein
-    eingeschnitztes Boot und drei angedeutete Zeilen."""
-    from scipy import ndimage
+    """Die leeren Fährtafeln (Nildelta, Fährsteg Olympia, Hafen Syrakus) tragen jetzt einheitlich ein eingeschnitztes
+    Boot und drei angedeutete Zeilen. Die Hand im Sand rechts (x 1100–1180, y 200–260, vom Prüfer als Kratzspur
+    gelesen) bleibt (Sebastian 16.12.), die Pyramide auf der Spitze auch (Gag)."""
     a = bild("game/grafik/hintergruende/w2_bg_nil_delta_v01.png")
-    for k, schwelle in ((21, 22), (9, 18)):
-        x0, y0, x1, y1 = 1112 - k, 203 - k, 1180 + k, 258 + k
-        t = a[y0:y1, x0:x1, :3].astype(int)
-        med = np.stack([ndimage.median_filter(t[..., c], size=k) for c in range(3)], -1)
-        m = np.zeros(t.shape[:2], bool)
-        m[k:-k, k:-k] = np.abs(t - med).sum(-1)[k:-k, k:-k] > schwelle
-        m = ndimage.binary_dilation(m, iterations=1)
-        m[:k], m[-k:], m[:, :k], m[:, -k:] = False, False, False, False
-        pal = np.unique(t.reshape(-1, 3), axis=0)
-        q = med[m]
-        t[m] = pal[((q[:, None, :] - pal[None]) ** 2).sum(-1).argmin(1)]
-        a[y0:y1, x0:x1, :3] = t
     _boot_tafel(a, 150, 191, 210, 231)
     _boot_tafel(bild("game/grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png"), 138, 154, 211, 199)
     _boot_tafel(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 59, 204, 123, 246)

@@ -1124,6 +1124,7 @@ def nr_1023():
         ys, xs = np.nonzero(teil)
         n[ys, xs + np.round(dx * (ys - y0) / (y1 - 1 - y0)).astype(int)] = c[ys, xs]
         b.put("losrennen", i, n)
+    _leonidas_fern_fuss()
 
 
 def _stab_linie(c, holz):
@@ -1182,3 +1183,39 @@ def nr_1021():
             _, (iy, ix) = ndimage.distance_transform_edt(~((n[..., 3] > 0) & ~m), return_indices=True)
             n[loch] = n[iy[loch], ix[loch]]
         b.put("walk", i, n)
+
+
+def _leonidas_fern_fuss():
+    """losrennen (Sebastian 16.12.: „die Füße verändern sich nicht“): Beide Sandalen waren in allen Bildern gleich
+    hell, so sah man den Beinwechsel nur an der Hose. Der Fuß am fernen (dunklen) Bein ist jetzt wie das Bein abgedunkelt
+    (Faktor 0,68). In 0–3 ist das der hintere Fuß; 4–7 haben dieselbe Kontur, dort ist es der jeweils andere."""
+    b = bogen("leonidas")
+    dunkel = [(18, 78, 137), (38, 43, 68)]
+    hell = [(0, 153, 219), (255, 255, 255), (139, 155, 180)]
+
+    def ist(c, farben):
+        f = c[..., :3].astype(int)
+        m = np.zeros(c.shape[:2], bool)
+        for q in farben:
+            m |= (f == q).all(-1)
+        return m & (c[..., 3] > 0)
+
+    fern = {}
+    for i in range(8):
+        c = b.get("losrennen", i)
+        fuss = (c[..., 3] > 0) & ~ist(c, dunkel + hell + [(24, 20, 37)])
+        fuss[:140] = False
+        lab, n = ndimage.label(fuss)
+        nd = ndimage.binary_dilation(ist(c, dunkel), iterations=4)
+        nh = ndimage.binary_dilation(ist(c, hell), iterations=4)
+        kand = sorted((int((lab == k).sum() and ((lab == k) & nd).sum() - ((lab == k) & nh).sum()), k)
+                      for k in range(1, n + 1) if (lab == k).sum() >= 15)
+        assert len(kand) == 2, f"losrennen {i}: {len(kand)} Füße"
+        if i < 4:
+            k = kand[-1][1]
+            fern[i + 4] = kand[0][1]
+        else:
+            k = fern[i]
+        m = lab == k
+        c[m, :3] = (c[m, :3] * 0.68).astype(np.uint8)
+        b.put("losrennen", i, c)
