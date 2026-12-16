@@ -16,3 +16,17 @@ an P2/P3 angleichen. Alle drei haben zwei Arme, die Brille sitzt auf, die Amphor
 Kosten: 3 Bilder à 0,07 $ = **0,21 $** (Grenze 0,80 $). Eingetragen in `docs/ki-protokoll.csv` im PC-Klon (uncommittet).
 Hinweis: Das MCP-Werkzeug meldet „Freigabe 'stufe-c-gemini' steht nicht in docs\ki-freigaben.csv“; die Zeile steht
 im Klon, das Werkzeug sucht offenbar in einem anderen `docs`-Ordner.
+
+## Nachtrag 2: Übergabe des Fächers (16.12.2026)
+
+Eine Pose zwischen Z und P1, Anhänge A (Konzeptblatt), `Z_x8.png`, `P1_x8.png`; gemini-nano-banana-2.1, 2K, 3:4 (1792x2400).
+
+| Bild | Befund |
+|---|---|
+| `touristin_uebergabe_1.png` | **genommen**: der Arm aus Z ist zur Hüfte gesunken, beide Hände halten die dunkle Schnur an der rechten Hüfte, der Fächer hängt zugeklappt darunter. Zwei Arme, zwei Hände, Brille auf, Amphore unter dem Arm. Keine Wiederholung nötig |
+
+Restmängel: Die Figur ist etwas kleiner/gedrungener als Z (andere Bildgröße), beim Pixeln auf Kopfgröße von Z skalieren.
+Der Fächer hängt knapp höher als in P1, passt als Zwischenschritt.
+
+Kosten: 1 Bild à 0,07 $ (Grenze 0,25 $), eingetragen in `docs/ki-protokoll.csv` im PC-Klon (uncommittet).
+Rohbild: `assets\max\generiert\gemini\welt-2\stufe-c-2026-12-16d\touristin_uebergabe_1.png`.
