@@ -1052,7 +1052,22 @@ func _play_talk() -> void:
 	_gang_tempo(1.0)
 	if geste_laeuft:
 		return
+	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	var vorher: String = ap.current_animation if ap != null else ""
 	super()
+	# Einleitung (Nr 1035, Hermes): Gibt es zur Redebewegung „<name>_ein“, läuft sie einmal, wenn die Figur aus
+	# einer anderen Bewegung in diese Redebewegung wechselt (Hermes holt erst die Rolle aus der Tasche)
+	if (
+		ap != null
+		and ap.current_animation != vorher
+		and ap.has_animation(ap.current_animation + "_ein")
+	):
+		var ziel: String = ap.current_animation
+		ap.play(ziel + "_ein")
+		await get_tree().create_timer(ap.get_animation(ziel + "_ein").length).timeout
+		# nur weiter, wenn inzwischen nichts anderes läuft (Satz zu Ende, Geste, Gang)
+		if is_instance_valid(self) and ap.current_animation == ziel + "_ein":
+			ap.play(ziel)
 
 
 func _play_walk(target_pos: Vector2) -> void:

@@ -1119,6 +1119,16 @@ def nr_1022():
     b.anim("losrennen")["ms"] = 100
 
 
+def nr_1035():
+    """Hermes, Übergang zu reden_pose: Im Ruhebild steht er im Laufschritt auf den Fußspitzen, in reden_pose steht er
+    plötzlich mit der Rolle in der Hand da. Neu „reden_pose_ein“: die Bilder aus „tasche“ (anhalten, in die Tasche
+    greifen, Rolle heraus) laufen einmal vor reden_pose (cq_figur.gd _play_talk spielt „<name>_ein“ beim Wechsel)."""
+    b = bogen("hermes")
+    t = b.anim("tasche")
+    b.d["animationen"]["reden_pose_ein"] = {"von": t["von"], "bilder": t["bilder"], "ms": 120, "schleife": False,
+                                            "folge": [0, 0, 1, 1, 1, 2]}
+
+
 def _stab_linie(c, holz):
     """Mittellinie des Fährmann-Stabs x = a*y + b aus den Zeilen unter der Hand (100–188, rechter Holzlauf)."""
     ys, xs = [], []
