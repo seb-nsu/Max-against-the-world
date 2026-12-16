@@ -1031,3 +1031,225 @@ def nr_1065():
         m &= (c[..., :3] == (254, 174, 52)).all(-1)
         c[m, :3] = (215, 118, 67)
         b.put("mehl_wischen", k, c)
+
+
+def _rig_neu(fid, anim, aenderung):
+    """Gang neu aus dem Lauf-Rig (tools/lauf_rig/bein_rig.py) mit geänderter Konfiguration. Das Rig wird zweimal
+    gebaut, mit der Konfiguration im Repo und mit „aenderung“; die alte Fassung steht pixelgleich im Bogen und liefert
+    so je Bild die Lage in der Zelle; die neue wird mit demselben Versatz eingesetzt."""
+    import json
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+    from stufe_c import R
+    ordner = R / "tools/lauf_rig/figuren" / fid
+    k = json.loads((ordner / "konfig.json").read_text(encoding="utf-8"))
+    for s in ("stand", "bein_bild", "rumpf_bild", "winkel"):
+        if s in k:
+            k[s] = str((ordner / k[s]).resolve())
+    tmp = Path(tempfile.mkdtemp())
+
+    def bauen(name, k2):
+        (tmp / f"{name}.json").write_text(json.dumps(k2), encoding="utf-8")
+        subprocess.run([sys.executable, str(R / "tools/lauf_rig/bein_rig.py"), str(tmp / f"{name}.json"), name],
+                       capture_output=True, check=True)
+        s = np.asarray(Image.open(tmp / f"{name}.png").convert("RGBA"))
+        w = s.shape[1] // k2.get("bilder", 8)
+        return [s[:, i * w:(i + 1) * w] for i in range(k2.get("bilder", 8))]
+
+    alt, neu = bauen("alt", k), bauen("neu", {**k, **aenderung})
+    b = bogen(fid)
+
+    def kasten(a):
+        ys, xs = np.nonzero(a[..., 3] > 0)
+        return ys.min(), xs.min(), ys.max() + 1, xs.max() + 1
+
+    bilder = []
+    for i in range(b.anim(anim)["bilder"]):
+        c = b.get(anim, i)
+        y0, x0, y1, x1 = kasten(c)
+        treffer = [j for j, r in enumerate(alt) if np.array_equal(
+            r[kasten(r)[0]:kasten(r)[2], kasten(r)[1]:kasten(r)[3]], c[y0:y1, x0:x1])]
+        assert treffer, f"{fid}.{anim} Bild {i}: alte Rig-Fassung steht nicht im Bogen"
+        j = treffer[0]
+        n = neu[j]
+        # Rumpf und Kopf stehen in beiden Rig-Fassungen gleich: Versatz der alten Fassung übernehmen
+        dy, dx = y0 - kasten(alt[j])[0], x0 - kasten(alt[j])[1]
+        z = np.zeros_like(c)
+        ys, xs = np.nonzero(n[..., 3] > 0)
+        z[ys + dy, xs + dx] = n[ys, xs]
+        bilder.append(z)
+    return bilder
+
+
+def nr_1010():
+    """Leonidas, Gang und Rückwärtsgang: In den Kreuzungsbildern lagen beide Sandalen übereinander, die zweite
+    Fußspitze war vom Saum verdeckt. Neu aus dem Lauf-Rig mit „knie_schwung“ 0,3:
+    der Schwungfuß hebt über den Standfuß, beide Spitzen bleiben frei. rueckwaerts = dieselben Bilder rückwärts."""
+    neu = _rig_neu("leonidas", "walk", {"knie_schwung": 0.3})
+    b = bogen("leonidas")
+    for i, c in enumerate(neu):
+        b.put("walk", i, c)
+        b.put("rueckwaerts", len(neu) - 1 - i, c)
+
+
+def nr_1022():
+    """Leonidas, losrennen (Nr 1022/1023; Sebastian 16.12.: „das rechte Bein ist immer vorne und links immer hinten“,
+    „die arme gehen auch nicht mit“): Die vier gemalten Bilder hatten immer denselben Arm und dasselbe Bein vorn.
+    Lauf-Rig- und Seitengang-Beine unter dem gemalten Rumpf hat Sebastian verworfen. Neu: ein ganzer Laufzyklus aus
+    Sebastians Gemini-GIF (Chat, 16.12.), ein Durchgang mit 10 Bildern, auf Spielgröße (0,64) und die Farben der alten
+    Laufbilder gebracht (quellen/stufe_c/1022_losrennen.png). Hier: Fußlinie auf Zeile 222 (alle Bilder 3 px tiefer,
+    das Wippen bleibt) und Außenkante in der Umrissfarbe wie bei den gemalten Bildern. 100 ms, 260 px/s."""
+    q = quelle("1022_losrennen")
+    b = bogen("leonidas")
+    H, W = b.H, b.W
+    bilder = []
+    for i in range(q.shape[1] // W):
+        c = np.zeros((H, W, 4), np.uint8)
+        c[3:] = q[:H - 3, i * W:(i + 1) * W]
+        m = c[..., 3] > 0
+        rand = m & ndimage.binary_dilation(~m, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
+        c[rand, :3] = (24, 20, 37)
+        bilder.append(c)
+    a = b.anim("losrennen")
+    for i in range(a["bilder"]):
+        b.put("losrennen", i, bilder[i])
+    anhaengen(b, "losrennen", bilder[a["bilder"]:])
+    b.anim("losrennen")["ms"] = 100
+
+
+def nr_1035():
+    """Hermes, Übergang zu reden_pose: Im Ruhebild steht er im Laufschritt auf den Fußspitzen, in reden_pose steht er
+    plötzlich mit der Rolle in der Hand da. Neu „reden_pose_ein“: die Bilder aus „tasche“ (anhalten, in die Tasche
+    greifen, Rolle heraus) laufen einmal vor reden_pose (cq_figur.gd _play_talk spielt „<name>_ein“ beim Wechsel)."""
+    b = bogen("hermes")
+    t = b.anim("tasche")
+    b.d["animationen"]["reden_pose_ein"] = {"von": t["von"], "bilder": t["bilder"], "ms": 120, "schleife": False,
+                                            "folge": [0, 0, 1, 1, 1, 2]}
+
+
+def _stab_linie(c, holz):
+    """Mittellinie des Fährmann-Stabs x = a*y + b aus den Zeilen unter der Hand (100–188, rechter Holzlauf)."""
+    ys, xs = [], []
+    for y in range(100, 189):
+        x = np.nonzero(holz[y, 85:])[0]
+        if len(x):
+            r = x.max()
+            l = r
+            while l - 1 in set(x):
+                l -= 1
+            ys.append(y)
+            xs.append(85 + (l + r) / 2)
+    return np.polyfit(ys, xs, 1)
+
+
+def nr_1021():
+    """Fährmann, Gang: Die Stange stand die ganze Zeit mit der Spitze am Boden und schleifte mit. Jetzt trägt er sie:
+    sie gleitet 6–8 px durch die Hand nach oben (unten fehlen die Zeilen, oben wächst das Ende nach), die Spitze bleibt
+    über dem Boden und wippt mit dem Schritt. Frei gewordene Pixel vor Bein oder Fuß kommen aus den Nachbarn."""
+    import math
+    b = bogen("faehrmann")
+    hub = [6, 7, 8, 7, 6, 7, 8, 7]
+    umriss = (24, 20, 37)
+    for i in range(b.anim("walk")["bilder"]):
+        c = b.get("walk", i)
+        f = c[..., :3].astype(int)
+        sicht = c[..., 3] > 0
+        holz = sicht & ((f == (184, 111, 80)).all(-1) | (f == (62, 39, 49)).all(-1) | (f == umriss).all(-1))
+        a, bb = _stab_linie(c, holz)
+        ys, xs = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+        m = holz & (np.abs(xs - (a * ys + bb)) / math.hypot(1, a) <= 2.6)
+        unten = np.nonzero(m.any(1))[0].max()
+        lab, _ = ndimage.label(m & (ys < 60), structure=np.ones((3, 3)))
+        x40 = np.nonzero(lab[40])[0]
+        k = lab == lab[40, x40[len(x40) // 2]]
+        oben = np.nonzero(k.any(1))[0].min()
+        n = c.copy()
+        weg = m & (ys > unten - hub[i])
+        n[weg] = 0
+        rest = m & ~weg
+        ende = np.nonzero(rest.any(1))[0].max()
+        n[ende][rest[ende] & (n[ende, :, 3] > 0)] = (*umriss, 255)
+        for y in range(oben, oben + hub[i] + 3):
+            for x in np.nonzero(k[y])[0]:
+                ty, tx = y - hub[i], int(round(x - a * hub[i]))
+                if ty >= 0 and n[ty, tx, 3] == 0:
+                    n[ty, tx] = c[y, x]
+        loch = weg & (n[..., 3] == 0)
+        fig = (n[..., 3] > 0).astype(np.uint8)
+        # nur Pixel mit Figur links UND rechts (Fuß oder Bein unter der alten Spitze), sonst bleibt es Luft
+        loch &= (ndimage.maximum_filter1d(fig, 7, axis=1, origin=3) > 0) & \
+                (ndimage.maximum_filter1d(fig, 7, axis=1, origin=-3) > 0)
+        if loch.any():
+            _, (iy, ix) = ndimage.distance_transform_edt(~((n[..., 3] > 0) & ~m), return_indices=True)
+            n[loch] = n[iy[loch], ix[loch]]
+        b.put("walk", i, n)
+
+
+def nr_1019():
+    """Hofkater, weggehen: In den Mittelstellungen (1→2, 5→6) standen die Vorderpfoten fast am selben Ort, die helle
+    Pfote rückte nur einen Pixel zurück (Soll 5,5 px je Takt). In 2 und 6 ist das Standbein jetzt ab Zeile 55 nach
+    hinten geschert (Pfote 4 px zurück), das dunkle Schwungbein nach vorn (Pfote 5 px vor). Die Beine werden nach Farbe
+    getrennt, die Kontur gehört zum nächsten Bein. Gemini-Posenbogen vom 16.12. nur als Bewegungsvorlage.
+    Sebastian 16.12. „noch nicht richtig“: Die Vorderbeine liefen im Halbtakt, in 4–7 stand wie in 0–3 immer das
+    helle Bein und schwang immer das dunkle, das helle rutschte von 3 nach 4 von hinten nach vorn. In 4–7 tragen die
+    Vorderbeine jetzt die Formen aus 0–3 mit getauschten Rollen: das dunkle (ferne) Bein in der Form des hellen,
+    das helle (nahe) in der Form des dunklen und davor. Ab Zeile 56; darüber setzt sich das helle Bein bis zum
+    Rumpf fort, das dunkle bekommt an der Schnittzeile die Rumpfkontur."""
+    b = bogen("hofkater")
+    dunkel = (115, 62, 57)
+    y0 = 55
+    for k in (2, 6):
+        c = b.get("weggehen", k)
+        m = c[..., 3] > 0
+        m[:y0], m[:, :34] = False, False
+        f = c[..., :3].astype(int)
+        ist_d = (f == dunkel).all(-1) & m
+        ist_l = m & ~ist_d & ~(f == (24, 20, 37)).all(-1)
+        m_d = m & (ndimage.distance_transform_edt(~ist_d) < ndimage.distance_transform_edt(~ist_l))
+        n = c.copy()
+        n[m] = 0
+        for teil, d in ((m & ~m_d, -4), (m_d, 5)):
+            ys, xs = np.nonzero(teil)
+            n[ys, xs + np.round(d * (ys - y0) / (71 - y0)).astype(int)] = c[ys, xs]
+        b.put("weggehen", k, n)
+    umr, hell = (24, 20, 37), (254, 174, 52)
+    y0 = 56
+
+    def teile(c):
+        m = c[..., 3] > 0
+        m[:y0], m[:, :34] = False, False
+        f = c[..., :3].astype(int)
+        ist_d = (f == dunkel).all(-1) & m
+        ist_l = m & ~ist_d & ~(f == umr).all(-1)
+        m_d = m & (ndimage.distance_transform_edt(~ist_d) < ndimage.distance_transform_edt(~ist_l))
+        return m, m & ~m_d, m_d
+
+    alt = [b.get("weggehen", i) for i in range(8)]
+    for i in range(4, 8):
+        q = alt[i - 4]
+        _, m_l, m_d = teile(q)
+        um = (q[..., :3] == umr).all(-1)
+        n = alt[i].copy()
+        n[teile(n)[0]] = 0
+        a = q.copy()
+        a[m_l & ~um, :3] = dunkel
+        n[m_l] = a[m_l]
+        a = q.copy()
+        a[m_d & ~um, :3] = hell
+        n[m_d] = a[m_d]
+        for x in range(34, n.shape[1]):
+            if not n[y0, x, 3]:
+                continue
+            unten = tuple(int(v) for v in n[y0, x, :3])
+            if unten == hell:
+                for y in range(y0 - 1, y0 - 8, -1):
+                    if n[y, x, 3] and tuple(int(v) for v in n[y, x, :3]) == dunkel:
+                        n[y, x, :3] = hell
+                    else:
+                        break
+            elif unten == dunkel and n[y0 - 1, x, 3] and tuple(int(v) for v in n[y0 - 1, x, :3]) == hell:
+                n[y0 - 1, x, :3] = umr
+        b.put("weggehen", i, n)
+

@@ -109,6 +109,20 @@
     2,
     1
    ]
+  },
+  "reden_pose_ein": {
+   "von": 23,
+   "bilder": 3,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2
+   ]
   }
  }
 }

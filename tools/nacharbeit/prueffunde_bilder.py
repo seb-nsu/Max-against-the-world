@@ -16,13 +16,17 @@ from PIL import Image
 
 R = Path(__file__).resolve().parents[2]
 BASIS = "2953638e"   # main vor der Nacharbeit (PR 120)
+# Bilder, die nach BASIS von anderen Werkzeugen geändert wurden (Hafen: Tintenfisch als Gegenstand im Netz, 12.12.;
+# Stadion-Parade): für sie ist der spätere Stand die Grundlage, sonst kämen deren Änderungen wieder weg.
+STAND = {"game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png": "3de718bd",
+         "game/grafik/hintergruende/w2_bg_stadion_parade_v01.png": "3de718bd"}
 _bilder = {}
 
 
 def bild(pfad):
     """Bild aus dem Git-Stand BASIS (RGBA-Feld zum Bearbeiten), einmal je Lauf."""
     if pfad not in _bilder:
-        roh = subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:{pfad}"], capture_output=True, check=True).stdout
+        roh = subprocess.run(["git", "-C", str(R), "show", f"{STAND.get(pfad, BASIS)}:{pfad}"], capture_output=True, check=True).stdout
         im = Image.open(io.BytesIO(roh))
         _bilder[pfad] = (im.mode, np.asarray(im.convert("RGBA")).copy())
     return _bilder[pfad][1]
@@ -733,6 +737,175 @@ def nr_1421():
     ys, xs = np.where(o[..., 3] > 0)
     _bilder["game/grafik/oberflaeche/pixel_feld.png"] = ("RGBA", o[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy())
 
+
+_BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
+
+
+def _ringe_weich(a, cx, cy, r, w=4, innen=0):
+    """Harte Farbringe um eine Sonne weich machen: im Kreis (r) jede Himmelsfarbe an der Grenze zur Nachbarfarbe
+    w Pixel breit geordnet (Bayer 4×4) mit ihr verzahnen. Himmel = bläulich/grau und nicht zu dunkel, im inneren
+    Kreis (innen) auch die hellen Sonnenfarben; Gegenstände und 2 Pixel um sie herum bleiben unberührt."""
+    from scipy import ndimage
+    h, b = a.shape[:2]
+    yy, xx = np.mgrid[:h, :b]
+    d2 = (xx - cx) ** 2 + (yy - cy) ** 2
+    rgb = a[..., :3].astype(int)
+    rot, gruen, blau = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    summe = rgb.sum(-1)
+    himmel = ((blau >= rot - 45) & ~((gruen > blau + 5) & (gruen > rot - 30)) & (summe > 250))
+    himmel |= (d2 <= innen * innen) & (summe > 500)
+    kreis = d2 <= r * r
+    m = kreis & himmel & ~ndimage.binary_dilation(kreis & ~himmel, iterations=2)
+    key = rot * 65536 + gruen * 256 + blau
+    alt = a.copy()
+    farben, anzahl = np.unique(key[m], return_counts=True)
+    bay = _BAYER[yy % 4, xx % 4]
+    for f in farben[anzahl > 40]:
+        andere = m & (key != f)
+        if not andere.any():
+            continue
+        d, (iy, ix) = ndimage.distance_transform_edt(~andere, return_indices=True)
+        sel = m & (key == f) & (d <= w) & (bay < 0.5 * (1 - d / w))
+        a[sel] = alt[iy[sel], ix[sel]]
+
+
+def nr_157():
+    """Startbüro: Im rechten Papierberg kippten die Bögen ohne Auflage ineinander, oben wirkte er wie Fels; der
+    hintere Tischstapel bei x≈225 war ebenso weich. Neu (Gemini, 16.12.): Blätter mit geraden Kanten und kurzen
+    Falten. Vom Tisch nur der große Stapel, die Rollen daneben bleiben."""
+    a = bild("game/grafik/hintergruende/w2_bg_startbuero_v02.png")
+    _gemini_einbau(a, "157_papierberg", (440, 20, 640, 280), (452, 22, 640, 280), schwelle=40)
+    _gemini_einbau(a, "157_tischstapel", (180, 80, 300, 176), (203, 95, 241, 160), schwelle=40)
+
+
+def nr_158():
+    """Fährsteg Olympia und Hafen Syrakus: um die Sonne liefen große geschlossene Farbringe. Die Ringgrenzen sind jetzt
+    im Umkreis von 100 px geordnet verzahnt (je 4 px), der Rand der Sonnenscheibe gleich mit."""
+    _ringe_weich(bild("game/grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png"), 169, 44, 100, 4, innen=34)
+    _ringe_weich(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 148, 48, 100, 4, innen=34)
+
+
+def _boot_tafel(a, x0, y0, x1, y1):
+    """Leere Holztafel: eingeschnitztes Bootszeichen und drei angedeutete Zeilen (kein Wort, DE und EN gleich), mittig
+    auf dem Brett, dunkelste Holzfarbe, darunter eine Kante in hellem Holz."""
+    from collections import Counter
+    brett = a[y0:y1, x0:x1, :3].reshape(-1, 3)
+    farben = [tuple(int(v) for v in c) for c, _ in Counter(map(tuple, brett)).most_common(14)]
+    holz = sorted([c for c in farben if c[0] >= c[2]], key=sum)
+    dunkel = holz[0]
+    hell = [c for c in holz if c[0] > c[2] + 15 and sum(c) < 480][-1]
+    boot = [".......1.......", ".......11......", ".......111.....", ".......1111....", ".......11111...",
+            ".......1.......", "111111111111111", ".1111111111111.", "..11111111111.."]
+    zeichen = np.zeros((9, 39), bool)
+    for y, z in enumerate(boot):
+        zeichen[y, :15] = [ch == "1" for ch in z]
+    for y, laenge in ((1, 18), (4, 14), (7, 16)):
+        zeichen[y, 21:21 + laenge] = True
+    ox, oy = (x0 + x1 - 39) // 2, (y0 + y1 - 9) // 2
+    ys, xs = np.nonzero(zeichen)
+    for y, x in zip(ys, xs):
+        if not (y + 1 < 9 and zeichen[y + 1, x]):
+            a[oy + y + 1, ox + x, :3] = hell
+    a[oy + ys, ox + xs, :3] = dunkel
+
+
+def nr_204():
+    """Die leeren Fährtafeln (Nildelta, Fährsteg Olympia, Hafen Syrakus) tragen jetzt einheitlich ein eingeschnitztes
+    Boot und drei angedeutete Zeilen. Die Hand im Sand rechts (x 1100–1180, y 200–260, vom Prüfer als Kratzspur
+    gelesen) bleibt (Sebastian 16.12.), die Pyramide auf der Spitze auch (Gag)."""
+    a = bild("game/grafik/hintergruende/w2_bg_nil_delta_v01.png")
+    _boot_tafel(a, 150, 191, 210, 231)
+    _boot_tafel(bild("game/grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png"), 138, 154, 211, 199)
+    _boot_tafel(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 59, 204, 123, 246)
+
+
+def nr_205():
+    """Stadion (Grundbild und Parade, der Himmel ist in beiden gleich): Um die Sonne lagen drei harte Ringe. Der
+    äußere (Graublau) ist jetzt Himmelblau, die übrigen Grenzen sind wie bei Nr 158 verzahnt (5 px)."""
+    for name in ("w2_bg_stadion_v01", "w2_bg_stadion_parade_v01"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        m = np.zeros(a.shape[:2], bool)
+        m[0:70, 40:280] = True
+        m &= (a[..., :3] == (70, 102, 154)).all(-1)
+        a[m, :3] = (39, 106, 184)
+        _ringe_weich(a, 157, 33, 95, 5, innen=30)
+
+
+def nr_184():
+    """Kanal 7, Hilferuf 1 und 2: Die Kopfbedeckungen der beiden Fächerwedler stießen auf gleicher Höhe an Ramses'
+    Kopftuch, in Bild 2 griff der Fächer in seinen Kopf. Die Wedler-Köpfe rücken 4 px nach außen (nach unten bis
+    Zeile 62 auslaufend geschert, Körper hinter Archimedes bleiben), frei werdende Stellen und in Bild 2 der höher
+    gehaltene Fächer kommen aus Gemini-Leerbildern ohne Wedler (16.12., auf die Bildfarben gerechnet)."""
+    from scipy import ndimage
+    for n in (1, 2):
+        a = bild(f"game/grafik/einblendungen/kanal7_hilferuf_{n}.png")
+        o = a[..., :3].astype(int).copy()
+        leer = np.asarray(Image.open(QUELLEN_GEMINI / f"184_hilferuf_{n}_leer.png").convert("RGB")).astype(int)
+        pal = np.unique(o.reshape(-1, 3), axis=0)
+        lq = pal[((leer.reshape(-1, 1, 3) - pal[None]) ** 2).sum(-1).argmin(1)].reshape(leer.shape)
+        d = np.abs(o - leer).sum(-1) > 90
+        out = o.copy()
+        for x0, x1, s in ((36, 72, -4), (88, 122, 4)):
+            box = np.zeros_like(d)
+            box[22:88, x0:x1] = True
+            m = ndimage.binary_fill_holes(ndimage.binary_closing(d & box, iterations=2))
+            lab, k = ndimage.label(m)
+            if k:
+                m = lab == 1 + np.argmax(ndimage.sum(m, lab, range(1, k + 1)))
+            m = ndimage.binary_dilation(m, iterations=1) & box
+            out[m] = lq[m]
+            ys, xs = np.nonzero(m)
+            yu = 62
+            sh = np.round(s * np.clip((yu - ys) / (yu - ys.min()), 0, 1)).astype(int)
+            unten = ys >= yu
+            out[ys[unten], xs[unten]] = o[ys[unten], xs[unten]]
+            ob = ~unten
+            out[ys[ob], xs[ob] + sh[ob]] = o[ys[ob], xs[ob]]
+        if n == 2:
+            box = np.zeros_like(d)
+            box[0:32, 74:118] = True
+            m = ndimage.binary_closing(d & box, iterations=1) & box
+            out[m] = lq[m]
+        a[..., :3] = out
+
+
+def nr_187():
+    """Olivenöl angebrochen: sah fast aus wie der volle Krug. Der Korken ist ab, oben liegt die dunkle Öffnung, und
+    vom Rand läuft ein goldener Öltropfen über Hals und Schulter."""
+    a = bild("game/grafik/gegenstaende/olivenoel_angebrochen.png")
+    u, d, h, k = (24, 20, 37, 255), (62, 39, 49, 255), (254, 174, 52, 255), (254, 231, 97, 255)
+    a[:7] = 0
+    a[6, 9:17] = u
+    a[7, 8], a[7, 17] = u, u
+    a[7, 9:17] = d
+    a[7, 9], a[7, 16] = u, u
+    a[8, 10:16] = d
+    a[8:21, 11] = h
+    a[10, 11], a[14, 11] = k, k
+    a[21:23, 10:13] = h
+    a[21, 11] = k
+    a[23, 11] = h
+
+
+def nr_192():
+    """Sandgrube: die fünf Schrittlinien verloren sich unten im Sand. Ihre letzten 10 px sind jetzt 2 px breit und
+    dunkler, am Vordergrund sitzt je ein kurzer dunkler Endstrich; die Lücke der vierten Linie ist geschlossen."""
+    a = bild("game/grafik/nahansichten/sandgrube.png")
+    dunkel = (62, 46, 40, 255)
+    a[313:318, 453] = (95, 79, 55, 255)
+    for x, y in ((11, 318), (168, 318), (314, 317), (453, 317), (590, 317)):
+        for yy in range(y - 10, y + 1):
+            for xx in np.nonzero(a[yy, x - 6:x + 7, :3].astype(int).sum(1) < 300)[0] + x - 6:
+                a[yy, xx:xx + 2] = dunkel
+        a[y:y + 2, x - 4:x + 6] = dunkel
+
+
+
+def nr_206():
+    """Thronsaal Ramses: Das helle Sprossenfenster (x 445–525, y 85–225) wirkte wie ein modernes Holzfenster. Neu
+    (Gemini, 16.12.): Steinöffnung mit Sturz und vier Steinstreben, warmes Licht dazwischen."""
+    a = bild("game/grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png")
+    _gemini_einbau(a, "206_thronsaal_fenster", (434, 78, 544, 238), (434, 78, 544, 238), schwelle=45)
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 

@@ -17,7 +17,7 @@
    "schleife": true
   },
   "bruellen": {
-   "von": 56,
+   "von": 17,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -106,11 +106,11 @@
    ]
   },
   "losrennen": {
-   "von": 17,
-   "bilder": 8,
+   "von": 56,
+   "bilder": 10,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 208
+   "schritt_px": 260
   },
   "pfeife_drehen": {
    "von": 25,
@@ -200,14 +200,14 @@
    "bilder": 8,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 96
+   "schritt_px": 88
   },
   "rueckwaerts": {
    "von": 48,
    "bilder": 8,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 96
+   "schritt_px": 88
   }
  },
  "spalten": 56
