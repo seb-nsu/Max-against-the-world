@@ -772,6 +772,22 @@ def nr_158():
     _ringe_weich(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 148, 48, 100, 4, innen=34)
 
 
+def nr_159():
+    """Hafen Syrakus: Der graue Tintenfisch in der Netzmulde lief links ohne Kante in die Netzfäden. Er bekommt rundum
+    eine dunkle Kontur (nur wo noch keine dunkle Linie liegt). Die Krüge haben schon durchgehende Konturen am Hals."""
+    a = bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png")
+    t = a[184:209, 252:283, :3].astype(int)
+    k = (abs(t[..., 0] - t[..., 1]) < 14) & (t[..., 2] >= t[..., 0] - 4) & (t.sum(-1) > 230) & (t.sum(-1) < 520)
+    k[:, :2] = False
+    nb = np.zeros_like(k)
+    nb[1:] |= k[:-1]
+    nb[:-1] |= k[1:]
+    nb[:, 1:] |= k[:, :-1]
+    nb[:, :-1] |= k[:, 1:]
+    rand = nb & ~k & (t.sum(-1) >= 200)
+    a[184:209, 252:283, :3][rand] = (52, 38, 34)
+
+
 def _boot_tafel(a, x0, y0, x1, y1):
     """Leere Holztafel: eingeschnitztes Bootszeichen und drei angedeutete Zeilen (kein Wort, DE und EN gleich), mittig
     auf dem Brett, dunkelste Holzfarbe, darunter eine Kante in hellem Holz."""

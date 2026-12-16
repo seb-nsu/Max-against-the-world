@@ -1292,6 +1292,9 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 const ATEM_TAKT := 3.2
 const ATEM_OBEN := 0.42
 const SCHATTEN_FARBE := Color(0.05, 0.04, 0.08, 0.3)
+## Fund 375 (Stufe C): In Räumen mit deutlich gerichtetem Licht (gemalte Schlagschatten im Hintergrund) zieht
+## sich der Kontaktschatten kurz in dieselbe Richtung. Wert: Versatz der Schattenspitze in Pixeln.
+const SCHLAGSCHATTEN := {"HafenSyrakus": Vector2(-13, 5)}
 const ATEM_SHADER := preload("res://shader/atem_schnitt.gdshader")
 static var _stand_masse := {}
 var _atem: Sprite2D = null
@@ -1303,6 +1306,8 @@ var _schatten_boden := 0.0
 var in_der_luft := false
 var _schatten: Polygon2D = null
 var _schatten_x := 0.0
+var _schatten_rx := 0.0
+var _schatten_raum := ""
 ## Stelle der letzten Bodenprobe für die Schatten-Deckkraft (Fund 1436)
 var _schatten_probe := Vector2(INF, INF)
 ## Hintergrundbild des aktuellen Raums zum Abtasten der Bodenhelligkeit (nur eines im Speicher)
@@ -1333,15 +1338,11 @@ func _stand_einrichten(id: String) -> void:
 	_schatten_boden = float(m.get("boden", 0))
 	if m.get("schatten", false):
 		var fuss: Array = m.fuss
-		var rx := float(fuss[1]) + 2.0
-		var ry := clampf(roundf(rx * 0.16), 2.0, 5.0)
+		_schatten_rx = float(fuss[1]) + 2.0
 		_schatten = Polygon2D.new()
 		_schatten.name = "Schatten"
-		var punkte := PackedVector2Array()
-		for j in 20:
-			var w := TAU * j / 20.0
-			punkte.append(Vector2(roundf(cos(w) * rx), roundf(sin(w) * ry)))
-		_schatten.polygon = punkte
+		_schatten_raum = ""
+		_schatten.polygon = _schatten_form(Vector2.ZERO)
 		_schatten.color = SCHATTEN_FARBE
 		_schatten_x = float(fuss[0])
 		_schatten.position = Vector2(_schatten_x, -float(m.get("boden", 0)))
@@ -1389,12 +1390,34 @@ func _stand_einrichten(id: String) -> void:
 		sp.add_child(_stand_timer)
 
 
+## Pixel-Ellipse unter den Füßen; mit Versatz die konvexe Hülle aus ihr und einer schmaleren Ellipse an der
+## Schattenspitze (kurzer Schlagschatten).
+func _schatten_form(versatz: Vector2) -> PackedVector2Array:
+	var rx := _schatten_rx
+	var ry := clampf(roundf(rx * 0.16), 2.0, 5.0)
+	var punkte := PackedVector2Array()
+	for j in 20:
+		var w := TAU * j / 20.0
+		punkte.append(Vector2(roundf(cos(w) * rx), roundf(sin(w) * ry)))
+	if versatz == Vector2.ZERO:
+		return punkte
+	for j in 20:
+		var w := TAU * j / 20.0
+		punkte.append(
+			Vector2(roundf(cos(w) * rx * 0.7 + versatz.x), roundf(sin(w) * ry * 0.7 + versatz.y))
+		)
+	return Geometry2D.convex_hull(punkte)
+
+
 ## Fund 1436 (Stufe C): Auf hellem Sand und Marmor (Stadion, Agora) war der Schatten mit Deckkraft 0,3 kaum zu
 ## sehen. Die Deckkraft folgt der Bodenhelligkeit unter den Füßen: 0,3 auf dunklem und mittlerem Boden, bis 0,45
 ## auf sehr hellem.
 func _schatten_deckkraft() -> void:
 	if not is_instance_valid(R.current) or not R.current.has_node("Props/Background"):
 		return
+	if R.current.script_name != _schatten_raum:
+		_schatten_raum = R.current.script_name
+		_schatten.polygon = _schatten_form(SCHLAGSCHATTEN.get(_schatten_raum, Vector2.ZERO))
 	# Background ist ein PopochiuProp (Area2D) mit zentriertem Sprite, kein Sprite2D
 	var bg := R.current.get_node("Props/Background") as Node2D
 	var tex = bg.get("texture") if bg else null
@@ -1439,7 +1462,8 @@ func _stand_takt() -> void:
 		# setzte dieser Takt den Schatten nach 50 ms an die Unterkante (Prüfung 10.12.)
 		_schatten.position.y = sp.position.y - _schatten_boden
 		_schatten.visible = not animation_prefix.begins_with("treppe") and not in_der_luft
-		if global_position.distance_to(_schatten_probe) > 6.0:
+		var raum_neu := is_instance_valid(R.current) and R.current.script_name != _schatten_raum
+		if raum_neu or global_position.distance_to(_schatten_probe) > 6.0:
 			_schatten_probe = global_position
 			_schatten_deckkraft()
 	if not is_instance_valid(_atem):
