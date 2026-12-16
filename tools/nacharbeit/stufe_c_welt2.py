@@ -1253,3 +1253,147 @@ def nr_1019():
                 n[y0 - 1, x, :3] = umr
         b.put("weggehen", i, n)
 
+
+
+def _faecher_zu(c, x0, y0, cx, laenge=22):
+    """Geschlossener Fächer, der am Band hängt: alte Fächerpixel (alles außer Lila rechts von x0 ab Zeile y0) weg,
+    neu als schmaler, langer Stab ab dem Drehpunkt (cx, y0). Körper im dunklen Fächerbraun, Lichtkante links,
+    dunkle Rippe, gerippte Unterkante. Das helle Hautbraun kommt nicht vor, damit er sich von den Händen absetzt."""
+    umr, lila, koerper, hell, rippe = (24, 20, 37), (104, 56, 108), (184, 111, 80), (194, 133, 105), (62, 39, 49)
+    n = c.copy()
+    box = np.zeros(c.shape[:2], bool)
+    box[y0:, x0:] = True
+    n[box & (n[..., 3] > 0) & ~farbe(n, lila)] = 0
+    breiten = [1] * 2 + [2] * 5 + [3] * 6 + [4] * (laenge - 13)
+    innen = np.zeros(c.shape[:2], bool)
+    for k, w in enumerate(breiten):
+        for j in range(w):
+            x, y = cx - (w - 1) // 2 + j, y0 + k
+            innen[y, x] = True
+            if k < 2:
+                f = rippe
+            elif j == 0:
+                f = hell
+            elif w >= 3 and j == w - 2 and k >= 4:
+                f = rippe
+            elif k == len(breiten) - 1 and j % 2:
+                f = rippe
+            else:
+                f = koerper
+            n[y, x] = (*f, 255)
+    rand = ndimage.binary_dilation(innen, np.ones((3, 3), bool)) & ~innen & (n[..., 3] == 0)
+    n[rand] = (*umr, 255)
+    return n
+
+
+
+def _offener_faecher(c):
+    """Maske des offenen Fächers über der Hand im Stand der Touristin (ohne Robe, Kragen, Hand)."""
+    h, w = c.shape[:2]
+    yy, xx = np.mgrid[:h, :w]
+    a = c[..., 3] > 0
+    m = a & (yy >= 43) & (yy <= 62) & (xx >= 84) & (xx <= 116) & ~farbe(c, (104, 56, 108)) & ~farbe(c, (255, 255, 255))
+    return m | (a & (yy >= 57) & (yy <= 63) & (xx >= 100) & (xx <= 116))
+
+
+TOURISTIN_DREH = (93, 63)    # Drehpunkt des Fächers in der Hand (Stand)
+
+
+def _faecher_halb(c, anteil=0.45):
+    """Fächer halb zugeklappt: nur die Rippen im mittleren Winkelbereich bleiben."""
+    px, py = TOURISTIN_DREH
+    h, w = c.shape[:2]
+    yy, xx = np.mgrid[:h, :w]
+    m = _offener_faecher(c)
+    ang = np.degrees(np.arctan2(py - yy, xx - px))
+    mitte, halbe = (ang[m].min() + ang[m].max()) / 2, (ang[m].max() - ang[m].min()) / 2 * anteil
+    weg = m & (np.abs(ang - mitte) > halbe) & (np.hypot(xx - px, yy - py) > 4)
+    n = c.copy()
+    n[weg] = 0
+    innen = (n[..., 3] > 0) & ~farbe(n, (24, 20, 37))
+    n[ndimage.binary_dilation(innen, np.ones((3, 3), bool)) & (n[..., 3] == 0) & weg] = (24, 20, 37, 255)
+    return n, mitte
+
+
+def _faecher_in_hand_zu(c, laenge=21):
+    """Fächer in der Hand ganz zugeklappt: schmaler Stab vom Drehpunkt in Richtung der Fächermitte."""
+    _, winkel = _faecher_halb(c)
+    px, py = TOURISTIN_DREH
+    h, w = c.shape[:2]
+    yy, xx = np.mgrid[:h, :w]
+    n = c.copy()
+    n[_offener_faecher(c) & (np.hypot(xx - px, yy - py) > 4)] = 0
+    th = np.radians(winkel)
+    ux, uy = np.cos(th), -np.sin(th)
+    t = (xx - px) * ux + (yy - py) * uy
+    s = (xx - px) * -uy + (yy - py) * ux
+    breite = np.where(t < 7, 1.2, np.where(t < 13, 1.7, 2.2))
+    innen = (t >= 3) & (t <= laenge) & (np.abs(s) <= breite) & (n[..., 3] == 0)
+    n[innen] = (184, 111, 80, 255)
+    n[innen & (s < -breite + 1)] = (194, 133, 105, 255)
+    n[innen & (np.abs(s) < 0.5) & (t > 6)] = (62, 39, 49, 255)
+    n[ndimage.binary_dilation(innen, np.ones((3, 3), bool)) & ~innen & (n[..., 3] == 0)] = (24, 20, 37, 255)
+    return n
+
+
+def _griff_putzen(c, faecher=None):
+    """Gemini-Pose der Touristin: Petrol (Brillenfarbe) unterhalb des Kopfs ist Schatten aus der Palettenwahl und
+    bekommt die Farbe des nächsten anderen Pixels. Mit faecher=(x0, y0, x1, y1) wird der hängende Fächer in diesem
+    Kasten wie in den anderen Bildern gefärbt (Lichtkante, Fächerbraun, Rippe, Kontur außen)."""
+    n = c.copy()
+    m = farbe(n, (25, 60, 62))
+    m[:60] = False
+    if m.any():
+        _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
+        n[m] = n[iy[m], ix[m]]
+    if faecher:
+        x0, y0, x1, y1 = faecher
+        for y in range(y0, y1):
+            xs = np.nonzero(n[y, x0:x1, 3] > 0)[0]
+            if len(xs) < 4:
+                continue
+            l, r = x0 + xs[0], x0 + xs[-1]
+            n[y, l] = n[y, r] = (24, 20, 37, 255)
+            n[y, l + 1:r] = (184, 111, 80, 255)
+            n[y, l + 1] = (194, 133, 105, 255)
+            if r - l >= 4:
+                n[y, r - 1] = (62, 39, 49, 255)
+        n[y1 - 1, x0:x1][n[y1 - 1, x0:x1, 3] > 0] = (24, 20, 37, 255)
+    return n
+
+
+def _beine_wie_stand(c, stand, ab=152):
+    """Unter dem Saum (ab Zeile ab) Beine und Sandalen pixelgleich aus dem Stand, damit die Füße nicht springen.
+    Rechts ab x 96 bleibt der hängende Fächer (Fächerbraun und seine Kontur) stehen."""
+    n = c.copy()
+    braun = farbe(c, (184, 111, 80)) | farbe(c, (194, 133, 105)) | farbe(c, (62, 39, 49))
+    faecher = ndimage.binary_dilation(braun, np.ones((3, 3), bool)) & (c[..., 3] > 0)
+    faecher[:, :96] = False
+    unten = np.zeros(c.shape[:2], bool)
+    unten[ab:] = True
+    n[unten & ~faecher] = 0
+    s = unten & (stand[..., 3] > 0)
+    n[s] = stand[s]
+    return n
+
+
+def nr_1001():
+    """Touristin, brille_putzen: In Bild 1 und 2 hing der zugeklappte Fächer als kurzer, breiter Klumpen in Haut-
+    tönen am Band und las sich als dritte Hand. Jetzt ein schmaler, langer geschlossener Fächer (_faecher_zu).
+    Sebastian 16.12.: „Der Fächer verschwindet einfach?“ und „auch eine Armbewegung, dass sie zur Brille greift“.
+    Neu davor: Fächer klappt in der Hand zu (zwei Bilder aus dem Stand gepixelt), dann drei Gemini-Posen
+    (quellen 1001_uebergabe: beide Hände nehmen den Fächer an der Hüfte am Band; 1001_griff_1..3: Fächer hängt an
+    der Schnur, Hände gehen zum Gesicht, beide Hände an den Bügeln).
+    Auf dem Rückweg dieselben Bilder rückwärts (Brille wieder auf, Fächer wieder auf)."""
+    b = bogen("touristin")
+    a = "brille_putzen"
+    b.put(a, 1, _faecher_zu(b.get(a, 1), 100, 101, 105))
+    b.put(a, 2, _faecher_zu(b.get(a, 2), 101, 103, 107))
+    stand = b.get(a, 0)
+    griff = [_griff_putzen(quelle("1001_uebergabe")), _griff_putzen(quelle("1001_griff_1"), (97, 131, 106, 154)),
+             _griff_putzen(quelle("1001_griff_2")), _griff_putzen(quelle("1001_griff_3"))]
+    griff = [_beine_wie_stand(g, stand) for g in griff]
+    anhaengen(b, a, [_faecher_halb(stand)[0], _faecher_in_hand_zu(stand)] + griff)
+    hin = [0] * 3 + [3] * 2 + [4] * 2 + [5] * 2 + [6] * 2 + [7] * 2 + [8] * 3
+    zurueck = [8] * 2 + [7] * 2 + [6] * 2 + [5] * 2 + [4] * 2 + [3] * 2 + [0] * 4
+    b.anim(a)["folge"] = hin + [1] * 10 + [2] * 14 + [1] * 3 + zurueck
