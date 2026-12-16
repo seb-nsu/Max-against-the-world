@@ -1253,3 +1253,42 @@ def nr_1019():
                 n[y0 - 1, x, :3] = umr
         b.put("weggehen", i, n)
 
+
+
+def _faecher_zu(c, x0, y0, cx, laenge=22):
+    """Geschlossener Fächer, der am Band hängt: alte Fächerpixel (alles außer Lila rechts von x0 ab Zeile y0) weg,
+    neu als schmaler, langer Stab ab dem Drehpunkt (cx, y0). Körper im dunklen Fächerbraun, Lichtkante links,
+    dunkle Rippe, gerippte Unterkante. Das helle Hautbraun kommt nicht vor, damit er sich von den Händen absetzt."""
+    umr, lila, koerper, hell, rippe = (24, 20, 37), (104, 56, 108), (184, 111, 80), (194, 133, 105), (62, 39, 49)
+    n = c.copy()
+    box = np.zeros(c.shape[:2], bool)
+    box[y0:, x0:] = True
+    n[box & (n[..., 3] > 0) & ~farbe(n, lila)] = 0
+    breiten = [1] * 2 + [2] * 5 + [3] * 6 + [4] * (laenge - 13)
+    innen = np.zeros(c.shape[:2], bool)
+    for k, w in enumerate(breiten):
+        for j in range(w):
+            x, y = cx - (w - 1) // 2 + j, y0 + k
+            innen[y, x] = True
+            if k < 2:
+                f = rippe
+            elif j == 0:
+                f = hell
+            elif w >= 3 and j == w - 2 and k >= 4:
+                f = rippe
+            elif k == len(breiten) - 1 and j % 2:
+                f = rippe
+            else:
+                f = koerper
+            n[y, x] = (*f, 255)
+    rand = ndimage.binary_dilation(innen, np.ones((3, 3), bool)) & ~innen & (n[..., 3] == 0)
+    n[rand] = (*umr, 255)
+    return n
+
+
+def nr_1001():
+    """Touristin, brille_putzen: In Bild 1 und 2 hing der zugeklappte Fächer als kurzer, breiter Klumpen in Haut-
+    tönen am Band und las sich als dritte Hand. Jetzt ein schmaler, langer geschlossener Fächer (_faecher_zu)."""
+    b = bogen("touristin")
+    b.put("brille_putzen", 1, _faecher_zu(b.get("brille_putzen", 1), 100, 101, 105))
+    b.put("brille_putzen", 2, _faecher_zu(b.get("brille_putzen", 2), 101, 103, 107))
