@@ -507,73 +507,14 @@ def nr_1044():
         b.put("zepter_tauschen", i, n)
 
 
-def _drehen(teil, winkel, px, py, s=8):
-    """Pixelgrafik um (px, py) drehen: 8-fach vergrößert drehen, je Zelle die Mitte abtasten (keine Mischfarben)."""
-    h, w = teil.shape[:2]
-    gross = Image.fromarray(teil).resize((w * s, h * s), Image.NEAREST)
-    gross = np.asarray(gross.rotate(-winkel, resample=Image.NEAREST, center=(px * s + s // 2, py * s + s // 2)))
-    mitte = gross[s // 2::s, s // 2::s]
-    return mitte[:h, :w].copy()
-
-
 def nr_1024():
     """Ägypter, Fußtippen: In 2 war der freie Fuß schon wieder ganz zurückgezogen, das Tippen zielte auf nichts.
-    Bild 2 ist jetzt Bild 1 mit gestrecktem Fuß: der gezeichnete Fuß aus 1 (ab Zeile 165) um 45° ums Sprunggelenk
-    gedreht, Ferse oben, Zehen auf dem Boden. Innenlinien der Drehung durch Hautfarbe ersetzt, Umriss neu darum."""
+    Gedrehte Pixelfüße (14.12., vier Runden) blieben klobig. Bild 2 ist jetzt am PC neu gezeichnet (Gemini, 16.12.):
+    vorderer Fuß auf dem Ballen, Ferse oben; ab Zeile 90 aus der Zeichnung, darüber pixelgleich der Stand.
+    Bild 1 hat einen anders gezeichneten Kopf, darum tippt er zwischen Stand (0) und Spitze (2)."""
     b = bogen("aegypter")
-    c1 = b.get("fuss_tippen", 1)
-    oben, umriss, haut = 165, (24, 20, 37, 255), (215, 118, 67, 255)
-    fuss = np.zeros(c1.shape[:2], bool)
-    fuss[oben:, 54:] = c1[oben:, 54:, 3] > 0
-    teil = c1.copy()
-    teil[~fuss] = 0
-    r = _drehen(teil, 45, 59, 167)
-    n = c1.copy()
-    n[fuss] = 0
-    m = (r[..., 3] > 0) & (n[..., 3] == 0)
-    n[m] = r[m]
-    bereich = np.zeros(fuss.shape, bool)
-    bereich[oben - 2:191, 53:] = True
-    a = n[..., 3] > 0
-    dunkel = a & (n[..., :3].astype(int).sum(-1) < 150)
-    _, idx = ndimage.distance_transform_edt(~(a & ~dunkel), return_indices=True)
-    x = bereich & dunkel
-    n[x] = n[idx[0][x], idx[1][x]]
-    a = n[..., 3] > 0
-    zu = ndimage.binary_closing(a & bereich, np.ones((2, 2), bool)) & bereich & ~a
-    n[zu] = haut
-    a = n[..., 3] > 0
-    rand = ndimage.binary_dilation(a & bereich, np.ones((3, 3), bool)) & ~a & bereich
-    n[rand] = umriss
-    # Sprunggelenk (Zeilen 158–179) glätten: Kerbe hinten und Absatz vorn, wo Wade und gedrehter Fuß aneinanderstoßen.
-    band = np.zeros(fuss.shape, bool)
-    band[158:180, 50:] = True
-    a = n[..., 3] > 0
-    form = ndimage.binary_opening(ndimage.binary_closing(a, np.ones((5, 5), bool)) | a, np.ones((3, 3), bool))
-    dunkel = a & (n[..., :3].astype(int).sum(-1) < 150)
-    _, idx = ndimage.distance_transform_edt(~(a & ~dunkel), return_indices=True)
-    dazu, weg = band & form & ~a, band & a & ~form
-    n[weg] = 0
-    x = band & dunkel
-    n[x] = n[idx[0][x], idx[1][x]]
-    n[dazu] = n[idx[0][dazu], idx[1][dazu]]
-    n[dazu, 3] = 255
-    a = n[..., 3] > 0
-    n[band & a & ndimage.binary_dilation(~a, np.ones((3, 3), bool))] = umriss
-    # Sebastian 14.12.: Zehenspitze runder. Die senkrechte Kante (x 74, Zeilen 184–187) verliert ihre Ecken,
-    # die Unterkante läuft schräg aus; zwei hellbraune Pixel an der Ferse werden Hautschatten.
-    for y, x in ((184, 74), (187, 74), (188, 73), (189, 72)):
-        n[y, x] = 0
-    for y, x in ((187, 73), (188, 72)):
-        n[y, x] = umriss
-    hell = (n[..., :3] == (184, 111, 80)).all(-1)
-    hell[:165] = False
-    n[hell, :3] = (190, 74, 47)
-    b.put("fuss_tippen", 2, n)
-    # Sebastian 14.12. 9:22: Der gedrehte Fuß sieht weiter nicht wie sein Fuß aus (zu klobig, Spitze abgehackt).
-    # Bis das Zwischenbild neu gezeichnet ist (Gemini, Fuß aus dem Stand als Vorlage), tippt er mit dem ganzen
-    # Fuß: gehoben (1) und flach aufgesetzt wie im Stand (0), nur gezeichnete Bilder. Bild 2 bleibt im Bogen.
-    b.anim("fuss_tippen")["folge"] = [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0]
+    b.put("fuss_tippen", 2, quelle("1024_fuss_spitze"))
+    b.anim("fuss_tippen")["folge"] = [0, 0, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0, 0, 0, 0]
 
 
 def nr_1047():
@@ -598,8 +539,14 @@ def nr_1047():
     an = b.anim("schreiben")
     halt = [1, 1, 1, i, i, 1, 1, i, i, i, 1, 1, i, i, 1, 1, 1, i]
     an["folge"] = [0, 0, o, o] + halt + [o, o, 0, 0]
-    # Stift kauen bekommt dieses Zwischenbild nicht: dort führt die andere Hand den Stift zum Mund
-    # (Sebastian 14.12.). Dafür braucht es ein eigenes Zwischenbild mit dieser Hand.
+    # Stift kauen: dort führt die nahe Hand den Stift zum Mund. Eigenes Zwischenbild (Gemini, 16.12.): dieselbe Hand
+    # holt den Stift hinterm Ohr hervor. Oberkörper auf die Kopfhöhe des Stands gestaucht, ab Zeile 118 der Stand.
+    # Sebastian 16.12. mittags: Am Mund hielt dann doch die andere Hand den Stift. Bild 1 neu (Gemini): dieselbe nahe
+    # Hand hält das Stiftende zwischen den Lippen; dazu ein Zwischenbild mit dem Stift vor der Wange. Weg hin und
+    # zurück: Ohr → Wange → Mund. Oberkörper beider Bilder auf die Kopfhöhe des Stands, ab Zeile 118 der Stand.
+    b.put("stift_kauen", 1, quelle("1047_stift_kauen_nah"))
+    z, w = anhaengen(b, "stift_kauen", [quelle("1047_schreiber_ohr_kauen"), quelle("1047_stift_wange")])
+    b.anim("stift_kauen")["folge"] = [0, 0, 0, z, z, w, w] + [1] * 12 + [w, w, z, z, 0, 0, 0]
 
 
 def nr_1042():
@@ -772,6 +719,7 @@ def nr_1051():
     k = f.index(1)
     e = f.index(2)
     an["folge"] = f[:k] + [1, 1, v, v, 1, 1, v, 1, 1, v, v, 1][: e - k] + f[e:]
+    _tiro_tafel(b)
 
 
 _NEBET_SCHUERZE = (254, 174, 52)
@@ -814,9 +762,10 @@ def nr_1041():
     fleck = (s[..., :3] == _NEBET_FLECK).all(-1)
     fleck[:100] = False
     a0, a1 = _schuerze_hoehe(s)
-    for k in (1, 2, 3, 4):
+    # Die Übergangsbilder aus nr_1040 (5, 6) bekommen Löffel und Flecken genauso.
+    for k in range(1, b.anim("teig_kneten")["bilder"]):
         z = b.get("teig_kneten", k).copy()
-        if k in (2, 3):
+        if k != 1 and k != 4:
             for y in range(88, 125):
                 links = _schuerze_zeile(eins, y)[0] - 1
                 for x in range(58, links):
@@ -849,6 +798,18 @@ def nr_1040():
             n[y, x0:x1] = c[q, x0:x1]
     (h,) = anhaengen(b, "ruehren", [n])
     b.anim("ruehren")["folge"] = [0, 0, 0, 1, 1, 1, h, h]
+    # Übergang zum Teig kneten (Gemini, 16.12.): Löffel in den Schürzengurt, ferne Hand greift vor (Z1); beide Hände
+    # am Teig (Z2). Dann wie gezeichnet weiter.
+    # Sebastian 16.12. mittags: Der Teig verschwand am Ende einfach, der Löffel sprang in die Hand. Neues Bild
+    # (Gemini): beide Hände tief vor den Hüften, der Teig sinkt in den Kochtopf vor ihr (im Raum hinter dem Topfrand).
+    # Hin: Löffel in den Gurt → Teig aus dem Topf → heben; zurück: Teig in den Topf → Löffel aus dem Gurt.
+    z1, z2, t = anhaengen(b, "teig_kneten", [quelle("1040_loeffel_gurt"), quelle("1040_teig_greifen"),
+                                             quelle("1040_teig_senken")])
+    f = b.anim("teig_kneten")["folge"]
+    k = f.index(1)
+    while f and f[-1] == 0:
+        f = f[:-1]
+    b.anim("teig_kneten")["folge"] = f[:k] + [z1, z1, t, t, z2, z2] + f[k:] + [z2, t, t, t, z1, z1, 0, 0]
 
 
 def nr_1053():
@@ -857,6 +818,10 @@ def nr_1053():
     offen), am Gewand auf den Stand ausgerichtet (+2 px). So schließen 1 und 3 ohne Seitenwechsel an."""
     b = bogen("zeremonienmeister")
     b.put("ankuendigen", 2, schieben(b.get("reden_pose", 2), 2, 0))
+    # Sebastian 14.12.: Zwischenschritte. Neues Bild (Gemini, 16.12.): Stab wieder unten an seinem Platz, Rolle noch
+    # zu an der Hüfte; Stab auf die Goldfarbe des Stands umgefärbt. Hin: erhoben → Stab unten → Rolle offen, zurück ebenso.
+    (z,) = anhaengen(b, "ankuendigen", [quelle("1053_stab_runter")])
+    b.anim("ankuendigen")["folge"] = [0, 0, 0] + [1] * 10 + [z, z] + [2] * 8 + [3] * 14 + [2, 2, z, z, 0, 0, 0, 0]
 
 
 def nr_1049():
@@ -911,57 +876,17 @@ def _federbusch(z):
 
 
 def nr_1032():
-    """Fächerwedler, Arm ausschütteln: Der Federbusch war in 1 und 4 ein verschmierter Klumpen. Innerhalb des
-    Umrisses von 1 und 4 kommen die Federn jetzt aus dem Nachbarbild mit klaren Federn (1 aus 0, um −2/+1 px
-    versetzt; 4 aus 3, um 0/−1 px, per Flächendeckung gesucht). Übrige Schmierfarbe wird Federdunkel."""
+    """Fächerwedler, Arm ausschütteln: Mal ein, mal zwei Arme rechts, dazu eine dritte Hand; Flicken half nicht
+    (Sebastian 14.12.). Neu als Posenbogen am PC (Gemini, 16.12.): die ferne Hand hält die Stange an der Hüfte,
+    der nahe Arm hängt (1), schwingt nach hinten aus (2), Schulter rollt (3). Pose 2 des Bogens hatte wieder drei
+    Hände und fehlt; geschüttelt wird zwischen 1 und 2. Bild 0 bleibt der Stand."""
     b = bogen("faecherwedler")
-    for k, q, dx, dy in ((1, 0, -2, 1), (4, 3, 0, -1)):
-        z = b.get("arm_ausschuetteln", k).copy()
-        mq = np.roll(np.roll(_federbusch(b.get("arm_ausschuetteln", q)), dy, 0), dx, 1)
-        qz = np.roll(np.roll(b.get("arm_ausschuetteln", q), dy, 0), dx, 1)
-        mk = _federbusch(z)
-        beide = mk & mq
-        z[beide] = qz[beide]
-        rest = mk & ~mq & (z[..., :3] == (115, 62, 57)).all(-1)
-        z[rest, :3] = (62, 39, 49)
-        b.put("arm_ausschuetteln", k, z)
-    # Sebastian 14.12.: „3 Hände in Bild 4“. Neben der Hand am Stab hing unter dem Kinn noch ein Hautstreifen
-    # vor dem Stab (Rest der Hand an der Schulter aus 3), und oben am Schurz lagen braune Flecken einer Hand.
-    # Streifen weg (Zeilen 107–121 rechts der Brustkante, Kopftuch bleibt), Stab dort neu durchgezogen,
-    # Halsunterkante bekommt Umriss, Schurz Zeilen 139–164 aus Bild 0.
-    z = b.get("arm_ausschuetteln", 4).copy()
-    s0 = b.get("arm_ausschuetteln", 0)
-    o = z.copy()
-    for y in range(107, 122):
-        for x in range(166, 175):
-            if z[y, x, 3] and not (z[y, x, 2] > 150 and z[y, x, 0] < 120):
-                o[y, x] = 0
-    for y in range(107, 124):
-        xc = 172 - 0.45 * (124 - y)
-        for x in range(int(xc) - 1, int(xc) + 2):
-            if not o[y, x, 3] or x >= 166:
-                o[y, x] = z[124, 172] if abs(x - xc) < 0.8 else z[124, 171]
-    for x in range(166, 176):
-        for y in range(100, 110):
-            if o[y, x, 3] and not o[y + 1, x, 3] and not (o[y, x, 2] > 150 and o[y, x, 0] < 120):
-                o[y, x, :3] = (62, 39, 49)
-    for y in range(139, 165):
-        for x in range(146, 169):
-            if o[y, x, 3] and s0[y, x, 3]:
-                o[y, x] = s0[y, x]
-    b.put("arm_ausschuetteln", 4, o)
-    # Sebastian 14.12. 9:22: Bild 2 hatte drei Arme: hängender Arm, vorderer Arm mit Hand am Stab in Hüfthöhe und
-    # dazu noch die Faust aus dem Stand an der Brust (Zeilen 119–128, x 164–176). Die Faust ist weg: Brust bis
-    # zur Vorderkante x 172 Haut, Umriss dort, Stab (Schräge 0,58 px je Zeile) neu durchgezogen.
-    z = b.get("arm_ausschuetteln", 2)
-    o = z.copy()
-    haut, dunkel, stab = (228, 166, 114, 255), (62, 39, 49, 255), (184, 111, 80, 255)
-    for y in range(119, 129):
-        for x in range(164, 181):
-            o[y, x] = haut if x < 172 else (dunkel if x == 172 else (0, 0, 0, 0))
-        xc = int(round(167 + 0.58 * (y - 119)))
-        o[y, xc - 1], o[y, xc], o[y, xc + 1] = dunkel, stab, dunkel
-    b.put("arm_ausschuetteln", 2, o)
+    an = b.anim("arm_ausschuetteln")
+    for i, name in enumerate(("1032_arm_haengt", "1032_arm_zurueck", "1032_schulter"), 1):
+        b.put("arm_ausschuetteln", i, quelle(name))
+    b.put("arm_ausschuetteln", 4, np.zeros_like(b.get("arm_ausschuetteln", 0)))
+    an["bilder"] = 4
+    an["folge"] = [0, 0, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0]
 
 
 def nr_1045():
@@ -990,3 +915,119 @@ def nr_1045():
         z[mz & ~ms] = 0
         z[ms] = ls[ms]
         b.put(an, i, z)
+    # Teil 2 (Gemini, 16.12.): Zwischen 2 und 3 verschwanden Kopf und Beine auf einmal. Neues Bild halb eingezogen
+    # (Kopf halb im Panzer, Beinstummel), Panzer wie oben aus laufen 0.
+    z = quelle("1045_halb_eingezogen")
+    mz = panzer(z)
+    _, dx, dy = max((((mz & np.roll(np.roll(ml, dy, 0), dx, 1)).sum()
+                      / (mz | np.roll(np.roll(ml, dy, 0), dx, 1)).sum()), dx, dy)
+                    for dx in range(-4, 5) for dy in range(-4, 5))
+    ls, ms = np.roll(np.roll(lauf, dy, 0), dx, 1), np.roll(np.roll(ml, dy, 0), dx, 1)
+    z[mz & ~ms] = 0
+    z[ms] = ls[ms]
+    (h,) = anhaengen(b, "kopf_einziehen", [z])
+    f = b.anim("kopf_einziehen")["folge"]
+    k = f.index(3)
+    b.anim("kopf_einziehen")["folge"] = f[:k] + [h] + f[k:]
+
+
+def nr_1009():
+    """Hieron, Finger trommeln: Unterarme verschränkt, keine Fingerspitze zu sehen. Neu (Gemini, 16.12.): die obere
+    Hand liegt auf dem blauen Ärmel, Finger abwechselnd gehoben (1) und flach (2). Die Pose mit V-Fingern fehlt."""
+    b = bogen("hieron")
+    b.put("finger_trommeln", 1, quelle("1009_finger_hoch"))
+    b.put("finger_trommeln", 2, quelle("1009_finger_flach"))
+    b.anim("finger_trommeln")["folge"] = [0, 0, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 1, 2, 2, 0, 0, 0]
+
+
+def nr_1029():
+    """Beamter 2, Stempel anhauchen: In 2 hielt er den Stempel wie ein Fernrohr, der freie Arm verschwand. Neu
+    (Gemini aus Bild 1, 16.12.): Gummiseite zum Gesicht, Griff nach vorn, freier Unterarm vor dem Bauch wie in 1."""
+    bogen("beamter_2").put("stempel_anhauchen", 2, quelle("1029_stempel_gesicht"))
+
+
+def nr_1034():
+    """Fährmann, Gähnen mit Stange: In 1 und 2 kippte die Stange und ihr Fuß sprang 18 px. Neu (Gemini, 16.12.,
+    Hautton auf den Stand gesetzt): Stange steht in allen Bildern wie im Stand; 1 Hände gestapelt, 2 Gähnen mit
+    dem Hut im Nacken, 3 Auge reiben."""
+    b = bogen("faehrmann")
+    b.put("gaehnen_stab", 1, quelle("1034_gaehnen_1"))
+    b.put("gaehnen_stab", 2, quelle("1034_gaehnen_2"))
+    (r,) = anhaengen(b, "gaehnen_stab", [quelle("1034_gaehnen_3")])
+    b.anim("gaehnen_stab")["folge"] = [0, 0, 0] + [1] * 14 + [2] * 12 + [r] * 6 + [1] * 4 + [0, 0, 0, 0]
+
+
+def _tiro_tafel(b):
+    """Fund 1050, Tiro, Schreiben (läuft am Ende von nr_1051, das den Halt vor Bild 2 neu schreibt): Die Tafel sprang vom Bauch an die Hüfte und zurück. Zwei Zwischenbilder (Gemini, 16.12.):
+    Tafel halb gesenkt, Blick schon zurück (vor 2), und Tafel kommt wieder hoch (nach 2). Unterschenkel und Füße
+    ab Zeile 135 aus Bild 1, roter Saum der Zeichnung in Tunikabraun."""
+    runter, hoch = anhaengen(b, "schreiben", [quelle("1050_tiro_tafel_1"), quelle("1050_tiro_tafel_2")])
+    f = b.anim("schreiben")["folge"]
+    k = f.index(2)
+    e = len(f) - 1 - f[::-1].index(2)
+    b.anim("schreiben")["folge"] = f[:k] + [runter, runter] + f[k:e + 1] + [hoch, hoch] + f[e + 1:]
+
+
+def nr_1052():
+    """Zeremonienmeister, Federkrone: In 1 stand der Stab frei und die Rolle war weg. Neu (Gemini, 16.12.): Stab
+    lehnt an der Schulter, Rolle unter den Arm geklemmt, beide Hände an der Krone."""
+    b = bogen("zeremonienmeister")
+    b.put("federkrone", 1, _rolle_in_scharpe(quelle("1052_krone_stab_schulter")))
+
+
+def _rolle_in_scharpe(k):
+    """Sebastian 16.12.: Mit beiden Armen oben schwebte die Rolle unter der Achsel. Die Rolle (Zeilen 75–85, x 19–32)
+    steckt jetzt hinten in der Schärpe (24 tiefer, 20 weiter rechts); wo ihr vorderes Ende vor der Brust lag
+    (Zeilen 80–92, x 28–46), wird Gewand daraus: Weiß, Grau am Rand, Umriss außen, Stab und sein Umriss bleiben."""
+    gold_f, dunkel, weiss, grau = (254, 174, 52), (62, 39, 49), (255, 255, 255), (192, 203, 220)
+    k = k.copy()
+    rolle = np.zeros(k.shape[:2], bool)
+    rolle[75:86, 19:33] = True
+    rolle &= k[..., 3] > 0
+    teil = k.copy()
+    k[rolle] = 0
+    gold = (k[..., :3] == gold_f).all(-1)
+    nahe = ndimage.binary_dilation(gold, np.ones((3, 3), bool))
+    for y in range(80, 93):
+        for x in range(28, 47):
+            if not k[y, x, 3] or gold[y, x]:
+                continue
+            c = tuple(int(v) for v in k[y, x, :3])
+            if c == dunkel and nahe[y, x]:
+                continue
+            if x < 33 and y < 87 and c in ((44, 232, 245), dunkel, grau):
+                k[y, x] = 0
+                continue
+            k[y, x, :3] = weiss
+    a = k[..., 3] > 0
+    rand2 = ~ndimage.binary_erosion(a, np.ones((5, 5), bool))
+    rand1 = ~ndimage.binary_erosion(a, np.ones((3, 3), bool))
+    for y in range(80, 93):
+        for x in range(28, 47):
+            if a[y, x] and rand2[y, x] and tuple(int(v) for v in k[y, x, :3]) == weiss:
+                k[y, x, :3] = grau
+            if a[y, x] and rand1[y, x] and not gold[y, x]:
+                k[y, x, :3] = dunkel
+    for y in range(76, 94):
+        xs = np.nonzero(a[y, 14:60])[0]
+        if len(xs):
+            k[y, 14 + xs[0], :3] = dunkel
+    for y, x in zip(*np.nonzero(rolle)):
+        k[y + 24, x + 20] = teil[y, x]
+    return k
+
+
+def nr_1065():
+    """Nebet, Mehl wischen: In 1 lagen Hand und Löffel übereinander. Neu (Gemini aus Bild 0 und 2, 16.12.): ferne
+    Hand hält den Löffel aufrecht, nahe Hand steigt zur Wange."""
+    b = bogen("nebet")
+    b.put("mehl_wischen", 1, quelle("1065_mehl_wischen_1"))
+    # Sebastian 16.12.: Der Löffel in der Hand war gelb wie die Schürze, der im Gurt beim Teig kneten ist aus
+    # braunem Holz. Stiel (Schürzengelb rechts der Schürze, x ab 96) in 1 und 2 auf das Holzbraun.
+    for k in (1, 2):
+        c = b.get("mehl_wischen", k).copy()
+        m = np.zeros(c.shape[:2], bool)
+        m[38:100, 96:140] = True
+        m &= (c[..., :3] == (254, 174, 52)).all(-1)
+        c[m, :3] = (215, 118, 67)
+        b.put("mehl_wischen", k, c)

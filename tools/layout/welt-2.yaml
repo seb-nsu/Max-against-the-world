@@ -224,7 +224,7 @@ faehrsteg_olympia:
     von_faehre: [230, 315]   # nicht im Fährmann ankommen (Review 17.11., W2-24)
     von_agora: [590, 310]
   figuren:
-    faehrmann: [118, 302]          # neben dem Steg, die Fähre links bleibt sichtbar
+    faehrmann: [118, 302]          # neben dem Steg, die Fähre links bleibt sichtbar; bleibt trotz knapper Überschneidung mit der Tafel (Prüffund 151): fahren() lässt ihn 50 px zum Stegende gehen
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [30, 238], skala: 0.75, schatten: false}
     baum: {bild: res://grafik/props/olympia_baum_vorn.png, rect: [60, 130, 46, 122], baseline: 250}   # Stamm vor der Fähre
@@ -317,8 +317,8 @@ startbuero:
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
   marker:
-    start: [110, 250]
-    von_agora: [110, 250]
+    start: [245, 322]   # Prüffund 153: vorn an der freien Kante, nicht zwischen den Wartenden
+    von_agora: [245, 322]
     hermes: [220, 290]
   figur_skala:                 # Beamte stehen hinten hinter dem Schalter, waren größer als Max vorn (R5-W2-15): etwa 15 % unter der Tiefe dort
     beamter_1: 0.68
@@ -441,8 +441,8 @@ werkstatt:
   tiefe: 0.8
   laufbereich: [[190, 240], [632, 240], [632, 356], [8, 356], [8, 330], [190, 330]]
   marker:
-    start: [600, 330]
-    von_hafen_syrakus: [600, 330]
+    start: [515, 348]   # Prüffund 154: vor Spiegel und Amphore auf die freie Bodenfläche
+    von_hafen_syrakus: [515, 348]
   figur_skala:                 # Hieron war rund 206 px hoch, Max daneben rund 160 (R5-W2-23); jetzt etwa 170
     hieron: 0.8
   figuren:
