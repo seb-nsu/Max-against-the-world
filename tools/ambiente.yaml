@@ -190,14 +190,14 @@ W2-B14:
 W2-B15:
   quelle: runde2/ambiente/W2-B15_segelschiff_b.png
   ziel: segelschiff
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   raster: 8x1
   anker: unten
   breite: 28
 W2-B16:
   quelle: runde2/ambiente/W2-B16_moewe_fliegt.png
   ziel: moewe_fliegt
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   raster: 6x1
   anker: mitte
   bilder: [1, 2, 3, 4, 5]
@@ -205,7 +205,7 @@ W2-B16:
 W2-B17:
   quelle: runde2/ambiente/W2-B17_moewe_pfahl.png
   ziel: moewe_pfahl
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   ausschnitt: [0, 250, 3168, 640]    # Möwe und Pfahlkopf; der Pfahl ist im Hafen gemalt
   raster: 6x1
   anker: unten
@@ -213,7 +213,7 @@ W2-B17:
 W2-B18:
   quelle: runde2/ambiente/W2-B18_hafenarbeiter_c.png
   ziel: hafenarbeiter
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   raster: 8x1
   anker: unten
   toleranz: 70
@@ -222,21 +222,21 @@ W2-B19:
   quelle: runde2/ambiente/W2-B19_tintenfisch.png
   ziel: tintenfisch
   rosa: 999
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   raster: 6x1
   anker: unten
   hoehe: 18
 W2-B20:
   quelle: runde2/ambiente/W2-B20_ziege_grast_b.png
   ziel: ziege_grast
-  raum: w2_bg_faehrsteg_olympia_v01.png
+  raum: w2_bg_faehrsteg_olympia_v02.png
   anker: unten
   toleranz: 70
   hoehe: 22
 W2-B21:
   quelle: runde2/ambiente/W2-B21_sanduhr.png
   ziel: sanduhr
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   raster: 6x1
   anker: unten
   hoehe: 48
@@ -250,7 +250,7 @@ W2-B21-nil:
 W2-B21-gross:
   quelle: runde2/ambiente/W2-B21_sanduhr.png
   ziel: sanduhr_gross
-  raum: w2_bg_faehrsteg_olympia_v01.png
+  raum: w2_bg_faehrsteg_olympia_v02.png
   raster: 6x1
   anker: unten
   hoehe: 58
@@ -309,14 +309,14 @@ W2-B29:
 W2-B31:
   quelle: runde2/ambiente/W2-B31_wartende_bart.png   # mit Bart bis zum Boden (Review 17.11., W2-31); Original: W2-B31_wartende.png
   ziel: wartende
-  raum: w2_bg_startbuero_v01.png
+  raum: w2_bg_startbuero_v02.png
   raster: 4x2
   hoehe: 116
   bilder: [8, 2, 3, 7, 5, 6, 7, 8]   # Bild 1 und 4 haben einen kürzeren Bart: dafür Ruhebilder 7 und 8
 W2-B35:
   quelle: runde2/ambiente/W2-B35_ruderboot.png
   ziel: ruderboot
-  raum: w2_bg_hafen_syrakus_v01.png
+  raum: w2_bg_hafen_syrakus_v02.png
   bilder: [1, 2, 3, 4, 5, 6, 7, 8]
   breite: 40
 W2-B36:
@@ -390,7 +390,7 @@ W1-B23:
 hafen-vorn:
   art: vordergrund
   raum: w2_bg_hafen_syrakus_v02.png
-  maske_raum: w2_bg_hafen_syrakus_v01.png   # Malstil v02: Himmel blass, Umriss aus dem alten Raum
+  maske_raum: w2_bg_hafen_syrakus_v02.png   # Malstil v02: Himmel blass, Umriss aus dem alten Raum
   ausschnitt: [0, 85, 340, 215]
   ziel: hafen_vor_dem_meer
 

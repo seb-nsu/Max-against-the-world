@@ -734,6 +734,135 @@ def nr_1421():
     _bilder["game/grafik/oberflaeche/pixel_feld.png"] = ("RGBA", o[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy())
 
 
+_BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
+
+
+def _ringe_weich(a, cx, cy, r, w=4, innen=0):
+    """Harte Farbringe um eine Sonne weich machen: im Kreis (r) jede Himmelsfarbe an der Grenze zur Nachbarfarbe
+    w Pixel breit geordnet (Bayer 4×4) mit ihr verzahnen. Himmel = bläulich/grau und nicht zu dunkel, im inneren
+    Kreis (innen) auch die hellen Sonnenfarben; Gegenstände und 2 Pixel um sie herum bleiben unberührt."""
+    from scipy import ndimage
+    h, b = a.shape[:2]
+    yy, xx = np.mgrid[:h, :b]
+    d2 = (xx - cx) ** 2 + (yy - cy) ** 2
+    rgb = a[..., :3].astype(int)
+    rot, gruen, blau = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    summe = rgb.sum(-1)
+    himmel = ((blau >= rot - 45) & ~((gruen > blau + 5) & (gruen > rot - 30)) & (summe > 250))
+    himmel |= (d2 <= innen * innen) & (summe > 500)
+    kreis = d2 <= r * r
+    m = kreis & himmel & ~ndimage.binary_dilation(kreis & ~himmel, iterations=2)
+    key = rot * 65536 + gruen * 256 + blau
+    alt = a.copy()
+    farben, anzahl = np.unique(key[m], return_counts=True)
+    bay = _BAYER[yy % 4, xx % 4]
+    for f in farben[anzahl > 40]:
+        andere = m & (key != f)
+        if not andere.any():
+            continue
+        d, (iy, ix) = ndimage.distance_transform_edt(~andere, return_indices=True)
+        sel = m & (key == f) & (d <= w) & (bay < 0.5 * (1 - d / w))
+        a[sel] = alt[iy[sel], ix[sel]]
+
+
+def nr_158():
+    """Fährsteg Olympia und Hafen Syrakus: um die Sonne liefen große geschlossene Farbringe. Die Ringgrenzen sind jetzt
+    im Umkreis von 100 px geordnet verzahnt (je 4 px), der Rand der Sonnenscheibe gleich mit."""
+    _ringe_weich(bild("game/grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png"), 169, 44, 100, 4, innen=34)
+    _ringe_weich(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 148, 48, 100, 4, innen=34)
+
+
+def _boot_tafel(a, x0, y0, x1, y1):
+    """Leere Holztafel: eingeschnitztes Bootszeichen und drei angedeutete Zeilen (kein Wort, DE und EN gleich), mittig
+    auf dem Brett, dunkelste Holzfarbe, darunter eine Kante in hellem Holz."""
+    from collections import Counter
+    brett = a[y0:y1, x0:x1, :3].reshape(-1, 3)
+    farben = [tuple(int(v) for v in c) for c, _ in Counter(map(tuple, brett)).most_common(14)]
+    holz = sorted([c for c in farben if c[0] >= c[2]], key=sum)
+    dunkel = holz[0]
+    hell = [c for c in holz if c[0] > c[2] + 15 and sum(c) < 480][-1]
+    boot = [".......1.......", ".......11......", ".......111.....", ".......1111....", ".......11111...",
+            ".......1.......", "111111111111111", ".1111111111111.", "..11111111111.."]
+    zeichen = np.zeros((9, 39), bool)
+    for y, z in enumerate(boot):
+        zeichen[y, :15] = [ch == "1" for ch in z]
+    for y, laenge in ((1, 18), (4, 14), (7, 16)):
+        zeichen[y, 21:21 + laenge] = True
+    ox, oy = (x0 + x1 - 39) // 2, (y0 + y1 - 9) // 2
+    ys, xs = np.nonzero(zeichen)
+    for y, x in zip(ys, xs):
+        if not (y + 1 < 9 and zeichen[y + 1, x]):
+            a[oy + y + 1, ox + x, :3] = hell
+    a[oy + ys, ox + xs, :3] = dunkel
+
+
+def nr_204():
+    """Nildelta: rechts im Sand (x 1112–1180, y 203–258) lag eine krallenartige Kratzspur ohne Verursacher. Sie ist mit
+    dem Sand ringsum übermalt (Median 21 px, dann 9 px, auf die Farben des Ausschnitts). Die Pyramide auf der Spitze
+    bleibt (Gag). Die leeren Fährtafeln (Nildelta, Fährsteg Olympia, Hafen Syrakus) tragen jetzt einheitlich ein
+    eingeschnitztes Boot und drei angedeutete Zeilen."""
+    from scipy import ndimage
+    a = bild("game/grafik/hintergruende/w2_bg_nil_delta_v01.png")
+    for k, schwelle in ((21, 22), (9, 18)):
+        x0, y0, x1, y1 = 1112 - k, 203 - k, 1180 + k, 258 + k
+        t = a[y0:y1, x0:x1, :3].astype(int)
+        med = np.stack([ndimage.median_filter(t[..., c], size=k) for c in range(3)], -1)
+        m = np.zeros(t.shape[:2], bool)
+        m[k:-k, k:-k] = np.abs(t - med).sum(-1)[k:-k, k:-k] > schwelle
+        m = ndimage.binary_dilation(m, iterations=1)
+        m[:k], m[-k:], m[:, :k], m[:, -k:] = False, False, False, False
+        pal = np.unique(t.reshape(-1, 3), axis=0)
+        q = med[m]
+        t[m] = pal[((q[:, None, :] - pal[None]) ** 2).sum(-1).argmin(1)]
+        a[y0:y1, x0:x1, :3] = t
+    _boot_tafel(a, 150, 191, 210, 231)
+    _boot_tafel(bild("game/grafik/hintergruende/w2_bg_faehrsteg_olympia_v02.png"), 138, 154, 211, 199)
+    _boot_tafel(bild("game/grafik/hintergruende/w2_bg_hafen_syrakus_v02.png"), 59, 204, 123, 246)
+
+
+def nr_205():
+    """Stadion (Grundbild und Parade, der Himmel ist in beiden gleich): Um die Sonne lagen drei harte Ringe. Der
+    äußere (Graublau) ist jetzt Himmelblau, die übrigen Grenzen sind wie bei Nr 158 verzahnt (5 px)."""
+    for name in ("w2_bg_stadion_v01", "w2_bg_stadion_parade_v01"):
+        a = bild(f"game/grafik/hintergruende/{name}.png")
+        m = np.zeros(a.shape[:2], bool)
+        m[0:70, 40:280] = True
+        m &= (a[..., :3] == (70, 102, 154)).all(-1)
+        a[m, :3] = (39, 106, 184)
+        _ringe_weich(a, 157, 33, 95, 5, innen=30)
+
+
+def nr_187():
+    """Olivenöl angebrochen: sah fast aus wie der volle Krug. Der Korken ist ab, oben liegt die dunkle Öffnung, und
+    vom Rand läuft ein goldener Öltropfen über Hals und Schulter."""
+    a = bild("game/grafik/gegenstaende/olivenoel_angebrochen.png")
+    u, d, h, k = (24, 20, 37, 255), (62, 39, 49, 255), (254, 174, 52, 255), (254, 231, 97, 255)
+    a[:7] = 0
+    a[6, 9:17] = u
+    a[7, 8], a[7, 17] = u, u
+    a[7, 9:17] = d
+    a[7, 9], a[7, 16] = u, u
+    a[8, 10:16] = d
+    a[8:21, 11] = h
+    a[10, 11], a[14, 11] = k, k
+    a[21:23, 10:13] = h
+    a[21, 11] = k
+    a[23, 11] = h
+
+
+def nr_192():
+    """Sandgrube: die fünf Schrittlinien verloren sich unten im Sand. Ihre letzten 10 px sind jetzt 2 px breit und
+    dunkler, am Vordergrund sitzt je ein kurzer dunkler Endstrich; die Lücke der vierten Linie ist geschlossen."""
+    a = bild("game/grafik/nahansichten/sandgrube.png")
+    dunkel = (62, 46, 40, 255)
+    a[313:318, 453] = (95, 79, 55, 255)
+    for x, y in ((11, 318), (168, 318), (314, 317), (453, 317), (590, 317)):
+        for yy in range(y - 10, y + 1):
+            for xx in np.nonzero(a[yy, x - 6:x + 7, :3].astype(int).sum(1) < 300)[0] + x - 6:
+                a[yy, xx:xx + 2] = dunkel
+        a[y:y + 2, x - 4:x + 6] = dunkel
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":
