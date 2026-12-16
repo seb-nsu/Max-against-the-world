@@ -769,6 +769,15 @@ def _ringe_weich(a, cx, cy, r, w=4, innen=0):
         a[sel] = alt[iy[sel], ix[sel]]
 
 
+def nr_157():
+    """Startbüro: Im rechten Papierberg kippten die Bögen ohne Auflage ineinander, oben wirkte er wie Fels; der
+    hintere Tischstapel bei x≈225 war ebenso weich. Neu (Gemini, 16.12.): Blätter mit geraden Kanten und kurzen
+    Falten. Vom Tisch nur der große Stapel, die Rollen daneben bleiben."""
+    a = bild("game/grafik/hintergruende/w2_bg_startbuero_v02.png")
+    _gemini_einbau(a, "157_papierberg", (440, 20, 640, 280), (452, 22, 640, 280), schwelle=40)
+    _gemini_einbau(a, "157_tischstapel", (180, 80, 300, 176), (203, 95, 241, 160), schwelle=40)
+
+
 def nr_158():
     """Fährsteg Olympia und Hafen Syrakus: um die Sonne liefen große geschlossene Farbringe. Die Ringgrenzen sind jetzt
     im Umkreis von 100 px geordnet verzahnt (je 4 px), der Rand der Sonnenscheibe gleich mit."""
@@ -822,6 +831,44 @@ def nr_205():
         _ringe_weich(a, 157, 33, 95, 5, innen=30)
 
 
+def nr_184():
+    """Kanal 7, Hilferuf 1 und 2: Die Kopfbedeckungen der beiden Fächerwedler stießen auf gleicher Höhe an Ramses'
+    Kopftuch, in Bild 2 griff der Fächer in seinen Kopf. Die Wedler-Köpfe rücken 4 px nach außen (nach unten bis
+    Zeile 62 auslaufend geschert, Körper hinter Archimedes bleiben), frei werdende Stellen und in Bild 2 der höher
+    gehaltene Fächer kommen aus Gemini-Leerbildern ohne Wedler (16.12., auf die Bildfarben gerechnet)."""
+    from scipy import ndimage
+    for n in (1, 2):
+        a = bild(f"game/grafik/einblendungen/kanal7_hilferuf_{n}.png")
+        o = a[..., :3].astype(int).copy()
+        leer = np.asarray(Image.open(QUELLEN_GEMINI / f"184_hilferuf_{n}_leer.png").convert("RGB")).astype(int)
+        pal = np.unique(o.reshape(-1, 3), axis=0)
+        lq = pal[((leer.reshape(-1, 1, 3) - pal[None]) ** 2).sum(-1).argmin(1)].reshape(leer.shape)
+        d = np.abs(o - leer).sum(-1) > 90
+        out = o.copy()
+        for x0, x1, s in ((36, 72, -4), (88, 122, 4)):
+            box = np.zeros_like(d)
+            box[22:88, x0:x1] = True
+            m = ndimage.binary_fill_holes(ndimage.binary_closing(d & box, iterations=2))
+            lab, k = ndimage.label(m)
+            if k:
+                m = lab == 1 + np.argmax(ndimage.sum(m, lab, range(1, k + 1)))
+            m = ndimage.binary_dilation(m, iterations=1) & box
+            out[m] = lq[m]
+            ys, xs = np.nonzero(m)
+            yu = 62
+            sh = np.round(s * np.clip((yu - ys) / (yu - ys.min()), 0, 1)).astype(int)
+            unten = ys >= yu
+            out[ys[unten], xs[unten]] = o[ys[unten], xs[unten]]
+            ob = ~unten
+            out[ys[ob], xs[ob] + sh[ob]] = o[ys[ob], xs[ob]]
+        if n == 2:
+            box = np.zeros_like(d)
+            box[0:32, 74:118] = True
+            m = ndimage.binary_closing(d & box, iterations=1) & box
+            out[m] = lq[m]
+        a[..., :3] = out
+
+
 def nr_187():
     """Olivenöl angebrochen: sah fast aus wie der volle Krug. Der Korken ist ab, oben liegt die dunkle Öffnung, und
     vom Rand läuft ein goldener Öltropfen über Hals und Schulter."""
@@ -852,6 +899,13 @@ def nr_192():
                 a[yy, xx:xx + 2] = dunkel
         a[y:y + 2, x - 4:x + 6] = dunkel
 
+
+
+def nr_206():
+    """Thronsaal Ramses: Das helle Sprossenfenster (x 445–525, y 85–225) wirkte wie ein modernes Holzfenster. Neu
+    (Gemini, 16.12.): Steinöffnung mit Sturz und vier Steinstreben, warmes Licht dazwischen."""
+    a = bild("game/grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png")
+    _gemini_einbau(a, "206_thronsaal_fenster", (434, 78, 544, 238), (434, 78, 544, 238), schwelle=45)
 
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 

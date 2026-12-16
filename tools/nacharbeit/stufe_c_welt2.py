@@ -1094,39 +1094,6 @@ def nr_1010():
         b.put("rueckwaerts", len(neu) - 1 - i, c)
 
 
-def nr_1022():
-    """Leonidas, losrennen: Bilder 4–7 sind 0–3 mit getauschten Beinfarben; der weiße Doppelstreifen des Beins, das
-    dort dunkel wird, verschwand ganz und blitzte beim nächsten Kontakt wieder auf. Er läuft jetzt in einem
-    Schattenweiß (139, 155, 180) weiter."""
-    b = bogen("leonidas")
-    for i in range(4, 8):
-        weiss = (b.get("losrennen", i - 4)[..., :3] == 255).all(-1)
-        c = b.get("losrennen", i)
-        f = c[..., :3].astype(int)
-        dunkel = (f == (18, 78, 137)).all(-1) | (f == (38, 43, 68)).all(-1)
-        c[weiss & dunkel & (c[..., 3] > 0), :3] = (139, 155, 180)
-        b.put("losrennen", i, c)
-
-
-def nr_1023():
-    """Leonidas, losrennen: Von 0 nach 1 blieb der aufsetzende vordere Fuß fast am selben Ort, während der Körper 26 px
-    weiterläuft (Rutscher). In 1 und 5 ist das vordere Bein jetzt von der Hüfte an geschert: Fuß 11 px weiter hinten,
-    Knie darüber."""
-    b = bogen("leonidas")
-    y0, y1, x0, dx = 140, 223, 98, -11
-    for i in (1, 5):
-        c = b.get("losrennen", i)
-        teil = np.zeros(c.shape[:2], bool)
-        teil[y0:y1, x0:] = True
-        teil &= c[..., 3] > 0
-        n = c.copy()
-        n[teil] = 0
-        ys, xs = np.nonzero(teil)
-        n[ys, xs + np.round(dx * (ys - y0) / (y1 - 1 - y0)).astype(int)] = c[ys, xs]
-        b.put("losrennen", i, n)
-    _leonidas_fern_fuss()
-
-
 def _stab_linie(c, holz):
     """Mittellinie des Fährmann-Stabs x = a*y + b aus den Zeilen unter der Hand (100–188, rechter Holzlauf)."""
     ys, xs = [], []
@@ -1185,37 +1152,25 @@ def nr_1021():
         b.put("walk", i, n)
 
 
-def _leonidas_fern_fuss():
-    """losrennen (Sebastian 16.12.: „die Füße verändern sich nicht“): Beide Sandalen waren in allen Bildern gleich
-    hell, so sah man den Beinwechsel nur an der Hose. Der Fuß am fernen (dunklen) Bein ist jetzt wie das Bein abgedunkelt
-    (Faktor 0,68). In 0–3 ist das der hintere Fuß; 4–7 haben dieselbe Kontur, dort ist es der jeweils andere."""
-    b = bogen("leonidas")
-    dunkel = [(18, 78, 137), (38, 43, 68)]
-    hell = [(0, 153, 219), (255, 255, 255), (139, 155, 180)]
-
-    def ist(c, farben):
+def nr_1019():
+    """Hofkater, weggehen: In den Mittelstellungen (1→2, 5→6) standen die Vorderpfoten fast am selben Ort, die helle
+    Pfote rückte nur einen Pixel zurück (Soll 5,5 px je Takt). In 2 und 6 ist das Standbein jetzt ab Zeile 55 nach
+    hinten geschert (Pfote 4 px zurück), das dunkle Schwungbein nach vorn (Pfote 5 px vor). Die Beine werden nach Farbe
+    getrennt, die Kontur gehört zum nächsten Bein. Gemini-Posenbogen vom 16.12. nur als Bewegungsvorlage."""
+    b = bogen("hofkater")
+    dunkel = (115, 62, 57)
+    y0 = 55
+    for k in (2, 6):
+        c = b.get("weggehen", k)
+        m = c[..., 3] > 0
+        m[:y0], m[:, :34] = False, False
         f = c[..., :3].astype(int)
-        m = np.zeros(c.shape[:2], bool)
-        for q in farben:
-            m |= (f == q).all(-1)
-        return m & (c[..., 3] > 0)
-
-    fern = {}
-    for i in range(8):
-        c = b.get("losrennen", i)
-        fuss = (c[..., 3] > 0) & ~ist(c, dunkel + hell + [(24, 20, 37)])
-        fuss[:140] = False
-        lab, n = ndimage.label(fuss)
-        nd = ndimage.binary_dilation(ist(c, dunkel), iterations=4)
-        nh = ndimage.binary_dilation(ist(c, hell), iterations=4)
-        kand = sorted((int((lab == k).sum() and ((lab == k) & nd).sum() - ((lab == k) & nh).sum()), k)
-                      for k in range(1, n + 1) if (lab == k).sum() >= 15)
-        assert len(kand) == 2, f"losrennen {i}: {len(kand)} Füße"
-        if i < 4:
-            k = kand[-1][1]
-            fern[i + 4] = kand[0][1]
-        else:
-            k = fern[i]
-        m = lab == k
-        c[m, :3] = (c[m, :3] * 0.68).astype(np.uint8)
-        b.put("losrennen", i, c)
+        ist_d = (f == dunkel).all(-1) & m
+        ist_l = m & ~ist_d & ~(f == (24, 20, 37)).all(-1)
+        m_d = m & (ndimage.distance_transform_edt(~ist_d) < ndimage.distance_transform_edt(~ist_l))
+        n = c.copy()
+        n[m] = 0
+        for teil, d in ((m & ~m_d, -4), (m_d, 5)):
+            ys, xs = np.nonzero(teil)
+            n[ys, xs + np.round(d * (ys - y0) / (71 - y0)).astype(int)] = c[ys, xs]
+        b.put("weggehen", k, n)
