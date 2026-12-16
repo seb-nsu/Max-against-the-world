@@ -1156,7 +1156,12 @@ def nr_1019():
     """Hofkater, weggehen: In den Mittelstellungen (1→2, 5→6) standen die Vorderpfoten fast am selben Ort, die helle
     Pfote rückte nur einen Pixel zurück (Soll 5,5 px je Takt). In 2 und 6 ist das Standbein jetzt ab Zeile 55 nach
     hinten geschert (Pfote 4 px zurück), das dunkle Schwungbein nach vorn (Pfote 5 px vor). Die Beine werden nach Farbe
-    getrennt, die Kontur gehört zum nächsten Bein. Gemini-Posenbogen vom 16.12. nur als Bewegungsvorlage."""
+    getrennt, die Kontur gehört zum nächsten Bein. Gemini-Posenbogen vom 16.12. nur als Bewegungsvorlage.
+    Sebastian 16.12. „noch nicht richtig“: Die Vorderbeine liefen im Halbtakt, in 4–7 stand wie in 0–3 immer das
+    helle Bein und schwang immer das dunkle, das helle rutschte von 3 nach 4 von hinten nach vorn. In 4–7 tragen die
+    Vorderbeine jetzt die Formen aus 0–3 mit getauschten Rollen: das dunkle (ferne) Bein in der Form des hellen,
+    das helle (nahe) in der Form des dunklen und davor. Ab Zeile 56; darüber setzt sich das helle Bein bis zum
+    Rumpf fort, das dunkle bekommt an der Schnittzeile die Rumpfkontur."""
     b = bogen("hofkater")
     dunkel = (115, 62, 57)
     y0 = 55
@@ -1174,3 +1179,42 @@ def nr_1019():
             ys, xs = np.nonzero(teil)
             n[ys, xs + np.round(d * (ys - y0) / (71 - y0)).astype(int)] = c[ys, xs]
         b.put("weggehen", k, n)
+    umr, hell = (24, 20, 37), (254, 174, 52)
+    y0 = 56
+
+    def teile(c):
+        m = c[..., 3] > 0
+        m[:y0], m[:, :34] = False, False
+        f = c[..., :3].astype(int)
+        ist_d = (f == dunkel).all(-1) & m
+        ist_l = m & ~ist_d & ~(f == umr).all(-1)
+        m_d = m & (ndimage.distance_transform_edt(~ist_d) < ndimage.distance_transform_edt(~ist_l))
+        return m, m & ~m_d, m_d
+
+    alt = [b.get("weggehen", i) for i in range(8)]
+    for i in range(4, 8):
+        q = alt[i - 4]
+        _, m_l, m_d = teile(q)
+        um = (q[..., :3] == umr).all(-1)
+        n = alt[i].copy()
+        n[teile(n)[0]] = 0
+        a = q.copy()
+        a[m_l & ~um, :3] = dunkel
+        n[m_l] = a[m_l]
+        a = q.copy()
+        a[m_d & ~um, :3] = hell
+        n[m_d] = a[m_d]
+        for x in range(34, n.shape[1]):
+            if not n[y0, x, 3]:
+                continue
+            unten = tuple(int(v) for v in n[y0, x, :3])
+            if unten == hell:
+                for y in range(y0 - 1, y0 - 8, -1):
+                    if n[y, x, 3] and tuple(int(v) for v in n[y, x, :3]) == dunkel:
+                        n[y, x, :3] = hell
+                    else:
+                        break
+            elif unten == dunkel and n[y0 - 1, x, 3] and tuple(int(v) for v in n[y0 - 1, x, :3]) == hell:
+                n[y0 - 1, x, :3] = umr
+        b.put("weggehen", i, n)
+
