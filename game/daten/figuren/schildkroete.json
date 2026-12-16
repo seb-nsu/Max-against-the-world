@@ -17,8 +17,8 @@
    "schleife": true
   },
   "kopf_einziehen": {
-   "von": 8,
-   "bilder": 7,
+   "von": 31,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -28,6 +28,7 @@
     1,
     1,
     2,
+    7,
     3,
     3,
     4,
@@ -60,5 +61,6 @@
    "ms": 100,
    "schleife": true
   }
- }
+ },
+ "spalten": 31
 }
