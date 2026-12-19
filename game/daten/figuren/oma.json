@@ -49,7 +49,7 @@
    "bilder": 8,
    "ms": 120,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 32
   },
   "arme_verschraenken": {
    "von": 16,

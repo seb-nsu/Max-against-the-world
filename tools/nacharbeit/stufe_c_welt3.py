@@ -551,3 +551,87 @@ def nr_1161():
     b.put("reden_pose", 2, _kopf_rein(g2, alt[2], 46, 78))
     b.put("reden_pose", 3, _kopf_rein(g1, alt[3], 46, 78))
     b.anim("reden_pose")["folge"] = [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 0, 0]
+
+
+def rig_gang(fid, anim, aenderung, nachher=None):
+    """Gang neu aus dem Lauf-Rig mit geänderter Konfiguration (Nr 1119, 1358, 1362). Das Rig wird mit der
+    Konfiguration im Repo („alt“) und mit „aenderung“ („neu“) gebaut. Je Spielbild wird das alte Rig-Bild über den
+    Oberkörper (Kopf und Rumpf ändern sich nicht) auf die Zelle gelegt. Ohne „nachher“ werden nur die Pixel ersetzt,
+    in denen sich alt und neu unterscheiden; spätere Pixelkorrekturen am Spielbild bleiben so erhalten. Mit
+    „nachher(bild, zelle_alt)“ wird das neue Bild ganz eingesetzt und danach so nachbearbeitet wie damals das alte
+    (Oma: angehoben und gestreckt, Nr 1364); die Unterkante des alten Spielbilds dient dann als Bezug."""
+    import json
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+    from PIL import Image
+    from stufe_c import R
+    ordner = R / "tools/lauf_rig/figuren" / fid
+    k = json.loads((ordner / "konfig.json").read_text(encoding="utf-8"))
+    for s in ("stand", "bein_bild", "rumpf_bild", "winkel"):
+        if s in k:
+            k[s] = str((ordner / k[s]).resolve())
+    tmp = Path(tempfile.mkdtemp())
+
+    def bauen(name, k2):
+        (tmp / f"{name}.json").write_text(json.dumps(k2), encoding="utf-8")
+        subprocess.run([sys.executable, str(R / "tools/lauf_rig/bein_rig.py"), str(tmp / f"{name}.json"), name],
+                       capture_output=True, check=True)
+        s = np.asarray(Image.open(tmp / f"{name}.png").convert("RGBA"))
+        w = s.shape[1] // k2.get("bilder", 8)
+        return [s[:, i * w:(i + 1) * w] for i in range(k2.get("bilder", 8))]
+
+    alt, neu = bauen("alt", k), bauen("neu", {**k, **aenderung})
+    b = bogen(fid)
+
+    def oben(a, n_=60):
+        m = a[..., 3] > 0
+        y0 = int(np.nonzero(m.any(1))[0].min())
+        xs = np.nonzero(m[y0:y0 + n_].any(0))[0]
+        return y0, int(xs.min())
+
+    def setzen(q, dy, dx, H, W):
+        z = np.zeros((H, W, 4), np.uint8)
+        ys, xs = np.nonzero(q[..., 3] > 0)
+        ok = (ys + dy >= 0) & (ys + dy < H) & (xs + dx >= 0) & (xs + dx < W)
+        z[ys[ok] + dy, xs[ok] + dx] = q[ys[ok], xs[ok]]
+        return z
+
+    for i in range(b.anim(anim)["bilder"]):
+        c = b.get(anim, i)
+        a = alt[i]
+        if nachher is None:
+            (cy, cx), (ay, ax) = oben(c), oben(a)
+            dy, dx = cy - ay, cx - ax
+        else:
+            unten_c = int(np.nonzero(c[..., 3].any(1))[0].max())
+            unten_a = int(np.nonzero(a[..., 3].any(1))[0].max())
+            dy = unten_c - unten_a
+            mc, ma = c[..., 3] > 0, a[..., 3] > 0
+            dx = int(np.nonzero(mc[:unten_c - 60].any(0))[0].min()) - int(np.nonzero(ma[:unten_a - 60].any(0))[0].min())
+        A, N = setzen(a, dy, dx, b.H, b.W), setzen(neu[i], dy, dx, b.H, b.W)
+        if nachher is None:
+            # Kontrolle: das alte Rig-Bild muss fast deckungsgleich auf dem Spielbild liegen
+            abw = (np.abs(A.astype(int) - c.astype(int)).sum(-1) > 0).sum()
+            assert abw < 200, f"{fid}.{anim} Bild {i}: altes Rig passt nicht ({abw} px)"
+            d = (A != N).any(-1)
+            n = c.copy()
+            n[d] = N[d]
+        else:
+            n = nachher(N, c)
+        b.put(anim, i, n)
+
+
+def nr_1119():
+    """Klon, Gang: Der belastete Schuh rückte von Bild 3 auf 4 um 10 px statt gleichmäßig, in 4 und 5 rutschte er
+    nach vorn. Neu „zeit_gleich“ im Lauf-Rig: die acht Bilder liegen an den Zeitpunkten, an denen der Standfuß je
+    Bild gleich weit (6,4 px) zurückwandert; „knie_schwung“ 0,3 hebt den hinteren Fuß an der Kreuzung ab."""
+    rig_gang("klon", "walk", {"zeit_gleich": True, "knie_schwung": 0.3})
+
+
+
+def nr_1106():
+    """deckert walk: Kopf rückt beim Start um 4 px vor. Gehreihe am Kopf des Stands ausrichten (Schuhstellungen
+    selbst sind ein Lauf-Neubau)."""
+    x_wie_stand(bogen("deckert"), "walk")

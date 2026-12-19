@@ -380,10 +380,37 @@ def bein(winkel, hx, hy, dunkel, grund=None):
 
 hx0, hy0 = k["huefte"][0] + R, k["huefte"][1] + R
 boden = R + np.nonzero(st[..., 3].any(1))[0].max()
-bilder, bericht, fuss_dx = [], [], []
+bilder, bericht, fuss_dx, standfuss = [], [], [], []
 lagen = []
+
+
+def zeiten_gleich():
+    """"zeit_gleich": true (Nr 1119, 1121, 1122, 1358, 1362): Bildzeitpunkte so wählen, dass der Standfuß (der tiefere
+    Fuß, der nach hinten wandert) von Bild zu Bild gleich weit nach hinten kommt. Der Clip verteilt den Rücklauf ungleich (mal 1 px vor,
+    mal 10 px zurück); bei gleichmäßiger Fahrt im Spiel rutscht der Fuß dann. Gleiche Bilder, nur andere Zeitpunkte."""
+    m = 720
+    ts = np.linspace(a0, a1, m + 1)
+    fx = {"nah": hx0, "fern": hx0 + k.get("huefte_fern_dx", -3)}
+    pos = []
+    for t in ts:
+        w_ = knie_beugen(t, wert(t))
+        pos.append({s_: knoechel(w_[s_], fx[s_], hy0) for s_ in ("nah", "fern")})
+    weg = [0.0]
+    for j in range(1, len(ts)):
+        a, b = pos[j - 1], pos[j]
+        st_ = max(("nah", "fern"), key=lambda s_: b[s_][1])
+        zu = {s_: a[s_][0] - b[s_][0] for s_ in ("nah", "fern")}
+        if abs(b["nah"][1] - b["fern"][1]) < 1.5:    # beide Füße am Boden: der langsamere trägt
+            weg.append(weg[-1] + max(0.0, min(zu.values())))
+        else:
+            weg.append(weg[-1] + max(0.0, zu[st_]))
+    weg = np.array(weg)
+    return [float(np.interp(weg[-1] * i / n, weg, ts)) for i in range(n)]
+
+
+T_ = zeiten_gleich() if k.get("zeit_gleich") else [a0 + (a1 - a0) * i / n for i in range(n)]
 for i in range(n):
-    t_ = a0 + (a1 - a0) * i / n
+    t_ = T_[i]
     w = knie_beugen(t_, wert(t_))
     grund = None
     if k.get("abrollen"):              # Standfuß flach auf den Boden, Spitze des abrollenden Fußes nicht darunter
@@ -413,7 +440,7 @@ for i in range(n):
     dy = dys[i]
     hb = np.zeros((CH, CW, 4), np.uint8); hb[R:R + H, R:R + W] = hinten
     r = np.zeros((CH, CW, 4), np.uint8)
-    r[R:R + H, R:R + W] = arm_schwingen(rumpf, a0 + (a1 - a0) * i / n) if "arm" in k else rumpf
+    r[R:R + H, R:R + W] = arm_schwingen(rumpf, T_[i]) if "arm" in k else rumpf
     if "schwingen" in k:
         sw = k["schwingen"]; ph = math.sin(2 * math.pi * sw.get("je_zyklus", 2) * i / n + sw.get("phase", 0.0))
         for y in range(R + sw["ab"], R + H):
@@ -437,6 +464,9 @@ for i in range(n):
     for _s in ("nah", "fern"):
         _o, _u, _f = w[_s]; _fx[_s] = math.sin(_o) * OB["laenge"] + math.sin(_u) * UN["laenge"]
     fuss_dx.append(_fx["nah"] - _fx["fern"])
+    _kn = {_s: knoechel(w[_s], hx0 + (k.get("huefte_fern_dx", -3) if _s == "fern" else 0), hy0) for _s in ("nah", "fern")}
+    _st = max(("nah", "fern"), key=lambda _s: _kn[_s][1])
+    standfuss.append(f"{_st} {_kn[_st][0] - R:.1f}")
     _a = np.array(bild)[..., 3] > 0
     if _a[0].any() or _a[-1].any() or _a[:, 0].any() or _a[:, -1].any():
         bericht.append(f"Bild {i + 1}: FIGUR AM BILDRAND ABGESCHNITTEN")
@@ -471,5 +501,5 @@ bericht.insert(0, f"Fußwechsel: nah minus fern {_mn:.0f} bis {_mx:.0f} px -> {'
                   f"längste senkrechte Schnittkante {_kl} px{' -> ZU LANG' if _kl > 10 else ''}")
 Path(basis / "pruefung.txt").write_text(
     f"Rumpf: Löcher gefüllt {n_loch}, Beinfarben-Reste unter der Hüfte {reste}, Schnittkante {int(kante.sum())} px\n"
-    + "\n".join(bericht) + "\n", encoding="utf-8")
+    + "\n".join(bericht) + "\nStandfuß (Knöchel x je Bild): " + " | ".join(standfuss) + "\n", encoding="utf-8")
 print(praefix, n, "Bilder", CW, "x", CH, "| Löcher", n_loch, "| Reste", reste)

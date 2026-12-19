@@ -8,7 +8,7 @@ from scipy import ndimage
 
 from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
-                           gemini_bild)
+                           gemini_bild, rig_gang)
 
 OMA_GESTEN = ("arme_verschraenken", "zeigefinger", "haende_huefte", "kuchen_schneiden", "keks_beissen", "massband",
               "gabel")
@@ -194,3 +194,45 @@ def nr_1370():
     """Modell 08/15 arm_drehen 1: der Arm schwingt bis Schulterhöhe nach hinten, bevor er über den Kopf geht
     (der hintere Teil des Kreises fehlte)."""
     gemini_bild("modell_0815", "arm_drehen", 1, "b1370_arm_1")
+
+
+def nr_1358():
+    """Mutter, Gang (Nr 1358–1361): Der Standfuß wanderte ungleich (erst 4 px, dann 12 px je Bild), in 3 und 7
+    verschwand der hintere Schuh hinter dem Standbein, die Hand hing still unter dem Ärmel, die Standsohle hob sich
+    beim Wechsel. Neu im Lauf-Rig: „zeit_gleich“ (Standfuß 9 px je Bild), „knie_schwung“ 0,3 (freier Fuß hebt sichtbar
+    ab), „abrollen“ (Standsohle flach auf einer Linie) und Hand mit vollem Armwinkel des Clips (Faktor 1 statt 0,5)."""
+    rig_gang("mutter", "walk", {"zeit_gleich": True, "knie_schwung": 0.3, "abrollen": True,
+                                 "arm": {"zone": [105, 127, 18, 44], "faktor": 1.0}})
+
+
+def _oma_strecken(n, c):
+    """Wie Nr 1364: Bild so weit anheben, dass der Dutt auf Standhöhe liegt, und die Unterschenkel um denselben
+    Betrag verlängern (Schnitt in Schienbeinhöhe), damit die Sohlen auf dem Boden bleiben."""
+    b = bogen("oma")
+    d = int(np.nonzero(n[..., 3].any(1))[0].min()) - int(np.nonzero(b.get("idle", 0)[..., 3].any(1))[0].min())
+    if d <= 0:
+        return n
+    hoch = np.zeros_like(n)
+    hoch[:-d] = n[d:]
+    cut = 165 - d
+    out = hoch.copy()
+    out[cut + d:] = hoch[cut:hoch.shape[0] - d]
+    out[cut:cut + d] = hoch[cut]
+    return out
+
+
+def nr_1362():
+    """Oma, Gang (Nr 1362/1363): Die vordere Schuhspitze wanderte beim Belasten 1 px vor statt zurück, in 3 und 7
+    war das Spielbein hinter dem Standbein verschwunden. Neu im Lauf-Rig: „zeit_gleich“ und „knie_schwung“ 0,3;
+    danach wie bisher angehoben und gestreckt (Nr 1364)."""
+    rig_gang("oma", "walk", {"zeit_gleich": True, "knie_schwung": 0.3}, nachher=_oma_strecken)
+
+
+def nr_1366():
+    """Zeldina Finale, Gang (Nr 1366): Der freie Arm hing in allen Bildern an derselben Falte, der Oberkörper wirkte
+    auf die Beine gesetzt. Neu im Lauf-Rig: Unterarm und Hand pendeln mit dem Armwinkel des Clips (frei werdende
+    Stellen in Kleidfarbe), dazu „zeit_gleich“ für einen gleichmäßig wandernden Standfuß. Die Stabhand bleibt ruhig."""
+    rig_gang("zeldina_finale", "walk", {
+        "zeit_gleich": True,
+        "arm": {"zone": [88, 114, 34, 58], "farben": [[236, 188, 155], [180, 128, 107]],
+                "fuellen": [[39, 101, 108], [26, 64, 67]], "faktor": 1.0}})
