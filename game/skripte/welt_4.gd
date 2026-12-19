@@ -1913,15 +1913,32 @@ func _zombies_zurueck() -> void:
 
 
 ## Die Küchentür kommt per Bild-in-Bild in den Keller (R6).
+## Seit der ChatGPT-Prüfung 19.12. (D3) schiebt der Spieler die Tür selbst (oberflaeche/genre_tuer.gd);
+## im Testmodus und in den Anspieltests rutscht sie von allein.
+const GENRE_TUER := preload("res://oberflaeche/genre_tuer.gd")
+
+
 func _genre_tuer() -> void:
+	Spiel.in_szene += 1  # kein Speichern und kein Pausemenü, solange das Bild-in-Bild offen ist
+	await _sag("W4_KELL_MAX_0210")
+	var bild: CanvasLayer = null
+	if not Spiel.testmodus:
+		bild = GENRE_TUER.new()
+		bild.name = "GenreTuer"
+		Spiel.add_child(bild)
+		Spiel.hud.visible = false  # Porträts und Pfote lägen über dem Bild
+	await _szene(["W4_KELL_NAR_0220", "W4_KELL_MAX_0230"])
+	if is_instance_valid(bild):
+		G.block()  # Leiste zu
+		bild.wartet = true
+		await bild.geschoben
+		G.unblock()
+	await _szene(["W4_KELL_SOH_0240", "W4_KELL_SMU_0250", "W4_KELL_MAX_0260"])
+	if is_instance_valid(bild):
+		bild.queue_free()
+		Spiel.hud.visible = true
 	await _szene(
 		[
-			"W4_KELL_MAX_0210",
-			"W4_KELL_NAR_0220",
-			"W4_KELL_MAX_0230",
-			"W4_KELL_SOH_0240",
-			"W4_KELL_SMU_0250",
-			"W4_KELL_MAX_0260",
 			"W4_KELL_NAR_0270",
 			_vater_kommt_herein,
 			"W4_KELL_VAT_0280",
@@ -1933,6 +1950,7 @@ func _genre_tuer() -> void:
 			"W4_KELL_VAT_0330"
 		]
 	)
+	Spiel.in_szene -= 1
 	Zustand.loese("R6")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)

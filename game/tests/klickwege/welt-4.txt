@@ -186,6 +186,9 @@ option 0010
 warte
 option "Moment."
 warte
+# Die Programmzeitschrift liegt offen über der Antwortauswahl: erst schließen (Nachttest rot seit 12.12.)
+taste esc
+warte
 option "Antwort B"
 warte
 option "Antwort A"
@@ -207,31 +210,42 @@ warte
 klick inv:splitscreen_adapter
 warte
 klick @roehrenfernseher
+warte
+# Bild-in-Bild (ChatGPT-Prüfung 19.12., D3): die Küchentür links greifen und über den weißen Rand ziehen
+erwarte S.has_node("GenreTuer")
+drueck 263 200
+maus 300 200
+maus 360 200
+maus 400 200
+los 400 200
 bis Z.geloest("R6")
 # FUND (behoben): Die Taste Stumm blieb nach der Genre-Tür unsichtbar, bis Max den Keller verließ und wieder betrat.
 klick @taste_stumm
 warte
 erwarte I.is_item_in_inventory("TasteStumm")
 stand sichern w4_12_nach_R6
-#-- Block 10: R7 Lichterkette (alle sechs Nachrichten, die letzte erst nach den anderen)
+#-- Block 10: R7 Lichterkette (D2, 19.12.: Pflicht sind Nachricht 2 und 3, dann „Bis später“; 1, 4 und 5 bleiben danach wählbar)
 klick @ausgang_spukhaus_halle
 ankunft spukhaus_halle
 klick @lichterkette
 warte
-option 1
+option "W-E-R I-S-T"
 warte
-option 1
+option "W-O-H-E-R"
 warte
-option 1
-warte
-option 1
-warte
-option 1
-warte
-option 1
+option "B-I-S S-P"
 warte
 bis Z.geloest("R7")
 erwarte Z.geloest("R7")
+klick @lichterkette
+warte
+option "H-A-L-L-O"
+warte
+option 1
+warte
+option 1
+warte
+erwarte Z.wert("W4_NACHRICHTEN", []).size() == 6
 stand sichern w4_14_nach_R7
 #-- Block 11: R10 Käsemann (Käse und Banane wandeln sich beim Umschalten: leuchtend, faulig, dann Wunderkäse und Stinkbombe in Kapitolis)
 klick inv:taste_umschalten

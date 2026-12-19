@@ -3546,7 +3546,8 @@
        "sprecher": "MAX",
        "blasen": [
         "W4_HALL_MAX_0260"
-       ]
+       ],
+       "bedingung_text": "wenn alle Nachrichten gehört sind"
       }
      ]
     },
