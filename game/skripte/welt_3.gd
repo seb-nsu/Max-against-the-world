@@ -269,6 +269,8 @@ const TEST := [
 		]
 	},
 ]
+## Stelle der menschlichen Antwort je Frage (oben, unten, Mitte)
+const MENSCH_STELLE := [0, 2, 1]
 ## Beobachtungen (R1a): Figur → Schalter
 const BEOBACHTUNG := {
 	"frau_regenschirm": "W3_BEOBACHTUNG_SCHIRM",
@@ -942,6 +944,15 @@ func nach_uebergang_stadtstrasse(_raum, _x) -> bool:
 	return true
 
 
+## Spielstand auf der Stadtstraße geladen: Der Wecker läuft neu an, sonst bliebe er für immer auf 5:59
+## (ChatGPT-Prüfung 19.12., 6.A). Die halbe Minute zählt ab dem Laden.
+func nach_laden_stadtstrasse(_raum, _x) -> bool:
+	if not _wecker_wartet:
+		_wecker_bis = 0
+	_wecker_warten()
+	return false
+
+
 func nach_uebergang_kueche_orakel(_raum, _x) -> bool:
 	return await _erstes_betreten("kueche_orakel")
 
@@ -1138,7 +1149,8 @@ func option_deckert_0090() -> bool:
 		await _sag(f.frage)
 		var wahl: Array = [f.antworten[0], f.antworten[2]]
 		if Zustand.ist(f.beobachtung):
-			wahl.insert(1, f.antworten[1])
+			# je Frage eine andere Stelle, damit das Muster die Antwort nicht verrät (ChatGPT 19.12., 6.B)
+			wahl.insert(MENSCH_STELLE[frage], f.antworten[1])
 		var w := await Spiel.auswahl(wahl.map(func(a): return a[0]))
 		if w < 0:
 			return true

@@ -28,8 +28,8 @@ klick 630 335
 warte
 klick @deckert
 option 0090
-option 2
-option 2
+option 1
+option 3
 option 2
 warte
 stand sichern w3_03_nach_R1b

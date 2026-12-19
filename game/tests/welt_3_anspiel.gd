@@ -91,7 +91,7 @@ func _durchlauf() -> void:
 	for f in ["frau_regenschirm", "strassenmusiker_w3", "weinender_mann"]:
 		await _ansehen(f)
 	_pruefe(Z.geloest("R1a"), "R1a Beobachtungen (Rechtsklick auf die drei Leute)")
-	await _gespraech("Deckert", ["0090"], [1, 1, 1])
+	await _gespraech("Deckert", ["0090"], [0, 2, 1])  # Stellen wie MENSCH_STELLE in welt_3.gd
 	_pruefe(Z.geloest("R1b"), "R1b Mensch-Test im zweiten Anlauf")
 	_leeren()
 	await _gespraech("Deckert", ["0420"])
