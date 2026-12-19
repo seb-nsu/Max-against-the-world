@@ -22,7 +22,7 @@ Angelegt am 11. November 2026, zuletzt nachgeführt am 6. Dezember 2026 (Gesamta
 | --- | --- | --- | --- |
 | S9 | Store-Text zur KI-Offenlegung freigeben (Entwurf vom 5. Dezember 2026) und vor dem Einreichen gegen den Stand prüfen: Hauptfiguren wirklich von Hand nachgezeichnet (der Plan S16 entfällt), P4 Stimmen oder Brabbel, Muttersprachler, Retro Diffusion in ausgelieferten Bildern | Sebastian liest den Entwurf, Claude passt ihn vor dem Einreichen an | `steam-seite.md` (KI-Offenlegung) |
 | S12 | Abspann mit Toadi vor dem Trailer-Schnitt prüfen; Trailer, Kapselbilder und erste Screenshots ohne Toadi und Zeldina | Sebastian beim Trailer-Schnitt | `03-produktion.md` (Parodien), `01-konzept.md` (Rechtscheck) |
-| P6 | Errungenschaften in Steamworks: 13 Symbole 256×256 (Gemini, Freigabe nötig), GodotSteam einbinden, Demo-App und Errungenschaften klären, Steam Cloud auf `user://` | Claude, vor der Steam-Seite; Symbole im Grafik-Thread | `steam-seite.md` (Errungenschaften in Steamworks) |
+| P6 | Errungenschaften in Steamworks: 13 Symbole 256×256 (Gemini, Freigabe nötig), GodotSteam einbinden, Demo-App und Errungenschaften klären (Demo-Ende steht in `game/skripte/demo.gd`; dort `WUNSCHLISTE` auf die Store-URL setzen, sobald die App-ID da ist), Steam Cloud auf `user://` | Claude, vor der Steam-Seite; Symbole im Grafik-Thread | `steam-seite.md` (Errungenschaften in Steamworks) |
 | P17 | Tag „Parody“ nach Anwaltsstunde und Anspielungsregister neu entscheiden | Sebastian nach P1 und CT-2 | `steam-seite.md` (Tags) |
 
 ## Grafik, Audio und UI erzeugen und testen

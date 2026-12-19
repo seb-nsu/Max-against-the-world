@@ -350,6 +350,10 @@ UI_PASSWORT_TEIL_MO,Mo,Mo
 UI_PASSWORT_TEIL_KNUDDEL,Knuddel,Cuddles
 UI_PASSWORT_TEIL_PUDDI,Puddi,Pudding
 UI_PASSWORT_TEIL_BAERCHEN,Bärchen,Teddy
+UI_DEMO_ENDE_TITEL,Ende der Demo,End of the demo
+UI_DEMO_ENDE_TEXT,"Das Ei ist im Karton, aber Opa braucht noch drei Dinge. Max und Pixel reisen weiter: in die Antike, ins Jahr 2099 und mitten ins Fernsehprogramm. Setz Couch Quest auf deine Wunschliste, dann erfährst du, wann es weitergeht.","The egg is in its box, but Grandpa still needs three more things. Max and Pixel travel on: to antiquity, to the year 2099 and right into the TV schedule. Wishlist Couch Quest to find out when the journey continues."
+UI_DEMO_WUNSCHLISTE,Auf die Wunschliste,Add to wishlist
+UI_DEMO_HAUPTMENUE,Hauptmenü,Main menu
 UI_TELEMETRIE_TITEL,Testversion: Darf das Spiel mitschreiben?,Test build: may the game keep a log?
 UI_TELEMETRIE_FRAGE,"Das Spiel kann anonym festhalten, welche Räume du besuchst, wie lange du für jedes Rätsel brauchst, welche Hinweise du nutzt und wann du ins Leere klickst. Dein Name steht nicht im Protokoll. Die Datei bleibt auf deinem Rechner, bis du sie selbst verschickst. Unter Optionen kannst du deine Wahl jederzeit ändern.","The game can anonymously record which rooms you visit, how long each puzzle takes you, which hints you use and when you click on nothing. Your name is not in the log. The file stays on your computer until you send it yourself. You can change your choice any time under Options."
 UI_TELEMETRIE_JA,"Ja, mitschreiben","Yes, keep a log"

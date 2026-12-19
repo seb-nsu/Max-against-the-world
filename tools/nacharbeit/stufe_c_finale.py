@@ -6,8 +6,9 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen  # noqa: F401
-from stufe_c_welt3 import fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand  # noqa: F401
+from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle, anhaengen  # noqa: F401
+from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
+                           gemini_bild, rig_gang)
 
 OMA_GESTEN = ("arme_verschraenken", "zeigefinger", "haende_huefte", "kuchen_schneiden", "keks_beissen", "massband",
               "gabel")
@@ -114,3 +115,197 @@ def nr_1369():
     nabe = c0[210:216, 54:62].copy()  # nach nr_1368 (2 px nach links)
     c1[210:216, 54:62] = nabe[::-1, ::-1]
     b.put("walk", 1, c1)
+
+
+# ---------------------------------------------------------------- Gemini 19.12. (A13/A14, Rohbilder am PC unter
+# assets/max/generiert/gemini/finale/stufe-c-2026-12-19, Quellen aus stufe_c_w34_quellen.py)
+
+
+def nr_1356():
+    """Oma kuchen_schneiden (A13): Die Messerspitze senkt sich jetzt in den Kuchen (nur Hand und Messer aus der
+    Gemini-Nachmalung; deren Kuchen auf dem Hocker bleibt draußen)."""
+    b = bogen("oma")
+    b.put("kuchen_schneiden", 1, einsetzen(b.get("kuchen_schneiden", 1), quelle("1356_kuchen"), 70, 80, 118, 124))
+
+
+def nr_1383():
+    """Oma keks_beissen (A13): ganzer runder Keks mit dunklerem Rand vor dem offenen Mund."""
+    b = bogen("oma")
+    b.put("keks_beissen", 1, einsetzen(b.get("keks_beissen", 1), quelle("1383_keks"), 60, 20, b.W, 80))
+
+
+def nr_1384():
+    """Oma gabel (A13): Gabel mit kurzem hellem Hals und zwei Zinken zwischen Faust und Bissen."""
+    b = bogen("oma")
+    b.put("gabel", 1, einsetzen(b.get("gabel", 1), quelle("1384_gabel"), 80, 35, b.W, 80))
+
+
+def nr_1385():
+    """Zeldina Finale decke_ansehen (A14): Der Stab sprang in die andere Hand. Jetzt bleibt er in der Hand wie im
+    Stand, nach außen gekippt, die andere Hand am Kinn (Gemini, bis über die Stiefel eingesetzt)."""
+    b = bogen("zeldina_finale")
+    c = einsetzen(b.get("decke_ansehen", 1), quelle("1385_decke"), 0, 0, b.W, 170)
+    # Sebastian 19.12.: „hat 3 Arme“. Gemini hatte zwei Hände am Kinn gemalt; der zweite Unterarm (rechts vom
+    # nahen, Ellbogen frei vor dem Kleid) wird durch Kleid und Hintergrund aus dem Stand ersetzt.
+    m = kasten(b.H, b.W, 81, 58, 94, 90)
+    c[m] = b.get("idle", 0)[m]
+    b.put("decke_ansehen", 1, c)
+
+
+def nr_1386():
+    """Zeldina Finale kuchenteller (A14): Teller mit hellem Rand links und rechts vom Kuchenstück, etwas vor dem
+    Körper."""
+    b = bogen("zeldina_finale")
+    b.put("kuchenteller", 1, einsetzen(b.get("kuchenteller", 1), quelle("1386_teller"), 50, 72, 100, 92))
+
+
+def nr_1387():
+    """Zeldina Finale abstauben (A14): Die offene Hand liegt tiefer und weiter außen auf der Rockfalte."""
+    b = bogen("zeldina_finale")
+    b.put("abstauben", 1, einsetzen(b.get("abstauben", 1), quelle("1387_abstauben"), 45, 85, 80, 125))
+
+
+def nr_1353():
+    """Mutter erschrocken 1: Beine und Schuhe wie im Stand (kein Sprung der Füße), Oberkörper mit hochgerissener
+    Hand aus dem alten Bild 1. Die Stand-Hand mit Schlüssel wird aus der Jeans genommen, die hängende Hand aus
+    Bild 1 darübergelegt."""
+    b = bogen("mutter")
+    s, e = b.get("idle", 0), b.get("erschrocken", 1)
+    jeans = (54, 94, 130)
+    schnitt = 111
+    unten = s[140:170]
+    erlaubt = set(map(tuple, unten[unten[..., 3] > 0][:, :3].tolist()))
+    n = s.copy()
+    reg = n[schnitt:136, 50:70]
+    for y in range(reg.shape[0]):
+        for x in range(reg.shape[1]):
+            if not reg[y, x, 3]:
+                continue
+            r, g, bl = (int(v) for v in reg[y, x, :3])
+            haut_oder_schluessel = r > 150 or (r + g + bl < 60 and bl < 25) or (r > 60 and bl < 40)
+            if haut_oder_schluessel or (r, g, bl) not in erlaubt:
+                reg[y, x, :3] = jeans
+    n[:schnitt] = e[:schnitt]
+    hand = e[schnitt:128, :58]
+    jeansfarbe = ((np.abs(hand[..., :3].astype(int) - jeans).sum(-1) < 30)
+                  | (np.abs(hand[..., :3].astype(int) - (32, 61, 97)).sum(-1) < 20))
+    m = (hand[..., 3] > 0) & ~jeansfarbe
+    n[schnitt:128, :58][m] = hand[m]
+    b.put("erschrocken", 1, n)
+    b.speichern()
+
+
+def nr_1370():
+    """Modell 08/15 arm_drehen 1: der Arm schwingt bis Schulterhöhe nach hinten, bevor er über den Kopf geht
+    (der hintere Teil des Kreises fehlte)."""
+    gemini_bild("modell_0815", "arm_drehen", 1, "b1370_arm_1")
+
+
+def nr_1358():
+    """Mutter, Gang (Nr 1358–1361): Der Standfuß wanderte ungleich (erst 4 px, dann 12 px je Bild), in 3 und 7
+    verschwand der hintere Schuh hinter dem Standbein, die Hand hing still unter dem Ärmel, die Standsohle hob sich
+    beim Wechsel. Neu im Lauf-Rig: „zeit_gleich“ (Standfuß 9 px je Bild), „knie_schwung“ 0,3 (freier Fuß hebt sichtbar
+    ab), „abrollen“ (Standsohle flach auf einer Linie) und Hand mit vollem Armwinkel des Clips (Faktor 1 statt 0,5)."""
+    rig_gang("mutter", "walk", {"zeit_gleich": True, "knie_schwung": 0.3, "abrollen": True,
+                                 "arm": {"zone": [105, 127, 18, 44], "faktor": 1.0}})
+
+
+def _oma_strecken(n, c):
+    """Wie Nr 1364: Bild so weit anheben, dass der Dutt auf Standhöhe liegt, und die Unterschenkel um denselben
+    Betrag verlängern (Schnitt in Schienbeinhöhe), damit die Sohlen auf dem Boden bleiben."""
+    b = bogen("oma")
+    d = int(np.nonzero(n[..., 3].any(1))[0].min()) - int(np.nonzero(b.get("idle", 0)[..., 3].any(1))[0].min())
+    if d <= 0:
+        return n
+    hoch = np.zeros_like(n)
+    hoch[:-d] = n[d:]
+    cut = 165 - d
+    out = hoch.copy()
+    out[cut + d:] = hoch[cut:hoch.shape[0] - d]
+    out[cut:cut + d] = hoch[cut]
+    return out
+
+
+def nr_1362():
+    """Oma, Gang (Nr 1362/1363): Die vordere Schuhspitze wanderte beim Belasten 1 px vor statt zurück, in 3 und 7
+    war das Spielbein hinter dem Standbein verschwunden. Neu im Lauf-Rig: „zeit_gleich“ und „knie_schwung“ 0,3;
+    danach wie bisher angehoben und gestreckt (Nr 1364)."""
+    rig_gang("oma", "walk", {"zeit_gleich": True, "knie_schwung": 0.3, **_OMA_BEINE}, nachher=_oma_strecken)
+
+
+# Runde 7 (Sebastian 19.12. „Omas Beine sind noch nicht so richtig passend, die Bewegung an sich schon“): Im Stand
+# sind die Beine 11–12 px breit und die Halbschuhe gut 20 px lang, im Gang waren es 8–9 px und 16 px, das ferne
+# Bein wirkte grau. Beine so breit wie im Stand, Halbschuh im Muster so lang und hoch wie im Stand und über dem Bein
+# gezeichnet (schuh_vorn), fernes Bein nur leicht abgedunkelt.
+_OMA_BEINE = {
+    "dicke_ober": 12, "dicke_unter": 11, "dicke_saum": 11, "fern_dunkel": 0.88, "schuh_vorn": True,
+    "schuh_muster": {
+        "zeilen": [
+            "....DDDDD...............",
+            "...DMMMMMDDDD...........",
+            "..DMMMMMMMLLLDDD........",
+            ".DMMMMMMMMMMLLLLDDD.....",
+            "DMMMMMMMMMMMMMMLLLLDD...",
+            "DMMMMMMMMMMMMMMMMMMMMD..",
+            "DMMMMMMMMMMMMMMMMMMMMMD.",
+            "DDMMMMMMMMMMMMMMMMMMMMMD",
+            ".SSSSSSSSSSSSSSSSSSSSSS.",
+        ],
+        "farben": {"L": [128, 86, 66], "M": [96, 60, 50], "D": [58, 32, 28], "S": [30, 16, 14]},
+        "gelenk": [6, 1],
+    },
+}
+
+
+def nr_1366():
+    """Zeldina Finale, Gang (Nr 1366): Der freie Arm hing in allen Bildern an derselben Falte, der Oberkörper wirkte
+    auf die Beine gesetzt. Neu im Lauf-Rig: Unterarm und Hand pendeln mit dem Armwinkel des Clips (frei werdende
+    Stellen in Kleidfarbe), dazu „zeit_gleich“ für einen gleichmäßig wandernden Standfuß. Die Stabhand bleibt ruhig."""
+    rig_gang("zeldina_finale", "walk", {
+        "zeit_gleich": True,
+        "arm": {"zone": [88, 114, 34, 58], "farben": [[236, 188, 155], [180, 128, 107]],
+                "fuellen": [[39, 101, 108], [26, 64, 67]], "faktor": 1.0}})
+
+
+def nr_90024():
+    """Zeldina abstauben (Erzähler FI_RUF_NAR_0060: „klopft sich den Staub ab“). Runde 7 (Sebastian 19.12. „kannst du
+    den rechten Arm noch etwas als Wischbewegung animieren?“): Die nahe Hand wischt mit flacher Hand über das Kleid,
+    Bauch und Oberschenkel im Wechsel (Gemini R3, Posen 1 und 3; Pose 2 hat den Zauberstab verloren). Beim Wischen am
+    Oberschenkel steigen kleine graue Staubwölkchen auf, jedes Mal etwas höher."""
+    b = bogen("zeldina_finale")
+    hell, mittel = (214, 214, 218, 255), (168, 168, 178, 255)
+
+    def wolke(c, x, y, r, f):
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                if dx * dx + dy * dy <= r * r + 1 and 0 <= y + dy < b.H and 0 <= x + dx < b.W:
+                    c[y + dy, x + dx] = f
+
+    st = b.get("abstauben", 0)
+
+    def kopf(c):                               # Gesicht wie im Stand (Gemini änderte Augen und Mund)
+        c = c.copy()
+        c[:58, 40:92] = st[:58, 40:92]
+        return c
+
+    bauch = kopf(krumen_weg(quelle("r7_zeldina_1"), 3))
+    bein = kopf(krumen_weg(quelle("r7_zeldina_3"), 3))
+    a, bb = bein.copy(), bein.copy()           # Wölkchen gleich neben der wischenden Hand am Oberschenkel
+    for x, y, r, f in ((70, 114, 2, hell), (75, 108, 1, mittel), (66, 106, 1, hell)):
+        wolke(a, x, y, r, f)
+    for x, y, r, f in ((72, 104, 2, mittel), (77, 97, 1, mittel), (68, 99, 1, hell)):
+        wolke(bb, x, y, r, f)
+    k_bauch, k_a, k_b = anhaengen(b, "abstauben", [bauch, a, bb])
+    b.anim("abstauben")["folge"] = [0, 0, k_bauch, k_bauch, k_a, k_a, k_bauch, k_bauch, k_b, k_b, k_bauch, k_bauch,
+                                    k_a, k_b, 0, 0]
+
+def nr_90025():
+    """Zeldina kuchenteller (Sebastian 19.12. „hat sie den plötzlich in der Hand?“): Sie greift erst nach hinten und
+    nimmt den Teller entgegen (Gemini C7, Kopf aus dem Stand), dann hält sie ihn vor sich; am Ende reicht sie ihn
+    auf demselben Weg zurück."""
+    b = bogen("zeldina_finale")
+    g = quelle("c7_kuchen_greifen").copy()
+    st = b.get("idle", 0)
+    g[:44, 40:100] = st[:44, 40:100]  # Kopf (der Stab rechts davon bleibt aus der Gemini-Pose)
+    (k,) = anhaengen(b, "kuchenteller", [g])
+    b.anim("kuchenteller")["folge"] = [0, k, k, k, 1, 1, 1, 1, 1, k, k, 0, 0]

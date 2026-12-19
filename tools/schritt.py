@@ -43,9 +43,10 @@ FEST = {
                                    "wie vorher; Sebastian fand das Schritttempo mit 48 gut, die Band-Messung liefert "
                                    "mit dem neuen Schuh 40"),
     ("sitcom_vater", "walk_leer"): (48, "wie walk (Vater ohne Keksdose, Prüffund 1218)"),
-    ("dr_werbepause", "rennen"): (204, "Prüffund 1187 (13.12.2026): Lauf-Rig rennen_meshy, Standfuß nach dem Clip "
-                                       "rund 204 px je Zyklus; das Blatt schaut nach links, die Band-Messung "
-                                       "greift nur gespiegelt und schwankt bei flachen Sohlen (120 bis 128)"),
+    ("dr_werbepause", "rennen"): (200, "Runde 8 (19.12.2026): gemalter Rennzyklus (Gemini R8B, 4 Bilder: "
+                                       "Aufsetzen, Standbein, Knie hoch, Landen) mit 150 ms je Bild; bei 330 px/s "
+                                       "(_werbepause_flucht) 0,6 s je Zyklus, also rund 200 px; das Blatt schaut "
+                                       "nach links"),
     ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
                                      "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
                                      "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),

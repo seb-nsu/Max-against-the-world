@@ -5,7 +5,8 @@ extends CanvasLayer
 ## Maus und Controller (Steuerkreuz, A, B) gehen auch.
 ## Beim allerersten Start kommt vorher der Epilepsie-Hinweis.
 ##
-## Noch ohne Grafik: Fernseher, Bildrauschen und Drehknopf sind gezeichnete Platzhalter.
+## Hintergrund: der Zapp-O-Mat auf Opas Dachboden (Prüffund 1438, Gemini B17, mit tools/pixelieren.py
+## verkleinert); Kanaltext, Rauschen und die Marke am Drehknopf liegen darüber.
 ## Vom Pausemenü kommt man über einen Neustart des Spiels hierher (Spiel.zum_hauptmenue).
 
 const S := preload("res://oberflaeche/menue_stil.gd")
@@ -21,7 +22,9 @@ const KANAELE := [
 	["UI_MENUE_ERRUNGENSCHAFTEN", "UI_KANAL_ERRUNGENSCHAFTEN"],
 	["UI_MENUE_BEENDEN", "UI_KANAL_BEENDEN"],
 ]
-const BILDSCHIRM := Rect2(53, 112, 245, 160)
+const BILDSCHIRM := Rect2(110, 102, 138, 146)  # innerer Bildschirm im Hintergrundbild
+const KNOPF := Vector2(62, 129)  # Mitte des großen Drehknopfs im Hintergrundbild
+const HINTERGRUND := "res://grafik/oberflaeche/hauptmenue_dachboden.png"
 const TITELSCHRIFT := "res://schriften/pixelify-sans.ttf"
 
 var _haupt: Control
@@ -73,6 +76,13 @@ func _aufbauen() -> void:
 	grund.set_anchors_preset(Control.PRESET_FULL_RECT)
 	grund.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(grund)
+	if ResourceLoader.exists(HINTERGRUND):
+		var bild := TextureRect.new()
+		bild.texture = load(HINTERGRUND)
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(bild)
 	_haupt = Control.new()
 	_haupt.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_haupt.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -94,6 +104,9 @@ func _aufbauen() -> void:
 	if titelschrift:
 		titel.add_theme_font_override("font", titelschrift)
 		unter.add_theme_font_override("font", titelschrift)
+	for l: Label in [titel, unter]:   # lesbar vor dem Dachgebälk
+		l.add_theme_color_override("font_outline_color", Color("1a1422"))
+		l.add_theme_constant_override("outline_size", 6)
 	unter.position = Vector2(0, 61)
 	unter.size = Vector2(640, 19)
 	unter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -101,6 +114,12 @@ func _aufbauen() -> void:
 
 	_fernseher()
 
+	var tafel := Panel.new()   # dunkle Fläche hinter den Kanälen, damit sie vor der Holzwand lesbar sind
+	tafel.position = Vector2(371, 113)
+	tafel.size = Vector2(220, 174)
+	tafel.add_theme_stylebox_override("panel", S.flaeche(Color(0.07, 0.05, 0.1, 0.72), Color("3e2731"), 2))
+	tafel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_haupt.add_child(tafel)
 	var liste := VBoxContainer.new()
 	liste.position = Vector2(381, 123)
 	liste.size = Vector2(200, 187)
@@ -123,18 +142,13 @@ func _aufbauen() -> void:
 	_haupt.add_child(version)
 
 
-## Platzhalter-Fernseher: Gehäuse, Bildschirm mit Kanalnummer und Rauschen, Drehknopf.
+## Bildschirm des Zapp-O-Mat im Hintergrundbild: halb durchsichtiges Blau über dem gemalten Rauschen,
+## darauf Kanalnummer, Kanalname und Beschreibung; eine Marke am Drehknopf zeigt den Kanal.
 func _fernseher() -> void:
-	var gehaeuse := Panel.new()
-	gehaeuse.position = BILDSCHIRM.position - Vector2(19, 16)
-	gehaeuse.size = BILDSCHIRM.size + Vector2(69, 32)
-	gehaeuse.add_theme_stylebox_override("panel", S.flaeche(Color("733e39"), Color("3e2731"), 3))
-	gehaeuse.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_haupt.add_child(gehaeuse)
 	var schirm := ColorRect.new()
 	schirm.position = BILDSCHIRM.position
 	schirm.size = BILDSCHIRM.size
-	schirm.color = Color("124e89")
+	schirm.color = Color(0.07, 0.3, 0.54, 0.78)
 	schirm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	schirm.clip_contents = true
 	_haupt.add_child(schirm)
@@ -144,35 +158,29 @@ func _fernseher() -> void:
 	_rauschen.draw.connect(_rauschen_zeichnen)
 	schirm.add_child(_rauschen)
 	_kanal_nr = S.label("", 10, S.GELB)
-	_kanal_nr.position = Vector2(11, 5)
+	_kanal_nr.position = Vector2(7, 4)
 	schirm.add_child(_kanal_nr)
-	_kanal_text = S.label("", 14)
-	_kanal_text.position = Vector2(0, 53)
-	_kanal_text.size = Vector2(BILDSCHIRM.size.x, 27)
+	_kanal_text = S.label("", 12)
+	_kanal_text.position = Vector2(4, 34)
+	_kanal_text.size = Vector2(BILDSCHIRM.size.x - 8, 34)
 	_kanal_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_kanal_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_kanal_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schirm.add_child(_kanal_text)
-	_kanal_info = S.label("", 8, S.GRAU)
-	_kanal_info.position = Vector2(11, 88)
-	_kanal_info.size = Vector2(BILDSCHIRM.size.x - 21, 59)
+	_kanal_info = S.label("", 8, Color("dfe6f2"))
+	_kanal_info.position = Vector2(7, 72)
+	_kanal_info.size = Vector2(BILDSCHIRM.size.x - 14, 70)
 	_kanal_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_kanal_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schirm.add_child(_kanal_info)
 	_knopf_dreh = Control.new()
-	_knopf_dreh.position = Vector2(BILDSCHIRM.end.x + 25, BILDSCHIRM.position.y + 35)
+	_knopf_dreh.position = KNOPF
 	_knopf_dreh.size = Vector2(1, 1)
 	_knopf_dreh.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_knopf_dreh.draw.connect(func():
-		_knopf_dreh.draw_circle(Vector2.ZERO, 10, Color("3e2731"))
-		_knopf_dreh.draw_circle(Vector2.ZERO, 8, Color("c28569"))
-		_knopf_dreh.draw_line(Vector2.ZERO, Vector2(0, -11), Color("3e2731"), 2))
+		_knopf_dreh.draw_circle(Vector2(0, -12), 2.5, Color("3e2731"))
+		_knopf_dreh.draw_circle(Vector2(0, -12), 1.5, S.GELB))
 	_haupt.add_child(_knopf_dreh)
-	for y in [107, 131]:
-		var punkt := ColorRect.new()
-		punkt.position = Vector2(BILDSCHIRM.end.x + 20, BILDSCHIRM.position.y + y)
-		punkt.size = Vector2(11, 5)
-		punkt.color = Color("3e2731")
-		punkt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_haupt.add_child(punkt)
 
 
 func _rauschen_zeichnen() -> void:

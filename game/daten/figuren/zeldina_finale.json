@@ -52,18 +52,25 @@
    "schritt_px": 56
   },
   "abstauben": {
-   "von": 16,
-   "bilder": 2,
+   "von": 38,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
-    1,
-    1,
-    1,
-    1,
-    1,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    4,
+    4,
+    2,
+    2,
+    3,
+    4,
     0,
     0
    ]
@@ -86,18 +93,22 @@
    ]
   },
   "kuchenteller": {
-   "von": 20,
-   "bilder": 2,
+   "von": 43,
+   "bilder": 3,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
+    2,
+    2,
+    2,
     1,
     1,
     1,
     1,
     1,
+    2,
+    2,
     0,
     0
    ]
@@ -157,5 +168,6 @@
    "ms": 126,
    "schleife": true
   }
- }
+ },
+ "spalten": 38
 }

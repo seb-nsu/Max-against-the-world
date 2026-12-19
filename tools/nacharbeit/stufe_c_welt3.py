@@ -7,7 +7,8 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen  # noqa: F401
+import gif_einpassen as gif  # noqa: E402
+from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen, quelle  # noqa: F401
 
 
 # ---------------------------------------------------------------- Hilfen
@@ -94,6 +95,11 @@ def breiter(b, neu_w):
         b.d["spalten"] = sp
 
 
+def gemini_bild(fid, an, i, name):
+    """Ein Bild der Animation durch das eingepasste Gemini-Bild ersetzen (tools/nacharbeit/stufe_c_w34_quellen.py)."""
+    bogen(fid).put(an, i, quelle(name))
+
+
 def zeilen_schieben(c, x0, x1, y0, y1, dy, fuellen_mit=None):
     """Pixel im Kasten (x0..x1, y0..y1) um dy nach unten schieben; die frei werdenden Zeilen oben bekommen die Zeile
     fuellen_mit (z. B. einen Griff, der dadurch länger wird) oder werden durchsichtig."""
@@ -105,6 +111,24 @@ def zeilen_schieben(c, x0, x1, y0, y1, dy, fuellen_mit=None):
         for y in range(y0, y0 + dy):
             n[y, x0:x1] = c[fuellen_mit, x0:x1]
     return n
+
+
+def einsetzen(c, q, x0, y0, x1, y1, nur_figur=False):
+    """Kasten aus der Gemini-Quelle q (auf die Zelle eingepasst, gemini_einpassen.py) in die Zelle c übernehmen.
+    nur_figur: nur deckende Pixel der Quelle setzen (der Rest der Zelle bleibt, etwa ein Arm davor)."""
+    n = c.copy()
+    m = kasten(c.shape[0], c.shape[1], x0, y0, x1, y1)
+    if nur_figur:
+        m &= q[..., 3] > 0
+    n[m] = q[m]
+    return krumen_weg(n, 4)
+
+
+def farben_maske(c, farben):
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= farbe(c, f)
+    return m
 
 
 # ---------------------------------------------------------------- Herr Vier
@@ -135,10 +159,55 @@ def nr_1112():
     b.anim("stempeln")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0]
 
 
+def _deckert_quelle(b, name, kopf=True):
+    """Gemini-Bild (107 px breit) auf die verbreiterte Zelle setzen; Kopf (Hut bis Kinn) wie im Stand."""
+    q = quelle(name)
+    pad = (b.W - q.shape[1]) // 2
+    q = np.pad(q, ((0, 0), (pad, b.W - q.shape[1] - pad), (0, 0)))
+    if kopf:
+        q[:44] = b.get("idle", 0)[:44]
+    return q
+
+
+def nr_1117():
+    """seitschritt: Bild 1 neu (Gemini A16): der ausgestellte Schuh steht flach am Boden, der hintere Fuß bleibt
+    auf seinem Platz. Der Schritt ist breiter als die Zelle, deshalb alle Zellen auf 150 px."""
+    b = bogen("deckert")
+    breiter(b, 150)
+    q = quelle("1117_schritt")  # schon 150 px breit, hinterer Fuß auf dem Stand-Platz
+    stand = b.get("idle", 0)
+    # Kopf aus dem Stand, um die Verschiebung des Rumpfs versetzt (Hutkrempe als Maß)
+    hut = lambda c: np.nonzero(c[20, :, 3] > 0)[0]  # noqa: E731
+    dx = int(round(hut(q).mean() - hut(stand).mean()))
+    q[:44] = np.roll(stand[:44], dx, 1)
+    b.put("seitschritt", 1, q)
+
+
 def nr_1141():
-    """notieren: zu langes Warten vor und nach dem einzigen Schreibkontakt. Je zwei Halteschritte von 2 und 6 weg."""
-    bogen("deckert").anim("notieren")["folge"] = [0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 5, 5,
-                                                   0, 0, 0]
+    """notieren: dieselbe Handverteilung durchgehend (Block in der fernen Hand, Stift in der nahen): Stand →
+    Stift gehoben → zweimal Schreiben am Block (Gemini A16, Stift zwei Pixel weiter) → zurück. Weniger Warten."""
+    b = bogen("deckert")
+    t, s1, s2 = anhaengen(b, "notieren", [_deckert_quelle(b, "1142_stift_tief"),
+                                          _deckert_quelle(b, "1141_schreiben_1", kopf=False),
+                                          _deckert_quelle(b, "1141_schreiben_2", kopf=False)])
+    b.anim("notieren")["folge"] = [0, 0, t, t, s1, s1, s2, s2, s1, s1, s2, s2, s1, s1, t, t, 0, 0]
+
+
+def nr_1142():
+    """rede_geste: deutlich sichtbare Geste: 1 Stift gehoben, 2 Stift vor dem Gesicht. Der Block bleibt in der
+    fernen Hand (aus dem Stand unter die Stifthand gesetzt)."""
+    b = bogen("deckert")
+    pad = (b.W - 107) // 2
+    b.put("rede_geste", 1, _deckert_quelle(b, "1142_stift_tief"))
+    h = _deckert_quelle(b, "1142_stift_hoch")
+    stand = b.get("idle", 0)
+    y0, y1, x0, x1 = 70, 93, 72 + pad, 96 + pad
+    box, ziel = stand[y0:y1, x0:x1], h[y0:y1, x0:x1]
+    schutz = np.zeros(ziel.shape[:2], bool)
+    schutz[:81 - y0, :87 + pad - x0] = ziel[:81 - y0, :87 + pad - x0, 3] > 0  # Stifthand bleibt vorn
+    m = (box[..., 3] > 0) & ~schutz
+    ziel[m] = box[m]
+    b.put("rede_geste", 2, h)
 
 
 # ---------------------------------------------------------------- Schmidt
@@ -194,14 +263,107 @@ def nr_1137():
     a = b.anim("brille_ab")
     anhaengen(b, "brille_ab", [neu])
     a["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
+    for k in (1, 2, 3, 4):  # Runde 6: Gemini C9, ganzer Posenbogen (Mappe bleibt, genau zwei Arme)
+        b.put("brille_ab", k, quelle(f"c9_brille_{k}"))
+    _schmidt_runde6(b)
+
+
+def _schmidt_runde6(b):
+    """Sebastian 19.12. 15:12: „drei Arme einmal, der grüne Ordner nur noch zur Hälfte“. Die Schattenfarbe der Hand
+    an der Brille war beim Einpassen auf das Rosa der Hausschuhe gefallen und las sich als zweite Hand: oberhalb der
+    Schuhe Rosa → Hautschatten. In 4 und 5 hängt der nahe Arm wieder wie im Stand: das Bild ist der Stand ohne Brille
+    (Mappe ganz), in 4 hängt die Brille noch an den Fingern."""
+    stand = b.get("idle", 0)
+    for k in range(1, b.anim("brille_ab")["bilder"]):
+        c = b.get("brille_ab", k)
+        oben = np.zeros(c.shape[:2], bool)
+        oben[:150] = True
+        c[oben & farbe(c, (227, 135, 174))] = (189, 127, 138, 255)
+        if k >= 5:                       # Arm hängt: Stand ohne Brille (4 ist Gemini C9 mit Brille in der Hand)
+            brille = farbe(c, (28, 17, 14)) | farbe(c, (116, 106, 66)) | farbe(c, (8, 1, 1)) | farbe(c, (35, 43, 34))
+            brille &= kasten(b.H, b.W, 64, 100, b.W, 152)
+            o = bogen("schmidt_ohne_brille").get("idle", 0)
+            n = np.zeros_like(c)
+            # Fassung ohne Brille ist hier noch schmaler (66 px): auf die Zelle legen, wo Beine und Mappe passen
+            h_ = min(o.shape[0], b.H)
+            best = None
+            for dx in range(0, b.W - o.shape[1] + 1):
+                t = np.zeros_like(c)
+                t[:h_, dx:dx + o.shape[1]] = o[:h_]
+                f = (np.abs(t[100:].astype(int) - stand[100:].astype(int)).sum(-1) > 0).sum()
+                if best is None or f < best[0]:
+                    best = (f, t)
+            n = best[1]
+            n[brille] = c[brille]
+            c = n
+        b.put("brille_ab", k, c)
 
 
 # ---------------------------------------------------------------- Orakel-Oma
 
 
 def nr_1140():
-    """sparschwein: nach dem Anheben (2) erst wieder 1 (Schwein unten), dann das Blech."""
-    bogen("orakel_oma").anim("sparschwein")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0, 0]
+    """sparschwein: das Blech wird nicht mehr zum Schwein. Gemini A17: Blech weg, leere Handschuhe (P1), Griff in
+    die Schürzentasche (P2), Schwein herausziehen (P3), dann die alten Bilder 1 und 2. Kopf überall aus dem Stand.
+    Am Ende wieder leere Handschuhe, dann das Blech (wie im Stand)."""
+    b = bogen("orakel_oma")
+    stand = b.get("idle", 0)
+
+    def kopf(c):
+        c[:54] = stand[:54]
+        c[54:72, :86] = stand[54:72, :86]  # Kinn und Hals (rechts davon können Hände und Schwein sein)
+        return c
+
+    neu = [kopf(quelle(f"1140_schwein_{k}").copy()) for k in (1, 2, 3)]
+    for i in (1, 2):
+        b.put("sparschwein", i, kopf(b.get("sparschwein", i)))
+    p1, p2, p3 = anhaengen(b, "sparschwein", neu)
+    b.anim("sparschwein")["folge"] = [0, 0, p1, p1, p2, p2, p3, p3, 1, 1, 2, 2, 2, 2, 2, 1, 1, p1, p1, 0, 0]
+    _oma_tasche(b, p1, p2, (p3, 1, 2))
+
+
+def _oma_tasche(b, vorher, griff, nachher, x0=60, x1=77, y0=120, y1=132):
+    """Runde 6 (Sebastian 19.12. „das Sparschwein nimmt sie irgendwoher oder kommt das aus ihrer Tasche?“): eine
+    Schürzentasche, die in allen Bildern der Bewegung gleich sitzt. Vor dem Griff wölbt sie sich (Schwein drin),
+    beim Griff stecken die Finger in der Tasche (Taschenrand vor den Fingern), danach ist sie flach. Gemalt nur auf
+    Schürzenweiß, Hände und Schwein bleiben davor."""
+    weiss, hell2, rand = (0xe8, 0xf2, 0xf6), (0xdc, 0xe2, 0xe6), (0xb4, 0xad, 0xbe)
+
+    def schuerze(c):
+        return (c[..., :3] == weiss).all(-1) | (c[..., :3] == hell2).all(-1)
+
+    def malen(c, beule=False, hand_rein=False):
+        c = c.copy()
+        if hand_rein:
+            innen = c[y0 + 1:y1, x0 + 1:x1]
+            innen[innen[..., 3] > 0] = (*weiss, 255)
+        sch = schuerze(c)
+        pts = [(y0, x) for x in range(x0, x1 + 1)]
+        pts += [(y, x) for y in range(y0, y1 - 1) for x in (x0, x1)]
+        pts += [(y1 - 1, x0 + 1), (y1 - 1, x1 - 1), (y1, x0 + 2), (y1, x1 - 2)]
+        pts += [(y1 + 1, x) for x in range(x0 + 3, x1 - 2)]
+        for y, x in pts:
+            if sch[y, x] or (hand_rein and y == y0):
+                c[y, x] = (*rand, 255)
+        if beule:
+            for y in range(y0 + 2, y1):
+                for x in range(x0 + 2, x1 - 1):
+                    if ((x - (x0 + x1) / 2) / 6.5) ** 2 + ((y - (y0 + y1) / 2 - 1) / 4.5) ** 2 < 1 and sch[y, x]:
+                        c[y, x] = (*hell2, 255)
+            for x in range(x0 + 4, x1 - 3):
+                if sch[y0 + 1, x]:
+                    c[y0 + 1, x] = (*hell2, 255)
+        return c
+
+    an = "sparschwein"
+    (flach,) = anhaengen(b, an, [malen(b.get(an, vorher))])  # nach der Übergabe: leere Handschuhe, Tasche flach
+    folge = b.anim(an)["folge"]
+    ende = max(i for i, k in enumerate(folge) if k == griff)
+    b.anim(an)["folge"] = [flach if (k == vorher and i > ende) else k for i, k in enumerate(folge)]
+    b.put(an, vorher, malen(b.get(an, vorher), beule=True))
+    b.put(an, griff, malen(b.get(an, griff), hand_rein=True))
+    for i in nachher:
+        b.put(an, i, malen(b.get(an, i)))
 
 
 def luecken_aus(b, an, bilder, x0, y0, x1, y1, von=None):
@@ -222,6 +384,7 @@ def luecken_aus(b, an, bilder, x0, y0, x1, y1, von=None):
 def nr_1143():
     """nicken: Am Halsansatz öffnet sich in 2 und 3 eine helle Fuge durch den Kragen. Kragenpixel aus Bild 0."""
     luecken_aus(bogen("morphaeus"), "nicken", (1, 2, 3), 50, 38, 72, 47)
+    _morphaeus_nicken()
 
 
 # ---------------------------------------------------------------- Hausmeister
@@ -271,6 +434,11 @@ def nr_1148():
             m = kasten(b.H, b.W, 100, 230, b.W, b.H) & farbe(c, (41, 8, 34))
             c[m] = (31, 13, 24, 255)
             b.put(an, i, c)
+    # Runde 7 (Sebastian 19.12. „Mutti beleidigt: stimmt der Schneebesen noch nicht“): Im gemalten Bild 1 hing der
+    # Besen verschmiert vor der Schürze, der Schaft fehlte. Bild 1 neu (Gemini R5 aus dem Stand: Auge zum Schlitz
+    # verengt, Kopf leicht weggedreht, Besen samt Schaft wie im Stand).
+    b.put("beleidigt", 1, krumen_weg(quelle("r7_mutti"), 3))
+    fest_aus(b, "beleidigt", (1,), 58, 0, 135, 58, von=("idle", 0))
 
 
 def nr_1149():
@@ -317,6 +485,16 @@ def nr_1128():
     """ofentuer_halten: Die Haltepose ist dunkler und gekörnt gezeichnet als der Stand. Alle drei Bilder auf die
     Standpalette (Augenlicht und Mopp brauchen eine Neuzeichnung)."""
     stand_palette(bogen("hausmeister"), ["ofentuer_halten"], fremd=60)
+    _hausmeister_tuer()
+
+
+def _hausmeister_tuer():
+    """Runde 6 (Sebastian 19.12. „das Gesicht wird bei manchen Bildern getrennt“): Der Kopf aus dem Stand saß über
+    dem vorgebeugten Rumpf mit Spalt, Augenlicht und Gitter waren angeschnitten. Jetzt alle drei Bilder aus einem
+    Gemini-Posenbogen (C11): Kopf auf dem Hals, Mopp lehnt in allen Bildern an der Hüfte, 1 mit Dampf."""
+    b = bogen("hausmeister")
+    for i in range(3):
+        b.put("ofentuer_halten", i, krumen_weg(quelle(f"c11_ofentuer_{i}").copy(), 4))
 
 
 def nr_1113():
@@ -340,3 +518,415 @@ def nr_1116():
     for i, dy in ((1, 1), (2, 2)):
         b.put("davonschweben", i, schieben(b.get("davonschweben", i), 0, -dy))
     b.put("davonschweben", 3, schieben(c0, 0, -4))
+
+
+# ---------------------------------------------------------------- Gemini 19.12. (Aufträge A/B, Rohbilder am PC unter
+# assets/max/generiert/gemini/welt-3/stufe-c-2026-12-19, Quellen aus stufe_c_w34_quellen.py)
+
+
+def nr_1144():
+    """Morphaeus leere_hand (A5): In 2 war das Schild verschwunden. Jetzt hält die hängende ferne Hand es am Rand
+    (Gemini-Nachmalung, ab Brusthöhe eingesetzt, Kopf bleibt)."""
+    b = bogen("morphaeus")
+    b.put("leere_hand", 2, einsetzen(b.get("leere_hand", 2), quelle("1144_leere_hand_schild"), 0, 105, b.W, b.H))
+
+
+def _morphaeus_nicken():
+    """Morphaeus nicken (A5): Im tiefsten Bild 3 neigt sich der Kopf jetzt nach vorn unten (Kinn und Bart tiefer, Kragen
+    unter dem Kinn geschlossen); nur Kopf und Kragen aus der Gemini-Nachmalung."""
+    b = bogen("morphaeus")
+    b.put("nicken", 3, einsetzen(b.get("nicken", 3), quelle("1143_nicken_3"), 0, 0, b.W, 63))
+    # Runde 6 (Sebastian 19.12. „wirkt sehr hart, weicher und nicht so stark“): tiefstes Bild ist jetzt das halbe
+    # Nicken (Gemini C3, Kopf und Kragen), das tiefe Bild 3 fällt weg; etwas langsamer und mit kurzem Halt unten.
+    (halb,) = anhaengen(b, "nicken", [einsetzen(b.get("nicken", 2), quelle("c3_nicken_halb"), 0, 0, b.W, 63)])
+    b.anim("nicken")["folge"] = [0, 1, 2, halb, halb, 2, 1, 0, 0]
+    b.anim("nicken")["ms"] = 130
+
+
+def nr_1139():
+    """Orakel-Oma (A6): Bei stirn und zum_regal verschwand das Blech, sobald eine Hand frei wurde. Jetzt hält die ferne
+    Hand es an der Hüfte (Gemini-Pose „Stirn wischen, Blech in der fernen Hand“, ab der Hüfte eingesetzt, der
+    gehobene Arm bleibt). Beim Ofen schiebt sie es hinein, bei haende_falten bleibt es wie bisher abgestellt."""
+    b = bogen("orakel_oma")
+    q = quelle("1139_stirn")
+    for an in ("stirn", "zum_regal"):
+        for i in (1, 2):
+            b.put(an, i, einsetzen(b.get(an, i), q, 0, 88, b.W, b.H))
+
+
+def nr_1136():
+    """Kalle lachen (A7): In 2 (Augen zu) fehlte die runde Brille. Kopf aus der Gemini-Nachmalung mit Brille vor den
+    geschlossenen Augen."""
+    b = bogen("kalle")
+    b.put("lachen", 2, einsetzen(b.get("lachen", 2), quelle("1136_lachen_brille"), 0, 0, b.W, 38))
+
+
+
+# ---------------------------------------------------------------- Priorität B (Gemini 19.12.)
+
+
+def nr_1108():
+    """Max-Ente watscheln 2: der andere Schuh vorn und tiefer (bisher standen die Schuhe in 1, 3, 4 wie im Stand
+    und nur ein Fuß ging nach vorn)."""
+    gemini_bild("max_ente", "watscheln", 2, "b1108_watscheln_2")
+    _ente_watscheln(bogen("max_ente"))
+
+
+def _verschoben(c, dx, dy):
+    o = np.zeros_like(c)
+    h, w = c.shape[:2]
+    o[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = c[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+    return o
+
+
+def _ente_auge(b):
+    """Sebastian 19.12. 22:15 „das rechte Auge könnte noch bisschen offener sein“, 22:41 „immer noch halb
+    geschlossen“: Lid eine Reihe höher (Zeile 27), Weiß in den Zeilen 28–30, Pupille vorn bei x 36. In jedem Bild, in dem das Auge wie im Stand liegt (bis 2 px Versatz)."""
+    st = b.get("idle", 0)
+    muster = st[27:32, 31:39].copy()
+    weiss = (0xFC, 0xFB, 0xFC, 255)
+    lid = (0x03, 0x02, 0x01, 255)
+    pupille = (0x0F, 0x12, 0x17, 255)
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if (a["von"] + i) in gesehen:
+                continue
+            gesehen.add(a["von"] + i)
+            c = b.get(an, i)
+            for dy in (0, -1, 1, -2, 2):
+                for dx in (0, -1, 1, -2, 2):
+                    if np.array_equal(c[27 + dy:32 + dy, 31 + dx:39 + dx], muster):
+                        y, x = 27 + dy, 31 + dx
+                        c[y, x + 1:x + 7] = lid           # Lid eine Reihe höher (war Zeile 28)
+                        c[y + 1, x + 1] = lid
+                        c[y + 1, x + 6] = lid
+                        c[y + 1, x + 2:x + 6] = weiss     # Zeilen 28–30 weiß: Auge drei Reihen offen
+                        c[y + 2, x + 2:x + 5] = weiss
+                        c[y + 3, x + 3:x + 5] = weiss
+                        c[y + 2:y + 4, x + 5] = pupille   # Pupille vorn (Blick nach rechts)
+                        b.put(an, i, c)
+                        break
+                else:
+                    continue
+                break
+
+
+def _ente_watscheln(b):
+    """Max-Ente watscheln. Runden 6–10 (Schuhe aus dem Stand an gezeichneten Beinen) passten nicht an den Körper.
+    Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine und Schuhe aus Sebastians
+    Gemini-GIF (quellen/stufe_c/r11_ente_watscheln.png, gif_einpassen.py). Ab Zeile 93 (unter dem Pulloversaum)
+    das GIF, darüber der Stand; Außenkante in der Konturfarbe. Sebastian 21:20/21:47 „es hört mitten im Gang auf“,
+    „Versatz“: Das GIF schließt nach 30 Bildern nicht sauber an. Jetzt GIF-Bilder 9–24 (zwei Schritte, Bild 25 gleicht
+    Bild 9), 100 ms."""
+    an = "watscheln"
+    _ente_auge(b)
+    st = b.get("idle", 0)
+    rf = gif.randfarbe(st)
+    zeile = np.arange(b.H)[:, None]
+    neu = []
+    q = gif.streifen("r11_ente_watscheln", b.W)
+    oben0 = q[0][40:92, :, 3] > 0
+    for g in q[9:25]:
+        # Sebastian 21:47 „mitten im Gang ein Versatz“: Das GIF wippt den Körper um ±1 px, die Beine kamen mit, der
+        # Stand-Körper nicht. Jetzt wippt der Stand-Körper mit (Versatz aus dem Vergleich der Pulloverfläche).
+        o = g[40:92, :, 3] > 0
+        dy = min(((oben0[max(0, -d):52 - max(0, d)] ^ o[max(0, d):52 - max(0, -d)]).sum(), d) for d in range(-3, 4))[1]
+        c = _verschoben(st, 0, dy)
+        c[93:] = g[93:]
+        c = gif.kleinteile_weg(c, 6)
+        neu.append(gif.saum(c, rf, zeile >= 93))
+    if b.anim(an)["bilder"] < len(neu):
+        anhaengen(b, an, [np.zeros_like(st)] * (len(neu) - b.anim(an)["bilder"]))
+    for i, c in enumerate(neu):
+        b.put(an, i, c)
+    b.anim(an)["folge"] = list(range(len(neu)))
+    b.anim(an)["ms"] = 100
+
+
+def nr_1130():
+    """Herr Vier schale_hinstellen: die Schale bleibt stehen, die Finger ziehen weg (neues Bild nach 2), dann
+    zurück in den Stand statt die Schale wieder mitzunehmen."""
+    b = bogen("herr_vier")
+    (los,) = anhaengen(b, "schale_hinstellen", [quelle("b1130_schale_2")])
+    b.anim("schale_hinstellen")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, los, los, los, los, 0, 0, 0, 0]
+
+
+def nr_1132():
+    """Herr Vier glueckskeks 2: Hände getrennt, zwei Kekshälften mit ockerfarbener Kante."""
+    gemini_bild("herr_vier", "glueckskeks", 2, "b1132_keks_2")
+
+
+def nr_1135():
+    """Kalle kabel 4: Schuhe wie im Stand (Bild 4 war barfuß), das Kabelende bleibt am Boden liegen."""
+    gemini_bild("kalle", "kabel", 4, "b1135_kabel_4")
+
+
+def nr_1150():
+    """Opa-Hologramm flehen 1: Hände auf Kinnhöhe (Zwischenstufe zwischen Brust in 0 und Augenhöhe in 2)."""
+    gemini_bild("opa_hologramm", "flehen", 1, "b1150_flehen_1")
+
+
+def nr_1151():
+    """Piepsi drucken 3: das Blatt hat sich gelöst und fällt tiefer, statt am Schlitz zu hängen und zu verschwinden."""
+    gemini_bild("piepsi", "drucken", 3, "b1151_drucken_3")
+
+
+def _kopf_rein(koerper, kopf, zeilen, bis_x):
+    """Kopf (Zeilen 0..zeilen, links von bis_x) aus dem alten Bild auf ein Gemini-Bild setzen."""
+    c = koerper.copy()
+    c[:zeilen, :bis_x] = kopf[:zeilen, :bis_x]
+    return c
+
+
+def nr_1161():
+    """Schmidt ohne Brille reden_pose: sichtbare Gesten mit dem freien Arm wie Schmidts rede_geste (Gemini B7:
+    Hand offen, Zeigefinger), Kopf und Mund aus den alten Bildern. Die dritte Gemini-Pose ragt aus der Zelle."""
+    b = bogen("schmidt_ohne_brille")
+    alt = [b.get("reden_pose", i) for i in range(4)]
+    g1, g2 = quelle("b1161_geste_1"), quelle("b1161_geste_2")
+    b.put("reden_pose", 1, _kopf_rein(g1, alt[1], 46, 78))
+    b.put("reden_pose", 2, _kopf_rein(g2, alt[2], 46, 78))
+    b.put("reden_pose", 3, _kopf_rein(g1, alt[3], 46, 78))
+    b.anim("reden_pose")["folge"] = [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 0, 0]
+    # Sebastian 19.12.: „die pinken Schuhe verfärben sich“: Beine stehen still, Hosensaum und Schuhe aus Bild 0
+    fest_aus(b, "reden_pose", (1, 2, 3), 0, 150, b.W, b.H)
+
+
+def rig_gang(fid, anim, aenderung, nachher=None):
+    """Gang neu aus dem Lauf-Rig mit geänderter Konfiguration (Nr 1119, 1358, 1362). Das Rig wird mit der
+    Konfiguration im Repo („alt“) und mit „aenderung“ („neu“) gebaut. Je Spielbild wird das alte Rig-Bild über den
+    Oberkörper (Kopf und Rumpf ändern sich nicht) auf die Zelle gelegt. Ohne „nachher“ werden nur die Pixel ersetzt,
+    in denen sich alt und neu unterscheiden; spätere Pixelkorrekturen am Spielbild bleiben so erhalten. Mit
+    „nachher(bild, zelle_alt)“ wird das neue Bild ganz eingesetzt und danach so nachbearbeitet wie damals das alte
+    (Oma: angehoben und gestreckt, Nr 1364); die Unterkante des alten Spielbilds dient dann als Bezug."""
+    import json
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+    from PIL import Image
+    from stufe_c import R
+    ordner = R / "tools/lauf_rig/figuren" / fid
+    k = json.loads((ordner / "konfig.json").read_text(encoding="utf-8"))
+    for s in ("stand", "bein_bild", "rumpf_bild", "winkel"):
+        if s in k:
+            k[s] = str((ordner / k[s]).resolve())
+    tmp = Path(tempfile.mkdtemp())
+
+    def bauen(name, k2):
+        (tmp / f"{name}.json").write_text(json.dumps(k2), encoding="utf-8")
+        subprocess.run([sys.executable, str(R / "tools/lauf_rig/bein_rig.py"), str(tmp / f"{name}.json"), name],
+                       capture_output=True, check=True)
+        s = np.asarray(Image.open(tmp / f"{name}.png").convert("RGBA"))
+        w = s.shape[1] // k2.get("bilder", 8)
+        return [s[:, i * w:(i + 1) * w] for i in range(k2.get("bilder", 8))]
+
+    alt, neu = bauen("alt", k), bauen("neu", {**k, **aenderung})
+    b = bogen(fid)
+
+    def oben(a, n_=60):
+        m = a[..., 3] > 0
+        y0 = int(np.nonzero(m.any(1))[0].min())
+        xs = np.nonzero(m[y0:y0 + n_].any(0))[0]
+        return y0, int(xs.min())
+
+    def setzen(q, dy, dx, H, W):
+        z = np.zeros((H, W, 4), np.uint8)
+        ys, xs = np.nonzero(q[..., 3] > 0)
+        ok = (ys + dy >= 0) & (ys + dy < H) & (xs + dx >= 0) & (xs + dx < W)
+        z[ys[ok] + dy, xs[ok] + dx] = q[ys[ok], xs[ok]]
+        return z
+
+    for i in range(b.anim(anim)["bilder"]):
+        c = b.get(anim, i)
+        a = alt[i]
+        if nachher is None:
+            (cy, cx), (ay, ax) = oben(c), oben(a)
+            dy, dx = cy - ay, cx - ax
+        else:
+            unten_c = int(np.nonzero(c[..., 3].any(1))[0].max())
+            unten_a = int(np.nonzero(a[..., 3].any(1))[0].max())
+            dy = unten_c - unten_a
+            mc, ma = c[..., 3] > 0, a[..., 3] > 0
+            dx = int(np.nonzero(mc[:unten_c - 60].any(0))[0].min()) - int(np.nonzero(ma[:unten_a - 60].any(0))[0].min())
+        A, N = setzen(a, dy, dx, b.H, b.W), setzen(neu[i], dy, dx, b.H, b.W)
+        if nachher is None:
+            # Kontrolle: das alte Rig-Bild muss fast deckungsgleich auf dem Spielbild liegen
+            abw = (np.abs(A.astype(int) - c.astype(int)).sum(-1) > 0).sum()
+            assert abw < 200, f"{fid}.{anim} Bild {i}: altes Rig passt nicht ({abw} px)"
+            d = (A != N).any(-1)
+            n = c.copy()
+            n[d] = N[d]
+        else:
+            n = nachher(N, c)
+        b.put(anim, i, n)
+
+
+def nr_1119():
+    """Klon, Gang. Runden 7–10 (Lauf-Rig mit Pantoffeln aus dem Stand, Bügelfalten weg, abrollen) wirkten klobig.
+    Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine aus Sebastians Gemini-GIF
+    (quellen/stufe_c/r11_klon_gehen.png, GIF-Bilder 1–8 = ein Schritt, gif_einpassen.py). Ab dem Jackensaum
+    (Zeile 120) das GIF, darüber der Stand. Abgeschnittene Reste der fernen Hand an der Hüfte und Magenta-Säume
+    zwischen den Beinen sind entfernt, die Außenkante hat die Konturfarbe. 100 ms wie im GIF."""
+    b = bogen("klon")
+    st = b.get("idle", 0)
+    rf = gif.randfarbe(st)
+    f = st[..., :3].astype(int)
+    rosa_st = (st[..., 3] > 0) & (f[..., 0] > 150) & (f[..., 2] > 120) & (f[..., 1] < 140)
+    rosa_st[:150] = False
+    schuh = int(np.nonzero(rosa_st.any(1))[0][0]) - 3
+    zeile = np.arange(b.H)[:, None]
+    neu = []
+    for q in gif.streifen("r11_klon_gehen", b.W):
+        c = st.copy()
+        c[120:] = q[120:]
+        f = c[..., :3].astype(int)
+        da = c[..., 3] > 0
+        haut = da & (f[..., 0] > 200) & (f[..., 1] > 140) & (f[..., 2] > 110) & (f[..., 2] < 200) & (f[..., 0] - f[..., 2] > 40)
+        haut &= (zeile >= 120) & (zeile < 180)
+        # ferne Hand an der Hüfte (ohne Arm darüber): Haut und ihre Kontur weg, das Hosenbein bleibt
+        hell = f.sum(-1)
+        c[haut | (ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (hell < 200))] = 0
+        # Konturreste der Hand rechts an der Hüfte: dunkle Pixel ohne Hosenstoff daneben
+        f = c[..., :3].astype(int)
+        stoff = (c[..., 3] > 0) & (f[..., 0] > f[..., 2] + 20) & (f[..., 0] > 70) & (f[..., 0] < 200)
+        rest = (c[..., 3] > 0) & ~stoff & ~ndimage.binary_dilation(stoff, gif.KREUZ)
+        rest[:120] = False
+        rest[150:] = False
+        rest[:, :78] = False
+        c[rest] = 0
+        c[120:128, 80:] = 0                                   # dort ist im Stand nur der Jackensaum
+        rosa = da & (f[..., 0] > 150) & (f[..., 2] > 120) & (f[..., 1] < 140) & (f[..., 0] - f[..., 1] > 50)
+        c[rosa & (zeile >= 120) & (zeile < schuh), :3] = rf
+        c = gif.kleinteile_weg(c, 20)
+        neu.append(gif.saum(c, rf, zeile >= 120))
+    a = b.anim("walk")
+    for i in range(a["bilder"]):
+        b.put("walk", i, neu[i])
+    if len(neu) > a["bilder"]:
+        anhaengen(b, "walk", neu[a["bilder"]:])
+    b.anim("walk")["ms"] = 100
+
+def nr_1106():
+    """deckert walk: Kopf rückt beim Start um 4 px vor. Gehreihe am Kopf des Stands ausrichten (Schuhstellungen
+    selbst sind ein Lauf-Neubau)."""
+    x_wie_stand(bogen("deckert"), "walk")
+
+
+def nr_90019():
+    """Schmidt ohne Brille trägt die grüne Mappe weiter (Sebastian 19.12.: „der grüne Ordner ist nur noch zur Hälfte
+    da“). Die Fassung ohne Brille hatte gar keine Mappe, nur „akte“ (aus Schmidt übernommen); beim Umschalten nach
+    brille_ab verschwand sie. Die Mappe aus Schmidts Stand (grüne Fläche, ihr Umriss) kommt jetzt in alle Bilder der
+    Fassung ohne Brille, in denen der nahe Arm hängt, und in brille_ab 5. Lage über die Beine abgeglichen."""
+    s, o = bogen("schmidt"), bogen("schmidt_ohne_brille")
+    st = s.get("idle", 0)
+    gruen = np.zeros(st.shape[:2], bool)
+    for f in ((155, 217, 158), (112, 142, 89), (155, 185, 184), (58, 99, 72)):
+        gruen |= farbe(st, f)
+    gruen &= kasten(s.H, s.W, 10, 84, 90, 140)
+    gruen = ndimage.binary_fill_holes(ndimage.binary_closing(gruen, np.ones((3, 3), bool)))
+    rand = ndimage.binary_dilation(gruen, np.ones((3, 3), bool)) & ~gruen & farbe(st, (38, 43, 68))
+    maske = gruen | rand
+
+    def lage(c):
+        best = None
+        for dx in range(-12, 13):
+            f = (np.abs(np.roll(st, dx, 1)[150:].astype(int) - c[150:].astype(int)).sum(-1) > 0).sum()
+            if best is None or f < best[0]:
+                best = (f, dx)
+        return best[1]
+
+    def mappe(c):
+        dx = lage(c)
+        m = np.roll(maske, dx, 1)
+        n = c.copy()
+        n[m] = np.roll(st, dx, 1)[m]
+        return n
+
+    for an, a in o.d["animationen"].items():
+        if an == "akte":
+            continue
+        for i in range(a["bilder"]):
+            o.put(an, i, mappe(o.get(an, i)))
+    for k in (5,):  # 4 ist Gemini C9 mit Mappe
+        s.put("brille_ab", k, mappe(s.get("brille_ab", k)))
+
+
+def nr_90021():
+    """Herr Vier (Sebastian 19.12. „hat immer den Kochlöffel in der Hand und dann etwas anderes (Schale, Glückskeks)
+    und dann wieder den Kochlöffel“): In allen Bewegungen, in denen die Hand die Kelle loslässt, steckt er sie
+    zuerst hinten in das Schürzenband (Gemini C1: Kelle nach hinten, Kelle steckt) und holt sie am Ende so wieder.
+    In den Bildern dazwischen steckt die Kelle hinten im Band (Teil aus C1 Pose 2, nur hinter der Figur)."""
+    b = bogen("herr_vier")
+    stand = b.get("idle", 0)
+    p1, p2 = quelle("c1_vier_1").copy(), quelle("c1_vier_2").copy()
+    kopf = kasten(b.H, b.W, 0, 0, b.W, 50) & (stand[..., 3] > 0)
+    for p in (p1, p2):  # Kopf wie im Stand, auf die Gemini-Kopflage verschoben
+        fehler = {}
+        for dx in range(-6, 7):
+            for dy in range(-3, 4):
+                k2 = np.roll(np.roll(kopf, dy, 0), dx, 1)
+                fehler[(dx, dy)] = int((p[k2][:, 3] == 0).sum() + ((p[:50, :, 3] > 0) & ~k2[:50]).sum())
+        dx, dy = min(fehler, key=fehler.get)
+        k2 = np.roll(np.roll(kopf, dy, 0), dx, 1)
+        oben = np.zeros(kopf.shape, bool)
+        oben[:44 + dy] = True
+        p[oben & ~k2] = 0
+        p[k2] = np.roll(np.roll(stand, dy, 0), dx, 1)[k2]
+    p1, p2 = krumen_weg(p1, 3), krumen_weg(p2, 3)  # einzelne Gemini-Krümel neben dem Kopf
+    hinten = kasten(b.H, b.W, 0, 85, 26, 145) & (p2[..., 3] > 0) & (stand[..., 3] == 0)
+    kelle_hand = kasten(b.H, b.W, 62, 40, b.W, 100)  # Kelle in der Hand wie im Stand
+    hat_kelle = lambda c: int((c[kelle_hand][:, 3] > 0).sum()) > 0.5 * int((stand[kelle_hand][:, 3] > 0).sum())  # noqa: E731
+    # kochen_strahlend/_weinend rühren mit der Kelle im Topf: dort bleibt sie in der Hand
+    for an in ("haende_zeigen", "karte_reichen", "zettel_lesen", "schale_hinstellen", "glueckskeks"):
+        a = b.anim(an)
+        ein, aus = anhaengen(b, an, [p1, p2])
+        for i in range(a["bilder"] - 2):
+            c = b.get(an, i)
+            if i == 0 or hat_kelle(c):
+                continue
+            frei = hinten & (c[..., 3] == 0)
+            c[frei] = p2[frei]
+            b.put(an, i, c)
+        f = a["folge"]
+        n0 = next(i for i, k in enumerate(f) if k != 0)
+        n1 = len(f) - next(i for i, k in enumerate(reversed(f)) if k != 0)
+        a["folge"] = [0, ein, aus] + [aus] * max(0, n0 - 3) + f[n0:n1] + [aus, ein] + [0] * max(1, len(f) - n1 - 2)
+
+
+def nr_90022():
+    """Kalle kabel (Sebastian 19.12. „das Kabel erscheint einfach irgendwann?“): Nach dem Abstellen des Geräts stand
+    er plötzlich mit dem Kabel in der Hand. Jetzt greift er in der Hocke das Kabel am Gerät (Gemini C2 Pose 1) und
+    richtet sich mit ihm auf (Pose 2); das Kabel läuft dabei sichtbar vom Gerät zur Hand. Gerät aus Bild 2."""
+    b = bogen("kalle")
+    f2 = b.get("kabel", 2)
+    kabel_farbe = (18, 21, 38, 255)
+    geraet = kasten(b.H, b.W, 0, 150, 50, b.H) & (f2[..., 3] > 0)
+
+    def hand(q):
+        s = (q[..., 0] > 200) & (q[..., 1] > 160) & (q[..., 1] < 215) & (q[..., 3] > 0)
+        ys, xs = np.where(s[60:])
+        i = int(np.argmax(xs))
+        return int(xs[i]), int(ys[i]) + 60
+
+    neu = []
+    for k, dx, dy in ((1, 12, 0), (2, 6, -2)):  # Füße neben das Gerät wie in Bild 1 und 2
+        q = _verschoben(quelle(f"c2_kabel_{k}"), dx, dy)
+        o = np.zeros_like(q)
+        o[geraet] = f2[geraet]
+        m = q[..., 3] > 0
+        o[m] = q[m]
+        hx, hy = hand(q)
+        p0, p2 = np.array([50.0, 196.0]), np.array([hx, hy + 1.0])
+        p1 = np.array([(p0[0] + p2[0]) / 2, 206.0])  # Kabel hängt durch bis zum Boden
+        for t in np.linspace(0, 1, 400):
+            x, y = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t * t * p2
+            x, y = int(round(x)), int(min(round(y), 202))
+            if o[y, x, 3] == 0:
+                o[y, x] = kabel_farbe
+        neu.append(krumen_weg(o, 3))
+    g1, g2 = anhaengen(b, "kabel", neu)
+    f = b.anim("kabel")["folge"]
+    i = f.index(1)
+    b.anim("kabel")["folge"] = f[:i] + [g1, g1, g1, g2, g2] + [k for k in f[i:] if k != 1]

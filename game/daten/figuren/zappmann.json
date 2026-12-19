@@ -45,13 +45,14 @@
    ]
   },
   "arme_ausbreiten": {
-   "von": 8,
-   "bilder": 2,
+   "von": 16,
+   "bilder": 3,
    "ms": 120,
    "schleife": false,
    "folge": [
-    0,
-    0,
+    2,
+    2,
+    2,
     1,
     1,
     1,
@@ -113,8 +114,8 @@
    ]
   },
   "hinsetzen": {
-   "von": 47,
-   "bilder": 4,
+   "von": 61,
+   "bilder": 5,
    "ms": 130,
    "schleife": false,
    "folge": [
@@ -123,6 +124,10 @@
     1,
     1,
     2,
+    2,
+    2,
+    4,
+    4,
     3,
     3,
     3,
@@ -150,18 +155,22 @@
    ]
   },
   "halb_aufstehen": {
-   "von": 22,
-   "bilder": 4,
+   "von": 51,
+   "bilder": 5,
    "ms": 110,
    "schleife": false,
    "folge": [
     1,
     1,
+    4,
+    4,
     2,
     2,
     2,
     2,
     2,
+    4,
+    4,
     3,
     3
    ]
@@ -213,15 +222,19 @@
    ]
   },
   "aufstehen": {
-   "von": 32,
-   "bilder": 3,
+   "von": 56,
+   "bilder": 5,
    "ms": 130,
    "schleife": false,
    "folge": [
     1,
     1,
     1,
-    2,
+    3,
+    3,
+    4,
+    4,
+    4,
     2,
     2,
     2,
@@ -251,5 +264,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 51
 }

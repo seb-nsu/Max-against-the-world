@@ -30,6 +30,8 @@ Die Store-Seite braucht für jedes Fest die Prüfung durch Valve, und die dauert
 
 Die Prüftermine sind uneinheitlich veröffentlicht: Eine ältere Fassung der Steamworks-Seite nannte 17. und 31. Mai, die Fest-Kalender von Next Wishlist und Market Your Indie nennen 10. und 24. Mai (abgerufen 13.12.2026). Wir planen mit den früheren Tagen und prüfen die Steamworks-Seite vor der Anmeldung noch einmal ([Next Wishlist](https://nextwishlist.com/guides/steam-next-fest-dates), [Market Your Indie](https://marketyourindie.com/learn/steam-next-fest-dates-and-deadlines)).
 
+Demo-Ende (Sebastian 19.12.2026, Prüffund 1440): Die Demo endet nach dem Übergang ins Zwischenspiel 1 mit einer eigenen Seite „Auf die Wunschliste“ und „Hauptmenü“ (`game/skripte/demo.gd`). Gebaut wird sie mit den Export-Vorlagen „Windows Demo“ und „Linux Demo“ (Feature `cq_demo`); die Steam-Adresse der Wunschliste kommt hinein, sobald die App-ID feststeht.
+
 Die Demo darf laut Valve kein „Prolog oder Kapitel 1“ sein, das schon verkauft wird. Unsere Demo ist kostenlos und wird nicht getrennt verkauft, sie passt also. GameDiscoverCo fand bei den Spielen, die über den Erwartungen starteten, im Mittel 214 Tage zwischen Seite und Veröffentlichung, bei den schwachen 411 Tage. Das ist ein Zusammenhang, keine Regel; ein Start im Herbst 2027 nach einer Seite ab März 2027 läge im guten Bereich.
 
 ## Altersfreigabe für Deutschland
@@ -64,8 +66,9 @@ Text (Dialoge mit Claude als Schreibpartner, englische Fassung von Claude übers
 
 - Grafik: Hintergründe, Figuren, Posen und Gegenstände mit Gemini erzeugt, Hintergründe mit einem eigenen Werkzeug auf Pixel-Art verkleinert, in Aseprite von Hand nachgearbeitet. Bewegungen der Figuren aus Meshy-3D-Clips auf die gemalten Figuren übertragen. Kapselbilder und Key-Art ebenfalls mit Gemini (sobald sie entstehen).
 - Audio: alle Stimmen mit Fish Audio aus beschriebenen Stimmen, keine geklonte Stimme einer echten Person; Geräusche und Musik mit ACE-Step, Nacharbeit in Audacity; Liedtexte von Sebastian.
-- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit Claude als Schreibpartner entworfen und von Sebastian überarbeitet; englische Fassung mit Claude übersetzt (Satz zur Muttersprachler-Prüfung erst einsetzen, wenn sie erfolgt ist).
-- Code: mit Claude Code geschrieben (freiwillige Angabe).
+- Text: Geschichte, Welten, Figuren und Rätsel von Sebastian; Dialoge mit einem KI-Schreibassistenten entworfen und von Sebastian überarbeitet; englische Fassung mit KI übersetzt (Satz zur Muttersprachler-Prüfung erst einsetzen, wenn sie erfolgt ist).
+- Code: keine Angabe. Steam fragt nur nach Inhalten, die Spieler sehen oder hören.
+- Entscheidung Sebastian 19.12.2026 (Prüffund 1431): Im öffentlichen Text keine Werkzeugnamen und Claude nicht nennen. Die Werkzeuge stehen nur hier und im KI-Protokoll.
 - Live erzeugt: nein.
 - Nachweis: KI-Protokoll mit Datum, Werkzeug, Prompt und Datei für jedes Bild.
 
@@ -73,13 +76,13 @@ Vor dem Einreichen gegen den Stand prüfen: Stammen ausgelieferte Geräusche und
 
 **Store-Text, deutsch (Entwurf, mit /humanizer geprüft):**
 
-> Couch Quest mache ich allein. Geschichte, Welten, Figuren und Rätsel habe ich mir ausgedacht. Die Grafik ist mit KI-Bildwerkzeugen entstanden (Gemini, Meshy): Ich beschreibe jedes Bild genau, wähle aus, verkleinere es auf Pixel-Art und überarbeite es, wo nötig, von Hand. Stimmen, Geräusche und Musik kommen aus KI-Werkzeugen (Fish Audio, ACE-Step); keine Stimme gehört einer echten Person. Die Dialoge habe ich mit Claude als Schreibpartner entworfen und selbst überarbeitet, die englische Fassung hat Claude übersetzt. Beim Spielen erzeugt das Spiel nichts mit KI.
+> Couch Quest mache ich allein. Geschichte, Welten, Figuren und Rätsel habe ich mir ausgedacht. Die Grafik ist mit KI-Bildwerkzeugen entstanden: Ich beschreibe jedes Bild genau, wähle aus, verkleinere es auf Pixel-Art und überarbeite es, wo nötig, von Hand. Auch Stimmen, Geräusche und Musik sind mit KI erzeugt; keine Stimme gehört einer echten Person. Die Dialoge habe ich mit einem KI-Schreibassistenten entworfen und selbst überarbeitet, die englische Fassung ist mit KI übersetzt. Beim Spielen erzeugt das Spiel nichts mit KI.
 
 **Store-Text, englisch (Entwurf):**
 
-> I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools (Gemini, Meshy): I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music come from AI tools (Fish Audio, ACE-Step); none of the voices belongs to a real person. I drafted the dialogue with Claude as a writing partner and edited it myself; Claude translated the English version. The game generates nothing with AI while you play.
+> I'm making Couch Quest on my own. The story, worlds, characters and puzzles are mine. The art was made with AI image tools: I describe every picture in detail, pick the results, scale them down to pixel art and touch them up by hand where needed. Voices, sound effects and music were also made with AI; none of the voices belongs to a real person. I drafted the dialogue with an AI writing assistant and edited it myself, and the English version was translated with AI. The game generates nothing with AI while you play.
 
-Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein, „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa raus (S16 ist entfallen, `entscheidungen.md`). Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
+Stand 19.12.2026: Werkzeugnamen und Claude aus dem öffentlichen Text genommen (Prüffund 1431). Gegenüber dem Entwurf vom 9. November: Retro Diffusion raus, Meshy und Fish Audio rein, „von Hand nachgezeichnet und animiert“ für Max, Pixel und Opa raus (S16 ist entfallen, `entscheidungen.md`). Den Satz „KI ist ein Werkzeug und nicht der Autor“ habe ich gestrichen, weil er gegen die Leser argumentiert, statt zu sagen, wer was gemacht hat.
 
 ## Markt
 
@@ -108,7 +111,7 @@ Die Liste ist zu freundlich (Prüffund 1430): Sie enthält nur Spiele, die man k
 
 **Preis:** 17,99 € bzw. 17,99 $ zum Start, Demo kostenlos, 10 bis 15 Prozent Startrabatt (Entscheidung vom 9. November 2026). Loco Motive startete zum selben Preis, die anderen Vergleichstitel liegen bei 19 bis 20 $.
 
-**Zielgruppe:** Adventure-Fans zwischen 25 und 45 mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel ab 6 über Steams eigenen Fragebogen, siehe Altersfreigabe). Die Bewertung vom 13.12.2026 sieht den Kern eher bei 30 bis 50; das entscheidet Sebastian mit Kurztext und Tags (Prüffund 1433). Bei über 6.000 Sprechblasen Lesestoff nennt der Store-Text „Empfohlen ab 10“.
+**Zielgruppe:** Adventure-Fans zwischen 25 und 50 (Entscheidung Sebastian 19.12.2026, Prüffund 1433) mit Erinnerungen an die LucasArts- und Daedalic-Zeit, auf Deutsch und Englisch; dazu Popkultur-Fans und Steam-Deck-Spieler. Nebenzielgruppe Jugendliche ab 12 (Freigabe-Ziel ab 6 über Steams eigenen Fragebogen, siehe Altersfreigabe). Kurztext und Tags sind darauf ausgerichtet: kein „Cute“ und „Family Friendly“ mehr, dafür „Retro“ und „1990's“ weiter vorn. Den Hinweis „Empfohlen ab 10“ (über 6.000 Sprechblasen Lesestoff) nennt nur die lange Beschreibung, nicht der Kurztext.
 
 **Wunschlisten-Ziel:** 10.000 zum Start, mindestens 7.000 (unverändert). Bei 10.000 Wunschlisten sind nach den neuen Zahlen etwa 1.000 bis 2.200 Verkäufe im ersten Monat realistisch (vorher 1.200 bis 2.500) und 3.000 bis 6.000 im ersten Jahr.
 
@@ -120,15 +123,19 @@ Quellen: [games-stats.com Point & Click](https://games-stats.com/steam/?tag=poin
 
 ### Store-Kurztext, Trailer, Anwaltsstunde (Prüffunde 437, 21, 22, 12.12.2026)
 
-Kurztext (Entwurf):
+Kurztext (Sebastian 19.12.2026, Prüffund 1432: Mischung der Fassungen B und C, Pixel erzählt; DE 300, EN 294 Zeichen):
 
-> Max will Opas WLAN-Passwort. Dafür muss er mit Kater Pixel durch Opas alten Fernseher steigen und vier Dinge besorgen, von denen angeblich die Welt abhängt.
+> Ich bin Pixel, Kater mit Lautsprecher am Halsband und einer Meinung zu allem. Opas Deal: kein WLAN, bis die Welt gerettet ist. Also steigen der Junge und ich durch Opas Fernseher ins Märchenreich, in die Antike, ins Jahr 2099 und ins Fernsehprogramm. Point & Click in Pixel-Art, du spielst uns beide.
 
-> Max wants Grandpa's Wi-Fi password. To get it, he has to climb through Grandpa's old TV with Pixel the cat and fetch four things the world supposedly depends on.
+> I'm Pixel, a cat with a speaker on my collar and an opinion on everything. Grandpa's deal: no Wi-Fi until the world is saved. So the boy and I climb through his old TV into a fairy-tale realm, antiquity, the year 2099 and the evening schedule. Pixel-art point & click where you play both of us.
+
+Die alte Fassung („Max will Opas WLAN-Passwort …“) las sich laut Sebastian wie eine Zeitungsnachricht.
+
+Kapselbild (Prüffund 1431): Ein Konzept aus Spielgrafiken liegt im Projektordner `steam-kapselbild-konzept-2026-12-19/` (vier Welt-Streifen, Max mit Fernbedienung, Pixel im Sprung, Titel in Pixelify Sans; Bau mit `kapsel_bau.py`). Ob ein gezeichnetes oder erzeugtes Kapselbild kommt, entscheidet Sebastian nach dem Fremdtest.
 
 Trailer: mit einem echten Ursache-Wirkung-Moment beginnen (Drehknopf, Pixel am Stromkasten, Ergebnis im Bild), vorhandene Stimmen. Ein Teaser am Demo-Ende (Welt 1) wird getrennt geprüft.
 
-Für die Anwaltsstunde (P1) ein Deckblatt mitnehmen:
+Für die Anwaltsstunde (P1) ein Deckblatt mitnehmen, begrenzt auf diese drei Punkte (Sebastian 19.12.2026, Prüffund 1434):
 
 - Titel „Couch Quest – Max against the Worlds“ gegen den Steam-Titel „Kid on Couch Quest“ (App 5581770, EU-Markenanmeldung 019443667 laut Anbieter), mit Logos; vorher DPMA- und EUIPO-Recherche.
 - Drei Spielsituationen mit Bild und DE/EN-Wortlaut: Toadis Schlossmeldung, Labor mit Bernd und Kuchen, FI\_RIEG\_MAX\_0155.
@@ -145,23 +152,25 @@ Steam verlangt mindestens 5 Tags und zeigt die ersten 20. Die Reihenfolge ist da
 | 3 | Comedy | Ton |
 | 4 | Pixel Graphics | Stil, 640×360 |
 | 5 | Puzzle | 53 Rätsel |
-| 6 | Funny | Stimmung |
-| 7 | 2D | Darstellung |
-| 8 | Story Rich | durchgehende Geschichte mit Max' Entwicklung |
-| 9 | Cartoony | Figurenstil |
-| 10 | Singleplayer | |
-| 11 | Fantasy | Welt 1 |
-| 12 | Sci-fi | Welt 3 (Neo-Neustadt 2099) |
-| 13 | Mythology | Welt 2 (Hermes, Antikodonien) |
-| 14 | Cats | Pixel, der Kater, ist spielbar |
-| 15 | Retro | Anlehnung an klassische Adventures |
-| 16 | Dialogue Heavy | über 6.000 Sprechblasen; seit Mai 2026 der Name für „Conversation“ |
-| 17 | Family Friendly | Freigabe-Ziel USK 6 |
+| 6 | Cats | Pixel, der Kater, ist spielbar und erzählt den Kurztext |
+| 7 | Funny | Stimmung |
+| 8 | Dialogue Heavy | über 6.000 Sprechblasen; seit Mai 2026 der Name für „Conversation“ |
+| 9 | 2D | Darstellung |
+| 10 | Story Rich | durchgehende Geschichte mit Max' Entwicklung |
+| 11 | Retro | Anlehnung an klassische Adventures |
+| 12 | 1990's | Zielgruppe 25 bis 50 mit Erinnerungen an LucasArts |
+| 13 | Cartoony | Figurenstil |
+| 14 | Singleplayer | |
+| 15 | Fantasy | Welt 1 |
+| 16 | Sci-fi | Welt 3 (Neo-Neustadt 2099) |
+| 17 | Mythology | Welt 2 (Hermes, Antikodonien) |
 | 18 | Colorful | |
-| 19 | Cute | |
-| 20 | Indie | allgemein, deshalb ans Ende |
+| 19 | Indie | allgemein, deshalb ans Ende |
+| 20 | (frei für „Parody“ nach der Anwaltsstunde) | |
 
-Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlage, lenkt den Blick aber auf die Parodien. Erst nach der Anwaltsstunde (P1) und dem Anspielungsregister (CT-2) neu entscheiden; dann ersetzt „Parody“ den Tag „Cute“.
+Stand 19.12.2026 (Prüffund 1433): „Cute“ und „Family Friendly“ raus, weil sie Kinder als Kern ansprechen; „1990's“ neu, „Cats“ und „Dialogue Heavy“ nach vorn.
+
+Nicht genommen: „Parody“ und „Satire“. Der Tag selbst nennt keine Vorlage, lenkt den Blick aber auf die Parodien. Erst nach der Anwaltsstunde (P1) und dem Anspielungsregister (CT-2) neu entscheiden; dann kommt „Parody“ auf Platz 20.
 
 ## Funktionen und Barrierefreiheit
 

@@ -61,14 +61,14 @@
    ]
   },
   "glueckskeks": {
-   "von": 10,
-   "bilder": 3,
+   "von": 62,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    3,
+    4,
     1,
     1,
     2,
@@ -78,21 +78,21 @@
     2,
     1,
     1,
-    0,
-    0,
+    4,
+    3,
     0,
     0
    ]
   },
   "haende_zeigen": {
-   "von": 13,
-   "bilder": 3,
+   "von": 46,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    3,
+    4,
     1,
     1,
     2,
@@ -102,21 +102,21 @@
     2,
     1,
     1,
-    0,
-    0,
+    4,
+    3,
     0,
     0
    ]
   },
   "karte_reichen": {
-   "von": 16,
-   "bilder": 3,
+   "von": 13,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    3,
+    4,
     1,
     1,
     2,
@@ -126,8 +126,8 @@
     2,
     1,
     1,
-    0,
-    0,
+    4,
+    3,
     0,
     0
    ]
@@ -181,25 +181,25 @@
    ]
   },
   "schale_hinstellen": {
-   "von": 25,
-   "bilder": 3,
+   "von": 56,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    4,
+    5,
     1,
     1,
     2,
     2,
     2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
+    3,
+    3,
+    3,
+    3,
+    5,
+    4,
     0,
     0
    ]
@@ -240,14 +240,14 @@
    ]
   },
   "zettel_lesen": {
-   "von": 31,
-   "bilder": 3,
+   "von": 51,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    3,
+    4,
     1,
     1,
     2,
@@ -257,8 +257,8 @@
     2,
     1,
     1,
-    0,
-    0,
+    4,
+    3,
     0,
     0
    ]
@@ -275,5 +275,6 @@
    "ms": 140,
    "schleife": true
   }
- }
+ },
+ "spalten": 42
 }

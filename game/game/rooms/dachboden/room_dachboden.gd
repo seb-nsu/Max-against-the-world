@@ -603,6 +603,9 @@ func _bekommen(sn: String) -> void:
 func zs1_drehknopf() -> void:
 	if not await _vor_dem_drehknopf(1):
 		return
+	if CQDemo.aktiv():
+		CQDemo.ende_zeigen(self)  # Welt 2 gehört nicht zur Demo
+		return
 	if not Zustand.ist("ZS1_GEPACKT"):
 		await (
 			Spiel
@@ -940,6 +943,8 @@ func zs_rest(nr: int) -> void:
 	Zustand.setze("ZS%d_REST" % nr)
 	wunsch_eintragen(nr)
 	Spielstand.autospeichern()
+	if nr == 1 and CQDemo.aktiv():
+		CQDemo.ende_zeigen(self)  # Prüffund 1440: die Demo endet hier
 
 
 ## Vor Tasche und Kanal: erst das Mitbringsel, dann der Rest der Ankunft (wer gleich zum Knopf geht,

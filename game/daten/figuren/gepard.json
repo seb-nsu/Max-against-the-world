@@ -52,18 +52,17 @@
    "schritt_px": 32
   },
   "hinlegen": {
-   "von": 16,
-   "bilder": 5,
+   "von": 12,
+   "bilder": 6,
    "ms": 130,
    "schleife": false,
    "folge": [
     1,
     1,
     1,
-    2,
-    2,
-    2,
-    2,
+    5,
+    5,
+    5,
     3,
     3,
     3,

@@ -45,15 +45,16 @@
    ]
   },
   "nicken": {
-   "von": 6,
-   "bilder": 4,
-   "ms": 110,
+   "von": 56,
+   "bilder": 5,
+   "ms": 130,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
-    3,
+    4,
+    4,
     2,
     1,
     0,
@@ -326,5 +327,6 @@
    "ms": 140,
    "schleife": true
   }
- }
+ },
+ "spalten": 56
 }
