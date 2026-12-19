@@ -148,7 +148,9 @@ func _eingabe(event: InputEvent) -> void:
 		if _zieht:
 			# Nur waagerecht: Die Tür rutscht über den Boden, nicht durch die Luft
 			_tuer.position.x = clampf(event.position.x - _greif_versatz.x, -20.0, 640.0 - 60.0)
-		var ueber: bool = _tuer_rechteck().has_point(event.position) or (_gewaehlt and event.position.x > HAELFTE)
+		var ueber: bool = (
+			_tuer_rechteck().has_point(event.position) or (_gewaehlt and event.position.x > HAELFTE)
+		)
 		get_child(0).mouse_default_cursor_shape = (
 			Control.CURSOR_POINTING_HAND if ueber or _zieht else Control.CURSOR_ARROW
 		)
@@ -156,7 +158,9 @@ func _eingabe(event: InputEvent) -> void:
 
 func _zurueck() -> void:
 	var t := create_tween()
-	t.tween_property(_tuer, "position", _tuer_start, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(_tuer, "position", _tuer_start, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
 
 
 ## Die Tür rutscht über den Rand und stellt sich vor die verkettete Kellertür.
@@ -167,7 +171,9 @@ func _schieben() -> void:
 	var groesse := _tuer.texture.get_size() * ZIEL_MASSSTAB
 	var ziel := ZIEL_FUSS - Vector2(groesse.x / 2.0, groesse.y)
 	var t := create_tween().set_parallel()
-	t.tween_property(_tuer, "position", ziel, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(_tuer, "position", ziel, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
 	t.tween_property(_tuer, "scale", Vector2(ZIEL_MASSSTAB, ZIEL_MASSSTAB), 0.45)
 	await t.finished
 	geschoben.emit()
