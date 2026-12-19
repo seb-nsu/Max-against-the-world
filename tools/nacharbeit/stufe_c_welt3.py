@@ -583,16 +583,23 @@ def _ente_watscheln(b):
     """Max-Ente watscheln. Runden 6–10 (Schuhe aus dem Stand an gezeichneten Beinen) passten nicht an den Körper.
     Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine und Schuhe aus Sebastians
     Gemini-GIF (quellen/stufe_c/r11_ente_watscheln.png, gif_einpassen.py). Ab Zeile 93 (unter dem Pulloversaum)
-    das GIF, darüber der Stand; Außenkante in der Konturfarbe. Sebastian 21:20 „es hört mitten im Gang auf“: 9 Bilder
-    waren kein ganzer Zyklus, jetzt alle 30 GIF-Bilder wie im GIF (das sich nahtlos wiederholt), 100 ms."""
+    das GIF, darüber der Stand; Außenkante in der Konturfarbe. Sebastian 21:20/21:47 „es hört mitten im Gang auf“,
+    „Versatz“: Das GIF schließt nach 30 Bildern nicht sauber an. Jetzt GIF-Bilder 9–24 (zwei Schritte, Bild 25 gleicht
+    Bild 9), 100 ms."""
     an = "watscheln"
     st = b.get("idle", 0)
     rf = gif.randfarbe(st)
     zeile = np.arange(b.H)[:, None]
     neu = []
-    for q in gif.streifen("r11_ente_watscheln", b.W):
-        c = st.copy()
-        c[93:] = q[93:]
+    q = gif.streifen("r11_ente_watscheln", b.W)
+    oben0 = q[0][40:92, :, 3] > 0
+    for g in q[9:25]:
+        # Sebastian 21:47 „mitten im Gang ein Versatz“: Das GIF wippt den Körper um ±1 px, die Beine kamen mit, der
+        # Stand-Körper nicht. Jetzt wippt der Stand-Körper mit (Versatz aus dem Vergleich der Pulloverfläche).
+        o = g[40:92, :, 3] > 0
+        dy = min(((oben0[max(0, -d):52 - max(0, d)] ^ o[max(0, d):52 - max(0, -d)]).sum(), d) for d in range(-3, 4))[1]
+        c = _verschoben(st, 0, dy)
+        c[93:] = g[93:]
         c = gif.kleinteile_weg(c, 6)
         neu.append(gif.saum(c, rf, zeile >= 93))
     if b.anim(an)["bilder"] < len(neu):
@@ -601,6 +608,7 @@ def _ente_watscheln(b):
         b.put(an, i, c)
     b.anim(an)["folge"] = list(range(len(neu)))
     b.anim(an)["ms"] = 100
+
 
 def nr_1130():
     """Herr Vier schale_hinstellen: die Schale bleibt stehen, die Finger ziehen weg (neues Bild nach 2), dann

@@ -141,8 +141,10 @@ AUFTRAEGE.update({
     "r10_flucht": ("welt-4/R10_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
                    {"ref": ("idle", 0), "spiegeln": True}),
     # Seite cremeweiß und Einband rotbraun als eigene Farben, sonst wird die Seite hautfarben (Sebastian 18:39)
-    "r8_kommissar": ("welt-4/R6_kommissar_notieren", "kommissar", "notieren", 1,
-                     {"ref": ("idle", 0), "zusatz": NOTIZBUCH}),
+    # Runde 11 (Sebastian 20:36, Karte „Gemini-API mit festem Körper“): je ein Bild aus dem Stand, nur Arm und Buch
+    # ändern sich (1 Buch zu, 2 offen; 3 verwaschene Stifthand, 4 schrieb mit der Buchhand: beide verworfen)
+    **{f"r11_kommissar_{k}": (f"welt-4/K11_kommissar_{k}", "kommissar", "idle", 0,
+                              {"ref": ("idle", 0), "zusatz": NOTIZBUCH}) for k in (1, 2)},
 })
 
 

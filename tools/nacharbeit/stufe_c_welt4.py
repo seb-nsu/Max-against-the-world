@@ -115,60 +115,62 @@ def nr_1248():
 
 
 def nr_90028():
-    """Kommissar notieren (Sebastian 19.12. „kannst du den Block beim Kommissar nicht anders farbig machen?“): Bild 1
-    war eine größere, andere Zeichnung mit hautfarbenem Block. Neu gemalt (Gemini R4): er schreibt in einen offenen
-    weißen Block mit Linien, Figur so groß wie der Stand. Zugeklappt (Stand, taste_geben) bleibt der Einband dunkel.
-    Runde 8 (Sebastian 17:48 „nun wechselt das Notizbuch die Hand, es sollte einfach nicht hautfarben sein“): neu
-    gemalt (Gemini R6) mit dem Notizbuch in derselben unteren Hand wie im Stand, dunkelbrauner Einband, cremefarbene
-    Seite, die andere Hand schreibt mit dem Stift."""
+    """Kommissar notieren (Sebastian 19.12. „kannst du den Block beim Kommissar nicht anders farbig machen?“). Runden
+    4–10 (andere Zeichnungen, gefärbter Ärmel, gezeichnetes Buch) überzeugten nicht. Runde 11 (Sebastian 20:36,
+    Karte „Gemini-API mit festem Körper“): drei API-Bilder, jedes aus dem Stand gemalt (quellen/stufe_c/
+    r11_kommissar_1–2): 1 Buch zu in der unteren Hand, 2 Buch offen. Aus
+    jedem Bild nur der Teil, der sich gegenüber dem Stand ändert (Hände und Buch, Kasten x 40–104, y 30–100); Körper,
+    Mantel und Beine bleiben pixelgenau der Stand. Das geschlossene Buch hält er auch im Stand und in allen Bildern,
+    in denen die Stelle wie im Stand aussieht."""
     b = bogen("kommissar")
-    b.put("notieren", 1, krumen_weg(quelle("r8_kommissar"), 3))
-    _kommissar_buch_im_stand(b)
+    st = b.get("idle", 0)
+    rf = gif.randfarbe(st)
+    kasten = np.zeros(st.shape[:2], bool)
+    kasten[30:100, 40:] = True
+
+    def auf_stand(q, basis):
+        d = gif.bewegt(q, st) & kasten
+        c = basis.copy()
+        c[d] = q[d]                                       # auch Leere: die erhobene Hand geht zum Schreiben weg
+        return krumen_weg(gif.saum(c, rf, ndimage.binary_dilation(d)), 3)
+
+    zu = auf_stand(quelle("r11_kommissar_1"), st)
+    offen = auf_stand(quelle("r11_kommissar_2"), st)
+    # Bild 3 (Stift an der Seite) ist weggelassen: Hand und Stift waren im API-Bild verwaschen, der Stift zeigte nach
+    # oben. Er klappt das Buch auf, liest/prüft und klappt es wieder zu.
+    _kommissar_buch_im_stand(b, st, zu)
+    b.put("notieren", 0, zu)
+    b.put("notieren", 1, offen)
+    a = b.anim("notieren")
+    a["folge"] = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+    a["ms"] = 150
 
 
-def _kommissar_buch_im_stand(b):
-    """Runde 9/10 (Sebastian 19.12. 18:39 „im Stand hat er noch nicht das neue Notizbuch in der Hand“, 19:23 „das erste
-    Bild wirkt nun vollkommen konfus“): Im Stand war kein Buch zu erkennen, nur der beige Ärmel des erhobenen Arms über
-    der unteren Hand; Runde 9 hatte diesen Ärmel braun gefärbt. Jetzt hält die untere Hand ein kleines geschlossenes
-    Notizbuch (9 × 10 px) in den Farben des Buchs beim Notieren: rotbrauner Einband, dunkler Rücken links,
-    cremeweiße Seitenkante rechts, Kontur 262B44; die Finger (Haut) bleiben davor. Gesetzt in jedes Bild, in dem
-    diese Stelle wie im Stand aussieht (Stand, Atmen, Reden, Anfangsbilder), mit bis zu 2 px Versatz."""
-    ref = b.get("idle", 0)
-    y0, y1, x0, x1 = 63, 72, 64, 78
-    rand, deckel, ruecken, seite, licht = ((0x26, 0x2B, 0x44), (0x58, 0x30, 0x20), (0x3E, 0x22, 0x16),
-                                           (0xF4, 0xEC, 0xD4), (0x7A, 0x48, 0x30))
-    zeichen = {"o": rand, "C": deckel, "D": ruecken, "P": seite, "L": licht}
-    zeilen = ["oooooooo.", "oLCCCCCPo"] + ["oDCCCCCPo"] * 7 + ["ooooooooo"]
-    buch = np.zeros((len(zeilen), 9, 4), np.uint8)
-    for y, z in enumerate(zeilen):
-        for x, ch in enumerate(z):
-            if ch in zeichen:
-                buch[y, x] = (*zeichen[ch], 255)
-    beige = [(0xB2, 0x9C, 0x84), (0xA3, 0x90, 0x7E), (0x8D, 0x7C, 0x71), (0xC3, 0xAB, 0x9D)]
-
-    def maske(c, dy, dx):
-        m = np.zeros((y1 - y0, x1 - x0), bool)
-        for f in beige:
-            m |= np.all(c[y0 + dy:y1 + dy, x0 + dx:x1 + dx, :3] == f, -1)
-        return m
-
-    muster = maske(ref, 0, 0)
+def _kommissar_buch_im_stand(b, st, zu):
+    """Das geschlossene Buch aus Bild 1 in jedes Bild setzen, in dem die Hand wie im Stand liegt (bis 2 px Versatz,
+    etwa beim Atmen und Reden)."""
+    y0, y1, x0, x1 = 55, 90, 55, 90
+    muster = st[y0:y1, x0:x1]
+    neu = zu[y0:y1, x0:x1]
     gesehen = set()
     for an, a in b.d["animationen"].items():
+        if an == "notieren":
+            continue
         for i in range(a["bilder"]):
             if (a["von"] + i) in gesehen:
                 continue
             gesehen.add(a["von"] + i)
             c = b.get(an, i)
-            n, dy, dx = max((int((maske(c, dy, dx) & muster).sum()), dy, dx)
-                            for dy in range(-2, 3) for dx in range(-2, 3))
-            if n < 0.85 * muster.sum():
-                continue
-            reg = c[63 + dy:63 + dy + buch.shape[0], 68 + dx:77 + dx]
-            m = (buch[..., 3] > 0) & ~np.all(reg[..., :3] == (0xE5, 0xBB, 0xA8), -1)
-            reg[m] = buch[m]
-            b.put(an, i, c)
-
+            for dy in (0, -1, 1, -2, 2):
+                for dx in (0, -1, 1, -2, 2):
+                    reg = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+                    if reg.shape == muster.shape and (reg == muster).all(-1).mean() > 0.97:
+                        reg[...] = np.where((neu != muster).any(-1, keepdims=True), neu, reg)
+                        b.put(an, i, c)
+                        break
+                else:
+                    continue
+                break
 
 def nr_1310():
     """Zappmann halb_aufstehen (A3): Im Halbstand standen die Füße woanders als im Sitzen (Sprung der Schuhe). Neu aus
@@ -419,7 +421,6 @@ def nr_1241():
     in denen die Hand vor dem Gesicht liegt (8–11, 16–19). Der Mund ist überall das runde Lächeln (_gerd_mund).
     Ablauf: Arm hoch (1–6), Winken hin und her (7, 12–15), Arm runter (21–26), 100 ms wie im GIF."""
     b = bogen("gerd_glueck")
-    _gerd_mund(b)
     st = b.get("idle", 0)
     rf = gif.randfarbe(st)
     farben, n = np.unique(st[st[..., 3] > 0][:, :3], axis=0, return_counts=True)
@@ -440,8 +441,6 @@ def nr_1241():
         bleibt = d & (q[i][..., 3] == 0) & (st[..., 3] > 0)
         c[bleibt] = st[bleibt]
         neu.append(gif.saum(c, rf, ndimage.binary_dilation((c != st).any(-1))))
-    for k in range(8, 15):                                # GIF-Bilder 12–15 und 21–23: im GIF grinst er
-        neu[k] = _gerd_grinsen(neu[k])
     a = b.anim("winken")
     for i in range(a["bilder"]):
         b.put("winken", i, neu[i])
@@ -450,57 +449,6 @@ def nr_1241():
     a["folge"] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
     a["ms"] = 100
     _gerd_faust(b)
-
-
-def _gerd_grinsen(c):
-    """Runde 11 (Sebastian 19.12. 21:20 „bei Gerd fehlt das Lächeln, die Augen passen nicht“): In den Bildern, in
-    denen er im GIF mit offenem Mund lacht, ein breites Grinsen mit Zahnreihe (x 84–91, y 34–36) und ein lachendes,
-    zugekniffenes Auge (Bogen nach oben statt des halb geschlossenen Lids mit Weiß)."""
-    c = c.copy()
-    haut, dunkel, zahn = (0xEC, 0xB4, 0x98, 255), (0x18, 0x14, 0x25, 255), (0xF3, 0xF5, 0xFA, 255)
-    c[33:38, 84:91] = haut                                # alte Lächellinie
-    c[37, 88:91] = haut
-    c[33, 83] = dunkel
-    c[34, 84:91] = dunkel
-    c[35, 84] = dunkel
-    c[35, 85:91] = zahn
-    c[35, 91] = dunkel
-    c[36, 85:91] = dunkel
-    c[26:29, 85:90] = haut                                # Auge: Bogen nach oben
-    c[24:26, 89] = haut                                   # Lidfalte des Stands (sonst wirkt das Auge wie ein X)
-    for x, y in ((85, 28), (86, 27), (87, 26), (88, 26), (89, 27)):
-        c[y, x] = dunkel
-    return c
-
-
-def _gerd_mund(b):
-    """Runde 11 (Sebastian 19.12. 20:25 „der Mund ist rechtwinklig“): Der Mund war ein senkrechter Strich am
-    Mundwinkel und ein waagerechter darunter. Jetzt eine runde Lächellinie vom Mundwinkel (x 83, y 32) schräg
-    hinunter zur Unterlippe (y 37). In jedem Bild, in dem der alte Mund wie im Stand liegt (bis 2 px Versatz)."""
-    st = b.get("idle", 0)
-    alt = st[31:38, 83:90].copy()
-    haut, dunkel, weich = (0xEC, 0xB4, 0x98, 255), (0x18, 0x14, 0x25, 255), (0x22, 0x0C, 0x11, 255)
-    neu = np.zeros_like(alt)
-    neu[...] = haut
-    for x, y, f in ((83, 32, weich), (83, 33, dunkel), (84, 34, dunkel), (85, 35, dunkel), (86, 36, dunkel),
-                    (87, 36, dunkel), (88, 37, dunkel), (89, 37, dunkel)):
-        neu[y - 31, x - 83] = f
-    gesehen = set()
-    for an, a in b.d["animationen"].items():
-        for i in range(a["bilder"]):
-            if (a["von"] + i) in gesehen:
-                continue
-            gesehen.add(a["von"] + i)
-            c = b.get(an, i)
-            for dy in (0, -1, 1, -2, 2):
-                for dx in (0, -1, 1, -2, 2):
-                    if np.array_equal(c[31 + dy:38 + dy, 83 + dx:90 + dx], alt):
-                        c[31 + dy:38 + dy, 83 + dx:90 + dx] = neu
-                        b.put(an, i, c)
-                        break
-                else:
-                    continue
-                break
 
 
 def _gerd_faust(b):
