@@ -7,6 +7,7 @@ import numpy as np
 
 from scipy import ndimage
 
+import gif_einpassen as gif  # noqa: E402
 from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen, quelle  # noqa: F401
 
 
@@ -579,92 +580,26 @@ def _verschoben(c, dx, dy):
 
 
 def _ente_watscheln(b):
-    """Runde 6/7 (Sebastian 19.12.): Kopf und Pullover aus Bild 0 für alle Bilder (vorher sprangen Gesicht und
-    Rumpf). Runde 7 „der rechte Fuß bleibt immer hinten“: Die gemalten Bilder hatten in beiden Schrittbildern
-    denselben Fuß hinten. Jetzt echter Wechselschritt aus zwei Schuhen von Bild 0 (flach und Spitze hoch):
-    nahes Bein (Hüfte x 25, oben) vorn gehoben / unten durch / hinten aufgesetzt, fernes Bein (Hüfte x 38,
-    etwas dunkler) gegengleich. Beine als gelbe Linie mit Kontur von der Hüfte zum Knöchel, Rumpf beim
-    Aufsetzen 1 px tiefer."""
+    """Max-Ente watscheln. Runden 6–10 (Schuhe aus dem Stand an gezeichneten Beinen) passten nicht an den Körper.
+    Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine und Schuhe aus Sebastians
+    Gemini-GIF (quellen/stufe_c/r11_ente_watscheln.png, GIF-Bilder 2–10 = ein ganzer Schritt, gif_einpassen.py).
+    Ab Zeile 95 (unter dem Pulloversaum) das GIF, darüber der Stand; Außenkante in der Konturfarbe. 130 ms."""
     an = "watscheln"
-    ref = b.get(an, 0)
-    h = ref.shape[0]
-    gelb = np.array([0xDA, 0xAB, 0x49, 255], np.uint8)
-    rand = np.array([0x26, 0x2B, 0x44, 255], np.uint8)
-    schuhe = {"flach": (ref[99:109, 20:37].copy(), (5, 0)), "hoch": (ref[93:105, 36:54].copy(), (3, 1))}
-    koerper = ref.copy()
-    koerper[96:] = 0
-    koerper[92:96, 36:] = 0
-    # Runde 9 (Sebastian 18:39 „der linke Ärmel wirkt abgeschnitten“): Unter dem Ärmel stand in Bild 0 der gehobene
-    # Schuh, deshalb wurde der Ärmel unten gerade abgeschnitten. Ärmelende und gelbe Hand aus dem Stand (ohne das
-    # Bein darunter, x 35–39 ab Zeile 93).
-    # Der Pullover steht im Stand etwas anders: Versatz aus dem Vergleich der Zeilen darüber.
     st = b.get("idle", 0)
-    oben = ref[72:86, 24:52].astype(int)
-    _, dy, dx = min((int(np.abs(st[72 - y:86 - y, 24 - x:52 - x].astype(int) - oben).sum()), y, x)
-                    for y in range(-3, 4) for x in range(-5, 6))
-    aermel = st[84 - dy:96 - dy, 30 - dx:52 - dx].copy()
-    aermel[9:, 5 - dx:10 - dx] = 0                       # Bein des Stands unter der Hand weg
-    k = koerper[84:96, 30:52]
-    k[...] = np.where(aermel[..., 3:4] > 0, aermel, np.where(np.arange(12)[:, None, None] >= 8, 0, k))
-
-    def dunkel(c):
-        c = c.copy()
-        c[..., :3] = (c[..., :3].astype(int) * 0.78).astype(np.uint8)
-        return c
-
-    def bein(o, x0, y0, x1, y1, farbe):
-        n = max(abs(x1 - x0), abs(y1 - y0), 1)
-        pkt = [(round(x0 + (x1 - x0) * t / n), round(y0 + (y1 - y0) * t / n)) for t in range(n + 1)]
-        for x, y in pkt:
-            for dx in (-1, 1):
-                if o[y, x + dx, 3] == 0:
-                    o[y, x + dx] = rand
-        for x, y in pkt:
-            o[y, x] = farbe
-
-    def fuss(o, hx, art, fx, hub, fern):
-        spr, (ax, ay) = schuhe[art]
-        farbe = gelb.copy()
-        if fern:
-            spr = dunkel(spr)
-            farbe[:3] = (farbe[:3] * 0.78).astype(np.uint8)
-        x, y = fx - ax, 109 - hub - spr.shape[0]
-        bein(o, hx, 93, fx, y + ay, farbe)
-        m = spr[..., 3] > 0
-        o[y:y + spr.shape[0], x:x + spr.shape[1]][m] = spr[m]
-
-    def bild(nah, fern, tief):
-        o = np.zeros_like(ref)
-        fuss(o, 37, *fern, True)
-        fuss(o, 28, *nah, False)
-        k = _verschoben(koerper, 0, tief)
-        m = k[..., 3] > 0
-        o[m] = k[m]
-        return o
-
-    # Runde 8/9 (Sebastian 19.12. 17:48 und 18:39 „der rechte Fuß hört vor dem Aufsetzen auf, die Beine wirken
-    # schräg angesetzt“): Die Hüften sitzen jetzt wie im Stand (nah x 28, fern x 37), die Füße pendeln mittig darunter,
-    # die Beine stehen fast senkrecht. Jeder Fuß steht vier Bilder und wandert je 4 px zurück (34 → 22), dann
-    # schwingt er in vier Bildern gleichmäßig (je 2–3 px) und 2–3 px gehoben nach vorn (erst flach, zum Aufsetzen Spitze hoch) und setzt im nächsten Bild genau dort
-    # auf, wo er hinkam (vorher sprang er 3 px zurück). Fernes Bein vier Bilder versetzt.
-    # Runde 10 (Sebastian 19:23 „die Beine passen noch nicht ganz, Gang und Sitz am Körper“): Die Beine sind nur 5–6 px
-    # lang; Füße 6 px vor und hinter der Hüfte ergaben 45° schräge Striche. Jetzt kurze Entenschritte: Standfuß
-    # 32 → 26 (je 2 px), Schwungfuß flach 1–2 px gehoben zurück nach vorn (der gekippte Schuh wirkte zu hoch), Beine höchstens leicht schräg wie im Stand.
-    bahn = [("flach", 32, 0), ("flach", 30, 0), ("flach", 28, 0), ("flach", 26, 0),
-            ("flach", 27, 1), ("flach", 29, 2), ("flach", 30, 2), ("flach", 31, 1)]
+    rf = gif.randfarbe(st)
+    zeile = np.arange(b.H)[:, None]
     neu = []
-    for i in range(8):
-        nah = bahn[i]
-        art, x, hub = bahn[(i + 4) % 8]
-        neu.append(bild(nah, (art, x + 9, hub), 1 if i in (1, 5) else 0))
-    assert h > 109
-    if b.anim(an)["bilder"] < 8:
-        anhaengen(b, an, [np.zeros_like(ref)] * (8 - b.anim(an)["bilder"]))
+    for q in gif.streifen("r11_ente_watscheln", b.W):
+        c = st.copy()
+        c[93:] = q[93:]
+        c = gif.kleinteile_weg(c, 6)
+        neu.append(gif.saum(c, rf, zeile >= 93))
+    if b.anim(an)["bilder"] < len(neu):
+        anhaengen(b, an, [np.zeros_like(st)] * (len(neu) - b.anim(an)["bilder"]))
     for i, c in enumerate(neu):
         b.put(an, i, c)
-    b.anim(an)["folge"] = list(range(8))
-    b.anim(an)["ms"] = 160
-
+    b.anim(an)["folge"] = list(range(len(neu)))
+    b.anim(an)["ms"] = 130
 
 def nr_1130():
     """Herr Vier schale_hinstellen: die Schale bleibt stehen, die Finger ziehen weg (neues Bild nach 2), dann
@@ -786,55 +721,49 @@ def rig_gang(fid, anim, aenderung, nachher=None):
 
 
 def nr_1119():
-    """Klon, Gang: Der belastete Schuh rückte von Bild 3 auf 4 um 10 px statt gleichmäßig, in 4 und 5 rutschte er
-    nach vorn. Neu „zeit_gleich“ im Lauf-Rig: die acht Bilder liegen an den Zeitpunkten, an denen der Standfuß je
-    Bild gleich weit (6,4 px) zurückwandert; „knie_schwung“ 0,3 hebt den hinteren Fuß an der Kreuzung ab."""
-    rig_gang("klon", "walk", {
-        "zeit_gleich": True, "knie_schwung": 0.3,
-        # Runde 8 (Sebastian 19.12. 17:48 „an jedem Fuß zwei Paar Schuhe, die Hose viel breiter als beim normalen
-        # Sprite“): Der Schuhausschnitt aus dem Stand enthielt beide Füße (hinterer Fuß hautfarben, vorderer
-        # Pantoffel), also hing an jedem Bein ein Paar. Jetzt nur der vordere Pantoffel ohne Hautfarbe. Ein Hosenbein
-        # ist im Stand 15–16 px breit, das Rig malte jedes Bein so breit wie beide zusammen (24 px).
-        "dicke_ober": 16, "dicke_unter": 15, "dicke_saum": 15,
-        # Runde 9 (Sebastian 18:39 „die Schuhe sind immer noch schlimm“): Der Ausschnitt ohne Hautfarbe zerriss den
-        # Pantoffel (offene Ferse fehlte, Reste wirkten wie ein zweiter Schuh). Im Stand ist es EIN Fuß: Ferse in
-        # Haut, rosa Pantoffel davor, Sohle darunter (x 52–89, y 194–209). Jetzt der ganze Fuß mit Kontur, Gelenk an
-        # der Hosenmitte über der Ferse.
-        "schuh": {"zeilen": [194, 210], "spalten": [52, 90], "gelenk": [61, 197]},
-        # Runde 10 (Sebastian 19:23 „die Pantoffeln wirken noch klobig“): gedreht wirkten die großen Pantoffeln wie
-        # Klötze. „abrollen“ setzt den Standfuß flach auf und dreht den Schwungfuß nur so weit, dass er nicht in den
-        # Boden ragt; so liegen die Pantoffeln wie im Stand.
-        "abrollen": True,
-        "schuh_farben": [[225, 130, 171], [38, 43, 68], [244, 188, 161], [176, 83, 139], [37, 3, 15], [18, 3, 3],
-                         [189, 135, 141], [31, 7, 5], [52, 8, 37]]})
-
-
-def nr_90027():
-    """Klon, Gang (Sebastian 19.12. „sieht aus, als ob er 4 Beine hätte“): Die Bügelfalte läuft als dunkle Linie
-    mitten durch jedes Hosenbein, im Gang ergeben zwei Beine so vier Röhren. Dunkle Pixel im Hosenbein, deren
-    Nachbarn links und rechts (2 bzw. 3 px) gleich hell sind, bekommen deren Mittelwert; Konturen zwischen nahem
-    und (abgedunkeltem) fernem Bein bleiben, weil ihre Nachbarn verschieden hell sind."""
+    """Klon, Gang. Runden 7–10 (Lauf-Rig mit Pantoffeln aus dem Stand, Bügelfalten weg, abrollen) wirkten klobig.
+    Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine aus Sebastians Gemini-GIF
+    (quellen/stufe_c/r11_klon_gehen.png, GIF-Bilder 1–8 = ein Schritt, gif_einpassen.py). Ab dem Jackensaum
+    (Zeile 120) das GIF, darüber der Stand. Abgeschnittene Reste der fernen Hand an der Hüfte und Magenta-Säume
+    zwischen den Beinen sind entfernt, die Außenkante hat die Konturfarbe. 100 ms wie im GIF."""
     b = bogen("klon")
-    for i in range(b.anim("walk")["bilder"]):
-        a = b.get("walk", i)
-        o = a.copy()
-        hell = a[..., :3].astype(float) @ [0.3, 0.59, 0.11]
-        da = a[..., 3] > 0
-        for y in range(124, 200):
-            for x in range(3, a.shape[1] - 3):
-                if not da[y, x]:
-                    continue
-                for r in (2, 3):
-                    li, re = x - r, x + r
-                    if not (da[y, li] and da[y, re]):
-                        continue
-                    h1, h2 = hell[y, li], hell[y, re]
-                    if hell[y, x] < 0.72 * min(h1, h2) and abs(h1 - h2) < 0.18 * max(h1, h2):
-                        o[y, x, :3] = (a[y, li, :3].astype(int) + a[y, re, :3]) // 2
-                        break
-        b.put("walk", i, o)
-
-
+    st = b.get("idle", 0)
+    rf = gif.randfarbe(st)
+    f = st[..., :3].astype(int)
+    rosa_st = (st[..., 3] > 0) & (f[..., 0] > 150) & (f[..., 2] > 120) & (f[..., 1] < 140)
+    rosa_st[:150] = False
+    schuh = int(np.nonzero(rosa_st.any(1))[0][0]) - 3
+    zeile = np.arange(b.H)[:, None]
+    neu = []
+    for q in gif.streifen("r11_klon_gehen", b.W):
+        c = st.copy()
+        c[120:] = q[120:]
+        f = c[..., :3].astype(int)
+        da = c[..., 3] > 0
+        haut = da & (f[..., 0] > 200) & (f[..., 1] > 140) & (f[..., 2] > 110) & (f[..., 2] < 200) & (f[..., 0] - f[..., 2] > 40)
+        haut &= (zeile >= 120) & (zeile < 180)
+        # ferne Hand an der Hüfte (ohne Arm darüber): Haut und ihre Kontur weg, das Hosenbein bleibt
+        hell = f.sum(-1)
+        c[haut | (ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (hell < 200))] = 0
+        # Konturreste der Hand rechts an der Hüfte: dunkle Pixel ohne Hosenstoff daneben
+        f = c[..., :3].astype(int)
+        stoff = (c[..., 3] > 0) & (f[..., 0] > f[..., 2] + 20) & (f[..., 0] > 70) & (f[..., 0] < 200)
+        rest = (c[..., 3] > 0) & ~stoff & ~ndimage.binary_dilation(stoff, gif.KREUZ)
+        rest[:120] = False
+        rest[150:] = False
+        rest[:, :78] = False
+        c[rest] = 0
+        c[120:128, 80:] = 0                                   # dort ist im Stand nur der Jackensaum
+        rosa = da & (f[..., 0] > 150) & (f[..., 2] > 120) & (f[..., 1] < 140) & (f[..., 0] - f[..., 1] > 50)
+        c[rosa & (zeile >= 120) & (zeile < schuh), :3] = rf
+        c = gif.kleinteile_weg(c, 20)
+        neu.append(gif.saum(c, rf, zeile >= 120))
+    a = b.anim("walk")
+    for i in range(a["bilder"]):
+        b.put("walk", i, neu[i])
+    if len(neu) > a["bilder"]:
+        anhaengen(b, "walk", neu[a["bilder"]:])
+    b.anim("walk")["ms"] = 100
 
 def nr_1106():
     """deckert walk: Kopf rückt beim Start um 4 px vor. Gehreihe am Kopf des Stands ausrichten (Schuhstellungen

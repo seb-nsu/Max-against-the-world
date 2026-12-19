@@ -5,6 +5,8 @@ Wird von stufe_c.py geladen (gleicher Bogen-Speicher, gleiche BASIS); jede Korre
 import numpy as np
 from scipy import ndimage
 
+import gif_einpassen as gif  # noqa: E402
+import figur  # noqa: E402  (Pfad über gif_einpassen)
 from stufe_c import bogen, farbe, krumen_weg, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, einsetzen, zeilen_schieben,  # noqa: F401
                            farben_maske, breiter, gemini_bild, _kopf_rein, _verschoben)
@@ -410,32 +412,72 @@ def nr_1304():
 
 
 def nr_1241():
-    """Gerd Glück winken. Runde 9 (Sebastian 19.12. 18:39: Gesicht verliert Konturen, Winkhand unsauber, Ärmelfarbe
-    unsauber, Freistellung in allen Runden nicht bearbeitet): Die Gemini-Fassungen (Runden 4–8) waren eine andere
-    Zeichnung (Dreiviertelansicht, größerer Kopf, violetter Saum vom Freistellen). Jetzt bleibt die ganze Figur der
-    Stand (Gesicht, Jacke, Mikrofon, Konturen unverändert). Neu ist nur der ferne Arm hinter dem Körper: Oberarm
-    unter dem Kinn nach vorn, Unterarm hoch, Ärmel in der Paillettenstruktur der Stand-Jacke mit der Stand-Kontur
-    262B44, offene Hand in Hautfarbe und Kontur wie die Mikrofonhand. Bild 2 kippt die Finger 2 px zum Kopf."""
+    """Gerd Glück winken. Runden 4–10 (Gemini-Bögen, dann gezeichneter Arm) brachten keine sichtbare Verbesserung.
+    Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Bewegung aus Sebastians Gemini-GIF
+    (quellen/stufe_c/r11_gerd_winken.png, 30 Bilder, gif_einpassen.py). Aus jedem GIF-Bild nur die Pixel, die sich
+    gegenüber GIF-Bild 0 bewegen (ferner Arm, Hand), alles andere ist der Stand. Weggelassen sind die GIF-Bilder,
+    in denen die Hand vor dem Gesicht liegt (8–11, 16–19). Der Mund ist überall das runde Lächeln (_gerd_mund).
+    Ablauf: Arm hoch (1–6), Winken hin und her (7, 12–15), Arm runter (21–26), 100 ms wie im GIF."""
     b = bogen("gerd_glueck")
+    _gerd_mund(b)
+    st = b.get("idle", 0)
+    rf = gif.randfarbe(st)
+    farben, n = np.unique(st[st[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    pal = farben[n >= 3]
+    q = gif.streifen("r11_gerd_winken", b.W)
+    neu = [st]
+    for i in (1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26):
+        d = gif.bewegt(q[i], q[0], unten=150)
+        c = st.copy()
+        c[d] = q[i][d]
+        # nur Farben, die es im Stand gibt (Fingerspitzen bekamen sonst Rot aus dem Magenta-Rand)
+        c[d & (c[..., 3] > 0), :3] = figur.auf_palette(c[d & (c[..., 3] > 0), :3][None].astype(np.float32), pal)[0]
+        # violette Einzelpixel an den Fingern (Jackenfarbe neben Haut) werden Kontur
+        f = c[..., :3].astype(int)
+        lila = d & (c[..., 3] > 0) & (f[..., 2] > f[..., 1] + 40) & (f[..., 0] > 70)
+        haut = np.all(c[..., :3] == _GERD_HAUT[:3], -1) | np.all(c[..., :3] == _GERD_SCHATTEN[:3], -1)
+        c[lila & ndimage.binary_dilation(haut, np.ones((3, 3), bool)), :3] = rf
+        bleibt = d & (q[i][..., 3] == 0) & (st[..., 3] > 0)
+        c[bleibt] = st[bleibt]
+        neu.append(gif.saum(c, rf, ndimage.binary_dilation((c != st).any(-1))))
+    a = b.anim("winken")
+    for i in range(a["bilder"]):
+        b.put("winken", i, neu[i])
+    anhaengen(b, "winken", neu[a["bilder"]:])
+    a = b.anim("winken")
+    a["folge"] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
+    a["ms"] = 100
     _gerd_faust(b)
-    st = _gerd_laecheln(b.get("idle", 0))
-    b.put("winken", 1, _gerd_winkarm(st, 0))
-    b.put("winken", 2, _gerd_winkarm(st, 2))
 
 
-def _gerd_laecheln(c):
-    """Runde 10 (Sebastian 19:23 „der Mund ohne Grinsen ist eckig“): Beim Winken lacht er mit offenem Mund. Der
-    Mundwinkel aus dem Stand (senkrecht, dann waagerecht, also eckig) wird eine runde Linie, darunter eine Zahnreihe."""
-    c = c.copy()
-    dunkel, zahn, haut = (0x10, 0x11, 0x17, 255), (0xF3, 0xF5, 0xFA, 255), (0xEC, 0xB4, 0x98, 255)
-    for y, x in ((33, 84), (33, 85), (34, 84), (34, 85), (35, 84), (36, 84), (37, 84)):
-        c[y, x] = haut
-    for y, x in ((33, 83), (34, 84), (35, 85), (36, 85)):
-        c[y, x] = dunkel
-    c[35, 86:91] = dunkel
-    c[36, 86:91] = zahn
-    c[37, 86:91] = dunkel
-    return c
+def _gerd_mund(b):
+    """Runde 11 (Sebastian 19.12. 20:25 „der Mund ist rechtwinklig“): Der Mund war ein senkrechter Strich am
+    Mundwinkel und ein waagerechter darunter. Jetzt eine runde Lächellinie vom Mundwinkel (x 83, y 32) schräg
+    hinunter zur Unterlippe (y 37). In jedem Bild, in dem der alte Mund wie im Stand liegt (bis 2 px Versatz)."""
+    st = b.get("idle", 0)
+    alt = st[31:38, 83:90].copy()
+    haut, dunkel, weich = (0xEC, 0xB4, 0x98, 255), (0x18, 0x14, 0x25, 255), (0x22, 0x0C, 0x11, 255)
+    neu = np.zeros_like(alt)
+    neu[...] = haut
+    for x, y, f in ((83, 32, weich), (83, 33, dunkel), (84, 34, dunkel), (85, 35, dunkel), (86, 36, dunkel),
+                    (87, 36, dunkel), (88, 37, dunkel), (89, 37, dunkel)):
+        neu[y - 31, x - 83] = f
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if (a["von"] + i) in gesehen:
+                continue
+            gesehen.add(a["von"] + i)
+            c = b.get(an, i)
+            for dy in (0, -1, 1, -2, 2):
+                for dx in (0, -1, 1, -2, 2):
+                    if np.array_equal(c[31 + dy:38 + dy, 83 + dx:90 + dx], alt):
+                        c[31 + dy:38 + dy, 83 + dx:90 + dx] = neu
+                        b.put(an, i, c)
+                        break
+                else:
+                    continue
+                break
 
 
 def _gerd_faust(b):
@@ -470,61 +512,6 @@ def _gerd_faust(b):
 _GERD_RAND = (0x26, 0x2B, 0x44, 255)
 _GERD_HAUT = (0xEC, 0xB4, 0x98, 255)
 _GERD_SCHATTEN = (0xB6, 0x7F, 0x76, 255)
-
-
-def _gerd_hand():
-    """Offene Winkhand 14 × 15 px: vier Finger (Mittelfinger am längsten), Daumen links, Handgelenk unten."""
-    h = np.zeros((15, 14, 4), np.uint8)
-    for sx, t in ((4, 2), (6, 0), (8, 1), (10, 3)):
-        if t > 0:
-            h[t - 1, sx] = _GERD_RAND
-        h[t:8, sx] = _GERD_HAUT
-        for y in range(t, 7):
-            for x in (sx - 1, sx + 1):
-                if h[y, x, 3] == 0:
-                    h[y, x] = _GERD_RAND
-    h[0, 5] = h[0, 7] = _GERD_RAND
-    h[7:13, 3:12] = _GERD_HAUT
-    h[7:13, 12] = _GERD_RAND
-    h[9:13, 2] = _GERD_RAND
-    h[8:12, 11] = _GERD_SCHATTEN
-    for y, x in ((5, 1), (6, 1), (7, 2), (8, 2), (6, 2)):
-        h[y, x] = _GERD_HAUT
-    for y, x in ((4, 1), (5, 0), (6, 0), (7, 1), (8, 1), (5, 2), (4, 2), (4, 3), (5, 3), (6, 3)):
-        h[y, x] = _GERD_RAND
-    h[13, 2:13] = _GERD_RAND
-    h[13, 5:10] = _GERD_SCHATTEN
-    h[14, 4:11] = _GERD_RAND
-    return h
-
-
-def _gerd_winkarm(st, kipp):
-    hh, ww = st.shape[:2]
-    yy, xx = np.mgrid[:hh, :ww]
-    # Runde 10 (Sebastian 19:23 „falsche Stelle“): Arm steigt hinter dem Kinn auf, Hand neben der Stirn
-    schulter, ell, gelenk = (76, 52), (100, 46), (106, 26)
-    arm = np.zeros((hh, ww), bool)
-    for (x0, y0), (x1, y1), r in ((schulter, ell, 4.6), (ell, gelenk, 4.1)):
-        for t in np.linspace(0, 1, 2 * max(abs(x1 - x0), abs(y1 - y0)) + 1):
-            arm |= (xx - (x0 + (x1 - x0) * t)) ** 2 + (yy - (y0 + (y1 - y0) * t)) ** 2 <= r * r
-    o = np.zeros_like(st)
-    ys, xs = np.nonzero(arm)
-    o[ys, xs] = st[92 + ys % 14, 66 + xs % 14]          # Stand Zeilen 92–105, x 66–79: nur Jacke
-    o[arm & ndimage.binary_dilation(~arm)] = _GERD_RAND
-    h = _gerd_hand()
-    if kipp:
-        k = np.zeros_like(h)
-        for y in range(15):
-            d = int(round(max(0, 9 - y) * kipp / 9))
-            k[y, :14 - d] = h[y, d:]
-        h = k
-    y0, x0 = gelenk[1] - 13, gelenk[0] - 7
-    m = h[..., 3] > 0
-    o[y0:y0 + 15, x0:x0 + 14][m] = h[m]
-    c = st.copy()
-    hinten = (o[..., 3] > 0) & (st[..., 3] == 0)          # ferner Arm: nur wo der Stand leer ist
-    c[hinten] = o[hinten]
-    return c
 
 
 def nr_1307():
