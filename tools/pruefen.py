@@ -669,6 +669,27 @@ def pruefe_englisch(alle_ids):
             F(rel, f"{k}: Schlüssel gibt es im Skript nicht (mehr)")
 
 
+def pruefe_zieltexte():
+    """Jeder Rätselschritt braucht einen Notizbuch-Zieltext UI_ZIEL_<Präfix>_<ID> auf Deutsch und Englisch.
+
+    Sonst zeigt das Notizbuch den Schlüssel selbst (ChatGPT-Prüfung 19.12.: Welt 4 und Finale fehlten ganz).
+    Das Präfix ist das erste skript_praefix des Abschnitts, im Finale also ZS1.
+    """
+    import csv
+    rel = "uebersetzung/ui.csv"
+    with open(ROOT / "docs" / rel, encoding="utf-8", newline="") as f:
+        ui = {r[0]: r[1:] for r in csv.reader(f) if r}
+    for datei in sorted((ROOT / "game" / "daten" / "welten").glob("*.json")):
+        d = json.loads(datei.read_text(encoding="utf-8"))
+        praefix = d.get("skript_praefix")
+        praefix = praefix[0] if isinstance(praefix, list) else praefix
+        for r in d.get("raetsel", []):
+            k = f"UI_ZIEL_{praefix}_{r['id'].upper()}"
+            werte = ui.get(k)
+            if not werte or len(werte) < 2 or not werte[0].strip() or not werte[1].strip():
+                F(rel, f"{k} fehlt oder ist nicht übersetzt (Ziel im Notizbuch für {datei.stem} {r['id']})")
+
+
 # Gespräche, die ohne „beendet das Gespräch“ auskommen, weil die Figur nach jeder Option selbst
 # geht (`_nach_option` liefert true). Alle übrigen brauchen eine beendende Option, sonst hing das
 # Spiel nach der letzten Wahl in einem leeren Menü (Review 17.11., Fund W2-29, Hermes).
@@ -902,6 +923,7 @@ def main():
     pruefe_englisch(alle_ids)
     for zid in sorted(set(LAENGE_AUSNAHMEN) - _laenge_gemeldet):
         W("tools/pruefen.py", f"{zid} steht in LAENGE_AUSNAHMEN, ist aber nicht mehr zu lang (Liste aktuell halten)")
+    pruefe_zieltexte()
     pruefe_gespraeche()
     pruefe_code_regeln()
     pruefe_belege()

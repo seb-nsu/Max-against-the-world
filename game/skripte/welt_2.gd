@@ -117,7 +117,10 @@ const BELEIDIGUNG := {
 	4: "W2_RING_CIC_0070",
 	5: "W2_RING_CIC_0080"
 }
-const PASSEND := {1: [2, 7], 2: [4], 3: [3, 6], 4: [5], 5: [1]}
+## 4 und 5 nehmen Konter 1 und 5 beide an: beide passen auf Endlosreden (ChatGPT 19.12., 6.C)
+const PASSEND := {1: [2, 7], 2: [4], 3: [3, 6], 4: [5, 1], 5: [1, 5]}
+## Fürs Sammeln (Rätsel 9) gilt weiter je Beleidigung der eigene Konter, damit beide Griechen-Konter Pflicht bleiben
+const PASSEND_SAMMELN := {1: [2, 7], 2: [4], 3: [3, 6], 4: [5], 5: [1]}
 
 ## Archimedes' Hebel: Gewichte der Gegenstände im Korb; richtig ist 8 bis 10 (Pixel allein: 9).
 ## Der Winkel verschiebt die Kraft um eine Stufe (skripte/minispiele/hebel.gd).
@@ -445,8 +448,8 @@ func _konter(nummern: Array) -> void:
 	# Rätsel 9: für jede Beleidigung ein Konter (Schriftrolle plus beide Griechen-Konter)
 	if Zustand.geloest("R8") and not Zustand.geloest("R9"):
 		var alle := true
-		for linie in PASSEND:
-			if not PASSEND[linie].any(func(k): return k in l):
+		for linie in PASSEND_SAMMELN:
+			if not PASSEND_SAMMELN[linie].any(func(k): return k in l):
 				alle = false
 		if alle:
 			Zustand.loese("R9")

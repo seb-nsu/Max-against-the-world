@@ -32,6 +32,8 @@ const PAUSEMENUE := preload("res://oberflaeche/pausemenue.gd")
 ## Erster Raum eines neuen Spiels (Hauptmenü: Neues Spiel, Fortsetzen, Laden)
 const STARTRAUM := "res://game/rooms/wohnzimmer/room_wohnzimmer.tscn"
 
+## Oberkante, unter der Sprechblasen bleiben müssen (0 = frei); setzt die Reisetasche, solange sie offen ist
+var blase_ab_y := 0.0
 var testmodus := false
 ## Alle gesagten Sprechblasen-Schlüssel in Reihenfolge (für Tests und Telemetrie)
 var protokoll: Array[String] = []

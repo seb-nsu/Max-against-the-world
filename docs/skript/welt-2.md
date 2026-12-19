@@ -1163,17 +1163,17 @@ In der Sandgrube. Cicero wirft fünf Beleidigungen; jede braucht einen passenden
 | W2\_RING\_CIC\_0040 | Cicero | Du bist ein Junge in einem Sack, und der Sack hat mehr Form als dein Verstand! | Beleidigung 1; passend: Konter 7 oder 2 |
 | W2\_RING\_CIC\_0050 | Cicero | Was hat Rom euch je gegeben? Geist, Recht und große Worte! Mit profanem Alltagskram geben wir Römer uns nicht ab! | Beleidigung 2; passend: Konter 4 |
 | W2\_RING\_CIC\_0060 | Cicero | Wie ich schon in meiner dritten Rede sagte, und in der vierten, und in der fünften. Und wie ich selbst stets wiederhole … | Beleidigung 3; passend: Konter 3 oder 6 |
-| W2\_RING\_CIC\_0070 | Cicero | Und so stehe ich hier vor euch und sage euch und sage es wieder // und werde es weiter sagen ohne Pause ohne Punkt ohne Komma bis … | Beleidigung 4; passend: Konter 5 |
-| W2\_RING\_CIC\_0080 | Cicero | Ich werde reden, bis die Sonne untergeht und wieder aufgeht und wieder untergeht! | Beleidigung 5; passend: Konter 1 |
+| W2\_RING\_CIC\_0070 | Cicero | Und so stehe ich hier vor euch und sage euch und sage es wieder // und werde es weiter sagen ohne Pause ohne Punkt ohne Komma bis … | Beleidigung 4; passend: Konter 5 oder 1 |
+| W2\_RING\_CIC\_0080 | Cicero | Ich werde reden, bis die Sonne untergeht und wieder aufgeht und wieder untergeht! | Beleidigung 5; passend: Konter 1 oder 5 |
 | W2\_RING\_MAX\_0090 | Max | Deine Toga hat mehr Falten als dein Argument. | Konter 7 auf Beleidigung 1; Treffer |
 | W2\_RING\_MAX\_0100 | Max | Ein Argument, so dünn, dass man den Redner dahinter sieht. | Konter 2 auf Beleidigung 1; Treffer |
 | W2\_RING\_MAX\_0110 | Max | Außer dem Kalender, der Fußbodenheizung und dem Beton? | Konter 4 auf Beleidigung 2; Treffer |
 | W2\_RING\_CIC\_0120 | Cicero | Der Kalender … gut, der Kalender. Und die Fußbodenheizung. Aber sonst? Sonst! | nach 0110, stolpert einen Schritt |
 | W2\_RING\_MAX\_0130 | Max | Du zitierst dich selbst. Der Einzige, der dir noch zuhört. | Konter 3 auf Beleidigung 3; Treffer |
 | W2\_RING\_MAX\_0140 | Max | Du redest wie einer, der sich selbst zuhört, weil es sonst keiner tut. | Konter 6 auf Beleidigung 3; Treffer |
-| W2\_RING\_MAX\_0150 | Max | Holst du auch mal Luft? | Konter 5 auf Beleidigung 4; Treffer |
+| W2\_RING\_MAX\_0150 | Max | Holst du auch mal Luft? | Konter 5 auf Beleidigung 4 oder 5; Treffer |
 | W2\_RING\_CIC\_0160 | Cicero | Ich … | holt Luft, verliert den Faden, stolpert eine Linie nach rechts |
-| W2\_RING\_MAX\_0170 | Max | Wer so lange redet, hat Angst vor dem Ende des Satzes. | Konter 1 auf Beleidigung 5; Treffer |
+| W2\_RING\_MAX\_0170 | Max | Wer so lange redet, hat Angst vor dem Ende des Satzes. | Konter 1 auf Beleidigung 5 oder 4; Treffer |
 | W2\_RING\_CIC\_0180 | Cicero | Falsch! Daneben! Und dafür hörst du jetzt meine Rede über die Pflicht. Alle drei Teile. | falscher Konter; Zeitraffer beginnt |
 | W2\_RING\_NAR\_0190 | – | Die Sonne wandert. Cicero redet. Die Zuschauer kippen einer nach dem anderen um. // Pixel schnarcht mit Blase. Ramses sieht von einem Zepter zum anderen und schläft dazwischen ein. | Zeitraffer, drei Stunden |
 | W2\_RING\_PIX\_0200 | Pixel | Ich habe geträumt. Von Stille. Von vollkommener, wunderbarer Stille. // Es war der schönste Traum seit dem mit dem Lachs, und der war wirklich außergewöhnlich. | nach dem Zeitraffer |

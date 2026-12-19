@@ -184,11 +184,13 @@ UI_OBJ_KAFFEEMASCHINE,Kaffeemaschine,Coffee machine
 UI_OBJ_FACKELN,Fackeln,Torches
 UI_OBJ_MAERCHEN_SATZUNG,Märchen-Satzung,Fairy tale statutes
 UI_OBJ_PIXEL_FELD,Pixel,Pixel
+UI_ZIEL_W1_R1,Den Taverne-Coup durchziehen,Pull off the tavern job
 UI_ZIEL_W1_R1A,Minka vom Topf weglocken,Lure Minka away from the pot
 UI_ZIEL_W1_R1B,Humbert vom Topf weglocken,Get Humbert away from the pot
 UI_ZIEL_W1_R1C,Gollo den Ring abgewinnen,Win Gollo's ring
 UI_ZIEL_W1_R2,Einen Zauberstab bekommen,Get a magic wand
 UI_ZIEL_W1_R3,Drei Ziegenböcke finden,Find three billy goats
+UI_ZIEL_W1_R4,Über die Troll-Brücke kommen,Get across the troll bridge
 UI_ZIEL_W1_R4A,Die Ziegen in der richtigen Reihenfolge,The goats in the right order
 UI_ZIEL_W1_R4B,Die Ziegen ihre Sätze sagen lassen,Make the goats say their lines
 UI_ZIEL_W1_R4C,Den Troll ins Wasser bringen,Get the troll into the water
@@ -251,6 +253,7 @@ UI_OBJ_ZELDINA,Zeldina,Zeldina
 UI_OBJ_ZEUGNIS,Moderworts Zeugnis,Mouldword's school report
 UI_OBJ_ZICKZACK_ROUTE,Zickzack-Route,Zigzag route
 UI_ZIEL_W1_R5,Einen Wunsch beim Brunnen frei haben,Get a wish from the well
+UI_ZIEL_W1_R6,Die Aufnahmeprüfung in Hoggelwarz bestehen,Pass the Hogglewarz entrance exam
 UI_ZIEL_W1_R6A,Die Zutaten für Alwins Trank,The ingredients for Alwin's potion
 UI_ZIEL_W1_R6B,Die richtige Flasche finden,Find the right bottle
 UI_ZIEL_W1_R7,Die Niesrosen öffnen,Open the sneezeroses
@@ -259,6 +262,7 @@ UI_ZIEL_W1_R9,Zeldina die Wohnung retten,Save Zeldina's flat
 UI_ZIEL_W1_R10,Durch das Bergwerk kommen,Get through the mine
 UI_ZIEL_W1_R10A,Den Goblins Licht und Unterschrift bringen,Bring the goblins light and a signature
 UI_ZIEL_W1_R10B,Grimmzahn einen Posten anbieten,Offer Grimtooth a job
+UI_ZIEL_W1_R11,In den Dunklen Turm kommen,Get into the Dark Tower
 UI_ZIEL_W1_R11A,Das Passwort der Geheimtür,The secret door's password
 UI_ZIEL_W1_R11B,Die Besen loswerden,Get rid of the brooms
 UI_ZIEL_W1_R12,Smaugi das Ei abschwatzen,Talk Smaugi out of the egg
@@ -301,6 +305,47 @@ UI_ZIEL_W3_R10,M.U.T.T.I. stoppen,Stop M.O.T.H.E.R.
 UI_ZIEL_W3_R11,An die Energiezelle kommen,Get hold of the energy cell
 UI_ZIEL_W3_R12,Herrn Vier die vierte Zutat bringen,Bring Mr Four the fourth ingredient
 UI_ZIEL_W3_R13,Kalles Morse-Tabelle wiederfinden,Find Kalle's Morse table again
+UI_ZIEL_W4_R1,Die Testbild-Balken ordnen,Sort the test card bars
+UI_ZIEL_W4_R2,Das Quiz bei Gerd Glück gewinnen,Win Gerd Glück's quiz
+UI_ZIEL_W4_R3,An die Keksdose des Sitcom-Vaters kommen,Get the sitcom dad's biscuit jar
+UI_ZIEL_W4_R4A,Das Alibi der Hyäne prüfen,Check the hyena's alibi
+UI_ZIEL_W4_R4B,Das Alibi des Geparden prüfen,Check the cheetah's alibi
+UI_ZIEL_W4_R4C,Das Alibi des Nashorns prüfen,Check the rhino's alibi
+UI_ZIEL_W4_R4D,Das Alibi des Geiers prüfen,Check the vulture's alibi
+UI_ZIEL_W4_R4,Den Kronendieb überführen,Unmask the crown thief
+UI_ZIEL_W4_R5A,Zur Mitternachtssendung kommen,Make it to the midnight show
+UI_ZIEL_W4_R5B,An den Zombies vorbeikommen,Get past the zombies
+UI_ZIEL_W4_R5,Die Mitternachtssendung überstehen,Survive the midnight show
+UI_ZIEL_W4_R6,Die Kellertür öffnen,Open the cellar door
+UI_ZIEL_W4_R7,Mit Opa über die Lichterkette reden,Talk to Grandpa through the fairy lights
+UI_ZIEL_W4_R8,Den FBI-Agenten überzeugen,Convince the FBI agent
+UI_ZIEL_W4_R9,Die Bonusrunde gewinnen,Win the bonus round
+UI_ZIEL_W4_R10A,Den Käse zum Wunderkäse machen,Turn the cheese into wonder cheese
+UI_ZIEL_W4_R10B,Einen Superhelden-Anzug besorgen,Get a superhero suit
+UI_ZIEL_W4_R10C,Den Unfall in der Fondue-Fabrik erwischen,Catch the accident at the fondue factory
+UI_ZIEL_W4_R10,Zum Superhelden werden,Become a superhero
+UI_ZIEL_W4_R11A,Dr. Werbepauses Spot finden,Find Dr. Adbreak's commercial
+UI_ZIEL_W4_R11B,Den Countdown anhalten,Stop the countdown
+UI_ZIEL_W4_R11C,Dr. Werbepause vertreiben,Drive off Dr. Adbreak
+UI_ZIEL_W4_R11D,Die Comic-Panels ordnen,Put the comic panels in order
+UI_ZIEL_W4_R11,Dr. Werbepause besiegen,Defeat Dr. Adbreak
+UI_ZIEL_W4_R12A,Den versteckten Kanal finden,Find the hidden channel
+UI_ZIEL_W4_R12B,Mit dem Aufzug nach oben fahren,Take the lift to the top
+UI_ZIEL_W4_R12,In die Senderzentrale kommen,Get into network headquarters
+UI_ZIEL_W4_R13,Zappmann besiegen,Defeat Zappmann
+UI_ZIEL_ZS1_F1,Vom Dachboden runterkommen,Get out of the attic
+UI_ZIEL_ZS1_F1A,Den Riegel der Luke aufbekommen,Get the hatch bolt open
+UI_ZIEL_ZS1_F1B,Die Ofentür zuhalten,Keep the oven door shut
+UI_ZIEL_ZS1_F1C,Die Zündkapsel finden,Find the detonator
+UI_ZIEL_ZS1_F1D,Die Maschine stoppen,Stop the machine
+UI_ZIEL_ZS1_F2,Ein Geschenk für Oma,A present for Granny
+UI_ZIEL_HAUPT_W1,Opas Auftrag: das Drachenei holen,Grandpa's errand: fetch the dragon egg
+UI_ZIEL_HAUPT_W2,Opas Auftrag: das Pharaonenkorn holen,Grandpa's errand: fetch the Pharaoh's grain
+UI_ZIEL_HAUPT_W3,Opas Auftrag: die Ewige Energiezelle holen,Grandpa's errand: fetch the Eternal Energy Cell
+UI_ZIEL_HAUPT_W4,Opas Auftrag: die Goldene Fernbedienung holen,Grandpa's errand: fetch the Golden Remote
+UI_EBENE_REALITAET,Realität,Reality
+UI_EBENE_SIMULATION,Simulation,Simulation
+UI_EBENE_LABOR,Labor,Lab
 UI_PASSWORT_TEIL_MO,Mo,Mo
 UI_PASSWORT_TEIL_KNUDDEL,Knuddel,Cuddles
 UI_PASSWORT_TEIL_PUDDI,Puddi,Pudding
@@ -434,6 +479,8 @@ UI_OPT_SPRECHERNAME,Sprechername vor der Blase,Show speaker names
 UI_OPT_BLASEN_HINTERGRUND,Hintergrund der Sprechblasen,Speech bubble background
 UI_OPT_RHYTHMUS_UEBERSPRINGEN,Rhythmus-Minispiel überspringen,Skip rhythm minigame
 UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE,Der Zombie-Tanz in Welt 4 gilt sofort als geschafft.,The zombie dance in World 4 counts as won straight away.
+UI_OPT_HINWEISE_SOFORT,Hinweise ohne Wartezeit,Hints without waiting
+UI_OPT_HINWEISE_SOFORT_HILFE,Die Pfote gibt den nächsten Hinweis sofort statt erst nach 30 und 60 Sekunden.,The paw gives the next hint straight away instead of after 30 and 60 seconds.
 UI_OPT_KOMMT_NOCH,kommt noch,coming later
 UI_OPT_TASTE_DRUECKEN,Taste drücken …,Press a key …
 UI_OPT_MAUS_GEHT_IMMER,Mit der Maus geht alles auch ohne Tasten.,Everything also works with the mouse alone.

@@ -1331,6 +1331,8 @@ func _ueberlagerung() -> String:
 			return "notizbuch"
 		if pfad.contains("reisetasche"):
 			return "reisetasche"
+		if pfad.contains("genre_tuer") and k.wartet:
+			return "genre_tuer"  # vorher laufen noch Zeilen der Szene: beschäftigt
 		if k.name == "Minispiel" or pfad.contains("minispiel"):
 			return "minispiel"
 		if pfad.contains("pausemenue"):

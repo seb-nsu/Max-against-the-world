@@ -1913,15 +1913,32 @@ func _zombies_zurueck() -> void:
 
 
 ## Die Küchentür kommt per Bild-in-Bild in den Keller (R6).
+## Seit der ChatGPT-Prüfung 19.12. (D3) schiebt der Spieler die Tür selbst (oberflaeche/genre_tuer.gd);
+## im Testmodus und in den Anspieltests rutscht sie von allein.
+const GENRE_TUER := preload("res://oberflaeche/genre_tuer.gd")
+
+
 func _genre_tuer() -> void:
+	Spiel.in_szene += 1  # kein Speichern und kein Pausemenü, solange das Bild-in-Bild offen ist
+	await _sag("W4_KELL_MAX_0210")
+	var bild: CanvasLayer = null
+	if not Spiel.testmodus:
+		bild = GENRE_TUER.new()
+		bild.name = "GenreTuer"
+		Spiel.add_child(bild)
+		Spiel.hud.visible = false  # Porträts und Pfote lägen über dem Bild
+	await _szene(["W4_KELL_NAR_0220", "W4_KELL_MAX_0230"])
+	if is_instance_valid(bild):
+		G.block()  # Leiste zu
+		bild.wartet = true
+		await bild.geschoben
+		G.unblock()
+	await _szene(["W4_KELL_SOH_0240", "W4_KELL_SMU_0250", "W4_KELL_MAX_0260"])
+	if is_instance_valid(bild):
+		bild.queue_free()
+		Spiel.hud.visible = true
 	await _szene(
 		[
-			"W4_KELL_MAX_0210",
-			"W4_KELL_NAR_0220",
-			"W4_KELL_MAX_0230",
-			"W4_KELL_SOH_0240",
-			"W4_KELL_SMU_0250",
-			"W4_KELL_MAX_0260",
 			"W4_KELL_NAR_0270",
 			_vater_kommt_herein,
 			"W4_KELL_VAT_0280",
@@ -1933,6 +1950,7 @@ func _genre_tuer() -> void:
 			"W4_KELL_VAT_0330"
 		]
 	)
+	Spiel.in_szene -= 1
 	Zustand.loese("R6")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
@@ -2070,20 +2088,12 @@ func benutzen_bettlaken(_obj, _x) -> bool:
 
 #region R7 Lichterkette und R8 Agent ###############################################################
 func benutzen_lichterkette(_obj, _x) -> bool:
-	if _g("R7"):
+	if _g("R7") and _lichterkette_offen().is_empty():
 		await _sag("W4_HALL_MAX_0260")
 		return true
 	await _sag("W4_HALL_MAX_0040")
 	while true:
-		var gehoert := _liste("W4_NACHRICHTEN")
-		var offen := []
-		for i in NACHRICHTEN.size():
-			if i in gehoert or (i == 2 and not 1 in gehoert):
-				continue
-			# R5-W4-09: „Bis später“ erst nach den anderen fünf, dann ist VORHEIZEN das letzte Wort
-			if i == NACHRICHTEN.size() - 1 and gehoert.size() < NACHRICHTEN.size() - 1:
-				continue
-			offen.append(i)
+		var offen := _lichterkette_offen()
 		if offen.is_empty():
 			break
 		var wahl := await Spiel.auswahl(offen.map(func(i): return NACHRICHTEN[i][0]))
@@ -2091,13 +2101,29 @@ func benutzen_lichterkette(_obj, _x) -> bool:
 			break
 		var n: int = offen[wahl]
 		await _szene([NACHRICHTEN[n][0]] + NACHRICHTEN[n][1])
+		var gehoert := _liste("W4_NACHRICHTEN")
 		gehoert.append(n)
 		Zustand.setze_wert("W4_NACHRICHTEN", gehoert)
 		if n == NACHRICHTEN.size() - 1:
+			Zustand.loese("R7")
 			break  # die letzte Nachricht beendet das Gespräch
-	if _liste("W4_NACHRICHTEN").size() >= NACHRICHTEN.size():
-		Zustand.loese("R7")
 	return true
+
+
+## Nachrichten, die Max an der Lichterkette noch wählen kann. Pflicht sind nur 2 und 3 (die 3 braucht
+## FI_AUFL_MAX_0270) und „Bis später“: Das kommt, sobald 2 und 3 gehört sind, und löst R7
+## (ChatGPT-Prüfung 19.12., D2: vorher erst nach allen fünf, 126 s statt 69 s). 1, 4 und 5 bleiben
+## wählbar, solange sie nicht gehört sind, auch nach „Bis später“.
+func _lichterkette_offen() -> Array:
+	var gehoert := _liste("W4_NACHRICHTEN")
+	var offen := []
+	for i in NACHRICHTEN.size():
+		if i in gehoert or (i == 2 and not 1 in gehoert):
+			continue
+		if i == NACHRICHTEN.size() - 1 and not (1 in gehoert and 2 in gehoert):
+			continue
+		offen.append(i)
+	return offen
 
 
 func gegenstand_fbi_agent(_obj, iid) -> bool:
