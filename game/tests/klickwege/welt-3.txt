@@ -28,8 +28,8 @@ klick 630 335
 warte
 klick @deckert
 option 0090
-option 2
-option 2
+option 1
+option 3
 option 2
 warte
 stand sichern w3_03_nach_R1b
@@ -88,8 +88,7 @@ klick @ausgang_stadtstrasse
 warte
 klick 600 320
 warte
-rklick @tuer
-warte
+# Seit Prüffund 76 öffnet schon der erste Blick auf die Tür die Code-Sicht (Nachttest rot seit 12.12.)
 rklick @tuer
 warte
 knopf verschlossen
@@ -214,14 +213,14 @@ warte
 stand sichern w3_24_nach_R7a
 portraet pixel
 warte
-# Die Buchsen-Auswahl wird bei jedem Öffnen gemischt: nach Text anklicken (Kreis=Rot, Dreieck=Grün, Quadrat=Gelb)
+# Die Buchsen-Auswahl wird bei jedem Öffnen gemischt: nach Farbe anklicken (Rot, Grün, Gelb)
 klick @patch_panel
 warte
-option "Buchse Rot (Kreis)"
+option "Buchse Rot"
 warte
-option "Buchse Grün (Dreieck)"
+option "Buchse Grün"
 warte
-option "Buchse Gelb (Quadrat)"
+option "Buchse Gelb"
 warte
 warte
 stand sichern w3_25_nach_R7b

@@ -1331,7 +1331,7 @@ Drei Stufen je Rätselschritt, vom Stups bis zur Lösung, nach den Regeln in `05
 | W3\_HINT\_PIX\_0420 | Pixel (aus dem Küchenradio) | Wenn etwas sowieso passiert, kann man es auch gleich hinter sich bringen. Sag ihr das. Höflich. Oma-höflich. | R4, Stufe 2 |
 | W3\_HINT\_PIX\_0430 | Pixel (aus dem Küchenradio) | Frag sie erst nach dem Sparschwein, dann sag: „Wenn ich es sowieso zerschlage, gib es mir gleich.“ // Sie seufzt und gibt es dir. Sie weiß es schon. | R4, Stufe 3 |
 | W3\_HINT\_PIX\_0510 | Pixel (aus dem Radiowecker) | Die Tür ist zu und sagt nichts. Der Mann davor ist offen und sagt alles. // Das ist falsch herum. Fast so, als könnte man es umdrehen. | R5 Tür, Stufe 1 |
-| W3\_HINT\_PIX\_0520 | Pixel (aus dem Radiowecker) | Kneif die Augen zusammen und sieh dir die Tür an. Zweimal. Da hängen Wörter dran. Wörter kann man verschieben. | R5, Stufe 2 |
+| W3\_HINT\_PIX\_0520 | Pixel (aus dem Radiowecker) | Kneif die Augen zusammen und sieh dir die Tür an. Da hängen Wörter dran. Wörter kann man verschieben. | R5, Stufe 2 |
 | W3\_HINT\_PIX\_0530 | Pixel (aus dem Radiowecker) | Code-Sicht öffnen, erst „verschlossen“ an der Tür anklicken, dann „gesprächig“ an Schmidt. Die Tür redet, er schweigt, du gehst durch. | R5, Stufe 3 |
 | W3\_HINT\_PIX\_0610 | Pixel (aus dem Terminal) | Nur das Original kann die Kopien wegschicken. Alle tragen Hausschuhe. // Aber nur einer trägt das Wort „Original“. Wörter sieht man in der Code-Sicht. | R6a Tasse, Stufe 1 |
 | W3\_HINT\_PIX\_0620 | Pixel (aus dem Terminal) | Du kannst das Original nicht befehligen. Aber du kannst etwas befehligen, das du in der Hand hältst. // Eine Tasse zum Beispiel. Tassen sind Kopien. Alle. | R6a, Stufe 2 |

@@ -28,6 +28,7 @@ const ERKLAERUNG := {
 	"untertitel": "UI_OPT_UNTERTITEL_HILFE",
 	"farbenblind": "UI_OPT_FARBENBLIND_HILFE",
 	"rhythmus_ueberspringen": "UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE",
+	"hinweise_sofort": "UI_OPT_HINWEISE_SOFORT_HILFE",
 }
 
 var _reiter: TabContainer
@@ -189,6 +190,7 @@ func _barrierefrei(g: GridContainer) -> void:
 		_schalter(g, "UI_OPT_" + k.to_upper(), k)
 	_regler(g, "UI_OPT_BLASEN_HINTERGRUND", "blasen_hintergrund")
 	_schalter(g, "UI_OPT_RHYTHMUS_UEBERSPRINGEN", "rhythmus_ueberspringen")
+	_schalter(g, "UI_OPT_HINWEISE_SOFORT", "hinweise_sofort")
 
 
 #endregion

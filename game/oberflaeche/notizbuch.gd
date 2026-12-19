@@ -81,14 +81,59 @@ func blaettern(richtung: int) -> void:
 	zeigen()
 
 
-## Die Ziele von Seite 1 als [{schritt, text_key}] (auch für Tests).
+## Opas Auftrag je Welt, als feste erste Zeile über den Zielen (ChatGPT-Prüfung 19.12., 8.2): Gerade in
+## Welt 4 stehen zu Beginn nur wenige Schritte offen, weil Ziele erst nach dem Betreten ihres Raums erscheinen.
+const HAUPTZIEL := {
+	"welt-1": "UI_ZIEL_HAUPT_W1",
+	"welt-2": "UI_ZIEL_HAUPT_W2",
+	"welt-3": "UI_ZIEL_HAUPT_W3",
+	"welt-4": "UI_ZIEL_HAUPT_W4",
+}
+
+## Welt 3: Ebene, auf der ein Ziel liegt, nach dem Raum des Rätsels (raetsel/welt-3.md, Ebenen-Tabelle;
+## ChatGPT-Prüfung 19.12., 4.5)
+const EBENE := {
+	"unterstadt_strasse": "UI_EBENE_REALITAET",
+	"apothekengasse": "UI_EBENE_REALITAET",
+	"widerstandsbasis": "UI_EBENE_REALITAET",
+	"kuehlung": "UI_EBENE_REALITAET",
+	"laboreingang": "UI_EBENE_REALITAET",
+	"stadtstrasse": "UI_EBENE_SIMULATION",
+	"kueche_orakel": "UI_EBENE_SIMULATION",
+	"buero_50": "UI_EBENE_SIMULATION",
+	"testkammer_1": "UI_EBENE_LABOR",
+	"testkammer_2": "UI_EBENE_LABOR",
+	"testkammer_3": "UI_EBENE_LABOR",
+	"kern": "UI_EBENE_LABOR",
+}
+
+
+## Die Ziele von Seite 1 als [{schritt, text_key, ebene_key}] (auch für Tests). ebene_key ist nur in Welt 3
+## gesetzt, sonst leer.
 static func ziele() -> Array:
 	var out := []
 	var praefix: String = Bauplan.plaene.get(Zustand.abschnitt, {}).get("praefix", "")
 	for schritt in Zustand.offene_schritte():
 		# Schlüssel-Schema UI_ZIEL_<Abschnitt>_<Rätsel-ID> (05-spielsysteme.md)
-		out.append({schritt = schritt, text_key = "UI_ZIEL_%s_%s" % [praefix, schritt.to_upper()]})
+		var ebene := ""
+		if Zustand.abschnitt == "welt-3":
+			ebene = EBENE.get(str(Zustand.raetsel(schritt).get("raum", "")), "")
+		out.append(
+			{
+				schritt = schritt,
+				text_key = "UI_ZIEL_%s_%s" % [praefix, schritt.to_upper()],
+				ebene_key = ebene
+			}
+		)
 	return out
+
+
+## Text einer Zielzeile, in Welt 3 mit der Ebene davor („Simulation: Ins Büro kommen“)
+static func ziel_text(z: Dictionary) -> String:
+	var t := TranslationServer.translate(z.text_key)
+	if str(z.get("ebene_key", "")) != "":
+		t = "%s: %s" % [TranslationServer.translate(z.ebene_key), t]
+	return t
 
 
 ## Seite 2: Regeln aus Nahansichten, die im aktuellen Abschnitt angesehen wurden (Satzung …).
@@ -139,9 +184,15 @@ func zeigen() -> void:
 		k.queue_free()
 	var eintraege := []
 	if seite == 0:
+		var auftrag: String = HAUPTZIEL.get(Zustand.abschnitt, "")
+		if auftrag != "":
+			var a := Label.new()
+			a.text = tr(auftrag)
+			a.add_theme_color_override("font_color", Color(0.95, 0.8, 0.45))
+			eintraege.append(a)
 		for z in ziele():
 			var b := Button.new()
-			b.text = ("> " if z.schritt == Zustand.notizbuch_ziel else "") + tr(z.text_key)
+			b.text = ("> " if z.schritt == Zustand.notizbuch_ziel else "") + ziel_text(z)
 			b.flat = true
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.pressed.connect(
@@ -160,7 +211,7 @@ func zeigen() -> void:
 			var l := Label.new()
 			l.text = "- " + tr(key)
 			eintraege.append(l)
-	if eintraege.is_empty():
+	if eintraege.is_empty() or (seite == 0 and ziele().is_empty()):
 		var l := Label.new()
 		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
 		l.text = tr(

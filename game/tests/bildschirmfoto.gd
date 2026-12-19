@@ -97,6 +97,10 @@ func _lauf() -> void:
 	await _foto("foto_3_gespraech")
 	if dialog:
 		dialog.stop()
+	# Die Auswahlleiste blieb nach stop() stehen und lag in foto_4 über Pixels Blase
+	var menue := root.find_child("DialogMenu", true, false)
+	if menue:
+		menue.hide()
 	await _warte(1.0)
 	# Notizbuch (Ziele und Seiten, nach dem Intro)
 	var sp = root.get_node("Spiel")
