@@ -144,7 +144,12 @@ def nr_1385():
     """Zeldina Finale decke_ansehen (A14): Der Stab sprang in die andere Hand. Jetzt bleibt er in der Hand wie im
     Stand, nach außen gekippt, die andere Hand am Kinn (Gemini, bis über die Stiefel eingesetzt)."""
     b = bogen("zeldina_finale")
-    b.put("decke_ansehen", 1, einsetzen(b.get("decke_ansehen", 1), quelle("1385_decke"), 0, 0, b.W, 170))
+    c = einsetzen(b.get("decke_ansehen", 1), quelle("1385_decke"), 0, 0, b.W, 170)
+    # Sebastian 19.12.: „hat 3 Arme“. Gemini hatte zwei Hände am Kinn gemalt; der zweite Unterarm (rechts vom
+    # nahen, Ellbogen frei vor dem Kleid) wird durch Kleid und Hintergrund aus dem Stand ersetzt.
+    m = kasten(b.H, b.W, 81, 58, 94, 90)
+    c[m] = b.get("idle", 0)[m]
+    b.put("decke_ansehen", 1, c)
 
 
 def nr_1386():

@@ -100,7 +100,14 @@ def nr_1248():
     """Kommissar taste_geben (A2): Der Arm reicht die Taste (Gemini-Pose, Notizbuch an der Hüfte) und kommt mit offener,
     leerer Hand zurück; vorher sprang die Taste weg."""
     b = bogen("kommissar")
-    b.put("taste_geben", 1, quelle("1248_taste_halten"))
+    c = quelle("1248_taste_halten").copy()
+    # Sebastian 19.12.: „der Block sieht sehr hautfarben aus“: das Notizbuch an der Hüfte war beim Einpassen auf die
+    # hellen Mantelfarben gefallen. Im Kasten des Buchs in die Buchfarben aus Bild 2 (Fingerhaut bleibt).
+    buch = kasten(b.H, b.W, 70, 109, 80, 121)
+    for alt_f, neu_f in (((195, 171, 157), (62, 39, 49)), ((163, 144, 126), (62, 39, 49)),
+                         ((125, 108, 103), (36, 22, 25)), ((141, 124, 113), (62, 39, 49))):
+        c[buch & farbe(c, alt_f)] = (*neu_f, 255)
+    b.put("taste_geben", 1, c)
     b.put("taste_geben", 2, quelle("1248_taste_leer"))
     b.anim("taste_geben")["folge"] = [0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 0, 0]
 
@@ -220,23 +227,32 @@ def nr_1232():
 
 
 def nr_1233():
-    """FBI-Agent taste_geben: nach der Übergabe kommt die Hand offen und leer zurück (Taste aus Bild 1 entfernt,
-    Finger als offene Handfläche)."""
+    """FBI-Agent taste_geben: nach der Übergabe kommt die Hand leer zurück. Runde 6 (Sebastian 19.12. „wenn das
+    Gerät die Hand verlässt, sieht diese nicht gut aus“): statt flacher Fläche mit hellbraunen Streifen jetzt die
+    Hand aus Bild 1 ohne Gerät, locker geschlossen, mit Daumen- und Fingerfugen in einem Hautschatten. Bild 2:
+    Ärmel hellbraun → Mantelgrau wie in 1 und 3 (der Ärmel wechselte die Farbe)."""
     b = bogen("fbi_agent")
+    assert b.W == 150, b.W
+    haut, schatten, umriss = (235, 197, 179), (205, 160, 145), (38, 43, 68)
     c = b.get("taste_geben", 1).copy()
-    haut, schatten, umriss = (235, 197, 179), (184, 163, 135), (38, 43, 68)
-    dx = (b.W - 112) // 2
-    for y in range(60, 67):
-        for x in range(99 + dx, 111 + dx):
-            px = tuple(int(v) for v in c[y, x, :3])
-            if c[y, x, 3] and px not in (umriss, haut):
-                c[y, x, :3] = haut
-    for y in (62, 64):
-        c[y, 103 + dx:109 + dx, :3] = schatten
-    zeile = c[66, 99 + dx:110 + dx]
-    zeile[(zeile[..., :3] == haut).all(-1), :3] = schatten
+    sub = c[55:76, 112:134]
+    innen = (sub[..., 3] > 0) & ~(sub[..., :3] == umriss).all(-1) & ~(sub[..., :3] == haut).all(-1)
+    innen[17:] = False  # darunter beginnt der Ärmel
+    sub[innen] = (*haut, 255)
+    for x in range(119, 126):
+        c[62, x] = (*schatten, 255)  # Daumen
+    c[61, 126] = (*schatten, 255)
+    for y, xs in ((65, range(125, 130)), (68, range(125, 130)), (71, range(125, 130)), (72, range(116, 123))):
+        for x in xs:
+            if (c[y, x, :3] == haut).all():
+                c[y, x] = (*schatten, 255)
     (leer,) = anhaengen(b, "taste_geben", [c])
     b.anim("taste_geben")["folge"] = [0, 0, 1, 1, 2, 2, 2, 2, 2, leer, leer, 0, 0]
+    c2 = b.get("taste_geben", 2).copy()
+    sub = c2[60:90, 80:122]
+    for alt, neu_ in (((184, 163, 135), (90, 86, 82)), ((131, 113, 93), (73, 64, 65))):
+        sub[(sub[..., :3] == alt).all(-1) & (sub[..., 3] > 0)] = (*neu_, 255)
+    b.put("taste_geben", 2, c2)
     b.speichern()
 
 
@@ -336,6 +352,29 @@ def nr_1241():
     b = bogen("gerd_glueck")
     for i, k in ((1, 2), (2, 3)):
         b.put("winken", i, _kopf_rein(quelle(f"b1241_winken_{k}"), b.get("winken", i), 48, 98))
+    # Sebastian 19.12.: „die Jacke verfärbt sich“. In den Winkbildern lag die Pailletten-Jacke fast nur auf dem
+    # dunklen Lila. Die Pailletten bekommen dieselbe Farbmischung wie im Stand (Anteile aus dem Stand, festes Muster).
+    st = b.get("idle", 0)
+    lila = [(100, 42, 144), (125, 57, 171), (171, 95, 216), (223, 149, 247)]
+    anteil = np.array([farbe(st, f).sum() for f in lila], float)
+    anteil /= anteil.sum()
+    rng = np.random.RandomState(1241)
+    for i in range(1, b.anim("winken")["bilder"]):
+        c = b.get("winken", i)
+        j = np.zeros(c.shape[:2], bool)
+        for f in lila:
+            j |= farbe(c, f)
+        # das Freistellen (Magenta) hatte helle Pailletten als Hintergrund entfernt: Löcher in der Jacke füllen
+        m = c[..., 3] > 0
+        loch = ndimage.binary_fill_holes(ndimage.binary_closing(m, np.ones((3, 3), bool), iterations=2)) & ~m
+        loch[:44] = False                                  # Kopf und Hand unberührt
+        j |= loch
+        # weiches Rauschen statt Einzelpixel: Flecken wie die Glanzstellen im Stand, Anteile wie im Stand
+        feld = ndimage.gaussian_filter(rng.rand(*c.shape[:2]), 0.7)[j]
+        grenzen = np.quantile(feld, np.cumsum(anteil)[:-1])
+        wahl = np.searchsorted(grenzen, feld)
+        c[j] = np.array([(*lila[k], 255) for k in wahl], np.uint8)
+        b.put("winken", i, c)
 
 
 def nr_1307():
@@ -367,3 +406,33 @@ def nr_1200():
     (landung,) = anhaengen(b, "sprung_krone", [np.roll(q, 53, 0)])  # Pfoten auf den Boden
     b.anim("sprung_krone")["folge"] = [0, 0, 1, 1, 2, 2, 3, landung, landung, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
                                        5, 5, 5, 5, 5, 5]
+
+
+def nr_90020():
+    """Sitcom-Vater talk (Sebastian 19.12. „beim Vater den Mund nochmal überprüfen“): die Mundstufen kamen aus dem
+    alten Posen-Reden, dort waren Zähne und Zunge ins AUGE gemalt (Zeile 24). Jetzt talk aus den Ruhebildern (Auge
+    wie im Stand) mit einem Mund unter der Nase an der Profilkante (Zeilen 35–37, wie bei sitcom_vater_kiste):
+    zu = Ruhebild, halb = Spalt, offen = Spalt mit Zunge. Reihenfolge der Bilder wie game/daten/mund/figuren.json
+    (Bild 0–2 Atemlage 0 zu/halb/offen, 3–5 Atemlage 1)."""
+    b = bogen("sitcom_vater")
+    dunkel, innen, rot = (24, 20, 37, 255), (62, 39, 49, 255), (162, 38, 51, 255)
+    halb = {(87, 35): dunkel, (92, 35): dunkel, (87, 36): dunkel}
+    halb.update({(x, 35): innen for x in range(88, 92)})
+    halb.update({(x, 36): dunkel for x in range(88, 91)})
+    offen = dict(halb)
+    offen.update({(88, 36): innen, (89, 36): rot, (90, 36): rot, (91, 36): innen, (87, 37): dunkel})
+    offen.update({(x, 37): dunkel for x in range(88, 91)})
+    ref = b.get("idle", 0)
+    for atem in (0, 1):
+        ruhe = b.get("idle", atem)
+        ys, xs = np.where(np.any(ruhe[:60] != ref[:60], axis=2))
+        dy = 0
+        if len(ys):  # Atemversatz des Kopfes: beste senkrechte Verschiebung im Gesicht
+            fehler = {d: int(np.any(np.roll(ref[10:50, 60:100], d, axis=0) != ruhe[10:50, 60:100], axis=2).sum())
+                      for d in (-2, -1, 0, 1, 2)}
+            dy = min(fehler, key=fehler.get)
+        for stufe, muster in enumerate(({}, halb, offen)):
+            c = ruhe.copy()
+            for (x, y), farbe in muster.items():
+                c[y + dy, x] = farbe
+            b.put("talk", atem * 3 + stufe, c)

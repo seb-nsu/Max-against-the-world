@@ -881,13 +881,42 @@ def _kopf_auf(koerper, bild, zeilen, bis_x=None):
     return c
 
 
+def _loeffel_kelle(c):
+    """Sebastian 19.12.: „der Kochlöffel fehlt die Hälfte“. Beim Ausschneiden der Gemini-Pose ging die Kelle verloren,
+    nur der Stiel blieb. Kelle am Stielende ergänzen: Ellipse in Stielrichtung (Holz hell, Mulde dunkler, Umriss wie
+    der Stiel), so groß wie im Zauberbild."""
+    c = c.copy()
+    holz = (np.abs(c[..., :3].astype(int) - (195, 135, 90)).sum(-1) < 8) & (c[..., 3] > 0)
+    holz[:, :125] = False
+    holz[:105] = False
+    holz[145:] = False
+    ys, xs = np.nonzero(holz)
+    ende = int(np.argmax(xs))
+    ex, ey = float(xs[ende]), float(ys[ende])
+    # Richtung aus dem Stiel: Mittel der Holzpixel zum Ende
+    vx, vy = ex - xs.mean(), ey - ys.mean()
+    n = max(1e-6, (vx * vx + vy * vy) ** 0.5)
+    vx, vy = vx / n, vy / n
+    cx, cy = ex + vx * 5.5, ey + vy * 5.5
+    yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+    u = (xx - cx) * vx + (yy - cy) * vy
+    w = -(xx - cx) * vy + (yy - cy) * vx
+    innen = (u / 6.0) ** 2 + (w / 3.6) ** 2 <= 1.0
+    mulde = ((u - 0.8) / 3.6) ** 2 + ((w + 0.4) / 1.8) ** 2 <= 1.0
+    rand = ndimage.binary_dilation(innen, np.ones((3, 3), bool)) & ~innen & (c[..., 3] == 0)
+    c[innen] = (195, 135, 90, 255)
+    c[mulde] = (150, 100, 70, 255)
+    c[rand] = (24, 20, 37, 255)
+    return c
+
+
 def nr_90018():
     """Moderwort verliert beim Niesen den Stab an Zeldina. Bisher sprang der Stab im Stand zurück zu ihm.
     Drei Bild-Varianten (Gemini A18, Körper aus dem Bogen, Kopf und Mund aus den alten Ruhe- und Redebildern):
     moderwort_ohne_stab (bis zum Kochlöffel), moderwort_kochloeffel (ab W1_THRO_MAX_0280, zaubern mit Löffel),
     zeldina_stab (Zeldina hält den Stab im Thronsaal). Umschalten in room_thronsaal.gd und welt_1.gd."""
     m = bogen("moderwort")
-    ohne, loeffel, zaubern = quelle("a18_mod_ohne"), quelle("a18_mod_loeffel"), quelle("a18_mod_zaubern")
+    ohne, loeffel, zaubern = quelle("a18_mod_ohne"), _loeffel_kelle(quelle("a18_mod_loeffel")), quelle("a18_mod_zaubern")
     ruhe = ("idle", "talk", "talk_alt", "ruhe_gemalt")
 
     def mod_variante(koerper):

@@ -263,6 +263,38 @@ def nr_1137():
     anhaengen(b, "brille_ab", [neu])
     a["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
     _schmidt_mappe(b)
+    _schmidt_runde6(b)
+
+
+def _schmidt_runde6(b):
+    """Sebastian 19.12. 15:12: „drei Arme einmal, der grüne Ordner nur noch zur Hälfte“. Die Schattenfarbe der Hand
+    an der Brille war beim Einpassen auf das Rosa der Hausschuhe gefallen und las sich als zweite Hand: oberhalb der
+    Schuhe Rosa → Hautschatten. In 4 und 5 hängt der nahe Arm wieder wie im Stand: das Bild ist der Stand ohne Brille
+    (Mappe ganz), in 4 hängt die Brille noch an den Fingern."""
+    stand = b.get("idle", 0)
+    for k in range(1, b.anim("brille_ab")["bilder"]):
+        c = b.get("brille_ab", k)
+        oben = np.zeros(c.shape[:2], bool)
+        oben[:150] = True
+        c[oben & farbe(c, (227, 135, 174))] = (189, 127, 138, 255)
+        if k >= 4:                       # Arm hängt: Stand ohne Brille, in 4 die Brille in den Fingern
+            brille = farbe(c, (28, 17, 14)) | farbe(c, (116, 106, 66)) | farbe(c, (8, 1, 1)) | farbe(c, (35, 43, 34))
+            brille &= kasten(b.H, b.W, 64, 100, b.W, 152)
+            o = bogen("schmidt_ohne_brille").get("idle", 0)
+            n = np.zeros_like(c)
+            # Fassung ohne Brille ist hier noch schmaler (66 px): auf die Zelle legen, wo Beine und Mappe passen
+            h_ = min(o.shape[0], b.H)
+            best = None
+            for dx in range(0, b.W - o.shape[1] + 1):
+                t = np.zeros_like(c)
+                t[:h_, dx:dx + o.shape[1]] = o[:h_]
+                f = (np.abs(t[100:].astype(int) - stand[100:].astype(int)).sum(-1) > 0).sum()
+                if best is None or f < best[0]:
+                    best = (f, t)
+            n = best[1]
+            n[brille] = c[brille]
+            c = n
+        b.put("brille_ab", k, c)
 
 
 def _schmidt_mappe(b):
@@ -298,6 +330,51 @@ def nr_1140():
         b.put("sparschwein", i, kopf(b.get("sparschwein", i)))
     p1, p2, p3 = anhaengen(b, "sparschwein", neu)
     b.anim("sparschwein")["folge"] = [0, 0, p1, p1, p2, p2, p3, p3, 1, 1, 2, 2, 2, 2, 2, 1, 1, p1, p1, 0, 0]
+    _oma_tasche(b, p1, p2, (p3, 1, 2))
+
+
+def _oma_tasche(b, vorher, griff, nachher, x0=60, x1=77, y0=120, y1=132):
+    """Runde 6 (Sebastian 19.12. „das Sparschwein nimmt sie irgendwoher oder kommt das aus ihrer Tasche?“): eine
+    Schürzentasche, die in allen Bildern der Bewegung gleich sitzt. Vor dem Griff wölbt sie sich (Schwein drin),
+    beim Griff stecken die Finger in der Tasche (Taschenrand vor den Fingern), danach ist sie flach. Gemalt nur auf
+    Schürzenweiß, Hände und Schwein bleiben davor."""
+    weiss, hell2, rand = (0xe8, 0xf2, 0xf6), (0xdc, 0xe2, 0xe6), (0xb4, 0xad, 0xbe)
+
+    def schuerze(c):
+        return (c[..., :3] == weiss).all(-1) | (c[..., :3] == hell2).all(-1)
+
+    def malen(c, beule=False, hand_rein=False):
+        c = c.copy()
+        if hand_rein:
+            innen = c[y0 + 1:y1, x0 + 1:x1]
+            innen[innen[..., 3] > 0] = (*weiss, 255)
+        sch = schuerze(c)
+        pts = [(y0, x) for x in range(x0, x1 + 1)]
+        pts += [(y, x) for y in range(y0, y1 - 1) for x in (x0, x1)]
+        pts += [(y1 - 1, x0 + 1), (y1 - 1, x1 - 1), (y1, x0 + 2), (y1, x1 - 2)]
+        pts += [(y1 + 1, x) for x in range(x0 + 3, x1 - 2)]
+        for y, x in pts:
+            if sch[y, x] or (hand_rein and y == y0):
+                c[y, x] = (*rand, 255)
+        if beule:
+            for y in range(y0 + 2, y1):
+                for x in range(x0 + 2, x1 - 1):
+                    if ((x - (x0 + x1) / 2) / 6.5) ** 2 + ((y - (y0 + y1) / 2 - 1) / 4.5) ** 2 < 1 and sch[y, x]:
+                        c[y, x] = (*hell2, 255)
+            for x in range(x0 + 4, x1 - 3):
+                if sch[y0 + 1, x]:
+                    c[y0 + 1, x] = (*hell2, 255)
+        return c
+
+    an = "sparschwein"
+    (flach,) = anhaengen(b, an, [malen(b.get(an, vorher))])  # nach der Übergabe: leere Handschuhe, Tasche flach
+    folge = b.anim(an)["folge"]
+    ende = max(i for i, k in enumerate(folge) if k == griff)
+    b.anim(an)["folge"] = [flach if (k == vorher and i > ende) else k for i, k in enumerate(folge)]
+    b.put(an, vorher, malen(b.get(an, vorher), beule=True))
+    b.put(an, griff, malen(b.get(an, griff), hand_rein=True))
+    for i in nachher:
+        b.put(an, i, malen(b.get(an, i)))
 
 
 def luecken_aus(b, an, bilder, x0, y0, x1, y1, von=None):
@@ -430,8 +507,12 @@ def _hausmeister_tuer():
     for i in range(3):
         c = b.get("ofentuer_halten", i)
         if i != 1:
-            c[:65] = 0
-            c[kopf] = stand[kopf]
+            # Sebastian 19.12.: „das Gesicht wird bei manchen Bildern getrennt“: Der Kopf aus dem Stand saß über dem
+            # vorgebeugten Gemini-Rumpf, zwischen Kasten und Schultern blieb ein Spalt. Kopf 5 px tiefer aufsetzen.
+            tief = 5
+            c[:65 + tief][(c[:65 + tief, :, 3] > 0) & ~np.roll(kopf, tief, 0)[:65 + tief] & (np.arange(65 + tief)[:, None] < 65)] = 0
+            k2 = np.roll(kopf, tief, 0)
+            c[k2] = np.roll(stand, tief, 0)[k2]
         frei = mopp_m & (c[..., 3] == 0)
         c[frei] = mopp[frei]
         b.put("ofentuer_halten", i, krumen_weg(c, 4))
@@ -504,6 +585,46 @@ def nr_1108():
     """Max-Ente watscheln 2: der andere Schuh vorn und tiefer (bisher standen die Schuhe in 1, 3, 4 wie im Stand
     und nur ein Fuß ging nach vorn)."""
     gemini_bild("max_ente", "watscheln", 2, "b1108_watscheln_2")
+    _ente_watscheln(bogen("max_ente"))
+
+
+def _verschoben(c, dx, dy):
+    o = np.zeros_like(c)
+    h, w = c.shape[:2]
+    o[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = c[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+    return o
+
+
+def _ente_watscheln(b, naht=93):
+    """Runde 6 (Sebastian 19.12. „Max Ente: den Gang nochmal überprüfen“): Gesicht und Rumpf wechselten in jedem
+    Bild (Augen offen/halb/zu, Schnabel offen) und sprangen bis 4 px seitlich. Jetzt Kopf und Pullover aus Bild 0
+    für alle Bilder, nur die Beine ab Zeile `naht` aus dem jeweiligen Bild (am Rumpf ausgerichtet), beim Aufsetzen
+    beider Füße 1 px tiefer. Folge: Fuß vorn hoch, beide unten, anderer Fuß hoch, beide unten."""
+    an = "watscheln"
+    ref = b.get(an, 0)
+
+    def ausrichten(c):
+        best = None
+        for dx in range(-8, 9):
+            for dy in range(-3, 4):
+                s = _verschoben(c, dx, dy)
+                v = int((np.abs(s[42:88].astype(int) - ref[42:88]).sum(2) > 30).sum())
+                if best is None or v < best[0]:
+                    best = (v, dx, dy)
+        return _verschoben(c, best[1], best[2])
+
+    neu = []
+    for k, tief in ((0, 0), (1, 1), (2, 0), (4, 1)):
+        o = ausrichten(b.get(an, k))
+        o[:naht] = 0
+        oben = _verschoben(ref, 0, tief)
+        m = oben[..., 3] > 0
+        m[naht:] = False
+        o[m] = oben[m]
+        neu.append(o)
+    for i, c in enumerate(neu):
+        b.put(an, i, c)
+    b.anim(an)["folge"] = [0, 1, 2, 3]
 
 
 def nr_1130():
@@ -551,6 +672,8 @@ def nr_1161():
     b.put("reden_pose", 2, _kopf_rein(g2, alt[2], 46, 78))
     b.put("reden_pose", 3, _kopf_rein(g1, alt[3], 46, 78))
     b.anim("reden_pose")["folge"] = [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 0, 0]
+    # Sebastian 19.12.: „die pinken Schuhe verfärben sich“: Beine stehen still, Hosensaum und Schuhe aus Bild 0
+    fest_aus(b, "reden_pose", (1, 2, 3), 0, 150, b.W, b.H)
 
 
 def rig_gang(fid, anim, aenderung, nachher=None):
@@ -635,3 +758,42 @@ def nr_1106():
     """deckert walk: Kopf rückt beim Start um 4 px vor. Gehreihe am Kopf des Stands ausrichten (Schuhstellungen
     selbst sind ein Lauf-Neubau)."""
     x_wie_stand(bogen("deckert"), "walk")
+
+
+def nr_90019():
+    """Schmidt ohne Brille trägt die grüne Mappe weiter (Sebastian 19.12.: „der grüne Ordner ist nur noch zur Hälfte
+    da“). Die Fassung ohne Brille hatte gar keine Mappe, nur „akte“ (aus Schmidt übernommen); beim Umschalten nach
+    brille_ab verschwand sie. Die Mappe aus Schmidts Stand (grüne Fläche, ihr Umriss) kommt jetzt in alle Bilder der
+    Fassung ohne Brille, in denen der nahe Arm hängt, und in brille_ab 4 und 5. Lage über die Beine abgeglichen."""
+    s, o = bogen("schmidt"), bogen("schmidt_ohne_brille")
+    st = s.get("idle", 0)
+    gruen = np.zeros(st.shape[:2], bool)
+    for f in ((155, 217, 158), (112, 142, 89), (155, 185, 184), (58, 99, 72)):
+        gruen |= farbe(st, f)
+    gruen &= kasten(s.H, s.W, 10, 84, 90, 140)
+    gruen = ndimage.binary_fill_holes(ndimage.binary_closing(gruen, np.ones((3, 3), bool)))
+    rand = ndimage.binary_dilation(gruen, np.ones((3, 3), bool)) & ~gruen & farbe(st, (38, 43, 68))
+    maske = gruen | rand
+
+    def lage(c):
+        best = None
+        for dx in range(-12, 13):
+            f = (np.abs(np.roll(st, dx, 1)[150:].astype(int) - c[150:].astype(int)).sum(-1) > 0).sum()
+            if best is None or f < best[0]:
+                best = (f, dx)
+        return best[1]
+
+    def mappe(c):
+        dx = lage(c)
+        m = np.roll(maske, dx, 1)
+        n = c.copy()
+        n[m] = np.roll(st, dx, 1)[m]
+        return n
+
+    for an, a in o.d["animationen"].items():
+        if an == "akte":
+            continue
+        for i in range(a["bilder"]):
+            o.put(an, i, mappe(o.get(an, i)))
+    for k in (4, 5):
+        s.put("brille_ab", k, mappe(s.get("brille_ab", k)))
