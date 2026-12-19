@@ -181,8 +181,8 @@
    ]
   },
   "schale_hinstellen": {
-   "von": 25,
-   "bilder": 3,
+   "von": 42,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -194,10 +194,10 @@
     2,
     2,
     2,
-    2,
-    2,
-    1,
-    1,
+    3,
+    3,
+    3,
+    3,
     0,
     0,
     0,
@@ -275,5 +275,6 @@
    "ms": 140,
    "schleife": true
   }
- }
+ },
+ "spalten": 42
 }

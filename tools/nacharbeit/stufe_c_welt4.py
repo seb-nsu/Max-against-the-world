@@ -3,9 +3,11 @@
 Wird von stufe_c.py geladen (gleicher Bogen-Speicher, gleiche BASIS); jede Korrektur ist eine Funktion nr_<Fundnummer>.
 """
 import numpy as np
+from scipy import ndimage
 
-from stufe_c import bogen, farbe, krumen_weg  # noqa: F401
-from stufe_c_welt3 import fest_aus, kasten, stand_palette, luecken_aus  # noqa: F401
+from stufe_c import bogen, farbe, krumen_weg, quelle, anhaengen  # noqa: F401
+from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, einsetzen, zeilen_schieben,  # noqa: F401
+                           farben_maske, breiter, gemini_bild, _kopf_rein)
 
 
 def nr_1228():
@@ -77,3 +79,291 @@ def nr_1243():
         c[:52] = r[:52]
         c[52:84, :26] = r[52:84, :26]
         b.put("walk", i, c)
+
+
+# ---------------------------------------------------------------- Gemini 19.12. (Aufträge A/B, Rohbilder am PC unter
+# assets/max/generiert/gemini/welt-4/stufe-c-2026-12-19, Quellen aus stufe_c_w34_quellen.py)
+
+
+def nr_1245():
+    """Kommissar (A2): reden_finger 1 und seufzen 1/2 waren eine andere Zeichnung als der Stand (Mantel länger, Hosen
+    breiter, braune Schuhe). Jetzt Gemini-Posen auf den Stand eingepasst: Finger heben, Seufzen mit hängenden Armen
+    (Notizbuch in der fernen Hand); seufzen 2 sinkt Kopf und Schultern um ein weiteres Pixel."""
+    b = bogen("kommissar")
+    b.put("reden_finger", 1, quelle("1245_reden_finger"))
+    s = quelle("1245_seufzen")
+    b.put("seufzen", 1, s)
+    b.put("seufzen", 2, zeilen_schieben(s, 0, b.W, 0, 60, 1))
+
+
+def nr_1248():
+    """Kommissar taste_geben (A2): Der Arm reicht die Taste (Gemini-Pose, Notizbuch an der Hüfte) und kommt mit offener,
+    leerer Hand zurück; vorher sprang die Taste weg."""
+    b = bogen("kommissar")
+    b.put("taste_geben", 1, quelle("1248_taste_halten"))
+    b.put("taste_geben", 2, quelle("1248_taste_leer"))
+    b.anim("taste_geben")["folge"] = [0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 0, 0]
+
+
+def nr_1310():
+    """Zappmann halb_aufstehen (A3): Im Halbstand standen die Füße woanders als im Sitzen (Sprung der Schuhe). Neu aus
+    dem Gemini-Bogen: erst auf die Sofakante vorrutschen, Hände auf den Knien (Füße schon an der Stelle des Sitzbilds),
+    dann der Halbstand mit denselben Füßen, zurück über die Sofakante."""
+    b = bogen("zappmann")
+    b.put("halb_aufstehen", 2, quelle("1310_halb_auf"))
+    (kante,) = anhaengen(b, "halb_aufstehen", [quelle("1310_hinsetzen")])
+    b.anim("halb_aufstehen")["folge"] = [1, 1, kante, kante, 2, 2, 2, 2, 2, kante, kante, 3, 3]
+
+
+def nr_1311():
+    """Zappmann aufstehen (A3): sprang vom Sitzen direkt in den Stand. Jetzt Sofakante, Halbstand (Fernbedienung an der
+    Hüfttasche), Stand; dieselben Zwischenbilder wie halb_aufstehen."""
+    b = bogen("zappmann")
+    kante, halb = anhaengen(b, "aufstehen", [quelle("1310_hinsetzen"), quelle("1310_halb_auf")])
+    b.anim("aufstehen")["folge"] = [1, 1, 1, kante, kante, halb, halb, halb, 2, 2, 2, 0, 0]
+    # hinsetzen hatte denselben Halbstand mit anderen Füßen: gleiche Zwischenbilder rückwärts
+    b.put("hinsetzen", 2, quelle("1310_halb_auf"))
+    (kante,) = anhaengen(b, "hinsetzen", [quelle("1310_hinsetzen")])
+    b.anim("hinsetzen")["folge"] = [0, 0, 1, 1, 2, 2, 2, kante, kante, 3, 3, 3, 3]
+
+
+# ---------------------------------------------------------------- Wonder Wilma Lasso (1305, A4 per Pixel)
+
+_GELB, _PINK, _KONTUR = (251, 236, 171), (243, 128, 185), (38, 43, 68)
+_HAAR = ((109, 60, 46), (82, 41, 36), (189, 112, 100), (231, 167, 140))
+
+
+def _lasso_ellipse(c, ymax=36):
+    """Achsenparallele Ellipse durch den gelb-rosa Lassoring (kleinste Quadrate, Ausreißer wie die Speiche raus)."""
+    m = farben_maske(c, (_GELB, _PINK))
+    m[ymax:] = False
+    ys, xs = np.nonzero(m)
+    keep = np.ones(len(xs), bool)
+    for _ in range(4):
+        X = np.stack([xs[keep] ** 2, ys[keep] ** 2, xs[keep], ys[keep]], 1).astype(float)
+        (A, B, C, D), *_ = np.linalg.lstsq(X, np.ones(keep.sum()), rcond=None)
+        cx, cy = -C / (2 * A), -D / (2 * B)
+        k = 1 + A * cx * cx + B * cy * cy
+        a, b = np.sqrt(k / A), np.sqrt(k / B)
+        res = np.abs(np.sqrt(((xs - cx) / a) ** 2 + ((ys - cy) / b) ** 2) - 1)
+        keep = res < np.quantile(res, 0.8)
+    return cx, cy, a, b
+
+
+def _ellipse_r(shape, e):
+    cx, cy, a, b = e
+    Y, X = np.mgrid[:shape[0], :shape[1]]
+    return np.sqrt(((X - cx) / a) ** 2 + ((Y - cy) / b) ** 2)
+
+
+def nr_1305():
+    """Wonder Wilma seil_schwingen: In 3 und 4 lief die Verbindung von der Hand quer durch den Ring zum linken bzw.
+    hinteren Rand. Gemini (A4) schnitt die Schlaufe oben ab und malte die Beine anders, deshalb per Pixel: alte
+    Speiche weg (Haar darunter aus dem Stand), neue Speiche von der Handspitze zum rechten bzw. rechten hinteren Rand;
+    1 (vorn rechts) und 2 (vorn) bleiben, so wandert der Ansatz einmal um die rechte Seite."""
+    b = bogen("wonder_wilma")
+    stand = b.get("idle", 0)
+    for i, winkel in ((3, -10), (4, -32)):
+        c = b.get("seil_schwingen", i)
+        e = _lasso_ellipse(c)
+        r = _ellipse_r(c.shape, e)
+        ring = np.abs(r - 1) < 0.04 + 1.6 / e[3]
+        f = c[..., :3].astype(int)
+        haut = (c[..., 3] > 0) & (f[..., 0] > 200) & (f[..., 1] > 130) & (f[..., 1] < 200) & (f[..., 2] < 170)
+        haut[:30] = haut[70:] = False
+        haut[:, :int(e[0]) + 15] = False
+        ys, xs = np.nonzero(haut)
+        hx, hy = xs[np.argmin(ys)], ys.min() - 1
+        gelb = farbe(c, _GELB) & (~ring | (r < 0.85))
+        gelb[66:] = False
+        kon = farbe(c, _KONTUR) & (~ring | (r < 0.85)) & ndimage.binary_dilation(gelb, np.ones((3, 3), bool))
+        kon &= ~ndimage.binary_dilation(farben_maske(c, _HAAR), np.ones((3, 3), bool))
+        weg = gelb | kon
+        c[weg] = 0
+        haar = weg & farben_maske(stand, _HAAR + (_KONTUR,))
+        c[haar] = stand[haar]
+        t = np.radians(winkel)
+        px, py = e[0] + e[2] * np.cos(t), e[1] + e[3] * np.sin(t)
+        linie = np.zeros(c.shape[:2], bool)
+        for s in np.linspace(0, 1, 2 * int(max(abs(px - hx), abs(py - hy)) + 1)):
+            linie[int(round(hy + (py - hy) * s)), int(round(hx + (px - hx) * s))] = True
+        c[linie] = (*_GELB, 255)
+        rand = ndimage.binary_dilation(linie, np.ones((3, 3), bool)) & ~linie & (c[..., 3] == 0)
+        c[rand] = (*_KONTUR, 255)
+        b.put("seil_schwingen", i, c)
+
+
+def nr_1306():
+    """Wonder Wilma seil_werfen (A4): Nach dem Wurf sprang das Seil zurück auf die Rolle. Neues Bild vor dem Stand
+    (Gemini): das Seil hängt locker vor ihr und wird eingeholt, die Rolle schon in der fernen Hand. Die Wurfpose aus
+    dem Gemini-Bogen passte nicht in die Zelle (Schlaufe abgeschnitten), dort bleibt Bild 2."""
+    b = bogen("wonder_wilma")
+    (ein,) = anhaengen(b, "seil_werfen", [quelle("1306_einholen")])
+    b.anim("seil_werfen")["folge"] = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, ein, ein, ein, 0, 0]
+
+
+def nr_1232():
+    """FBI-Agent geraet: 1 = Gerät vor der Brust (Gemini A12), 2 = Arm ausgestreckt, das Gerät samt Hand aus dem
+    Stand an die Gemini-Hand gesetzt. Die Zellen werden dafür auf 150 px verbreitert (der Arm reicht weiter)."""
+    b = bogen("fbi_agent")
+    breiter(b, 150)
+    b.put("geraet", 1, quelle("1232_geraet_brust"))
+    r = quelle("1232_geraet_reichen").copy()
+    r[53:76, 131:150] = 0
+    stand = b.get("idle", 0)
+    r[:46, :122] = stand[:46, :122]  # Kopf wie im Stand (Gemini-Kopf ist etwas anders gezeichnet)
+    box = stand[50:71, 110:130]  # Hand mit Gerät (im 150er-Bogen um 19 px verschoben)
+    ziel = r[52:73, 127:147]
+    ziel[box[..., 3] > 0] = box[box[..., 3] > 0]
+    b.put("geraet", 2, r)
+    b.speichern()
+
+
+def nr_1233():
+    """FBI-Agent taste_geben: nach der Übergabe kommt die Hand offen und leer zurück (Taste aus Bild 1 entfernt,
+    Finger als offene Handfläche)."""
+    b = bogen("fbi_agent")
+    c = b.get("taste_geben", 1).copy()
+    haut, schatten, umriss = (235, 197, 179), (184, 163, 135), (38, 43, 68)
+    dx = (b.W - 112) // 2
+    for y in range(60, 67):
+        for x in range(99 + dx, 111 + dx):
+            px = tuple(int(v) for v in c[y, x, :3])
+            if c[y, x, 3] and px not in (umriss, haut):
+                c[y, x, :3] = haut
+    for y in (62, 64):
+        c[y, 103 + dx:109 + dx, :3] = schatten
+    zeile = c[66, 99 + dx:110 + dx]
+    zeile[(zeile[..., :3] == haut).all(-1), :3] = schatten
+    (leer,) = anhaengen(b, "taste_geben", [c])
+    b.anim("taste_geben")["folge"] = [0, 0, 1, 1, 2, 2, 2, 2, 2, leer, leer, 0, 0]
+    b.speichern()
+
+
+def nr_1240():
+    """Gepard hinlegen (A8): Einstieg 1 hatte einen anderen Sitz als der Stand (langer Schwanz oben, ohne Brustmarke,
+    Pfoten weit vorn), danach stand er erst auf. Neu aus dem Gemini-Bogen: 1 = Sitz wie der Stand mit vorrutschenden
+    Vorderpfoten, Schwanz am Boden, Marke am Band; dann Brust senkt sich (statt Aufstehen), dann wie bisher Ducken und
+    Liegen."""
+    b = bogen("gepard")
+    b.put("hinlegen", 1, quelle("1239_hinlegen_1"))
+    (senken,) = anhaengen(b, "hinlegen", [quelle("1239_hinlegen_2")])
+    b.anim("hinlegen")["folge"] = [1, 1, 1, senken, senken, senken, 3, 3, 3, 4, 4]
+
+
+def nr_1299():
+    """Sitcom-Vater aufspringen (A9): Nach den Luftbildern sprangen die Füße erst nach dem Aufsetzen flach auseinander.
+    Neues Landebild (Gemini) zwischen 4 und dem Abfedern: Knie gebeugt, Beine schon offen, Pantoffeln im Landewinkel."""
+    b = bogen("sitcom_vater")
+    (lande,) = anhaengen(b, "aufspringen", [quelle("1299_landung")])
+    b.anim("aufspringen")["folge"] = [0, 1, 1, 2, 2, 3, 4, lande, lande, 1, 1, 0, 0]
+
+
+def nr_1300():
+    """Sitcom-Vater (A9): dose_umklammern und dose_streicheln waren fast dieselbe Silhouette. Jetzt (Gemini, ab dem Kinn
+    eingesetzt, Gesicht bleibt) umklammern: Finger unter dem Flügel; streicheln: nahe Hand flach auf dem Rücken."""
+    b = bogen("sitcom_vater")
+    b.put("dose_umklammern", 1, einsetzen(b.get("dose_umklammern", 1), quelle("1300_umklammern"), 0, 44, b.W, b.H))
+    b.put("dose_streicheln", 1, einsetzen(b.get("dose_streicheln", 1), quelle("1300_streicheln"), 0, 44, b.W, b.H))
+
+
+def nr_1312():
+    """Zombie ins_grab/aufstehen (A10): In ins_grab 3 stand er höher und aufrechter als davor, obwohl er einsinkt, und
+    die Schuhe lagen auf der Erde. Neu (Gemini v2): Erdhügel vor den Schienbeinen, Füße dahinter; der Körper darüber
+    sinkt um 10 Pixel in den Hügel. Dasselbe Bild für aufstehen 4 (Rückweg)."""
+    b = bogen("zombie")
+    q = quelle("1312_ins_grab_3")
+    huegel = q.copy()
+    huegel[:152] = 0
+    koerper = q.copy()
+    koerper[152:] = 0
+    koerper = np.roll(koerper, 10, 0)
+    neu = koerper
+    m = huegel[..., 3] > 0
+    neu[m] = huegel[m]
+    neu = krumen_weg(neu, 4)
+    b.put("ins_grab", 3, neu)
+    b.put("aufstehen", 4, neu)
+
+
+# ---------------------------------------------------------------- Priorität B (Gemini 19.12.)
+
+
+def nr_1190():
+    """Fledermann kopfüber laken_werfen 1: Finger geöffnet, das Tuch löst sich seitlich (verschwand vorher aus
+    der Hand)."""
+    gemini_bild("fledermann_kopfueber", "laken_werfen", 1, "b1190_laken_1")
+
+
+def nr_1226():
+    """Dr. Werbepause gestank_flucht 1: Kopf so breit wie in 0 (wuchs beim Griff zur Nase), Fußaufsatz."""
+    gemini_bild("dr_werbepause", "gestank_flucht", 1, "b1226_flucht_1")
+
+
+def nr_1237():
+    """Geier eincremen 1: Spiegel bleibt neben dem Flügel sichtbar, Auge und Gesicht statt leerer rosa Fläche."""
+    gemini_bild("geier", "eincremen", 1, "b1237_eincremen_1")
+
+
+def nr_1251():
+    """Löwe schnauben 1: Körper, Bauch und Ellenbogen wie Bild 0 (vorher sank der Rumpf), nur der Schwanz geht
+    hoch (aus dem alten Bild 1, an den Körper von 0 gesetzt) und die Schnaubwolke kommt dazu."""
+    b = bogen("loewe")
+    f0, f1 = b.get("schnauben", 0), b.get("schnauben", 1)
+    g = np.roll(np.roll(f1, 10, 1), -4, 0)  # altes Bild 1 liegt 10 px links und 4 px tiefer
+    n = f0.copy()
+    n[172:192, :40] = 0  # alter Schwanz links unten
+    n[192:, :52] = 0
+    links = np.zeros(n.shape[:2], bool)
+    links[:, :46] = True
+    m = links & (g[..., 3] > 0) & (n[..., 3] == 0)
+    n[m] = g[m]
+    rechts = np.zeros(n.shape[:2], bool)
+    rechts[100:160, 176:] = True
+    m = rechts & (g[..., 3] > 0)
+    n[m] = g[m]
+    b.put("schnauben", 1, krumen_weg(n, 6))
+
+
+def nr_1304():
+    """Wettkandidat buntstift 2: der hochgehaltene Stift ist sichtbar lang statt eines dunklen Splitters."""
+    gemini_bild("wettkandidat", "buntstift", 2, "b1304_buntstift_2")
+
+
+def nr_1241():
+    """Gerd Glück winken: echter Winkschlag (Gemini B13: Hand höher, dann zur Seite geneigt) statt zweier fast
+    gleicher Bilder; das Etikett hängt fest am Ärmel. Kopf mit Grinsen aus den alten Bildern."""
+    b = bogen("gerd_glueck")
+    for i, k in ((1, 2), (2, 3)):
+        b.put("winken", i, _kopf_rein(quelle(f"b1241_winken_{k}"), b.get("winken", i), 48, 98))
+
+
+def nr_1307():
+    """Zappmann arme_ausbreiten: vorher die Arme nah am Rumpf (Gemini B15), dann weit auf; im Stand waren sie
+    schon offen, so fehlte das Ausbreiten. Kopf aus dem Stand."""
+    b = bogen("zappmann")
+    nah = _kopf_rein(quelle("b1307_zapp_3"), b.get("idle", 0), 48, 120)
+    (n,) = anhaengen(b, "arme_ausbreiten", [nah])
+    b.anim("arme_ausbreiten")["folge"] = [n, n, n, 1, 1, 1, 1, 1, 0, 0]
+
+
+def _ohne_krone(q):
+    """Graue Krone vom Kopf nehmen (Gemini hat sie aufgesetzt, der Löwe greift sie erst in Bild 4)."""
+    q = q.copy()
+    r, g, bl = (q[..., k].astype(int) for k in range(3))
+    oben = np.arange(q.shape[0])[:, None] < 60
+    grau = (q[..., 3] > 0) & (abs(r - g) < 18) & (abs(g - bl) < 22) & (r > 90) & oben
+    grau = ndimage.binary_dilation(grau) & (q[..., 3] > 0) & oben
+    q[grau] = 0
+    return krumen_weg(q, 6)
+
+
+def nr_1200():
+    """Löwe sprung_krone: Absprung mit angewinkelten Hinterläufen (Gemini B9, Bild 1) statt sofort gestreckt,
+    und eine Landung auf den Vorderpfoten vor dem Griff zur Krone (Krone noch nicht auf dem Kopf)."""
+    b = bogen("loewe")
+    b.put("sprung_krone", 1, _ohne_krone(quelle("b1200_sprung")))
+    q = _ohne_krone(quelle("b1200_landung"))
+    (landung,) = anhaengen(b, "sprung_krone", [np.roll(q, 53, 0)])  # Pfoten auf den Boden
+    b.anim("sprung_krone")["folge"] = [0, 0, 1, 1, 2, 2, 3, landung, landung, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+                                       5, 5, 5, 5, 5, 5]

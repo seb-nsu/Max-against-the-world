@@ -13,6 +13,32 @@ var _erster_besuch := false
 
 func _raum_betreten(erster_besuch: bool) -> void:
 	_erster_besuch = erster_besuch
+	_stab_varianten()
+
+
+## Moderwort-Stab (Phase 3, Sebastian 14.12.): Nach dem Niesen hat Moderwort keinen Stab mehr, Zeldina hält
+## ihn. Während der Kochlöffel-Szene (0280–0340) zaubert er mit dem Löffel; danach bekommt Max den Löffel
+## zurück (_r13_setzen). Eigene Bild-Varianten (tools/nacharbeit/stufe_c_welt1.py, nr_90018).
+func _stab_varianten(loeffel := false) -> void:
+	var stab_weg := Zustand.ist("W1_MOD_GENIEST")
+	var mit_loeffel := loeffel or (Zustand.ist("W1_MOD_KAESE") and not Zustand.geloest("R13"))
+	var mod := ""
+	if mit_loeffel:
+		mod = "moderwort_kochloeffel"
+	elif stab_weg:
+		mod = "moderwort_ohne_stab"
+	_variante("Moderwort", mod)
+	_variante("Zeldina", "zeldina_stab" if stab_weg else "")
+
+
+func _variante(sn: String, variante: String) -> void:
+	if not has_character(sn):
+		return
+	var c = C.get_character(sn)
+	if not c is CQFigur or not c.is_inside_tree():
+		return
+	if c.grafik_variante != variante:
+		c.grafik_laden(variante)
 
 
 ## Ankunft (THRO 0010–0060), das Duell beginnt.
@@ -66,7 +92,9 @@ func figur_benutzt(figur: PopochiuCharacter, item: PopochiuInventoryItem) -> boo
 					[
 						Spiel.z("MAX", "W1_THRO_MAX_0280"),
 						Spiel.abgeben.bind("Kochloeffel"),
+						_stab_varianten.bind(true),
 						Spiel.z("MOD", "W1_THRO_MOD_0290"),
+						_loeffel_zaubern.bind(figur),
 						_fluch_wird_kaese.bind(figur),
 						Spiel.z("MOD", "W1_THRO_MOD_0300"),
 						Spiel.z("MAX", "W1_THRO_MAX_0310"),
@@ -92,6 +120,7 @@ const STAB_FLUG := 0.72  # Pose 0 (120 ms) + fünf Takte offene Hand: der Stab l
 
 
 func _stab_fliegt() -> void:
+	_variante("Moderwort", "moderwort_ohne_stab")  # der Stab verlässt seine Hand
 	if (
 		Spiel.testmodus
 		or E.cutscene_skipped
@@ -133,6 +162,13 @@ func _stab_fliegt() -> void:
 	await tw.finished
 	stab.queue_free()  # ab hier hält Zeldina ihn in der Geste
 	await get_tree().create_timer(1.2).timeout
+	_variante("Zeldina", "zeldina_stab")  # stab_fangen endet mit dem Stab vor der Brust
+
+
+## Moderwort zaubert mit dem Kochlöffel (Löffel-Pose), dann zischt der Fluch.
+func _loeffel_zaubern(figur: Node2D) -> void:
+	if figur is CQFigur and figur.hat_animation("zaubern"):
+		await figur.geste("zaubern")
 
 
 ## Der Fluch zischt zwischen Moderwort und Max und wird zu einer Scheibe Käse (W1-B22, gemalte
@@ -186,6 +222,7 @@ func _r13_setzen() -> void:
 		return
 	await Spiel.geben("Kochloeffel")
 	Zustand.loese("R13")
+	_stab_varianten()
 
 
 ## Abschluss der Welt (0510–0550, 0620, 0630, 0560–0610; G25) und Übergang ins Zwischenspiel 1.
@@ -248,5 +285,6 @@ func _toadi_stuermt_herein() -> void:
 
 ## Geladener Stand nach Rätsel 13 (Autospeicher „Ende Welt“): weiter ins Zwischenspiel.
 func _nach_laden() -> void:
+	_stab_varianten()
 	if Zustand.geloest("R13"):
 		await Spiel.zwischenspiel_beginnen(1)

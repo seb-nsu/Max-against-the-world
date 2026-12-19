@@ -7,7 +7,7 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen  # noqa: F401
+from stufe_c import bogen, farbe, umriss_schliessen, krumen_weg, schieben, anhaengen, quelle  # noqa: F401
 
 
 # ---------------------------------------------------------------- Hilfen
@@ -94,6 +94,11 @@ def breiter(b, neu_w):
         b.d["spalten"] = sp
 
 
+def gemini_bild(fid, an, i, name):
+    """Ein Bild der Animation durch das eingepasste Gemini-Bild ersetzen (tools/nacharbeit/stufe_c_w34_quellen.py)."""
+    bogen(fid).put(an, i, quelle(name))
+
+
 def zeilen_schieben(c, x0, x1, y0, y1, dy, fuellen_mit=None):
     """Pixel im Kasten (x0..x1, y0..y1) um dy nach unten schieben; die frei werdenden Zeilen oben bekommen die Zeile
     fuellen_mit (z. B. einen Griff, der dadurch länger wird) oder werden durchsichtig."""
@@ -105,6 +110,24 @@ def zeilen_schieben(c, x0, x1, y0, y1, dy, fuellen_mit=None):
         for y in range(y0, y0 + dy):
             n[y, x0:x1] = c[fuellen_mit, x0:x1]
     return n
+
+
+def einsetzen(c, q, x0, y0, x1, y1, nur_figur=False):
+    """Kasten aus der Gemini-Quelle q (auf die Zelle eingepasst, gemini_einpassen.py) in die Zelle c übernehmen.
+    nur_figur: nur deckende Pixel der Quelle setzen (der Rest der Zelle bleibt, etwa ein Arm davor)."""
+    n = c.copy()
+    m = kasten(c.shape[0], c.shape[1], x0, y0, x1, y1)
+    if nur_figur:
+        m &= q[..., 3] > 0
+    n[m] = q[m]
+    return krumen_weg(n, 4)
+
+
+def farben_maske(c, farben):
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= farbe(c, f)
+    return m
 
 
 # ---------------------------------------------------------------- Herr Vier
@@ -135,10 +158,55 @@ def nr_1112():
     b.anim("stempeln")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0]
 
 
+def _deckert_quelle(b, name, kopf=True):
+    """Gemini-Bild (107 px breit) auf die verbreiterte Zelle setzen; Kopf (Hut bis Kinn) wie im Stand."""
+    q = quelle(name)
+    pad = (b.W - q.shape[1]) // 2
+    q = np.pad(q, ((0, 0), (pad, b.W - q.shape[1] - pad), (0, 0)))
+    if kopf:
+        q[:44] = b.get("idle", 0)[:44]
+    return q
+
+
+def nr_1117():
+    """seitschritt: Bild 1 neu (Gemini A16): der ausgestellte Schuh steht flach am Boden, der hintere Fuß bleibt
+    auf seinem Platz. Der Schritt ist breiter als die Zelle, deshalb alle Zellen auf 150 px."""
+    b = bogen("deckert")
+    breiter(b, 150)
+    q = quelle("1117_schritt")  # schon 150 px breit, hinterer Fuß auf dem Stand-Platz
+    stand = b.get("idle", 0)
+    # Kopf aus dem Stand, um die Verschiebung des Rumpfs versetzt (Hutkrempe als Maß)
+    hut = lambda c: np.nonzero(c[20, :, 3] > 0)[0]  # noqa: E731
+    dx = int(round(hut(q).mean() - hut(stand).mean()))
+    q[:44] = np.roll(stand[:44], dx, 1)
+    b.put("seitschritt", 1, q)
+
+
 def nr_1141():
-    """notieren: zu langes Warten vor und nach dem einzigen Schreibkontakt. Je zwei Halteschritte von 2 und 6 weg."""
-    bogen("deckert").anim("notieren")["folge"] = [0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 5, 5,
-                                                   0, 0, 0]
+    """notieren: dieselbe Handverteilung durchgehend (Block in der fernen Hand, Stift in der nahen): Stand →
+    Stift gehoben → zweimal Schreiben am Block (Gemini A16, Stift zwei Pixel weiter) → zurück. Weniger Warten."""
+    b = bogen("deckert")
+    t, s1, s2 = anhaengen(b, "notieren", [_deckert_quelle(b, "1142_stift_tief"),
+                                          _deckert_quelle(b, "1141_schreiben_1", kopf=False),
+                                          _deckert_quelle(b, "1141_schreiben_2", kopf=False)])
+    b.anim("notieren")["folge"] = [0, 0, t, t, s1, s1, s2, s2, s1, s1, s2, s2, s1, s1, t, t, 0, 0]
+
+
+def nr_1142():
+    """rede_geste: deutlich sichtbare Geste: 1 Stift gehoben, 2 Stift vor dem Gesicht. Der Block bleibt in der
+    fernen Hand (aus dem Stand unter die Stifthand gesetzt)."""
+    b = bogen("deckert")
+    pad = (b.W - 107) // 2
+    b.put("rede_geste", 1, _deckert_quelle(b, "1142_stift_tief"))
+    h = _deckert_quelle(b, "1142_stift_hoch")
+    stand = b.get("idle", 0)
+    y0, y1, x0, x1 = 70, 93, 72 + pad, 96 + pad
+    box, ziel = stand[y0:y1, x0:x1], h[y0:y1, x0:x1]
+    schutz = np.zeros(ziel.shape[:2], bool)
+    schutz[:81 - y0, :87 + pad - x0] = ziel[:81 - y0, :87 + pad - x0, 3] > 0  # Stifthand bleibt vorn
+    m = (box[..., 3] > 0) & ~schutz
+    ziel[m] = box[m]
+    b.put("rede_geste", 2, h)
 
 
 # ---------------------------------------------------------------- Schmidt
@@ -194,14 +262,42 @@ def nr_1137():
     a = b.anim("brille_ab")
     anhaengen(b, "brille_ab", [neu])
     a["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
+    _schmidt_mappe(b)
+
+
+def _schmidt_mappe(b):
+    """A1 (Gemini 19.12.): In brille_ab verschwand die grüne Mappe ab Bild 1. In 1 bis 3 (nahe Hand an der Brille)
+    klemmt sie jetzt unter dem fernen Arm (Gemini-Nachmalung, nur der Kasten um Mappe und fernen Arm); in 4 und 5
+    hängt der nahe Arm wieder, die Mappe bleibt unter dem fernen Arm (Teil links vom nahen Arm aus Pose 3)."""
+    for k in (1, 2, 3):
+        b.put("brille_ab", k, einsetzen(b.get("brille_ab", k), quelle(f"1137_brille_ab_{k}"), 18, 84, 74, 134))
+    # 4 und 5: der nahe Arm hängt (mit und ohne Brille), die Mappe bleibt wie in 3 unter dem fernen Arm: nur der Teil
+    # links vom nahen Arm aus der Gemini-Pose 3 (Mappe, ferne Hand)
+    q = quelle("1137_brille_ab_3")
+    for k in range(4, b.anim("brille_ab")["bilder"]):
+        b.put("brille_ab", k, einsetzen(b.get("brille_ab", k), q, 18, 84, 50, 134))
 
 
 # ---------------------------------------------------------------- Orakel-Oma
 
 
 def nr_1140():
-    """sparschwein: nach dem Anheben (2) erst wieder 1 (Schwein unten), dann das Blech."""
-    bogen("orakel_oma").anim("sparschwein")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0, 0]
+    """sparschwein: das Blech wird nicht mehr zum Schwein. Gemini A17: Blech weg, leere Handschuhe (P1), Griff in
+    die Schürzentasche (P2), Schwein herausziehen (P3), dann die alten Bilder 1 und 2. Kopf überall aus dem Stand.
+    Am Ende wieder leere Handschuhe, dann das Blech (wie im Stand)."""
+    b = bogen("orakel_oma")
+    stand = b.get("idle", 0)
+
+    def kopf(c):
+        c[:54] = stand[:54]
+        c[54:72, :86] = stand[54:72, :86]  # Kinn und Hals (rechts davon können Hände und Schwein sein)
+        return c
+
+    neu = [kopf(quelle(f"1140_schwein_{k}").copy()) for k in (1, 2, 3)]
+    for i in (1, 2):
+        b.put("sparschwein", i, kopf(b.get("sparschwein", i)))
+    p1, p2, p3 = anhaengen(b, "sparschwein", neu)
+    b.anim("sparschwein")["folge"] = [0, 0, p1, p1, p2, p2, p3, p3, 1, 1, 2, 2, 2, 2, 2, 1, 1, p1, p1, 0, 0]
 
 
 def luecken_aus(b, an, bilder, x0, y0, x1, y1, von=None):
@@ -222,6 +318,7 @@ def luecken_aus(b, an, bilder, x0, y0, x1, y1, von=None):
 def nr_1143():
     """nicken: Am Halsansatz öffnet sich in 2 und 3 eine helle Fuge durch den Kragen. Kragenpixel aus Bild 0."""
     luecken_aus(bogen("morphaeus"), "nicken", (1, 2, 3), 50, 38, 72, 47)
+    _morphaeus_nicken()
 
 
 # ---------------------------------------------------------------- Hausmeister
@@ -317,6 +414,27 @@ def nr_1128():
     """ofentuer_halten: Die Haltepose ist dunkler und gekörnt gezeichnet als der Stand. Alle drei Bilder auf die
     Standpalette (Augenlicht und Mopp brauchen eine Neuzeichnung)."""
     stand_palette(bogen("hausmeister"), ["ofentuer_halten"], fremd=60)
+    _hausmeister_tuer()
+
+
+def _hausmeister_tuer():
+    """A11 (19.12.): Kopf mit gelbem Augenlicht aus dem Stand in 0 und 2 (0 hatte den Kasten von vorn, deshalb drehte
+    er sich zwischen 0 und 1), 1 behält den schräg gelegten Kopf mit Dampf. Der Mopp verschwand: er lehnt jetzt in
+    allen drei Bildern an der Hüfte (Stiel und Mopp aus der Gemini-Pose 1, nur hinter/neben der Figur)."""
+    b = bogen("hausmeister")
+    stand = b.get("idle", 0)
+    kopf = kasten(b.H, b.W, 0, 0, b.W, 65) & (stand[..., 3] > 0)
+    mopp = quelle("1128_ofentuer_0")
+    mopp_m = kasten(b.H, b.W, 0, 150, b.W, b.H) | kasten(b.H, b.W, 0, 112, b.W, b.H) & ~kasten(b.H, b.W, 0, 0, 92, b.H)
+    mopp_m &= mopp[..., 3] > 0
+    for i in range(3):
+        c = b.get("ofentuer_halten", i)
+        if i != 1:
+            c[:65] = 0
+            c[kopf] = stand[kopf]
+        frei = mopp_m & (c[..., 3] == 0)
+        c[frei] = mopp[frei]
+        b.put("ofentuer_halten", i, krumen_weg(c, 4))
 
 
 def nr_1113():
@@ -340,3 +458,96 @@ def nr_1116():
     for i, dy in ((1, 1), (2, 2)):
         b.put("davonschweben", i, schieben(b.get("davonschweben", i), 0, -dy))
     b.put("davonschweben", 3, schieben(c0, 0, -4))
+
+
+# ---------------------------------------------------------------- Gemini 19.12. (Aufträge A/B, Rohbilder am PC unter
+# assets/max/generiert/gemini/welt-3/stufe-c-2026-12-19, Quellen aus stufe_c_w34_quellen.py)
+
+
+def nr_1144():
+    """Morphaeus leere_hand (A5): In 2 war das Schild verschwunden. Jetzt hält die hängende ferne Hand es am Rand
+    (Gemini-Nachmalung, ab Brusthöhe eingesetzt, Kopf bleibt)."""
+    b = bogen("morphaeus")
+    b.put("leere_hand", 2, einsetzen(b.get("leere_hand", 2), quelle("1144_leere_hand_schild"), 0, 105, b.W, b.H))
+
+
+def _morphaeus_nicken():
+    """Morphaeus nicken (A5): Im tiefsten Bild 3 neigt sich der Kopf jetzt nach vorn unten (Kinn und Bart tiefer, Kragen
+    unter dem Kinn geschlossen); nur Kopf und Kragen aus der Gemini-Nachmalung."""
+    b = bogen("morphaeus")
+    b.put("nicken", 3, einsetzen(b.get("nicken", 3), quelle("1143_nicken_3"), 0, 0, b.W, 63))
+
+
+def nr_1139():
+    """Orakel-Oma (A6): Bei stirn und zum_regal verschwand das Blech, sobald eine Hand frei wurde. Jetzt hält die ferne
+    Hand es an der Hüfte (Gemini-Pose „Stirn wischen, Blech in der fernen Hand“, ab der Hüfte eingesetzt, der
+    gehobene Arm bleibt). Beim Ofen schiebt sie es hinein, bei haende_falten bleibt es wie bisher abgestellt."""
+    b = bogen("orakel_oma")
+    q = quelle("1139_stirn")
+    for an in ("stirn", "zum_regal"):
+        for i in (1, 2):
+            b.put(an, i, einsetzen(b.get(an, i), q, 0, 88, b.W, b.H))
+
+
+def nr_1136():
+    """Kalle lachen (A7): In 2 (Augen zu) fehlte die runde Brille. Kopf aus der Gemini-Nachmalung mit Brille vor den
+    geschlossenen Augen."""
+    b = bogen("kalle")
+    b.put("lachen", 2, einsetzen(b.get("lachen", 2), quelle("1136_lachen_brille"), 0, 0, b.W, 38))
+
+
+
+# ---------------------------------------------------------------- Priorität B (Gemini 19.12.)
+
+
+def nr_1108():
+    """Max-Ente watscheln 2: der andere Schuh vorn und tiefer (bisher standen die Schuhe in 1, 3, 4 wie im Stand
+    und nur ein Fuß ging nach vorn)."""
+    gemini_bild("max_ente", "watscheln", 2, "b1108_watscheln_2")
+
+
+def nr_1130():
+    """Herr Vier schale_hinstellen: die Schale bleibt stehen, die Finger ziehen weg (neues Bild nach 2), dann
+    zurück in den Stand statt die Schale wieder mitzunehmen."""
+    b = bogen("herr_vier")
+    (los,) = anhaengen(b, "schale_hinstellen", [quelle("b1130_schale_2")])
+    b.anim("schale_hinstellen")["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, los, los, los, los, 0, 0, 0, 0]
+
+
+def nr_1132():
+    """Herr Vier glueckskeks 2: Hände getrennt, zwei Kekshälften mit ockerfarbener Kante."""
+    gemini_bild("herr_vier", "glueckskeks", 2, "b1132_keks_2")
+
+
+def nr_1135():
+    """Kalle kabel 4: Schuhe wie im Stand (Bild 4 war barfuß), das Kabelende bleibt am Boden liegen."""
+    gemini_bild("kalle", "kabel", 4, "b1135_kabel_4")
+
+
+def nr_1150():
+    """Opa-Hologramm flehen 1: Hände auf Kinnhöhe (Zwischenstufe zwischen Brust in 0 und Augenhöhe in 2)."""
+    gemini_bild("opa_hologramm", "flehen", 1, "b1150_flehen_1")
+
+
+def nr_1151():
+    """Piepsi drucken 3: das Blatt hat sich gelöst und fällt tiefer, statt am Schlitz zu hängen und zu verschwinden."""
+    gemini_bild("piepsi", "drucken", 3, "b1151_drucken_3")
+
+
+def _kopf_rein(koerper, kopf, zeilen, bis_x):
+    """Kopf (Zeilen 0..zeilen, links von bis_x) aus dem alten Bild auf ein Gemini-Bild setzen."""
+    c = koerper.copy()
+    c[:zeilen, :bis_x] = kopf[:zeilen, :bis_x]
+    return c
+
+
+def nr_1161():
+    """Schmidt ohne Brille reden_pose: sichtbare Gesten mit dem freien Arm wie Schmidts rede_geste (Gemini B7:
+    Hand offen, Zeigefinger), Kopf und Mund aus den alten Bildern. Die dritte Gemini-Pose ragt aus der Zelle."""
+    b = bogen("schmidt_ohne_brille")
+    alt = [b.get("reden_pose", i) for i in range(4)]
+    g1, g2 = quelle("b1161_geste_1"), quelle("b1161_geste_2")
+    b.put("reden_pose", 1, _kopf_rein(g1, alt[1], 46, 78))
+    b.put("reden_pose", 2, _kopf_rein(g2, alt[2], 46, 78))
+    b.put("reden_pose", 3, _kopf_rein(g1, alt[3], 46, 78))
+    b.anim("reden_pose")["folge"] = [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 0, 0]

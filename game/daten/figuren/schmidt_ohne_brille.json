@@ -54,7 +54,23 @@
    "von": 2,
    "bilder": 4,
    "ms": 140,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    0,
+    0
+   ]
   },
   "akte": {
    "von": 14,

@@ -1,6 +1,6 @@
 {
  "bild": [
-  112,
+  150,
   203
  ],
  "animationen": {
@@ -94,8 +94,8 @@
    ]
   },
   "taste_geben": {
-   "von": 14,
-   "bilder": 3,
+   "von": 30,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -108,8 +108,8 @@
     2,
     2,
     2,
-    1,
-    1,
+    3,
+    3,
     0,
     0
    ]
@@ -148,5 +148,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (fbi_agent) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (fbi_agent) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 30
 }

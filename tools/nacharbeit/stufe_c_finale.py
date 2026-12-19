@@ -6,8 +6,9 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen  # noqa: F401
-from stufe_c_welt3 import fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand  # noqa: F401
+from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle  # noqa: F401
+from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
+                           gemini_bild)
 
 OMA_GESTEN = ("arme_verschraenken", "zeigefinger", "haende_huefte", "kuchen_schneiden", "keks_beissen", "massband",
               "gabel")
@@ -114,3 +115,82 @@ def nr_1369():
     nabe = c0[210:216, 54:62].copy()  # nach nr_1368 (2 px nach links)
     c1[210:216, 54:62] = nabe[::-1, ::-1]
     b.put("walk", 1, c1)
+
+
+# ---------------------------------------------------------------- Gemini 19.12. (A13/A14, Rohbilder am PC unter
+# assets/max/generiert/gemini/finale/stufe-c-2026-12-19, Quellen aus stufe_c_w34_quellen.py)
+
+
+def nr_1356():
+    """Oma kuchen_schneiden (A13): Die Messerspitze senkt sich jetzt in den Kuchen (nur Hand und Messer aus der
+    Gemini-Nachmalung; deren Kuchen auf dem Hocker bleibt draußen)."""
+    b = bogen("oma")
+    b.put("kuchen_schneiden", 1, einsetzen(b.get("kuchen_schneiden", 1), quelle("1356_kuchen"), 70, 80, 118, 124))
+
+
+def nr_1383():
+    """Oma keks_beissen (A13): ganzer runder Keks mit dunklerem Rand vor dem offenen Mund."""
+    b = bogen("oma")
+    b.put("keks_beissen", 1, einsetzen(b.get("keks_beissen", 1), quelle("1383_keks"), 60, 20, b.W, 80))
+
+
+def nr_1384():
+    """Oma gabel (A13): Gabel mit kurzem hellem Hals und zwei Zinken zwischen Faust und Bissen."""
+    b = bogen("oma")
+    b.put("gabel", 1, einsetzen(b.get("gabel", 1), quelle("1384_gabel"), 80, 35, b.W, 80))
+
+
+def nr_1385():
+    """Zeldina Finale decke_ansehen (A14): Der Stab sprang in die andere Hand. Jetzt bleibt er in der Hand wie im
+    Stand, nach außen gekippt, die andere Hand am Kinn (Gemini, bis über die Stiefel eingesetzt)."""
+    b = bogen("zeldina_finale")
+    b.put("decke_ansehen", 1, einsetzen(b.get("decke_ansehen", 1), quelle("1385_decke"), 0, 0, b.W, 170))
+
+
+def nr_1386():
+    """Zeldina Finale kuchenteller (A14): Teller mit hellem Rand links und rechts vom Kuchenstück, etwas vor dem
+    Körper."""
+    b = bogen("zeldina_finale")
+    b.put("kuchenteller", 1, einsetzen(b.get("kuchenteller", 1), quelle("1386_teller"), 50, 72, 100, 92))
+
+
+def nr_1387():
+    """Zeldina Finale abstauben (A14): Die offene Hand liegt tiefer und weiter außen auf der Rockfalte."""
+    b = bogen("zeldina_finale")
+    b.put("abstauben", 1, einsetzen(b.get("abstauben", 1), quelle("1387_abstauben"), 45, 85, 80, 125))
+
+
+def nr_1353():
+    """Mutter erschrocken 1: Beine und Schuhe wie im Stand (kein Sprung der Füße), Oberkörper mit hochgerissener
+    Hand aus dem alten Bild 1. Die Stand-Hand mit Schlüssel wird aus der Jeans genommen, die hängende Hand aus
+    Bild 1 darübergelegt."""
+    b = bogen("mutter")
+    s, e = b.get("idle", 0), b.get("erschrocken", 1)
+    jeans = (54, 94, 130)
+    schnitt = 111
+    unten = s[140:170]
+    erlaubt = set(map(tuple, unten[unten[..., 3] > 0][:, :3].tolist()))
+    n = s.copy()
+    reg = n[schnitt:136, 50:70]
+    for y in range(reg.shape[0]):
+        for x in range(reg.shape[1]):
+            if not reg[y, x, 3]:
+                continue
+            r, g, bl = (int(v) for v in reg[y, x, :3])
+            haut_oder_schluessel = r > 150 or (r + g + bl < 60 and bl < 25) or (r > 60 and bl < 40)
+            if haut_oder_schluessel or (r, g, bl) not in erlaubt:
+                reg[y, x, :3] = jeans
+    n[:schnitt] = e[:schnitt]
+    hand = e[schnitt:128, :58]
+    jeansfarbe = ((np.abs(hand[..., :3].astype(int) - jeans).sum(-1) < 30)
+                  | (np.abs(hand[..., :3].astype(int) - (32, 61, 97)).sum(-1) < 20))
+    m = (hand[..., 3] > 0) & ~jeansfarbe
+    n[schnitt:128, :58][m] = hand[m]
+    b.put("erschrocken", 1, n)
+    b.speichern()
+
+
+def nr_1370():
+    """Modell 08/15 arm_drehen 1: der Arm schwingt bis Schulterhöhe nach hinten, bevor er über den Kopf geht
+    (der hintere Teil des Kreises fehlte)."""
+    gemini_bild("modell_0815", "arm_drehen", 1, "b1370_arm_1")

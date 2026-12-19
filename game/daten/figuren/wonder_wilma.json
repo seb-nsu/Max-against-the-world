@@ -69,8 +69,8 @@
    ]
   },
   "seil_werfen": {
-   "von": 13,
-   "bilder": 3,
+   "von": 30,
+   "bilder": 4,
    "ms": 100,
    "schleife": false,
    "folge": [
@@ -85,6 +85,9 @@
     2,
     2,
     2,
+    3,
+    3,
+    3,
     0,
     0
    ]
@@ -135,5 +138,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt; Lasso: tools/nacharbeit/wilma_lasso.py"
+ "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt; Lasso: tools/nacharbeit/wilma_lasso.py",
+ "spalten": 30
 }

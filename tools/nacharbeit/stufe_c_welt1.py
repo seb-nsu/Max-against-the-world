@@ -851,3 +851,67 @@ def nr_960():
         bund &= np.all(c[..., :3] == (74, 52, 48), axis=-1)
         c[bund] = (115, 62, 57, 255)
         b.put("protest", i, krumen_weg(umriss_eigen(c, s), 4))
+
+
+# ---------------------------------------------------------------- Moderwort-Stab (Phase 3, Sebastian 14.12.)
+
+
+def _variante_schreiben(fid, w, h, animationen):
+    """Neuen Figurenbogen (Bild-Variante für CQFigur.grafik_laden) aus Einzelbildern schreiben.
+    animationen: {name: (bilder, {"ms": …, "schleife": …, "folge": …})}, alle Bilder in einer Zeile."""
+    import json
+    from PIL import Image
+    from stufe_c import R
+    alle, daten = [], {}
+    for name, (bilder, opt) in animationen.items():
+        daten[name] = {"von": len(alle), "bilder": len(bilder), **opt}
+        alle.extend(bilder)
+    im = np.concatenate(alle, axis=1)
+    assert im.shape == (h, w * len(alle), 4)
+    Image.fromarray(im).save(R / "game/grafik/figuren" / f"{fid}.png", optimize=True)
+    (R / "game/daten/figuren" / f"{fid}.json").write_text(
+        json.dumps({"bild": [w, h], "animationen": daten}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _kopf_auf(koerper, bild, zeilen, bis_x=None):
+    """Kopf (Zeilen 0..zeilen, optional nur links von bis_x) aus bild auf den Körper setzen."""
+    c = koerper.copy()
+    x1 = bis_x if bis_x is not None else c.shape[1]
+    c[:zeilen, :x1] = bild[:zeilen, :x1]
+    return c
+
+
+def nr_90018():
+    """Moderwort verliert beim Niesen den Stab an Zeldina. Bisher sprang der Stab im Stand zurück zu ihm.
+    Drei Bild-Varianten (Gemini A18, Körper aus dem Bogen, Kopf und Mund aus den alten Ruhe- und Redebildern):
+    moderwort_ohne_stab (bis zum Kochlöffel), moderwort_kochloeffel (ab W1_THRO_MAX_0280, zaubern mit Löffel),
+    zeldina_stab (Zeldina hält den Stab im Thronsaal). Umschalten in room_thronsaal.gd und welt_1.gd."""
+    m = bogen("moderwort")
+    ohne, loeffel, zaubern = quelle("a18_mod_ohne"), quelle("a18_mod_loeffel"), quelle("a18_mod_zaubern")
+    ruhe = ("idle", "talk", "talk_alt", "ruhe_gemalt")
+
+    def mod_variante(koerper):
+        anims = {}
+        for an in ruhe:
+            a = m.anim(an)
+            opt = {k: v for k, v in a.items() if k not in ("von", "bilder")}
+            anims[an] = ([_kopf_auf(koerper, m.get(an, i), 48) for i in range(a["bilder"])], opt)
+        return anims
+
+    _variante_schreiben("moderwort_ohne_stab", m.W, m.H, mod_variante(ohne))
+    v = mod_variante(loeffel)
+    kopf = m.get("idle", 0)
+    v["zaubern"] = ([_kopf_auf(loeffel, kopf, 48), _kopf_auf(zaubern, kopf, 48)],
+                    {"ms": 120, "schleife": False, "folge": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]})
+    _variante_schreiben("moderwort_kochloeffel", m.W, m.H, v)
+
+    z = bogen("zeldina")
+    stab = quelle("a18_zel_stab")
+    anims = {}
+    for an in ruhe:
+        a = z.anim(an)
+        opt = {k: v for k, v in a.items() if k not in ("von", "bilder")}
+        anims[an] = ([_kopf_auf(stab, z.get(an, i), 56, bis_x=122) for i in range(a["bilder"])], opt)
+    _variante_schreiben("zeldina_stab", z.W, z.H, anims)
+    # stab_fangen endet mit dem Stab vor der Brust (danach übernimmt zeldina_stab), nicht mit leerer Hand
+    z.anim("stab_fangen")["folge"] = [0, 1, 1, 1, 1, 1] + [2] * 10
