@@ -122,24 +122,26 @@ AUFTRAEGE.update({
 
 # Runde 7 (Sebastian 19.12. 16:20/16:24, Rohbilder roh3/ auf dem Austauschzweig, am PC stufe-c-2026-12-19c/)
 AUFTRAEGE.update({
-    "r7_gerd_1": ("welt-4/R2_gerd_winken", "gerd_glueck", "winken", 1,
-                  {"pose": 1, "teile": 2, "ref": ("idle", 0), "streng": True, "masstab": 0.1138}),
     **{f"r7_zeldina_{k}": ("finale/R3_zeldina_abstauben", "zeldina_finale", "abstauben", 1,
                            {"pose": k, "teile": 3, "ref": ("idle", 0)}) for k in (1, 3)},
     "r7_mutti": ("welt-3/R5_mutti_beleidigt", "mutti", "beleidigt", 1, {"ref": ("idle", 0)}),
 })
 
 # Runde 8 (Sebastian 19.12. 17:48, Rohbilder roh4/ auf dem Austauschzweig, am PC stufe-c-2026-12-19d/)
-# Die Läufer berühren sich mit Beinen und Schild: Posen wachsen von den Köpfen aus (x im gespiegelten Bogen).
-KOEPFE_R8 = {"B": (400, 1040, 1720, 2320)}  # R8A (Schild hoch, steife Beine) nicht verwendet
+# Die Läufer berühren sich mit Beinen und Schild: Posen wachsen von den Köpfen aus. R8 schaut schon wie der Stand
+# nach links, also NICHT spiegeln (gespiegelt rannte er im Spiel rückwärts, Sebastian 19.12. 18:39).
+NOTIZBUCH = ("f4ecd4", "d8ccae", "583020", "3e2216")  # Seite, Seitenschatten, Einband, Einbandschatten
+KOEPFE_R8 = {"B": (432, 1032, 1712, 2352)}  # R8A (Schild hoch, steife Beine) nicht verwendet
 AUFTRAEGE.update({
     **{f"r8_rennen_{b.lower()}{k}": (f"welt-4/R8{b}_dr_werbepause_rennen", "dr_werbepause", "rennen", 0,
-                                     {"pose": k, "kerne": KOEPFE_R8[b], "ref": ("idle", 0), "spiegeln": True,
+                                     {"pose": k, "kerne": KOEPFE_R8[b], "ref": ("idle", 0),
                                       "masstab": 0.152})
        for b in "B" for k in (1, 2, 3, 4)},
     "r8_flucht_1": ("welt-4/R9_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
                     {"pose": 1, "kerne": (340, 1980), "ref": ("idle", 0), "masstab": 0.135}),
-    "r8_kommissar": ("welt-4/R6_kommissar_notieren", "kommissar", "notieren", 1, {"ref": ("idle", 0)}),
+    # Seite cremeweiß und Einband rotbraun als eigene Farben, sonst wird die Seite hautfarben (Sebastian 18:39)
+    "r8_kommissar": ("welt-4/R6_kommissar_notieren", "kommissar", "notieren", 1,
+                     {"ref": ("idle", 0), "zusatz": NOTIZBUCH}),
 })
 
 

@@ -121,6 +121,41 @@ def nr_90028():
     Seite, die andere Hand schreibt mit dem Stift."""
     b = bogen("kommissar")
     b.put("notieren", 1, krumen_weg(quelle("r8_kommissar"), 3))
+    _kommissar_buch_im_stand(b)
+
+
+def _kommissar_buch_im_stand(b):
+    """Runde 9 (Sebastian 19.12. 18:39 „im Stand/Anfangsbild hat er noch nicht das neue Notizbuch in der Hand“): Das
+    zugeklappte Buch in der unteren Hand war in Mantelbeige gemalt. In jedem Bild, in dem dieses Buch an derselben
+    Stelle steht (Stand, Atmen, Reden, Anfangsbilder), bekommt es die Farben des neuen Buchs: rotbrauner Einband,
+    cremefarbene Seitenkante. Gesucht wird das Muster aus dem Stand mit bis zu 2 px Versatz."""
+    ref = b.get("idle", 0)
+    y0, y1, x0, x1 = 63, 72, 64, 78
+    beige = {(0xB2, 0x9C, 0x84): (0x58, 0x30, 0x20), (0xA3, 0x90, 0x7E): (0x3E, 0x22, 0x16),
+             (0x8D, 0x7C, 0x71): (0x3E, 0x22, 0x16), (0xC3, 0xAB, 0x9D): (0xF4, 0xEC, 0xD4)}
+
+    def maske(c, dy, dx):
+        m = np.zeros((y1 - y0, x1 - x0), bool)
+        for f in beige:
+            m |= np.all(c[y0 + dy:y1 + dy, x0 + dx:x1 + dx, :3] == f, -1)
+        return m
+
+    muster = maske(ref, 0, 0)
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if (a["von"] + i) in gesehen:
+                continue
+            gesehen.add(a["von"] + i)
+            c = b.get(an, i)
+            treffer = [(int((maske(c, dy, dx) & muster).sum()), dy, dx) for dy in range(-2, 3) for dx in range(-2, 3)]
+            n, dy, dx = max(treffer)
+            if n < 0.85 * muster.sum():
+                continue
+            box = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+            for alt_f, neu_f in beige.items():
+                box[muster & np.all(box[..., :3] == alt_f, -1)] = (*neu_f, 255)
+            b.put(an, i, c)
 
 
 def nr_1310():
@@ -365,72 +400,75 @@ def nr_1304():
 
 
 def nr_1241():
-    """Gerd Glück winken. Runde 7 (Sebastian 19.12. „die Farbe ist nicht sauber abgegrenzt, beim Ärmel fehlt welche,
-    beim Winken komplett unpassend“): Die eingefärbten Pailletten aus Runde 6 bleiben weg. Das Winkbild ist neu gemalt
-    (Gemini R2 Pose 1: Jacke in der Paillettenstruktur des Stands auch am Winkarm, Mikrofon und Etikett in der anderen
-    Hand), freigestellt mit strengem Magenta-Schlüssel, weil helle Pailletten sonst als Hintergrund wegfallen; Sohle
-    auf der Höhe des Stands. Das zweite gemalte Winkbild hatte andere Körpermaße (Kopf und Schultern größer); für den
-    Winkschlag wird stattdessen die Hand über dem Handgelenk geschert, oben bis 7 px zum Kopf hin."""
+    """Gerd Glück winken. Runde 9 (Sebastian 19.12. 18:39: Gesicht verliert Konturen, Winkhand unsauber, Ärmelfarbe
+    unsauber, Freistellung in allen Runden nicht bearbeitet): Die Gemini-Fassungen (Runden 4–8) waren eine andere
+    Zeichnung (Dreiviertelansicht, größerer Kopf, violetter Saum vom Freistellen). Jetzt bleibt die ganze Figur der
+    Stand (Gesicht, Jacke, Mikrofon, Konturen unverändert). Neu ist nur der ferne Arm hinter dem Körper: Oberarm
+    unter dem Kinn nach vorn, Unterarm hoch, Ärmel in der Paillettenstruktur der Stand-Jacke mit der Stand-Kontur
+    262B44, offene Hand in Hautfarbe und Kontur wie die Mikrofonhand. Bild 2 kippt die Finger 2 px zum Kopf."""
     b = bogen("gerd_glueck")
     st = b.get("idle", 0)
-    unten = int(np.nonzero(st[..., 3].any(1))[0].max())
-    c = krumen_weg(quelle("r7_gerd_1"), 3)
-    u = int(np.nonzero(c[..., 3].any(1))[0].max())
-    c = _verschoben(c, 0, unten - u)
-    # Runde 8 (Sebastian 19.12. 17:48 „der linke Ärmel beim Winken hat immer noch keine Jackenfarbe, das Gesicht
-    # kriegt eine graue Maske, nicht richtig freigestellt“): Gemini hatte den Unterarm-Ärmel in Hintergrund-Magenta
-    # gemalt, er war nach dem Freistellen ein Loch. Das Loch (von der Kontur umschlossen) bekommt die Paillettenstruktur
-    # aus einem reinen Jackenstück des Stands. Violetter Saum am Rand weg, einzelne violette Pixel im Gesicht in die
-    # Nachbarfarbe; graue Doppelkonturen im Kopf (oberhalb der Schulter) werden Haut bzw. dunkle Kontur.
-    def lila_(c):
-        r, g, bl = (c[..., k].astype(int) for k in range(3))
-        return (bl - g > 60) & (r - g > 40) & (c[..., 3] > 0)
+    b.put("winken", 1, _gerd_winkarm(st, 0))
+    b.put("winken", 2, _gerd_winkarm(st, 2))
 
-    m = c[..., 3] > 0
-    loch = ndimage.binary_fill_holes(m) & ~m
-    ys, xs = np.nonzero(loch)
-    c[ys, xs] = st[92 + ys % 14, 66 + xs % 14]          # Stand Zeilen 92–105, x 66–79: nur Jacke
-    for _ in range(2):
-        li = lila_(c)
-        nb = ndimage.convolve(li.astype(int), np.ones((3, 3), int), mode="constant") - li
-        c[li & ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool)) & (nb <= 4)] = 0
-    li = lila_(c)
-    nb = ndimage.convolve(li.astype(int), np.ones((3, 3), int), mode="constant") - li
-    for y, x in zip(*np.nonzero(li & (nb <= 1))):
-        nn = [tuple(c[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
-              if (yy, xx) != (y, x) and 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]
-              and c[yy, xx, 3] and not li[yy, xx]]
-        if nn:
-            c[y, x] = max(set(nn), key=nn.count)
-    haut = farbe(c, (0xEC, 0xB4, 0x98))
-    grau = farbe(c, (0x3E, 0x27, 0x31)) | farbe(c, (0x41, 0x47, 0x59)) | farbe(c, (0x73, 0x6F, 0x82))
-    grau[52:] = False
-    hn = ndimage.convolve(haut.astype(int), np.ones((3, 3), int), mode="constant")
-    c[grau & (hn >= 4)] = (0xEC, 0xB4, 0x98, 255)
-    c[grau & (hn < 4)] = (16, 17, 23, 255)
-    # Winkhand: Gemini hatte die Finger blaugrau ausgemalt. Innen Haut bzw. Hautschatten, am Rand dunkle Kontur.
-    dk = np.zeros(haut.shape, bool)
-    for hx in ((0x26, 0x2B, 0x44), (0x1B, 0x19, 0x20), (0x17, 0x03, 0x20), (0x18, 0x14, 0x25)):
-        dk |= farbe(c, hx)
-    dk[40:] = False
-    dk[:, :100] = False
-    haut = farbe(c, (0xEC, 0xB4, 0x98))
-    hn = ndimage.convolve(haut.astype(int), np.ones((3, 3), int), mode="constant")
-    rand = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
-    c[dk & (hn >= 4) & ~rand] = (0xEC, 0xB4, 0x98, 255)
-    c[dk & (hn >= 2) & (hn < 4) & ~rand] = (0xB6, 0x7F, 0x76, 255)
-    c[dk & (rand | (hn < 2))] = (0x10, 0x11, 0x17, 255)
-    b.put("winken", 1, c)
-    m = c[..., 3] > 0
-    hand_y = np.nonzero(m[:, 100:128].any(1))[0]
-    oben = int(hand_y.min())
-    gelenk = oben + 21
-    k = c.copy()
-    k[oben:gelenk, 100:128] = 0
-    for y in range(oben, gelenk):
-        d = int(round((gelenk - y) * 0.35))
-        k[y, 100 - d:128 - d][c[y, 100:128, 3] > 0] = c[y, 100:128][c[y, 100:128, 3] > 0]
-    b.put("winken", 2, k)
+
+_GERD_RAND = (0x26, 0x2B, 0x44, 255)
+_GERD_HAUT = (0xEC, 0xB4, 0x98, 255)
+_GERD_SCHATTEN = (0xB6, 0x7F, 0x76, 255)
+
+
+def _gerd_hand():
+    """Offene Winkhand 14 × 15 px: vier Finger (Mittelfinger am längsten), Daumen links, Handgelenk unten."""
+    h = np.zeros((15, 14, 4), np.uint8)
+    for sx, t in ((4, 2), (6, 0), (8, 1), (10, 3)):
+        if t > 0:
+            h[t - 1, sx] = _GERD_RAND
+        h[t:8, sx] = _GERD_HAUT
+        for y in range(t, 7):
+            for x in (sx - 1, sx + 1):
+                if h[y, x, 3] == 0:
+                    h[y, x] = _GERD_RAND
+    h[0, 5] = h[0, 7] = _GERD_RAND
+    h[7:13, 3:12] = _GERD_HAUT
+    h[7:13, 12] = _GERD_RAND
+    h[9:13, 2] = _GERD_RAND
+    h[8:12, 11] = _GERD_SCHATTEN
+    for y, x in ((5, 1), (6, 1), (7, 2), (8, 2), (6, 2)):
+        h[y, x] = _GERD_HAUT
+    for y, x in ((4, 1), (5, 0), (6, 0), (7, 1), (8, 1), (5, 2), (4, 2), (4, 3), (5, 3), (6, 3)):
+        h[y, x] = _GERD_RAND
+    h[13, 2:13] = _GERD_RAND
+    h[13, 5:10] = _GERD_SCHATTEN
+    h[14, 4:11] = _GERD_RAND
+    return h
+
+
+def _gerd_winkarm(st, kipp):
+    hh, ww = st.shape[:2]
+    yy, xx = np.mgrid[:hh, :ww]
+    schulter, ell, gelenk = (80, 52), (103, 55), (110, 38)
+    arm = np.zeros((hh, ww), bool)
+    for (x0, y0), (x1, y1), r in ((schulter, ell, 4.6), (ell, gelenk, 4.1)):
+        for t in np.linspace(0, 1, 2 * max(abs(x1 - x0), abs(y1 - y0)) + 1):
+            arm |= (xx - (x0 + (x1 - x0) * t)) ** 2 + (yy - (y0 + (y1 - y0) * t)) ** 2 <= r * r
+    o = np.zeros_like(st)
+    ys, xs = np.nonzero(arm)
+    o[ys, xs] = st[92 + ys % 14, 66 + xs % 14]          # Stand Zeilen 92–105, x 66–79: nur Jacke
+    o[arm & ndimage.binary_dilation(~arm)] = _GERD_RAND
+    h = _gerd_hand()
+    if kipp:
+        k = np.zeros_like(h)
+        for y in range(15):
+            d = int(round(max(0, 9 - y) * kipp / 9))
+            k[y, :14 - d] = h[y, d:]
+        h = k
+    y0, x0 = gelenk[1] - 13, gelenk[0] - 7
+    m = h[..., 3] > 0
+    o[y0:y0 + 15, x0:x0 + 14][m] = h[m]
+    c = st.copy()
+    hinten = (o[..., 3] > 0) & (st[..., 3] == 0)          # ferner Arm: nur wo der Stand leer ist
+    c[hinten] = o[hinten]
+    return c
 
 
 def nr_1307():
@@ -547,11 +585,12 @@ def nr_90026():
     # Runde 7: gemalter Rennzyklus Gemini R1. Runde 8 (Sebastian 19.12. 17:48 „hier fehlt das Megafon, es sollte
     # langsamer sein, die Arme schwingen nicht mit“): neu aus Gemini R8B (vier Posen, Megafon immer vor dem Mund,
     # Schild in der anderen Hand an der Hüfte, schwingt von hinten nach vorn). R8A hielt das Schild hoch und hatte
-    # steife Beine, deshalb nur Bogen B. Reihenfolge: Aufsetzen mit gestrecktem Vorderbein (B4), Standbein unter
-    # dem Körper (B3), Knie vorn hoch (B2), Landen (B1). Alle vier im selben Maßstab (0,152, Läufer so groß wie
+    # steife Beine, deshalb nur Bogen B. Reihenfolge wie im Bogen: Aufsetzen mit gestrecktem Vorderbein, Standbein unter
+    # dem Körper, Knie vorn hoch, Landen. Der Bogen schaut wie der Stand nach links, deshalb ungespiegelt (Runde 8
+    # war gespiegelt eingebaut und rannte im Spiel rückwärts). Alle vier im selben Maßstab (0,152, Läufer so groß wie
     # der Stand), Kopf auf der x-Lage des Stands, Sohle auf der Standlinie. 150 ms je Bild statt 110; damit die
     # Beine bei 330 px/s im Takt bleiben, steht schritt in tools/schritt.py auf 200.
-    folge = ["b4", "b3", "b2", "b1"]
+    folge = ["b1", "b2", "b3", "b4"]
     bilder = b.anim("rennen")["bilder"]
     for i, n in enumerate(folge):
         p = quelle(f"r8_rennen_{n}")

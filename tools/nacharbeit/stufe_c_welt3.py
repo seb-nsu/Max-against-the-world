@@ -594,6 +594,18 @@ def _ente_watscheln(b):
     koerper = ref.copy()
     koerper[96:] = 0
     koerper[92:96, 36:] = 0
+    # Runde 9 (Sebastian 18:39 „der linke Ärmel wirkt abgeschnitten“): Unter dem Ärmel stand in Bild 0 der gehobene
+    # Schuh, deshalb wurde der Ärmel unten gerade abgeschnitten. Ärmelende und gelbe Hand aus dem Stand (ohne das
+    # Bein darunter, x 35–39 ab Zeile 93).
+    # Der Pullover steht im Stand etwas anders: Versatz aus dem Vergleich der Zeilen darüber.
+    st = b.get("idle", 0)
+    oben = ref[72:86, 24:52].astype(int)
+    _, dy, dx = min((int(np.abs(st[72 - y:86 - y, 24 - x:52 - x].astype(int) - oben).sum()), y, x)
+                    for y in range(-3, 4) for x in range(-5, 6))
+    aermel = st[84 - dy:96 - dy, 30 - dx:52 - dx].copy()
+    aermel[9:, 5 - dx:10 - dx] = 0                       # Bein des Stands unter der Hand weg
+    k = koerper[84:96, 30:52]
+    k[...] = np.where(aermel[..., 3:4] > 0, aermel, np.where(np.arange(12)[:, None, None] >= 8, 0, k))
 
     def dunkel(c):
         c = c.copy()
@@ -623,24 +635,25 @@ def _ente_watscheln(b):
 
     def bild(nah, fern, tief):
         o = np.zeros_like(ref)
-        fuss(o, 38, *fern, True)
-        fuss(o, 25, *nah, False)
+        fuss(o, 37, *fern, True)
+        fuss(o, 28, *nah, False)
         k = _verschoben(koerper, 0, tief)
         m = k[..., 3] > 0
         o[m] = k[m]
         return o
 
-    # Runde 8 (Sebastian 19.12. 17:48 „langsamer, der rechte Fuß wird mitgeschleift“): Mit vier Bildern war das
-    # Spielbein nur in einem Bild 3 px gehoben und wirkte geschleift. Jetzt acht Bilder: jeder Fuß steht vier Bilder
-    # und wandert dabei je 4 px zurück, dann schwingt er vier Bilder deutlich gehoben (bis 5 px, Spitze hoch) nach
-    # vorn. Fernes Bein um vier Bilder versetzt, 8 px weiter vorn. Rumpf sinkt 1 px, wenn ein Fuß Last aufnimmt.
-    bahn = [("flach", 39, 0), ("flach", 35, 0), ("flach", 31, 0), ("flach", 27, 0),
-            ("hoch", 28, 2), ("hoch", 32, 5), ("hoch", 36, 5), ("hoch", 40, 2)]
+    # Runde 8/9 (Sebastian 19.12. 17:48 und 18:39 „der rechte Fuß hört vor dem Aufsetzen auf, die Beine wirken
+    # schräg angesetzt“): Die Hüften sitzen jetzt wie im Stand (nah x 28, fern x 37), die Füße pendeln mittig darunter,
+    # die Beine stehen fast senkrecht. Jeder Fuß steht vier Bilder und wandert je 4 px zurück (34 → 22), dann
+    # schwingt er in vier Bildern gleichmäßig (je 2–3 px) und 2–3 px gehoben nach vorn (erst flach, zum Aufsetzen Spitze hoch) und setzt im nächsten Bild genau dort
+    # auf, wo er hinkam (vorher sprang er 3 px zurück). Fernes Bein vier Bilder versetzt.
+    bahn = [("flach", 34, 0), ("flach", 30, 0), ("flach", 26, 0), ("flach", 22, 0),
+            ("flach", 24, 2), ("flach", 27, 3), ("hoch", 29, 3), ("hoch", 32, 2)]
     neu = []
     for i in range(8):
         nah = bahn[i]
         art, x, hub = bahn[(i + 4) % 8]
-        neu.append(bild(nah, (art, x + 8, hub), 1 if i in (1, 5) else 0))
+        neu.append(bild(nah, (art, x + 9, hub), 1 if i in (1, 5) else 0))
     assert h > 109
     if b.anim(an)["bilder"] < 8:
         anhaengen(b, an, [np.zeros_like(ref)] * (8 - b.anim(an)["bilder"]))
@@ -780,9 +793,13 @@ def nr_1119():
         # Pantoffel), also hing an jedem Bein ein Paar. Jetzt nur der vordere Pantoffel ohne Hautfarbe. Ein Hosenbein
         # ist im Stand 15–16 px breit, das Rig malte jedes Bein so breit wie beide zusammen (24 px).
         "dicke_ober": 16, "dicke_unter": 15, "dicke_saum": 15,
-        "schuh": {"zeilen": [192, 210], "spalten": [62, 92], "gelenk": [68, 196]},
-        "schuh_farben": [[225, 130, 171], [176, 83, 139], [37, 3, 15], [18, 3, 3], [189, 135, 141], [31, 7, 5],
-                         [52, 8, 37]]})
+        # Runde 9 (Sebastian 18:39 „die Schuhe sind immer noch schlimm“): Der Ausschnitt ohne Hautfarbe zerriss den
+        # Pantoffel (offene Ferse fehlte, Reste wirkten wie ein zweiter Schuh). Im Stand ist es EIN Fuß: Ferse in
+        # Haut, rosa Pantoffel davor, Sohle darunter (x 52–89, y 194–209). Jetzt der ganze Fuß mit Kontur, Gelenk an
+        # der Hosenmitte über der Ferse.
+        "schuh": {"zeilen": [194, 210], "spalten": [52, 90], "gelenk": [61, 197]},
+        "schuh_farben": [[225, 130, 171], [38, 43, 68], [244, 188, 161], [176, 83, 139], [37, 3, 15], [18, 3, 3],
+                         [189, 135, 141], [31, 7, 5], [52, 8, 37]]})
 
 
 def nr_90027():
