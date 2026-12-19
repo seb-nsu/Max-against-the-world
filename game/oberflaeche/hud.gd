@@ -205,20 +205,27 @@ class _HotspotPunkte extends Control:
 		# dem Bild. Jetzt: am Rand eingerückt, Porträts und Pfote oben ausgespart, und bei
 		# Überschneidung mit einem schon gesetzten Namen eine Zeile tiefer (oder höher) gesetzt.
 		var belegt: Array[Rect2] = [Rect2(0, 0, 108, 52), Rect2(584, 0, 56, 52)]
+		var ziele: Array = []
 		for c in get_tree().get_nodes_in_group("PopochiuClickable"):
 			if c is PopochiuClickable and c.is_visible_in_tree() and c.clickable and c != C.player:
-				var p: Vector2 = xf * Controller.punkt(c)
-				draw_circle(p, 2.5, Color(0.15, 0.17, 0.27))
-				draw_circle(p, 1.5, Color(0.99, 0.9, 0.38))
-				if namen and schrift and not c.description.is_empty():
-					var text := tr(c.description)
-					var breite := schrift.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse).x
-					var ort := HotspotNamen.platz(p, Vector2(breite, hoehe), size, belegt)
-					belegt.append(Rect2(ort - Vector2(0, hoehe), Vector2(breite, hoehe)).grow(1))
-					draw_string_outline(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse, 3,
-						Color(0.09, 0.08, 0.15))
-					draw_string(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse,
-						Color(0.99, 0.9, 0.38))
+				ziele.append(c)
+		# ChatGPT-Prüfung 19.12., 8.4: Kein Name liegt auf dem Punkt eines anderen Objekts, sonst
+		# sieht man bei dicht stehenden Dingen (Keller-Gerümpel) nicht, welcher Name zu welchem Punkt gehört.
+		for c in ziele:
+			belegt.append(Rect2(xf * Controller.punkt(c) - Vector2(3, 3), Vector2(6, 6)))
+		for c in ziele:
+			var p: Vector2 = xf * Controller.punkt(c)
+			draw_circle(p, 2.5, Color(0.15, 0.17, 0.27))
+			draw_circle(p, 1.5, Color(0.99, 0.9, 0.38))
+			if namen and schrift and not c.description.is_empty():
+				var text := tr(c.description)
+				var breite := schrift.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse).x
+				var ort := HotspotNamen.platz(p, Vector2(breite, hoehe), size, belegt)
+				belegt.append(Rect2(ort - Vector2(0, hoehe), Vector2(breite, hoehe)).grow(1))
+				draw_string_outline(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse, 3,
+					Color(0.09, 0.08, 0.15))
+				draw_string(schrift, ort, text, HORIZONTAL_ALIGNMENT_LEFT, -1, groesse,
+					Color(0.99, 0.9, 0.38))
 
 
 ## Lage eines Hotspot-Namens (Grundlinie links), getrennt, damit ein Test sie prüfen kann.

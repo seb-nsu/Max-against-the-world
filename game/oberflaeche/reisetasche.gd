@@ -110,6 +110,12 @@ func _aufbauen() -> void:
 	var mehr := (zeilen() - 1) * ABSTAND
 	_panel.size.y = PANEL_HOEHE + mehr
 	_name.position.y = 184 + mehr
+	# Pixels und Max' Blasen unter dem Fenster halten, auch mit großer Schrift (ChatGPT-Prüfung 19.12., 8.3)
+	Spiel.blase_ab_y = _panel.position.y + _panel.size.y + 2.0
+
+
+func _exit_tree() -> void:
+	Spiel.blase_ab_y = 0.0
 
 
 ## Zeilen der Auslage (mindestens eine).
@@ -173,4 +179,5 @@ func _feld_klick(event: InputEvent, sn: String) -> void:
 func _fertig() -> void:
 	if tasche.beschaeftigt:
 		return
+	Spiel.blase_ab_y = 0.0
 	geschlossen.emit()

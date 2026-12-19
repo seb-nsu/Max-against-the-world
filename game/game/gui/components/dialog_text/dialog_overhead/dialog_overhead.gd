@@ -21,6 +21,11 @@ func _modify_size(msg: String, target_position: Vector2) -> void:
 		rich_text_label.position.y = limit_margin
 	elif rich_text_label.position.y + rich_text_label.size.y > _y_limit:
 		rich_text_label.position.y = _y_limit - limit_margin - rich_text_label.size.y
+	# Ein Fenster im oberen Bildteil (Reisetasche) gibt eine Untergrenze vor: Die Blase rutscht darunter,
+	# statt die Felder zu verdecken (ChatGPT-Prüfung 19.12., 8.3: große Schrift)
+	var ab_y: float = Spiel.blase_ab_y
+	if ab_y > 0.0 and rich_text_label.position.y < ab_y:
+		rich_text_label.position.y = minf(ab_y, _y_limit - limit_margin - rich_text_label.size.y)
 
 
 func _set_default_label_size(lbl: Label) -> void:
