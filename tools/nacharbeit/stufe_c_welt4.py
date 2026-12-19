@@ -438,6 +438,12 @@ def nr_1241():
         lila = d & (c[..., 3] > 0) & (f[..., 2] > f[..., 1] + 40) & (f[..., 0] > 70)
         haut = np.all(c[..., :3] == _GERD_HAUT[:3], -1) | np.all(c[..., :3] == _GERD_SCHATTEN[:3], -1)
         c[lila & ndimage.binary_dilation(haut, np.ones((3, 3), bool)), :3] = rf
+        # Sebastian 22:15: Grinsen aus dem GIF, Augen aus dem Stand. Auge immer wie im Stand; wo das GIF grinst
+        # (Zähne sichtbar), der ganze Mundbereich aus dem GIF.
+        c[22:30, 82:93] = st[22:30, 82:93]
+        mund = q[i][30:41, 78:94]
+        if ((mund[..., 0] > 220) & (mund[..., 1] > 220) & (mund[..., 3] > 0)).sum() >= 3:
+            c[30:41, 78:94] = np.where(mund[..., 3:4] > 0, mund, st[30:41, 78:94])
         bleibt = d & (q[i][..., 3] == 0) & (st[..., 3] > 0)
         c[bleibt] = st[bleibt]
         neu.append(gif.saum(c, rf, ndimage.binary_dilation((c != st).any(-1))))
