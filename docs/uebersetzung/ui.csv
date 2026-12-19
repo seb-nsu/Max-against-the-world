@@ -475,6 +475,8 @@ UI_OPT_SPRECHERNAME,Sprechername vor der Blase,Show speaker names
 UI_OPT_BLASEN_HINTERGRUND,Hintergrund der Sprechblasen,Speech bubble background
 UI_OPT_RHYTHMUS_UEBERSPRINGEN,Rhythmus-Minispiel überspringen,Skip rhythm minigame
 UI_OPT_RHYTHMUS_UEBERSPRINGEN_HILFE,Der Zombie-Tanz in Welt 4 gilt sofort als geschafft.,The zombie dance in World 4 counts as won straight away.
+UI_OPT_HINWEISE_SOFORT,Hinweise ohne Wartezeit,Hints without waiting
+UI_OPT_HINWEISE_SOFORT_HILFE,Die Pfote gibt den nächsten Hinweis sofort statt erst nach 30 und 60 Sekunden.,The paw gives the next hint straight away instead of after 30 and 60 seconds.
 UI_OPT_KOMMT_NOCH,kommt noch,coming later
 UI_OPT_TASTE_DRUECKEN,Taste drücken …,Press a key …
 UI_OPT_MAUS_GEHT_IMMER,Mit der Maus geht alles auch ohne Tasten.,Everything also works with the mouse alone.

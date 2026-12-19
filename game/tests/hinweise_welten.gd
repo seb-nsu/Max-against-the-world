@@ -171,6 +171,12 @@ func _durchlauf() -> void:
 	_pruefe(not _gesagt("W4_HINT_PIX_0030"), "Welt 4, erster Klick: nicht die Komplettlösung")
 	_pruefe(H.stufe("R1") == 1 and H.stufe("R1", "welt-2") == 3, "Stufen je Welt getrennt")
 	_pruefe(int(Z.stufe3_zaehler.get("welt-4", 0)) == 0, "Welt 4: keine Stufe 3 gezählt")
+	# Optionen „Hinweise ohne Wartezeit“ (ChatGPT-Prüfung 19.12., D1): Stufe 2 sofort, ohne Schalter erst nach 30 s
+	_pruefe(not H.naechste_stufe_bereit("R1"), "Welt 4: Stufe 2 wartet ohne Schalter")
+	var einst := root.get_node("Einstellungen")
+	einst.setze("hinweise_sofort", true)
+	_pruefe(H.naechste_stufe_bereit("R1"), "Hinweise ohne Wartezeit: Stufe 2 sofort bereit")
+	einst.setze("hinweise_sofort", false)
 
 	# Speichern und Laden behalten die Stufen je Welt; alte Schlüssel ohne Abschnitt verfallen.
 	var stand: Dictionary = Z.speichern()

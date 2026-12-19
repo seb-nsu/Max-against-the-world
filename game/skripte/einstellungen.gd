@@ -62,6 +62,7 @@ const STANDARD := {
 	sprechername = false,  # Name vor der Sprechblase auch ohne Farbenblind-Hilfe (Prüffund 1418)
 	blasen_hintergrund = 0,  # Deckkraft des dunklen Kastens hinter Sprechblasen, 0 = keiner
 	rhythmus_ueberspringen = false,  # Zombie-Tanz gilt sofort als geschafft (Flimmer schaltet ab)
+	hinweise_sofort = false,  # Hilfe-Pfote ohne Wartezeit zwischen den Stufen (ChatGPT-Prüfung 19.12., D1)
 	brabbel = true,  # Brabbel-Laute statt Stille, solange es keine Stimmdateien gibt (P4)
 	platzhalter_klang = true,  # erzeugte Töne für Geräusche und Jingles ohne Datei
 	steuerung_hinweis = true,  # Steuerungshilfe nach dem Einstieg (U5, oberflaeche/steuerung_hinweis.gd)

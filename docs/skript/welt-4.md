@@ -621,11 +621,11 @@ In der Halle hängt die Lichterkette mit Buchstaben; auf der anderen Seite sitzt
 | W4\_HALL\_MAX\_0190 | Max | A-L-L-E-S O-K B-E-I D-I-R. | Nachricht 5 |
 | W4\_HALL\_OPA\_0200 | Opa (Lichterkette) | ALLES BEREIT. NUR NOCH VIER DINGE. ALSO EINS. DU BIST DAS EINE. | Birnen flackern |
 | W4\_HALL\_MAX\_0210 | Max | Ich bin das eine. Das klingt entweder total rührend oder wie eine Drohung, und bei Opa ist beides drin. |  |
-| W4\_HALL\_MAX\_0220 | Max | B-I-S S-P-A-E-T-E-R. | Nachricht 6, beendet das Gespräch |
+| W4\_HALL\_MAX\_0220 | Max | B-I-S S-P-A-E-T-E-R. | Nachricht 6, wählbar nach Nachricht 2 und 3, beendet das Gespräch und löst R7; 1, 4 und 5 bleiben danach wählbar |
 | W4\_HALL\_OPA\_0230 | Opa (Lichterkette) | VORHEIZEN. | ein Wort, dann Dunkelheit |
 | W4\_HALL\_MAX\_0240 | Max | Vorheizen. Er heizt irgendwas vor: eine Maschine, die Welt oder mich. Jedenfalls hat der Weltuntergang jetzt einen Vorlauf. | ins Notizbuch: VORHEIZEN |
 | W4\_HALL\_PIX\_0250 | Pixel | Vorheizen. Hm. // Ich hatte gehofft, ich irre mich. Ich irre mich nie, aber gehofft hatte ich es. // Ich sage nichts. Ich bin ein Grab, ein flauschiges. | Kaskade; Pixel-Andeutung |
-| W4\_HALL\_MAX\_0260 | Max | Die Kette ist still. Er hat aufgelegt, also, ausgeknipst. | Benutzen: Lichterkette nach R7 |
+| W4\_HALL\_MAX\_0260 | Max | Die Kette ist still. Er hat aufgelegt, also, ausgeknipst. | Benutzen: Lichterkette nach R7, wenn alle Nachrichten gehört sind |
 | W4\_HALL\_MAX\_0270 | Max | Große Treppe, Spinnweben als Geländer. Oben brennt kein Licht. Die Treppe ist nur da, damit jemand langsam runterkommen kann. | Ansehen: Treppe nach oben |
 | W4\_HALL\_MAX\_0275 | Max | Auf der dritten Stufe sitzt ein Geist und macht gar nichts. Er sitzt da einfach rum, als Stimmungsdeko. | Ansehen: Treppe nach oben, zweites Mal |
 | W4\_HALL\_MAX\_0280 | Max | Die Stufen knarren nicht mal. Sie seufzen. | Benutzen: Treppe nach oben |

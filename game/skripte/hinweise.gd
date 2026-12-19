@@ -115,7 +115,8 @@ func naechste_stufe_bereit(schritt: String) -> bool:
 	var s := stufe(schritt)
 	if s >= 3:
 		return false
-	if s == 0:
+	# Optionen, Barrierefreiheit: „Hinweise ohne Wartezeit“ (ChatGPT-Prüfung 19.12., D1)
+	if s == 0 or Einstellungen.wert("hinweise_sofort"):
 		return true
 	var seit: float = Zustand.spielzeit - float(Zustand.hinweis_zeit.get(schluessel(schritt), 0.0))
 	return seit >= wartezeit[s + 1]
