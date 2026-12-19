@@ -582,8 +582,9 @@ def _verschoben(c, dx, dy):
 def _ente_watscheln(b):
     """Max-Ente watscheln. Runden 6–10 (Schuhe aus dem Stand an gezeichneten Beinen) passten nicht an den Körper.
     Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Beine und Schuhe aus Sebastians
-    Gemini-GIF (quellen/stufe_c/r11_ente_watscheln.png, GIF-Bilder 2–10 = ein ganzer Schritt, gif_einpassen.py).
-    Ab Zeile 95 (unter dem Pulloversaum) das GIF, darüber der Stand; Außenkante in der Konturfarbe. 130 ms."""
+    Gemini-GIF (quellen/stufe_c/r11_ente_watscheln.png, gif_einpassen.py). Ab Zeile 93 (unter dem Pulloversaum)
+    das GIF, darüber der Stand; Außenkante in der Konturfarbe. Sebastian 21:20 „es hört mitten im Gang auf“: 9 Bilder
+    waren kein ganzer Zyklus, jetzt alle 30 GIF-Bilder wie im GIF (das sich nahtlos wiederholt), 100 ms."""
     an = "watscheln"
     st = b.get("idle", 0)
     rf = gif.randfarbe(st)
@@ -599,7 +600,7 @@ def _ente_watscheln(b):
     for i, c in enumerate(neu):
         b.put(an, i, c)
     b.anim(an)["folge"] = list(range(len(neu)))
-    b.anim(an)["ms"] = 130
+    b.anim(an)["ms"] = 100
 
 def nr_1130():
     """Herr Vier schale_hinstellen: die Schale bleibt stehen, die Finger ziehen weg (neues Bild nach 2), dann

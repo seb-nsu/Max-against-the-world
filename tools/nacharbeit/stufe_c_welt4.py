@@ -440,6 +440,8 @@ def nr_1241():
         bleibt = d & (q[i][..., 3] == 0) & (st[..., 3] > 0)
         c[bleibt] = st[bleibt]
         neu.append(gif.saum(c, rf, ndimage.binary_dilation((c != st).any(-1))))
+    for k in range(8, 15):                                # GIF-Bilder 12–15 und 21–23: im GIF grinst er
+        neu[k] = _gerd_grinsen(neu[k])
     a = b.anim("winken")
     for i in range(a["bilder"]):
         b.put("winken", i, neu[i])
@@ -448,6 +450,27 @@ def nr_1241():
     a["folge"] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
     a["ms"] = 100
     _gerd_faust(b)
+
+
+def _gerd_grinsen(c):
+    """Runde 11 (Sebastian 19.12. 21:20 „bei Gerd fehlt das Lächeln, die Augen passen nicht“): In den Bildern, in
+    denen er im GIF mit offenem Mund lacht, ein breites Grinsen mit Zahnreihe (x 84–91, y 34–36) und ein lachendes,
+    zugekniffenes Auge (Bogen nach oben statt des halb geschlossenen Lids mit Weiß)."""
+    c = c.copy()
+    haut, dunkel, zahn = (0xEC, 0xB4, 0x98, 255), (0x18, 0x14, 0x25, 255), (0xF3, 0xF5, 0xFA, 255)
+    c[33:38, 84:91] = haut                                # alte Lächellinie
+    c[37, 88:91] = haut
+    c[33, 83] = dunkel
+    c[34, 84:91] = dunkel
+    c[35, 84] = dunkel
+    c[35, 85:91] = zahn
+    c[35, 91] = dunkel
+    c[36, 85:91] = dunkel
+    c[26:29, 85:90] = haut                                # Auge: Bogen nach oben
+    c[24:26, 89] = haut                                   # Lidfalte des Stands (sonst wirkt das Auge wie ein X)
+    for x, y in ((85, 28), (86, 27), (87, 26), (88, 26), (89, 27)):
+        c[y, x] = dunkel
+    return c
 
 
 def _gerd_mund(b):
