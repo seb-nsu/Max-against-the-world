@@ -433,6 +433,11 @@ def nr_1148():
             m = kasten(b.H, b.W, 100, 230, b.W, b.H) & farbe(c, (41, 8, 34))
             c[m] = (31, 13, 24, 255)
             b.put(an, i, c)
+    # Runde 7 (Sebastian 19.12. „Mutti beleidigt: stimmt der Schneebesen noch nicht“): Im gemalten Bild 1 hing der
+    # Besen verschmiert vor der Schürze, der Schaft fehlte. Bild 1 neu (Gemini R5 aus dem Stand: Auge zum Schlitz
+    # verengt, Kopf leicht weggedreht, Besen samt Schaft wie im Stand).
+    b.put("beleidigt", 1, krumen_weg(quelle("r7_mutti"), 3))
+    fest_aus(b, "beleidigt", (1,), 58, 0, 135, 58, von=("idle", 0))
 
 
 def nr_1149():
@@ -573,33 +578,63 @@ def _verschoben(c, dx, dy):
     return o
 
 
-def _ente_watscheln(b, naht=93):
-    """Runde 6 (Sebastian 19.12. „Max Ente: den Gang nochmal überprüfen“): Gesicht und Rumpf wechselten in jedem
-    Bild (Augen offen/halb/zu, Schnabel offen) und sprangen bis 4 px seitlich. Jetzt Kopf und Pullover aus Bild 0
-    für alle Bilder, nur die Beine ab Zeile `naht` aus dem jeweiligen Bild (am Rumpf ausgerichtet), beim Aufsetzen
-    beider Füße 1 px tiefer. Folge: Fuß vorn hoch, beide unten, anderer Fuß hoch, beide unten."""
+def _ente_watscheln(b):
+    """Runde 6/7 (Sebastian 19.12.): Kopf und Pullover aus Bild 0 für alle Bilder (vorher sprangen Gesicht und
+    Rumpf). Runde 7 „der rechte Fuß bleibt immer hinten“: Die gemalten Bilder hatten in beiden Schrittbildern
+    denselben Fuß hinten. Jetzt echter Wechselschritt aus zwei Schuhen von Bild 0 (flach und Spitze hoch):
+    nahes Bein (Hüfte x 25, oben) vorn gehoben / unten durch / hinten aufgesetzt, fernes Bein (Hüfte x 38,
+    etwas dunkler) gegengleich. Beine als gelbe Linie mit Kontur von der Hüfte zum Knöchel, Rumpf beim
+    Aufsetzen 1 px tiefer."""
     an = "watscheln"
     ref = b.get(an, 0)
+    h = ref.shape[0]
+    gelb = np.array([0xDA, 0xAB, 0x49, 255], np.uint8)
+    rand = np.array([0x26, 0x2B, 0x44, 255], np.uint8)
+    schuhe = {"flach": (ref[99:109, 20:37].copy(), (5, 0)), "hoch": (ref[93:105, 36:54].copy(), (3, 1))}
+    koerper = ref.copy()
+    koerper[96:] = 0
+    koerper[92:96, 36:] = 0
 
-    def ausrichten(c):
-        best = None
-        for dx in range(-8, 9):
-            for dy in range(-3, 4):
-                s = _verschoben(c, dx, dy)
-                v = int((np.abs(s[42:88].astype(int) - ref[42:88]).sum(2) > 30).sum())
-                if best is None or v < best[0]:
-                    best = (v, dx, dy)
-        return _verschoben(c, best[1], best[2])
+    def dunkel(c):
+        c = c.copy()
+        c[..., :3] = (c[..., :3].astype(int) * 0.78).astype(np.uint8)
+        return c
 
-    neu = []
-    for k, tief in ((0, 0), (1, 1), (2, 0), (4, 1)):
-        o = ausrichten(b.get(an, k))
-        o[:naht] = 0
-        oben = _verschoben(ref, 0, tief)
-        m = oben[..., 3] > 0
-        m[naht:] = False
-        o[m] = oben[m]
-        neu.append(o)
+    def bein(o, x0, y0, x1, y1, farbe):
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        pkt = [(round(x0 + (x1 - x0) * t / n), round(y0 + (y1 - y0) * t / n)) for t in range(n + 1)]
+        for x, y in pkt:
+            for dx in (-1, 1):
+                if o[y, x + dx, 3] == 0:
+                    o[y, x + dx] = rand
+        for x, y in pkt:
+            o[y, x] = farbe
+
+    def fuss(o, hx, art, fx, hub, fern):
+        spr, (ax, ay) = schuhe[art]
+        farbe = gelb.copy()
+        if fern:
+            spr = dunkel(spr)
+            farbe[:3] = (farbe[:3] * 0.78).astype(np.uint8)
+        x, y = fx - ax, 109 - hub - spr.shape[0]
+        bein(o, hx, 93, fx, y + ay, farbe)
+        m = spr[..., 3] > 0
+        o[y:y + spr.shape[0], x:x + spr.shape[1]][m] = spr[m]
+
+    def bild(nah, fern, tief):
+        o = np.zeros_like(ref)
+        fuss(o, 38, *fern, True)
+        fuss(o, 25, *nah, False)
+        k = _verschoben(koerper, 0, tief)
+        m = k[..., 3] > 0
+        o[m] = k[m]
+        return o
+
+    neu = [bild(("hoch", 41, 3), ("flach", 30, 0), 1),
+           bild(("flach", 27, 0), ("flach", 36, 2), 0),
+           bild(("flach", 21, 0), ("hoch", 44, 3), 1),
+           bild(("flach", 28, 2), ("flach", 36, 0), 0)]
+    assert h > 109
     for i, c in enumerate(neu):
         b.put(an, i, c)
     b.anim(an)["folge"] = [0, 1, 2, 3]
@@ -729,6 +764,32 @@ def nr_1119():
     nach vorn. Neu „zeit_gleich“ im Lauf-Rig: die acht Bilder liegen an den Zeitpunkten, an denen der Standfuß je
     Bild gleich weit (6,4 px) zurückwandert; „knie_schwung“ 0,3 hebt den hinteren Fuß an der Kreuzung ab."""
     rig_gang("klon", "walk", {"zeit_gleich": True, "knie_schwung": 0.3})
+
+
+def nr_90027():
+    """Klon, Gang (Sebastian 19.12. „sieht aus, als ob er 4 Beine hätte“): Die Bügelfalte läuft als dunkle Linie
+    mitten durch jedes Hosenbein, im Gang ergeben zwei Beine so vier Röhren. Dunkle Pixel im Hosenbein, deren
+    Nachbarn links und rechts (2 bzw. 3 px) gleich hell sind, bekommen deren Mittelwert; Konturen zwischen nahem
+    und (abgedunkeltem) fernem Bein bleiben, weil ihre Nachbarn verschieden hell sind."""
+    b = bogen("klon")
+    for i in range(b.anim("walk")["bilder"]):
+        a = b.get("walk", i)
+        o = a.copy()
+        hell = a[..., :3].astype(float) @ [0.3, 0.59, 0.11]
+        da = a[..., 3] > 0
+        for y in range(124, 200):
+            for x in range(3, a.shape[1] - 3):
+                if not da[y, x]:
+                    continue
+                for r in (2, 3):
+                    li, re = x - r, x + r
+                    if not (da[y, li] and da[y, re]):
+                        continue
+                    h1, h2 = hell[y, li], hell[y, re]
+                    if hell[y, x] < 0.72 * min(h1, h2) and abs(h1 - h2) < 0.18 * max(h1, h2):
+                        o[y, x, :3] = (a[y, li, :3].astype(int) + a[y, re, :3]) // 2
+                        break
+        b.put("walk", i, o)
 
 
 

@@ -230,7 +230,31 @@ def nr_1362():
     """Oma, Gang (Nr 1362/1363): Die vordere Schuhspitze wanderte beim Belasten 1 px vor statt zurück, in 3 und 7
     war das Spielbein hinter dem Standbein verschwunden. Neu im Lauf-Rig: „zeit_gleich“ und „knie_schwung“ 0,3;
     danach wie bisher angehoben und gestreckt (Nr 1364)."""
-    rig_gang("oma", "walk", {"zeit_gleich": True, "knie_schwung": 0.3}, nachher=_oma_strecken)
+    rig_gang("oma", "walk", {"zeit_gleich": True, "knie_schwung": 0.3, **_OMA_BEINE}, nachher=_oma_strecken)
+
+
+# Runde 7 (Sebastian 19.12. „Omas Beine sind noch nicht so richtig passend, die Bewegung an sich schon“): Im Stand
+# sind die Beine 11–12 px breit und die Halbschuhe gut 20 px lang, im Gang waren es 8–9 px und 16 px, das ferne
+# Bein wirkte grau. Beine so breit wie im Stand, Halbschuh im Muster so lang und hoch wie im Stand und über dem Bein
+# gezeichnet (schuh_vorn), fernes Bein nur leicht abgedunkelt.
+_OMA_BEINE = {
+    "dicke_ober": 12, "dicke_unter": 11, "dicke_saum": 11, "fern_dunkel": 0.88, "schuh_vorn": True,
+    "schuh_muster": {
+        "zeilen": [
+            "....DDDDD...............",
+            "...DMMMMMDDDD...........",
+            "..DMMMMMMMLLLDDD........",
+            ".DMMMMMMMMMMLLLLDDD.....",
+            "DMMMMMMMMMMMMMMLLLLDD...",
+            "DMMMMMMMMMMMMMMMMMMMMD..",
+            "DMMMMMMMMMMMMMMMMMMMMMD.",
+            "DDMMMMMMMMMMMMMMMMMMMMMD",
+            ".SSSSSSSSSSSSSSSSSSSSSS.",
+        ],
+        "farben": {"L": [128, 86, 66], "M": [96, 60, 50], "D": [58, 32, 28], "S": [30, 16, 14]},
+        "gelenk": [6, 1],
+    },
+}
 
 
 def nr_1366():
@@ -244,10 +268,10 @@ def nr_1366():
 
 
 def nr_90024():
-    """Zeldina abstauben (Sebastian 19.12. „wird nicht klar, was sie da macht“; Erzähler FI_RUF_NAR_0060: „klopft sich
-    den Staub ab“): Die Hand klopft auf das Kleid, bei jedem Klopfen steigen kleine graue Staubwölkchen vom Rock auf
-    (zwei Bilder im Wechsel, Wölkchen jeweils höher und blasser). Der Gemini-Bogen C8 (Staubwedel am Tisch) passt
-    nicht zum Erzählertext und wird nicht verwendet."""
+    """Zeldina abstauben (Erzähler FI_RUF_NAR_0060: „klopft sich den Staub ab“). Runde 7 (Sebastian 19.12. „kannst du
+    den rechten Arm noch etwas als Wischbewegung animieren?“): Die nahe Hand wischt mit flacher Hand über das Kleid,
+    Bauch und Oberschenkel im Wechsel (Gemini R3, Posen 1 und 3; Pose 2 hat den Zauberstab verloren). Beim Wischen am
+    Oberschenkel steigen kleine graue Staubwölkchen auf, jedes Mal etwas höher."""
     b = bogen("zeldina_finale")
     hell, mittel = (214, 214, 218, 255), (168, 168, 178, 255)
 
@@ -257,16 +281,23 @@ def nr_90024():
                 if dx * dx + dy * dy <= r * r + 1 and 0 <= y + dy < b.H and 0 <= x + dx < b.W:
                     c[y + dy, x + dx] = f
 
-    c1 = b.get("abstauben", 1)
-    a = c1.copy()
-    for x, y, r, f in ((77, 108, 2, hell), (81, 103, 1, mittel), (74, 116, 1, hell), (84, 110, 1, mittel)):
-        wolke(a, x, y, r, f)
-    bb = c1.copy()
-    for x, y, r, f in ((79, 100, 2, mittel), (84, 95, 1, mittel), (76, 110, 1, mittel), (87, 104, 1, hell)):
-        wolke(bb, x, y, r, f)
-    ka, kb = anhaengen(b, "abstauben", [a, bb])
-    b.anim("abstauben")["folge"] = [0, 0, 1, ka, kb, 1, ka, kb, 1, ka, kb, 0, 0]
+    st = b.get("abstauben", 0)
 
+    def kopf(c):                               # Gesicht wie im Stand (Gemini änderte Augen und Mund)
+        c = c.copy()
+        c[:58, 40:92] = st[:58, 40:92]
+        return c
+
+    bauch = kopf(krumen_weg(quelle("r7_zeldina_1"), 3))
+    bein = kopf(krumen_weg(quelle("r7_zeldina_3"), 3))
+    a, bb = bein.copy(), bein.copy()           # Wölkchen gleich neben der wischenden Hand am Oberschenkel
+    for x, y, r, f in ((70, 114, 2, hell), (75, 108, 1, mittel), (66, 106, 1, hell)):
+        wolke(a, x, y, r, f)
+    for x, y, r, f in ((72, 104, 2, mittel), (77, 97, 1, mittel), (68, 99, 1, hell)):
+        wolke(bb, x, y, r, f)
+    k_bauch, k_a, k_b = anhaengen(b, "abstauben", [bauch, a, bb])
+    b.anim("abstauben")["folge"] = [0, 0, k_bauch, k_bauch, k_a, k_a, k_bauch, k_bauch, k_b, k_b, k_bauch, k_bauch,
+                                    k_a, k_b, 0, 0]
 
 def nr_90025():
     """Zeldina kuchenteller (Sebastian 19.12. „hat sie den plötzlich in der Hand?“): Sie greift erst nach hinten und

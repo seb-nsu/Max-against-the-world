@@ -191,9 +191,15 @@
   "rennen": {
    "von": 27,
    "bilder": 8,
-   "ms": 45,
+   "ms": 110,
    "schleife": true,
-   "schritt_px": 120
+   "schritt_px": 160,
+   "folge": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "ruhe_gemalt": {
    "von": 35,

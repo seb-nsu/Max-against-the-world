@@ -7,7 +7,7 @@ from scipy import ndimage
 
 from stufe_c import bogen, farbe, krumen_weg, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, einsetzen, zeilen_schieben,  # noqa: F401
-                           farben_maske, breiter, gemini_bild, _kopf_rein)
+                           farben_maske, breiter, gemini_bild, _kopf_rein, _verschoben)
 
 
 def nr_1228():
@@ -110,6 +110,14 @@ def nr_1248():
     b.put("taste_geben", 1, c)
     b.put("taste_geben", 2, quelle("1248_taste_leer"))
     b.anim("taste_geben")["folge"] = [0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 0, 0]
+
+
+def nr_90028():
+    """Kommissar notieren (Sebastian 19.12. „kannst du den Block beim Kommissar nicht anders farbig machen?“): Bild 1
+    war eine größere, andere Zeichnung mit hautfarbenem Block. Neu gemalt (Gemini R4): er schreibt in einen offenen
+    weißen Block mit Linien, Figur so groß wie der Stand. Zugeklappt (Stand, taste_geben) bleibt der Einband dunkel."""
+    b = bogen("kommissar")
+    b.put("notieren", 1, krumen_weg(quelle("r7_kommissar"), 3))
 
 
 def nr_1310():
@@ -354,34 +362,36 @@ def nr_1304():
 
 
 def nr_1241():
-    """Gerd Glück winken: echter Winkschlag (Gemini B13: Hand höher, dann zur Seite geneigt) statt zweier fast
-    gleicher Bilder; das Etikett hängt fest am Ärmel. Kopf mit Grinsen aus den alten Bildern."""
+    """Gerd Glück winken. Runde 7 (Sebastian 19.12. „die Farbe ist nicht sauber abgegrenzt, beim Ärmel fehlt welche,
+    beim Winken komplett unpassend“): Die eingefärbten Pailletten aus Runde 6 bleiben weg. Das Winkbild ist neu gemalt
+    (Gemini R2 Pose 1: Jacke in der Paillettenstruktur des Stands auch am Winkarm, Mikrofon und Etikett in der anderen
+    Hand), freigestellt mit strengem Magenta-Schlüssel, weil helle Pailletten sonst als Hintergrund wegfallen; Sohle
+    auf der Höhe des Stands. Das zweite gemalte Winkbild hatte andere Körpermaße (Kopf und Schultern größer); für den
+    Winkschlag wird stattdessen die Hand über dem Handgelenk geschert, oben bis 7 px zum Kopf hin."""
     b = bogen("gerd_glueck")
-    for i, k in ((1, 2), (2, 3)):
-        b.put("winken", i, _kopf_rein(quelle(f"b1241_winken_{k}"), b.get("winken", i), 48, 98))
-    # Sebastian 19.12.: „die Jacke verfärbt sich“. In den Winkbildern lag die Pailletten-Jacke fast nur auf dem
-    # dunklen Lila. Die Pailletten bekommen dieselbe Farbmischung wie im Stand (Anteile aus dem Stand, festes Muster).
     st = b.get("idle", 0)
-    lila = [(100, 42, 144), (125, 57, 171), (171, 95, 216), (223, 149, 247)]
-    anteil = np.array([farbe(st, f).sum() for f in lila], float)
-    anteil /= anteil.sum()
-    rng = np.random.RandomState(1241)
-    for i in range(1, b.anim("winken")["bilder"]):
-        c = b.get("winken", i)
-        j = np.zeros(c.shape[:2], bool)
-        for f in lila:
-            j |= farbe(c, f)
-        # das Freistellen (Magenta) hatte helle Pailletten als Hintergrund entfernt: Löcher in der Jacke füllen
-        m = c[..., 3] > 0
-        loch = ndimage.binary_fill_holes(ndimage.binary_closing(m, np.ones((3, 3), bool), iterations=2)) & ~m
-        loch[:44] = False                                  # Kopf und Hand unberührt
-        j |= loch
-        # weiches Rauschen statt Einzelpixel: Flecken wie die Glanzstellen im Stand, Anteile wie im Stand
-        feld = ndimage.gaussian_filter(rng.rand(*c.shape[:2]), 0.7)[j]
-        grenzen = np.quantile(feld, np.cumsum(anteil)[:-1])
-        wahl = np.searchsorted(grenzen, feld)
-        c[j] = np.array([(*lila[k], 255) for k in wahl], np.uint8)
-        b.put("winken", i, c)
+    unten = int(np.nonzero(st[..., 3].any(1))[0].max())
+    c = krumen_weg(quelle("r7_gerd_1"), 3)
+    u = int(np.nonzero(c[..., 3].any(1))[0].max())
+    c = _verschoben(c, 0, unten - u)
+    # Magenta-Saum: einzelne Jackenviolett-Pixel am Haar, Gesicht und an der Hand (Freistellkante) weg bzw. dunkel
+    lila = (c[..., 2].astype(int) - c[..., 1] > 60) & (c[..., 0].astype(int) - c[..., 1] > 40) & (c[..., 3] > 0)
+    nachbarn = ndimage.convolve(lila.astype(int), np.ones((3, 3), int), mode="constant") - lila
+    leer = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
+    einzeln = lila & (nachbarn <= 2)
+    c[einzeln & leer] = 0
+    c[einzeln & ~leer] = (38, 43, 68, 255)
+    b.put("winken", 1, c)
+    m = c[..., 3] > 0
+    hand_y = np.nonzero(m[:, 100:128].any(1))[0]
+    oben = int(hand_y.min())
+    gelenk = oben + 21
+    k = c.copy()
+    k[oben:gelenk, 100:128] = 0
+    for y in range(oben, gelenk):
+        d = int(round((gelenk - y) * 0.35))
+        k[y, 100 - d:128 - d][c[y, 100:128, 3] > 0] = c[y, 100:128][c[y, 100:128, 3] > 0]
+    b.put("winken", 2, k)
 
 
 def nr_1307():
@@ -495,14 +505,25 @@ def nr_90026():
         return o
 
     s_unten, s_kopf = lage(stand)
-    posen = [quelle(f"c13_rennen_{k}") for k in (1, 2, 3, 4)]
-    unten = max(lage(p)[0] for p in posen)  # tiefster Fuß auf den Boden, Flugphase bleibt höher
-    dx = int(round(s_kopf - lage(posen[0])[1]))
-    for i, p in enumerate(posen):
-        c = krumen_weg(schieben_(p, dx, s_unten - unten), 3)
-        b.put("rennen", 2 * i, c)
-        b.put("rennen", 2 * i + 1, c)
-    b.anim("rennen")["ms"] = 45
+    # Runde 7 (Sebastian 19.12. „das passt gar nicht, die Beine bewegen sich ja gar nicht korrekt“): In C13 wechselten
+    # Megafon und Schild die Hand und die Beine folgten keinem Zyklus. Neu Gemini R1 (zwei Bögen à 4 Posen, Megafon
+    # immer vorn, Schild hinten), gespiegelt auf die Blickrichtung des Stands, Maßstab so, dass der Läufer so groß
+    # ist wie der Stand. Wechselschritt aus drei Posen: Aufsetzen (B4), Knie hoch in der Flugphase (A3, 4 px über dem
+    # Boden), Aufsetzen mit weit gestrecktem hinterem Bein (B2), wieder Knie hoch. Nicht verwendet: R1A 1/2 (unten
+    # abgeschnitten), A4 (Figur größer gemalt), B1 (Megafon doppelt so groß), B3 (kniet). Kopf auf der x-Lage des
+    # Stands. Zwei aufeinanderfolgende Schrittstellungen (B2, B4) ließen die Füße rutschen.
+    folge = [("b4", 0), ("a3", 4), ("b2", 0), ("a3", 4)]
+    bilder = b.anim("rennen")["bilder"]
+    for i, (n, hoch) in enumerate(folge):
+        p = quelle(f"r7_rennen_{n}")
+        u, kx = lage(p)
+        c = krumen_weg(schieben_(p, int(round(s_kopf - kx)), s_unten - hoch - u), 3)
+        if i < bilder:
+            b.put("rennen", i, c)
+        else:
+            anhaengen(b, "rennen", [c])
+    b.anim("rennen")["folge"] = list(range(len(folge)))
+    b.anim("rennen")["ms"] = 110
     f1 = b.get("gestank_flucht", 1)
     f_unten, f_kopf = lage(f1)
     neu = []

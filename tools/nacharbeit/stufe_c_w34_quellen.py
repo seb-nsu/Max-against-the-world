@@ -95,9 +95,6 @@ AUFTRAEGE = {
     "b1161_geste_2": ("welt-3/B7_schmidt_ohne_brille_geste_bogen_1", "schmidt_ohne_brille", "reden_pose", 0, {"pose": 2, "teile": 3, "ref": ("idle", 0)}),
     "b1200_sprung": ("welt-4/B9_loewe_sprung_krone_bogen_1", "loewe", "sprung_krone", 1, {"pose": 1, "teile": 2}),
     "b1200_landung": ("welt-4/B9_loewe_sprung_krone_bogen_1", "loewe", "sprung_krone", 4, {"pose": 2, "teile": 2, "masstab": 0.1449}),
-    "b1241_winken_1": ("welt-4/B13_gerd_glueck_winken_bogen_1", "gerd_glueck", "winken", 1, {"pose": 1, "teile": 3, "ref": ("idle", 0)}),
-    "b1241_winken_2": ("welt-4/B13_gerd_glueck_winken_bogen_1", "gerd_glueck", "winken", 1, {"pose": 2, "teile": 3, "ref": ("idle", 0)}),
-    "b1241_winken_3": ("welt-4/B13_gerd_glueck_winken_bogen_1", "gerd_glueck", "winken", 1, {"pose": 3, "teile": 3, "ref": ("idle", 0)}),
     "b1307_zapp_3": ("welt-4/B15_zappmann_bogen_1", "zappmann", "arme_ausbreiten", 0, {"pose": 3, "teile": 3, "ref": ("idle", 0)}),
     "1141_schreiben_2": ("welt-3/A16_deckert_bogen_2", "deckert", "notieren", 4, {"pose": 4, "ref": ("idle", 0)}),
 }
@@ -118,12 +115,24 @@ AUFTRAEGE.update({
                          {"pose": k, "teile": 2, "ref": ("laken_werfen", 0)}) for k in (1, 2)},
     "c7_kuchen_greifen": ("finale/C7_zeldina_finale_kuchenteller_greifen", "zeldina_finale", "kuchenteller", 0,
                           {"ref": ("idle", 0)}),
-    **{f"c13_rennen_{k}": ("welt-4/C13_dr_werbepause_rennen_bogen_2", "dr_werbepause", "rennen", 0,
-                           {"pose": k, "teile": 4, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2, 3, 4)},
     **{f"c13_aufstehen_{k}": ("welt-4/C13_dr_werbepause_aufstehen_bogen_1", "dr_werbepause", "gestank_flucht", 1,
                               {"pose": k, "teile": 2, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2)},
     **{f"c9_brille_{k}": ("welt-3/C9_schmidt_brille_ab_bogen_1", "schmidt", "brille_ab", 1,
                           {"pose": k, "teile": 4, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2, 3, 4)},
+})
+
+# Runde 7 (Sebastian 19.12. 16:20/16:24, Rohbilder roh3/ auf dem Austauschzweig, am PC stufe-c-2026-12-19c/)
+AUFTRAEGE.update({
+    **{f"r7_rennen_{b.lower()}{k}": (f"welt-4/R1{b}_dr_werbepause_rennen", "dr_werbepause", "rennen", 0,
+                                     {"pose": k, "teile": 4, "ref": ("idle", 0), "spiegeln": True,
+                                      "masstab": 0.16})
+       for b, k in (("A", 3), ("B", 2), ("B", 4))},
+    "r7_gerd_1": ("welt-4/R2_gerd_winken", "gerd_glueck", "winken", 1,
+                  {"pose": 1, "teile": 2, "ref": ("idle", 0), "streng": True, "masstab": 0.1138}),
+    **{f"r7_zeldina_{k}": ("finale/R3_zeldina_abstauben", "zeldina_finale", "abstauben", 1,
+                           {"pose": k, "teile": 3, "ref": ("idle", 0)}) for k in (1, 3)},
+    "r7_kommissar": ("welt-4/R4_kommissar_notieren", "kommissar", "notieren", 1, {"ref": ("idle", 0)}),
+    "r7_mutti": ("welt-3/R5_mutti_beleidigt", "mutti", "beleidigt", 1, {"ref": ("idle", 0)}),
 })
 
 
