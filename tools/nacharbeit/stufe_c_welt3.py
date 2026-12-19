@@ -580,12 +580,13 @@ def _verschoben(c, dx, dy):
 
 
 def _ente_auge(b):
-    """Sebastian 19.12. 22:15 „das rechte Auge könnte noch bisschen offener sein“: Das Weiß war nur ein schmaler
-    Schlitz (x 33–34 in Zeile 29). Zeile 29 bekommt Weiß bis x 36, so ist das Auge eine Reihe höher offen; Lid
-    (Zeile 28) und Pupille bleiben. In jedem Bild, in dem das Auge wie im Stand liegt (bis 2 px Versatz)."""
+    """Sebastian 19.12. 22:15 „das rechte Auge könnte noch bisschen offener sein“, 22:41 „immer noch halb
+    geschlossen“: Lid eine Reihe höher (Zeile 27), Weiß in den Zeilen 28–30, Pupille vorn bei x 36. In jedem Bild, in dem das Auge wie im Stand liegt (bis 2 px Versatz)."""
     st = b.get("idle", 0)
     muster = st[27:32, 31:39].copy()
     weiss = (0xFC, 0xFB, 0xFC, 255)
+    lid = (0x03, 0x02, 0x01, 255)
+    pupille = (0x0F, 0x12, 0x17, 255)
     gesehen = set()
     for an, a in b.d["animationen"].items():
         for i in range(a["bilder"]):
@@ -596,7 +597,14 @@ def _ente_auge(b):
             for dy in (0, -1, 1, -2, 2):
                 for dx in (0, -1, 1, -2, 2):
                     if np.array_equal(c[27 + dy:32 + dy, 31 + dx:39 + dx], muster):
-                        c[29 + dy, 35 + dx:37 + dx] = weiss
+                        y, x = 27 + dy, 31 + dx
+                        c[y, x + 1:x + 7] = lid           # Lid eine Reihe höher (war Zeile 28)
+                        c[y + 1, x + 1] = lid
+                        c[y + 1, x + 6] = lid
+                        c[y + 1, x + 2:x + 6] = weiss     # Zeilen 28–30 weiß: Auge drei Reihen offen
+                        c[y + 2, x + 2:x + 5] = weiss
+                        c[y + 3, x + 3:x + 5] = weiss
+                        c[y + 2:y + 4, x + 5] = pupille   # Pupille vorn (Blick nach rechts)
                         b.put(an, i, c)
                         break
                 else:

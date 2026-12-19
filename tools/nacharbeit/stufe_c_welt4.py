@@ -117,60 +117,140 @@ def nr_1248():
 def nr_90028():
     """Kommissar notieren (Sebastian 19.12. „kannst du den Block beim Kommissar nicht anders farbig machen?“). Runden
     4–10 (andere Zeichnungen, gefärbter Ärmel, gezeichnetes Buch) überzeugten nicht. Runde 11 (Sebastian 20:36,
-    Karte „Gemini-API mit festem Körper“): drei API-Bilder, jedes aus dem Stand gemalt (quellen/stufe_c/
-    r11_kommissar_1–2): 1 Buch zu in der unteren Hand, 2 Buch offen. Aus
-    jedem Bild nur der Teil, der sich gegenüber dem Stand ändert (Hände und Buch, Kasten x 40–104, y 30–100); Körper,
-    Mantel und Beine bleiben pixelgenau der Stand. Das geschlossene Buch hält er auch im Stand und in allen Bildern,
-    in denen die Stelle wie im Stand aussieht."""
+    Karte „Gemini-API mit festem Körper“): API-Bilder, jedes aus dem Stand gemalt. Aus jedem Bild nur der Teil, der
+    sich gegenüber dem Stand ändert (Arme, Hände und Buch, Zeilen 30–105); Kopf und Beine bleiben pixelgenau der
+    Stand."""
     b = bogen("kommissar")
     st = b.get("idle", 0)
     rf = gif.randfarbe(st)
     kasten = np.zeros(st.shape[:2], bool)
-    kasten[30:100, 40:] = True
 
     def auf_stand(q, basis):
-        d = gif.bewegt(q, st) & kasten
+        # Die Posen ändern die ganze Armhaltung (Hand in der Tasche, Buch an der Hüfte); nur bewegte Pixel ließen
+        # Flecken auf dem Mantel und verschluckten das Buch. Deshalb Zeilen 30–105 ganz aus dem API-Bild, Kopf und
+        # Beine aus dem Stand.
+        d = kasten
         c = basis.copy()
-        c[d] = q[d]                                       # auch Leere: die erhobene Hand geht zum Schreiben weg
+        c[d] = q[d]
+        c = gif.kleinteile_weg(c, 8)                      # Krümel vom erhobenen Finger des Stands
         return krumen_weg(gif.saum(c, rf, ndimage.binary_dilation(d)), 3)
 
-    zu = auf_stand(quelle("r11_kommissar_1"), st)
-    offen = auf_stand(quelle("r11_kommissar_2"), st)
-    # Bild 3 (Stift an der Seite) ist weggelassen: Hand und Stift waren im API-Bild verwaschen, der Stift zeigte nach
-    # oben. Er klappt das Buch auf, liest/prüft und klappt es wieder zu.
-    _kommissar_buch_im_stand(b, st, zu)
-    b.put("notieren", 0, zu)
-    b.put("notieren", 1, offen)
+    # Runde 12 (Sebastian 22:15 „schreibt nun gar nicht mehr und holt das Buch auch nicht aus der Tasche“, Karte
+    # 22:28): sechs API-Bilder aus dem Stand (quellen/stufe_c/r12_kommissar_1–6): Hand in die Manteltasche, Buch
+    # heraus auf Hüfthöhe, Buch zu vor der Brust, offen mit Stift, zweimal schreiben. Im Stand hält er kein Buch mehr.
+    # Sebastian 23:03: Gesicht unsauber (Zeilen 30–39 mit Schnurrbart und Kinn kamen aus dem API-Bild) → erst ab
+    # Zeile 40 (unter dem Kinn); Kopf ganz aus dem Stand.
+    kasten[40:106, :] = True
+    # Bild 5 weggelassen: dort hält die ferne Hand das Buch und die nahe schreibt, die Hände wechselten beim
+    # Schreiben (Sebastian 22:54). Bild 6 hält das Buch tiefer und kleiner, im Wechsel mit 4 sprang das Buch. Deshalb
+    # schreibt er mit Bild 4: Das obere Stiftende wackelt um 1 px (Zeilen 50–56), Hand und Buch bleiben ruhig.
+    p = [auf_stand(quelle(f"r12_kommissar_{k}"), st) for k in (1, 2, 3, 4)]
+    # Sebastian 23:03: „beim Rausholen und Wegstecken bläst sich der Kommissar am Oberkörper auf“: In den API-Bildern
+    # 1 und 2 steht die Mantelvorderkante 3–5 px weiter vorn als im Stand. Je Zeile die Vorderseite (ab x 45)
+    # zusammenschieben, bis die Kante wie in Bild 3 (Körper wie im Stand) liegt.
+    p[0], p[1] = _vorne_schmaler(p[0], p[2]), _vorne_schmaler(p[1], p[2])
+    vorn = np.zeros(st.shape[:2], bool)
+    vorn[40:106, 45:] = True
+    p[0], p[1] = gif.saum(p[0], rf, vorn), gif.saum(p[1], rf, vorn)   # durchgehende Kontur an der neuen Kante
+    w = p[3].copy()
+    stift = w[50:57, 66:82].copy()
+    w[50:57, 66:82] = 0
+    w[50:57, 67:83] = np.where(stift[..., 3:4] > 0, stift, w[50:57, 67:83])
+    p.append(w)
     a = b.anim("notieren")
-    a["folge"] = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+    for i in range(min(a["bilder"], len(p))):
+        b.put("notieren", i, p[i])
+    if a["bilder"] < len(p):
+        anhaengen(b, "notieren", p[a["bilder"]:])
+    a = b.anim("notieren")
+    # Tasche, heraus, Brust, aufklappen, schreiben (Stiftende wackelt), zuklappen, zurück in die Tasche
+    a["folge"] = [0, 0, 1, 1, 2, 2, 3, 3, 4, 3, 4, 3, 4, 3, 4, 3, 2, 2, 1, 1, 0, 0]
     a["ms"] = 150
+    # notizbuch_zu (W4_VERH_KOM_0390) hatte in Bild 2 und 3 alte Köpfe aus anderen Zeichnungen (Kopf gedreht, andere
+    # Augen). Jetzt dieselben Bilder wie notieren rückwärts: offen, zu vor der Brust, Hand in der Tasche.
+    for i, k in enumerate((3, 2, 0)):
+        b.put("notizbuch_zu", i, p[k])
+    z = b.anim("notizbuch_zu")
+    z["folge"] = [0, 0, 1, 1, 1, 2, 2]
+    z["ms"] = 150
+    _kommissar_gesicht(b, st)
 
 
-def _kommissar_buch_im_stand(b, st, zu):
-    """Das geschlossene Buch aus Bild 1 in jedes Bild setzen, in dem die Hand wie im Stand liegt (bis 2 px Versatz,
-    etwa beim Atmen und Reden)."""
-    y0, y1, x0, x1 = 55, 90, 55, 90
-    muster = st[y0:y1, x0:x1]
-    neu = zu[y0:y1, x0:x1]
+def _kommissar_gesicht(b, st):
+    """Sebastian 19.12. 23:14 (Markierung Wange bis Schnurrbart): Im Bart lagen Störlinien, die Kante Wange/Bart
+    (x 54–55), ein dunkler Fleck am Mundwinkel unter dem Schnurrbart (x 56–59, Zeilen 29–33) und ein Strich quer durch
+    den Bart (x 50–53, Zeilen 33–35). Alle werden Bartfarbe. Gilt in jedem Bild, dessen Kopf wie im Stand liegt
+    (bis 2 px Versatz); Pixel, die ein Bild selbst ändert (Mundstufen), bleiben."""
+    bart = st[29, 52].copy()
+    weg = [(26, 54), (27, 55), (29, 56), (30, 58), (31, 57), (31, 58), (32, 57), (32, 58), (32, 59), (33, 57),
+           (33, 58), (33, 50), (33, 51), (34, 51), (34, 52), (35, 53)]
+    neu = st.copy()
+    for y, x in weg:
+        neu[y, x] = bart
+    # 23:21/23:22 „am Mund stimmt es noch nicht … man erkennt nicht, dass es eine Zigarre ist“: Mundpartie neu. Bart
+    # bis x 60, Mundwinkel x 61, Unterlippe x 61–65; aus dem Mund eine deutliche Zigarre (braun,
+    # oben hell, unten dunkel), vorn Asche und Glut, ringsum Kontur.
+    haut, dunkel, kontur = st[33, 62].copy(), st[31, 60].copy(), st[33, 68].copy()
+    for y, x in [(29, 55), (30, 56), (30, 57), (31, 56), (32, 56), (32, 57), (32, 58), (32, 59), (32, 60), (33, 56),
+                 (33, 57), (33, 58), (33, 59), (33, 60), (34, 59), (34, 60), (34, 61)]:
+        neu[y, x] = bart
+    neu[30, 59] = dunkel
+    # 23:31 „hängt eher am Kinn“, 23:37 „übermalt den kompletten Mund“, 23:38 „eine Reihe nach oben, etwas
+    # dunkler, die Länge ist gut“: Mund sichtbar (dunkle Lippenfuge Zeile 32 x 61–65, Unterlippe Zeile 33). Die
+    # Zigarre liegt direkt unter dem Schnurrbart (Zeilen 31–32, x 66–72), vorn Asche und Glut, Kontur außen herum.
+    hell, braun = (0x6E, 0x45, 0x29, 255), (0x4A, 0x2E, 0x1A, 255)
+    neu[32, 61:66] = dunkel
+    neu[33, 61:66] = haut
+    neu[33, 66] = dunkel
+    neu[34, 62:66] = bart
+    neu[31, 66:73] = hell
+    neu[32, 66:73] = braun
+    neu[31, 73] = (0xB8, 0xB0, 0xA8, 255)
+    neu[32, 73] = (0xD8, 0x49, 0x2E, 255)
+    neu[30, 71:75] = kontur
+    neu[31:33, 74] = kontur
+    neu[33, 67:75] = kontur
+    geaendert = (neu != st).any(-1)
+    ys, xs = np.nonzero(geaendert)
+    kopf = st[12:27, 40:72]
     gesehen = set()
     for an, a in b.d["animationen"].items():
-        if an == "notieren":
-            continue
         for i in range(a["bilder"]):
             if (a["von"] + i) in gesehen:
                 continue
             gesehen.add(a["von"] + i)
             c = b.get(an, i)
-            for dy in (0, -1, 1, -2, 2):
-                for dx in (0, -1, 1, -2, 2):
-                    reg = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
-                    if reg.shape == muster.shape and (reg == muster).all(-1).mean() > 0.97:
-                        reg[...] = np.where((neu != muster).any(-1, keepdims=True), neu, reg)
-                        b.put(an, i, c)
-                        break
-                else:
-                    continue
-                break
+            for dy, dx in [(y, x) for y in (0, -1, 1, -2, 2) for x in (0, -1, 1, -2, 2)]:
+                if (c[12 + dy:27 + dy, 40 + dx:72 + dx] == kopf).all(-1).mean() > 0.95:
+                    gleich = (c[ys + dy, xs + dx] == st[ys, xs]).all(-1)
+                    c[ys[gleich] + dy, xs[gleich] + dx] = neu[ys[gleich], xs[gleich]]
+                    b.put(an, i, c)
+                    break
+
+
+def _vorne_schmaler(c, ref, x0=45, y0=40, y1=106):
+    """Je Zeile die Pixel ab x0 so zusammenschieben (nächster Nachbar), dass die rechte Kante der von ref entspricht.
+    Wo ref Hand oder Buch vor dem Körper hat (Zeilen 52–88), wird die Kante zwischen den Nachbarzeilen ersetzt."""
+    def kante(a):
+        r = np.full(a.shape[0], -1)
+        for y in range(a.shape[0]):
+            x = np.nonzero(a[y, :, 3])[0]
+            if len(x):
+                r[y] = x.max()
+        return r
+    rc, rr = kante(c), kante(ref).astype(float)
+    rr[52:89] = np.interp(np.arange(52, 89), [51, 89], [rr[51], rr[89]])
+    neu = c.copy()
+    for y in range(y0, y1):
+        if rc[y] <= x0 or rr[y] >= rc[y]:
+            continue
+        ziel = int(round(rr[y]))
+        zeile = c[y].copy()
+        neu[y, x0:] = 0
+        for x in range(x0, ziel + 1):
+            neu[y, x] = zeile[x0 + int(round((x - x0) * (rc[y] - x0) / max(1, ziel - x0)))]
+    return neu
+
 
 def nr_1310():
     """Zappmann halb_aufstehen (A3): Im Halbstand standen die Füße woanders als im Sitzen (Sprung der Schuhe). Neu aus
@@ -418,7 +498,7 @@ def nr_1241():
     Runde 11 (Sebastian 19.12. 20:22, Karte „Du machst GIFs im Gemini-Chat“): Bewegung aus Sebastians Gemini-GIF
     (quellen/stufe_c/r11_gerd_winken.png, 30 Bilder, gif_einpassen.py). Aus jedem GIF-Bild nur die Pixel, die sich
     gegenüber GIF-Bild 0 bewegen (ferner Arm, Hand), alles andere ist der Stand. Weggelassen sind die GIF-Bilder,
-    in denen die Hand vor dem Gesicht liegt (8–11, 16–19). Der Mund ist überall das runde Lächeln (_gerd_mund).
+    in denen die Hand vor dem Gesicht liegt (8–11, 16–19). Der Mund wird rund (_gerd_mund_rund).
     Ablauf: Arm hoch (1–6), Winken hin und her (7, 12–15), Arm runter (21–26), 100 ms wie im GIF."""
     b = bogen("gerd_glueck")
     st = b.get("idle", 0)
@@ -455,6 +535,48 @@ def nr_1241():
     a["folge"] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]
     a["ms"] = 100
     _gerd_faust(b)
+    _gerd_mund_rund(b)
+
+
+def _gerd_mund_rund(b):
+    """Sebastian 19.12. 22:41: Gerds Mund im Stand ist ein rechter Winkel (senkrechte Falte x 84, dann waagrecht
+    Zeile 37). Jetzt eine Kurve: schmale Falte, die schräg in die Mundlinie läuft und vorn wieder hochbiegt (23:46:
+    die dicke alte Falte mit weißem Punkt ist weg). 23:47 „auch am Kinn mit dem Glätter drüber“: Strich unter der
+    Unterlippe (Zeile 40) weg, Kinnspitze gerundet (Stufen 1-1-2). Gilt Pixel für Pixel in jedem Bild, dessen Kopf
+    wie im Stand liegt (bis 2 px Versatz); Pixel, die ein Bild selbst ändert (Grinsen aus dem GIF, Mundstufen),
+    bleiben."""
+    st = b.get("idle", 0)
+    haut = st[36, 87].copy()
+    dunkel = st[37, 87].copy()
+    neu = st.copy()
+    f = neu[..., :3].astype(int).sum(-1)
+    feld = np.zeros(st.shape[:2], bool)
+    feld[31:34, 82:90] = True                        # Nasenunterkante ab x 90 bleibt
+    feld[34:38, 82:91] = True
+    feld[40, 85:91] = True
+    neu[feld & (neu[..., 3] > 0) & ((f < 200) | (f > 650))] = haut
+    # 23:57 „ein bisschen runder (= flacher) und etwas kürzer“: keine senkrechte Falte mehr, flache Linie mit
+    # Stufen 2-4-1, die Enden 1 px über der Mitte
+    for y, x in [(36, 84), (36, 85), (37, 86), (37, 87), (37, 88), (37, 89), (36, 90)]:
+        neu[y, x] = dunkel
+    neu[45, 91] = 0
+    neu[46, 90] = 0
+    neu[45, 90] = dunkel
+    ys, xs = np.nonzero((neu != st).any(-1))
+    kopf = st[8:30, 70:95]
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if (a["von"] + i) in gesehen:
+                continue
+            gesehen.add(a["von"] + i)
+            c = b.get(an, i)
+            for dy, dx in [(y, x) for y in (0, -1, 1, -2, 2) for x in (0, -1, 1, -2, 2)]:
+                if (c[8 + dy:30 + dy, 70 + dx:95 + dx] == kopf).all(-1).mean() > 0.95:
+                    gleich = (c[ys + dy, xs + dx] == st[ys, xs]).all(-1)
+                    c[ys[gleich] + dy, xs[gleich] + dx] = neu[ys[gleich], xs[gleich]]
+                    b.put(an, i, c)
+                    break
 
 
 def _gerd_faust(b):

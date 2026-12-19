@@ -141,10 +141,10 @@ AUFTRAEGE.update({
     "r10_flucht": ("welt-4/R10_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
                    {"ref": ("idle", 0), "spiegeln": True}),
     # Seite cremeweiß und Einband rotbraun als eigene Farben, sonst wird die Seite hautfarben (Sebastian 18:39)
-    # Runde 11 (Sebastian 20:36, Karte „Gemini-API mit festem Körper“): je ein Bild aus dem Stand, nur Arm und Buch
-    # ändern sich (1 Buch zu, 2 offen; 3 verwaschene Stifthand, 4 schrieb mit der Buchhand: beide verworfen)
-    **{f"r11_kommissar_{k}": (f"welt-4/K11_kommissar_{k}", "kommissar", "idle", 0,
-                              {"ref": ("idle", 0), "zusatz": NOTIZBUCH}) for k in (1, 2)},
+    # Runde 12 (Sebastian 22:28, Karte „Ja, 6 Posen für 0,42 $“): Griff in die Tasche, Buch heraus, Buch vor der Brust,
+    # offen, zweimal schreiben; jedes Bild aus dem Stand (5 Hände vertauscht, 6 Buch tiefer: verworfen)
+    **{f"r12_kommissar_{k}": (f"welt-4/K12_kommissar_{k}", "kommissar", "idle", 0,
+                              {"ref": ("idle", 0), "zusatz": NOTIZBUCH}) for k in (1, 2, 3, 4)},
 })
 
 
