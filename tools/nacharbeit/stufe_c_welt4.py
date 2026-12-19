@@ -125,14 +125,24 @@ def nr_90028():
 
 
 def _kommissar_buch_im_stand(b):
-    """Runde 9 (Sebastian 19.12. 18:39 „im Stand/Anfangsbild hat er noch nicht das neue Notizbuch in der Hand“): Das
-    zugeklappte Buch in der unteren Hand war in Mantelbeige gemalt. In jedem Bild, in dem dieses Buch an derselben
-    Stelle steht (Stand, Atmen, Reden, Anfangsbilder), bekommt es die Farben des neuen Buchs: rotbrauner Einband,
-    cremefarbene Seitenkante. Gesucht wird das Muster aus dem Stand mit bis zu 2 px Versatz."""
+    """Runde 9/10 (Sebastian 19.12. 18:39 „im Stand hat er noch nicht das neue Notizbuch in der Hand“, 19:23 „das erste
+    Bild wirkt nun vollkommen konfus“): Im Stand war kein Buch zu erkennen, nur der beige Ärmel des erhobenen Arms über
+    der unteren Hand; Runde 9 hatte diesen Ärmel braun gefärbt. Jetzt hält die untere Hand ein kleines geschlossenes
+    Notizbuch (9 × 10 px) in den Farben des Buchs beim Notieren: rotbrauner Einband, dunkler Rücken links,
+    cremeweiße Seitenkante rechts, Kontur 262B44; die Finger (Haut) bleiben davor. Gesetzt in jedes Bild, in dem
+    diese Stelle wie im Stand aussieht (Stand, Atmen, Reden, Anfangsbilder), mit bis zu 2 px Versatz."""
     ref = b.get("idle", 0)
     y0, y1, x0, x1 = 63, 72, 64, 78
-    beige = {(0xB2, 0x9C, 0x84): (0x58, 0x30, 0x20), (0xA3, 0x90, 0x7E): (0x3E, 0x22, 0x16),
-             (0x8D, 0x7C, 0x71): (0x3E, 0x22, 0x16), (0xC3, 0xAB, 0x9D): (0xF4, 0xEC, 0xD4)}
+    rand, deckel, ruecken, seite, licht = ((0x26, 0x2B, 0x44), (0x58, 0x30, 0x20), (0x3E, 0x22, 0x16),
+                                           (0xF4, 0xEC, 0xD4), (0x7A, 0x48, 0x30))
+    zeichen = {"o": rand, "C": deckel, "D": ruecken, "P": seite, "L": licht}
+    zeilen = ["oooooooo.", "oLCCCCCPo"] + ["oDCCCCCPo"] * 7 + ["ooooooooo"]
+    buch = np.zeros((len(zeilen), 9, 4), np.uint8)
+    for y, z in enumerate(zeilen):
+        for x, ch in enumerate(z):
+            if ch in zeichen:
+                buch[y, x] = (*zeichen[ch], 255)
+    beige = [(0xB2, 0x9C, 0x84), (0xA3, 0x90, 0x7E), (0x8D, 0x7C, 0x71), (0xC3, 0xAB, 0x9D)]
 
     def maske(c, dy, dx):
         m = np.zeros((y1 - y0, x1 - x0), bool)
@@ -148,13 +158,13 @@ def _kommissar_buch_im_stand(b):
                 continue
             gesehen.add(a["von"] + i)
             c = b.get(an, i)
-            treffer = [(int((maske(c, dy, dx) & muster).sum()), dy, dx) for dy in range(-2, 3) for dx in range(-2, 3)]
-            n, dy, dx = max(treffer)
+            n, dy, dx = max((int((maske(c, dy, dx) & muster).sum()), dy, dx)
+                            for dy in range(-2, 3) for dx in range(-2, 3))
             if n < 0.85 * muster.sum():
                 continue
-            box = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
-            for alt_f, neu_f in beige.items():
-                box[muster & np.all(box[..., :3] == alt_f, -1)] = (*neu_f, 255)
+            reg = c[63 + dy:63 + dy + buch.shape[0], 68 + dx:77 + dx]
+            m = (buch[..., 3] > 0) & ~np.all(reg[..., :3] == (0xE5, 0xBB, 0xA8), -1)
+            reg[m] = buch[m]
             b.put(an, i, c)
 
 
@@ -407,9 +417,54 @@ def nr_1241():
     unter dem Kinn nach vorn, Unterarm hoch, Ärmel in der Paillettenstruktur der Stand-Jacke mit der Stand-Kontur
     262B44, offene Hand in Hautfarbe und Kontur wie die Mikrofonhand. Bild 2 kippt die Finger 2 px zum Kopf."""
     b = bogen("gerd_glueck")
-    st = b.get("idle", 0)
+    _gerd_faust(b)
+    st = _gerd_laecheln(b.get("idle", 0))
     b.put("winken", 1, _gerd_winkarm(st, 0))
     b.put("winken", 2, _gerd_winkarm(st, 2))
+
+
+def _gerd_laecheln(c):
+    """Runde 10 (Sebastian 19:23 „der Mund ohne Grinsen ist eckig“): Beim Winken lacht er mit offenem Mund. Der
+    Mundwinkel aus dem Stand (senkrecht, dann waagerecht, also eckig) wird eine runde Linie, darunter eine Zahnreihe."""
+    c = c.copy()
+    dunkel, zahn, haut = (0x10, 0x11, 0x17, 255), (0xF3, 0xF5, 0xFA, 255), (0xEC, 0xB4, 0x98, 255)
+    for y, x in ((33, 84), (33, 85), (34, 84), (34, 85), (35, 84), (36, 84), (37, 84)):
+        c[y, x] = haut
+    for y, x in ((33, 83), (34, 84), (35, 85), (36, 85)):
+        c[y, x] = dunkel
+    c[35, 86:91] = dunkel
+    c[36, 86:91] = zahn
+    c[37, 86:91] = dunkel
+    return c
+
+
+def _gerd_faust(b):
+    """Runde 10 (Sebastian 19:23 „bei der rechten Hand noch bisschen die Konturen nachziehen“): Die Mikrofonhand war
+    eine glatte Hautfläche. Zwei Fingerfugen in Hautschatten, fehlende Außenkontur ergänzt. In jedem Bild, in dem die
+    Hand wie im Stand liegt (bis 2 px Versatz)."""
+    st = b.get("idle", 0)
+    hautf = (0xEC, 0xB4, 0x98)
+    muster = np.all(st[60:90, 86:106, :3] == hautf, -1)
+    kreuz = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            if (a["von"] + i) in gesehen:
+                continue
+            gesehen.add(a["von"] + i)
+            c = b.get(an, i)
+            n, dy, dx = max((int((np.all(c[60 + y:90 + y, 86 + x:106 + x, :3] == hautf, -1) & muster).sum()), y, x)
+                            for y in range(-2, 3) for x in range(-2, 3))
+            if n < 0.9 * muster.sum():
+                continue
+            reg = c[60 + dy:90 + dy, 86 + dx:106 + dx]
+            haut = np.all(reg[..., :3] == hautf, -1)
+            reg[(reg[..., 3] == 0) & ndimage.binary_dilation(haut, kreuz)] = _GERD_RAND
+            for y in (16, 19):
+                for x in range(12, 15):
+                    if haut[y, x]:
+                        reg[y, x] = _GERD_SCHATTEN
+            b.put(an, i, c)
 
 
 _GERD_RAND = (0x26, 0x2B, 0x44, 255)
@@ -446,7 +501,8 @@ def _gerd_hand():
 def _gerd_winkarm(st, kipp):
     hh, ww = st.shape[:2]
     yy, xx = np.mgrid[:hh, :ww]
-    schulter, ell, gelenk = (80, 52), (103, 55), (110, 38)
+    # Runde 10 (Sebastian 19:23 „falsche Stelle“): Arm steigt hinter dem Kinn auf, Hand neben der Stirn
+    schulter, ell, gelenk = (76, 52), (100, 46), (106, 26)
     arm = np.zeros((hh, ww), bool)
     for (x0, y0), (x1, y1), r in ((schulter, ell, 4.6), (ell, gelenk, 4.1)):
         for t in np.linspace(0, 1, 2 * max(abs(x1 - x0), abs(y1 - y0)) + 1):
@@ -607,14 +663,16 @@ def nr_90026():
     # zurückweichen und Nase zuhalten, das Megafon hängt vorn in derselben Hand wie im Stand, das Schild bleibt
     # hinten. Füße an der Stelle des Stands, Sohle auf der Standlinie. Danach dreht er sich wie bei jedem Gang um und
     # läuft mit „rennen“ weg (_werbepause_flucht); Megafon vorn, Schild hinten wie im Zurückweichen. Die zweite
-    # R9-Pose (schon umgedreht) hatte Megafon und Schild in der anderen Hand und bleibt weg.
+    # R9-Pose (schon umgedreht) hatte Megafon und Schild in der anderen Hand und bleibt weg. Runde 10 (Sebastian 19:23
+    # „hier scheint er mehrere Hände zu haben“): R9 Pose 1 hatte drei Arme; neu Gemini R10 mit genau zwei Armen
+    # (Megafon hängt, Schild unter demselben Arm, die andere Hand hält die Nase), gespiegelt auf den Blick des Stands.
     def fuss_x(c):
         a = c[..., 3] > 0
         u = int(np.nonzero(a.any(1))[0].max())
         return float(np.nonzero(a[u - 6:u + 1].any(0))[0].mean())
 
     s_fuss = fuss_x(stand)
-    p = quelle("r8_flucht_1")
+    p = quelle("r10_flucht")
     u, _ = lage(p)
     (zurueck,) = anhaengen(b, "gestank_flucht", [krumen_weg(schieben_(p, int(round(s_fuss - fuss_x(p))), s_unten - u), 3)])
     b.anim("gestank_flucht")["folge"] = [0, 0] + [zurueck] * 8

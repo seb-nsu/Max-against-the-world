@@ -137,8 +137,9 @@ AUFTRAEGE.update({
                                      {"pose": k, "kerne": KOEPFE_R8[b], "ref": ("idle", 0),
                                       "masstab": 0.152})
        for b in "B" for k in (1, 2, 3, 4)},
-    "r8_flucht_1": ("welt-4/R9_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
-                    {"pose": 1, "kerne": (340, 1980), "ref": ("idle", 0), "masstab": 0.135}),
+    # Runde 10: R9 hatte drei Arme; R10 (ein Bild, schaut nach rechts) gespiegelt auf die Blickrichtung des Stands
+    "r10_flucht": ("welt-4/R10_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
+                   {"ref": ("idle", 0), "spiegeln": True}),
     # Seite cremeweiß und Einband rotbraun als eigene Farben, sonst wird die Seite hautfarben (Sebastian 18:39)
     "r8_kommissar": ("welt-4/R6_kommissar_notieren", "kommissar", "notieren", 1,
                      {"ref": ("idle", 0), "zusatz": NOTIZBUCH}),

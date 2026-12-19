@@ -647,8 +647,11 @@ def _ente_watscheln(b):
     # die Beine stehen fast senkrecht. Jeder Fuß steht vier Bilder und wandert je 4 px zurück (34 → 22), dann
     # schwingt er in vier Bildern gleichmäßig (je 2–3 px) und 2–3 px gehoben nach vorn (erst flach, zum Aufsetzen Spitze hoch) und setzt im nächsten Bild genau dort
     # auf, wo er hinkam (vorher sprang er 3 px zurück). Fernes Bein vier Bilder versetzt.
-    bahn = [("flach", 34, 0), ("flach", 30, 0), ("flach", 26, 0), ("flach", 22, 0),
-            ("flach", 24, 2), ("flach", 27, 3), ("hoch", 29, 3), ("hoch", 32, 2)]
+    # Runde 10 (Sebastian 19:23 „die Beine passen noch nicht ganz, Gang und Sitz am Körper“): Die Beine sind nur 5–6 px
+    # lang; Füße 6 px vor und hinter der Hüfte ergaben 45° schräge Striche. Jetzt kurze Entenschritte: Standfuß
+    # 32 → 26 (je 2 px), Schwungfuß flach 1–2 px gehoben zurück nach vorn (der gekippte Schuh wirkte zu hoch), Beine höchstens leicht schräg wie im Stand.
+    bahn = [("flach", 32, 0), ("flach", 30, 0), ("flach", 28, 0), ("flach", 26, 0),
+            ("flach", 27, 1), ("flach", 29, 2), ("flach", 30, 2), ("flach", 31, 1)]
     neu = []
     for i in range(8):
         nah = bahn[i]
@@ -798,6 +801,10 @@ def nr_1119():
         # Haut, rosa Pantoffel davor, Sohle darunter (x 52–89, y 194–209). Jetzt der ganze Fuß mit Kontur, Gelenk an
         # der Hosenmitte über der Ferse.
         "schuh": {"zeilen": [194, 210], "spalten": [52, 90], "gelenk": [61, 197]},
+        # Runde 10 (Sebastian 19:23 „die Pantoffeln wirken noch klobig“): gedreht wirkten die großen Pantoffeln wie
+        # Klötze. „abrollen“ setzt den Standfuß flach auf und dreht den Schwungfuß nur so weit, dass er nicht in den
+        # Boden ragt; so liegen die Pantoffeln wie im Stand.
+        "abrollen": True,
         "schuh_farben": [[225, 130, 171], [38, 43, 68], [244, 188, 161], [176, 83, 139], [37, 3, 15], [18, 3, 3],
                          [189, 135, 141], [31, 7, 5], [52, 8, 37]]})
 
