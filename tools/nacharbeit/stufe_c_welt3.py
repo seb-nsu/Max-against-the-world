@@ -630,14 +630,24 @@ def _ente_watscheln(b):
         o[m] = k[m]
         return o
 
-    neu = [bild(("hoch", 41, 3), ("flach", 30, 0), 1),
-           bild(("flach", 27, 0), ("flach", 36, 2), 0),
-           bild(("flach", 21, 0), ("hoch", 44, 3), 1),
-           bild(("flach", 28, 2), ("flach", 36, 0), 0)]
+    # Runde 8 (Sebastian 19.12. 17:48 „langsamer, der rechte Fuß wird mitgeschleift“): Mit vier Bildern war das
+    # Spielbein nur in einem Bild 3 px gehoben und wirkte geschleift. Jetzt acht Bilder: jeder Fuß steht vier Bilder
+    # und wandert dabei je 4 px zurück, dann schwingt er vier Bilder deutlich gehoben (bis 5 px, Spitze hoch) nach
+    # vorn. Fernes Bein um vier Bilder versetzt, 8 px weiter vorn. Rumpf sinkt 1 px, wenn ein Fuß Last aufnimmt.
+    bahn = [("flach", 39, 0), ("flach", 35, 0), ("flach", 31, 0), ("flach", 27, 0),
+            ("hoch", 28, 2), ("hoch", 32, 5), ("hoch", 36, 5), ("hoch", 40, 2)]
+    neu = []
+    for i in range(8):
+        nah = bahn[i]
+        art, x, hub = bahn[(i + 4) % 8]
+        neu.append(bild(nah, (art, x + 8, hub), 1 if i in (1, 5) else 0))
     assert h > 109
+    if b.anim(an)["bilder"] < 8:
+        anhaengen(b, an, [np.zeros_like(ref)] * (8 - b.anim(an)["bilder"]))
     for i, c in enumerate(neu):
         b.put(an, i, c)
-    b.anim(an)["folge"] = [0, 1, 2, 3]
+    b.anim(an)["folge"] = list(range(8))
+    b.anim(an)["ms"] = 160
 
 
 def nr_1130():
@@ -763,7 +773,16 @@ def nr_1119():
     """Klon, Gang: Der belastete Schuh rückte von Bild 3 auf 4 um 10 px statt gleichmäßig, in 4 und 5 rutschte er
     nach vorn. Neu „zeit_gleich“ im Lauf-Rig: die acht Bilder liegen an den Zeitpunkten, an denen der Standfuß je
     Bild gleich weit (6,4 px) zurückwandert; „knie_schwung“ 0,3 hebt den hinteren Fuß an der Kreuzung ab."""
-    rig_gang("klon", "walk", {"zeit_gleich": True, "knie_schwung": 0.3})
+    rig_gang("klon", "walk", {
+        "zeit_gleich": True, "knie_schwung": 0.3,
+        # Runde 8 (Sebastian 19.12. 17:48 „an jedem Fuß zwei Paar Schuhe, die Hose viel breiter als beim normalen
+        # Sprite“): Der Schuhausschnitt aus dem Stand enthielt beide Füße (hinterer Fuß hautfarben, vorderer
+        # Pantoffel), also hing an jedem Bein ein Paar. Jetzt nur der vordere Pantoffel ohne Hautfarbe. Ein Hosenbein
+        # ist im Stand 15–16 px breit, das Rig malte jedes Bein so breit wie beide zusammen (24 px).
+        "dicke_ober": 16, "dicke_unter": 15, "dicke_saum": 15,
+        "schuh": {"zeilen": [192, 210], "spalten": [62, 92], "gelenk": [68, 196]},
+        "schuh_farben": [[225, 130, 171], [176, 83, 139], [37, 3, 15], [18, 3, 3], [189, 135, 141], [31, 7, 5],
+                         [52, 8, 37]]})
 
 
 def nr_90027():

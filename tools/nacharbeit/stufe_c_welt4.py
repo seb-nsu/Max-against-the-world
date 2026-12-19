@@ -115,9 +115,12 @@ def nr_1248():
 def nr_90028():
     """Kommissar notieren (Sebastian 19.12. „kannst du den Block beim Kommissar nicht anders farbig machen?“): Bild 1
     war eine größere, andere Zeichnung mit hautfarbenem Block. Neu gemalt (Gemini R4): er schreibt in einen offenen
-    weißen Block mit Linien, Figur so groß wie der Stand. Zugeklappt (Stand, taste_geben) bleibt der Einband dunkel."""
+    weißen Block mit Linien, Figur so groß wie der Stand. Zugeklappt (Stand, taste_geben) bleibt der Einband dunkel.
+    Runde 8 (Sebastian 17:48 „nun wechselt das Notizbuch die Hand, es sollte einfach nicht hautfarben sein“): neu
+    gemalt (Gemini R6) mit dem Notizbuch in derselben unteren Hand wie im Stand, dunkelbrauner Einband, cremefarbene
+    Seite, die andere Hand schreibt mit dem Stift."""
     b = bogen("kommissar")
-    b.put("notieren", 1, krumen_weg(quelle("r7_kommissar"), 3))
+    b.put("notieren", 1, krumen_weg(quelle("r8_kommissar"), 3))
 
 
 def nr_1310():
@@ -374,13 +377,49 @@ def nr_1241():
     c = krumen_weg(quelle("r7_gerd_1"), 3)
     u = int(np.nonzero(c[..., 3].any(1))[0].max())
     c = _verschoben(c, 0, unten - u)
-    # Magenta-Saum: einzelne Jackenviolett-Pixel am Haar, Gesicht und an der Hand (Freistellkante) weg bzw. dunkel
-    lila = (c[..., 2].astype(int) - c[..., 1] > 60) & (c[..., 0].astype(int) - c[..., 1] > 40) & (c[..., 3] > 0)
-    nachbarn = ndimage.convolve(lila.astype(int), np.ones((3, 3), int), mode="constant") - lila
-    leer = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
-    einzeln = lila & (nachbarn <= 2)
-    c[einzeln & leer] = 0
-    c[einzeln & ~leer] = (38, 43, 68, 255)
+    # Runde 8 (Sebastian 19.12. 17:48 „der linke Ärmel beim Winken hat immer noch keine Jackenfarbe, das Gesicht
+    # kriegt eine graue Maske, nicht richtig freigestellt“): Gemini hatte den Unterarm-Ärmel in Hintergrund-Magenta
+    # gemalt, er war nach dem Freistellen ein Loch. Das Loch (von der Kontur umschlossen) bekommt die Paillettenstruktur
+    # aus einem reinen Jackenstück des Stands. Violetter Saum am Rand weg, einzelne violette Pixel im Gesicht in die
+    # Nachbarfarbe; graue Doppelkonturen im Kopf (oberhalb der Schulter) werden Haut bzw. dunkle Kontur.
+    def lila_(c):
+        r, g, bl = (c[..., k].astype(int) for k in range(3))
+        return (bl - g > 60) & (r - g > 40) & (c[..., 3] > 0)
+
+    m = c[..., 3] > 0
+    loch = ndimage.binary_fill_holes(m) & ~m
+    ys, xs = np.nonzero(loch)
+    c[ys, xs] = st[92 + ys % 14, 66 + xs % 14]          # Stand Zeilen 92–105, x 66–79: nur Jacke
+    for _ in range(2):
+        li = lila_(c)
+        nb = ndimage.convolve(li.astype(int), np.ones((3, 3), int), mode="constant") - li
+        c[li & ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool)) & (nb <= 4)] = 0
+    li = lila_(c)
+    nb = ndimage.convolve(li.astype(int), np.ones((3, 3), int), mode="constant") - li
+    for y, x in zip(*np.nonzero(li & (nb <= 1))):
+        nn = [tuple(c[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
+              if (yy, xx) != (y, x) and 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]
+              and c[yy, xx, 3] and not li[yy, xx]]
+        if nn:
+            c[y, x] = max(set(nn), key=nn.count)
+    haut = farbe(c, (0xEC, 0xB4, 0x98))
+    grau = farbe(c, (0x3E, 0x27, 0x31)) | farbe(c, (0x41, 0x47, 0x59)) | farbe(c, (0x73, 0x6F, 0x82))
+    grau[52:] = False
+    hn = ndimage.convolve(haut.astype(int), np.ones((3, 3), int), mode="constant")
+    c[grau & (hn >= 4)] = (0xEC, 0xB4, 0x98, 255)
+    c[grau & (hn < 4)] = (16, 17, 23, 255)
+    # Winkhand: Gemini hatte die Finger blaugrau ausgemalt. Innen Haut bzw. Hautschatten, am Rand dunkle Kontur.
+    dk = np.zeros(haut.shape, bool)
+    for hx in ((0x26, 0x2B, 0x44), (0x1B, 0x19, 0x20), (0x17, 0x03, 0x20), (0x18, 0x14, 0x25)):
+        dk |= farbe(c, hx)
+    dk[40:] = False
+    dk[:, :100] = False
+    haut = farbe(c, (0xEC, 0xB4, 0x98))
+    hn = ndimage.convolve(haut.astype(int), np.ones((3, 3), int), mode="constant")
+    rand = ndimage.binary_dilation(c[..., 3] == 0, np.ones((3, 3), bool))
+    c[dk & (hn >= 4) & ~rand] = (0xEC, 0xB4, 0x98, 255)
+    c[dk & (hn >= 2) & (hn < 4) & ~rand] = (0xB6, 0x7F, 0x76, 255)
+    c[dk & (rand | (hn < 2))] = (0x10, 0x11, 0x17, 255)
     b.put("winken", 1, c)
     m = c[..., 3] > 0
     hand_y = np.nonzero(m[:, 100:128].any(1))[0]
@@ -505,31 +544,38 @@ def nr_90026():
         return o
 
     s_unten, s_kopf = lage(stand)
-    # Runde 7 (Sebastian 19.12. „das passt gar nicht, die Beine bewegen sich ja gar nicht korrekt“): In C13 wechselten
-    # Megafon und Schild die Hand und die Beine folgten keinem Zyklus. Neu Gemini R1 (zwei Bögen à 4 Posen, Megafon
-    # immer vorn, Schild hinten), gespiegelt auf die Blickrichtung des Stands, Maßstab so, dass der Läufer so groß
-    # ist wie der Stand. Wechselschritt aus drei Posen: Aufsetzen (B4), Knie hoch in der Flugphase (A3, 4 px über dem
-    # Boden), Aufsetzen mit weit gestrecktem hinterem Bein (B2), wieder Knie hoch. Nicht verwendet: R1A 1/2 (unten
-    # abgeschnitten), A4 (Figur größer gemalt), B1 (Megafon doppelt so groß), B3 (kniet). Kopf auf der x-Lage des
-    # Stands. Zwei aufeinanderfolgende Schrittstellungen (B2, B4) ließen die Füße rutschen.
-    folge = [("b4", 0), ("a3", 4), ("b2", 0), ("a3", 4)]
+    # Runde 7: gemalter Rennzyklus Gemini R1. Runde 8 (Sebastian 19.12. 17:48 „hier fehlt das Megafon, es sollte
+    # langsamer sein, die Arme schwingen nicht mit“): neu aus Gemini R8B (vier Posen, Megafon immer vor dem Mund,
+    # Schild in der anderen Hand an der Hüfte, schwingt von hinten nach vorn). R8A hielt das Schild hoch und hatte
+    # steife Beine, deshalb nur Bogen B. Reihenfolge: Aufsetzen mit gestrecktem Vorderbein (B4), Standbein unter
+    # dem Körper (B3), Knie vorn hoch (B2), Landen (B1). Alle vier im selben Maßstab (0,152, Läufer so groß wie
+    # der Stand), Kopf auf der x-Lage des Stands, Sohle auf der Standlinie. 150 ms je Bild statt 110; damit die
+    # Beine bei 330 px/s im Takt bleiben, steht schritt in tools/schritt.py auf 200.
+    folge = ["b4", "b3", "b2", "b1"]
     bilder = b.anim("rennen")["bilder"]
-    for i, (n, hoch) in enumerate(folge):
-        p = quelle(f"r7_rennen_{n}")
+    for i, n in enumerate(folge):
+        p = quelle(f"r8_rennen_{n}")
         u, kx = lage(p)
-        c = krumen_weg(schieben_(p, int(round(s_kopf - kx)), s_unten - hoch - u), 3)
+        c = krumen_weg(schieben_(p, int(round(s_kopf - kx)), s_unten - u), 3)
         if i < bilder:
             b.put("rennen", i, c)
         else:
             anhaengen(b, "rennen", [c])
     b.anim("rennen")["folge"] = list(range(len(folge)))
-    b.anim("rennen")["ms"] = 110
-    f1 = b.get("gestank_flucht", 1)
-    f_unten, f_kopf = lage(f1)
-    neu = []
-    for k in (1, 2):
-        p = quelle(f"c13_aufstehen_{k}")
-        u, kx = lage(p)
-        neu.append(krumen_weg(schieben_(p, int(round(f_kopf - kx)), f_unten - u), 3))
-    a1, a2 = anhaengen(b, "gestank_flucht", neu)
-    b.anim("gestank_flucht")["folge"] = [0, 1, 1, 1, 1, 1, 1, a1, a1, a2]
+    b.anim("rennen")["ms"] = 150
+    # Flucht (W4_WERB_NAR_0200 „hält sich die Nase, rennt weg“). Runde 8 (Sebastian 17:48 „ich kann mir nicht
+    # vorstellen, was das darstellen soll“): vorher kniete er mit zugehaltener Nase. Neu aus Gemini R9: erst
+    # zurückweichen und Nase zuhalten, das Megafon hängt vorn in derselben Hand wie im Stand, das Schild bleibt
+    # hinten. Füße an der Stelle des Stands, Sohle auf der Standlinie. Danach dreht er sich wie bei jedem Gang um und
+    # läuft mit „rennen“ weg (_werbepause_flucht); Megafon vorn, Schild hinten wie im Zurückweichen. Die zweite
+    # R9-Pose (schon umgedreht) hatte Megafon und Schild in der anderen Hand und bleibt weg.
+    def fuss_x(c):
+        a = c[..., 3] > 0
+        u = int(np.nonzero(a.any(1))[0].max())
+        return float(np.nonzero(a[u - 6:u + 1].any(0))[0].mean())
+
+    s_fuss = fuss_x(stand)
+    p = quelle("r8_flucht_1")
+    u, _ = lage(p)
+    (zurueck,) = anhaengen(b, "gestank_flucht", [krumen_weg(schieben_(p, int(round(s_fuss - fuss_x(p))), s_unten - u), 3)])
+    b.anim("gestank_flucht")["folge"] = [0, 0] + [zurueck] * 8

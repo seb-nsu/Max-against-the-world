@@ -149,20 +149,20 @@
   },
   "gestank_flucht": {
    "von": 45,
-   "bilder": 4,
+   "bilder": 3,
    "ms": 100,
    "schleife": false,
    "folge": [
     0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    0,
     2,
     2,
-    3
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "amboss": {
@@ -191,9 +191,9 @@
   "rennen": {
    "von": 27,
    "bilder": 8,
-   "ms": 110,
+   "ms": 150,
    "schleife": true,
-   "schritt_px": 160,
+   "schritt_px": 200,
    "folge": [
     0,
     1,

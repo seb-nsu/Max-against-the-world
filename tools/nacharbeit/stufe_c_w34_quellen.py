@@ -22,6 +22,7 @@ import gemini_einpassen as G  # noqa: E402
 ROH = Path(os.environ.get("CQ_GEMINI_ROH", "/tmp/roh/austausch-2026-12-19/roh"))
 
 # name: (rohbild, figur, bewegung, bild, {pose, band, spiegeln, streng, masstab, zusatz, ref})
+# kerne: x-Lage der Köpfe (im ggf. gespiegelten Rohbild); Posen wachsen davon aus statt gerader Spalten
 # teile: N Posen berühren sich, Bogen in N gleich breite Spalten teilen
 # linien: [(roh_rgb, toleranz, ziel_rgb)] dünne Teile (gemini_einpassen.einpassen)
 # fuss_links: (x, y) linke Kante der untersten 8 Zeilen (Hinterteil eines Tiers) und Unterkante dorthin
@@ -115,24 +116,30 @@ AUFTRAEGE.update({
                          {"pose": k, "teile": 2, "ref": ("laken_werfen", 0)}) for k in (1, 2)},
     "c7_kuchen_greifen": ("finale/C7_zeldina_finale_kuchenteller_greifen", "zeldina_finale", "kuchenteller", 0,
                           {"ref": ("idle", 0)}),
-    **{f"c13_aufstehen_{k}": ("welt-4/C13_dr_werbepause_aufstehen_bogen_1", "dr_werbepause", "gestank_flucht", 1,
-                              {"pose": k, "teile": 2, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2)},
     **{f"c9_brille_{k}": ("welt-3/C9_schmidt_brille_ab_bogen_1", "schmidt", "brille_ab", 1,
                           {"pose": k, "teile": 4, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2, 3, 4)},
 })
 
 # Runde 7 (Sebastian 19.12. 16:20/16:24, Rohbilder roh3/ auf dem Austauschzweig, am PC stufe-c-2026-12-19c/)
 AUFTRAEGE.update({
-    **{f"r7_rennen_{b.lower()}{k}": (f"welt-4/R1{b}_dr_werbepause_rennen", "dr_werbepause", "rennen", 0,
-                                     {"pose": k, "teile": 4, "ref": ("idle", 0), "spiegeln": True,
-                                      "masstab": 0.16})
-       for b, k in (("A", 3), ("B", 2), ("B", 4))},
     "r7_gerd_1": ("welt-4/R2_gerd_winken", "gerd_glueck", "winken", 1,
                   {"pose": 1, "teile": 2, "ref": ("idle", 0), "streng": True, "masstab": 0.1138}),
     **{f"r7_zeldina_{k}": ("finale/R3_zeldina_abstauben", "zeldina_finale", "abstauben", 1,
                            {"pose": k, "teile": 3, "ref": ("idle", 0)}) for k in (1, 3)},
-    "r7_kommissar": ("welt-4/R4_kommissar_notieren", "kommissar", "notieren", 1, {"ref": ("idle", 0)}),
     "r7_mutti": ("welt-3/R5_mutti_beleidigt", "mutti", "beleidigt", 1, {"ref": ("idle", 0)}),
+})
+
+# Runde 8 (Sebastian 19.12. 17:48, Rohbilder roh4/ auf dem Austauschzweig, am PC stufe-c-2026-12-19d/)
+# Die Läufer berühren sich mit Beinen und Schild: Posen wachsen von den Köpfen aus (x im gespiegelten Bogen).
+KOEPFE_R8 = {"B": (400, 1040, 1720, 2320)}  # R8A (Schild hoch, steife Beine) nicht verwendet
+AUFTRAEGE.update({
+    **{f"r8_rennen_{b.lower()}{k}": (f"welt-4/R8{b}_dr_werbepause_rennen", "dr_werbepause", "rennen", 0,
+                                     {"pose": k, "kerne": KOEPFE_R8[b], "ref": ("idle", 0), "spiegeln": True,
+                                      "masstab": 0.152})
+       for b in "B" for k in (1, 2, 3, 4)},
+    "r8_flucht_1": ("welt-4/R9_dr_werbepause_flucht", "dr_werbepause", "gestank_flucht", 1,
+                    {"pose": 1, "kerne": (340, 1980), "ref": ("idle", 0), "masstab": 0.135}),
+    "r8_kommissar": ("welt-4/R6_kommissar_notieren", "kommissar", "notieren", 1, {"ref": ("idle", 0)}),
 })
 
 
@@ -148,7 +155,7 @@ def erzeugen(name):
         pal = np.concatenate([pal, [[int(h[k:k + 2], 16) for k in (0, 2, 4)] for h in opt["zusatz"]]])
     z, s, iou = G.einpassen(ROH / f"{roh}.png", ref, pal.astype(np.uint8), opt.get("pose", 1), opt.get("band"),
                             opt.get("masstab"), opt.get("spiegeln", False), opt.get("streng", False),
-                            linien=opt.get("linien", ()), teile=opt.get("teile"))
+                            linien=opt.get("linien", ()), teile=opt.get("teile"), kerne=opt.get("kerne"))
     if "fuss_rechts" in opt:
         # rechte Kante des Fußes (unterste 6 Zeilen) und Sohle auf festen Punkt (Fuß bleibt am Boden stehen)
         xr, unten = opt["fuss_rechts"]

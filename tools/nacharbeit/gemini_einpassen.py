@@ -89,8 +89,29 @@ def verkleinern(rgb, vorn, rahmen, s):
     return figur.k_centroid(a, H, W), mk.reshape(H, figur.F, W, figur.F).mean((1, 3)) >= 0.5
 
 
+def nach_kernen(vorn, kerne, pose):
+    """Posen, die sich berühren und nicht in gerade Spalten passen: jede Pose wächst von ihrem Kern (x-Lage des
+    Kopfs) entlang der Figur, bis sie an die Nachbarpose stößt. Gibt die Maske der gewählten Pose zurück."""
+    k = 4
+    klein = vorn[::k, ::k]
+    lab = np.zeros(klein.shape, np.int32)
+    for n, x in enumerate(kerne, 1):
+        xs = slice(max(x // k - 6, 0), x // k + 6)
+        oben = np.nonzero(klein[:, xs].any(1))[0].min()
+        lab[oben:oben + 40, xs][klein[oben:oben + 40, xs]] = n
+    while True:
+        neu = ndimage.grey_dilation(lab, size=(3, 3))
+        neu[~klein] = 0
+        neu[lab > 0] = lab[lab > 0]
+        if np.array_equal(neu, lab):
+            break
+        lab = neu
+    gross = np.repeat(np.repeat(lab, k, 0), k, 1)[:vorn.shape[0], :vorn.shape[1]]
+    return vorn & (gross == pose)
+
+
 def einpassen(roh, ref, pal, pose=1, band=None, masstab=None, spiegeln=False, streng=False, suche=0.12, linien=(),
-              teile=None):
+              teile=None, kerne=None):
     """roh: Pfad oder Array (RGB). ref: Bezugszelle RGBA. Gibt (Zelle RGBA, Maßstab, IoU) zurück.
     linien: [(roh_rgb, toleranz, ziel_rgb)] dünne Teile (Seil, Stift), deren Kontur beim Verkleinern sonst die Farbe
     gewinnt: jeder Zielpixel, in dem genug Rohpixel dieser Farbe liegen, bekommt ziel_rgb."""
@@ -98,7 +119,15 @@ def einpassen(roh, ref, pal, pose=1, band=None, masstab=None, spiegeln=False, st
     if spiegeln:
         rgb = rgb[:, ::-1].copy()
     vorn = freistellen(rgb, streng)
-    if teile:
+    if kerne:
+        vorn = nach_kernen(vorn, kerne, pose)
+        lab, n = ndimage.label(ndimage.binary_dilation(vorn, iterations=3))
+        if n > 1:
+            groesse = ndimage.sum(vorn, lab, range(1, n + 1))
+            vorn &= lab == 1 + int(np.argmax(groesse))
+        ys, xs = np.nonzero(vorn)
+        rahmen = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    elif teile:
         # Posen berühren sich (Möbel, Seil): Bogen in gleich breite Spalten teilen
         w = vorn.shape[1] / teile
         spalte = vorn.sum(0)
