@@ -30,9 +30,6 @@ ROH = Path(os.environ.get("CQ_GEMINI_ROH", "/tmp/roh/austausch-2026-12-19/roh"))
 # ref: Bezugszelle (bewegung, bild) für Maßstab und Lage, Standard die Zielzelle selbst
 LOEFFEL = ("966446", "c3875a", "6e4632")  # Holzlöffel (A18), nicht in Moderworts Palette
 AUFTRAEGE = {
-    "1137_brille_ab_1": ("welt-3/A1_schmidt_brille_ab_1", "schmidt", "brille_ab", 1, {}),
-    "1137_brille_ab_2": ("welt-3/A1_schmidt_brille_ab_2", "schmidt", "brille_ab", 2, {}),
-    "1137_brille_ab_3": ("welt-3/A1_schmidt_brille_ab_3", "schmidt", "brille_ab", 3, {}),
     "1245_reden_finger": ("welt-4/A2_kommissar_bogen_1", "kommissar", "reden_finger", 1, {"pose": 1, "ref": ("idle", 0)}),
     "1245_seufzen": ("welt-4/A2_kommissar_bogen_1", "kommissar", "seufzen", 1, {"pose": 2, "ref": ("idle", 0)}),
     "1248_taste_halten": ("welt-4/A2_kommissar_bogen_1", "kommissar", "taste_geben", 1, {"pose": 3, "ref": ("idle", 0)}),
@@ -62,7 +59,6 @@ AUFTRAEGE = {
     "1300_umklammern": ("welt-4/A9_sitcom_vater_bogen_1", "sitcom_vater", "dose_umklammern", 1, {"pose": 2, "ref": ("idle", 0)}),
     "1300_streicheln": ("welt-4/A9_sitcom_vater_bogen_1", "sitcom_vater", "dose_streicheln", 1, {"pose": 3, "ref": ("idle", 0)}),
     "1312_ins_grab_3": ("welt-4/A10_zombie_ins_grab_3_v2", "zombie", "ins_grab", 3, {}),
-    "1128_ofentuer_0": ("welt-3/A11_hausmeister_bogen_1", "hausmeister", "ofentuer_halten", 0, {"pose": 1, "teile": 4}),
     "1232_geraet_brust": ("welt-4/A12_fbi_agent_bogen_1", "fbi_agent", "geraet", 1, {"pose": 1, "ref": ("idle", 0), "breite": 150}),
     "1232_geraet_reichen": ("welt-4/A12_fbi_agent_bogen_1", "fbi_agent", "geraet", 2, {"pose": 2, "ref": ("idle", 0), "breite": 150}),
     "1117_schritt": ("welt-3/A16_deckert_bogen_1", "deckert", "seitschritt", 1,
@@ -91,7 +87,6 @@ AUFTRAEGE = {
     "b1151_drucken_3": ("welt-3/B5_piepsi_drucken_3", "piepsi", "drucken", 3, {}),
     "b1190_laken_1": ("welt-4/B8_fledermann_laken_werfen_1", "fledermann_kopfueber", "laken_werfen", 1, {}),
     "b1226_flucht_1": ("welt-4/B10_dr_werbepause_gestank_flucht_1", "dr_werbepause", "gestank_flucht", 1, {}),
-    "b1237_eincremen_1": ("welt-4/B12_geier_eincremen_1", "geier", "eincremen", 1, {}),
     "b1304_buntstift_2": ("welt-4/B14_wettkandidat_buntstift_2", "wettkandidat", "buntstift", 2, {}),
     "b1370_arm_1": ("finale/B16_modell_0815_arm_drehen_1", "modell_0815", "arm_drehen", 1, {}),
     "b1132_keks_2": ("welt-3/B18_herr_vier_glueckskeks_2", "herr_vier", "glueckskeks", 2, {}),
@@ -106,6 +101,30 @@ AUFTRAEGE = {
     "b1307_zapp_3": ("welt-4/B15_zappmann_bogen_1", "zappmann", "arme_ausbreiten", 0, {"pose": 3, "teile": 3, "ref": ("idle", 0)}),
     "1141_schreiben_2": ("welt-3/A16_deckert_bogen_2", "deckert", "notieren", 4, {"pose": 4, "ref": ("idle", 0)}),
 }
+# Runde 6 (Sebastian 19.12. 15:12, Rohbilder roh2/ auf dem Austauschzweig, CQ_GEMINI_ROH=…/roh2)
+AUFTRAEGE.update({
+    **{f"c11_ofentuer_{k}": ("welt-3/C11_hausmeister_ofentuer_bogen_1", "hausmeister", "ofentuer_halten", 0,
+                             {"pose": k + 1, "teile": 3}) for k in (0, 1, 2)},
+    **{f"c1_vier_{k}": ("welt-3/C1_herr_vier_loeffel_bogen_1", "herr_vier", "idle", 0,
+                        {"pose": k, "teile": 4}) for k in (1, 2)},
+    **{f"c2_kabel_{k}": ("welt-3/C2_kalle_kabel_bogen_1", "kalle", "kabel", 1,
+                         {"pose": k, "teile": 2, "ref": ("kabel", 2)}) for k in (1, 2)},
+    "c3_nicken_halb": ("welt-3/C3_morphaeus_nicken_halb", "morphaeus", "nicken", 0, {}),
+    **{f"c4_flehen_{k}": ("welt-4/C4_opa_hologramm_flehen_bogen_1", "opa_hologramm", "flehen", 1,
+                          {"pose": k, "teile": 2, "ref": ("flehen", 1)}) for k in (2,)},
+    "c5_geier_2": ("welt-4/C5_geier_eincremen_bogen_1", "geier", "eincremen", 1,
+                   {"pose": 2, "teile": 2, "ref": ("idle", 0)}),
+    **{f"c6_laken_{k}": ("welt-4/C6_fledermann_laken_werfen_bogen_1", "fledermann_kopfueber", "laken_werfen", 0,
+                         {"pose": k, "teile": 2, "ref": ("laken_werfen", 0)}) for k in (1, 2)},
+    "c7_kuchen_greifen": ("finale/C7_zeldina_finale_kuchenteller_greifen", "zeldina_finale", "kuchenteller", 0,
+                          {"ref": ("idle", 0)}),
+    **{f"c13_rennen_{k}": ("welt-4/C13_dr_werbepause_rennen_bogen_2", "dr_werbepause", "rennen", 0,
+                           {"pose": k, "teile": 4, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2, 3, 4)},
+    **{f"c13_aufstehen_{k}": ("welt-4/C13_dr_werbepause_aufstehen_bogen_1", "dr_werbepause", "gestank_flucht", 1,
+                              {"pose": k, "teile": 2, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2)},
+    **{f"c9_brille_{k}": ("welt-3/C9_schmidt_brille_ab_bogen_1", "schmidt", "brille_ab", 1,
+                          {"pose": k, "teile": 4, "ref": ("idle", 0), "masstab": 0.19}) for k in (1, 2, 3, 4)},
+})
 
 
 def erzeugen(name):

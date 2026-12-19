@@ -262,7 +262,8 @@ def nr_1137():
     a = b.anim("brille_ab")
     anhaengen(b, "brille_ab", [neu])
     a["folge"] = [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
-    _schmidt_mappe(b)
+    for k in (1, 2, 3, 4):  # Runde 6: Gemini C9, ganzer Posenbogen (Mappe bleibt, genau zwei Arme)
+        b.put("brille_ab", k, quelle(f"c9_brille_{k}"))
     _schmidt_runde6(b)
 
 
@@ -277,7 +278,7 @@ def _schmidt_runde6(b):
         oben = np.zeros(c.shape[:2], bool)
         oben[:150] = True
         c[oben & farbe(c, (227, 135, 174))] = (189, 127, 138, 255)
-        if k >= 4:                       # Arm hängt: Stand ohne Brille, in 4 die Brille in den Fingern
+        if k >= 5:                       # Arm hängt: Stand ohne Brille (4 ist Gemini C9 mit Brille in der Hand)
             brille = farbe(c, (28, 17, 14)) | farbe(c, (116, 106, 66)) | farbe(c, (8, 1, 1)) | farbe(c, (35, 43, 34))
             brille &= kasten(b.H, b.W, 64, 100, b.W, 152)
             o = bogen("schmidt_ohne_brille").get("idle", 0)
@@ -295,19 +296,6 @@ def _schmidt_runde6(b):
             n[brille] = c[brille]
             c = n
         b.put("brille_ab", k, c)
-
-
-def _schmidt_mappe(b):
-    """A1 (Gemini 19.12.): In brille_ab verschwand die grüne Mappe ab Bild 1. In 1 bis 3 (nahe Hand an der Brille)
-    klemmt sie jetzt unter dem fernen Arm (Gemini-Nachmalung, nur der Kasten um Mappe und fernen Arm); in 4 und 5
-    hängt der nahe Arm wieder, die Mappe bleibt unter dem fernen Arm (Teil links vom nahen Arm aus Pose 3)."""
-    for k in (1, 2, 3):
-        b.put("brille_ab", k, einsetzen(b.get("brille_ab", k), quelle(f"1137_brille_ab_{k}"), 18, 84, 74, 134))
-    # 4 und 5: der nahe Arm hängt (mit und ohne Brille), die Mappe bleibt wie in 3 unter dem fernen Arm: nur der Teil
-    # links vom nahen Arm aus der Gemini-Pose 3 (Mappe, ferne Hand)
-    q = quelle("1137_brille_ab_3")
-    for k in range(4, b.anim("brille_ab")["bilder"]):
-        b.put("brille_ab", k, einsetzen(b.get("brille_ab", k), q, 18, 84, 50, 134))
 
 
 # ---------------------------------------------------------------- Orakel-Oma
@@ -495,27 +483,12 @@ def nr_1128():
 
 
 def _hausmeister_tuer():
-    """A11 (19.12.): Kopf mit gelbem Augenlicht aus dem Stand in 0 und 2 (0 hatte den Kasten von vorn, deshalb drehte
-    er sich zwischen 0 und 1), 1 behält den schräg gelegten Kopf mit Dampf. Der Mopp verschwand: er lehnt jetzt in
-    allen drei Bildern an der Hüfte (Stiel und Mopp aus der Gemini-Pose 1, nur hinter/neben der Figur)."""
+    """Runde 6 (Sebastian 19.12. „das Gesicht wird bei manchen Bildern getrennt“): Der Kopf aus dem Stand saß über
+    dem vorgebeugten Rumpf mit Spalt, Augenlicht und Gitter waren angeschnitten. Jetzt alle drei Bilder aus einem
+    Gemini-Posenbogen (C11): Kopf auf dem Hals, Mopp lehnt in allen Bildern an der Hüfte, 1 mit Dampf."""
     b = bogen("hausmeister")
-    stand = b.get("idle", 0)
-    kopf = kasten(b.H, b.W, 0, 0, b.W, 65) & (stand[..., 3] > 0)
-    mopp = quelle("1128_ofentuer_0")
-    mopp_m = kasten(b.H, b.W, 0, 150, b.W, b.H) | kasten(b.H, b.W, 0, 112, b.W, b.H) & ~kasten(b.H, b.W, 0, 0, 92, b.H)
-    mopp_m &= mopp[..., 3] > 0
     for i in range(3):
-        c = b.get("ofentuer_halten", i)
-        if i != 1:
-            # Sebastian 19.12.: „das Gesicht wird bei manchen Bildern getrennt“: Der Kopf aus dem Stand saß über dem
-            # vorgebeugten Gemini-Rumpf, zwischen Kasten und Schultern blieb ein Spalt. Kopf 5 px tiefer aufsetzen.
-            tief = 5
-            c[:65 + tief][(c[:65 + tief, :, 3] > 0) & ~np.roll(kopf, tief, 0)[:65 + tief] & (np.arange(65 + tief)[:, None] < 65)] = 0
-            k2 = np.roll(kopf, tief, 0)
-            c[k2] = np.roll(stand, tief, 0)[k2]
-        frei = mopp_m & (c[..., 3] == 0)
-        c[frei] = mopp[frei]
-        b.put("ofentuer_halten", i, krumen_weg(c, 4))
+        b.put("ofentuer_halten", i, krumen_weg(quelle(f"c11_ofentuer_{i}").copy(), 4))
 
 
 def nr_1113():
@@ -557,6 +530,11 @@ def _morphaeus_nicken():
     unter dem Kinn geschlossen); nur Kopf und Kragen aus der Gemini-Nachmalung."""
     b = bogen("morphaeus")
     b.put("nicken", 3, einsetzen(b.get("nicken", 3), quelle("1143_nicken_3"), 0, 0, b.W, 63))
+    # Runde 6 (Sebastian 19.12. „wirkt sehr hart, weicher und nicht so stark“): tiefstes Bild ist jetzt das halbe
+    # Nicken (Gemini C3, Kopf und Kragen), das tiefe Bild 3 fällt weg; etwas langsamer und mit kurzem Halt unten.
+    (halb,) = anhaengen(b, "nicken", [einsetzen(b.get("nicken", 2), quelle("c3_nicken_halb"), 0, 0, b.W, 63)])
+    b.anim("nicken")["folge"] = [0, 1, 2, halb, halb, 2, 1, 0, 0]
+    b.anim("nicken")["ms"] = 130
 
 
 def nr_1139():
@@ -764,7 +742,7 @@ def nr_90019():
     """Schmidt ohne Brille trägt die grüne Mappe weiter (Sebastian 19.12.: „der grüne Ordner ist nur noch zur Hälfte
     da“). Die Fassung ohne Brille hatte gar keine Mappe, nur „akte“ (aus Schmidt übernommen); beim Umschalten nach
     brille_ab verschwand sie. Die Mappe aus Schmidts Stand (grüne Fläche, ihr Umriss) kommt jetzt in alle Bilder der
-    Fassung ohne Brille, in denen der nahe Arm hängt, und in brille_ab 4 und 5. Lage über die Beine abgeglichen."""
+    Fassung ohne Brille, in denen der nahe Arm hängt, und in brille_ab 5. Lage über die Beine abgeglichen."""
     s, o = bogen("schmidt"), bogen("schmidt_ohne_brille")
     st = s.get("idle", 0)
     gruen = np.zeros(st.shape[:2], bool)
@@ -795,5 +773,84 @@ def nr_90019():
             continue
         for i in range(a["bilder"]):
             o.put(an, i, mappe(o.get(an, i)))
-    for k in (4, 5):
+    for k in (5,):  # 4 ist Gemini C9 mit Mappe
         s.put("brille_ab", k, mappe(s.get("brille_ab", k)))
+
+
+def nr_90021():
+    """Herr Vier (Sebastian 19.12. „hat immer den Kochlöffel in der Hand und dann etwas anderes (Schale, Glückskeks)
+    und dann wieder den Kochlöffel“): In allen Bewegungen, in denen die Hand die Kelle loslässt, steckt er sie
+    zuerst hinten in das Schürzenband (Gemini C1: Kelle nach hinten, Kelle steckt) und holt sie am Ende so wieder.
+    In den Bildern dazwischen steckt die Kelle hinten im Band (Teil aus C1 Pose 2, nur hinter der Figur)."""
+    b = bogen("herr_vier")
+    stand = b.get("idle", 0)
+    p1, p2 = quelle("c1_vier_1").copy(), quelle("c1_vier_2").copy()
+    kopf = kasten(b.H, b.W, 0, 0, b.W, 50) & (stand[..., 3] > 0)
+    for p in (p1, p2):  # Kopf wie im Stand, auf die Gemini-Kopflage verschoben
+        fehler = {}
+        for dx in range(-6, 7):
+            for dy in range(-3, 4):
+                k2 = np.roll(np.roll(kopf, dy, 0), dx, 1)
+                fehler[(dx, dy)] = int((p[k2][:, 3] == 0).sum() + ((p[:50, :, 3] > 0) & ~k2[:50]).sum())
+        dx, dy = min(fehler, key=fehler.get)
+        k2 = np.roll(np.roll(kopf, dy, 0), dx, 1)
+        oben = np.zeros(kopf.shape, bool)
+        oben[:44 + dy] = True
+        p[oben & ~k2] = 0
+        p[k2] = np.roll(np.roll(stand, dy, 0), dx, 1)[k2]
+    p1, p2 = krumen_weg(p1, 3), krumen_weg(p2, 3)  # einzelne Gemini-Krümel neben dem Kopf
+    hinten = kasten(b.H, b.W, 0, 85, 26, 145) & (p2[..., 3] > 0) & (stand[..., 3] == 0)
+    kelle_hand = kasten(b.H, b.W, 62, 40, b.W, 100)  # Kelle in der Hand wie im Stand
+    hat_kelle = lambda c: int((c[kelle_hand][:, 3] > 0).sum()) > 0.5 * int((stand[kelle_hand][:, 3] > 0).sum())  # noqa: E731
+    # kochen_strahlend/_weinend rühren mit der Kelle im Topf: dort bleibt sie in der Hand
+    for an in ("haende_zeigen", "karte_reichen", "zettel_lesen", "schale_hinstellen", "glueckskeks"):
+        a = b.anim(an)
+        ein, aus = anhaengen(b, an, [p1, p2])
+        for i in range(a["bilder"] - 2):
+            c = b.get(an, i)
+            if i == 0 or hat_kelle(c):
+                continue
+            frei = hinten & (c[..., 3] == 0)
+            c[frei] = p2[frei]
+            b.put(an, i, c)
+        f = a["folge"]
+        n0 = next(i for i, k in enumerate(f) if k != 0)
+        n1 = len(f) - next(i for i, k in enumerate(reversed(f)) if k != 0)
+        a["folge"] = [0, ein, aus] + [aus] * max(0, n0 - 3) + f[n0:n1] + [aus, ein] + [0] * max(1, len(f) - n1 - 2)
+
+
+def nr_90022():
+    """Kalle kabel (Sebastian 19.12. „das Kabel erscheint einfach irgendwann?“): Nach dem Abstellen des Geräts stand
+    er plötzlich mit dem Kabel in der Hand. Jetzt greift er in der Hocke das Kabel am Gerät (Gemini C2 Pose 1) und
+    richtet sich mit ihm auf (Pose 2); das Kabel läuft dabei sichtbar vom Gerät zur Hand. Gerät aus Bild 2."""
+    b = bogen("kalle")
+    f2 = b.get("kabel", 2)
+    kabel_farbe = (18, 21, 38, 255)
+    geraet = kasten(b.H, b.W, 0, 150, 50, b.H) & (f2[..., 3] > 0)
+
+    def hand(q):
+        s = (q[..., 0] > 200) & (q[..., 1] > 160) & (q[..., 1] < 215) & (q[..., 3] > 0)
+        ys, xs = np.where(s[60:])
+        i = int(np.argmax(xs))
+        return int(xs[i]), int(ys[i]) + 60
+
+    neu = []
+    for k, dx, dy in ((1, 12, 0), (2, 6, -2)):  # Füße neben das Gerät wie in Bild 1 und 2
+        q = _verschoben(quelle(f"c2_kabel_{k}"), dx, dy)
+        o = np.zeros_like(q)
+        o[geraet] = f2[geraet]
+        m = q[..., 3] > 0
+        o[m] = q[m]
+        hx, hy = hand(q)
+        p0, p2 = np.array([50.0, 196.0]), np.array([hx, hy + 1.0])
+        p1 = np.array([(p0[0] + p2[0]) / 2, 206.0])  # Kabel hängt durch bis zum Boden
+        for t in np.linspace(0, 1, 400):
+            x, y = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t * t * p2
+            x, y = int(round(x)), int(min(round(y), 202))
+            if o[y, x, 3] == 0:
+                o[y, x] = kabel_farbe
+        neu.append(krumen_weg(o, 3))
+    g1, g2 = anhaengen(b, "kabel", neu)
+    f = b.anim("kabel")["folge"]
+    i = f.index(1)
+    b.anim("kabel")["folge"] = f[:i] + [g1, g1, g1, g2, g2] + [k for k in f[i:] if k != 1]

@@ -6,7 +6,7 @@ import numpy as np
 
 from scipy import ndimage
 
-from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle  # noqa: F401
+from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
                            gemini_bild, rig_gang)
 
@@ -241,3 +241,40 @@ def nr_1366():
         "zeit_gleich": True,
         "arm": {"zone": [88, 114, 34, 58], "farben": [[236, 188, 155], [180, 128, 107]],
                 "fuellen": [[39, 101, 108], [26, 64, 67]], "faktor": 1.0}})
+
+
+def nr_90024():
+    """Zeldina abstauben (Sebastian 19.12. „wird nicht klar, was sie da macht“; Erzähler FI_RUF_NAR_0060: „klopft sich
+    den Staub ab“): Die Hand klopft auf das Kleid, bei jedem Klopfen steigen kleine graue Staubwölkchen vom Rock auf
+    (zwei Bilder im Wechsel, Wölkchen jeweils höher und blasser). Der Gemini-Bogen C8 (Staubwedel am Tisch) passt
+    nicht zum Erzählertext und wird nicht verwendet."""
+    b = bogen("zeldina_finale")
+    hell, mittel = (214, 214, 218, 255), (168, 168, 178, 255)
+
+    def wolke(c, x, y, r, f):
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                if dx * dx + dy * dy <= r * r + 1 and 0 <= y + dy < b.H and 0 <= x + dx < b.W:
+                    c[y + dy, x + dx] = f
+
+    c1 = b.get("abstauben", 1)
+    a = c1.copy()
+    for x, y, r, f in ((77, 108, 2, hell), (81, 103, 1, mittel), (74, 116, 1, hell), (84, 110, 1, mittel)):
+        wolke(a, x, y, r, f)
+    bb = c1.copy()
+    for x, y, r, f in ((79, 100, 2, mittel), (84, 95, 1, mittel), (76, 110, 1, mittel), (87, 104, 1, hell)):
+        wolke(bb, x, y, r, f)
+    ka, kb = anhaengen(b, "abstauben", [a, bb])
+    b.anim("abstauben")["folge"] = [0, 0, 1, ka, kb, 1, ka, kb, 1, ka, kb, 0, 0]
+
+
+def nr_90025():
+    """Zeldina kuchenteller (Sebastian 19.12. „hat sie den plötzlich in der Hand?“): Sie greift erst nach hinten und
+    nimmt den Teller entgegen (Gemini C7, Kopf aus dem Stand), dann hält sie ihn vor sich; am Ende reicht sie ihn
+    auf demselben Weg zurück."""
+    b = bogen("zeldina_finale")
+    g = quelle("c7_kuchen_greifen").copy()
+    st = b.get("idle", 0)
+    g[:44, 40:100] = st[:44, 40:100]  # Kopf (der Stab rechts davon bleibt aus der Gemini-Pose)
+    (k,) = anhaengen(b, "kuchenteller", [g])
+    b.anim("kuchenteller")["folge"] = [0, k, k, k, 1, 1, 1, 1, 1, k, k, 0, 0]

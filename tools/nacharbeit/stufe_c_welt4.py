@@ -309,6 +309,11 @@ def nr_1190():
     """Fledermann kopfüber laken_werfen 1: Finger geöffnet, das Tuch löst sich seitlich (verschwand vorher aus
     der Hand)."""
     gemini_bild("fledermann_kopfueber", "laken_werfen", 1, "b1190_laken_1")
+    # Runde 6 (Sebastian 19.12. „hier vielleicht noch Zwischenschritte einbauen“): Gemini C6, erst hält er das Laken
+    # zusammengeknüllt, dann schleudert er es auf, dann die offene Hand (Bild 1).
+    b = bogen("fledermann_kopfueber")
+    k1, k2 = anhaengen(b, "laken_werfen", [quelle("c6_laken_1"), quelle("c6_laken_2")])
+    b.anim("laken_werfen")["folge"] = [0, 0, k1, k1, k1, k2, k2, 1, 1, 1, 1, 0, 0]
 
 
 def nr_1226():
@@ -317,8 +322,10 @@ def nr_1226():
 
 
 def nr_1237():
-    """Geier eincremen 1: Spiegel bleibt neben dem Flügel sichtbar, Auge und Gesicht statt leerer rosa Fläche."""
-    gemini_bild("geier", "eincremen", 1, "b1237_eincremen_1")
+    """Geier eincremen 1 (Runde 6, Sebastian 19.12. „das Gesicht muss genauer definiert werden, und was er da in den
+    Flügeln hat“): Gemini C5 Pose 2. Der nahe Flügel reibt den Kopf ein, Auge und Schnabel bleiben frei, die ferne
+    Hand hält die Cremetube wie im Stand (vorher wechselte sie zum Spiegel, der weiße Streifen am Flügel war unklar)."""
+    bogen("geier").put("eincremen", 1, quelle("c5_geier_2"))
 
 
 def nr_1251():
@@ -436,3 +443,72 @@ def nr_90020():
             for (x, y), farbe in muster.items():
                 c[y + dy, x] = farbe
             b.put("talk", atem * 3 + stufe, c)
+
+
+def nr_90023():
+    """Opa-Hologramm (Sebastian 19.12. „die Beine sehen aus, als ob sie sich zwischen Knien und Stehen nicht
+    entscheiden konnten“): Das Hologramm kniet jetzt eindeutig (Unterschenkel flach am Boden, Füße hinten, Gemini C4
+    Pose 2), in allen Bewegungen gleich. Oberkörper ab Zeile 58 aufwärts bleibt; die Figur rückt 6 px tiefer, damit
+    die Knie dort aufliegen, wo vorher die Spitze des Lichtkegels war. Zellen 62 px breit (Fuß ragt nach hinten)."""
+    b = bogen("opa_hologramm")
+    p2 = quelle("c4_flehen_2")
+    breiter(b, 62)
+    pad = (62 - p2.shape[1]) // 2
+    p2 = np.pad(p2, ((0, 0), (pad, 62 - p2.shape[1] - pad), (0, 0)))
+    naht, tiefer = 58, 6
+
+    def schieben_(c, dx, dy):
+        o = np.zeros_like(c)
+        h, w = c.shape[:2]
+        o[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = c[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+        return o
+
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            fehler = {dx: int(((schieben_(p2, dx, 0)[40:naht, :, 3] > 0) != (c[40:naht, :, 3] > 0)).sum())
+                      for dx in range(-8, 9)}
+            beine = schieben_(p2, min(fehler, key=fehler.get), 0)
+            o = c.copy()
+            o[naht:] = beine[naht:]
+            b.put(an, i, schieben_(o, 0, tiefer))
+
+
+def nr_90026():
+    """Dr. Werbepause (Sebastian 19.12. „das Rennen passt nicht“): Das Rig-Rennen bewegte nur die Beine unter dem
+    steifen Stand-Oberkörper. Jetzt ein gemalter Rennzyklus (Gemini C13, vier Posen: Aufsetzen, Durchschwingen,
+    Flugphase, Aufsetzen des anderen Fußes), Oberkörper vorgebeugt, Megafon und Schild schwingen mit den Armen.
+    Jede Pose steht zwei Bilder (8 Bilder wie vorher, 45 ms), Schrittweite in tools/schritt.py (FEST, 120 px).
+    gestank_flucht endet mit Aufrichten aus der Hocke und dem ersten Laufschritt (Hand noch an der Nase)."""
+    b = bogen("dr_werbepause")
+    stand = b.get("idle", 0)
+
+    def lage(c):
+        a = c[..., 3] > 0
+        ys, xs = np.where(a)
+        return int(ys.max()), float(xs[ys < ys.min() + 25].mean())
+
+    def schieben_(c, dx, dy):
+        o = np.zeros_like(c)
+        h, w = c.shape[:2]
+        o[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = c[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+        return o
+
+    s_unten, s_kopf = lage(stand)
+    posen = [quelle(f"c13_rennen_{k}") for k in (1, 2, 3, 4)]
+    unten = max(lage(p)[0] for p in posen)  # tiefster Fuß auf den Boden, Flugphase bleibt höher
+    dx = int(round(s_kopf - lage(posen[0])[1]))
+    for i, p in enumerate(posen):
+        c = krumen_weg(schieben_(p, dx, s_unten - unten), 3)
+        b.put("rennen", 2 * i, c)
+        b.put("rennen", 2 * i + 1, c)
+    b.anim("rennen")["ms"] = 45
+    f1 = b.get("gestank_flucht", 1)
+    f_unten, f_kopf = lage(f1)
+    neu = []
+    for k in (1, 2):
+        p = quelle(f"c13_aufstehen_{k}")
+        u, kx = lage(p)
+        neu.append(krumen_weg(schieben_(p, int(round(f_kopf - kx)), f_unten - u), 3))
+    a1, a2 = anhaengen(b, "gestank_flucht", neu)
+    b.anim("gestank_flucht")["folge"] = [0, 1, 1, 1, 1, 1, 1, a1, a1, a2]
