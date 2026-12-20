@@ -44,7 +44,7 @@
   "kalle_ohne_laptop": {"brust": 90, "fuss": [4.0, 21.5], "boden": 8, "atmen": true, "schatten": true},
   "klon": {"brust": 92, "fuss": [-3.5, 18.0], "boden": 8, "atmen": true, "schatten": true},
   "kommissar": {"brust": 84, "fuss": [5.5, 15.5], "boden": 0, "atmen": true, "schatten": true},
-  "leonidas": {"brust": 98, "fuss": [7.5, 41.5], "boden": 0, "atmen": true, "schatten": true},
+  "leonidas": {"brust": 98, "fuss": [7.0, 41.0], "boden": 0, "atmen": true, "schatten": true},
   "loewe": {"brust": 128, "fuss": [-25.5, 80.5], "boden": 0, "atmen": true, "schatten": true},
   "loewe_krone": {"brust": 87, "fuss": [-29.5, 58.5], "boden": 0, "atmen": true, "schatten": true},
   "maklerin": {"brust": 87, "fuss": [-4.5, 12.5], "boden": 0, "atmen": true, "schatten": true},

@@ -443,12 +443,52 @@ def nr_90041():
     a["folge"] = list(neu)
 
 
+def _rebellin_staebchen(c):
+    """Im GIF heben die Stäbchen Nudeln aus dem Karton und schweben über der Öffnung (Sebastian 20.12. 11:19).
+    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg; zwei Stäbchen stecken wie im Stand schräg im
+    Karton und gehen so jede Bewegung mit."""
+    from scipy import ndimage
+    karton = np.zeros(c.shape[:2], bool)
+    for rgb in REB_KARTON:
+        karton |= (c[..., 3] > 0) & (c[..., :3] == rgb).all(-1)
+    lab, n = ndimage.label(karton)
+    if not n:
+        return c
+    karton = lab == 1 + int(np.argmax(ndimage.sum(karton, lab, range(1, n + 1))))
+    ys, xs = np.nonzero(karton)
+    oben = int(ys.min())
+    x0, x1 = int(xs[ys <= oben + 3].min()), int(xs[ys <= oben + 3].max())
+    c = c.copy()
+    dunkel = c[..., :3].astype(int).sum(-1) < 160
+    for y in range(max(0, oben - 30), oben):
+        for x in range(max(0, x0 - 3), min(c.shape[1], x1 + 16)):
+            if y <= oben - 2 or not dunkel[y, x]:
+                c[y, x] = 0
+    xa = (x0 + x1) // 2 - 3
+    for t in range(17):
+        for dx, dy in ((0, 0), (1, 2)):
+            x, y = xa + dx + t, oben + 2 + dy - int(round(t * 0.6))
+            if 0 <= y < c.shape[0] and 0 <= x < c.shape[1]:
+                c[y, x, :3] = REB_STAEBCHEN
+                c[y, x, 3] = 255
+    m = c[..., 3] > 0       # Reste (Dampf-, Nudelkrümel) ohne Verbindung zur Figur
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n > 1:
+        c[lab != 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))] = 0
+    return c
+
+
+REB_KARTON = ((169, 122, 103), (197, 159, 118))
+REB_STAEBCHEN = (38, 43, 68)
+
+
 def nr_90042():
     """1157 Rebellin karton: vorher sprang der Karton vor der Brust direkt auf die flache Hand. Jetzt streckt sie
-    den Arm, reicht den Karton samt Stäbchen auf der offenen Hand hin, hält ihn und zieht ihn wieder zurück.
-    Die Stäbchen stecken im Karton und gehen jede Bewegung mit (Sebastian 20.12. 10:53)."""
+    den Arm, reicht den Karton auf der offenen Hand hin, hält ihn und zieht ihn wieder zurück. Die Stäbchen
+    stecken im Karton und gehen jede Bewegung mit (Sebastian 20.12. 10:53 und 11:19)."""
     b = bogen("rebellin")
-    neu = _r4("rebellin", "rebellin", range(1, 30), "karton", mindest=3)
+    bilder = _d5_bilder("rebellin", "r4_rebellin", range(1, 30), farben_aus=[("karton", 0)], mindest=3)
+    neu = anhaengen(b, "karton", [_rebellin_staebchen(c) for c in bilder])
     a = b.anim("karton")
     a["ms"] = 100
     a["folge"] = [0] + list(neu)
@@ -484,7 +524,10 @@ def nr_90043():
     hockt sich hin und sucht den Boden ab. Die Rückgabe beginnt in dieser Hocke ohne Buch."""
     b = bogen("erzaehler")
     _hoeher(b, ERZ_OBEN)
-    roh = _d5_bilder("erzaehler", "r4_erzaehler", range(1, 23), farben_aus=[("drehbuch_suchen", 1)])
+    # GIF 1–18: aufstehen, auf die Brust klopfen, umschauen, hinhocken, Boden absuchen. Ab 19 richtet er sich
+    # wieder auf; als Ende wirkte das wie ein Stocken mitten im Aufstehen (Sebastian 20.12. 11:19), deshalb endet
+    # die Suche in der Hocke (der Stand ist ebenfalls eine Hocke).
+    roh = _d5_bilder("erzaehler", "r4_erzaehler", range(1, 19), farben_aus=[("drehbuch_suchen", 1)])
     kontur = gif.randfarbe(b.get("idle", 0))
     roh = [_erz_hut(c, kontur) for c in roh]
     neu = anhaengen(b, "drehbuch_suchen", roh)
