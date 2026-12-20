@@ -610,10 +610,11 @@ def morse(t):
     return f2.schrift(auflegen(im, Q, f2.p, []), Q, {"grau": GRAU})
 
 
-Z.mkdir(parents=True, exist_ok=True)
-for sprache, t in T.items():
-    zus = "" if sprache == "de" else "_en"
-    for name, fn in (("telefonbuchseite", telefonbuch), ("schmidts_akte", akte), ("kochbuch", kochbuch),
-                     ("kritzelei_kammer_2", kritzelei), ("morse_tabelle", morse)):
-        fn(t).save(Z / f"{name}{zus}.png")
-        print(Z / f"{name}{zus}.png")
+if __name__ == "__main__":   # als Modul nutzbar (Stufe C, tools/nacharbeit/stufe_c_bilder.py)
+    Z.mkdir(parents=True, exist_ok=True)
+    for sprache, t in T.items():
+        zus = "" if sprache == "de" else "_en"
+        for name, fn in (("telefonbuchseite", telefonbuch), ("schmidts_akte", akte), ("kochbuch", kochbuch),
+                         ("kritzelei_kammer_2", kritzelei), ("morse_tabelle", morse)):
+            fn(t).save(Z / f"{name}{zus}.png")
+            print(Z / f"{name}{zus}.png")

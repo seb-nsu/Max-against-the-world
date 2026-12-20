@@ -666,8 +666,12 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		props["Bettlaken"] = Zustand.ist("W4_LAKEN_GEWORFEN")
 	if plan["Geist"]:
 		_geist_schweben()
-	if rid in GEISTER_ZUG_RAEUME:
+	if rid in GEISTER_ZUG_RAEUME and not _g("R6"):
 		_geister_ziehen(raum)
+	# Nach der Genre-Tür (R6) sind die Geister geflohen: keine Klickfläche „Geister“ mehr (ChatGPT-Prüfung 19.12.)
+	var geister := raum.get_hotspot("Geister") if rid == "spukhaus_keller" else null
+	if is_instance_valid(geister):
+		geister.visible = not _g("R6")
 	for p in raum.get_props():
 		if props.has(p.script_name):
 			# Auch einblenden, wenn das Rätsel mitten im Raum fällt (Taste Stumm nach der Genre-Tür):
@@ -2015,6 +2019,9 @@ func _geister_ziehen(raum: CQRaum) -> void:
 		await raum.get_tree().create_timer(pause).timeout
 		pause = randf_range(GEISTER_ZUG_PAUSE.x, GEISTER_ZUG_PAUSE.y)
 		if not is_instance_valid(raum) or not raum.is_inside_tree():
+			return
+		if _g("R6"):  # die Geister sind geflohen (Genre-Tür)
+			raum.remove_meta("geister_zug")
 			return
 		if Spiel.in_szene == 0:
 			await geist_zieht_vorbei(

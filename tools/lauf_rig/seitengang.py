@@ -250,6 +250,27 @@ class Seitengang:
             img[oben_um] = P["linie"]
             um_vs = um & (vorn >= vs) & (vorn < vs + 1)
             img[um_vs] = P["linie"]
+        if "textur" in k:
+            # Stoffmuster aus dem Stand (Schmidt, 20.12.): Innenpixel holen ihre Farbe aus einem geraden Stück Hose im
+            # Stand, quer ab der Hinterkante, längs entlang der Beinachse; nur Farben aus "textur.farben"
+            tx = k["textur"]
+            x0, x1, y0, y1 = tx["x0"], tx["x1"], tx["y0"], tx["y1"]
+            ph, pv = len(k.get("profil_hinten", [])), len(k.get("profil_vorn", []))
+            tl = tlen if k.get("rund") else np.where(unten, t2 + L1, t1)
+            innen = m & (hinten >= ph) & (vorn >= pv)
+            qx = np.clip(np.floor(x0 + hinten - ph).astype(int), x0, x1)
+            n = y1 - y0 + 1
+            r_ = np.mod(np.floor(tl).astype(int), 2 * n)
+            qy = y0 + np.where(r_ < n, r_, 2 * n - 1 - r_)          # gespiegelt weiter, keine Naht
+            q = self.st[qy, qx]
+            erlaubt = np.zeros(innen.shape, bool)
+            for f in tx["farben"]:
+                erlaubt |= (q[..., :3] == f).all(-1)
+            ok = innen & erlaubt & (q[..., 3] > 0)
+            neu = q.copy()
+            if fern:
+                neu[..., :3] = (neu[..., :3].astype(float) * tx.get("fern", 0.82)).astype(np.uint8)
+            img[ok] = neu[ok]
         # Umriss: Maskenpixel mit Nachbar außerhalb (4er)
         aussen = ~m
         rand = m & (ndimage.binary_dilation(aussen, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)))

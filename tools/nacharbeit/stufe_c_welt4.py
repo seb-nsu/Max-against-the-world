@@ -465,7 +465,25 @@ def nr_1237():
     """Geier eincremen 1 (Runde 6, Sebastian 19.12. „das Gesicht muss genauer definiert werden, und was er da in den
     Flügeln hat“): Gemini C5 Pose 2. Der nahe Flügel reibt den Kopf ein, Auge und Schnabel bleiben frei, die ferne
     Hand hält die Cremetube wie im Stand (vorher wechselte sie zum Spiegel, der weiße Streifen am Flügel war unklar)."""
-    bogen("geier").put("eincremen", 1, quelle("c5_geier_2"))
+    b = bogen("geier")
+    b.put("eincremen", 1, quelle("c5_geier_2"))
+    _geier_spiegel(b)
+
+
+def _geier_spiegel(b, dx=-4, dy=4):
+    """Thread „Restliche Grafik“ (20.12., offen aus Runde 6): Beim Eincremen war der Spiegel weg. Der ferne Flügel
+    reibt den Kopf, deshalb hält jetzt die nahe Faust Tube und Spiegel zusammen; der Spiegel (Stand Zeilen 21–35,
+    x 59–69) steht schräg vor dem Flügel auf Augenhöhe der Brust, der Griff läuft in die Faust."""
+    f0, c = b.get("eincremen", 0), b.get("eincremen", 1)
+    for y in range(21, 36):
+        for x in range(59, 70):
+            if f0[y, x, 3]:
+                c[y + dy, x + dx] = f0[y, x]
+    for y, x in ((40, 57), (41, 56), (42, 56), (43, 55), (44, 55), (45, 54)):
+        c[y, x] = (9, 4, 8, 255)
+    for y, x in ((40, 58), (41, 57), (42, 57), (43, 56), (44, 56), (45, 55)):
+        c[y, x] = (82, 66, 68, 255) if c[y, x, 3] else (38, 43, 68, 255)
+    b.put("eincremen", 1, c)
 
 
 def nr_1251():
