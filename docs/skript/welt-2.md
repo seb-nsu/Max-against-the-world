@@ -191,7 +191,7 @@ Zwei Durchgangsräume, kein Rätsel. Am Hafen von Syrakus liegt der Tintenfisch 
 | W2\_HAFS\_MAX\_0075 | Max | Das Zahnrad über der Tür dreht sich im Wind. Hier erfindet sogar das Türschild was. | Ansehen: Gasse zur Werkstatt, zweites Mal |
 | W2\_HAFS\_MAX\_0080 | Max | Die Sanduhr von Syrakus. Hier liegt der ganze Sand unten, weil hier die Linie zu Ende ist. | Ansehen: Sanduhr Syrakus |
 | W2\_HAFS\_MAX\_0085 | Max | „Endstation, bitte alle aussteigen.“ Ich sag das gerade in Gedanken mit Bahnhofsstimme. | Ansehen: Sanduhr Syrakus, zweites Mal |
-| W2\_HAFS\_PIX\_0090 | Pixel | Möwen. Sie schreien, als hätte man ihnen das Mittagessen weggenommen. // Ich kenne dieses Gefühl. Ich kenne es von jedem Tag, an dem du den Napf vergisst. | Zuruf-Ersatz bei Möwen im Hintergrund |
+| W2\_HAFS\_PIX\_0090 | Pixel | Möwen. Sie schreien, als hätte man ihnen das Mittagessen weggenommen. | Zuruf-Ersatz bei Möwen im Hintergrund |
 
 ## 7. Thronsaal: Ankunft und Ansehen
 
@@ -230,7 +230,7 @@ Ansehen im Thronsaal:
 | W2\_THRO\_PIX\_0220 | Pixel | Ein Vorfahre. Er sieht sehr ausgeruht aus, was nach viertausend Jahren Schlaf auch das Mindeste ist. // Ich bin so neidisch, dass ich es kaum in Worte fassen kann. // Ich tue es trotzdem, weil ich in Worten sehr gut bin. | Ansehen: Mumifizierte Katze, zweites Mal |
 | W2\_THRO\_MAX\_0230 | Max | Der Fries an der Wand. Lauter Leute, die seitwärts tanzen, und einer hat einen riesigen Lautsprecher auf der Schulter. | Ansehen: Wandfries |
 | W2\_THRO\_MAX\_0240 | Max | Der mit dem Lautsprecher tanzt als Einziger vorwärts. | Ansehen: Wandfries, zweites Mal |
-| W2\_THRO\_PIX\_0250 | Pixel | Das Ding heißt Ghettoblaster. Es wog ungefähr so viel wie ich und fraß acht Batterien auf einmal. // Eine ehrliche Maschine. Laut, schwer und hungrig, wie alle guten Dinge auf dieser Welt. | Ansehen: Wandfries, drittes Mal |
+| W2\_THRO\_PIX\_0250 | Pixel | Das Ding heißt Ghettoblaster. Es wog ungefähr so viel wie ich und fraß acht Batterien auf einmal. | Ansehen: Wandfries, drittes Mal |
 | W2\_THRO\_MAX\_0260 | Max | Säulen, so dick wie Mammutbäume, mit Blättern oben dran. Die Zeichen haben sie sich für die Wand aufgehoben. | Ansehen: Säulen |
 | W2\_THRO\_MAX\_0265 | Max | Glatter Stein bis oben hin. Die Zeichen stehen in den Feldern an der Wand, die aussehen wie ein Fenster. | Ansehen: Säulen, zweites Mal |
 | W2\_THRO\_MAX\_0270 | Max | Eine Inschrift mit vier Feldern und darunter eine kleine Tabelle. Hier hat jemand die Spielregeln an die Wand gemeißelt. | Ansehen: Inschrift; öffnet Nahansicht |
@@ -823,7 +823,7 @@ Marktplatz neben dem Stadion. Cicero redet am Pult vor römischen Touristen, Tir
 | W2\_AGOR\_CIC\_0610 | Cicero | Ich habe es ausgerechnet. Dreimal, mit einer Rede dazwischen. Jedes Mal kamen hundertsiebenunddreißig Jahre heraus. Und eine Erkältung. |  |
 | W2\_AGOR\_MAX\_0270 | Max | Archimedes lebt aber. Er steht in Syrakus in seiner Werkstatt. Nass. | Option Cicero; nach dem Besuch in Syrakus |
 | W2\_AGOR\_CIC\_0280 | Cicero | Unsinn. Archimedes ist seit hundertsiebenunddreißig Jahren tot. Es steht in meinen Büchern, und meine Bücher irren nicht. // Der Mann in Syrakus ist ein Schwindler mit nassen Haaren. |  |
-| W2\_AGOR\_PIX\_0290 | Pixel | Er glaubt einem Buch mehr als einem nassen Mann vor seiner Nase. // Ich kenne das. Ich glaube der Dose auch mehr als dem Napf, und ich habe damit bisher immer recht behalten. | nach 0280 |
+| W2\_AGOR\_PIX\_0290 | Pixel | Er glaubt einem Buch mehr als einem nassen Mann vor seiner Nase. | nach 0280 |
 | W2\_AGOR\_MAX\_0300 | Max | Und wo suchst du das Grab? | Option Cicero (bleibt) |
 | W2\_AGOR\_CIC\_0310 | Cicero | In Syrakus, auf dem Hügel vor der Stadt, zwischen Dornen und Brombeeren. Dort liegt es, das weiß ich. Ich finde es nur nicht. // Ich brauche einen Stein. Einen alten. | Hinweis Rätsel 10 |
 | W2\_AGOR\_MAX\_0620 | Max | Einen alten Stein? Steine sind doch alle alt. |  |
@@ -1077,7 +1077,7 @@ Gleich nach Tag 1 fehlt der offizielle Diskus. Vier Verdächtige, je zwei Aussag
 | W2\_DISK\_MAX\_0300 | Max | Der echte Diskus. Bronze, mit Kurzschrift zerkratzt. Jeder sagt, der fliegt am besten, und ich glaub jedem. | Ansehen: Diskus |
 | W2\_DISK\_MAX\_0305 | Max | Ich wieg ihn in der Hand. Er ist schwer und will fliegen. Ich will nur, dass er das ohne mich tut. | Ansehen: Diskus, zweites Mal |
 | W2\_DISK\_MAX\_0310 | Max | Eine Schallplatte: „Schlager für Erfinder, Folge 3“. // Opa hat sie mir in die Tasche geschmuggelt. Sie ist rund, und sie fliegt. Mehr muss sie nicht. | Ansehen: Schallplatte |
-| W2\_DISK\_PIX\_0320 | Pixel | Folge 3. Dein Großvater besitzt alle drei, und er singt jedes Mal mit. // Ich habe es überlebt, und ich weiß bis heute nicht, wie. Ich glaube, ich habe mich unter das Sofa gerettet. | Ansehen: Schallplatte, zweites Mal |
+| W2\_DISK\_PIX\_0320 | Pixel | Folge 3. Dein Großvater besitzt alle drei, und er singt jedes Mal mit. | Ansehen: Schallplatte, zweites Mal |
 | W2\_DISK\_MAX\_0330 | Max | Eine Wurfscheibe, bunt und aus Plastik. Die ist seit dem Schulausflug in meiner Bauchtasche. Sie fliegt besser als ich. | Ansehen: Wurfscheibe |
 | W2\_DISK\_MAX\_0335 | Max | Auf der Unterseite steht noch „Klassenfahrt 7b“. Das wird die Antike nie entziffern. | Ansehen: Wurfscheibe, zweites Mal |
 | W2\_DISK\_MAX\_0340 | Max | Ich geb's auf. Ich nehm einen Ersatz: Teller, Platte oder Scheibe. Hauptsache rund. | Option bei Leonidas: Ersatz wählen |
@@ -1117,7 +1117,7 @@ Cicero tritt erst an, wenn er das Grab gefunden hat: in Syrakus, genau 137 Jahre
 | W2\_GRAB\_CIC\_0170 | Cicero | Dort! Zwischen den Dornen! Kugel und Zylinder! Das Grab des Archimedes! Ich habe es gefunden! Ich! Nach hundertsiebenunddreißig Jahren! | stürmt herbei |
 | W2\_GRAB\_ARC\_0180 | Archimedes | Er hat ihn gefunden. Meinen Stein, den ich entworfen habe und den du bestellt hast. Ich stehe direkt daneben. Ich lebe. | neben Max, trocken |
 | W2\_GRAB\_CIC\_0190 | Cicero | Und ein Pilger, der dem großen Toten ähnlich sieht! Wie passend! Wie ergreifend! Ich muss eine Rede halten. // Nein: Ich muss ringen. Morgen, im Stadion. Ich trete an! | Rätsel 10 gelöst |
-| W2\_GRAB\_PIX\_0200 | Pixel | Dieser Mann hat ein Grab gefunden, dessen Bewohner ihm gerade dabei zusieht. // Das ist das Traurigste, was ich je gesehen habe. // Gleich nach einem leeren Napf. Den vergisst man nie. |  |
+| W2\_GRAB\_PIX\_0200 | Pixel | Dieser Mann hat ein Grab gefunden, dessen Bewohner ihm gerade dabei zusieht. // Das ist das Traurigste, was ich je gesehen habe. |  |
 | W2\_GRAB\_ARC\_0210 | Archimedes | Zwei Drittel. Er hat nicht mal die zwei Drittel gelobt. Hundertsiebenunddreißig Jahre, und keiner lobt die zwei Drittel. | nach 0200 |
 | W2\_GRAB\_MAX\_0215 | Max | Ich find die zwei Drittel gut. Ehrlich. Sehr sauber gerechnet. |  |
 | W2\_GRAB\_CIC\_0240 | Cicero | Ein Haufen! Seit Jahren suche ich das Grab eines Genies, und man zeigt mir einen Haufen. Alt ist der nicht. Nur schlecht gemacht. | zerbröselter Haufen auf Sockel |
@@ -1277,7 +1277,7 @@ Rechtsklick auf einen Gegenstand in der Inventarleiste. Erstes Mal die erste Zei
 | W2\_INV\_MAX\_0310 | Max | Ein leeres Papyrusblatt, frisch aus dem Nil. Riecht nach Fluss. Und nach Krokodil. | Ansehen: Papyrusblatt |
 | W2\_INV\_MAX\_0315 | Max | Ich hab es gegen das Licht gehalten. Keine geheime Botschaft, nur Fasern. Ich hatte mehr erwartet. | Ansehen: Papyrusblatt, zweites Mal |
 | W2\_INV\_MAX\_0320 | Max | Der goldene Teller vom Pharao. Pixel sieht ihn an wie einen Napf, der endlich seinen Rang erkannt hat. | Ansehen: Pharaonenteller |
-| W2\_INV\_PIX\_0325 | Pixel | Golden, rund und leer. Wenn man mir den hinstellt, bin ich offiziell eine Gottheit. // Ich warte nur noch auf einen angemessenen Anlass. Zum Beispiel Thunfisch darauf. | Ansehen: Pharaonenteller, zweites Mal |
+| W2\_INV\_PIX\_0325 | Pixel | Golden, rund und leer. Wenn man mir den hinstellt, bin ich offiziell eine Gottheit. | Ansehen: Pharaonenteller, zweites Mal |
 | W2\_INV\_MAX\_0330 | Max | Ein Fladenbrot, noch warm. Es riecht nach dem Bäcker bei uns an der Ecke, und der hat garantiert nicht dreitausend Jahre Erfahrung. | Ansehen: Brot |
 | W2\_INV\_MAX\_0335 | Max | Ich hab kurz überlegt, reinzubeißen. Dann hab ich an Pixels Gesicht gedacht und es gelassen. | Ansehen: Brot, zweites Mal |
 | W2\_INV\_MAX\_0340 | Max | Datteln, klebrig, süß und runzlig. Wie Rosinen, die es im Leben zu was gebracht haben. | Ansehen: Datteln |

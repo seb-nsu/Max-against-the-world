@@ -59,7 +59,7 @@ Szene beim Eintritt aus Kanal 42. Max und Pixel landen in einer Pfütze vor der 
 | W3\_STR\_MAX\_0250 | Max | Fliegende Autos, und trotzdem stehen sie im Stau. Nur eben übereinander. | Ansehen: Himmel mit fliegenden Autos |
 | W3\_STR\_MAX\_0255 | Max | Da oben hupt einer. Im Himmel. Hier stehen sogar die Wolken im Stau. | Ansehen: Himmel mit fliegenden Autos, zweites Mal |
 | W3\_STR\_MAX\_0260 | Max | Dampf aus dem Gitter. Unter uns kocht jemand. Oder die ganze Stadt schwitzt. | Ansehen: Dampfgitter |
-| W3\_STR\_PIX\_0270 | Pixel | Warm, und trocken von unten. Ich bleibe hier. // Ruf mich, wenn die Welt gerettet ist oder wenn jemand Thunfisch verteilt. Was davon zuerst kommt, ist mir gleich. | Ansehen: Dampfgitter, zweites Mal |
+| W3\_STR\_PIX\_0270 | Pixel | Warm, und trocken von unten. Ich bleibe hier. | Ansehen: Dampfgitter, zweites Mal |
 | W3\_STR\_MAX\_0280 | Max | Eine Gasse hinter der Apotheke. Da steht ein Automat und leuchtet, als hätte er ein Geheimnis. | Ansehen: Apothekengasse; vor Rätsel 1 |
 | W3\_STR\_MAX\_0285 | Max | Der Automat in der Gasse blinkt im Takt: rot, blau, rot, blau. Als könnte er sich selbst nicht entscheiden. | Ansehen: Apothekengasse, zweites Mal; vor Rätsel 1 |
 | W3\_STR\_DEC\_0290 | Deckert | Nicht so schnell, Junge. In die Gasse kommt nur, wer nachweislich ein Mensch ist. Und nachweislich heißt: von mir. | Benutzen: Apothekengasse; vor Rätsel 1 |
@@ -1282,7 +1282,7 @@ Pixel wird als Gegenstand aus dem Inventar auf eine Figur oder einen Hotspot gez
 | W3\_BAS\_PIX\_1060 | Pixel | Die Kapsel riecht nach dir. Nach Hoodie, Regen und dem Rest der Suppe. Ich lege mich auf den Deckel. Warm. Gut. Bleib ruhig drüben. | Pixel auf Max' Kapsel, zweites Mal; Max schläft |
 | W3\_BAS\_PIX\_1070 | Pixel | Tastatur. Warm. Genau so breit wie ich. Sie wurde für mich gebaut, und jemand hat vergessen, es mir zu sagen. | Pixel auf Terminal |
 | W3\_BAS\_PIX\_1080 | Pixel | Pizzakarton, leer. Der Geruch ist noch da. Ein Karton, der nach Essen riecht und keins hat. Wie ein Versprechen von Max. | Pixel auf Pizzakartons |
-| W3\_BAS\_PIX\_1090 | Pixel | Ein Handtuch, trocken, Baumwolle. Ich wickle mich ein und komme nicht wieder heraus. // Ruf mich, wenn es Thunfisch gibt. Oder lass es, dann bleibe ich eben hier drin. | Pixel auf Handtuch |
+| W3\_BAS\_PIX\_1090 | Pixel | Ein Handtuch, trocken, Baumwolle. Ich wickle mich ein und komme nicht wieder heraus. | Pixel auf Handtuch |
 | W3\_BAS\_PIX\_1100 | Pixel | Er summt, ich schnurre, wir harmonieren. Dann summt er lauter. // Er will die Bühne für sich. Das kann ich ihm nicht übelnehmen, ich will sie auch. | Pixel auf Großrechner |
 | W3\_BAS\_PIX\_1110 | Pixel | Kalter Kaffee. Zäh. Riecht nach einer Woche. Ich rieche daran und bin drei Tage wach. | Pixel auf Kalles Tasse, vor Rätsel 13 |
 | W3\_BAS\_PIX\_1120 | Pixel | Der Schacht riecht nach Metall und Zugluft, also nach Abenteuer, und Abenteuer hasse ich. Ich gehe trotzdem hinein, denn er ist eng. | Pixel auf Lüftungsschacht |
