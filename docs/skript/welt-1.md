@@ -227,7 +227,7 @@ Ansehen in der Taverne:
 | W1\_TAV\_MAX\_0170 | Max | „Gesucht: Drache. Belohnung: fünf Goldmünzen.“ Da ist jemand ziemlich optimistisch, was Drachen angeht. | Steckbrief-Plakat Drache |
 | W1\_TAV\_MAX\_0175 | Max | Darunter steht kleiner: „Bitte nicht lebend bringen. Der letzte hat die Theke angezündet.“ | Steckbrief-Plakat Drache, zweites Mal |
 | W1\_TAV\_MAX\_0180 | Max | Ein Huhn im Korb. Es guckt mich an, als würde ich ihm noch Geld schulden. | Huhn |
-| W1\_TAV\_PIX\_0190 | Pixel | Ein Huhn. Ich verspüre gerade einen sehr natürlichen, sehr alten Impuls. // Ich unterdrücke ihn, und zwar einzig und allein für den Thunfisch. Merk dir das, falls ich je Dankbarkeit verlange. | Huhn, Pixel |
+| W1\_TAV\_PIX\_0190 | Pixel | Ein Huhn. Ich verspüre gerade einen sehr natürlichen, sehr alten Impuls. | Huhn, Pixel |
 | W1\_TAV\_MAX\_0200 | Max | Ein Kaminfeuer. Zu Hause läuft das als Zehn-Stunden-Video. | Kamin |
 | W1\_TAV\_MAX\_0205 | Max | Auf dem Sims steht ein Pokal: „Zweiter Platz, Armdrücken gegen Troll.“ Mehr als zwei Teilnehmer hatte das Turnier wohl nicht. | Kamin, zweites Mal |
 | W1\_TAV\_MAX\_0210 | Max | Rostige Schwerter mit Namensschildern: Gerhard, Birgit, Gerhard der Zweite. Humbert hat eindeutig Lieblinge. | Schwerter-Sammlung |
@@ -362,7 +362,7 @@ Weitere Gegenstände und Fehlversuche in der Taverne:
 | W1\_TAV\_MAX\_1423 | Max | Ein Ei, ganz allein im Korb. Berta zetert vom Dachbalken, aber runter kommt sie nicht. | Ansehen: Ei; Berta auf dem Dachbalken |
 | W1\_TAV\_MAX\_1425 | Max | Ich greif nach dem Ei, und das Huhn hackt nach mir. Es sitzt drauf wie auf einem Sparbuch. | Ei, solange Berta darauf sitzt |
 | W1\_TAV\_HUH\_1426 | Huhn | Gack! | nach 1425 |
-| W1\_TAV\_PIX\_1427 | Pixel | Frag sie doch erst mal, was sie will. Ich übersetze, gegen Gebühr. // Die Gebühr ist Thunfisch. Das weißt du, und Berta ahnt es. | nach 1425, erstes Mal |
+| W1\_TAV\_PIX\_1427 | Pixel | Frag sie doch erst mal, was sie will. Ich übersetze, gegen Gebühr. | nach 1425, erstes Mal |
 | W1\_TAV\_MAX\_1430 | Max | Ein Ei, noch warm. Berta zetert vom Dachbalken. Ich hab's verdient. | Nehmen: Ei unter dem Huhn |
 | W1\_TAV\_HUH\_1440 | Huhn | Gaaack. | nach 1430 |
 | W1\_TAV\_PIX\_1450 | Pixel | Ein Ei. Weich gekocht. Zum Frühstück. Das kommt auf meine Liste. // Nicht dieses hier, wohlgemerkt, sondern ein eigenes. Ich teile meine Eier nicht mit Kesseln. | nach 1430; Pixels Wunsch Welt 1; ins Notizbuch (Seite 3) kommt er erst im Zwischenspiel 1 |
@@ -417,7 +417,7 @@ Der Schmied schmiedet nur noch Kochgeschirr, seit die Ziege bei ihm wohnt. Hier 
 | W1\_SCHM\_SCH\_0100 | Schmied | Nimm. Nimm alles. Nur nicht die Hoffnung, die habe ich selbst nicht mehr. | nach 0090 |
 | W1\_SCHM\_MAX\_0110 | Max | Klong. Ich hab auf einen Amboss gehauen. Damit hab ich für heute genug geleistet. | Benutzen: Amboss |
 | W1\_SCHM\_MAX\_0120 | Max | Zu heiß. Meine Augenbrauen sind dagegen. | Benutzen: Esse |
-| W1\_SCHM\_PIX\_0130 | Pixel | Pfannen, die noch nie benutzt wurden. Eine Tragödie in Blech. // Was man in ihnen alles hätte braten können. Fisch. Mehr Fisch. Und zum Nachtisch Fisch. | Pixel schnuppert: Kochgeschirr |
+| W1\_SCHM\_PIX\_0130 | Pixel | Pfannen, die noch nie benutzt wurden. Eine Tragödie in Blech. | Pixel schnuppert: Kochgeschirr |
 | W1\_SCHM\_SCH\_0140 | Schmied | Eine Katze. Frisst sie Eisen? Nein? Dann darf sie bleiben. Sie darf sogar wohnen. | Pixel auf Schmied |
 
 Gespräch mit dem Schmied:
@@ -550,7 +550,7 @@ Lösung und Fehlversuche von Rätsel 2:
 | W1\_STAB\_MAX\_0560 | Max | Eine rot-weiß gestreifte Socke. Sie sortiert, aber wonach, weiß keiner so genau. | Ansehen: Sortierende Socke |
 | W1\_STAB\_MAX\_0565 | Max | Sie hat sich gerade selbst nach Farbe sortiert, rot zu rot und weiß zu weiß. Für eine Socke ist sie erstaunlich ordentlich. | Ansehen: Sortierende Socke, zweites Mal |
 | W1\_STAB\_PIX\_0570 | Pixel | Sie hat mich soeben einsortiert, und zwar unter „Edel“. // Ich mag sie. In diesem Königreich hat sonst niemand einen Blick für Qualität. | Ansehen: Socke, Pixel |
-| W1\_STAB\_PIX\_0575 | Pixel | Sie hat mich ein zweites Mal einsortiert, diesmal unter „Unbezahlbar“. // Ich werde ihr ewig treu sein. Oder wenigstens bis zum nächsten Thunfisch. | Ansehen: Socke, Pixel, zweites Mal |
+| W1\_STAB\_PIX\_0575 | Pixel | Sie hat mich ein zweites Mal einsortiert, diesmal unter „Unbezahlbar“. | Ansehen: Socke, Pixel, zweites Mal |
 | W1\_STAB\_MAX\_0580 | Max | Hm. Hm. Hmm. Sie denkt nach, und zwar über mich. Das macht sonst eigentlich keiner. | Benutzen: Socke im Inventar |
 | W1\_STAB\_MAX\_0590 | Max | Schwing. Nichts. Noch nichts. Aber es hat sich schon ziemlich dramatisch angefühlt. | Benutzen: Kochlöffel-Zauberstab ohne Ziel; Schwing-Animation |
 | W1\_STAB\_MAX\_0600 | Max | Nicht hier. Wenn mich schon ein Löffel wählt, soll der Stabmacher wenigstens zusehen. Der weint dann bestimmt. | Käsefondue auf Kochlöffel; außerhalb des Zauberstab-Ladens, R2 bleibt offen |

@@ -563,7 +563,7 @@ Max kommt durch die Grabplatte in den Keller. Die verkettete Tür nach oben blei
 | W4\_KELL\_MAX\_0140 | Max | Eine Tür mit mehr Ketten als Holz. Da oben geht es weiter, aber von hier unten eben nicht. | Ansehen: verkettete Tür |
 | W4\_KELL\_MAX\_0145 | Max | Ich zähl die Schlösser. Sieben. Wer auch immer da oben wohnt, will wirklich keinen Besuch. | Ansehen: verkettete Tür, zweites Mal |
 | W4\_KELL\_MAX\_0150 | Max | Zu, natürlich. Im Horrorfilm ist die Tür immer zu, bis zum ungünstigsten Moment. | Benutzen: verkettete Tür |
-| W4\_KELL\_PIX\_0160 | Pixel | Diese Tür geht nicht auf, und das ist keine Frage von Schlüsseln, sondern von Genre. Hier geht grundsätzlich nichts auf. // In der Sitcom dagegen geht ständig alles auf, alle zwei Minuten platzt dort jemand herein. // Denk mal drüber nach. Ich mache inzwischen ein Nickerchen. | Benutzen: verkettete Tür, zweites Mal; Kaskade; Hinweis R6a |
+| W4\_KELL\_PIX\_0160 | Pixel | Diese Tür geht nicht auf, und das ist keine Frage von Schlüsseln, sondern von Genre. Hier geht grundsätzlich nichts auf. // In der Sitcom dagegen geht ständig alles auf, alle zwei Minuten platzt dort jemand herein. | Benutzen: verkettete Tür, zweites Mal; Kaskade; Hinweis R6a |
 | W4\_KELL\_MAX\_0170 | Max | Die Geister. Drei Laken mit Löchern drin. Sie sehen aus wie Faschingskostüme, die nach der Party keiner abgeholt hat. | Ansehen: Geister |
 | W4\_KELL\_GST\_0180 | Geist | Buuuh? Buh. | Reden: Geist |
 | W4\_KELL\_MAX\_0190 | Max | Die sagen nichts, die machen nur „Buh“. Als hätte jemand bei denen den Ton vergessen. | nach 0180; Hinweis auf Stumm |
@@ -697,7 +697,7 @@ Drei Fragen über andere Sender. Max darf jederzeit umschalten und nachsehen; Ge
 | W4\_BONU\_GER\_0210 | Gerd Glück | DREI VON DREI! Der Hauptgewinn! Endlich! In DIESER Sendung! // Der Splitscreen-Adapter! Zwei Sender, ein Bild, kein Streit mehr auf dem Sofa! | Preis-Podest dreht, Konfetti |
 | W4\_BONU\_MAX\_0220 | Max | Zwei Sender gleichzeitig. Opa und Oma hätten das gebraucht, dann wäre der Sonntagabend friedlich gewesen. | nimmt den Adapter |
 | W4\_BONU\_GER\_0230 | Gerd Glück | Und damit ist Ihr Hauptgewinn NICHT mehr in einer anderen Sendung! Ich wiederhole: NICHT! Das sagt man hier selten! | Zahnblitz |
-| W4\_BONU\_PIX\_0240 | Pixel | Der Satz wurde gerade zurückgenommen. Zum ersten Mal in vier Welten. // Ich brauche einen Moment. Vielleicht auch ein Kissen und eine Decke. |  |
+| W4\_BONU\_PIX\_0240 | Pixel | Der Satz wurde gerade zurückgenommen. Zum ersten Mal in vier Welten. |  |
 | W4\_BONU\_GER\_0250 | Gerd Glück | Bleiben Sie dran! Nach der Bonusrunde ist vor der Bonusrunde! Also nicht, aber das sagt man so! | Abschluss R9 |
 | W4\_BONU\_GER\_0260 | Gerd Glück | Die Bonusrunde braucht Vorbereitung! Sehen Sie sich um! In der Küche, in der Savanne, in der Werbung! Dann reden wir! | Option Bonusrunde ohne Voraussetzungen |
 | W4\_BONU\_MAX\_0270 | Max | Er will, dass ich fernsehe, bevor ich fernsehen darf. Das ist dann wohl das Vorprogramm. | nach 0260 |

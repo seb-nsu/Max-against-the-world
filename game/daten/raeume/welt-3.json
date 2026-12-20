@@ -689,8 +689,7 @@
        "zeile": "W3_STR_PIX_0270",
        "sprecher": "PIX",
        "blasen": [
-        "W3_STR_PIX_0270",
-        "W3_STR_PIX_0270_2"
+        "W3_STR_PIX_0270"
        ],
        "mal": 2
       }
@@ -1820,8 +1819,7 @@
        "zeile": "W3_BAS_PIX_1090",
        "sprecher": "PIX",
        "blasen": [
-        "W3_BAS_PIX_1090",
-        "W3_BAS_PIX_1090_2"
+        "W3_BAS_PIX_1090"
        ],
        "figur": "PIX"
       }
