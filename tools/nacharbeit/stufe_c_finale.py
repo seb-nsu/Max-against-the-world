@@ -457,10 +457,39 @@ def _rebellin_karton(c):
     return karton, float(xs.mean()), float(np.median([ys[xs == x].min() for x in np.unique(xs)]))
 
 
-def _rebellin_staebchen(c, anker):
+REB_KARTON_BILD = (    # gezeichneter Nudelkarton, oben offen, rechts die helle Seite
+    ".KKKKKKKKKK.",
+    "KDDDDDDDDDDK",
+    "KFFFFFFFSSSK",
+    ".KFFFFFFSSK.",
+    ".KFFFFFFSSK.",
+    ".KFFFFFFSSK.",
+    ".KFFFFFFSSK.",
+    ".KFFFFFFSSK.",
+    "..KFFFFFSK..",
+    "..KKKKKKKK..",
+)
+REB_KARTON_FARBEN = {"K": (26, 15, 15), "D": (57, 54, 51), "F": (169, 122, 103), "S": (197, 159, 118)}
+REB_HAUT = (241, 186, 157)
+
+
+def _rebellin_vorlage():
+    """Feste Kartonvorlage (RGBA), Mitte x, Unterkante y, Öffnung y. Gemini zeichnete den Karton in jedem Bild
+    anders (Laschen, doppelte Kanten), deshalb ein eigener sauberer Karton für alle Bilder (Sebastian 11:44)."""
+    v = np.zeros((len(REB_KARTON_BILD), len(REB_KARTON_BILD[0]), 4), np.uint8)
+    for y, zeile in enumerate(REB_KARTON_BILD):
+        for x, z in enumerate(zeile):
+            if z != ".":
+                v[y, x, :3] = REB_KARTON_FARBEN[z]
+                v[y, x, 3] = 255
+    return v, (v.shape[1] - 1) / 2, v.shape[0] - 1, 1
+
+
+def _rebellin_staebchen(c, ziel, vorlage):
     """Im GIF heben die Stäbchen Nudeln aus dem Karton und schweben über der Öffnung (Sebastian 20.12. 11:19).
-    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg; zwei Stäbchen stecken wie im Stand schräg im
-    Karton. anker (x, y) ist über die Nachbarbilder geglättet, damit die Stäbchen nicht zappeln (11:33)."""
+    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg. Der Karton selbst wechselte von Bild zu Bild
+    Laschen und Kanten (11:44): er wird durch eine feste Vorlage ersetzt, die an der über die Nachbarbilder
+    geglätteten Lage (ziel = Mitte x, Unterkante y) sitzt; die Stäbchen stecken fest darin (11:33)."""
     from scipy import ndimage
     k = _rebellin_karton(c)
     if k is None:
@@ -471,21 +500,50 @@ def _rebellin_staebchen(c, anker):
     x0, x1 = int(xs.min()), int(xs.max())
     c = c.copy()
     dunkel = c[..., :3].astype(int).sum(-1) < 160
+    # Kopf schützen (Sebastian 11:44: Nase, Brille, Gesicht fehlten): die Fläche, die oberhalb der Öffnung mit
+    # der obersten Haarzeile zusammenhängt, bleibt links vom Karton stehen.
+    ueber = c[:oben, :, 3] > 0
+    lab, n = ndimage.label(ueber, structure=np.ones((3, 3)))
+    kopf = np.zeros(c.shape[:2], bool)
+    if n:
+        ky, kx = np.nonzero(ueber)
+        kopf[:oben] = lab == lab[ky.min(), kx[ky == ky.min()][0]]
+        kopf[:, x0 + 4:] = False
+    v, vcx, vunten, voben = vorlage
+    zx, zy = int(round(ziel[0] - vcx)), int(round(ziel[1])) + 1 - vunten
+    oben = max(oben, zy + voben)        # bis zur Öffnung der neuen Vorlage frei räumen
     for y in range(max(0, oben - 30), oben):
         for x in range(max(0, x0 - 3), min(c.shape[1], x1 + 16)):
-            if y <= oben - 2 or not dunkel[y, x]:
+            if not kopf[y, x] and (y <= oben - 2 or not dunkel[y, x]):
                 c[y, x] = 0
-    xa, ya = anker
+    alt = np.zeros_like(karton)       # alle Kartonfarben rund um den Karton, auch abgetrennte Seitenwände
+    y1 = int(ys.max())
+    for rgb in REB_KARTON:
+        alt[oben - 3:y1 + 1, x0 - 3:x1 + 9] |= (c[oben - 3:y1 + 1, x0 - 3:x1 + 9, :3] == rgb).all(-1)
+    farbe = alt | karton
+    alt = ndimage.binary_dilation(farbe, np.ones((5, 5))) & ~kopf
+    alt &= farbe | (c[..., :3].astype(int).sum(-1) < 200)      # Laschen, Kanten, Kontur des alten Kartons
+    alt[y1 + 1:] = False                # darunter liegt die Handfläche (gleiche Hellfarbe wie die Kartonseite)
+    c[alt] = 0
+    rechts = slice(zx + v.shape[1], min(c.shape[1], x1 + 16))   # Fingerreste oben rechts neben dem Karton
+    c[max(0, zy):zy + 4, rechts][~kopf[max(0, zy):zy + 4, rechts]] = 0
+    vy, vx = np.nonzero(v[..., 3] > 0)
+    for y, x in zip(vy + zy, vx + zx):
+        if 0 <= y < c.shape[0] and 0 <= x < c.shape[1] and not (c[y, x, :3] == REB_HAUT).all():
+            c[y, x] = v[y - zy, x - zx]     # Finger der haltenden Hand bleiben vorn
+    xa, ya = zx + 2, zy + voben + 2
     for t in range(17):
         for dx, dy in ((0, 0), (1, 2)):
             x, y = xa + dx + t, ya + dy - int(round(t * 0.6))
-            if 0 <= y < c.shape[0] and 0 <= x < c.shape[1]:
+            im_karton = y >= zy + 2 and 0 <= y - zy < v.shape[0] and 0 <= x - zx < v.shape[1]
+            if 0 <= y < c.shape[0] and 0 <= x < c.shape[1] and not im_karton:   # stecken hinter der Vorderwand
                 c[y, x, :3] = REB_STAEBCHEN
                 c[y, x, 3] = 255
-    m = c[..., 3] > 0       # Reste (Dampf-, Nudelkrümel) ohne Verbindung zur Figur
+    m = c[..., 3] > 0       # Reste (Dampf-, Nudelkrümel) ohne Verbindung zur Figur; der Karton bleibt
     lab, n = ndimage.label(m, structure=np.ones((3, 3)))
     if n > 1:
-        c[lab != 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))] = 0
+        groesse = ndimage.sum(m, lab, range(1, n + 1))
+        c[m & np.isin(lab, 1 + np.nonzero(groesse < 30)[0])] = 0
     return c
 
 
@@ -501,12 +559,13 @@ def nr_90042():
     bilder = _d5_bilder("rebellin", "r4_rebellin", range(1, 30), farben_aus=[("karton", 0)], mindest=3)
     lagen = [_rebellin_karton(c) for c in bilder]
     xs = np.array([k[1] if k else np.nan for k in lagen])
-    ys = np.array([k[2] if k else np.nan for k in lagen])
+    ys = np.array([float(np.nonzero(k[0])[0].max()) if k else np.nan for k in lagen])
     glatt = []
     for i in range(len(bilder)):           # gleitendes Mittel über 5 Bilder
         f = slice(max(0, i - 2), i + 3)
-        glatt.append((int(round(np.nanmean(xs[f]))) - 4, int(round(np.nanmean(ys[f]))) + 2))
-    neu = anhaengen(b, "karton", [_rebellin_staebchen(c, a) for c, a in zip(bilder, glatt)])
+        glatt.append((float(np.nanmean(xs[f])), float(np.nanmean(ys[f]))))
+    vorlage = _rebellin_vorlage()
+    neu = anhaengen(b, "karton", [_rebellin_staebchen(c, z, vorlage) for c, z in zip(bilder, glatt)])
     a = b.anim("karton")
     a["ms"] = 100
     a["folge"] = [0] + list(neu)
