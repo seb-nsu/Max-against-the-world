@@ -3,8 +3,6 @@
 Wird von stufe_c.py geladen (gleicher Bogen-Speicher, gleiche BASIS); jede Korrektur ist eine Funktion nr_<Fundnummer>.
 Die Hilfen hier (fest_aus, stand_palette, x_wie_stand, neue_bewegung) nutzen auch Welt 4 und das Finale.
 """
-from pathlib import Path
-
 import numpy as np
 
 from scipy import ndimage
@@ -445,16 +443,22 @@ def nr_1121():
 
 def nr_91121():
     """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
-    den dunklen fast ganz. Neuer Gang aus dem Teile-Rig (tools/lauf_rig/figuren/schmidt, Clip max_gang, kein neuer
-    Meshy-Clip nötig): Rumpf und Mappe aus dem Stand, Beine nach dem Clip, Pantoffel als Muster aus dem Stand.
-    Läuft nach nr_1121, damit dessen Ausrichtung nicht über den neuen Gang geht."""
-    from PIL import Image
+    den dunklen fast ganz. Der Klon ist Schmidt mit Tasse (gleicher Anzug, gleiche Pantoffeln, Beine im Stand 6 px
+    weiter rechts) und hat einen abgenommenen Gang. Beine aus dem Klon-Gang, Oberkörper mit Mappe aus Schmidts
+    Stand (Sebastian 20.12. 12:30). Läuft nach nr_1121 und nach den Klon-Korrekturen."""
     b = bogen("schmidt")
-    gang = np.array(Image.open(Path(__file__).resolve().parents[1] / "lauf_rig/figuren/schmidt/gehen.png"))
-    rand = 16
-    w = b.W + 2 * rand
+    k = bogen("klon")
+    stand = b.get("idle", 0)
     for i in range(b.anim("walk")["bilder"]):
-        b.put("walk", i, gang[rand:rand + b.H, i * w + rand:i * w + rand + b.W])
+        c = stand.copy()
+        c[SCHMIDT_HOSE:] = 0
+        beine = k.get("walk", i)[SCHMIDT_HOSE:, KLON_DX:KLON_DX + b.W]
+        c[SCHMIDT_HOSE:, :beine.shape[1]] = beine
+        b.put("walk", i, c)
+
+
+SCHMIDT_HOSE = 126   # erste Zeile unter Sakko und Mappe
+KLON_DX = 6          # Klon-Beine stehen 6 px weiter rechts als Schmidts
 
 
 def nr_1122():
