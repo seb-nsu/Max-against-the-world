@@ -473,6 +473,19 @@ def _schmidt_entsprenkeln(c, ab):
                     c[y, x] = best
 
 
+def _schmidt_pantoffel_rosa(c):
+    """Das GIF malt die Pantoffeln mauve; Schmidts Stand hat kräftiges Rosa (Sebastian 20.12. 14:08). Rosa-violette
+    Pixel ab Zeile 175 nach Helligkeit auf die drei Pantoffeltöne des Stands."""
+    z = c[175:]
+    r, g, b = (z[..., k].astype(int) for k in range(3))
+    rosa = (z[..., 3] > 0) & (b > g) & (r > g + 20)
+    hell = 0.3 * r + 0.59 * g + 0.11 * b
+    for unten, farbe in ((135, (227, 135, 174)), (80, (176, 88, 140)), (-1, (28, 7, 19))):
+        sel = rosa & (hell >= unten)
+        z[sel, :3] = farbe
+        rosa &= ~sel
+
+
 def _schmidt_loecher_zu(c):
     """Unterhalb des Sakkos: eingeschlossene Löcher bis 3 px mit der häufigsten Nachbarfarbe füllen, Krümel unter 4 px weg."""
     from collections import Counter
@@ -511,6 +524,7 @@ def nr_91121():
         _schmidt_magenta_rand_weg(g)
         g = gif.kleinteile_weg(g, 4)
         _schmidt_entsprenkeln(g, 178)
+        _schmidt_pantoffel_rosa(g)
         g = gif.saum(g, rf, np.ones(g.shape[:2], bool))
         c = stand.copy()
         c[SCHMIDT_HOSE:] = g[SCHMIDT_HOSE:]
