@@ -67,11 +67,19 @@ def _ersetzen(b, an, neu):
     a.pop("folge", None)
 
 
+# Linienfarbe des Stands je Figur: Kleidung und Fell sollen ihre Strukturen behalten (Sebastian 20.12. 19:23, gilt
+# für alle Pakete: „im alten hat der Pulli klare Strukturen, im neuen Einheitsbrei“)
+LINIE = {"oma": (16, 6, 13), "aegypter": (24, 20, 37), "xxl_ziege": (24, 20, 37)}
+
+
 def _gang(fid, an, name, von, n, ms, tabelle=None):
     b = bogen(fid)
     bilder = _bilder(fid, name, range(von, von + n))
     if tabelle:
         bilder = _farben(bilder, tabelle)
+    if fid in LINIE:
+        # Oma: nur Jacke und Kleid (dunkle Stoffe), Haut bleibt ohne Striche (sonst Flecken auf den Händen)
+        bilder = _linien(bilder, LINIE[fid], mindest=4, hell_max=120 if fid == "oma" else 170)
     _ersetzen(b, an, _kopf_einsetzen(fid, bilder) if fid in KOPF else bilder)
     b.anim(an)["ms"] = ms
     x_wie_stand(b, an)
@@ -81,35 +89,54 @@ OMA_TASCHE = (40, 61, 63)
 OMA_LINIE = (16, 6, 13)
 
 
+# Gurt nach Sebastians Skizze (20.12. 19:24): ein Bogen über die Schulter, hinten kurz, vorn senkrecht hinunter zur
+# Tasche an der Hüfte. Punkte relativ zur Kopf-Oberkante und zur vordersten Gesichtsspalte (y, x).
+OMA_GURT_BOGEN = ((62, -45), (56, -44), (51, -41), (48, -38), (47, -35), (48, -32), (51, -30), (56, -29),
+                  (62, -28), (68, -28))
+
+
+def _linie_punkte(punkte):
+    aus = []
+    for (y0, x0), (y1, x1) in zip(punkte, punkte[1:]):
+        n = max(abs(y1 - y0), abs(x1 - x0), 1)
+        for i in range(n + 1):
+            aus.append((round(y0 + (y1 - y0) * i / n), round(x0 + (x1 - x0) * i / n)))
+    return aus
+
+
 def _oma_gurt(bilder):
-    """Taschengurt über der Strickjacke wie im Stand (Sebastian 20.12. 17:54: Gurt um die Schulter, nicht darunter).
-    Im GIF hängt die Tasche unter der Jacke. Je Bild ein Gurt von der Schulter (Stand-Punkt, mit dem Kopf verschoben)
-    bis zur Oberkante der Tasche unter dem Jackensaum: Mitte Taschengrün, beidseits Linie, nur über Jackenpixeln."""
-    st = bogen("oma").get("idle", 0)
-    top_s, vorn_s = _kopf_lage(st, 20)
+    """Taschengurt über der Strickjacke (Sebastian 20.12. 17:54 und Skizze 19:24): Bogen über die Schulter, vorn
+    senkrecht bis zur Oberkante der Tasche unter dem Jackensaum. Gurt in Taschengrün, 1 px Linie rundherum, nur
+    über Jacke, Kleid und Hintergrund, nie über Haut oder Haare."""
+    from scipy import ndimage
     aus = []
     for c in bilder:
         c = c.copy()
         top, vorn = _kopf_lage(c, 20)
-        ay, ax = 47 + top - top_s, 63 + vorn - vorn_s
         f = c[..., :3].astype(int)
         a = c[..., 3] > 0
-        jacke = a & (f[..., 0] > f[..., 1] + 15) & (f[..., 2] > f[..., 1] + 10) & (f[..., 0] < 150)
-        tasche = a & (f == OMA_TASCHE).all(-1)
-        unter = tasche & (np.roll(jacke, 1, 0) | np.roll(jacke, 2, 0))
-        unter[: ay + 35] = False
-        unter[ay + 80:] = False
-        unter[:, : max(0, ax - 30)] = False
-        unter[:, ax + 12:] = False
-        ys, xs = np.nonzero(unter)
-        if len(xs):
-            by = int(ys.min())
-            bx = int(np.median(xs[ys <= by + 1]))
-            for y in range(ay, by):
-                x = round(ax + (bx - ax) * (y - ay) / max(1, by - ay))
-                for xx, farbe in ((x - 1, OMA_LINIE), (x, OMA_TASCHE), (x + 1, OMA_LINIE)):
-                    if 0 <= xx < c.shape[1] and jacke[y, xx]:
-                        c[y, xx, :3] = farbe
+        stoff = a & (((f[..., 0] > f[..., 1] + 15) & (f[..., 2] > f[..., 1] + 10) & (f[..., 0] < 150))
+                     | ((f[..., 1] > f[..., 0] + 15) & (f[..., 1] < 120)))
+        jacke = stoff & (f[..., 0] > f[..., 1] + 15)
+        pkt = [(top + dy, vorn + dx) for dy, dx in OMA_GURT_BOGEN]
+        y, x = pkt[-1]
+        # vorn senkrecht weiter, solange Jacke, dann bis zur Tasche (Taschengrün) darunter
+        while y + 1 < c.shape[0] and jacke[y + 1, x]:
+            y += 1
+        while y + 1 < c.shape[0] and y < pkt[-1][0] + 45 and stoff[y + 1, x] and not (f[y + 1, x] == OMA_TASCHE).all():
+            y += 1
+        pkt.append((y, x))
+        gurt = np.zeros(a.shape, bool)
+        for yy, xx in _linie_punkte(pkt):
+            if 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]:
+                gurt[yy, xx] = True
+        gurt |= np.roll(gurt, 1, axis=1)                 # 2 px breit
+        rand = ndimage.binary_dilation(gurt) & ~gurt
+        frei = stoff | ~a                                # über Stoff und über dem Hintergrund (Bogen über der Schulter)
+        c[rand & frei, :3] = OMA_LINIE
+        c[rand & ~a, 3] = 255
+        c[gurt & frei, :3] = OMA_TASCHE
+        c[gurt & ~a, 3] = 255
         aus.append(c)
     return aus
 
@@ -269,7 +296,7 @@ def _pixel_auge(bilder):
     return aus
 
 
-def _linien(bilder, linie, umriss=None, schwelle=25, mindest=3):
+def _linien(bilder, linie, umriss=None, schwelle=25, mindest=3, hell_max=170):
     """Linien nachziehen (Sebastian 20.12. 17:54: Strukturen zu blass, schwarz nachmalen): dünne dunkle Striche im
     GIF-Bild (Black-Top-Hat 3×3 über der Helligkeit, ab schwelle) bekommen die Linienfarbe des Stands; Splitter unter
     mindest Pixeln bleiben. Mit umriss auch die Außenkante in der Umrissfarbe des Stands."""
@@ -281,7 +308,7 @@ def _linien(bilder, linie, umriss=None, schwelle=25, mindest=3):
         hell = (c[..., :3].astype(float) * [0.299, 0.587, 0.114]).sum(-1)
         hb = np.where(a, hell, 255.0)
         tief = ndimage.grey_closing(hb, size=(3, 3)) - hb
-        d = ndimage.binary_erosion(a) & (tief > schwelle) & (hell < 170)
+        d = ndimage.binary_erosion(a) & (tief > schwelle) & (hell < hell_max)
         lab, n = ndimage.label(d, structure=np.ones((3, 3)))
         if n:
             groesse = ndimage.sum(d, lab, range(1, n + 1))
@@ -396,7 +423,8 @@ def nr_93032():
 def nr_93033():
     """33 aegypter schulterzucken: 2 Posen. Jetzt Arme lösen, Schultern hoch, Hände öffnen, wieder verschränken."""
     b = bogen("aegypter")
-    _ersetzen(b, "schulterzucken", _kopf_einsetzen("aegypter", _bilder("aegypter", "aegypter_zucken", range(30))))
+    bilder = _linien(_bilder("aegypter", "aegypter_zucken", range(30)), LINIE["aegypter"], mindest=4)
+    _ersetzen(b, "schulterzucken", _kopf_einsetzen("aegypter", bilder))
     b.anim("schulterzucken")["ms"] = 70
 
 
