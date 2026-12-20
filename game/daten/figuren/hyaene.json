@@ -45,11 +45,11 @@
    ]
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
+   "von": 31,
+   "bilder": 15,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 85
   },
   "lachen": {
    "von": 16,
@@ -109,5 +109,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 31
 }

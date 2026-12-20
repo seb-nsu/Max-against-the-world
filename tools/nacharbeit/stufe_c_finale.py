@@ -592,3 +592,19 @@ def nr_90048():
     a = b.anim("starren")
     a["ms"] = 90
     a["folge"] = list(neu)
+
+
+def nr_91243():
+    """1243 hyaene walk: das ferne Hinterbein war in allen 8 Bildern fast gleich, kein echter Vierbeiner-Gang.
+    Neuer Gang aus Sebastians Gemini-Chat-GIF (20.12. 12:33): Hinterbeine und Vorderbeine gegenphasig, Kopf, Flecken
+    und Schwanz bleiben. Das GIF wiederholt sich nach 15 Bildern (Bild 17 ≈ Bild 2), daher GIF-Bilder 2–16 als
+    Schleife. Ersetzt den alten Gang ganz (läuft nach nr_1243)."""
+    b = bogen("hyaene")
+    neu = _d5_bilder("hyaene", "r4_hyaene", range(2, 17), bezug=("walk", 7), mindest=3)
+    a = b.anim("walk")
+    alt_n = a["bilder"]
+    anhaengen(b, "walk", neu)
+    leer = np.zeros_like(neu[0])
+    for i in range(alt_n + len(neu)):
+        b.put("walk", i, neu[i] if i < len(neu) else leer)
+    a["bilder"] = len(neu)

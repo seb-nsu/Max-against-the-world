@@ -61,8 +61,8 @@ FEST = {
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
     ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "
                        "(vorher 45 aus belege/an-a/gaenge.csv, Beine liefen zu langsam)"),
-    ("hyaene", "walk"): (40, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 4 bis 6 px je Bild, "
-                         "die Band-Messung lieferte 176 (22 px je Bild) und die Hyäne glitt"),
+    ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "
+                         "wandern 4 bis 8 px je Bild (Summe 85)"),
     # CX-2 (5.12.): Weg nach vorn/hinten, die Pfoten wandern im Bild nicht seitlich, Messung 0. Gewählt so, dass die
     # Beine bei walk_speed 110 mit etwa 45 ms je Bild laufen (statt 70 ms), nahe am Takt des Seitengangs (30 ms)
     ("pixel", "gehen_vorn"): (40, "Weg nach vorn: Beine bei 110 px/s mit etwa 45 ms je Bild (CX-2)"),
