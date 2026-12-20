@@ -110,20 +110,29 @@
    ]
   },
   "joggen": {
-   "von": 18,
-   "bilder": 2,
-   "ms": 160,
+   "von": 34,
+   "bilder": 8,
+   "ms": 80,
    "schleife": false,
+   "schritt_px": 112,
    "folge": [
     0,
     1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
     0,
     1,
-    0,
-    1,
-    0
-   ],
-   "schritt_px": 84
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   },
   "ruhe_gemalt": {
    "von": 20,

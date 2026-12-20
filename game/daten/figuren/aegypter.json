@@ -1,6 +1,6 @@
 {
  "bild": [
-  98,
+  130,
   191
  ],
  "animationen": {
@@ -112,29 +112,10 @@
    ]
   },
   "schulterzucken": {
-   "von": 17,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0,
-    0,
-    0
-   ]
+   "von": 29,
+   "bilder": 30,
+   "ms": 70,
+   "schleife": false
   },
   "ruhe_gemalt": {
    "von": 19,
@@ -160,5 +141,6 @@
     1
    ]
   }
- }
+ },
+ "spalten": 29
 }

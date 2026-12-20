@@ -125,25 +125,10 @@
    ]
   },
   "hinsetzen": {
-   "von": 61,
-   "bilder": 5,
-   "ms": 130,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    4,
-    4,
-    3,
-    3,
-    3,
-    3
-   ]
+   "von": 154,
+   "bilder": 30,
+   "ms": 80,
+   "schleife": false
   },
   "starren": {
    "von": 121,

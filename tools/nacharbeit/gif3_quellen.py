@@ -1,0 +1,91 @@
+"""GIF-Paket 3 (Liste Nr. 23–33 und 109, gif-vorlagen-2026-12-20/liste.md): Sebastians Gemini-Chat-GIFs vom
+20.12.2026 (Projektordner gifs-einbauen-3-2026-12-20/gifs/) auf die Zellgröße der Figur bringen.
+
+Wie r4_quellen.py (Maßstab und Lage aus einem GIF-Bild, das dem Bezugsbild gleicht; alle Bilder gleich), dazu:
+- Die Maske des GIFs wird vor dem Verkleinern um eine Lage geschält, damit der mit Magenta gemischte Kantenpixel
+  nicht als Rot oder Lila in die Kontur rutscht (die Kontur zeichnet stufe_c_gifs3.py danach in der Randfarbe).
+- Boden: Alle Bilder werden gemeinsam so verschoben, dass der tiefste Punkt über alle Bilder auf der Zellunterkante
+  steht (die IoU-Lage ließ einige Figuren ein paar Pixel schweben).
+Farben: Palette des ganzen Figurenbogens (wie Schmidts Gang, nr_91121), kein Umrechnen auf den Stand.
+
+    python3 tools/nacharbeit/gif3_quellen.py [<gif-ordner> [<name> ...]]
+
+Ergebnis: tools/nacharbeit/quellen/stufe_c/g3_<name>.png (alle GIF-Bilder als Streifen).
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import gif_einpassen as gif  # noqa: E402
+import gemini_einpassen as ge  # noqa: E402
+from r4_quellen import erweitert  # noqa: E402
+
+# name: (GIF-Datei, Figur, Bezugszelle, GIF-Bild wie der Bezug, Zelle oben, Zelle seitlich je Seite)
+AUFTRAEGE = {
+    "oma_walk": ("23_oma_walk", "oma", ("idle", 0), 0, 0, 0),
+    "opa_suchen": ("24_opa_suchen", "opa", ("idle", 0), 0, 0, 0),
+    "pixel_ohrfeige": ("25_pixel_ohrfeige", "pixel", ("idle", 0), 0, 0, 0),
+    "pixel_hebel": ("26_pixel_hebel", "pixel", ("idle", 0), 0, 0, 0),
+    "pixel_kriechen": ("27_pixel_kriechen", "pixel", ("kriechen", 0), 0, 0, 0),
+    "pixel_stibitzen": ("28_pixel_drehbuch_stibitzen", "pixel", ("idle", 0), 0, 0, 0),
+    "pixel_hoodie": ("29_pixel_hoodie_ziehen", "pixel", ("idle", 0), 0, 0, 0),
+    "wilma_joggen": ("30_wonder_wilma_joggen", "wonder_wilma", ("idle", 0), 0, 0, 0),
+    "ziege_gehen": ("31_xxl_ziege_gehen", "xxl_ziege", ("idle", 0), 0, 0, 0),
+    "zappmann_hinsetzen": ("32_zappmann_hinsetzen", "zappmann", ("idle", 0), 0, 0, 0),
+    "aegypter_zucken": ("33_aegypter_schulterzucken", "aegypter", ("idle", 0), 0, 0, 0),
+    "opa_walk": ("109_opa_walk", "opa", ("idle", 0), 0, 0, 0),
+}
+# Zellbreite, auf die stufe_c_gifs3.py den Bogen verbreitert (sonst die alte Breite)
+BREITE = {"opa_suchen": 184 + 2 * 22, "ziege_gehen": 346 + 2 * 6, "aegypter_zucken": 98 + 2 * 16}
+
+_maske_alt = gif._maske
+
+
+def _maske_geschaelt(rgb, bg):
+    return ndimage.binary_erosion(_maske_alt(rgb, bg), iterations=1)
+
+
+def _maske_pink(rgb, bg):
+    """Wonder Wilmas Body ist fast so pink wie der GIF-Hintergrund (224,30,161 gegen 240,25,202): Body-Pink hat
+    deutlich weniger Blau als Rot (b < 0,8 r - 3), der Hintergrund liegt darüber."""
+    f = rgb.astype(int)
+    pink = (f[..., 2] < 0.8 * f[..., 0] - 3) & (f[..., 1] < 120)
+    m = _maske_alt(rgb, bg) | ndimage.binary_opening(pink, iterations=1)
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=2))
+    lab, n = ndimage.label(m)
+    if n > 1:
+        m = lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))
+    return ndimage.binary_erosion(m, iterations=1)
+
+
+MASKE = {"wilma_joggen": _maske_pink}
+
+
+def main():
+    ordner = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/gifs-einbauen-3-2026-12-20/gifs")
+    nur = sys.argv[2:] or list(AUFTRAEGE)
+    for name in nur:
+        datei, fid, bezug, bb, oben, seite = AUFTRAEGE[name]
+        gif._maske = MASKE.get(name, _maske_geschaelt)
+        roh = [np.array(f) for f in gif.bilder(ordner / f"{datei}.gif")]
+        ref = ge.zelle(fid, *bezug)
+        if name in BREITE:
+            seite = (BREITE[name] - ref.shape[1]) // 2
+        ref = erweitert(ref, oben, seite)
+        print(name, end=": ")
+        z = np.stack(gif.umrechnen(roh, ref, ge.figur_palette(fid), bb))
+        unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
+        dy = ref.shape[0] - 1 - unten
+        if dy > 0:
+            z = np.concatenate([np.zeros_like(z[:, :dy]), z[:, :-dy]], 1)
+        Image.fromarray(np.concatenate(list(z), 1)).save(ge.ZIEL / f"g3_{name}.png")
+    gif._maske = _maske_alt
+
+
+if __name__ == "__main__":
+    main()
