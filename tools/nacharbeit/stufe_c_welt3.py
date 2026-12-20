@@ -441,107 +441,14 @@ def nr_1121():
     x_wie_stand(bogen("schmidt"), "walk")
 
 
-def _schmidt_farbklassen(c):
-    """Pantoffel-Rosa/Mauve, Haut und helles Hosenbraun in Klon- und Schmidt-Farben (Töne der beiden Paletten
-    weichen leicht voneinander ab, darum nach Farbton statt nach festen Werten)."""
-    r, g, b = (c[..., i].astype(int) for i in range(3))
-    da = c[..., 3] > 0
-    haut = da & (r > 215) & (g > 160)
-    rosa = da & (b > g + 8) & (r > g + 20) & (r >= 120)
-    braun = da & (r > g) & (g > b) & (r >= 75) & ~haut
-    return rosa, haut, braun
-
-
-def _schmidt_pantoffel_vorlage(stand):
-    """Der nahe Pantoffel aus Schmidts Stand (Ferse in Haut, Rosa vorn, Umriss) ohne Hosenpixel, zugeschnitten.
-    Für gekippte Füße nur der rosa Teil mit neuem Umriss: die gekippte Hautferse stand als Zacken ab."""
-    z = stand[194:209, 44:83].copy()
-    rosa, haut, braun = _schmidt_farbklassen(z)
-    nah = ndimage.binary_dilation(rosa | haut, np.ones((3, 3)))
-    z[~((z[..., 3] > 0) & ~braun & nah)] = 0
-    ys, xs = np.where(z[..., 3] > 0)
-    flach = z[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    kipp = flach.copy()
-    kipp[:, :13] = 0
-    rosa, _, _ = _schmidt_farbklassen(kipp)
-    innen = ndimage.binary_fill_holes(ndimage.binary_closing(rosa, np.ones((3, 3))))
-    kipp[~(innen | rosa)] = 0
-    kipp[innen & (kipp[..., 3] == 0)] = (*SCHMIDT_ROSA, 255)
-    kipp[ndimage.binary_dilation(innen, np.ones((3, 3))) & ~innen] = (*SCHMIDT_UMRISS, 255)
-    lab, n = ndimage.label(kipp[..., 3] > 0)
-    groesse = ndimage.sum(kipp[..., 3] > 0, lab, range(1, n + 1))
-    kipp[lab != 1 + int(np.argmax(groesse))] = 0
-    return flach, kipp
-
-
-def _schmidt_pantoffeln(c, vorlagen, fuesse):
-    """Alte Klon-Schuhe unter den Hosensäumen weg, dann je Fuß den Stand-Pantoffel unter die Hose setzen."""
-    from PIL import Image
-    rosa, haut, braun = _schmidt_farbklassen(c)
-    da = c[..., 3] > 0
-    hose = braun | (ndimage.binary_dilation(braun, np.ones((3, 3))) & da & ~rosa & ~haut)
-    for x in range(c.shape[1]):
-        ys = np.where(braun[:, x])[0]
-        saum = ys.max() if len(ys) else SCHMIDT_FUSS - 8
-        hose[max(saum + 2, SCHMIDT_FUSS - 6):, x] = False   # Umrissreste unterhalb des Saums
-    weg = da & ~hose
-    weg[:SCHMIDT_FUSS - 6] = False
-    c[weg] = 0
-    for art, x, y, w in fuesse:
-        v = vorlagen[0] if art == "f" else vorlagen[1]
-        t = v if w == 0 else np.array(Image.fromarray(v).rotate(w, resample=Image.NEAREST, expand=True))
-        th, tw = t.shape[:2]
-        if art == "t":
-            ty, tx = y - th // 2, x - tw // 2
-        else:
-            ty, tx = y + 1 - th, x + 1 - tw
-        for yy, xx in zip(*np.where(t[..., 3] > 0)):
-            if not hose[ty + yy, tx + xx]:
-                c[ty + yy, tx + xx] = t[yy, xx]
-    unten = c[SCHMIDT_FUSS - 10:]                            # abgelöste Krümel der gekippten Vorlage
-    lab, n = ndimage.label(unten[..., 3] > 0)
-    for k, g in enumerate(ndimage.sum(unten[..., 3] > 0, lab, range(1, n + 1)), 1):
-        if g <= 3:
-            unten[lab == k] = 0
-
-
 def nr_91121():
     """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
-    den dunklen fast ganz. Beine aus dem abgenommenen Klon-Gang (Klon = Schmidt mit Tasse, Beine im Stand 6 px
-    weiter rechts), Oberkörper mit Mappe aus Schmidts Stand. Die Klon-Schuhe passten nicht zu Schmidt, und
-    Sebastians Gemini-GIF (20.12. 12:40) lief unsauber (Kritzel in der Hose, Pantoffel je Bild anders):
-    in jedes Bild kommt der echte Pantoffel aus dem Stand, flach oder gekippt (SCHMIDT_FUESSE).
-    Läuft nach nr_1121 und nach den Klon-Korrekturen."""
-    b = bogen("schmidt")
-    k = bogen("klon")
-    stand = b.get("idle", 0)
-    vorlagen = _schmidt_pantoffel_vorlage(stand)
-    for i in range(b.anim("walk")["bilder"]):
-        c = stand.copy()
-        c[SCHMIDT_HOSE:] = 0
-        beine = k.get("walk", i)[SCHMIDT_HOSE:, KLON_DX:KLON_DX + b.W]
-        c[SCHMIDT_HOSE:, :beine.shape[1]] = beine
-        _schmidt_pantoffeln(c, vorlagen, SCHMIDT_FUESSE[i])
-        b.put("walk", i, c)
-
-
-SCHMIDT_HOSE = 126   # erste Zeile unter Sakko und Mappe
-KLON_DX = 6          # Klon-Beine stehen 6 px weiter rechts als Schmidts
-SCHMIDT_FUSS = 183   # ab hier Schuhe
-SCHMIDT_ROSA = (227, 135, 174)
-SCHMIDT_UMRISS = (38, 43, 68)
-# Je Bild die Füße des Klon-Gangs: ("f", Spitze x, Sohle y, 0) flach aufgesetzt; ("t", Mitte x, Mitte y, Winkel)
-# gekippt (positiv = Spitze hoch). 5 und 6 von Hand: dort liegen die Klon-Schuhe übereinander.
-SCHMIDT_FUESSE = (
-    (("f", 57, 208, 0), ("t", 87, 196, 16)),
-    (("f", 51, 208, 0), ("f", 101, 207, 0)),
-    (("t", 33, 196, -32), ("f", 94, 208, 0)),
-    (("t", 36, 194, -48), ("f", 89, 208, 0)),
-    (("t", 41, 194, -48), ("f", 83, 208, 0)),
-    (("t", 50, 190, -35), ("f", 74, 208, 0)),
-    (("f", 62, 208, 0), ("g", 80, 206, 0)),
-    (("f", 60, 208, 0), ("f", 99, 205, 0)),
-)
+    den dunklen fast ganz. Klon-Beine, Teile-Rig und Sebastians Gemini-GIF brachten fremde Hosen und Pantoffeln mit
+    (Sebastian 20.12.: „nicht sauber“). Jetzt wie Opas Seitengang aus tools/lauf_rig/seitengang.py: Rumpf, Mappe
+    und Pantoffel sind Pixel aus Schmidts Stand, die Hose trägt das Stoffmuster des Stands („textur“), die Füße
+    stehen fest. 16 Bilder à 46 ms, 88 px je Doppelschritt ≈ walk_speed 120. Läuft nach nr_1121."""
+    from stufe_c import seitengang
+    seitengang("schmidt")
 
 
 def nr_1122():
