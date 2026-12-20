@@ -1128,20 +1128,10 @@
    ]
   },
   "aufrappeln": {
-   "von": 280,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ]
+   "von": 580,
+   "bilder": 26,
+   "ms": 60,
+   "schleife": false
   },
   "sneaker": {
    "von": 283,

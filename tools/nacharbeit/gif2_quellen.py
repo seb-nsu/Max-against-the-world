@@ -26,12 +26,15 @@ import figur  # noqa: E402
 # Maßstab: Das GIF-Bild „wie der Bezug“ bekommt die Höhe der Bezugszelle (Max: Stand 185 px), sein unterster Pixel
 # steht auf der Fußlinie des Bezugs und seine Mitte auf dessen Mitte. Ein IoU-Abgleich (gif.umrechnen) wählte bei
 # Max je GIF einen anderen Maßstab (0,69–0,74) und hob die Füße bis 10 px über die Fußlinie.
+KALLE_OBEN = 12          # Kalle springt im GIF 4 px über die alte Zelle: Zelle oben um 12 Zeilen erweitert
 AUFTRAEGE = {
     "max_sofa": (13, "max", ("idle", 0), 29, 0, 0),
     "max_vorn": (14, "max", ("gehen_vorn", 0), 0, 0, 0),
     "max_hinten": (15, "max", ("gehen_hinten", 0), 0, 0, 0),
     "max_licht": (17, "max", ("lichtroehre_schwingen", 4), 0, 40, 0),
     "max_gezogen": (18, "max", ("idle", 0), 8, 0, 150),
+    "kalle": (12, "kalle", ("entsetzt", 2), 29, KALLE_OBEN, 40),
+    "max_aufrappeln": (19, "max", ("aufrappeln", 2), 29, 0, 0),
     "modell_walk": (20, "modell_0815", ("walk", 0), 0, 0, 40),
     "modell_wischen": (21, "modell_0815", ("idle", 0), 0, 0, 40),
     "morphaeus": (22, "morphaeus", ("kater_halten", 0), 0, 0, 60),
@@ -106,22 +109,42 @@ MAX_SCHUH = [(136, 35, 40), (164, 42, 48), (228, 59, 68)]
 MAX_WEISS = [(218, 228, 234), (255, 255, 255)]
 LINIE_HELL = 34          # GIF-Linien liegen bei Helligkeit 15–30, dunkle Pulli-Falten ab 38
 LINIE_ANTEIL = 0.3
-JEANS_BLAU = {"max_gezogen": 0}       # Anteil Linienpixel, ab dem ein Zielpixel Umriss wird
+JEANS_BLAU = {"max_gezogen": 0}   # GIF 19: Jeans im selben Marine wie der Pulli, Farbe trennt nicht
+MIT_LINIEN = {"kalle"}       # Anteil Linienpixel, ab dem ein Zielpixel Umriss wird
 
 
-def max_klassen(f, mk, jeans_blau=45):
-    """f: GIF-Bild RGB (volle Größe). Gibt (Bild mit Stand-Tönen für die Stoffe, Linienmaske) zurück."""
+def linien(f, mk):
+    """Dünne dunkle GIF-Linien (2–3 px) in voller Größe; breitere dunkle Flächen (Haar, Koffer) gehören nicht dazu.
+    Gibt (Linienmaske, Flächenmaske) zurück."""
+    fr = f.astype(np.int32)
+    linie = mk & ((3 * fr[..., 0] + 6 * fr[..., 1] + fr[..., 2]) / 10 < LINIE_HELL) & (np.abs(fr[..., 0] - fr[..., 2]) < 60)
+    flaeche = ndimage.binary_opening(linie, structure=np.ones((5, 5)))
+    return linie & ~flaeche, flaeche
+
+
+def nur_linien(f, mk):
+    """Andere Figuren: Farben wie im GIF (Bogen-Palette), nur die Linien bleiben beim Verkleinern erhalten."""
+    return f, linien(f, mk)[0]
+
+
+def max_klassen(f, mk, jeans_blau=45, kopf_frei=False):
+    """f: GIF-Bild RGB (volle Größe). Gibt (Bild mit Stand-Tönen für die Stoffe, Linienmaske) zurück.
+    kopf_frei: alles über dem Haaransatz bleibt wie im GIF (Pixel sitzt auf dem Kopf, ihr Grau ist kein Pulli)."""
     g = np.stack([ndimage.median_filter(f[..., i], size=3) for i in range(3)], -1).astype(np.int32)
     r, gr, b = g[..., 0], g[..., 1], g[..., 2]
     hell = (3 * r + 6 * gr + b) / 10
     aus = f.copy()
-    # Linien aus dem ungeglätteten Bild: der Median zieht die Außenlinie sonst ins Magenta
-    fr = f.astype(np.int32)
-    linie = mk & ((3 * fr[..., 0] + 6 * fr[..., 1] + fr[..., 2]) / 10 < LINIE_HELL) & (np.abs(fr[..., 0] - fr[..., 2]) < 60)
-    # Linien sind im GIF 2–3 px breit; breitere dunkle Flächen (Schatten zwischen Beinen und Bauch) sind Stoff im
-    # tiefsten Pulli-Ton, sonst entstehen schwarze Klumpen
-    flaeche = ndimage.binary_opening(linie, structure=np.ones((5, 5)))
-    linie &= ~flaeche
+    # Linien aus dem ungeglätteten Bild (der Median zöge die Außenlinie ins Magenta); breitere dunkle Flächen
+    # (Schatten zwischen Beinen und Bauch) sind Stoff im tiefsten Pulli-Ton, sonst entstehen schwarze Klumpen
+    linie, flaeche = linien(f, mk)
+    if kopf_frei:
+        haar = mk & (r - gr > 25) & (r - b > 25) & (r < 200) & (hell < 120)
+        zeilen = np.nonzero(ndimage.binary_opening(haar, iterations=2).any(1))[0]
+        if len(zeilen):
+            mk = mk.copy()
+            mk[:zeilen.min()] = False
+            linie &= mk
+            flaeche &= mk
     aus[flaeche] = MAX_PULLI[0]
     marine = mk & ~linie & ~flaeche & (b >= r) & (b < 170) & (b - r < 80) & ~((gr > 170) & (b > 200))
     # Jeans: Grün über Rot und deutlich blauer als der Pulli (dessen Lichter haben auch Grün über Rot; im GIF 18 ist der
@@ -143,7 +166,7 @@ def max_klassen(f, mk, jeans_blau=45):
     return aus.astype(np.uint8), linie
 
 
-def einpassen(roh, ref, pal, bb, klassen=None, loecher=True):
+def einpassen(roh, ref, pal, bb, klassen=None, loecher=True, umriss=MAX_UMRISS):
     """Alle GIF-Bilder mit demselben Maßstab und derselben Lage; Maßstab und Lage aus Bild bb (siehe oben)."""
     bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
     ms = [gif._maske(f, bg) for f in roh]
@@ -175,7 +198,7 @@ def einpassen(roh, ref, pal, bb, klassen=None, loecher=True):
         k = figur.glaetten(k)
         if linie is not None:
             anteil = _anteil(linie, rahmen, s)
-            k[(anteil >= LINIE_ANTEIL) & mk, :3] = MAX_UMRISS
+            k[(anteil >= LINIE_ANTEIL) & mk, :3] = umriss
         z = np.zeros_like(ref)
         y0, x0 = max(0, dy), max(0, dx)
         y1, x1 = min(h, dy + k.shape[0]), min(w, dx + k.shape[1])
@@ -203,9 +226,16 @@ def main():
         roh = [np.array(f) for f in gif.bilder(ordner / f"{nr}.gif")]
         ref = erweitert(bezug_zelle(fid, *bezug), oben, seite)
         print(name, end=": ")
-        klassen = (lambda f, m: max_klassen(f, m, JEANS_BLAU.get(name, 45))) if fid == "max" else None
-        z = einpassen(roh, ref, bezug_palette(fid), bb, klassen,
-                      loecher=name != "max_licht")
+        pal = bezug_palette(fid)
+        if fid == "max":
+            klassen = lambda f, m: max_klassen(f, m, JEANS_BLAU.get(name, 45), name == "max_aufrappeln")  # noqa: E731
+            umriss = MAX_UMRISS
+        else:
+            # neu ab Nr. 12 Kalle: Linien erhalten (Sebastian 20.12. zu Paket 1: Struktur geht verloren); die älteren
+            # Aufträge 20–22 bleiben, wie sie abgenommen werden
+            klassen = nur_linien if name in MIT_LINIEN else None
+            umriss = tuple(int(v) for v in pal[np.argmin(pal.astype(int) @ (3, 6, 1))])
+        z = einpassen(roh, ref, pal, bb, klassen, loecher=name != "max_licht", umriss=umriss)
         Image.fromarray(np.concatenate(z, 1)).save(ge.ZIEL / f"g2_{name}.png")
 
 

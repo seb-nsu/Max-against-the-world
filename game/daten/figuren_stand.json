@@ -40,7 +40,7 @@
   "humbert": {"brust": 90, "fuss": [1.0, 34.0], "boden": 0, "atmen": true, "schatten": true},
   "hyaene": {"brust": 50, "fuss": [-6.5, 23.5], "boden": 0, "atmen": true, "schatten": true},
   "junger_zappmann": {"brust": 81, "fuss": [-3.0, 22.0], "boden": 0, "atmen": true, "schatten": true},
-  "kalle": {"brust": 90, "fuss": [7.0, 21.5], "boden": 8, "atmen": true, "schatten": true},
+  "kalle": {"brust": 102, "fuss": [7.0, 21.5], "boden": 8, "atmen": true, "schatten": true},
   "kalle_ohne_laptop": {"brust": 90, "fuss": [4.0, 21.5], "boden": 8, "atmen": true, "schatten": true},
   "klon": {"brust": 92, "fuss": [-3.5, 18.0], "boden": 8, "atmen": true, "schatten": true},
   "kommissar": {"brust": 84, "fuss": [5.5, 15.5], "boden": 0, "atmen": true, "schatten": true},

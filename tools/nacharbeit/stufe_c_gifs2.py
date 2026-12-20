@@ -14,6 +14,7 @@ from scipy import ndimage
 import gif_einpassen as gif  # noqa: E402
 from stufe_c import bogen, anhaengen  # noqa: F401
 from stufe_c_welt3 import breiter
+from stufe_c_finale import _hoeher
 
 MAGENTA_REST = 190, 150, 150   # r über, b über, g unter: Hintergrundreste wie in _d5_bilder
 
@@ -451,3 +452,33 @@ def nr_95022():
 def _haar_mor(rgb):
     r, g, b = (rgb[..., k].astype(int) for k in range(3))
     return (r - b > 90) & (r - g > 60)
+
+
+KALLE_BILDER = [i for i in range(6, 30) if i not in (16, 18)]   # GIF 16, 18: Arm verwischt (weißer Schleier)
+
+
+def nr_95012():
+    """12 Kalle entsetzt (W3, starrt auf die Pfütze): vorher 3 Posen (Hocke, Stehen, Hände am Kopf). Jetzt fährt er
+    aus der Hocke neben dem Koffer hoch, springt vor Schreck und greift sich an den Kopf; der Koffer bleibt stehen.
+    GIF 6–29 ohne 16 und 18, 70 ms, die letzte Pose wird gehalten. Die Zelle wird 219 breit und oben 12 Zeilen höher
+    (der Sprung ragte 4 px über die alte Zelle). Linien aus dem GIF bleiben erhalten (gif2_quellen.nur_linien)."""
+    import gif2_quellen as q2
+    b = bogen("kalle")
+    rf = gif.randfarbe(b.get("idle", 0))
+    breiter(b, 219)
+    _hoeher(b, q2.KALLE_OBEN)
+    q = _quelle("kalle", "kalle")
+    bilder = [_sauber(q[i], rf, 12) for i in KALLE_BILDER]
+    n = len(bilder)
+    _ersetzen("kalle", "entsetzt", bilder, 70, list(range(n)) + [n - 1] * 8)
+
+
+def nr_95019():
+    """19 Max aufrappeln (W2, Pixel landet auf Max' Kopf): vorher zwei Posen (Sitzen, Knien). Jetzt zieht er die
+    Beine an, rollt aufs Knie und drückt sich hoch, Pixel bleibt auf dem Kopf sitzen. GIF 4–29, 60 ms. Kopf und
+    Pixel aus dem GIF (ein eingesetzter Kopf würde Pixel abschneiden); Stoffe wie die übrigen Max-GIFs."""
+    b = bogen("max")
+    rf = gif.randfarbe(b.get("idle", 0))
+    q = _quelle("max", "max_aufrappeln")
+    bilder = [_max(q[i], rf) for i in range(4, 30)]
+    _ersetzen("max", "aufrappeln", bilder, 60)
