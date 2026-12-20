@@ -443,31 +443,42 @@ def nr_90041():
     a["folge"] = list(neu)
 
 
-def _rebellin_staebchen(c):
-    """Im GIF heben die Stäbchen Nudeln aus dem Karton und schweben über der Öffnung (Sebastian 20.12. 11:19).
-    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg; zwei Stäbchen stecken wie im Stand schräg im
-    Karton und gehen so jede Bewegung mit."""
+def _rebellin_karton(c):
+    """Karton (größte Fläche in den Kartonfarben): Maske, Schwerpunkt-x, oberste Zeile."""
     from scipy import ndimage
     karton = np.zeros(c.shape[:2], bool)
     for rgb in REB_KARTON:
         karton |= (c[..., 3] > 0) & (c[..., :3] == rgb).all(-1)
     lab, n = ndimage.label(karton)
     if not n:
-        return c
+        return None
     karton = lab == 1 + int(np.argmax(ndimage.sum(karton, lab, range(1, n + 1))))
     ys, xs = np.nonzero(karton)
-    oben = int(ys.min())
-    x0, x1 = int(xs[ys <= oben + 3].min()), int(xs[ys <= oben + 3].max())
+    return karton, float(xs.mean()), float(np.median([ys[xs == x].min() for x in np.unique(xs)]))
+
+
+def _rebellin_staebchen(c, anker):
+    """Im GIF heben die Stäbchen Nudeln aus dem Karton und schweben über der Öffnung (Sebastian 20.12. 11:19).
+    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg; zwei Stäbchen stecken wie im Stand schräg im
+    Karton. anker (x, y) ist über die Nachbarbilder geglättet, damit die Stäbchen nicht zappeln (11:33)."""
+    from scipy import ndimage
+    k = _rebellin_karton(c)
+    if k is None:
+        return c
+    karton, _, oben = k
+    ys, xs = np.nonzero(karton)
+    oben = int(round(oben))  # Median der Oberkante: Laschen und Nudeln in Kartonfarbe zählen nicht
+    x0, x1 = int(xs.min()), int(xs.max())
     c = c.copy()
     dunkel = c[..., :3].astype(int).sum(-1) < 160
     for y in range(max(0, oben - 30), oben):
         for x in range(max(0, x0 - 3), min(c.shape[1], x1 + 16)):
             if y <= oben - 2 or not dunkel[y, x]:
                 c[y, x] = 0
-    xa = (x0 + x1) // 2 - 3
+    xa, ya = anker
     for t in range(17):
         for dx, dy in ((0, 0), (1, 2)):
-            x, y = xa + dx + t, oben + 2 + dy - int(round(t * 0.6))
+            x, y = xa + dx + t, ya + dy - int(round(t * 0.6))
             if 0 <= y < c.shape[0] and 0 <= x < c.shape[1]:
                 c[y, x, :3] = REB_STAEBCHEN
                 c[y, x, 3] = 255
@@ -488,7 +499,14 @@ def nr_90042():
     stecken im Karton und gehen jede Bewegung mit (Sebastian 20.12. 10:53 und 11:19)."""
     b = bogen("rebellin")
     bilder = _d5_bilder("rebellin", "r4_rebellin", range(1, 30), farben_aus=[("karton", 0)], mindest=3)
-    neu = anhaengen(b, "karton", [_rebellin_staebchen(c) for c in bilder])
+    lagen = [_rebellin_karton(c) for c in bilder]
+    xs = np.array([k[1] if k else np.nan for k in lagen])
+    ys = np.array([k[2] if k else np.nan for k in lagen])
+    glatt = []
+    for i in range(len(bilder)):           # gleitendes Mittel über 5 Bilder
+        f = slice(max(0, i - 2), i + 3)
+        glatt.append((int(round(np.nanmean(xs[f]))) - 4, int(round(np.nanmean(ys[f]))) + 2))
+    neu = anhaengen(b, "karton", [_rebellin_staebchen(c, a) for c, a in zip(bilder, glatt)])
     a = b.anim("karton")
     a["ms"] = 100
     a["folge"] = [0] + list(neu)

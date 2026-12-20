@@ -355,3 +355,20 @@ def nr_90216():
     farbe_ = (92, 58, 38)
     punkte = [(230 + x, 97 + y, farbe_) for y, z in enumerate(stern) for x, ch in enumerate(z) if ch == "#"]
     _wie_stand_setzen("dr_werbepause", (224, 86, 266, 118), punkte, mindest=0.8)
+
+
+def nr_90171():
+    """opa: Die zwei dunklen Werkzeuggruppen in der Jackentasche waren schwarze Knäuel. Ein heller
+    Schraubendrehergriff und eine einzelne Zangenbacke vor dem geschlossenen Taschenschatten."""
+    griff, griff_dunkel, backe = (236, 196, 60), (176, 132, 30), (156, 162, 178)
+    _wie_stand_setzen("opa", (92, 100, 114, 122),
+                      [(102, 105, griff), (103, 105, griff), (102, 106, griff), (103, 106, griff_dunkel),
+                       (102, 107, griff_dunkel), (103, 107, griff_dunkel),
+                       (104, 110, backe), (104, 111, backe), (105, 112, backe), (105, 113, backe)])
+
+
+def nr_90177():
+    """oma: Der feine obere Brillenbügel hatte zwischen Ohr und Glas eine Lücke und ging im Raum verloren. Zwei
+    dunkle Pixel schließen ihn."""
+    buegel = (24, 12, 16)
+    _wie_stand_setzen("oma", (72, 26, 96, 38), [(78, 30, buegel), (79, 30, buegel)], mindest=0.85)
