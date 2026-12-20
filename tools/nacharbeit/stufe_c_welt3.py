@@ -441,24 +441,72 @@ def nr_1121():
     x_wie_stand(bogen("schmidt"), "walk")
 
 
+def _schmidt_pantoffel_glaetten(c):
+    """Gemini zeichnet die Pantoffeln als Sandalen mit vielen Umrisslinien; nach dem Palettenabgleich bleiben
+    Löcher und dunkle Sprenkel im Rosa. Unterhalb der Hosensäume: eingeschlossene Löcher und Umrisspixel mit
+    mindestens drei rosa/hautfarbenen Nachbarn werden Pantoffel-Rosa (zwei Durchgänge)."""
+    rosa = np.array((227, 135, 174))
+    haut = np.array((243, 192, 165))
+    um = np.array((38, 43, 68))
+    z = c[SCHMIDT_SCHUH:]
+    from scipy import ndimage
+    voll = ndimage.binary_closing(z[..., 3] > 0, np.ones((3, 3)))
+    loch = ndimage.binary_fill_holes(voll) & (z[..., 3] == 0)
+    z[loch, :3] = rosa
+    z[loch, 3] = 255
+    for _ in range(2):
+        hell = (z[..., 3] > 0) & ((z[..., :3] == rosa).all(-1) | (z[..., :3] == haut).all(-1))
+        p = np.pad(hell, 1)
+        nb = p[:-2, 1:-1].astype(int) + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]
+        dunkel = (z[..., 3] > 0) & (z[..., :3] == um).all(-1) & (nb >= 3)
+        z[dunkel, :3] = rosa
+
+
 def nr_91121():
     """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
-    den dunklen fast ganz. Der Klon ist Schmidt mit Tasse (gleicher Anzug, gleiche Pantoffeln, Beine im Stand 6 px
-    weiter rechts) und hat einen abgenommenen Gang. Beine aus dem Klon-Gang, Oberkörper mit Mappe aus Schmidts
-    Stand (Sebastian 20.12. 12:30). Läuft nach nr_1121 und nach den Klon-Korrekturen."""
+    den dunklen fast ganz. Beine und Pantoffeln aus Sebastians Gemini-Chat-GIF (20.12. 12:40), Oberkörper mit Mappe
+    aus dem Stand wie beim Klon (im GIF wandert die Mappe zwischen vorn und hinten). Das GIF wiederholt sich nach
+    17 Bildern (Bild 20 ≈ Bild 3). Läuft nach nr_1121."""
+    from stufe_c_finale import _d5_bilder
     b = bogen("schmidt")
-    k = bogen("klon")
     stand = b.get("idle", 0)
-    for i in range(b.anim("walk")["bilder"]):
+    gif_bilder = _d5_bilder("schmidt", "r4_schmidt", range(3, 20), mindest=3)
+    neu = []
+    for g in gif_bilder:
         c = stand.copy()
-        c[SCHMIDT_HOSE:] = 0
-        beine = k.get("walk", i)[SCHMIDT_HOSE:, KLON_DX:KLON_DX + b.W]
-        c[SCHMIDT_HOSE:, :beine.shape[1]] = beine
-        b.put("walk", i, c)
+        c[SCHMIDT_HOSE:] = g[SCHMIDT_HOSE:]
+        oben = slice(SCHMIDT_HOSE - 8, SCHMIDT_HOSE)   # Beinansatz: wo der Stand dort leer ist, das GIF-Bein
+        hose = np.zeros(c[oben, :, 3].shape, bool)
+        for rgb in SCHMIDT_HOSENFARBEN:
+            hose |= (g[oben, :, :3] == rgb).all(-1)
+        frei = (c[oben, :, 3] == 0) & (g[oben, :, 3] > 0) & hose
+        unter = g[SCHMIDT_HOSE, :, 3] > 0            # nur, was nach unten am Bein hängt (sonst Sakko-Krümel)
+        for zy in range(frei.shape[0] - 1, -1, -1):
+            frei[zy] &= unter | np.roll(unter, 1) | np.roll(unter, -1)
+            unter = frei[zy] | ((c[SCHMIDT_HOSE - 8 + zy, :, 3] > 0) & unter)
+        c[oben][frei] = g[oben][frei]
+        unten = c[SCHMIDT_HOSE:]
+        for alt, neu_f in SCHMIDT_BEIN_FARBEN:
+            unten[(unten[..., 3] > 0) & (unten[..., :3] == alt).all(-1), :3] = neu_f
+        _schmidt_pantoffel_glaetten(c)
+        neu.append(c)
+    a = b.anim("walk")
+    alt_n = a["bilder"]
+    anhaengen(b, "walk", neu)
+    leer = np.zeros_like(neu[0])
+    for i in range(alt_n + len(neu)):
+        b.put("walk", i, neu[i] if i < len(neu) else leer)
+    a["bilder"] = len(neu)
 
 
-SCHMIDT_HOSE = 126   # erste Zeile unter Sakko und Mappe
-KLON_DX = 6          # Klon-Beine stehen 6 px weiter rechts als Schmidts
+SCHMIDT_HOSENFARBEN = ((138, 95, 60), (141, 97, 61), (121, 80, 50), (100, 57, 44), (136, 92, 58), (126, 84, 52),
+                       (109, 64, 48))
+SCHMIDT_SCHUH = 192  # ungefähr ab hier Pantoffeln
+SCHMIDT_HOSE = 130   # ab hier Beine aus dem GIF, darüber Sakko, Mappe und Hosenbund aus dem Stand
+# Die Palette zieht Gemini-Töne an den Beinen auf fremde Standfarben: Pantoffel-Mauve (Lippen) → Pantoffel-Rosa,
+# Mappen-Grün und Oliv im Schatten → Hosenbraun, Hemd-Grau → Haut
+SCHMIDT_BEIN_FARBEN = (((189, 127, 138), (227, 135, 174)), ((116, 106, 66), (109, 64, 48)),
+                       ((35, 43, 34), (28, 17, 14)), ((58, 99, 72), (100, 57, 44)), ((155, 185, 184), (243, 192, 165)))
 
 
 def nr_1122():

@@ -117,11 +117,11 @@
    ]
   },
   "walk": {
-   "von": 16,
-   "bilder": 8,
+   "von": 50,
+   "bilder": 17,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 119
   },
   "hausschuh": {
    "von": 24,
