@@ -77,18 +77,60 @@ def _gang(fid, an, name, von, n, ms, tabelle=None):
     x_wie_stand(b, an)
 
 
+OMA_TASCHE = (40, 61, 63)
+OMA_LINIE = (16, 6, 13)
+
+
+def _oma_gurt(bilder):
+    """Taschengurt über der Strickjacke wie im Stand (Sebastian 20.12. 17:54: Gurt um die Schulter, nicht darunter).
+    Im GIF hängt die Tasche unter der Jacke. Je Bild ein Gurt von der Schulter (Stand-Punkt, mit dem Kopf verschoben)
+    bis zur Oberkante der Tasche unter dem Jackensaum: Mitte Taschengrün, beidseits Linie, nur über Jackenpixeln."""
+    st = bogen("oma").get("idle", 0)
+    top_s, vorn_s = _kopf_lage(st, 20)
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        top, vorn = _kopf_lage(c, 20)
+        ay, ax = 47 + top - top_s, 63 + vorn - vorn_s
+        f = c[..., :3].astype(int)
+        a = c[..., 3] > 0
+        jacke = a & (f[..., 0] > f[..., 1] + 15) & (f[..., 2] > f[..., 1] + 10) & (f[..., 0] < 150)
+        tasche = a & (f == OMA_TASCHE).all(-1)
+        unter = tasche & (np.roll(jacke, 1, 0) | np.roll(jacke, 2, 0))
+        unter[: ay + 35] = False
+        unter[ay + 80:] = False
+        unter[:, : max(0, ax - 30)] = False
+        unter[:, ax + 12:] = False
+        ys, xs = np.nonzero(unter)
+        if len(xs):
+            by = int(ys.min())
+            bx = int(np.median(xs[ys <= by + 1]))
+            for y in range(ay, by):
+                x = round(ax + (bx - ax) * (y - ay) / max(1, by - ay))
+                for xx, farbe in ((x - 1, OMA_LINIE), (x, OMA_TASCHE), (x + 1, OMA_LINIE)):
+                    if 0 <= xx < c.shape[1] and jacke[y, xx]:
+                        c[y, xx, :3] = farbe
+        aus.append(c)
+    return aus
+
+
 def nr_93023():
     """23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). Erstes GIF zeigte Oma mit Gabel und Handtasche
     (Sebastian 20.12. 17:27); neues GIF aus der Vorlage mit leeren Händen kam 20.12. 17:40. Bilder 0–3 stehen still,
     die Beinumrisse wiederholen sich nach 14 Bildern (8–21, Abweichung 3 %). Kopf aus dem Stand."""
     _gang("oma", "walk", "oma_walk", 8, 14, 80)
+    b = bogen("oma")
+    a = b.anim("walk")
+    for i, c in enumerate(_oma_gurt([b.get("walk", i) for i in range(a["bilder"])])):
+        b.put("walk", i, c)
 
 
 def nr_93109():
     """109 opa walk: Oberkörper und Arm starr, Hand unter der Jacke. GIF-Schleife 19 Bilder (3–21), Arme pendeln.
     Farben wie der Stand, Kopf aus dem Stand."""
     b = bogen("opa")
-    _ersetzen(b, "walk", _kopf_einsetzen("opa", _farben(_bilder("opa", "opa_walk", range(3, 22)), OPA_FARBEN)))
+    bilder = _linien(_farben(_bilder("opa", "opa_walk", range(3, 22)), OPA_FARBEN), OPA_LINIE)
+    _ersetzen(b, "walk", _kopf_einsetzen("opa", bilder))
     b.anim("walk")["ms"] = 56
     x_wie_stand(b, "walk")
 
@@ -102,10 +144,11 @@ def nr_93031():
 
 def nr_93027():
     """27 pixel kriechen: nur 4 Bilder zu 140 ms. Das GIF braucht 22 Bilder für den ganzen Zyklus (0–21); mit 8 Bildern
-    blieb die rechte Seite immer vorn (Sebastian 20.12. 17:22). Kopf aus dem Stand."""
+    blieb die rechte Seite immer vorn (Sebastian 20.12. 17:22). Kopf aus dem GIF: Der aufrechte Stand-Kopf passt nicht
+    auf den flachen Schleichkopf und schnitt Halsband und Brust weg (Sebastian 20.12. 17:54). Nur das Auge wie im Stand."""
     b = bogen("pixel")
     bilder = _bilder("pixel", "pixel_kriechen", range(0, 22), mindest=4, bezug=("kriechen", 0))
-    _ersetzen(b, "kriechen", _kopf_einsetzen("pixel", bilder, min_deckung=0.85))
+    _ersetzen(b, "kriechen", _pixel_auge(bilder))
     b.anim("kriechen")["ms"] = 70
 
 
@@ -139,16 +182,17 @@ def _wilma_lasso_weg(c, ab=128, bis=None):
     return c
 
 
-def _wilma_joggen_wartet():
-    """30 wonder_wilma joggen (Geste und zugleich ihr Gang): nur 2 Bilder. GIF-Schleife 8 Bilder (14–21), als Geste
-    zwei Runden. AUSGESETZT (20.12.): Trikot-Unterteil im GIF so pink wie der Hintergrund und geht beim
-    Freistellen verloren; wartet auf ein GIF vor grünem Hintergrund."""
+def nr_93030():
+    """30 wonder_wilma joggen (Geste und zugleich ihr Gang): nur 2 Bilder. Erstes GIF vor Magenta verlor das
+    Trikot-Unterteil; zweites GIF vor Grün mit dem Lasso in der Hand (Sebastian 20.12. 18:02). Schleife 10 Bilder
+    (11–20, Abweichung 6 %), als Geste zwei Runden. Kopf aus dem Stand."""
     b = bogen("wonder_wilma")
-    bilder = _kopf_einsetzen("wonder_wilma", _bilder("wonder_wilma", "wilma_joggen", range(14, 22)))
-    _ersetzen(b, "joggen", [_wilma_lasso_weg(c) for c in bilder])
+    bilder = _linien(_bilder("wonder_wilma", "wilma_joggen", range(11, 21)), (21, 7, 12), (38, 43, 68))
+    bilder = _kopf_einsetzen("wonder_wilma", bilder)
+    _ersetzen(b, "joggen", bilder)
     a = b.anim("joggen")
     a["ms"] = 80
-    a["folge"] = list(range(8)) * 2
+    a["folge"] = list(range(10)) * 2
     x_wie_stand(b, "joggen")
 
 
@@ -169,6 +213,106 @@ ZIEGE_FARBEN = {(134, 79, 69): (115, 62, 57), (124, 70, 63): (100, 54, 52), (115
                 (25, 60, 62): (62, 39, 49)}
 
 
+PIXEL_MARKE = (44, 232, 245)
+PIXEL_ARM = {(90, 105, 136): (168, 180, 201), (58, 68, 102): (139, 155, 180)}
+PIXEL_UMRISS = (38, 43, 68)
+PIXEL_AUGE = (254, 174, 52)
+
+
+def _pixel_arm_hell(bilder):
+    """Ausgestreckte Pfote: im GIF dunkel schattiert, im Stand-Ton wirkte sie wie ein fehlender, dunkler Stumpf
+    (Sebastian 20.12. 17:54). Rechts vor der Halsband-Marke und unterhalb davon in die hellen Körpertöne."""
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        m = (c[..., :3] == PIXEL_MARKE).all(-1) & (c[..., 3] > 0)
+        if m.any():
+            ys, xs = np.where(m)
+            zone = np.zeros(m.shape, bool)
+            zone[max(0, ys.min() - 6):, xs.min() - 1:] = True
+            alt = c[..., :3].copy()
+            for von, nach in PIXEL_ARM.items():
+                c[zone & (alt == von).all(-1) & (c[..., 3] > 0), :3] = nach
+        aus.append(c)
+    return aus
+
+
+def _pixel_auge(bilder):
+    """GIF-Kopf behalten, aber das Auge wie im Stand: im dunklen Augenstrich unten zwei Pixel Bernstein."""
+    from scipy import ndimage
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        a = c[..., 3] > 0
+        ys, xs = np.where(a)
+        if not len(xs):
+            aus.append(c)
+            continue
+        # Kopf: vorderes Viertel der Figur oberhalb der Marke
+        x0 = xs.max() - (xs.max() - xs.min()) // 4
+        dunkel = (c[..., :3] == PIXEL_UMRISS).all(-1) & a
+        inneres = ndimage.binary_erosion(a, iterations=2)
+        kand = dunkel & inneres
+        kand[:, :x0] = False
+        lab, n = ndimage.label(kand)
+        if n:
+            groesse = ndimage.sum(kand, lab, range(1, n + 1))
+            k = int(np.argmax(groesse)) + 1
+            ky, kx = np.where(lab == k)
+            if 3 <= len(kx) <= 20:
+                unten = ky.max()
+                mitte = (kx.min() + kx.max()) // 2
+                for x in (mitte, mitte + 1):
+                    if lab[unten, x] == k:
+                        c[unten, x, :3] = PIXEL_AUGE
+        aus.append(c)
+    return aus
+
+
+def _linien(bilder, linie, umriss=None, schwelle=25, mindest=3):
+    """Linien nachziehen (Sebastian 20.12. 17:54: Strukturen zu blass, schwarz nachmalen): dünne dunkle Striche im
+    GIF-Bild (Black-Top-Hat 3×3 über der Helligkeit, ab schwelle) bekommen die Linienfarbe des Stands; Splitter unter
+    mindest Pixeln bleiben. Mit umriss auch die Außenkante in der Umrissfarbe des Stands."""
+    from scipy import ndimage
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        a = c[..., 3] > 0
+        hell = (c[..., :3].astype(float) * [0.299, 0.587, 0.114]).sum(-1)
+        hb = np.where(a, hell, 255.0)
+        tief = ndimage.grey_closing(hb, size=(3, 3)) - hb
+        d = ndimage.binary_erosion(a) & (tief > schwelle) & (hell < 170)
+        lab, n = ndimage.label(d, structure=np.ones((3, 3)))
+        if n:
+            groesse = ndimage.sum(d, lab, range(1, n + 1))
+            d = np.isin(lab, 1 + np.nonzero(groesse >= mindest)[0])
+        c[d, :3] = linie
+        if umriss is not None:
+            c[a & ~ndimage.binary_erosion(a), :3] = umriss
+        aus.append(c)
+    return aus
+
+
+OPA_LINIE = (24, 20, 37)
+ZAPPMANN_LINIE = (15, 7, 4)
+ZAPPMANN_UMRISS = (38, 43, 68)
+# Rote und hautfarbene Flecken an Zappmanns goldenen Schuhen (Sebastian 20.12. 17:54): in Schuh-Töne des Stands
+ZAPPMANN_SCHUHE = {(162, 38, 51): (160, 119, 53), (230, 176, 146): (208, 162, 75), (118, 62, 38): (160, 119, 53)}
+
+
+def _schuhe(bilder, tabelle, ab_zeile):
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        alt = c[..., :3].copy()
+        zone = np.zeros(c.shape[:2], bool)
+        zone[ab_zeile:] = True
+        for von, nach in tabelle.items():
+            c[zone & (alt == von).all(-1) & (c[..., 3] > 0), :3] = nach
+        aus.append(c)
+    return aus
+
+
 def _farben(bilder, tabelle):
     aus = []
     for c in bilder:
@@ -184,7 +328,7 @@ def nr_93024():
     """24 opa suchen (FI_RAET_OPA_0080): Stehen, Bücken, Vierfüßler in 3 Posen. Jetzt geht er im GIF in die Knie, sucht
     auf allen vieren und steht auf demselben Weg wieder auf. Die Hocke ragt nach links: Zelle 228 breit."""
     b = bogen("opa")
-    _ersetzen(b, "suchen", _farben(_bilder("opa", "opa_suchen", range(30)), OPA_FARBEN))
+    _ersetzen(b, "suchen", _linien(_farben(_bilder("opa", "opa_suchen", range(30)), OPA_FARBEN), OPA_LINIE))
     a = b.anim("suchen")
     a["ms"] = 80
     a["folge"] = list(range(30)) + list(range(11, -1, -1))
@@ -194,7 +338,8 @@ def nr_93025():
     """25 pixel ohrfeige (W3_SOFA, vor der Zeile): Ducken, Sprung mit ausgestreckter Pfote, Landen, zurück in den Sitz
     (GIF-Bild 29 gleicht Bild 0)."""
     b = bogen("pixel")
-    _ersetzen(b, "ohrfeige", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_ohrfeige", range(3, 30), mindest=4), min_deckung=0.85))
+    bilder = _pixel_arm_hell(_bilder("pixel", "pixel_ohrfeige", range(3, 30), mindest=4))
+    _ersetzen(b, "ohrfeige", _kopf_einsetzen("pixel", bilder, min_deckung=0.85))
     b.anim("ohrfeige")["ms"] = 75
 
 
@@ -230,7 +375,10 @@ def nr_93032():
     deckt (Sitzfläche auf dem Sofa), nur waagerecht: senkrecht schoben sich die Schuhe unter die Zellkante (Sebastian
     20.12. 17:22). Dazwischen wächst die Verschiebung gleichmäßig (kein Sprung am Anfang/Ende)."""
     b = bogen("zappmann")
-    neu = _kopf_einsetzen("zappmann", _bilder("zappmann", "zappmann_hinsetzen", range(30)))
+    bilder = _schuhe(_bilder("zappmann", "zappmann_hinsetzen", range(30)), ZAPPMANN_SCHUHE, 192)
+    # Rot kommt im Stand nicht vor; darüber (Hosenbeine, Saum vom Magenta-Rand) wird es Hosenschwarz
+    bilder = _schuhe(bilder, {(162, 38, 51): (30, 30, 29)}, 0)
+    neu = _kopf_einsetzen("zappmann", _linien(bilder, ZAPPMANN_LINIE, ZAPPMANN_UMRISS))
     ziel = b.get("sitzen", 1)[..., 3] > 0
     best = (-1, 0, 0)
     for dy in range(-20, 21):
@@ -263,6 +411,9 @@ KOPF = {"opa": (61, 53, 125), "oma": (47, 47, 0), "wonder_wilma": (85, 85, 0),
         "pixel": (63, 52, 88)}
 # So viele Pixel um den neuen Kopf fällt der GIF-Kopf weg (Pixel: Gemini-Ohren und Gesicht von vorn ragen weiter)
 RAND = {"pixel": 7}
+# Nacken: Zeilen unter „hals“ hinter dem Hals füllt der Stand dort, wo das GIF leer ist (Opas Jackenkragen lag im GIF
+# tiefer, zwischen Haaren und Kragen blieb eine Lücke; Sebastian 20.12. 17:54 „Hals zumachen“).
+NACKEN = {"opa": 12}
 
 
 def _kopf_lage(c, zeilen):
@@ -306,6 +457,14 @@ def _kopf_einsetzen(fid, bilder, stand=None, min_deckung=0.0):
         alt_kopf[:max(0, hals + dy)] = c[:max(0, hals + dy), :, 3] > 0
         c[weg | (alt_kopf & ~ziel & _ueber_hals(c, hals + dy, xs.min() + dx, xs.max() + dx))] = 0
         c[yy[ok], xx[ok]] = st[ys[ok], xs[ok]]
+        if fid in NACKEN:
+            sy, sx = np.nonzero(st[..., 3] > 0)
+            sel = (sy >= hals) & (sy < kinn + NACKEN[fid]) & (sx < hx)
+            ny, nx = sy[sel] + dy, sx[sel] + dx
+            ok2 = (ny >= 0) & (ny < b.H) & (nx >= 0) & (nx < b.W)
+            ny, nx, qy, qx = ny[ok2], nx[ok2], sy[sel][ok2], sx[sel][ok2]
+            leer = c[ny, nx, 3] == 0
+            c[ny[leer], nx[leer]] = st[qy[leer], qx[leer]]
         aus.append(gif.kleinteile_weg(c, 6))
     return aus
 
@@ -315,3 +474,96 @@ def _ueber_hals(c, kinn, x0, x1):
     m = np.zeros(c.shape[:2], bool)
     m[:kinn, max(0, x0 - 4):x1 + 5] = True
     return m
+
+
+OPA_SOCKE = (255, 255, 255)
+OPA_SOCKE_SCHATTEN = (139, 155, 180)
+OPA_HOSE = ((232, 183, 150), (194, 133, 105))
+
+
+def _opa_socke_muster():
+    """Socke am vorderen Bein im Stand (idle 0), Spalten 19–23 rechts vom linken Rand der Beine (Zeilen 179–208) =
+    Hosenbein über dem Pantoffel: Zeile 193 wird Hosensaum, 194–196 weiße Socke, linke Kante im Schatten. Nur
+    Hosenpixel werden geändert."""
+    st = bogen("opa").get("idle", 0)
+    x0 = int(np.nonzero(st[179:209, :, 3].any(0))[0].min())
+    muster = {}
+    for y in (193, 194, 195, 196):
+        for x in range(x0 + 19, x0 + 24):
+            if tuple(int(v) for v in st[y, x, :3]) not in OPA_HOSE or st[y, x, 3] == 0:
+                continue
+            if y == 193:
+                muster[(y, x)] = OPA_LINIE
+            else:
+                muster[(y, x)] = OPA_SOCKE_SCHATTEN if x == x0 + 19 else OPA_SOCKE
+    return st, muster
+
+
+OPA_ROT = ((162, 38, 51), (97, 22, 30))
+
+
+def _socken_spalten(c, unten=22):
+    """Socken für Bilder mit anderer Fußstellung: Dort ist zwischen Hosensaum und Pantoffel schon ein schmaler
+    graublauer Streifen gezeichnet. Er wird weiß, dazu das Hosenpixel direkt darüber (Socke 2 px hoch), das nächste
+    darüber Hosensaum; die linke Kante jedes Sockenstücks bleibt im Schatten."""
+    h = c.shape[0]
+    rgb = c[..., :3]
+    a = c[..., 3] > 0
+    hose = np.zeros(a.shape, bool)
+    for f in OPA_HOSE:
+        hose |= (rgb == f).all(-1) & a
+    streifen = (rgb == OPA_SOCKE_SCHATTEN).all(-1) & a
+    streifen[: h - unten] = False
+    socke = streifen.copy()
+    saum = np.zeros(a.shape, bool)
+    for y, x in zip(*np.nonzero(streifen)):
+        if y >= 1 and hose[y - 1, x]:
+            socke[y - 1, x] = True
+            if y >= 2 and hose[y - 2, x]:
+                saum[y - 2, x] = True
+    saum &= ~socke
+    c[saum, :3] = OPA_LINIE
+    c[socke, :3] = OPA_SOCKE
+    c[socke & ~np.roll(socke, 1, axis=1), :3] = OPA_SOCKE_SCHATTEN
+    return int(socke.sum())
+
+
+def nr_93110():
+    """Opa: weiße Socken wie in den GIF-Gängen auch im Stand und in den übrigen Bildern mit denselben Füßen
+    (Sebastian 20.12. 17:55 „Socken auch ins Standbild“). Je Bild wird das Fenster ums Fußgelenk am Stand ausgerichtet
+    (±30 px waagerecht, ±4 px senkrecht, mindestens 70 % gleiche Pixel); geändert wird nur, wo das Bild dort genau wie
+    der Stand aussieht. Gang und Suchen bringen ihre
+    Socken aus dem GIF mit."""
+    b = bogen("opa")
+    st, muster = _opa_socke_muster()
+    fertig = set()
+    for an in ("walk", "suchen"):
+        a = b.anim(an)
+        fertig |= set(range(a["von"], a["von"] + a["bilder"]))
+    alle = set()
+    for a in b.d["animationen"].values():
+        alle |= set(range(a["von"], a["von"] + a["bilder"]))
+    # Vergleichsfenster um das Fußgelenk (Hosenbein, Pantoffel, Linien) im Stand
+    sx = min(x for _, x in muster)
+    fy, fx = np.mgrid[186:202, sx - 5:sx + 12]
+    fy, fx = fy.ravel(), fx.ravel()
+    sel = st[fy, fx, 3] > 0
+    fy, fx = fy[sel], fx[sel]
+    for k in sorted(alle - fertig):
+        x0, y0 = (k % b.sp) * b.W, (k // b.sp) * b.H
+        c = b.im[y0:y0 + b.H, x0:x0 + b.W]
+        best = (0, 0, 0)
+        for dy in range(-4, 5):
+            for dx in range(-30, 31):
+                ys, xs = fy + dy, fx + dx
+                ok = (xs >= 0) & (xs < b.W) & (ys >= 0) & (ys < b.H)
+                n = int((c[ys[ok], xs[ok]] == st[fy[ok], fx[ok]]).all(-1).sum())
+                if n > best[0]:
+                    best = (n, dy, dx)
+        n, dy, dx = best
+        if n >= 0.7 * len(fy):
+            for (y, x), f in muster.items():
+                if 0 <= x + dx < b.W and 0 <= y + dy < b.H and (c[y + dy, x + dx] == st[y, x]).all():
+                    c[y + dy, x + dx, :3] = f
+        else:
+            _socken_spalten(c)

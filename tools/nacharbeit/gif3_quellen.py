@@ -63,7 +63,19 @@ def _maske_pink(rgb, bg):
     return ndimage.binary_erosion(m, iterations=1)
 
 
-MASKE = {"wilma_joggen": _maske_pink}
+def _maske_gruen(rgb, bg):
+    """Zweites Wilma-GIF vor Grün (#00FF00), damit das pinke Trikot bleibt (Sebastian 20.12. 18:02). Hintergrund:
+    Grün deutlich über Rot und Blau. Keine Löcher füllen: im aufgerollten Lasso ist Hintergrund."""
+    f = rgb.astype(int)
+    gruen = (f[..., 1] > f[..., 0] + 40) & (f[..., 1] > f[..., 2] + 40)
+    m = ndimage.binary_opening(~gruen, iterations=1)
+    lab, n = ndimage.label(m)
+    if n > 1:
+        m = lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))
+    return ndimage.binary_erosion(m, iterations=1)
+
+
+MASKE = {"wilma_joggen": _maske_gruen}
 
 # Figur im GIF kleiner einpassen (Faktor auf die Höhe des Stands): Opa hat im GIF einen kleinen Kopf; stufe_c_gifs3.py
 # setzt den großen gezeichneten Kopf des Stands auf den Hals, damit ist die Figur wieder so hoch wie der Stand.
@@ -77,6 +89,12 @@ def _kleiner(ref, f):
     x = (w - k.shape[1]) // 2
     r[h - k.shape[0]:, x:x + k.shape[1]] = k
     return r
+
+
+# Unten Platz lassen: Zappmanns vorderer Schuh rutscht beim Hinsetzen im GIF bis 9 px unter die Standlinie und wurde
+# an der Zellkante abgeschnitten (Sebastian 20.12. 17:54). Die Bilder werden dann so weit angehoben, dass der Schuh
+# auf der Standlinie bleibt (Füße bleiben am Boden, nie zurück nach unten).
+UNTEN = {"zappmann_hinsetzen": 40}
 
 
 def main():
@@ -93,7 +111,19 @@ def main():
         if name in FAKTOR:
             ref = _kleiner(ref, FAKTOR[name])
         print(name, end=": ")
+        hoehe = ref.shape[0]
+        if name in UNTEN:
+            ref = np.concatenate([ref, np.zeros((UNTEN[name],) + ref.shape[1:], ref.dtype)], 0)
         z = np.stack(gif.umrechnen(roh, ref, ge.figur_palette(fid), bb))
+        if name in UNTEN:
+            heben = 0
+            for i in range(len(z)):
+                tief = int(np.nonzero(z[i, ..., 3].any(1))[0].max())
+                heben = max(heben, tief - (hoehe - 1))
+                if heben:
+                    z[i] = np.concatenate([z[i, heben:], np.zeros_like(z[i, :heben])], 0)
+            z = z[:, :hoehe]
+            ref = ref[:hoehe]
         unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
         dy = ref.shape[0] - 1 - unten
         if dy > 0:
