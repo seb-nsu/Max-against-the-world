@@ -1,6 +1,6 @@
 {
  "bild": [
-  166,
+  246,
   230
  ],
  "animationen": {
@@ -164,30 +164,17 @@
    ]
   },
   "wischen": {
-   "von": 22,
-   "bilder": 3,
-   "ms": 160,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    1
-   ]
+   "von": 58,
+   "bilder": 29,
+   "ms": 100,
+   "schleife": true
   },
   "walk": {
-   "von": 25,
-   "bilder": 2,
-   "ms": 110,
+   "von": 35,
+   "bilder": 23,
+   "ms": 80,
    "schleife": true,
-   "folge": [
-    0,
-    1,
-    0,
-    1,
-    0,
-    1
-   ]
+   "schritt_px": 138
   },
   "ruhe_gemalt": {
    "von": 27,
@@ -201,5 +188,6 @@
    "ms": 140,
    "schleife": true
   }
- }
+ },
+ "spalten": 35
 }

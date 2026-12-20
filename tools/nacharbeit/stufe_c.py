@@ -1336,6 +1336,11 @@ KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith
 AUGE_FEST_C = {("erstarren", 1): (40, 214, 203), ("gezogen", 3): (54, 210), ("gezogen", 2): (91, 320, 310)}
 
 
+# Max-Bewegungen aus Gemini-Chat-GIFs (stufe_c_gifs2.py, 20.12.2026), bei denen Maske und Umhang aus kaesemann.py
+# nicht greifen (Gesicht vorn ohne Maske, Umhang springt von Bild zu Bild): der Käsemann behält seine alten Bilder.
+KAESEMANN_ALT = {"vom_sofa_aufstehen", "gehen_vorn", "lichtroehre_schwingen", "gezogen"}
+
+
 def kaesemann_nachziehen():
     """Der Käsemann (max_kaesemann) ist Max' Blatt mit Maske und Umhang (tools/grafik_w4/kaesemann.py). Für jede hier
     geänderte Max-Bewegung werden nur ihre Käsemann-Bilder neu aus den neuen Max-Bildern gebaut (gleiche Auflage wie
@@ -1354,7 +1359,7 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"] or name == "walk":     # walk baut nr_1288 (Umhang schwingt nach)
+        if name not in k.d["animationen"] or name == "walk" or name in KAESEMANN_ALT:  # walk: nr_1288
             continue
         bilder = []
         for i, c in enumerate(neu):
@@ -1446,12 +1451,14 @@ if __name__ == "__main__":
     sys.modules.setdefault("stufe_c", sys.modules[__name__])
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stufe_c_finale
+    import stufe_c_gifs2
     import stufe_c_uebergreifend
     import stufe_c_welt1
     import stufe_c_welt2
     import stufe_c_welt3
     import stufe_c_welt4
-    for modul in (stufe_c_welt1, stufe_c_welt2, stufe_c_welt3, stufe_c_welt4, stufe_c_finale, stufe_c_uebergreifend):
+    for modul in (stufe_c_welt1, stufe_c_welt2, stufe_c_welt3, stufe_c_welt4, stufe_c_finale, stufe_c_uebergreifend,
+                  stufe_c_gifs2):
         KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
     seitengang("max")
     seitengang("opa")

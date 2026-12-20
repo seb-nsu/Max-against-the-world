@@ -23,6 +23,8 @@ from scipy import ndimage
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w4"))
 import kaesemann as K  # noqa: E402
+sys.path.insert(0, str(WURZEL / "tools" / "nacharbeit"))
+from stufe_c import KAESEMANN_ALT  # noqa: E402  Käsemann behält alte Bilder, Max hat GIF-Bilder (20.12.2026)
 
 MASKE = [K.GELB, K.GELB_D, K.GELB_K]
 
@@ -39,7 +41,7 @@ def pruefen(blatt):
     paare = set()
     for name, ak in dk["animationen"].items():
         am = d["animationen"].get(name)
-        if am is None:
+        if am is None or name in KAESEMANN_ALT:
             continue
         for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))

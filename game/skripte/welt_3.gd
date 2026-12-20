@@ -1613,7 +1613,8 @@ func _morphaeus_faengt_pixel() -> void:
 	await mor.laufen_zu(ziel, 80.0)
 	mor.schauen_zu(pix.position.x)
 	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
-	await Spiel.get_tree().create_timer(0.84).timeout  # Bild 4 (nach 7 Takten): der Kater ist im Arm (Nr 1107)
+	# GIF-Fassung (20.12.2026): ab Bild 10 springt der Kater ins Bild (100 ms je Bild); dann die echte Figur weg
+	await Spiel.get_tree().create_timer(1.0).timeout
 	if is_instance_valid(pix):
 		pix.visible = false
 		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))  # Pixels Sätze kommen aus Morphäus' Armen

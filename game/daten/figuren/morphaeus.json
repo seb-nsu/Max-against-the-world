@@ -1,6 +1,6 @@
 {
  "bild": [
-  153,
+  273,
   217
  ],
  "animationen": {
@@ -161,39 +161,10 @@
    ]
   },
   "kater_halten": {
-   "von": 28,
-   "bilder": 5,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4
-   ]
+   "von": 61,
+   "bilder": 30,
+   "ms": 100,
+   "schleife": false
   },
   "kekse_reichen": {
    "von": 33,
