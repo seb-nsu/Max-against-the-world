@@ -54,7 +54,8 @@ FUESSE = {"archimedes_kratzen"}
 # Höhe des alten Laufs, rund 150 × 68 px)
 MASSTAB = {"gepard_rennen": 0.39}
 # Zusatzfarben, die der Stand nicht hat; Teile in diesen Farben werden mitgenommen (Bananenschale)
-ZUSATZ = {"werbepause_ausrutschen": ((246, 214, 72), (222, 178, 40), (168, 124, 30), (92, 70, 30))}
+# Zusatzfarben: Bananengelb und Augenweiß (die großen Schreck-Augen beim Sturz wurden sonst hautfarben)
+ZUSATZ = {"werbepause_ausrutschen": ((246, 214, 72), (222, 178, 40), (168, 124, 30), (92, 70, 30), (250, 250, 246))}
 
 
 def _show(p):
@@ -112,8 +113,10 @@ def maske(rgb, gelb=False):
 TUSCHE = 25   # Schwelle für Tuschelinien (0 = aus)
 SCHAERFE = 90  # Unschärfemaske nur auf der Helligkeit (Prozent, 0 = aus): holt Strähnen und Schraffur aus dem weichen GIF
 TUSCHE_LUM = 130  # nur Linien dunkler als das
-# Eigene Werte (TUSCHE, TUSCHE_LUM, SCHAERFE) für GIFs mit kleiner, weicher Figur
-STRUKTUR = {"archimedes_heureka": (12, 170, 160)}
+LINIE = 0  # 0 = Linien in der dunkelsten Farbe, sonst Linie = Untergrund mal LINIE (auf die Palette)
+# Eigene Werte (TUSCHE, TUSCHE_LUM, SCHAERFE, LINIE): Archimedes wie im Stand mit braunen/blaugrauen statt
+# schwarzer Linien (Sebastian 20.12.: „viel zu viel Schwarz“), Heureka als kleine, weiche Figur mit mehr Schärfe
+STRUKTUR = {"archimedes_kratzen": (25, 130, 90, 0.55), "archimedes_heureka": (18, 160, 140, 0.55)}
 GLAETTEN = 0  # Runden figur.glaetten (das Glätten nahm Haarsträhnen und Schraffur weg)
 
 
@@ -203,7 +206,11 @@ def einpassen(roh, ref, bezug_bild, farben, fuesse=False, masstab=None, gelb=Fal
             hell = lin & (rgb.sum(-1) > 600) & (rgb.max(-1) - rgb.min(-1) < 50)
             if hell.any():
                 k[hell, :3] = figur.auf_palette(np.clip(rgb[hell] * 0.68, 0, 255)[None], pal)[0]
-            k[lin & ~hell, :3] = dunkel
+            rest = lin & ~hell
+            if LINIE and rest.any():
+                k[rest, :3] = figur.auf_palette(np.clip(rgb[rest] * LINIE, 0, 255)[None], pal)[0]
+            else:
+                k[rest, :3] = dunkel
         z = np.zeros_like(ref)
         for yy in range(k.shape[0]):
             y = yy + dyb
@@ -224,8 +231,8 @@ def main():
         roh = [np.ascontiguousarray(f[:, ::-1]) if spiegeln else f for f in gif.bilder(ordner / f"{nr:02d}.gif")]
         ref = erweitert(basis_zelle(fid, *bezug), oben, seite)
         print(name, end=": ")
-        global TUSCHE, TUSCHE_LUM, SCHAERFE
-        TUSCHE, TUSCHE_LUM, SCHAERFE = STRUKTUR.get(name, (25, 130, 90))
+        global TUSCHE, TUSCHE_LUM, SCHAERFE, LINIE
+        TUSCHE, TUSCHE_LUM, SCHAERFE, LINIE = STRUKTUR.get(name, (25, 130, 90, 0))
         pal = basis_palette(fid) if farben == "stand" else farben
         if name in ZUSATZ:
             pal = np.concatenate([pal, np.asarray(ZUSATZ[name], pal.dtype)])

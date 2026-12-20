@@ -171,6 +171,19 @@ def _kopf_einsetzen(c, stand, kasten, dy, dx, winkel=0, unten_frei=14, ring_px=4
     # dünne Striche (Umriss abstehender Strähnen) im Ring weg: was ein 3×3-Öffnen nicht übersteht
     m = t[..., 3] > 0
     t[weit & m & ~ndimage.binary_opening(m, np.ones((3, 3), bool))] = 0
+    # Hals unter dem Kinn: GIF-Gesichtsreste (zweites Kinn, Mund, Schnurrbart, wenn Gemini den Kopf tiefer hält)
+    # werden Haut; nur Linien, die ganz von Haut umschlossen sind, die Außenkontur bleibt
+    hals = ndimage.binary_dilation(km, iterations=12) & ~km
+    hals[:unten] = False
+    rgb = t[..., :3].astype(int)
+    da = t[..., 3] > 0
+    haut = da & (rgb[..., 0] > 180) & (rgb[..., 0] - rgb[..., 2] > 25) & (rgb[..., 1] > 130)
+    zu = ndimage.binary_closing(haut, np.ones((5, 5), bool)) & da
+    hautfarbe = kopf[km & (kopf[..., 0].astype(int) > 180) & (kopf[..., 0].astype(int) - kopf[..., 2] > 25)]
+    if len(hautfarbe):
+        farbe = np.median(hautfarbe[:, :3], 0).astype(np.uint8)
+        farbe = hautfarbe[np.abs(hautfarbe[:, :3].astype(int) - farbe).sum(1).argmin(), :3]
+        t[hals & zu & ~haut, :3] = farbe
     t[km] = kopf[km]
     # lose Teile, die ganz im Ring um den Kopf liegen (Strähnenreste), weg
     lab, n = ndimage.label(t[..., 3] > 0, structure=np.ones((3, 3), bool))
@@ -321,7 +334,8 @@ def nr_93006():
     """Nr. 6 dr_werbepause ausrutschen (Bananenschale): vorher 3 Posen ohne Zwischenbild. Jetzt tritt er auf die
     Schale, rutscht weg, fliegt und landet flach auf dem Rücken. Die Schale fliegt mit, solange sie in der Zelle ist."""
     b = bogen("dr_werbepause")
-    neu = _alle("werbepause_ausrutschen", "ausrutschen")
+    # GIF-Bild 13 ist verwischt (Augen nur ein weißer Fleck) und fällt aus der Folge
+    neu = _alle("werbepause_ausrutschen", "ausrutschen", folge=[k for k in range(30) if k != 13])
     for i in neu:
         b.put("ausrutschen", i, _schale_am_rand_weg(b.get("ausrutschen", i)))
     _anzug_blau("dr_werbepause", "ausrutschen")
