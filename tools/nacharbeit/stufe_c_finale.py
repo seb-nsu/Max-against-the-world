@@ -7,6 +7,7 @@ import numpy as np
 from scipy import ndimage
 
 import gif_einpassen as gif  # noqa: E402
+from r4_quellen import NUDELN  # noqa: E402
 from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
                            gemini_bild, rig_gang, breiter)
@@ -318,7 +319,7 @@ def nr_90025():
 # ganze Figur, deshalb ganze GIF-Bilder (Palette der Figur), Außenrand in der Konturfarbe des Stands.
 
 
-def _d5_bilder(fid, quelle_name, nummern, bezug=("idle", 0), mindest=6, farben_aus=()):
+def _d5_bilder(fid, quelle_name, nummern, bezug=("idle", 0), mindest=6, farben_aus=(), zusatz=()):
     """GIF-Zellen bereinigen. Farben nur aus dem Stand und den alten Bildern der Bewegung (farben_aus), damit
     der Magenta-Saum des GIFs nicht als Rot oder Pink in der Figur landet."""
     b = bogen(fid)
@@ -326,6 +327,8 @@ def _d5_bilder(fid, quelle_name, nummern, bezug=("idle", 0), mindest=6, farben_a
     q = gif.streifen(quelle_name, b.W)
     vorl = [b.get(*bezug)] + [b.get(an, i) for an, i in farben_aus]
     pal = np.unique(np.concatenate([v[v[..., 3] > 0][:, :3] for v in vorl]), axis=0).astype(int)
+    if len(zusatz):
+        pal = np.concatenate([pal, np.asarray(zusatz, int)])
     aus = []
     for i in nummern:
         c = q[i].copy()
@@ -443,129 +446,50 @@ def nr_90041():
     a["folge"] = list(neu)
 
 
-def _rebellin_karton(c):
-    """Karton (größte Fläche in den Kartonfarben): Maske, Schwerpunkt-x, oberste Zeile."""
-    from scipy import ndimage
-    karton = np.zeros(c.shape[:2], bool)
-    for rgb in REB_KARTON:
-        karton |= (c[..., 3] > 0) & (c[..., :3] == rgb).all(-1)
-    lab, n = ndimage.label(karton)
-    if not n:
-        return None
-    karton = lab == 1 + int(np.argmax(ndimage.sum(karton, lab, range(1, n + 1))))
-    ys, xs = np.nonzero(karton)
-    return karton, float(xs.mean()), float(np.median([ys[xs == x].min() for x in np.unique(xs)]))
+REB_HAAR = ((122, 66, 126), (88, 42, 99))
 
 
-REB_KARTON_BILD = (    # gezeichneter Nudelkarton, oben offen, rechts die helle Seite
-    ".KKKKKKKKKK.",
-    "KDDDDDDDDDDK",
-    "KFFFFFFFSSSK",
-    ".KFFFFFFSSK.",
-    ".KFFFFFFSSK.",
-    ".KFFFFFFSSK.",
-    ".KFFFFFFSSK.",
-    ".KFFFFFFSSK.",
-    "..KFFFFFSK..",
-    "..KKKKKKKK..",
-)
-REB_KARTON_FARBEN = {"K": (26, 15, 15), "D": (57, 54, 51), "F": (169, 122, 103), "S": (197, 159, 118)}
-REB_HAUT = (241, 186, 157)
-
-
-def _rebellin_vorlage():
-    """Feste Kartonvorlage (RGBA), Mitte x, Unterkante y, Öffnung y. Gemini zeichnete den Karton in jedem Bild
-    anders (Laschen, doppelte Kanten), deshalb ein eigener sauberer Karton für alle Bilder (Sebastian 11:44)."""
-    v = np.zeros((len(REB_KARTON_BILD), len(REB_KARTON_BILD[0]), 4), np.uint8)
-    for y, zeile in enumerate(REB_KARTON_BILD):
-        for x, z in enumerate(zeile):
-            if z != ".":
-                v[y, x, :3] = REB_KARTON_FARBEN[z]
-                v[y, x, 3] = 255
-    return v, (v.shape[1] - 1) / 2, v.shape[0] - 1, 1
-
-
-def _rebellin_staebchen(c, ziel, vorlage):
-    """Im GIF heben die Stäbchen Nudeln aus dem Karton und schweben über der Öffnung (Sebastian 20.12. 11:19).
-    Alles über der Kartonöffnung (Nudeln, Stäbchen) fällt weg. Der Karton selbst wechselte von Bild zu Bild
-    Laschen und Kanten (11:44): er wird durch eine feste Vorlage ersetzt, die an der über die Nachbarbilder
-    geglätteten Lage (ziel = Mitte x, Unterkante y) sitzt; die Stäbchen stecken fest darin (11:33)."""
-    from scipy import ndimage
-    k = _rebellin_karton(c)
-    if k is None:
+def _rebellin_lila_weg(c, bis_y):
+    """Magenta-Saum um Nudeln, Stäbchen und Hand landet in der Palette als Haar-Lila (Kinn, Finger). Lila Flecken,
+    die nicht am Haar hängen und über bis_y liegen (darunter sitzen die lila Jackenaufnäher), bekommen die häufigste
+    Nachbarfarbe."""
+    lila = np.zeros(c.shape[:2], bool)
+    for rgb in REB_HAAR:
+        lila |= (c[..., 3] > 0) & (c[..., :3] == rgb).all(-1)
+    lab, n = ndimage.label(lila, structure=np.ones((3, 3)))
+    if n < 2:
         return c
-    karton, _, oben = k
-    ys, xs = np.nonzero(karton)
-    oben = int(round(oben))  # Median der Oberkante: Laschen und Nudeln in Kartonfarbe zählen nicht
-    x0, x1 = int(xs.min()), int(xs.max())
+    haar = 1 + int(np.argmax(ndimage.sum(lila, lab, range(1, n + 1))))
     c = c.copy()
-    dunkel = c[..., :3].astype(int).sum(-1) < 160
-    # Kopf schützen (Sebastian 11:44: Nase, Brille, Gesicht fehlten): die Fläche, die oberhalb der Öffnung mit
-    # der obersten Haarzeile zusammenhängt, bleibt links vom Karton stehen.
-    ueber = c[:oben, :, 3] > 0
-    lab, n = ndimage.label(ueber, structure=np.ones((3, 3)))
-    kopf = np.zeros(c.shape[:2], bool)
-    if n:
-        ky, kx = np.nonzero(ueber)
-        kopf[:oben] = lab == lab[ky.min(), kx[ky == ky.min()][0]]
-        kopf[:, x0 + 4:] = False
-    v, vcx, vunten, voben = vorlage
-    zx, zy = int(round(ziel[0] - vcx)), int(round(ziel[1])) + 1 - vunten
-    oben = max(oben, zy + voben)        # bis zur Öffnung der neuen Vorlage frei räumen
-    for y in range(max(0, oben - 30), oben):
-        for x in range(max(0, x0 - 3), min(c.shape[1], x1 + 16)):
-            if not kopf[y, x] and (y <= oben - 2 or not dunkel[y, x]):
-                c[y, x] = 0
-    alt = np.zeros_like(karton)       # alle Kartonfarben rund um den Karton, auch abgetrennte Seitenwände
-    y1 = int(ys.max())
-    for rgb in REB_KARTON:
-        alt[oben - 3:y1 + 1, x0 - 3:x1 + 9] |= (c[oben - 3:y1 + 1, x0 - 3:x1 + 9, :3] == rgb).all(-1)
-    farbe = alt | karton
-    alt = ndimage.binary_dilation(farbe, np.ones((5, 5))) & ~kopf
-    alt &= farbe | (c[..., :3].astype(int).sum(-1) < 200)      # Laschen, Kanten, Kontur des alten Kartons
-    alt[y1 + 1:] = False                # darunter liegt die Handfläche (gleiche Hellfarbe wie die Kartonseite)
-    c[alt] = 0
-    rechts = slice(zx + v.shape[1], min(c.shape[1], x1 + 16))   # Fingerreste oben rechts neben dem Karton
-    c[max(0, zy):zy + 4, rechts][~kopf[max(0, zy):zy + 4, rechts]] = 0
-    vy, vx = np.nonzero(v[..., 3] > 0)
-    for y, x in zip(vy + zy, vx + zx):
-        if 0 <= y < c.shape[0] and 0 <= x < c.shape[1] and not (c[y, x, :3] == REB_HAUT).all():
-            c[y, x] = v[y - zy, x - zx]     # Finger der haltenden Hand bleiben vorn
-    xa, ya = zx + 2, zy + voben + 2
-    for t in range(17):
-        for dx, dy in ((0, 0), (1, 2)):
-            x, y = xa + dx + t, ya + dy - int(round(t * 0.6))
-            im_karton = y >= zy + 2 and 0 <= y - zy < v.shape[0] and 0 <= x - zx < v.shape[1]
-            if 0 <= y < c.shape[0] and 0 <= x < c.shape[1] and not im_karton:   # stecken hinter der Vorderwand
-                c[y, x, :3] = REB_STAEBCHEN
-                c[y, x, 3] = 255
-    m = c[..., 3] > 0       # Reste (Dampf-, Nudelkrümel) ohne Verbindung zur Figur; der Karton bleibt
-    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
-    if n > 1:
-        groesse = ndimage.sum(m, lab, range(1, n + 1))
-        c[m & np.isin(lab, 1 + np.nonzero(groesse < 30)[0])] = 0
+    for k in range(1, n + 1):
+        if k == haar:
+            continue
+        ys, xs = np.nonzero(lab == k)
+        if ys.mean() > bis_y:
+            continue
+        for _ in range(3):
+            for y, x in zip(ys, xs):
+                if not lila[y, x]:
+                    continue
+                nb = [tuple(c[yy, xx, :3]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
+                      if 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1] and c[yy, xx, 3] and not lila[yy, xx]]
+                if nb:
+                    c[y, x, :3] = max(set(nb), key=nb.count)
+                    lila[y, x] = False
     return c
 
 
-REB_KARTON = ((169, 122, 103), (197, 159, 118))
-REB_STAEBCHEN = (38, 43, 68)
-
-
 def nr_90042():
-    """1157 Rebellin karton: vorher sprang der Karton vor der Brust direkt auf die flache Hand. Jetzt streckt sie
-    den Arm, reicht den Karton auf der offenen Hand hin, hält ihn und zieht ihn wieder zurück. Die Stäbchen
-    stecken im Karton und gehen jede Bewegung mit (Sebastian 20.12. 10:53 und 11:19)."""
+    """1157 Rebellin karton: vorher sprang der Karton vor der Brust direkt auf die flache Hand. Jetzt steckt sie
+    die Stäbchen in den Karton, streckt den Arm, reicht den Karton auf der offenen Hand hin, hält ihn, zieht ihn
+    zurück, nimmt die Stäbchen und isst einen Bissen Nudeln (Sebastians Gemini-Chat-GIF 20.12. 12:08; das erste
+    ließ Stäbchen schweben und Gesicht/Karton wechseln). Der ausgestreckte Arm braucht die Zelle 12 px breiter
+    je Seite."""
     b = bogen("rebellin")
-    bilder = _d5_bilder("rebellin", "r4_rebellin", range(1, 30), farben_aus=[("karton", 0)], mindest=3)
-    lagen = [_rebellin_karton(c) for c in bilder]
-    xs = np.array([k[1] if k else np.nan for k in lagen])
-    ys = np.array([float(np.nonzero(k[0])[0].max()) if k else np.nan for k in lagen])
-    glatt = []
-    for i in range(len(bilder)):           # gleitendes Mittel über 5 Bilder
-        f = slice(max(0, i - 2), i + 3)
-        glatt.append((float(np.nanmean(xs[f])), float(np.nanmean(ys[f]))))
-    vorlage = _rebellin_vorlage()
-    neu = anhaengen(b, "karton", [_rebellin_staebchen(c, z, vorlage) for c, z in zip(bilder, glatt)])
+    _breiter_bis(b, 140 + 2 * 12)
+    bilder = _d5_bilder("rebellin", "r4_rebellin", range(1, 30), farben_aus=[("karton", 0)], mindest=3,
+                        zusatz=NUDELN)
+    neu = anhaengen(b, "karton", [_rebellin_lila_weg(c, 56) for c in bilder])
     a = b.anim("karton")
     a["ms"] = 100
     a["folge"] = [0] + list(neu)

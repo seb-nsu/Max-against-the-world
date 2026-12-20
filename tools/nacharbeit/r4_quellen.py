@@ -23,7 +23,7 @@ import gemini_einpassen as ge  # noqa: E402
 # (der Stand hat keinen; in der Palette der Figur würde er zu lila Haarfarbe)
 AUFTRAEGE = {
     "frau": ("bc484bda", "frau_regenschirm", ("idle", 0), 0, 22, 0, ""),
-    "rebellin": ("85b7ae10", "rebellin", ("idle", 0), 0, 0, 0, "dampf"),
+    "rebellin": ("a1ee4631", "rebellin", ("idle", 0), 0, 0, 12, ""),    # Lauf mit Essen 20.12. 12:08
     "erzaehler": ("bc8b5d22", "erzaehler", ("idle", 0), 0, 4, 0, ""),
     "fabrikarbeiter": ("25a4d575", "fabrikarbeiter", ("hebel", 1), 0, 0, 16, ""),
     "sicherheitsmann": ("9def482b", "sicherheitsmann", ("idle", 0), 0, 0, 6, ""),
@@ -32,6 +32,10 @@ AUFTRAEGE = {
     "zappmann_starren": ("9570e1da", "zappmann", ("starren", 1), 0, 0, 6, ""),
     "zappmann_aufstehen": ("c7b5f469", "zappmann", ("idle", 0), 29, 0, 6, ""),
 }
+
+# Zusatzfarben, die der Stand nicht hat (sonst landen Nudeln als Haut-Grau und Haar-Lila im Gesicht)
+NUDELN = ((236, 208, 140), (212, 172, 92), (172, 132, 62))
+ZUSATZ = {"rebellin": NUDELN}
 
 
 def erweitert(ref, oben, seite):
@@ -55,7 +59,10 @@ def main():
                 f[(a[..., 0] > 200) & (a[..., 2] > 190) & (a[..., 1] > 45) & (a[..., 1] < 190)] = (255, 0, 255)
         ref = erweitert(ge.zelle(fid, *bezug), oben, seite)
         print(name, end=": ")
-        z = gif.umrechnen(roh, ref, ge.figur_palette(fid), bb)
+        pal = ge.figur_palette(fid)
+        if name in ZUSATZ:
+            pal = np.concatenate([np.asarray(pal), np.asarray(ZUSATZ[name], dtype=np.asarray(pal).dtype)])
+        z = gif.umrechnen(roh, ref, pal, bb)
         Image.fromarray(np.concatenate(z, 1)).save(ge.ZIEL / f"r4_{name}.png")
 
 
