@@ -60,13 +60,148 @@ def _mittig(c, w, mitte_x):
     return aus
 
 
+# ---------------------------------------------------------------- Kopf aus den gezeichneten Bildern
+
+# Sebastian 20.12. (Paket 1): Bewegungen sehr gut, aber Gesicht, Haare und Schuhe verlieren Struktur und wirken
+# verschwommen. Gemini malt Haare weich und mehrfarbig, das Gesicht ohne klare Linien. Darum kommt der Kopf aus den
+# gezeichneten Bildern der Figur (Stand und alte Bilder derselben Bewegung): je GIF-Bild der Kopf, der nach Drehung
+# (bis 20 Grad) am besten auf den GIF-Kopf passt, an dessen Stelle. Passt keiner (IoU unter KOPF_MIN), bleibt der
+# GIF-Kopf; Haare und Haut bekommen dann wenigstens die flachen Stand-Farben.
+
+KOPF_MIN = 0.62
+IOU = []
+WINKEL = range(-20, 21, 4)
+
+
+def _haut(rgb):
+    r, g, b = (rgb[..., k].astype(int) for k in range(3))
+    return (r > 185) & (g > 135) & (g < 220) & (b > 105) & (b < 190) & (r - b > 40)
+
+
+def _haar_max(rgb):
+    r, g, b = (rgb[..., k].astype(int) for k in range(3))
+    return (r >= 40) & (r <= 140) & (r - b >= 8) & (r - g >= 5) & (r - b <= 75)
+
+
+def _kopfmaske(c, haar, zeilen):
+    """Haare (größte Haarfläche im oberen Teil, zeilen ab dem obersten Pixel) und die Haut im Kasten darum (Gesicht,
+    Ohr, Hals; nicht die Hände daneben) samt anliegendem dunklem Umriss."""
+    m = c[..., 3] > 0
+    if not m.any():
+        return m
+    t = int(np.nonzero(m.any(1))[0].min())
+    oben = np.zeros(m.shape, bool)
+    oben[t:t + zeilen] = True
+    hr = m & haar(c[..., :3]) & oben
+    lab, n = ndimage.label(ndimage.binary_closing(hr, iterations=1) & m)
+    if n == 0:
+        return hr
+    # die Haarfläche, die am weitesten oben beginnt (nicht die größte: Morphäus' Kater ist ebenso orange)
+    gr = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+    oben_y = ndimage.minimum(np.arange(lab.shape[0])[:, None] * np.ones(lab.shape), lab, range(1, n + 1))
+    kand = [i for i in range(n) if gr[i] >= 0.25 * gr.max()]
+    k = (lab == 1 + min(kand, key=lambda i: oben_y[i])) & hr
+    ys, xs = np.nonzero(k)
+    kasten = np.zeros(m.shape, bool)
+    kasten[ys.min():ys.max() + KOPF_UNTER, max(0, xs.min() - 4):xs.max() + KOPF_VOR] = True
+    haut = m & _haut(c[..., :3]) & kasten
+    lab, n = ndimage.label(haut)
+    if n:
+        nah = ndimage.binary_dilation(k, iterations=3)
+        haut &= np.isin(lab, np.unique(lab[nah & haut]))
+    k = ndimage.binary_fill_holes(k | haut) & m
+    rand = ndimage.binary_dilation(k, iterations=1) & m & ~k
+    dunkel = c[..., :3].astype(int).sum(-1) < 150
+    return k | (rand & dunkel)
+
+
+KOPF_UNTER, KOPF_VOR = 16, 12      # Gesicht reicht so weit unter/vor die Haare
+
+
+def _kopf_quelle(c, haar, zeilen):
+    k = _kopfmaske(c, haar, zeilen)
+    ys, xs = np.nonzero(k)
+    if len(ys) == 0:
+        return None
+    q = c[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
+    q[~k[ys.min():ys.max() + 1, xs.min():xs.max() + 1]] = 0
+    return q
+
+
+def _drehen(q, w):
+    from PIL import Image
+    if w == 0:
+        return q
+    return np.asarray(Image.fromarray(q).rotate(w, resample=Image.NEAREST, expand=True))
+
+
+def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None):
+    """Kopf des GIF-Bilds durch den bestpassenden gezeichneten Kopf ersetzen. Gibt (Bild, getauscht) zurück."""
+    import gemini_einpassen as ge
+    ziel = _kopfmaske(c, haar, zeilen)
+    if ziel.sum() < 30:
+        return c, False
+    ys, xs = np.nonzero(ziel)
+    y0, x0 = max(0, ys.min() - 8), max(0, xs.min() - 8)
+    feld = ziel[y0:ys.max() + 9, x0:xs.max() + 9]
+    best = None
+    for q in quellen:
+        for w in winkel:
+            d = _drehen(q, w)
+            iou, dy, dx = ge._iou_lage(d[..., 3] > 0, feld)
+            if best is None or iou > best[0]:
+                best = (iou, d, dy + y0, dx + x0)
+    iou, d, dy, dx = best
+    IOU.append(round(float(iou), 2))
+    if iou < (KOPF_MIN if mindest is None else mindest):
+        return c, False
+    c = c.copy()
+    # alles Kopfnahe außer Pulli-Stoff weg (sonst bleiben GIF-Augen und Haarspitzen neben dem neuen Kopf stehen)
+    rgb = c[..., :3].astype(int)
+    stoff = (rgb[..., 2] > rgb[..., 0] + 15) & (rgb.sum(-1) > 120)
+    weg = ziel | (ndimage.binary_dilation(ziel, iterations=2) & ~stoff)
+    c[weg] = 0
+    h, w = c.shape[:2]
+    m = d[..., 3] > 0
+    for yy, xx in zip(*np.nonzero(m)):
+        y, x = yy + dy, xx + dx
+        if 0 <= y < h and 0 <= x < w:
+            c[y, x] = d[yy, xx]
+    # Lücken zwischen neuem Kopf und Kapuze schließen (nächste Farbe), lose GIF-Haarreste fallen bei _sauber weg
+    a = c[..., 3] > 0
+    loch = ndimage.binary_fill_holes(a) & ~a
+    if loch.any():
+        _, (iy, ix) = ndimage.distance_transform_edt(~a, return_indices=True)
+        c[loch] = c[iy[loch], ix[loch]]
+    return c, True
+
+
+def _flach(c, haar, haar_farbe, haut_farbe, umriss):
+    """Ohne Kopftausch: GIF-Haare und -Haut auf die flachen Stand-Farben, sehr dunkle Haartöne als Strähnenlinien."""
+    c = c.copy()
+    rgb = c[..., :3]
+    m = c[..., 3] > 0
+    hr = m & haar(rgb)
+    dunkel = hr & (rgb.astype(int).sum(-1) < 150)
+    rgb[hr & ~dunkel] = haar_farbe
+    rgb[dunkel] = umriss
+    rgb[m & _haut(rgb)] = haut_farbe
+    return c
+
+
+def _koepfe(b, an, n, extra=()):
+    """Gezeichnete Köpfe als Quellen: alte Bilder der Bewegung (vor dem Ersetzen) und weitere Zellen."""
+    return [b.get(an, i) for i in range(n)] + [b.get(*e) for e in extra]
+
+
 # ---------------------------------------------------------------- Max
 
 # Gezielt angeglichen: Pulli und Jeans hatten im GIF andere Töne als in allen übrigen Max-Bildern (Pulli grauer,
 # Jeans dunkler mit Sprenkeln), beim Wechsel Stand → Gang sprang die Farbe. Nur diese Haupttöne bekommen die
 # Stand-Farbe, Schatten, Schuhe, Haut und Haare bleiben wie im GIF.
-MAX_PULLI = {(64, 75, 97): (58, 68, 102)}
+MAX_PULLI = {(64, 75, 97): (58, 68, 102), (66, 78, 104): (58, 68, 102), (54, 63, 81): (58, 68, 102)}
 MAX_JEANS = {(12, 56, 98): (18, 78, 137), (10, 46, 82): (18, 78, 137)}
+MAX_PULLI_TOENE = np.array([(24, 20, 37), (38, 43, 68), (58, 68, 102), (90, 105, 136)])
 MAX_JEANS_LICHT = (53, 87, 115)      # Sprenkel in der Jeans (nur neben Jeans-Pixeln)
 MAX_MINDEST = 30                     # lose Haarsträhnen über dem Kopf (GIF) sind bis 24 px groß
 
@@ -83,11 +218,40 @@ def _max_farben(c):
         rgb[k] = neu
     k = m & (rgb == MAX_JEANS_LICHT).all(-1) & ndimage.binary_dilation(jeans, iterations=3)
     rgb[k] = (18, 78, 137)
-    return c
+    # Pulli: alle übrigen Marinetöne des GIFs (Rauschen, Sprenkel) auf die vier Pulli-Töne des Stands nach Helligkeit
+    f = rgb.astype(int)
+    r, g, bl = f[..., 0], f[..., 1], f[..., 2]
+    marine = m & (bl - r > 10) & (bl < 150) & (bl - r < 60) & ~jeans
+    hell = np.where(marine, (r * 3 + g * 6 + bl) / 10, 60.0)
+    hell = ndimage.median_filter(hell, size=3)[marine]       # Sprenkel im Stoff glätten, Falten bleiben
+    rgb[marine] = MAX_PULLI_TOENE[np.digitize(hell, (36, 52, 82))]
+    # Hände: Gemini tönt sie rosa bis rot (Magenta-Licht); über den Schuhen auf Hautfarbe
+    unten = np.nonzero(m.any(1))[0].max() - 28 if m.any() else 0
+    rosa = m & (r > 150) & (r - g > 45) & (bl > g - 15) & (bl < 200)
+    rosa[unten:] = False
+    rgb[rosa] = MAX_HAUT
+    import figur
+    return figur.glaetten(c, 1)
 
 
-def _max(c, rf, mindest=MAX_MINDEST):
-    return _sauber(_max_farben(c), rf, mindest)
+MAX_KOPF = 55             # Haarspitze bis Kinn
+MAX_HAAR, MAX_HAUT, MAX_UMRISS = (115, 62, 57), (232, 183, 150), (24, 20, 37)
+_max_koepfe = {}
+GETAUSCHT = {}
+
+
+def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL):
+    c = _max_farben(c)
+    if an is not None:
+        if an not in _max_koepfe:
+            b = bogen("max")
+            q = [_kopf_quelle(z, _haar_max, MAX_KOPF) for z in _koepfe(b, an, b.anim(an)["bilder"], [("idle", 0)])]
+            _max_koepfe[an] = [k for k in q if k is not None and (k[..., 3] > 0).sum() > 200]
+        c, ok = _kopf_tauschen(c, _max_koepfe[an], _haar_max, MAX_KOPF, rf, winkel)
+        GETAUSCHT.setdefault(an, []).append(ok)
+        if not ok:
+            c = _flach(c, _haar_max, MAX_HAAR, MAX_HAUT, MAX_UMRISS)
+    return _sauber(c, rf, mindest)
 
 
 def nr_95013():
@@ -97,7 +261,7 @@ def nr_95013():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_sofa")
-    _ersetzen("max", "vom_sofa_aufstehen", [_max(q[i], rf) for i in range(6, 30)], 100)
+    _ersetzen("max", "vom_sofa_aufstehen", [_max(q[i], rf, an="vom_sofa_aufstehen") for i in range(6, 30)], 100)
 
 
 def nr_95014():
@@ -106,7 +270,7 @@ def nr_95014():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_vorn")
-    _ersetzen("max", "gehen_vorn", [_max(q[i], rf) for i in range(7, 20)], 75)
+    _ersetzen("max", "gehen_vorn", [_max(q[i], rf, an="gehen_vorn", winkel=(0,)) for i in range(7, 20)], 75)
 
 
 def nr_95015():
@@ -115,7 +279,7 @@ def nr_95015():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_hinten")
-    _ersetzen("max", "gehen_hinten", [_max(q[i], rf) for i in range(7, 22)], 65)
+    _ersetzen("max", "gehen_hinten", [_max(q[i], rf, an="gehen_hinten", winkel=(0,)) for i in range(7, 22)], 65)
 
 
 LICHT_OBEN = 40          # gif2_quellen erweitert die Zelle für diesen Auftrag oben um 40 Zeilen
@@ -150,7 +314,7 @@ def nr_95017():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_licht", oben=LICHT_OBEN)
-    bilder = [_max(_licht_schweif(q[i]), rf) for i in range(30) if i not in (4, 5)]
+    bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen") for i in range(30) if i not in (4, 5)]
     _ersetzen("max", "lichtroehre_schwingen", bilder, 90)
 
 
@@ -172,7 +336,11 @@ def nr_95018():
         mitten.append(xs.mean())
     # Schwerpunkt geglättet, damit die Beine beim Strecken nicht hin und her rucken
     glatt = ndimage.uniform_filter1d(np.array(mitten), 5, mode="nearest")
-    bilder = [_max(_mittig(q[i], b.W, glatt[i]), rf) for i in GEZOGEN_BILDER]
+    bilder = []
+    for i in GEZOGEN_BILDER:
+        xs = np.nonzero((q[i][..., 3] > 0).any(0))[0]
+        mitte = min(max(glatt[i], xs.max() + 2 - b.W / 2), xs.min() - 2 + b.W / 2)   # ganze Figur in der Zelle
+        bilder.append(_max(_mittig(q[i], b.W, mitte), rf, an="gezogen"))
     _ersetzen("max", "gezogen", bilder, 60)
 
 
@@ -219,6 +387,7 @@ KATER_ORANGE = ((214, 117, 58),)
 PIXEL_GRAU = np.array([(90, 105, 136), (139, 155, 180), (168, 180, 201), (192, 203, 220), (255, 255, 255)])
 KATER_SCHATTEN = {(196, 161, 127): (168, 180, 201), (128, 93, 66): (139, 155, 180), (112, 75, 54): (90, 105, 136),
                   (75, 39, 28): (38, 43, 68)}
+MOR_KOPF_MIN = 0.3   # Gesicht im Profil passt schlechter als Max' Schopf; alle Bilder tauschen, sonst springt der Stil
 MOR_KOPF = 40     # Haar und Bart reichen so weit unter den obersten Haarpixel
 
 
@@ -263,4 +432,16 @@ def nr_95022():
         breiter(b, MOR_W)
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("morphaeus", "morphaeus", breite=MOR_W)
-    _ersetzen("morphaeus", "kater_halten", [_sauber(_kater_grau(q[i]), rf) for i in range(30)], 100)
+    koepfe = [_kopf_quelle(z, _haar_mor, MOR_KOPF + 10) for z in _koepfe(b, "kater_halten", 4, [("idle", 0)])]
+    koepfe = [k for k in koepfe if k is not None and (k[..., 3] > 0).sum() > 200]
+    bilder = []
+    for i in range(30):
+        c, ok = _kopf_tauschen(q[i], koepfe, _haar_mor, MOR_KOPF + 10, rf, mindest=MOR_KOPF_MIN)
+        GETAUSCHT.setdefault("kater_halten", []).append(ok)
+        bilder.append(_sauber(_kater_grau(c), rf))
+    _ersetzen("morphaeus", "kater_halten", bilder, 100)
+
+
+def _haar_mor(rgb):
+    r, g, b = (rgb[..., k].astype(int) for k in range(3))
+    return (r - b > 90) & (r - g > 60)
