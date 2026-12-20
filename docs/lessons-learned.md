@@ -915,3 +915,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 30. GIF-Überarbeitung, Block 1 (20. Dezember 2026)
+
+- **Palette je Animation wählen.** `tools/nacharbeit/g1_quellen.py` kann die Farben des Figurenbogens nehmen oder eine eigene Palette aus dem GIF. Wo Gemini die Figur in anderen Tönen malt (Archimedes' Haar weiß statt blaugrau), springt der Wechsel Stand → Animation ohne Stand-Palette sichtbar; beim Schmidt-Gang dagegen gab die Stand-Palette Kritzel in Hose und Pantoffeln. Gezieltes Umfärben einzelner Teile (Beamten-Sandalen braun → blaugrau) machte geschlossene Gemini-Schuhe zu Klumpen; dann die GIF-Farbe lassen.
+- **Maske ohne Öffnen.** Das übliche Öffnen der Magenta-Maske frisst 2-px-Linien (Zirkelbeine, Stiele). Stattdessen Magenta-Kanten über den Farbton ausschließen und nur das größte Teil behalten; Gegenstände in anderen Farben (Bananenschale) gezielt dazunehmen.
+- **Fußlinie fest, kein Bild darunter.** Das Bezugsbild steht auf der Fußzeile des Stands; liegende Figuren zeichnet Gemini tiefer, die werden bis auf die Fußlinie angehoben.
+- **Folge statt Schnitt.** Wenn Gemini anders beginnt als der Stand (Archimedes erst aufrecht, am Ende gebeugt), die Folge rückwärts ab dem stand-ähnlichen Bild laufen lassen. Schleifen (Rennen, Wischen, Pickel) über die Deckung der Masken suchen (Bild n+L ≈ Bild n) und Rückwege rückwärts abspielen.
