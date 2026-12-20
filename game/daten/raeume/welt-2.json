@@ -962,8 +962,7 @@
        "zeile": "W2_THRO_PIX_0250",
        "sprecher": "PIX",
        "blasen": [
-        "W2_THRO_PIX_0250",
-        "W2_THRO_PIX_0250_2"
+        "W2_THRO_PIX_0250"
        ],
        "mal": 3
       }
@@ -4483,8 +4482,7 @@
      "zeile": "W2_HAFS_PIX_0090",
      "sprecher": "PIX",
      "blasen": [
-      "W2_HAFS_PIX_0090",
-      "W2_HAFS_PIX_0090_2"
+      "W2_HAFS_PIX_0090"
      ]
     },
     {
@@ -7271,8 +7269,7 @@
      "zeile": "W2_INV_PIX_0325",
      "sprecher": "PIX",
      "blasen": [
-      "W2_INV_PIX_0325",
-      "W2_INV_PIX_0325_2"
+      "W2_INV_PIX_0325"
      ],
      "mal": 2
     }
@@ -8350,8 +8347,7 @@
      "zeile": "W2_DISK_PIX_0320",
      "sprecher": "PIX",
      "blasen": [
-      "W2_DISK_PIX_0320",
-      "W2_DISK_PIX_0320_2"
+      "W2_DISK_PIX_0320"
      ],
      "mal": 2
     }
@@ -10282,8 +10278,7 @@
        "zeile": "W2_AGOR_PIX_0290",
        "sprecher": "PIX",
        "blasen": [
-        "W2_AGOR_PIX_0290",
-        "W2_AGOR_PIX_0290_2"
+        "W2_AGOR_PIX_0290"
        ],
        "regie": "nach 0280"
       }
