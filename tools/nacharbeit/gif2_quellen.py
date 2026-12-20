@@ -109,16 +109,28 @@ MAX_SCHUH = [(136, 35, 40), (164, 42, 48), (228, 59, 68)]
 MAX_WEISS = [(218, 228, 234), (255, 255, 255)]
 LINIE_HELL = 34          # GIF-Linien liegen bei Helligkeit 15–30, dunkle Pulli-Falten ab 38
 LINIE_ANTEIL = 0.3
+LINIE_TAL = 60           # Black-Top-Hat (7×7) ab dem eine dunkle Linie Kontur wird
+FALTE_TAL = 14           # im Stoff: ab hier Falte (Pulli: Umriss-Ton wie im Stand, Jeans: dunkles Jeansblau)
+SCHATTEN_ANTEIL = 18     # Prozent des Stoffs im Schattenton (Stand: rund 20 % Schatten, 20 % Linien)
+LICHT_ANTEIL = 4
 JEANS_BLAU = {"max_gezogen": 0}   # GIF 19: Jeans im selben Marine wie der Pulli, Farbe trennt nicht
-MIT_LINIEN = {"kalle"}       # Anteil Linienpixel, ab dem ein Zielpixel Umriss wird
+MIT_LINIEN = {"kalle"}
+KALLE_HOCKE = (10, 17)
+KALLE_HOCKE_FAKTOR = 0.9     # Hocke im GIF nur 6 % niedriger als das Stehen (Weste gleich groß), wirkt zu groß
+MASSTAB_JE_BILD = {"kalle": lambda nr: _kalle_masstab(nr)}       # Anteil Linienpixel, ab dem ein Zielpixel Umriss wird
 
 
 def linien(f, mk):
     """Dünne dunkle GIF-Linien (2–3 px) in voller Größe; breitere dunkle Flächen (Haar, Koffer) gehören nicht dazu.
     Gibt (Linienmaske, Flächenmaske) zurück."""
     fr = f.astype(np.int32)
-    linie = mk & ((3 * fr[..., 0] + 6 * fr[..., 1] + fr[..., 2]) / 10 < LINIE_HELL) & (np.abs(fr[..., 0] - fr[..., 2]) < 60)
+    hell = (3 * fr[..., 0] + 6 * fr[..., 1] + fr[..., 2]) / 10
+    linie = mk & (hell < LINIE_HELL) & (np.abs(fr[..., 0] - fr[..., 2]) < 60)
     flaeche = ndimage.binary_opening(linie, structure=np.ones((5, 5)))
+    # farbige Konturen (Gesicht, Katze, Hände): deutlich dunkler als die Umgebung (Black-Top-Hat), auch wenn sie
+    # heller als LINIE_HELL sind
+    tal = ndimage.grey_closing(np.where(mk, hell, 255), size=(7, 7)) - hell
+    linie |= mk & (tal > LINIE_TAL) & (hell < 110) & ~flaeche
     return linie & ~flaeche, flaeche
 
 
@@ -143,7 +155,6 @@ def max_klassen(f, mk, jeans_blau=45, kopf_frei=False):
         if len(zeilen):
             mk = mk.copy()
             mk[:zeilen.min()] = False
-            linie &= mk
             flaeche &= mk
     aus[flaeche] = MAX_PULLI[0]
     marine = mk & ~linie & ~flaeche & (b >= r) & (b < 170) & (b - r < 80) & ~((gr > 170) & (b > 200))
@@ -153,20 +164,40 @@ def max_klassen(f, mk, jeans_blau=45, kopf_frei=False):
     jr = (gr - r >= 12) & (b - r >= jeans_blau)
     jeans = marine & (ndimage.median_filter(jr.astype(np.uint8), size=5) > 0)
     pulli = marine & ~jeans
-    # Stufe nach der Helligkeit im 5×5-Mittel: das GIF-Rauschen gäbe sonst Sprenkel, Falten (≥ 3 px) bleiben
+    # Wie im Stand: Grundton, ein klarer Schattenton (dunkelstes Viertel des Stoffs in diesem Bild), wenige Lichter
+    # und Falten als Linien. Feste Schwellen gaben bei weich schattierten GIFs nur den Grundton („Einheitsbrei“,
+    # Sebastian 20.12. 19:23). Entschieden im 5×5-Mittel (kein Sprenkel), Falten über Black-Top-Hat.
     ruhig = ndimage.median_filter(hell, size=5)
-    aus[pulli] = np.array(MAX_PULLI)[np.digitize(ruhig[pulli], (50, 92))]
-    aus[jeans] = np.array(MAX_JEANS)[np.digitize(hell[jeans], (58, 100))]
+    tal = ndimage.grey_closing(np.where(mk, hell, 255), size=(7, 7)) - hell
+    # Schatten als zusammenhängende Flächen: Helligkeit weich (Gauß 4 px in GIF-Größe), Inseln unter 60 px weg
+    weich = ndimage.gaussian_filter(np.where(mk, hell, np.median(hell[mk]) if mk.any() else 0), 4)
+    for teil, toene in ((pulli, MAX_PULLI), (jeans, MAX_JEANS)):
+        if teil.sum() < 50:
+            continue
+        w = weich[teil]
+        dunkel = teil & (weich < np.percentile(w, SCHATTEN_ANTEIL))
+        licht = teil & (ruhig > np.percentile(ruhig[teil], 100 - LICHT_ANTEIL))
+        for maske in (dunkel, licht):
+            lab, n = ndimage.label(maske)
+            if n:
+                groesse = ndimage.sum(maske, lab, range(1, n + 1))
+                maske &= np.isin(lab, 1 + np.nonzero(groesse >= 60)[0])
+        aus[teil] = toene[1]
+        aus[dunkel] = toene[0]
+        aus[licht & ~dunkel] = toene[2]
+    falte_p = pulli & (tal > FALTE_TAL)
+    falte_j = jeans & (tal > FALTE_TAL)
     # Schuhrot hat Blau etwa wie Grün; Hautränder mit Magenta-Anteil (Blau deutlich über Grün) bleiben draußen
-    rot = mk & ~linie & (r > 100) & (r - gr > 55) & (r - b > 25) & (b - gr < 30) & (hell < 140)
+    # Haarlichter (168, 69, 75) sind weniger satt als jedes Schuhrot (Rot − Grün > 100)
+    rot = mk & ~linie & (r > 130) & (r - gr > 105) & (r - b > 25) & (b - gr < 30) & (hell < 140)
     aus[rot] = np.array(MAX_SCHUH)[np.digitize(r[rot], (140, 185))]
     weiss = mk & (np.minimum(np.minimum(r, gr), b) > 175) & (np.max(g, -1) - np.min(g, -1) < 45)
     aus[weiss] = np.array(MAX_WEISS)[(hell[weiss] > 238).astype(int)]
     aus[linie] = MAX_UMRISS
-    return aus.astype(np.uint8), linie
+    return aus.astype(np.uint8), [(linie | falte_p, MAX_UMRISS), (falte_j, MAX_JEANS[0])]
 
 
-def einpassen(roh, ref, pal, bb, klassen=None, loecher=True, umriss=MAX_UMRISS):
+def einpassen(roh, ref, pal, bb, klassen=None, loecher=True, umriss=MAX_UMRISS, masstab=None):
     """Alle GIF-Bilder mit demselben Maßstab und derselben Lage; Maßstab und Lage aus Bild bb (siehe oben)."""
     bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
     ms = [gif._maske(f, bg) for f in roh]
@@ -179,9 +210,17 @@ def einpassen(roh, ref, pal, bb, klassen=None, loecher=True, umriss=MAX_UMRISS):
     my, mx = np.nonzero(m0)
     dy = int(ry.max() - my.max())
     dx = int(round((rx.min() + rx.max()) / 2 - (mx.min() + mx.max()) / 2))
+    # Fußpunkt (GIF-Koordinaten) und sein Ziel in der Zelle: bei Maßstab je Bild bleibt er fest
+    fx, fy = (gx.min() + gx.max()) / 2, gy.max()
+    tx, ty = dx + (fx - rahmen[0]) * s, dy + (fy - rahmen[1]) * s
     h, w = ref.shape[:2]
     aus = []
-    for f, m in zip(roh, ms):
+    s0 = s
+    for nr, (f, m) in enumerate(zip(roh, ms)):
+        if masstab is not None:
+            s = s0 * masstab(nr)
+            dx = int(round(tx - (fx - rahmen[0]) * s))
+            dy = int(round(ty - (fy - rahmen[1]) * s))
         linie = None
         if klassen:
             # Lücken in der Figur (zwischen Arm und Bauch, zwischen den Beinen) zeigen im GIF das Magenta; die Maske
@@ -197,14 +236,15 @@ def einpassen(roh, ref, pal, bb, klassen=None, loecher=True, umriss=MAX_UMRISS):
         k[..., 3] = mk * 255
         k = figur.glaetten(k)
         if linie is not None:
-            anteil = _anteil(linie, rahmen, s)
-            k[(anteil >= LINIE_ANTEIL) & mk, :3] = umriss
+            for lm, farbe in (linie if isinstance(linie, list) else [(linie, umriss)]):
+                anteil = _anteil(lm, rahmen, s)
+                k[(anteil >= LINIE_ANTEIL) & mk, :3] = farbe
         z = np.zeros_like(ref)
         y0, x0 = max(0, dy), max(0, dx)
         y1, x1 = min(h, dy + k.shape[0]), min(w, dx + k.shape[1])
         z[y0:y1, x0:x1] = k[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
         aus.append(z)
-    print(f"Maßstab {s:.4f}, Lage {dy},{dx}")
+    print(f"Maßstab {s0:.4f}, Lage {dy},{dx}")
     return aus
 
 
@@ -216,6 +256,14 @@ def _anteil(linie, rahmen, s):
     m = linie[y0:y1, x0:x1].astype(np.uint8) * 255
     a = np.asarray(Image.fromarray(m).resize((W * figur.F, H * figur.F), Image.BOX)) / 255.0
     return a.reshape(H, figur.F, W, figur.F).mean((1, 3))
+
+
+def _kalle_masstab(nr):
+    """Kalle wirkt im GIF in der Hocke größer als im Stehen (Sebastian 20.12.): die Hocke (GIF 0–10) wird um
+    KALLE_HOCKE_FAKTOR kleiner, im Sprung (11–17) gleitend zum Stehmaßstab; der Fußpunkt bleibt fest."""
+    a, b = KALLE_HOCKE
+    t = min(1.0, max(0.0, (nr - a) / (b - a)))
+    return KALLE_HOCKE_FAKTOR * (1 - t) + t
 
 
 def main():
@@ -235,7 +283,8 @@ def main():
             # Aufträge 20–22 bleiben, wie sie abgenommen werden
             klassen = nur_linien if name in MIT_LINIEN else None
             umriss = tuple(int(v) for v in pal[np.argmin(pal.astype(int) @ (3, 6, 1))])
-        z = einpassen(roh, ref, pal, bb, klassen, loecher=name != "max_licht", umriss=umriss)
+        z = einpassen(roh, ref, pal, bb, klassen, loecher=name != "max_licht", umriss=umriss,
+                      masstab=MASSTAB_JE_BILD.get(name))
         Image.fromarray(np.concatenate(z, 1)).save(ge.ZIEL / f"g2_{name}.png")
 
 

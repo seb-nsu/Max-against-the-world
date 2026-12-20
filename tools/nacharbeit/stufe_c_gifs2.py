@@ -136,7 +136,7 @@ def _drehen(q, w):
     return np.asarray(Image.fromarray(q).rotate(w, resample=Image.NEAREST, expand=True))
 
 
-def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None):
+def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None, saum=2):
     """Kopf des GIF-Bilds durch den bestpassenden gezeichneten Kopf ersetzen. Gibt (Bild, getauscht) zurück."""
     import gemini_einpassen as ge
     ziel = _kopfmaske(c, haar, zeilen)
@@ -160,7 +160,7 @@ def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None):
     # alles Kopfnahe außer Pulli-Stoff weg (sonst bleiben GIF-Augen und Haarspitzen neben dem neuen Kopf stehen)
     rgb = c[..., :3].astype(int)
     stoff = (rgb[..., 2] > rgb[..., 0] + 15) & (rgb.sum(-1) > 120)
-    weg = ziel | (ndimage.binary_dilation(ziel, iterations=2) & ~stoff)
+    weg = ziel | (ndimage.binary_dilation(ziel, iterations=saum) & ~stoff) if saum else ziel
     c[weg] = 0
     h, w = c.shape[:2]
     m = d[..., 3] > 0
@@ -218,7 +218,8 @@ def _max_farben(c):
     r, g, bl = f[..., 0], f[..., 1], f[..., 2]
     # Hände: Gemini tönt sie rosa bis rot (Magenta-Licht); über den Schuhen auf Hautfarbe
     unten = np.nonzero(m.any(1))[0].max() - 28 if m.any() else 0
-    rosa = m & (r > 150) & (r - g > 45) & (bl > g - 15) & (bl < 200)
+    # Schuhrot (Blau ≈ Grün) ist kein Rosa: sonst wird der obere Schuh beim Fliegen hautfarben (Sebastian 20.12.)
+    rosa = m & (r > 150) & (r - g > 45) & (bl > g + 12) & (bl < 200)
     rosa[unten:] = False
     rgb[rosa] = MAX_HAUT
     import figur
@@ -244,14 +245,16 @@ _max_koepfe = {}
 GETAUSCHT = {}
 
 
-def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL):
+def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL, kopf_von=None, kopf_min=None):
+    """kopf_von: Bewegung, deren alte Bilder die Köpfe liefern (Standard: an selbst)."""
     c = _max_farben(c)
     if an is not None:
         if an not in _max_koepfe:
             b = bogen("max")
-            q = [_kopf_quelle(z, _haar_max, MAX_KOPF) for z in _koepfe(b, an, b.anim(an)["bilder"], [("idle", 0)])]
+            von = kopf_von or an
+            q = [_kopf_quelle(z, _haar_max, MAX_KOPF) for z in _koepfe(b, von, b.anim(von)["bilder"], [("idle", 0)])]
             _max_koepfe[an] = [k for k in q if k is not None and (k[..., 3] > 0).sum() > 200]
-        c, ok = _kopf_tauschen(c, _max_koepfe[an], _haar_max, MAX_KOPF, rf, winkel)
+        c, ok = _kopf_tauschen(c, _max_koepfe[an], _haar_max, MAX_KOPF, rf, winkel, mindest=kopf_min)
         GETAUSCHT.setdefault(an, []).append(ok)
         if not ok:
             c = _flach(c, _haar_max, MAX_HAAR, MAX_HAUT, MAX_UMRISS)
@@ -287,6 +290,8 @@ def nr_95015():
     _ersetzen("max", "gehen_hinten", [_max(q[i], rf) for i in range(7, 22)], 65)
 
 
+# GIF 4, 5: Röhre 9 px über der Zelle; 12, 13: Kopf tief im Schweif, kein Kopf passt (Hinterkopf-Balken im GIF)
+LICHT_OHNE = (4, 5, 12, 13)
 LICHT_OBEN = 40          # gif2_quellen erweitert die Zelle für diesen Auftrag oben um 40 Zeilen
 
 
@@ -319,7 +324,10 @@ def nr_95017():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_licht", oben=LICHT_OBEN)
-    bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen") for i in range(30) if i not in (4, 5)]
+    # Köpfe aus den Redebildern (offener Mund, er brüllt WRRUMM): die alten Lichtröhren-Köpfe hatten ernste Augen
+    # und keinen Mund, der GIF-Kopf hat dunkle Wimpernbalken und einen winzigen Mund (Sebastian 20.12.)
+    bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen", kopf_von="talk", kopf_min=0.15)
+              for i in range(30) if i not in LICHT_OHNE]
     _ersetzen("max", "lichtroehre_schwingen", bilder, 90)
 
 
@@ -454,6 +462,23 @@ def _haar_mor(rgb):
     return (r - b > 90) & (r - g > 60)
 
 
+def _haar_kalle(rgb):
+    r, g, b = (rgb[..., k].astype(int) for k in range(3))
+    return (r + g + b < 170) & (np.abs(r - b) < 45)
+
+
+KALLE_KOPF = 50
+
+
+def _kalle_kopf(c, quellen, rf):
+    """Gesicht aus Kalles gezeichneten Bildern (Brille, Schnurrbart, Mund); das GIF-Gesicht war verwaschen."""
+    # saum=0: um den Kopf nur das Kopffeld löschen (Kalles Ringelärmel gelten sonst als „nicht Stoff“ und rissen
+    # Löcher in die Arme an den Händen)
+    c2, ok = _kopf_tauschen(c, quellen, _haar_kalle, KALLE_KOPF, rf, mindest=0.3, saum=0)
+    GETAUSCHT.setdefault("kalle", []).append(ok)
+    return c2
+
+
 KALLE_BILDER = [i for i in range(6, 30) if i not in (16, 18)]   # GIF 16, 18: Arm verwischt (weißer Schleier)
 
 
@@ -468,7 +493,9 @@ def nr_95012():
     breiter(b, 219)
     _hoeher(b, q2.KALLE_OBEN)
     q = _quelle("kalle", "kalle")
-    bilder = [_sauber(q[i], rf, 12) for i in KALLE_BILDER]
+    koepfe = [_kopf_quelle(z, _haar_kalle, KALLE_KOPF) for z in _koepfe(b, "entsetzt", 3, [("idle", 0)])]
+    koepfe = [k for k in koepfe if k is not None and (k[..., 3] > 0).sum() > 200]
+    bilder = [_sauber(_kalle_kopf(q[i], koepfe, rf), rf, 12) for i in KALLE_BILDER]
     n = len(bilder)
     _ersetzen("kalle", "entsetzt", bilder, 70, list(range(n)) + [n - 1] * 8)
 
