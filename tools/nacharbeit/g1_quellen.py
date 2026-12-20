@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,6 +109,37 @@ def maske(rgb, gelb=False):
     return m
 
 
+TUSCHE = 25   # Schwelle für Tuschelinien (0 = aus)
+SCHAERFE = 90  # Unschärfemaske nur auf der Helligkeit (Prozent, 0 = aus): holt Strähnen und Schraffur aus dem weichen GIF
+TUSCHE_LUM = 130  # nur Linien dunkler als das
+# Eigene Werte (TUSCHE, TUSCHE_LUM, SCHAERFE) für GIFs mit kleiner, weicher Figur
+STRUKTUR = {"archimedes_heureka": (12, 170, 160)}
+GLAETTEN = 0  # Runden figur.glaetten (das Glätten nahm Haarsträhnen und Schraffur weg)
+
+
+def schaerfen(rgb):
+    """Helligkeit nachschärfen, Farbton lassen (eine Unschärfemaske auf allen Kanälen gab grüne Säume)."""
+    if not SCHAERFE:
+        return rgb
+    f = rgb.astype(np.float32)
+    lum = f.mean(-1)
+    scharf = np.asarray(Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8)).filter(
+        ImageFilter.UnsharpMask(radius=2, percent=SCHAERFE, threshold=2)), np.float32)
+    return np.clip(f + (scharf - lum)[..., None], 0, 255).astype(np.uint8)
+
+
+def tusche(rgb, m, rahmen, form):
+    """Dunkle Zeichenlinien des GIFs (Haarsträhnen, Augen, Mund, Falten) als Maske in Zielgröße: Pixel, die deutlich
+    dunkler sind als ihre Umgebung (Black-Hat), werden beim Verkleinern sonst von der Flächenfarbe geschluckt; so
+    bekommt die Figur ihre Struktur zurück wie im gezeichneten Stand."""
+    x0, y0, x1, y1 = rahmen
+    lum = rgb[y0:y1, x0:x1].astype(np.float32).mean(-1)
+    bh = ndimage.grey_closing(lum, size=(5, 5)) - lum
+    lin = ((bh > TUSCHE) & (lum < TUSCHE_LUM) & m[y0:y1, x0:x1]).astype(np.uint8) * 255
+    anteil = np.asarray(Image.fromarray(lin).resize((form[1], form[0]), Image.BOX)) / 255.0
+    return anteil >= 0.3
+
+
 def einpassen(roh, ref, bezug_bild, farben, fuesse=False, masstab=None, gelb=False):
     """Wie gif_einpassen.umrechnen. farben: Zahl = eigene Palette aus den GIF-Bildern (Median-Cut), sonst ein
     Farbfeld (z. B. die Palette des Figurenbogens)."""
@@ -135,7 +166,8 @@ def einpassen(roh, ref, bezug_bild, farben, fuesse=False, masstab=None, gelb=Fal
         a = m.copy()
         a[:int(m.shape[0] * 0.8)] = False
         _, dy2, dx = ge._iou_lage(a, ref_a, gew)
-    klein = [ge.verkleinern(f, m0, rahmen, s) for f, m0 in zip(roh, ms)]
+    klein = [ge.verkleinern(schaerfen(f), m0, rahmen, s) for f, m0 in zip(roh, ms)]
+    linien = [tusche(f, m0, rahmen, k[1].shape) for f, m0, k in zip(roh, ms, klein)] if TUSCHE else None
     # Fußlinie: das Bezugsbild steht auf derselben Zeile wie der Stand
     dy = int(ry.max()) - int(np.nonzero(klein[bezug_bild][1].any(1))[0].max())
     if isinstance(farben, int):
@@ -144,6 +176,8 @@ def einpassen(roh, ref, bezug_bild, farben, fuesse=False, masstab=None, gelb=Fal
         pal = np.asarray(q.getpalette()[:3 * farben], np.uint8).reshape(-1, 3)
     else:
         pal = np.asarray(farben)
+    hell = pal.astype(int).sum(1)
+    dunkel = pal[int(np.argmin(hell))]
     h, w = ref.shape[:2]
     # Was über die Zelle hinausragt (Hinweis, um oben/seitlich im Auftrag zu erweitern)
     oben = max(0, max(-(dy + int(np.nonzero(m.any(1))[0].min())) for _, m in klein))
@@ -159,7 +193,17 @@ def einpassen(roh, ref, bezug_bild, farben, fuesse=False, masstab=None, gelb=Fal
         k = np.zeros((*m.shape, 4), np.uint8)
         k[..., :3] = figur.auf_palette(np.clip(farb, 0, 255), pal)
         k[..., 3] = m * 255
-        k = figur.glaetten(k)
+        if GLAETTEN:
+            k = figur.glaetten(k, GLAETTEN)
+        if linien is not None:
+            # Linien auf hellen, kaum farbigen Flächen (weißes Haar, Tunika) als Strähne/Falte in einem mittleren
+            # Ton wie im Stand, sonst in der dunkelsten Farbe (schwarze Linien gaben weißem Haar Krümel statt Struktur)
+            lin = linien[len(aus)] & (k[..., 3] > 0)
+            rgb = k[..., :3].astype(int)
+            hell = lin & (rgb.sum(-1) > 600) & (rgb.max(-1) - rgb.min(-1) < 50)
+            if hell.any():
+                k[hell, :3] = figur.auf_palette(np.clip(rgb[hell] * 0.68, 0, 255)[None], pal)[0]
+            k[lin & ~hell, :3] = dunkel
         z = np.zeros_like(ref)
         for yy in range(k.shape[0]):
             y = yy + dyb
@@ -180,6 +224,8 @@ def main():
         roh = [np.ascontiguousarray(f[:, ::-1]) if spiegeln else f for f in gif.bilder(ordner / f"{nr:02d}.gif")]
         ref = erweitert(basis_zelle(fid, *bezug), oben, seite)
         print(name, end=": ")
+        global TUSCHE, TUSCHE_LUM, SCHAERFE
+        TUSCHE, TUSCHE_LUM, SCHAERFE = STRUKTUR.get(name, (25, 130, 90))
         pal = basis_palette(fid) if farben == "stand" else farben
         if name in ZUSATZ:
             pal = np.concatenate([pal, np.asarray(ZUSATZ[name], pal.dtype)])

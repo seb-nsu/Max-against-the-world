@@ -72,6 +72,148 @@ def nr_93001():
     a = b.anim("kopf_kratzen")
     a["ms"] = 100
     a["folge"] = neu[::-1] + neu[1:]
+    # Haar über dem Kopf und Bart vor der Schulter (die Tunika links unten bleibt weiß)
+    _haar_toenen("archimedes", "kopf_kratzen", [(0, 50, 0, b.W), (50, 80, 96, b.W)])
+
+
+def _kopf_bild(stand, kasten, winkel):
+    """Kopf des Stands (kasten = y0, y1, x0, x1) um winkel Grad um seine Mitte gedreht (nächster Nachbar),
+    im selben Kasten, 12 px Rand rundum für die Drehung."""
+    from PIL import Image
+    y0, y1, x0, x1 = kasten
+    r = 12
+    k = np.zeros((y1 - y0 + 2 * r, x1 - x0 + 2 * r, 4), np.uint8)
+    k[r:-r, r:-r] = stand[y0:y1, x0:x1]
+    if winkel:
+        k = np.array(Image.fromarray(k).rotate(winkel, Image.NEAREST))
+    return k, (y0 - r, y1 + r, x0 - r, x1 + r)
+
+
+def _haar_toenen(fid, an, bereich=None, kopf=None, weiss=(255, 255, 255), haar=(192, 203, 220)):
+    """Weißes Haar wie im Stand blaugrau: weiße Pixel, die nicht an Haut grenzen (Augenweiß bleibt weiß), entweder
+    in bereich (Liste von Kästen y0, y1, x0, x1) oder um den Kopf: kopf = Kasten des Kopfs im Stand, dessen Lage und
+    Neigung je Bild gesucht wird (6 px Rand)."""
+    from scipy import ndimage
+    b = bogen(fid)
+    st = b.get("idle", 0)
+    for i in range(b.anim(an)["bilder"]):
+        c = b.get(an, i).copy()
+        rgb = c[..., :3].astype(int)
+        w = (c[..., :3] == weiss).all(-1) & (c[..., 3] > 0)
+        haut = (c[..., 3] > 0) & (rgb[..., 0] > 150) & (rgb[..., 0] - rgb[..., 2] > 60)
+        nah = ndimage.binary_dilation(haut, iterations=2)
+        im = np.zeros(w.shape, bool)
+        for y0, y1, x0, x1 in bereich or []:
+            im[y0:y1, x0:x1] = True
+        if kopf is not None:
+            _, dy, dx, wi = _kopf_lage(c, st, kopf, winkel=range(-60, 61, 5))
+            k, (y0, y1, x0, x1) = _kopf_bild(st, kopf, wi)
+            km = np.zeros(w.shape, bool)
+            km[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = k[..., 3] > 0
+            im |= ndimage.binary_dilation(km, iterations=6)
+        c[w & im & ~nah, :3] = haar
+        b.put(an, i, c)
+
+
+def _kopf_lage(c, stand, kasten, suche=50, winkel=(0,)):
+    """Wie _kopf_lage_fest, aber bei vielen Winkeln erst in 15°-Schritten, dann ±5° um den besten."""
+    winkel = list(winkel)
+    if len(winkel) <= 13:
+        return _kopf_lage_fest(c, stand, kasten, suche, winkel)
+    grob = _kopf_lage_fest(c, stand, kasten, suche, winkel[::3])
+    return _kopf_lage_fest(c, stand, kasten, suche, [w for w in winkel if abs(w - grob[3]) <= 10])
+
+
+def _kopf_lage_fest(c, stand, kasten, suche=50, winkel=(0,)):
+    """Wo und wie gedreht der Kopf des Stands im GIF-Bild c am besten liegt: (Fehler, dy, dx, winkel).
+    Fehler = mittlerer Farbabstand je Kopfpixel, fehlende Pixel zählen 300."""
+    best = None
+    for w in winkel:
+        kopf, (y0, y1, x0, x1) = _kopf_bild(stand, kasten, w)
+        km = kopf[..., 3] > 0
+        kf = kopf[..., :3].astype(int)
+
+        def fehler(dy, dx):
+            t = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+            ta = t[..., 3] > 0
+            d = np.minimum(np.abs(t[..., :3].astype(int) - kf).sum(-1), 300)
+            return (d[km & ta].sum() + 300 * (km & ~ta).sum()) / km.sum()
+
+        def passt(dy, dx):
+            return y0 + dy >= 0 and x0 + dx >= 0 and y1 + dy <= c.shape[0] and x1 + dx <= c.shape[1]
+
+        # grob in 3er-Schritten, dann fein um den besten Punkt
+        g = min((fehler(dy, dx), dy, dx) for dy in range(-suche, suche + 1, 3)
+                for dx in range(-suche, suche + 1, 3) if passt(dy, dx))
+        f = min((fehler(dy, dx), dy, dx) for dy in range(g[1] - 3, g[1] + 4) for dx in range(g[2] - 3, g[2] + 4)
+                if passt(dy, dx))
+        if best is None or f[0] < best[0]:
+            best = (*f, w)
+    return best
+
+
+def _kopf_einsetzen(c, stand, kasten, dy, dx, winkel=0, unten_frei=14, ring_px=4):
+    """Kopf des Stands verschoben (und gedreht) einsetzen; GIF-Kopfreste im Ring (ring_px) um den Stand-Kopf weg
+    (außer im unteren Teil, wo Hals und Kragen anschließen)."""
+    from scipy import ndimage
+    kopf, (y0, y1, x0, x1) = _kopf_bild(stand, kasten, winkel)
+    km = kopf[..., 3] > 0
+    c = c.copy()
+    t = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+    ring = ndimage.binary_dilation(km, iterations=ring_px) & ~km
+    unten = np.nonzero(km.any(1))[0].max() - unten_frei
+    ring[unten:] = False
+    t[ring] = 0
+    # abstehende GIF-Haarsträhnen weiter außen: schwarze Pixel im 10-px-Ring weg
+    weit = ndimage.binary_dilation(km, iterations=10) & ~km
+    weit[unten:] = False
+    t[weit & (t[..., :3].max(-1) < 40)] = 0
+    # dünne Striche (Umriss abstehender Strähnen) im Ring weg: was ein 3×3-Öffnen nicht übersteht
+    m = t[..., 3] > 0
+    t[weit & m & ~ndimage.binary_opening(m, np.ones((3, 3), bool))] = 0
+    t[km] = kopf[km]
+    # lose Teile, die ganz im Ring um den Kopf liegen (Strähnenreste), weg
+    lab, n = ndimage.label(t[..., 3] > 0, structure=np.ones((3, 3), bool))
+    for k in range(1, n + 1):
+        teil = lab == k
+        if not (teil & ~weit).any():
+            t[teil] = 0
+    return gif.kleinteile_weg(c, 12)
+
+
+def _anzug_blau(fid, an, grund=(72, 77, 107), schatten=(38, 43, 68)):
+    """Anzug wie im Stand dunkelblau statt schwarz: GIF-Schwarz (alle Kanäle unter 16) im Innern von Flächen
+    (nicht dünne Linien und Kontur) wird zum Schattenblau des Stands, die dunklen Zwischentöne (Kanäle bis 70, nicht
+    rötlich) zum Grundblau."""
+    from scipy import ndimage
+    b = bogen(fid)
+    for i in range(b.anim(an)["bilder"]):
+        c = b.get(an, i).copy()
+        rgb = c[..., :3]
+        da = c[..., 3] > 0
+        mx = rgb.max(-1)
+        sw = da & (mx < 16)
+        innen = ndimage.binary_erosion(sw, np.ones((3, 3), bool))
+        mitte = da & (mx >= 16) & (mx <= 70) & (rgb[..., 0].astype(int) <= rgb[..., 2].astype(int) + 6)
+        rgb[mitte] = grund
+        rgb[innen] = schatten
+        b.put(an, i, c)
+
+
+def _kopf_aus_stand(fid, an, kasten, winkel=range(-30, 31, 5), grenze=160, bilder=None):
+    """In jedem Bild der Animation den Kopf des Stands einsetzen, der Kopfbewegung des GIFs folgend (Lage und
+    Neigung je Bild gesucht). Bilder mit Fehler über grenze und Bilder außerhalb von bilder behalten den GIF-Kopf
+    (etwa wenn er von vorn zu sehen ist)."""
+    b = bogen(fid)
+    st = b.get("idle", 0)
+    n = b.anim(an)["bilder"]
+    bilder = range(n) if bilder is None else bilder
+    lagen = {i: _kopf_lage(b.get(an, i), st, kasten, winkel=winkel) for i in bilder}
+    for i, (f, dy, dx, w) in lagen.items():
+        if f > grenze:
+            continue
+        b.put(an, i, _kopf_einsetzen(b.get(an, i), st, kasten, dy, dx, w))
+    return lagen
 
 
 def _alle(name, an, ms=100, nummern=range(30), folge=None, fid=None):
@@ -112,24 +254,67 @@ def nr_93002():
     gebeugt mit Zirkel, Freudensprung mit hochgerissenen Armen, Landung in der Hocke (Bild 0–14). Den Lauf des GIFs
     (ab Bild 19) lassen wir weg: danach spricht er 0130 im Stand und rennt erst dann mit „heureka“ los."""
     _alle("archimedes_heureka", "heureka_posen", nummern=range(15))
+    _haar_toenen("archimedes_handtuch", "heureka_posen", kopf=(94, 140, 112, 152))
 
 
 def nr_93003():
     """Nr. 3 beamter_1 gaehnen (11 Stellen): vorher 2 Posen. Jetzt Hand zum Mund, gähnen, zurück zur Rolle.
     Die Sandalen bleiben braun wie im GIF (blaugrau umgefärbt sahen sie wie Klumpen aus)."""
     _alle("beamter_gaehnen", "gaehnen")
+    _fuesse_aus_stand("beamter_1", "gaehnen", (128, 153, 52, 94))
+
+
+def _creme(c):
+    rgb = c[..., :3].astype(int)
+    return (c[..., 3] > 0) & (rgb[..., 0] > 200) & (rgb[..., 1] > 175) & (rgb[..., 2] > 110) & (rgb[..., 2] < 205)
+
+
+def _fuesse_aus_stand(fid, an, kasten):
+    """Füße samt Schuhen aus dem Stand (die Füße bewegen sich im GIF nicht, Gemini färbte aber die Sandalen um);
+    die Schriftrolle des GIFs bleibt darüber."""
+    y0, y1, x0, x1 = kasten
+    b = bogen(fid)
+    st = b.get("idle", 0)[y0:y1, x0:x1]
+    sm = (st[..., 3] > 0) & ~_creme(st)
+    from scipy import ndimage
+    sr = ndimage.binary_dilation(_creme(st), iterations=2)
+    sm &= ~(sr & (st[..., :3].max(-1) < 60))  # Umriss der Stand-Rolle gehört nicht zum Fuß
+    naechst = ndimage.distance_transform_edt(~sm, return_distances=False, return_indices=True)
+    for i in range(b.anim(an)["bilder"]):
+        c = b.get(an, i).copy()
+        t = c[y0:y1, x0:x1]
+        rolle = _creme(t)
+        alt = t.copy()
+        t[~rolle] = 0
+        t[sm & ~rolle] = st[sm & ~rolle]
+        # wo im Stand die Rolle vor dem Fuß lag, im GIF aber Fuß ist: mit der nächsten Stand-Fußfarbe füllen
+        loch = sr & (alt[..., 3] > 0) & ~rolle & ~sm
+        if loch.any():
+            t[loch] = st[tuple(i[loch] for i in naechst)]
+        # Rollenumriss: dunkle GIF-Pixel direkt an der Rolle bleiben
+        rand = ndimage.binary_dilation(rolle) & ~rolle & (alt[..., 3] > 0) & (alt[..., :3].max(-1) < 110)
+        t[rand] = alt[rand]
+        b.put(an, i, c)
+
+
+# Kopf (Haar bis Kinn) im Stand von dr_werbepause: y0, y1, x0, x1
+WERBEPAUSE_KOPF = (61, 110, 177, 215)
 
 
 def nr_93004():
     """Nr. 4 dr_werbepause sprung (vom Podest): vorher 4 Posen, ruckte. Jetzt in die Knie, Sprung, Landung
     (Bild 0–21); ab Bild 22 senkt das GIF das Megafon, das passt nicht zum Stand danach."""
     _alle("werbepause_sprung", "sprung", nummern=range(22))
+    _anzug_blau("dr_werbepause", "sprung")
+    _kopf_aus_stand("dr_werbepause", "sprung", WERBEPAUSE_KOPF)
 
 
 def nr_93005():
     """Nr. 5 dr_werbepause rennen: vorher 4 Posen zu 150 ms, Lauf hakte. Jetzt ein ganzer Doppelschritt aus dem
     GIF (Bild 11–21, Bild 22 gleicht Bild 11 wieder) zu 80 ms."""
     _alle("werbepause_rennen", "rennen", 80, nummern=range(11, 22))
+    _anzug_blau("dr_werbepause", "rennen")
+    _kopf_aus_stand("dr_werbepause", "rennen", WERBEPAUSE_KOPF)
 
 
 def nr_93006():
@@ -139,6 +324,8 @@ def nr_93006():
     neu = _alle("werbepause_ausrutschen", "ausrutschen")
     for i in neu:
         b.put("ausrutschen", i, _schale_am_rand_weg(b.get("ausrutschen", i)))
+    _anzug_blau("dr_werbepause", "ausrutschen")
+    _kopf_aus_stand("dr_werbepause", "ausrutschen", WERBEPAUSE_KOPF, winkel=range(-45, 46, 5), bilder=range(13))
 
 
 def nr_93007():
