@@ -45,11 +45,11 @@
    ]
   },
   "walk": {
-   "von": 41,
-   "bilder": 15,
-   "ms": 80,
+   "von": 8,
+   "bilder": 8,
+   "ms": 120,
    "schleife": true,
-   "schritt_px": 90
+   "schritt_px": 32
   },
   "arme_verschraenken": {
    "von": 16,
@@ -187,6 +187,5 @@
    "ms": 148,
    "schleife": true
   }
- },
- "spalten": 41
+ }
 }

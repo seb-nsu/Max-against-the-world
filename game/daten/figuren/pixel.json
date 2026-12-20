@@ -366,10 +366,10 @@
   },
   "kriechen": {
    "von": 280,
-   "bilder": 8,
-   "ms": 90,
+   "bilder": 22,
+   "ms": 70,
    "schleife": true,
-   "schritt_px": 8
+   "schritt_px": 22
   },
   "morse": {
    "von": 105,
@@ -465,7 +465,7 @@
    ]
   },
   "drehbuch_stibitzen": {
-   "von": 288,
+   "von": 302,
    "bilder": 30,
    "ms": 90,
    "schleife": false
@@ -488,7 +488,7 @@
    ]
   },
   "hoodie_ziehen": {
-   "von": 318,
+   "von": 332,
    "bilder": 30,
    "ms": 90,
    "schleife": false,

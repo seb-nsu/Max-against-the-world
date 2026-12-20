@@ -65,6 +65,19 @@ def _maske_pink(rgb, bg):
 
 MASKE = {"wilma_joggen": _maske_pink}
 
+# Figur im GIF kleiner einpassen (Faktor auf die Höhe des Stands): Opa hat im GIF einen kleinen Kopf; stufe_c_gifs3.py
+# setzt den großen gezeichneten Kopf des Stands auf den Hals, damit ist die Figur wieder so hoch wie der Stand.
+FAKTOR = {}
+
+
+def _kleiner(ref, f):
+    h, w = ref.shape[:2]
+    k = np.asarray(Image.fromarray(ref).resize((round(w * f), round(h * f)), Image.NEAREST))
+    r = np.zeros_like(ref)
+    x = (w - k.shape[1]) // 2
+    r[h - k.shape[0]:, x:x + k.shape[1]] = k
+    return r
+
 
 def main():
     ordner = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/gifs-einbauen-3-2026-12-20/gifs")
@@ -77,6 +90,8 @@ def main():
         if name in BREITE:
             seite = (BREITE[name] - ref.shape[1]) // 2
         ref = erweitert(ref, oben, seite)
+        if name in FAKTOR:
+            ref = _kleiner(ref, FAKTOR[name])
         print(name, end=": ")
         z = np.stack(gif.umrechnen(roh, ref, ge.figur_palette(fid), bb))
         unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
