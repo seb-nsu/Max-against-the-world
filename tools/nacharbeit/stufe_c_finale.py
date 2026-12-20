@@ -340,13 +340,31 @@ def _d5_bilder(fid, quelle_name, nummern, bezug=("idle", 0), mindest=6, farben_a
     return aus
 
 
+def _pixel_ohren(c, alt):
+    """Gemini hat im Katzen-GIF die Ohren am oberen Rand abgeschnitten (Sebastian 20.12. 10:18): Ohren aus dem
+    alten Bild 0 (Zeilen 2–5) über die flache Kopfkante setzen, links an die linke, rechts an die rechte Kopfkante."""
+    c = c.copy()
+    m = c[..., 3] > 0
+    t = int(np.nonzero(m.any(1))[0].min())
+    xs = np.nonzero(m[t])[0]
+    for blk, x0 in ((alt[2:6, 69:78], xs.min() - 2), (alt[2:6, 78:88], xs.max() - 8)):
+        for yy in range(blk.shape[0]):
+            for xx in range(blk.shape[1]):
+                y, xn = t - 4 + yy, x0 + xx
+                if blk[yy, xx, 3] and y >= 0 and c[y, xn, 3] == 0:
+                    c[y, xn] = blk[yy, xx]
+    return c
+
+
 def nr_90031():
     """D5 Zappmann aufstehen (welt_4.gd, vom Sofa): vorher 3 Zwischenbilder. Jetzt sitzt er (altes Bild 1),
     steckt die Fernbedienung ins Holster, Hände auf die Knie, drückt sich hoch, zupft das Sakko, öffnet die Arme
-    (GIF-Bilder 6–22; 0–5 sind im GIF am linken Rand abgeschnitten), am Ende das alte Bild 0."""
+    (GIF-Bilder 10–22), am Ende das alte Bild 0."""
     b = bogen("zappmann")
-    neu = anhaengen(b, "aufstehen", _d5_bilder("zappmann", "d5_zappmann_aufstehen", range(6, 23),
-                                                      farben_aus=[("aufstehen", i) for i in range(5)]))
+    # GIF 0–9 sind am linken Rand abgeschnitten (Rücken gerade, Sebastian 20.12. 10:18), deshalb erst ab 10
+    bilder = _d5_bilder("zappmann", "d5_zappmann_aufstehen", range(10, 23),
+                        farben_aus=[("aufstehen", i) for i in range(5)])
+    neu = anhaengen(b, "aufstehen", bilder)
     a = b.anim("aufstehen")
     a["ms"] = 100
     a["folge"] = [1, 1, 1] + list(neu) + [0, 0]
@@ -373,6 +391,8 @@ def nr_90033():
     # Stattdessen rudern die Pfoten über GIF 1 und 2 im Wechsel, dann Fall (8–13) und Landen (14–22).
     bilder = _d5_bilder("pixel", "d5_pixel_sturz", [0, 1, 2] + list(range(8, 23)), bezug=("vom_schrank_fallen", 0),
                         farben_aus=[("vom_schrank_fallen", i) for i in range(1, 4)] + [("idle", 0)])
+    alt = b.get("vom_schrank_fallen", 0)
+    bilder[:3] = [_pixel_ohren(c, alt) for c in bilder[:3]]
     neu = anhaengen(b, "vom_schrank_fallen", bilder)
     a = b.anim("vom_schrank_fallen")
     a["ms"] = 100
