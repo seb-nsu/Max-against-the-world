@@ -320,6 +320,35 @@ def nr_1140():
     p1, p2, p3 = anhaengen(b, "sparschwein", neu)
     b.anim("sparschwein")["folge"] = [0, 0, p1, p1, p2, p2, p3, p3, 1, 1, 2, 2, 2, 2, 2, 1, 1, p1, p1, 0, 0]
     _oma_tasche(b, p1, p2, (p3, 1, 2))
+    _oma_blech_auf_herd(b)
+
+
+def _oma_blech_auf_herd(b, x0=110, y_vorn=103, breite=28, tiefe=5):
+    """Thread „Restliche Grafik“ (20.12., offen aus Runde 6): Das Blech verschwand beim Sparschwein-Griff. Sie
+    stellt es auf die vordere Herdplatte rechts neben sich (Hintergrund Küche Orakel, Herdkante y 222 im Raum = 103
+    im Bogen bei Figur-Position 78/322) und nimmt es am Ende wieder auf. Flach liegendes Blech in den Farben des
+    Stand-Blechs, geschert wie die Herdplatte (hinten nach rechts), nur in durchsichtige Pixel (Hände und Schwein
+    davor). In allen Bildern außer 0 (dort hält sie es)."""
+    u, d, t, g, h = (38, 43, 68), (31, 24, 27), (13, 11, 19), (147, 140, 149), (180, 173, 190)
+    p = {}
+    oben = y_vorn - 2 - tiefe
+    for y in range(oben, y_vorn - 1):
+        xa = x0 + (y_vorn - 2 - y) // 2
+        xb = xa + breite
+        for x in range(xa - 1, xb + 2):
+            p[(y, x)] = u if (y == oben or x in (xa - 1, xb + 1)) else g if (y == oben + 1 or x in (xa, xb)) else d
+    for y in (y_vorn - 1, y_vorn):
+        for x in range(x0 - 1, x0 + breite + 2):
+            p[(y, x)] = t if (y == y_vorn - 1 and x0 <= x <= x0 + breite) else u
+    for dy, dx in ((3, 8), (3, 9), (4, 17), (4, 18), (3, 24)):
+        p[(oben + dy, x0 + dx)] = h
+    a = b.anim("sparschwein")
+    for i in range(1, a["bilder"]):
+        c = b.get("sparschwein", i)
+        for (y, x), f in p.items():
+            if x < b.W and c[y, x, 3] == 0:
+                c[y, x] = (*f, 255)
+        b.put("sparschwein", i, c)
 
 
 def _oma_tasche(b, vorher, griff, nachher, x0=60, x1=77, y0=120, y1=132):
