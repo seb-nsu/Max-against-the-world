@@ -38,6 +38,36 @@ AUFTRAEGE = {
 }
 
 
+# Bezugszelle und Palette aus main vor diesem Paket: die Spielbögen enthalten nach dem ersten Lauf schon die
+# GIF-Bilder (gehen_vorn 0, lichtroehre_schwingen 4 …), ein zweiter Lauf hätte sonst Maßstab und Lage verschoben
+BEZUG = "f5429588"
+
+
+def _git_bogen(fid):
+    import json
+    import subprocess
+    from io import BytesIO
+    lies = lambda pfad: subprocess.run(["git", "-C", str(ge.R), "show", f"{BEZUG}:{pfad}"], capture_output=True,  # noqa: E731
+                                       check=True).stdout
+    d = json.loads(lies(f"game/daten/figuren/{fid}.json"))
+    im = np.asarray(Image.open(BytesIO(lies(f"game/grafik/figuren/{fid}.png"))).convert("RGBA"))
+    return d, im
+
+
+def bezug_zelle(fid, an, i):
+    d, im = _git_bogen(fid)
+    w, h = d["bild"]
+    sp = d.get("spalten", im.shape[1] // w)
+    k = d["animationen"][an]["von"] + i
+    return im[(k // sp) * h:(k // sp + 1) * h, (k % sp) * w:(k % sp + 1) * w].copy()
+
+
+def bezug_palette(fid):
+    _, im = _git_bogen(fid)
+    farben, n = np.unique(im[im[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    return farben[n >= 12]
+
+
 def erweitert(ref, oben, seite):
     h, w = ref.shape[:2]
     r = np.zeros((h + oben, w + 2 * seite, 4), np.uint8)
@@ -64,7 +94,56 @@ def magenta_weg(farben, mk):
     return farben, mk
 
 
-def einpassen(roh, ref, pal, bb):
+# Max: Gemini zeichnet Pulli, Jeans und Schuhe mit schwarzen Linien, Falten und eigenen Tönen. Beim Verkleinern
+# (Maßstab 0,55–0,9) gewinnen die Flächen jeden Block, Linien und Falten verschwinden, und die Bogen-Palette legt
+# Jeans und Pulli auf dieselben Marinetöne (Sebastian 20.12.: „Pulli, Hose und Schuhe fehlen an Farbe/Kontrast und
+# Konturen“). Deshalb in voller GIF-Größe: Stoffe nach Art (Pulli, Jeans, Schuh rot/weiß) auf die Stand-Stufen
+# nach Helligkeit, Linien gesondert verkleinert, sodass jeder Block mit genug Linienanteil Umriss wird.
+MAX_UMRISS = (24, 20, 37)
+MAX_PULLI = [(38, 43, 68), (58, 68, 102), (90, 105, 136)]
+MAX_JEANS = [(13, 58, 106), (18, 78, 137), (46, 104, 160)]
+MAX_SCHUH = [(136, 35, 40), (164, 42, 48), (228, 59, 68)]
+MAX_WEISS = [(218, 228, 234), (255, 255, 255)]
+LINIE_HELL = 34          # GIF-Linien liegen bei Helligkeit 15–30, dunkle Pulli-Falten ab 38
+LINIE_ANTEIL = 0.3
+JEANS_BLAU = {"max_gezogen": 0}       # Anteil Linienpixel, ab dem ein Zielpixel Umriss wird
+
+
+def max_klassen(f, mk, jeans_blau=45):
+    """f: GIF-Bild RGB (volle Größe). Gibt (Bild mit Stand-Tönen für die Stoffe, Linienmaske) zurück."""
+    g = np.stack([ndimage.median_filter(f[..., i], size=3) for i in range(3)], -1).astype(np.int32)
+    r, gr, b = g[..., 0], g[..., 1], g[..., 2]
+    hell = (3 * r + 6 * gr + b) / 10
+    aus = f.copy()
+    # Linien aus dem ungeglätteten Bild: der Median zieht die Außenlinie sonst ins Magenta
+    fr = f.astype(np.int32)
+    linie = mk & ((3 * fr[..., 0] + 6 * fr[..., 1] + fr[..., 2]) / 10 < LINIE_HELL) & (np.abs(fr[..., 0] - fr[..., 2]) < 60)
+    # Linien sind im GIF 2–3 px breit; breitere dunkle Flächen (Schatten zwischen Beinen und Bauch) sind Stoff im
+    # tiefsten Pulli-Ton, sonst entstehen schwarze Klumpen
+    flaeche = ndimage.binary_opening(linie, structure=np.ones((5, 5)))
+    linie &= ~flaeche
+    aus[flaeche] = MAX_PULLI[0]
+    marine = mk & ~linie & ~flaeche & (b >= r) & (b < 170) & (b - r < 80) & ~((gr > 170) & (b > 200))
+    # Jeans: Grün über Rot und deutlich blauer als der Pulli (dessen Lichter haben auch Grün über Rot; im GIF 18 ist der
+    # Pulli grauer und die Jeans nur wenig blauer, dort reicht Grün über Rot: JEANS_BLAU); im 5×5-Mittel
+    # entschieden, damit keine Jeans-Sprenkel im Pulli stehen
+    jr = (gr - r >= 12) & (b - r >= jeans_blau)
+    jeans = marine & (ndimage.median_filter(jr.astype(np.uint8), size=5) > 0)
+    pulli = marine & ~jeans
+    # Stufe nach der Helligkeit im 5×5-Mittel: das GIF-Rauschen gäbe sonst Sprenkel, Falten (≥ 3 px) bleiben
+    ruhig = ndimage.median_filter(hell, size=5)
+    aus[pulli] = np.array(MAX_PULLI)[np.digitize(ruhig[pulli], (50, 92))]
+    aus[jeans] = np.array(MAX_JEANS)[np.digitize(hell[jeans], (58, 100))]
+    # Schuhrot hat Blau etwa wie Grün; Hautränder mit Magenta-Anteil (Blau deutlich über Grün) bleiben draußen
+    rot = mk & ~linie & (r > 100) & (r - gr > 55) & (r - b > 25) & (b - gr < 30) & (hell < 140)
+    aus[rot] = np.array(MAX_SCHUH)[np.digitize(r[rot], (140, 185))]
+    weiss = mk & (np.minimum(np.minimum(r, gr), b) > 175) & (np.max(g, -1) - np.min(g, -1) < 45)
+    aus[weiss] = np.array(MAX_WEISS)[(hell[weiss] > 238).astype(int)]
+    aus[linie] = MAX_UMRISS
+    return aus.astype(np.uint8), linie
+
+
+def einpassen(roh, ref, pal, bb, klassen=None, loecher=True):
     """Alle GIF-Bilder mit demselben Maßstab und derselben Lage; Maßstab und Lage aus Bild bb (siehe oben)."""
     bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
     ms = [gif._maske(f, bg) for f in roh]
@@ -80,12 +159,23 @@ def einpassen(roh, ref, pal, bb):
     h, w = ref.shape[:2]
     aus = []
     for f, m in zip(roh, ms):
+        linie = None
+        if klassen:
+            # Lücken in der Figur (zwischen Arm und Bauch, zwischen den Beinen) zeigen im GIF das Magenta; die Maske
+            # füllt sie, die Saumreinigung machte daraus schwarze Flecken → durchsichtig lassen
+            fi = f.astype(np.int32)
+            if loecher:    # nicht bei der Lichtröhre: ihr Schweif liegt halbdurchsichtig auf Magenta
+                m = m & ~((fi[..., 0] > 180) & (fi[..., 2] > 120) & (fi[..., 1] < 150) & (fi[..., 0] - fi[..., 1] > 80))
+            f, linie = klassen(f, m)
         farben, mk = ge.verkleinern(f, m, rahmen, s)
         farben, mk = magenta_weg(farben, mk)
         k = np.zeros((*mk.shape, 4), np.uint8)
         k[..., :3] = figur.auf_palette(farben, pal)
         k[..., 3] = mk * 255
         k = figur.glaetten(k)
+        if linie is not None:
+            anteil = _anteil(linie, rahmen, s)
+            k[(anteil >= LINIE_ANTEIL) & mk, :3] = MAX_UMRISS
         z = np.zeros_like(ref)
         y0, x0 = max(0, dy), max(0, dx)
         y1, x1 = min(h, dy + k.shape[0]), min(w, dx + k.shape[1])
@@ -95,15 +185,27 @@ def einpassen(roh, ref, pal, bb):
     return aus
 
 
+def _anteil(linie, rahmen, s):
+    """Linienanteil je Zielpixel (dieselbe Rasterung wie ge.verkleinern)."""
+    x0, y0, x1, y1 = rahmen
+    H = max(1, round((y1 - y0) * s))
+    W = max(1, round((x1 - x0) * s))
+    m = linie[y0:y1, x0:x1].astype(np.uint8) * 255
+    a = np.asarray(Image.fromarray(m).resize((W * figur.F, H * figur.F), Image.BOX)) / 255.0
+    return a.reshape(H, figur.F, W, figur.F).mean((1, 3))
+
+
 def main():
     ordner = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/gif-einbau-2-2026-12-20/gifs")
     nur = sys.argv[2:] or list(AUFTRAEGE)
     for name in nur:
         nr, fid, bezug, bb, oben, seite = AUFTRAEGE[name]
         roh = [np.array(f) for f in gif.bilder(ordner / f"{nr}.gif")]
-        ref = erweitert(ge.zelle(fid, *bezug), oben, seite)
+        ref = erweitert(bezug_zelle(fid, *bezug), oben, seite)
         print(name, end=": ")
-        z = einpassen(roh, ref, ge.figur_palette(fid), bb)
+        klassen = (lambda f, m: max_klassen(f, m, JEANS_BLAU.get(name, 45))) if fid == "max" else None
+        z = einpassen(roh, ref, bezug_palette(fid), bb, klassen,
+                      loecher=name != "max_licht")
         Image.fromarray(np.concatenate(z, 1)).save(ge.ZIEL / f"g2_{name}.png")
 
 

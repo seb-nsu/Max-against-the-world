@@ -168,8 +168,13 @@ def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None):
         if 0 <= y < h and 0 <= x < w:
             c[y, x] = d[yy, xx]
     # Lücken zwischen neuem Kopf und Kapuze schließen (nächste Farbe), lose GIF-Haarreste fallen bei _sauber weg
+    # Nur Löcher am Kopf: echte Lücken der Figur (Arm vor dem Bauch, zwischen den Beinen) bleiben durchsichtig
     a = c[..., 3] > 0
-    loch = ndimage.binary_fill_holes(a) & ~a
+    kopf = np.zeros_like(a)
+    kopf[np.clip(np.nonzero(m)[0] + dy, 0, h - 1), np.clip(np.nonzero(m)[1] + dx, 0, w - 1)] = True
+    kopf = ndimage.binary_dilation(kopf | weg, iterations=2)
+    lab, n = ndimage.label(ndimage.binary_fill_holes(a) & ~a)
+    loch = np.isin(lab, np.unique(lab[kopf & (lab > 0)])) & (lab > 0)
     if loch.any():
         _, (iy, ix) = ndimage.distance_transform_edt(~a, return_indices=True)
         c[loch] = c[iy[loch], ix[loch]]
@@ -196,13 +201,11 @@ def _koepfe(b, an, n, extra=()):
 
 # ---------------------------------------------------------------- Max
 
-# Gezielt angeglichen: Pulli und Jeans hatten im GIF andere Töne als in allen übrigen Max-Bildern (Pulli grauer,
-# Jeans dunkler mit Sprenkeln), beim Wechsel Stand → Gang sprang die Farbe. Nur diese Haupttöne bekommen die
-# Stand-Farbe, Schatten, Schuhe, Haut und Haare bleiben wie im GIF.
-MAX_PULLI = {(64, 75, 97): (58, 68, 102), (66, 78, 104): (58, 68, 102), (54, 63, 81): (58, 68, 102)}
-MAX_JEANS = {(12, 56, 98): (18, 78, 137), (10, 46, 82): (18, 78, 137)}
-MAX_PULLI_TOENE = np.array([(24, 20, 37), (38, 43, 68), (58, 68, 102), (90, 105, 136)])
-MAX_JEANS_LICHT = (53, 87, 115)      # Sprenkel in der Jeans (nur neben Jeans-Pixeln)
+# Pulli, Jeans und Schuhe bekommen schon in gif2_quellen.max_klassen die Stand-Stufen (in voller GIF-Größe, mit
+# Linien und Falten). Hier nur noch: Außenkontur an Stoffkanten, wo das GIF keine Linie hat (Gang vorn/hinten), und
+# rosa Hände.
+MAX_STOFF = np.array([(38, 43, 68), (58, 68, 102), (90, 105, 136), (13, 58, 106), (18, 78, 137), (46, 104, 160)])
+MAX_LOSE = 60                        # lose Teile unter 60 px fallen weg (Röhre, Hände hängen an der Figur)
 MAX_MINDEST = 30                     # lose Haarsträhnen über dem Kopf (GIF) sind bis 24 px groß
 
 
@@ -210,28 +213,28 @@ def _max_farben(c):
     c = c.copy()
     rgb = c[..., :3]
     m = c[..., 3] > 0
-    jeans = np.zeros(m.shape, bool)
-    for alt, neu in {**MAX_PULLI, **MAX_JEANS}.items():
-        k = m & (rgb == alt).all(-1)
-        if alt in MAX_JEANS:
-            jeans |= k
-        rgb[k] = neu
-    k = m & (rgb == MAX_JEANS_LICHT).all(-1) & ndimage.binary_dilation(jeans, iterations=3)
-    rgb[k] = (18, 78, 137)
-    # Pulli: alle übrigen Marinetöne des GIFs (Rauschen, Sprenkel) auf die vier Pulli-Töne des Stands nach Helligkeit
     f = rgb.astype(int)
     r, g, bl = f[..., 0], f[..., 1], f[..., 2]
-    marine = m & (bl - r > 10) & (bl < 150) & (bl - r < 60) & ~jeans
-    hell = np.where(marine, (r * 3 + g * 6 + bl) / 10, 60.0)
-    hell = ndimage.median_filter(hell, size=3)[marine]       # Sprenkel im Stoff glätten, Falten bleiben
-    rgb[marine] = MAX_PULLI_TOENE[np.digitize(hell, (36, 52, 82))]
     # Hände: Gemini tönt sie rosa bis rot (Magenta-Licht); über den Schuhen auf Hautfarbe
     unten = np.nonzero(m.any(1))[0].max() - 28 if m.any() else 0
     rosa = m & (r > 150) & (r - g > 45) & (bl > g - 15) & (bl < 200)
     rosa[unten:] = False
     rgb[rosa] = MAX_HAUT
     import figur
-    return figur.glaetten(c, 1)
+    c = figur.glaetten(c, 1)
+    stoff = (c[..., :3][:, :, None, :] == MAX_STOFF[None, None]).all(-1).any(-1) & (c[..., 3] > 0)
+    rand = stoff & ndimage.binary_dilation(c[..., 3] == 0, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]]))
+    c[rand, :3] = MAX_UMRISS
+    return _lose_weg(c)
+
+
+def _lose_weg(c):
+    """Lose Haarsträhnen und Flecken neben der Figur (das GIF hat abgerissene Strähnen bis 40 px)."""
+    lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3)))
+    if n > 1:
+        gr = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+        c[np.isin(lab, 1 + np.nonzero(gr < MAX_LOSE)[0])] = 0
+    return c
 
 
 MAX_KOPF = 55             # Haarspitze bis Kinn
@@ -251,7 +254,7 @@ def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL):
         GETAUSCHT.setdefault(an, []).append(ok)
         if not ok:
             c = _flach(c, _haar_max, MAX_HAAR, MAX_HAUT, MAX_UMRISS)
-    return _sauber(c, rf, mindest)
+    return _lose_weg(_sauber(c, rf, mindest))
 
 
 def nr_95013():
@@ -279,7 +282,8 @@ def nr_95015():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_hinten")
-    _ersetzen("max", "gehen_hinten", [_max(q[i], rf, an="gehen_hinten", winkel=(0,)) for i in range(7, 22)], 65)
+    # Hinterkopf aus dem GIF: die alten Rückenbilder (Meshy) haben flaches Haar ohne Strähnen
+    _ersetzen("max", "gehen_hinten", [_max(q[i], rf) for i in range(7, 22)], 65)
 
 
 LICHT_OBEN = 40          # gif2_quellen erweitert die Zelle für diesen Auftrag oben um 40 Zeilen
@@ -340,7 +344,9 @@ def nr_95018():
     for i in GEZOGEN_BILDER:
         xs = np.nonzero((q[i][..., 3] > 0).any(0))[0]
         mitte = min(max(glatt[i], xs.max() + 2 - b.W / 2), xs.min() - 2 + b.W / 2)   # ganze Figur in der Zelle
-        bilder.append(_max(_mittig(q[i], b.W, mitte), rf, an="gezogen"))
+        # Kopf aus dem GIF: der eingesetzte gezeichnete Kopf verlor im Flug den Anschluss an Hals und Kapuze
+        # (Sebastian 20.12.); mit Linien und Stand-Stufen aus max_klassen ist der GIF-Kopf scharf genug
+        bilder.append(_max(_mittig(q[i], b.W, mitte), rf))
     _ersetzen("max", "gezogen", bilder, 60)
 
 

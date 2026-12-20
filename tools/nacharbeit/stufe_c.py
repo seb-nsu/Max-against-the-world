@@ -1230,6 +1230,10 @@ def pulli_flecken_alle(fid):
     return gesamt
 
 
+# Bewegungen, die stufe_c_gifs2 aus Sebastians GIFs neu aufbaut: die alten Augen-Stempel säßen neben dem Kopf
+AUGEN_OHNE = {"vom_sofa_aufstehen", "gehen_vorn", "gehen_hinten", "lichtroehre_schwingen", "gezogen"}
+
+
 def augen_angleichen():
     """Sebastian 13.12.: „die Augen innerhalb der Posen bei Max anschauen“. In rund 40 Bewegungen waren die Augen
     anders gezeichnet als im Stand (groß und blau, ohne Lichtpunkt, unter dem Haar). Gemini hat sie auf Kopfbögen im
@@ -1241,6 +1245,8 @@ def augen_angleichen():
     lage = json.loads((QUELLEN / "augen" / "lage.json").read_text(encoding="utf-8"))
     for schluessel, (x0, y0) in lage.items():
         an, i = schluessel.split(":")
+        if an in AUGEN_OHNE:
+            continue
         c = b.get(an, int(i))
         ov = np.asarray(Image.open(QUELLEN / "augen" / f"{an}_{i}.png").convert("RGBA"))
         h, w = ov.shape[:2]
