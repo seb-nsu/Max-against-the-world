@@ -571,6 +571,131 @@ def nr_218():
         _handschrift(a, 40, 154, n3.T[sprache]["kritz"], n3.MARKER)
 
 
+# --- Gegenstände übergreifend (188, 189, 190, 222, 381, 382) -----------------------------------------------------
+
+GE = "game/grafik/gegenstaende/"
+_TINTE = (30, 27, 44)
+
+
+def _rechteck(a, x0, y0, x1, y1, farbe, voll=False):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if voll or y in (y0, y1) or x in (x0, x1):
+                a[y, x, :3] = farbe
+                a[y, x, 3] = 255
+
+
+def nr_189():
+    """Taste Untertitel: In der Sprechblase stand ein seitlich gedrückter dunkler Haken. Jetzt zwei kurze
+    waagerechte Textstriche, der runde Tastenkörper bleibt."""
+    a = bild(GE + "taste_untertitel_normal.png")
+    weiss = np.array([236, 240, 245], np.uint8)
+    for y in range(9, 18):
+        for x in range(12, 27):
+            if a[y, x, :3].astype(int).sum() < 300:
+                a[y, x, :3] = weiss
+    for y, x0, x1 in ((11, 14, 24), (14, 14, 21)):
+        a[y, x0:x1 + 1, :3] = _TINTE
+
+
+def nr_188():
+    """Fernbedienung mit sechs Tasten: Die Farbflecken drängten sich in einer Ecke. Die rote Starttaste bleibt oben,
+    die übrigen Tasten stehen in zwei sauberen Reihen mit einem Gehäusepixel Abstand."""
+    a = bild(GE + "billig_fernbedienung_sechs_tasten.png")
+    koerper = np.array([192, 203, 220], np.uint8)
+    for y in range(8, 19):
+        for x in range(7, 23):
+            if a[y, x, 3] and not (x <= 7 and a[y, x, :3].astype(int).sum() < 200):
+                r, g, b = (int(v) for v in a[y, x, :3])
+                if max(r, g, b) - min(r, g, b) > 40 or r + g + b < 250:
+                    a[y, x, :3] = koerper
+    tasten = [((80, 190, 80), (40, 120, 50)), ((40, 140, 220), (20, 80, 150)), ((240, 210, 70), (170, 140, 30)),
+              ((240, 120, 40), (170, 70, 20)), ((60, 210, 220), (30, 130, 140)), ((200, 90, 210), (120, 50, 130))]
+    lagen = [(9, 10), (13, 10), (17, 10), (9, 14), (13, 14), (17, 14)]
+    for (x, y), (hell, dunkel) in zip(lagen, tasten):
+        a[y, x:x + 2, :3] = hell
+        a[y + 1, x:x + 2, :3] = dunkel
+
+
+def nr_190():
+    """Brians Schild: Die Fläche zeigte nur Brettfugen, die Pointe („Ich bin nicht der Messias“) fehlte. Ohne Wörter
+    (DE/EN): ein schief gemalter Heiligenschein, rot durchgestrichen, auf der oberen Bohle."""
+    from scipy import ndimage
+    a = bild(GE + "brians_schild.png")
+    gelb, rot, kontur = (246, 206, 70), (206, 40, 46), (58, 30, 22)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    w = np.deg2rad(-12)
+    u = (xx - 20) * np.cos(w) - (yy - 20) * np.sin(w)
+    v = (xx - 20) * np.sin(w) + (yy - 20) * np.cos(w)
+    d = (u / 9.0) ** 2 + (v / 3.6) ** 2
+    ring = (d <= 1.0) & (d >= 0.42)
+    schrift = ring.copy()
+    for t in np.linspace(0, 1, 60):
+        x, y = int(round(9 + 22 * t)), int(round(27 - 15 * t))
+        schrift[y:y + 2, x] = True
+    rand = ndimage.binary_dilation(schrift) & ~schrift
+    a[rand, :3] = kontur
+    a[ring, :3] = gelb
+    for t in np.linspace(0, 1, 60):
+        x, y = int(round(9 + 22 * t)), int(round(27 - 15 * t))
+        a[y:y + 2, x, :3] = rot
+
+
+def nr_222():
+    """Gegenstände mit schwer lesbarer Silhouette: Der Drahtbügel als Antenne sah aus wie eine Halskette (jetzt mit
+    dem Haken oben, wie eine Zimmerantenne aus einem Bügel), der Kronleuchter zerfiel in Einzelpixel (Krümel
+    unter 4 Pixeln weg), bei den Datteln verschwindet der graue Streifenfleck links."""
+    from scipy import ndimage
+    a = bild(GE + "drahtkleiderbuegel_antenne.png")
+    a[:] = a[::-1].copy()
+    k = bild(GE + "kronleuchter.png")
+    m = k[..., 3] > 0
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n:
+        gr = ndimage.sum(m, lab, range(1, n + 1))
+        k[np.isin(lab, 1 + np.nonzero(gr < 4)[0])] = 0
+    d = bild(GE + "datteln.png")
+    d[8:21, 0:12] = 0                   # Streifenfleck samt braunen Strichresten
+    for y in range(21, 27):
+        for x in range(0, 14):
+            r, g, b = (int(v) for v in d[y, x, :3])
+            if d[y, x, 3] and r - b < 20:
+                d[y, x] = 0
+    m = d[..., 3] > 0
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n > 1:
+        gr = ndimage.sum(m, lab, range(1, n + 1))
+        d[np.isin(lab, 1 + np.nonzero(gr < 6)[0])] = 0
+
+
+def nr_381():
+    """Papiere im Gepäck ähnelten sich: Der Paradenplan trägt die Sonne aus der Nahansicht, das leere Formular einen
+    leeren Eingabekasten."""
+    a = bild(GE + "paraden_plan.png")
+    sonne, rand = (250, 206, 52), (196, 110, 30)
+    cx, cy = 13, 29
+    for dy in range(-4, 5):
+        for dx in range(-4, 5):
+            r2 = dx * dx + dy * dy
+            if r2 <= 3 or (r2 in (9, 16) and (dx == 0 or dy == 0)) or (r2 == 8):
+                if a[cy + dy, cx + dx, 3]:
+                    a[cy + dy, cx + dx, :3] = sonne if r2 <= 3 else rand
+    f = bild(GE + "leeres_formular.png")
+    _rechteck(f, 6, 9, 26, 15, (118, 96, 74))
+    for y, x1 in ((5, 20), (19, 16)):
+        f[y, 6:x1 + 1, :3] = (176, 150, 118)
+
+
+def nr_382():
+    """Portalgerät: Für eine eigene Form sitzt eine AA-Batterieklappe sichtbar an der Gehäuseseite (Rahmen, Rille,
+    kleiner Pluspol)."""
+    a = bild(GE + "portalgeraet_leer.png")
+    _rechteck(a, 11, 11, 20, 16, (150, 156, 172))
+    _rechteck(a, 12, 12, 19, 15, (206, 212, 224), voll=True)
+    a[13, 13:18, :3] = (170, 176, 190)
+    a[14, 18, :3] = (120, 196, 90)
+
+
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 _RASTER = (150, 161, 185)   # Fugenfarbe aus _bodenraster
 
