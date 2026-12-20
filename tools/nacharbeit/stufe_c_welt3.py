@@ -484,6 +484,37 @@ def _schmidt_pantoffel_rosa(c):
         sel = rosa & (hell >= unten)
         z[sel, :3] = farbe
         rosa &= ~sel
+    _schmidt_hautpantoffel(c)
+
+
+def _schmidt_hautpantoffel(c):
+    """In einigen GIF-Bildern ist ein Pantoffel ganz oder halb hautfarben (Sebastian 14:12). Im Stand ist nur die Ferse
+    hinten Haut (gut 10 px breit), davor Rosa. Je Fuß mit mindestens 45 Hautpixeln: je Zeile die hinteren 10 Pixel und die zwei Zeilen direkt
+    unter dem Hosensaum bleiben Haut, der Rest wird Pantoffel-Rosa (hell bzw. Schatten nach Helligkeit)."""
+    kreuz = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+    z = c[178:]
+    r, g, b = (z[..., k].astype(int) for k in range(3))
+    da = z[..., 3] > 0
+    haut = da & (r > 200) & (g > 150) & (b < g)
+    hose = da & (r > g) & (g > b) & (r < 200) & (r > 60)
+    saum = np.zeros_like(hose)
+    saum[1:] |= hose[:-1]
+    saum[2:] |= hose[:-2]
+    hell = 0.3 * r + 0.59 * g + 0.11 * b
+    xx = np.arange(z.shape[1])[None, :]
+    rosa = da & (b > g) & (r > g + 20)
+    fuss = ndimage.binary_closing(haut | rosa, np.ones((3, 3))) & da     # Schattenlinien im Pantoffel überbrücken
+    lab, n = ndimage.label(fuss, kreuz)
+    for k in range(1, n + 1):
+        mm = (lab == k)
+        if (mm & haut).sum() < 45:
+            continue
+        ys, xs = np.nonzero(mm)
+        x0 = np.full(z.shape[0], 10 ** 6)
+        np.minimum.at(x0, ys, xs)
+        sel = mm & haut & (xx >= x0[:, None] + 10) & ~saum
+        z[sel & (hell >= 170), :3] = (227, 135, 174)
+        z[sel & (hell < 170), :3] = (176, 88, 140)
 
 
 def _schmidt_loecher_zu(c):
