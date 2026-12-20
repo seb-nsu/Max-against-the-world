@@ -121,7 +121,7 @@
    "bilder": 8,
    "ms": 100,
    "schleife": true,
-   "schritt_px": 56
+   "schritt_px": 72
   },
   "hausschuh": {
    "von": 24,

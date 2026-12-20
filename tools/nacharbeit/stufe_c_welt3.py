@@ -3,6 +3,8 @@
 Wird von stufe_c.py geladen (gleicher Bogen-Speicher, gleiche BASIS); jede Korrektur ist eine Funktion nr_<Fundnummer>.
 Die Hilfen hier (fest_aus, stand_palette, x_wie_stand, neue_bewegung) nutzen auch Welt 4 und das Finale.
 """
+from pathlib import Path
+
 import numpy as np
 
 from scipy import ndimage
@@ -439,6 +441,20 @@ def nr_1121():
     """schmidt walk: Kopf und Mappe rücken beim Start um 5 px vor. Gehreihe am Kopf des Stands ausrichten
     (Schuhstellungen selbst sind ein Lauf-Neubau am PC)."""
     x_wie_stand(bogen("schmidt"), "walk")
+
+
+def nr_91121():
+    """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
+    den dunklen fast ganz. Neuer Gang aus dem Teile-Rig (tools/lauf_rig/figuren/schmidt, Clip max_gang, kein neuer
+    Meshy-Clip nötig): Rumpf und Mappe aus dem Stand, Beine nach dem Clip, Pantoffel als Muster aus dem Stand.
+    Läuft nach nr_1121, damit dessen Ausrichtung nicht über den neuen Gang geht."""
+    from PIL import Image
+    b = bogen("schmidt")
+    gang = np.array(Image.open(Path(__file__).resolve().parents[1] / "lauf_rig/figuren/schmidt/gehen.png"))
+    rand = 16
+    w = b.W + 2 * rand
+    for i in range(b.anim("walk")["bilder"]):
+        b.put("walk", i, gang[rand:rand + b.H, i * w + rand:i * w + rand + b.W])
 
 
 def nr_1122():
