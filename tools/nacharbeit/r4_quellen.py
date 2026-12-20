@@ -31,7 +31,6 @@ AUFTRAEGE = {
     "zappmann_sofa": ("74b4daf0", "zappmann", ("idle", 0), 7, 0, 6, "sofa"),
     "zappmann_starren": ("9570e1da", "zappmann", ("starren", 1), 0, 0, 6, ""),
     "hyaene": ("2beb97f7", "hyaene", ("walk", 7), 0, 0, 0, ""),        # 1243 Gang, Gemini-Chat 20.12. 12:33
-    "schmidt": ("ea954d8d", "schmidt", ("idle", 0), 0, 0, 0, ""),       # 1121 Gang, Gemini-Chat 20.12. 12:40
     "zappmann_aufstehen": ("c7b5f469", "zappmann", ("idle", 0), 29, 0, 6, ""),
 }
 

@@ -441,72 +441,107 @@ def nr_1121():
     x_wie_stand(bogen("schmidt"), "walk")
 
 
-def _schmidt_pantoffel_glaetten(c):
-    """Gemini zeichnet die Pantoffeln als Sandalen mit vielen Umrisslinien; nach dem Palettenabgleich bleiben
-    Löcher und dunkle Sprenkel im Rosa. Unterhalb der Hosensäume: eingeschlossene Löcher und Umrisspixel mit
-    mindestens drei rosa/hautfarbenen Nachbarn werden Pantoffel-Rosa (zwei Durchgänge)."""
-    rosa = np.array((227, 135, 174))
-    haut = np.array((243, 192, 165))
-    um = np.array((38, 43, 68))
-    z = c[SCHMIDT_SCHUH:]
-    from scipy import ndimage
-    voll = ndimage.binary_closing(z[..., 3] > 0, np.ones((3, 3)))
-    loch = ndimage.binary_fill_holes(voll) & (z[..., 3] == 0)
-    z[loch, :3] = rosa
-    z[loch, 3] = 255
-    for _ in range(2):
-        hell = (z[..., 3] > 0) & ((z[..., :3] == rosa).all(-1) | (z[..., :3] == haut).all(-1))
-        p = np.pad(hell, 1)
-        nb = p[:-2, 1:-1].astype(int) + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]
-        dunkel = (z[..., 3] > 0) & (z[..., :3] == um).all(-1) & (nb >= 3)
-        z[dunkel, :3] = rosa
+def _schmidt_farbklassen(c):
+    """Pantoffel-Rosa/Mauve, Haut und helles Hosenbraun in Klon- und Schmidt-Farben (Töne der beiden Paletten
+    weichen leicht voneinander ab, darum nach Farbton statt nach festen Werten)."""
+    r, g, b = (c[..., i].astype(int) for i in range(3))
+    da = c[..., 3] > 0
+    haut = da & (r > 215) & (g > 160)
+    rosa = da & (b > g + 8) & (r > g + 20) & (r >= 120)
+    braun = da & (r > g) & (g > b) & (r >= 75) & ~haut
+    return rosa, haut, braun
+
+
+def _schmidt_pantoffel_vorlage(stand):
+    """Der nahe Pantoffel aus Schmidts Stand (Ferse in Haut, Rosa vorn, Umriss) ohne Hosenpixel, zugeschnitten.
+    Für gekippte Füße nur der rosa Teil mit neuem Umriss: die gekippte Hautferse stand als Zacken ab."""
+    z = stand[194:209, 44:83].copy()
+    rosa, haut, braun = _schmidt_farbklassen(z)
+    nah = ndimage.binary_dilation(rosa | haut, np.ones((3, 3)))
+    z[~((z[..., 3] > 0) & ~braun & nah)] = 0
+    ys, xs = np.where(z[..., 3] > 0)
+    flach = z[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    kipp = flach.copy()
+    kipp[:, :13] = 0
+    rosa, _, _ = _schmidt_farbklassen(kipp)
+    innen = ndimage.binary_fill_holes(ndimage.binary_closing(rosa, np.ones((3, 3))))
+    kipp[~(innen | rosa)] = 0
+    kipp[innen & (kipp[..., 3] == 0)] = (*SCHMIDT_ROSA, 255)
+    kipp[ndimage.binary_dilation(innen, np.ones((3, 3))) & ~innen] = (*SCHMIDT_UMRISS, 255)
+    lab, n = ndimage.label(kipp[..., 3] > 0)
+    groesse = ndimage.sum(kipp[..., 3] > 0, lab, range(1, n + 1))
+    kipp[lab != 1 + int(np.argmax(groesse))] = 0
+    return flach, kipp
+
+
+def _schmidt_pantoffeln(c, vorlagen, fuesse):
+    """Alte Klon-Schuhe unter den Hosensäumen weg, dann je Fuß den Stand-Pantoffel unter die Hose setzen."""
+    from PIL import Image
+    rosa, haut, braun = _schmidt_farbklassen(c)
+    da = c[..., 3] > 0
+    hose = braun | (ndimage.binary_dilation(braun, np.ones((3, 3))) & da & ~rosa & ~haut)
+    for x in range(c.shape[1]):
+        ys = np.where(braun[:, x])[0]
+        saum = ys.max() if len(ys) else SCHMIDT_FUSS - 8
+        hose[max(saum + 2, SCHMIDT_FUSS - 6):, x] = False   # Umrissreste unterhalb des Saums
+    weg = da & ~hose
+    weg[:SCHMIDT_FUSS - 6] = False
+    c[weg] = 0
+    for art, x, y, w in fuesse:
+        v = vorlagen[0] if art == "f" else vorlagen[1]
+        t = v if w == 0 else np.array(Image.fromarray(v).rotate(w, resample=Image.NEAREST, expand=True))
+        th, tw = t.shape[:2]
+        if art == "t":
+            ty, tx = y - th // 2, x - tw // 2
+        else:
+            ty, tx = y + 1 - th, x + 1 - tw
+        for yy, xx in zip(*np.where(t[..., 3] > 0)):
+            if not hose[ty + yy, tx + xx]:
+                c[ty + yy, tx + xx] = t[yy, xx]
+    unten = c[SCHMIDT_FUSS - 10:]                            # abgelöste Krümel der gekippten Vorlage
+    lab, n = ndimage.label(unten[..., 3] > 0)
+    for k, g in enumerate(ndimage.sum(unten[..., 3] > 0, lab, range(1, n + 1)), 1):
+        if g <= 3:
+            unten[lab == k] = 0
 
 
 def nr_91121():
     """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
-    den dunklen fast ganz. Beine und Pantoffeln aus Sebastians Gemini-Chat-GIF (20.12. 12:40), Oberkörper mit Mappe
-    aus dem Stand wie beim Klon (im GIF wandert die Mappe zwischen vorn und hinten). Das GIF wiederholt sich nach
-    17 Bildern (Bild 20 ≈ Bild 3). Läuft nach nr_1121."""
-    from stufe_c_finale import _d5_bilder
+    den dunklen fast ganz. Beine aus dem abgenommenen Klon-Gang (Klon = Schmidt mit Tasse, Beine im Stand 6 px
+    weiter rechts), Oberkörper mit Mappe aus Schmidts Stand. Die Klon-Schuhe passten nicht zu Schmidt, und
+    Sebastians Gemini-GIF (20.12. 12:40) lief unsauber (Kritzel in der Hose, Pantoffel je Bild anders):
+    in jedes Bild kommt der echte Pantoffel aus dem Stand, flach oder gekippt (SCHMIDT_FUESSE).
+    Läuft nach nr_1121 und nach den Klon-Korrekturen."""
     b = bogen("schmidt")
+    k = bogen("klon")
     stand = b.get("idle", 0)
-    gif_bilder = _d5_bilder("schmidt", "r4_schmidt", range(3, 20), mindest=3)
-    neu = []
-    for g in gif_bilder:
+    vorlagen = _schmidt_pantoffel_vorlage(stand)
+    for i in range(b.anim("walk")["bilder"]):
         c = stand.copy()
-        c[SCHMIDT_HOSE:] = g[SCHMIDT_HOSE:]
-        oben = slice(SCHMIDT_HOSE - 8, SCHMIDT_HOSE)   # Beinansatz: wo der Stand dort leer ist, das GIF-Bein
-        hose = np.zeros(c[oben, :, 3].shape, bool)
-        for rgb in SCHMIDT_HOSENFARBEN:
-            hose |= (g[oben, :, :3] == rgb).all(-1)
-        frei = (c[oben, :, 3] == 0) & (g[oben, :, 3] > 0) & hose
-        unter = g[SCHMIDT_HOSE, :, 3] > 0            # nur, was nach unten am Bein hängt (sonst Sakko-Krümel)
-        for zy in range(frei.shape[0] - 1, -1, -1):
-            frei[zy] &= unter | np.roll(unter, 1) | np.roll(unter, -1)
-            unter = frei[zy] | ((c[SCHMIDT_HOSE - 8 + zy, :, 3] > 0) & unter)
-        c[oben][frei] = g[oben][frei]
-        unten = c[SCHMIDT_HOSE:]
-        for alt, neu_f in SCHMIDT_BEIN_FARBEN:
-            unten[(unten[..., 3] > 0) & (unten[..., :3] == alt).all(-1), :3] = neu_f
-        _schmidt_pantoffel_glaetten(c)
-        neu.append(c)
-    a = b.anim("walk")
-    alt_n = a["bilder"]
-    anhaengen(b, "walk", neu)
-    leer = np.zeros_like(neu[0])
-    for i in range(alt_n + len(neu)):
-        b.put("walk", i, neu[i] if i < len(neu) else leer)
-    a["bilder"] = len(neu)
+        c[SCHMIDT_HOSE:] = 0
+        beine = k.get("walk", i)[SCHMIDT_HOSE:, KLON_DX:KLON_DX + b.W]
+        c[SCHMIDT_HOSE:, :beine.shape[1]] = beine
+        _schmidt_pantoffeln(c, vorlagen, SCHMIDT_FUESSE[i])
+        b.put("walk", i, c)
 
 
-SCHMIDT_HOSENFARBEN = ((138, 95, 60), (141, 97, 61), (121, 80, 50), (100, 57, 44), (136, 92, 58), (126, 84, 52),
-                       (109, 64, 48))
-SCHMIDT_SCHUH = 192  # ungefähr ab hier Pantoffeln
-SCHMIDT_HOSE = 130   # ab hier Beine aus dem GIF, darüber Sakko, Mappe und Hosenbund aus dem Stand
-# Die Palette zieht Gemini-Töne an den Beinen auf fremde Standfarben: Pantoffel-Mauve (Lippen) → Pantoffel-Rosa,
-# Mappen-Grün und Oliv im Schatten → Hosenbraun, Hemd-Grau → Haut
-SCHMIDT_BEIN_FARBEN = (((189, 127, 138), (227, 135, 174)), ((116, 106, 66), (109, 64, 48)),
-                       ((35, 43, 34), (28, 17, 14)), ((58, 99, 72), (100, 57, 44)), ((155, 185, 184), (243, 192, 165)))
+SCHMIDT_HOSE = 126   # erste Zeile unter Sakko und Mappe
+KLON_DX = 6          # Klon-Beine stehen 6 px weiter rechts als Schmidts
+SCHMIDT_FUSS = 183   # ab hier Schuhe
+SCHMIDT_ROSA = (227, 135, 174)
+SCHMIDT_UMRISS = (38, 43, 68)
+# Je Bild die Füße des Klon-Gangs: ("f", Spitze x, Sohle y, 0) flach aufgesetzt; ("t", Mitte x, Mitte y, Winkel)
+# gekippt (positiv = Spitze hoch). 5 und 6 von Hand: dort liegen die Klon-Schuhe übereinander.
+SCHMIDT_FUESSE = (
+    (("f", 57, 208, 0), ("t", 87, 196, 16)),
+    (("f", 51, 208, 0), ("f", 101, 207, 0)),
+    (("t", 33, 196, -32), ("f", 94, 208, 0)),
+    (("t", 36, 194, -48), ("f", 89, 208, 0)),
+    (("t", 41, 194, -48), ("f", 83, 208, 0)),
+    (("t", 50, 190, -35), ("f", 74, 208, 0)),
+    (("f", 62, 208, 0), ("g", 80, 206, 0)),
+    (("f", 60, 208, 0), ("f", 99, 205, 0)),
+)
 
 
 def nr_1122():
