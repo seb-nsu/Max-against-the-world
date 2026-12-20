@@ -53,8 +53,6 @@ FEST = {
     ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
                           "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
                           "Pantoffeln nicht sauber"),
-    ("schmidt", "walk"): (88, "Seitengang wie Opa (20.12.2026, tools/lauf_rig/seitengang.py): 4 × schritt 22 = 88 px je "
-                              "Zyklus, 16 × 46 ms ≈ walk_speed 120"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),

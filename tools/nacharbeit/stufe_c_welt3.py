@@ -441,14 +441,99 @@ def nr_1121():
     x_wie_stand(bogen("schmidt"), "walk")
 
 
+def _schmidt_magenta_rand_weg(c):
+    """Magenta-Saum des GIF-Hintergrunds am Außenrand schälen (höchstens 3 Lagen). Pantoffel-Rosa bleibt: Saum hat
+    kaum Grün (g < 0,55 r), Rosa und Mauve liegen darüber."""
+    for _ in range(3):
+        r, g, b = (c[..., k].astype(int) for k in range(3))
+        m = c[..., 3] > 0
+        rand = m & ndimage.binary_dilation(~m, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
+        weg = rand & (g < 0.55 * r) & (b > 0.55 * r) & (r > 90)
+        if not weg.any():
+            break
+        c[weg] = 0
+
+
+def _schmidt_entsprenkeln(c, ab):
+    """Einzelne Fremdpixel in den Pantoffeln (weniger als zwei gleiche Nachbarn) bekommen die häufigste Farbe ihrer
+    Nachbarn, wenn die mindestens dreimal vorkommt."""
+    from collections import Counter
+    alt = c.copy()
+    for y in range(ab, c.shape[0] - 1):
+        for x in range(1, c.shape[1] - 1):
+            if alt[y, x, 3] == 0:
+                continue
+            nb = [tuple(alt[y + dy, x + dx]) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+            if sum(n == tuple(alt[y, x]) for n in nb) >= 2:
+                continue
+            farbig = [n for n in nb if n[3] > 0]
+            if len(farbig) >= 6:
+                best, anz = Counter(farbig).most_common(1)[0]
+                if anz >= 3:
+                    c[y, x] = best
+
+
+def _schmidt_loecher_zu(c):
+    """Unterhalb des Sakkos: eingeschlossene Löcher bis 3 px mit der häufigsten Nachbarfarbe füllen, Krümel unter 4 px weg."""
+    from collections import Counter
+    m = c[..., 3] > 0
+    loch = ndimage.binary_fill_holes(m) & ~m
+    loch[:SCHMIDT_HOSE - 8] = False
+    lab, n = ndimage.label(loch)
+    for k, gr in enumerate(ndimage.sum(loch, lab, range(1, n + 1)), 1):
+        if gr > 3:                                   # größere Lücken (zwischen den Beinen) sind gezeichnet
+            loch[lab == k] = False
+    for y, x in zip(*np.nonzero(loch)):
+        nb = [tuple(c[yy, xx]) for yy in (y - 1, y, y + 1) for xx in (x - 1, x, x + 1)
+              if 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1] and c[yy, xx, 3] > 0]
+        if nb:
+            c[y, x] = Counter(nb).most_common(1)[0][0]
+    z = c[SCHMIDT_HOSE:]
+    lab, n = ndimage.label(z[..., 3] > 0, np.ones((3, 3)))
+    for k, gr in enumerate(ndimage.sum(z[..., 3] > 0, lab, range(1, n + 1)), 1):
+        if gr < 4:
+            z[lab == k] = 0
+
+
 def nr_91121():
     """1121 schmidt walk: Schuhe sprangen (Kontaktschuh 3 → 4 um 10 statt 7 px), in 5 deckte der helle Pantoffel
-    den dunklen fast ganz. Klon-Beine, Teile-Rig und Sebastians Gemini-GIF brachten fremde Hosen und Pantoffeln mit
-    (Sebastian 20.12.: „nicht sauber“). Jetzt wie Opas Seitengang aus tools/lauf_rig/seitengang.py: Rumpf, Mappe
-    und Pantoffel sind Pixel aus Schmidts Stand, die Hose trägt das Stoffmuster des Stands („textur“), die Füße
-    stehen fest. 16 Bilder à 46 ms, 88 px je Doppelschritt ≈ walk_speed 120. Läuft nach nr_1121."""
-    from stufe_c import seitengang
-    seitengang("schmidt")
+    den dunklen fast ganz. Beine und Pantoffeln aus Sebastians Gemini-Chat-GIF (20.12. 12:40) so, wie das GIF sie
+    zeichnet (Sebastian 13:38: „so schöne GIF mit Hose und Pantoffeln“): kein Umfärben auf die Stand-Palette, nur
+    Magenta-Saum weg, Sprenkel in den Pantoffeln glätten, Kontur wie der Stand. Oberkörper mit Mappe aus dem Stand
+    (im GIF wandert die Mappe zwischen vorn und hinten). Das GIF wiederholt sich nach 17 Bildern. Läuft nach nr_1121."""
+    b = bogen("schmidt")
+    stand = b.get("idle", 0)
+    rf = gif.randfarbe(stand)
+    q = gif.streifen("r4_schmidt", b.W)
+    neu = []
+    for i in range(3, 20):
+        g = q[i].copy()
+        _schmidt_magenta_rand_weg(g)
+        g = gif.kleinteile_weg(g, 4)
+        _schmidt_entsprenkeln(g, 178)
+        g = gif.saum(g, rf, np.ones(g.shape[:2], bool))
+        c = stand.copy()
+        c[SCHMIDT_HOSE:] = g[SCHMIDT_HOSE:]
+        oben = slice(SCHMIDT_HOSE - 8, SCHMIDT_HOSE)   # Beinansatz: wo der Stand leer ist, das GIF-Bein
+        r, gg, bl = (g[oben][..., k].astype(int) for k in range(3))
+        frei = (c[oben][..., 3] == 0) & (g[oben][..., 3] > 0) & (r > gg) & (gg > bl) & (r < 200)
+        unter = g[SCHMIDT_HOSE, :, 3] > 0            # nur, was nach unten am Bein hängt (sonst Sakko-Krümel)
+        for zy in range(frei.shape[0] - 1, -1, -1):
+            frei[zy] &= unter | np.roll(unter, 1) | np.roll(unter, -1)
+            unter = frei[zy] | ((c[SCHMIDT_HOSE - 8 + zy, :, 3] > 0) & unter)
+        c[oben][frei] = g[oben][frei]
+        _schmidt_loecher_zu(c)
+        neu.append(c)
+    a = b.anim("walk")
+    alt_n = a["bilder"]
+    anhaengen(b, "walk", neu)
+    leer = np.zeros_like(neu[0])
+    for i in range(alt_n + len(neu)):
+        b.put("walk", i, neu[i] if i < len(neu) else leer)
+    a["bilder"] = len(neu)
+
+
+SCHMIDT_HOSE = 130   # ab hier Beine aus dem GIF, darüber Sakko, Mappe und Hosenbund aus dem Stand
 
 
 def nr_1122():
