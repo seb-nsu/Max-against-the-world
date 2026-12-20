@@ -176,13 +176,14 @@ def nr_90163():
 def nr_90164():
     """tourist: Wange/Hals und Gewand gingen ineinander über. Die rosa Haut direkt über dem Gewand (2 px, unter dem
     Kinn) wird Halsschatten, eine Stufe dunkler."""
-    from scipy import ndimage
     gewand, gesicht, schatten = (228, 59, 68), (246, 117, 122), (212, 90, 98)
-    unten = np.zeros((5, 1), bool)
-    unten[3:] = True        # Gewand liegt 1–2 px darunter
 
     def f(c):
-        m = _farbe_ist(c, gesicht) & ndimage.binary_dilation(_farbe_ist(c, gewand), structure=unten)
+        g = _farbe_ist(c, gewand)
+        unten = np.zeros_like(g)
+        for k in (2, 3):            # zwischen Haut und Gewand liegt die Konturzeile
+            unten[:-k] |= g[k:]
+        m = _farbe_ist(c, gesicht) & unten
         c[m, :3] = schatten
         return c
     _alle_bilder("tourist", f)
