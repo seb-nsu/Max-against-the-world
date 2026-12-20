@@ -40,9 +40,10 @@ def _maske(rgb, bg):
     return m
 
 
-def umrechnen(roh, ref, pal, bezug_bild=0):
+def umrechnen(roh, ref, pal, bezug_bild=0, suche=True):
     """roh: Liste RGB-Bilder (GIF). ref: Bezugszelle RGBA (Stand). bezug_bild: das GIF-Bild, das dem Stand am
-    ehesten gleicht (Maßstab und Lage werden daran bestimmt). Gibt Liste RGBA-Zellen zurück."""
+    ehesten gleicht (Maßstab und Lage werden daran bestimmt). suche=False: Maßstab nur aus der Höhe, nur die Lage
+    nach IoU. Gibt Liste RGBA-Zellen zurück."""
     bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
     ms = [_maske(f, bg) for f in roh]
     ys, xs = np.nonzero(np.any(ms, 0))
@@ -53,7 +54,7 @@ def umrechnen(roh, ref, pal, bezug_bild=0):
     ry = np.nonzero(ref_a.any(1))[0]
     s0 = (ry.max() - ry.min() + 1) / (y0.max() - y0.min() + 1)
     best = None
-    for s in s0 * np.linspace(0.94, 1.06, 13):
+    for s in s0 * (np.linspace(0.94, 1.06, 13) if suche else np.array([1.0])):
         _, m = ge.verkleinern(r0, m0b, rahmen, s)
         iou, dy, dx = ge._iou_lage(m, ref_a)
         if best is None or iou > best[0]:

@@ -1,7 +1,7 @@
 {
  "bild": [
-  158,
-  203
+  174,
+  211
  ],
  "animationen": {
   "idle": {
@@ -66,25 +66,10 @@
    ]
   },
   "rad_drehen": {
-   "von": 11,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
-   ]
+   "von": 60,
+   "bilder": 30,
+   "ms": 100,
+   "schleife": false
   },
   "blister": {
    "von": 14,
@@ -213,25 +198,10 @@
    ]
   },
   "praesentieren": {
-   "von": 29,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
-   ]
+   "von": 90,
+   "bilder": 30,
+   "ms": 100,
+   "schleife": false
   },
   "ruhe_gemalt": {
    "von": 32,

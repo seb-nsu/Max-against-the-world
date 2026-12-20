@@ -1,0 +1,189 @@
+"""GIF-Paket 4 (Liste Nr. 34–44 aus gif-vorlagen-2026-12-20/liste.md): Bewegungen aus Sebastians Gemini-Chat-GIFs
+vom 20.12.2026, mit gif4_quellen.py eingepasst (Quellen g4_<name>.png, Zellen oben und seitlich erweitert).
+
+Wird von stufe_c.py geladen. Farben wie im GIF (Palette des ganzen Bogens, kein Umfärben auf den Stand); hier nur
+Magenta-Saum schälen, Krümel weg und den Außenrand in der Konturfarbe des Stands. Ragt die Bewegung über die alte Zelle
+(Zirkel, Stake, fliegender Geist, Gerds Ausfallschritt), wird der Bogen oben bzw. beidseits gleich weit erweitert.
+Nummern nr_94<Listennummer>; die Bilder laufen im GIF-Takt (100 ms), Rückwege über „folge“ ohne neue Zellen.
+"""
+import numpy as np
+from PIL import Image
+
+import gif_einpassen as gif  # noqa: E402
+import gemini_einpassen as ge  # noqa: E402
+from gif4_quellen import AUFTRAEGE, OBEN, SEITE
+from stufe_c import bogen, anhaengen, umfaerben
+from stufe_c_finale import _hoeher
+from stufe_c_welt3 import breiter, _schmidt_magenta_rand_weg
+
+TEXTUR_MAX = 16384
+
+
+def _umbrechen(b):
+    """Breiter Bogen über der Texturgrenze (16384 px): weniger Spalten, mehr Zeilen; die Bildnummern bleiben."""
+    sp = TEXTUR_MAX // b.W
+    if b.sp <= sp:
+        return
+    n = b.sp * (b.im.shape[0] // b.H)
+    zellen = [b.im[(k // b.sp) * b.H:(k // b.sp + 1) * b.H, (k % b.sp) * b.W:(k % b.sp + 1) * b.W] for k in range(n)]
+    n = min(n, max(v["von"] + v["bilder"] for v in b.d["animationen"].values()))
+    neu = np.zeros((-(-n // sp) * b.H, sp * b.W, 4), np.uint8)
+    for k in range(n):
+        neu[(k // sp) * b.H:(k // sp + 1) * b.H, (k % sp) * b.W:(k % sp + 1) * b.W] = zellen[k]
+    b.im, b.orig, b.sp = neu, np.zeros_like(neu), sp
+    b.d["spalten"] = sp
+
+
+_ALT = {}   # Zellgröße des Bogens vor der ersten Erweiterung durch dieses Paket (Bezug der Quellen)
+
+
+def _quelle(name):
+    datei, fid, bezug, bb, vor = AUFTRAEGE[name]
+    b = bogen(fid)
+    _ALT.setdefault(fid, (b.W, b.H))
+    w0, h0 = _ALT[fid]
+    q = np.asarray(Image.open(ge.ZIEL / f"g4_{name}.png"))
+    qw = w0 + 2 * SEITE
+    return [q[:, i * qw:(i + 1) * qw] for i in range(q.shape[1] // qw)], w0, h0
+
+
+def _bilder(name, nummern, mindest=6, magenta=True):
+    """GIF-Bilder bereinigen; der Bogen wächst, falls die gewählten Bilder über die Zelle ragen."""
+    fid = AUFTRAEGE[name][1]
+    b = bogen(fid)
+    q, w0, h0 = _quelle(name)
+    sel = [q[i] for i in nummern]
+    a = np.any([c[..., 3] > 0 for c in sel], 0)
+    ys, xs = np.nonzero(a)
+    oben = max(0, OBEN - int(ys.min()))
+    seite = max(0, SEITE - int(xs.min()), int(xs.max()) - (SEITE + w0 - 1))
+    if b.H < h0 + oben:
+        _hoeher(b, h0 + oben - b.H)
+    if b.W < w0 + 2 * seite:
+        breiter(b, w0 + 2 * seite + (w0 + 2 * seite - b.W) % 2)
+        _umbrechen(b)
+    links = SEITE - (b.W - w0) // 2
+    rf = gif.randfarbe(b.get("idle", 0))
+    aus = []
+    for c in sel:
+        c = c[OBEN - (b.H - h0):, links:links + b.W].copy()
+        _schmidt_magenta_rand_weg(c)
+        c = gif.kleinteile_weg(c, mindest)
+        c = _fremd_weg(c, magenta)
+        aus.append(gif.saum(c, rf, np.ones(c.shape[:2], bool)))
+    return aus
+
+
+ROT_SAUM = (162, 38, 51)   # Magenta-Mischpixel landen in der Bogenpalette als dieses Rot (Schienbein, Finger)
+
+
+def _fremd_weg(c, magenta=True, runden=6):
+    """Fremdpixel aus dem GIF-Hintergrund: das Saum-Rot und (wo die Figur kein Lila trägt) rosa-lila Pixel bekommen die
+    häufigste Farbe ihrer übrigen Nachbarn."""
+    a = c[..., 3] > 0
+    r, g, b = (c[..., k].astype(int) for k in range(3))
+    weg = a & (c[..., :3] == ROT_SAUM).all(-1)
+    if magenta:
+        weg |= a & (r > 1.5 * g) & (b > 1.2 * g) & (r > 80)
+    for _ in range(runden):
+        if not weg.any():
+            break
+        for y, x in zip(*np.nonzero(weg)):
+            nb = [tuple(c[yy, xx, :3]) for yy in range(max(0, y - 1), min(c.shape[0], y + 2))
+                  for xx in range(max(0, x - 1), min(c.shape[1], x + 2)) if c[yy, xx, 3] > 0 and not weg[yy, xx]]
+            if nb:
+                c[y, x, :3] = max(set(nb), key=nb.count)
+                weg[y, x] = False
+    return c
+
+
+def _ersetzen(b, an, neu, folge=None, ms=100):
+    """Bewegung besteht danach genau aus den neuen Bildern (alte Zellen leer)."""
+    a = b.anim(an)
+    alt_n = a["bilder"]
+    anhaengen(b, an, neu)
+    leer = np.zeros_like(neu[0])
+    for i in range(alt_n + len(neu)):
+        b.put(an, i, neu[i] if i < len(neu) else leer)
+    a["bilder"] = len(neu)
+    a["ms"] = ms
+    a.pop("folge", None)
+    if folge is not None:
+        a["folge"] = list(folge)
+
+
+def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None):
+    fid = AUFTRAEGE[name][1]
+    bilder = _bilder(name, nummern, magenta=magenta)
+    if farben:
+        bilder = [umfaerben(c, farben) for c in bilder]
+    _ersetzen(bogen(fid), an, bilder, folge, ms)
+
+
+def nr_94034():
+    """34 archimedes zirkel: vorher 4 Posen, das Bücken ruckte. GIF: bückt sich (0–9), setzt den Zirkel auf und zieht
+    den Kreis (10–29); danach richtet er sich über dieselben Bilder rückwärts wieder auf."""
+    _einbauen("archimedes_zirkel", "zirkel", range(30), list(range(30)) + list(range(12, -1, -1)))
+
+
+def nr_94035():
+    """35 beamter_2 stempeln: vorher 5 Posen mit großem Armweg. GIF: Stempel hoch, kräftig auf das Blatt, hochheben,
+    draufpusten. Der Tisch aus dem GIF und die Pustewolke sind entfernt (gif4_quellen.py). Ab Bild 15 ist der Stempel
+    wieder oben; der Abdruck auf dem (entfernten) Blatt bliebe sonst frei in der Luft stehen."""
+    b = bogen("beamter_2")
+    bilder = _bilder("beamter_stempeln", range(30))
+    bilder = bilder[:15] + [gif.kleinteile_weg(c, 400) for c in bilder[15:]]
+    _ersetzen(b, "stempeln", bilder)
+
+
+def nr_94036():
+    """36 deckert seitschritt: vorher 2 Posen, das Bein sprang. GIF: Schritt nach vorn und zurück (Bilder 4–25)."""
+    _einbauen("deckert_seitschritt", "seitschritt", range(4, 26))
+
+
+def nr_94037():
+    """37 dr_werbepause handy_nehmen: vorher 3 Posen. GIF (gespiegelt): Schild unter den Arm, Handy aus der Tasche,
+    draufschauen, überrascht zurück. Bilder 13–17 sind im GIF verwischt (zwei Posen übereinander) und fehlen. Am Ende
+    hält er das Handy kurz und nimmt über die ersten Bilder rückwärts das Schild wieder hoch (gibt das Handy zurück)."""
+    nummern = list(range(13)) + list(range(18, 30))
+    vor = list(range(len(nummern)))
+    _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)))
+
+
+def nr_94038():
+    """38 dr_werbepause gestank_flucht: vorher 2 Posen. GIF (gespiegelt): hält sich die Nase, dreht sich weg und
+    rennt los (Bilder 0–21); danach läuft er mit dem Renn-Gang nach rechts aus dem Bild (welt_4.gd)."""
+    _einbauen("werbepause_gestank", "gestank_flucht", range(22))
+
+
+def nr_94039():
+    """39 erzaehler drehbuch_zurueck: vorher 3 Posen Hocke->Stand. GIF: blättert in der Hocke im Drehbuch, klappt es zu,
+    klemmt es unter den Arm und richtet sich auf (Bilder 2–29)."""
+    _einbauen("erzaehler_drehbuch", "drehbuch_zurueck", range(2, 30))
+
+
+def nr_94040():
+    """40 faehrmann staken: vorher 3 Posen, großer Weg. GIF: setzt die Stange schräg an, stemmt sich dagegen und
+    richtet sich wieder auf (alle 30 Bilder). Der Kittel kam im GIF in der Bogenpalette braun statt orange heraus (der
+    Stand hat nur sechs Farben): je eine Stufe heller wie im Stand, sonst sprang die Farbe am Anfang und Ende."""
+    _einbauen("faehrmann_staken", "staken", range(30), farben=FAEHRMANN_FARBEN)
+
+
+FAEHRMANN_FARBEN = {(184, 111, 80): (215, 118, 67), (116, 79, 63): (184, 111, 80), (110, 66, 48): (62, 39, 49)}
+
+
+def nr_94041():
+    """41 geist fliehen: vorher 3 Posen, der Wechsel in den Flug sprang. GIF: reißt die Arme hoch, dreht sich und fliegt
+    mit langem Laken davon (Bilder 0–24; danach steht er im GIF wieder ruhig)."""
+    _einbauen("geist_fliehen", "fliehen", range(25))
+
+
+def nr_94042():
+    """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
+    Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
+    _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False)   # Gerds Sakko ist lila
+
+
+def nr_94043():
+    """43 gerd_glueck praesentieren: vorher 3 Posen. GIF: Schritt vor, offene Hand, Verbeugung, zurück (alle 30)."""
+    _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False)
