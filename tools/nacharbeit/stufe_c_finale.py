@@ -6,6 +6,7 @@ import numpy as np
 
 from scipy import ndimage
 
+import gif_einpassen as gif  # noqa: E402
 from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
                            gemini_bild, rig_gang)
@@ -309,3 +310,70 @@ def nr_90025():
     g[:44, 40:100] = st[:44, 40:100]  # Kopf (der Stab rechts davon bleibt aus der Gemini-Pose)
     (k,) = anhaengen(b, "kuchenteller", [g])
     b.anim("kuchenteller")["folge"] = [0, k, k, k, 1, 1, 1, 1, 1, k, k, 0, 0]
+
+
+# ---------------------------------------------------------------- D5 (ChatGPT-Rückmeldung 12.2–12.4, 20.12.)
+# Bewegungen aus Sebastians Gemini-Chat-GIFs (Projektordner d5-gif-vorlagen-2026-12-20/gifs/), mit
+# gif_einpassen.py auf die Zellgröße gebracht (Maßstab über den Stand, IoU 0,93–0,96). Hier bewegt sich die
+# ganze Figur, deshalb ganze GIF-Bilder (Palette der Figur), Außenrand in der Konturfarbe des Stands.
+
+
+def _d5_bilder(fid, quelle_name, nummern, bezug=("idle", 0), mindest=6, farben_aus=()):
+    """GIF-Zellen bereinigen. Farben nur aus dem Stand und den alten Bildern der Bewegung (farben_aus), damit
+    der Magenta-Saum des GIFs nicht als Rot oder Pink in der Figur landet."""
+    b = bogen(fid)
+    rf = gif.randfarbe(b.get(*bezug))
+    q = gif.streifen(quelle_name, b.W)
+    vorl = [b.get(*bezug)] + [b.get(an, i) for an, i in farben_aus]
+    pal = np.unique(np.concatenate([v[v[..., 3] > 0][:, :3] for v in vorl]), axis=0).astype(int)
+    aus = []
+    for i in nummern:
+        c = q[i].copy()
+        r, g, bl = (c[..., k].astype(int) for k in range(3))
+        c[(r > 190) & (bl > 150) & (g < 150)] = 0          # Magenta-Reste aus dem GIF-Hintergrund
+        m = c[..., 3] > 0
+        px = c[m][:, :3].astype(int)
+        nah = np.argmin(((px[:, None, :] - pal[None]) ** 2).sum(-1), 1)
+        c[m, :3] = pal[nah]
+        c = gif.kleinteile_weg(c, mindest)
+        aus.append(gif.saum(c, rf, np.ones(c.shape[:2], bool)))
+    return aus
+
+
+def nr_90031():
+    """D5 Zappmann aufstehen (welt_4.gd, vom Sofa): vorher 3 Zwischenbilder. Jetzt sitzt er (altes Bild 1),
+    steckt die Fernbedienung ins Holster, Hände auf die Knie, drückt sich hoch, zupft das Sakko, öffnet die Arme
+    (GIF-Bilder 6–22; 0–5 sind im GIF am linken Rand abgeschnitten), am Ende das alte Bild 0."""
+    b = bogen("zappmann")
+    neu = anhaengen(b, "aufstehen", _d5_bilder("zappmann", "d5_zappmann_aufstehen", range(6, 23),
+                                                      farben_aus=[("aufstehen", i) for i in range(5)]))
+    a = b.anim("aufstehen")
+    a["ms"] = 100
+    a["folge"] = [1, 1, 1] + list(neu) + [0, 0]
+
+
+def nr_90032():
+    """D5 Max teig_gesicht (FI_RAET_NAR_0350, halten_mit 2,5 s): vorher nur Stand → Teigbild. Den Schwall zeigt
+    der Effekt effekt_teig, deshalb ab GIF-Bild 9: Arme fliegen hoch, Teig spritzt ab, Arme sinken, Teig tropft
+    (bis Bild 29, das letzte bleibt bis zum Ende der 2,5 s stehen)."""
+    b = bogen("max")
+    neu = anhaengen(b, "teig_gesicht", _d5_bilder("max", "d5_max_teig", range(9, 30), mindest=4,
+                                                        farben_aus=[("teig_gesicht", 1)]))
+    a = b.anim("teig_gesicht")
+    a["ms"] = 110
+    a["folge"] = [0] + list(neu)
+
+
+def nr_90033():
+    """D5 Pixel vom_schrank_fallen (finale.gd _pixel_faellt): vorher 4 Bilder. Jetzt Schreck, Pfoten rudern
+    (0,8 s, noch oben), Fall mit gespreizten Beinen, Aufprall und Liegen. Die Bewegung nach unten macht
+    finale.gd erst nach dem Rudern (Tween mit Wartezeit)."""
+    b = bogen("pixel")
+    # GIF 3–7 (Rudern) zeichnet Gemini mit Bewegungsbögen und vier bis sechs verwischten Vorderpfoten: weg.
+    # Stattdessen rudern die Pfoten über GIF 1 und 2 im Wechsel, dann Fall (8–13) und Landen (14–22).
+    bilder = _d5_bilder("pixel", "d5_pixel_sturz", [0, 1, 2] + list(range(8, 23)), bezug=("vom_schrank_fallen", 0),
+                        farben_aus=[("vom_schrank_fallen", i) for i in range(1, 4)] + [("idle", 0)])
+    neu = anhaengen(b, "vom_schrank_fallen", bilder)
+    a = b.anim("vom_schrank_fallen")
+    a["ms"] = 100
+    a["folge"] = [neu[0], neu[0], neu[1], neu[2], neu[1], neu[2], neu[1], neu[2]] + list(neu[3:])

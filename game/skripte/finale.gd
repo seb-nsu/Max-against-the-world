@@ -1129,7 +1129,8 @@ func _pixel_faellt() -> void:
 		return
 	p.geste("vom_schrank_fallen", false)
 	var tw := p.create_tween()
-	tw.tween_property(p, "position", PIXEL_TEPPICH, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(
+	tw.tween_interval(0.8)  # erste 8 Bilder: Schreck und Rudern noch oben auf dem Schrank
+	tw.tween_property(p, "position", PIXEL_TEPPICH, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(
 		Tween.EASE_IN
 	)
 	await tw.finished
