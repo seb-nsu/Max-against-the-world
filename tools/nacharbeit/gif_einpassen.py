@@ -40,10 +40,18 @@ def _maske(rgb, bg):
     return m
 
 
-def umrechnen(roh, ref, pal, bezug_bild=0, suche=True):
+def linien_maske(f, m0, abstand=35, hell=110):
+    """Innenlinien und Falten im GIF (volle Größe): Pixel deutlich dunkler als ihre 7×7-Umgebung, innerhalb der
+    Figur. Beim Verkleinern gehen sie sonst im Mittel der Fläche unter (Pulli als Einheitsfläche, Sebastian 20.12.)."""
+    lum = f[..., :3].astype(np.float32) @ np.array([0.3, 0.59, 0.11], np.float32)
+    return m0 & (lum < ndimage.uniform_filter(lum, 7) - abstand) & (lum < hell)
+
+
+def umrechnen(roh, ref, pal, bezug_bild=0, suche=True, linien=None):
     """roh: Liste RGB-Bilder (GIF). ref: Bezugszelle RGBA (Stand). bezug_bild: das GIF-Bild, das dem Stand am
     ehesten gleicht (Maßstab und Lage werden daran bestimmt). suche=False: Maßstab nur aus der Höhe, nur die Lage
-    nach IoU. Gibt Liste RGBA-Zellen zurück."""
+    nach IoU. linien: Farbe, in der die Innenlinien des GIFs nach dem Verkleinern nachgezogen werden (Anteil der
+    Linienpixel je Zielpixel ab 0,3). Gibt Liste RGBA-Zellen zurück."""
     bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
     ms = [_maske(f, bg) for f in roh]
     ys, xs = np.nonzero(np.any(ms, 0))
@@ -67,6 +75,11 @@ def umrechnen(roh, ref, pal, bezug_bild=0, suche=True):
         k = np.zeros((*m.shape, 4), np.uint8)
         k[..., :3] = figur.auf_palette(farben, pal)
         k[..., 3] = m * 255
+        if linien is not None:
+            x0r, y0r, x1r, y1r = rahmen
+            lm = linien_maske(f, m0)[y0r:y1r, x0r:x1r].astype(np.uint8) * 255
+            anteil = np.asarray(Image.fromarray(lm).resize((m.shape[1], m.shape[0]), Image.BOX)) / 255.0
+            k[(anteil >= 0.3) & m, :3] = linien
         k = figur.glaetten(k)
         z = np.zeros_like(ref)
         for yy in range(k.shape[0]):

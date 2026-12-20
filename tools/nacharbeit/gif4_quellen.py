@@ -3,10 +3,12 @@
 
 Wie gif3_quellen.py aus Paket 3: Maßstab und Lage aus dem GIF-Bild, das dem Stand gleicht (alle Bilder gleich), Maske
 vor dem Verkleinern um eine Lage geschält (kein Magenta in der Kontur), Farben in der Palette des ganzen Bogens (kein
-Umfärben auf den Stand), Boden: tiefster Punkt über alle Bilder auf der Zellunterkante. Dazu je GIF:
+Umfärben auf den Stand), Boden: tiefster Punkt über alle Bilder auf dem tiefsten Punkt des Stands. Dazu je GIF:
 - spiegeln: Dr. Werbepause schaut im Spiel nach links, im GIF nach rechts.
 - tisch: Der Beamte stempelt im GIF auf einen Tisch; der Tisch (in Bild 0 alles außer der Figur) wird in allen Bildern
   zu Hintergrund, soweit er wie in Bild 0 aussieht (der Stempel darauf bleibt), im Raum steht er schon.
+- Innenlinien und Falten des GIFs werden nach dem Verkleinern in der Konturfarbe des Stands nachgezogen (Sebastian
+  20.12.: sonst werden Stoffe zur Einheitsfläche).
 - schein: Lichtschein (Handy) und Pustewolke (Stempel) sind halb durchsichtig über Magenta, also Rosa-Lila mit wenig
   Grün; sie werden Hintergrund.
 
@@ -146,11 +148,16 @@ def main():
                 f[_schein(f)] = bg
         ref = erweitert(zelle_basis(fid, *bezug), OBEN, SEITE)
         print(name, end=": ")
-        z = np.stack(gif.umrechnen(roh, ref, palette_basis(fid), bb, suche=name not in NUR_HOEHE))
+        z = np.stack(gif.umrechnen(roh, ref, palette_basis(fid), bb, suche=name not in NUR_HOEHE,
+                                   linien=gif.randfarbe(ref)))
+        # Boden: tiefster Punkt über alle Bilder auf den tiefsten Punkt des Stands (Deckert steht 8 px über der
+        # Zellunterkante; auf die Kante gesetzt sank er beim Seitschritt ein)
         unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
-        dy = ref.shape[0] - 1 - unten
+        dy = int(np.nonzero((ref[..., 3] > 0).any(1))[0].max()) - unten
         if dy > 0:
             z = np.concatenate([np.zeros_like(z[:, :dy]), z[:, :-dy]], 1)
+        elif dy < 0:
+            z = np.concatenate([z[:, -dy:], np.zeros_like(z[:, :-dy])], 1)
         Image.fromarray(np.concatenate(list(z), 1)).save(ge.ZIEL / f"g4_{name}.png")
     gif._maske = _maske_alt
 

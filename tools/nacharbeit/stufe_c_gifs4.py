@@ -110,6 +110,19 @@ def _ersetzen(b, an, neu, folge=None, ms=100):
     a.pop("folge", None)
     if folge is not None:
         a["folge"] = list(folge)
+    _zeilen_kuerzen(b)
+
+
+def _zeilen_kuerzen(b):
+    """Leere Zeilen am Bogenende weg: cq_figur.gd rechnet die Zeilenzahl aus der höchsten Bildnummer; eine
+    überzählige Zeile (anhaengen() lässt beim Umzug der Bewegung eine stehen) verzerrt die Bildhöhe (Beamter im
+    Startbüro doppelt hoch, Bildschirmtest 20.12.)."""
+    gesamt = max(v["von"] + v["bilder"] for v in b.d["animationen"].values())
+    zeilen = -(-gesamt // b.sp)
+    if b.im.shape[0] > zeilen * b.H:
+        assert not b.im[zeilen * b.H:, ..., 3].any()
+        b.im = b.im[:zeilen * b.H].copy()
+        b.orig = b.orig[:zeilen * b.H].copy()
 
 
 def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None):
@@ -136,9 +149,38 @@ def nr_94035():
     _ersetzen(b, "stempeln", bilder)
 
 
+def _kopf_tausch(bilder, st, zeilen):
+    """Kopf (oberste zeilen Zeilen samt Hut) aus dem Stand auf die GIF-Bilder setzen, ausgerichtet an Oberkante und
+    Gesichtsvorderkante. Gemini zeichnet das Gesicht jünger und ohne Bart (Deckert)."""
+    def lage(c):
+        a = c[..., 3] > 0
+        top = int(np.nonzero(a.any(1))[0][0])
+        return top, int(np.nonzero(a[top:top + zeilen].any(0))[0].max())
+    top_s, vorn_s = lage(st)
+    kopf = st[top_s:top_s + zeilen]
+    xs = np.nonzero((kopf[..., 3] > 0).any(0))[0]
+    links_s = int(xs.min())
+    aus = []
+    for c in bilder:
+        c = c.copy()
+        top, vorn = lage(c)
+        dx = vorn - vorn_s
+        x0, x1 = max(0, links_s + dx), min(c.shape[1], vorn + 1)
+        c[top:top + zeilen, x0:x1] = 0
+        for yy in range(zeilen):
+            for x in xs:
+                if kopf[yy, x, 3] and 0 <= x + dx < c.shape[1]:
+                    c[top + yy, x + dx] = kopf[yy, x]
+        aus.append(c)
+    return aus
+
+
 def nr_94036():
-    """36 deckert seitschritt: vorher 2 Posen, das Bein sprang. GIF: Schritt nach vorn und zurück (Bilder 4–25)."""
-    _einbauen("deckert_seitschritt", "seitschritt", range(4, 26))
+    """36 deckert seitschritt: vorher 2 Posen, das Bein sprang. GIF: Schritt nach vorn und zurück (Bilder 4–25).
+    Kopf mit Hut aus dem Stand (im GIF ohne Bartstoppeln, jünger)."""
+    b = bogen("deckert")
+    bilder = _kopf_tausch(_bilder("deckert_seitschritt", range(4, 26)), b.get("idle", 0), 46)
+    _ersetzen(b, "seitschritt", bilder)
 
 
 def nr_94037():
