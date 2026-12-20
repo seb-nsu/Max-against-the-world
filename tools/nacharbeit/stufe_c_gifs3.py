@@ -77,11 +77,11 @@ def _gang(fid, an, name, von, n, ms, tabelle=None):
     x_wie_stand(b, an)
 
 
-def _oma_walk_wartet():
-    """Sebastian 20.12. 17:27: Das GIF zeigt Oma mit Gabel und Handtasche (aus der Vorlage „Oma mit Gabel“); neues GIF
-    mit anderer Vorlage folgt, bis dahin bleibt der alte Gang (Funktion nicht als nr_ eingehängt).
-    23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). GIF wiederholt sich nach 15 Bildern (14–28)."""
-    _gang("oma", "walk", "oma_walk", 14, 15, 80)
+def nr_93023():
+    """23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). Erstes GIF zeigte Oma mit Gabel und Handtasche
+    (Sebastian 20.12. 17:27); neues GIF aus der Vorlage mit leeren Händen kam 20.12. 17:40. Bilder 0–3 stehen still,
+    die Beinumrisse wiederholen sich nach 14 Bildern (8–21, Abweichung 3 %). Kopf aus dem Stand."""
+    _gang("oma", "walk", "oma_walk", 8, 14, 80)
 
 
 def nr_93109():
