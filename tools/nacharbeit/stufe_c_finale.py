@@ -9,7 +9,7 @@ from scipy import ndimage
 import gif_einpassen as gif  # noqa: E402
 from stufe_c import bogen, farbe, krumen_weg, umriss_schliessen, quelle, anhaengen  # noqa: F401
 from stufe_c_welt3 import (fest_aus, kasten, stand_palette, luecken_aus, x_wie_stand, einsetzen,  # noqa: F401
-                           gemini_bild, rig_gang)
+                           gemini_bild, rig_gang, breiter)
 
 OMA_GESTEN = ("arme_verschraenken", "zeigefinger", "haende_huefte", "kuchen_schneiden", "keks_beissen", "massband",
               "gabel")
@@ -358,16 +358,16 @@ def _pixel_ohren(c, alt):
 
 def nr_90031():
     """D5 Zappmann aufstehen (welt_4.gd, vom Sofa): vorher 3 Zwischenbilder. Jetzt sitzt er (altes Bild 1),
-    steckt die Fernbedienung ins Holster, Hände auf die Knie, drückt sich hoch, zupft das Sakko, öffnet die Arme
-    (GIF-Bilder 10–22), am Ende das alte Bild 0."""
+    steckt die Fernbedienung weg, Hände auf die Knie, drückt sich hoch, zupft das Sakko, öffnet die Arme.
+    Zweiter GIF-Lauf vom 20.12. (r4_zappmann_aufstehen, ohne abgeschnittenen Rücken): alle 30 Bilder."""
     b = bogen("zappmann")
-    # GIF 0–9 sind am linken Rand abgeschnitten (Rücken gerade, Sebastian 20.12. 10:18), deshalb erst ab 10
-    bilder = _d5_bilder("zappmann", "d5_zappmann_aufstehen", range(10, 23),
+    _breiter_bis(b, ZAPPMANN_W)
+    bilder = _d5_bilder("zappmann", "r4_zappmann_aufstehen", range(30),
                         farben_aus=[("aufstehen", i) for i in range(5)])
     neu = anhaengen(b, "aufstehen", bilder)
     a = b.anim("aufstehen")
     a["ms"] = 100
-    a["folge"] = [1, 1, 1] + list(neu) + [0, 0]
+    a["folge"] = [1, 1] + list(neu) + [0]
 
 
 def nr_90032():
@@ -397,3 +397,154 @@ def nr_90033():
     a = b.anim("vom_schrank_fallen")
     a["ms"] = 100
     a["folge"] = [neu[0], neu[0], neu[1], neu[2], neu[1], neu[2], neu[1], neu[2]] + list(neu[3:])
+
+
+# ---------------------------------------------------------------- Runde-4-Reste aus Gemini-Chat-GIFs (20.12.)
+# Sebastians GIFs (Projektordner runde4-gif-vorlagen-2026-12-20/gifs/), mit r4_quellen.py eingepasst. Wo die
+# Bewegung über die alte Zelle hinausragt, wird der Bogen oben (Fußpunkt bleibt unten) bzw. auf beiden Seiten
+# gleich weit erweitert; die Werte stehen in r4_quellen.AUFTRAEGE.
+
+ZAPPMANN_W = 196 + 2 * 6
+
+
+def _breiter_bis(b, w):
+    if b.W < w:
+        breiter(b, w)
+
+
+def _hoeher(b, n):
+    """Alle Zellen oben um n Zeilen erweitern (die Figur hängt am unteren Zellrand, cq_figur.gd)."""
+    if n <= 0:
+        return
+    zeilen = b.im.shape[0] // b.H
+    neu = np.zeros((zeilen * (b.H + n), b.im.shape[1], 4), np.uint8)
+    for z in range(zeilen):
+        neu[z * (b.H + n) + n:(z + 1) * (b.H + n)] = b.im[z * b.H:(z + 1) * b.H]
+    b.im = neu
+    b.orig = np.zeros_like(neu)
+    b.H += n
+    b.d["bild"][1] = b.H
+
+
+def _r4(fid, name, nummern, an, **kw):
+    """GIF-Bilder bereinigen (wie D5) und an die Animation hängen; gibt die neuen Indizes zurück."""
+    return anhaengen(bogen(fid), an, _d5_bilder(fid, f"r4_{name}", nummern, farben_aus=[(an, 0)], **kw))
+
+
+def nr_90041():
+    """1125 Frau mit Regenschirm schimpfen: vorher 5 Bilder mit Sprüngen (Schirm hängt plötzlich unter der Hand,
+    Stiefel schon in der Luft). Jetzt 30 Bilder: Schirm über dem Kopf schütteln, nach unten schwingen, mit
+    gebeugtem Knie aufstampfen, wieder aufrichten. Der Schirm ragt über die alte Zelle: oben 22 Zeilen mehr."""
+    b = bogen("frau_regenschirm")
+    _hoeher(b, 22)
+    neu = _r4("frau_regenschirm", "frau", range(30), "schimpfen")
+    a = b.anim("schimpfen")
+    a["ms"] = 100
+    a["folge"] = list(neu)
+
+
+def nr_90042():
+    """1157 Rebellin karton: vorher sprang der Karton vor der Brust direkt auf die flache Hand. Jetzt streckt sie
+    den Arm, reicht den Karton samt Stäbchen auf der offenen Hand hin, hält ihn und zieht ihn wieder zurück.
+    Die Stäbchen stecken im Karton und gehen jede Bewegung mit (Sebastian 20.12. 10:53)."""
+    b = bogen("rebellin")
+    neu = _r4("rebellin", "rebellin", range(1, 30), "karton", mindest=3)
+    a = b.anim("karton")
+    a["ms"] = 100
+    a["folge"] = [0] + list(neu)
+
+
+def _erz_hut(c, kontur):
+    """Gemini hat den Hut beim Aufstehen oben abgeschnitten (Sebastian 20.12. 10:53), die Krone endet flach an der
+    Kante. Eine Zeile höher wölben: neue Kante 2 px eingerückt, die alte Kante wird bis auf die Ecken Hutstoff."""
+    m = c[..., 3] > 0
+    t = int(np.nonzero(m.any(1))[0].min())
+    if t > ERZ_OBEN:
+        return c
+    xs = np.nonzero(m[t])[0]
+    x0, x1 = int(xs.min()), int(xs.max())
+    if x1 - x0 < 6:
+        return c
+    stoff = c[t + 1, x0 + 2:x1 - 1, :3]
+    f, n = np.unique(stoff.reshape(-1, 3), axis=0, return_counts=True)
+    f = [v for v in f[np.argsort(-n)] if not np.array_equal(v, kontur)][0]
+    c = c.copy()
+    c[t, x0 + 2:x1 - 1, :3] = f
+    c[t - 1, x0 + 2:x1 - 1, :3] = kontur
+    c[t - 1, x0 + 2:x1 - 1, 3] = 255
+    return c
+
+
+ERZ_OBEN = 4      # so weit wurde die Zelle oben erweitert; liegt die Figur hier an, war sie im GIF abgeschnitten
+
+
+def nr_90043():
+    """1229 Erzähler drehbuch_suchen / drehbuch_zurueck: vorher war das Buch vor und nach dem Suchen schon unter
+    dem Arm. Jetzt ist es ab dem zweiten Bild weg (Pixel hat es), er klopft sich auf die Brust, schaut sich um,
+    hockt sich hin und sucht den Boden ab. Die Rückgabe beginnt in dieser Hocke ohne Buch."""
+    b = bogen("erzaehler")
+    _hoeher(b, ERZ_OBEN)
+    roh = _d5_bilder("erzaehler", "r4_erzaehler", range(1, 23), farben_aus=[("drehbuch_suchen", 1)])
+    kontur = gif.randfarbe(b.get("idle", 0))
+    roh = [_erz_hut(c, kontur) for c in roh]
+    neu = anhaengen(b, "drehbuch_suchen", roh)
+    a = b.anim("drehbuch_suchen")
+    a["ms"] = 100
+    a["folge"] = [0] + list(neu) + [neu[-1]] * 3
+    (k,) = anhaengen(b, "drehbuch_zurueck", [roh[-1]])
+    z = b.anim("drehbuch_zurueck")
+    z["folge"] = [k, k, k, 1, 1, 1, 1, 1, 0, 0]
+
+
+def nr_90044():
+    """1231 Fabrikarbeiter hebel (Dauerschleife): vorher zwei Zustände, beide Schuhe sprangen. Jetzt greift er,
+    setzt den hinteren Fuß zurück, lehnt sich weit nach hinten und zieht; zurück auf demselben Weg (Pendel)."""
+    b = bogen("fabrikarbeiter")
+    _breiter_bis(b, 150 + 2 * 16)
+    neu = _r4("fabrikarbeiter", "fabrikarbeiter", range(30), "hebel", bezug=("hebel", 1))
+    a = b.anim("hebel")
+    a["ms"] = 100
+    a["folge"] = list(neu) + list(neu[-2:0:-1])
+
+
+def nr_90045():
+    """1296 Sicherheitsmann seitschritt: vorher fuhren beide Schuhe gleichzeitig auseinander. Jetzt löst er die
+    verschränkten Arme, verlagert das Gewicht, setzt einen Fuß zur Seite und hebt die offene Hand (Stopp)."""
+    b = bogen("sicherheitsmann")
+    _breiter_bis(b, 186 + 2 * 6)
+    neu = _r4("sicherheitsmann", "sicherheitsmann", range(30), "seitschritt")
+    a = b.anim("seitschritt")
+    a["ms"] = 90
+    a["folge"] = list(neu)
+
+
+def nr_90046():
+    """1126 Hausmeister arm_drehen (frisch geölt): vorher sprang der Arm vom Hängen in die Senkrechte, der
+    Unterarm endete wie ein Rohr. Jetzt ein ganzer Kreis mit sichtbarer Hand, der Mopp bleibt in der anderen."""
+    b = bogen("hausmeister")
+    neu = _r4("hausmeister", "hausmeister", range(30), "arm_drehen")
+    a = b.anim("arm_drehen")
+    a["ms"] = 80
+    a["folge"] = list(neu)
+
+
+def nr_90047():
+    """1308 Zappmann sofa_klopfen: vorher blieb die Hand 600 ms flach liegen. Jetzt senkt er den Arm zum Sofa und
+    klopft zweimal mit lockerem Handgelenk, dann öffnet er die Arme wieder (GIF mit grünem Platzhalter-Sofa)."""
+    b = bogen("zappmann")
+    _breiter_bis(b, ZAPPMANN_W)
+    neu = _r4("zappmann", "zappmann_sofa", range(7, 25), "sofa_klopfen")
+    a = b.anim("sofa_klopfen")
+    a["ms"] = 100
+    a["folge"] = [0] + list(neu) + [0]
+
+
+def nr_90048():
+    """1309 Zappmann starren: vorher rutschten Brille und Stirn beim Wechsel. Jetzt zeigt er sitzend aufs Bild,
+    beugt den Kopf langsam vor, der Mund klappt auf; die Brille bleibt auf der Nase."""
+    b = bogen("zappmann")
+    _breiter_bis(b, ZAPPMANN_W)
+    neu = _r4("zappmann", "zappmann_starren", range(30), "starren", bezug=("starren", 1))
+    a = b.anim("starren")
+    a["ms"] = 90
+    a["folge"] = list(neu)

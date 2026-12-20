@@ -571,6 +571,47 @@ def nr_218():
         _handschrift(a, 40, 154, n3.T[sprache]["kritz"], n3.MARKER)
 
 
+QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+_RASTER = (150, 161, 185)   # Fugenfarbe aus _bodenraster
+
+
+def _gemini_details(a, quelle, kaesten, farben=12, schwelle=60):
+    """Nur die neuen Details aus einem Gemini-Chat-Bild übernehmen (Sebastian, 20.12.): Bild auf 640×360
+    gebracht (BOX), in jedem Kasten die Pixel, die sich vom Spielbild deutlich unterscheiden (ohne die Fugen des
+    Bodenrasters, die das Gemini-Bild noch nicht hatte), Löcher gefüllt, Krümel weg, Farben des Details auf
+    wenige Töne reduziert (harte Pixelkanten statt JPEG-Rauschen)."""
+    from scipy import ndimage
+    g = np.asarray(Image.open(QUELLEN / quelle).convert("RGB")).astype(int)
+    rgb = a[..., :3].astype(int)
+    for x0, y0, x1, y1 in kaesten:
+        d = np.abs(g[y0:y1, x0:x1] - rgb[y0:y1, x0:x1]).sum(-1) > schwelle
+        d &= ~(rgb[y0:y1, x0:x1] == _RASTER).all(-1)
+        d = ndimage.binary_closing(d, iterations=1)
+        d = ndimage.binary_fill_holes(d)
+        lab, n = ndimage.label(d)
+        if n:
+            gr = ndimage.sum(d, lab, range(1, n + 1))
+            d = np.isin(lab, 1 + np.nonzero(gr >= 6)[0])
+        if not d.any():
+            continue
+        teil = g[y0:y1, x0:x1][d].astype(np.uint8)
+        q = Image.fromarray(teil[None]).quantize(colors=farben, method=Image.Quantize.MEDIANCUT)
+        pal = np.array(q.getpalette()[:3 * farben]).reshape(-1, 3)
+        a[y0:y1, x0:x1][d, :3] = pal[np.asarray(q)[0]]
+
+
+def nr_90001():
+    """Prüfbericht 11.C (ChatGPT 19.12.): Testkammer 1 und 3 wirkten leer. Sebastian hat im Gemini-Chat Spuren
+    früherer Testpersonen ergänzt (ohne Wörter und Zahlen): Kammer 1 Strichlisten an der Wand, Brandfleck und
+    umgekippter Kaffeebecher; Kammer 3 Warnschild mit Piktogramm, Schleifspur mit Dellen, ein verlorener
+    Turnschuh. Eingesetzt in beide Zustände, nach dem Bodenraster (nr_207)."""
+    for name in ("w3_bg_testkammer_1_v02", "w3_bg_testkammer_1_offen_v02"):
+        _gemini_details(bild(HG + name + ".png"), "tk1_gemini_details.png", [(14, 140, 68, 250), (360, 292, 515, 340)])
+    for name in ("w3_bg_testkammer_3_v02", "w3_bg_testkammer_3_offen_v02"):
+        _gemini_details(bild(HG + name + ".png"), "tk3_gemini_details.png",
+                        [(176, 126, 236, 186), (526, 136, 622, 194), (334, 264, 384, 298)])
+
+
 KORREKTUREN = {int(k[3:]): f for k, f in dict(globals()).items() if k.startswith("nr_")}
 
 if __name__ == "__main__":

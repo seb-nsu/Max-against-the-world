@@ -61,3 +61,41 @@ def nr_186():
             c[y, x] = dampf
     _icon_speichern("omas_kekse_ofenwarm", c)
 
+
+
+def _zellen(b):
+    """Alle Bilder eines Bogens einmal (Animation, Index), auch wenn Animationen sich Bilder teilen."""
+    gesehen = set()
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            k = a["von"] + i
+            if k not in gesehen:
+                gesehen.add(k)
+                yield an, i
+
+
+def nr_167():
+    """schmidt_ohne_brille: Ohne Brille blieb ein winziges Auge auf großer heller Gesichtsfläche. Über dem Auge steht
+    jetzt eine Braue (5 px, dunkelbraun, zwei Zeilen über dem Augenweiß), und das Auge ist hinten um einen dunklen
+    Pixel stärker gefasst. Gefunden wird das Auge in jedem Bild über sein Weiß im Kopfbereich."""
+    import numpy as np
+    from scipy import ndimage
+    b = bogen("schmidt_ohne_brille")
+    haut, braue, lid = (245, 190, 166), (91, 50, 40), (55, 25, 20)
+    for an, i in _zellen(b):
+        c = b.get(an, i)
+        weiss = farbe(c, (242, 242, 240))
+        weiss[36:] = False   # Kopf; darunter liegt das Hemd
+        lab, n = ndimage.label(weiss)
+        if not n:
+            continue
+        k = 1 + int(np.argmax(ndimage.sum(weiss, lab, range(1, n + 1))))
+        ys, xs = np.nonzero(lab == k)
+        y0, x0, x1 = ys.min(), xs.min(), xs.max()
+        for x in range(x0 - 1, x1 + 2):
+            if farbe(c, haut)[y0 - 3, x]:
+                c[y0 - 3, x] = (*braue, 255)
+        for y in (y0, y0 + 1):
+            if farbe(c, haut)[y, x1 + 2]:
+                c[y, x1 + 2] = (*lid, 255)
+        b.put(an, i, c)
