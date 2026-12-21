@@ -915,3 +915,9 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## Gesten mit Zwischenbildern aus PixelLab, Paket P17 (21. Dezember 2026)
+
+Zehn Gesten (Ramses Kopftuch, Zepter wiegen; Rebell essen; Schreiber schreiben, Stift kauen; Sitcom-Mutter Augen verdrehen, lachen; Sitcom-Sohn Arme verschränken, Schulterzucken, zeigen) über Weg C, `tools/nacharbeit/gesten17_pixellab.py`, 23 Generierungen (fünf erste Läufe verworfen). Alle zehn sprangen im Spieltempo; kleine Wechsel innerhalb einer Geste (Wiegen, Schreiben, Augen, Hände) bleiben ohne Zwischenbilder.
+- **Kleine Endbewegungen springen trotz „slow“ im ersten Bild** (Arm strecken, Stift zum Mund, Hand zur Brust): PixelLab zeichnet dann Bild 1 schon fast als Endpose. Abhilfe ohne Mittelbild: die Bewegung in Teilschritten beschreiben („the elbow opens a little more in every frame … fully straight only in the very last frame“) plus `subject_description`.
+- **Mimik zwischen den Posen festlegen.** Beim Lachen öffnete PixelLab den Mund schon im Übergang zur Pose mit geschlossenem Lächeln; im Spiel hätte der Mund auf-zu-auf geflackert. Im Prompt „mouth stays closed in every frame“ hilft.
