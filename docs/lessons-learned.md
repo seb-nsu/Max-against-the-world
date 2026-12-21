@@ -915,3 +915,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 38. Max- und Käsemann-Gesten mit Zwischenbildern aus PixelLab, Paket P13 (21. Dezember 2026)
+
+Neun Max-Gesten (Tippen, beide Fernbedienungen, Schütteln, Handy, Hinknien mit Dose, Kapsel ein und aus, Portalgerät) und drei Käsemann-Gesten (Erklären, Heldenpose, Aufrappeln) über Weg C, `tools/nacharbeit/gesten13_pixellab.py`, 16 Generierungen.
+- **Käsemann = Max-Blatt mit Auflage.** `tools/grafik_w4/kaesemann.py` baut das ganze Käsemann-Blatt aus `max.png`. Ein neuer Lauf ändert aber auch Zellen, die später von Hand nachgearbeitet wurden (Gang, gezogen, erstarren), darum nicht neu laufen lassen. Das P13-Skript setzt Umhang und Maske nur auf die neuen Zwischenbilder (`kaesemann_dazu`).
+- **Maske auf PixelLab-Gesichtern:** Die Augensuche aus kaesemann.py fand in den neu gezeichneten Gesichtern oft Braue oder Haar (Maske auf der Stirn, `kaesemann_pruefen.py` meldet das nur teilweise). Besser: Lage des Auges zur Nasenspitze aus der nächsten gezeichneten Pose übertragen, die wenigen Ausreißer von Hand (`AUGE`). Jedes Zwischenbild im Kopfausschnitt vergrößert ansehen.
+- **Gleiche Posen rückwärts:** Kapsel aussteigen nutzt die Streifen von Kapsel einsteigen rückwärts (`UMKEHR`), das spart drei Generierungen.
+- **Kurze Folgen, die Bild für Bild laufen** (Hinknien, Kapsel), bekommen höchstens zwei Zwischenbilder je Wechsel (`ZWISCHEN`), sonst wird die Geste zäh.
+- Funkeln neben dem Bein (goldene Fernbedienung) und Staubkrümel (Erklären) mit größerem `KRUMEN` entfernt.

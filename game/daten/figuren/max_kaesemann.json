@@ -417,14 +417,18 @@
    ]
   },
   "handy": {
-   "von": 147,
-   "bilder": 3,
+   "von": 511,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    3,
+    4,
+    5,
+    6,
     1,
     1,
     2,
@@ -434,8 +438,10 @@
     2,
     1,
     1,
-    0,
-    0,
+    6,
+    5,
+    4,
+    3,
     0,
     0
    ]
@@ -522,8 +528,8 @@
    ]
   },
   "kapsel_aussteigen": {
-   "von": 24,
-   "bilder": 4,
+   "von": 534,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -531,26 +537,32 @@
     0,
     0,
     0,
+    4,
     2,
     2,
+    5,
+    6,
     3,
-    1,
+    7,
     1,
     1
    ]
   },
   "kapsel_einsteigen": {
-   "von": 73,
-   "bilder": 4,
+   "von": 526,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    4,
     2,
+    5,
+    6,
     3,
     3,
-    1,
+    7,
     1,
     1,
     1
@@ -584,14 +596,14 @@
    ]
   },
   "portalgeraet": {
-   "von": 178,
-   "bilder": 3,
+   "von": 24,
+   "bilder": 4,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
-    1,
+    3,
     1,
     1,
     1,
@@ -606,7 +618,7 @@
     1,
     1,
     1,
-    0,
+    3,
     0,
     0
    ]
@@ -730,14 +742,16 @@
    ]
   },
   "tippen": {
-   "von": 196,
-   "bilder": 3,
+   "von": 122,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    3,
+    4,
     1,
     1,
     2,
@@ -761,7 +775,8 @@
     2,
     1,
     1,
-    0,
+    4,
+    3,
     0,
     0
    ]
@@ -824,34 +839,38 @@
   },
   "fernbedienung_druecken": {
    "von": 209,
-   "bilder": 2,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
     1,
     1,
     1,
-    1,
-    1,
+    3,
+    2,
     0,
     0
    ]
   },
   "fernbedienung_schuetteln": {
-   "von": 401,
-   "bilder": 4,
+   "von": 306,
+   "bilder": 5,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
+    4,
     1,
     2,
     1,
     3,
     1,
+    4,
     0,
     0
    ]
@@ -1026,21 +1045,27 @@
    ]
   },
   "hinknien_dose": {
-   "von": 259,
-   "bilder": 4,
+   "von": 518,
+   "bilder": 8,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
+    4,
+    5,
     1,
     2,
+    6,
+    7,
     3,
     3,
     3,
-    3,
-    3,
+    7,
+    6,
     2,
     1,
+    5,
+    4,
     0
    ]
   },
@@ -1094,18 +1119,23 @@
    ]
   },
   "goldene_fernbedienung": {
-   "von": 269,
-   "bilder": 2,
+   "von": 267,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
+    4,
+    5,
     1,
     1,
-    1,
-    1,
-    1,
+    5,
+    4,
+    3,
+    2,
     0,
     0
    ]
@@ -1178,17 +1208,17 @@
    ]
   },
   "aufrappeln": {
-   "von": 280,
-   "bilder": 3,
+   "von": 556,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
     1,
     1,
-    2,
-    2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
     2,
     2
    ]
@@ -1513,18 +1543,23 @@
    ]
   },
   "heldenpose": {
-   "von": 412,
-   "bilder": 2,
+   "von": 416,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
+    4,
+    5,
     1,
     1,
-    1,
-    1,
-    1,
+    5,
+    4,
+    3,
+    2,
     0,
     0
    ]
@@ -1577,23 +1612,28 @@
    ]
   },
   "erklaeren": {
-   "von": 419,
-   "bilder": 3,
+   "von": 542,
+   "bilder": 14,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    3,
+    4,
+    5,
+    6,
     1,
     1,
-    1,
-    1,
-    1,
+    7,
+    8,
+    9,
+    10,
     2,
     2,
-    2,
-    2,
-    2,
+    11,
+    12,
+    13,
     0,
     0
    ]
