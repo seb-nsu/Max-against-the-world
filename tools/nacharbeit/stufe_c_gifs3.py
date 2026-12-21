@@ -110,7 +110,7 @@ def _oma_gurt(bilder):
     über Jacke, Kleid und Hintergrund, nie über Haut oder Haare."""
     from scipy import ndimage
     aus = []
-    for c in bilder:
+    for i, c in enumerate(bilder):
         c = c.copy()
         top, vorn = _kopf_lage(c, 20)
         f = c[..., :3].astype(int)
@@ -120,12 +120,12 @@ def _oma_gurt(bilder):
         jacke = stoff & (f[..., 0] > f[..., 1] + 15)
         pkt = [(top + dy, vorn + dx) for dy, dx in OMA_GURT_BOGEN]
         y, x = pkt[-1]
-        # vorn senkrecht weiter, solange Jacke, dann bis zur Tasche (Taschengrün) darunter
-        while y + 1 < c.shape[0] and jacke[y + 1, x]:
-            y += 1
-        while y + 1 < c.shape[0] and y < pkt[-1][0] + 45 and stoff[y + 1, x] and not (f[y + 1, x] == OMA_TASCHE).all():
-            y += 1
-        pkt.append((y, x))
+        # Vorn hinunter zur Tasche und mit dem Schritt leicht pendelnd (Sebastian 21.12.: nicht steif). Die Tasche im
+        # GIF ist zu unruhig erkannt (Rockschatten in derselben Farbe), darum eine gleichmäßige Pendelbewegung:
+        # ein Hin und Her je Doppelschritt, ±4 px, das untere Ende 36 px unter dem Bogenende.
+        pend = round(4 * np.sin(2 * np.pi * i / len(bilder)))
+        pkt.append((y + 18, x - 2 + pend // 2))
+        pkt.append((y + 36, x - 5 + pend))
         gurt = np.zeros(a.shape, bool)
         for yy, xx in _linie_punkte(pkt):
             if 0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]:
@@ -156,7 +156,8 @@ def nr_93109():
     """109 opa walk: Oberkörper und Arm starr, Hand unter der Jacke. GIF-Schleife 19 Bilder (3–21), Arme pendeln.
     Farben wie der Stand, Kopf aus dem Stand."""
     b = bogen("opa")
-    bilder = _linien(_farben(_bilder("opa", "opa_walk", range(3, 22)), OPA_FARBEN), OPA_LINIE)
+    # ruhiger (Sebastian 21.12.): nur kräftige, längere Striche; Konturen von Tasche und Ärmeln bleiben
+    bilder = _linien(_farben(_bilder("opa", "opa_walk", range(3, 22)), OPA_FARBEN), OPA_LINIE, schwelle=40, mindest=6)
     _ersetzen(b, "walk", _kopf_einsetzen("opa", bilder))
     b.anim("walk")["ms"] = 56
     x_wie_stand(b, "walk")
@@ -398,25 +399,22 @@ def nr_93029():
 
 def nr_93032():
     """32 zappmann hinsetzen (aufs Sofa, danach Ruhe „sitzen“): Arme sinken, er geht in die Knie und setzt sich.
-    Das erste GIF-Bild steht wie der Stand; das letzte wird so verschoben, dass sich seine Figur am besten mit „sitzen“
-    deckt (Sitzfläche auf dem Sofa), nur waagerecht: senkrecht schoben sich die Schuhe unter die Zellkante (Sebastian
-    20.12. 17:22). Dazwischen wächst die Verschiebung gleichmäßig (kein Sprung am Anfang/Ende)."""
+    Nur waagerecht verschoben (senkrecht schoben sich die Schuhe unter die Zellkante, Sebastian 20.12. 17:22)."""
     b = bogen("zappmann")
     bilder = _schuhe(_bilder("zappmann", "zappmann_hinsetzen", range(30)), ZAPPMANN_SCHUHE, 192)
     # Rot kommt im Stand nicht vor; darüber (Hosenbeine, Saum vom Magenta-Rand) wird es Hosenschwarz
     bilder = _schuhe(bilder, {(162, 38, 51): (30, 30, 29)}, 0)
     neu = _kopf_einsetzen("zappmann", _linien(bilder, ZAPPMANN_LINIE, ZAPPMANN_UMRISS))
-    ziel = b.get("sitzen", 1)[..., 3] > 0
-    best = (-1, 0, 0)
-    for dy in range(-20, 21):
-        for dx in range(-40, 41, 2):
-            m = schieben(neu[-1], dx, dy)[..., 3] > 0
-            iou = (m & ziel).sum() / max(1, (m | ziel).sum())
-            if iou > best[0]:
-                best = (iou, dx, dy)
-    _, dx, dy = best
-    n = len(neu) - 1
-    _ersetzen(b, "hinsetzen", [schieben(c, round(dx * i / n), 0) for i, c in enumerate(neu)])
+    # Füße bleiben stehen: Im GIF rutschen die Füße beim Absitzen (Bilder 16–23) rund 40 px nach vorn. Jedes Bild
+    # wird so verschoben, dass die hintere Fußkante wie im Stand liegt; so setzt er sich nach hinten aufs Sofa.
+    # Vorher wuchs eine waagerechte Verschiebung gleichmäßig über alle Bilder, das wirkte wie eine fahrende Kamera
+    # (Sebastian 21.12.).
+    fx = int(np.nonzero((b.get("idle", 0)[-6:, :, 3] > 0).any(0))[0].min())
+    aus = []
+    for c in neu:
+        x = int(np.nonzero((c[-6:, :, 3] > 0).any(0))[0].min())
+        aus.append(schieben(c, fx - x, 0))
+    _ersetzen(b, "hinsetzen", aus)
     b.anim("hinsetzen")["ms"] = 80
 
 
@@ -435,7 +433,7 @@ def nr_93033():
 # Figur: (Kinnzeile, Halszeile, Hals ab Spalte) im Standbild; Kopf = Standpixel bis zur Kinnzeile, ab der Halszeile
 # nur rechts der Spalte (dort beginnt sonst schon Kragen oder Schulter). Spalten im verbreiterten Bogen (Opa 228).
 KOPF = {"opa": (61, 53, 125), "oma": (47, 47, 0), "wonder_wilma": (85, 85, 0),
-        "aegypter": (31, 31, 0), "zappmann": (40, 40, 0), "xxl_ziege": (140, 0, 221),
+        "aegypter": (36, 33, 0), "zappmann": (40, 40, 0), "xxl_ziege": (140, 0, 221),
         "pixel": (63, 52, 88)}
 # So viele Pixel um den neuen Kopf fällt der GIF-Kopf weg (Pixel: Gemini-Ohren und Gesicht von vorn ragen weiter)
 RAND = {"pixel": 7}
@@ -445,10 +443,16 @@ NACKEN = {"opa": 12}
 
 
 def _kopf_lage(c, zeilen):
-    """Oberkante und vorderste Spalte (Nase/Gesicht) der obersten Zeilen der Figur."""
+    """Oberkante und vorderste Spalte (Nase/Gesicht) der obersten Zeilen der Figur. Nur das zusammenhängende Stück
+    am höchsten Punkt zählt: Beim Ägypter liegen die ausgebreiteten Hände auf Kopfhöhe, sonst landete der Kopf auf
+    der Hand (Sebastian 21.12.: „ein weiterer Kopf“)."""
+    from scipy import ndimage
     m = c[..., 3] > 0
     top = int(np.nonzero(m.any(1))[0].min())
-    return top, int(np.nonzero(m[top:top + zeilen].any(0))[0].max())
+    band = m[top:top + zeilen]
+    lab, _ = ndimage.label(band, structure=np.ones((3, 3)))
+    k = lab[0][np.nonzero(band[0])[0][0]]
+    return top, int(np.nonzero((lab == k).any(0))[0].max())
 
 
 def _kopf_einsetzen(fid, bilder, stand=None, min_deckung=0.0):

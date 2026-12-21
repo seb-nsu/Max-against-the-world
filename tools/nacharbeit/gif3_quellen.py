@@ -95,6 +95,47 @@ def _kleiner(ref, f):
 # an der Zellkante abgeschnitten (Sebastian 20.12. 17:54). Die Bilder werden dann so weit angehoben, dass der Schuh
 # auf der Standlinie bleibt (Füße bleiben am Boden, nie zurück nach unten).
 UNTEN = {"zappmann_hinsetzen": 40}
+# Unten Platz, dann alle Bilder gemeinsam auf die Zellunterkante (größer eingepasster Schleichgang)
+UNTEN_GLEICH = {"pixel_kriechen": 40}
+
+
+# Maßstab nur aus der Höhe (wie die Bezugszelle), ohne IoU-Suche: Beim Ägypter wählte die Suche 5 % kleiner, weil
+# er im GIF mit vorgestelltem Bein steht; im Spiel schrumpfte er beim Start (Sebastian 21.12.).
+NUR_HOEHE = {"aegypter_zucken"}
+# Fester Maßstab: Pixel war beim Schleichen kleiner als im Stand (Kopf 34 statt 47 px breit, Sebastian 21.12.); die
+# IoU-Suche richtete sich nach dem alten, zu kleinen Schleichbild. 0,1924 × 1,38.
+SKALA = {"pixel_kriechen": 0.265}
+
+
+def _umrechnen_hoehe(roh, ref, pal, bezug_bild=0, s_fest=None):
+    """Wie gif_einpassen.umrechnen, aber Maßstab = Höhe der Bezugszelle / Höhe des Bezugsbilds (oder s_fest)."""
+    bg = np.median(np.concatenate([roh[0][:5].reshape(-1, 3), roh[0][-5:].reshape(-1, 3)]), 0)
+    ms = [gif._maske(f, bg) for f in roh]
+    ys, xs = np.nonzero(np.any(ms, 0))
+    rahmen = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    ref_a = ref[..., 3] > 0
+    y0 = np.nonzero(ms[bezug_bild].any(1))[0]
+    ry = np.nonzero(ref_a.any(1))[0]
+    s = s_fest or (ry.max() - ry.min() + 1) / (y0.max() - y0.min() + 1)
+    _, m = ge.verkleinern(roh[bezug_bild], ms[bezug_bild], rahmen, s)
+    iou, dy, dx = ge._iou_lage(m, ref_a)
+    h, w = ref.shape[:2]
+    aus = []
+    for f, m0 in zip(roh, ms):
+        farben, m = ge.verkleinern(f, m0, rahmen, s)
+        k = np.zeros((*m.shape, 4), np.uint8)
+        k[..., :3] = gif.figur.auf_palette(farben, pal)
+        k[..., 3] = m * 255
+        k = gif.figur.glaetten(k)
+        z = np.zeros_like(ref)
+        for yy in range(k.shape[0]):
+            y = yy + dy
+            x0, x1 = max(0, dx), min(w, dx + k.shape[1])
+            if 0 <= y < h and x0 < x1:
+                z[y, x0:x1] = k[yy, x0 - dx:x1 - dx]
+        aus.append(z)
+    print(f"Maßstab {s:.4f} (nur Höhe), IoU {iou:.3f}, Lage {dy},{dx}")
+    return aus
 
 
 def main():
@@ -114,7 +155,13 @@ def main():
         hoehe = ref.shape[0]
         if name in UNTEN:
             ref = np.concatenate([ref, np.zeros((UNTEN[name],) + ref.shape[1:], ref.dtype)], 0)
-        z = np.stack(gif.umrechnen(roh, ref, ge.figur_palette(fid), bb))
+        if name in UNTEN_GLEICH:
+            ref = np.concatenate([ref, np.zeros((UNTEN_GLEICH[name],) + ref.shape[1:], ref.dtype)], 0)
+        if name in SKALA:
+            z = np.stack(_umrechnen_hoehe(roh, ref, ge.figur_palette(fid), bb, SKALA[name]))
+        else:
+            umr = _umrechnen_hoehe if name in NUR_HOEHE else gif.umrechnen
+            z = np.stack(umr(roh, ref, ge.figur_palette(fid), bb))
         if name in UNTEN:
             heben = 0
             for i in range(len(z)):
@@ -123,6 +170,11 @@ def main():
                 if heben:
                     z[i] = np.concatenate([z[i, heben:], np.zeros_like(z[i, :heben])], 0)
             z = z[:, :hoehe]
+            ref = ref[:hoehe]
+        if name in UNTEN_GLEICH:
+            tief = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
+            heben = max(0, tief - (hoehe - 1))
+            z = np.concatenate([z[:, heben:], np.zeros_like(z[:, :heben])], 1)[:, :hoehe]
             ref = ref[:hoehe]
         unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
         dy = ref.shape[0] - 1 - unten
