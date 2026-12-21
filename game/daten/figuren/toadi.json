@@ -75,11 +75,11 @@
    ]
   },
   "walk": {
-   "von": 32,
-   "bilder": 8,
-   "ms": 75,
+   "von": 50,
+   "bilder": 12,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 108
   },
   "ruhe_gemalt": {
    "von": 40,
@@ -93,5 +93,6 @@
    "ms": 150,
    "schleife": true
   }
- }
+ },
+ "spalten": 50
 }

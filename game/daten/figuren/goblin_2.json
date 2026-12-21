@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 35,
+   "von": 39,
+   "bilder": 12,
+   "ms": 37,
    "schleife": true,
-   "schritt_px": 18
+   "schritt_px": 40
   },
   "gaehnen": {
    "von": 16,

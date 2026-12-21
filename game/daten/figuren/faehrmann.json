@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 95,
+   "von": 49,
+   "bilder": 12,
+   "ms": 72,
    "schleife": true,
-   "schritt_px": 96
+   "schritt_px": 104
   },
   "bart_kratzen": {
    "von": 16,

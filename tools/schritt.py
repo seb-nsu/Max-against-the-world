@@ -47,9 +47,8 @@ FEST = {
                                        "Aufsetzen, Standbein, Knie hoch, Landen) mit 150 ms je Bild; bei 330 px/s "
                                        "(_werbepause_flucht) 0,6 s je Zyklus, also rund 200 px; das Blatt schaut "
                                        "nach links"),
-    ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
-                                     "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
-                                     "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),
+    ("zeldina_finale", "walk"): (84, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                                     "Rocksaum verdeckt die Sohlen, Band-Messung 56"),
     ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
                           "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
                           "Pantoffeln nicht sauber"),
@@ -58,7 +57,18 @@ FEST = {
                                                 "Standbein wandert ~27 px je Bild"),
     ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
-    ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
+    ("goblin_2", "walk"): (40, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                               "kurze Beine unter dem Bauch, Band-Messung 18"),
+    ("kommissar", "walk"): (90, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                         "Band-Messung 72 (Mantelsaum und Schuhe überlappen)"),
+    ("faehrmann", "walk"): (104, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                         "Band-Messung 24 (der Stab steht im Bodenband)"),
+    ("gollo", "walk"): (62, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                     "Band-Messung 12 (Kutte schleift am Boden)"),
+    ("alwin", "walk"): (88, "P5 21.12.2026: PixelLab-Gang, 11 Bilder, Standfuß nachgemessen; "
+                         "Bild 12 weggelassen (verschmierte Stiefel), Standfuß 8 px je Bild"),
+    ("grimmzahn", "walk"): (58, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                         "Band-Messung 36 (breite Stiefel überlappen)"),
     ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "
                        "(vorher 45 aus belege/an-a/gaenge.csv, Beine liefen zu langsam)"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "

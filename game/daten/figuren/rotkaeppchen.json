@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 60,
+   "von": 36,
+   "bilder": 12,
+   "ms": 55,
    "schleife": true,
-   "schritt_px": 96
+   "schritt_px": 72
   },
   "pakete": {
    "von": 16,
@@ -111,5 +111,6 @@
     5
    ]
   }
- }
+ },
+ "spalten": 36
 }

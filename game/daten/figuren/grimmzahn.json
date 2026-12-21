@@ -11,11 +11,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 45,
+   "von": 34,
+   "bilder": 12,
+   "ms": 48,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 58
   },
   "protest": {
    "von": 16,
@@ -111,5 +111,6 @@
    "ms": 150,
    "schleife": true
   }
- }
+ },
+ "spalten": 34
 }
