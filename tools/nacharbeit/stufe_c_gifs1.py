@@ -66,11 +66,54 @@ def _basis_w(fid):
 ARCHIMEDES_KOPF = (23, 73, 86, 122)
 
 
+# Archimedes 1 und 2 aus PixelLab (gezeichneter Stand-Sprite mit Skeletten bewegt, 21.12.) statt aus dem GIF mit
+# eingesetztem Stand-Kopf (PR 144): Gesicht, Haar und Körper bleiben wie gezeichnet, kein Sprung beim Wechsel
+ARCHIMEDES_PIXELLAB = True
+
+
+def _erweitern(name):
+    """Bogen wie im Auftrag erweitern (wie _zellen), ohne GIF-Zellen zu laden."""
+    _, fid, _, _, oben, seite, _, _ = AUFTRAEGE[name]
+    b = bogen(fid)
+    _hoeher(b, oben - (b.H - _basis_h(fid)))
+    _breiter_bis(b, _basis_w(fid) + 2 * seite)
+    return b
+
+
+def _unten_mittig(b, zellen):
+    aus = []
+    for c in zellen:
+        z = np.zeros((b.H, b.W, 4), np.uint8)
+        y0, x0 = b.H - c.shape[0], (b.W - c.shape[1]) // 2
+        z[y0:, x0:x0 + c.shape[1]] = c
+        aus.append(z)
+    return aus
+
+
+def _archimedes_pixellab():
+    """Kopfkratzen: Hand vom Rücken über den Kopf, kratzt, zurück (Hand-Skelette, Körper = Stand; ein erster Versuch
+    mit der Hand vor dem Gesicht ist verworfen). Bild 0–3 hoch, 4–10 kratzen (4 Bilder doppelt), 11–13 zurück."""
+    b = _erweitern("archimedes_kratzen")
+    neu = _ersetzen(b, "kopf_kratzen", _unten_mittig(b, _pixellab("archimedes_kratzen", b.W)))
+    a = b.anim("kopf_kratzen")
+    a["ms"] = 100
+    a["folge"] = [neu[k] for k in [0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
+    # Heureka: Hocke, Sprung mit hochgerissenen Armen (Zirkel in der Hand), Landung, Stand; Seitenansicht wie der Stand
+    b = _erweitern("archimedes_heureka")
+    neu = _ersetzen(b, "heureka_posen", _unten_mittig(b, _pixellab("archimedes_heureka", b.W)))
+    a = b.anim("heureka_posen")
+    a["ms"] = 90
+    a["folge"] = [neu[k] for k in [0, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9]]
+
+
 def nr_93001():
     """Nr. 1 archimedes kopf_kratzen (17 Stellen): vorher 2 Bilder, die Hand sprang an den Kopf und er drehte sich
     dabei um. Jetzt aus dem GIF: Gemini beginnt aufrecht (Bild 0–7, anders als der gebeugte Stand) und endet gebeugt
     wie der Stand (Bild 29). Deshalb läuft die Folge von 29 rückwärts bis 13 (Hand hoch, kratzen) und wieder vor bis
     29 (weiter kratzen, Hand zurück an den Zirkel): Anfang und Ende passen zum Stand, die aufrechten Bilder fallen weg."""
+    if ARCHIMEDES_PIXELLAB:
+        _archimedes_pixellab()
+        return
     b = bogen("archimedes")
     neu = _ersetzen(b, "kopf_kratzen", _zellen("archimedes_kratzen", range(13, 30)))
     a = b.anim("kopf_kratzen")
@@ -402,6 +445,8 @@ def nr_93002():
     """Nr. 2 archimedes_handtuch heureka_posen: vorher 4 Posen, Jubel -> Losrennen sprang. Jetzt aus dem GIF:
     gebeugt mit Zirkel, Freudensprung mit hochgerissenen Armen, Landung in der Hocke (Bild 0–14). Den Lauf des GIFs
     (ab Bild 19) lassen wir weg: danach spricht er 0130 im Stand und rennt erst dann mit „heureka“ los."""
+    if ARCHIMEDES_PIXELLAB:
+        return  # schon in nr_93001
     _alle("archimedes_heureka", "heureka_posen", nummern=range(15))
     _haar_toenen("archimedes_handtuch", "heureka_posen", kopf=HANDTUCH_KOPF)
     lagen = _kopf_aus_stand("archimedes_handtuch", "heureka_posen", HANDTUCH_KOPF, winkel=range(-60, 61, 5),
@@ -501,15 +546,53 @@ def nr_93007():
     _alle("gepard_rennen", "rennen", 50, nummern=range(5, 13))
 
 
+def _pixellab(name, w):
+    """Zellen aus pl1_<name> (PixelLab, 21.12.2026: Skelett-Animation des Spiel-Sprites bzw. Übergang mit
+    festgehaltenem Anfangs- und Endbild, Erzeugung im Thread „GIFs einbauen 1 mit PixelLab“)."""
+    return gif.streifen(f"pl1_{name}", w)
+
+
 def nr_93008():
-    """Nr. 8 gepard hinlegen: Sitzen -> Liegen vorher in 4 Posen."""
-    _alle("gepard_hinlegen", "hinlegen")
+    """Nr. 8 gepard hinlegen: Sitzen -> Liegen vorher in 4 Posen. Die GIF-Fassung (PR 144) wechselte zu Gemini-
+    Flecken und lag am Ende größer da als im Sitzen. Jetzt PixelLab: der gezeichnete Stand-Gepard duckt sich und
+    legt sich hin (Skelette aus dem GIF, Flecken dunkel wie im Stand), danach Übergang ins Liegebild. Das Liegebild
+    gepard_liegt war rund 20 % größer als der sitzende Gepard (Stirnband 23 statt 19 px, Sebastian 21.12.): jetzt
+    auf 83 % verkleinert, Flecken dunkler, und es ist zugleich das letzte Hinlegebild (kein Sprung beim Wechsel)."""
+    b = bogen("gepard")
+    liegt = _pixellab("gepard_liegt", 129)[0]
+    ende = np.zeros((b.H, b.W, 4), np.uint8)
+    ende[b.H - liegt.shape[0]:, 154 - liegt.shape[1]:154] = liegt
+    neu = _ersetzen(b, "hinlegen", _pixellab("gepard_hinlegen", b.W) + [ende])
+    b.anim("hinlegen")["ms"] = 80
+    # Liegebild genau über dem letzten Hinlegebild: Fußpunkt in der Zellmitte, rechter Rand wie im Hinlegen
+    bl = bogen("gepard_liegt")
+    z = np.zeros((bl.H, bl.W, 4), np.uint8)
+    x0 = bl.W // 2 + (154 - liegt.shape[1]) - b.W // 2
+    z[bl.H - liegt.shape[0]:, x0:x0 + liegt.shape[1]] = liegt
+    bl.put("idle", 0, z)
+    return neu
 
 
 def nr_93009():
     """Nr. 9 goblin_1 pickel (Schleife): Spitzhacke schwingen vorher in 3 Posen. Jetzt ausholen über den Kopf,
     zuschlagen, im Stein ruckeln (Bild 1–17), Hacke wieder hoch (Bild 12 rückwärts bis 2)."""
     _alle("goblin_pickel", "pickel", nummern=range(1, 18), folge=list(range(1, 18)) + list(range(12, 1, -1)))
+    # Übergang Stand (Hacke auf der Schulter, halb von vorn) <-> Ausholen in Seitenansicht (PixelLab, 21.12.),
+    # sonst sprang der Goblin beim Start und Ende der Geste
+    _uebergang("goblin_1", "pickel", "goblin_uebergang")
+
+
+def _uebergang(fid, an, name):
+    """PixelLab-Übergangsbilder vor die Folge und rückwärts hinter ihr erstes Bild hängen."""
+    b = bogen(fid)
+    a = b.anim(an)
+    folge = list(a["folge"])
+    tr = anhaengen(b, an, _pixellab(name, b.W))
+    a = b.anim(an)
+    # endet die Folge nicht auf ihrem ersten Bild, kommt es vor dem Rückweg noch einmal (an dieses schließt der
+    # Übergang an); die Indizes bleiben gültig, auch wenn anhaengen die Animation umziehen lässt
+    zurueck = [] if folge[-1] == folge[0] else [folge[0]]
+    a["folge"] = list(tr) + folge + zurueck + list(tr)[::-1]
 
 
 def nr_93010():
@@ -525,3 +608,5 @@ def nr_93011():
     Schwanz hoch (Bild 0–12), bleibt kurz stehen und setzt sich wieder (rückwärts). Das Weggehen danach ist
     „weggehen“."""
     _alle("hofkater_abziehen", "abziehen", nummern=range(13), folge=list(range(13)) + [12] * 8 + list(range(11, -1, -1)))
+    # Übergang Stand <-> erstes GIF-Bild (PixelLab, 21.12.): Kopf und Haltung sprangen beim Wechsel
+    _uebergang("hofkater", "abziehen", "hofkater_uebergang")
