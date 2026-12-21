@@ -45,15 +45,15 @@
    ]
   },
   "kaugummi": {
-   "von": 8,
-   "bilder": 4,
+   "von": 22,
+   "bilder": 12,
    "ms": 140,
    "schleife": true,
    "folge": [
-    1,
-    1,
-    1,
-    1,
+    8,
+    9,
+    10,
+    11,
     1,
     1,
     1,
@@ -68,10 +68,10 @@
     2,
     2,
     2,
-    3,
-    3,
-    3,
-    3,
+    4,
+    5,
+    6,
+    7,
     3,
     3
    ]
@@ -89,5 +89,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (empfangsdame) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (empfangsdame) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 22
 }

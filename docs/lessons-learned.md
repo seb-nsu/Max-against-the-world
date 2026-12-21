@@ -915,3 +915,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 33. Kurze Gesten mit Zwischenbildern aus PixelLab, Paket P8 (21. Dezember 2026)
+
+Zehn Gesten (Deckert stempeln, Werbepause Aufkleber polieren und Megafon, Empfangsdame Kaugummi, Erzähler flüstern, Fächerwedler Arm ausschütteln und Bauch, Fährmann Bart kratzen, gähnen und Münze) über Weg C, `tools/nacharbeit/gesten8_pixellab.py`, 18 Generierungen (drei zweite Läufe). Werbepause „amboss“ bleibt ein harter Schnitt: Der Amboss trifft in einem Bild, Zwischenbilder würden den Gag bremsen.
+- **Zellen über 256 px als Ausschnitt.** PixelLab nimmt höchstens 256×256. Werbepause (394×263) und Fächerwedler (326×233) gingen als Ausschnitt um beide Posen hinaus, das Skript setzt die Bilder an derselben Stelle zurück.
+- **Höchstens vier Zwischenbilder je Wechsel.** Mit allen acht wird eine 1-Sekunden-Geste träge; vier gleichmäßig gewählte reichen für einen weichen Wechsel.
+- **PixelLab erfindet gern Requisiten-Bewegung.** Bei der Empfangsdame blies es eine große Kaugummiblase auf, die es in keiner Pose gibt; beim Aufkleber schwang das Megafon in zwei Bildern bis zum Boden. Der zweite Lauf mit „the gum stays small“ bzw. „megaphone stays close to the body“, `initial_pose` und neuem Seed war sauber.
+- **Rückweg lieber über den Hinweg rückwärts.** Der eigene Lauf Fährmann Münze 2 → 0 krümmte ihn erst tiefer und richtete ihn im letzten Bild auf; der Hinweg 1 → 2 rückwärts (Pose 1 ≈ Pose 0) läuft glatt.
+- **Spätere Bilder auf Zusätze prüfen.** Beim Bart kratzen malte PixelLab in Bild 6–8 Funken neben das Gewand; nur Bilder 1–5 genommen.
