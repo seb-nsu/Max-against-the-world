@@ -552,6 +552,34 @@ def _pixellab(name, w):
     return gif.streifen(f"pl1_{name}", w)
 
 
+# Gepard-Kopf im Stand (y0, y1, x0, x1) und das Auge darin mit Tränenstreifen. PixelLab zeichnete das Auge als
+# dunklen Klecks (Sebastian 21.12. „bis auf die Augen“): Stand-Auge je Hinlegebild an der Lage des Kopfs einsetzen.
+# Lagen (Drehung in Grad, dy, dx) einmal über die Deckung des gedrehten Stand-Kopfs gesucht, Bild für Bild von der
+# vorigen Lage aus (±9°, ±10 px); ab Bild 14 wird das Liegebild kleiner, dort bleibt das gezeichnete Auge.
+GEPARD_KOPF = (6, 30, 92, 120)
+GEPARD_AUGE = (15, 22, 104, 113)
+GEPARD_AUGE_LAGEN = [(6, 3, 6), (6, 6, 13), (0, 15, 19), (-3, 18, 22), (-6, 21, 21), (-9, 24, 21), (-12, 27, 21), (-9, 32, 21), (-3, 42, 23), (0, 51, 27), (0, 54, 29), (0, 57, 32), (0, 58, 32), (0, 64, 30)]
+
+
+def _auge_aus_stand(st, c, winkel, dy, dx):
+    from PIL import Image
+    y0, y1, x0, x1 = GEPARD_KOPF
+    a0, a1, b0, b1 = GEPARD_AUGE
+    r = 8
+    k = np.zeros((y1 - y0 + 2 * r, x1 - x0 + 2 * r, 4), np.uint8)
+    k[r:-r, r:-r] = st[y0:y1, x0:x1]
+    m = np.zeros(k.shape[:2], np.uint8)
+    m[a0 - y0 + r:a1 - y0 + r, b0 - x0 + r:b1 - x0 + r] = 255
+    if winkel:
+        k = np.array(Image.fromarray(k).rotate(winkel, Image.NEAREST))
+        m = np.array(Image.fromarray(m).rotate(winkel, Image.NEAREST))
+    m = (m > 0) & (k[..., 3] > 0)
+    n = c.copy()
+    yy, xx = y0 - r + dy, x0 - r + dx
+    n[yy:yy + k.shape[0], xx:xx + k.shape[1]][m] = k[m]
+    return n
+
+
 def nr_93008():
     """Nr. 8 gepard hinlegen: Sitzen -> Liegen vorher in 4 Posen. Die GIF-Fassung (PR 144) wechselte zu Gemini-
     Flecken und lag am Ende größer da als im Sitzen. Jetzt PixelLab: der gezeichnete Stand-Gepard duckt sich und
@@ -559,10 +587,13 @@ def nr_93008():
     gepard_liegt war rund 20 % größer als der sitzende Gepard (Stirnband 23 statt 19 px, Sebastian 21.12.): jetzt
     auf 83 % verkleinert, Flecken dunkler, und es ist zugleich das letzte Hinlegebild (kein Sprung beim Wechsel)."""
     b = bogen("gepard")
+    st = b.get("idle", 0)
+    zellen = [_auge_aus_stand(st, c, *lage) if i < len(GEPARD_AUGE_LAGEN) else c
+              for i, (c, lage) in enumerate(zip(_pixellab("gepard_hinlegen", b.W), GEPARD_AUGE_LAGEN + [None] * 9))]
     liegt = _pixellab("gepard_liegt", 129)[0]
     ende = np.zeros((b.H, b.W, 4), np.uint8)
     ende[b.H - liegt.shape[0]:, 154 - liegt.shape[1]:154] = liegt
-    neu = _ersetzen(b, "hinlegen", _pixellab("gepard_hinlegen", b.W) + [ende])
+    neu = _ersetzen(b, "hinlegen", zellen + [ende])
     b.anim("hinlegen")["ms"] = 80
     # Liegebild genau über dem letzten Hinlegebild: Fußpunkt in der Zellmitte, rechter Rand wie im Hinlegen
     bl = bogen("gepard_liegt")
