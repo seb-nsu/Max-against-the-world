@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 39. Gesten mit Zwischenbildern aus PixelLab, Paket P14 (21. Dezember 2026)
+
+Zehn Gesten (Käsemann tasche, Modell 08/15 lesen und verbeugen, Moderwort zaubern, Morphäus Brille hochschieben, Hände falten, Schulterzucken, Mutter erschrocken, Nebet abschmecken und probieren) über Weg C, `tools/nacharbeit/gesten14_pixellab.py`, 21 Generierungen (vier zweite Läufe, zwei davon nicht besser und verworfen). Nashorn schnarchen und Nebet rühren ruckeln nicht und bleiben.
+- **Käsemann-Geste ohne Max-Gegenstück:** Die Zwischenbilder aus Max' Posen rechnen, Umhang und Maske nur auf die neuen Käsemann-Zellen setzen, max.png nicht anfassen. Die Augensuche über die Nasenspitze lag bei PixelLab-Köpfen bis 10 px daneben (Maske am Kinn, einmal gar keine); wenn der Kopf in der Geste fast stillsteht, die Augenstellen von Hand aus den Posen übernehmen.
+- **Gehaltene Stangen verdoppeln sich:** Beim Verbeugen mit Mopp zeichnete PixelLab einen zweiten, schrägen Stiel. Der zweite Lauf mit „only the head tilts, the fist and the single straight vertical mop handle do not move“ und seed 4711 war sauber.
+- **Kritzel auf ruhenden Flächen:** Nebets Schürze bekam dunkle Striche. Unterkörper ab einer Zeile aus der näheren Pose übernehmen und Bilder mit Flecken über der Zeile weglassen.
+- **Zweiter Lauf nicht immer besser:** „motion spread evenly“ ließ die Mutter drei Bilder stillstehen und dann springen. Erst ansehen, dann den besseren Lauf nehmen.
