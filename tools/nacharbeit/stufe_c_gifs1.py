@@ -62,6 +62,10 @@ def _basis_w(fid):
     return _basis(fid)[1]
 
 
+# Kopf (Haar bis Bart) im Stand von archimedes (Bogen schon um 6 px nach oben und 22 px je Seite erweitert)
+ARCHIMEDES_KOPF = (23, 73, 86, 122)
+
+
 def nr_93001():
     """Nr. 1 archimedes kopf_kratzen (17 Stellen): vorher 2 Bilder, die Hand sprang an den Kopf und er drehte sich
     dabei um. Jetzt aus dem GIF: Gemini beginnt aufrecht (Bild 0–7, anders als der gebeugte Stand) und endet gebeugt
@@ -72,20 +76,34 @@ def nr_93001():
     a = b.anim("kopf_kratzen")
     a["ms"] = 100
     a["folge"] = neu[::-1] + neu[1:]
-    # Haar über dem Kopf und Bart vor der Schulter (die Tunika links unten bleibt weiß)
-    _haar_toenen("archimedes", "kopf_kratzen", [(0, 50, 0, b.W), (50, 80, 96, b.W)])
+    # Kopf aus dem Stand (Haar, Gesicht und Konturen wie gezeichnet, Sebastian 21.12.), der Arm, der im Haar kratzt,
+    # bleibt aus dem GIF davor; Vergleichsbild mit gesenktem Arm ist das letzte (GIF-Bild 29)
+    _kopf_aus_stand("archimedes", "kopf_kratzen", ARCHIMEDES_KOPF, winkel=range(-20, 21, 5), unten_frei=26,
+                    arm_vor_kopf=len(neu) - 1)
 
 
-def _kopf_bild(stand, kasten, winkel):
+def _kopf_bild(stand, kasten, winkel, mit_hals=False):
     """Kopf des Stands (kasten = y0, y1, x0, x1) um winkel Grad um seine Mitte gedreht (nächster Nachbar),
-    im selben Kasten, 12 px Rand rundum für die Drehung."""
+    im selben Kasten, 12 px Rand rundum für die Drehung. mit_hals: zusätzlich die Maske des Halses, unten aus dem
+    Kasten um 16 px verlängert und mitgedreht (wo der Hals unter dem eingesetzten Kopf verlaufen darf)."""
     from PIL import Image
     y0, y1, x0, x1 = kasten
     r = 12
     k = np.zeros((y1 - y0 + 2 * r, x1 - x0 + 2 * r, 4), np.uint8)
     k[r:-r, r:-r] = stand[y0:y1, x0:x1]
+    hals = None
+    if mit_hals:
+        h = np.zeros(k.shape[:2], np.uint8)
+        unten = k[-r - 3:-r, ..., 3] > 0
+        spalten = unten.any(0)
+        h[-r - 6:, spalten] = 255
+        hals = h
     if winkel:
         k = np.array(Image.fromarray(k).rotate(winkel, Image.NEAREST))
+        if hals is not None:
+            hals = np.array(Image.fromarray(hals).rotate(winkel, Image.NEAREST))
+    if mit_hals:
+        return k, (y0 - r, y1 + r, x0 - r, x1 + r), hals > 0
     return k, (y0 - r, y1 + r, x0 - r, x1 + r)
 
 
@@ -152,13 +170,14 @@ def _kopf_lage_fest(c, stand, kasten, suche=50, winkel=(0,)):
     return best
 
 
-def _kopf_einsetzen(c, stand, kasten, dy, dx, winkel=0, unten_frei=14, ring_px=4):
+def _kopf_einsetzen(c, stand, kasten, dy, dx, winkel=0, unten_frei=14, ring_px=4, glieder=False):
     """Kopf des Stands verschoben (und gedreht) einsetzen; GIF-Kopfreste im Ring (ring_px) um den Stand-Kopf weg
     (außer im unteren Teil, wo Hals und Kragen anschließen)."""
     from scipy import ndimage
-    kopf, (y0, y1, x0, x1) = _kopf_bild(stand, kasten, winkel)
+    kopf, (y0, y1, x0, x1), halsmaske = _kopf_bild(stand, kasten, winkel, mit_hals=True)
     km = kopf[..., 3] > 0
     c = c.copy()
+    alt = c.copy()
     t = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
     ring = ndimage.binary_dilation(km, iterations=ring_px) & ~km
     unten = np.nonzero(km.any(1))[0].max() - unten_frei
@@ -171,27 +190,105 @@ def _kopf_einsetzen(c, stand, kasten, dy, dx, winkel=0, unten_frei=14, ring_px=4
     # dünne Striche (Umriss abstehender Strähnen) im Ring weg: was ein 3×3-Öffnen nicht übersteht
     m = t[..., 3] > 0
     t[weit & m & ~ndimage.binary_opening(m, np.ones((3, 3), bool))] = 0
-    # Hals unter dem Kinn: GIF-Gesichtsreste (zweites Kinn, Mund, Schnurrbart, wenn Gemini den Kopf tiefer hält)
-    # werden Haut; nur Linien, die ganz von Haut umschlossen sind, die Außenkontur bleibt
+    # Hals unter dem Kinn: GIF-Gesichtsreste (zweites Kinn, Mund, Schnurrbart, wenn Gemini den Kopf tiefer hält).
+    # Haut außerhalb des verlängerten Stand-Halses fällt weg samt ihrer Umrisslinie; Linien, die im Hals ganz von
+    # Haut umschlossen sind, werden Haut; der Hals bekommt an den Seiten wieder eine Kontur.
     hals = ndimage.binary_dilation(km, iterations=12) & ~km
     hals[:unten] = False
     rgb = t[..., :3].astype(int)
     da = t[..., 3] > 0
     haut = da & (rgb[..., 0] > 180) & (rgb[..., 0] - rgb[..., 2] > 25) & (rgb[..., 1] > 130)
-    zu = ndimage.binary_closing(haut, np.ones((5, 5), bool)) & da
+    dunkel = da & (rgb.max(-1) < 70)
+    erlaubt = ndimage.binary_dilation(halsmaske, iterations=1)
+    weg = hals & haut & ~erlaubt
+    weg |= hals & dunkel & ndimage.binary_dilation(weg, iterations=1) & ~ndimage.binary_dilation(haut & ~weg)
+    t[weg] = 0
+    haut &= ~weg
+    zu = ndimage.binary_closing(haut, np.ones((5, 5), bool)) & (t[..., 3] > 0)
     hautfarbe = kopf[km & (kopf[..., 0].astype(int) > 180) & (kopf[..., 0].astype(int) - kopf[..., 2] > 25)]
     if len(hautfarbe):
         farbe = np.median(hautfarbe[:, :3], 0).astype(np.uint8)
         farbe = hautfarbe[np.abs(hautfarbe[:, :3].astype(int) - farbe).sum(1).argmin(), :3]
         t[hals & zu & ~haut, :3] = farbe
+    rand = km & ~ndimage.binary_erosion(km)
+    if rand.any():
+        werte, anzahl = np.unique(kopf[rand][:, :3], axis=0, return_counts=True)
+        kontur = werte[anzahl.argmax()]
+        da = t[..., 3] > 0
+        offen = hals & haut & ndimage.binary_dilation(~da, iterations=1)
+        t[offen, :3] = kontur
     t[km] = kopf[km]
+    if glieder:
+        # Arme und Hände, die am Kopf vorbeigehen, bleiben aus dem GIF: Hautflächen (ohne Linien), die weit über
+        # den Ring hinausreichen; das GIF-Gesicht endet an Bart und Haar und bleibt weg
+        ta = alt[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+        h = _haut(ta)
+        lab, n = ndimage.label(h)
+        aussen = ~ndimage.binary_dilation(km, iterations=10)
+        for k in range(1, n + 1):
+            teil = lab == k
+            if (teil & aussen).sum() >= 15:
+                zurueck = ndimage.binary_dilation(teil, iterations=1) & (ta[..., 3] > 0) & ~km
+                t[zurueck] = ta[zurueck]
     # lose Teile, die ganz im Ring um den Kopf liegen (Strähnenreste), weg
     lab, n = ndimage.label(t[..., 3] > 0, structure=np.ones((3, 3), bool))
     for k in range(1, n + 1):
         teil = lab == k
         if not (teil & ~weit).any():
             t[teil] = 0
+    # lose Haarsträhnen etwas weiter weg (fliegendes Haar aus dem GIF), die weder Kopf noch Körper berühren
+    nah = np.zeros(c.shape[:2], bool)
+    nah[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = ndimage.binary_dilation(km, iterations=12)
+    nah = ndimage.binary_dilation(nah, iterations=12)
+    if glieder:
+        # fliegende helle GIF-Haarstraehne hinter dem Kopf (über der Kinnhöhe), Tuch und Haut bleiben
+        rgb = c[..., :3].astype(int)
+        hell = (c[..., 3] > 0) & (rgb.min(-1) > 150) & (rgb.max(-1) - rgb.min(-1) < 45)
+        oben = np.zeros(c.shape[:2], bool)
+        oben[:y0 + dy + unten] = True
+        kopfbereich = np.zeros(c.shape[:2], bool)
+        kopfbereich[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = km
+        straehne = hell & oben & nah & ~kopfbereich
+        c[straehne] = 0
+        # Umrissreste der Strähne: dünne Striche dort weg
+        m = c[..., 3] > 0
+        c[ndimage.binary_dilation(straehne, iterations=2) & m & ~ndimage.binary_opening(m, np.ones((3, 3), bool))
+          & ~kopfbereich] = 0
+        lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3), bool))
+        for k in range(1, n + 1):
+            teil = lab == k
+            if teil.sum() < 200 and not (teil & ~nah).any():
+                c[teil] = 0
+    lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3), bool))
+    for k in range(1, n + 1):
+        teil = lab == k
+        if teil.sum() < 200 and not (teil & ~nah).any():
+            c[teil] = 0
     return gif.kleinteile_weg(c, 12)
+
+
+def _augen_mitte(c):
+    """Mitte der weißen Augen (weiße Flecken, die vor allem an Haut grenzen; der weiße Kragen grenzt an den Anzug)
+    oder None."""
+    from scipy import ndimage
+    rgb = c[..., :3].astype(int)
+    da = c[..., 3] > 0
+    weiss = da & (rgb.min(-1) > 235)
+    haut = da & (rgb[..., 0] > 180) & (rgb[..., 0] - rgb[..., 2] > 25) & (rgb[..., 1] > 130)
+    lab, n = ndimage.label(weiss)
+    best = []
+    for k in range(1, n + 1):
+        teil = lab == k
+        if teil.sum() < 3:
+            continue
+        rand = ndimage.binary_dilation(teil, iterations=2) & ~teil
+        anteil = (haut & rand).sum() / max(1, rand.sum())
+        best.append((anteil, k))
+    best = [k for a, k in sorted(best, reverse=True)[:2] if a > 0.25]
+    if not best:
+        return None
+    ys, xs = np.nonzero(np.isin(lab, best))
+    return ys.mean(), xs.mean()
 
 
 def _anzug_blau(fid, an, grund=(72, 77, 107), schatten=(38, 43, 68)):
@@ -206,6 +303,13 @@ def _anzug_blau(fid, an, grund=(72, 77, 107), schatten=(38, 43, 68)):
         da = c[..., 3] > 0
         mx = rgb.max(-1)
         sw = da & (mx < 16)
+        # Haar um den Kopf (von vorn, mit weißen Augen) bleibt schwarz wie im Stand
+        mitte_augen = _augen_mitte(c)
+        if mitte_augen is not None:
+            yy, xx = np.mgrid[:c.shape[0], :c.shape[1]]
+            nah = (yy - mitte_augen[0]) ** 2 + (xx - mitte_augen[1]) ** 2 < 24 ** 2
+            da = da & ~nah
+            sw &= ~nah
         innen = ndimage.binary_erosion(sw, np.ones((3, 3), bool))
         mitte = da & (mx >= 16) & (mx <= 70) & (rgb[..., 0].astype(int) <= rgb[..., 2].astype(int) + 6)
         rgb[mitte] = grund
@@ -213,20 +317,49 @@ def _anzug_blau(fid, an, grund=(72, 77, 107), schatten=(38, 43, 68)):
         b.put(an, i, c)
 
 
-def _kopf_aus_stand(fid, an, kasten, winkel=range(-30, 31, 5), grenze=160, bilder=None):
+def _kopf_aus_stand(fid, an, kasten, winkel=range(-30, 31, 5), grenze=160, bilder=None, unten_frei=14,
+                    arm_vor_kopf=None, glieder=False):
     """In jedem Bild der Animation den Kopf des Stands einsetzen, der Kopfbewegung des GIFs folgend (Lage und
     Neigung je Bild gesucht). Bilder mit Fehler über grenze und Bilder außerhalb von bilder behalten den GIF-Kopf
-    (etwa wenn er von vorn zu sehen ist)."""
+    (etwa wenn er von vorn zu sehen ist). arm_vor_kopf = Nummer des GIF-Bilds mit gesenktem Arm: ein Arm, der vor
+    dem Kopf liegt, bleibt aus dem GIF (siehe _arm_maske)."""
     b = bogen(fid)
     st = b.get("idle", 0)
     n = b.anim(an)["bilder"]
     bilder = range(n) if bilder is None else bilder
-    lagen = {i: _kopf_lage(b.get(an, i), st, kasten, winkel=winkel) for i in bilder}
-    for i, (f, dy, dx, w) in lagen.items():
+    lagen = {i: _kopf_lage(b.get(an, i), st, kasten, winkel=winkel) for i in range(n)}
+    for i in bilder:
+        f, dy, dx, w = lagen[i]
         if f > grenze:
             continue
-        b.put(an, i, _kopf_einsetzen(b.get(an, i), st, kasten, dy, dx, w))
+        c = b.get(an, i)
+        neu = _kopf_einsetzen(c, st, kasten, dy, dx, w, unten_frei=unten_frei, glieder=glieder)
+        if arm_vor_kopf is not None:
+            _, ry, rx, _ = lagen[arm_vor_kopf]
+            arm = _arm_maske(c, np.roll(np.roll(b.get(an, arm_vor_kopf), dy - ry, 0), dx - rx, 1), kasten[0] + dy,
+                             kasten[2] + dx)
+            neu[arm] = c[arm]
+        b.put(an, i, neu)
     return lagen
+
+
+def _haut(c):
+    rgb = c[..., :3].astype(int)
+    return (c[..., 3] > 0) & (rgb[..., 0] > 150) & (rgb[..., 0] - rgb[..., 2] > 50)
+
+
+def _arm_maske(c, ref, oben, links):
+    """Arm vor dem Kopf: Haut im Bild c, die im Vergleichsbild ref (gleicher Kopf, Arm unten, auf die Kopflage
+    verschoben) keine Haut ist, rechts von links und bis 25 px unter dem Kopfkasten; dazu alle Haut über dem
+    Scheitel (Hand im Haar). Lücken bis 5 px geschlossen, samt 1-px-Umriss."""
+    from scipy import ndimage
+    box = np.zeros(c.shape[:2], bool)
+    box[:oben + 75, links - 25:] = True
+    a = _haut(c) & ~ndimage.binary_dilation(_haut(ref), iterations=2) & box
+    a = ndimage.binary_opening(a, np.ones((2, 2), bool))
+    a |= _haut(c) & (np.arange(c.shape[0])[:, None] < oben + 2) & box
+    a = ndimage.binary_closing(a, np.ones((5, 5), bool))
+    return ndimage.binary_dilation(a, iterations=1) & (c[..., 3] > 0)
 
 
 def _alle(name, an, ms=100, nummern=range(30), folge=None, fid=None):
@@ -262,12 +395,17 @@ def _schale_am_rand_weg(c):
     return c
 
 
+HANDTUCH_KOPF = (94, 140, 112, 152)
+
+
 def nr_93002():
     """Nr. 2 archimedes_handtuch heureka_posen: vorher 4 Posen, Jubel -> Losrennen sprang. Jetzt aus dem GIF:
     gebeugt mit Zirkel, Freudensprung mit hochgerissenen Armen, Landung in der Hocke (Bild 0–14). Den Lauf des GIFs
     (ab Bild 19) lassen wir weg: danach spricht er 0130 im Stand und rennt erst dann mit „heureka“ los."""
     _alle("archimedes_heureka", "heureka_posen", nummern=range(15))
-    _haar_toenen("archimedes_handtuch", "heureka_posen", kopf=(94, 140, 112, 152))
+    _haar_toenen("archimedes_handtuch", "heureka_posen", kopf=HANDTUCH_KOPF)
+    lagen = _kopf_aus_stand("archimedes_handtuch", "heureka_posen", HANDTUCH_KOPF, winkel=range(-60, 61, 5),
+                            unten_frei=20, grenze=999, glieder=True)
 
 
 def nr_93003():
@@ -337,9 +475,24 @@ def nr_93006():
     # GIF-Bild 13 ist verwischt (Augen nur ein weißer Fleck) und fällt aus der Folge
     neu = _alle("werbepause_ausrutschen", "ausrutschen", folge=[k for k in range(30) if k != 13])
     for i in neu:
-        b.put("ausrutschen", i, _schale_am_rand_weg(b.get("ausrutschen", i)))
+        c = _schale_am_rand_weg(b.get("ausrutschen", i))
+        # Staubwolke beim Aufprall weg: große weiße Flächen (Augen und Kragen sind klein) samt ihrem Umriss
+        from scipy import ndimage
+        weiss = (c[..., :3].min(-1) > 200) & (c[..., 3] > 0)
+        lab, n = ndimage.label(weiss)
+        if n:
+            g = ndimage.sum(weiss, lab, range(1, n + 1))
+            wolke = np.isin(lab, 1 + np.nonzero(g > 60)[0])
+            if wolke.any():
+                c[wolke] = 0
+                m = c[..., 3] > 0
+                umriss = ndimage.binary_dilation(wolke, iterations=2) & m & ~ndimage.binary_opening(m, np.ones((3, 3), bool))
+                c[umriss] = 0
+        b.put("ausrutschen", i, gif.kleinteile_weg(c, 25))
     _anzug_blau("dr_werbepause", "ausrutschen")
-    _kopf_aus_stand("dr_werbepause", "ausrutschen", WERBEPAUSE_KOPF, winkel=range(-45, 46, 5), bilder=range(13))
+    # Stand-Kopf nur, solange er im Profil steht (Bild 0–5); ab dem Wegrutschen schaut er im GIF erschrocken nach
+    # vorn, ein eingesetzter Profilkopf ließ dort Reste eines zweiten Gesichts am Hals (Sebastian 21.12.)
+    _kopf_aus_stand("dr_werbepause", "ausrutschen", WERBEPAUSE_KOPF, bilder=range(6))
 
 
 def nr_93007():
