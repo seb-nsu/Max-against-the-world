@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## Gesten mit Zwischenbildern aus PixelLab, Paket P18 (21. Dezember 2026)
+
+Neun Gesten (Smaugi schniefen; Sobek an Land gähnen; Stabmacher mustern; Steinmetz Staub pusten, Stirn wischen; Straßenmusiker stimmen; Super-Siegfried gähnen; Tiro Tafel glätten, umsehen) über Weg C, `tools/nacharbeit/gesten18_pixellab.py`, 15 Generierungen (drei Läufe verworfen). Toadi keuchen bleibt: Atemschleife mit Wechseln unter 200 px, springt nicht.
+- **Figuren breiter als 256 px** (Smaugi 310 px): PixelLab nimmt höchstens 256×256. Den rechten 256-px-Ausschnitt hochladen und im Rohstreifen die Spalten links davon (Schwanzspitze, bewegt sich nicht) aus Pose A einsetzen; Bild 0 bleibt so die volle Pose A, die Lage stimmt.
+- **Posen vor dem Lauf richtig zuordnen.** Smaugi 0→2 war nur Mund und Atemwölkchen; PixelLab hat dazwischen das ganze Wischen erfunden. Der harte Wechsel war 0→1. Erst Posen vergrößert nebeneinander ansehen, dann die Wechsel festlegen.
+- **Rückweg aus dem Hinweg.** Bei Sobek ist Pose 2 fast Pose 0; der eigene Lauf 1→2 hielt das Maul bis Bild 7 offen. `ERSATZ` spielt 0→1 rückwärts und spart den Lauf.
+- **Erfundene Effekte auslassen.** Tränen, Staubwolken und lose Brillen sind in den Spielposen nicht da und würden ein Bild lang aufblitzen; diese PixelLab-Bilder über `AUSLASSEN` weglassen, lose Punkte mit `NUR_RUMPF`.
