@@ -77,7 +77,35 @@ PIXELLAB = {"kalle", "max_vorn", "max_hinten", "max_aufrappeln", "modell_walk"}
 
 
 def _pixellab(name, w):
-    return gif.streifen(f"pl2_{name}", w)
+    bilder = gif.streifen(f"pl2_{name}", w)
+    return [_max_kontur(c) for c in bilder] if name.startswith("max_") else bilder
+
+
+# Sebastian 21.12. 10:52: bei Max „passen Pulli und Hose noch nicht ganz, nicht genug Struktur“. Im Stand sind Jeans
+# und Pulli ringsum mit dem dunklen Pulli-Ton (38, 43, 68) umrandet und der Pulli-Saum ist ein Umrisston-Band;
+# PixelLab lässt die Kontur stellenweise offen oder setzt den Pulli-Grundton an den Jeansrand, dann laufen Beine,
+# Ärmel und Hintergrund ineinander. Hier wird die Kontur wie im Stand geschlossen.
+_JEANS = ((18, 78, 137), (46, 104, 160), (13, 58, 106))
+_PULLI, _PULLI_DUNKEL = (58, 68, 102), (38, 43, 68)
+
+
+def _max_kontur(c):
+    c = c.copy()
+    leer = c[..., 3] == 0
+    farbe = c[..., :3]
+    jeans = np.any([(farbe == t).all(-1) for t in _JEANS], 0)
+    pulli = (farbe == _PULLI).all(-1) & ~leer
+    am_rand = ndimage.binary_dilation(leer, structure=ndimage.generate_binary_structure(2, 1)) & ~leer
+    zeilen = np.nonzero(jeans.sum(1) >= 4)[0]
+    unten = np.zeros_like(leer)
+    if len(zeilen):
+        unten[zeilen.min() + 2:] = True
+    # Beine und Aufschläge: Rand dunkel, ebenso einzelne Pulli-Grundton-Pixel zwischen Jeans und Rand
+    duenn = pulli & unten & ndimage.binary_dilation(jeans) & ~ndimage.binary_opening(pulli, np.ones((2, 2)))
+    c[((jeans | pulli) & am_rand & unten) | duenn, :3] = _PULLI_DUNKEL
+    # Pulli: Außenkontur geschlossen
+    c[pulli & am_rand & ~unten, :3] = _PULLI_DUNKEL
+    return c
 
 
 # ---------------------------------------------------------------- Kopf aus den gezeichneten Bildern
@@ -576,8 +604,10 @@ def nr_95012():
     GIF 6–29 ohne 16 und 18, 70 ms, die letzte Pose wird gehalten. Die Zelle wird 219 breit und oben 12 Zeilen höher
     (der Sprung ragte 4 px über die alte Zelle). Linien aus dem GIF bleiben erhalten (gif2_quellen.nur_linien)."""
     if "kalle" in PIXELLAB:
-        # PixelLab Weg C aus den drei gezeichneten Posen: Hocke -> Hochfahren/Sprung -> Stehen (Bild 0–8), Stehen ->
-        # Hände an den Kopf (Bild 9–16); der Koffer bleibt stehen. Zelle 219 breit, Höhe wie gezeichnet.
+        # PixelLab Weg C aus den drei gezeichneten Posen: Hocke -> Hochfahren -> Stehen (Bild 0–9), Stehen -> Hände an
+        # den Kopf (Bild 10–17); der Koffer bleibt stehen. Zelle 219 breit, Höhe wie gezeichnet. Die Hocke ist auf
+        # 0,88 verkleinert (Sebastian 21.12.: „im ersten Bild sehr groß gegenüber dem Stehen“), Bild 1 ist ein neuer
+        # Zwischenschritt Hocke (klein) -> Hocke vor dem Sprung, ab Bild 2 der bisherige Sprung.
         b = bogen("kalle")
         breiter(b, 219)
         bilder = _pixellab("kalle", 219)
@@ -682,7 +712,8 @@ def nr_95019():
     Pixel aus dem GIF (ein eingesetzter Kopf würde Pixel abschneiden); Stoffe wie die übrigen Max-GIFs."""
     if "max_aufrappeln" in PIXELLAB:
         # PixelLab Weg C: gezeichnetes Sitzbild -> gezeichnetes Kniebild, Pixel bleibt auf dem Kopf (kleine Löcher im
-        # Pulli beim Erzeugen gefüllt)
+        # Pulli beim Erzeugen gefüllt). Die Jeans der beiden gezeichneten Posen waren im Pulli-Marine; vor dem Erzeugen
+        # auf die Jeanstöne des Stands gesetzt (Sebastian 21.12.: „Hose hat die falsche Farbe“).
         _ersetzen("max", "aufrappeln", _pixellab("max_aufrappeln", bogen("max").W), 110)
         return
     b = bogen("max")
