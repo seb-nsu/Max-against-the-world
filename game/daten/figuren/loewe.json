@@ -23,18 +23,23 @@
    "schleife": true
   },
   "schnauben": {
-   "von": 8,
-   "bilder": 2,
+   "von": 19,
+   "bilder": 6,
    "ms": 130,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
+    4,
+    5,
     1,
     1,
-    1,
-    1,
-    1,
+    5,
+    4,
+    3,
+    2,
     0,
     0
    ]

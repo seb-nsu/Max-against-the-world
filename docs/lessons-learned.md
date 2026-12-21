@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 36. Kurze Gesten mit Zwischenbildern aus PixelLab, Paket P11 (21. Dezember 2026)
+
+Zwölf Gesten (Leonidas Pfeife drehen, Löwe schnauben, Maklerin notieren, neun Max-Gesten) über Weg C, `tools/nacharbeit/gesten11_pixellab.py`, 24 Generierungen (drei verworfene Erstläufe, zwei nicht genutzte Übergänge). Löwe Augenrollen bleibt hart.
+- **Max: Die Gestenposen sind anders gezeichnet als der Stand** (kürzerer Pulli, andere Jeansfalten). PixelLab überblendet den Stil über die Zwischenbilder, das wirkt ruhiger als der harte Wechsel. Wo zwei Gestenposen untereinander im Stil springen (Kopfschütteln 1 → 2), zeichnet PixelLab schon im ersten Bild den Stil der Endpose; die Hand bewegt sich trotzdem flüssig.
+- **Für jede Figur Figurbeschreibung, Blickrichtung und Ausgangspose mitgeben.** Ohne „the face stays in profile“ machte PixelLab aus Max' Kaugummi-Gesicht einen runden Klumpen; ohne „single tail, mouth stays closed“ bekam der Löwe zwei Schwänze.
+- **Bewegungen nur im Innern** (Augen rollen) fallen durch die Auswahl nach Umrissabstand; das ist gewollt, dort genügt der harte Wechsel.
+- **Breite Zellen** (Max 378 px) passen nicht in die 256-px-Grenze von pixminimax: nur den gemeinsamen Umriss beider Posen mit 4 px Rand hochladen, die Lage kommt über Bild 0 zurück.
