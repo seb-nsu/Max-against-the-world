@@ -139,6 +139,19 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     return aus
 
 
+def leere_zeilen_weg(b):
+    """Leere Zeilen unten abschneiden. cq_figur.gd rechnet die Bildhöhe aus der höchsten Bildnummer (vframes); eine
+    leere Zeile darunter (Rest eines früheren Laufs mit mehr Zwischenbildern) streckt die Figur doppelt hoch
+    (Agora-Aufnahme 21.12.: Cicero doppelt)."""
+    gesamt = max(int(v["von"]) + int(v["bilder"]) for v in b.d["animationen"].values())
+    zeilen = -(-gesamt // b.sp)
+    rest = b.im[zeilen * b.H:]
+    assert not rest[..., 3].any(), f"{b.fid}: Bilder unter der letzten Animationszeile"
+    b.im = b.im[:zeilen * b.H]
+    if zeilen == 1:
+        b.d.pop("spalten", None)
+
+
 def bauen(fid, an):
     b = Bogen(fid)
     a = b.anim(an)
@@ -176,6 +189,7 @@ def bauen(fid, an):
             halt = n if j == 0 else max(2, n - len(t))
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
+    leere_zeilen_weg(b)
     a["folge"] = folge
     if fest:
         a["ms"] = fest[0]
