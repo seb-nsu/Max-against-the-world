@@ -136,11 +136,15 @@ def _drehen(q, w):
     return np.asarray(Image.fromarray(q).rotate(w, resample=Image.NEAREST, expand=True))
 
 
-def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None, saum=2):
-    """Kopf des GIF-Bilds durch den bestpassenden gezeichneten Kopf ersetzen. Gibt (Bild, getauscht) zurück."""
+def _kopf_tauschen(c, quellen, haar, zeilen, rf, winkel=WINKEL, mindest=None, saum=2, flaeche_min=0.0):
+    """Kopf des GIF-Bilds durch den bestpassenden gezeichneten Kopf ersetzen. Gibt (Bild, getauscht) zurück.
+    flaeche_min: Kopf im GIF mindestens so groß (Anteil der mittleren Quellkopf-Fläche), sonst ist er halb verdeckt
+    (Arme über dem Kopf) und ein ganzer Kopf säße daneben ohne Hals (Sebastian 21.12.)."""
     import gemini_einpassen as ge
     ziel = _kopfmaske(c, haar, zeilen)
     if ziel.sum() < 30:
+        return c, False
+    if flaeche_min and ziel.sum() < flaeche_min * np.median([(q[..., 3] > 0).sum() for q in quellen]):
         return c, False
     ys, xs = np.nonzero(ziel)
     y0, x0 = max(0, ys.min() - 8), max(0, xs.min() - 8)
@@ -245,7 +249,7 @@ _max_koepfe = {}
 GETAUSCHT = {}
 
 
-def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL, kopf_von=None, kopf_min=None):
+def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL, kopf_von=None, kopf_min=None, flaeche_min=0.0):
     """kopf_von: Bewegung, deren alte Bilder die Köpfe liefern (Standard: an selbst)."""
     c = _max_farben(c)
     if an is not None:
@@ -254,7 +258,8 @@ def _max(c, rf, mindest=MAX_MINDEST, an=None, winkel=WINKEL, kopf_von=None, kopf
             von = kopf_von or an
             q = [_kopf_quelle(z, _haar_max, MAX_KOPF) for z in _koepfe(b, von, b.anim(von)["bilder"], [("idle", 0)])]
             _max_koepfe[an] = [k for k in q if k is not None and (k[..., 3] > 0).sum() > 200]
-        c, ok = _kopf_tauschen(c, _max_koepfe[an], _haar_max, MAX_KOPF, rf, winkel, mindest=kopf_min)
+        c, ok = _kopf_tauschen(c, _max_koepfe[an], _haar_max, MAX_KOPF, rf, winkel, mindest=kopf_min,
+                               flaeche_min=flaeche_min)
         GETAUSCHT.setdefault(an, []).append(ok)
         if not ok:
             c = _flach(c, _haar_max, MAX_HAAR, MAX_HAUT, MAX_UMRISS)
@@ -326,7 +331,8 @@ def nr_95017():
     q = _quelle("max", "max_licht", oben=LICHT_OBEN)
     # Köpfe aus den Redebildern (offener Mund, er brüllt WRRUMM): die alten Lichtröhren-Köpfe hatten ernste Augen
     # und keinen Mund, der GIF-Kopf hat dunkle Wimpernbalken und einen winzigen Mund (Sebastian 20.12.)
-    bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen", kopf_von="talk", kopf_min=0.15)
+    bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen", kopf_von="talk", kopf_min=0.15,
+                   flaeche_min=0.5)
               for i in range(30) if i not in LICHT_OHNE]
     _ersetzen("max", "lichtroehre_schwingen", bilder, 90)
 
@@ -434,6 +440,26 @@ def _kater_grau(c):
     for alt, neu in KATER_SCHATTEN.items():
         k = nah & (c[..., :3] == alt).all(-1)
         c[k, :3] = neu
+        kater |= k
+    return _wie_pixel(c, kater, hell_alt=(r * 3 + g * 6 + bl) / 10)
+
+
+PIXEL_TOENE = ((139, 155, 180), (192, 203, 220), (255, 255, 255))   # Streifen, Fell, Brust (pixel.png idle)
+PIXEL_UMRISS = (38, 43, 68)
+
+
+def _wie_pixel(c, kater, hell_alt):
+    """Kater wie Pixels Sprite (Sebastian 21.12.: „sieht weniger nach Pixel aus“): Fell überwiegend im hellen
+    Blaugrau, das dunkelste Viertel als Streifen, die hellsten Stellen weiß, und ein dunkler Umriss rundum, wo der
+    Kater an Durchsichtiges oder an Morphäus grenzt. Helligkeit aus dem GIF (vor dem Umfärben)."""
+    if kater.sum() < 20:
+        return c
+    w = hell_alt[kater]
+    stufe = np.digitize(w, (np.percentile(w, 25), np.percentile(w, 93)))
+    c[kater, :3] = np.array(PIXEL_TOENE)[stufe]
+    vier = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])
+    rand = kater & ndimage.binary_dilation(~kater, structure=vier)
+    c[rand, :3] = PIXEL_UMRISS
     return c
 
 
@@ -479,6 +505,35 @@ def _kalle_kopf(c, quellen, rf):
     return c2
 
 
+KALLE_STREIFEN = ((54, 72, 107), (38, 43, 68))     # Ringelshirt im Stand: Marine und Schatten (nicht Schwarz)
+
+
+def _kalle_shirt(c):
+    """Ringelshirt: Gemini malt die dunklen Streifen schwarz, im Stand sind sie marineblau (Sebastian 21.12.: Pulli
+    wechselt zwischen blau und schwarz). Dunkle Pixel zwischen weißen Streifen (7×7-Umgebung, nicht an Haut, Haar
+    und Brille) bekommen Marine, die tiefsten den Schattenton; die Außenkante bleibt Umriss. Kleine Löcher in den
+    Ärmeln (bis 20 px) werden mit der Nachbarfarbe geschlossen."""
+    c = c.copy()
+    m = c[..., 3] > 0
+    f = c[..., :3].astype(int)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    hell = (3 * r + 6 * g + b) / 10
+    weiss = m & (hell > 185) & (np.abs(r - b) < 40)
+    haut = m & (r > 180) & (g > 120) & (r - b > 40)
+    nahe = ndimage.uniform_filter(weiss.astype(float), 7) > 0.18
+    dunkel = m & (hell < 70) & (np.abs(r - b) < 35) & nahe & ~ndimage.binary_dilation(haut, iterations=3)
+    rand = m & ndimage.binary_dilation(~m, iterations=1)
+    c[dunkel & ~rand, :3] = KALLE_STREIFEN[0]
+    a = c[..., 3] > 0
+    lab, n = ndimage.label(ndimage.binary_fill_holes(a) & ~a)
+    if n:
+        gr = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+        loch = np.isin(lab, 1 + np.nonzero(gr <= 20)[0])
+        _, (iy, ix) = ndimage.distance_transform_edt(~a, return_indices=True)
+        c[loch] = c[iy[loch], ix[loch]]
+    return c
+
+
 KALLE_BILDER = [i for i in range(6, 30) if i not in (16, 18)]   # GIF 16, 18: Arm verwischt (weißer Schleier)
 
 
@@ -495,9 +550,88 @@ def nr_95012():
     q = _quelle("kalle", "kalle")
     koepfe = [_kopf_quelle(z, _haar_kalle, KALLE_KOPF) for z in _koepfe(b, "entsetzt", 3, [("idle", 0)])]
     koepfe = [k for k in koepfe if k is not None and (k[..., 3] > 0).sum() > 200]
-    bilder = [_sauber(_kalle_kopf(q[i], koepfe, rf), rf, 12) for i in KALLE_BILDER]
+    bilder = [_kalle_shirt(_sauber(_kalle_kopf(q[i], koepfe, rf), rf, 12)) for i in KALLE_BILDER]
     n = len(bilder)
     _ersetzen("kalle", "entsetzt", bilder, 70, list(range(n)) + [n - 1] * 8)
+
+
+def _haarspitze(c):
+    """Oberster Punkt von Max' Haar (größte Haarfläche): (y, x-Mitte der obersten 6 Haarzeilen)."""
+    h = (c[..., 3] > 0) & _haar_max(c[..., :3])
+    lab, n = ndimage.label(h)
+    if n == 0:
+        return None
+    gr = ndimage.sum(h, lab, range(1, n + 1))
+    h = lab == 1 + int(np.argmax(gr))
+    ys, xs = np.nonzero(h)
+    y = ys.min()
+    return y, float(xs[ys < y + 6].mean())
+
+
+def _kater_maske(c, y):
+    """Katze auf dem Kopf: alles über der Haarspitze und helle graublaue Teile, die daran hängen (Schwanz)."""
+    m = c[..., 3] > 0
+    f = c[..., :3].astype(int)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    oben = np.zeros(m.shape, bool)
+    oben[:y] = True
+    grau = m & ((3 * r + 6 * g + b) / 10 > 110) & (b >= r) & (b - r < 60) | (m & oben)
+    lab, n = ndimage.label(grau, structure=np.ones((3, 3)))
+    k = np.isin(lab, np.unique(lab[oben & grau])) & (lab > 0)
+    return ndimage.binary_dilation(k, iterations=1) & m & ~(_haar_max(c[..., :3]) & ~oben) | (m & oben)
+
+
+def _schwanz_weg(c, y, x, band=30, rest=40):
+    """Reste des GIF-Katzenschwanzes neben dem Kopf: helle graublaue Teile im Kopfband, die an den Rand der Figur
+    links vom Kopf an den Rand der Figur stoßen (Augenweiß liegt innen, Blick nach rechts), dazu ihre dunkle Kontur und kleine abgetrennte Inseln."""
+    m = c[..., 3] > 0
+    f = c[..., :3].astype(int)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    band_m = np.zeros(m.shape, bool)
+    band_m[: y + band] = True
+    grau = m & band_m & ((3 * r + 6 * g + b) / 10 > 110) & (b >= r) & (b - r < 60)
+    aussen = ndimage.binary_dilation(~m, iterations=3)
+    links = np.zeros(m.shape, bool)
+    links[:, : max(0, int(x) - 12)] = True
+    lab, n = ndimage.label(grau, structure=np.ones((3, 3)))
+    weg = np.isin(lab, np.unique(lab[grau & aussen & links])) & (lab > 0) & links
+    weg = ndimage.binary_dilation(weg, iterations=1) & m & ~_haar_max(c[..., :3]) & band_m
+    c[weg] = 0
+    # dünne dunkle Schwanzkontur (1–2 px breit), die am Haar hängen bleibt
+    m = c[..., 3] > 0
+    duenn = m & ~ndimage.binary_opening(m, structure=np.ones((3, 3))) & band_m & links
+    lab, n = ndimage.label(duenn, structure=np.ones((3, 3)))
+    haar = _haar_max(c[..., :3])
+    for k in range(1, n + 1):
+        t = lab == k
+        if t.sum() >= 3 and not (t & haar).any():
+            c[t] = 0
+    m = c[..., 3] > 0
+    lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n > 1:
+        groesse = ndimage.sum(m, lab, range(1, n + 1))
+        haupt = 1 + int(np.argmax(groesse))
+        klein = (lab > 0) & (lab != haupt) & (groesse[lab - 1] < rest)
+        c[klein] = 0
+    return c
+
+
+def _pixel_aufsetzen(c, pixel, versatz):
+    """Gezeichnete Pixel (aus dem alten Aufrappel-Bild) statt der GIF-Katze auf den Kopf setzen."""
+    spitze = _haarspitze(c)
+    if spitze is None:
+        return c
+    y, x = spitze
+    c = c.copy()
+    c[_kater_maske(c, y)] = 0
+    c = _schwanz_weg(c, y, x)
+    dy, dx = versatz
+    h, w = c.shape[:2]
+    for yy, xx in zip(*np.nonzero(pixel[..., 3] > 0)):
+        ty, tx = int(round(yy + y + dy)), int(round(xx + x + dx))
+        if 0 <= ty < h and 0 <= tx < w:
+            c[ty, tx] = pixel[yy, xx]
+    return c
 
 
 def nr_95019():
@@ -507,5 +641,14 @@ def nr_95019():
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_aufrappeln")
-    bilder = [_max(q[i], rf) for i in range(4, 30)]
+    # Pixel aus dem alten gezeichneten Bild (sitzt auf dem Kopf); die GIF-Katze sah nicht nach Pixel aus
+    # (Sebastian 21.12.). Versatz zur Haarspitze wie im alten Bild.
+    alt = b.get("aufrappeln", 2)
+    ay, ax = _haarspitze(alt)
+    km = _kater_maske(alt, ay)
+    ys, xs = np.nonzero(km)
+    pixel = np.zeros((ys.max() - ys.min() + 1, xs.max() - xs.min() + 1, 4), np.uint8)
+    pixel[ys - ys.min(), xs - xs.min()] = alt[ys, xs]
+    versatz = (ys.min() - ay, xs.min() - ax)
+    bilder = [_pixel_aufsetzen(_max(q[i], rf), pixel, versatz) for i in range(4, 30)]
     _ersetzen("max", "aufrappeln", bilder, 60)
