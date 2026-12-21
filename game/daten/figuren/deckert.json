@@ -137,8 +137,8 @@
   },
   "seitschritt": {
    "von": 51,
-   "bilder": 22,
-   "ms": 100,
+   "bilder": 12,
+   "ms": 140,
    "schleife": false
   },
   "stempeln": {

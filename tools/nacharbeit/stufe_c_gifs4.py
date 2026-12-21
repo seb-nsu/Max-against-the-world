@@ -38,21 +38,24 @@ def _umbrechen(b):
 _ALT = {}   # Zellgröße des Bogens vor der ersten Erweiterung durch dieses Paket (Bezug der Quellen)
 
 
-def _quelle(name):
+def _quelle(name, vorsilbe="g4"):
     datei, fid, bezug, bb, vor = AUFTRAEGE[name]
     b = bogen(fid)
     _ALT.setdefault(fid, (b.W, b.H))
     w0, h0 = _ALT[fid]
-    q = np.asarray(Image.open(ge.ZIEL / f"g4_{name}.png"))
+    q = np.asarray(Image.open(ge.ZIEL / f"{vorsilbe}_{name}.png"))
     qw = w0 + 2 * SEITE
     return [q[:, i * qw:(i + 1) * qw] for i in range(q.shape[1] // qw)], w0, h0
 
 
-def _bilder(name, nummern, mindest=6, magenta=True, klaeren=False):
-    """GIF-Bilder bereinigen; der Bogen wächst, falls die gewählten Bilder über die Zelle ragen."""
+def _bilder(name, nummern, mindest=6, magenta=True, klaeren=False, pixellab=False):
+    """GIF-Bilder bereinigen; der Bogen wächst, falls die gewählten Bilder über die Zelle ragen. PixelLab-Bilder
+    (pl4_*.png) sind aus dem Standbild gezeichnet: dort nur Krümel weg, Farben und Kontur bleiben."""
     fid = AUFTRAEGE[name][1]
     b = bogen(fid)
-    q, w0, h0 = _quelle(name)
+    q, w0, h0 = _quelle(name, "pl4" if pixellab else "g4")
+    if nummern is None:
+        nummern = range(len(q))
     sel = [q[i] for i in nummern]
     a = np.any([c[..., 3] > 0 for c in sel], 0)
     ys, xs = np.nonzero(a)
@@ -68,6 +71,9 @@ def _bilder(name, nummern, mindest=6, magenta=True, klaeren=False):
     aus = []
     for c in sel:
         c = c[OBEN - (b.H - h0):, links:links + b.W].copy()
+        if pixellab:
+            aus.append(gif.kleinteile_weg(c, mindest))
+            continue
         _schmidt_magenta_rand_weg(c)
         c = gif.kleinteile_weg(c, mindest)
         c = _fremd_weg(c, magenta)
@@ -188,6 +194,53 @@ def _zeilen_kuerzen(b):
         b.orig = b.orig[:zeilen * b.H].copy()
 
 
+# PixelLab-Fassung (21.12.2026, Paket P4): Skelett aus Sebastians GIF bzw. Anfang und Ende festgehalten, die Pixel
+# zeichnet PixelLab aus dem Standbild (Rückmeldungen 21.12.: unruhige Ränder, Archimedes wächst, Deckert-Nacken,
+# Werbepause sinkt ein, Gerd macht einen Schritt und Gesicht passt nicht). Quellen pl4_<name>.png im Format der
+# g4-Quellen (Zelle oben +50, seitlich +80, Figur wie im Stand). Ohne Eintrag gilt die GIF-Fassung von oben.
+PIXELLAB = {"archimedes_zirkel", "beamter_stempeln", "deckert_seitschritt", "werbepause_handy", "werbepause_gestank",
+            "erzaehler_drehbuch", "faehrmann_staken", "geist_fliehen", "gerd_rad", "gerd_praesentieren"}
+
+
+def _pixellab(name, an, folge, ms, mindest=8, duenne_weg=False, klein=0, strichfarbe=None):
+    fid = AUFTRAEGE[name][1]
+    bilder = _bilder(name, None, mindest, pixellab=True)
+    if strichfarbe:
+        bilder = [_striche_weg(c, strichfarbe) for c in bilder]
+    if duenne_weg:
+        bilder = [_duenne_weg(c, klein) for c in bilder]
+    _ersetzen(bogen(fid), an, bilder, folge, ms)
+
+
+def _striche_weg(c, farbe):
+    """1-px-Striche dieser Farbe abschälen (Archimedes: Kreisbogen am Zirkel hängt an der Spitze): ein Pixel mit
+    höchstens zwei deckenden Nachbarn (4er) fällt weg, bis nichts mehr fällt. Flächen dieser Farbe im Gewand haben
+    rundum Nachbarn und bleiben."""
+    for _ in range(80):
+        a = c[..., 3] > 0
+        n = ndimage.convolve(a.astype(int), np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]), mode="constant")
+        weg = a & (c[..., :3] == farbe).all(-1) & (n <= 2)
+        if not weg.any():
+            break
+        c[weg] = 0
+    return c
+
+
+def _duenne_weg(c, klein=0):
+    """Freistehende 1-px-Striche, die PixelLab neben die Figur zeichnet (Archimedes: Kreisbogen und Klammer am Boden),
+    und freie Teile unter klein Pixeln (Beamter: Blattkante unter dem Stempel) weg; die Figur (größte Fläche) bleibt."""
+    a = c[..., 3] > 0
+    lab, n = ndimage.label(a, np.ones((3, 3)))
+    if n < 2:
+        return c
+    g = ndimage.sum(a, lab, range(1, n + 1))
+    kern = ndimage.binary_erosion(a, np.ones((2, 2)))
+    for k in range(1, n + 1):
+        if k - 1 != int(g.argmax()) and (g[k - 1] < klein or not (kern & (lab == k)).any()):
+            c[lab == k] = 0
+    return c
+
+
 def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None, klaeren=False):
     fid = AUFTRAEGE[name][1]
     bilder = _bilder(name, nummern, magenta=magenta, klaeren=klaeren)
@@ -199,6 +252,9 @@ def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None, 
 def nr_94034():
     """34 archimedes zirkel: vorher 4 Posen, das Bücken ruckte. GIF: bückt sich (0–9), setzt den Zirkel auf und zieht
     den Kreis (10–29); danach richtet er sich über dieselben Bilder rückwärts wieder auf."""
+    if "archimedes_zirkel" in PIXELLAB:   # jedes 2. GIF-Bild, aufrichten über 6–0 rückwärts
+        return _pixellab("archimedes_zirkel", "zirkel", list(range(14)) + list(range(6, -1, -1)), 140,
+                         duenne_weg=True, strichfarbe=(90, 105, 136))
     _einbauen("archimedes_zirkel", "zirkel", range(30), list(range(30)) + list(range(12, -1, -1)))
 
 
@@ -206,6 +262,8 @@ def nr_94035():
     """35 beamter_2 stempeln: vorher 5 Posen mit großem Armweg. GIF: Stempel hoch, kräftig auf das Blatt, hochheben,
     draufpusten. Der Tisch aus dem GIF und die Pustewolke sind entfernt (gif4_quellen.py). Ab Bild 15 ist der Stempel
     wieder oben; der Abdruck auf dem (entfernten) Blatt bliebe sonst frei in der Luft stehen."""
+    if "beamter_stempeln" in PIXELLAB:
+        return _pixellab("beamter_stempeln", "stempeln", None, 140, duenne_weg=True, klein=80)
     b = bogen("beamter_2")
     bilder = _bilder("beamter_stempeln", range(30), klaeren=True)
     bilder = bilder[:15] + [gif.kleinteile_weg(c, 400) for c in bilder[15:]]
@@ -244,6 +302,8 @@ def _kopf_tausch(bilder, st, zeilen, leeren=None):
 def nr_94036():
     """36 deckert seitschritt: vorher 2 Posen, das Bein sprang. GIF: Schritt nach vorn und zurück (Bilder 4–25).
     Kopf mit Hut aus dem Stand (im GIF ohne Bartstoppeln, jünger)."""
+    if "deckert_seitschritt" in PIXELLAB:   # Kopf und Nacken aus dem Stand gezeichnet, kein Kopftausch nötig
+        return _pixellab("deckert_seitschritt", "seitschritt", None, 140)
     b = bogen("deckert")
     bilder = _kopf_tausch(_bilder("deckert_seitschritt", range(4, 26)), b.get("idle", 0), 46, 34)
     _ersetzen(b, "seitschritt", bilder)
@@ -253,6 +313,9 @@ def nr_94037():
     """37 dr_werbepause handy_nehmen: vorher 3 Posen. GIF (gespiegelt): Schild unter den Arm, Handy aus der Tasche,
     draufschauen, überrascht zurück. Bilder 13–17 sind im GIF verwischt (zwei Posen übereinander) und fehlen. Am Ende
     hält er das Handy kurz und nimmt über die ersten Bilder rückwärts das Schild wieder hoch (gibt das Handy zurück)."""
+    if "werbepause_handy" in PIXELLAB:   # Schild unter den Arm, Handy hoch; zurück über dieselben Bilder
+        vor = list(range(8))
+        return _pixellab("werbepause_handy", "handy_nehmen", vor + [7] * 5 + list(range(6, -1, -1)), 110)
     nummern = list(range(13)) + list(range(18, 30))
     vor = list(range(len(nummern)))
     _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)),
@@ -262,12 +325,16 @@ def nr_94037():
 def nr_94038():
     """38 dr_werbepause gestank_flucht: vorher 2 Posen. GIF (gespiegelt): hält sich die Nase, dreht sich weg und
     rennt los (Bilder 0–21); danach läuft er mit dem Renn-Gang nach rechts aus dem Bild (welt_4.gd)."""
+    if "werbepause_gestank" in PIXELLAB:   # schnuppert, Kopf zurück, Schild an die Hüfte, läuft los (Beine gerade)
+        return _pixellab("werbepause_gestank", "gestank_flucht", [0, 1, 2, 3, 3, 4, 4, 5, 6], 110)
     _einbauen("werbepause_gestank", "gestank_flucht", range(22), klaeren=True)
 
 
 def nr_94039():
     """39 erzaehler drehbuch_zurueck: vorher 3 Posen Hocke->Stand. GIF: blättert in der Hocke im Drehbuch, klappt es zu,
     klemmt es unter den Arm und richtet sich auf (Bilder 2–29)."""
+    if "erzaehler_drehbuch" in PIXELLAB:   # hebt das Drehbuch vom Boden auf (Ende von drehbuch_suchen), endet im Stand
+        return _pixellab("erzaehler_drehbuch", "drehbuch_zurueck", None, 130)
     _einbauen("erzaehler_drehbuch", "drehbuch_zurueck", range(2, 30))
 
 
@@ -275,6 +342,8 @@ def nr_94040():
     """40 faehrmann staken: vorher 3 Posen, großer Weg. GIF: setzt die Stange schräg an, stemmt sich dagegen und
     richtet sich wieder auf (alle 30 Bilder). Der Kittel kam im GIF in der Bogenpalette braun statt orange heraus (der
     Stand hat nur sechs Farben): je eine Stufe heller wie im Stand, sonst sprang die Farbe am Anfang und Ende."""
+    if "faehrmann_staken" in PIXELLAB:
+        return _pixellab("faehrmann_staken", "staken", None, 140)
     _einbauen("faehrmann_staken", "staken", range(30), farben=FAEHRMANN_FARBEN)
 
 
@@ -284,15 +353,21 @@ FAEHRMANN_FARBEN = {(184, 111, 80): (215, 118, 67), (116, 79, 63): (184, 111, 80
 def nr_94041():
     """41 geist fliehen: vorher 3 Posen, der Wechsel in den Flug sprang. GIF: reißt die Arme hoch, dreht sich und fliegt
     mit langem Laken davon (Bilder 0–24; danach steht er im GIF wieder ruhig)."""
+    if "geist_fliehen" in PIXELLAB:   # aus dem Stand: Arme hoch, zittert, dreht in den Flug (Ende = flucht 0)
+        return _pixellab("geist_fliehen", "fliehen", None, 90)
     _einbauen("geist_fliehen", "fliehen", range(25))
 
 
 def nr_94042():
     """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
     Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
+    if "gerd_rad" in PIXELLAB:   # Füße bleiben stehen, Gesicht und Sakko wie im Stand
+        return _pixellab("gerd_rad", "rad_drehen", None, 130)
     _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False, klaeren=True)   # Gerds Sakko ist lila
 
 
 def nr_94043():
     """43 gerd_glueck praesentieren: vorher 3 Posen. GIF: Schritt vor, offene Hand, Verbeugung, zurück (alle 30)."""
+    if "gerd_praesentieren" in PIXELLAB:   # offene Hand und kleine Verbeugung, Füße fest
+        return _pixellab("gerd_praesentieren", "praesentieren", [0, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9], 130)
     _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False, klaeren=True)

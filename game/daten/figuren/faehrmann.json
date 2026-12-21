@@ -1,6 +1,6 @@
 {
  "bild": [
-  232,
+  242,
   202
  ],
  "animationen": {
@@ -207,8 +207,8 @@
   },
   "staken": {
    "von": 49,
-   "bilder": 30,
-   "ms": 100,
+   "bilder": 15,
+   "ms": 140,
    "schleife": false
   },
   "ruhe_gemalt": {
