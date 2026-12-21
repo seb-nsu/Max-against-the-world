@@ -45,17 +45,23 @@
    ]
   },
   "eincremen": {
-   "von": 8,
-   "bilder": 2,
+   "von": 20,
+   "bilder": 6,
    "ms": 140,
    "schleife": false,
    "folge": [
     0,
     0,
+    2,
+    3,
+    4,
+    5,
     1,
     1,
-    1,
-    1,
+    5,
+    4,
+    3,
+    2,
     0,
     0
    ]
@@ -73,5 +79,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (geier) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (geier) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 20
 }

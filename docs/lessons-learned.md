@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 34. Kurze Gesten mit Zwischenbildern aus PixelLab, Paket P9 (21. Dezember 2026)
+
+Neun Gesten (FBI-Agent Gerät, lesen und Taste geben, Geier eincremen, Gerd Eigenwerbung und Preisschild, Hausmeister lesen, Ofentür halten und verbeugen) über Weg C, `tools/nacharbeit/gesten9_pixellab.py`, 16 Generierungen (zwei zweite Läufe, ein Fehlaufruf). Ausgelassen: Flimmer flackern (Blinzeln), Geist erschrecken (der Schreck soll schlagartig kommen), Geist Flucht (Lauf ohne Posenwechsel), Hausmeister spülen (kein Sprung).
+- **Erst die Umrissabstände messen.** Pixel, die nur in einer von zwei Posen deckend sind, zeigen schnell, welche Wechsel springen (FBI-Agent Gerät 1 → 2: 1.211 px) und welche nur Kleinigkeiten ändern (Hausmeister spülen: unter 260 px).
+- **Fremdfarben in Zwischenbildern gezielt entfernen.** Beim FBI-Agenten malte PixelLab in allen Zwischenbildern einen hellbraunen Fleck (Westen- und Hautfarben) auf den Ärmel. Weil der Bereich in der Endpose frei von diesen Farben ist, füllt `fleck_weg` sie im Kasten mit der Farbe des nächsten Nachbarn.
+- **Ein Schreck braucht keine Zwischenbilder.** Beim Geist blieb PixelLab vier Bilder beim Stand und zeichnete dann ein fremdes Gesicht; der harte Wechsel ist hier ohnehin gewollt.
+- **Ein Fehlaufruf kostet auch abgebrochen.** Ein versehentlich abgeschickter Lauf wurde sofort abgebrochen und trotzdem mit 1 Generierung berechnet. Aufrufe vor dem Abschicken vollständig prüfen.
