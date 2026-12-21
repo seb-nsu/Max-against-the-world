@@ -8,6 +8,7 @@ Nummern nr_94<Listennummer>; die Bilder laufen im GIF-Takt (100 ms), Rückwege �
 """
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 import gif_einpassen as gif  # noqa: E402
 import gemini_einpassen as ge  # noqa: E402
@@ -47,7 +48,7 @@ def _quelle(name):
     return [q[:, i * qw:(i + 1) * qw] for i in range(q.shape[1] // qw)], w0, h0
 
 
-def _bilder(name, nummern, mindest=6, magenta=True):
+def _bilder(name, nummern, mindest=6, magenta=True, klaeren=False):
     """GIF-Bilder bereinigen; der Bogen wächst, falls die gewählten Bilder über die Zelle ragen."""
     fid = AUFTRAEGE[name][1]
     b = bogen(fid)
@@ -70,8 +71,70 @@ def _bilder(name, nummern, mindest=6, magenta=True):
         _schmidt_magenta_rand_weg(c)
         c = gif.kleinteile_weg(c, mindest)
         c = _fremd_weg(c, magenta)
+        if klaeren:
+            c = _klaeren(c)
         aus.append(gif.saum(c, rf, np.ones(c.shape[:2], bool)))
     return aus
+
+
+def _klaeren(c, runden=2):
+    """Klarer Rand und keine Sprenkel (Sebastian 21.12.: Werbepause und Beamter „unruhig, krusselig“). Der GIF-Saum
+    hinterlässt direkt innen an der Kontur Mischfarben (Braun, Orange zwischen dunkler Kontur und hellem Stoff): Ein
+    Pixel der 2. Randreihe, das deutlich dunkler ist als die häufigste Farbe der tieferen Pixel (ab Reihe 3) im
+    5×5-Umfeld, bekommt diese Farbe. Im Innern bekommt ein Pixel ohne gleichfarbigen Nachbarn die häufigste
+    Nachbarfarbe, ebenso gleichfarbige Splitter unter vier Pixeln (Bruchstücke der Anzugpunkte, die von Bild zu Bild
+    flackern). Dunkle Pixel (Linien, Augen, Brille) bleiben."""
+    for _ in range(runden):
+        c = _splitter_weg(c)
+        a = c[..., 3] > 0
+        tiefe = ndimage.distance_transform_cdt(a, metric="chessboard")
+        h, w = a.shape
+        lum = c[..., :3].astype(int) @ np.array([299, 587, 114]) // 1000
+        k = (c[..., 0].astype(np.int64) << 16) | (c[..., 1].astype(np.int64) << 8) | c[..., 2]
+        neu = c.copy()
+        for y, x in zip(*np.nonzero(a & (tiefe >= 2) & (lum >= 70))):
+            y0, y1, x0, x1 = max(0, y - 2), min(h, y + 3), max(0, x - 2), min(w, x + 3)
+            if tiefe[y, x] == 2:
+                tief = tiefe[y0:y1, x0:x1] >= 3
+                kk, ll = k[y0:y1, x0:x1][tief], lum[y0:y1, x0:x1][tief]
+                if kk.size < 2:
+                    continue
+                werte, n = np.unique(kk, return_counts=True)
+                m = int(werte[n.argmax()])
+                if lum[y, x] < ll[kk == m][0] - 30:
+                    neu[y, x, :3] = (m >> 16, (m >> 8) & 255, m & 255)
+            else:
+                sy, sx = slice(max(0, y - 1), y + 2), slice(max(0, x - 1), x + 2)
+                kk = k[sy, sx][a[sy, sx]]
+                if (kk == k[y, x]).sum() == 1:
+                    werte, n = np.unique(kk[kk != k[y, x]], return_counts=True)
+                    m = int(werte[n.argmax()])
+                    neu[y, x, :3] = (m >> 16, (m >> 8) & 255, m & 255)
+        c = neu
+    return c
+
+
+def _splitter_weg(c, krume=4):
+    a = c[..., 3] > 0
+    lum = c[..., :3].astype(int) @ np.array([299, 587, 114]) // 1000
+    k = (c[..., 0].astype(np.int64) << 16) | (c[..., 1].astype(np.int64) << 8) | c[..., 2]
+    k = np.where(a, k, -1)
+    weg = np.zeros(a.shape, bool)
+    for f in np.unique(k[a & (lum >= 70)]):
+        lab, n = ndimage.label(k == f)
+        if n:
+            g = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+            weg |= np.isin(lab, 1 + np.nonzero(g < krume)[0])
+    h, w = a.shape
+    neu = c.copy()
+    for y, x in zip(*np.nonzero(weg)):
+        sy, sx = slice(max(0, y - 1), y + 2), slice(max(0, x - 1), x + 2)
+        kk = k[sy, sx][a[sy, sx] & ~weg[sy, sx]]
+        if kk.size:
+            werte, n = np.unique(kk, return_counts=True)
+            m = int(werte[n.argmax()])
+            neu[y, x, :3] = (m >> 16, (m >> 8) & 255, m & 255)
+    return neu
 
 
 ROT_SAUM = (162, 38, 51)   # Magenta-Mischpixel landen in der Bogenpalette als dieses Rot (Schienbein, Finger)
@@ -125,9 +188,9 @@ def _zeilen_kuerzen(b):
         b.orig = b.orig[:zeilen * b.H].copy()
 
 
-def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None):
+def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None, klaeren=False):
     fid = AUFTRAEGE[name][1]
-    bilder = _bilder(name, nummern, magenta=magenta)
+    bilder = _bilder(name, nummern, magenta=magenta, klaeren=klaeren)
     if farben:
         bilder = [umfaerben(c, farben) for c in bilder]
     _ersetzen(bogen(fid), an, bilder, folge, ms)
@@ -144,14 +207,17 @@ def nr_94035():
     draufpusten. Der Tisch aus dem GIF und die Pustewolke sind entfernt (gif4_quellen.py). Ab Bild 15 ist der Stempel
     wieder oben; der Abdruck auf dem (entfernten) Blatt bliebe sonst frei in der Luft stehen."""
     b = bogen("beamter_2")
-    bilder = _bilder("beamter_stempeln", range(30))
+    bilder = _bilder("beamter_stempeln", range(30), klaeren=True)
     bilder = bilder[:15] + [gif.kleinteile_weg(c, 400) for c in bilder[15:]]
     _ersetzen(b, "stempeln", bilder)
 
 
-def _kopf_tausch(bilder, st, zeilen):
+def _kopf_tausch(bilder, st, zeilen, leeren=None):
     """Kopf (oberste zeilen Zeilen samt Hut) aus dem Stand auf die GIF-Bilder setzen, ausgerichtet an Oberkante und
-    Gesichtsvorderkante. Gemini zeichnet das Gesicht jünger und ohne Bart (Deckert)."""
+    Gesichtsvorderkante. Gemini zeichnet das Gesicht jünger und ohne Bart (Deckert). Geleert wird der GIF-Kopf nur in
+    den obersten leeren Zeilen: darunter liegt der Nacken, der beim Stand-Kopf weiter hinten sitzt (Sebastian 21.12.:
+    Deckert verlor beim Seitschritt einen Teil vom Nacken)."""
+    leeren = zeilen if leeren is None else leeren
     def lage(c):
         a = c[..., 3] > 0
         top = int(np.nonzero(a.any(1))[0][0])
@@ -166,7 +232,7 @@ def _kopf_tausch(bilder, st, zeilen):
         top, vorn = lage(c)
         dx = vorn - vorn_s
         x0, x1 = max(0, links_s + dx), min(c.shape[1], vorn + 1)
-        c[top:top + zeilen, x0:x1] = 0
+        c[top:top + leeren, x0:x1] = 0
         for yy in range(zeilen):
             for x in xs:
                 if kopf[yy, x, 3] and 0 <= x + dx < c.shape[1]:
@@ -179,7 +245,7 @@ def nr_94036():
     """36 deckert seitschritt: vorher 2 Posen, das Bein sprang. GIF: Schritt nach vorn und zurück (Bilder 4–25).
     Kopf mit Hut aus dem Stand (im GIF ohne Bartstoppeln, jünger)."""
     b = bogen("deckert")
-    bilder = _kopf_tausch(_bilder("deckert_seitschritt", range(4, 26)), b.get("idle", 0), 46)
+    bilder = _kopf_tausch(_bilder("deckert_seitschritt", range(4, 26)), b.get("idle", 0), 46, 34)
     _ersetzen(b, "seitschritt", bilder)
 
 
@@ -189,13 +255,14 @@ def nr_94037():
     hält er das Handy kurz und nimmt über die ersten Bilder rückwärts das Schild wieder hoch (gibt das Handy zurück)."""
     nummern = list(range(13)) + list(range(18, 30))
     vor = list(range(len(nummern)))
-    _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)))
+    _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)),
+              klaeren=True)
 
 
 def nr_94038():
     """38 dr_werbepause gestank_flucht: vorher 2 Posen. GIF (gespiegelt): hält sich die Nase, dreht sich weg und
     rennt los (Bilder 0–21); danach läuft er mit dem Renn-Gang nach rechts aus dem Bild (welt_4.gd)."""
-    _einbauen("werbepause_gestank", "gestank_flucht", range(22))
+    _einbauen("werbepause_gestank", "gestank_flucht", range(22), klaeren=True)
 
 
 def nr_94039():
@@ -223,9 +290,9 @@ def nr_94041():
 def nr_94042():
     """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
     Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
-    _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False)   # Gerds Sakko ist lila
+    _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False, klaeren=True)   # Gerds Sakko ist lila
 
 
 def nr_94043():
     """43 gerd_glueck praesentieren: vorher 3 Posen. GIF: Schritt vor, offene Hand, Verbeugung, zurück (alle 30)."""
-    _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False)
+    _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False, klaeren=True)

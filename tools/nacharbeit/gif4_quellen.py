@@ -86,9 +86,63 @@ def _maske_mit_teilen(rgb, bg, mindest=200):
 
 MASKE = {"beamter_stempeln": _maske_mit_teilen}
 
+# Ohne nachgezogene Innenlinien: Werbepauses Punkte-Anzug (dunkle Zwischenräume würden zu Sprenkeln) und Archimedes
+# (Sebastian 21.12.: Konturen wurden schwärzer als im Stand).
+OHNE_LINIEN = {"werbepause_handy", "werbepause_gestank", "archimedes_zirkel"}
+
+# Gemini zoomt im Archimedes-GIF langsam heran (Figurfläche bis +12 %, Sebastian 21.12.: „wird größer“). Jedes Bild
+# wird um den Kehrwert der Zunahme (Wurzel aus dem Flächenverhältnis zu Bild 0, über 5 Bilder geglättet) um den
+# Fußpunkt verkleinert.
+ZOOM_AUSGLEICH = {"archimedes_zirkel"}
+
+
+def _zoom_ausgleichen(roh, bg):
+    flaeche = np.array([_maske_geschaelt(f, bg).sum() for f in roh], float)
+    z = np.sqrt(flaeche / flaeche[0])
+    z = np.convolve(np.pad(z, 2, mode="edge"), np.ones(5) / 5, mode="valid")
+    aus = []
+    for f, k in zip(roh, z):
+        m = _maske_geschaelt(f, bg)
+        ys, xs = np.nonzero(m)
+        fy, fx = int(ys.max()), int(xs.mean())
+        h, w = f.shape[:2]
+        klein = np.asarray(Image.fromarray(f).resize((round(w / k), round(h / k)), Image.LANCZOS))
+        n = np.empty_like(f)
+        n[:] = bg.astype(np.uint8)
+        oy, ox = fy - round(fy / k), fx - round(fx / k)
+        y0, x0 = max(0, oy), max(0, ox)
+        y1, x1 = min(h, oy + klein.shape[0]), min(w, ox + klein.shape[1])
+        n[y0:y1, x0:x1] = klein[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
+        aus.append(n)
+    return aus
+
 # Maßstab nur aus der Höhe (Bezugszelle zu GIF-Bild), ohne IoU-Suche: Bei Dr. Werbepause gleicht das erste GIF-Bild dem
 # Stand zu wenig (Schild höher, Nase zuhalten), die Suche nahm die Figur 8 % zu klein.
 NUR_HOEHE = {"werbepause_handy", "werbepause_gestank"}
+
+# Beine strecken: Im Gestank-GIF knickt Dr. Werbepause schon in Bild 0 ein (13 px unter dem Stand) und duckt sich am
+# Ende in den Lauf (bis 31 px), Sebastian 21.12.: „sinkt in den Boden“. Je Bild wird der Unterschied zum Stand-Scheitel
+# zu 60 % (höchstens 12 px) ausgeglichen, indem nur die Beine (unterhalb der Hüfte, 55 % der Höhe) gestreckt werden.
+BEINE_STRECKEN = {"werbepause_gestank": (0.6, 12)}
+
+
+def _beine_strecken(z, scheitel, anteil, hoechstens):
+    aus = []
+    for c in z:
+        ys = np.nonzero((c[..., 3] > 0).any(1))[0]
+        oben, unten = int(ys.min()), int(ys.max())
+        hub = min(hoechstens, round(anteil * max(0, oben - scheitel)))
+        if hub == 0:
+            aus.append(c)
+            continue
+        huefte = oben + round(0.55 * (unten - oben))
+        n = np.zeros_like(c)
+        n[:huefte - hub] = c[hub:huefte]
+        alt, neu = unten + 1 - huefte, unten + 1 - (huefte - hub)
+        quelle = huefte + (np.arange(neu) * alt // neu)
+        n[huefte - hub:unten + 1] = c[quelle]
+        aus.append(n)
+    return np.stack(aus)
 
 
 
@@ -146,10 +200,12 @@ def main():
         if "schein" in vor:
             for f in roh:
                 f[_schein(f)] = bg
+        if name in ZOOM_AUSGLEICH:
+            roh = _zoom_ausgleichen(roh, bg)
         ref = erweitert(zelle_basis(fid, *bezug), OBEN, SEITE)
         print(name, end=": ")
         z = np.stack(gif.umrechnen(roh, ref, palette_basis(fid), bb, suche=name not in NUR_HOEHE,
-                                   linien=gif.randfarbe(ref)))
+                                   linien=None if name in OHNE_LINIEN else gif.randfarbe(ref)))
         # Boden: tiefster Punkt über alle Bilder auf den tiefsten Punkt des Stands (Deckert steht 8 px über der
         # Zellunterkante; auf die Kante gesetzt sank er beim Seitschritt ein)
         unten = int(np.nonzero((z[..., 3] > 0).any((0, 2)))[0].max())
@@ -158,6 +214,8 @@ def main():
             z = np.concatenate([np.zeros_like(z[:, :dy]), z[:, :-dy]], 1)
         elif dy < 0:
             z = np.concatenate([z[:, -dy:], np.zeros_like(z[:, :-dy])], 1)
+        if name in BEINE_STRECKEN:
+            z = _beine_strecken(z, int(np.nonzero((ref[..., 3] > 0).any(1))[0].min()), *BEINE_STRECKEN[name])
         Image.fromarray(np.concatenate(list(z), 1)).save(ge.ZIEL / f"g4_{name}.png")
     gif._maske = _maske_alt
 
