@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## Gesten mit Zwischenbildern aus PixelLab, Paket P16 (21. Dezember 2026)
+
+Neun Gesten (Philosoph Bart kratzen, Laterne spähen; Pixel benommen, entsetzt, Heldenpose, Kabel, kerzengerade, Morsen, Tasse) über Weg C, `tools/nacharbeit/gesten16_pixellab.py`, 19 Generierungen (zwei Läufe verworfen). Ausgelassen: Piepsi piepen (Blinken gewollt), Pixel auf dem Schrank und Handtuch-Schlafen (nur eine Pose), Pixel schlafen (Atemschleife ohne Sprung).
+- **Posen vor dem Hochladen vergrößert ansehen, nicht nach der Folge raten.** Beim Philosophen war Pose 1 schon die Hand am Kinn (kleiner gezeichnet), der Lauf 1→2 war umsonst. Unpassende Zwischenposen (zerstückelte Laterne, kleinerer Philosoph) mit `WEGLASSEN` aus der Folge nehmen und direkt 0→2 laufen lassen.
+- **Bewegung innerhalb des Umrisses** (Hand vor dem Fass, Kopfdrehung der Katze): Der Umrissabstand ist dann ab Bild 2 null und das Skript verwirft alle Zwischenbilder. Dafür `FARBMASS` (zählt auch deutlich andersfarbige Pixel).
+- **Lose Teile vor dem Löcherfüllen entfernen.** Schwindelstriche über Pixels Kopf wuchsen sonst durch das Schließen an den Kopf an. PixelLab erfindet auch Requisiten in der Gegenrichtung (umgefallene Tasse, die in der Endpose schon weg ist): `NUR_RUMPF`.
+- **Fehlender Rückweg:** Kabel ablegen (Pose 2 → Stand) spielt das Aufheben rückwärts (`ERSATZ`), kostet keine eigene Generierung.
