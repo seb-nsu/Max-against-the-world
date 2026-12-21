@@ -915,3 +915,13 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 31. Gänge aus Meshy-Clips mit PixelLab, Paket P6 (21. Dezember 2026)
+
+Zehn Gänge (Maklerin, Moderwort, Mutter, Stabmacher, Waldemar, Zeldina, Sitcom-Vater mit und ohne Huhn, Hermes joggen, Dr. Werbepause rennen) wie Paket P5 über Weg B, `tools/nacharbeit/gaenge6_pixellab.py`, 34 Generierungen (eine Nachbesserung).
+- **Beinlänge aus dem Skelett strecken.** Die geschätzten Ober- und Unterschenkel waren kürzer als Hüfte bis Boden, der Körper wippte 8 px. Beine so strecken, dass Hüfte bis Boden etwa 0,97 der Beinlänge ist; Knöchel im Mittel dort, wo sie im Stand stehen (sonst lief der Zyklus nach hinten versetzt).
+- **Zellen über 256 px als Ausschnitt schicken.** Waldemar (270 × 310) ging als 256er-Ausschnitt hin, die Kopfspitze darüber kommt je Bild aus dem Stand, verschoben um das Wippen (Abgleich der 24 Kopfzeilen unter der Schnittkante). Dr. Werbepause (394 breit) passte als Ausschnitt ganz hinein.
+- **PixelLab übernimmt Bodenlinien und färbt Faltenschatten flächig.** Die Bodenlinie unter Stabmachers Stand wurde zum Strich zwischen den Füßen; Moderworts 1-px-Faltenfarbe wurde zu dunkelroten Flecken auf der Robe. Beides lässt sich nach Farbe und Form im Skript entfernen, ohne neu zu erzeugen.
+- **Schmale Zellen: hinterer Fuß kann verschwinden.** Maklerin (98 px breit) hatte im ersten Lauf in einem Bild ein spitzes Bein ohne Schuh. Neuer Lauf mit kleinerem Ausschlag (0,45) und „pumps on both feet“ in der Beschreibung war sauber.
+- **Armschwung über Winkel, nicht über Punkte mischen.** Für Hermes' Joggen wurden die Arme zwischen Stand und getauschten Armen gemischt; lineares Mischen der Punkte zog die Arme durch den Körper, Mischen der Winkel nicht.
+- **GIF- oder Meshy-Weg vergleichen.** Dr. Werbepause rennen gab es auch aus dem Gemini-GIF (PR 148, 11 Bilder); dort verschmierte das Punktemuster des Anzugs. Der Meshy-Weg behält das Muster und wurde genommen.

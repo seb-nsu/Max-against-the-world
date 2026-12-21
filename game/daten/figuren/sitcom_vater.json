@@ -119,9 +119,9 @@
   "walk": {
    "von": 39,
    "bilder": 12,
-   "ms": 73,
+   "ms": 69,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 100
   },
   "ruhe_gemalt": {
    "von": 29,
@@ -178,9 +178,9 @@
   "walk_leer": {
    "von": 61,
    "bilder": 12,
-   "ms": 73,
+   "ms": 69,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 100
   }
  }
 }
