@@ -915,3 +915,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 37. Max-Gesten mit Zwischenbildern aus PixelLab, Paket P12 (21. Dezember 2026)
+
+Zehn Max-Gesten (Lichtröhre heben, drei Mitbringsel, Nudeln, Pastille, Regen wischen, Rücken halten, Schlucken, Stempel ansehen) über Weg C, `tools/nacharbeit/gesten12_pixellab.py`, 19 Generierungen (drei verworfene Läufe). Landung, Pfütze und Pfützensprung zeigen nur einen Zustand ab Szenenbeginn, dort gibt es keinen Wechsel.
+- **Gegenstände, die erst in der Endpose auftauchen** (Drachenei, Kornsack, Lichtröhre), holt PixelLab sauber von unten in die Hände. Bei kleinen Dingen (Pastille, Energiezelle) malt es Flugbahnen, Leuchtringe oder Funken dazu; „nothing flies through the air“ oder „no glow“ half nur teilweise. Dann nur die ersten Bilder nehmen (`NUR_BILDER`), der Rest der Bewegung bleibt ein kleiner Sprung.
+- **Fremde Farbflecken** (roter Stempel in der Handfläche, den die gezeichneten Posen nicht haben) überstehen die Palettenzuordnung, weil die Farbe in der Palette steckt (Sneaker). Mit `FLECKEN` auf den Bereich über den Schuhen begrenzt entfernen.
+- **Gesten ohne `folge`** (Mitbringsel) spielen alle Bilder der Reihe nach; das Skript liest das jetzt als alte Folge.
