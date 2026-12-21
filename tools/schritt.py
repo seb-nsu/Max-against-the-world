@@ -39,6 +39,8 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
+    ("modell_0815", "walk"): (138, "PixelLab 21.12.2026 (GIF-Liste Nr. 20): rollt auf Rädern, der Körper wippt nur; "
+                                  "das Bodenband wandert nicht, deshalb das Tempo der GIF-Fassung (138 px je 1,84 s)"),
     ("sitcom_vater", "walk"): (48, "Prüffund 1218 (13.12.2026): breitere Hose und Hausschuh aus dem Stand, gleicher Gang "
                                    "wie vorher; Sebastian fand das Schritttempo mit 48 gut, die Band-Messung liefert "
                                    "mit dem neuen Schuh 40"),

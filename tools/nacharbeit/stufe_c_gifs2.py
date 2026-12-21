@@ -61,6 +61,25 @@ def _mittig(c, w, mitte_x):
     return aus
 
 
+# ---------------------------------------------------------------- PixelLab (21.12.2026)
+
+# Sebastian 21.12. zu PR 145: Max und Pixel sahen nicht nach den Sprites aus (Proportionen aus dem GIF), Kalles Arme
+# waren durchsichtig und das Ringelshirt wechselte die Farbe. Im Thread „GIFs einbauen 2 mit PixelLab“ wurde jede
+# Nummer mit PixelLab neu erzeugt und gegen die GIF-Fassung verglichen. Die bessere steht hier:
+# - Weg A (Skelett aus dem GIF, Pixel aus dem gezeichneten Bild): 14 gehen_vorn, 15 gehen_hinten
+# - Weg C (Übergang zwischen zwei gezeichneten Posen, Anfang und Ende festgehalten): 12 Kalle, 19 aufrappeln,
+#   20 Modell 08/15 (Schleife Stand -> Stand)
+# GIF-Fassung bleibt: 13 Sofa (PixelLab malte einen Sessel hinein bzw. blähte den Pulli auf), 17 Lichtröhre und
+# 18 gezogen (Schwung und Flug sind breiter als die 256 px, die PixelLab höchstens zeichnet), 22 Morphäus.
+# Quellen: quellen/stufe_c/pl2_<name>.png, Zellen in der Breite des Spielbogens, Figur an derselben Stelle wie im
+# gezeichneten Bild (Fußlinie und Zellmitte).
+PIXELLAB = {"kalle", "max_vorn", "max_hinten", "max_aufrappeln", "modell_walk"}
+
+
+def _pixellab(name, w):
+    return gif.streifen(f"pl2_{name}", w)
+
+
 # ---------------------------------------------------------------- Kopf aus den gezeichneten Bildern
 
 # Sebastian 20.12. (Paket 1): Bewegungen sehr gut, aber Gesicht, Haare und Schuhe verlieren Struktur und wirken
@@ -279,6 +298,10 @@ def nr_95013():
 def nr_95014():
     """14 Max gehen_vorn: Beine bewegten sich kaum (Schweben). Gang aus dem GIF, eine Periode (GIF 7–19, Bild 20 ≈
     Bild 7). 13 Bilder zu 75 ms ergeben denselben Zyklus wie vorher (8 × 120 ms), schritt_px bleibt 58."""
+    if "max_vorn" in PIXELLAB:
+        # PixelLab: gezeichnetes Vorderbild (Hände in den Taschen) mit den Skeletten von GIF 7–19 bewegt
+        _ersetzen("max", "gehen_vorn", _pixellab("max_vorn", bogen("max").W), 75)
+        return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_vorn")
@@ -288,6 +311,10 @@ def nr_95014():
 def nr_95015():
     """15 Max gehen_hinten: Rückengang aus dem Meshy-Render, Beine undeutlich. Gang aus dem GIF, eine Periode (GIF
     7–21, Bild 22 ≈ Bild 7), 15 Bilder zu 65 ms (Zyklus 0,975 s wie gehen_vorn, schritt_px 58)."""
+    if "max_hinten" in PIXELLAB:
+        # PixelLab: gezeichnetes Rückenbild mit den Skeletten von GIF 7–21 bewegt
+        _ersetzen("max", "gehen_hinten", _pixellab("max_hinten", bogen("max").W), 65)
+        return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_hinten")
@@ -383,6 +410,12 @@ MODELL_W = 166 + 2 * MODELL_SEITE
 def nr_95020():
     """20 Modell 08/15 walk (Finale, rollt zur Ofentür): vorher 2 Bilder. Jetzt wippt der Körper auf den Rädern und
     der Mopp schwingt mit (GIF 6–28, Bild 29 ≈ Bild 6)."""
+    if "modell_walk" in PIXELLAB:
+        # PixelLab Weg C: Stand -> Stand als Schleife, der Körper wippt auf den Rädern, der Mopp pendelt; zweimal je
+        # Zyklus, damit die Schleife so lang bleibt wie die GIF-Fassung (1,84 s, schritt_px unverändert)
+        _modell_breiter()
+        _ersetzen("modell_0815", "walk", _pixellab("modell_walk", MODELL_W), 115, list(range(8)) * 2)
+        return
     _modell_breiter()
     b = bogen("modell_0815")
     rf = gif.randfarbe(b.get("idle", 0))
@@ -542,6 +575,15 @@ def nr_95012():
     aus der Hocke neben dem Koffer hoch, springt vor Schreck und greift sich an den Kopf; der Koffer bleibt stehen.
     GIF 6–29 ohne 16 und 18, 70 ms, die letzte Pose wird gehalten. Die Zelle wird 219 breit und oben 12 Zeilen höher
     (der Sprung ragte 4 px über die alte Zelle). Linien aus dem GIF bleiben erhalten (gif2_quellen.nur_linien)."""
+    if "kalle" in PIXELLAB:
+        # PixelLab Weg C aus den drei gezeichneten Posen: Hocke -> Hochfahren/Sprung -> Stehen (Bild 0–8), Stehen ->
+        # Hände an den Kopf (Bild 9–16); der Koffer bleibt stehen. Zelle 219 breit, Höhe wie gezeichnet.
+        b = bogen("kalle")
+        breiter(b, 219)
+        bilder = _pixellab("kalle", 219)
+        n = len(bilder)
+        _ersetzen("kalle", "entsetzt", bilder, 80, [0, 0, 0] + list(range(1, n)) + [n - 1] * 8)
+        return
     import gif2_quellen as q2
     b = bogen("kalle")
     rf = gif.randfarbe(b.get("idle", 0))
@@ -638,6 +680,11 @@ def nr_95019():
     """19 Max aufrappeln (W2, Pixel landet auf Max' Kopf): vorher zwei Posen (Sitzen, Knien). Jetzt zieht er die
     Beine an, rollt aufs Knie und drückt sich hoch, Pixel bleibt auf dem Kopf sitzen. GIF 4–29, 60 ms. Kopf und
     Pixel aus dem GIF (ein eingesetzter Kopf würde Pixel abschneiden); Stoffe wie die übrigen Max-GIFs."""
+    if "max_aufrappeln" in PIXELLAB:
+        # PixelLab Weg C: gezeichnetes Sitzbild -> gezeichnetes Kniebild, Pixel bleibt auf dem Kopf (kleine Löcher im
+        # Pulli beim Erzeugen gefüllt)
+        _ersetzen("max", "aufrappeln", _pixellab("max_aufrappeln", bogen("max").W), 110)
+        return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
     q = _quelle("max", "max_aufrappeln")
