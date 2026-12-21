@@ -78,6 +78,8 @@ PIXELLAB = {"kalle", "max_vorn", "max_hinten", "max_aufrappeln", "modell_walk"}
 
 def _pixellab(name, w):
     bilder = gif.streifen(f"pl2_{name}", w)
+    if name in ("max_vorn", "max_hinten"):
+        return [_max_naht(_max_kontur(c)) for c in bilder]
     return [_max_kontur(c) for c in bilder] if name.startswith("max_") else bilder
 
 
@@ -106,6 +108,113 @@ def _max_kontur(c):
     # Pulli: Außenkontur geschlossen
     c[pulli & am_rand & ~unten, :3] = _PULLI_DUNKEL
     return c
+
+
+# Sebastian 21.12. 11:08: „die Hose hat bei den Läufen noch etwas wenig Struktur“. Der Seitengang (walk) hat je Bein eine
+# dunkle Naht nahe der Außenkante und das hintere Bein im dunklen Jeanston; PixelLab malt die Beine vorn/hinten einfarbig.
+# Hier je Zeile und Bein: Naht 3 px innerhalb der Außenkante, 2 px dunkler Jeanston an der Innenkante, zwei Zeilen
+# Schatten unter dem Pulli-Saum. Wo beide Beine in einer Zeile zusammenlaufen (Hüfte), Naht an beiden Seiten.
+_JEANS_DUNKEL = (13, 58, 106)
+
+
+def _max_naht(c, abstand=3, schatten=2):
+    c = c.copy()
+    jeans = np.any([(c[..., :3] == t).all(-1) for t in _JEANS], 0) & (c[..., 3] > 0)
+    zeilen = np.nonzero(jeans.sum(1) >= 4)[0]
+    if not len(zeilen):
+        return c
+    y0 = zeilen.min()
+    xs = np.nonzero(jeans[y0:y0 + 4].any(0))[0]
+    mitte = (xs.min() + xs.max()) / 2
+    for y in range(y0 + 2, c.shape[0]):
+        lab, n = ndimage.label(jeans[y])
+        for k in range(1, n + 1):
+            x = np.nonzero(lab == k)[0]
+            links, rechts = x.min(), x.max()
+            breite = rechts - links + 1
+            if breite < 6:
+                continue
+            bein_links = (links + rechts) / 2 < mitte
+            for seite_links in (True, False):
+                if breite > 22 or seite_links == bein_links:
+                    c[y, links + abstand if seite_links else rechts - abstand, :3] = _PULLI_DUNKEL
+                elif breite > 8:
+                    band = slice(links, links + schatten) if seite_links else slice(rechts - schatten + 1, rechts + 1)
+                    c[y, band, :3] = _JEANS_DUNKEL
+    for y in (y0, y0 + 1):
+        zeile = jeans[y] & ~(c[y, :, :3] == _PULLI_DUNKEL).all(-1)
+        c[y, zeile, :3] = _JEANS_DUNKEL
+    return c
+
+
+# Sebastian 21.12. 11:08: „Pixel sieht auf Max' Kopf noch nicht passend aus“. Die Katze auf dem Kopf (Landung, Sneaker,
+# Aufrappeln) stammt aus einem alten gezeichneten Bild: blass, ohne Streifen, braunes Halsband, größer als Pixel. Sie
+# wird hier entfernt und durch Pixels eigenes Sitzbild (pixel idle, Bild 0) ersetzt: rechte Kante wie die alte Katze,
+# Pfoten 3 px im Haar, die Haare bleiben davor.
+_HAAR = (115, 62, 57)
+_KATZE_BLASS = ((192, 203, 220), (139, 155, 180), (244, 244, 248), (255, 255, 255), (168, 180, 201))
+_KONTUR = ((24, 20, 37), (38, 43, 68))
+
+
+def _farbe(c, toene):
+    return np.any([(c[..., :3] == t).all(-1) for t in toene], 0) & (c[..., 3] > 0)
+
+
+def _katze_weg(c, oben=22):
+    """Katze über dem Haar entfernen. Gibt (Bild, Katzenmaske, Haarmaske) zurück; ohne Katze Maske leer."""
+    c = c.copy()
+    braun = _farbe(c, [_HAAR])
+    lab, n = ndimage.label(braun)
+    if not n:
+        return c, np.zeros(braun.shape, bool), braun
+    haar = lab == 1 + int(np.argmax(ndimage.sum(braun, lab, range(1, n + 1))))
+    blass = _farbe(c, _KATZE_BLASS)
+    blass[np.nonzero(haar.any(1))[0].min() + oben:] = False      # Sneaker in der Hand ist auch weiß
+    lab, n = ndimage.label(blass)
+    if n:
+        blass = np.isin(lab, 1 + np.nonzero(ndimage.sum(blass, lab, range(1, n + 1)) >= 30)[0])
+    deckend = c[..., 3] > 0
+    katze = (ndimage.binary_closing(blass, iterations=3) | ndimage.binary_dilation(blass, iterations=2)) & deckend & ~haar
+    katze |= braun & ~haar & ndimage.binary_dilation(blass, iterations=3)       # Halsband
+    katze &= ~(_farbe(c, _KONTUR) & ndimage.binary_dilation(haar, structure=ndimage.generate_binary_structure(2, 1)))
+    if not blass.any():
+        return c, np.zeros(braun.shape, bool), haar
+    c[katze] = 0
+    lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3)))
+    if n > 1:                                                   # lose Ohrspitzen
+        rest = np.isin(lab, 1 + np.nonzero(ndimage.sum(c[..., 3] > 0, lab, range(1, n + 1)) < 40)[0])
+        c[rest] = 0
+        katze |= rest
+    return c, katze, haar
+
+
+def _pixel_auf_kopf(c, pixel):
+    c, katze, haar = _katze_weg(c)
+    if not katze.any():
+        return c
+    x_rechts = np.nonzero(katze.any(0))[0].max()
+    oben = [np.nonzero(haar[:, x])[0].min() for x in range(x_rechts - 22, x_rechts - 6) if haar[:, x].any()]
+    y_unten = int(np.median(oben)) + 3
+    sp, ze = np.nonzero(pixel[..., 3].any(0))[0], np.nonzero(pixel[..., 3].any(1))[0]
+    k = pixel[ze[0]:ze[-1] + 1, sp[0]:sp[-1] + 1]
+    h, w = k.shape[:2]
+    y0, x0 = y_unten - h + 1, x_rechts - w + 1
+    for y, x in zip(*np.nonzero(k[..., 3])):
+        yy, xx = y0 + y, x0 + x
+        if not (0 <= yy < c.shape[0] and 0 <= xx < c.shape[1]) or haar[yy, xx]:
+            continue
+        if c[yy, xx, 3] and yy > y_unten - 3:                   # Haarspitzen und Kontur vor den Pfoten
+            continue
+        c[yy, xx] = k[y, x]
+    return c
+
+
+def _pixel_auf_max_kopf():
+    m = bogen("max")
+    pixel = bogen("pixel").get("idle", 0)
+    for an in ("landung", "sneaker", "aufrappeln"):
+        for i in range(m.anim(an)["bilder"]):
+            m.put(an, i, _pixel_auf_kopf(m.get(an, i), pixel))
 
 
 # ---------------------------------------------------------------- Kopf aus den gezeichneten Bildern
@@ -715,6 +824,7 @@ def nr_95019():
         # Pulli beim Erzeugen gefüllt). Die Jeans der beiden gezeichneten Posen waren im Pulli-Marine; vor dem Erzeugen
         # auf die Jeanstöne des Stands gesetzt (Sebastian 21.12.: „Hose hat die falsche Farbe“).
         _ersetzen("max", "aufrappeln", _pixellab("max_aufrappeln", bogen("max").W), 110)
+        _pixel_auf_max_kopf()
         return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
