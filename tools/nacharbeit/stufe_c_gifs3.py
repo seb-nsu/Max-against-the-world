@@ -67,6 +67,46 @@ def _ersetzen(b, an, neu):
     a.pop("folge", None)
 
 
+# ---------------------------------------------------------------- PixelLab (21.12.2026)
+
+# Paket 3 mit PixelLab (Thread „GIFs einbauen 3 mit PixelLab“): Die GIF-Fassungen sahen nicht nach den gezeichneten
+# Figuren aus (Köpfe eingesetzt, Farben umgesetzt, Linien nachgezogen). PixelLab zeichnet jede Bewegung aus dem
+# gezeichneten Standbild neu:
+# - Weg A (Skelett aus den GIF-Bildern, Pixel aus dem Standbild): 23 Oma, 109 Opa-Gang, 30 Wilma, 25 Ohrfeige
+#   (zwei Hälften mit derselben Rig), 26 Hebel (GIF-Bilder 0–14: aufrichten und greifen; oben halten, zurück;
+#   davor drei Bilder Weg C aus dem Sitz, sonst sprang der eingerollte Schwanz),
+#   33 Ägypter (Beine fest wie im Stand, Arme aus dem GIF; zurück in den Stand rückwärts), 24 Opa-Suchen (in die Knie)
+# - Weg C (Anfang und Ende festgehalten): 32 Zappmann vom Stand bis genau ins Bild „sitzen“ (vorher sprang er am
+#   Ende ein Stück), 24 Opa tastet auf allen vieren den Boden ab (Schleife aus dem letzten Knie-Bild)
+# GIF-Fassung bleibt: 27 Kriechen (PixelLab-Katze kleiner als der Stand, Sebastian 21.12.: so groß wie im Stand),
+# 28 Drehbuch, 29 Hoodie (Drehbuch und Hoodie gibt es im Standbild nicht), 31 Ziege (330 px breit, PixelLab
+# zeichnet höchstens 256 px).
+# Quellen: quellen/stufe_c/pl3_<name>.png, Zellen so groß wie der Bogen, Figur an derselben Stelle wie im Stand.
+PIXELLAB = {"oma_walk", "opa_walk", "opa_suchen", "wilma_joggen", "pixel_ohrfeige", "pixel_hebel",
+            "zappmann_hinsetzen", "aegypter_zucken"}
+# Zellbreite, in der PixelLab gezeichnet hat (Bogenbreite vor dem Paket)
+PL_ZELLE = {"oma": 134, "opa": 228, "wonder_wilma": 196, "pixel": 164, "zappmann": 208, "aegypter": 130}
+
+
+def _pixellab(fid, an, name, ms, folge=None):
+    b = bogen(fid)
+    w = PL_ZELLE[fid]
+    if b.W < w:                                           # Zelle wie im Spielbogen (z. B. Opa 228 für die Hocke)
+        breiter(b, w)
+        _umbrechen(b)
+    aus = []
+    for c in gif.streifen(f"pl3_{name}", w):
+        z = np.zeros((b.H, b.W, 4), np.uint8)
+        pad = (b.W - w) // 2                              # Bogen vorher verbreitert (breiter): mittig wie dort
+        z[:, pad:pad + w] = c
+        aus.append(z)
+    _ersetzen(b, an, aus)
+    a = b.anim(an)
+    a["ms"] = ms
+    if folge is not None:
+        a["folge"] = folge
+
+
 # Linienfarbe des Stands je Figur: Kleidung und Fell sollen ihre Strukturen behalten (Sebastian 20.12. 19:23, gilt
 # für alle Pakete: „im alten hat der Pulli klare Strukturen, im neuen Einheitsbrei“)
 LINIE = {"oma": (16, 6, 13), "aegypter": (24, 20, 37), "xxl_ziege": (24, 20, 37)}
@@ -145,6 +185,8 @@ def nr_93023():
     """23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). Erstes GIF zeigte Oma mit Gabel und Handtasche
     (Sebastian 20.12. 17:27); neues GIF aus der Vorlage mit leeren Händen kam 20.12. 17:40. Bilder 0–3 stehen still,
     die Beinumrisse wiederholen sich nach 14 Bildern (8–21, Abweichung 3 %). Kopf aus dem Stand."""
+    if "oma_walk" in PIXELLAB:  # Tasche an der Hüfte wie im Stand, schwingt mit dem Arm; kein Gurt nötig
+        return _pixellab("oma", "walk", "oma_walk", 80)
     _gang("oma", "walk", "oma_walk", 8, 14, 80)
     b = bogen("oma")
     a = b.anim("walk")
@@ -155,6 +197,8 @@ def nr_93023():
 def nr_93109():
     """109 opa walk: Oberkörper und Arm starr, Hand unter der Jacke. GIF-Schleife 19 Bilder (3–21), Arme pendeln.
     Farben wie der Stand, Kopf aus dem Stand."""
+    if "opa_walk" in PIXELLAB:  # 15 Bilder; ms so, dass ein Doppelschritt so lange dauert wie vorher (19 × 56)
+        return _pixellab("opa", "walk", "opa_walk", 71)
     b = bogen("opa")
     # ruhiger (Sebastian 21.12.): nur kräftige, längere Striche; Konturen von Tasche und Ärmeln bleiben
     bilder = _linien(_farben(_bilder("opa", "opa_walk", range(3, 22)), OPA_FARBEN), OPA_LINIE, schwelle=40, mindest=6)
@@ -214,6 +258,8 @@ def nr_93030():
     """30 wonder_wilma joggen (Geste und zugleich ihr Gang): nur 2 Bilder. Erstes GIF vor Magenta verlor das
     Trikot-Unterteil; zweites GIF vor Grün mit dem Lasso in der Hand (Sebastian 20.12. 18:02). Schleife 10 Bilder
     (11–20, Abweichung 6 %), als Geste zwei Runden. Kopf aus dem Stand."""
+    if "wilma_joggen" in PIXELLAB:
+        return _pixellab("wonder_wilma", "joggen", "wilma_joggen", 80, list(range(10)) * 2)
     b = bogen("wonder_wilma")
     bilder = _linien(_bilder("wonder_wilma", "wilma_joggen", range(11, 21)), (21, 7, 12), (38, 43, 68))
     bilder = _kopf_einsetzen("wonder_wilma", bilder)
@@ -355,6 +401,8 @@ def _farben(bilder, tabelle):
 def nr_93024():
     """24 opa suchen (FI_RAET_OPA_0080): Stehen, Bücken, Vierfüßler in 3 Posen. Jetzt geht er im GIF in die Knie, sucht
     auf allen vieren und steht auf demselben Weg wieder auf. Die Hocke ragt nach links: Zelle 228 breit."""
+    if "opa_suchen" in PIXELLAB:  # 0–13 in die Knie, 14–25 Boden abtasten, dann auf demselben Weg hoch
+        return _pixellab("opa", "suchen", "opa_suchen", 80, list(range(26)) + list(range(13, -1, -1)))
     b = bogen("opa")
     _ersetzen(b, "suchen", _linien(_farben(_bilder("opa", "opa_suchen", range(30)), OPA_FARBEN), OPA_LINIE))
     a = b.anim("suchen")
@@ -365,6 +413,8 @@ def nr_93024():
 def nr_93025():
     """25 pixel ohrfeige (W3_SOFA, vor der Zeile): Ducken, Sprung mit ausgestreckter Pfote, Landen, zurück in den Sitz
     (GIF-Bild 29 gleicht Bild 0)."""
+    if "pixel_ohrfeige" in PIXELLAB:
+        return _pixellab("pixel", "ohrfeige", "pixel_ohrfeige", 75)
     b = bogen("pixel")
     bilder = _pixel_arm_hell(_bilder("pixel", "pixel_ohrfeige", range(3, 30), mindest=4))
     _ersetzen(b, "ohrfeige", _kopf_einsetzen("pixel", bilder, min_deckung=0.85))
@@ -373,6 +423,10 @@ def nr_93025():
 
 def nr_93026():
     """26 pixel hebel: Aus dem Sitz aufrichten und mit beiden Pfoten nach oben greifen, dann wieder hinsetzen."""
+    if "pixel_hebel" in PIXELLAB:
+        # 0–2 Weg C vom Sitz (Schwanz eingerollt) zum ersten Skelett-Bild, 3–17 hoch und greifen; oben halten und
+        # auf demselben Weg zurück in den Sitz (Länge wie vorher)
+        return _pixellab("pixel", "hebel", "pixel_hebel", 70, list(range(18)) + [17] * 16 + list(range(16, -1, -1)))
     b = bogen("pixel")
     _ersetzen(b, "hebel", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_hebel", range(30), mindest=4), min_deckung=0.85))
     a = b.anim("hebel")
@@ -400,6 +454,8 @@ def nr_93029():
 def nr_93032():
     """32 zappmann hinsetzen (aufs Sofa, danach Ruhe „sitzen“): Arme sinken, er geht in die Knie und setzt sich.
     Nur waagerecht verschoben (senkrecht schoben sich die Schuhe unter die Zellkante, Sebastian 20.12. 17:22)."""
+    if "zappmann_hinsetzen" in PIXELLAB:  # letztes Bild = „sitzen“
+        return _pixellab("zappmann", "hinsetzen", "zappmann_hinsetzen", 110)
     b = bogen("zappmann")
     bilder = _schuhe(_bilder("zappmann", "zappmann_hinsetzen", range(30)), ZAPPMANN_SCHUHE, 192)
     # Rot kommt im Stand nicht vor; darüber (Hosenbeine, Saum vom Magenta-Rand) wird es Hosenschwarz
@@ -420,6 +476,9 @@ def nr_93032():
 
 def nr_93033():
     """33 aegypter schulterzucken: 2 Posen. Jetzt Arme lösen, Schultern hoch, Hände öffnen, wieder verschränken."""
+    if "aegypter_zucken" in PIXELLAB:  # Arme auf, oben halten, zurück verschränken
+        return _pixellab("aegypter", "schulterzucken", "aegypter_zucken", 70,
+                         list(range(15)) + [14] * 10 + list(range(13, -1, -1)))
     b = bogen("aegypter")
     bilder = _linien(_bilder("aegypter", "aegypter_zucken", range(30)), LINIE["aegypter"], mindest=4)
     _ersetzen(b, "schulterzucken", _kopf_einsetzen("aegypter", bilder))

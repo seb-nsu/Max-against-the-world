@@ -114,7 +114,7 @@
    "bilder": 10,
    "ms": 80,
    "schleife": false,
-   "schritt_px": 200,
+   "schritt_px": 220,
    "folge": [
     0,
     1,

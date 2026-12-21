@@ -126,8 +126,8 @@
   },
   "hinsetzen": {
    "von": 154,
-   "bilder": 30,
-   "ms": 80,
+   "bilder": 16,
+   "ms": 110,
    "schleife": false
   },
   "starren": {

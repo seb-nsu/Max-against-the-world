@@ -33,9 +33,9 @@
    "schleife": true
   },
   "walk": {
-   "von": 153,
-   "bilder": 19,
-   "ms": 56,
+   "von": 149,
+   "bilder": 15,
+   "ms": 71,
    "schleife": true,
    "schritt_px": 62
   },
@@ -180,7 +180,7 @@
   },
   "suchen": {
    "von": 123,
-   "bilder": 30,
+   "bilder": 26,
    "ms": 80,
    "schleife": false,
    "folge": [
@@ -210,10 +210,8 @@
     23,
     24,
     25,
-    26,
-    27,
-    28,
-    29,
+    13,
+    12,
     11,
     10,
     9,
