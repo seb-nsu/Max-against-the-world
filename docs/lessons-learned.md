@@ -915,3 +915,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 32. Kurze Gesten mit Zwischenbildern aus PixelLab, Paket P7 (21. Dezember 2026)
+
+Elf Gesten (Archimedes grübeln, Beamter 1 eindösen, Beamter 2 Brille putzen und Haare richten, Bernd davonschweben, Brian abwehren, Schild richten und seufzen, Cicero Armreif, räuspern und Toga zupfen) über Weg C, `tools/nacharbeit/gesten7_pixellab.py`, 22 Generierungen (zwei zweite Läufe).
+- **Alle elf sprangen.** Die Gestenposen sind oft in anderer Haltung gezeichnet als der Stand (Cicero frontal statt seitlich, Archimedes aufgerichtet). Ein Wechsel je Posenpaar mit `animate_image_pixminimax`, Anfang und Ende festgehalten, reicht; der Rückweg läuft über dieselben Bilder rückwärts, wenn die Geste zur Ausgangspose zurückkehrt.
+- **Die gezeichneten Posen bleiben, nur die Zwischenbilder kommen dazu.** So ändert sich am Stand und an der gehaltenen Pose kein Pixel; die gehaltene Pose wird um die Zahl der Zwischenbilder kürzer.
+- **PixelLab erreicht das Ende oft schon nach drei bis fünf von acht Bildern** und hält es dann mit leicht anders gezeichneten Flächen. Diese Bilder nach dem Umriss (nicht nach Farbe) aussortieren, sonst flimmert die Figur vor der Endpose.
+- **Springt der erste Lauf gleich ins Ende**, hilft ein zweiter mit „slow continuous motion over all frames“, einer genaueren Bahn der Hand und `initial_pose` (Cicero Toga, Bernd-Würfel).
+- **Vorhandene Zeichenfehler werden sichtbar.** Beamter 2 trägt in „haare_richten“ und „brille_putzen“ keine Brille und hat einen braunen Ärmel; vorher fiel das im harten Wechsel kaum auf, mit Zwischenbildern sieht man die Brille verschwinden.
