@@ -73,7 +73,7 @@ def _mittig(c, w, mitte_x):
 # 18 gezogen (Schwung und Flug sind breiter als die 256 px, die PixelLab höchstens zeichnet), 22 Morphäus.
 # Quellen: quellen/stufe_c/pl2_<name>.png, Zellen in der Breite des Spielbogens, Figur an derselben Stelle wie im
 # gezeichneten Bild (Fußlinie und Zellmitte).
-PIXELLAB = {"kalle", "max_vorn", "max_hinten", "max_aufrappeln", "modell_walk"}
+PIXELLAB = {"kalle", "max_vorn", "max_hinten", "max_aufrappeln", "modell_walk", "morphaeus_kater"}
 
 
 def _pixellab(name, w):
@@ -638,6 +638,17 @@ def nr_95022():
     das Schild fallen, macht einen weiten Ausfallschritt, Pixel springt ihm in die Arme, er zieht ihn an die Brust
     und richtet sich auf. Der Ausfallschritt braucht die Zelle 60 px breiter je Seite. Pixel ist grau statt orange.
     welt_3.gd blendet die echte Pixel-Figur aus, wenn der Kater im GIF auftaucht (Bild 10)."""
+    if "morphaeus_kater" in PIXELLAB:
+        # Sebastian 21.12./22.12.: der GIF-Kater sah nicht nach Pixel aus (schlank, braune Pfoten, kein Gesicht).
+        # Bild 0–9 Morphäus aus dem GIF ohne Kater; Bild 10–16 GIF-Körper mit Pixels eigenen Sprungbildern
+        # (pixel springen 0/3/4/5/6, gespiegelt): Pixel sitzt 110 px vor Morphäus am Boden (welt_3.gd stellt ihn
+        # so hin), springt ihm in die Hände; Bild 16 = Pixel in den Händen. Endpose „Pixel im Arm“ mit PixelLab
+        # inpaint_image auf dem GIF-Stehbild (10 Gen.), Bild 17–28 pixminimax von Bild 16 zur Endpose (2 Gen.).
+        # Zelle 330 breit (Pixel am Boden ragt über 273 hinaus), Farben auf Morphäus- und Pixel-Bogen gerundet.
+        b = bogen("morphaeus")
+        breiter(b, 330)
+        _ersetzen("morphaeus", "kater_halten", gif.streifen("pl2_morphaeus_kater", 330), 100)
+        return
     b = bogen("morphaeus")
     if b.W < MOR_W:
         breiter(b, MOR_W)

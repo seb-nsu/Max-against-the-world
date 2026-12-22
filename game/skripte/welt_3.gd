@@ -1607,9 +1607,10 @@ func _morphaeus_faengt_pixel() -> void:
 		return
 	# von der Seite, auf der Max nicht steht, damit Morphäus nicht in Max landet
 	var von_links := mor.position.x < pix.position.x
-	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 90.0:
+	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 150.0:
 		von_links = C.Max.position.x > pix.position.x
-	var ziel := pix.position + Vector2(-46.0 if von_links else 46.0, 4.0)
+	# 110 px Abstand: im Bild springt Pixel 110 px vor Morphäus vom Boden in seine Hände (PixelLab-Fassung 22.12.2026)
+	var ziel := pix.position + Vector2(-110.0 if von_links else 110.0, 4.0)
 	await mor.laufen_zu(ziel, 80.0)
 	mor.schauen_zu(pix.position.x)
 	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)

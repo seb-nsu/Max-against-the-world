@@ -58,7 +58,7 @@
   "moderwort": {"brust": 91, "fuss": [-16.0, 51.0], "boden": 0, "atmen": true, "schatten": true},
   "moderwort_kochloeffel": {"brust": 91, "fuss": [-15.5, 50.5], "boden": 1, "atmen": true, "schatten": true},
   "moderwort_ohne_stab": {"brust": 91, "fuss": [-15.0, 50.0], "boden": 1, "atmen": true, "schatten": true},
-  "morphaeus": {"brust": 93, "fuss": [-8.5, 22.0], "boden": 8, "atmen": true, "schatten": true},
+  "morphaeus": {"brust": 93, "fuss": [-9.0, 22.0], "boden": 8, "atmen": true, "schatten": true},
   "mutter": {"brust": 84, "fuss": [2.5, 15.5], "boden": 0, "atmen": true, "schatten": true},
   "mutti": {"brust": 145, "fuss": [8.0, 78.5], "boden": 2, "atmen": false, "schatten": false},
   "mutti_aus": {"brust": 151, "fuss": [6.0, 78.5], "boden": 8, "atmen": false, "schatten": false},

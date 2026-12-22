@@ -1,6 +1,6 @@
 {
  "bild": [
-  273,
+  330,
   217
  ],
  "animationen": {
@@ -162,7 +162,7 @@
   },
   "kater_halten": {
    "von": 61,
-   "bilder": 30,
+   "bilder": 29,
    "ms": 100,
    "schleife": false
   },
