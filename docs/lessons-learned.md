@@ -915,3 +915,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 30. GIF-Paket P21 mit PixelLab (22. Dezember 2026)
+
+Löwe Sprung und Krone ohne GIF (Gemini lehnt den Löwen wegen Drittrechten ab), `tools/nacharbeit/gif21_pixellab.py`, 6 Generierungen, kein Lauf verworfen.
+- **Erst die Schlüsselposen richten, dann Übergänge erzeugen.** Absprung und Landung waren kleiner als der Stand, ohne Auge und ohne Schwanz. PixelLab übernimmt solche Fehler in jedes Zwischenbild. Aus dem großen Gemini-Bild neu verkleinert (Kopf so groß wie im Stand) stimmten alle sechs Übergänge im ersten Lauf.
+- **Fehlt ein Zustand, eine Pose dazwischensetzen.** „Steht ohne Krone“ (Endpose, Krone wegretuschiert) trennt Landung und Griff zur Krone, so erscheint die Krone erst in der Pfote.
+- **Flughöhe messen.** Der Schwerpunkt je Bild zeigte zwei Hüpfer, weil die gestreckte Pose tiefer in der Zelle lag als der Absprung. Verschieben je Bild macht daraus einen Bogen.
