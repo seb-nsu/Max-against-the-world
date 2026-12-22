@@ -87,7 +87,7 @@
   "sicherheitsmann": {"brust": 93, "fuss": [3.5, 26.5], "boden": 0, "atmen": true, "schatten": true},
   "sitcom_mutter": {"brust": 83, "fuss": [4.5, 14.5], "boden": 0, "atmen": true, "schatten": true},
   "sitcom_sohn": {"brust": 81, "fuss": [8.0, 19.0], "boden": 0, "atmen": true, "schatten": true},
-  "sitcom_vater": {"brust": 85, "fuss": [4.0, 27.0], "boden": 0, "atmen": true, "schatten": true},
+  "sitcom_vater": {"brust": 99, "fuss": [4.0, 27.0], "boden": 0, "atmen": true, "schatten": true},
   "sitcom_vater_kiste": {"brust": 71, "fuss": [9.5, 47.5], "boden": 0, "atmen": true, "schatten": true},
   "smaugi": {"brust": 107, "fuss": [-35.0, 103.0], "boden": 0, "atmen": true, "schatten": true},
   "sobek": {"brust": 14, "fuss": [-7.5, 48.5], "boden": 5, "atmen": false, "schatten": false},

@@ -915,3 +915,8 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## GIF-Liste mit PixelLab, Paket P25 (22. Dezember 2026)
+
+- **Sprünge brauchen Platz in der Zelle.** Beim Sitcom-Vater (Nr. 95, `tools/nacharbeit/gifs25_pixellab.py`) füllte der Stand die Zelle fast ganz aus; im Sprung zog er nur die Knie an, der Kopf blieb auf Stehhöhe. Abhilfe: Bogen mit `_hoeher` oben erweitern (Fußpunkt bleibt unten) und die Luftbilder im Skript entlang einer Flugkurve anheben.
+- **Sprung ohne GIF in drei Läufen:** Stand→Hocke, Hocke→Luft, Luft→Hocke, jeweils mit festem Anfang und Ende und der Reihenfolge im Prompt („first the legs stretch while the toes still touch the ground, then both slippers leave the ground“). Alle drei passten im ersten Lauf (3 Generierungen); das Aufrichten ist der erste Lauf rückwärts.
