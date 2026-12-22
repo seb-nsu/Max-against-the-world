@@ -6,6 +6,7 @@ Schmidts Gang); hier nur Magenta-Saum schälen, Krümel weg und den Außenrand i
 Nummern nr_93<Listennummer>.
 """
 import numpy as np
+from pathlib import Path
 
 import gif_einpassen as gif  # noqa: E402
 import gemini_einpassen as ge  # noqa: E402
@@ -181,6 +182,34 @@ def _oma_gurt(bilder):
     return aus
 
 
+OMA_STAND_ANIM = ("idle", "reden_pose", "talk", "ruhe_gemalt")
+
+
+def _oma_stand_mit_tasche():
+    """Stand mit derselben Tasche wie der neue Gang (sonst sprang der Arm Stand→Gang; Koordinator 22.12., bis zum
+    Merge zurücknehmbar). Grundbild = Ausgangsbild des Gangs (pl3_oma_stand.png). Die alten Standbilder bestehen aus
+    Grundbild, Atmen (Oberkörper bis Zeile 108 einen Pixel tiefer) und Mundbildern: beides wird übertragen."""
+    b = bogen("oma")
+    neu = np.asarray(Image.open(Path(__file__).parent / "quellen/stufe_c/pl3_oma_stand.png").convert("RGBA"))
+    basis = b.get("idle", 0).astype(int)
+    for an in OMA_STAND_ANIM:
+        for i in range(b.anim(an)["bilder"]):
+            alt = b.get(an, i)
+            fehler = {}
+            for dy in (0, 1):
+                v = np.roll(basis, dy, 0)
+                fehler[dy] = int((np.abs(v[:108] - alt[:108].astype(int)).sum(2) > 0).sum())
+            dy = min(fehler, key=fehler.get)
+            c = neu.copy()
+            if dy:
+                c[:108] = np.roll(neu, dy, 0)[:108]
+            v = np.roll(basis, dy, 0)
+            mund = np.zeros(alt.shape[:2], bool)
+            mund[36:50, 82:100] = np.abs(v[36:50, 82:100] - alt[36:50, 82:100].astype(int)).sum(2) > 0
+            c[mund] = alt[mund]
+            b.put(an, i, c)
+
+
 def nr_93023():
     """23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). Erstes GIF zeigte Oma mit Gabel und Handtasche
     (Sebastian 20.12. 17:27); neues GIF aus der Vorlage mit leeren Händen kam 20.12. 17:40. Bilder 0–3 stehen still,
@@ -189,7 +218,9 @@ def nr_93023():
         # Sebastian 22.12.: Tasche an der Hüfte passte nicht. Neues GIF nach Vorlage stufe-1/023_oma_walk (naher Arm
         # angewinkelt, Tasche am Riemen in der Armbeuge, immer ganz sichtbar); Ausgangsbild für PixelLab ist die
         # Vorlage ÷4, nicht der Stand. 15 Bilder Weg A, Bild 10 (Beine verwaschen) per Weg C zwischen 9 und 11.
-        return _pixellab("oma", "walk", "oma_walk", 75)
+        _pixellab("oma", "walk", "oma_walk", 75)
+        _oma_stand_mit_tasche()
+        return
     _gang("oma", "walk", "oma_walk", 8, 14, 80)
     b = bogen("oma")
     a = b.anim("walk")
