@@ -840,6 +840,52 @@ func _dose_zerspringt() -> void:
 	_vater_ohne_dose()
 
 
+## Zur Geste arme_hoch (W4_SIT_VAT_0570) wirft der Vater die Hühnerdose hoch. Bis zum Loslassen ist sie im Bogen
+## gezeichnet, danach fliegt sie als eigenes Bild nach oben aus dem Raum; zu W4_SIT_NAR_0580 kommt sie wieder
+## herunter und zerspringt (CQEffekte.BILDER). Maße: tools/nacharbeit/gifs25_pixellab.py nr_96.
+const DOSE_BILD := "res://grafik/props/w4_huehnerdose.png"
+const DOSE_IN_DER_HAND := Vector2(56.5, -174.5)  # Mitte der Dose im Wurfbild, vom Fußpunkt aus (Blattpixel)
+const DOSE_LOS := 0.48  # sechs Schritte à 80 ms: ab hier sind die Hände im Bogen leer
+
+
+func _dose_fliegt() -> void:
+	var v = C.get_character("SitcomVater")
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or CQFigur.gesten_aus()
+		or not (v is CQFigur and v.is_inside_tree() and v.hat_animation("arme_hoch"))
+	):
+		return
+	var ap: AnimationPlayer = v.get_node("AnimationPlayer")
+	var geduld := 3.0  # die Geste beginnt erst mit der nächsten Zeile
+	while ap.current_animation != "arme_hoch" or ap.current_animation_position < DOSE_LOS:
+		geduld -= v.get_process_delta_time()
+		await Spiel.get_tree().process_frame
+		if geduld < 0.0 or E.cutscene_skipped or not is_instance_valid(v) or not v.is_inside_tree():
+			return
+	_dose_zerspringt()  # redet er nach der Geste weiter, sind seine Hände schon leer
+	var links: bool = v.get_node("Sprite2D").flip_h
+	var seite := -1.0 if links else 1.0
+	var dose := Sprite2D.new()
+	dose.texture = load(DOSE_BILD)
+	dose.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dose.flip_h = links
+	dose.scale = v.scale
+	dose.z_index = 50
+	dose.position = (
+		v.position + Vector2(DOSE_IN_DER_HAND.x * seite, DOSE_IN_DER_HAND.y) * v.scale.y
+	)
+	v.get_parent().add_child(dose)
+	var t := dose.create_tween().set_parallel()
+	t.tween_property(dose, "position:y", -40.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
+	t.tween_property(dose, "position:x", dose.position.x + 14.0 * seite, 0.5)
+	t.tween_property(dose, "rotation", TAU * 0.6 * seite, 0.5)
+	t.chain().tween_callback(dose.queue_free)
+
+
 func _vater_ohne_dose() -> void:
 	var v = C.get_character("SitcomVater")
 	if not v is CQFigur or not v.is_inside_tree():
@@ -1659,6 +1705,7 @@ func _besuch_r3() -> void:
 			"W4_SIT_KOM_0540",
 			"W4_SIT_VAT_0550",
 			"W4_SIT_SOH_0560",
+			func(): _dose_fliegt(),  # wartet selbst auf die Geste, hält die Szene nicht auf
 			"W4_SIT_VAT_0570",
 			_dose_zerspringt,
 			"W4_SIT_NAR_0580",
