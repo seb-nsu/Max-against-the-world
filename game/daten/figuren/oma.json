@@ -45,11 +45,11 @@
    ]
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 120,
+   "von": 41,
+   "bilder": 15,
+   "ms": 75,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 105
   },
   "arme_verschraenken": {
    "von": 16,
@@ -86,7 +86,7 @@
    ]
   },
   "haende_huefte": {
-   "von": 47,
+   "von": 56,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -125,7 +125,7 @@
    ]
   },
   "keks_beissen": {
-   "von": 53,
+   "von": 62,
    "bilder": 11,
    "ms": 130,
    "schleife": false,
@@ -166,7 +166,7 @@
    ]
   },
   "gabel": {
-   "von": 41,
+   "von": 8,
    "bilder": 6,
    "ms": 120,
    "schleife": false,

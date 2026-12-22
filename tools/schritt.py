@@ -50,9 +50,9 @@ FEST = {
     ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
                                      "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
                                      "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),
-    ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
-                          "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
-                          "Pantoffeln nicht sauber"),
+    ("opa", "walk"): (62, "Gang aus Sebastians Gemini-GIF (GIF-Paket 3, 20.12.2026), seit 21.12. mit PixelLab aus dem "
+                          "Standbild neu gezeichnet (15 Bilder, gleiche Skelette): Standfuß wandert rund 62 px je "
+                          "Zyklus; die Band-Messung (60) trifft die zwei überlappenden Pantoffeln nicht sauber"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),

@@ -6,6 +6,8 @@ die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pos
 
 Umgesetzt: Oma gabel, haende_huefte, keks_beissen (0 → 1 → 2); Opa batterie_einlegen, dirigieren, ei_einsetzen,
 mehl_lachen, zettel_reichen, zuendkapsel_hoch; Orakel-Oma haende_falten.
+Oma (22.12.): Pose 0 von gabel, haende_huefte und keks_beissen ist Omas neuer Stand aus PR 150 (STAND_ALS_POSE0),
+die Übergänge 0 → 1 sind ab diesem Stand neu erzeugt.
 Opa: hochgeladen wurden die Posen aus PR 150 (Zelle 228 px, an den Stand angeglichene Farben, Socken). Läuft das
 Skript vor dem Merge von PR 150, rechnet es auf die alten Farben um; nach dem Merge main holen und neu laufen lassen.
 
@@ -50,9 +52,7 @@ UNTERKOERPER = {   # (fid, anim): ab dieser Zeile (Jackensaum) kommt alles aus d
     ("opa", "batterie_einlegen"): 133,   # PixelLab hängt ans Gerät ein Kabel bis zum Boden, die Beine stehen still
 }
 KOPF = {   # (fid, anim, von, nach): (Zeile, PixelLab-Bilder): oberhalb der Zeile (Kinn) kommt der Kopf aus der Endpose,
-    # nur in der Breite des Kopfes (Oma dreht sich zur Kamera, PixelLab zeichnete ab Bild 3 Profil und Vorderansicht
-    # übereinander)
-    ("oma", "haende_huefte", 0, 1): (54, {3, 4, 5, 6, 7}),
+    # nur in der Breite des Kopfes (21.12. für Omas Drehung gebraucht; der Lauf ab dem neuen Stand am 22.12. war sauber)
 }
 NUR_RUMPF = {
     ("orakel_oma", "haende_falten", 0, 1),   # das Blech fällt als eigenes Stück nach unten weg
@@ -77,6 +77,12 @@ HOSE = {   # (fid, anim): (von Zeile, bis Zeile) – PixelLab malte dunkle Fleck
     ("opa", "dirigieren"): (140, 194),
 }
 KRUMEN = {}
+STAND_ALS_POSE0 = {   # (fid, anim): Pose 0 der Geste wird durch dieses Standbild ersetzt (Omas neuer Stand aus PR 150:
+    # naher Arm angewinkelt, Tasche am Riemen in der Armbeuge; sonst spränge sie aus idle in den alten Stand)
+    ("oma", "gabel"): "pl3_oma_stand.png",
+    ("oma", "haende_huefte"): "pl3_oma_stand.png",
+    ("oma", "keks_beissen"): "pl3_oma_stand.png",
+}
 MINDEST = {   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
     ("opa", "batterie_einlegen"): 0.06,   # die ersten Bilder heben nur die Unterarme, sie machen den Anfang weich
 }
@@ -327,6 +333,8 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    if (fid, an) in STAND_ALS_POSE0:
+        b.put(an, 0, np.asarray(Image.open(QUELLEN / STAND_ALS_POSE0[(fid, an)]).convert("RGBA")))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
