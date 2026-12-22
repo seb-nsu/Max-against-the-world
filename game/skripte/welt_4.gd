@@ -1788,8 +1788,8 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	await _szene(
 		[
 			"W4_VERH_MAX_0340",
+			_hyaene_lacht,
 			"W4_VERH_HYA_0350",
-			_krone_rollt,
 			"W4_VERH_NAR_0360",
 			_loewe_steht_auf,
 			"W4_VERH_LOE_0370",
@@ -1812,29 +1812,72 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 
 
 ## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. Das Bild
-## loewe_krone sitzt in seiner Zelle KRONE_VERSATZ px weiter rechts als die Bewegungen auf loewe.
+## loewe_krone sitzt in seiner Zelle LOEWE_KRONE_VERSATZ px weiter rechts als die Bewegungen auf loewe.
 const LOEWE_FELSEN := Vector2(545, 204)
 const LOEWE_KRONE_VERSATZ := 5.0
 const LOEWE_GEHE := Vector2(460, 320)  # Max stellt sich vor den Felsen (wie beim Felsenthron)
+## So weit links der Zellmitte stehen seine Füße in den Bewegungen auf loewe (Pixel der Zelle)
+const LOEWE_FUESSE := 21.5
+## Weg zur Krone: ein Doppelschritt von krone_gehen (4 px der Zelle je Bild, dann rutschen die Pfoten nicht)
+const LOEWE_SCHRITT := 64.0
+const LOEWE_SCHRITT_Y := 16.0
 const KRONE_BILD := "res://grafik/props/krone_loewe.png"
-## Mitte der Krone in krone_nehmen, Bild 0: Pixel der Zelle rechts der Mitte und über dem Fußpunkt
-const KRONE_VOR_LOEWE := Vector2(74, 9)
-const KRONE_ROLLZEIT := 3.0
+## Mitte der Krone in krone_nehmen, Bild 0: Pixel vor den Füßen und über dem Fußpunkt
+const KRONE_VOR_LOEWE := Vector2(95.5, 9)
+const KRONE_ROLLZEIT := 1.9
+## Dauer der Bilder „lacht im Sitzen“ bis zum „HAHAHAHA!“ (Stimme W4_VERH_HYA_0350, deutsch und englisch)
+const HYAENE_KIPPT_NACH := 7.2
+
+## Bild von lachen_umfallen (gezählt ab dem kleinsten Bild der Folge), in dem sie auf den Rücken fällt
+const HYAENE_AUF_RUECKEN := 15
 
 var _krone: Node2D = null
+var _krone_rollt_noch := false
 
 
-## Die Krone fällt der Hyäne aus dem Fell und rollt vor den Löwen, während der Erzähler es sagt (VERH_NAR_0360).
-func _krone_rollt() -> void:
+## Die Hyäne verkneift sich das Lachen, platzt und kippt beim „HAHAHAHA!“ auf den Rücken; dabei fällt ihr die Krone
+## aus dem Fell (VERH_HYA_0350, NAR_0360). Läuft neben den Zeilen her; wer weiterklickt, sieht sie sofort kippen.
+func _hyaene_lacht() -> void:
 	var h = C.get_character("Hyaene")
 	var l = C.get_character("Loewe")
 	if (
 		CQFigur.gesten_aus()
-		or not (h is CQFigur and h.is_inside_tree())
+		or not (h is CQFigur and h.is_inside_tree() and h.hat_animation("lachen_umfallen"))
 		or not (l is CQFigur and l.is_inside_tree() and l.hat_animation("krone_nehmen"))
 		or not R.current.has_node("Characters")
 	):
 		return
+	_krone_rollt_noch = true
+	_hyaene_kippt(h, l)
+
+
+func _hyaene_kippt(h: CQFigur, l: CQFigur) -> void:
+	var baum := Spiel.get_tree()
+	var zeit := 0.0
+	while not h.is_talking and zeit < 3.0 and not E.cutscene_skipped:  # Kamera schwenkt noch
+		await baum.process_frame
+		zeit += h.get_process_delta_time()
+	h.geste("lachen_sitzt", false, CQFigur.GESTE_HALTEN)
+	zeit = 0.0
+	# Wer die Zeile wegklickt, soll nicht warten: Dann kippt sie sofort
+	while h.is_talking and zeit < HYAENE_KIPPT_NACH and not E.cutscene_skipped:
+		await baum.process_frame
+		zeit += h.get_process_delta_time()
+	if E.cutscene_skipped or not h.is_inside_tree():
+		_krone_rollt_noch = false
+		h.geste_ende()
+		return
+	h.idle_animation = "lachen_liegt"
+	h.talk_animation = "lachen_liegt"
+	h.geste("lachen_umfallen", false)
+	await baum.create_timer(h.bild_zeit("lachen_umfallen", HYAENE_AUF_RUECKEN)).timeout
+	if not E.cutscene_skipped and h.is_inside_tree() and l.is_inside_tree():
+		await _krone_rollt(h, l)
+	_krone_rollt_noch = false
+
+
+## Die Krone springt aus dem Fell, prallt auf und rollt am Wasserloch vorbei bis vor den Felsen.
+func _krone_rollt(h: CQFigur, l: CQFigur) -> void:
 	_krone_weg()
 	# Eigener Fußpunkt unter den Figuren: So sortiert sie sich nach ihrer Tiefe ein
 	_krone = Node2D.new()
@@ -1843,29 +1886,39 @@ func _krone_rollt() -> void:
 	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_krone.add_child(bild)
 	_krone.scale = l.scale
-	_krone.position = h.position + Vector2(24, 4)
-	bild.position.y = -60.0
 	R.current.get_node("Characters").add_child(_krone)
-	var start := _krone.position
-	var ziel: Vector2 = l.position + Vector2(KRONE_VOR_LOEWE.x * l.scale.x, 1.0)
+	var start: Vector2 = h.position + Vector2(-4, 3)
+	var ziel := _krone_ziel(l)
 	var ruhe: float = -KRONE_VOR_LOEWE.y - 1.0 / l.scale.y
 	# ganze Umdrehungen, damit sie aufrecht liegen bleibt; Umfang der Krone rund 60 px
 	var runden: float = roundf(start.distance_to(ziel) / (60.0 * l.scale.x))
-	var rollen := func(k: float) -> void:
-		# erst vorn am Wasserloch entlang, dann im Bogen hinauf zum Felsen
-		_krone.position = Vector2(
-			lerpf(start.x, ziel.x, k), lerpf(start.y, ziel.y, smoothstep(0.55, 1.0, k))
-		)
-		bild.rotation = snappedf(TAU * runden * k, TAU / 24.0)
-		var huepfer := absf(sin(k * PI * 5.0)) * 11.0 * maxf(0.0, 1.0 - k * 1.25)
-		bild.position.y = ruhe - 2.0 * absf(sin(bild.rotation)) - huepfer
+	# Hüpfer: [Anteil des Wegs bis zum Aufprall, Höhe]; der erste kommt aus dem Fell, danach rollt sie aus
+	var huepfer := [[0.3, 46.0], [0.52, 16.0], [0.66, 6.0]]
+	var schritt := func(k: float) -> void:
+		var weg := 1.0 - pow(1.0 - k, 1.7)
+		_krone.position = start.lerp(ziel, weg)
+		_krone.position.y = lerpf(start.y, ziel.y, smoothstep(0.2, 1.0, weg))
+		bild.rotation = snappedf(TAU * runden * weg, TAU / 24.0)
+		var hoch := 0.0
+		var von := 0.0
+		for e: Array in huepfer:
+			if k < e[0]:
+				var t_h := (k - von) / (float(e[0]) - von)
+				# Der erste Bogen beginnt schon oben im Fell
+				hoch = float(e[1]) * (4.0 * t_h * (1.0 - t_h) if von > 0.0 else 1.0 - t_h * t_h)
+				break
+			von = e[0]
+		bild.position.y = ruhe - 2.0 * absf(sin(bild.rotation)) - hoch
+	schritt.call(0.0)
 	var t := _krone.create_tween()
-	t.tween_property(bild, "position:y", ruhe, 0.32).set_ease(Tween.EASE_IN).set_trans(
-		Tween.TRANS_QUAD
-	)
-	t.tween_method(rollen, 0.0, 1.0, KRONE_ROLLZEIT).set_ease(Tween.EASE_OUT).set_trans(
-		Tween.TRANS_QUAD
-	)
+	t.tween_method(schritt, 0.0, 1.0, KRONE_ROLLZEIT)
+	await t.finished
+
+
+## Hier bleibt die Krone liegen: einen Doppelschritt links vom Löwen, genau vor seinem Maul.
+func _krone_ziel(l: CQFigur) -> Vector2:
+	var fuss: float = l.position.x - (LOEWE_FUESSE + LOEWE_SCHRITT) * l.scale.x
+	return Vector2(fuss - KRONE_VOR_LOEWE.x * l.scale.x, l.position.y + LOEWE_SCHRITT_Y + 1.0)
 
 
 func _krone_weg() -> void:
@@ -1874,41 +1927,79 @@ func _krone_weg() -> void:
 	_krone = null
 
 
-## Der Löwe steht auf und bleibt stehen (auch beim Reden), bis er die Krone hat.
+## Der Löwe sieht die Krone liegen, steht auf und dreht sich zu ihr; so bleibt er (auch beim Reden) stehen.
 func _loewe_steht_auf() -> void:
 	var l = C.get_character("Loewe")
 	if CQFigur.gesten_aus() or not (l is CQFigur and l.is_inside_tree()):
 		return
+	while _krone_rollt_noch and not E.cutscene_skipped:
+		await Spiel.get_tree().process_frame
+	if CQFigur.gesten_aus():
+		return
+	l.ignore_region_scaling = true
+	l.default_scale = l.scale
 	l.schauen_zu(l.global_position.x + 50.0)
 	l.talk_animation = "krone_steht"
-	await l.geste("krone_aufstehen", true, "krone_steht")
+	l.idle_animation = "krone_steht"
+	await l.geste("krone_aufstehen", true, CQFigur.GESTE_HALTEN)
+	await l.geste("krone_drehen", true, CQFigur.GESTE_HALTEN)
+	_loewe_spiegeln(l, true)
+	l.geste_ende()
 
 
-## Er nimmt die Krone ins Maul, springt auf den Felsen und setzt sie dort auf.
+## Gespiegelt steht er auf denselben Füßen: Das Bild sitzt nicht mittig in seiner Zelle.
+func _loewe_spiegeln(l: CQFigur, links: bool) -> void:
+	l.position.x += (-2.0 if links else 2.0) * LOEWE_FUESSE * l.scale.x
+	l.sync_buffered_position()
+	l.blick_fest = "links" if links else "rechts"  # sonst dreht ihn die nächste Zeile zu Max
+	l.blick_setzen(l.blick_fest)
+
+
+## Er geht zur Krone, nimmt sie ins Maul, dreht sich zum Felsen, springt hinauf und setzt sie dort auf.
 func _loewe_kroent_sich() -> void:
 	var l = C.get_character("Loewe")
 	if l is CQFigur and l.is_inside_tree() and not CQFigur.gesten_aus():
-		if l.geste_laeuft:  # brüllt noch
-			while l.geste_laeuft and not E.cutscene_skipped:
-				await Spiel.get_tree().process_frame
+		while l.geste_laeuft and not E.cutscene_skipped:  # brüllt noch
+			await Spiel.get_tree().process_frame
+		var t: Tween = l.create_tween()
+		var ziel: Vector2 = l.position + Vector2(-LOEWE_SCHRITT * l.scale.x, LOEWE_SCHRITT_Y)
+		var weg := func(p: Vector2) -> void:
+			l.position = p
+			l.sync_buffered_position()
+		t.tween_method(weg, l.position, ziel, 1.28)
+		await l.geste("krone_gehen", true, CQFigur.GESTE_HALTEN)
+		t.kill()
+		weg.call(ziel)
+		_hyaene_steht_auf()
 		_krone_weg()  # ab hier ist sie mit im Bild des Löwen
 		await l.geste("krone_nehmen", true, CQFigur.GESTE_HALTEN)
+		_loewe_spiegeln(l, false)
+		await l.geste("krone_wenden", true, CQFigur.GESTE_HALTEN)
 		await _loewe_springt(l)
 		await l.geste("krone_aufsetzen", true, CQFigur.GESTE_HALTEN)
 	_krone_weg()
+	_hyaene_steht_auf()
 	if l is CQFigur and l.is_inside_tree():
 		l.idle_animation = "idle"
 		l.talk_animation = "talk"
+		l.blick_fest = ""
 		_variante("Loewe", "loewe_krone")
 		_loewe_auf_felsen()
 		l.geste_ende()
 
 
+func _hyaene_steht_auf() -> void:
+	var h = C.get_character("Hyaene")
+	if not (h is CQFigur and h.is_inside_tree()) or h.idle_animation != "lachen_liegt":
+		return
+	h.idle_animation = "idle"
+	h.talk_animation = "talk"
+	h.geste("lachen_auf", false)
+
+
 ## Die Bilder von krone_sprung stehen mit den Pfoten auf der Fußlinie; den Bogen fliegt die Figur selbst, von Bild 7
 ## (gestreckt) bis Bild 11 (Vorderpfoten landen).
 func _loewe_springt(l: CQFigur) -> void:
-	l.ignore_region_scaling = true
-	l.default_scale = l.scale
 	var ab := l.bild_zeit("krone_sprung", 7)
 	var dauer := l.bild_zeit("krone_sprung", 11) - ab
 	var start := l.position
@@ -1917,7 +2008,7 @@ func _loewe_springt(l: CQFigur) -> void:
 	t.tween_callback(func(): l.in_der_luft = true)
 	t.tween_method(
 		func(k: float):
-			l.position = CQFigur.flugpunkt(start, LOEWE_FELSEN, LOEWE_FELSEN.y - 16.0, k)
+			l.position = CQFigur.flugpunkt(start, LOEWE_FELSEN, LOEWE_FELSEN.y - 12.0, k)
 			l.sync_buffered_position(),
 		0.0,
 		1.0,
@@ -1938,6 +2029,7 @@ func _loewe_auf_felsen() -> void:
 		l.ignore_region_scaling = true
 		l.default_scale = l.scale
 	l.scale = l.default_scale
+	l.schauen_zu(l.global_position.x + 50.0)
 	l.position = LOEWE_FELSEN - Vector2(LOEWE_KRONE_VERSATZ * l.scale.x, 0)
 	l.sync_buffered_position()
 	l.walk_to_point = l.to_local(LOEWE_GEHE)

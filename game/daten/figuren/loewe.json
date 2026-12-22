@@ -131,8 +131,82 @@
     0
    ]
   },
-  "krone_nehmen": {
+  "krone_drehen": {
    "von": 30,
+   "bilder": 8,
+   "ms": 60,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ]
+  },
+  "krone_gehen": {
+   "von": 38,
+   "bilder": 16,
+   "ms": 80,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "schritt_px": 64
+  },
+  "krone_wenden": {
+   "von": 54,
+   "bilder": 8,
+   "ms": 60,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7
+   ]
+  },
+  "krone_nehmen": {
+   "von": 62,
    "bilder": 13,
    "ms": 60,
    "schleife": false,
@@ -175,7 +249,7 @@
    ]
   },
   "krone_sprung": {
-   "von": 43,
+   "von": 75,
    "bilder": 16,
    "ms": 60,
    "schleife": false,
@@ -193,6 +267,7 @@
     4,
     5,
     6,
+    7,
     7,
     7,
     7,
@@ -223,7 +298,7 @@
    ]
   },
   "krone_aufsetzen": {
-   "von": 59,
+   "von": 91,
    "bilder": 18,
    "ms": 60,
    "schleife": false,

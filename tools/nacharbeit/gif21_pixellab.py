@@ -5,7 +5,9 @@ Stelle hüpfte. Sebastian wollte am 22.12.: aufstehen, Krone aufheben, auf den F
 eigene Bewegungen, die welt_4.gd (_loewe_steht_auf, _loewe_kroent_sich) nacheinander spielt und auf den Felsen bewegt:
 - krone_aufstehen: liegt, steht auf (danach krone_steht als Ruhe, solange er dort steht)
 - bruellen: brüllt im Stehen, bei W4_VERH_LOE_0370
+- krone_drehen, krone_gehen: dreht sich nach links zur Krone und geht einen Doppelschritt hin (gehen gespiegelt)
 - krone_nehmen: senkt den Kopf und nimmt die Krone (liegt in diesen Bildern schon vor ihm) ins Maul
+- krone_wenden: dreht sich mit der Krone im Maul wieder nach rechts zum Felsen
 - krone_sprung: duckt sich, springt, landet. Flugbilder stehen mit den Pfoten auf der Fußlinie, die Flughöhe macht das Spiel.
 - krone_aufsetzen: nimmt die Krone mit der Pfote aus dem Maul und setzt sie auf
 Die Krone ist golden wie im Text (W4_VERH_NAR_0360): das Silber wird hier umgefärbt, auch in loewe_krone, und bekommt
@@ -55,16 +57,21 @@ LOEWE = {
         ("steht", 1), ("bruell1", 1), ("bruell2", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2),
         ("bruell8", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2), ("bruell11", 2),
         ("bruell2", 1), ("bruell1", 1), ("steht", 3)],
+    "krone_drehen": [(f"dreh{i}", 2) for i in range(1, 9)],
+    "krone_gehen": [(f"geht{i}", 1) for i in range(1, 17)],
+    "krone_wenden": [(f"drehk{i}", 2) for i in range(1, 8)] + [("kopf12", 3)],
     "krone_nehmen": [
         ("kopf0", 3), ("kopf1", 2), ("kopf2", 2), ("kopf3", 2), ("kopf4", 2), ("kopf5", 4), ("kopf6", 4), ("kopf7", 2),
         ("kopf8", 2), ("kopf9", 2), ("kopf10", 2), ("kopf11", 2), ("kopf12", 6)],
     "krone_sprung": [
-        ("ab1", 1), ("ab2", 2), ("ab3", 2), ("ab4", 2), ("ab5", 4), ("ab6", 1), ("ab7", 1), ("ab8", 5), ("land1", 2),
+        ("ab1", 1), ("ab2", 2), ("ab3", 2), ("ab4", 2), ("ab5", 4), ("ab6", 1), ("ab7", 1), ("ab8", 6), ("land1", 2),
         ("land2", 2), ("land3", 2), ("land4", 2), ("land5", 3), ("land6", 3), ("land7", 2), ("kopf12", 6)],
     "krone_aufsetzen": [
         ("nimmt1", 2), ("nimmt2", 2), ("nimmt3", 2), ("nimmt4", 2), ("nimmt5", 2), ("nimmt6", 3), ("nimmt7", 2), ("F5", 3),
         ("F6", 2), ("F7", 2), ("setzt", 6), ("G1", 1), ("G2", 1), ("G3", 1), ("G4", 1), ("G5", 1), ("G6", 1), ("krone", 6)],
 }
+LOEWE_EIGENE_MS = {"krone_gehen": 80}
+MITTIG = ("dreh", "drehk", "geht")   # diese Streifen haben die Füße in der Bildmitte, 22 px weiter rechts als die anderen
 IN_DER_LUFT = ("ab8", "land1", "land2", "land3")
 
 
@@ -159,12 +166,14 @@ def loewe():
         zellen.update({f"{teil}{i}": s[:, i * b.W:(i + 1) * b.W] for i in range(1, 8)})
     zellen = {n: krone_golden(c) if n[0] in "FGsk" and n != "steht" else c for n, c in zellen.items()}
     boden = int(np.nonzero(zellen["steht"][..., 3].any(1))[0].max())
-    for teil in ("auf", "bruell", "kopf", "ab", "land", "nimmt"):
+    for teil in ("auf", "bruell", "kopf", "ab", "land", "nimmt", *MITTIG):
         s = sc.quelle(f"pl21_loewe_neu_{teil}")
         for i in range(s.shape[1] // 256):
             c = s[:, i * 256:(i + 1) * 256].copy()
             c[c[..., 3] < 128] = 0
             c = sc.krumen_weg(c, 24)
+            if teil in MITTIG:
+                c = sc.schieben(c, -22, 0)
             if f"{teil}{i}" in IN_DER_LUFT:
                 c = sc.schieben(c, 0, boden + 45 - int(np.nonzero(c[..., 3].any(1))[0].max()))
             zellen[f"{teil}{i}"] = c[45:45 + b.H, 6:6 + b.W]
@@ -187,19 +196,44 @@ def loewe():
         neu = [auf_palette(zellen[n], pal) for n in namen]
         if an == "krone_nehmen":
             neu = [punkte_weg(c) for c in neu]
-        if an in ("krone_nehmen", "krone_sprung", "krone_aufsetzen"):
+        if an in ("krone_nehmen", "krone_wenden", "krone_sprung", "krone_aufsetzen"):
             neu = [krone_umriss(c) for c in neu]
-        b.d["animationen"][an] = {"von": ende, "bilder": 0, "ms": LOEWE_MS, "schleife": an == "krone_steht"}
+        b.d["animationen"][an] = {"von": ende, "bilder": 0, "ms": LOEWE_EIGENE_MS.get(an, LOEWE_MS), "schleife": an == "krone_steht"}
         sc.anhaengen(b, an, neu)
         b.anim(an)["folge"] = [namen.index(n) for n, halt in ablauf for _ in range(halt)]
         ende += len(neu)
-        print(f"loewe {an}: {len(neu)} Bilder, {len(b.anim(an)['folge']) * LOEWE_MS / 1000:.2f} s")
+        print(f"loewe {an}: {len(neu)} Bilder, {len(b.anim(an)['folge']) * b.anim(an)['ms'] / 1000:.2f} s")
     b.speichern()
     k = Bogen("loewe_krone")
     for an, a in k.d["animationen"].items():
         for i in range(a["bilder"]):
             k.put(an, i, krone_golden(k.get(an, i), True))
     k.speichern()
+
+
+# Hyäne „lachen“ (Paket P20, 21 Bilder: 0 bis 8 lacht im Sitzen, 9 bis 20 kippt auf den Rücken) in vier Teile zerlegt,
+# damit es zur Stimme von W4_VERH_HYA_0350 passt und sie liegen bleibt, bis die Krone rollt. Je Schritt 80 ms.
+HYAENE = {
+    "lachen_sitzt": [0, 0, 0, 1, 2, 2, 1, 1, 0, 0, 0, 1, 2, 2, 2, 1, 1, 1, 0, 0, 0,   # „Fon... Fondue?“
+                     2, 3, 4, 5, 6, 5, 6, 7, 6, 5, 4, 3, 2, 1, 1, 0, 1, 2, 2, 1, 1,   # „Hihi. Nein.“
+                     0, 0, 1, 2, 2, 1, 1, 2, 2, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0,   # „Ich lache nicht.“
+                     2, 3, 4, 5, 6, 5, 6, 5, 4, 3, 2,   # „Hihihi.“
+                     1, 1, 2, 2, 1, 1, 2, 2, 1, 0, 1, 2, 2, 1, 1, 2],   # „Das war die Nase.“
+    "lachen_umfallen": [3, 4, 6, 8, *range(9, 21)],
+    "lachen_liegt": [20, 20, 19, 19],
+    "lachen_auf": [18, 17, 16, 15, 14, 12, 10, 9, 8, 7, 4, 3, 2, 1, 0],
+}
+
+
+def hyaene():
+    p = R / "game/daten/figuren/hyaene.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    a = d["animationen"]["lachen"]
+    if a["bilder"] != 21:
+        sys.exit("hyaene lachen: erst Paket P20 (gifs20_pixellab.py) einbauen")
+    for an, folge in HYAENE.items():
+        d["animationen"][an] = {"von": a["von"], "bilder": 21, "ms": 80, "schleife": an == "lachen_liegt", "folge": folge}
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 MAX_X, MAX_B = 61, 256   # Lage und Breite des PixelLab-Ausschnitts in der Zelle
@@ -253,4 +287,5 @@ def max_():
 
 if __name__ == "__main__":
     loewe()
+    hyaene()
     max_()
