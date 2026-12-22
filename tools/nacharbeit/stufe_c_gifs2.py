@@ -641,9 +641,11 @@ def nr_95022():
     if "morphaeus_kater" in PIXELLAB:
         # Sebastian 21.12./22.12.: der GIF-Kater sah nicht nach Pixel aus (schlank, braune Pfoten, kein Gesicht).
         # Bild 0–9 Morphäus aus dem GIF ohne Kater; Bild 10–16 GIF-Körper mit Pixels eigenen Sprungbildern
-        # (pixel springen 0/3/4/5/6, gespiegelt): Pixel sitzt 110 px vor Morphäus am Boden (welt_3.gd stellt ihn
-        # so hin), springt ihm in die Hände; Bild 16 = Pixel in den Händen. Endpose „Pixel im Arm“ mit PixelLab
-        # inpaint_image auf dem GIF-Stehbild (10 Gen.), Bild 17–28 pixminimax von Bild 16 zur Endpose (2 Gen.).
+        # Bild 10–11 GIF-Körper mit Pixels eigenen Bildern (pixel springen 0/3, gespiegelt): Pixel sitzt 110 px vor
+        # Morphäus am Boden (welt_3.gd stellt ihn so hin). Endpose „Pixel im Arm“ mit PixelLab inpaint_image auf dem
+        # GIF-Stehbild (10 Gen.). Bild 11–27 ein pixminimax-Übergang von Bild 11 zur Endpose: Pixel springt in die
+        # Hände, Morphäus zieht ihn an die Brust und richtet sich auf (2 Gen.; Sebastian 22.12.: Sprung aus
+        # Pixel-Sprungbildern und Halten passten nicht zusammen).
         # Zelle 330 breit (Pixel am Boden ragt über 273 hinaus), Farben auf Morphäus- und Pixel-Bogen gerundet.
         b = bogen("morphaeus")
         breiter(b, 330)
