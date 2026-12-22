@@ -46,10 +46,10 @@
   },
   "walk": {
    "von": 41,
-   "bilder": 14,
-   "ms": 80,
+   "bilder": 15,
+   "ms": 75,
    "schleife": true,
-   "schritt_px": 98
+   "schritt_px": 105
   },
   "arme_verschraenken": {
    "von": 16,

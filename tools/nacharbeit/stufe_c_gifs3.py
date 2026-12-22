@@ -185,8 +185,11 @@ def nr_93023():
     """23 oma walk: Rock steif, Füße kaum zu sehen (8 Bilder). Erstes GIF zeigte Oma mit Gabel und Handtasche
     (Sebastian 20.12. 17:27); neues GIF aus der Vorlage mit leeren Händen kam 20.12. 17:40. Bilder 0–3 stehen still,
     die Beinumrisse wiederholen sich nach 14 Bildern (8–21, Abweichung 3 %). Kopf aus dem Stand."""
-    if "oma_walk" in PIXELLAB:  # Tasche an der Hüfte wie im Stand, schwingt mit dem Arm; kein Gurt nötig
-        return _pixellab("oma", "walk", "oma_walk", 80)
+    if "oma_walk" in PIXELLAB:
+        # Sebastian 22.12.: Tasche an der Hüfte passte nicht. Neues GIF nach Vorlage stufe-1/023_oma_walk (naher Arm
+        # angewinkelt, Tasche am Riemen in der Armbeuge, immer ganz sichtbar); Ausgangsbild für PixelLab ist die
+        # Vorlage ÷4, nicht der Stand. 15 Bilder Weg A, Bild 10 (Beine verwaschen) per Weg C zwischen 9 und 11.
+        return _pixellab("oma", "walk", "oma_walk", 75)
     _gang("oma", "walk", "oma_walk", 8, 14, 80)
     b = bogen("oma")
     a = b.anim("walk")
