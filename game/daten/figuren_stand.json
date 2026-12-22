@@ -81,7 +81,7 @@
   "schmidt_ohne_brille": {"brust": 92, "fuss": [6.5, 18.5], "boden": 8, "atmen": true, "schatten": true},
   "schmied": {"brust": 112, "fuss": [8.5, 30.5], "boden": 0, "atmen": true, "schatten": true},
   "schmiede_ziege": {"brust": 43, "fuss": [-16.5, 29.5], "boden": 0, "atmen": true, "schatten": true},
-  "schreiber": {"brust": 77, "fuss": [14.0, 43.0], "boden": 1, "atmen": true, "schatten": true},
+  "schreiber": {"brust": 89, "fuss": [14.0, 43.0], "boden": 1, "atmen": true, "schatten": true},
   "schwan": {"brust": 35, "fuss": [-23.0, 53.0], "boden": 0, "atmen": true, "schatten": false},
   "schwarze_katze": {"brust": 23, "fuss": [-2.0, 14.0], "boden": 0, "atmen": true, "schatten": true},
   "sicherheitsmann": {"brust": 93, "fuss": [3.5, 26.5], "boden": 0, "atmen": true, "schatten": true},

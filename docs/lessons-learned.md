@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 30. GIFs 84–93 direkt vom Raster (22. Dezember 2026)
+
+- **Vergrößerter Spiel-Sprite als Gemini-Vorlage macht PixelLab überflüssig.** Das GIF behält Maßstab und Lage der Vorlage. Jedes Bild lässt sich darum genau auf das Spielraster abtasten (4×4 Proben je Spielpixel, mittlere Farbe), mit Farbabgleich über GIF-Bild 0 gegen den Stand und der Palette der Figur. Zehn Animationen, 0 Generierungen (`tools/nacharbeit/gifs24.py`). Der Maßstab liegt 2 bis 2,5 % über dem rechnerischen, also immer an Bild 0 einmessen.
+- **Magenta-Ränder** werden beim Abtasten zu roten und lila Punkten: Randpixel mit Magenta-Anteil gleich als Umriss zählen.
+- **Bei großen Figuren (Maßstab unter 1,6) gehen Innenlinien verloren.** Was sich nicht oder nur geneigt bewegt, aus dem Stand übernehmen: Beine und Jacke der Rebellin, ganzer Körper von Schmidt am Kopierer.
+- **Gemini dreht Gegenstände im Maul nicht mit.** Das Schwert der Ziege blieb von vorn gleich lang und sprang dann auf die andere Seite. Abhilfe: Klinge je Bild verkürzen, bis sie zum Betrachter zeigt, dann auf der anderen Seite wieder wachsen lassen.
+- **GIF-Rand prüfen:** Beim vollen Strecken schnitt er die Hand des Schreibers ab. In der Vorlage über der Figur mehr Platz lassen; sonst die ganze Hand aus dem Nachbarbild ans Handgelenk setzen.
