@@ -915,3 +915,12 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 47. Vier GIFs mit PixelLab, Paket P22 (22. Dezember 2026)
+
+Max Tasche, Sneaker, Wenden und Käsemann Werfen, `tools/nacharbeit/gif22_pixellab.py`, 24 Generierungen (davon 12 verworfen).
+- **Das GIF gibt Ablauf und Takt vor, die Bilder kommen aus gezeichneten Posen.** Der Weg über das Skelett (Weg A) brachte bei Tasche und Werfen die richtige Bewegung, blähte aber Ärmel und Pulli auf und ließ die Falten weg. Übergänge zwischen gezeichneten Posen (Weg C) sahen deutlich besser aus und kosteten nur 1 statt 5 Generierungen je Bewegung. Weg A nur noch nehmen, wenn es keine passenden Posen gibt.
+- **Posen vor dem Hochladen auf das Standbild bringen:** Schuhe, Aufschläge und Jeansfarbe aus dem Stand, helle Falten als dunkle Innenlinien. Fehler in der Pose stehen sonst in jedem Zwischenbild.
+- **Gegenstand in die Pose einsetzen** (grüne Bananenschale statt gelber Kugel). PixelLab holt ihn dann von selbst hervor. Beim Wurf malt es einen langen Farbbogen; den entfernt das Skript und setzt die fliegende Schale aus dem Inventarbild.
+- **Ohne festes Endbild** kam die leere, offene Hand sauber heraus. Das lohnt sich, wenn es nur eine Pose gibt.
+- Käsemann behält bei Tasche, Sneaker und Wenden die alten Bilder (in Welt 4 nicht gespielt), `kaesemann_pruefen.py` überspringt sie (`NUR_MAX`).
