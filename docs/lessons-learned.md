@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 30. GIFs direkt ins Spielraster rechnen (22. Dezember 2026, Paket P23)
+
+- **Vorlage aus dem Sprite, dann passt das GIF aufs Raster.** Ist die GIF-Vorlage das vergrößerte Spiel-Sprite, lässt sich jedes GIF-Bild direkt zurückrechnen (`tools/nacharbeit/gif23_pixel.py`): 16 Proben je Spielpixel, Figurenpalette, Rand in Umrissfarbe. Das kostet keine Generierung und behält genau die Bewegung aus dem GIF.
+- **Wo sich nichts ändert, die gezeichneten Pixel nehmen.** Bereiche, die wie das Anfangs- oder Endbild aussehen, kommen aus der Spielpose. Sonst flimmern Jacke und Gesicht. Gesichter verschmieren im GIF fast immer: Kopf aus der Spielpose an die Kopfstelle setzen, Augenpartie notfalls aus dem saubersten Bild.
+- **Bildwechsel im GIF aussortieren.** Gemini hängt Taschen um, lässt Messer durch Hände laufen oder beginnt mit der Endpose. Bilder einzeln wählen, fehlende Übergänge vom Stand mit PixelLab (ein Lauf je Lücke).
+- **PixelLab ändert unterwegs den Ausdruck** (Oma lacht beim Armeverschränken). Kopf aus der Endpose einsetzen.
+- **Sprung mit mehr Bildern:** `flug` in den Figurdaten nennt die Flugbilder, `mitte_x` die Rumpfmitte je Bild. Ohne `mitte_x` verschiebt der schwingende Schwanz den ganzen Körper.

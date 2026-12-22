@@ -1,0 +1,565 @@
+"""Paket P23 (22.12.2026): Sebastians Gemini-Chat-GIFs zu Nr. 74–83 der GIF-Liste im Spielraster.
+
+Die GIFs entstanden aus den Spielfiguren selbst (Vorlagen = Sprite vergrößert auf Magenta). Darum lassen sie sich
+direkt zurückrechnen: gleiches Raster wie die Vorlage, Figurenpalette, Umriss in Umrissfarbe. Wo sich ein GIF-Bild
+nicht vom Anfangs- oder Endbild unterscheidet, gelten die gezeichneten Pixel der Spielpose (misch). So flimmert nichts,
+und Kopf und Kleidung bleiben wie im Spiel. Übergänge vom Stand, die im GIF fehlen (Oma nimmt
+das Messer, Oma verschränkt die Arme, Opa greift zur Jackentasche), kommen aus PixelLab (animate_image_pixminimax,
+Anfang und Ende festgehalten).
+
+Zwei Schritte:
+1. --quellen <ordner>: rechnet aus den GIFs (<ordner>/74_….gif …) fertige Streifen quellen/stufe_c/g23_<fid>_<anim>.png
+   (Poses aus dem Git-Stand BASIS). Nur nötig, wenn sich Auswahl oder Rechnung ändert.
+2. ohne Angabe: setzt die Streifen in die Bögen, verbreitert Zellen und schreibt die Folgen. Wiederholbar, arbeitet auf
+   dem Arbeitsstand (nach dem Merge anderer Pakete einfach neu laufen lassen).
+
+Aufruf: python3 tools/nacharbeit/gif23_pixel.py [--quellen ORDNER [figur_animation …]]
+Danach: python3 tools/schritt.py, python3 tools/stand_masse.py, python3 tools/alles_pruefen.py --erzeugen
+"""
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageSequence
+from scipy import ndimage
+
+R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+import stufe_c as sc  # noqa: E402
+
+QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+BASIS = "9bd1e1f4"   # PR 150 (neuer Oma-Stand, Opa-Farben): daraus kommen die Spielposen für die Streifen
+UMRISS = np.array(sc.UMRISS[:3])
+ACHT = np.ones((3, 3), bool)
+RAND = {"moderwort": 8, "oma": 20, "opa": 0, "orakel_oma": 16, "pixel": 0}   # Zelle links und rechts breiter (px)
+ZELLE = {"moderwort": 230, "oma": 174, "opa": 228, "orakel_oma": 175, "pixel": 164}   # Bildbreite in den g23-Streifen
+# Nr: (Figur, Animation, Vergrößerung der Vorlage, Lage des GIF zur Vorlage: Maßstab, dx, dy in GIF-Pixeln)
+GIFS = {
+    74: ("moderwort", "zaubern", 4, (1.01, 0, 2)),
+    76: ("oma", "zeigefinger", 4, (1.02, -3, -16)),
+    77: ("oma", "kuchen_schneiden", 4, (1.01, 0, 1)),
+    78: ("opa", "fernbedienung_zielen", 4, (1.02, 0, 3)),
+    79: ("opa", "klein", 4, (1.02, 0, 3)),
+    80: ("orakel_oma", "kehren", 4, (1.01, 0, 1)),
+    81: ("pixel", "fauchen", 6, (1.0, 0, 2)),
+    82: ("pixel", "springen", 5, (1.01, 0, 3)),
+    83: ("pixel", "gehen_vorn", 7, (1.01, 0, 2)),
+}
+
+
+# ---------------------------------------------------------------- Schritt 1: GIF -> Streifen
+
+def _git(pfad):
+    return subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:{pfad}"], capture_output=True, check=True).stdout
+
+
+def posen(fid, an, nur_figur=True):
+    """Gezeichnete Bilder einer Animation aus BASIS in der verbreiterten Zelle."""
+    d = json.loads(_git(f"game/daten/figuren/{fid}.json"))
+    im = np.asarray(Image.open(io.BytesIO(_git(f"game/grafik/figuren/{fid}.png"))).convert("RGBA"))
+    w, h = d["bild"]
+    sp = d.get("spalten", im.shape[1] // w)
+    a, p = d["animationen"][an], RAND[fid]
+    aus = []
+    for k in range(a["von"], a["von"] + a["bilder"]):
+        c = im[k // sp * h:(k // sp + 1) * h, k % sp * w:(k % sp + 1) * w].copy()
+        c[c[..., 3] < 128] = 0
+        c = np.pad(c, ((0, 0), (p, p), (0, 0)))
+        aus.append(groesste(c) if nur_figur else c)
+    return aus
+
+
+def groesste(c):
+    lab, n = ndimage.label(c[..., 3] > 0, ACHT)
+    if n > 1:
+        c = c.copy()
+        c[lab != 1 + int(np.argmax(ndimage.sum(c[..., 3] > 0, lab, range(1, n + 1))))] = 0
+    return c
+
+
+def palette(bilder):
+    return np.unique(np.concatenate([p[p[..., 3] > 0][:, :3] for p in bilder]), axis=0)
+
+
+def figur_maske(f):
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    m = ~((np.minimum(r, b) - g > 95) & (r > 150) & (b > 150))   # Magenta
+    m &= ~((g - np.maximum(r, b) > 90) & (g > 150))   # grüner Boden (Nr. 80)
+    for y in range(280, 310):   # Kante zwischen Magenta und Boden
+        m[y] &= np.abs(f[y] - f[y, 4]).sum(-1) > 70
+    return m
+
+
+def raster(f, z, lage, W, H, pal, oben=0):
+    """GIF-Bild auf die Zelle: je Spielpixel 16 Proben, etwas dunkler als der Median (Linien bleiben), Palette.
+    Gibt (Bild, mittlere GIF-Farbe je Spielpixel) zurück."""
+    s, dx, dy = lage
+    n, H2 = 4, H + oben
+    m = figur_maske(f)
+    u = (np.arange(W * n) + .5) / n * z + (1920 - W * z) / 2
+    v = (np.arange(H2 * n) + .5) / n * z + 980 - H2 * z
+    X = np.clip(((u / 3 - 320) * s + 320 + dx).astype(int), 0, 639)
+    Y = np.clip(((v / 3 - 326) * s + 326 + dy).astype(int), 0, 359)
+    c = f[Y[:, None], X[None]].reshape(H2, n, W, n, 3).transpose(0, 2, 1, 3, 4).reshape(H2, W, n * n, 3)
+    a = m[Y[:, None], X[None]].reshape(H2, n, W, n).transpose(0, 2, 1, 3).reshape(H2, W, n * n)
+    zahl = a.sum(-1)
+    da, zahl1 = zahl >= n * n // 2, np.maximum(zahl, 1)
+    mittel = (c * a[..., None]).sum(2) / zahl1[..., None]
+    hell = np.where(a, c.sum(-1), 9999)
+    ziel = np.take_along_axis(np.sort(hell, -1), ((zahl1 - 1) * 3 // 8)[..., None], -1)
+    i = np.abs(hell - ziel).argmin(-1)
+    wahl = np.take_along_axis(c, i[..., None, None].repeat(3, -1), 2)[:, :, 0][da]
+    d = (((wahl[:, None] - pal[None].astype(int)) ** 2) * np.array([2, 4, 3])).sum(-1)
+    o = np.zeros((H2, W, 4), np.uint8)
+    o[da, :3] = pal[d.argmin(1)]
+    o[da, 3] = 255
+    o = umriss(groesste(o))
+    return o, np.where(o[..., 3:] > 0, mittel, -999)
+
+
+def umriss(o):
+    """Am Rand mischt das GIF Magenta in die Linie: Randpixel bekommen die Umrissfarbe, außer hellen Flächen, die
+    auch innen so hell sind (weiße Pfoten, Klinge)."""
+    a = o[..., 3] > 0
+    innen = ndimage.binary_erosion(a, ACHT, border_value=1)
+    rand = a & ~ndimage.binary_erosion(a, border_value=1)
+    _, (iy, ix) = ndimage.distance_transform_edt(~innen, return_indices=True)
+    nb, eig = o[iy, ix, :3].astype(int), o[..., :3].astype(int)
+    hell = (np.abs(nb - eig).sum(-1) < 40) & (eig.sum(-1) > 560)
+    o[rand & ~hell, :3] = UMRISS
+    return o
+
+
+def ruhig(o):
+    """Einzelne Streupixel in Flächen auf die Farbe der Mehrheit ringsum setzen (nur zwischen ähnlichen Tönen)."""
+    n = o.copy()
+    a = o[..., 3] > 0
+    code = np.where(a, (o[..., 0].astype(int) << 16) | (o[..., 1].astype(int) << 8) | o[..., 2], -1)
+    H, W = a.shape
+    for y, x in zip(*np.nonzero(ndimage.binary_erosion(a, ACHT))):
+        um = code[y - 1:y + 2, x - 1:x + 2].ravel()
+        if (um == code[y, x]).sum() > 2:
+            continue
+        w, z = np.unique(um, return_counts=True)
+        f = int(w[z.argmax()])
+        neu = np.array([f >> 16, f >> 8 & 255, f & 255])
+        fremd = np.abs(neu - o[y, x, :3].astype(int)).sum()
+        if z.max() >= 5 and fremd < 130 or z.max() >= 7:
+            n[y, x, :3] = neu
+    return n
+
+
+def gleich(m, ref, schwelle):
+    """Wo das GIF-Bild aussieht wie das Bezugsbild (Rauschen und Zittern bis 12 px Fläche zählen nicht)."""
+    d = np.abs(m - ref).max(-1) > schwelle
+    d |= ndimage.binary_closing(d)
+    lab, n = ndimage.label(d, ACHT)
+    if n:
+        d &= ~np.isin(lab, 1 + np.nonzero(ndimage.sum(d, lab, range(1, n + 1)) < 12)[0])
+    return ~ndimage.binary_dilation(ndimage.binary_opening(d, np.ones((2, 2))))
+
+
+def misch(bild, bezug=(), schwelle=34):
+    """bezug: [(mittlere GIF-Farbe des Bezugsbilds, gezeichnete Pose)]; dort, wo beides gleich aussieht, die Pose."""
+    c, m = bild
+    o, fest = ruhig(c), np.zeros(c.shape[:2], bool)
+    for rm, pose in bezug:
+        g = gleich(m, rm, schwelle) & ~fest
+        o[g] = pose[g]
+        fest |= g
+    return luecken(groesste(o))
+
+
+def luecken(o):
+    a = o[..., 3] > 0
+    lab, n = ndimage.label(ndimage.binary_fill_holes(a) & ~a)
+    _, (iy, ix) = ndimage.distance_transform_edt(~a, return_indices=True)
+    for j in range(1, n + 1):
+        g = lab == j
+        if g.sum() <= 6:
+            o[g] = o[iy[g], ix[g]]
+    return o
+
+
+def stueck(name, w=None):
+    """Zusatzbild aus quellen/stufe_c; mit w als Streifen in Zellen dieser Breite."""
+    c = np.asarray(Image.open(QUELLEN / f"{name}.png").convert("RGBA")).copy()
+    return c if w is None else [c[:, i:i + w].copy() for i in range(0, c.shape[1], w)]
+
+
+def pixellab(name, w, pal, *nr):
+    """Übergangsbilder aus PixelLab (Streifen mit 9 Bildern, 0 = Anfang) auf die Palette."""
+    aus = []
+    for i in nr:
+        c = stueck(name, w)[i]
+        a = c[..., 3] > 127
+        d = ((c[a][:, None, :3].astype(int) - pal[None].astype(int)) ** 2).sum(-1)
+        c[a, :3] = pal[d.argmin(1)]
+        c[a, 3] = 255
+        c[~a] = 0
+        aus.append(luecken(groesste(c)))
+    return aus
+
+
+def kopf(c, quelle, unten, dx=0, dy=0):
+    """Gezeichneter Kopf (Zeilen bis unten) aus quelle an die Stelle des verschmierten GIF-Kopfs. Die Lage kommt aus
+    der Deckung der Silhouetten (±7 px), dx/dy verschieben zusätzlich. Hand oder Stab neben dem Kopf bleiben."""
+    a = c[:unten, :, 3] > 0
+    k = quelle.copy()
+    k[unten:] = 0
+    _, x, y = min((int((a ^ (sc.schieben(k, x, y)[:unten, :, 3] > 0)).sum()) + abs(x) + abs(y), x, y)
+                  for x in range(-7, 8) for y in range(-7, 8))
+    k = sc.schieben(k, x + dx, y + dy)
+    da = k[..., 3] > 0
+    weg = ndimage.binary_dilation(da, ACHT, iterations=4)
+    weg[unten + y + dy:] = False
+    n = c.copy()
+    n[weg] = 0
+    n[da] = k[da]
+    return luecken(groesste(n))
+
+
+def lade(ordner, nr, *pal_aus, oben=0):
+    fid, an, z, lage = GIFS[nr]
+    pf = next(Path(ordner).glob(f"{nr}_*.gif"))
+    alle = [np.asarray(f.convert("RGB")).astype(np.int32) for f in ImageSequence.Iterator(Image.open(pf))]
+    H, W = pal_aus[0].shape[:2]
+    pal = palette(pal_aus)
+    return [raster(f, z, lage, W, H, pal, oben) for f in alle], pal
+
+
+def moderwort_zaubern(o):
+    stand, _, zeigt, funke = posen("moderwort", "zaubern", nur_figur=False)
+    zeigt = groesste(zeigt)
+    G, _ = lade(o, 74, stand, zeigt)
+    b = [(G[0][1], stand), (G[29][1], zeigt)]
+    aus = [misch(G[i], b) for i in (6, 7, 8, 9, 10, 11, 12, 13, 14, 22, 23)]
+    # Der Kopf bewegt sich im GIF nicht, nur die Augenringe flackern: gezeichneter Kopf aus dem Stand
+    gesicht = groesste(stand)[..., 3] > 0
+    gesicht[46:] = False
+    for c in aus:
+        c[gesicht] = stand[gesicht]
+    return [stand] + aus + [zeigt, funke]
+
+
+def _oma_kopf(c, streng):
+    """Strenger Kopf aus der gezeichneten Zeigefinger-Pose auf den Körper des GIFs."""
+    n = c.copy()
+    H, W = c.shape[:2]
+    y, x = np.mgrid[:H, :W]
+    weg = (x < 128) & (y < 45) | (y < 53) & (x >= 88) & (x < 128)
+    kopf = weg & (streng[..., 3] > 0)
+    n[weg] = 0
+    n[kopf] = streng[kopf]
+    return groesste(n)
+
+
+def oma_stand():
+    """Neuer Stand aus PR 150: naher Arm angewinkelt, Tasche am Riemen in der Armbeuge."""
+    return posen("oma", "idle")[0]
+
+
+def oma_zeigefinger(o):
+    _, streng = posen("oma", "zeigefinger")
+    arm = oma_stand()
+    G, _ = lade(o, 76, streng, arm)
+    b = [(G[0][1], arm)]
+    bild = {i: misch(G[i], b, 40) for i in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18)}
+    for i, dx in ((6, 0), (7, 1), (8, 2), (9, 3)):   # im GIF verschmiert: Kopf der Armpose, neigt sich langsam vor
+        bild[i] = kopf(bild[i], arm, 50, dx=dx)
+    for i in (10, 11, 12, 16, 17, 18):
+        bild[i] = _oma_kopf(bild[i], streng)
+    return [arm] + list(bild.values())
+
+
+def oma_arme_verschraenken(o):
+    _, zu = posen("oma", "arme_verschraenken")
+    arm = oma_stand()
+    pal, w = palette([zu, arm]), arm.shape[1]
+    v = pixellab("pl23_oma_verschraenken", w, pal, 1, 2, 3, 4)
+    v = [kopf(v[0], arm, 50)] + [kopf(c, zu, 50) for c in v[1:]]   # PixelLab lässt Oma zwischendurch lachen
+    return [arm] + v + [zu]
+
+
+def _klinge(c):
+    """Hautfarbene Flecken auf der Messerklinge in Klingenfarbe."""
+    f = c[..., :3].astype(int)
+    haut = (f[..., 0] > 200) & (f[..., 0] - f[..., 2] > 40) & (c[..., 3] > 0)
+    grau = (np.ptp(f, axis=-1) < 45) & (f.sum(-1) > 330) & (c[..., 3] > 0)
+    haut[:85] = grau[:85] = False
+    lab, n = ndimage.label(haut, ACHT)
+    c = c.copy()
+    for j in range(1, n + 1):
+        t = lab == j
+        nah = ndimage.binary_dilation(t, ACHT, iterations=2) & grau
+        if t.sum() <= 16 and nah.sum() >= 3:
+            farben, z = np.unique(c[nah][:, :3], axis=0, return_counts=True)
+            c[t, :3] = farben[z.argmax()]
+    return c
+
+
+def oma_kuchen_schneiden(o):
+    stand = oma_stand()
+    messer = stueck("g23_oma_messer")
+    G, pal = lade(o, 77, stand, messer)
+    return [stand] + [_klinge(c) for c in pixellab("pl23_oma_messer", stand.shape[1], pal, 1, 2) + [messer]
+            + [kopf(misch(G[i]), messer, 50) for i in (26, 25, 24, 17, 10, 9, 8)]]
+
+
+def opa_fernbedienung_zielen(o):
+    stand, zielt = posen("opa", "fernbedienung_zielen")
+    G, pal = lade(o, 78, stand, zielt)
+    b = [(G[0][1], zielt)]
+    return ([stand] + pixellab("pl23_opa_tasche", stand.shape[1], pal, 1, 2, 3, 4)
+            + [misch(G[i], b) for i in (8, 9, 12, 13, 14, 16, 17, 18, 19)] + [zielt])
+
+
+def opa_klein(o):
+    stand, klein = posen("opa", "klein")
+    G, _ = lade(o, 79, stand, klein)
+    return ([stand] + [misch(G[i], [(G[0][1], stand)] if i < 13 else [(G[29][1], klein)])
+                       for i in (11, 12, 13, 14, 15, 16, 17, 18, 20, 22)] + [klein])
+
+
+def _bodenlinie_weg(c):
+    """Kante zwischen Magenta und grünem Boden: 1 px hohe Reste neben den Schuhen."""
+    a = c[..., 3] > 0
+    dick = ndimage.binary_opening(a, np.ones((3, 1), bool))
+    weg = a & ~ndimage.binary_dilation(dick, ACHT)
+    weg[:165] = False
+    c = c.copy()
+    c[weg] = 0
+    return groesste(c)
+
+
+def orakel_oma_kehren(o):
+    blech, scherben, _, _, fertig = posen("orakel_oma", "kehren", nur_figur=False)
+    p = posen("orakel_oma", "kehren")
+    G, _ = lade(o, 80, *p)
+    lab, n = ndimage.label((scherben[..., 3] > 0) & (p[1][..., 3] == 0), ACHT)
+    teile = sorted((np.nonzero(lab == j)[1].min(), j) for j in range(1, n + 1) if (lab == j).sum() >= 4)
+    teile = [j for _, j in teile]   # von links nach rechts, der Besen holt sie von links
+
+    def mit(c, ab):
+        m = np.isin(lab, teile[ab:]) & (c[..., 3] == 0)
+        c = c.copy()
+        c[m] = scherben[m]
+        return c
+    # 2 px höher: im GIF stehen die Schuhe etwas tiefer als in den gezeichneten Bildern
+    hin = [sc.schieben(_bodenlinie_weg(misch(G[i])), 0, -2) for i in (6, 7, 8, 9, 10)]
+    zug = [sc.schieben(_bodenlinie_weg(misch(G[i])), 0, -2) for i in (13, 14, 15, 16, 18, 20)]
+    drittel = -(-len(teile) // 3)
+    return ([blech] + [mit(c, 0) for c in hin]
+            + [mit(c, drittel * k + (drittel if j > 2 else 0)) for k in range(3) for j, c in enumerate(zug)]
+            + hin + [fertig])
+
+
+def pixel_fauchen(o):
+    sitzt = posen("pixel", "idle")[0]
+    G, _ = lade(o, 81, sitzt, *posen("pixel", "fauchen"))
+    b = [(G[0][1], sitzt)]
+    return [sitzt] + [misch(G[i], b) for i in (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 22, 24, 26, 28)]
+
+
+def _dunkel_weg(c, wo, dicke):
+    """Dunkle Flächen (Schwanzspitze, Schwanzringe) im Bereich wo in Fellfarbe; Umriss bleibt."""
+    a = c[..., 3] > 0
+    dunkel = a & (c[..., :3].astype(int).sum(-1) < 430)
+    rand = a & ~ndimage.binary_erosion(a, border_value=0)
+    fleck = dunkel & ~rand & wo
+    if dicke > 1:
+        kern = ndimage.binary_opening(dunkel & wo, np.ones((dicke, dicke), bool))
+        fleck &= ndimage.binary_dilation(kern, ACHT)
+    hell = a & ~dunkel
+    farben, z = np.unique(c[hell][:, :3], axis=0, return_counts=True)
+    c = c.copy()
+    c[fleck, :3] = farben[z.argmax()]
+    return c
+
+
+def _haupt(c):
+    f, z = np.unique(c[c[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    hell = f.astype(int).sum(-1) > 430
+    return f[hell][z[hell].argmax()]
+
+
+def _schwanz_glatt(c, wo):
+    """Schwanz ohne Ringe: Fellfarbe, unten ein Schattenstreifen wie in den gezeichneten Bildern."""
+    a = c[..., 3] > 0
+    innen = ndimage.binary_erosion(a, border_value=0) & wo
+    farben = c[a][:, :3]
+    summe = farben.astype(int).sum(-1)
+    haupt = _haupt(c)
+    mittel = farben[(summe > 380) & (summe < int(haupt.astype(int).sum()) - 60)]
+    f, z = np.unique(mittel, axis=0, return_counts=True)
+    c = c.copy()
+    c[innen, :3] = haupt
+    if len(z):
+        unten = innen & ~sc.schieben(np.repeat(a[..., None].astype(np.uint8), 4, 2), 0, -3)[..., 0].astype(bool)
+        c[unten, :3] = f[z.argmax()]
+    return c
+
+
+def pixel_springen(o):
+    ducken = posen("pixel", "springen")[0]
+    G, _ = lade(o, 82, *posen("pixel", "springen"), oben=20)
+    H, W = ducken.shape[:2]
+    aus = [ducken]
+    for i in (3, 4, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 22, 23, 24, 25, 26):
+        c = misch(G[i])
+        xs = np.nonzero((c[..., 3] > 0).any(0))[0]
+        wo = np.zeros(c.shape[:2], bool)
+        wo[:, :xs.min() + 16] = True   # Schwanzspitze
+        c = _schwanz_glatt(_dunkel_weg(c, wo, 4), wo)
+        weiss = (c[..., :3].min(-1) > 225) & (c[..., 3] > 0)   # weiße Striche am Bauch
+        lw, n = ndimage.label(weiss, ACHT)
+        for f, sl in enumerate(ndimage.find_objects(lw), 1):
+            if sl[0].stop - sl[0].start <= 2 and sl[1].start < xs.max() - 28:
+                c[lw == f, :3] = _haupt(c)
+        rot = (c[..., 0] > 150) & (c[..., 1] < 130) & (c[..., 2] < 130) & (c[..., 3] > 0)   # rote Pixel im Auge
+        lr, n = ndimage.label(rot, ACHT)
+        gross = max((int((lr == f).sum()), f) for f in range(1, n + 1))[1]
+        hals = np.nonzero((lr == gross).any(0))[0].mean()
+        for f in range(1, n + 1):
+            if f != gross and (lr == f).sum() < 6:
+                rechts = np.nonzero(lr == f)[1].min() > hals
+                kopf_oben = np.nonzero((c[:, int(hals):, 3] > 0).any(1))[0][0]
+                stirn = np.nonzero(lr == f)[0].max() < kopf_oben + 9
+                c[lr == f, :3] = _haupt(c) if stirn else (230, 130, 40) if rechts else UMRISS
+        oberste = np.nonzero((c[..., 3] > 0).any(1))[0][0]
+        tiefer = max(0, 21 - oberste)   # der Bogen im GIF ist höher als die Zelle
+        aus.append(sc.schieben(c, 0, tiefer)[20:])
+    assert aus[1].shape == (H, W, 4)
+    return aus
+
+
+def pixel_gehen_vorn(o):
+    vorn = posen("pixel", "gehen_vorn")
+    G, _ = lade(o, 83, *vorn)
+    aus = []
+    for i in range(4, 18):
+        c = misch(G[i])
+        ohr = np.nonzero((np.abs(c[..., :3].astype(int) - np.array([238, 120, 120])).sum(-1) < 90) & (c[..., 3] > 0))
+        wo = np.zeros(c.shape[:2], bool)
+        wo[:int(ohr[0].min()) + 1] = True   # über den Ohren ist nur der Schwanz
+        c = _schwanz_glatt(c, wo)
+        aus.append(c)
+    # Augen flackern im GIF: Augenpartie aus dem saubersten Bild an die Kopfstelle jedes Bilds
+    muster = aus[4]
+    ohr = np.nonzero((np.abs(muster[..., :3].astype(int) - np.array([238, 120, 120])).sum(-1) < 90) & (muster[..., 3] > 0))
+    y0, x0, x1 = int(ohr[0].min()) + 7, int(ohr[1].min()) + 1, int(ohr[1].max())
+    y1 = y0 + 10
+    teil = muster[y0:y1, x0:x1].copy()
+    f = teil[..., :3].astype(int)
+    teil[(f[..., 0] > 180) & (f[..., 1] < 150) & (f[..., 2] > 70), :3] = (230, 130, 40)   # rosa Pixel im Auge
+    for c in aus:
+        _, dy, dx = min((int(np.abs(c[y0 + y:y1 + y, x0 + x:x1 + x].astype(int) - teil).sum()), y, x)
+                        for y in range(-5, 6) for x in range(-6, 7))
+        c[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = teil
+    return aus
+
+
+def quellen(ordner, nur=()):
+    for fid, an in ANIM:
+        if nur and f"{fid}_{an}" not in nur:
+            continue
+        s = globals()[f"{fid}_{an}"](ordner)
+        Image.fromarray(np.concatenate(s, 1)).save(QUELLEN / f"g23_{fid}_{an}.png", optimize=True)
+        print(f"g23_{fid}_{an}: {len(s)} Bilder")
+
+
+# ---------------------------------------------------------------- Schritt 2: Streifen -> Bogen
+
+def _hin(a, b):
+    return list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
+
+
+# (Figur, Animation): (ms je Bild, Folge im Streifen, Zusatzangaben)
+ANIM = {
+    ("moderwort", "zaubern"): (80, [0, 0] + _hin(1, 9) + [9, 10, 11, 12] + [13] * 10 + [12, 12, 4, 3, 2, 1, 0, 0], {}),
+    ("oma", "zeigefinger"): (75, [0, 0] + _hin(1, 10) + [11, 12, 13, 13, 12, 11, 10, 11, 12, 13, 13, 12, 11, 10, 10]
+                             + [7, 5, 3, 2, 1, 0], {}),
+    ("oma", "arme_verschraenken"): (80, [0, 0] + _hin(1, 4) + [5] * 10 + _hin(4, 0), {}),
+    ("oma", "kuchen_schneiden"): (80, _hin(0, 10) + [10, 9, 8, 7, 7, 8, 9, 10, 10, 9, 8, 6, 5, 4, 3, 2, 1, 0], {}),
+    ("opa", "fernbedienung_zielen"): (75, _hin(0, 14) + [14] * 9 + [13, 12, 11, 10, 8, 6, 4, 3, 2, 1, 0], {}),
+    ("opa", "klein"): (80, _hin(0, 11) + [11] * 8 + [10, 9, 7, 5, 3, 2, 1, 0], {}),
+    ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 5) + [k + j for k in (6, 12, 18) for j in (0, 1, 2, 3, 3, 4, 5)]
+                               + _hin(28, 24) + [29] * 5 + [0, 0], {}),
+    ("pixel", "fauchen"): (70, _hin(0, 17) + [16, 17, 16, 17, 14, 12, 10, 8, 6, 4, 2, 1, 0], {}),
+    ("pixel", "springen"): (60, [0, 0] + _hin(0, 18) + [0, 0], {"flug": [7, 14]}),
+    ("pixel", "gehen_vorn"): (40, None, {}),
+}
+
+
+def rumpf_mitte(c):
+    """Rumpfmitte gegen die Zellmitte ohne Schwanz und Beine: Bezug für den Sprung in cq_figur.gd, sonst ruckelt der
+    Körper, wenn der Schwanz schwingt."""
+    kern = ndimage.binary_opening(c[..., 3] > 0, np.ones((13, 13), bool))
+    return round(float(np.nonzero(kern)[1].mean()) - c.shape[1] / 2)
+
+
+class Bogen(sc.Bogen):
+    """Wie stufe_c.Bogen, aber aus dem Arbeitsstand gelesen."""
+
+    def __init__(self, fid):
+        self.fid = fid
+        self.d = json.loads((R / "game/daten/figuren" / f"{fid}.json").read_text(encoding="utf-8"))
+        self.W, self.H = self.d["bild"]
+        self.im = np.asarray(Image.open(R / "game/grafik/figuren" / f"{fid}.png").convert("RGBA")).copy()
+        self.orig = self.im.copy()
+        self.sp = self.d.get("spalten", self.im.shape[1] // self.W)
+
+    def verbreitern(self, w):
+        """Alle Zellen auf w Pixel Breite, Figur bleibt in der Mitte; höchstens 16384 px breit (Texturgrenze)."""
+        if w <= self.W:
+            return
+        n = max(a["von"] + a["bilder"] for a in self.d["animationen"].values())
+        p, alt = (w - self.W) // 2, [self.im[k // self.sp * self.H:(k // self.sp + 1) * self.H,
+                                             k % self.sp * self.W:(k % self.sp + 1) * self.W] for k in range(n)]
+        self.sp = min(self.sp, 16384 // w)
+        self.W = w
+        self.d["bild"] = [w, self.H]
+        self.im = np.zeros((-(-n // self.sp) * self.H, self.sp * w, 4), np.uint8)
+        for k, c in enumerate(alt):
+            y, x = k // self.sp * self.H, k % self.sp * w + p
+            self.im[y:y + self.H, x:x + c.shape[1]] = c
+        self.orig = np.zeros_like(self.im)
+
+
+def einbauen():
+    boegen = {}
+    for (fid, an), (ms, folge, zusatz) in ANIM.items():
+        if fid not in boegen:
+            boegen[fid] = Bogen(fid)
+        b = boegen[fid]
+        s = stueck(f"g23_{fid}_{an}")
+        w0 = ZELLE[fid]
+        b.verbreitern(w0)
+        p = (b.W - w0) // 2
+        bilder = [np.pad(s[:, i:i + w0], ((0, 0), (p, b.W - w0 - p), (0, 0))) for i in range(0, s.shape[1], w0)]
+        a = b.anim(an)
+        for i in range(a["bilder"]):
+            b.put(an, i, np.zeros((b.H, b.W, 4), np.uint8))
+        a["bilder"] = 0
+        sc.anhaengen(b, an, bilder)
+        a["ms"] = ms
+        a.pop("folge", None)
+        if folge is not None:
+            assert set(folge) == set(range(len(bilder))), (fid, an, len(bilder), sorted(set(folge)))
+            a["folge"] = folge
+        a.update(zusatz)
+        if "flug" in zusatz:
+            a["mitte_x"] = [rumpf_mitte(c) for c in bilder]
+        print(f"{fid} {an}: {len(bilder)} Bilder, {len(folge or bilder)} Schritte à {ms} ms")
+    for b in boegen.values():
+        b.speichern()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--quellen"]:
+        quellen(sys.argv[2], sys.argv[3:])
+    else:
+        einbauen()

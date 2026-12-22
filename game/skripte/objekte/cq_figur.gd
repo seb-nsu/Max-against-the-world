@@ -630,6 +630,9 @@ func grafik_laden(variante := "") -> bool:
 		lib.add_animation(name, anim)
 		if a.has("schritt_px"):
 			anim.set_meta("schritt_px", float(a.schritt_px))
+		for angabe: String in ["flug", "mitte_x"]:  # Sprung, siehe _springen_mit_bildern
+			if a.has(angabe):
+				anim.set_meta(angabe, a[angabe])
 	# Nach vorn und nach hinten (gesten-regie.md, Gehvarianten): Popochiu sucht die Richtungsendungen
 	# vor dem Namen ohne Endung, darum braucht es dann auch walk_r und walk_l, sonst liefe die Figur
 	# seitwärts mit walk_d. Vorn und hinten gilt nur bei fast senkrechten Wegen (67,5 bis 112,5 Grad).
@@ -1240,14 +1243,23 @@ func _bild_lage(bild_nr: int) -> Vector2:
 
 ## Sprung mit den Bildern der Bewegung „springen“ (Pixel): Ducken und Aufrichten am Platz, in der
 ## Luft die Flugbilder, Landung. Die Höhe und der Vorschub, die in den Flugbildern schon eingemalt
-## sind, werden herausgerechnet; die Flugbahn macht allein der Bogen (Entscheidung 13).
+## sind, werden herausgerechnet; die Flugbahn macht allein der Bogen (Entscheidung 13). „flug“ in den
+## Figurdaten nennt das erste und letzte Flugbild (davor Ducken und Abstoßen, danach Landung),
+## „mitte_x“ je Bild die Rumpfmitte, damit der schwingende Schwanz den Körper nicht verschiebt.
 func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var sp := get_node("Sprite2D") as Sprite2D
 	var ap := get_node("AnimationPlayer") as AnimationPlayer
 	var a := ap.get_animation("springen")
 	var von := 1 << 30
+	var letztes := 0
 	for k in a.track_get_key_count(0):
 		von = mini(von, int(a.track_get_key_value(0, k)))
+		letztes = maxi(letztes, int(a.track_get_key_value(0, k)))
+	letztes -= von
+	var flug: Array = a.get_meta("flug", [4, 5])
+	var flug_von := int(flug[0])
+	var flug_bis := int(flug[1])
+	var mitte_x: Array = a.get_meta("mitte_x", [])
 	_geste_nr += 1
 	var nr := _geste_nr
 	geste_laeuft = true
@@ -1256,24 +1268,23 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var bezug := _bild_lage(von)
 	var zeige := func(n: int):
 		var l := _bild_lage(von + n)
-		var dx := (l.x - bezug.x) * (-1.0 if not sp.flip_h else 1.0)
+		var weg := l.x - bezug.x if mitte_x.is_empty() else float(mitte_x[n]) - float(mitte_x[0])
+		var dx := weg * (-1.0 if not sp.flip_h else 1.0)
 		sp.frame = von + n
 		sp.position = lage_vorher + Vector2(dx, l.y - bezug.y)
 	var start := position
 	var spitze := minf(start.y, ziel.y) - bogen
 	var t := create_tween()
-	t.tween_callback(zeige.bind(1))  # ducken
-	t.tween_interval(0.08)
-	t.tween_callback(zeige.bind(2))  # tiefster Punkt (fehlte bis 10.12.2026)
-	t.tween_interval(0.06)
-	t.tween_callback(zeige.bind(3))  # abstoßen
-	t.tween_interval(0.08)
-	t.tween_callback(zeige.bind(4))
+	for n in range(1, flug_von):  # ducken und abstoßen
+		t.tween_callback(zeige.bind(n))
+		t.tween_interval(0.22 / (flug_von - 1))
+	t.tween_callback(zeige.bind(flug_von))
 	t.tween_callback(func(): in_der_luft = true)
 	t.tween_method(
 		func(k: float):
-			if k > 0.45 and sp.frame == von + 4:
-				zeige.call(5)
+			var n := mini(flug_von + int(k * (flug_bis - flug_von + 1)), flug_bis)
+			if sp.frame != von + n:
+				zeige.call(n)
 			var x := lerpf(start.x, ziel.x, k)
 			var y := bogen_y(start.y, ziel.y, spitze, k)
 			position = Vector2(x, y)
@@ -1283,8 +1294,9 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 		dauer
 	)
 	t.tween_callback(func(): in_der_luft = false)
-	t.tween_callback(zeige.bind(6))  # Landung
-	t.tween_interval(0.1)
+	for n in range(flug_bis + 1, letztes + 1):  # Landung
+		t.tween_callback(zeige.bind(n))
+		t.tween_interval(maxf(0.1 / (letztes - flug_bis), 0.04))
 	t.tween_callback(zeige.bind(0))
 	t.tween_interval(0.06)
 	await t.finished
