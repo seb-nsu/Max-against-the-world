@@ -922,6 +922,9 @@ Löwe Sprung und Krone ohne GIF (Gemini lehnt den Löwen wegen Drittrechten ab),
 - **Erst die Schlüsselposen richten, dann Übergänge erzeugen.** Absprung und Landung waren kleiner als der Stand, ohne Auge und ohne Schwanz. PixelLab übernimmt solche Fehler in jedes Zwischenbild. Aus dem großen Gemini-Bild neu verkleinert (Kopf so groß wie im Stand) stimmten alle sechs Übergänge im ersten Lauf.
 - **Fehlt ein Zustand, eine Pose dazwischensetzen.** „Steht ohne Krone“ (Endpose, Krone wegretuschiert) trennt Landung und Griff zur Krone, so erscheint die Krone erst in der Pfote.
 - **Flughöhe messen.** Der Schwerpunkt je Bild zeigte zwei Hüpfer, weil die gestreckte Pose tiefer in der Zelle lag als der Absprung. Verschieben je Bild macht daraus einen Bogen.
+- **Erst den Ablauf im Raum klären, dann zeichnen.** Der erste Einbau war sauber, passte aber nicht zur Szene: Der Löwe hüpfte auf der Stelle, und die Krone kam aus dem Nichts. Neu (Sebastian, 22.12.): aufstehen, brüllen, Krone ins Maul, auf den Felsen, aufsetzen. Weitere 8 Generierungen, wieder keine verworfen.
+- **Gegenstand schon ins Anfangs- und Endbild malen.** Die Krone lag bzw. steckte gezeichnet in beiden festgehaltenen Bildern; PixelLab führte sie dann in allen Zwischenbildern richtig mit.
+- **Weg im Spiel, Pose im Bild.** Flugbilder stehen mit den Pfoten auf der Fußlinie, `welt_4.gd` bewegt die Figur zwischen Absprung- und Landebild (`bild_zeit`). Die rollende Krone ist ein eigenes kleines Bild und braucht keine Animation.
 
 Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung auf das Spiel-Sprite, 30 Generierungen, davon 3 verworfen).
 - **Gang: nur die Beine von PixelLab nehmen.** Beim weiten Hoodie verschmilzt der nahe Ärmel mit dem Rumpf, sobald er vor dem Körper schwingt; ein zweiter Lauf half nicht. Oberkörper aus dem Stand und beide Ärmel als eigene Teile um die Schulter gependelt sind ruhig und sauber.

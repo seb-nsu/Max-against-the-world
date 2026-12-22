@@ -1,15 +1,19 @@
 """Paket P21 (22.12.2026): Animationen aus liste.md Nr. 54–63 mit PixelLab.
 
-Nr. 54 Löwe sprung_krone (Weg C, ohne GIF, weil Gemini den Löwen ablehnt): Die sieben Posen sprangen hart, Absprung und
-Landung waren kleiner als der Stand, im Absprung fehlte das Auge, in der Landung der Schwanz, und über dem Kopf
-schwebten Reste der Krone. Jetzt:
-- Absprung und Landung neu aus denselben Gemini-Bildern (B9), Kopf so groß wie im Stand, Krone weg, Schwanz ganz.
-- Neue Pose „steht ohne Krone“ (Endpose ohne Krone) zwischen Landung und Griff zur Krone.
-- Sechs Übergänge aus PixelLab (animate_image_pixminimax, Anfang und Ende festgehalten, seed 4711, je 1 Generierung).
-Weggelassen sind Bilder, die fast der festgehaltenen Pose gleichen, und F1 (Krone am unteren Zellrand abgeschnitten).
+Nr. 54 Löwe (Weg C, ohne GIF, weil Gemini den Löwen ablehnt). Erst war es ein Bogen „sprung_krone“, in dem er auf der
+Stelle hüpfte. Sebastian wollte am 22.12.: aufstehen, Krone aufheben, auf den Felsen springen, Krone aufsetzen. Darum
+eigene Bewegungen, die welt_4.gd (_loewe_steht_auf, _loewe_kroent_sich) nacheinander spielt und auf den Felsen bewegt:
+- krone_aufstehen: liegt, steht auf (danach krone_steht als Ruhe, solange er dort steht)
+- bruellen: brüllt im Stehen, bei W4_VERH_LOE_0370
+- krone_nehmen: senkt den Kopf und nimmt die Krone (liegt in diesen Bildern schon vor ihm) ins Maul
+- krone_sprung: duckt sich, springt, landet. Flugbilder stehen mit den Pfoten auf der Fußlinie, die Flughöhe macht das Spiel.
+- krone_aufsetzen: nimmt die Krone mit der Pfote aus dem Maul und setzt sie auf
+Die Krone ist golden wie im Text (W4_VERH_NAR_0360): das Silber wird hier umgefärbt, auch in loewe_krone, und bekommt
+dieselben Steine wie die gezeichnete Krone (game/grafik/props/krone_loewe.png, rollt von der Hyäne her).
 
-Quellen: quellen/stufe_c/pl21_loewe_{absprung,gestreckt,landung,steht}.png (Posen) und pl21_loewe_sprung_krone_<Teil>.png
-(Streifen aus 9 Bildern: Bild 0 = Ausgangspose, 1 bis 8 von PixelLab).
+Quellen in quellen/stufe_c: pl21_loewe_posen.png (liegt, setzt auf, steht mit Krone), pl21_loewe_steht.png,
+pl21_loewe_sprung_krone_{A,F,G}.png (Streifen aus 9 Zellen) und pl21_loewe_neu_*.png (Streifen aus 256er-Bildern, die
+Zelle liegt darin bei 6, 45). Alles animate_image_pixminimax, Anfang und Ende festgehalten, seed 4711.
 
 Nr. 55 bis 58 und 61, Max (Weg A: Gelenke aus Sebastians Gemini-GIFs, animate_with_skeleton_v3 auf das Spiel-Sprite,
 seed 4711). Danach je Bild von Hand geprüft und nachbearbeitet: Farben des Stands, dunkle Außenkontur, fernes Bein und
@@ -30,6 +34,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
@@ -37,29 +42,30 @@ import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg, quelle)
 sys.path.insert(0, str(R / "tools" / "grafik_w4"))
 import kaesemann as K  # noqa: E402  (umhang, umhang_gebeugt, maske, AUGE_FEST)
 
-# Teil: benutzte Bilder des Streifens
-STREIFEN = {
-    "A": range(1, 8),   # liegt -> Absprung
-    "B": range(4, 8),   # Absprung -> gestreckt, brüllt (1 bis 3 stehen noch)
-    "D": range(1, 7),   # gestreckt -> Landung auf den Vorderpfoten
-    "E": range(2, 8),   # Landung -> steht ohne Krone
-    "F": range(2, 8),   # hebt die Krone auf den Kopf
-    "G": range(1, 7),   # Pfote wieder runter
+LOEWE_MS = 60
+GOLD, GOLD_DUNKEL, GOLD_HELL = (255, 205, 80), (232, 160, 40), (255, 240, 170)
+STEINE = ((228, 59, 68), (44, 130, 210))
+# Bewegung: Folge aus (Bild, Haltedauer in Schritten); Bild = Streifen + Nummer
+LOEWE = {
+    "krone_aufstehen": [
+        ("liegt", 2), ("A1", 1), ("A2", 1), ("A3", 2), ("A4", 1), ("A5", 2), ("auf1", 2), ("auf2", 2), ("auf3", 2),
+        ("auf4", 2), ("steht", 5)],
+    "krone_steht": [("steht", 1)],
+    "bruellen": [
+        ("steht", 1), ("bruell1", 1), ("bruell2", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2),
+        ("bruell8", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2), ("bruell8", 2), ("bruell4", 2), ("bruell11", 2),
+        ("bruell2", 1), ("bruell1", 1), ("steht", 3)],
+    "krone_nehmen": [
+        ("kopf0", 3), ("kopf1", 2), ("kopf2", 2), ("kopf3", 2), ("kopf4", 2), ("kopf5", 4), ("kopf6", 4), ("kopf7", 2),
+        ("kopf8", 2), ("kopf9", 2), ("kopf10", 2), ("kopf11", 2), ("kopf12", 6)],
+    "krone_sprung": [
+        ("ab1", 1), ("ab2", 2), ("ab3", 2), ("ab4", 2), ("ab5", 4), ("ab6", 1), ("ab7", 1), ("ab8", 5), ("land1", 2),
+        ("land2", 2), ("land3", 2), ("land4", 2), ("land5", 3), ("land6", 3), ("land7", 2), ("kopf12", 6)],
+    "krone_aufsetzen": [
+        ("nimmt1", 2), ("nimmt2", 2), ("nimmt3", 2), ("nimmt4", 2), ("nimmt5", 2), ("nimmt6", 3), ("nimmt7", 2), ("F5", 3),
+        ("F6", 2), ("F7", 2), ("setzt", 6), ("G1", 1), ("G2", 1), ("G3", 1), ("G4", 1), ("G5", 1), ("G6", 1), ("krone", 6)],
 }
-MS = 60
-# Pose (Zahl) oder Streifenbild, dazu die Haltedauer in Schritten
-ABLAUF = [
-    (0, 2), ("A1", 1), ("A2", 1), ("A3", 2), ("A4", 1), ("A5", 1), ("A6", 1), ("A7", 1), (1, 2),
-    ("B4", 1), ("B5", 1), ("B6", 2), ("B7", 2), (2, 3),
-    ("D1", 1), ("D2", 1), ("D3", 1), ("D4", 1), ("D5", 1), ("D6", 1), (6, 2),
-    ("E2", 1), ("E3", 1), ("E4", 1), ("E5", 1), ("E6", 1), ("E7", 1), (3, 3),
-    ("F2", 1), ("F3", 2), ("F4", 1), ("F5", 1), ("F6", 1), ("F7", 1), (4, 4),
-    ("G1", 1), ("G2", 1), ("G3", 1), ("G4", 1), ("G5", 1), ("G6", 1), (5, 6),
-]
-
-# Flughöhe in px nach oben: Die Übergänge sackten nach dem Absprung ab und stiegen dann wieder (zwei Hüpfer);
-# so wird es ein einziger Bogen mit dem höchsten Punkt beim Brüllen.
-HOEHE = {"B4": 15, "B5": 26, "B6": 28, "B7": 30, 2: 30, "D1": 26, "D2": 19, "D3": 11, "D4": 6, "D5": 1}
+IN_DER_LUFT = ("ab8", "land1", "land2", "land3")
 
 
 class Bogen(sc.Bogen):
@@ -85,30 +91,115 @@ def auf_palette(c, pal):
     return n
 
 
+def krone_golden(c, an_kopf=False):
+    """Die silberne Krone auf dem Kopf oder in der Pfote golden färben, linke Seite dunkler, zwei Steine. Wiederholbar:
+    Ist nichts Silbernes mehr da, bleibt das Bild, wie es ist."""
+    r = c[..., :3].astype(int)
+    grau = (c[..., 3] > 0) & (np.ptp(r, axis=-1) < 28) & (r.sum(-1) > 330)
+    grau[190:] = False   # Krallen
+    lab, n = ndimage.label(grau, np.ones((3, 3)))
+    groesse = ndimage.sum(grau, lab, range(1, n + 1)) if n else np.zeros(1)
+    if groesse.max() < 60:
+        return c
+    k = lab == 1 + int(np.argmax(groesse))
+    rest = ndimage.binary_dilation(k, np.ones((3, 3)), iterations=4) & grau & ~k
+    # Schattenseite der Krone in loewe_krone (matter Braunton über der Mähne)
+    matt = np.abs(r - (178, 128, 89)).sum(-1) < 60
+    matt &= (c[..., 3] > 0) & ndimage.binary_dilation(k, np.ones((3, 3)), iterations=12)
+    matt[30:] = False
+    c = c.copy()
+    c[k, :3], c[rest, :3] = GOLD, GOLD_HELL
+    y, x = np.nonzero(k)
+    my, mx = y.mean(), x.mean()
+    c[y[x < mx - 6], x[x < mx - 6], :3] = GOLD_DUNKEL
+    if an_kopf:
+        c[matt, :3] = GOLD_DUNKEL
+    for dx, stein in zip((-5, 3), STEINE):
+        ys, xs = int(round(my)) + 1, int(round(mx)) + dx
+        c[ys:ys + 2, xs:xs + 2][k[ys:ys + 2, xs:xs + 2], :3] = stein
+    return c
+
+
+def krone_umriss(c):
+    """Dunkler Umriss um die goldene Krone im Maul und am Boden, wie ihn der Löwe hat (sonst geht sie im Sand unter)."""
+    gold = (c[..., 3] > 0) & (np.abs(c[..., :3].astype(int) - GOLD).sum(-1) < 40)
+    gold = ndimage.binary_opening(gold, np.ones((2, 2)))
+    voll = c[..., 3] > 0
+    krone = ndimage.binary_dilation(gold, np.ones((3, 3)), iterations=2) & voll
+    rand = ndimage.binary_dilation(krone) & ~voll
+    c = c.copy()
+    c[rand] = (38, 43, 68, 255)
+    return c
+
+
+def punkte_weg(c):
+    """Einzelne Fehlpunkte (bis 4 px) auf einfarbiger Fläche mit deren Farbe füllen."""
+    farbe = c[..., :3].astype(int) @ (65536, 256, 1) * (c[..., 3] > 0)
+    for f in np.unique(farbe[farbe > 0]):
+        lab, _ = ndimage.label(farbe == f, np.ones((3, 3)))
+        for i, sl in enumerate(ndimage.find_objects(lab)):
+            y0, y1, x0, x1 = sl[0].start - 1, sl[0].stop + 1, sl[1].start - 1, sl[1].stop + 1
+            if (y1 - y0) * (x1 - x0) > 24 or y0 < 0 or x0 < 0:
+                continue
+            fleck = lab[y0:y1, x0:x1] == i + 1
+            ring = farbe[y0:y1, x0:x1][~fleck]
+            if fleck.sum() <= 4 and ring.size and (ring == ring[0]).all() and ring[0] > 0:
+                c[y0:y1, x0:x1][fleck] = c[y0:y1, x0:x1][~fleck][0]
+    return c
+
+
 def loewe():
-    b, an = Bogen("loewe"), "sprung_krone"
-    a = b.anim(an)
-    for i in range(7, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
-        b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
-    a["bilder"] = 7
-    b.put(an, 1, sc.quelle("pl21_loewe_absprung"))
-    b.put(an, 2, sc.schieben(sc.quelle("pl21_loewe_gestreckt"), 0, -HOEHE[2]))
-    b.put(an, 6, sc.quelle("pl21_loewe_landung"))
-    b.put(an, 3, sc.quelle("pl21_loewe_steht"))   # vorher Pose 2, nur 10 px tiefer
-    px = np.concatenate([b.get(an, i).reshape(-1, 4) for i in range(7)])
-    pal = np.unique(px[px[:, 3] > 0][:, :3], axis=0).astype(int)
-    neu, nummer = [], {}
-    for teil, bilder in STREIFEN.items():
-        s = sc.quelle(f"pl21_loewe_{an}_{teil}")
-        for i in bilder:
-            nummer[f"{teil}{i}"] = 7 + len(neu)
-            c = sc.krumen_weg(auf_palette(s[:, i * b.W:(i + 1) * b.W], pal), 6)
-            neu.append(sc.schieben(c, 0, -HOEHE.get(f"{teil}{i}", 0)))
-    sc.anhaengen(b, an, neu)
-    a["ms"] = MS
-    a["folge"] = [nummer.get(p, p) for p, n in ABLAUF for _ in range(n)]
+    b = Bogen("loewe")
+    zellen = {"steht": sc.quelle("pl21_loewe_steht")}
+    s = sc.quelle("pl21_loewe_posen")
+    for i, name in enumerate(("liegt", "setzt", "krone")):
+        zellen[name] = s[:, i * b.W:(i + 1) * b.W]
+    for teil in "AFG":
+        s = sc.quelle(f"pl21_loewe_sprung_krone_{teil}")
+        zellen.update({f"{teil}{i}": s[:, i * b.W:(i + 1) * b.W] for i in range(1, 8)})
+    zellen = {n: krone_golden(c) if n[0] in "FGsk" and n != "steht" else c for n, c in zellen.items()}
+    boden = int(np.nonzero(zellen["steht"][..., 3].any(1))[0].max())
+    for teil in ("auf", "bruell", "kopf", "ab", "land", "nimmt"):
+        s = sc.quelle(f"pl21_loewe_neu_{teil}")
+        for i in range(s.shape[1] // 256):
+            c = s[:, i * 256:(i + 1) * 256].copy()
+            c[c[..., 3] < 128] = 0
+            c = sc.krumen_weg(c, 24)
+            if f"{teil}{i}" in IN_DER_LUFT:
+                c = sc.schieben(c, 0, boden + 45 - int(np.nonzero(c[..., 3].any(1))[0].max()))
+            zellen[f"{teil}{i}"] = c[45:45 + b.H, 6:6 + b.W]
+    fest = [zellen[n] for n in ("steht", "liegt", "setzt", "krone", "A1", "A3", "A5", "bruell4", "kopf0", "kopf12")]
+    px = np.concatenate([c.reshape(-1, 4) for c in fest])
+    farben, zahl = np.unique(px[px[:, 3] > 0][:, :3], axis=0, return_counts=True)
+    pal = farben[zahl >= 8].astype(int)
+    b.d["animationen"].pop("sprung_krone", None)
+    for an in LOEWE:
+        b.d["animationen"].pop(an, None)
+    ende = max(a["von"] + a["bilder"] for a in b.d["animationen"].values())
+    reihen = -(-ende // b.sp)
+    b.im = b.im[:reihen * b.H].copy()
+    b.orig = b.orig[:reihen * b.H].copy()
+    for k in range(ende, reihen * b.sp):
+        x = k % b.sp * b.W
+        b.im[(reihen - 1) * b.H:, x:x + b.W] = 0
+    for an, ablauf in LOEWE.items():
+        namen = list(dict.fromkeys(n for n, _ in ablauf))
+        neu = [auf_palette(zellen[n], pal) for n in namen]
+        if an == "krone_nehmen":
+            neu = [punkte_weg(c) for c in neu]
+        if an in ("krone_nehmen", "krone_sprung", "krone_aufsetzen"):
+            neu = [krone_umriss(c) for c in neu]
+        b.d["animationen"][an] = {"von": ende, "bilder": 0, "ms": LOEWE_MS, "schleife": an == "krone_steht"}
+        sc.anhaengen(b, an, neu)
+        b.anim(an)["folge"] = [namen.index(n) for n, halt in ablauf for _ in range(halt)]
+        ende += len(neu)
+        print(f"loewe {an}: {len(neu)} Bilder, {len(b.anim(an)['folge']) * LOEWE_MS / 1000:.2f} s")
     b.speichern()
-    print(f"loewe {an}: {len(neu)} Zwischenbilder, Folge {len(a['folge'])} Schritte à {MS} ms")
+    k = Bogen("loewe_krone")
+    for an, a in k.d["animationen"].items():
+        for i in range(a["bilder"]):
+            k.put(an, i, krone_golden(k.get(an, i), True))
+    k.speichern()
 
 
 MAX_X, MAX_B = 61, 256   # Lage und Breite des PixelLab-Ausschnitts in der Zelle

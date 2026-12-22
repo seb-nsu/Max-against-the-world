@@ -69,7 +69,7 @@ const ZEILE := {
 	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],  # der vordere tuschelt, dann „oh!“
 	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],  # frisch eingecremte Glatze
 	"W4_VERH_HYA_0350": ["HYA", "lachen", "mit"],
-	"W4_VERH_LOE_0370": ["LOE", "sprung_krone", "bleibt"],  # springt, setzt die Krone auf (danach loewe_krone)
+	"W4_VERH_LOE_0370": ["LOE", "bruellen", "mit"],  # im Stehen; davor und danach welt_4.gd (_loewe_kroent_sich)
 	# Friedhof: Rückspulen, die Zombies steigen ins Grab und im Takt wieder heraus
 	"W4_FRIE_MAX_0200": ["ZOM", "ins_grab", "bleibt"],
 	"W4_FRIE_PIX_0220": ["ZOM", "aufstehen", "mit"],  # Pfoten vors Maul, platzt, rollt auf den Rücken, Krone fällt

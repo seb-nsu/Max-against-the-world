@@ -793,6 +793,8 @@ func _bildvarianten(rid: String) -> void:
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
 	_vater_ohne_dose()
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
+	if rid == "savanne" and _g("R4"):
+		_loewe_auf_felsen()
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
 	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
@@ -1787,8 +1789,11 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 		[
 			"W4_VERH_MAX_0340",
 			"W4_VERH_HYA_0350",
+			_krone_rollt,
 			"W4_VERH_NAR_0360",
+			_loewe_steht_auf,
 			"W4_VERH_LOE_0370",
+			_loewe_kroent_sich,
 			"W4_VERH_PIX_0380",
 			"W4_VERH_KOM_0390",
 			"W4_VERH_HYA_0400",
@@ -1804,6 +1809,138 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	Zustand.loese("R4")
 	_bildvarianten(_raum_id())
 	return true
+
+
+## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. Das Bild
+## loewe_krone sitzt in seiner Zelle KRONE_VERSATZ px weiter rechts als die Bewegungen auf loewe.
+const LOEWE_FELSEN := Vector2(545, 204)
+const LOEWE_KRONE_VERSATZ := 5.0
+const LOEWE_GEHE := Vector2(460, 320)  # Max stellt sich vor den Felsen (wie beim Felsenthron)
+const KRONE_BILD := "res://grafik/props/krone_loewe.png"
+## Mitte der Krone in krone_nehmen, Bild 0: Pixel der Zelle rechts der Mitte und über dem Fußpunkt
+const KRONE_VOR_LOEWE := Vector2(74, 9)
+const KRONE_ROLLZEIT := 3.0
+
+var _krone: Node2D = null
+
+
+## Die Krone fällt der Hyäne aus dem Fell und rollt vor den Löwen, während der Erzähler es sagt (VERH_NAR_0360).
+func _krone_rollt() -> void:
+	var h = C.get_character("Hyaene")
+	var l = C.get_character("Loewe")
+	if (
+		CQFigur.gesten_aus()
+		or not (h is CQFigur and h.is_inside_tree())
+		or not (l is CQFigur and l.is_inside_tree() and l.hat_animation("krone_nehmen"))
+		or not R.current.has_node("Characters")
+	):
+		return
+	_krone_weg()
+	# Eigener Fußpunkt unter den Figuren: So sortiert sie sich nach ihrer Tiefe ein
+	_krone = Node2D.new()
+	var bild := Sprite2D.new()
+	bild.texture = load(KRONE_BILD)
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_krone.add_child(bild)
+	_krone.scale = l.scale
+	_krone.position = h.position + Vector2(24, 4)
+	bild.position.y = -60.0
+	R.current.get_node("Characters").add_child(_krone)
+	var start := _krone.position
+	var ziel: Vector2 = l.position + Vector2(KRONE_VOR_LOEWE.x * l.scale.x, 1.0)
+	var ruhe: float = -KRONE_VOR_LOEWE.y - 1.0 / l.scale.y
+	# ganze Umdrehungen, damit sie aufrecht liegen bleibt; Umfang der Krone rund 60 px
+	var runden: float = roundf(start.distance_to(ziel) / (60.0 * l.scale.x))
+	var rollen := func(k: float) -> void:
+		# erst vorn am Wasserloch entlang, dann im Bogen hinauf zum Felsen
+		_krone.position = Vector2(
+			lerpf(start.x, ziel.x, k), lerpf(start.y, ziel.y, smoothstep(0.55, 1.0, k))
+		)
+		bild.rotation = snappedf(TAU * runden * k, TAU / 24.0)
+		var huepfer := absf(sin(k * PI * 5.0)) * 11.0 * maxf(0.0, 1.0 - k * 1.25)
+		bild.position.y = ruhe - 2.0 * absf(sin(bild.rotation)) - huepfer
+	var t := _krone.create_tween()
+	t.tween_property(bild, "position:y", ruhe, 0.32).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.tween_method(rollen, 0.0, 1.0, KRONE_ROLLZEIT).set_ease(Tween.EASE_OUT).set_trans(
+		Tween.TRANS_QUAD
+	)
+
+
+func _krone_weg() -> void:
+	if is_instance_valid(_krone):
+		_krone.queue_free()
+	_krone = null
+
+
+## Der Löwe steht auf und bleibt stehen (auch beim Reden), bis er die Krone hat.
+func _loewe_steht_auf() -> void:
+	var l = C.get_character("Loewe")
+	if CQFigur.gesten_aus() or not (l is CQFigur and l.is_inside_tree()):
+		return
+	l.schauen_zu(l.global_position.x + 50.0)
+	l.talk_animation = "krone_steht"
+	await l.geste("krone_aufstehen", true, "krone_steht")
+
+
+## Er nimmt die Krone ins Maul, springt auf den Felsen und setzt sie dort auf.
+func _loewe_kroent_sich() -> void:
+	var l = C.get_character("Loewe")
+	if l is CQFigur and l.is_inside_tree() and not CQFigur.gesten_aus():
+		if l.geste_laeuft:  # brüllt noch
+			while l.geste_laeuft and not E.cutscene_skipped:
+				await Spiel.get_tree().process_frame
+		_krone_weg()  # ab hier ist sie mit im Bild des Löwen
+		await l.geste("krone_nehmen", true, CQFigur.GESTE_HALTEN)
+		await _loewe_springt(l)
+		await l.geste("krone_aufsetzen", true, CQFigur.GESTE_HALTEN)
+	_krone_weg()
+	if l is CQFigur and l.is_inside_tree():
+		l.idle_animation = "idle"
+		l.talk_animation = "talk"
+		_variante("Loewe", "loewe_krone")
+		_loewe_auf_felsen()
+		l.geste_ende()
+
+
+## Die Bilder von krone_sprung stehen mit den Pfoten auf der Fußlinie; den Bogen fliegt die Figur selbst, von Bild 7
+## (gestreckt) bis Bild 11 (Vorderpfoten landen).
+func _loewe_springt(l: CQFigur) -> void:
+	l.ignore_region_scaling = true
+	l.default_scale = l.scale
+	var ab := l.bild_zeit("krone_sprung", 7)
+	var dauer := l.bild_zeit("krone_sprung", 11) - ab
+	var start := l.position
+	var t := l.create_tween()
+	t.tween_interval(ab)
+	t.tween_callback(func(): l.in_der_luft = true)
+	t.tween_method(
+		func(k: float):
+			l.position = CQFigur.flugpunkt(start, LOEWE_FELSEN, LOEWE_FELSEN.y - 16.0, k)
+			l.sync_buffered_position(),
+		0.0,
+		1.0,
+		dauer
+	)
+	t.tween_callback(func(): l.in_der_luft = false)
+	await l.geste("krone_sprung", true, CQFigur.GESTE_HALTEN)
+	t.kill()
+	l.in_der_luft = false
+
+
+## Endstand nach dem Fall: mit Krone auf dem Felsen, so groß wie unten.
+func _loewe_auf_felsen() -> void:
+	var l = C.get_character("Loewe")
+	if not (l is CQFigur and l.is_inside_tree()):
+		return
+	if not l.ignore_region_scaling:
+		l.ignore_region_scaling = true
+		l.default_scale = l.scale
+	l.scale = l.default_scale
+	l.position = LOEWE_FELSEN - Vector2(LOEWE_KRONE_VERSATZ * l.scale.x, 0)
+	l.sync_buffered_position()
+	l.walk_to_point = l.to_local(LOEWE_GEHE)
 
 
 ## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
