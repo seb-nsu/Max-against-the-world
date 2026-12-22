@@ -640,12 +640,12 @@ def nr_95022():
     welt_3.gd blendet die echte Pixel-Figur aus, wenn der Kater im GIF auftaucht (Bild 10)."""
     if "morphaeus_kater" in PIXELLAB:
         # Sebastian 21.12./22.12.: der GIF-Kater sah nicht nach Pixel aus (schlank, braune Pfoten, kein Gesicht).
-        # Bild 0–9 Morphäus aus dem GIF ohne Kater; Bild 10–16 GIF-Körper mit Pixels eigenen Sprungbildern
-        # Bild 10–11 GIF-Körper mit Pixels eigenen Bildern (pixel springen 0/3, gespiegelt): Pixel sitzt 110 px vor
-        # Morphäus am Boden (welt_3.gd stellt ihn so hin). Endpose „Pixel im Arm“ mit PixelLab inpaint_image auf dem
-        # GIF-Stehbild (10 Gen.). Bild 11–27 ein pixminimax-Übergang von Bild 11 zur Endpose: Pixel springt in die
-        # Hände, Morphäus zieht ihn an die Brust und richtet sich auf (2 Gen.; Sebastian 22.12.: Sprung aus
-        # Pixel-Sprungbildern und Halten passten nicht zusammen).
+        # Bild 0–4 aus dem GIF (Schild fallen lassen), dazu Pixel am Boden (pixel springen 0, gespiegelt) 110 px vor
+        # Morphäus (welt_3.gd stellt ihn so hin und blendet die echte Figur sofort aus). Endpose „Pixel im Arm“ mit
+        # PixelLab inpaint_image auf dem GIF-Stehbild (10 Gen.). Bild 5–25 ein pixminimax-Übergang von Bild 5 zur
+        # Endpose: Morphäus schaut zu Pixel hinunter, beugt sich, Pixel springt in seine Hände, er zieht ihn an die
+        # Brust und richtet sich auf (Sebastian 22.12.: Sprungbild und Halten passten nicht zusammen, Morphäus schaute
+        # beim Ausfallschritt zum Himmel, während Pixel von unten sprang).
         # Zelle 330 breit (Pixel am Boden ragt über 273 hinaus), Farben auf Morphäus- und Pixel-Bogen gerundet.
         b = bogen("morphaeus")
         breiter(b, 330)
