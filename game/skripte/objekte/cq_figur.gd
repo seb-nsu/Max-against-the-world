@@ -98,6 +98,10 @@ static func redezeit(text: String) -> float:
 	return maxf(REDEN_MINDESTENS, rein.strip_edges().length() / ZEICHEN_JE_SEKUNDE)
 
 
+## Satz, dessen Aufnahme schon zu Ende ist: Endet danach noch eine Geste, bleibt der Mund zu, bis weitergeklickt wird.
+var _ausgeredet := -1
+
+
 func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
 	var aufnahme: AudioStream = Klang.stimme_zu(schluessel) if not schluessel.is_empty() else null
 	if aufnahme != null and aufnahme.get_length() > 0.0:
@@ -105,6 +109,7 @@ func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
 	await get_tree().create_timer(sekunden).timeout
 	if nr == _satz_nr and is_talking and is_instance_valid(self):
 		_rede_geste_satz = -1
+		_ausgeredet = nr
 		_play_idle()
 
 
@@ -997,7 +1002,7 @@ func _geste_abwarten(nr: int, dauer: float, danach: String, ap: AnimationPlayer)
 func _zur_ruhe() -> void:
 	if not is_inside_tree() or is_moving:
 		return
-	if is_talking:
+	if is_talking and _ausgeredet != _satz_nr:
 		_play_talk()
 	else:
 		_play_idle()

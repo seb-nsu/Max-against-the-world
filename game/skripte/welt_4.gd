@@ -2298,7 +2298,9 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 				return true
 			await _szene(
 				[
+					_wurf_vorbereiten,
 					"W4_WERB_MAX_0190",
+					_wurf_abschliessen,
 					"W4_WERB_NAR_0200",
 					"W4_WERB_WER_0210",
 					_werbepause_flucht,
@@ -2314,6 +2316,49 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 			await _szene(["W4_WERB_NAR_0230", "W4_WERB_MAX_0240"])
 			return true
 	return false
+
+
+## Stinkbombe: Der Wurf fällt auf „Ich werfe.“ am Ende von WERB_MAX_0190. Er beginnt WURF_VORLAUF Sekunden vor dem
+## Ende der Aufnahme (Deutsch und Englisch verschieden lang); ohne Stimme oder nach einem Klick gleich nach dem Satz.
+## „PFFFT“ kommt erst, wenn die Schale aus der Hand ist.
+const WURF_ZEILE := "W4_WERB_MAX_0190"
+const WURF_VORLAUF := 1.5
+const WURF_FLUG := 1.3  # Sekunden vom Ausholen, bis die Schale weg ist
+var _wurf_offen := false
+var _wurf_start := 0
+
+
+func _wurf_vorbereiten() -> void:
+	_wurf_offen = C.Max is CQFigur and C.Max.hat_animation("werfen") and not CQFigur.gesten_aus()
+	_wurf_auf_stichwort()  # läuft neben dem Satz her
+
+
+func _wurf_auf_stichwort() -> void:
+	while _wurf_offen and not CQFigur.gesten_aus():
+		if Klang.stimme_rest(WURF_ZEILE) <= WURF_VORLAUF:
+			_werfen()
+			return
+		await E.get_tree().process_frame
+
+
+func _werfen() -> void:
+	_wurf_offen = false
+	_wurf_start = Time.get_ticks_msec()
+	C.Max.geste("werfen", false)
+
+
+func _wurf_abschliessen() -> void:
+	if CQFigur.gesten_aus():
+		_wurf_offen = false
+		return
+	if _wurf_offen:
+		_werfen()
+	while (
+		C.Max.geste_laeuft
+		and Time.get_ticks_msec() - _wurf_start < WURF_FLUG * 1000
+		and not CQFigur.gesten_aus()
+	):
+		await E.get_tree().process_frame
 
 
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
