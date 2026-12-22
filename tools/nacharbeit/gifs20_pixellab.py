@@ -1,0 +1,177 @@
+"""Paket P20 (22.12.2026): GIF-Liste Nr. 44–53 mit PixelLab.
+
+Die Bewegung folgt Sebastians Gemini-GIFs vom 22.12., die Pixel zeichnet PixelLab (animate_image_pixminimax) aus den
+gezeichneten Posen des Spiels: Anfang und Ende sind festgehalten, der Ablauf aus dem GIF steht im Prompt. Bei Goblin
+und Klon (Becher über dem Kopf, Knie hoch mit Tasse) gibt es die Endpose im Spiel nicht; dort ist das auf
+Sprite-Größe gebrachte GIF-Bild das Ende, genommen werden nur die Bilder davor in den Farben des Stands.
+Kalles Hocke ist die auf 0,88 verkleinerte aus Paket P2 (Sebastian 21.12.: „im ersten Bild sehr groß“). Seine graue
+Hose hielt PixelLab für Hintergrund und machte sie durchsichtig; die Läufe entstanden deshalb auf deckendem Magenta
+und wurden danach freigestellt. Der Laptop ist in allen Bildern grau wie im Stand (in den alten Posen war er blau).
+Leonidas' Ausfallschritt hat die helle Haut des Stands (in der alten Pose war sie dunkelbraun).
+
+Rohbilder: quellen/stufe_c/pl20_<name>.png (Streifen gleich breiter Bilder; Bild 0 = Anfangspose). Die Figur sitzt
+darin wie in der Zelle: waagerecht mittig, 4 Zeilen Luft unten. Reicht die Bewegung über die Zelle, wird der Bogen
+beidseits gleich weit und oben erweitert; der Fußpunkt bleibt.
+Das Skript liest den Arbeitsstand und ist wiederholbar, auch nach dem Merge anderer Änderungen an der Figur.
+Aufruf: python3 tools/nacharbeit/gifs20_pixellab.py [fid ...]
+Danach: python3 tools/alles_pruefen.py --erzeugen
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg)
+from stufe_c_finale import _hoeher  # noqa: E402
+from stufe_c_welt3 import breiter  # noqa: E402
+
+QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+UNTEN = 4   # Zeilen Luft unter der Figur in den Rohbildern
+
+
+def _hin_her(vor, halten, zurueck=None):
+    """Hinweg, Halt, Rückweg über dieselben Bilder (ohne zurueck: jedes)."""
+    return vor + halten + (vor[::-1] if zurueck is None else zurueck)
+
+
+# (fid, anim): Bilder als (Streifen, Breite, Bildnummern), Folge über die fortlaufenden Nummern, ms je Schritt
+PLAN = {
+    # 44: hebt den Becher mit beiden Händen über den Kopf und gähnt; 0 = Stand
+    ("goblin_2", "gaehnen"): ([("goblin_2_gaehnen", 176, range(0, 9))],
+                              _hin_her([0, 0, 0, 1, 2, 3, 4, 5, 6, 7], [8, 8, 8, 8, 7, 8, 8, 8, 8]), 100),
+    # 45: bleibt stehen, schaut in die Tasche (1–6), kramt (8–14), läuft wieder los
+    ("hermes", "tasche"): ([("hermes_tasche_hin", 200, [0, 2, 3, 4, 5, 6, 7, 8]),
+                            ("hermes_tasche_kramen", 200, range(1, 8))],
+                           _hin_her([0, 1, 2, 3, 4, 5, 6, 7], [*range(8, 15), 7, *range(8, 15), 7]), 90),
+    # 46: lacht los (1–8), schüttelt sich, kippt um (9–19), kugelt auf dem Rücken (20), kommt wieder hoch
+    ("hyaene", "lachen"): ([("hyaene_lachen_hin", 208, range(0, 9)), ("hyaene_lachen_umfallen", 208, range(1, 13))],
+                           [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 7, 6, 5, 6, 7, 8, 8, *range(9, 21),
+                            20, 19, 19, 20, 20, 19, 19, 20, 20, 19, 19, 20,
+                            18, 17, 16, 15, 14, 12, 10, 9, 8, 7, 4, 3, 2, 1, 0], 80),
+    # 47: stellt den Laptop ab (1–5), nimmt das Blatt vom Boden (6–8) und steht auf (9–11), liest (12)
+    ("kalle", "tabelle"): ([("kalle_ablegen", 256, range(6)), ("kalle_tabelle", 256, range(7))],
+                           _hin_her([0, *range(0, 7), 7, *range(7, 12)], [12] * 10, [*range(11, -1, -1)]), 90),
+    # 48: hebt den freien Arm, streckt ihn aus und zeigt
+    ("kalle", "zeigen"): ([("kalle_zeigen", 256, [0, 1, 2, 3, 9, 12])], _hin_her([0, 0, 1, 2, 3, 4], [5] * 8), 90),
+    # 49: stellt den Laptop ab, fährt aus der Hocke hoch und reißt die Fäuste hoch
+    ("kalle", "jubel"): ([("kalle_ablegen", 256, range(6)), ("kalle_jubel", 256, range(7))],
+                         _hin_her([0, *range(0, 10)], [10, 11, 12, 12, 11, 10, 11, 12, 12, 11, 10, 11, 12, 12, 11],
+                                  [*range(9, -1, -1)]), 90),
+    # 50: hebt das Knie, schaut auf den Hausschuh und wippt mit dem Fuß; die Tasse bleibt in der Hand
+    ("klon", "hausschuh"): ([("klon_hausschuh", 208, [0, 2, 3, 4, 5, 6, 7])],
+                            _hin_her([0, 0, 1, 2, 3, 4, 5], [6, 6, 5, 4, 5, 6, 6, 5, 4, 5, 6, 6]), 90),
+    # 51: dreht sich um, bis der Rücken zum Betrachter zeigt, schaut nach links, dreht sich zurück
+    ("kommissar", "umsehen"): ([("kommissar_umsehen", 232, [0, 1, 2, 3, 4, 5, 6, 7, 8, 12])],
+                               _hin_her([0, *range(0, 9)], [9] * 10), 100),
+    # 52: beugt sich vor, greift weit nach vorn und zieht die Hand heran; endet in der gezeichneten Greifpose
+    ("kommissar", "abfuehren"): ([("kommissar_abfuehren", 232, range(0, 13))], [*range(0, 13)], 85),
+    # 53: tritt in den Ausfallschritt, stützt die Hände auf das Knie, federt nach und richtet sich auf
+    ("leonidas", "dehnen"): ([("leonidas_dehnen", 256, [0, 2, 3, 4, 5, 6, 7, 12])],
+                             _hin_her([0, *range(0, 7)], [7, 7, 7, 7, 6, 5, 6, 7, 7, 7, 6, 5, 6, 7, 7, 7]), 100),
+}
+
+
+class Bogen(sc.Bogen):
+    """Wie stufe_c.Bogen, aber aus dem Arbeitsstand gelesen."""
+
+    def __init__(self, fid):
+        self.fid = fid
+        self.d = json.loads((R / "game/daten/figuren" / f"{fid}.json").read_text(encoding="utf-8"))
+        self.W, self.H = self.d["bild"]
+        self.im = np.asarray(Image.open(R / "game/grafik/figuren" / f"{fid}.png").convert("RGBA")).copy()
+        self.orig = self.im.copy()
+        self.sp = self.d.get("spalten", self.im.shape[1] // self.W)
+
+
+def streifen(name, w):
+    s = np.asarray(Image.open(QUELLEN / f"pl20_{name}.png").convert("RGBA"))
+    return [s[:, x:x + w].copy() for x in range(0, s.shape[1], w)]
+
+
+def farben(bilder):
+    px = np.concatenate([c[c[..., 3] > 127][:, :3] for c in bilder])
+    return np.unique(px, axis=0).astype(int)
+
+
+def auf_palette(c, pal):
+    """Jeden Pixel auf die nächste Farbe der gezeichneten Posen setzen, Ränder hart."""
+    n = np.zeros_like(c)
+    a = c[..., 3] > 127
+    d = ((c[a][:, None, :3].astype(int) - pal[None]) ** 2).sum(-1)
+    n[a, :3] = pal[d.argmin(1)]
+    n[a, 3] = 255
+    return n
+
+
+def fussreihe(c):
+    """Unterste Zeile der Figur, ohne lose Bodenstriche unter den Schuhen (Goblin, Leonidas im Stand)."""
+    lab, n = sc.ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3), bool))
+    groesste = 1 + int(np.argmax(sc.ndimage.sum(lab > 0, lab, range(1, n + 1))))
+    return int(np.nonzero((lab == groesste).any(1))[0].max())
+
+
+def zeilen_kuerzen(b):
+    """Leere Zeilen am Bogenende weg, sonst rechnet cq_figur.gd die Figur zu hoch."""
+    zeilen = -(-max(v["von"] + v["bilder"] for v in b.d["animationen"].values()) // b.sp)
+    assert not b.im[zeilen * b.H:, ..., 3].any()
+    b.im = b.im[:zeilen * b.H].copy()
+    b.orig = np.zeros_like(b.im)
+
+
+def bauen(fid, namen):
+    b = Bogen(fid)
+    pal = farben([b.get("idle", 0)] + [streifen(n, w)[k] for an in namen for n, w, _ in PLAN[(fid, an)][0]
+                                       for k in ([0] if n in ENDE_AUS_GIF else [0, -1])])
+    pal = pal[~(pal[:, None] == np.array(OHNE_FARBE.get(fid, [(-1, -1, -1)]))).all(2).any(1)]
+    luft = b.H - 1 - fussreihe(b.get("idle", 0))   # Fußhöhe des Stands (Kalle und Klon: 8 Zeilen über dem Rand)
+    fertig = {}
+    for an in namen:
+        fertig[an] = []
+        for name, w, nummern in PLAN[(fid, an)][0]:
+            roh = streifen(name, w)
+            for k in nummern:
+                c = sc.krumen_weg(auf_palette(roh[k], pal), 30)
+                fertig[an].append(sc.schieben(c, 0, c.shape[0] - 1 - UNTEN - luft - fussreihe(c)))
+    # Zelle so weit vergrößern, dass jede Bewegung hineinpasst
+    links = rechts = oben = 0
+    for c in (c for l in fertig.values() for c in l):
+        ys, xs = np.nonzero(c[..., 3] > 0)
+        x0 = (c.shape[1] - b.W) // 2
+        links, rechts = max(links, x0 - xs.min()), max(rechts, xs.max() - (x0 + b.W - 1))
+        oben = max(oben, c.shape[0] - UNTEN - ys.min() - b.H)
+    seite = int(max(links, rechts))
+    if seite:
+        breiter(b, b.W + 2 * seite)
+    _hoeher(b, int(oben))
+    for an in namen:
+        zellen = []
+        for c in fertig[an]:
+            x0, y0 = (c.shape[1] - b.W) // 2, c.shape[0] - UNTEN - b.H
+            rand = ((max(0, -y0), 0), (max(0, -x0), max(0, x0 + b.W - c.shape[1])), (0, 0))
+            c = np.pad(c[max(0, y0):c.shape[0] - UNTEN, max(0, x0):x0 + b.W], rand)
+            assert c.shape[:2] == (b.H, b.W), (fid, an, c.shape, b.H, b.W)
+            zellen.append(c)
+        a = b.anim(an)
+        for i in range(a["bilder"]):
+            b.put(an, i, np.zeros((b.H, b.W, 4), np.uint8))
+        a["bilder"] = 0
+        sc.anhaengen(b, an, zellen)
+        _, a["folge"], a["ms"] = PLAN[(fid, an)]
+        print(f"{fid} {an}: {len(zellen)} Bilder, {len(a['folge']) * a['ms'] / 1000:.1f} s, Zelle {b.W}×{b.H}")
+    zeilen_kuerzen(b)
+    b.speichern()
+
+
+# Farben, die im Bogen vorkommen, aber nicht in die Bewegung gehören: Kalles grelles Orange (Schuh) flackerte in der
+# Weste, das Rosa am Rand von Leonidas ist ein Rest des Magenta-Hintergrunds
+OHNE_FARBE = {"kalle": [(239, 163, 39)], "leonidas": [(181, 80, 136)]}
+ENDE_AUS_GIF = {"goblin_2_gaehnen", "klon_hausschuh"}   # letztes Bild ist ein GIF-Bild: nicht in die Palette
+
+
+if __name__ == "__main__":
+    for f in sys.argv[1:] or dict.fromkeys(k[0] for k in PLAN):
+        bauen(f, [an for g, an in PLAN if g == f])

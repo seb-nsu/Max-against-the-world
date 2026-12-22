@@ -915,3 +915,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## GIF-Liste mit PixelLab, Paket P20 (22. Dezember 2026)
+
+Zehn Animationen (Goblin gähnen; Hermes Tasche; Hyäne lachen; Kalle Tabelle, zeigen, Jubel; Klon Hausschuh; Kommissar umsehen, abführen; Leonidas dehnen) nach Sebastians GIFs 44–53, `tools/nacharbeit/gifs20_pixellab.py`, 43 Generierungen.
+- **Bewegung aus dem GIF in Worte fassen** und PixelLab zwischen zwei gezeichneten Posen laufen lassen (`animate_image_pixminimax` mit festem Anfang und Ende). Das hält Zeichnung und Farben des Spiels, ohne Skelett. Gibt es die Endpose im Spiel nicht (Becher über dem Kopf, Knie hoch), dient das verkleinerte GIF-Bild als Ende; eingebaut werden nur die Bilder davor.
+- **Graue Flächen werden durchsichtig.** PixelLab hielt Kalles graue Hose für Hintergrund. Auf grauem Vorschaugrund war das nicht zu sehen. Bögen deshalb immer auf kräftigem Magenta oder Grün ansehen. Abhilfe: Startbild auf deckendem Magenta, `no_background=false`, danach selbst freistellen (der Hintergrund wechselt von Bild zu Bild die Farbe).
+- **Fußhöhe aus dem Stand nehmen.** Kalle und Klon stehen in der Zelle 8 Zeilen über dem Rand. Auf den Zellenrand gesetzt, sacken sie beim Start der Geste ab. `fussreihe()` misst die Figur ohne lose Bodenstriche.
+- **Farbwechsel in der Endpose vorher ausgleichen.** Leonidas’ Haut und Kalles Laptop hatten in den alten Posen andere Farben als im Stand. Bei zwei harten Bildern fällt das kaum auf, in einer fließenden Bewegung sofort. Erst die Endpose umfärben, dann animieren lassen.
