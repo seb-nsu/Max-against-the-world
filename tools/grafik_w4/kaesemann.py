@@ -32,7 +32,6 @@ AUGE_FEST = {
     ("melken", 2): (86, 163),
     ("melken", 4): (84, 166),
     ("handy", 1): (37, 203),
-    ("hexenschuss_gehen", 0): (33, 200),
     ("hochhalten", 2): (34, 195),
     ("zeitlupe", 2): (45, 193),
     ("zeitlupe", 5): (42, 191),
@@ -53,6 +52,7 @@ AUGE_FEST = {
     ("bohne", 11): (49, 205),
     ("kochloeffel", 4): (38, 204),
 }
+GEBEUGT = (2, 3, 4, 5, 6)   # aufheben (PixelLab, P21): Bilder in der Hocke, Umhang als Falte über dem Rücken
 # Hoodie, Jeans und Leuchtstreifen bekommen nie Maskenfarbe (Arm oder Kapuze vor dem Gesicht)
 STOFF = [(0x3a, 0x44, 0x66), (0x5a, 0x69, 0x88), (0x12, 0x4e, 0x89), (0x0c, 0x38, 0x62), (0x0a, 0x2e, 0x52),
          (0x2c, 0xe8, 0xf5)]
@@ -435,7 +435,7 @@ def main():
         welle = 2 if name.startswith("walk") and i % 2 else 0
         if name == "gehen_hinten":
             umhang_ruecken(b)
-        elif (name, i) == ("aufheben", 3):
+        elif name == "aufheben" and i in GEBEUGT:
             umhang_gebeugt(b)
         else:
             umhang(b, welle)

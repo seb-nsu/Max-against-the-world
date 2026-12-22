@@ -922,3 +922,10 @@ Löwe Sprung und Krone ohne GIF (Gemini lehnt den Löwen wegen Drittrechten ab),
 - **Erst die Schlüsselposen richten, dann Übergänge erzeugen.** Absprung und Landung waren kleiner als der Stand, ohne Auge und ohne Schwanz. PixelLab übernimmt solche Fehler in jedes Zwischenbild. Aus dem großen Gemini-Bild neu verkleinert (Kopf so groß wie im Stand) stimmten alle sechs Übergänge im ersten Lauf.
 - **Fehlt ein Zustand, eine Pose dazwischensetzen.** „Steht ohne Krone“ (Endpose, Krone wegretuschiert) trennt Landung und Griff zur Krone, so erscheint die Krone erst in der Pfote.
 - **Flughöhe messen.** Der Schwerpunkt je Bild zeigte zwei Hüpfer, weil die gestreckte Pose tiefer in der Zelle lag als der Absprung. Verschieben je Bild macht daraus einen Bogen.
+
+Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung auf das Spiel-Sprite, 30 Generierungen, davon 3 verworfen).
+- **Gang: nur die Beine von PixelLab nehmen.** Beim weiten Hoodie verschmilzt der nahe Ärmel mit dem Rumpf, sobald er vor dem Körper schwingt; ein zweiter Lauf half nicht. Oberkörper aus dem Stand und beide Ärmel als eigene Teile um die Schulter gependelt sind ruhig und sauber.
+- **Knöchelbahn im Skelett selbst festlegen.** Der Standfuß wandert je Bild gleich weit zurück. Dann passt `schritt_px` sofort (105 und 90 px), und die Füße rutschen nicht.
+- **Geschätzte Gelenke gegenprüfen.** Nah und fern waren in zwei von fünf Schätzungen vertauscht.
+- **Aufheben: tiefster Griff in die Mitte der Folge.** `spiel.gd` lässt das Ding bei der Hälfte der Geste verschwinden.
+- **Käsemann mitziehen.** Ändert sich eine Max-Bewegung, braucht das Käsemann-Blatt dieselben Bilder mit Maske und Umhang, sonst meldet `kaesemann_pruefen.py` Fehler.

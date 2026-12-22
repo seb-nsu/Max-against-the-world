@@ -10,6 +10,17 @@ Weggelassen sind Bilder, die fast der festgehaltenen Pose gleichen, und F1 (Kron
 
 Quellen: quellen/stufe_c/pl21_loewe_{absprung,gestreckt,landung,steht}.png (Posen) und pl21_loewe_sprung_krone_<Teil>.png
 (Streifen aus 9 Bildern: Bild 0 = Ausgangspose, 1 bis 8 von PixelLab).
+
+Nr. 55 bis 58 und 61, Max (Weg A: Gelenke aus Sebastians Gemini-GIFs, animate_with_skeleton_v3 auf das Spiel-Sprite,
+seed 4711). Danach je Bild von Hand geprüft und nachbearbeitet: Farben des Stands, dunkle Außenkontur, fernes Bein und
+ferner Arm dunkler, Kopf aus dem Stand.
+- barfuss: Beine von PixelLab, Oberkörper aus dem Stand, beide Ärmel als eigenes Teil um die Schulter gependelt
+  (PixelLab verschmolz den nahen Ärmel mit dem Rumpf).
+- hexenschuss_gehen: Beine von PixelLab, Oberkörper mit der Hand im Kreuz starr aus dem alten Bild.
+- aufheben, zeigen, schulterzucken: ganz von PixelLab. Der tiefste Griff liegt in der Mitte der Folge, weil spiel.gd
+  das Ding bei der Hälfte der Geste verschwinden lässt.
+Quellen: pl21_max_<anim>.png, fertig nachbearbeitete Streifen mit 256 px breiten Bildern (x = 61 der 378er-Zelle).
+Der Käsemann bekommt dieselben Bilder mit Umhang und Maske (nur diese Zellen, das übrige Blatt bleibt).
 Aufruf: python3 tools/nacharbeit/gif21_pixellab.py
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
@@ -23,6 +34,8 @@ from PIL import Image
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
 import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg, quelle)
+sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+import kaesemann as K  # noqa: E402  (umhang, umhang_gebeugt, maske, AUGE_FEST)
 
 # Teil: benutzte Bilder des Streifens
 STREIFEN = {
@@ -98,5 +111,55 @@ def loewe():
     print(f"loewe {an}: {len(neu)} Zwischenbilder, Folge {len(a['folge'])} Schritte à {MS} ms")
 
 
+MAX_X, MAX_B = 61, 256   # Lage und Breite des PixelLab-Ausschnitts in der Zelle
+MAX = {   # Animation: ms je Schritt, Folge (None = der Reihe nach, Schleife)
+    "barfuss": (47, None),
+    "aufheben": (110, [0, 1, 2, 3, 4, 4, 4, 5, 6, 7, 8, 9, 10]),
+    "zeigen": (80, [0, 1, 2, 3, 5] + [4] * 11 + [3, 2, 1, 0]),
+    "schulterzucken": (100, [0, 1, 2, 3, 4, 4, 4, 4, 4, 3, 2, 1, 0]),
+    "hexenschuss_gehen": (78, None),
+}
+
+
+def ersetzen(b, an, neu, ms, folge):
+    """Alle Bilder einer Animation durch neue ersetzen (wiederholbar)."""
+    a = b.anim(an)
+    for i in range(a["bilder"]):
+        b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
+    a["bilder"] = 0
+    sc.anhaengen(b, an, neu)
+    a["ms"] = ms
+    if folge:
+        a["folge"] = folge
+    print(f"{b.fid} {an}: {len(neu)} Bilder ab Zelle {a['von']}, {ms} ms")
+
+
+def als_kaesemann(an, i, c):
+    """Umhang und Maske wie tools/grafik_w4/kaesemann.py main()."""
+    k = c.copy()
+    if an == "aufheben" and i in K.GEBEUGT:
+        K.umhang_gebeugt(k)
+    else:
+        K.umhang(k, 0)
+    K.maske(k, c, K.AUGE_FEST.get((an, i)))
+    return k
+
+
+def max_():
+    b, kaese = Bogen("max"), Bogen("max_kaesemann")
+    for an, (ms, folge) in MAX.items():
+        s = sc.quelle(f"pl21_max_{an}")
+        neu = []
+        for i in range(s.shape[1] // MAX_B):
+            c = np.zeros((b.H, b.W, 4), b.im.dtype)
+            c[:, MAX_X:MAX_X + MAX_B] = s[:, i * MAX_B:(i + 1) * MAX_B]
+            neu.append(c)
+        ersetzen(b, an, neu, ms, folge)
+        ersetzen(kaese, an, [als_kaesemann(an, i, c) for i, c in enumerate(neu)], ms, folge)
+    b.speichern()
+    kaese.speichern()
+
+
 if __name__ == "__main__":
     loewe()
+    max_()
