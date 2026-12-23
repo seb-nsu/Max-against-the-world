@@ -83,7 +83,8 @@ def _ersetzen(b, an, neu):
 # 28 Drehbuch, 29 Hoodie (Drehbuch und Hoodie gibt es im Standbild nicht), 31 Ziege (330 px breit, PixelLab
 # zeichnet höchstens 256 px).
 # Quellen: quellen/stufe_c/pl3_<name>.png, Zellen so groß wie der Bogen, Figur an derselben Stelle wie im Stand.
-PIXELLAB = {"oma_walk", "opa_walk", "opa_suchen", "wilma_joggen", "pixel_ohrfeige", "pixel_hebel",
+PIXELLAB = {"oma_walk", "opa_walk", "opa_suchen", "wilma_joggen", "pixel_ohrfeige", "pixel_hebel", "pixel_kriechen",
+            "pixel_stibitzen", "pixel_hoodie",
             "zappmann_hinsetzen", "aegypter_zucken"}
 # Zellbreite, in der PixelLab gezeichnet hat (Bogenbreite vor dem Paket)
 PL_ZELLE = {"oma": 134, "opa": 228, "wonder_wilma": 196, "pixel": 164, "zappmann": 208, "aegypter": 130}
@@ -245,13 +246,80 @@ def nr_93031():
     """31 xxl_ziege gehen: Beine bewegten sich kaum, die Ziege glitt. Im GIF wiederholen sich die Beinumrisse nach
     10–11 Bildern (ein Schritt), der ganze Doppelschritt nach 22 (Bilder 4–25); mit nur einem Schritt lief immer
     dasselbe Bein vorn (Sebastian 20.12. 17:22: „der Gang stimmt nicht“). Kopf aus dem Stand, Fell im Standton."""
-    _gang("xxl_ziege", "gehen", "ziege_gehen", 4, 22, 55, ZIEGE_FARBEN)
+    _ziege_beine()
+
+
+# Sebastian 22.12.: Hinterbeine sprangen um, Vorderbeine stockten (GIF), weißer Fleck in der Hornschleife. Die Ziege ist
+# 330 px breit (PixelLab zeichnet höchstens 256 px), daher Teile-Rig aus dem Stand: Körper fest (1 px Wippen), die vier
+# Unterbeine ab Zeile ZIEGE_KNIE drehen um einen Punkt 20 px höher (unter dem Fell), Folge wie beim Schrittgang
+# (hinten nah, vorn nah, hinten fern, vorn fern), im Vorschwung bis 4 px angehoben.
+ZIEGE_KNIE = 196
+ZIEGE_BEINE = {"hinten_nah": (26, 68, 0.0), "hinten_fern": (74, 124, 0.5), "vorn_nah": (176, 212, 0.25),
+               "vorn_fern": (212, 250, 0.75)}
+ZIEGE_WINKEL, ZIEGE_HUB, ZIEGE_BILDER = 18, 4, 16
+
+
+def _ziege_fleck_weg(c, box=(235, 15, 280, 70)):
+    """Weiße Fläche in der Hornschleife (Freistell-Rest) in der umgebenden Farbe füllen."""
+    from collections import Counter
+    from scipy import ndimage
+    c = c.copy()
+    x0, y0, x1, y1 = box
+    z = c[y0:y1, x0:x1]
+    hell = (z[..., 3] > 0) & (z[..., :3].min(-1) > 170)
+    lab, n = ndimage.label(hell)
+    for i in range(1, n + 1):
+        m = lab == i
+        if m.sum() < 4:
+            continue
+        ring = ndimage.binary_dilation(m, iterations=2) & ~m & (z[..., 3] > 0) & ~hell
+        if ring.any():
+            z[m, :3] = Counter(tuple(int(v) for v in q) for q in z[ring][:, :3]).most_common(1)[0][0]
+    return c
+
+
+def _ziege_beine():
+    import math
+    b = bogen("xxl_ziege")
+    for an, a in b.d["animationen"].items():
+        for i in range(a["bilder"]):
+            b.put(an, i, _ziege_fleck_weg(b.get(an, i)))
+    st = b.get("idle", 0)
+    koerper = st.copy()
+    teile = {}
+    for k, (x0, x1, phase) in ZIEGE_BEINE.items():
+        seg = np.zeros_like(st)
+        seg[ZIEGE_KNIE - 25:, x0:x1] = st[ZIEGE_KNIE - 25:, x0:x1]
+        koerper[ZIEGE_KNIE:, x0:x1] = 0
+        xs = np.nonzero((seg[..., 3] > 0).any(0))[0]
+        teile[k] = (Image.fromarray(seg), ((xs.min() + xs.max()) / 2, ZIEGE_KNIE - 20), phase)
+    aus = []
+    for t in range(ZIEGE_BILDER):
+        c = Image.new("RGBA", (b.W, b.H), (0, 0, 0, 0))
+        wipp = 1 if (t % 8) in (2, 3, 4, 5) else 0
+        lagen = {}
+        for k, (seg, mitte, phase) in teile.items():
+            w = 2 * math.pi * (t / ZIEGE_BILDER + phase)
+            hub = int(round(ZIEGE_HUB * max(0.0, math.cos(w))))
+            lagen[k] = (seg.rotate(ZIEGE_WINKEL * math.sin(w), resample=Image.NEAREST, center=mitte), hub)
+        for k in ("hinten_fern", "vorn_fern"):
+            c.alpha_composite(lagen[k][0], (0, wipp - lagen[k][1]))
+        c.alpha_composite(Image.fromarray(koerper), (0, wipp))
+        for k in ("hinten_nah", "vorn_nah"):
+            c.alpha_composite(lagen[k][0], (0, wipp - lagen[k][1]))
+        aus.append(np.asarray(c).copy())
+    _ersetzen(b, "gehen", aus)
+    b.anim("gehen")["ms"] = 60
 
 
 def nr_93027():
     """27 pixel kriechen: nur 4 Bilder zu 140 ms. Das GIF braucht 22 Bilder für den ganzen Zyklus (0–21); mit 8 Bildern
     blieb die rechte Seite immer vorn (Sebastian 20.12. 17:22). Kopf aus dem GIF: Der aufrechte Stand-Kopf passt nicht
     auf den flachen Schleichkopf und schnitt Halsband und Brust weg (Sebastian 20.12. 17:54). Nur das Auge wie im Stand."""
+    if "pixel_kriechen" in PIXELLAB:
+        # Sebastian 22.12.: das hintere linke Bein kam nie nach vorn. Weg C als Schleife aus Bild 0 der GIF-Fassung
+        # (Größe wie der Stand bleibt), alle vier Beine schreiten.
+        return _pixellab("pixel", "kriechen", "pixel_kriechen", 90)
     b = bogen("pixel")
     bilder = _bilder("pixel", "pixel_kriechen", range(0, 22), mindest=4, bezug=("kriechen", 0))
     _ersetzen(b, "kriechen", _pixel_auge(bilder))
@@ -448,7 +516,9 @@ def nr_93025():
     """25 pixel ohrfeige (W3_SOFA, vor der Zeile): Ducken, Sprung mit ausgestreckter Pfote, Landen, zurück in den Sitz
     (GIF-Bild 29 gleicht Bild 0)."""
     if "pixel_ohrfeige" in PIXELLAB:
-        return _pixellab("pixel", "ohrfeige", "pixel_ohrfeige", 75)
+        # Sebastian 22.12.: als Ohrfeige nicht zu erkennen, Gesicht beim Landen verzogen. Neu Weg C aus dem Sitz
+        # (Anfang = Ende): auf die Hinterbeine, Prankenhieb (Bild 8 doppelt), zurück in den Sitz.
+        return _pixellab("pixel", "ohrfeige", "pixel_ohrfeige", 90, list(range(9)) + [8] + list(range(9, 17)))
     b = bogen("pixel")
     bilder = _pixel_arm_hell(_bilder("pixel", "pixel_ohrfeige", range(3, 30), mindest=4))
     _ersetzen(b, "ohrfeige", _kopf_einsetzen("pixel", bilder, min_deckung=0.85))
@@ -470,6 +540,10 @@ def nr_93026():
 
 def nr_93028():
     """28 pixel drehbuch_stibitzen (W4_VERH_PIX_0200): Zum Drehbuch beugen, ins Maul nehmen, mit dem Buch davontrotten."""
+    if "pixel_stibitzen" in PIXELLAB:
+        # Sebastian 22.12.: eingesetzter Stand-Kopf wirkte wie zwei Köpfe, Rücken mit Lücke. Weg A: Skelett aus den
+        # GIF-Bildern 0, 2, …, 28, Katze aus dem Sitzbild neu; das Drehbuch aus dem GIF vor dem Maul eingesetzt.
+        return _pixellab("pixel", "drehbuch_stibitzen", "pixel_stibitzen", 140)
     b = bogen("pixel")
     _ersetzen(b, "drehbuch_stibitzen", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_stibitzen", range(30), mindest=4), min_deckung=0.6))
     b.anim("drehbuch_stibitzen")["ms"] = 90
@@ -478,6 +552,9 @@ def nr_93028():
 def nr_93029():
     """29 pixel hoodie_ziehen (W4_STUD_PIX_0120): Vorbeugen, in den Hoodie beißen, sich nach hinten stemmen und ziehen;
     danach loslassen und zurück in den Sitz. Der Hoodie läuft zum Zellrand (dort sitzt Max)."""
+    if "pixel_hoodie" in PIXELLAB:
+        # wie 28: Weg A aus GIF-Bildern 0, 2, …, 28, Hoodie aus dem GIF; zurück in den Sitz rückwärts ab Bild 7
+        return _pixellab("pixel", "hoodie_ziehen", "pixel_hoodie", 140, list(range(15)) + list(range(7, -1, -1)))
     b = bogen("pixel")
     _ersetzen(b, "hoodie_ziehen", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_hoodie", range(30), mindest=4), min_deckung=0.6))
     a = b.anim("hoodie_ziehen")
