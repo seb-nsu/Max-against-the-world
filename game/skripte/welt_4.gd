@@ -1811,10 +1811,9 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	return true
 
 
-## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. Das Bild
-## loewe_krone sitzt in seiner Zelle LOEWE_KRONE_VERSATZ px weiter rechts als die Bewegungen auf loewe.
+## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. loewe_krone
+## nutzt dieselbe Zelle wie die Bewegungen auf loewe, beim Wechsel springt nichts.
 const LOEWE_FELSEN := Vector2(545, 204)
-const LOEWE_KRONE_VERSATZ := 5.0
 const LOEWE_GEHE := Vector2(460, 320)  # Max stellt sich vor den Felsen (wie beim Felsenthron)
 ## So weit links der Zellmitte stehen seine Füße in den Bewegungen auf loewe (Pixel der Zelle)
 const LOEWE_FUESSE := 21.5
@@ -2030,7 +2029,7 @@ func _loewe_auf_felsen() -> void:
 		l.default_scale = l.scale
 	l.scale = l.default_scale
 	l.schauen_zu(l.global_position.x + 50.0)
-	l.position = LOEWE_FELSEN - Vector2(LOEWE_KRONE_VERSATZ * l.scale.x, 0)
+	l.position = LOEWE_FELSEN
 	l.sync_buffered_position()
 	l.walk_to_point = l.to_local(LOEWE_GEHE)
 

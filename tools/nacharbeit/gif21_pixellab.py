@@ -17,15 +17,8 @@ Quellen in quellen/stufe_c: pl21_loewe_posen.png (liegt, setzt auf, steht mit Kr
 pl21_loewe_sprung_krone_{A,F,G}.png (Streifen aus 9 Zellen) und pl21_loewe_neu_*.png (Streifen aus 256er-Bildern, die
 Zelle liegt darin bei 6, 45). Alles animate_image_pixminimax, Anfang und Ende festgehalten, seed 4711.
 
-Nr. 55 bis 58 und 61, Max (Weg A: Gelenke aus Sebastians Gemini-GIFs, animate_with_skeleton_v3 auf das Spiel-Sprite,
-seed 4711). Danach je Bild von Hand geprüft und nachbearbeitet: Farben des Stands, dunkle Außenkontur, fernes Bein und
-ferner Arm dunkler, Kopf aus dem Stand.
-- barfuss: Beine von PixelLab, Oberkörper aus dem Stand, beide Ärmel als eigenes Teil um die Schulter gependelt
-  (PixelLab verschmolz den nahen Ärmel mit dem Rumpf).
-- hexenschuss_gehen: Beine von PixelLab, Oberkörper mit der Hand im Kreuz starr aus dem alten Bild.
-- aufheben, zeigen, schulterzucken: ganz von PixelLab. Der tiefste Griff liegt in der Mitte der Folge, weil spiel.gd
-  das Ding bei der Hälfte der Geste verschwinden lässt.
-Quellen: pl21_max_<anim>.png, fertig nachbearbeitete Streifen mit 256 px breiten Bildern (x = 61 der 378er-Zelle).
+Nr. 55 und 61, Max: Gänge aus dem Bauplan des Seitengangs, siehe MAX_GAENGE. aufheben, zeigen und schulterzucken (56 bis 58)
+sind seit dem Fable-Bericht (R6-PR-306, 24.12.) wieder wie auf main; der Ersatz kommt aus dem Max-Baukasten.
 Der Käsemann bekommt dieselben Bilder mit Umhang und Maske (nur diese Zellen, das übrige Blatt bleibt).
 Aufruf: python3 tools/nacharbeit/gif21_pixellab.py
 Danach: python3 tools/alles_pruefen.py --erzeugen
@@ -157,8 +150,41 @@ def punkte_weg(c):
     return c
 
 
+RAND_OBEN = 3   # Luft über der Krone (R6-PR-311: die Spitze berührte den Zellrand)
+
+
+def rand_oben(b, dazu):
+    """Jede Zelle oben um dazu leere Zeilen höher machen (negativ: wieder wegnehmen)."""
+    reihen = b.im.shape[0] // b.H
+    zeilen = b.im.reshape(reihen, b.H, b.im.shape[1], 4)
+    if dazu < 0:
+        zeilen = zeilen[:, -dazu:]
+    else:
+        zeilen = np.concatenate([np.zeros((reihen, dazu, b.im.shape[1], 4), b.im.dtype), zeilen], axis=1)
+    b.H += dazu
+    b.d["bild"] = [b.W, b.H]
+    b.im = zeilen.reshape(reihen * b.H, b.im.shape[1], 4).copy()
+    b.orig = np.zeros_like(b.im)   # speichern() vergleicht damit
+
+
+def blauer_stein(c):
+    """Der zweite Stein der Krone wurde beim Drehen zu dunklen Krümeln: 8 px rechts vom roten neu setzen."""
+    rot = (np.abs(c[:40, :, :3].astype(int) - STEINE[0]).sum(-1) < 30) & (c[:40, :, 3] > 0)
+    if not rot.any():
+        return c
+    y, x = np.argwhere(rot).min(0)
+    c = c.copy()
+    feld = c[y - 1:y + 3, x + 4:x + 12]
+    dunkel = (feld[..., 3] > 0) & (np.abs(feld[..., :3].astype(int) - GOLD).sum(-1) > 60)
+    feld[dunkel, :3] = GOLD
+    c[y:y + 2, x + 8:x + 10, :3] = STEINE[1]
+    return c
+
+
 def loewe():
     b = Bogen("loewe")
+    if b.H == 203 + RAND_OBEN:
+        rand_oben(b, -RAND_OBEN)
     zellen = {"steht": sc.quelle("pl21_loewe_steht")}
     s = sc.quelle("pl21_loewe_posen")
     for i, name in enumerate(("liegt", "setzt", "krone")):
@@ -200,16 +226,48 @@ def loewe():
             neu = [punkte_weg(c) for c in neu]
         if an in ("krone_nehmen", "krone_wenden", "krone_sprung", "krone_aufsetzen"):
             neu = [krone_umriss(c) for c in neu]
+        if an == "krone_aufsetzen":
+            neu = [blauer_stein(c) if n[0] == "G" or n == "krone" else c for n, c in zip(namen, neu)]
+            ende_bild = neu[-1]
         b.d["animationen"][an] = {"von": ende, "bilder": 0, "ms": LOEWE_EIGENE_MS.get(an, LOEWE_MS), "schleife": an == "krone_steht"}
         sc.anhaengen(b, an, neu)
         b.anim(an)["folge"] = [namen.index(n) for n, halt in ablauf for _ in range(halt)]
         ende += len(neu)
         print(f"loewe {an}: {len(neu)} Bilder, {len(b.anim(an)['folge']) * b.anim(an)['ms'] / 1000:.2f} s")
+    rand_oben(b, RAND_OBEN)
     b.speichern()
+    loewe_krone(b, pal, ende_bild)
+
+
+def loewe_krone(b, pal, ende_bild):
+    """Stand und Reden mit Krone (R6-PR-305): zwei PixelLab-Schleifen ab dem letzten Bild von krone_aufsetzen, in derselben
+    Zelle wie loewe. Vorher stand hier ein anders gezeichneter Löwe, der Wechsel fiel auf."""
+    def zellen(name):
+        s = sc.quelle(f"pl21_loewe_krone_{name}")
+        for i in range(s.shape[1] // 256 - 1):   # das letzte Bild ist wieder der Anfang
+            c = s[:, i * 256:(i + 1) * 256].copy()
+            c[c[..., 3] < 128] = 0
+            c = sc.krumen_weg(c, 24)[45:45 + 203, 6:6 + b.W]
+            yield blauer_stein(krone_umriss(auf_palette(c, pal)))
+
+    bilder = {"idle": [ende_bild, *zellen("idle")], "talk": [ende_bild, *zellen("talk")]}
+    alle = bilder["idle"] + bilder["talk"]
     k = Bogen("loewe_krone")
-    for an, a in k.d["animationen"].items():
-        for i in range(a["bilder"]):
-            k.put(an, i, krone_golden(k.get(an, i), True))
+    k.W, k.H = b.W, b.H
+    blatt = np.zeros((b.H, b.W * len(alle), 4), np.uint8)
+    for i, c in enumerate(alle):
+        blatt[RAND_OBEN:, i * b.W:(i + 1) * b.W] = c
+    k.im, k.orig = blatt, np.zeros_like(blatt)
+    k.sp = len(alle)
+    k.d = {
+        "bild": [b.W, b.H],
+        "animationen": {
+            "idle": {"von": 0, "bilder": 8, "ms": 150, "schleife": True, "folge": [0] * 10 + list(range(1, 8))},
+            "talk": {"von": 8, "bilder": 8, "ms": 120, "schleife": True},
+        },
+        "spalten": k.sp,
+        "quelle": "tools/nacharbeit/gif21_pixellab.py (loewe_krone)",
+    }
     k.speichern()
 
 
@@ -222,7 +280,6 @@ HYAENE = {
                      2, 3, 4, 5, 6, 5, 6, 5, 4, 3, 2,   # „Hihihi.“
                      1, 1, 2, 2, 1, 1, 2, 2, 1, 0, 1, 2, 2, 1, 1, 2],   # „Das war die Nase.“
     "lachen_umfallen": [3, 4, 6, 8, *range(9, 21)],
-    "lachen_liegt": [20, 20, 19, 19],
     "lachen_auf": [18, 17, 16, 15, 14, 12, 10, 9, 8, 7, 4, 3, 2, 1, 0],
 }
 
@@ -234,16 +291,26 @@ def hyaene():
     if a["bilder"] != 21:
         sys.exit("hyaene lachen: erst Paket P20 (gifs20_pixellab.py) einbauen")
     for an, folge in HYAENE.items():
-        d["animationen"][an] = {"von": a["von"], "bilder": 21, "ms": 80, "schleife": an == "lachen_liegt", "folge": folge}
+        d["animationen"][an] = {"von": a["von"], "bilder": 21, "ms": 80, "schleife": False, "folge": folge}
+    # Liegt und lacht: eigene Schleife mit strampelnden Beinen (R6-PR-313, vorher zwei Bilder im Wechsel)
+    d["animationen"].setdefault("lachen_liegt", {"von": 0, "bilder": 0, "ms": 80, "schleife": True})
+    if "folge" in d["animationen"]["lachen_liegt"]:   # alte Fassung zeigte auf die Bilder von lachen
+        d["animationen"]["lachen_liegt"] = {"von": 0, "bilder": 0, "ms": 80, "schleife": True}
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    b = Bogen("hyaene")
+    fest = np.concatenate([b.get("lachen", i).reshape(-1, 4) for i in range(21)])
+    farben, zahl = np.unique(fest[fest[:, 3] > 0][:, :3], axis=0, return_counts=True)
+    pal = farben[zahl >= 8].astype(int)
+    s = sc.quelle("pl21_hyaene_liegt")
+    neu = []
+    for i in range(s.shape[1] // 176):
+        c = s[51:51 + b.H, i * 176 + 15:i * 176 + 15 + b.W].copy()
+        c[c[..., 3] < 128] = 0
+        neu.append(auf_palette(sc.krumen_weg(c, 12), pal))
+    ersetzen(b, "lachen_liegt", neu, 80, None)
+    b.speichern()
 
 
-MAX_X, MAX_B = 61, 256   # Lage und Breite des PixelLab-Ausschnitts in der Zelle
-MAX = {   # Animation: ms je Schritt, Folge (None = der Reihe nach, Schleife)
-    "aufheben": (110, [0, 1, 2, 3, 4, 4, 4, 5, 6, 7, 8, 9, 10]),
-    "zeigen": (80, [0, 1, 2, 3, 5] + [4] * 11 + [3, 2, 1, 0]),
-    "schulterzucken": (100, [0, 1, 2, 3, 4, 4, 4, 4, 4, 3, 2, 1, 0]),
-}
 # Gänge seit 23.12. aus dem Bauplan des normalen Seitengangs (tools/lauf_rig/seitengang.py): Hüfte, Hosenbeine und
 # Fußbahn wie walk; barfuss mit nacktem Fuß, dessen Zehen beim Abrollen flach bleiben; hexenschuss_gehen mit dem
 # Rumpf der Hexenschuss-Pose und kurzen, hinkenden Schritten (acht "bob"-Werte).
@@ -266,10 +333,7 @@ def ersetzen(b, an, neu, ms, folge):
 def als_kaesemann(an, i, c):
     """Umhang und Maske wie tools/grafik_w4/kaesemann.py main()."""
     k = c.copy()
-    if an == "aufheben" and i in K.GEBEUGT:
-        K.umhang_gebeugt(k)
-    else:
-        K.umhang(k, 0)
+    K.umhang(k, 0)
     K.maske(k, c, K.AUGE_FEST.get((an, i)))
     return k
 
@@ -282,15 +346,6 @@ def max_():
         ms = sg.k["bahn"]["ms"]
         ersetzen(b, an, neu, ms, None)
         ersetzen(kaese, an, [als_kaesemann(an, i, c) for i, c in enumerate(neu)], ms, None)
-    for an, (ms, folge) in MAX.items():
-        s = sc.quelle(f"pl21_max_{an}")
-        neu = []
-        for i in range(s.shape[1] // MAX_B):
-            c = np.zeros((b.H, b.W, 4), b.im.dtype)
-            c[:, MAX_X:MAX_X + MAX_B] = s[:, i * MAX_B:(i + 1) * MAX_B]
-            neu.append(c)
-        ersetzen(b, an, neu, ms, folge)
-        ersetzen(kaese, an, [als_kaesemann(an, i, c) for i, c in enumerate(neu)], ms, folge)
     b.speichern()
     kaese.speichern()
 

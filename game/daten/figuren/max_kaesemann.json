@@ -34,15 +34,15 @@
    "schritt_px": 8
   },
   "barfuss": {
-   "von": 552,
+   "von": 511,
    "bilder": 16,
    "ms": 44,
    "schleife": true,
    "schritt_px": 96
   },
   "aufheben": {
-   "von": 526,
-   "bilder": 11,
+   "von": 446,
+   "bilder": 8,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -50,15 +50,15 @@
     1,
     2,
     3,
-    4,
-    4,
+    3,
+    3,
+    7,
+    7,
     4,
     5,
     6,
-    7,
-    8,
-    9,
-    10
+    6,
+    0
    ]
   },
   "benutzen": {
@@ -152,21 +152,19 @@
   "schulterzucken": {
    "von": 68,
    "bilder": 5,
-   "ms": 100,
+   "ms": 120,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
     3,
-    4,
-    4,
-    4,
-    4,
-    4,
+    3,
+    3,
     3,
     2,
     1,
+    4,
     0
    ]
   },
@@ -196,30 +194,27 @@
    ]
   },
   "zeigen": {
-   "von": 16,
-   "bilder": 6,
-   "ms": 80,
+   "von": 82,
+   "bilder": 5,
+   "ms": 100,
    "schleife": false,
    "folge": [
+    0,
     0,
     1,
     2,
     3,
-    5,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
+    3,
+    3,
+    3,
+    3,
+    3,
     3,
     2,
-    1,
+    4,
+    4,
+    4,
+    0,
     0
    ]
   },
@@ -470,7 +465,7 @@
    ]
   },
   "hexenschuss_gehen": {
-   "von": 568,
+   "von": 527,
    "bilder": 16,
    "ms": 50,
    "schleife": true,

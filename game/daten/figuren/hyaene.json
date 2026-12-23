@@ -249,16 +249,10 @@
    ]
   },
   "lachen_liegt": {
-   "von": 46,
-   "bilder": 21,
+   "von": 8,
+   "bilder": 12,
    "ms": 80,
-   "schleife": true,
-   "folge": [
-    20,
-    20,
-    19,
-    19
-   ]
+   "schleife": true
   },
   "lachen_auf": {
    "von": 46,
