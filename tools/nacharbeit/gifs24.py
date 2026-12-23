@@ -412,6 +412,38 @@ def nr_88():
 JACKE_BIS = 76   # Spalte im Stand, bis zu der die Jacke übernommen wird; rechts davon bewegen sich die Arme
 
 
+KARTON = (13, 3, 2)   # Linienfarbe des Nudelkartons im Stand
+
+
+def karton_lage(c):
+    """Lage der Kartonwand: erste Zeile unter dem Rand, erste und letzte Spalte."""
+    holz = ist(c, (197, 159, 118), (169, 122, 103))
+    holz[:56] = holz[73:] = False
+    holz[:, :87] = holz[:, 108:] = False
+    wand = ndimage.binary_opening(ndimage.binary_closing(holz, np.ones((1, 3), bool)), np.ones((4, 10), bool))
+    ys, xs = np.nonzero(wand)
+    hell = [y for y in range(ys.min(), ys.max()) if ist(c, (197, 159, 118))[y, 90:103].sum() >= 9]
+    y0 = next(y for y in hell if {y + 1, y + 2} <= set(hell))
+    zeilen = range(y0 + 1, y0 + 4)
+    return y0, int(np.median([xs[ys == y].min() for y in zeilen])), int(np.median([xs[ys == y].max() for y in zeilen]))
+
+
+def karton_linien(c, y0, x0, x1):
+    """Schwarze Konturen wie im Stand: Rand, Seiten, Falz und die Kante über der Hand."""
+    haut = ist(c, (241, 186, 157))
+    unten = {}
+    for x in range(x0, x1 + 1):
+        ys = [y for y in range(y0 + 3, y0 + 11) if haut[y, x]]
+        unten[x] = ys[0] if ys else y0 + 7
+    unten = dict(zip(unten, ndimage.median_filter(np.array(list(unten.values())), size=5, mode="nearest").tolist()))
+    c[y0 - 1, x0 - 1:x1 + 2] = (*KARTON, 255)
+    for x, dick in ((x0 - 1, 0), (x1 + 1, 0), (x1 - 3, 1)):
+        c[y0:unten[min(max(x, x0), x1)] - dick, x] = (*KARTON, 255)
+    for x, y in unten.items():
+        c[y - 1, x] = (*KARTON, 255)
+    return c
+
+
 def nr_89():
     b = Bogen("rebellin")
     z = laden(89)
@@ -441,6 +473,9 @@ def nr_89():
             c[y, max(0, dx):bis + dx] = st[y, max(0, -dx):bis]
         c[102:] = st[102:]   # Beine stehen still
         aus.append(c)
+    lagen = ndimage.median_filter(np.array([karton_lage(c) for c in aus]), size=(3, 1), mode="nearest")
+    for c, lage in zip(aus, lagen):
+        karton_linien(c, *lage)
     einbauen(b, "essen", aus, None, 105)
 
 
