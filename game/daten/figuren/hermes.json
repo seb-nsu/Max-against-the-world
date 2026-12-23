@@ -17,11 +17,11 @@
    "schleife": true
   },
   "joggen": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 75,
+   "von": 36,
+   "bilder": 12,
+   "ms": 88,
    "schleife": true,
-   "schritt_px": 144
+   "schritt_px": 132
   },
   "joggen_posen": {
    "von": 16,
@@ -124,5 +124,6 @@
     2
    ]
   }
- }
+ },
+ "spalten": 36
 }
