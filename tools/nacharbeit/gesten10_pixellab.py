@@ -14,11 +14,16 @@ Ausgelassen (im Spieltempo geprüft):
 - Kalle lachen 1 → 2: der Lachausbruch bleibt hart. Erster Lauf beugte ihn weit vor und sprang im letzten Bild
   hoch, der zweite (aufrecht, seed 4711) verzerrte das Gesicht und schob den Laptop; beide verworfen.
 
+Nachtrag 22.12. (Sebastian): Kommissar taste_geben Pose 1 neu zusammengesetzt (Buch bleibt in der vorderen Hand),
+Übergänge 0 → 1 und 1 → 2 dazu neu erzeugt; Zigarrenbraun nur noch an der Zigarre, damit das Notizbuch in allen
+Zwischenbildern von seufzen und taste_geben dunkel bleibt.
+
 Rohbilder: quellen/stufe_c/pl10_<fid>_<anim>_<ab>.png (Streifen aus 9 Bildern: Pose A wie hochgeladen, dann
 Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
 Aufruf: python3 tools/nacharbeit/gesten10_pixellab.py [fid ...]
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
+import io
 import json
 import subprocess
 import sys
@@ -50,8 +55,12 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
 WEGLASSEN = {("hieron", "bart_streichen"): {1}}
 ERSATZ = {}
 NUR_BILDER = {}
+# Farben, die in den Zwischenbildern nur in einem Kasten vorkommen dürfen: Kommissar-Zigarre. PixelLab malte das
+# Notizbuch in Zigarrenbraun, das wirkte heller als das gezeichnete Buch (Sebastian 22.12.). Außerhalb des Kastens
+# wird auf die übrige Palette abgebildet, das Braun landet dann beim dunklen Buchton.
+NUR_IM_KASTEN = {"kommissar": ([(74, 46, 26), (110, 69, 41), (216, 73, 46)], (56, 24, 82, 40))}
 FLECKEN = {}
-KRUMEN = {}
+KRUMEN = {("kommissar", "taste_geben", 0, 1): 10}   # Aschefleck am Kinn, wenn die Zigarre verschwindet
 
 
 def basis_anim(fid, an):
@@ -121,15 +130,25 @@ def palette_von(*posen):
     return np.unique(px, axis=0).astype(int)
 
 
-def auf_palette(c, pal):
-    n = c.copy()
-    a = n[..., 3] > 127
-    rgb = n[a][:, :3].astype(int)
+def _naechste(rgb, pal):
     idx = np.empty(len(rgb), int)
     for s in range(0, len(rgb), 4096):   # stückweise, sonst wird die Abstandsmatrix groß
         d = ((rgb[s:s + 4096, None, :] - pal[None]) ** 2).sum(-1)
         idx[s:s + 4096] = d.argmin(1)
-    n[a, :3] = pal[idx]
+    return pal[idx]
+
+
+def auf_palette(c, pal, kasten=None):
+    """kasten = (Farben, (x0, y0, x1, y1)): diese Farben gibt es nur im Kasten, außerhalb die übrige Palette."""
+    n = c.copy()
+    a = n[..., 3] > 127
+    n[a, :3] = _naechste(n[a][:, :3].astype(int), pal)
+    if kasten:
+        farben, (x0, y0, x1, y1) = kasten
+        aus = a.copy()
+        aus[y0:y1, x0:x1] = False
+        rest = np.array([f for f in pal.tolist() if tuple(f) not in farben])
+        n[aus, :3] = _naechste(c[aus][:, :3].astype(int), rest)
     n[a, 3] = 255
     n[~a] = 0
     return n
@@ -198,7 +217,7 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     weit = umriss_abstand(a, e)
     aus = []
     for c in roh:
-        c = auf_palette(c, pal)
+        c = auf_palette(c, pal, NUR_IM_KASTEN.get(fid))
         c = auf_boden(c, unterste(a))
         c = loecher_fuellen(c, a if umriss_abstand(c, a) <= umriss_abstand(c, e) else e, beide)
         if (fid, an, v, z) in FLECKEN:
@@ -218,6 +237,36 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     return aus
 
 
+def basis_pose(fid, an, i):
+    """Gezeichnete Pose aus BASIS (für Korrekturen, damit das Skript wiederholbar bleibt)."""
+    d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
+                                  capture_output=True, check=True).stdout)
+    png = subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/grafik/figuren/{fid}.png"],
+                         capture_output=True, check=True).stdout
+    im = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))
+    W, H = d["bild"]
+    sp = d.get("spalten", im.shape[1] // W)
+    k = d["animationen"][an]["von"] + i
+    return im[(k // sp) * H:(k // sp + 1) * H, (k % sp) * W:(k % sp + 1) * W].copy()
+
+
+def kommissar_taste_pose1():
+    """Sebastian 22.12.: In Pose 1 hielt die hintere Hand das Notizbuch (hell gezeichnet) und die vordere die Taste,
+    in Pose 0 und 2 ist es umgekehrt. Neu: Pose 2 als Grundlage (vordere Hand mit dunklem Buch an der Hüfte), ihr
+    ausgestreckter hinterer Arm weg, dafür der erhobene Unterarm mit Taste aus Pose 1 hinter dem Mantel."""
+    p1, p2 = basis_pose("kommissar", "taste_geben", 1), basis_pose("kommissar", "taste_geben", 2)
+    n = p2.copy()
+    n[64:88, 69:] = 0
+    arm = np.zeros(n.shape[:2], bool)
+    arm[38:80, 58:] = True
+    arm &= (p1[..., 3] > 0) & (n[..., 3] == 0)
+    n[arm] = p1[arm]
+    return n
+
+
+POSE_NEU = {("kommissar", "taste_geben", 1): kommissar_taste_pose1}
+
+
 def bauen(fid, an):
     b = Bogen(fid)
     a = b.anim(an)
@@ -225,6 +274,9 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    for (f, n, i), neu_pose in POSE_NEU.items():
+        if (f, n) == (fid, an):
+            b.put(an, i, neu_pose())
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
