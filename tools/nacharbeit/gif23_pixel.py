@@ -36,6 +36,7 @@ import stufe_c as sc  # noqa: E402
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 BASIS = "9bd1e1f4"   # PR 150 (neuer Oma-Stand, Opa-Farben): daraus kommen die Spielposen für die Streifen
 UMRISS = np.array(sc.UMRISS[:3])
+ROT = (255, 0, 68)   # Pixels Halsband
 ACHT = np.ones((3, 3), bool)
 RAND = {"moderwort": 8, "oma": 20, "opa": 0, "orakel_oma": 16, "pixel": 0}   # Zelle links und rechts breiter (px)
 ZELLE = {"moderwort": 230, "oma": 174, "opa": 228, "orakel_oma": 175, "pixel": 164}   # Bildbreite in den g23-Streifen
@@ -323,7 +324,12 @@ def _messerhand(c, i):
         for k in range(lang):
             if haut[y + k, x + k * schritt]:
                 c[y + k, x + k * schritt, :3] = HANDFARBEN["t"]
-    x, y = KLINGE[i]
+    _klinge(c, *KLINGE[i])
+    return c
+
+
+def _klinge(c, x, y):
+    """Hautfarbene und bunte Pixel auf der Klinge ab (x, y) in c in Metallfarben."""
     t = c[y:, x:]
     f = t[..., :3].astype(int)
     a = t[..., 3] > 0
@@ -331,7 +337,6 @@ def _messerhand(c, i):
     bunt = a & ~hell & (np.ptp(f, axis=-1) > 32)
     t[hell, :3] = (242, 234, 228)
     t[bunt, :3] = (149, 155, 174)
-    return c
 
 
 def _hand(c, x0, y0, davor):
@@ -345,10 +350,25 @@ def _hand(c, x0, y0, davor):
     return c
 
 
+def _messer_holen():
+    """Omas ferne Hand holt das Messer hinter dem Körper hervor und gibt es in die nahe Hand (nach dem Stand)."""
+    b = _streifen("oma_messer", "oma", "idle", "kuchen_schneiden")
+    stand, holt = b[0], [_brille(c, (0, 0)) for c in b[1:]]
+    for c, ab in zip(holt, ((115, 119), (117, 115), (124, 109), (123, 102), (121, 97), (126, 97), (122, 97))):
+        _klinge(c, *ab)
+    messer = holt[0].copy()   # erstes Bild noch einmal, Messer und Hand halb hinter dem Rock
+    messer[:, :int(np.nonzero(stand[110:140, :, 3].any(0))[0].max()) - 2] = 0
+    messer[:95] = messer[145:] = 0
+    halb = sc.schieben(messer, -5, 1)
+    halb[stand[..., 3] > 0] = stand[stand[..., 3] > 0]
+    return [halb] + holt
+
+
 def oma_kuchen_schneiden(_):
     b = _streifen("oma_kuchen", "oma", "idle", "kuchen_schneiden")
     b = [_messerhand(_brille(c), i) if i in FINGER else c for i, c in enumerate(b)]
-    return [_hand(c, *HAND_LAGE[i]) if i in HAND_LAGE else c for i, c in enumerate(b)]
+    b = [_hand(c, *HAND_LAGE[i]) if i in HAND_LAGE else c for i, c in enumerate(b)]
+    return [b[0]] + _messer_holen() + b[1:]
 
 
 def _opa(c):
@@ -362,13 +382,37 @@ def _opa(c):
     return c
 
 
+def _brillenglas(c):
+    """Dreht Opa den Kopf, zeigt PixelLab hautfarbene Gläser: dunkel wie die Brille im Stand, mit kleinem Glanz."""
+    f = c[..., :3].astype(int)
+    dunkel = (c[..., 3] > 0) & (f.sum(-1) < 190)
+    lab, n = ndimage.label((c[..., 3] > 0) & ~dunkel)
+    c = c.copy()
+    for j, (sy, sx) in enumerate(ndimage.find_objects(lab), 1):
+        t = lab == j
+        if sy.start > 15 and sy.stop < 48 and 6 <= t.sum() <= 40 and f[t][:, 0].max() < 240:
+            c[t, :3] = (115, 62, 57)
+            c[sy.start + 1, sx.start + 1, :3] = (194, 133, 105)
+    return c
+
+
 def opa_fernbedienung_zielen(_):
     b = [_opa(c) for c in _streifen("opa_zielen", "opa", "idle", "fernbedienung_zielen")]
+    b = [_brillenglas(c) if 2 <= i <= 8 else c for i, c in enumerate(b)]
     return [opa_socken.fuesse(c) for c in b]
+
+
+def _tasche(c, stand, ab):
+    """Untere Jackentaschen samt Werkzeug aus dem Stand, soweit sie ab Zeile ab unter dem Arm herausschauen."""
+    c = c.copy()
+    teil = stand[ab:128, 114:135]
+    c[ab:128, 114:135][teil[..., 3] > 0] = teil[teil[..., 3] > 0]
+    return c
 
 
 def opa_klein(_):
     b = [_opa(c) for c in _streifen("opa_klein", "opa", "idle", "klein")]
+    b = [_tasche(c, b[0], 115 if i == 4 else 114) if i >= 4 else c for i, c in enumerate(b)]
     return [opa_socken.fuesse(c) for c in b]
 
 
@@ -404,8 +448,11 @@ def orakel_oma_kehren(_):
     b = [_arm_sauber(c) for c in _streifen("orakel_oma_kehren", "orakel_oma", "kehren")]
     drittel = -(-len(teile) // 3)
     zug = b[7:14] + [b[6]]
-    return ([b[0]] + [mit(c, 0) for c in b[1:7]]
-            + [mit(c, drittel * k + (drittel if j > 3 else 0)) for k in range(3) for j, c in enumerate(zug)] + b[14:])
+    # Blech hinter den Rücken, Feger und Schaufel hervor; am Ende umgekehrt, das Blech kommt vom Rücken zurück
+    w = [_arm_sauber(c) for c in _streifen("orakel_oma_wechsel", "orakel_oma", "kehren")]
+    holen, weglegen = w[1:8], w[8:] + w[3:0:-1]
+    return ([b[0]] + [mit(c, 0) for c in holen + b[2:7]]
+            + [mit(c, drittel * k + (drittel if j > 3 else 0)) for k in range(3) for j, c in enumerate(zug)] + b[14:] + weglegen)
 
 
 def pixel_fauchen(o):
@@ -487,6 +534,32 @@ def pixel_springen(o):
     return aus
 
 
+def _halsband(c):
+    """Rotes Halsband in jedem Bild gleich: im dunklen Bogen unter dem Kinn oben Umriss, darunter 1–2 Pixel Rot. Im GIF
+    ist das Band fast schwarz, einzelne rote Pixel flackern."""
+    f = c[..., :3].astype(int)
+    a = c[..., 3] > 0
+    marke = a & (f[..., 2] > 200) & (f[..., 0] < 80)
+    dunkel = a & ((f.sum(-1) < 190) | ((f[..., 0] > 200) & (f[..., 1] < 40)))
+    ys, xs = np.nonzero(marke)
+    my, mx = int(ys.min()), round(float(xs.mean()))
+    kopf = np.nonzero(a[my - 9])[0]   # Breite des Kopfs über dem Band
+    mitte = round((kopf.min() + kopf.max()) / 2)
+    c = c.copy()
+    for x in range(mitte - 11, mitte + 12):
+        oben = [y for y in range(my - 7, my - 1) if dunkel[y, x] and not dunkel[y - 1, x]]
+        if not oben:
+            continue
+        y = oben[-1]
+        c[y, x, :3] = UMRISS
+        dick = 1
+        while dunkel[y + dick, x]:
+            dick += 1
+        for k in range(1, dick):
+            c[y + k, x, :3] = ROT if k <= 2 else UMRISS
+    return c
+
+
 def pixel_gehen_vorn(o):
     vorn = posen("pixel", "gehen_vorn")
     G, _ = lade(o, 83, *vorn)
@@ -510,7 +583,7 @@ def pixel_gehen_vorn(o):
         _, dy, dx = min((int(np.abs(c[y0 + y:y1 + y, x0 + x:x1 + x].astype(int) - teil).sum()), y, x)
                         for y in range(-5, 6) for x in range(-6, 7))
         c[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = teil
-    return aus
+    return [_halsband(c) for c in aus]
 
 
 def quellen(ordner, nur=()):
@@ -534,10 +607,10 @@ ANIM = {
     ("oma", "zeigefinger"): (80, [0, 0] + _hin(1, 8) + [8] + [9, 9, 8, 10, 11, 11, 10, 8] * 2
                              + _hin(7, 0), {}),
     ("oma", "arme_verschraenken"): (80, [0, 0] + _hin(1, 4) + [5] * 10 + _hin(4, 0), {}),
-    ("oma", "kuchen_schneiden"): (85, [0, 0] + _hin(1, 4) + [5, 5, 6, 7, 8, 9, 9, 4] * 3 + _hin(3, 0), {}),
+    ("oma", "kuchen_schneiden"): (85, [0, 0] + _hin(1, 12) + [13, 13, 14, 15, 16, 17, 17, 12] * 3 + _hin(11, 0), {}),
     ("opa", "fernbedienung_zielen"): (85, [0, 0] + _hin(1, 12) + [12] * 9 + [10, 9, 8, 7, 6, 5, 2, 1, 0], {}),
     ("opa", "klein"): (90, [0, 0] + _hin(1, 6) + [6, 6, 7, 8, 8, 7, 6, 6, 6, 7, 8, 8, 7, 6, 6] + _hin(5, 0), {}),
-    ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 36) + [36] * 5 + [0, 0], {}),
+    ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 42) + [42] * 5 + _hin(43, 50) + [0, 0], {}),
     ("pixel", "fauchen"): (70, _hin(0, 17) + [16, 17, 16, 17, 14, 12, 10, 8, 6, 4, 2, 1, 0], {}),
     ("pixel", "springen"): (60, [0, 0] + _hin(0, 18) + [0, 0], {"flug": [7, 14]}),
     ("pixel", "gehen_vorn"): (40, None, {}),
