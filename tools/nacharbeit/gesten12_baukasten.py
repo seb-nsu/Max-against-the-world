@@ -4,17 +4,20 @@ Sebastian 22.12. zu den PixelLab-Zwischenbildern: Sohlen ändern sich, Arme und 
 Max wird kleiner, bei regen_wischen werden Hand und Gesicht blau, bei lichtroehre_heben geht die Röhre durch den
 Körper. Ursache: die alten gezeichneten Gestenposen sind anders gezeichnet als der Stand. Hier werden die Gesten
 deshalb aus dem Stand gebaut: Rumpf, Beine, Schuhe und Kopf sind Stand-Pixel, nur Arme, Hände, Mimik und
-Gegenstände sind neu. Gegenstände (Drachenei, Energiezelle, Lichtröhre) sind aus den alten Posen ausgeschnitten.
+Gegenstände sind neu. Gegenstände (Drachenei, Energiezelle, Lichtröhre) sind aus den alten Posen ausgeschnitten;
+der Kornsack ist das Inventarbild goldener_sack.png als festes Stück vor den Händen (Fable-Review R6-PR-404, 24.12.).
 
 Bilder laufen mit 80 ms; jedes Bild steht einmal im Bogen, Wiederholungen über „folge“. Die Gesamtdauer liegt nahe
 an der alten (Ton, „mit“/„vor“).
-Aufruf (nach gesten12_pixellab.py): python3 tools/nacharbeit/gesten12_baukasten.py
+Aufruf (nach gesten12_pixellab.py): python3 tools/nacharbeit/gesten12_baukasten.py,
+danach python3 tools/nacharbeit/gesten12_kaesemann.py (Käsemann-Blatt)
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
 import sys
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 from math import cos, sin, radians
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -99,6 +102,9 @@ def kleben(c, d, x0, y0):
 
 ORANGE = [(254, 174, 52), (247, 118, 34)]
 DINGE = {n: ding_aus(n, 1, ORANGE) for n in ("mit_drachenei", "mit_energiezelle")}
+# Kornsack (Fable-Review R6-PR-404: in der alten Pose nicht zu erkennen): das Inventarbild als festes Stück
+DINGE["mit_kornsack"] = (np.array(Image.open(mp.R + "/game/grafik/gegenstaende/goldener_sack.png").convert("RGBA")),
+                         0, 0)
 HELL = np.array((180, 228, 246, 255), np.uint8)
 
 
@@ -157,7 +163,24 @@ def bild(p):
                             (199, y + 1, "s"), (200, y + 1, "s"), (201, y + 1, "o"), (199, y + 2, "o"),
                             (200, y + 2, "o")):
             c[yy, x] = mp.f(kk)
-    if p.get("ding") and arme:   # Gegenstand hängt an der nahen Hand (Lage aus der Endpose)
+    vorn = p.get("ding") in VOR_DER_HAND
+    if p.get("ding") and arme and not vorn:
+        ding(c, p, arme)
+    if p.get("roehre") is not None and arme:   # Röhre vor dem Körper, hinter der nahen Hand
+        roehre(c, handgelenk(arme), p["roehre"])
+    if arme:
+        mp.arm(c, arme)
+    if p.get("ding") and arme and vorn:
+        ding(c, p, arme)
+    if p.get("zusatz"):
+        p["zusatz"](c, p)
+    return c
+
+
+def ding(c, p, arme):
+    """Gegenstand an der nahen Hand: AUF_HAND = Mitte um (ox, oy) neben dem Handgelenk, sonst Lage relativ zur
+    Hand wie in der gezeichneten Pose (HALT)."""
+    if True:
         d, x0, y0 = DINGE[p["ding"]]
         w = handgelenk(arme)
         if p["ding"] in AUF_HAND:   # Mitte des Gegenstands um (ox, oy) neben dem Handgelenk
@@ -166,13 +189,6 @@ def bild(p):
         else:   # Lage relativ zur Hand wie in der gezeichneten Pose
             w0 = handgelenk(HALT[p["ding"]])
             kleben(c, d, x0 + w[0] - w0[0], y0 + w[1] - w0[1])
-    if p.get("roehre") is not None and arme:   # Röhre vor dem Körper, hinter der nahen Hand
-        roehre(c, handgelenk(arme), p["roehre"])
-    if arme:
-        mp.arm(c, arme)
-    if p.get("zusatz"):
-        p["zusatz"](c, p)
-    return c
 
 
 # ---------- Gesten ----------
@@ -225,14 +241,21 @@ ZE = dict(nah=ZE_N, ding="mit_energiezelle")
 ZE0 = dict(nah=dict(ZE_N, a1=95, a2=5), ding="mit_energiezelle")
 G["mit_energiezelle"] = [(dict(), 0, 1), (ZE0, 1, 1), (ZE, 4, 1)]
 HALT = {"mit_drachenei": EI_N}
-AUF_HAND = {"mit_energiezelle": (7, -8)}
+# 188: Kornsack mit beiden Armen vor dem Bauch getragen, der Sack liegt vor den Händen (Arme kommen seitlich heraus)
+KS_N = dict(a1=78, l1=26, a2=8, l2=22, hand="schale", hw=0, hz=1)
+KS_F = dict(a1=76, l1=22, a2=0, l2=26, hand="schale", hw=0, hz=1)
+KS = dict(nah=KS_N, fern=KS_F, ding="mit_kornsack")
+KS0 = dict(nah=dict(KS_N, a1=92, a2=40, l2=24), fern=dict(KS_F, a1=90, a2=40), ding="mit_kornsack")
+G["mit_kornsack"] = [(dict(), 0, 1), (KS0, 1, 1), (KS, 4, 1)]
+AUF_HAND = {"mit_energiezelle": (7, -8), "mit_kornsack": (6, -15)}
+VOR_DER_HAND = {"mit_kornsack"}
 # 185: Lichtröhre, immer hinter dem Körper (sie schwingt nie durch Kopf oder Rumpf)
 LR0 = dict(nah=dict(a1=80, l1=30, a2=20, l2=24, hand="locker", hw=0, hz=1), roehre=100)
 LR1 = dict(nah=dict(a1=25, l1=26, a2=-25, l2=24, hand="locker", hw=0, hz=1),
            fern=dict(a1=35, l1=22, a2=-30, l2=24, hand="locker", hw=0, hz=1), roehre=-35)
 G["lichtroehre_heben"] = [(dict(), 0, 1), (LR0, 2, 1), (LR1, 3, 3), (LR0, 3, 1), (dict(), 2, 1)]
 
-REIHENFOLGE = ["mit_drachenei", "mit_energiezelle", "lichtroehre_heben", "stempel_ansehen", "ruecken_halten", "schlucken", "regen_wischen", "pastille"]
+REIHENFOLGE = ["mit_drachenei", "mit_kornsack", "mit_energiezelle", "lichtroehre_heben", "stempel_ansehen", "ruecken_halten", "schlucken", "regen_wischen", "pastille"]
 
 
 def bauen(b, an):

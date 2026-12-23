@@ -1464,15 +1464,15 @@
   "mit_kornsack": {
    "von": 329,
    "bilder": 6,
-   "ms": 120,
+   "ms": 80,
    "schleife": false,
    "folge": [
     0,
+    1,
     2,
     3,
     4,
-    5,
-    1
+    5
    ]
   },
   "mit_energiezelle": {

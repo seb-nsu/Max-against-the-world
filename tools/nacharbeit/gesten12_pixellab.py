@@ -4,8 +4,8 @@ Wie gesten7–11_pixellab.py: Für jeden harten Posenwechsel hat PixelLab (anima
 festgehalten, 1 Generierung je Wechsel) 8 Bilder gezeichnet. Die gezeichneten Posen bleiben unverändert im Bogen,
 die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pose B gehalten, zurück.
 
-Umgesetzt (seit 23.12. nur noch): mit_kornsack (Stand → Sack im Arm) und nudeln (0 → 1 → 2). Die übrigen Gesten
-im Stehen baut gesten12_baukasten.py aus dem Stand (Sebastians Rückmeldung 22.12.: Sohlen, blaue Ränder, kleiner
+Umgesetzt (seit 24.12. nur noch): nudeln (0 → 1 → 2), rote Einzelpunkte entfernt (FLECKEN). Die übrigen Gesten
+im Stehen baut gesten12_baukasten.py aus dem Stand, mit_kornsack seit dem Fable-Review mit dem Inventarbild (Sebastians Rückmeldung 22.12.: Sohlen, blaue Ränder, kleiner
 Max); die PixelLab-Rohstreifen dafür liegen nur noch in der Git-Geschichte (Commit 4ffb697d).
 Ausgelassen bzw. hart gelassen (im Spieltempo geprüft):
 - landung, pfuetze, pfuetze_sprung: Die Folge zeigt nur Bild 1 (Zustand ab Szenenbeginn), es gibt keinen Wechsel
@@ -35,13 +35,15 @@ QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 BASIS = "f5429588"   # main vor P12: daraus kommen die alten Folgen
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
-    ("max", "mit_kornsack"): [(0, 1)],
     ("max", "nudeln"): [(0, 1), (1, 2)],
 }
 WEGLASSEN = {}
 ERSATZ = {}
 NUR_BILDER = {}
-FLECKEN = {}
+FLECKEN = {   # einzelne rote Bildpunkte, die PixelLab an Ohr, Wange und Schale setzte (Fable-Review R6-PR-409)
+    ("max", "nudeln", 0, 1): ((0, 0, 378, 145), [(228, 59, 68)]),
+    ("max", "nudeln", 1, 2): ((0, 0, 378, 145), [(228, 59, 68)]),
+}
 KRUMEN = {}
 
 
