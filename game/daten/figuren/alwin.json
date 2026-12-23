@@ -18,10 +18,10 @@
   },
   "walk": {
    "von": 48,
-   "bilder": 11,
-   "ms": 45,
+   "bilder": 12,
+   "ms": 33,
    "schleife": true,
-   "schritt_px": 88
+   "schritt_px": 72
   },
   "kochbuch": {
    "von": 16,

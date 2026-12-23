@@ -57,18 +57,18 @@ FEST = {
                                                 "Standbein wandert ~27 px je Bild"),
     ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
-    ("goblin_2", "walk"): (40, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
-                               "kurze Beine unter dem Bauch, Band-Messung 18"),
+    ("goblin_2", "walk"): (48, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß in "
+                               "den untersten 2 Zeilen 4 px je Bild, Band-Messung 60 (Hosenbeine im Band)"),
     ("kommissar", "walk"): (90, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
                          "Band-Messung 72 (Mantelsaum und Schuhe überlappen)"),
     ("faehrmann", "walk"): (104, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
                          "Band-Messung 24 (der Stab steht im Bodenband)"),
     ("gollo", "walk"): (62, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
                      "Band-Messung 12 (Kutte schleift am Boden)"),
-    ("alwin", "walk"): (88, "P5 21.12.2026: PixelLab-Gang, 11 Bilder, Standfuß nachgemessen; "
-                         "Bild 12 weggelassen (verschmierte Stiefel), Standfuß 8 px je Bild"),
-    ("grimmzahn", "walk"): (58, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
-                         "Band-Messung 36 (breite Stiefel überlappen)"),
+    ("alwin", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
+                         "6 px je Bild in 10 von 12 Wechseln, Band-Messung 84"),
+    ("grimmzahn", "walk"): (60, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
+                         "im Mittel 5 px je Bild (wie Band-Messung)"),
     ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "
                        "(vorher 45 aus belege/an-a/gaenge.csv, Beine liefen zu langsam)"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "

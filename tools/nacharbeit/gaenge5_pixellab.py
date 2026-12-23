@@ -4,7 +4,12 @@ Weg B: Die Winkel des Meshy-Clips aus tools/lauf_rig/figuren/<fid>/konfig.json (
 werden in 12 Skelette (COCO-18) für den gemalten Stand umgerechnet; PixelLab (animate_with_skeleton_v3, Seitenansicht,
 Blick nach Osten) zeichnet den Stand in diese Posen. Die zwölf Rohbilder je Figur liegen unverändert in
 quellen/stufe_c/pl5_<fid>_walk.png (ein Streifen, Zellgröße wie der Bogen). Wie beim Humbert-Test (Sebastian
-21.12.: 8 Bilder „etwas zu schnell“, 12 Bilder „sieht gut aus“) haben alle Gänge 12 Bilder (Alwin 11, siehe WEG).
+21.12.: 8 Bilder „etwas zu schnell“, 12 Bilder „sieht gut aus“) haben alle Gänge 12 Bilder.
+
+Nachbesserung 23.12. (Sebastian 22.12.: Goblin/Alwin Schrittfolge unklar, Grimmzahn rutscht und zieht den linken Fuß
+nach): Grimmzahn, Goblin 2 und Alwin kommen nicht mehr aus den Meshy-Winkeln, sondern aus einem gleichmäßigen
+Skelett (tools/nacharbeit/gang_skelett.py): Standfuß wandert gleichmäßig nach hinten, beide Beine gleich, um einen
+halben Zyklus versetzt. Alwin Bild 10–11 aus einem zweiten Lauf (Seed 7), im ersten war der Rocksaum braun.
 
 Das Skript liest die Bögen aus dem Arbeitsstand (nicht aus einem festen Commit), ersetzt nur die Animation „walk“
 und ist wiederholbar: Ändert ein anderer Zweig dieselben Bögen, nach dem Merge einfach neu laufen lassen.
@@ -12,9 +17,11 @@ und ist wiederholbar: Ändert ein anderer Zweig dieselben Bögen, nach dem Merge
 Nacharbeit je Bild:
 - auf den Boden: unterste Zeile wie im Stand (PixelLab lässt den Standfuß teils 1–3 px schweben)
 - lose Krümel (< 4 px) weg, kleine Löcher zu, Lücke zwischen den Beinen mit Kontur (luecken)
-- Grimmzahn: Schild pixelgenau aus dem Stand (PixelLab streute rote, grüne und blaue Pixel in Schrift und Rand)
-- Goblin 2: helle Sohlenkante (Farbe des Hemds) und grüne Pixel in Fußhöhe werden Umriss, 1-px-Spalt zur Sohle zu
+- Grimmzahn: Schild pixelgenau aus dem Stand (PixelLab streute rote, grüne und blaue Pixel in Schrift und Rand),
+  helle Schildfarbe an den Stiefeln weg (hell_weg)
+- Goblin 2: helle Sohlenkante (Farbe des Hemds) und grüne Pixel in den untersten 30 Zeilen werden Umriss, 1-px-Spalt zu
 - Fährmann: Stab 3 px angehoben (schliff sonst am Boden mit, weil er fest an der Hand hängt)
+- Fährmann: Nase/Profil wie im Stand aus PR 155 (nase)
 - Toadi: Bild 6 hatte grüne Pixel an den Händen, Hände aus Bild 5
 
 Tempo: ms so, dass schritt_px / Zyklusdauer zum walk_speed der Figur passt (tools/schritt.py --pruefen, 15 %).
@@ -43,14 +50,14 @@ MS = {
     "rotkaeppchen": 55,    # läuft nur per laufen_zu 110 (Dorfplatz), schritt_px 72
     "toadi": 50,           # walk_speed 180, schritt_px 108, rennt (laufen_zu 150 im Thronsaal: Beinfaktor 0,83)
     "zeldina_finale": 78,  # Finale: laufen_zu 90, schritt_px 84
-    "alwin": 45,           # walk_speed 180, schritt_px 88 (11 Bilder, siehe WEG)
+    "alwin": 33,           # walk_speed 180, schritt_px 72
     "faehrmann": 72,       # walk_speed 120, schritt_px 104
-    "goblin_2": 37,        # walk_speed 90, schritt_px 40
+    "goblin_2": 44,        # walk_speed 90, schritt_px 48
     "gollo": 45,           # walk_speed 115, schritt_px 62
-    "grimmzahn": 48,       # walk_speed 100, schritt_px 58
+    "grimmzahn": 50,       # walk_speed 100, schritt_px 60
 }
-# Bilder, die wegfallen (0-basiert): Alwin Bild 11 hatte verschmierte Stiefel (zwei Schäfte übereinander)
-WEG = {"alwin": [11]}
+# Bilder, die wegfallen (0-basiert). Alwin hatte bis 23.12. 11 Bilder (Bild 11 verschmiert); der neue Gang hat 12.
+WEG = {}
 
 
 class Bogen(sc.Bogen):
@@ -105,7 +112,7 @@ def teil_aus(c, quelle, box, such=(4, 8)):
     return n
 
 
-def goblin_sohle(c, unten=16):
+def goblin_sohle(c, unten=30):
     n = c.copy()
     y0 = n.shape[0] - unten
     for f in ((90, 105, 136), (139, 155, 180), (62, 137, 72), (38, 92, 66)):
@@ -170,6 +177,28 @@ def luecken(c):
     return n
 
 
+def hell_weg(c, ab=120):
+    """Grimmzahn: PixelLab setzte Schildfarbe (hell, z. B. 214,198,160) als Flecken an die Stiefel. Unterhalb der Zeile
+    ab wird jedes helle Pixel zur häufigsten dunkleren Nachbarfarbe; ohne solche Nachbarn wird es durchsichtig."""
+    n = c.copy()
+    for _ in range(4):
+        g = n.astype(int)
+        hell = (g[..., :3].sum(-1) > 480) & (n[..., 3] > 0)
+        hell[:ab] = False
+        if not hell.any():
+            break
+        for y, x in zip(*np.nonzero(hell)):
+            nb = [tuple(n[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
+                  if 0 <= yy < n.shape[0] and 0 <= xx < n.shape[1] and n[yy, xx, 3] > 0
+                  and int(n[yy, xx, :3].astype(int).sum()) <= 480]
+            if nb:
+                n[y, x] = max(set(nb), key=nb.count)
+            elif not any(n[yy, xx, 3] > 0 for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
+                         if (yy, xx) != (y, x) and 0 <= yy < n.shape[0] and 0 <= xx < n.shape[1]):
+                n[y, x] = 0
+    return n
+
+
 def gruen_weg(c, ersatz):
     """Toadi: grüne Pixel (nicht in Toadis Farben) durch dieselbe Stelle aus dem Nachbarbild ersetzen."""
     g = c.astype(int)
@@ -181,6 +210,32 @@ def gruen_weg(c, ersatz):
     return teil_aus(c, ersatz, box, (3, 4))
 
 
+def nase(c):
+    """Fährmann: Nase/Profil wie im Stand aus PR 155 (Paket 8, Rückmeldung 22.12.). Der Kopf jedes Gangbilds wird am
+    Bezugskopf (pl5_faehrmann_kopf.png = Stand, Zeilen 10–38, Spalten 70–101) ausgerichtet, ohne die Nasenpixel;
+    dann kommt pl8_faehrmann_nase.png an dieselbe Stelle wie im Stand (Zeile 26, Spalte 88), um den Versatz verschoben."""
+    ref = np.asarray(Image.open(QUELLEN / "pl5_faehrmann_kopf.png").convert("RGBA")).astype(int)
+    p = np.asarray(Image.open(QUELLEN / "pl8_faehrmann_nase.png").convert("RGBA"))
+    y0, x0, py, px = 10, 70, 26, 88
+    h, w = ref.shape[:2]
+    frei = np.ones((h, w), bool)
+    frei[py - y0:py - y0 + p.shape[0], px - x0:px - x0 + p.shape[1]] = False
+    g = c.astype(int)
+    best = None
+    for dy in range(-6, 7):
+        for dx in range(-6, 7):
+            r = g[y0 + dy:y0 + dy + h, x0 + dx:x0 + dx + w]
+            wert = (np.abs(r[..., :3] - ref[..., :3]).sum(-1) * frei).sum()
+            wert += 300 * (((r[..., 3] > 0) != (ref[..., 3] > 0)) & frei).sum()
+            if best is None or wert < best[0]:
+                best = (wert, dy, dx)
+    _, dy, dx = best
+    n = c.copy()
+    m = p[..., 3] > 0
+    n[py + dy:py + dy + p.shape[0], px + dx:px + dx + p.shape[1]][m] = p[m]
+    return n
+
+
 def bauen(fid):
     b = Bogen(fid)
     stand = b.get("idle", 0)
@@ -189,12 +244,12 @@ def bauen(fid):
     assert neu[0].shape == stand.shape, (fid, neu[0].shape, stand.shape)
     for i, c in enumerate(neu):
         if fid == "grimmzahn":
-            c = teil_aus(c, stand, (80, 22, 138, 67))
+            c = hell_weg(teil_aus(c, stand, (80, 22, 138, 67)))
         if fid == "goblin_2":
             c = goblin_sohle(c)
         c = luecken(auf_boden(c, boden))
         if fid == "faehrmann":
-            c = stab_heben(c)
+            c = nase(stab_heben(c))
         neu[i] = sc.krumen_weg(c, 4)
     if fid == "toadi":
         neu = [gruen_weg(c, neu[i - 1]) for i, c in enumerate(neu)]

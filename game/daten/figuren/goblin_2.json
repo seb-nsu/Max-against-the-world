@@ -19,9 +19,9 @@
   "walk": {
    "von": 39,
    "bilder": 12,
-   "ms": 37,
+   "ms": 44,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 48
   },
   "gaehnen": {
    "von": 16,
