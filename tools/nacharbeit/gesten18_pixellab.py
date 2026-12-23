@@ -68,6 +68,13 @@ KOPFTAUSCH = {("stabmacher", "mustern"): dict(pose=2, yb=44, xv=84, dx=2, dy=3)}
 BRILLE = {("stabmacher", "mustern"): dict(pose=1, kasten=(113, 12, 132, 31), qkasten=(110, 9, 129, 30), dx=2, dy=1,
                                           weg=[(62, 39, 49), (254, 174, 52), (192, 203, 220), (139, 155, 180),
                                                (38, 43, 68), (58, 68, 102)])}
+# Stabmacher (Sebastian 23.12.: „leichte blaue Hautstellen am Hals, an den Händen, an den Schuhspitzen“), im ganzen Bogen:
+# Graublau am Hals (Bartschatten) wird Hautschatten, die blauen Schuhspitzen werden Schuhbraun; in den Zwischenbildern
+# zur Brille hält er keine graue Brille mehr in der Hand (sie sitzt in Pose 1 auf der Nase)
+FARBFIX = {"stabmacher": dict(haut=(232, 183, 150), schatten=(228, 166, 114), grau=[(139, 155, 180), (192, 203, 220)],
+                              blau=(58, 68, 102), blau_dunkel=(38, 43, 68), schuh=(62, 39, 49), kontur=(24, 20, 37))}
+HAND_OHNE_BRILLE = {("stabmacher", "mustern", 0, 1): 128}   # ab dieser Spalte
+HAND_OHNE_BRILLE_POSE = {("stabmacher", "mustern", 1): 133}   # Bügel zwischen den Fingern in Pose 1
 MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
 
 
@@ -365,6 +372,82 @@ def brille_einsetzen(c, quelle, haut, kasten, weg, dx, dy, **_):
     return n
 
 
+def _ist(c, f):
+    return (c[..., 3] > 0) & np.all(c[..., :3] == f, axis=-1)
+
+
+def hals_hautfarben(c, ff, bis_zeile=60, schwelle=9):
+    """Graublaue Pixel mit viel Haut ringsum (mind. 9 im 5×5-Feld) über Zeile 60 werden Hautschatten; das Haar am
+    Hinterkopf hat nur auf einer Seite Haut und bleibt."""
+    n = c.copy()
+    for _ in range(3):
+        haut = _ist(n, ff["haut"]) | _ist(n, ff["schatten"])
+        k = ndimage.convolve(haut.astype(int), np.ones((5, 5), int), mode="constant")
+        grau = np.zeros(haut.shape, bool)
+        for f in ff["grau"]:
+            grau |= _ist(n, f)
+        m = grau & (k >= schwelle)
+        m[bis_zeile:] = False
+        n[m, :3] = ff["schatten"]
+    return n
+
+
+def schuhspitzen(c, ff, hoehe=16):
+    """Blaue Flächen, die ganz in den untersten 16 Zeilen liegen (also nicht zur Hose gehören), werden Schuh: hell zu
+    Schuhbraun, dunkel zu Kontur; die Bodenzeile bleibt."""
+    n = c.copy()
+    m = n[..., 3] > 0
+    if not m.any():
+        return n
+    boden = np.nonzero(m.any(1))[0][-1]
+    blau = _ist(n, ff["blau"]) | _ist(n, ff["blau_dunkel"])
+    lab, k = ndimage.label(blau)
+    for i in range(1, k + 1):
+        sel = lab == i
+        if np.nonzero(sel)[0].min() > boden - hoehe:
+            sel[boden] = False
+            hell, dunkel = sel & _ist(n, ff["blau"]), sel & _ist(n, ff["blau_dunkel"])
+            n[hell, :3] = ff["schuh"]
+            n[dunkel, :3] = ff["kontur"]
+    return n
+
+
+def hand_ohne_brille(c, ff, x_ab):
+    """Graues rechts von x_ab und über dem Ärmel weg, dann lose dunkle Reste und abgetrennte Krümel (< 20 px)."""
+    n = c.copy()
+    weiss = _ist(n, (255, 255, 255))
+    weiss[:, :x_ab] = False
+    oben = np.nonzero(weiss.any(1))[0].min() if weiss.any() else n.shape[0]
+    grau = np.zeros(n.shape[:2], bool)
+    for f in ff["grau"]:
+        grau |= _ist(n, f)
+    grau[:, :x_ab] = False
+    grau[oben:] = False
+    n[grau] = 0
+    for _ in range(2):
+        hell = _ist(n, ff["haut"]) | _ist(n, ff["schatten"]) | _ist(n, (255, 255, 255))
+        nb = ndimage.binary_dilation(hell, structure=np.ones((3, 3), bool))
+        dunkel = (n[..., 3] > 0) & ~hell
+        dunkel[:, :x_ab] = False
+        dunkel[oben:] = False
+        n[dunkel & ~nb] = 0
+    lab, k = ndimage.label(n[..., 3] > 0, structure=np.ones((3, 3), bool))
+    for i, s in enumerate(ndimage.sum(np.ones(lab.shape), lab, range(1, k + 1)), 1):
+        if s < 20:
+            n[lab == i] = 0
+    return n
+
+
+def bogen_farbfix(b, ff, ausser):
+    """hals_hautfarben und schuhspitzen auf jede Zelle des Bogens außer den Zwischenbildern der Gesten (ausser)."""
+    zellen = set()
+    for name, v in b.d["animationen"].items():
+        zellen.update(range(v["von"], v["von"] + v["bilder"]))
+    for k in sorted(zellen - ausser):
+        x, y = (k % b.sp) * b.W, (k // b.sp) * b.H
+        b.im[y:y + b.H, x:x + b.W] = schuhspitzen(hals_hautfarben(b.im[y:y + b.H, x:x + b.W], ff), ff)
+
+
 def haut_umfaerben(c, alt, neu):
     n = c.copy()
     n[(n[..., 3] > 0) & np.all(n[..., :3] == alt, axis=-1), :3] = neu
@@ -380,12 +463,19 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    ff = FARBFIX.get(fid)
+    if ff:
+        # die Zwischenbilder dieser Geste werden unten neu gebaut; die anderer Gesten (falls es welche gibt) sind fertig
+        bogen_farbfix(b, ff, set(range(a["von"] + anzahl, a["von"] + a["bilder"])))
     posen = [b.get(an, i) for i in range(anzahl)]
     if (fid, an) in HAUT:
         posen = [haut_umfaerben(c, *HAUT[(fid, an)]) for c in posen]
     br = BRILLE.get((fid, an))
     if br:
         posen[br["pose"]] = brille_einsetzen(posen[br["pose"]], posen[0], HAUT[(fid, an)][1], **br)
+    for (f2, a2, p2), x_ab in HAND_OHNE_BRILLE_POSE.items():
+        if (f2, a2) == (fid, an):
+            posen[p2] = hand_ohne_brille(posen[p2], ff, x_ab)
     kt = KOPFTAUSCH.get((fid, an))
     if kt:
         posen[kt["pose"]] = kopf_tauschen(posen[kt["pose"]], posen[0], kt["yb"], kt["xv"], kt["dx"], kt["dy"])
@@ -397,6 +487,10 @@ def bauen(fid, an):
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
         if (fid, an) in HAUT:
             bilder = [haut_umfaerben(c, *HAUT[(fid, an)]) for c in bilder]
+        if ff:
+            bilder = [schuhspitzen(hals_hautfarben(c, ff), ff) for c in bilder]
+        if (fid, an, v, z) in HAND_OHNE_BRILLE:
+            bilder = [hand_ohne_brille(c, ff, HAND_OHNE_BRILLE[(fid, an, v, z)]) for c in bilder]
         if kt and kt["pose"] in (v, z) and 0 in (v, z):
             a0, e0 = posen[v], posen[z]
             for k, c in enumerate(bilder):
