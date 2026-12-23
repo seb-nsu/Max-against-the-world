@@ -160,6 +160,16 @@ func _stab_fliegt() -> void:
 		stab, "rotation", (TAU * 2.0 + STAB_DREHUNG) * (-1.0 if links else 1.0), STAB_FLUG
 	)
 	await tw.finished
+	# Erst weg, wenn die Faust mit dem Stab wirklich zu sehen ist (die Geste läuft bei Rucklern etwas nach)
+	var ap: AnimationPlayer = z.get_node("AnimationPlayer")
+	var geduld := 0.3
+	while (
+		geduld > 0.0
+		and ap.current_animation == "stab_fangen"
+		and ap.current_animation_position < STAB_FLUG
+	):
+		geduld -= get_process_delta_time()
+		await get_tree().process_frame
 	stab.queue_free()  # ab hier hält Zeldina ihn in der Geste
 	await get_tree().create_timer(1.2).timeout
 	_variante("Zeldina", "zeldina_stab")  # stab_fangen endet mit dem Stab vor der Brust

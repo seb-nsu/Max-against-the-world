@@ -7,8 +7,12 @@ abhebt, wird der Bogen oben um 14 Zeilen höher (der Fußpunkt bleibt unten) und
 
 Nr. 94 und 96–103: Sebastians GIFs aus dem Gemini-Chat. Gemini hat sie aus den Spiel-Sprites gemacht, deshalb müssen
 sie nicht neu gezeichnet werden: gif_umzeichnen.py rechnet sie auf die Zelle, die Farben und die Linien des Sprites
-um. PixelLab füllt nur bei Nr. 96 die verwischten Bilder (2 Generierungen). Die Dose fliegt dort als eigenes Bild
+um. PixelLab füllt nur bei Nr. 96 die verwischten Bilder (2 Generierungen, Nachbesserung 3). Die Dose fliegt dort als eigenes Bild
 (props/w4_huehnerdose.png, welt_4.gd), weil sie aus Keramik ist und nicht flattert.
+
+Nachbesserung 23.12.2026 (Fable-Review R6-PR-309, 310, 312): beim Vater statt der GIF-Bilder mit überlangen Armen zwei
+neue Zwischenbilder (pl25_sitcom_vater_arme_hoch_neu.png), bei Zappmann, Zeldina und Wilma Bildpunkte, Hände, Seil und
+Seilrolle in nachbessern_*.
 
 Quellen in quellen/stufe_c: pl25_<fid>_<anim>_<teil>.png (PixelLab, Streifen aus 9 Bildern: Anfangspose, dann Bild 1
 bis 8) und gif25_<fid>.png (umgerechnete GIF-Bilder, so breit wie die neue Zelle).
@@ -301,6 +305,212 @@ NACHARBEIT = {"steinmetz": _krumen, "schwan": _schwan, "troedel_experte": _lupe,
               "zeldina": lambda c, n: _finger(_nur_groesste(c) if n < 15 else c, (232, 183, 150),
                                               [(115, 62, 57), (62, 39, 49), (194, 133, 105)] if n < 11 else [])}
 
+# ------------------------------------------------------------------------------- Nachbesserung nach dem Fable-Review
+
+HAUT_ZAPP = (230, 176, 146)
+
+
+def _farbig(c):
+    """Gold- und Brauntöne der Jacke (nicht Haut, nicht Linien, nicht Haar)."""
+    r, g, b = (c[..., i].astype(int) for i in range(3))
+    return (c[..., 3] > 0) & (r > 90) & (r - b > 55) & ~((np.abs(c[..., :3].astype(int) - HAUT_ZAPP)).sum(-1) < 25)
+
+
+def _haut(c, kaesten):
+    """In diesen Kästen (x0, y0, x1, y1) liegen nur Hände oder Ohren: Jackenfarben werden Haut, Linien bleiben."""
+    m = np.zeros(c.shape[:2], bool)
+    for x0, y0, x1, y1 in kaesten:
+        m[y0:y1, x0:x1] = True
+    c[m & _farbig(c), :3] = HAUT_ZAPP
+
+
+def _vordere_hand(c):
+    """Die ausgestreckte Hand (rechts vom schwarzen Bündchen) ganz in Hautfarbe."""
+    m = np.zeros(c.shape[:2], bool)
+    m[86:152] = True
+    m &= (c[..., 3] > 0) & (c[..., :3].astype(int).sum(-1) > 160)
+    x1 = np.nonzero(m[90:150].any(0))[0][-1]
+    m[:, :x1 - 24] = False
+    lab, _ = ndimage.label(m)
+    aermel = set(np.unique(lab[:, x1 - 24:x1 - 17])) - {0}
+    c[m & ~np.isin(lab, list(aermel)) & _farbig(c), :3] = HAUT_ZAPP
+
+
+def _helle_krumen(c, x1):
+    """Weiße Bildpunkte am Halfter und die Kreuze im Brillenglas auf die Farbe der Umgebung setzen."""
+    rgb = c[..., :3].astype(int)
+    weiss = (c[..., 3] > 0) & (rgb.min(-1) > 150)
+    weiss[:108] = False
+    weiss[158:] = False
+    weiss[:, x1:] = False
+    gut = _farbig(c)
+    _, (iy, ix) = ndimage.distance_transform_edt(~gut, return_indices=True)
+    c[weiss] = c[iy[weiss], ix[weiss]]
+    dunkel = (c[..., 3] > 0) & (rgb.sum(-1) < 160)
+    dunkel[80:] = False
+    lab, n = ndimage.label(dunkel, structure=np.ones((3, 3), bool))
+    for i in range(1, n + 1):
+        f = lab == i
+        ring = ndimage.binary_dilation(f, np.ones((3, 3), bool)) & ~f
+        if f.sum() <= 6 and gut[ring].all():
+            c[f] = c[iy[f], ix[f]]
+
+
+def nachbessern_halb(bild):
+    aus = {}
+    for n in range(2, 27):
+        c = bild[n].copy()
+        _vordere_hand(c)
+        _helle_krumen(c, 95)
+        aus[n] = c
+    return aus
+
+
+# GIF-Bild: Kästen mit Händen und Ohren
+HAENDE_102 = {
+    11: [(85, 116, 103, 128), (111, 127, 125, 143)],
+    12: [(92, 113, 112, 125), (116, 122, 134, 138)],
+    13: [(101, 106, 123, 119), (123, 113, 143, 126), (89, 68, 95, 78)],
+    14: [(105, 101, 128, 118), (127, 104, 144, 121), (97, 72, 101, 78)],
+    15: [(107, 100, 128, 115), (126, 100, 142, 117), (99, 75, 104, 82)],
+    16: [(121, 94, 130, 114), (107, 101, 130, 114), (128, 94, 138, 113), (104, 78, 108, 86)],
+    17: [(108, 97, 136, 112), (131, 93, 136, 98), (105, 79, 111, 88)],
+    18: [(108, 95, 135, 111), (107, 81, 113, 91)],
+}
+
+
+def nachbessern_haende(bild):
+    aus = {}
+    for n, kaesten in HAENDE_102.items():
+        if n in bild:
+            c = bild[n].copy()
+            _haut(c, kaesten)
+            aus[n] = c
+    return aus
+
+
+def nachbessern_zeldina(bild):
+    """GIF-Bild 1 (Handrest an der Hüfte) fällt weg, in Bild 2 bekommt die Kiste ihre Seite und ihren Schwertgriff."""
+    c, stand = bild[2].copy(), bild["stand"]
+    for y0, y1, x0, x1 in ((95, 133, 112, 121), (95, 107, 112, 132)):
+        c[y0:y1, x0:x1] = stand[-c.shape[0]:][y0:y1, x0:x1]
+    return {2: c}
+
+
+def _duenn(m):
+    """Linien auf einen Bildpunkt ausdünnen (Zhang-Suen)."""
+    m = np.pad(m, 1).astype(np.uint8)
+    while True:
+        weg = 0
+        for schritt in (0, 1):
+            p = [np.roll(m, v, (0, 1)) for v in ((1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1))]
+            nb = sum(p)
+            wechsel = sum((p[i] == 0) & (p[(i + 1) % 8] == 1) for i in range(8))
+            a, b = ((p[0] * p[2] * p[4], p[2] * p[4] * p[6]) if schritt == 0
+                    else (p[0] * p[2] * p[6], p[0] * p[4] * p[6]))
+            f = (m == 1) & (nb >= 2) & (nb <= 6) & (wechsel == 1) & (a == 0) & (b == 0)
+            m[f] = 0
+            weg += int(f.sum())
+        if not weg:
+            return m[1:-1, 1:-1] > 0
+
+
+# Oberer Rand der Faust mit der Rolle (Mitte x, y) je GIF-Bild, von der Zelle aus gemessen
+FAUST = {0: (167, 96), 2: (167, 96), 3: (167, 97), 4: (168, 98), 5: (168, 100), 6: (165, 101), 8: (165, 102),
+         9: (166, 102), 10: (166, 102), 11: (167, 100), 12: (169, 98), 13: (170, 93), 14: (172, 91), 15: (172, 91),
+         16: (172, 91), 17: (172, 91), 18: (173, 91), 19: (172, 91), 20: (172, 91), 21: (172, 91), 24: (169, 93),
+         25: (168, 94), 28: (168, 96)}
+
+
+def _ellipse(form, mx, my, rx, ry):
+    m = np.zeros(form, bool)
+    for t in np.linspace(0, 2 * np.pi, 400):
+        m[round(my + ry * np.sin(t)), round(mx + rx * np.cos(t))] = True
+    return _duenn(m)
+
+
+# Stellen, an denen das Seil im GIF unterbrochen oder verwischt ist (GIF-Bild: Linienzüge)
+SEIL_LUECKEN = {
+    6: [[(249, 113), (254, 119)], [(217, 121), (212, 120)]],
+    8: [[(187, 32), (189, 23)]],
+    10: [[(209, 62), (210, 80), (208, 93)]],
+    11: [[(188, 36), (197, 37)], [(172, 45), (184, 43), (196, 39)], [(210, 62), (211, 80), (208, 93)]],
+    12: [[(217, 44), (221, 54), (220, 66), (214, 82), (210, 92)]],
+    13: [[(181, 45), (190, 47), (205, 47), (222, 46)]],
+    15: [[(223, 114), (214, 113)]],
+}
+
+
+def nachbessern_wilma(bild):
+    """Seil: überall ein heller Strich mit dunklem Rand, ohne Lücken. Rolle an der Hüfte: in den Farben des Stands
+    und dünner, solange das Seil draußen ist (drei Schlingen im Stand, erst zwei, beim Schwingen und Werfen eine)."""
+    aus = {}
+    for n in FAUST:
+        c = bild[n].copy()
+        da = c[..., 3] > 0
+        fx, fy = FAUST[n]
+        rolle = np.zeros(da.shape, bool)
+        rolle[fy + 7:fy + 40, fx - 12:fx + 13] = True
+        # Seil abseits des Körpers
+        koerper = ndimage.binary_dilation(ndimage.binary_opening(da, np.ones((6, 6), bool)), iterations=2)
+        seil = da & ~koerper & ~rolle
+        lab, k = ndimage.label(seil, structure=np.ones((3, 3), bool))
+        for i in range(1, k + 1):
+            f = lab == i
+            if f.sum() < 12 or not (c[f][:, :3].astype(int) == SEIL).all(1).any():
+                seil[f] = False
+        voll = ndimage.binary_closing(np.pad(seil, 4), np.ones((3, 3), bool), iterations=2)[4:-4, 4:-4] & ~koerper
+        kern = _duenn(voll & (seil | ~da))
+        c[seil] = 0
+        # helles Seil vor Haar und Gesicht
+        rgb = c[..., :3].astype(int)
+        blass = (c[..., 3] > 0) & (rgb.min(-1) > 165) & ~rolle
+        blass[110:] = False
+        lab, k = ndimage.label(blass, structure=np.ones((3, 3), bool))
+        for i in range(1, k + 1 if n >= 8 else 0):   # vorher ist nur das Auge so hell
+            if (lab == i).sum() >= 6:
+                c[lab == i, :3] = SEIL
+        rand = ndimage.binary_dilation(kern) & ~kern & (c[..., 3] == 0)
+        c[rand] = (*TINTE, 255)
+        c[kern] = (*SEIL, 255)
+        _rolle(c, n, fx, fy)
+        for zug in SEIL_LUECKEN.get(n, []):
+            _seil(c, zug, SEIL)
+        if n == 5:   # Schatten des Seils auf dem Oberschenkel
+            bein = c[140:172, 184:206]
+            farben, zahl = np.unique(bein[bein[..., 3] > 0][:, :3], axis=0, return_counts=True)
+            f = (bein[..., 3] > 0) & (np.abs(bein[..., :3].astype(int) - farben[zahl.argmax()]).sum(-1) < 160)
+            bein[f, :3] = farben[zahl.argmax()]
+        aus[n] = sc.krumen_weg(c, 6)
+    return aus
+
+
+def _rolle(c, n, fx, fy):
+    rgb = c[..., :3].astype(int)
+    y, x = np.mgrid[:c.shape[0], :c.shape[1]]
+    arm = np.abs(rgb - (191, 111, 98)).sum(-1) < 40
+    arm = ndimage.binary_dilation(ndimage.binary_opening(arm, np.ones((3, 3), bool)), np.ones((3, 3), bool))
+    alt = (np.abs(x - fx) <= 14) & (y >= fy + 8) & (y <= fy + 40) & ~arm
+    alt[:fy + 11] &= np.abs(x[:fy + 11] - fx) > 4
+    c[alt] = 0
+    schlingen = [(0, 21, 8, 13)]
+    if n in (0, 2, 3, 4, 28):
+        schlingen.append((2, 20, 5, 11))
+    kern = np.zeros(c.shape[:2], bool)
+    for dx, dy, rx, ry in schlingen:
+        kern |= _ellipse(kern.shape, fx + dx, fy + dy, rx, ry)
+    kern[:fy + 9] = False
+    if n in (0, 2, 3, 4, 28):   # das lose Seil hängt an der Rolle
+        ende = (c[..., 3] > 0) & (rgb == SEIL).all(-1) & (np.abs(x - fx) < 22) & (y > fy + 34)
+        ey, ex = min(zip(*np.nonzero(ende)))
+        kx = fx + (3 if ex > fx else -3)
+        for t in np.linspace(0, 1, 60):
+            kern[round(fy + 32 + (ey - fy - 32) * t), round(kx + (ex - kx) * t ** .5)] = True
+        kern = _duenn(kern)
+    rand = ndimage.binary_dilation(kern) & ~kern & ((c[..., 3] == 0) | alt)
+    c[rand] = (*TINTE, 255)
+    c[kern] = (*SEIL, 255)
+
 
 def gif_streifen(name, breite):
     s = np.asarray(Image.open(QUELLEN / f"gif25_{name}.png").convert("RGBA"))
@@ -379,6 +589,51 @@ def _dose_im_arm(c, stand, dy):
     return c
 
 
+def _ohne_dose(c):
+    """Rest der Dose über der hinteren Hand (dünner Strich) weg."""
+    y = c.shape[0] - 231
+    c[y + 70:y + 76, 127:] = 0
+    c[y + 70:y + 74, 124:] = 0
+    return c
+
+
+def _streckt(c, dose, ohne):
+    """Arme zehn Bildpunkte kürzer; statt der verformten Dose und der hinteren Hand die gezeichneten einsetzen."""
+    c = c.copy()
+    rgb = c[..., :3].astype(int)
+    haut = (c[..., 3] > 0) & (np.abs(rgb - (234, 184, 159)).sum(-1) < 90)
+    nah = haut | (ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (rgb.sum(-1) < 200))
+    m = np.zeros(haut.shape, bool)
+    m[40:75, 129:] = True
+    m[40:84, 147:] = True
+    haende = np.zeros(haut.shape, bool)
+    haende[62:90, 144:] = True
+    c[m & ~(nah & haende)] = 0
+    c[62:88, 161:] = 0
+    k = 10
+    n = c.copy()
+    n[:110, 132:-k] = c[:110, 132 + k:]
+    n[:110, -k:] = 0
+    y0, x0 = 80 - dose.shape[0], 158 - k - dose.shape[1] // 2
+    unter = np.zeros_like(n)
+    unter[y0:y0 + dose.shape[0], x0:x0 + dose.shape[1]] = dose
+    frei = n[..., 3] == 0
+    n[frei] = unter[frei]
+    hand = np.zeros_like(n)   # hintere Hand aus dem Wurfbild
+    o = ohne[-229:, 119:138]
+    hand[-229:, 150:169] = o
+    hand = np.roll(hand, -5, 0)
+    oy = n.shape[0] - 229 - 5
+    maske = np.zeros(frei.shape, bool)
+    maske[oy + 72:oy + 86] = True
+    rgb = hand[..., :3].astype(int)
+    haut = (hand[..., 3] > 0) & (np.abs(rgb - (234, 184, 159)).sum(-1) < 60) & maske
+    haut_rand = ndimage.binary_dilation(haut, np.ones((3, 3), bool)) & (hand[..., 3] > 0) & (rgb.sum(-1) < 200)
+    m = haut | haut_rand
+    n[m] = hand[m]
+    return n
+
+
 def nr_96():
     def extra(bild):
         pal = gu.farben_aus([bild["stand"], bild["wurf"], bild["ende"]], 3)
@@ -389,14 +644,19 @@ def nr_96():
         H, W = bild["wurf"].shape[:2]
         print(f"  Dose: Mitte {(xs.min() + xs.max() + 1) / 2 - W / 2:+.1f}, {(ys.min() + ys.max() + 1) / 2 - H:+.1f} "
               "vom Fußpunkt")
-        pl = {}
-        for teil, i in (("wurf", 7), ("hoch", 1)):
-            c = streifen(f"sitcom_vater_arme_hoch_{teil}")[i]
-            pl[teil] = in_zelle(umriss_dunkel(sc.krumen_weg(auf_palette(c, pal.astype(int)), 12))[-H:, 26:-26], H, 0)
+        neu = np.asarray(Image.open(QUELLEN / "pl25_sitcom_vater_arme_hoch_neu.png").convert("RGBA"))
+        zw = {}
+        for i, name in enumerate(("oeffnet", "reisst")):
+            z = umriss_dunkel(sc.krumen_weg(auf_palette(neu[:, i * 200:(i + 1) * 200], pal.astype(int)), 12))
+            zw[name] = in_zelle(z[1:, 26:-26], H, 0)
+        streckt = _streckt(streifen("sitcom_vater_arme_hoch_wurf")[7], dose[ys.min():ys.max() + 1, xs.min():xs.max() + 1],
+                           _ohne_dose(ohne.copy()))
+        streckt = umriss_dunkel(sc.krumen_weg(auf_palette(streckt, pal.astype(int)), 12))
         return {3: _dose_im_arm(bild[3], bild["stand"], 5), 4: _dose_im_arm(bild[4], bild["stand"], 6),
-                "streckt": pl["wurf"], "leer": pl["hoch"], "ohne": ohne}
+                "streckt": in_zelle(streckt[-H:, 26:-26], H, 0), "ohne": _ohne_dose(ohne), **zw}
+    # Die Dose fliegt ab "ohne" als eigenes Bild weiter (welt_4.gd _dose_fliegt, DOSE_LOS)
     einbauen("sitcom_vater", {0: "stand", 1: "wurf", 3: "ende"},
-             ["stand", 3, 4, 4, "streckt", "wurf", "leer", 9, 9, 10, 10, 11, 12] + ["ende"] * 9, 80, extra=extra)
+             ["stand", 3, 4, 4, "streckt", "wurf", "ohne", "oeffnet", "reisst"] + ["ende"] * 13, 80, extra=extra)
 
 
 def alle_gifs():
@@ -408,13 +668,15 @@ def alle_gifs():
     einbauen("troedel_experte", {0: "stand"},
              ["stand", *range(1, 9), 10, 11, *([12, 12, 13, 13, 14, 14, 15, 15, 16, 16]), *range(17, 28), "stand"], 100)
     einbauen("wonder_wilma", {0: "stand"},
-             ["stand", 0, 2, 3, 4, 5, 6, *range(8, 13), 8, 9, 10, 11, 12, *range(13, 22), 24, 25, 28, "stand"], 80)
+             ["stand", 0, 2, 3, 4, 5, 6, *range(8, 13), 8, 9, 10, 11, 12, *range(13, 22), 24, 25, 28, "stand"], 80,
+             extra=nachbessern_wilma)
     einbauen("zappmann", {1: "erschrickt", 3: "sitzt"},
              ["erschrickt", *range(2, 13), 14, 18, 19, 20, 21, 22, 22, 23, 24, 25, 26, 11, 10, 9, 8, 7, 6, 5, 4, 3,
-              "sitzt", "sitzt"], 70)
+              "sitzt", "sitzt"], 70, extra=nachbessern_halb)
     einbauen("zappmann_haende", {1: "sitzt", 2: "ende"},
-             ["sitzt", 1, 2, 3, 4, 5, *range(11, 20)] + ["ende"] * 10, 90)
-    einbauen("zeldina", {0: "stand"}, ["stand", *range(1, 11), *range(15, 22), *[22] * 11], 70)
+             ["sitzt", 1, 2, 3, 4, 5, *range(11, 20)] + ["ende"] * 10, 90, extra=nachbessern_haende)
+    einbauen("zeldina", {0: "stand"}, ["stand", "stand", *range(2, 11), *range(15, 22), *[22] * 11], 70,
+             extra=nachbessern_zeldina)
 
 
 if __name__ == "__main__":
