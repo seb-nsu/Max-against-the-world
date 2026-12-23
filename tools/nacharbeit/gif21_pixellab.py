@@ -43,6 +43,8 @@ sys.path.insert(0, str(R / "tools" / "nacharbeit"))
 import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg, quelle)
 sys.path.insert(0, str(R / "tools" / "grafik_w4"))
 import kaesemann as K  # noqa: E402  (umhang, umhang_gebeugt, maske, AUGE_FEST)
+sys.path.insert(0, str(R / "tools" / "lauf_rig"))
+import seitengang as SG  # noqa: E402  (Gänge aus dem Bauplan)
 
 LOEWE_MS = 60
 GOLD, GOLD_DUNKEL, GOLD_HELL = (255, 205, 80), (232, 160, 40), (255, 240, 170)
@@ -238,12 +240,14 @@ def hyaene():
 
 MAX_X, MAX_B = 61, 256   # Lage und Breite des PixelLab-Ausschnitts in der Zelle
 MAX = {   # Animation: ms je Schritt, Folge (None = der Reihe nach, Schleife)
-    "barfuss": (47, None),
     "aufheben": (110, [0, 1, 2, 3, 4, 4, 4, 5, 6, 7, 8, 9, 10]),
     "zeigen": (80, [0, 1, 2, 3, 5] + [4] * 11 + [3, 2, 1, 0]),
     "schulterzucken": (100, [0, 1, 2, 3, 4, 4, 4, 4, 4, 3, 2, 1, 0]),
-    "hexenschuss_gehen": (78, None),
 }
+# Gänge seit 23.12. aus dem Bauplan des normalen Seitengangs (tools/lauf_rig/seitengang.py): Hüfte, Hosenbeine und
+# Fußbahn wie walk; barfuss mit nacktem Fuß, dessen Zehen beim Abrollen flach bleiben; hexenschuss_gehen mit dem
+# Rumpf der Hexenschuss-Pose und kurzen, hinkenden Schritten (acht "bob"-Werte).
+MAX_GAENGE = {"barfuss": "seitengang_barfuss.json", "hexenschuss_gehen": "seitengang_hexenschuss.json"}
 
 
 def ersetzen(b, an, neu, ms, folge):
@@ -272,6 +276,12 @@ def als_kaesemann(an, i, c):
 
 def max_():
     b, kaese = Bogen("max"), Bogen("max_kaesemann")
+    for an, konf in MAX_GAENGE.items():
+        sg = SG.Seitengang(sc.R / "tools/lauf_rig/figuren/max" / konf)
+        neu = [sg.bild(p)[0] for p in SG.posen_aus_bahn(sg)]
+        ms = sg.k["bahn"]["ms"]
+        ersetzen(b, an, neu, ms, None)
+        ersetzen(kaese, an, [als_kaesemann(an, i, c) for i, c in enumerate(neu)], ms, None)
     for an, (ms, folge) in MAX.items():
         s = sc.quelle(f"pl21_max_{an}")
         neu = []

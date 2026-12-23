@@ -837,7 +837,7 @@ func _katze_schleife() -> void:
 
 
 ## Nach dem Hexenschuss hinkt Max bis zum Ende der Welt (Hand am Rücken, W3-B47), mit eigenem Tempo: Der Körper
-## läuft 75 statt 150 px/s (W3-R08-04). Der Gang passt genau dazu (15 Bilder zu 78 ms, schritt_px 90, Paket P21).
+## läuft 75 statt 150 px/s (W3-R08-04). Der Gang passt genau dazu (16 Bilder zu 50 ms, schritt_px 60, Paket P21).
 const HINKEN_TEMPO := 75.0
 
 

@@ -929,8 +929,8 @@ Löwe Sprung und Krone ohne GIF (Gemini lehnt den Löwen wegen Drittrechten ab),
 - **Bewegung zur Aufnahme stellen.** Lautstärke der Stimmdatei ansehen und die Folge danach legen: Die Hyäne kippt jetzt beim „HAHAHAHA!“, und dabei fällt die Krone.
 
 Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung auf das Spiel-Sprite, 30 Generierungen, davon 3 verworfen).
-- **Gang: nur die Beine von PixelLab nehmen.** Beim weiten Hoodie verschmilzt der nahe Ärmel mit dem Rumpf, sobald er vor dem Körper schwingt; ein zweiter Lauf half nicht. Oberkörper aus dem Stand und beide Ärmel als eigene Teile um die Schulter gependelt sind ruhig und sauber.
-- **Knöchelbahn im Skelett selbst festlegen.** Der Standfuß wandert je Bild gleich weit zurück. Dann passt `schritt_px` sofort (105 und 90 px), und die Füße rutschen nicht.
+- **Gänge von Max aus dem Seitengang-Bauplan, nicht aus Beinen plus fremdem Oberkörper.** Die PixelLab-Beine unter dem Stand-Oberkörper fielen bei Sebastian durch (22.12.): Knie neben dem Saum, kein Hüftansatz, Ärmel wie ein Umhang. Neu mit `tools/lauf_rig/seitengang.py` wie `walk`, je eine eigene JSON: `barfuss` mit gezeichnetem Fuß, dessen Zehen beim Abrollen flach bleiben („ballen“, „zehen_ab“), `hexenschuss_gehen` mit dem Rumpf der Pose, kurzem Schritt und Hinken (acht „bob“-Werte). 0 Generierungen, Füße rutschen nicht.
+- **Pulli nach PixelLab nachzeichnen.** PixelLab lässt Innenlinien weg und verschmiert das türkise Zeichen. In `aufheben` und `schulterzucken` sind Kapuze, Ärmel, Bündchen, Saum und Kordeln je Bild als Linien in der Stand-Farbe (24,20,37) gesetzt; das Zeichen ist im Profil 1 px, halb gedreht 2 bis 3 px und in Dreiviertelansicht 5 px breit, immer 7 px hoch.
 - **Geschätzte Gelenke gegenprüfen.** Nah und fern waren in zwei von fünf Schätzungen vertauscht.
 - **Aufheben: tiefster Griff in die Mitte der Folge.** `spiel.gd` lässt das Ding bei der Hälfte der Geste verschwinden.
 - **Käsemann mitziehen.** Ändert sich eine Max-Bewegung, braucht das Käsemann-Blatt dieselben Bilder mit Maske und Umhang, sonst meldet `kaesemann_pruefen.py` Fehler.
