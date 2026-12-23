@@ -68,6 +68,119 @@ KRUMEN = {}
 MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
 
 
+
+# Nacharbeit nach Sebastians Rückmeldung 22.12.: Lasso in der Hand (269), Haar wie im Stand (272, auch 271),
+# Zauberbesen mit mehr Struktur und sichtbaren Augen (274, 275). Alle Schritte sind wiederholbar (idempotent),
+# weil die Posen aus dem Arbeitsstand kommen.
+SKIN_W, LASSO_CREME = (231, 167, 140), (251, 236, 171)
+
+
+def lasso_in_hand(c, oben=135):
+    """Wonder Wilma zeigen, Pose 1: Die Lassorolle hing unter der Faust. Rolle (Creme, Pink, Umriss) nach oben
+    schieben, bis ihr oberer Rand in Zeile „oben“ hinter der Faust liegt; Haut bleibt davor."""
+    box = np.zeros(c.shape[:2], bool)
+    box[128:182, 78:104] = True
+    haut = np.all(c[..., :3] == SKIN_W, -1) | np.all(c[..., :3] == (189, 112, 100), -1)
+    lab, _ = ndimage.label((c[..., 3] > 0) & box & ~haut, structure=np.ones((3, 3), bool))
+    ids = set(np.unique(lab[np.all(c[..., :3] == LASSO_CREME, -1) & box])) - {0}
+    rolle = np.isin(lab, list(ids))
+    ys, xs = np.nonzero(rolle)
+    dy = ys.min() - oben
+    if dy <= 0:
+        return c
+    n = c.copy()
+    n[rolle] = 0
+    teile = c[rolle]
+    for y, x, p in zip(ys - dy, xs, teile):
+        if n[y, x, 3] == 0:
+            n[y, x] = p
+    return n
+
+
+def _grau(c):
+    r, g, b = (c[..., i].astype(int) for i in range(3))
+    return (c[..., 3] > 0) & (np.abs(r - g) < 12) & (b >= r) & (b - r < 30) & (r > 100)
+
+
+def haar_aus(c, vorbild, bis=35):
+    """Haarschopf (größte graue Fläche über Zeile „bis“) mit Farbe und Strähnen des Vorbilds (gleiche Kopflage)
+    füllen; Brauen und Zähne bleiben. Zappmann: die gezeichneten Gestenposen hatten flaches, blaueres Haar."""
+    c = c.copy()
+    m1 = _grau(c)
+    m1[bis:] = False
+    lab, n = ndimage.label(m1)
+    if n > 1:
+        m1 = lab == 1 + int(np.argmax(ndimage.sum(m1, lab, range(1, n + 1))))
+    m0 = _grau(vorbild)
+    m0[bis:] = False
+    feld0 = ndimage.binary_fill_holes(ndimage.binary_closing(m0, np.ones((3, 3), bool), iterations=2))
+    nimm = m1 & feld0 & (vorbild[..., 3] > 0)
+    c[nimm] = vorbild[nimm]
+    c[m1 & ~nimm, :3] = (197, 196, 206)
+    return c
+
+
+BAND, NAVY, BORSTE, BORSTE2, STRAEHNE = (115, 62, 57), (38, 43, 68), (228, 166, 114), (232, 183, 150), (184, 111, 80)
+
+
+def _ist_farbe(c, f):
+    return (c[..., 3] > 0) & np.all(c[..., :3] == f, -1)
+
+
+def besen_struktur(c):
+    """Zauberbesen: Augen und Mund in Umrissfarbe (vorher Bandbraun, im Raum kaum zu sehen) und Strähnen in den
+    Borsten. Kragen = oberste Bindung, Gürtel = breiteste; dazwischen werden flache braune Striche (Augen, Mund)
+    dunkel, Schattenflächen bleiben. Strähnen liegen bei festen Anteilen der Borstenbreite, so wandern sie mit."""
+    c = c.copy()
+    band = _ist_farbe(c, BAND)
+    zeilen = band.sum(1)
+    gruppen, y, H = [], 0, c.shape[0]
+    while y < H:
+        if zeilen[y] >= 4:
+            y1 = y
+            while y1 + 1 < H and zeilen[y1 + 1] >= 3:
+                y1 += 1
+            gruppen.append((y, y1))
+            y = y1 + 1
+        else:
+            y += 1
+    if len(gruppen) < 2:
+        return c
+    b0, b1 = max(gruppen, key=lambda g: int(zeilen[g[0]:g[1] + 1].sum()))
+    oben = [g for g in gruppen if g[1] < b0 - 4]
+    if not oben:
+        return c
+    gesicht = np.zeros(band.shape, bool)
+    gesicht[oben[0][1] + 2:b0] = True
+    lab, n = ndimage.label(band & gesicht, structure=np.ones((3, 3), bool))
+    for j in range(1, n + 1):
+        g = lab == j
+        ys = np.nonzero(g)[0]
+        if g.sum() <= 18 and ys.max() - ys.min() <= 3:
+            c[g, :3] = NAVY
+    deck = c[..., 3] > 0
+    unten = np.nonzero(deck.any(1))[0][-1]
+    hell = _ist_farbe(c, BORSTE) | _ist_farbe(c, BORSTE2)
+    rand = _ist_farbe(c, NAVY)
+    for y in range(b1 + 3, unten - 1):
+        xs = np.nonzero(deck[y] & ~rand[y])[0]
+        if len(xs) < 6:
+            continue
+        lo, hi = xs.min(), xs.max()
+        for f in (0.22, 0.45, 0.68, 0.88):
+            x = int(round(lo + f * (hi - lo)))
+            if hell[y, x]:
+                c[y, x, :3] = STRAEHNE
+    return c
+
+
+POSE_FIX = {   # (fid, anim, Pose): Nacharbeit an der gezeichneten Pose vor dem Einbau
+    ("wonder_wilma", "zeigen", 1): lambda c, posen: lasso_in_hand(c),
+    ("zappmann", "publikum", 1): lambda c, posen: haar_aus(c, posen[0]),
+    ("zappmann", "monitorwand", 1): lambda c, posen: haar_aus(c, posen[0]),
+}
+NACHHER = {("zauberbesen", "fegen"): besen_struktur, ("zauberbesen", "haarspur"): besen_struktur}
+
 def basis_anim(fid, an):
     d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
                                   capture_output=True, check=True).stdout)
@@ -349,6 +462,10 @@ def bauen(fid, an):
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
     posen = [b.get(an, i) for i in range(anzahl)]
+    for i in range(anzahl):
+        if (fid, an, i) in POSE_FIX:
+            posen[i] = POSE_FIX[(fid, an, i)](posen[i], posen)
+            b.put(an, i, posen[i])
     alt = alte_folge(fid, an)
     neu, idx = [], {}
     for v, z in ROHBILDER[(fid, an)]:
@@ -370,6 +487,9 @@ def bauen(fid, an):
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
+    if (fid, an) in NACHHER:
+        for i in range(a["bilder"]):
+            b.put(an, i, NACHHER[(fid, an)](b.get(an, i)))
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
           f"{sum(n for _, n in alt)})")
