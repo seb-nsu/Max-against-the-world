@@ -17,6 +17,9 @@ Zweite Läufe: Empfangsdame kaugummi 2→3 und 3→1 (erster Lauf blies eine gro
 gibt), Werbepause aufkleber_polieren (erster Lauf schwang das Megafon in zwei Bildern bis zum Boden).
 Fährmann bart_kratzen: nur Bilder 1–5, in 6–8 zeichnete PixelLab Funken neben das Gewand.
 
+Fable-Review 23.12.: Fährmann gaehnen_stab mit Zwischenbildern (Hut), Münze mit neuer Pose 3 (POSE_QUELLE, Kopf im
+Profil) und gemalter Goldmünze (MUENZE_IN), Werbepause Megafon mit dem Karton aus Pose 1 in allen Bildern (KARTON).
+
 Rohbilder: quellen/stufe_c/pl8_<fid>_<anim>_<ab>.png (Streifen, Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
 Aufruf: python3 tools/nacharbeit/gesten8_pixellab.py [fid ...]
 Danach: python3 tools/alles_pruefen.py --erzeugen
@@ -27,6 +30,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage as nd
 
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
@@ -44,6 +48,7 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("faecherwedler", "bauch"): [(0, 1)],
     ("faehrmann", "bart_kratzen"): [(0, 1)],
     ("faehrmann", "gaehnen"): [(0, 1), (1, 2)],
+    ("faehrmann", "gaehnen_stab"): [(0, 1), (1, 2), (2, 3), (1, 3)],   # Fable-Review 23.12. (R6-PR-205)
     ("faehrmann", "muenze"): [(1, 3)],
 }
 # Rückweg über einen anderen Wechsel: Fährmann Münze 3 → 0 über 1 → 3 rückwärts (Pose 1 ≈ Pose 0)
@@ -65,7 +70,8 @@ AUSSCHNITT = {
     ("faecherwedler", "arm_ausschuetteln", 0, 1): (121, 40, 203, 233),
     ("faecherwedler", "arm_ausschuetteln", 1, 3): (119, 40, 203, 233),
 }
-NUR_BILDER = {("faehrmann", "bart_kratzen", 0, 1): 5}   # danach Funken
+NUR_BILDER = {("faehrmann", "bart_kratzen", 0, 1): 5,   # danach Funken
+              ("faehrmann", "muenze", 1, 3): 6}         # Bild 7 färbte den Bart gelb
 # Folgen vor P8 als (Pose, Schritte), damit das Skript wiederholbar bleibt
 ALTE_FOLGE = {
     ("deckert", "stempeln"): [(0, 3), (1, 2), (2, 3), (1, 4), (0, 4)],
@@ -78,6 +84,7 @@ ALTE_FOLGE = {
     ("faecherwedler", "bauch"): [(0, 2), (1, 1), (2, 16), (1, 1), (0, 3)],
     ("faehrmann", "bart_kratzen"): [(0, 3), (1, 1), (2, 15), (1, 1), (0, 3)],
     ("faehrmann", "gaehnen"): [(0, 3), (1, 1), (2, 15), (1, 1), (0, 3)],
+    ("faehrmann", "gaehnen_stab"): [(0, 3), (1, 14), (2, 12), (3, 6), (1, 4), (0, 4)],
     ("faehrmann", "muenze"): [(0, 3), (1, 10), (2, 1), (3, 15), (2, 1), (0, 3)],
 }
 # Neue Folgen nach der Rückmeldung vom 22.12. ("S", n) = Schleife n-mal. Münze ohne Pose 2: die gezeichnete Münze dort
@@ -88,6 +95,18 @@ NEUE_FOLGE = {
     ("faehrmann", "bart_kratzen"): [(0, 3), (1, 1), ("S", 3), (1, 1), (0, 3)],
     ("faehrmann", "muenze"): [(0, 3), (1, 10), (3, 15), (0, 3)],
 }
+# Fable-Review 23.12. (R6-PR-206): gezeichnete Posen, die vor den Zwischenbildern ersetzt oder ergänzt werden.
+# Fährmann Münze: Pose 3 drehte den Kopf beim Beißen nach vorn und die Münze war ein dunkler Klumpen. Neue Pose 3 =
+# Kopf aus Pose 1 (Profil), Hand aus der alten Pose 3, Mund mit Goldmünze von PixelLab nachgemalt (inpaint_image).
+# In Pose 0 und 1 liegt eine kleine Goldmünze (MUENZE) in der offenen Hand.
+POSE_QUELLE = {("faehrmann", "muenze", 3): "pl8_faehrmann_muenze_p3"}
+O_, G_, H_, B_ = (24, 20, 37, 255), (214, 168, 64, 255), (250, 220, 128, 255), (150, 104, 40, 255)
+ZAHN = (248, 233, 165, 255)   # Zähne in Pose 3
+MUENZE = ["..OOOO..", ".OGHHGO.", "OGHGGGBO", ".OBBBBO.", "..OOOO.."]
+MUENZE_IN = {("faehrmann", "muenze"): {0: (113, 87), 1: (114, 86)}}
+# Werbepause Megafon: in Pose 2 war der Karton größer und ohne Stern. Der Karton aus Pose 1 wird in Pose 2 und alle
+# Zwischenbilder gesetzt, am Daumen ausgerichtet, die Hand bleibt davor.
+KARTON = {("dr_werbepause", "megafon"): {"quelle": 1, "ab": 2, "farbe": (175, 135, 109), "haut": (229, 193, 177)}}
 # Nase und Profil im Stand (Rückmeldung 22.12.: Nase im ersten Bild bzw. in den normalen Bildern nicht zu erkennen).
 # Gilt für jede Zelle der Figur mit demselben Kopf (Stand, Reden, Gestenanfänge), auch verschoben um ein paar Pixel.
 # Fächerwedler: Profil geschlossen, kleiner Nasenhöcker mit Nasenloch (von Hand). Fährmann: Augen-/Nasenpartie aus
@@ -169,6 +188,8 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
         c = auf_palette(c, pal)
         c = auf_boden(c, unterste(a))
         c = sc.krumen_weg(c, 4)
+        if (fid, an) in MUENZE_IN:
+            c = gold_streu_weg(c, pal)
         if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
             aus.append(c)
     m = MAX_JE.get((fid, an, v, z), MAX_ZWISCHEN)
@@ -182,6 +203,63 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     return voll
 
 
+def muenze_malen(c, x0, y0):
+    c = c.copy()
+    farbe = {"O": O_, "G": G_, "H": H_, "B": B_}
+    for j, zeile in enumerate(MUENZE):
+        for i, ch in enumerate(zeile):
+            if ch in farbe:
+                c[y0 + j, x0 + i] = farbe[ch]
+    return c
+
+
+def gold_streu_weg(c, pal):
+    """Münzfarben außerhalb der Münze (kleine Streupunkte auf Arm und Kittel) auf die nächste andere Farbe setzen."""
+    gold, hell = np.zeros(c.shape[:2], bool), np.zeros(c.shape[:2], bool)
+    for f in (G_, H_, B_, ZAHN):
+        gold |= (c == np.array(f, c.dtype)).all(-1)
+    for f in (G_, H_):
+        hell |= (c == np.array(f, c.dtype)).all(-1)
+    lab, n = nd.label(gold, structure=np.ones((3, 3), bool))
+    rest = np.array([f for f in pal if tuple(int(v) for v in f) + (255,) not in (G_, H_, B_, ZAHN)], int)
+    for k in range(1, n + 1):
+        m = lab == k
+        if (m & hell).sum() >= 3:   # die Münze selbst
+            continue
+        for y, x in zip(*np.nonzero(m)):
+            c[y, x, :3] = rest[((rest - c[y, x, :3].astype(int)) ** 2).sum(-1).argmin()]
+    return c
+
+
+def _farbmaske(c, f):
+    return (np.abs(c[..., :3].astype(int) - f).sum(-1) <= 12) & (c[..., 3] > 0)
+
+
+def _karton(c, k):
+    m = _farbmaske(c, k["farbe"])
+    lab, n = nd.label(m)
+    groesse = nd.sum(m, lab, range(1, n + 1))
+    karton = nd.binary_fill_holes(lab == (int(np.argmax(groesse)) + 1))
+    hand = nd.binary_dilation(_farbmaske(c, k["haut"]) & nd.binary_dilation(karton, iterations=6), iterations=1)
+    daumen = _farbmaske(c, k["haut"]) & nd.binary_dilation(karton, iterations=3)
+    ys, xs = np.nonzero(daumen)
+    i = int(np.argmin(ys))
+    return karton, hand, (ys[i], xs[i])
+
+
+def karton_tauschen(c, quelle, k):
+    kq, hq, (yq, xq) = _karton(quelle, k)
+    schicht = nd.binary_dilation(kq, iterations=1) & ~hq   # Karton mit Stern und Kontur, ohne Hand
+    kz, hz, (yz, xz) = _karton(c, k)
+    n = c.copy()
+    n[nd.binary_dilation(kz, iterations=3) & ~hz] = 0
+    dy, dx = yz - yq, xz - xq
+    for a, b in zip(*np.nonzero(schicht)):
+        if 0 <= a + dy < n.shape[0] and 0 <= b + dx < n.shape[1] and n[a + dy, b + dx, 3] == 0:
+            n[a + dy, b + dx] = quelle[a, b]
+    return sc.krumen_weg(n, 4)
+
+
 def bauen(fid, an):
     b = Bogen(fid)
     a = b.anim(an)
@@ -189,6 +267,11 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    for i in range(anzahl):
+        if (fid, an, i) in POSE_QUELLE:
+            b.put(an, i, np.asarray(Image.open(QUELLEN / f"{POSE_QUELLE[(fid, an, i)]}.png").convert("RGBA")))
+        if i in MUENZE_IN.get((fid, an), {}):
+            b.put(an, i, muenze_malen(b.get(an, i), *MUENZE_IN[(fid, an)][i]))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = ALTE_FOLGE[(fid, an)]
     neu, idx = [], {}
@@ -229,6 +312,11 @@ def bauen(fid, an):
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
+    if (fid, an) in KARTON:
+        k = KARTON[(fid, an)]
+        quelle = b.get(an, k["quelle"])
+        for i in range(k["ab"], a["bilder"]):
+            b.put(an, i, karton_tauschen(b.get(an, i), quelle, k))
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
           f"{sum(n for _, n in alt)})")
