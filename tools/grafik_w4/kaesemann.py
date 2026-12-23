@@ -435,7 +435,7 @@ def main():
         welle = 2 if name.startswith("walk") and i % 2 else 0
         if name == "gehen_hinten":
             umhang_ruecken(b)
-        elif (name, i) == ("aufheben", 3):
+        elif (name, i) == ("aufheben", 3) or (name == "hinknien_tasse" and i >= 2):   # tiefe Hocke
             umhang_gebeugt(b)
         else:
             umhang(b, welle)
