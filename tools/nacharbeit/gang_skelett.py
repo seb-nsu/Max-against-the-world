@@ -7,8 +7,8 @@ Bein um einen halben Zyklus versetzt, Knie per Zwei-Glieder-IK nach vorn, Hüfte
 Arme, Kopf und Rumpf bleiben wie im Stand (nur mit der Hüfte auf und ab).
 
 Stand-Skelette (estimate_skeleton, von Hand nachgesetzt): quellen/stufe_c/pl5_stand_skelette.json.
-Aufruf: python3 tools/nacharbeit/gang_skelett.py <fid> <S> [bilder] > skelett.json
-Verwendet: grimmzahn 32, goblin_2 24, alwin 50 (je 12 Bilder).
+Aufruf: python3 tools/nacharbeit/gang_skelett.py <fid> <S> [bilder] [streck] > skelett.json
+Verwendet: grimmzahn 32, goblin_2 30 (Hub 0,35), alwin 50, humbert 56 (streck 0,995, sonst sackt der Körper 10 px ab).
 """
 import json
 import math
@@ -29,12 +29,12 @@ def ik(hx,hy,ax,ay,Lo,Lu):
     # Knie nach vorn (+x): Winkel so wählen, dass kx > Linie
     k1=(hx+Lo*math.cos(a-b),hy+Lo*math.sin(a-b)); k2=(hx+Lo*math.cos(a+b),hy+Lo*math.sin(a+b))
     return k1 if k1[0]>k2[0] else k2
-def bau(fid,n=12,S=30,hub=0.25,stand=0.6,bob=0.5,vor=0.0):
+def bau(fid,n=12,S=30,hub=0.25,stand=0.6,bob=0.5,vor=0.0,streck=0.97):
     W,H=GR[fid]; P={p['label']:(p['x']*W,p['y']*H) for p in E[fid]}
     L=lambda a,b: math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1])
     Lo=(L('RIGHT HIP','RIGHT KNEE')+L('LEFT HIP','LEFT KNEE'))/2; Lu=(L('RIGHT KNEE','RIGHT LEG')+L('LEFT KNEE','LEFT LEG'))/2
     boden=max(P['RIGHT LEG'][1],P['LEFT LEG'][1]); hx=(P['RIGHT HIP'][0]+P['LEFT HIP'][0])/2; hy0=(P['RIGHT HIP'][1]+P['LEFT HIP'][1])/2
-    sc=H/207; Lg=(Lo+Lu)*0.97
+    sc=H/207; Lg=(Lo+Lu)*streck
     def fuss(p):
         p%=1
         if p<stand: return S/2-S*p/stand, 0.0, True
@@ -64,5 +64,6 @@ def bau(fid,n=12,S=30,hub=0.25,stand=0.6,bob=0.5,vor=0.0):
     return first,frames,dict(Lo=round(Lo,1),Lu=round(Lu,1),hx=round(hx,1),boden=round(boden,1),bob=round((hmax-hmin)*bob,1))
 if __name__=='__main__':
     fid=sys.argv[1]; S=float(sys.argv[2]); n=int(sys.argv[3]) if len(sys.argv)>3 else 12
-    f,fr,info=bau(fid,n=n,S=S)
+    streck=float(sys.argv[4]) if len(sys.argv)>4 else 0.97
+    f,fr,info=bau(fid,n=n,S=S,streck=streck)
     json.dump({"first": f, "frames": fr, "info": info}, sys.stdout, separators=(",", ":"))

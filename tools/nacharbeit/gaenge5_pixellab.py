@@ -7,7 +7,7 @@ quellen/stufe_c/pl5_<fid>_walk.png (ein Streifen, Zellgröße wie der Bogen). Wi
 21.12.: 8 Bilder „etwas zu schnell“, 12 Bilder „sieht gut aus“) haben alle Gänge 12 Bilder.
 
 Nachbesserung 23.12. (Sebastian 22.12.: Goblin/Alwin Schrittfolge unklar, Grimmzahn rutscht und zieht den linken Fuß
-nach): Grimmzahn, Goblin 2 und Alwin kommen nicht mehr aus den Meshy-Winkeln, sondern aus einem gleichmäßigen
+nach; der Wirt ist Humbert): Grimmzahn, Humbert, Goblin 2 und Alwin kommen nicht mehr aus den Meshy-Winkeln, sondern aus einem gleichmäßigen
 Skelett (tools/nacharbeit/gang_skelett.py): Standfuß wandert gleichmäßig nach hinten, beide Beine gleich, um einen
 halben Zyklus versetzt. Alwin Bild 10–11 aus einem zweiten Lauf (Seed 7), im ersten war der Rocksaum braun.
 
@@ -46,7 +46,7 @@ UMRISS_G2 = (38, 43, 68)
 # fid: ms je Bild (12 Bilder). Begründung je Figur: walk_speed (character_*.tscn) bzw. Skripttempo
 MS = {
     "kommissar": 62,       # walk_speed 120, schritt_px 90
-    "humbert": 60,         # walk_speed 180, schritt_px 132 (laufen_zu 100 im Keller: Beinfaktor 0,6)
+    "humbert": 44,         # walk_speed 180, schritt_px 96 (laufen_zu 100 im Keller: Beinfaktor 0,6)
     "rotkaeppchen": 55,    # läuft nur per laufen_zu 110 (Dorfplatz), schritt_px 72
     "toadi": 50,           # walk_speed 180, schritt_px 108, rennt (laufen_zu 150 im Thronsaal: Beinfaktor 0,83)
     "zeldina_finale": 78,  # Finale: laufen_zu 90, schritt_px 84

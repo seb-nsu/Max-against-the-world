@@ -19,9 +19,9 @@
   "walk": {
    "von": 49,
    "bilder": 12,
-   "ms": 60,
+   "ms": 44,
    "schleife": true,
-   "schritt_px": 132
+   "schritt_px": 96
   },
   "keller": {
    "von": 16,
