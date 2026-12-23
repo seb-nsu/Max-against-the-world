@@ -98,12 +98,65 @@ def _archimedes_pixellab():
     a = b.anim("kopf_kratzen")
     a["ms"] = 100
     a["folge"] = [neu[k] for k in [0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
+    # Fable-Review 23.12. (R6-PR-108): die Hand über dem Kopf war eine geschlossene Faust aus Knöchel-Punkten
+    for i in neu:
+        b.put("kopf_kratzen", i, _hand_mit_fingern(b.get("kopf_kratzen", i)))
     # Heureka: Hocke, Sprung mit hochgerissenen Armen (Zirkel in der Hand), Landung, Stand; Seitenansicht wie der Stand
     b = _erweitern("archimedes_heureka")
     neu = _ersetzen(b, "heureka_posen", _unten_mittig(b, _pixellab("archimedes_heureka", b.W)))
     a = b.anim("heureka_posen")
     a["ms"] = 90
-    a["folge"] = [neu[k] for k in [0, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9]]
+    # Fable-Review 23.12. (R6-PR-107): Stand-Bild an Anfang und Ende (Bild 0 weicht 1734 Pixel vom Stand ab), dazu
+    # die hochgerissenen Arme einmal länger (vorher 1,08 s)
+    s = anhaengen(b, "heureka_posen", [b.get("idle", 0).copy()])[0]
+    a["folge"] = [s] + [neu[k] for k in [0, 1, 2, 3, 4, 5, 4, 5, 4, 5, 6, 7, 8, 9]] + [s]
+
+
+# Archimedes' Hand beim Kopfkratzen: Konturbraun, Hautschatten, Haut, Hautlicht
+HAND_KONTUR, HAND_SCHATTEN, HAND_HAUT, HAND_LICHT = (62, 39, 49), (184, 111, 80), (194, 133, 105), (228, 166, 114)
+
+
+def _hand_mit_fingern(c, unter_y=36):
+    """PixelLab zeichnete die Hand über dem Kopf als Faust aus Kontur- und Schattenpunkten im Schachbrett. Diese Fläche
+    (beide Farben dicht beieinander, über unter_y) wird eine Hand: Haut mit Licht oben und Schatten unten, Kontur
+    außen, zwei Fingerfugen in der unteren Hälfte und drei Fingerkuppen, die 2 px ins Haar greifen (nur wo Haar ist)."""
+    from scipy import ndimage
+    ist = lambda f: (c[..., :3] == f).all(-1) & (c[..., 3] > 0)  # noqa: E731
+    k = np.ones((3, 3))
+    m = (ndimage.convolve(ist(HAND_KONTUR).astype(int), k) >= 3) & (ndimage.convolve(ist(HAND_SCHATTEN).astype(int), k) >= 3)
+    m[unter_y:] = False
+    lab, n = ndimage.label(ndimage.binary_closing(m))
+    if not n:
+        return c
+    g = ndimage.sum(m, lab, range(1, n + 1))
+    m = lab == 1 + int(np.argmax(g))
+    if m.sum() < 40:
+        return c
+    m = ndimage.binary_fill_holes(ndimage.binary_dilation(m) & (ist(HAND_KONTUR) | ist(HAND_SCHATTEN) | ist(HAND_HAUT)
+                                                               | ist((24, 20, 37))))
+    nn = c.copy()
+    ys, xs = np.nonzero(m)
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    nn[m, :3] = HAND_HAUT
+    nn[m & (np.arange(c.shape[0])[:, None] <= y0 + 2), :3] = HAND_LICHT
+    nn[m & (np.arange(c.shape[0])[:, None] >= y1 - 3), :3] = HAND_SCHATTEN
+    nn[m & ~ndimage.binary_erosion(m), :3] = HAND_KONTUR
+    w = x1 - x0
+    for f in (1, 2):
+        fx = x0 + round(f * w / 3)
+        for y in range(y0 + (y1 - y0) // 2, y1 + 1):
+            if m[y, fx]:
+                nn[y, fx, :3] = HAND_KONTUR
+    for f in range(3):
+        a, e = x0 + round(f * w / 3) + 1, x0 + round((f + 1) * w / 3) - 1
+        for x in range(a, e + 1):
+            for dy, farbe in ((1, HAND_HAUT), (2, HAND_KONTUR)):
+                if c[y1 + dy, x, 3] > 0:
+                    nn[y1 + dy, x, :3] = farbe
+        for x in (a - 1, e + 1):
+            if x0 <= x <= x1 and c[y1 + 1, x, 3] > 0:
+                nn[y1 + 1, x, :3] = HAND_KONTUR
+    return nn
 
 
 def nr_93001():
@@ -516,19 +569,90 @@ WERBEPAUSE_KOPF = (61, 110, 177, 215)
 
 
 def nr_93004():
-    """Nr. 4 dr_werbepause sprung (vom Podest): vorher 4 Posen, ruckte. Jetzt in die Knie, Sprung, Landung
-    (Bild 0–21); ab Bild 22 senkt das GIF das Megafon, das passt nicht zum Stand danach."""
-    _alle("werbepause_sprung", "sprung", nummern=range(22))
-    _anzug_blau("dr_werbepause", "sprung")
-    _kopf_aus_stand("dr_werbepause", "sprung", WERBEPAUSE_KOPF)
+    """Nr. 4 dr_werbepause sprung (vom Podest): vorher 4 Posen, ruckte. PR 144 nahm das GIF (in die Knie, Sprung,
+    Landung); im Fable-Review (23.12., R6-PR-106) fehlten dort der Stern auf dem Karton und im Flug das Punktmuster
+    der Unterschenkel, und die Folge endete in der Landehocke. Jetzt PixelLab: der gezeichnete Stand mit Skeletten aus
+    den GIF-Bildern 1–14 (Hocke, Absprung, Flug), dann Fall und Landung (Flugskelette nach unten versetzt) und zurück
+    über die Hockbilder in den Stand. Die PixelLab-Bilder sind 256×256 aus der Zelle bei (64, 7)."""
+    b = bogen("dr_werbepause")
+    q = _pixellab("werbepause_sprung", 256)
+    zellen = []
+    for c in q:
+        z = np.zeros((b.H, b.W, 4), np.uint8)
+        z[7:263, 64:320] = c
+        zellen.append(z)
+    zellen[-1] = b.get("idle", 0).copy()
+    _ersetzen(b, "sprung", zellen)
+    b.anim("sprung")["ms"] = 100
 
 
 def nr_93005():
-    """Nr. 5 dr_werbepause rennen: vorher 4 Posen zu 150 ms, Lauf hakte. Jetzt ein ganzer Doppelschritt aus dem
-    GIF (Bild 11–21, Bild 22 gleicht Bild 11 wieder) zu 80 ms."""
-    _alle("werbepause_rennen", "rennen", 80, nummern=range(11, 22))
-    _anzug_blau("dr_werbepause", "rennen")
-    _kopf_aus_stand("dr_werbepause", "rennen", WERBEPAUSE_KOPF)
+    """Nr. 5 dr_werbepause rennen: dieselben 12 Bilder wie im Paket P4/P6 (PR 151 und 153: PixelLab-Gang mit Stern
+    auf dem Karton und Punktmuster auf beiden Beinen); die GIF-Fassung aus PR 144 verlor beides (R6-PR-106).
+    Bildgleich übernommen, damit beide PRs dasselbe zeigen."""
+    b = bogen("dr_werbepause")
+    _ersetzen(b, "rennen", _pixellab("werbepause_rennen", b.W))
+    a = b.anim("rennen")
+    a["ms"] = 76
+    a.pop("folge", None)
+    a["schritt_px"] = 300
+
+
+# Stern auf dem Karton (Stand: 25 Pixel in 92,58,38 mitten auf der Kartonfläche 175,135,109). Das GIF malte den
+# Karton ohne Stern; er wird je Bild an der Kartonmitte in der Lage wie im Stand eingesetzt.
+KARTON = (175, 135, 109)
+STERN = (92, 58, 38)
+
+
+def _karton(c):
+    from scipy import ndimage
+    m = (c[..., :3] == KARTON).all(-1) & (c[..., 3] > 0)
+    lab, n = ndimage.label(m)
+    if not n:
+        return None
+    g = ndimage.sum(m, lab, range(1, n + 1))
+    return ndimage.binary_fill_holes(lab == 1 + int(np.argmax(g)))
+
+
+def _stern_auf_karton(fid, an):
+    from scipy import ndimage
+    b = bogen(fid)
+    st = b.get("idle", 0)
+    t = (st[..., :3] == STERN).all(-1) & (st[..., 3] > 0)
+    kb = ndimage.binary_fill_holes(_karton(st) | t)
+    cy, cx = ndimage.center_of_mass(kb)
+    muster = [(y - cy, x - cx) for y, x in zip(*np.nonzero(t))]
+    for i in range(b.anim(an)["bilder"]):
+        c = b.get(an, i).copy()
+        k = _karton(c)
+        if k is None or k.sum() < 0.5 * kb.sum():
+            continue
+        ky, kx = ndimage.center_of_mass(k)
+        for dy, dx in muster:
+            y, x = int(round(ky + dy)), int(round(kx + dx))
+            if 0 <= y < c.shape[0] and 0 <= x < c.shape[1] and k[y, x]:
+                c[y, x, :3] = STERN
+        b.put(an, i, c)
+
+
+def _beine_kuerzen(c, kuerzer, ab_y=150, schnitt=86):
+    """Liegend waren die Beine rund 35 px länger als im Stand (R6-PR-106): im Beinband (ab Zeile ab_y) die Spalten
+    schnitt bis schnitt+kuerzer herausnehmen, Unterschenkel und Füße rücken nach rechts an. Die Stelle 86 liegt in
+    allen Liegebildern mitten im geraden Unterschenkel (glattester Saum)."""
+    n = c.copy()
+    n[ab_y:, kuerzer:schnitt + kuerzer] = c[ab_y:, :schnitt]
+    n[ab_y:, :kuerzer] = 0
+    return n
+
+
+def _beine_stauchen(c, kuerzer, ab_y=150, drehpunkt=175):
+    """Wie _beine_kuerzen, für die schräg fallenden Beine: links vom Drehpunkt waagerecht stauchen (kein Knick)."""
+    n = c.copy()
+    src = (np.arange(drehpunkt - kuerzer) * drehpunkt / (drehpunkt - kuerzer)).astype(int)
+    band = c[ab_y:, :drehpunkt].copy()
+    n[ab_y:, :drehpunkt] = 0
+    n[ab_y:, kuerzer:drehpunkt] = band[:, src]
+    return n
 
 
 def nr_93006():
@@ -560,6 +684,12 @@ def nr_93006():
     # Im Griffkasten wird alles außer Umriss- und Grifffarben grau, schwarze Striche nur am Außenrand bleiben.
     for i in range(18, b.anim("ausrutschen")["bilder"]):
         b.put("ausrutschen", i, _griff_sauber(b.get("ausrutschen", i)))
+    # Fable-Review 23.12. (R6-PR-106): Stern auf dem Karton, liegend 20 % zu lang (Bild 17 im Fall gestaucht, ab
+    # Bild 18 liegt er: 35 px aus dem Unterschenkel)
+    _stern_auf_karton("dr_werbepause", "ausrutschen")
+    b.put("ausrutschen", 17, _beine_stauchen(b.get("ausrutschen", 17), 26))
+    for i in range(18, b.anim("ausrutschen")["bilder"]):
+        b.put("ausrutschen", i, _beine_kuerzen(b.get("ausrutschen", i), 35))
 
 
 def _griff_sauber(c, kasten=(232, 257, 224, 244), grau=(130, 131, 134)):
