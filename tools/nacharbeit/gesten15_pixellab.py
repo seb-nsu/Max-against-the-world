@@ -421,6 +421,39 @@ FUESSE_AUS_POSE = {   # (fid, anim): (Pose, ab Zeile): Unterschenkel der Zwische
 }
 
 
+PR172 = "6601c775"   # Zweig von P23 (PR 172): Opas fernbedienung_zielen (13 Zellen) und klein (9 Zellen) mit PixelLab
+AUS_PR172 = ("fernbedienung_zielen", "klein")   # Fable-Review R6-PR-205: hier sprangen sie ohne Zwischenbild
+KOPF_AUS_STAND = {"batterie_einlegen": 74}   # R6-PR-207: Pose 1 und Zwischenbilder hatten den Kopf im alten Strich;
+# oberhalb der Zeile (unter dem Kragen) kommt Opa aus dem Stand, die Hände mit dem Gerät bleiben
+WERKBANK_MS = 60   # R6-AN-110: Opa zappelte (fünf Posen in 1,2 s). Schrauben 7 × im Wechsel je 180 ms, dann Kopfkratzen
+WERKBANK_FOLGE = [0] * 3 + [1] * 3   # und Blick aufs Gerät je 0,6 s; Pose 4 (Griff an die Brille) fällt weg
+WERKBANK_FOLGE = WERKBANK_FOLGE * 7 + [2] * 10 + [3] * 10
+
+
+def opa_aus_pr172(b):
+    """Zellen und Folge von fernbedienung_zielen und klein aus PR 172 übernehmen (gleiche Fassung in beiden PRs)."""
+    roh = subprocess.run(["git", "-C", str(R), "show", f"{PR172}:game/grafik/figuren/opa.png"],
+                         capture_output=True, check=True).stdout
+    import io
+    im = np.asarray(Image.open(io.BytesIO(roh)).convert("RGBA"))
+    d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{PR172}:game/daten/figuren/opa.json"],
+                                  capture_output=True, check=True).stdout)
+    w, h = d["bild"]
+    sp = d.get("spalten", im.shape[1] // w)
+    for an in AUS_PR172:
+        q = d["animationen"][an]
+        zellen = [im[k // sp * h:(k // sp + 1) * h, k % sp * w:(k % sp + 1) * w].copy()
+                  for k in range(q["von"], q["von"] + q["bilder"])]
+        a = b.anim(an)
+        for i in range(a["bilder"]):
+            b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
+        a["bilder"] = 0
+        sc.anhaengen(b, an, zellen)
+        for k in ("ms", "schleife", "folge"):
+            if k in q:
+                a[k] = q[k]
+
+
 def opa_fuesse():
     """Sebastian 23.12.: Opas Socken waren unsauber (mal Verlängerung der Hausschuhe, mal fehlend, mal mit Abstand).
     Die Bilder mit Stand-Füßen setzt tools/nacharbeit/opa_socken.py aus dem Thread P23 (gleiche Socken in beiden
@@ -428,18 +461,27 @@ def opa_fuesse():
     3 px Socke, Hausschuh), weiße Flecken auf der Hose weg."""
     sys.path.insert(0, str(R / "tools" / "nacharbeit"))
     import opa_socken
+    b = Bogen("opa")
+    opa_aus_pr172(b)
+    w = b.anim("werkbank")
+    w["ms"], w["folge"] = WERKBANK_MS, WERKBANK_FOLGE
+    b.speichern()
     opa_socken.einbauen()
     b = Bogen("opa")
     weiss = np.array(opa_socken.WEISS)
-    for an in OPA_GESTEN:
+    for an in OPA_GESTEN + AUS_PR172 + ("werkbank",):
         a = b.anim(an)
-        anzahl = basis_anim("opa", an)["bilder"]
+        anzahl = basis_anim("opa", an)["bilder"] if an in OPA_GESTEN else a["bilder"]
         quelle = FUESSE_AUS_POSE.get(("opa", an))
-        for i in [k for k in range(1, a["bilder"]) if k < anzahl] + list(range(anzahl, a["bilder"])):
+        for i in [k for k in range(0 if an == "werkbank" else 1, a["bilder"]) if k < anzahl] + list(range(anzahl, a["bilder"])):
             c = b.get(an, i)
             if quelle and i >= anzahl:
                 p, y = quelle
                 c[y:] = b.get(an, p)[y:]
+            elif an in KOPF_AUS_STAND:
+                y = KOPF_AUS_STAND[an]
+                c[:y] = b.get(an, 0)[:y]
+                c = opa_socken.fuesse(c)
             else:
                 c = opa_socken.fuesse(c)
             fleck = (c[:190, :, :3] == weiss).all(-1) & (c[:190, :, 3] > 0) & (np.arange(190)[:, None] > 140)
