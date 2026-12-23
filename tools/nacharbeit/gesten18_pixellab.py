@@ -63,6 +63,11 @@ HAUT = {("stabmacher", "mustern"): ((228, 166, 114), (232, 183, 150))}   # Posen
 # Pose 2 hatte einen größeren Kopf als Stand (Sebastian 22.12.: „Hautfarbe und Größe verändert sich“): Kopf aus Pose 0
 # (Zeilen bis yb, ab Spalte xv) um (dx, dy) versetzt einsetzen; die Zwischenbilder dorthin bekommen ihn anteilig versetzt
 KOPFTAUSCH = {("stabmacher", "mustern"): dict(pose=2, yb=44, xv=84, dx=2, dy=3)}
+# Pose 1 (Griff an die Brille) war mit großer Brille mit orangem Rand gezeichnet (Koordinator 23.12. nach Sebastians
+# Rückmeldung): Brillenfarben im Kasten weg (Haut), dann die Brille aus Pose 0 um (dx, dy) versetzt einsetzen
+BRILLE = {("stabmacher", "mustern"): dict(pose=1, kasten=(113, 12, 132, 31), qkasten=(110, 9, 129, 30), dx=2, dy=1,
+                                          weg=[(62, 39, 49), (254, 174, 52), (192, 203, 220), (139, 155, 180),
+                                               (38, 43, 68), (58, 68, 102)])}
 MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
 
 
@@ -339,6 +344,27 @@ def kopf_tauschen(c, quelle, yb, xv, dx, dy):
     return n
 
 
+def brille_einsetzen(c, quelle, haut, kasten, weg, dx, dy, **_):
+    n = c.copy()
+    x0, y0, x1, y1 = kasten
+    t = n[y0:y1, x0:x1]
+    m = t[..., 3] > 0
+    w = np.zeros(m.shape, bool)
+    for f in weg:
+        w |= m & np.all(t[..., :3] == f, axis=-1)
+    t[w, :3] = haut
+    for _runde in range(2):   # einzelne Randpixel der alten Brille, die jetzt in der Haut stehen
+        hm = (t[..., 3] > 0) & np.all(t[..., :3] == haut, axis=-1)
+        nb = ndimage.convolve(hm.astype(int), np.ones((3, 3), int), mode="constant") - hm
+        t[(t[..., 3] > 0) & ~hm & (nb >= 5), :3] = haut
+    q0x, q0y, q1x, q1y = _["qkasten"]
+    q = quelle[q0y:q1y, q0x:q1x]
+    nicht_haut = (q[..., 3] > 0) & ~np.all(q[..., :3] == haut, axis=-1)
+    ys, xs = np.nonzero(nicht_haut)
+    n[ys + q0y + dy, xs + q0x + dx] = q[ys, xs]
+    return n
+
+
 def haut_umfaerben(c, alt, neu):
     n = c.copy()
     n[(n[..., 3] > 0) & np.all(n[..., :3] == alt, axis=-1), :3] = neu
@@ -357,6 +383,9 @@ def bauen(fid, an):
     posen = [b.get(an, i) for i in range(anzahl)]
     if (fid, an) in HAUT:
         posen = [haut_umfaerben(c, *HAUT[(fid, an)]) for c in posen]
+    br = BRILLE.get((fid, an))
+    if br:
+        posen[br["pose"]] = brille_einsetzen(posen[br["pose"]], posen[0], HAUT[(fid, an)][1], **br)
     kt = KOPFTAUSCH.get((fid, an))
     if kt:
         posen[kt["pose"]] = kopf_tauschen(posen[kt["pose"]], posen[0], kt["yb"], kt["xv"], kt["dx"], kt["dy"])
