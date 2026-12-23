@@ -44,11 +44,19 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("faecherwedler", "bauch"): [(0, 1)],
     ("faehrmann", "bart_kratzen"): [(0, 1)],
     ("faehrmann", "gaehnen"): [(0, 1), (1, 2)],
-    ("faehrmann", "muenze"): [(1, 2)],
+    ("faehrmann", "muenze"): [(1, 3)],
 }
-# Rückweg über einen anderen Wechsel: Fährmann 2 → 0 über 1 → 2 rückwärts (Pose 1 ≈ Pose 0). Der eigene Lauf 2 → 0
-# krümmte ihn erst tiefer und richtete ihn erst im letzten Bild auf.
-ERSATZ = {("faehrmann", "muenze", 2, 0): (1, 2)}
+# Rückweg über einen anderen Wechsel: Fährmann Münze 3 → 0 über 1 → 3 rückwärts (Pose 1 ≈ Pose 0)
+ERSATZ = {("faehrmann", "muenze", 3, 0): (1, 3)}
+# Mehr Zwischenbilder, wo die Hand einen weiten Weg hat (Münze von der Hand zum Mund)
+MAX_JE = {("faehrmann", "muenze", 1, 3): 6}
+# Schleifen in einer Pose (Rückmeldung Sebastian 22.12.): Quelle pl8_<fid>_<anim>_s<pose>.png, Bilder nach der Pose
+# eingefügt, die Pose selbst läuft als erstes Bild mit. Fährmann: drei Bilder aus zwei Läufen, in denen die Hand an der
+# Bartspitze bleibt (in den anderen schob sie sich über Kinn und Mund).
+SCHLEIFE = {
+    ("dr_werbepause", "aufkleber_polieren"): {"pose": 1, "ausschnitt": (124, 45, 257, 263), "folge": [0, 1, 2, 3, 4, 5, 6, 7]},
+    ("faehrmann", "bart_kratzen"): {"pose": 1, "ausschnitt": None, "folge": [0, 1, 2, 3, 2, 1]},
+}
 # Ausschnitt (x0, y0, x1, y1) in der Zelle, wo die Zelle größer als 256 px ist
 AUSSCHNITT = {
     ("dr_werbepause", "aufkleber_polieren", 0, 1): (124, 45, 257, 263),
@@ -71,6 +79,26 @@ ALTE_FOLGE = {
     ("faehrmann", "bart_kratzen"): [(0, 3), (1, 1), (2, 15), (1, 1), (0, 3)],
     ("faehrmann", "gaehnen"): [(0, 3), (1, 1), (2, 15), (1, 1), (0, 3)],
     ("faehrmann", "muenze"): [(0, 3), (1, 10), (2, 1), (3, 15), (2, 1), (0, 3)],
+}
+# Neue Folgen nach der Rückmeldung vom 22.12. ("S", n) = Schleife n-mal. Münze ohne Pose 2: die gezeichnete Münze dort
+# ist ein bartfarbener Klumpen und sah in der Hand wie ein Bartbüschel aus; jetzt geht die Hand direkt zum Mund.
+# Bart kratzen ohne Pose 2 (dort verdeckt die Hand den Mund).
+NEUE_FOLGE = {
+    ("dr_werbepause", "aufkleber_polieren"): [(0, 2), (1, 1), ("S", 2), (1, 1), (0, 2)],
+    ("faehrmann", "bart_kratzen"): [(0, 3), (1, 1), ("S", 3), (1, 1), (0, 3)],
+    ("faehrmann", "muenze"): [(0, 3), (1, 10), (3, 15), (0, 3)],
+}
+# Nase und Profil im Stand (Rückmeldung 22.12.: Nase im ersten Bild bzw. in den normalen Bildern nicht zu erkennen).
+# Gilt für jede Zelle der Figur mit demselben Kopf (Stand, Reden, Gestenanfänge), auch verschoben um ein paar Pixel.
+# Fächerwedler: Profil geschlossen, kleiner Nasenhöcker mit Nasenloch (von Hand). Fährmann: Augen-/Nasenpartie aus
+# PixelLabs erstem Zwischenbild von bart_kratzen (pl8_faehrmann_nase.png), dort ist die Nase klar gezeichnet.
+D, S_ = (62, 39, 49, 255), (228, 166, 114, 255)
+NASE = {
+    "faecherwedler": {"kopf": (66, 95, 165, 190), "pixel": {
+        (185, 78): D, (185, 79): S_, (185, 80): S_, (186, 79): D, (186, 80): D, (185, 81): D, (184, 81): D,
+        (183, 81): D, (185, 83): D, (184, 87): D, (183, 90): D, (183, 91): D}, "von": ("arm_ausschuetteln", 0)},
+    "faehrmann": {"kopf": (18, 39, 78, 102), "bild": ("pl8_faehrmann_nase", 26, 88), "von": ("bart_kratzen", 0),
+                  "ohne": ("walk",)},   # walk kommt neu aus PR 152
 }
 
 
@@ -143,8 +171,9 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
         c = sc.krumen_weg(c, 4)
         if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
             aus.append(c)
-    if len(aus) > MAX_ZWISCHEN:
-        aus = [aus[int(round(i))] for i in np.linspace(0, len(aus) - 1, MAX_ZWISCHEN)]
+    m = MAX_JE.get((fid, an, v, z), MAX_ZWISCHEN)
+    if len(aus) > m:
+        aus = [aus[int(round(i))] for i in np.linspace(0, len(aus) - 1, m)]
     voll = []
     for c in aus:
         n = np.zeros_like(anfang)
@@ -163,13 +192,31 @@ def bauen(fid, an):
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = ALTE_FOLGE[(fid, an)]
     neu, idx = [], {}
+    sl = SCHLEIFE.get((fid, an))
+    if sl:
+        pose = posen[sl["pose"]]
+        x0, y0, x1, y1 = sl["ausschnitt"] or (0, 0, b.W, b.H)
+        st = np.asarray(Image.open(QUELLEN / f"pl8_{fid}_{an}_s{sl['pose']}.png").convert("RGBA"))
+        w = x1 - x0
+        pal = palette_von(pose[y0:y1, x0:x1])
+        for i in range(st.shape[1] // w):
+            c = auf_boden(auf_palette(st[:, i * w:(i + 1) * w], pal), unterste(pose[y0:y1, x0:x1]))
+            n = np.zeros_like(pose)
+            n[y0:y1, x0:x1] = sc.krumen_weg(c, 4)
+            neu.append(n)
+        bilder_s = [sl["pose"]] + [anzahl + i for i in range(len(neu))]
+        schleife = [bilder_s[k] for k in sl["folge"]]
     for v, z in ROHBILDER[(fid, an)]:
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
+    plan = NEUE_FOLGE.get((fid, an), alt)
     folge = []
-    for j, (p, n) in enumerate(alt):
-        q = alt[j - 1][0] if j else (alt[-1][0] if a.get("schleife") else None)
+    for j, (p, n) in enumerate(plan):
+        if p == "S":
+            folge += schleife * n
+            continue
+        q = plan[j - 1][0] if j else (plan[-1][0] if a.get("schleife") else None)
         t = []
         if (q, p) in idx:
             t = idx[(q, p)]
@@ -187,7 +234,52 @@ def bauen(fid, an):
           f"{sum(n for _, n in alt)})")
 
 
+def nase(fid):
+    """Nase/Profil in alle Zellen mit demselben Kopf wie die Bezugszelle setzen (wiederholbar: verglichen wird ohne
+    die Pixel, die die Korrektur selbst setzt)."""
+    k = NASE[fid]
+    b = Bogen(fid)
+    ref = b.get(*k["von"])
+    y0, y1, x0, x1 = k["kopf"]
+    if "pixel" in k:
+        setz = {(yy, xx): np.array(f, b.im.dtype) for (xx, yy), f in k["pixel"].items()}
+    else:
+        name, py, px = k["bild"]
+        q = np.asarray(Image.open(QUELLEN / f"{name}.png").convert("RGBA"))
+        setz = {(py + yy, px + xx): q[yy, xx] for yy in range(q.shape[0]) for xx in range(q.shape[1])}
+    frei = np.ones((y1 - y0, x1 - x0), bool)
+    for (yy, xx) in setz:
+        if y0 <= yy < y1 and x0 <= xx < x1:
+            frei[yy - y0, xx - x0] = False
+    zahl = 0
+    for an, v in b.d["animationen"].items():
+        if an in k.get("ohne", ()):
+            continue
+        for i in range(v["bilder"]):
+            c = b.get(an, i)
+            for dy in range(-4, 5):
+                for dx in range(-4, 5):
+                    if y0 + dy < 0 or x0 + dx < 0:
+                        continue
+                    r = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+                    if r.shape[:2] != frei.shape or ((r != ref[y0:y1, x0:x1]).any(-1) & frei).sum() > 4:
+                        continue
+                    for (yy, xx), f in setz.items():
+                        c[yy + dy, xx + dx] = f
+                    b.put(an, i, c)
+                    zahl += 1
+                    break
+                else:
+                    continue
+                break
+    b.speichern()
+    print(f"{fid}: Nase in {zahl} Zellen")
+
+
 if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    for fid in NASE:
+        if len(sys.argv) < 2 or fid in sys.argv[1:]:
+            nase(fid)
