@@ -928,3 +928,4 @@ Neun Max-Gesten (Tippen, beide Fernbedienungen, Schütteln, Handy, Hinknien mit 
 - Gegenstände in der Hand nicht voll mitdrehen (`folgen` 0,2–0,5), sonst kippen Fernbedienung und Portalgerät schräg. Zielpunkte so wählen, dass der Arm fast gestreckt ist, sonst knickt der Ellbogen unnatürlich.
 - Umhang in Hocke und Hinknien: feste Länge ab dem Nacken (in Pixeln vom Stand) statt Anteil der Figurenhöhe, sonst verschwindet er; ragt der Rücken hinter den Nacken, liegt ein Streifen Umhang auf dem Rücken. Bei Pixel auf dem Kopf den Ansatz ab dem Haar rechnen, nicht ab dem Kater.
 - Augen für die Maske am Raster ablesen und als (y, x) der weißen Augenpixel eintragen; Frontansicht braucht (y, x vorn, x hinten).
+- **Fable-Review 23.12. (P13):** Kapsel ein-/aussteigen kommen aus der Hocke von Baukasten Runde 4 (Stand → Hocke, Hände von PixelLab), statt aus den alten Frontansicht-Posen; Käsemann-Heldenpose bleibt wie auf main (die Baukasten-Fassung las sich wie Hexenschuss).

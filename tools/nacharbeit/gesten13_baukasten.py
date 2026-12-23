@@ -10,10 +10,12 @@ Sohlen als der Stand; die PixelLab-Zwischenbilder übernahmen das.
    neu mit dem Max-Baukasten (max_puppe.py): Rumpf, Beine, Schuhe und Kopf sind Pixel aus idle 0, nur Arme, Mimik
    und Kopfneigung entstehen hier. Hand und Gegenstand (Fernbedienung, Handy, Portalgerät, Finger beim Tippen)
    kommen als Ausschnitt aus der gezeichneten Pose (BASIS) und hängen am Handgelenk.
-2. fernbedienung_schuetteln (Vorderansicht), hinknien_dose, kapsel_einsteigen/_aussteigen bleiben beim bisherigen
-   Weg; jedes Bild bekommt Aufschlag, rote Schuhe mit heller Sohle und Umrisslinien wie im Stand (kleidung()).
+2. fernbedienung_schuetteln (Vorderansicht) und hinknien_dose bleiben beim bisherigen Weg; jedes Bild bekommt Aufschlag, rote Schuhe mit heller Sohle und Umrisslinien wie im Stand (kleidung()).
 3. Käsemann: Dieselben Bilder mit Maske und Umhang. Der Umhang hat feste Länge ab dem Nacken (umhang_fest()),
    statt wie in kaesemann.umhang() mit der Figurenhöhe zu schrumpfen; dadurch verschwand er in der Hocke.
+
+Fable-Review 23.12.: kapsel_ein-/aussteigen aus der Hocke von Baukasten Runde 4 (kapsel()), Käsemann-heldenpose
+wie auf main (VON_MAIN).
 
 Reihenfolge: python3 tools/nacharbeit/gesten13_pixellab.py, dann dieses Skript, dann
 python3 tools/alles_pruefen.py --erzeugen
@@ -224,19 +226,18 @@ def _gesten():
     e1 = dict(nah=arm((226, 82), teil=OFFEN), mund="o")
     e2 = dict(nah=arm((222, 74), teil=FINGER), auge="halb")
     g["erklaeren"] = [(dict(), 0, 2), (e1, 4, 5), (e2, 3, 6), (dict(), 4, 1)]
-    hp = dict(nah=dict(a1=142, l1=27, a2=26, l2=32, hand="ruecken", hw=0), neig=-2, mund="press")
-    g["heldenpose"] = [(dict(), 0, 2), (hp, 4, 5), (dict(), 4, 1)]
     return g
 
 
 GESTEN = _gesten()
-NUR_KAESEMANN = ["erklaeren", "heldenpose"]
+NUR_KAESEMANN = ["erklaeren"]
+VON_MAIN = ["heldenpose"]   # Fable-Review 23.12. (R6-PR-408): die Fassung auf main liest sich besser
 
 
 # --- Kleidung wie im Stand (Gesten außerhalb des Baukastens) ----------------------------------------------------
 UMRISS, DUNKEL, JEANS, AUFSCHLAG = (24, 20, 37), (38, 43, 68), (18, 78, 137), (90, 105, 136)
 HAUT, ROT, PULLI = (232, 183, 150), (228, 59, 68), (58, 68, 102)
-NORMAL = ["fernbedienung_schuetteln", "hinknien_dose", "kapsel_einsteigen", "kapsel_aussteigen"]
+NORMAL = ["fernbedienung_schuetteln", "hinknien_dose"]
 
 
 def _farbe(c, f):
@@ -386,7 +387,7 @@ def auge_puppe(p):
 
 
 def kaesemann(c, fest=None, stand_umhang=False, kopf_oben=None):
-    if stand_umhang and np.array_equal(c, P.S):
+    if np.array_equal(c, P.S):
         return KS_STAND.copy()   # Bild gleich dem Stand: genau der Käsemann-Stand
     k = c.copy()
     if stand_umhang:   # Baukasten: Rumpf wie im Stand, also Umhang Pixel für Pixel aus dem Käsemann-Stand
@@ -415,6 +416,48 @@ def aufrappeln_kaesemann():
         haar = np.nonzero(((c[..., :3] == P.F["h"]).all(-1) & (c[..., 3] > 0)).any(1))[0]
         zellen.append(kaesemann(c, AUGE.get(("aufrappeln_pr149", i)), kopf_oben=int(haar.min())))
     return zellen
+
+
+HOCKE = R / "tools/nacharbeit/quellen/stufe_c/pl13_max_hocke_runde4.png"
+HOCKE_TAKTE = [2, 1, 1, 1, 1, 2]   # je 80 ms
+# Fable-Review 23.12. (R6-PR-406, 402): kapsel_ein-/aussteigen waren im alten Strich (Frontansicht, großer Kopf) mit
+# Krallenhänden. Neu: die ersten sechs Bilder von hinknien_dose aus Max-Baukasten Runde 4 (Stand → Hocke, aus dem
+# Stand aufgebaut, Hände von PixelLab gezeichnet; /mnt/project-files/max-baukasten-probe-2026-12-23/runde-4).
+# Einsteigen: Stand → Hocke, die Hocke bleibt stehen (GESTE_HALTEN), dann übernimmt das Kapselbild.
+# Aussteigen: dieselben Bilder rückwärts, Hocke → Stand.
+
+
+def auge_weiss(c):
+    """Auge = weiße Pixel im Gesicht (obere 50 Zeilen der Figur); None, wenn keines zu sehen ist."""
+    m = c[..., 3] > 0
+    oben = np.nonzero(m.any(1))[0].min()
+    w = m & (c[..., :3] == 255).all(-1)
+    w[:oben] = False
+    w[oben + 50:] = False
+    p = np.argwhere(w)
+    if not len(p):
+        return None
+    return tuple(int(round(v)) for v in p.mean(0))
+
+
+def kapsel():
+    st = np.asarray(Image.open(HOCKE).convert("RGBA"))
+    bilder = [st[:, i * W:(i + 1) * W].copy() for i in range(st.shape[1] // W)]
+    ein = [i for i, n in enumerate(HOCKE_TAKTE) for _ in range(n)] + [len(bilder) - 1] * 4
+    aus = [len(bilder) - 1] * 3 + [i for i, n in reversed(list(enumerate(HOCKE_TAKTE))) for _ in range(n)]
+    return bilder, ein, aus
+
+
+def von_main(b, an):
+    """Geste genau wie in BASIS (main vor P13)."""
+    import io
+    d = json.loads(_git(f"game/daten/figuren/{b.fid}.json"))
+    im = Image.open(io.BytesIO(_git(f"game/grafik/figuren/{b.fid}.png"))).convert("RGBA")
+    a = d["animationen"][an]
+    zellen = [np.array(c) for c in P.bilder(d, im, an)]
+    ersetzen(b, an, zellen, a.get("folge", range(a["bilder"])), a["ms"])
+    if "folge" not in a:
+        b.anim(an).pop("folge")
 
 
 # --- Bögen schreiben ------------------------------------------------------------------------------------------
@@ -479,6 +522,17 @@ def main(nur=None):
             ks.put(an, i, kaesemann(c, fest))
         ka["folge"] = list(a.get("folge", range(a["bilder"])))
         print(f"{an}: Kleidung in {len(zellen)} Bildern")
+    for an in VON_MAIN:
+        if not nur or an in nur:
+            von_main(ks, an)
+            print(f"max_kaesemann {an}: wie auf main")
+    if not nur or "kapsel_einsteigen" in nur or "kapsel_aussteigen" in nur:
+        bilder, ein, aus = kapsel()
+        ks_bilder = [kaesemann(c, auge_weiss(c)) for c in bilder]
+        for an, folge in (("kapsel_einsteigen", ein), ("kapsel_aussteigen", aus)):
+            ersetzen(mx, an, bilder, folge, MS)
+            ersetzen(ks, an, ks_bilder, folge, MS)
+            print(f"{an}: {len(bilder)} Bilder aus der Hocke (Runde 4), {len(folge) * MS} ms")
     if not nur or "aufrappeln" in nur:
         st = np.asarray(Image.open(AUFRAPPELN).convert("RGBA"))
         ersetzen(mx, "aufrappeln", [st[:, i * W:(i + 1) * W] for i in range(st.shape[1] // W)], range(st.shape[1] // W),
