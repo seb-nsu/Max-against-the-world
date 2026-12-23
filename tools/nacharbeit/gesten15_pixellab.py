@@ -352,8 +352,10 @@ def bauen(fid, an):
             t = idx[(p, q)][::-1]
         elif (fid, an, q, p) in ERSATZ:
             t = idx[ERSATZ[(fid, an, q, p)]][::-1]
-        folge += t
-        halt = n if n <= 2 else max(2, n - len(t))
+        folge += [i for i in t for _ in range(SCHRITTE_JE_BILD.get((fid, an), 1))]
+        # 23.12.: Sebastian fand die Gesten zu kurz. Sie laufen meist „mit“ einer Sprechzeile (2–4 s); die
+        # Gestenpose stand nur 0,6 s und war vor dem Satz vorbei. Gestenposen jetzt mindestens HALT_MIN Schritte.
+        halt = n if p == 0 else max(n, HALT_MIN)
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
@@ -363,7 +365,84 @@ def bauen(fid, an):
     return neu, folge
 
 
+HALT_MIN = 12   # Schritte, die eine gezeichnete Gestenpose (nicht der Stand) mindestens steht (12 × 120 ms ≈ 1,4 s)
+SCHRITTE_JE_BILD = {   # (fid, anim): jedes Zwischenbild so viele Schritte zeigen
+    ("opa", "batterie_einlegen"): 2,   # nur zwei Zwischenbilder, der Griff zum Gerät war mit 0,24 s ein Ruck
+}
+OPA_STAND_BASIS = "9bd1e1f4"   # PR 150 mit Opas Stand-Socke (nur hinteres Bein); daraus rechnet opa_socken_stand()
+OPA_HOSE = ((232, 183, 150), (194, 133, 105))
+OPA_SOCKE, OPA_SOCKE_SCHATTEN, OPA_LINIE = (255, 255, 255), (139, 155, 180), (24, 20, 37)
+
+
+def opa_socken_stand():
+    """Sebastian 23.12.: Im ersten Bild (Stand) hat Opa keine weißen Socken, in den gezeichneten Gestenposen und den
+    PixelLab-Bildern schon. Im Stand war nur am hinteren Bein ein 3 × 4 px großer Fleck. Am vorderen Bein werden die
+    untersten drei Hosenzeilen über dem Pantoffel (Spalten 100–116) weiß, darüber Hosensaum, linke Kante im Schatten.
+    Übertragen auf alle Opa-Bilder, deren Füße an derselben Stelle wie im Stand aussehen (wie nr_93110 in
+    stufe_c_gifs3.py); Gang und Suchen haben eigene Socken."""
+    roh = subprocess.run(["git", "-C", str(R), "show", f"{OPA_STAND_BASIS}:game/grafik/figuren/opa.png"],
+                         capture_output=True, check=True).stdout
+    import io
+    alt = np.asarray(Image.open(io.BytesIO(roh)).convert("RGBA"))
+    b = Bogen("opa")
+    k0 = b.anim("idle")["von"]
+    st = alt[(k0 // b.sp) * b.H:(k0 // b.sp + 1) * b.H, (k0 % b.sp) * b.W:(k0 % b.sp + 1) * b.W]
+    neu = st.copy()
+
+    def hose(p):
+        return p[3] > 0 and any((p[:3] == h).all() for h in OPA_HOSE)
+    for x in range(100, 117):
+        col = [y for y in range(185, 203) if hose(st[y, x])]
+        if not col or max(col) < 194:
+            continue
+        u = max(col)
+        for y in range(u - 2, u + 1):
+            if hose(st[y, x]):
+                neu[y, x, :3] = OPA_SOCKE
+        if hose(st[u - 3, x]):
+            neu[u - 3, x, :3] = OPA_LINIE
+    w = (neu[..., :3] == OPA_SOCKE).all(-1) & ~(st[..., :3] == OPA_SOCKE).all(-1)
+    neu[w & ~np.roll(w, 1, axis=1), :3] = OPA_SOCKE_SCHATTEN
+    muster = {(int(y), int(x)): neu[y, x, :3].copy() for y, x in zip(*np.nonzero((neu != st).any(-1)))}
+    fertig = set()
+    for an in ("walk", "suchen", "walk_alt"):   # walk_alt: alter Gang, eigene Füße
+        a = b.anim(an)
+        fertig |= set(range(a["von"], a["von"] + a["bilder"]))
+    alle = set()
+    for a in b.d["animationen"].values():
+        alle |= set(range(a["von"], a["von"] + a["bilder"]))
+    fy, fx = np.mgrid[186:202, 95:125]
+    fy, fx = fy.ravel(), fx.ravel()
+    sel = st[fy, fx, 3] > 0
+    fy, fx = fy[sel], fx[sel]
+    zahl = 0
+    for k in sorted(alle - fertig):
+        x0, y0 = (k % b.sp) * b.W, (k // b.sp) * b.H
+        c = b.im[y0:y0 + b.H, x0:x0 + b.W]
+        ca = c   # wiederholbar: schon gesetzte Sockenpixel gleichen dem Stand nicht mehr und bleiben
+        best = (0, 0, 0)
+        for dy in range(-4, 5):
+            for dx in range(-30, 31):
+                ys, xs = fy + dy, fx + dx
+                ok = (xs >= 0) & (xs < b.W) & (ys >= 0) & (ys < b.H)
+                n = int((ca[ys[ok], xs[ok]] == st[fy[ok], fx[ok]]).all(-1).sum())
+                if n > best[0]:
+                    best = (n, dy, dx)
+        n, dy, dx = best
+        if n < 0.85 * len(fy):
+            continue
+        for (y, x), f in muster.items():
+            yy, xx = y + dy, x + dx
+            if 0 <= xx < b.W and 0 <= yy < b.H and (c[yy, xx] == st[y, x]).all():
+                c[yy, xx, :3] = f
+        zahl += 1
+    b.speichern()
+    print(f"opa: Socke am vorderen Bein in {zahl} Bildern mit Stand-Füßen")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) < 2 or "opa" in sys.argv[1:]:
+        opa_socken_stand()
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
