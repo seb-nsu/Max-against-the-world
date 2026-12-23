@@ -5,9 +5,11 @@ Sebastians vier GIFs geben Ablauf und Takt vor. Die Bilder kommen von PixelLab (
 Pulli auf und ließ die Falten weg, darum stehen hier die gezeichneten Posen an den festen Stellen:
 - tasche: Hände in die Bauchtasche (alte Pose 2 mit Schuhen und Farben des Standbilds), wühlen, leere Hand ansehen.
 - sneaker: Posen aus PR 149 (richtiger Pixel auf dem Kopf), Jeans blau wie im Stand, beide Schuhe rot. „landung“ zeigt
-  dasselbe Sitzbild, sonst springt die Hosenfarbe beim Übergang.
-- wenden: Stand, Vorderansicht, gespiegelter Stand, mit echten Schritten dazwischen.
+  dasselbe Sitzbild, sonst springt die Hosenfarbe beim Übergang. Er zieht den hinteren Schuh aus und denselben an.
+- wenden: Stand, Vorderansicht, gespiegelter Stand, mit echten Schritten dazwischen. Die Vorderansicht hat hängende
+  Arme (von Hand gezeichnet), die Hände gehen beim Drehen nicht mehr in die Tasche.
 - werfen: die grüne Bananenschale (Bild aus dem Inventar) statt der gelben Kugel; sie fliegt nach dem Loslassen weg.
+Köpfe, Käsemaske und Schuhe von tasche und werfen kommen aus dem Standbild (gif22_kopf_schuhe.py).
 
 Die vier Animationen werden vollständig ersetzt, das Skript ist wiederholbar und hängt nicht am alten Inhalt.
 Nach einem Merge anderer Max-PRs: deren max.png/max_kaesemann.png übernehmen, dieses Skript neu laufen lassen.
@@ -26,6 +28,7 @@ from scipy import ndimage
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
 import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg)
+from gif22_kopf_schuhe import nachbessern  # noqa: E402
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 SCHALE = R / "game/grafik/gegenstaende/bananenschale_stinkbombe.png"
@@ -54,18 +57,18 @@ ABLAUF = {   # (Teil, Bild ab 0, Schritte); „posen“ sind gezeichnet, der Res
         ("hand", 1, 1), ("01", 2, 1), ("01", 1, 1), ("01", 0, 1), ("posen", 0, 1),
     ]),
     ("max", "sneaker"): (110, [
-        ("posen", 0, 1), ("12", 0, 1), ("12", 1, 1), ("12", 2, 1), ("posen", 1, 1),
-        ("23", 0, 1), ("23", 1, 1), ("23", 2, 1), ("23", 1, 1), ("23", 2, 1), ("23", 3, 1),   # ziehen
+        ("posen", 0, 1), ("14", 0, 1), ("14", 1, 1), ("14", 2, 1), ("14", 3, 1),
+        ("23", 1, 1), ("23", 2, 1), ("23", 1, 1), ("23", 2, 1), ("23", 3, 1),   # ziehen
         ("23", 5, 1), ("23", 6, 1), ("23", 7, 1), ("posen", 2, 2),
         ("33", 0, 1), ("33", 1, 1), ("33", 2, 1), ("33", 3, 1), ("33", 4, 1), ("33", 5, 1), ("33", 6, 2),   # Sand
-        ("23", 7, 1), ("23", 6, 1), ("23", 5, 1), ("posen", 1, 1),   # wieder anziehen
-        ("25", 0, 1), ("25", 1, 1), ("25", 2, 1), ("25", 3, 1), ("25", 4, 1), ("25", 5, 1), ("25", 6, 1),
+        ("23", 7, 1), ("23", 6, 1), ("23", 5, 1), ("23", 3, 1), ("23", 2, 1), ("23", 3, 1),   # denselben wieder an
+        ("36", 0, 1), ("36", 1, 1), ("36", 2, 1), ("36", 3, 1), ("25", 1, 1), ("25", 2, 1), ("25", 3, 1), ("25", 4, 1), ("25", 5, 1), ("25", 6, 1),
         ("posen", 4, 1),
         ("51", 0, 1), ("51", 1, 1), ("51", 2, 1), ("51", 3, 1), ("51", 4, 1), ("posen", 0, 1),
     ]),
-    ("max", "wenden"): (70, [
-        ("posen", 0, 1), ("02", 1, 1), ("02", 2, 1), ("02", 3, 1), ("02", 4, 1), ("02", 5, 1), ("posen", 1, 1),
-        ("24", 0, 1), ("24", 1, 1), ("24", 2, 1), ("24", 3, 1), ("24", 4, 1), ("posen", 2, 1),
+    ("max", "wenden"): (80, [
+        ("posen", 0, 1), ("02", 0, 1), ("02", 1, 1), ("02", 2, 1), ("02", 3, 1), ("posen", 1, 1),
+        ("24", 0, 1), ("24", 1, 1), ("24", 2, 1), ("24", 3, 1), ("posen", 2, 1),
     ]),
     ("max_kaesemann", "werfen"): (90, [
         ("posen", 0, 1), ("01", 1, 1), ("01", 2, 1), ("01", 3, 1), ("01", 4, 1), ("01", 5, 1),
@@ -78,6 +81,13 @@ FLUG = {4: (302, 46, -30), 5: (334, 40, -110), 6: (362, 46, -190)}
 GROESSE_SCHALE = 0.58
 # Aufstehen nach dem Wurf (Teil „20“): ab Zeile y links von x gehört alles Pullifarbene zur Jeans
 HOSE = {0: [(150, 256)], 1: [(150, 256)], 2: [(150, 133)], 3: [(152, 118), (166, 256)]}
+
+# Pulliflecken auf der Jeans und umgekehrt in der Drehung: Zeilen, Spalten, falsche und richtige Farbe
+DREHUNG = {
+    ("02", 0): [(143, 160, 59, 68, JEANS, PULLI)], ("02", 1): [(143, 158, 55, 65, JEANS, PULLI)],
+    ("24", 0): [(141, 168, 54, 74, PULLI, JEANS)], ("24", 1): [(141, 165, 56, 72, PULLI, JEANS)],
+    ("24", 2): [(141, 168, 48, 64, PULLI, JEANS)],
+}
 
 
 def streifen(fid, an, teil):
@@ -128,18 +138,6 @@ def ohne_schale(c, i):
     return c
 
 
-def augen_dunkel(c):
-    """PixelLab malte die Augen in der Drehung haarbraun (wie geschlossen): einzelne braune Striche im Gesicht dunkel."""
-    braun = (c[..., 3] > 0) & np.all(c[..., :3] == HAAR, axis=-1)
-    lab, n = ndimage.label(braun, structure=np.ones((3, 3), bool))
-    zahl = ndimage.sum(braun, lab, range(1, n + 1))
-    for k in range(1, n + 1):
-        ys, _ = np.nonzero(lab == k)
-        if zahl[k - 1] < 40 and 36 <= ys.min() and ys.max() <= 60:
-            c[lab == k, :3] = UMRISS
-    return c
-
-
 def sneaker_putzen(c, teil, i, sitz):
     """Beim Ausschütten bleibt der Unterkörper der von Pose 3 (PixelLab streute Ringe und Punkte um die Füße), der
     dunkle Schweif über dem rieselnden Sand wird Sand. Krümel beim Händeabklopfen: nur sandfarbene behalten."""
@@ -150,6 +148,9 @@ def sneaker_putzen(c, teil, i, sitz):
             spalte = c[y0:y1, 119:122]
             spalte[(spalte[..., 3] > 0) & (spalte[..., :3].sum(-1) < 200)] = HAUT + (255,)
     lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3), bool))
+    if teil in ("14", "36"):   # lose Striche um den Kater
+        c[lab != np.bincount(lab[lab > 0]).argmax()] = 0
+        n = 0
     for k in range(1, n + 1):
         m = lab == k
         if m.sum() < 14:
@@ -165,6 +166,11 @@ def drehung_putzen(c, teil, i):
     m = np.zeros(c.shape[:2], bool)
     m[180:197] = True
     c[m & np.all(c[..., :3] == PULLI, axis=-1) & (c[..., 3] > 0), :3] = AUFSCHLAG
+    oben = c[:180]
+    oben[np.all(oben[..., :3] == ROT, axis=-1) & (oben[..., 3] > 0)] = HAUT + (255,)
+    for y0, y1, x0, x1, alt, neu in DREHUNG.get((teil, i), []):
+        feld = c[y0:y1, x0:x1]
+        feld[np.all(feld[..., :3] == alt, axis=-1) & (feld[..., 3] > 0), :3] = neu
     return c
 
 
@@ -211,8 +217,6 @@ def bilder(fid, an, W, H):
             c = auf_palette(teile[teil][i], pal)
             if an == "wenden":
                 c = drehung_putzen(c, teil, i)
-                if teil == "02" or (teil, i) == ("posen", 1):
-                    c = augen_dunkel(c)
             if teil != "posen":
                 if an == "sneaker":
                     c = sneaker_putzen(c, teil, i, auf_palette(teile["posen"][2], pal))
@@ -235,7 +239,7 @@ def bilder(fid, an, W, H):
             idx[(teil, i)] = len(aus)
             aus.append(z)
         folge += [idx[(teil, i)]] * n
-    return aus, folge
+    return nachbessern(an, aus), folge
 
 
 class Bogen(sc.Bogen):

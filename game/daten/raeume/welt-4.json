@@ -4926,10 +4926,10 @@
     {
      "art": "ausschnitt",
      "rect": [
-      612,
-      86,
-      90,
-      82
+      618,
+      122,
+      72,
+      66
      ],
      "bewegung": "brummen",
      "pause": [
@@ -4995,10 +4995,10 @@
      "script_name": "Werbepause",
      "name_key": "UI_OBJ_WERBEPAUSE",
      "rect": [
-      570,
-      90,
-      150,
-      165
+      572,
+      125,
+      138,
+      130
      ],
      "gehe": [
       640,
@@ -5271,10 +5271,10 @@
      "script_name": "Regiestuhl",
      "name_key": "UI_OBJ_REGIESTUHL",
      "rect": [
-      355,
-      165,
-      115,
-      150
+      366,
+      202,
+      93,
+      119
      ],
      "gehe": [
       420,
@@ -5335,10 +5335,10 @@
      "script_name": "Klappe",
      "name_key": "UI_OBJ_KLAPPE",
      "rect": [
-      460,
-      280,
-      55,
-      55
+      434,
+      270,
+      48,
+      54
      ],
      "gehe": [
       480,

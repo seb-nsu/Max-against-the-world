@@ -374,7 +374,7 @@ werbespot_set:
   tiefe: 0.85
   laufbereich: [[230, 286], [1050, 286], [1272, 300], [1272, 356], [8, 356], [8, 320]]
   effekte:
-    - {art: ausschnitt, rect: [612, 86, 90, 82], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
+    - {art: ausschnitt, rect: [618, 122, 72, 66], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
     - {art: flackern, pos: [190, 128], r: [9, 7], farbe: "#ff3030"}   # 9.12.: rotes Aufnahmelicht an der Kamera
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
@@ -391,7 +391,7 @@ werbespot_set:
     wonder_wilma: [980, 330]
     dr_werbepause: [760, 310]
   hotspots:
-    werbepause: {rect: [570, 90, 150, 165], gehe: [640, 320]}
+    werbepause: {rect: [572, 125, 138, 130], gehe: [640, 320]}
     comic_panels: {rect: [740, 320, 230, 25], gehe: [850, 330]}
     panel_schurke_lacht: {rect: [742, 322, 50, 20], gehe: [760, 330]}
     panel_held_springt: {rect: [796, 322, 52, 20], gehe: [820, 330]}
@@ -399,9 +399,9 @@ werbespot_set:
     panel_schurke_im_kaese: {rect: [906, 322, 60, 20], gehe: [930, 330]}
     produktpodest: {rect: [555, 255, 170, 50], gehe: [640, 320]}
     kamera: {rect: [45, 25, 215, 200], gehe: [240, 320]}
-    regiestuhl: {rect: [355, 165, 115, 150], gehe: [420, 320]}
+    regiestuhl: {rect: [366, 202, 93, 119], gehe: [420, 320]}
     plastikpalme: {rect: [1080, 80, 140, 250], gehe: [1080, 330]}
-    klappe: {rect: [460, 280, 55, 55], gehe: [480, 330]}
+    klappe: {rect: [434, 270, 48, 54], gehe: [480, 330]}
     hintergrund: {rect: [260, 40, 280, 90], gehe: [400, 320]}
     autoplay_countdown: {rect: [1180, 20, 60, 30], gehe: [1150, 330]}
   props:
