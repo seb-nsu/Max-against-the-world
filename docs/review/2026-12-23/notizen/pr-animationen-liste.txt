@@ -1,4 +1,4 @@
-=== PR 148
+=== PR 148 (030ab34a)
 archimedes
   ZELLE [124, 198] -> [168, 204]
   GEÄNDERT kopf_kratzen: Folge 23 -> 18 Bilder, Zellen 2 -> 14, ms 120 -> 100
@@ -29,16 +29,16 @@ hofkater
 modell_0815
   ZELLE [166, 230] -> [294, 230]
   GEÄNDERT wischen: Folge 4 -> 22 Bilder, Zellen 3 -> 16, ms 160 -> 100
-=== PR 149
+=== PR 149 (9cc6176e)
 kalle
   ZELLE [139, 212] -> [219, 212]
   GEÄNDERT entsetzt: Folge 15 -> 28 Bilder, Zellen 3 -> 18, ms 120 -> 80
 max
-  GEÄNDERT vom_sofa_aufstehen: Folge 17 -> 24 Bilder, Zellen 10 -> 24, ms 120 -> 100
+  GEÄNDERT vom_sofa_aufstehen: Folge 17 -> 15 Bilder, Zellen 10 -> 15, ms 120 -> 110
   GEÄNDERT gehen_hinten: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 60 -> 65
   GEÄNDERT gehen_vorn: Folge 8 -> 13 Bilder, Zellen 8 -> 13, ms 120 -> 75
   GEÄNDERT lichtroehre_schwingen: Folge 18 -> 26 Bilder, Zellen 5 -> 26, ms 110 -> 90
-  GEÄNDERT gezogen: Folge 9 -> 15 Bilder, Zellen 4 -> 15, ms 110 -> 60
+  GEÄNDERT gezogen: Folge 9 -> 14 Bilder, Zellen 4 -> 14, ms 110 -> 60
   GEÄNDERT landung: Folge 1 -> 1 Bilder, Zellen 2 -> 2, ms 200 -> 200
   GEÄNDERT aufrappeln: Folge 8 -> 9 Bilder, Zellen 3 -> 9, ms 120 -> 110
   GEÄNDERT sneaker: Folge 28 -> 28 Bilder, Zellen 6 -> 6, ms 130 -> 130
@@ -70,7 +70,7 @@ morphaeus
   GEÄNDERT schulterzucken: Folge 16 -> 16 Bilder, Zellen 3 -> 3, ms 120 -> 120
   GEÄNDERT ruhe_gemalt: Folge 2 -> 2 Bilder, Zellen 2 -> 2, ms 320 -> 320
   GEÄNDERT reden_pose: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 140 -> 140
-=== PR 150
+=== PR 150 (941731d0)
 aegypter
   ZELLE [98, 191] -> [130, 191]
   GEÄNDERT schulterzucken: Folge 17 -> 39 Bilder, Zellen 2 -> 15, ms 120 -> 70
@@ -102,28 +102,31 @@ opa
   GEÄNDERT ruhe_gemalt: Folge 8 -> 8 Bilder, Zellen 8 -> 8, ms 170 -> 170
   GEÄNDERT reden_pose: Folge 9 -> 9 Bilder, Zellen 9 -> 9, ms 140 -> 140
 pixel
-  GEÄNDERT ohrfeige: Folge 12 -> 27 Bilder, Zellen 5 -> 27, ms 110 -> 75
+  GEÄNDERT ohrfeige: Folge 12 -> 18 Bilder, Zellen 5 -> 17, ms 110 -> 90
   GEÄNDERT hebel: Folge 9 -> 51 Bilder, Zellen 2 -> 18, ms 120 -> 70
-  GEÄNDERT kriechen: Folge 4 -> 22 Bilder, Zellen 4 -> 22, ms 140 -> 70
-  GEÄNDERT drehbuch_stibitzen: Folge 9 -> 30 Bilder, Zellen 2 -> 30, ms 110 -> 90
-  GEÄNDERT hoodie_ziehen: Folge 9 -> 38 Bilder, Zellen 3 -> 30, ms 110 -> 90
+  GEÄNDERT kriechen: Folge 4 -> 16 Bilder, Zellen 4 -> 16, ms 140 -> 90
+  GEÄNDERT drehbuch_stibitzen: Folge 9 -> 15 Bilder, Zellen 2 -> 15, ms 110 -> 140
+  GEÄNDERT hoodie_ziehen: Folge 9 -> 23 Bilder, Zellen 3 -> 15, ms 110 -> 140
 wonder_wilma
   GEÄNDERT joggen: Folge 7 -> 20 Bilder, Zellen 2 -> 10, ms 160 -> 80
 xxl_ziege
-  ZELLE [346, 244] -> [358, 244]
-  GEÄNDERT gehen: Folge 16 -> 22 Bilder, Zellen 16 -> 22, ms 75 -> 55
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
+  GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 110 -> 110
+  GEÄNDERT gehen: Folge 16 -> 16 Bilder, Zellen 16 -> 16, ms 75 -> 60
 zappmann
   GEÄNDERT hinsetzen: Folge 13 -> 16 Bilder, Zellen 5 -> 16, ms 130 -> 110
-=== PR 151
+=== PR 151 (50fa062c)
 archimedes
-  GEÄNDERT zirkel: Folge 39 -> 21 Bilder, Zellen 4 -> 14, ms 120 -> 140
+  GEÄNDERT zirkel: Folge 39 -> 22 Bilder, Zellen 4 -> 19, ms 120 -> 140
 beamter_2
-  GEÄNDERT stempeln: Folge 37 -> 14 Bilder, Zellen 5 -> 14, ms 120 -> 140
+  GEÄNDERT stempeln: Folge 37 -> 7 Bilder, Zellen 5 -> 7, ms 120 -> 140
 deckert
   GEÄNDERT seitschritt: Folge 8 -> 12 Bilder, Zellen 2 -> 12, ms 120 -> 140
 dr_werbepause
   GEÄNDERT handy_nehmen: Folge 13 -> 20 Bilder, Zellen 3 -> 8, ms 110 -> 110
   GEÄNDERT gestank_flucht: Folge 10 -> 9 Bilder, Zellen 3 -> 7, ms 100 -> 110
+  GEÄNDERT rennen: Folge 4 -> 12 Bilder, Zellen 8 -> 12, ms 150 -> 76
 erzaehler
   GEÄNDERT drehbuch_zurueck: Folge 10 -> 8 Bilder, Zellen 3 -> 8, ms 130 -> 130
 faehrmann
@@ -135,19 +138,36 @@ gerd_glueck
   ZELLE [158, 203] -> [158, 209]
   GEÄNDERT rad_drehen: Folge 13 -> 11 Bilder, Zellen 3 -> 11, ms 120 -> 130
   GEÄNDERT praesentieren: Folge 13 -> 12 Bilder, Zellen 3 -> 10, ms 120 -> 130
-=== PR 152
+hermes
+  GEÄNDERT joggen: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 75 -> 88
+maklerin
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 80 -> 51
+moderwort
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 70 -> 78
+mutter
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 95 -> 75
+sitcom_vater
+  GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 73 -> 69
+  GEÄNDERT walk_leer: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 73 -> 69
+stabmacher
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 58 -> 39
+waldemar
+  GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 45 -> 67
+zeldina
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 60 -> 61
+=== PR 152 (ce16714b)
 alwin
-  GEÄNDERT walk: Folge 8 -> 11 Bilder, Zellen 8 -> 11, ms 45 -> 45
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 45 -> 33
 faehrmann
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 95 -> 72
 goblin_2
-  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 35 -> 37
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 35 -> 44
 gollo
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 55 -> 45
 grimmzahn
-  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 45 -> 48
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 45 -> 50
 humbert
-  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 60 -> 60
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 60 -> 44
 kommissar
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 100 -> 62
 rotkaeppchen
@@ -156,7 +176,7 @@ toadi
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 75 -> 50
 zeldina_finale
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 100 -> 78
-=== PR 153
+=== PR 153 (15347021)
 dr_werbepause
   GEÄNDERT rennen: Folge 4 -> 12 Bilder, Zellen 8 -> 12, ms 150 -> 76
 hermes
@@ -171,12 +191,12 @@ sitcom_vater
   GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 73 -> 69
   GEÄNDERT walk_leer: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 73 -> 69
 stabmacher
-  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 58 -> 46
+  GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 58 -> 39
 waldemar
-  GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 45 -> 69
+  GEÄNDERT walk: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 45 -> 67
 zeldina
   GEÄNDERT walk: Folge 8 -> 12 Bilder, Zellen 8 -> 12, ms 60 -> 61
-=== PR 154
+=== PR 154 (77dd7540)
 archimedes
   GEÄNDERT gruebeln: Folge 27 -> 29 Bilder, Zellen 2 -> 6, ms 120 -> 120
 beamter_1
@@ -194,24 +214,34 @@ cicero
   GEÄNDERT armreif: Folge 27 -> 29 Bilder, Zellen 2 -> 6, ms 120 -> 120
   GEÄNDERT raeuspern: Folge 19 -> 22 Bilder, Zellen 2 -> 7, ms 120 -> 120
   GEÄNDERT toga_zupfen: Folge 33 -> 35 Bilder, Zellen 3 -> 15, ms 120 -> 120
-=== PR 155
+=== PR 155 (38a2cbfa)
 deckert
   GEÄNDERT stempeln: Folge 16 -> 23 Bilder, Zellen 3 -> 9, ms 120 -> 120
 dr_werbepause
   GEÄNDERT megafon: Folge 13 -> 18 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT aufkleber_polieren: Folge 8 -> 14 Bilder, Zellen 2 -> 6, ms 150 -> 150
+  GEÄNDERT aufkleber_polieren: Folge 8 -> 30 Bilder, Zellen 2 -> 13, ms 150 -> 150
 empfangsdame
   GEÄNDERT kaugummi: Folge 24 -> 24 Bilder, Zellen 4 -> 12, ms 140 -> 140
 erzaehler
   GEÄNDERT fluestern: Folge 9 -> 12 Bilder, Zellen 2 -> 5, ms 130 -> 130
 faecherwedler
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk_alt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
   GEÄNDERT arm_ausschuetteln: Folge 29 -> 38 Bilder, Zellen 4 -> 10, ms 120 -> 120
   GEÄNDERT bauch: Folge 23 -> 30 Bilder, Zellen 3 -> 7, ms 120 -> 120
+  GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
+  GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
 faehrmann
-  GEÄNDERT bart_kratzen: Folge 23 -> 28 Bilder, Zellen 3 -> 6, ms 120 -> 120
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk_alt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
+  GEÄNDERT bart_kratzen: Folge 23 -> 31 Bilder, Zellen 3 -> 9, ms 120 -> 120
   GEÄNDERT gaehnen: Folge 23 -> 34 Bilder, Zellen 3 -> 11, ms 120 -> 120
-  GEÄNDERT muenze: Folge 33 -> 40 Bilder, Zellen 4 -> 8, ms 120 -> 120
-=== PR 156
+  GEÄNDERT gaehnen_stab: Folge 43 -> 43 Bilder, Zellen 4 -> 4, ms 120 -> 120
+  GEÄNDERT muenze: Folge 33 -> 34 Bilder, Zellen 4 -> 8, ms 120 -> 120
+  GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
+  GEÄNDERT staken: Folge 18 -> 18 Bilder, Zellen 3 -> 3, ms 120 -> 120
+  GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+=== PR 156 (49dad006)
 fbi_agent
   GEÄNDERT geraet: Folge 13 -> 18 Bilder, Zellen 3 -> 7, ms 120 -> 120
   GEÄNDERT lesen: Folge 20 -> 22 Bilder, Zellen 3 -> 4, ms 140 -> 140
@@ -223,9 +253,9 @@ gerd_glueck
   GEÄNDERT eigenwerbung: Folge 13 -> 15 Bilder, Zellen 3 -> 4, ms 120 -> 120
 hausmeister
   GEÄNDERT lesen: Folge 15 -> 22 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT verbeugen: Folge 15 -> 17 Bilder, Zellen 3 -> 5, ms 120 -> 120
+  GEÄNDERT verbeugen: Folge 15 -> 18 Bilder, Zellen 3 -> 6, ms 120 -> 120
   GEÄNDERT ofentuer_halten: Folge 16 -> 22 Bilder, Zellen 3 -> 10, ms 160 -> 160
-=== PR 157
+=== PR 157 (6e5ba271)
 hieron
   GEÄNDERT bart_streichen: Folge 23 -> 25 Bilder, Zellen 3 -> 7, ms 120 -> 120
 huhn
@@ -238,8 +268,8 @@ klon
   GEÄNDERT umsehen: Folge 22 -> 24 Bilder, Zellen 2 -> 5, ms 120 -> 120
 kommissar
   GEÄNDERT seufzen: Folge 12 -> 20 Bilder, Zellen 3 -> 7, ms 140 -> 140
-  GEÄNDERT taste_geben: Folge 12 -> 18 Bilder, Zellen 3 -> 13, ms 120 -> 120
-=== PR 158
+  GEÄNDERT taste_geben: Folge 12 -> 19 Bilder, Zellen 3 -> 14, ms 120 -> 120
+=== PR 158 (528507b5)
 leonidas
   GEÄNDERT pfeife_drehen: Folge 23 -> 34 Bilder, Zellen 3 -> 11, ms 120 -> 120
 loewe
@@ -247,57 +277,68 @@ loewe
 maklerin
   GEÄNDERT notieren: Folge 15 -> 18 Bilder, Zellen 4 -> 11, ms 140 -> 140
 max
-  GEÄNDERT code_sicht: Folge 11 -> 15 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT gedankentrick: Folge 15 -> 22 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT hexenschuss: Folge 16 -> 18 Bilder, Zellen 3 -> 5, ms 120 -> 120
-  GEÄNDERT hochhalten: Folge 15 -> 25 Bilder, Zellen 3 -> 10, ms 120 -> 120
-  GEÄNDERT erstarren: Folge 20 -> 22 Bilder, Zellen 2 -> 4, ms 120 -> 120
-  GEÄNDERT hinknien_tasse: Folge 11 -> 16 Bilder, Zellen 4 -> 8, ms 110 -> 110
-  GEÄNDERT kaugummi: Folge 33 -> 48 Bilder, Zellen 4 -> 15, ms 130 -> 130
-  GEÄNDERT kopf_schuetteln: Folge 13 -> 24 Bilder, Zellen 3 -> 10, ms 120 -> 120
-  GEÄNDERT haende_ansehen: Folge 13 -> 21 Bilder, Zellen 3 -> 7, ms 130 -> 130
-=== PR 159
-max
-  GEÄNDERT regen_wischen: Folge 16 -> 20 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT ruecken_halten: Folge 19 -> 24 Bilder, Zellen 3 -> 7, ms 130 -> 130
-  GEÄNDERT schlucken: Folge 12 -> 16 Bilder, Zellen 3 -> 11, ms 120 -> 120
-  GEÄNDERT stempel_ansehen: Folge 16 -> 27 Bilder, Zellen 3 -> 11, ms 120 -> 120
-  GEÄNDERT lichtroehre_heben: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT pastille: Folge 15 -> 22 Bilder, Zellen 3 -> 8, ms 120 -> 120
-  GEÄNDERT nudeln: Folge 19 -> 26 Bilder, Zellen 4 -> 8, ms 120 -> 120
-  GEÄNDERT mit_drachenei: Folge 2 -> 6 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT mit_kornsack: Folge 2 -> 6 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT mit_energiezelle: Folge 2 -> 4 Bilder, Zellen 2 -> 4, ms 120 -> 120
-=== PR 160
-max
-  GEÄNDERT handy: Folge 16 -> 22 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT kapsel_aussteigen: Folge 10 -> 13 Bilder, Zellen 4 -> 8, ms 120 -> 120
-  GEÄNDERT kapsel_einsteigen: Folge 9 -> 12 Bilder, Zellen 4 -> 8, ms 120 -> 120
-  GEÄNDERT portalgeraet: Folge 20 -> 20 Bilder, Zellen 3 -> 4, ms 110 -> 110
-  GEÄNDERT tippen: Folge 29 -> 32 Bilder, Zellen 3 -> 5, ms 120 -> 120
-  GEÄNDERT fernbedienung_druecken: Folge 9 -> 11 Bilder, Zellen 2 -> 4, ms 120 -> 120
-  GEÄNDERT fernbedienung_schuetteln: Folge 9 -> 11 Bilder, Zellen 4 -> 5, ms 110 -> 110
-  GEÄNDERT hinknien_dose: Folge 11 -> 17 Bilder, Zellen 4 -> 8, ms 110 -> 110
-  GEÄNDERT goldene_fernbedienung: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT code_sicht: Folge 11 -> 29 Bilder, Zellen 2 -> 13, ms 120 -> 80
+  GEÄNDERT gedankentrick: Folge 15 -> 42 Bilder, Zellen 3 -> 17, ms 120 -> 80
+  GEÄNDERT hexenschuss: Folge 16 -> 40 Bilder, Zellen 3 -> 16, ms 120 -> 80
+  GEÄNDERT hochhalten: Folge 15 -> 42 Bilder, Zellen 3 -> 18, ms 120 -> 80
+  GEÄNDERT erstarren: Folge 20 -> 35 Bilder, Zellen 2 -> 11, ms 120 -> 80
+  GEÄNDERT hinknien_tasse: Folge 11 -> 33 Bilder, Zellen 4 -> 12, ms 110 -> 80
+  GEÄNDERT kaugummi: Folge 33 -> 58 Bilder, Zellen 4 -> 15, ms 130 -> 80
+  GEÄNDERT kopf_schuetteln: Folge 13 -> 37 Bilder, Zellen 3 -> 15, ms 120 -> 80
+  GEÄNDERT haende_ansehen: Folge 13 -> 40 Bilder, Zellen 3 -> 13, ms 130 -> 80
 max_kaesemann
-  GEÄNDERT handy: Folge 16 -> 22 Bilder, Zellen 3 -> 7, ms 120 -> 120
+  GEÄNDERT code_sicht: Folge 11 -> 29 Bilder, Zellen 2 -> 13, ms 120 -> 80
+  GEÄNDERT gedankentrick: Folge 15 -> 42 Bilder, Zellen 3 -> 17, ms 120 -> 80
+  GEÄNDERT hexenschuss: Folge 16 -> 40 Bilder, Zellen 3 -> 16, ms 120 -> 80
+  GEÄNDERT hochhalten: Folge 15 -> 42 Bilder, Zellen 3 -> 18, ms 120 -> 80
+  GEÄNDERT erstarren: Folge 20 -> 35 Bilder, Zellen 2 -> 11, ms 120 -> 80
+  GEÄNDERT hinknien_tasse: Folge 11 -> 33 Bilder, Zellen 4 -> 12, ms 110 -> 80
+  GEÄNDERT kaugummi: Folge 33 -> 58 Bilder, Zellen 4 -> 15, ms 130 -> 80
+  GEÄNDERT kopf_schuetteln: Folge 13 -> 37 Bilder, Zellen 3 -> 15, ms 120 -> 80
+  GEÄNDERT haende_ansehen: Folge 13 -> 40 Bilder, Zellen 3 -> 13, ms 130 -> 80
+=== PR 159 (1ffc36c5)
+max
+  GEÄNDERT regen_wischen: Folge 16 -> 26 Bilder, Zellen 3 -> 12, ms 120 -> 80
+  GEÄNDERT ruecken_halten: Folge 19 -> 31 Bilder, Zellen 3 -> 13, ms 130 -> 80
+  GEÄNDERT schlucken: Folge 12 -> 17 Bilder, Zellen 3 -> 7, ms 120 -> 80
+  GEÄNDERT stempel_ansehen: Folge 16 -> 24 Bilder, Zellen 3 -> 14, ms 120 -> 80
+  GEÄNDERT lichtroehre_heben: Folge 9 -> 13 Bilder, Zellen 2 -> 7, ms 120 -> 80
+  GEÄNDERT pastille: Folge 15 -> 24 Bilder, Zellen 3 -> 11, ms 120 -> 80
+  GEÄNDERT nudeln: Folge 19 -> 26 Bilder, Zellen 4 -> 8, ms 120 -> 120
+  GEÄNDERT mit_drachenei: Folge 2 -> 6 Bilder, Zellen 2 -> 6, ms 120 -> 80
+  GEÄNDERT mit_kornsack: Folge 2 -> 6 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT mit_energiezelle: Folge 2 -> 6 Bilder, Zellen 2 -> 6, ms 120 -> 80
+=== PR 160 (b4d6789c)
+max
+  GEÄNDERT handy: Folge 16 -> 27 Bilder, Zellen 3 -> 17, ms 120 -> 80
   GEÄNDERT kapsel_aussteigen: Folge 10 -> 13 Bilder, Zellen 4 -> 8, ms 120 -> 120
   GEÄNDERT kapsel_einsteigen: Folge 9 -> 12 Bilder, Zellen 4 -> 8, ms 120 -> 120
-  GEÄNDERT portalgeraet: Folge 20 -> 20 Bilder, Zellen 3 -> 4, ms 110 -> 110
-  GEÄNDERT tippen: Folge 29 -> 32 Bilder, Zellen 3 -> 5, ms 120 -> 120
-  GEÄNDERT fernbedienung_druecken: Folge 9 -> 11 Bilder, Zellen 2 -> 4, ms 120 -> 120
+  GEÄNDERT portalgeraet: Folge 20 -> 27 Bilder, Zellen 3 -> 13, ms 110 -> 80
+  GEÄNDERT tippen: Folge 29 -> 40 Bilder, Zellen 3 -> 27, ms 120 -> 80
+  GEÄNDERT fernbedienung_druecken: Folge 9 -> 15 Bilder, Zellen 2 -> 11, ms 120 -> 80
   GEÄNDERT fernbedienung_schuetteln: Folge 9 -> 11 Bilder, Zellen 4 -> 5, ms 110 -> 110
   GEÄNDERT hinknien_dose: Folge 11 -> 17 Bilder, Zellen 4 -> 8, ms 110 -> 110
-  GEÄNDERT goldene_fernbedienung: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT aufrappeln: Folge 8 -> 8 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT heldenpose: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT erklaeren: Folge 14 -> 19 Bilder, Zellen 3 -> 14, ms 120 -> 120
-=== PR 161
+  GEÄNDERT goldene_fernbedienung: Folge 9 -> 14 Bilder, Zellen 2 -> 9, ms 120 -> 80
+  GEÄNDERT aufrappeln: Folge 8 -> 9 Bilder, Zellen 3 -> 9, ms 120 -> 110
+max_kaesemann
+  GEÄNDERT handy: Folge 16 -> 27 Bilder, Zellen 3 -> 17, ms 120 -> 80
+  GEÄNDERT kapsel_aussteigen: Folge 10 -> 13 Bilder, Zellen 4 -> 8, ms 120 -> 120
+  GEÄNDERT kapsel_einsteigen: Folge 9 -> 12 Bilder, Zellen 4 -> 8, ms 120 -> 120
+  GEÄNDERT portalgeraet: Folge 20 -> 27 Bilder, Zellen 3 -> 13, ms 110 -> 80
+  GEÄNDERT tippen: Folge 29 -> 40 Bilder, Zellen 3 -> 27, ms 120 -> 80
+  GEÄNDERT fernbedienung_druecken: Folge 9 -> 15 Bilder, Zellen 2 -> 11, ms 120 -> 80
+  GEÄNDERT fernbedienung_schuetteln: Folge 9 -> 11 Bilder, Zellen 4 -> 5, ms 110 -> 110
+  GEÄNDERT hinknien_dose: Folge 11 -> 17 Bilder, Zellen 4 -> 8, ms 110 -> 110
+  GEÄNDERT goldene_fernbedienung: Folge 9 -> 14 Bilder, Zellen 2 -> 9, ms 120 -> 80
+  GEÄNDERT aufrappeln: Folge 8 -> 9 Bilder, Zellen 3 -> 9, ms 120 -> 110
+  GEÄNDERT heldenpose: Folge 9 -> 14 Bilder, Zellen 2 -> 9, ms 120 -> 80
+  GEÄNDERT erklaeren: Folge 14 -> 22 Bilder, Zellen 3 -> 12, ms 120 -> 80
+=== PR 161 (19e08467)
 max_kaesemann
   GEÄNDERT tasche: Folge 15 -> 27 Bilder, Zellen 3 -> 11, ms 120 -> 120
 modell_0815
   GEÄNDERT lesen: Folge 15 -> 20 Bilder, Zellen 3 -> 6, ms 120 -> 120
-  GEÄNDERT verbeugen: Folge 15 -> 21 Bilder, Zellen 3 -> 8, ms 120 -> 120
+  GEÄNDERT verbeugen: Folge 15 -> 25 Bilder, Zellen 3 -> 10, ms 120 -> 120
 moderwort_kochloeffel
   GEÄNDERT zaubern: Folge 14 -> 17 Bilder, Zellen 2 -> 6, ms 120 -> 120
 morphaeus
@@ -309,7 +350,7 @@ mutter
 nebet
   GEÄNDERT abschmecken: Folge 23 -> 28 Bilder, Zellen 3 -> 7, ms 120 -> 120
   GEÄNDERT probieren: Folge 23 -> 26 Bilder, Zellen 3 -> 6, ms 120 -> 120
-=== PR 162
+=== PR 162 (a7182763)
 aegypter
   ZELLE [98, 191] -> [130, 191]
   GEÄNDERT schulterzucken: Folge 17 -> 39 Bilder, Zellen 2 -> 15, ms 120 -> 70
@@ -317,9 +358,9 @@ oma
   GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 368 -> 368
   GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
   GEÄNDERT walk: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 120 -> 75
-  GEÄNDERT haende_huefte: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT keks_beissen: Folge 14 -> 16 Bilder, Zellen 3 -> 11, ms 130 -> 130
-  GEÄNDERT gabel: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT haende_huefte: Folge 9 -> 22 Bilder, Zellen 2 -> 5, ms 120 -> 120
+  GEÄNDERT keks_beissen: Folge 14 -> 36 Bilder, Zellen 3 -> 11, ms 130 -> 130
+  GEÄNDERT gabel: Folge 9 -> 24 Bilder, Zellen 2 -> 6, ms 120 -> 120
   GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 368 -> 368
   GEÄNDERT reden_pose: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 148 -> 148
 opa
@@ -332,19 +373,19 @@ opa
   GEÄNDERT kopf_kratzen: Folge 15 -> 15 Bilder, Zellen 8 -> 8, ms 100 -> 100
   GEÄNDERT panik: Folge 12 -> 12 Bilder, Zellen 12 -> 12, ms 80 -> 80
   GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
-  GEÄNDERT ei_einsetzen: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT batterie_einlegen: Folge 9 -> 11 Bilder, Zellen 2 -> 4, ms 120 -> 120
+  GEÄNDERT ei_einsetzen: Folge 9 -> 24 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT batterie_einlegen: Folge 9 -> 24 Bilder, Zellen 2 -> 4, ms 120 -> 120
   GEÄNDERT fernbedienung_zielen: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
   GEÄNDERT suchen: Folge 12 -> 40 Bilder, Zellen 3 -> 26, ms 140 -> 80
   GEÄNDERT klein: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
-  GEÄNDERT zettel_reichen: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT dirigieren: Folge 9 -> 18 Bilder, Zellen 2 -> 8, ms 120 -> 120
-  GEÄNDERT mehl_lachen: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT zuendkapsel_hoch: Folge 9 -> 12 Bilder, Zellen 2 -> 5, ms 120 -> 120
+  GEÄNDERT zettel_reichen: Folge 9 -> 24 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT dirigieren: Folge 9 -> 28 Bilder, Zellen 2 -> 8, ms 120 -> 120
+  GEÄNDERT mehl_lachen: Folge 9 -> 24 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT zuendkapsel_hoch: Folge 9 -> 22 Bilder, Zellen 2 -> 5, ms 120 -> 120
   GEÄNDERT ruhe_gemalt: Folge 8 -> 8 Bilder, Zellen 8 -> 8, ms 170 -> 170
   GEÄNDERT reden_pose: Folge 9 -> 9 Bilder, Zellen 9 -> 9, ms 140 -> 140
 orakel_oma
-  GEÄNDERT haende_falten: Folge 30 -> 33 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT haende_falten: Folge 30 -> 38 Bilder, Zellen 2 -> 6, ms 120 -> 120
 pixel
   GEÄNDERT ohrfeige: Folge 12 -> 27 Bilder, Zellen 5 -> 27, ms 110 -> 75
   GEÄNDERT hebel: Folge 9 -> 51 Bilder, Zellen 2 -> 18, ms 120 -> 70
@@ -358,21 +399,21 @@ xxl_ziege
   GEÄNDERT gehen: Folge 16 -> 22 Bilder, Zellen 16 -> 22, ms 75 -> 55
 zappmann
   GEÄNDERT hinsetzen: Folge 13 -> 16 Bilder, Zellen 5 -> 16, ms 130 -> 110
-=== PR 163
+=== PR 163 (83358a68)
 philosoph
   GEÄNDERT bart_kratzen: Folge 21 -> 23 Bilder, Zellen 3 -> 7, ms 120 -> 120
   GEÄNDERT laterne_spaehen: Folge 23 -> 25 Bilder, Zellen 3 -> 7, ms 120 -> 120
 pixel
-  GEÄNDERT kabel: Folge 14 -> 20 Bilder, Zellen 3 -> 11, ms 120 -> 120
-  GEÄNDERT morse: Folge 15 -> 26 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT tasse: Folge 14 -> 25 Bilder, Zellen 4 -> 19, ms 120 -> 120
-  GEÄNDERT kerzengerade: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT heldenpose: Folge 9 -> 11 Bilder, Zellen 2 -> 4, ms 120 -> 120
+  GEÄNDERT kabel: Folge 14 -> 30 Bilder, Zellen 3 -> 17, ms 120 -> 120
+  GEÄNDERT morse: Folge 15 -> 20 Bilder, Zellen 3 -> 17, ms 120 -> 120
+  GEÄNDERT tasse: Folge 14 -> 26 Bilder, Zellen 4 -> 17, ms 120 -> 120
+  GEÄNDERT kerzengerade: Folge 9 -> 19 Bilder, Zellen 2 -> 8, ms 120 -> 120
+  GEÄNDERT heldenpose: Folge 9 -> 22 Bilder, Zellen 2 -> 9, ms 120 -> 120
   GEÄNDERT entsetzt: Folge 9 -> 14 Bilder, Zellen 2 -> 6, ms 120 -> 120
-  GEÄNDERT benommen: Folge 21 -> 29 Bilder, Zellen 4 -> 15, ms 120 -> 120
-=== PR 164
+  GEÄNDERT benommen: Folge 21 -> 20 Bilder, Zellen 4 -> 17, ms 120 -> 120
+=== PR 164 (968927cf)
 ramses
-  GEÄNDERT kopftuch: Folge 23 -> 24 Bilder, Zellen 2 -> 5, ms 120 -> 120
+  GEÄNDERT kopftuch: Folge 23 -> 25 Bilder, Zellen 2 -> 9, ms 120 -> 120
   GEÄNDERT zepter_wiegen: Folge 25 -> 29 Bilder, Zellen 3 -> 7, ms 120 -> 120
 rebell
   GEÄNDERT essen: Folge 16 -> 27 Bilder, Zellen 3 -> 11, ms 150 -> 150
@@ -380,22 +421,33 @@ schreiber
   GEÄNDERT schreiben: Folge 26 -> 40 Bilder, Zellen 4 -> 15, ms 120 -> 120
   GEÄNDERT stift_kauen: Folge 26 -> 41 Bilder, Zellen 4 -> 14, ms 120 -> 120
 sitcom_mutter
-  GEÄNDERT augen_verdrehen: Folge 13 -> 19 Bilder, Zellen 3 -> 6, ms 120 -> 120
-  GEÄNDERT lachen: Folge 13 -> 20 Bilder, Zellen 3 -> 8, ms 110 -> 110
+  GEÄNDERT augen_verdrehen: Folge 13 -> 15 Bilder, Zellen 3 -> 5, ms 120 -> 120
+  GEÄNDERT lachen: Folge 13 -> 21 Bilder, Zellen 3 -> 7, ms 110 -> 110
 sitcom_sohn
-  GEÄNDERT zeigen: Folge 12 -> 25 Bilder, Zellen 3 -> 11, ms 110 -> 110
-  GEÄNDERT arme_verschraenken: Folge 13 -> 21 Bilder, Zellen 3 -> 7, ms 120 -> 120
-  GEÄNDERT schulterzucken: Folge 13 -> 20 Bilder, Zellen 3 -> 7, ms 120 -> 120
-=== PR 165
+  GEÄNDERT zeigen: Folge 12 -> 18 Bilder, Zellen 3 -> 8, ms 110 -> 110
+  GEÄNDERT arme_verschraenken: Folge 13 -> 17 Bilder, Zellen 3 -> 6, ms 120 -> 120
+  GEÄNDERT schulterzucken: Folge 13 -> 15 Bilder, Zellen 3 -> 5, ms 120 -> 120
+=== PR 165 (8fb707fa)
 smaugi
   GEÄNDERT schniefen: Folge 19 -> 21 Bilder, Zellen 3 -> 5, ms 130 -> 130
 sobek_land
   GEÄNDERT gaehnen: Folge 18 -> 21 Bilder, Zellen 4 -> 8, ms 120 -> 120
 stabmacher
-  GEÄNDERT mustern: Folge 18 -> 24 Bilder, Zellen 3 -> 10, ms 140 -> 140
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk_alt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
+  GEÄNDERT walk: Folge 8 -> 8 Bilder, Zellen 8 -> 8, ms 58 -> 58
+  GEÄNDERT mustern: Folge 18 -> 25 Bilder, Zellen 3 -> 11, ms 140 -> 140
+  GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
+  GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT reden_pose: Folge 9 -> 9 Bilder, Zellen 9 -> 9, ms 140 -> 140
 steinmetz
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk_alt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
+  GEÄNDERT meisseln: Folge 6 -> 6 Bilder, Zellen 2 -> 2, ms 120 -> 120
+  GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
   GEÄNDERT staub_pusten: Folge 21 -> 21 Bilder, Zellen 2 -> 4, ms 120 -> 120
   GEÄNDERT stirn_wischen: Folge 21 -> 23 Bilder, Zellen 2 -> 6, ms 120 -> 120
+  GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
 strassenmusiker
   GEÄNDERT stimmen: Folge 23 -> 23 Bilder, Zellen 2 -> 4, ms 120 -> 120
 super_siegfried
@@ -403,7 +455,7 @@ super_siegfried
 tiro
   GEÄNDERT tafel_glaetten: Folge 33 -> 35 Bilder, Zellen 3 -> 15, ms 120 -> 120
   GEÄNDERT umsehen: Folge 19 -> 21 Bilder, Zellen 2 -> 6, ms 120 -> 120
-=== PR 166
+=== PR 166 (2f27b7e8)
 tourist
   GEÄNDERT stirn_wischen: Folge 21 -> 30 Bilder, Zellen 3 -> 10, ms 120 -> 120
 touristin
@@ -420,7 +472,7 @@ zappmann
 zauberbesen
   GEÄNDERT fegen: Folge 6 -> 14 Bilder, Zellen 3 -> 7, ms 130 -> 130
   GEÄNDERT haarspur: Folge 8 -> 11 Bilder, Zellen 3 -> 5, ms 110 -> 110
-=== PR 167
+=== PR 167 (87ff3b59)
 schwan
   ZELLE [164, 81] -> [192, 109]
   GEÄNDERT fauchen: Folge 18 -> 30 Bilder, Zellen 4 -> 28, ms 120 -> 80
@@ -445,7 +497,7 @@ zappmann
 zeldina
   ZELLE [188, 207] -> [188, 221]
   GEÄNDERT stab_fangen: Folge 16 -> 29 Bilder, Zellen 3 -> 19, ms 120 -> 70
-=== PR 168
+=== PR 168 (96a0fb7d)
 goblin_2
   ZELLE [88, 138] -> [96, 146]
   GEÄNDERT gaehnen: Folge 20 -> 29 Bilder, Zellen 4 -> 9, ms 120 -> 100
@@ -466,8 +518,14 @@ kommissar
   GEÄNDERT umsehen: Folge 12 -> 30 Bilder, Zellen 2 -> 10, ms 130 -> 100
   GEÄNDERT abfuehren: Folge 9 -> 13 Bilder, Zellen 2 -> 13, ms 120 -> 85
 leonidas
+  GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+  GEÄNDERT talk_alt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 150 -> 150
+  GEÄNDERT bruellen: Folge 48 -> 48 Bilder, Zellen 8 -> 8, ms 120 -> 120
   GEÄNDERT dehnen: Folge 25 -> 32 Bilder, Zellen 3 -> 8, ms 120 -> 100
-=== PR 169
+  GEÄNDERT pfeife_drehen: Folge 23 -> 23 Bilder, Zellen 3 -> 3, ms 120 -> 120
+  GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
+  GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 320 -> 320
+=== PR 169 (95e91079)
 pixel
   GEÄNDERT gehen_hinten: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 70 -> 37
   GEÄNDERT gezogen: Folge 9 -> 22 Bilder, Zellen 4 -> 14, ms 110 -> 50
@@ -487,7 +545,7 @@ schmiede_ziege
 schreiber
   ZELLE [116, 149] -> [140, 161]
   GEÄNDERT strecken_gaehnen: Folge 33 -> 36 Bilder, Zellen 3 -> 12, ms 120 -> 100
-=== PR 170
+=== PR 170 (8155a323)
 hyaene
   GEÄNDERT lachen: Folge 37 -> 57 Bilder, Zellen 5 -> 21, ms 120 -> 80
   NEU      lachen_sitzt: 88 Bilder der Folge, 21 Zellen, 80 ms, Schleife False
@@ -509,26 +567,27 @@ loewe_krone
   GEÄNDERT idle: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 310 -> 310
   GEÄNDERT talk: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 132 -> 132
 max
-  GEÄNDERT barfuss: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 73 -> 47
+  GEÄNDERT barfuss: Folge 8 -> 16 Bilder, Zellen 8 -> 16, ms 73 -> 44
   GEÄNDERT aufheben: Folge 13 -> 13 Bilder, Zellen 8 -> 11, ms 110 -> 110
   GEÄNDERT schulterzucken: Folge 11 -> 13 Bilder, Zellen 5 -> 5, ms 120 -> 100
   GEÄNDERT zeigen: Folge 17 -> 20 Bilder, Zellen 5 -> 6, ms 100 -> 80
-  GEÄNDERT hexenschuss_gehen: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 85 -> 78
+  GEÄNDERT hexenschuss_gehen: Folge 8 -> 16 Bilder, Zellen 8 -> 16, ms 85 -> 50
 max_kaesemann
-  GEÄNDERT barfuss: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 73 -> 47
+  GEÄNDERT barfuss: Folge 8 -> 16 Bilder, Zellen 8 -> 16, ms 73 -> 44
   GEÄNDERT aufheben: Folge 13 -> 13 Bilder, Zellen 8 -> 11, ms 110 -> 110
   GEÄNDERT schulterzucken: Folge 11 -> 13 Bilder, Zellen 5 -> 5, ms 120 -> 100
   GEÄNDERT zeigen: Folge 17 -> 20 Bilder, Zellen 5 -> 6, ms 100 -> 80
-  GEÄNDERT hexenschuss_gehen: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 85 -> 78
-=== PR 171
+  GEÄNDERT hexenschuss_gehen: Folge 8 -> 16 Bilder, Zellen 8 -> 16, ms 85 -> 50
+=== PR 171 (430a9d2e)
 max
   GEÄNDERT tasche: Folge 15 -> 28 Bilder, Zellen 3 -> 12, ms 120 -> 100
   GEÄNDERT landung: Folge 1 -> 1 Bilder, Zellen 2 -> 2, ms 200 -> 200
-  GEÄNDERT sneaker: Folge 28 -> 42 Bilder, Zellen 6 -> 33, ms 130 -> 110
-  GEÄNDERT wenden: Folge 6 -> 13 Bilder, Zellen 5 -> 13, ms 110 -> 70
+  GEÄNDERT aufrappeln: Folge 8 -> 8 Bilder, Zellen 3 -> 3, ms 120 -> 120
+  GEÄNDERT sneaker: Folge 28 -> 46 Bilder, Zellen 6 -> 35, ms 130 -> 110
+  GEÄNDERT wenden: Folge 6 -> 11 Bilder, Zellen 5 -> 11, ms 110 -> 80
 max_kaesemann
   GEÄNDERT werfen: Folge 16 -> 24 Bilder, Zellen 4 -> 19, ms 100 -> 90
-=== PR 172
+=== PR 172 (6601c775)
 aegypter
   ZELLE [98, 191] -> [130, 191]
   GEÄNDERT schulterzucken: Folge 17 -> 39 Bilder, Zellen 2 -> 15, ms 120 -> 70
@@ -541,8 +600,8 @@ oma
   GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
   GEÄNDERT walk: Folge 8 -> 15 Bilder, Zellen 8 -> 15, ms 120 -> 75
   GEÄNDERT arme_verschraenken: Folge 9 -> 21 Bilder, Zellen 2 -> 6, ms 120 -> 80
-  GEÄNDERT zeigefinger: Folge 9 -> 33 Bilder, Zellen 2 -> 14, ms 120 -> 75
-  GEÄNDERT kuchen_schneiden: Folge 9 -> 29 Bilder, Zellen 2 -> 11, ms 120 -> 80
+  GEÄNDERT zeigefinger: Folge 9 -> 35 Bilder, Zellen 2 -> 12, ms 120 -> 80
+  GEÄNDERT kuchen_schneiden: Folge 9 -> 34 Bilder, Zellen 2 -> 10, ms 120 -> 85
   GEÄNDERT ruhe_gemalt: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 368 -> 368
   GEÄNDERT reden_pose: Folge 4 -> 4 Bilder, Zellen 4 -> 4, ms 148 -> 148
 opa
@@ -557,9 +616,9 @@ opa
   GEÄNDERT talk: Folge 20 -> 20 Bilder, Zellen 6 -> 6, ms 110 -> 110
   GEÄNDERT ei_einsetzen: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
   GEÄNDERT batterie_einlegen: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
-  GEÄNDERT fernbedienung_zielen: Folge 9 -> 35 Bilder, Zellen 2 -> 15, ms 120 -> 75
+  GEÄNDERT fernbedienung_zielen: Folge 9 -> 32 Bilder, Zellen 2 -> 13, ms 120 -> 85
   GEÄNDERT suchen: Folge 12 -> 40 Bilder, Zellen 3 -> 26, ms 140 -> 80
-  GEÄNDERT klein: Folge 9 -> 28 Bilder, Zellen 2 -> 12, ms 120 -> 80
+  GEÄNDERT klein: Folge 9 -> 29 Bilder, Zellen 2 -> 9, ms 120 -> 90
   GEÄNDERT zettel_reichen: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
   GEÄNDERT dirigieren: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
   GEÄNDERT mehl_lachen: Folge 9 -> 9 Bilder, Zellen 2 -> 2, ms 120 -> 120
@@ -568,7 +627,7 @@ opa
   GEÄNDERT reden_pose: Folge 9 -> 9 Bilder, Zellen 9 -> 9, ms 140 -> 140
 orakel_oma
   ZELLE [143, 205] -> [175, 205]
-  GEÄNDERT kehren: Folge 30 -> 40 Bilder, Zellen 5 -> 30, ms 120 -> 90
+  GEÄNDERT kehren: Folge 30 -> 45 Bilder, Zellen 5 -> 37, ms 120 -> 90
 pixel
   GEÄNDERT fauchen: Folge 12 -> 31 Bilder, Zellen 5 -> 18, ms 120 -> 70
   GEÄNDERT ohrfeige: Folge 12 -> 27 Bilder, Zellen 5 -> 27, ms 110 -> 75

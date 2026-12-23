@@ -63,18 +63,20 @@ def _inhalt(im):
     return (k[0] - im.width // 2, im.height - k[3], im.crop(k).tobytes())
 
 
-def geaendert(ref):
+def geaendert_liste(ref):
+    """{blatt: [(art, animation, text)]} mit art NEU, GEÄNDERT oder ENTFERNT; "_zelle" trägt die Zellenänderung."""
     namen = subprocess.run(["git", "-C", REPO, "diff", "--name-only", f"{MAIN}...{ref}"],
                            capture_output=True, text=True).stdout.split()
     figuren = sorted({n.split("/")[-1].rsplit(".", 1)[0] for n in namen
                       if n.startswith(("game/daten/figuren/", "game/grafik/figuren/")) and n.endswith((".json", ".png"))})
+    aus = {}
     for f in figuren:
         alt, neu = daten(MAIN, f), daten(ref, f)
         if not neu:
             continue
         zeilen = []
         if alt and alt["bild"] != neu["bild"]:
-            zeilen.append(f"  ZELLE {alt['bild']} -> {neu['bild']}")
+            zeilen.append(("ZELLE", "_zelle", f"  ZELLE {alt['bild']} -> {neu['bild']}"))
         for name, a in neu["animationen"].items():
             v = (alt or {}).get("animationen", {}).get(name)
             ba, _, _ = bilder(MAIN, f, name) if v else ([], 0, None)
@@ -83,15 +85,21 @@ def geaendert(ref):
             gleich = v is not None and len(ba) == len(bn) and all(
                 _inhalt(x) == _inhalt(y) for x, y in zip(ba, bn)) and v.get("ms") == a.get("ms")
             if v is None:
-                zeilen.append(f"  NEU      {name}: {len(bn)} Bilder der Folge, {a.get('bilder')} Zellen, {a.get('ms')} ms, Schleife {a.get('schleife')}")
+                zeilen.append(("NEU", name, f"  NEU      {name}: {len(bn)} Bilder der Folge, {a.get('bilder')} Zellen, {a.get('ms')} ms, Schleife {a.get('schleife')}"))
             elif not gleich:
-                zeilen.append(f"  GEÄNDERT {name}: Folge {len(ba)} -> {len(bn)} Bilder, Zellen {v.get('bilder')} -> {a.get('bilder')}, ms {v.get('ms')} -> {a.get('ms')}")
+                zeilen.append(("GEÄNDERT", name, f"  GEÄNDERT {name}: Folge {len(ba)} -> {len(bn)} Bilder, Zellen {v.get('bilder')} -> {a.get('bilder')}, ms {v.get('ms')} -> {a.get('ms')}"))
         for name in (alt or {}).get("animationen", {}):
             if name not in neu["animationen"]:
-                zeilen.append(f"  ENTFERNT {name}")
+                zeilen.append(("ENTFERNT", name, f"  ENTFERNT {name}"))
         if zeilen:
-            print(f)
-            print("\n".join(zeilen))
+            aus[f] = zeilen
+    return aus
+
+
+def geaendert(ref):
+    for f, zeilen in geaendert_liste(ref).items():
+        print(f)
+        print("\n".join(z[2] for z in zeilen))
 
 
 def _kasten(im, skala, grund=(60, 60, 70, 255)):
