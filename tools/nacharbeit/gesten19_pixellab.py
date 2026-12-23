@@ -48,6 +48,9 @@ ZWISCHEN = {   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCH
 }
 AUSLASSEN = {   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
     ("tourist", "stirn_wischen", 2, 1): {2},   # Sprenkel in Hut- und Hautfarbe neben Kopf und Bauch
+    ("touristin", "faecheln_mustern", 0, 1): {1},   # Fächer verschwindet, Arm hängt (R6-PR-301)
+    ("touristin", "faecheln_mustern", 2, 3): {5, 6},   # Kopf nach vorn gedreht
+    ("touristin", "faecheln_mustern", 3, 0): {2, 3},   # Kopf gedreht, Arm verbogen
     ("weinender_mann", "weinen", 2, 3): {6, 7, 8},   # grauer Latz am Hals, den Pose 3 nicht hat
     ("wonder_wilma", "zeigen", 0, 1): {1, 2},   # Lasso fliegt weit ab
     ("zauberbesen", "haarspur", 0, 1): {3, 4, 5},   # erfundene Beinchen unter den Borsten
@@ -174,12 +177,82 @@ def besen_struktur(c):
     return c
 
 
-POSE_FIX = {   # (fid, anim, Pose): Nacharbeit an der gezeichneten Pose vor dem Einbau
+def neue_pose(name):
+    """Pose aus PixelLab-Edit (Kopf aus der alten Pose zurückgesetzt), R6-PR-301: Fächer bleibt in der hinteren
+    Hand, Amphore im vorderen Arm."""
+    return lambda c, posen: np.array(Image.open(QUELLEN / f"pl19_touristin_pose_{name}.png").convert("RGBA"))
+
+
+POSE_FIX = {
+    ("touristin", "faecheln_mustern", 2): neue_pose("brille"),
+    ("touristin", "faecheln_mustern", 3): neue_pose("mustern"),
+    ("touristin", "amphore", 1): neue_pose("mustern"),   # (fid, anim, Pose): Nacharbeit an der gezeichneten Pose vor dem Einbau
     ("wonder_wilma", "zeigen", 1): lambda c, posen: lasso_in_hand(c),
     ("zappmann", "publikum", 1): lambda c, posen: haar_aus(c, posen[0]),
     ("zappmann", "monitorwand", 1): lambda c, posen: haar_aus(c, posen[0]),
 }
-NACHHER = {("zauberbesen", "fegen"): besen_struktur, ("zauberbesen", "haarspur"): besen_struktur}
+
+
+def lose_punkte_weg(c, bis=4):
+    """Einzelne Bildpunkte abseits der Figur (Gruppen bis `bis` Punkte, 8er-Nachbarschaft) entfernen."""
+    c = c.copy()
+    lab, n = ndimage.label(c[:, :, 3] > 0, structure=np.ones((3, 3)))
+    if n:
+        groesse = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+        for k, g in enumerate(groesse, 1):
+            if g <= bis:
+                c[lab == k] = 0
+    return c
+
+
+def wilma_wade(c):
+    """Rosa Punkte hinter der Wade und Hautkeil an der Ferse der gezeichneten Zeigepose weg (R6-PR-310)."""
+    c = c.copy()
+    for x, y in ((101, 175), (101, 176), (100, 177), (101, 177), (100, 212)):
+        if tuple(c[y, x, :3]) == (238, 116, 203):
+            c[y, x] = 0
+    if c[176, 103, 3]:   # Knie: ausgefranste Kontur glätten
+        c[174:179, 97:102] = 0
+        c[174:179, 102] = (38, 43, 68, 255)
+    for y in range(213, 222):
+        for x in range(95, 102):
+            if c[y, x, 3] and tuple(c[y, x, :3]) in ((189, 112, 100), (231, 167, 140), (38, 43, 68)):
+                c[y, x] = 0
+        if c[y, 102, 3] and not c[y, 101, 3]:
+            c[y, 101] = (38, 43, 68, 255)
+    return c
+
+
+def groesse_angleichen(c, t, stand_h=185, pose_h=194, dx_stand=-12):
+    """Zwischenbild t (0 = Stand, 1 = Pose) auf Zwischengröße bringen, Fußlinie bleibt (R6-PR-313)."""
+    s = (stand_h + (pose_h - stand_h) * t) / pose_h
+    ys, xs = np.nonzero(c[:, :, 3])
+    unten, mitte = ys.max(), (xs.min() + xs.max()) / 2
+    h, w = c.shape[:2]
+    neu = np.zeros_like(c)
+    dx = dx_stand * (1 - t)
+    yy, xx = np.mgrid[0:h, 0:w]
+    qy = np.round(unten - (unten - yy) / s).astype(int)
+    qx = np.round(mitte + (xx - dx - mitte) / s).astype(int)
+    ok = (qy >= 0) & (qy < h) & (qx >= 0) & (qx < w)
+    neu[ok] = c[qy[ok], qx[ok]]
+    return neu
+
+
+def hutkrempe(c):
+    """Bild 6: Sprenkel unter der Hutkrempe weg (R6-PR-310)."""
+    c = c.copy()
+    c[40:43, 23:27] = 0
+    return c
+
+
+NACHHER = {("tourist", "stirn_wischen"): lambda c, i, n: hutkrempe(c) if i == 6 else c,
+           ("zauberbesen", "fegen"): lambda c, i, n: besen_struktur(c),
+           ("zauberbesen", "haarspur"): lambda c, i, n: lose_punkte_weg(besen_struktur(c)),
+           ("wonder_wilma", "zeigen"): lambda c, i, n: (
+               c if i == 0 else
+               wilma_wade(c) if i == 1 else
+               groesse_angleichen(wilma_wade(c), (i - 1) / n))}
 
 def basis_anim(fid, an):
     d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
@@ -489,7 +562,7 @@ def bauen(fid, an):
     a["folge"] = folge
     if (fid, an) in NACHHER:
         for i in range(a["bilder"]):
-            b.put(an, i, NACHHER[(fid, an)](b.get(an, i)))
+            b.put(an, i, NACHHER[(fid, an)](b.get(an, i), i, a["bilder"] - 1))
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
           f"{sum(n for _, n in alt)})")
