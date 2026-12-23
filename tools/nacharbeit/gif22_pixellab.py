@@ -6,6 +6,7 @@ Pulli auf und ließ die Falten weg, darum stehen hier die gezeichneten Posen an 
 - tasche: Hände in die Bauchtasche (alte Pose 2 mit Schuhen und Farben des Standbilds), wühlen, leere Hand ansehen.
 - sneaker: Posen aus PR 149 (richtiger Pixel auf dem Kopf), Jeans blau wie im Stand, beide Schuhe rot. „landung“ zeigt
   dasselbe Sitzbild, sonst springt die Hosenfarbe beim Übergang. Er zieht den hinteren Schuh aus und denselben an.
+  „landung“ und „aufrappeln“ gehören PR 149; ist er gemergt, übernimmt sneaker dessen Sitzbild.
 - wenden: Stand, Vorderansicht, gespiegelter Stand, mit echten Schritten dazwischen. Die Vorderansicht hat hängende
   Arme (von Hand gezeichnet), die Hände gehen beim Drehen nicht mehr in die Tasche.
 - werfen: die grüne Bananenschale (Bild aus dem Inventar) statt der gelben Kugel; sie fliegt nach dem Loslassen weg.
@@ -28,7 +29,7 @@ from scipy import ndimage
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
 import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg)
-from gif22_kopf_schuhe import nachbessern, symbol_tuerkis  # noqa: E402
+from gif22_kopf_schuhe import nachbessern  # noqa: E402
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 SCHALE = R / "game/grafik/gegenstaende/bananenschale_stinkbombe.png"
@@ -59,9 +60,10 @@ ABLAUF = {   # (Teil, Bild ab 0, Schritte); „posen“ sind gezeichnet, der Res
     ("max", "sneaker"): (110, [
         ("posen", 0, 1), ("14", 0, 1), ("14", 1, 1), ("14", 2, 1), ("14", 3, 1),
         ("23", 1, 1), ("23", 2, 1), ("23", 1, 1), ("23", 2, 1), ("23", 3, 1),   # ziehen
-        ("23", 5, 1), ("23", 6, 1), ("23", 7, 1), ("posen", 2, 2),
+        ("23", 5, 1), ("23", 6, 1), ("67", 0, 1), ("67", 1, 1), ("23", 7, 1), ("posen", 2, 2),
         ("33", 0, 1), ("33", 1, 1), ("33", 2, 1), ("33", 3, 1), ("33", 4, 1), ("33", 5, 1), ("33", 6, 2),   # Sand
-        ("23", 7, 1), ("23", 6, 1), ("23", 5, 1), ("23", 3, 1), ("23", 2, 1), ("23", 3, 1),   # denselben wieder an
+        ("67", 2, 1), ("67", 1, 1), ("67", 0, 1), ("23", 6, 1), ("23", 5, 1),   # denselben wieder an, ohne Sand
+        ("23", 3, 1), ("23", 2, 1), ("23", 3, 1),
         ("36", 0, 1), ("36", 1, 1), ("36", 2, 1), ("36", 3, 1), ("25", 1, 1), ("25", 2, 1), ("25", 3, 1), ("25", 4, 1), ("25", 5, 1), ("25", 6, 1),
         ("posen", 4, 1),
         ("51", 0, 1), ("51", 1, 1), ("51", 2, 1), ("51", 3, 1), ("51", 4, 1), ("posen", 0, 1),
@@ -273,8 +275,10 @@ if __name__ == "__main__":
         neu, folge = bilder(fid, an, b.W, b.H)
         ersetzen(b, an, neu, folge, ms)
         if an == "sneaker":
-            b.put("landung", 1, neu[0])
-            for i in range(b.anim("aufrappeln")["bilder"]):   # folgt direkt auf das Sitzbild
-                b.put("aufrappeln", i, symbol_tuerkis(b.get("aufrappeln", i)))
+            sitz = b.get("landung", 1)
+            if np.all(sitz[..., :3] == JEANS, axis=-1).any():   # PR 149 ist drin: dessen Sitzbild gilt
+                b.put("sneaker", 0, sitz)
+            else:
+                b.put("landung", 1, neu[0])
     for b in boegen.values():
         b.speichern()

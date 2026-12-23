@@ -24,7 +24,7 @@ KOPF = {
                11: (10, 32, 24), 12: (9, 31, 24), 13: (7, 30, 23), 14: (6, 25, 19), 15: (4, 20, 14), 16: (2, 15, 9),
                17: (1, 6, 3), 18: (0, 3, 1)},
 }
-SYMBOL_SICHTBAR = (0, 1, 30, 31, 32, 33, 34)   # sneaker
+SYMBOL_SICHTBAR = (0, 1, 33, 34, 35, 36, 37)   # sneaker
 MASKE_VON_VORN = (2, 3, 4, 5)
 # Bild: (hinterer Fuß, vorderer Fuß). „vorn“ = Schuh im Stand, „hinten“ = Abrollfuß aus Bild 15, „frontal“ = Bild 4
 SCHUHE = {
