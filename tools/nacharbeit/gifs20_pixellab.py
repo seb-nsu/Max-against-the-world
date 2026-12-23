@@ -115,6 +115,18 @@ def fussreihe(c):
     return int(np.nonzero((lab == groesste).any(1))[0].max())
 
 
+def zehen(c):
+    """Am hinteren Schuh fehlten die Linien zwischen den Zehen und der Rand der Haut (durchsichtige Pixel)."""
+    haut = (c[..., 3] > 0) & (c[..., 0] > 170)
+    nachbar = np.zeros_like(haut)
+    nachbar[:, 1:] |= haut[:, :-1]
+    nachbar[:, :-1] |= haut[:, 1:]
+    nachbar[1:] |= haut[:-1]
+    nachbar[:-1] |= haut[1:]
+    rosa = (c[..., 0] > 150) & (c[..., 1] < 100) & (c[..., 2] > 100)   # Rest des Magenta-Hintergrunds
+    c[(nachbar & (c[..., 3] == 0)) | (rosa & (c[..., 3] > 0))] = KONTUR
+
+
 def sohle(c):
     """Leonidas' vorderem Schuh fehlte die Sohle: nur ihr unterer Strich lag lose zwei Zeilen unter dem Fuß
     (Sebastian 22.12.). Zwischen Fuß und Strich die braune Sohle der anderen Sandale einsetzen."""
@@ -135,6 +147,7 @@ def sohle(c):
             c[y - 2:y, x0:x1] = (115, 62, 57, 255)
             c[y - 2:y, [x0 - 1, x1]] = KONTUR
             c[y, x0:x1] = KONTUR
+            zehen(c[y - 8:y + 2, max(0, teil[0] - 60):teil[0] - 32])
             return c
     return c
 
