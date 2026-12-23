@@ -518,7 +518,9 @@ def nr_93025():
     if "pixel_ohrfeige" in PIXELLAB:
         # Sebastian 22.12.: als Ohrfeige nicht zu erkennen, Gesicht beim Landen verzogen. Neu Weg C aus dem Sitz
         # (Anfang = Ende): auf die Hinterbeine, Prankenhieb (Bild 8 doppelt), zurück in den Sitz.
-        return _pixellab("pixel", "ohrfeige", "pixel_ohrfeige", 90, list(range(9)) + [8] + list(range(9, 17)))
+        # Fable-Review 23.12. (R6-PR-107/110): 0–3 Weg C vom Stand, das Wischbild mit dem langen Arm entfällt
+        # (Treffer hält dafür drei Bilder), 17–20 Weg C zurück in den Stand.
+        return _pixellab("pixel", "ohrfeige", "pixel_ohrfeige", 90, list(range(9)) + [9, 9] + list(range(9, 21)))
     b = bogen("pixel")
     bilder = _pixel_arm_hell(_bilder("pixel", "pixel_ohrfeige", range(3, 30), mindest=4))
     _ersetzen(b, "ohrfeige", _kopf_einsetzen("pixel", bilder, min_deckung=0.85))
@@ -543,6 +545,8 @@ def nr_93028():
     if "pixel_stibitzen" in PIXELLAB:
         # Sebastian 22.12.: eingesetzter Stand-Kopf wirkte wie zwei Köpfe, Rücken mit Lücke. Weg A: Skelett aus den
         # GIF-Bildern 0, 2, …, 28, Katze aus dem Sitzbild neu; das Drehbuch aus dem GIF vor dem Maul eingesetzt.
+        # Fable-Review 23.12. (R6-PR-107): 0–7 Weg C vom Stand ins Vorbeugen, 20–27 Weg C zurück in den Sitz mit dem
+        # Drehbuch im Maul (Endbild = Stand mit Drehbuch).
         return _pixellab("pixel", "drehbuch_stibitzen", "pixel_stibitzen", 140)
     b = bogen("pixel")
     _ersetzen(b, "drehbuch_stibitzen", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_stibitzen", range(30), mindest=4), min_deckung=0.6))
@@ -551,10 +555,12 @@ def nr_93028():
 
 def nr_93029():
     """29 pixel hoodie_ziehen (W4_STUD_PIX_0120): Vorbeugen, in den Hoodie beißen, sich nach hinten stemmen und ziehen;
-    danach loslassen und zurück in den Sitz. Der Hoodie läuft zum Zellrand (dort sitzt Max)."""
+    danach loslassen und zurück in den Sitz. Der Hoodie endet als Zipfel vor dem Maul."""
     if "pixel_hoodie" in PIXELLAB:
         # wie 28: Weg A aus GIF-Bildern 0, 2, …, 28, Hoodie aus dem GIF; zurück in den Sitz rückwärts ab Bild 7
-        return _pixellab("pixel", "hoodie_ziehen", "pixel_hoodie", 140, list(range(15)) + list(range(7, -1, -1)))
+        # Fable-Review 23.12. (R6-PR-110): 0–7 Weg C vom Stand, Stoff endet als Zipfel statt als Streifen bis zum
+        # Zellrand (Abstand zu Max wechselt), Grauflecken unter den Pfoten weg.
+        return _pixellab("pixel", "hoodie_ziehen", "pixel_hoodie", 140, list(range(20)) + list(range(12, -1, -1)))
     b = bogen("pixel")
     _ersetzen(b, "hoodie_ziehen", _kopf_einsetzen("pixel", _bilder("pixel", "pixel_hoodie", range(30), mindest=4), min_deckung=0.6))
     a = b.anim("hoodie_ziehen")
