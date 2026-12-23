@@ -51,7 +51,7 @@
    "schleife": true
   },
   "fauchen": {
-   "von": 350,
+   "von": 326,
    "bilder": 18,
    "ms": 70,
    "schleife": false,
@@ -152,9 +152,34 @@
   },
   "ohrfeige": {
    "von": 223,
-   "bilder": 27,
-   "ms": 75,
-   "schleife": false
+   "bilder": 21,
+   "ms": 90,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
   },
   "putzen": {
    "von": 38,
@@ -228,7 +253,7 @@
    ]
   },
   "springen": {
-   "von": 368,
+   "von": 344,
    "bilder": 19,
    "ms": 60,
    "schleife": false,
@@ -328,7 +353,7 @@
    "schritt_px": 40
   },
   "gehen_vorn": {
-   "von": 387,
+   "von": 363,
    "bilder": 14,
    "ms": 40,
    "schleife": true,
@@ -342,7 +367,7 @@
    "schritt_px": 24
   },
   "hebel": {
-   "von": 250,
+   "von": 244,
    "bilder": 18,
    "ms": 70,
    "schleife": false,
@@ -423,11 +448,11 @@
    ]
   },
   "kriechen": {
-   "von": 268,
-   "bilder": 22,
-   "ms": 70,
+   "von": 262,
+   "bilder": 16,
+   "ms": 90,
    "schleife": true,
-   "schritt_px": 22
+   "schritt_px": 48
   },
   "morse": {
    "von": 105,
@@ -523,9 +548,9 @@
    ]
   },
   "drehbuch_stibitzen": {
-   "von": 290,
-   "bilder": 30,
-   "ms": 90,
+   "von": 278,
+   "bilder": 28,
+   "ms": 140,
    "schleife": false
   },
   "heldenpose": {
@@ -546,9 +571,9 @@
    ]
   },
   "hoodie_ziehen": {
-   "von": 320,
-   "bilder": 30,
-   "ms": 90,
+   "von": 306,
+   "bilder": 20,
+   "ms": 140,
    "schleife": false,
    "folge": [
     0,
@@ -571,23 +596,18 @@
     17,
     18,
     19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    14,
     12,
+    11,
     10,
+    9,
     8,
+    7,
     6,
+    5,
     4,
+    3,
     2,
+    1,
     0
    ]
   },

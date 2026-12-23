@@ -84,6 +84,8 @@ FEST = {
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
+    ("xxl_ziege", "gehen"): (80, "Teile-Rig 22.12.2026: Huf 64 px unter dem Drehpunkt, ±18° → 2·64·sin 18° ≈ 40 px "
+                                 "je Stützphase, Band-Messung ergab 16"),
 }
 GRENZE = 0.15
 
