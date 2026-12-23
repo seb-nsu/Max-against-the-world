@@ -1397,12 +1397,26 @@ func _stand_einrichten(id: String) -> void:
 			_atem.material = kopie
 		else:
 			_atem.use_parent_material = true
+		# Fable-Review R6-AN-306: Startet eine Geste, Rede oder ein Gang, die Kopie sofort ausblenden; der Takt
+		# unten läuft nur alle 50 ms, so stand der Oberkörper ein Bild lang doppelt über der neuen Bewegung
+		var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if ap and not ap.current_animation_changed.is_connected(_atem_bei_wechsel):
+			ap.current_animation_changed.connect(_atem_bei_wechsel)
 	if _atem or _schatten:
 		_stand_timer = Timer.new()
 		_stand_timer.wait_time = 0.05
 		_stand_timer.autostart = true
 		_stand_timer.timeout.connect(_stand_takt)
 		sp.add_child(_stand_timer)
+
+
+func _atem_bei_wechsel(anim: StringName) -> void:
+	if anim == &"idle" or not is_instance_valid(_atem) or not _atem.visible:
+		return
+	_atem.visible = false
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if _atem_material and sp and sp.material == _atem_material:
+		_atem_material.set_shader_parameter("aktiv", 0.0)
 
 
 ## Pixel-Ellipse unter den Füßen; mit Versatz die konvexe Hülle aus ihr und einer schmaleren Ellipse an der
@@ -1504,9 +1518,11 @@ func _stand_takt() -> void:
 	var w := sp.texture.get_width() / sp.hframes
 	var h := sp.texture.get_height() / sp.vframes
 	var brust: int = _atem.get_meta("brust")
-	# Eine Zeile mehr als die Brustlinie: Die Zeile an der Linie steht dann doppelt, ohne Lücke zum Unterkörper
+	# Drei Zeilen mehr als die Brustlinie: Die Kopie überlappt das Hauptbild um zwei Zeilen. Mit nur einer Zeile
+	# trafen Kopie und Schnittkante bei gebrochener Skala nicht dieselbe Bildschirmzeile, und eine 1 px hohe
+	# durchsichtige Naht lief quer durch die Brust (Fable-Review R6-AN-304, Sicherheitsmann im Empfang)
 	_atem.region_rect = Rect2(
-		(sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust + 1
+		(sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, mini(brust + 3, h)
 	)
 	_atem.flip_h = sp.flip_h
 	_atem.position = Vector2(-w / 2.0, -h - 1.0) + sp.offset + Vector2(0, h / 2.0)
