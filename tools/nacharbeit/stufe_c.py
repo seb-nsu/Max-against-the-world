@@ -55,6 +55,9 @@ class Bogen:
         # Figur doppelt hoch (seit anhaengen() Bögen um eine Zeile wachsen lässt, Fund 14.12.)
         if self.im.shape[0] > self.H:
             self.d["spalten"] = self.sp
+            # Leere Zeilen am Ende weg: cq_figur.gd rechnet die Zeilenzahl aus der letzten benutzten Bildnummer
+            gesamt = max(a["von"] + a["bilder"] for a in self.d["animationen"].values())
+            self.im = self.im[:-(-gesamt // self.sp) * self.H]
         if not np.array_equal(self.im, self.orig):
             Image.fromarray(self.im).save(R / "game/grafik/figuren" / f"{self.fid}.png", optimize=True)
         (R / "game/daten/figuren" / f"{self.fid}.json").write_text(
