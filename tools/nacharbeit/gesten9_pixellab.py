@@ -18,6 +18,10 @@ Flügel in einem Bild hochschnellen und färbte das Gesicht grau; der zweite heb
 Nachbesserung nach Sebastians Rückmeldung (22.12.): FBI-Agent mit Kopf (Nase, Augen) aus den Posen (KOPF), Geier mit
 Hand und Creme aus den Posen (REQUISIT) und Spiegel aus Pose B (SPIEGEL), Hausmeister verbeugen 1 → 2 neu erzeugt
 (der erste Lauf setzte den Kopf ohne dunklen Hals auf hellen Rücken).
+Nachbesserung nach dem Fable-Review (23.12., R6-PR-206/207): FBI-Agent lesen und taste_geben bekommen in allen Bildern
+den Kopf aus dem Stand (STAND_KOPF), lesen dazu Krawatte statt grauem Fleck vor der Brust; taste_geben hält in allen
+Bildern das Gerät aus dem Stand statt der dunklen Taste (GERAET) und geht von Pose 3 über 0 → 1 rückwärts zurück
+(ERSATZ; der PixelLab-Rückweg 3 → 0 führte die Hand zum Bauch und sprang dann). Keine neue Generierung.
 
 Rohbilder: quellen/stufe_c/pl9_<fid>_<anim>_<ab>.png (Streifen, Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
 Aufruf: python3 tools/nacharbeit/gesten9_pixellab.py [fid ...]
@@ -40,7 +44,7 @@ MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("fbi_agent", "geraet"): [(1, 2)],
     ("fbi_agent", "lesen"): [(0, 1)],
-    ("fbi_agent", "taste_geben"): [(0, 1), (3, 0)],
+    ("fbi_agent", "taste_geben"): [(0, 1)],
     ("geier", "eincremen"): [(0, 1)],
     ("gerd_glueck", "eigenwerbung"): [(0, 1)],
     ("gerd_glueck", "preisschild"): [(0, 1)],
@@ -48,7 +52,10 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("hausmeister", "ofentuer_halten"): [(0, 1), (0, 2)],
     ("hausmeister", "verbeugen"): [(0, 1), (1, 2)],
 }
-ERSATZ = {}
+# Rückweg über einen anderen Wechsel rückwärts: (fid, anim, von, nach) -> vorhandener Wechsel
+# FBI-Agent taste_geben 3 → 0: PixelLab führte die Hand zum Bauch und dort tauchte das Gerät auf, dann sprang sie in den
+# Stand zurück (Fable-Review R6-PR-206). Pose 3 hält den Arm wie Pose 1, also zurück über 0 → 1 rückwärts.
+ERSATZ = {("fbi_agent", "taste_geben", 3, 0): (0, 1)}
 AUSSCHNITT = {}
 NUR_BILDER = {("geier", "eincremen", 0, 1): 6}   # im 7. Bild scheint der Spiegel durch den Kopf
 # Flecken, die PixelLab in die Zwischenbilder gemalt hat: (x0, y0, x1, y1) in der Zelle und die Fremdfarben dort.
@@ -58,7 +65,15 @@ FLECKEN = {("fbi_agent", "geraet", 1, 2): ((92, 66, 106, 98), [(131, 113, 93), (
 # Liste von Rechtecken (x0, y0, x1, y1) in der Zelle. Die erste Hälfte der Zwischenbilder bekommt den Kopf von
 # Pose A, die zweite den von Pose B, jeweils an der Stelle, wo PixelLab den Kopf hingesetzt hat.
 FBI_KOPF = [(55, 0, 105, 34), (68, 34, 105, 41), (74, 41, 105, 46)]
-KOPF = {("fbi_agent", "geraet"): FBI_KOPF, ("fbi_agent", "lesen"): FBI_KOPF, ("fbi_agent", "taste_geben"): FBI_KOPF}
+KOPF = {("fbi_agent", "geraet"): FBI_KOPF}
+# Kopf aus dem Stand (Bild 0) in ALLE übrigen Bilder, auch die gezeichneten Posen (Fable-Review R6-PR-207: dort ist
+# das Gesicht weicher gezeichnet, orange Brauen, keine dunklen Augenringe). Dazu optional ein Brustkasten, der mit
+# derselben Verschiebung aus dem Stand kommt (lesen: grauer runder Fleck vor der Brust statt Krawatte), ohne Haut.
+STAND_KOPF = {("fbi_agent", "lesen"): (FBI_KOPF, (64, 46, 84, 64)), ("fbi_agent", "taste_geben"): (FBI_KOPF, None)}
+# Gerät aus dem Stand in die Hand (Fable-Review R6-PR-206: PixelLab und die gezeichneten Posen hielten eine dunkle runde
+# Taste, die ohne Übergang auftauchte): (Gerätkasten im Stand, Suchkasten für die Hand). Die Taste (Nicht-Haut in der
+# Hand) wird mit Haut gefüllt, das Gerät sitzt über ihrer Mitte; bei offener Hand auf der Handfläche.
+GERAET = {("fbi_agent", "taste_geben"): ((110, 52, 127, 69), (108, 40, 140, 76))}
 # Requisit in der Hand aus den gezeichneten Posen (Sebastian 22.12.: „die Creme schwebt und verschwindet vom
 # Flügel“): (Kasten in Pose A, Kasten in Pose B, Löschkasten im Zwischenbild, Requisitfarben). Die Requisitfarben im
 # Löschkasten werden mit Gefieder gefüllt, dann kommt Hand mit Tiegel aus A (erste Hälfte) bzw. Hand mit Tube aus B
@@ -156,8 +171,8 @@ def _maske(shape, rechtecke):
     return m
 
 
-def kopf_einsetzen(c, pose, rechtecke, weit=5):
-    """Kopf der gezeichneten Pose in das Zwischenbild setzen, verschoben auf die beste Deckung der Umrisse."""
+def beste_schiebung(c, pose, rechtecke, weit=5):
+    """Verschiebung (dx, dy) des Kopfbereichs der Pose, bei der die Umrisse im Bild c am besten decken."""
     m = _maske(c.shape, rechtecke)
     ziel = (c[..., 3] > 0) & m
     best = None
@@ -167,7 +182,13 @@ def kopf_einsetzen(c, pose, rechtecke, weit=5):
             d = int((((q[..., 3] > 0) & sc.schieben(m[..., None].astype(np.uint8), dx, dy)[..., 0].astype(bool)) != ziel).sum())
             if best is None or d < best[0]:
                 best = (d, dx, dy)
-    _, dx, dy = best
+    return best[1], best[2]
+
+
+def kopf_einsetzen(c, pose, rechtecke, weit=5, schiebung=None):
+    """Kopf der gezeichneten Pose in das Zwischenbild setzen, verschoben auf die beste Deckung der Umrisse."""
+    m = _maske(c.shape, rechtecke)
+    dx, dy = schiebung or beste_schiebung(c, pose, rechtecke, weit)
     q = sc.schieben(pose, dx, dy)
     mq = sc.schieben(m[..., None].astype(np.uint8), dx, dy)[..., 0].astype(bool)
     n = c.copy()
@@ -185,6 +206,51 @@ def kopf_einsetzen(c, pose, rechtecke, weit=5):
         _, (iy, ix) = ndimage.distance_transform_edt(~deck, return_indices=True)
         n[loch] = n[iy[loch], ix[loch]]
     return sc.krumen_weg(n, 4)
+
+
+def _haut(c):
+    return (c[..., 3] > 0) & (c[..., 0] > 200) & (c[..., 1] > 150)
+
+
+def _groesste(m):
+    lab, n = ndimage.label(m)
+    if n == 0:
+        return m
+    return lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))
+
+
+def brust_einsetzen(c, stand, kasten, dx, dy):
+    """Kleidung im Kasten aus dem Stand übernehmen (verschoben wie der Kopf), Haut und Requisiten bleiben."""
+    m = _maske(c.shape, [kasten]) & (c[..., 3] > 0) & ~_haut(c)
+    q = sc.schieben(stand, dx, dy)
+    ok = m & (q[..., 3] > 0) & ~_haut(q)
+    n = c.copy()
+    n[ok] = q[ok]
+    return n
+
+
+def geraet_einsetzen(c, stand, kasten, such):
+    """Taste in der Hand durch das Gerät aus dem Stand ersetzen."""
+    geraet = _groesste(_maske(c.shape, [kasten]) & (stand[..., 3] > 0) & ~_haut(stand))
+    gy, gx = np.nonzero(geraet)
+    gmx, gmy = (gx.min() + gx.max()) / 2, gy.max() - 1
+    hand = _groesste(_haut(c) & _maske(c.shape, [such]))
+    if not hand.any():
+        return c
+    hy, hx = np.nonzero(hand)
+    n = c.copy()
+    taste = _maske(c.shape, [(hx.min() - 1, hy.min() - 1, hx.max() + 2, hy.max() + 2)]) & (c[..., 3] > 0) & ~_haut(c)
+    taste &= ndimage.binary_erosion(c[..., 3] > 0, iterations=2) & (np.arange(c.shape[1]) >= hx.min() + 4)[None, :]
+    taste = _groesste(taste)
+    if taste.sum() > 8:
+        cy, cx = np.array(np.nonzero(taste)).mean(1)
+        _, (iy, ix) = ndimage.distance_transform_edt(~hand, return_indices=True)
+        n[taste] = n[iy[taste], ix[taste]]
+    else:   # offene Hand: Gerät auf die Handfläche
+        cx, cy = hx.mean(), hy.min() + 5
+    dx, dy = int(round(cx - gmx)), int(round(cy - gmy))
+    n[gy + dy, gx + dx] = stand[gy, gx]
+    return n
 
 
 def _requisit(pose, kasten, farben):
@@ -277,6 +343,19 @@ def bauen(fid, an):
         halt = n if n <= 2 else max(2, n - len(t))
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
+    if (fid, an) in STAND_KOPF or (fid, an) in GERAET:
+        stand = b.get(an, 0)
+        for i in range(1, a["bilder"]):
+            c = b.get(an, i)
+            if (fid, an) in STAND_KOPF:
+                rechtecke, brust = STAND_KOPF[(fid, an)]
+                dx, dy = beste_schiebung(c, stand, rechtecke, weit=8)
+                c = kopf_einsetzen(c, stand, rechtecke, schiebung=(dx, dy))
+                if brust:
+                    c = brust_einsetzen(c, stand, brust, dx, dy)
+            if (fid, an) in GERAET:
+                c = geraet_einsetzen(c, stand, *GERAET[(fid, an)])
+            b.put(an, i, c)
     a["folge"] = folge
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
