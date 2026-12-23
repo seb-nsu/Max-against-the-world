@@ -202,14 +202,160 @@ PIXELLAB = {"archimedes_zirkel", "beamter_stempeln", "deckert_seitschritt", "wer
             "erzaehler_drehbuch", "faehrmann_staken", "geist_fliehen", "gerd_rad", "gerd_praesentieren"}
 
 
-def _pixellab(name, an, folge, ms, mindest=8, duenne_weg=False, klein=0, strichfarbe=None):
+def _pixellab(name, an, folge, ms, mindest=8, duenne_weg=False, klein=0, strichfarbe=None, nach=None):
     fid = AUFTRAEGE[name][1]
     bilder = _bilder(name, None, mindest, pixellab=True)
+    if nach:
+        bilder = [nach(c, bilder[0]) for c in bilder]   # Bild 0 (Arme unten) dient als Bezug
     if strichfarbe:
         bilder = [_striche_weg(c, strichfarbe) for c in bilder]
     if duenne_weg:
         bilder = [_duenne_weg(c, klein) for c in bilder]
     _ersetzen(bogen(fid), an, bilder, folge, ms)
+
+
+STAB_UMRISS, STAB_HOLZ = (24, 20, 37), (184, 111, 80)
+DEBUG = False
+STAB_FARBEN = [(62, 39, 49), (24, 20, 37), (184, 111, 80), (133, 87, 73), (100, 67, 63), (67, 64, 73), (97, 96, 100),
+               (121, 74, 62)]
+
+
+def _an_stelle(maske, x, y):
+    """Nur die Teile der Maske, die (8er-Nachbarschaft) an den Punkt (x, y) ±3 px reichen."""
+    lab, _ = ndimage.label(maske, np.ones((3, 3)))
+    ids = set(lab[max(0, y - 3):y + 4, max(0, x - 3):x + 4].ravel()) - {0}
+    return np.isin(lab, list(ids))
+
+
+def _stab_gerade(c, _erstes=None):
+    """Fährmann-Stake gerade ziehen (Sebastian 22.12.: „der Stab verbiegt, wirkt wie aus Gummi“). Stake = Pixel in
+    Stakenfarben, die ein 6×6-Öffnen nicht überstehen (die Stake ist 5 px breit), rechts vom Körper. Eine robust
+    angepasste Gerade (RANSAC, fester Zufall) ersetzt sie: alte Stakenpixel nahe der Geraden weg (auch das Stück über
+    der oberen Hand, das oft schräg wegknickt), neue Stake 5 px breit (Umriss, 3× Holz, Umriss) wie im Stand, nur auf
+    freie Pixel, also hinter Händen und Körper."""
+    a = c[..., 3] > 0
+    koerper = ndimage.binary_opening(a, np.ones((6, 6)))
+    farbe = np.zeros(a.shape, bool)
+    for f in STAB_FARBEN:
+        farbe |= (c[..., :3] == f).all(-1)
+    stab = farbe & ~koerper
+    stab[:, :int(np.nonzero(koerper)[1].mean()) + 10] = False   # die Stake steht vor ihm (Blick nach rechts)
+    ys, xs = np.nonzero(stab)
+    if len(ys) < 40:
+        return c
+    rng = np.random.default_rng(0)
+    best, bn = None, 0
+    for _ in range(600):
+        i, j = rng.choice(len(ys), 2, replace=False)
+        if abs(ys[i] - ys[j]) < 40:
+            continue
+        m = (xs[j] - xs[i]) / (ys[j] - ys[i])
+        if abs(m) > 0.7:
+            continue
+        n = int((np.abs(xs - (xs[i] + m * (ys - ys[i]))) < 3).sum())
+        if n > bn:
+            best, bn = (m, xs[i] - m * ys[i]), n
+    if best is None or bn < 60:
+        return c
+    m, b0 = best
+    nah = np.abs(xs - (m * ys + b0)) < 4
+    m, b0 = np.polyfit(ys[nah], xs[nah], 1)
+    yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+    band = stab & (np.abs(xx - (m * yy + b0)) < 22)
+    ys2 = np.nonzero(band & (np.abs(xx - (m * yy + b0)) < 4))[0]
+    y0, y1 = int(ys2.min()), int(ys2.max())
+    weg = _an_stelle(band, int(round(m * y0 + b0)), y0) | _an_stelle(band, int(round(m * y1 + b0)), y1)
+    weg |= band & (np.abs(xx - (m * yy + b0)) < 4)
+    hand = koerper & (np.abs(xx - (m * yy + b0)) < 3)            # obere Hand an der Stake
+    if hand.any():                                               # alte, schräge Spitze über der Hand (steil, schmal)
+        lab, _ = ndimage.label(band & ~weg, np.ones((3, 3)))
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            hoch, breit = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if sl[0].start < np.nonzero(hand)[0].min() and hoch >= 2 * breit:
+                weg |= lab == k
+    wy, wx = np.nonzero(weg)                                     # neue Stake = Sehne von alter Spitze zu altem Fuß
+    y0, y1 = int(wy.min()), int(wy.max())
+    x0, x1 = wx[wy <= y0 + 1].mean(), wx[wy >= y1 - 1].mean()
+    m = (x1 - x0) / (y1 - y0)
+    b0 = x0 - m * y0
+    if DEBUG:
+        print("stab", round(m, 3), round(b0, 1), y0, y1, int(weg.sum()))
+    c = c.copy()
+    c[weg] = 0
+    lab, n = ndimage.label(c[..., 3] > 0, np.ones((3, 3)))   # abgerissene Reste der alten Spitze
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        teil = lab[sl] == k
+        if teil.sum() < 80 and (np.abs(xx[sl] - (m * yy[sl] + b0))[teil] < 22).all():
+            c[sl][teil] = 0
+    frei = c[..., 3] == 0
+    h, w = frei.shape
+    for y in range(y0, y1 + 1):
+        xm = int(round(m * y + b0))
+        for dx, f in zip(range(-2, 3), (STAB_UMRISS, STAB_HOLZ, STAB_HOLZ, STAB_HOLZ, STAB_UMRISS)):
+            x = xm + dx
+            if 0 <= x < w and frei[y, x]:
+                c[y, x, :3], c[y, x, 3] = f, 255
+    for y in (y0, y1):                                   # Enden in Umrissfarbe
+        xm = int(round(m * y + b0))
+        for x in range(max(0, xm - 2), min(w, xm + 3)):
+            if c[y, x, 3] and (c[y, x, :3] == STAB_HOLZ).all():
+                c[y, x, :3] = STAB_UMRISS
+    return c
+
+
+GERD_UMRISS = (38, 43, 68)
+GERD_LILA = [(100, 42, 144), (125, 57, 171), (171, 95, 216), (223, 149, 247)]   # Schatten, Mitte, Licht, Glanz
+
+
+def _gerd_arm(c, erstes):
+    """Gerds Dreharm sauber (Sebastian 22.12.: „unsauber von Farbausfüllung und Farbe“). PixelLab malt den
+    erhobenen Arm als glatte lila Fläche ohne Umriss und ohne Pailletten. Arm = lila Pixel außerhalb des Sakkos aus
+    Bild 0 (Arme unten, 2 px aufgeweitet), nur Teile ab 40 px, die ein Öffnen mit r = 2 überstehen (keine Säume, wenn
+    er sich vorbeugt). Er bekommt den Umriss des Sakkos (auch zum Rumpf hin), oben/vorn eine Lichtkante, unten/hinten
+    Schatten, in der Mitte das Sakko-Lila mit eingestreuten Pailletten (fester Raster)."""
+    def lila_von(x):
+        r, g, b = (x[..., k].astype(int) for k in range(3))
+        return (x[..., 3] > 0) & (b > g + 30) & (r > g + 15)
+    lila = lila_von(c)
+    rumpf = ndimage.binary_dilation(lila_von(erstes), iterations=2)
+    arm = ndimage.binary_opening(lila & ~rumpf, _scheibe(2))
+    lab, n = ndimage.label(arm)
+    if not n:
+        return c
+    groesse = ndimage.sum(arm, lab, range(1, n + 1))
+    arm = np.isin(lab, [k + 1 for k, gr in enumerate(groesse) if gr >= 40])
+    arm = ndimage.binary_dilation(arm, iterations=2) & lila & ~ndimage.binary_erosion(rumpf, iterations=3)
+    if not arm.any():
+        return c
+    c = c.copy()
+    voll = ndimage.binary_fill_holes(arm)
+    aussen = ~ndimage.binary_erosion(voll, np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]]))
+    rand = arm & aussen
+    # Lichtseite: Normale nach oben oder vorn (rechts) zeigt aus dem Arm heraus
+    weich = ndimage.gaussian_filter(voll.astype(float), 1.5)
+    gy, gx = np.gradient(weich)
+    licht = (-gy + gx * 0.5) < 0          # Gradient zeigt nach innen; außen liegt oben/rechts
+    innen = arm & ~rand
+    tief = ndimage.distance_transform_edt(voll)
+    yy, xx = np.nonzero(arm)
+    for y, x in zip(yy, xx):
+        if rand[y, x]:
+            f = GERD_UMRISS
+        elif tief[y, x] < 2.5:
+            f = GERD_LILA[2] if licht[y, x] else GERD_LILA[0]
+        else:
+            f = GERD_LILA[1]
+            if (x * 7 + y * 13) % 23 == 0:
+                f = GERD_LILA[3]
+            elif (x * 5 + y * 11) % 17 == 0:
+                f = GERD_LILA[2]
+        c[y, x, :3] = f
+    return c
+
+
+def _scheibe(r):
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    return x * x + y * y <= r * r + r
 
 
 def _striche_weg(c, farbe):
@@ -252,9 +398,11 @@ def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None, 
 def nr_94034():
     """34 archimedes zirkel: vorher 4 Posen, das Bücken ruckte. GIF: bückt sich (0–9), setzt den Zirkel auf und zieht
     den Kreis (10–29); danach richtet er sich über dieselben Bilder rückwärts wieder auf."""
-    if "archimedes_zirkel" in PIXELLAB:   # jedes 2. GIF-Bild, aufrichten über 6–0 rückwärts
-        return _pixellab("archimedes_zirkel", "zirkel", list(range(14)) + list(range(6, -1, -1)), 140,
-                         duenne_weg=True, strichfarbe=(90, 105, 136))
+    if "archimedes_zirkel" in PIXELLAB:
+        # Sebastian 22.12. „prüfe, ob das korrekt ist“: wie in den alten Posen bückt er sich, setzt den Zirkel auf den
+        # Boden, zieht einen Kreis (der Strich bleibt stehen), richtet sich mit erhobenem Finger auf (gehalten) und
+        # geht zurück in den Stand. Vier Abschnitte Weg C zwischen den alten Posen, Kreisstrich darf nicht weg.
+        return _pixellab("archimedes_zirkel", "zirkel", list(range(17)) + [16, 16, 16, 17, 18], 140, mindest=3)
     _einbauen("archimedes_zirkel", "zirkel", range(30), list(range(30)) + list(range(12, -1, -1)))
 
 
@@ -263,6 +411,8 @@ def nr_94035():
     draufpusten. Der Tisch aus dem GIF und die Pustewolke sind entfernt (gif4_quellen.py). Ab Bild 15 ist der Stempel
     wieder oben; der Abdruck auf dem (entfernten) Blatt bliebe sonst frei in der Luft stehen."""
     if "beamter_stempeln" in PIXELLAB:
+        # Sebastian 22.12.: „wechselt den Arm mit dem Stempel“ → Weg C, Stand an Anfang und Ende gepinnt, Stempel
+        # bleibt in der erhobenen Hand; den dazuerfundenen Tisch unter dem Stempel nimmt die Quelle schon heraus.
         return _pixellab("beamter_stempeln", "stempeln", None, 140, duenne_weg=True, klein=80)
     b = bogen("beamter_2")
     bilder = _bilder("beamter_stempeln", range(30), klaeren=True)
@@ -325,8 +475,10 @@ def nr_94037():
 def nr_94038():
     """38 dr_werbepause gestank_flucht: vorher 2 Posen. GIF (gespiegelt): hält sich die Nase, dreht sich weg und
     rennt los (Bilder 0–21); danach läuft er mit dem Renn-Gang nach rechts aus dem Bild (welt_4.gd)."""
-    if "werbepause_gestank" in PIXELLAB:   # schnuppert, Kopf zurück, Schild an die Hüfte, läuft los (Beine gerade)
-        return _pixellab("werbepause_gestank", "gestank_flucht", [0, 1, 2, 3, 3, 4, 4, 5, 6], 110)
+    if "werbepause_gestank" in PIXELLAB:
+        # Weg C vom Stand bis zum neuen Rennen-Bild 0 (Gänge P6, PR 153; Sebastian 22.12.: alter Renngang stockte,
+        # Schuhe abgeschnitten): schnuppert, ekelt sich, Kopf zurück, läuft los; Megafon und Schild bleiben.
+        return _pixellab("werbepause_gestank", "gestank_flucht", [0, 1, 1, 2, 3, 3, 4, 5, 6], 110)
     _einbauen("werbepause_gestank", "gestank_flucht", range(22), klaeren=True)
 
 
@@ -343,7 +495,7 @@ def nr_94040():
     richtet sich wieder auf (alle 30 Bilder). Der Kittel kam im GIF in der Bogenpalette braun statt orange heraus (der
     Stand hat nur sechs Farben): je eine Stufe heller wie im Stand, sonst sprang die Farbe am Anfang und Ende."""
     if "faehrmann_staken" in PIXELLAB:
-        return _pixellab("faehrmann_staken", "staken", None, 140)
+        return _pixellab("faehrmann_staken", "staken", None, 140, nach=_stab_gerade)
     _einbauen("faehrmann_staken", "staken", range(30), farben=FAEHRMANN_FARBEN)
 
 
@@ -362,7 +514,7 @@ def nr_94042():
     """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
     Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
     if "gerd_rad" in PIXELLAB:   # Füße bleiben stehen, Gesicht und Sakko wie im Stand
-        return _pixellab("gerd_rad", "rad_drehen", None, 130)
+        return _pixellab("gerd_rad", "rad_drehen", None, 130, nach=_gerd_arm)
     _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False, klaeren=True)   # Gerds Sakko ist lila
 
 
