@@ -49,7 +49,8 @@ const ZEILE := {
 	"W4_SIT_KOM_0510": ["KOM", "umsehen", "mit"],  # sieht sich um, Zigarre
 	"W4_SIT_VAT_0520": ["VAT", "aufspringen", "mit"],  # springt auf
 	"W4_SIT_SMU_0530": ["SMU", "lachen", "mit"],  # LAC, Applaus
-	# W4_SIT_KOM_0540 ohne Geste: im Stand ist der Finger schon erhoben, reden_finger zeigte nur einen Zeichnungswechsel (R6-AN-107)
+	# W4_SIT_KOM_0540 ohne Geste: im Stand ist der Finger schon erhoben,
+	# reden_finger zeigte nur einen Zeichnungswechsel (R6-AN-107)
 	"W4_SIT_SOH_0560": ["SOH", "schulterzucken", "mit"],
 	"W4_SIT_VAT_0570": ["VAT", "arme_hoch", "mit"],  # reißt die Arme hoch, die Dose fliegt
 	# Savanne und Verhör (Rätsel 4)
