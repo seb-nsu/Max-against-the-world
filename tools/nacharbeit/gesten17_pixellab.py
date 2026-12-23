@@ -4,8 +4,9 @@ Wie gesten7–16_pixellab.py: Für jeden harten Posenwechsel hat PixelLab (anima
 festgehalten, 1 Generierung je Wechsel) 8 Bilder gezeichnet. Die gezeichneten Posen bleiben unverändert im Bogen,
 die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pose B gehalten, zurück.
 
-Umgesetzt: Ramses kopftuch, zepter_wiegen; Rebell essen; Schreiber schreiben, stift_kauen; Sitcom-Mutter
-augen_verdrehen, lachen; Sitcom-Sohn arme_verschraenken, schulterzucken, zeigen.
+Umgesetzt: Ramses kopftuch (Rückweg eigener Lauf), zepter_wiegen; Rebell essen; Schreiber schreiben, stift_kauen.
+Sitcom-Mutter augen_verdrehen, lachen und Sitcom-Sohn arme_verschraenken, schulterzucken, zeigen: ganz aus dem Stand
+neu gezeichnet (AUS_STAND), weil die gezeichneten Posen nicht zum Stand passten.
 
 Rohbilder: quellen/stufe_c/pl17_<fid>_<anim>_<ab>.png (Streifen aus 9 Bildern: Pose A wie hochgeladen, dann
 Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B). Die Lage kommt über Bild 0 zurück.
@@ -29,16 +30,11 @@ QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 BASIS = "f5429588"   # main vor P17: daraus kommen die alten Folgen
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
-    ("ramses", "kopftuch"): [(0, 1)],
+    ("ramses", "kopftuch"): [(0, 1), (1, 0)],   # Rückweg eigener Lauf: Hände holen Zepter und Geißel vom Gürtel
     ("ramses", "zepter_wiegen"): [(0, 1)],   # 1↔2 ist das Wiegen selbst (kleiner Ausschlag), bleibt
     ("rebell", "essen"): [(0, 1), (1, 2)],
     ("schreiber", "schreiben"): [(0, 3), (3, 1), (2, 3)],   # 1↔2 ist das Schreiben selbst, bleibt
     ("schreiber", "stift_kauen"): [(0, 2), (2, 3), (3, 1)],
-    ("sitcom_mutter", "augen_verdrehen"): [(0, 1)],   # 1→2 nur Augen, bleibt
-    ("sitcom_mutter", "lachen"): [(0, 1), (1, 2)],
-    ("sitcom_sohn", "arme_verschraenken"): [(0, 1)],   # 1→2 nur Hände, bleibt
-    ("sitcom_sohn", "schulterzucken"): [(0, 1), (1, 2)],
-    ("sitcom_sohn", "zeigen"): [(0, 1), (1, 2)],
 }
 ZWISCHEN = {}   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
 AUSLASSEN = {}   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
@@ -54,6 +50,77 @@ STREIFEN = {}
 HOSE = {}
 KRUMEN = {}
 MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
+
+
+# Runde 2 (Sebastian 22.12.): Bei Sitcom-Mutter und -Sohn passten schon die gezeichneten Gestenposen nicht zum Stand
+# (Mutter: andere Nase, Mund, Lidfarbe, dunklere Haut; Sohn: Körper größer, Kopf nicht). Hier zeichnet PixelLab die
+# ganze Geste aus dem Stand weiter (animate_image_pixminimax ohne Endbild, Ketten über das letzte Bild des vorigen
+# Laufs). Die gezeichneten Posen fallen weg; die Geste besteht aus Stand + ausgewählten PixelLab-Bildern.
+# Rohbilder: quellen/stufe_c/pl17s_<fid>_<anim>_<k>.png (Lauf k, Bild 0 = Start, 1–8 PixelLab).
+# vor: Hinweg als (Lauf, Bild, Schritte); Lauf 0 Bild 0 ist der Stand. Der Rückweg ist der Hinweg rückwärts.
+AUS_STAND = {
+    ("sitcom_mutter", "augen_verdrehen"): [(0, 0, 2), (1, 2, 1), (1, 3, 1), (1, 4, 1), (1, 8, 5)],
+    ("sitcom_mutter", "lachen"): [(0, 0, 2), (1, 2, 1), (1, 3, 1), (1, 8, 2), (2, 1, 1), (2, 2, 1), (2, 8, 5)],
+    ("sitcom_sohn", "arme_verschraenken"): [(0, 0, 2), (1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 8, 5)],
+    ("sitcom_sohn", "schulterzucken"): [(0, 0, 2), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 8, 5)],
+    ("sitcom_sohn", "zeigen"): [(0, 0, 1), (1, 2, 1), (1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 7, 1), (1, 8, 4)],
+}
+
+ZAEHNE = {   # (fid, anim): PixelLab malt die Zähne im offenen Mund mintgrün (Farbe des Haarbands); kleine mintgrüne
+    # Flecken vor dem Gesicht (x ab, y bis, höchstens Pixel) bekommen das Augenweiß des Stands
+    ("sitcom_mutter", "lachen"): ((178, 226, 200), 45, 48, 20, (245, 241, 238)),
+}
+
+
+def zaehne_weiss(c, mint, x0, y1, groesse, weiss):
+    m = (c[..., 3] > 0) & np.all(c[..., :3] == mint, axis=-1)
+    m[y1:] = False
+    m[:, :x0] = False
+    lab, n = ndimage.label(m)
+    for k in range(1, n + 1):
+        if (lab == k).sum() <= groesse:
+            c[lab == k, :3] = weiss
+    return c
+
+
+def lauf_bilder(fid, an, k):
+    s = np.asarray(Image.open(QUELLEN / f"pl17s_{fid}_{an}_{k}.png").convert("RGBA"))
+    w = s.shape[1] // 9
+    return [s[:, i * w:(i + 1) * w].copy() for i in range(9)]
+
+
+def aus_stand(fid, an):
+    b = Bogen(fid)
+    a = b.anim(an)
+    for i in range(a["bilder"]):   # wiederholbar: alle Zellen dieser Geste leeren, nur der Stand bleibt
+        if i:
+            b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
+    stand = b.get(an, 0)
+    a["bilder"] = 1
+    pal = palette_von(stand)
+    boden = unterste(stand)
+    vor = AUS_STAND[(fid, an)]
+    laeufe = {k: lauf_bilder(fid, an, k) for k in {k for k, _, _ in vor if k}}
+    neu, folge = [], []
+    for k, i, n in vor:
+        if k == 0:
+            folge.append((0, n))
+            continue
+        c = laeufe[k][i]
+        c = auf_palette(c, pal)
+        c = auf_boden(c, boden)
+        c = loecher_fuellen(c, stand, (stand[..., 3] > 0) & (c[..., 3] > 0))
+        c = sc.krumen_weg(c, 4)
+        if (fid, an) in ZAEHNE:
+            c = zaehne_weiss(c, *ZAEHNE[(fid, an)])
+        neu.append(c)
+        folge.append((len(neu), n))
+    sc.anhaengen(b, an, neu)
+    hin = [p for p, n in folge for _ in range(n)]
+    rueck = [p for p, n in folge[-2::-1] for _ in range(n)]
+    a["folge"] = hin + rueck
+    b.speichern()
+    print(f"{fid} {an}: aus dem Stand, {len(neu)} Bilder, Folge {len(a['folge'])} Schritte à {a['ms']} ms")
 
 
 def basis_anim(fid, an):
@@ -343,3 +410,6 @@ if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    for fid, an in AUS_STAND:
+        if len(sys.argv) < 2 or fid in sys.argv[1:]:
+            aus_stand(fid, an)
