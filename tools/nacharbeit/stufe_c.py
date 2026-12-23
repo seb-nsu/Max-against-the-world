@@ -1346,11 +1346,6 @@ KORREKTUREN = {int(n[3:]): f for n, f in dict(globals()).items() if n.startswith
 AUGE_FEST_C = {("erstarren", 1): (40, 214, 203), ("gezogen", 3): (54, 210), ("gezogen", 2): (91, 320, 310)}
 
 
-# Max-Bewegungen aus Gemini-Chat-GIFs (stufe_c_gifs2.py, 20.12.2026), bei denen Maske und Umhang aus kaesemann.py
-# nicht greifen (Gesicht vorn ohne Maske, Umhang springt von Bild zu Bild): der Käsemann behält seine alten Bilder.
-KAESEMANN_ALT = {"vom_sofa_aufstehen", "gehen_vorn", "lichtroehre_schwingen", "gezogen", "aufrappeln"}
-
-
 def kaesemann_nachziehen():
     """Der Käsemann (max_kaesemann) ist Max' Blatt mit Maske und Umhang (tools/grafik_w4/kaesemann.py). Für jede hier
     geänderte Max-Bewegung werden nur ihre Käsemann-Bilder neu aus den neuen Max-Bildern gebaut (gleiche Auflage wie
@@ -1360,6 +1355,7 @@ def kaesemann_nachziehen():
     import sys
     sys.path.insert(0, str(R / "tools" / "grafik_w4"))
     import kaesemann as K
+    import kaesemann_gifs2 as G
     m, k = _bogen["max"], bogen("max_kaesemann")
     alt = json.loads(_git("game/daten/figuren/max.json"))["animationen"]
     for name, a in m.d["animationen"].items():
@@ -1369,10 +1365,15 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"] or name == "walk" or name in KAESEMANN_ALT:  # walk: nr_1288
+        if name not in k.d["animationen"] or name == "walk":  # walk: nr_1288
             continue
         bilder = []
         for i, c in enumerate(neu):
+            if name in G.NAMEN:        # Umhang folgt dem Rücken (Lichtröhre, Sofa, gezogen, aufrappeln, von vorn)
+                b = G.anziehen(name, i, c)
+                _maske_lose_teile_weg(K, b, c)
+                bilder.append(b)
+                continue
             b = c.copy()
             if name == "gehen_hinten":
                 K.umhang_ruecken(b)
@@ -1389,9 +1390,14 @@ def kaesemann_nachziehen():
             k.put(name, i, bilder[i])
         if len(bilder) > alt_n:
             anhaengen(k, name, bilder[alt_n:])
+        for i in range(len(bilder), alt_n):     # weniger Bilder als vorher: übrige Zellen leeren
+            k.put(name, i, np.zeros_like(bilder[0]))
+        ka["bilder"] = len(bilder)
         for schluessel in ("folge", "ms", "schleife"):
             if schluessel in a:
                 ka[schluessel] = a[schluessel]
+            else:
+                ka.pop(schluessel, None)
 
 
 def _maske_lose_teile_weg(K, b, c):
@@ -1417,45 +1423,6 @@ def _zelle(im, b, n):
     return im[(n // b.sp) * b.H:(n // b.sp + 1) * b.H, (n % b.sp) * b.W:(n % b.sp + 1) * b.W]
 
 
-def kaesemann_flugumhang():
-    """Sebastian 13.12. (837): Im Flugbild von gezogen fehlte dem Käsemann der Umhang (der Umhang hängt sonst senkrecht
-    hinter dem Rücken und findet bei waagerechtem Körper keinen Platz). Hier liegt er auf dem Rücken und weht vom Nacken
-    nach hinten, mit zwei Falten und eingekerbtem Ende; Kopf und Haut bleiben frei."""
-    import sys
-    from PIL import ImageDraw
-    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
-    import kaesemann as K
-    b = bogen("max_kaesemann")
-    c = b.get("gezogen", 2)
-    umriss = [(100, 284), (102, 264), (105, 244), (104, 226), (101, 210), (106, 214), (108, 202), (114, 210),
-              (119, 226), (124, 244), (123, 262), (115, 278), (106, 288)]
-    maske = Image.new("L", (b.W, b.H), 0)
-    ImageDraw.Draw(maske).polygon([(x, y) for y, x in umriss], fill=1)
-    neu = np.asarray(maske).astype(bool)
-    rgb = c[..., :3].astype(int)
-    haut = (rgb[..., 0] > 200) & (rgb[..., 1] > 150) & (rgb[..., 2] > 100) & (rgb[..., 2] < 190)
-    neu &= ~haut & ~(rgb == (115, 62, 57)).all(-1)
-    c[neu] = (*K.WEISS, 255)
-    for (y0, x0), (y1, x1) in (((104, 280), (106, 226)), ((112, 276), (116, 224))):
-        n = max(abs(y1 - y0), abs(x1 - x0))
-        for t in range(n + 1):
-            y, x = round(y0 + (y1 - y0) * t / n), round(x0 + (x1 - x0) * t / n)
-            if neu[y, x]:
-                c[y, x, :3] = K.WEISS_S
-    nm = np.pad(neu, 1)
-    c[neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:]), :3] = K.KONTUR
-    # Runde 4 (Sebastian: „fehlt noch die Halterung der Maske“): Von vorn läuft das Band von beiden Gläsern seitlich
-    # über Schläfe und Haar bis an den Kopfumriss.
-    def haar_oder_haut(p):
-        return p[3] > 0 and ((tuple(p[:3]) == (115, 62, 57)) or (p[0] > 200 and p[1] > 150 and p[2] < 190))
-    for start, schritt in ((306, -1), (324, 1)):
-        x = start
-        while 0 <= x < b.W and haar_oder_haut(c[90, x]):
-            c[90, x, :3] = K.GELB_K
-            x += schritt
-    b.put("gezogen", 2, c)
-
-
 if __name__ == "__main__":
     import sys
     sys.modules.setdefault("stufe_c", sys.modules[__name__])
@@ -1477,7 +1444,6 @@ if __name__ == "__main__":
     augen_angleichen()
     pixel_augen()
     kaesemann_nachziehen()
-    kaesemann_flugumhang()
     print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():
         b.speichern()

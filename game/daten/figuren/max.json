@@ -884,7 +884,7 @@
   },
   "lichtroehre_schwingen": {
    "von": 528,
-   "bilder": 26,
+   "bilder": 30,
    "ms": 90,
    "schleife": false
   },
@@ -1072,7 +1072,7 @@
    ]
   },
   "gezogen": {
-   "von": 554,
+   "von": 558,
    "bilder": 14,
    "ms": 60,
    "schleife": false

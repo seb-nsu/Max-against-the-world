@@ -1615,12 +1615,12 @@ func _morphaeus_faengt_pixel() -> void:
 	mor.schauen_zu(pix.position.x)
 	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
 	# PixelLab-Fassung (22.12.2026): Pixel ist ab dem ersten Bild in der Animation (am Boden, 110 px vor Morphäus),
-	# die echte Figur verschwindet sofort; der Text danach wartet, bis er Pixel gefangen hat (Bild 18 bei 100 ms)
+	# die echte Figur verschwindet sofort; der Text danach wartet, bis er Pixel gefangen hat (Bild 20 bei 100 ms)
 	if is_instance_valid(pix):
 		pix.visible = false
 		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))  # Pixels Sätze kommen aus Morphäus' Armen
 		_pixel_gefangen = true
-	await Spiel.get_tree().create_timer(1.9).timeout
+	await Spiel.get_tree().create_timer(2.1).timeout
 
 
 func _pixel_wieder_frei() -> void:

@@ -86,6 +86,12 @@ def _pixellab(name, w):
     return gif.streifen(f"pl2_{name}", w)
 
 
+def _auf_breite(c, w):
+    """Zelle mittig auf w verbreitern (der Bogen kann durch ein anderes Paket schon breiter sein)."""
+    rand = (w - c.shape[1]) // 2
+    return np.pad(c, ((0, 0), (rand, w - c.shape[1] - rand), (0, 0))) if rand > 0 else c
+
+
 # ---------------------------------------------------------------- Kopf aus den gezeichneten Bildern
 
 # Sebastian 20.12. (Paket 1): Bewegungen sehr gut, aber Gesicht, Haare und Schuhe verlieren Struktur und wirken
@@ -371,6 +377,12 @@ def nr_95017():
     bilder = [_max(_licht_schweif(q[i]), rf, an="lichtroehre_schwingen", kopf_von="talk", kopf_min=0.15,
                    flaeche_min=0.5)
               for i in range(30) if i not in LICHT_OHNE]
+    # Anfang und Schluss mit PixelLab (Fable-Bericht R6-PR-107: die Folge begann und endete mitten in der Pose): er zieht
+    # die Röhre aus der Tasche und tritt vor, am Ende tritt er zurück und steckt sie weg. Rand 0–6 Stand -> Ausfallschritt,
+    # 7 Röhre sinkt, 8 und 9 Röhre in der Tasche; die Schritte 4 und 3 laufen am Ende rückwärts.
+    rand = gif.streifen("pl2_max_licht_rand", b.W)
+    stand = b.get("idle", 0)
+    bilder = [stand] + rand[:7] + bilder[2:18] + [rand[i] for i in (7, 4, 3, 8, 9)] + [stand]
     _ersetzen("max", "lichtroehre_schwingen", bilder, 90)
 
 
@@ -429,7 +441,8 @@ def nr_95020():
         # PixelLab Weg C: Stand -> Stand als Schleife, der Körper wippt auf den Rädern, der Mopp pendelt; zweimal je
         # Zyklus, damit die Schleife so lang bleibt wie die GIF-Fassung (1,84 s, schritt_px unverändert)
         _modell_breiter()
-        _ersetzen("modell_0815", "walk", _pixellab("modell_walk", MODELL_W), 115, list(range(8)) * 2)
+        breite = bogen("modell_0815").W
+        _ersetzen("modell_0815", "walk", [_auf_breite(c, breite) for c in _pixellab("modell_walk", MODELL_W)], 115, list(range(8)) * 2)
         return
     _modell_breiter()
     b = bogen("modell_0815")
@@ -438,14 +451,9 @@ def nr_95020():
     _ersetzen("modell_0815", "walk", [_sauber(q[i], rf) for i in range(6, 29)], 80)
 
 
-def nr_95021():
-    """21 Modell 08/15 wischen: vorher 3 Bilder. Jetzt senkt er den Mopp, beugt sich vor, wischt in langen Zügen
-    und richtet sich wieder auf (ganzes GIF als Schleife, Bild 29 ≈ Bild 0)."""
-    _modell_breiter()
-    b = bogen("modell_0815")
-    rf = gif.randfarbe(b.get("idle", 0))
-    q = _quelle("modell_0815", "modell_wischen", breite=MODELL_W)
-    _ersetzen("modell_0815", "wischen", [_sauber(q[i], rf) for i in range(29)], 100)
+# 21 Modell 08/15 wischen: Die GIF-Fassung von hier ist raus (Fable-Bericht R6-PR-103: der Mopp klappte bei Start und
+# Ende um, in Bild 6 war er ein brauner Fleck). Die neue Fassung kommt aus Paket 1 (PR 148, stufe_c_gifs1.py, gleiche
+# Bilder wie der Hausmeister); bis dahin gelten die gezeichneten Bilder.
 
 
 # ---------------------------------------------------------------- Morphäus
@@ -527,7 +535,10 @@ def nr_95022():
         # Zelle 330 breit (Pixel am Boden ragt über 273 hinaus), Farben auf Morphäus- und Pixel-Bogen gerundet.
         b = bogen("morphaeus")
         breiter(b, 330)
-        _ersetzen("morphaeus", "kater_halten", gif.streifen("pl2_morphaeus_kater", 330), 100)
+        # Start (Stand, Schild sinkt, freie Hand vor) mit PixelLab, dafür fallen die zwei fast gleichen ersten Bilder weg
+        # (Fable-Bericht R6-PR-107)
+        bilder = gif.streifen("pl2_morphaeus_start", 330) + gif.streifen("pl2_morphaeus_kater", 330)[2:]
+        _ersetzen("morphaeus", "kater_halten", bilder, 100)
         return
     b = bogen("morphaeus")
     if b.W < MOR_W:

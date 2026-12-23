@@ -169,27 +169,10 @@
    ]
   },
   "vom_sofa_aufstehen": {
-   "von": 73,
-   "bilder": 9,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    7,
-    7,
-    7,
-    6,
-    8
-   ]
+   "von": 454,
+   "bilder": 15,
+   "ms": 110,
+   "schleife": false
   },
   "zeigen": {
    "von": 82,
@@ -217,16 +200,16 @@
    ]
   },
   "gehen_hinten": {
-   "von": 454,
+   "von": 469,
    "bilder": 15,
    "ms": 65,
    "schleife": true,
    "schritt_px": 58
   },
   "gehen_vorn": {
-   "von": 95,
-   "bilder": 8,
-   "ms": 120,
+   "von": 87,
+   "bilder": 13,
+   "ms": 75,
    "schleife": true,
    "schritt_px": 58
   },
@@ -292,7 +275,7 @@
    ]
   },
   "speer": {
-   "von": 469,
+   "von": 484,
    "bilder": 13,
    "ms": 100,
    "schleife": false,
@@ -538,7 +521,7 @@
    ]
   },
   "kapsel_einsteigen": {
-   "von": 87,
+   "von": 73,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -900,30 +883,10 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 217,
-   "bilder": 4,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    3,
-    0,
-    0
-   ]
+   "von": 497,
+   "bilder": 30,
+   "ms": 90,
+   "schleife": false
   },
   "lichtroehre_heben": {
    "von": 221,
@@ -1062,7 +1025,7 @@
    ]
   },
   "teig_gesicht": {
-   "von": 482,
+   "von": 527,
    "bilder": 23,
    "ms": 110,
    "schleife": false,
@@ -1109,21 +1072,10 @@
    ]
   },
   "gezogen": {
-   "von": 271,
-   "bilder": 3,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2
-   ]
+   "von": 550,
+   "bilder": 14,
+   "ms": 60,
+   "schleife": false
   },
   "kaugummi": {
    "von": 274,
@@ -1176,20 +1128,10 @@
    ]
   },
   "aufrappeln": {
-   "von": 280,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ]
+   "von": 118,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": false
   },
   "sneaker": {
    "von": 283,
@@ -1274,7 +1216,7 @@
    ]
   },
   "kochloeffel": {
-   "von": 118,
+   "von": 564,
    "bilder": 11,
    "ms": 110,
    "schleife": false,
