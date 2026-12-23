@@ -169,8 +169,8 @@ const WARTEN := {
 	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
 	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
 	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
-	"erzaehler":
-	[{gesten = ["fluestern", "drehbuch_suchen"], raum = "savanne", abstand = [20.0, 40.0]}],
+	# Fable-Review R6-AN-103: drehbuch_suchen nicht als Warte-Geste (das Heft klemmt im Stand schon unter dem Arm)
+	"erzaehler": [{gesten = ["fluestern"], raum = "savanne", abstand = [20.0, 40.0]}],
 	"zombie": [{gesten = ["verbeugen"], raum = "friedhof", abstand = [30.0, 60.0]}],
 	"geist": [{gesten = ["erschrecken"], abstand = [25.0, 45.0]}],
 	# sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt), spielt CQRaum keine Warte-Geste

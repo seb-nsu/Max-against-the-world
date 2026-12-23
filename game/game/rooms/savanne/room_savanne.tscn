@@ -179,4 +179,4 @@ position = Vector2(830, 140)
 position = Vector2(940, 330)
 
 [node name="CharacterFlamingos *" parent="Characters" unique_id=1245925696 instance=ExtResource("31_5fwol")]
-position = Vector2(290, 306)
+position = Vector2(320, 306)

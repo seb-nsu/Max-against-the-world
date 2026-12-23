@@ -1647,6 +1647,9 @@
    },
    "tiefe": 0.75,
    "skala": 0.9,
+   "figur_skala": {
+    "flamingos": 0.95
+   },
    "ebenen": [
     {
      "anker": "rechts",
@@ -1747,7 +1750,7 @@
      "id": "flamingos",
      "script_name": "Flamingos",
      "pos": [
-      290,
+      320,
       306
      ]
     }
