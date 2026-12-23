@@ -923,3 +923,10 @@ Zehn Gesten (Käsemann tasche, Modell 08/15 lesen und verbeugen, Moderwort zaube
 - **Gehaltene Stangen verdoppeln sich:** Beim Verbeugen mit Mopp zeichnete PixelLab einen zweiten, schrägen Stiel. Der zweite Lauf mit „only the head tilts, the fist and the single straight vertical mop handle do not move“ und seed 4711 war sauber.
 - **Kritzel auf ruhenden Flächen:** Nebets Schürze bekam dunkle Striche. Unterkörper ab einer Zeile aus der näheren Pose übernehmen und Bilder mit Flecken über der Zeile weglassen.
 - **Zweiter Lauf nicht immer besser:** „motion spread evenly“ ließ die Mutter drei Bilder stillstehen und dann springen. Erst ansehen, dann den besseren Lauf nehmen.
+
+Nachtrag P14 nach Sebastians Rückmeldung (22. Dezember 2026):
+
+- Käsemann aus Max-Posen: Kopf mit Maske und Füße nicht neu aufsetzen, sondern aus der nächsten gezeichneten Käsemann-Pose bzw. dem Stand übernehmen. Sonst springt die Maske und die Schuhfarbe wechselt von Bild zu Bild.
+- Lange gerade Requisiten (Moppstiel) über alle Zellen gegen Pose 0 begradigen; kleine Versätze über und unter der Faust wirken wie Schnitte.
+- Brille oder kleine Kopfteile, die PixelLab verliert, aus Pose 0 nach der Kopfvorderkante ausgerichtet zurückkopieren, auch ins Schlussbild.
+- Gewand mit Kritzelfarben: wo die Pose Stofffarbe hat, die Posenfarbe nehmen, danach Einzelpixel glätten.
