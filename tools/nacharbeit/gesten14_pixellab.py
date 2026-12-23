@@ -56,11 +56,19 @@ ZWISCHEN = {   # höchstens so viele Zwischenbilder je Wechsel
 }
 AUSLASSEN = {   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
     ("nebet", "probieren", 0, 1): {2, 3, 7},   # dunkle Flecken an Hüfte, Mund und Schürze
+    ("nebet", "probieren", 1, 2): {1, 2},   # zweite Kelle als brauner Fleck am Hals
 }
 UNTERKOERPER = {   # (fid, anim): ab dieser Zeile kommt alles aus der näheren gezeichneten Pose (PixelLab kritzelte
     # dunkle Striche und Flecken auf Nebets Schürze; Rock und Beine bewegen sich in der Geste nicht)
     ("nebet", "probieren"): 101,
+    ("moderwort_kochloeffel", "zaubern"): (140, 126),   # nur das Gewand links vom Löffel
 }
+STOFF_WIE_POSE = {   # (fid, anim): (Farben, Zeile ab, Spalte bis): wo Bild und nähere Pose dort Stoff zeigen, gilt die
+    # Pose (Moderwort: PixelLab schattierte das Gewand in jedem Bild anders und malte Hautfarbe auf den Rücken)
+    ("moderwort_kochloeffel", "zaubern"): ({(118, 66, 122), (158, 98, 162), (62, 39, 49), (24, 20, 37)}, 45, 126),
+}
+RUECKEN = {("moderwort_kochloeffel", "zaubern"): ({(186, 200, 175), (150, 159, 145), (158, 98, 162)}, (118, 66, 122), 60, 98)}
+GLAETTEN = {("moderwort_kochloeffel", "zaubern")}   # einzelne fremdfarbige Pixel im Gewand (Sprenkel nach der Palette)
 WEGLASSEN = {}
 ERSATZ = {}
 NUR_BILDER = {}
@@ -73,6 +81,16 @@ AUGE = {   # (anim, Bild im Käsemann-Blatt): Auge (y, x) von Hand; die Nasenspi
     ("tasche", 7): (43, 206), ("tasche", 8): (43, 206), ("tasche", 9): (43, 206), ("tasche", 10): (43, 206),
 }
 KRUMEN = {}
+STIEL = {   # (fid, anim): Spalten x0–x1, Zeilen y0–y1 eines Stiels, der in allen Bildern gerade wie in Pose 0 stehen
+    # soll (Modell 08/15: der Moppstiel hatte in den gezeichneten Verbeugeposen zwei Versätze über und unter der Faust)
+    ("modell_0815", "verbeugen"): (118, 137, 60, 194),
+}
+BRILLE = {   # (fid, anim): (Quellbild, Zeilen y0–y1, Spalten x0–x1, Zielbilder): Brille auf der Stirn wie in der Quelle;
+    # Morphäus hatte in der gezeichneten Schlusspose von haende_falten keine Brille, PixelLab ließ sie ausblenden
+    ("morphaeus", "haende_falten"): (0, 10, 21, 62, 86, [5, 6, 7, 1, 2]),
+}
+KOPF_AUS_POSE = {"tasche": (54, 178)}   # Käsemann-Geste: (Zeile, Spalte), darüber und rechts davon aus der näheren Pose
+FUESSE_WIE_STAND = {"tasche": 176}   # Käsemann-Geste: ab dieser Zeile Beine und Schuhe aus dem Stand
 
 
 def basis_anim(fid, an):
@@ -203,6 +221,25 @@ def loecher_fuellen(c, vorbild, beide):
     return n
 
 
+def sprenkel_weg(c, runden=2):
+    """Einzelne deckende Pixel, deren Farbe keiner der vier Nachbarn hat, bekommen die häufigste Nachbarfarbe.
+    Umriss und Luft bleiben (nur Pixel mit vier deckenden Nachbarn)."""
+    n = c.copy()
+    for _ in range(runden):
+        h, w = n.shape[:2]
+        alt = n.copy()
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                if alt[y, x, 3] == 0:
+                    continue
+                nb = [alt[y - 1, x], alt[y + 1, x], alt[y, x - 1], alt[y, x + 1]]
+                if any(q[3] == 0 for q in nb) or any((q == alt[y, x]).all() for q in nb):
+                    continue
+                farben = [tuple(q) for q in nb]
+                n[y, x] = max(set(farben), key=farben.count)
+    return n
+
+
 def zwischenbilder(fid, an, v, z, anfang, ende):
     """Rohstreifen: Bild 0 = Pose A wie hochgeladen, dann PixelLab-Bild 1 bis 8 (das letzte ≈ Pose B).
     Bild 0 legt die Lage fest; ist die Zelle inzwischen breiter oder die Figur verschoben (andere PRs),
@@ -233,8 +270,29 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
             c = fleck_weg(c, *FLECKEN[(fid, an, v, z)])
         c = sc.krumen_weg(c, KRUMEN.get((fid, an, v, z), 4))
         if (fid, an) in UNTERKOERPER:
-            y = UNTERKOERPER[(fid, an)]
-            c[y:] = (a if umriss_abstand(c, a) <= umriss_abstand(c, e) else e)[y:]
+            y, x = UNTERKOERPER[(fid, an)] if isinstance(UNTERKOERPER[(fid, an)], tuple) else (UNTERKOERPER[(fid, an)], None)
+            c[y:, :x] = (a if umriss_abstand(c, a) <= umriss_abstand(c, e) else e)[y:, :x]
+        if (fid, an) in STOFF_WIE_POSE:
+            farben, y, x = STOFF_WIE_POSE[(fid, an)]
+            p = a if umriss_abstand(c, a) <= umriss_abstand(c, e) else e
+            st_c, st_p = np.zeros(c.shape[:2], bool), np.zeros(c.shape[:2], bool)
+            for f in farben:
+                st_c |= (c[..., 3] > 0) & np.all(c[..., :3] == f, axis=-1)
+                st_p |= (p[..., 3] > 0) & np.all(p[..., :3] == f, axis=-1)
+            beide = (c[..., 3] > 0) & st_p   # auch Hautfarbe und Glanz, die PixelLab auf den Gewandrand malte
+            beide[:y] = False
+            beide[:, x:] = False
+            c[beide] = p[beide]
+            if (fid, an) in RUECKEN:   # Rest am Rücken außerhalb der Pose: Haut- und Glanzfarbe werden Gewand
+                fremd, ziel, ry, rx = RUECKEN[(fid, an)]
+                r = np.zeros(c.shape[:2], bool)
+                for f in fremd:
+                    r |= (c[..., 3] > 0) & np.all(c[..., :3] == f, axis=-1)
+                r[:ry] = False
+                r[:, rx:] = False
+                c[r, :3] = ziel
+        if (fid, an) in GLAETTEN:
+            c = sprenkel_weg(c)
         if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
             aus.append(c)
     zahl = ZWISCHEN.get((fid, an), MAX_ZWISCHEN)
@@ -288,6 +346,60 @@ def bauen(fid, an):
     return neu, folge
 
 
+def stiel_gerade(fid, an):
+    """Freistehende Stielstücke (schmale Läufe im Streifen, links Luft) entfernen und den Stiel aus Pose 0 dahinter
+    neu setzen, nur wo das Bild durchsichtig ist (hinter Faust und Kopf)."""
+    x0, x1, y0, y1 = STIEL[(fid, an)]
+    b = Bogen(fid)
+    a = b.anim(an)
+    vorlage = b.get(an, 0)
+    stiel = np.zeros(vorlage.shape[:2], bool)
+    for y in range(y0, y1):
+        stiel[y] = laeufe(vorlage[y, :, 3] > 0, x0, x1)
+    for i in range(1, a["bilder"]):
+        c = b.get(an, i)
+        for y in range(y0, y1):
+            c[y, laeufe(c[y, :, 3] > 0, x0, x1)] = 0
+        frei = stiel & (c[..., 3] == 0)
+        c[frei] = vorlage[frei]
+        b.put(an, i, c)
+    b.speichern()
+    print(f"{fid} {an}: Stiel gerade wie Pose 0")
+
+
+def brille_drauf(fid, an):
+    q, y0, y1, x0, x1, ziele = BRILLE[(fid, an)]
+    b = Bogen(fid)
+    quelle = b.get(an, q)
+
+    def vorn(c):   # vorderste Spalte des Kopfes (oberste 30 Zeilen) als Bezug
+        return int(np.nonzero((c[:30, :, 3] > 0).any(0))[0].max())
+    for i in ziele:
+        c = b.get(an, i)
+        dx = vorn(c) - vorn(quelle)
+        c[y0:y1, x0 + dx:x1 + dx] = quelle[y0:y1, x0:x1]
+        b.put(an, i, c)
+    b.speichern()
+    print(f"{fid} {an}: Brille aus Bild {q} in {ziele}")
+
+
+def laeufe(zeile, x0, x1, breite=6):
+    """Maske der schmalen, links freistehenden Läufe einer Zeile zwischen x0 und x1."""
+    m = np.zeros(len(zeile), bool)
+    x = x0
+    while x < x1:
+        if zeile[x] and not zeile[x - 1]:
+            e = x
+            while e < len(zeile) and zeile[e]:
+                e += 1
+            if e - x <= breite:
+                m[x:e] = True
+            x = e
+        else:
+            x += 1
+    return m
+
+
 def gesicht_anker(c, box):
     """Nasenspitze: die vorderste Hautstelle unter dem Haaransatz im Kopfbereich. Daran hängt das Auge fester als
     an Haar oder Stirn, deren Umriss PixelLab in jedem Bild anders legt."""
@@ -330,13 +442,27 @@ def kaesemann_dazu(an, neu, folge):
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
     posen = [Bogen("max").get(an, i) for i in range(anzahl)]
+    kposen = [b.get(an, i) for i in range(anzahl)]
+    kopf = KOPF_AUS_POSE.get(an)
     zellen = []
     for j, c in enumerate(neu):
         k = c.copy()
         K.umhang(k, 0)
-        K.maske(k, c, AUGE.get((an, anzahl + j)) or auge_wie_pose(c, posen))
+        if kopf:   # Kopf mit Maske aus der näheren gezeichneten Käsemann-Pose, die Maske springt sonst
+            y, x = kopf
+            p = min(range(anzahl), key=lambda i: umriss_abstand(c, posen[i]))
+            k[:y, x:] = kposen[p][:y, x:]
+        else:
+            K.maske(k, c, AUGE.get((an, anzahl + j)) or auge_wie_pose(c, posen))
         zellen.append(k)
     sc.anhaengen(b, an, zellen)
+    if an in FUESSE_WIE_STAND:   # Schuhe aller Gestenbilder wie im Stand (die Posen haben andere Sohlenfarben)
+        y = FUESSE_WIE_STAND[an]
+        stand = b.get("idle", 0)
+        for i in range(a["bilder"]):
+            c = b.get(an, i)
+            c[y:] = stand[y:]
+            b.put(an, i, c)
     a["folge"] = list(folge)
     b.speichern()
     print(f"max_kaesemann {an}: {len(zellen)} Zwischenbilder wie Max")
@@ -346,5 +472,9 @@ if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             neu, folge = bauen(fid, an)
+            if (fid, an) in BRILLE:
+                brille_drauf(fid, an)
+            if (fid, an) in STIEL:
+                stiel_gerade(fid, an)
             if fid == "max_kaesemann" and an in MAX_POSEN:
                 kaesemann_dazu(an, neu, folge)
