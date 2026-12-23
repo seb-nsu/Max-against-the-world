@@ -776,11 +776,20 @@ def nr_93008():
 
 
 def nr_93009():
-    """Nr. 9 goblin_1 pickel (Schleife): Spitzhacke schwingen vorher in 3 Posen. Jetzt ausholen über den Kopf,
-    zuschlagen, im Stein ruckeln (Bild 1–17), Hacke wieder hoch (Bild 12 rückwärts bis 2)."""
-    _alle("goblin_pickel", "pickel", nummern=range(1, 18), folge=list(range(1, 18)) + list(range(12, 1, -1)))
-    # Übergang Stand (Hacke auf der Schulter, halb von vorn) <-> Ausholen in Seitenansicht (PixelLab, 21.12.),
-    # sonst sprang der Goblin beim Start und Ende der Geste
+    """Nr. 9 goblin_1 pickel (Schleife): Spitzhacke schwingen vorher in 3 Posen. Seit 23.12. PixelLab-Skelett-
+    Animation des Stand-Sprites (Skelette aus den GIF-Bildern, Fable-Review R6-PR-110: im GIF schrumpfte der Kopf
+    beim Ausholen auf drei Viertel). Bild 0–7 ausholen über den Kopf, 8 zuschlagen, 9–10 Hacke im Stein, dann die
+    Hacke über den Schlag wieder hoch (rückwärts bis 0). Drei verschmierte PixelLab-Bilder sind aussortiert."""
+    b = bogen("goblin_1")
+    _, fid, _, _, oben, seite, _, _ = AUFTRAEGE["goblin_pickel"]
+    _hoeher(b, oben - (b.H - _basis_h(fid)))  # Zelle wie beim GIF-Einbau (170×137), darin liegt das Stand-Bild
+    _breiter_bis(b, _basis_w(fid) + 2 * seite)
+    neu = _ersetzen(b, "pickel", _pixellab("goblin_pickel", b.W))
+    a = b.anim("pickel")
+    a["ms"] = 100
+    a["folge"] = [neu[k] for k in list(range(11)) + [10] + list(range(9, -1, -1))]
+    # Übergang Stand (Hacke auf der Schulter) <-> erstes Ausholbild (PixelLab pixminimax, beide Enden fest,
+    # 23.12. neu, weil das erste Bild jetzt größer ist; Bilder mit Wischbögen aussortiert)
     _uebergang("goblin_1", "pickel", "goblin_uebergang")
 
 
