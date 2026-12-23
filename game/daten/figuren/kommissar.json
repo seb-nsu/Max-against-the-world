@@ -1,6 +1,6 @@
 {
  "bild": [
-  220,
+  224,
   198
  ],
  "animationen": {
@@ -186,7 +186,7 @@
   },
   "abfuehren": {
    "von": 58,
-   "bilder": 13,
+   "bilder": 15,
    "ms": 85,
    "schleife": false,
    "folge": [
@@ -202,7 +202,9 @@
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14
    ]
   },
   "walk": {

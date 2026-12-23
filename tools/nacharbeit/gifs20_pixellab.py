@@ -53,9 +53,12 @@ PLAN = {
                            [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 7, 6, 5, 6, 7, 8, 8, *range(9, 21),
                             20, 19, 19, 20, 20, 19, 19, 20, 20, 19, 19, 20,
                             18, 17, 16, 15, 14, 12, 10, 9, 8, 7, 4, 3, 2, 1, 0], 80),
-    # 47: stellt den Laptop ab (1–5), nimmt das Blatt vom Boden (6–8) und steht auf (9–11), liest (12)
-    ("kalle", "tabelle"): ([("kalle_ablegen", 256, range(6)), ("kalle_tabelle", 256, range(7))],
-                           _hin_her([0, *range(0, 7), 7, *range(7, 12)], [12] * 10, [*range(11, -1, -1)]), 90),
+    # 47: stellt den Laptop ab, dabei rutscht das Blatt aus der Weste und fällt zu Boden (2–5); hebt es auf (11–13),
+    # steht auf (14–16), liest (17). Zurück steckt er es in der Hocke wieder in die Weste (6)
+    ("kalle", "tabelle"): ([("kalle_ablegen", 256, range(2)), ("kalle_blatt", 256, range(5)),
+                            ("kalle_ablegen", 256, range(2, 6)), ("kalle_tabelle", 256, range(7))],
+                           _hin_her([0, 0, 1, 2, 3, 4, 5, 5, 11, 12, 12, 13, 14, 15, 16], [17] * 10,
+                                    [16, 15, 14, 6, 6, 10, 9, 8, 7, 1, 0]), 90),
     # 48: hebt den freien Arm, streckt ihn aus und zeigt
     ("kalle", "zeigen"): ([("kalle_zeigen", 256, [0, 1, 2, 3, 9, 12])], _hin_her([0, 0, 1, 2, 3, 4], [5] * 8), 90),
     # 49: stellt den Laptop ab, fährt aus der Hocke hoch und reißt die Fäuste hoch
@@ -68,11 +71,19 @@ PLAN = {
     # 51: dreht sich um, bis der Rücken zum Betrachter zeigt, schaut nach links, dreht sich zurück
     ("kommissar", "umsehen"): ([("kommissar_umsehen", 232, [0, 1, 2, 3, 4, 5, 6, 7, 8, 12])],
                                _hin_her([0, *range(0, 9)], [9] * 10), 100),
-    # 52: beugt sich vor, greift weit nach vorn und zieht die Hand heran; endet in der gezeichneten Greifpose
-    ("kommissar", "abfuehren"): ([("kommissar_abfuehren", 232, range(0, 13))], [*range(0, 13)], 85),
+    # 52: beugt sich vor, greift weit nach vorn und zieht die Hand heran; endet in der gezeichneten Greifpose.
+    # Kopf und Zigarre sind in allen Bildern die des Stands, das Buch behält seinen dunklen Einband
+    ("kommissar", "abfuehren"): ([("kommissar_abfuehren", 232, range(0, 15))], [*range(0, 15)], 85),
     # 53: tritt in den Ausfallschritt, stützt die Hände auf das Knie, federt nach und richtet sich auf
     ("leonidas", "dehnen"): ([("leonidas_dehnen", 256, [0, 2, 3, 4, 5, 6, 7, 12])],
                              _hin_her([0, *range(0, 7)], [7, 7, 7, 7, 6, 5, 6, 7, 7, 7, 6, 5, 6, 7, 7, 7]), 100),
+    # Leonidas nachgezogen (Prüfbericht 23.12., R6-PR-304): Pfeife aus Paket P11 (PR 158), Kopf, Beine und Schuhe
+    # sind die des Stands; beim Halten kippt die Pfeife zwischen den Fingern (9, 10)
+    ("leonidas", "pfeife_drehen"): ([("leonidas_pfeife_drehen", 256, range(0, 11))],
+                                    _hin_her([0, 0, 1, 2, 3, 4, 5, 6, 7],
+                                             [8, 8, 9, 8, 10, 8, 8, 9, 8, 10, 8, 8, 8]), 120),
+    # dieselben Posen und derselbe Ablauf wie bisher (folge None), Schuhe des Stands
+    ("leonidas", "bruellen"): ([("leonidas_bruellen", 256, range(0, 8))], None, 120),
 }
 
 
@@ -152,6 +163,30 @@ def sohle(c):
     return c
 
 
+def goblin_schuh(c):
+    """Goblin 2: Unter dem vorderen Schuh lag dessen Sohle als loser Strich, dazwischen fehlten Zeilen (R6-PR-311).
+    Im Stand die Lücke füllen; in den PixelLab-Bildern den Schuh um dieselben drei Zeilen verlängern."""
+    f = fussreihe(c)
+    x0 = (c.shape[1] - 96) // 2
+    braun = (115, 62, 57, 255)
+    if f + 3 < c.shape[0] and c[f + 3, :, 3].any() and not c[f + 1, :, 3].any():
+        c[f:f + 2, x0 + 24:x0 + 46] = braun
+        c[f + 1, [x0 + 23, x0 + 46]] = c[f, x0 + 23]
+        c[f + 2, x0 + 32:x0 + 45] = braun
+    elif f + 3 < c.shape[0] and not c[f + 1:, :, 3].any():
+        teil = c[f - 2:f + 1, :x0 + 47].copy()
+        c[f - 2:f + 1, :x0 + 47] = c[f - 3, :x0 + 47]
+        c[f + 1:f + 4, :x0 + 47] = teil
+    return c
+
+
+def rosa_weg(c):
+    """Einzelne rosa Pixel außen an der Kontur: Reste des Magenta-Hintergrunds (Prüfbericht R6-PR-310)."""
+    r, g, b = (c[..., i].astype(int) for i in range(3))
+    c[(c[..., 3] > 0) & (r > g + 35) & (b > g + 25) & (r > 90)] = 0
+    return c
+
+
 def zeilen_kuerzen(b):
     """Leere Zeilen am Bogenende weg, sonst rechnet cq_figur.gd die Figur zu hoch."""
     zeilen = -(-max(v["von"] + v["bilder"] for v in b.d["animationen"].values()) // b.sp)
@@ -167,18 +202,25 @@ def bauen(fid, namen):
             for i in range(v["von"], v["von"] + v["bilder"]):
                 z, sp = divmod(i, b.sp)
                 teil = b.im[z * b.H:(z + 1) * b.H, sp * b.W:(sp + 1) * b.W]
-                teil[:] = sohle(teil.copy())
+                teil[:] = rosa_weg(sohle(teil.copy()))
+    if fid == "goblin_2":
+        for i in range(max(v["von"] + v["bilder"] for v in b.d["animationen"].values())):
+            z, sp = divmod(i, b.sp)
+            teil = b.im[z * b.H:(z + 1) * b.H, sp * b.W:(sp + 1) * b.W]
+            if teil[..., 3].any():
+                teil[:] = goblin_schuh(teil.copy())
     pal = farben([b.get("idle", 0)] + [streifen(n, w)[k] for an in namen for n, w, _ in PLAN[(fid, an)][0]
                                        for k in ([0] if n in ENDE_AUS_GIF else [0, -1])])
     pal = pal[~(pal[:, None] == np.array(OHNE_FARBE.get(fid, [(-1, -1, -1)]))).all(2).any(1)]
     luft = b.H - 1 - fussreihe(b.get("idle", 0))   # Fußhöhe des Stands (Kalle und Klon: 8 Zeilen über dem Rand)
+    schuhe = {"leonidas": sohle, "goblin_2": goblin_schuh}.get(fid, lambda c: c)
     fertig = {}
     for an in namen:
         fertig[an] = []
         for name, w, nummern in PLAN[(fid, an)][0]:
             roh = streifen(name, w)
             for k in nummern:
-                c = sc.krumen_weg(auf_palette(sohle(roh[k]) if fid == "leonidas" else roh[k], pal), 30)
+                c = sc.krumen_weg(auf_palette(schuhe(roh[k]), pal), 30)
                 fertig[an].append(sc.schieben(c, 0, c.shape[0] - 1 - UNTEN - luft - fussreihe(c)))
     # Zelle so weit vergrößern, dass jede Bewegung hineinpasst
     links = rechts = oben = 0
@@ -188,7 +230,8 @@ def bauen(fid, namen):
         links, rechts = max(links, x0 - xs.min()), max(rechts, xs.max() - (x0 + b.W - 1))
         oben = max(oben, c.shape[0] - UNTEN - ys.min() - b.H)
     seite = int(max(links, rechts))
-    if seite:
+    if seite:   # 2 Spalten Luft, damit nichts den Zellrand berührt
+        seite += 2
         breiter(b, b.W + 2 * seite)
     _hoeher(b, int(oben))
     for an in namen:
@@ -200,13 +243,19 @@ def bauen(fid, namen):
             assert c.shape[:2] == (b.H, b.W), (fid, an, c.shape, b.H, b.W)
             zellen.append(c)
         a = b.anim(an)
-        for i in range(a["bilder"]):
-            b.put(an, i, np.zeros((b.H, b.W, 4), np.uint8))
+        for i in range(a["von"], a["von"] + a["bilder"]):   # alte Zellen leeren, außer eine andere Animation zeigt darauf
+            if any(v["von"] <= i < v["von"] + v["bilder"] for n, v in b.d["animationen"].items() if n != an):
+                continue
+            z, sp = divmod(i, b.sp)
+            b.im[z * b.H:(z + 1) * b.H, sp * b.W:(sp + 1) * b.W] = 0
         a["bilder"] = 0
         sc.anhaengen(b, an, zellen)
-        _, a["folge"], a["ms"] = PLAN[(fid, an)]
+        _, folge, a["ms"] = PLAN[(fid, an)]
+        a["folge"] = folge or a["folge"]
         print(f"{fid} {an}: {len(zellen)} Bilder, {len(a['folge']) * a['ms'] / 1000:.1f} s, Zelle {b.W}×{b.H}")
     zeilen_kuerzen(b)
+    for an, v in b.d["animationen"].items():   # keine Animation darf auf leere Zellen zeigen
+        assert all(b.get(an, i)[..., 3].any() for i in range(v["bilder"])), (fid, an)
     b.speichern()
 
 
