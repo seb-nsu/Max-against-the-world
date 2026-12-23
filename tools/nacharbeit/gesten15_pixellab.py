@@ -421,7 +421,7 @@ FUESSE_AUS_POSE = {   # (fid, anim): (Pose, ab Zeile): Unterschenkel der Zwische
 }
 
 
-PR172 = "6601c775"   # Zweig von P23 (PR 172): Opas fernbedienung_zielen (13 Zellen) und klein (9 Zellen) mit PixelLab
+PR172 = "b77ef4f4"   # Zweig von P23 (PR 172): Opas fernbedienung_zielen (13 Zellen) und klein (9 Zellen) mit PixelLab
 AUS_PR172 = ("fernbedienung_zielen", "klein")   # Fable-Review R6-PR-205: hier sprangen sie ohne Zwischenbild
 KOPF_AUS_STAND = {"batterie_einlegen": 74}   # R6-PR-207: Pose 1 und Zwischenbilder hatten den Kopf im alten Strich;
 # oberhalb der Zeile (unter dem Kragen) kommt Opa aus dem Stand, die Hände mit dem Gerät bleiben
