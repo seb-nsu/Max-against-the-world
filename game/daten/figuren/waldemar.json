@@ -19,9 +19,9 @@
   "walk": {
    "von": 8,
    "bilder": 12,
-   "ms": 69,
+   "ms": 67,
    "schleife": true,
-   "schritt_px": 150
+   "schritt_px": 144
   },
   "talk": {
    "von": 47,

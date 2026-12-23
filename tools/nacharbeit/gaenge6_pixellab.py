@@ -22,6 +22,9 @@ Nacharbeit je Bild:
 - lose Krümel (< 4 px) weg, kleine Löcher zu, Lücke zwischen den Beinen mit Kontur (luecken)
 - Stabmacher: Der Stand hat eine Bodenlinie (60 px) unter den Schuhen, PixelLab zog sie im Gang als Strich zwischen
   den Füßen mit; Pixel der untersten Zeile ohne Pixel darüber fallen weg
+- Dr. Werbepause: PixelLab malte die Schuhe in Anzugblau (38,43,68 / 72,77,107) statt Schwarz wie im Stand (Sebastian
+  22.12.: „Farben der Schuhe passen nicht“). Um jeden Knöchel (Skelett unten in WERBE_BEINE) werden die Pixel unterhalb
+  des Schienbeins ohne Musterpunkte in der Nähe schwarz (28,28,46), der Rand Sohlenschwarz (5,4,9)
 - Moderwort: PixelLab färbte die hintere Robenfalte unten flächig dunkelrot (Farben 62,39,49 und 115,62,57, im Stand
   nur als 1-px-Faltenlinie); dicke Flächen werden Robenviolett, die Randlinie bleibt als Falte
 
@@ -50,8 +53,8 @@ MS = {
     ("maklerin", "walk"): 51,         # walk_speed 112, schritt_px 68
     ("moderwort", "walk"): 78,        # walk_speed 120, schritt_px 112
     ("mutter", "walk"): 75,           # walk_speed 120, schritt_px 108
-    ("stabmacher", "walk"): 46,       # walk_speed 180, schritt_px 100
-    ("waldemar", "walk"): 69,         # walk_speed 180, schritt_px 150
+    ("stabmacher", "walk"): 39,       # walk_speed 180, schritt_px 84
+    ("waldemar", "walk"): 67,         # walk_speed 180, schritt_px 144
     ("zeldina", "walk"): 61,          # walk_speed 180, schritt_px 132
     ("sitcom_vater", "walk"): 69,     # walk_speed 120, schritt_px 100
     ("sitcom_vater", "walk_leer"): 69,
@@ -174,6 +177,41 @@ def bodenlinie_weg(c):
     return n
 
 
+# Dr. Werbepause: (Knie, Knöchel) rechts und links je Bild, in Zellkoordinaten (Skelett an PixelLab, Ausschnitt-Versatz
+# schon eingerechnet)
+WERBE_BEINE = [
+    [[166.1, 196.7], [211.6, 205.5], [181.6, 211.1], [202.6, 252.3]], [[163.4, 193.4], [201.6, 219.6], [187.8, 212.2], [211.0, 252.3]],
+    [[162.0, 201.3], [167.7, 247.3], [195.2, 222.2], [230.3, 252.3]], [[165.2, 210.1], [146.2, 252.3], [192.4, 226.3], [238.2, 233.4]],
+    [[167.4, 207.9], [154.3, 252.3], [183.4, 221.0], [227.0, 205.6]], [[173.6, 206.4], [179.6, 252.3], [165.2, 206.1], [209.0, 191.3]],
+    [[188.7, 211.1], [209.7, 252.3], [153.9, 190.6], [198.4, 203.1]], [[204.2, 217.9], [235.2, 252.3], [152.2, 193.2], [178.3, 231.4]],
+    [[206.2, 226.3], [250.1, 240.9], [154.2, 206.2], [149.9, 252.3]], [[203.3, 230.4], [248.2, 219.1], [158.5, 216.2], [129.6, 252.3]],
+    [[197.6, 221.5], [233.5, 192.3], [160.8, 209.4], [143.5, 252.3]], [[183.4, 212.6], [221.1, 185.8], [165.0, 206.8], [173.5, 252.3]],
+]
+SCHUH_FARBEN = [(72, 77, 107), (38, 43, 68), (28, 28, 46), (13, 14, 14), (92, 58, 38), (5, 4, 9)]
+
+
+def schuhe_schwarz(c, i):
+    """Dr. Werbepause: Schuhe wie im Stand schwarz färben (vor auf_boden, Koordinaten wie das Skelett)."""
+    n = c.copy()
+    h, w = n.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    a = n[..., 3] > 0
+    farb = np.zeros((h, w), bool)
+    for f in SCHUH_FARBEN:
+        farb |= sc.farbe(n, f)
+    punkt = ndimage.binary_dilation(a & ~farb, np.ones((5, 5), bool))   # Musterpunkte gehören zur Hose
+    farb &= ~punkt
+    b = WERBE_BEINE[i]
+    for (kx, ky), (ax, ay) in ((b[0], b[1]), (b[2], b[3])):
+        u = np.array([ax - kx, ay - ky])
+        u /= np.hypot(*u)
+        m = farb & (((xx - ax) * u[0] + (yy - ay) * u[1]) >= -2) & (np.hypot(xx - ax, yy - ay) <= 22)
+        rand = m & ~ndimage.binary_erosion(a, np.ones((3, 3), bool))
+        n[m, :3] = (28, 28, 46)
+        n[rand, :3] = (5, 4, 9)
+    return n
+
+
 def bauen(fid, gang):
     b = Bogen(fid)
     stand = b.get("idle", 0)
@@ -184,6 +222,8 @@ def bauen(fid, gang):
             c = kopf_oben(c, stand, VERSATZ[fid][1])
         if fid == "moderwort":
             c = robe_flecken_weg(c)
+        if fid == "dr_werbepause":
+            c = schuhe_schwarz(c, i)
         c = luecken(auf_boden(c, boden))
         if fid == "stabmacher":
             c = bodenlinie_weg(c)

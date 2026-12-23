@@ -50,9 +50,9 @@ FEST = {
                                  "Robe schleift am Boden, Band-Messung 84"),
     ("mutter", "walk"): (108, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                               "Band-Messung 96 (Rocksaum)"),
-    ("stabmacher", "walk"): (100, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+    ("stabmacher", "walk"): (84, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                   "Band-Messung 96"),
-    ("waldemar", "walk"): (150, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+    ("waldemar", "walk"): (144, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                 "breite Füße überlappen, Band-Messung 120"),
     ("zeldina", "walk"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                "Rocksaum verdeckt die Stiefel, Band-Messung 96"),

@@ -925,3 +925,8 @@ Zehn Gänge (Maklerin, Moderwort, Mutter, Stabmacher, Waldemar, Zeldina, Sitcom-
 - **Schmale Zellen: hinterer Fuß kann verschwinden.** Maklerin (98 px breit) hatte im ersten Lauf in einem Bild ein spitzes Bein ohne Schuh. Neuer Lauf mit kleinerem Ausschlag (0,45) und „pumps on both feet“ in der Beschreibung war sauber.
 - **Armschwung über Winkel, nicht über Punkte mischen.** Für Hermes' Joggen wurden die Arme zwischen Stand und getauschten Armen gemischt; lineares Mischen der Punkte zog die Arme durch den Körper, Mischen der Winkel nicht.
 - **GIF- oder Meshy-Weg vergleichen.** Dr. Werbepause rennen gab es auch aus dem Gemini-GIF (PR 148, 11 Bilder); dort verschmierte das Punktemuster des Anzugs. Der Meshy-Weg behält das Muster und wurde genommen.
+- **Rückmeldung Sebastian (22.12.) und Nachbesserung, 6 Generierungen.**
+  - Stabmacher wirkte mit dem Opa-Clip stelzig (hoch gerissenes, gestrecktes Vorderbein). Mit dem ruhigeren Clip casual_walk und Ausschlag 0,8 sah der Gang natürlich aus.
+  - Waldemar hatte einen Sprung in der Mitte. Im Meshy-Clip rutscht der Fuß beim Aufsetzen noch nach vorn, und die Standphase ist ungleichmäßig. Jetzt wird das Skelett vor dem Senden geglättet: Ein Bild mit Bodenkontakt, nach dem der Fuß noch vorgeht, wird angehoben. Der Standfuß wandert gleichmäßig, das Knie wird per Winkelrechnung nachgesetzt.
+  - Dr. Werbepause hatte Schuhe in Anzugblau statt Schwarz wie im Stand. Das ist im Skript nach Farbe und Skelett umgefärbt.
+  - Lehre: Vor dem Senden den Weg beider Knöchel über den Zyklus ansehen. Der Standfuß muss gleichmäßig nach hinten wandern, sonst springt der Gang. Schuh- und Sohlenfarbe gegen den Stand prüfen.
