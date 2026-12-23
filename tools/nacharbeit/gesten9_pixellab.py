@@ -15,6 +15,9 @@ Ausgelassen (im Spieltempo geprüft):
 Zweiter Lauf: FBI-Agent geraet (der erste schmierte hellbraune Flecken auf den Mantel und sprang im dritten Bild;
 der zweite mit initial_pose und seed 4711 streckt den Arm gleichmäßig) und Geier eincremen (der erste ließ den
 Flügel in einem Bild hochschnellen und färbte das Gesicht grau; der zweite hebt ihn gleichmäßig).
+Nachbesserung nach Sebastians Rückmeldung (22.12.): FBI-Agent mit Kopf (Nase, Augen) aus den Posen (KOPF), Geier mit
+Hand und Creme aus den Posen (REQUISIT) und Spiegel aus Pose B (SPIEGEL), Hausmeister verbeugen 1 → 2 neu erzeugt
+(der erste Lauf setzte den Kopf ohne dunklen Hals auf hellen Rücken).
 
 Rohbilder: quellen/stufe_c/pl9_<fid>_<anim>_<ab>.png (Streifen, Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
 Aufruf: python3 tools/nacharbeit/gesten9_pixellab.py [fid ...]
@@ -51,6 +54,20 @@ NUR_BILDER = {("geier", "eincremen", 0, 1): 6}   # im 7. Bild scheint der Spiege
 # Flecken, die PixelLab in die Zwischenbilder gemalt hat: (x0, y0, x1, y1) in der Zelle und die Fremdfarben dort.
 # FBI-Agent geraet: hellbrauner Fleck am Ellbogen (Westenfarben auf dem Mantelärmel); in Pose B ist der Bereich frei.
 FLECKEN = {("fbi_agent", "geraet", 1, 2): ((92, 66, 106, 98), [(131, 113, 93), (184, 163, 135), (235, 197, 179)])}
+# Kopf aus den gezeichneten Posen (Sebastian 22.12.: Nase verschwindet, Augen passen nicht): Kopfbereich als
+# Liste von Rechtecken (x0, y0, x1, y1) in der Zelle. Die erste Hälfte der Zwischenbilder bekommt den Kopf von
+# Pose A, die zweite den von Pose B, jeweils an der Stelle, wo PixelLab den Kopf hingesetzt hat.
+FBI_KOPF = [(55, 0, 105, 34), (68, 34, 105, 41), (74, 41, 105, 46)]
+KOPF = {("fbi_agent", "geraet"): FBI_KOPF, ("fbi_agent", "lesen"): FBI_KOPF, ("fbi_agent", "taste_geben"): FBI_KOPF}
+# Requisit in der Hand aus den gezeichneten Posen (Sebastian 22.12.: „die Creme schwebt und verschwindet vom
+# Flügel“): (Kasten in Pose A, Kasten in Pose B, Löschkasten im Zwischenbild, Requisitfarben). Die Requisitfarben im
+# Löschkasten werden mit Gefieder gefüllt, dann kommt Hand mit Tiegel aus A (erste Hälfte) bzw. Hand mit Tube aus B
+# (zweite Hälfte) hinein, schrittweise von der Stelle in A zur Stelle in B verschoben.
+REQUISIT = {("geier", "eincremen", 0, 1): ((43, 36, 54, 49), (44, 40, 56, 52), (41, 35, 57, 55),
+                                           [(222, 199, 213), (226, 130, 154)])}
+# Spiegel: Im letzten Zwischenbild ließ PixelLab den Handspiegel weg; dort kommt er aus Pose B (nur wenn im Suchkasten
+# höchstens 5 Pixel Spiegelweiß sind, sonst gäbe es zwei Spiegel).
+SPIEGEL = {("geier", "eincremen", 0, 1): ((55, 25, 65, 40), (55, 0, 80, 40), (222, 199, 213))}
 KRUMEN = {("fbi_agent", "geraet", 1, 2): 12}   # loser Punkt unter dem Ellbogen
 # Folgen vor P9 als (Pose, Schritte), damit das Skript wiederholbar bleibt
 ALTE_FOLGE = {
@@ -132,6 +149,67 @@ def fleck_weg(c, box, farben):
     return n
 
 
+def _maske(shape, rechtecke):
+    m = np.zeros(shape[:2], bool)
+    for x0, y0, x1, y1 in rechtecke:
+        m[y0:y1, x0:x1] = True
+    return m
+
+
+def kopf_einsetzen(c, pose, rechtecke, weit=5):
+    """Kopf der gezeichneten Pose in das Zwischenbild setzen, verschoben auf die beste Deckung der Umrisse."""
+    m = _maske(c.shape, rechtecke)
+    ziel = (c[..., 3] > 0) & m
+    best = None
+    for dy in range(-weit, weit + 1):
+        for dx in range(-weit, weit + 1):
+            q = sc.schieben(pose, dx, dy)
+            d = int((((q[..., 3] > 0) & sc.schieben(m[..., None].astype(np.uint8), dx, dy)[..., 0].astype(bool)) != ziel).sum())
+            if best is None or d < best[0]:
+                best = (d, dx, dy)
+    _, dx, dy = best
+    q = sc.schieben(pose, dx, dy)
+    mq = sc.schieben(m[..., None].astype(np.uint8), dx, dy)[..., 0].astype(bool)
+    n = c.copy()
+    n[m | mq] = 0
+    n[mq & (q[..., 3] > 0)] = q[mq & (q[..., 3] > 0)]
+    # was unter dem Kopfbereich aus dem Zwischenbild bleibt, aber außerhalb des verschobenen Bereichs liegt
+    rest = m & ~mq & (c[..., 3] > 0)
+    unten = rest & (np.arange(c.shape[0])[:, None] >= max(y1 for _, _, _, y1 in rechtecke) + dy)
+    n[unten] = c[unten]
+    # Fugen zwischen eingesetztem Kopf und Körper (durchsichtige Spalten) mit dem Nachbarpixel füllen
+    deck = n[..., 3] > 0
+    zu = ndimage.binary_closing(deck, structure=np.ones((3, 3), bool), iterations=1)
+    loch = zu & ~deck & ndimage.binary_dilation(m | mq, iterations=2)
+    if loch.any():
+        _, (iy, ix) = ndimage.distance_transform_edt(~deck, return_indices=True)
+        n[loch] = n[iy[loch], ix[loch]]
+    return sc.krumen_weg(n, 4)
+
+
+def _requisit(pose, kasten, farben):
+    x0, y0, x1, y1 = kasten
+    hell = np.zeros(pose.shape[:2], bool)
+    for f in farben:
+        hell |= (pose[..., 3] > 0) & np.all(pose[..., :3] == f, axis=-1)
+    hell &= _maske(pose.shape, [kasten])
+    m = ndimage.binary_dilation(hell, structure=np.ones((3, 3), bool)) & (pose[..., 3] > 0) & _maske(pose.shape, [kasten])
+    return m, np.array(np.nonzero(hell)).mean(1)
+
+
+def requisit_einsetzen(c, a, e, t, kasten_a, kasten_e, loesch, farben):
+    ma, sa = _requisit(a, kasten_a, farben)
+    me, se = _requisit(e, kasten_e, farben)
+    n = fleck_weg(c, loesch, farben)
+    quelle, m, s0 = (a, ma, sa) if t < 0.5 else (e, me, se)
+    ziel = sa + t * (se - sa)
+    dy, dx = [int(round(v)) for v in ziel - s0]
+    ys, xs = np.nonzero(m)
+    ok = (ys + dy >= 0) & (ys + dy < c.shape[0]) & (xs + dx >= 0) & (xs + dx < c.shape[1])
+    n[ys[ok] + dy, xs[ok] + dx] = quelle[ys[ok], xs[ok]]
+    return n
+
+
 def zwischenbilder(fid, an, v, z, anfang, ende):
     x0, y0, x1, y1 = AUSSCHNITT.get((fid, an, v, z), (0, 0, anfang.shape[1], anfang.shape[0]))
     a, e = anfang[y0:y1, x0:x1], ende[y0:y1, x0:x1]
@@ -152,6 +230,17 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
             aus.append(c)
     if len(aus) > MAX_ZWISCHEN:
         aus = [aus[int(round(i))] for i in np.linspace(0, len(aus) - 1, MAX_ZWISCHEN)]
+    if (fid, an, v, z) in REQUISIT:
+        aus = [requisit_einsetzen(c, a, e, (k + 1) / (len(aus) + 1), *REQUISIT[(fid, an, v, z)])
+               for k, c in enumerate(aus)]
+    if (fid, an, v, z) in SPIEGEL:
+        kasten, such, weiss = SPIEGEL[(fid, an, v, z)]
+        m = _maske(e.shape, [such])
+        aus = [kopf_einsetzen(c, e, [kasten], weit=2)
+               if 2 * k >= len(aus) and (m & np.all(c[..., :3] == weiss, axis=-1) & (c[..., 3] > 0)).sum() <= 5 else c
+               for k, c in enumerate(aus)]
+    if (fid, an) in KOPF:
+        aus = [kopf_einsetzen(c, a if 2 * k < len(aus) else e, KOPF[(fid, an)]) for k, c in enumerate(aus)]
     voll = []
     for c in aus:
         n = np.zeros_like(anfang)

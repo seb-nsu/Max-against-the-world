@@ -131,7 +131,7 @@
   },
   "verbeugen": {
    "von": 87,
-   "bilder": 5,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -142,10 +142,11 @@
     1,
     1,
     4,
+    5,
     2,
     2,
     2,
-    2,
+    5,
     4,
     1,
     1,
