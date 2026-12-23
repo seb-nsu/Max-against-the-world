@@ -500,6 +500,30 @@ def nr_90():
     einbauen(b, "hausschuh", aus, [0, *range(1, n), 0], 75)
 
 
+HAUT, HAUTSCHATTEN, LINIE, WEISS = (243, 192, 165), (189, 127, 138), (28, 17, 14), (239, 240, 237)
+
+
+def arm_farben(c, um):
+    """Schmidts Arm: Ärmel nur braun, Manschette weiß, Hand nur Haut, Schatten und Linie (keine Haar- oder Mappenfarben)."""
+    r = c[..., :3].astype(int)
+    a = (c[..., 3] > 0) & ~ist(c, um)
+    hell = r @ (.3, .59, .11)
+    braun = a & (r[..., 0] < 145) & (r[..., 0] - r[..., 2] > 40) & (np.abs(r[..., 1] - r[..., 0] * .67) < 14)
+    kern = ndimage.binary_opening(braun | a & (hell < 45), np.ones((5, 5), bool))
+    weiss = ist(c, WEISS, (155, 185, 184))
+    aermel = ndimage.binary_dilation(kern, ACHT) & a & ~weiss
+    hand = groesste(np.where((a & ~aermel)[..., None], c, 0))[..., 3] > 0   # der Rest sind Ärmelecken an der Schulter
+    aermel = a & ~hand
+    ersetzen(c, aermel & ~braun & (hell >= 45), aermel & braun)
+    c[aermel & (hell < 45), :3] = LINIE
+    c[hand, :3] = HAUTSCHATTEN
+    c[hand & ((hell > 175) | (r[..., 0] > 200) & (r[..., 1] > 180)), :3] = HAUT
+    c[hand & (hell < 45), :3] = LINIE
+    if kern.any():
+        c[hand & (ndimage.distance_transform_edt(~aermel) <= 2), :3] = WEISS   # Manschette
+    return einzelpixel(c)
+
+
 def nr_91():
     b = Bogen("schmidt")
     _breiter_bis(b, 170)
@@ -516,8 +540,19 @@ def nr_91():
         m = np.zeros(c.shape[:2], bool)
         m[55:135, vorn:] = True
         k = st.copy()
-        a = m & (c[..., 3] > 0) & ((st[..., 3] == 0) | ist(st, um))
-        k[a] = c[a]
+        a = m & (c[..., 3] > 0)
+        # Zeilen, in denen nur die Jackenkante um ein, zwei Pixel wackelt, bleiben Stand (sonst lose Punkte)
+        weit = a[:, vorn + 3:].any(1)
+        weit |= np.roll(weit, -1) | np.roll(weit, -2)
+        a &= weit[:, None]
+        voll = a[:, vorn:vorn + 4].all(1)
+        if a[:, vorn + 25:].any():   # unter der Achsel ebenso, wenn der Arm schräg nach unten zeigt
+            unten = np.arange(len(voll)) > np.nonzero(voll)[0].max()
+            a[unten, vorn:vorn + 4] = False
+        a = groesste(np.where((ndimage.binary_opening(a, np.ones((2, 2), bool)))[..., None], c, 0))
+        c = arm_farben(umriss(a, um), um)
+        neu = (c[..., 3] > 0) & ((st[..., 3] == 0) | ist(st, um))
+        k[neu] = c[neu]
         aus.append(groesste(k))
     i = {n: j for j, n in enumerate(z)}
     folge = [0, *[i[n] for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 14, 13, 16, 17, 18, 19, 20, 21, 22)], 0]
