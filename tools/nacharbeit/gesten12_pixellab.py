@@ -4,15 +4,13 @@ Wie gesten7–11_pixellab.py: Für jeden harten Posenwechsel hat PixelLab (anima
 festgehalten, 1 Generierung je Wechsel) 8 Bilder gezeichnet. Die gezeichneten Posen bleiben unverändert im Bogen,
 die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pose B gehalten, zurück.
 
-Umgesetzt: lichtroehre_heben, mit_drachenei, mit_energiezelle, mit_kornsack (Stand → Mitbringsel im Arm),
-nudeln (0 → 1 → 2), pastille, regen_wischen, ruecken_halten (0 → 1), schlucken, stempel_ansehen.
+Umgesetzt (seit 23.12. nur noch): mit_kornsack (Stand → Sack im Arm) und nudeln (0 → 1 → 2). Die übrigen Gesten
+im Stehen baut gesten12_baukasten.py aus dem Stand (Sebastians Rückmeldung 22.12.: Sohlen, blaue Ränder, kleiner
+Max); die PixelLab-Rohstreifen dafür liegen nur noch in der Git-Geschichte (Commit 4ffb697d).
 Ausgelassen bzw. hart gelassen (im Spieltempo geprüft):
 - landung, pfuetze, pfuetze_sprung: Die Folge zeigt nur Bild 1 (Zustand ab Szenenbeginn), es gibt keinen Wechsel
   innerhalb der Geste.
 - nudeln 2 → 3: PixelLab riss den Mund weit auf und verlor die Stäbchen; der Wechsel ist nur die Hand am Mund.
-- ruecken_halten 1 → 2: nur die Miene ändert sich.
-Zweite Läufe (seed 815): pastille 0 → 1 (Pastille flog frei durch die Luft), mit_energiezelle 0 → 1 (Leuchtring
-um die Zelle).
 
 Rohbilder: quellen/stufe_c/pl12_<fid>_<anim>_<ab>.png (Streifen aus 9 Bildern: Pose A wie hochgeladen, dann
 Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B). Hochgeladen wurde nur der gemeinsame Umriss beider Posen mit
@@ -37,26 +35,13 @@ QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 BASIS = "f5429588"   # main vor P12: daraus kommen die alten Folgen
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
-    ("max", "lichtroehre_heben"): [(0, 1)],
-    ("max", "mit_drachenei"): [(0, 1)],
-    ("max", "mit_energiezelle"): [(0, 1)],
     ("max", "mit_kornsack"): [(0, 1)],
     ("max", "nudeln"): [(0, 1), (1, 2)],
-    ("max", "pastille"): [(0, 1), (1, 2)],
-    ("max", "regen_wischen"): [(0, 1), (1, 2)],
-    ("max", "ruecken_halten"): [(0, 1)],
-    ("max", "schlucken"): [(0, 1), (1, 2), (2, 0)],
-    ("max", "stempel_ansehen"): [(0, 1), (1, 2)],
 }
 WEGLASSEN = {}
 ERSATZ = {}
-NUR_BILDER = {   # nur die ersten n PixelLab-Bilder: danach schwebt die Pastille frei über der Hand bzw. leuchtet die Zelle
-    ("max", "pastille", 0, 1): 4,
-    ("max", "mit_energiezelle", 0, 1): 3,
-}
-FLECKEN = {   # PixelLab malte einen roten Stempel in die Handfläche, den die gezeichneten Posen nicht haben
-    ("max", "stempel_ansehen", 0, 1): ((0, 0, 378, 145), [(228, 59, 68)]),
-}
+NUR_BILDER = {}
+FLECKEN = {}
 KRUMEN = {}
 
 
