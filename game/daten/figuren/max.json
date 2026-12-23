@@ -170,8 +170,8 @@
   },
   "vom_sofa_aufstehen": {
    "von": 485,
-   "bilder": 24,
-   "ms": 100,
+   "bilder": 15,
+   "ms": 110,
    "schleife": false
   },
   "zeigen": {
@@ -200,14 +200,14 @@
    ]
   },
   "gehen_hinten": {
-   "von": 522,
+   "von": 513,
    "bilder": 15,
    "ms": 65,
    "schleife": true,
    "schritt_px": 58
   },
   "gehen_vorn": {
-   "von": 509,
+   "von": 500,
    "bilder": 13,
    "ms": 75,
    "schleife": true,
@@ -883,7 +883,7 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 537,
+   "von": 528,
    "bilder": 26,
    "ms": 90,
    "schleife": false
@@ -1072,8 +1072,8 @@
    ]
   },
   "gezogen": {
-   "von": 563,
-   "bilder": 15,
+   "von": 554,
+   "bilder": 14,
    "ms": 60,
    "schleife": false
   },

@@ -1231,7 +1231,8 @@ def pulli_flecken_alle(fid):
 
 
 # Bewegungen, die stufe_c_gifs2 aus Sebastians GIFs neu aufbaut: die alten Augen-Stempel säßen neben dem Kopf
-AUGEN_OHNE = {"vom_sofa_aufstehen", "gehen_vorn", "gehen_hinten", "lichtroehre_schwingen", "gezogen", "aufrappeln"}
+AUGEN_OHNE = {"vom_sofa_aufstehen", "gehen_vorn", "gehen_hinten", "lichtroehre_schwingen", "gezogen", "aufrappeln",
+              "landung", "sneaker"}
 
 
 def augen_angleichen():
