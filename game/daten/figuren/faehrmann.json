@@ -19,9 +19,9 @@
   "walk": {
    "von": 49,
    "bilder": 12,
-   "ms": 72,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 72
   },
   "bart_kratzen": {
    "von": 16,

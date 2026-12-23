@@ -11,6 +11,12 @@ nach; der Wirt ist Humbert): Grimmzahn, Humbert, Goblin 2 und Alwin kommen nicht
 Skelett (tools/nacharbeit/gang_skelett.py): Standfuß wandert gleichmäßig nach hinten, beide Beine gleich, um einen
 halben Zyklus versetzt. Alwin Bild 10–11 aus einem zweiten Lauf (Seed 7), im ersten war der Rocksaum braun.
 
+Fable-Review 23.12. (docs/review/2026-12-23, Kap. 4.4): R6-PR-110 Alwin, Goblin 2, Grimmzahn und Humbert waren im
+Gang 2–6 px kleiner als im Stand → auf Standhöhe gestreckt (strecken). R6-PR-108 Kommissar: Kopf und Hände in
+mehreren Bildern ohne Umriss → aus dem Stand. R6-PR-105 Fährmann: Gang im anderen Strich als der Stand → neu aus dem
+gleichmäßigen Skelett (S=44, Vorlage Stand mit Nase aus PR 155), alles bis zum Kittelsaum aus dem Stand
+(faehrmann_stand).
+
 Das Skript liest die Bögen aus dem Arbeitsstand (nicht aus einem festen Commit), ersetzt nur die Animation „walk“
 und ist wiederholbar: Ändert ein anderer Zweig dieselben Bögen, nach dem Merge einfach neu laufen lassen.
 
@@ -20,8 +26,10 @@ Nacharbeit je Bild:
 - Grimmzahn: Schild pixelgenau aus dem Stand (PixelLab streute rote, grüne und blaue Pixel in Schrift und Rand),
   helle Schildfarbe an den Stiefeln weg (hell_weg)
 - Goblin 2: helle Sohlenkante (Farbe des Hemds) und grüne Pixel in den untersten 30 Zeilen werden Umriss, 1-px-Spalt zu
-- Fährmann: Stab 3 px angehoben (schliff sonst am Boden mit, weil er fest an der Hand hängt)
-- Fährmann: Nase/Profil wie im Stand aus PR 155 (nase)
+- Fährmann: Hut, Kopf, Bart, Rumpf, Arme, Stab oben und Kittel bis zum Saum aus dem Stand mit Nase aus PR 155,
+  Gangbeine mit Standkontur, gehobenes Knie sauber (faehrmann_stand); Stab 3 px angehoben (stab_heben)
+- Kommissar: Kopf, Zigarre und Hände aus dem Stand
+- Alwin, Goblin 2, Grimmzahn, Humbert: Oberschenkel gestreckt, höchstes Gangbild so hoch wie der Stand
 - Toadi: Bild 6 hatte grüne Pixel an den Händen, Hände aus Bild 5
 
 Tempo: ms so, dass schritt_px / Zyklusdauer zum walk_speed der Figur passt (tools/schritt.py --pruefen, 15 %).
@@ -51,7 +59,7 @@ MS = {
     "toadi": 50,           # walk_speed 180, schritt_px 108, rennt (laufen_zu 150 im Thronsaal: Beinfaktor 0,83)
     "zeldina_finale": 78,  # Finale: laufen_zu 90, schritt_px 84
     "alwin": 33,           # walk_speed 180, schritt_px 72
-    "faehrmann": 72,       # walk_speed 120, schritt_px 104
+    "faehrmann": 50,       # walk_speed 120, schritt_px 104
     "goblin_2": 44,        # walk_speed 90, schritt_px 48
     "gollo": 45,           # walk_speed 115, schritt_px 62
     "grimmzahn": 50,       # walk_speed 100, schritt_px 60
@@ -210,6 +218,64 @@ def gruen_weg(c, ersatz):
     return teil_aus(c, ersatz, box, (3, 4))
 
 
+def faehrmann_stand(c, ref, saum=146):
+    """Fable-Review 23.12., R6-PR-105: PixelLab zeichnete den Fährmann mit brauner Kontur, kürzerem Kittel, kürzerem
+    Bart, flacherem Hut und geraderem Rücken. Alles bis zum Kittelsaum (Zeile 146, mit Fransen) kommt daher aus dem
+    Stand (ref = Stand mit Nase aus PR 155), am Rumpf ausgerichtet (Kopf und Arme stehen im Skelett still); darunter
+    bleiben die Gangbeine, deren braune Außenkontur (62,39,49) die Standkontur (24,20,37) bekommt."""
+    n = c.copy()
+    a = n[..., 3] > 0
+    rand = a & ~ndimage.binary_erosion(a)
+    n[rand & (n[..., :3] == (62, 39, 49)).all(-1), :3] = (24, 20, 37)
+    q = ref[:100, :, 3] > 0
+    best = None
+    for dy in range(-8, 9):
+        for dx in range(-4, 5):
+            f = np.zeros_like(q)
+            src = n[max(0, dy):100 + dy, max(0, dx):n.shape[1] + min(0, dx), 3] > 0
+            f[max(0, -dy):max(0, -dy) + src.shape[0], max(0, -dx):max(0, -dx) + src.shape[1]] = src
+            wert = (f & q).sum() / max(1, (f | q).sum())
+            if best is None or wert > best[0]:
+                best = (wert, dx, dy)
+    _, dx, dy = best
+    r = np.roll(np.roll(ref, dy, 0), dx, 1)
+    if dy > 0:
+        r[:dy] = 0
+    grenze = saum + dy
+    m = r[..., 3] > 0
+    # Das gehobene Knie ragt vorn aus dem Kittel: Beinpixel knapp über dem Saum außerhalb des Standkittels bleiben,
+    # wenn sie mit dem Bein darunter zusammenhängen (nur Hautfarben, die Fransen des Gangs über dem Knie nicht).
+    a = n[..., 3] > 0
+    haut = (n[..., :3] == (194, 133, 105)).all(-1) | (n[..., :3] == (184, 111, 80)).all(-1)
+    band = a & ~m & haut
+    band[:grenze - 16] = False
+    band[grenze:] = a[grenze:]
+    lab, _ = ndimage.label(band, ndimage.generate_binary_structure(2, 2))
+    bein = np.isin(lab, np.unique(lab[grenze:][band[grenze:]]))
+    bein[grenze:] = False
+    n[:grenze][~bein[:grenze]] = 0
+    m[grenze:] = False
+    n[m] = r[m]
+    # Knie über dem Saum: kleine Reste weg, Außenkante in Standkontur
+    knie = bein & ~m
+    lab, k = ndimage.label(knie)
+    for i in range(1, k + 1):
+        if (lab == i).sum() < 6:
+            n[lab == i] = 0
+            knie[lab == i] = False
+    # Kerben, die die Gangfransen im Knie hinterlassen, schließen (nur über dem Saum, außerhalb des Kittels)
+    voll = ndimage.binary_fill_holes(ndimage.binary_closing(knie | (n[..., 3] > 0) & ~m, np.ones((3, 3)), 2))
+    neu = voll & ~(n[..., 3] > 0) & ~m
+    neu[grenze:] = False
+    neu[:grenze - 16] = False
+    n[neu] = (194, 133, 105, 255)
+    knie |= neu
+    a = n[..., 3] > 0
+    kante = knie & a & ~ndimage.binary_erosion(a)
+    n[kante, :3] = (24, 20, 37)
+    return n
+
+
 def nase(c):
     """Fährmann: Nase/Profil wie im Stand aus PR 155 (Paket 8, Rückmeldung 22.12.). Der Kopf jedes Gangbilds wird am
     Bezugskopf (pl5_faehrmann_kopf.png = Stand, Zeilen 10–38, Spalten 70–101) ausgerichtet, ohne die Nasenpixel;
@@ -236,6 +302,30 @@ def nase(c):
     return n
 
 
+# Figuren, deren Gang auf Standhöhe gestreckt wird (Fable-Review 23.12., R6-PR-110: 2 bis 6 px kleiner als der Stand,
+# Größensprung beim Anhalten). Das gleichmäßige Skelett senkt die Hüfte, damit der Standfuß den Boden erreicht.
+STRECKEN = ("alwin", "goblin_2", "grimmzahn", "humbert")
+
+
+def oberkante(c):
+    return np.nonzero((c[..., 3] > 0).any(1))[0][0]
+
+
+def strecken(c, d, von=0.55, bis=0.75):
+    """d Zeilen im Oberschenkel (zwischen von und bis der Figurenhöhe, gleichmäßig verteilt) doppeln; alles darüber
+    rückt d px nach oben, die Füße bleiben auf der Bodenzeile."""
+    if d <= 0:
+        return c
+    o, u = oberkante(c), unterste(c)
+    zeilen = sorted(int(round(o + (u - o) * (von + (bis - von) * (k + 0.5) / d))) for k in range(d))
+    folge = []
+    for y in range(c.shape[0]):
+        folge.append(y)
+        if y in zeilen:
+            folge.append(y)
+    return c[folge[d:]].copy()
+
+
 def bauen(fid):
     b = Bogen(fid)
     stand = b.get("idle", 0)
@@ -247,13 +337,20 @@ def bauen(fid):
             c = hell_weg(teil_aus(c, stand, (80, 22, 138, 67)))
         if fid == "goblin_2":
             c = goblin_sohle(c)
+        if fid == "kommissar":
+            # Fable-Review R6-PR-108: Kopf und Hände in mehreren Bildern ohne Umriss (verschmiert), starr aus dem Stand
+            c = teil_aus(c, stand, (30, 0, 104, 90))
         c = luecken(auf_boden(c, boden))
         if fid == "faehrmann":
-            c = nase(stab_heben(c))
+            c = stab_heben(faehrmann_stand(c, nase(stand)))
         neu[i] = sc.krumen_weg(c, 4)
     if fid == "toadi":
         neu = [gruen_weg(c, neu[i - 1]) for i, c in enumerate(neu)]
     neu = [c for i, c in enumerate(neu) if i not in WEG.get(fid, [])]
+    if fid in STRECKEN:
+        # höchstes Gangbild so hoch wie der Stand, das Auf und Ab des Gangs bleibt
+        d = min(oberkante(c) for c in neu) - oberkante(stand)
+        neu = [strecken(c, d) for c in neu]
     a = b.anim("walk")
     for i in range(a["bilder"]):
         b.put("walk", i, np.zeros_like(stand))
