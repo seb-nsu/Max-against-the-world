@@ -152,71 +152,12 @@ def leere_zeilen_weg(b):
         b.d.pop("spalten", None)
 
 
-# Beamter 2, haare_richten (Sebastian 22.12.: „die Brille geht beim Haare richten verloren“): Die gezeichnete Pose
-# hatte keine Brille, PixelLab ließ sie im Übergang von der Nase rutschen. Die Brille aus dem Stand (Bügel ab dem Ohr,
-# Rahmen, Glanz) kommt in die Pose, versetzt wie Ohr und Auge (−2, +1), und in die Zwischenbilder, dort zusätzlich um
-# die Kopfbewegung gegenüber der Pose verschoben. Im Zwischenbild mit der rutschenden Brille kommt der Kopf aus dem
-# nächsten Bild.
-BRILLE = {21: range(83, 95), 22: range(72, 95), 23: range(84, 92), 24: range(87, 91)}   # im Stand (Zeile: Spalten)
-BRILLE_VERSATZ = (-2, 1)
-GLAS = (192, 203, 220)
-
-
-def brille_auf(c, stand, pose, dx=0, dy=0):
-    n = c.copy()
-    vx, vy = BRILLE_VERSATZ[0] + dx, BRILLE_VERSATZ[1] + dy
-    for y, xs in BRILLE.items():
-        for x in xs:
-            p = stand[y, x]
-            if tuple(p[:3]) == (232, 183, 150) or p[3] == 0:   # Haut zwischen den Gläsern bleibt die Haut der Pose
-                continue
-            if n[y + vy, x + vx, 3]:
-                n[y + vy, x + vx] = p
-    return n
-
-
-def kopfversatz(c, pose, oben=0, unten=45, x0=55, x1=100):
-    """Verschiebung des Kopfs (Umriss in Zeilen oben bis unten) gegenüber der Pose."""
-    m = pose[oben:unten, x0:x1, 3] > 0
-    best = None
-    for dy in range(-5, 6):
-        for dx in range(-6, 7):
-            f = c[oben + dy:unten + dy, x0 + dx:x1 + dx, 3] > 0 if oben + dy >= 0 else None
-            if f is None or f.shape != m.shape:
-                continue
-            w = (f & m).sum() / max(1, (f | m).sum())
-            if best is None or w > best[0]:
-                best = (w, dx, dy)
-    return best[1], best[2]
-
-
-def brille_zwischenbilder(bilder, stand, pose):
-    """Bilder mit Brille an der alten Stelle bleiben; im Bild, in dem sie über den Schnurrbart rutscht, kommt der
-    Kopf (Zeilen bis 34, ohne Arm) aus dem nächsten Bild, verschoben um die Kopfbewegung; dann Brille wie in der Pose."""
-    sitzt = []
-    for c in bilder:
-        glas = sc.farbe(c, GLAS)
-        glas[:, :60] = False
-        glas[:15] = False
-        glas[33:] = False   # nur der Kopf; Stempel und Hand bekommen beim Farbangleich teils den Glaston
-        ys, xs = np.nonzero(glas)
-        sitzt.append(None if len(ys) < 3 else bool(xs.max() <= 92 and ys.max() <= 25))
-    aus = []
-    for i, c in enumerate(bilder):
-        if sitzt[i]:
-            aus.append(c)
-            continue
-        if sitzt[i] is False and i + 1 < len(bilder):
-            spender = bilder[i + 1]
-            dx, dy = kopfversatz(c, spender)
-            c = c.copy()
-            for y in range(0, 35):
-                for x in range(55, 98):
-                    if 0 <= y + dy < c.shape[0]:
-                        c[y, x] = spender[y + dy, x + dx]
-            c[15:35, 98:102] = 0   # Rest der gerutschten Brille vor der Nase (die Hand ist in diesem Bild unten)
-        aus.append(brille_auf(c, stand, pose, *kopfversatz(c, pose)))
-    return aus
+# Beamter 2, haare_richten: Die alte gezeichnete Pose hatte keine Brille (Sebastian 22.12.) und einen dunkelbraunen
+# Arm mit braunem Ärmel und eine Klauenhand (Review 23.12., R6-PR-202). Die Pose kommt jetzt aus einer eigenen Quelle:
+# Brille aus dem Stand, Ärmel, Arm und Hand mit PixelLab inpaint_image_pro_flash neu gemalt (Seed 11) und auf die
+# Farben von Stand und Pose gesetzt. Der Übergang 0→1 ist danach neu mit pixminimax erzeugt (Seed 5), beide Enden
+# mit Brille, daher braucht es keine Nacharbeit an den Zwischenbildern mehr.
+POSE_QUELLE = {("beamter_2", "haare_richten", 1): "pl7_beamter_2_haare_richten_pose1.png"}
 
 
 def bauen(fid, an):
@@ -228,15 +169,14 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    for (f, n, i), datei in POSE_QUELLE.items():
+        if (f, n) == (fid, an):
+            b.put(an, i, np.asarray(Image.open(QUELLEN / datei).convert("RGBA")).astype(b.im.dtype))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = ALTE_FOLGE[(fid, an)]
     wechsel = {}
     for v, z in ROHBILDER[(fid, an)]:
         wechsel[(v, z)] = zwischenbilder(fid, an, v, z, posen[v], posen[z])
-    if (fid, an) == ("beamter_2", "haare_richten"):
-        posen[1] = brille_auf(posen[1], b.get("idle", 0), posen[1])
-        b.put(an, 1, posen[1])
-        wechsel[(0, 1)] = brille_zwischenbilder(wechsel[(0, 1)], b.get("idle", 0), posen[1])
     neu, idx = [], {}
     for k, bilder in wechsel.items():
         idx[k] = list(range(a["bilder"] + len(neu), a["bilder"] + len(neu) + len(bilder)))
