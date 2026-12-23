@@ -458,6 +458,24 @@ def nr_93003():
     Die Sandalen bleiben braun wie im GIF (blaugrau umgefärbt sahen sie wie Klumpen aus)."""
     _alle("beamter_gaehnen", "gaehnen")
     _fuesse_aus_stand("beamter_1", "gaehnen", (128, 153, 52, 94))
+    _creme_zu_haut("beamter_1", "gaehnen")
+
+
+def _creme_zu_haut(fid, an, creme=(234, 212, 170), haut=(232, 183, 150), rolle_ab_x=55, mindest=15):
+    """Gemini streute Pergament-Creme als Lichtpunkte in Gesicht, Arme und Beine, die Haut wirkte beim Gähnen heller
+    als im Stand (Sebastian 22.12.). Creme bleibt nur in Flächen der Schriftrolle (ab rolle_ab_x und mindestens
+    mindest Pixel groß), alles andere wird Hautton."""
+    from scipy import ndimage
+    b = bogen(fid)
+    for i in range(b.anim(an)["bilder"]):
+        c = b.get(an, i).copy()
+        m = (c[..., :3] == creme).all(-1) & (c[..., 3] > 0)
+        lab, n = ndimage.label(m, np.ones((3, 3), bool))
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            teil = lab == k
+            if teil.sum() < mindest or sl[1].start < rolle_ab_x:
+                c[teil, :3] = haut
+        b.put(an, i, c)
 
 
 def _creme(c):
@@ -538,6 +556,23 @@ def nr_93006():
     # Stand-Kopf nur, solange er im Profil steht (Bild 0–5); ab dem Wegrutschen schaut er im GIF erschrocken nach
     # vorn, ein eingesetzter Profilkopf ließ dort Reste eines zweiten Gesichts am Hals (Sebastian 21.12.)
     _kopf_aus_stand("dr_werbepause", "ausrutschen", WERBEPAUSE_KOPF, bilder=range(6))
+    # Megafon am Boden (Bild 18–29): im Griff blieben Reste der Hand (Haut, Ärmel, Konturstriche; Sebastian 22.12.).
+    # Im Griffkasten wird alles außer Umriss- und Grifffarben grau, schwarze Striche nur am Außenrand bleiben.
+    for i in range(18, b.anim("ausrutschen")["bilder"]):
+        b.put("ausrutschen", i, _griff_sauber(b.get("ausrutschen", i)))
+
+
+def _griff_sauber(c, kasten=(232, 257, 224, 244), grau=(130, 131, 134)):
+    from scipy import ndimage
+    y0, y1, x0, x1 = kasten
+    n = c.copy()
+    t = n[y0:y1, x0:x1]
+    aussen = ndimage.binary_dilation(n[..., 3] == 0, np.ones((3, 3), bool))[y0:y1, x0:x1]
+    behalten = aussen.copy()
+    for f in ((72, 77, 107), (38, 43, 68), (28, 28, 46), grau, (37, 77, 127)):
+        behalten |= (t[..., :3] == f).all(-1)
+    t[(t[..., 3] > 0) & ~behalten, :3] = grau
+    return n
 
 
 def nr_93007():
@@ -590,9 +625,15 @@ def nr_93008():
     st = b.get("idle", 0)
     zellen = [_auge_aus_stand(st, c, *lage) if i < len(GEPARD_AUGE_LAGEN) else c
               for i, (c, lage) in enumerate(zip(_pixellab("gepard_hinlegen", b.W), GEPARD_AUGE_LAGEN + [None] * 9))]
+    # Übergang ins kleinere Liegebild: Lage von Hand am vergrößerten Bild gesetzt (Sebastian 22.12.: Augen im
+    # Abschlussbild passten nicht)
+    zellen[14] = _auge_aus_stand(st, zellen[14], 3, 67, 35)
+    zellen[15] = _auge_aus_stand(st, zellen[15], 0, 65, 34)
     liegt = _pixellab("gepard_liegt", 129)[0]
     ende = np.zeros((b.H, b.W, 4), np.uint8)
     ende[b.H - liegt.shape[0]:, 154 - liegt.shape[1]:154] = liegt
+    ende = _auge_aus_stand(st, ende, 0, 65, 34)
+    liegt = ende[b.H - liegt.shape[0]:, 154 - liegt.shape[1]:154]
     neu = _ersetzen(b, "hinlegen", zellen + [ende])
     b.anim("hinlegen")["ms"] = 80
     # Liegebild genau über dem letzten Hinlegebild: Fußpunkt in der Zellmitte, rechter Rand wie im Hinlegen
