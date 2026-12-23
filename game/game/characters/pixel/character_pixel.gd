@@ -177,7 +177,7 @@ func _geste_im_sitz(anim: String, sekunden: float, danach: String, bis_bild: int
 		super._geste_spielen("aufstehen", -1.0, false, "")  # nicht abwarten: der nächste Satz läuft schon
 
 
-## „hinsetzen“ = die Bilder von „aufstehen“ rückwärts, jedes einmal (zügig, Pixel setzt sich nur).
+## „hinsetzen“ = Bilder von „aufstehen“ rückwärts, jedes einmal (zügig, Pixel setzt sich nur).
 func _hinsetzen_anlegen() -> void:
 	if hat_animation(HINSETZEN):
 		return
@@ -189,7 +189,11 @@ func _hinsetzen_anlegen() -> void:
 		if not b in bilder:
 			bilder.append(b)
 	bilder.reverse()
-	var schritt := 0.1
+	# Ohne die Streck-Bilder der Mitte (rückwärts gelesen wirkt Strecken vor einer Geste merkwürdig):
+	# Stand, Stand mit gesenktem Schwanz, Sitz
+	if bilder.size() > 3:
+		bilder = [bilder[0], bilder[1], bilder[bilder.size() - 1]]
+	var schritt := 0.12
 	var anim := Animation.new()
 	var spur := anim.add_track(Animation.TYPE_VALUE)
 	anim.track_set_path(spur, "Sprite2D:frame")
