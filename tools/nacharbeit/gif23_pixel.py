@@ -1,11 +1,13 @@
 """Paket P23 (22.12.2026): Sebastians Gemini-Chat-GIFs zu Nr. 74–83 der GIF-Liste im Spielraster.
 
-Die GIFs entstanden aus den Spielfiguren selbst (Vorlagen = Sprite vergrößert auf Magenta). Darum lassen sie sich
-direkt zurückrechnen: gleiches Raster wie die Vorlage, Figurenpalette, Umriss in Umrissfarbe. Wo sich ein GIF-Bild
-nicht vom Anfangs- oder Endbild unterscheidet, gelten die gezeichneten Pixel der Spielpose (misch). So flimmert nichts,
-und Kopf und Kleidung bleiben wie im Spiel. Übergänge vom Stand, die im GIF fehlen (Oma nimmt
-das Messer, Oma verschränkt die Arme, Opa greift zur Jackentasche), kommen aus PixelLab (animate_image_pixminimax,
-Anfang und Ende festgehalten).
+Moderwort und Pixel (74, 81–83): Die GIFs entstanden aus den Spielfiguren selbst (Vorlagen = Sprite vergrößert auf
+Magenta) und lassen sich direkt zurückrechnen: gleiches Raster wie die Vorlage, Figurenpalette, Umriss in
+Umrissfarbe. Wo sich ein GIF-Bild nicht vom Anfangs- oder Endbild unterscheidet, gelten die gezeichneten Pixel der
+Spielpose (misch).
+
+Oma, Opa und Orakel-Oma (75–80): Zurückgerechnet wirkten Gesicht, Brille und Jacke verwaschen. Darum geben die GIFs
+hier nur den Ablauf vor. Die Bilder kommen aus PixelLab (animate_image_pixminimax, Anfang und Ende festgehalten)
+zwischen gezeichneten Zielposen, die den Kopf aus dem Stand tragen. Fertige Abläufe: pl23_<name>.png.
 
 Zwei Schritte:
 1. --quellen <ordner>: rechnet aus den GIFs (<ordner>/74_….gif …) fertige Streifen quellen/stufe_c/g23_<fid>_<anim>.png
@@ -39,11 +41,6 @@ ZELLE = {"moderwort": 230, "oma": 174, "opa": 228, "orakel_oma": 175, "pixel": 1
 # Nr: (Figur, Animation, Vergrößerung der Vorlage, Lage des GIF zur Vorlage: Maßstab, dx, dy in GIF-Pixeln)
 GIFS = {
     74: ("moderwort", "zaubern", 4, (1.01, 0, 2)),
-    76: ("oma", "zeigefinger", 4, (1.02, -3, -16)),
-    77: ("oma", "kuchen_schneiden", 4, (1.01, 0, 1)),
-    78: ("opa", "fernbedienung_zielen", 4, (1.02, 0, 3)),
-    79: ("opa", "klein", 4, (1.02, 0, 3)),
-    80: ("orakel_oma", "kehren", 4, (1.01, 0, 1)),
     81: ("pixel", "fauchen", 6, (1.0, 0, 2)),
     82: ("pixel", "springen", 5, (1.01, 0, 3)),
     83: ("pixel", "gehen_vorn", 7, (1.01, 0, 2)),
@@ -87,9 +84,6 @@ def palette(bilder):
 def figur_maske(f):
     r, g, b = f[..., 0], f[..., 1], f[..., 2]
     m = ~((np.minimum(r, b) - g > 95) & (r > 150) & (b > 150))   # Magenta
-    m &= ~((g - np.maximum(r, b) > 90) & (g > 150))   # grüner Boden (Nr. 80)
-    for y in range(280, 310):   # Kante zwischen Magenta und Boden
-        m[y] &= np.abs(f[y] - f[y, 4]).sum(-1) > 70
     return m
 
 
@@ -245,34 +239,9 @@ def moderwort_zaubern(o):
     return [stand] + aus + [zeigt, funke]
 
 
-def _oma_kopf(c, streng):
-    """Strenger Kopf aus der gezeichneten Zeigefinger-Pose auf den Körper des GIFs."""
-    n = c.copy()
-    H, W = c.shape[:2]
-    y, x = np.mgrid[:H, :W]
-    weg = (x < 128) & (y < 45) | (y < 53) & (x >= 88) & (x < 128)
-    kopf = weg & (streng[..., 3] > 0)
-    n[weg] = 0
-    n[kopf] = streng[kopf]
-    return groesste(n)
-
-
 def oma_stand():
     """Neuer Stand aus PR 150: naher Arm angewinkelt, Tasche am Riemen in der Armbeuge."""
     return posen("oma", "idle")[0]
-
-
-def oma_zeigefinger(o):
-    _, streng = posen("oma", "zeigefinger")
-    arm = oma_stand()
-    G, _ = lade(o, 76, streng, arm)
-    b = [(G[0][1], arm)]
-    bild = {i: misch(G[i], b, 40) for i in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18)}
-    for i, dx in ((6, 0), (7, 1), (8, 2), (9, 3)):   # im GIF verschmiert: Kopf der Armpose, neigt sich langsam vor
-        bild[i] = kopf(bild[i], arm, 50, dx=dx)
-    for i in (10, 11, 12, 16, 17, 18):
-        bild[i] = _oma_kopf(bild[i], streng)
-    return [arm] + list(bild.values())
 
 
 def oma_arme_verschraenken(o):
@@ -284,62 +253,71 @@ def oma_arme_verschraenken(o):
     return [arm] + v + [zu]
 
 
-def _klinge(c):
-    """Hautfarbene Flecken auf der Messerklinge in Klingenfarbe."""
+def _streifen(name, fid, *ans):
+    """Fertiger Ablauf aus PixelLab samt gezeichneten Zielposen, auf die Palette der Spielposen gebracht."""
+    pal = palette([p for an in ans for p in posen(fid, an)])
+    w = ZELLE[fid]
+    b = pixellab(f"pl23_{name}", w, pal, *range(stueck(f"pl23_{name}").shape[1] // w))
+    return [b[0]] + [umriss(c) for c in b[1:]]   # PixelLab setzt einzelne bunte Pixel in die Außenlinie
+
+
+def oma_zeigefinger(_):
+    return _streifen("oma_zeigefinger", "oma", "idle", "zeigefinger")
+
+
+def oma_kuchen_schneiden(_):
+    return _streifen("oma_kuchen", "oma", "idle", "kuchen_schneiden")
+
+
+def _opa(c):
+    """Rote Sprenkel, die PixelLab in Linien und Hände setzt, in Linienfarbe; Fernbedienung und Hausschuhe bleiben."""
     f = c[..., :3].astype(int)
-    haut = (f[..., 0] > 200) & (f[..., 0] - f[..., 2] > 40) & (c[..., 3] > 0)
-    grau = (np.ptp(f, axis=-1) < 45) & (f.sum(-1) > 330) & (c[..., 3] > 0)
-    haut[:85] = grau[:85] = False
-    lab, n = ndimage.label(haut, ACHT)
+    rot = (f[..., 0] > 80) & (f[..., 1] < 60) & (f[..., 2] < 70) & (c[..., 3] > 0)
+    rot[170:] = False
+    kern = ndimage.binary_opening(rot, np.ones((3, 3), bool))
+    c = c.copy()
+    c[rot & ~ndimage.binary_dilation(kern, ACHT, iterations=4), :3] = (24, 20, 37)
+    return c
+
+
+def _schuhe(c, quelle):
+    """Hausschuhe aus einem sauberen Bild (die Zielposen haben eine doppelte Sohle)."""
+    c = c.copy()
+    c[194:] = quelle[194:]
+    return c
+
+
+def opa_fernbedienung_zielen(_):
+    b = [_opa(c) for c in _streifen("opa_zielen", "opa", "idle", "fernbedienung_zielen")]
+    return b[:12] + [_schuhe(b[12], b[11])]
+
+
+def opa_klein(_):
+    b = [_opa(c) for c in _streifen("opa_klein", "opa", "idle", "klein")]
+    return b[:3] + [_schuhe(c, b[2]) for c in b[3:]]
+
+
+def _arm_sauber(c):
+    """Graue Flecken auf dem nahen Arm (PixelLab) in Hautfarbe."""
+    f = c[..., :3].astype(int)
+    haut = (f[..., 0] > 220) & (f[..., 0] - f[..., 2] > 50) & (c[..., 3] > 0)
+    grau = (np.ptp(f, axis=-1) < 25) & (f.sum(-1) > 450) & (f.sum(-1) < 690) & (c[..., 3] > 0)
+    grau[:90] = False
+    lab, n = ndimage.label(grau, ACHT)
     c = c.copy()
     for j in range(1, n + 1):
         t = lab == j
-        nah = ndimage.binary_dilation(t, ACHT, iterations=2) & grau
-        if t.sum() <= 16 and nah.sum() >= 3:
-            farben, z = np.unique(c[nah][:, :3], axis=0, return_counts=True)
+        rand = ndimage.binary_dilation(t, ACHT) & ~t
+        if t.sum() < 60 and haut[rand].mean() > .7:
+            farben, z = np.unique(c[rand & haut][:, :3], axis=0, return_counts=True)
             c[t, :3] = farben[z.argmax()]
     return c
 
 
-def oma_kuchen_schneiden(o):
-    stand = oma_stand()
-    messer = stueck("g23_oma_messer")
-    G, pal = lade(o, 77, stand, messer)
-    return [stand] + [_klinge(c) for c in pixellab("pl23_oma_messer", stand.shape[1], pal, 1, 2) + [messer]
-            + [kopf(misch(G[i]), messer, 50) for i in (26, 25, 24, 17, 10, 9, 8)]]
-
-
-def opa_fernbedienung_zielen(o):
-    stand, zielt = posen("opa", "fernbedienung_zielen")
-    G, pal = lade(o, 78, stand, zielt)
-    b = [(G[0][1], zielt)]
-    return ([stand] + pixellab("pl23_opa_tasche", stand.shape[1], pal, 1, 2, 3, 4)
-            + [misch(G[i], b) for i in (8, 9, 12, 13, 14, 16, 17, 18, 19)] + [zielt])
-
-
-def opa_klein(o):
-    stand, klein = posen("opa", "klein")
-    G, _ = lade(o, 79, stand, klein)
-    return ([stand] + [misch(G[i], [(G[0][1], stand)] if i < 13 else [(G[29][1], klein)])
-                       for i in (11, 12, 13, 14, 15, 16, 17, 18, 20, 22)] + [klein])
-
-
-def _bodenlinie_weg(c):
-    """Kante zwischen Magenta und grünem Boden: 1 px hohe Reste neben den Schuhen."""
-    a = c[..., 3] > 0
-    dick = ndimage.binary_opening(a, np.ones((3, 1), bool))
-    weg = a & ~ndimage.binary_dilation(dick, ACHT)
-    weg[:165] = False
-    c = c.copy()
-    c[weg] = 0
-    return groesste(c)
-
-
-def orakel_oma_kehren(o):
-    blech, scherben, _, _, fertig = posen("orakel_oma", "kehren", nur_figur=False)
-    p = posen("orakel_oma", "kehren")
-    G, _ = lade(o, 80, *p)
-    lab, n = ndimage.label((scherben[..., 3] > 0) & (p[1][..., 3] == 0), ACHT)
+def orakel_oma_kehren(_):
+    scherben = posen("orakel_oma", "kehren", nur_figur=False)[1]
+    figur = groesste(scherben)[..., 3] > 0
+    lab, n = ndimage.label((scherben[..., 3] > 0) & ~figur, ACHT)
     teile = sorted((np.nonzero(lab == j)[1].min(), j) for j in range(1, n + 1) if (lab == j).sum() >= 4)
     teile = [j for _, j in teile]   # von links nach rechts, der Besen holt sie von links
 
@@ -348,13 +326,11 @@ def orakel_oma_kehren(o):
         c = c.copy()
         c[m] = scherben[m]
         return c
-    # 2 px höher: im GIF stehen die Schuhe etwas tiefer als in den gezeichneten Bildern
-    hin = [sc.schieben(_bodenlinie_weg(misch(G[i])), 0, -2) for i in (6, 7, 8, 9, 10)]
-    zug = [sc.schieben(_bodenlinie_weg(misch(G[i])), 0, -2) for i in (13, 14, 15, 16, 18, 20)]
+    b = [_arm_sauber(c) for c in _streifen("orakel_oma_kehren", "orakel_oma", "kehren")]
     drittel = -(-len(teile) // 3)
-    return ([blech] + [mit(c, 0) for c in hin]
-            + [mit(c, drittel * k + (drittel if j > 2 else 0)) for k in range(3) for j, c in enumerate(zug)]
-            + hin + [fertig])
+    zug = b[7:14] + [b[6]]
+    return ([b[0]] + [mit(c, 0) for c in b[1:7]]
+            + [mit(c, drittel * k + (drittel if j > 3 else 0)) for k in range(3) for j, c in enumerate(zug)] + b[14:])
 
 
 def pixel_fauchen(o):
@@ -480,14 +456,13 @@ def _hin(a, b):
 # (Figur, Animation): (ms je Bild, Folge im Streifen, Zusatzangaben)
 ANIM = {
     ("moderwort", "zaubern"): (80, [0, 0] + _hin(1, 9) + [9, 10, 11, 12] + [13] * 10 + [12, 12, 4, 3, 2, 1, 0, 0], {}),
-    ("oma", "zeigefinger"): (75, [0, 0] + _hin(1, 10) + [11, 12, 13, 13, 12, 11, 10, 11, 12, 13, 13, 12, 11, 10, 10]
-                             + [7, 5, 3, 2, 1, 0], {}),
+    ("oma", "zeigefinger"): (80, [0, 0] + _hin(1, 8) + [8] + [9, 9, 8, 10, 11, 11, 10, 8] * 2
+                             + _hin(7, 0), {}),
     ("oma", "arme_verschraenken"): (80, [0, 0] + _hin(1, 4) + [5] * 10 + _hin(4, 0), {}),
-    ("oma", "kuchen_schneiden"): (80, _hin(0, 10) + [10, 9, 8, 7, 7, 8, 9, 10, 10, 9, 8, 6, 5, 4, 3, 2, 1, 0], {}),
-    ("opa", "fernbedienung_zielen"): (75, _hin(0, 14) + [14] * 9 + [13, 12, 11, 10, 8, 6, 4, 3, 2, 1, 0], {}),
-    ("opa", "klein"): (80, _hin(0, 11) + [11] * 8 + [10, 9, 7, 5, 3, 2, 1, 0], {}),
-    ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 5) + [k + j for k in (6, 12, 18) for j in (0, 1, 2, 3, 3, 4, 5)]
-                               + _hin(28, 24) + [29] * 5 + [0, 0], {}),
+    ("oma", "kuchen_schneiden"): (85, [0, 0] + _hin(1, 4) + [5, 5, 6, 7, 8, 9, 9, 4] * 3 + _hin(3, 0), {}),
+    ("opa", "fernbedienung_zielen"): (85, [0, 0] + _hin(1, 12) + [12] * 9 + [10, 9, 8, 7, 6, 5, 2, 1, 0], {}),
+    ("opa", "klein"): (90, [0, 0] + _hin(1, 6) + [6, 6, 7, 8, 8, 7, 6, 6, 6, 7, 8, 8, 7, 6, 6] + _hin(5, 0), {}),
+    ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 36) + [36] * 5 + [0, 0], {}),
     ("pixel", "fauchen"): (70, _hin(0, 17) + [16, 17, 16, 17, 14, 12, 10, 8, 6, 4, 2, 1, 0], {}),
     ("pixel", "springen"): (60, [0, 0] + _hin(0, 18) + [0, 0], {"flug": [7, 14]}),
     ("pixel", "gehen_vorn"): (40, None, {}),
