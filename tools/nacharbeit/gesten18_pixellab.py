@@ -58,6 +58,11 @@ UMKEHR = {}
 STREIFEN = {}
 HOSE = {}
 KRUMEN = {}
+KONTUR = {("steinmetz", "staub_pusten"), ("steinmetz", "stirn_wischen")}   # Außenkontur geschlossen (Sebastian 22.12.)
+HAUT = {("stabmacher", "mustern"): ((228, 166, 114), (232, 183, 150))}   # Posen 1/2 hatten orangere Haut als Stand
+# Pose 2 hatte einen größeren Kopf als Stand (Sebastian 22.12.: „Hautfarbe und Größe verändert sich“): Kopf aus Pose 0
+# (Zeilen bis yb, ab Spalte xv) um (dx, dy) versetzt einsetzen; die Zwischenbilder dorthin bekommen ihn anteilig versetzt
+KOPFTAUSCH = {("stabmacher", "mustern"): dict(pose=2, yb=44, xv=84, dx=2, dy=3)}
 MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
 
 
@@ -307,6 +312,39 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     return aus
 
 
+def kontur_schliessen(c, farbe):
+    """Jeder deckende Pixel, der (auch schräg) an Durchsichtiges grenzt, bekommt die Konturfarbe. PixelLab und die
+    gezeichneten Posen lassen die Außenlinie an Haut und Schurz stellenweise offen; Sebastian 22.12.: Steinmetz
+    „ein ganz klein wenig deutlichere Konturen“."""
+    m = c[..., 3] > 0
+    rand = m & ~ndimage.binary_erosion(m, np.ones((3, 3), bool))
+    n = c.copy()
+    n[rand, :3] = farbe
+    n[rand, 3] = 255
+    return n
+
+
+def dunkelste(c):
+    px = c[c[..., 3] > 0][:, :3].astype(int)
+    return px[px.sum(1).argmin()]
+
+
+def kopf_tauschen(c, quelle, yb, xv, dx, dy):
+    n = c.copy()
+    n[:yb + dy, xv:] = 0
+    blk = np.zeros_like(n)
+    blk[dy:yb + dy, xv + dx:] = quelle[:yb, xv:quelle.shape[1] - dx]
+    m = blk[..., 3] > 0
+    n[m] = blk[m]
+    return n
+
+
+def haut_umfaerben(c, alt, neu):
+    n = c.copy()
+    n[(n[..., 3] > 0) & np.all(n[..., :3] == alt, axis=-1), :3] = neu
+    return n
+
+
 def bauen(fid, an):
     global _farbe
     _farbe = (fid, an) in FARBMASS
@@ -317,10 +355,26 @@ def bauen(fid, an):
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
     posen = [b.get(an, i) for i in range(anzahl)]
+    if (fid, an) in HAUT:
+        posen = [haut_umfaerben(c, *HAUT[(fid, an)]) for c in posen]
+    kt = KOPFTAUSCH.get((fid, an))
+    if kt:
+        posen[kt["pose"]] = kopf_tauschen(posen[kt["pose"]], posen[0], kt["yb"], kt["xv"], kt["dx"], kt["dy"])
+    for i in range(anzahl):
+        b.put(an, i, posen[i])
     alt = alte_folge(fid, an)
     neu, idx = [], {}
     for v, z in ROHBILDER[(fid, an)]:
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
+        if (fid, an) in HAUT:
+            bilder = [haut_umfaerben(c, *HAUT[(fid, an)]) for c in bilder]
+        if kt and kt["pose"] in (v, z) and 0 in (v, z):
+            a0, e0 = posen[v], posen[z]
+            for k, c in enumerate(bilder):
+                t = umriss_abstand(c, a0) / max(1, umriss_abstand(c, a0) + umriss_abstand(c, e0))
+                if z == 0:
+                    t = 1 - t
+                bilder[k] = kopf_tauschen(c, posen[0], kt["yb"], kt["xv"], round(kt["dx"] * t), round(kt["dy"] * t))
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
     folge = []
@@ -336,6 +390,11 @@ def bauen(fid, an):
         folge += t
         halt = n if n <= 2 else max(2, n - len(t))
         folge += [p] * halt
+    if (fid, an) in KONTUR:
+        farbe = dunkelste(posen[0])
+        for i in range(anzahl):
+            b.put(an, i, kontur_schliessen(posen[i], farbe))
+        neu = [kontur_schliessen(c, farbe) for c in neu]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
     b.speichern()
