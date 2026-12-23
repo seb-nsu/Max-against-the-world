@@ -43,6 +43,11 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
 }
 WEGLASSEN = {}
 HAUT = {("leonidas", "pfeife_drehen"): [1, 2]}   # gezeichnete Posen mit zu dunkler Haut (Rückmeldung 22.12., Nr. 171)
+# Maklerin notieren: Schreibposen 1 und 3 hielten das Klemmbrett kleiner und flacher als Pose 0 (Fable-Review
+# R6-PR-409, „Klemmbrett schrumpft“). Pose 1 ist mit PixelLab inpaint_image neu gezeichnet (Hände und Brett, Rest
+# pixelgleich), Pose 3 übernimmt sie; die Übergänge 0 → 1 und 3 → 2 sind danach neu erzeugt.
+POSE_NEU = {("maklerin", "notieren"): {1: "pl11_maklerin_notieren_pose1_inpaint.png",
+                                       3: "pl11_maklerin_notieren_pose1_inpaint.png"}}
 HELL, MITTEL, DUNKEL = (228, 166, 114), (184, 111, 80), (115, 62, 57)   # Leonidas' Haut im Stand
 ERSATZ = {}
 NUR_BILDER = {}
@@ -258,6 +263,8 @@ def bauen(fid, an):
     a["bilder"] = anzahl
     for i in HAUT.get((fid, an), []):
         b.put(an, i, aufhellen(basis_zelle(fid, an, i)))
+    for i, datei in POSE_NEU.get((fid, an), {}).items():
+        b.put(an, i, np.asarray(Image.open(QUELLEN / datei).convert("RGBA")))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
