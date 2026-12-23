@@ -89,6 +89,11 @@ BRILLE = {   # (fid, anim): (Quellbild, Zeilen y0–y1, Spalten x0–x1, Zielbil
     # Morphäus hatte in der gezeichneten Schlusspose von haende_falten keine Brille, PixelLab ließ sie ausblenden
     ("morphaeus", "haende_falten"): (0, 10, 21, 62, 86, [5, 6, 7, 1, 2]),
 }
+KOPF_AUS_STAND = {   # (fid, anim): Halszeile; Kopf aller Bilder aus dem Stand (Fable-Review R6-PR-207: Morphäus'
+    # Kopf hatte beim Schulterzucken in den Posen 1/2 und den Zwischenbildern einen anderen Strich, ohne Brille)
+    ("morphaeus", "schulterzucken"): (40, 48),   # (darüber nur Kopf, Halszeile)
+}
+KLEIDUNG = {(67, 89, 70), (220, 202, 177), (176, 144, 132), (210, 190, 167)}   # Morphäus: Rollkragen und Mantel
 KOPF_AUS_POSE = {"tasche": (54, 178)}   # Käsemann-Geste: (Zeile, Spalte), darüber und rechts davon aus der näheren Pose
 FUESSE_WIE_STAND = {"tasche": 176}   # Käsemann-Geste: ab dieser Zeile Beine und Schuhe aus dem Stand
 
@@ -383,6 +388,35 @@ def brille_drauf(fid, an):
     print(f"{fid} {an}: Brille aus Bild {q} in {ziele}")
 
 
+def kopf_aus_stand(fid, an):
+    nur_kopf, hals = KOPF_AUS_STAND[(fid, an)]
+    b = Bogen(fid)
+    stand = b.get("idle", 0)
+
+    def kleidung(c):   # Kleiderfarben erst ab nur_kopf (darüber sind es Brillenglas oder Flecken)
+        m = np.isin(c[..., 0].astype(int) * 65536 + c[..., 1].astype(int) * 256 + c[..., 2],
+                    [r * 65536 + g * 256 + bl for r, g, bl in KLEIDUNG])
+        m[:nur_kopf] = False
+        return m
+
+    def vorn(c):   # vorderste Spalte des Gesichts (oberste 30 Zeilen) als Bezug
+        return int(np.nonzero((c[:30, :, 3] > 0).any(0))[0].max())
+    kopf = (stand[..., 3] > 0) & ~kleidung(stand)
+    kopf[hals:] = False
+    for i in range(1, b.anim(an)["bilder"]):
+        c = b.get(an, i)
+        dx = vorn(c) - vorn(stand)
+        alt = (c[..., 3] > 0) & ~kleidung(c)
+        alt[hals:] = False
+        alt[:, :max(0, int(np.nonzero(kopf.any(0))[0].min()) + dx - 2)] = False
+        c[alt] = 0
+        ys, xs = np.nonzero(kopf)
+        c[ys, xs + dx] = stand[ys, xs]
+        b.put(an, i, c)
+    b.speichern()
+    print(f"{fid} {an}: Kopf aus dem Stand")
+
+
 def laeufe(zeile, x0, x1, breite=6):
     """Maske der schmalen, links freistehenden Läufe einer Zeile zwischen x0 und x1."""
     m = np.zeros(len(zeile), bool)
@@ -474,6 +508,8 @@ if __name__ == "__main__":
             neu, folge = bauen(fid, an)
             if (fid, an) in BRILLE:
                 brille_drauf(fid, an)
+            if (fid, an) in KOPF_AUS_STAND:
+                kopf_aus_stand(fid, an)
             if (fid, an) in STIEL:
                 stiel_gerade(fid, an)
             if fid == "max_kaesemann" and an in MAX_POSEN:

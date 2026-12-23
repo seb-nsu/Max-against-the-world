@@ -930,3 +930,4 @@ Nachtrag P14 nach Sebastians Rückmeldung (22. Dezember 2026):
 - Lange gerade Requisiten (Moppstiel) über alle Zellen gegen Pose 0 begradigen; kleine Versätze über und unter der Faust wirken wie Schnitte.
 - Brille oder kleine Kopfteile, die PixelLab verliert, aus Pose 0 nach der Kopfvorderkante ausgerichtet zurückkopieren, auch ins Schlussbild.
 - Gewand mit Kritzelfarben: wo die Pose Stofffarbe hat, die Posenfarbe nehmen, danach Einzelpixel glätten.
+- Fable-Review R6-PR-207 (23. Dezember 2026): Auch gezeichnete Posen können einen anderen Kopfstrich haben (Morphäus beim Schulterzucken, Pose 1 ohne Brille, Pose 2 mit kräftigerer Linie). PixelLab übernimmt das in die Zwischenbilder. Bei Gesten ohne Kopfbewegung den Kopf aller Bilder aus dem Stand einsetzen (KOPF_AUS_STAND in gesten14_pixellab.py), nach der Gesichtsvorderkante ausgerichtet.
