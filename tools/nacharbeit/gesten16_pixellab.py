@@ -31,7 +31,6 @@ BASIS = "f5429588"   # main vor P16: daraus kommen die alten Folgen
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("philosoph", "bart_kratzen"): [(0, 2)],
-    ("philosoph", "laterne_spaehen"): [(0, 2)],
     ("pixel", "entsetzt"): [(0, 1)],
 }
 ZWISCHEN = {}   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
@@ -41,7 +40,6 @@ KOPF = {}
 NUR_RUMPF = set()   # (fid, anim, von, nach): nur die größte zusammenhängende Fläche behalten (lose Teile weg)
 WEGLASSEN = {   # (fid, anim): gezeichnete Posen, die aus der Folge fallen (Zeit geht an die nächste)
     ("philosoph", "bart_kratzen"): {1},   # Pose 1 ist kleiner und anders gezeichnet als Stand und Pose 2
-    ("philosoph", "laterne_spaehen"): {1},   # Zwischenpose mit zerstückelter Laterne; PixelLab hebt sie vom Boden
 }
 ERSATZ = {}   # (fid, anim, von, nach): Wechsel ohne eigenen Lauf, spielt den genannten rückwärts
 NUR_BILDER = {}
@@ -306,9 +304,9 @@ FASS_FEST = {   # (fid, anim): Fass und Lampenschein aus Pose 0 in allen anderen
     ("philosoph", "bart_kratzen"),
     ("philosoph", "laterne_spaehen"),
 }
-FASS_FREI = {   # (fid, anim): Kasten (x0, y0, x1, y1), der nicht aus Pose 0 kommt: die Laterne wird angehoben, Lampe
-    # und Lichtschein am Boden müssen dort verschwinden
-    ("philosoph", "laterne_spaehen"): (112, 84, 145, 124),
+FASS_FREI = {   # (fid, anim): Kästen (x0, y0, x1, y1), die nicht aus Pose 0 kommen: die Öllampe wird angehoben, Lampe
+    # und Lichtschein am Boden müssen dort verschwinden, oben neben dem Gesicht kommt der Schein dazu
+    ("philosoph", "laterne_spaehen"): [(112, 84, 145, 124), (120, 20, 158, 84)],
 }
 FASS_FARBEN = [(184, 111, 80), (115, 62, 57), (62, 39, 49), (24, 20, 37)]   # Holz, Holz dunkel, Fassinneres, Kontur
 
@@ -323,8 +321,7 @@ def fass_fest(c, ref, frei=None):
         return ndimage.binary_dilation(f, np.ones((3, 3), bool))
     n = c.copy()
     fest = ~figur(c) & ~figur(ref)
-    if frei:
-        x0, y0, x1, y1 = frei
+    for x0, y0, x1, y1 in frei or []:
         fest[y0:y1, x0:x1] = False
     n[fest] = ref[fest]
     return n
@@ -344,6 +341,9 @@ NEU_AUS_STAND = {   # (fid, anim): (Bilder im Rohstreifen, Folge in Rohbildnumme
     ("pixel", "tasse"): (17, [0, 0] + list(range(1, 17)) + [16] * 3 + [14, 13, 1, 0, 0]),
     ("pixel", "benommen"): (17, [0, 0] + list(range(1, 17)) + [0, 0]),
 }
+NEU_AUS_STAND[("philosoph", "laterne_spaehen")] = (9, [0, 0] + list(range(1, 8)) + [8] * 10 + [6, 4, 2, 0, 0])
+# Fable-Review R6-PR-206 (23.12.): Die gezeichnete Pose 2 hielt eine Hängelaterne, am Boden stand eine Öllampe.
+# PixelLab lässt ihn jetzt die Öllampe aus dem Stand aufheben (Seed 19; Seed 7 machte einen gestreiften Klumpen).
 KRUMEN_STAND = {("pixel", "kabel"): 12}   # Stecker liegt anfangs als loses Stück am Boden
 
 
@@ -366,6 +366,8 @@ def bauen_aus_stand(fid, an):
         c = verschoben(rb[k], x1 - x0, y1 - y0, b.W, b.H)
         c = auf_palette(c, pal)
         c = sc.krumen_weg(c, KRUMEN_STAND.get((fid, an), 4))
+        if (fid, an) in FASS_FEST:
+            c = fass_fest(c, pose0, FASS_FREI.get((fid, an)))
         neu.append(c)
     sc.anhaengen(b, an, neu)
     zelle = {k: 1 + i for i, k in enumerate(nummern)}
