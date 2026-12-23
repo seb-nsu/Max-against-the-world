@@ -28,7 +28,7 @@ from scipy import ndimage
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
 import stufe_c as sc  # noqa: E402  (Bogen, anhaengen, krumen_weg)
-from gif22_kopf_schuhe import nachbessern  # noqa: E402
+from gif22_kopf_schuhe import nachbessern, symbol_tuerkis  # noqa: E402
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 SCHALE = R / "game/grafik/gegenstaende/bananenschale_stinkbombe.png"
@@ -274,5 +274,7 @@ if __name__ == "__main__":
         ersetzen(b, an, neu, folge, ms)
         if an == "sneaker":
             b.put("landung", 1, neu[0])
+            for i in range(b.anim("aufrappeln")["bilder"]):   # folgt direkt auf das Sitzbild
+                b.put("aufrappeln", i, symbol_tuerkis(b.get("aufrappeln", i)))
     for b in boegen.values():
         b.speichern()

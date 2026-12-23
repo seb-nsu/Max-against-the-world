@@ -11,18 +11,20 @@ from scipy import ndimage
 UMRISS, RAND = (24, 20, 37), (38, 43, 68)
 HAAR, HAUT, WEISS, ROT = (115, 62, 57), (232, 183, 150), (255, 255, 255), (228, 59, 68)
 PULLI, AUFSCHLAG, JEANS = (58, 68, 102), (90, 105, 136), (18, 78, 137)
+TUERKIS = (44, 232, 245)
 UMHANG = [(198, 214, 231), (244, 244, 248)]
 GOLD = [(184, 134, 42), (246, 220, 106), (226, 184, 58)]   # Rand, Licht, Fläche der Käsemaske
 ACHT = np.ones((3, 3), bool)
 HALS = (194, 56)   # Drehpunkt des Kopfs im Standbild
 # Bild: (Neigung in Grad, dx, dy)
 KOPF = {
-    "tasche": {3: (6, 2, 1), 4: (13, 4, 3), 5: (14, 4, 3), 6: (14, 4, 3), 7: (13, 4, 3), 8: (12, 4, 3), 9: (9, 4, 1),
-               10: (7, 4, 1), 11: (7, 4, 1)},
+    "tasche": {3: (6, 2, 2), 4: (13, 4, 5), 5: (14, 4, 5), 6: (14, 4, 5), 7: (13, 4, 5), 8: (12, 4, 5), 9: (9, 4, 5),
+               10: (7, 4, 5), 11: (7, 4, 5)},
     "werfen": {1: (0, 2, 2), 6: (-2, 11, 12), 7: (-2, 12, 8), 8: (-2, 11, 8), 9: (0, 4, 5), 10: (5, 22, 9),
                11: (10, 32, 24), 12: (9, 31, 24), 13: (7, 30, 23), 14: (6, 25, 19), 15: (4, 20, 14), 16: (2, 15, 9),
                17: (1, 6, 3), 18: (0, 3, 1)},
 }
+SYMBOL_SICHTBAR = (0, 1, 30, 31, 32, 33, 34)   # sneaker
 MASKE_VON_VORN = (2, 3, 4, 5)
 # Bild: (hinterer Fuß, vorderer Fuß). „vorn“ = Schuh im Stand, „hinten“ = Abrollfuß aus Bild 15, „frontal“ = Bild 4
 SCHUHE = {
@@ -137,6 +139,39 @@ def maske_schattieren(c):
     return c
 
 
+def symbol_tuerkis(c):
+    """Das Leuchtsymbol auf dem Pulli war beim Sitzen hautfarben: kleine helle Flecken im dunklen Schild umfärben."""
+    x0, x1, y0, y1 = 154, 178, 120, 154
+    hell = ist(c, HAUT, HAAR, WEISS, ROT)
+    lab, n = ndimage.label(hell, ACHT)
+    for k in range(1, n + 1):
+        m = lab == k
+        ys, xs = np.nonzero(m)
+        if len(ys) > 40 or ys.min() < y0 or ys.max() > y1 or xs.min() < x0 or xs.max() > x1:
+            continue
+        rand = ndimage.binary_dilation(m, ACHT) & ~m
+        if ist(c, UMRISS, RAND)[rand].mean() > 0.4:
+            c[m, :3] = TUERKIS
+    return c
+
+
+def ohne_rosa(c):
+    """Einzelne rosa Pünktchen an Gesicht, Händen und Symbol bekommen die Farbe daneben (Halsband und Ohren bleiben)."""
+    r, g, bl = (c[..., k].astype(int) for k in range(3))
+    rosa = (c[..., 3] > 0) & (r > 200) & (g < 140) & (bl < 160)
+    lab, n = ndimage.label(rosa, ACHT)
+    for k in range(1, n + 1):
+        m = lab == k
+        if m.sum() > 8:
+            continue
+        rand = ndimage.binary_dilation(m, ACHT) & ~m
+        for farbe in (TUERKIS, HAUT, HAAR):
+            if ist(c, farbe)[rand].any():
+                c[m, :3] = farbe
+                break
+    return c
+
+
 def bein(c):
     s = ist(c, AUFSCHLAG, JEANS)
     s &= gross_genug(s, 26)
@@ -189,6 +224,8 @@ def schuhe_setzen(c, hinten, vorn, formen):
 
 def nachbessern(an, zellen):
     """zellen: fertige Bilder in Zellengröße, Bild 0 ist der Stand."""
+    if an == "sneaker":
+        return [ohne_rosa(symbol_tuerkis(c) if i in SYMBOL_SICHTBAR else c) for i, c in enumerate(zellen)]
     if an not in KOPF:
         return zellen
     stand = zellen[0]
