@@ -473,7 +473,14 @@ MEISSEL = {"steinmetz": {
 
 
 def meissel_grau(b, fid):
-    for (an, i), kaesten in MEISSEL.get(fid, {}).items():
+    if fid not in MEISSEL:
+        return
+    ox, oy = versatz(b, fid)
+    tab = {k: tuple((x0 + ox, y0 + oy, x1 + ox, y1 + oy) for x0, y0, x1, y1 in v) for k, v in MEISSEL[fid].items()}
+    if b.d["animationen"].get("meisseln", {}).get("bilder") == len(MEISSEL_P25):
+        tab = {k: v for k, v in tab.items() if k[0] != "meisseln"}
+        tab.update({("meisseln", i): v for i, v in MEISSEL_P25.items()})
+    for (an, i), kaesten in tab.items():
         a = b.d["animationen"].get(an)
         if not a or i >= a["bilder"]:
             continue
@@ -483,6 +490,100 @@ def meissel_grau(b, fid):
             for alt, neu in MEISSEL_GRAU.items():
                 r[(r[..., 3] > 0) & np.all(r[..., :3] == alt, axis=-1), :3] = neu
         b.put(an, i, c)
+
+
+# Fable-Review 23.12. (R6-PR-207): Kopf in einzelnen Bildern in anderem Strich.
+# Steinmetz staub_pusten: Pose 1 war frontal mit rundem Gesicht ohne Grinsen gezeichnet; Kopf aus dem Stand (Zeilen bis
+# yb, Spalten x0..x1, nur die Fläche, die am Gesicht hängt, ohne Hammer) einsetzen, in Pose 1 um (dx, dy) versetzt, in den
+# Zwischenbildern anteilig. Rechts ab xc wird der alte Kopf vorher gelöscht; unter yschutz ab xschutz bleibt das Bild
+# (Meißel vor dem Gesicht).
+KOPF_AUS_STAND = {("steinmetz", "staub_pusten"): dict(pose=1, yb=51, x0=40, x1=100, dx=7, dy=4, xc=80,
+                                                      xschutz=96, yschutz=45, saat=(75, 20))}
+# Tiro umsehen: Pose 1 (Blick zurück) hatte verzogene Augen am Rand; Kopf aus dem Stand gespiegelt (er schaut nach
+# links), um dx versetzt auf den Hals. Rote Sprenkel im Gesicht der Zwischenbilder werden Hautschatten.
+KOPF_GESPIEGELT = {("tiro", "umsehen"): dict(pose=1, yb=39, dx=6, dy=0)}
+SPRENKEL = {("tiro", "umsehen"): dict(bis=42, rot=(162, 38, 51), haut=(194, 133, 105))}
+# Meißeln aus PR 167 (P25, 17 Bilder, Zelle 168 x 222): Meißel per Bildvergleich mit Bild 0 verfolgt (Klinge), Kästen
+# in Zellkoordinaten dieses Bogens; gilt nur, wenn meisseln 17 Bilder hat
+MEISSEL_P25 = {
+    0: ((136, 72, 145, 82), (137, 99, 146, 113)),
+    1: ((137, 72, 146, 82), (138, 99, 147, 113)),
+    2: ((137, 67, 146, 77), (138, 94, 147, 108)),
+    3: ((139, 68, 148, 78), (140, 95, 149, 109)),
+    4: ((141, 70, 150, 80), (142, 97, 151, 111)),
+    5: ((147, 79, 156, 89), (148, 106, 157, 120)),
+    6: ((151, 88, 160, 98), (152, 115, 161, 129)),
+    7: ((151, 88, 160, 98), (152, 115, 161, 129)),
+    8: ((151, 87, 160, 97), (152, 114, 161, 128)),
+    9: ((151, 88, 160, 98), (152, 115, 161, 129)),
+    10: ((150, 86, 159, 96), (151, 113, 160, 127)),
+    11: ((149, 85, 158, 95), (150, 112, 159, 126)),
+    12: ((146, 81, 155, 91), (147, 108, 156, 122)),
+    13: ((145, 81, 154, 91), (146, 108, 155, 122)),
+    14: ((141, 76, 150, 86), (142, 103, 151, 117)),
+    15: ((140, 76, 149, 86), (141, 103, 150, 117)),
+    16: ((138, 73, 147, 83), (139, 100, 148, 114)),
+}
+
+
+def versatz(b, fid):
+    """Lage der Figur gegenüber BASIS (andere PRs vergrößern Zellen, z. B. PR 167 Steinmetz um 10/14 px)."""
+    d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
+                                  capture_output=True, check=True).stdout)
+    if list(d["bild"]) == [b.W, b.H]:
+        return 0, 0
+    im = np.asarray(Image.open(__import__("io").BytesIO(subprocess.run(
+        ["git", "-C", str(R), "show", f"{BASIS}:game/grafik/figuren/{fid}.png"], capture_output=True,
+        check=True).stdout)).convert("RGBA"))
+    w, h = d["bild"]
+    a = d["animationen"]["idle"]["von"]
+    sp = d.get("spalten", im.shape[1] // w)
+    alt = im[(a // sp) * h:(a // sp + 1) * h, (a % sp) * w:(a % sp + 1) * w, 3] > 0
+    neu = b.get("idle", 0)[..., 3] > 0
+    best = None
+    for oy in range(0, b.H - h + 1):
+        for ox in range(0, b.W - w + 1):
+            f = int((neu[oy:oy + h, ox:ox + w] != alt).sum())
+            if best is None or f < best[0]:
+                best = (f, ox, oy)
+    return best[1], best[2]
+
+
+def kopf_aus_stand(c, stand, yb, x0, x1, dx, dy, xc, xschutz, yschutz, saat, **_):
+    m = np.zeros(stand.shape[:2], bool)
+    m[:yb, x0:x1] = stand[:yb, x0:x1, 3] > 0
+    lab, _n = ndimage.label(m, np.ones((3, 3), int))
+    m = lab == lab[saat[1], saat[0]]
+    n = c.copy()
+    n[:yb + dy, xc:x1 + dx + 2] = 0
+    ys, xs = np.nonzero(m)
+    n[ys + dy, xs + dx] = stand[ys, xs]
+    n[yschutz:, xschutz:] = c[yschutz:, xschutz:]
+    return n
+
+
+def kopf_gespiegelt(c, stand, yb, dx, dy, **_):
+    q = stand[:, ::-1]
+    n = c.copy()
+    n[:yb + dy] = 0
+    ys, xs = np.nonzero(q[:yb, :, 3] > 0)
+    ok = (xs + dx >= 0) & (xs + dx < c.shape[1])
+    n[ys[ok] + dy, xs[ok] + dx] = q[ys[ok], xs[ok]]
+    return n
+
+
+def verschoben_kw(kw, ox, oy):
+    """Spalten-/Zeilenangaben eines Eintrags um den Versatz der Zelle verschieben."""
+    k = dict(kw)
+    for x in ("x0", "x1", "xc", "xschutz"):
+        if x in k:
+            k[x] += ox
+    for y in ("yb", "yschutz"):
+        if y in k:
+            k[y] += oy
+    if "saat" in k:
+        k["saat"] = (k["saat"][0] + ox, k["saat"][1] + oy)
+    return k
 
 
 def haut_umfaerben(c, alt, neu):
@@ -516,6 +617,18 @@ def bauen(fid, an):
     kt = KOPFTAUSCH.get((fid, an))
     if kt:
         posen[kt["pose"]] = kopf_tauschen(posen[kt["pose"]], posen[0], kt["yb"], kt["xv"], kt["dx"], kt["dy"])
+    ox, oy = versatz(b, fid)
+    ks = KOPF_AUS_STAND.get((fid, an))
+    if ks:
+        ks = verschoben_kw(ks, ox, oy)
+        posen[ks["pose"]] = kopf_aus_stand(posen[ks["pose"]], posen[0], **ks)
+    kg = KOPF_GESPIEGELT.get((fid, an))
+    if kg:
+        kg = verschoben_kw(kg, ox, oy)
+        w0 = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
+                                       capture_output=True, check=True).stdout)["bild"][0]
+        kg["dx"] += 2 * ox - (b.W - w0)   # gespiegelt wird um die Zellmitte
+        posen[kg["pose"]] = kopf_gespiegelt(posen[kg["pose"]], posen[0], **kg)
     for i in range(anzahl):
         b.put(an, i, posen[i])
     alt = alte_folge(fid, an)
@@ -535,6 +648,18 @@ def bauen(fid, an):
                 if z == 0:
                     t = 1 - t
                 bilder[k] = kopf_tauschen(c, posen[0], kt["yb"], kt["xv"], round(kt["dx"] * t), round(kt["dy"] * t))
+        if ks and ks["pose"] in (v, z) and 0 in (v, z):
+            a0, e0 = posen[v], posen[z]
+            for k, c in enumerate(bilder):
+                t = umriss_abstand(c, a0) / max(1, umriss_abstand(c, a0) + umriss_abstand(c, e0))
+                if z == 0:
+                    t = 1 - t
+                bilder[k] = kopf_aus_stand(c, posen[0], **dict(ks, dx=round(ks["dx"] * t), dy=round(ks["dy"] * t)))
+        sp_ = SPRENKEL.get((fid, an))
+        if sp_:
+            for c in bilder:
+                r = c[:sp_["bis"] + oy]
+                r[(r[..., 3] > 0) & np.all(r[..., :3] == sp_["rot"], axis=-1), :3] = sp_["haut"]
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
     folge = []
