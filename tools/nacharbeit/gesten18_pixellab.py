@@ -448,6 +448,43 @@ def bogen_farbfix(b, ff, ausser):
         b.im[y:y + b.H, x:x + b.W] = schuhspitzen(hals_hautfarben(b.im[y:y + b.H, x:x + b.W], ff), ff)
 
 
+# Meißel des Steinmetz in Metallgrau statt Hautbraun, in allen Bildern aller Animationen, damit die Farbe zwischen den
+# Bewegungen nicht springt (Sebastian 23.12.). Kästen von Hand je Bild bestimmt; nur Hauttöne darin werden grau,
+# Kontur bleibt. Der Hammer bleibt holzbraun. Wiederholbar: graue Pixel stehen nicht in der Farbtabelle.
+MEISSEL_GRAU = {(184, 111, 80): (150, 158, 172), (194, 133, 105): (196, 202, 212), (115, 62, 57): (96, 102, 118),
+                (234, 212, 170): (226, 230, 236)}
+_M_STAND = ((100, 73, 108, 82), (96, 98, 106, 110))   # Kopf über der Faust, Klinge darunter
+_M_STAND1 = tuple((x0, y0 + 1, x1, y1 + 1) for x0, y0, x1, y1 in _M_STAND)
+_M_POSE0 = ((101, 73, 108, 82), (96, 98, 106, 110))
+_M_HUEFTE = ((10, 128, 32, 137),)
+MEISSEL = {"steinmetz": {
+    ("idle", 0): _M_STAND, ("idle", 1): _M_STAND1, ("idle", 2): _M_STAND1, ("idle", 3): _M_STAND,
+    ("talk_alt", 0): _M_STAND, ("talk_alt", 1): _M_STAND, ("talk_alt", 2): _M_STAND, ("talk_alt", 3): _M_STAND,
+    ("talk", 0): _M_STAND, ("talk", 1): _M_STAND, ("talk", 2): _M_STAND,
+    ("talk", 3): _M_STAND1, ("talk", 4): _M_STAND1, ("talk", 5): _M_STAND1,
+    ("ruhe_gemalt", 0): _M_STAND, ("ruhe_gemalt", 1): _M_STAND1, ("ruhe_gemalt", 2): _M_STAND1,
+    ("ruhe_gemalt", 3): _M_STAND,
+    ("meisseln", 0): ((126, 58, 135, 68), (127, 85, 136, 99)), ("meisseln", 1): ((133, 62, 143, 76), (131, 91, 141, 105)),
+    ("staub_pusten", 0): _M_POSE0, ("staub_pusten", 1): ((97, 46, 107, 59), (112, 72, 119, 84)),
+    ("staub_pusten", 2): ((105, 59, 114, 67),), ("staub_pusten", 3): ((103, 50, 113, 59), (112, 78, 119, 88)),
+    ("stirn_wischen", 0): _M_POSE0, ("stirn_wischen", 1): _M_HUEFTE, ("stirn_wischen", 4): ((10, 128, 40, 137),),
+    ("stirn_wischen", 5): _M_HUEFTE,
+}}   # reden_pose: Meißel nicht zu sehen (Faust am Hammer), stirn_wischen 2/3: verdeckt bzw. nur Kontur
+
+
+def meissel_grau(b, fid):
+    for (an, i), kaesten in MEISSEL.get(fid, {}).items():
+        a = b.d["animationen"].get(an)
+        if not a or i >= a["bilder"]:
+            continue
+        c = b.get(an, i).copy()
+        for x0, y0, x1, y1 in kaesten:
+            r = c[y0:y1, x0:x1]
+            for alt, neu in MEISSEL_GRAU.items():
+                r[(r[..., 3] > 0) & np.all(r[..., :3] == alt, axis=-1), :3] = neu
+        b.put(an, i, c)
+
+
 def haut_umfaerben(c, alt, neu):
     n = c.copy()
     n[(n[..., 3] > 0) & np.all(n[..., :3] == alt, axis=-1), :3] = neu
@@ -520,6 +557,7 @@ def bauen(fid, an):
         neu = [kontur_schliessen(c, farbe) for c in neu]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
+    meissel_grau(b, fid)
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
           f"{sum(n for _, n in alt)})")
