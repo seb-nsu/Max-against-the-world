@@ -30,6 +30,7 @@ from scipy import ndimage
 
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+import opa_socken  # noqa: E402
 import stufe_c as sc  # noqa: E402
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
@@ -250,7 +251,7 @@ def oma_arme_verschraenken(o):
     pal, w = palette([zu, arm]), arm.shape[1]
     v = pixellab("pl23_oma_verschraenken", w, pal, 1, 2, 3, 4)
     v = [kopf(v[0], arm, 50)] + [kopf(c, zu, 50) for c in v[1:]]   # PixelLab lässt Oma zwischendurch lachen
-    return [arm] + v + [zu]
+    return [arm, v[0]] + [_brille(c, d) for c, d in zip(v[1:] + [zu], ((-3, 0), (-1, 0), (-1, 0), (-1, 0)))]
 
 
 def _streifen(name, fid, *ans):
@@ -261,40 +262,114 @@ def _streifen(name, fid, *ans):
     return [b[0]] + [umriss(c) for c in b[1:]]   # PixelLab setzt einzelne bunte Pixel in die Außenlinie
 
 
+def _brille(c, lage=None):
+    """Omas Brille samt Auge genau wie im Stand; ohne lage (dx, dy) wird die Stelle durch Vergleich gesucht."""
+    st = oma_stand()
+    y0, y1, x0, x1 = 27, 39, 103, 118   # bis unter die Nase
+    muster = st[y0:y1, x0:x1]
+    if lage is None:
+        _, dy, dx = min((int(np.abs(c[y0 + y:y1 + y, x0 + x:x1 + x].astype(int) - muster).sum()), y, x)
+                        for y in range(-3, 9) for x in range(-4, 16))
+    else:
+        dx, dy = lage
+    c = c.copy()
+    c[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = muster
+    c[y0 + dy:y1 + dy, x1 + dx:x1 + dx + 5] = 0   # Reste der alten Nasenspitze
+    if lage is not None:   # strenge Pose: Striche der alten Brille über dem Bügel
+        alt = c[y0 + dy - 2:y0 + dy + 2, x0 + dx - 8:x0 + dx]
+        alt[(alt[..., 3] > 0) & (alt[..., :3].astype(int).sum(-1) < 300), :3] = HANDFARBEN["r"]
+    return c
+
+
 def oma_zeigefinger(_):
-    return _streifen("oma_zeigefinger", "oma", "idle", "zeigefinger")
+    b = _streifen("oma_zeigefinger", "oma", "idle", "zeigefinger")
+    return [b[0]] + [_brille(c) for c in b[1:]]
+
+
+# Flache Hand mit Fingern: r Haut, T Schatten, t Fingerlinie, H Umriss
+HAND = """
+  HHHHHH
+HHrrrrrrHHHH
+rrrrrrrrrrrrHHHH
+rrrrrrrrrrrrrrrrHH
+rrrrrrrttttttrrrrrH
+rrrrrrrrrrrrrttttHHHH
+rrrrrrrttttrrrrrrrrrrH
+TrrrrrrrrrrtttttHHHHH
+HTrrrrrrttrrrrrrTH
+ HHTrrrrrrHTTTTTH
+   HHTTTTH HHHHH
+     HHHH
+""".strip("\n").split("\n")
+HANDFARBEN = {"r": (242, 193, 167), "T": (181, 132, 126), "t": (96, 60, 50), "H": (38, 43, 68)}
+# Bild: (x, y) des Handgelenks, ab welcher Zeile die Pixel des Bilds (Messer, vordere Hand) vor der Hand liegen
+HAND_LAGE = {4: (130, 91, 102), 5: (131, 92, 95), 6: (133, 92, 97), 7: (132, 92, 102), 8: (132, 92, 103), 9: (130, 91, 103)}
+
+
+# Fingerlinien in der Hand am Messer: Bild -> [(x, y oben, Länge, Schritt nach rechts je Zeile)]
+FINGER = {1: [(107, 95, 3, 0), (110, 94, 4, 0)], 2: [(108, 97, 3, 0), (112, 95, 3, 0)], 3: [(111, 94, 3, 0), (115, 93, 4, 0)],
+          4: [(113, 100, 4, 0), (116, 100, 4, 0)], 5: [(117, 98, 4, 0), (120, 97, 4, 0)],
+          6: [(120, 99, 4, 0), (123, 99, 4, 0)], 7: [(128, 103, 4, 0), (131, 103, 4, 0)],
+          8: [(126, 112, 4, 1), (129, 110, 4, 1)], 9: [(119, 109, 4, 1), (122, 108, 4, 1)]}
+KLINGE = {1: (116, 103), 2: (122, 94), 3: (124, 78), 4: (127, 102), 5: (130, 97), 6: (135, 98), 7: (141, 104),
+          8: (140, 116), 9: (132, 114)}   # Bild: ab (x, y) liegt nur die Klinge
+
+
+def _messerhand(c, i):
+    """Fingerlinien nachziehen und hautfarbene oder bunte Pixel auf der Klinge entfernen."""
+    c = c.copy()
+    haut = (c[..., 0] > 170) & (c[..., 0] - c[..., 2].astype(int) > 40)
+    for x, y, lang, schritt in FINGER[i]:
+        for k in range(lang):
+            if haut[y + k, x + k * schritt]:
+                c[y + k, x + k * schritt, :3] = HANDFARBEN["t"]
+    x, y = KLINGE[i]
+    t = c[y:, x:]
+    f = t[..., :3].astype(int)
+    a = t[..., 3] > 0
+    hell = a & (f.sum(-1) > 560) & (f[..., 0] - f[..., 2] > 40)
+    bunt = a & ~hell & (np.ptp(f, axis=-1) > 32)
+    t[hell, :3] = (242, 234, 228)
+    t[bunt, :3] = (149, 155, 174)
+    return c
+
+
+def _hand(c, x0, y0, davor):
+    """Omas linke Hand hat aus PixelLab nur einen Umriss: Hand mit einzelnen Fingern an dieselbe Stelle."""
+    c = c.copy()
+    c[y0:davor, x0 + 2:] = 0
+    for y, zeile in enumerate(HAND, y0):
+        for x, f in enumerate(zeile, x0):
+            if f != " " and (y < davor or not c[y, x, 3]):
+                c[y, x] = (*HANDFARBEN[f], 255)
+    return c
 
 
 def oma_kuchen_schneiden(_):
-    return _streifen("oma_kuchen", "oma", "idle", "kuchen_schneiden")
+    b = _streifen("oma_kuchen", "oma", "idle", "kuchen_schneiden")
+    b = [_messerhand(_brille(c), i) if i in FINGER else c for i, c in enumerate(b)]
+    return [_hand(c, *HAND_LAGE[i]) if i in HAND_LAGE else c for i, c in enumerate(b)]
 
 
 def _opa(c):
     """Rote Sprenkel, die PixelLab in Linien und Hände setzt, in Linienfarbe; Fernbedienung und Hausschuhe bleiben."""
     f = c[..., :3].astype(int)
     rot = (f[..., 0] > 80) & (f[..., 1] < 60) & (f[..., 2] < 70) & (c[..., 3] > 0)
-    rot[170:] = False
+    rot[190:] = False
     kern = ndimage.binary_opening(rot, np.ones((3, 3), bool))
     c = c.copy()
     c[rot & ~ndimage.binary_dilation(kern, ACHT, iterations=4), :3] = (24, 20, 37)
     return c
 
 
-def _schuhe(c, quelle):
-    """Hausschuhe aus einem sauberen Bild (die Zielposen haben eine doppelte Sohle)."""
-    c = c.copy()
-    c[194:] = quelle[194:]
-    return c
-
-
 def opa_fernbedienung_zielen(_):
     b = [_opa(c) for c in _streifen("opa_zielen", "opa", "idle", "fernbedienung_zielen")]
-    return b[:12] + [_schuhe(b[12], b[11])]
+    return [opa_socken.fuesse(c) for c in b]
 
 
 def opa_klein(_):
     b = [_opa(c) for c in _streifen("opa_klein", "opa", "idle", "klein")]
-    return b[:3] + [_schuhe(c, b[2]) for c in b[3:]]
+    return [opa_socken.fuesse(c) for c in b]
 
 
 def _arm_sauber(c):
@@ -531,6 +606,7 @@ def einbauen():
         print(f"{fid} {an}: {len(bilder)} Bilder, {len(folge or bilder)} Schritte à {ms} ms")
     for b in boegen.values():
         b.speichern()
+    opa_socken.einbauen()   # Stand, Reden und übrige Gesten mit denselben Füßen
 
 
 if __name__ == "__main__":
