@@ -32,42 +32,25 @@ MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("philosoph", "bart_kratzen"): [(0, 2)],
     ("philosoph", "laterne_spaehen"): [(0, 2)],
-    ("pixel", "benommen"): [(0, 1), (1, 2), (2, 3), (3, 0)],
     ("pixel", "entsetzt"): [(0, 1)],
-    ("pixel", "heldenpose"): [(0, 1)],
-    ("pixel", "kabel"): [(0, 1), (1, 2)],
-    ("pixel", "kerzengerade"): [(0, 1)],
-    ("pixel", "morse"): [(0, 1), (1, 2)],
-    ("pixel", "tasse"): [(0, 1), (1, 3), (3, 2), (0, 2)],
 }
-ZWISCHEN = {   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
-    ("pixel", "benommen"): 3,   # sechs Wechsel hin und her, sonst wird die Geste zu lang
-    ("pixel", "morse"): 2,   # Pfote tippt mehrmals
-}
+ZWISCHEN = {}   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
 AUSLASSEN = {}   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
 UNTERKOERPER = {}
 KOPF = {}
-NUR_RUMPF = {   # (fid, anim, von, nach): nur die größte zusammenhängende Fläche behalten (lose Teile weg)
-    ("pixel", "tasse", 0, 2),   # PixelLab legt eine umgefallene Tasse hin, die in Pose 2 schon weg ist
-    ("pixel", "tasse", 3, 2),
-    ("pixel", "benommen", 3, 0),   # Schwindelstriche über dem Kopf
-}
+NUR_RUMPF = set()   # (fid, anim, von, nach): nur die größte zusammenhängende Fläche behalten (lose Teile weg)
 WEGLASSEN = {   # (fid, anim): gezeichnete Posen, die aus der Folge fallen (Zeit geht an die nächste)
     ("philosoph", "bart_kratzen"): {1},   # Pose 1 ist kleiner und anders gezeichnet als Stand und Pose 2
     ("philosoph", "laterne_spaehen"): {1},   # Zwischenpose mit zerstückelter Laterne; PixelLab hebt sie vom Boden
 }
-ERSATZ = {   # (fid, anim, von, nach): Wechsel ohne eigenen Lauf, spielt den genannten rückwärts
-    ("pixel", "kabel", 2, 0): (0, 1),   # Kabel ablegen = Aufheben rückwärts
-}
+ERSATZ = {}   # (fid, anim, von, nach): Wechsel ohne eigenen Lauf, spielt den genannten rückwärts
 NUR_BILDER = {}
 FLECKEN = {}
 UMKEHR = {}
 STREIFEN = {}
 HOSE = {}
 KRUMEN = {}
-MINDEST = {   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
-    ("pixel", "kerzengerade"): 0.03,   # der Umriss ändert sich kaum, die Bewegung ist die Kopfdrehung
-}
+MINDEST = {}   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
 
 
 def basis_anim(fid, an):
@@ -113,7 +96,6 @@ class Bogen(sc.Bogen):
 
 FARBMASS = {   # (fid, anim): Bewegung liegt innerhalb des Umrisses, darum zählt hier auch die Farbe
     ("philosoph", "bart_kratzen"),   # die Hand wandert vor dem Fass zum Kinn, der Umriss ist ab Bild 2 fertig
-    ("pixel", "kerzengerade"),   # Kopfdrehung zur Kamera
 }
 _farbe = False   # wird in bauen() je Geste gesetzt
 
@@ -319,6 +301,80 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     return aus
 
 
+FASS_FEST = {   # (fid, anim): Fass und Lampenschein aus Pose 0 in allen anderen Bildern (die gezeichneten Posen haben
+    # den Fassrand anders gezogen und keinen Lampenschein, das Fass zuckte beim Start und Ende der Geste)
+    ("philosoph", "bart_kratzen"),
+    ("philosoph", "laterne_spaehen"),
+}
+FASS_FREI = {   # (fid, anim): Kasten (x0, y0, x1, y1), der nicht aus Pose 0 kommt: die Laterne wird angehoben, Lampe
+    # und Lichtschein am Boden müssen dort verschwinden
+    ("philosoph", "laterne_spaehen"): (112, 84, 145, 124),
+}
+FASS_FARBEN = [(184, 111, 80), (115, 62, 57), (62, 39, 49), (24, 20, 37)]   # Holz, Holz dunkel, Fassinneres, Kontur
+
+
+def fass_fest(c, ref, frei=None):
+    """Alles, was in keinem der beiden Bilder zur Figur gehört (Figurfarben samt 1 px Kontur), kommt aus ref,
+    außer im Kasten frei."""
+    def figur(x):
+        f = x[..., 3] > 0
+        for col in FASS_FARBEN:
+            f &= ~np.all(x[..., :3] == col, axis=-1)
+        return ndimage.binary_dilation(f, np.ones((3, 3), bool))
+    n = c.copy()
+    fest = ~figur(c) & ~figur(ref)
+    if frei:
+        x0, y0, x1, y1 = frei
+        fest[y0:y1, x0:x1] = False
+    n[fest] = ref[fest]
+    return n
+
+
+NEU_AUS_STAND = {   # (fid, anim): (Bilder im Rohstreifen, Folge in Rohbildnummern; 0 = gezeichnete Pose 0)
+    # Runde 2 (Sebastian 22.12.): Die alten gezeichneten Pixel-Posen hatten einen grauen statt cyanfarbenen Anhänger,
+    # ein dunkles Halsband (benommen), verwaschene Augen und ein fleckiges Gesicht (heldenpose). PixelLab hat die
+    # ganze Geste aus dem Stand-Sprite gezeichnet (nur Anfangsbild, Bewegung als Text); die alten Posen fallen weg.
+    # Rohstreifen: quellen/stufe_c/pl16_pixel_<anim>_stand.png, Bild 0 = Stand.
+    ("pixel", "kerzengerade"): (9, [0, 0, 2, 3, 4, 5, 6, 7] + [8] * 6 + [6, 4, 2, 0, 0]),
+    ("pixel", "heldenpose"): (9, [0, 0, 1, 2, 3, 4, 5, 6, 7] + [8] * 6 + [7, 6, 5, 4, 2, 0, 0]),
+    ("pixel", "kabel"): (17, [0, 0] + list(range(1, 16)) + [16] * 6 + list(range(10, 0, -2)) + [0, 0]),
+    ("pixel", "morse"): (17, [0, 0] + list(range(1, 17)) + [0, 0]),
+    # Kalles Tasse steht im Raum auf dem Tisch: Pixel stellt sich auf und wischt mit der Pfote nach oben, statt
+    # eine zweite Tasse auf dem Boden umzuwerfen
+    ("pixel", "tasse"): (17, [0, 0] + list(range(1, 17)) + [16] * 3 + [14, 13, 1, 0, 0]),
+    ("pixel", "benommen"): (17, [0, 0] + list(range(1, 17)) + [0, 0]),
+}
+KRUMEN_STAND = {("pixel", "kabel"): 12}   # Stecker liegt anfangs als loses Stück am Boden
+
+
+def bauen_aus_stand(fid, an):
+    n, folge_roh = NEU_AUS_STAND[(fid, an)]
+    b = Bogen(fid)
+    a = b.anim(an)
+    for i in range(1, a["bilder"]):   # alte Posen (und Zwischenbilder früherer Läufe) weg
+        b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
+    a["bilder"] = 1
+    pose0 = b.get(an, 0)
+    s = np.asarray(Image.open(QUELLEN / f"pl16_{fid}_{an}_stand.png").convert("RGBA"))
+    w = s.shape[1] // n
+    rb = [s[:, i * w:(i + 1) * w].copy() for i in range(n)]
+    (x0, y0), (x1, y1) = ecke(rb[0]), ecke(pose0)
+    pal = palette_von(pose0, b.get("idle", 0))
+    nummern = sorted({k for k in folge_roh if k})
+    neu = []
+    for k in nummern:
+        c = verschoben(rb[k], x1 - x0, y1 - y0, b.W, b.H)
+        c = auf_palette(c, pal)
+        c = sc.krumen_weg(c, KRUMEN_STAND.get((fid, an), 4))
+        neu.append(c)
+    sc.anhaengen(b, an, neu)
+    zelle = {k: 1 + i for i, k in enumerate(nummern)}
+    zelle[0] = 0
+    a["folge"] = [zelle[k] for k in folge_roh]
+    b.speichern()
+    print(f"{fid} {an}: neu aus dem Stand, {len(neu)} Bilder, Folge {len(a['folge'])} Schritte à {a['ms']} ms")
+
+
 def bauen(fid, an):
     global _farbe
     _farbe = (fid, an) in FARBMASS
@@ -329,10 +385,16 @@ def bauen(fid, an):
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
     posen = [b.get(an, i) for i in range(anzahl)]
+    if (fid, an) in FASS_FEST:
+        for i in range(1, anzahl):
+            posen[i] = fass_fest(posen[i], posen[0], FASS_FREI.get((fid, an)))
+            b.put(an, i, posen[i])
     alt = alte_folge(fid, an)
     neu, idx = [], {}
     for v, z in ROHBILDER[(fid, an)]:
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
+        if (fid, an) in FASS_FEST:
+            bilder = [fass_fest(x, posen[0], FASS_FREI.get((fid, an))) for x in bilder]
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
     folge = []
@@ -360,3 +422,6 @@ if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    for fid, an in NEU_AUS_STAND:
+        if len(sys.argv) < 2 or fid in sys.argv[1:]:
+            bauen_aus_stand(fid, an)
