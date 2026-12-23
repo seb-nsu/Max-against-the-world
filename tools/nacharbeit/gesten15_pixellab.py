@@ -47,7 +47,9 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
 ZWISCHEN = {   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
     ("opa", "dirigieren"): 6,   # großer Weg: Knie beugen, Arm vor, Löffel hoch
 }
-AUSLASSEN = {}   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
+AUSLASSEN = {   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
+    ("oma", "gabel", 0, 1): {7},   # Mund schon zu, Pose 1 hat ihn wieder offen: Flackern
+}
 UNTERKOERPER = {   # (fid, anim): ab dieser Zeile (Jackensaum) kommt alles aus der näheren gezeichneten Pose
     ("opa", "batterie_einlegen"): 133,   # PixelLab hängt ans Gerät ein Kabel bis zum Boden, die Beine stehen still
 }
@@ -83,6 +85,40 @@ STAND_ALS_POSE0 = {   # (fid, anim): Pose 0 der Geste wird durch dieses Standbil
     ("oma", "haende_huefte"): "pl3_oma_stand.png",
     ("oma", "keks_beissen"): "pl3_oma_stand.png",
 }
+POSE_ERSATZ = {   # (fid, anim, Pose): gezeichnete Gestenpose mit nachgearbeiteter Brille (Sebastian 23.12.: Omas Brille wird
+    # in den Animationen durchsichtig, die Gläser fehlen). Profilköpfe (gabel 1, keks 1 und 2): Brillenband Zeilen
+    # 26–34 aus dem Stand (Kopf liegt an derselben Stelle, keks 1 eine Zeile höher); haende_huefte 1 (Kopf zur
+    # Kamera): eingeschlossene Glasflächen weiß wie im Stand, Pupille 1 × 2 px.
+    ("oma", "gabel", 1): "pl15_oma_gabel_pose1_brille.png",
+    ("oma", "haende_huefte", 1): "pl15_oma_haende_huefte_pose1_brille.png",
+    ("oma", "keks_beissen", 1): "pl15_oma_keks_beissen_pose1_brille.png",
+    ("oma", "keks_beissen", 2): "pl15_oma_keks_beissen_pose2_brille.png",
+}
+BRILLE_AUS_STAND = {("oma", "gabel"), ("oma", "keks_beissen")}   # Zwischenbilder: Brillenband aus dem Stand
+
+
+def brille_aus_stand(c, st, y0=26, y1=34, x0=68, x1=99, mind=0.55):
+    """Omas Profilkopf: PixelLab malt die Gläser in den Zwischenbildern mal weiß, mal hautfarben (Sebastian 23.12.:
+    „sie wird durchsichtig“). Der Kopf des Stands wird im Bild gesucht (Zeilen 14–44, ±8/±10 px); passt er zu mind
+    Anteil, kommt das Brillenband (Zeilen 26–33, Spalten 68–98) aus dem Stand an dieselbe Stelle."""
+    s = st[14:44, 60:100].astype(int)
+    best = (0.0, 0, 0)
+    for dy in range(-8, 9):
+        for dx in range(-10, 11):
+            t = c[14 + dy:44 + dy, 60 + dx:100 + dx].astype(int)
+            if t.shape != s.shape:
+                continue
+            sc = float(((np.abs(s - t).sum(-1)) < 30).mean())
+            if sc > best[0]:
+                best = (sc, dy, dx)
+    sc, dy, dx = best
+    if sc < mind:
+        return c
+    o = c.copy()
+    o[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = st[y0:y1, x0:x1]
+    return o
+
+
 MINDEST = {   # (fid, anim): Mindestabstand eines Zwischenbilds zu beiden Posen (Anteil am Posenabstand, sonst 0,12)
     ("opa", "batterie_einlegen"): 0.06,   # die ersten Bilder heben nur die Unterarme, sie machen den Anfang weich
 }
@@ -335,6 +371,9 @@ def bauen(fid, an):
     a["bilder"] = anzahl
     if (fid, an) in STAND_ALS_POSE0:
         b.put(an, 0, np.asarray(Image.open(QUELLEN / STAND_ALS_POSE0[(fid, an)]).convert("RGBA")))
+    for (f, n, p), datei in POSE_ERSATZ.items():
+        if (f, n) == (fid, an):
+            b.put(an, p, np.asarray(Image.open(QUELLEN / datei).convert("RGBA")))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
@@ -357,6 +396,9 @@ def bauen(fid, an):
         # Gestenpose stand nur 0,6 s und war vor dem Satz vorbei. Gestenposen jetzt mindestens HALT_MIN Schritte.
         halt = n if p == 0 else max(n, HALT_MIN)
         folge += [p] * halt
+    if (fid, an) in BRILLE_AUS_STAND:
+        st = np.asarray(Image.open(QUELLEN / STAND_ALS_POSE0[(fid, an)]).convert("RGBA"))
+        neu = [brille_aus_stand(c, st) for c in neu]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
     b.speichern()
@@ -369,80 +411,46 @@ HALT_MIN = 12   # Schritte, die eine gezeichnete Gestenpose (nicht der Stand) mi
 SCHRITTE_JE_BILD = {   # (fid, anim): jedes Zwischenbild so viele Schritte zeigen
     ("opa", "batterie_einlegen"): 2,   # nur zwei Zwischenbilder, der Griff zum Gerät war mit 0,24 s ein Ruck
 }
-OPA_STAND_BASIS = "9bd1e1f4"   # PR 150 mit Opas Stand-Socke (nur hinteres Bein); daraus rechnet opa_socken_stand()
-OPA_HOSE = ((232, 183, 150), (194, 133, 105))
-OPA_SOCKE, OPA_SOCKE_SCHATTEN, OPA_LINIE = (255, 255, 255), (139, 155, 180), (24, 20, 37)
 
 
-def opa_socken_stand():
-    """Sebastian 23.12.: Im ersten Bild (Stand) hat Opa keine weißen Socken, in den gezeichneten Gestenposen und den
-    PixelLab-Bildern schon. Im Stand war nur am hinteren Bein ein 3 × 4 px großer Fleck. Am vorderen Bein werden die
-    untersten drei Hosenzeilen über dem Pantoffel (Spalten 100–116) weiß, darüber Hosensaum, linke Kante im Schatten.
-    Übertragen auf alle Opa-Bilder, deren Füße an derselben Stelle wie im Stand aussehen (wie nr_93110 in
-    stufe_c_gifs3.py); Gang und Suchen haben eigene Socken."""
-    roh = subprocess.run(["git", "-C", str(R), "show", f"{OPA_STAND_BASIS}:game/grafik/figuren/opa.png"],
-                         capture_output=True, check=True).stdout
-    import io
-    alt = np.asarray(Image.open(io.BytesIO(roh)).convert("RGBA"))
+OPA_GESTEN = ("batterie_einlegen", "dirigieren", "ei_einsetzen", "mehl_lachen", "zettel_reichen", "zuendkapsel_hoch")
+FUESSE_AUS_POSE = {   # (fid, anim): (Pose, ab Zeile): Unterschenkel der Zwischenbilder aus dieser gezeichneten Pose
+    # Mehl-Lachen: PixelLab hebt das hintere Bein in den Zwischenbildern an, die Socke hinge darunter in der Luft;
+    # die Beine stehen schon im ersten Zwischenbild breit wie in Pose 1
+    ("opa", "mehl_lachen"): (1, 178),
+}
+
+
+def opa_fuesse():
+    """Sebastian 23.12.: Opas Socken waren unsauber (mal Verlängerung der Hausschuhe, mal fehlend, mal mit Abstand).
+    Die Bilder mit Stand-Füßen setzt tools/nacharbeit/opa_socken.py aus dem Thread P23 (gleiche Socken in beiden
+    Paketen). Hier: gezeichnete Gestenposen und PixelLab-Zwischenbilder mit opa_socken.fuesse() (je Bein Saum,
+    3 px Socke, Hausschuh), weiße Flecken auf der Hose weg."""
+    sys.path.insert(0, str(R / "tools" / "nacharbeit"))
+    import opa_socken
+    opa_socken.einbauen()
     b = Bogen("opa")
-    k0 = b.anim("idle")["von"]
-    st = alt[(k0 // b.sp) * b.H:(k0 // b.sp + 1) * b.H, (k0 % b.sp) * b.W:(k0 % b.sp + 1) * b.W]
-    neu = st.copy()
-
-    def hose(p):
-        return p[3] > 0 and any((p[:3] == h).all() for h in OPA_HOSE)
-    for x in range(100, 117):
-        col = [y for y in range(185, 203) if hose(st[y, x])]
-        if not col or max(col) < 194:
-            continue
-        u = max(col)
-        for y in range(u - 2, u + 1):
-            if hose(st[y, x]):
-                neu[y, x, :3] = OPA_SOCKE
-        if hose(st[u - 3, x]):
-            neu[u - 3, x, :3] = OPA_LINIE
-    w = (neu[..., :3] == OPA_SOCKE).all(-1) & ~(st[..., :3] == OPA_SOCKE).all(-1)
-    neu[w & ~np.roll(w, 1, axis=1), :3] = OPA_SOCKE_SCHATTEN
-    muster = {(int(y), int(x)): neu[y, x, :3].copy() for y, x in zip(*np.nonzero((neu != st).any(-1)))}
-    fertig = set()
-    for an in ("walk", "suchen", "walk_alt"):   # walk_alt: alter Gang, eigene Füße
+    weiss = np.array(opa_socken.WEISS)
+    for an in OPA_GESTEN:
         a = b.anim(an)
-        fertig |= set(range(a["von"], a["von"] + a["bilder"]))
-    alle = set()
-    for a in b.d["animationen"].values():
-        alle |= set(range(a["von"], a["von"] + a["bilder"]))
-    fy, fx = np.mgrid[186:202, 95:125]
-    fy, fx = fy.ravel(), fx.ravel()
-    sel = st[fy, fx, 3] > 0
-    fy, fx = fy[sel], fx[sel]
-    zahl = 0
-    for k in sorted(alle - fertig):
-        x0, y0 = (k % b.sp) * b.W, (k // b.sp) * b.H
-        c = b.im[y0:y0 + b.H, x0:x0 + b.W]
-        ca = c   # wiederholbar: schon gesetzte Sockenpixel gleichen dem Stand nicht mehr und bleiben
-        best = (0, 0, 0)
-        for dy in range(-4, 5):
-            for dx in range(-30, 31):
-                ys, xs = fy + dy, fx + dx
-                ok = (xs >= 0) & (xs < b.W) & (ys >= 0) & (ys < b.H)
-                n = int((ca[ys[ok], xs[ok]] == st[fy[ok], fx[ok]]).all(-1).sum())
-                if n > best[0]:
-                    best = (n, dy, dx)
-        n, dy, dx = best
-        if n < 0.85 * len(fy):
-            continue
-        for (y, x), f in muster.items():
-            yy, xx = y + dy, x + dx
-            if 0 <= xx < b.W and 0 <= yy < b.H and (c[yy, xx] == st[y, x]).all():
-                c[yy, xx, :3] = f
-        zahl += 1
+        anzahl = basis_anim("opa", an)["bilder"]
+        quelle = FUESSE_AUS_POSE.get(("opa", an))
+        for i in [k for k in range(1, a["bilder"]) if k < anzahl] + list(range(anzahl, a["bilder"])):
+            c = b.get(an, i)
+            if quelle and i >= anzahl:
+                p, y = quelle
+                c[y:] = b.get(an, p)[y:]
+            else:
+                c = opa_socken.fuesse(c)
+            fleck = (c[:190, :, :3] == weiss).all(-1) & (c[:190, :, 3] > 0) & (np.arange(190)[:, None] > 140)
+            c[:190][fleck] = (*opa_socken.HOSE, 255)
+            b.put(an, i, c)
     b.speichern()
-    print(f"opa: Socke am vorderen Bein in {zahl} Bildern mit Stand-Füßen")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or "opa" in sys.argv[1:]:
-        opa_socken_stand()
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    if len(sys.argv) < 2 or "opa" in sys.argv[1:]:
+        opa_fuesse()

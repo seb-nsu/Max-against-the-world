@@ -65,7 +65,7 @@
   "nashorn": {"brust": 50, "fuss": [-21.0, 62.0], "boden": 0, "atmen": true, "schatten": true},
   "nebet": {"brust": 77, "fuss": [2.0, 20.0], "boden": 0, "atmen": true, "schatten": true},
   "oma": {"brust": 81, "fuss": [8.5, 17.5], "boden": 0, "atmen": true, "schatten": true},
-  "opa": {"brust": 93, "fuss": [6.5, 20.5], "boden": 0, "atmen": false, "schatten": true},
+  "opa": {"brust": 93, "fuss": [5.5, 19.5], "boden": 0, "atmen": false, "schatten": true},
   "opa_hologramm": {"brust": 46, "fuss": [-6.5, 20.5], "boden": 8, "atmen": false, "schatten": false},
   "orakel_oma": {"brust": 87, "fuss": [-16.5, 32.0], "boden": 8, "atmen": true, "schatten": true},
   "philosoph": {"brust": 59, "fuss": [1.5, 57.5], "boden": 1, "atmen": true, "schatten": true},
