@@ -18,6 +18,10 @@ Nachtrag 22.12. (Sebastian): Kommissar taste_geben Pose 1 neu zusammengesetzt (B
 Übergänge 0 → 1 und 1 → 2 dazu neu erzeugt; Zigarrenbraun nur noch an der Zigarre, damit das Notizbuch in allen
 Zwischenbildern von seufzen und taste_geben dunkel bleibt.
 
+Nachtrag 23.12. (Fable-Review R6-PR-203): Kommissar seufzen und taste_geben bekommen in jeder Zelle den Kopf des
+Stands (Zigarre, grauer Schnurrbart). Der „Stift“ aus dem Befund ist der erhobene Zeigefinger des Stands (hautfarben,
+1 px breit); er steht in allen Posen mit erhobener Hand, ein Stift existiert nicht.
+
 Rohbilder: quellen/stufe_c/pl10_<fid>_<anim>_<ab>.png (Streifen aus 9 Bildern: Pose A wie hochgeladen, dann
 Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
 Aufruf: python3 tools/nacharbeit/gesten10_pixellab.py [fid ...]
@@ -266,6 +270,56 @@ def kommissar_taste_pose1():
 
 POSE_NEU = {("kommissar", "taste_geben", 1): kommissar_taste_pose1}
 
+# Fable-Review 23.12. (R6-PR-203): In seufzen und taste_geben fehlte die Zigarre und der Schnurrbart war dunkelbraun.
+# Der Kopf des Stands (mit Zigarre und grauem Schnurrbart) kommt in jede Zelle, ausgerichtet an Schädeldach und
+# Hinterkopf; alte Kopfreste, Zigarrenstücke und Kragenzacken vor dem Hals fallen weg.
+KOPF_AUS_STAND = {("kommissar", "seufzen"), ("kommissar", "taste_geben")}
+ZIGARRE = [(74, 46, 26), (110, 69, 41), (216, 73, 46)]
+
+
+def _oben(c):
+    return np.nonzero((c[..., 3] > 0).any(1))[0][0]
+
+
+def _hinten(c, y):
+    return np.nonzero(c[y:y + 4, :, 3].any(0))[0].min()
+
+
+def kopf_aus_stand(c, st):
+    H, W = st.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    ty = _oben(st)
+    tx = _hinten(st, ty + 12)
+    maske = (st[..., 3] > 0) & ((yy < 30) | ((yy < 40) & (xx >= 47))) & (xx >= 36)
+    kante = {y: np.nonzero(st[y, :66, 3])[0].max() for y in range(ty + 22, ty + 47)}
+    y = _oben(c)
+    x = _hinten(c, y + 12)
+    dx, dy = x - tx, y - ty
+    ys, xs = np.nonzero(maske)
+    ys2, xs2 = ys + dy, xs + dx
+    ok = (ys2 >= 0) & (ys2 < H) & (xs2 >= 0) & (xs2 < W)
+    m = np.zeros((H, W), bool)
+    m[ys2[ok], xs2[ok]] = True
+    n = c.copy()
+    n[(c[..., 3] > 0) & (yy < y + 28) & (xx >= x - 2) & (xx <= x + 40) & ~m] = 0
+    n[ys2[ok], xs2[ok]] = st[ys[ok], xs[ok]]
+    zig = np.zeros((H, W), bool)
+    for z in ZIGARRE:
+        zig |= (n[..., :3] == z).all(-1)
+    n[zig & ~m] = 0
+    for y0, k in kante.items():
+        r = y0 + dy
+        if 0 <= r < H:
+            sel = np.zeros(W, bool)
+            sel[k + dx + 2:k + dx + 2 + (9 if y0 < ty + 40 else 6)] = True
+            n[r, sel & ~m[r]] = 0
+    lab, anz = ndimage.label(n[..., 3] > 0)
+    for i in range(1, anz + 1):
+        s = lab == i
+        if s.sum() < 12:
+            n[s] = 0
+    return n
+
 
 def bauen(fid, an):
     b = Bogen(fid)
@@ -297,6 +351,11 @@ def bauen(fid, an):
         folge += t
         halt = n if n <= 2 else max(2, n - len(t))
         folge += [p] * halt
+    if (fid, an) in KOPF_AUS_STAND:
+        st = b.get("idle", 0)
+        for i in range(anzahl):
+            b.put(an, i, kopf_aus_stand(b.get(an, i), st))
+        neu = [kopf_aus_stand(c, st) for c in neu]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
     b.speichern()
