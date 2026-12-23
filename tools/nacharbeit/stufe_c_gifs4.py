@@ -411,9 +411,12 @@ def nr_94035():
     draufpusten. Der Tisch aus dem GIF und die Pustewolke sind entfernt (gif4_quellen.py). Ab Bild 15 ist der Stempel
     wieder oben; der Abdruck auf dem (entfernten) Blatt bliebe sonst frei in der Luft stehen."""
     if "beamter_stempeln" in PIXELLAB:
-        # Sebastian 22.12.: „wechselt den Arm mit dem Stempel“ → Weg C, Stand an Anfang und Ende gepinnt, Stempel
-        # bleibt in der erhobenen Hand; den dazuerfundenen Tisch unter dem Stempel nimmt die Quelle schon heraus.
-        return _pixellab("beamter_stempeln", "stempeln", None, 140, duenne_weg=True, klein=80)
+        # Fable-Review 23.12. (R6-PR-104): Der Stempel muss auf den Tisch wie auf main (ausholen, aufdrücken,
+        # anhauchen). Weg C in drei Abschnitten zwischen Stand und den main-Posen „hoch“ (Zelle 18) und „Druck“
+        # (Zelle 20): Bilder 0–8 ausholen, 9–14 runter (die zwei Bilder mit Wischspur und Krümeln fehlen), 15–22
+        # anhauchen. Etwa 2,2 s; der Stempel bleibt in derselben Hand (Sebastian 22.12.).
+        folge = [0, 0] + list(range(1, 9)) + [8] + list(range(9, 15)) + [14] * 4 + list(range(15, 22)) + [21] * 3 + [22]
+        return _pixellab("beamter_stempeln", "stempeln", folge, 70, duenne_weg=True, klein=80)
     b = bogen("beamter_2")
     bilder = _bilder("beamter_stempeln", range(30), klaeren=True)
     bilder = bilder[:15] + [gif.kleinteile_weg(c, 400) for c in bilder[15:]]
@@ -464,8 +467,9 @@ def nr_94037():
     draufschauen, überrascht zurück. Bilder 13–17 sind im GIF verwischt (zwei Posen übereinander) und fehlen. Am Ende
     hält er das Handy kurz und nimmt über die ersten Bilder rückwärts das Schild wieder hoch (gibt das Handy zurück)."""
     if "werbepause_handy" in PIXELLAB:   # Schild unter den Arm, Handy hoch; zurück über dieselben Bilder
-        vor = list(range(8))
-        return _pixellab("werbepause_handy", "handy_nehmen", vor + [7] * 5 + list(range(6, -1, -1)), 110)
+        # Bild 0 ist der Stand (Fable-Review R6-PR-107: vorher fehlte er an Anfang und Ende)
+        vor = list(range(9))
+        return _pixellab("werbepause_handy", "handy_nehmen", vor + [8] * 5 + list(range(7, -1, -1)), 110)
     nummern = list(range(13)) + list(range(18, 30))
     vor = list(range(len(nummern)))
     _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)),
@@ -495,7 +499,10 @@ def nr_94040():
     richtet sich wieder auf (alle 30 Bilder). Der Kittel kam im GIF in der Bogenpalette braun statt orange heraus (der
     Stand hat nur sechs Farben): je eine Stufe heller wie im Stand, sonst sprang die Farbe am Anfang und Ende."""
     if "faehrmann_staken" in PIXELLAB:
-        return _pixellab("faehrmann_staken", "staken", None, 140, nach=_stab_gerade)
+        # Fable-Review 23.12. (R6-PR-105): der Skelett-Lauf hatte ab Bild 3 einen anderen Strich (braune Kontur,
+        # kurzer Bart, flacher Hut). Neu per Weg C vom Stand zur main-Pose „stemmen“ (Zelle 34) und zurück; beide
+        # Enden sind gemalte Bilder, der Strich bleibt wie im Stand, die Stange gerade.
+        return _pixellab("faehrmann_staken", "staken", list(range(9)) + [8] * 6 + list(range(9, 17)), 120)
     _einbauen("faehrmann_staken", "staken", range(30), farben=FAEHRMANN_FARBEN)
 
 
@@ -513,13 +520,18 @@ def nr_94041():
 def nr_94042():
     """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
     Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
-    if "gerd_rad" in PIXELLAB:   # Füße bleiben stehen, Gesicht und Sakko wie im Stand
-        return _pixellab("gerd_rad", "rad_drehen", None, 130, nach=_gerd_arm)
+    if "gerd_rad" in PIXELLAB:
+        # Fable-Review 23.12. (R6-PR-109): las sich als Winken. Neu per Weg C (Stand → Stand): Faust packt den Griff
+        # und reißt ihn herunter. PixelLab malte das Rad mit; die Quelle nimmt es heraus (Radfarben und deren
+        # Umriss, Reste ohne Verbindung zur Figur) und hängt das Preisschild aus dem Stand an die Mikrofonhand.
+        return _pixellab("gerd_rad", "rad_drehen", [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], 120)
     _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False, klaeren=True)   # Gerds Sakko ist lila
 
 
 def nr_94043():
     """43 gerd_glueck praesentieren: vorher 3 Posen. GIF: Schritt vor, offene Hand, Verbeugung, zurück (alle 30)."""
-    if "gerd_praesentieren" in PIXELLAB:   # offene Hand und kleine Verbeugung, Füße fest
-        return _pixellab("gerd_praesentieren", "praesentieren", [0, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9], 130)
+    if "gerd_praesentieren" in PIXELLAB:
+        # Fable-Review 23.12. (R6-PR-109): breites Grinsen wie auf main fehlte. Weg C (Stand → Stand): offene Hand,
+        # kleine Verbeugung, Zähne zeigen, Füße fest.
+        return _pixellab("gerd_praesentieren", "praesentieren", [0, 1, 2, 3, 4, 4, 4, 5, 6, 7, 8], 130)
     _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False, klaeren=True)

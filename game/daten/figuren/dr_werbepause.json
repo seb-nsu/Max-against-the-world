@@ -67,7 +67,7 @@
   },
   "handy_nehmen": {
    "von": 48,
-   "bilder": 8,
+   "bilder": 9,
    "ms": 110,
    "schleife": false,
    "folge": [
@@ -79,10 +79,12 @@
     5,
     6,
     7,
-    7,
-    7,
-    7,
-    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
     7,
     6,
     5,
@@ -155,7 +157,7 @@
    ]
   },
   "gestank_flucht": {
-   "von": 56,
+   "von": 57,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -195,7 +197,7 @@
    ]
   },
   "rennen": {
-   "von": 63,
+   "von": 64,
    "bilder": 12,
    "ms": 76,
    "schleife": true,
