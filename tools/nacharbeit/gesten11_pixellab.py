@@ -4,20 +4,20 @@ Wie gesten7–10_pixellab.py: Für jeden harten Posenwechsel hat PixelLab (anima
 festgehalten, 1 Generierung je Wechsel) 8 Bilder gezeichnet. Die gezeichneten Posen bleiben unverändert im Bogen,
 die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pose B gehalten, zurück.
 
-Umgesetzt: Leonidas pfeife_drehen; Löwe schnauben; Maklerin notieren; Max code_sicht, erstarren, gedankentrick,
-haende_ansehen, hexenschuss, hinknien_tasse (nur 2 → 3), hochhalten, kaugummi, kopf_schuetteln.
+Umgesetzt: Leonidas pfeife_drehen (Haut der Posen 1/2 und der Zwischenbilder seit 23.12. aufgehellt wie im Stand);
+Löwe schnauben; Maklerin notieren; Max hinknien_tasse (seit 23.12. ganz aus dem Stand, siehe HOCKE unten).
+Max' übrige Gesten im Stehen baut seit 23.12. max_gesten11_baukasten.py (Rückmeldung Sebastian 22.12.: die alten
+gezeichneten Posen passten nicht zum Stand); die Rohstreifen pl11_max_* der ersten Runde bleiben als Beleg liegen.
 Ausgelassen bzw. hart gelassen (im Spieltempo geprüft):
 - Löwe augen_rollen: nur die Augen wechseln, der Umriss bleibt gleich; PixelLab rollte die Augen über die Endpose
   hinaus nach oben und zurück, das wirkte unruhiger als der harte Wechsel.
 - Maklerin notieren 1 → 3: beide Posen schreiben (Umrissabstand 8 px), der Wechsel ist nur der Stift.
-- Max hinknien_tasse 0 → 1 → 2: schon gezeichnete Zwischenposen à 110 ms.
-- Max gedankentrick/haende_ansehen/hexenschuss 1 → 2: nur Finger bzw. Miene, bleibt hart.
 Zweite Läufe (seed 4711): Maklerin 2 → 0 (schrieb im ersten Lauf zwischendurch wieder), Max kaugummi 0 → 1 (Gesicht
 wurde zum hautfarbenen Klumpen), Löwe schnauben (zwei Schwänze, Maul offen).
 
 Rohbilder: quellen/stufe_c/pl11_<fid>_<anim>_<ab>.png (Streifen aus 9 Bildern: Pose A wie hochgeladen, dann
 Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
-Aufruf: python3 tools/nacharbeit/gesten10_pixellab.py [fid ...]
+Aufruf: python3 tools/nacharbeit/gesten11_pixellab.py [fid ...], danach max_gesten11_baukasten.py
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
 import json
@@ -40,17 +40,10 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("leonidas", "pfeife_drehen"): [(0, 1), (1, 2)],
     ("loewe", "schnauben"): [(0, 1)],
     ("maklerin", "notieren"): [(0, 1), (3, 2), (2, 0)],
-    ("max", "code_sicht"): [(0, 1)],
-    ("max", "erstarren"): [(0, 1)],
-    ("max", "gedankentrick"): [(0, 1)],
-    ("max", "haende_ansehen"): [(0, 1)],
-    ("max", "hexenschuss"): [(0, 1)],
-    ("max", "hinknien_tasse"): [(2, 3)],
-    ("max", "hochhalten"): [(0, 1), (1, 2)],
-    ("max", "kaugummi"): [(0, 1), (1, 2), (2, 3)],
-    ("max", "kopf_schuetteln"): [(0, 1), (1, 2)],
 }
 WEGLASSEN = {}
+HAUT = {("leonidas", "pfeife_drehen"): [1, 2]}   # gezeichnete Posen mit zu dunkler Haut (Rückmeldung 22.12., Nr. 171)
+HELL, MITTEL, DUNKEL = (228, 166, 114), (184, 111, 80), (115, 62, 57)   # Leonidas' Haut im Stand
 ERSATZ = {}
 NUR_BILDER = {}
 FLECKEN = {}
@@ -184,6 +177,41 @@ def loecher_fuellen(c, vorbild, beide):
     return n
 
 
+def ist(c, f):
+    return (c[..., 3] > 0) & np.all(c[..., :3] == f, -1)
+
+
+def aufhellen(c):
+    """Leonidas' Haut wie im Stand: dunkle Schattierung innerhalb der Haut wird Mittelton, in jeder Zeile wird der
+    rechte Teil (45 %) eines Hautlaufs hell (Licht von vorn rechts)."""
+    c = c.copy()
+    m = ist(c, MITTEL)
+    nb = ndimage.convolve(m.astype(int), np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]), mode="constant")
+    c[ist(c, DUNKEL) & (nb >= 2), :3] = MITTEL
+    lab, n = ndimage.label(ist(c, MITTEL), structure=[[0, 0, 0], [1, 1, 1], [0, 0, 0]])
+    for i, (ys, xs) in enumerate(ndimage.find_objects(lab), 1):
+        breite = xs.stop - xs.start
+        if breite < 4:
+            continue
+        x0 = xs.start + int(breite * 0.55)
+        teil = c[ys, x0:xs.stop]
+        teil[lab[ys, x0:xs.stop] == i, :3] = HELL
+    return c
+
+
+def basis_zelle(fid, an, i):
+    """Zelle i der Animation aus dem Stand BASIS (damit das Aufhellen wiederholbar bleibt)."""
+    d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
+                                  capture_output=True, check=True).stdout)
+    png = subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/grafik/figuren/{fid}.png"],
+                         capture_output=True, check=True).stdout
+    im = np.asarray(Image.open(__import__("io").BytesIO(png)).convert("RGBA"))
+    w, h = d["bild"]
+    k = d["animationen"][an]["von"] + i
+    sp = d.get("spalten", im.shape[1] // w)
+    return im[k // sp * h:(k // sp + 1) * h, k % sp * w:(k % sp + 1) * w].copy()
+
+
 def zwischenbilder(fid, an, v, z, anfang, ende):
     """Rohstreifen: Bild 0 = Pose A wie hochgeladen, dann PixelLab-Bild 1 bis 8 (das letzte ≈ Pose B).
     Bild 0 legt die Lage fest; ist die Zelle inzwischen breiter oder die Figur verschoben (andere PRs),
@@ -228,11 +256,15 @@ def bauen(fid, an):
     for i in range(anzahl, a["bilder"]):   # wiederholbar: Zwischenbilder eines früheren Laufs weg
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
+    for i in HAUT.get((fid, an), []):
+        b.put(an, i, aufhellen(basis_zelle(fid, an, i)))
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
     for v, z in ROHBILDER[(fid, an)]:
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
+        if (fid, an) in HAUT:
+            bilder = [aufhellen(c) for c in bilder]
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
     folge = []
@@ -255,7 +287,46 @@ def bauen(fid, an):
           f"{sum(n for _, n in alt)})")
 
 
+# Hinknien (180), zweite Runde 23.12.: ganz aus dem Stand gezeichnet. PixelLab bekam nur den Stand (106 × 200 ab
+# x 153) ohne Endbild und malte 12 Bilder: in die Hocke, Tasse greifen, hochnehmen. Die alten gezeichneten Posen
+# (längere Jeans, blaue Sohlen, kleiner) fallen weg. Die Tasse am Boden (Bild 1–3) ist entfernt, Bild 3 (Hand auf
+# der Tasse) fällt weg; zurück läuft dieselbe Folge rückwärts.
+HOCKE = dict(datei="pl11_max_hinknien_tasse_aus_stand.png", x=153, breite=106, bilder=[1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+             halt=8, ms=80)
+
+
+def hinknien_aus_stand():
+    b = Bogen("max")
+    an = "hinknien_tasse"
+    a = b.anim(an)
+    stand = b.get("idle", 0)
+    roh = np.asarray(Image.open(QUELLEN / HOCKE["datei"]).convert("RGBA"))
+    pal = palette_von(stand)
+    boden = unterste(stand)
+    neu = [stand]
+    for i in HOCKE["bilder"]:
+        c = np.zeros((b.H, b.W, 4), np.uint8)
+        c[:, HOCKE["x"]:HOCKE["x"] + HOCKE["breite"]] = roh[:, i * HOCKE["breite"]:(i + 1) * HOCKE["breite"]]
+        c = auf_palette(c, pal)
+        lab, n = ndimage.label(c[..., 3] > 0, structure=np.ones((3, 3), bool))
+        if n > 1:   # nur Max behalten (Tasse am Boden und Krümel weg)
+            groesse = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+            c[(lab != 1 + int(np.argmax(groesse)))] = 0
+        neu.append(auf_boden(c, boden))
+    for i in range(a["bilder"]):
+        b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
+    a["bilder"] = 0
+    sc.anhaengen(b, an, neu)
+    k = len(neu) - 1
+    a["folge"] = [0, 0] + list(range(1, k + 1)) + [k] * HOCKE["halt"] + list(range(k - 1, 0, -1)) + [0, 0]
+    a["ms"] = HOCKE["ms"]
+    b.speichern()
+    print(f"max {an}: {len(neu)} Bilder, Folge {len(a['folge'])} × {a['ms']} ms")
+
+
 if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    if len(sys.argv) < 2 or "max" in sys.argv[1:]:
+        hinknien_aus_stand()
