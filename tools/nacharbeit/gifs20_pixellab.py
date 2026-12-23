@@ -30,6 +30,7 @@ from stufe_c_finale import _hoeher  # noqa: E402
 from stufe_c_welt3 import breiter  # noqa: E402
 
 QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
+KONTUR = (24, 20, 37, 255)
 UNTEN = 4   # Zeilen Luft unter der Figur in den Rohbildern
 
 
@@ -114,6 +115,30 @@ def fussreihe(c):
     return int(np.nonzero((lab == groesste).any(1))[0].max())
 
 
+def sohle(c):
+    """Leonidas' vorderem Schuh fehlte die Sohle: nur ihr unterer Strich lag lose zwei Zeilen unter dem Fuß
+    (Sebastian 22.12.). Zwischen Fuß und Strich die braune Sohle der anderen Sandale einsetzen."""
+    dunkel = (c[..., 3] > 0) & (c[..., :3].astype(int).sum(2) < 130)
+    for y in range(c.shape[0] - 12, c.shape[0]):
+        # der Strich: 23 dunkle Pixel nebeneinander, nichts darunter
+        xs = np.nonzero(dunkel[y])[0]
+        for teil in np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1):
+            if not 17 <= len(teil) <= 23 or c[y + 1, teil[0]:teil[-1] + 1, 3].any():
+                continue
+            x1, x0 = teil[-1] + 1, teil[-1] + 1 - 31   # Spitze und Ferse
+            if c[y - 2:y, x0:teil[0], 3].any():   # dort steht schon der andere Fuß davor
+                x0 = teil[0]
+            oben = c[y - 3, x0:x1]
+            hell = oben.astype(int)
+            grau = (hell[:, 2] > 90) & (hell[:, 0] - hell[:, 2] < 40)   # vom Hintergrund übrig
+            oben[(oben[:, 3] == 0) | grau] = KONTUR
+            c[y - 2:y, x0:x1] = (115, 62, 57, 255)
+            c[y - 2:y, [x0 - 1, x1]] = KONTUR
+            c[y, x0:x1] = KONTUR
+            return c
+    return c
+
+
 def zeilen_kuerzen(b):
     """Leere Zeilen am Bogenende weg, sonst rechnet cq_figur.gd die Figur zu hoch."""
     zeilen = -(-max(v["von"] + v["bilder"] for v in b.d["animationen"].values()) // b.sp)
@@ -124,6 +149,12 @@ def zeilen_kuerzen(b):
 
 def bauen(fid, namen):
     b = Bogen(fid)
+    if fid == "leonidas":
+        for v in b.d["animationen"].values():
+            for i in range(v["von"], v["von"] + v["bilder"]):
+                z, sp = divmod(i, b.sp)
+                teil = b.im[z * b.H:(z + 1) * b.H, sp * b.W:(sp + 1) * b.W]
+                teil[:] = sohle(teil.copy())
     pal = farben([b.get("idle", 0)] + [streifen(n, w)[k] for an in namen for n, w, _ in PLAN[(fid, an)][0]
                                        for k in ([0] if n in ENDE_AUS_GIF else [0, -1])])
     pal = pal[~(pal[:, None] == np.array(OHNE_FARBE.get(fid, [(-1, -1, -1)]))).all(2).any(1)]
@@ -134,7 +165,7 @@ def bauen(fid, namen):
         for name, w, nummern in PLAN[(fid, an)][0]:
             roh = streifen(name, w)
             for k in nummern:
-                c = sc.krumen_weg(auf_palette(roh[k], pal), 30)
+                c = sc.krumen_weg(auf_palette(sohle(roh[k]) if fid == "leonidas" else roh[k], pal), 30)
                 fertig[an].append(sc.schieben(c, 0, c.shape[0] - 1 - UNTEN - luft - fussreihe(c)))
     # Zelle so weit vergrößern, dass jede Bewegung hineinpasst
     links = rechts = oben = 0
