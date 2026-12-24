@@ -253,7 +253,7 @@ def nr_93031():
 
 # Sebastian 22.12.: Hinterbeine sprangen um, Vorderbeine stockten (GIF), weißer Fleck in der Hornschleife. Die Ziege ist
 # 330 px breit (PixelLab zeichnet höchstens 256 px), daher Teile-Rig aus dem Stand: Körper fest (1 px Wippen), die vier
-# Unterbeine ab Zeile ZIEGE_KNIE drehen um einen Punkt 20 px höher (unter dem Fell), Folge wie beim Schrittgang
+# Unterbeine drehen um einen Punkt 10 px über ZIEGE_KNIE (unter dem Fell), Folge wie beim Schrittgang
 # (hinten nah, vorn nah, hinten fern, vorn fern), im Vorschwung bis 4 px angehoben.
 ZIEGE_KNIE = 196
 ZIEGE_BEINE = {"hinten_nah": (26, 68, 0.0), "hinten_fern": (74, 124, 0.5), "vorn_nah": (176, 212, 0.25),
@@ -280,24 +280,80 @@ def _ziege_fleck_weg(c, box=(235, 15, 280, 70)):
     return c
 
 
+def _ziege_beinmasken(st):
+    """Masken der vier Unterbeine. Vorn reicht das ferne Bein in die Spalten des nahen (Animationsprüfung 24.12.:
+    feste Spaltengrenzen schnitten es der Länge nach, ein Splitter drehte mit dem nahen Bein). Darum ab ZIEGE_KNIE je
+    Beinpaar die beiden größten Flächen ohne Umrissfarben suchen (links = nah, rechts = fern) und jeden Bildpunkt dem
+    näheren Bein geben; darüber (unter dem Fell) nur die Spalten des Beins aus den obersten Beinzeilen, damit kein
+    Fell mit senkrechten Schnittkanten mitdreht."""
+    from scipy import ndimage
+    h, w = st.shape[:2]
+    da = st[..., 3] > 0
+    umriss = np.zeros((h, w), bool)
+    for f in ((24, 20, 37), (38, 43, 68)):
+        umriss |= (st[..., :3] == f).all(-1)
+    # Bein = Punkt, unter dem die Spalte ohne Lücke bis mindestens Zeile 214 deckt (Fellspitzen enden früher)
+    bein = np.zeros((h, w), bool)
+    for x in range(w):
+        y = h - 1
+        while y >= 214:  # jeder deckende Lauf, der unter Zeile 214 endet (auch der Umriss des fernen Beins neben dem Huf)
+            while y >= 0 and not da[y, x]:
+                y -= 1
+            unten_y = y
+            while y >= 0 and da[y, x]:
+                y -= 1
+            if unten_y >= 214:
+                bein[y + 1:unten_y + 1, x] = True
+    bein = ndimage.binary_closing(bein, structure=np.ones((1, 5), bool)) & da  # einzelne Spalten mit Lücke schließen
+    out = {}
+    for nah, fern in (("hinten_nah", "hinten_fern"), ("vorn_nah", "vorn_fern")):
+        x0, x1 = ZIEGE_BEINE[nah][0], ZIEGE_BEINE[fern][1]
+        bereich = np.zeros((h, w), bool)
+        bereich[ZIEGE_KNIE:, x0:x1] = True
+        lab, n = ndimage.label(bein & ~umriss & bereich & (np.arange(h)[:, None] >= 206))
+        groesse = ndimage.sum(np.ones((h, w)), lab, range(1, n + 1))
+        zwei = sorted(np.argsort(groesse)[-2:] + 1, key=lambda i: np.nonzero(lab == i)[1].mean())
+        abst = [ndimage.distance_transform_edt(lab != i) for i in zwei]
+        unten = bein & bereich
+        for k, i in ((nah, 0), (fern, 1)):
+            m = unten & (abst[i] <= abst[1 - i])
+            oben = m[206:210].any(0)
+            xs = np.nonzero(oben)[0]
+            m[ZIEGE_KNIE - 25:ZIEGE_KNIE, max(0, xs.min() - 1):xs.max() + 2] = da[ZIEGE_KNIE - 25:ZIEGE_KNIE,
+                                                                               max(0, xs.min() - 1):xs.max() + 2]
+            out[k] = m
+    # oben nicht doppelt: die Spalten des fernen Beins ohne die des nahen
+    for nah, fern in (("hinten_nah", "hinten_fern"), ("vorn_nah", "vorn_fern")):
+        out[fern][:ZIEGE_KNIE] &= ~out[nah][:ZIEGE_KNIE]
+    return out
+
+
 def _ziege_beine():
     import math
+    from scipy import ndimage
     b = bogen("xxl_ziege")
     for an, a in b.d["animationen"].items():
         for i in range(a["bilder"]):
             b.put(an, i, _ziege_fleck_weg(b.get(an, i)))
     st = b.get("idle", 0)
     koerper = st.copy()
+    unterlage = np.zeros_like(st)  # Beinansatz fest hinter allem: füllt, was das gedrehte Bein unter dem Fell freigibt
+    zeilen = np.arange(st.shape[0])[:, None]
     teile = {}
-    for k, (x0, x1, phase) in ZIEGE_BEINE.items():
+    for k, maske in _ziege_beinmasken(st).items():
         seg = np.zeros_like(st)
-        seg[ZIEGE_KNIE - 25:, x0:x1] = st[ZIEGE_KNIE - 25:, x0:x1]
-        koerper[ZIEGE_KNIE:, x0:x1] = 0
-        xs = np.nonzero((seg[..., 3] > 0).any(0))[0]
-        teile[k] = (Image.fromarray(seg), ((xs.min() + xs.max()) / 2, ZIEGE_KNIE - 20), phase)
+        seg[maske] = st[maske]
+        # ab 10 px über dem Knie (Bein dreht dort höchstens 3 px weg), sonst bleibt eine waagerechte Kante stehen
+        koerper[maske & (zeilen >= ZIEGE_KNIE - 10)] = 0
+        ansatz = maske & (zeilen >= ZIEGE_KNIE - 10) & (zeilen < ZIEGE_KNIE)
+        unterlage[ansatz] = st[ansatz]
+        xs = np.nonzero(maske[ZIEGE_KNIE:].any(0))[0]
+        # Drehpunkt auf Höhe des Ansatzes: dort bleibt das Bein fast stehen, keine Kerben im Fell
+        teile[k] = (Image.fromarray(seg), ((xs.min() + xs.max()) / 2, ZIEGE_KNIE - 10), ZIEGE_BEINE[k][2])
     aus = []
     for t in range(ZIEGE_BILDER):
         c = Image.new("RGBA", (b.W, b.H), (0, 0, 0, 0))
+        c.alpha_composite(Image.fromarray(unterlage), (0, 1 if (t % 8) in (2, 3, 4, 5) else 0))
         wipp = 1 if (t % 8) in (2, 3, 4, 5) else 0
         lagen = {}
         for k, (seg, mitte, phase) in teile.items():
@@ -309,7 +365,13 @@ def _ziege_beine():
         c.alpha_composite(Image.fromarray(koerper), (0, wipp))
         for k in ("hinten_nah", "vorn_nah"):
             c.alpha_composite(lagen[k][0], (0, wipp - lagen[k][1]))
-        aus.append(np.asarray(c).copy())
+        bild = np.asarray(c).copy()
+        lab, n = ndimage.label(bild[..., 3] > 0)  # lose Umrisspunkte, die keinem Bein mehr anhängen
+        if n > 1:
+            groesse = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+            for i in np.nonzero(groesse < 8)[0]:
+                bild[lab == i + 1] = 0
+        aus.append(bild)
     _ersetzen(b, "gehen", aus)
     b.anim("gehen")["ms"] = 60
 
