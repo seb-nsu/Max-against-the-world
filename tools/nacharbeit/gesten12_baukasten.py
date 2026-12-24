@@ -5,7 +5,8 @@ Max wird kleiner, bei regen_wischen werden Hand und Gesicht blau, bei lichtroehr
 Körper. Ursache: die alten gezeichneten Gestenposen sind anders gezeichnet als der Stand. Hier werden die Gesten
 deshalb aus dem Stand gebaut: Rumpf, Beine, Schuhe und Kopf sind Stand-Pixel, nur Arme, Hände, Mimik und
 Gegenstände sind neu. Gegenstände (Drachenei, Energiezelle, Lichtröhre) sind aus den alten Posen ausgeschnitten;
-der Kornsack ist das Inventarbild goldener_sack.png als festes Stück vor den Händen (Fable-Review R6-PR-404, 24.12.).
+der Kornsack ist das Inventarbild goldener_sack.png (Fable-Review R6-PR-404, 24.12.), die Hände daran und die
+Zwischenbilder hat PixelLab gemalt (Animationsprüfung 24.12., siehe kornsack_bilder).
 
 Bilder laufen mit 80 ms; jedes Bild steht einmal im Bogen, Wiederholungen über „folge“. Die Gesamtdauer liegt nahe
 an der alten (Ton, „mit“/„vor“).
@@ -246,7 +247,33 @@ KS_N = dict(a1=78, l1=26, a2=8, l2=22, hand="schale", hw=0, hz=1)
 KS_F = dict(a1=76, l1=22, a2=0, l2=26, hand="schale", hw=0, hz=1)
 KS = dict(nah=KS_N, fern=KS_F, ding="mit_kornsack")
 KS0 = dict(nah=dict(KS_N, a1=92, a2=40, l2=24), fern=dict(KS_F, a1=90, a2=40), ding="mit_kornsack")
-G["mit_kornsack"] = [(dict(), 0, 1), (KS0, 1, 1), (KS, 4, 1)]
+# Animationsprüfung 24.12. (Stufe B): mit dem Sack vor den Händen „hält er den Sack nicht“. Sebastian gab PixelLab
+# frei (bis 15 Gen.): bild(KS) war die Vorlage, PixelLab (inpaint_image_pro_flash, 2. Versuch, seed 815) malte darauf
+# beide Hände am Sack -> quellen/stufe_c/pl12_max_mit_kornsack_ende.png (ganze Zelle). Die Zwischenbilder vom Stand
+# dorthin kommen aus animate_image_pixminimax (seed 4711, Streifen pl12_max_mit_kornsack_01.png, 9 Bilder, Lage
+# KS_BOX); Bild 1 und 2 sind verworfen (Hoodie wird breiter), genommen werden 3 bis 6.
+KS_BOX = (165, 8)
+KS_NEHMEN = [3, 4, 5, 6]
+
+
+def kornsack_bilder():
+    q = g12.QUELLEN
+    ende = np.array(Image.open(q / "pl12_max_mit_kornsack_ende.png").convert("RGBA"))
+    streifen = np.array(Image.open(q / "pl12_max_mit_kornsack_01.png").convert("RGBA"))
+    w = streifen.shape[1] // 9
+    pal = g12.palette_von(mp.S, ende)
+    bilder = [mp.S.copy()]
+    for i in KS_NEHMEN:
+        c = np.zeros_like(mp.S)
+        z = streifen[:, i * w:(i + 1) * w]
+        x0, y0 = KS_BOX
+        c[y0:y0 + z.shape[0], x0:x0 + w] = z
+        c = g12.auf_palette(c, pal)
+        c[151:] = mp.S[151:]   # Beine und Schuhe wie im Stand
+        c[:58] = mp.S[:58]     # Kopf wie im Stand (PixelLab verschob Ohr und Auge um einen Punkt)
+        bilder.append(c)
+    bilder.append(ende)
+    return bilder
 AUF_HAND = {"mit_energiezelle": (7, -8), "mit_kornsack": (6, -15)}
 VOR_DER_HAND = {"mit_kornsack"}
 # 185: Lichtröhre, immer hinter dem Körper (sie schwingt nie durch Kopf oder Rumpf)
@@ -259,10 +286,11 @@ REIHENFOLGE = ["mit_drachenei", "mit_kornsack", "mit_energiezelle", "lichtroehre
 
 
 def bauen(b, an):
-    posen = spiel(G[an])
+    fertig = kornsack_bilder() if an == "mit_kornsack" else None
+    posen = fertig if fertig else spiel(G[an])
     bilder, folge, schl = [], [], {}
     for p in posen:
-        c = bild(p)
+        c = p if fertig else bild(p)
         key = c.tobytes()
         if key not in schl:
             schl[key] = len(bilder)
