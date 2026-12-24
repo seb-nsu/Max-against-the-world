@@ -216,13 +216,23 @@ func _lippensync(klang) -> void:
 	var sprite: Sprite2D = max_fig.get_node("Sprite2D")
 	var ende := Time.get_ticks_msec() + 4000
 	# Die Figur setzt ihr Bild im eigenen _process, also mit der Stufe des Vorbilds.
-	# Geprüft wird darum nur, wenn die Stufe schon im Bild davor 0 war (kein Wechsel-Bild).
+	# Geprüft wird darum nur, wenn die Stufe schon im Bild davor 0 war (kein Wechsel-Bild). Die Uhr der
+	# Aufnahme springt unter Last kurz um bis zu einen Tonblock (etwa 50 ms), wenn der Mischer gerade
+	# zwischen Figur und Test läuft; die Figur sieht dann noch die alte oder schon die nächste Stufe.
+	# Darum muss die Kurve auch einen Schritt (60 ms) davor und danach auf 0 stehen.
+	var kurve: String = klang._mund_kurven.get(schluessel, "")
 	var vorher := -1
 	while klang._stimme.playing and Time.get_ticks_msec() < ende:
 		await process_frame
 		var st: int = klang.mundstufe(schluessel)
 		gesehen[st] = true
+		var zeit: float = (
+			klang._stimme.get_playback_position() + AudioServer.get_time_since_last_mix()
+		)
 		var stabil := st == 0 and vorher == 0
+		for rand: float in [-klang._mund_schritt, klang._mund_schritt]:
+			var i := clampi(int((zeit + rand) / klang._mund_schritt), 0, kurve.length() - 1)
+			stabil = stabil and kurve.unicode_at(i) == 48
 		vorher = st
 		if stabil and max_fig.get_node("AnimationPlayer").assigned_animation.begins_with("talk"):
 			zu_ok = zu_ok and sprite.frame in [int(max_stufen[0][0]), int(max_stufen[1][0])]

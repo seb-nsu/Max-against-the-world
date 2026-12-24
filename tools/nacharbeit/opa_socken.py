@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 R = Path(__file__).resolve().parents[2]
 SCHUHE = R / "tools/nacharbeit/quellen/stufe_c/opa_schuhe.png"   # links vorderer, rechts hinterer Schuh, Zeilen ab OBEN
@@ -142,6 +143,21 @@ def _gangbein(n, c, ab, bein, saum, schuh, hinten):
             n[s + 1:s + 4, x] = (*(UMRISS if x in (x0 + 2, x1) else SCHATTEN if x == x0 + 3 else WEISS), 255)
 
 
+def _kontur(c, pal):
+    """Mischfarben im Gang auf die Farben des ersten Bilds bringen, graue Umrisspixel dunkel wie dort."""
+    a = c[..., 3] > 0
+    f = c[..., :3].astype(int)
+    rand = a & ~ndimage.binary_erosion(a, np.ones((3, 3), bool), border_value=0)
+    fremd = a & (f[:, :, None] != pal).any(-1).all(-1)
+    grau = fremd & rand & (np.ptp(f, axis=-1) < 55) & (f.sum(-1) < 520)
+    nah = pal[np.abs(f[fremd][:, None] - pal).sum(-1).argmin(1)]
+    c[fremd, :3] = nah
+    neutral = np.array([UMRISS, SCHATTEN, WEISS])
+    blass = fremd & (np.ptp(f, axis=-1) < 30)   # Grau im weißen Haar nicht auf Braun ziehen
+    c[blass, :3] = neutral[np.abs(f[blass][:, None] - neutral).sum(-1).argmin(1)]
+    c[grau, :3] = UMRISS
+
+
 def gang(im, d):
     """Beine des Gangs im Bogen im neu zeichnen, immer aus GANG_ALT, daher wiederholbar."""
     schuhe = np.asarray(Image.open(SCHUHE).convert("RGBA"))
@@ -165,6 +181,9 @@ def gang(im, d):
             voll = np.pad(n[y, :, 3] > 0, 1)
             unten = n[y + 1, :, 3] > 0 if y + 1 < h else np.zeros(w, bool)
             n[y][voll[1:-1] & ~voll[:-2] & ~voll[2:] & ~unten] = 0
+        if i == 0:
+            pal = np.unique(n[n[..., 3] > 0][:, :3], axis=0).astype(int)
+        _kontur(n, pal)
         z[:] = n
 
 
