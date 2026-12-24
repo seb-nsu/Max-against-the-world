@@ -212,6 +212,33 @@ def schuhe_schwarz(c, i):
     return n
 
 
+MEGAFON_BOX = (128, 75, 176, 129)   # Megafon samt Griff im Stand (Zellkoordinaten)
+
+
+def megafon_aus_stand(c, stand):
+    """Dr. Werbepause: Megafon aus dem Stand einsetzen (PixelLab ließ Griff und Trichterrand durchsichtig).
+
+    Sucht die Lage mit der größten Deckung und setzt die Standpixel darüber; so bleibt das Megafon
+    in allen Bildern gleich und ohne Löcher.
+    """
+    x0, y0, x1, y1 = MEGAFON_BOX
+    q = stand[y0:y1, x0:x1]
+    qm = q[..., 3] > 0
+    best = None
+    for dy in range(-4, 27):
+        for dx in range(-18, 5):
+            fm = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx, 3] > 0
+            if fm.shape != qm.shape:
+                continue
+            w = (fm & qm).sum() / max(1, (fm | qm).sum())
+            if best is None or w > best[0]:
+                best = (w, dx, dy)
+    _, dx, dy = best
+    n = c.copy()
+    n[y0 + dy:y1 + dy, x0 + dx:x1 + dx][qm] = q[qm]
+    return n
+
+
 def bauen(fid, gang):
     b = Bogen(fid)
     stand = b.get("idle", 0)
@@ -227,7 +254,10 @@ def bauen(fid, gang):
         c = luecken(auf_boden(c, boden))
         if fid == "stabmacher":
             c = bodenlinie_weg(c)
-        neu[i] = sc.krumen_weg(c, 4)
+        c = sc.krumen_weg(c, 4)
+        if fid == "dr_werbepause":
+            c = megafon_aus_stand(c, stand)
+        neu[i] = c
     a = b.anim(gang)
     for i in range(a["bilder"]):
         b.put(gang, i, np.zeros_like(stand))
