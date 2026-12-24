@@ -256,7 +256,7 @@ spukhaus_keller:
     ketten: {rect: [25, 135, 75, 70], gehe: [110, 290]}
     bananenschale_im_keller: {rect: [10, 300, 20, 16], gehe: [40, 320]}
   props:
-    taste_stumm: {rect: [200, 298, 10, 10], gehe: [215, 316]}
+    taste_stumm: {rect: [198, 298, 18, 18], gehe: [215, 316]}
     bettlaken: {rect: [240, 258, 24, 16], gehe: [250, 300]}
   ausgaenge:
     friedhof: {rect: [400, 262, 145, 50], gehe: [470, 304]}
@@ -405,7 +405,7 @@ werbespot_set:
     hintergrund: {rect: [260, 40, 280, 90], gehe: [400, 320]}
     autoplay_countdown: {rect: [1180, 20, 60, 30], gehe: [1150, 330]}
   props:
-    taste_sendersuchlauf: {rect: [634, 258, 10, 10], gehe: [640, 320]}
+    taste_sendersuchlauf: {rect: [976, 322, 18, 18], gehe: [985, 340]}
 empfang:
   alias: {zahlenfeld_oder_aufzug: zahlenfeld_mit_code, aufzug: ausgang_zappmanns_studio, servicetuer_zum_keller: ausgang_kellerarchiv}
   farbe: '#8a6a40'

@@ -581,6 +581,7 @@ Max kommt durch die Grabplatte in den Keller. Die verkettete Tür nach oben blei
 | W4\_KELL\_VAT\_0310 | Sitcom-Vater | Wo ist das Fondue? Wo ist meine Frau? Wo ist das Publikum? Warum ist es hier so … echt? | sieht sich um; kein LAC |
 | W4\_KELL\_MAX\_0320 | Max | Sie sind in einem Keller, in einem ganz anderen Sender. Und die Tür gehört jetzt mir. Also, dem Keller. |  |
 | W4\_KELL\_VAT\_0330 | Sitcom-Vater | Ich warte hier, bis jemand lacht. | setzt sich auf eine Kiste; bleibt als Deko |
+| W4\_KELL\_NAR\_0430 | – | Etwas klimpert auf den Boden. |  |
 | W4\_KELL\_MAX\_0340 | Max | Die Geister haben was verloren: eine Taste mit durchgestrichenem Lautsprecher. Die haben die ganze Zeit auf Stumm gelebt. | Nehmen: Taste Stumm |
 | W4\_KELL\_PIX\_0350 | Pixel | Stumm. Die Taste, die ich mir seit Jahren wünsche. // Für dich, für Gerd und für diese Lachkonserve. Bei der Lachkonserve drücke ich zweimal. | nach 0340 |
 | W4\_KELL\_MAX\_0360 | Max | Die Tür geht auf, und keiner platzt rein. Das ist fast enttäuschend. | Benutzen: Sitcom-Tür im Keller; Weg in die Halle |

@@ -921,3 +921,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **`in_szene` allein sagt nicht, ob gerade etwas läuft.** Zwischen zwei Szenen eines Ablaufs und in offenen Auswahlmenüs ist es null. Speichern und Laden fragen darum zusätzlich `Spiel.ablauf_offen()`. Wer außerhalb der Regeln eine Szenenfolge startet, umschließt sie mit `ablauf_beginnt()` und `ablauf_endet()`.
 - **Spielstände tragen Laufflächen aller Räume.** Nach einer Änderung am Raumbild galten in alten Ständen die alten Flächen. Beim Laden kommt deshalb nur noch „an/aus“ aus dem Stand, die Form immer aus dem Raum.
 - **Neustart mit den Argumenten von `OS.get_cmdline_args()`:** Godot liefert den Bildschirmtreiber mit anderer Schreibweise zurück, als es ihn annimmt. Solche Argumente vor dem Neustart entfernen.
+
+## 31. Führung und Bedienung (24. Dezember 2026, Review R6 Paket B)
+
+- **„Nichts mehr offen“ darf nur kommen, wenn wirklich nichts offen ist.** In Welt 4 ist jeder Sender per Taste erreichbar, die Raumsperre in `Zustand.status()` hielt Schritte trotzdem zu. Ausnahmen stehen in `ERREICHBAR_AB`, `ERST_NACH_RAUM` und `VERPASST`. Liegt nur noch ein Gegenstand herum, zeigt die Regel `hinweis_liegt` darauf (geschriebener Text ohne Stimme).
+- **Auswahlmenüs mit „A, B, C“ oder „Bild 1 bis 4“ brauchen den Inhalt im Menü.** Die Quizantworten werden aus Gerds vertonter Zeile gelesen (`_quizkarte`), die Einzelbilder aus Raumbild und Figur gezeichnet. So bleibt der Ton unverändert.
+- **Jede Überlagerung braucht einen Rückweg und die Pfote.** Das Bild-in-Bild war der letzte Bildschirm ohne Esc.
+- **Klickflächen von Minispielen, die auf jeden Klick hören** (Tanz), müssen ihre eigenen Knöpfe ausnehmen, sonst zählt der Knopfdruck als Spielzug.

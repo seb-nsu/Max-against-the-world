@@ -44,12 +44,12 @@ texture = ExtResource("4_ibv65")
 description = "UI_RAUM_SPUKHAUS_KELLER"
 
 [node name="TasteStumm" parent="Props" unique_id=1243120342 instance=ExtResource("5_mcxyj")]
-position = Vector2(205, 303)
+position = Vector2(207, 307)
 texture = ExtResource("6_c638e")
 description = "UI_OBJ_TASTE_STUMM"
-baseline = 5
-walk_to_point = Vector2(10, 13)
-interaction_polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+baseline = 9
+walk_to_point = Vector2(8, 9)
+interaction_polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
 
 [node name="Bettlaken" parent="Props" unique_id=348701779 instance=ExtResource("7_yt0pk")]
 position = Vector2(252, 266)

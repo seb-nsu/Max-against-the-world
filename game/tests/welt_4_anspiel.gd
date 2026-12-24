@@ -140,6 +140,26 @@ func _durchlauf() -> void:
 	_pruefe(not Z.ist("W4_BESUCH_BEKANNT"), "Besuch noch unbekannt")
 	await S.regel("nach_option", "sitcom_vater", "0410")
 	_pruefe(Z.ist("W4_BESUCH_BEKANNT"), "Besuch bekannt nach Vater 0410")
+	# R6-W4-110: Frage und Antworttexte stehen in der Auswahl
+	var karte: Dictionary = S.regeln()._quizkarte("W4_BONU_GER_0110")
+	_pruefe(
+		(
+			karte.frage == "Welchen Gegenstand verkauft Dr. Werbepause in seinem Spot?"
+			and karte.antworten[2] == "C: Den Couch-Magnet 3000"
+		),
+		"Quizkarte Bonusfrage 3: %s" % [karte]
+	)
+	# R6-W4-116: Gerds Antwort gehört zum gewählten falschen Buchstaben
+	for f in [[1, 0, "W4_BONU_GER_0060"], [1, 2, "W4_BONU_GER_0070"]]:
+		S.vorgabe_auswahl = [f[1], 1]
+		await S.regeln()._fragen([S.regeln().BONUS[0]], true)
+		_pruefe(_gesagt(f[2]), "Bonusfrage 1, Antwort %d: %s" % [f[1], f[2]])
+	S.vorgabe_auswahl = [0, 2]
+	await S.regeln()._fragen([S.regeln().BONUS[2]], true)
+	_pruefe(
+		_gesagt("W4_BONU_GER_0130") and not _gesagt("W4_BONU_GER_0140"),
+		"Bonusfrage 3, Antwort A: Lichtröhre, nicht Creme"
+	)
 
 
 #region Hilfen #####################################################################################

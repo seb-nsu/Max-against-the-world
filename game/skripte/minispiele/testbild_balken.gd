@@ -7,8 +7,9 @@ extends RefCounted
 ## Helligkeit der sieben Balken des Testbilds (Weiß, Gelb, Cyan, Grün, Magenta, Rot, Blau),
 ## richtig sortiert von hell nach dunkel
 const GRAU := [0.95, 0.82, 0.69, 0.56, 0.43, 0.31, 0.19]
-## Durcheinander am Anfang (Index in GRAU je Platz); kein Balken steht schon richtig
-const START := [3, 0, 5, 1, 6, 2, 4]
+## Durcheinander am Anfang (Index in GRAU je Platz), dieselbe Reihenfolge wie im Raumbild (Lila, Weiß,
+## Blau, Gelb, Rot, Cyan, Grün; Review 23.12., R6-W4-124); kein Balken steht schon richtig
+const START := [4, 0, 6, 1, 5, 2, 3]
 
 var reihe: Array
 

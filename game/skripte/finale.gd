@@ -255,6 +255,13 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 			# Solange Opa die Hand aufhält, zeigt die Pfote auf die Übergabe statt auf die Luke
 			if Zustand.ist("FI_UEBERGABE_OFFEN"):
 				return "FI_DACH_PIX_0106"
+			# Hat Max die Fernbedienung schon, fehlt nur noch Pixels Teil (Review 23.12., R6-FI-19)
+			if str(obj) == "F1c" and _hat("goldene_fernbedienung"):
+				return "FI_HINT_PIX_0130"
+		"hinweis_liegt":
+			return _hinweis_liegt(str(obj))
+		"notizbuch_ziele":
+			return ["UI_ZIEL_FI_FEIER"] if _g("F1d") else []
 		"musik":
 			# Der Dachboden ist derselbe Raum wie in den Zwischenspielen: Im Finale läuft dort
 			# das Maschinen-Stück, sobald die Maschine an ist (FI_DACH_NAR_0190 startet es in
@@ -272,6 +279,22 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 		"zustand_anwenden":
 			_figuren_anwenden(obj)
 			return true
+	return null
+
+
+## Geschriebene Hinweise für Teilschritte ohne eigene Pixel-Zeile (R6-FI-19): die Zelle in Pixels Maul, beide
+## Teile im Inventar, und nach der roten Taste das Fest statt „Die Luke geht gleich auf“.
+func _hinweis_liegt(schritt: String) -> Variant:
+	if _g("F1d"):
+		return (
+			{text = "UI_FI_HINWEIS_FEIER", objekt = "oma"} if _raum_id() == "wohnzimmer" else null
+		)
+	if schritt != "F1c" or Zustand.ist("FI_UEBERGABE_OFFEN"):
+		return null
+	if Zustand.ist("FI_ZELLE_IM_MAUL"):
+		return {text = "UI_FI_HINWEIS_ZELLE"}
+	if _hat("goldene_fernbedienung") and _hat("energiezelle"):
+		return {text = "UI_FI_HINWEIS_EINSETZEN"}
 	return null
 
 

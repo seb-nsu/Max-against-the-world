@@ -156,6 +156,32 @@ func geloest(id: String, ab := "") -> bool:
 ## Freiwillige Rätsel und das Rätsel, nach dessen Lösung sie nichts mehr bringen
 const VERPASST := {
 	"welt-2": {"R4": "R12", "R6a": "R13", "R6b": "R13"},
+	# Riegel und Hundekuchen blieben bis zum Abspann als offene Ziele stehen (Review 23.12., R6-FI-19)
+	"finale": {"F1a": "F1d", "F2": "F1d"},
+}
+
+## Schritte, deren Raum per Umschalten, Zeitschrift oder Sendersuchlauf erreichbar ist: Sie zählen auch
+## ohne Betreten ihres Raums als offen, sobald der genannte Schritt gelöst ist ("" = sobald ihre
+## Voraussetzungen erfüllt sind). Vorher sagte die Pfote „Nichts mehr offen“, bis man den Sender von
+## selbst gefunden hatte (Review 23.12., R6-W4-204).
+const ERREICHBAR_AB := {
+	"welt-4":
+	{
+		"R4a": "",
+		"R5a": "R4",
+		"R6": "",
+		"R7": "",
+		"R10b": "R11a",
+		"R10c": "R10b",
+		"R11a": "R4",
+		"R12a": "",
+		"R13": "R12",
+	},
+}
+## Schritte, die erst zählen, wenn dieser Raum betreten ist, obwohl sie in einem anderen spielen: Der
+## Hinweis zum Alibi des Geiers kam sonst, bevor Max je von einem Geier gehört hatte (R6-W4-113)
+const ERST_NACH_RAUM := {
+	"welt-4": {"R4a": "savanne", "R4d": "savanne"},
 }
 
 
@@ -171,7 +197,10 @@ func status(id: String, ab := "") -> String:
 		return "gesperrt"  # noch nicht gebaut (Graubox-Ausbaustand): Pfote und Notizbuch schweigen
 	if ab == "finale" and not ist("FINALE"):
 		return "gesperrt"  # Zwischenspiele: die Rätsel F1 ff. gehören erst zum Finale
-	if not war_in(r.raum):
+	if not war_in(r.raum) and not _ohne_betreten_offen(id, ab):
+		return "gesperrt"
+	var erst: String = ERST_NACH_RAUM.get(ab, {}).get(id, "")
+	if not erst.is_empty() and not war_in(erst):
 		return "gesperrt"
 	# Freiwillige Schritte, deren Gelegenheit vorbei ist: Pfote und Notizbuch schweigen dazu
 	# (Review 17.11., W2-02: „Öl gibt es in der Küche“ noch während der Parade)
@@ -180,9 +209,14 @@ func status(id: String, ab := "") -> String:
 		return "gesperrt"
 	# Weg-Alternativen (R10a/R10b unter „benoetigt_eins_von“): Ist das Ober-Rätsel über einen anderen
 	# Weg gelöst, braucht es diesen Weg nicht mehr; sonst bliebe die Pfote darauf stehen (Review 21.11.,
-	# R5-W1-01)
+	# R5-W1-01). Braucht ein anderer offener Schritt diesen Weg selbst, bleibt er offen: R7 in Welt 4 ist
+	# Pflicht für R13, auch wenn die Sonnenbrille R8 schon gelöst hat (Review 23.12., R6-W4-205).
 	for o in alle_raetsel(ab):
-		if id in o.get("benoetigt_eins_von", []) and geloest(o.id, ab):
+		if (
+			id in o.get("benoetigt_eins_von", [])
+			and geloest(o.id, ab)
+			and not _pflicht_fuer_offenen(id, ab)
+		):
 			return "gesperrt"
 	for v in r.get("benoetigt", []):
 		if not _voraussetzung(v, ab):
@@ -191,6 +225,20 @@ func status(id: String, ab := "") -> String:
 	if not eins.is_empty() and not eins.any(func(v): return _voraussetzung(v, ab)):
 		return "gesperrt"
 	return "offen"
+
+
+func _ohne_betreten_offen(id: String, ab: String) -> bool:
+	var frei: Dictionary = ERREICHBAR_AB.get(ab, {})
+	if not frei.has(id):
+		return false
+	return str(frei[id]).is_empty() or geloest(frei[id], ab)
+
+
+## Steht der Schritt bei einem noch ungelösten Rätsel unter „benoetigt“?
+func _pflicht_fuer_offenen(id: String, ab: String) -> bool:
+	return alle_raetsel(ab).any(
+		func(r): return id in r.get("benoetigt", []) and not geloest(r.id, ab)
+	)
 
 
 func offene_schritte(ab := "") -> Array:

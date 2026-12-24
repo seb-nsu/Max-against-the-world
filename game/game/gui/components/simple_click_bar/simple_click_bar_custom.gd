@@ -8,14 +8,14 @@ const LINKS := 108.0  # zwei Porträts zu 48 ab x 4 und 56 (hud.gd) plus Abstand
 const RECHTS := 56.0  # Hilfe-Pfote ab x 588
 const DUNKEL := Color("181425")
 const RAND := Color("262b44")
-const PFEIL := 14.0  # Breite der Blätterpfeile
+const PFEIL := 20.0  # Breite der Blätterpfeile
 const ABSTAND := 3  # zwischen den Gegenständen
 
 ## Blättern (R5-W2-17): Passen nicht alle Gegenstände zwischen Porträts und Pfote, zeigt die Leiste
 ## einen Ausschnitt mit Pfeilen links und rechts; Mausrad über der Leiste blättert auch. Das
 ## Pixel-Feld bleibt immer links stehen, ein neuer Gegenstand holt den Ausschnitt ans Ende.
 var _start := 0
-var _anzahl_vorher := 0
+var _namen_vorher: Array = []
 var _links: Button
 var _rechts: Button
 
@@ -56,12 +56,16 @@ func _pfeil(links: bool) -> Button:
 		func():
 			var m := b.size / 2.0
 			var d := -1.0 if links else 1.0
-			var farbe := Color("8b9bb4") if not b.disabled else Color("3a4466")
+			# Hell auf hellerem Grund: Der graue Pfeil auf Dunkelblau fiel nicht auf, Gegenstände
+			# galten als verloren (Review 23.12., R6-W4-128)
+			var farbe := Color("ffffff") if not b.disabled else Color("5a6988")
 			if b.is_hovered() and not b.disabled:
-				farbe = Color("ead4aa")
+				farbe = Color("fee761")
+			if not b.disabled:
+				b.draw_rect(Rect2(Vector2(1, 2), b.size - Vector2(2, 4)), Color("3a4466"))
 			b.draw_colored_polygon(
 				PackedVector2Array(
-					[m + Vector2(4.0 * d, 0), m + Vector2(-3.0 * d, -6), m + Vector2(-3.0 * d, 6)]
+					[m + Vector2(6.0 * d, 0), m + Vector2(-4.0 * d, -9), m + Vector2(-4.0 * d, 9)]
 				),
 				farbe
 			)
@@ -96,6 +100,10 @@ func _gegenstaende() -> Array:
 	return box.get_children().filter(func(c): return c is PopochiuInventoryItem)
 
 
+func _ist_taste(item: Node) -> bool:
+	return str(item.script_name).begins_with("Taste")
+
+
 func _breite(item: Control) -> float:
 	if item.size.x > 0.0:
 		return item.size.x
@@ -112,9 +120,15 @@ func _ausschnitt() -> void:
 	var alle := _gegenstaende()
 	var fest := alle.filter(func(c): return c.script_name == "PixelFeld")
 	var rest := alle.filter(func(c): return c.script_name != "PixelFeld")
-	if rest.size() > _anzahl_vorher:
-		_start = rest.size()  # neuer Gegenstand: ans Ende blättern (wird unten begrenzt)
-	_anzahl_vorher = rest.size()
+	# Die Tasten der Fernbedienung stehen hinten, alles andere davor (Review 23.12., R6-W4-128)
+	var sortiert := rest.filter(func(c): return not _ist_taste(c)) + rest.filter(_ist_taste)
+	if sortiert != rest:
+		rest = sortiert
+		for c in rest:
+			box.move_child(c, -1)
+	var namen := rest.map(func(c): return c.script_name)
+	var neu := namen.filter(func(n): return not n in _namen_vorher)
+	_namen_vorher = namen
 	# Platz aus der Bildbreite, nicht aus der Leiste: Die Leiste wächst mit ihrem Inhalt (bis 861 px
 	# bei 16 Gegenständen, mittig verschoben unter Porträts und Pfote) und hätte so nie geblättert
 	# (Klick-Durchspieltest AP-24, Welt 2: Entwurf unter der Pfote). Vom Bild ab geht alles, was
@@ -145,6 +159,9 @@ func _ausschnitt() -> void:
 	while letzter_start > 0 and w + _breite(rest[letzter_start - 1]) + ABSTAND <= platz:
 		letzter_start -= 1
 		w += _breite(rest[letzter_start]) + ABSTAND
+	# neuer Gegenstand: so weit blättern, dass er zu sehen ist
+	if not neu.is_empty():
+		_start = namen.find(neu.back())
 	_start = clampi(_start, 0, letzter_start)
 	w = 0.0
 	var ende := _start

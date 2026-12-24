@@ -2029,13 +2029,19 @@ func finale_beginnen() -> void:
 ## Auswahl ohne Gesprächsfigur (Wünsche am Brunnen, Passwort an der Geheimtür): Popochius
 ## Inline-Dialog mit den übersetzten Texten, liefert den Index. Tests geben die Antwort über
 ## vorgabe_auswahl vor.
-func auswahl(texte: Array) -> int:
+## kopf: Zeile über den Antworten, bleibt stehen, solange die Auswahl offen ist (Quizfragen).
+var auswahl_kopf := ""
+
+
+func auswahl(texte: Array, kopf := "") -> int:
 	var index := -1
 	if not vorgabe_auswahl.is_empty():
 		index = int(vorgabe_auswahl.pop_front())
 	else:
 		var nr := ablauf_beginnt()
+		auswahl_kopf = kopf
 		var opt: PopochiuDialogOption = await D.show_inline_dialog(texte.map(func(t): return tr(t)))
+		auswahl_kopf = ""
 		ablauf_endet(nr)
 		index = int(opt.id) if is_instance_valid(opt) else -1
 	Telemetrie.auswahl(str(texte[index]) if index >= 0 and index < texte.size() else "", index)

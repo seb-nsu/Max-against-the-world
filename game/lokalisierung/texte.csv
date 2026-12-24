@@ -1141,6 +1141,22 @@ UI_STEUERHILFE_LOS,Los geht's,Let's go
 UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
 UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
 UI_OBJ_BAND,Band,Band
+UI_GENRE_TUER_HILFE,"Tür anklicken, dann drüben ablegen. Ziehen geht auch.","Click the door, then set it down on the other side. Dragging works too."
+UI_MS_EINZELBILD_TITEL,Welches Einzelbild?,Which frame?
+UI_NOTIZBUCH_NACHRICHTEN,Opas Nachrichten,Grandpa's messages
+UI_TASCHE_LEER_1,Ein Fach ist noch leer. Trotzdem los?,One slot is still empty. Go anyway?
+UI_TASCHE_LEER_2,Zwei Fächer sind noch leer. Trotzdem los?,Two slots are still empty. Go anyway?
+UI_TASCHE_LOS,Los,Go
+UI_TASCHE_WEITER,Weiter packen,Keep packing
+UI_W4_NB_CODE,Code für den Aufzug: 1988,Code for the lift: 1988
+UI_W4_HINWEIS_STUMM,Im Spukhaus-Keller liegt noch eine Taste am Boden.,There's still a button on the floor in the haunted house cellar.
+UI_W4_HINWEIS_SUCHLAUF,Bei Dr. Werbepause liegt noch eine Taste neben den Comic-Panels.,There's still a button next to the comic panels at Dr. Adbreak's.
+UI_W4_HINWEIS_GOLDENE,Benutze die Goldene Fernbedienung unten in der Leiste.,Use the Golden Remote in the bar below.
+UI_ZIEL_W4_HEIM,Mit der Goldenen Fernbedienung nach Hause,Take the Golden Remote home
+UI_ZIEL_FI_FEIER,Mit Oma Geburtstag feiern,Celebrate Granny's birthday
+UI_FI_HINWEIS_FEIER,Sprich mit Oma.,Talk to Granny.
+UI_FI_HINWEIS_ZELLE,Pixel hat die Zelle im Maul. Wechsel zurück zu Max.,Pixel has the cell in his mouth. Switch back to Max.
+UI_FI_HINWEIS_EINSETZEN,Steck die Energiezelle in die Goldene Fernbedienung.,Put the energy cell in the Golden Remote.
 P0_WOHN_MAX_0002,"Ich bin Max, und ich bin gerade zu Besuch bei Opa. Opa ist Erfinder.","I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"Bei ihm zu Hause funktioniert deshalb alles ein bisschen anders, und das meiste funktioniert gar nicht.","So everything at his place works a bit differently, and most of it doesn't work at all."
 P0_WOHN_MAX_0004,"Mir ist das egal, solange das Sofa hält und das WLAN läuft.","I don't mind, as long as the sofa holds up and the Wi-Fi works."
@@ -6506,6 +6522,7 @@ W4_KELL_MAX_0300,Die Geister flüchten vor der Lachkonserve. Ich kann sie verste
 W4_KELL_VAT_0310,Wo ist das Fondue? Wo ist meine Frau? Wo ist das Publikum? Warum ist es hier so … echt?,Where's the fondue? Where's my wife? Where's the audience? Why is it so … real here?
 W4_KELL_MAX_0320,"Sie sind in einem Keller, in einem ganz anderen Sender. Und die Tür gehört jetzt mir. Also, dem Keller.","You're in a cellar, in a completely different channel. And the door belongs to me now. Well, to the cellar."
 W4_KELL_VAT_0330,"Ich warte hier, bis jemand lacht.",I'll wait here until somebody laughs.
+W4_KELL_NAR_0430,Etwas klimpert auf den Boden.,Something clatters onto the floor.
 W4_KELL_MAX_0340,Die Geister haben was verloren: eine Taste mit durchgestrichenem Lautsprecher. Die haben die ganze Zeit auf Stumm gelebt.,The ghosts lost something: a button with a crossed-out speaker. They've been living on mute the whole time.
 W4_KELL_PIX_0350,"Stumm. Die Taste, die ich mir seit Jahren wünsche.",Mute. The button I have been wishing for for years.
 W4_KELL_PIX_0350_2,"Für dich, für Gerd und für diese Lachkonserve. Bei der Lachkonserve drücke ich zweimal.","For you, for Gerd and for that laugh track. For the laugh track I press twice."

@@ -3249,10 +3249,10 @@
      "script_name": "TasteStumm",
      "name_key": "UI_OBJ_TASTE_STUMM",
      "rect": [
-      200,
+      198,
       298,
-      10,
-      10
+      18,
+      18
      ],
      "gehe": [
       215,
@@ -5433,14 +5433,14 @@
      "script_name": "TasteSendersuchlauf",
      "name_key": "UI_OBJ_TASTE_SENDERSUCHLAUF",
      "rect": [
-      634,
-      258,
-      10,
-      10
+      976,
+      322,
+      18,
+      18
      ],
      "gehe": [
-      640,
-      320
+      985,
+      340
      ],
      "textur": "res://grafik/props/taste_sendersuchlauf.png",
      "gegenstand": "taste_sendersuchlauf",

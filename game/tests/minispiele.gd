@@ -217,7 +217,7 @@ func _regeln_balken() -> void:
 			klasse.GRAU[i] > klasse.GRAU[i + 1], "Balken: Grauwert %d heller als %d" % [i, i + 1]
 		)
 	b.tauschen(0, 1)
-	_pruefe(b.reihe[0] == 0 and b.reihe[1] == 3, "Balken: Tauschen vertauscht zwei Plätze")
+	_pruefe(b.reihe[0] == 0 and b.reihe[1] == 4, "Balken: Tauschen vertauscht zwei Plätze")
 	b.loesen()
 	_pruefe(b.fertig(), "Balken: sortiert von hell nach dunkel ist fertig")
 
@@ -606,14 +606,11 @@ func _balken_im_spiel() -> void:
 	var feld = S.minispiel
 	_pruefe(feld.knoepfe.size() == 7, "Balken: sieben Balken als Knöpfe")
 	await _druecken(feld.fertig_knopf)
-	await _warte_bis(func(): return not is_instance_valid(S.minispiel) and S.in_szene == 0, 5.0)
-	_pruefe(
-		_gesagt("W4_TEST_PIX_0300") and not Z.geloest("R1"),
-		"Balken: zu früh fertig (0300), nicht gelöst"
-	)
-	S.regel("pixel", "balken")
 	await _warte_auf_zug()
-	feld = S.minispiel
+	_pruefe(
+		_gesagt("W4_TEST_PIX_0300") and not Z.geloest("R1") and S.minispiel == feld,
+		"Balken: zu früh fertig (0300), nicht gelöst, Fenster bleibt offen"
+	)
 	for i in 7:
 		var j: int = feld.balken.reihe.find(i)
 		if j != i:
