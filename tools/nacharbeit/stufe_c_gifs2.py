@@ -12,6 +12,7 @@ import numpy as np
 from scipy import ndimage
 
 import gif_einpassen as gif  # noqa: E402
+import max_putz
 from stufe_c import bogen, anhaengen  # noqa: F401
 from stufe_c_welt3 import breiter
 from stufe_c_finale import _hoeher
@@ -329,7 +330,8 @@ def nr_95015():
     7–21, Bild 22 ≈ Bild 7), 15 Bilder zu 65 ms (Zyklus 0,975 s wie gehen_vorn, schritt_px 58)."""
     if "max_hinten" in PIXELLAB:
         # PixelLab: gezeichnetes Rückenbild mit den Skeletten von GIF 7–21 bewegt
-        _ersetzen("max", "gehen_hinten", _pixellab("max_hinten", bogen("max").W), 65)
+        _ersetzen("max", "gehen_hinten",
+                  [max_putz.gehen_hinten(c) for c in _pixellab("max_hinten", bogen("max").W)], 65)
         return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
@@ -383,6 +385,8 @@ def nr_95017():
     rand = gif.streifen("pl2_max_licht_rand", b.W)
     stand = b.get("idle", 0)
     bilder = [stand] + rand[:7] + bilder[2:18] + [rand[i] for i in (7, 4, 3, 8, 9)] + [stand]
+    # Schatten, Hände, Schuhe und Abzeichen wie im Stand (Animationsprüfung 24.12.2026)
+    bilder[1:-1] = [max_putz.lichtroehre(i, c) for i, c in enumerate(bilder[1:-1], 1)]
     _ersetzen("max", "lichtroehre_schwingen", bilder, 90)
 
 
@@ -398,7 +402,8 @@ def nr_95018():
     if "max_gezogen" in PIXELLAB:
         # Stemmen -> nach vorn gerissen -> Flug; der Flug steht 40 px weiter links als im alten Bild, dort schnitt die
         # Zelle die Finger ab
-        _ersetzen("max", "gezogen", _pixellab("max_gezogen", bogen("max").W), 60)
+        _ersetzen("max", "gezogen",
+                  [max_putz.gezogen(i, c) for i, c in enumerate(_pixellab("max_gezogen", bogen("max").W))], 60)
         return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))
@@ -717,6 +722,31 @@ def _pixel_aufsetzen(c, pixel, versatz):
     return c
 
 
+# Fassungswahl Sebastian 24.12.2026 („alle wie empfohlen“): diese Bewegungen kommen fertig aus anderen Paketen, damit nach
+# dem Merge aller PRs dieselbe Fassung übrig bleibt. sneaker: PR 171 (gif22_pixellab.py, Bild 0 = Sitzbild der Landung von
+# hier), Morphäus: PR 161 (gesten14_pixellab.py). Streifen quellen/stufe_c/wahl_*.png, ms, Folge.
+WAHL = {
+    ("max", "sneaker"): (110, [0, 1, 2, 3, 4, 5, 6, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 11, 10, 9, 8,
+        7, 6, 7, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 0]),
+    ("morphaeus", "brille_hochschieben"): (120, [0, 0, 0, 3, 4, 5, 6, 1, 1, 7, 8, 2, 2, 2, 8, 7, 1, 1, 6, 5, 4, 3, 0, 0]),
+    ("morphaeus", "haende_falten"): (120, [0, 0, 0, 3, 4, 5, 6, 1, 1, 7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7, 1, 1,
+        6, 5, 4, 3, 0, 0]),
+    ("morphaeus", "schulterzucken"): (120, [0, 0, 0, 3, 4, 1, 1, 5, 6, 7, 8, 2, 2, 8, 7, 6, 5, 1, 1, 4, 3, 0, 0]),
+}
+
+
+def _wahl(fid, an):
+    ms, folge = WAHL[fid, an]
+    _ersetzen(fid, an, gif.streifen(f"wahl_{fid}_{an}", bogen(fid).W), ms, folge)
+
+
+def nr_95023():
+    """Morphäus Brille hochschieben, Hände falten, Schulterzucken: Fassungen aus PR 161 (siehe WAHL)."""
+    for fid, an in WAHL:
+        if fid == "morphaeus":
+            _wahl(fid, an)
+
+
 def nr_95019():
     """19 Max aufrappeln (W2, Pixel landet auf Max' Kopf): vorher zwei Posen (Sitzen, Knien). Jetzt zieht er die
     Beine an, rollt aufs Knie und drückt sich hoch, Pixel bleibt auf dem Kopf sitzen. GIF 4–29, 60 ms. Kopf und
@@ -726,10 +756,10 @@ def nr_95019():
         # Pulli beim Erzeugen gefüllt). Die Jeans der beiden gezeichneten Posen waren im Pulli-Marine; vor dem Erzeugen
         # auf die Jeanstöne des Stands gesetzt (Sebastian 21.12.: „Hose hat die falsche Farbe“).
         _ersetzen("max", "aufrappeln", _pixellab("max_aufrappeln", bogen("max").W), 110)
-        # Landung und Sneaker-Szene laufen unmittelbar davor: gleiche Augen, Jeans, Schuhe und derselbe Pixel auf dem Kopf
-        for an in ("landung", "sneaker"):
-            for i, c in enumerate(_pixellab(f"max_{an}", bogen("max").W)):
-                bogen("max").put(an, i, c)
+        # Die Landung läuft unmittelbar davor: gleiche Augen, Jeans, Schuhe und derselbe Pixel auf dem Kopf
+        for i, c in enumerate(_pixellab("max_landung", bogen("max").W)):
+            bogen("max").put("landung", i, c)
+        _wahl("max", "sneaker")
         return
     b = bogen("max")
     rf = gif.randfarbe(b.get("idle", 0))

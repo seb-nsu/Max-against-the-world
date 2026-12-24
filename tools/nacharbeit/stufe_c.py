@@ -1365,7 +1365,8 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"] or name == "walk":  # walk: nr_1288
+        if name not in k.d["animationen"] or name in ("walk", "sneaker"):
+            # walk: nr_1288; sneaker läuft nur in Welt 2 ohne Kostüm, der Käsemann behält seine Bilder
             continue
         bilder = []
         for i, c in enumerate(neu):
