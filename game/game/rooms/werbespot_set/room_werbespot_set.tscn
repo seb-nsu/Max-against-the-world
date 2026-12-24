@@ -187,4 +187,4 @@ position = Vector2(920, 330)
 position = Vector2(980, 330)
 
 [node name="CharacterDrWerbepause *" parent="Characters" unique_id=2081413659 instance=ExtResource("30_dhsb1")]
-position = Vector2(815, 310)
+position = Vector2(760, 310)
