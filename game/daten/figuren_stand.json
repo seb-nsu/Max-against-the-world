@@ -70,7 +70,7 @@
   "orakel_oma": {"brust": 87, "fuss": [-16.5, 32.0], "boden": 8, "atmen": true, "schatten": true},
   "philosoph": {"brust": 59, "fuss": [1.5, 57.5], "boden": 1, "atmen": true, "schatten": true},
   "piepsi": {"brust": 28, "fuss": [0.5, 18.0], "boden": 0, "atmen": true, "schatten": false},
-  "pixel": {"brust": 68, "fuss": [-2.0, 28.0], "boden": 0, "atmen": false, "schatten": true},
+  "pixel": {"brust": 80, "fuss": [-2.0, 28.0], "boden": 0, "atmen": false, "schatten": true},
   "pixel_ziege": {"brust": 28, "fuss": [-16.5, 40.5], "boden": 0, "atmen": true, "schatten": true},
   "ramses": {"brust": 86, "fuss": [-1.0, 21.0], "boden": 0, "atmen": true, "schatten": true},
   "rebell": {"brust": 92, "fuss": [-3.0, 23.0], "boden": 8, "atmen": true, "schatten": true},
