@@ -22,9 +22,16 @@ Nachbesserung nach dem Fable-Review (23.12., R6-PR-206/207): FBI-Agent lesen und
 den Kopf aus dem Stand (STAND_KOPF), lesen dazu Krawatte statt grauem Fleck vor der Brust; taste_geben hält in allen
 Bildern das Gerät aus dem Stand statt der dunklen Taste (GERAET) und geht von Pose 3 über 0 → 1 rückwärts zurück
 (ERSATZ; der PixelLab-Rückweg 3 → 0 führte die Hand zum Bauch und sprang dann). Keine neue Generierung.
+Animationsprüfung 24.12.: FBI lesen, taste_geben und Geier eincremen neu aus dem Stand (NEU, je 1 Generierung, die
+alten Posen und Rohbilder pl9_*_01.png fallen weg), Taste auf der Hand (TASTE), Einstieg ofentuer_start (EINSTIEG,
+1 Generierung); ohne neue Bilder: Gerd Hemd und Sakko (HEMD, STOFF), FBI geraet Kopf und Ärmel, Hausmeister Krümel
+(ALLE_KRUMEN), Moppstiel (STIEL), Umriss (UMRISS_DUENN). Die Konfigurationen KOPF-Paare, GERAET, REQUISIT und
+SPIEGEL sind dadurch leer; die Helfer bleiben für spätere Pakete.
 
 Rohbilder: quellen/stufe_c/pl9_<fid>_<anim>_<ab>.png (Streifen, Bild 1 bis 8 von PixelLab, das letzte ≈ Pose B).
-Aufruf: python3 tools/nacharbeit/gesten9_pixellab.py [fid ...]
+Aufruf: python3 tools/nacharbeit/gesten9_pixellab.py [fid ...]  (immer auf den Bögen von main; ein zweiter Lauf auf
+schon bearbeiteten Bögen glättet und setzt noch einmal ein: vorher git checkout origin/main -- game/daten/figuren
+game/grafik/figuren)
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
 import json
