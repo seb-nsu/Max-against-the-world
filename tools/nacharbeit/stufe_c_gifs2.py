@@ -747,6 +747,17 @@ def nr_95023():
             _wahl(fid, an)
 
 
+def nr_95024():
+    """Morphäus leere Hand, Kekse reichen, Schild umdrehen (Animationsprüfung 24.12.2026: nur 3 Bilder, sprang): je ein
+    PixelLab-Übergang vom Stand zur gezeichneten Zielpose, zurück rückwärts. Die Zielposen hatten drei Hände (die ferne
+    hing noch an der Hüfte), die dritte ist weg; das Schild bleibt in der nahen Hand, statt zu verschwinden."""
+    for an, ms, halten in (("leere_hand", 110, 8), ("kekse_reichen", 100, 8), ("schild_umdrehen", 100, 8)):
+        bilder = gif.streifen(f"pl2_morphaeus_{an}", bogen("morphaeus").W)
+        hin = list(range(1, len(bilder) - 1))
+        folge = [0, 0] + hin + [len(bilder) - 1] * halten + hin[::-1] + [0, 0]
+        _ersetzen("morphaeus", an, bilder, ms, folge)
+
+
 def nr_95019():
     """19 Max aufrappeln (W2, Pixel landet auf Max' Kopf): vorher zwei Posen (Sitzen, Knien). Jetzt zieht er die
     Beine an, rollt aufs Knie und drückt sich hoch, Pixel bleibt auf dem Kopf sitzen. GIF 4–29, 60 ms. Kopf und
