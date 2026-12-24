@@ -34,7 +34,12 @@ FUNDE = {
     "minka": [("walk", 8, list(range(8)), 50, True)],
     # A: Waldemar sprang in die Sitzpose, Wanne rutschte, dicke Umrisse in 1/3/5 (W1_BRUE_WAL_0960).
     # Bild 0 Stand, 1–8 hinsetzen (Wanne als leere PixelLab-Wanne dahinter), 9–16 Plantschen.
-    "waldemar": [("fussbad", 17, list(range(9)) + list(range(9, 17)) * 2, 120, False)],
+    "waldemar": [
+        ("fussbad", 17, list(range(9)) + list(range(9, 17)) * 2, 120, False),
+        # B: Zeichenstil wechselte (dicke Konturen, Weste höher); neu aus dem Stand, Bild 0 = Stand
+        ("musical", 8, [0, 1, 2, 3, 4, 5, 6, 7], 130, True),
+        ("regelbuch", 8, [0, 1, 2, 3, 4, 5, 6, 7], 120, True),
+    ],
     # A: Max sprang in die Sitzpose, Beine und Pulli anders als im Stand (welt_4.gd, „sitzen“).
     # Sitzpose per edit_image_pro_flash aus dem Stand, Zwischenbilder pixminimax Stand → Sitz.
     "max": [
@@ -74,6 +79,7 @@ FUNDE = {
     ],
     # B: Handtuch springt von der Schulter
     "humbert": [
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Figur kleiner als im Stand, Stiefel glatt
         ("polieren", 11, [7, 8, 9, 10, 0, 1, 2, 3, 4, 5, 3, 6, 10, 9, 8], 150, True),
     ],
     # B: Zwischenbilder 1 und 4 unscharf, ersetzt
@@ -91,6 +97,25 @@ FUNDE = {
     # B: Amboss ohne Übergang vom Stand
     "dr_werbepause": [
         ("amboss", 5, [0, 2, 3, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 100, False),
+    ],
+    # Stufe B, neu aus dem Stand (pixminimax 8 Bilder, Anfang und Ende = Stand); Bild 0 ist der Stand
+    "smaugi": [
+        ("staubwedel", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: staubwedel ohne Schattierung, dicke Konturen
+    ],
+    "goblin_1": [
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: weicher gezeichnet, Hacke grau
+    ],
+    "goblin_2": [
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 130, True),  # B: Stil weicher, Tasse andersfarbig
+    ],
+    "hieron": [
+        ("finger_trommeln", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0], 120, False),  # B: Mantelsaum schwarz statt Goldborte
+    ],
+    "zeldina": [
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Hand blaugrau, Unterrock grün
+    ],
+    "moderwort": [
+        ("nase_putzen", 8, [0, 1, 2, 3, 4, 5, 6, 7], 120, True),  # B: Taschentuch hautgrün
     ],
 }
 

@@ -47,39 +47,8 @@
     0
    ]
   },
-  "finger_trommeln": {
-   "von": 11,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    2,
-    2,
-    1,
-    2,
-    1,
-    2,
-    2,
-    1,
-    2,
-    1,
-    2,
-    2,
-    2,
-    1,
-    2,
-    1,
-    2,
-    2,
-    0,
-    0,
-    0
-   ]
-  },
   "talk": {
-   "von": 27,
+   "von": 11,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -164,7 +133,7 @@
    "schleife": true
   },
   "reden_pose": {
-   "von": 14,
+   "von": 27,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -177,6 +146,31 @@
     2,
     2,
     1
+   ]
+  },
+  "finger_trommeln": {
+   "von": 30,
+   "bilder": 8,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0
    ]
   }
  }

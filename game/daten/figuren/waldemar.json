@@ -20,8 +20,7 @@
    "von": 8,
    "bilder": 12,
    "ms": 45,
-   "schleife": true,
-   "schritt_px": 108
+   "schleife": true
   },
   "talk": {
    "von": 20,
@@ -51,70 +50,14 @@
     1
    ]
   },
-  "regelbuch": {
-   "von": 26,
-   "bilder": 5,
-   "ms": 120,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    4
-   ]
-  },
-  "musical": {
-   "von": 31,
-   "bilder": 6,
-   "ms": 130,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    4,
-    4,
-    4,
-    4,
-    3,
-    3,
-    2,
-    2,
-    1,
-    1,
-    5,
-    5,
-    5,
-    5,
-    1,
-    1
-   ]
-  },
   "ruhe_gemalt": {
-   "von": 37,
+   "von": 26,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 41,
+   "von": 30,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -148,7 +91,7 @@
    ]
   },
   "fussbad": {
-   "von": 47,
+   "von": 36,
    "bilder": 17,
    "ms": 120,
    "schleife": false,
@@ -179,6 +122,18 @@
     15,
     16
    ]
+  },
+  "musical": {
+   "von": 53,
+   "bilder": 8,
+   "ms": 130,
+   "schleife": true
+  },
+  "regelbuch": {
+   "von": 61,
+   "bilder": 8,
+   "ms": 120,
+   "schleife": true
   }
  },
  "spalten": 60

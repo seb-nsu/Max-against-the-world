@@ -20,32 +20,10 @@
    "von": 8,
    "bilder": 8,
    "ms": 70,
-   "schleife": true,
-   "schritt_px": 56
-  },
-  "nase_putzen": {
-   "von": 16,
-   "bilder": 5,
-   "ms": 120,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    4,
-    4
-   ]
+   "schleife": true
   },
   "niesen": {
-   "von": 21,
+   "von": 16,
    "bilder": 9,
    "ms": 90,
    "schleife": false,
@@ -81,7 +59,7 @@
    ]
   },
   "talk": {
-   "von": 44,
+   "von": 25,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -109,7 +87,7 @@
    ]
   },
   "zaubern": {
-   "von": 36,
+   "von": 31,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -138,13 +116,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 40,
+   "von": 35,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 30,
+   "von": 39,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -172,6 +150,12 @@
     5,
     5
    ]
+  },
+  "nase_putzen": {
+   "von": 45,
+   "bilder": 8,
+   "ms": 120,
+   "schleife": true
   }
  }
 }
