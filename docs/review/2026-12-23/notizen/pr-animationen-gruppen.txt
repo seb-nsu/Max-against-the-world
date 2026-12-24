@@ -1,0 +1,339 @@
+# Je Animation: in welchen PRs sie geändert ist. PRs mit „=“ haben dieselben Bilder (einmal bewerten), „|“ trennt verschiedene Fassungen.
+aegypter/schulterzucken: 150=162=172
+alwin/walk: 152
+archimedes/gruebeln: 154
+archimedes/kopf_kratzen: 148
+archimedes/zirkel: 151
+archimedes_handtuch/heureka_posen: 148
+beamter_1/eindoesen: 154
+beamter_1/gaehnen: 148
+beamter_2/brille_putzen: 154
+beamter_2/haare_richten: 154
+beamter_2/stempeln: 151
+bernd/davonschweben: 154
+brian/abwehren: 154
+brian/schild_richten: 154
+brian/seufzen: 154
+cicero/armreif: 154
+cicero/raeuspern: 154
+cicero/toga_zupfen: 154
+deckert/seitschritt: 151
+deckert/stempeln: 155
+dr_werbepause/aufkleber_polieren: 155
+dr_werbepause/ausrutschen: 148
+dr_werbepause/gestank_flucht: 151
+dr_werbepause/handy_nehmen: 151
+dr_werbepause/megafon: 155
+dr_werbepause/rennen: 148 | 151=153
+dr_werbepause/sprung: 148
+empfangsdame/kaugummi: 155
+erzaehler/drehbuch_zurueck: 151
+erzaehler/fluestern: 155
+faecherwedler/arm_ausschuetteln: 155
+faecherwedler/bauch: 155
+faecherwedler/idle: 155
+faecherwedler/ruhe_gemalt: 155
+faecherwedler/talk: 155
+faecherwedler/talk_alt: 155
+faehrmann/bart_kratzen: 155
+faehrmann/gaehnen: 155
+faehrmann/gaehnen_stab: 155
+faehrmann/idle: 155
+faehrmann/muenze: 155
+faehrmann/ruhe_gemalt: 155
+faehrmann/staken: 151 | 155
+faehrmann/talk: 155
+faehrmann/talk_alt: 155
+faehrmann/walk: 152
+fbi_agent/geraet: 156
+fbi_agent/lesen: 156
+fbi_agent/taste_geben: 156
+geier/eincremen: 156
+geist/fliehen: 151
+gepard/hinlegen: 148
+gepard/rennen: 148
+gepard_liegt/idle: 148
+gerd_glueck/eigenwerbung: 156
+gerd_glueck/praesentieren: 151
+gerd_glueck/preisschild: 156
+gerd_glueck/rad_drehen: 151
+goblin_1/pickel: 148
+goblin_2/gaehnen: 168
+goblin_2/walk: 152
+gollo/walk: 152
+grimmzahn/walk: 152
+hausmeister/lesen: 156
+hausmeister/ofentuer_halten: 156
+hausmeister/verbeugen: 156
+hausmeister/wischen: 148
+hermes/joggen: 151=153
+hermes/reden_pose_ein: 168
+hermes/tasche: 168
+hieron/bart_streichen: 157
+hofkater/abziehen: 148
+huhn/plustern: 157
+humbert/walk: 152
+hyaene/lachen: 168=170
+hyaene/lachen_auf: 170
+hyaene/lachen_liegt: 170
+hyaene/lachen_sitzt: 170
+hyaene/lachen_umfallen: 170
+kalle/entsetzt: 149
+kalle/fluestern: 157
+kalle/jubel: 168
+kalle/lachen: 157
+kalle/tabelle: 168
+kalle/tippen: 157
+kalle/zeigen: 168
+klon/hausschuh: 168
+klon/umsehen: 157
+kommissar/abfuehren: 168
+kommissar/seufzen: 157
+kommissar/taste_geben: 157
+kommissar/umsehen: 168
+kommissar/walk: 152
+leonidas/bruellen: 168
+leonidas/dehnen: 168
+leonidas/idle: 168
+leonidas/pfeife_drehen: 158 | 168
+leonidas/ruhe_gemalt: 168
+leonidas/talk: 168
+leonidas/talk_alt: 168
+loewe/bruellen: 170
+loewe/krone_aufsetzen: 170
+loewe/krone_aufstehen: 170
+loewe/krone_drehen: 170
+loewe/krone_gehen: 170
+loewe/krone_nehmen: 170
+loewe/krone_sprung: 170
+loewe/krone_steht: 170
+loewe/krone_wenden: 170
+loewe/schnauben: 158
+loewe_krone/idle: 170
+loewe_krone/talk: 170
+maklerin/notieren: 158
+maklerin/walk: 151=153
+max/aufheben: 170
+max/aufrappeln: 149 | 160 | 171
+max/barfuss: 170
+max/code_sicht: 158
+max/erstarren: 158
+max/fernbedienung_druecken: 160
+max/fernbedienung_schuetteln: 160
+max/gedankentrick: 158
+max/gehen_hinten: 149
+max/gehen_vorn: 149
+max/gezogen: 149
+max/goldene_fernbedienung: 160
+max/haende_ansehen: 158
+max/handy: 160
+max/hexenschuss: 158
+max/hexenschuss_gehen: 170
+max/hinknien_dose: 160
+max/hinknien_tasse: 158
+max/hochhalten: 158
+max/kapsel_aussteigen: 160
+max/kapsel_einsteigen: 160
+max/kaugummi: 158
+max/kopf_schuetteln: 158
+max/landung: 149 | 171
+max/lichtroehre_heben: 159
+max/lichtroehre_schwingen: 149
+max/mit_drachenei: 159
+max/mit_energiezelle: 159
+max/mit_kornsack: 159
+max/nudeln: 159
+max/pastille: 159
+max/portalgeraet: 160
+max/regen_wischen: 159
+max/ruecken_halten: 159
+max/schlucken: 159
+max/schulterzucken: 170
+max/sneaker: 149 | 171
+max/stempel_ansehen: 159
+max/tasche: 171
+max/tippen: 160
+max/vom_sofa_aufstehen: 149
+max/wenden: 171
+max/zeigen: 170
+max_kaesemann/aufheben: 170
+max_kaesemann/aufrappeln: 160
+max_kaesemann/barfuss: 170
+max_kaesemann/code_sicht: 158
+max_kaesemann/erklaeren: 160
+max_kaesemann/erstarren: 158
+max_kaesemann/fernbedienung_druecken: 160
+max_kaesemann/fernbedienung_schuetteln: 160
+max_kaesemann/gedankentrick: 158
+max_kaesemann/gehen_hinten: 149
+max_kaesemann/gezogen: 149
+max_kaesemann/goldene_fernbedienung: 160
+max_kaesemann/haende_ansehen: 158
+max_kaesemann/handy: 160
+max_kaesemann/heldenpose: 160
+max_kaesemann/hexenschuss: 158
+max_kaesemann/hexenschuss_gehen: 170
+max_kaesemann/hinknien_dose: 160
+max_kaesemann/hinknien_tasse: 158
+max_kaesemann/hochhalten: 158
+max_kaesemann/kapsel_aussteigen: 160
+max_kaesemann/kapsel_einsteigen: 160
+max_kaesemann/kaugummi: 158
+max_kaesemann/kopf_schuetteln: 158
+max_kaesemann/landung: 149
+max_kaesemann/lichtroehre_schwingen: 149
+max_kaesemann/portalgeraet: 160
+max_kaesemann/schulterzucken: 170
+max_kaesemann/sneaker: 149
+max_kaesemann/tasche: 161
+max_kaesemann/tippen: 160
+max_kaesemann/vom_sofa_aufstehen: 149
+max_kaesemann/werfen: 171
+max_kaesemann/zeigen: 170
+modell_0815/lesen: 161
+modell_0815/verbeugen: 161
+modell_0815/walk: 149
+modell_0815/wischen: 148 | 149
+moderwort/walk: 151=153
+moderwort/zaubern: 172
+moderwort_kochloeffel/zaubern: 161
+morphaeus/brille_hochschieben: 149 | 161
+morphaeus/fangen: 149
+morphaeus/haende_falten: 149 | 161
+morphaeus/idle: 149
+morphaeus/kater_halten: 149
+morphaeus/kekse_reichen: 149
+morphaeus/leere_hand: 149
+morphaeus/nicken: 149
+morphaeus/reden_pose: 149
+morphaeus/ruhe_gemalt: 149
+morphaeus/schild_umdrehen: 149
+morphaeus/schild_zeigen: 149
+morphaeus/schulterzucken: 149 | 161
+morphaeus/talk: 149
+morphaeus/walk: 149
+mutter/erschrocken: 161
+mutter/walk: 151=153
+nebet/abschmecken: 161
+nebet/probieren: 161
+oma/arme_verschraenken: 172
+oma/gabel: 162
+oma/haende_huefte: 162
+oma/idle: 150=162=172
+oma/keks_beissen: 162
+oma/kuchen_schneiden: 172
+oma/reden_pose: 150=162=172
+oma/ruhe_gemalt: 150=162=172
+oma/talk: 150=162=172
+oma/walk: 150=162=172
+oma/zeigefinger: 172
+opa/batterie_einlegen: 150 | 162 | 172
+opa/dirigieren: 150 | 162 | 172
+opa/ei_einsetzen: 150 | 162 | 172
+opa/erklaeren: 150 | 162=172
+opa/fernbedienung_zielen: 150 | 162 | 172
+opa/idle: 150 | 162=172
+opa/klein: 150 | 162 | 172
+opa/kopf_kratzen: 150 | 162=172
+opa/mehl_lachen: 150 | 162 | 172
+opa/panik: 150 | 162=172
+opa/reden_pose: 150 | 162=172
+opa/ruhe_gemalt: 150 | 162=172
+opa/suchen: 150 | 162=172
+opa/talk: 150 | 162=172
+opa/talk_alt: 150 | 162=172
+opa/walk: 150 | 162=172
+opa/walk_alt: 150=162=172
+opa/zettel_reichen: 150 | 162 | 172
+opa/zuendkapsel_hoch: 150 | 162 | 172
+orakel_oma/haende_falten: 162
+orakel_oma/kehren: 172
+philosoph/bart_kratzen: 163
+philosoph/laterne_spaehen: 163
+pixel/aufstehen: 169
+pixel/benommen: 163
+pixel/drehbuch_stibitzen: 150 | 162=172
+pixel/entsetzt: 163
+pixel/fauchen: 172
+pixel/gehen_hinten: 169
+pixel/gehen_vorn: 172
+pixel/gezogen: 169
+pixel/hebel: 150=162=172
+pixel/heldenpose: 163
+pixel/hoodie_ziehen: 150 | 162=172
+pixel/kabel: 163
+pixel/kerzengerade: 163
+pixel/kriechen: 150 | 162=172
+pixel/morse: 163
+pixel/niesen: 169
+pixel/ohrfeige: 150 | 162=172
+pixel/springen: 172
+pixel/tasse: 163
+pixel_ziege/gehen: 169
+ramses/kopftuch: 164
+ramses/zepter_wiegen: 164
+rebell/essen: 164
+rebellin/essen: 169
+rotkaeppchen/walk: 152
+schmidt/hausschuh: 169
+schmidt/kopierer: 169
+schmiede_ziege/drehen: 169
+schreiber/schreiben: 164
+schreiber/stift_kauen: 164
+schreiber/strecken_gaehnen: 169
+schwan/fauchen: 167
+sitcom_mutter/augen_verdrehen: 164
+sitcom_mutter/lachen: 164
+sitcom_sohn/arme_verschraenken: 164
+sitcom_sohn/schulterzucken: 164
+sitcom_sohn/zeigen: 164
+sitcom_vater/arme_hoch: 167
+sitcom_vater/aufspringen: 167
+sitcom_vater/walk: 151=153
+sitcom_vater/walk_leer: 151=153
+smaugi/schniefen: 165
+sobek_land/gaehnen: 165
+sobek_land/kriechen: 167
+stabmacher/idle: 165
+stabmacher/mustern: 165
+stabmacher/reden_pose: 165
+stabmacher/ruhe_gemalt: 165
+stabmacher/talk: 165
+stabmacher/talk_alt: 165
+stabmacher/walk: 151=153 | 165
+steinmetz/idle: 165
+steinmetz/meisseln: 165 | 167
+steinmetz/ruhe_gemalt: 165
+steinmetz/staub_pusten: 165
+steinmetz/stirn_wischen: 165
+steinmetz/talk: 165
+steinmetz/talk_alt: 165
+strassenmusiker/stimmen: 165
+super_siegfried/gaehnen: 165
+tiro/tafel_glaetten: 165
+tiro/umsehen: 165
+toadi/walk: 152
+tourist/stirn_wischen: 166
+touristin/amphore: 166
+touristin/faecheln_mustern: 166
+troedel_experte/schaetzen: 167
+waldemar/walk: 151=153
+weinender_mann/weinen: 166
+wonder_wilma/joggen: 150=162=172
+wonder_wilma/seil_werfen: 167
+wonder_wilma/zeigen: 166
+xxl_ziege/gehen: 150 | 162=172
+xxl_ziege/idle: 150
+xxl_ziege/talk: 150
+xxl_ziege/walk: 150
+zappmann/arme_ausbreiten: 166
+zappmann/gesicht_haende: 167
+zappmann/halb_aufstehen: 167
+zappmann/hinsetzen: 150=162=172
+zappmann/monitorwand: 166
+zappmann/publikum: 166
+zauberbesen/fegen: 166
+zauberbesen/haarspur: 166
+zeldina/stab_fangen: 167
+zeldina/walk: 151=153
+zeldina_finale/walk: 152
