@@ -46,12 +46,24 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
 }
 ZWISCHEN = {   # höchstens so viele Zwischenbilder je Wechsel (sonst MAX_ZWISCHEN)
     ("opa", "dirigieren"): 6,   # großer Weg: Knie beugen, Arm vor, Löffel hoch
+    ("opa", "zettel_reichen"): 5,   # 24.12.: mit Bild 6/7 zieht der Arm den Zettel schrittweise zurück
 }
 AUSLASSEN = {   # (fid, anim, von, nach): PixelLab-Bilder (1–8), die nicht genommen werden
     ("oma", "gabel", 0, 1): {7},   # Mund schon zu, Pose 1 hat ihn wieder offen: Flackern
+    # Prüfung 24.12.: Arm in 3–5 lang ausgestreckt, in der Pose kurz, der Zettel sprang 40 px zurück
+    ("opa", "zettel_reichen", 0, 1): {4, 5},
 }
 UNTERKOERPER = {   # (fid, anim): ab dieser Zeile (Jackensaum) kommt alles aus der näheren gezeichneten Pose
-    ("opa", "batterie_einlegen"): 133,   # PixelLab hängt ans Gerät ein Kabel bis zum Boden, die Beine stehen still
+    ("opa", "batterie_einlegen"): 118,   # PixelLab hängt ans Gerät ein Kabel bis zum Boden, die Beine stehen still;
+    # 24.12.: ab 118 statt 133, sonst hing das Kabel bis zum Saum und die halbe Hand stand am Saum über (Prüfung)
+}
+UNTERKOERPER_WAHL = {   # (fid, anim): je PixelLab-Bild 0 = Unterkörper aus Pose A, 1 = aus Pose B (wo der Umriss es nicht
+    # entscheidet: Batterie Bild 2 hat das Gerät schon in den Händen, der Abstand zu beiden Posen ist fast gleich)
+    ("opa", "batterie_einlegen"): [0, 1, 1],
+}
+WEG_KASTEN = {   # (fid, anim): (x0, y0, x1, y1) – alles darin wird durchsichtig (Batterie: Rest des erfundenen Kabels
+    # unter dem Gerät, Prüfung 24.12. „schwarzer Riemen hängt nur in 3 herunter“)
+    ("opa", "batterie_einlegen"): (143, 105, 150, 119),
 }
 KOPF = {   # (fid, anim, von, nach): (Zeile, PixelLab-Bilder): oberhalb der Zeile (Kinn) kommt der Kopf aus der Endpose,
     # nur in der Breite des Kopfes (21.12. für Omas Drehung gebraucht; der Lauf ab dem neuen Stand am 22.12. war sauber)
@@ -93,6 +105,10 @@ POSE_ERSATZ = {   # (fid, anim, Pose): gezeichnete Gestenpose mit nachgearbeitet
     ("oma", "haende_huefte", 1): "pl15_oma_haende_huefte_pose1_brille.png",
     ("oma", "keks_beissen", 1): "pl15_oma_keks_beissen_pose1_brille.png",
     ("oma", "keks_beissen", 2): "pl15_oma_keks_beissen_pose2_brille.png",
+}
+HAUT_FLECK = {   # (fid, anim, Pose): Kästen, in denen dunkle Pixel Hautfarbe bekommen (Prüfung 24.12.: haende_huefte 1
+    # hatte doppelte Augen, die alten aus der Gemini-Pose über der Brille und die Pupillen in den Gläsern)
+    ("oma", "haende_huefte", 1): [(80, 21, 96, 28)],
 }
 BRILLE_AUS_STAND = {("oma", "gabel"), ("oma", "keks_beissen")}   # Zwischenbilder: Brillenband aus dem Stand
 
@@ -327,7 +343,7 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
     beide = (a[..., 3] > 0) & (e[..., 3] > 0)
     weit = umriss_abstand(a, e)
     aus = []
-    for c in roh:
+    for nr, c in enumerate(roh):
         c = auf_palette(c, pal)
         # Boden zwischen den Unterkanten beider Posen nach Fortschritt (Opa steht in mehl_lachen gezeichnet 6 px
         # höher als im Stand; sonst spränge er im letzten Schritt)
@@ -346,7 +362,15 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
         c = sc.krumen_weg(c, KRUMEN.get((fid, an, v, z), 4))
         if (fid, an) in UNTERKOERPER:
             y = UNTERKOERPER[(fid, an)]
-            c[y:] = (a if umriss_abstand(c, a) <= umriss_abstand(c, e) else e)[y:]
+            # Unterkörper aus der Pose, der die Arme (40 Zeilen über y) näher sind (24.12.: nach dem ganzen Umriss bekam
+            # das Bild mit dem Gerät in den Händen die Beine samt hängender Hand aus dem Stand)
+            o = slice(y - 40, y)
+            wahl = UNTERKOERPER_WAHL.get((fid, an))
+            nah_a = wahl[nr] == 0 if wahl else umriss_abstand(c[o], a[o]) <= umriss_abstand(c[o], e[o])
+            c[y:] = (a if nah_a else e)[y:]
+        if (fid, an) in WEG_KASTEN:
+            x0k, y0k, x1k, y1k = WEG_KASTEN[(fid, an)]
+            c[y0k:y1k, x0k:x1k] = 0
         if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= MINDEST.get((fid, an), 0.12) * weit:
             aus.append(c)
     zahl = ZWISCHEN.get((fid, an), MAX_ZWISCHEN)
@@ -374,6 +398,16 @@ def bauen(fid, an):
     for (f, n, p), datei in POSE_ERSATZ.items():
         if (f, n) == (fid, an):
             b.put(an, p, np.asarray(Image.open(QUELLEN / datei).convert("RGBA")))
+    for (f, n, p), kaesten in HAUT_FLECK.items():
+        if (f, n) == (fid, an):
+            c = b.get(an, p).copy()
+            for x0, y0, x1, y1 in kaesten:
+                t = c[y0:y1, x0:x1]
+                dunkel = (t[..., 3] > 0) & (t[..., :3].astype(int).sum(-1) < 200)
+                hell = t[(t[..., 3] > 0) & ~dunkel][:, :3]
+                farben, zahl = np.unique(hell, axis=0, return_counts=True)
+                t[dunkel, :3] = farben[np.argmax(zahl)]
+            b.put(an, p, c)
     posen = [b.get(an, i) for i in range(anzahl)]
     alt = alte_folge(fid, an)
     neu, idx = [], {}
@@ -423,11 +457,28 @@ FUESSE_AUS_POSE = {   # (fid, anim): (Pose, ab Zeile): Unterschenkel der Zwische
 
 PR172 = "b77ef4f4"   # Zweig von P23 (PR 172): Opas fernbedienung_zielen (13 Zellen) und klein (9 Zellen) mit PixelLab
 AUS_PR172 = ("fernbedienung_zielen", "klein")   # Fable-Review R6-PR-205: hier sprangen sie ohne Zwischenbild
-KOPF_AUS_STAND = {"batterie_einlegen": 74}   # R6-PR-207: Pose 1 und Zwischenbilder hatten den Kopf im alten Strich;
-# oberhalb der Zeile (unter dem Kragen) kommt Opa aus dem Stand, die Hände mit dem Gerät bleiben
+KOPF_AUS_STAND = {"batterie_einlegen": (50, 74, 118, 0.55)}   # R6-PR-207: Pose 1 und ein Zwischenbild hatten den Kopf
+# im alten Strich. (y_kopf, y_kragen, x_nacken, mind): Bilder, deren Kopf (Zeilen 10–49) zu weniger als mind dem Stand
+# gleicht, bekommen oberhalb y_kopf alles aus dem Stand, bis y_kragen nur ab Spalte x_nacken (Hals und Kragen); Rücken,
+# Schultern und Hände bleiben (24.12.: ganze Zeilen bis 74 gaben eine Stufe an der Schulter und schnitten die Hand ab)
 WERKBANK_MS = 60   # R6-AN-110: Opa zappelte (fünf Posen in 1,2 s). Schrauben 7 × im Wechsel je 180 ms, dann Kopfkratzen
 WERKBANK_FOLGE = [0] * 3 + [1] * 3   # und Blick aufs Gerät je 0,6 s; Pose 4 (Griff an die Brille) fällt weg
 WERKBANK_FOLGE = WERKBANK_FOLGE * 7 + [2] * 10 + [3] * 10
+
+
+def schutzbrille_dunkel(c, hoehe=24):
+    """24.12. (Animationsprüfung): In den gezeichneten Gestenposen sind die Gläser der Schutzbrille dunkelrot
+    (97, 22, 30), im Stand schwarz (24, 20, 37); beim Wechsel sprang die Brille. Im Band ab der obersten Haarzeile
+    (weiß) wird das Dunkelrot schwarz. Darunter (Mund, Hausschuhe) bleibt es."""
+    weiss = (c[..., :3] == (255, 255, 255)).all(-1) & (c[..., 3] > 0)
+    zeilen = np.nonzero(weiss.sum(1) >= 4)[0]
+    if not len(zeilen):
+        return c
+    y0 = int(zeilen[0])
+    band = c[y0:y0 + hoehe]
+    rot = (band[..., :3] == (97, 22, 30)).all(-1) & (band[..., 3] > 0)
+    band[rot, :3] = (24, 20, 37)
+    return c
 
 
 def opa_aus_pr172(b):
@@ -454,6 +505,88 @@ def opa_aus_pr172(b):
                 a[k] = q[k]
 
 
+REQUISIT_IN_ZWISCHENBILD = {   # (anim): (Quellbild, Zielbild, Kasten x0, y0, x1, y1, dx, dy) – Requisit aus der Pose
+    # ins Zwischenbild kopieren (Prüfung 24.12.: Faust in 4 leer, Kapsel erscheint erst in der Endpose)
+    "zuendkapsel_hoch": (1, 4, 155, 0, 196, 37, -2, 10),
+}
+
+
+def requisit_kopieren(b, an):
+    q, z, x0, y0, x1, y1, dx, dy = REQUISIT_IN_ZWISCHENBILD[an]
+    src, c = b.get(an, q), b.get(an, z)
+    teil = src[y0:y1, x0:x1]
+    ziel = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+    m = teil[..., 3] > 0
+    ziel[m] = teil[m]
+    b.put(an, z, c)
+
+
+BLECH_WEG = {   # (fid, anim): (Quellbild, Kasten x0, y0, x1, y1, [(Zielbild, dx, dy)]) – Prüfung 24.12.: das Backblech
+    # verschwand von Bild 2 auf 3. Jetzt schiebt es sich in 3 und 4 hinter die Schürze (nur auf freie Pixel), bevor
+    # die Hände in der Endpose ohne Blech gefaltet sind.
+    ("orakel_oma", "haende_falten"): (2, 80, 95, 130, 118, [(3, -14, 3), (4, -28, 6)]),
+}
+
+
+def blech_wegschieben(fid, an):
+    q, x0, y0, x1, y1, ziele = BLECH_WEG[(fid, an)]
+    b = Bogen(fid)
+    t = b.get(an, q)[y0:y1, x0:x1]
+    rgb = t[..., :3].astype(int)
+    m = (t[..., 3] > 0) & (rgb.sum(-1) < 260) & ~((rgb[..., 0] > 120) & (rgb[..., 1] < 80))   # dunkel, kein Handschuh
+    for z, dx, dy in ziele:
+        c = b.get(an, z).copy()
+        ziel = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+        mm = m & (ziel[..., 3] == 0)
+        ziel[mm] = t[mm]
+        b.put(an, z, c)
+    b.speichern()
+
+
+def hose_nacharbeit(c, hose, umriss, y0=118, y1=186):
+    """Prüfung 24.12. (dirigieren 5–7): rechte Hosenkante ohne Umriss, Punkte auf der Hose. Hosenfarbe am freien
+    Rand wird Umriss; Inseln aus höchstens 6 Pixeln, ganz von Hosenfarbe umgeben, werden Hose."""
+    hose, umriss = np.array(hose), np.array(umriss)
+    t = c[y0:y1]
+    deck = t[..., 3] > 0
+    ist_hose = deck & (t[..., :3] == hose).all(-1)
+    frei = ~deck
+    rand = np.zeros_like(deck)
+    rand[:, 1:] |= frei[:, :-1]
+    rand[:, :-1] |= frei[:, 1:]
+    t[ist_hose & rand, :3] = umriss
+    ist_hose = deck & (t[..., :3] == hose).all(-1)
+    hell = ist_hose | (deck & (t[..., :3] == (194, 133, 105)).all(-1))   # Hose oder ihr Schatten
+    lab, n = ndimage.label(deck & ~hell)
+    for k in range(1, n + 1):
+        m = lab == k
+        if m.sum() <= 6:
+            ring = ndimage.binary_dilation(m, np.ones((3, 3), bool)) & ~m
+            if hell[ring].all():
+                t[m, :3] = hose
+    return c
+
+
+def mehl_kleiner(c, pose, y0=45, y1=140, rand=1):
+    """Prüfung 24.12.: Mehlflecken im Zwischenbild groß, in der Endpose klein. Weiß auf Jacke und Gesicht bleibt nur,
+    wo die Endpose (± `rand` Pixel) auch Mehl hat; der Rest bekommt die Farbe des nächsten Nachbarn."""
+    t = c[y0:y1]
+    weiss = (t[..., 3] > 0) & (t[..., :3] == 255).all(-1)
+    p = pose[y0:y1]
+    mehl = ndimage.binary_dilation((p[..., 3] > 0) & (p[..., :3] == 255).all(-1), iterations=rand)
+    weg = weiss & ~mehl
+    gut = (t[..., 3] > 0) & ~weiss
+    _, (iy, ix) = ndimage.distance_transform_edt(~gut, return_indices=True)
+    t[weg] = t[iy[weg], ix[weg]]
+    return c
+
+
+BEINE_AUS_POSE = {   # anim: Zeile – Zwischenbilder, deren Beine der Gestenpose näher sind als dem Stand, bekommen die Beine
+    # ab dieser Zeile aus der Pose (Prüfung 24.12.: dirigieren 5–7 rechte Hosenkante ohne Umriss, Punkte)
+    "dirigieren": 134,
+}
+
+
 def opa_fuesse():
     """Sebastian 23.12.: Opas Socken waren unsauber (mal Verlängerung der Hausschuhe, mal fehlend, mal mit Abstand).
     Die Bilder mit Stand-Füßen setzt tools/nacharbeit/opa_socken.py aus dem Thread P23 (gleiche Socken in beiden
@@ -478,15 +611,31 @@ def opa_fuesse():
             if quelle and i >= anzahl:
                 p, y = quelle
                 c[y:] = b.get(an, p)[y:]
+            elif an in BEINE_AUS_POSE and i >= anzahl and umriss_abstand(c[BEINE_AUS_POSE[an]:], b.get(an, 1)[BEINE_AUS_POSE[an]:]) \
+                    < umriss_abstand(c[BEINE_AUS_POSE[an]:], b.get(an, 0)[BEINE_AUS_POSE[an]:]):
+                y = BEINE_AUS_POSE[an]
+                c[y:] = b.get(an, 1)[y:]
             elif an in KOPF_AUS_STAND:
-                y = KOPF_AUS_STAND[an]
-                c[:y] = b.get(an, 0)[:y]
+                yk, yh, xn, mind = KOPF_AUS_STAND[an]
+                st = b.get(an, 0)
+                sa = st[10:50, :, 3] > 0
+                gleich = ((np.abs(c[10:50].astype(int) - st[10:50].astype(int)).sum(-1)) < 30) & sa
+                if gleich.sum() < mind * sa.sum():
+                    c[:yk] = st[:yk]
+                    c[yk:yh, xn:] = st[yk:yh, xn:]
                 c = opa_socken.fuesse(c)
             else:
                 c = opa_socken.fuesse(c)
+            c = schutzbrille_dunkel(c)
+            if an in OPA_GESTEN and i >= anzahl:
+                c = hose_nacharbeit(c, opa_socken.HOSE, opa_socken.UMRISS)
+                if an == "mehl_lachen":
+                    c = mehl_kleiner(c, b.get(an, 1))
             fleck = (c[:190, :, :3] == weiss).all(-1) & (c[:190, :, 3] > 0) & (np.arange(190)[:, None] > 140)
             c[:190][fleck] = (*opa_socken.HOSE, 255)
             b.put(an, i, c)
+        if an in REQUISIT_IN_ZWISCHENBILD:
+            requisit_kopieren(b, an)
     b.speichern()
 
 
@@ -494,5 +643,7 @@ if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+            if (fid, an) in BLECH_WEG:
+                blech_wegschieben(fid, an)
     if len(sys.argv) < 2 or "opa" in sys.argv[1:]:
         opa_fuesse()

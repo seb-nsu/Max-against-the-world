@@ -369,8 +369,8 @@
    ]
   },
   "zettel_reichen": {
-   "von": 82,
-   "bilder": 6,
+   "von": 116,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -380,6 +380,7 @@
     3,
     4,
     5,
+    6,
     1,
     1,
     1,
@@ -392,6 +393,7 @@
     1,
     1,
     1,
+    6,
     5,
     4,
     3,
@@ -469,7 +471,7 @@
    ]
   },
   "zuendkapsel_hoch": {
-   "von": 116,
+   "von": 82,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
