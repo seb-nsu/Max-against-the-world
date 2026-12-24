@@ -79,14 +79,17 @@
    "schleife": true
   },
   "umsehen": {
-   "von": 25,
-   "bilder": 2,
+   "von": 41,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    2,
+    3,
+    4,
     1,
     1,
     1,
@@ -100,10 +103,9 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    0,
+    4,
+    3,
+    2,
     0,
     0
    ]
@@ -151,5 +153,6 @@
    "ms": 140,
    "schleife": true
   }
- }
+ },
+ "spalten": 41
 }
