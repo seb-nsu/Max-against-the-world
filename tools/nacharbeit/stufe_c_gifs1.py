@@ -568,6 +568,37 @@ def _fuesse_aus_stand(fid, an, kasten):
 WERBEPAUSE_KOPF = (61, 110, 177, 215)
 
 
+MEGAFON_GRAU = (130, 131, 134)  # Rohr und Trichterrand im Stand
+MEGAFON_ROSA = (229, 193, 177)  # Trichter (auch Hautton; der linke Fleck ist das Megafon)
+
+
+def _megafon_fuellen(c, r=3):
+    """PixelLab ließ das Grau des Megafons (Rohr, Trichterrand) durchsichtig, nur die Umrisse blieben (Animations-
+    prüfung 24.12.: Hintergrund scheint durch und flackert). Um den Trichter (linker rosa Fleck) die Lücken innerhalb
+    der Umrisse schließen (Schließen mit Radius r, Löcher füllen) und mit dem Grau aus dem Stand füllen."""
+    from scipy.ndimage import binary_closing, binary_fill_holes, label
+    c = c.copy()
+    al = c[..., 3] > 0
+    rosa = al & (np.abs(c[..., :3].astype(int) - MEGAFON_ROSA).sum(-1) < 30)
+    lb, n = label(rosa, np.ones((3, 3)))
+    flecken = [k for k in range(1, n + 1) if (lb == k).sum() >= 20]
+    if not flecken:
+        return c
+    k = min(flecken, key=lambda k: np.where(lb == k)[1].min())
+    ys, xs = np.where(lb == k)
+    y0, y1 = max(0, ys.min() - 6), min(c.shape[0], ys.max() + 14)
+    x0, x1 = max(0, xs.min() - 6), min(c.shape[1], xs.max() + 16)  # Rohr rechts unter dem Trichter
+    sub = al[y0:y1, x0:x1]
+    yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+    zu = np.pad(sub, r + 1)
+    zu = binary_fill_holes(binary_closing(zu, yy * yy + xx * xx <= r * r))[r + 1:-r - 1, r + 1:-r - 1]
+    neu = zu & ~sub
+    feld = c[y0:y1, x0:x1]
+    feld[neu, :3] = MEGAFON_GRAU
+    feld[neu, 3] = 255
+    return c
+
+
 def nr_93004():
     """Nr. 4 dr_werbepause sprung (vom Podest): vorher 4 Posen, ruckte. PR 144 nahm das GIF (in die Knie, Sprung,
     Landung); im Fable-Review (23.12., R6-PR-106) fehlten dort der Stern auf dem Karton und im Flug das Punktmuster
@@ -580,7 +611,7 @@ def nr_93004():
     for c in q:
         z = np.zeros((b.H, b.W, 4), np.uint8)
         z[7:263, 64:320] = c
-        zellen.append(z)
+        zellen.append(_megafon_fuellen(z))
     zellen[-1] = b.get("idle", 0).copy()
     _ersetzen(b, "sprung", zellen)
     b.anim("sprung")["ms"] = 100
@@ -690,6 +721,55 @@ def nr_93006():
     b.put("ausrutschen", 17, _beine_stauchen(b.get("ausrutschen", 17), 26))
     for i in range(18, b.anim("ausrutschen")["bilder"]):
         b.put("ausrutschen", i, _beine_kuerzen(b.get("ausrutschen", i), 35))
+    # Animationsprüfung 24.12.: Augen in Bild 15–17 nur ein Hautring (Augenweiß und Pupille einsetzen), weißer
+    # Kragen nur in Bild 0–5 (Stand hat dunklen Kragen), Bild 0–6 standen 7 px über der Fußlinie (Schale bleibt liegen)
+    for i, mitte in WERBEPAUSE_AUGEN.items():
+        b.put("ausrutschen", i, _auge_einsetzen(b.get("ausrutschen", i), mitte))
+    for i in range(6):
+        b.put("ausrutschen", i, _kragen_dunkel(b.get("ausrutschen", i)))
+    for i in range(7):
+        b.put("ausrutschen", i, _ohne_schale_runter(b.get("ausrutschen", i), 7))
+
+
+# Augenmitte (y, x) im Liegen, wo PixelLab/GIF nur den Augenring zeichnete; Auge 7×5 wie in Bild 18
+WERBEPAUSE_AUGEN = {15: (177, 263), 16: (182, 272), 17: (177, 269)}
+_AUGE = (".WWWWW.", "WWWWWWW", "WWWPPWW", "WWWPPWW", ".WWWWW.")
+
+
+def _auge_einsetzen(c, mitte, weiss=(250, 250, 246), pupille=(3, 2, 5)):
+    c = c.copy()
+    cy, cx = mitte
+    for r, zeile in enumerate(_AUGE):
+        for q, z in enumerate(zeile):
+            y, x = cy - 2 + r, cx - 3 + q
+            if z != "." and c[y, x, 3] > 0:
+                c[y, x, :3] = weiss if z == "W" else pupille
+    return c
+
+
+def _kragen_dunkel(c, kasten=(95, 120, 168, 216), farbe=(38, 43, 68)):
+    """Weiß unter dem Kinn (GIF-Hemdkragen) in Anzugblau wie der Kragen im Stand."""
+    c = c.copy()
+    y0, y1, x0, x1 = kasten
+    t = c[y0:y1, x0:x1]
+    t[(t[..., :3].min(-1) > 200) & (t[..., 3] > 0), :3] = farbe
+    return c
+
+
+def _ohne_schale_runter(c, d):
+    """Figur d px nach unten, die Bananenschale am Boden (gelb unterhalb y 215 samt dunklem Umriss) bleibt liegen."""
+    from scipy import ndimage
+    rgb = c[..., :3].astype(int)
+    al = c[..., 3] > 0
+    gelb = al & (rgb[..., 0] > 150) & (rgb[..., 1] > 100) & (rgb[..., 0] - rgb[..., 2] > 70)
+    gelb[:215] = False
+    schale = gelb | (ndimage.binary_dilation(gelb, iterations=2) & al & (rgb.max(-1) < 120))
+    figur = c.copy()
+    figur[schale] = 0
+    n = np.zeros_like(c)
+    n[d:] = figur[:-d]
+    n[schale] = c[schale]
+    return gif.kleinteile_weg(n, 6)  # Krümel, wo Umriss von Schale und Schuh sich teilten
 
 
 def _griff_sauber(c, kasten=(232, 257, 224, 244), grau=(130, 131, 134)):
@@ -709,6 +789,18 @@ def nr_93007():
     """Nr. 7 gepard rennen: Galopp vorher 4 Bilder, Beine sprangen. Jetzt ein ganzer Galoppsprung aus dem GIF
     (Bild 5–12, Bild 13 gleicht Bild 5) zu 50 ms."""
     _alle("gepard_rennen", "rennen", 50, nummern=range(5, 13))
+    # Animationsprüfung 24.12.: lief 12 px über der Fußlinie (tiefster Fuß y 96, Stand 108) und in Bild 5 blieb rotes
+    # Stirnband an der Vorderpfote (unterhalb y 60 in Beinfarbe)
+    b = bogen("gepard")
+    for i in range(b.anim("rennen")["bilder"]):
+        c = b.get("rennen", i)
+        n = np.zeros_like(c)
+        n[12:] = c[:-12]
+        rgb = n[..., :3].astype(int)
+        rot = (n[..., 3] > 0) & (rgb[..., 0] > 150) & (rgb[..., 1] < 90) & (rgb[..., 2] < 90)
+        rot[:60] = False
+        n[rot, :3] = (182, 114, 83)
+        b.put("rennen", i, n)
 
 
 def _pixellab(name, w):
