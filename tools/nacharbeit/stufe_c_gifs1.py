@@ -92,7 +92,9 @@ def _unten_mittig(b, zellen):
 
 def _archimedes_pixellab():
     """Kopfkratzen: Hand vom Rücken über den Kopf, kratzt, zurück (Hand-Skelette, Körper = Stand; ein erster Versuch
-    mit der Hand vor dem Gesicht ist verworfen). Bild 0–3 hoch, 4–10 kratzen (4 Bilder doppelt), 11–13 zurück."""
+    mit der Hand vor dem Gesicht ist verworfen). Bild 0–3 hoch, 4–10 kratzen (4 Bilder doppelt), 11–13 zurück.
+    Lauf 24.12.: Ellbogen über und hinter dem Kopf, damit der Oberarm links vom Kopf sichtbar ist (vorher lag nur ein
+    Unterarm auf dem Kopf, Animationsprüfung 24.12.); Bild 0 und 13 mit dem Arm wie im Stand."""
     b = _erweitern("archimedes_kratzen")
     neu = _ersetzen(b, "kopf_kratzen", _unten_mittig(b, _pixellab("archimedes_kratzen", b.W)))
     a = b.anim("kopf_kratzen")
@@ -508,60 +510,23 @@ def nr_93002():
 
 def nr_93003():
     """Nr. 3 beamter_1 gaehnen (11 Stellen): vorher 2 Posen. Jetzt Hand zum Mund, gähnen, zurück zur Rolle.
-    Die Sandalen bleiben braun wie im GIF (blaugrau umgefärbt sahen sie wie Klumpen aus)."""
-    _alle("beamter_gaehnen", "gaehnen")
-    _fuesse_aus_stand("beamter_1", "gaehnen", (128, 153, 52, 94))
-    _creme_zu_haut("beamter_1", "gaehnen")
-
-
-def _creme_zu_haut(fid, an, creme=(234, 212, 170), haut=(232, 183, 150), rolle_ab_x=55, mindest=15):
-    """Gemini streute Pergament-Creme als Lichtpunkte in Gesicht, Arme und Beine, die Haut wirkte beim Gähnen heller
-    als im Stand (Sebastian 22.12.). Creme bleibt nur in Flächen der Schriftrolle (ab rolle_ab_x und mindestens
-    mindest Pixel groß), alles andere wird Hautton."""
-    from scipy import ndimage
-    b = bogen(fid)
-    for i in range(b.anim(an)["bilder"]):
-        c = b.get(an, i).copy()
-        m = (c[..., :3] == creme).all(-1) & (c[..., 3] > 0)
-        lab, n = ndimage.label(m, np.ones((3, 3), bool))
-        for k, sl in enumerate(ndimage.find_objects(lab), 1):
-            teil = lab == k
-            if teil.sum() < mindest or sl[1].start < rolle_ab_x:
-                c[teil, :3] = haut
-        b.put(an, i, c)
-
-
-def _creme(c):
-    rgb = c[..., :3].astype(int)
-    return (c[..., 3] > 0) & (rgb[..., 0] > 200) & (rgb[..., 1] > 175) & (rgb[..., 2] > 110) & (rgb[..., 2] < 205)
-
-
-def _fuesse_aus_stand(fid, an, kasten):
-    """Füße samt Schuhen aus dem Stand (die Füße bewegen sich im GIF nicht, Gemini färbte aber die Sandalen um);
-    die Schriftrolle des GIFs bleibt darüber."""
-    y0, y1, x0, x1 = kasten
-    b = bogen(fid)
-    st = b.get("idle", 0)[y0:y1, x0:x1]
-    sm = (st[..., 3] > 0) & ~_creme(st)
-    from scipy import ndimage
-    sr = ndimage.binary_dilation(_creme(st), iterations=2)
-    sm &= ~(sr & (st[..., :3].max(-1) < 60))  # Umriss der Stand-Rolle gehört nicht zum Fuß
-    naechst = ndimage.distance_transform_edt(~sm, return_distances=False, return_indices=True)
-    for i in range(b.anim(an)["bilder"]):
-        c = b.get(an, i).copy()
-        t = c[y0:y1, x0:x1]
-        rolle = _creme(t)
-        alt = t.copy()
-        t[~rolle] = 0
-        t[sm & ~rolle] = st[sm & ~rolle]
-        # wo im Stand die Rolle vor dem Fuß lag, im GIF aber Fuß ist: mit der nächsten Stand-Fußfarbe füllen
-        loch = sr & (alt[..., 3] > 0) & ~rolle & ~sm
-        if loch.any():
-            t[loch] = st[tuple(i[loch] for i in naechst)]
-        # Rollenumriss: dunkle GIF-Pixel direkt an der Rolle bleiben
-        rand = ndimage.binary_dilation(rolle) & ~rolle & (alt[..., 3] > 0) & (alt[..., :3].max(-1) < 110)
-        t[rand] = alt[rand]
-        b.put(an, i, c)
+    Seit 24.12. PixelLab (pixminimax, Anfangs- und Endbild = Stand) statt GIF: das GIF begann und endete mit anderem
+    Hocker, Gesicht und Hemd als der Stand, und die Hand wurde in vier Bildern zur Kralle (Animationsprüfung 24.12.).
+    Farben auf die Stand-Palette gezogen, damit Haut und Hemd beim Gähnen nicht heller werden. Zellhöhe bleibt 150
+    wie im Stand (das GIF hatte 153 gebraucht)."""
+    b = bogen("beamter_1")
+    st = b.get("idle", 0)
+    pal = np.unique(st[st[..., 3] > 0][:, :3], axis=0).astype(int)
+    zellen = []
+    for c in _pixellab("beamter_gaehnen", b.W):
+        c = c[c.shape[0] - b.H:].copy()  # erzeugt auf 153 px Zellhöhe (drei leere Zeilen oben), Bogen hat 150
+        m = c[..., 3] > 0
+        d = ((c[m][:, None, :3].astype(int) - pal[None]) ** 2).sum(-1)
+        c[m, :3] = pal[d.argmin(1)]
+        c[..., 3] = np.where(m, 255, 0)
+        zellen.append(c)
+    _ersetzen(b, "gaehnen", zellen)
+    b.anim("gaehnen")["ms"] = 100
 
 
 # Kopf (Haar bis Kinn) im Stand von dr_werbepause: y0, y1, x0, x1
@@ -870,8 +835,10 @@ def nr_93008():
 def nr_93009():
     """Nr. 9 goblin_1 pickel (Schleife): Spitzhacke schwingen vorher in 3 Posen. Seit 23.12. PixelLab-Skelett-
     Animation des Stand-Sprites (Skelette aus den GIF-Bildern, Fable-Review R6-PR-110: im GIF schrumpfte der Kopf
-    beim Ausholen auf drei Viertel). Bild 0–7 ausholen über den Kopf, 8 zuschlagen, 9–10 Hacke im Stein, dann die
-    Hacke über den Schlag wieder hoch (rückwärts bis 0). Drei verschmierte PixelLab-Bilder sind aussortiert."""
+    beim Ausholen auf drei Viertel). Bild 0–6 ausholen über den Kopf, 7 zuschlagen, 8–9 Hacke im Stein, dann die
+    Hacke über den Schlag wieder hoch (rückwärts bis 0). Aus zwei PixelLab-Läufen (23./24.12., der zweite mit
+    kürzerem Arm und Holzstiel) je Bild das bessere; Bilder mit zu langem Arm oder Hacke ohne Kopf sind aussortiert
+    (Animationsprüfung 24.12.)."""
     b = bogen("goblin_1")
     _, fid, _, _, oben, seite, _, _ = AUFTRAEGE["goblin_pickel"]
     _hoeher(b, oben - (b.H - _basis_h(fid)))  # Zelle wie beim GIF-Einbau (170×137), darin liegt das Stand-Bild
@@ -879,7 +846,7 @@ def nr_93009():
     neu = _ersetzen(b, "pickel", _pixellab("goblin_pickel", b.W))
     a = b.anim("pickel")
     a["ms"] = 100
-    a["folge"] = [neu[k] for k in list(range(11)) + [10] + list(range(9, -1, -1))]
+    a["folge"] = [neu[k] for k in list(range(10)) + [9] + list(range(8, -1, -1))]
     # Übergang Stand (Hacke auf der Schulter) <-> erstes Ausholbild (PixelLab pixminimax, beide Enden fest,
     # 23.12. neu, weil das erste Bild jetzt größer ist; Bilder mit Wischbögen aussortiert)
     _uebergang("goblin_1", "pickel", "goblin_uebergang")
