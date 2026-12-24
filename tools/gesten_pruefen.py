@@ -4,6 +4,7 @@
 Für jede Zeile der Tabelle ZEILE: Gibt es die Zeilen-ID im Skript (lokalisierung/texte.csv), gibt es
 das Kürzel als Figur, und hat diese Figur (oder eine ihrer Bild-Varianten) die Bewegung? Für RUHE und
 WARTEN: Gibt es die Figur, die Bewegungen, die Räume und die Rätsel? Die Art muss bekannt sein.
+Dazu: Passt die Höhe jedes Figurenbogens zu seinen Bildnummern (sonst zeigt cq_figur.gd die Figur doppelt)?
 Ein Tippfehler in den Tabellen fiele im Spiel nicht auf (die Geste wird still übergangen), darum
 läuft diese Prüfung in GitHub Actions.
 
@@ -102,6 +103,28 @@ def ohne_kommentare(text):
     return "\n".join(re.sub(r"\s#.*$", "", z) for z in text.splitlines())
 
 
+def bogen_masse():
+    """Bogenhöhe passend zu den Bildnummern: cq_figur.gd setzt vframes = Zeilen bis zur höchsten Bildnummer. Hat der
+    Bogen darunter noch eine leere Zeile, wird jedes Bild zu hoch geschnitten und die Figur erscheint doppelt (Cicero
+    in der Agora, 21.12.2026)."""
+    from PIL import Image
+    fehler = []
+    for p in sorted((SPIEL / "daten" / "figuren").glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        bild = SPIEL / "grafik" / "figuren" / f"{p.stem}.png"
+        if not bild.exists() or not d.get("animationen"):
+            continue
+        w, h = d["bild"]
+        gesamt = max(int(a["von"]) + int(a["bilder"]) for a in d["animationen"].values())
+        spalten = int(d.get("spalten", gesamt))
+        with Image.open(bild) as im:
+            groesse = im.size
+        if -(-gesamt // spalten) * h != groesse[1]:
+            fehler.append(f"{p.stem}: Bogen {groesse[1]} px hoch, die Bildnummern brauchen "
+                          f"{-(-gesamt // spalten)} Zeilen à {h} px")
+    return fehler
+
+
 def main():
     ids = set()
     with open(SPIEL / "lokalisierung" / "texte.csv", newline="", encoding="utf-8") as f:
@@ -150,6 +173,7 @@ def main():
                 for r in re.findall(r'(?:vor|nach) = "([A-Za-z0-9_]+)"', eintrag):
                     if r not in alle_raetsel:
                         fehler.append(f"{datei}: {tabelle}: {fid}: Rätsel {r} gibt es nicht")
+    fehler += bogen_masse()
     for f in fehler:
         print("FEHLER:", f)
     print(f"Gesten-Tabellen geprüft, {len(fehler)} Fehler")
