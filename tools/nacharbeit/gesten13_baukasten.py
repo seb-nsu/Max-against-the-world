@@ -393,10 +393,40 @@ def kaesemann(c, fest=None, stand_umhang=False, kopf_oben=None):
     if stand_umhang:   # Baukasten: Rumpf wie im Stand, also Umhang Pixel für Pixel aus dem Käsemann-Stand
         frei = k[..., 3] == 0
         k[UMHANG_STAND & frei] = KS_STAND[UMHANG_STAND & frei]
+        umhang_luecke(k)
     else:
         umhang_fest(k, kopf_oben=kopf_oben)
     K.maske(k, c, fest)
     return k
+
+
+def umhang_luecke(k):
+    """Wo im Stand der Arm hing (zwischen Umhang und Hose), ist bei gehobenem Arm ein Loch: mit Umhang füllen
+    (Animationsprüfung 24.12.), Schatten am Körper, Kontur unten."""
+    loch = (k[..., 3] == 0) & (P.S[..., 3] > 0)
+    loch[:56] = False
+    umhang = UMHANG_STAND & (k[..., 3] > 0)
+    neu = np.zeros_like(loch)
+    for y in np.nonzero(loch.any(1))[0]:
+        xs = np.nonzero(umhang[y])[0]
+        if not len(xs):
+            continue
+        koerper = np.nonzero((k[y, :, 3] > 0) & ~umhang[y])[0]
+        koerper = koerper[koerper > xs.max()]
+        if not len(koerper):
+            continue
+        neu[y, xs.max() + 1:koerper.min()] = loch[y, xs.max() + 1:koerper.min()]
+    if not neu.any():
+        return
+    k[neu] = (*K.WEISS, 255)
+    alt_kante = umhang & (k[..., :3] == K.KONTUR).all(-1) & ndimage.binary_dilation(neu, structure=np.ones((3, 3)))
+    alt_kante &= ~ndimage.binary_dilation(k[..., 3] == 0, structure=np.ones((3, 3)))   # Außenkante bleibt
+    k[alt_kante, :3] = K.WEISS
+    for y, x in zip(*np.nonzero(neu)):
+        if x + 1 < W and k[y, x + 1, 3] > 0 and not neu[y, x + 1] and not umhang[y, x + 1]:
+            k[y, x, :3] = K.WEISS_S
+        if y + 1 < H and k[y + 1, x, 3] == 0:
+            k[y, x, :3] = K.KONTUR
 
 
 KS_STAND = np.array(P.bilder(*P.lade("max_kaesemann"), "idle")[0])
@@ -404,8 +434,9 @@ UMHANG_STAND = (KS_STAND[..., 3] > 0) & (P.S[..., 3] == 0)
 UMHANG_STAND[:56] = False   # darüber nur das Maskenband am Hinterkopf
 
 
-AUFRAPPELN = R / "tools/nacharbeit/quellen/stufe_c/pl13_max_aufrappeln_pr149.png"   # Max' aufrappeln aus PR 149
-# (6bace7cd: Jeans in Stand-Farben, der echte Pixel auf dem Kopf); der Käsemann bekommt dieselben Bilder
+AUFRAPPELN = R / "tools/nacharbeit/quellen/stufe_c/pl13_max_aufrappeln_pr149.png"   # aufrappeln aus PR 149
+AUFRAPPELN_K = R / "tools/nacharbeit/quellen/stufe_c/pl13_kaesemann_aufrappeln_pr149.png"
+# (Stand 03a2d424, Animationsprüfung 24.12.: die Fassung aus 149 gilt), Max und Käsemann unverändert übernommen
 
 
 def aufrappeln_kaesemann():
@@ -440,9 +471,22 @@ def auge_weiss(c):
     return tuple(int(round(v)) for v in p.mean(0))
 
 
+def dose_weg(c):
+    """Blaue Punkte an den Fingern (Rest der Dose aus hinknien_dose, Animationsprüfung 24.12.): Jeansblau rechts der
+    Knie, wo nur die Hände liegen, wird Haut (zwischen Hautpixeln) oder Umriss."""
+    jeans = (c[..., :3] == JEANS).all(-1) & (c[..., 3] > 0)
+    jeans[:, :238] = False
+    jeans[:170] = False
+    haut = (c[..., :3] == HAUT).all(-1)
+    for y, x in zip(*np.nonzero(jeans)):
+        n = sum(haut[y + dy, x + dx] for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)))
+        c[y, x, :3] = HAUT if n >= 2 else UMRISS
+    return c
+
+
 def kapsel():
     st = np.asarray(Image.open(HOCKE).convert("RGBA"))
-    bilder = [st[:, i * W:(i + 1) * W].copy() for i in range(st.shape[1] // W)]
+    bilder = [dose_weg(st[:, i * W:(i + 1) * W].copy()) for i in range(st.shape[1] // W)]
     ein = [i for i, n in enumerate(HOCKE_TAKTE) for _ in range(n)] + [len(bilder) - 1] * 4
     aus = [len(bilder) - 1] * 3 + [i for i, n in reversed(list(enumerate(HOCKE_TAKTE))) for _ in range(n)]
     return bilder, ein, aus
@@ -537,8 +581,11 @@ def main(nur=None):
         st = np.asarray(Image.open(AUFRAPPELN).convert("RGBA"))
         ersetzen(mx, "aufrappeln", [st[:, i * W:(i + 1) * W] for i in range(st.shape[1] // W)], range(st.shape[1] // W),
                  110)   # wie in PR 149, damit Max und Käsemann gleich sind (kaesemann_pruefen vergleicht Bild für Bild)
-        zellen = aufrappeln_kaesemann()
+        sk = np.asarray(Image.open(AUFRAPPELN_K).convert("RGBA"))
+        zellen = [sk[:, i * W:(i + 1) * W] for i in range(sk.shape[1] // W)]
         ersetzen(ks, "aufrappeln", zellen, range(len(zellen)), 110)
+        for b in (mx, ks):
+            b.anim("aufrappeln").pop("folge")   # JSON-Eintrag wie in PR 149 (ohne folge)
         print(f"aufrappeln: {len(zellen)} Bilder aus PR 149 (Max und Käsemann)")
     mx.speichern()
     ks.speichern()
