@@ -1183,3 +1183,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Geschätzte Gelenke gegenprüfen.** Nah und fern waren in zwei von fünf Schätzungen vertauscht.
 - **Aufheben: tiefster Griff in die Mitte der Folge** (gilt auch für den Ersatz)**.** `spiel.gd` lässt das Ding bei der Hälfte der Geste verschwinden.
 - **Käsemann mitziehen.** Ändert sich eine Max-Bewegung, braucht das Käsemann-Blatt dieselben Bilder mit Maske und Umhang, sonst meldet `kaesemann_pruefen.py` Fehler.
+
+## 30. Bild nach Text, Welt 4 (Fable-Review Paket E, 24. Dezember 2026)
+
+- **Mehr Figuren ohne neue Figuren:** `CQFigurKopien` (game/skripte/objekte/cq_figur_kopien.gd) stellt stumme Kopien einer Figur in den Raum, die in jedem Bild ihr Bild zeigen (Gleichschritt, gemeinsam ins Grab, Einfrieren bei angehaltenem AnimationPlayer). `folgt` legt fest, welche Animationen die Kopien mitmachen; sonst bleiben sie in der Ruhe-Schleife (eine Wache redet, ein Zombie verbeugt sich allein). Größe nach Tiefe über `CQRaum.skala_bei(y)`.
+- **Unter `Characters` nur echte Figuren.** Popochius `has_character` liest von jedem Kind `script_name`; ein fremder Knoten dort bricht `_figuren_anwenden`. Kopien und Deko gehören unter `Props` (sortiert trotzdem mit den Figuren).
+- **Figurenplätze stehen zweimal:** im Layout und in `room_<id>.tscn` (Position der Figur, Props mit Polygon). Beim Umstellen beides ändern, sonst steht die Figur im Spiel am alten Platz.
+- **Bilder mit Schrift im Raum** bekommen eine englische Fassung `<name>_en.png`; `CQRaum.bild_in_sprache` nimmt sie für `vordergrund`. Leuchtfliesen und ähnliche Effekte liegen über allem auf ihrer Fläche: Figuren dahinter stellen, nicht darauf.
+- **Raumaufnahme mit Effekten:** Effekte entstehen nur ohne Testmodus. Für Aufnahmen den Testmodus nach dem Raumwechsel ausschalten und `_effekte_setzen()` aufrufen.

@@ -412,6 +412,15 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return true
 		"partner_getrennt":
 			return Zustand.ist("W4_PIXEL_IM_RAUSCHEN")
+		"boden_gesperrt":  # R6-W4-206: Der Countdown hält Max fest, bis Stumm ihn anhält
+			if (
+				_id(obj) == "werbespot_set"
+				and not _g("R11b")
+				and Zustand.war_in("werbespot_set")
+				and C.player == C.get_character("Max")
+			):
+				return "W4_WERB_MAX_0040"
+			return null
 		"wechsel_moeglich":
 			return false if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else null
 		"zeile_gehoert":
@@ -664,6 +673,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	}
 	if rid == "kapitolis":
 		props["Bettlaken"] = Zustand.ist("W4_LAKEN_GEWORFEN")
+	_kopien_anwenden(raum)
 	if plan["Geist"]:
 		_geist_schweben()
 	if rid in GEISTER_ZUG_RAEUME and not _g("R6"):
@@ -681,6 +691,51 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 				not g.is_empty() and Zustand.ist_genommen(Bauplan.gegenstand_script_name(g))
 			)
 			p.visible = props[p.script_name] and not genommen
+
+
+## Bild nach Text (Fable-Review R6-W4-109, 211): sechs Zombies tanzen im Gleichschritt vor dem Gittertor, bis sie
+## übereinanderfallen (danach liegt der Haufen als Deko-Bild aus dem Layout, „nach: W4_ZOMBIES_LIEGEN“); am Aufzug
+## stehen zwei Wachen. Die Kopien sind stumme Bilder der Figur (CQFigurKopien) und folgen ihren Bildern.
+const ZOMBIE_KOPIEN := [
+	# hinter der Tanzfläche, direkt vor dem Gittertor (die Leuchtfliesen liegen als Bild über allem davor)
+	{pos = Vector2(262, 235), spiegeln = true},
+	{pos = Vector2(304, 234)},
+	{pos = Vector2(346, 234), spiegeln = true},
+	{pos = Vector2(388, 235)},
+	{pos = Vector2(160, 300), spiegeln = true},
+]
+## „Einer verbeugt sich dabei“ (W4_FRIE_MAX_0090): verbeugen macht nur die Figur
+const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen"]
+const WACHE_KOPIE := [{pos = Vector2(900, 306), spiegeln = true, versatz = 2}]
+
+
+func _kopien_anwenden(raum: CQRaum) -> void:
+	var rid := raum.raum_id()
+	var zombie := C.get_character("Zombie") as CQFigur
+	if rid == "friedhof" and is_instance_valid(zombie):
+		var stehen := not Zustand.ist("W4_ZOMBIES_LIEGEN") and not _g("R5")
+		Spiel.figur_hier("Zombie", stehen)
+		CQFigurKopien.setzen(raum, zombie, ZOMBIE_KOPIEN if stehen else [], ZOMBIE_FOLGT)
+	var wache := C.get_character("Sicherheitsmann") as CQFigur
+	if rid == "empfang" and is_instance_valid(wache) and raum.has_character("Sicherheitsmann"):
+		if not raum.has_node("Props/Kopien_Sicherheitsmann"):
+			CQFigurKopien.setzen(raum, wache, WACHE_KOPIE, ["idle", "seitschritt"])
+
+
+## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): kurz ausblenden, der Haufen erscheint.
+func _zombies_fallen() -> void:
+	if Zustand.ist("W4_ZOMBIES_LIEGEN"):
+		return
+	var zombie := C.get_character("Zombie") as CQFigur
+	if is_instance_valid(zombie) and zombie.is_inside_tree() and not Spiel.testmodus:
+		var t := zombie.create_tween()
+		t.tween_property(zombie, "modulate:a", 0.0, 0.3)
+		await t.finished
+	Zustand.setze("W4_ZOMBIES_LIEGEN")
+	if is_instance_valid(R.current) and R.current.raum_id() == "friedhof":
+		_figuren_anwenden(R.current)
+	if is_instance_valid(zombie):
+		zombie.modulate.a = 1.0
 
 
 #endregion
@@ -1400,7 +1455,7 @@ func _taste(t: String, oid: String) -> bool:
 				and Zustand.ist("W4_CODE_EINGEGEBEN")
 				and not _g("R12b")
 			):
-				await _szene(["W4_EMPF_NAR_0200", "W4_EMPF_MAX_0210"])
+				await _wachen_einfrieren()
 				Zustand.loese("R12b")
 				Zustand.loese("R12")
 				return true
@@ -2224,6 +2279,8 @@ func _tanzflaeche() -> bool:
 	if gewonnen:
 		await _sag("W4_FRIE_ZOM_0250")
 	Spiel.minispiel_schliessen()
+	if gewonnen:
+		await _zombies_fallen()  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	if ohne:  # Prüffund 395: wie die Option „Rhythmus-Minispiel überspringen“
 		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
 		await _r5_geloest()
@@ -2246,6 +2303,7 @@ func _tanzflaeche() -> bool:
 
 
 func _r5_geloest() -> void:
+	await _zombies_fallen()
 	# R6-FA-16: „Das Gittertor schwingt auf.“ Das offene Tor blendet mit dem Satz über, statt nach
 	# dem Gespräch hart zu wechseln.
 	await _szene([_tor_blende, "W4_FRIE_NAR_0340", "W4_FRIE_MAX_0350"])
@@ -2268,6 +2326,24 @@ func benutzen_leuchtfliesen(_obj, _x) -> bool:
 
 func benutzen_zombie(_obj, _x) -> bool:
 	return await _tanzflaeche()
+
+
+## Pause am Aufzug (R6-W4-211): beide Wachen frieren ein (die Kopie folgt dem Bild der Figur), Max geht zwischen
+## ihnen hindurch zur Aufzugtür.
+func _wachen_einfrieren() -> void:
+	var wache := C.get_character("Sicherheitsmann") as CQFigur
+	var ap: AnimationPlayer = (
+		wache.get_node_or_null("AnimationPlayer") if is_instance_valid(wache) else null
+	)
+	if ap:
+		ap.pause()
+	var gang := func() -> void:
+		if is_instance_valid(C.player) and not Spiel.testmodus:
+			await C.player.walk_to(Vector2(864, 296))
+	gang.call()
+	await _szene(["W4_EMPF_NAR_0200", "W4_EMPF_MAX_0210"])
+	if ap and is_instance_valid(ap):
+		ap.play()
 
 
 func _zombies_zurueck() -> void:

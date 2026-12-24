@@ -113,6 +113,7 @@ sitcom_kueche:
     - {art: bild, bild: 'res://grafik/ambiente/w4_fonduetopf.png', bilder: 4, pos: [608, 214], fps: 6}   # W4-B18: Fondue-Topf blubbert
   vordergrund:
     lachkonserve: {bild: res://grafik/ambiente/w4_lachkonserve.png, pos: [60, 297]}   # W4-G10: Lachkonserven-Maschine, im Hintergrund nicht gemalt
+    applaus_kasten: {bild: 'res://grafik/ambiente/w4_applaus_kasten.png', rect: [592, 66, 97, 18], baseline: 90}   # R6-W4-121: Schrift „APPLAUS“ (englisch w4_applaus_kasten_en.png, tools/nacharbeit/applaus_kasten.py)
   marker:
     start: [575, 314]   # Stufe C 147: Kamera weiter rechts, Gesicht der rechten Figur im Bild (vorher 540, davor 640)
     von_gluecksrad: [540, 314]
@@ -139,7 +140,7 @@ sitcom_kueche:
     scherben_der_keksdose: {rect: [260, 276, 240, 36], gehe: [380, 306], nach: R3}
   props:
     fondue_kaese: {rect: [668, 198, 15, 12], gehe: [680, 300]}
-    bananenschale: {rect: [958, 221, 16, 11], gehe: [960, 306]}
+    bananenschale: {rect: [880, 293, 16, 11], gehe: [862, 306]}   # R6-W4-121: auf dem Boden vor dem Tisch, wie W4_SIT_MAX_0240 sagt
 savanne:
   ohne: [schlaeft_weiter, nach_0350, drehbuch_in_der_sitcom, drehbuch_im_comic_kanal]
   alias: {regenwolke_ueber_dem_schlagzeug: regenwolke, kiste_mit_krabbeltieren: kiste, drehbuch_beim_erzaehler: drehbuch}
@@ -205,6 +206,8 @@ friedhof:
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [98, 283], fps: 5, start: 0.3}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
+  vordergrund:
+    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [528, 303], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“ (PixelLab 24.12., Farben aus dem Zombie-Blatt)
   marker:
     start: [320, 330]
     von_spukhaus_keller: [320, 276]
@@ -244,9 +247,10 @@ spukhaus_keller:
     start: [195, 330]   # Prüffund 35: vor der Kellertreppe, Geist, Fernseher und Kassette frei
     von_friedhof: [470, 304]
     von_spukhaus_halle: [110, 288]
+  figur_skala: {geist: 1.1}   # R6-W4-226: Geist rund 90 px statt 60 (Max 141)
   figuren:
     sitcom_vater: [240, 300]
-    geist: [300, 250]
+    geist: [470, 262]   # R6-W4-226: größer, darum vor das abgedeckte Sofa statt vor den Fernseher
   hotspots:
     roehrenfernseher: {rect: [285, 160, 75, 55], gehe: [320, 290]}
     kassetten: {rect: [345, 228, 75, 50], gehe: [380, 300]}
@@ -259,7 +263,7 @@ spukhaus_keller:
     bananenschale_im_keller: {rect: [10, 300, 20, 16], gehe: [40, 320]}
   props:
     taste_stumm: {rect: [200, 298, 10, 10], gehe: [215, 316]}
-    bettlaken: {rect: [240, 258, 24, 16], gehe: [250, 300]}
+    bettlaken: {rect: [200, 148, 76, 78], gehe: [235, 300]}   # R6-W4-226: das Laken liegt über dem Sessel (W4_KELL_MAX_0380), kein eigenes Bild am Boden mehr
   ausgaenge:
     friedhof: {rect: [400, 262, 145, 50], gehe: [470, 304]}
     spukhaus_halle: {rect: [25, 30, 80, 180], gehe: [110, 288]}
@@ -378,6 +382,9 @@ werbespot_set:
   effekte:
     - {art: ausschnitt, rect: [618, 122, 72, 66], bewegung: brummen, pause: [0.3, 0.9], dauer: 0.25, sonst: R11c}   # W4-B34: der Magnet brummt (bis das Set leer ist)
     - {art: flackern, pos: [190, 128], r: [9, 7], farbe: "#ff3030"}   # 9.12.: rotes Aufnahmelicht an der Kamera
+    - {art: bild, bild: 'res://grafik/ambiente/w4_countdown.png', bilder: 10, pos: [880, 40], fps: 2, start: 0.0, sonst: R11b}   # R6-W4-206: Autoplay-Countdown zählt 5 bis 1 (tools/nacharbeit/countdown_ring.py)
+  vordergrund:
+    countdown_aus: {bild: 'res://grafik/ambiente/w4_countdown_aus.png', pos: [880, 40], schatten: false, nach: R11b}   # R6-W4-206: nach Stumm grau, bei 2 stehen geblieben (W4_WERB_NAR_0100_2)
   wechsel: [gluecksrad, sitcom_kueche, savanne, friedhof, kapitolis, empfang]
   marker:
     start: [535, 336]   # Stufe C 155: links zwischen Regiestuhl und Podest, Sessel frei
@@ -405,7 +412,7 @@ werbespot_set:
     plastikpalme: {rect: [1080, 80, 140, 250], gehe: [1080, 330]}
     klappe: {rect: [434, 270, 48, 54], gehe: [480, 330]}
     hintergrund: {rect: [260, 40, 280, 90], gehe: [400, 320]}
-    autoplay_countdown: {rect: [1180, 20, 60, 30], gehe: [1150, 330]}
+    autoplay_countdown: {rect: [862, 6, 36, 36], gehe: [880, 320]}   # R6-W4-206: auf dem gezeichneten Ring
   props:
     taste_sendersuchlauf: {rect: [634, 258, 10, 10], gehe: [640, 320]}
 empfang:
@@ -430,7 +437,7 @@ empfang:
     von_werbespot_set: [640, 330]
   figuren:
     empfangsdame: [470, 302]
-    sicherheitsmann: [860, 306]
+    sicherheitsmann: [826, 306]   # R6-W4-211: zwei Wachen am Aufzug (die zweite ist eine Kopie, welt_4.gd WACHE_KOPIE), Max geht zwischen ihnen durch
   hotspots:
     zahlenfeld_mit_code: {rect: [926, 180, 22, 30], gehe: [920, 300]}
     portraet: {rect: [582, 75, 112, 140], gehe: [630, 300]}

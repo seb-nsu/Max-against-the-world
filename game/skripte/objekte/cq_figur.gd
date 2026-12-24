@@ -666,6 +666,8 @@ func grafik_laden(variante := "") -> bool:
 				gang.loop_mode = Animation.LOOP_LINEAR
 				lib.add_animation("walk", gang)
 				break
+	var ruhe: Dictionary = anims.get("idle", {})
+	_ruhe_bilder = Vector2i(int(ruhe.get("von", 0)), int(ruhe.get("bilder", 0)))
 	var player: AnimationPlayer = get_node("AnimationPlayer")
 	if player.has_animation_library(""):
 		player.remove_animation_library("")
@@ -679,6 +681,14 @@ func grafik_laden(variante := "") -> bool:
 	_play_idle()
 	_stand_einrichten(id)
 	return true
+
+
+## Erstes Bild und Zahl der Bilder der Ruhe-Schleife im Blatt (für stumme Kopien, CQFigurKopien)
+var _ruhe_bilder := Vector2i.ZERO
+
+
+func ruhe_bilder() -> Vector2i:
+	return _ruhe_bilder
 
 
 func bauplan() -> Dictionary:

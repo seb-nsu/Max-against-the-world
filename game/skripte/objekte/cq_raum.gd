@@ -49,6 +49,20 @@ var _tiefe_ys: Array = []
 var _tiefe_ys_da := false
 
 
+## Größe einer Figur mit dem Fußpunkt auf Höhe y (wie tiefe_anwenden; für Bilder, die keine Figuren sind)
+func skala_bei(y: float) -> float:
+	var vorn := float(bauplan().get("skala", 1.0))
+	var ys: Array = bauplan().get("laufbereich", []).map(func(p): return float(p[1]))
+	if not tiefe_aktiv() or ys.is_empty():
+		return vorn
+	var oben := float(bauplan().tiefe) * vorn
+	var y0 := float(bauplan().get("tiefe_oben_y", ys.min()))
+	var y1: float = ys.max()
+	if y1 <= y0:
+		return vorn
+	return lerpf(oben, vorn, clampf((y - y0) / (y1 - y0), 0.0, 1.0))
+
+
 func tiefe_anwenden() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -297,6 +311,40 @@ func _hat_animation(c: Node, name: String) -> bool:
 	return player != null and player.has_animation(name)
 
 
+## Klicks auf den Boden, die die Regeln abfangen (Fable-Review R6-W4-206: Im Werbespot-Set steht Max bis zum
+## Stummschalten still, „Ich kann mich nicht bewegen, wegen dem Countdown“). Regel „boden_gesperrt“ gibt die
+## Zeile zurück (oder nichts). Klicks auf Objekte und Gegenstände laufen weiter wie sonst.
+var _boden_zeile_laeuft := false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not Engine.is_editor_hint() and _boden_gesperrt(event):
+		get_viewport().set_input_as_handled()
+		return
+	super(event)
+
+
+func _boden_gesperrt(event: InputEvent) -> bool:
+	if (
+		PopochiuUtils.get_click_button_index(event) != MOUSE_BUTTON_LEFT
+		or PopochiuUtils.e.hovered
+		or PopochiuUtils.i.active
+	):
+		return false
+	var zeile = Spiel.regel_wert("boden_gesperrt", self)
+	if not zeile is String or String(zeile).is_empty():
+		return false
+	if not _boden_zeile_laeuft and not Spielstand.beschaeftigt():
+		_boden_sagen(String(zeile))
+	return true
+
+
+func _boden_sagen(zeile: String) -> void:
+	_boden_zeile_laeuft = true
+	await Spiel.sagen(zeile.split("_")[2], zeile)
+	_boden_zeile_laeuft = false
+
+
 func _on_room_entered() -> void:
 	# Der Raum bestimmt den Abschnitt, außer er gehört auch zum aktuellen (Dachboden im
 	# Zwischenspiel: Bauplan aus dem Prolog, Welt-Tabelle „finale“).
@@ -439,7 +487,7 @@ func vordergrund_setzen() -> void:
 			continue
 		var sp := Sprite2D.new()
 		sp.name = knoten
-		sp.texture = load(t.bild)
+		sp.texture = load(bild_in_sprache(t.bild))
 		sp.centered = false
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		if t.has("pos"):
@@ -472,6 +520,16 @@ func vordergrund_setzen() -> void:
 		if t.has("nach") or t.has("vor"):
 			_bedingte_teile.append([sp, t.get("nach", ""), t.get("vor", "")])
 	_bedingte_anpassen()
+
+
+## Bilder mit Schrift gibt es auch englisch (<name>_en.png, etwa der Applaus-Kasten der Sitcom, R6-W4-121); wie
+## bei den Nahansichten (oberflaeche/nahansicht.gd).
+static func bild_in_sprache(pfad: String) -> String:
+	if TranslationServer.get_locale().begins_with("en") and pfad.ends_with(".png"):
+		var en := pfad.trim_suffix(".png") + "_en.png"
+		if ResourceLoader.exists(en):
+			return en
+	return pfad
 
 
 ## Parallax-Vordergrund (10.12.2026, tools/parallax_ebenen.py): Layout „ebenen: [{bild, pos: [x, y], faktor,
