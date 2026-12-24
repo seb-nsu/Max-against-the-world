@@ -132,6 +132,126 @@ func _steht() -> bool:
 	)
 
 
+## Fable-Review 23.12.2026: Viele Gesten beginnen im Sitz (erstes Bild wie „idle“). Steht Pixel
+## gerade, setzt er sich vorher hin („aufstehen“ rückwärts) und steht danach wieder auf, statt in
+## den Sitz und zurück zu springen. Gesten, die im Stehen beginnen, laufen unverändert.
+const HINSETZEN := "hinsetzen"
+## Anteil abweichender Bildpunkte, bis zu dem ein Bild als Sitzbild gilt (Drehbuch im Maul: 6 %)
+const SITZ_TOLERANZ := 0.1
+var _sitz_cache := {}
+var _bogen_bild: Image
+
+
+func _geste_spielen(
+	anim: String, sekunden: float, warten: bool, danach: String, ab_bild := -1, bis_bild := -1
+) -> void:
+	if (
+		anim in ["aufstehen", HINSETZEN, "idle"]
+		or ab_bild >= 0
+		or gesten_aus()
+		or not is_inside_tree()
+		or not _echte_grafik
+		or not hat_animation(anim)
+		or not hat_animation("aufstehen")
+		or not _steht()
+		or not _sitzbild(anim, false)
+	):
+		await super._geste_spielen(anim, sekunden, warten, danach, ab_bild, bis_bild)
+		return
+	if warten:
+		await _geste_im_sitz(anim, sekunden, danach, bis_bild)
+	else:
+		_geste_im_sitz(anim, sekunden, danach, bis_bild)
+
+
+func _geste_im_sitz(anim: String, sekunden: float, danach: String, bis_bild: int) -> void:
+	_hinsetzen_anlegen()
+	var nr := _geste_nr + 1
+	await super._geste_spielen(HINSETZEN, -1.0, true, "")
+	if _geste_nr != nr or is_moving or not is_inside_tree():
+		return  # unterbrochen (neue Geste, Losgehen)
+	await super._geste_spielen(anim, sekunden, true, danach, -1, bis_bild)
+	if _geste_nr != nr + 1 or is_moving or danach == GESTE_HALTEN or not is_inside_tree():
+		return
+	if _steht() and _sitzbild(anim, true):
+		super._geste_spielen("aufstehen", -1.0, false, "")  # nicht abwarten: der nächste Satz läuft schon
+
+
+## „hinsetzen“ = Bilder von „aufstehen“ rückwärts, jedes einmal (zügig, Pixel setzt sich nur).
+func _hinsetzen_anlegen() -> void:
+	if hat_animation(HINSETZEN):
+		return
+	var ap := get_node("AnimationPlayer") as AnimationPlayer
+	var auf := ap.get_animation("aufstehen")
+	var bilder: Array[int] = []
+	for k in auf.track_get_key_count(0):
+		var b := int(auf.track_get_key_value(0, k))
+		if not b in bilder:
+			bilder.append(b)
+	bilder.reverse()
+	# Ohne die Streck-Bilder der Mitte (rückwärts gelesen wirkt Strecken vor einer Geste merkwürdig):
+	# Stand, Stand mit gesenktem Schwanz, Sitz
+	if bilder.size() > 3:
+		bilder = [bilder[0], bilder[1], bilder[bilder.size() - 1]]
+	var schritt := 0.12
+	var anim := Animation.new()
+	var spur := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(spur, "Sprite2D:frame")
+	anim.value_track_set_update_mode(spur, Animation.UPDATE_DISCRETE)
+	for i in bilder.size():
+		anim.track_insert_key(spur, i * schritt, bilder[i])
+	anim.length = bilder.size() * schritt
+	anim.loop_mode = Animation.LOOP_NONE
+	ap.get_animation_library("").add_animation(HINSETZEN, anim)
+
+
+## Zeigt das erste (oder letzte) Bild der Bewegung Pixel im Sitz wie das erste Bild von „idle“?
+func _sitzbild(anim: String, letztes: bool) -> bool:
+	var schluessel := "%s:%s" % [anim, letztes]
+	if _sitz_cache.has(schluessel):
+		return _sitz_cache[schluessel]
+	var ergebnis := false
+	var ap := get_node("AnimationPlayer") as AnimationPlayer
+	var sprite := get_node("Sprite2D") as Sprite2D
+	if ap.has_animation("idle") and sprite.texture != null:
+		if _bogen_bild == null:
+			_bogen_bild = sprite.texture.get_image()
+			if _bogen_bild != null and _bogen_bild.is_compressed():
+				_bogen_bild.decompress()
+			if _bogen_bild != null and _bogen_bild.get_format() != Image.FORMAT_RGBA8:
+				_bogen_bild.convert(Image.FORMAT_RGBA8)
+		var a := ap.get_animation(anim)
+		var n := a.track_get_key_count(0)
+		if _bogen_bild != null and n > 0:
+			var bild := int(a.track_get_key_value(0, n - 1 if letztes else 0))
+			var sitz := int(ap.get_animation("idle").track_get_key_value(0, 0))
+			ergebnis = _bild_abweichung(bild, sitz, sprite) <= SITZ_TOLERANZ
+	_sitz_cache[schluessel] = ergebnis
+	return ergebnis
+
+
+func _bild_abweichung(a: int, b: int, sprite: Sprite2D) -> float:
+	var w := _bogen_bild.get_width() / sprite.hframes
+	var h := _bogen_bild.get_height() / sprite.vframes
+	var ra := Rect2i((a % sprite.hframes) * w, (a / sprite.hframes) * h, w, h)
+	var rb := Rect2i((b % sprite.hframes) * w, (b / sprite.hframes) * h, w, h)
+	var da := _bogen_bild.get_region(ra).get_data()
+	var db := _bogen_bild.get_region(rb).get_data()
+	var anders := 0
+	var deckend := 0
+	for i in range(0, mini(da.size(), db.size()), 4):
+		if db[i + 3] > 0:
+			deckend += 1
+		if (
+			da[i] != db[i]
+			or da[i + 1] != db[i + 1]
+			or da[i + 2] != db[i + 2]
+			or da[i + 3] != db[i + 3]
+		):
+			anders += 1
+	return float(anders) / maxf(1.0, float(deckend))
+
+
 ## Vor P1 schläft Pixel: Benutzen (0220), nach zwei Versuchen kommentiert Opa (0230).
 ## Nach P1 startet Linksklick das Gespräch.
 func _on_click() -> void:
