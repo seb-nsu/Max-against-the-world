@@ -215,6 +215,7 @@ def _pixellab(name, an, folge, ms, mindest=8, duenne_weg=False, klein=0, strichf
 
 
 STAB_UMRISS, STAB_HOLZ = (24, 20, 37), (184, 111, 80)
+STAB_RAND = 20   # Fährmann staken: so viel breiter wird die Zelle je Seite
 DEBUG = False
 STAB_FARBEN = [(62, 39, 49), (24, 20, 37), (184, 111, 80), (133, 87, 73), (100, 67, 63), (67, 64, 73), (97, 96, 100),
                (121, 74, 62)]
@@ -395,6 +396,29 @@ def _einbauen(name, an, nummern, folge=None, ms=100, magenta=True, farben=None, 
     _ersetzen(bogen(fid), an, bilder, folge, ms)
 
 
+def _zirkel_reste_weg(c):
+    """Animationsprüfung 24.12. (Archimedes zirkel 12–16): Sobald der Zirkel vom Boden abhebt, hingen unter dem
+    Schenkel abgerissene Strichstücke bis zum Boden und rechts neben den Füßen schwebten Reste der Bodenlinie. Dünne
+    Stücke (nicht im 3×3-geöffneten Körper) rechts von x 90 zählen ab 25 px als Zirkelschenkel; was ganz unterhalb
+    des tiefsten Schenkels liegt, fällt weg."""
+    a = c[..., 3] > 0
+    k = ndimage.binary_opening(a, np.ones((3, 3)))
+    lab, n = ndimage.label(k)
+    koerper = lab == 1 + int(np.argmax(ndimage.sum(k, lab, range(1, n + 1))))
+    duenn = a & ~ndimage.binary_dilation(koerper)
+    lab, n = ndimage.label(duenn, np.ones((3, 3)))
+    teile = [(sl, int((lab[sl] == j).sum()), j) for j, sl in enumerate(ndimage.find_objects(lab), 1)]
+    schenkel = [sl[0].stop for sl, gr, _ in teile if gr >= 25 and sl[1].start >= 90 and sl[0].stop < c.shape[0] - 20]
+    if not schenkel:
+        return c
+    unten = max(schenkel)
+    c = c.copy()
+    for sl, gr, j in teile:
+        if sl[0].start >= unten and sl[1].start >= 90:
+            c[sl][lab[sl] == j] = 0
+    return c
+
+
 def nr_94034():
     """34 archimedes zirkel: vorher 4 Posen, das Bücken ruckte. GIF: bückt sich (0–9), setzt den Zirkel auf und zieht
     den Kreis (10–29); danach richtet er sich über dieselben Bilder rückwärts wieder auf."""
@@ -402,7 +426,9 @@ def nr_94034():
         # Sebastian 22.12. „prüfe, ob das korrekt ist“: wie in den alten Posen bückt er sich, setzt den Zirkel auf den
         # Boden, zieht einen Kreis (der Strich bleibt stehen), richtet sich mit erhobenem Finger auf (gehalten) und
         # geht zurück in den Stand. Vier Abschnitte Weg C zwischen den alten Posen, Kreisstrich darf nicht weg.
-        return _pixellab("archimedes_zirkel", "zirkel", list(range(17)) + [16, 16, 16, 17, 18], 140, mindest=3)
+        roh = _bilder("archimedes_zirkel", None, 3, pixellab=True)
+        bilder = [_zirkel_reste_weg(c) if 12 <= i <= 16 else c for i, c in enumerate(roh)]
+        return _ersetzen(bogen("archimedes"), "zirkel", bilder, list(range(17)) + [16, 16, 16, 17, 18], 140)
     _einbauen("archimedes_zirkel", "zirkel", range(30), list(range(30)) + list(range(12, -1, -1)))
 
 
@@ -462,6 +488,109 @@ def nr_94036():
     _ersetzen(b, "seitschritt", bilder)
 
 
+WP_GRAU, WP_UMRISS = (130, 131, 134), [(13, 14, 14), (5, 4, 9)]
+WP_SCHILD, WP_STERN = (175, 135, 109), (92, 58, 38)
+
+
+def _wp_megafon(st):
+    """Megafon im Stand: größtes Stück aus Grau und Megafon-Umriss links vom Gesicht (x < 182, Zeilen 50–129)."""
+    g = (st[..., :3] == WP_GRAU).all(-1)
+    m = g.copy()
+    for f in WP_UMRISS:
+        m |= (st[..., :3] == f).all(-1)
+    m[:, 182:] = False
+    m[:50] = False
+    m[130:] = False
+    lab, _ = ndimage.label(m, np.ones((3, 3)))
+    ids = set(lab[g & m].ravel()) - {0}
+    return lab == max(ids, key=lambda i: (lab == i).sum()), g
+
+
+def _megafon_flicken(c, st):
+    """Animationsprüfung 24.12. (A): PixelLab ließ die grauen Teile des Megafons (Trichterrand, Griffstück)
+    durchsichtig, die Löcher wechselten von Bild zu Bild. Das Megafon des Stands wird am Megafon-Umriss ausgerichtet
+    (Verschiebung bis ±12 px mit den meisten Treffern) und füllt nur leere Pixel; danach schließen eingeschlossene
+    Löcher im Megafon-Kasten, die überwiegend an Grau oder Megafon-Umriss grenzen, mit dem Grau des Stands."""
+    tm, tg = _wp_megafon(st)
+    um = np.zeros(c.shape[:2], bool)
+    for f in WP_UMRISS:
+        um |= (c[..., :3] == f).all(-1)
+    um[:, 182:] = False
+    ys, xs = np.nonzero(tm & ~tg)
+    h, w = um.shape
+    best, dx, dy = -1, 0, 0
+    for yy in range(-12, 13):
+        for xx in range(-12, 13):
+            y2, x2 = ys + yy, xs + xx
+            ok = (y2 >= 0) & (y2 < h) & (x2 >= 0) & (x2 < w)
+            n = int(um[y2[ok], x2[ok]].sum())
+            if n > best:
+                best, dx, dy = n, xx, yy
+    c = c.copy()
+    ys, xs = np.nonzero(tm)
+    for y, x in zip(ys, xs):
+        if 0 <= y + dy < h and 0 <= x + dx < w and c[y + dy, x + dx, 3] == 0:
+            c[y + dy, x + dx] = st[y, x]
+    a = c[..., 3] > 0
+    g = (c[..., :3] == WP_GRAU).all(-1) & a
+    gy, gx = np.nonzero(g)
+    x0, x1, y0, y1 = gx.min() - 4, gx.max() + 4, gy.min() - 4, gy.max() + 4
+    zu = ndimage.binary_closing(np.pad(a, 4), np.ones((3, 3)))[4:-4, 4:-4]
+    lab, n = ndimage.label(ndimage.binary_fill_holes(zu) & ~a)
+    rand = g | (um & a)
+    for k in range(1, n + 1):
+        t = lab == k
+        ty, tx = np.nonzero(t)
+        if tx.min() < x0 or tx.max() > x1 or ty.min() < y0 or ty.max() > y1:
+            continue
+        r = ndimage.binary_dilation(t) & a & ~t
+        if (r & rand).sum() >= 2 and (r & rand).sum() >= 0.4 * r.sum():
+            c[t, :3], c[t, 3] = WP_GRAU, 255
+    return c
+
+
+def _lose_weg(c, groesse=40):
+    """Kleine Stücke ohne Verbindung zur Figur weg (loser Bogen neben der Nase, Animationsprüfung 24.12.)."""
+    lab, n = ndimage.label(c[..., 3] > 0, np.ones((3, 3)))
+    if n < 2:
+        return c
+    c = c.copy()
+    groessen = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    for k, gr in enumerate(groessen, 1):
+        if gr < groesse:
+            c[lab == k] = 0
+    return c
+
+
+def _stern_aus_stand(c, st):
+    """Stern im Schild wie im Stand: alter (zerlaufener) Stern wird Schildfarbe, der Stern des Stands sitzt an
+    derselben Stelle relativ zur Mitte der Schildfläche."""
+    def schild(x):
+        m = (x[..., :3] == WP_SCHILD).all(-1) & (x[..., 3] > 0)
+        m[:, :190] = False
+        lab, n = ndimage.label(m)
+        if not n:
+            return None
+        return lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))
+    ss, sc = schild(st), schild(c)
+    if ss is None or sc is None:
+        return c
+    zu_s = ndimage.binary_fill_holes(ss)
+    stern = zu_s & (st[..., :3] == WP_STERN).all(-1)
+    ms = np.array(ndimage.center_of_mass(zu_s))
+    zu_c = ndimage.binary_fill_holes(sc)
+    mc = np.array(ndimage.center_of_mass(zu_c))
+    d = np.round(mc - ms).astype(int)
+    c = c.copy()
+    innen = zu_c & ~sc & ((c[..., :3] == WP_STERN).all(-1) | (c[..., :3] == (72, 77, 107)).all(-1))
+    c[innen, :3] = WP_SCHILD
+    for y, x in zip(*np.nonzero(stern)):
+        y2, x2 = y + d[0], x + d[1]
+        if 0 <= y2 < c.shape[0] and 0 <= x2 < c.shape[1] and zu_c[y2, x2]:
+            c[y2, x2] = st[y, x]
+    return c
+
+
 def nr_94037():
     """37 dr_werbepause handy_nehmen: vorher 3 Posen. GIF (gespiegelt): Schild unter den Arm, Handy aus der Tasche,
     draufschauen, überrascht zurück. Bilder 13–17 sind im GIF verwischt (zwei Posen übereinander) und fehlen. Am Ende
@@ -469,7 +598,11 @@ def nr_94037():
     if "werbepause_handy" in PIXELLAB:   # Schild unter den Arm, Handy hoch; zurück über dieselben Bilder
         # Bild 0 ist der Stand (Fable-Review R6-PR-107: vorher fehlte er an Anfang und Ende)
         vor = list(range(9))
-        return _pixellab("werbepause_handy", "handy_nehmen", vor + [8] * 5 + list(range(7, -1, -1)), 110)
+        roh = _bilder("werbepause_handy", None, 8, pixellab=True)
+        b = bogen("dr_werbepause")
+        st = b.get("idle", 0)
+        bilder = [_megafon_flicken(c, st) for c in roh]
+        return _ersetzen(b, "handy_nehmen", bilder, vor + [8] * 5 + list(range(7, -1, -1)), 110)
     nummern = list(range(13)) + list(range(18, 30))
     vor = list(range(len(nummern)))
     _einbauen("werbepause_handy", "handy_nehmen", nummern, vor + [vor[-1]] * 5 + list(range(12, -1, -1)),
@@ -482,7 +615,14 @@ def nr_94038():
     if "werbepause_gestank" in PIXELLAB:
         # Weg C vom Stand bis zum neuen Rennen-Bild 0 (Gänge P6, PR 153; Sebastian 22.12.: alter Renngang stockte,
         # Schuhe abgeschnitten): schnuppert, ekelt sich, Kopf zurück, läuft los; Megafon und Schild bleiben.
-        return _pixellab("werbepause_gestank", "gestank_flucht", [0, 1, 1, 2, 3, 3, 4, 5, 6], 110)
+        # Animationsprüfung 24.12.: Megafon-Löcher zu, loser Bogen neben der Nase (Bild 0) weg, in den gedrehten
+        # Schildbildern 2–4 Stern wie im Stand.
+        roh = _bilder("werbepause_gestank", None, 8, pixellab=True)
+        b = bogen("dr_werbepause")
+        st = b.get("idle", 0)
+        bilder = [_lose_weg(_megafon_flicken(c, st)) for c in roh]
+        bilder = [_stern_aus_stand(c, st) if i in (2, 3, 4) else c for i, c in enumerate(bilder)]
+        return _ersetzen(b, "gestank_flucht", bilder, [0, 1, 1, 2, 3, 3, 4, 5, 6], 110)
     _einbauen("werbepause_gestank", "gestank_flucht", range(22), klaeren=True)
 
 
@@ -494,6 +634,58 @@ def nr_94039():
     _einbauen("erzaehler_drehbuch", "drehbuch_zurueck", range(2, 30))
 
 
+def _stabmaske(c):
+    """Stakenpixel rechts vom Körper (Stakenfarben, die ein 6×6-Öffnen nicht überstehen)."""
+    a = c[..., 3] > 0
+    koerper = ndimage.binary_opening(a, np.ones((6, 6)))
+    farbe = np.zeros(a.shape, bool)
+    for f in STAB_FARBEN:
+        farbe |= (c[..., :3] == f).all(-1)
+    s = farbe & ~koerper
+    s[:, :int(np.nonzero(koerper)[1].mean()) + 10] = False
+    return s
+
+
+def _stab_laenge(c):
+    s = _stabmaske(c)
+    ys, xs = np.nonzero(s)
+    m = np.polyfit(ys, xs, 1)[0]
+    return (ys.max() - ys.min()) * np.sqrt(1 + m * m)
+
+
+def _stab_spitze(c, laenge, rand):
+    """Animationsprüfung 24.12. (Fährmann staken 5–7): PixelLab schnitt die Stakenspitze an seinem rechten Rand
+    (Spalte rand - 1) ab. Die Stake ist gerade: oberhalb der letzten vollständigen Zeile wird deren Querschnitt
+    entlang der Stakengeraden (aus den 40 Zeilen darunter) bis zur Länge der Stake in den ungeschnittenen Bildern
+    weitergezeichnet, die letzten zwei Zeilen schmal als Spitze."""
+    s = _stabmaske(c)
+    rand_zeilen = np.nonzero(s[:, rand - 1])[0]
+    if not len(rand_zeilen):
+        return c
+    r0 = int(rand_zeilen.max()) + 2
+    ys, xs = np.nonzero(s)
+    unten = int(ys.max())
+    nah = (ys >= r0) & (ys < r0 + 40)
+    m, b0 = np.polyfit(ys[nah], xs[nah], 1)
+    m_ganz = np.polyfit(ys, xs, 1)[0]
+    oben = int(round(unten - laenge / np.sqrt(1 + m_ganz * m_ganz)))
+    xm0 = m * r0 + b0
+    profil = [(dx, c[r0, x].copy()) for x in range(int(xm0) - 3, int(xm0) + 4)
+              for dx in [x - xm0] if 0 <= x < c.shape[1] and s[r0, x]]
+    if not profil:
+        return c
+    c = c.copy()
+    h, w = s.shape
+    for y in range(max(0, oben), r0):
+        xm = m * y + b0
+        teil = profil if y > oben + 1 else [p for p in profil if abs(p[0]) <= (1 if y == oben + 1 else 0.6)]
+        for dx, f in teil:
+            x = int(round(xm + dx))
+            if 0 <= x < w and (c[y, x, 3] == 0 or s[y, x]):
+                c[y, x] = f if y > oben + 1 else (*STAB_UMRISS, 255)
+    return c
+
+
 def nr_94040():
     """40 faehrmann staken: vorher 3 Posen, großer Weg. GIF: setzt die Stange schräg an, stemmt sich dagegen und
     richtet sich wieder auf (alle 30 Bilder). Der Kittel kam im GIF in der Bogenpalette braun statt orange heraus (der
@@ -502,7 +694,17 @@ def nr_94040():
         # Fable-Review 23.12. (R6-PR-105): der Skelett-Lauf hatte ab Bild 3 einen anderen Strich (braune Kontur,
         # kurzer Bart, flacher Hut). Neu per Weg C vom Stand zur main-Pose „stemmen“ (Zelle 34) und zurück; beide
         # Enden sind gemalte Bilder, der Strich bleibt wie im Stand, die Stange gerade.
-        return _pixellab("faehrmann_staken", "staken", list(range(9)) + [8] * 6 + list(range(9, 17)), 120)
+        # Animationsprüfung 24.12. (B, Sebastian: Fassung aus 151 bleibt): Spitze in 5–8 rechts abgeschnitten.
+        # Zelle 40 px breiter, Spitze bis zur Stakenlänge der ungeschnittenen Bilder 4 und 9 weitergezeichnet.
+        roh = _bilder("faehrmann_staken", None, 8, pixellab=True)
+        b = bogen("faehrmann")
+        breiter(b, b.W + 2 * STAB_RAND)
+        _umbrechen(b)
+        roh = [np.pad(c, ((0, 0), (STAB_RAND, STAB_RAND), (0, 0))) for c in roh]
+        rand = STAB_RAND + roh[0].shape[1] - 2 * STAB_RAND
+        laenge = (_stab_laenge(roh[4]) + _stab_laenge(roh[9])) / 2
+        bilder = [_stab_spitze(c, laenge, rand) for c in roh]
+        return _ersetzen(b, "staken", bilder, list(range(9)) + [8] * 6 + list(range(9, 17)), 120)
     _einbauen("faehrmann_staken", "staken", range(30), farben=FAEHRMANN_FARBEN)
 
 
@@ -517,6 +719,62 @@ def nr_94041():
     _einbauen("geist_fliehen", "fliehen", range(25))
 
 
+def _gerd_lila(c):
+    m = np.zeros(c.shape[:2], bool)
+    for f in GERD_LILA:
+        m |= (c[..., :3] == f).all(-1)
+    return m & (c[..., 3] > 0)
+
+
+def _gerd_ruecken(c, pal, xmax=80):
+    """Animationsprüfung 24.12. (Gerd rad_drehen 3, 4): Farbreste am Rücken. Randpixel links der Mitte in Farben,
+    die der Stand nicht hat, und abstehende Pixel fallen weg (bis zu sechs Schichten)."""
+    c = c.copy()
+    for _ in range(6):
+        a = c[..., 3] > 0
+        rand = a & ndimage.binary_dilation(~a)
+        rgb = c[..., :3].astype(np.int32)
+        code = (rgb[..., 0] << 16) | (rgb[..., 1] << 8) | rgb[..., 2]
+        nachbarn = ndimage.convolve(a.astype(np.uint8), np.ones((3, 3), np.uint8), mode="constant") - a
+        weg = rand & (~np.isin(code, pal) | (nachbarn <= 2))   # fremde Farbe oder abstehende Pixel
+        weg[:, xmax:] = False
+        if not weg.any():
+            break
+        c[weg] = 0
+    return c
+
+
+def _gerd_aermel_ende(c, y1=50, x0=100):
+    m = _gerd_lila(c)
+    m[y1:] = False
+    m[:, :x0] = False
+    ys, xs = np.nonzero(m)
+    k = int(np.argmax(xs - 0.3 * ys))
+    return int(ys[k]), int(xs[k])
+
+
+def _gerd_hand_tausch(c, q, y1=50, x0=100):
+    """Animationsprüfung 24.12. (Gerd rad_drehen 2): die Hand zerfiel zu einem dünnen Haken. Die Faust aus dem
+    nächsten Bild sitzt am Ärmelende (vorderstes Lila oben rechts) des Bildes."""
+    (y2, x2), (y3, x3) = _gerd_aermel_ende(c, y1, x0), _gerd_aermel_ende(q, y1, x0)
+    c = c.copy()
+    h, w = c.shape[:2]
+    zone = np.zeros((h, w), bool)
+    zone[:y1, x0:] = True
+    alt = zone & (c[..., 3] > 0) & ~_gerd_lila(c)
+    alt[:, :x2 - 1] = False
+    alt[y2 + 3:] = False
+    c[alt] = 0
+    faust = zone & (q[..., 3] > 0) & ~_gerd_lila(q)
+    faust[:, :x3 - 1] = False
+    faust[y3 + 3:] = False
+    for y, x in zip(*np.nonzero(faust)):
+        yy, xx = y + y2 - y3, x + x2 - x3
+        if 0 <= yy < h and 0 <= xx < w and c[yy, xx, 3] == 0:
+            c[yy, xx] = q[y, x]
+    return c
+
+
 def nr_94042():
     """42 gerd_glueck rad_drehen: vorher 3 Posen, großer Armweg. GIF: greift das Rad über Kopf, reißt es mit einem
     Ausfallschritt herunter und stellt sich wieder hin (alle 30 Bilder)."""
@@ -524,7 +782,15 @@ def nr_94042():
         # Fable-Review 23.12. (R6-PR-109): las sich als Winken. Neu per Weg C (Stand → Stand): Faust packt den Griff
         # und reißt ihn herunter. PixelLab malte das Rad mit; die Quelle nimmt es heraus (Radfarben und deren
         # Umriss, Reste ohne Verbindung zur Figur) und hängt das Preisschild aus dem Stand an die Mikrofonhand.
-        return _pixellab("gerd_rad", "rad_drehen", [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], 120)
+        # Animationsprüfung 24.12. (B): Faust in Bild 2 aus Bild 3, Farbreste am Rücken weg.
+        roh = _bilder("gerd_rad", None, 8, pixellab=True)
+        b = bogen("gerd_glueck")
+        st = b.get("idle", 0).astype(np.int32)
+        a = st[..., 3] > 0
+        pal = np.unique((st[..., 0][a] << 16) | (st[..., 1][a] << 8) | st[..., 2][a])
+        roh[2] = _gerd_hand_tausch(roh[2], roh[3])
+        bilder = [_gerd_ruecken(c, pal) for c in roh]
+        return _ersetzen(b, "rad_drehen", bilder, [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], 120)
     _einbauen("gerd_rad", "rad_drehen", range(30), magenta=False, klaeren=True)   # Gerds Sakko ist lila
 
 
