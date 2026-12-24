@@ -1,0 +1,63 @@
+Autospeicher in Welt 4: Raumwechsel und Speichermeldungen (aus verlauf.txt, Plätze 14 bis 16 = Autospeicher, 13 = F6, 1 bis 12 = von Hand)
+
+== Lauf w4a-1 (erster Prüfer, ganzer Weg Dachboden bis R9) ==
+[   90.4] GESPEICHERT Platz 15
+[  224.4] RAUM dachboden (vorher -)
+[  292.1] RAUM treppenhaus (vorher dachboden)
+[  293.3] GESPEICHERT Platz 16
+[  382.3] RAUM dachboden (vorher treppenhaus)
+[  383.6] GESPEICHERT Platz 14
+[  537.6] GESPEICHERT Platz 15
+[  600.7] RAUM testbild (vorher dachboden)
+[ 1562.5] RAUM gluecksrad (vorher testbild)
+[ 2059.2] GESPEICHERT Platz 1
+[ 3134.8] RAUM testbild (vorher gluecksrad)
+[ 3136.0] GESPEICHERT Platz 16
+[ 3233.4] RAUM rauschen (vorher testbild)
+[ 3727.6] RAUM testbild (vorher rauschen)
+[ 3762.5] RAUM rauschen (vorher testbild)
+[ 3821.6] RAUM testbild (vorher rauschen)
+[ 3956.1] RAUM sitcom_kueche (vorher testbild)
+[ 4654.9] RAUM sitcom_kueche (vorher -)
+[   23.0] RAUM sitcom_kueche (vorher -)
+[  352.5] RAUM testbild (vorher -)
+[  451.7] RAUM gluecksrad (vorher testbild)
+[  576.9] RAUM testbild (vorher gluecksrad)
+[  578.3] GESPEICHERT Platz 14
+[  603.0] RAUM rauschen (vorher testbild)
+[  648.3] RAUM rauschen (vorher -)
+[  688.2] RAUM gluecksrad (vorher -)
+[  856.4] RAUM gluecksrad (vorher -)
+[  889.4] RAUM sitcom_kueche (vorher gluecksrad)
+[ 1093.6] RAUM sitcom_kueche (vorher -)
+[ 1920.5] RAUM savanne (vorher sitcom_kueche)
+[ 2319.7] RAUM sitcom_kueche (vorher savanne)
+[ 2519.8] GESPEICHERT Platz 13
+[ 2534.0] RAUM sitcom_kueche (vorher -)
+[ 2841.9] RAUM gluecksrad (vorher sitcom_kueche)
+[ 2927.6] RAUM savanne (vorher gluecksrad)
+[ 6362.6] RAUM sitcom_kueche (vorher savanne)
+[ 6461.3] RAUM savanne (vorher sitcom_kueche)
+[ 6927.9] RAUM friedhof (vorher savanne)
+[ 7899.7] GESPEICHERT Platz 13
+[ 8418.7] RAUM werbespot_set (vorher friedhof)
+[ 8611.3] RAUM gluecksrad (vorher werbespot_set)
+[ 9143.0] GESPEICHERT Platz 13
+[ 9256.1] RAUM gluecksrad (vorher -)
+
+== Lauf w4a-2, Probe: sauberer Stand nach R2, Umschalten Küche, Savanne, Zeitschrift Friedhof, fs stop, fs start, Fortsetzen ==
+5830:[ 3110.0] GESPEICHERT Platz 16
+6699:[ 4529.7] GESPEICHERT Platz 14
+[  257.3] GELADEN Platz 12
+[  261.2] RAUM gluecksrad (vorher -)
+[  289.3] RAUM sitcom_kueche (vorher gluecksrad)
+[  312.8] RAUM savanne (vorher sitcom_kueche)
+[  359.4] RAUM friedhof (vorher savanne)
+> knopf "1   Fortsetzen"
+KLICK Knopf „1   Fortsetzen“ bei (481,134)
+[    2.8] RAUM wohnzimmer (vorher -)
+[    4.0] GELADEN Platz 14
+[    6.1] RAUM dachboden (vorher wohnzimmer)
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 6.5 s
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: - | Dauer 4.8 s
+LAGE frei | Raum dachboden | Max (395,257) Skala 0.86 | Kamera x=0 | Hand: -
