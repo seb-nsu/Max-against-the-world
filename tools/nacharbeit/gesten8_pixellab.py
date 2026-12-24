@@ -72,6 +72,10 @@ AUSSCHNITT = {
 }
 NUR_BILDER = {("faehrmann", "bart_kratzen", 0, 1): 5,   # danach Funken
               ("faehrmann", "muenze", 1, 3): 6}         # Bild 7 färbte den Bart gelb
+# Feste Auswahl aus den Rohbildern als (Quelle, Index ab 0); Quelle "" = pl8_..._<ab>.png, "b" = pl8_..._<ab>b.png.
+# Aufkleber 24.12.: Megafon senken aus dem zweiten Lauf (jetzt ..._01b), Schild Schritt für Schritt senken aus dem
+# dritten Lauf (..._01). Im dritten Lauf war das Megafon in Bild 0 zerrissen und in Bild 3, 4 doppelt.
+WAHL = {("dr_werbepause", "aufkleber_polieren", 0, 1): [("b", 0), ("b", 1), ("", 1), ("", 2), ("", 5), ("", 6)]}
 # Folgen vor P8 als (Pose, Schritte), damit das Skript wiederholbar bleibt
 ALTE_FOLGE = {
     ("deckert", "stempeln"): [(0, 3), (1, 2), (2, 3), (1, 4), (0, 4)],
@@ -190,10 +194,17 @@ def auf_palette(c, pal):
 def zwischenbilder(fid, an, v, z, anfang, ende):
     x0, y0, x1, y1 = AUSSCHNITT.get((fid, an, v, z), (0, 0, anfang.shape[1], anfang.shape[0]))
     a, e = anfang[y0:y1, x0:x1], ende[y0:y1, x0:x1]
-    s = np.asarray(Image.open(QUELLEN / f"pl8_{fid}_{an}_{v}{z}.png").convert("RGBA"))
     w = x1 - x0
-    roh = [s[:, i * w:(i + 1) * w].copy() for i in range(s.shape[1] // w)]
-    roh = roh[:NUR_BILDER.get((fid, an, v, z), len(roh) - 1)]   # das letzte Bild ist die Endpose
+
+    def streifen(zusatz=""):
+        s = np.asarray(Image.open(QUELLEN / f"pl8_{fid}_{an}_{v}{z}{zusatz}.png").convert("RGBA"))
+        return [s[:, i * w:(i + 1) * w].copy() for i in range(s.shape[1] // w)]
+
+    if (fid, an, v, z) in WAHL:
+        roh = [streifen(q)[i] for q, i in WAHL[(fid, an, v, z)]]
+    else:
+        roh = streifen()
+        roh = roh[:NUR_BILDER.get((fid, an, v, z), len(roh) - 1)]   # das letzte Bild ist die Endpose
     pal = palette_von(a, e)
     weit = umriss_abstand(a, e)
     aus = []
@@ -203,9 +214,9 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
         c = sc.krumen_weg(c, 4)
         if (fid, an) in MUENZE_IN:
             c = gold_streu_weg(c, pal)
-        if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
+        if (fid, an, v, z) in WAHL or min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
             aus.append(c)
-    m = MAX_JE.get((fid, an, v, z), MAX_ZWISCHEN)
+    m = MAX_JE.get((fid, an, v, z), len(aus) if (fid, an, v, z) in WAHL else MAX_ZWISCHEN)
     if len(aus) > m:
         aus = [aus[int(round(i))] for i in np.linspace(0, len(aus) - 1, m)]
     voll = []
