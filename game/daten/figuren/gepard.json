@@ -45,29 +45,45 @@
    ]
   },
   "rennen": {
-   "von": 8,
-   "bilder": 4,
-   "ms": 80,
+   "von": 31,
+   "bilder": 8,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 32
-  },
-  "hinlegen": {
-   "von": 12,
-   "bilder": 6,
-   "ms": 130,
-   "schleife": false,
+   "schritt_px": 168,
    "folge": [
+    0,
     1,
-    1,
-    1,
-    5,
-    5,
-    5,
-    3,
-    3,
+    2,
     3,
     4,
-    4
+    5,
+    6,
+    7
+   ]
+  },
+  "hinlegen": {
+   "von": 39,
+   "bilder": 17,
+   "ms": 80,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
    ]
   },
   "ruhe_gemalt": {
@@ -83,5 +99,6 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (gepard) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ "quelle": "tools/grafik_w4/gesten_w4.py (gepard) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
+ "spalten": 31
 }

@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 2,
+   "von": 24,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,48 +45,64 @@
    ]
   },
   "walk": {
-   "von": 8,
+   "von": 6,
    "bilder": 8,
    "ms": 100,
    "schleife": true,
    "schritt_px": 48
   },
   "hausschuh": {
-   "von": 16,
-   "bilder": 3,
-   "ms": 120,
+   "von": 35,
+   "bilder": 7,
+   "ms": 90,
    "schleife": false,
    "folge": [
     0,
     0,
-    0,
     1,
     2,
-    2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    5,
+    4,
+    5,
+    6,
+    6,
+    5,
+    4,
+    5,
+    6,
+    6,
+    5,
+    4,
+    3,
     2,
     1,
-    0,
     0,
     0
    ]
   },
   "treppe": {
-   "von": 19,
+   "von": 14,
    "bilder": 8,
    "ms": 110,
    "schleife": true
   },
   "umsehen": {
-   "von": 27,
-   "bilder": 2,
+   "von": 30,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    2,
+    3,
+    4,
     1,
     1,
     1,
@@ -100,28 +116,15 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    0,
+    4,
+    3,
+    2,
     0,
     0
    ]
   },
-  "ruhe_gemalt": {
-   "von": 29,
-   "bilder": 2,
-   "ms": 320,
-   "schleife": true
-  },
-  "reden_pose": {
-   "von": 31,
-   "bilder": 4,
-   "ms": 140,
-   "schleife": true
-  },
   "werfen": {
-   "von": 35,
+   "von": 42,
    "bilder": 14,
    "ms": 120,
    "schleife": false,
@@ -148,6 +151,18 @@
     0,
     0
    ]
+  },
+  "ruhe_gemalt": {
+   "von": 22,
+   "bilder": 2,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 2,
+   "bilder": 4,
+   "ms": 140,
+   "schleife": true
   }
  }
 }

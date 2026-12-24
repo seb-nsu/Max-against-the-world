@@ -30,6 +30,7 @@ const ZEILE := {
 	"W2_THRO_RAM_0340": ["RAM", "zepter_tauschen", "mit"],  # „Nimm ihn. Oder nicht.“
 	"W2_THRO_FAW_0160": ["FAW", "bauch", "vor"],  # „Für Feigen würden wir besser wedeln“
 	"W2_HIER_SCH_0260": ["SCH", "schreiben", "vor"],  # R2a, „Ich trag's rein“
+	"W2_NIL_NAR_0110": ["SOB", "kopf_heben", "mit"],  # R6-FA-10: hebt den Kopf, sieht Pixel, senkt ihn
 	"W2_DUEL_SOB_0200": ["SOB", "hut_zurechtruecken", "mit"],  # glückliches Schnauben (an Land)
 	"W2_DUEL_HOF_0290": ["HOF", "abziehen", "vor"],  # R2b, steht auf, Schwanz hoch
 	# Palastküche
@@ -49,6 +50,7 @@ const ZEILE := {
 	"W2_AGOR_MAX_0450": ["PHI", "laterne_spaehen", "mit"],
 	"W2_AGOR_TOU_0140": ["TOI", "faecheln_mustern", "mit"],  # ihr Mann liest vor
 	"W2_SAND_BRI_0060": ["BRI", "abwehren", "mit"],  # „Ich bin nicht der Messias“
+	"W2_SAND_NAR_0250": ["MAX", "aufheben", "mit"],  # R6-FA-09: nimmt Krug, Hut und Oliven entgegen
 	"W2_SAND_BRI_0230": ["BRI", "schild_richten", "vor"],  # hängt Max das Schild um
 	"W2_DISK_TIR_0130": ["TIR", "umsehen", "vor"],  # R7, räuspert sich
 	"W2_DISK_TIR_0280": ["TIR", "tafel_glaetten", "mit"],  # „Ich brauchte eine Unterlage“

@@ -298,11 +298,18 @@ def schmiede_ziege(b: Blatt) -> None:
         z[m] = s[m]
 
 
+def goblin_2(b: Blatt) -> None:
+    """reden_pose: Schuhsohlen wie im Stand (dort ist die Lücke über der Bodenlinie seit PR 182 geschlossen)."""
+    st = b.z("idle", 0)
+    for z in b.alle("reden_pose"):
+        z[-3:] = st[-3:]
+
+
 STELLEN = {
     "humbert": humbert, "maklerin": maklerin, "gerd_glueck": gerd_glueck, "pixel": pixel, "fbi_agent": fbi_agent,
     "zombie": lose((("verbeugen", None),), 12), "schmied": lose((("schweiss_abwischen", None),), 8),
     "moderwort": moderwort, "smaugi": smaugi, "waldemar": waldemar,
-    "zappmann": zappmann, "schmiede_ziege": schmiede_ziege,
+    "goblin_2": goblin_2, "zappmann": zappmann, "schmiede_ziege": schmiede_ziege,
 }
 
 if __name__ == "__main__":

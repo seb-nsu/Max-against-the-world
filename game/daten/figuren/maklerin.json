@@ -5,26 +5,26 @@
  ],
  "animationen": {
   "idle": {
-   "von": 0,
+   "von": 16,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "talk_alt": {
-   "von": 4,
+   "von": 20,
    "bilder": 4,
    "ms": 150,
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 80,
+   "von": 4,
+   "bilder": 12,
+   "ms": 51,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 68
   },
   "notieren": {
-   "von": 16,
+   "von": 24,
    "bilder": 4,
    "ms": 140,
    "schleife": true,
@@ -47,7 +47,7 @@
    ]
   },
   "talk": {
-   "von": 20,
+   "von": 28,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -75,13 +75,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 26,
+   "von": 34,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 30,
+   "von": 0,
    "bilder": 4,
    "ms": 110,
    "schleife": true,
@@ -110,7 +110,7 @@
    ]
   },
   "notieren_reden": {
-   "von": 34,
+   "von": 38,
    "bilder": 10,
    "ms": 140,
    "schleife": true,

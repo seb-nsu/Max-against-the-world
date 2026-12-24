@@ -39,26 +39,55 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
-    ("sitcom_vater", "walk"): (48, "Prüffund 1218 (13.12.2026): breitere Hose und Hausschuh aus dem Stand, gleicher Gang "
-                                   "wie vorher; Sebastian fand das Schritttempo mit 48 gut, die Band-Messung liefert "
-                                   "mit dem neuen Schuh 40"),
-    ("sitcom_vater", "walk_leer"): (48, "wie walk (Vater ohne Keksdose, Prüffund 1218)"),
-    ("dr_werbepause", "rennen"): (200, "Runde 8 (19.12.2026): gemalter Rennzyklus (Gemini R8B, 4 Bilder: "
-                                       "Aufsetzen, Standbein, Knie hoch, Landen) mit 150 ms je Bild; bei 330 px/s "
-                                       "(_werbepause_flucht) 0,6 s je Zyklus, also rund 200 px; das Blatt schaut "
-                                       "nach links"),
-    ("zeldina_finale", "walk"): (56, "Prüffund 1352 (13.12.2026): beide Sohlen stehen jetzt flach im Bodenband, die "
-                                     "Band-Messung liefert 24; der Standfuß wandert wie vorher rund 56 px je Zyklus "
-                                     "(Lauf-Rig, Fußwechsel -28 bis 31 px)"),
-    ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
-                          "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
-                          "Pantoffeln nicht sauber"),
+    ("sitcom_vater", "walk"): (100, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                    "Band-Messung 48 (Hausschuhe überlappen)"),
+    ("sitcom_vater", "walk_leer"): (100, "wie walk (Vater ohne Huhn, gleiche Skelette)"),
+    ("dr_werbepause", "rennen"): (300, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                       "Rennzyklus mit Flugphase, Standfuß ~25 px je Bild; das Blatt schaut nach links"),
+    ("zeldina_finale", "walk"): (84, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                                     "Rocksaum verdeckt die Sohlen, Band-Messung 56"),
+    ("maklerin", "walk"): (68, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                               "Band-Messung 84"),
+    ("moderwort", "walk"): (112, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                 "Robe schleift am Boden, Band-Messung 84"),
+    ("mutter", "walk"): (108, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                              "Band-Messung 96 (Rocksaum)"),
+    ("stabmacher", "walk"): (84, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                  "Band-Messung 96"),
+    ("waldemar", "walk"): (144, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                "breite Füße überlappen, Band-Messung 120"),
+    ("zeldina", "walk"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                               "Rocksaum verdeckt die Stiefel, Band-Messung 96"),
+    ("hermes", "joggen"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                "barfuß, Flugphase"),
+    ("opa", "walk"): (62, "Gang aus Sebastians Gemini-GIF (GIF-Paket 3, 20.12.2026), seit 21.12. mit PixelLab aus dem "
+                          "Standbild neu gezeichnet (15 Bilder, gleiche Skelette): Standfuß wandert rund 62 px je "
+                          "Zyklus; die Band-Messung (60) trifft die zwei überlappenden Pantoffeln nicht sauber"),
+    ("modell_0815", "walk"): (138, "PixelLab 21.12.2026 (GIF-Liste Nr. 20): rollt auf Rädern, der Körper wippt nur; "
+                                  "das Bodenband wandert nicht, deshalb das Tempo der GIF-Fassung (138 px je 1,84 s)"),
+    ("max", "barfuss"): (96, "Seitengang-Bauplan (23.12.2026, seitengang_barfuss.json): 4 × schritt 24 wie walk"),
+    ("max", "hexenschuss_gehen"): (60, "Seitengang-Bauplan (23.12.2026, seitengang_hexenschuss.json): 4 × schritt 15"),
+    ("max_kaesemann", "barfuss"): (96, "wie max"),
+    ("max_kaesemann", "hexenschuss_gehen"): (60, "wie max"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),
-    ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
+    ("leonidas", "walk"): (85, "Beine im Schnitt des Stands (24.12.2026, tools/lauf_rig/leonidas_beine.py): der "
+                               "Standfuß wandert je Zyklus 85 px"),
+    ("leonidas", "rueckwaerts"): (85, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
-    ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
+    ("goblin_2", "walk"): (48, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß in "
+                               "den untersten 2 Zeilen 4 px je Bild, Band-Messung 60 (Hosenbeine im Band)"),
+    ("kommissar", "walk"): (90, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                         "Band-Messung 72 (Mantelsaum und Schuhe überlappen)"),
+    ("faehrmann", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett (S=44), Standfuß "
+                         "nachgemessen; Band-Messung versagt (der Stab steht im Bodenband)"),
+    ("gollo", "walk"): (62, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
+                     "Band-Messung 12 (Kutte schleift am Boden)"),
+    ("alwin", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
+                         "6 px je Bild in 10 von 12 Wechseln, Band-Messung 84"),
+    ("grimmzahn", "walk"): (60, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
+                         "im Mittel 5 px je Bild (wie Band-Messung)"),
     ("minka", "walk"): (24, "PixelLab-Gang 24.12.2026 (8 Bilder à 50 ms): die Pfoten am Boden wandern 3 px je Bild "
                        "(vorher 12 beim Code-Gang)"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "
@@ -71,19 +100,22 @@ FEST = {
                                   "schon; 80 ms je Bild bei Pixels 110 px/s, die kurzen Beine gleiten dabei etwas"),
     # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
     # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
-    ("max", "gehen_vorn"): (58, "Weg nach vorn: neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
+    ("max", "gehen_vorn"): (58, "Weg nach vorn (GIF-Gang 20.12.2026: 13 Bilder zu 75 ms, gleicher Zyklus): neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
                              "zu schnell); senkrecht gilt 0,4 × 150 px/s (CQFigur.TIEFE_TEMPO), 58 px halten Beinfaktor 1"),
-    ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
+    ("max", "gehen_hinten"): (58, "Weg nach hinten: GIF-Gang 20.12.2026 (15 Bilder zu 65 ms, Zyklus 0,975 s wie "
+                               "gehen_vorn), daher wie gehen_vorn 58"),
     ("max", "treppe_walk"): (32, "Prüffund 862 Runde 4 (13.12.2026): Schuhe nach dem Stand neu gemalt, Beine und Takt "
                                  "gleich; die Band-Messung liefert mit der neuen Sohle 48 statt 32"),
     ("max_kaesemann", "treppe_walk"): (32, "wie max treppe_walk (Prüffund 862)"),
-    ("sobek_land", "kriechen"): (24, "Bauch am Boden, Band-Messung greift nicht (4 px); so laufen die Beine bei Tempo 45 "
-                                     "(welt_2.gd) im gezeichneten Takt von 130 ms je Pose (10.12.2026)"),
+    ("sobek_land", "kriechen"): (50, "Bauch am Boden, Band-Messung greift nicht; die Vorderpfote wandert im Stand 33 px "
+                                     "in 12 von 18 Bildern (GIF Nr. 97, 22.12.2026)"),
     ("max_kaesemann", "gehen_vorn"): (58, "wie Max"),
-    ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
+    ("max_kaesemann", "gehen_hinten"): (58, "wie Max"),
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
+    ("xxl_ziege", "gehen"): (80, "Teile-Rig 22.12.2026: Huf 64 px unter dem Drehpunkt, ±18° → 2·64·sin 18° ≈ 40 px "
+                                 "je Stützphase, Band-Messung ergab 16"),
 }
 GRENZE = 0.15
 

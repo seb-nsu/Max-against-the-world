@@ -1,6 +1,6 @@
 {
  "bild": [
-  100,
+  90,
   110
  ],
  "animationen": {
@@ -41,13 +41,13 @@
    "schleife": true
   },
   "keuchen": {
-   "von": 20,
+   "von": 48,
    "bilder": 4,
    "ms": 180,
    "schleife": true
   },
   "talk": {
-   "von": 44,
+   "von": 32,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -75,20 +75,20 @@
    ]
   },
   "walk": {
-   "von": 32,
-   "bilder": 8,
-   "ms": 75,
+   "von": 38,
+   "bilder": 10,
+   "ms": 60,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 100
   },
   "ruhe_gemalt": {
-   "von": 40,
+   "von": 28,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 24,
+   "von": 20,
    "bilder": 8,
    "ms": 150,
    "schleife": true

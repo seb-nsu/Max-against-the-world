@@ -153,7 +153,7 @@ palastkueche:
     start: [70, 290]
     von_thronsaal_ramses: [70, 290]
   figuren:
-    nebet: [408, 262]              # hinter dem Kochtopf, in dem sie rührt (Review 17.11., W2-18)
+    nebet: [438, 262]              # hinter dem Kochtopf, in dem sie rührt (Review 17.11., W2-18); 24.12.: 30 px nach rechts, sonst rührte die Kelle links neben dem Topf
   vordergrund:
     kochtopf: {bild: res://grafik/props/kochtopf_kueche.png, rect: [367, 184, 86, 99], baseline: 279}   # Topf vor Nebet (Review 17.11., W2-18)
   alias:

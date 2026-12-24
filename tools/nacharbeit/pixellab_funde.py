@@ -183,6 +183,11 @@ def einbauen(fig: str) -> None:
         s = Image.new("RGBA", (w * len(folge), h))
         for k, i in enumerate(folge):
             s.paste(q.crop((i * w, 0, i * w + w, h)), (k * w, 0))
+        if (w, h) != (W, H):  # Zelle des Blatts ist inzwischen eine andere: unten Mitte anlegen
+            t = Image.new("RGBA", (W * len(folge), H))
+            for k in range(len(folge)):
+                t.paste(s.crop((k * w, 0, k * w + w, h)), (k * W + W // 2 - w // 2, H - h))
+            s, w, h = t, W, H
         png = tmp / f"{fig}_{name}.png"
         s.save(png)
         png.with_suffix(".json").write_text(

@@ -305,6 +305,7 @@ kueche_orakel:
   hintergrund: res://grafik/hintergruende/w3_bg_kueche_orakel_v02.png   # W3-R07 (drittes Glas ergänzt)
   hintergrund_nach:
     R4: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # W3-R07b, Sparschwein zerbrochen
+    W3_SPARSCHWEIN_ZERBROCHEN: res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png   # R6-FA-12: schon zur Zeile W3_KUCH_NAR_0200_2
   licht: "#f6f2e8"             # Simulation, warmes Küchenlicht (unter der Bildschirm-Toleranz) (W3-7, 03.12.)
   skala: 1.0
   tiefe: 0.72                 # Hinterkante y 285 an der Wand

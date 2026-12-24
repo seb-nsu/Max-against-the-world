@@ -1,0 +1,10 @@
+Lauf fi-1, nach FI_ABSP_PIX_0200_2 (Ende Abspann): Godot beendet sich, Neustart scheitert.
+300-ERROR: 424 resources still in use at exit (run with --verbose for details).
+301-   at: clear (core/io/resource.cpp:822)
+302:Unknown display driver 'X11', aborting.
+303:Valid options are 'x11', 'wayland' and 'headless'.
+304-ERROR: 99 RID allocations of type '13NavObstacle2D' were leaked at exit.
+
+$ godot --rendering-driver opengl3 --display-driver X11 --version
+Unknown display driver 'X11', aborting.
+Valid options are 'x11', 'wayland' and 'headless'.

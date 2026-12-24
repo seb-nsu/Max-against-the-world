@@ -253,6 +253,36 @@ const ERSTES_BETRETEN := {
 	"grabhuegel": ["W2_GRAB_MAX_0100"],
 }
 
+var _pixel_vor_tonne := Vector2.ZERO
+
+
+func _pixel_tonne_rein() -> void:
+	var px = C.get_character("Pixel")
+	var ph = C.get_character("Philosoph")
+	if CQFigur.gesten_aus() or not px is CQFigur or not is_instance_valid(ph):
+		return
+	_pixel_vor_tonne = px.position
+	await px.springen_zu(ph.position + Vector2(0, -6), 40.0, 0.45)
+	px.visible = false
+	# Tonne (mit dem Philosophen) wackelt, solange es drinnen rumort
+	var bild := ph.get_node_or_null("Sprite2D") as Node2D
+	if bild:
+		var t := bild.create_tween()
+		for k in 8:
+			t.tween_property(bild, "rotation_degrees", 3.0 if k % 2 == 0 else -3.0, 0.12)
+			t.tween_interval(0.12 if k != 3 else 0.5)
+		t.tween_property(bild, "rotation_degrees", 0.0, 0.1)
+
+
+func _pixel_tonne_raus() -> void:
+	var px = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not px is CQFigur or _pixel_vor_tonne == Vector2.ZERO:
+		return
+	px.visible = true
+	await px.springen_zu(_pixel_vor_tonne, 40.0, 0.45)
+	_pixel_vor_tonne = Vector2.ZERO
+
+
 #endregion
 
 
@@ -1406,10 +1436,32 @@ func gegenstand_formularberg(_obj, iid) -> bool:
 	if iid == "socke" and audienz() and not Zustand.geloest("R3a") and not Zustand.geloest("R3b"):
 		await _rundschreiben(
 			"gefunden",
-			["W2_BUER_MAX_0410", "W2_BUER_NAR_0420", "W2_BUER_MAX_0430", "W2_BUER_PIX_0440"]
+			[
+				"W2_BUER_MAX_0410",
+				_formularberg_staub,  # R6-FA-07: Staub über dem Berg, Beamter 1 nickt ein
+				"W2_BUER_NAR_0420",
+				"W2_BUER_MAX_0430",
+				"W2_BUER_PIX_0440"
+			]
 		)
 		return true
 	return false
+
+
+## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg, der Beamte döst ein.
+func _formularberg_staub() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var pfad := "res://grafik/ambiente/effekt_staubwolke.png"
+	CQEffekte.bildfolge(R.current, pfad, 5, Vector2(545, 160), 6.0, 50, 0.25, 2.4)
+	get_tree().create_timer(0.4).timeout.connect(
+		func():
+			if is_instance_valid(R.current):
+				CQEffekte.bildfolge(R.current, pfad, 5, Vector2(605, 225), 6.0, 50, 0.25, 2.0)
+	)
+	var b = C.get_character("Beamter1")
+	if b is CQFigur and b.hat_animation("eindoesen"):
+		b.geste("eindoesen", false)
 
 
 func _rundschreiben(art: String, zeilen: Array) -> void:
@@ -1747,7 +1799,28 @@ func _katapult_flug(nr: int) -> void:
 	await t.finished
 	match nr:
 		1:
-			await mx.geste("fallen")
+			# Vollprüfung 24.12.: nicht aus dem Liegen direkt in den Stand springen, sondern aufstehen
+			await mx.geste("fallen", true, CQFigur.GESTE_HALTEN)
+			if mx.hat_animation("vom_boden_aufstehen"):
+				# Liegepose und Anfang des Aufstehens liegen im Blatt versetzt: verschoben beginnen und
+				# beim Aufstehen auf den Fußpunkt zurückgleiten (wie Dorfplatz, _max_steht_auf)
+				var bild := mx.get_node("Sprite2D") as Sprite2D
+				bild.position.x = -mx.bild_versatz(
+					mx.letztes_bild("fallen"), mx.sheet_bild("vom_boden_aufstehen", 0)
+				)
+				var dauer: float = (
+					mx.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length
+				)
+				(
+					mx
+					. create_tween()
+					. tween_property(bild, "position:x", 0.0, maxf(0.2, dauer))
+					. set_trans(Tween.TRANS_SINE)
+				)
+				await mx.geste("vom_boden_aufstehen")
+				bild.position.x = 0.0
+			else:
+				mx.geste_ende()
 		2:
 			await mx.geste("wackeln")
 		_:
@@ -1818,6 +1891,7 @@ func _tag_1() -> void:
 		]
 	else:
 		lauf += [
+			_sandalen_fliegen,  # R6-FA-06: eine Richtung Agora, eine Richtung Sonne
 			z.call("W2_TAG1_NAR_0100"),
 			z.call("W2_TAG1_MAX_0110"),
 			_bahn_los.bind("barfuss", 150.0),
@@ -2187,12 +2261,36 @@ func benutzen_inventar_sandale(_obj, _x) -> bool:
 		]
 	)
 	await _geben("brians_schild")
+	_menge_draengt()
 	await _sag("W2_SAND_NAR_0250")
 	Zustand.setze_wert("W2_FEIGE_ZUSTAND", "setzling")
 	await _geben("feigensetzling")
 	Zustand.loese("R6a")
 	Spiel.figur_hier("Brian", false)
 	return true
+
+
+## R6-FA-09: „Die Menge drängt heran“: die Touristen machen zwei Schritte auf Max zu (ohne Gang im
+## Blatt als zwei kleine Hüpfer).
+func _menge_draengt() -> void:
+	if Spiel.testmodus or CQFigur.gesten_aus():
+		return
+	var mx = C.get_character("Max")
+	for n in ["Tourist", "Touristin"]:
+		var f = C.get_character(n)
+		if not is_instance_valid(f) or not is_instance_valid(mx) or not f.visible:
+			continue
+		var bild := f.get_node_or_null("Sprite2D") as Node2D
+		var schritt := 14.0 * signf(mx.position.x - f.position.x)
+		var t := f.create_tween()
+		for k in 2:
+			t.tween_property(f, "position:x", f.position.x + schritt * (k + 1), 0.28)
+			if bild:
+				t.parallel().tween_property(bild, "position:y", bild.position.y - 3.0, 0.14)
+				t.parallel().tween_property(bild, "position:y", bild.position.y, 0.14).set_delay(
+					0.14
+				)
+			t.tween_interval(0.08)
 
 
 func benutzen_inventar_feigensetzling(_obj, _x) -> bool:
@@ -2511,7 +2609,9 @@ func pixel_tonne(_obj, _x) -> bool:
 		[
 			"W2_AGOR_PIX_0480",
 			"W2_AGOR_PHI_0490",
+			_pixel_tonne_rein,  # R6-FA-08: Pixel springt hinein, die Tonne wackelt beim Satz
 			"W2_AGOR_NAR_0500",
+			_pixel_tonne_raus,
 			"W2_AGOR_PIX_0510",
 			"W2_AGOR_MAX_0520",
 			"W2_AGOR_PHI_0530"
@@ -2766,6 +2866,36 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 	return schritte
 
 
+## Ungeölte Sandalen reißen am Start: beide heben von Max' Füßen ab, eine nach rechts Richtung
+## Agora aus dem Bild, eine steil nach oben Richtung Sonne (R6-FA-06). Läuft neben dem Satz her.
+func _sandalen_fliegen() -> void:
+	var pfad := "res://grafik/gegenstaende/sandale.png"
+	if (
+		CQFigur.gesten_aus()
+		or not ResourceLoader.exists(pfad)
+		or not is_instance_valid(C.Max)
+		or not is_instance_valid(R.current)
+	):
+		return
+	var tex: Texture2D = load(pfad)
+	var fuss: Vector2 = C.Max.position + Vector2(0, -4)
+	for ziel in [fuss + Vector2(700, -260), fuss + Vector2(-60, -420)]:
+		var sp := Sprite2D.new()
+		sp.texture = tex
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.scale = Vector2.ONE * clampf(26.0 / maxf(tex.get_width(), 1.0), 0.2, 1.0)
+		sp.z_index = 60
+		sp.position = fuss
+		R.current.add_child(sp)
+		var dauer := 1.4 if ziel.x > fuss.x else 1.1
+		var t := sp.create_tween().set_parallel()
+		t.tween_property(sp, "position", ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(
+			Tween.EASE_OUT
+		)
+		t.tween_property(sp, "rotation", TAU * 3.0 * signf(ziel.x - fuss.x + 0.1), dauer)
+		t.chain().tween_callback(sp.queue_free)
+
+
 func _wurf_fliegt(bild: String) -> void:
 	var pfad := "res://grafik/gegenstaende/%s.png" % bild
 	if (
@@ -2836,11 +2966,17 @@ func _rede_ringen() -> bool:
 		if ringen.fehler == 2 and await _nachsicht("W2_RING_RAM_0220", "W2_RING_MAX_0225"):
 			nachsicht = true
 			break
+	# R6-FA-11: Ciceros Abgang über die Mauer noch im Minispiel, zum Erzählsatz
+	var sieg := ["W2_RING_CIC_0240"]
+	if ringen.gewonnen():
+		feld.abgang()
+		await _sag("W2_RING_NAR_0230")
+	else:
+		sieg.push_front("W2_RING_NAR_0230")
 	Spiel.minispiel_schliessen()
 	Klang.raum_musik(_raum_id())
 	# Prüffund 1414: „Sätze aus einer Tonne“ und Pixels „Zwei dieser Sätze stammen von mir“ nur, wenn
 	# Pixel in der Tonne war (Konter 6 und 7)
-	var sieg := ["W2_RING_NAR_0230", "W2_RING_CIC_0240"]
 	if 6 in _liste("W2_KONTER"):
 		sieg.append_array(["W2_RING_MAX_0250", "W2_RING_PIX_0260"])
 	sieg.append("W2_RING_RAM_0270")

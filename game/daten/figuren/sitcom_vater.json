@@ -1,7 +1,7 @@
 {
  "bild": [
   148,
-  199
+  231
  ],
  "animationen": {
   "idle": {
@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 4,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -44,66 +44,142 @@
     1
    ]
   },
-  "aufspringen": {
-   "von": 10,
-   "bilder": 6,
-   "ms": 100,
+  "dose_umklammern": {
+   "von": 82,
+   "bilder": 8,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
     1,
-    1,
-    2,
     2,
     3,
     4,
+    4,
+    4,
+    4,
     5,
-    5,
+    6,
+    7,
+    0
+   ]
+  },
+  "aufspringen": {
+   "von": 52,
+   "bilder": 19,
+   "ms": 50,
+   "schleife": false,
+   "folge": [
+    0,
     1,
+    3,
+    5,
+    6,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    6,
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
     1,
     0,
     0
    ]
   },
   "arme_hoch": {
-   "von": 16,
-   "bilder": 4,
-   "ms": 110,
+   "von": 71,
+   "bilder": 11,
+   "ms": 80,
+   "schleife": false,
+   "folge": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1,
+    8,
+    9,
+    10,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "dose_streicheln": {
+   "von": 90,
+   "bilder": 12,
+   "ms": 130,
    "schleife": false,
    "folge": [
     0,
     1,
-    1,
     2,
     3,
-    3,
-    3,
-    3,
-    3,
-    3
+    4,
+    5,
+    6,
+    7,
+    8,
+    7,
+    6,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    0
    ]
   },
   "walk": {
-   "von": 20,
+   "von": 18,
    "bilder": 12,
-   "ms": 73,
+   "ms": 69,
    "schleife": true,
-   "schritt_px": 48
+   "schritt_px": 100
   },
   "ruhe_gemalt": {
-   "von": 32,
+   "von": 8,
    "bilder": 4,
    "ms": 358,
    "schleife": true
   },
   "reden_pose": {
-   "von": 36,
+   "von": 4,
    "bilder": 4,
    "ms": 154,
    "schleife": true
   },
   "idle_leer": {
-   "von": 40,
+   "von": 30,
    "bilder": 4,
    "ms": 358,
    "schleife": true,
@@ -115,7 +191,7 @@
    ]
   },
   "talk_leer": {
-   "von": 44,
+   "von": 34,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -143,58 +219,11 @@
    ]
   },
   "walk_leer": {
-   "von": 50,
+   "von": 40,
    "bilder": 12,
-   "ms": 73,
+   "ms": 69,
    "schleife": true,
-   "schritt_px": 48
-  },
-  "dose_umklammern": {
-   "von": 62,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    4,
-    4,
-    4,
-    5,
-    6,
-    7,
-    0
-   ]
-  },
-  "dose_streicheln": {
-   "von": 70,
-   "bilder": 12,
-   "ms": 130,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    7,
-    6,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    0
-   ]
+   "schritt_px": 100
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "bild": [
   230,
-  192
+  276
  ],
  "animationen": {
   "idle": {
@@ -11,7 +11,7 @@
    "schleife": true
   },
   "talk": {
-   "von": 4,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -38,60 +38,48 @@
     1
    ]
   },
+  "heureka": {
+   "von": 29,
+   "bilder": 8,
+   "ms": 70,
+   "schleife": true,
+   "schritt_px": 224
+  },
   "heureka_posen": {
-   "von": 10,
-   "bilder": 4,
-   "ms": 120,
+   "von": 18,
+   "bilder": 11,
+   "ms": 90,
    "schleife": false,
    "folge": [
+    10,
     0,
-    0,
-    0,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
     2,
     3,
-    3,
-    2,
-    2,
-    0,
-    0
+    4,
+    5,
+    4,
+    5,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
    ]
   },
   "ruhe_gemalt": {
-   "von": 14,
+   "von": 8,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 18,
+   "von": 4,
    "bilder": 4,
    "ms": 150,
    "schleife": true
-  },
-  "heureka": {
-   "von": 22,
-   "bilder": 8,
-   "ms": 70,
-   "schleife": true,
-   "schritt_px": 224
   }
  }
 }

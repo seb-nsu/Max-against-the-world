@@ -23,7 +23,7 @@
    "schleife": true
   },
   "kram_hergeben": {
-   "von": 12,
+   "von": 36,
    "bilder": 6,
    "ms": 120,
    "schleife": true,
@@ -55,7 +55,7 @@
    ]
   },
   "talk": {
-   "von": 18,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -83,40 +83,48 @@
    ]
   },
   "schniefen": {
-   "von": 24,
-   "bilder": 3,
+   "von": 26,
+   "bilder": 10,
    "ms": 130,
    "schleife": true,
    "folge": [
     0,
     0,
     0,
+    3,
+    4,
     1,
     1,
     1,
     1,
     1,
     1,
-    1,
-    1,
+    4,
+    3,
     0,
     0,
     2,
-    2,
-    2,
-    2,
-    2,
-    2
+    5,
+    6,
+    7,
+    8,
+    9
    ]
   },
+  "staubwedel": {
+   "von": 42,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": true
+  },
   "ruhe_gemalt": {
-   "von": 27,
+   "von": 16,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 31,
+   "von": 12,
    "bilder": 4,
    "ms": 130,
    "schleife": true,
@@ -131,12 +139,6 @@
     3,
     3
    ]
-  },
-  "staubwedel": {
-   "von": 35,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": true
   }
  }
 }

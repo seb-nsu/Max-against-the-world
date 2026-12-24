@@ -11,14 +11,14 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 55,
+   "von": 28,
+   "bilder": 12,
+   "ms": 45,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 62
   },
   "ring_werfen": {
-   "von": 20,
+   "von": 12,
    "bilder": 6,
    "ms": 130,
    "schleife": false,
@@ -36,7 +36,7 @@
    ]
   },
   "ringschachtel": {
-   "von": 26,
+   "von": 40,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -59,7 +59,7 @@
    ]
   },
   "talk_geste": {
-   "von": 16,
+   "von": 8,
    "bilder": 4,
    "ms": 120,
    "schleife": true,
@@ -84,7 +84,7 @@
    ]
   },
   "talk": {
-   "von": 36,
+   "von": 22,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -112,7 +112,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 32,
+   "von": 18,
    "bilder": 4,
    "ms": 320,
    "schleife": true

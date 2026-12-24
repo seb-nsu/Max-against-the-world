@@ -1,0 +1,277 @@
+Beleg R6-W4-101: Option „Ich bin bereit für die Bonusrunde“ (GerdGlueck 0010) verschwindet nach dem ersten Anklicken
+Lauf /home/user/lauf/w4a-2, frischer Start, Stand w4_02_nach_R2 (Klickweg-Stand direkt nach R2), Tempo 4
+
+--- Teil 1: zu früh gewählt, danach fehlt die Option ---
+> stand holen w4_02_nach_R2
+KONTROLLPUNKT w4_02_nach_R2 geladen
+[    3.4] ZUSTAND BESUCHT_wohnzimmer
+[    4.8] GELADEN Platz 12
+[    8.9] RAUM gluecksrad (vorher -)
+LAGE frei | Raum gluecksrad | Max (295,300) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 0.0 s
+> warte 2
+LAGE frei | Raum gluecksrad | Max (295,300) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 3.6 s
+> klick @gerd_glueck
+ZIEL @gerd_glueck (Figur „Gerd Glück“), Klickfläche im Bild x 351–398, y 109–298; gewinnt an 32 von 36 Probestellen (sonst: pixel 4)
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[   21.4] GESPRÄCH beginnt: GerdGlueck
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 9.8 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.9 s
+> optionen
+Optionen im Gespräch GerdGlueck:
+  1  [0310]  „Was gibt es in der Bonusrunde?“
+  2  [0360]  „Was kostet das Preisschild an Ihrem Ärmel?“
+  3  [0380]  „Kennen Sie Zappmann?“
+  4  [0400]  „Ich geh dann mal zappen.“
+  5  [0010]  „Ich bin bereit für die Bonusrunde.“
+> option 0010
+[   25.6] OPTION [0010] „Ich bin bereit für die Bonusrunde.“ angeklickt bei (316,346)
+[   26.0] SAGT W4_BONU_MAX_0010 | MAX: Ich bin bereit für die Bonusrunde.
+[   27.9] SAGT W4_BONU_GER_0260 | GER: Die Bonusrunde braucht Vorbereitung! Sehen Sie sich um! In der Küche, in der Savanne, in der Werbung! Dann reden wir!
+[   29.6] SAGT W4_BONU_MAX_0270 | MAX: Er will, dass ich fernsehe, bevor ich fernsehen darf. Das ist dann wohl das Vorprogramm.
+[   31.7] GESPRÄCH endet: GerdGlueck
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 8.2 s
+> warte
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 1.7 s
+> klick @gerd_glueck
+ZIEL @gerd_glueck (Figur „Gerd Glück“), Klickfläche im Bild x 351–398, y 109–298; gewinnt an 32 von 36 Probestellen (sonst: pixel 4)
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[   43.4] GESPRÄCH beginnt: GerdGlueck
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 10.3 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.9 s
+> optionen
+Optionen im Gespräch GerdGlueck:
+  1  [0310]  „Was gibt es in der Bonusrunde?“
+  2  [0360]  „Was kostet das Preisschild an Ihrem Ärmel?“
+  3  [0380]  „Kennen Sie Zappmann?“
+  4  [0400]  „Ich geh dann mal zappen.“
+> lies [D.GerdGlueck.get_option("0010").used, D.GerdGlueck.option_sichtbar("0010")]
+= [true, false]
+
+--- Teil 2: Pausemenü Speichern Platz 10, fs stop, fs start, Fortsetzen ---
+> knopf "Fortsetzen"
+KLICK Knopf „1   Fortsetzen“ bei (481,134)
+[    3.2] ZUSTAND BESUCHT_wohnzimmer
+[    4.0] RAUM wohnzimmer (vorher -)
+[    5.1] GELADEN Platz 10
+[    7.4] RAUM gluecksrad (vorher wohnzimmer)
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 7.5 s
+> warte 3
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | Dauer 4.5 s
+> klick @gerd_glueck
+ZIEL @gerd_glueck (Figur „Gerd Glück“), Klickfläche im Bild x 351–398, y 109–298; gewinnt an 32 von 36 Probestellen (sonst: pixel 4)
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[   22.8] GESPRÄCH beginnt: GerdGlueck
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 10.5 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.8 s
+> optionen
+Optionen im Gespräch GerdGlueck:
+  1  [0310]  „Was gibt es in der Bonusrunde?“
+  2  [0360]  „Was kostet das Preisschild an Ihrem Ärmel?“
+  3  [0380]  „Kennen Sie Zappmann?“
+  4  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> lies [D.GerdGlueck.get_option("0010").used, D.GerdGlueck.option_sichtbar("0010")]
+= [true, false]
+
+--- Teil 3: in laufender Sitzung Stand „Friedhof nach R5“ (Platz 8; R3, R4 gelöst, R11a offen) geladen, ins Glücksrad, 0010 gewählt (abgewiesen), dann R11a gelöst (Zeitschrift, Werbespot-Set), zurück zu Gerd: Option fehlt, R9 bleibt offen, kein anderer Weg ---
+[  231.7] GELADEN Platz 8
+[  233.8] RAUM friedhof (vorher gluecksrad)
+> warte 3
+> inv
+Inventarleiste (Max):
+  inv:PixelFeld  „Pixel“  bei (144,24) 36x36
+  inv:billig_fernbedienung  „Billig-Fernbedienung“  bei (183,24) 36x36
+  inv:taste_umschalten  „Taste Umschalten“  bei (222,24) 36x36
+  inv:programmzeitschrift  „Programmzeitschrift“  bei (261,24) 36x36
+  inv:lichtroehre_deluxe  „Lichtröhre Deluxe“  bei (300,24) 36x36
+  inv:bananenschale  „Bananenschale“  bei (339,24) 36x36
+  inv:fondue_kaese  „Fondue-Käse“  bei (378,24) 36x36
+  inv:taste_pause  „Taste Pause“  bei (417,24) 36x36
+  inv:drehbuch  „Drehbuch des Erzählers“  bei (456,24) 36x36
+  inv:taste_rueckspulen  „Taste Rückspulen“  bei (495,24) 36x36
+  Besitz Max: thunfischdose, PixelFeld, reisetasche, notizbuch, kochloeffel, omas_kekse, sonnenbrille, billig_fernbedienung, taste_umschalten, programmzeitschrift, lichtroehre_deluxe, bananenschale, fondue_kaese, taste_pause, drehbuch, tast
+  Besitz Pixel: -
+  In der Hand: -
+> klick inv:taste_umschalten
+KLICK (222,24) auf: Oberfläche Gegenstand TasteUmschalten
+> klick inv:taste_umschalten
+KLICK (222,24) auf: Oberfläche Gegenstand TasteUmschalten
+LAGE menue | Raum friedhof | Max (319,281) Skala 0.70 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.3 s
+> warte
+LAGE menue | Raum friedhof | Max (319,281) Skala 0.70 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 1.5 s
+> optionen
+Optionen (Auswahl):
+  1  [0]  „Glücksrad-Studio“
+  2  [1]  „Sitcom-Küche“
+  3  [2]  „Savanne“
+  4  [3]  „Kapitolis“
+  5  [4]  „Zurück“
+> option "Glücksrad-Studio"
+[  248.1] OPTION [0] „Glücksrad-Studio“ angeklickt bei (316,262)
+[  249.6] SAGT W4_FERN_NAR_0060 | NAR: Rauschen wischt übers Bild. Der neue Sender steht.
+> ankunft gluecksrad
+[  255.0] ZUSTAND W4_MAX_RAUM = gluecksrad
+[  255.4] RAUM gluecksrad (vorher friedhof)
+> warte
+> klick @gerd_glueck
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[  273.1] GESPRÄCH beginnt: GerdGlueck
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 10.2 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 5 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 0010
+[  277.5] OPTION [0010] „Ich bin bereit für die Bonusrunde.“ angeklickt bei (316,346)
+[  278.0] SAGT W4_BONU_MAX_0010 | MAX: Ich bin bereit für die Bonusrunde.
+[  279.8] SAGT W4_BONU_GER_0260 | GER: Die Bonusrunde braucht Vorbereitung! Sehen Sie sich um! In der Küche, in der Savanne, in der Werbung! Dann reden wir!
+[  281.7] SAGT W4_BONU_MAX_0270 | MAX: Er will, dass ich fernsehe, bevor ich fernsehen darf. Das ist dann wohl das Vorprogramm.
+[  283.6] GESPRÄCH endet: GerdGlueck
+> warte
+> status
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: -
+Offene Rätselschritte (laut Spiel): -
+> pfote
+KLICK Pfote (612,28)
+[  308.7] HINWEIS Schritt , Stufe 0, Wiederholung (pfote)
+[  308.7] SAGT W4_HINT_PIX_9990 | PIX: Nichts mehr offen. Du hast eine Fernbedienung, und Fernbedienungen sind zum Zappen da. Ich habe gesprochen.
+> warte
+> klick inv:programmzeitschrift
+KLICK (261,24) auf: gluehbirnenreihen „Glühbirnenreihen“, Oberfläche Gegenstand Programmzeitschrift
+> klick inv:programmzeitschrift
+KLICK (261,24) auf: gluehbirnenreihen „Glühbirnenreihen“, Oberfläche Gegenstand Programmzeitschrift
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 7 Optionen (Befehl optionen) | Dauer 2.6 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 7 Optionen (Befehl optionen) | Dauer 2.0 s
+> option 3
+[  322.1] OPTION [2] „» Dr. Werbepause präsentiert den Couch-Magnet 3000“ angeklickt bei (316,304)
+[  322.5] ZUSTAND W4_ZEITSCHRIFT_GEFUNDEN = ["2015", "mitternacht", "werbespot"]
+[  322.5] SAGT W4_FERN_MAX_0190 | MAX: „Werbung: Dr. Werbepause präsentiert den Couch-Magnet 3000“. Da fühl ich mich persönlich angesprochen.
+[  324.5] ZUSTAND W4_R11_A_GELOEST = true
+[  325.8] SAGT W4_FERN_NAR_0060 | NAR: Rauschen wischt übers Bild. Der neue Sender steht.
+> ankunft werbespot_set
+[  331.1] ZUSTAND BESUCHT_werbespot_set
+[  331.1] ZUSTAND W4_MAX_RAUM = werbespot_set
+[  331.6] RAUM werbespot_set (vorher gluecksrad)
+[  332.9] ZUSTAND W4_BETRETEN = ["sitcom_kueche", "savanne", "friedhof", "werbespot_set"]
+[  332.9] SAGT W4_WERB_WER_0010 | WER: Und JETZT! Der Couch-Magnet 3000! Sie setzen sich hin und stehen NIE WIEDER AUF! Nur heute! Nur hier! Nur SIE!
+[  334.6] SAGT W4_WERB_MAX_0020 | MAX: Ein Produkt, das mich aufs Sofa klebt. Das ist kein Angebot, das ist mein Lebenslauf.
+[  336.5] SAGT W4_WERB_WER_0030 | WER: Ein Zuschauer! Ein ECHTER! Bleiben Sie dran! Nächste Folge in 5 … 4 …
+[  338.4] SAGT W4_WERB_MAX_0040 | MAX: Ich kann mich nicht bewegen, wegen dem Countdown. Das kenn ich: Nach der dritten Folge kann sich keiner mehr bewegen.
+[  343.4] SAGT W4_WERB_PIX_0050 | PIX: Du starrst auf eine Zahl, die kleiner wird, und kannst nicht weg.
+[  345.3] SAGT W4_WERB_PIX_0050_2 | PIX: Zu Hause nennst du das Freitagabend. Ich nenne es den Moment, in dem ich mein Abendessen selbst suchen muss.
+[  347.2] SAGT W4_WERB_WER_0062 | WER: Geben Sie mir Ihr Handy! Dann machen wir da weiter! … Sie haben keins?
+[  349.0] SAGT W4_WERB_WER_0062_2 | WER: Einen Menschen ohne Handy kann ich nicht bewerben. Wie unprofessionell.
+[  350.8] SAGT W4_WERB_MAX_0072 | MAX: Kein Handy, keine Werbung. Zum ersten Mal in meinem Leben ist das ein Vorteil.
+[  352.8] SAGT W4_WERB_WER_0080 | WER: Dann eben hier! 3 … 2 …
+[  353.7] SAGT W4_WERB_MAX_0090 | MAX: Der Jingle. Solange der läuft, komm ich hier nicht weg. Ich brauch Ruhe, und ich hab eine Taste für Ruhe.
+[  355.5] SAGT W4_WERB_PIX_0510 | PIX: Deine Beine sind gefangen, aber dein Daumen nicht.
+[  357.4] SAGT W4_WERB_PIX_0510_2 | PIX: Der war schon immer der fleißigste Teil von dir. Lass ihn umschalten, das kann er im Schlaf.
+> warte
+> klick inv:taste_umschalten
+KLICK (222,24) auf: Oberfläche Gegenstand TasteUmschalten
+> klick inv:taste_umschalten
+KLICK (222,24) auf: Oberfläche Gegenstand TasteUmschalten
+LAGE menue | Raum werbespot_set | Max (535,336) Skala 0.86 | Kamera x=215 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 2.9 s
+> warte
+LAGE menue | Raum werbespot_set | Max (535,336) Skala 0.86 | Kamera x=215 | Hand: - | 6 Optionen (Befehl optionen) | Dauer 1.9 s
+> optionen
+Optionen (Auswahl):
+  1  [0]  „Glücksrad-Studio“
+  2  [1]  „Sitcom-Küche“
+  3  [2]  „Savanne“
+  4  [3]  „Musikvideo-Friedhof“
+  5  [4]  „Kapitolis“
+  6  [5] (erst nach Rollen sichtbar)  „Zurück“
+> option "Glücksrad-Studio"
+[  370.2] OPTION [0] „Glücksrad-Studio“ angeklickt bei (316,262)
+[  371.7] SAGT W4_FERN_NAR_0060 | NAR: Rauschen wischt übers Bild. Der neue Sender steht.
+> ankunft gluecksrad
+[  377.0] ZUSTAND W4_MAX_RAUM = gluecksrad
+[  377.3] RAUM gluecksrad (vorher werbespot_set)
+> warte
+> klick @gerd_glueck
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[  395.2] GESPRÄCH beginnt: GerdGlueck
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 11.1 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.8 s
+> option 0010
+FEHLER Option „0010“ nicht gefunden
+Optionen im Gespräch GerdGlueck:
+  1  [0310]  „Was gibt es in der Bonusrunde?“
+  2  [0360]  „Was kostet das Preisschild an Ihrem Ärmel?“
+  3  [0380]  „Kennen Sie Zappmann?“
+  4  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 4 Optionen (Befehl optionen) | Dauer 1.7 s
+> option 2
+[  401.2] OPTION [0360] „Was kostet das Preisschild an Ihrem Ärmel?“ angeklickt bei (320,302)
+[  401.6] SAGT W4_GLUE_MAX_0360 | MAX: Was kostet das Preisschild an Ihrem Ärmel?
+[  403.4] SAGT W4_GLUE_GER_0370 | GER: Unbezahlbar! Darum steht nichts drauf! Aber ich wäre verhandelbar. Ich bin immer verhandelbar. Das ist mein Charme!
+[  405.1] SAGT W4_GLUE_MAX_0600 | MAX: Und was würden Sie kosten?
+[  406.5] SAGT W4_GLUE_GER_0610 | GER: Für Sie? Ein Lächeln! Und eine Unterschrift! Das Kleingedruckte lese ich Ihnen gern vor, es dauert nur drei Folgen!
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 8.1 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 3 Optionen (Befehl optionen) | Dauer 1.1 s
+> option 1
+[  410.4] OPTION [0310] „Was gibt es in der Bonusrunde?“ angeklickt bei (320,302)
+[  410.6] SAGT W4_GLUE_MAX_0310 | MAX: Was gibt es in der Bonusrunde?
+[  411.8] SAGT W4_GLUE_GER_0320 | GER: Den Hauptgewinn! Ein Gerät, das zwei Sender gleichzeitig zeigt! Für Menschen, die sich nicht entscheiden können! Also alle!
+[  412.9] SAGT W4_GLUE_MAX_0580 | MAX: Und was muss ich dafür tun?
+[  414.1] SAGT W4_GLUE_GER_0590 | GER: Fragen beantworten! Über die anderen Sender! Wer viel fernsieht, gewinnt! Endlich zahlt sich das aus!
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 6.3 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 1.1 s
+> option 3
+FEHLER Option „3“ nicht gefunden
+Optionen im Gespräch GerdGlueck:
+  1  [0380]  „Kennen Sie Zappmann?“
+  2  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen) | Dauer 1.1 s
+> status
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 2 Optionen (Befehl optionen)
+Offene Rätselschritte (laut Spiel): R9
+Optionen im Gespräch GerdGlueck:
+  1  [0380]  „Kennen Sie Zappmann?“
+  2  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> optionen
+Optionen im Gespräch GerdGlueck:
+  1  [0380]  „Kennen Sie Zappmann?“
+  2  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> option 0380
+[  584.0] OPTION [0380] „Kennen Sie Zappmann?“ angeklickt bei (320,323)
+[  584.5] SAGT W4_GLUE_MAX_0380 | MAX: Kennen Sie Zappmann?
+[  585.3] SAGT W4_GLUE_GER_0390 | GER: Der Intendant! Mein Chef! Mein Vorbild! Mein … ist die Kamera an? Ich kenne ihn kaum. Netter Mann. Sitzt viel.
+[  587.6] SAGT W4_GLUE_MAX_0620 | MAX: Sie wirken auf einmal ziemlich nervös.
+[  589.7] SAGT W4_GLUE_GER_0630 | GER: Das ist das Studiolicht! Ich wirke immer so! Nächste Frage! Bitte eine leichte!
+[  591.7] ZUSTAND W4_GERD_PUPPEN_GEFRAGT = true
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 10.0 s
+> warte
+LAGE menue | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: - | 1 Optionen (Befehl optionen) | Dauer 1.6 s
+> optionen
+Optionen im Gespräch GerdGlueck:
+  1  [0400] (schon gewählt)  „Ich geh dann mal zappen.“
+> option 0400
+[  595.7] OPTION [0400] „Ich geh dann mal zappen.“ angeklickt bei (320,344)
+[  596.0] SAGT W4_GLUE_MAX_0400 | MAX: Ich geh dann mal zappen.
+[  597.4] SAGT W4_GLUE_GER_0410 | GER: Zappen Sie nicht weg! Oder doch! Hauptsache, Sie kommen zurück!
+[  599.5] GESPRÄCH endet: GerdGlueck
+> warte
+> klick @gerd_glueck
+KLICK (375,203) auf: gerd_glueck „Gerd Glück“
+[  611.4] SAGT SYS_PLA_MAX_0010 | MAX: Über alles Lustige haben wir geredet. Jetzt bleibt nur noch das Wichtige übrig. Langweilig, aber wichtig.
+[  613.4] SAGT W4_ABS_GER_0010 | GER: Das war's für heute! Bleiben Sie dran! Nein, wirklich, bleiben Sie dran. Ich habe keine Fragen mehr übrig!
+> warte
+> optionen
+Keine Gesprächs- oder Auswahlzeilen offen.
+> status
+LAGE frei | Raum gluecksrad | Max (290,298) Skala 0.94 | Kamera x=0 | Hand: -
+Offene Rätselschritte (laut Spiel): R9
+> lies D.GerdGlueck.bauplan().optionen.map(func(o): return [o.id, o.get("bleibt", false), o.get("beendet", false), o.get("bedingung_text",""), D.GerdGlueck.get_option(o.id).used, D.GerdGlueck.option_sichtbar(o.id)])
+FEHLER Ausdruck: Expected ',' or ')'
+> lies D.GerdGlueck.bauplan().optionen
+= [{ "id": "0310", "frage": "W4_GLUE_MAX_0310", "antworten": [{ "zeile": "W4_GLUE_GER_0320", "sprecher": "GER", "blasen": ["W4_GLUE_GER_0320"], "regie": "" }, { "zeile": "W4_GLUE_MAX_0580", "sprecher": "MAX", "blasen": ["W4_GLUE_MAX_0580"],
+> lies [D.GerdGlueck.get_option("0010").used, D.GerdGlueck.option_sichtbar("0010"), Z.geloest("R3"), Z.geloest("R4"), Z.geloest("R11a"), Z.geloest("R9")]
+= [true, false, true, true, true, false]

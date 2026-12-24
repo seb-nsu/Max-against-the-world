@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 2,
+   "von": 8,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,41 +45,13 @@
    ]
   },
   "essen": {
-   "von": 8,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
-  },
-  "ruhe_gemalt": {
-   "von": 11,
-   "bilder": 2,
-   "ms": 320,
-   "schleife": true
-  },
-  "reden_pose": {
-   "von": 13,
-   "bilder": 4,
-   "ms": 140,
+   "von": 14,
+   "bilder": 21,
+   "ms": 105,
    "schleife": true
   },
   "karton": {
-   "von": 17,
+   "von": 35,
    "bilder": 5,
    "ms": 110,
    "schleife": false,
@@ -98,6 +70,18 @@
     1,
     0
    ]
+  },
+  "ruhe_gemalt": {
+   "von": 6,
+   "bilder": 2,
+   "ms": 320,
+   "schleife": true
+  },
+  "reden_pose": {
+   "von": 2,
+   "bilder": 4,
+   "ms": 140,
+   "schleife": true
   }
  }
 }

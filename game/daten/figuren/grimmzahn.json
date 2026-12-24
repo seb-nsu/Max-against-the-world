@@ -1,6 +1,6 @@
 {
  "bild": [
-  170,
+  138,
   160
  ],
  "animationen": {
@@ -11,14 +11,14 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 45,
+   "von": 23,
+   "bilder": 12,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 60
   },
   "protest": {
-   "von": 16,
+   "von": 35,
    "bilder": 3,
    "ms": 130,
    "schleife": true,
@@ -43,7 +43,7 @@
    ]
   },
   "talk_geste": {
-   "von": 19,
+   "von": 8,
    "bilder": 5,
    "ms": 110,
    "schleife": true,
@@ -72,7 +72,7 @@
    ]
   },
   "talk": {
-   "von": 28,
+   "von": 17,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -100,7 +100,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 24,
+   "von": 13,
    "bilder": 4,
    "ms": 320,
    "schleife": true
