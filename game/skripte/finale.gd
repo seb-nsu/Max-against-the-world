@@ -889,10 +889,12 @@ const ROBOTER_OFENTUER := Vector2(298, 296)  # links vom Ofen, die Hand an der r
 
 func _roboter_haelt_tuer(laufen: bool) -> void:
 	var r = C.get_character("Modell0815")
-	if not (r is CQFigur) or not r.is_inside_tree() or not r.hat_animation("ofentuer_halten"):
+	if not (r is CQFigur) or not r.is_inside_tree():
 		return
 	var halten := _g("F1b") and not _g("F1d")
-	r.idle_animation = "ofentuer_halten" if halten else "idle"
+	# 08/15 trägt im Finale das Blatt des Hausmeisters (character_modell_0815.gd) und hat dort die Pose
+	var pose := "ofentuer_halten" if r.hat_animation("ofentuer_halten") else "idle"
+	r.idle_animation = pose if halten else "idle"
 	if not halten:
 		r._play_idle()
 		return

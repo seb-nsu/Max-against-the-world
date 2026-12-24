@@ -1227,3 +1227,12 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Zwei Funde, die sich im Raum ähneln, mit einer Probe je Fund prüfen** (`funde/…txt`, Stand holen, klicken, Foto). Das volle Durchspiel war grün, obwohl das zweite Tor im Rauschen noch fehlte.
 - **Kostümvarianten nur mit den Bewegungen bauen, die im Kostüm laufen können.** Der Käsemann war eine Kopie aller 80 Bewegungen von Max, 20 davon kommen vor. Jede Änderung an Max musste umsonst nachgezogen werden. Ermitteln: Räume und Schalter der Variante, dann die Gesten-Tabellen und `max_geste`, zuletzt ein Probelauf, der fehlende Bewegungen meldet.
 - **Klickwege nach Minispielen mit `bis` auf das Ergebnis warten lassen, nicht mit `warte 2`.** Ciceros neuer Abgang (R6-FA-11) machte das Ringen etwas länger, und der Klicktest Welt 2 brach im Hauptstand ab, obwohl das Spiel in Ordnung war. Jetzt wartet er, bis der Paraden-Plan in der Reisetasche liegt.
+
+
+## 53. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
+
+- **Kontaktbogen reicht nicht.** Geteilter Kopf (Waldemar), schwebendes Buch und dritter Arm (Klon) waren im kleinen Bogen nicht zu sehen. Jedes Bild mindestens dreifach vergrößert ansehen und je Bild fragen: Ist der Kopf ganz? Wie viele Arme und Hände? Welche Hand hält den Gegenstand, und ist es dieselbe wie im Bild davor? Ist der Gegenstand derselbe wie im Stand?
+- **Ausschnitt nie durch den Kopf legen.** Animiert wird höchstens 256 x 256. Bei größeren Figuren muss der ganze bewegte Kopf im Ausschnitt liegen, sonst bleibt die obere Hälfte stehen.
+- **Schlüsselpose mit kleiner Maske.** Erst mit `inpaint_image_pro_flash` nur Arm und Gegenstand in die Endpose setzen, dann mit `animate_image_pixminimax` Stand → Schlüsselpose. Ohne Schlüsselpose kamen drei Hände oder Gegenstände aus dem Nichts.
+- **Gegenstand im Stand zuerst.** Humberts Krug war schon im Stand falsch gezeichnet; jede Geste übernahm oder änderte ihn. Erst den Stand richten (`stufe_b_feinheiten.py`), dann Gesten daraus erzeugen.
+- **Palette mit Farbton-Gewicht angleichen.** Reiner RGB-Abstand macht aus grauen Rändern grüne oder braune Punkte.

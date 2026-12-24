@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 13,
+   "von": 8,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,51 +45,34 @@
    ]
   },
   "essen": {
-   "von": 50,
+   "von": 14,
    "bilder": 21,
    "ms": 105,
    "schleife": true
   },
   "karton": {
-   "von": 19,
-   "bilder": 31,
-   "ms": 100,
+   "von": 35,
+   "bilder": 5,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
+    1,
     2,
     3,
     4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
    ]
   },
   "ruhe_gemalt": {
-   "von": 11,
+   "von": 6,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -100,6 +83,5 @@
    "ms": 140,
    "schleife": true
   }
- },
- "spalten": 19
+ }
 }

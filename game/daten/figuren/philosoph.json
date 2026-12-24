@@ -17,7 +17,7 @@
    "schleife": true
   },
   "bart_kratzen": {
-   "von": 37,
+   "von": 26,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -48,48 +48,53 @@
    ]
   },
   "laterne_putzen": {
-   "von": 11,
-   "bilder": 5,
+   "von": 42,
+   "bilder": 12,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
     3,
     4,
-    0,
-    0,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    10,
+    9,
+    10,
+    11,
+    10,
+    9,
+    10,
+    11,
+    10,
+    9,
+    10,
+    11,
+    10,
+    9,
+    10,
+    11,
+    10,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
     0
    ]
   },
   "laterne_spaehen": {
-   "von": 44,
+   "von": 33,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -121,7 +126,7 @@
    ]
   },
   "talk": {
-   "von": 31,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -149,7 +154,7 @@
    ]
   },
   "schimpfen": {
-   "von": 22,
+   "von": 11,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -188,13 +193,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 27,
+   "von": 16,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 19,
+   "von": 8,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -209,6 +214,5 @@
     1
    ]
   }
- },
- "spalten": 37
+ }
 }

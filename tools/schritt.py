@@ -88,8 +88,8 @@ FEST = {
                          "6 px je Bild in 10 von 12 Wechseln, Band-Messung 84"),
     ("grimmzahn", "walk"): (60, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
                          "im Mittel 5 px je Bild (wie Band-Messung)"),
-    ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "
-                       "(vorher 45 aus belege/an-a/gaenge.csv, Beine liefen zu langsam)"),
+    ("minka", "walk"): (24, "PixelLab-Gang 24.12.2026 (8 Bilder à 50 ms): die Pfoten am Boden wandern 3 px je Bild "
+                       "(vorher 12 beim Code-Gang)"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "
                          "wandern 4 bis 8 px je Bild (Summe 85)"),
     # CX-2 (5.12.): Weg nach vorn/hinten, die Pfoten wandern im Bild nicht seitlich, Messung 0. Gewählt so, dass die

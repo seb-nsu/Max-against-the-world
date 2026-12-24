@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 41,
+   "von": 17,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "arme_ausbreiten": {
-   "von": 209,
+   "von": 131,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -64,7 +64,7 @@
    ]
   },
   "sofa_klopfen": {
-   "von": 101,
+   "von": 23,
    "bilder": 20,
    "ms": 100,
    "schleife": false,
@@ -92,7 +92,7 @@
    ]
   },
   "publikum": {
-   "von": 216,
+   "von": 138,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -110,7 +110,7 @@
    ]
   },
   "monitorwand": {
-   "von": 219,
+   "von": 141,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -129,13 +129,13 @@
    ]
   },
   "hinsetzen": {
-   "von": 154,
+   "von": 76,
    "bilder": 16,
    "ms": 110,
    "schleife": false
   },
   "starren": {
-   "von": 121,
+   "von": 43,
    "bilder": 33,
    "ms": 90,
    "schleife": false,
@@ -173,7 +173,7 @@
    ]
   },
   "halb_aufstehen": {
-   "von": 170,
+   "von": 92,
    "bilder": 23,
    "ms": 70,
    "schleife": false,
@@ -215,7 +215,7 @@
    ]
   },
   "gesicht_haende": {
-   "von": 193,
+   "von": 115,
    "bilder": 16,
    "ms": 90,
    "schleife": false,
@@ -248,7 +248,7 @@
    ]
   },
   "fernbedienung": {
-   "von": 29,
+   "von": 8,
    "bilder": 3,
    "ms": 130,
    "schleife": false,
@@ -270,7 +270,7 @@
    ]
   },
   "aufstehen": {
-   "von": 66,
+   "von": 151,
    "bilder": 35,
    "ms": 100,
    "schleife": false,
@@ -300,7 +300,6 @@
     25,
     26,
     27,
-    28,
     29,
     30,
     31,
@@ -311,7 +310,7 @@
    ]
   },
   "sitzen": {
-   "von": 35,
+   "von": 11,
    "bilder": 2,
    "ms": 200,
    "schleife": true,
@@ -320,7 +319,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 37,
+   "von": 13,
    "bilder": 4,
    "ms": 282,
    "schleife": true
@@ -332,7 +331,7 @@
    "schleife": true
   },
   "sitzen_reden": {
-   "von": 223,
+   "von": 145,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -361,5 +360,5 @@
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 51
+ "spalten": 78
 }

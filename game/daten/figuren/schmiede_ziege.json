@@ -23,7 +23,7 @@
    "schleife": true
   },
   "drehen": {
-   "von": 32,
+   "von": 20,
    "bilder": 26,
    "ms": 60,
    "schleife": false,
@@ -88,12 +88,11 @@
    ]
   },
   "gehen": {
-   "von": 24,
+   "von": 46,
    "bilder": 8,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 160
+   "schritt_px": 16
   }
- },
- "spalten": 32
+ }
 }
