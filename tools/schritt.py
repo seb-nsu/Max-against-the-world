@@ -56,7 +56,9 @@ FEST = {
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),
-    ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
+    ("leonidas", "walk"): (85, "Beine im Schnitt des Stands (24.12.2026, tools/lauf_rig/leonidas_beine.py): der "
+                               "Standfuß wandert je Zyklus 85 px"),
+    ("leonidas", "rueckwaerts"): (85, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
     ("minka", "walk"): (12, "Animationsprüfung 10.12.2026: Pfoten am Boden decken sich bei 0 bis 2 px je Bild "

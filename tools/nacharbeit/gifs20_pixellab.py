@@ -82,8 +82,15 @@ PLAN = {
     ("leonidas", "pfeife_drehen"): ([("leonidas_pfeife_drehen", 256, range(0, 11))],
                                     _hin_her([0, 0, 1, 2, 3, 4, 5, 6, 7],
                                              [8, 8, 9, 8, 10, 8, 8, 9, 8, 10, 8, 8, 8]), 120),
-    # dieselben Posen und derselbe Ablauf wie bisher (folge None), Schuhe des Stands
-    ("leonidas", "bruellen"): ([("leonidas_bruellen", 256, range(0, 8))], None, 120),
+    # Gang und Rückwärtsgang: Beine im Schnitt des Stands (tools/lauf_rig/leonidas_beine.py, 24.12.)
+    ("leonidas", "walk"): ([("leonidas_gang", 256, range(0, 8))], [], 100),
+    ("leonidas", "rueckwaerts"): ([("leonidas_gang", 256, range(7, -1, -1))], [], 100),
+    # Animationsprüfung 24.12.: Er dreht sich beim Schrei nicht mehr nach links weg. Die Hand löst sich von der
+    # Hüfte (1), der Kopf geht in den Nacken (2), Schrei mit bebendem Kopf (3, 4). Dann greift die Hand über die
+    # Brust zur Pfeife (5, 8, 7), Pfiff (9), Zeigen (10, 6) und zurück an die Hüfte (11)
+    ("leonidas", "bruellen"): ([("leonidas_bruellen", 256, range(0, 12))],
+                               [0, 1, 2, 3, 3, 4, 3, 4, 3, 4, 3, 4, 3, 4, 3, 3, 2, 11, 5, 8, 8, 7,
+                                *[9] * 11, *[10] * 11, 6, 11, 0, 0], 120),
 }
 
 
@@ -221,7 +228,8 @@ def bauen(fid, namen):
             roh = streifen(name, w)
             for k in nummern:
                 c = sc.krumen_weg(auf_palette(schuhe(roh[k]), pal), 30)
-                fertig[an].append(sc.schieben(c, 0, c.shape[0] - 1 - UNTEN - luft - fussreihe(c)))
+                runter = 0 if name in OHNE_SCHIEBEN else c.shape[0] - 1 - UNTEN - luft - fussreihe(c)
+                fertig[an].append(sc.schieben(c, 0, runter))
     # Zelle so weit vergrößern, dass jede Bewegung hineinpasst
     links = rechts = oben = 0
     for c in (c for l in fertig.values() for c in l):
@@ -251,14 +259,16 @@ def bauen(fid, namen):
         a["bilder"] = 0
         sc.anhaengen(b, an, zellen)
         _, folge, a["ms"] = PLAN[(fid, an)]
-        a["folge"] = folge or a["folge"]
-        print(f"{fid} {an}: {len(zellen)} Bilder, {len(a['folge']) * a['ms'] / 1000:.1f} s, Zelle {b.W}×{b.H}")
+        if folge:
+            a["folge"] = folge
+        print(f"{fid} {an}: {len(zellen)} Bilder, {len(a.get('folge', zellen)) * a['ms'] / 1000:.1f} s, Zelle {b.W}×{b.H}")
     zeilen_kuerzen(b)
     for an, v in b.d["animationen"].items():   # keine Animation darf auf leere Zellen zeigen
         assert all(b.get(an, i)[..., 3].any() for i in range(v["bilder"])), (fid, an)
     b.speichern()
 
 
+OHNE_SCHIEBEN = {"leonidas_gang"}   # steht schon auf der Fußlinie (Standfuß wechselt zwischen nah und fern)
 # Farben, die im Bogen vorkommen, aber nicht in die Bewegung gehören: Kalles grelles Orange (Schuh) flackerte in der
 # Weste, das Rosa am Rand von Leonidas ist ein Rest des Magenta-Hintergrunds
 OHNE_FARBE = {"kalle": [(239, 163, 39)], "leonidas": [(181, 80, 136)]}
