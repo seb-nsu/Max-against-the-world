@@ -257,6 +257,7 @@ ROT = (255, 0, 68)
 ROSA = ((246, 117, 122), (255, 119, 119))
 DUNKELROT = (162, 38, 51)
 TUERKIS = (44, 232, 245)
+HELLGRAU = (192, 203, 220)
 
 
 def kater_pal(b):
@@ -297,7 +298,13 @@ def nr_85():
     z = {n: pupille(kater(b, c, pal, um), um) for n, c in z.items()}
     for n in (21, 22, 23, 24):   # im Flug weht nur der Schweif, Kopf und Rumpf bleiben Bild 20
         z[n][:, 62:] = z[20][:, 62:]
+    # Der Anhänger fehlt im GIF beim Absprung, das ferne Auge verwischt in Bild 10
     zahl = list(z)
+    for i, (y, x) in {5: (78, 111), 7: (72, 117), 8: (70, 120)}.items():
+        z[zahl[i]][y:y + 3, x:x + 2] = (*TUERKIS, 255)
+    c = z[10]
+    c[58:62, 111:114] = ((254, 174, 52, 255))
+    c[59:61, 112] = (*um, 255)
     # Nach 0,55 s zieht _abreise() ihn weg, dann muss er schon fliegen
     folge = [6, 6, 6, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 24, 20, 21, 22, 23, 24, 20]
     einbauen(b, "gezogen", list(z.values()), [zahl.index(n) for n in folge], 50)
@@ -317,6 +324,12 @@ def nr_86():
         w[62:] = False
         w[:, :85] = False
         ersetzen(c, w & ~ndimage.binary_opening(w, np.ones((3, 2), bool)), ist(c, hell))
+        # über dem Halsband bleibt nur die Schnauze weiß (vorderste 11 Spalten), keine Flecken auf der Wange
+        for x in range(85, 130):
+            band = np.flatnonzero(ist(c, ROT, DUNKELROT)[62:, x])
+            sp = c[:62 + band[0] if len(band) else 66, x]
+            if len(sp) and x < np.flatnonzero((c[50:64, :, 3] > 0).any(0)).max() - 11:
+                sp[ist(sp, weiss)] = (*hell, 255)
         c[80:83, 76:88] = st[80:83, 76:88]   # Strich am Schenkel flackert sonst
         d = ist(c, DUNKELROT)
         d[:58] = False
@@ -346,6 +359,11 @@ def nr_86():
     einbauen(b, "niesen", aus, folge, 75)
 
 
+# Auge beim Aufstehen (Bild: Zeile, Spalte oben links); im GIF wechselt es zwischen Orange, Rot und Schwarz
+AUGE_AUFSTEHEN = {1: (57, 104), 2: (59, 105), 3: (62, 107), 16: (67, 107), 17: (63, 107), 18: (61, 107), 19: (60, 106),
+                  20: (59, 106), 21: (59, 106), 22: (59, 106)}
+
+
 def nr_87():
     b = Bogen("pixel")
     z = laden(87)
@@ -354,6 +372,11 @@ def nr_87():
     um = randfarbe(b.get("idle", 0))
     aus = [b.get("idle", 0)] + [kater(b, c, pal, um) for c in z.values()]
     zahl = len(aus)
+    auge = aus[0][56:59, 102:107].copy()
+    for i, (y, x) in AUGE_AUFSTEHEN.items():
+        feld = aus[i][y - 1:y + 4, x - 1:x + 6]
+        feld[ist(feld, um) | (feld[..., 0].astype(int) > feld[..., 2] + 20)] = (*HELLGRAU, 255)
+        aus[i][y:y + 3, x:x + 5] = auge
     einbauen(b, "aufstehen", aus, [*range(8), 8, 8, 9, *range(10, zahl), zahl - 1], 65)
 
 
@@ -409,9 +432,6 @@ def nr_88():
     einbauen(b, "gehen", aus, None, 46)
 
 
-JACKE_BIS = 76   # Spalte im Stand, bis zu der die Jacke übernommen wird; rechts davon bewegen sich die Arme
-
-
 KARTON = (13, 3, 2)   # Linienfarbe des Nudelkartons im Stand
 
 
@@ -428,20 +448,123 @@ def karton_lage(c):
     return y0, int(np.median([xs[ys == y].min() for y in zeilen])), int(np.median([xs[ys == y].max() for y in zeilen]))
 
 
-def karton_linien(c, y0, x0, x1):
-    """Schwarze Konturen wie im Stand: Rand, Seiten, Falz und die Kante über der Hand."""
-    haut = ist(c, (241, 186, 157))
-    unten = {}
-    for x in range(x0, x1 + 1):
-        ys = [y for y in range(y0 + 3, y0 + 11) if haut[y, x]]
-        unten[x] = ys[0] if ys else y0 + 7
-    unten = dict(zip(unten, ndimage.median_filter(np.array(list(unten.values())), size=5, mode="nearest").tolist()))
-    c[y0 - 1, x0 - 1:x1 + 2] = (*KARTON, 255)
-    for x, dick in ((x0 - 1, 0), (x1 + 1, 0), (x1 - 3, 1)):
-        c[y0:unten[min(max(x, x0), x1)] - dick, x] = (*KARTON, 255)
-    for x, y in unten.items():
-        c[y - 1, x] = (*KARTON, 255)
+def schablone(st, *felder):
+    """Ausschnitt des Standbilds aus Rechtecken (Zeile von, bis, Spalte von, bis), alles andere leer."""
+    n = np.zeros_like(st)
+    for y0, y1, x0, x1 in felder:
+        n[y0:y1, x0:x1] = st[y0:y1, x0:x1]
+    return n
+
+
+def drauf(c, *lagen):
+    for o in lagen:
+        m = o[..., 3] > 0
+        c[m] = o[m]
     return c
+
+
+def verdoppeln(c):
+    """Scale2x: doppelt so groß ohne Zwischenfarben, Schrägen bleiben glatt."""
+    k = np.pad(c, ((1, 1), (1, 1), (0, 0)), "edge")
+    o, u, li, re, m = k[:-2, 1:-1], k[2:, 1:-1], k[1:-1, :-2], k[1:-1, 2:], c
+    g = lambda p, q: np.all(p == q, -1)  # noqa: E731
+    n = np.repeat(np.repeat(c, 2, 0), 2, 1)
+    for (y, x), p, q, r, s in (((0, 0), o, li, re, u), ((0, 1), o, re, li, u), ((1, 0), u, li, re, o), ((1, 1), u, re, li, o)):
+        w = g(p, q) & ~g(p, r) & ~g(q, s)
+        n[y::2, x::2] = np.where(w[..., None], p, m)
+    return n
+
+
+def gedreht(c, grad, dreh):
+    """Pixelgrafik um dreh = (Zeile, Spalte) im Uhrzeigersinn drehen, ohne neue Farben."""
+    if not grad:
+        return c.copy()
+    g = verdoppeln(verdoppeln(verdoppeln(c)))
+    w = np.deg2rad(grad)
+    y, x = np.indices(c.shape[:2])
+    dy, dx = y - dreh[0], x - dreh[1]
+    qy = np.floor((dreh[0] + dy * np.cos(w) - dx * np.sin(w) + .5) * 8).astype(int)
+    qx = np.floor((dreh[1] + dy * np.sin(w) + dx * np.cos(w) + .5) * 8).astype(int)
+    drin = (qy >= 0) & (qy < g.shape[0]) & (qx >= 0) & (qx < g.shape[1])
+    return np.where(drin[..., None], g[np.clip(qy, 0, g.shape[0] - 1), np.clip(qx, 0, g.shape[1] - 1)], 0)
+
+
+HALS = (47, 73)   # Drehpunkt des Kopfes der Rebellin im Stand (Zeile, Spalte)
+
+
+# Kopf je GIF-Bild: Grad, Versatz nach unten, Versatz nach vorn (am GIF eingemessen und geglättet)
+KOPF_LAGEN = [(0, 0, 0), (0, 0, 0), (0, 0, 1), (0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 1, 4), (0, 1, 5), (2, 1, 6), (4, 2, 7),
+              (6, 2, 7), (8, 2, 6), (8, 2, 6), (8, 1, 5), (6, 1, 5), (4, 1, 4), (2, 1, 3), (0, 0, 3), (0, 0, 1), (0, 0, 0),
+              (0, 0, 0)]
+# Bilder, in denen Hand und Nudeln im GIF verschmelzen: ferne Hand aus dem Stand, Versatz (nach unten, nach vorn)
+HAND_LAGEN = {0: (0, 0), 1: (-2, 1), 16: (-1, 7), 17: (0, 5), 18: (0, 2), 19: (0, 1), 20: (0, 0)}
+# Stäbchen je Bild: Spitze (x, y), Ende (x, y); im GIF sind sie nur gestrichelt zu erkennen
+STAEBCHEN = {2: (94, 43, 113, 38), 3: (94, 43, 116, 39), 4: (94, 41, 117, 37), 5: (93, 41, 118, 37), 6: (92, 41, 118, 38),
+             7: (93, 41, 118, 38), 8: (95, 42, 118, 38), 9: (95, 42, 118, 38), 10: (95, 42, 118, 38), 11: (96, 42, 119, 39),
+             12: (95, 44, 125, 41), 13: (94, 46, 125, 40), 14: (95, 49, 124, 40), 15: (100, 50, 121, 40)}
+HELL, NUDEL, NUDELSCHATTEN = (241, 186, 157), (197, 159, 118), (169, 122, 103)
+
+
+def geneigt(rumpf, c):
+    """Oberkörper aus dem Stand, je Zeile der Neigung des Rückens im GIF nachgeführt; ab der Hüfte steht er still."""
+    n = rumpf.copy()
+    zl = np.arange(48, 102)
+    links = np.array([np.nonzero(c[y, :, 3])[0][0] - np.nonzero(rumpf[y, :, 3])[0][0] for y in zl])
+    neigung = np.polyfit(zl, np.clip(links, -3, 8), 2)
+    for y in range(39, 102):
+        n[y] = np.roll(rumpf[y], int(round(np.polyval(neigung, max(y, 48)))), 0)
+    return n
+
+
+def ferner_aermel(c, um):
+    """Ärmel des fernen Arms aus dem GIF, hinter Rumpf und Karton."""
+    y, x = np.indices(c.shape[:2])
+    r = c[..., :3].astype(int)
+    m = (c[..., 3] > 0) & ~((r[..., 0] > 100) & (r[..., 0] > r[..., 2] + 25)) & (x >= 90) & (y >= 50) & (y < 86)
+    m = ndimage.binary_opening(m, np.ones((3, 3), bool))
+    n = np.zeros_like(c)
+    n[m] = (57, 54, 51, 255)
+    n[m & (r.sum(-1) < 125)] = (26, 15, 15, 255)
+    return umriss(einzelpixel(n), um)
+
+
+def essen_vorn(c, rand, um, hand=None, staebchen=None):
+    """Nudeln, ferne Hand und Stäbchen aus dem GIF in den Farben des Standbilds. hand: Hand aus dem Stand statt der im GIF."""
+    y, x = np.indices(c.shape[:2])
+    r = c[..., :3].astype(int)
+    an = c[..., 3] > 0
+    haut = ist(c, HELL)
+    m = an & (r[..., 0] > 100) & (r[..., 0] > r[..., 2] + 25) & (y < rand)
+    m &= (x >= 97) | (x >= 87) & (y >= 41) & ~haut | (x >= 87) & (y >= rand - 4)
+    m = ndimage.binary_opening(m & (y >= 36), np.ones((2, 2), bool))
+    m |= ndimage.binary_closing(m, np.ones((3, 3), bool)) & an & ~ist(c, um)
+    n = np.zeros_like(c)
+    if hand is None:
+        faust = ndimage.binary_opening(m & (y < rand - 4) & (x >= 98), np.ones((3, 3), bool))
+    else:
+        faust = np.zeros(m.shape, bool)
+    nudeln = m & ~faust
+    n[nudeln] = (*NUDEL, 255)
+    n[nudeln & (x % 3 == 1) & (y < rand - 2)] = (*NUDELSCHATTEN, 255)   # einzelne Nudeln
+    if staebchen:
+        xa, ya, xb, yb = staebchen
+        for q in range(xa, xb + 1):
+            f = (q - xa) / (xb - xa)
+            for y_ in (ya + f * (yb - ya), ya + 1 + f * (yb + 2 - ya)):
+                n[int(round(y_)), q] = (*um, 255)
+    n[faust] = (*HELL, 255)
+    n[nudeln & ndimage.binary_dilation(faust, KREUZ)] = (*KARTON, 255)
+    aussen = ndimage.binary_dilation(m, KREUZ) & ~m & (n[..., 3] == 0) & (y < rand)
+    n[aussen] = (*um, 255)
+    if faust.any():   # Finger wie im Stand: drei kurze Linien
+        ys, xs = np.nonzero(faust)
+        for k in (2, 4, 6):
+            zeile = xs[ys == ys.min() + k]
+            if len(zeile):
+                n[ys.min() + k, zeile.min():zeile.min() + 4] = (*KARTON, 255)
+    if hand is not None:
+        drauf(n, hand)
+    return n
 
 
 def nr_89():
@@ -449,33 +572,31 @@ def nr_89():
     z = laden(89)
     st = b.get("idle", 0)
     pal, um = palette(st), randfarbe(st)
-    zeile, spalte = np.indices(st.shape[:2])
-    haarlila = pal[np.argmin(np.abs(pal.astype(int) - (90, 42, 100)).sum(1))]
+    kopf = schablone(st, (0, 39, 40, 110), (39, 44, 62, 88), (44, 48, 67, 86))
+    griff = schablone(st, (61, 68, 89, 110), (68, 74, 86, 110), (74, 86, 87, 105))   # Karton und nahe Hand
+    griff[63, 90:104] = (*KARTON, 255)   # Rand des Kartons durchgehend schwarz
+    essen = schablone(st, (40, 61, 88, 115), (61, 63, 100, 110))   # ferne Hand mit Stäbchen, Nudeln, Klappen
+    faust = schablone(st, (40, 49, 95, 115), (49, 57, 97, 115))
+    rumpf = st.copy()
+    for teil in (kopf, griff, essen):
+        rumpf[teil[..., 3] > 0] = 0
+    roh = {n: groesste(auf_palette(c, pal)) for n, c in z.items()}
+    y0 = ndimage.median_filter(np.array([karton_lage(c)[0] for c in roh.values()]), size=3, mode="nearest")
     aus = []
-    for c in z.values():
-        c = groesste(auf_palette(c, pal))
-        lila = (c[..., 3] > 0) & (c[..., 0].astype(int) > c[..., 1] + 25) & (c[..., 2].astype(int) > c[..., 1] + 25)
-        # Haar und Aufnäher bleiben; an Brille, Hals, Stäbchen und Schachtel ist es Magenta-Rest
-        lila &= (spalte >= 93) | (spalte >= 84) & (zeile >= 28) | (spalte >= 78) & (zeile >= 44)
-        c = einzelpixel(umriss(ersetzen(c, lila, (c[..., 3] > 0) & ~lila), um))
-        # Dunkle Haarsträhne an der Stirn: im Stand ist sie lila, nur der Rand ist dunkel
-        haar = ist(c, um) & ndimage.binary_erosion(c[..., 3] > 0, KREUZ) & (zeile < 27) & (spalte > 84)
-        haar &= ndimage.binary_opening(ist(c, um), np.ones((2, 2), bool))
-        c[haar, :3] = haarlila
-        # Jacke aus dem Stand (scharfe Nähte, richtige Aufnäher), je Zeile der Neigung des Rückens nachgeführt
-        zl = np.arange(52, 102)
-        links = np.array([np.nonzero(c[y, :, 3])[0][0] - np.nonzero(st[y, :, 3])[0][0] for y in zl])
-        neigung = np.polyfit(zl, np.clip(links, -3, 8), 2)
-        for y in zl:
-            dx = int(round(np.polyval(neigung, y)))
-            bis = JACKE_BIS + (0 if y > 62 else (y - 62) // 2)
-            c[y, :bis + dx] = 0
-            c[y, max(0, dx):bis + dx] = st[y, max(0, -dx):bis]
-        c[102:] = st[102:]   # Beine stehen still
-        aus.append(c)
-    lagen = ndimage.median_filter(np.array([karton_lage(c) for c in aus]), size=(3, 1), mode="nearest")
-    for c, lage in zip(aus, lagen):
-        karton_linien(c, *lage)
+    for i, (c, (grad, dy, dx), rand) in enumerate(zip(roh.values(), KOPF_LAGEN, y0)):
+        n = drauf(np.zeros_like(st), ferner_aermel(c, um), geneigt(rumpf, c))
+        drauf(n, np.roll(gedreht(kopf, grad, HALS), (dy, dx), (0, 1)))
+        loch = ndimage.binary_closing(np.pad(n[..., 3] > 0, 4), np.ones((1, 7), bool))[4:-4, 4:-4] & (n[..., 3] == 0)
+        loch[:40] = loch[50:] = loch[:, 80:] = False
+        n[loch] = (*KARTON, 255)   # Spalt zwischen Nacken und Kragen
+        if i in (0, 20):   # Anfang und Ende wie im Stand
+            drauf(n, essen)
+        elif i in HAND_LAGEN:
+            drauf(n, essen_vorn(c, rand, um, np.roll(faust, HAND_LAGEN[i], (0, 1))))
+        else:
+            drauf(n, essen_vorn(c, rand, um, staebchen=STAEBCHEN[i]))
+        drauf(n, np.roll(griff, 0 if i in (0, 20) else rand - 63, 0))
+        aus.append(groesste(n))
     einbauen(b, "essen", aus, None, 105)
 
 
@@ -634,6 +755,22 @@ BAND_LINIE = {10: (65, 50, 54, 62), 11: (66, 44, 60, 51), 16: (62, 44, 51, 57), 
 HAENDE = [(11, 10, (67, 87, 26), (-20, -7)), (16, 17, (31, 50, 32), (-2, -6))]
 
 
+def hautrein(c):
+    """Schreiber: braune Sprenkel (bis 8 Pixel, ohne Kontakt zur Kontur) in der Haut an die Umgebung angleichen."""
+    for f in ((184, 111, 80), (194, 133, 105), (228, 166, 114)):
+        l, n = ndimage.label(ist(c, f), structure=KREUZ)
+        for k in range(1, n + 1):
+            m = l == k
+            if m.sum() > 8:
+                continue
+            nb = c[ndimage.binary_dilation(m, KREUZ) & ~m]
+            haut = nb[(nb[:, 3] > 0) & (nb[:, :3].astype(int).sum(1) > 300) & (nb[:, :3].astype(int).sum(1) < 560)]
+            if len(haut) >= len(nb) * .7:
+                w, z = np.unique(haut[:, :3], axis=0, return_counts=True)
+                c[m, :3] = w[z.argmax()]
+    return c
+
+
 def nr_93():
     b = Bogen("schreiber")
     _breiter_bis(b, 140)
@@ -646,7 +783,7 @@ def nr_93():
     nur[-2:] = False
     band = stirnband(st, um)
     for nr, c in z.items():
-        c = einzelpixel(umriss(groesste(auf_palette(c, pal)), um, nur))
+        c = hautrein(einzelpixel(umriss(groesste(auf_palette(c, pal)), um, nur)))
         if nr == 8:   # winziger Spalt zwischen Kinn und Arm
             c[73:82, 74:85] = (*SCHATTENHAUT, 255)
         if nr in BAND_VERSATZ:
