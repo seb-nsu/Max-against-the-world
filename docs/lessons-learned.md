@@ -1134,3 +1134,12 @@ Zehn Animationen (Goblin gähnen; Hermes Tasche; Hyäne lachen; Kalle Tabelle, z
 - **Gegenstände brauchen eine Herkunft:** Kalles Blatt lag plötzlich am Boden. Jetzt rutscht es beim Hocken aus der Weste und wird am Ende wieder eingesteckt.
 - **Beine im Schnitt des Stands** (Animationsprüfung 24.12., Leonidas): Das Lauf-Rig zeichnete weite Hosen mit schwarzen Kanten. `tools/lauf_rig/leonidas_beine.py` nimmt nur die Gelenkwinkel und zeichnet das Bein neu: weiche Mittellinie, Breite von der Hüfte zum Bündchen verjüngt, Streifen, Schuh aus dem Stand in voller Größe. Gut übertragbar auf andere Figuren mit schlichter Hose.
 - **Gespiegelte Pose prüfen, bevor man neu zeichnet:** Leonidas drehte sich beim Schrei nach links weg, weil die gemalte Pose falsch herum war. Gespiegelt passt der Oberkörper genau auf die Beine des Stands.
+
+## 30. GIFs 84–93 direkt vom Raster (22. Dezember 2026)
+
+- **Vergrößerter Spiel-Sprite als Gemini-Vorlage macht PixelLab überflüssig.** Das GIF behält Maßstab und Lage der Vorlage. Jedes Bild lässt sich darum genau auf das Spielraster abtasten (4×4 Proben je Spielpixel, mittlere Farbe), mit Farbabgleich über GIF-Bild 0 gegen den Stand und der Palette der Figur. Zehn Animationen, 0 Generierungen (`tools/nacharbeit/gifs24.py`). Der Maßstab liegt 2 bis 2,5 % über dem rechnerischen, also immer an Bild 0 einmessen.
+- **Magenta-Ränder** werden beim Abtasten zu roten und lila Punkten: Randpixel mit Magenta-Anteil gleich als Umriss zählen.
+- **Bei großen Figuren (Maßstab unter 1,6) gehen Innenlinien verloren.** Was sich nicht oder nur geneigt bewegt, aus dem Stand übernehmen: ganzer Körper von Schmidt am Kopierer. Bei der Rebellin wirkte das Gemisch aus scharfer Jacke und weichem Kopf im Wechsel zum Stand falsch: Jetzt sind Kopf, Jacke, Karton und Hände Ebenen aus dem Stand, das GIF gibt nur Lage und Drehung je Bild vor.
+- **Kleine Merkmale (Auge, Marke, Schnauze) wechseln beim Abtasten von Bild zu Bild Farbe und Form.** Auf einem Bogen mit allen Bildern vergrößert vergleichen und aus dem Stand einsetzen.
+- **Gemini dreht Gegenstände im Maul nicht mit.** Das Schwert der Ziege blieb von vorn gleich lang und sprang dann auf die andere Seite. Abhilfe: Klinge je Bild verkürzen, bis sie zum Betrachter zeigt, dann auf der anderen Seite wieder wachsen lassen.
+- **GIF-Rand prüfen:** Beim vollen Strecken schnitt er die Hand des Schreibers ab. In der Vorlage über der Figur mehr Platz lassen; sonst die ganze Hand aus dem Nachbarbild ans Handgelenk setzen.
