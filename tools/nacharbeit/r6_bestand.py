@@ -13,6 +13,9 @@ schon angewendet ist, ein zweiter Lauf ändert nichts. Viele dieser Blätter än
 - R6-AN-102 empfangsdame talk: Kaugummiblase in den Redezellen weg; Kinn und Lippen aus der Kaugummi-Zelle ohne Blase.
 - R6-AN-106, R6-AN-303: durchsichtige Löcher und 1-px-Schlitze gefüllt (gerd_glueck blister, laecheln_einfrieren,
   reden_arme; modell_0815 reden_pose; waldemar fussbad; zeldina kiste_schwert; zombie ins_grab, aufstehen).
+- Animationsprüfung 24.12. (Stufe B) gerd_glueck laecheln_einfrieren: nackte Brust in den gezeichneten Posen wird
+  weißes Hemd, das Wellenmuster im Sakko wird geglättet (Werte wie Paket 9 in tools/nacharbeit/gesten9_pixellab.py,
+  damit eigenwerbung, preisschild, blister und laecheln_einfrieren gleich aussehen).
 - R6-AN-108 kommissar notieren, notizbuch_zu: Folge beginnt und endet mit dem Buch in der Hand wie im Stand.
 
 Aufruf: python3 tools/nacharbeit/r6_bestand.py
@@ -317,6 +320,60 @@ def kommissar_folgen():
     return b.speichern()
 
 
+# ------------------------------------------------------------------------- Gerd: Hemd und Sakko (Stufe B)
+# Wie Paket 9: Haut ab der Hemdzeile im Brustkasten wird Hemd, linke Randspalte Schatten; Hände per Kasten ausgenommen.
+# (Bilder, erste Hemdzeile, Brustkasten x0, y0, x1, y1, Ausschlusskästen)
+GERD_HEMD = {"laecheln_einfrieren": ((1, 2), 50, (66, 46, 90, 78), [(85, 74, 120, 95)])}
+HEMD_WEISS, HEMD_SCHATTEN = (243, 245, 250, 255), (187, 188, 212, 255)
+STOFF_LILA = [(125, 57, 171), (100, 42, 144), (171, 95, 216), (223, 149, 247)]
+STOFF_MUSTER = [(38, 43, 68)]
+
+
+def _farben(c, farben):
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= (c[..., 3] > 0) & np.all(c[..., :3] == f, axis=-1)
+    return m
+
+
+def _kasten(shape, x0, y0, x1, y1):
+    m = np.zeros(shape[:2], bool)
+    m[y0:y1, x0:x1] = True
+    return m
+
+
+def gerd_hemd():
+    b = Blatt("gerd_glueck")
+    for name, (bilder, ab, kasten, ohne) in GERD_HEMD.items():
+        an = b.anim(name)
+        for j in bilder:
+            c = b.zelle(an["von"] + j)
+            alt = c.copy()
+            haut = (c[..., 3] > 0) & (c[..., 0] > 200) & (c[..., 1] > 150)
+            m = haut & (c[..., 0].astype(int) > c[..., 1].astype(int) + 30) & _kasten(c.shape, *kasten)
+            for k in ohne:
+                m &= ~_kasten(c.shape, *k)
+            m[:ab] = False
+            c[m] = HEMD_WEISS
+            rand = m.copy()
+            rand[:, 1:] = m[:, 1:] & ~m[:, :-1]
+            c[rand] = HEMD_SCHATTEN
+            # Sakko: dunkelblaue Musterpixel mit überwiegend lila Umgebung bekommen die nächste Lilafarbe
+            # (wiederholt, bis nichts mehr kippt, damit ein zweiter Lauf nichts ändert)
+            for _ in range(20):
+                lila = _farben(c, STOFF_LILA)
+                muster = _farben(c, STOFF_MUSTER) & ndimage.binary_erosion(c[..., 3] > 0, iterations=2)
+                muster &= ndimage.uniform_filter(lila.astype(float), 5) > 0.35
+                if not muster.any():
+                    break
+                _, (iy, ix) = ndimage.distance_transform_edt(~lila, return_indices=True)
+                c[muster] = c[iy[muster], ix[muster]]
+            if not np.array_equal(alt, c):
+                b.png_neu = True
+    return b.speichern()
+
+
 if __name__ == "__main__":
-    for f in (fledermann_laken, kalle_kabel, zappmann_sitzen_reden, empfangsdame_talk, loecher, kommissar_folgen):
+    for f in (fledermann_laken, kalle_kabel, zappmann_sitzen_reden, empfangsdame_talk, loecher, kommissar_folgen,
+              gerd_hemd):
         print(f"{f.__name__}: {f() or 'unverändert'}")
