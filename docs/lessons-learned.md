@@ -1227,3 +1227,10 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Zwei Funde, die sich im Raum ähneln, mit einer Probe je Fund prüfen** (`funde/…txt`, Stand holen, klicken, Foto). Das volle Durchspiel war grün, obwohl das zweite Tor im Rauschen noch fehlte.
 - **Kostümvarianten nur mit den Bewegungen bauen, die im Kostüm laufen können.** Der Käsemann war eine Kopie aller 80 Bewegungen von Max, 20 davon kommen vor. Jede Änderung an Max musste umsonst nachgezogen werden. Ermitteln: Räume und Schalter der Variante, dann die Gesten-Tabellen und `max_geste`, zuletzt ein Probelauf, der fehlende Bewegungen meldet.
 - **Klickwege nach Minispielen mit `bis` auf das Ergebnis warten lassen, nicht mit `warte 2`.** Ciceros neuer Abgang (R6-FA-11) machte das Ringen etwas länger, und der Klicktest Welt 2 brach im Hauptstand ab, obwohl das Spiel in Ordnung war. Jetzt wartet er, bis der Paraden-Plan in der Reisetasche liegt.
+
+## 54. Bildszenen statt Erzählsatz (24. Dezember 2026, Review R6-W4-215)
+
+- Sturz in den Bottich und Albtraum: Schlüsselbild mit PixelLab `edit_image_pro_flash` aus dem vorhandenen Bild ändern, dann `animate_image_pixminimax` zwischen erstem und letztem Bild. Bis 256 × 256 klappt das auch mit einem Ausschnitt des Raums.
+- Solange eine Bildszene Max und Pixel selbst zeichnet, die echten Figuren ganz ausblenden (`visible`), sonst stehen sie doppelt da. Ein Raumbild als Kulisse gehört auf z −1, sonst verdeckt es die Nebenfiguren.
+- Die Erzählzeile steht oben bei y = 52. Spielt die Szene dort, `Spiel.erzaehl_y` für ihre Dauer umsetzen.
+- Bilder derselben Figur aus verschiedenen Gesten haben verschiedene Fußhöhen in der Zelle: vor dem Einbau die Unterkanten messen.
