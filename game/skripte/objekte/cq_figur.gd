@@ -1006,6 +1006,10 @@ func _zur_ruhe() -> void:
 		_play_idle()
 
 
+## Bild, in dem eine Einleitung (<name>_ein) in ihre Redebewegung überging, siehe _play_idle()
+var _einleitung_bild := -1
+
+
 func _play_idle() -> void:
 	_gang_tempo(1.0)
 	if geste_laeuft:
@@ -1017,6 +1021,33 @@ func _play_idle() -> void:
 		ap.play("talk")
 		return
 	var vorher := current_animation
+	# Ausklang, Gegenstück zur Einleitung in _play_talk(): „<name>_aus“ läuft einmal, bevor die Ruhe beginnt
+	# (Opa nimmt nach der Panik die Hände wieder herunter)
+	var spieler := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	# Einleitung zu Ende, der Satz läuft noch: Popochiu ruft nach jeder fertigen Bewegung die Ruhe, oft mehrmals im
+	# selben Bild (jedes play_animation() wartet für sich). Kam das vor dem Zeitgeber in _play_talk() an, stand die
+	# Figur für den ganzen Satz still (24.12., Opas Panik in 2 von 4 Läufen)
+	if spieler != null and (is_talking or redet_ohne_text):
+		var einleitung := String(spieler.assigned_animation)
+		if (
+			not spieler.is_playing()
+			and einleitung.ends_with("_ein")
+			and spieler.has_animation(einleitung.trim_suffix("_ein"))
+		):
+			spieler.play(einleitung.trim_suffix("_ein"))
+			_einleitung_bild = Engine.get_process_frames()
+		if _einleitung_bild == Engine.get_process_frames():
+			return
+	if spieler != null and spieler.is_playing() and not Spiel.testmodus:
+		var ausklang := spieler.current_animation + "_aus"
+		if spieler.current_animation.ends_with("_aus"):
+			return
+		if spieler.has_animation(ausklang):
+			spieler.play(ausklang)
+			await get_tree().create_timer(spieler.get_animation(ausklang).length).timeout
+			# nur weiter, wenn inzwischen nichts anderes läuft (neuer Satz, Geste, Gang)
+			if not is_instance_valid(self) or spieler.current_animation not in [ausklang, ""]:
+				return
 	super()
 	_ruhe_versetzen(vorher)
 	_ruhe_tempo()

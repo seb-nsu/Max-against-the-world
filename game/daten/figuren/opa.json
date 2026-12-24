@@ -53,11 +53,12 @@
    "schleife": true
   },
   "kopf_kratzen": {
-   "von": 38,
-   "bilder": 8,
-   "ms": 100,
+   "von": 177,
+   "bilder": 11,
+   "ms": 90,
    "schleife": false,
    "folge": [
+    0,
     0,
     1,
     2,
@@ -66,9 +67,23 @@
     5,
     6,
     7,
-    4,
-    5,
+    7,
+    8,
+    9,
+    10,
+    7,
+    8,
+    9,
+    10,
+    7,
+    8,
+    9,
+    10,
+    7,
+    7,
     6,
+    5,
+    4,
     3,
     2,
     1,
@@ -77,8 +92,8 @@
   },
   "panik": {
    "von": 46,
-   "bilder": 12,
-   "ms": 80,
+   "bilder": 8,
+   "ms": 90,
    "schleife": true
   },
   "talk": {
@@ -511,6 +526,32 @@
    "bilder": 9,
    "ms": 140,
    "schleife": true
+  },
+  "panik_ein": {
+   "von": 38,
+   "bilder": 5,
+   "ms": 70,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "panik_aus": {
+   "von": 38,
+   "bilder": 5,
+   "ms": 70,
+   "schleife": false,
+   "folge": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
  },
  "spalten": 71

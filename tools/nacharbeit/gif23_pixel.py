@@ -304,11 +304,11 @@ def oma_arme_verschraenken(o):
     return [arm, v[0]] + [_haar_ruhig(_brille(c, d)) for c, d in zip(v[1:] + [zu], ((-3, 0), (-1, 0), (-1, 0), (-1, 0)))]
 
 
-def _streifen(name, fid, *ans):
+def _streifen(name, fid, *ans, vor="pl23"):
     """Fertiger Ablauf aus PixelLab samt gezeichneten Zielposen, auf die Palette der Spielposen gebracht."""
     pal = palette([p for an in ans for p in posen(fid, an)])
     w = ZELLE[fid]
-    b = pixellab(f"pl23_{name}", w, pal, *range(stueck(f"pl23_{name}").shape[1] // w))
+    b = pixellab(f"{vor}_{name}", w, pal, *range(stueck(f"{vor}_{name}").shape[1] // w))
     return [b[0]] + [umriss(c) for c in b[1:]]   # PixelLab setzt einzelne bunte Pixel in die Außenlinie
 
 
@@ -463,6 +463,39 @@ def opa_klein(_):
     b = [_opa(c) for c in _streifen("opa_klein", "opa", "idle", "klein")]
     b = [_tasche(c, b[0], 115 if i == 4 else 114) if i >= 4 else c for i, c in enumerate(b)]
     return [opa_socken.fuesse(c) for c in b]
+
+
+def _opa_streifen(name):
+    aus = []
+    for c in _streifen(name, "opa", "idle", "klein", "zuendkapsel_hoch", vor="pl24"):
+        f = c[..., :3].astype(int)
+        rot = (c[..., 3] > 0) & (f[..., 0] > 80) & (f[..., 1] < 60) & (f[..., 2] < 70)
+        rot[190:] = False
+        c[rot, :3] = (24, 20, 37)   # auch das Werkzeug in der Tasche, sonst blitzt es in einzelnen Bildern rot
+        weiss = (c[..., 3] > 0) & (f.min(-1) > 225)
+        warm = (c[..., 3] > 0) & (f[..., 0] > f[..., 2] + 20)
+        lab, n = ndimage.label(warm[:40], ACHT)   # braune Punkte im weißen Haar
+        for k in range(1, n + 1):
+            t = np.zeros(warm.shape, bool)
+            t[:40] = lab == k
+            ring = ndimage.binary_dilation(t, ACHT) & ~t
+            if t.sum() < 6 and (weiss | (c[..., 3] == 0))[ring].mean() > 0.3:
+                c[t, :3] = UMRISS
+        aus.append(opa_socken.fuesse(c))
+    return aus
+
+
+def opa_kopf_kratzen(_):
+    return _opa_streifen("opa_kratzen")
+
+
+def opa_panik_ein(_):
+    """Aufschrecken aus dem Stand; rückwärts (panik_aus) kommt Opa wieder zur Ruhe."""
+    return _opa_streifen("opa_panik")[:5]
+
+
+def opa_panik(_):
+    return _opa_streifen("opa_panik")[5:]
 
 
 def _arm_sauber(c):
@@ -786,6 +819,9 @@ ANIM = {
     ("oma", "kuchen_schneiden"): (85, [0, 0] + _hin(1, 12) + [13, 13, 14, 15, 16, 17, 17, 12] * 3 + _hin(11, 0), {}),
     ("opa", "fernbedienung_zielen"): (85, [0, 0] + _hin(1, 12) + [12] * 9 + [10, 9, 8, 7, 6, 5, 2, 1, 0], {}),
     ("opa", "klein"): (90, [0, 0] + _hin(1, 6) + [6, 6, 7, 8, 8, 7, 6, 6, 6, 7, 8, 8, 7, 6, 6] + _hin(5, 0), {}),
+    ("opa", "kopf_kratzen"): (90, [0, 0] + _hin(1, 7) + [7, 8, 9, 10, 7, 8, 9, 10, 7, 8, 9, 10, 7, 7] + _hin(6, 0), {}),
+    ("opa", "panik_ein"): (70, _hin(0, 4), {"schleife": False}),
+    ("opa", "panik"): (90, None, {}),
     ("orakel_oma", "kehren"): (90, [0, 0] + _hin(1, 42) + [42] * 5 + _hin(43, 50) + [0, 0], {}),
     ("pixel", "fauchen"): (70, _hin(0, 17) + [16, 17, 16, 17, 14, 12, 10, 8, 6, 4, 2, 1, 0], {}),
     ("pixel", "springen"): (60, [0, 0] + _hin(0, 18) + [0, 0], {"flug": [7, 14]}),
@@ -833,13 +869,14 @@ def einbauen():
     for (fid, an), (ms, folge, zusatz) in ANIM.items():
         if fid not in boegen:
             boegen[fid] = Bogen(fid)
+            boegen[fid].d["animationen"].pop("panik_aus", None)   # teilt sich die Bilder mit panik_ein
         b = boegen[fid]
         s = stueck(f"g23_{fid}_{an}")
         w0 = ZELLE[fid]
         b.verbreitern(w0)
         p = (b.W - w0) // 2
         bilder = [np.pad(s[:, i:i + w0], ((0, 0), (p, b.W - w0 - p), (0, 0))) for i in range(0, s.shape[1], w0)]
-        a = b.anim(an)
+        a = b.d["animationen"].setdefault(an, {"von": 0, "bilder": 0, "ms": ms, "schleife": False})
         for i in range(a["bilder"]):
             b.put(an, i, np.zeros((b.H, b.W, 4), np.uint8))
         a["bilder"] = 0
@@ -852,6 +889,8 @@ def einbauen():
         a.update(zusatz)
         if "flug" in zusatz:
             a["mitte_x"] = [rumpf_mitte(c) for c in bilder]
+        if an == "panik_ein":
+            b.d["animationen"]["panik_aus"] = {**a, "folge": folge[::-1]}
         print(f"{fid} {an}: {len(bilder)} Bilder, {len(folge or bilder)} Schritte à {ms} ms")
     for b in boegen.values():
         b.speichern()
