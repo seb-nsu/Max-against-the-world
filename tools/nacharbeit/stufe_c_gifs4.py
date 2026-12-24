@@ -657,7 +657,8 @@ def _stab_spitze(c, laenge, rand):
     """Animationsprüfung 24.12. (Fährmann staken 5–7): PixelLab schnitt die Stakenspitze an seinem rechten Rand
     (Spalte rand - 1) ab. Die Stake ist gerade: oberhalb der letzten vollständigen Zeile wird deren Querschnitt
     entlang der Stakengeraden (aus den 40 Zeilen darunter) bis zur Länge der Stake in den ungeschnittenen Bildern
-    weitergezeichnet, die letzten zwei Zeilen schmal als Spitze."""
+    weitergezeichnet, die letzten zwei Zeilen schmal als Spitze. Die alte Spitze darüber (in 5–7 dunkel und
+    verbreitert) fällt vorher weg."""
     s = _stabmaske(c)
     rand_zeilen = np.nonzero(s[:, rand - 1])[0]
     if not len(rand_zeilen):
@@ -667,6 +668,9 @@ def _stab_spitze(c, laenge, rand):
     unten = int(ys.max())
     nah = (ys >= r0) & (ys < r0 + 40)
     m, b0 = np.polyfit(ys[nah], xs[nah], 1)
+    holz = (c[..., :3] == STAB_HOLZ).all(-1) & s   # erst ab der ersten braunen Zeile ist der Querschnitt sauber
+    while r0 < unten and not holz[r0, max(0, int(m * r0 + b0) - 3):int(m * r0 + b0) + 4].any():
+        r0 += 1
     m_ganz = np.polyfit(ys, xs, 1)[0]
     oben = int(round(unten - laenge / np.sqrt(1 + m_ganz * m_ganz)))
     xm0 = m * r0 + b0
@@ -676,12 +680,15 @@ def _stab_spitze(c, laenge, rand):
         return c
     c = c.copy()
     h, w = s.shape
+    for y in range(0, r0):   # alte (dunkle, verbreiterte) Spitze entlang der Geraden weg
+        xm = int(round(m * y + b0))
+        c[y, max(0, xm - 4):min(w, xm + 5)] = 0
     for y in range(max(0, oben), r0):
         xm = m * y + b0
         teil = profil if y > oben + 1 else [p for p in profil if abs(p[0]) <= (1 if y == oben + 1 else 0.6)]
         for dx, f in teil:
             x = int(round(xm + dx))
-            if 0 <= x < w and (c[y, x, 3] == 0 or s[y, x]):
+            if 0 <= x < w:
                 c[y, x] = f if y > oben + 1 else (*STAB_UMRISS, 255)
     return c
 
