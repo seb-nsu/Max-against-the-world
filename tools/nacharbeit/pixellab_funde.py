@@ -220,6 +220,40 @@ def _an_ort(fig: str, name: str, n: int) -> None:
     print(f"{fig}/{name}: {n} Bilder an Ort und Stelle")
 
 
+# Auge je Bild (y, x) in Max' „benutzen“: Die Suche nahm in Bild 3 und 5 eine Haarsträhne, die Maske saß auf der Stirn
+BENUTZEN_AUGE = {1: (43, 205), 2: (43, 206), 3: (42, 209), 4: (42, 210), 5: (43, 208), 6: (43, 207)}
+
+
+def kaesemann_benutzen() -> None:
+    """Käsemann „benutzen“ aus Max' Bildern (Beine aus dem Stand, r6_max.py), an Ort und Stelle."""
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K  # noqa: E402
+
+    def blatt(fig):
+        d = json.loads((R / f"game/daten/figuren/{fig}.json").read_text(encoding="utf-8"))
+        p = R / f"game/grafik/figuren/{fig}.png"
+        b = np.asarray(Image.open(p).convert("RGBA")).copy()
+        (w, h), a = d["bild"], d["animationen"]["benutzen"]
+        sp = int(d.get("spalten", b.shape[1] // w))
+        zellen = []
+        for i in range(a["bilder"]):
+            z, c = divmod(a["von"] + i, sp)
+            zellen.append(b[z * h:(z + 1) * h, c * w:(c + 1) * w])
+        return p, b, zellen
+
+    _, _, quelle = blatt("max")
+    p, b, ziel = blatt("max_kaesemann")
+    assert len(quelle) == len(ziel)
+    for i in range(1, len(quelle)):  # Bild 0 ist der Stand
+        o = quelle[i].copy()
+        n = o.copy()
+        K.umhang(n, 0)
+        K.maske(n, o, BENUTZEN_AUGE[i])
+        ziel[i][:] = n
+    Image.fromarray(b).save(p)
+    print(f"max_kaesemann/benutzen: {len(quelle) - 1} Bilder an Ort und Stelle")
+
+
 def einbauen(fig: str) -> None:
     d = json.loads((R / f"game/daten/figuren/{fig}.json").read_text(encoding="utf-8"))
     W, H = d["bild"]
@@ -281,3 +315,5 @@ def einbauen(fig: str) -> None:
 if __name__ == "__main__":
     for f in sys.argv[1:] or list(FUNDE):
         einbauen(f)
+        if f == "max":
+            kaesemann_benutzen()
