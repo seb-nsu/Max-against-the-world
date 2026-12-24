@@ -1447,6 +1447,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stufe_c_finale
     import stufe_c_gifs1
+    import stufe_c_gifs3
     import stufe_c_gifs4
     import stufe_c_uebergreifend
     import stufe_c_welt1
@@ -1454,7 +1455,7 @@ if __name__ == "__main__":
     import stufe_c_welt3
     import stufe_c_welt4
     for modul in (stufe_c_welt1, stufe_c_welt2, stufe_c_welt3, stufe_c_welt4, stufe_c_finale, stufe_c_uebergreifend,
-                  stufe_c_gifs1, stufe_c_gifs4):
+                  stufe_c_gifs1, stufe_c_gifs3, stufe_c_gifs4):
         KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
     seitengang("max")
     seitengang("opa")

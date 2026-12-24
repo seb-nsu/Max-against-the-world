@@ -60,9 +60,9 @@ FEST = {
                                "Rocksaum verdeckt die Stiefel, Band-Messung 96"),
     ("hermes", "joggen"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                 "barfuß, Flugphase"),
-    ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
-                          "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
-                          "Pantoffeln nicht sauber"),
+    ("opa", "walk"): (62, "Gang aus Sebastians Gemini-GIF (GIF-Paket 3, 20.12.2026), seit 21.12. mit PixelLab aus dem "
+                          "Standbild neu gezeichnet (15 Bilder, gleiche Skelette): Standfuß wandert rund 62 px je "
+                          "Zyklus; die Band-Messung (60) trifft die zwei überlappenden Pantoffeln nicht sauber"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),
@@ -105,6 +105,8 @@ FEST = {
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
+    ("xxl_ziege", "gehen"): (80, "Teile-Rig 22.12.2026: Huf 64 px unter dem Drehpunkt, ±18° → 2·64·sin 18° ≈ 40 px "
+                                 "je Stützphase, Band-Messung ergab 16"),
 }
 GRENZE = 0.15
 
