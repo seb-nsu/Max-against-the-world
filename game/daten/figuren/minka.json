@@ -48,7 +48,7 @@
   "walk": {
    "von": 13,
    "bilder": 8,
-   "ms": 60,
+   "ms": 50,
    "schleife": true,
    "schritt_px": 24
   }

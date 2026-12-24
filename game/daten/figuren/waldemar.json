@@ -24,7 +24,7 @@
    "schritt_px": 108
   },
   "talk": {
-   "von": 47,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -107,42 +107,14 @@
     1
    ]
   },
-  "fussbad": {
-   "von": 37,
-   "bilder": 6,
-   "ms": 160,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    1,
-    2,
-    3,
-    3,
-    2,
-    4,
-    4,
-    2,
-    5,
-    5,
-    5,
-    2,
-    3,
-    3,
-    2,
-    4,
-    2,
-    1
-   ]
-  },
   "ruhe_gemalt": {
-   "von": 43,
+   "von": 37,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 20,
+   "von": 41,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -174,6 +146,40 @@
     5,
     5
    ]
+  },
+  "fussbad": {
+   "von": 47,
+   "bilder": 17,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
   }
- }
+ },
+ "spalten": 60
 }

@@ -59,7 +59,7 @@ FEST = {
     ("leonidas", "rueckwaerts"): (88, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk (88 px seit Nr 1010)"),
     ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
     ("goblin_2", "walk"): (18, "Messung greift nicht (kurze Beine unter dem Bauch); Wert aus belege/an-a/gaenge.csv"),
-    ("minka", "walk"): (24, "PixelLab-Gang 24.12.2026 (8 Bilder à 60 ms): die Pfoten am Boden wandern 3 px je Bild "
+    ("minka", "walk"): (24, "PixelLab-Gang 24.12.2026 (8 Bilder à 50 ms): die Pfoten am Boden wandern 3 px je Bild "
                        "(vorher 12 beim Code-Gang)"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "
                          "wandern 4 bis 8 px je Bild (Summe 85)"),

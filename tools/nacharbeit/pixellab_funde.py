@@ -13,6 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 R = Path(__file__).resolve().parents[2]
@@ -30,8 +31,33 @@ FUNDE = {
         ("zum_regal", 5, [0, 1, 2, 3, 4, 4, 4, 4, 4, 3, 2, 1, 0], 120, False),
     ],
     # A: Gang gleitet, Beine ausgefranst, Schritt viel zu kurz (walk war per Code gedreht)
-    "minka": [("walk", 8, list(range(8)), 60, True)],
+    "minka": [("walk", 8, list(range(8)), 50, True)],
+    # A: Waldemar sprang in die Sitzpose, Wanne rutschte, dicke Umrisse in 1/3/5 (W1_BRUE_WAL_0960).
+    # Bild 0 Stand, 1–8 hinsetzen (Wanne als leere PixelLab-Wanne dahinter), 9–16 Plantschen.
+    "waldemar": [("fussbad", 17, list(range(9)) + list(range(9, 17)) * 2, 120, False)],
+    # A: Max sprang in die Sitzpose, Beine und Pulli anders als im Stand (welt_4.gd, „sitzen“).
+    # Sitzpose per edit_image_pro_flash aus dem Stand, Zwischenbilder pixminimax Stand → Sitz.
+    "max": [
+        ("hinsetzen", 9, [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8], 110, False),
+        # A: drei Zeichenstile, Hand ohne Arm, Scheibe abgeschnitten (W2_FINA_NAR_0120 ff.). Bild 0–13 pixminimax
+        # in zwei Teilen (Stand → Scheibe vor dem Bauch → Wurf), 14–17 die alten Bilder 9–12 (Auslaufen zum Stand).
+        ("diskus", 18, list(range(15)) + [14, 15, 16, 17, 17], 100, False),
+    ],
 }
+
+
+def _kaesemann(png: Path, name: str, w: int) -> None:
+    """Dieselbe Geste fürs Käsemann-Blatt (Max mit Maske und Umhang, tools/grafik_w4/kaesemann.py je Bild)."""
+    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
+    import kaesemann as K  # noqa: E402
+
+    s = np.asarray(Image.open(png).convert("RGBA")).copy()
+    for i in range(s.shape[1] // w):
+        b = s[:, i * w:(i + 1) * w]
+        o = b.copy()
+        K.umhang(b, 0)
+        K.maske(b, o, None)  # Augensuche auf dem Kopf; AUGE_FEST zählt nach max.json, nicht nach dem Streifen
+    Image.fromarray(s).save(png)
 
 
 def einbauen(fig: str) -> None:
@@ -55,6 +81,18 @@ def einbauen(fig: str) -> None:
     bericht = []
     Wb, Hb, anims = fe.bestehendes_blatt(fig)
     fe.zusammensetzen(fig, Wb, Hb, anims, neue, bericht, fest={n for n, _ in neue if n != "walk"})
+    if fig == "max":
+        # Der Käsemann hat jede Max-Bewegung (Paare nach Name, tools/kaesemann_pruefen.py)
+        kneue = []
+        for name, j in neue:
+            png = tmp / f"max_kaesemann_{name}.png"
+            png.write_bytes(j.with_suffix(".png").read_bytes())
+            _kaesemann(png, name, Wb)
+            # Folge im Streifen wie oben; die Maske je Bild gilt für Bild k des Streifens
+            png.with_suffix(".json").write_text(j.read_text(encoding="utf-8"), encoding="utf-8")
+            kneue.append((name, png.with_suffix(".json")))
+        Wk, Hk, kanims = fe.bestehendes_blatt("max_kaesemann")
+        fe.zusammensetzen("max_kaesemann", Wk, Hk, kanims, kneue, bericht, fest={n for n, _ in kneue})
     print("\n".join(bericht))
 
 
