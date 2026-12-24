@@ -115,6 +115,7 @@ FUNDE = {
     ],
     "zeldina": [
         ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Hand blaugrau, Unterrock grün
+        ("kiste_schwert", 12, [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 9, 10, 10, 10, 11, 11, 11, 11, 9, 8, 7, 6, 5, 4, 4, 3, 2, 1, 0], 110, False),  # Figur schrumpfte in Bild 1, Schwert drehte sich im Sprung
     ],
     "moderwort": [
         ("niesen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 90, False),  # B: Bild 5 mit drei Händen
@@ -139,9 +140,14 @@ FUNDE = {
     "archimedes_handtuch": [
         ("heureka", 8, [0, 1, 2, 3, 4, 5, 6, 7], 70, True),  # Oberkörper starr, hinteres Bein flach braun
     ],
+    "kalle": [
+        ("kabel", 11, [0, 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 9, 10, 10, 10, 9, 9, 10, 10, 10, 9, 9, 8, 7, 7, 6, 5, 4, 3, 2, 1, 0], 110, False),  # Kiste kam aus dem Nichts, Hand abgeschnitten, doppeltes Kabel; stellt die Kiste jetzt ab und nimmt sie wieder mit
+    ],
     # Stufe B, lose Teile: neu aus dem Stand (pixminimax, Anfang und Ende = Stand); Bild 0 ist der Stand
     "gerd_glueck": [
         ("winken", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0], 100, False),  # B: winkende Hand kam als Klumpen ohne Arm unter der Jacke hervor
+        ("blister", 5, [0, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 3, 2, 1, 0], 100, False),  # sprang ohne Zwischenbilder, Wellenmuster flackerte auf der Jacke, zweites Preisschild
+        ("reden_arme", 5, [0, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 3, 2, 1, 0], 100, False),  # sprang ohne Zwischenbilder, Wellenmuster flackerte auf der Jacke
     ],
     "kommissar": [
         ("reden_finger", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 120, False),  # B: Zigarre verschwand in Bild 1, Mantel verwaschen
@@ -151,6 +157,8 @@ FUNDE = {
     ],
     "zombie": [
         ("verbeugen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 100, False),  # B: Lücke im Ellenbogen beim Vorbeugen
+        ("aufstehen", 13, [0, 0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12], 110, False),  # Sprung von der Hand an der Schulter zum Zeigen, zweiter Erdhaufen, gerade Schnittkanten
+        ("ins_grab", 13, [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 2, 1, 0, 0, 0], 110, False),  # wie aufstehen, rückwärts
     ],
     "maklerin": [
         ("notieren_reden", 10, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 1], 140, True),  # drei Hände

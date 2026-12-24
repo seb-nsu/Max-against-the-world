@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 21,
+   "von": 4,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -44,29 +44,8 @@
     1
    ]
   },
-  "reden_arme": {
-   "von": 8,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
   "rad_drehen": {
-   "von": 27,
+   "von": 10,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -83,29 +62,8 @@
     8
    ]
   },
-  "blister": {
-   "von": 11,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
   "preisschild": {
-   "von": 57,
+   "von": 19,
    "bilder": 5,
    "ms": 130,
    "schleife": false,
@@ -129,29 +87,8 @@
     0
    ]
   },
-  "winken": {
-   "von": 66,
-   "bilder": 12,
-   "ms": 100,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    0
-   ]
-  },
   "laecheln_einfrieren": {
-   "von": 14,
+   "von": 24,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -181,7 +118,7 @@
    ]
   },
   "eigenwerbung": {
-   "von": 62,
+   "von": 27,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -204,7 +141,7 @@
    ]
   },
   "praesentieren": {
-   "von": 36,
+   "von": 31,
    "bilder": 9,
    "ms": 130,
    "schleife": false,
@@ -223,24 +160,88 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 17,
+   "von": 40,
    "bilder": 4,
    "ms": 358,
    "schleife": true
   },
   "reden_pose": {
-   "von": 4,
+   "von": 44,
    "bilder": 4,
    "ms": 132,
    "schleife": true
   },
   "walk": {
-   "von": 45,
+   "von": 48,
    "bilder": 12,
    "ms": 70,
    "schleife": true,
    "schritt_px": 108
+  },
+  "winken": {
+   "von": 60,
+   "bilder": 12,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    0
+   ]
+  },
+  "blister": {
+   "von": 72,
+   "bilder": 5,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "reden_arme": {
+   "von": 77,
+   "bilder": 5,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (gerd_glueck) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
+ }
 }
