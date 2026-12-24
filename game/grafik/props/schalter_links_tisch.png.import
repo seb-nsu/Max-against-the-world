@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c275388ofe37w"
-path="res://.godot/imported/schalter_links_vorn.png-60f6a3e4ae5c2389cd98f95ac4517bdf.ctex"
+uid="uid://do2plifc5bvwg"
+path="res://.godot/imported/schalter_links_tisch.png-38483720f6bf3d125e7f9456d2234b68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://grafik/props/schalter_links_vorn.png"
-dest_files=["res://.godot/imported/schalter_links_vorn.png-60f6a3e4ae5c2389cd98f95ac4517bdf.ctex"]
+source_file="res://grafik/props/schalter_links_tisch.png"
+dest_files=["res://.godot/imported/schalter_links_tisch.png-38483720f6bf3d125e7f9456d2234b68.ctex"]
 
 [params]
 

@@ -33,7 +33,7 @@
    "schleife": true
   },
   "walk": {
-   "von": 149,
+   "von": 129,
    "bilder": 15,
    "ms": 71,
    "schleife": true,
@@ -48,12 +48,12 @@
   },
   "erklaeren": {
    "von": 32,
-   "bilder": 6,
-   "ms": 150,
+   "bilder": 12,
+   "ms": 170,
    "schleife": true
   },
   "kopf_kratzen": {
-   "von": 177,
+   "von": 157,
    "bilder": 11,
    "ms": 90,
    "schleife": false,
@@ -91,13 +91,13 @@
    ]
   },
   "panik": {
-   "von": 188,
+   "von": 168,
    "bilder": 8,
    "ms": 90,
    "schleife": true
   },
   "talk": {
-   "von": 98,
+   "von": 83,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -125,7 +125,7 @@
    ]
   },
   "werkbank": {
-   "von": 67,
+   "von": 56,
    "bilder": 5,
    "ms": 60,
    "schleife": true,
@@ -195,7 +195,7 @@
    ]
   },
   "ei_einsetzen": {
-   "von": 104,
+   "von": 89,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -259,7 +259,7 @@
    ]
   },
   "fernbedienung_zielen": {
-   "von": 164,
+   "von": 144,
    "bilder": 13,
    "ms": 85,
    "schleife": false,
@@ -299,9 +299,9 @@
    ]
   },
   "suchen": {
-   "von": 123,
-   "bilder": 26,
-   "ms": 80,
+   "von": 108,
+   "bilder": 21,
+   "ms": 90,
    "schleife": false,
    "folge": [
     0,
@@ -325,16 +325,18 @@
     18,
     19,
     20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    13,
-    12,
-    11,
-    10,
     9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
     8,
     7,
     6,
@@ -347,7 +349,7 @@
    ]
   },
   "klein": {
-   "von": 72,
+   "von": 61,
    "bilder": 9,
    "ms": 90,
    "schleife": false,
@@ -384,7 +386,7 @@
    ]
   },
   "zettel_reichen": {
-   "von": 116,
+   "von": 101,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -454,7 +456,7 @@
    ]
   },
   "mehl_lachen": {
-   "von": 110,
+   "von": 95,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -486,7 +488,7 @@
    ]
   },
   "zuendkapsel_hoch": {
-   "von": 82,
+   "von": 70,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -516,19 +518,19 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 90,
+   "von": 75,
    "bilder": 8,
    "ms": 170,
    "schleife": true
   },
   "reden_pose": {
-   "von": 58,
-   "bilder": 9,
+   "von": 44,
+   "bilder": 12,
    "ms": 140,
    "schleife": true
   },
   "panik_ein": {
-   "von": 196,
+   "von": 176,
    "bilder": 5,
    "ms": 70,
    "schleife": false,
@@ -541,7 +543,7 @@
    ]
   },
   "panik_aus": {
-   "von": 201,
+   "von": 181,
    "bilder": 5,
    "ms": 70,
    "schleife": false,

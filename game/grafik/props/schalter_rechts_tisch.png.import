@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5jgk0hq28cwg"
-path="res://.godot/imported/w2_bg_startbuero_v02.png-0232b9a14877b4e41172c03453a47a36.ctex"
+uid="uid://xxofaf41kx3j"
+path="res://.godot/imported/schalter_rechts_tisch.png-5c82c41e4eb30be3654cd58ad9da9198.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://grafik/hintergruende/w2_bg_startbuero_v02.png"
-dest_files=["res://.godot/imported/w2_bg_startbuero_v02.png-0232b9a14877b4e41172c03453a47a36.ctex"]
+source_file="res://grafik/props/schalter_rechts_tisch.png"
+dest_files=["res://.godot/imported/schalter_rechts_tisch.png-5c82c41e4eb30be3654cd58ad9da9198.ctex"]
 
 [params]
 

@@ -41,6 +41,9 @@ const MAX_PLATZ := Vector2(150, 282)
 const FRIEDHOF := preload("res://grafik/hintergruende/w4_bg_friedhof_v01.png")
 ## Maßstab wie im Friedhofsraum an der Tanzfläche (Skala 0,85, Tiefe 0,8)
 const MASS := 0.68
+## Der Haufen am Ende, an derselben Stelle wie danach im Raum (Layout Friedhof, zombie_haufen)
+const HAUFEN := preload("res://grafik/ambiente/w4_zombie_haufen.png")
+const HAUFEN_PLATZ := Vector2(412, 268)
 
 var tanz: CQZombieTanz
 
@@ -128,7 +131,7 @@ func runde() -> bool:
 		CQEffekte.wackeln_ebene(self, 4.0, 0.5)
 		if not Spiel.testmodus:
 			var t := create_tween()
-			t.tween_property(self, "_haufen", 1.0, 0.6)
+			t.tween_property(self, "_haufen", 1.0, 0.8)
 			await t.finished
 		_haufen = 1.0
 	return gewonnen
@@ -213,6 +216,13 @@ func _puls() -> float:
 	return 0.5 + 0.5 * cos(ph * TAU)  # weiches Pulsieren
 
 
+## Bild der Tanzschleife (zwölf Bilder): vier Bilder je Schlag, im Takt der Musik; ohne Musik im Raumtempo.
+func _tanzbild() -> int:
+	if not _laeuft:
+		return takt("zombie", "idle")
+	return floori(_t / tanz.abstand * 4.0)
+
+
 func _bild_zeichnen() -> void:
 	var b := _bild
 	var puls := _puls()
@@ -230,15 +240,21 @@ func _bild_zeichnen() -> void:
 				ecken.append(oben.lerp(unten, q.y / 3.0))
 			var an := (zx + zy) % 2 == (_schlag & 1)
 			b.draw_colored_polygon(ecken, Color(FLIESE_AN, puls * (0.45 if an else 0.12)))
-	# Zombies: tanzen auf den Schlag (hüpfen, wiegen sich, wechseln das Bild);
+	# Zombies: tanzen im Gleichschritt auf den Schlag (Tanzschleife, hüpfen, wiegen sich);
 	# je Punkt gerät einer mehr aus dem Tritt
 	var wirr := int(floor(float(tanz.punkte) * ZOMBIES / CQZombieTanz.ZIEL))
+	var bild_nr := _tanzbild()
 	var reihenfolge := [0, 1, 2, 3, 4, 5]  # hintere Reihe zuerst
+	if _haufen >= 1.0:
+		reihenfolge = []
+		b.draw_texture(
+			HAUFEN, HAUFEN_PLATZ - Vector2(HAUFEN.get_width() / 2.0, HAUFEN.get_height())
+		)
 	for i in reihenfolge:
 		var p: Vector3 = PLAETZE[i]
 		var x := p.x
 		var y := p.y
-		var takt_seite := 1.0 if (_schlag + i) % 2 == 0 else -1.0
+		var takt_seite := 1.0 if _schlag % 2 == 0 else -1.0
 		var hoch := puls * 7.0
 		var dreh := 0.07 * takt_seite
 		var x_wiegen := 3.0 * takt_seite
@@ -257,20 +273,24 @@ func _bild_zeichnen() -> void:
 					FLIESE_AN
 				)
 		if _haufen > 0.0:
-			x = lerpf(x, 322.0 + (i - 2.5) * 9.0, _haufen)
-			y = lerpf(y, 262.0, _haufen)
-			dreh = lerpf(dreh, PI / 2.0 * (1.0 if i % 2 == 0 else -1.0), _haufen)
-			hoch = _haufen * i * 7.0
-			x_wiegen *= 1.0 - _haufen
+			# umkippen und dabei aufeinander zu purzeln
+			x = lerpf(x, HAUFEN_PLATZ.x + (x - 322.0) * 0.35, clampf(_haufen * 1.8 - 0.6, 0.0, 1.0))
+			dreh = 0.0
+			hoch = 0.0
+			x_wiegen = 0.0
 		schatten(b, Vector2(x, y), 50.0 * p.z, 0.4 - hoch * 0.02)
 		figur_bild(
 			b,
 			Vector2(x + x_wiegen, y - hoch),
 			"zombie",
-			"idle",
-			i + maxi(_schlag, 0),
+			"umfallen" if _haufen > 0.0 else "idle",
+			(
+				mini(int(_haufen * 10.0), 9)
+				if _haufen > 0.0
+				else bild_nr + (3 * (i + 1) if i < wirr else 0)
+			),
 			198.0 * MASS * p.z,
-			i % 2 == 1,
+			false,
 			dreh
 		)
 	# Max am Rand der Tanzfläche: springt bei jedem eigenen Schritt

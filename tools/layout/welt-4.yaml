@@ -126,9 +126,9 @@ sitcom_kueche:
     von_werbespot_set: [540, 314]
     von_empfang: [540, 314]
   figuren:
-    sitcom_vater: [700, 300]
+    sitcom_vater: [700, 306]
     sitcom_mutter: [860, 300]
-    sitcom_sohn: [1000, 304]
+    sitcom_sohn: [1005, 314]
     kommissar: [330, 306]
   hotspots:
     lachkonserven_maschine: {rect: [30, 250, 60, 45], gehe: [80, 310]}
@@ -203,7 +203,7 @@ friedhof:
   laufbereich: [[0, 296], [210, 284], [215, 270], [435, 270], [440, 284], [640, 296], [640, 358], [0, 358]]
   wechsel: [gluecksrad, sitcom_kueche, savanne, kapitolis, werbespot_set, empfang]
   effekte:
-    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3}   # W4-B23: Leuchtfliesen
+    - {art: bild, bild: 'res://grafik/ambiente/w4_leuchtfliesen.png', bilder: 4, pos: [322, 273], fps: 3, baseline: 228}   # W4-B23: Leuchtfliesen, liegen unter den Schuhen der Zombies (Sebastian 24.12.)
     - {art: bild, bild: 'res://grafik/ambiente/w4_discokugel.png', bilder: 4, pos: [178, 114], fps: 6}   # W4-B24: Discokugel dreht
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [136, 250], fps: 5, start: 0.0}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [179, 225], fps: 5, start: 0.15}   # W4-B25: Hand winkt
@@ -211,7 +211,7 @@ friedhof:
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
   vordergrund:
-    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [528, 303], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“ (PixelLab 24.12., Farben aus dem Zombie-Blatt)
+    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [412, 268], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“, auf der Tanzfläche rechts vor dem Tor (tools/nacharbeit/raeume_2412.py)
   marker:
     start: [320, 330]
     von_spukhaus_keller: [320, 276]
@@ -222,10 +222,10 @@ friedhof:
     von_werbespot_set: [320, 330]
     von_empfang: [320, 330]
   figuren:
-    zombie: [480, 300]
+    zombie: [406, 264]           # vorn rechts auf der Tanzfläche, fünf Kopien daneben (ZOMBIE_KOPIEN in welt_4.gd)
   hotspots:
-    zombies: {rect: [440, 195, 180, 95], gehe: [500, 310]}
-    leuchtfliesen: {rect: [213, 232, 222, 38], gehe: [320, 282]}
+    zombies: {rect: [381, 150, 110, 118], gehe: [285, 292]}   # stehend und als Haufen; Max bleibt links davon
+    leuchtfliesen: {rect: [213, 232, 168, 38], gehe: [320, 282]}
     graeber: {rect: [20, 190, 170, 100], gehe: [120, 312]}
     discokugel: {rect: [158, 75, 40, 40], gehe: [170, 300]}
     mond: {rect: [375, 10, 70, 60], gehe: [400, 300]}

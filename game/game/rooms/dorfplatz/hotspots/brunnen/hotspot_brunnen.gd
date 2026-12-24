@@ -90,8 +90,12 @@ func _r5_setzen() -> void:
 	Zustand.loese("R5")
 
 
-## Max wirft die Münze im Bogen in den Brunnen, es platscht (R6-FA-02).
-const MUENZE_ZIEL := Vector2(867, 208)  # Öffnung über dem Brunnenrand
+## Max stellt sich links neben den Brunnen, holt die Münze hervor und schnippt sie im Bogen hinein; sie dreht sich,
+## verschwindet hinter dem Rand, es platscht (R6-FA-02, Wurf aus der Hand: Sebastian 24.12.).
+const MUENZE_ZIEL := Vector2(867, 212)  # Öffnung hinter dem Brunnenrand
+const WURF_PLATZ := Vector2(806, 274)
+const WURF_HAND := Vector2(68, -141)  # Hand im Bild, in dem die Münze sie verlässt, vom Fußpunkt (Blattpixel)
+const WURF_ZEIT := 0.9  # bis zu diesem Bild
 
 
 func _muenze_werfen() -> void:
@@ -99,28 +103,33 @@ func _muenze_werfen() -> void:
 	var pfad := "res://grafik/gegenstaende/goldmuenze.png"
 	if CQFigur.gesten_aus() or not mx is CQFigur or not ResourceLoader.exists(pfad):
 		return
-	if mx.hat_animation("benutzen"):
-		mx.geste("benutzen", false)
-	await get_tree().create_timer(0.3).timeout
+	if not mx.hat_animation("muenze_werfen"):
+		return
+	Spiel.in_szene += 1  # der Weg gehört zum Wurf, niemand ruft dazwischen
+	await mx.walk_to(WURF_PLATZ)
+	Spiel.in_szene -= 1
+	mx.schauen_zu(MUENZE_ZIEL.x)
+	mx.geste("muenze_werfen", false)
+	await get_tree().create_timer(WURF_ZEIT).timeout
 	if not is_instance_valid(mx) or not is_instance_valid(R.current):
 		return
 	var tex: Texture2D = load(pfad)
 	var sp := Sprite2D.new()
 	sp.texture = tex
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.scale = Vector2.ONE * clampf(10.0 / maxf(tex.get_width(), 1.0), 0.1, 1.0)
+	var gross := clampf(8.0 / maxf(tex.get_width(), 1.0), 0.1, 1.0)
+	sp.scale = Vector2.ONE * gross
 	sp.z_index = 60
-	var start: Vector2 = mx.position + Vector2(0, -70.0 * absf(mx.scale.y))
+	var start: Vector2 = mx.position + WURF_HAND * absf(mx.scale.y)
 	sp.position = start
 	R.current.add_child(sp)
+	var flug := func(k: float) -> void:
+		sp.position = start.lerp(MUENZE_ZIEL, k) + Vector2(0, -46.0 * 4.0 * k * (1.0 - k))
+		sp.scale.x = gross * maxf(absf(cos(k * TAU * 2.0)), 0.25)  # dreht sich
 	var t := sp.create_tween()
-	t.tween_method(
-		func(k: float): sp.position = start.lerp(MUENZE_ZIEL, k) + Vector2(0, -50.0 * sin(PI * k)),
-		0.0,
-		1.0,
-		0.6
-	)
+	t.tween_method(flug, 0.0, 1.0, 0.6)
 	await t.finished
 	sp.queue_free()
 	Klang.geraeusch("krokodil_platschen")
-	await get_tree().create_timer(0.2).timeout
+	while is_instance_valid(mx) and mx.geste_laeuft:
+		await get_tree().process_frame

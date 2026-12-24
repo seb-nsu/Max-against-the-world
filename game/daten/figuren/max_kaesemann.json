@@ -35,20 +35,20 @@
   },
   "gehen_vorn": {
    "von": 24,
-   "bilder": 13,
+   "bilder": 12,
    "ms": 75,
    "schleife": true,
    "schritt_px": 58
   },
   "gehen_hinten": {
-   "von": 37,
-   "bilder": 15,
-   "ms": 65,
+   "von": 36,
+   "bilder": 10,
+   "ms": 90,
    "schleife": true,
    "schritt_px": 58
   },
   "talk": {
-   "von": 52,
+   "von": 46,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -76,7 +76,7 @@
    ]
   },
   "talk_hand": {
-   "von": 58,
+   "von": 52,
    "bilder": 6,
    "ms": 130,
    "schleife": true,
@@ -99,7 +99,7 @@
    ]
   },
   "aufheben": {
-   "von": 64,
+   "von": 58,
    "bilder": 8,
    "ms": 110,
    "schleife": false,
@@ -120,8 +120,8 @@
    ]
   },
   "benutzen": {
-   "von": 72,
-   "bilder": 7,
+   "von": 66,
+   "bilder": 5,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -130,19 +130,22 @@
     2,
     3,
     4,
-    3,
     4,
-    5,
-    6,
+    4,
+    3,
+    2,
+    1,
     0
    ]
   },
   "zeigen": {
-   "von": 79,
-   "bilder": 5,
-   "ms": 100,
+   "von": 71,
+   "bilder": 4,
+   "ms": 80,
    "schleife": false,
    "folge": [
+    0,
+    0,
     0,
     0,
     1,
@@ -154,16 +157,22 @@
     3,
     3,
     3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
     2,
-    4,
-    4,
-    4,
+    1,
+    0,
+    0,
     0,
     0
    ]
   },
   "schulterzucken": {
-   "von": 84,
+   "von": 75,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -182,7 +191,7 @@
    ]
   },
   "kopf_kratzen": {
-   "von": 89,
+   "von": 80,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -207,7 +216,7 @@
    ]
   },
   "gaehnen": {
-   "von": 96,
+   "von": 87,
    "bilder": 7,
    "ms": 130,
    "schleife": false,
@@ -227,7 +236,7 @@
    ]
   },
   "fernbedienung_druecken": {
-   "von": 103,
+   "von": 94,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -244,7 +253,7 @@
    ]
   },
   "suchlauf": {
-   "von": 105,
+   "von": 96,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -261,13 +270,13 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 107,
+   "von": 98,
    "bilder": 30,
    "ms": 90,
    "schleife": false
   },
   "erstarren": {
-   "von": 137,
+   "von": 128,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -295,7 +304,7 @@
    ]
   },
   "heldenpose": {
-   "von": 139,
+   "von": 130,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -312,7 +321,7 @@
    ]
   },
   "erklaeren": {
-   "von": 141,
+   "von": 132,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -334,7 +343,7 @@
    ]
   },
   "werfen": {
-   "von": 144,
+   "von": 135,
    "bilder": 19,
    "ms": 90,
    "schleife": false,
@@ -366,7 +375,7 @@
    ]
   },
   "maske_ab": {
-   "von": 163,
+   "von": 154,
    "bilder": 5,
    "ms": 130,
    "schleife": false,
@@ -396,6 +405,6 @@
    ]
   }
  },
- "spalten": 20,
- "quelle": "tools/grafik_w4/kaesemann.py (Max' Blatt mit Käsemaske und Umhang)"
+ "quelle": "tools/grafik_w4/kaesemann.py (Max' Blatt mit Käsemaske und Umhang)",
+ "spalten": 43
 }

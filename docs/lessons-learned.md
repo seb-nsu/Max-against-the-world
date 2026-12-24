@@ -1236,3 +1236,12 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Schlüsselpose mit kleiner Maske.** Erst mit `inpaint_image_pro_flash` nur Arm und Gegenstand in die Endpose setzen, dann mit `animate_image_pixminimax` Stand → Schlüsselpose. Ohne Schlüsselpose kamen drei Hände oder Gegenstände aus dem Nichts.
 - **Gegenstand im Stand zuerst.** Humberts Krug war schon im Stand falsch gezeichnet; jede Geste übernahm oder änderte ihn. Erst den Stand richten (`stufe_b_feinheiten.py`), dann Gesten daraus erzeugen.
 - **Palette mit Farbton-Gewicht angleichen.** Reiner RGB-Abstand macht aus grauen Rändern grüne oder braune Punkte.
+
+## 54. Nacharbeit nach den Urteilen auf der Übersichtsseite (24. Dezember 2026)
+
+- **Neue Zellen an die Stelle der alten setzen** (`tools/nacharbeit/nacharbeit_2412.py`), nicht hinten anhängen: Das Blatt wächst sonst mit jeder Runde. Danach die Zellnummern in `game/daten/mund/figuren.json` (`stufen`, `zu`) mitschieben.
+- **Gemeinsame Merkmale zuerst am Stand festlegen.** Mutters Schuhe waren je Geste anders; geholfen hat ein Paar Schuhe für alle Bewegungen. Bei Max gelten Saum, Hosenlänge und Sohle des Stands.
+- **Gruppen tanzen im Gleichschritt, in eine Richtung und auf der Fläche.** Gespiegelte Kopien daneben wirkten wie Einzelne. Der Haufen danach entsteht aus den Bildern des Umfallens, dann passt er in Größe und Farbe.
+- **Wer hinter einem Tisch steht, braucht auch die Gegenstände auf dem Tisch im Vordergrund**, nicht nur die Tischfront.
+- **Ein Wurf beginnt in der Hand.** Den Startpunkt am Bild messen, in dem die Hand sich öffnet, und die Figur vorher neben das Ziel stellen.
+- **`--cq-bauen` hat im Friedhof den Laufbereich aus der Szene gelöscht.** Nach dem Bau `git diff game/game/rooms` ansehen.

@@ -313,7 +313,7 @@ startbuero:
   effekte:                     # lebendiger Hintergrund (P16, gemalte Bildfolgen aus tools/ambiente.py)
     - {art: bild, bild: res://grafik/ambiente/wartende.png, bilder: 8, pos: [52, 281], fps: 3}   # W2-B31
     - {art: partikel, bereich: [190, 10, 150, 180], tempo: [1, 2], leben: [3, 6], dichte: 5, farbe: "#fffbe8"}   # Staub in den Sonnenstrahlen (5.12.)
-  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v02.png
+  hintergrund: res://grafik/hintergruende/w2_bg_startbuero_v03.png
   tiefe: 0.8
   laufbereich: [[110, 218], [460, 218], [480, 250], [632, 280], [632, 356], [8, 356], [8, 285], [110, 285]]
   marker:
@@ -324,11 +324,11 @@ startbuero:
     beamter_1: 0.68
     beamter_2: 0.68
   figuren:
-    beamter_1: [255, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
+    beamter_1: [266, 213]          # hinter dem linken Schalter (Schalter als Vordergrund)
     beamter_2: [392, 214]          # hinter dem rechten Schalter
   vordergrund:
-    schalter_links: {bild: res://grafik/props/schalter_links_vorn.png, rect: [200, 156, 108, 62], baseline: 216}
-    schalter_rechts: {bild: res://grafik/props/schalter_rechts_vorn.png, rect: [340, 156, 102, 63], baseline: 216}
+    schalter_links: {bild: res://grafik/props/schalter_links_tisch.png, rect: [200, 100, 108, 118], baseline: 216}
+    schalter_rechts: {bild: res://grafik/props/schalter_rechts_tisch.png, rect: [340, 126, 102, 92], baseline: 216}
   alias:
     beamter: beamter_2
     "2": beamter_2

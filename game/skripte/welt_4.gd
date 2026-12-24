@@ -751,15 +751,17 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 ## übereinanderfallen (danach liegt der Haufen als Deko-Bild aus dem Layout, „nach: W4_ZOMBIES_LIEGEN“); am Aufzug
 ## stehen zwei Wachen. Die Kopien sind stumme Bilder der Figur (CQFigurKopien) und folgen ihren Bildern.
 const ZOMBIE_KOPIEN := [
-	# hinter der Tanzfläche, direkt vor dem Gittertor (die Leuchtfliesen liegen als Bild über allem davor)
-	{pos = Vector2(262, 235), spiegeln = true},
-	{pos = Vector2(304, 234)},
-	{pos = Vector2(346, 234), spiegeln = true},
-	{pos = Vector2(388, 235)},
-	{pos = Vector2(160, 300), spiegeln = true},
+	# zwei Reihen auf der Tanzfläche, die Figur selbst steht vorn rechts; alle zeigen in dieselbe Richtung
+	{pos = Vector2(236, 243)},
+	{pos = Vector2(304, 243)},
+	{pos = Vector2(372, 243)},
+	{pos = Vector2(270, 264)},
+	{pos = Vector2(338, 264)},
 ]
 ## „Einer verbeugt sich dabei“ (W4_FRIE_MAX_0090): verbeugen macht nur die Figur
-const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen"]
+const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen", "umfallen"]
+## Mitte des Haufens (Layout „zombie_haufen“): dorthin purzeln sie beim Umfallen
+const ZOMBIE_HAUFEN_X := 412.0
 const WACHE_KOPIE := [{pos = Vector2(900, 306), spiegeln = true, versatz = 2}]
 
 
@@ -776,20 +778,39 @@ func _kopien_anwenden(raum: CQRaum) -> void:
 			CQFigurKopien.setzen(raum, wache, WACHE_KOPIE, ["idle", "seitschritt"])
 
 
-## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): kurz ausblenden, der Haufen erscheint.
-func _zombies_fallen() -> void:
+## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): alle kippen um und purzeln dabei
+## aufeinander zu, dann liegt der Haufen. gleich: ohne Bewegung, wenn das Tanzfeld das Umfallen schon gezeigt hat.
+func _zombies_fallen(gleich := false) -> void:
 	if Zustand.ist("W4_ZOMBIES_LIEGEN"):
 		return
 	var zombie := C.get_character("Zombie") as CQFigur
-	if is_instance_valid(zombie) and zombie.is_inside_tree() and not Spiel.testmodus:
-		var t := zombie.create_tween()
-		t.tween_property(zombie, "modulate:a", 0.0, 0.3)
-		await t.finished
+	var platz := Vector2.INF
+	if (
+		is_instance_valid(zombie)
+		and zombie.is_inside_tree()
+		and not CQFigur.gesten_aus()
+		and zombie.hat_animation("umfallen")
+		and not gleich
+	):
+		platz = zombie.position
+		var alle: Array[Node2D] = [zombie]
+		var kopien := R.current.get_node_or_null("Props/Kopien_Zombie") as CQFigurKopien
+		if kopien:
+			alle.append_array(kopien.knoten())
+		var t := zombie.create_tween().set_parallel()
+		for k in alle:
+			var ziel := ZOMBIE_HAUFEN_X + (k.position.x - 321.0) * 0.35
+			t.tween_property(k, "position:x", ziel, 0.45).set_delay(0.35)
+		Klang.geraeusch("zombie")
+		await zombie.geste("umfallen", true, CQFigur.GESTE_HALTEN)
 	Zustand.setze("W4_ZOMBIES_LIEGEN")
 	if is_instance_valid(R.current) and R.current.raum_id() == "friedhof":
 		_figuren_anwenden(R.current)
-	if is_instance_valid(zombie):
-		zombie.modulate.a = 1.0
+		if gleich and not CQFigur.gesten_aus():
+			await Spiel.get_tree().create_timer(0.3).timeout  # der Haufen im Raum steht, bevor das Tanzfeld verschwindet
+	if is_instance_valid(zombie) and platz != Vector2.INF:
+		zombie.geste_ende()
+		zombie.position = platz
 
 
 #endregion
@@ -2519,9 +2540,8 @@ func _tanzflaeche() -> bool:
 	var ohne: bool = feld.ohne_rhythmus
 	if gewonnen:
 		await _sag("W4_FRIE_ZOM_0250")
+		await _zombies_fallen(true)  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	Spiel.minispiel_schliessen()
-	if gewonnen:
-		await _zombies_fallen()  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	if ohne:  # Prüffund 395: wie die Option „Rhythmus-Minispiel überspringen“
 		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
 		await _r5_geloest()

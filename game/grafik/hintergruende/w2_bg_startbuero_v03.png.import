@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://j5e883pkwxrc"
-path="res://.godot/imported/schalter_rechts_vorn.png-0b9cdc9d795dc1e4c70a8afc4f278f24.ctex"
+uid="uid://v8knpxfexpnb"
+path="res://.godot/imported/w2_bg_startbuero_v03.png-d9592fdf3d1f707eb157f4283e62cc9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://grafik/props/schalter_rechts_vorn.png"
-dest_files=["res://.godot/imported/schalter_rechts_vorn.png-0b9cdc9d795dc1e4c70a8afc4f278f24.ctex"]
+source_file="res://grafik/hintergruende/w2_bg_startbuero_v03.png"
+dest_files=["res://.godot/imported/w2_bg_startbuero_v03.png-d9592fdf3d1f707eb157f4283e62cc9d.ctex"]
 
 [params]
 

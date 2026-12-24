@@ -785,7 +785,7 @@ func _von_max_kopf() -> void:
 ## Kaugummi-Sonne (W2-P62, W2-B38): Max kaut, die Blase wächst vor seinem Gesicht; dann löst sie sich, steigt
 ## leuchtend unter die Decke und bleibt dort kurz als kleine Sonne stehen.
 const KAUGUMMIBLASE := "res://grafik/ambiente/w2_kaugummiblase.png"
-const BLASE_AM_MUND := Vector2(35, -148)  # Mitte der großen Blase in Pose 3, vom Fußpunkt aus (Blattpixel)
+const BLASE_AM_MUND := Vector2(34, -151)  # Mitte der großen Blase in Pose 3, vom Fußpunkt aus (Blattpixel)
 
 
 func _kaugummi_sonne() -> void:
