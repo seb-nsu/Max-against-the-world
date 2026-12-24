@@ -4,10 +4,11 @@ Wie gesten7–10_pixellab.py: Für jeden harten Posenwechsel hat PixelLab (anima
 festgehalten, 1 Generierung je Wechsel) 8 Bilder gezeichnet. Die gezeichneten Posen bleiben unverändert im Bogen,
 die Zwischenbilder kommen dahinter; die Folge spielt Pose A, Zwischenbilder, Pose B gehalten, zurück.
 
-Umgesetzt: Leonidas pfeife_drehen (Haut der Posen 1/2 und der Zwischenbilder seit 23.12. aufgehellt wie im Stand);
-Löwe schnauben; Maklerin notieren; Max hinknien_tasse (seit 23.12. ganz aus dem Stand, siehe HOCKE unten).
+Umgesetzt: Löwe schnauben; Maklerin notieren; Max hinknien_tasse (seit 23.12. ganz aus dem Stand, siehe HOCKE unten).
 Max' übrige Gesten im Stehen baut seit 23.12. max_gesten11_baukasten.py (Rückmeldung Sebastian 22.12.: die alten
 gezeichneten Posen passten nicht zum Stand); die Rohstreifen pl11_max_* der ersten Runde bleiben als Beleg liegen.
+Leonidas pfeife_drehen kommt aus PR 168 (Entscheidung Sebastian 24.12., Fassungswahl der Animationsprüfung); die
+Rohstreifen pl11_leonidas_* und aufhellen() bleiben hier nur als Beleg, HAUT ist leer.
 Ausgelassen bzw. hart gelassen (im Spieltempo geprüft):
 - Löwe augen_rollen: nur die Augen wechseln, der Umriss bleibt gleich; PixelLab rollte die Augen über die Endpose
   hinaus nach oben und zurück, das wirkte unruhiger als der harte Wechsel.
@@ -37,12 +38,11 @@ QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 BASIS = "f5429588"   # main vor P11: daraus kommen die alten Folgen
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
-    ("leonidas", "pfeife_drehen"): [(0, 1), (1, 2)],
     ("loewe", "schnauben"): [(0, 1)],
     ("maklerin", "notieren"): [(0, 1), (3, 2), (2, 0)],
 }
 WEGLASSEN = {}
-HAUT = {("leonidas", "pfeife_drehen"): [1, 2]}   # gezeichnete Posen mit zu dunkler Haut (Rückmeldung 22.12., Nr. 171)
+HAUT = {}   # gezeichnete Posen mit zu dunkler Haut (Rückmeldung 22.12., Nr. 171)
 # Maklerin notieren: Schreibposen 1 und 3 hielten das Klemmbrett kleiner und flacher als Pose 0 (Fable-Review
 # R6-PR-409, „Klemmbrett schrumpft“). Pose 1 ist mit PixelLab inpaint_image neu gezeichnet (Hände und Brett, Rest
 # pixelgleich), Pose 3 übernimmt sie; die Übergänge 0 → 1 und 3 → 2 sind danach neu erzeugt.
