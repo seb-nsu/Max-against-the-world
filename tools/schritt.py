@@ -65,6 +65,10 @@ FEST = {
                           "Zyklus; die Band-Messung (60) trifft die zwei überlappenden Pantoffeln nicht sauber"),
     ("modell_0815", "walk"): (138, "PixelLab 21.12.2026 (GIF-Liste Nr. 20): rollt auf Rädern, der Körper wippt nur; "
                                   "das Bodenband wandert nicht, deshalb das Tempo der GIF-Fassung (138 px je 1,84 s)"),
+    ("max", "barfuss"): (96, "Seitengang-Bauplan (23.12.2026, seitengang_barfuss.json): 4 × schritt 24 wie walk"),
+    ("max", "hexenschuss_gehen"): (60, "Seitengang-Bauplan (23.12.2026, seitengang_hexenschuss.json): 4 × schritt 15"),
+    ("max_kaesemann", "barfuss"): (96, "wie max"),
+    ("max_kaesemann", "hexenschuss_gehen"): (60, "wie max"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),

@@ -1162,3 +1162,24 @@ Max Tasche, Sneaker, Wenden und Käsemann Werfen, `tools/nacharbeit/gif22_pixell
 - **Bei Paaren (Schuhe, Hände) Bild für Bild prüfen, welche Seite gemeint ist.** Beim Sneaker griff Max am Ende zum anderen Fuß. Hin- und Rückweg sollen dieselben Bilder benutzen. Ausnahme ist alles, was nur einmal passiert: Beim Anziehen rieselte wieder Sand, weil das Bild mit Sandstrahl rückwärts mitlief.
 - **Gesichter bei jeder Pose vergrößert ansehen:** PixelLab ließ beim Sneaker in zwölf Bildern Nase und Mund weg und mischte Hautton in Auge und Ohr der Katze. Das Gesicht aus einer gut gezeichneten Pose derselben Bewegung passt mit einem festen Versatz je Bild (`gesicht_setzen`).
 - **Requisiten im Raum an der Figur messen:** Regiestuhl und Sessel im Werbe-Set waren so hoch wie Max. Verkleinert mit `werbe_set.py`; danach Klickflächen in `tools/layout`, in der `.tscn` und die Bildschirm-Referenz nachziehen.
+
+## 30. GIF-Paket P21 mit PixelLab (22. Dezember 2026)
+
+Löwe Sprung und Krone ohne GIF (Gemini lehnt den Löwen wegen Drittrechten ab), `tools/nacharbeit/gif21_pixellab.py`, 6 Generierungen, kein Lauf verworfen.
+- **Erst die Schlüsselposen richten, dann Übergänge erzeugen.** Absprung und Landung waren kleiner als der Stand, ohne Auge und ohne Schwanz. PixelLab übernimmt solche Fehler in jedes Zwischenbild. Aus dem großen Gemini-Bild neu verkleinert (Kopf so groß wie im Stand) stimmten alle sechs Übergänge im ersten Lauf.
+- **Fehlt ein Zustand, eine Pose dazwischensetzen.** „Steht ohne Krone“ (Endpose, Krone wegretuschiert) trennt Landung und Griff zur Krone, so erscheint die Krone erst in der Pfote.
+- **Flughöhe messen.** Der Schwerpunkt je Bild zeigte zwei Hüpfer, weil die gestreckte Pose tiefer in der Zelle lag als der Absprung. Verschieben je Bild macht daraus einen Bogen.
+- **Erst den Ablauf im Raum klären, dann zeichnen.** Der erste Einbau war sauber, passte aber nicht zur Szene: Der Löwe hüpfte auf der Stelle, und die Krone kam aus dem Nichts. Neu (Sebastian, 22.12.): aufstehen, brüllen, Krone ins Maul, auf den Felsen, aufsetzen. Weitere 12 Generierungen, wieder keine verworfen.
+- **Gegenstand schon ins Anfangs- und Endbild malen.** Die Krone lag bzw. steckte gezeichnet in beiden festgehaltenen Bildern; PixelLab führte sie dann in allen Zwischenbildern richtig mit.
+- **Weg im Spiel, Pose im Bild.** Flugbilder stehen mit den Pfoten auf der Fußlinie, `welt_4.gd` bewegt die Figur zwischen Absprung- und Landebild (`bild_zeit`). Die rollende Krone ist ein eigenes kleines Bild und braucht keine Animation.
+- **Sprungrichtung muss zum Ziel passen.** Vom Platz direkt vor dem Felsen ging der Sprung fast senkrecht hoch, die Pose zeigt aber schräg nach vorn. Mit Anlauf von links (drehen, ein Doppelschritt, wenden) stimmt beides. Eine Drehung über den Rücken gelang PixelLab im ersten Lauf, wenn das Endbild die gespiegelte Pose auf denselben Füßen ist.
+- **Bewegung zur Aufnahme stellen.** Lautstärke der Stimmdatei ansehen und die Folge danach legen: Die Hyäne kippt jetzt beim „HAHAHAHA!“, und dabei fällt die Krone.
+
+Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung auf das Spiel-Sprite, 30 Generierungen, davon 3 verworfen).
+- **Gänge von Max aus dem Seitengang-Bauplan, nicht aus Beinen plus fremdem Oberkörper.** Die PixelLab-Beine unter dem Stand-Oberkörper fielen bei Sebastian durch (22.12.): Knie neben dem Saum, kein Hüftansatz, Ärmel wie ein Umhang. Neu mit `tools/lauf_rig/seitengang.py` wie `walk`, je eine eigene JSON: `barfuss` mit gezeichnetem Fuß, dessen Zehen beim Abrollen flach bleiben („ballen“, „zehen_ab“), `hexenschuss_gehen` mit dem Rumpf der Pose, kurzem Schritt und Hinken (acht „bob“-Werte). 0 Generierungen, Füße rutschen nicht.
+- **Pulli-Gesten von Max nicht mit PixelLab.** `aufheben`, `zeigen` und `schulterzucken` blähten sich auf (Rumpf bis 63 statt 49 px, R6-PR-306), auch nachgezeichnete Linien halfen nicht. Vor dem Einbau Rumpfbreite je Bild gegen den Stand messen. Ersatz kommt aus dem Max-Baukasten.
+- **Stand nach einer Geste aus deren letztem Bild ableiten.** `loewe_krone` war anders gezeichnet als `krone_aufsetzen`, der Wechsel fiel auf (R6-PR-305). Ruhe und Reden sind jetzt PixelLab-Schleifen mit dem letzten Gestenbild als Anfang und Ende, in derselben Zelle; dadurch entfällt auch der Versatz im Code.
+- **Haltende Schleifen brauchen mehr als zwei Bilder.** Die liegende Hyäne wechselte nur zwischen zwei Bildern (R6-PR-313); eine Schleife mit 12 Bildern kostete eine Generierung.
+- **Geschätzte Gelenke gegenprüfen.** Nah und fern waren in zwei von fünf Schätzungen vertauscht.
+- **Aufheben: tiefster Griff in die Mitte der Folge** (gilt auch für den Ersatz)**.** `spiel.gd` lässt das Ding bei der Hälfte der Geste verschwinden.
+- **Käsemann mitziehen.** Ändert sich eine Max-Bewegung, braucht das Käsemann-Blatt dieselben Bilder mit Maske und Umhang, sonst meldet `kaesemann_pruefen.py` Fehler.

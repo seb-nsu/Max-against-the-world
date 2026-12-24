@@ -34,11 +34,11 @@
    "schritt_px": 8
   },
   "barfuss": {
-   "von": 16,
-   "bilder": 8,
-   "ms": 73,
+   "von": 633,
+   "bilder": 16,
+   "ms": 44,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 96
   },
   "aufheben": {
    "von": 361,
@@ -446,11 +446,11 @@
    ]
   },
   "hexenschuss_gehen": {
-   "von": 153,
-   "bilder": 8,
-   "ms": 85,
+   "von": 649,
+   "bilder": 16,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 60
   },
   "hochhalten": {
    "von": 161,

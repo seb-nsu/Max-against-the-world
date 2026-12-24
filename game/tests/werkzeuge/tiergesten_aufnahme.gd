@@ -15,7 +15,11 @@ const SAVANNE := [
 	["FLA", "tuscheln"],
 	["GEI", "eincremen"],
 	["NAS", "schnarchen"],
-	["LOE", "sprung_krone"]
+	["LOE", "krone_aufstehen"],
+	["LOE", "bruellen"],
+	["LOE", "krone_nehmen"],
+	["LOE", "krone_sprung"],
+	["LOE", "krone_aufsetzen"]
 ]
 const KELLER := [["GST", "erschrecken"], ["GST", "fliehen"], ["GST", "flucht"]]
 const FRIEDHOF := [["ZOM", "ins_grab"], ["ZOM", "aufstehen"]]
