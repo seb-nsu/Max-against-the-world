@@ -2,11 +2,13 @@
 
 **Auftrag:** Sebastian, 22.12.2026. Welt 4 und das Finale mit Abspann so tief prüfen wie Prolog bis Welt 3 im Review vom 21.11.2026. Dazu am 22. und 23.12. ergänzt: die neuen Animationen der offenen PRs 148 bis 172 (alle Welten), ihr Einbau, die Größenverhältnisse der Figuren zueinander und zum Hintergrund, und wo Animationen fehlen. Bei Animationen zählt die Zeichnung (Hände, Gesicht, Gegenstände, Proportionen, Kontur, Farben) ebenso wie die Bewegung. Nur prüfen und dokumentieren.
 
+**Nachtrag 24.12.:** Auf Sebastians Auftrag vom 23.12. ist der KI-Klang noch einmal mit dem Humanizer der RAG-Pipeline 2.0 geprüft, diesmal über alle 8.027 Zeilen des Spiels (Prolog bis Abspann, deutsch und englisch). Das Ergebnis steht in Abschnitt 6 und in Kapitel 6, Teil 1. Geändert sind dadurch das Urteil für Welt 4, die Listen der schwächsten Zeilen, zehn meiner Textvorschläge und die Entscheidungen E9 bis E11; neu ist E15.
+
 **Geprüfter Stand:** `main` auf Commit `f5429588` (nach PR 142 und 143, unverändert seit dem 20.12.). Die PRs 148 bis 172 waren bis zum Abschluss am 23.12. um 19:47 Uhr alle offen; geprüft sind ihre Zweigspitzen vom 23.12., die Commits stehen in Kapitel 4.4. An Code, Grafik, Ton, Texten und erzeugten Daten ist nichts geändert. Neu im Repo ist nur der Ordner `docs/review/2026-12-23/`.
 
 **Wie geprüft:** Godot 4.7.2 in einem Linux-Container, Bild über Software-Rendering, ohne Tonausgabe. Gespielt wurde mit der Fernsteuerung, die dem Spiel echte Maus- und Tastenereignisse schickt, ohne Testmodus. Kein Rätsel wurde im Code ausgelöst. Wo ein Stand hergestellt statt erspielt ist, steht es dabei (zwei Varianten des Finales). Animationen sind Bild für Bild am Blatt, als Folge in Spieltempo und in einer Aufnahme im Raum neben den anderen Figuren geprüft.
 
-**Wer geprüft hat:** Fable 5.2 als Hauptprüfer mit Teilprüfern, höchstens drei zugleich: zwei Durchgänge je Hälfte von Welt 4, zwei für das Finale, einer für Texte, vier für die PR-Animationen, einer für fehlende Animationen und Größen, drei für den Bestand der Animationen. Jede Teilnotiz ist Fund für Fund gelesen. Alle kritischen und die wichtigen Funde zum Spielablauf habe ich danach selbst im Spiel nachgestellt (`notizen/nachpruefung.md`); in den Kapiteln steht das Ergebnis in der Spalte „Nachgeprüft“.
+**Wer geprüft hat:** Fable 5.2 als Hauptprüfer mit Teilprüfern, höchstens drei zugleich: zwei Durchgänge je Hälfte von Welt 4, zwei für das Finale, einer für Texte, vier für die PR-Animationen, einer für fehlende Animationen und Größen, drei für den Bestand der Animationen, im Nachtrag sechs für die Humanizer-Prüfung der Texte. Jede Teilnotiz ist Fund für Fund gelesen. Alle kritischen und die wichtigen Funde zum Spielablauf habe ich danach selbst im Spiel nachgestellt (`notizen/nachpruefung.md`); in den Kapiteln steht das Ergebnis in der Spalte „Nachgeprüft“.
 
 **Aufbau:** Diese Datei enthält die Zusammenfassung, alle kritischen Funde, die Kurzfassung je Abschnitt, die Top-10-Listen und die Entscheidungen. Die Kapitel liegen in `bericht/`, weil alles in einer Datei für die Anzeige auf GitHub zu groß wäre. Belegpfade gelten ab `docs/review/2026-12-23/`. Kontrollpunkte (echte Spielstände zum Nachstellen) liegen in `kontrollpunkte/`, die Prüfwerkzeuge in `werkzeuge/`.
 
@@ -17,7 +19,7 @@
 | 3 Finale und Abspann je Raum | [bericht/03-finale-und-abspann.md](bericht/03-finale-und-abspann.md) |
 | 4 Animationen (Bestand, fehlende, Größen, PRs 148 bis 172 getrennt) | [bericht/04-animationen.md](bericht/04-animationen.md) |
 | 5 Humor und Ton | [bericht/05-humor-und-ton.md](bericht/05-humor-und-ton.md) |
-| 6 KI-Klang mit den zehn schwächsten Zeilen je Teil | [bericht/06-ki-klang.md](bericht/06-ki-klang.md) |
+| 6 KI-Klang: ganzes Spiel nach dem Humanizer der RAG-Pipeline 2.0 (Teil 1), erste Prüfung Welt 4 und Finale (Teil 2) | [bericht/06-ki-klang.md](bericht/06-ki-klang.md) |
 | 7 Abgleich mit dem 21.11. | [bericht/07-abgleich.md](bericht/07-abgleich.md) |
 
 **Kennungen:** `R6-…` sind neue Funde dieses Reviews: `W4` Welt 4 (101 bis 130 erste Hälfte, 201 bis 230 zweite), `FI` Finale, `TX` Texte, `AN` Animationen im Bestand, `FA` fehlende Animationen, `GR` Größen, `PR` Animationen der offenen PRs. `R5-…` und `ND-…` stammen vom 21.11., Nummern ohne Vorsatz aus `ALLE_FUNDE.csv` vom 11.12. Bekannte, zurückgestellte oder entschiedene Punkte zählen nicht als neu. War ein angeblich behobener Fund noch da, steht „weiterhin offen“ dabei.
@@ -34,7 +36,7 @@
 6. **In Welt 4 sagt der Text mehrmals etwas anderes als das Bild:** sechs Zombies und zwei Wachen im Text, je einer im Raum; ein Countdown, den es nicht zu sehen gibt; Schlüsselmomente wie der Sturz in den Bottich laufen nur als Erzählzeile.
 7. **Die Hilfe-Pfote führt an drei Stellen in die Irre:** direkt nach dem Quiz, solange der Raum des nächsten Schritts nie betreten wurde, und nach dem Weg über die Sonnenbrille.
 8. **Die Animationen im Bestand sind sauber gezeichnet, aber sparsam bewegt.** Von 334 sind 201 im Sprite sauber und 26 schwach; rund ist die Bewegung nur bei 30. Die offenen PRs machen das fast überall besser (287 von 361 Fassungen besser als `main`, 10 schlechter). PR 168 würde Hermes für 0,7 Sekunden unsichtbar machen. Max' Gesten in den PRs 158 bis 160 sind flüssiger, aber im Sprite noch nicht gut.
-9. **Die Texte tragen.** KI-Klang gering bis mittel in Welt 4, gering im Finale. Auffällig sind wenige wiederkehrende Schlusssatz-Baupläne und fünfzehn Erzählzeilen in Drehbuch-Sprache („Schnitt.“, „Der Spieler wählt.“). Von den Textfunden des 21.11. sind fast alle übernommen.
+9. **Die Texte tragen.** KI-Klang nach dem Humanizer der RAG-Pipeline 2.0 im ganzen Spiel gering, deutsch und englisch (Nachtrag 24.12.; die erste Prüfung hatte Welt 4 bei gering bis mittel). Auffällig sind wenige wiederkehrende Schlusssatz-Baupläne und fünfzehn Erzählzeilen in Drehbuch-Sprache („Schnitt.“, „Der Spieler wählt.“). Von den Textfunden des 21.11. sind fast alle übernommen.
 10. **Vom 21.11. sind 21 von 35 Funden zu Welt 4 erledigt, 11 teilweise, 2 offen, 1 überholt.**
 
 ### Alle kritischen Funde
@@ -70,6 +72,8 @@
 | Animationen der offenen PRs (`R6-PR`, getrennt) | 35 | 0 | 24 | 11 |
 | Summe | 189 | 4 | 80 | 105 |
 
+Nicht in dieser Tabelle: die Zeilen aus dem Humanizer-Nachtrag (Abschnitt 6). Sie sind über ihre Schlüssel geführt, nicht als `R6`-Funde.
+
 R6-PR-201 (Shader) steht bei den PR-Funden, weil der PR-Prüfer ihn gefunden hat, gilt aber für `main`.
 
 Bewertete Animationen: 334 im Bestand von Welt 4 und Finale, 361 Fassungen aus den PRs. Belege: 306 Dateien, davon 78 GIFs. Kontrollpunkte: 28 Spielstände.
@@ -93,7 +97,7 @@ Bewertete Animationen: 334 im Bestand von Welt 4 und Finale, 361 Fassungen aus d
 6. Animations-PRs nach Kapitel 4.4 mergen; PR 168 erst nach der Korrektur von Hermes.
 7. Pfote (R6-W4-113, 204, 205), Klickflächen (R6-W4-111, 202, 208, 209), Text gegen Bild (R6-W4-109, 206, 211).
 8. Schluss inszenieren: Plätze im Wohnzimmer, Toadis Bild, Max geht hinein, Lied sichtbar, lange Strecken teilen.
-9. Textrunde: Regiesprache aus den Erzählzeilen, die zwanzig schwächsten Zeilen. Neuaufnahmen je Gespräch bündeln.
+9. Textrunde: Regiesprache aus 31 Erzählblasen im ganzen Spiel (keine Aufnahme), dann die Textfehler aus R6-TX-08 bis 14, dann die 28 vertonten Zeilen der Stufe A aus Kapitel 6. Neuaufnahmen je Raum bündeln.
 
 ### Gut gelöst
 
@@ -167,7 +171,7 @@ Wo mehrere PRs dieselbe Animation ändern, nennt die Tabelle „Welche Fassung n
 
 Ausführlich: [bericht/05-humor-und-ton.md](bericht/05-humor-und-ton.md).
 
-- **Handlung:** Der rote Faden von Welt 3 über Welt 4 ins Finale hält. Der Auftrag fällt jetzt in der Ankunft, die Enthüllungen bauen aufeinander auf. Offen bleibt eine Stelle: „Opa. Zappi sagt, 1977 ist verziehen.“ bekommt keine Antwort (R6-TX-01, wichtig). Das ist der emotionale Kern der Nebenhandlung, und die nächste Zeile ist wieder Max.
+- **Handlung:** Der rote Faden von Welt 3 über Welt 4 ins Finale hält. Der Auftrag fällt jetzt in der Ankunft, die Enthüllungen bauen aufeinander auf. Offen bleibt eine Stelle: „Opa. Zappi sagt, 1977 ist verziehen.“ bekommt keine Antwort (R6-TX-01, wichtig). Das ist der emotionale Kern der Nebenhandlung, und die nächste Zeile ist wieder Max. Mein erster Vorschlag dazu hatte einen Sachfehler (Opa trägt keinen Kittel); die berichtigte Fassung steht in Kapitel 6, Teil 1, Abschnitt G.
 - **Stimmen:** Die Figuren sind an ihrer Sprechweise zu erkennen. Max 6,8 Wörter je Satz, Pixel 7,2; beide wie am 21.11.
 - **Humor:** Die Sender tragen eigene Tonlagen (Sitcom, Krimi, Grusel, Comic, Werbung), die Running Gags werden bezahlt. Schwächer sind Stellen, an denen Max die Pointe erklärt, und der vierte „Endgegner“ im Finale.
 - **Ton am Text:** Dateien und Verdrahtung geprüft, nichts gehört. Alle Figurenzeilen sind vertont; unvertont sind nur Erzählzeilen.
@@ -175,41 +179,47 @@ Ausführlich: [bericht/05-humor-und-ton.md](bericht/05-humor-und-ton.md).
 
 ## 6 KI-Klang
 
-Ausführlich mit Zählungen je Raum, Original, Grund und neuer Fassung je Zeile: [bericht/06-ki-klang.md](bericht/06-ki-klang.md).
+Ausführlich: [bericht/06-ki-klang.md](bericht/06-ki-klang.md). Teil 1 dort ist der Nachtrag vom 24.12. mit dem Humanizer der RAG-Pipeline 2.0 über alle Zeilen des Spiels und gilt. Teil 2 ist die erste Prüfung von Welt 4 und Finale und steht zum Vergleich.
 
-**Urteil:** Welt 4 gering bis mittel, Finale gering. Englisch sauber und idiomatisch. Gedankenstriche im Satz: 0 in beiden Sprachen. Was nach Maschine klingt, sind Schlusssätze nach fester Form bei Max' Ansehen-Zeilen („Sogar X macht hier Y.“, „Selbst …“). Dazu fünfzehn angezeigte Erzählzeilen in Drehbuch-Sprache (R6-TX-02, wichtig).
+**Urteil:** Das ganze Spiel klingt gering nach KI, deutsch und englisch. Kein Teil liegt höher. Der Musterkatalog der Pipeline findet in 8.027 Zeilen keinen verwertbaren Treffer. Gedankenstriche als Satzverbinder und KI-Wörter: 0.
 
-Alles ist vertont. Die Vorschläge ändern deshalb nur, was falsch ist; lange Zeilen werden nur mit `//` geteilt, nie gekürzt. In Kapitel 6 steht je Zeile, ob eine Neuaufnahme nötig ist.
+| Teil | Zeilen | Urteil | Vertont, Stufe A | Vertont, Stufe B | Notiz |
+| --- | --- | --- | --- | --- | --- |
+| Prolog, Zwischenspiele, System- und Menütexte | 1.912 | gering; Menütexte kein bis gering | 0 | 6 | `notizen/hz-pz.md` |
+| Welt 1 | 1.484 | gering (21.11.: gering bis mittel) | 3 | 8 | `notizen/hz-w1.md` |
+| Welt 2 | 1.515 | gering | 4 | 14 | `notizen/hz-w2.md` |
+| Welt 3 | 1.335 | gering | 4 | 9 | `notizen/hz-w3.md` |
+| Welt 4 | 1.365 | gering (erste Prüfung: gering bis mittel) | 10 | 8 | `notizen/hz-w4.md` |
+| Finale und Abspann | 416 | gering; Abspann mittel, Auflösung gering bis mittel | 7 | 7 | `notizen/hz-fi.md` |
+| Summe | 8.027 | gering | 28 | 52 | |
 
-**Die zehn schwächsten Zeilen, Welt 4:**
+Stufe A heißt „ändern empfohlen“, Stufe B „nur wenn der Raum ohnehin neu aufgenommen wird“. Die Zahlen stehen nach meiner Nachprüfung der Teilnotizen. Dazu kommen 12 Zeilen, bei denen nur das Englische zu glätten wäre, 3 Zeilen mit einer Entscheidung (E15) und 31 unvertonte Erzählblasen mit Regiesprache. Zu jeder Zeile der Stufen A und B gibt es einen Vorschlag deutsch und englisch.
 
-| Nr. | ID | Grund |
-| --- | --- | --- |
-| 1 | `W4_VERH_MAX_0275` | drittes „Sogar …“ am selben Drehbuch |
-| 2 | `W4_SAV_MAX_0265` | erklärt das Ba-dum-tss |
-| 3 | `W4_SIT_MAX_0210` | dieselbe Formel wie zwei Zeilen später, dort besser |
-| 4 | `W4_FABR_MAX_0050` | zwei Füllwörter bremsen die Pointe |
-| 5 | `W4_FRIE_PIX_0145_2` | Bezug unklar („bei meinen Vorfahren auf dem Dachboden“) |
-| 6 | `W4_RAU_NSP_0170` | „In einem Dachboden“ statt „Auf“ |
-| 7 | `W4_VERH_HYA_0440` | Blase endet mitten im Satz auf einem Komma, auch englisch |
-| 8 | `W4_GLUE_GER_0045` (EN) | „Four syllables“: „efficient“ hat drei |
-| 9 | `W4_TEST_FLI_0098` (EN) | „butt-buttons“ |
-| 10 | `W4_HALL_PIX_0150` | „Endgegner“ ist Max' Wort, nicht Pixels |
+**Was auffällt:**
 
-**Die zehn schwächsten Zeilen, Finale:**
+- **Der zweite Blick hat oft keine zweite Beobachtung.** Fast alle Zeilen der Stufen A und B sind Max' Ansehen-Zeilen beim zweiten Klick. Sie hängen ein Urteil an den ersten Blick („Das erklärt einiges.“, „Sehr hilfreich.“, „Typisch Götter.“).
+- **Regiesprache im Erzähltext** gibt es nicht nur in Welt 4 und im Finale: auch „Werbeblock:“ als erste Zeile jedes Zwischenspiels, „Beamter 1“ in Welt 2, „Ein Fahrradhupen-Geräusch.“ in Welt 1. Welt 3 ist frei davon.
+- **Dieselbe Pointe zweimal am selben Gegenstand** (Sonnenhüte am Rednerpult, „wenigstens“ an der Tasse, drei „Sogar“ am Drehbuch, „Profi“ an der Mikrofonangel).
+- **„kein X, das ist Y“** steht 58-mal im Spiel und ist fast überall Figurenstimme oder Anspielung. Kein Handlungsbedarf.
+- **Englisch** trägt die Muster an denselben Stellen und fügt nur in Welt 4 vier Füllwörter hinzu.
 
-| Nr. | ID | Grund |
-| --- | --- | --- |
-| 1 | `FI_AUFL_MAX_0295` | „1977 ist verziehen“ bleibt ohne Reaktion |
-| 2 | `FI_AUFL_MAX_0300` | Dreierreihe als Sammelerklärung, überfährt die Versöhnung |
-| 3 | `FI_RAET_NAR_0260` | „Der Spieler wählt.“ im angezeigten Text |
-| 4 | `FI_ABSP_NAR_0100` bis `0150_2` | „Foto 1: … Unterschrift: …“ neben dem Bild |
-| 5 | `FI_SUPM_NAR_0050`, `0090_2`, `FI_DACH_NAR_0010_2` | „Schnitt.“, „Schwarzblende.“ |
-| 6 | `FI_WOHN_NAR_0300` | nimmt Opas Zeile vorweg |
-| 7 | `FI_RIEG_MAX_0090` | „kein Bug, ein Feature“ zum zweiten Mal |
-| 8 | `FI_WOHN_MAX_0070` | vierter „Endgegner“, erklärt die Szene |
-| 9 | `FI_HINT_PIX_0080` (EN) | „He is Austrian.“ hat im Englischen keinen Anker |
-| 10 | `FI_HINT_PIX_0210` (EN) | „Granny“ gegen sonst „Grandma“ und „your grandmother“ |
+**Die 28 vertonten Zeilen mit Stufe A** (Original, Grund und Vorschlag in Kapitel 6, Teil 1, Abschnitt D):
+
+| Teil | Schlüssel |
+| --- | --- |
+| Welt 1 | `W1_TAV_MAX_0165`, `W1_HOGG_MAX_0135`, `W1_BERG_MAX_0040` |
+| Welt 2 | `W2_AGOR_MAX_0130`, `W2_AGOR_MAX_0085`, `W2_WERK_MAX_0145`, `W2_THRO_MAX_0060` |
+| Welt 3 | `W3_KUCH_MAX_0715`, `W3_KAM2_MAX_0145`, `W3_TURM_MAX_0305`, `W3_EING_MAX_0515` |
+| Welt 4 | `W4_FERN_MAX_0210`, `W4_FABR_MAX_0080`, `W4_SAV_MAX_0265`, `W4_FRIE_MAX_0125`, `W4_TAST_MAX_0220`, `W4_GLUE_MAX_0455_2`, `W4_VERH_MAX_0275`, `W4_SAV_MAX_0155`, `W4_WERB_MAX_0405`, `W4_BONU_MAX_0290` |
+| Finale | `FI_AUFL_MAX_0300`, `FI_AUFL_PIX_0080`, `FI_WOHN_MAX_0070`, `FI_AUFL_PIX_0540_2`, `FI_ABSP_PIX_0040_2`, `FI_RAET_PIX_0320_2`, `FI_RIEG_MAX_0110` |
+
+**Was sich gegenüber der ersten Fassung dieses Abschnitts ändert:**
+
+- Von meinen zehn „schwächsten Zeilen“ in Welt 4 waren sieben kein KI-Klang, sondern Sprachfehler, ein Blasenbruch, Übersetzungsfehler oder Figurenstimme (`W4_FABR_MAX_0050`, `W4_FRIE_PIX_0145_2`, `W4_RAU_NSP_0170`, `W4_VERH_HYA_0440`, `W4_GLUE_GER_0045`, `W4_TEST_FLI_0098`, `W4_HALL_PIX_0150`). Die Funde dazu (R6-TX-08 bis 11) bleiben als Textfehler richtig. Im Finale sind sechs von zehn bestätigt.
+- Sechs meiner Ersatzzeilen trugen selbst wieder einen Schlusssatz-Bauplan, eine hatte einen Sachfehler (Opas „Kittel“). Die gültigen Fassungen stehen in Kapitel 6, Teil 1, Abschnitt G.
+- In Welt 4 sind Fabrik und Werbespot-Set jetzt „gering“ statt „hoch“. Am dichtesten bleiben die Tasten-Zeilen und die Savanne. Im Finale steigt der Abspann auf „mittel“, weil 15 von 29 Blasen Etiketten wie „Foto 1:“ tragen.
+
+**Zum Werkzeug:** Der Humanizer der RAG-Pipeline ist für Spieltexte nicht besser als der bisherige, aber ein guter zweiter Maßstab. Sein Musterkatalog greift bei Dialog nicht. Seine Arbeitsregeln (Häufungen zählen, saubere Zeilen in Ruhe lassen, Ersatzzeilen gegen dieselben Regeln prüfen) haben das Urteil gemildert und meine eigenen Vorschläge verbessert.
 
 ## 7 Abgleich mit dem Review vom 21.11.
 
@@ -287,12 +297,13 @@ Knapp dahinter: R6-FI-14 (Gespräche aus anderen Abschnitten), R6-AN-206 (`teig_
 | E6 | Käsemann-Blatt: jede Max-Geste nachziehen oder das Blatt verkleinern? | Verkleinern: Stand, Gang, Reden und die Gesten, die im Comic-Kanal wirklich laufen. Den Rest sperren oder als Max ohne Maske nie abspielen. |
 | E7 | Friedhof: sechs Zombies ins Bild oder den Text auf einen ändern? | Ins Bild, als Kopien der vorhandenen Figur. Der Text ist vertont und der Tanz lebt von der Gruppe. |
 | E8 | Empfang: zweite Wache ins Bild oder sechs Zeilen auf Einzahl? | Zweite Wache als gespiegelte Kopie; die Zeilen sind vertont. |
-| E9 | Drehbuch-Sprache in fünfzehn Erzählzeilen ändern? | Ja. Die Zeilen sind unvertont, es kostet nichts. Im Abspann die Beschreibung neben dem Foto weglassen. |
-| E10 | Die zwanzig schwächsten Zeilen neu aufnehmen? | Nur die Sprachfehler und die drei englischen Ausrutscher (Welt 4 Nr. 5 bis 9, Finale Nr. 9 und 10), je Gespräch in einem Lauf. Die Bauplan-Zeilen können bleiben. |
-| E11 | „1977 ist verziehen“: eine Reaktion von Opa ergänzen? | Ja, als unvertonte Erzählzeile nach `FI_AUFL_MAX_0295`. Vorschlag in Kapitel 6. |
+| E9 | Drehbuch-Sprache im Erzähltext ändern? Mit dem Nachtrag sind es 31 Blasen im ganzen Spiel. | Ja. Die Zeilen sind unvertont, es kostet nichts. Im Abspann die Etiketten streichen, aber die drei Beschreibungen mit eigenem Witz behalten (Kapitel 6, Teil 1, Abschnitt E). |
+| E10 | Welche Zeilen neu aufnehmen? | Erst die Textfehler (R6-TX-08 bis 14, erste Prüfung). Dann die 28 Zeilen der Stufe A, je Raum in einem Lauf; die meisten liegen in Welt 4 und im Finale. Die 52 Zeilen der Stufe B nur mitnehmen, wenn ihr Raum ohnehin drankommt. Alles mit Stufe C bleibt. |
+| E11 | „1977 ist verziehen“: eine Reaktion von Opa ergänzen? | Ja, als unvertonte Erzählzeile nach `FI_AUFL_MAX_0295`: „Opa nimmt den Schraubenzieher vom Ohr, dreht ihn in der Hand und steckt ihn wieder zurück. Ziemlich langsam.“ (Der erste Vorschlag mit Brille und Kittel war falsch.) |
 | E12 | Der Schluss: Max durch die Tür gehen lassen, Tür und Max in ein Verhältnis bringen, Lied sichtbar machen? | Ja. Braucht kein neues Bild außer einer Skala und einem Gang; es ist das letzte, was der Spieler sieht. |
 | E13 | Lange Strecken im Finale (bis 362 s) mit freiem Klick teilen? | Ja, nach der Regel vom 2.12. Vorschlag in R6-FI-11: das Geständnis in Fragen teilen, dazu ein bis zwei Klicks mit Bedeutung (Luke öffnen, Kuchen anschneiden). |
 | E14 | Belege (34 MB) und Kontrollpunkte (9 MB) im Repo behalten? | Ja, per Squash mergen. Wenn das Repo klein bleiben soll, Kontrollpunkte und GIFs nach `assets\max\referenzen\review-belege\`. |
+| E15 | Drei Zeilen, an denen eine Pointe oder eine frühere Entscheidung hängt: `W4_SIT_MAX_0210` (Opas „kein Essen, ein Ereignis“ gegen die Schale zwei Zeilen später), `W1_BERG_GRI_0440` (Echo auf Gollos Abschied), `W2_GRAB_PIX_0200_2` (Superlativ steht allein, seit die Folgeblase fehlt) | Die ersten zwei lassen. Bei der dritten die Blase streichen oder die neue Fassung aus `notizen/hz-w2.md` nehmen. |
 
 ## Nicht geprüft
 
@@ -308,6 +319,7 @@ Nichts hiervon ist als geprüft zu lesen.
 - **Varianten des Finales** mit Roboter und Goblin-Foto 4a nur über hergestellte Stände, nicht aus Welt 1 und 3 erspielt.
 - **Animationen in der Szene:** Raumaufnahmen zeigen den Anfangsplatz der Figur, nicht jede Szene. Für 25 Animationen des Bestands und 8 von Max fehlt eine brauchbare Raumaufnahme (Liste in Kapitel 4). 67 bildgleiche PR-Fassungen sind nicht einzeln bewertet. Pfotenrutschen bei Vierbeinern bräuchte einen Film in Zeitlupe.
 - **Bestand der Animationen in Welt 1 bis 3** außerhalb der PRs: nicht Teil des Auftrags.
+- **Humanizer-Nachtrag:** nur am Text geprüft. Die Vorschläge sind nicht gegen die Bilder gelesen; elf behaupten ein kleines sichtbares Detail (Liste in Kapitel 6, Teil 1, Abschnitt J). Englisch nicht von einem Muttersprachler. Kosten einer Neuaufnahme nicht berechnet.
 - **Von mir nicht selbst nachgestellt:** R6-W4-215 und R6-AN-305, 306 (Einschätzung des Teilprüfers, an Code und Text plausibel), die wichtigen Funde zu Sprite und PRs außer R6-PR-201, 302 und den in `notizen/nachpruefung.md` genannten Belegen, sowie alle kosmetischen Funde.
 - **Pfote in drei Stufen** nicht für jeden Schritt abgerufen; der Rest ist gegen `hinweise/welt-4.json` gelesen.
 - **Prüfpaket Nr. 359** und die Altfunde zu den Abspann-Fotos (57, 58, 183, 193, 474, 475) nicht nachgesehen.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut die Kapitel 02 (Welt 4), 03 (Finale), 05 (Humor und Ton) und 06 (KI-Klang) des Berichts
-aus den Notizen der Teilprüfer.
+aus den Notizen der Teilprüfer. Kapitel 6 beginnt mit dem Nachtrag des Hauptprüfers (`notizen/hz-gesamt.md`).
 
 Die Fundtabellen stehen in den Notizen (`notizen/w4a.md`, `w4b.md`, `fi.md`, `tx.md`). Dieses Skript
 ordnet die Funde nach Räumen, trägt das Ergebnis der Nachprüfung des Hauptprüfers ein und schreibt die
@@ -293,12 +293,22 @@ def kapitel_finale() -> None:
     print("03-finale-und-abspann.md:", len(f), "Funde,", zaehlung(f.values()))
 
 
+def nachtrag(datei: str) -> list[str]:
+    """Handgeschriebene Notiz des Hauptprüfers ohne ihre Hauptüberschrift."""
+    zeilen = (NOTIZEN / datei).read_text(encoding="utf-8").splitlines()
+    while zeilen and (zeilen[0].startswith("# ") or not zeilen[0].strip()):
+        zeilen.pop(0)
+    return zeilen
+
+
 def kapitel_text() -> None:
     f = funde_sieben("tx.md", "R6-TX-")
     humor = ["R6-TX-01", "R6-TX-03", "R6-TX-04", "R6-TX-07", "R6-TX-15", "R6-TX-16"]
     klang = [n for n in sorted(f) if n not in humor]
     t = [
         "# Kapitel 5: Humor und Ton (Handlung, Dialoge, Stimmen)",
+        "",
+        "**Nachtrag 24.12.:** Der Textvorschlag zu R6-TX-01 („putzt sie am Kittel“) hat einen Sachfehler, Opa trägt eine Strickjacke. Die berichtigte Fassung und alle weiteren geänderten Ersatzzeilen stehen in Kapitel 6, Teil 1, Abschnitt G. Die Humanizer-Prüfung aller Zeilen des Spiels steht ebenfalls dort.",
         "",
         "Geprüft am Text: alle 1893 Blasen von Welt 4, Finale und Zwischenspiel 3 in `game/lokalisierung/texte.csv`, Deutsch und Englisch, dazu die Skripte in `docs/skript/`. Zählungen mit `werkzeuge/tx_zaehlen.py`, Abgleich der Aufnahmen mit `werkzeuge/tx_ton.py`. Alles ist vertont; gemeldet ist deshalb nur, was falsch ist oder beim Hören auffällt, und zu jeder Zeile steht, ob eine Neuaufnahme nötig wäre. Gehört wurde nichts (Läufe ohne Tonausgabe). Volle Notiz: `notizen/tx.md`.",
         "",
@@ -331,7 +341,15 @@ def kapitel_text() -> None:
     t = [
         "# Kapitel 6: KI-Klang",
         "",
-        "Grundlage wie Kapitel 5. Neue Fassungen sind Vorschläge; lange Zeilen werden nur mit `//` geteilt, nie gekürzt. **U** = nur Text, keine Aufnahme nötig (Erzählzeilen sind nicht vertont). **N** = Neuaufnahme nötig (Sprache in Klammern).",
+        "Dieses Kapitel hat zwei Teile. **Teil 1** ist der Nachtrag vom 24.12.: alle Zeilen des Spiels, geprüft nach dem Humanizer der RAG-Pipeline 2.0. Er gilt. **Teil 2** ist die erste Prüfung vom 23.12. für Welt 4 und Finale mit dem bisherigen Humanizer; sie bleibt zum Vergleich stehen, ihre Fundtabelle (R6-TX) gilt weiter. Wo sich beide widersprechen, gilt Teil 1; die berichtigten Textvorschläge stehen dort in Abschnitt G.",
+        "",
+        "# Teil 1: Ganzes Spiel nach dem Humanizer der RAG-Pipeline 2.0 (Nachtrag 24.12.)",
+        "",
+        *nachtrag("hz-gesamt.md"),
+        "",
+        "# Teil 2: Erste Prüfung vom 23.12., Welt 4 und Finale",
+        "",
+        "Grundlage wie Kapitel 5. Neue Fassungen sind Vorschläge; lange Zeilen werden nur mit `//` geteilt, nie gekürzt. **U** = nur Text, keine Aufnahme nötig (Erzählzeilen sind nicht vertont). **N** = Neuaufnahme nötig (Sprache in Klammern). Überholt sind hier das Gesamturteil für Welt 4, die Einstufung einzelner Räume und zehn der neuen Fassungen (Teil 1, Abschnitte G und H).",
         "",
         "## Urteil, Zählungen und die schwächsten Zeilen",
         "",

@@ -1,5 +1,7 @@
 # Kapitel 5: Humor und Ton (Handlung, Dialoge, Stimmen)
 
+**Nachtrag 24.12.:** Der Textvorschlag zu R6-TX-01 („putzt sie am Kittel“) hat einen Sachfehler, Opa trägt eine Strickjacke. Die berichtigte Fassung und alle weiteren geänderten Ersatzzeilen stehen in Kapitel 6, Teil 1, Abschnitt G. Die Humanizer-Prüfung aller Zeilen des Spiels steht ebenfalls dort.
+
 Geprüft am Text: alle 1893 Blasen von Welt 4, Finale und Zwischenspiel 3 in `game/lokalisierung/texte.csv`, Deutsch und Englisch, dazu die Skripte in `docs/skript/`. Zählungen mit `werkzeuge/tx_zaehlen.py`, Abgleich der Aufnahmen mit `werkzeuge/tx_ton.py`. Alles ist vertont; gemeldet ist deshalb nur, was falsch ist oder beim Hören auffällt, und zu jeder Zeile steht, ob eine Neuaufnahme nötig wäre. Gehört wurde nichts (Läufe ohne Tonausgabe). Volle Notiz: `notizen/tx.md`.
 
 ## Handlung
