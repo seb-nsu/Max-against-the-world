@@ -136,20 +136,10 @@
    ]
   },
   "seitschritt": {
-   "von": 28,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0
-   ]
+   "von": 51,
+   "bilder": 12,
+   "ms": 140,
+   "schleife": false
   },
   "stempeln": {
    "von": 30,

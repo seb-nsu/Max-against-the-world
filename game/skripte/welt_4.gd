@@ -1507,6 +1507,82 @@ func _bonus_pause() -> void:
 		await _sag("W4_BONU_PIX_0200")
 
 
+## Gerd geht vor „dreht das Rad an“ (Geste rad_drehen) ans Glücksrad und danach zurück ans Pult (Raumprüfung
+## 24.12.2026: vom Pult aus griff die Faust 140 px neben dem Rad ins Leere; Sebastian: „ja lasse ihn ans rad gehen“).
+## Weg (am Hintergrund geprüft, Schritt etwa 33 px vor und 43 px hinter der Hüfte): Gerd steht vor dem Pult
+## (Unterkante 300, x 340–403). Er tritt erst vor die Pultkante (Fuß 303) und geht dann vorn auf dem Boden nach links
+## ans Rad. Die Kiste steht seit 24.12. hinten an der Wand (x 219–289, Unterkante 284,
+## tools/nacharbeit/gluecksrad_kiste.py), der Radfuß endet bei x 212. Zurück denselben Weg.
+const GERD_WEG := [Vector2(366, 303), Vector2(270, 302)]
+var _gerd_pult := Vector2.ZERO
+var _gerd_blick_links := true
+
+
+func _gerd_ans_rad(hin: bool) -> void:
+	var g := Spiel.figur("GER") as CQFigur
+	if not is_instance_valid(g):
+		return
+	if hin:
+		_gerd_pult = g.position
+		_gerd_blick_links = g.has_node("Sprite2D") and g.get_node("Sprite2D").flip_h
+	elif _gerd_pult == Vector2.ZERO:
+		return
+	var weg: Array = GERD_WEG.duplicate()
+	if not hin:
+		weg = [GERD_WEG[0], _gerd_pult]
+	for p: Vector2 in weg:
+		await g.laufen_zu(p, 120.0)  # walk_speed; schritt_px 108 in 0,84 s
+	if hin:
+		_rad_drehen(R.current, RAD_ZUG_VERZUG)  # läuft neben der Geste weiter
+	if hin or _gerd_blick_links:
+		g.schauen_zu(g.position.x - 10.0)  # zum Rad; zurück am Pult wieder wie vorher
+	else:
+		g.schauen_zu(g.position.x + 10.0)
+
+
+## Das Glücksrad dreht sich, sobald Gerds Faust es herunterreißt (Sebastian 24.12.2026: „sollte sich das rad
+## dann nicht drehen?“). Scheibe und Zeigerspitze sind aus dem Hintergrund geschnitten
+## (tools/nacharbeit/gluecksrad_scheibe.py); die Scheibe dreht drei volle Runden und läuft aus, steht danach
+## also genau wie im Hintergrund und verschwindet wieder.
+const RAD_MITTE := Vector2(172.5, 196.0)
+const RAD_ZUG_VERZUG := 0.75  # rad_drehen: die Faust zieht ab Bild 5 (Folge 0,1,2,3,3,4 … zu 120 ms) herunter
+const RAD_DAUER := 3.6
+
+
+func _rad_drehen(raum: Node, verzug := 0.0) -> void:
+	if not is_instance_valid(raum) or Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
+		return
+	var props := raum.get_node_or_null("Props")
+	if props == null:
+		return
+	if verzug > 0.0:
+		await raum.get_tree().create_timer(verzug).timeout
+		if not is_instance_valid(props):
+			return
+	var scheibe := Sprite2D.new()
+	scheibe.texture = load("res://grafik/props/w4_gluecksrad_scheibe.png")
+	scheibe.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	scheibe.position = RAD_MITTE
+	var zeiger := Sprite2D.new()
+	zeiger.texture = load("res://grafik/props/w4_gluecksrad_zeiger.png")
+	zeiger.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	zeiger.position = RAD_MITTE
+	var nach := props.get_node_or_null("Background")
+	var stelle := nach.get_index() + 1 if nach else 0
+	props.add_child(scheibe)
+	props.move_child(scheibe, stelle)
+	props.add_child(zeiger)
+	props.move_child(zeiger, stelle + 1)
+	Klang.geraeusch("gluecksrad_ticken")  # „Rad dreht, Ticken wird langsamer“ (Regie zu W4_GLUE_GER_0050)
+	var t := scheibe.create_tween()
+	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0, RAD_DAUER)
+	dreh.set_trans(Tween.TRANS_QUART)
+	dreh.set_ease(Tween.EASE_OUT)
+	await t.finished
+	scheibe.queue_free()
+	zeiger.queue_free()
+
+
 func _quiz_r2() -> void:
 	await _szene(
 		[
@@ -1515,7 +1591,9 @@ func _quiz_r2() -> void:
 			"W4_GLUE_GER_0030",
 			"W4_GLUE_MAX_0040",
 			"W4_GLUE_GER_0045",
-			"W4_GLUE_GER_0050"
+			_gerd_ans_rad.bind(true),
+			"W4_GLUE_GER_0050",
+			_gerd_ans_rad.bind(false)
 		]
 	)
 	await _fragen(QUIZ)

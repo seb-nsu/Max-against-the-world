@@ -66,24 +66,21 @@
    ]
   },
   "rad_drehen": {
-   "von": 11,
-   "bilder": 3,
+   "von": 60,
+   "bilder": 9,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
    ]
   },
   "blister": {
@@ -213,24 +210,22 @@
    ]
   },
   "praesentieren": {
-   "von": 29,
-   "bilder": 3,
-   "ms": 120,
+   "von": 69,
+   "bilder": 9,
+   "ms": 130,
    "schleife": false,
    "folge": [
     0,
-    0,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8
    ]
   },
   "ruhe_gemalt": {
@@ -244,6 +239,13 @@
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "walk": {
+   "von": 78,
+   "bilder": 12,
+   "ms": 70,
+   "schleife": true,
+   "schritt_px": 108
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (gerd_glueck) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
