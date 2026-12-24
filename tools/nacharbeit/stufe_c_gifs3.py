@@ -203,7 +203,9 @@ def _oma_stand_mit_tasche():
             dy = min(fehler, key=fehler.get)
             c = neu.copy()
             if dy:
-                c[:108] = np.roll(neu, dy, 0)[:108]
+                # ohne Umlauf: np.roll schob die unterste Schuhzeile als Strich über den Kopf (Prüfung 24.12.)
+                c[dy:108] = neu[:108 - dy]
+                c[:dy] = 0
             v = np.roll(basis, dy, 0)
             mund = np.zeros(alt.shape[:2], bool)
             mund[36:50, 82:100] = np.abs(v[36:50, 82:100] - alt[36:50, 82:100].astype(int)).sum(2) > 0
