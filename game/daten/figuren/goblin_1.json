@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 40,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 24
   },
   "pickel": {
    "von": 16,

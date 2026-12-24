@@ -97,7 +97,32 @@ def smaugi():
     b.speichern()
 
 
-FUNDE = {"mutti": mutti, "klon": klon, "smaugi": smaugi}
+def pixel():
+    """B: orange Striche am Rücken neben dem Halsband und am Ohr (aufwachen, hinlegen). Die Farbe ist die
+    Augenfarbe (254, 174, 52); als Auge gilt nur ein Fleck bis 2 Pixel, längere Läufe sind Striche und bekommen
+    die häufigste Nachbarfarbe."""
+    from scipy import ndimage
+    b = Blatt("pixel")
+    gelb = np.array([254, 174, 52])
+    for an in ("aufwachen", "hinlegen"):
+        for i in b.bilder(an):
+            c = b.zelle(an, i)
+            m = (c[..., 3] > 0) & np.all(c[..., :3] == gelb, -1)
+            lab, n = ndimage.label(m)
+            for k in range(1, n + 1):
+                teil = lab == k
+                if teil.sum() <= 2:
+                    continue
+                for y, x in np.argwhere(teil):
+                    nb = c[max(0, y - 1):y + 2, max(0, x - 1):x + 2].reshape(-1, 4)
+                    nb = [tuple(p[:3]) for p in nb if p[3] > 0 and not np.all(p[:3] == gelb)
+                          and not (p[0] > 200 and p[1] < 40)]
+                    if nb:
+                        c[y, x, :3] = max(set(nb), key=nb.count)
+    b.speichern()
+
+
+FUNDE = {"mutti": mutti, "klon": klon, "smaugi": smaugi, "pixel": pixel}
 
 if __name__ == "__main__":
     for f in sys.argv[1:] or list(FUNDE):

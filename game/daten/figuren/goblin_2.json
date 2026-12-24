@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 35,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 18
   },
   "gaehnen": {
    "von": 16,

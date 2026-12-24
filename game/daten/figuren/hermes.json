@@ -20,7 +20,8 @@
    "von": 8,
    "bilder": 8,
    "ms": 75,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 144
   },
   "joggen_posen": {
    "von": 16,
