@@ -1,7 +1,7 @@
 {
  "bild": [
   94,
-  153
+  150
  ],
  "animationen": {
   "idle": {
@@ -18,7 +18,7 @@
   },
   "eindoesen": {
    "von": 26,
-   "bilder": 11,
+   "bilder": 10,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -57,7 +57,7 @@
     2,
     2,
     9,
-    10,
+    0,
     0,
     0,
     0,

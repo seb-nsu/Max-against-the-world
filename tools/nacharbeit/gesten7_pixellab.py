@@ -125,8 +125,6 @@ def auf_palette(c, pal):
 
 def zwischenbilder(fid, an, v, z, anfang, ende):
     s = np.asarray(Image.open(QUELLEN / f"pl7_{fid}_{an}_{v}{z}.png").convert("RGBA"))
-    if s.shape[0] < anfang.shape[0]:   # Rohbild in der alten Zellhöhe: oben auffüllen wie die Zellen
-        s = np.concatenate([np.zeros((anfang.shape[0] - s.shape[0],) + s.shape[1:], s.dtype), s])
     w = anfang.shape[1]
     roh = [s[:, i * w:(i + 1) * w].copy() for i in range(s.shape[1] // w)]
     pal = palette_von(anfang, ende)
@@ -165,50 +163,11 @@ STAND_ALS_POSE0 = {("cicero", "armreif"), ("cicero", "raeuspern"), ("cicero", "t
 POSE_QUELLE = {("beamter_2", "haare_richten", 1): "pl7_beamter_2_haare_richten_pose1.png"}
 
 # Beamter 1, eindoesen (Animationsprüfung 24.12.): Im letzten Bild des Rückwegs stößt der Kopf oben an die Zelle
-# (PixelLab hat in 150 px Höhe gerechnet, die Kuppe fehlt), und die Papierrolle endet in Pose 2 und im Bild danach
-# flach an der rechten Zellkante. Die Zelle wird wie in PR 148 oben um 3 px höher (153), die fehlende Kuppe kommt
-# aus dem Stand (auf den Kopf ausgerichtet), die Rolle bekommt am rechten Rand ein rundes Ende.
-ZELLHOEHE = {"beamter_1": 153}
+# (PixelLab rechnet in der Zellhöhe, die Kuppe fehlt). Die Zelle bleibt 150 hoch wie in PR 148, das Bild fällt weg
+# (WEG unten). Die Papierrolle endet in Pose 2 und im Bild danach flach an der rechten Zellkante und bekommt dort ein
+# rundes Ende.
+RAND_RUND = {"beamter_1"}
 UMRISS = (24, 20, 37, 255)
-
-
-def zelle_erhoehen(b, h):
-    """Jede Zelle oben um h − H leere Zeilen erhöhen (Füße bleiben an der Unterkante)."""
-    zu = h - b.H
-    if zu <= 0:
-        return
-    zeilen = -(-b.im.shape[0] // b.H)
-    neu = np.zeros((zeilen * h, b.im.shape[1], 4), b.im.dtype)
-    for r in range(zeilen):
-        neu[r * h + zu:(r + 1) * h] = b.im[r * b.H:(r + 1) * b.H]
-    b.im = neu
-    b.H = h
-    b.d["bild"] = [b.W, h]
-
-
-def kuppe_aus_stand(c, stand, zu):
-    """Ist der Kopf in der alten obersten Zeile (zu) angeschnitten, die Zeilen darüber aus dem Stand füllen,
-    verschoben so, dass sich die Kopfumrisse darunter decken."""
-    if not c[zu, :, 3].any() or c[zu - 1, :, 3].any():
-        return c
-    m = c[zu:zu + 24, :, 3] > 0
-    best = None
-    for dy in range(-8, 9):
-        for dx in range(-14, 15):
-            y0 = zu + dy
-            if y0 < 0 or y0 + 24 > stand.shape[0]:
-                continue
-            f = np.roll(stand[y0:y0 + 24, :, 3] > 0, -dx, axis=1)
-            w = (f & m).sum() / max(1, (f | m).sum())
-            if best is None or w > best[0]:
-                best = (w, dx, dy)
-    _, dx, dy = best
-    n = c.copy()
-    for y in range(zu):
-        if 0 <= y + dy < stand.shape[0]:
-            q = np.roll(stand[y + dy], -dx, axis=0)
-            n[y][q[:, 3] > 0] = q[q[:, 3] > 0]
-    return n
 
 
 # Brian (Animationsprüfung 24.12.): Das Schild um den Hals ist im Stand heller als der Kittel; die gezeichneten Posen
@@ -225,7 +184,7 @@ SCHILD = {
     ("brian", "seufzen"): {1: ((56, 71, 77, 88), (66, 80)), 2: ((58, 71, 79, 89), (68, 80)),
                            3: ((57, 74, 81, 89), (68, 80))},
 }
-WEG = {("brian", "abwehren", (3, 0)): [2]}
+WEG = {("brian", "abwehren", (3, 0)): [2], ("beamter_1", "eindoesen", (2, 0)): [1]}
 KITTEL, SCHILDHELL, KITTELSCHATTEN = (184, 111, 80), (194, 133, 105), (115, 62, 57)
 
 
@@ -278,7 +237,6 @@ def rand_rund(c):
 
 def bauen(fid, an):
     b = Bogen(fid)
-    zelle_erhoehen(b, ZELLHOEHE.get(fid, b.H))
     a = b.anim(an)
     anzahl = 1 + max(max(k) for k in ROHBILDER[(fid, an)] + [(0, 0)])
     if (fid, an) == ("brian", "schild_richten"):
@@ -299,11 +257,9 @@ def bauen(fid, an):
     for (f, n, k), weg in WEG.items():
         if (f, n) == (fid, an):
             wechsel[k] = [c for j, c in enumerate(wechsel[k]) if j not in weg]
-    if fid in ZELLHOEHE:
-        zu = 3
-        stand = b.get("idle", 0)
+    if fid in RAND_RUND:
         for k in wechsel:
-            wechsel[k] = [rand_rund(kuppe_aus_stand(c, stand, zu)) for c in wechsel[k]]
+            wechsel[k] = [rand_rund(c) for c in wechsel[k]]
         for i in range(anzahl):
             posen[i] = rand_rund(posen[i])
             b.put(an, i, posen[i])
