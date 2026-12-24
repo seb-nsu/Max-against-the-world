@@ -2162,7 +2162,7 @@
      "script_name": "Schmied",
      "pos": [
       330,
-      242
+      252
      ],
      "blick": "links"
     },
@@ -9198,7 +9198,7 @@
    "script_name": "Huhn",
    "kuerzel": "HUH",
    "name_key": "UI_OBJ_HUHN",
-   "groesse_px": 47,
+   "groesse_px": 34,
    "spielbar": false,
    "textfarbe": "#ffffff",
    "sprite": "res://grafik/platzhalter/figur_huhn.png",

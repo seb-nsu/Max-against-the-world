@@ -902,6 +902,8 @@ func _roboter_haelt_tuer(laufen: bool) -> void:
 		r.position = ROBOTER_OFENTUER
 		r.update_scale()
 	r.schauen_zu(ROBOTER_OFENTUER.x + 100.0)
+	if laufen and r.hat_animation("ofentuer_start"):
+		await r.geste("ofentuer_start")  # Prüfung 24.12.: Mopp anlehnen, Hände heben, statt sofort Hände oben
 	r._play_idle()
 
 

@@ -42,9 +42,10 @@
   "gehen": {
    "von": 22,
    "bilder": 16,
-   "ms": 75,
+   "ms": 60,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 80
   }
- }
+ },
+ "spalten": 38
 }

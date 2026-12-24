@@ -21,6 +21,7 @@ const ZEILE := {
 	"P0_DACH_MAX_0280": "dosenoeffner",  # „Und … Zisch.“
 	"P0_DACH_OPA_0500": "fernseher_an",  # „Das Bild ist da!“
 	"P0_DACH_MAX_0213": "pixel_schnurren",  # „Er schnurrt im Schlaf.“
+	"W3_KUCH_NAR_0200": "seite",  # R6-FA-12: das Sparschwein raschelt statt zu klimpern
 	"FI_ABSP_NAR_0010": "umschalten",  # Max dreht im Vorbeigehen am Knopf
 	"FI_SUPM_NAR_0050": "tuergong",  # Schnitt vor die Ladentür
 	"FI_SUPM_NAR_0090": "tuergong",  # „Die Tür gleitet auf.“

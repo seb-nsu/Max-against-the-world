@@ -78,16 +78,23 @@ def neue_bewegung(b, name, zellen, ms, folge=None, schleife=False):
         b.d["animationen"][name]["folge"] = folge
 
 
+TEXTURGRENZE = 16384
+
+
 def breiter(b, neu_w):
     """Zellen des Bogens auf neu_w verbreitern (mittig, der Fußpunkt bleibt, weil Figuren mittig gezeichnet werden)."""
     pad = (neu_w - b.W) // 2
-    zeilen = b.im.shape[0] // b.H
-    sp = b.sp
-    neu = np.zeros((b.im.shape[0], sp * neu_w, 4), np.uint8)
-    for k in range(sp * zeilen):
-        x, y = (k % sp) * b.W, (k // sp) * b.H
-        neu[y:y + b.H, (k % sp) * neu_w + pad:(k % sp) * neu_w + pad + b.W] = b.im[y:y + b.H, x:x + b.W]
+    zellen = b.sp * (b.im.shape[0] // b.H)
+    # Texturgrenze: passt die Zeile nicht mehr in 16384 px, weniger Spalten und dafür mehr Zeilen (sonst zeichnet die
+    # Grafikkarte die Figur als schwarzen Kasten, Fund Morphäus 23.12.)
+    sp = min(b.sp, TEXTURGRENZE // neu_w)
+    neu = np.zeros((-(-zellen // sp) * b.H, sp * neu_w, 4), np.uint8)
+    for k in range(zellen):
+        x, y = (k % b.sp) * b.W, (k // b.sp) * b.H
+        nx, ny = (k % sp) * neu_w + pad, (k // sp) * b.H
+        neu[ny:ny + b.H, nx:nx + b.W] = b.im[y:y + b.H, x:x + b.W]
     b.im = neu
+    b.sp = sp
     b.orig = np.zeros_like(neu)
     b.W = neu_w
     b.d["bild"][0] = neu_w

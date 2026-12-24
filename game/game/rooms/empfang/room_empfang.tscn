@@ -153,4 +153,4 @@ position = Vector2(640, 330)
 position = Vector2(470, 302)
 
 [node name="CharacterSicherheitsmann *" parent="Characters" unique_id=1306300928 instance=ExtResource("24_ske75")]
-position = Vector2(860, 306)
+position = Vector2(826, 306)

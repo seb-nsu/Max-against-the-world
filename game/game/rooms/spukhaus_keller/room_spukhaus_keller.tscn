@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://13serslmaapu" path="res://game/rooms/spukhaus_keller/props/taste_stumm/prop_taste_stumm.tscn" id="5_mcxyj"]
 [ext_resource type="Texture2D" uid="uid://cmtjv0r03islj" path="res://grafik/props/taste_stumm.png" id="6_c638e"]
 [ext_resource type="PackedScene" uid="uid://bkv0qk1o046qg" path="res://game/rooms/spukhaus_keller/props/bettlaken/prop_bettlaken.tscn" id="7_yt0pk"]
-[ext_resource type="Texture2D" uid="uid://dq5yl3b7f50lp" path="res://grafik/props/bettlaken.png" id="8_6yujk"]
 [ext_resource type="PackedScene" uid="uid://31jhhgft8t22" path="res://game/rooms/spukhaus_keller/hotspots/roehrenfernseher/hotspot_roehrenfernseher.tscn" id="9_w382b"]
 [ext_resource type="PackedScene" uid="uid://djp2leuojh1ll" path="res://game/rooms/spukhaus_keller/hotspots/kassetten/hotspot_kassetten.tscn" id="10_4gumy"]
 [ext_resource type="PackedScene" uid="uid://bm0a0w78h7ndv" path="res://game/rooms/spukhaus_keller/hotspots/geruempel/hotspot_geruempel.tscn" id="11_aix7q"]
@@ -51,12 +50,11 @@ walk_to_point = Vector2(8, 9)
 interaction_polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
 
 [node name="Bettlaken" parent="Props" unique_id=348701779 instance=ExtResource("7_yt0pk")]
-position = Vector2(252, 266)
-texture = ExtResource("8_6yujk")
+position = Vector2(238, 187)
 description = "UI_OBJ_BETTLAKEN"
-baseline = 8
-walk_to_point = Vector2(-2, 34)
-interaction_polygon = PackedVector2Array(-12, -8, 12, -8, 12, 8, -12, 8)
+baseline = 39
+walk_to_point = Vector2(-3, 113)
+interaction_polygon = PackedVector2Array(-38, -39, 38, -39, 38, 39, -38, 39)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=2059755794]
 
@@ -151,4 +149,4 @@ position = Vector2(110, 288)
 position = Vector2(240, 300)
 
 [node name="CharacterGeist *" parent="Characters" unique_id=460054357 instance=ExtResource("24_sqw88")]
-position = Vector2(300, 250)
+position = Vector2(470, 262)

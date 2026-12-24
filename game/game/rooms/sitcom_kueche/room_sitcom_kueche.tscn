@@ -56,11 +56,11 @@ walk_to_point = Vector2(-22.5, 91)
 interaction_polygon = PackedVector2Array(-7.5, -6, 7.5, -6, 7.5, 6, -7.5, 6)
 
 [node name="Bananenschale" parent="Props" unique_id=1067218744 instance=ExtResource("7_d3jr1")]
-position = Vector2(966, 226.5)
+position = Vector2(888, 298.5)
 texture = ExtResource("8_d5lj4")
 description = "UI_OBJ_BANANENSCHALE"
 baseline = 5
-walk_to_point = Vector2(-6, 79.5)
+walk_to_point = Vector2(-26, 7.5)
 interaction_polygon = PackedVector2Array(-8, -5.5, 8, -5.5, 8, 5.5, -8, 5.5)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1573758845]

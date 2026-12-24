@@ -37,6 +37,7 @@ func wuenschen() -> void:
 	await Spiel.sagen("MAX", "W1_DORF_MAX_0720")
 	await Spiel.sagen("BRU", "W1_DORF_BRU_0730")
 	var wahl := await Spiel.auswahl(WUENSCHE)
+	await _muenze_werfen()
 	match wahl:
 		0:
 			await (
@@ -87,3 +88,39 @@ func _r5_setzen() -> void:
 	await Spiel.abgeben("Goldmuenze")
 	await Spiel.geben("Zauberbohne")
 	Zustand.loese("R5")
+
+
+## Max wirft die Münze im Bogen in den Brunnen, es platscht (R6-FA-02).
+const MUENZE_ZIEL := Vector2(867, 208)  # Öffnung über dem Brunnenrand
+
+
+func _muenze_werfen() -> void:
+	var mx = C.get_character("Max")
+	var pfad := "res://grafik/gegenstaende/goldmuenze.png"
+	if CQFigur.gesten_aus() or not mx is CQFigur or not ResourceLoader.exists(pfad):
+		return
+	if mx.hat_animation("benutzen"):
+		mx.geste("benutzen", false)
+	await get_tree().create_timer(0.3).timeout
+	if not is_instance_valid(mx) or not is_instance_valid(R.current):
+		return
+	var tex: Texture2D = load(pfad)
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.scale = Vector2.ONE * clampf(10.0 / maxf(tex.get_width(), 1.0), 0.1, 1.0)
+	sp.z_index = 60
+	var start: Vector2 = mx.position + Vector2(0, -70.0 * absf(mx.scale.y))
+	sp.position = start
+	R.current.add_child(sp)
+	var t := sp.create_tween()
+	t.tween_method(
+		func(k: float): sp.position = start.lerp(MUENZE_ZIEL, k) + Vector2(0, -50.0 * sin(PI * k)),
+		0.0,
+		1.0,
+		0.6
+	)
+	await t.finished
+	sp.queue_free()
+	Klang.geraeusch("krokodil_platschen")
+	await get_tree().create_timer(0.2).timeout

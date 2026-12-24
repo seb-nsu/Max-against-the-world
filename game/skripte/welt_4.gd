@@ -415,6 +415,15 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return true
 		"partner_getrennt":
 			return Zustand.ist("W4_PIXEL_IM_RAUSCHEN")
+		"boden_gesperrt":  # R6-W4-206: Der Countdown hält Max fest, bis Stumm ihn anhält
+			if (
+				_id(obj) == "werbespot_set"
+				and not _g("R11b")
+				and Zustand.war_in("werbespot_set")
+				and C.player == C.get_character("Max")
+			):
+				return "W4_WERB_MAX_0040"
+			return null
 		"wechsel_moeglich":
 			return false if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else null
 		"zeile_gehoert":
@@ -716,6 +725,7 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 	}
 	if rid == "kapitolis":
 		props["Bettlaken"] = Zustand.ist("W4_LAKEN_GEWORFEN")
+	_kopien_anwenden(raum)
 	if plan["Geist"]:
 		_geist_schweben()
 	if rid in GEISTER_ZUG_RAEUME and not _g("R6"):
@@ -735,6 +745,51 @@ func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 				not g.is_empty() and Zustand.ist_genommen(Bauplan.gegenstand_script_name(g))
 			)
 			p.visible = props[p.script_name] and not genommen
+
+
+## Bild nach Text (Fable-Review R6-W4-109, 211): sechs Zombies tanzen im Gleichschritt vor dem Gittertor, bis sie
+## übereinanderfallen (danach liegt der Haufen als Deko-Bild aus dem Layout, „nach: W4_ZOMBIES_LIEGEN“); am Aufzug
+## stehen zwei Wachen. Die Kopien sind stumme Bilder der Figur (CQFigurKopien) und folgen ihren Bildern.
+const ZOMBIE_KOPIEN := [
+	# hinter der Tanzfläche, direkt vor dem Gittertor (die Leuchtfliesen liegen als Bild über allem davor)
+	{pos = Vector2(262, 235), spiegeln = true},
+	{pos = Vector2(304, 234)},
+	{pos = Vector2(346, 234), spiegeln = true},
+	{pos = Vector2(388, 235)},
+	{pos = Vector2(160, 300), spiegeln = true},
+]
+## „Einer verbeugt sich dabei“ (W4_FRIE_MAX_0090): verbeugen macht nur die Figur
+const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen"]
+const WACHE_KOPIE := [{pos = Vector2(900, 306), spiegeln = true, versatz = 2}]
+
+
+func _kopien_anwenden(raum: CQRaum) -> void:
+	var rid := raum.raum_id()
+	var zombie := C.get_character("Zombie") as CQFigur
+	if rid == "friedhof" and is_instance_valid(zombie):
+		var stehen := not Zustand.ist("W4_ZOMBIES_LIEGEN") and not _g("R5")
+		Spiel.figur_hier("Zombie", stehen)
+		CQFigurKopien.setzen(raum, zombie, ZOMBIE_KOPIEN if stehen else [], ZOMBIE_FOLGT)
+	var wache := C.get_character("Sicherheitsmann") as CQFigur
+	if rid == "empfang" and is_instance_valid(wache) and raum.has_character("Sicherheitsmann"):
+		if not raum.has_node("Props/Kopien_Sicherheitsmann"):
+			CQFigurKopien.setzen(raum, wache, WACHE_KOPIE, ["idle", "seitschritt"])
+
+
+## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): kurz ausblenden, der Haufen erscheint.
+func _zombies_fallen() -> void:
+	if Zustand.ist("W4_ZOMBIES_LIEGEN"):
+		return
+	var zombie := C.get_character("Zombie") as CQFigur
+	if is_instance_valid(zombie) and zombie.is_inside_tree() and not Spiel.testmodus:
+		var t := zombie.create_tween()
+		t.tween_property(zombie, "modulate:a", 0.0, 0.3)
+		await t.finished
+	Zustand.setze("W4_ZOMBIES_LIEGEN")
+	if is_instance_valid(R.current) and R.current.raum_id() == "friedhof":
+		_figuren_anwenden(R.current)
+	if is_instance_valid(zombie):
+		zombie.modulate.a = 1.0
 
 
 #endregion
@@ -862,6 +917,8 @@ func _bildvarianten(rid: String) -> void:
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
 	_vater_ohne_dose()
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
+	if rid == "savanne" and _g("R4"):
+		_loewe_auf_felsen()
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
 	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
@@ -886,7 +943,8 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 		c.position = ZAPP_SOFA
 		c.update_scale()
 		c.walk_to_point = c.to_local(ZAPP_GESPRAECH)
-		c.talk_animation = "sitzen"
+		# Fable-Review R6-AN-305: eigene Redefolge im Sitzen (Mundstufen aus talk), sonst stand ein einziges Bild
+		c.talk_animation = "sitzen_reden" if c.hat_animation("sitzen_reden") else "sitzen"
 		if mit_geste:
 			await c.geste("hinsetzen", true, "sitzen")
 		else:
@@ -909,6 +967,52 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 func _dose_zerspringt() -> void:
 	Zustand.setze("W4_KEKSDOSE_KAPUTT")
 	_vater_ohne_dose()
+
+
+## Zur Geste arme_hoch (W4_SIT_VAT_0570) wirft der Vater die Hühnerdose hoch. Bis zum Loslassen ist sie im Bogen
+## gezeichnet, danach fliegt sie als eigenes Bild nach oben aus dem Raum; zu W4_SIT_NAR_0580 kommt sie wieder
+## herunter und zerspringt (CQEffekte.BILDER). Maße: tools/nacharbeit/gifs25_pixellab.py nr_96.
+const DOSE_BILD := "res://grafik/props/w4_huehnerdose.png"
+const DOSE_IN_DER_HAND := Vector2(49.5, -168.5)  # Mitte der Dose im Wurfbild, vom Fußpunkt aus (Blattpixel)
+const DOSE_LOS := 0.56  # sieben Schritte à 80 ms: ab hier sind die Hände im Bogen leer
+
+
+func _dose_fliegt() -> void:
+	var v = C.get_character("SitcomVater")
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or CQFigur.gesten_aus()
+		or not (v is CQFigur and v.is_inside_tree() and v.hat_animation("arme_hoch"))
+	):
+		return
+	var ap: AnimationPlayer = v.get_node("AnimationPlayer")
+	var geduld := 3.0  # die Geste beginnt erst mit der nächsten Zeile
+	while ap.current_animation != "arme_hoch" or ap.current_animation_position < DOSE_LOS:
+		geduld -= v.get_process_delta_time()
+		await Spiel.get_tree().process_frame
+		if geduld < 0.0 or E.cutscene_skipped or not is_instance_valid(v) or not v.is_inside_tree():
+			return
+	_dose_zerspringt()  # redet er nach der Geste weiter, sind seine Hände schon leer
+	var links: bool = v.get_node("Sprite2D").flip_h
+	var seite := -1.0 if links else 1.0
+	var dose := Sprite2D.new()
+	dose.texture = load(DOSE_BILD)
+	dose.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dose.flip_h = links
+	dose.scale = v.scale
+	dose.z_index = 50
+	dose.position = (
+		v.position + Vector2(DOSE_IN_DER_HAND.x * seite, DOSE_IN_DER_HAND.y) * v.scale.y
+	)
+	v.get_parent().add_child(dose)
+	var t := dose.create_tween().set_parallel()
+	t.tween_property(dose, "position:y", -40.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
+	t.tween_property(dose, "position:x", dose.position.x + 14.0 * seite, 0.5)
+	t.tween_property(dose, "rotation", TAU * 0.6 * seite, 0.5)
+	t.chain().tween_callback(dose.queue_free)
 
 
 func _vater_ohne_dose() -> void:
@@ -1451,7 +1555,7 @@ func _taste(t: String, oid: String) -> bool:
 				and Zustand.ist("W4_CODE_EINGEGEBEN")
 				and not _g("R12b")
 			):
-				await _szene(["W4_EMPF_NAR_0200", "W4_EMPF_MAX_0210"])
+				await _wachen_einfrieren()
 				Zustand.loese("R12b")
 				Zustand.loese("R12")
 				return true
@@ -1569,6 +1673,7 @@ func pixel_balken(_obj, _x) -> bool:
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
+			_testbild_glitzern,
 			"W4_TEST_NAR_0320",
 			"W4_TEST_FLI_0330",
 			"W4_TEST_MAX_0340",
@@ -1648,6 +1753,82 @@ func _bonus_pause() -> void:
 		await _sag("W4_BONU_PIX_0200")
 
 
+## Gerd geht vor „dreht das Rad an“ (Geste rad_drehen) ans Glücksrad und danach zurück ans Pult (Raumprüfung
+## 24.12.2026: vom Pult aus griff die Faust 140 px neben dem Rad ins Leere; Sebastian: „ja lasse ihn ans rad gehen“).
+## Weg (am Hintergrund geprüft, Schritt etwa 33 px vor und 43 px hinter der Hüfte): Gerd steht vor dem Pult
+## (Unterkante 300, x 340–403). Er tritt erst vor die Pultkante (Fuß 303) und geht dann vorn auf dem Boden nach links
+## ans Rad. Die Kiste steht seit 24.12. hinten an der Wand (x 219–289, Unterkante 284,
+## tools/nacharbeit/gluecksrad_kiste.py), der Radfuß endet bei x 212. Zurück denselben Weg.
+const GERD_WEG := [Vector2(366, 303), Vector2(270, 302)]
+var _gerd_pult := Vector2.ZERO
+var _gerd_blick_links := true
+
+
+func _gerd_ans_rad(hin: bool) -> void:
+	var g := Spiel.figur("GER") as CQFigur
+	if not is_instance_valid(g):
+		return
+	if hin:
+		_gerd_pult = g.position
+		_gerd_blick_links = g.has_node("Sprite2D") and g.get_node("Sprite2D").flip_h
+	elif _gerd_pult == Vector2.ZERO:
+		return
+	var weg: Array = GERD_WEG.duplicate()
+	if not hin:
+		weg = [GERD_WEG[0], _gerd_pult]
+	for p: Vector2 in weg:
+		await g.laufen_zu(p, 120.0)  # walk_speed; schritt_px 108 in 0,84 s
+	if hin:
+		_rad_drehen(R.current, RAD_ZUG_VERZUG)  # läuft neben der Geste weiter
+	if hin or _gerd_blick_links:
+		g.schauen_zu(g.position.x - 10.0)  # zum Rad; zurück am Pult wieder wie vorher
+	else:
+		g.schauen_zu(g.position.x + 10.0)
+
+
+## Das Glücksrad dreht sich, sobald Gerds Faust es herunterreißt (Sebastian 24.12.2026: „sollte sich das rad
+## dann nicht drehen?“). Scheibe und Zeigerspitze sind aus dem Hintergrund geschnitten
+## (tools/nacharbeit/gluecksrad_scheibe.py); die Scheibe dreht drei volle Runden und läuft aus, steht danach
+## also genau wie im Hintergrund und verschwindet wieder.
+const RAD_MITTE := Vector2(172.5, 196.0)
+const RAD_ZUG_VERZUG := 0.75  # rad_drehen: die Faust zieht ab Bild 5 (Folge 0,1,2,3,3,4 … zu 120 ms) herunter
+const RAD_DAUER := 3.6
+
+
+func _rad_drehen(raum: Node, verzug := 0.0) -> void:
+	if not is_instance_valid(raum) or Spiel.testmodus or PopochiuUtils.e.cutscene_skipped:
+		return
+	var props := raum.get_node_or_null("Props")
+	if props == null:
+		return
+	if verzug > 0.0:
+		await raum.get_tree().create_timer(verzug).timeout
+		if not is_instance_valid(props):
+			return
+	var scheibe := Sprite2D.new()
+	scheibe.texture = load("res://grafik/props/w4_gluecksrad_scheibe.png")
+	scheibe.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	scheibe.position = RAD_MITTE
+	var zeiger := Sprite2D.new()
+	zeiger.texture = load("res://grafik/props/w4_gluecksrad_zeiger.png")
+	zeiger.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	zeiger.position = RAD_MITTE
+	var nach := props.get_node_or_null("Background")
+	var stelle := nach.get_index() + 1 if nach else 0
+	props.add_child(scheibe)
+	props.move_child(scheibe, stelle)
+	props.add_child(zeiger)
+	props.move_child(zeiger, stelle + 1)
+	Klang.geraeusch("gluecksrad_ticken")  # „Rad dreht, Ticken wird langsamer“ (Regie zu W4_GLUE_GER_0050)
+	var t := scheibe.create_tween()
+	var dreh := t.tween_property(scheibe, "rotation", TAU * 3.0, RAD_DAUER)
+	dreh.set_trans(Tween.TRANS_QUART)
+	dreh.set_ease(Tween.EASE_OUT)
+	await t.finished
+	scheibe.queue_free()
+	zeiger.queue_free()
+
+
 ## Gerds Begrüßung beim Ankommen; das Quiz beginnt, wenn Max ihn anspricht (R6-W4-130: vorher liefen Testbild-Ende
 ## und Begrüßung knapp drei Minuten ohne Eingabe durch).
 func _quiz_begruessung() -> bool:
@@ -1667,7 +1848,7 @@ func _quiz_begruessung() -> bool:
 
 func _quiz_r2() -> void:
 	await _quiz_begruessung()
-	await _sag("W4_GLUE_GER_0050")
+	await _szene([_gerd_ans_rad.bind(true), "W4_GLUE_GER_0050", _gerd_ans_rad.bind(false)])
 	await _fragen(QUIZ)
 	await _szene(
 		[
@@ -1888,6 +2069,7 @@ func _besuch_r3() -> void:
 			"W4_SIT_KOM_0540",
 			"W4_SIT_VAT_0550",
 			"W4_SIT_SOH_0560",
+			func(): _dose_fliegt(),  # wartet selbst auf die Geste, hält die Szene nicht auf
 			"W4_SIT_VAT_0570",
 			_dose_zerspringt,
 			"W4_SIT_NAR_0580",
@@ -2016,9 +2198,12 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	await _szene(
 		[
 			"W4_VERH_MAX_0340",
+			_hyaene_lacht,
 			"W4_VERH_HYA_0350",
 			"W4_VERH_NAR_0360",
+			_loewe_steht_auf,
 			"W4_VERH_LOE_0370",
+			_loewe_kroent_sich,
 			"W4_VERH_PIX_0380",
 			"W4_VERH_KOM_0390",
 			"W4_VERH_HYA_0400",
@@ -2043,6 +2228,229 @@ func _zur_hyaene_schwenken() -> void:
 	var h = C.get_character("Hyaene")
 	if h is CQFigur and h.is_inside_tree():
 		await Spiel.kamera_zu(h.global_position.x)
+
+
+## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. loewe_krone
+## nutzt dieselbe Zelle wie die Bewegungen auf loewe, beim Wechsel springt nichts.
+const LOEWE_FELSEN := Vector2(545, 204)
+const LOEWE_GEHE := Vector2(460, 320)  # Max stellt sich vor den Felsen (wie beim Felsenthron)
+## So weit links der Zellmitte stehen seine Füße in den Bewegungen auf loewe (Pixel der Zelle)
+const LOEWE_FUESSE := 21.5
+## Weg zur Krone: ein Doppelschritt von krone_gehen (4 px der Zelle je Bild, dann rutschen die Pfoten nicht)
+const LOEWE_SCHRITT := 64.0
+const LOEWE_SCHRITT_Y := 16.0
+const KRONE_BILD := "res://grafik/props/krone_loewe.png"
+## Mitte der Krone in krone_nehmen, Bild 0: Pixel vor den Füßen und über dem Fußpunkt
+const KRONE_VOR_LOEWE := Vector2(95.5, 9)
+const KRONE_ROLLZEIT := 1.9
+## Dauer der Bilder „lacht im Sitzen“ bis zum „HAHAHAHA!“ (Stimme W4_VERH_HYA_0350, deutsch und englisch)
+const HYAENE_KIPPT_NACH := 7.2
+
+## Bild von lachen_umfallen (gezählt ab dem kleinsten Bild der Folge), in dem sie auf den Rücken fällt
+const HYAENE_AUF_RUECKEN := 15
+
+var _krone: Node2D = null
+var _krone_rollt_noch := false
+
+
+## Die Hyäne verkneift sich das Lachen, platzt und kippt beim „HAHAHAHA!“ auf den Rücken; dabei fällt ihr die Krone
+## aus dem Fell (VERH_HYA_0350, NAR_0360). Läuft neben den Zeilen her; wer weiterklickt, sieht sie sofort kippen.
+func _hyaene_lacht() -> void:
+	var h = C.get_character("Hyaene")
+	var l = C.get_character("Loewe")
+	if (
+		CQFigur.gesten_aus()
+		or not (h is CQFigur and h.is_inside_tree() and h.hat_animation("lachen_umfallen"))
+		or not (l is CQFigur and l.is_inside_tree() and l.hat_animation("krone_nehmen"))
+		or not R.current.has_node("Characters")
+	):
+		return
+	_krone_rollt_noch = true
+	_hyaene_kippt(h, l)
+
+
+func _hyaene_kippt(h: CQFigur, l: CQFigur) -> void:
+	var baum := Spiel.get_tree()
+	var zeit := 0.0
+	while not h.is_talking and zeit < 3.0 and not E.cutscene_skipped:  # Kamera schwenkt noch
+		await baum.process_frame
+		zeit += h.get_process_delta_time()
+	h.geste("lachen_sitzt", false, CQFigur.GESTE_HALTEN)
+	zeit = 0.0
+	# Wer die Zeile wegklickt, soll nicht warten: Dann kippt sie sofort
+	while h.is_talking and zeit < HYAENE_KIPPT_NACH and not E.cutscene_skipped:
+		await baum.process_frame
+		zeit += h.get_process_delta_time()
+	if E.cutscene_skipped or not h.is_inside_tree():
+		_krone_rollt_noch = false
+		h.geste_ende()
+		return
+	h.idle_animation = "lachen_liegt"
+	h.talk_animation = "lachen_liegt"
+	h.geste("lachen_umfallen", false)
+	await baum.create_timer(h.bild_zeit("lachen_umfallen", HYAENE_AUF_RUECKEN)).timeout
+	if not E.cutscene_skipped and h.is_inside_tree() and l.is_inside_tree():
+		await _krone_rollt(h, l)
+	_krone_rollt_noch = false
+
+
+## Die Krone springt aus dem Fell, prallt auf und rollt am Wasserloch vorbei bis vor den Felsen.
+func _krone_rollt(h: CQFigur, l: CQFigur) -> void:
+	_krone_weg()
+	# Eigener Fußpunkt unter den Figuren: So sortiert sie sich nach ihrer Tiefe ein
+	_krone = Node2D.new()
+	var bild := Sprite2D.new()
+	bild.texture = load(KRONE_BILD)
+	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_krone.add_child(bild)
+	_krone.scale = l.scale
+	R.current.get_node("Characters").add_child(_krone)
+	var start: Vector2 = h.position + Vector2(-4, 3)
+	var ziel := _krone_ziel(l)
+	var ruhe: float = -KRONE_VOR_LOEWE.y - 1.0 / l.scale.y
+	# ganze Umdrehungen, damit sie aufrecht liegen bleibt; Umfang der Krone rund 60 px
+	var runden: float = roundf(start.distance_to(ziel) / (60.0 * l.scale.x))
+	# Hüpfer: [Anteil des Wegs bis zum Aufprall, Höhe]; der erste kommt aus dem Fell, danach rollt sie aus
+	var huepfer := [[0.3, 46.0], [0.52, 16.0], [0.66, 6.0]]
+	var schritt := func(k: float) -> void:
+		var weg := 1.0 - pow(1.0 - k, 1.7)
+		_krone.position = start.lerp(ziel, weg)
+		_krone.position.y = lerpf(start.y, ziel.y, smoothstep(0.2, 1.0, weg))
+		bild.rotation = snappedf(TAU * runden * weg, TAU / 24.0)
+		var hoch := 0.0
+		var von := 0.0
+		for e: Array in huepfer:
+			if k < e[0]:
+				var t_h := (k - von) / (float(e[0]) - von)
+				# Der erste Bogen beginnt schon oben im Fell
+				hoch = float(e[1]) * (4.0 * t_h * (1.0 - t_h) if von > 0.0 else 1.0 - t_h * t_h)
+				break
+			von = e[0]
+		bild.position.y = ruhe - 2.0 * absf(sin(bild.rotation)) - hoch
+	schritt.call(0.0)
+	var t := _krone.create_tween()
+	t.tween_method(schritt, 0.0, 1.0, KRONE_ROLLZEIT)
+	await t.finished
+
+
+## Hier bleibt die Krone liegen: einen Doppelschritt links vom Löwen, genau vor seinem Maul.
+func _krone_ziel(l: CQFigur) -> Vector2:
+	var fuss: float = l.position.x - (LOEWE_FUESSE + LOEWE_SCHRITT) * l.scale.x
+	return Vector2(fuss - KRONE_VOR_LOEWE.x * l.scale.x, l.position.y + LOEWE_SCHRITT_Y + 1.0)
+
+
+func _krone_weg() -> void:
+	if is_instance_valid(_krone):
+		_krone.queue_free()
+	_krone = null
+
+
+## Der Löwe sieht die Krone liegen, steht auf und dreht sich zu ihr; so bleibt er (auch beim Reden) stehen.
+func _loewe_steht_auf() -> void:
+	var l = C.get_character("Loewe")
+	if CQFigur.gesten_aus() or not (l is CQFigur and l.is_inside_tree()):
+		return
+	while _krone_rollt_noch and not E.cutscene_skipped:
+		await Spiel.get_tree().process_frame
+	if CQFigur.gesten_aus():
+		return
+	l.ignore_region_scaling = true
+	l.default_scale = l.scale
+	l.schauen_zu(l.global_position.x + 50.0)
+	l.talk_animation = "krone_steht"
+	l.idle_animation = "krone_steht"
+	await l.geste("krone_aufstehen", true, CQFigur.GESTE_HALTEN)
+	await l.geste("krone_drehen", true, CQFigur.GESTE_HALTEN)
+	_loewe_spiegeln(l, true)
+	l.geste_ende()
+
+
+## Gespiegelt steht er auf denselben Füßen: Das Bild sitzt nicht mittig in seiner Zelle.
+func _loewe_spiegeln(l: CQFigur, links: bool) -> void:
+	l.position.x += (-2.0 if links else 2.0) * LOEWE_FUESSE * l.scale.x
+	l.sync_buffered_position()
+	l.blick_fest = "links" if links else "rechts"  # sonst dreht ihn die nächste Zeile zu Max
+	l.blick_setzen(l.blick_fest)
+
+
+## Er geht zur Krone, nimmt sie ins Maul, dreht sich zum Felsen, springt hinauf und setzt sie dort auf.
+func _loewe_kroent_sich() -> void:
+	var l = C.get_character("Loewe")
+	if l is CQFigur and l.is_inside_tree() and not CQFigur.gesten_aus():
+		while l.geste_laeuft and not E.cutscene_skipped:  # brüllt noch
+			await Spiel.get_tree().process_frame
+		var t: Tween = l.create_tween()
+		var ziel: Vector2 = l.position + Vector2(-LOEWE_SCHRITT * l.scale.x, LOEWE_SCHRITT_Y)
+		var weg := func(p: Vector2) -> void:
+			l.position = p
+			l.sync_buffered_position()
+		t.tween_method(weg, l.position, ziel, 1.28)
+		await l.geste("krone_gehen", true, CQFigur.GESTE_HALTEN)
+		t.kill()
+		weg.call(ziel)
+		_hyaene_steht_auf()
+		_krone_weg()  # ab hier ist sie mit im Bild des Löwen
+		await l.geste("krone_nehmen", true, CQFigur.GESTE_HALTEN)
+		_loewe_spiegeln(l, false)
+		await l.geste("krone_wenden", true, CQFigur.GESTE_HALTEN)
+		await _loewe_springt(l)
+		await l.geste("krone_aufsetzen", true, CQFigur.GESTE_HALTEN)
+	_krone_weg()
+	_hyaene_steht_auf()
+	if l is CQFigur and l.is_inside_tree():
+		l.idle_animation = "idle"
+		l.talk_animation = "talk"
+		l.blick_fest = ""
+		_variante("Loewe", "loewe_krone")
+		_loewe_auf_felsen()
+		l.geste_ende()
+
+
+func _hyaene_steht_auf() -> void:
+	var h = C.get_character("Hyaene")
+	if not (h is CQFigur and h.is_inside_tree()) or h.idle_animation != "lachen_liegt":
+		return
+	h.idle_animation = "idle"
+	h.talk_animation = "talk"
+	h.geste("lachen_auf", false)
+
+
+## Die Bilder von krone_sprung stehen mit den Pfoten auf der Fußlinie; den Bogen fliegt die Figur selbst, von Bild 7
+## (gestreckt) bis Bild 11 (Vorderpfoten landen).
+func _loewe_springt(l: CQFigur) -> void:
+	var ab := l.bild_zeit("krone_sprung", 7)
+	var dauer := l.bild_zeit("krone_sprung", 11) - ab
+	var start := l.position
+	var t := l.create_tween()
+	t.tween_interval(ab)
+	t.tween_callback(func(): l.in_der_luft = true)
+	t.tween_method(
+		func(k: float):
+			l.position = CQFigur.flugpunkt(start, LOEWE_FELSEN, LOEWE_FELSEN.y - 12.0, k)
+			l.sync_buffered_position(),
+		0.0,
+		1.0,
+		dauer
+	)
+	t.tween_callback(func(): l.in_der_luft = false)
+	await l.geste("krone_sprung", true, CQFigur.GESTE_HALTEN)
+	t.kill()
+	l.in_der_luft = false
+
+
+## Endstand nach dem Fall: mit Krone auf dem Felsen, so groß wie unten.
+func _loewe_auf_felsen() -> void:
+	var l = C.get_character("Loewe")
+	if not (l is CQFigur and l.is_inside_tree()):
+		return
+	if not l.ignore_region_scaling:
+		l.ignore_region_scaling = true
+		l.default_scale = l.scale
+	l.scale = l.default_scale
+	l.schauen_zu(l.global_position.x + 50.0)
+	l.position = LOEWE_FELSEN
+	l.sync_buffered_position()
+	l.walk_to_point = l.to_local(LOEWE_GEHE)
 
 
 ## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
@@ -2112,6 +2520,8 @@ func _tanzflaeche() -> bool:
 	if gewonnen:
 		await _sag("W4_FRIE_ZOM_0250")
 	Spiel.minispiel_schliessen()
+	if gewonnen:
+		await _zombies_fallen()  # „Sie liegen übereinander wie ein Haufen Wäsche“ (W4_FRIE_PIX_0270)
 	if ohne:  # Prüffund 395: wie die Option „Rhythmus-Minispiel überspringen“
 		await _szene(["W4_FRIE_FLI_0300", "W4_FRIE_MAX_0310", "W4_FRIE_FLI_0330"])
 		await _r5_geloest()
@@ -2134,9 +2544,17 @@ func _tanzflaeche() -> bool:
 
 
 func _r5_geloest() -> void:
-	await _szene(["W4_FRIE_NAR_0340", "W4_FRIE_MAX_0350"])
+	await _zombies_fallen()
+	# R6-FA-16: „Das Gittertor schwingt auf.“ Das offene Tor blendet mit dem Satz über, statt nach
+	# dem Gespräch hart zu wechseln.
+	await _szene([_tor_blende, "W4_FRIE_NAR_0340", "W4_FRIE_MAX_0350"])
 	Zustand.loese("R5b")
 	Zustand.loese("R5")
+
+
+## Das Tor geht mit dem Erzählsatz auf; CQRaum blendet den Hintergrund dabei über.
+func _tor_blende() -> void:
+	Zustand.loese("R5b")
 
 
 func benutzen_zombies(_obj, _x) -> bool:
@@ -2149,6 +2567,24 @@ func benutzen_leuchtfliesen(_obj, _x) -> bool:
 
 func benutzen_zombie(_obj, _x) -> bool:
 	return await _tanzflaeche()
+
+
+## Pause am Aufzug (R6-W4-211): beide Wachen frieren ein (die Kopie folgt dem Bild der Figur), Max geht zwischen
+## ihnen hindurch zur Aufzugtür.
+func _wachen_einfrieren() -> void:
+	var wache := C.get_character("Sicherheitsmann") as CQFigur
+	var ap: AnimationPlayer = (
+		wache.get_node_or_null("AnimationPlayer") if is_instance_valid(wache) else null
+	)
+	if ap:
+		ap.pause()
+	var gang := func() -> void:
+		if is_instance_valid(C.player) and not Spiel.testmodus:
+			await C.player.walk_to(Vector2(864, 296))
+	gang.call()
+	await _szene(["W4_EMPF_NAR_0200", "W4_EMPF_MAX_0210"])
+	if ap and is_instance_valid(ap):
+		ap.play()
 
 
 func _zombies_zurueck() -> void:
@@ -2561,7 +2997,9 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 				return true
 			await _szene(
 				[
+					_wurf_vorbereiten,
 					"W4_WERB_MAX_0190",
+					_wurf_abschliessen,
 					"W4_WERB_NAR_0200",
 					"W4_WERB_WER_0210",
 					_werbepause_flucht,
@@ -2577,6 +3015,49 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 			await _szene(["W4_WERB_NAR_0230", "W4_WERB_MAX_0240"])
 			return true
 	return false
+
+
+## Stinkbombe: Der Wurf fällt auf „Ich werfe.“ am Ende von WERB_MAX_0190. Er beginnt WURF_VORLAUF Sekunden vor dem
+## Ende der Aufnahme (Deutsch und Englisch verschieden lang); ohne Stimme oder nach einem Klick gleich nach dem Satz.
+## „PFFFT“ kommt erst, wenn die Schale aus der Hand ist.
+const WURF_ZEILE := "W4_WERB_MAX_0190"
+const WURF_VORLAUF := 1.5
+const WURF_FLUG := 1.3  # Sekunden vom Ausholen, bis die Schale weg ist
+var _wurf_offen := false
+var _wurf_start := 0
+
+
+func _wurf_vorbereiten() -> void:
+	_wurf_offen = C.Max is CQFigur and C.Max.hat_animation("werfen") and not CQFigur.gesten_aus()
+	_wurf_auf_stichwort()  # läuft neben dem Satz her
+
+
+func _wurf_auf_stichwort() -> void:
+	while _wurf_offen and not CQFigur.gesten_aus():
+		if Klang.stimme_rest(WURF_ZEILE) <= WURF_VORLAUF:
+			_werfen()
+			return
+		await E.get_tree().process_frame
+
+
+func _werfen() -> void:
+	_wurf_offen = false
+	_wurf_start = Time.get_ticks_msec()
+	C.Max.geste("werfen", false)
+
+
+func _wurf_abschliessen() -> void:
+	if CQFigur.gesten_aus():
+		_wurf_offen = false
+		return
+	if _wurf_offen:
+		_werfen()
+	while (
+		C.Max.geste_laeuft
+		and Time.get_ticks_msec() - _wurf_start < WURF_FLUG * 1000
+		and not CQFigur.gesten_aus()
+	):
+		await E.get_tree().process_frame
 
 
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
@@ -2597,6 +3078,53 @@ func benutzen_produktpodest(_obj, _x) -> bool:
 		await _sag("W4_WERB_MAX_0470")
 		return true
 	return false
+
+
+## Zeigt die Panels (Nummern in w4_comic_panels.png) nebeneinander unter der Erzählzeile, eins nach
+## dem anderen mit kleinem Aufploppen. Liefert die Ebene für _comic_weg().
+func _comic_abspielen(folge: Array) -> CanvasLayer:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return null
+	const BILDER := preload("res://grafik/ambiente/w4_comic_panels.png")
+	const GROESSE := Vector2(100, 96)
+	const MASS := 1.4
+	const LUECKE := 8.0
+	var ebene := CanvasLayer.new()
+	ebene.layer = 55
+	Spiel.add_child(ebene)
+	var breite := folge.size() * GROESSE.x * MASS + (folge.size() - 1) * LUECKE
+	var x0 := (640.0 - breite) / 2.0
+	var t: Tween = null
+	for k in folge.size():
+		var bild := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = BILDER
+		at.region = Rect2(Vector2(int(folge[k]) * GROESSE.x, 0), GROESSE)
+		bild.texture = at
+		bild.size = GROESSE
+		bild.pivot_offset = GROESSE / 2.0
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bild.position = Vector2(
+			x0 + k * (GROESSE.x * MASS + LUECKE) + GROESSE.x * (MASS - 1.0) / 2.0, 120.0
+		)
+		bild.scale = Vector2.ZERO
+		ebene.add_child(bild)
+		if t == null:
+			t = bild.create_tween()
+		t.tween_interval(0.5 if k == 0 else 0.7)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS * 1.1, 0.15)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS, 0.1)
+	return ebene
+
+
+func _comic_weg(ebene: CanvasLayer) -> void:
+	if not is_instance_valid(ebene):
+		return
+	var t := ebene.create_tween()
+	for c in ebene.get_children():
+		t.parallel().tween_property(c, "modulate:a", 0.0, 0.3)
+	t.tween_callback(ebene.queue_free)
 
 
 func benutzen_taste_sendersuchlauf(_obj, _x) -> bool:
@@ -2627,14 +3155,18 @@ func ansehen_comic_panels(_obj, _x) -> bool:
 	if folge.is_empty():
 		return true
 	var reihe := folge.map(func(i): return PANELS[i])
+	# R6-FA-18: Der Mini-Comic läuft groß im Bild, Panel für Panel in der gelegten Reihenfolge
+	var comic := _comic_abspielen(folge)
 	if reihe == PANELS:
-		await _szene(
-			["W4_WERB_NAR_0360", "W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"]
-		)
+		await _sag("W4_WERB_NAR_0360")
+		_comic_weg(comic)
+		await _szene(["W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"])
 		Zustand.loese("R11d")
 		Zustand.loese("R11")
 		return true
-	await _szene(["W4_WERB_NAR_0320", "W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
+	await _sag("W4_WERB_NAR_0320")
+	_comic_weg(comic)
+	await _szene(["W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
 	Zustand.setze_wert("W4_PANEL_FEHLER", fehl + 1)
 	if fehl == 0:
 		await _sag("W4_WERB_PIX_0310")
@@ -2773,6 +3305,68 @@ func _angebot() -> void:
 				return
 
 
+## R6-FA-17: „Die Balken rasten ein.“ Eine Sekunde lang glitzert das ganze Bild (Lichtpunkte wie
+## der Effekt „glitzern“, nur bildfüllend und dichter). Läuft neben dem Satz her.
+func _testbild_glitzern() -> void:
+	var raum := R.current
+	if not is_instance_valid(raum) or not raum.has_node("Props") or CQFigur.gesten_aus():
+		return
+	var n := Node2D.new()
+	n.z_index = 50
+	raum.get_node("Props").add_child(n)
+	var sicht := raum.get_viewport().get_canvas_transform().affine_inverse()
+	var oben_links: Vector2 = sicht * Vector2.ZERO
+	var ende := Time.get_ticks_msec() + 1000
+	_glitzern_laufen(n, oben_links, ende)
+
+
+func _glitzern_laufen(n: Node2D, ol: Vector2, ende: int) -> void:
+	while is_instance_valid(n) and Time.get_ticks_msec() < ende:
+		for k in 10:
+			# kleiner Stern: Kreuz aus fünf Pixeln je Arm-Länge 2
+			var p := Polygon2D.new()
+			p.polygon = PackedVector2Array(
+				[
+					Vector2(-1, -3),
+					Vector2(1, -3),
+					Vector2(1, -1),
+					Vector2(3, -1),
+					Vector2(3, 1),
+					Vector2(1, 1),
+					Vector2(1, 3),
+					Vector2(-1, 3),
+					Vector2(-1, 1),
+					Vector2(-3, 1),
+					Vector2(-3, -1),
+					Vector2(-1, -1)
+				]
+			)
+			p.color = Color(1, 1, 0.92, 0.95)
+			p.position = (ol + Vector2(randf_range(0, 640), randf_range(0, 360))).round()
+			n.add_child(p)
+			var t := p.create_tween()
+			t.tween_property(p, "position:x", p.position.x + 3.0, 0.5)
+			t.parallel().tween_property(p, "modulate:a", 0.0, 0.5)
+			t.tween_callback(p.queue_free)
+		await Engine.get_main_loop().process_frame
+	if is_instance_valid(n):
+		await Engine.get_main_loop().create_timer(0.6).timeout
+		if is_instance_valid(n):
+			n.queue_free()
+
+
+func _studio_pause(an: bool) -> void:
+	var raum := R.current
+	if not raum is CQRaum or CQFigur.gesten_aus():
+		return
+	raum.einfrieren(an, ["Zappmann"])
+	var z = C.get_character("Zappmann")
+	if an and z is CQFigur and z.hat_animation("starren"):
+		z.geste_halten("starren", 30.0, false)
+	elif not an and z is CQFigur:
+		z.geste_ende()
+
+
 ## Kampf: Pause, Bild-in-Bild mit Archivband, Stumm, Untertitel, Sendersuchlauf. Falsche Tasten
 ## sagen, was fehlt; Scheitern gibt es nicht.
 func _kampf(t: String) -> void:
@@ -2782,7 +3376,16 @@ func _kampf(t: String) -> void:
 			await _sag("W4_STUD_ZAP_0510")
 		"taste_pause":
 			if schritt == 1:
-				await _szene(["W4_STUD_NAR_0200", "W4_STUD_ZAP_0210", "W4_STUD_MAX_0220"])
+				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt
+				await _szene(
+					[
+						_studio_pause.bind(true),
+						"W4_STUD_NAR_0200",
+						_studio_pause.bind(false),
+						"W4_STUD_ZAP_0210",
+						"W4_STUD_MAX_0220"
+					]
+				)
 				Zustand.setze_wert("W4_KAMPF", 2)
 			else:
 				await _sag("W4_STUD_MAX_0580")

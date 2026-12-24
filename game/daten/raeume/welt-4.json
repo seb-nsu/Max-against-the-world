@@ -1049,6 +1049,16 @@
       60,
       297
      ]
+    },
+    "applaus_kasten": {
+     "bild": "res://grafik/ambiente/w4_applaus_kasten.png",
+     "rect": [
+      592,
+      66,
+      97,
+      18
+     ],
+     "baseline": 90
     }
    },
    "ebenen": [
@@ -1520,13 +1530,13 @@
      "script_name": "Bananenschale",
      "name_key": "UI_OBJ_BANANENSCHALE",
      "rect": [
-      958,
-      221,
+      880,
+      293,
       16,
       11
      ],
      "gehe": [
-      960,
+      862,
       306
      ],
      "textur": "res://grafik/props/bananenschale.png",
@@ -1675,6 +1685,9 @@
    },
    "tiefe": 0.75,
    "skala": 0.9,
+   "figur_skala": {
+    "flamingos": 0.95
+   },
    "ebenen": [
     {
      "anker": "rechts",
@@ -1775,7 +1788,7 @@
      "id": "flamingos",
      "script_name": "Flamingos",
      "pos": [
-      290,
+      320,
       306
      ]
     }
@@ -2336,6 +2349,16 @@
    },
    "tiefe": 0.8,
    "skala": 0.85,
+   "vordergrund": {
+    "zombie_haufen": {
+     "bild": "res://grafik/ambiente/w4_zombie_haufen.png",
+     "pos": [
+      528,
+      303
+     ],
+     "nach": "W4_ZOMBIES_LIEGEN"
+    }
+   },
    "effekte": [
     {
      "art": "bild",
@@ -2805,6 +2828,9 @@
    },
    "tiefe": 0.85,
    "skala": 0.85,
+   "figur_skala": {
+    "geist": 1.1
+   },
    "effekte": [
     {
      "art": "bild",
@@ -2843,8 +2869,8 @@
      "id": "geist",
      "script_name": "Geist",
      "pos": [
-      300,
-      250
+      470,
+      262
      ]
     }
    ],
@@ -3211,13 +3237,13 @@
      "script_name": "Bettlaken",
      "name_key": "UI_OBJ_BETTLAKEN",
      "rect": [
-      240,
-      258,
-      24,
-      16
+      200,
+      148,
+      76,
+      78
      ],
      "gehe": [
-      250,
+      235,
       300
      ],
      "textur": "res://grafik/props/bettlaken.png",
@@ -4570,6 +4596,17 @@
    },
    "tiefe": 0.85,
    "skala": 0.9,
+   "vordergrund": {
+    "countdown_aus": {
+     "bild": "res://grafik/ambiente/w4_countdown_aus.png",
+     "pos": [
+      880,
+      40
+     ],
+     "schatten": false,
+     "nach": "R11b"
+    }
+   },
    "ebenen": [
     {
      "anker": "links",
@@ -4594,10 +4631,10 @@
     {
      "art": "ausschnitt",
      "rect": [
-      612,
-      86,
-      90,
-      82
+      618,
+      122,
+      72,
+      66
      ],
      "bewegung": "brummen",
      "pause": [
@@ -4618,6 +4655,18 @@
       7
      ],
      "farbe": "#ff3030"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/w4_countdown.png",
+     "bilder": 10,
+     "pos": [
+      880,
+      40
+     ],
+     "fps": 2,
+     "start": 0.0,
+     "sonst": "R11b"
     }
    ],
    "hintergrund_nach": {
@@ -4663,10 +4712,10 @@
      "script_name": "Werbepause",
      "name_key": "UI_OBJ_WERBEPAUSE",
      "rect": [
-      570,
-      90,
-      150,
-      165
+      572,
+      125,
+      138,
+      130
      ],
      "gehe": [
       640,
@@ -4939,10 +4988,10 @@
      "script_name": "Regiestuhl",
      "name_key": "UI_OBJ_REGIESTUHL",
      "rect": [
-      355,
-      165,
-      115,
-      150
+      366,
+      202,
+      93,
+      119
      ],
      "gehe": [
       420,
@@ -5003,10 +5052,10 @@
      "script_name": "Klappe",
      "name_key": "UI_OBJ_KLAPPE",
      "rect": [
-      460,
-      280,
-      55,
-      55
+      434,
+      270,
+      48,
+      54
      ],
      "gehe": [
       480,
@@ -5067,14 +5116,14 @@
      "script_name": "AutoplayCountdown",
      "name_key": "UI_OBJ_AUTOPLAY_COUNTDOWN",
      "rect": [
-      1180,
-      20,
-      60,
-      30
+      862,
+      6,
+      36,
+      36
      ],
      "gehe": [
-      1150,
-      330
+      880,
+      320
      ],
      "ansehen": [
       {
@@ -5228,7 +5277,7 @@
      "id": "sicherheitsmann",
      "script_name": "Sicherheitsmann",
      "pos": [
-      860,
+      826,
       306
      ]
     }

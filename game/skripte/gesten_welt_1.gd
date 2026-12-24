@@ -34,6 +34,7 @@ const ZEILE := {
 	"W1_WALD_WAL_0500": ["WAL", "musical", "statt_talk"],
 	# Luftschloss
 	"W1_LUFT_MAK_0420": ["MAK", "notieren_reden", "mit"],
+	"W1_LUFT_NAR_0510": ["PIX", "entsetzt", "halten_mit", 2.5],  # Mund auf, nichts kommt (R6-FA-03)
 	# Smaugis Abstellkammern, R12
 	"W1_SMAU_SMA_0380": ["SMA", "schniefen", "statt_talk"],
 	"W1_SMAU_SMA_0510": ["SMA", "kram_hergeben", "vor"],

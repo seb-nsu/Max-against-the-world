@@ -42,6 +42,8 @@ var _besen_zeit := 0.0
 ## Route → Zeitpunkt, ab dem ihr Besen zur Kammertür abbiegt (nach Pixels Haarspur, Review Fund 17)
 var _abbiegen := {}
 const KAMMERTUER := Vector2(556, 236)
+## Die Besen waren mit 66 bis 78 px halb so groß wie Max, obwohl einer ihn wegfegen soll (R6-GR-04)
+const BESEN_GROESSE := 1.4
 
 
 func _besen_ort(n: int, t: float) -> Vector2:
@@ -146,7 +148,7 @@ func _process(delta: float) -> void:
 			sp.visible = false  # ist schon in der Kammer
 			continue
 		sp.position = ort
-		var s := 0.55 + 0.3 * clampf((ort.y - 222.0) / 137.0, 0.0, 1.0)
+		var s := (0.55 + 0.3 * clampf((ort.y - 222.0) / 137.0, 0.0, 1.0)) * BESEN_GROESSE
 		sp.scale = Vector2(s, s)
 		if absf(ort.x - vorher.x) > 0.01:
 			sp.flip_h = ort.x < vorher.x

@@ -45,11 +45,11 @@
    ]
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 100,
+   "von": 46,
+   "bilder": 12,
+   "ms": 78,
    "schleife": true,
-   "schritt_px": 56
+   "schritt_px": 84
   },
   "abstauben": {
    "von": 38,

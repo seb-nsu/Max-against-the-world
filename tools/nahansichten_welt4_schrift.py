@@ -9,9 +9,13 @@ rechnet sie selbst auf 640×360 und 40 Farben um (tools/pixelieren.py) und setzt
   sechs Kästen. Der Kasten mit dem Testbild bleibt leer mit Goldrand (Kanal 999, „nur ein leeres Feld mit
   Goldrand“). Im Kasten unten rechts ersetzt ein Ausschnitt aus dem Werbespot-Set das Stadtbild.
 - messingschild: drei Zeilen auf dem Schild unter dem Porträt (Jahreszahl 1988 für den Aufzugscode).
-- pausentafel: Banner der Mitternachts-Pausentafel.
+- pausentafel: Banner der Mitternachts-Pausentafel. Zweite Zeile „Gleich geht's weiter.“ wie in W4_FRIE_MAX_0010
+  (Fable-Review R6-W4-121, 24.12.2026; vorher „Sendebeginn 0:00 Uhr“).
 
-Aufruf:  python3 tools/nahansichten_welt4_schrift.py [quellordner] [zielordner]"""
+Aufruf:  python3 tools/nahansichten_welt4_schrift.py [quellordner] [zielordner]
+Ohne die Gemini-Quellen (Cloud): python3 tools/nahansichten_welt4_schrift.py --nur-banner
+  schreibt nur die Banner der fertigen Pausentafeln neu (alte Schrift in Bannerfarbe wird mit dem Papier ringsum
+  gefüllt). Am PC ergibt der volle Lauf dasselbe Bild aus der Quelle."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,8 +27,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from pixelieren import farben_32, verkleinern  # noqa: E402
 
-S = Path(sys.argv[1]) if len(sys.argv) > 1 else GEMINI / "welt-4" / "Nahansichten"
-Z = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "game" / "grafik" / "nahansichten"
+NUR_BANNER = "--nur-banner" in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+S = Path(ARGS[0]) if len(ARGS) > 0 else GEMINI / "welt-4" / "Nahansichten"
+Z = Path(ARGS[1]) if len(ARGS) > 1 else ROOT / "game" / "grafik" / "nahansichten"
 TTF = str(ROOT / "game" / "schriften" / "nunito-extrabold.ttf")   # Pixelify Sans zeichnet Z wie 2, B wie 6, 5 wie S (R5-W1-06)
 WERBESPOT = ROOT / "game" / "grafik" / "hintergruende" / "w4_bg_werbespot_set_v01.png"
 TINTE = (38, 33, 48); GRAU = (92, 84, 96); WEISS = (250, 244, 230); GOLD = (214, 164, 52); GOLD_HELL = (250, 214, 110)
@@ -52,7 +58,7 @@ T = {
             ("Werbung", "Dr. Werbe-|pause", "präsentiert den|Couch-Magnet 3000"),
         ],
         "schild": ["ZAPPMANN", "Intendant seit 1988", "Davor: siehe Kellerarchiv"],
-        "banner": ["Mitternachts-TV", "Sendebeginn 0:00 Uhr"],
+        "banner": ["Mitternachts-TV", "Gleich geht's weiter."],   # R6-W4-121: wie Max liest (W4_FRIE_MAX_0010)
     },
     "en": {
         "sender": ["LUCK", "SITCOM", "ANIMAL", "SCARY", "COMIC"],
@@ -71,7 +77,7 @@ T = {
             ("Advert", "Dr. Ad-|break", "presents the|Couch Magnet 3000"),
         ],
         "schild": ["ZAPPMANN", "Director general since 1988", "Before that: see cellar archive"],
-        "banner": ["Midnight TV", "On air at midnight"],
+        "banner": ["Midnight TV", "Back in a moment."],
     },
 }
 
@@ -286,9 +292,32 @@ def schild(sprache):
     return im
 
 
+def banner_leeren(a):
+    """Schrift (genau die Bannerfarbe) im Banner durch das Papier daneben ersetzen (für --nur-banner)."""
+    a = a.copy()
+    y0, y1, x0, x1 = 276, 318, 150, 482
+    ist = np.all(a[y0:y1, x0:x1] == BANNER, axis=-1)
+    for _ in range(12):
+        if not ist.any():
+            break
+        ys, xs = np.nonzero(ist)
+        for y, x in zip(ys, xs):
+            nb = [(y + dy, x + dx) for dy in (-2, -1, 0, 1, 2) for dx in (-2, -1, 0, 1, 2)
+                  if 0 <= y + dy < ist.shape[0] and 0 <= x + dx < ist.shape[1] and not ist[y + dy, x + dx]]
+            if len(nb) >= 6:
+                werte = np.array([a[y0 + q, x0 + r] for q, r in nb])
+                a[y0 + y, x0 + x] = np.median(werte, axis=0).astype(np.uint8)
+                ist[y, x] = False
+    return a
+
+
 def pausentafel(sprache):
     t = T[sprache]
-    a = grundbild("pausentafel")
+    if NUR_BANNER:
+        alt = Z / ("pausentafel.png" if sprache == "de" else "pausentafel_en.png")
+        a = banner_leeren(np.asarray(Image.open(alt).convert("RGB"), dtype=np.uint8))
+    else:
+        a = grundbild("pausentafel")
     im, d = neu(a)
     schreiben(d, (316, 280), t["banner"][0], font(16), BANNER, mitte=True)
     schreiben(d, (316, 300), t["banner"][1], font(12), BANNER, mitte=True)
@@ -297,7 +326,10 @@ def pausentafel(sprache):
 
 def main():
     Z.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("programmzeitschrift", zeitschrift), ("messingschild", schild), ("pausentafel", pausentafel)):
+    teile = (("programmzeitschrift", zeitschrift), ("messingschild", schild), ("pausentafel", pausentafel))
+    if NUR_BANNER:
+        teile = teile[2:]
+    for name, fn in teile:
         for sprache in ("de", "en"):
             ziel = Z / (f"{name}.png" if sprache == "de" else f"{name}_en.png")
             fn(sprache).save(ziel)

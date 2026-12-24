@@ -11,11 +11,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 55,
+   "von": 42,
+   "bilder": 12,
+   "ms": 45,
    "schleife": true,
-   "schritt_px": 32
+   "schritt_px": 62
   },
   "ring_werfen": {
    "von": 20,
@@ -123,5 +123,6 @@
    "ms": 150,
    "schleife": true
   }
- }
+ },
+ "spalten": 42
 }

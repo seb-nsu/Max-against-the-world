@@ -294,6 +294,16 @@ func _durchlauf(einst) -> void:
 	print("Figuren-Position (AP-04)")
 	var opa = root.get_node("C").get_character("Opa")
 	S.figur_hier("Opa", true, Vector2(200, 300))
+	var opa_ap: AnimationPlayer = opa.get_node("AnimationPlayer")
+	opa.redet_ohne_text = true
+	opa_ap.play("panik_ein")
+	opa_ap.advance(5.0)
+	opa._play_idle()
+	_pruefe(
+		opa_ap.current_animation == "panik", "Nach der Einleitung läuft die Redebewegung weiter"
+	)
+	opa.redet_ohne_text = false
+	opa._play_idle()
 	# wie nach einem echten laufen_zu aus dem Bild: Position und Puffer draußen
 	opa.position = Vector2(900, 300)
 	opa.sync_buffered_position()

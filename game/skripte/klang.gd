@@ -440,6 +440,13 @@ func stimme_aus() -> void:
 	_stimme.stop()
 
 
+## Sekunden bis zum Ende dieser Aufnahme, INF solange sie nicht läuft (für Gesten auf ein Wort am Satzende).
+func stimme_rest(schluessel: String) -> float:
+	if schluessel != stimme_schluessel or not _stimme.playing or _stimme.stream == null:
+		return INF
+	return _stimme.stream.get_length() - _stimme.get_playback_position()
+
+
 ## Wartet, bis die laufende Aufnahme zu Ende ist (Sprechblase ohne Text bei „Untertitel aus“).
 ## Ein Klick, „Text weiter“ oder das Überspringen der Szene beendet die Zeile vorher.
 func stimme_abwarten() -> void:

@@ -5,7 +5,7 @@ Umschalten hinaus. Das Blatt war eine Kopie aller Bewegungen von Max. BEHALTEN n
 andere fällt weg. Fehlt eine Bewegung, überspringt das Spiel sie (CQFigur.hat_animation), die Zeile kommt trotzdem.
 
 Nimmt die Zellen aus dem vorhandenen Blatt (einzeln nachgezogene Gesten bleiben so erhalten) und lässt sich beliebig
-oft wiederholen. Erst laufen lassen, wenn die offenen Max-PRs gemergt sind: Jeder davon ändert dieselbe Bilddatei.
+oft wiederholen. Gelaufen am 24.12.2026 (PR 177). Nach einem Merge, der das alte große Blatt zurückbringt, neu starten.
 Danach python3 tools/mund_kurve.py (Mundstufen hängen an den Zellnummern) und python3 tools/alles_pruefen.py.
 
 Aufruf: python3 tools/nacharbeit/r6_kaesemann_klein.py [--zeigen]

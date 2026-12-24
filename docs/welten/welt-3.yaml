@@ -253,7 +253,7 @@ figuren:
     name: Schwarze Katze
     kuerzel: null   # spricht nicht, nur Kulisse zum Ansehen
     raum: stadtstrasse
-    groesse_px: 47
+    groesse_px: 42
     spielbar: false
   - id: mutti
     name: M.U.T.T.I.
@@ -579,6 +579,7 @@ weitere_schalter:
   - W3_PORTAL_BENUTZT          # das eine Portal ins Wohnzimmer ist offen gewesen
   - W3_SCHNEE                  # Pixel hat das Fenster über der Kapsel geöffnet (Lösung B)
   - W3_ZELLE_KALT              # Energiezelle abgekühlt (Tausch oder Schnee)
+  - W3_SPARSCHWEIN_ZERBROCHEN  # Sparschwein zerbricht schon zur Zeile W3_KUCH_NAR_0200_2, vor R4 (R6-FA-12)
   - W3_ZELLE_SCHNEE            # Zelle über das Fenster (Schnee, Lösung B) gekühlt; wählt Pixels Schlusszeile W3_ENDE_PIX_0020
   - W3_KEKSE_WARM              # Omas Kekse ofenwarm (Tausch im Kern)
   - W3_ZELLE_BENUTZT           # am klingelnden Radiowecker auf der Stadtstraße schon einmal aufgestanden; der Name stammt aus der Fassung mit Telefonzellen
