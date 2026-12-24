@@ -1015,3 +1015,19 @@ Acht Gesten (Hieron Bart streichen, Huhn plustern, Kalle flüstern, lachen und t
 - **Hände und Requisiten über alle Posen einer Geste abgleichen** (Nachtrag 22.12.). Beim Kommissar hielt in „Taste geben“ Pose 1 die hintere Hand das Notizbuch, in Pose 0 und 2 die vordere; dazu war das Buch in Pose 1 hell gezeichnet. Zwischenbilder machen solche Wechsel erst sichtbar. Abhilfe ohne neues Gemini-Bild: Pose 1 aus Pose 2 zusammengesetzt (Buch vorn), der erhobene Unterarm aus Pose 1 hinter den Mantel gelegt, Übergänge neu erzeugt.
 - **Farben einzelner Requisiten auf ihren Ort beschränken.** PixelLab malte das Notizbuch in den Zwischenbildern im Braun der Zigarre; die Palette der Posen enthält es, also blieb es nach dem Abbilden. Das Skript erlaubt solche Farben nur im Kasten der Zigarre (`NUR_IM_KASTEN`), außerhalb landet das Braun beim dunklen Buchton.
 - **Kopf aus dem Stand, wenn die gezeichneten Gestenposen ihn verloren haben** (Fable-Review 23.12., R6-PR-203). Kommissar seufzen/taste_geben hatten schon auf `main` keine Zigarre und einen dunklen Schnurrbart. Den Kopf des Stands an Schädeldach und Hinterkopf ausrichten und in jede Zelle setzen, danach alte Kopfreste vor dem Hals und lose Zigarrenstücke wegräumen (`KOPF_AUS_STAND` in `gesten10_pixellab.py`). Vor einem „fehlt“-Befund am Stand nachzählen, was wirklich da ist: der „Stift“ war der erhobene Zeigefinger.
+
+## 39. Gesten mit Zwischenbildern aus PixelLab, Paket P14 (21. Dezember 2026)
+
+Zehn Gesten (Käsemann tasche, Modell 08/15 lesen und verbeugen, Moderwort zaubern, Morphäus Brille hochschieben, Hände falten, Schulterzucken, Mutter erschrocken, Nebet abschmecken und probieren) über Weg C, `tools/nacharbeit/gesten14_pixellab.py`, 21 Generierungen (vier zweite Läufe, zwei davon nicht besser und verworfen). Nashorn schnarchen und Nebet rühren ruckeln nicht und bleiben.
+- **Käsemann-Geste ohne Max-Gegenstück:** Die Zwischenbilder aus Max' Posen rechnen, Umhang und Maske nur auf die neuen Käsemann-Zellen setzen, max.png nicht anfassen. Die Augensuche über die Nasenspitze lag bei PixelLab-Köpfen bis 10 px daneben (Maske am Kinn, einmal gar keine); wenn der Kopf in der Geste fast stillsteht, die Augenstellen von Hand aus den Posen übernehmen.
+- **Gehaltene Stangen verdoppeln sich:** Beim Verbeugen mit Mopp zeichnete PixelLab einen zweiten, schrägen Stiel. Der zweite Lauf mit „only the head tilts, the fist and the single straight vertical mop handle do not move“ und seed 4711 war sauber.
+- **Kritzel auf ruhenden Flächen:** Nebets Schürze bekam dunkle Striche. Unterkörper ab einer Zeile aus der näheren Pose übernehmen und Bilder mit Flecken über der Zeile weglassen.
+- **Zweiter Lauf nicht immer besser:** „motion spread evenly“ ließ die Mutter drei Bilder stillstehen und dann springen. Erst ansehen, dann den besseren Lauf nehmen.
+
+Nachtrag P14 nach Sebastians Rückmeldung (22. Dezember 2026):
+
+- Käsemann aus Max-Posen: Kopf mit Maske und Füße nicht neu aufsetzen, sondern aus der nächsten gezeichneten Käsemann-Pose bzw. dem Stand übernehmen. Sonst springt die Maske und die Schuhfarbe wechselt von Bild zu Bild.
+- Lange gerade Requisiten (Moppstiel) über alle Zellen gegen Pose 0 begradigen; kleine Versätze über und unter der Faust wirken wie Schnitte.
+- Brille oder kleine Kopfteile, die PixelLab verliert, aus Pose 0 nach der Kopfvorderkante ausgerichtet zurückkopieren, auch ins Schlussbild.
+- Gewand mit Kritzelfarben: wo die Pose Stofffarbe hat, die Posenfarbe nehmen, danach Einzelpixel glätten.
+- Fable-Review R6-PR-207 (23. Dezember 2026): Auch gezeichnete Posen können einen anderen Kopfstrich haben (Morphäus beim Schulterzucken, Pose 1 ohne Brille, Pose 2 mit kräftigerer Linie). PixelLab übernimmt das in die Zwischenbilder. Bei Gesten ohne Kopfbewegung den Kopf aller Bilder aus dem Stand einsetzen (KOPF_AUS_STAND in gesten14_pixellab.py), nach der Gesichtsvorderkante ausgerichtet.
