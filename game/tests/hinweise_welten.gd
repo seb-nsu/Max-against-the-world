@@ -160,7 +160,7 @@ func _durchlauf() -> void:
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
-	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
+	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0090"), 10.0)
 	_pruefe(H.schritt_waehlen() == "R1", "Welt 4: R1 ist der offene Schritt")
 	_pruefe(
 		H.stufe("R1") == 0 and H.naechste_stufe_bereit("R1"),

@@ -4,6 +4,9 @@
 stand holen welt3_ende
 warte
 stand sichern w4_00_anfang
+klick @flimmer
+warte
+erwarte Z.ist("W4_FLIMMER_AUFTRAG")
 portraet pixel
 warte
 klick @balken
@@ -23,6 +26,8 @@ klick 497 160
 knopf "Fertig"
 warte
 erwarte Z.geloest("R1")
+ankunft gluecksrad
+klick @gerd_glueck
 #-- Block 2: R2 Glücksrad, Quiz A, B, C
 option "A: "
 warte

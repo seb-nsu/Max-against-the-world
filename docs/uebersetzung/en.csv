@@ -1,20 +1,18 @@
 keys,en
 FI_ABSP_MAX_0030,Of course it is.
 FI_ABSP_NAR_0010,Max walks past the Zap-O-Matic. His hand finds the dial all by itself. Click.
-FI_ABSP_NAR_0100,"Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic. Caption: ""The cake was not a lie."""
+FI_ABSP_NAR_0100,"Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic."
 FI_ABSP_NAR_0110,Photo 2: Zeldina measures the living-room wall with Mouldword's wand.
-FI_ABSP_NAR_0110_2,"Grandma holds the other end. Caption: ""The attic would be available."""
+FI_ABSP_NAR_0110_2,Grandma holds the other end.
 FI_ABSP_NAR_0120,"Photo 3: Archimedes in Grandpa's bathtub, Ramses between two slices of cake, undecided."
-FI_ABSP_NAR_0120_2,"Hermes comes through the door, too late. Caption: ""Eureka. Again."""
-FI_ABSP_NAR_0130,"Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon. Caption: ""Cuddles-Pudding, hit the dough."""
+FI_ABSP_NAR_0120_2,"Hermes comes through the door, too late."
+FI_ABSP_NAR_0130,"Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon."
 FI_ABSP_NAR_0140,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0140_2,He complains to Model 08/15.
-FI_ABSP_NAR_0140_3,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0145,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0145_2,He complains to Pixel. Pixel complains back.
-FI_ABSP_NAR_0145_3,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0150,Photo 5: Max's empty spot on the sofa.
-FI_ABSP_NAR_0150_2,"Pixel lies on it, one eye open, looking at the door. Caption: ""He's getting it."""
+FI_ABSP_NAR_0150_2,"Pixel lies on it, one eye open, looking at the door."
 FI_ABSP_PIX_0040,"That is a cliffhanger. I hate cliffhangers, young man."
 FI_ABSP_PIX_0040_2,"I hate them almost as much as time travel, and that is saying something."
 FI_ABSP_PIX_0200,He fetched the milk. Voluntarily. Without a password.
@@ -58,6 +56,8 @@ FI_AUFL_NAR_0010_3,Silence.
 FI_AUFL_NAR_0030,The wooden spoon falls out of the door and sticks to the floor. The door swings open.
 FI_AUFL_NAR_0040,"A smell billows out of the machine. Warm, sweet, brown."
 FI_AUFL_NAR_0190,Nobody says anything. Zeldina looks at the ceiling as if checking for damp.
+FI_AUFL_NAR_0385,"There's a knock from under the hatch. Three times, very patient."
+FI_AUFL_NAR_0387,Another knock. The hatch won't open by itself.
 FI_AUFL_NAR_0390,"The hatch opens. Grandma stands in the opening, handbag on her arm, and sees:"
 FI_AUFL_NAR_0390_2,"smoke, a cake, a princess, a cat, her husband."
 FI_AUFL_NAR_0520,"Grandma takes a dog biscuit, bites into it, chews. Pixel makes his horrified face."
@@ -118,7 +118,7 @@ FI_DACH_NAR_0010_2,The Golden Remote in Max's hand blinks once. Cut to the attic
 FI_DACH_NAR_0080,Grandpa takes the egg out of the box and solemnly places it in the left socket.
 FI_DACH_NAR_0080_2,Then the flour sack in the right one. The machine swallows both with a clack.
 FI_DACH_NAR_0110,"Max hands it over. Glitter, a soft pop: in Grandpa's hand it is grey and worn."
-FI_DACH_NAR_0110_2,"Grandpa flips open the cover on the back, slides in the cell from the workbench, snaps it shut."
+FI_DACH_NAR_0110_2,"Grandpa flips open the cover on the back, slides in the cell, snaps it shut."
 FI_DACH_NAR_0190,Grandpa points the detonator at the receiver and presses. The machine hums into life.
 FI_DACH_NAR_0190_2,"Lamps blink, smoke rises, the needle on the pressure gauge creeps to the right."
 FI_DACH_NAR_0210,The doorbell rings downstairs. Twice. A voice calls up from below.
@@ -387,7 +387,7 @@ FI_WOHN_NAR_0250,"She picks a crumpled note up off the coffee table, right next 
 FI_WOHN_NAR_0280,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,It has something with lots of characters on it.
-FI_WOHN_NAR_0300,Max looks at the note. Then he stands up. He doesn't take it.
+FI_WOHN_NAR_0300,Max looks at the note. Then he straightens up. He doesn't take it.
 FI_WOHN_NAR_0320,Pixel misses the sofa and falls off the cupboard onto the carpet in shock.
 FI_WOHN_OMA_0020,"It's risen. I'll give you that, Konrad. It's risen."
 FI_WOHN_OMA_0040,A cake without milk? Konrad.

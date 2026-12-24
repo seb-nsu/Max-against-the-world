@@ -935,3 +935,11 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Plätze von Figuren immer mit allen Gästen prüfen** (mit und ohne Modell 08/15). Gehpunkte zum Reden dürfen in keiner anderen Figur liegen; `finale_anspiel` und `welt_4_anspiel` prüfen das (`standplatz_probleme`).
 - **Eine Figur, die nicht mehr nachläuft, kann etwas verdecken.** Seit der Partner auf seinem Platz neben der Lauffläche bleibt, stand Max vor dem Ohrensessel und Pixel kam nicht mehr daran. Nach „Wechsle zu mir“ macht Max darum Platz.
 - **Größere Tiere brauchen eigene Klickflächen** (`KLICKFLAECHEN` in `cq_figur.gd`). Klickwege, die am Bildrand auf den Boden klicken, danach neu laufen lassen.
+
+## 33. Schluss inszenieren (24. Dezember 2026, Review R6 Paket D)
+
+- **Über den Abspann-Fotos keine Sprechblasen.** Popochius Blasen liegen unter der Foto-Ebene und warten auf einen Klick, den niemand erwartet. `Spiel.sagen_ueber_bild()` zeigt den Text auf der Ebene der Erzählzeilen und läuft von selbst weiter; mit `takt` im Tempo eines Lieds.
+- **Kein Text in Bildern.** Unterschriften stehen als Text aus `ui.csv` über dem Foto, damit sie in jeder Sprache stimmen.
+- **Was die Erzählzeile ankündigt, darf nicht schon im Hintergrundbild zu sehen sein.** Der gemalte Riegel wird bis zur Zeile durch ein Deckbild verdeckt (`tools/grafik_finale/luke_ohne_riegel.py`: Ausschnitt aus dem Grundbild, Farben linear an das neue Licht angepasst).
+- **Lange Szenen teilen heißt: eine Handlung, die nur der Spieler auslösen kann** (Luke öffnen, Kuchen, Gerd ansprechen). Danach braucht jeder andere Klick eine Antwort und die Pfote einen Hinweis. Spielstände von mittendrin und Klickwege mitziehen.
+- **`film an NAME 3` in den Klickwegen** (`--bild`) nimmt eine ganze Szene als Bildfolge auf. Damit fallen verdeckte Figuren auf, die Einzelfotos am Ende nicht zeigen (Oma kam in Opa aus der Luke).

@@ -1,8 +1,8 @@
 """Abspann-Fotos (FI_ABSP_NAR_0100 bis 0150) aus Hintergründen, Spielblättern und den Abspann-Requisiten (PF-G15).
 
 Wie in docs/grafik/02-prolog-und-finale.md, Abschnitt Abspann-Fotos: kein neues Gruppenbild, sondern zusammengesetzt,
-damit jede Figur aussieht wie im Spiel. Jedes Foto ist ein Sofortbild (heller Rand, unten breiter, dort die
-Unterschrift in Pixelify Sans) auf dunklem Grund, 640×360. Foto 4 gibt es zweimal (Goblin-Weg A und B), Weg B
+damit jede Figur aussieht wie im Spiel. Jedes Foto ist ein Sofortbild (heller Rand, unten breiter, dort
+legt finale.gd die Unterschrift als Text darüber, UI_FI_FOTO_*) auf dunklem Grund, 640×360. Foto 4 gibt es zweimal (Goblin-Weg A und B), Weg B
 mit Modell 08/15 oder, ohne ihn, mit Pixel.
 
 Requisiten: aus PF-G15 freigestellt, verkleinert und auf wenige Farben gebracht (Badewanne, zwei Teller Kuchen,
@@ -108,7 +108,7 @@ def text_mitte(d, xy, text, groesse, farbe):
     d.text((xy[0] - (r - l) / 2, xy[1] - (b - t) / 2 - t), text, font=f, fill=farbe)
 
 
-def sofortbild(szene, unterschrift, ausschnitt):
+def sofortbild(szene, ausschnitt):
     """Szene (640×360) im Ausschnitt x0, y0 (576×300) als Sofortbild auf dunklem Grund."""
     x0, y0 = ausschnitt
     foto = szene.crop((x0, y0, x0 + 576, y0 + 300))
@@ -118,7 +118,6 @@ def sofortbild(szene, unterschrift, ausschnitt):
     d.rectangle((links + 4, oben + 4, links + 4 + 588, oben + 4 + 344), fill=(12, 10, 20, 255))   # Schatten
     d.rectangle((links, oben, links + 588 - 1, oben + 344 - 1), fill=RAND + (255,))
     out.alpha_composite(foto, (links + 6, oben + 6))
-    text_mitte(d, (320, oben + 6 + 300 + 19), unterschrift, 16, (58, 46, 62))
     return out.convert("RGB")
 
 
@@ -160,13 +159,13 @@ def main():
     figur(s, "pixel", 318, 356)
     figur(s, "zeldina_finale", 420, 350, "kuchenteller", spiegeln=True)
     figur(s, "opa", 548, 352, "mehl_lachen", spiegeln=True)
-    fotos["1"] = sofortbild(s, "Der Kuchen war keine Lüge.", (32, 40))
+    fotos["1"] = sofortbild(s, (32, 40))
 
     # 2: Zeldina misst die Wand aus, Oma hält das andere Ende
     s = hintergrund("w0_bg_wohnzimmer_geburtstag_v01.png")
     figur(s, "zeldina_finale", 250, 350, "massband")   # das Band halten beide schon in ihren Posen
     figur(s, "oma", 470, 352, "massband", spiegeln=True)
-    fotos["2"] = sofortbild(s, "Der Dachboden wäre frei.", (32, 40))
+    fotos["2"] = sofortbild(s, (32, 40))
 
     # 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, Hermes zu spät in der Tür
     s = hintergrund("w0_bg_wohnzimmer_geburtstag_v01.png")
@@ -175,7 +174,7 @@ def main():
     setzen(s, req["wanne"], 175, 352)
     setzen(s, req["teller"], 330, 244)
     figur(s, "ramses", 420, 352, "unentschlossen", 3, spiegeln=True)
-    fotos["3"] = sofortbild(s, "Heureka. Schon wieder.", (32, 40))
+    fotos["3"] = sofortbild(s, (32, 40))
 
     # 4A: Goblins singen im Treppenhaus mit Silbenschildern, Opa dirigiert mit dem Kochlöffel
     s = hintergrund("w0_bg_treppenhaus_abend_v01.png")
@@ -188,7 +187,7 @@ def main():
     figur(s, "goblin_2", 300, 350)
     figur(s, "goblin_1", 370, 350, spiegeln=True)
     figur(s, "opa", 500, 352, "dirigieren", spiegeln=True)
-    fotos["4a"] = sofortbild(s, "Knuddel-Puddi, hau den Teig.", (32, 40))
+    fotos["4a"] = sofortbild(s, (32, 40))
 
     # 4B: Grimmzahn inspiziert Opas Backofen, beschwert sich bei Modell 08/15 oder bei Pixel
     for name, andere in (("4b_0815", "modell_0815"), ("4b_pixel", "pixel")):
@@ -198,7 +197,7 @@ def main():
             figur(s, "pixel", 420, 345, spiegeln=True)
         else:
             figur(s, "modell_0815", 440, 350, "warten", spiegeln=True)
-        fotos[name] = sofortbild(s, "Hausmeister unter sich.", (32, 40))
+        fotos[name] = sofortbild(s, (32, 40))
 
     # 5: Pixel auf Max' leerem Platz, ein Auge offen; auf dem Couchtisch Opas Blumenkasten mit Niesrosen,
     # die auf Waldemars Schlusston aufgehen (5_rosen wird in finale.gd darübergeblendet)
@@ -208,7 +207,7 @@ def main():
         setzen(s, pixel_liegend(quelle, arbeit), 150, 248)
         if g16.exists():
             setzen(s, im_lampenlicht(requisit(g16, kasten, 24)), 378, 250)
-        fotos[name] = sofortbild(s, "Er holt sie.", (32, 40))
+        fotos[name] = sofortbild(s, (32, 40))
 
     for k, im in fotos.items():
         im.save(ZIEL / f"abspann_foto_{k}.png")

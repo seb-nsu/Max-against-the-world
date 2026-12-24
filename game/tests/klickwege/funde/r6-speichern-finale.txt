@@ -14,7 +14,16 @@ taste f6
 option "Pharaonenkorn"
 option "Energiezelle"
 option "Fernbedienung"
+option "Zappmann"
+option "Fernbedienung"
+option "Kuchen"
+warte
+erwarte Z.ist("FI_OMA_KLOPFT")
+klick @bodenluke
 ankunft wohnzimmer
+warte
+klick @kuchen
+warte
 erwarte not Z.ist("FI_MUTTER_DA")
 # Omas Geschichte: F6 wird erst nach der ganzen Folge geschrieben (FI-02)
 klick @oma

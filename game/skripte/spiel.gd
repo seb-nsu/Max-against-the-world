@@ -72,6 +72,7 @@ var _letzter_zuruf := ""
 var zuruf_laeuft := false
 ## Höchstzahl Sprechblasen für den nächsten sagen()-Aufruf (0 = alle), gesetzt von z_erste()
 var _blasen_grenze := 0
+var _blasen_ab := 0  # erste Sprechblase der nächsten Zeile (z_rest)
 var _zuruf_zeile := ""
 var _zuruf_abbruch := false
 var _ruhe := 0.0
@@ -302,6 +303,9 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	await CQGestenEinsatz.zeile(zeile)
 	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
 	var liste := blasen(zeile)
+	if _blasen_ab > 0:
+		liste = liste.slice(_blasen_ab)
+		_blasen_ab = 0
 	if _blasen_grenze > 0:
 		liste = liste.slice(0, _blasen_grenze)
 		_blasen_grenze = 0
@@ -443,6 +447,12 @@ func kamera_zurueck() -> void:
 ## Spieler so auch dort, wo es noch keine Animation gibt (Review Fund 18; vorher eine Sekunde Pause
 ## ohne Text). Blendet nach der Lesezeit aus.
 func _erzaehlen(text: String) -> void:
+	await text_ueber_bild("[i]%s[/i]" % text)
+
+
+## Text über allem, auch über den Abspann-Fotos (Ebene 60): Erzählzeilen, das Lied im Abspann und Zeilen, die über
+## einem Bild gesprochen werden. opt: y (Oberkante, sonst 52), farbe, sekunden (feste Dauer, sonst nach Textlänge).
+func text_ueber_bild(text: String, opt := {}) -> void:
 	if E.cutscene_skipped:
 		return
 	var ebene := CanvasLayer.new()
@@ -455,11 +465,11 @@ func _erzaehlen(text: String) -> void:
 	l.theme = load("res://game/gui/resources/gui_theme.tres")
 	l.add_theme_font_size_override("normal_font_size", 14)
 	l.add_theme_font_size_override("italics_font_size", 14)
-	l.add_theme_color_override("default_color", Color("ead4aa"))
+	l.add_theme_color_override("default_color", opt.get("farbe", Color("ead4aa")))
 	l.add_theme_color_override("font_outline_color", Color("181425"))
 	l.add_theme_constant_override("outline_size", 3)
-	l.text = "[center][i]%s[/i][/center]" % text
-	l.position = Vector2(90, 52)
+	l.text = "[center]%s[/center]" % text
+	l.position = Vector2(90, opt.get("y", 52))
 	l.size = Vector2(460, 20)
 	ebene.add_child(l)
 	# Solange die Zeile steht, gehören Klicks ihr und nicht dem Raum dahinter: Ein Klick schaltet weiter
@@ -479,7 +489,7 @@ func _erzaehlen(text: String) -> void:
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
-	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
+	var rest: float = opt.get("sekunden", clampf(l.get_parsed_text().length() / 13.0, 1.6, 8.0))
 	while rest > 0.0 and not weiter[0] and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
 		await get_tree().process_frame
 		rest -= get_process_delta_time()
@@ -620,6 +630,47 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 		if bild:
 			bild.position = Vector2.ZERO
 		c.animation_prefix = ""
+
+
+## Zeile über einem Bild sprechen oder singen, das den Raum verdeckt (Abspann-Fotos): Text auf der Ebene der
+## Erzählzeilen statt als Sprechblase, die hinter dem Bild läge (Review 23.12., R6-FI-06). Läuft von selbst weiter;
+## ein Klick geht schneller. opt wie text_ueber_bild(), dazu takt (Sekunden je Zeichen, für Gesungenes).
+func sagen_ueber_bild(kuerzel: String, zeile: String, opt := {}) -> void:
+	Klang.zeilen_klang(kuerzel, zeile)
+	for b in blasen(zeile):
+		if E.cutscene_skipped and not testmodus:
+			return
+		protokoll.append(b)
+		verlauf.append({k = kuerzel, z = b})
+		if verlauf.size() > VERLAUF_LAENGE:
+			verlauf.pop_front()
+		zeile_gesagt.emit(b)
+		_zeile_gesehen(b)
+		if testmodus:
+			continue
+		Klang.zeile(kuerzel, b, tr(b))
+		if not blase_zeigen(zeile, b):
+			ohne_text.append(b)
+			await Klang.stimme_abwarten()
+			continue
+		var o: Dictionary = opt.duplicate()
+		var c := figur(kuerzel)
+		if not o.has("farbe") and is_instance_valid(c):
+			o.farbe = c.text_color
+		var stimme := Klang.stimme_zu(b)
+		if o.has("takt"):
+			o.sekunden = tr(b).length() * float(o.takt)
+		elif stimme != null:
+			o.sekunden = stimme.get_length() + 0.3
+		await text_ueber_bild(tr(blasen_text(zeile, b)), o)
+		Klang.stimme_aus()
+
+
+## Nur die Sprechblasen einer Kaskade ab der zweiten, wenn die erste schon mit z_erste() gefallen ist.
+func z_rest(kuerzel: String, zeile: String) -> Callable:
+	return func():
+		_blasen_ab = 1
+		await sagen(kuerzel, zeile)
 
 
 ## Eine Zwischensequenz: Liste von Callables (Spiel.z(...) oder eigene Funktionen).
@@ -1585,9 +1636,9 @@ func standplatz_probleme() -> Array[String]:
 var _senderbild: CQSenderbild = null
 
 
-func senderbild(namen: Array, takt_ms := 600.0) -> void:
+func senderbild(namen: Array, takt_ms := 600.0, gross := false) -> void:
 	senderbild_weg()
-	var s := CQSenderbild.new(namen, takt_ms)
+	var s := CQSenderbild.new(namen, takt_ms, gross)
 	if s.leer():
 		s.free()
 		return
@@ -1602,8 +1653,8 @@ func senderbild_weg() -> void:
 
 
 ## Für Szenenlisten: Callable, das das Senderbild zeigt (Spiel.szene nimmt Callables als Schritte).
-func senderbild_schritt(namen: Array) -> Callable:
-	return func() -> void: senderbild(namen)
+func senderbild_schritt(namen: Array, gross := false) -> Callable:
+	return func() -> void: senderbild(namen, 600.0, gross)
 
 
 func nahansicht_zeigen(id: String) -> void:

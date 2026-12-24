@@ -470,7 +470,7 @@ func _tanz_im_spiel() -> void:
 	var Z = _zustand()
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
-	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
+	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0090"), 10.0)
 	await _geh("friedhof")
 	await _warte_bis(func(): return S.in_szene == 0, 20.0)
 	S.protokoll.clear()

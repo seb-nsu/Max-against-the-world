@@ -941,20 +941,36 @@ func nach_uebergang_testbild(_raum, _x) -> bool:
 				"W4_TEST_MAX_0070",
 				"W4_TEST_FLI_0075",
 				"W4_TEST_FLI_0080",
-				"W4_TEST_PIX_0090",
-				"W4_TEST_MAX_0092",
-				"W4_TEST_FLI_0094",
-				"W4_TEST_MAX_0096",
-				"W4_TEST_FLI_0098",
-				"W4_TEST_FLI_0100",
-				"W4_TEST_MAX_0110",
-				"W4_TEST_FLI_0120",
-				"W4_TEST_MAX_0130",
-				"W4_TEST_PIX_0140"
+				"W4_TEST_PIX_0090"
 			]
 		)
 		return true
 	return false
+
+
+## Flimmers Auftrag: Er lief bis zum 24.12. gleich mit der Ankunft (2 Minuten 45 ohne Eingabe, R6-W4-130). Jetzt fragt
+## der Spieler Flimmer; wer gleich an die Balken geht, hört ihn davor. Wer die Ankunft überspringt, verpasst ihn nicht.
+func _flimmer_auftrag() -> bool:
+	if _g("R1") or not Zustand.ist("W4_ANKUNFT") or not _einmal("W4_FLIMMER_AUFTRAG"):
+		return false
+	await _szene(
+		[
+			"W4_TEST_MAX_0092",
+			"W4_TEST_FLI_0094",
+			"W4_TEST_MAX_0096",
+			"W4_TEST_FLI_0098",
+			"W4_TEST_FLI_0100",
+			"W4_TEST_MAX_0110",
+			"W4_TEST_FLI_0120",
+			"W4_TEST_MAX_0130",
+			"W4_TEST_PIX_0140"
+		]
+	)
+	return true
+
+
+func benutzen_flimmer(_obj, _x) -> bool:
+	return _raum_id() == "testbild" and await _flimmer_auftrag()
 
 
 ## W4-B02: Flimmer ploppt aus dem Rauschen am rechten Bildrand (Marke „Flimmer“ im Testbild) und bleibt da.
@@ -1022,8 +1038,7 @@ func _ankunft_pixel_springt() -> void:
 
 func nach_uebergang_gluecksrad(_raum, _x) -> bool:
 	if _g("R1") and not _g("R2"):
-		await _quiz_r2()
-		return true
+		return await _quiz_begruessung()
 	return false
 
 
@@ -1490,7 +1505,7 @@ func benutzen_balken(_obj, _x) -> bool:
 	if _g("R1"):
 		await _sag("W4_TEST_PIX_0380")
 		return true
-	return false
+	return await _flimmer_auftrag()
 
 
 ## Pixel (als Figur oder auf die Balken gezogen) sortiert in Graustufen von hell nach dunkel.
@@ -1498,6 +1513,7 @@ func pixel_balken(_obj, _x) -> bool:
 	if _g("R1"):
 		await _sag("W4_TEST_PIX_0380")
 		return true
+	await _flimmer_auftrag()
 	await _sag("W4_TEST_PIX_0290")
 	# Minispiel (Review 21.11., R5-W4-08 c): Pixel tauscht die Balken in Graustufen von Hand
 	var feld := Spiel.minispiel_oeffnen(BALKEN_FELD)
@@ -1594,17 +1610,26 @@ func _bonus_pause() -> void:
 		await _sag("W4_BONU_PIX_0200")
 
 
-func _quiz_r2() -> void:
+## Gerds Begrüßung beim Ankommen; das Quiz beginnt, wenn Max ihn anspricht (R6-W4-130: vorher liefen Testbild-Ende
+## und Begrüßung knapp drei Minuten ohne Eingabe durch).
+func _quiz_begruessung() -> bool:
+	if not _einmal("W4_GERD_BEGRUESST"):
+		return false
 	await _szene(
 		[
 			"W4_GLUE_GER_0010",
 			"W4_GLUE_MAX_0020",
 			"W4_GLUE_GER_0030",
 			"W4_GLUE_MAX_0040",
-			"W4_GLUE_GER_0045",
-			"W4_GLUE_GER_0050"
+			"W4_GLUE_GER_0045"
 		]
 	)
+	return true
+
+
+func _quiz_r2() -> void:
+	await _quiz_begruessung()
+	await _sag("W4_GLUE_GER_0050")
 	await _fragen(QUIZ)
 	await _szene(
 		[
@@ -1934,6 +1959,7 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 			"W4_VERH_KOM_0390",
 			"W4_VERH_HYA_0400",
 			"W4_VERH_ERZ_0405",
+			_zur_hyaene_schwenken,
 			_hyaene_abgang,
 			"W4_VERH_KOM_0410",
 			_geben.bind("taste_rueckspulen"),
@@ -1945,6 +1971,14 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	Zustand.loese("R4")
 	_bildvarianten(_raum_id())
 	return true
+
+
+## Der Erzähler hat gerade rechts gesprochen: Die Kamera geht zurück zur Hyäne, sonst spielt die Abführung außerhalb
+## des Bildes (R6-W4-108).
+func _zur_hyaene_schwenken() -> void:
+	var h = C.get_character("Hyaene")
+	if h is CQFigur and h.is_inside_tree():
+		await Spiel.kamera_zu(h.global_position.x)
 
 
 ## Die Hyäne wird lachend abgeführt (VERH_HYA_0400): Beinstellung aus dem Meshy-Clip, von Gemini nachgemalt
@@ -1964,7 +1998,11 @@ func _hyaene_abgang() -> void:
 	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
 	Spiel.figur_hier("Hyaene", false)
 	if k_platz != Vector2.ZERO:
-		await k.laufen_zu(k_platz, 90.0)
+		# Zu Max statt an seinen Platz 500 Pixel weiter: Er übergibt ihm gleich die Taste (R6-W4-108). Beim nächsten
+		# Betreten steht er wieder am Absperrband.
+		var ziel := Vector2(C.Max.position.x + 64.0, C.Max.position.y)
+		await k.laufen_zu(ziel if C.Max.is_inside_tree() else k_platz, 90.0)
+		k.schauen_zu(C.Max.position.x)
 
 
 func gegenstand_geier(_obj, iid) -> bool:

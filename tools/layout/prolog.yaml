@@ -33,7 +33,7 @@ wohnzimmer:
   laufbereich: [[0, 357], [0, 320], [400, 314], [410, 284], [550, 282], [560, 300], [635, 300], [635, 357]]
   marker:
     start: [187, 330]              # Max vor dem Sofa (Szene 1)
-    von_treppenhaus: [590, 310]    # durch die Tür rechts
+    von_treppenhaus: [570, 312]    # durch die Tür rechts
   hotspots:
     sofa: {rect: [40, 167, 198, 145], gehe: [150, 330]}
     leerer_platz_auf_dem_couchtisch: {rect: [340, 238, 34, 14], gehe: [360, 318]}
@@ -102,7 +102,9 @@ dachboden:
   hintergrund: res://grafik/hintergruende/w0_bg_dachboden_v03.png
   effekte:                         # Finale (PF-B18, PF-B19, tools/grafik_finale/effekte.py)
     - {art: bild, bild: res://grafik/ambiente/finale_glimmen.png, bilder: 4, pos: [486, 257], fps: 4, wenn: FI_HEIMKEHR, sonst: "FI_ZELLE_IM_MAUL|F1c"}   # Zündkapsel glimmt unter dem Ohrensessel
-    - {art: bild, bild: res://grafik/ambiente/finale_lukenlampe.png, bilder: 2, pos: [507, 290], fps: 2, wenn: FI_HEIMKEHR, sonst: F1d}   # PF-G11: Lampe am Lukenriegel blinkt, bis die Maschine steht
+    - {art: bild, bild: res://grafik/ambiente/finale_lukenlampe.png, bilder: 2, pos: [507, 290], fps: 2, wenn: FI_RIEGEL, sonst: F1d}   # PF-G11: Lampe am Lukenriegel blinkt, bis die Maschine steht
+    - {art: bild, bild: res://grafik/ambiente/finale_luke_frei.png, pos: [495, 335], baseline: 1, wenn: FI_HEIMKEHR, sonst: "FI_RIEGEL|F1d"}   # R6-FI-21: der Riegel fährt erst mit FI_DACH_NAR_0240 zu (tools/grafik_finale/luke_ohne_riegel.py)
+    - {art: bild, bild: res://grafik/ambiente/finale_luke_frei_2.png, pos: [495, 335], baseline: 1, wenn: F1d}   # und mit FI_AUFL_NAR_0010 zurück
     - {art: bild, bild: res://grafik/ambiente/finale_dampf.png, bilder: 4, pos: [366, 72], fps: 5, wenn: FI_HEIMKEHR, sonst: F1d}   # PF-B09: Dampf aus dem Schlot, solange die Maschine läuft (effekte.py dampf)
     - {art: bild, bild: res://grafik/ambiente/finale_loeffel_tuer.png, pos: [324, 243], wenn: F1b, sonst: "W3_FREUND_0815|F1d"}   # PF-G13: Kochlöffel klemmt im Spalt der Ofentür (tools/grafik_finale/loeffel.py)
     - {art: bild, bild: res://grafik/ambiente/finale_loeffel_boden.png, pos: [340, 279], wenn: F1d, sonst: W3_FREUND_0815}   # PF-G13: fällt bei der Auflösung heraus und klebt am Boden (FI_AUFL_NAR_0030)

@@ -435,6 +435,11 @@ func hat_stimme(schluessel: String) -> bool:
 	return stimme_zu(schluessel) != null
 
 
+## Laufende Aufnahme abbrechen (Text über einem Bild weggeklickt, Spiel.sagen_ueber_bild).
+func stimme_aus() -> void:
+	_stimme.stop()
+
+
 ## Wartet, bis die laufende Aufnahme zu Ende ist (Sprechblase ohne Text bei „Untertitel aus“).
 ## Ein Klick, „Text weiter“ oder das Überspringen der Szene beendet die Zeile vorher.
 func stimme_abwarten() -> void:

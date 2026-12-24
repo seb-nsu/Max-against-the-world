@@ -38,16 +38,18 @@ func _durchlauf() -> void:
 	var Z = _zustand()
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
-	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
+	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0090"), 10.0)
 	_pruefe(
-		_gesagt("W4_TEST_MAX_0010") and _gesagt("W4_TEST_PIX_0140"),
-		"Ankunft im Testbild (0010–0140)"
+		_gesagt("W4_TEST_MAX_0010") and not _gesagt("W4_TEST_MAX_0092"),
+		"Ankunft im Testbild (0010–0090), Auftrag erst auf Nachfrage"
 	)
 	_pruefe(Z.ist("W4_WECHSEL_FREI"), "Figurenwechsel frei")
 
 	# R1: Max sieht keine Ordnung, Pixel sortiert von hell nach dunkel
 	await _hotspot("balken").on_click()
 	_pruefe(not Z.geloest("R1"), "Balken als Max: noch nicht gelöst")
+	_pruefe(_gesagt("W4_TEST_PIX_0140"), "Flimmers Auftrag kommt vor den Balken (0092–0140)")
+	await _hotspot("balken").on_click()
 	_pruefe(S.figur_wechseln(false), "Wechsel zu Pixel")
 	S.vorgabe_auswahl = [1]
 	await _hotspot("balken").on_click()
@@ -56,6 +58,9 @@ func _durchlauf() -> void:
 	await _hotspot("balken").on_click()
 	_pruefe(Z.geloest("R1"), "R1 gelöst")
 	await _warte_auf_raum("gluecksrad")
+	await _warte_bis(func(): return _gesagt("W4_GLUE_GER_0045"), 10.0)
+	_pruefe(not _gesagt("W4_GLUE_GER_0050"), "Gerd begrüßt, das Quiz wartet auf Max")
+	await S.regel("benutzen", root.get_node("C").get_character("GerdGlueck"))
 	await _warte_bis(func(): return Z.geloest("R2"), 15.0)
 	_pruefe(
 		_gesagt("W4_GLUE_GER_0090") and _gesagt("W4_GLUE_MAX_0100"),

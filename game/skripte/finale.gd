@@ -40,7 +40,11 @@ const WOHN_PLAETZE := {
 const DACH_PLAETZE := {"Zeldina": Vector2(425, 312), "Modell0815": Vector2(178, 322)}
 const MAX_KANALWAHL := Vector2(335, 316)
 const OPA_KANALWAHL := Vector2(520, 332)
+const MAX_OMA := Vector2(272, 336)  # wenn Oma durch die Luke kommt: alle links davon, die Öffnung ist frei
+const OPA_OMA := Vector2(350, 318)
 const ZELDINA_GESPRAECH := Vector2(322, 322)  # rechts neben Oma: zwischen den vieren ist kein Platz für Max
+const LADENTUER := Vector2(323, 262)  # Schwelle der offenen Tür (w0_bg_supermarkt_v01)
+const MAX_FERNSEHER := Vector2(536, 312)  # rechts neben dem Zapp-O-Mat, auf dem Weg zur Tür
 const MAX_MUTTER := Vector2(496, 324)  # hinter ihm kommt die Mutter herein
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
@@ -73,6 +77,7 @@ const HEIMKEHR_NACH := [
 	"FI_DACH_NAR_0210",
 	"FI_DACH_OMA_0220",
 	"FI_DACH_OPA_0230",
+	"@riegel",
 	"FI_DACH_NAR_0240",
 	"FI_DACH_OPA_0250",
 	"FI_DACH_MAX_0260",
@@ -158,21 +163,31 @@ const AUFLOESUNG_DINGE := [
 	["FI_AUFL_MAX_0150", "FI_AUFL_OPA_0160"]
 ]
 const AUFLOESUNG_FERNBEDIENUNG := ["FI_AUFL_MAX_0170", "FI_AUFL_OPA_0180"]
-const AUFLOESUNG := [
+## Das Geständnis: Anfang, dann zwei Fragen in beliebiger Reihenfolge, zuletzt der Grund (R6-FI-11: vorher lief es
+## 222 Sekunden ohne eine Eingabe). Die Texte sind unverändert, nur geteilt.
+const GESTAENDNIS := [
 	"FI_AUFL_NAR_0190",
 	"FI_AUFL_MAX_0200",
 	"FI_AUFL_OPA_0210",
-	"FI_AUFL_MAX_0220",
-	"FI_AUFL_OPA_0230",
-	"FI_AUFL_PIX_0240",
-	"FI_AUFL_MAX_0250",
-	"FI_AUFL_PIX_0260",
-	"FI_AUFL_MAX_0270",
-	"FI_AUFL_OPA_0280",
-	"FI_AUFL_OPA_0290",
-	"FI_AUFL_MAX_0295",  # Prüffund 91
-	"FI_AUFL_MAX_0300",
-	"FI_AUFL_PIX_0310",
+]
+const GESTAENDNIS_FRAGEN := [
+	[
+		"FI_AUFL_MAX_0220",
+		"FI_AUFL_OPA_0230",
+		"FI_AUFL_PIX_0240",
+		"FI_AUFL_MAX_0250",
+		"FI_AUFL_PIX_0260",
+	],
+	[
+		"FI_AUFL_MAX_0270",
+		"FI_AUFL_OPA_0280",
+		"FI_AUFL_OPA_0290",
+		"FI_AUFL_MAX_0295",  # Prüffund 91
+		"FI_AUFL_MAX_0300",
+		"FI_AUFL_PIX_0310",
+	]
+]
+const GESTAENDNIS_GRUND := [
 	"FI_AUFL_MAX_0320",
 	"FI_AUFL_OPA_0330",
 	"FI_AUFL_MAX_0340",
@@ -182,7 +197,8 @@ const AUFLOESUNG := [
 	"FI_AUFL_MAX_0372",
 	"FI_AUFL_OPA_0374",
 	"FI_AUFL_MAX_0376",
-	"FI_AUFL_PIX_0380"
+	"FI_AUFL_PIX_0380",
+	"FI_AUFL_NAR_0385"
 ]
 
 const FINALE_OBJEKTE := ["maschine", "ofentuer", "druckmesser", "fassungen", "empfaenger"]
@@ -239,6 +255,12 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 	var iid = _id(item) if item is Object else item
 	if Zustand.ist("FI_UEBERGABE_OFFEN"):
 		return await _uebergabe(art, oid, iid)
+	if Zustand.ist("FI_OMA_KLOPFT") and _raum_id() == "dachboden":
+		return await _oma_klopft(art, oid)
+	if _kuchen_offen() and art in ["ansehen", "benutzen"]:
+		if oid == "kuchen" or (art == "benutzen" and oid in ["oma", "opa"]):
+			await _kuchen_szene()
+			return true
 	if art == "kombinieren":
 		for m in ["kombi_%s_%s" % [oid, iid], "kombi_%s_%s" % [iid, oid]]:
 			if has_method(m):
@@ -301,6 +323,10 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 ## Geschriebene Hinweise für Teilschritte ohne eigene Pixel-Zeile (R6-FI-19): die Zelle in Pixels Maul, beide
 ## Teile im Inventar, und nach der roten Taste das Fest statt „Die Luke geht gleich auf“.
 func _hinweis_liegt(schritt: String) -> Variant:
+	if Zustand.ist("FI_OMA_KLOPFT") and _raum_id() == "dachboden":
+		return {text = "UI_FI_HINWEIS_LUKE", objekt = "bodenluke"}
+	if _kuchen_offen():
+		return {text = "UI_FI_HINWEIS_KUCHEN", objekt = "kuchen"}
 	if _g("F1d"):
 		return (
 			{text = "UI_FI_HINWEIS_FEIER", objekt = "oma"} if _raum_id() == "wohnzimmer" else null
@@ -509,6 +535,9 @@ func nach_uebergang_dachboden(_raum, _x) -> bool:
 
 
 func nach_laden_dachboden(_raum, _x) -> bool:
+	# Stände von vor R6-FI-21 kennen den Schalter für den Riegel nicht
+	if Zustand.ist("FI_HEIMKEHR") and not Zustand.ist("FI_UEBERGABE_OFFEN"):
+		_riegel_zu()
 	return await _aufloesung_nachholen()
 
 
@@ -516,7 +545,7 @@ func nach_laden_dachboden(_raum, _x) -> bool:
 ## Die Maschine läuft, aber Max war noch nicht unten. Dann beginnt die Auflösung von vorn, sonst fehlten
 ## Opas Geständnis und Omas Auftritt (Review 23.12., R6-FI-04).
 func _aufloesung_nachholen() -> bool:
-	if not _g("F1d") or Zustand.ist("FI_WOHN_ANKUNFT"):
+	if not _g("F1d") or Zustand.ist("FI_WOHN_ANKUNFT") or Zustand.ist("FI_OMA_KLOPFT"):
 		return false
 	await _aufloesung()
 	return true
@@ -540,11 +569,18 @@ func _heimkehr_nach() -> void:
 	Zustand.setze("FI_UEBERGABE_OFFEN", false)
 	var schritte := []
 	for z in HEIMKEHR_NACH:
-		schritte.append(_fernbedienung_abgeben if z == "@fernbedienung" else z)
+		schritte.append({"@fernbedienung": _fernbedienung_abgeben, "@riegel": _riegel_zu}.get(z, z))
 	await _szene(schritte)
 	await _fernbedienung_abgeben()  # falls übersprungen
+	_riegel_zu()
 	await _opa_ruft()
 	Spielstand.autospeichern()
+
+
+## „Ein eiserner Riegel fährt über die Bodenluke“ (FI_DACH_NAR_0240): Bis dahin verdeckt ihn das Deckbild
+## finale_luke_frei, die Lampe blinkt erst jetzt (R6-FI-21).
+func _riegel_zu() -> void:
+	Zustand.setze("FI_RIEGEL")
 
 
 ## Max gibt Opa die Goldene Fernbedienung; Opa schiebt die Zelle hinein (Zündkapsel).
@@ -1056,7 +1092,6 @@ func gegenstand_opa(_obj, iid) -> bool:
 func _aufloesung() -> void:
 	await _abgeben("goldene_fernbedienung")  # liegt danach wieder auf dem Couchtisch (R6-FI-20)
 	var robo := Zustand.ist("W3_FREUND_0815")
-	var kekse := _hat("omas_kekse") or Zustand.ist("FI_KEKSE_DABEI")
 	var vor := ["FI_AUFL_NAR_0010", "FI_AUFL_HAU_0020" if robo else "FI_AUFL_NAR_0030"]
 	vor.append_array(AUFLOESUNG_VOR)
 	await _szene(vor)
@@ -1066,19 +1101,55 @@ func _aufloesung() -> void:
 		await _szene(offen.pop_at(w))
 	await _auswahl_fest([AUFLOESUNG_FERNBEDIENUNG[0]])
 	await _szene(AUFLOESUNG_FERNBEDIENUNG)
-	var z: Array = AUFLOESUNG.duplicate()
-	z.append_array(
-		[
-			"FI_AUFL_NAR_0390",
-			_oma_durch_luke,
-			"FI_AUFL_OMA_0400",
-			"FI_AUFL_OPA_0410",
-			"FI_AUFL_OMA_0420",
-			"FI_AUFL_OMA_0430",
-			"FI_AUFL_ZEL_0440",
-			"FI_AUFL_OMA_0450"
-		]
-	)
+	await _szene(GESTAENDNIS)
+	var fragen: Array = GESTAENDNIS_FRAGEN.duplicate()
+	while not fragen.is_empty():
+		var f := await _auswahl_fest(fragen.map(func(d): return d[0]))
+		await _szene(fragen.pop_at(f))
+	await _auswahl_fest([GESTAENDNIS_GRUND[0]])
+	var grund: Array = GESTAENDNIS_GRUND.duplicate()
+	grund.insert(grund.size() - 1, _luke_frei)
+	await _szene(grund)
+	Zustand.setze("FI_OMA_KLOPFT")  # der Spieler macht ihr die Luke auf
+	Spielstand.autospeichern()
+
+
+## Opa steht sonst auf der Bodenluke, und Oma käme mitten in ihm hoch.
+func _luke_frei() -> void:
+	await _aufstellen(C.Opa, OPA_OMA)
+	await _aufstellen(C.Max, MAX_OMA)
+	for c in [C.Opa, C.Max]:
+		if c is CQFigur and c.is_inside_tree():
+			c.schauen_zu(OMA_LUKE.x)
+
+
+## Oma steht vor der Luke: Nur die Luke geht weiter, jeder andere Klick im Raum lässt sie noch einmal klopfen.
+## Inventar ansehen bleibt frei.
+func _oma_klopft(art: String, oid: String) -> bool:
+	if oid == "bodenluke" and art in ["ausgang", "benutzen", "ansehen"]:
+		await _oma_kommt()
+		return true
+	if art not in ["benutzen", "ansehen", "gegenstand", "pixel", "ausgang"]:
+		return false
+	await _sag("FI_AUFL_NAR_0387")
+	return true
+
+
+## Zweiter Teil der Auflösung: Oma auf dem Dachboden, dann alle hinunter.
+func _oma_kommt() -> void:
+	var robo := Zustand.ist("W3_FREUND_0815")
+	var kekse := _hat("omas_kekse") or Zustand.ist("FI_KEKSE_DABEI")
+	await _luke_frei()
+	var z := [
+		"FI_AUFL_NAR_0390",
+		_oma_durch_luke,
+		"FI_AUFL_OMA_0400",
+		"FI_AUFL_OPA_0410",
+		"FI_AUFL_OMA_0420",
+		"FI_AUFL_OMA_0430",
+		"FI_AUFL_ZEL_0440",
+		"FI_AUFL_OMA_0450"
+	]
 	if robo:
 		z.append_array(["FI_AUFL_OMA_0460", "FI_AUFL_HAU_0470", "FI_AUFL_OMA_0480"])
 	z.append_array(["FI_AUFL_OMA_0490", "FI_AUFL_MAX_0500"])
@@ -1092,6 +1163,7 @@ func _aufloesung() -> void:
 	await _szene(z)
 	if kekse:
 		await _abgeben("omas_kekse")
+	Zustand.setze("FI_OMA_KLOPFT", false)
 	# Gespeichert wird nach der Ankunftsszene im Wohnzimmer (CQRaum), nicht hier oben (R6-FI-16)
 	Spiel.herkunft_raum = ""
 	await R.goto_room(Bauplan.raum_script_name("wohnzimmer"))
@@ -1115,9 +1187,22 @@ func nach_laden_wohnzimmer(_raum, _x) -> bool:
 
 func _wohnzimmer_ankunft() -> void:
 	Zustand.setze("FI_WOHN_ANKUNFT")
+	await _szene([Spiel.z_erste("NAR", "FI_WOHN_NAR_0010")])
+
+
+## Der Kuchen steht da und ist noch ganz: Der Spieler gibt den Startschuss (R6-FI-11).
+func _kuchen_offen() -> bool:
+	return (
+		_raum_id() == "wohnzimmer"
+		and Zustand.ist("FI_WOHN_ANKUNFT")
+		and not Zustand.ist("FI_KUCHEN_AN")
+	)
+
+
+func _kuchen_szene() -> void:
 	await _szene(
 		[
-			"FI_WOHN_NAR_0010",
+			Spiel.z_rest("NAR", "FI_WOHN_NAR_0010"),
 			_kuchen_anschneiden,
 			"FI_WOHN_OMA_0020",
 			"FI_WOHN_OPA_0030",
@@ -1126,6 +1211,7 @@ func _wohnzimmer_ankunft() -> void:
 			"FI_WOHN_PIX_0060"
 		]
 	)
+	Zustand.setze("FI_KUCHEN_AN")  # falls übersprungen
 
 
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
@@ -1202,6 +1288,7 @@ func _mutter_kommt() -> void:
 		"FI_WOHN_MUT_0270",
 		"FI_WOHN_NAR_0280",
 		"FI_WOHN_OPA_0290",
+		_max_aufrecht,
 		"FI_WOHN_NAR_0300",
 		"FI_WOHN_MAX_0310",
 		_pixel_faellt,
@@ -1301,17 +1388,31 @@ func _luke_bild(name: String, z: int, ecke: Vector2) -> Sprite2D:
 	return sp
 
 
-## Max dreht im Vorbeigehen am Zapp-O-Mat, dann der Supermarkt.
+## Max steht gerade, die Hände aus den Taschen (Prüffunde 371/374, tools/nacharbeit/max_aufrecht.py): ab Opas zweitem
+## Zettel (FI_WOHN_NAR_0300) bis zum Schluss.
+func _max_aufrecht() -> void:
+	var m := C.Max as CQFigur
+	if not is_instance_valid(m) or not m.hat_animation("stand_aufrecht"):
+		return
+	m.idle_animation = "stand_aufrecht"
+	m.talk_animation = "talk_aufrecht"
+	if m.is_inside_tree() and not m.is_moving and not m.is_talking:
+		m.idle()  # nicht abwarten: die nächste Zeile folgt sofort
+
+
+## Max dreht im Vorbeigehen am Zapp-O-Mat, der seit dem Fest im Wohnzimmer steht; dann der Supermarkt.
 func _abspann_szene() -> void:
-	# Toadi meldet sich aus dem Supermarkt (Bildschirm-Einblendung, Kanal 3)
+	# Toadi meldet sich aus dem Supermarkt: Blick auf den Bildschirm (Kanal 3), der Text steht darunter (R6-FI-09)
 	await _szene(
 		[
+			_max_zum_fernseher,
 			"FI_ABSP_NAR_0010",
-			Spiel.senderbild_schritt(["toadi_supermarkt"]),
-			"FI_ABSP_TOA_0020",
+			Spiel.senderbild_schritt(["toadi_supermarkt"], true),
+			Spiel.sagen_ueber_bild.bind("TOA", "FI_ABSP_TOA_0020", {y = 250}),
 			Spiel.senderbild_weg,
 			"FI_ABSP_MAX_0030",
-			"FI_ABSP_PIX_0040"
+			"FI_ABSP_PIX_0040",
+			_max_zur_tuer
 		]
 	)
 	Spiel.senderbild_weg()
@@ -1319,15 +1420,19 @@ func _abspann_szene() -> void:
 	await R.goto_room(Bauplan.raum_script_name("supermarkt"))
 
 
+func _max_zum_fernseher() -> void:
+	await _aufstellen(C.Max, MAX_FERNSEHER)
+	if C.Max is CQFigur:
+		C.Max.schauen_zu(MAX_FERNSEHER.x - 60.0)
+		C.Max.geste("benutzen", false)
+
+
+func _max_zur_tuer() -> void:
+	await _aufstellen(C.Max, MUTTER_TUER)
+
+
 func nach_uebergang_supermarkt(_raum, _x) -> bool:
-	# Prüffunde 371/374: vor dem Supermarkt steht Max gerade, die Hände aus den Taschen
-	# (tools/nacharbeit/max_aufrecht.py); gilt bei jedem Betreten, auch nach dem Laden
-	var m := C.Max as CQFigur
-	if is_instance_valid(m) and m.hat_animation("stand_aufrecht"):
-		m.idle_animation = "stand_aufrecht"
-		m.talk_animation = "talk_aufrecht"
-		if not m.is_moving and not m.is_talking:
-			m.idle()  # nicht abwarten: die Erzählzeile mit dem Türgong folgt sofort
+	_max_aufrecht()  # gilt bei jedem Betreten, auch nach dem Laden
 	if Zustand.ist("FI_SUPERMARKT"):
 		return false
 	Zustand.setze("FI_SUPERMARKT")
@@ -1348,66 +1453,149 @@ func benutzen_automatische_tuer(_obj, _x) -> bool:
 	return true
 
 
-## Abspann-Fotos (tools/grafik_finale/abspann_fotos.py): Sofortbilder über dem Raum, unter der Erzählzeile
-## (Ebene 60). Jedes Foto blendet kurz über das vorige.
-var _foto_ebene: CanvasLayer
+## Der Schluss läuft auf einer eigenen Ebene über dem Raum, unter der Erzählzeile (Ebene 60): zuerst Schwarz, darauf
+## die Abspann-Fotos (tools/grafik_finale/abspann_fotos.py), zuletzt die Tafel „Ende“. Porträts und Pfote liegen
+## darunter.
+var _schluss: CanvasLayer
+const FOTO_SCHRIFT := preload("res://schriften/pixelify-sans.ttf")
+const FOTO_UNTERSCHRIFT := Rect2(32, 317, 576, 34)  # weißer Rand unter dem Bild
 
 
-func _foto(name: String) -> void:
+func _schluss_ebene() -> CanvasLayer:
+	if not is_instance_valid(_schluss):
+		_schluss = CanvasLayer.new()
+		_schluss.layer = 50
+		Spiel.get_tree().root.add_child(_schluss)
+	return _schluss
+
+
+## Blendet den Raum nach Schwarz ab (FI_SUPM_NAR_0090: „Schwarzblende“).
+func _schwarzblende(dauer := 1.2) -> void:
+	if Spiel.testmodus:
+		return
+	var ebene := _schluss_ebene()
+	if ebene.has_node("Schwarz"):
+		return
+	var grund := ColorRect.new()
+	grund.name = "Schwarz"
+	grund.color = Color.BLACK
+	grund.size = Vector2(640, 360)
+	ebene.add_child(grund)
+	ebene.move_child(grund, 0)
+	if E.cutscene_skipped:
+		return
+	grund.modulate.a = 0.0
+	var tw := grund.create_tween()
+	tw.tween_property(grund, "modulate:a", 1.0, dauer)
+	await tw.finished
+
+
+## Max geht durch die offene Tür in den Laden und verschwindet im Licht (R6-FI-07). Läuft neben der Erzählzeile her.
+func _max_geht_hinein() -> void:
+	var m := C.Max as CQFigur
+	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(m) or not m.is_inside_tree():
+		return
+	await m.laufen_zu(LADENTUER, 45.0)
+	if not is_instance_valid(m) or not m.is_inside_tree():
+		return
+	var tw := m.create_tween()
+	tw.tween_property(m, "modulate:a", 0.0, 1.0)
+	await m.laufen_zu(LADENTUER - Vector2(0, 14), 14.0)
+
+
+## Ein Foto über das vorige blenden. Die Unterschrift ist Text aus texte.csv und steht im weißen Rand (R6-FI-10).
+func _foto(name: String, dauer := 0.4) -> void:
 	var pfad := "res://grafik/einblendungen/abspann_foto_%s.png" % name
 	if Spiel.testmodus or E.cutscene_skipped or not ResourceLoader.exists(pfad):
 		return
-	if not is_instance_valid(_foto_ebene):
-		_foto_ebene = CanvasLayer.new()
-		_foto_ebene.layer = 50
-		Spiel.get_tree().root.add_child(_foto_ebene)
-	var bild := TextureRect.new()
-	bild.texture = load(pfad)
-	bild.size = Vector2(640, 360)
-	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bild.modulate.a = 0.0
-	_foto_ebene.add_child(bild)
-	var tw := bild.create_tween()
-	tw.tween_property(bild, "modulate:a", 1.0, 0.4)
+	var foto := TextureRect.new()
+	foto.texture = load(pfad)
+	foto.size = Vector2(640, 360)
+	foto.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	foto.add_child(
+		_schrift("UI_FI_FOTO_" + name.get_slice("_", 0).to_upper(), 16, "3a2e3e", FOTO_UNTERSCHRIFT)
+	)
+	foto.modulate.a = 0.0
+	var ebene := _schluss_ebene()
+	var alte := ebene.get_children().filter(func(k): return k is TextureRect)
+	ebene.add_child(foto)
+	var tw := foto.create_tween()
+	tw.tween_property(foto, "modulate:a", 1.0, dauer)
 	await tw.finished
-	for alt in _foto_ebene.get_children():
-		if alt != bild:
+	for alt in alte:
+		if is_instance_valid(alt):
 			alt.queue_free()
 
 
-## Foto 5 mit aufgeblühten Niesrosen über das stehende Foto blenden (ohne zu warten: läuft unter dem
-## Schlusston). Fehlt das Bild, bleibt Foto 5, wie es ist.
-func _foto_rosen() -> void:
-	var pfad := "res://grafik/einblendungen/abspann_foto_5_rosen.png"
-	if (
-		Spiel.testmodus
-		or E.cutscene_skipped
-		or not is_instance_valid(_foto_ebene)
-		or not ResourceLoader.exists(pfad)
-	):
-		return
-	var bild := TextureRect.new()
-	bild.texture = load(pfad)
-	bild.size = Vector2(640, 360)
-	bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bild.modulate.a = 0.0
-	_foto_ebene.add_child(bild)
-	bild.create_tween().tween_property(bild, "modulate:a", 1.0, 2.5)
+func _schrift(schluessel: String, groesse: int, farbe: String, lage: Rect2) -> Label:
+	var l := Label.new()
+	l.text = tr(schluessel)
+	l.position = lage.position
+	l.size = lage.size
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_font_override("font", FOTO_SCHRIFT)
+	l.add_theme_font_size_override("font_size", groesse)
+	l.add_theme_color_override("font_color", Color(farbe))
+	return l
 
 
+## Letztes Foto ausblenden, Schwarz bleibt stehen.
 func _foto_weg() -> void:
-	if not is_instance_valid(_foto_ebene):
+	if not is_instance_valid(_schluss):
 		return
-	var ebene := _foto_ebene
-	_foto_ebene = null
-	if E.cutscene_skipped:
-		ebene.queue_free()
+	for k in _schluss.get_children():
+		if not k is TextureRect:
+			continue
+		if not E.cutscene_skipped:
+			var tw: Tween = k.create_tween()
+			tw.tween_property(k, "modulate:a", 0.0, 0.8)
+			await tw.finished
+		k.queue_free()
+
+
+## Tafel „Ende“ auf Schwarz, auch wenn der Abspann übersprungen wurde; ein Klick geht weiter.
+func _ende_tafel() -> void:
+	if Spiel.testmodus:
 		return
-	var tw := ebene.create_tween()
-	for b in ebene.get_children():
-		tw.parallel().tween_property(b, "modulate:a", 0.0, 0.5)
+	await _schwarzblende(0.3)
+	var l := _schrift("UI_FI_ENDE", 48, "ead4aa", Rect2(0, 0, 640, 360))
+	l.modulate.a = 0.0
+	_schluss_ebene().add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "modulate:a", 1.0, 0.6)
 	await tw.finished
-	ebene.queue_free()
+	var rest := 3.5
+	var gedrueckt := true  # der Klick, der die letzte Zeile beendet hat, zählt nicht
+	while rest > 0.0:
+		await Spiel.get_tree().process_frame
+		rest -= Spiel.get_process_delta_time()
+		var jetzt := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if jetzt and not gedrueckt:
+			break
+		gedrueckt = jetzt
+	tw = l.create_tween()
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	await tw.finished
+
+
+## Das Lied läuft im Takt von selbst durch: Die acht Zeilen teilen sich die Tonspur nach ihrer Länge auf (R6-FI-06).
+const LIED_ZEILEN := [
+	"FI_ABSP_WAL_0160", "FI_ABSP_WAL_0170", "FI_ABSP_WAL_0180", "FI_ABSP_WAL_0190"
+]
+const LIED_DAUER := 32.6  # lied_waldemar.ogg
+const LIED_BLENDEN := 0.4  # Ein- und Ausblenden je Blase (Spiel.text_ueber_bild)
+
+
+func _lied(zeile: String) -> void:
+	var zeichen := 0
+	var blasen := 0
+	for z in LIED_ZEILEN:
+		for b in Spiel.blasen(z):
+			zeichen += tr(b).length()
+			blasen += 1
+	var takt := (LIED_DAUER - blasen * LIED_BLENDEN) / maxf(1.0, zeichen)
+	await Spiel.sagen_ueber_bild("WAL", zeile, {takt = takt})
 
 
 func _abspann() -> void:
@@ -1419,8 +1607,10 @@ func _abspann() -> void:
 	await _szene(
 		[
 			"FI_SUPM_MAX_0080",
+			_bedienung_zeigen.bind(false),  # keine Porträts, keine Sanduhr mehr (R6-FI-07, R6-FI-25)
+			func() -> void: _max_geht_hinein(),  # nicht abwarten
 			"FI_SUPM_NAR_0090",
-			_zeiger_zeigen.bind(false),  # keine Sanduhr über den Fotos (R6-FI-25)
+			_schwarzblende,
 			_foto.bind("1"),
 			"FI_ABSP_NAR_0100",
 			_foto.bind("2"),
@@ -1433,23 +1623,27 @@ func _abspann() -> void:
 			"FI_ABSP_NAR_0150",
 			# Waldemar singt über Foto 5 (Max' leerer Platz), nicht über Schwarz; auf dem Schlusston gehen
 			# die Niesrosen in Opas Blumenkasten auf (Regie FI_ABSP_WAL_0190, Codex-Tiefenreview 05.12.).
-			"FI_ABSP_WAL_0160",
-			"FI_ABSP_WAL_0170",
-			"FI_ABSP_WAL_0180",
-			_foto_rosen,
-			"FI_ABSP_WAL_0190",
-			_foto_weg,
-			"FI_ABSP_PIX_0200"
+			_lied.bind("FI_ABSP_WAL_0160"),
+			_lied.bind("FI_ABSP_WAL_0170"),
+			_lied.bind("FI_ABSP_WAL_0180"),
+			func() -> void: _foto("5_rosen", 2.5),  # nicht abwarten: läuft unter dem Schlusston
+			_lied.bind("FI_ABSP_WAL_0190"),
+			# Pixels letzter Satz über Foto 5, auf dem er allein auf dem Sofa liegt (docs/raetsel/finale.md)
+			Spiel.sagen_ueber_bild.bind("PIX", "FI_ABSP_PIX_0200"),
+			_foto_weg
 		]
 	)
 	_foto_weg()  # übersprungen: kein Foto bleibt stehen
-	_zeiger_zeigen(true)
+	await _ende_tafel()
+	_bedienung_zeigen(true)
 	Zustand.setze("FI_ENDE_GESEHEN")
 	Spielstand.autospeichern(true)  # sofort: danach startet das Spiel neu
 	Spiel.zum_hauptmenue()
 
 
-func _zeiger_zeigen(an: bool) -> void:
+func _bedienung_zeigen(an: bool) -> void:
+	if is_instance_valid(Spiel.hud):
+		Spiel.hud.visible = an
 	if is_instance_valid(Cursor):
 		Cursor.visible = an
 #endregion
