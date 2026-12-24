@@ -107,6 +107,19 @@ MUENZE_IN = {("faehrmann", "muenze"): {0: (113, 87), 1: (114, 86)}}
 # Werbepause Megafon: in Pose 2 war der Karton größer und ohne Stern. Der Karton aus Pose 1 wird in Pose 2 und alle
 # Zwischenbilder gesetzt, am Daumen ausgerichtet, die Hand bleibt davor.
 KARTON = {("dr_werbepause", "megafon"): {"quelle": 1, "ab": 2, "farbe": (175, 135, 109), "haut": (229, 193, 177)}}
+# Animationsprüfung 24.12. (Stufe B), ohne neue Bilder:
+# Werbepause aufkleber_polieren: die gezeichnete Polierpose ist 214 px hoch (Stand 200). Zeilen aus Rumpf und Beinen
+# (y von..bis) gleichmäßig herausnehmen, bis der Scheitel wieder auf Höhe des Stands liegt.
+HOEHE = {("dr_werbepause", "aufkleber_polieren"): {"oben": 62, "von": 105, "bis": 252}}
+# Dünner Bodenstrich neben den Schuhen (Rest aus der Vorlage): einzeilige Läufe in den untersten Zeilen ohne etwas darüber.
+BODENSTRICH = {("dr_werbepause", "aufkleber_polieren"), ("dr_werbepause", "megafon")}
+# Werbepause megafon: graue Anzugpunkte (die Megafonfarbe) in Pose 1 und den Zwischenbildern wieder hellblau wie in Pose 0.
+GRAU_PUNKTE = {("dr_werbepause", "megafon"): {"grau": (130, 131, 134), "neu": (124, 185, 231), "haut": (229, 193, 177),
+                                             "ab_y": 100}}
+# Empfangsdame kaugummi: Blase mit Umriss zur Wange hin (Bilder 2, 4, 5), Finger am Mund hell statt schwarz verklumpt
+# (5, 9, 10, Kasten x0, y0, x1, y1), Hand in 7 zur Mitte gestaucht (lag 5 px am Zellrand), Schleife beginnt mit dem Stand.
+KAUGUMMI = {"blase": (242, 151, 204), "umriss": (38, 43, 68), "haut": (240, 189, 170), "blase_in": [2, 4, 5],
+            "hand_hell": {5: (76, 36, 87, 53), 9: (73, 35, 86, 53), 10: (75, 33, 88, 52)}, "stauchen": {7: (80, 6)}, "start": 0}
 # Nase und Profil im Stand (Rückmeldung 22.12.: Nase im ersten Bild bzw. in den normalen Bildern nicht zu erkennen).
 # Gilt für jede Zelle der Figur mit demselben Kopf (Stand, Reden, Gestenanfänge), auch verschoben um ein paar Pixel.
 # Fächerwedler: Profil geschlossen, kleiner Nasenhöcker mit Nasenloch (von Hand). Fährmann: Augen-/Nasenpartie aus
@@ -260,6 +273,119 @@ def karton_tauschen(c, quelle, k):
     return sc.krumen_weg(n, 4)
 
 
+def zeilen_raus(c, oben, von, bis):
+    """Zeilen zwischen von und bis gleichmäßig entfernen, bis die oberste Zeile bei oben liegt (Fuß bleibt stehen)."""
+    ys = np.nonzero((c[..., 3] > 0).any(1))[0]
+    k = oben - int(ys.min())
+    if k <= 0:
+        return c
+    weg = set(int(round(v)) for v in np.linspace(von, bis, k + 2)[1:-1])
+    behalten = [y for y in range(c.shape[0]) if y not in weg]
+    n = np.zeros_like(c)
+    n[k:] = c[behalten]
+    return n
+
+
+def bodenstrich_weg(c, zeilen=4):
+    a = c[..., 3] > 0
+    h = c.shape[0]
+    for y in range(h - zeilen, h):
+        frei = ~a[y - 1] & ~a[y - 2]
+        lauf = a[y] & frei
+        x = 0
+        while x < c.shape[1]:
+            if lauf[x]:
+                e = x
+                while e < c.shape[1] and lauf[e]:
+                    e += 1
+                if e - x >= 3:
+                    c[y, x:e] = 0
+                    a[y, x:e] = False
+                x = e
+            else:
+                x += 1
+    return c
+
+
+def grau_punkte(c, g):
+    c = c.copy()
+    m = (c[..., :3] == g["grau"]).all(-1) & (c[..., 3] > 0)
+    lab, n = nd.label(m, structure=np.ones((3, 3), bool))
+    groesse = nd.sum(m, lab, range(1, n + 1))
+    gross = np.isin(lab, [k + 1 for k in range(n) if groesse[k] >= 50])   # das Megafon selbst
+    sperre = nd.binary_dilation(gross, iterations=3) | nd.binary_dilation((c[..., :3] == g["haut"]).all(-1), iterations=2)
+    for k in range(1, n + 1):
+        q = lab == k
+        if groesse[k - 1] < 50 and np.nonzero(q)[0].mean() >= g["ab_y"] and not (q & sperre).any():
+            c[q, :3] = g["neu"]
+    return c
+
+
+def blase_umriss(c, k):
+    c = c.copy()
+    blase = (c[..., :3] == k["blase"]).all(-1) & (c[..., 3] > 0)
+    haut = (c[..., :3] == k["haut"]).all(-1) & (c[..., 3] > 0)
+    rand = blase & nd.binary_dilation(haut, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
+    c[rand] = k["umriss"] + (255,)
+    return c
+
+
+def hand_hell(c, kasten, haut):
+    c = c.copy()
+    x0, y0, x1, y1 = kasten
+    r = c[y0:y1, x0:x1]
+    a = c[..., 3] > 0
+    dunkel = (r[..., :3].astype(int).sum(-1) < 90) & (r[..., 3] > 0)
+    neu = r.copy()
+    for y, x in zip(*np.nonzero(dunkel)):
+        Y, X = y + y0, x + x0
+        if not a[Y - 1:Y + 2, X - 1:X + 2].all():
+            continue   # Umriss zum Hintergrund bleibt
+        um = c[Y - 1:Y + 2, X - 1:X + 2, :3].reshape(-1, 3)
+        if sum((p == haut).all() for p in um) >= 2:
+            neu[y, x, :3] = haut
+    c[y0:y1, x0:x1] = neu
+    return c
+
+
+def stauchen(c, x0, um):
+    """Spalten ab x0 bis zum Rand gleichmäßig auf (Breite - um) zusammenschieben."""
+    w = c.shape[1]
+    n = c.copy()
+    n[:, x0:] = 0
+    ziel = w - um
+    for x in range(x0, w):
+        z = x0 + int(round((x - x0) * (ziel - 1 - x0) / (w - 1 - x0)))
+        sp = c[:, x]
+        m = sp[:, 3] > 0
+        n[m, z] = sp[m]
+    return n
+
+
+def nacharbeit_b(b, fid, an, a):
+    if (fid, an) in HOEHE:
+        h = HOEHE[(fid, an)]
+        for i in range(a["bilder"]):
+            b.put(an, i, zeilen_raus(b.get(an, i), h["oben"], h["von"], h["bis"]))
+    if (fid, an) in BODENSTRICH:
+        for i in range(a["bilder"]):
+            b.put(an, i, bodenstrich_weg(b.get(an, i).copy()))
+    if (fid, an) in GRAU_PUNKTE:
+        for i in range(1, a["bilder"]):
+            b.put(an, i, grau_punkte(b.get(an, i), GRAU_PUNKTE[(fid, an)]))
+    if (fid, an) == ("empfangsdame", "kaugummi"):
+        k = KAUGUMMI
+        for i in k["blase_in"]:
+            b.put(an, i, blase_umriss(b.get(an, i), k))
+        for i, kasten in k["hand_hell"].items():
+            b.put(an, i, hand_hell(b.get(an, i), kasten, np.array(k["haut"])))
+        for i, (x0, um) in k["stauchen"].items():
+            b.put(an, i, stauchen(b.get(an, i), x0, um))
+        f = a["folge"]
+        j = f.index(k["start"])
+        a["folge"] = f[j:] + f[:j]
+
+
 def bauen(fid, an):
     b = Bogen(fid)
     a = b.anim(an)
@@ -312,6 +438,7 @@ def bauen(fid, an):
         folge += [p] * halt
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
+    nacharbeit_b(b, fid, an, a)
     if (fid, an) in KARTON:
         k = KARTON[(fid, an)]
         quelle = b.get(an, k["quelle"])
