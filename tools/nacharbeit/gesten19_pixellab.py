@@ -184,6 +184,8 @@ def neue_pose(name):
 
 
 POSE_FIX = {
+    ("weinender_mann", "weinen", 0): lambda c, posen: staebchen(c, -1, -1),
+    ("weinender_mann", "weinen", 1): lambda c, posen: staebchen(c, 0, -1),
     ("touristin", "faecheln_mustern", 2): neue_pose("brille"),
     ("touristin", "faecheln_mustern", 3): neue_pose("mustern"),
     ("touristin", "amphore", 1): neue_pose("mustern"),   # (fid, anim, Pose): Nacharbeit an der gezeichneten Pose vor dem Einbau
@@ -191,6 +193,9 @@ POSE_FIX = {
     ("zappmann", "publikum", 1): lambda c, posen: haar_aus(c, posen[0]),
     ("zappmann", "monitorwand", 1): lambda c, posen: haar_aus(c, posen[0]),
 }
+
+
+FOLGE_OHNE = {("zauberbesen", "fegen"): {1}}   # Pose 1 (Vorderansicht, Arme hoch) wirkt wie eine andere Figur
 
 
 def lose_punkte_weg(c, bis=4):
@@ -243,6 +248,55 @@ def hutkrempe(c):
     """Bild 6: Sprenkel unter der Hutkrempe weg (R6-PR-310)."""
     c = c.copy()
     c[40:43, 23:27] = 0
+    return c
+
+
+STAEBCHEN = [(90, 62, 0), (91, 62, 0), (93, 62, 0), (94, 62, 0), (90, 63, 0), (91, 63, 0), (93, 63, 0), (94, 63, 0),
+             (90, 64, 0), (91, 64, 0), (93, 64, 1), (94, 64, 0), (90, 65, 0), (91, 65, 0), (93, 65, 1), (94, 65, 0),
+             (90, 66, 0), (91, 66, 0), (93, 66, 1), (90, 67, 0), (91, 67, 0), (93, 67, 1), (90, 68, 1), (91, 68, 1),
+             (93, 68, 1), (91, 69, 1), (93, 69, 2), (94, 69, 1), (93, 70, 2), (93, 71, 2)]
+STAEBCHEN_FARBEN = [(38, 43, 68), (23, 10, 17), (5, 2, 5)]
+
+
+def staebchen(c, dy=-1, dx=-1):
+    """Essstäbchen stehen in der Schale (wie im Übergang von Pose 2 nach 0), damit sie nicht aus dem Nichts
+    erscheinen (Animationsprüfung 24.12.). Lage aus dem PixelLab-Bild, auf die Schale der Pose verschoben."""
+    c = c.copy()
+    for x, y, f in STAEBCHEN:
+        c[y + dy, x + dx] = (*STAEBCHEN_FARBEN[f], 255)
+    return c
+
+
+def weiss_weg(c, bis_x=127):
+    """Weiße Fläche am linken Ärmchen des Stands (Animationsprüfung 24.12.) mit den Nachbarfarben füllen;
+    das Augenweiß rechts davon bleibt."""
+    c = c.copy()
+    m = (c[:, :, 3] > 0) & (c[:, :, :3].min(2) > 170)
+    m[:, bis_x:] = False
+    while m.any():
+        neu = m.copy()
+        for y, x in zip(*np.nonzero(m)):
+            nb = [tuple(c[y + dy, x + dx, :3]) for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1))
+                  if c[y + dy, x + dx, 3] and not m[y + dy, x + dx] and tuple(c[y + dy, x + dx, :3]) != (38, 43, 68)]
+            if nb:
+                c[y, x, :3] = max(set(nb), key=nb.count)
+                neu[y, x] = False
+        if (neu == m).all():
+            break
+        m = neu
+    return c
+
+
+def hose(c, p0, ab=115):
+    """Hose in der Farbe der Posen 0, 1, 3 (Pose 2 und PixelLab malen sie violettgrau). Maske aus Pose 0,
+    die Beine bewegen sich beim Weinen nicht."""
+    c = c.copy()
+    m = np.zeros(c.shape[:2], bool)
+    m[ab:] = (((p0[ab:, :, :3] == (67, 71, 72)).all(2) | (p0[ab:, :, :3] == (10, 6, 10)).all(2))
+              & (p0[ab:, :, 3] > 0))
+    m = ndimage.binary_dilation(m, iterations=2)
+    for alt, neu in (((82, 78, 84), (67, 71, 72)), ((23, 10, 17), (10, 6, 10))):
+        c[m & (c[:, :, :3] == alt).all(2) & (c[:, :, 3] > 0), :3] = neu
     return c
 
 
@@ -558,8 +612,20 @@ def bauen(fid, an):
         folge += t
         halt = n if n <= 2 else max(2, n - len(t))
         folge += [p] * halt
+    folge = [k for k in folge if k not in FOLGE_OHNE.get((fid, an), ())]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
+    if (fid, an) == ("weinender_mann", "weinen"):
+        p0 = b.get(an, 0)
+        for i in range(a["bilder"]):
+            b.put(an, i, hose(b.get(an, i), p0))
+        for st_an, n_st in (("idle", 2), ("talk", 3)):   # Stand und Reden: Stäbchen auch dort in der Schale
+            for i in range(n_st):
+                b.put(st_an, i, staebchen(b.get(st_an, i)))
+    if fid == "zauberbesen" and an == "fegen":   # Stand, Reden, Gehen tragen dieselbe weiße Fläche
+        for st_an, n_st in (("idle", 4), ("talk", 4), ("walk", 4)):
+            for i in range(n_st):
+                b.put(st_an, i, weiss_weg(b.get(st_an, i)))
     if (fid, an) in NACHHER:
         for i in range(a["bilder"]):
             b.put(an, i, NACHHER[(fid, an)](b.get(an, i), i, a["bilder"] - 1))
