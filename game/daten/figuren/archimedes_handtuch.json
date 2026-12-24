@@ -11,7 +11,7 @@
    "schleife": true
   },
   "talk": {
-   "von": 24,
+   "von": 4,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -38,15 +38,8 @@
     1
    ]
   },
-  "heureka": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 70,
-   "schleife": true,
-   "schritt_px": 136
-  },
   "heureka_posen": {
-   "von": 16,
+   "von": 10,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -82,16 +75,23 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 14,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 4,
+   "von": 18,
    "bilder": 4,
    "ms": 150,
    "schleife": true
+  },
+  "heureka": {
+   "von": 22,
+   "bilder": 8,
+   "ms": 70,
+   "schleife": true,
+   "schritt_px": 224
   }
  }
 }

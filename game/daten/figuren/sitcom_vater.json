@@ -83,43 +83,27 @@
     3
    ]
   },
-  "dose_streicheln": {
-   "von": 20,
-   "bilder": 2,
-   "ms": 140,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
   "walk": {
-   "von": 22,
+   "von": 20,
    "bilder": 12,
    "ms": 73,
    "schleife": true,
    "schritt_px": 48
   },
   "ruhe_gemalt": {
-   "von": 34,
+   "von": 32,
    "bilder": 4,
    "ms": 358,
    "schleife": true
   },
   "reden_pose": {
-   "von": 38,
+   "von": 36,
    "bilder": 4,
    "ms": 154,
    "schleife": true
   },
   "idle_leer": {
-   "von": 42,
+   "von": 40,
    "bilder": 4,
    "ms": 358,
    "schleife": true,
@@ -131,7 +115,7 @@
    ]
   },
   "talk_leer": {
-   "von": 46,
+   "von": 44,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -159,14 +143,14 @@
    ]
   },
   "walk_leer": {
-   "von": 52,
+   "von": 50,
    "bilder": 12,
    "ms": 73,
    "schleife": true,
    "schritt_px": 48
   },
   "dose_umklammern": {
-   "von": 64,
+   "von": 62,
    "bilder": 8,
    "ms": 110,
    "schleife": false,
@@ -182,6 +166,33 @@
     5,
     6,
     7,
+    0
+   ]
+  },
+  "dose_streicheln": {
+   "von": 70,
+   "bilder": 12,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    7,
+    6,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
     0
    ]
   }

@@ -16,7 +16,7 @@
     0
    ]
   },
-  "talk": {
+  "talk_alt": {
    "von": 4,
    "bilder": 4,
    "ms": 141,
@@ -89,8 +89,12 @@
     5,
     5
    ]
+  },
+  "talk": {
+   "von": 19,
+   "bilder": 6,
+   "ms": 130,
+   "schleife": true
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (loewe) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 18
+ }
 }

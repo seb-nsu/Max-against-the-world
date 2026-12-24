@@ -53,7 +53,7 @@
    "bilder": 8,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 160
+   "schritt_px": 16
   }
  }
 }

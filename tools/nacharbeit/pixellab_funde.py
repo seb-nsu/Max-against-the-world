@@ -125,9 +125,19 @@ FUNDE = {
     ],
     "sitcom_vater": [
         ("dose_umklammern", 8, [0, 1, 2, 3, 4, 4, 4, 4, 5, 6, 7, 0], 110, False),  # zwei verschiedene Gesichter
+        ("dose_streicheln", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 6, 7, 8, 9, 10, 11, 0], 130, False),  # zwei Bilder mit verschiedenen Gesichtern, Pantoffel gekappt
     ],
     "klon": [
         ("werfen", 14, [0, 1, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 0, 0], 120, False),  # drei Arme kurz vor Schluss (Sebastian 24.12.); der Becher bleibt in der nahen Hand
+    ],
+    "loewe": [
+        ("talk", 6, [0, 1, 2, 3, 4, 5], 130, True),  # Maul bewegte sich nicht
+    ],
+    "rebellin": [
+        ("karton", 5, [0, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 1, 0], 110, False),  # weicher gezeichnet als der Stand, Haut fleckig
+    ],
+    "archimedes_handtuch": [
+        ("heureka", 8, [0, 1, 2, 3, 4, 5, 6, 7], 70, True),  # Oberkörper starr, hinteres Bein flach braun
     ],
     # Stufe B, lose Teile: neu aus dem Stand (pixminimax, Anfang und Ende = Stand); Bild 0 ist der Stand
     "gerd_glueck": [

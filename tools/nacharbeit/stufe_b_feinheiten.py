@@ -37,6 +37,10 @@ class Blatt:
     def alle(self, anim: str) -> list:
         return [self.z(anim, i) for i in range(self.an[anim]["bilder"])]
 
+    def json_speichern(self) -> None:
+        p = R / f"game/daten/figuren/{self.fig}.json"
+        p.write_text(json.dumps(self.d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     def speichern(self) -> None:
         Image.fromarray(self.im).save(self.png)
         print("ok", self.fig)
@@ -248,10 +252,57 @@ def waldemar(b: Blatt) -> None:
         z[spritz & ~nah, :3] = blau
 
 
+def zappmann(b: Blatt) -> None:
+    """aufstehen: graubraune Farbreste an den Händen → Haut. Bild 28 (Hand nur als Fleck) fällt aus der Folge."""
+    haut, schatten = (232, 177, 146), (194, 133, 105)
+    for i in range(18, 35):
+        z = b.z("aufstehen", i)
+        r, g, bl = rgb(z)
+        da = z[..., 3] > 0
+        haende = N.binary_dilation((r > 215) & (g > 150) & (g < 195) & (bl > 120) & (bl < 170), RUNDUM, iterations=9)
+        haende &= feld(z, 40, 208, 80, 135)
+        grau = da & haende & (abs(r - g) < 26) & (abs(g - bl) < 32) & (r > 105)
+        z[grau, :3] = haut
+        for _ in range(2):
+            r, g, bl = rgb(z)
+            ist = (r > 215) & (g > 150) & (g < 195) & (bl > 120) & (bl < 170)
+            viele = N.convolve(ist.astype(int), np.ones((3, 3), int)) >= 5
+            rest = da & haende & viele & ~ist & (r > 90) & (r > bl + 30)
+            z[rest, :3] = schatten if _ else haut
+    f = b.an["aufstehen"]["folge"]
+    b.an["aufstehen"]["folge"] = [i for i in f if i != 28]
+    b.json_speichern()
+
+
+def schmiede_ziege(b: Blatt) -> None:
+    """gehen: Kopf, Messer und rotes Halsband aus dem Stand (im Gang war das Band blau, die Augen offen)."""
+    st = b.z("idle", 0).copy()
+    r, g, bl = rgb(st)
+    rot = (r > 100) & (r > g + 40) & (st[..., 3] > 0) & feld(st, 100, 122, 30, 64)
+    y0, x0 = np.nonzero(rot)
+    unten = {}
+    for y, x in zip(y0, x0):
+        unten[x] = max(unten.get(x, 0), y)
+    kopf = np.zeros(st.shape[:2], bool)  # alles rechts oberhalb vom Halsband, samt Band und Glocke
+    for x in range(100, st.shape[1]):
+        kopf[:unten.get(x, 63) + 1, x] = True
+    kopf |= feld(st, 112, 126, 50, 63)
+    for z in b.alle("gehen"):
+        a = z[0:34, 98:170].astype(int)
+        _, dx, dy = min(
+            (abs(verschoben(st, dx, dy)[0:34, 98:170].astype(int) - a).mean(), dx, dy)
+            for dy in range(-8, 9) for dx in range(-6, 7)
+        )
+        m = verschoben(kopf, dx, dy)
+        s = verschoben(st, dx, dy)
+        z[m] = s[m]
+
+
 STELLEN = {
     "humbert": humbert, "maklerin": maklerin, "gerd_glueck": gerd_glueck, "pixel": pixel, "fbi_agent": fbi_agent,
     "zombie": lose((("verbeugen", None),), 12), "schmied": lose((("schweiss_abwischen", None),), 8),
     "moderwort": moderwort, "smaugi": smaugi, "waldemar": waldemar,
+    "zappmann": zappmann, "schmiede_ziege": schmiede_ziege,
 }
 
 if __name__ == "__main__":
