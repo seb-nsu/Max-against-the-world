@@ -17,7 +17,7 @@
    "schleife": true
   },
   "kritzeln": {
-   "von": 32,
+   "von": 8,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -48,7 +48,7 @@
    ]
   },
   "talk": {
-   "von": 26,
+   "von": 11,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -76,7 +76,7 @@
    ]
   },
   "schreiben": {
-   "von": 35,
+   "von": 17,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -128,7 +128,7 @@
    ]
   },
   "tafel_glaetten": {
-   "von": 17,
+   "von": 24,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -169,7 +169,7 @@
    ]
   },
   "umsehen": {
-   "von": 20,
+   "von": 27,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -196,15 +196,15 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 22,
+   "von": 29,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 10,
-   "bilder": 3,
-   "ms": 150,
+   "von": 33,
+   "bilder": 9,
+   "ms": 130,
    "schleife": true,
    "folge": [
     0,
@@ -212,11 +212,23 @@
     0,
     1,
     2,
-    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
     2,
     1
    ]
   }
- },
- "spalten": 32
+ }
 }

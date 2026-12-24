@@ -43,6 +43,55 @@ FUNDE = {
         # in zwei Teilen (Stand → Scheibe vor dem Bauch → Wurf), 14–17 die alten Bilder 9–12 (Auslaufen zum Stand).
         ("diskus", 18, list(range(15)) + [14, 15, 16, 17, 17], 100, False),
     ],
+    # Stufe B, Zwischenbilder (pixminimax, je Übergang 4 Bilder, Enden gepinnt; Bilder 1–3 genommen)
+    # B: drei Posen ohne Zwischenbilder
+    "aegypter": [
+        ("reden_pose", 9, [0, 0, 0, 0, 3, 4, 5, 1, 6, 7, 8, 2, 2, 2, 2, 8, 7, 6, 1, 5, 4, 3], 110, True),
+    ],
+    # B: sechs Posen ohne Übergänge, Kelle wechselt die Hand
+    "alwin": [
+        ("kochbuch", 15, [0, 0, 0, 6, 7, 8, 1, 1, 9, 10, 11, 2, 2, 12, 13, 14, 3, 3, 4, 4, 4, 5, 5], 120, True),
+    ],
+    # B: zwei Posen im harten Wechsel
+    "beamter_2": [
+        ("reden_pose", 5, [0, 0, 0, 0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2], 120, True),
+    ],
+    # B: zwei Posen im harten Wechsel
+    "cicero": [
+        ("reden_pose", 5, [0, 0, 0, 0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2], 120, True),
+    ],
+    # B: Sprung vom Stand in die Fächerhaltung
+    "faecherwedler": [
+        ("faecheln", 12, [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 11, 10, 9], 110, True),
+    ],
+    # B: Gerät verschwindet, Brille ohne Übergang
+    "fbi_agent": [
+        ("brille", 9, [0, 0, 6, 7, 8, 1, 3, 4, 5, 2, 2, 2, 2, 2], 120, False),
+    ],
+    # B: Sprung aus dem Lauf in die Redehaltung
+    "hermes": [
+        ("reden_pose_ein", 5, [1, 2, 3, 4, 0], 130, False),
+    ],
+    # B: Handtuch springt von der Schulter
+    "humbert": [
+        ("polieren", 11, [7, 8, 9, 10, 0, 1, 2, 3, 4, 5, 3, 6, 10, 9, 8], 150, True),
+    ],
+    # B: Zwischenbilder 1 und 4 unscharf, ersetzt
+    "philosoph": [
+        ("laterne_putzen", 9, [0, 0, 3, 4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 7, 8, 0, 0, 0], 120, False),
+    ],
+    # B: zwei Bilder ohne Zwischenbild, Stiefel aus Bild 0
+    "super_siegfried": [
+        ("salutieren", 5, [0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2, 0, 0], 120, False),
+    ],
+    # B: drei Posen ohne Übergang
+    "tiro": [
+        ("reden_pose", 9, [0, 0, 0, 3, 4, 5, 1, 1, 6, 7, 8, 2, 2, 2, 8, 7, 6, 1, 5, 4, 3], 130, True),
+    ],
+    # B: Amboss ohne Übergang vom Stand
+    "dr_werbepause": [
+        ("amboss", 5, [0, 2, 3, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 100, False),
+    ],
 }
 
 

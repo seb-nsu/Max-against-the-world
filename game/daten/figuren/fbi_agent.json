@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 24,
+   "von": 4,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "geraet": {
-   "von": 8,
+   "von": 10,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -66,7 +66,7 @@
    ]
   },
   "lesen": {
-   "von": 11,
+   "von": 13,
    "bilder": 3,
    "ms": 140,
    "schleife": false,
@@ -94,7 +94,7 @@
    ]
   },
   "taste_geben": {
-   "von": 30,
+   "von": 16,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -110,27 +110,6 @@
     2,
     3,
     3,
-    0,
-    0
-   ]
-  },
-  "brille": {
-   "von": 17,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
     0,
     0
    ]
@@ -142,12 +121,32 @@
    "schleife": true
   },
   "reden_pose": {
-   "von": 4,
+   "von": 24,
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "brille": {
+   "von": 28,
+   "bilder": 9,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (fbi_agent) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 30
+ }
 }

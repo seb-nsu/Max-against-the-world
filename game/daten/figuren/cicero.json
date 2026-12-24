@@ -204,32 +204,14 @@
    "ms": 320,
    "schleife": true
   },
-  "reden_pose": {
-   "von": 30,
-   "bilder": 2,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
-   ]
-  },
   "redegesten": {
-   "von": 32,
+   "von": 30,
    "bilder": 3,
    "ms": 120,
    "schleife": false
   },
   "rede_hintergrund": {
-   "von": 12,
+   "von": 33,
    "bilder": 23,
    "ms": 115,
    "schleife": true,
@@ -572,6 +554,30 @@
     6,
     7,
     6
+   ]
+  },
+  "reden_pose": {
+   "von": 56,
+   "bilder": 5,
+   "ms": 120,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1
    ]
   }
  }

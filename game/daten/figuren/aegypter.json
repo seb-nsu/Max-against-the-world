@@ -84,7 +84,7 @@
    ]
   },
   "talk": {
-   "von": 23,
+   "von": 14,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -112,7 +112,7 @@
    ]
   },
   "schulterzucken": {
-   "von": 17,
+   "von": 20,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -137,15 +137,15 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 19,
+   "von": 22,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 14,
-   "bilder": 3,
-   "ms": 150,
+   "von": 26,
+   "bilder": 9,
+   "ms": 110,
    "schleife": true,
    "folge": [
     0,
@@ -154,8 +154,20 @@
     0,
     1,
     2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
     2,
     1
    ]
