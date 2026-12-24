@@ -63,7 +63,7 @@ AUS_STAND = {
     ("sitcom_mutter", "lachen"): [(0, 0, 2), (1, 2, 1), (1, 3, 1), (1, 8, 2), (2, 1, 1), (2, 2, 1), (2, 8, 5)],
     ("sitcom_sohn", "arme_verschraenken"): [(0, 0, 2), (1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 8, 5)],
     ("sitcom_sohn", "schulterzucken"): [(0, 0, 2), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 8, 5)],
-    ("sitcom_sohn", "zeigen"): [(0, 0, 1), (1, 2, 1), (1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 7, 1), (1, 8, 4)],
+    ("sitcom_sohn", "zeigen"): [(0, 0, 1), (1, 2, 1), (1, 3, 1), (1, 4, 1), (1, 5, 1), (1, 6, 1), (1, 7, 5)],   # Bild 8: Fingerspitze am Zellrand abgeschnitten, Arm zu lang
 }
 
 ZAEHNE = {   # (fid, anim): PixelLab malt die Zähne im offenen Mund mintgrün (Farbe des Haarbands); kleine mintgrüne
