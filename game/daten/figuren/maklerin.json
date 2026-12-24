@@ -24,7 +24,7 @@
    "schritt_px": 72
   },
   "notieren": {
-   "von": 33,
+   "von": 16,
    "bilder": 4,
    "ms": 140,
    "schleife": true,
@@ -47,7 +47,7 @@
    ]
   },
   "talk": {
-   "von": 27,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -75,13 +75,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 23,
+   "von": 26,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 19,
+   "von": 30,
    "bilder": 4,
    "ms": 110,
    "schleife": true,
@@ -110,28 +110,10 @@
    ]
   },
   "notieren_reden": {
-   "von": 37,
+   "von": 34,
    "bilder": 8,
    "ms": 140,
-   "schleife": true,
-   "folge": [
-    0,
-    4,
-    0,
-    5,
-    1,
-    5,
-    3,
-    7,
-    3,
-    6,
-    2,
-    6,
-    2,
-    6,
-    2
-   ]
+   "schleife": true
   }
- },
- "spalten": 33
+ }
 }

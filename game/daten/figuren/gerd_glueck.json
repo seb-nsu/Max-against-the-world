@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 36,
+   "von": 4,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "reden_arme": {
-   "von": 8,
+   "von": 10,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -66,7 +66,7 @@
    ]
   },
   "rad_drehen": {
-   "von": 11,
+   "von": 13,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -87,7 +87,7 @@
    ]
   },
   "blister": {
-   "von": 14,
+   "von": 16,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -108,7 +108,7 @@
    ]
   },
   "preisschild": {
-   "von": 17,
+   "von": 19,
    "bilder": 3,
    "ms": 130,
    "schleife": false,
@@ -128,41 +128,8 @@
     0
    ]
   },
-  "winken": {
-   "von": 42,
-   "bilder": 18,
-   "ms": 100,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    9,
-    8,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    0
-   ]
-  },
   "laecheln_einfrieren": {
-   "von": 23,
+   "von": 22,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -192,7 +159,7 @@
    ]
   },
   "eigenwerbung": {
-   "von": 26,
+   "von": 25,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -213,7 +180,7 @@
    ]
   },
   "praesentieren": {
-   "von": 29,
+   "von": 28,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -234,18 +201,37 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 32,
+   "von": 31,
    "bilder": 4,
    "ms": 358,
    "schleife": true
   },
   "reden_pose": {
-   "von": 4,
+   "von": 35,
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "winken": {
+   "von": 39,
+   "bilder": 12,
+   "ms": 100,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    0
+   ]
   }
- },
- "quelle": "tools/grafik_w4/gesten_w4.py (gerd_glueck) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 42
+ }
 }

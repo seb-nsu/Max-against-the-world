@@ -115,7 +115,24 @@ FUNDE = {
         ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Hand blaugrau, Unterrock grün
     ],
     "moderwort": [
+        ("niesen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 90, False),  # B: Bild 5 mit drei Händen
         ("nase_putzen", 8, [0, 1, 2, 3, 4, 5, 6, 7], 120, True),  # B: Taschentuch hautgrün
+    ],
+    # Stufe B, lose Teile: neu aus dem Stand (pixminimax, Anfang und Ende = Stand); Bild 0 ist der Stand
+    "gerd_glueck": [
+        ("winken", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0], 100, False),  # B: winkende Hand kam als Klumpen ohne Arm unter der Jacke hervor
+    ],
+    "kommissar": [
+        ("reden_finger", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 120, False),  # B: Zigarre verschwand in Bild 1, Mantel verwaschen
+    ],
+    "schmied": [
+        ("schweiss_abwischen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 110, False),  # B: blaue Flecken auf der Schürze, freie Reste in Bild 4
+    ],
+    "zombie": [
+        ("verbeugen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 100, False),  # B: Lücke im Ellenbogen beim Vorbeugen
+    ],
+    "maklerin": [
+        ("notieren_reden", 8, [0, 1, 2, 3, 4, 5, 6, 7], 140, True),  # B: Klemmbrett fleckig, Haare zerfranst
     ],
 }
 
