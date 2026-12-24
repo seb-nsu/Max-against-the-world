@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 29,
+   "von": 2,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "haende_falten": {
-   "von": 6,
+   "von": 8,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -83,7 +83,7 @@
    ]
   },
   "kehren": {
-   "von": 8,
+   "von": 10,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -121,7 +121,7 @@
    ]
   },
   "ofen": {
-   "von": 13,
+   "von": 15,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -142,7 +142,7 @@
    ]
   },
   "rede_geste": {
-   "von": 16,
+   "von": 18,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -159,7 +159,7 @@
    ]
   },
   "sparschwein": {
-   "von": 35,
+   "von": 20,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -187,52 +187,6 @@
     0
    ]
   },
-  "stirn": {
-   "von": 21,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
-  },
-  "zum_regal": {
-   "von": 24,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
-  },
   "ruhe_gemalt": {
    "von": 27,
    "bilder": 2,
@@ -240,11 +194,52 @@
    "schleife": true
   },
   "reden_pose": {
-   "von": 2,
+   "von": 29,
    "bilder": 4,
    "ms": 140,
    "schleife": true
+  },
+  "stirn": {
+   "von": 33,
+   "bilder": 5,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "zum_regal": {
+   "von": 38,
+   "bilder": 5,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
- },
- "spalten": 35
+ }
 }
