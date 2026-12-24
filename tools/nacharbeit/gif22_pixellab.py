@@ -6,7 +6,7 @@ Pulli auf und ließ die Falten weg, darum stehen hier die gezeichneten Posen an 
 - tasche: Hände in die Bauchtasche (alte Pose 2 mit Schuhen und Farben des Standbilds), wühlen, leere Hand ansehen.
 - sneaker: Posen aus PR 149 (richtiger Pixel auf dem Kopf), Jeans blau wie im Stand, beide Schuhe rot. „landung“ zeigt
   dasselbe Sitzbild, sonst springt die Hosenfarbe beim Übergang. Er zieht den hinteren Schuh aus und denselben an.
-  „landung“ und „aufrappeln“ gehören PR 149; ist er gemergt, übernimmt sneaker dessen Sitzbild.
+  „landung“ und „aufrappeln“ gehören PR 149; Pose 0 ist dessen Sitzbild, nach dem Merge gilt das im Bogen.
 - wenden: Stand, Vorderansicht, gespiegelter Stand, mit echten Schritten dazwischen. Die Vorderansicht hat hängende
   Arme (von Hand gezeichnet), die Hände gehen beim Drehen nicht mehr in die Tasche.
 - werfen: die grüne Bananenschale (Bild aus dem Inventar) statt der gelben Kugel; sie fliegt nach dem Loslassen weg.

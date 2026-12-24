@@ -12,6 +12,7 @@ UMRISS, RAND = (24, 20, 37), (38, 43, 68)
 HAAR, HAUT, WEISS, ROT = (115, 62, 57), (232, 183, 150), (255, 255, 255), (228, 59, 68)
 PULLI, AUFSCHLAG, JEANS = (58, 68, 102), (90, 105, 136), (18, 78, 137)
 TUERKIS = (44, 232, 245)
+OHR, AUGE = (246, 117, 122), (254, 174, 52)   # Pixel
 UMHANG = [(198, 214, 231), (244, 244, 248)]
 GOLD = [(184, 134, 42), (246, 220, 106), (226, 184, 58)]   # Rand, Licht, Fläche der Käsemaske
 ACHT = np.ones((3, 3), bool)
@@ -24,7 +25,14 @@ KOPF = {
                11: (10, 32, 24), 12: (9, 31, 24), 13: (7, 30, 23), 14: (6, 25, 19), 15: (4, 20, 14), 16: (2, 15, 9),
                17: (1, 6, 3), 18: (0, 3, 1)},
 }
-SYMBOL_SICHTBAR = (0, 1, 33, 34, 35, 36, 37)   # sneaker
+SYMBOL_SICHTBAR = (1, 33, 34, 35, 36, 37)   # sneaker
+# sneaker: PixelLab ließ Nase und Mund weg. Bild: Versatz des Kopfs gegen Bild 13, von dort kommt das Gesicht
+GESICHT = {24: (3, 15), 25: (1, 14), 26: (1, 14), 27: (6, -3), 28: (6, -3), 29: (6, -3), 30: (6, -3), 31: (6, -3),
+           32: (6, -3), 33: (3, -2), 34: (-2, 15), 35: (-8, 16), 36: (-15, 15)}
+# sneaker, lose Striche an Katzennase und Schwanz. Bild: Zeilen, Spalten
+STRICHE = {22: (30, 46, 212, 222), 23: (30, 39, 211, 222), 24: (30, 39, 211, 222),
+           26: (80, 90, 146, 154), **dict.fromkeys(range(27, 33), (62, 74, 146, 158)), 33: (66, 75, 146, 156),
+           34: (82, 92, 142, 152), 35: (82, 92, 136, 146), 36: (82, 95, 126, 136)}
 MASKE_VON_VORN = (2, 3, 4, 5)
 # Bild: (hinterer Fuß, vorderer Fuß). „vorn“ = Schuh im Stand, „hinten“ = Abrollfuß aus Bild 15, „frontal“ = Bild 4
 SCHUHE = {
@@ -172,6 +180,29 @@ def ohne_rosa(c):
     return c
 
 
+def gesicht_setzen(c, vorlage, dx, dy):
+    """Gesicht mit Haaren über der Stirn aus der Vorlage; die Naht liegt in einfarbigem Haar und an der Schläfe."""
+    c = c.copy()
+    for y0, y1, x0, x1 in ((68, 96, 170, 202), (96, 101, 170, 195), (101, 105, 177, 195)):
+        c[y0 + dy:y1 + dy, x0 + dx:x1 + dx] = vorlage[y0:y1, x0:x1]
+    return c
+
+
+def striche_weg(c, y0, y1, x0, x1):
+    feld = c[y0:y1, x0:x1]
+    feld[~ist(feld, HAAR)] = 0
+    return c
+
+
+def katze_faerben(c):
+    """Ohr der Katze rosa, Auge gelb: Die Zwischenbilder mischen beides mit dem Hautton."""
+    oben = int(np.nonzero((c[..., 3] > 0).any(1))[0][0])
+    kopf = c[oben:oben + 22]
+    kopf[:11][ist(kopf[:11], HAUT), :3] = OHR
+    kopf[11:][ist(kopf[11:], HAUT, OHR), :3] = AUGE
+    return c
+
+
 def bein(c):
     s = ist(c, AUFSCHLAG, JEANS)
     s &= gross_genug(s, 26)
@@ -225,7 +256,14 @@ def schuhe_setzen(c, hinten, vorn, formen):
 def nachbessern(an, zellen):
     """zellen: fertige Bilder in Zellengröße, Bild 0 ist der Stand."""
     if an == "sneaker":
-        return [ohne_rosa(symbol_tuerkis(c) if i in SYMBOL_SICHTBAR else c) for i, c in enumerate(zellen)]
+        aus = [zellen[0]]   # Sitzbild aus PR 149, bleibt wie es ist
+        for i, c in enumerate(zellen[1:], 1):
+            if i in GESICHT:
+                c = gesicht_setzen(c, zellen[13], *GESICHT[i])
+            if i in STRICHE:
+                c = striche_weg(c, *STRICHE[i])
+            aus.append(katze_faerben(ohne_rosa(symbol_tuerkis(c) if i in SYMBOL_SICHTBAR else c)))
+        return aus
     if an not in KOPF:
         return zellen
     stand = zellen[0]
