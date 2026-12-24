@@ -58,7 +58,7 @@ UMKEHR = {}
 STREIFEN = {}
 HOSE = {}
 KRUMEN = {}
-KONTUR = {("steinmetz", "staub_pusten"), ("steinmetz", "stirn_wischen")}   # Außenkontur geschlossen (Sebastian 22.12.)
+KONTUR = {("steinmetz", "staub_pusten"), ("steinmetz", "stirn_wischen"), ("smaugi", "schniefen")}   # Außenkontur geschlossen (Sebastian 22.12.)
 HAUT = {("stabmacher", "mustern"): ((228, 166, 114), (232, 183, 150))}   # Posen 1/2 hatten orangere Haut als Stand
 # Pose 2 hatte einen größeren Kopf als Stand (Sebastian 22.12.: „Hautfarbe und Größe verändert sich“): Kopf aus Pose 0
 # (Zeilen bis yb, ab Spalte xv) um (dx, dy) versetzt einsetzen; die Zwischenbilder dorthin bekommen ihn anteilig versetzt
@@ -442,7 +442,8 @@ def bogen_farbfix(b, ff, ausser):
     """hals_hautfarben und schuhspitzen auf jede Zelle des Bogens außer den Zwischenbildern der Gesten (ausser)."""
     zellen = set()
     for name, v in b.d["animationen"].items():
-        zellen.update(range(v["von"], v["von"] + v["bilder"]))
+        if name not in FREMD.get(b.fid, ()):
+            zellen.update(range(v["von"], v["von"] + v["bilder"]))
     for k in sorted(zellen - ausser):
         x, y = (k % b.sp) * b.W, (k // b.sp) * b.H
         b.im[y:y + b.H, x:x + b.W] = schuhspitzen(hals_hautfarben(b.im[y:y + b.H, x:x + b.W], ff), ff)
@@ -501,8 +502,29 @@ KOPF_AUS_STAND = {("steinmetz", "staub_pusten"): dict(pose=1, yb=51, x0=40, x1=1
                                                       xschutz=96, yschutz=45, saat=(75, 20))}
 # Tiro umsehen: Pose 1 (Blick zurück) hatte verzogene Augen am Rand; Kopf aus dem Stand gespiegelt (er schaut nach
 # links), um dx versetzt auf den Hals. Rote Sprenkel im Gesicht der Zwischenbilder werden Hautschatten.
+PUSTEMUND = {("steinmetz", "staub_pusten"): dict(kasten=(72, 30, 82, 40), haut=(184, 111, 80), kontur=(24, 20, 37),
+                                                 schatten=(115, 62, 57))}
+# Animationsprüfung 24.12.: Fassungen aus anderen PRs, die dieses Skript nicht verändern darf (Sebastian: Empfehlung
+# des Berichts): Stabmacher-Gang aus PR 153. (Steinmetz meisseln aus PR 167 bekommt nur den grauen Meißel.)
+FREMD = {"stabmacher": {"walk"}}
+# Stabmacher mustern (Fund 24.12.): Löcher im Augenglas (Bild 3 bis 5), loses Fingerstück (Bild 5), Punkt neben dem
+# Haar, Strich quer durch den Spalt unter dem Kinn in den beiden Bildern vor Pose 2 (aus Pose 2 übernehmen)
+LOECHER = {("stabmacher", "mustern"): dict(max_px=40, bis_zeile=35, kruemel=25)}
+KINN = {("stabmacher", "mustern", 0, 2): dict(letzte=2, kasten=(111, 44, 125, 49))}
+# Smaugi schniefen (Fund 24.12.): die gezeichneten Posen 1 und 2 haben innen dunkelblaue statt dunkelrote Linien und
+# cremefarbene statt weiße Tupfen im Kopftuch; Pose 1 dazu Flügel ohne Schatten (aus Pose 0, eine Zeile tiefer) und Horn
+# ohne Braun (Fläche ab Saatpunkt füllen). Zwischenbilder: Außenkontur durchgehend (KONTUR)
+POSEN_FARBE = {("smaugi", "schniefen"): dict(
+    linie_alt=(38, 43, 68), linie=(62, 39, 49), tupfen=[(234, 212, 170), (226, 141, 144)], weiss=(255, 255, 255),
+    rosa=(232, 183, 150),
+    posen={1: dict(tuchkasten=(125, 0, 205, 52), fluegel=((40, 62, 118, 122), 0, 1), horn=((139, 8, 162, 34), (143, 16),
+                                                                                       (210, 98, 104), (175, 98, 80))),
+           2: dict(tuchkasten=(120, 0, 205, 40))})}
 KOPF_GESPIEGELT = {("tiro", "umsehen"): dict(pose=1, yb=39, dx=6, dy=0)}
 SPRENKEL = {("tiro", "umsehen"): dict(bis=42, rot=(162, 38, 51), haut=(194, 133, 105))}
+# Tiro tafel_glaetten (Fund 24.12.): einzelne rote Punkte in den Zwischenbildern; Rot hat der Stand nur am Gürtel
+# (Zeilen 116 bis 125), sonst wird jeder rote Punkt zur häufigsten Farbe seiner Nachbarn
+SPRENKEL_NACHBAR = {("tiro", "tafel_glaetten"): dict(rot=(162, 38, 51), ausser_zeilen=(116, 126))}
 # Meißeln aus PR 167 (P25, 17 Bilder, Zelle 168 x 222): Meißel per Bildvergleich mit Bild 0 verfolgt (Klinge), Kästen
 # in Zellkoordinaten dieses Bogens; gilt nur, wenn meisseln 17 Bilder hat
 MEISSEL_P25 = {
@@ -549,6 +571,21 @@ def versatz(b, fid):
     return best[1], best[2]
 
 
+def pustemund(stand, kasten, haut, kontur, schatten, ox=0, oy=0):
+    """Grinsen im Stand-Kopf durch gespitzte Lippen ersetzen (Fund 24.12.: er grinst beim Pusten). Punkte in
+    Zellkoordinaten vor P18, um (ox, oy) versetzt."""
+    s = stand.copy()
+    x0, y0, x1, y1 = kasten
+    r = s[y0 + oy:y1 + oy, x0 + ox:x1 + ox]
+    r[r[..., 3] > 0, :3] = haut
+    for farbe, punkte in ((kontur, [(82, 34), (83, 34), (84, 35), (84, 36), (82, 37), (83, 37), (81, 33), (81, 35),
+                                    (81, 36)]),
+                          (haut, [(82, 35), (83, 35), (82, 36), (83, 36)]), (schatten, [(78, 37), (79, 38)])):
+        for x, y in punkte:
+            s[y + oy, x + ox] = (*farbe, 255)
+    return s
+
+
 def kopf_aus_stand(c, stand, yb, x0, x1, dx, dy, xc, xschutz, yschutz, saat, **_):
     m = np.zeros(stand.shape[:2], bool)
     m[:yb, x0:x1] = stand[:yb, x0:x1, 3] > 0
@@ -558,6 +595,8 @@ def kopf_aus_stand(c, stand, yb, x0, x1, dx, dy, xc, xschutz, yschutz, saat, **_
     n[:yb + dy, xc:x1 + dx + 2] = 0
     ys, xs = np.nonzero(m)
     n[ys + dy, xs + dx] = stand[ys, xs]
+    for x in np.unique(xs):   # über dem eingesetzten Kopf bleibt nichts vom alten (Rest auf der Mütze, 24.12.)
+        n[:ys[xs == x].min() + dy, x + dx] = 0
     n[yschutz:, xschutz:] = c[yschutz:, xschutz:]
     return n
 
@@ -584,6 +623,70 @@ def verschoben_kw(kw, ox, oy):
     if "saat" in k:
         k["saat"] = (k["saat"][0] + ox, k["saat"][1] + oy)
     return k
+
+
+def posen_farbe(c, p0, linie_alt, linie, tupfen, weiss, rosa, tuchkasten, fluegel=None, horn=None, **_):
+    n = c.copy()
+    op = n[..., 3] > 0
+    rand = op & ndimage.binary_dilation(~op)
+    n[op & ~rand & np.all(n[..., :3] == linie_alt, axis=-1), :3] = linie
+    x0, y0, x1, y1 = tuchkasten
+    r = n[y0:y1, x0:x1]
+    m = (r[..., 3] > 0) & (np.all(r[..., :3] == tupfen[0], axis=-1) | np.all(r[..., :3] == tupfen[1], axis=-1))
+    lab, k = ndimage.label(m, np.ones((3, 3), int))
+    for j in range(1, k + 1):
+        mj = lab == j
+        if mj.sum() <= 14:
+            r[mj & np.all(r[..., :3] == tupfen[0], axis=-1), :3] = weiss
+            r[mj & np.all(r[..., :3] == tupfen[1], axis=-1), :3] = rosa
+    if fluegel:
+        (fx0, fy0, fx1, fy1), dx, dy = fluegel
+        n[fy0:fy1, fx0:fx1] = p0[fy0 - dy:fy1 - dy, fx0 - dx:fx1 - dx]
+    if horn:
+        (hx0, hy0, hx1, hy1), (sx, sy), alt, neu = horn
+        r = n[hy0:hy1, hx0:hx1]
+        flaeche = (r[..., 3] > 0) & np.all(r[..., :3] == alt, axis=-1)
+        if flaeche[sy - hy0, sx - hx0]:   # wiederholbar: beim zweiten Lauf ist die Fläche schon braun
+            lab, _k = ndimage.label(flaeche)
+            r[lab == lab[sy - hy0, sx - hx0], :3] = neu
+    return n
+
+
+def loecher_schliessen(c, max_px, bis_zeile, kruemel):
+    n = c.copy()
+    op = n[..., 3] > 0
+    lab, k = ndimage.label(op, np.ones((3, 3), int))
+    for j in range(1, k + 1):
+        if (lab == j).sum() < kruemel:
+            n[lab == j] = 0
+    op = n[..., 3] > 0
+    loch = ndimage.binary_fill_holes(op) & ~op
+    loch[bis_zeile:] = False
+    lab, k = ndimage.label(loch)
+    for j in range(1, k + 1):
+        mj = lab == j
+        if mj.sum() > max_px:
+            continue
+        ring = ndimage.binary_dilation(mj) & ~mj & op
+        farben, anz = np.unique(n[ring][:, :3], axis=0, return_counts=True)
+        hell = [f for f in farben[np.argsort(-anz)] if int(f.sum()) > 200]
+        f = hell[0] if hell else farben[np.argmax(anz)]
+        n[mj, :3] = f
+        n[mj, 3] = 255
+    return n
+
+
+def sprenkel_nachbar(c, rot, ausser_zeilen, oy=0):
+    n = c.copy()
+    m = (n[..., 3] > 0) & np.all(n[..., :3] == rot, axis=-1)
+    m[ausser_zeilen[0] + oy:ausser_zeilen[1] + oy] = False
+    for y, x in zip(*np.nonzero(m)):
+        r = n[max(0, y - 1):y + 2, max(0, x - 1):x + 2].reshape(-1, 4)
+        r = r[(r[:, 3] > 0) & ~np.all(r[:, :3] == rot, axis=-1)]
+        if len(r):
+            f, k = np.unique(r[:, :3], axis=0, return_counts=True)
+            n[y, x, :3] = f[np.argmax(k)]
+    return n
 
 
 def haut_umfaerben(c, alt, neu):
@@ -618,10 +721,20 @@ def bauen(fid, an):
     if kt:
         posen[kt["pose"]] = kopf_tauschen(posen[kt["pose"]], posen[0], kt["yb"], kt["xv"], kt["dx"], kt["dy"])
     ox, oy = versatz(b, fid)
+    pf = POSEN_FARBE.get((fid, an))
+    if pf:
+        for p, kw in pf["posen"].items():
+            posen[p] = posen_farbe(posen[p], posen[0], **{k: v for k, v in pf.items() if k != "posen"}, **kw)
+    lo = LOECHER.get((fid, an))
+    if lo:
+        posen = [loecher_schliessen(c, **lo) for c in posen]
     ks = KOPF_AUS_STAND.get((fid, an))
+    kopf_q = posen[0]
     if ks:
         ks = verschoben_kw(ks, ox, oy)
-        posen[ks["pose"]] = kopf_aus_stand(posen[ks["pose"]], posen[0], **ks)
+        if (fid, an) in PUSTEMUND:
+            kopf_q = pustemund(posen[0], **PUSTEMUND[(fid, an)], ox=ox, oy=oy)
+        posen[ks["pose"]] = kopf_aus_stand(posen[ks["pose"]], kopf_q, **ks)
     kg = KOPF_GESPIEGELT.get((fid, an))
     if kg:
         kg = verschoben_kw(kg, ox, oy)
@@ -654,7 +767,17 @@ def bauen(fid, an):
                 t = umriss_abstand(c, a0) / max(1, umriss_abstand(c, a0) + umriss_abstand(c, e0))
                 if z == 0:
                     t = 1 - t
-                bilder[k] = kopf_aus_stand(c, posen[0], **dict(ks, dx=round(ks["dx"] * t), dy=round(ks["dy"] * t)))
+                bilder[k] = kopf_aus_stand(c, kopf_q, **dict(ks, dx=round(ks["dx"] * t), dy=round(ks["dy"] * t)))
+        if lo:
+            bilder = [loecher_schliessen(c, **lo) for c in bilder]
+        ki = KINN.get((fid, an, v, z))
+        if ki:
+            x0, y0, x1, y1 = ki["kasten"]
+            for c in bilder[-ki["letzte"]:]:
+                c[y0:y1, x0:x1] = posen[z][y0:y1, x0:x1]
+        sn = SPRENKEL_NACHBAR.get((fid, an))
+        if sn:
+            bilder = [sprenkel_nachbar(c, **sn, oy=oy) for c in bilder]
         sp_ = SPRENKEL.get((fid, an))
         if sp_:
             for c in bilder:
