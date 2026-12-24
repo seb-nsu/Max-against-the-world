@@ -844,8 +844,8 @@ func _dose_zerspringt() -> void:
 ## gezeichnet, danach fliegt sie als eigenes Bild nach oben aus dem Raum; zu W4_SIT_NAR_0580 kommt sie wieder
 ## herunter und zerspringt (CQEffekte.BILDER). Maße: tools/nacharbeit/gifs25_pixellab.py nr_96.
 const DOSE_BILD := "res://grafik/props/w4_huehnerdose.png"
-const DOSE_IN_DER_HAND := Vector2(56.5, -174.5)  # Mitte der Dose im Wurfbild, vom Fußpunkt aus (Blattpixel)
-const DOSE_LOS := 0.48  # sechs Schritte à 80 ms: ab hier sind die Hände im Bogen leer
+const DOSE_IN_DER_HAND := Vector2(49.5, -168.5)  # Mitte der Dose im Wurfbild, vom Fußpunkt aus (Blattpixel)
+const DOSE_LOS := 0.56  # sieben Schritte à 80 ms: ab hier sind die Hände im Bogen leer
 
 
 func _dose_fliegt() -> void:

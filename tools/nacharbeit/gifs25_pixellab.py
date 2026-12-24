@@ -14,14 +14,20 @@ Nachbesserung 23.12.2026 (Fable-Review R6-PR-309, 310, 312): beim Vater statt de
 neue Zwischenbilder (pl25_sitcom_vater_arme_hoch_neu.png), bei Zappmann, Zeldina und Wilma Bildpunkte, Hände, Seil und
 Seilrolle in nachbessern_*.
 
+Nachbesserung 24.12.2026 (Animationsprüfung): der Vater hat in allen Bildern Pupillen, holt zum Wurf mit den Bildern aus
+aufspringen aus, bekommt ein Zwischenbild (_hebt), und die Dose liegt beim Wurf auf den Händen. Dazu Jacke und Hemd
+des Trödel-Experten, Zappmanns Brille und Zeldinas Stabspitze.
+
 Quellen in quellen/stufe_c: pl25_<fid>_<anim>_<teil>.png (PixelLab, Streifen aus 9 Bildern: Anfangspose, dann Bild 1
-bis 8) und gif25_<fid>.png (umgerechnete GIF-Bilder, so breit wie die neue Zelle).
+bis 8; _wurfpose ist die gezeichnete Wurfpose allein) und gif25_<fid>.png (umgerechnete GIF-Bilder,
+so breit wie die neue Zelle).
 Das Skript liest den Arbeitsstand und ist wiederholbar, auch nach einem Merge anderer Änderungen an der Figur.
 Aufruf: python3 tools/nacharbeit/gifs25_pixellab.py [--gifs <Ordner> [Figur …]]   (--gifs rechnet die gif25-Streifen neu)
 Danach: python3 tools/alles_pruefen.py --erzeugen
 """
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -107,9 +113,24 @@ def in_zelle(c, H, heben):
     return n
 
 
-def nr_95():
-    b = Bogen("sitcom_vater")
-    _hoeher(b, 213 - b.H)
+def pupille(c):
+    """Dem vorderen Auge des Vaters (größte helle Insel im Gesicht) eine Pupille am rechten Rand geben."""
+    c = c.copy()
+    oben = np.nonzero((c[..., 3] > 0).any(1))[0][0]
+    hell = (c[..., 3] > 0) & (c[..., :3].min(-1) > 185)
+    kasten = np.zeros(hell.shape, bool)
+    kasten[oben + 14:oben + 30, 70:93] = True
+    lab, _ = ndimage.label(hell & kasten)
+    k = np.bincount(lab[lab > 0]).argmax()
+    ys, xs = np.nonzero(lab == k)
+    y, x = (ys.min() + ys.max()) // 2, xs.max()
+    c[ys.min() + 1:ys.max(), xs.min() + 1:x + 1] = c[ys[0], xs[0]]   # alte Einzelpunkte im Auge weg
+    c[y:y + 2, x - 1:x + 1] = (9, 3, 5, 255)
+    return c
+
+
+def vater_bilder(H, gehoben=True):
+    """Die Bilder von aufspringen; ohne Anheben auch die Ausholbewegung von arme_hoch (nr_96)."""
     teile = {t: streifen(f"sitcom_vater_aufspringen_{t}") for t in ("hocke", "hoch", "landung")}
     stand, hocke, luft = teile["hocke"][0], teile["hoch"][0], teile["landung"][0]   # die gezeichneten Posen
     px = np.concatenate([p[p[..., 3] > 0][:, :3] for p in (stand, hocke, luft)])
@@ -124,7 +145,16 @@ def nr_95():
         c = teile[t][i]
         if i:
             c = gefieder_sauber(umriss_dunkel(sc.krumen_weg(auf_palette(c, pal), 4)))
-        bilder.append(in_zelle(c, b.H, heben))
+        if len(bilder) > 7:   # davor haben die Augen schon Pupillen
+            c = pupille(c)
+        bilder.append(in_zelle(c, H, heben if gehoben else 0))
+    return bilder
+
+
+def nr_95():
+    b = Bogen("sitcom_vater")
+    _hoeher(b, 213 - b.H)
+    bilder = vater_bilder(b.H)
     a = b.anim("aufspringen")
     for i in range(a["bilder"]):   # alte Bilder weg
         b.put("aufspringen", i, np.zeros((b.H, b.W, 4), np.uint8))
@@ -356,8 +386,44 @@ def _helle_krumen(c, x1):
             c[f] = c[iy[f], ix[f]]
 
 
-def nachbessern_halb(bild):
+def nachbessern_troedel(bild):
+    """Wie im Stand und beim Reden: kein weißes Hemd, gemusterte Jacke. Das Ende ist so hoch wie der Stand."""
     aus = {}
+    stand = bild["stand"]
+    jacke = np.array([(115, 83, 68), (121, 89, 73)])
+    muster = stand[88:100, 78:92, :3]
+    muster = np.where((muster == jacke[1]).all(-1)[..., None], jacke[1], jacke[0]).astype(np.uint8)
+    for n in range(1, 28):
+        if n not in bild:
+            continue
+        c = bild[n].copy()
+        ys, xs = np.nonzero(c[..., 3])
+        oben, kopf = ys.min(), xs[ys < ys.min() + 6].mean()
+        lab, zahl = ndimage.label((c[..., 3] > 0) & (c[..., :3].min(-1) > 225), np.ones((3, 3), bool))
+        for k in range(1, zahl + 1):
+            y, x = np.nonzero(lab == k)
+            if not (x.min() >= int(kopf) and y.min() < oben + 22):   # das Auge bleibt weiß
+                c[lab == k, :3] = (240, 190, 166)
+        y, x = np.nonzero((c[..., 3] > 0) & (c[..., :3][:, :, None] == jacke).all(-1).any(-1))
+        c[y, x, :3] = muster[(y - oben) % muster.shape[0], (x - int(kopf)) % muster.shape[1]]
+        zuviel = np.nonzero((stand[..., 3] > 0).any(1))[0][0] - oben
+        if zuviel > 0:
+            c[zuviel:140] = c[:140 - zuviel].copy()
+            c[:zuviel] = 0
+        aus[n] = c
+    return aus
+
+
+def _augen_hinter_brille(c):
+    """Die Augen über dem Brillenrand (gezeichnete Pose "erschrickt") weg, wie in allen anderen Bildern."""
+    c = c.copy()
+    y0 = c.shape[0] - 211
+    c[y0 + 62:y0 + 65, 34:46, :3] = HAUT_ZAPP
+    return c
+
+
+def nachbessern_halb(bild):
+    aus = {"erschrickt": _augen_hinter_brille(bild["erschrickt"])}
     for n in range(2, 27):
         c = bild[n].copy()
         _vordere_hand(c)
@@ -394,7 +460,10 @@ def nachbessern_zeldina(bild):
     c, stand = bild[2].copy(), bild["stand"]
     for y0, y1, x0, x1 in ((95, 133, 112, 121), (95, 107, 112, 132)):
         c[y0:y1, x0:x1] = stand[-c.shape[0]:][y0:y1, x0:x1]
-    return {2: c}
+    stab = in_zelle(bild[15], bild[15].shape[0] + 4, 0)   # die Stabspitze war am Zellrand abgeschnitten
+    for y, x0 in ((3, 146), (2, 145), (1, 145)):
+        stab[y, x0:x0 + 2] = stab[4, 146]
+    return {2: c, 15: stab}
 
 
 def _duenn(m):
@@ -518,7 +587,7 @@ def gif_streifen(name, breite):
     return {n: s[:, i * breite:(i + 1) * breite].copy() for i, n in enumerate(nummern)}
 
 
-def einbauen(name, posen, plan, ms, schritt=None, extra=None):
+def einbauen(name, posen, plan, ms, schritt=None, extra=None, hoehe=0):
     """Animation neu setzen. posen: gezeichnete Bilder, die bleiben (alte Nummer -> Name). plan: Folge aus diesen Namen
     und GIF-Bildnummern. Zweiter Lauf: die behaltenen Posen stehen dann vorn und werden wiederverwendet."""
     fid = name.removesuffix("_haende")
@@ -533,6 +602,9 @@ def einbauen(name, posen, plan, ms, schritt=None, extra=None):
             breiter(b, breite)
         _hoeher(b, H - b.H)
         quer = [b.get(an, alt) for alt in posen]
+    if hoehe > b.H:
+        _hoeher(b, hoehe - b.H)
+        quer = [in_zelle(q, b.H, 0) for q in quer]
     bild = dict(zip(posen.values(), quer))
     bild.update(gif_streifen(name, breite))
     bild.update(extra(bild) if extra else {})
@@ -634,29 +706,82 @@ def _streckt(c, dose, ohne):
     return n
 
 
+ARM = [(56, 79), (62, 74), (81, 73), (108, 70), (108, 62), (147, 58), (147, 84), (126, 92), (110, 102), (102, 101),
+       (101, 96), (75, 107), (57, 101)]   # Ärmel und Hände im Bild "streckt", Zelle 148×231
+
+
+def _hebt(leer, ohne, dose):
+    """Zwischenbild vor "streckt": derselbe Körper, Ärmel kürzer und spaltenweise gesenkt, Hände und Dose starr."""
+    kurz, tief, schulter, hand = 8, 16, 70, 104
+    m = Image.new("L", (leer.shape[1], leer.shape[0]))
+    ImageDraw.Draw(m).polygon(ARM, fill=255)
+    m = (np.asarray(m) > 0) & (leer[..., 3] > 0)
+    arm, rumpf = np.zeros_like(leer), leer.copy()
+    arm[m] = leer[m]
+    weste = np.array(Counter(map(tuple, leer[108:116, 60:95].reshape(-1, 4).tolist())).most_common(1)[0][0], np.uint8)
+    rumpf[m] = 0
+    m[:, 101:] = False
+    m[:75, 90:] = False
+    rumpf[m] = weste
+    m[62:75, 90:104] = True
+    m[:62] = m[84:] = False   # Kinn und Kragen aus dem Wurfbild
+    m[:, :72] = m[75:, 97:] = False
+    rumpf[m] = np.roll(ohne, 7, 1)[m]   # im Wurfbild steht der Kopf sieben Spalten weiter links
+    arm[:, 86:-kurz] = arm[:, 86 + kurz:].copy()
+    arm[:, -kurz:] = 0
+    for x in range(schulter, arm.shape[1]):
+        arm[:, x] = np.roll(arm[:, x], round(tief * min(1, (x - schulter) / (hand - schulter))), 0)
+    y, x = 80 + tief - dose.shape[0], 122 - kurz - dose.shape[1] // 2
+    keks = np.zeros_like(leer)
+    keks[y:y + dose.shape[0], x:x + dose.shape[1]] = dose
+    for bild in (keks, arm):
+        rumpf[bild[..., 3] > 0] = bild[bild[..., 3] > 0]
+    lab, _ = ndimage.label((rumpf[..., 3] > 0) & (rumpf[..., :3].min(-1) > 170))
+    klein = (np.bincount(lab.ravel()) <= 4)[lab] & (lab > 0)
+    klein[:75] = klein[:, :98] = False
+    rumpf[klein, :3] = NACHT   # die Dose blitzt zwischen den Fingern durch
+    return umriss_dunkel(rumpf)
+
+
+DOSE_RUECKEN = (6, -7)   # Zeilen tiefer, Spalten nach rechts: im Wurfbild liegt die Dose auf den Händen auf
+
+
 def nr_96():
     def extra(bild):
+        # die gezeichnete Wurfpose aus der Quelle, im Bogen liegt die Dose schon auf den Händen
+        wurf = np.asarray(Image.open(QUELLEN / "pl25_sitcom_vater_arme_hoch_wurfpose.png").convert("RGBA"))
+        bild["wurf"] = in_zelle(wurf, bild["stand"].shape[0], 0)
         pal = gu.farben_aus([bild["stand"], bild["wurf"], bild["ende"]], 3)
         ohne, dose = huhn_schneiden(bild["wurf"])
         ys, xs = np.nonzero(dose[..., 3])
         Image.fromarray(dose[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(
             R / "game/grafik/props/w4_huehnerdose.png")
         H, W = bild["wurf"].shape[:2]
-        print(f"  Dose: Mitte {(xs.min() + xs.max() + 1) / 2 - W / 2:+.1f}, {(ys.min() + ys.max() + 1) / 2 - H:+.1f} "
+        dy, dx = DOSE_RUECKEN
+        print(f"  Dose: Mitte {(xs.min() + xs.max() + 1) / 2 - W / 2 + dx:+.1f}, "
+              f"{(ys.min() + ys.max() + 1) / 2 - H + dy:+.1f} "
               "vom Fußpunkt")
         neu = np.asarray(Image.open(QUELLEN / "pl25_sitcom_vater_arme_hoch_neu.png").convert("RGBA"))
         zw = {}
         for i, name in enumerate(("oeffnet", "reisst")):
             z = umriss_dunkel(sc.krumen_weg(auf_palette(neu[:, i * 200:(i + 1) * 200], pal.astype(int)), 12))
             zw[name] = in_zelle(z[1:, 26:-26], H, 0)
-        streckt = _streckt(streifen("sitcom_vater_arme_hoch_wurf")[7], dose[ys.min():ys.max() + 1, xs.min():xs.max() + 1],
-                           _ohne_dose(ohne.copy()))
-        streckt = umriss_dunkel(sc.krumen_weg(auf_palette(streckt, pal.astype(int)), 12))
-        return {3: _dose_im_arm(bild[3], bild["stand"], 5), 4: _dose_im_arm(bild[4], bild["stand"], 6),
-                "streckt": in_zelle(streckt[-H:, 26:-26], H, 0), "ohne": _ohne_dose(ohne), **zw}
+        ohne = _ohne_dose(ohne)
+        keks = dose[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        gestreckt = []
+        for d in (keks, np.zeros_like(keks)):
+            z = _streckt(streifen("sitcom_vater_arme_hoch_wurf")[7], d, ohne)
+            z = umriss_dunkel(sc.krumen_weg(auf_palette(z, pal.astype(int)), 12))
+            gestreckt.append(in_zelle(z[-H:, 26:-26], H, 0))
+        wurf = np.roll(dose, DOSE_RUECKEN, (0, 1))
+        wurf[ohne[..., 3] > 0] = ohne[ohne[..., 3] > 0]
+        duckt = vater_bilder(H, gehoben=False)
+        neu = {"streckt": gestreckt[0], "hebt": _hebt(gestreckt[1], ohne, keks), "wurf": wurf, "ohne": ohne, **zw}
+        return {"duckt_1": duckt[2], "duckt_2": duckt[4], "kommt": duckt[9], **{n: pupille(z) for n, z in neu.items()}}
     # Die Dose fliegt ab "ohne" als eigenes Bild weiter (welt_4.gd _dose_fliegt, DOSE_LOS)
     einbauen("sitcom_vater", {0: "stand", 1: "wurf", 3: "ende"},
-             ["stand", 3, 4, 4, "streckt", "wurf", "ohne", "oeffnet", "reisst"] + ["ende"] * 13, 80, extra=extra)
+             ["stand", "duckt_1", "duckt_2", "kommt", "hebt", "streckt", "wurf", "ohne", "oeffnet", "reisst"]
+             + ["ende"] * 13, 80, extra=extra)
 
 
 def alle_gifs():
@@ -666,7 +791,8 @@ def alle_gifs():
     einbauen("steinmetz", {0: "stand"}, ["stand", "stand", 2, 4, 6, 7, 9, 11, 12, 12, 13, 15, 16, 17, 18, 19, 21, 22, 23],
              80)
     einbauen("troedel_experte", {0: "stand"},
-             ["stand", *range(1, 9), 10, 11, *([12, 12, 13, 13, 14, 14, 15, 15, 16, 16]), *range(17, 28), "stand"], 100)
+             ["stand", *range(1, 9), 10, 11, *([12, 12, 13, 13, 14, 14, 15, 15, 16, 16]), *range(17, 28), "stand"], 100,
+             extra=nachbessern_troedel)
     einbauen("wonder_wilma", {0: "stand"},
              ["stand", 0, 2, 3, 4, 5, 6, *range(8, 13), 8, 9, 10, 11, 12, *range(13, 22), 24, 25, 28, "stand"], 80,
              extra=nachbessern_wilma)
@@ -676,7 +802,7 @@ def alle_gifs():
     einbauen("zappmann_haende", {1: "sitzt", 2: "ende"},
              ["sitzt", 1, 2, 3, 4, 5, *range(11, 20)] + ["ende"] * 10, 90, extra=nachbessern_haende)
     einbauen("zeldina", {0: "stand"}, ["stand", "stand", *range(2, 11), *range(15, 22), *[22] * 11], 70,
-             extra=nachbessern_zeldina)
+             extra=nachbessern_zeldina, hoehe=225)
 
 
 if __name__ == "__main__":
