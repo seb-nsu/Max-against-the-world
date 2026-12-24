@@ -160,7 +160,10 @@ def leere_zeilen_weg(b):
 # mit Brille, daher braucht es keine Nacharbeit an den Zwischenbildern mehr.
 # Pose 0 war der Stand mit offenem Mund; der Mund sprang am Anfang und Ende (Animationsprüfung 24.12., Stufe C).
 STAND_ALS_POSE0 = {("cicero", "armreif"), ("cicero", "raeuspern"), ("cicero", "toga_zupfen"), ("archimedes", "gruebeln")}
-POSE_QUELLE = {("beamter_2", "haare_richten", 1): "pl7_beamter_2_haare_richten_pose1.png"}
+POSE_QUELLE = {("beamter_2", "haare_richten", 1): "pl7_beamter_2_haare_richten_pose1.png",
+               # Cicero armreif (Animationsprüfung 24.12.): Augen der Pose per inpaint wie im Stand (Seed 7), Übergang neu
+               # mit pixminimax (Seed 5): er holt den Armreif aus der Toga und schiebt ihn auf, statt dass er auftaucht.
+               ("cicero", "armreif", 1): "pl7_cicero_armreif_pose1.png"}
 
 # Beamter 1, eindoesen (Animationsprüfung 24.12.): Im letzten Bild des Rückwegs stößt der Kopf oben an die Zelle
 # (PixelLab rechnet in der Zellhöhe, die Kuppe fehlt). Die Zelle bleibt 150 hoch wie in PR 148, das Bild fällt weg
