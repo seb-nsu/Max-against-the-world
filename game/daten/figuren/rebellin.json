@@ -45,26 +45,10 @@
    ]
   },
   "essen": {
-   "von": 6,
-   "bilder": 3,
-   "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0,
-    0
-   ]
+   "von": 50,
+   "bilder": 21,
+   "ms": 105,
+   "schleife": true
   },
   "karton": {
    "von": 19,

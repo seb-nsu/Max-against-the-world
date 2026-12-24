@@ -32,7 +32,6 @@ AUGE_FEST = {
     ("melken", 2): (86, 163),
     ("melken", 4): (84, 166),
     ("handy", 1): (37, 203),
-    ("hexenschuss_gehen", 0): (33, 200),
     ("hochhalten", 2): (34, 195),
     ("zeitlupe", 2): (45, 193),
     ("zeitlupe", 5): (42, 191),

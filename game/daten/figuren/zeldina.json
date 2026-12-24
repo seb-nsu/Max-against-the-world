@@ -1,7 +1,7 @@
 {
  "bild": [
   188,
-  207
+  225
  ],
  "animationen": {
   "idle": {
@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 60,
+   "von": 45,
+   "bilder": 12,
+   "ms": 61,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 132
   },
   "kiste_schwert": {
    "von": 16,
@@ -109,28 +109,42 @@
    ]
   },
   "stab_fangen": {
-   "von": 42,
-   "bilder": 3,
-   "ms": 120,
+   "von": 57,
+   "bilder": 18,
+   "ms": 70,
    "schleife": false,
    "folge": [
     0,
-    1,
-    1,
-    1,
-    1,
+    0,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
    ]
   }
- }
+ },
+ "spalten": 45
 }

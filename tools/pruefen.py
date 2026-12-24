@@ -904,6 +904,27 @@ def pruefe_raumszenen():
                            f"Platzhalterfarbe {PLATZHALTER_FARBE})")
 
 
+def pruefe_texturgrenze():
+    """Kein Bild im Spiel über 16384 px je Seite: Größere Texturen lehnt die Grafikkarte ab, die Figur erscheint dann
+    als schwarzer Kasten (Morphäus, 23.12.2026). Abhilfe: Bogen auf mehr Zeilen umbrechen („spalten“)."""
+    game = ROOT / "game"
+    for pfad in sorted((game / "grafik").rglob("*.png")):
+        with pfad.open("rb") as datei:
+            kopf = datei.read(24)
+        breite, hoehe = int.from_bytes(kopf[16:20], "big"), int.from_bytes(kopf[20:24], "big")
+        if max(breite, hoehe) > 16384:
+            F(pfad.relative_to(ROOT).as_posix(), f"{breite}x{hoehe} px, Texturgrenze ist 16384 (mehr Zeilen, „spalten“)")
+        # Zeilenzahl wie cq_figur.gd: aus der letzten benutzten Bildnummer, sonst zeigt das Spiel falsche Ausschnitte
+        daten = game / "daten" / "figuren" / f"{pfad.stem}.json"
+        if pfad.parent.name == "figuren" and daten.exists():
+            d = json.loads(daten.read_text(encoding="utf-8"))
+            gesamt = max(a["von"] + a["bilder"] for a in d["animationen"].values())
+            spalten = int(d.get("spalten", gesamt))
+            soll = (spalten * d["bild"][0], -(-gesamt // spalten) * d["bild"][1])
+            if (breite, hoehe) != soll:
+                F(pfad.relative_to(ROOT).as_posix(), f"{breite}x{hoehe} px, nach der JSON wären es {soll[0]}x{soll[1]}")
+
+
 def main():
     nur_fehler = "--nur-fehler" in sys.argv
     alle = lade_tabellen()
@@ -928,6 +949,7 @@ def main():
     pruefe_code_regeln()
     pruefe_belege()
     pruefe_raumszenen()
+    pruefe_texturgrenze()
     import importlib.util
     spec = importlib.util.spec_from_file_location("diagramme", Path(__file__).with_name("diagramme.py"))
     dia = importlib.util.module_from_spec(spec)

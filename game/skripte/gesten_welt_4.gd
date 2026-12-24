@@ -49,7 +49,8 @@ const ZEILE := {
 	"W4_SIT_KOM_0510": ["KOM", "umsehen", "mit"],  # sieht sich um, Zigarre
 	"W4_SIT_VAT_0520": ["VAT", "aufspringen", "mit"],  # springt auf
 	"W4_SIT_SMU_0530": ["SMU", "lachen", "mit"],  # LAC, Applaus
-	"W4_SIT_KOM_0540": ["KOM", "reden_finger", "mit"],  # Finger erhoben
+	# W4_SIT_KOM_0540 ohne Geste: im Stand ist der Finger schon erhoben,
+	# reden_finger zeigte nur einen Zeichnungswechsel (R6-AN-107)
 	"W4_SIT_SOH_0560": ["SOH", "schulterzucken", "mit"],
 	"W4_SIT_VAT_0570": ["VAT", "arme_hoch", "mit"],  # reißt die Arme hoch, die Dose fliegt
 	# Savanne und Verhör (Rätsel 4)
@@ -68,8 +69,8 @@ const ZEILE := {
 	"W4_SAV_LOE_0130": ["LOE", "augen_rollen", "mit"],
 	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],  # der vordere tuschelt, dann „oh!“
 	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],  # frisch eingecremte Glatze
-	"W4_VERH_HYA_0350": ["HYA", "lachen", "mit"],
-	"W4_VERH_LOE_0370": ["LOE", "sprung_krone", "bleibt"],  # springt, setzt die Krone auf (danach loewe_krone)
+	# W4_VERH_HYA_0350 (lachen, Krone fällt): welt_4.gd (_hyaene_lacht)
+	"W4_VERH_LOE_0370": ["LOE", "bruellen", "mit"],  # im Stehen; davor und danach welt_4.gd (_loewe_kroent_sich)
 	# Friedhof: Rückspulen, die Zombies steigen ins Grab und im Takt wieder heraus
 	"W4_FRIE_MAX_0200": ["ZOM", "ins_grab", "bleibt"],
 	"W4_FRIE_PIX_0220": ["ZOM", "aufstehen", "mit"],  # Pfoten vors Maul, platzt, rollt auf den Rücken, Krone fällt
@@ -80,7 +81,7 @@ const ZEILE := {
 	# Käsemann (Bögen W4-P04 und W4-P04b auf max_kaesemann)
 	"W4_FABR_MAX_0340": ["MAX", "heldenpose", "mit"],  # „Ich bin Käsemann“
 	"W4_WERB_MAX_0180": ["MAX", "erklaeren", "mit"],  # „Die Schale muss schlimmer werden“
-	"W4_WERB_MAX_0190": ["MAX", "werfen", "mit"],  # „Ich werfe.“ (Stinkbombe)
+	# W4_WERB_MAX_0190 „Ich werfe.“: die Geste beginnt erst am Satzende (welt_4.gd, _wurf_vorbereiten)
 	"W4_WERB_MAX_0370": ["MAX", "heldenpose", "mit"],  # die Helden gewinnen
 	"W4_FERN_MAX_0280": ["MAX", "maske_ab", "bleibt"],  # Maske hoch, Umhang auf, dann Kanalwechsel
 	"W4_KELL_GST_0020": ["GST", "erschrecken", "mit"],  # einer erschrickt vor Max
@@ -169,8 +170,8 @@ const WARTEN := {
 	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
 	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
 	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
-	"erzaehler":
-	[{gesten = ["fluestern", "drehbuch_suchen"], raum = "savanne", abstand = [20.0, 40.0]}],
+	# Fable-Review R6-AN-103: drehbuch_suchen nicht als Warte-Geste (das Heft klemmt im Stand schon unter dem Arm)
+	"erzaehler": [{gesten = ["fluestern"], raum = "savanne", abstand = [20.0, 40.0]}],
 	"zombie": [{gesten = ["verbeugen"], raum = "friedhof", abstand = [30.0, 60.0]}],
 	"geist": [{gesten = ["erschrecken"], abstand = [25.0, 45.0]}],
 	# sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt), spielt CQRaum keine Warte-Geste

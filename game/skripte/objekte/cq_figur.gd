@@ -98,6 +98,10 @@ static func redezeit(text: String) -> float:
 	return maxf(REDEN_MINDESTENS, rein.strip_edges().length() / ZEICHEN_JE_SEKUNDE)
 
 
+## Satz, dessen Aufnahme schon zu Ende ist: Endet danach noch eine Geste, bleibt der Mund zu, bis weitergeklickt wird.
+var _ausgeredet := -1
+
+
 func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
 	var aufnahme: AudioStream = Klang.stimme_zu(schluessel) if not schluessel.is_empty() else null
 	if aufnahme != null and aufnahme.get_length() > 0.0:
@@ -105,6 +109,7 @@ func _mund_schliessen(nr: int, sekunden: float, schluessel := "") -> void:
 	await get_tree().create_timer(sekunden).timeout
 	if nr == _satz_nr and is_talking and is_instance_valid(self):
 		_rede_geste_satz = -1
+		_ausgeredet = nr
 		_play_idle()
 
 
@@ -630,6 +635,9 @@ func grafik_laden(variante := "") -> bool:
 		lib.add_animation(name, anim)
 		if a.has("schritt_px"):
 			anim.set_meta("schritt_px", float(a.schritt_px))
+		for angabe: String in ["flug", "mitte_x"]:  # Sprung, siehe _springen_mit_bildern
+			if a.has(angabe):
+				anim.set_meta(angabe, a[angabe])
 	# Nach vorn und nach hinten (gesten-regie.md, Gehvarianten): Popochiu sucht die Richtungsendungen
 	# vor dem Namen ohne Endung, darum braucht es dann auch walk_r und walk_l, sonst liefe die Figur
 	# seitwärts mit walk_d. Vorn und hinten gilt nur bei fast senkrechten Wegen (67,5 bis 112,5 Grad).
@@ -658,6 +666,8 @@ func grafik_laden(variante := "") -> bool:
 				gang.loop_mode = Animation.LOOP_LINEAR
 				lib.add_animation("walk", gang)
 				break
+	var ruhe: Dictionary = anims.get("idle", {})
+	_ruhe_bilder = Vector2i(int(ruhe.get("von", 0)), int(ruhe.get("bilder", 0)))
 	var player: AnimationPlayer = get_node("AnimationPlayer")
 	if player.has_animation_library(""):
 		player.remove_animation_library("")
@@ -671,6 +681,14 @@ func grafik_laden(variante := "") -> bool:
 	_play_idle()
 	_stand_einrichten(id)
 	return true
+
+
+## Erstes Bild und Zahl der Bilder der Ruhe-Schleife im Blatt (für stumme Kopien, CQFigurKopien)
+var _ruhe_bilder := Vector2i.ZERO
+
+
+func ruhe_bilder() -> Vector2i:
+	return _ruhe_bilder
 
 
 func bauplan() -> Dictionary:
@@ -997,10 +1015,14 @@ func _geste_abwarten(nr: int, dauer: float, danach: String, ap: AnimationPlayer)
 func _zur_ruhe() -> void:
 	if not is_inside_tree() or is_moving:
 		return
-	if is_talking:
+	if is_talking and _ausgeredet != _satz_nr:
 		_play_talk()
 	else:
 		_play_idle()
+
+
+## Bild, in dem eine Einleitung (<name>_ein) in ihre Redebewegung überging, siehe _play_idle()
+var _einleitung_bild := -1
 
 
 func _play_idle() -> void:
@@ -1014,6 +1036,33 @@ func _play_idle() -> void:
 		ap.play("talk")
 		return
 	var vorher := current_animation
+	# Ausklang, Gegenstück zur Einleitung in _play_talk(): „<name>_aus“ läuft einmal, bevor die Ruhe beginnt
+	# (Opa nimmt nach der Panik die Hände wieder herunter)
+	var spieler := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	# Einleitung zu Ende, der Satz läuft noch: Popochiu ruft nach jeder fertigen Bewegung die Ruhe, oft mehrmals im
+	# selben Bild (jedes play_animation() wartet für sich). Kam das vor dem Zeitgeber in _play_talk() an, stand die
+	# Figur für den ganzen Satz still (24.12., Opas Panik in 2 von 4 Läufen)
+	if spieler != null and (is_talking or redet_ohne_text):
+		var einleitung := String(spieler.assigned_animation)
+		if (
+			not spieler.is_playing()
+			and einleitung.ends_with("_ein")
+			and spieler.has_animation(einleitung.trim_suffix("_ein"))
+		):
+			spieler.play(einleitung.trim_suffix("_ein"))
+			_einleitung_bild = Engine.get_process_frames()
+		if _einleitung_bild == Engine.get_process_frames():
+			return
+	if spieler != null and spieler.is_playing() and not Spiel.testmodus:
+		var ausklang := spieler.current_animation + "_aus"
+		if spieler.current_animation.ends_with("_aus"):
+			return
+		if spieler.has_animation(ausklang):
+			spieler.play(ausklang)
+			await get_tree().create_timer(spieler.get_animation(ausklang).length).timeout
+			# nur weiter, wenn inzwischen nichts anderes läuft (neuer Satz, Geste, Gang)
+			if not is_instance_valid(self) or spieler.current_animation not in [ausklang, ""]:
+				return
 	super()
 	_ruhe_versetzen(vorher)
 	_ruhe_tempo()
@@ -1240,14 +1289,23 @@ func _bild_lage(bild_nr: int) -> Vector2:
 
 ## Sprung mit den Bildern der Bewegung „springen“ (Pixel): Ducken und Aufrichten am Platz, in der
 ## Luft die Flugbilder, Landung. Die Höhe und der Vorschub, die in den Flugbildern schon eingemalt
-## sind, werden herausgerechnet; die Flugbahn macht allein der Bogen (Entscheidung 13).
+## sind, werden herausgerechnet; die Flugbahn macht allein der Bogen (Entscheidung 13). „flug“ in den
+## Figurdaten nennt das erste und letzte Flugbild (davor Ducken und Abstoßen, danach Landung),
+## „mitte_x“ je Bild die Rumpfmitte, damit der schwingende Schwanz den Körper nicht verschiebt.
 func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var sp := get_node("Sprite2D") as Sprite2D
 	var ap := get_node("AnimationPlayer") as AnimationPlayer
 	var a := ap.get_animation("springen")
 	var von := 1 << 30
+	var letztes := 0
 	for k in a.track_get_key_count(0):
 		von = mini(von, int(a.track_get_key_value(0, k)))
+		letztes = maxi(letztes, int(a.track_get_key_value(0, k)))
+	letztes -= von
+	var flug: Array = a.get_meta("flug", [4, 5])
+	var flug_von := int(flug[0])
+	var flug_bis := int(flug[1])
+	var mitte_x: Array = a.get_meta("mitte_x", [])
 	_geste_nr += 1
 	var nr := _geste_nr
 	geste_laeuft = true
@@ -1256,24 +1314,23 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 	var bezug := _bild_lage(von)
 	var zeige := func(n: int):
 		var l := _bild_lage(von + n)
-		var dx := (l.x - bezug.x) * (-1.0 if not sp.flip_h else 1.0)
+		var weg := l.x - bezug.x if mitte_x.is_empty() else float(mitte_x[n]) - float(mitte_x[0])
+		var dx := weg * (-1.0 if not sp.flip_h else 1.0)
 		sp.frame = von + n
 		sp.position = lage_vorher + Vector2(dx, l.y - bezug.y)
 	var start := position
 	var spitze := minf(start.y, ziel.y) - bogen
 	var t := create_tween()
-	t.tween_callback(zeige.bind(1))  # ducken
-	t.tween_interval(0.08)
-	t.tween_callback(zeige.bind(2))  # tiefster Punkt (fehlte bis 10.12.2026)
-	t.tween_interval(0.06)
-	t.tween_callback(zeige.bind(3))  # abstoßen
-	t.tween_interval(0.08)
-	t.tween_callback(zeige.bind(4))
+	for n in range(1, flug_von):  # ducken und abstoßen
+		t.tween_callback(zeige.bind(n))
+		t.tween_interval(0.22 / (flug_von - 1))
+	t.tween_callback(zeige.bind(flug_von))
 	t.tween_callback(func(): in_der_luft = true)
 	t.tween_method(
 		func(k: float):
-			if k > 0.45 and sp.frame == von + 4:
-				zeige.call(5)
+			var n := mini(flug_von + int(k * (flug_bis - flug_von + 1)), flug_bis)
+			if sp.frame != von + n:
+				zeige.call(n)
 			var x := lerpf(start.x, ziel.x, k)
 			var y := bogen_y(start.y, ziel.y, spitze, k)
 			position = Vector2(x, y)
@@ -1283,8 +1340,9 @@ func _springen_mit_bildern(ziel: Vector2, bogen: float, dauer: float) -> void:
 		dauer
 	)
 	t.tween_callback(func(): in_der_luft = false)
-	t.tween_callback(zeige.bind(6))  # Landung
-	t.tween_interval(0.1)
+	for n in range(flug_bis + 1, letztes + 1):  # Landung
+		t.tween_callback(zeige.bind(n))
+		t.tween_interval(maxf(0.1 / (letztes - flug_bis), 0.04))
 	t.tween_callback(zeige.bind(0))
 	t.tween_interval(0.06)
 	await t.finished
@@ -1397,12 +1455,26 @@ func _stand_einrichten(id: String) -> void:
 			_atem.material = kopie
 		else:
 			_atem.use_parent_material = true
+		# Fable-Review R6-AN-306: Startet eine Geste, Rede oder ein Gang, die Kopie sofort ausblenden; der Takt
+		# unten läuft nur alle 50 ms, so stand der Oberkörper ein Bild lang doppelt über der neuen Bewegung
+		var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if ap and not ap.current_animation_changed.is_connected(_atem_bei_wechsel):
+			ap.current_animation_changed.connect(_atem_bei_wechsel)
 	if _atem or _schatten:
 		_stand_timer = Timer.new()
 		_stand_timer.wait_time = 0.05
 		_stand_timer.autostart = true
 		_stand_timer.timeout.connect(_stand_takt)
 		sp.add_child(_stand_timer)
+
+
+func _atem_bei_wechsel(anim: StringName) -> void:
+	if anim == &"idle" or not is_instance_valid(_atem) or not _atem.visible:
+		return
+	_atem.visible = false
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if _atem_material and sp and sp.material == _atem_material:
+		_atem_material.set_shader_parameter("aktiv", 0.0)
 
 
 ## Pixel-Ellipse unter den Füßen; mit Versatz die konvexe Hülle aus ihr und einer schmaleren Ellipse an der
@@ -1504,9 +1576,11 @@ func _stand_takt() -> void:
 	var w := sp.texture.get_width() / sp.hframes
 	var h := sp.texture.get_height() / sp.vframes
 	var brust: int = _atem.get_meta("brust")
-	# Eine Zeile mehr als die Brustlinie: Die Zeile an der Linie steht dann doppelt, ohne Lücke zum Unterkörper
+	# Drei Zeilen mehr als die Brustlinie: Die Kopie überlappt das Hauptbild um zwei Zeilen. Mit nur einer Zeile
+	# trafen Kopie und Schnittkante bei gebrochener Skala nicht dieselbe Bildschirmzeile, und eine 1 px hohe
+	# durchsichtige Naht lief quer durch die Brust (Fable-Review R6-AN-304, Sicherheitsmann im Empfang)
 	_atem.region_rect = Rect2(
-		(sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, brust + 1
+		(sp.frame % sp.hframes) * w, (sp.frame / sp.hframes) * h, w, mini(brust + 3, h)
 	)
 	_atem.flip_h = sp.flip_h
 	_atem.position = Vector2(-w / 2.0, -h - 1.0) + sp.offset + Vector2(0, h / 2.0)

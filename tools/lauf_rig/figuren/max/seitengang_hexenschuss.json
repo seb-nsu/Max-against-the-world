@@ -1,0 +1,183 @@
+{
+ "stand": "seitengang_hexenschuss_stand.png",
+ "rumpf_bis": 127,
+ "rumpf_rechts_bis": [],
+ "huefte": [
+  189.5,
+  127
+ ],
+ "huefte_fern_dx": 5,
+ "ober": 27,
+ "unter": 30,
+ "breite_ober": 20,
+ "breite_unter": 16,
+ "breite_umschlag": 18,
+ "umschlag_laenge": 6,
+ "naht_hinten": 4,
+ "schatten_vorn": 2,
+ "boden": 199,
+ "schuh": {
+  "feld": [
+   183,
+   200,
+   182,
+   220
+  ],
+  "knoechel": [
+   194,
+   183
+  ],
+  "ferse": [
+   194,
+   199
+  ],
+  "spitze": [
+   209,
+   199
+  ],
+  "sohle": 199
+ },
+ "farben": {
+  "hose": [
+   18,
+   78,
+   137
+  ],
+  "linie": [
+   24,
+   20,
+   37
+  ],
+  "umschlag": [
+   90,
+   105,
+   136
+  ],
+  "umriss": [
+   38,
+   43,
+   68
+  ]
+ },
+ "farben_fern": {
+  "hose": [
+   13,
+   58,
+   106
+  ],
+  "linie": [
+   20,
+   16,
+   30
+  ],
+  "umschlag": [
+   66,
+   78,
+   104
+  ],
+  "umriss": [
+   30,
+   32,
+   52
+  ]
+ },
+ "schuh_fern": [
+  [
+   [
+    228,
+    59,
+    68
+   ],
+   [
+    172,
+    42,
+    56
+   ]
+  ],
+  [
+   [
+    232,
+    183,
+    150
+   ],
+   [
+    180,
+    138,
+    114
+   ]
+  ],
+  [
+   [
+    115,
+    62,
+    57
+   ],
+   [
+    86,
+    46,
+    44
+   ]
+  ],
+  [
+   [
+    90,
+    105,
+    136
+   ],
+   [
+    66,
+    78,
+    104
+   ]
+  ],
+  [
+   [
+    38,
+    43,
+    68
+   ],
+   [
+    30,
+    32,
+    52
+   ]
+  ]
+ ],
+ "knoechel_tief": 2,
+ "bahn": {
+  "bilder": 16,
+  "schritt": 15,
+  "ferse_dx": 0,
+  "ferse_grad": 8,
+  "spitze_dx": 15,
+  "spitze_grad": -18,
+  "schwung": [
+   {
+    "x": -11,
+    "hoch": 4,
+    "grad": -20
+   },
+   {
+    "x": -2,
+    "hoch": 3,
+    "grad": -9
+   },
+   {
+    "x": 12,
+    "hoch": 2,
+    "grad": 5
+   }
+  ],
+  "bob": [
+   2,
+   2,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "ms": 50
+ }
+}

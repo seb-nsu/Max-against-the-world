@@ -34,11 +34,11 @@
    "schritt_px": 8
   },
   "barfuss": {
-   "von": 16,
-   "bilder": 8,
-   "ms": 73,
+   "von": 633,
+   "bilder": 16,
+   "ms": 44,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 96
   },
   "aufheben": {
    "von": 361,
@@ -169,29 +169,10 @@
    ]
   },
   "vom_sofa_aufstehen": {
-   "von": 428,
-   "bilder": 10,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    9,
-    7,
-    7,
-    7,
-    7,
-    9,
-    6,
-    8
-   ]
+   "von": 485,
+   "bilder": 15,
+   "ms": 110,
+   "schleife": false
   },
   "zeigen": {
    "von": 82,
@@ -219,16 +200,16 @@
    ]
   },
   "gehen_hinten": {
-   "von": 87,
-   "bilder": 8,
-   "ms": 60,
+   "von": 513,
+   "bilder": 15,
+   "ms": 65,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 58
   },
   "gehen_vorn": {
-   "von": 95,
-   "bilder": 8,
-   "ms": 120,
+   "von": 500,
+   "bilder": 13,
+   "ms": 75,
    "schleife": true,
    "schritt_px": 58
   },
@@ -465,11 +446,11 @@
    ]
   },
   "hexenschuss_gehen": {
-   "von": 153,
-   "bilder": 8,
-   "ms": 85,
+   "von": 649,
+   "bilder": 16,
+   "ms": 50,
    "schleife": true,
-   "schritt_px": 40
+   "schritt_px": 60
   },
   "hochhalten": {
    "von": 161,
@@ -707,25 +688,38 @@
    ]
   },
   "tasche": {
-   "von": 193,
-   "bilder": 3,
-   "ms": 120,
+   "von": 610,
+   "bilder": 12,
+   "ms": 100,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    6,
+    5,
+    6,
+    7,
+    7,
+    8,
+    9,
+    10,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    9,
+    3,
     2,
     1,
-    1,
-    0,
-    0,
     0
    ]
   },
@@ -902,30 +896,10 @@
    ]
   },
   "lichtroehre_schwingen": {
-   "von": 118,
-   "bilder": 5,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    4,
-    4,
-    2,
-    2,
-    3,
-    3,
-    3,
-    3,
-    3,
-    0,
-    0
-   ]
+   "von": 528,
+   "bilder": 30,
+   "ms": 90,
+   "schleife": false
   },
   "lichtroehre_heben": {
    "von": 221,
@@ -1111,21 +1085,10 @@
    ]
   },
   "gezogen": {
-   "von": 24,
-   "bilder": 4,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    1,
-    1,
-    1,
-    1,
-    3,
-    2,
-    2,
-    2,
-    2
-   ]
+   "von": 558,
+   "bilder": 14,
+   "ms": 60,
+   "schleife": false
   },
   "kaugummi": {
    "von": 274,
@@ -1178,55 +1141,67 @@
    ]
   },
   "aufrappeln": {
-   "von": 280,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ]
+   "von": 87,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": false
   },
   "sneaker": {
-   "von": 283,
-   "bilder": 6,
-   "ms": 130,
+   "von": 572,
+   "bilder": 38,
+   "ms": 110,
    "schleife": false,
    "folge": [
+    0,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
     3,
     4,
-    4,
-    3,
-    3,
-    3,
-    4,
-    4,
-    3,
-    3,
-    2,
-    2,
     5,
+    6,
     5,
-    5,
-    5,
-    5,
-    1,
-    1
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    20,
+    21,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    7,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    0
    ]
   },
   "pfuetze": {
@@ -1411,17 +1386,22 @@
    "schleife": false
   },
   "wenden": {
-   "von": 335,
-   "bilder": 5,
-   "ms": 110,
+   "von": 622,
+   "bilder": 11,
+   "ms": 80,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
-    2,
     3,
-    4
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
    ]
   },
   "vom_boden_aufstehen": {

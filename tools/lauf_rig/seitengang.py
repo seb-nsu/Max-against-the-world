@@ -278,8 +278,32 @@ class Seitengang:
         return img, m
 
     # ---------------------------------------------------------------- Schuh
-    def schuh_bild(self, grad, fern):
-        a, anker = rotsprite(self.schuh, grad, self.schuh_anker)
+    def _fuss_mit_zehen(self, grad, zehen_grad):
+        """Barfuß (P21, 23.12.): Ferse und Spann drehen um den Ballen, die Zehen haben ihren eigenen Winkel und bleiben
+        beim Abrollen flach. "schuh.ballen" = Drehpunkt, "schuh.zehen_ab" = erste Zehenspalte (Musterkoordinaten)."""
+        bx, by = self.k["schuh"]["ballen"]
+        ab = self.k["schuh"]["zehen_ab"]
+        n = 2 * max(self.schuh.shape[:2]) + 8
+        out = np.zeros((n, n, 4), np.uint8)
+        m = n // 2
+        for teil, g in (("zehen", zehen_grad), ("fuss", grad)):
+            t = self.schuh.copy()
+            if teil == "zehen":
+                t[:, :ab - 1] = 0
+            else:
+                t[:, ab + 1:] = 0
+            r, (rx, ry) = rotsprite(t, g, (bx, by))
+            self.einsetzen(out, r, m - rx, m - ry)
+        t = math.radians(grad)
+        u, v = self.schuh_anker[0] - bx, self.schuh_anker[1] - by
+        c, s_ = math.cos(t), math.sin(t)
+        return out, (int(round(m + c * u + s_ * v)), int(round(m - s_ * u + c * v)))
+
+    def schuh_bild(self, grad, fern, zehen_grad=None):
+        if "ballen" in self.k["schuh"] and zehen_grad is not None:
+            a, anker = self._fuss_mit_zehen(grad, zehen_grad)
+        else:
+            a, anker = rotsprite(self.schuh, grad, self.schuh_anker)
         if abs(grad) >= 0.5:
             # Einzelpixel entfernen und den Rand wieder in Umrissfarbe schließen
             m = a[..., 3] > 0
@@ -315,7 +339,7 @@ class Seitengang:
         k = self.k
         boden = k["boden"]
         g = fuss.get("grad", 0)
-        a, (axr, ayr) = self.schuh_bild(g, fern)
+        a, (axr, ayr) = self.schuh_bild(g, fern, fuss.get("zehen"))
         ys, xs = np.nonzero(a[..., 3] > 0)
         art = fuss["art"]
         hx = k["huefte"][0] + fuss.get("dx_huefte", 0)
@@ -442,7 +466,10 @@ def posen_aus_bahn(sg):
             return {"art": "ferse", "x": S - p * v + k["schuh"]["ferse"][0] - kn, "grad": b["ferse_grad"] * (1 - p)}
         if p <= 3:
             return {"art": "flach", "x": S - p * v}
-        return {"art": "spitze", "x": S - p * v + k["schuh"]["spitze"][0] - kn, "grad": b["spitze_grad"] * (p - 3)}
+        f = {"art": "spitze", "x": S - p * v + k["schuh"]["spitze"][0] - kn, "grad": b["spitze_grad"] * (p - 3)}
+        if "ballen" in k["schuh"]:
+            f["zehen"] = 0
+        return f
 
     def knoechel(f):
         _, _, _, ax, ay = sg.fuss_lage(f, False)
@@ -460,18 +487,22 @@ def posen_aus_bahn(sg):
             p0, p1, p2, p3 = (q[j] for q in P)
             out.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
                               + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
-        return {"art": "knoechel", "ax": hx + out[0], "ay": out[1],
-                "grad": out[2]}
+        f = {"art": "knoechel", "ax": hx + out[0], "ay": out[1], "grad": out[2]}
+        if "ballen" in k["schuh"]:                       # Zehen folgen dem Fuß nach dem Abheben erst nach und nach
+            f["zehen"] = out[2] * min(1.0, 0.35 + t / 3)
+        return f
 
     def fuss(p):
         p = p % 8.0
         return stand(p) if p <= 4.0 else schwung(p)
 
-    bob_k = b["bob"]          # Hüfthöhe an p = 0, 1, 2, 3 (wiederholt sich je Schritt)
+    bob_k = b["bob"]          # Hüfthöhe an p = 0, 1, 2, 3 (wiederholt sich je Schritt); acht Werte = Hinken
+    nb = len(bob_k)
+
     def bob(p):
-        q = p % 4.0
+        q = p % float(nb)
         i = int(math.floor(q)); u = q - i
-        return int(round(bob_k[i] * (1 - u) + bob_k[(i + 1) % 4] * u))
+        return int(round(bob_k[i] * (1 - u) + bob_k[(i + 1) % nb] * u))
 
     n = b["bilder"]
     arm_phase = b.get("arm_phase", 4.0)       # Arm vorn, wenn das nahe Bein hinten ist (Gegenschwung)

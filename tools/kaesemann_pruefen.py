@@ -24,6 +24,9 @@ WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL / "tools" / "grafik_w4"))
 import kaesemann as K  # noqa: E402
 
+# Neue Max-Bilder seit P22 (22.12.2026). Der Käsemann behält seine alten Bilder, gespielt werden sie nur in Welt 1 bis 3
+# mit dem normalen Max; ein Vergleich Bild für Bild passt darum nicht mehr.
+NUR_MAX = ("tasche", "sneaker", "wenden")
 MASKE = [K.GELB, K.GELB_D, K.GELB_K]
 
 
@@ -39,7 +42,7 @@ def pruefen(blatt):
     paare = set()
     for name, ak in dk["animationen"].items():
         am = d["animationen"].get(name)
-        if am is None:
+        if am is None or name in NUR_MAX:
             continue
         for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))

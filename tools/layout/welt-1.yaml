@@ -177,7 +177,7 @@ schmiede:
     start: [600, 262]
     von_dorfplatz: [600, 262]
   figuren:
-    schmied: [330, 242]            # hinter dem Amboss (Hämmern)
+    schmied: [330, 252]            # hinter dem Amboss (Hämmern); 24.12.: 10 px tiefer, sonst schwebten Zange und Hufeisen über dem Amboss
     schmiede_ziege: [470, 300]
   blick:
     schmied: links
