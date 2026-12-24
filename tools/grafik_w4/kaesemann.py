@@ -33,7 +33,7 @@ AUGE_FEST = {
     ("melken", 4): (84, 166),
     ("handy", 1): (37, 203),
     ("hexenschuss_gehen", 0): (33, 200),
-    ("hochhalten", 2): (34, 195),
+    ("hinknien_tasse", 7): (121, 227),
     ("zeitlupe", 2): (45, 193),
     ("zeitlupe", 5): (42, 191),
     ("lichtroehre_schwingen", 3): (38, 218, 205),
@@ -435,7 +435,7 @@ def main():
         welle = 2 if name.startswith("walk") and i % 2 else 0
         if name == "gehen_hinten":
             umhang_ruecken(b)
-        elif (name, i) == ("aufheben", 3):
+        elif (name, i) == ("aufheben", 3) or (name == "hinknien_tasse" and i >= 2):   # tiefe Hocke
             umhang_gebeugt(b)
         else:
             umhang(b, welle)
