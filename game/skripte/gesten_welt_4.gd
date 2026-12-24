@@ -81,7 +81,7 @@ const ZEILE := {
 	# Käsemann (Bögen W4-P04 und W4-P04b auf max_kaesemann)
 	"W4_FABR_MAX_0340": ["MAX", "heldenpose", "mit"],  # „Ich bin Käsemann“
 	"W4_WERB_MAX_0180": ["MAX", "erklaeren", "mit"],  # „Die Schale muss schlimmer werden“
-	"W4_WERB_MAX_0190": ["MAX", "werfen", "mit"],  # „Ich werfe.“ (Stinkbombe)
+	# W4_WERB_MAX_0190 „Ich werfe.“: die Geste beginnt erst am Satzende (welt_4.gd, _wurf_vorbereiten)
 	"W4_WERB_MAX_0370": ["MAX", "heldenpose", "mit"],  # die Helden gewinnen
 	"W4_FERN_MAX_0280": ["MAX", "maske_ab", "bleibt"],  # Maske hoch, Umhang auf, dann Kanalwechsel
 	"W4_KELL_GST_0020": ["GST", "erschrecken", "mit"],  # einer erschrickt vor Max
