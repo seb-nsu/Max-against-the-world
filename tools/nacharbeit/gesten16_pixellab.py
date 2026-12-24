@@ -441,7 +441,7 @@ def kabel_nacharbeit(c):
     dick[y1:] = False
     dick[:, :x0] = False
     dick[:, KABEL_MAUL_X:] = False
-    if dick.any():
+    if dick.sum() > KABEL_KLOTZ:
         n[dick, :3] = PIXEL_HELL
         weiss = dick.copy()
         weiss[:, :np.where(dick.any(0))[0].max() - 2] = False
@@ -499,6 +499,7 @@ SCHWANZ_SITZEND_X = 48  # beginnt die Figur weiter rechts, sitzt Pixel
 KABEL_KOPF = (50, 68, 95)   # Zeilen von/bis und erste Spalte des Kopfbereichs
 KABEL_MAUL_X = 107          # ab hier bleibt die Konturfläche als Stecker im Maul
 KABEL_ENDE = 5
+KABEL_KLOTZ = 40   # kleinere Konturflächen sind der Stecker im Maul (Lauf vom 24.12.) und bleiben
 NACHARBEIT_STAND = {("pixel", "kabel"): kabel_nacharbeit, ("pixel", "tasse"): schwanz_ohne_ringe}   # (fid, anim): Nacharbeit je Bild nach bauen_aus_stand
 
 
