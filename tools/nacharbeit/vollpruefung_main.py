@@ -13,6 +13,11 @@ Bericht und Liste: Projektordner animation-pruefung-2026-12-24 (alle-befunde-2.x
 - nebet/ruehren: kein Blattfix; Nebet steht in tools/layout/welt-2.yaml und im tscn 30 px weiter rechts, damit die Kelle im Topf rührt.
 - opa_hologramm/talk: Der Mundfleck saß auf der Wange in Augenhöhe und blinkte wie ein Auge. Er sitzt jetzt am Profil
   über dem Kinn; an der alten Stelle steht wieder die Wange aus dem Stand.
+- schmied/haemmern (Stufe B): kein Blattfix; der Schmied steht 10 px tiefer (Layout und tscn), Zange und Hufeisen
+  liegen auf dem Amboss, statt rund 9 Punkte darüber zu schweben.
+- herr_vier haende_zeigen, kochen_strahlend, vier_finger (Stufe B): blaugrauer Hals in Bild 2 wird Hautschatten.
+- sicherheitsmann/talk, sitcom_vater/talk_leer (Stufe B): Der Mundfleck saß am Kieferwinkel bzw. unter dem Auge. Er
+  wandert an die Mundlinie am Profil; an der alten Stelle steht das geschlossene Bild.
 
 Aufruf: python3 tools/nacharbeit/vollpruefung_main.py
 """
@@ -192,11 +197,63 @@ def opa_hologramm():
     b.speichern()
 
 
+# ---------------------------------------------------------------- Mundflecken (Stufe B)
+# (Figur, Animation, [(Redebild, geschlossenes Bild derselben Haltung)], Versatz Zeilen/Spalten, alter Kasten y0,y1,x0,x1)
+MUND_VERSETZEN = [
+    ("sicherheitsmann", "talk", [(1, 0), (2, 0), (4, 3), (5, 3)], (-7, 8), (33, 40, 98, 106)),
+    ("sitcom_vater", "talk_leer", [(1, 0), (2, 0), (4, 3), (5, 3)], (7, 5), (24, 30, 78, 86)),
+]
+
+
+def mund_versetzen():
+    for fid, anim, paare, (dy, dx), (y0, y1, x0, x1) in MUND_VERSETZEN:
+        b = Blatt(fid)
+        von = b.anim(anim)["von"]
+        for j, r in paare:
+            c, zu = b.zelle(von + j), b.zelle(von + r)
+            d = np.abs(c.astype(int) - zu.astype(int)).sum(2) > 0
+            ys, xs = np.nonzero(d)
+            if not len(ys) or ys.min() < y0 or ys.max() >= y1 or xs.min() < x0 or xs.max() >= x1:
+                continue   # schon versetzt (oder nichts zu tun)
+            neu = zu.copy()
+            ok = neu[ys + dy, xs + dx, 3] > 0
+            neu[ys[ok] + dy, xs[ok] + dx] = c[ys[ok], xs[ok]]
+            b.setzen(von + j, neu)
+        b.speichern()
+
+
+# ---------------------------------------------------------------- Herr Vier (Stufe B)
+# In Bild 2 von haende_zeigen, kochen_strahlend und vier_finger ist der Hautschatten an Hals und Ohr blaugrau gefüllt.
+VIER_BLAUGRAU, VIER_HAUTSCHATTEN = (123, 128, 150), (188, 129, 121)
+VIER_KOPF = (25, 60, 60)   # Zeilen von Ohr und Hals, rechts davon (Spalte 60) hängt die Kelle
+
+
+def herr_vier():
+    b = Blatt("herr_vier")
+    for anim in ("haende_zeigen", "kochen_strahlend", "vier_finger"):
+        i = b.bilder(anim)[2]
+        c = b.zelle(i).copy()
+        m = farbe(c, VIER_BLAUGRAU, tol=30)   # auch die gemischten Töne daneben
+        m[:VIER_KOPF[0]] = m[VIER_KOPF[1]:] = False
+        m[:, VIER_KOPF[2]:] = False
+        c[m, :3] = VIER_HAUTSCHATTEN
+        # dunkelblaue Striche mitten im Hals (Nachbarn überwiegend Hautschatten) ebenso
+        schatten = farbe(c, VIER_HAUTSCHATTEN, tol=1)
+        strich = farbe(c, (38, 43, 68), tol=1) & (ndimage.uniform_filter(schatten.astype(float), 3) >= 4 / 9)
+        strich[:VIER_KOPF[0]] = strich[VIER_KOPF[1]:] = False
+        strich[:, VIER_KOPF[2]:] = False
+        c[strich, :3] = VIER_HAUTSCHATTEN
+        b.setzen(i, c)
+    b.speichern()
+
+
 def main():
     alwin()
     humbert()
     grimmzahn()
     opa_hologramm()
+    mund_versetzen()
+    herr_vier()
 
 
 if __name__ == "__main__":

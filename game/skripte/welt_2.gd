@@ -1747,7 +1747,28 @@ func _katapult_flug(nr: int) -> void:
 	await t.finished
 	match nr:
 		1:
-			await mx.geste("fallen")
+			# Vollprüfung 24.12.: nicht aus dem Liegen direkt in den Stand springen, sondern aufstehen
+			await mx.geste("fallen", true, CQFigur.GESTE_HALTEN)
+			if mx.hat_animation("vom_boden_aufstehen"):
+				# Liegepose und Anfang des Aufstehens liegen im Blatt versetzt: verschoben beginnen und
+				# beim Aufstehen auf den Fußpunkt zurückgleiten (wie Dorfplatz, _max_steht_auf)
+				var bild := mx.get_node("Sprite2D") as Sprite2D
+				bild.position.x = -mx.bild_versatz(
+					mx.letztes_bild("fallen"), mx.sheet_bild("vom_boden_aufstehen", 0)
+				)
+				var dauer: float = (
+					mx.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length
+				)
+				(
+					mx
+					. create_tween()
+					. tween_property(bild, "position:x", 0.0, maxf(0.2, dauer))
+					. set_trans(Tween.TRANS_SINE)
+				)
+				await mx.geste("vom_boden_aufstehen")
+				bild.position.x = 0.0
+			else:
+				mx.geste_ende()
 		2:
 			await mx.geste("wackeln")
 		_:
