@@ -276,12 +276,10 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 
 
 func wert(art: String, obj: Variant, _item: Variant) -> Variant:
-	if _zs_nr() > 0:
-		match art:
-			"zuruf_ok":
-				return not str(obj.get("zeile", "")).begins_with("P0_")  # Prolog-Zurufe passen nicht mehr
-			"zurufe_zusatz":
-				return [ZS_ZURUF] if _zs_packen_offen() else []
+	if art == "zuruf_ok" and (_zs_nr() > 0 or Zustand.ist("FINALE")):
+		return not str(obj.get("zeile", "")).begins_with("P0_")  # Prolog-Zurufe passen nicht mehr
+	if _zs_nr() > 0 and art == "zurufe_zusatz":
+		return [ZS_ZURUF] if _zs_packen_offen() else []
 	if art == "wechsel_frei":
 		# Zwischenspiele: kein Wechsel. Finale: ab dem Hilferuf bis zur roten Taste, Schritt C
 		# braucht Pixel unter dem Ohrensessel (raetsel/finale.md, „Lösbarkeit“).
@@ -609,9 +607,12 @@ func _opa_ruft() -> void:
 func benutzen_opa(_obj, _x) -> bool:
 	if _raum_id() == "wohnzimmer":
 		return await _opa_wohnzimmer()
-	if _raum_id() != "dachboden" or _g("F1d"):
+	if _raum_id() != "dachboden":
 		return false
-	await _opa_ruft()
+	if _g("F1d"):
+		await Spiel.ersatz()  # sonst öffnet sich sein Gespräch aus dem Prolog (R6-FI-14)
+	else:
+		await _opa_ruft()
 	return true
 
 
@@ -788,49 +789,65 @@ func benutzen_drehknopf(_obj, _x) -> bool:
 
 
 #region Letztes Rätsel #############################################################################
-## Gespräch mit Zeldina: Auswahl aus den Fragen 0320/0340 und der Luke (Schritt A).
+## Plauderfragen an Zeldina auf dem Dachboden: Frage und Gesprächszeilen. Gestellte verschwinden.
+const ZELDINA_PLAUDERN := [
+	["FI_RUF_MAX_0320", "FI_RUF_ZEL_0330", "FI_RUF_MAX_0380", "FI_RUF_ZEL_0390"],
+	["FI_RUF_MAX_0340", "FI_RUF_ZEL_0350", "FI_RUF_MAX_0400", "FI_RUF_ZEL_0410"]
+]
+
+
+## Gespräch mit Zeldina: Auswahl aus den Fragen 0320/0340 und der Luke (Schritt A). Nach einer Plauderfrage
+## bleibt das Menü offen (Review 23.12., R6-FI-23).
 func benutzen_zeldina(_obj, _x) -> bool:
+	if _raum_id() == "wohnzimmer":
+		await _ansehen("zeldina")  # sie redet mit Oma; sonst öffnet sich ihr Gespräch aus Welt 1 (R6-FI-14)
+		return true
 	if _raum_id() != "dachboden":
 		return false
-	# Nach Schritt A zählt Max auf, wer da ist: mit Modell 08/15 die Zeile 0090, ohne ihn 0095
-	var wer_da: String = "FI_RAET_MAX_0090" if Zustand.ist("W3_FREUND_0815") else "FI_RAET_MAX_0095"
-	var fragen := [
-		"FI_RUF_MAX_0320",
-		"FI_RUF_MAX_0340",
-		wer_da if _g("F1a") else "FI_RAET_MAX_0010",
-		"UI_FI_ZELDINA_OFEN",
-		"UI_MENUE_ZURUECK"
-	]
-	match await Spiel.auswahl(fragen):
-		0:
-			await _szene(
-				["FI_RUF_MAX_0320", "FI_RUF_ZEL_0330", "FI_RUF_MAX_0380", "FI_RUF_ZEL_0390"]
-			)
-		1:
-			await _szene(
-				["FI_RUF_MAX_0340", "FI_RUF_ZEL_0350", "FI_RUF_MAX_0400", "FI_RUF_ZEL_0410"]
-			)
-		2:
-			if _g("F1a"):
-				await _szene([wer_da, "FI_RAET_ZEL_0100"])
+	while true:
+		var gefragt: Array = Zustand.wert("FI_ZELDINA_GEFRAGT", [])
+		var plaudern := ZELDINA_PLAUDERN.filter(func(p): return not p[0] in gefragt)
+		var fragen := plaudern.map(func(p): return p[0])
+		fragen += [
+			"UI_FI_ZELDINA_LUKE" if _g("F1a") else "FI_RAET_MAX_0010",
+			"UI_FI_ZELDINA_OFEN",
+			"UI_MENUE_ZURUECK"
+		]
+		var wahl := await Spiel.auswahl(fragen)
+		if wahl < 0 or fragen[wahl] == "UI_MENUE_ZURUECK":
+			return true
+		if wahl >= plaudern.size():
+			if wahl == plaudern.size():
+				await _zeldina_luke()
 			else:
-				var riegel := [
-					"FI_RAET_MAX_0010",
-					"FI_RAET_ZEL_0020",
-					_zeldina_zum_riegel,
-					"FI_RAET_NAR_0030",
-					"FI_RAET_ZEL_0040",
-					"FI_RAET_MAX_0050",
-				]
-				# Prüffund 244/406: Opas Suche nach der Fernbedienung (0060–0080) nur, solange Max
-				# weder sie noch die Zelle hat
-				if not (_g("F1c") or _hat("goldene_fernbedienung") or _hat("energiezelle")):
-					riegel += ["FI_RAET_PIX_0060", "FI_RAET_MAX_0070", "FI_RAET_OPA_0080"]
-				await _szene(riegel)
-				Zustand.loese("F1a")
-		3:
-			await _szene(["FI_RAET_ZEL_0400", "FI_RAET_MAX_0390"])
+				await _szene(["FI_RAET_ZEL_0400", "FI_RAET_MAX_0390"])
+			return true
+		Zustand.setze_wert("FI_ZELDINA_GEFRAGT", gefragt + [fragen[wahl]])
+		await _szene(plaudern[wahl])
 	return true
+
+
+## Zeldina und die Luke: erst der Riegel (Schritt A), danach ihr Hinweis auf die Ofentür (Schritt B).
+func _zeldina_luke() -> void:
+	if _g("F1a"):
+		# Max zählt auf, wer da ist: mit Modell 08/15 die Zeile 0090, ohne ihn 0095
+		var wer_da := "FI_RAET_MAX_0090" if Zustand.ist("W3_FREUND_0815") else "FI_RAET_MAX_0095"
+		await _szene([wer_da, "FI_RAET_ZEL_0100"])
+		return
+	var riegel := [
+		"FI_RAET_MAX_0010",
+		"FI_RAET_ZEL_0020",
+		_zeldina_zum_riegel,
+		"FI_RAET_NAR_0030",
+		"FI_RAET_ZEL_0040",
+		"FI_RAET_MAX_0050",
+	]
+	# Prüffund 244/406: Opas Suche nach der Fernbedienung (0060–0080) nur, solange Max
+	# weder sie noch die Zelle hat
+	if not (_g("F1c") or _hat("goldene_fernbedienung") or _hat("energiezelle")):
+		riegel += ["FI_RAET_PIX_0060", "FI_RAET_MAX_0070", "FI_RAET_OPA_0080"]
+	await _szene(riegel)
+	Zustand.loese("F1a")
 
 
 ## Schritt A (PF-B06): Zeldina geht links neben den Lukenriegel und sieht zu ihm hin; die Geste

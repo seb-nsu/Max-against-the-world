@@ -1060,7 +1060,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_NAR\_0330 | – | Die Quotenanzeige über der Bühne beginnt zu fallen: 99 … 87 … 63. Zappmann sieht hin. | sichtbarer Grund: Quote fällt |
 | W4\_STUD\_ZAP\_0340 | Zappmann | Die Quote. Sie fällt. Wenn niemand zuschaut, bin ich … | steht halb auf |
 | W4\_STUD\_MAX\_0350 | Max | Niemand soll zuschauen. Alle sollen alles gleichzeitig sehen. Dann weiß keiner mehr, was er gucken soll. Sendersuchlauf. | Sendersuchlauf, Schritt 5 |
-| W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände. | Szene: Aufgeben |
+| W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme und legt das Gesicht in die Hände. | Szene: Aufgeben |
 | W4\_STUD\_ZAP\_0370 | Zappmann | Null. Niemand. Nicht mal ich. | leise |
 | W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt. |  |
 | W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |

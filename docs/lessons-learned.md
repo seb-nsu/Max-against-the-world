@@ -943,3 +943,9 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Was die Erzählzeile ankündigt, darf nicht schon im Hintergrundbild zu sehen sein.** Der gemalte Riegel wird bis zur Zeile durch ein Deckbild verdeckt (`tools/grafik_finale/luke_ohne_riegel.py`: Ausschnitt aus dem Grundbild, Farben linear an das neue Licht angepasst).
 - **Lange Szenen teilen heißt: eine Handlung, die nur der Spieler auslösen kann** (Luke öffnen, Kuchen, Gerd ansprechen). Danach braucht jeder andere Klick eine Antwort und die Pfote einen Hinweis. Spielstände von mittendrin und Klickwege mitziehen.
 - **`film an NAME 3` in den Klickwegen** (`--bild`) nimmt eine ganze Szene als Bildfolge auf. Damit fallen verdeckte Figuren auf, die Einzelfotos am Ende nicht zeigen (Oma kam in Opa aus der Luke).
+
+## 34. Nachzügler (24. Dezember 2026, Review R6)
+
+- **Eine Layout-Änderung ist erst im Spiel, wenn auch die Szene stimmt.** Rechtecke in `tools/layout/*.yaml` sind für schon angelegte Objekte nur Startwerte. Neue Objekte legt `--cq-bauen` an, verschobene müssen in der `room_*.tscn` nachgezogen werden. Nach `--cq-bauen` immer `git diff` ansehen: Der Lauf hat im Rauschen die Lauffläche `Boden` gelöscht und `project.godot` umgeschrieben, beides zurückgenommen.
+- **Schritte aus einer Szenenliste nach der Szene wiederholen, wenn das Bild daran hängt.** Mit Esc fielen die Scherben der Keksdose aus. Die Funktion muss dafür mehrfach laufen dürfen.
+- **Zwei Funde, die sich im Raum ähneln, mit einer Probe je Fund prüfen** (`funde/…txt`, Stand holen, klicken, Foto). Das volle Durchspiel war grün, obwohl das zweite Tor im Rauschen noch fehlte.

@@ -419,6 +419,10 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return false if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else null
 		"zeile_gehoert":
 			return _zeile_gehoert(str(item))
+		"zuruf_ok":
+			return _zuruf_ok(str(obj.get("zeile", "")))
+		"pixel_ansehen":
+			return true  # Pixel sagt beim Ansehen selbst etwas, nicht Max (R6-W4-123)
 		"hinweis_rang":
 			return _hinweis_rang(str(obj), str(item))
 		"hinweis_vorher":
@@ -446,6 +450,9 @@ func _alibi_notizen() -> Array:
 		out.append(tr("UI_W4_NB_GENREKETTE"))
 	if Zustand.ist("W4_CODE_BEKANNT") and not _g("R12b"):
 		out.append(tr("UI_W4_NB_CODE"))
+	# Pixels Hinweis zur Bonusrunde verweist auf diesen Eintrag (R6-W4-121)
+	if (Zustand.ist("W4_POKERFACE") or _g("R4")) and not _g("R9"):
+		out.append(tr("UI_W4_NB_POKERFACE"))
 	if _g("R4") or not Zustand.ist("W4_AUSSAGE_VERDAECHTIGE"):
 		return out
 	out.append(tr("UI_W4_NB_ALIBIS"))
@@ -494,10 +501,25 @@ const LIEGT := {
 func _hinweis_liegt(schritt: String) -> Variant:
 	if _g("R13"):
 		return {text = "UI_W4_HINWEIS_GOLDENE"} if _hat("goldene_fernbedienung") else null
+	# Was die Stufen erst holen lassen, hat Max schon in der Leiste (R6-W4-223)
+	if schritt == "R10b" and _hat("bettlaken"):
+		return {text = "UI_W4_HINWEIS_LAKEN", objekt = "pixel"}
+	if schritt == "R11c" and _zustand_gegenstand("bananenschale") == "Stinkbombe":
+		return {text = "UI_W4_HINWEIS_STINKBOMBE"}
 	for t in LIEGT:
 		var l: Array = LIEGT[t]
 		if _g(l[0]) and not _hat(t) and (schritt.is_empty() or _raum_id() == l[1]):
 			return {text = l[2], objekt = t}
+	return null
+
+
+## Zurufe von Figuren, die nach dem Rätsel fort sind (R6-W4-223). null: keine Einschränkung.
+func _zuruf_ok(zeile: String) -> Variant:
+	match zeile:
+		"W4_ZURF_GST_0130":
+			return not _g("R6")
+		"W4_ZURF_WER_0210":
+			return not _g("R11c")
 	return null
 
 
@@ -1298,6 +1320,20 @@ func benutzen_kriechweg(obj, x) -> bool:
 	return await pixel_kriechweg(obj, x)
 
 
+## Das zweite leuchtende Tor rechts führt in dieselben Sender (R6-W4-122).
+func benutzen_kriechweg_rechts(obj, x) -> bool:
+	return await pixel_kriechweg(obj, x)
+
+
+func pixel_kriechweg_rechts(obj, x) -> bool:
+	return await pixel_kriechweg(obj, x)
+
+
+func ansehen_kriechweg_rechts(_obj, _x) -> bool:
+	await _sag("W4_RAU_PIX_0335" if _zaehle("W4_ANSEHEN_TOR_RECHTS") > 1 else "W4_RAU_PIX_0330")
+	return true
+
+
 func pixel_kriechweg(_obj, _x) -> bool:
 	var ziele := SPAEHEN.keys().filter(func(k): return _g(KANAL_FREI[k]) or k == "friedhof")
 	var texte: Array = ziele.map(func(k): return "UI_RAUM_" + k.to_upper())
@@ -1470,6 +1506,8 @@ func _taste(t: String, oid: String) -> bool:
 	):
 		await _sag("W4_TAST_MAX_0210")
 		return true
+	if rid == "spukhaus_keller" and oid.is_empty() and t != "taste_stumm" and _g("R6"):
+		return false  # Geister weg, Tür offen: die Kellerzeilen passen nicht mehr (R6-W4-223)
 	if oid.is_empty() and TASTE_RAUM.get(t, {}).has(rid):
 		await _sag(TASTE_RAUM[t][rid])
 		return true
@@ -1697,6 +1735,31 @@ func option_kommissar_0050() -> bool:
 	return false
 
 
+## Fragen, die sich mit dem Rätsel erledigt haben (R6-W4-121, 223). null: Bedingung aus dem Skript.
+func sichtbar_sitcom_vater_0390() -> Variant:
+	return false if _g("R3") else null
+
+
+func sichtbar_sitcom_vater_0410() -> Variant:
+	return false if _g("R3") else null
+
+
+func sichtbar_empfangsdame_0070() -> Variant:
+	return false if _g("R12") else null
+
+
+func sichtbar_wonder_wilma_0440() -> Variant:
+	return false if _g("R10") else null
+
+
+func sichtbar_wonder_wilma_0460() -> Variant:
+	return false if _g("R11c") else null
+
+
+func sichtbar_fledermann_0300() -> Variant:
+	return false if _raum_id() != "kapitolis" else null  # am Boden hängt er nicht
+
+
 func sichtbar_gerd_glueck_0330() -> bool:
 	return not _g("R4") and Zustand.ist("W4_AUSSAGE_GEIER")
 
@@ -1839,6 +1902,7 @@ func _besuch_r3() -> void:
 	)
 	await _geben("taste_pause")
 	Zustand.loese("R3")
+	_dose_zerspringt()  # nach Esc fehlt der Schritt aus der Szene (R6-W4-117)
 
 
 ## Die Mutter bestätigt das Fondue (R4a). Gelöst ist der Schritt, sobald Max auch die
@@ -2633,6 +2697,9 @@ func benutzen_archivband(_obj, _x) -> bool:
 
 
 func ansehen_band_in_der_presse(_obj, _x) -> bool:
+	if _hat("archivband") or _g("R13"):
+		await Spiel.ersatz("", true)  # das Band steckt nicht mehr drin (R6-W4-223)
+		return true
 	var zweites := _zaehle("W4_ANSEHEN_BAND") > 1
 	if _band_bekannt():
 		await _sag("W4_ARCH_MAX_0075" if zweites else "W4_ARCH_MAX_0070")
@@ -2742,8 +2809,6 @@ func _kampf(t: String) -> void:
 		"taste_stumm":
 			if schritt < 2:
 				await _sag("W4_STUD_MAX_0520")
-			elif schritt == 2:
-				await _sag("W4_STUD_MAX_0570")
 			elif schritt == 3:
 				await _szene(["W4_STUD_MAX_0270", "W4_STUD_NAR_0280", "W4_STUD_MAX_0290"])
 				Zustand.setze("W4_APPLAUS_AUS")  # Hintergrund: Applaus-Schild aus
@@ -2757,13 +2822,17 @@ func _kampf(t: String) -> void:
 				)
 				Zustand.setze("W4_QUOTE_ROT")  # Hintergrund: Quote eingebrochen
 				Zustand.setze_wert("W4_KAMPF", 5)
-			else:
+			elif schritt < 2:
 				await _sag("W4_STUD_MAX_0530")
+			else:
+				await Spiel.ersatz()  # „Ich muss ihn erst anhalten“ passt nach der Pause nicht mehr
 		"taste_sendersuchlauf":
 			if schritt == 5:
 				await _sieg()
-			else:
+			elif schritt < 4:
 				await _sag("W4_STUD_MAX_0540")
+			else:
+				await Spiel.ersatz()  # der Ton ist schon aus
 
 
 ## W4-R14: Bild-in-Bild mit dem Archivband (W4_STUD_NAR_0230 bis 0260). Rechts oben läuft Zappmanns erste

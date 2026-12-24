@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://js5cohkynj0d" path="res://game/rooms/rauschen/hotspots/geisterbilder_im_rauschen/hotspot_geisterbilder_im_rauschen.tscn" id="5_1kxqu"]
 [ext_resource type="PackedScene" uid="uid://d00dmm5ooj7ty" path="res://game/rooms/rauschen/hotspots/kriechweg/hotspot_kriechweg.tscn" id="6_lrwfl"]
 [ext_resource type="PackedScene" uid="uid://dhdo4g7rx6dhj" path="res://game/rooms/rauschen/markers/start/marker_start.tscn" id="7_hwu37"]
+[ext_resource type="PackedScene" uid="uid://c5jplpbcqcu4" path="res://game/rooms/rauschen/hotspots/kriechweg_rechts/hotspot_kriechweg_rechts.tscn" id="7_xowoi"]
 [ext_resource type="PackedScene" uid="uid://bont7oav7qhvd" path="res://game/rooms/rauschen/markers/von_gluecksrad/marker_von_gluecksrad.tscn" id="8_eennj"]
 [ext_resource type="PackedScene" uid="uid://dxfkw1agjis8h" path="res://game/rooms/rauschen/markers/von_sitcom_kueche/marker_von_sitcom_kueche.tscn" id="9_vb44e"]
 [ext_resource type="PackedScene" uid="uid://dm8p43mm6tw8f" path="res://game/rooms/rauschen/markers/von_savanne/marker_von_savanne.tscn" id="10_1y7t5"]
@@ -49,6 +50,13 @@ description = "UI_OBJ_KRIECHWEG"
 baseline = 95
 walk_to_point = Vector2(42.5, 95)
 interaction_polygon = PackedVector2Array(-32.5, -95, 32.5, -95, 32.5, 95, -32.5, 95)
+
+[node name="KriechwegRechts" parent="Hotspots" unique_id=1166354709 instance=ExtResource("7_xowoi")]
+position = Vector2(592.5, 230)
+description = "UI_OBJ_KRIECHWEG_RECHTS"
+baseline = 100
+walk_to_point = Vector2(-44.5, 90)
+interaction_polygon = PackedVector2Array(-32.5, -100, 32.5, -100, 32.5, 100, -32.5, 100)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1128624923]
 

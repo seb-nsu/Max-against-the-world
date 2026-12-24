@@ -60,6 +60,7 @@ rauschen:
   hotspots:
     geisterbilder_im_rauschen: {rect: [120, 110, 380, 90], gehe: [320, 310]}
     kriechweg: {rect: [15, 130, 65, 190], gehe: [90, 320]}
+    kriechweg_rechts: {rect: [560, 130, 65, 200], gehe: [548, 320], name: Kriechweg}   # zweites Tor (R6-W4-122), welt_4.gd
 gluecksrad:
   alias: {preise: gestapelte_preise}
   farbe: '#c06aa0'
@@ -138,7 +139,7 @@ sitcom_kueche:
     studiolicht_und_set_rand: {rect: [230, 15, 800, 55], gehe: [640, 300]}
     applaus_leuchtkasten: {rect: [585, 71, 108, 22], gehe: [640, 300]}   # W4-G4: Kasten über dem Set, unter dem Studiolicht (W4_SIT_MAX_0820)
     skateboard: {rect: [490, 215, 40, 80], gehe: [510, 302]}
-    scherben_der_keksdose: {rect: [260, 276, 240, 36], gehe: [380, 306], nach: R3}
+    scherben_der_keksdose: {rect: [525, 270, 240, 48], gehe: [640, 308], nach: R3}   # beim Vater (R6-W4-117, tools/nacharbeit/r6_scherben.py)
   props:
     fondue_kaese: {rect: [640, 203, 15, 12], gehe: [625, 300]}   # neben dem Topf statt hinter dem Vater (R6-W4-107)
     bananenschale: {rect: [958, 221, 16, 11], gehe: [960, 306]}

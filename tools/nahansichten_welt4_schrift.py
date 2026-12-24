@@ -39,10 +39,10 @@ T = {
         "zeiten": ["18:00", "19:00", "20:15", "21:00", "22:00", "0:00"],
         # Zellen je Sender (Spalte) und Zeit (Zeile); None: Pfeil „läuft weiter“
         "zellen": [["Glücks-|rad", None, None, None, None, None],
-                   ["Wdh.", "Wdh.", "Küche|brennt|F. 112", "Werbung", "Wdh.", "Sende-|schluss"],
+                   ["Wdh.", "Wdh.", "Küche|brennt|F. 112", "Werbe-|block", "Wdh.", "Sende-|schluss"],
                    ["Doku", "Doku", "Tier-|tort", "Wdh.", "Wdh.", "Wdh."],
                    ["Pause", "Pause", "Pause", "Pause", "Pause", "Fried-|hofs-|Funk"],
-                   ["Kapi-|tolis", "Wdh.", "Wdh.", "Werbung", "Wdh.", "Pause"]],
+                   ["Kapi-|tolis", "Wdh.", "Wdh.", "Werbe-|block", "Wdh.", "Pause"]],
         "kaesten": [
             None,                                                                    # Kanal 999: leer, Goldrand
             ("Glücks-|rad", "rund um|die Uhr", "Mit Gerd Glück und|dem Trödel-Experten."),
@@ -55,16 +55,16 @@ T = {
         "banner": ["Mitternachts-TV", "Sendebeginn 0:00 Uhr"],
     },
     "en": {
-        "sender": ["LUCK", "SITCOM", "ANIMAL", "SPOOKY", "COMIC"],
-        "zeiten": ["6 pm", "7 pm", "8:15", "9 pm", "10 pm", "0:00"],
+        "sender": ["LUCK", "SITCOM", "ANIMAL", "SCARY", "COMIC"],
+        "zeiten": ["6pm", "7pm", "8:15", "9pm", "10pm", "0:00"],
         "zellen": [["Lucky|Wheel", None, None, None, None, None],
                    ["Rpt.", "Rpt.", "Kitchen|on Fire|Ep. 112", "Ads", "Rpt.", "Close-|down"],
                    ["Docu", "Docu", "Paw &|Order", "Rpt.", "Rpt.", "Rpt."],
                    ["Break", "Break", "Break", "Break", "Break", "Grave-|yard|Funk"],
-                   ["Capi-|tolis", "Rpt.", "Rpt.", "Ads", "Rpt.", "Break"]],
+                   ["Kapi-|tolis", "Rpt.", "Rpt.", "Ads", "Rpt.", "Break"]],
         "kaesten": [
             None,
-            ("Lucky|Wheel", "round the|clock", "With Gerd Lucky and|the junk expert."),
+            ("Lucky|Wheel", "round the|clock", "With Gerd Glück and|the junk expert."),
             ("8:15 pm", "The|Kitchen's|on Fire", "Episode 112:|Fondue Night"),
             ("Paw and|Order", "The Case|of the|Missing|Crown", "On a loop|since 8:15."),
             ("Midnight", "Graveyard|Funk", "Midnight TV:|music video, zombies"),
@@ -91,9 +91,69 @@ def schreiben(d, xy, text, f, farbe, mitte=False):
     d.text((x, y), text, font=f, fill=farbe)
 
 
-def zeilen(d, x, y, text, f, farbe, abstand, mitte=False):
+UMLAUTE = {"ä": "a", "ö": "o", "ü": "u", "Ü": "U"}
+
+
+def zeichen(d, xy, z, f, farbe):
+    """Ein Zeichen; Umlaute mit zwei getrennten Punkten (die Schrift zieht sie in 10 pt zu einem Strich zusammen)."""
+    x, y = xy
+    grund = UMLAUTE.get(z, z)
+    d.text((x, y), grund, font=f, fill=farbe)
+    if z in UMLAUTE:
+        x0, y0, x1, _ = f.getmask(grund, mode="1").getbbox()
+        ox, oy, _, _ = f.getbbox(grund)
+        links, rechts, oben = x + ox, x + ox + x1 - x0 - 1, y + oy - 2
+        d.line([(links + 1, oben), (links + 1, oben)], fill=farbe)
+        d.line([(rechts - 1, oben), (rechts - 1, oben)], fill=farbe)
+
+
+def zeichen_setzen(text, f):
+    """Zeichen einzeln mit mindestens einem freien Pixel dazwischen (R6-W4-119: „ck“ lief zu „dk“ zusammen).
+    Liefert [(x, Zeichen)] und die Breite."""
+    out, x, kante = [], 0, None
+    for z in text:
+        if z == " ":
+            x += 3
+            kante = {y: k + 3 for y, k in (kante or {}).items()}
+            continue
+        im = Image.new("1", (40, 40))
+        dz = ImageDraw.Draw(im)
+        dz.fontmode = "1"
+        zeichen(dz, (10, 5), z, f, 1)
+        m = np.asarray(im)
+        zeilen_mit = [y for y in range(40) if m[y].any()]
+        links = {y: int(np.nonzero(m[y])[0].min()) - 10 for y in zeilen_mit}
+        rechts = {y: int(np.nonzero(m[y])[0].max()) - 10 for y in zeilen_mit}
+        if kante is None:
+            start = x - min(links.values())
+        else:
+            # auch schräg darf nichts berühren: jede Zeile gegen die Nachbarzeilen des Vorgängers
+            start = max(kante[n] + 2 - links[y] for y in links for n in (y - 1, y, y + 1) if n in kante) if any(
+                n in kante for y in links for n in (y - 1, y, y + 1)) else x
+            start = max(start, x)
+        out.append((start, z))
+        kante = {y: start + rechts[y] for y in rechts}
+        x = start + max(rechts.values()) - 1
+    return out, max(kante.values()) + 1
+
+
+def klar_schreiben(d, xy, text, f, farbe, mitte=False):
+    """Wie schreiben(), aber mit Abstand zwischen den Zeichen (Programmzeitschrift)."""
+    x, y = xy
+    satz, b = zeichen_setzen(text, f)
+    if mitte:
+        x -= b // 2
+    for dx, z in satz:
+        zeichen(d, (x + dx, y), z, f, farbe)
+
+
+def satzbreite(text, f, satz):
+    return zeichen_setzen(text, f)[1] if satz is klar_schreiben else breite(text, f)
+
+
+def zeilen(d, x, y, text, f, farbe, abstand, mitte=False, satz=schreiben):
     for i, z in enumerate(text.split("|")):
-        schreiben(d, (x, y + i * abstand), z, f, farbe, mitte)
+        satz(d, (x, y + i * abstand), z, f, farbe, mitte)
 
 
 def papier(a, box):
@@ -124,7 +184,7 @@ SPALTEN_UNTEN = [60, 109, 157, 205, 254, 302]  # bei y = 300 (die Seite ist leic
 ZEILEN = [57, 101, 145, 188, 232, 276, 319]
 ZEIT_LINKS = (37, 28)                          # linker Rand der Zeitspalte oben und unten
 REITER = [(72, 113), (118, 160), (166, 207), (213, 255), (261, 302)]
-REITER_Y = 43
+REITER_Y = [42, 40, 39, 38, 40]                # die Reiter stehen verschieden hoch (R6-W4-119)
 REITER_FARBEN = [((206, 62, 62), WEISS), ((44, 150, 214), WEISS), ((242, 212, 64), TINTE), ((84, 172, 92), WEISS),
                  ((236, 142, 52), WEISS)]
 # Bildflächen der Kästen (bleiben stehen, der Rest des Kastens wird Papier)
@@ -167,16 +227,22 @@ def zeitschrift(sprache):
         teil[bunt] = farbe
         a[35:57, rx0 - 2:rx1 + 1] = teil
     im, d = neu(a)
+    zeitschrift_schrift(d, t)
+    return im
+
+
+def zeitschrift_schrift(d, t, satz=klar_schreiben, reiter_y=REITER_Y):
+    """Reiter, Zeiten, Zellen und Kästen beschriften."""
     f10, f12 = font(10), font(12)
     # Reiter
-    for (rx0, rx1), name, (_, schrift) in zip(REITER, t["sender"], REITER_FARBEN):
-        schreiben(d, ((rx0 + rx1) // 2, REITER_Y), name, f10, schrift, mitte=True)
+    for (rx0, rx1), ry, name, (_, schrift) in zip(REITER, reiter_y, t["sender"], REITER_FARBEN):
+        satz(d, ((rx0 + rx1) // 2, ry), name, f10, schrift, mitte=True)
     # Zeiten und Zellen
     for z in range(6):
         ya, yb = ZEILEN[z], ZEILEN[z + 1]
         ym = (ya + yb) / 2
         links = ZEIT_LINKS[0] + (ZEIT_LINKS[1] - ZEIT_LINKS[0]) * (ym - 100) / 200
-        schreiben(d, (round((links + spalte_x(0, ym)) / 2), ya + 4), t["zeiten"][z], f10, TINTE, mitte=True)
+        satz(d, (round((links + spalte_x(0, ym)) / 2), ya + 4), t["zeiten"][z], f10, TINTE, mitte=True)
         for s in range(5):
             text = t["zellen"][s][z]
             xm = round((spalte_x(s, ym) + spalte_x(s + 1, ym)) / 2)
@@ -186,7 +252,7 @@ def zeitschrift(sprache):
                 continue
             n = text.count("|") + 1
             schreiben_y = ya + (yb - ya - n * 11) // 2 - 1
-            zeilen(d, xm, schreiben_y, text, f10, TINTE, 11, mitte=True)
+            zeilen(d, xm, schreiben_y, text, f10, TINTE, 11, True, satz)
     # Kästen
     for kasten, inhalt in zip(KAESTEN, t["kaesten"]):
         if inhalt is None:
@@ -197,16 +263,15 @@ def zeitschrift(sprache):
         titel, kurz, lang = inhalt
         rx0, ry0, rx1, ry1 = kasten["rechts"]
         n = titel.count("|") + 1
-        zeilen(d, rx0 + 1, ry0, titel, f12, TINTE, 11)
+        zeilen(d, rx0 + 1, ry0, titel, f12, TINTE, 11, False, satz)
         d.line([(rx0 + 1, ry0 + n * 11 + 3), (rx1 - 2, ry0 + n * 11 + 3)], fill=TINTE)
-        zeilen(d, rx0 + 1, ry0 + n * 11 + 5, kurz, f10, GRAU, 10)
+        zeilen(d, rx0 + 1, ry0 + n * 11 + 5, kurz, f10, GRAU, 10, False, satz)
         ux0, uy0, _, _ = kasten["unten"]
-        zeilen(d, ux0 + 1, uy0 + 1, lang, f10, TINTE, 11)
+        zeilen(d, ux0 + 1, uy0 + 1, lang, f10, TINTE, 11, False, satz)
         for z in titel.split("|") + kurz.split("|"):
-            assert rx0 + 1 + breite(z, f12 if z in titel else f10) <= rx1, f"zu breit: {z}"
+            assert rx0 + 1 + satzbreite(z, f12 if z in titel else f10, satz) <= rx1, f"zu breit: {z}"
         for z in lang.split("|"):
-            assert ux0 + 1 + breite(z, f10) <= kasten["unten"][2], f"zu breit: {z}"
-    return im
+            assert ux0 + 1 + satzbreite(z, f10, satz) <= kasten["unten"][2], f"zu breit: {z}"
 
 
 def schild(sprache):

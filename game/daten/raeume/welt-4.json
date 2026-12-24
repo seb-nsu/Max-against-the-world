@@ -437,6 +437,22 @@
    ],
    "hotspots": [
     {
+     "id": "kriechweg_rechts",
+     "script_name": "KriechwegRechts",
+     "name_key": "UI_OBJ_KRIECHWEG_RECHTS",
+     "rect": [
+      560,
+      130,
+      65,
+      200
+     ],
+     "gehe": [
+      548,
+      320
+     ],
+     "ansehen": []
+    },
+    {
      "id": "geisterbilder_im_rauschen",
      "script_name": "GeisterbilderImRauschen",
      "name_key": "UI_OBJ_GEISTERBILDER_IM_RAUSCHEN",
@@ -1422,14 +1438,14 @@
      "script_name": "ScherbenDerKeksdose",
      "name_key": "UI_OBJ_SCHERBEN_DER_KEKSDOSE",
      "rect": [
-      260,
-      276,
+      525,
+      270,
       240,
-      36
+      48
      ],
      "gehe": [
-      380,
-      306
+      640,
+      308
      ],
      "ansehen": [
       {

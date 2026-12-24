@@ -1006,6 +1006,8 @@ func ansehen_waehlen(eintraege: Array, mal: int, zustand := "") -> Dictionary:
 ## Zustand, erster Zeile und Figur im Zustand (gespeichert). Ohne eigene Zeile: Ersatzzeile.
 ## Liefert die gesagte Zeilen-ID ("" bei Ersatzzeile).
 func ansehen(eintraege: Array, schluessel: String, zustand := "") -> String:
+	if ist_pixel() and regel_wert("pixel_ansehen") == true:
+		eintraege = _nur_pixel(eintraege, zustand)
 	var erste := ansehen_waehlen(eintraege, 1, zustand)
 	if erste.is_empty():
 		await ersatz("", true)
@@ -1035,6 +1037,16 @@ func ansehen(eintraege: Array, schluessel: String, zustand := "") -> String:
 		return e.zeile
 	await sagen(kz, wahl)
 	return wahl
+
+
+## Nur Pixels eigene Zeilen, der Reihe nach neu gezählt. Welt 4: Max antwortet dort nicht für Pixel
+## (Review 23.12., R6-W4-123); ohne eigene Zeile kommt Pixels Ersatzzeile.
+func _nur_pixel(eintraege: Array, zustand: String) -> Array:
+	var out := []
+	for e in eintraege:
+		if e.get("sprecher") == "PIX" and eintrag_passt(e, zustand):
+			out.append(e.merged({figur = "PIX", mal = out.size() + 1}, true))
+	return out
 
 
 ## Benutzen (Linksklick) aus dem Bauplan: die erste passende Zeile. Gibt es „zweites Mal“-Zeilen

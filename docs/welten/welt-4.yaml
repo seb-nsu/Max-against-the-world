@@ -654,6 +654,7 @@ weitere_schalter:
   - W4_GENRE_GEMERKT           # erste Genre-Verwandlung von Käse oder Banane; Notizbuch nennt die Kette (Prüffund 396)
   - W4_GOLD_ANGESEHEN          # Wert: wie oft die Goldene Fernbedienung angesehen wurde (0420 beim zweiten Mal, Prüffund 435)
   - W4_GAST_HINWEIS            # Hinweis „Jetzt umschalten“ im Kommissar-Gespräch gezeigt (Prüffund 394)
+  - W4_POKERFACE               # der Erzähler hat die Hyäne Fräulein Pokerface genannt; Notizbuch-Eintrag (R6-W4-121)
   - W4_KEKSDOSE_KAPUTT         # Keksdose des Vaters zersprungen (W4_SIT_VAT_0570), danach leere Hände (Prüffund 1218)
   - W4_ANKUNFT                 # Ankunftsszene im Testbild gespielt
   - W4_WECHSEL_FREI            # Figurenwechsel freigeschaltet (Ankunft)

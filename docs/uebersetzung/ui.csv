@@ -944,6 +944,7 @@ UI_W2_NB_DISKUS,"Alle vier befragen (%d von %d), dann anklagen oder Ersatz nehme
 UI_W4_NB_COUCHMAGNET,Werbespot: Dr. Werbepause präsentiert den Couch-Magnet 3000,Advert: Dr. Adbreak presents the Couch Magnet 3000
 UI_W4_NB_GENREKETTE,"Grusel, dann Comic: Das verändert Dinge.","Horror first, then comics: that changes things."
 UI_W4_GAST_MITNEHMEN,"Jetzt umschalten: Der Kommissar kommt mit.","Switch channels now: the inspector comes along."
+UI_W4_NB_POKERFACE,Der Erzähler nennt die Hyäne Fräulein Pokerface,The narrator calls the hyena Miss Pokerface
 UI_W4_NB_ALIBIS,Alibis der Verdächtigen:,The suspects' alibis:
 UI_W4_NB_GEPRUEFT,geprüft,checked
 UI_W4_NB_OFFEN,noch offen,still open
@@ -976,6 +977,7 @@ UI_OBJ_KISTE,Kiste mit Krabbeltieren,Box of creepy-crawlies
 UI_OBJ_KLAPPE,Klappe,Clapperboard
 UI_OBJ_KOMMISSAR,Kommissar,Inspector
 UI_OBJ_KRIECHWEG,Kriechweg,Crawl path
+UI_OBJ_KRIECHWEG_RECHTS,Kriechweg,Crawl path
 UI_OBJ_KUECHENTUER,Küchentür,Kitchen door
 UI_OBJ_LACHKONSERVEN_MASCHINE,Lachkonserven-Maschine,Laugh track machine
 UI_OBJ_LATERNE,Laterne,Street lamp
@@ -1101,6 +1103,7 @@ UI_FI_TASTE_LAUTER,Lauter,Volume up
 UI_FI_TASTE_PROGRAMM,Programm,Channel
 UI_FI_TASTE_STUMM,Stumm,Mute
 UI_FI_TASTE_ROT,Rote Taste,Red button
+UI_FI_ZELDINA_LUKE,Und wenn die Luke jetzt aufgeht?,What if the hatch opens now?
 UI_FI_ZELDINA_OFEN,Kannst du die Ofentür aufhebeln?,Can you prise the oven door open?
 UI_FI_ROBOTER_LUKE,Kannst du die Luke öffnen?,Can you open the hatch?
 UI_OBJ_PORTALGERAET,Portalgerät,Portal device
@@ -1151,6 +1154,8 @@ UI_TASCHE_WEITER,Weiter packen,Keep packing
 UI_W4_NB_CODE,Code für den Aufzug: 1988,Code for the lift: 1988
 UI_W4_HINWEIS_STUMM,Im Spukhaus-Keller liegt noch eine Taste am Boden.,There's still a button on the floor in the haunted house cellar.
 UI_W4_HINWEIS_SUCHLAUF,Bei Dr. Werbepause liegt noch eine Taste neben den Comic-Panels.,There's still a button next to the comic panels at Dr. Adbreak's.
+UI_W4_HINWEIS_LAKEN,Du hast das Bettlaken schon. Zieh es auf Pixel.,You already have the bedsheet. Drag it onto Pixel.
+UI_W4_HINWEIS_STINKBOMBE,Die Stinkbombe ist fertig. Zieh sie auf Dr. Werbepause.,The stink bomb is ready. Drag it onto Dr. Adbreak.
 UI_W4_HINWEIS_GOLDENE,Benutze die Goldene Fernbedienung unten in der Leiste.,Use the Golden Remote in the bar below.
 UI_ZIEL_W4_HEIM,Mit der Goldenen Fernbedienung nach Hause,Take the Golden Remote home
 UI_ZIEL_FI_FEIER,Mit Oma Geburtstag feiern,Celebrate Granny's birthday
