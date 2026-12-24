@@ -76,7 +76,7 @@ Nicht in dieser Tabelle: die Zeilen aus dem Humanizer-Nachtrag (Abschnitt 6). Si
 
 R6-PR-201 (Shader) steht bei den PR-Funden, weil der PR-Prüfer ihn gefunden hat, gilt aber für `main`.
 
-Bewertete Animationen: 334 im Bestand von Welt 4 und Finale, 361 Fassungen aus den PRs. Belege: 306 Dateien, davon 78 GIFs. Kontrollpunkte: 28 Spielstände.
+Bewertete Animationen: 334 im Bestand von Welt 4 und Finale, 361 Fassungen aus den PRs. Belege: 306 Dateien, davon 78 GIFs. Im Repo liegen 194 davon; die 78 GIFs und 34 Bilder über 200 KB liegen seit 24.12. auf dem PC (`belege/LIESMICH.md`). Kontrollpunkte: 28 Spielstände.
 
 ### Durchspielbarkeit
 
@@ -304,6 +304,8 @@ Knapp dahinter: R6-FI-14 (Gespräche aus anderen Abschnitten), R6-AN-206 (`teig_
 | E13 | Lange Strecken im Finale (bis 362 s) mit freiem Klick teilen? | Ja, nach der Regel vom 2.12. Vorschlag in R6-FI-11: das Geständnis in Fragen teilen, dazu ein bis zwei Klicks mit Bedeutung (Luke öffnen, Kuchen anschneiden). |
 | E14 | Belege (34 MB) und Kontrollpunkte (9 MB) im Repo behalten? | Ja, per Squash mergen. Wenn das Repo klein bleiben soll, Kontrollpunkte und GIFs nach `assets\max\referenzen\review-belege\`. |
 | E15 | Drei Zeilen, an denen eine Pointe oder eine frühere Entscheidung hängt: `W4_SIT_MAX_0210` (Opas „kein Essen, ein Ereignis“ gegen die Schale zwei Zeilen später), `W1_BERG_GRI_0440` (Echo auf Gollos Abschied), `W2_GRAB_PIX_0200_2` (Superlativ steht allein, seit die Folgeblase fehlt) | Die ersten zwei lassen. Bei der dritten die Blase streichen oder die neue Fassung aus `notizen/hz-w2.md` nehmen. |
+
+**E14 ist entschieden (Sebastian, 24.12.):** Bericht, Notizen, Werkzeuge und Kontrollpunkte bleiben im Repo. Die 78 GIFs und die 34 Belegbilder über 200 KB liegen auf dem PC unter `assets\max\referenzen\review-belege\2026-12-23\`. Welche Dateien das sind, steht in `belege/ausgelagert.sha256`.
 
 ## Nicht geprüft
 
