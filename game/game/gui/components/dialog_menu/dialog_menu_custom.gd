@@ -36,6 +36,7 @@ func _create_options(options := [], autoshow := false) -> void:
 			show_options()
 		return
 	current_options = options.duplicate(true)
+	_kopfzeile_setzen()
 	for dialog_option: PopochiuDialogOption in options:
 		var dialog_menu_option := option_scene.instantiate()
 		dialog_menu_option.normal_color = normal_font_color
@@ -59,6 +60,19 @@ func _create_options(options := [], autoshow := false) -> void:
 	_hoehe_anpassen()
 	if rollen:
 		rollen.scroll_vertical = 0
+
+
+## Frage über den Antworten (Spiel.auswahl_kopf): Im Quiz stand sie nur in der Sprechblase davor und war
+## weg, sobald die Auswahl kam (Review 23.12., R6-W4-110).
+func _kopfzeile_setzen() -> void:
+	if Spiel.auswahl_kopf.is_empty():
+		return
+	var l := Label.new()
+	l.text = Spiel.auswahl_kopf
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_color_override("font_color", Color("ead4aa"))
+	dialog_options_container.add_child(l)
 
 
 func _hoehe_anpassen() -> void:

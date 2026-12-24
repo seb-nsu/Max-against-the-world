@@ -11,8 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://l3xq5m2se1s0" path="res://game/rooms/friedhof/hotspots/mond/hotspot_mond.tscn" id="9_ggpny"]
 [ext_resource type="PackedScene" uid="uid://i6bij6iv75om" path="res://game/rooms/friedhof/hotspots/nebel/hotspot_nebel.tscn" id="10_claih"]
 [ext_resource type="PackedScene" uid="uid://djtkveelci76i" path="res://game/rooms/friedhof/hotspots/scheinwerfer/hotspot_scheinwerfer.tscn" id="11_umkrr"]
-[ext_resource type="PackedScene" uid="uid://otphj0ki11id" path="res://game/rooms/friedhof/hotspots/bananenschale_auf_mitternachts_tv/hotspot_bananenschale_auf_mitternachts_tv.tscn" id="12_sltyc"]
-[ext_resource type="PackedScene" uid="uid://c7s504qp18ny0" path="res://game/rooms/friedhof/hotspots/fondue_kaese_auf_mitternachts_tv/hotspot_fondue_kaese_auf_mitternachts_tv.tscn" id="13_wlos4"]
 [ext_resource type="PackedScene" uid="uid://bunnoaq628nbv" path="res://game/rooms/friedhof/hotspots/ausgang_spukhaus_keller/hotspot_ausgang_spukhaus_keller.tscn" id="14_0bc2x"]
 [ext_resource type="PackedScene" uid="uid://bpw0gkdag1ywo" path="res://game/rooms/friedhof/markers/start/marker_start.tscn" id="15_4m03e"]
 [ext_resource type="PackedScene" uid="uid://c4e5ircrbh7o6" path="res://game/rooms/friedhof/markers/von_spukhaus_keller/marker_von_spukhaus_keller.tscn" id="16_ymkry"]
@@ -92,20 +90,6 @@ description = "UI_OBJ_SCHEINWERFER"
 baseline = 60
 walk_to_point = Vector2(-35, 240)
 interaction_polygon = PackedVector2Array(-85, -60, 85, -60, 85, 60, -85, 60)
-
-[node name="BananenschaleAufMitternachtsTv" parent="Hotspots" unique_id=1611088312 instance=ExtResource("12_sltyc")]
-position = Vector2(260, 258)
-description = "UI_OBJ_BANANENSCHALE_AUF_MITTERNACHTS_TV"
-baseline = 8
-walk_to_point = Vector2(0, 26)
-interaction_polygon = PackedVector2Array(-10, -8, 10, -8, 10, 8, -10, 8)
-
-[node name="FondueKaeseAufMitternachtsTv" parent="Hotspots" unique_id=992940591 instance=ExtResource("13_wlos4")]
-position = Vector2(390, 258)
-description = "UI_OBJ_FONDUE_KAESE_AUF_MITTERNACHTS_TV"
-baseline = 8
-walk_to_point = Vector2(0, 26)
-interaction_polygon = PackedVector2Array(-10, -8, 10, -8, 10, 8, -10, 8)
 
 [node name="AusgangSpukhausKeller" parent="Hotspots" unique_id=1542907982 instance=ExtResource("14_0bc2x")]
 position = Vector2(322.5, 170)

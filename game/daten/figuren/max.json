@@ -30,13 +30,15 @@
    "von": 8,
    "bilder": 8,
    "ms": 110,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 8
   },
   "barfuss": {
    "von": 16,
    "bilder": 16,
    "ms": 44,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 96
   },
   "aufheben": {
    "von": 32,
@@ -188,13 +190,15 @@
    "von": 94,
    "bilder": 15,
    "ms": 65,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 58
   },
   "gehen_vorn": {
    "von": 109,
    "bilder": 13,
    "ms": 75,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 58
   },
   "wackeln": {
    "von": 122,
@@ -400,7 +404,8 @@
    "von": 165,
    "bilder": 16,
    "ms": 50,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 60
   },
   "hochhalten": {
    "von": 181,
@@ -1218,19 +1223,22 @@
    "von": 445,
    "bilder": 16,
    "ms": 44,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 96
   },
   "treppe_walk": {
    "von": 461,
    "bilder": 16,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 32
   },
   "treppe_ab_walk": {
    "von": 477,
    "bilder": 16,
    "ms": 95,
-   "schleife": true
+   "schleife": true,
+   "schritt_px": 64
   },
   "stand_aufrecht": {
    "von": 493,

@@ -39,17 +39,19 @@ func zeigen(b: CQTestbildBalken) -> void:
 	fertig.pressed.connect(zug_melden.bind(["fertig"]))
 	_fenster.add_child(fertig)
 	fertig_knopf = fertig
-	fertig.position = Vector2(120, 236)
+	fertig.position = Vector2(120, 230)
 	fertig.size = Vector2(110, 22)
 	var ab := STIL.knopf(tr("UI_MENUE_ZURUECK"), 9)
 	ab.pressed.connect(zug_melden.bind(["ab"]))
 	_fenster.add_child(ab)
 	ab_knopf = ab
-	ab.position = Vector2(250, 236)
+	ab.position = Vector2(250, 230)
 	ab.size = Vector2(110, 22)
 	var hilfe := STIL.label(tr("UI_MS_BALKEN_HILFE"), 8, STIL.GRAU)
-	hilfe.position = Vector2(12, 266)
-	hilfe.size = Vector2(456, 20)
+	# Umbrechen: Der deutsche Satz lief rechts aus dem Fenster (Review 23.12., R6-W4-124)
+	hilfe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hilfe.position = Vector2(12, 258)
+	hilfe.size = Vector2(456, 34)
 	hilfe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fenster.add_child(hilfe)
 	_auffrischen()
@@ -59,8 +61,9 @@ func zeigen(b: CQTestbildBalken) -> void:
 
 
 ## Bis „Fertig“ oder „Doch nicht“: "fertig" (sortiert), "falsch" (Fertig, aber noch nicht
-## sortiert) oder "ab". Im Testmodus kommt der Ausgang aus Spiel.vorgabe_auswahl (0 = sortieren,
-## sonst „falsch“), wie früher die Auswahl aus drei Reihenfolgen.
+## sortiert; die Anordnung bleibt, runde() läuft beim nächsten Aufruf weiter) oder "ab". Im
+## Testmodus kommt der Ausgang aus Spiel.vorgabe_auswahl (0 = sortieren, sonst „falsch“),
+## wie früher die Auswahl aus drei Reihenfolgen.
 func runde() -> String:
 	if automatik():
 		var w := (

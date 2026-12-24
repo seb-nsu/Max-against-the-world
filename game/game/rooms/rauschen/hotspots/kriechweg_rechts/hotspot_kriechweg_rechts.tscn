@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c5jplpbcqcu4"]
+
+[ext_resource type="Script" path="res://game/rooms/rauschen/hotspots/kriechweg_rechts/hotspot_kriechweg_rechts.gd" id="1_7tkx3"]
+
+[node name="KriechwegRechts" type="Area2D" unique_id=1166354709]
+script = ExtResource("1_7tkx3")
+script_name = "KriechwegRechts"
+description = "Kriechweg Rechts"
+cursor = 1
+interaction_polygon = PackedVector2Array(-32.5, -100, 32.5, -100, 32.5, 100, -32.5, 100)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1336633917]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

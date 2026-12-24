@@ -328,7 +328,7 @@ Szene. Kein Werbeblock: Die Goldene Fernbedienung bricht den Spot nach einer hal
 | FI\_DACH\_OPA\_0102 | Opa | Die Fernbedienung, Max! Hand auf, Fernbedienung rein. Das ist der ganze Trick. | jeder andere Klick während der Übergabe, abwechselnd mit 0104 |
 | FI\_DACH\_OPA\_0104 | Opa | Max. Die Fernbedienung. Ich halte die Hand nicht zur Dekoration auf. | jeder andere Klick während der Übergabe, abwechselnd mit 0102 |
 | FI\_DACH\_PIX\_0106 | Pixel | Er hält die Hand auf. Du hast, was hineingehört. Mehr Rätsel ist das hier wirklich nicht. | Hilfe-Pfote während der Übergabe |
-| FI\_DACH\_NAR\_0110 | – | Max gibt sie ihm. Glitzer, ein leises Plopp: In Opas Hand ist sie grau und abgegriffen. // Opa klappt hinten den Deckel auf, schiebt die Zelle von der Werkbank hinein, klappt zu. | Effekt Verwandlung, dann nur ein Klick; Opa hält ab jetzt die graue Fernbedienung |
+| FI\_DACH\_NAR\_0110 | – | Max gibt sie ihm. Glitzer, ein leises Plopp: In Opas Hand ist sie grau und abgegriffen. // Opa klappt hinten den Deckel auf, schiebt die Zelle hinein, klappt zu. | Effekt Verwandlung, dann nur ein Klick; Opa hält ab jetzt die graue Fernbedienung |
 | FI\_DACH\_OPA\_0120 | Opa | Die Zündkapsel. Fertig geladen. | hält sie hoch wie ein Schwert |
 | FI\_DACH\_MAX\_0130 | Max | Das ist eine Fernbedienung. |  |
 | FI\_DACH\_OPA\_0140 | Opa | Zündkapsel. Mit Tasten. |  |
@@ -574,6 +574,8 @@ Szene. Die Maschine fährt herunter, die Nadel sinkt, Dampf zieht ab. Die Ofent�
 | FI\_AUFL\_OPA\_0374 | Opa | Hätte ich. Und was hättest du gesagt? | sieht ihn lange an |
 | FI\_AUFL\_MAX\_0376 | Max | … Nein. Wahrscheinlich nicht. | nach einer Pause |
 | FI\_AUFL\_PIX\_0380 | Pixel | Es riecht nach Kuchen und nach Reue. // Reue riecht bei Menschen nach nassem Hund. Ich gehe ans Fenster. |  |
+| FI\_AUFL\_NAR\_0385 | – | Unter der Bodenluke klopft es. Dreimal, sehr geduldig. | danach freier Klick: Max öffnet die Luke (R6-FI-11) |
+| FI\_AUFL\_NAR\_0387 | – | Es klopft wieder. Von allein geht die Luke nicht auf. | jeder andere Klick |
 | FI\_AUFL\_NAR\_0390 | – | Die Luke geht auf. Oma steht in der Öffnung, Handtasche am Arm, und sieht: // Rauch, einen Kuchen, eine Prinzessin, einen Kater, ihren Mann. | Oma betritt den Dachboden; mit W3\_FREUND\_0815 zusätzlich der Roboter |
 | FI\_AUFL\_OMA\_0400 | Oma | Konrad. | nur das |
 | FI\_AUFL\_OPA\_0410 | Opa | Hildegard. Du bist früh. | Hildegard: festgelegt am 9. November 2026 |
@@ -642,7 +644,7 @@ Szene mit kurzer freier Phase. Wohnzimmer, Variante Geburtstag: Girlande, Luftba
 | FI\_WOHN\_MUT\_0270 | Mutter | Eier. Mehl. Batterien. Fernbedienung finden. // Und Milch. Wo ist die Milch? | liest vor |
 | FI\_WOHN\_NAR\_0280 | – | Stille. Pixel peilt vom Schrank aus das Sofa an. Den Sprung hat er tausendmal gemacht. // Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin. // Darauf steht etwas mit vielen Zeichen. | Opa hält das WLAN-Passwort hin |
 | FI\_WOHN\_OPA\_0290 | Opa | Das Passwort. Ehrenwort eines Wissenschaftlers. Hier. | leise |
-| FI\_WOHN\_NAR\_0300 | – | Max sieht den Zettel an. Dann steht er auf. Er nimmt ihn nicht. | Max steht auf, aufrechte Pose |
+| FI\_WOHN\_NAR\_0300 | – | Max sieht den Zettel an. Dann richtet er sich auf. Er nimmt ihn nicht. | Max steht aufrecht, Hände aus den Taschen |
 | FI\_WOHN\_MAX\_0310 | Max | Ich hol sie. | ohne Murren, zum ersten Mal |
 | FI\_WOHN\_NAR\_0320 | – | Pixel verfehlt das Sofa und fällt vor Schreck vom Schrank auf den Teppich. | Pixel fällt |
 | FI\_WOHN\_PIX\_0330 | Pixel | Er hat … Er hat gesagt … // Hat das jemand aufgenommen? Opa! Lief die Kamera? Irgendeine Kamera? | vom Boden |
@@ -693,13 +695,13 @@ Szene. Auf dem Weg zur Tür kommt Max am Zapp-O-Mat vorbei und dreht aus Gewohnh
 | FI\_SUPM\_MAX\_0075 | Max | Die Milch steht ganz hinten. Natürlich. Jeder Laden ist ein Dungeon, und die Milch ist der Schatz im letzten Raum. | Ansehen: Milchregal durch die Tür, zweites Mal |
 | FI\_SUPM\_MAX\_0080 | Max | Kein Rauschen, kein Kanal, nur eine Tür, die von selbst aufgeht. // Zum ersten Mal heute will niemand was von mir. | Benutzen: Automatische Tür |
 | FI\_SUPM\_NAR\_0090 | – | Die Tür gleitet auf. Max geht hinein. // Das Licht aus dem Laden fällt auf den Gehweg. Schwarzblende. | Ende, Titelthema setzt ein, Jingle Welt geschafft |
-| FI\_ABSP\_NAR\_0100 | – | Foto 1: Alle um den Couchtisch, der Kuchen angeschnitten, Oma mit Gabel, Opa mit Mehl im Haar. Im Zapp-O-Mat winken Kalle und Flimmer. Unterschrift: „Der Kuchen war keine Lüge.“ | Abspann-Foto 1 |
-| FI\_ABSP\_NAR\_0110 | – | Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus. // Oma hält das andere Ende. Unterschrift: „Der Dachboden wäre frei.“ | Abspann-Foto 2 |
-| FI\_ABSP\_NAR\_0120 | – | Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen. // Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“ | Abspann-Foto 3 |
-| FI\_ABSP\_NAR\_0130 | – | Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. Unterschrift: „Knuddel-Puddi, hau den Teig.“ | Abspann-Foto 4; nur Goblin-Weg A |
-| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Modell 08/15. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, mit W3\_FREUND\_0815 |
-| FI\_ABSP\_NAR\_0145 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Pixel. Pixel beschwert sich zurück. // Unterschrift: „Hausmeister unter sich.“ | Abspann-Foto 4; nur Goblin-Weg B, ohne W3\_FREUND\_0815 |
-| FI\_ABSP\_NAR\_0150 | – | Foto 5: Max' leerer Platz auf dem Sofa. // Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“ | Abspann-Foto 5 |
+| FI\_ABSP\_NAR\_0100 | – | Foto 1: Alle um den Couchtisch, der Kuchen angeschnitten, Oma mit Gabel, Opa mit Mehl im Haar. Im Zapp-O-Mat winken Kalle und Flimmer. | Abspann-Foto 1 |
+| FI\_ABSP\_NAR\_0110 | – | Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus. // Oma hält das andere Ende. | Abspann-Foto 2 |
+| FI\_ABSP\_NAR\_0120 | – | Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen. // Hermes kommt zur Tür herein, zu spät. | Abspann-Foto 3 |
+| FI\_ABSP\_NAR\_0130 | – | Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. | Abspann-Foto 4; nur Goblin-Weg A |
+| FI\_ABSP\_NAR\_0140 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Modell 08/15. | Abspann-Foto 4; nur Goblin-Weg B, mit W3\_FREUND\_0815 |
+| FI\_ABSP\_NAR\_0145 | – | Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen. // Er beschwert sich bei Pixel. Pixel beschwert sich zurück. | Abspann-Foto 4; nur Goblin-Weg B, ohne W3\_FREUND\_0815 |
+| FI\_ABSP\_NAR\_0150 | – | Foto 5: Max' leerer Platz auf dem Sofa. // Pixel liegt darauf, ein Auge offen, und sieht zur Tür. | Abspann-Foto 5 |
 | FI\_ABSP\_WAL\_0160 | Waldemar | Ich stand so lang unter der Brücke, hab Regeln gezählt und Ziegen gezählt … // Doch heute, ihr Leute, heut hab ich gewählt: Ich singe! Und niemand fällt ins Wasser! | Musical-Nummer, Strophe (Entwurf); Untertitel |
 | FI\_ABSP\_WAL\_0170 | Waldemar | Ein Ei und ein Mehl und ein Knopf und ein Licht, // vier Welten, ein Kuchen, und Milch gab es nicht! | Refrain (Entwurf) |
 | FI\_ABSP\_WAL\_0180 | Waldemar | Regel vierzehn b: Was man leiht, gibt man wieder. // Regel eins, ganz neu: Man singt seine Lieder! | zweite Strophe (Entwurf), Tonartwechsel |

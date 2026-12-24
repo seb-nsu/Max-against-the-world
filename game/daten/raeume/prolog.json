@@ -58,8 +58,8 @@
      330
     ],
     "von_treppenhaus": [
-     590,
-     310
+     570,
+     312
     ]
    },
    "tiefe": 0.85,
@@ -88,6 +88,16 @@
       253
      ],
      "wenn": "FI_KUCHEN_AN"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_fernbedienung_tisch.png",
+     "bilder": 1,
+     "pos": [
+      360,
+      253
+     ],
+     "wenn": "F1d"
     },
     {
      "art": "partikel",
@@ -1347,8 +1357,29 @@
       290
      ],
      "fps": 2,
-     "wenn": "FI_HEIMKEHR",
+     "wenn": "FI_RIEGEL",
      "sonst": "F1d"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_luke_frei.png",
+     "pos": [
+      495,
+      335
+     ],
+     "baseline": 1,
+     "wenn": "FI_HEIMKEHR",
+     "sonst": "FI_RIEGEL|F1d"
+    },
+    {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_luke_frei_2.png",
+     "pos": [
+      495,
+      335
+     ],
+     "baseline": 1,
+     "wenn": "F1d"
     },
     {
      "art": "bild",

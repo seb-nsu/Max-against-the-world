@@ -160,7 +160,7 @@ func _durchlauf() -> void:
 	# Welt 4, Ankunft: wieder ein R1 (Testbild). Der erste Klick gibt Stufe 1, nicht die Lösung.
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
-	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
+	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0090"), 10.0)
 	_pruefe(H.schritt_waehlen() == "R1", "Welt 4: R1 ist der offene Schritt")
 	_pruefe(
 		H.stufe("R1") == 0 and H.naechste_stufe_bereit("R1"),
@@ -189,9 +189,20 @@ func _durchlauf() -> void:
 
 	# Welt 4, Rätsel 4: Alle vier Alibis sind geprüft, offen ist nur noch der letzte Schritt (der
 	# Hyäne die Zeitschrift zeigen). Auch dafür muss Pixel etwas zu sagen haben.
-	for r in ["R1", "R2", "R3", "R4a", "R4b", "R4c", "R4d"]:
-		Z.loese(r)
+	Z.loese("R1")
+	Z.loese("R2")
+	# R6-W4-113: direkt nach dem Quiz der Wegweiser zum Zappen, nicht das Alibi des Geiers
+	_pruefe(H.schritt_waehlen() == "", "Welt 4 nach R2: kein Schritt (%s)" % H.schritt_waehlen())
+	await _pfote()
+	_pruefe(_gesagt("W4_HINT_PIX_9990"), "Welt 4 nach R2: Pfote schickt zum Zappen (9990)")
 	Z.besucht.append("savanne")
+	Z.besucht.append("gluecksrad")
+	_pruefe(
+		"R4a" in Z.offene_schritte() and "R4d" in Z.offene_schritte(),
+		"Welt 4, Savanne besucht: Alibis offen (%s)" % [Z.offene_schritte()]
+	)
+	for r in ["R3", "R4a", "R4b", "R4c", "R4d"]:
+		Z.loese(r)
 	_pruefe(
 		Z.status("R4") == "offen" and H.schritt_waehlen() == "R4",
 		"Welt 4: letzter Schritt von R4 offen und gewählt"
@@ -200,6 +211,14 @@ func _durchlauf() -> void:
 	_pruefe(
 		_gesagt("W4_HINT_PIX_0700"), "Welt 4, R4 nach den vier Alibis: Stufe 1 (W4_HINT_PIX_0700)"
 	)
+
+	# R6-W4-204: Nach R4 zeigt die Pfote auf Sender, die Max noch nicht betreten hat
+	Z.loese("R4")
+	_pruefe(Z.offene_schritte() == ["R5a", "R11a"], "Welt 4 nach R4: %s" % [Z.offene_schritte()])
+	# R6-W4-205: Die Sonnenbrille löst R8, R7 bleibt offen (Pflicht für R13)
+	for r in ["R5a", "R5b", "R5", "R6", "R8"]:
+		Z.loese(r)
+	_pruefe("R7" in Z.offene_schritte(), "Welt 4 nach R8 ohne R7: R7 bleibt offen")
 
 	# Welt 1, Rätsel 10: Offen sind die Wege R10a und R10b, die drei Zeilen stehen beim
 	# Sammelschritt R10. Die Pfote muss sie für einen offenen Weg finden.
@@ -253,6 +272,14 @@ func _durchlauf() -> void:
 		stufe_3 == ["FI_HINT_PIX_0100"],
 		"Finale, Schritt B mit Roboter: Stufe 3 nennt Modell 08/15 (%s)" % [stufe_3]
 	)
+	# R6-FI-19: Nach der roten Taste sind Riegel und Hundekuchen keine offenen Ziele mehr
+	Z.abschnitt = "finale"
+	Z.loese("F1d")
+	_pruefe(
+		not "F1a" in Z.offene_schritte() and not "F2" in Z.offene_schritte(),
+		"Finale nach F1d: %s" % [Z.offene_schritte()]
+	)
+	Z.abschnitt = "welt-4"
 
 
 ## Klick auf die Hilfe-Pfote in der Leiste; wartet, bis Pixel ausgeredet hat.

@@ -132,6 +132,6 @@ interaction_polygon = PackedVector2Array(-37.5, -14, 37.5, -14, 37.5, 14, -37.5,
 position = Vector2(187, 330)
 
 [node name="VonTreppenhaus" parent="Markers" unique_id=70989407 instance=ExtResource("12_xnbt0")]
-position = Vector2(590, 310)
+position = Vector2(570, 312)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1306791846]

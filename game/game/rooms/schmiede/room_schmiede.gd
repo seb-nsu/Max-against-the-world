@@ -44,7 +44,7 @@ func _nach_uebergang() -> void:
 ## Hämmern spielt der Arbeitszyklus aus CQGestenEinsatz.WARTEN (ins Feuer, Blasebalg, zum Amboss).
 const HAEMMERN_AN := true
 const AUFSCHLAG_BILD := 8  # Bild in „haemmern“, in dem der Hammer das Hufeisen trifft
-const EISEN := Vector2(266, 182)  # glühendes Hufeisen auf dem Amboss
+const EISEN := Vector2(248, 181)  # glühendes Hufeisen auf dem Amboss
 var _letztes_bild := -1
 
 

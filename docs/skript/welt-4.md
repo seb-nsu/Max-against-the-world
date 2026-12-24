@@ -581,6 +581,7 @@ Max kommt durch die Grabplatte in den Keller. Die verkettete Tür nach oben blei
 | W4\_KELL\_VAT\_0310 | Sitcom-Vater | Wo ist das Fondue? Wo ist meine Frau? Wo ist das Publikum? Warum ist es hier so … echt? | sieht sich um; kein LAC |
 | W4\_KELL\_MAX\_0320 | Max | Sie sind in einem Keller, in einem ganz anderen Sender. Und die Tür gehört jetzt mir. Also, dem Keller. |  |
 | W4\_KELL\_VAT\_0330 | Sitcom-Vater | Ich warte hier, bis jemand lacht. | setzt sich auf eine Kiste; bleibt als Deko |
+| W4\_KELL\_NAR\_0430 | – | Etwas klimpert auf den Boden. |  |
 | W4\_KELL\_MAX\_0340 | Max | Die Geister haben was verloren: eine Taste mit durchgestrichenem Lautsprecher. Die haben die ganze Zeit auf Stumm gelebt. | Nehmen: Taste Stumm |
 | W4\_KELL\_PIX\_0350 | Pixel | Stumm. Die Taste, die ich mir seit Jahren wünsche. // Für dich, für Gerd und für diese Lachkonserve. Bei der Lachkonserve drücke ich zweimal. | nach 0340 |
 | W4\_KELL\_MAX\_0360 | Max | Die Tür geht auf, und keiner platzt rein. Das ist fast enttäuschend. | Benutzen: Sitcom-Tür im Keller; Weg in die Halle |
@@ -1059,7 +1060,7 @@ Szene. Der Aufzug öffnet sich auf eine Talkshow-Bühne: goldenes Sofa, Applaus-
 | W4\_STUD\_NAR\_0330 | – | Die Quotenanzeige über der Bühne beginnt zu fallen: 99 … 87 … 63. Zappmann sieht hin. | sichtbarer Grund: Quote fällt |
 | W4\_STUD\_ZAP\_0340 | Zappmann | Die Quote. Sie fällt. Wenn niemand zuschaut, bin ich … | steht halb auf |
 | W4\_STUD\_MAX\_0350 | Max | Niemand soll zuschauen. Alle sollen alles gleichzeitig sehen. Dann weiß keiner mehr, was er gucken soll. Sendersuchlauf. | Sendersuchlauf, Schritt 5 |
-| W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände. | Szene: Aufgeben |
+| W4\_STUD\_NAR\_0360 | – | Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme und legt das Gesicht in die Hände. | Szene: Aufgeben |
 | W4\_STUD\_ZAP\_0370 | Zappmann | Null. Niemand. Nicht mal ich. | leise |
 | W4\_STUD\_MAX\_0380 | Max | Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt. |  |
 | W4\_STUD\_ZAP\_0390 | Zappmann | Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen. // Sie gehört einem alten Mann, den ich von früher kenne. Sag ihm … sag ihm, 1977 ist verziehen. | zieht die Goldene Fernbedienung aus dem Holster, hält sie Max hin |

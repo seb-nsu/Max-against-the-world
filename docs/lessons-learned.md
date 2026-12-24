@@ -1192,8 +1192,44 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Bilder mit Schrift im Raum** bekommen eine englische Fassung `<name>_en.png`; `CQRaum.bild_in_sprache` nimmt sie für `vordergrund`. Leuchtfliesen und ähnliche Effekte liegen über allem auf ihrer Fläche: Figuren dahinter stellen, nicht darauf.
 - **Raumaufnahme mit Effekten:** Effekte entstehen nur ohne Testmodus. Für Aufnahmen den Testmodus nach dem Raumwechsel ausschalten und `_effekte_setzen()` aufrufen.
 
+## 48. Speichern und Abläufe (24. Dezember 2026, Review R6 Paket A)
 
-## 48. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
+- **`in_szene` allein sagt nicht, ob gerade etwas läuft.** Zwischen zwei Szenen eines Ablaufs und in offenen Auswahlmenüs ist es null. Speichern und Laden fragen darum zusätzlich `Spiel.ablauf_offen()`. Wer außerhalb der Regeln eine Szenenfolge startet, umschließt sie mit `ablauf_beginnt()` und `ablauf_endet()`.
+- **Spielstände tragen Laufflächen aller Räume.** Nach einer Änderung am Raumbild galten in alten Ständen die alten Flächen. Beim Laden kommt deshalb nur noch „an/aus“ aus dem Stand, die Form immer aus dem Raum.
+- **Neustart mit den Argumenten von `OS.get_cmdline_args()`:** Godot liefert den Bildschirmtreiber mit anderer Schreibweise zurück, als es ihn annimmt. Solche Argumente vor dem Neustart entfernen.
+
+## 49. Führung und Bedienung (24. Dezember 2026, Review R6 Paket B)
+
+- **„Nichts mehr offen“ darf nur kommen, wenn wirklich nichts offen ist.** In Welt 4 ist jeder Sender per Taste erreichbar, die Raumsperre in `Zustand.status()` hielt Schritte trotzdem zu. Ausnahmen stehen in `ERREICHBAR_AB`, `ERST_NACH_RAUM` und `VERPASST`. Liegt nur noch ein Gegenstand herum, zeigt die Regel `hinweis_liegt` darauf (geschriebener Text ohne Stimme).
+- **Auswahlmenüs mit „A, B, C“ oder „Bild 1 bis 4“ brauchen den Inhalt im Menü.** Die Quizantworten werden aus Gerds vertonter Zeile gelesen (`_quizkarte`), die Einzelbilder aus Raumbild und Figur gezeichnet. So bleibt der Ton unverändert.
+- **Jede Überlagerung braucht einen Rückweg und die Pfote.** Das Bild-in-Bild war der letzte Bildschirm ohne Esc.
+- **Klickflächen von Minispielen, die auf jeden Klick hören** (Tanz), müssen ihre eigenen Knöpfe ausnehmen, sonst zählt der Knopfdruck als Spielzug.
+
+## 50. Einbau, Plätze, Klickflächen (24. Dezember 2026, Review R6 Paket C)
+
+- **Klickflächen ohne Bild fallen erst beim Hinsehen auf.** Skriptzeilen mit „Ansehen: …“ erzeugen in `godot_raeume.py` automatisch einen Hotspot. Gibt es das Ding im Raum nicht (Gegenstand aus dem Inventar), gehört es unter `ohne:` im Layout, und die Zeile hängt am Inventar.
+- **Plätze von Figuren immer mit allen Gästen prüfen** (mit und ohne Modell 08/15). Gehpunkte zum Reden dürfen in keiner anderen Figur liegen; `finale_anspiel` und `welt_4_anspiel` prüfen das (`standplatz_probleme`).
+- **Eine Figur, die nicht mehr nachläuft, kann etwas verdecken.** Seit der Partner auf seinem Platz neben der Lauffläche bleibt, stand Max vor dem Ohrensessel und Pixel kam nicht mehr daran. Nach „Wechsle zu mir“ macht Max darum Platz.
+- **Größere Tiere brauchen eigene Klickflächen** (`KLICKFLAECHEN` in `cq_figur.gd`). Klickwege, die am Bildrand auf den Boden klicken, danach neu laufen lassen.
+
+## 51. Schluss inszenieren (24. Dezember 2026, Review R6 Paket D)
+
+- **Über den Abspann-Fotos keine Sprechblasen.** Popochius Blasen liegen unter der Foto-Ebene und warten auf einen Klick, den niemand erwartet. `Spiel.sagen_ueber_bild()` zeigt den Text auf der Ebene der Erzählzeilen und läuft von selbst weiter; mit `takt` im Tempo eines Lieds.
+- **Kein Text in Bildern.** Unterschriften stehen als Text aus `ui.csv` über dem Foto, damit sie in jeder Sprache stimmen.
+- **Was die Erzählzeile ankündigt, darf nicht schon im Hintergrundbild zu sehen sein.** Der gemalte Riegel wird bis zur Zeile durch ein Deckbild verdeckt (`tools/grafik_finale/luke_ohne_riegel.py`: Ausschnitt aus dem Grundbild, Farben linear an das neue Licht angepasst).
+- **Lange Szenen teilen heißt: eine Handlung, die nur der Spieler auslösen kann** (Luke öffnen, Kuchen, Gerd ansprechen). Danach braucht jeder andere Klick eine Antwort und die Pfote einen Hinweis. Spielstände von mittendrin und Klickwege mitziehen.
+- **`film an NAME 3` in den Klickwegen** (`--bild`) nimmt eine ganze Szene als Bildfolge auf. Damit fallen verdeckte Figuren auf, die Einzelfotos am Ende nicht zeigen (Oma kam in Opa aus der Luke).
+
+## 52. Nachzügler (24. Dezember 2026, Review R6)
+
+- **Eine Layout-Änderung ist erst im Spiel, wenn auch die Szene stimmt.** Rechtecke in `tools/layout/*.yaml` sind für schon angelegte Objekte nur Startwerte. Neue Objekte legt `--cq-bauen` an, verschobene müssen in der `room_*.tscn` nachgezogen werden. Nach `--cq-bauen` immer `git diff` ansehen: Der Lauf hat im Rauschen die Lauffläche `Boden` gelöscht und `project.godot` umgeschrieben, beides zurückgenommen.
+- **Schritte aus einer Szenenliste nach der Szene wiederholen, wenn das Bild daran hängt.** Mit Esc fielen die Scherben der Keksdose aus. Die Funktion muss dafür mehrfach laufen dürfen.
+- **Zwei Funde, die sich im Raum ähneln, mit einer Probe je Fund prüfen** (`funde/…txt`, Stand holen, klicken, Foto). Das volle Durchspiel war grün, obwohl das zweite Tor im Rauschen noch fehlte.
+- **Kostümvarianten nur mit den Bewegungen bauen, die im Kostüm laufen können.** Der Käsemann war eine Kopie aller 80 Bewegungen von Max, 20 davon kommen vor. Jede Änderung an Max musste umsonst nachgezogen werden. Ermitteln: Räume und Schalter der Variante, dann die Gesten-Tabellen und `max_geste`, zuletzt ein Probelauf, der fehlende Bewegungen meldet.
+- **Klickwege nach Minispielen mit `bis` auf das Ergebnis warten lassen, nicht mit `warte 2`.** Ciceros neuer Abgang (R6-FA-11) machte das Ringen etwas länger, und der Klicktest Welt 2 brach im Hauptstand ab, obwohl das Spiel in Ordnung war. Jetzt wartet er, bis der Paraden-Plan in der Reisetasche liegt.
+
+
+## 53. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
 
 - **Kontaktbogen reicht nicht.** Geteilter Kopf (Waldemar), schwebendes Buch und dritter Arm (Klon) waren im kleinen Bogen nicht zu sehen. Jedes Bild mindestens dreifach vergrößert ansehen und je Bild fragen: Ist der Kopf ganz? Wie viele Arme und Hände? Welche Hand hält den Gegenstand, und ist es dieselbe wie im Bild davor? Ist der Gegenstand derselbe wie im Stand?
 - **Ausschnitt nie durch den Kopf legen.** Animiert wird höchstens 256 x 256. Bei größeren Figuren muss der ganze bewegte Kopf im Ausschnitt liegen, sonst bleibt die obere Hälfte stehen.

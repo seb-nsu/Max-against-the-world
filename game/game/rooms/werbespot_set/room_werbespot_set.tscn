@@ -50,12 +50,12 @@ texture = ExtResource("4_2syh0")
 description = "UI_RAUM_WERBESPOT_SET"
 
 [node name="TasteSendersuchlauf" parent="Props" unique_id=566147057 instance=ExtResource("5_l1xsj")]
-position = Vector2(639, 263)
+position = Vector2(985, 331)
 texture = ExtResource("6_0crka")
 description = "UI_OBJ_TASTE_SENDERSUCHLAUF"
-baseline = 5
-walk_to_point = Vector2(1, 57)
-interaction_polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+baseline = 9
+walk_to_point = Vector2(0, 9)
+interaction_polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1194914796]
 

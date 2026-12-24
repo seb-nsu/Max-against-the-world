@@ -435,6 +435,11 @@ func hat_stimme(schluessel: String) -> bool:
 	return stimme_zu(schluessel) != null
 
 
+## Laufende Aufnahme abbrechen (Text über einem Bild weggeklickt, Spiel.sagen_ueber_bild).
+func stimme_aus() -> void:
+	_stimme.stop()
+
+
 ## Sekunden bis zum Ende dieser Aufnahme, INF solange sie nicht läuft (für Gesten auf ein Wort am Satzende).
 func stimme_rest(schluessel: String) -> float:
 	if schluessel != stimme_schluessel or not _stimme.playing or _stimme.stream == null:

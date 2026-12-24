@@ -97,6 +97,7 @@ func save_game(slot := 1, description := "") -> bool:
 		aufloesung_hoehe = _hoehe(),
 		platz = platz_name(slot),
 		beschreibung = description,
+		ende_gesehen = _zustand().ist("FI_ENDE_GESEHEN"),
 		datum = Time.get_datetime_string_from_system(false, true),
 		zeitstempel = Time.get_unix_time_from_system(),
 		spielzeit = _zustand().spielzeit,
@@ -312,6 +313,7 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 			_restore_inventory_entry(_ganzzahlig(entry))
 	PopochiuUtils.i.is_restoring = false
 
+	_laufflaechen_aus_dem_raum(loaded_data.get("rooms", {}))
 	for type in ["rooms", "characters", "inventory_items"]:
 		if loaded_data.has(type):
 			_load_state(type, loaded_data)
@@ -325,6 +327,23 @@ func daten_anwenden(loaded_data: Dictionary) -> Dictionary:
 		if loaded_data.globals.has("custom_data") and PopochiuUtils.globals.has_method("on_load"):
 			PopochiuUtils.globals.on_load(loaded_data.globals.custom_data)
 	return loaded_data
+
+
+## Umrisse der Laufflächen kommen immer aus dem Raum, aus dem Stand nur, ob die Fläche an ist (Review 23.12.,
+## R6-W4-104): Popochiu schreibt die Flächen aller Räume in jeden Stand; nach einer Änderung am Layout blieb
+## Max mit einem alten Stand mitten im Raum stehen.
+static func _laufflaechen_aus_dem_raum(raeume: Variant) -> void:
+	if not raeume is Dictionary:
+		return
+	for raum in raeume:
+		var flaechen: Variant = (
+			raeume[raum].get("walkable_areas") if raeume[raum] is Dictionary else null
+		)
+		if not flaechen is Dictionary:
+			continue
+		for name in flaechen:
+			var alt: Dictionary = flaechen[name]
+			flaechen[name] = {enabled = alt.enabled} if alt.has("enabled") else {}
 
 
 func _inventare_leeren(gespeichert: Variant) -> void:

@@ -1,20 +1,18 @@
 keys,en
 FI_ABSP_MAX_0030,Of course it is.
 FI_ABSP_NAR_0010,Max walks past the Zap-O-Matic. His hand finds the dial all by itself. Click.
-FI_ABSP_NAR_0100,"Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic. Caption: ""The cake was not a lie."""
+FI_ABSP_NAR_0100,"Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic."
 FI_ABSP_NAR_0110,Photo 2: Zeldina measures the living-room wall with Mouldword's wand.
-FI_ABSP_NAR_0110_2,"Grandma holds the other end. Caption: ""The attic would be available."""
+FI_ABSP_NAR_0110_2,Grandma holds the other end.
 FI_ABSP_NAR_0120,"Photo 3: Archimedes in Grandpa's bathtub, Ramses between two slices of cake, undecided."
-FI_ABSP_NAR_0120_2,"Hermes comes through the door, too late. Caption: ""Eureka. Again."""
-FI_ABSP_NAR_0130,"Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon. Caption: ""Cuddles-Pudding, hit the dough."""
+FI_ABSP_NAR_0120_2,"Hermes comes through the door, too late."
+FI_ABSP_NAR_0130,"Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon."
 FI_ABSP_NAR_0140,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0140_2,He complains to Model 08/15.
-FI_ABSP_NAR_0140_3,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0145,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0145_2,He complains to Pixel. Pixel complains back.
-FI_ABSP_NAR_0145_3,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0150,Photo 5: Max's empty spot on the sofa.
-FI_ABSP_NAR_0150_2,"Pixel lies on it, one eye open, looking at the door. Caption: ""He's getting it."""
+FI_ABSP_NAR_0150_2,"Pixel lies on it, one eye open, looking at the door."
 FI_ABSP_PIX_0040,"That is a cliffhanger. I hate cliffhangers, young man."
 FI_ABSP_PIX_0040_2,"I hate them almost as much as time travel, and that is saying something."
 FI_ABSP_PIX_0200,He fetched the milk. Voluntarily. Without a password.
@@ -43,6 +41,7 @@ FI_AUFL_MAX_0200_3,For a shopping list.
 FI_AUFL_MAX_0220,And the remote? This afternoon you asked me whether I'd seen it.
 FI_AUFL_MAX_0250,And you tried to tell me what he's baking in the comic channel. Then came the anvil.
 FI_AUFL_MAX_0270,"And Zappmann? You know him. Long story, you blinked. I've got time."
+FI_AUFL_MAX_0295,Grandpa. Zappi says 1977 is forgiven.
 FI_AUFL_MAX_0300,"That's why the travel posters. That's why the box of remotes. And that's why ""preheat""."
 FI_AUFL_MAX_0320,And what's the cake for? What was the whole end of the world for?
 FI_AUFL_MAX_0340,You were too lazy to go shopping.
@@ -57,6 +56,8 @@ FI_AUFL_NAR_0010_3,Silence.
 FI_AUFL_NAR_0030,The wooden spoon falls out of the door and sticks to the floor. The door swings open.
 FI_AUFL_NAR_0040,"A smell billows out of the machine. Warm, sweet, brown."
 FI_AUFL_NAR_0190,Nobody says anything. Zeldina looks at the ceiling as if checking for damp.
+FI_AUFL_NAR_0385,"There's a knock from under the hatch. Three times, very patient."
+FI_AUFL_NAR_0387,Another knock. The hatch won't open by itself.
 FI_AUFL_NAR_0390,"The hatch opens. Grandma stands in the opening, handbag on her arm, and sees:"
 FI_AUFL_NAR_0390_2,"smoke, a cake, a princess, a cat, her husband."
 FI_AUFL_NAR_0520,"Grandma takes a dog biscuit, bites into it, chews. Pixel makes his horrified face."
@@ -85,7 +86,6 @@ FI_AUFL_OPA_0280,"1977. ""Zappi's Dollhouse."" I was the crafts uncle. Every Sat
 FI_AUFL_OPA_0280_2,In the last episode I demonstrated an oven live. It exploded. Live. With dough. All over Zappi.
 FI_AUFL_OPA_0290,"After that, nobody wanted him in front of a camera. So he built himself his own channel."
 FI_AUFL_OPA_0290_2,"And ever since, I only bake in secret. In the attic. With a safety lock."
-FI_AUFL_MAX_0295,Grandpa. Zappi says 1977 is forgiven.
 FI_AUFL_OPA_0330,The red circle. Today. Grandma's birthday.
 FI_AUFL_OPA_0330_2,"I forgot it. Until last night. And shopping … the queue at the till, the parking, the people."
 FI_AUFL_OPA_0330_3,I had a television that leads into worlds. So.
@@ -118,7 +118,7 @@ FI_DACH_NAR_0010_2,The Golden Remote in Max's hand blinks once. Cut to the attic
 FI_DACH_NAR_0080,Grandpa takes the egg out of the box and solemnly places it in the left socket.
 FI_DACH_NAR_0080_2,Then the flour sack in the right one. The machine swallows both with a clack.
 FI_DACH_NAR_0110,"Max hands it over. Glitter, a soft pop: in Grandpa's hand it is grey and worn."
-FI_DACH_NAR_0110_2,"Grandpa flips open the cover on the back, slides in the cell from the workbench, snaps it shut."
+FI_DACH_NAR_0110_2,"Grandpa flips open the cover on the back, slides in the cell, snaps it shut."
 FI_DACH_NAR_0190,Grandpa points the detonator at the receiver and presses. The machine hums into life.
 FI_DACH_NAR_0190_2,"Lamps blink, smoke rises, the needle on the pressure gauge creeps to the right."
 FI_DACH_NAR_0210,The doorbell rings downstairs. Twice. A voice calls up from below.
@@ -387,7 +387,7 @@ FI_WOHN_NAR_0250,"She picks a crumpled note up off the coffee table, right next 
 FI_WOHN_NAR_0280,Silence. Pixel sizes up the sofa from the cupboard. He has made that jump a thousand times.
 FI_WOHN_NAR_0280_2,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,It has something with lots of characters on it.
-FI_WOHN_NAR_0300,Max looks at the note. Then he stands up. He doesn't take it.
+FI_WOHN_NAR_0300,Max looks at the note. Then he straightens up. He doesn't take it.
 FI_WOHN_NAR_0320,Pixel misses the sofa and falls off the cupboard onto the carpet in shock.
 FI_WOHN_OMA_0020,"It's risen. I'll give you that, Konrad. It's risen."
 FI_WOHN_OMA_0040,A cake without milk? Konrad.
@@ -1731,8 +1731,8 @@ W1_SMAU_MAX_0085,"The egg has a faint scale pattern, and when I hold my hand ove
 W1_SMAU_MAX_0087,"Smaugi's brooding on it like it's his favourite cushion. First all this junk has to go, then we can talk about the egg."
 W1_SMAU_MAX_0100,"Gold, heaps of it. And he's sitting on it like it's a beanbag."
 W1_SMAU_MAX_0105,"A coin rolls down the pile, and Smaugi flinches. I bet he counts them in his sleep."
-W1_SMAU_MAX_0110,A crooked chandelier. Zeldina's already measuring the ceiling.
 W1_SMAU_MAX_0108,"A crooked chandelier. It's just hanging here, waiting for someone with a dining table."
+W1_SMAU_MAX_0110,A crooked chandelier. Zeldina's already measuring the ceiling.
 W1_SMAU_MAX_0115,"One candle's crooked. Zeldina's looked at it twice already, she's planning a renovation."
 W1_SMAU_MAX_0120,"A bundle of rusty swords with no names. For Humbert, that would be a shelter full of puppies."
 W1_SMAU_MAX_0125,"There's still a tag on this one: ""Used only once."" My guess: on the dragon. Bad track record."
@@ -2998,9 +2998,9 @@ W2_HINT_PIX_0920,"The Greeks rant about the Romans, and the man in the barrel ra
 W2_HINT_PIX_0920_2,One of us two fits into that barrel. Guess which.
 W2_HINT_PIX_0930,"Talk to the Greeks in the crowd, then switch to me and send me into the barrel."
 W2_HINT_PIX_0930_2,"Seven comebacks, five insults. That is enough even for you."
+W2_HINT_PIX_1005,Ask Cicero at the agora what he is looking for first. Then ask Archimedes. He will be touchy.
 W2_HINT_PIX_1011,"Cicero wants a grave, but Archimedes is alive. And Archimedes would like to design his grave himself."
 W2_HINT_PIX_1011_2,Ask him. He will be touchy. Ask him anyway.
-W2_HINT_PIX_1005,Ask Cicero at the agora what he is looking for first. Then ask Archimedes. He will be touchy.
 W2_HINT_PIX_1012,"One hundred and thirty-seven years, not one younger. Stone ages on the ferry."
 W2_HINT_PIX_1012_2,The ferryman gives the years for each stretch. Do the maths. I shall wait.
 W2_HINT_PIX_1021,Take the design to the pyramid workers in the Nile delta. Without a design they deliver gravel.
@@ -4597,9 +4597,9 @@ W3_KERN_PIX_0220,You switched off a food mixer with three sentences.
 W3_KERN_PIX_0220_2,"Normally I need a paw, a table edge and a good moment for that."
 W3_KERN_PIX_0330,"No hugs. That is sadder than a dog biscuit in a biscuit bag, and I have seen one with my own eyes."
 W3_KERN_PIX_0350,"The missing rules are not in the lab. Switch to me, then I shall shake your pod."
-W3_KERN_PIX_0357,One rule is still hanging on a wall. In the chamber with the scribbles.
 W3_KERN_PIX_0355,"What you are looking for, you are already carrying around with you."
 W3_KERN_PIX_0355_2,I carry everything around with me as well. Mostly fur.
+W3_KERN_PIX_0357,One rule is still hanging on a wall. In the chamber with the scribbles.
 W3_KERN_PIX_0415,"That thing glows like a heat pad, you say. If I were there, I would lie down on it at once."
 W3_KERN_PIX_0415_2,For about half a second. After that I believe I would change my mind.
 W3_KERN_PIX_0460,Oven-warm biscuits. In your bag. For humans. I can smell them through the speaker. That is technically impossible and cruel anyway.
@@ -4608,6 +4608,7 @@ W3_KERN_PIX_0510_2,Write it down: batteries. For the tin opener. That is my wish
 W3_KERN_PIX_0520,Or in a remote control. Just a thought. I have a lot of thoughts. Most of them about fish.
 W3_KERN_PIX_0910,"The food mixer has an excuse for standing around, it is switched off. What is yours?"
 W3_KERN_PIX_0920,It is hot down there. I can feel it through the cable. Do something cold. I mean that as a hint and as a life lesson.
+W3_KUCH_KUC_0615,Milk! Milk! Milk!
 W3_KUCH_MAX_0020,I wasn't going to …
 W3_KUCH_MAX_0040,"I'm not smashing anything here. I'm not touching anything, I'm just standing around, and I'm really good at that."
 W3_KUCH_MAX_0110,What about the piggy bank?
@@ -4669,7 +4670,6 @@ W3_KUCH_MAX_0950,Then I won't ask again.
 W3_KUCH_NAR_0200,"Max shakes the piggy bank. It doesn't jingle, it rustles. Then it slips out of his hand."
 W3_KUCH_NAR_0200_2,"Shards, and among them a rolled-up slip of paper."
 W3_KUCH_NAR_0610,The little door of the clock flips open.
-W3_KUCH_KUC_0615,Milk! Milk! Milk!
 W3_KUCH_ORA_0010,Sit down. You're about to ask whether I really know everything in advance. Yes. Then you'll want a biscuit. No. They're still hot.
 W3_KUCH_ORA_0030,"You were. And before you leave, you'll smash my piggy bank. The blue one. On the shelf."
 W3_KUCH_ORA_0030_2,I've left it where it is all the same. You shouldn't do fate's work for it.
@@ -5912,6 +5912,7 @@ W4_KELL_MAX_0420,"Rewind. The ghosts float backwards, but the door was shut befo
 W4_KELL_NAR_0220,"Picture-in-picture: on the left the sitcom kitchen with its door, on the right the cellar."
 W4_KELL_NAR_0220_2,A thin white frame separates them.
 W4_KELL_NAR_0270,"The chains fall, the chained door is gone. In its place stands the cheerful wooden door with the round window; warm light spills down the steps."
+W4_KELL_NAR_0430,Something clatters onto the floor.
 W4_KELL_PIX_0050,I would not get too close. Things live in televisions like that.
 W4_KELL_PIX_0050_2,"I know that first-paw, because I am currently living in one myself."
 W4_KELL_PIX_0070,Tape spaghetti in four courses.
@@ -6269,7 +6270,7 @@ W4_STUD_NAR_0230_3,"""Zappi's Dollhouse, 1977."""
 W4_STUD_NAR_0260,"The applause track kicks in, deafening. Zappmann's answer is drowned out."
 W4_STUD_NAR_0280,Silence. The applause sign goes dark. Zappmann sits on the sofa and says nothing.
 W4_STUD_NAR_0330,The ratings display above the stage starts to drop: 99 … 87 … 63. Zappmann looks up at it.
-W4_STUD_NAR_0360,"Every channel plays at once: Gerd is selling, the laugh track is laughing, the lion roars, the zombies dance, VRRROOM. The ratings drop to zero. Zappmann lowers his arms, sits down and buries his face in his hands."
+W4_STUD_NAR_0360,"Every channel plays at once: Gerd is selling, the laugh track is laughing, the lion roars, the zombies dance, VRRROOM. The ratings drop to zero. Zappmann lowers his arms and buries his face in his hands."
 W4_STUD_PIX_0060,"He knows your life, young man. Apparently he has broadcast it."
 W4_STUD_PIX_0060_2,I just hope not the episode where you tried to make toast in bed.
 W4_STUD_PIX_0120,Max. Max! You have grown into the sofa!

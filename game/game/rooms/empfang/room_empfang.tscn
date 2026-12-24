@@ -81,11 +81,11 @@ walk_to_point = Vector2(-2, 53)
 interaction_polygon = PackedVector2Array(-104, -45, 104, -45, 104, 45, -104, 45)
 
 [node name="Samtkordeln" parent="Hotspots" unique_id=1074753734 instance=ExtResource("10_w28f6")]
-position = Vector2(622.5, 282.5)
+position = Vector2(641, 258)
 description = "UI_OBJ_SAMTKORDELN"
-baseline = 42
-walk_to_point = Vector2(-2.5, 47.5)
-interaction_polygon = PackedVector2Array(-97.5, -42.5, 97.5, -42.5, 97.5, 42.5, -97.5, 42.5)
+baseline = 18
+walk_to_point = Vector2(-21, 72)
+interaction_polygon = PackedVector2Array(-111, -18, 111, -18, 111, 18, -111, 18)
 
 [node name="LogoAnDerWand" parent="Hotspots" unique_id=709802914 instance=ExtResource("11_m16ex")]
 position = Vector2(640, 42.5)
@@ -106,7 +106,7 @@ interaction_polygon = PackedVector2Array(-40, -75, 40, -75, 40, 75, -40, 75)
 position = Vector2(862.5, 202)
 description = "UI_RAUM_ZAPPMANNS_STUDIO"
 baseline = 84
-walk_to_point = Vector2(-2.5, 98)
+walk_to_point = Vector2(-77.5, 110)
 cursor = 9
 interaction_polygon = PackedVector2Array(-62.5, -84, 62.5, -84, 62.5, 84, -62.5, 84)
 
@@ -114,7 +114,7 @@ interaction_polygon = PackedVector2Array(-62.5, -84, 62.5, -84, 62.5, 84, -62.5,
 position = Vector2(863, 85)
 description = "UI_OBJ_ON_AIR_LAMPE"
 baseline = 17
-walk_to_point = Vector2(-3, 215)
+walk_to_point = Vector2(-78, 227)
 
 [node name="Regions" type="Node2D" parent="." unique_id=160975585]
 
@@ -127,7 +127,7 @@ position = Vector2(790, 330)
 position = Vector2(1040, 300)
 
 [node name="VonZappmannsStudio" parent="Markers" unique_id=1350248523 instance=ExtResource("16_kxpaq")]
-position = Vector2(860, 300)
+position = Vector2(785, 312)
 
 [node name="VonGluecksrad" parent="Markers" unique_id=2133576450 instance=ExtResource("17_tir5s")]
 position = Vector2(640, 330)

@@ -5,6 +5,8 @@ extends CanvasLayer
 ## Seite 2: Regeln und Passwort-Teile (erst nach geöffneter Nahansicht; im Prolog leer;
 ##          die Graubox zeigt nur den Namen der Nahansicht).
 ## Seite 3: Pixels Einkaufsliste (je Welt ein Wunsch; im Prolog leer), siehe einkaufsliste().
+## Seite 4: Opas Nachrichten von der Lichterkette, sobald es welche gibt (Welt 4 und Finale), siehe
+##          nachrichten().
 
 signal geschlossen
 
@@ -14,6 +16,16 @@ const SEITE_BILD := "res://grafik/oberflaeche/notizbuch_seite.png"
 const TINTE := Color("34243c")
 const TINTE_HELL := Color("7a5c48")
 const SEITEN := ["UI_NOTIZBUCH_ZIELE", "UI_NOTIZBUCH_REGELN", "UI_NOTIZBUCH_EINKAUF"]
+## Opas Antworten, Reihenfolge wie NACHRICHTEN in skripte/welt_4.gd
+const OPA_NACHRICHTEN := [
+	"W4_HALL_OPA_0060",
+	"W4_HALL_OPA_0100",
+	"W4_HALL_OPA_0130",
+	"W4_HALL_OPA_0170",
+	"W4_HALL_OPA_0200",
+	"W4_HALL_OPA_0230"
+]
+const LEER := ["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"]
 
 var seite := 0
 var _inhalt: VBoxContainer
@@ -29,6 +41,11 @@ const BREITE := 470.0
 
 func _ready() -> void:
 	layer = 12
+	# Neben der Seite lief das Spiel weiter: Figuren ansprechbar, Inventar bedienbar (Review 23.12., R6-W4-127)
+	var sperre := Control.new()
+	sperre.name = "Sperre"
+	sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(sperre)
 	var wurzel := Panel.new()
 	wurzel.position = Vector2(60, 32)
 	wurzel.size = Vector2(520, 296)
@@ -77,7 +94,7 @@ func _ready() -> void:
 
 
 func blaettern(richtung: int) -> void:
-	seite = clampi(seite + richtung, 0, SEITEN.size() - 1)
+	seite = clampi(seite + richtung, 0, seiten().size() - 1)
 	zeigen()
 
 
@@ -125,6 +142,11 @@ static func ziele() -> Array:
 				ebene_key = ebene
 			}
 		)
+	# Ziele, die an keinem Rätselschritt hängen (Welt 4 nach dem Sieg, Geburtstag im Finale)
+	var zusatz: Variant = Spiel.regel_wert("notizbuch_ziele")
+	if zusatz is Array:
+		for key in zusatz:
+			out.append({schritt = "", text_key = key, ebene_key = ""})
 	return out
 
 
@@ -173,11 +195,26 @@ static func einkaufsliste() -> Array:
 	return out
 
 
+## Seite 4: Was Opa an der Lichterkette geschrieben hat. Max sagt „ich hab sogar mitgeschrieben“ und die
+## Pfote nennt „die Seite mit Opas Nachrichten“, die es nicht gab (Review 23.12., R6-W4-216).
+static func nachrichten() -> Array:
+	var gehoert: Array = (Zustand.wert("W4_NACHRICHTEN", []) as Array).map(func(n): return int(n))
+	return (
+		range(OPA_NACHRICHTEN.size())
+		. filter(func(n): return n in gehoert)
+		. map(func(n): return OPA_NACHRICHTEN[n])
+	)
+
+
+static func seiten() -> Array:
+	return SEITEN + ([] if nachrichten().is_empty() else ["UI_NOTIZBUCH_NACHRICHTEN"])
+
+
 func zeigen() -> void:
-	_titel.text = tr(SEITEN[seite])
+	_titel.text = tr(seiten()[seite])
 	# erste und letzte Seite: kein Blättern ins Leere (R5-P-05b)
 	_zurueck.disabled = seite == 0
-	_weiter.disabled = seite == SEITEN.size() - 1
+	_weiter.disabled = seite == seiten().size() - 1
 	_rolle.scroll_vertical = 0
 	for k in _inhalt.get_children():
 		_inhalt.remove_child(k)
@@ -192,7 +229,9 @@ func zeigen() -> void:
 			eintraege.append(a)
 		for z in ziele():
 			var b := Button.new()
-			b.text = ("> " if z.schritt == Zustand.notizbuch_ziel else "") + ziel_text(z)
+			b.text = (
+				("> " if z.schritt and z.schritt == Zustand.notizbuch_ziel else "") + ziel_text(z)
+			)
 			b.flat = true
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.pressed.connect(
@@ -206,6 +245,11 @@ func zeigen() -> void:
 			var l := Label.new()
 			l.text = ("    " + tr(key.trim_prefix("·"))) if key.begins_with("·") else "- " + tr(key)
 			eintraege.append(l)
+	elif seite == 3:
+		for key in nachrichten():
+			var l := Label.new()
+			l.text = "- " + tr(key)
+			eintraege.append(l)
 	else:
 		for key in einkaufsliste():
 			var l := Label.new()
@@ -214,11 +258,7 @@ func zeigen() -> void:
 	if eintraege.is_empty() or (seite == 0 and ziele().is_empty()):
 		var l := Label.new()
 		# R5-P-05b (Sebastian, 03.12.2026): jede Seite hat ihren eigenen Leertext
-		l.text = tr(
-			["UI_NOTIZBUCH_LEER", "UI_NOTIZBUCH_LEER_REGELN", "UI_NOTIZBUCH_LEER_EINKAUF"][clampi(
-				seite, 0, 2
-			)]
-		)
+		l.text = tr(LEER[clampi(seite, 0, LEER.size() - 1)])
 		eintraege.append(l)
 	for e in eintraege:
 		if e is Label:

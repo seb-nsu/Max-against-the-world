@@ -163,10 +163,23 @@ func _durchlauf() -> void:
 	)
 	_pruefe(_gesagt("FI_RAET_NAR_0290") and not Z.geloest("F1d"), "Lauter: falsche Taste")
 	# rote Taste; danach fragt der Spieler die vier Dinge selbst ab: Zelle, Ei, Korn, zuletzt die Fernbedienung
-	S.vorgabe_auswahl = [3, 2, 0, 0, 0]
+	# dann im Geständnis Zappmann vor der Fernbedienung, zuletzt der Grund (R6-FI-11)
+	S.vorgabe_auswahl = [3, 2, 0, 0, 0, 1, 0, 0]
 	S.regel(
 		"gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung"))
 	)
+	await _warte_bis(func(): return Z.ist("FI_OMA_KLOPFT") and not S.ablauf_offen(), 15.0)
+	_pruefe(
+		(
+			_raum_id() == "dachboden"
+			and _gesagt("FI_AUFL_NAR_0385")
+			and not _gesagt("FI_AUFL_OMA_0400")
+		),
+		"Oma klopft, die Luke wartet auf den Spieler"
+	)
+	await S.regel("benutzen", _hotspot("ofentuer"))
+	_pruefe(_gesagt("FI_AUFL_NAR_0387"), "anderer Klick: Oma klopft noch einmal")
+	S.regel("ausgang", _hotspot("bodenluke"))
 	await _warte_auf_raum("wohnzimmer")
 	_pruefe(Z.geloest("F1d") and _gesagt("FI_AUFL_PIX_0560"), "F1d und Auflösung")
 	var reihe := [
@@ -183,6 +196,13 @@ func _durchlauf() -> void:
 		not stellen.has(-1) and stellen == sortiert and S.vorgabe_auswahl.is_empty(),
 		"Auflösung: vier Dinge in gewählter Reihenfolge, Fernbedienung zuletzt"
 	)
+	await _warte_bis(func(): return _gesagt("FI_WOHN_NAR_0010") and not S.ablauf_offen(), 10.0)
+	_pruefe(not _gesagt("FI_WOHN_NAR_0010_2"), "Der Kuchen ist noch ganz")
+	await S.regel("benutzen", _hotspot("kuchen"))
+	_pruefe(
+		_gesagt("FI_WOHN_NAR_0010_2") and Z.ist("FI_KUCHEN_AN"),
+		"Klick auf den Kuchen: Oma schneidet an"
+	)
 	await _warte_bis(func(): return _gesagt("FI_WOHN_PIX_0060"), 10.0)
 	_pruefe(_raum().has_character("Oma") and _hotspot("kuchen").visible, "Geburtstag im Wohnzimmer")
 	_pruefe(
@@ -192,6 +212,25 @@ func _durchlauf() -> void:
 		),
 		"Ton: ab der Auflösung finale_geburtstag (%s)" % klang.aktuelle_musik
 	)
+
+	# R6-FI-15: Während des Geburtstags ist der Dachboden leer, der Empfänger tut nichts mehr
+	await _warte_bis(func(): return not S.ablauf_offen(), 5.0)
+	await S.raum_wechseln("dachboden")
+	await _warte_auf_raum("dachboden")
+	_pruefe(
+		not _raum().has_character("Opa") and not _raum().has_character("Zeldina"),
+		"Dachboden während des Geburtstags leer"
+	)
+	await S.regel(
+		"gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
+	_pruefe(_raum_id() == "dachboden", "keine zweite Auflösung")
+	await S.raum_wechseln("wohnzimmer")
+	await _warte_auf_raum("wohnzimmer")
+
+	# R6-FI-02: Stand mitten aus Omas Geschichte (Mutter schon gemerkt): Oma holt die Szene nach
+	Z.setze("FI_OMA_ERSTE_REIHE")
+	Z.setze("FI_MUTTER_DA")
 
 	# Mutter, Abspann-Szene, Supermarkt, Abspann
 	S.regel("benutzen", C().get_character("Oma"))
