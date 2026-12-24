@@ -43,9 +43,6 @@ QUELLEN = R / "tools/nacharbeit/quellen/stufe_c"
 MAX_ZWISCHEN = 4
 ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
     ("fbi_agent", "geraet"): [(1, 2)],
-    ("fbi_agent", "lesen"): [(0, 1)],
-    ("fbi_agent", "taste_geben"): [(0, 1)],
-    ("geier", "eincremen"): [(0, 1)],
     ("gerd_glueck", "eigenwerbung"): [(0, 1)],
     ("gerd_glueck", "preisschild"): [(0, 1)],
     ("hausmeister", "lesen"): [(0, 1)],
@@ -55,9 +52,9 @@ ROHBILDER = {   # (fid, anim): vorhandene Wechsel (von, nach)
 # Rückweg über einen anderen Wechsel rückwärts: (fid, anim, von, nach) -> vorhandener Wechsel
 # FBI-Agent taste_geben 3 → 0: PixelLab führte die Hand zum Bauch und dort tauchte das Gerät auf, dann sprang sie in den
 # Stand zurück (Fable-Review R6-PR-206). Pose 3 hält den Arm wie Pose 1, also zurück über 0 → 1 rückwärts.
-ERSATZ = {("fbi_agent", "taste_geben", 3, 0): (0, 1)}
+ERSATZ = {}
 AUSSCHNITT = {}
-NUR_BILDER = {("geier", "eincremen", 0, 1): 6}   # im 7. Bild scheint der Spiegel durch den Kopf
+NUR_BILDER = {}
 # Flecken, die PixelLab in die Zwischenbilder gemalt hat: (x0, y0, x1, y1) in der Zelle und die Fremdfarben dort.
 # FBI-Agent geraet: hellbrauner Fleck am Ellbogen (Westenfarben auf dem Mantelärmel); in Pose B ist der Bereich frei.
 # Animationsprüfung 24.12. (Stufe C): dazu braune Schlieren am Unterarm (zweiter Kasten, ohne Hautfarbe, weil die Hand
@@ -73,7 +70,7 @@ KOPF = {("fbi_agent", "geraet"): FBI_KOPF}
 # Kopf aus dem Stand (Bild 0) in ALLE übrigen Bilder, auch die gezeichneten Posen (Fable-Review R6-PR-207: dort ist
 # das Gesicht weicher gezeichnet, orange Brauen, keine dunklen Augenringe). Dazu optional ein Brustkasten, der mit
 # derselben Verschiebung aus dem Stand kommt (lesen: grauer runder Fleck vor der Brust statt Krawatte), ohne Haut.
-STAND_KOPF = {("fbi_agent", "geraet"): (FBI_KOPF, None), ("fbi_agent", "lesen"): (FBI_KOPF, (64, 46, 84, 64)), ("fbi_agent", "taste_geben"): (FBI_KOPF, None)}
+STAND_KOPF = {("fbi_agent", "geraet"): (FBI_KOPF, None)}
 # Gerät aus dem Stand in die Hand (Fable-Review R6-PR-206: PixelLab und die gezeichneten Posen hielten eine dunkle runde
 # Taste, die ohne Übergang auftauchte): (Gerätkasten im Stand, Suchkasten für die Hand). Die Taste (Nicht-Haut in der
 # Hand) wird mit Haut gefüllt, das Gerät sitzt über ihrer Mitte; bei offener Hand auf der Handfläche.
@@ -96,17 +93,35 @@ STIEL = {("hausmeister", "verbeugen"): (118, 136, 170, [(38, 43, 68), (158, 137,
 # Doppelten Umriss auf einen Pixel verdünnen wie im Stand (Animationsprüfung 24.12., Stufe C: Hausmeister
 # ofentuer_halten, alle Bilder einschließlich der gezeichneten): Umrissfarbe.
 UMRISS_DUENN = {("hausmeister", "ofentuer_halten"): (38, 43, 68)}
-GERAET = {("fbi_agent", "taste_geben"): ((110, 52, 127, 69), (108, 40, 140, 76))}
+GERAET = {}
 # Requisit in der Hand aus den gezeichneten Posen (Sebastian 22.12.: „die Creme schwebt und verschwindet vom
 # Flügel“): (Kasten in Pose A, Kasten in Pose B, Löschkasten im Zwischenbild, Requisitfarben). Die Requisitfarben im
 # Löschkasten werden mit Gefieder gefüllt, dann kommt Hand mit Tiegel aus A (erste Hälfte) bzw. Hand mit Tube aus B
 # (zweite Hälfte) hinein, schrittweise von der Stelle in A zur Stelle in B verschoben.
-REQUISIT = {("geier", "eincremen", 0, 1): ((43, 36, 54, 49), (44, 40, 56, 52), (41, 35, 57, 55),
-                                           [(222, 199, 213), (226, 130, 154)])}
+REQUISIT = {}
 # Spiegel: Im letzten Zwischenbild ließ PixelLab den Handspiegel weg; dort kommt er aus Pose B (nur wenn im Suchkasten
 # höchstens 5 Pixel Spiegelweiß sind, sonst gäbe es zwei Spiegel).
-SPIEGEL = {("geier", "eincremen", 0, 1): ((55, 25, 65, 40), (55, 0, 80, 40), (222, 199, 213))}
+SPIEGEL = {}
 KRUMEN = {("fbi_agent", "geraet", 1, 2): 12}   # loser Punkt unter dem Ellbogen
+# Animationsprüfung 24.12. (Stufe B): neue PixelLab-Läufe nur mit dem Stand als erstem Bild (Sebastian 24.12.: „Ja,
+# bis 8 Generierungen“), weil die gezeichneten Posen die Geste nicht lesbar machten (FBI lesen: kleines Gerät wird zur
+# großen Tafel; taste_geben: keine Übergabe; Geier: Topf nie am Kopf, Spiegel ohne Hand). Die gezeichneten Posen
+# fallen weg; die Folge spielt Stand, Bilder, letztes gehalten, rückwärts, Stand. (Bilder aus dem Streifen, Halt)
+NEU = {("fbi_agent", "lesen"): (range(8), 14), ("fbi_agent", "taste_geben"): (range(8), 8),
+       ("geier", "eincremen"): (range(6), 4)}
+# Taste auf die offene Hand (taste_geben „gibt die Taste Untertitel“): PixelLab malte nur einen Umrissring auf die
+# Handfläche. Kleine graue Taste in den Farben des Inventarbilds (taste_*_normal.png) oben auf die Handfläche:
+# (Bilder der Animation, Suchkasten der Hand).
+TASTE = {("fbi_agent", "taste_geben"): ((6, 7, 8), (118, 65, 150, 95))}
+TASTE_BILD = ["..ooo..",
+              ".oggwo.",
+              "oggwwgo",
+              "ooggggo",
+              ".ooooo."]
+TASTE_FARBEN = {"o": (38, 43, 68, 255), "g": (132, 139, 147, 255), "w": (236, 240, 245, 255)}
+# Einstieg aus dem Stand in eine gehaltene Schleife als eigene Geste (finale.gd spielt sie vor der Schleife):
+# (Schleife, Name der Einstiegsgeste, Bilder aus dem Streifen, Ruhe-Animation als Anfang)
+EINSTIEG = {("hausmeister", "ofentuer_halten"): ("ofentuer_start", range(7), "idle")}
 # Folgen vor P9 als (Pose, Schritte), damit das Skript wiederholbar bleibt
 ALTE_FOLGE = {
     ("fbi_agent", "geraet"): [(0, 2), (1, 2), (2, 5), (1, 2), (0, 2)],
@@ -119,6 +134,74 @@ ALTE_FOLGE = {
     ("hausmeister", "ofentuer_halten"): [(0, 4), (1, 4), (0, 4), (2, 4)],
     ("hausmeister", "verbeugen"): [(0, 3), (1, 2), (2, 5), (1, 2), (0, 3)],
 }
+
+
+def _streifen(fid, an, auswahl, stand, pal):
+    s = np.asarray(Image.open(QUELLEN / f"pl9_{fid}_{an}_neu.png").convert("RGBA"))
+    w = stand.shape[1]
+    return [sc.krumen_weg(auf_boden(auf_palette(s[:, i * w:(i + 1) * w].copy(), pal), unterste(stand)), 4)
+            for i in auswahl]
+
+
+def taste_einsetzen(c, kasten):
+    """Kleine Taste mitten auf die offene Hand: die Hand ist das vorderste deckende Stück im Kasten (16 px hinter den
+    Fingerspitzen), die Taste sitzt 9 px hinter den Fingerspitzen, 5 px unter der Oberkante der Hand."""
+    deck = (c[..., 3] > 0) & _maske(c.shape, [kasten])
+    if not deck.any():
+        return c
+    spitze = np.nonzero(deck.any(0))[0].max()
+    hand = deck & (np.arange(c.shape[1]) >= spitze - 16)[None, :]
+    cx, cy = spitze - 9, np.nonzero(hand.any(1))[0].min() + 5
+    n = c.copy()
+    y0, x0 = cy - len(TASTE_BILD) // 2, cx - len(TASTE_BILD[0]) // 2
+    for dy, zeile in enumerate(TASTE_BILD):
+        for dx, z in enumerate(zeile):
+            if z != ".":
+                n[y0 + dy, x0 + dx] = TASTE_FARBEN[z]
+    return n
+
+
+def neu_bauen(fid, an):
+    b = Bogen(fid)
+    a = b.anim(an)
+    stand = b.get(an, 0)
+    for i in range(1, a["bilder"]):
+        b.put(an, i, np.zeros_like(stand))
+    a["bilder"] = 1
+    auswahl, halt = NEU[(fid, an)]
+    idx = sc.anhaengen(b, an, _streifen(fid, an, auswahl, stand, palette_von(stand)))
+    a["folge"] = [0, 0] + idx[:-1] + [idx[-1]] * halt + idx[-2::-1] + [0, 0]
+    if (fid, an) in TASTE:
+        bilder, kasten = TASTE[(fid, an)]
+        for i in bilder:
+            b.put(an, i, taste_einsetzen(b.get(an, i), kasten))
+    b.speichern()
+    print(f"{fid} {an}: neu aus dem Stand, {len(idx)} Bilder, Folge {len(a['folge'])} Schritte")
+
+
+def einstieg_bauen(fid, an):
+    b = Bogen(fid)
+    name, auswahl, ruhe = EINSTIEG[(fid, an)]
+    schleife = b.anim(an)
+    start = b.get(ruhe, 0)
+    pal = palette_von(start, b.get(an, 0))
+    belegt = set()
+    for k, v in b.d["animationen"].items():
+        if k != name:
+            belegt.update(range(v["von"], v["von"] + v["bilder"]))
+    frei = next(k for k in range(b.sp * (b.im.shape[0] // b.H)) if k not in belegt)
+    alt = b.d["animationen"].get(name)
+    if alt:   # wiederholbar: alte Einstiegsbilder leeren
+        for i in range(alt["bilder"]):
+            b.put(name, i, np.zeros_like(start))
+    b.d["animationen"][name] = {"von": frei, "bilder": 1, "ms": schleife["ms"], "schleife": False}
+    b.put(name, 0, start)
+    idx = sc.anhaengen(b, name, _streifen(fid, an, auswahl, start, pal) + [b.get(an, 0)])
+    b.d["animationen"][name]["folge"] = [0] + idx
+    f = schleife["folge"]   # Schleife bei Pose 0 beginnen lassen, damit sie an den Einstieg anschließt
+    schleife["folge"] = f[f.index(0):] + f[:f.index(0)]
+    b.speichern()
+    print(f"{fid} {name}: Einstieg {len(idx)} Bilder")
 
 
 class Bogen(sc.Bogen):
@@ -483,3 +566,9 @@ if __name__ == "__main__":
     for fid, an in ROHBILDER:
         if len(sys.argv) < 2 or fid in sys.argv[1:]:
             bauen(fid, an)
+    for fid, an in NEU:
+        if len(sys.argv) < 2 or fid in sys.argv[1:]:
+            neu_bauen(fid, an)
+    for fid, an in EINSTIEG:
+        if len(sys.argv) < 2 or fid in sys.argv[1:]:
+            einstieg_bauen(fid, an)
