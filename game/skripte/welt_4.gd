@@ -818,7 +818,8 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 	if sitzt:
 		c.position = ZAPP_SOFA
 		c.update_scale()
-		c.talk_animation = "sitzen"
+		# Fable-Review R6-AN-305: eigene Redefolge im Sitzen (Mundstufen aus talk), sonst stand ein einziges Bild
+		c.talk_animation = "sitzen_reden" if c.hat_animation("sitzen_reden") else "sitzen"
 		if mit_geste:
 			await c.geste("hinsetzen", true, "sitzen")
 		else:

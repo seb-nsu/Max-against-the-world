@@ -149,6 +149,8 @@ savanne:
     - {anker: rechts, baseline: 300, bild: 'res://grafik/hintergruende/ebenen/savanne_vorn.png', faktor: 0.3, pos: [1072, 132]}
   skala: 0.9
   tiefe: 0.75
+  figur_skala:                 # R6-AN-104 (Fable-Review 23.12.): Flamingos waren bei 0,70 nur 59 px hoch, die Hyäne davor 95
+    flamingos: 0.95
   laufbereich: [[0, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [0, 358]]
   effekte:
     - {art: regen, bereich: [890, 98, 140, 92], dichte: 40}   # W4-B21: Regen unter der Wolke über dem Schlagzeug
@@ -170,7 +172,7 @@ savanne:
     gepard: [92, 342]
     geier: [830, 140]
     nashorn: [940, 330]
-    flamingos: [290, 306]
+    flamingos: [320, 306]       # R6-AN-104: 30 px nach rechts, nicht mehr halb hinter der Hyäne
   hotspots:
     felsenthron: {rect: [430, 95, 180, 205], gehe: [460, 320]}
     mikrofonangel: {rect: [525, 0, 115, 80], gehe: [580, 320]}
