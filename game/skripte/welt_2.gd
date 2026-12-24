@@ -253,6 +253,36 @@ const ERSTES_BETRETEN := {
 	"grabhuegel": ["W2_GRAB_MAX_0100"],
 }
 
+var _pixel_vor_tonne := Vector2.ZERO
+
+
+func _pixel_tonne_rein() -> void:
+	var px = C.get_character("Pixel")
+	var ph = C.get_character("Philosoph")
+	if CQFigur.gesten_aus() or not px is CQFigur or not is_instance_valid(ph):
+		return
+	_pixel_vor_tonne = px.position
+	await px.springen_zu(ph.position + Vector2(0, -6), 40.0, 0.45)
+	px.visible = false
+	# Tonne (mit dem Philosophen) wackelt, solange es drinnen rumort
+	var bild := ph.get_node_or_null("Sprite2D") as Node2D
+	if bild:
+		var t := bild.create_tween()
+		for k in 8:
+			t.tween_property(bild, "rotation_degrees", 3.0 if k % 2 == 0 else -3.0, 0.12)
+			t.tween_interval(0.12 if k != 3 else 0.5)
+		t.tween_property(bild, "rotation_degrees", 0.0, 0.1)
+
+
+func _pixel_tonne_raus() -> void:
+	var px = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not px is CQFigur or _pixel_vor_tonne == Vector2.ZERO:
+		return
+	px.visible = true
+	await px.springen_zu(_pixel_vor_tonne, 40.0, 0.45)
+	_pixel_vor_tonne = Vector2.ZERO
+
+
 #endregion
 
 
@@ -1406,10 +1436,32 @@ func gegenstand_formularberg(_obj, iid) -> bool:
 	if iid == "socke" and audienz() and not Zustand.geloest("R3a") and not Zustand.geloest("R3b"):
 		await _rundschreiben(
 			"gefunden",
-			["W2_BUER_MAX_0410", "W2_BUER_NAR_0420", "W2_BUER_MAX_0430", "W2_BUER_PIX_0440"]
+			[
+				"W2_BUER_MAX_0410",
+				_formularberg_staub,  # R6-FA-07: Staub über dem Berg, Beamter 1 nickt ein
+				"W2_BUER_NAR_0420",
+				"W2_BUER_MAX_0430",
+				"W2_BUER_PIX_0440"
+			]
 		)
 		return true
 	return false
+
+
+## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg, der Beamte döst ein.
+func _formularberg_staub() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var pfad := "res://grafik/ambiente/effekt_staubwolke.png"
+	CQEffekte.bildfolge(R.current, pfad, 5, Vector2(545, 160), 6.0, 50, 0.25, 2.4)
+	get_tree().create_timer(0.4).timeout.connect(
+		func():
+			if is_instance_valid(R.current):
+				CQEffekte.bildfolge(R.current, pfad, 5, Vector2(605, 225), 6.0, 50, 0.25, 2.0)
+	)
+	var b = C.get_character("Beamter1")
+	if b is CQFigur and b.hat_animation("eindoesen"):
+		b.geste("eindoesen", false)
 
 
 func _rundschreiben(art: String, zeilen: Array) -> void:
@@ -1818,6 +1870,7 @@ func _tag_1() -> void:
 		]
 	else:
 		lauf += [
+			_sandalen_fliegen,  # R6-FA-06: eine Richtung Agora, eine Richtung Sonne
 			z.call("W2_TAG1_NAR_0100"),
 			z.call("W2_TAG1_MAX_0110"),
 			_bahn_los.bind("barfuss", 150.0),
@@ -2511,7 +2564,9 @@ func pixel_tonne(_obj, _x) -> bool:
 		[
 			"W2_AGOR_PIX_0480",
 			"W2_AGOR_PHI_0490",
+			_pixel_tonne_rein,  # R6-FA-08: Pixel springt hinein, die Tonne wackelt beim Satz
 			"W2_AGOR_NAR_0500",
+			_pixel_tonne_raus,
 			"W2_AGOR_PIX_0510",
 			"W2_AGOR_MAX_0520",
 			"W2_AGOR_PHI_0530"
@@ -2764,6 +2819,36 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 		else:
 			schritte.append(Spiel.z(z.split("_")[2], z))
 	return schritte
+
+
+## Ungeölte Sandalen reißen am Start: beide heben von Max' Füßen ab, eine nach rechts Richtung
+## Agora aus dem Bild, eine steil nach oben Richtung Sonne (R6-FA-06). Läuft neben dem Satz her.
+func _sandalen_fliegen() -> void:
+	var pfad := "res://grafik/gegenstaende/sandale.png"
+	if (
+		CQFigur.gesten_aus()
+		or not ResourceLoader.exists(pfad)
+		or not is_instance_valid(C.Max)
+		or not is_instance_valid(R.current)
+	):
+		return
+	var tex: Texture2D = load(pfad)
+	var fuss: Vector2 = C.Max.position + Vector2(0, -4)
+	for ziel in [fuss + Vector2(700, -260), fuss + Vector2(-60, -420)]:
+		var sp := Sprite2D.new()
+		sp.texture = tex
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.scale = Vector2.ONE * clampf(26.0 / maxf(tex.get_width(), 1.0), 0.2, 1.0)
+		sp.z_index = 60
+		sp.position = fuss
+		R.current.add_child(sp)
+		var dauer := 1.4 if ziel.x > fuss.x else 1.1
+		var t := sp.create_tween().set_parallel()
+		t.tween_property(sp, "position", ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(
+			Tween.EASE_OUT
+		)
+		t.tween_property(sp, "rotation", TAU * 3.0 * signf(ziel.x - fuss.x + 0.1), dauer)
+		t.chain().tween_callback(sp.queue_free)
 
 
 func _wurf_fliegt(bild: String) -> void:
