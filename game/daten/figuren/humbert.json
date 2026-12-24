@@ -17,9 +17,9 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 60,
+   "von": 49,
+   "bilder": 12,
+   "ms": 44,
    "schleife": true,
    "schritt_px": 96
   },
@@ -131,5 +131,6 @@
     5
    ]
   }
- }
+ },
+ "spalten": 49
 }

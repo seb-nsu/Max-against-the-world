@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 45,
+   "von": 48,
+   "bilder": 12,
+   "ms": 33,
    "schleife": true,
-   "schritt_px": 56
+   "schritt_px": 72
   },
   "kochbuch": {
    "von": 16,
@@ -105,5 +105,6 @@
     7
    ]
   }
- }
+ },
+ "spalten": 48
 }
