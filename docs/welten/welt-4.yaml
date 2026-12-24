@@ -236,7 +236,7 @@ figuren:
     name: Nashorn
     kuerzel: NAS
     raum: savanne
-    groesse_px: 201                     # Länge
+    groesse_px: 302                     # Länge
     spielbar: false
   - id: flamingos
     name: Flamingos

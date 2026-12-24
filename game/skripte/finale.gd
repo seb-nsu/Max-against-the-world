@@ -25,7 +25,23 @@ const OMA_TREPPE_TIEFE := 150.0  # so weit unter der Kante beginnt Oma auf der T
 const ZAPP_VORN := Vector2(247, 292)  # vor dem Zapp-O-Mat, der im Finale links vor der Werkbank steht
 const OFENFENSTER := Vector2(368, 234)  # Mitte des runden Fensters in der Ofentür (Hintergrund „Maschine läuft“)
 const MUTTER_TUER := Vector2(600, 305)
-const MUTTER_PLATZ := Vector2(399, 307)
+const MUTTER_PLATZ := Vector2(424, 309)
+## Plätze im Wohnzimmer: rund 65 px Abstand, der Tisch mit Kuchen und Fernbedienung bleibt frei, der Roboter am Schrank
+## (Review 23.12., R6-FI-12)
+const WOHN_PLAETZE := {
+	"Modell0815": Vector2(56, 332),
+	"Opa": Vector2(124, 324),
+	"Zeldina": Vector2(190, 320),
+	"Oma": Vector2(256, 318),
+	"Mutter": MUTTER_PLATZ,
+}
+## Wer aus dem Zapp-O-Mat kommt, steht danach links und rechts davon, Bildschirm und Drehknopf bleiben frei; Max
+## und Opa machen vor der Kanalwahl Platz (R6-FI-13)
+const DACH_PLAETZE := {"Zeldina": Vector2(425, 312), "Modell0815": Vector2(178, 322)}
+const MAX_KANALWAHL := Vector2(335, 316)
+const OPA_KANALWAHL := Vector2(520, 332)
+const ZELDINA_GESPRAECH := Vector2(322, 322)  # rechts neben Oma: zwischen den vieren ist kein Platz für Max
+const MAX_MUTTER := Vector2(496, 324)  # hinter ihm kommt die Mutter herein
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
 const PIXEL_SCHRANK := Vector2(34, 108)
@@ -277,7 +293,7 @@ func wert(art: String, obj: Variant, _item: Variant) -> Variant:
 				"omas_kekse":
 					return "hundekuchen"
 		"zustand_anwenden":
-			_figuren_anwenden(obj)
+			_figuren_anwenden(obj, not obj.wird_geladen)
 			return true
 	return null
 
@@ -430,7 +446,7 @@ func _ansehen(oid: String) -> void:
 		await _sag("FI_RIEG_PIX_0230")
 
 
-func _figuren_anwenden(raum: CQRaum) -> void:
+func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 	var rid := raum.raum_id()
 	var robo := Zustand.ist("W3_FREUND_0815")
 	# Während des Geburtstags sitzen alle unten, der Dachboden ist leer (Review 23.12., R6-FI-15)
@@ -457,12 +473,9 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		if not is_instance_valid(C.get_character(sn)):
 			continue
 		var pos := Vector2.INF
-		if plan[sn] and not raum.has_character(sn):
-			pos = (
-				raum.get_marker_position(sn)
-				if raum.has_marker(sn)
-				else Vector2(187 + 53 * plan.keys().find(sn), 307)
-			)
+		var plaetze := WOHN_PLAETZE if rid == "wohnzimmer" else DACH_PLAETZE
+		if plan[sn] and (not raum.has_character(sn) or (betreten and rid == "wohnzimmer")):
+			pos = plaetze.get(sn, raum.layout_platz(sn))
 		Spiel.figur_hier(sn, plan[sn], pos)
 	if rid == "dachboden" and plan["Modell0815"]:
 		_roboter_haelt_tuer(false)
@@ -470,6 +483,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		_roboter_spuelt()
 	# Zeldina trägt im Finale Kleid und Zauberstab, nicht den Umzugskarton aus Welt 1 (PF-F14, Blatt zeldina_finale)
 	var zel = C.get_character("Zeldina")
+	if zel is CQFigur and zel.is_inside_tree() and rid == "wohnzimmer":
+		zel.walk_to_point = zel.to_local(ZELDINA_GESPRAECH)
 	if zel is CQFigur and zel.is_inside_tree() and zel.grafik_variante != "zeldina_finale":
 		zel.grafik_laden("zeldina_finale")
 
@@ -619,6 +634,8 @@ func benutzen_fundkiste(_obj, _x) -> bool:
 #region Hilferuf ###################################################################################
 ## Vier Kanäle am Drehknopf, jeder einmal; die Auswahl bleibt offen, bis alle dran waren.
 func _hilferuf() -> void:
+	await _aufstellen(C.Max, MAX_KANALWAHL)
+	await _aufstellen(C.Opa, OPA_KANALWAHL)
 	await _szene(["FI_RUF_PIX_0010", "FI_RUF_MAX_0020"])
 	var robo := Zustand.ist("W3_FREUND_0815")
 	while true:
@@ -681,6 +698,16 @@ func _auswahl_fest(texte: Array) -> int:
 			return 0
 		await Spiel.get_tree().process_frame
 	return 0
+
+
+## Figur vor einer Szene an ihren festen Platz gehen lassen, damit niemand in ihr auftaucht.
+func _aufstellen(c: PopochiuCharacter, platz: Vector2) -> void:
+	if not (c is CQFigur and c.is_inside_tree()) or c.position.distance_to(platz) < 6.0:
+		return
+	if Spiel.testmodus or E.cutscene_skipped:
+		Spiel.hinstellen(c, platz)
+	else:
+		await c.laufen_zu(platz, 110.0)
 
 
 func _kommt(schalter: String) -> void:
@@ -854,6 +881,7 @@ func gegenstand_ofentuer(_obj, iid) -> bool:
 			elif not _g("F1b"):
 				await _szene(["FI_RAET_MAX_0140", "FI_RAET_PIX_0150"])
 				Zustand.loese("F1b")
+				await _abgeben("kochloeffel")  # er klemmt jetzt in der Ofentür (R6-FI-20)
 			else:
 				await Spiel.ersatz()
 			return true
@@ -886,12 +914,18 @@ func benutzen_ohrensessel(_obj, _x) -> bool:
 		await _geben("goldene_fernbedienung")
 		# Prüffund 81: gleich weiter zur Zelle, die tiefer unter dem Sessel klemmt
 		if not _hat("energiezelle") and not Zustand.ist("FI_ZELLE_IM_MAUL"):
-			await _szene(["FI_RAET_MAX_0190", "FI_RAET_PIX_0200"])
+			await _zelle_unter_dem_sessel()
 	elif not _hat("energiezelle") and not Zustand.ist("FI_ZELLE_IM_MAUL"):
-		await _szene(["FI_RAET_MAX_0190", "FI_RAET_PIX_0200"])
+		await _zelle_unter_dem_sessel()
 	else:
 		await Spiel.ersatz()
 	return true
+
+
+## Danach macht Max Platz, sonst steht er vor dem Sessel und Pixel kommt nicht daran.
+func _zelle_unter_dem_sessel() -> void:
+	await _szene(["FI_RAET_MAX_0190", "FI_RAET_PIX_0200"])
+	await _aufstellen(C.Max, MAX_KANALWAHL)
 
 
 func pixel_ohrensessel(_obj, _x) -> bool:
@@ -1020,6 +1054,7 @@ func gegenstand_opa(_obj, iid) -> bool:
 
 #region Auflösung, Wohnzimmer, Abspann #############################################################
 func _aufloesung() -> void:
+	await _abgeben("goldene_fernbedienung")  # liegt danach wieder auf dem Couchtisch (R6-FI-20)
 	var robo := Zustand.ist("W3_FREUND_0815")
 	var kekse := _hat("omas_kekse") or Zustand.ist("FI_KEKSE_DABEI")
 	var vor := ["FI_AUFL_NAR_0010", "FI_AUFL_HAU_0020" if robo else "FI_AUFL_NAR_0030"]
@@ -1148,6 +1183,7 @@ func _mutter_kommt() -> void:
 	Zustand.setze("FI_MUTTER_DA")
 	var herein := _raum_id() == "wohnzimmer"
 	if herein:
+		await _aufstellen(C.Max, MAX_MUTTER)
 		_pixel_auf_schrank()
 		Spiel.figur_hier("Mutter", true, MUTTER_TUER)  # kommt durch die Tür rechts herein (FI_WOHN_NAR_0220)
 	if is_instance_valid(R.current):

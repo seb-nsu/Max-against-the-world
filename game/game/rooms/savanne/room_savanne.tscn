@@ -41,7 +41,7 @@ height = 360
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=746077398]
 
 [node name="Boden" parent="WalkableAreas" unique_id=549391092 instance=ExtResource("2_2nr82")]
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(0, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 0, 358)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(25, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 25, 358)])
 
 [node name="Props" type="Node2D" parent="." unique_id=2102988811]
 
@@ -51,12 +51,12 @@ texture = ExtResource("4_2nr82")
 description = "UI_RAUM_SAVANNE"
 
 [node name="Drehbuch" parent="Props" unique_id=1928669409 instance=ExtResource("5_ptwvu")]
-position = Vector2(1177.5, 329)
+position = Vector2(1199.5, 277)
 texture = ExtResource("6_1xui2")
 description = "UI_OBJ_DREHBUCH"
-baseline = 7
-walk_to_point = Vector2(-17.5, 11)
-interaction_polygon = PackedVector2Array(-7.5, -7, 7.5, -7, 7.5, 7, -7.5, 7)
+baseline = 12
+walk_to_point = Vector2(-69.5, 63)
+interaction_polygon = PackedVector2Array(-15.5, -12, 15.5, -12, 15.5, 12, -15.5, 12)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=70652538]
 

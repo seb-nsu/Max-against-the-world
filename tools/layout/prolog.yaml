@@ -26,6 +26,7 @@ wohnzimmer:
   effekte:                         # Finale, Geburtstag: Kerzen flackern bis Oma anschneidet (PF-B20), dann der angeschnittene Kuchen (PF-G14)
     - {art: bild, bild: res://grafik/ambiente/finale_kerzen.png, bilder: 3, pos: [304, 220], fps: 7, wenn: F1d, sonst: FI_KUCHEN_AN}
     - {art: bild, bild: res://grafik/ambiente/finale_kuchen_angeschnitten.png, bilder: 1, pos: [305, 253], wenn: FI_KUCHEN_AN}
+    - {art: bild, bild: res://grafik/ambiente/finale_fernbedienung_tisch.png, bilder: 1, pos: [360, 253], wenn: F1d}   # R6-FI-20: die Fernbedienung liegt wieder da (tools/grafik_finale/fernbedienung_tisch.py)
     - {art: partikel, bereich: [10, 50, 140, 140], tempo: [1.5, 1.0], leben: [3, 6], dichte: 3, farbe: "#fff0c8", sonst: FI_HEIMKEHR}   # 9.12.: Staub im Sonnenstrahl vom Fenster links (Prolog)
     - {art: partikel, bereich: [60, 220, 190, 80], tempo: [1.5, 0.5], leben: [3, 6], dichte: 2, farbe: "#fff0c8", sonst: FI_HEIMKEHR}   # 9.12.: Staub über dem Lichtfleck am Boden
   tiefe: 0.85

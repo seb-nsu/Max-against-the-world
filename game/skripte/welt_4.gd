@@ -304,6 +304,7 @@ const SPAEHEN := {
 ## Spielfläche des Zombie-Tanzes (Regeln in skripte/minispiele/zombie_tanz.gd)
 ## Zappmann sitzt im Kampf ab dem Archivband auf dem Goldenen Sofa (rechter Platz), bis er aufgibt.
 const ZAPP_SOFA := Vector2(365, 288)
+const ZAPP_GESPRAECH := Vector2(440, 306)  # Max rechts neben dem Sofa, nicht vor dem Sitzenden (R6-W4-213)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
 const BALKEN_FELD := preload("res://oberflaeche/minispiel_balken.gd")
 const EINZELBILD_FELD := preload("res://oberflaeche/minispiel_einzelbild.gd")
@@ -410,7 +411,7 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			var m: String = "sichtbar_%s_%s" % [_id(obj), item]
 			return call(m) if has_method(m) else null
 		"zustand_anwenden":
-			_figuren_anwenden(obj)
+			_figuren_anwenden(obj, true)
 			return true
 		"partner_getrennt":
 			return Zustand.ist("W4_PIXEL_IM_RAUSCHEN")
@@ -638,7 +639,9 @@ func _zeile_gehoert(zeile: String) -> bool:
 	return false
 
 
-func _figuren_anwenden(raum: CQRaum) -> void:
+## betreten: beim Betreten und Laden kommt jede Figur auf ihren Platz laut Raumplan, auch wenn sie noch einen
+## aus einem anderen Raum trägt (Review 23.12., R6-W4-106, 207); mitten im Raum nur, wer neu dazukommt.
+func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 	var rid := raum.raum_id()
 	var im_sitcom := Zustand.ist("W4_KOMMISSAR_IN_SITCOM")
 	var plan := {
@@ -650,20 +653,17 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"SuperSiegfried":
 		(  # flieht bei KELL_GST_0290
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"Fledermann":
 		(
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"WonderWilma":
 		(
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"DrWerbepause": rid == "werbespot_set" and not _g("R11c"),
 		# vor der Ankunftsszene noch im Rauschen: ploppt bei W4_TEST_FLI_0060 heraus (_flimmer_ploppt, W4-B02);
@@ -685,8 +685,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		if not Bauplan.figur(sn).get("raeume", []).has(rid) and not raum.has_character(sn):
 			continue
 		var pos := Vector2.INF
-		if plan[sn] and not raum.has_character(sn) and raum.has_marker(sn):
-			pos = raum.get_marker_position(sn)
+		if plan[sn] and (betreten or not raum.has_character(sn)):
+			pos = raum.layout_platz(sn)
 		Spiel.figur_hier(sn, plan[sn], pos)
 	# Props, die erst ein Rätsel freigibt (gesammelte blendet CQRaum schon aus)
 	var props := {
@@ -703,6 +703,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	if is_instance_valid(geister):
 		geister.visible = not _g("R6")
 	for p in raum.get_props():
+		if p.script_name == "Drehbuch" and p.has_node("Sprite2D"):
+			p.get_node("Sprite2D").hide()  # gemalt ist es unter dem Arm des Erzählers (R6-W4-125)
 		if props.has(p.script_name):
 			# Auch einblenden, wenn das Rätsel mitten im Raum fällt (Taste Stumm nach der Genre-Tür):
 			# sichtbar, solange das Rätsel es freigibt und Max es noch nicht genommen hat
@@ -722,6 +724,11 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tanz_fehler = 0
 	_bildvarianten(rid)
 	_comic_look(GENRE.get(rid, "") == "comic")
+	if rid == "rauschen":  # sonst bleibt das letzte Bild von „ploppen_weg“ stehen (R6-W4-120)
+		var f = C.get_character("Flimmer")
+		if f is CQFigur and f.is_inside_tree():
+			f.geste_ende()
+			f._play_idle()
 	if rid != "rauschen" and not Zustand.ist("W4_PIXEL_IM_RAUSCHEN"):
 		Zustand.setze_wert("W4_MAX_RAUM", rid)
 	# Genre-Logik: Max' Gegenstände nehmen das Genre des Senders an
@@ -795,24 +802,34 @@ func _genre_anwenden(genre: String) -> Array:
 func ansehen_inventar_fondue_kaese(_obj, _x) -> bool:
 	match _zustand_gegenstand("fondue_kaese"):
 		"leuchtend":
-			await _sag("W4_FRIE_PIX_0400")
+			await _sag(
+				"W4_FRIE_PIX_0405" if _zaehle("W4_KAESE_LEUCHTET") > 1 else "W4_FRIE_PIX_0400"
+			)
 		"Wunderkäse":
-			await _sag("W4_KAPI_MAX_0630")
+			await _sag("W4_KAPI_MAX_0635" if _zaehle("W4_KAESE_WUNDER") > 1 else "W4_KAPI_MAX_0630")
 		_:
 			if GENRE.get(_raum_id(), "") != "comic":
 				return false
-			await _sag("W4_KAPI_MAX_0640")
+			await _sag("W4_KAPI_MAX_0645" if _zaehle("W4_KAESE_COMIC") > 1 else "W4_KAPI_MAX_0640")
 	return true
 
 
 func ansehen_inventar_bananenschale(_obj, _x) -> bool:
 	match _zustand_gegenstand("bananenschale"):
 		"faulig":
-			await _sag("W4_FRIE_MAX_0390")
+			# erst weich und dunkel, im Keller ganz schwarz
+			var zeilen := (
+				["W4_KELL_MAX_0400", "W4_KELL_MAX_0405"]
+				if _raum_id() == "spukhaus_keller"
+				else ["W4_FRIE_MAX_0390", "W4_FRIE_MAX_0395"]
+			)
+			await _sag(zeilen[1 if _zaehle("W4_BANANE_" + _raum_id()) > 1 else 0])
 		"Stinkbombe":
-			await _sag("W4_KAPI_MAX_0620")
+			await _sag("W4_KAPI_MAX_0625" if _zaehle("W4_BANANE_BOMBE") > 1 else "W4_KAPI_MAX_0620")
 		_:
-			return false
+			if GENRE.get(_raum_id(), "") != "comic":
+				return false
+			await _sag("W4_KAPI_MAX_0615" if _zaehle("W4_BANANE_COMIC") > 1 else "W4_KAPI_MAX_0610")
 	return true
 
 
@@ -846,6 +863,7 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 	if sitzt:
 		c.position = ZAPP_SOFA
 		c.update_scale()
+		c.walk_to_point = c.to_local(ZAPP_GESPRAECH)
 		c.talk_animation = "sitzen"
 		if mit_geste:
 			await c.geste("hinsetzen", true, "sitzen")
@@ -854,6 +872,7 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 			c._play_idle()
 	else:
 		c.talk_animation = "talk"
+		c.walk_to_point = Vector2.ZERO
 		if mit_geste:
 			await c.geste("aufstehen", true, "idle")
 		else:
@@ -1767,11 +1786,11 @@ func _besuch_r3() -> void:
 	Zustand.setze("W4_KOMMISSAR_IN_SITCOM")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
-	# Er kommt zur Küche herein (PC-Liste Zeile 20): vom rechten Bildrand an seinen Platz
+	# Er kommt zur Küche herein (PC-Liste Zeile 20): vom linken Bildrand an seinen Platz, nicht durch Max
 	var k = C.get_character("Kommissar")
 	if k is CQFigur and k.is_inside_tree():
 		var platz: Vector2 = k.position
-		k.hinstellen(Vector2(platz.x + 220.0, platz.y))
+		k.hinstellen(Vector2(platz.x - 230.0, platz.y))
 		await k.laufen_zu(platz, 90.0)
 	await _szene(
 		[
@@ -2345,6 +2364,15 @@ func kombi_bettlaken_pixel() -> bool:
 	return true
 
 
+## Klick auf den Topf nimmt den Käse daneben, solange er noch dort liegt (R6-W4-107).
+func benutzen_fondue_topf(_obj, _x) -> bool:
+	var kaese = R.current.get_prop("FondueKaese") if is_instance_valid(R.current) else null
+	if not is_instance_valid(kaese) or not kaese.visible:
+		return false
+	await kaese._on_click()
+	return true
+
+
 func ansehen_normaler_kaese_in_der_fabrik(_obj, _x) -> bool:
 	await _sag("W4_FABR_PIX_0385" if _zaehle("W4_ANSEHEN_KAESE_FABRIK") > 1 else "W4_FABR_PIX_0380")
 	return true
@@ -2865,6 +2893,9 @@ func ansehen_inventar_drehbuch(_obj, _x) -> bool:
 		return true
 	if GENRE.get(rid, "") == "comic":
 		await _sag("W4_VERH_MAX_0275" if _zaehle("W4_DREHBUCH_COMIC") > 1 else "W4_VERH_MAX_0270")
+		return true
+	if rid == "zappmanns_studio":
+		await _sag("W4_STUD_MAX_0695" if _zaehle("W4_DREHBUCH_STUDIO") > 1 else "W4_STUD_MAX_0690")
 		return true
 	return false
 

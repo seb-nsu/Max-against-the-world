@@ -568,6 +568,28 @@ func schauen_zu(x: float) -> void:
 	face_direction(Vector2(x, global_position.y))
 	if has_node("Sprite2D"):
 		$Sprite2D.flip_h = x < global_position.x
+	_klickflaeche_setzen()
+
+
+## Klickfläche breiter, liegender Tiere nach dem gemalten Umriss (Review 23.12., R6-W4-111): links, oben,
+## rechts, unten vom Fußpunkt aus, für das nach rechts schauende Bild. Alle anderen behalten ihre Fläche aus
+## der Szene (50 px breit), für stehende Menschen passt sie.
+const KLICKFLAECHEN := {
+	"nashorn": [-145, -174, 152, 0],
+	"loewe": [-106, -130, 55, 0],
+	"loewe_krone": [-88, -203, 46, 0],
+}
+
+
+func _klickflaeche_setzen() -> void:
+	var form := get_node_or_null("InteractionPolygon") as CollisionPolygon2D
+	if form == null or not KLICKFLAECHEN.has(_grafik_id):
+		return
+	var r: Array = KLICKFLAECHEN[_grafik_id]
+	var s := -1.0 if ($Sprite2D as Sprite2D).flip_h else 1.0
+	var ecken := [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]]
+	interaction_polygon = PackedVector2Array(ecken.map(func(e): return Vector2(e[0] * s, e[1])))
+	form.polygon = interaction_polygon
 
 
 func blick_setzen(richtung: String) -> void:
@@ -664,6 +686,7 @@ func grafik_laden(variante := "") -> bool:
 	player.add_animation_library("", lib)
 	grafik_variante = variante
 	_echte_grafik = true
+	_klickflaeche_setzen()
 	_bild_lagen.clear()
 	_lage_bild = null
 	geste_laeuft = false

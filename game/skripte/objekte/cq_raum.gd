@@ -629,6 +629,15 @@ func _partner_folgen(delta: float) -> void:
 	var weg := get_navigation_path(partner.position, C.player.position)
 	if weg.is_empty() or weg[0].distance_to(partner.position) > 4.0:
 		return
+	# Sitzt die aktive Figur abseits (Pixel auf der Werkbank), kommt der Partner nicht hin: er bleibt stehen,
+	# statt sich an den Rand der Lauffläche zu stellen (Review 23.12., R6-FI-24)
+	if weg[-1].distance_to(C.player.position) > 12.0:
+		return
+	# Läuft die aktive Figur gerade zu etwas neben dem Partner, kommt sie ohnehin zu ihm
+	if is_instance_valid(Spiel.hingehen_ziel) and Spiel.hingehen_ziel is PopochiuClickable:
+		var z: PopochiuClickable = Spiel.hingehen_ziel
+		if z.to_global(z.walk_to_point).distance_to(partner.position) <= FOLGEN_AB:
+			return
 	var seite := -1.0 if partner.position.x < C.player.position.x else 1.0
 	var ziel := partner_platz(partner, seite, partner.position)
 	var hin := get_navigation_path(partner.position, ziel)

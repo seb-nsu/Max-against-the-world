@@ -81,6 +81,8 @@ gluecksrad:
     von_kapitolis: [320, 300]
     von_werbespot_set: [320, 300]
     von_empfang: [320, 300]
+  vordergrund:
+    pult: {bild: res://grafik/hintergruende/ebenen/gluecksrad_pult.png, rect: [328, 194, 88, 108], baseline: 299}   # Gerd steht dahinter (R6-W4-118, tools/nacharbeit/r6_pult.py)
   figuren:
     gerd_glueck: [375, 298]
     troedel_experte: [585, 300]
@@ -138,7 +140,7 @@ sitcom_kueche:
     skateboard: {rect: [490, 215, 40, 80], gehe: [510, 302]}
     scherben_der_keksdose: {rect: [260, 276, 240, 36], gehe: [380, 306], nach: R3}
   props:
-    fondue_kaese: {rect: [668, 198, 15, 12], gehe: [680, 300]}
+    fondue_kaese: {rect: [640, 203, 15, 12], gehe: [625, 300]}   # neben dem Topf statt hinter dem Vater (R6-W4-107)
     bananenschale: {rect: [958, 221, 16, 11], gehe: [960, 306]}
 savanne:
   ohne: [schlaeft_weiter, nach_0350, drehbuch_in_der_sitcom, drehbuch_im_comic_kanal]
@@ -149,7 +151,7 @@ savanne:
     - {anker: rechts, baseline: 300, bild: 'res://grafik/hintergruende/ebenen/savanne_vorn.png', faktor: 0.3, pos: [1072, 132]}
   skala: 0.9
   tiefe: 0.75
-  laufbereich: [[0, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [0, 358]]
+  laufbereich: [[25, 304], [150, 304], [160, 322], [400, 322], [412, 300], [1280, 300], [1280, 358], [25, 358]]
   effekte:
     - {art: regen, bereich: [890, 98, 140, 92], dichte: 40}   # W4-B21: Regen unter der Wolke über dem Schlagzeug
     - {art: ausschnitt, rect: [1006, 230, 102, 70], bewegung: brummen, pause: [2.5, 6.0], dauer: 0.6}   # W4-B22: in der Krabbelkiste rumort es
@@ -183,8 +185,9 @@ savanne:
     himmel: {rect: [1040, 0, 240, 130], gehe: [1100, 320]}
     lichtroehre_in_der_savanne: {rect: [1140, 180, 100, 110], gehe: [1180, 320]}
   props:
-    drehbuch: {rect: [1170, 322, 15, 14], gehe: [1160, 340]}
+    drehbuch: {rect: [1184, 265, 31, 24], gehe: [1130, 340]}   # auf dem Buch unter dem Arm des Erzählers, ohne eigenes Bild (R6-W4-125)
 friedhof:
+  ohne: [bananenschale_auf_mitternachts_tv, fondue_kaese_auf_mitternachts_tv]   # Zeilen am Inventar (R6-W4-225)
   alias: {gittertor_hinter_der_tanzflaeche: ausgang_spukhaus_keller, discokugel_im_toten_baum: discokugel, gittertor: ausgang_spukhaus_keller}
   farbe: '#3a2a50'
   hintergrund: res://grafik/hintergruende/w4_bg_friedhof_v01.png
@@ -222,11 +225,10 @@ friedhof:
     mond: {rect: [375, 10, 70, 60], gehe: [400, 300]}
     nebel: {rect: [0, 320, 100, 40], gehe: [60, 330]}
     scheinwerfer: {rect: [450, 0, 170, 120], gehe: [500, 300]}
-    bananenschale_auf_mitternachts_tv: {rect: [250, 250, 20, 16], gehe: [260, 284]}
-    fondue_kaese_auf_mitternachts_tv: {rect: [380, 250, 20, 16], gehe: [390, 284]}
   ausgaenge:
     spukhaus_keller: {rect: [265, 120, 115, 100], gehe: [320, 276]}
 spukhaus_keller:
+  ohne: [bananenschale_im_keller]   # Zeilen am Inventar (R6-W4-225)
   alias: {sitcom_vater_im_keller: sitcom_vater, roehrenfernseher_mit_rauschen: roehrenfernseher, kassetten_sammlung: kassetten, geruempel_unter_laken: geruempel, auf_die_verkettete_tuer: verkettete_tuer, sitcom_tuer_im_keller: ausgang_spukhaus_halle, grabplatte_im_boden: ausgang_friedhof}
   farbe: '#30302a'
   hintergrund: res://grafik/hintergruende/w4_bg_spukhaus_keller_v01.png
@@ -253,8 +255,7 @@ spukhaus_keller:
     kellerfenster: {rect: [440, 50, 45, 35], gehe: [460, 295]}
     verkettete_tuer: {rect: [20, 30, 85, 100], gehe: [110, 290], vor: R6}
     geister: {rect: [140, 135, 55, 65], gehe: [170, 295]}
-    ketten: {rect: [25, 135, 75, 70], gehe: [110, 290]}
-    bananenschale_im_keller: {rect: [10, 300, 20, 16], gehe: [40, 320]}
+    ketten: {rect: [25, 135, 75, 70], gehe: [110, 290], vor: R6}   # R6-W4-202
   props:
     taste_stumm: {rect: [198, 298, 18, 18], gehe: [215, 316]}
     bettlaken: {rect: [240, 258, 24, 16], gehe: [250, 300]}
@@ -271,7 +272,7 @@ spukhaus_halle:
   skala: 0.9
   tiefe: 0.85
   effekte:
-    - {art: bild, bild: 'res://grafik/ambiente/w4_lichterkette_v01.png', bilder: 2, pos: [370, 88], fps: 3, spricht: OPA}
+    - {art: bild, bild: 'res://grafik/ambiente/w4_lichterkette_v01.png', bilder: 2, pos: [370, 128], fps: 3, spricht: OPA}   # deckt sich mit der gemalten Kette (R6-W4-221)
   laufbereich: [[0, 272], [440, 246], [470, 296], [640, 300], [640, 358], [0, 358]]
   marker:
     start: [320, 330]
@@ -287,7 +288,7 @@ spukhaus_halle:
   ausgaenge:
     spukhaus_keller: {rect: [20, 85, 130, 180], gehe: [110, 288]}
 kapitolis:
-  alias: {frische_bananenschale_im_comic_kanal: bananenschale_im_comic_kanal}
+  ohne: [lichtroehre_im_comic_kanal, frische_bananenschale_im_comic_kanal, bananenschale_im_comic_kanal, fondue_kaese_im_comic_kanal]   # Zeilen am Inventar (R6-W4-225)
   farbe: '#5a7ad0'
   hintergrund: res://grafik/hintergruende/w4_bg_kapitolis_v01.png
   # Lebendiger Hintergrund nachgerüstet (5.12., Räume ohne oder mit nur einer Bewegung)
@@ -312,6 +313,8 @@ kapitolis:
     super_siegfried: [170, 320]
     fledermann: [354, 160]             # hängt kopfüber am Laternenarm (Bild fledermann_kopfueber)
     wonder_wilma: [470, 320]
+  gespraech:
+    fledermann: [262, 318]   # neben der Laterne statt hinten auf der Straße (R6-W4-218)
   hotspots:
     umhaenge_schild_nicht_der_fledermann: {rect: [115, 145, 65, 95], gehe: [150, 310]}
     wasserturm_mit_spinnennetz: {rect: [515, 10, 125, 90], gehe: [560, 300]}
@@ -319,15 +322,13 @@ kapitolis:
     sprechblasen_schilder: {rect: [115, 30, 420, 110], gehe: [320, 300]}
     kiosk: {rect: [100, 115, 140, 180], gehe: [170, 310]}
     laterne: {rect: [295, 10, 30, 285], gehe: [330, 300]}
-    lichtroehre_im_comic_kanal: {rect: [350, 140, 20, 60], gehe: [360, 300]}
-    bananenschale_im_comic_kanal: {rect: [250, 290, 20, 14], gehe: [260, 320]}
-    fondue_kaese_im_comic_kanal: {rect: [280, 290, 20, 14], gehe: [290, 320]}
   props:
     amboss: {rect: [340, 262, 120, 70], gehe: [300, 330]}
     bettlaken: {rect: [400, 328, 24, 16], gehe: [390, 340]}
   ausgaenge:
     fondue_fabrik: {rect: [580, 200, 60, 100], gehe: [600, 300]}
 fondue_fabrik:
+  ohne: [einzelbild_1, einzelbild_2, einzelbild_3, einzelbild_4]   # nur im Minispiel, Klickflächen lagen unter den Porträts (R6-W4-209)
   alias: {kaese_suchscheinwerfer_am_himmel: suchscheinwerfer, bottich: bottiche}
   farbe: '#d8c040'
   hintergrund: res://grafik/hintergruende/w4_bg_fondue_fabrik_v01.png
@@ -342,12 +343,12 @@ fondue_fabrik:
     - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
     start: [180, 330]   # Prüffund 37: links vor den Bottichen
-    von_kapitolis: [600, 300]
-  figuren:
-    super_siegfried: [360, 300]
-    fledermann: [445, 296]
-    wonder_wilma: [530, 300]
-    fabrikarbeiter: [598, 300]
+    von_kapitolis: [545, 326]   # vor dem Arbeiter statt auf ihm (R6-W4-219)
+  figuren:                      # Helden erst ab R10 (welt_4.gd), Hebel frei (R6-W4-219)
+    super_siegfried: [265, 306]
+    fledermann: [350, 300]
+    wonder_wilma: [435, 304]
+    fabrikarbeiter: [575, 272]
   hotspots:
     suchscheinwerfer: {rect: [160, 0, 115, 65], gehe: [220, 290]}
     bottiche: {rect: [100, 140, 210, 125], gehe: [200, 300]}
@@ -355,10 +356,6 @@ fondue_fabrik:
     laufband: {rect: [345, 225, 150, 45], gehe: [420, 300]}
     warnschilder: {rect: [393, 85, 145, 45], gehe: [460, 290]}
     hebel: {rect: [495, 145, 30, 105], gehe: [520, 296]}
-    einzelbild_1: {rect: [4, 20, 26, 26], gehe: [40, 300]}
-    einzelbild_2: {rect: [4, 50, 26, 26], gehe: [40, 300]}
-    einzelbild_3: {rect: [4, 80, 26, 26], gehe: [40, 300]}
-    einzelbild_4: {rect: [4, 110, 26, 26], gehe: [40, 300]}
     normaler_kaese_in_der_fabrik: {rect: [355, 165, 135, 55], gehe: [420, 296]}
   ausgaenge:
     kapitolis: {rect: [600, 100, 40, 190], gehe: [600, 300]}
@@ -419,7 +416,7 @@ empfang:
   marker:
     start: [790, 330]   # Stufe C 149: rechts neben der Kordel, Messingschild frei
     von_kellerarchiv: [1040, 300]
-    von_zappmanns_studio: [860, 300]
+    von_zappmanns_studio: [785, 312]   # neben der Wache (R6-W4-212)
     von_gluecksrad: [640, 330]
     von_sitcom_kueche: [640, 330]
     von_savanne: [640, 330]
@@ -435,12 +432,12 @@ empfang:
     kaputtes_radio: {rect: [365, 175, 40, 50], gehe: [380, 310]}
     wand_mit_goldenen_schallplatten: {rect: [215, 85, 285, 65], gehe: [350, 310]}
     empfangstresen: {rect: [228, 222, 208, 90], gehe: [330, 320]}
-    samtkordeln: {rect: [525, 240, 195, 85], gehe: [620, 330]}
+    samtkordeln: {rect: [530, 240, 222, 36], gehe: [620, 330]}
     logo_an_der_wand: {rect: [580, 15, 120, 55], gehe: [640, 300]}
-    on_air_lampe: {rect: [818, 68, 90, 34], gehe: [860, 300]}   # W4-G4: Kasten über dem Aufzug (Ansehen W4_EMPF_MAX_0400)
+    on_air_lampe: {rect: [818, 68, 90, 34], gehe: [785, 312]}   # W4-G4: Kasten über dem Aufzug (Ansehen W4_EMPF_MAX_0400)
   ausgaenge:
     kellerarchiv: {rect: [1000, 135, 80, 150], gehe: [1040, 300]}
-    zappmanns_studio: {rect: [800, 118, 125, 168], gehe: [860, 300]}
+    zappmanns_studio: {rect: [800, 118, 125, 168], gehe: [785, 312]}
 kellerarchiv:
   alias: {auge_auf_dem_stiel: auge}
   farbe: '#404040'
@@ -465,6 +462,7 @@ kellerarchiv:
   ausgaenge:
     empfang: {rect: [555, 80, 55, 150], gehe: [560, 300]}
 zappmanns_studio:
+  ohne: [drehbuch_in_der_senderzentrale]   # Zeilen am Inventar (R6-W4-225)
   alias: {aufzugtuer_im_studio: ausgang_empfang}
   farbe: '#c0a030'
   hintergrund: res://grafik/hintergruende/w4_bg_zappmanns_studio_v01.png
@@ -489,7 +487,7 @@ zappmanns_studio:
   figuren:
     zappmann: [450, 306]
     junger_zappmann: [320, 240]
-    wettkandidat: [290, 280]
+    wettkandidat: [252, 284]
   hotspots:
     goldenes_sofa: {rect: [230, 170, 195, 100], gehe: [330, 300]}
     moderationspult: {rect: [100, 205, 125, 95], gehe: [190, 310]}
@@ -497,6 +495,5 @@ zappmanns_studio:
     applaus_schild: {rect: [415, 100, 75, 30], gehe: [440, 300]}
     band: {rect: [460, 158, 52, 88], gehe: [470, 300]}   # W4-G4: Silhouetten mit Notenständern links der Quotensäule (W4_STUD_MAX_0700)
     quotenanzeige: {rect: [515, 80, 30, 195], gehe: [520, 306]}
-    drehbuch_in_der_senderzentrale: {rect: [180, 200, 30, 14], gehe: [190, 310]}
   ausgaenge:
     empfang: {rect: [35, 105, 65, 195], gehe: [70, 306]}

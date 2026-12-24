@@ -139,7 +139,6 @@ const OBJEKT := {
 	"lachkonserven_maschine": "jingle/lachkonserve",
 	"lichtroehre": "lichtroehre",
 	"lichtroehre_in_der_savanne": "lichtroehre",
-	"lichtroehre_im_comic_kanal": "lichtroehre",
 	"muellpresse": "muellpresse",
 }
 

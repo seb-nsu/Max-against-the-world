@@ -90,6 +90,16 @@
      "wenn": "FI_KUCHEN_AN"
     },
     {
+     "art": "bild",
+     "bild": "res://grafik/ambiente/finale_fernbedienung_tisch.png",
+     "bilder": 1,
+     "pos": [
+      360,
+      253
+     ],
+     "wenn": "F1d"
+    },
+    {
      "art": "partikel",
      "bereich": [
       10,

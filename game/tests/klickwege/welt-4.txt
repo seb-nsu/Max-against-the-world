@@ -108,11 +108,12 @@ warte
 klick @flamingos
 warte
 erwarte Z.geloest("R4b")
-klick 620 310
 warte
-klick 620 310
+klick 620 352
 warte
-klick 620 310
+klick 620 352
+warte
+klick 620 352
 warte
 klick @drehbuch
 warte

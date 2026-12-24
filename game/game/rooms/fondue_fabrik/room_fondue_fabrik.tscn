@@ -10,10 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://b6i62wcgmj2rs" path="res://game/rooms/fondue_fabrik/hotspots/laufband/hotspot_laufband.tscn" id="8_ox14l"]
 [ext_resource type="PackedScene" uid="uid://dt6y4ah028xv" path="res://game/rooms/fondue_fabrik/hotspots/warnschilder/hotspot_warnschilder.tscn" id="9_osios"]
 [ext_resource type="PackedScene" uid="uid://ckws6y8jug30a" path="res://game/rooms/fondue_fabrik/hotspots/hebel/hotspot_hebel.tscn" id="10_wptpq"]
-[ext_resource type="PackedScene" uid="uid://16d0wibq0jhy" path="res://game/rooms/fondue_fabrik/hotspots/einzelbild_1/hotspot_einzelbild_1.tscn" id="11_k2ulh"]
-[ext_resource type="PackedScene" uid="uid://b3b1ydnldpxao" path="res://game/rooms/fondue_fabrik/hotspots/einzelbild_2/hotspot_einzelbild_2.tscn" id="12_0ngme"]
-[ext_resource type="PackedScene" uid="uid://dbdu31ieday5w" path="res://game/rooms/fondue_fabrik/hotspots/einzelbild_3/hotspot_einzelbild_3.tscn" id="13_pfxdw"]
-[ext_resource type="PackedScene" uid="uid://dbykko76ac1hf" path="res://game/rooms/fondue_fabrik/hotspots/einzelbild_4/hotspot_einzelbild_4.tscn" id="14_gp8j3"]
 [ext_resource type="PackedScene" uid="uid://7rq1b1qfoqds" path="res://game/rooms/fondue_fabrik/hotspots/normaler_kaese_in_der_fabrik/hotspot_normaler_kaese_in_der_fabrik.tscn" id="15_w0tjj"]
 [ext_resource type="PackedScene" uid="uid://kknua1sijabd" path="res://game/rooms/fondue_fabrik/hotspots/ausgang_kapitolis/hotspot_ausgang_kapitolis.tscn" id="16_bco6m"]
 [ext_resource type="PackedScene" uid="uid://dedh7ytrmw8rx" path="res://game/rooms/fondue_fabrik/markers/start/marker_start.tscn" id="17_8180v"]
@@ -84,34 +80,6 @@ baseline = 52
 walk_to_point = Vector2(10, 98.5)
 interaction_polygon = PackedVector2Array(-15, -52.5, 15, -52.5, 15, 52.5, -15, 52.5)
 
-[node name="Einzelbild1" parent="Hotspots" unique_id=1013600956 instance=ExtResource("11_k2ulh")]
-position = Vector2(17, 33)
-description = "UI_OBJ_EINZELBILD_1"
-baseline = 13
-walk_to_point = Vector2(23, 267)
-interaction_polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
-
-[node name="Einzelbild2" parent="Hotspots" unique_id=1249204940 instance=ExtResource("12_0ngme")]
-position = Vector2(17, 63)
-description = "UI_OBJ_EINZELBILD_2"
-baseline = 13
-walk_to_point = Vector2(23, 237)
-interaction_polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
-
-[node name="Einzelbild3" parent="Hotspots" unique_id=1130325296 instance=ExtResource("13_pfxdw")]
-position = Vector2(17, 93)
-description = "UI_OBJ_EINZELBILD_3"
-baseline = 13
-walk_to_point = Vector2(23, 207)
-interaction_polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
-
-[node name="Einzelbild4" parent="Hotspots" unique_id=1297605175 instance=ExtResource("14_gp8j3")]
-position = Vector2(17, 123)
-description = "UI_OBJ_EINZELBILD_4"
-baseline = 13
-walk_to_point = Vector2(23, 177)
-interaction_polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
-
 [node name="NormalerKaeseInDerFabrik" parent="Hotspots" unique_id=2121369225 instance=ExtResource("15_w0tjj")]
 position = Vector2(422.5, 192.5)
 description = "UI_OBJ_NORMALER_KAESE_IN_DER_FABRIK"
@@ -135,18 +103,18 @@ interaction_polygon = PackedVector2Array(-20, -95, 20, -95, 20, 95, -20, 95)
 position = Vector2(180, 330)
 
 [node name="VonKapitolis" parent="Markers" unique_id=352019766 instance=ExtResource("18_16xte")]
-position = Vector2(600, 300)
+position = Vector2(545, 326)
 
 [node name="Characters" type="Node2D" parent="." unique_id=518787569]
 
 [node name="CharacterSuperSiegfried *" parent="Characters" unique_id=2002910130 instance=ExtResource("19_ov7rh")]
-position = Vector2(360, 300)
+position = Vector2(265, 306)
 
 [node name="CharacterFledermann *" parent="Characters" unique_id=1569251706 instance=ExtResource("20_0prqf")]
-position = Vector2(445, 296)
+position = Vector2(350, 300)
 
 [node name="CharacterWonderWilma *" parent="Characters" unique_id=284281013 instance=ExtResource("21_fwv1d")]
-position = Vector2(530, 300)
+position = Vector2(435, 304)
 
 [node name="CharacterFabrikarbeiter *" parent="Characters" unique_id=1254480709 instance=ExtResource("22_q4633")]
-position = Vector2(598, 300)
+position = Vector2(575, 272)

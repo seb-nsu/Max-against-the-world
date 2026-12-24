@@ -928,3 +928,10 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Auswahlmenüs mit „A, B, C“ oder „Bild 1 bis 4“ brauchen den Inhalt im Menü.** Die Quizantworten werden aus Gerds vertonter Zeile gelesen (`_quizkarte`), die Einzelbilder aus Raumbild und Figur gezeichnet. So bleibt der Ton unverändert.
 - **Jede Überlagerung braucht einen Rückweg und die Pfote.** Das Bild-in-Bild war der letzte Bildschirm ohne Esc.
 - **Klickflächen von Minispielen, die auf jeden Klick hören** (Tanz), müssen ihre eigenen Knöpfe ausnehmen, sonst zählt der Knopfdruck als Spielzug.
+
+## 32. Einbau, Plätze, Klickflächen (24. Dezember 2026, Review R6 Paket C)
+
+- **Klickflächen ohne Bild fallen erst beim Hinsehen auf.** Skriptzeilen mit „Ansehen: …“ erzeugen in `godot_raeume.py` automatisch einen Hotspot. Gibt es das Ding im Raum nicht (Gegenstand aus dem Inventar), gehört es unter `ohne:` im Layout, und die Zeile hängt am Inventar.
+- **Plätze von Figuren immer mit allen Gästen prüfen** (mit und ohne Modell 08/15). Gehpunkte zum Reden dürfen in keiner anderen Figur liegen; `finale_anspiel` und `welt_4_anspiel` prüfen das (`standplatz_probleme`).
+- **Eine Figur, die nicht mehr nachläuft, kann etwas verdecken.** Seit der Partner auf seinem Platz neben der Lauffläche bleibt, stand Max vor dem Ohrensessel und Pixel kam nicht mehr daran. Nach „Wechsle zu mir“ macht Max darum Platz.
+- **Größere Tiere brauchen eigene Klickflächen** (`KLICKFLAECHEN` in `cq_figur.gd`). Klickwege, die am Bildrand auf den Boden klicken, danach neu laufen lassen.
