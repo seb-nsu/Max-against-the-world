@@ -63,6 +63,8 @@ FEST = {
     ("opa", "walk"): (62, "Gang aus Sebastians Gemini-GIF (GIF-Paket 3, 20.12.2026), seit 21.12. mit PixelLab aus dem "
                           "Standbild neu gezeichnet (15 Bilder, gleiche Skelette): Standfuß wandert rund 62 px je "
                           "Zyklus; die Band-Messung (60) trifft die zwei überlappenden Pantoffeln nicht sauber"),
+    ("modell_0815", "walk"): (138, "PixelLab 21.12.2026 (GIF-Liste Nr. 20): rollt auf Rädern, der Körper wippt nur; "
+                                  "das Bodenband wandert nicht, deshalb das Tempo der GIF-Fassung (138 px je 1,84 s)"),
     ("hofkater", "weggehen"): (44, "im Spiel geprüft: 55 px/s, Füße halten"),
     ("leonidas", "losrennen"): (260, "Lauf aus Sebastians Gemini-GIF (16.12.): 10 Bilder à 100 ms bei 260 px/s, "
                                                 "Standbein wandert ~27 px je Bild"),
@@ -94,16 +96,17 @@ FEST = {
                                   "schon; 80 ms je Bild bei Pixels 110 px/s, die kurzen Beine gleiten dabei etwas"),
     # Animationsprüfung 10.12.2026: Max hatte für vorn/hinten keinen Wert, langsame Skriptwege liefen darum mit
     # vollem Beintempo. Wie sein Seitengang (72 px, 8 Bilder zu 60 ms): bei walk_speed 150 unverändert.
-    ("max", "gehen_vorn"): (58, "Weg nach vorn: neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
+    ("max", "gehen_vorn"): (58, "Weg nach vorn (GIF-Gang 20.12.2026: 13 Bilder zu 75 ms, gleicher Zyklus): neuer Gang 12.12.2026 mit 120 ms je Bild (Sebastian: mit 60 und 90 ms "
                              "zu schnell); senkrecht gilt 0,4 × 150 px/s (CQFigur.TIEFE_TEMPO), 58 px halten Beinfaktor 1"),
-    ("max", "gehen_hinten"): (72, "Weg nach hinten: wie gehen_vorn"),
+    ("max", "gehen_hinten"): (58, "Weg nach hinten: GIF-Gang 20.12.2026 (15 Bilder zu 65 ms, Zyklus 0,975 s wie "
+                               "gehen_vorn), daher wie gehen_vorn 58"),
     ("max", "treppe_walk"): (32, "Prüffund 862 Runde 4 (13.12.2026): Schuhe nach dem Stand neu gemalt, Beine und Takt "
                                  "gleich; die Band-Messung liefert mit der neuen Sohle 48 statt 32"),
     ("max_kaesemann", "treppe_walk"): (32, "wie max treppe_walk (Prüffund 862)"),
     ("sobek_land", "kriechen"): (50, "Bauch am Boden, Band-Messung greift nicht; die Vorderpfote wandert im Stand 33 px "
                                      "in 12 von 18 Bildern (GIF Nr. 97, 22.12.2026)"),
     ("max_kaesemann", "gehen_vorn"): (58, "wie Max"),
-    ("max_kaesemann", "gehen_hinten"): (72, "wie Max"),
+    ("max_kaesemann", "gehen_hinten"): (58, "wie Max"),
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
     ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),

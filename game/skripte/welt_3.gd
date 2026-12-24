@@ -1607,17 +1607,20 @@ func _morphaeus_faengt_pixel() -> void:
 		return
 	# von der Seite, auf der Max nicht steht, damit Morphäus nicht in Max landet
 	var von_links := mor.position.x < pix.position.x
-	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 90.0:
+	if is_instance_valid(C.Max) and absf(C.Max.position.x - pix.position.x) < 150.0:
 		von_links = C.Max.position.x > pix.position.x
-	var ziel := pix.position + Vector2(-46.0 if von_links else 46.0, 4.0)
+	# 110 px Abstand: im Bild springt Pixel 110 px vor Morphäus vom Boden in seine Hände (PixelLab-Fassung 22.12.2026)
+	var ziel := pix.position + Vector2(-110.0 if von_links else 110.0, 4.0)
 	await mor.laufen_zu(ziel, 80.0)
 	mor.schauen_zu(pix.position.x)
 	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
-	await Spiel.get_tree().create_timer(0.84).timeout  # Bild 4 (nach 7 Takten): der Kater ist im Arm (Nr 1107)
+	# PixelLab-Fassung (22.12.2026): Pixel ist ab dem ersten Bild in der Animation (am Boden, 110 px vor Morphäus),
+	# die echte Figur verschwindet sofort; der Text danach wartet, bis er Pixel gefangen hat (Bild 20 bei 100 ms)
 	if is_instance_valid(pix):
 		pix.visible = false
 		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))  # Pixels Sätze kommen aus Morphäus' Armen
 		_pixel_gefangen = true
+	await Spiel.get_tree().create_timer(2.1).timeout
 
 
 func _pixel_wieder_frei() -> void:

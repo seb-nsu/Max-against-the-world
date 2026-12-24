@@ -55,6 +55,9 @@ class Bogen:
         # Figur doppelt hoch (seit anhaengen() Bögen um eine Zeile wachsen lässt, Fund 14.12.)
         if self.im.shape[0] > self.H:
             self.d["spalten"] = self.sp
+            # Leere Zeilen am Ende weg: cq_figur.gd rechnet die Zeilenzahl aus der letzten benutzten Bildnummer
+            gesamt = max(a["von"] + a["bilder"] for a in self.d["animationen"].values())
+            self.im = self.im[:-(-gesamt // self.sp) * self.H]
         if not np.array_equal(self.im, self.orig):
             Image.fromarray(self.im).save(R / "game/grafik/figuren" / f"{self.fid}.png", optimize=True)
         (R / "game/daten/figuren" / f"{self.fid}.json").write_text(
@@ -1230,6 +1233,11 @@ def pulli_flecken_alle(fid):
     return gesamt
 
 
+# Bewegungen, die stufe_c_gifs2 aus Sebastians GIFs neu aufbaut: die alten Augen-Stempel säßen neben dem Kopf
+AUGEN_OHNE = {"vom_sofa_aufstehen", "gehen_vorn", "gehen_hinten", "lichtroehre_schwingen", "gezogen", "aufrappeln",
+              "landung", "sneaker"}
+
+
 def augen_angleichen():
     """Sebastian 13.12.: „die Augen innerhalb der Posen bei Max anschauen“. In rund 40 Bewegungen waren die Augen
     anders gezeichnet als im Stand (groß und blau, ohne Lichtpunkt, unter dem Haar). Gemini hat sie auf Kopfbögen im
@@ -1241,6 +1249,8 @@ def augen_angleichen():
     lage = json.loads((QUELLEN / "augen" / "lage.json").read_text(encoding="utf-8"))
     for schluessel, (x0, y0) in lage.items():
         an, i = schluessel.split(":")
+        if an in AUGEN_OHNE:
+            continue
         c = b.get(an, int(i))
         ov = np.asarray(Image.open(QUELLEN / "augen" / f"{an}_{i}.png").convert("RGBA"))
         h, w = ov.shape[:2]
@@ -1345,6 +1355,7 @@ def kaesemann_nachziehen():
     import sys
     sys.path.insert(0, str(R / "tools" / "grafik_w4"))
     import kaesemann as K
+    import kaesemann_gifs2 as G
     m, k = _bogen["max"], bogen("max_kaesemann")
     alt = json.loads(_git("game/daten/figuren/max.json"))["animationen"]
     for name, a in m.d["animationen"].items():
@@ -1354,10 +1365,16 @@ def kaesemann_nachziehen():
             gleich = all(np.array_equal(neu[i], _zelle(m.orig, m, aa["von"] + i)) for i in range(a["bilder"]))
             if gleich:
                 continue
-        if name not in k.d["animationen"] or name == "walk":     # walk baut nr_1288 (Umhang schwingt nach)
+        if name not in k.d["animationen"] or name in ("walk", "sneaker"):
+            # walk: nr_1288; sneaker läuft nur in Welt 2 ohne Kostüm, der Käsemann behält seine Bilder
             continue
         bilder = []
         for i, c in enumerate(neu):
+            if name in G.NAMEN:        # Umhang folgt dem Rücken (Lichtröhre, Sofa, gezogen, aufrappeln, von vorn)
+                b = G.anziehen(name, i, c)
+                _maske_lose_teile_weg(K, b, c)
+                bilder.append(b)
+                continue
             b = c.copy()
             if name == "gehen_hinten":
                 K.umhang_ruecken(b)
@@ -1374,9 +1391,14 @@ def kaesemann_nachziehen():
             k.put(name, i, bilder[i])
         if len(bilder) > alt_n:
             anhaengen(k, name, bilder[alt_n:])
+        for i in range(len(bilder), alt_n):     # weniger Bilder als vorher: übrige Zellen leeren
+            k.put(name, i, np.zeros_like(bilder[0]))
+        ka["bilder"] = len(bilder)
         for schluessel in ("folge", "ms", "schleife"):
             if schluessel in a:
                 ka[schluessel] = a[schluessel]
+            else:
+                ka.pop(schluessel, None)
 
 
 def _maske_lose_teile_weg(K, b, c):
@@ -1402,51 +1424,13 @@ def _zelle(im, b, n):
     return im[(n // b.sp) * b.H:(n // b.sp + 1) * b.H, (n % b.sp) * b.W:(n % b.sp + 1) * b.W]
 
 
-def kaesemann_flugumhang():
-    """Sebastian 13.12. (837): Im Flugbild von gezogen fehlte dem Käsemann der Umhang (der Umhang hängt sonst senkrecht
-    hinter dem Rücken und findet bei waagerechtem Körper keinen Platz). Hier liegt er auf dem Rücken und weht vom Nacken
-    nach hinten, mit zwei Falten und eingekerbtem Ende; Kopf und Haut bleiben frei."""
-    import sys
-    from PIL import ImageDraw
-    sys.path.insert(0, str(R / "tools" / "grafik_w4"))
-    import kaesemann as K
-    b = bogen("max_kaesemann")
-    c = b.get("gezogen", 2)
-    umriss = [(100, 284), (102, 264), (105, 244), (104, 226), (101, 210), (106, 214), (108, 202), (114, 210),
-              (119, 226), (124, 244), (123, 262), (115, 278), (106, 288)]
-    maske = Image.new("L", (b.W, b.H), 0)
-    ImageDraw.Draw(maske).polygon([(x, y) for y, x in umriss], fill=1)
-    neu = np.asarray(maske).astype(bool)
-    rgb = c[..., :3].astype(int)
-    haut = (rgb[..., 0] > 200) & (rgb[..., 1] > 150) & (rgb[..., 2] > 100) & (rgb[..., 2] < 190)
-    neu &= ~haut & ~(rgb == (115, 62, 57)).all(-1)
-    c[neu] = (*K.WEISS, 255)
-    for (y0, x0), (y1, x1) in (((104, 280), (106, 226)), ((112, 276), (116, 224))):
-        n = max(abs(y1 - y0), abs(x1 - x0))
-        for t in range(n + 1):
-            y, x = round(y0 + (y1 - y0) * t / n), round(x0 + (x1 - x0) * t / n)
-            if neu[y, x]:
-                c[y, x, :3] = K.WEISS_S
-    nm = np.pad(neu, 1)
-    c[neu & ~(nm[:-2, 1:-1] & nm[2:, 1:-1] & nm[1:-1, :-2] & nm[1:-1, 2:]), :3] = K.KONTUR
-    # Runde 4 (Sebastian: „fehlt noch die Halterung der Maske“): Von vorn läuft das Band von beiden Gläsern seitlich
-    # über Schläfe und Haar bis an den Kopfumriss.
-    def haar_oder_haut(p):
-        return p[3] > 0 and ((tuple(p[:3]) == (115, 62, 57)) or (p[0] > 200 and p[1] > 150 and p[2] < 190))
-    for start, schritt in ((306, -1), (324, 1)):
-        x = start
-        while 0 <= x < b.W and haar_oder_haut(c[90, x]):
-            c[90, x, :3] = K.GELB_K
-            x += schritt
-    b.put("gezogen", 2, c)
-
-
 if __name__ == "__main__":
     import sys
     sys.modules.setdefault("stufe_c", sys.modules[__name__])
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stufe_c_finale
     import stufe_c_gifs1
+    import stufe_c_gifs2
     import stufe_c_gifs3
     import stufe_c_gifs4
     import stufe_c_uebergreifend
@@ -1455,7 +1439,7 @@ if __name__ == "__main__":
     import stufe_c_welt3
     import stufe_c_welt4
     for modul in (stufe_c_welt1, stufe_c_welt2, stufe_c_welt3, stufe_c_welt4, stufe_c_finale, stufe_c_uebergreifend,
-                  stufe_c_gifs1, stufe_c_gifs3, stufe_c_gifs4):
+                  stufe_c_gifs1, stufe_c_gifs2, stufe_c_gifs3, stufe_c_gifs4):
         KORREKTUREN.update({int(n[3:]): f for n, f in vars(modul).items() if n.startswith("nr_") and callable(f)})
     seitengang("max")
     seitengang("opa")
@@ -1464,7 +1448,6 @@ if __name__ == "__main__":
     augen_angleichen()
     pixel_augen()
     kaesemann_nachziehen()
-    kaesemann_flugumhang()
     print("Pulli-Flecken:", pulli_flecken_alle("max"), pulli_flecken_alle("max_kaesemann"))
     for b in _bogen.values():
         b.speichern()
