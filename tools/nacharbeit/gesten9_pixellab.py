@@ -60,7 +60,11 @@ AUSSCHNITT = {}
 NUR_BILDER = {("geier", "eincremen", 0, 1): 6}   # im 7. Bild scheint der Spiegel durch den Kopf
 # Flecken, die PixelLab in die Zwischenbilder gemalt hat: (x0, y0, x1, y1) in der Zelle und die Fremdfarben dort.
 # FBI-Agent geraet: hellbrauner Fleck am Ellbogen (Westenfarben auf dem Mantelärmel); in Pose B ist der Bereich frei.
-FLECKEN = {("fbi_agent", "geraet", 1, 2): ((92, 66, 106, 98), [(131, 113, 93), (184, 163, 135), (235, 197, 179)])}
+# Animationsprüfung 24.12. (Stufe C): dazu braune Schlieren am Unterarm (zweiter Kasten, ohne Hautfarbe, weil die Hand
+# mit dem Gerät knapp darüber liegt).
+FLECKEN = {("fbi_agent", "geraet", 1, 2): [((92, 66, 106, 98), [(131, 113, 93), (184, 163, 135), (235, 197, 179)]),
+                                          ((88, 72, 118, 98), [(110, 89, 76), (131, 113, 93), (63, 50, 43),
+                                                               (16, 10, 10), (62, 39, 49)])]}
 # Kopf aus den gezeichneten Posen (Sebastian 22.12.: Nase verschwindet, Augen passen nicht): Kopfbereich als
 # Liste von Rechtecken (x0, y0, x1, y1) in der Zelle. Die erste Hälfte der Zwischenbilder bekommt den Kopf von
 # Pose A, die zweite den von Pose B, jeweils an der Stelle, wo PixelLab den Kopf hingesetzt hat.
@@ -69,10 +73,29 @@ KOPF = {("fbi_agent", "geraet"): FBI_KOPF}
 # Kopf aus dem Stand (Bild 0) in ALLE übrigen Bilder, auch die gezeichneten Posen (Fable-Review R6-PR-207: dort ist
 # das Gesicht weicher gezeichnet, orange Brauen, keine dunklen Augenringe). Dazu optional ein Brustkasten, der mit
 # derselben Verschiebung aus dem Stand kommt (lesen: grauer runder Fleck vor der Brust statt Krawatte), ohne Haut.
-STAND_KOPF = {("fbi_agent", "lesen"): (FBI_KOPF, (64, 46, 84, 64)), ("fbi_agent", "taste_geben"): (FBI_KOPF, None)}
+STAND_KOPF = {("fbi_agent", "geraet"): (FBI_KOPF, None), ("fbi_agent", "lesen"): (FBI_KOPF, (64, 46, 84, 64)), ("fbi_agent", "taste_geben"): (FBI_KOPF, None)}
 # Gerät aus dem Stand in die Hand (Fable-Review R6-PR-206: PixelLab und die gezeichneten Posen hielten eine dunkle runde
 # Taste, die ohne Übergang auftauchte): (Gerätkasten im Stand, Suchkasten für die Hand). Die Taste (Nicht-Haut in der
 # Hand) wird mit Haut gefüllt, das Gerät sitzt über ihrer Mitte; bei offener Hand auf der Handfläche.
+# Animationsprüfung 24.12. (Stufe B): Gerd eigenwerbung zeigt in den gezeichneten Posen nackte Brust statt Hemd und
+# ein flackerndes Sakkomuster. HEMD: (Bilder, erste Hemdzeile, Brustkasten, Ausschlusskästen für Hände); Haut im
+# Kasten ab der Zeile wird weißes Hemd wie in den preisschild-Posen (mit „Restliche Animationsfunde beheben“
+# abgestimmt). STOFF: Bilder, in denen das dunkelblaue Wellenmuster im Sakko geglättet wird.
+HEMD = {("gerd_glueck", "eigenwerbung"): ((1, 2), 50, (60, 40, 95, 75), [(0, 64, 79, 203)])}
+HEMD_WEISS, HEMD_SCHATTEN = (243, 245, 250, 255), (187, 188, 212, 255)
+STOFF = {("gerd_glueck", "eigenwerbung"): (1, 2), ("gerd_glueck", "preisschild"): (1, 2)}
+STOFF_LILA = [(125, 57, 171), (100, 42, 144), (171, 95, 216), (223, 149, 247)]
+STOFF_MUSTER = [(38, 43, 68)]
+# Lose Pixel in allen Bildern außer dem Stand entfernen, auch in den gezeichneten Posen (Animationsprüfung 24.12.,
+# Stufe C: Hausmeister lesen mit losen blauen Strichen neben dem Mopp in 1, 4, 5, 6).
+ALLE_KRUMEN = {("hausmeister", "lesen"): 12}
+# Moppstiel über der Hand gerade auf die Linie unter der Hand setzen (Animationsprüfung 24.12., Stufe C: Hausmeister
+# verbeugen, Stiel in 4, 5 und 2 versetzt und gebrochen): (Spalten x0, x1, Zeile unter der Hand, Stielfarben).
+STIEL = {("hausmeister", "verbeugen"): (118, 136, 170, [(38, 43, 68), (158, 137, 122), (131, 127, 155), (112, 89, 96),
+                                                       (67, 69, 68), (44, 40, 49)])}
+# Doppelten Umriss auf einen Pixel verdünnen wie im Stand (Animationsprüfung 24.12., Stufe C: Hausmeister
+# ofentuer_halten, alle Bilder einschließlich der gezeichneten): Umrissfarbe.
+UMRISS_DUENN = {("hausmeister", "ofentuer_halten"): (38, 43, 68)}
 GERAET = {("fbi_agent", "taste_geben"): ((110, 52, 127, 69), (108, 40, 140, 76))}
 # Requisit in der Hand aus den gezeichneten Posen (Sebastian 22.12.: „die Creme schwebt und verschwindet vom
 # Flügel“): (Kasten in Pose A, Kasten in Pose B, Löschkasten im Zwischenbild, Requisitfarben). Die Requisitfarben im
@@ -229,6 +252,86 @@ def brust_einsetzen(c, stand, kasten, dx, dy):
     return n
 
 
+def hemd_anziehen(c, ab, kasten, ohne):
+    """Haut in der Brustöffnung durch weißes Hemd ersetzen, linke Randspalte im Schatten."""
+    m = _haut(c) & (c[..., 0].astype(int) > c[..., 1].astype(int) + 30)   # nicht Zähne oder Preisschild
+    m &= _maske(c.shape, [kasten]) & ~_maske(c.shape, ohne)
+    m[:ab] = False
+    n = c.copy()
+    n[m] = HEMD_WEISS
+    rand = m.copy()
+    rand[:, 1:] = m[:, 1:] & ~m[:, :-1]
+    n[rand] = HEMD_SCHATTEN
+    return n
+
+
+def _farben(c, farben):
+    m = np.zeros(c.shape[:2], bool)
+    for f in farben:
+        m |= (c[..., 3] > 0) & np.all(c[..., :3] == f, axis=-1)
+    return m
+
+
+def stoff_glaetten(c):
+    """Musterpixel im Stoff (Innenpixel, Umgebung überwiegend lila) mit der nächsten Lilafarbe füllen."""
+    lila = _farben(c, STOFF_LILA)
+    m = _farben(c, STOFF_MUSTER) & ndimage.binary_erosion(c[..., 3] > 0, iterations=2)
+    m &= ndimage.uniform_filter(lila.astype(float), 5) > 0.35
+    _, (iy, ix) = ndimage.distance_transform_edt(~lila, return_indices=True)
+    n = c.copy()
+    n[m] = c[iy[m], ix[m]]
+    return n
+
+
+def stiel_gerade(c, x0, x1, unten, farben):
+    """Stielstück über der Hand neu als gerader Stiel zeichnen, an der Stelle des Stiels unter der Hand: Umriss, zwei
+    Füllpixel, Umriss. Erfasst werden die Zeilen direkt über der Hand, in denen zwischen x0 und x1 nur Stiel ist;
+    endet das Stück frei (nicht am Kopf), ist die oberste Zeile ganz Umriss wie im Stand."""
+    stiel = _farben(c, farben)
+    umriss = np.array(farben[0] + (255,), np.uint8)
+    fuell = [x for x in range(x0, x1) if c[unten, x, 3] > 0 and tuple(c[unten, x, :3]) != farben[0]]
+    if not fuell:
+        return c
+    fx = fuell[0]
+
+    def art(y):
+        deck = c[y, x0:x1, 3] > 0
+        if not deck.any():
+            return "leer"
+        return "stiel" if (~stiel[y, x0:x1] & deck).sum() <= 2 else "anders"   # einzelne Krümel zählen nicht
+    y = unten
+    while y > 0 and art(y) == "stiel":
+        y -= 1
+    while y > 0 and art(y) == "anders":   # die Hand
+        y -= 1
+    zeilen = []
+    while y >= 0 and art(y) == "stiel":
+        zeilen.append(y)
+        y -= 1
+    n = c.copy()
+    for z in zeilen:
+        n[z, x0:x1] = 0
+        n[z, fx - 1] = n[z, fx + 2] = umriss
+        n[z, fx:fx + 2] = c[unten, fx:fx + 2]
+    if zeilen and (y < 0 or art(y) == "leer"):
+        n[zeilen[-1], fx - 1:fx + 3] = umriss
+    return n
+
+
+def umriss_duennen(c, farbe):
+    """Umrissfarbe in der zweiten Pixelreihe von außen durch die nächste Innenfarbe ersetzen."""
+    a = c[..., 3] > 0
+    rand = a & ~ndimage.binary_erosion(a)
+    zweite = a & ~rand & ~ndimage.binary_erosion(a, iterations=2) & _farben(c, [farbe])
+    innen = a & ~rand & ~_farben(c, [farbe])
+    if not zweite.any() or not innen.any():
+        return c
+    _, (iy, ix) = ndimage.distance_transform_edt(~innen, return_indices=True)
+    n = c.copy()
+    n[zweite] = c[iy[zweite], ix[zweite]]
+    return n
+
+
 def geraet_einsetzen(c, stand, kasten, such):
     """Taste in der Hand durch das Gerät aus dem Stand ersetzen."""
     geraet = _groesste(_maske(c.shape, [kasten]) & (stand[..., 3] > 0) & ~_haut(stand))
@@ -290,7 +393,8 @@ def zwischenbilder(fid, an, v, z, anfang, ende):
         c = auf_palette(c, pal)
         c = auf_boden(c, unterste(a))
         if (fid, an, v, z) in FLECKEN:
-            c = fleck_weg(c, *FLECKEN[(fid, an, v, z)])
+            for kasten, farben in FLECKEN[(fid, an, v, z)]:
+                c = fleck_weg(c, kasten, farben)
         c = sc.krumen_weg(c, KRUMEN.get((fid, an, v, z), 4))
         if min(umriss_abstand(c, a), umriss_abstand(c, e)) >= 0.12 * weit:
             aus.append(c)
@@ -356,6 +460,19 @@ def bauen(fid, an):
             if (fid, an) in GERAET:
                 c = geraet_einsetzen(c, stand, *GERAET[(fid, an)])
             b.put(an, i, c)
+    for i in HEMD.get((fid, an), ((),))[0]:
+        b.put(an, i, hemd_anziehen(b.get(an, i), *HEMD[(fid, an)][1:]))
+    if (fid, an) in UMRISS_DUENN:
+        for i in range(a["bilder"]):
+            b.put(an, i, umriss_duennen(b.get(an, i), UMRISS_DUENN[(fid, an)]))
+    if (fid, an) in STIEL:
+        for i in range(1, a["bilder"]):
+            b.put(an, i, stiel_gerade(b.get(an, i), *STIEL[(fid, an)]))
+    if (fid, an) in ALLE_KRUMEN:
+        for i in range(1, a["bilder"]):
+            b.put(an, i, sc.krumen_weg(b.get(an, i), ALLE_KRUMEN[(fid, an)]))
+    for i in STOFF.get((fid, an), ()):
+        b.put(an, i, stoff_glaetten(b.get(an, i)))
     a["folge"] = folge
     b.speichern()
     print(f"{fid} {an}: {len(neu)} Zwischenbilder, Folge {len(folge)} Schritte à {a['ms']} ms (vorher "
