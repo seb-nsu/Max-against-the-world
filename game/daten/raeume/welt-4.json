@@ -5271,10 +5271,10 @@
      "script_name": "Regiestuhl",
      "name_key": "UI_OBJ_REGIESTUHL",
      "rect": [
-      355,
-      165,
-      115,
-      150
+      378,
+      212,
+      84,
+      108
      ],
      "gehe": [
       420,

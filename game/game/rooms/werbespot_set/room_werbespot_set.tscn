@@ -116,11 +116,11 @@ walk_to_point = Vector2(87.5, 195)
 interaction_polygon = PackedVector2Array(-107.5, -100, 107.5, -100, 107.5, 100, -107.5, 100)
 
 [node name="Regiestuhl" parent="Hotspots" unique_id=1591649507 instance=ExtResource("15_verwh")]
-position = Vector2(412.5, 240)
+position = Vector2(420, 266)
 description = "UI_OBJ_REGIESTUHL"
-baseline = 75
-walk_to_point = Vector2(7.5, 80)
-interaction_polygon = PackedVector2Array(-57.5, -75, 57.5, -75, 57.5, 75, -57.5, 75)
+baseline = 54
+walk_to_point = Vector2(0, 54)
+interaction_polygon = PackedVector2Array(-42, -54, 42, -54, 42, 54, -42, 54)
 
 [node name="Plastikpalme" parent="Hotspots" unique_id=521271690 instance=ExtResource("16_k2tf8")]
 position = Vector2(1150, 205)

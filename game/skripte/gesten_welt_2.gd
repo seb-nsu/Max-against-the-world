@@ -30,6 +30,7 @@ const ZEILE := {
 	"W2_THRO_RAM_0340": ["RAM", "zepter_tauschen", "mit"],  # „Nimm ihn. Oder nicht.“
 	"W2_THRO_FAW_0160": ["FAW", "bauch", "vor"],  # „Für Feigen würden wir besser wedeln“
 	"W2_HIER_SCH_0260": ["SCH", "schreiben", "vor"],  # R2a, „Ich trag's rein“
+	"W2_NIL_NAR_0110": ["SOB", "kopf_heben", "mit"],  # R6-FA-10: hebt den Kopf, sieht Pixel, senkt ihn
 	"W2_DUEL_SOB_0200": ["SOB", "hut_zurechtruecken", "mit"],  # glückliches Schnauben (an Land)
 	"W2_DUEL_HOF_0290": ["HOF", "abziehen", "vor"],  # R2b, steht auf, Schwanz hoch
 	# Palastküche
