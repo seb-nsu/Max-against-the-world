@@ -4016,7 +4016,8 @@
     }
    ],
    "hintergrund_nach": {
-    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png"
+    "R4": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png",
+    "W3_SPARSCHWEIN_ZERBROCHEN": "res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png"
    },
    "figuren": [
     {

@@ -49,6 +49,7 @@ const ZEILE := {
 	"W2_AGOR_MAX_0450": ["PHI", "laterne_spaehen", "mit"],
 	"W2_AGOR_TOU_0140": ["TOI", "faecheln_mustern", "mit"],  # ihr Mann liest vor
 	"W2_SAND_BRI_0060": ["BRI", "abwehren", "mit"],  # „Ich bin nicht der Messias“
+	"W2_SAND_NAR_0250": ["MAX", "aufheben", "mit"],  # R6-FA-09: nimmt Krug, Hut und Oliven entgegen
 	"W2_SAND_BRI_0230": ["BRI", "schild_richten", "vor"],  # hängt Max das Schild um
 	"W2_DISK_TIR_0130": ["TIR", "umsehen", "vor"],  # R7, räuspert sich
 	"W2_DISK_TIR_0280": ["TIR", "tafel_glaetten", "mit"],  # „Ich brauchte eine Unterlage“

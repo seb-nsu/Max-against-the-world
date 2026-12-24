@@ -2240,12 +2240,36 @@ func benutzen_inventar_sandale(_obj, _x) -> bool:
 		]
 	)
 	await _geben("brians_schild")
+	_menge_draengt()
 	await _sag("W2_SAND_NAR_0250")
 	Zustand.setze_wert("W2_FEIGE_ZUSTAND", "setzling")
 	await _geben("feigensetzling")
 	Zustand.loese("R6a")
 	Spiel.figur_hier("Brian", false)
 	return true
+
+
+## R6-FA-09: „Die Menge drängt heran“: die Touristen machen zwei Schritte auf Max zu (ohne Gang im
+## Blatt als zwei kleine Hüpfer).
+func _menge_draengt() -> void:
+	if Spiel.testmodus or CQFigur.gesten_aus():
+		return
+	var mx = C.get_character("Max")
+	for n in ["Tourist", "Touristin"]:
+		var f = C.get_character(n)
+		if not is_instance_valid(f) or not is_instance_valid(mx) or not f.visible:
+			continue
+		var bild := f.get_node_or_null("Sprite2D") as Node2D
+		var schritt := 14.0 * signf(mx.position.x - f.position.x)
+		var t := f.create_tween()
+		for k in 2:
+			t.tween_property(f, "position:x", f.position.x + schritt * (k + 1), 0.28)
+			if bild:
+				t.parallel().tween_property(bild, "position:y", bild.position.y - 3.0, 0.14)
+				t.parallel().tween_property(bild, "position:y", bild.position.y, 0.14).set_delay(
+					0.14
+				)
+			t.tween_interval(0.08)
 
 
 func benutzen_inventar_feigensetzling(_obj, _x) -> bool:
@@ -2921,11 +2945,17 @@ func _rede_ringen() -> bool:
 		if ringen.fehler == 2 and await _nachsicht("W2_RING_RAM_0220", "W2_RING_MAX_0225"):
 			nachsicht = true
 			break
+	# R6-FA-11: Ciceros Abgang über die Mauer noch im Minispiel, zum Erzählsatz
+	var sieg := ["W2_RING_CIC_0240"]
+	if ringen.gewonnen():
+		feld.abgang()
+		await _sag("W2_RING_NAR_0230")
+	else:
+		sieg.push_front("W2_RING_NAR_0230")
 	Spiel.minispiel_schliessen()
 	Klang.raum_musik(_raum_id())
 	# Prüffund 1414: „Sätze aus einer Tonne“ und Pixels „Zwei dieser Sätze stammen von mir“ nur, wenn
 	# Pixel in der Tonne war (Konter 6 und 7)
-	var sieg := ["W2_RING_NAR_0230", "W2_RING_CIC_0240"]
 	if 6 in _liste("W2_KONTER"):
 		sieg.append_array(["W2_RING_MAX_0250", "W2_RING_PIX_0260"])
 	sieg.append("W2_RING_RAM_0270")

@@ -2344,6 +2344,53 @@ func benutzen_produktpodest(_obj, _x) -> bool:
 	return false
 
 
+## Zeigt die Panels (Nummern in w4_comic_panels.png) nebeneinander unter der Erzählzeile, eins nach
+## dem anderen mit kleinem Aufploppen. Liefert die Ebene für _comic_weg().
+func _comic_abspielen(folge: Array) -> CanvasLayer:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return null
+	const BILDER := preload("res://grafik/ambiente/w4_comic_panels.png")
+	const GROESSE := Vector2(100, 96)
+	const MASS := 1.4
+	const LUECKE := 8.0
+	var ebene := CanvasLayer.new()
+	ebene.layer = 55
+	Spiel.add_child(ebene)
+	var breite := folge.size() * GROESSE.x * MASS + (folge.size() - 1) * LUECKE
+	var x0 := (640.0 - breite) / 2.0
+	var t: Tween = null
+	for k in folge.size():
+		var bild := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = BILDER
+		at.region = Rect2(Vector2(int(folge[k]) * GROESSE.x, 0), GROESSE)
+		bild.texture = at
+		bild.size = GROESSE
+		bild.pivot_offset = GROESSE / 2.0
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bild.position = Vector2(
+			x0 + k * (GROESSE.x * MASS + LUECKE) + GROESSE.x * (MASS - 1.0) / 2.0, 120.0
+		)
+		bild.scale = Vector2.ZERO
+		ebene.add_child(bild)
+		if t == null:
+			t = bild.create_tween()
+		t.tween_interval(0.5 if k == 0 else 0.7)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS * 1.1, 0.15)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS, 0.1)
+	return ebene
+
+
+func _comic_weg(ebene: CanvasLayer) -> void:
+	if not is_instance_valid(ebene):
+		return
+	var t := ebene.create_tween()
+	for c in ebene.get_children():
+		t.parallel().tween_property(c, "modulate:a", 0.0, 0.3)
+	t.tween_callback(ebene.queue_free)
+
+
 func benutzen_taste_sendersuchlauf(_obj, _x) -> bool:
 	if not _g("R11d"):
 		await _sag("W4_WERB_MAX_0500")
@@ -2372,14 +2419,18 @@ func ansehen_comic_panels(_obj, _x) -> bool:
 	if folge.is_empty():
 		return true
 	var reihe := folge.map(func(i): return PANELS[i])
+	# R6-FA-18: Der Mini-Comic läuft groß im Bild, Panel für Panel in der gelegten Reihenfolge
+	var comic := _comic_abspielen(folge)
 	if reihe == PANELS:
-		await _szene(
-			["W4_WERB_NAR_0360", "W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"]
-		)
+		await _sag("W4_WERB_NAR_0360")
+		_comic_weg(comic)
+		await _szene(["W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"])
 		Zustand.loese("R11d")
 		Zustand.loese("R11")
 		return true
-	await _szene(["W4_WERB_NAR_0320", "W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
+	await _sag("W4_WERB_NAR_0320")
+	_comic_weg(comic)
+	await _szene(["W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
 	Zustand.setze_wert("W4_PANEL_FEHLER", fehl + 1)
 	if fehl == 0:
 		await _sag("W4_WERB_PIX_0310")
