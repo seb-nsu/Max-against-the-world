@@ -13,7 +13,7 @@ from scipy import ndimage
 import gif_einpassen as gif  # noqa: E402
 import gemini_einpassen as ge  # noqa: E402
 from gif4_quellen import AUFTRAEGE, OBEN, SEITE
-from stufe_c import bogen, anhaengen, umfaerben
+from stufe_c import bogen, anhaengen, umfaerben, krumen_weg
 from stufe_c_finale import _hoeher
 from stufe_c_welt3 import breiter, _schmidt_magenta_rand_weg
 
@@ -535,3 +535,43 @@ def nr_94043():
         # kleine Verbeugung, Zähne zeigen, Füße fest.
         return _pixellab("gerd_praesentieren", "praesentieren", [0, 1, 2, 3, 4, 4, 4, 5, 6, 7, 8], 130)
     _einbauen("gerd_praesentieren", "praesentieren", range(30), magenta=False, klaeren=True)
+
+
+def nr_94142():
+    """Zu 42 (24.12.2026, Sebastian: „ja lasse ihn ans rad gehen“): Gerd hatte keinen Gang; er geht jetzt vor
+    rad_drehen ans Glücksrad und danach zurück ans Pult (welt_4.gd, _gerd_ans_rad). Weg B wie Paket P6: Winkel aus
+    tools/lauf_rig/clips/casual_walk.json (Zyklus 19–52, Ausschlag 0,9) als 12 Skelette für den Stand, PixelLab
+    animate_with_skeleton_v3 (Seitenansicht) zeichnet Gerd mit Mikrofon und Preisschild darin. Quelle
+    pl4_gerd_walk.png: die zwölf Rohbilder (218 × 203, Stand mit 30 px Rand links und rechts) unverändert.
+    Hier: Rand weg, Oberkörper auf den Stand ausgerichtet, Füße auf die Bodenzeile des Stands, Krümel weg."""
+    b = bogen("gerd_glueck")
+    stand = b.get("idle", 0)
+    q = np.asarray(Image.open(ge.ZIEL / "pl4_gerd_walk.png").convert("RGBA"))
+    w = q.shape[1] // 12
+    sa = stand[..., 3] > 0
+    zs = np.nonzero(sa.any(1))[0]
+    boden = int(zs[-1])
+
+    def mitte(m):   # waagrechte Mitte von Kopf und Sakko (90 Zeilen ab dem Scheitel)
+        y0 = np.nonzero(m.any(1))[0][0]
+        return np.nonzero(m[y0:y0 + 90].any(0))[0].mean()
+
+    bilder = []
+    for i in range(12):
+        f = q[:, i * w:(i + 1) * w]
+        fa = f[..., 3] > 0
+        dy = boden - int(np.nonzero(fa.any(1))[0][-1])
+        x0 = int(round(mitte(fa) - mitte(sa)))
+        c = np.zeros_like(stand)
+        teil = f[:, x0:x0 + b.W]
+        for y in range(teil.shape[0]):
+            if 0 <= y + dy < c.shape[0]:
+                c[y + dy, :teil.shape[1]] = teil[y]
+        bilder.append(krumen_weg(c, 4))
+    if "walk" not in b.d["animationen"]:
+        b.d["animationen"]["walk"] = {"von": 0, "bilder": 0, "ms": 70, "schleife": True}
+    _ersetzen(b, "walk", bilder, ms=GERD_GANG_MS)
+    b.anim("walk")["schleife"] = True
+
+
+GERD_GANG_MS = 70   # 12 Bilder × 70 ms = 0,84 s je Doppelschritt; walk_speed in character_gerd_glueck.tscn passt dazu

@@ -1507,6 +1507,29 @@ func _bonus_pause() -> void:
 		await _sag("W4_BONU_PIX_0200")
 
 
+## Gerd geht vor „dreht das Rad an“ (Geste rad_drehen) ans Glücksrad und danach zurück ans Pult (Raumprüfung
+## 24.12.2026: vom Pult aus griff die Faust 140 px neben dem Rad ins Leere; Sebastian: „ja lasse ihn ans rad gehen“).
+const GERD_RAD := Vector2(285, 298)
+var _gerd_pult := Vector2.ZERO
+var _gerd_blick_links := true
+
+
+func _gerd_ans_rad(hin: bool) -> void:
+	var g := Spiel.figur("GER") as CQFigur
+	if not is_instance_valid(g):
+		return
+	if hin:
+		_gerd_pult = g.position
+		_gerd_blick_links = g.has_node("Sprite2D") and g.get_node("Sprite2D").flip_h
+	elif _gerd_pult == Vector2.ZERO:
+		return
+	await g.laufen_zu(GERD_RAD if hin else _gerd_pult, 120.0)  # walk_speed; schritt_px 108 in 0,84 s
+	if hin or _gerd_blick_links:
+		g.schauen_zu(g.position.x - 10.0)  # zum Rad; zurück am Pult wieder wie vorher
+	else:
+		g.schauen_zu(g.position.x + 10.0)
+
+
 func _quiz_r2() -> void:
 	await _szene(
 		[
@@ -1515,7 +1538,9 @@ func _quiz_r2() -> void:
 			"W4_GLUE_GER_0030",
 			"W4_GLUE_MAX_0040",
 			"W4_GLUE_GER_0045",
-			"W4_GLUE_GER_0050"
+			_gerd_ans_rad.bind(true),
+			"W4_GLUE_GER_0050",
+			_gerd_ans_rad.bind(false)
 		]
 	)
 	await _fragen(QUIZ)

@@ -239,6 +239,13 @@
    "bilder": 4,
    "ms": 132,
    "schleife": true
+  },
+  "walk": {
+   "von": 78,
+   "bilder": 12,
+   "ms": 70,
+   "schleife": true,
+   "schritt_px": 108
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (gerd_glueck) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
