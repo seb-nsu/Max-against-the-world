@@ -548,6 +548,69 @@ MEISSEL_P25 = {
 }
 
 
+# Staub und Rauch (Sebastian 24.12. „ja machen“, ohne PixelLab gelöst): Smaugis Niesrauch löst sich in vier Bildern
+# auf statt 0,8 s stillzustehen; beim Steinmetz fliegt beim Pusten Steinstaub von der Meißelspitze weg. Die Effektbilder
+# sind die gehaltene Pose mit verändertem Rauch/Staub; in der Folge ersetzen sie einen Teil der Haltezeit.
+EFFEKTE = {
+    ("smaugi", "schniefen"): dict(art="aufloesen", pose=2, kasten=(225, 75, 262, 98), bilder=5, dx=3, dy=-1,
+                                  hell=(234, 212, 170), ab=1),
+    ("steinmetz", "staub_pusten"): dict(art="staub", pose=1, start=(102, 48), richtung=(1.0, -0.35), bilder=4,
+                                        farben=[(234, 212, 170), (194, 133, 105), (226, 230, 236)], ab=2),
+}
+
+
+def effekt_bilder(c, art, bilder, oy=0, ox=0, **kw):
+    """Effektbilder zur gehaltenen Pose c (wiederholbar: fester Zufall)."""
+    rng = np.random.default_rng(18)
+    aus = []
+    if art == "aufloesen":
+        x0, y0, x1, y1 = kw["kasten"]
+        x0, x1, y0, y1 = x0 + ox, x1 + ox, y0 + oy, y1 + oy
+        wolke = c[y0:y1, x0:x1].copy()
+        m = wolke[..., 3] > 0
+        ohne = c.copy()
+        ohne[y0:y1, x0:x1] = 0
+        grob = rng.random(((m.shape[0] + 2) // 3, (m.shape[1] + 2) // 3))
+        zufall = np.kron(grob, np.ones((3, 3)))[:m.shape[0], :m.shape[1]]   # Löcher in Klumpen, nicht Pixelrauschen
+        kern = ndimage.binary_erosion(m)
+        for k in range(1, bilder + 1):
+            n = ohne.copy()
+            if k == 1:
+                bleibt = m
+            else:
+                bleibt = ndimage.binary_dilation(kern, iterations=1) & m & (zufall > (k - 1) / bilder)
+                lab, j = ndimage.label(bleibt)
+                for q in range(1, j + 1):   # einzelne Punkte fallen weg
+                    if (lab == q).sum() < 3:
+                        bleibt[lab == q] = False
+            w = wolke.copy()
+            if k > 1:   # Rand löst sich auf: dunkle Kontur wird hell
+                w[bleibt & (w[..., :3].astype(int).sum(-1) < 300), :3] = kw["hell"]
+            ys, xs = np.nonzero(bleibt)
+            ty, tx = ys + y0 + kw["dy"] * k, xs + x0 + kw["dx"] * k
+            ok = (tx >= 0) & (tx < c.shape[1]) & (ty >= 0) & (ty < c.shape[0])
+            ok &= n[ty.clip(0, c.shape[0] - 1), tx.clip(0, c.shape[1] - 1), 3] == 0
+            n[ty[ok], tx[ok]] = w[ys[ok], xs[ok]]
+            aus.append(n)
+        return aus
+    sx, sy = kw["start"][0] + ox, kw["start"][1] + oy
+    vx, vy = kw["richtung"]
+    teile = [(rng.uniform(1.2, 3.4), rng.uniform(-1.6, 1.6), rng.integers(len(kw["farben"])), rng.random())
+             for _ in range(40)]
+    for k in range(1, bilder + 1):
+        n = c.copy()
+        for tempo, quer, f, leben in teile:
+            if leben < (k - 1) / bilder:
+                continue
+            x = int(round(sx + vx * tempo * k * 2 - vy * quer * k))
+            y = int(round(sy + vy * tempo * k * 2 + vx * quer * k))
+            for xx in ((x, x + 1) if leben > 0.6 else (x,)):   # größere Körner
+                if 0 <= xx < c.shape[1] and 0 <= y < c.shape[0] and n[y, xx, 3] == 0:
+                    n[y, xx] = (*kw["farben"][f], 255)
+        aus.append(n)
+    return aus
+
+
 def versatz(b, fid):
     """Lage der Figur gegenüber BASIS (andere PRs vergrößern Zellen, z. B. PR 167 Steinmetz um 10/14 px)."""
     d = json.loads(subprocess.run(["git", "-C", str(R), "show", f"{BASIS}:game/daten/figuren/{fid}.json"],
@@ -803,6 +866,23 @@ def bauen(fid, an):
         for i in range(anzahl):
             b.put(an, i, kontur_schliessen(posen[i], farbe))
         neu = [kontur_schliessen(c, farbe) for c in neu]
+    ef = EFFEKTE.get((fid, an))
+    if ef:
+        p = ef["pose"]
+        eb = effekt_bilder(b.get(an, p), **ef, ox=ox, oy=oy)
+        ei = list(range(anzahl + len(neu), anzahl + len(neu) + len(eb)))
+        neu = neu + eb
+        lauf = [j for j, q in enumerate(folge) if q == p]
+        start = lauf[0] + ef["ab"]   # erste Haltestelle der Pose
+        for j, e in enumerate(ei):
+            for w in range(2 if len(lauf) >= 2 * len(ei) + ef["ab"] + 2 else 1):
+                pos = start + 2 * j + w if len(lauf) >= 2 * len(ei) + ef["ab"] + 2 else start + j
+                if pos < len(folge) and folge[pos] == p:
+                    folge[pos] = e
+        if ef["art"] == "aufloesen":   # danach steht die Pose ohne Rauch
+            for j in range(start, len(folge)):
+                if folge[j] == p:
+                    folge[j] = ei[-1]
     sc.anhaengen(b, an, neu)
     a["folge"] = folge
     meissel_grau(b, fid)

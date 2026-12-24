@@ -84,7 +84,7 @@
   },
   "schniefen": {
    "von": 41,
-   "bilder": 5,
+   "bilder": 10,
    "ms": 130,
    "schleife": true,
    "folge": [
@@ -104,11 +104,11 @@
     0,
     0,
     2,
-    2,
-    2,
-    2,
-    2,
-    2
+    5,
+    6,
+    7,
+    8,
+    9
    ]
   },
   "staubwedel": {
