@@ -227,6 +227,38 @@ def lade(ordner, nr, *pal_aus, oben=0):
     return [raster(f, z, lage, W, H, pal, oben) for f in alle], pal
 
 
+def _zauberhand(c):
+    """Hand ohne rote und violette Punkte (Schatten in Hautfarbe), übrige rote Umrisspunkte dunkel, Stab dunkel."""
+    c = c.copy()
+    haut = (c[..., :3] == (186, 200, 175)).all(-1)
+    lab, _ = ndimage.label(haut, ACHT)
+    haut &= np.isin(lab, np.unique(lab[:, 142:]))   # nur die Hand, nicht Gesicht und Brust
+    haut[:, :138] = False
+    hand = ndimage.binary_closing(np.pad(haut, 4), ACHT, iterations=3)[4:-4, 4:-4]
+    if haut.any():
+        hand |= ndimage.binary_dilation(hand, ACHT) & (np.arange(c.shape[1])[None] > np.nonzero(haut)[1].min() + 6)
+    for farbe in ((115, 62, 57), (118, 66, 122), (158, 98, 162), (150, 148, 165), (190, 188, 202)):
+        c[hand & (c[..., :3] == farbe).all(-1), :3] = (150, 159, 145)
+    rot = (c[..., :3] == (115, 62, 57)).all(-1)
+    rot[:46, :142] = False   # Auge
+    c[rot, :3] = (62, 39, 49)
+    if haut.any():
+        stab = (c[..., :3] == (62, 39, 49)).all(-1)
+        stab[:, :int(np.nonzero(haut)[1].max()) - 1] = False
+        c[stab, :3] = (24, 20, 37)
+    return c
+
+
+def _funke(c, zeigt):
+    """Stern am Stab heller als der Mantel, damit er im dunklen Raum auffällt."""
+    c = c.copy()
+    neu = (c != zeigt).any(-1) & (c[..., 3] > 0)
+    neu[:, :199] = False   # links davon ist der Stab
+    for alt, hell in (((158, 98, 162), (236, 234, 228)), ((118, 66, 122), (214, 150, 218)), ((62, 39, 49), (158, 98, 162))):
+        c[neu & (c[..., :3] == alt).all(-1), :3] = hell
+    return c
+
+
 def moderwort_zaubern(o):
     stand, _, zeigt, funke = posen("moderwort", "zaubern", nur_figur=False)
     zeigt = groesste(zeigt)
@@ -238,12 +270,29 @@ def moderwort_zaubern(o):
     gesicht[46:] = False
     for c in aus:
         c[gesicht] = stand[gesicht]
-    return [stand] + aus + [zeigt, funke]
+    return [stand] + [_zauberhand(c) for c in aus + [zeigt]] + [_zauberhand(_funke(funke, zeigt))]
 
 
 def oma_stand():
     """Neuer Stand aus PR 150: naher Arm angewinkelt, Tasche am Riemen in der Armbeuge."""
     return posen("oma", "idle")[0]
+
+
+def _haar_ruhig(c):
+    """Dunkle Strähnen in Omas Haar so zart wie im Stand: Schattenfarbe statt Umrissfarbe."""
+    c = c.copy()
+    haar = ((c[..., :3] == (149, 155, 174)).all(-1) | (c[..., :3] == (118, 126, 145)).all(-1)) & (c[..., 3] > 0)
+    haar[60:] = False
+    for farbe in ((40, 61, 63), (16, 6, 13)):
+        lab, n = ndimage.label((c[..., :3] == farbe).all(-1) & (c[..., 3] > 0), ACHT)
+        for k in range(1, n + 1):
+            t = lab == k
+            if t[60:].any() or t.sum() > 25:
+                continue
+            ring = ndimage.binary_dilation(t, ACHT) & ~t
+            if haar[ring].mean() > 0.6:
+                c[t, :3] = (118, 126, 145)
+    return c
 
 
 def oma_arme_verschraenken(o):
@@ -252,7 +301,7 @@ def oma_arme_verschraenken(o):
     pal, w = palette([zu, arm]), arm.shape[1]
     v = pixellab("pl23_oma_verschraenken", w, pal, 1, 2, 3, 4)
     v = [kopf(v[0], arm, 50)] + [kopf(c, zu, 50) for c in v[1:]]   # PixelLab lässt Oma zwischendurch lachen
-    return [arm, v[0]] + [_brille(c, d) for c, d in zip(v[1:] + [zu], ((-3, 0), (-1, 0), (-1, 0), (-1, 0)))]
+    return [arm, v[0]] + [_haar_ruhig(_brille(c, d)) for c, d in zip(v[1:] + [zu], ((-3, 0), (-1, 0), (-1, 0), (-1, 0)))]
 
 
 def _streifen(name, fid, *ans):
@@ -433,6 +482,46 @@ def _arm_sauber(c):
     return c
 
 
+# Bild -> Mitte des Ohrs, wo beim Bücken das Wangenrot fehlt
+KEHREN_OHR = {6: (89, 49), 9: (102, 55), 10: (108, 62), 11: (112, 66), **{i: (114, 70) for i in range(12, 37)},
+              37: (109, 63), 38: (104, 56), 39: (102, 53), 40: (100, 52), **{i: (98, 50) for i in range(41, 47)}, 47: (94, 49)}
+
+
+def _kehren_kopf(c, i):
+    """Beim Bücken: Nackenhaar grau statt rosa oder blau, Wangenrot wie im Stand, keine roten Punkte am Umriss."""
+    if i not in KEHREN_OHR:
+        return c
+    c = c.copy()
+    ox, oy = KEHREN_OHR[i]
+    haar, tief, haut = (198, 197, 196), (147, 140, 149), (249, 200, 172)
+
+    def ist(farbe):
+        return (c[..., :3] == farbe).all(-1) & (c[..., 3] > 0)
+    neben = ndimage.binary_dilation(ist(tief), ACHT)
+    for farbe in ((195, 139, 133), (119, 149, 180), (146, 182, 207)):
+        lab, n = ndimage.label(ist(farbe))
+        for k in range(1, n + 1):
+            t = lab == k
+            if (t & neben).sum() >= 4 and np.nonzero(t)[1].max() < ox + 2 and np.nonzero(t)[0].min() < oy + 14:
+                c[t, :3] = tief
+    kopf = np.zeros(c.shape[:2], bool)
+    kopf[:oy + 28, :ox + 48] = True
+    f = c[..., :3].astype(int)
+    c[kopf & (c[..., 3] > 0) & (f[..., 0] > 100) & (f[..., 1] < 45), :3] = (24, 6, 14)
+    c[kopf & ist((196, 65, 67)), :3] = (195, 139, 133)
+    for farbe, ersatz, ab, bis in ((haut, haar, 1, 12), (haar, haut, 14, 60)):   # Hautpunkte im Haar, grauer Fleck auf der Stirn
+        lab, n = ndimage.label(ist(farbe) & kopf)
+        for k in range(1, n + 1):
+            t = lab == k
+            ring = ndimage.binary_dilation(t, ACHT) & ~t
+            if ab <= t.sum() < bis and ist(ersatz)[ring].mean() > 0.6:
+                c[t, :3] = ersatz
+    yy, xx = np.mgrid[:c.shape[0], :c.shape[1]]
+    wange = ((xx - ox - 12.5) / 4.6) ** 2 + ((yy - oy - 13.5) / 4.1) ** 2 <= 1
+    c[wange & (ist(haut) | ist((248, 202, 175))), :3] = (243, 168, 156)
+    return c
+
+
 def orakel_oma_kehren(_):
     scherben = posen("orakel_oma", "kehren", nur_figur=False)[1]
     figur = groesste(scherben)[..., 3] > 0
@@ -451,15 +540,102 @@ def orakel_oma_kehren(_):
     # Blech hinter den Rücken, Feger und Schaufel hervor; am Ende umgekehrt, das Blech kommt vom Rücken zurück
     w = [_arm_sauber(c) for c in _streifen("orakel_oma_wechsel", "orakel_oma", "kehren")]
     holen, weglegen = w[1:8], w[8:] + w[3:0:-1]
-    return ([b[0]] + [mit(c, 0) for c in holen + b[2:7]]
+    aus = ([b[0]] + [mit(c, 0) for c in holen + b[2:7]]
             + [mit(c, drittel * k + (drittel if j > 3 else 0)) for k in range(3) for j, c in enumerate(zug)] + b[14:] + weglegen)
+    return [_kehren_kopf(c, i) for i, c in enumerate(aus)]
+
+
+FELL, STREIFEN, OHR, MARKE = (192, 203, 220), (139, 155, 180), (246, 117, 122), (44, 232, 245)
+
+
+def _katze_sauber(c, streifen=False):
+    """Pixels Kopf wie im Stand: Halsband ein Rot, Auge orange mit dunkler Pupille, Ohr rosa, keine einzelnen roten oder
+    weißen Punkte. Mit streifen auch die Rückenstreifen in der Farbe des Stands und die Marke, wo sie fehlt."""
+    c = c.copy()
+    f = c[..., :3].astype(int)
+    a = c[..., 3] > 0
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    warm = a & (r > 150) & (r > b + 60)
+    lab, _ = ndimage.label(warm & (g < 130), ACHT)
+    band = lab == np.bincount(lab.ravel())[1:].argmax() + 1
+    ys, xs = np.nonzero(band)
+    hx, hy = round(float(xs.mean())), int(ys.min())
+    c[band, :3] = ROT
+    oben = int(np.nonzero(a[:, hx + 4:].any(1))[0][0])   # Spitze des hinteren Ohrs
+    lw, _ = ndimage.label(a & (f.min(-1) > 225), ACHT)
+    zahl = np.bincount(lw.ravel())
+    c[(lw > 0) & (zahl[lw] <= 1), :3] = FELL
+    lm, n = ndimage.label(a & (r < 90) & (b > 200), ACHT)   # verirrte Pixel der Marke
+    for k in range(1, n + 1):
+        if np.nonzero(lm == k)[0].max() < hy + 3:
+            c[lm == k, :3] = UMRISS
+    # Auge: dunkler Fleck rechts der Halsbandmitte in Kopfmitte
+    feld = np.zeros(a.shape, bool)
+    feld[oben + 8:oben + 19, hx + 2:hx + 19] = True
+    innen = ndimage.binary_erosion(a, np.ones((3, 3), bool), iterations=2)
+    dunkel = feld & innen & ((f.sum(-1) < 330) | warm) & ~band
+    la, n = ndimage.label(dunkel, ACHT)
+    auge = la == max(range(1, n + 1), key=lambda k: ((la == k).sum() * (np.nonzero(la == k)[0].min() < oben + 14)))
+    ay, ax = np.nonzero(auge)
+    y0 = int(ay.min())
+    auge &= np.arange(a.shape[0])[:, None] < y0 + 5
+    warm_hier = auge & (r > 200) & (g > 100) & (b < 90)
+    x0 = int(np.nonzero(warm_hier)[1].min()) if warm_hier.any() else int(ax.min()) + 1
+    iris = auge & (warm | (f.sum(-1) < 330))
+    c[iris & warm, :3] = UMRISS
+    zeilen = np.nonzero(warm_hier.any(1))[0]
+    y1 = int(zeilen.min()) if len(zeilen) else y0 + 1
+    hoch = 2 if streifen else 3
+    c[y1:y1 + hoch, x0:x0 + 2, :3] = (254, 174, 52)
+    c[y1 - 1, x0:x0 + 2, :3] = UMRISS
+    # übrige rote Punkte: am Ohr rosa, im Maul rot, sonst Fell
+    rest = warm & ~band & ~auge
+    for y, x in zip(*np.nonzero(rest)):
+        if y < oben + 9 and x < hx + 8:
+            c[y, x, :3] = OHR if x >= int(xs.min()) + 4 else UMRISS
+        elif y > y0 + 13:
+            c[y, x, :3] = ROT
+        elif not (y > y0 + 5 and x > hx + 8):
+            c[y, x, :3] = FELL if innen[y, x] else UMRISS
+    if not streifen:
+        return c
+    # Ohr innen rosa
+    spitze = oben + int(np.nonzero(a[oben + 1, hx - 6:hx + 14])[0].size == 0)
+    sx = hx - 6 + int(np.nonzero(a[spitze + 1, hx - 6:hx + 14])[0][0])
+    for y in range(spitze + 2, spitze + 6):
+        for x in range(sx - 1, sx + 3):
+            if 90 < f[y, x].sum() < 340 and innen[y, x] and r[y, x] > 50 and x >= sx - (y > spitze + 3):
+                c[y, x, :3] = OHR
+    # Rückenstreifen: dicke dunkle Stellen nah an der Rückenlinie
+    dick = a & (f.sum(-1) < 340)
+    tiefe = np.cumsum(a, 0)
+    rand = a & ~ndimage.binary_erosion(a, border_value=0)
+    kern = ndimage.binary_opening(dick & ~rand, np.ones((2, 2), bool))
+    wo = (tiefe < 19) & (np.arange(a.shape[1])[None] < int(xs.min()) - 1)
+    ls, n = ndimage.label(dick & ~rand & wo, ACHT)
+    for k in range(1, n + 1):
+        t = ls == k
+        if (t & kern).any() and t.sum() >= 5 and tiefe[t].min() <= 4:
+            c[t, :3] = STREIFEN
+    # Marke unter dem tiefsten Punkt des Halsbands
+    alt = (c[..., 2] > 200) & (c[..., 0] < 90) & a
+    if alt.sum() < 7:
+        c[alt, :3] = STREIFEN
+        my = int(ys.max())
+        mx = int(xs[ys == my].max()) - 1
+        boden = int(np.nonzero(a.any(1))[0].max())
+        for y, z in enumerate(["cc", "ccc", "ccc", " c"], my + 1):
+            for x, q in enumerate(z, mx - 1):
+                if q == "c" and y < boden:
+                    c[y, x] = (*MARKE, 255)
+    return c
 
 
 def pixel_fauchen(o):
     sitzt = posen("pixel", "idle")[0]
     G, _ = lade(o, 81, sitzt, *posen("pixel", "fauchen"))
     b = [(G[0][1], sitzt)]
-    return [sitzt] + [misch(G[i], b) for i in (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 22, 24, 26, 28)]
+    return [sitzt] + [_katze_sauber(misch(G[i], b)) for i in (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 22, 24, 26, 28)]
 
 
 def _dunkel_weg(c, wo, dicke):
@@ -531,7 +707,7 @@ def pixel_springen(o):
         tiefer = max(0, 21 - oberste)   # der Bogen im GIF ist höher als die Zelle
         aus.append(sc.schieben(c, 0, tiefer)[20:])
     assert aus[1].shape == (H, W, 4)
-    return aus
+    return [_katze_sauber(c, streifen=True) for c in aus]
 
 
 def _halsband(c):
