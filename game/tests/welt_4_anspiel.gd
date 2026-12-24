@@ -126,6 +126,16 @@ func _durchlauf() -> void:
 		S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == true,
 		"Gerd 0330 nach der Aussage zum Geier"
 	)
+	# R6-W4-101: Bonusrunde erst anbieten, wenn sie beginnen kann; ein alter Stand mit verbrauchter
+	# Option bekommt sie beim Laden wieder
+	_pruefe(
+		S.regel_wert("option_sichtbar", "gerd_glueck", "0010") == false, "Bonusrunde noch verborgen"
+	)
+	var gerd: PopochiuDialog = root.get_node("D").get_instance("GerdGlueck")
+	gerd.build_options()
+	gerd.get_option("0010").used = true
+	await S.regel("nach_laden", _raum())
+	_pruefe(not gerd.get_option("0010").used, "alter Stand: Bonusrunde wieder wählbar")
 	# R5-W4-01: ohne bekannten Besuch folgt der Kommissar nicht
 	_pruefe(not Z.ist("W4_BESUCH_BEKANNT"), "Besuch noch unbekannt")
 	await S.regel("nach_option", "sitcom_vater", "0410")

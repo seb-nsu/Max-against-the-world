@@ -1,0 +1,26 @@
+# Funde R6-FI-01 bis FI-05 nachstellen (Review 23.12.): Speichern und Laden mitten in einer Auswahl oder Szene.
+# Aufruf: python3 tools/klick_durchspiel.py finale funde/r6-speichern-finale (braucht die Kontrollpunkte aus finale)
+stand holen f_04_nach_C
+warte
+klick inv:goldene_fernbedienung
+klick @empfaenger
+option "Rote Taste"
+bis Z.ist("FI_R01_D_GELOEST")
+# Offenes Fragenmenü der Auflösung: weder speichern noch laden (FI-03, FI-04)
+erwarte S.get_node("/root/Spielstand").beschaeftigt()
+taste f9
+option "Drachenei"
+taste f6
+option "Pharaonenkorn"
+option "Energiezelle"
+option "Fernbedienung"
+ankunft wohnzimmer
+erwarte not Z.ist("FI_MUTTER_DA")
+# Omas Geschichte: F6 wird erst nach der ganzen Folge geschrieben (FI-02)
+klick @oma
+taste f6
+ankunft supermarkt
+erwarte Z.ist("FI_WOHN_ANKUNFT")
+# Doppelklick auf die Tür: Der Abspann läuft nur einmal (FI-05)
+klick @automatische_tuer
+warte

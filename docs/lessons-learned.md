@@ -915,3 +915,9 @@ Elf Arbeitspakete aus dem Review vom 20.11. (`review/2026-11-20/arbeitspakete.md
 - **Kopf aus dem Stand.** Gemini zeichnet Gesichter jedes Mal etwas anders. Bei fast allen Gesten springt der Kopf nicht mehr, wenn die Kopfzeilen aus Stand oder altem Bild übernommen werden (`_kopf_rein`, `_kopf_auf`); Mund und Kinn mitnehmen, sonst fehlt der Mund (Orakel-Oma).
 - **Zustandswechsel als eigene Figurfassung.** Moderwort ohne Stab, mit Kochlöffel und Zeldina mit Stab sind eigene Figuren-JSON/PNG, der Raum schaltet mit `grafik_laden(variante)` um. Danach `mund_kurve.py` (Mundstufen) und `stand_masse.py` neu laufen lassen.
 - **Gemini legt gern Dinge dazu oder weg** (Krone auf dem Löwen, Mikrofon beim Erzähler fehlt, Box auf dem Boden statt gereicht). Solche Posen nicht einbauen, sondern mit Grund zurückstellen; ein Drittel der B-Posen passte nicht.
+
+## 30. Speichern und Abläufe (24. Dezember 2026, Review R6 Paket A)
+
+- **`in_szene` allein sagt nicht, ob gerade etwas läuft.** Zwischen zwei Szenen eines Ablaufs und in offenen Auswahlmenüs ist es null. Speichern und Laden fragen darum zusätzlich `Spiel.ablauf_offen()`. Wer außerhalb der Regeln eine Szenenfolge startet, umschließt sie mit `ablauf_beginnt()` und `ablauf_endet()`.
+- **Spielstände tragen Laufflächen aller Räume.** Nach einer Änderung am Raumbild galten in alten Ständen die alten Flächen. Beim Laden kommt deshalb nur noch „an/aus“ aus dem Stand, die Form immer aus dem Raum.
+- **Neustart mit den Argumenten von `OS.get_cmdline_args()`:** Godot liefert den Bildschirmtreiber mit anderer Schreibweise zurück, als es ihn annimmt. Solche Argumente vor dem Neustart entfernen.

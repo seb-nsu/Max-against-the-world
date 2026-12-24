@@ -193,6 +193,25 @@ func _durchlauf() -> void:
 		"Ton: ab der Auflösung finale_geburtstag (%s)" % klang.aktuelle_musik
 	)
 
+	# R6-FI-15: Während des Geburtstags ist der Dachboden leer, der Empfänger tut nichts mehr
+	await _warte_bis(func(): return not S.ablauf_offen(), 5.0)
+	await S.raum_wechseln("dachboden")
+	await _warte_auf_raum("dachboden")
+	_pruefe(
+		not _raum().has_character("Opa") and not _raum().has_character("Zeldina"),
+		"Dachboden während des Geburtstags leer"
+	)
+	await S.regel(
+		"gegenstand", _hotspot("empfaenger"), _i().get_item_instance(_sn("goldene_fernbedienung"))
+	)
+	_pruefe(_raum_id() == "dachboden", "keine zweite Auflösung")
+	await S.raum_wechseln("wohnzimmer")
+	await _warte_auf_raum("wohnzimmer")
+
+	# R6-FI-02: Stand mitten aus Omas Geschichte (Mutter schon gemerkt): Oma holt die Szene nach
+	Z.setze("FI_OMA_ERSTE_REIHE")
+	Z.setze("FI_MUTTER_DA")
+
 	# Mutter, Abspann-Szene, Supermarkt, Abspann
 	S.regel("benutzen", C().get_character("Oma"))
 	await _warte_auf_raum("supermarkt")

@@ -339,7 +339,7 @@ Gespeichert wird jederzeit außerhalb von Zwischensequenzen, in zwölf freie Pl�
 
 | Art | Wann | Plätze |
 | --- | --- | --- |
-| Autospeicher | Bei jedem Raumwechsel und zu Beginn und Ende jeder Welt | Drei, der älteste wird überschrieben |
+| Autospeicher | Nach jedem Betreten eines Raums (auch beim Umschalten und nach Zeitsprüngen, erst wenn die Ankunftsszene vorbei ist), still nach jedem gelösten Rätsel und zu Beginn und Ende jeder Welt. Speicherungen innerhalb einer Minute teilen sich einen Platz. Solange ein Auswahlmenü oder eine Szene offen ist, wartet das Speichern | Drei, der älteste wird überschrieben |
 | Schnellspeicher | F6, Laden mit F9 | Einer |
 | Manuell | Pausemenü | Zwölf, mit Vorschaubild, Ort, Welt, Spielzeit und Datum |
 

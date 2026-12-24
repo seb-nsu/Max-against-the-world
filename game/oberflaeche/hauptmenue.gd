@@ -212,6 +212,8 @@ func _kanal_waehlen(i: int, still := false) -> void:
 		var kopf: Dictionary = Spielstand.saveload.kopf_lesen(_neuester)
 		_kanal_info.text = "%s\n%s · %s" % [SPIELSTAENDE.ort(kopf), SPIELSTAENDE.spielzeit(kopf),
 			str(kopf.get("datum", "")).left(16)]
+		if kopf.get("ende_gesehen", false):  # R6-FI-26: der Stand liegt vor der Supermarkttür
+			_kanal_info.text += "\n" + tr("UI_MENUE_ENDE_GESEHEN")
 	_knopf_dreh.rotation = TAU * float(i) / KANAELE.size()
 	if not _knoepfe[i].has_focus() and _haupt.visible:
 		_knoepfe[i].grab_focus()

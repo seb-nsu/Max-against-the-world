@@ -410,11 +410,23 @@ func _ansehen(oid: String) -> void:
 func _figuren_anwenden(raum: CQRaum) -> void:
 	var rid := raum.raum_id()
 	var robo := Zustand.ist("W3_FREUND_0815")
+	# Während des Geburtstags sitzen alle unten, der Dachboden ist leer (Review 23.12., R6-FI-15)
+	var gefeiert := Zustand.ist("FI_WOHN_ANKUNFT")
 	var plan := {
-		"Opa": rid in ["dachboden", "wohnzimmer"],
-		"Zeldina": (rid == "dachboden" and Zustand.ist("FI_ZELDINA_DA")) or rid == "wohnzimmer",
+		"Opa": rid == "wohnzimmer" or (rid == "dachboden" and not gefeiert),
+		"Zeldina":
+		(
+			rid == "wohnzimmer"
+			or (rid == "dachboden" and Zustand.ist("FI_ZELDINA_DA") and not gefeiert)
+		),
 		"Modell0815":
-		robo and ((rid == "dachboden" and Zustand.ist("FI_ROBOTER_DA")) or rid == "wohnzimmer"),
+		(
+			robo
+			and (
+				rid == "wohnzimmer"
+				or (rid == "dachboden" and Zustand.ist("FI_ROBOTER_DA") and not gefeiert)
+			)
+		),
 		"Oma": rid == "wohnzimmer",
 		"Mutter": rid == "wohnzimmer" and Zustand.ist("FI_MUTTER_DA"),
 	}
@@ -445,7 +457,7 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 #region Heimkehr und Stufe 1 #######################################################################
 func nach_uebergang_dachboden(_raum, _x) -> bool:
 	if Zustand.ist("FI_HEIMKEHR"):
-		return false
+		return await _aufloesung_nachholen()
 	Zustand.setze("FI_HEIMKEHR")
 	if _hat("omas_kekse"):
 		Zustand.setze("FI_R02_GELOEST")  # Kekse für Welt 4 eingepackt: der Bonus-Gag ist schon sicher
@@ -455,6 +467,20 @@ func nach_uebergang_dachboden(_raum, _x) -> bool:
 		Spielstand.autospeichern()
 	else:
 		await _heimkehr_nach()
+	return true
+
+
+func nach_laden_dachboden(_raum, _x) -> bool:
+	return await _aufloesung_nachholen()
+
+
+## Stände, die mitten in der Auflösung geschrieben wurden (vor der Sperre in Spielstand.beschaeftigt()):
+## Die Maschine läuft, aber Max war noch nicht unten. Dann beginnt die Auflösung von vorn, sonst fehlten
+## Opas Geständnis und Omas Auftritt (Review 23.12., R6-FI-04).
+func _aufloesung_nachholen() -> bool:
+	if not _g("F1d") or Zustand.ist("FI_WOHN_ANKUNFT"):
+		return false
+	await _aufloesung()
 	return true
 
 
@@ -576,9 +602,7 @@ func _hilferuf() -> void:
 		var offen := KANAELE.keys().filter(func(k): return not k in _liste("FI_KANAELE"))
 		if offen.is_empty():
 			break
-		var wahl := await Spiel.auswahl(offen.map(func(k): return KANAL_TEXTE[k]))
-		if wahl < 0:
-			wahl = 0
+		var wahl := await _auswahl_fest(offen.map(func(k): return KANAL_TEXTE[k]))
 		var k: String = offen[wahl]
 		var schritte := []
 		for z in KANAELE[k]:
@@ -621,6 +645,19 @@ func _hilferuf() -> void:
 	await _sag("FI_RUF_ZEL_0310" if robo else "FI_RUF_ZEL_0300")
 	Zustand.setze("FI_HILFERUF")
 	Spielstand.autospeichern()
+
+
+## Auswahl ohne Ausweg: Ein Rechtsklick schließt Popochius Menü und liefert -1; hier öffnet es sich dann
+## wieder, statt still die erste Antwort zu nehmen (Review 23.12., R6-FI-17).
+func _auswahl_fest(texte: Array) -> int:
+	while true:
+		var wahl := await Spiel.auswahl(texte)
+		if wahl >= 0 and wahl < texte.size():
+			return wahl
+		if Spiel.testmodus:
+			return 0
+		await Spiel.get_tree().process_frame
+	return 0
 
 
 func _kommt(schalter: String) -> void:
@@ -908,6 +945,9 @@ func _teig_schwall() -> void:
 
 ## Schritt D: Zündkapsel auf den Empfänger, die rote Taste heißt Stopp.
 func gegenstand_empfaenger(_obj, iid) -> bool:
+	if _g("F1d"):  # der Kuchen ist fertig, die rote Taste hat ausgedient (R6-FI-15)
+		await Spiel.ersatz()
+		return true
 	match iid:
 		"energiezelle":
 			await _sag("FI_RAET_OPA_0440")
@@ -918,7 +958,9 @@ func gegenstand_empfaenger(_obj, iid) -> bool:
 				return true
 			await _szene(["FI_RAET_OPA_0250", "FI_RAET_NAR_0260"])
 			var wahl := await Spiel.auswahl(TASTEN)
-			if wahl >= 0 and wahl < TASTE_FEHL.size():
+			if wahl < 0:  # Rechtsklick: keine Taste gedrückt, nie die rote (R6-FI-17)
+				return true
+			if wahl < TASTE_FEHL.size():
 				if wahl == 1:  # Programm: im Ofenfenster erscheint kurz ein Nachrichtensprecher aus Teig (PF-B17)
 					Spiel.effekt_einmal("finale_ofenfenster", 3, OFENFENSTER, 2.5)
 				await _szene(TASTE_FEHL[wahl])
@@ -956,15 +998,15 @@ func gegenstand_opa(_obj, iid) -> bool:
 #region Auflösung, Wohnzimmer, Abspann #############################################################
 func _aufloesung() -> void:
 	var robo := Zustand.ist("W3_FREUND_0815")
-	var kekse := _hat("omas_kekse")
+	var kekse := _hat("omas_kekse") or Zustand.ist("FI_KEKSE_DABEI")
 	var vor := ["FI_AUFL_NAR_0010", "FI_AUFL_HAU_0020" if robo else "FI_AUFL_NAR_0030"]
 	vor.append_array(AUFLOESUNG_VOR)
 	await _szene(vor)
 	var offen: Array = AUFLOESUNG_DINGE.duplicate()
 	while not offen.is_empty():
-		var w := await Spiel.auswahl(offen.map(func(d): return d[0]))
-		await _szene(offen.pop_at(w if w >= 0 and w < offen.size() else 0))
-	await Spiel.auswahl([AUFLOESUNG_FERNBEDIENUNG[0]])
+		var w := await _auswahl_fest(offen.map(func(d): return d[0]))
+		await _szene(offen.pop_at(w))
+	await _auswahl_fest([AUFLOESUNG_FERNBEDIENUNG[0]])
 	await _szene(AUFLOESUNG_FERNBEDIENUNG)
 	var z: Array = AUFLOESUNG.duplicate()
 	z.append_array(
@@ -992,7 +1034,7 @@ func _aufloesung() -> void:
 	await _szene(z)
 	if kekse:
 		await _abgeben("omas_kekse")
-	Spielstand.autospeichern()
+	# Gespeichert wird nach der Ankunftsszene im Wohnzimmer (CQRaum), nicht hier oben (R6-FI-16)
 	Spiel.herkunft_raum = ""
 	await R.goto_room(Bauplan.raum_script_name("wohnzimmer"))
 
@@ -1000,6 +1042,20 @@ func _aufloesung() -> void:
 func nach_uebergang_wohnzimmer(_raum, _x) -> bool:
 	if Zustand.ist("FI_WOHN_ANKUNFT"):
 		return false
+	await _wohnzimmer_ankunft()
+	return true
+
+
+## Stände vom Betreten des Wohnzimmers vor der Ankunftsszene: Szene nachholen (Review 23.12., R6-FI-18)
+func nach_laden_wohnzimmer(_raum, _x) -> bool:
+	_mutter_laeuft = false
+	if Zustand.ist("FI_WOHN_ANKUNFT") or not _g("F1d"):
+		return false
+	await _wohnzimmer_ankunft()
+	return true
+
+
+func _wohnzimmer_ankunft() -> void:
 	Zustand.setze("FI_WOHN_ANKUNFT")
 	await _szene(
 		[
@@ -1012,7 +1068,6 @@ func nach_uebergang_wohnzimmer(_raum, _x) -> bool:
 			"FI_WOHN_PIX_0060"
 		]
 	)
-	return true
 
 
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
@@ -1057,9 +1112,16 @@ func ansehen_inventar_notizbuch(_obj, _x) -> bool:
 
 
 ## Die Mutter liest Opas Einkaufsliste vor; Max holt die Milch.
+## Gesperrt ist die Folge, solange sie läuft und sobald der Supermarkt erreicht ist. FI_MUTTER_DA allein sperrt
+## nicht: Ein Stand, der mitten in Omas Geschichte entstand, hatte sonst keinen Ausweg mehr (Review 23.12.,
+## R6-FI-02); Oma oder Opa ansprechen holt die Szene dann nach.
+var _mutter_laeuft := false
+
+
 func _mutter_kommt() -> void:
-	if Zustand.ist("FI_MUTTER_DA"):
+	if _mutter_laeuft or Zustand.ist("FI_SUPERMARKT"):
 		return
+	_mutter_laeuft = true
 	Zustand.setze("FI_MUTTER_DA")
 	var herein := _raum_id() == "wohnzimmer"
 	if herein:
@@ -1098,6 +1160,7 @@ func _mutter_kommt() -> void:
 	await _szene(z)
 	_pixel_faellt()  # falls die Szene übersprungen wurde
 	await _abspann_szene()
+	_mutter_laeuft = false
 
 
 ## „Einen Kater auf dem Schrank“ (FI_WOHN_NAR_0220): Pixel liegt oben, Pfote und Schwanz hängen herunter.
@@ -1213,9 +1276,16 @@ func nach_uebergang_supermarkt(_raum, _x) -> bool:
 	return true
 
 
+## Nur einmal: Ein zweiter Klick auf die Tür startete den Abspann doppelt (Review 23.12., R6-FI-05).
+var _abspann_laeuft := false
+
+
 func benutzen_automatische_tuer(_obj, _x) -> bool:
-	await _sag("FI_SUPM_MAX_0080")
+	if _abspann_laeuft:
+		return true
+	_abspann_laeuft = true
 	await _abspann()
+	_abspann_laeuft = false
 	return true
 
 
@@ -1282,7 +1352,6 @@ func _foto_weg() -> void:
 
 
 func _abspann() -> void:
-	await _sag("FI_SUPM_NAR_0090")
 	var weg_b := Zustand.ist("W1_R10_B_GELOEST") and not Zustand.ist("W1_R10_A_GELOEST")
 	var foto_4 := ("4b_0815" if Zustand.ist("W3_FREUND_0815") else "4b_pixel") if weg_b else "4a"
 	var foto_4_text: String = {
@@ -1290,6 +1359,9 @@ func _abspann() -> void:
 	}[foto_4]
 	await _szene(
 		[
+			"FI_SUPM_MAX_0080",
+			"FI_SUPM_NAR_0090",
+			_zeiger_zeigen.bind(false),  # keine Sanduhr über den Fotos (R6-FI-25)
 			_foto.bind("1"),
 			"FI_ABSP_NAR_0100",
 			_foto.bind("2"),
@@ -1312,7 +1384,13 @@ func _abspann() -> void:
 		]
 	)
 	_foto_weg()  # übersprungen: kein Foto bleibt stehen
+	_zeiger_zeigen(true)
 	Zustand.setze("FI_ENDE_GESEHEN")
-	Spielstand.autospeichern()
+	Spielstand.autospeichern(true)  # sofort: danach startet das Spiel neu
 	Spiel.zum_hauptmenue()
+
+
+func _zeiger_zeigen(an: bool) -> void:
+	if is_instance_valid(Cursor):
+		Cursor.visible = an
 #endregion

@@ -378,6 +378,7 @@ UI_MENUE_NEUES_SPIEL,Neues Spiel,New game
 UI_MENUE_LADEN,Laden,Load
 UI_MENUE_SPEICHERN,Speichern,Save
 UI_MENUE_OPTIONEN,Optionen,Options
+UI_MENUE_ENDE_GESEHEN,Du hast das Ende gesehen.,You've seen the ending.
 UI_MENUE_BEENDEN,Beenden,Quit
 UI_MENUE_PAUSE,Pause,Paused
 UI_MENUE_WEITER,Weiterspielen,Resume

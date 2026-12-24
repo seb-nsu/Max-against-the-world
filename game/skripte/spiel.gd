@@ -197,6 +197,7 @@ func pause_schliessen() -> void:
 	if is_instance_valid(_pause):
 		_pause.queue_free()
 	_pause = null
+	Spielstand.vorschau = null  # sonst zeigten spätere Autospeicher weiter das Bild von der Pause
 	get_tree().paused = false
 
 
@@ -233,13 +234,15 @@ func zum_hauptmenue() -> void:
 ## Engine nicht (Grafik- und Audiotreiber) und auch nicht die eigenen Argumente nach `--`. Ohne sie lief
 ## der Neustart mit anderen Treibern als der Start (etwa Vulkan statt opengl3). Darum hier mitgeben, was
 ## gerade wirklich läuft.
+## Ohne `--display-driver`: DisplayServer.get_name() liefert „X11“ oder „Windows“, die Startoption kennt
+## nur Kleinschreibung („x11“); Godot beendete sich beim Neustart sofort (Review 23.12., R6-FI-01). Den
+## Bildschirmtreiber wählt Godot je System selbst.
 static func neustart_argumente() -> PackedStringArray:
 	var args := OS.get_cmdline_args()
 	var treiber := {
 		"--rendering-driver": RenderingServer.get_current_rendering_driver_name(),
 		"--rendering-method": RenderingServer.get_current_rendering_method(),
 		"--audio-driver": AudioServer.get_driver_name(),
-		"--display-driver": DisplayServer.get_name(),
 	}
 	for schalter: String in treiber:
 		var wert: String = treiber[schalter]
@@ -459,13 +462,25 @@ func _erzaehlen(text: String) -> void:
 	l.position = Vector2(90, 52)
 	l.size = Vector2(460, 20)
 	ebene.add_child(l)
+	# Solange die Zeile steht, gehören Klicks ihr und nicht dem Raum dahinter: Ein Klick schaltet weiter
+	# (Review 23.12., R6-FI-05 und FI-25: der Klick traf vor dem Supermarkt die Tür ein zweites Mal).
+	var weiter := [false]
+	if not testmodus and not is_instance_valid(minispiel) and not zuruf_laeuft:
+		var sperre := Control.new()
+		sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
+		sperre.gui_input.connect(
+			func(e: InputEvent) -> void:
+				if e is InputEventMouseButton and e.pressed and l.modulate.a >= 1.0:
+					weiter[0] = true
+		)
+		ebene.add_child(sperre)
 	add_child(ebene)
 	l.modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
 	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
-	while rest > 0.0 and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
+	while rest > 0.0 and not weiter[0] and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
 		await get_tree().process_frame
 		rest -= get_process_delta_time()
 	if is_instance_valid(l):
@@ -803,7 +818,36 @@ func regel(art: String, obj: Variant = null, item: Variant = null) -> bool:
 	var r := regeln()
 	if r == null or not r.has_method("ereignis"):
 		return false
-	return bool(await r.ereignis(art, obj, item))
+	if art in ["ansehen", "ansehen_inventar"]:  # reine Beschreibungen halten weder Pause noch Speichern auf
+		return bool(await r.ereignis(art, obj, item))
+	var nr := ablauf_beginnt()
+	var erledigt := bool(await r.ereignis(art, obj, item))
+	ablauf_endet(nr)
+	return erledigt
+
+
+## Laufende Abläufe (Regeln, Ankunftsszenen, offene Auswahl) je Nummer mit dem Raum, in dem sie begannen.
+## Zwischen zwei Szenen eines Ablaufs zählt in_szene null; ohne diese Liste ließ sich genau dort speichern
+## und laden, und der alte Ablauf lief im geladenen Stand weiter (Review 23.12., R6-FI-02 bis 04, W4-103).
+## Ein Ablauf aus einem verlassenen Raum zählt nicht mehr, damit nichts das Speichern für immer sperrt.
+var _ablaeufe := {}
+var _ablauf_nr := 0
+
+
+func ablauf_beginnt() -> int:
+	_ablauf_nr += 1
+	_ablaeufe[_ablauf_nr] = R.current.get_instance_id() if is_instance_valid(R.current) else 0
+	return _ablauf_nr
+
+
+func ablauf_endet(nr: int) -> void:
+	_ablaeufe.erase(nr)
+
+
+func ablauf_offen() -> bool:
+	if _ablaeufe.is_empty() or not is_instance_valid(R.current):
+		return false
+	return R.current.get_instance_id() in _ablaeufe.values()
 
 
 ## Kennung eines Objekts oder Gegenstands für die Geräusch-Tabellen (CQKlangEinsatz): die ID aus
@@ -1990,7 +2034,9 @@ func auswahl(texte: Array) -> int:
 	if not vorgabe_auswahl.is_empty():
 		index = int(vorgabe_auswahl.pop_front())
 	else:
+		var nr := ablauf_beginnt()
 		var opt: PopochiuDialogOption = await D.show_inline_dialog(texte.map(func(t): return tr(t)))
+		ablauf_endet(nr)
 		index = int(opt.id) if is_instance_valid(opt) else -1
 	Telemetrie.auswahl(str(texte[index]) if index >= 0 and index < texte.size() else "", index)
 	return index

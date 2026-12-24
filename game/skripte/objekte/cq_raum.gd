@@ -316,13 +316,16 @@ func _on_room_transition_finished() -> void:
 		Spiel.start_platz = -1
 		await Spielstand.laden(platz)
 		return
-	var war_wechsel := not Spiel.herkunft_raum.is_empty()
 	Spiel.herkunft_raum = ""
-	if war_wechsel:
+	# Ankunftsszene und Autospeicher (Review 23.12., R6-W4-102): Gespeichert wird nach jedem Betreten, auch
+	# beim Umschalten und zu Beginn einer Welt, und erst wenn die Ankunftsszene durch ist. Vorher
+	# geschrieben, fehlte sie nach dem Laden (R6-FI-18).
+	var nr := Spiel.ablauf_beginnt()
+	if not (Zustand.abschnitt == "prolog" and Zustand.besucht.size() <= 1):  # nicht vor dem Einstieg
 		Spielstand.autospeichern()
-	if await Spiel.regel("nach_uebergang", self):
-		return
-	await _nach_uebergang()
+	if not await Spiel.regel("nach_uebergang", self):
+		await _nach_uebergang()
+	Spiel.ablauf_endet(nr)
 
 
 func _on_restore_from_savegame() -> void:
@@ -343,8 +346,10 @@ func _on_restore_from_savegame() -> void:
 	vordergrund_setzen()
 	props_schatten()
 	Spiel.pixel_feld_pruefen()
+	var nr := Spiel.ablauf_beginnt()
 	await Spiel.regel("nach_laden", self)
 	await _nach_laden()
+	Spiel.ablauf_endet(nr)
 
 
 ## Prüffund Nr 6 (12.12.): Beim Betreten schaut Max in den Raum, nicht zurück in die Tür. Ziel sind die

@@ -343,6 +343,7 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		return false
 	if art == "nach_laden" and obj is CQRaum:
 		_comic_look(GENRE.get(obj.raum_id(), "") == "comic")  # Spielstand im Comic-Kanal geladen
+		_bonusrunde_freigeben()
 		return false
 	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
 		var zeilen := _genre_zeilen.duplicate()
@@ -1609,11 +1610,65 @@ func option_gerd_glueck_0330() -> bool:
 	return false
 
 
-## Bonusrunde (R9): nur mit R3, R4 und R11a; dann drei Fragen über die anderen Sender.
+## Was Gerd für die Bonusrunde (R9) verlangt: Sitcom, Savanne und den Werbespot.
+func _bonusrunde_bereit() -> bool:
+	return _g("R3") and _g("R4") and _g("R11a") and _hat("programmzeitschrift")
+
+
+## Die Option erscheint erst, wenn die Runde wirklich beginnen kann. Vorher war sie da, wurde abgewiesen und
+## galt danach als gewählt: Sie kam nie wieder, und R9 blieb unlösbar (Review 23.12., R6-W4-101).
+func sichtbar_gerd_glueck_0010() -> bool:
+	return _bonusrunde_bereit() and not _g("R9")
+
+
+## Alte Stände, in denen die Option schon abgewiesen wurde: wieder als neu führen.
+func _bonusrunde_freigeben() -> void:
+	if _g("R9"):
+		return
+	var gespraech: PopochiuDialog = D.get_instance("GerdGlueck")
+	if gespraech == null:
+		return
+	gespraech.build_options()
+	for opt in gespraech.options:
+		if opt.id == "0010":
+			opt.used = false
+
+
+## Gerds Abweisung hört, wer sich vor der Zeit ans Pult stellt.
+func benutzen_moderationspult(_obj, _x) -> bool:
+	if Spiel.ist_pixel() or _raum_id() != "gluecksrad":
+		return false
+	if not _g("R2") or _g("R9") or _bonusrunde_bereit():
+		return false
+	await _szene(["W4_BONU_GER_0260", "W4_BONU_MAX_0270"])
+	return true
+
+
+## Quiz (R2) nachholen: Stände aus dem laufenden Quiz standen ohne Frage im Studio (R6-W4-114)
+func benutzen_gerd_glueck(_obj, _x) -> bool:
+	if Spiel.ist_pixel() or not _g("R1") or _g("R2"):
+		return false
+	await _quiz_r2()
+	return true
+
+
+## Mitten im Kampf bleibt der Aufzug zu (R6-W4-229). Hinausgehen muss hier niemand: Ohne Archivband und Adapter
+## kommt Max gar nicht erst herauf; fehlt einem alten Stand doch etwas, bleibt die Tür offen.
+func ausgang_ausgang_empfang(_obj, _x) -> bool:
+	if (
+		_raum_id() != "zappmanns_studio"
+		or int(Zustand.wert("W4_KAMPF", 0)) <= 0
+		or _g("R13")
+		or not _hat("archivband")
+		or not _hat("splitscreen_adapter")
+	):
+		return false
+	await _sag("W4_STUD_MAX_0670")
+	return true
+
+
+## Bonusrunde (R9): drei Fragen über die anderen Sender.
 func option_gerd_glueck_0010() -> bool:
-	if not (_g("R3") and _g("R4") and _g("R11a") and _hat("programmzeitschrift")):
-		await _szene(["W4_BONU_GER_0260", "W4_BONU_MAX_0270"])
-		return true
 	await _szene(["W4_BONU_GER_0020", "W4_BONU_MAX_0030"])
 	await _fragen(BONUS, true)
 	await _szene(

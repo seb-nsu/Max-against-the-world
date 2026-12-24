@@ -29,6 +29,11 @@ const BREITE := 470.0
 
 func _ready() -> void:
 	layer = 12
+	# Neben der Seite lief das Spiel weiter: Figuren ansprechbar, Inventar bedienbar (Review 23.12., R6-W4-127)
+	var sperre := Control.new()
+	sperre.name = "Sperre"
+	sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(sperre)
 	var wurzel := Panel.new()
 	wurzel.position = Vector2(60, 32)
 	wurzel.size = Vector2(520, 296)
