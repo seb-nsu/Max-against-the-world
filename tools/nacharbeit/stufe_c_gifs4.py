@@ -654,44 +654,48 @@ def _stab_laenge(c):
 
 
 def _stab_spitze(c, laenge, rand):
-    """Animationsprüfung 24.12. (Fährmann staken 5–7): PixelLab schnitt die Stakenspitze an seinem rechten Rand
-    (Spalte rand - 1) ab. Die Stake ist gerade: oberhalb der letzten vollständigen Zeile wird deren Querschnitt
-    entlang der Stakengeraden (aus den 40 Zeilen darunter) bis zur Länge der Stake in den ungeschnittenen Bildern
-    weitergezeichnet, die letzten zwei Zeilen schmal als Spitze. Die alte Spitze darüber (in 5–7 dunkel und
-    verbreitert) fällt vorher weg."""
+    """Animationsprüfung 24.12. (Fährmann staken 5–8): PixelLab schnitt die Stakenspitze an seinem rechten Rand
+    (Spalte rand - 1) ab, darunter war die Stake dunkel, verbreitert und lückig. Die Stake ist gerade: oberhalb der
+    oberen Hand wird sie entlang der Geraden durch alle Stakenpixel neu gezeichnet, mit festem Querschnitt wie in
+    den ungeschnittenen Bildern (Umriss, zweimal Holz, Umriss) und bis zur Länge der Stake in den ungeschnittenen
+    Bildern, oben zwei Pixel Umriss als Spitze. Vorher fällt die alte Stake dort weg (3 px links, 10 px rechts der Geraden;
+    die alte Spitze lief nach rechts weg),
+    danach lose Krümel bis 8 px neben der Geraden."""
     s = _stabmaske(c)
-    rand_zeilen = np.nonzero(s[:, rand - 1])[0]
-    if not len(rand_zeilen):
+    if not s[:, rand - 1].any():
         return c
-    r0 = int(rand_zeilen.max()) + 2
     ys, xs = np.nonzero(s)
+    m, b0 = np.polyfit(ys, xs, 1)
     unten = int(ys.max())
-    nah = (ys >= r0) & (ys < r0 + 40)
-    m, b0 = np.polyfit(ys[nah], xs[nah], 1)
-    holz = (c[..., :3] == STAB_HOLZ).all(-1) & s   # erst ab der ersten braunen Zeile ist der Querschnitt sauber
-    while r0 < unten and not holz[r0, max(0, int(m * r0 + b0) - 3):int(m * r0 + b0) + 4].any():
-        r0 += 1
-    m_ganz = np.polyfit(ys, xs, 1)[0]
-    oben = int(round(unten - laenge / np.sqrt(1 + m_ganz * m_ganz)))
-    xm0 = m * r0 + b0
-    profil = [(dx, c[r0, x].copy()) for x in range(int(xm0) - 3, int(xm0) + 4)
-              for dx in [x - xm0] if 0 <= x < c.shape[1] and s[r0, x]]
-    if not profil:
-        return c
-    c = c.copy()
+    oben = int(round(unten - laenge / np.sqrt(1 + m * m)))
+    a = c[..., 3] > 0
+    koerper = ndimage.binary_opening(a, np.ones((6, 6)))
     h, w = s.shape
-    for y in range(0, r0):   # alte (dunkle, verbreiterte) Spitze entlang der Geraden weg
+    hand = h
+    for y in range(h):
         xm = int(round(m * y + b0))
-        c[y, max(0, xm - 4):min(w, xm + 5)] = 0
-    for y in range(max(0, oben), r0):
-        xm = m * y + b0
-        teil = profil if y > oben + 1 else [p for p in profil if abs(p[0]) <= (1 if y == oben + 1 else 0.6)]
+        if koerper[y, max(0, xm - 2):xm + 3].any():
+            hand = y
+            break
+    c = c.copy()
+    for y in range(0, hand):
+        xm = int(np.floor(m * y + b0))
+        c[y, max(0, xm - 3):min(w, xm + 11)] = 0
+    for y in range(max(0, oben), hand):
+        xm = int(np.floor(m * y + b0))
+        teil = zip((-1, 0, 1, 2), (STAB_UMRISS, STAB_HOLZ, STAB_HOLZ, STAB_UMRISS))
+        if y <= oben + 1:
+            teil = ((0, STAB_UMRISS), (1, STAB_UMRISS))
         for dx, f in teil:
-            x = int(round(xm + dx))
-            if 0 <= x < w:
-                c[y, x] = f if y > oben + 1 else (*STAB_UMRISS, 255)
+            if 0 <= xm + dx < w:
+                c[y, xm + dx, :3], c[y, xm + dx, 3] = f, 255
+    lab, _ = ndimage.label(c[..., 3] > 0, np.ones((3, 3)))
+    yy, xx = np.mgrid[:h, :w]
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        teil = lab[sl] == k
+        if teil.sum() < 8 and (np.abs(xx[sl] - (m * yy[sl] + b0))[teil] < 8).all() and sl[0].stop <= hand:
+            c[sl][teil] = 0
     return c
-
 
 def nr_94040():
     """40 faehrmann staken: vorher 3 Posen, großer Weg. GIF: setzt die Stange schräg an, stemmt sich dagegen und
