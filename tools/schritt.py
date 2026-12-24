@@ -39,14 +39,27 @@ GANG_WORTE = bp.GANG_WORTE + ("weggehen", "losrennen", "heureka", "barfuss", "kr
 # halten“): Dort gilt das Tempo des Spiels als richtig, die Messung greift bei diesen Gängen nicht sauber
 # (Flugphase, 12-Bilder-Gang, Tier). Wert = Tempo × Zyklusdauer.
 FEST = {
-    ("sitcom_vater", "walk"): (48, "Prüffund 1218 (13.12.2026): breitere Hose und Hausschuh aus dem Stand, gleicher Gang "
-                                   "wie vorher; Sebastian fand das Schritttempo mit 48 gut, die Band-Messung liefert "
-                                   "mit dem neuen Schuh 40"),
-    ("sitcom_vater", "walk_leer"): (48, "wie walk (Vater ohne Keksdose, Prüffund 1218)"),
+    ("sitcom_vater", "walk"): (100, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                    "Band-Messung 48 (Hausschuhe überlappen)"),
+    ("sitcom_vater", "walk_leer"): (100, "wie walk (Vater ohne Huhn, gleiche Skelette)"),
     ("dr_werbepause", "rennen"): (300, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                        "Rennzyklus mit Flugphase, Standfuß ~25 px je Bild; das Blatt schaut nach links"),
     ("zeldina_finale", "walk"): (84, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
                                      "Rocksaum verdeckt die Sohlen, Band-Messung 56"),
+    ("maklerin", "walk"): (68, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                               "Band-Messung 84"),
+    ("moderwort", "walk"): (112, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                 "Robe schleift am Boden, Band-Messung 84"),
+    ("mutter", "walk"): (108, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                              "Band-Messung 96 (Rocksaum)"),
+    ("stabmacher", "walk"): (84, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                  "Band-Messung 96"),
+    ("waldemar", "walk"): (144, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                "breite Füße überlappen, Band-Messung 120"),
+    ("zeldina", "walk"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                               "Rocksaum verdeckt die Stiefel, Band-Messung 96"),
+    ("hermes", "joggen"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
+                                "barfuß, Flugphase"),
     ("opa", "walk"): (72, "Seitengang neu (14.12.2026, tools/lauf_rig/seitengang.py): Standfuß wandert per Bauart genau "
                           "4 × schritt 18 = 72 px je Zyklus; die Band-Messung (64) trifft die zwei überlappenden "
                           "Pantoffeln nicht sauber"),

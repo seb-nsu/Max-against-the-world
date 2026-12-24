@@ -17,11 +17,11 @@
    "schleife": true
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 60,
+   "von": 45,
+   "bilder": 12,
+   "ms": 61,
    "schleife": true,
-   "schritt_px": 104
+   "schritt_px": 132
   },
   "kiste_schwert": {
    "von": 16,
@@ -132,5 +132,6 @@
     2
    ]
   }
- }
+ },
+ "spalten": 45
 }

@@ -45,11 +45,11 @@
    ]
   },
   "walk": {
-   "von": 8,
-   "bilder": 8,
-   "ms": 95,
+   "von": 37,
+   "bilder": 12,
+   "ms": 75,
    "schleife": true,
-   "schritt_px": 72
+   "schritt_px": 108
   },
   "erschrocken": {
    "von": 16,
@@ -143,5 +143,6 @@
    "ms": 137,
    "schleife": true
   }
- }
+ },
+ "spalten": 37
 }
