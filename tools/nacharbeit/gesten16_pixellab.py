@@ -309,6 +309,69 @@ FASS_FREI = {   # (fid, anim): Kästen (x0, y0, x1, y1), die nicht aus Pose 0 ko
     ("philosoph", "laterne_spaehen"): [(112, 84, 145, 124), (120, 20, 158, 84)],
 }
 FASS_FARBEN = [(184, 111, 80), (115, 62, 57), (62, 39, 49), (24, 20, 37)]   # Holz, Holz dunkel, Fassinneres, Kontur
+FASS_RAND = {   # (fid, anim): rechter Fassrand geschlossen (Animationsprüfung 24.12.): Im Stand verdeckt der Zeigearm den
+    # Rand in den Zeilen 45 bis 61; dort fehlte er in allen späteren Bildern, und der Lichtschein der angehobenen Lampe
+    # lief über den Rand hinaus. Der Rand wird aus den Nachbarzeilen ergänzt und über Fass und Schein gelegt; Hand,
+    # Lampe und Gewand bleiben davor.
+    ("philosoph", "bart_kratzen"),
+    ("philosoph", "laterne_spaehen"),
+}
+RAND_ZEILEN = (42, 62)   # letzte freie Zeile (mit Außenkontur) über und erste unter dem Arm
+RAND_AB_X = 135          # nur die rechte Seite des Fasses
+FLECKEN = {   # (fid, anim): Kästen (x0, y0, x1, y1) mit losen Resten der gezeichneten Pose 2 (Fingerstummel am Fassrand,
+    # Gewandlinie neben der Lampe); kleine Figurteile dort kommen aus Pose 0, solange keine Hand in der Nähe ist
+    ("philosoph", "bart_kratzen"): [(144, 48, 153, 56), (133, 84, 146, 93)],
+}
+
+
+def fassfarbe(x):
+    f = np.zeros(x.shape[:2], bool)
+    for col in FASS_FARBEN:
+        f |= np.all(x[..., :3] == col, axis=-1)
+    return f & (x[..., 3] > 0)
+
+
+def rand_vorlage(pose0):
+    """Pose 0 mit ergänztem rechtem Fassrand: In den verdeckten Zeilen wird das Randprofil (8 px bis zur Außenkante) der
+    nächsten freien Zeile an die zwischen beiden freien Zeilen gemittelte Außenkante gesetzt, rechts davon ist leer."""
+    r = pose0.copy()
+    y0, y1 = RAND_ZEILEN
+    kante = {y: int(np.where(pose0[y, :, 3] > 0)[0].max()) for y in (y0, y1)}
+    for y in range(y0 + 1, y1):
+        q = y0 if y - y0 < y1 - y else y1
+        e = round(kante[y0] + (kante[y1] - kante[y0]) * (y - y0) / (y1 - y0))
+        r[y, e + 1:] = 0
+        r[y, e - 7:e + 1] = pose0[q, kante[q] - 7:kante[q] + 1]
+    return r
+
+
+def flecken_weg(c, ref, kaesten, groesse=12):
+    """Kleine Figurteile (nicht Fassfarbe) in den Kästen durch ref ersetzen, wenn kein großes Teil daneben liegt."""
+    n = c.copy()
+    f = (n[..., 3] > 0) & ~fassfarbe(n)
+    lab, anz = ndimage.label(f, np.ones((3, 3), bool))
+    gr = np.bincount(lab.ravel(), minlength=anz + 1)
+    gross = ndimage.binary_dilation(np.isin(lab, np.where(gr > groesse)[0][1:]), np.ones((5, 5), bool))
+    for x0, y0, x1, y1 in kaesten:
+        for i in set(np.unique(lab[y0:y1, x0:x1])) - {0}:
+            m = lab == i
+            if gr[i] <= groesse and not (m & gross).any():
+                n[m] = ref[m]
+    return n
+
+
+def fass_rand(c, vorlage):
+    """Rechten Fassrand aus der Vorlage über Fassfarben und Leere legen, Fassfarben außerhalb des Fasses entfernen."""
+    n = c.copy()
+    aussen = vorlage[..., 3] == 0
+    band = ndimage.binary_dilation(aussen, np.ones((3, 3), bool), iterations=5) & ~aussen & fassfarbe(vorlage)
+    band[:, :RAND_AB_X] = False
+    setzen = band & ((n[..., 3] == 0) | fassfarbe(n))
+    n[setzen] = vorlage[setzen]
+    weg = aussen & fassfarbe(n)
+    weg[:, :RAND_AB_X] = False
+    n[weg] = 0
+    return n
 
 
 def fass_fest(c, ref, frei=None):
@@ -325,6 +388,118 @@ def fass_fest(c, ref, frei=None):
         fest[y0:y1, x0:x1] = False
     n[fest] = ref[fest]
     return n
+
+
+PIXEL_HELL = (192, 203, 220)
+PIXEL_MITTEL = (168, 180, 201)
+PIXEL_WEISS = (255, 255, 255)
+PIXEL_KONTUR = (38, 43, 68)
+PIXEL_GELB = (254, 174, 52)
+PIXEL_ROT = (255, 0, 68)
+PIXEL_CYAN = (44, 232, 245)
+PIXEL_GRAU = (139, 155, 180)
+PIXEL_DUNKEL = (90, 105, 136)
+
+
+def pixel_wie_stand(c):
+    """Animationsprüfung 24.12. (entsetzt): Die gezeichnete Schreckpose und die Zwischenbilder haben dunkleres Fell, keine
+    weiße Brust, eine graue oder gelbe Marke und schwarze Striche am Schwanz. Fell eine Stufe heller wie im Stand (ohne
+    weiße Brust: hell wird weiß, mittel wird hell), die Marke am Halsbandende wird cyan, übriges Schwarz wird Kontur."""
+    gleich = lambda col: np.all(c[..., :3] == col, axis=-1) & (c[..., 3] > 0)
+    n = c.copy()
+    if gleich(PIXEL_WEISS).sum() < 30:
+        n[gleich(PIXEL_HELL), :3] = PIXEL_WEISS
+    n[gleich(PIXEL_MITTEL), :3] = PIXEL_HELL
+    # Marke: graue, schwarze oder gelbe Pixel rechts neben und unter dem vorderen Halsbandende werden cyan
+    ys, xs = np.where(gleich(PIXEL_ROT))
+    x0 = xs.max()
+    y0 = ys[xs >= x0 - 1].max()
+    yy, xx = np.mgrid[:n.shape[0], :n.shape[1]]
+    box = (xx >= x0 - 6) & (xx <= x0 + 10) & (yy >= y0 - 2) & (yy <= y0 + 8) & ((xx > x0) | (yy > y0))
+    marke = np.zeros_like(box)
+    for col in (PIXEL_GRAU, PIXEL_DUNKEL, (0, 0, 0), PIXEL_GELB):
+        marke |= gleich(col)
+    marke &= box
+    n[marke, :3] = PIXEL_CYAN
+    n[np.all(n[..., :3] == 0, axis=-1) & (n[..., 3] > 0), :3] = PIXEL_KONTUR   # schwarze Striche am Schwanz
+    return n
+
+
+NACHFARBEN = {("pixel", "entsetzt"): pixel_wie_stand}   # (fid, anim): Farbkorrektur für alle Bilder außer Pose 0
+
+
+def kabel_nacharbeit(c):
+    """Animationsprüfung 24.12. (kabel): PixelLab malte den Stecker als dunklen Klotz über Maul und Kinn, und das Kabel lief
+    rechts hart an den Zellrand. Dicke Konturfläche im Kopfbereich (links von KABEL_MAUL_X) wird Fell, die vorderen
+    Spalten weiß wie die Schnauze im Stand, Rand außen Kontur; rechts davon bleibt ein kleiner Stecker im Maul. Das Kabel
+    endet KABEL_ENDE px vor dem Zellrand mit abgerundetem Ende."""
+    n = c.copy()
+    kontur = np.all(n[..., :3] == PIXEL_KONTUR, axis=-1) & (n[..., 3] > 0)
+    dick = ndimage.binary_dilation(ndimage.binary_erosion(kontur, np.ones((3, 3), bool)), np.ones((3, 3), bool)) & kontur
+    y0, y1, x0 = KABEL_KOPF
+    dick[:y0] = False
+    dick[y1:] = False
+    dick[:, :x0] = False
+    dick[:, KABEL_MAUL_X:] = False
+    if dick.any():
+        n[dick, :3] = PIXEL_HELL
+        weiss = dick.copy()
+        weiss[:, :np.where(dick.any(0))[0].max() - 2] = False
+        n[weiss, :3] = PIXEL_WEISS
+        rot = np.all(n[..., :3] == PIXEL_ROT, axis=-1)   # Lichtpunkt des Steckers (klein), das Halsband bleibt
+        lab, anz = ndimage.label(rot)
+        for i in range(1, anz + 1):
+            m = lab == i
+            ys, xs = np.where(m)
+            if m.sum() <= 4 and ys.min() >= y0 and ys.max() < y1 and xs.min() >= x0:
+                n[m, :3] = PIXEL_HELL
+        aussen = ndimage.binary_dilation(n[..., 3] == 0, np.ones((3, 3), bool))
+        n[dick & aussen, :3] = PIXEL_KONTUR
+    w = n.shape[1]
+    zeilen = np.where(n[:, w - 1, 3] > 0)[0]
+    if len(zeilen):   # Kabel am rechten Rand kürzen und abrunden
+        ya, yb = zeilen.min(), zeilen.max()
+        n[ya:yb + 1, w - KABEL_ENDE:] = 0
+        e = w - KABEL_ENDE - 1
+        n[ya, e] = 0
+        n[yb, e] = 0
+    return n
+
+
+def schwanz_ohne_ringe(c):
+    """Animationsprüfung 24.12. (tasse, Stufe C): Beim Aufrichten malte PixelLab den Schwanz geringelt, im Stand ist er
+    einfarbig mit weicher Schattierung. Im Schwanz (Spalten links vom Körper, Figur dort höchstens SCHWANZ_DICKE hoch)
+    wird das Fell hell, die unterste Reihe über der Kontur mittel (Ringe weg); sitzend bleibt alles."""
+    n = c.copy()
+    hoehe = (n[..., 3] > 0).sum(0)
+    xs = np.where(hoehe > 0)[0]
+    if not len(xs):
+        return n
+    if xs.min() >= SCHWANZ_SITZEND_X:   # sitzend: Schwanz liegt am Körper, wie im Stand
+        return n
+    x = xs.min()
+    while x < n.shape[1] and hoehe[x] <= SCHWANZ_DICKE:
+        x += 1
+    ringe = np.zeros(n.shape[:2], bool)
+    for col in (PIXEL_GRAU, PIXEL_MITTEL):
+        ringe |= np.all(n[..., :3] == col, axis=-1)
+    ringe[:, x:] = False
+    n[ringe & (n[..., 3] > 0), :3] = PIXEL_HELL
+    # weiche Schattierung wie im Stand: unterste Fellreihe über der Kontur mittel
+    kontur = np.all(n[..., :3] == PIXEL_KONTUR, axis=-1) & (n[..., 3] > 0)
+    fell = np.all(n[..., :3] == PIXEL_HELL, axis=-1) & (n[..., 3] > 0)
+    unten = fell & np.roll(kontur, -1, axis=0)
+    unten[:, x:] = False
+    n[unten, :3] = PIXEL_MITTEL
+    return n
+
+
+SCHWANZ_DICKE = 20      # höchste Spalte im Schwanz (Spitze eingerollt), der Körper ist höher
+SCHWANZ_SITZEND_X = 48  # beginnt die Figur weiter rechts, sitzt Pixel
+KABEL_KOPF = (50, 68, 95)   # Zeilen von/bis und erste Spalte des Kopfbereichs
+KABEL_MAUL_X = 107          # ab hier bleibt die Konturfläche als Stecker im Maul
+KABEL_ENDE = 5
+NACHARBEIT_STAND = {("pixel", "kabel"): kabel_nacharbeit, ("pixel", "tasse"): schwanz_ohne_ringe}   # (fid, anim): Nacharbeit je Bild nach bauen_aus_stand
 
 
 NEU_AUS_STAND = {   # (fid, anim): (Bilder im Rohstreifen, Folge in Rohbildnummern; 0 = gezeichnete Pose 0)
@@ -368,6 +543,10 @@ def bauen_aus_stand(fid, an):
         c = sc.krumen_weg(c, KRUMEN_STAND.get((fid, an), 4))
         if (fid, an) in FASS_FEST:
             c = fass_fest(c, pose0, FASS_FREI.get((fid, an)))
+        if (fid, an) in FASS_RAND:
+            c = fass_rand(c, rand_vorlage(pose0))
+        if (fid, an) in NACHARBEIT_STAND:
+            c = NACHARBEIT_STAND[(fid, an)](c)
         neu.append(c)
     sc.anhaengen(b, an, neu)
     zelle = {k: 1 + i for i, k in enumerate(nummern)}
@@ -387,9 +566,17 @@ def bauen(fid, an):
         b.put(an, i, np.zeros((b.H, b.W, 4), b.im.dtype))
     a["bilder"] = anzahl
     posen = [b.get(an, i) for i in range(anzahl)]
+    if (fid, an) in NACHFARBEN:
+        for i in range(1, anzahl):
+            posen[i] = NACHFARBEN[(fid, an)](posen[i])
+            b.put(an, i, posen[i])
     if (fid, an) in FASS_FEST:
         for i in range(1, anzahl):
+            if (fid, an) in FLECKEN:   # vor fass_fest, sonst schützt der Rest die Fasspixel um sich herum
+                posen[i] = flecken_weg(posen[i], posen[0], FLECKEN[(fid, an)])
             posen[i] = fass_fest(posen[i], posen[0], FASS_FREI.get((fid, an)))
+            if (fid, an) in FASS_RAND:
+                posen[i] = fass_rand(posen[i], rand_vorlage(posen[0]))
             b.put(an, i, posen[i])
     alt = alte_folge(fid, an)
     neu, idx = [], {}
@@ -397,6 +584,10 @@ def bauen(fid, an):
         bilder = zwischenbilder(fid, an, v, z, posen[v], posen[z])
         if (fid, an) in FASS_FEST:
             bilder = [fass_fest(x, posen[0], FASS_FREI.get((fid, an))) for x in bilder]
+        if (fid, an) in FASS_RAND:
+            bilder = [fass_rand(x, rand_vorlage(posen[0])) for x in bilder]
+        if (fid, an) in NACHFARBEN:
+            bilder = [NACHFARBEN[(fid, an)](x) for x in bilder]
         idx[(v, z)] = list(range(anzahl + len(neu), anzahl + len(neu) + len(bilder)))
         neu += bilder
     folge = []
