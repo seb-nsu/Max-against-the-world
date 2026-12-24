@@ -1,4 +1,4 @@
-"""Stufe B der Animations-Vollprüfung (24.12.2026): abgeschnittene Teile am Zellrand.
+"""Stufe B der Animations-Vollprüfung (24.12.2026): abgeschnittene Teile am Zellrand und innen.
 
 Liste: /mnt/project-files/animationsfunde-2026-12-24/stufe-b/kosten-stufe-b.md (Zeilen „Zelle erweitern“).
 Die Zelle wird links und rechts gleich breit (bzw. nur oben) erweitert; da die Figur unten mittig verankert
@@ -42,6 +42,15 @@ TEILE = [
     ("pixel", "vom_schrank_fallen", 5, 29, 0),
     ("pixel", "vom_schrank_fallen", 6, 25, 0),
     ("super_siegfried", "zurueckschweben", 1, 0, 98),
+    # innen gerade abgeschnitten (Zelle bleibt): Schirm, Glatze, Kinn/Kragen und Hühnerkamm, Fuß
+    ("frau_regenschirm", "schimpfen", 13, 93, 41),
+    ("frau_regenschirm", "schimpfen", 14, 93, 113),
+    ("frau_regenschirm", "schimpfen", 22, 93, 113),
+    ("frau_regenschirm", "schimpfen", 23, 93, 80),
+    ("gollo", "ringschachtel", 3, 53, 0),
+    ("gollo", "ringschachtel", 4, 53, 0),
+    ("sitcom_vater", "dose_umklammern", 1, 50, 21),
+    ("schreiber", "reden_pose", 1, 20, 53),
 ]
 
 
@@ -50,7 +59,7 @@ def erweitern(fig: str) -> None:
     pp = R / f"game/grafik/figuren/{fig}.png"
     d = json.loads(jp.read_text(encoding="utf-8"))
     W, H = d["bild"]
-    Wn, Hn = ZELLE[fig]
+    Wn, Hn = ZELLE.get(fig, (W, H))
     im = np.array(Image.open(pp).convert("RGBA"))
     sp = int(d.get("spalten", im.shape[1] // W))
     n = max(a["von"] + a["bilder"] for a in d["animationen"].values())
@@ -76,5 +85,5 @@ def erweitern(fig: str) -> None:
 
 
 if __name__ == "__main__":
-    for fig in sys.argv[1:] or ZELLE:
+    for fig in sys.argv[1:] or sorted({t[0] for t in TEILE}):
         erweitern(fig)
