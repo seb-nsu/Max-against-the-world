@@ -21,6 +21,7 @@ Q = Path(__file__).resolve().parent / "quellen" / "stufe_b_teile"
 
 # Zellgröße nach dem Erweitern (Breite, Höhe)
 ZELLE = {
+    "huhn": (64, 64),               # springen: Beine und Flügel brauchen Platz (vor pixellab_funde.py laufen lassen)
     "aegypter": (130, 191),         # klatschen: rechte Hand in Bild 1 am Rand gekappt (7 Punkte)
     "grimmzahn": (170, 160),        # protest: Schild in Bild 2 rechts gekappt
     "hieron": (164, 211),           # ungeduld: Zeigefinger in Bild 4 gekappt

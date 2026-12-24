@@ -47,6 +47,11 @@ FUNDE = {
         # A: drei Zeichenstile, Hand ohne Arm, Scheibe abgeschnitten (W2_FINA_NAR_0120 ff.). Bild 0–13 pixminimax
         # in zwei Teilen (Stand → Scheibe vor dem Bauch → Wurf), 14–17 die alten Bilder 9–12 (Auslaufen zum Stand).
         ("diskus", 18, list(range(15)) + [14, 15, 16, 17, 17], 100, False),
+        ("heisser_sand", 13, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 0], 80, False),  # Sandwolke und Gesicht sprangen; hüpft jetzt von Fuß zu Fuß
+        ("fallen", 8, [0, 1, 2, 3, 3, 3, 5, 6, 7, 6, 6], 100, False),  # Kapuze wuchs plötzlich über den Kopf (Bild 4 entfällt)
+        ("vom_boden_aufstehen", 9, [0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 7, 7, 8], 130, False),  # beginnt im selben Bild, mit dem fallen endet; Hautton und Abzeichen
+        ("zeitlupe", 10, [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 0, 0, 0], 120, False),  # braune Hände, weiße Schuhkappen, Abzeichen in Hautfarbe
+        ("bohne", 13, [0, 0, 1, 1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 10, 10, 11, 12, 12], 120, False),  # Bohne und Hand waren ein brauner Fleck, Gesicht verschmiert
     ],
     # Stufe B, Zwischenbilder (pixminimax, je Übergang 4 Bilder, Enden gepinnt; Bilder 1–3 genommen)
     # B: drei Posen ohne Zwischenbilder
@@ -143,6 +148,16 @@ FUNDE = {
     "kalle": [
         ("kabel", 11, [0, 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 9, 10, 10, 10, 9, 9, 10, 10, 10, 9, 9, 8, 7, 7, 6, 5, 4, 3, 2, 1, 0], 110, False),  # Kiste kam aus dem Nichts, Hand abgeschnitten, doppeltes Kabel; stellt die Kiste jetzt ab und nimmt sie wieder mit
     ],
+    "huhn": [
+        ("springen", 11, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 90, False),  # Beine abgeschnitten, sprang ohne Zwischenbilder; Sprungangaben in SPRUNG
+    ],
+    "mutti": [
+        ("talk", 2, [0, 1, 1, 0], 150, True),  # Farben der Schürze und Schwarz des Schneebesens wechselten
+        ("herunterfahren", 3, [0, 0, 1, 0, 1, 1, 2, 2], 150, False),  # Farben der Schürze wechselten
+    ],
+    "hausmeister": [
+        ("spuelen", 4, [0, 1, 2, 3], 140, True),  # Mopp war gerade abgeschnitten
+    ],
     # Stufe B, lose Teile: neu aus dem Stand (pixminimax, Anfang und Ende = Stand); Bild 0 ist der Stand
     "gerd_glueck": [
         ("winken", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0], 100, False),  # B: winkende Hand kam als Klumpen ohne Arm unter der Jacke hervor
@@ -154,6 +169,7 @@ FUNDE = {
     ],
     "schmied": [
         ("schweiss_abwischen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 110, False),  # B: blaue Flecken auf der Schürze, freie Reste in Bild 4
+        ("haemmern", 10, [0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 8, 9, 0, 0], 100, True),  # Hammer wechselte die Hand; Bild 8 ist der Aufschlag (AUFSCHLAG_BILD in room_schmiede.gd)
     ],
     "zombie": [
         ("verbeugen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 100, False),  # B: Lücke im Ellenbogen beim Vorbeugen
@@ -180,12 +196,39 @@ def _kaesemann(png: Path, name: str, w: int) -> None:
     Image.fromarray(s).save(png)
 
 
+# Sprung (cq_figur.gd, _springen_mit_bildern): erstes und letztes Flugbild, Körpermitte je Bild
+SPRUNG = {("huhn", "springen"): {"flug": [4, 8], "mitte_x": [32] * 11}}
+
+
+# Nur Farben geändert: gleiche Bildzahl, die Zellen werden an Ort und Stelle ersetzt. Das Einsetzen
+# über fe.zusammensetzen würde „talk“ als „rede_geste“ daneben ablegen.
+AN_ORT = {("mutti", "talk"), ("mutti", "herunterfahren")}
+
+
+def _an_ort(fig: str, name: str, n: int) -> None:
+    d = json.loads((R / f"game/daten/figuren/{fig}.json").read_text(encoding="utf-8"))
+    (w, h), a = d["bild"], d["animationen"][name]
+    assert a["bilder"] == n, (fig, name)
+    p = R / f"game/grafik/figuren/{fig}.png"
+    blatt = Image.open(p).convert("RGBA")
+    sp = int(d.get("spalten", blatt.width // w))
+    q = Image.open(Q / f"{fig}_{name}.png").convert("RGBA")
+    for i in range(n):
+        z, s = divmod(a["von"] + i, sp)
+        blatt.paste(q.crop((i * w, 0, i * w + w, h)), (s * w, z * h))
+    blatt.save(p)
+    print(f"{fig}/{name}: {n} Bilder an Ort und Stelle")
+
+
 def einbauen(fig: str) -> None:
     d = json.loads((R / f"game/daten/figuren/{fig}.json").read_text(encoding="utf-8"))
     W, H = d["bild"]
     tmp = Path(tempfile.mkdtemp())
     neue = []
     for name, n, folge, ms, schleife in FUNDE[fig]:
+        if (fig, name) in AN_ORT:
+            _an_ort(fig, name, n)
+            continue
         q = Image.open(Q / f"{fig}_{name}.png").convert("RGBA")
         w, h = q.width // n, q.height
         s = Image.new("RGBA", (w * len(folge), h))
@@ -203,19 +246,33 @@ def einbauen(fig: str) -> None:
             encoding="utf-8",
         )
         neue.append((name, png.with_suffix(".json")))
+    if not neue:
+        return
     bericht = []
     Wb, Hb, anims = fe.bestehendes_blatt(fig)
     fe.zusammensetzen(fig, Wb, Hb, anims, neue, bericht, fest={n for n, _ in neue if n != "walk"})
+    for (f, name), angaben in SPRUNG.items():
+        if f == fig:
+            jp = R / f"game/daten/figuren/{fig}.json"
+            d = json.loads(jp.read_text(encoding="utf-8"))
+            d["animationen"][name].update(angaben)
+            jp.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if fig == "max":
-        # Der Käsemann hat jede Max-Bewegung (Paare nach Name, tools/kaesemann_pruefen.py)
+        # Der Käsemann hat nur die Bewegungen, die er im Spiel macht (r6_kaesemann_klein.py)
         kneue = []
+        _, _, kda = fe.bestehendes_blatt("max_kaesemann")
         for name, j in neue:
+            if name not in kda:
+                continue
             png = tmp / f"max_kaesemann_{name}.png"
             png.write_bytes(j.with_suffix(".png").read_bytes())
             _kaesemann(png, name, Wb)
             # Folge im Streifen wie oben; die Maske je Bild gilt für Bild k des Streifens
             png.with_suffix(".json").write_text(j.read_text(encoding="utf-8"), encoding="utf-8")
             kneue.append((name, png.with_suffix(".json")))
+        if not kneue:
+            print("\n".join(bericht))
+            return
         Wk, Hk, kanims = fe.bestehendes_blatt("max_kaesemann")
         fe.zusammensetzen("max_kaesemann", Wk, Hk, kanims, kneue, bericht, fest={n for n, _ in kneue})
     print("\n".join(bericht))

@@ -20,8 +20,7 @@
    "von": 8,
    "bilder": 8,
    "ms": 45,
-   "schleife": true,
-   "schritt_px": 40
+   "schleife": true
   },
   "abschrecken": {
    "von": 16,
@@ -47,26 +46,8 @@
    "ms": 130,
    "schleife": true
   },
-  "haemmern": {
-   "von": 28,
-   "bilder": 7,
-   "ms": 100,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    2,
-    3,
-    4,
-    5,
-    6,
-    6,
-    6
-   ]
-  },
   "ins_feuer": {
-   "von": 35,
+   "von": 28,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -86,7 +67,7 @@
    ]
   },
   "talk": {
-   "von": 63,
+   "von": 36,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -113,25 +94,8 @@
     1
    ]
   },
-  "schweiss_abwischen": {
-   "von": 69,
-   "bilder": 8,
-   "ms": 110,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    0
-   ]
-  },
   "zum_amboss": {
-   "von": 51,
+   "von": 42,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -150,13 +114,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 59,
+   "von": 50,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 43,
+   "von": 54,
    "bilder": 8,
    "ms": 150,
    "schleife": true,
@@ -170,6 +134,45 @@
     5,
     6,
     7
+   ]
+  },
+  "schweiss_abwischen": {
+   "von": 62,
+   "bilder": 8,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0
+   ]
+  },
+  "haemmern": {
+   "von": 70,
+   "bilder": 10,
+   "ms": 100,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9,
+    0,
+    0
    ]
   }
  },
