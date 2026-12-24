@@ -7906,7 +7906,7 @@
    "script_name": "SchwarzeKatze",
    "kuerzel": null,
    "name_key": "UI_OBJ_SCHWARZE_KATZE",
-   "groesse_px": 47,
+   "groesse_px": 42,
    "spielbar": false,
    "textfarbe": "#ffffff",
    "sprite": "res://grafik/platzhalter/figur_schwarze_katze.png",

@@ -2069,7 +2069,9 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 		["W3_KAM2_NAR_0090", _hintergrund_blende.bind("W3_LASER_MATT", 0.8)],
 		["W3_KAM2_MAX_0100", _max_durch_den_laser],
 		["W3_KAM3_NAR_0100", _hintergrund_blende.bind("W3_KAM3_TUER", 0.6)],
-		["W3_KAM3_NAR_0150", _bernd_schwebt_davon]
+		["W3_KAM3_NAR_0150", _bernd_schwebt_davon],
+		# R6-FA-13: die Zelle wird mit dem Erzählsatz matt und frostig, nicht erst nach dem Gespräch
+		["W3_KERN_NAR_0440", _hintergrund_blende.bind("W3_ZELLE_KALT", 0.8)]
 	]:
 		var k := zeilen.find(paar[0])
 		if k >= 0:

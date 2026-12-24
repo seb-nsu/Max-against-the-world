@@ -253,7 +253,7 @@ figuren:
     name: Schwarze Katze
     kuerzel: null   # spricht nicht, nur Kulisse zum Ansehen
     raum: stadtstrasse
-    groesse_px: 47
+    groesse_px: 42
     spielbar: false
   - id: mutti
     name: M.U.T.T.I.
