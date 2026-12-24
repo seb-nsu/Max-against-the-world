@@ -3,7 +3,7 @@
   "alwin": {"brust": 94, "fuss": [-6.0, 31.0], "boden": 0, "atmen": true, "schatten": true},
   "archimedes": {"brust": 93, "fuss": [-1.0, 39.0], "boden": 0, "atmen": true, "schatten": true},
   "archimedes_handtuch": {"brust": 87, "fuss": [-1.0, 39.0], "boden": 0, "atmen": true, "schatten": true},
-  "beamter_1": {"brust": 64, "fuss": [2.5, 36.5], "boden": 1, "atmen": true, "schatten": true},
+  "beamter_1": {"brust": 67, "fuss": [2.5, 36.5], "boden": 1, "atmen": true, "schatten": true},
   "beamter_2": {"brust": 85, "fuss": [4.0, 17.0], "boden": 0, "atmen": true, "schatten": true},
   "bernd": {"brust": 31, "fuss": [-1.5, 27.5], "boden": 8, "atmen": true, "schatten": false},
   "brian": {"brust": 85, "fuss": [7.5, 25.5], "boden": 0, "atmen": true, "schatten": true},
