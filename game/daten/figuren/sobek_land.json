@@ -1,6 +1,6 @@
 {
  "bild": [
-  234,
+  240,
   67
  ],
  "animationen": {
@@ -73,11 +73,31 @@
    ]
   },
   "kriechen": {
-   "von": 19,
-   "bilder": 4,
-   "ms": 130,
+   "von": 34,
+   "bilder": 18,
+   "ms": 60,
    "schleife": true,
-   "schritt_px": 24
+   "schritt_px": 50,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
   },
   "schwanz_wedeln": {
    "von": 23,
@@ -134,5 +154,6 @@
     4
    ]
   }
- }
+ },
+ "spalten": 34
 }
