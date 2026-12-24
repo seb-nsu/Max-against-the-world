@@ -45,14 +45,18 @@
    ]
   },
   "haende_falten": {
-   "von": 6,
-   "bilder": 2,
+   "von": 42,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    2,
+    3,
+    4,
+    5,
     1,
     1,
     1,
@@ -77,13 +81,17 @@
     1,
     1,
     1,
+    5,
+    4,
+    3,
+    2,
     0,
     0,
     0
    ]
   },
   "kehren": {
-   "von": 42,
+   "von": 48,
    "bilder": 51,
    "ms": 90,
    "schleife": false,
