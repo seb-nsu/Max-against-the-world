@@ -378,6 +378,7 @@ UI_MENUE_NEUES_SPIEL,Neues Spiel,New game
 UI_MENUE_LADEN,Laden,Load
 UI_MENUE_SPEICHERN,Speichern,Save
 UI_MENUE_OPTIONEN,Optionen,Options
+UI_MENUE_ENDE_GESEHEN,Du hast das Ende gesehen.,You've seen the ending.
 UI_MENUE_BEENDEN,Beenden,Quit
 UI_MENUE_PAUSE,Pause,Paused
 UI_MENUE_WEITER,Weiterspielen,Resume
@@ -943,6 +944,7 @@ UI_W2_NB_DISKUS,"Alle vier befragen (%d von %d), dann anklagen oder Ersatz nehme
 UI_W4_NB_COUCHMAGNET,Werbespot: Dr. Werbepause präsentiert den Couch-Magnet 3000,Advert: Dr. Adbreak presents the Couch Magnet 3000
 UI_W4_NB_GENREKETTE,"Grusel, dann Comic: Das verändert Dinge.","Horror first, then comics: that changes things."
 UI_W4_GAST_MITNEHMEN,Jetzt umschalten: Der Kommissar kommt mit.,Switch channels now: the inspector comes along.
+UI_W4_NB_POKERFACE,Der Erzähler nennt die Hyäne Fräulein Pokerface,The narrator calls the hyena Miss Pokerface
 UI_W4_NB_ALIBIS,Alibis der Verdächtigen:,The suspects' alibis:
 UI_W4_NB_GEPRUEFT,geprüft,checked
 UI_W4_NB_OFFEN,noch offen,still open
@@ -975,6 +977,7 @@ UI_OBJ_KISTE,Kiste mit Krabbeltieren,Box of creepy-crawlies
 UI_OBJ_KLAPPE,Klappe,Clapperboard
 UI_OBJ_KOMMISSAR,Kommissar,Inspector
 UI_OBJ_KRIECHWEG,Kriechweg,Crawl path
+UI_OBJ_KRIECHWEG_RECHTS,Kriechweg,Crawl path
 UI_OBJ_KUECHENTUER,Küchentür,Kitchen door
 UI_OBJ_LACHKONSERVEN_MASCHINE,Lachkonserven-Maschine,Laugh track machine
 UI_OBJ_LATERNE,Laterne,Street lamp
@@ -998,7 +1001,7 @@ UI_OBJ_NASHORN,Nashorn,Rhino
 UI_OBJ_NEBEL,Nebel,Fog
 UI_OBJ_NEBEL_IN_DER_HALLE,Nebel in der Halle,Fog in the hall
 UI_OBJ_NEONROEHRE,Neonröhre,Neon tube
-UI_OBJ_NORMALER_KAESE_IN_DER_FABRIK,Normaler Käse in der Fabrik,Ordinary cheese in the factory
+UI_OBJ_NORMALER_KAESE_IN_DER_FABRIK,Käse auf dem Laufband,Cheese on the conveyor belt
 UI_OBJ_PANEL_EXPLOSION,Panel Explosion,Panel: explosion
 UI_OBJ_PANEL_HELD_SPRINGT,Panel Held springt,Panel: hero jumps
 UI_OBJ_PANEL_SCHURKE_IM_KAESE,Panel Schurke im Käse,Panel: villain in the cheese
@@ -1100,6 +1103,7 @@ UI_FI_TASTE_LAUTER,Lauter,Volume up
 UI_FI_TASTE_PROGRAMM,Programm,Channel
 UI_FI_TASTE_STUMM,Stumm,Mute
 UI_FI_TASTE_ROT,Rote Taste,Red button
+UI_FI_ZELDINA_LUKE,Und wenn die Luke jetzt aufgeht?,What if the hatch opens now?
 UI_FI_ZELDINA_OFEN,Kannst du die Ofentür aufhebeln?,Can you prise the oven door open?
 UI_FI_ROBOTER_LUKE,Kannst du die Luke öffnen?,Can you open the hatch?
 UI_OBJ_PORTALGERAET,Portalgerät,Portal device
@@ -1140,6 +1144,33 @@ UI_STEUERHILFE_LOS,Los geht's,Let's go
 UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
 UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
 UI_OBJ_BAND,Band,Band
+UI_GENRE_TUER_HILFE,"Tür anklicken, dann drüben ablegen. Ziehen geht auch.","Click the door, then set it down on the other side. Dragging works too."
+UI_MS_EINZELBILD_TITEL,Welches Einzelbild?,Which frame?
+UI_NOTIZBUCH_NACHRICHTEN,Opas Nachrichten,Grandpa's messages
+UI_TASCHE_LEER_1,Ein Fach ist noch leer. Trotzdem los?,One slot is still empty. Go anyway?
+UI_TASCHE_LEER_2,Zwei Fächer sind noch leer. Trotzdem los?,Two slots are still empty. Go anyway?
+UI_TASCHE_LOS,Los,Go
+UI_TASCHE_WEITER,Weiter packen,Keep packing
+UI_W4_NB_CODE,Code für den Aufzug: 1988,Code for the lift: 1988
+UI_W4_HINWEIS_STUMM,Im Spukhaus-Keller liegt noch eine Taste am Boden.,There's still a button on the floor in the haunted house cellar.
+UI_W4_HINWEIS_SUCHLAUF,Bei Dr. Werbepause liegt noch eine Taste neben den Comic-Panels.,There's still a button next to the comic panels at Dr. Adbreak's.
+UI_W4_HINWEIS_LAKEN,Du hast das Bettlaken schon. Zieh es auf Pixel.,You already have the bedsheet. Drag it onto Pixel.
+UI_W4_HINWEIS_STINKBOMBE,Die Stinkbombe ist fertig. Zieh sie auf Dr. Werbepause.,The stink bomb is ready. Drag it onto Dr. Adbreak.
+UI_W4_HINWEIS_GOLDENE,Benutze die Goldene Fernbedienung unten in der Leiste.,Use the Golden Remote in the bar below.
+UI_ZIEL_W4_HEIM,Mit der Goldenen Fernbedienung nach Hause,Take the Golden Remote home
+UI_ZIEL_FI_FEIER,Mit Oma Geburtstag feiern,Celebrate Granny's birthday
+UI_FI_FOTO_1,Der Kuchen war keine Lüge.,The cake was not a lie.
+UI_FI_FOTO_2,Der Dachboden wäre frei.,The attic would be available.
+UI_FI_FOTO_3,Heureka. Schon wieder.,Eureka. Again.
+UI_FI_FOTO_4A,"Knuddel-Puddi, hau den Teig.","Cuddles-Pudding, hit the dough."
+UI_FI_FOTO_4B,Hausmeister unter sich.,Caretakers among themselves.
+UI_FI_FOTO_5,Er holt sie.,He's getting it.
+UI_FI_ENDE,Ende,The End
+UI_FI_HINWEIS_LUKE,Es klopft. Mach die Bodenluke auf.,Someone's knocking. Open the hatch.
+UI_FI_HINWEIS_KUCHEN,Oma wartet auf das erste Stück Kuchen.,Granny is waiting for the first slice of cake.
+UI_FI_HINWEIS_FEIER,Sprich mit Oma.,Talk to Granny.
+UI_FI_HINWEIS_ZELLE,Pixel hat die Zelle im Maul. Wechsel zurück zu Max.,Pixel has the cell in his mouth. Switch back to Max.
+UI_FI_HINWEIS_EINSETZEN,Steck die Energiezelle in die Goldene Fernbedienung.,Put the energy cell in the Golden Remote.
 P0_WOHN_MAX_0002,"Ich bin Max, und ich bin gerade zu Besuch bei Opa. Opa ist Erfinder.","I'm Max, and I'm staying at Grandpa's at the moment. Grandpa is an inventor."
 P0_WOHN_MAX_0002_2,"Bei ihm zu Hause funktioniert deshalb alles ein bisschen anders, und das meiste funktioniert gar nicht.","So everything at his place works a bit differently, and most of it doesn't work at all."
 P0_WOHN_MAX_0004,"Mir ist das egal, solange das Sofa hält und das WLAN läuft.","I don't mind, as long as the sofa holds up and the Wi-Fi works."
@@ -6505,6 +6536,7 @@ W4_KELL_MAX_0300,Die Geister flüchten vor der Lachkonserve. Ich kann sie verste
 W4_KELL_VAT_0310,Wo ist das Fondue? Wo ist meine Frau? Wo ist das Publikum? Warum ist es hier so … echt?,Where's the fondue? Where's my wife? Where's the audience? Why is it so … real here?
 W4_KELL_MAX_0320,"Sie sind in einem Keller, in einem ganz anderen Sender. Und die Tür gehört jetzt mir. Also, dem Keller.","You're in a cellar, in a completely different channel. And the door belongs to me now. Well, to the cellar."
 W4_KELL_VAT_0330,"Ich warte hier, bis jemand lacht.",I'll wait here until somebody laughs.
+W4_KELL_NAR_0430,Etwas klimpert auf den Boden.,Something clatters onto the floor.
 W4_KELL_MAX_0340,Die Geister haben was verloren: eine Taste mit durchgestrichenem Lautsprecher. Die haben die ganze Zeit auf Stumm gelebt.,The ghosts lost something: a button with a crossed-out speaker. They've been living on mute the whole time.
 W4_KELL_PIX_0350,"Stumm. Die Taste, die ich mir seit Jahren wünsche.",Mute. The button I have been wishing for for years.
 W4_KELL_PIX_0350_2,"Für dich, für Gerd und für diese Lachkonserve. Bei der Lachkonserve drücke ich zweimal.","For you, for Gerd and for that laugh track. For the laugh track I press twice."
@@ -6999,7 +7031,7 @@ W4_STUD_PIX_0320,"Ich sage jetzt nichts. Das ist mein Beitrag. Er ist größer, 
 W4_STUD_NAR_0330,Die Quotenanzeige über der Bühne beginnt zu fallen: 99 … 87 … 63. Zappmann sieht hin.,The ratings display above the stage starts to drop: 99 … 87 … 63. Zappmann looks up at it.
 W4_STUD_ZAP_0340,"Die Quote. Sie fällt. Wenn niemand zuschaut, bin ich …","The ratings. They're falling. If nobody's watching, then I'm …"
 W4_STUD_MAX_0350,"Niemand soll zuschauen. Alle sollen alles gleichzeitig sehen. Dann weiß keiner mehr, was er gucken soll. Sendersuchlauf.",Nobody's supposed to watch. Everyone's supposed to see everything at once. Then nobody knows what to watch any more. Channel search.
-W4_STUD_NAR_0360,"Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme, setzt sich und legt das Gesicht in die Hände.","Every channel plays at once: Gerd is selling, the laugh track is laughing, the lion roars, the zombies dance, VRRROOM. The ratings drop to zero. Zappmann lowers his arms, sits down and buries his face in his hands."
+W4_STUD_NAR_0360,"Alle Sender laufen gleichzeitig: Gerd verkauft, die Lachkonserve lacht, der Löwe brüllt, die Zombies tanzen, WRRUMM. Die Quote fällt auf null. Zappmann senkt die Arme und legt das Gesicht in die Hände.","Every channel plays at once: Gerd is selling, the laugh track is laughing, the lion roars, the zombies dance, VRRROOM. The ratings drop to zero. Zappmann lowers his arms and buries his face in his hands."
 W4_STUD_ZAP_0370,Null. Niemand. Nicht mal ich.,Zero. Nobody. Not even me.
 W4_STUD_MAX_0380,"Sie können aufstehen. Es ist echt nicht schwer, ich hab es auch gerade erst gelernt.","You can get up. It's honestly not hard, I've only just learned it myself."
 W4_STUD_ZAP_0390,Hier. Die Goldene. Vor ein paar Wochen ist sie mir aufs Sofa gefallen.,Here. The golden one. It fell onto my sofa a few weeks ago.
@@ -7627,7 +7659,7 @@ FI_DACH_OPA_0102,"Die Fernbedienung, Max! Hand auf, Fernbedienung rein. Das ist 
 FI_DACH_OPA_0104,Max. Die Fernbedienung. Ich halte die Hand nicht zur Dekoration auf.,Max. The remote. I'm not holding my hand out for decoration.
 FI_DACH_PIX_0106,"Er hält die Hand auf. Du hast, was hineingehört. Mehr Rätsel ist das hier wirklich nicht.",He is holding his hand out. You have what goes in it. That really is all the puzzle there is.
 FI_DACH_NAR_0110,"Max gibt sie ihm. Glitzer, ein leises Plopp: In Opas Hand ist sie grau und abgegriffen.","Max hands it over. Glitter, a soft pop: in Grandpa's hand it is grey and worn."
-FI_DACH_NAR_0110_2,"Opa klappt hinten den Deckel auf, schiebt die Zelle von der Werkbank hinein, klappt zu.","Grandpa flips open the cover on the back, slides in the cell from the workbench, snaps it shut."
+FI_DACH_NAR_0110_2,"Opa klappt hinten den Deckel auf, schiebt die Zelle hinein, klappt zu.","Grandpa flips open the cover on the back, slides in the cell, snaps it shut."
 FI_DACH_OPA_0120,Die Zündkapsel. Fertig geladen.,The detonator. Fully loaded.
 FI_DACH_MAX_0130,Das ist eine Fernbedienung.,That's a remote control.
 FI_DACH_OPA_0140,Zündkapsel. Mit Tasten.,Detonator. With buttons.
@@ -7879,6 +7911,8 @@ FI_AUFL_OPA_0374,Hätte ich. Und was hättest du gesagt?,I could have. And what 
 FI_AUFL_MAX_0376,… Nein. Wahrscheinlich nicht.,… No. Probably not.
 FI_AUFL_PIX_0380,Es riecht nach Kuchen und nach Reue.,It smells of cake and of remorse.
 FI_AUFL_PIX_0380_2,Reue riecht bei Menschen nach nassem Hund. Ich gehe ans Fenster.,"In humans, remorse smells of wet dog. I am going to the window."
+FI_AUFL_NAR_0385,"Unter der Bodenluke klopft es. Dreimal, sehr geduldig.","There's a knock from under the hatch. Three times, very patient."
+FI_AUFL_NAR_0387,Es klopft wieder. Von allein geht die Luke nicht auf.,Another knock. The hatch won't open by itself.
 FI_AUFL_NAR_0390,"Die Luke geht auf. Oma steht in der Öffnung, Handtasche am Arm, und sieht:","The hatch opens. Grandma stands in the opening, handbag on her arm, and sees:"
 FI_AUFL_NAR_0390_2,"Rauch, einen Kuchen, eine Prinzessin, einen Kater, ihren Mann.","smoke, a cake, a princess, a cat, her husband."
 FI_AUFL_OMA_0400,Konrad.,Konrad.
@@ -7960,7 +7994,7 @@ FI_WOHN_NAR_0280,Stille. Pixel peilt vom Schrank aus das Sofa an. Den Sprung hat
 FI_WOHN_NAR_0280_2,Opa zieht einen zweiten Zettel aus der Strickjacke und hält ihn Max hin.,Grandpa pulls a second note out of his cardigan and holds it out to Max.
 FI_WOHN_NAR_0280_3,Darauf steht etwas mit vielen Zeichen.,It has something with lots of characters on it.
 FI_WOHN_OPA_0290,Das Passwort. Ehrenwort eines Wissenschaftlers. Hier.,The password. A scientist's word of honour. Here.
-FI_WOHN_NAR_0300,Max sieht den Zettel an. Dann steht er auf. Er nimmt ihn nicht.,Max looks at the note. Then he stands up. He doesn't take it.
+FI_WOHN_NAR_0300,Max sieht den Zettel an. Dann richtet er sich auf. Er nimmt ihn nicht.,Max looks at the note. Then he straightens up. He doesn't take it.
 FI_WOHN_MAX_0310,Ich hol sie.,I'll get it.
 FI_WOHN_NAR_0320,Pixel verfehlt das Sofa und fällt vor Schreck vom Schrank auf den Teppich.,Pixel misses the sofa and falls off the cupboard onto the carpet in shock.
 FI_WOHN_PIX_0330,Er hat … Er hat gesagt …,He … He said …
@@ -8002,20 +8036,18 @@ FI_SUPM_MAX_0080,"Kein Rauschen, kein Kanal, nur eine Tür, die von selbst aufge
 FI_SUPM_MAX_0080_2,Zum ersten Mal heute will niemand was von mir.,"For the first time today, nobody wants anything from me."
 FI_SUPM_NAR_0090,Die Tür gleitet auf. Max geht hinein.,The door slides open. Max goes inside.
 FI_SUPM_NAR_0090_2,Das Licht aus dem Laden fällt auf den Gehweg. Schwarzblende.,The light from the shop falls onto the pavement. Fade to black.
-FI_ABSP_NAR_0100,"Foto 1: Alle um den Couchtisch, der Kuchen angeschnitten, Oma mit Gabel, Opa mit Mehl im Haar. Im Zapp-O-Mat winken Kalle und Flimmer. Unterschrift: „Der Kuchen war keine Lüge.“","Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic. Caption: ""The cake was not a lie."""
+FI_ABSP_NAR_0100,"Foto 1: Alle um den Couchtisch, der Kuchen angeschnitten, Oma mit Gabel, Opa mit Mehl im Haar. Im Zapp-O-Mat winken Kalle und Flimmer.","Photo 1: everyone round the coffee table, the cake cut, Grandma with a fork, Grandpa with flour in his hair. Kalle and Flimmer wave from the Zap-O-Matic."
 FI_ABSP_NAR_0110,Foto 2: Zeldina misst mit Moderworts Zauberstab die Wohnzimmerwand aus.,Photo 2: Zeldina measures the living-room wall with Mouldword's wand.
-FI_ABSP_NAR_0110_2,Oma hält das andere Ende. Unterschrift: „Der Dachboden wäre frei.“,"Grandma holds the other end. Caption: ""The attic would be available."""
+FI_ABSP_NAR_0110_2,Oma hält das andere Ende.,Grandma holds the other end.
 FI_ABSP_NAR_0120,"Foto 3: Archimedes in Opas Badewanne, Ramses zwischen zwei Kuchenstücken, unentschlossen.","Photo 3: Archimedes in Grandpa's bathtub, Ramses between two slices of cake, undecided."
-FI_ABSP_NAR_0120_2,"Hermes kommt zur Tür herein, zu spät. Unterschrift: „Heureka. Schon wieder.“","Hermes comes through the door, too late. Caption: ""Eureka. Again."""
-FI_ABSP_NAR_0130,"Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel. Unterschrift: „Knuddel-Puddi, hau den Teig.“","Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon. Caption: ""Cuddles-Pudding, hit the dough."""
+FI_ABSP_NAR_0120_2,"Hermes kommt zur Tür herein, zu spät.","Hermes comes through the door, too late."
+FI_ABSP_NAR_0130,"Foto 4: Die Goblins singen im Treppenhaus, Schilder mit Silben in der Hand, Opa dirigiert mit dem Kochlöffel.","Photo 4: the goblins sing in the stairwell, holding signs with syllables. Grandpa conducts with the wooden spoon."
 FI_ABSP_NAR_0140,Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen.,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0140_2,Er beschwert sich bei Modell 08/15.,He complains to Model 08/15.
-FI_ABSP_NAR_0140_3,Unterschrift: „Hausmeister unter sich.“,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0145,Foto 4: Grimmzahn mit Schlüsselbund inspiziert Opas Backofen.,Photo 4: Grimtooth with a bunch of keys inspects Grandpa's oven.
 FI_ABSP_NAR_0145_2,Er beschwert sich bei Pixel. Pixel beschwert sich zurück.,He complains to Pixel. Pixel complains back.
-FI_ABSP_NAR_0145_3,Unterschrift: „Hausmeister unter sich.“,"Caption: ""Caretakers among themselves."""
 FI_ABSP_NAR_0150,Foto 5: Max' leerer Platz auf dem Sofa.,Photo 5: Max's empty spot on the sofa.
-FI_ABSP_NAR_0150_2,"Pixel liegt darauf, ein Auge offen, und sieht zur Tür. Unterschrift: „Er holt sie.“","Pixel lies on it, one eye open, looking at the door. Caption: ""He's getting it."""
+FI_ABSP_NAR_0150_2,"Pixel liegt darauf, ein Auge offen, und sieht zur Tür.","Pixel lies on it, one eye open, looking at the door."
 FI_ABSP_WAL_0160,"Ich stand so lang unter der Brücke, hab Regeln gezählt und Ziegen gezählt …","I stood so long under the bridge, counting rules and counting goats …"
 FI_ABSP_WAL_0160_2,"Doch heute, ihr Leute, heut hab ich gewählt: Ich singe! Und niemand fällt ins Wasser!","But today, my friends, I've changed my notes: I'll sing! And nobody falls in the water!"
 FI_ABSP_WAL_0170,"Ein Ei und ein Mehl und ein Knopf und ein Licht,","An egg and some flour, a button, a light,"

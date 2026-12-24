@@ -1,9 +1,12 @@
 # Lösungsweg Welt 4 (Kanal 999), eine Fernsteuerungs-Zeile je Schritt. Anfang: Endstand von Welt 3 (`welt3_ende`, Max im Testbild).
 # Lesehilfe: Rätselnummern wie in docs/raetsel/welt-4.md. Zurufe (alle 45 s Nichtstun) gibt es hier nicht, es wird nie gewartet.
-#-- Block 1: R1 Testbild (Pixel sortiert die sieben Balken: Plätze (0,1) (1,3) (2,5) (4,6) tauschen)
+#-- Block 1: R1 Testbild (Pixel sortiert die sieben Balken: Plätze (0,1) (1,3) (2,5) (3,6) (4,6) (5,6) tauschen)
 stand holen welt3_ende
 warte
 stand sichern w4_00_anfang
+klick @flimmer
+warte
+erwarte Z.ist("W4_FLIMMER_AUFTRAG")
 portraet pixel
 warte
 klick @balken
@@ -14,17 +17,23 @@ klick 197 160
 klick 317 160
 klick 257 160
 klick 437 160
+klick 317 160
+klick 497 160
 klick 377 160
+klick 497 160
+klick 437 160
 klick 497 160
 knopf "Fertig"
 warte
 erwarte Z.geloest("R1")
+ankunft gluecksrad
+klick @gerd_glueck
 #-- Block 2: R2 Glücksrad, Quiz A, B, C
-option "Antwort A"
+option "A: "
 warte
-option "Antwort B"
+option "B: "
 warte
-option "Antwort C"
+option "C: "
 warte
 erwarte Z.geloest("R2")
 stand sichern w4_02_nach_R2
@@ -104,11 +113,12 @@ warte
 klick @flamingos
 warte
 erwarte Z.geloest("R4b")
-klick 620 310
 warte
-klick 620 310
+klick 620 352
 warte
-klick 620 310
+klick 620 352
+warte
+klick 620 352
 warte
 klick @drehbuch
 warte
@@ -189,11 +199,11 @@ warte
 # Die Programmzeitschrift liegt offen über der Antwortauswahl: erst schließen (Nachttest rot seit 12.12.)
 taste esc
 warte
-option "Antwort B"
+option "B: "
 warte
-option "Antwort A"
+option "A: "
 warte
-option "Antwort C"
+option "C: "
 warte
 bis Z.geloest("R9")
 erwarte I.is_item_in_inventory("SplitscreenAdapter")
@@ -213,6 +223,13 @@ klick @roehrenfernseher
 warte
 # Bild-in-Bild (ChatGPT-Prüfung 19.12., D3): die Küchentür links greifen und über den weißen Rand ziehen
 erwarte S.has_node("GenreTuer")
+knopf "Zurück"
+warte
+erwarte not S.has_node("GenreTuer")
+klick inv:splitscreen_adapter
+warte
+klick @roehrenfernseher
+warte
 drueck 263 200
 maus 300 200
 maus 360 200
@@ -273,13 +290,13 @@ ankunft fondue_fabrik
 klick inv:taste_rueckspulen
 klick inv:taste_rueckspulen
 warte
-option "Einzelbild 1"
+knopf "Einzelbild 1"
 warte
 warte
 klick inv:taste_rueckspulen
 klick inv:taste_rueckspulen
 warte
-option "Einzelbild 3"
+knopf "Einzelbild 3"
 bis Z.geloest("R10")
 stand sichern w4_16_nach_R10
 #-- Block 12: R11 Dr. Werbepause (Stumm auf den Countdown, Stinkbombe auf Werbepause, Comic-Panels erst falsch, dann richtig, Taste Sendersuchlauf)
@@ -295,7 +312,7 @@ klick inv:bananenschale
 warte
 klick @dr_werbepause
 bis Z.geloest("R11c")
-klick @comic_panels
+klick @panel_explosion
 warte
 warte
 knopf "Panel Explosion"

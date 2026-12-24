@@ -468,11 +468,7 @@ warte
 warte 2
 warte
 knopf "Wer so lange"
-warte
-warte 2
-warte
-warte 2
-warte
+bis I.is_item_in_inventory("ParadenPlan")
 stand sichern w2_finaltag_ende
 #-- Block 13: Paraden-Plan (R11a), Essigkrug auf Ramses (R11b)
 klick inv:paraden_plan

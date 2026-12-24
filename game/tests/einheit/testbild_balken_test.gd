@@ -30,7 +30,7 @@ func test_tauschen_vertauscht_zwei_plaetze() -> void:
 func test_tauschen_veraendert_den_startwert_nicht() -> void:
 	var b := CQTestbildBalken.new()
 	b.tauschen(0, 1)
-	assert_int(CQTestbildBalken.START[0]).is_equal(3)
+	assert_array(CQTestbildBalken.START).contains_exactly([4, 0, 6, 1, 5, 2, 3])
 
 
 func test_ungueltiges_tauschen_wird_ignoriert() -> void:
@@ -44,7 +44,7 @@ func test_ungueltiges_tauschen_wird_ignoriert() -> void:
 
 func test_grau_folgt_dem_balken_auf_dem_platz() -> void:
 	var b := CQTestbildBalken.new()
-	assert_float(b.grau(0)).is_equal(CQTestbildBalken.GRAU[3])
+	assert_float(b.grau(0)).is_equal(CQTestbildBalken.GRAU[4])
 	b.tauschen(0, 1)
 	assert_float(b.grau(0)).is_equal(CQTestbildBalken.GRAU[0])
 

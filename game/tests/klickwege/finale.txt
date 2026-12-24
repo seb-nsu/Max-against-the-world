@@ -57,7 +57,18 @@ option "Drachenei"
 option "Pharaonenkorn"
 option "Energiezelle"
 option "Fernbedienung"
+option "Zappmann"
+option "Fernbedienung"
+option "Kuchen"
+warte
+erwarte Z.ist("FI_OMA_KLOPFT")
+stand sichern f_05_oma_klopft
+klick @bodenluke
 ankunft wohnzimmer
+warte
+klick @kuchen
+warte
+erwarte Z.ist("FI_KUCHEN_AN")
 stand sichern f_06_wohnzimmer
 #-- Block 5: Geburtstag im Wohnzimmer, Abspann
 klick @oma

@@ -3,16 +3,16 @@
 [ext_resource type="Script" uid="uid://dhunaalw1u6f2" path="res://game/rooms/savanne/walkable_areas/boden/walkable_area_boden.gd" id="1_xs7cu"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xs7cu"]
-vertices = PackedVector2Array(1280, 300, 1280, 358, 0, 358, 400, 322, 0, 304, 150, 304, 160, 322, 412, 300)
+vertices = PackedVector2Array(1280, 300, 1280, 358, 25, 358, 400, 322, 0, 304, 150, 304, 160, 322, 412, 300)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 4, 5, 6), PackedInt32Array(3, 7, 0), PackedInt32Array(3, 2, 6)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(0, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 0, 358)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(25, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 25, 358)])
 agent_radius = 0.0
 
 [node name="Boden" type="Node2D" unique_id=549391092]
 script = ExtResource("1_xs7cu")
 script_name = "Boden"
 description = "Boden"
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(0, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 0, 358)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(25, 304, 150, 304, 160, 322, 400, 322, 412, 300, 1280, 300, 1280, 358, 25, 358)])
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=176482864]
 modulate = Color(0, 1, 0, 1)

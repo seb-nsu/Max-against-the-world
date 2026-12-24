@@ -304,8 +304,10 @@ const SPAEHEN := {
 ## Spielfläche des Zombie-Tanzes (Regeln in skripte/minispiele/zombie_tanz.gd)
 ## Zappmann sitzt im Kampf ab dem Archivband auf dem Goldenen Sofa (rechter Platz), bis er aufgibt.
 const ZAPP_SOFA := Vector2(365, 288)
+const ZAPP_GESPRAECH := Vector2(440, 306)  # Max rechts neben dem Sofa, nicht vor dem Sitzenden (R6-W4-213)
 const TANZ_FELD := preload("res://oberflaeche/minispiel_tanz.gd")
 const BALKEN_FELD := preload("res://oberflaeche/minispiel_balken.gd")
+const EINZELBILD_FELD := preload("res://oberflaeche/minispiel_einzelbild.gd")
 const PANEL_FELD := preload("res://oberflaeche/minispiel_panels.gd")
 ## Zahl der Fehlversuche beim Zombie-Tanz (nur im Raum)
 var _tanz_fehler := 0
@@ -343,6 +345,7 @@ func ereignis(art: String, obj: Variant, item: Variant) -> bool:
 		return false
 	if art == "nach_laden" and obj is CQRaum:
 		_comic_look(GENRE.get(obj.raum_id(), "") == "comic")  # Spielstand im Comic-Kanal geladen
+		_bonusrunde_freigeben()
 		return false
 	if art == "nach_uebergang" and not _genre_zeilen.is_empty():
 		var zeilen := _genre_zeilen.duplicate()
@@ -408,7 +411,7 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			var m: String = "sichtbar_%s_%s" % [_id(obj), item]
 			return call(m) if has_method(m) else null
 		"zustand_anwenden":
-			_figuren_anwenden(obj)
+			_figuren_anwenden(obj, true)
 			return true
 		"partner_getrennt":
 			return Zustand.ist("W4_PIXEL_IM_RAUSCHEN")
@@ -425,10 +428,20 @@ func wert(art: String, obj: Variant, item: Variant) -> Variant:
 			return false if Zustand.ist("W4_PIXEL_IM_RAUSCHEN") else null
 		"zeile_gehoert":
 			return _zeile_gehoert(str(item))
+		"zuruf_ok":
+			return _zuruf_ok(str(obj.get("zeile", "")))
+		"pixel_ansehen":
+			return true  # Pixel sagt beim Ansehen selbst etwas, nicht Max (R6-W4-123)
 		"hinweis_rang":
 			return _hinweis_rang(str(obj), str(item))
 		"hinweis_vorher":
 			return _hinweis_vorher(str(obj))
+		"hinweis_wegweiser":
+			return _hinweis_vorher("")
+		"hinweis_liegt":
+			return _hinweis_liegt(str(obj))
+		"notizbuch_ziele":
+			return ["UI_ZIEL_W4_HEIM"] if _g("R13") else []
 		"notizbuch_zusatz":
 			return _alibi_notizen()  # mit dem Werbespot-Eintrag (Prüffund 240)
 	return null
@@ -444,6 +457,11 @@ func _alibi_notizen() -> Array:
 	# Prüffund 396: nach der ersten Verwandlung, bis Käse und Banane beide gebraucht sind
 	if Zustand.ist("W4_GENRE_GEMERKT") and not (_g("R10a") and _g("R11c")):
 		out.append(tr("UI_W4_NB_GENREKETTE"))
+	if Zustand.ist("W4_CODE_BEKANNT") and not _g("R12b"):
+		out.append(tr("UI_W4_NB_CODE"))
+	# Pixels Hinweis zur Bonusrunde verweist auf diesen Eintrag (R6-W4-121)
+	if (Zustand.ist("W4_POKERFACE") or _g("R4")) and not _g("R9"):
+		out.append(tr("UI_W4_NB_POKERFACE"))
 	if _g("R4") or not Zustand.ist("W4_AUSSAGE_VERDAECHTIGE"):
 		return out
 	out.append(tr("UI_W4_NB_ALIBIS"))
@@ -476,6 +494,41 @@ func _hinweis_vorher(schritt: String) -> Variant:
 		return "W4_HINT_PIX_0910"
 	if hier == "spukhaus_keller" and not _g("R6") and not _hat("splitscreen_adapter"):
 		return "W4_HINT_PIX_0920"
+	return null
+
+
+## Tasten, die nach einem Rätsel am Boden liegen: Rätsel, Raum, Hinweis. Lagen sie unbemerkt da, sagte die
+## Pfote „Nichts mehr offen“ (Review 23.12., R6-W4-203 und 222).
+const LIEGT := {
+	"taste_stumm": ["R6", "spukhaus_keller", "UI_W4_HINWEIS_STUMM"],
+	"taste_sendersuchlauf": ["R11", "werbespot_set", "UI_W4_HINWEIS_SUCHLAUF"]
+}
+
+
+## Pfote zeigt auf eine liegende Taste (im selben Raum immer, sonst wenn nichts anderes offen ist) und nach
+## dem Sieg auf die Goldene Fernbedienung in der Leiste (R6-W4-214).
+func _hinweis_liegt(schritt: String) -> Variant:
+	if _g("R13"):
+		return {text = "UI_W4_HINWEIS_GOLDENE"} if _hat("goldene_fernbedienung") else null
+	# Was die Stufen erst holen lassen, hat Max schon in der Leiste (R6-W4-223)
+	if schritt == "R10b" and _hat("bettlaken"):
+		return {text = "UI_W4_HINWEIS_LAKEN", objekt = "pixel"}
+	if schritt == "R11c" and _zustand_gegenstand("bananenschale") == "Stinkbombe":
+		return {text = "UI_W4_HINWEIS_STINKBOMBE"}
+	for t in LIEGT:
+		var l: Array = LIEGT[t]
+		if _g(l[0]) and not _hat(t) and (schritt.is_empty() or _raum_id() == l[1]):
+			return {text = l[2], objekt = t}
+	return null
+
+
+## Zurufe von Figuren, die nach dem Rätsel fort sind (R6-W4-223). null: keine Einschränkung.
+func _zuruf_ok(zeile: String) -> Variant:
+	match zeile:
+		"W4_ZURF_GST_0130":
+			return not _g("R6")
+		"W4_ZURF_WER_0210":
+			return not _g("R11c")
 	return null
 
 
@@ -617,7 +670,9 @@ func _zeile_gehoert(zeile: String) -> bool:
 	return false
 
 
-func _figuren_anwenden(raum: CQRaum) -> void:
+## betreten: beim Betreten und Laden kommt jede Figur auf ihren Platz laut Raumplan, auch wenn sie noch einen
+## aus einem anderen Raum trägt (Review 23.12., R6-W4-106, 207); mitten im Raum nur, wer neu dazukommt.
+func _figuren_anwenden(raum: CQRaum, betreten := false) -> void:
 	var rid := raum.raum_id()
 	var im_sitcom := Zustand.ist("W4_KOMMISSAR_IN_SITCOM")
 	var plan := {
@@ -629,20 +684,17 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		"SuperSiegfried":
 		(  # flieht bei KELL_GST_0290
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"Fledermann":
 		(
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"WonderWilma":
 		(
 			(rid == "kapitolis" and not _g("R10"))
-			or rid == "fondue_fabrik"
-			or (rid == "werbespot_set" and _g("R10"))
+			or (rid in ["fondue_fabrik", "werbespot_set"] and _g("R10"))
 		),
 		"DrWerbepause": rid == "werbespot_set" and not _g("R11c"),
 		# vor der Ankunftsszene noch im Rauschen: ploppt bei W4_TEST_FLI_0060 heraus (_flimmer_ploppt, W4-B02);
@@ -664,8 +716,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 		if not Bauplan.figur(sn).get("raeume", []).has(rid) and not raum.has_character(sn):
 			continue
 		var pos := Vector2.INF
-		if plan[sn] and not raum.has_character(sn) and raum.has_marker(sn):
-			pos = raum.get_marker_position(sn)
+		if plan[sn] and (betreten or not raum.has_character(sn)):
+			pos = raum.layout_platz(sn)
 		Spiel.figur_hier(sn, plan[sn], pos)
 	# Props, die erst ein Rätsel freigibt (gesammelte blendet CQRaum schon aus)
 	var props := {
@@ -683,6 +735,8 @@ func _figuren_anwenden(raum: CQRaum) -> void:
 	if is_instance_valid(geister):
 		geister.visible = not _g("R6")
 	for p in raum.get_props():
+		if p.script_name == "Drehbuch" and p.has_node("Sprite2D"):
+			p.get_node("Sprite2D").hide()  # gemalt ist es unter dem Arm des Erzählers (R6-W4-125)
 		if props.has(p.script_name):
 			# Auch einblenden, wenn das Rätsel mitten im Raum fällt (Taste Stumm nach der Genre-Tür):
 			# sichtbar, solange das Rätsel es freigibt und Max es noch nicht genommen hat
@@ -747,6 +801,11 @@ func _raum_betreten(raum: CQRaum) -> void:
 	_tanz_fehler = 0
 	_bildvarianten(rid)
 	_comic_look(GENRE.get(rid, "") == "comic")
+	if rid == "rauschen":  # sonst bleibt das letzte Bild von „ploppen_weg“ stehen (R6-W4-120)
+		var f = C.get_character("Flimmer")
+		if f is CQFigur and f.is_inside_tree():
+			f.geste_ende()
+			f._play_idle()
 	if rid != "rauschen" and not Zustand.ist("W4_PIXEL_IM_RAUSCHEN"):
 		Zustand.setze_wert("W4_MAX_RAUM", rid)
 	# Genre-Logik: Max' Gegenstände nehmen das Genre des Senders an
@@ -820,24 +879,34 @@ func _genre_anwenden(genre: String) -> Array:
 func ansehen_inventar_fondue_kaese(_obj, _x) -> bool:
 	match _zustand_gegenstand("fondue_kaese"):
 		"leuchtend":
-			await _sag("W4_FRIE_PIX_0400")
+			await _sag(
+				"W4_FRIE_PIX_0405" if _zaehle("W4_KAESE_LEUCHTET") > 1 else "W4_FRIE_PIX_0400"
+			)
 		"Wunderkäse":
-			await _sag("W4_KAPI_MAX_0630")
+			await _sag("W4_KAPI_MAX_0635" if _zaehle("W4_KAESE_WUNDER") > 1 else "W4_KAPI_MAX_0630")
 		_:
 			if GENRE.get(_raum_id(), "") != "comic":
 				return false
-			await _sag("W4_KAPI_MAX_0640")
+			await _sag("W4_KAPI_MAX_0645" if _zaehle("W4_KAESE_COMIC") > 1 else "W4_KAPI_MAX_0640")
 	return true
 
 
 func ansehen_inventar_bananenschale(_obj, _x) -> bool:
 	match _zustand_gegenstand("bananenschale"):
 		"faulig":
-			await _sag("W4_FRIE_MAX_0390")
+			# erst weich und dunkel, im Keller ganz schwarz
+			var zeilen := (
+				["W4_KELL_MAX_0400", "W4_KELL_MAX_0405"]
+				if _raum_id() == "spukhaus_keller"
+				else ["W4_FRIE_MAX_0390", "W4_FRIE_MAX_0395"]
+			)
+			await _sag(zeilen[1 if _zaehle("W4_BANANE_" + _raum_id()) > 1 else 0])
 		"Stinkbombe":
-			await _sag("W4_KAPI_MAX_0620")
+			await _sag("W4_KAPI_MAX_0625" if _zaehle("W4_BANANE_BOMBE") > 1 else "W4_KAPI_MAX_0620")
 		_:
-			return false
+			if GENRE.get(_raum_id(), "") != "comic":
+				return false
+			await _sag("W4_KAPI_MAX_0615" if _zaehle("W4_BANANE_COMIC") > 1 else "W4_KAPI_MAX_0610")
 	return true
 
 
@@ -873,6 +942,7 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 	if sitzt:
 		c.position = ZAPP_SOFA
 		c.update_scale()
+		c.walk_to_point = c.to_local(ZAPP_GESPRAECH)
 		# Fable-Review R6-AN-305: eigene Redefolge im Sitzen (Mundstufen aus talk), sonst stand ein einziges Bild
 		c.talk_animation = "sitzen_reden" if c.hat_animation("sitzen_reden") else "sitzen"
 		if mit_geste:
@@ -882,6 +952,7 @@ func _zappmann_sitzt(sitzt: bool, mit_geste := false) -> void:
 			c._play_idle()
 	else:
 		c.talk_animation = "talk"
+		c.walk_to_point = Vector2.ZERO
 		if mit_geste:
 			await c.geste("aufstehen", true, "idle")
 		else:
@@ -996,20 +1067,36 @@ func nach_uebergang_testbild(_raum, _x) -> bool:
 				"W4_TEST_MAX_0070",
 				"W4_TEST_FLI_0075",
 				"W4_TEST_FLI_0080",
-				"W4_TEST_PIX_0090",
-				"W4_TEST_MAX_0092",
-				"W4_TEST_FLI_0094",
-				"W4_TEST_MAX_0096",
-				"W4_TEST_FLI_0098",
-				"W4_TEST_FLI_0100",
-				"W4_TEST_MAX_0110",
-				"W4_TEST_FLI_0120",
-				"W4_TEST_MAX_0130",
-				"W4_TEST_PIX_0140"
+				"W4_TEST_PIX_0090"
 			]
 		)
 		return true
 	return false
+
+
+## Flimmers Auftrag: Er lief bis zum 24.12. gleich mit der Ankunft (2 Minuten 45 ohne Eingabe, R6-W4-130). Jetzt fragt
+## der Spieler Flimmer; wer gleich an die Balken geht, hört ihn davor. Wer die Ankunft überspringt, verpasst ihn nicht.
+func _flimmer_auftrag() -> bool:
+	if _g("R1") or not Zustand.ist("W4_ANKUNFT") or not _einmal("W4_FLIMMER_AUFTRAG"):
+		return false
+	await _szene(
+		[
+			"W4_TEST_MAX_0092",
+			"W4_TEST_FLI_0094",
+			"W4_TEST_MAX_0096",
+			"W4_TEST_FLI_0098",
+			"W4_TEST_FLI_0100",
+			"W4_TEST_MAX_0110",
+			"W4_TEST_FLI_0120",
+			"W4_TEST_MAX_0130",
+			"W4_TEST_PIX_0140"
+		]
+	)
+	return true
+
+
+func benutzen_flimmer(_obj, _x) -> bool:
+	return _raum_id() == "testbild" and await _flimmer_auftrag()
 
 
 ## W4-B02: Flimmer ploppt aus dem Rauschen am rechten Bildrand (Marke „Flimmer“ im Testbild) und bleibt da.
@@ -1077,8 +1164,7 @@ func _ankunft_pixel_springt() -> void:
 
 func nach_uebergang_gluecksrad(_raum, _x) -> bool:
 	if _g("R1") and not _g("R2"):
-		await _quiz_r2()
-		return true
+		return await _quiz_begruessung()
 	return false
 
 
@@ -1338,6 +1424,20 @@ func benutzen_kriechweg(obj, x) -> bool:
 	return await pixel_kriechweg(obj, x)
 
 
+## Das zweite leuchtende Tor rechts führt in dieselben Sender (R6-W4-122).
+func benutzen_kriechweg_rechts(obj, x) -> bool:
+	return await pixel_kriechweg(obj, x)
+
+
+func pixel_kriechweg_rechts(obj, x) -> bool:
+	return await pixel_kriechweg(obj, x)
+
+
+func ansehen_kriechweg_rechts(_obj, _x) -> bool:
+	await _sag("W4_RAU_PIX_0335" if _zaehle("W4_ANSEHEN_TOR_RECHTS") > 1 else "W4_RAU_PIX_0330")
+	return true
+
+
 func pixel_kriechweg(_obj, _x) -> bool:
 	var ziele := SPAEHEN.keys().filter(func(k): return _g(KANAL_FREI[k]) or k == "friedhof")
 	var texte: Array = ziele.map(func(k): return "UI_RAUM_" + k.to_upper())
@@ -1494,6 +1594,8 @@ func _taste(t: String, oid: String) -> bool:
 			if rid != "zappmanns_studio":
 				await _sag("W4_FERN_MAX_0140")
 				return true
+	if t == "taste_untertitel" and oid == "pixel":
+		return await kombi_taste_untertitel_pixel()
 	if t == "taste_pause" and oid.is_empty() and rid == "spukhaus_halle":
 		if not _g("R7"):
 			await _sag("W4_HALL_MAX_0540")
@@ -1508,12 +1610,21 @@ func _taste(t: String, oid: String) -> bool:
 	):
 		await _sag("W4_TAST_MAX_0210")
 		return true
+	if rid == "spukhaus_keller" and oid.is_empty() and t != "taste_stumm" and _g("R6"):
+		return false  # Geister weg, Tür offen: die Kellerzeilen passen nicht mehr (R6-W4-223)
 	if oid.is_empty() and TASTE_RAUM.get(t, {}).has(rid):
 		await _sag(TASTE_RAUM[t][rid])
 		return true
 	if TASTE_FIGUR.get(t, {}).has(oid):
 		await _sag(TASTE_FIGUR[t][oid])
 		return true
+	return false
+
+
+## Gegenstand auf Pixel im Raum gezogen: dasselbe wie auf sein Feld in der Leiste (R6-W4-210)
+func gegenstand_pixel(_obj, iid) -> bool:
+	if iid == "bettlaken":
+		return await kombi_bettlaken_pixel()
 	return false
 
 
@@ -1536,7 +1647,7 @@ func benutzen_balken(_obj, _x) -> bool:
 	if _g("R1"):
 		await _sag("W4_TEST_PIX_0380")
 		return true
-	return false
+	return await _flimmer_auftrag()
 
 
 ## Pixel (als Figur oder auf die Balken gezogen) sortiert in Graustufen von hell nach dunkel.
@@ -1544,14 +1655,19 @@ func pixel_balken(_obj, _x) -> bool:
 	if _g("R1"):
 		await _sag("W4_TEST_PIX_0380")
 		return true
+	await _flimmer_auftrag()
 	await _sag("W4_TEST_PIX_0290")
 	# Minispiel (Review 21.11., R5-W4-08 c): Pixel tauscht die Balken in Graustufen von Hand
 	var feld := Spiel.minispiel_oeffnen(BALKEN_FELD)
 	feld.zeigen(CQTestbildBalken.new())
 	var ergebnis: String = await feld.runde()
-	Spiel.minispiel_schliessen()
-	if ergebnis == "falsch":
+	while ergebnis == "falsch":
 		await _sag("W4_TEST_PIX_0300")
+		if feld.automatik():
+			break
+		# Offen bleiben: Vorher ging das Fenster zu und die ganze Anordnung war weg (R6-W4-124)
+		ergebnis = await feld.runde()
+	Spiel.minispiel_schliessen()
 	if ergebnis != "fertig":
 		return true
 	await _szene(
@@ -1582,21 +1698,46 @@ func _fragen(fragen: Array, bonus := false) -> void:
 		var fehler := 0
 		while true:
 			await _sag(f[0])
-			var antworten := ANTWORTEN.duplicate()
+			var karte := _quizkarte(f[0])
+			var antworten: Array = karte.antworten
 			if bonus:
 				antworten.append("W4_BONU_MAX_0150")  # kurz wegschalten und nachsehen
-			var wahl := await Spiel.auswahl(antworten)
+			var wahl := await Spiel.auswahl(antworten, karte.frage)
 			if bonus and wahl == 3:
 				await _bonus_pause()
 				continue
 			if wahl == f[1]:
 				await _szene(f[2])
 				break
+			# Gerds Antworten stehen in der Reihenfolge der falschen Buchstaben. Vorher zählte der Abstand zur
+			# richtigen Antwort, und in der Bonusrunde kam die Zeile zur anderen Antwort (R6-W4-116).
 			var falsch: Array = f[3]
-			await _sag(falsch[0] if wahl == (f[1] + 1) % 3 else falsch[1])
+			await _sag(falsch[0] if wahl == (1 if f[1] == 0 else 0) else falsch[1])
 			fehler += 1
 			if fragen == QUIZ and fehler == 1 and f == QUIZ[0]:
 				await _sag("W4_GLUE_MAX_0100")
+
+
+## Frage und Antworten aus Gerds Zeile, damit beide in der Auswahl stehen bleiben („Antwort A“ bis „C“ ohne
+## Text zwang zum Merken oder Neuladen; Review 23.12., R6-W4-110). Passt der Aufbau nicht, gilt die alte Liste.
+func _quizkarte(zeile: String) -> Dictionary:
+	var teile: Array = []
+	for b in Spiel.blasen(zeile):
+		teile.append(tr(b))
+	var text := " ".join(teile)
+	var a := text.find("A: ")
+	var b := text.find(" B: ", a)
+	var c := text.find(" C: ", b)
+	if a < 0 or b < 0 or c < 0:
+		return {frage = "", antworten = ANTWORTEN.duplicate()}
+	var frage := text.left(a).strip_edges()
+	return {
+		frage = frage.substr(frage.rfind("! ") + 2) if "! " in frage else frage,
+		antworten =
+		[text.substr(a, b - a), text.substr(b, c - b), text.substr(c)].map(
+			func(t): return t.strip_edges().trim_suffix(".")
+		)
+	}
 
 
 ## Max schaltet mitten in der Bonusrunde weg: Gerd wirbt für sich selbst, bis Max zurück ist.
@@ -1688,19 +1829,26 @@ func _rad_drehen(raum: Node, verzug := 0.0) -> void:
 	zeiger.queue_free()
 
 
-func _quiz_r2() -> void:
+## Gerds Begrüßung beim Ankommen; das Quiz beginnt, wenn Max ihn anspricht (R6-W4-130: vorher liefen Testbild-Ende
+## und Begrüßung knapp drei Minuten ohne Eingabe durch).
+func _quiz_begruessung() -> bool:
+	if not _einmal("W4_GERD_BEGRUESST"):
+		return false
 	await _szene(
 		[
 			"W4_GLUE_GER_0010",
 			"W4_GLUE_MAX_0020",
 			"W4_GLUE_GER_0030",
 			"W4_GLUE_MAX_0040",
-			"W4_GLUE_GER_0045",
-			_gerd_ans_rad.bind(true),
-			"W4_GLUE_GER_0050",
-			_gerd_ans_rad.bind(false)
+			"W4_GLUE_GER_0045"
 		]
 	)
+	return true
+
+
+func _quiz_r2() -> void:
+	await _quiz_begruessung()
+	await _szene([_gerd_ans_rad.bind(true), "W4_GLUE_GER_0050", _gerd_ans_rad.bind(false)])
 	await _fragen(QUIZ)
 	await _szene(
 		[
@@ -1768,6 +1916,31 @@ func option_kommissar_0050() -> bool:
 	return false
 
 
+## Fragen, die sich mit dem Rätsel erledigt haben (R6-W4-121, 223). null: Bedingung aus dem Skript.
+func sichtbar_sitcom_vater_0390() -> Variant:
+	return false if _g("R3") else null
+
+
+func sichtbar_sitcom_vater_0410() -> Variant:
+	return false if _g("R3") else null
+
+
+func sichtbar_empfangsdame_0070() -> Variant:
+	return false if _g("R12") else null
+
+
+func sichtbar_wonder_wilma_0440() -> Variant:
+	return false if _g("R10") else null
+
+
+func sichtbar_wonder_wilma_0460() -> Variant:
+	return false if _g("R11c") else null
+
+
+func sichtbar_fledermann_0300() -> Variant:
+	return false if _raum_id() != "kapitolis" else null  # am Boden hängt er nicht
+
+
 func sichtbar_gerd_glueck_0330() -> bool:
 	return not _g("R4") and Zustand.ist("W4_AUSSAGE_GEIER")
 
@@ -1792,11 +1965,65 @@ func option_gerd_glueck_0330() -> bool:
 	return false
 
 
-## Bonusrunde (R9): nur mit R3, R4 und R11a; dann drei Fragen über die anderen Sender.
+## Was Gerd für die Bonusrunde (R9) verlangt: Sitcom, Savanne und den Werbespot.
+func _bonusrunde_bereit() -> bool:
+	return _g("R3") and _g("R4") and _g("R11a") and _hat("programmzeitschrift")
+
+
+## Die Option erscheint erst, wenn die Runde wirklich beginnen kann. Vorher war sie da, wurde abgewiesen und
+## galt danach als gewählt: Sie kam nie wieder, und R9 blieb unlösbar (Review 23.12., R6-W4-101).
+func sichtbar_gerd_glueck_0010() -> bool:
+	return _bonusrunde_bereit() and not _g("R9")
+
+
+## Alte Stände, in denen die Option schon abgewiesen wurde: wieder als neu führen.
+func _bonusrunde_freigeben() -> void:
+	if _g("R9"):
+		return
+	var gespraech: PopochiuDialog = D.get_instance("GerdGlueck")
+	if gespraech == null:
+		return
+	gespraech.build_options()
+	for opt in gespraech.options:
+		if opt.id == "0010":
+			opt.used = false
+
+
+## Gerds Abweisung hört, wer sich vor der Zeit ans Pult stellt.
+func benutzen_moderationspult(_obj, _x) -> bool:
+	if Spiel.ist_pixel() or _raum_id() != "gluecksrad":
+		return false
+	if not _g("R2") or _g("R9") or _bonusrunde_bereit():
+		return false
+	await _szene(["W4_BONU_GER_0260", "W4_BONU_MAX_0270"])
+	return true
+
+
+## Quiz (R2) nachholen: Stände aus dem laufenden Quiz standen ohne Frage im Studio (R6-W4-114)
+func benutzen_gerd_glueck(_obj, _x) -> bool:
+	if Spiel.ist_pixel() or not _g("R1") or _g("R2"):
+		return false
+	await _quiz_r2()
+	return true
+
+
+## Mitten im Kampf bleibt der Aufzug zu (R6-W4-229). Hinausgehen muss hier niemand: Ohne Archivband und Adapter
+## kommt Max gar nicht erst herauf; fehlt einem alten Stand doch etwas, bleibt die Tür offen.
+func ausgang_ausgang_empfang(_obj, _x) -> bool:
+	if (
+		_raum_id() != "zappmanns_studio"
+		or int(Zustand.wert("W4_KAMPF", 0)) <= 0
+		or _g("R13")
+		or not _hat("archivband")
+		or not _hat("splitscreen_adapter")
+	):
+		return false
+	await _sag("W4_STUD_MAX_0670")
+	return true
+
+
+## Bonusrunde (R9): drei Fragen über die anderen Sender.
 func option_gerd_glueck_0010() -> bool:
-	if not (_g("R3") and _g("R4") and _g("R11a") and _hat("programmzeitschrift")):
-		await _szene(["W4_BONU_GER_0260", "W4_BONU_MAX_0270"])
-		return true
 	await _szene(["W4_BONU_GER_0020", "W4_BONU_MAX_0030"])
 	await _fragen(BONUS, true)
 	await _szene(
@@ -1828,11 +2055,11 @@ func _besuch_r3() -> void:
 	Zustand.setze("W4_KOMMISSAR_IN_SITCOM")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
-	# Er kommt zur Küche herein (PC-Liste Zeile 20): vom rechten Bildrand an seinen Platz
+	# Er kommt zur Küche herein (PC-Liste Zeile 20): vom linken Bildrand an seinen Platz, nicht durch Max
 	var k = C.get_character("Kommissar")
 	if k is CQFigur and k.is_inside_tree():
 		var platz: Vector2 = k.position
-		k.hinstellen(Vector2(platz.x + 220.0, platz.y))
+		k.hinstellen(Vector2(platz.x - 230.0, platz.y))
 		await k.laufen_zu(platz, 90.0)
 	await _szene(
 		[
@@ -1857,6 +2084,7 @@ func _besuch_r3() -> void:
 	)
 	await _geben("taste_pause")
 	Zustand.loese("R3")
+	_dose_zerspringt()  # nach Esc fehlt der Schritt aus der Szene (R6-W4-117)
 
 
 ## Die Mutter bestätigt das Fondue (R4a). Gelöst ist der Schritt, sobald Max auch die
@@ -1980,6 +2208,7 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 			"W4_VERH_KOM_0390",
 			"W4_VERH_HYA_0400",
 			"W4_VERH_ERZ_0405",
+			_zur_hyaene_schwenken,
 			_hyaene_abgang,
 			"W4_VERH_KOM_0410",
 			_geben.bind("taste_rueckspulen"),
@@ -1991,6 +2220,14 @@ func gegenstand_hyaene(_obj, iid) -> bool:
 	Zustand.loese("R4")
 	_bildvarianten(_raum_id())
 	return true
+
+
+## Der Erzähler hat gerade rechts gesprochen: Die Kamera geht zurück zur Hyäne, sonst spielt die Abführung außerhalb
+## des Bildes (R6-W4-108).
+func _zur_hyaene_schwenken() -> void:
+	var h = C.get_character("Hyaene")
+	if h is CQFigur and h.is_inside_tree():
+		await Spiel.kamera_zu(h.global_position.x)
 
 
 ## Löwe mit Krone auf dem unteren Felsvorsprung (Wunsch Sebastian, 22.12.): Fußpunkt der Figur. loewe_krone
@@ -2233,7 +2470,11 @@ func _hyaene_abgang() -> void:
 	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
 	Spiel.figur_hier("Hyaene", false)
 	if k_platz != Vector2.ZERO:
-		await k.laufen_zu(k_platz, 90.0)
+		# Zu Max statt an seinen Platz 500 Pixel weiter: Er übergibt ihm gleich die Taste (R6-W4-108). Beim nächsten
+		# Betreten steht er wieder am Absperrband.
+		var ziel := Vector2(C.Max.position.x + 64.0, C.Max.position.y)
+		await k.laufen_zu(ziel if C.Max.is_inside_tree() else k_platz, 90.0)
+		k.schauen_zu(C.Max.position.x)
 
 
 func gegenstand_geier(_obj, iid) -> bool:
@@ -2372,9 +2613,18 @@ func _genre_tuer() -> void:
 	await _szene(["W4_KELL_NAR_0220", "W4_KELL_MAX_0230"])
 	if is_instance_valid(bild):
 		G.block()  # Leiste zu
-		bild.wartet = true
-		await bild.geschoben
+		var art: String = await bild.zug()
+		while art == "pfote":
+			for z in Hinweise.naechste_zeilen("R6"):
+				await _sag(z)
+			G.block()
+			art = await bild.zug()
 		G.unblock()
+		if art == "zurueck":
+			bild.queue_free()
+			Spiel.hud.visible = true
+			Spiel.in_szene -= 1
+			return
 	await _szene(["W4_KELL_SOH_0240", "W4_KELL_SMU_0250", "W4_KELL_MAX_0260"])
 	if is_instance_valid(bild):
 		bild.queue_free()
@@ -2389,7 +2639,8 @@ func _genre_tuer() -> void:
 			"W4_KELL_MAX_0300",
 			"W4_KELL_VAT_0310",
 			"W4_KELL_MAX_0320",
-			"W4_KELL_VAT_0330"
+			"W4_KELL_VAT_0330",
+			"W4_KELL_NAR_0430"
 		]
 	)
 	Spiel.in_szene -= 1
@@ -2651,6 +2902,15 @@ func kombi_bettlaken_pixel() -> bool:
 	return true
 
 
+## Klick auf den Topf nimmt den Käse daneben, solange er noch dort liegt (R6-W4-107).
+func benutzen_fondue_topf(_obj, _x) -> bool:
+	var kaese = R.current.get_prop("FondueKaese") if is_instance_valid(R.current) else null
+	if not is_instance_valid(kaese) or not kaese.visible:
+		return false
+	await kaese._on_click()
+	return true
+
+
 func ansehen_normaler_kaese_in_der_fabrik(_obj, _x) -> bool:
 	await _sag("W4_FABR_PIX_0385" if _zaehle("W4_ANSEHEN_KAESE_FABRIK") > 1 else "W4_FABR_PIX_0380")
 	return true
@@ -2673,9 +2933,10 @@ func _max_pose(bild: String) -> void:
 ## Bottich (R10c).
 func _einzelbilder() -> void:
 	await _sag("W4_FABR_MAX_0140")
-	var wahl := await Spiel.auswahl(
-		["UI_OBJ_EINZELBILD_1", "UI_OBJ_EINZELBILD_2", "UI_OBJ_EINZELBILD_3", "UI_OBJ_EINZELBILD_4"]
-	)
+	var feld := Spiel.minispiel_oeffnen(EINZELBILD_FELD)
+	feld.zeigen()
+	var wahl: int = await feld.wahl()
+	Spiel.minispiel_schliessen()
 	if EINZELBILD_FALSCH.has(wahl):
 		var f: Array = EINZELBILD_FALSCH[wahl]
 		await _szene(
@@ -2916,6 +3177,24 @@ func benutzen_comic_panels(obj, x) -> bool:
 	return await ansehen_comic_panels(obj, x)
 
 
+## Die vier Einzelflächen decken „Comic-Panels“ fast ganz zu: Ein Linksklick auf jedes Panel öffnet den
+## Sortierbildschirm, Ansehen bleibt die Einzelzeile (Review 23.12., R6-W4-208).
+func benutzen_panel_schurke_lacht(obj, x) -> bool:
+	return await ansehen_comic_panels(obj, x)
+
+
+func benutzen_panel_held_springt(obj, x) -> bool:
+	return await ansehen_comic_panels(obj, x)
+
+
+func benutzen_panel_explosion(obj, x) -> bool:
+	return await ansehen_comic_panels(obj, x)
+
+
+func benutzen_panel_schurke_im_kaese(obj, x) -> bool:
+	return await ansehen_comic_panels(obj, x)
+
+
 #endregion
 
 
@@ -2950,6 +3229,9 @@ func benutzen_archivband(_obj, _x) -> bool:
 
 
 func ansehen_band_in_der_presse(_obj, _x) -> bool:
+	if _hat("archivband") or _g("R13"):
+		await Spiel.ersatz("", true)  # das Band steckt nicht mehr drin (R6-W4-223)
+		return true
 	var zweites := _zaehle("W4_ANSEHEN_BAND") > 1
 	if _band_bekannt():
 		await _sag("W4_ARCH_MAX_0075" if zweites else "W4_ARCH_MAX_0070")
@@ -3130,8 +3412,6 @@ func _kampf(t: String) -> void:
 		"taste_stumm":
 			if schritt < 2:
 				await _sag("W4_STUD_MAX_0520")
-			elif schritt == 2:
-				await _sag("W4_STUD_MAX_0570")
 			elif schritt == 3:
 				await _szene(["W4_STUD_MAX_0270", "W4_STUD_NAR_0280", "W4_STUD_MAX_0290"])
 				Zustand.setze("W4_APPLAUS_AUS")  # Hintergrund: Applaus-Schild aus
@@ -3145,13 +3425,17 @@ func _kampf(t: String) -> void:
 				)
 				Zustand.setze("W4_QUOTE_ROT")  # Hintergrund: Quote eingebrochen
 				Zustand.setze_wert("W4_KAMPF", 5)
-			else:
+			elif schritt < 2:
 				await _sag("W4_STUD_MAX_0530")
+			else:
+				await Spiel.ersatz()  # „Ich muss ihn erst anhalten“ passt nach der Pause nicht mehr
 		"taste_sendersuchlauf":
 			if schritt == 5:
 				await _sieg()
-			else:
+			elif schritt < 4:
 				await _sag("W4_STUD_MAX_0540")
+			else:
+				await Spiel.ersatz()  # der Ton ist schon aus
 
 
 ## W4-R14: Bild-in-Bild mit dem Archivband (W4_STUD_NAR_0230 bis 0260). Rechts oben läuft Zappmanns erste
@@ -3319,6 +3603,9 @@ func ansehen_inventar_drehbuch(_obj, _x) -> bool:
 		return true
 	if GENRE.get(rid, "") == "comic":
 		await _sag("W4_VERH_MAX_0275" if _zaehle("W4_DREHBUCH_COMIC") > 1 else "W4_VERH_MAX_0270")
+		return true
+	if rid == "zappmanns_studio":
+		await _sag("W4_STUD_MAX_0695" if _zaehle("W4_DREHBUCH_STUDIO") > 1 else "W4_STUD_MAX_0690")
 		return true
 	return false
 

@@ -8,7 +8,12 @@ extends CanvasLayer
 ## Die Tür ist kein eigenes Bild: Sie ist der Unterschied zwischen der Küche mit und ohne Tür, so passt
 ## sie immer zu den Raumbildern. Ebene 9 wie die Reisetasche: unter den Sprechblasen (Popochiu, 10).
 
-signal geschoben
+## „geschoben“, „zurueck“ (Knopf oder Esc) oder „pfote“. Vorher kam man nur durch Lösen heraus: kein Esc,
+## kein Pausemenü, keine Hilfe (Review 23.12., R6-W4-201).
+signal antwort(art: String)
+
+const STIL := preload("res://oberflaeche/menue_stil.gd")
+const PFOTE := "res://grafik/platzhalter/ui_pfote.png"
 
 const KUECHE := "res://grafik/hintergruende/w4_bg_sitcom_kueche_v01.png"
 const KUECHE_OHNE := "res://grafik/hintergruende/w4_bg_sitcom_kueche_tuer_weg_v01.png"
@@ -22,6 +27,8 @@ const ZIEL_MASSSTAB := 1.0
 const RAND := Color(1, 1, 1)
 
 var _tuer: Sprite2D
+var _leiste: Panel
+var _pfote: TextureButton
 var _tuer_start := Vector2.ZERO
 var _greif_versatz := Vector2.ZERO
 var _zieht := false
@@ -54,6 +61,56 @@ func _ready() -> void:
 	_tuer.position = Vector2(r.position) - Vector2(KUECHE_AB, 0)
 	_tuer_start = _tuer.position
 	add_child(_tuer)
+	_bedienung()
+
+
+func _bedienung() -> void:
+	_leiste = STIL.panel(Vector2(0, 332), Vector2(640, 28))
+	_leiste.add_theme_stylebox_override("panel", STIL.flaeche(STIL.DUNKEL, STIL.DUNKEL, 0))
+	_leiste.visible = false
+	add_child(_leiste)
+	var hilfe := STIL.label(tr("UI_GENRE_TUER_HILFE"), 8)
+	hilfe.position = Vector2(12, 7)
+	hilfe.size = Vector2(500, 16)
+	_leiste.add_child(hilfe)
+	var ab := STIL.knopf(tr("UI_MENUE_ZURUECK"), 9)
+	ab.focus_mode = Control.FOCUS_NONE
+	ab.position = Vector2(530, 1)
+	ab.size = Vector2(100, 25)
+	ab.pressed.connect(_melden.bind("zurueck"))
+	_leiste.add_child(ab)
+	_pfote = TextureButton.new()
+	if ResourceLoader.exists(PFOTE):
+		_pfote.texture_normal = load(PFOTE)
+	_pfote.position = Vector2(588, 4)
+	_pfote.focus_mode = Control.FOCUS_NONE
+	_pfote.tooltip_text = tr("UI_PFOTE")
+	_pfote.visible = false
+	_pfote.pressed.connect(_melden.bind("pfote"))
+	add_child(_pfote)
+
+
+## Der Spieler ist am Zug: Knöpfe zeigen und auf „geschoben“, „zurueck“ oder „pfote“ warten.
+func zug() -> String:
+	wartet = true
+	_leiste.visible = true
+	_pfote.visible = true
+	var art: String = await antwort
+	wartet = false
+	_leiste.visible = false
+	_pfote.visible = false
+	return art
+
+
+func _melden(art: String) -> void:
+	if wartet and not _fertig and not _zieht:
+		antwort.emit(art)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if wartet and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_melden("zurueck")
 
 
 func _process(_delta: float) -> void:
@@ -176,7 +233,7 @@ func _schieben() -> void:
 	)
 	t.tween_property(_tuer, "scale", Vector2(ZIEL_MASSSTAB, ZIEL_MASSSTAB), 0.45)
 	await t.finished
-	geschoben.emit()
+	antwort.emit("geschoben")
 
 
 ## Für Tests und den Testmodus: wie ein gelungener Zug.

@@ -2,7 +2,7 @@ extends Node
 ## Autoload „Spielstand“: Speicherplätze nach 05-spielsysteme.md, Speichern.
 ##
 ## | Art             | Wann                                  | Plätze                        |
-## | Autospeicher    | jeder Raumwechsel, Anfang/Ende Welt   | 3, der älteste wird ersetzt   |
+## | Autospeicher    | jeder Raumwechsel, gelöstes Rätsel    | 3, der älteste wird ersetzt   |
 ## | Schnellspeicher | F6, Laden mit F9                      | 1                             |
 ## | Manuell         | Pausemenü                             | 12                            |
 ##
@@ -26,6 +26,7 @@ const VORSCHAU_GROESSE := Vector2i(128, 72)
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_einhaengen.call_deferred()
+	Zustand.geaendert.connect(_nach_raetsel)
 
 
 ## Popochius Speicherobjekt ersetzen, damit E.save_game()/E.load_game() unsere Plätze nutzen.
@@ -64,6 +65,7 @@ func beschaeftigt() -> bool:
 		not E.in_room
 		or E.playing_queue
 		or Spiel.in_szene > 0
+		or Spiel.ablauf_offen()
 		or is_instance_valid(D.current_dialog)
 		or not is_instance_valid(R.current)
 	)
@@ -75,7 +77,8 @@ func speichern(slot: int, beschreibung := "") -> bool:
 			for a: int in CQSaveLoad.AUTO:
 				_ausstehend.erase(a)
 		_ausstehend[slot] = beschreibung
-		Spiel.melden("UI_SPEICHERN_GLEICH")
+		if not slot in CQSaveLoad.AUTO:
+			Spiel.melden("UI_SPEICHERN_GLEICH")
 		return false
 	return _speichern_jetzt(slot, beschreibung)
 
@@ -92,7 +95,10 @@ func _speichern_jetzt(slot: int, beschreibung := "") -> bool:
 	var ok := saveload.save_game(slot, beschreibung)
 	if ok:
 		_vorschau_schreiben(slot)
-		Klang.geraeusch("speichern")
+		if _still and slot in CQSaveLoad.AUTO:
+			_still = false
+		else:
+			Klang.geraeusch("speichern")
 		E.game_saved.emit()
 		gespeichert.emit(slot)
 		if slot == CQSaveLoad.SCHNELL or slot <= CQSaveLoad.MANUELL_ANZAHL:
@@ -100,8 +106,48 @@ func _speichern_jetzt(slot: int, beschreibung := "") -> bool:
 	return ok
 
 
-## Autospeicher: der älteste der drei Plätze wird ersetzt.
-func autospeichern() -> void:
+## Kurz aufeinander folgende Autospeicher (Raumwechsel, gleich darauf ein Rätsel) teilen sich einen Platz,
+## damit die drei Plätze nicht alle dieselbe Minute zeigen.
+const AUTO_BUENDELN := 60.0
+var _auto_slot := -1
+var _auto_seit := -INF
+## Nächstes Speichern ohne Geräusch (Autospeicher nach einem Rätsel: kein Jingle beim Lösen)
+var _still := false
+
+
+## Nach jedem gelösten Rätselschritt speichern, sobald nichts mehr läuft (Review 23.12., R6-W4-102: ganz
+## Welt 4 blieb ohne Autospeicher).
+func _nach_raetsel(name: String) -> void:
+	if Spiel.testmodus or laedt or not name.ends_with("_GELOEST") or not Zustand.ist(name):
+		return
+	if not is_instance_valid(R.current):
+		return
+	_still = true
+	autospeichern.call_deferred()
+
+
+## Autospeicher: der älteste der drei Plätze wird ersetzt. sofort: ohne auf das Ende der laufenden Szene zu
+## warten (Abspann, danach startet das Spiel neu).
+func autospeichern(sofort := false) -> void:
+	var slot := _auto_platz()
+	if sofort:
+		for a: int in CQSaveLoad.AUTO:
+			_ausstehend.erase(a)
+		_speichern_jetzt(slot)
+	else:
+		speichern(slot)
+
+
+func _auto_platz() -> int:
+	var jetzt := Time.get_unix_time_from_system()
+	if _auto_slot in CQSaveLoad.AUTO and jetzt - _auto_seit < AUTO_BUENDELN:
+		return _auto_slot
+	_auto_slot = _aeltester_auto_platz()
+	_auto_seit = jetzt
+	return _auto_slot
+
+
+func _aeltester_auto_platz() -> int:
 	var slot: int = CQSaveLoad.AUTO[0]
 	var aeltestes := INF
 	for s in CQSaveLoad.AUTO:
@@ -112,7 +158,7 @@ func autospeichern() -> void:
 		if float(kopf.get("zeitstempel", 0.0)) < aeltestes:
 			aeltestes = float(kopf.get("zeitstempel", 0.0))
 			slot = s
-	speichern(slot)
+	return slot
 
 
 ## Wahr, solange ein Spielstand geladen wird (der Partner folgt dann nicht).

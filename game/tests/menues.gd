@@ -170,7 +170,8 @@ func _hauptmenue(spiel, einst) -> void:
 			and neu[rd + 1] == RenderingServer.get_current_rendering_driver_name()
 			and ad >= 0
 			and neu[ad + 1] == AudioServer.get_driver_name()
-		),
+			and not neu.has("--display-driver")
+		),  # R6-FI-01: „X11“ beendete das Spiel beim Neustart
 		"Neustart zum Hauptmenü behält Grafik- und Audiotreiber (R5-P-07): %s" % [neu]
 	)
 	var sprache_vorher := TranslationServer.get_locale()

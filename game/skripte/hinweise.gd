@@ -168,6 +168,14 @@ func pfote_geklickt() -> void:
 	if not pfote_aktiv():
 		return
 	var schritt := schritt_waehlen()
+	# Fehlt nur noch etwas, das irgendwo liegt, zeigt die Pfote dorthin: {text = Schlüssel, objekt = ID}.
+	# Geschriebener Hinweis ohne Stimme (Review 23.12., R6-W4-203, 222, 214, FI-19)
+	var liegt = Spiel.regel_wert("hinweis_liegt", schritt)
+	if liegt is Dictionary:
+		hinweis_gegeben.emit(schritt, stufe(schritt) if schritt else 0, false, false, "pfote")
+		Spiel.max_zeigt_auf([liegt.get("objekt", "")])
+		Spiel.hud.melden(tr(liegt.text), 5.0)
+		return
 	if schritt.is_empty():
 		# Regel 5: „nichts offen“-Zeile (0010 bzw. 9990), falls der Abschnitt eine hat
 		hinweis_gegeben.emit("", 0, false, false, "pfote")

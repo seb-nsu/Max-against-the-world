@@ -48,11 +48,11 @@ texture = ExtResource("4_i5pw1")
 description = "UI_RAUM_SITCOM_KUECHE"
 
 [node name="FondueKaese" parent="Props" unique_id=125157668 instance=ExtResource("5_f2ans")]
-position = Vector2(675.5, 204)
+position = Vector2(647.5, 209)
 texture = ExtResource("6_lel8a")
 description = "UI_OBJ_FONDUE_KAESE"
 baseline = 6
-walk_to_point = Vector2(4.5, 96)
+walk_to_point = Vector2(-22.5, 91)
 interaction_polygon = PackedVector2Array(-7.5, -6, 7.5, -6, 7.5, 6, -7.5, 6)
 
 [node name="Bananenschale" parent="Props" unique_id=1067218744 instance=ExtResource("7_d3jr1")]
@@ -122,11 +122,11 @@ walk_to_point = Vector2(0, 47)
 interaction_polygon = PackedVector2Array(-20, -40, 20, -40, 20, 40, -20, 40)
 
 [node name="ScherbenDerKeksdose" parent="Hotspots" unique_id=1818516536 instance=ExtResource("17_875fs")]
-position = Vector2(380, 294)
+position = Vector2(645, 294)
 description = "UI_OBJ_SCHERBEN_DER_KEKSDOSE"
-baseline = 18
-walk_to_point = Vector2(0, 12)
-interaction_polygon = PackedVector2Array(-120, -18, 120, -18, 120, 18, -120, 18)
+baseline = 24
+walk_to_point = Vector2(-5, 14)
+interaction_polygon = PackedVector2Array(-120, -24, 120, -24, 120, 24, -120, 24)
 
 [node name="ApplausLeuchtkasten" parent="Hotspots" unique_id=229698258 instance=ExtResource("18_lel8a")]
 position = Vector2(639, 82)

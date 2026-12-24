@@ -118,6 +118,7 @@ func _opa_umhergehen(delta: float) -> void:
 			return (
 				p.distance_to(C.Opa.position) > 30.0
 				and (not is_instance_valid(C.player) or absf(p.x - C.player.position.x) > 70.0)
+				and _platz_frei(p)
 			)
 	)
 	if plaetze.is_empty():
@@ -132,6 +133,14 @@ func _opa_umhergehen(delta: float) -> void:
 		return
 	if is_instance_valid(C.Opa) and is_instance_valid(C.player) and C.Opa.has_method("schauen_zu"):
 		C.Opa.schauen_zu(C.player.global_position.x)
+
+
+## Im Finale stehen Zeldina und Modell 08/15 mit im Raum: Opa stellt sich nicht in sie hinein (R6-FI-13).
+func _platz_frei(p: Vector2) -> bool:
+	for c in get_characters():
+		if c.script_name in ["Zeldina", "Modell0815"] and absf(c.position.x - p.x) < 60.0:
+			return false
+	return true
 
 
 func _on_zustand_geaendert(_name: String) -> void:

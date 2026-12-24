@@ -38,16 +38,18 @@ func _durchlauf() -> void:
 	var Z = _zustand()
 	S.welt_beginnen("welt-4")
 	await _warte_auf_raum("testbild")
-	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0140"), 10.0)
+	await _warte_bis(func(): return _gesagt("W4_TEST_PIX_0090"), 10.0)
 	_pruefe(
-		_gesagt("W4_TEST_MAX_0010") and _gesagt("W4_TEST_PIX_0140"),
-		"Ankunft im Testbild (0010–0140)"
+		_gesagt("W4_TEST_MAX_0010") and not _gesagt("W4_TEST_MAX_0092"),
+		"Ankunft im Testbild (0010–0090), Auftrag erst auf Nachfrage"
 	)
 	_pruefe(Z.ist("W4_WECHSEL_FREI"), "Figurenwechsel frei")
 
 	# R1: Max sieht keine Ordnung, Pixel sortiert von hell nach dunkel
 	await _hotspot("balken").on_click()
 	_pruefe(not Z.geloest("R1"), "Balken als Max: noch nicht gelöst")
+	_pruefe(_gesagt("W4_TEST_PIX_0140"), "Flimmers Auftrag kommt vor den Balken (0092–0140)")
+	await _hotspot("balken").on_click()
 	_pruefe(S.figur_wechseln(false), "Wechsel zu Pixel")
 	S.vorgabe_auswahl = [1]
 	await _hotspot("balken").on_click()
@@ -56,6 +58,9 @@ func _durchlauf() -> void:
 	await _hotspot("balken").on_click()
 	_pruefe(Z.geloest("R1"), "R1 gelöst")
 	await _warte_auf_raum("gluecksrad")
+	await _warte_bis(func(): return _gesagt("W4_GLUE_GER_0045"), 10.0)
+	_pruefe(not _gesagt("W4_GLUE_GER_0050"), "Gerd begrüßt, das Quiz wartet auf Max")
+	await S.regel("benutzen", root.get_node("C").get_character("GerdGlueck"))
 	await _warte_bis(func(): return Z.geloest("R2"), 15.0)
 	_pruefe(
 		_gesagt("W4_GLUE_GER_0090") and _gesagt("W4_GLUE_MAX_0100"),
@@ -126,10 +131,40 @@ func _durchlauf() -> void:
 		S.regel_wert("option_sichtbar", "gerd_glueck", "0330") == true,
 		"Gerd 0330 nach der Aussage zum Geier"
 	)
+	# R6-W4-101: Bonusrunde erst anbieten, wenn sie beginnen kann; ein alter Stand mit verbrauchter
+	# Option bekommt sie beim Laden wieder
+	_pruefe(
+		S.regel_wert("option_sichtbar", "gerd_glueck", "0010") == false, "Bonusrunde noch verborgen"
+	)
+	var gerd: PopochiuDialog = root.get_node("D").get_instance("GerdGlueck")
+	gerd.build_options()
+	gerd.get_option("0010").used = true
+	await S.regel("nach_laden", _raum())
+	_pruefe(not gerd.get_option("0010").used, "alter Stand: Bonusrunde wieder wählbar")
 	# R5-W4-01: ohne bekannten Besuch folgt der Kommissar nicht
 	_pruefe(not Z.ist("W4_BESUCH_BEKANNT"), "Besuch noch unbekannt")
 	await S.regel("nach_option", "sitcom_vater", "0410")
 	_pruefe(Z.ist("W4_BESUCH_BEKANNT"), "Besuch bekannt nach Vater 0410")
+	# R6-W4-110: Frage und Antworttexte stehen in der Auswahl
+	var karte: Dictionary = S.regeln()._quizkarte("W4_BONU_GER_0110")
+	_pruefe(
+		(
+			karte.frage == "Welchen Gegenstand verkauft Dr. Werbepause in seinem Spot?"
+			and karte.antworten[2] == "C: Den Couch-Magnet 3000"
+		),
+		"Quizkarte Bonusfrage 3: %s" % [karte]
+	)
+	# R6-W4-116: Gerds Antwort gehört zum gewählten falschen Buchstaben
+	for f in [[1, 0, "W4_BONU_GER_0060"], [1, 2, "W4_BONU_GER_0070"]]:
+		S.vorgabe_auswahl = [f[1], 1]
+		await S.regeln()._fragen([S.regeln().BONUS[0]], true)
+		_pruefe(_gesagt(f[2]), "Bonusfrage 1, Antwort %d: %s" % [f[1], f[2]])
+	S.vorgabe_auswahl = [0, 2]
+	await S.regeln()._fragen([S.regeln().BONUS[2]], true)
+	_pruefe(
+		_gesagt("W4_BONU_GER_0130") and not _gesagt("W4_BONU_GER_0140"),
+		"Bonusfrage 3, Antwort A: Lichtröhre, nicht Creme"
+	)
 
 
 #region Hilfen #####################################################################################

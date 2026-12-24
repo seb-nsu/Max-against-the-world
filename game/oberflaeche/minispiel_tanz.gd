@@ -59,6 +59,7 @@ var _haufen := 0.0
 ## „Ohne Rhythmus spielen“ gedrückt (Prüffund 395): dieselbe Wirkung wie die Option
 ## „Rhythmus-Minispiel überspringen“, direkt an der Tanzfläche angeboten
 var ohne_rhythmus := false
+var _ohne_knopf: Button
 
 
 func zeigen(t: CQZombieTanz) -> void:
@@ -92,6 +93,7 @@ func zeigen(t: CQZombieTanz) -> void:
 	ohne.focus_mode = Control.FOCUS_NONE  # Leertaste und Enter bleiben fürs Auftreten
 	ohne.pressed.connect(_ohne_rhythmus)
 	_fenster.add_child(ohne)
+	_ohne_knopf = ohne
 	# Bündig mit dem Ende des Taktbalkens statt am Fensterrand (Prüffund 1423)
 	ohne.size = Vector2(ohne.get_combined_minimum_size().x, 16)
 	ohne.position = Vector2(BALKEN.end.x - ohne.size.x, 0)
@@ -175,6 +177,10 @@ func _input(event: InputEvent) -> void:
 	var klick: bool = (
 		event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	)
+	# Der Knopf „Ohne Rhythmus spielen“ bekommt seinen Klick selbst; vorher zählte er als Schritt im
+	# Takt (Review 23.12., R6-W4-105)
+	if klick and _ohne_knopf.get_global_rect().grow(2.0).has_point(event.position):
+		return
 	var taste: bool = event.is_action_pressed("ui_accept") and not event.is_echo()
 	if klick or taste:
 		get_viewport().set_input_as_handled()

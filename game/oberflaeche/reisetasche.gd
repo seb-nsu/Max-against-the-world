@@ -6,6 +6,7 @@ extends CanvasLayer
 
 signal geschlossen
 
+const STIL := preload("res://oberflaeche/menue_stil.gd")
 const THEMA := "res://game/gui/resources/gui_theme.tres"
 const FELD := 53
 const ABSTAND := 56
@@ -18,6 +19,8 @@ const RAND_AKTIV := Color("2ce8f5")
 
 var tasche: CQReisetasche
 var _panel: Panel
+## Rückfrage „Fächer sind noch leer“, solange sie offen ist
+var _frage: Control
 var _name: Label
 var _felder: Array[Control] = []
 ## Feste Reihenfolge der Auslage (R5-W2-53): Gepacktes hinterlässt ein leeres Feld, die übrigen
@@ -177,7 +180,45 @@ func _feld_klick(event: InputEvent, sn: String) -> void:
 
 
 func _fertig() -> void:
-	if tasche.beschaeftigt:
+	if tasche.beschaeftigt or is_instance_valid(_frage):
 		return
+	# Rückfrage bei leeren Wahlfächern (Review 23.12., R6-W4-129): „Fertig gepackt“ ging ohne Nachfrage durch
+	var leer := CQReisetasche.WAHLFAECHER - tasche.wahl.size()
+	if leer > 0 and not tasche.auslage.is_empty():
+		_nachfragen(leer)
+		return
+	_schliessen()
+
+
+func _nachfragen(leer: int) -> void:
+	_frage = Control.new()
+	_frage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_frage)  # fängt Klicks auf die Tasche dahinter ab
+	var p := STIL.panel(Vector2(190, 92), Vector2(260, 76))
+	p.add_theme_stylebox_override("panel", STIL.flaeche(STIL.DUNKEL, STIL.GELB, 2))
+	_frage.add_child(p)
+	var l := STIL.label(tr("UI_TASCHE_LEER_%d" % leer), 10)
+	l.position = Vector2(8, 10)
+	l.size = Vector2(244, 20)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p.add_child(l)
+	var ja := STIL.knopf(tr("UI_TASCHE_LOS"), 9)
+	ja.position = Vector2(16, 42)
+	ja.size = Vector2(108, 24)
+	ja.pressed.connect(_schliessen)
+	p.add_child(ja)
+	var nein := STIL.knopf(tr("UI_TASCHE_WEITER"), 9)
+	nein.position = Vector2(136, 42)
+	nein.size = Vector2(108, 24)
+	nein.pressed.connect(
+		func():
+			_frage.queue_free()
+			_frage = null
+	)
+	p.add_child(nein)
+	nein.grab_focus.call_deferred()
+
+
+func _schliessen() -> void:
 	Spiel.blase_ab_y = 0.0
 	geschlossen.emit()

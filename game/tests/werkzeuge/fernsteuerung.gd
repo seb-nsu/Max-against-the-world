@@ -1276,7 +1276,7 @@ func _knopf_druecken(text: String) -> String:
 
 
 const TASTEN := {
-	"esc": KEY_ESCAPE, "tab": KEY_TAB, "leer": KEY_SPACE, "enter": KEY_ENTER, "f5": KEY_F5, "f9": KEY_F9,
+	"esc": KEY_ESCAPE, "tab": KEY_TAB, "leer": KEY_SPACE, "enter": KEY_ENTER, "f5": KEY_F5, "f6": KEY_F6, "f9": KEY_F9,
 	"hoch": KEY_UP, "runter": KEY_DOWN, "links": KEY_LEFT, "rechts": KEY_RIGHT, "shift": KEY_SHIFT,
 	"a": KEY_A, "d": KEY_D, "w": KEY_W, "s": KEY_S, "x": KEY_X, "y": KEY_Y, "n": KEY_N, "j": KEY_J,
 	"1": KEY_1, "2": KEY_2, "3": KEY_3, "4": KEY_4, "f1": KEY_F1, "f11": KEY_F11, "punkt": KEY_PERIOD,

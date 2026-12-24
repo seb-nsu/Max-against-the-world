@@ -20,6 +20,12 @@ func _zustand_anwenden() -> void:
 		var h := get_hotspot(sn)
 		if is_instance_valid(h):
 			h.visible = Zustand.ist("FINALE")
+	var zeitung := get_hotspot("Zeitung")
+	if is_instance_valid(zeitung):
+		zeitung.visible = not Zustand.ist("FINALE")  # dort steht der Kuchen (R6-FI-22)
+	var platz := get_hotspot("LeererPlatzAufDemCouchtisch")
+	if is_instance_valid(platz) and Zustand.geloest("F1d"):
+		platz.description = "UI_OBJ_GOLDENE_FERNBEDIENUNG"  # sie liegt wieder da (R6-FI-20)
 	_prop_zeigen("Teetasse", not prolog_vorbei())  # Opas Tasse ging in P1 an Pixel
 	# Prüffund 373 (Sebastian 12.12.2026): Beim Prolog-Einstieg ist der Fernseher aus, wie Regie und
 	# P0_WOHN_MAX_0170 („geht wieder aus“) sagen. Die Tierdoku bleibt für später vorbereitet.

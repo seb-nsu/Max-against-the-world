@@ -72,6 +72,7 @@ var _letzter_zuruf := ""
 var zuruf_laeuft := false
 ## Höchstzahl Sprechblasen für den nächsten sagen()-Aufruf (0 = alle), gesetzt von z_erste()
 var _blasen_grenze := 0
+var _blasen_ab := 0  # erste Sprechblase der nächsten Zeile (z_rest)
 var _zuruf_zeile := ""
 var _zuruf_abbruch := false
 var _ruhe := 0.0
@@ -197,6 +198,7 @@ func pause_schliessen() -> void:
 	if is_instance_valid(_pause):
 		_pause.queue_free()
 	_pause = null
+	Spielstand.vorschau = null  # sonst zeigten spätere Autospeicher weiter das Bild von der Pause
 	get_tree().paused = false
 
 
@@ -233,13 +235,15 @@ func zum_hauptmenue() -> void:
 ## Engine nicht (Grafik- und Audiotreiber) und auch nicht die eigenen Argumente nach `--`. Ohne sie lief
 ## der Neustart mit anderen Treibern als der Start (etwa Vulkan statt opengl3). Darum hier mitgeben, was
 ## gerade wirklich läuft.
+## Ohne `--display-driver`: DisplayServer.get_name() liefert „X11“ oder „Windows“, die Startoption kennt
+## nur Kleinschreibung („x11“); Godot beendete sich beim Neustart sofort (Review 23.12., R6-FI-01). Den
+## Bildschirmtreiber wählt Godot je System selbst.
 static func neustart_argumente() -> PackedStringArray:
 	var args := OS.get_cmdline_args()
 	var treiber := {
 		"--rendering-driver": RenderingServer.get_current_rendering_driver_name(),
 		"--rendering-method": RenderingServer.get_current_rendering_method(),
 		"--audio-driver": AudioServer.get_driver_name(),
-		"--display-driver": DisplayServer.get_name(),
 	}
 	for schalter: String in treiber:
 		var wert: String = treiber[schalter]
@@ -299,6 +303,9 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	await CQGestenEinsatz.zeile(zeile)
 	var ist_zuruf := zuruf_laeuft and zeile == _zuruf_zeile
 	var liste := blasen(zeile)
+	if _blasen_ab > 0:
+		liste = liste.slice(_blasen_ab)
+		_blasen_ab = 0
 	if _blasen_grenze > 0:
 		liste = liste.slice(0, _blasen_grenze)
 		_blasen_grenze = 0
@@ -440,6 +447,12 @@ func kamera_zurueck() -> void:
 ## Spieler so auch dort, wo es noch keine Animation gibt (Review Fund 18; vorher eine Sekunde Pause
 ## ohne Text). Blendet nach der Lesezeit aus.
 func _erzaehlen(text: String) -> void:
+	await text_ueber_bild("[i]%s[/i]" % text)
+
+
+## Text über allem, auch über den Abspann-Fotos (Ebene 60): Erzählzeilen, das Lied im Abspann und Zeilen, die über
+## einem Bild gesprochen werden. opt: y (Oberkante, sonst 52), farbe, sekunden (feste Dauer, sonst nach Textlänge).
+func text_ueber_bild(text: String, opt := {}) -> void:
 	if E.cutscene_skipped:
 		return
 	var ebene := CanvasLayer.new()
@@ -452,20 +465,32 @@ func _erzaehlen(text: String) -> void:
 	l.theme = load("res://game/gui/resources/gui_theme.tres")
 	l.add_theme_font_size_override("normal_font_size", 14)
 	l.add_theme_font_size_override("italics_font_size", 14)
-	l.add_theme_color_override("default_color", Color("ead4aa"))
+	l.add_theme_color_override("default_color", opt.get("farbe", Color("ead4aa")))
 	l.add_theme_color_override("font_outline_color", Color("181425"))
 	l.add_theme_constant_override("outline_size", 3)
-	l.text = "[center][i]%s[/i][/center]" % text
-	l.position = Vector2(90, 52)
+	l.text = "[center]%s[/center]" % text
+	l.position = Vector2(90, opt.get("y", 52))
 	l.size = Vector2(460, 20)
 	ebene.add_child(l)
+	# Solange die Zeile steht, gehören Klicks ihr und nicht dem Raum dahinter: Ein Klick schaltet weiter
+	# (Review 23.12., R6-FI-05 und FI-25: der Klick traf vor dem Supermarkt die Tür ein zweites Mal).
+	var weiter := [false]
+	if not testmodus and not is_instance_valid(minispiel) and not zuruf_laeuft:
+		var sperre := Control.new()
+		sperre.set_anchors_preset(Control.PRESET_FULL_RECT)
+		sperre.gui_input.connect(
+			func(e: InputEvent) -> void:
+				if e is InputEventMouseButton and e.pressed and l.modulate.a >= 1.0:
+					weiter[0] = true
+		)
+		ebene.add_child(sperre)
 	add_child(ebene)
 	l.modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 1.0, 0.2)
 	# bis 8 s, damit auch lange Erzählzeilen lesbar bleiben (Review 17.11., X-05; vorher höchstens 5 s)
-	var rest := clampf(text.length() / 13.0, 1.6, 8.0)
-	while rest > 0.0 and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
+	var rest: float = opt.get("sekunden", clampf(l.get_parsed_text().length() / 13.0, 1.6, 8.0))
+	while rest > 0.0 and not weiter[0] and not E.cutscene_skipped:  # Esc bricht ab (R5-P-15)
 		await get_tree().process_frame
 		rest -= get_process_delta_time()
 	if is_instance_valid(l):
@@ -605,6 +630,47 @@ func _stimme_aus_dem_off(c: PopochiuCharacter, an: bool) -> void:
 		if bild:
 			bild.position = Vector2.ZERO
 		c.animation_prefix = ""
+
+
+## Zeile über einem Bild sprechen oder singen, das den Raum verdeckt (Abspann-Fotos): Text auf der Ebene der
+## Erzählzeilen statt als Sprechblase, die hinter dem Bild läge (Review 23.12., R6-FI-06). Läuft von selbst weiter;
+## ein Klick geht schneller. opt wie text_ueber_bild(), dazu takt (Sekunden je Zeichen, für Gesungenes).
+func sagen_ueber_bild(kuerzel: String, zeile: String, opt := {}) -> void:
+	Klang.zeilen_klang(kuerzel, zeile)
+	for b in blasen(zeile):
+		if E.cutscene_skipped and not testmodus:
+			return
+		protokoll.append(b)
+		verlauf.append({k = kuerzel, z = b})
+		if verlauf.size() > VERLAUF_LAENGE:
+			verlauf.pop_front()
+		zeile_gesagt.emit(b)
+		_zeile_gesehen(b)
+		if testmodus:
+			continue
+		Klang.zeile(kuerzel, b, tr(b))
+		if not blase_zeigen(zeile, b):
+			ohne_text.append(b)
+			await Klang.stimme_abwarten()
+			continue
+		var o: Dictionary = opt.duplicate()
+		var c := figur(kuerzel)
+		if not o.has("farbe") and is_instance_valid(c):
+			o.farbe = c.text_color
+		var stimme := Klang.stimme_zu(b)
+		if o.has("takt"):
+			o.sekunden = tr(b).length() * float(o.takt)
+		elif stimme != null:
+			o.sekunden = stimme.get_length() + 0.3
+		await text_ueber_bild(tr(blasen_text(zeile, b)), o)
+		Klang.stimme_aus()
+
+
+## Nur die Sprechblasen einer Kaskade ab der zweiten, wenn die erste schon mit z_erste() gefallen ist.
+func z_rest(kuerzel: String, zeile: String) -> Callable:
+	return func():
+		_blasen_ab = 1
+		await sagen(kuerzel, zeile)
 
 
 ## Eine Zwischensequenz: Liste von Callables (Spiel.z(...) oder eigene Funktionen).
@@ -803,7 +869,36 @@ func regel(art: String, obj: Variant = null, item: Variant = null) -> bool:
 	var r := regeln()
 	if r == null or not r.has_method("ereignis"):
 		return false
-	return bool(await r.ereignis(art, obj, item))
+	if art in ["ansehen", "ansehen_inventar"]:  # reine Beschreibungen halten weder Pause noch Speichern auf
+		return bool(await r.ereignis(art, obj, item))
+	var nr := ablauf_beginnt()
+	var erledigt := bool(await r.ereignis(art, obj, item))
+	ablauf_endet(nr)
+	return erledigt
+
+
+## Laufende Abläufe (Regeln, Ankunftsszenen, offene Auswahl) je Nummer mit dem Raum, in dem sie begannen.
+## Zwischen zwei Szenen eines Ablaufs zählt in_szene null; ohne diese Liste ließ sich genau dort speichern
+## und laden, und der alte Ablauf lief im geladenen Stand weiter (Review 23.12., R6-FI-02 bis 04, W4-103).
+## Ein Ablauf aus einem verlassenen Raum zählt nicht mehr, damit nichts das Speichern für immer sperrt.
+var _ablaeufe := {}
+var _ablauf_nr := 0
+
+
+func ablauf_beginnt() -> int:
+	_ablauf_nr += 1
+	_ablaeufe[_ablauf_nr] = R.current.get_instance_id() if is_instance_valid(R.current) else 0
+	return _ablauf_nr
+
+
+func ablauf_endet(nr: int) -> void:
+	_ablaeufe.erase(nr)
+
+
+func ablauf_offen() -> bool:
+	if _ablaeufe.is_empty() or not is_instance_valid(R.current):
+		return false
+	return R.current.get_instance_id() in _ablaeufe.values()
 
 
 ## Kennung eines Objekts oder Gegenstands für die Geräusch-Tabellen (CQKlangEinsatz): die ID aus
@@ -911,6 +1006,8 @@ func ansehen_waehlen(eintraege: Array, mal: int, zustand := "") -> Dictionary:
 ## Zustand, erster Zeile und Figur im Zustand (gespeichert). Ohne eigene Zeile: Ersatzzeile.
 ## Liefert die gesagte Zeilen-ID ("" bei Ersatzzeile).
 func ansehen(eintraege: Array, schluessel: String, zustand := "") -> String:
+	if ist_pixel() and regel_wert("pixel_ansehen") == true:
+		eintraege = _nur_pixel(eintraege, zustand)
 	var erste := ansehen_waehlen(eintraege, 1, zustand)
 	if erste.is_empty():
 		await ersatz("", true)
@@ -940,6 +1037,16 @@ func ansehen(eintraege: Array, schluessel: String, zustand := "") -> String:
 		return e.zeile
 	await sagen(kz, wahl)
 	return wahl
+
+
+## Nur Pixels eigene Zeilen, der Reihe nach neu gezählt. Welt 4: Max antwortet dort nicht für Pixel
+## (Review 23.12., R6-W4-123); ohne eigene Zeile kommt Pixels Ersatzzeile.
+func _nur_pixel(eintraege: Array, zustand: String) -> Array:
+	var out := []
+	for e in eintraege:
+		if e.get("sprecher") == "PIX" and eintrag_passt(e, zustand):
+			out.append(e.merged({figur = "PIX", mal = out.size() + 1}, true))
+	return out
 
 
 ## Benutzen (Linksklick) aus dem Bauplan: die erste passende Zeile. Gibt es „zweites Mal“-Zeilen
@@ -1541,9 +1648,9 @@ func standplatz_probleme() -> Array[String]:
 var _senderbild: CQSenderbild = null
 
 
-func senderbild(namen: Array, takt_ms := 600.0) -> void:
+func senderbild(namen: Array, takt_ms := 600.0, gross := false) -> void:
 	senderbild_weg()
-	var s := CQSenderbild.new(namen, takt_ms)
+	var s := CQSenderbild.new(namen, takt_ms, gross)
 	if s.leer():
 		s.free()
 		return
@@ -1558,8 +1665,8 @@ func senderbild_weg() -> void:
 
 
 ## Für Szenenlisten: Callable, das das Senderbild zeigt (Spiel.szene nimmt Callables als Schritte).
-func senderbild_schritt(namen: Array) -> Callable:
-	return func() -> void: senderbild(namen)
+func senderbild_schritt(namen: Array, gross := false) -> Callable:
+	return func() -> void: senderbild(namen, 600.0, gross)
 
 
 func nahansicht_zeigen(id: String) -> void:
@@ -1985,12 +2092,20 @@ func finale_beginnen() -> void:
 ## Auswahl ohne Gesprächsfigur (Wünsche am Brunnen, Passwort an der Geheimtür): Popochius
 ## Inline-Dialog mit den übersetzten Texten, liefert den Index. Tests geben die Antwort über
 ## vorgabe_auswahl vor.
-func auswahl(texte: Array) -> int:
+## kopf: Zeile über den Antworten, bleibt stehen, solange die Auswahl offen ist (Quizfragen).
+var auswahl_kopf := ""
+
+
+func auswahl(texte: Array, kopf := "") -> int:
 	var index := -1
 	if not vorgabe_auswahl.is_empty():
 		index = int(vorgabe_auswahl.pop_front())
 	else:
+		var nr := ablauf_beginnt()
+		auswahl_kopf = kopf
 		var opt: PopochiuDialogOption = await D.show_inline_dialog(texte.map(func(t): return tr(t)))
+		auswahl_kopf = ""
+		ablauf_endet(nr)
 		index = int(opt.id) if is_instance_valid(opt) else -1
 	Telemetrie.auswahl(str(texte[index]) if index >= 0 and index < texte.size() else "", index)
 	return index

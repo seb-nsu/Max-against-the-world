@@ -116,6 +116,43 @@ func _durchlauf() -> void:
 	)
 	_pruefe(liste.all(func(x): return x is int), "W2_KONTER nach dem Laden: ganze Zahlen")
 
+	# 4b. Laufflächen: Umrisse kommen aus dem Raum, aus dem Stand nur „enabled“ (R6-W4-104)
+	var flaeche := sl.daten_sammeln("flaeche")
+	var raeume: Dictionary = flaeche.rooms
+	var raum_name: String = raeume.keys().filter(func(r): return raeume[r].get("walkable_areas", {}))[0]
+	var name: String = raeume[raum_name].walkable_areas.keys()[0]
+	raeume[raum_name].walkable_areas[name].interaction_polygon = [
+		{__v2a = [[0, 0], [1, 0], [1, 1]]}
+	]
+	var geladen := sl.daten_anwenden(flaeche)
+	var stand: Dictionary = geladen.rooms[raum_name].walkable_areas[name]
+	_pruefe(
+		not stand.has("interaction_polygon") and stand.has("enabled"),
+		"alter Umriss der Lauffläche wird nicht übernommen (%s: %s)" % [raum_name, stand]
+	)
+
+	# 4c. Zwischen zwei Szenen eines Ablaufs wird nicht gespeichert, danach nachgeholt (R6-W4-103, FI-02)
+	var st = root.get_node("Spielstand")
+	await _warte_bis(func(): return not st.beschaeftigt(), 5.0)
+	_pruefe(not st.beschaeftigt(), "Ruhe: Speichern frei")
+	var nr: int = _spiel().ablauf_beginnt()
+	_pruefe(
+		st.beschaeftigt() and not _spiel().pause_moeglich(), "laufender Ablauf sperrt Speichern"
+	)
+	st.autospeichern()
+	var auto: int = st._auto_slot
+	_pruefe(
+		sl.kopf_lesen(auto).is_empty() or st._ausstehend.has(auto), "Autospeicher wird aufgeschoben"
+	)
+	_spiel().ablauf_endet(nr)
+	await _warte_bis(func(): return st._ausstehend.is_empty(), 5.0)
+	_pruefe(not sl.kopf_lesen(auto).is_empty(), "Autospeicher nach dem Ablauf geschrieben")
+	st.autospeichern()
+	_pruefe(st._auto_slot == auto, "kurz darauf derselbe Autospeicher-Platz")
+	st._auto_seit = 0.0
+	st.autospeichern()
+	_pruefe(st._auto_slot != auto, "später der nächste Autospeicher-Platz")
+
 	# 5. Welt 3: Schluss-Szene hängt am Zustand
 	var w3 = load("res://skripte/welt_3.gd").new()
 	_pruefe(

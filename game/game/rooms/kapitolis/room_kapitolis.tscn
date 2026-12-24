@@ -14,9 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://cbxjmrb53l7py" path="res://game/rooms/kapitolis/hotspots/sprechblasen_schilder/hotspot_sprechblasen_schilder.tscn" id="12_su2gc"]
 [ext_resource type="PackedScene" uid="uid://deuuno2mscnc1" path="res://game/rooms/kapitolis/hotspots/kiosk/hotspot_kiosk.tscn" id="13_xamep"]
 [ext_resource type="PackedScene" uid="uid://cgwqpsjsh8syg" path="res://game/rooms/kapitolis/hotspots/laterne/hotspot_laterne.tscn" id="14_xaqel"]
-[ext_resource type="PackedScene" uid="uid://0w0734vvqm4a" path="res://game/rooms/kapitolis/hotspots/lichtroehre_im_comic_kanal/hotspot_lichtroehre_im_comic_kanal.tscn" id="15_up46i"]
-[ext_resource type="PackedScene" uid="uid://bu6xhcvm1q7te" path="res://game/rooms/kapitolis/hotspots/bananenschale_im_comic_kanal/hotspot_bananenschale_im_comic_kanal.tscn" id="16_7bqaw"]
-[ext_resource type="PackedScene" uid="uid://dxn2rc0mct1hp" path="res://game/rooms/kapitolis/hotspots/fondue_kaese_im_comic_kanal/hotspot_fondue_kaese_im_comic_kanal.tscn" id="17_bv5ea"]
 [ext_resource type="PackedScene" uid="uid://uimxs3r34x5p" path="res://game/rooms/kapitolis/hotspots/ausgang_fondue_fabrik/hotspot_ausgang_fondue_fabrik.tscn" id="18_awpb6"]
 [ext_resource type="PackedScene" uid="uid://io78uj32a544" path="res://game/rooms/kapitolis/markers/start/marker_start.tscn" id="19_sim3f"]
 [ext_resource type="PackedScene" uid="uid://bx3oatbnxnk4g" path="res://game/rooms/kapitolis/markers/von_fondue_fabrik/marker_von_fondue_fabrik.tscn" id="20_kchk4"]
@@ -106,27 +103,6 @@ description = "UI_OBJ_LATERNE"
 baseline = 142
 walk_to_point = Vector2(20, 147.5)
 interaction_polygon = PackedVector2Array(-15, -142.5, 15, -142.5, 15, 142.5, -15, 142.5)
-
-[node name="LichtroehreImComicKanal" parent="Hotspots" unique_id=1807252505 instance=ExtResource("15_up46i")]
-position = Vector2(360, 170)
-description = "UI_OBJ_LICHTROEHRE_IM_COMIC_KANAL"
-baseline = 30
-walk_to_point = Vector2(0, 130)
-interaction_polygon = PackedVector2Array(-10, -30, 10, -30, 10, 30, -10, 30)
-
-[node name="BananenschaleImComicKanal" parent="Hotspots" unique_id=507348661 instance=ExtResource("16_7bqaw")]
-position = Vector2(260, 297)
-description = "UI_OBJ_BANANENSCHALE_IM_COMIC_KANAL"
-baseline = 7
-walk_to_point = Vector2(0, 23)
-interaction_polygon = PackedVector2Array(-10, -7, 10, -7, 10, 7, -10, 7)
-
-[node name="FondueKaeseImComicKanal" parent="Hotspots" unique_id=1062090859 instance=ExtResource("17_bv5ea")]
-position = Vector2(290, 297)
-description = "UI_OBJ_FONDUE_KAESE_IM_COMIC_KANAL"
-baseline = 7
-walk_to_point = Vector2(0, 23)
-interaction_polygon = PackedVector2Array(-10, -7, 10, -7, 10, 7, -10, 7)
 
 [node name="AusgangFondueFabrik" parent="Hotspots" unique_id=135499730 instance=ExtResource("18_awpb6")]
 position = Vector2(610, 250)

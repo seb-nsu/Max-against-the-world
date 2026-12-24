@@ -437,6 +437,22 @@
    ],
    "hotspots": [
     {
+     "id": "kriechweg_rechts",
+     "script_name": "KriechwegRechts",
+     "name_key": "UI_OBJ_KRIECHWEG_RECHTS",
+     "rect": [
+      560,
+      130,
+      65,
+      200
+     ],
+     "gehe": [
+      548,
+      320
+     ],
+     "ansehen": []
+    },
+    {
      "id": "geisterbilder_im_rauschen",
      "script_name": "GeisterbilderImRauschen",
      "name_key": "UI_OBJ_GEISTERBILDER_IM_RAUSCHEN",
@@ -572,6 +588,18 @@
    },
    "tiefe": 0.95,
    "skala": 0.95,
+   "vordergrund": {
+    "pult": {
+     "bild": "res://grafik/hintergruende/ebenen/gluecksrad_pult.png",
+     "rect": [
+      328,
+      194,
+      88,
+      108
+     ],
+     "baseline": 299
+    }
+   },
    "effekte": [
     {
      "art": "ausschnitt",
@@ -1420,14 +1448,14 @@
      "script_name": "ScherbenDerKeksdose",
      "name_key": "UI_OBJ_SCHERBEN_DER_KEKSDOSE",
      "rect": [
-      260,
-      276,
+      525,
+      270,
       240,
-      36
+      48
      ],
      "gehe": [
-      380,
-      306
+      640,
+      308
      ],
      "ansehen": [
       {
@@ -1477,13 +1505,13 @@
      "script_name": "FondueKaese",
      "name_key": "UI_OBJ_FONDUE_KAESE",
      "rect": [
-      668,
-      198,
+      640,
+      203,
       15,
       12
      ],
      "gehe": [
-      680,
+      625,
       300
      ],
      "textur": "res://grafik/props/fondue_kaese.png",
@@ -1593,7 +1621,7 @@
    "farbe": "#c8a050",
    "laufbereich": [
     [
-     0,
+     25,
      304
     ],
     [
@@ -1621,7 +1649,7 @@
      358
     ],
     [
-     0,
+     25,
      358
     ]
    ],
@@ -2168,13 +2196,13 @@
      "script_name": "Drehbuch",
      "name_key": "UI_OBJ_DREHBUCH",
      "rect": [
-      1170,
-      322,
-      15,
-      14
+      1184,
+      265,
+      31,
+      24
      ],
      "gehe": [
-      1160,
+      1130,
       340
      ],
      "textur": "res://grafik/props/drehbuch.png",
@@ -2675,74 +2703,6 @@
        "mal": 2
       }
      ]
-    },
-    {
-     "id": "bananenschale_auf_mitternachts_tv",
-     "script_name": "BananenschaleAufMitternachtsTv",
-     "name_key": "UI_OBJ_BANANENSCHALE_AUF_MITTERNACHTS_TV",
-     "rect": [
-      250,
-      250,
-      20,
-      16
-     ],
-     "gehe": [
-      260,
-      284
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FRIE_MAX_0390",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FRIE_MAX_0390"
-       ],
-       "bedingung_text": "nach dem Betreten"
-      },
-      {
-       "zeile": "W4_FRIE_MAX_0395",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FRIE_MAX_0395"
-       ],
-       "bedingung_text": "nach dem Betreten",
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "fondue_kaese_auf_mitternachts_tv",
-     "script_name": "FondueKaeseAufMitternachtsTv",
-     "name_key": "UI_OBJ_FONDUE_KAESE_AUF_MITTERNACHTS_TV",
-     "rect": [
-      380,
-      250,
-      20,
-      16
-     ],
-     "gehe": [
-      390,
-      284
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FRIE_PIX_0400",
-       "sprecher": "PIX",
-       "blasen": [
-        "W4_FRIE_PIX_0400",
-        "W4_FRIE_PIX_0400_2"
-       ]
-      },
-      {
-       "zeile": "W4_FRIE_PIX_0405",
-       "sprecher": "PIX",
-       "blasen": [
-        "W4_FRIE_PIX_0405",
-        "W4_FRIE_PIX_0405_2"
-       ],
-       "mal": 2
-      }
-     ]
     }
    ],
    "props": [],
@@ -3224,6 +3184,7 @@
       290
      ],
      "ansehen": [],
+     "vor": "R6",
      "benutzen": [
       {
        "zeile": "W4_KELL_MAX_0200",
@@ -3231,40 +3192,6 @@
        "blasen": [
         "W4_KELL_MAX_0200"
        ]
-      }
-     ]
-    },
-    {
-     "id": "bananenschale_im_keller",
-     "script_name": "BananenschaleImKeller",
-     "name_key": "UI_OBJ_BANANENSCHALE_IM_KELLER",
-     "rect": [
-      10,
-      300,
-      20,
-      16
-     ],
-     "gehe": [
-      40,
-      320
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_KELL_MAX_0400",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KELL_MAX_0400"
-       ],
-       "bedingung_text": "faulig"
-      },
-      {
-       "zeile": "W4_KELL_MAX_0405",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KELL_MAX_0405"
-       ],
-       "bedingung_text": "faulig",
-       "mal": 2
       }
      ]
     }
@@ -3275,10 +3202,10 @@
      "script_name": "TasteStumm",
      "name_key": "UI_OBJ_TASTE_STUMM",
      "rect": [
-      200,
+      198,
       298,
-      10,
-      10
+      18,
+      18
      ],
      "gehe": [
       215,
@@ -3502,7 +3429,7 @@
      "bilder": 2,
      "pos": [
       370,
-      88
+      128
      ],
      "fps": 3,
      "spricht": "OPA"
@@ -3870,6 +3797,10 @@
      "pos": [
       354,
       160
+     ],
+     "gehe": [
+      262,
+      318
      ]
     },
     {
@@ -4058,141 +3989,6 @@
        "mal": 2
       }
      ]
-    },
-    {
-     "id": "lichtroehre_im_comic_kanal",
-     "script_name": "LichtroehreImComicKanal",
-     "name_key": "UI_OBJ_LICHTROEHRE_IM_COMIC_KANAL",
-     "rect": [
-      350,
-      140,
-      20,
-      60
-     ],
-     "gehe": [
-      360,
-      300
-     ],
-     "ansehen": [],
-     "benutzen": [
-      {
-       "zeile": "W4_KAPI_MAX_0590",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0590"
-       ],
-       "bedingung_text": "WRRUMM-Blase",
-       "folge": [
-        {
-         "zeile": "W4_KAPI_PIX_0600",
-         "sprecher": "PIX",
-         "blasen": [
-          "W4_KAPI_PIX_0600"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "bananenschale_im_comic_kanal",
-     "script_name": "BananenschaleImComicKanal",
-     "name_key": "UI_OBJ_BANANENSCHALE_IM_COMIC_KANAL",
-     "rect": [
-      250,
-      290,
-      20,
-      14
-     ],
-     "gehe": [
-      260,
-      320
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_KAPI_MAX_0610",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0610"
-       ]
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0615",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0615"
-       ],
-       "mal": 2
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0620",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0620"
-       ],
-       "bedingung_text": "nach dem Grusel-Sender, Stinkbombe"
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0625",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0625"
-       ],
-       "bedingung_text": "nach dem Grusel-Sender, Stinkbombe",
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "fondue_kaese_im_comic_kanal",
-     "script_name": "FondueKaeseImComicKanal",
-     "name_key": "UI_OBJ_FONDUE_KAESE_IM_COMIC_KANAL",
-     "rect": [
-      280,
-      290,
-      20,
-      14
-     ],
-     "gehe": [
-      290,
-      320
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_KAPI_MAX_0630",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0630"
-       ],
-       "bedingung_text": "nach dem Grusel-Sender"
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0635",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0635"
-       ],
-       "bedingung_text": "nach dem Grusel-Sender",
-       "mal": 2
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0640",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0640"
-       ],
-       "bedingung_text": "ohne Grusel-Sender"
-      },
-      {
-       "zeile": "W4_KAPI_MAX_0645",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_KAPI_MAX_0645"
-       ],
-       "bedingung_text": "ohne Grusel-Sender",
-       "mal": 2
-      }
-     ]
     }
    ],
    "props": [
@@ -4350,8 +4146,8 @@
      330
     ],
     "von_kapitolis": [
-     600,
-     300
+     545,
+     326
     ]
    },
    "tiefe": 0.85,
@@ -4397,32 +4193,32 @@
      "id": "super_siegfried",
      "script_name": "SuperSiegfried",
      "pos": [
-      360,
-      300
+      265,
+      306
      ]
     },
     {
      "id": "fledermann",
      "script_name": "Fledermann",
      "pos": [
-      445,
-      296
+      350,
+      300
      ]
     },
     {
      "id": "wonder_wilma",
      "script_name": "WonderWilma",
      "pos": [
-      530,
-      300
+      435,
+      304
      ]
     },
     {
      "id": "fabrikarbeiter",
      "script_name": "Fabrikarbeiter",
      "pos": [
-      598,
-      300
+      575,
+      272
      ]
     }
    ],
@@ -4663,134 +4459,6 @@
        "blasen": [
         "W4_FABR_MAX_0120"
        ]
-      }
-     ]
-    },
-    {
-     "id": "einzelbild_1",
-     "script_name": "Einzelbild1",
-     "name_key": "UI_OBJ_EINZELBILD_1",
-     "rect": [
-      4,
-      20,
-      26,
-      26
-     ],
-     "gehe": [
-      40,
-      300
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FABR_MAX_0150",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0150"
-       ]
-      },
-      {
-       "zeile": "W4_FABR_MAX_0155",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0155"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "einzelbild_2",
-     "script_name": "Einzelbild2",
-     "name_key": "UI_OBJ_EINZELBILD_2",
-     "rect": [
-      4,
-      50,
-      26,
-      26
-     ],
-     "gehe": [
-      40,
-      300
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FABR_MAX_0160",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0160"
-       ]
-      },
-      {
-       "zeile": "W4_FABR_MAX_0165",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0165"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "einzelbild_3",
-     "script_name": "Einzelbild3",
-     "name_key": "UI_OBJ_EINZELBILD_3",
-     "rect": [
-      4,
-      80,
-      26,
-      26
-     ],
-     "gehe": [
-      40,
-      300
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FABR_MAX_0170",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0170"
-       ]
-      },
-      {
-       "zeile": "W4_FABR_MAX_0175",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0175"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "einzelbild_4",
-     "script_name": "Einzelbild4",
-     "name_key": "UI_OBJ_EINZELBILD_4",
-     "rect": [
-      4,
-      110,
-      26,
-      26
-     ],
-     "gehe": [
-      40,
-      300
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_FABR_MAX_0180",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0180"
-       ]
-      },
-      {
-       "zeile": "W4_FABR_MAX_0185",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_FABR_MAX_0185"
-       ],
-       "mal": 2
       }
      ]
     },
@@ -5482,14 +5150,14 @@
      "script_name": "TasteSendersuchlauf",
      "name_key": "UI_OBJ_TASTE_SENDERSUCHLAUF",
      "rect": [
-      634,
-      258,
-      10,
-      10
+      976,
+      322,
+      18,
+      18
      ],
      "gehe": [
-      640,
-      320
+      985,
+      340
      ],
      "textur": "res://grafik/props/taste_sendersuchlauf.png",
      "gegenstand": "taste_sendersuchlauf",
@@ -5554,8 +5222,8 @@
      300
     ],
     "von_zappmanns_studio": [
-     860,
-     300
+     785,
+     312
     ],
     "von_gluecksrad": [
      640,
@@ -5817,10 +5485,10 @@
      "script_name": "Samtkordeln",
      "name_key": "UI_OBJ_SAMTKORDELN",
      "rect": [
-      525,
+      530,
       240,
-      195,
-      85
+      222,
+      36
      ],
      "gehe": [
       620,
@@ -5887,8 +5555,8 @@
       34
      ],
      "gehe": [
-      860,
-      300
+      785,
+      312
      ],
      "ansehen": [
       {
@@ -5957,8 +5625,8 @@
       168
      ],
      "gehe": [
-      860,
-      300
+      785,
+      312
      ],
      "erreichbar_ab": "R12",
      "ansehen": [
@@ -6494,8 +6162,8 @@
      "id": "wettkandidat",
      "script_name": "Wettkandidat",
      "pos": [
-      290,
-      280
+      252,
+      284
      ]
     }
    ],
@@ -6691,38 +6359,6 @@
        "sprecher": "MAX",
        "blasen": [
         "W4_STUD_MAX_0635"
-       ],
-       "mal": 2
-      }
-     ]
-    },
-    {
-     "id": "drehbuch_in_der_senderzentrale",
-     "script_name": "DrehbuchInDerSenderzentrale",
-     "name_key": "UI_OBJ_DREHBUCH_IN_DER_SENDERZENTRALE",
-     "rect": [
-      180,
-      200,
-      30,
-      14
-     ],
-     "gehe": [
-      190,
-      310
-     ],
-     "ansehen": [
-      {
-       "zeile": "W4_STUD_MAX_0690",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_STUD_MAX_0690"
-       ]
-      },
-      {
-       "zeile": "W4_STUD_MAX_0695",
-       "sprecher": "MAX",
-       "blasen": [
-        "W4_STUD_MAX_0695"
        ],
        "mal": 2
       }
@@ -7376,7 +7012,7 @@
    "script_name": "Nashorn",
    "kuerzel": "NAS",
    "name_key": "UI_OBJ_NASHORN",
-   "groesse_px": 201,
+   "groesse_px": 302,
    "spielbar": false,
    "textfarbe": "#ffffff",
    "sprite": "res://grafik/platzhalter/figur_nashorn.png",

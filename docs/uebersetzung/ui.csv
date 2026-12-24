@@ -378,6 +378,7 @@ UI_MENUE_NEUES_SPIEL,Neues Spiel,New game
 UI_MENUE_LADEN,Laden,Load
 UI_MENUE_SPEICHERN,Speichern,Save
 UI_MENUE_OPTIONEN,Optionen,Options
+UI_MENUE_ENDE_GESEHEN,Du hast das Ende gesehen.,You've seen the ending.
 UI_MENUE_BEENDEN,Beenden,Quit
 UI_MENUE_PAUSE,Pause,Paused
 UI_MENUE_WEITER,Weiterspielen,Resume
@@ -943,6 +944,7 @@ UI_W2_NB_DISKUS,"Alle vier befragen (%d von %d), dann anklagen oder Ersatz nehme
 UI_W4_NB_COUCHMAGNET,Werbespot: Dr. Werbepause präsentiert den Couch-Magnet 3000,Advert: Dr. Adbreak presents the Couch Magnet 3000
 UI_W4_NB_GENREKETTE,"Grusel, dann Comic: Das verändert Dinge.","Horror first, then comics: that changes things."
 UI_W4_GAST_MITNEHMEN,"Jetzt umschalten: Der Kommissar kommt mit.","Switch channels now: the inspector comes along."
+UI_W4_NB_POKERFACE,Der Erzähler nennt die Hyäne Fräulein Pokerface,The narrator calls the hyena Miss Pokerface
 UI_W4_NB_ALIBIS,Alibis der Verdächtigen:,The suspects' alibis:
 UI_W4_NB_GEPRUEFT,geprüft,checked
 UI_W4_NB_OFFEN,noch offen,still open
@@ -975,6 +977,7 @@ UI_OBJ_KISTE,Kiste mit Krabbeltieren,Box of creepy-crawlies
 UI_OBJ_KLAPPE,Klappe,Clapperboard
 UI_OBJ_KOMMISSAR,Kommissar,Inspector
 UI_OBJ_KRIECHWEG,Kriechweg,Crawl path
+UI_OBJ_KRIECHWEG_RECHTS,Kriechweg,Crawl path
 UI_OBJ_KUECHENTUER,Küchentür,Kitchen door
 UI_OBJ_LACHKONSERVEN_MASCHINE,Lachkonserven-Maschine,Laugh track machine
 UI_OBJ_LATERNE,Laterne,Street lamp
@@ -998,7 +1001,7 @@ UI_OBJ_NASHORN,Nashorn,Rhino
 UI_OBJ_NEBEL,Nebel,Fog
 UI_OBJ_NEBEL_IN_DER_HALLE,Nebel in der Halle,Fog in the hall
 UI_OBJ_NEONROEHRE,Neonröhre,Neon tube
-UI_OBJ_NORMALER_KAESE_IN_DER_FABRIK,Normaler Käse in der Fabrik,Ordinary cheese in the factory
+UI_OBJ_NORMALER_KAESE_IN_DER_FABRIK,Käse auf dem Laufband,Cheese on the conveyor belt
 UI_OBJ_PANEL_EXPLOSION,Panel Explosion,Panel: explosion
 UI_OBJ_PANEL_HELD_SPRINGT,Panel Held springt,Panel: hero jumps
 UI_OBJ_PANEL_SCHURKE_IM_KAESE,Panel Schurke im Käse,Panel: villain in the cheese
@@ -1100,6 +1103,7 @@ UI_FI_TASTE_LAUTER,Lauter,Volume up
 UI_FI_TASTE_PROGRAMM,Programm,Channel
 UI_FI_TASTE_STUMM,Stumm,Mute
 UI_FI_TASTE_ROT,Rote Taste,Red button
+UI_FI_ZELDINA_LUKE,Und wenn die Luke jetzt aufgeht?,What if the hatch opens now?
 UI_FI_ZELDINA_OFEN,Kannst du die Ofentür aufhebeln?,Can you prise the oven door open?
 UI_FI_ROBOTER_LUKE,Kannst du die Luke öffnen?,Can you open the hatch?
 UI_OBJ_PORTALGERAET,Portalgerät,Portal device
@@ -1140,3 +1144,30 @@ UI_STEUERHILFE_LOS,Los geht's,Let's go
 UI_OBJ_ON_AIR_LAMPE,ON-AIR-Lampe,ON-AIR lamp
 UI_OBJ_APPLAUS_LEUCHTKASTEN,Applaus-Leuchtkasten,Applause light box
 UI_OBJ_BAND,Band,Band
+UI_GENRE_TUER_HILFE,"Tür anklicken, dann drüben ablegen. Ziehen geht auch.","Click the door, then set it down on the other side. Dragging works too."
+UI_MS_EINZELBILD_TITEL,Welches Einzelbild?,Which frame?
+UI_NOTIZBUCH_NACHRICHTEN,Opas Nachrichten,Grandpa's messages
+UI_TASCHE_LEER_1,Ein Fach ist noch leer. Trotzdem los?,One slot is still empty. Go anyway?
+UI_TASCHE_LEER_2,Zwei Fächer sind noch leer. Trotzdem los?,Two slots are still empty. Go anyway?
+UI_TASCHE_LOS,Los,Go
+UI_TASCHE_WEITER,Weiter packen,Keep packing
+UI_W4_NB_CODE,Code für den Aufzug: 1988,Code for the lift: 1988
+UI_W4_HINWEIS_STUMM,Im Spukhaus-Keller liegt noch eine Taste am Boden.,There's still a button on the floor in the haunted house cellar.
+UI_W4_HINWEIS_SUCHLAUF,Bei Dr. Werbepause liegt noch eine Taste neben den Comic-Panels.,There's still a button next to the comic panels at Dr. Adbreak's.
+UI_W4_HINWEIS_LAKEN,Du hast das Bettlaken schon. Zieh es auf Pixel.,You already have the bedsheet. Drag it onto Pixel.
+UI_W4_HINWEIS_STINKBOMBE,Die Stinkbombe ist fertig. Zieh sie auf Dr. Werbepause.,The stink bomb is ready. Drag it onto Dr. Adbreak.
+UI_W4_HINWEIS_GOLDENE,Benutze die Goldene Fernbedienung unten in der Leiste.,Use the Golden Remote in the bar below.
+UI_ZIEL_W4_HEIM,Mit der Goldenen Fernbedienung nach Hause,Take the Golden Remote home
+UI_ZIEL_FI_FEIER,Mit Oma Geburtstag feiern,Celebrate Granny's birthday
+UI_FI_FOTO_1,Der Kuchen war keine Lüge.,The cake was not a lie.
+UI_FI_FOTO_2,Der Dachboden wäre frei.,The attic would be available.
+UI_FI_FOTO_3,Heureka. Schon wieder.,Eureka. Again.
+UI_FI_FOTO_4A,"Knuddel-Puddi, hau den Teig.","Cuddles-Pudding, hit the dough."
+UI_FI_FOTO_4B,Hausmeister unter sich.,Caretakers among themselves.
+UI_FI_FOTO_5,Er holt sie.,He's getting it.
+UI_FI_ENDE,Ende,The End
+UI_FI_HINWEIS_LUKE,Es klopft. Mach die Bodenluke auf.,Someone's knocking. Open the hatch.
+UI_FI_HINWEIS_KUCHEN,Oma wartet auf das erste Stück Kuchen.,Granny is waiting for the first slice of cake.
+UI_FI_HINWEIS_FEIER,Sprich mit Oma.,Talk to Granny.
+UI_FI_HINWEIS_ZELLE,Pixel hat die Zelle im Maul. Wechsel zurück zu Max.,Pixel has the cell in his mouth. Switch back to Max.
+UI_FI_HINWEIS_EINSETZEN,Steck die Energiezelle in die Goldene Fernbedienung.,Put the energy cell in the Golden Remote.
