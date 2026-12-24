@@ -426,9 +426,14 @@ def nr_94034():
         # Sebastian 22.12. „prüfe, ob das korrekt ist“: wie in den alten Posen bückt er sich, setzt den Zirkel auf den
         # Boden, zieht einen Kreis (der Strich bleibt stehen), richtet sich mit erhobenem Finger auf (gehalten) und
         # geht zurück in den Stand. Vier Abschnitte Weg C zwischen den alten Posen, Kreisstrich darf nicht weg.
+        # Animationsprüfung 24.12. (Sebastian: neu mit PixelLab): Zielposen vorher mit dem blaugrauen Haar des Stands
+        # (Haar und Bart waren in 1–17 weiß), Aufrichten mit erhobenem Finger in sechs statt zwei Bildern (Sprung
+        # 13 → 14). Abschnitte: bücken (0–5), Kreis ziehen (6–13), aufrichten (14–19, gehalten), zurück (20–23).
+        # Sobald der Zirkel in der Luft ist (ab 15), fallen schwebende Reste der Bodenlinie weg.
         roh = _bilder("archimedes_zirkel", None, 3, pixellab=True)
-        bilder = [_zirkel_reste_weg(c) if 12 <= i <= 16 else c for i, c in enumerate(roh)]
-        return _ersetzen(bogen("archimedes"), "zirkel", bilder, list(range(17)) + [16, 16, 16, 17, 18], 140)
+        bilder = [_zirkel_reste_weg(c) if i >= 15 else c for i, c in enumerate(roh)]
+        folge = list(range(20)) + [19, 19, 19] + list(range(20, 24))
+        return _ersetzen(bogen("archimedes"), "zirkel", bilder, folge, 140)
     _einbauen("archimedes_zirkel", "zirkel", range(30), list(range(30)) + list(range(12, -1, -1)))
 
 
