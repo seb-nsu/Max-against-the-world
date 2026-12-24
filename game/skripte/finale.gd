@@ -787,7 +787,6 @@ func benutzen_drehknopf(_obj, _x) -> bool:
 
 #endregion
 
-
 #region Letztes Rätsel #############################################################################
 ## Plauderfragen an Zeldina auf dem Dachboden: Frage und Gesprächszeilen. Gestellte verschwinden.
 const ZELDINA_PLAUDERN := [
