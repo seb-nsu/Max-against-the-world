@@ -26,6 +26,7 @@ ZELLE = {
     "hieron": (164, 211),           # ungeduld: Zeigefinger in Bild 4 gekappt
     "toadi": (100, 110),            # keuchen: Hutkrempe rechts in allen Bildern gekappt
     "pixel": (164, 115),            # vom_schrank_fallen: Ohren in 4–6 oben gekappt
+    "schreiber": (144, 149),        # reden_pose: redende Hand reicht über den alten Rand
     "super_siegfried": (192, 224),  # zurueckschweben: Umhang links in Bild 1 gekappt
 }
 
@@ -33,7 +34,6 @@ ZELLE = {
 TEILE = [
     ("aegypter", "klatschen", 1, 34, 0),
     ("grimmzahn", "protest", 2, 74, 0),
-    ("hieron", "ungeduld", 4, 68, 11),
     ("toadi", "keuchen", 0, 4, 0),
     ("toadi", "keuchen", 1, 4, 0),
     ("toadi", "keuchen", 2, 4, 0),
@@ -41,7 +41,6 @@ TEILE = [
     ("pixel", "vom_schrank_fallen", 4, 30, 0),
     ("pixel", "vom_schrank_fallen", 5, 29, 0),
     ("pixel", "vom_schrank_fallen", 6, 25, 0),
-    ("super_siegfried", "zurueckschweben", 1, 0, 98),
     # innen gerade abgeschnitten (Zelle bleibt): Schirm, Glatze, Kinn/Kragen und Hühnerkamm, Fuß
     ("frau_regenschirm", "schimpfen", 13, 93, 41),
     ("frau_regenschirm", "schimpfen", 14, 93, 113),
@@ -49,8 +48,6 @@ TEILE = [
     ("frau_regenschirm", "schimpfen", 23, 93, 80),
     ("gollo", "ringschachtel", 3, 53, 0),
     ("gollo", "ringschachtel", 4, 53, 0),
-    ("sitcom_vater", "dose_umklammern", 1, 50, 21),
-    ("schreiber", "reden_pose", 1, 20, 53),
 ]
 
 
@@ -85,5 +82,5 @@ def erweitern(fig: str) -> None:
 
 
 if __name__ == "__main__":
-    for fig in sys.argv[1:] or sorted({t[0] for t in TEILE}):
+    for fig in sys.argv[1:] or sorted({t[0] for t in TEILE} | set(ZELLE)):
         erweitern(fig)

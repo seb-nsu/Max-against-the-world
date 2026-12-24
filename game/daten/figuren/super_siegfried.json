@@ -63,24 +63,8 @@
     0
    ]
   },
-  "zurueckschweben": {
-   "von": 18,
-   "bilder": 2,
-   "ms": 140,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 18,
    "bilder": 10,
    "ms": 349,
    "schleife": true,
@@ -94,13 +78,13 @@
    ]
   },
   "reden_pose": {
-   "von": 30,
+   "von": 28,
    "bilder": 4,
    "ms": 148,
    "schleife": true
   },
   "salutieren": {
-   "von": 34,
+   "von": 32,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -119,6 +103,27 @@
     2,
     1,
     0,
+    0
+   ]
+  },
+  "zurueckschweben": {
+   "von": 37,
+   "bilder": 12,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
     0
    ]
   }

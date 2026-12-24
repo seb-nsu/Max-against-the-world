@@ -37,8 +37,8 @@ FUNDE = {
     "waldemar": [
         ("fussbad", 17, list(range(9)) + list(range(9, 17)) * 2, 120, False),
         # B: Zeichenstil wechselte (dicke Konturen, Weste höher); neu aus dem Stand, Bild 0 = Stand
-        ("musical", 8, [0, 1, 2, 3, 4, 5, 6, 7], 130, True),
-        ("regelbuch", 8, [0, 1, 2, 3, 4, 5, 6, 7], 120, True),
+        ("musical", 7, [0, 1, 2, 3, 4, 4, 3, 3, 4, 4, 5, 6], 130, True),  # Kopf war geteilt, Faust gekappt (Sebastian 24.12.); Fenster jetzt mit ganzem Kopf
+        ("regelbuch", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 4, 5, 6, 7, 8, 9, 10, 11, 4, 3, 2, 1], 130, True),  # Buch schwebte (Sebastian 24.12.); beide Hände halten es
     ],
     # A: Max sprang in die Sitzpose, Beine und Pulli anders als im Stand (welt_4.gd, „sitzen“).
     # Sitzpose per edit_image_pro_flash aus dem Stand, Zwischenbilder pixminimax Stand → Sitz.
@@ -55,15 +55,15 @@ FUNDE = {
     ],
     # B: sechs Posen ohne Übergänge, Kelle wechselt die Hand
     "alwin": [
-        ("kochbuch", 15, [0, 0, 0, 6, 7, 8, 1, 1, 9, 10, 11, 2, 2, 12, 13, 14, 3, 3, 4, 4, 4, 5, 5], 120, True),
+        ("kochbuch", 14, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 6, 5, 4, 3, 2, 1], 130, True),  # Buch schwebte, Kelle wechselte die Hand
     ],
     # B: zwei Posen im harten Wechsel
     "beamter_2": [
-        ("reden_pose", 5, [0, 0, 0, 0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2], 120, True),
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 130, True),  # Stempel wechselte die Hand
     ],
     # B: zwei Posen im harten Wechsel
     "cicero": [
-        ("reden_pose", 5, [0, 0, 0, 0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2], 120, True),
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 140, True),  # ein Bild in anderem Stil
     ],
     # B: Sprung vom Stand in die Fächerhaltung
     "faecherwedler": [
@@ -71,7 +71,7 @@ FUNDE = {
     ],
     # B: Gerät verschwindet, Brille ohne Übergang
     "fbi_agent": [
-        ("brille", 9, [0, 0, 6, 7, 8, 1, 3, 4, 5, 2, 2, 2, 2, 2], 120, False),
+        ("brille", 9, [0, 0, 6, 7, 8, 1, 1, 2, 2, 2, 2, 2], 120, False),
     ],
     # B: Sprung aus dem Lauf in die Redehaltung
     "hermes": [
@@ -79,20 +79,21 @@ FUNDE = {
     ],
     # B: Handtuch springt von der Schulter
     "humbert": [
-        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Figur kleiner als im Stand, Stiefel glatt
-        ("polieren", 11, [7, 8, 9, 10, 0, 1, 2, 3, 4, 5, 3, 6, 10, 9, 8], 150, True),
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # aus dem Stand mit richtigem Krug (Sebastian 24.12.)
+        ("polieren", 16, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 9, 8, 9, 10, 11, 10, 9, 8, 9, 10, 11, 12, 13, 14, 15], 130, True),  # derselbe Krug in jedem Bild
     ],
     # B: Zwischenbilder 1 und 4 unscharf, ersetzt
     "philosoph": [
-        ("laterne_putzen", 9, [0, 0, 3, 4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 7, 8, 0, 0, 0], 120, False),
+        ("laterne_putzen", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 10, 9, 10, 11, 10, 9, 10, 11, 10, 9, 10, 11, 10, 9, 10, 11, 10, 8, 7, 6, 5, 4, 3, 2, 1, 0], 120, False),  # Lampe war ein hautfarbener Klumpen
     ],
     # B: zwei Bilder ohne Zwischenbild, Stiefel aus Bild 0
     "super_siegfried": [
         ("salutieren", 5, [0, 0, 2, 3, 4, 1, 1, 1, 1, 1, 4, 3, 2, 0, 0], 120, False),
+        ("zurueckschweben", 12, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0], 130, False),  # Umhang war ein Kasten
     ],
     # B: drei Posen ohne Übergang
     "tiro": [
-        ("reden_pose", 9, [0, 0, 0, 3, 4, 5, 1, 1, 6, 7, 8, 2, 2, 2, 8, 7, 6, 1, 5, 4, 3], 130, True),
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 6, 5, 4, 3, 7], 130, True),  # Brett sprang nach vorn und hinten
     ],
     # B: Amboss ohne Übergang vom Stand
     "dr_werbepause": [
@@ -110,6 +111,7 @@ FUNDE = {
     ],
     "hieron": [
         ("finger_trommeln", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0], 120, False),  # B: Mantelsaum schwarz statt Goldborte
+        ("ungeduld", 12, [0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 6, 7, 8, 9, 10, 11, 0], 120, False),  # doppelter Arm, Goldborte fehlte
     ],
     "zeldina": [
         ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 110, True),  # B: Hand blaugrau, Unterrock grün
@@ -117,6 +119,15 @@ FUNDE = {
     "moderwort": [
         ("niesen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 90, False),  # B: Bild 5 mit drei Händen
         ("nase_putzen", 8, [0, 1, 2, 3, 4, 5, 6, 7], 120, True),  # B: Taschentuch hautgrün
+    ],
+    "schreiber": [
+        ("reden_pose", 8, [0, 1, 2, 3, 4, 5, 6, 7], 150, True),  # Stift wechselte die Hand, zwei Stifte in Bild 0
+    ],
+    "sitcom_vater": [
+        ("dose_umklammern", 8, [0, 1, 2, 3, 4, 4, 4, 4, 5, 6, 7, 0], 110, False),  # zwei verschiedene Gesichter
+    ],
+    "klon": [
+        ("werfen", 14, [0, 1, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 12, 13, 0, 0], 120, False),  # drei Arme kurz vor Schluss (Sebastian 24.12.); der Becher bleibt in der nahen Hand
     ],
     # Stufe B, lose Teile: neu aus dem Stand (pixminimax, Anfang und Ende = Stand); Bild 0 ist der Stand
     "gerd_glueck": [
@@ -132,7 +143,7 @@ FUNDE = {
         ("verbeugen", 8, [0, 1, 2, 3, 4, 5, 6, 7, 0], 100, False),  # B: Lücke im Ellenbogen beim Vorbeugen
     ],
     "maklerin": [
-        ("notieren_reden", 8, [0, 1, 2, 3, 4, 5, 6, 7], 140, True),  # B: Klemmbrett fleckig, Haare zerfranst
+        ("notieren_reden", 10, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 1], 140, True),  # drei Hände
     ],
 }
 

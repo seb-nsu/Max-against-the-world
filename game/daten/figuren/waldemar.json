@@ -126,15 +126,55 @@
   },
   "musical": {
    "von": 53,
-   "bilder": 8,
+   "bilder": 7,
    "ms": 130,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6
+   ]
   },
   "regelbuch": {
-   "von": 61,
-   "bilder": 8,
-   "ms": 120,
-   "schleife": true
+   "von": 60,
+   "bilder": 12,
+   "ms": 130,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    4,
+    3,
+    2,
+    1
+   ]
   }
  },
  "spalten": 60

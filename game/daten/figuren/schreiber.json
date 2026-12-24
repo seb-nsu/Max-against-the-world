@@ -1,6 +1,6 @@
 {
  "bild": [
-  116,
+  144,
   149
  ],
  "animationen": {
@@ -52,7 +52,7 @@
    ]
   },
   "talk": {
-   "von": 24,
+   "von": 10,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -80,7 +80,7 @@
    ]
   },
   "schreiben": {
-   "von": 30,
+   "von": 16,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -114,7 +114,7 @@
    ]
   },
   "stift_kauen": {
-   "von": 13,
+   "von": 20,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -148,7 +148,7 @@
    ]
   },
   "strecken_gaehnen": {
-   "von": 17,
+   "von": 24,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -189,27 +189,16 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 27,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 10,
-   "bilder": 3,
+   "von": 31,
+   "bilder": 8,
    "ms": 150,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    2,
-    2,
-    2,
-    1
-   ]
+   "schleife": true
   }
- },
- "spalten": 30
+ }
 }
