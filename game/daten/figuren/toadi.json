@@ -76,10 +76,10 @@
   },
   "walk": {
    "von": 50,
-   "bilder": 12,
-   "ms": 50,
+   "bilder": 10,
+   "ms": 60,
    "schleife": true,
-   "schritt_px": 108
+   "schritt_px": 100
   },
   "ruhe_gemalt": {
    "von": 40,

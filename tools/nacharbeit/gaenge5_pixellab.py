@@ -56,7 +56,7 @@ MS = {
     "kommissar": 62,       # walk_speed 120, schritt_px 90
     "humbert": 44,         # walk_speed 180, schritt_px 96 (laufen_zu 100 im Keller: Beinfaktor 0,6)
     "rotkaeppchen": 55,    # läuft nur per laufen_zu 110 (Dorfplatz), schritt_px 72
-    "toadi": 50,           # walk_speed 180, schritt_px 108, rennt (laufen_zu 150 im Thronsaal: Beinfaktor 0,83)
+    "toadi": 60,           # walk_speed 180, schritt_px 108, rennt (laufen_zu 150 im Thronsaal: Beinfaktor 0,83)
     "zeldina_finale": 78,  # Finale: laufen_zu 90, schritt_px 84
     "alwin": 33,           # walk_speed 180, schritt_px 72
     "faehrmann": 50,       # walk_speed 120, schritt_px 104
@@ -218,6 +218,38 @@ def gruen_weg(c, ersatz):
     return teil_aus(c, ersatz, box, (3, 4))
 
 
+def blau_weg(c, ab=55):
+    """Toadi (Animationsprüfung 24.12.): blaue Einzelpunkte (Hutfarben) in Jacke und Hose. Blaue Flecken bis 3 px
+    unterhalb Zeile ab bekommen die häufigste nicht blaue Nachbarfarbe."""
+    n = c.copy()
+    g = n.astype(int)
+    blau = (g[..., 2] > g[..., 0] + 30) & (n[..., 3] > 0)
+    blau[:ab] = False
+    lab, k = ndimage.label(blau, ndimage.generate_binary_structure(2, 2))
+    for i in range(1, k + 1):
+        ys, xs = np.nonzero(lab == i)
+        if len(ys) > 3:
+            continue
+        for y, x in zip(ys, xs):
+            nb = [tuple(n[yy, xx]) for yy in range(y - 1, y + 2) for xx in range(x - 1, x + 2)
+                  if 0 <= yy < n.shape[0] and 0 <= xx < n.shape[1] and n[yy, xx, 3] > 0 and not blau[yy, xx]]
+            if nb:
+                n[y, x] = max(set(nb), key=nb.count)
+    return n
+
+
+def rand_links_zu(c, umriss=(36, 33, 61)):
+    """Toadi: Hutspitze stößt an den linken Zellrand und endet dort gerade abgeschnitten. Spalte 0 weg, die
+    Hutpixel in Spalte 1 werden Kontur, damit die Spitze geschlossen endet."""
+    if not (c[:, 0, 3] > 0).any():
+        return c
+    n = c.copy()
+    n[:, 0] = 0
+    m = n[:, 1, 3] > 0
+    n[m, 1, :3] = umriss
+    return n
+
+
 def faehrmann_stand(c, ref, saum=146):
     """Fable-Review 23.12., R6-PR-105: PixelLab zeichnete den Fährmann mit brauner Kontur, kürzerem Kittel, kürzerem
     Bart, flacherem Hut und geraderem Rücken. Alles bis zum Kittelsaum (Zeile 146, mit Fransen) kommt daher aus dem
@@ -270,6 +302,14 @@ def faehrmann_stand(c, ref, saum=146):
     neu[:grenze - 16] = False
     n[neu] = (194, 133, 105, 255)
     knie |= neu
+    # Animationsprüfung 24.12.: das gehobene Knie hing frei neben dem Kittel (Oberschenkel fehlte). Oberschenkel
+    # ergänzen: je Zeile über dem Saum die Lücke zwischen Kittelvorderkante und Knie mit Haut füllen.
+    for y in range(max(0, grenze - 16), grenze):
+        xs = np.nonzero(knie[y])[0]
+        km = np.nonzero(m[y, :xs.min()])[0] if len(xs) else []   # nur links vom Knie (rechts steht der Stab)
+        if len(xs) and len(km) and xs.min() > km.max() + 1:
+            n[y, km.max() + 1:xs.min()] = (184, 111, 80, 255)
+            knie[y, km.max() + 1:xs.min()] = True
     a = n[..., 3] > 0
     kante = knie & a & ~ndimage.binary_erosion(a)
     n[kante, :3] = (24, 20, 37)
@@ -300,6 +340,13 @@ def nase(c):
     m = p[..., 3] > 0
     n[py + dy:py + dy + p.shape[0], px + dx:px + dx + p.shape[1]][m] = p[m]
     return n
+
+
+# Neue Reihenfolge aus den Rohbildern (Animationsprüfung 24.12.). Toadi: Beide Beine sehen gleich aus, deshalb ist
+# die zweite Zyklushälfte (Bild 6–11) von der ersten nicht zu unterscheiden. In 0, 5, 10 und 11 lösten sich die
+# Unterschenkel auf; genommen wird die saubere Hälfte 6, 7, 8, 9 mit 4 statt 10, zweimal; das Kreuzungsbild (5/11)
+# fällt weg. 10 statt 12 Bilder, ms 60 statt 50, damit der Zyklus gleich lang bleibt.
+FOLGE = {"toadi": [6, 7, 8, 9, 4, 6, 7, 8, 9, 4]}
 
 
 # Figuren, deren Gang auf Standhöhe gestreckt wird (Fable-Review 23.12., R6-PR-110: 2 bis 6 px kleiner als der Stand,
@@ -346,6 +393,9 @@ def bauen(fid):
         neu[i] = sc.krumen_weg(c, 4)
     if fid == "toadi":
         neu = [gruen_weg(c, neu[i - 1]) for i, c in enumerate(neu)]
+        neu = [rand_links_zu(blau_weg(c)) for c in neu]
+    if fid in FOLGE:
+        neu = [neu[i] for i in FOLGE[fid]]
     neu = [c for i, c in enumerate(neu) if i not in WEG.get(fid, [])]
     if fid in STRECKEN:
         # höchstes Gangbild so hoch wie der Stand, das Auf und Ab des Gangs bleibt
