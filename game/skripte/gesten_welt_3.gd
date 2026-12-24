@@ -46,6 +46,7 @@ const ZEILE := {
 	"W3_KUCH_ORA_0050": ["ORA", "zum_regal", "mit"],
 	"W3_KUCH_ORA_0160": ["ORA", "stirn", "halten_mit", 2.0],  # lange Pause, Handschuh an der Stirn
 	"W3_KUCH_ORA_0170": ["ORA", "sparschwein", "vor"],  # seufzt, reicht das Sparschwein
+	"W3_KUCH_NAR_0200": ["MAX", "benutzen", "mit"],  # R6-FA-12: schüttelt das Sparschwein
 	"W3_KUCH_ORA_0220": ["ORA", "kehren", "mit"],
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],

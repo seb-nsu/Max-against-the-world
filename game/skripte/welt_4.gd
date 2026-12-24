@@ -1502,6 +1502,7 @@ func pixel_balken(_obj, _x) -> bool:
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
+			_testbild_glitzern,
 			"W4_TEST_NAR_0320",
 			"W4_TEST_FLI_0330",
 			"W4_TEST_MAX_0340",
@@ -2245,9 +2246,16 @@ func _tanzflaeche() -> bool:
 
 
 func _r5_geloest() -> void:
-	await _szene(["W4_FRIE_NAR_0340", "W4_FRIE_MAX_0350"])
+	# R6-FA-16: „Das Gittertor schwingt auf.“ Das offene Tor blendet mit dem Satz über, statt nach
+	# dem Gespräch hart zu wechseln.
+	await _szene([_tor_blende, "W4_FRIE_NAR_0340", "W4_FRIE_MAX_0350"])
 	Zustand.loese("R5b")
 	Zustand.loese("R5")
+
+
+## Das Tor geht mit dem Erzählsatz auf; CQRaum blendet den Hintergrund dabei über.
+func _tor_blende() -> void:
+	Zustand.loese("R5b")
 
 
 func benutzen_zombies(_obj, _x) -> bool:
@@ -2735,6 +2743,53 @@ func benutzen_produktpodest(_obj, _x) -> bool:
 	return false
 
 
+## Zeigt die Panels (Nummern in w4_comic_panels.png) nebeneinander unter der Erzählzeile, eins nach
+## dem anderen mit kleinem Aufploppen. Liefert die Ebene für _comic_weg().
+func _comic_abspielen(folge: Array) -> CanvasLayer:
+	if Spiel.testmodus or E.cutscene_skipped:
+		return null
+	const BILDER := preload("res://grafik/ambiente/w4_comic_panels.png")
+	const GROESSE := Vector2(100, 96)
+	const MASS := 1.4
+	const LUECKE := 8.0
+	var ebene := CanvasLayer.new()
+	ebene.layer = 55
+	Spiel.add_child(ebene)
+	var breite := folge.size() * GROESSE.x * MASS + (folge.size() - 1) * LUECKE
+	var x0 := (640.0 - breite) / 2.0
+	var t: Tween = null
+	for k in folge.size():
+		var bild := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = BILDER
+		at.region = Rect2(Vector2(int(folge[k]) * GROESSE.x, 0), GROESSE)
+		bild.texture = at
+		bild.size = GROESSE
+		bild.pivot_offset = GROESSE / 2.0
+		bild.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bild.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bild.position = Vector2(
+			x0 + k * (GROESSE.x * MASS + LUECKE) + GROESSE.x * (MASS - 1.0) / 2.0, 120.0
+		)
+		bild.scale = Vector2.ZERO
+		ebene.add_child(bild)
+		if t == null:
+			t = bild.create_tween()
+		t.tween_interval(0.5 if k == 0 else 0.7)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS * 1.1, 0.15)
+		t.tween_property(bild, "scale", Vector2.ONE * MASS, 0.1)
+	return ebene
+
+
+func _comic_weg(ebene: CanvasLayer) -> void:
+	if not is_instance_valid(ebene):
+		return
+	var t := ebene.create_tween()
+	for c in ebene.get_children():
+		t.parallel().tween_property(c, "modulate:a", 0.0, 0.3)
+	t.tween_callback(ebene.queue_free)
+
+
 func benutzen_taste_sendersuchlauf(_obj, _x) -> bool:
 	if not _g("R11d"):
 		await _sag("W4_WERB_MAX_0500")
@@ -2763,14 +2818,18 @@ func ansehen_comic_panels(_obj, _x) -> bool:
 	if folge.is_empty():
 		return true
 	var reihe := folge.map(func(i): return PANELS[i])
+	# R6-FA-18: Der Mini-Comic läuft groß im Bild, Panel für Panel in der gelegten Reihenfolge
+	var comic := _comic_abspielen(folge)
 	if reihe == PANELS:
-		await _szene(
-			["W4_WERB_NAR_0360", "W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"]
-		)
+		await _sag("W4_WERB_NAR_0360")
+		_comic_weg(comic)
+		await _szene(["W4_WERB_MAX_0370", "W4_WERB_WIL_0380", "W4_WERB_FLE_0390"])
 		Zustand.loese("R11d")
 		Zustand.loese("R11")
 		return true
-	await _szene(["W4_WERB_NAR_0320", "W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
+	await _sag("W4_WERB_NAR_0320")
+	_comic_weg(comic)
+	await _szene(["W4_WERB_MAX_0330", "W4_WERB_SIE_0340"])
 	Zustand.setze_wert("W4_PANEL_FEHLER", fehl + 1)
 	if fehl == 0:
 		await _sag("W4_WERB_PIX_0310")
@@ -2888,6 +2947,68 @@ func _angebot() -> void:
 				return
 
 
+## R6-FA-17: „Die Balken rasten ein.“ Eine Sekunde lang glitzert das ganze Bild (Lichtpunkte wie
+## der Effekt „glitzern“, nur bildfüllend und dichter). Läuft neben dem Satz her.
+func _testbild_glitzern() -> void:
+	var raum := R.current
+	if not is_instance_valid(raum) or not raum.has_node("Props") or CQFigur.gesten_aus():
+		return
+	var n := Node2D.new()
+	n.z_index = 50
+	raum.get_node("Props").add_child(n)
+	var sicht := raum.get_viewport().get_canvas_transform().affine_inverse()
+	var oben_links: Vector2 = sicht * Vector2.ZERO
+	var ende := Time.get_ticks_msec() + 1000
+	_glitzern_laufen(n, oben_links, ende)
+
+
+func _glitzern_laufen(n: Node2D, ol: Vector2, ende: int) -> void:
+	while is_instance_valid(n) and Time.get_ticks_msec() < ende:
+		for k in 10:
+			# kleiner Stern: Kreuz aus fünf Pixeln je Arm-Länge 2
+			var p := Polygon2D.new()
+			p.polygon = PackedVector2Array(
+				[
+					Vector2(-1, -3),
+					Vector2(1, -3),
+					Vector2(1, -1),
+					Vector2(3, -1),
+					Vector2(3, 1),
+					Vector2(1, 1),
+					Vector2(1, 3),
+					Vector2(-1, 3),
+					Vector2(-1, 1),
+					Vector2(-3, 1),
+					Vector2(-3, -1),
+					Vector2(-1, -1)
+				]
+			)
+			p.color = Color(1, 1, 0.92, 0.95)
+			p.position = (ol + Vector2(randf_range(0, 640), randf_range(0, 360))).round()
+			n.add_child(p)
+			var t := p.create_tween()
+			t.tween_property(p, "position:x", p.position.x + 3.0, 0.5)
+			t.parallel().tween_property(p, "modulate:a", 0.0, 0.5)
+			t.tween_callback(p.queue_free)
+		await Engine.get_main_loop().process_frame
+	if is_instance_valid(n):
+		await Engine.get_main_loop().create_timer(0.6).timeout
+		if is_instance_valid(n):
+			n.queue_free()
+
+
+func _studio_pause(an: bool) -> void:
+	var raum := R.current
+	if not raum is CQRaum or CQFigur.gesten_aus():
+		return
+	raum.einfrieren(an, ["Zappmann"])
+	var z = C.get_character("Zappmann")
+	if an and z is CQFigur and z.hat_animation("starren"):
+		z.geste_halten("starren", 30.0, false)
+	elif not an and z is CQFigur:
+		z.geste_ende()
+
+
 ## Kampf: Pause, Bild-in-Bild mit Archivband, Stumm, Untertitel, Sendersuchlauf. Falsche Tasten
 ## sagen, was fehlt; Scheitern gibt es nicht.
 func _kampf(t: String) -> void:
@@ -2897,7 +3018,16 @@ func _kampf(t: String) -> void:
 			await _sag("W4_STUD_ZAP_0510")
 		"taste_pause":
 			if schritt == 1:
-				await _szene(["W4_STUD_NAR_0200", "W4_STUD_ZAP_0210", "W4_STUD_MAX_0220"])
+				# R6-FA-15: Für den Erzählsatz steht alles, nur Zappmann starrt und blinzelt
+				await _szene(
+					[
+						_studio_pause.bind(true),
+						"W4_STUD_NAR_0200",
+						_studio_pause.bind(false),
+						"W4_STUD_ZAP_0210",
+						"W4_STUD_MAX_0220"
+					]
+				)
 				Zustand.setze_wert("W4_KAMPF", 2)
 			else:
 				await _sag("W4_STUD_MAX_0580")

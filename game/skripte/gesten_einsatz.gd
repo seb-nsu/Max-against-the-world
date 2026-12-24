@@ -111,6 +111,9 @@ const ZEILE := {
 	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],  # Haarspur auf die Kreuzung
 	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
 	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],
+	# Zwischenspiele: Erzählsätze mit Bewegung (Fable-Review R6-FA-19, R6-FA-20)
+	"ZS2_DACH_NAR_0090": ["PIX", "niesen", "mit"],  # Staubwolke, Pixel niest
+	"ZS3_DACH_NAR_0170": ["OPA", "panik", "mit"],  # Opa verschluckt sich
 }
 
 ## Max redet mit den Händen nur bei ausgewählten Zeilen (Regel aus der Gesten-Regie, 17.11.2026):
@@ -629,6 +632,10 @@ static func hat_zeile(id: String) -> bool:
 	return not zeilen_eintrag(id).is_empty()
 
 
+## Zweite Figur, die zur selben Zeile gleichzeitig eine Geste spielt (Art immer „mit“ oder
+## „halten_mit“), etwa Pixels entsetztes Gesicht neben Omas Hundekuchen (R6-FA-22).
+const ZEILE_DAZU := {"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5]}
+
 ## Geste nur mit diesem Gegenstand im Inventar (Zeile → Gegenstand-ID)
 const NUR_MIT := {"W3_ANK_MAX_0100": "handy"}
 
@@ -638,6 +645,8 @@ static func zeile(id: String) -> void:
 	var e := zeilen_eintrag(id)
 	if e.is_empty() or CQFigur.gesten_aus():
 		return
+	if ZEILE_DAZU.has(id):
+		_dazu(ZEILE_DAZU[id])
 	# Prüffund 88: Gesten mit einem Gegenstand nur, wenn Max ihn wirklich hat
 	if NUR_MIT.has(id) and not I.is_item_in_inventory(Bauplan.gegenstand_script_name(NUR_MIT[id])):
 		return
@@ -666,6 +675,17 @@ static func zeile(id: String) -> void:
 			await c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0)
 		"halten_mit":
 			c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+
+
+## Geste der zweiten Figur einer Zeile, ohne zu warten.
+static func _dazu(e: Array) -> void:
+	var c = Spiel.figur(e[0])
+	if not c is CQFigur or not c.is_inside_tree() or not c.hat_animation(e[1]):
+		return
+	if e[2] == "halten_mit":
+		c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+	else:
+		c.geste(e[1], false)
 
 
 ## Ruhe-Schleife dieser Figur im Raum, sonst "".

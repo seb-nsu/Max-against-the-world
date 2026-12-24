@@ -2057,6 +2057,13 @@ func _code_sicht_weg() -> void:
 	_code_toenung.clear()
 
 
+## R6-FA-13: Tausch Zelle/Kekse wirkt mit dem Erzählsatz; beide Schalter zusammen, damit nie die
+## kalte Zelle mit kalten Keksen im Spielstand steht.
+func _zelle_kuehlt() -> void:
+	Zustand.setze("W3_KEKSE_WARM")
+	_hintergrund_blende("W3_ZELLE_KALT", 0.8)
+
+
 func _tauschen(rid: String, t: Dictionary) -> void:
 	if rid == "testkammer_3":
 		t = _kammer3_tausch(t)
@@ -2071,7 +2078,9 @@ func _tauschen(rid: String, t: Dictionary) -> void:
 		["W3_KAM2_NAR_0090", _hintergrund_blende.bind("W3_LASER_MATT", 0.8)],
 		["W3_KAM2_MAX_0100", _max_durch_den_laser],
 		["W3_KAM3_NAR_0100", _hintergrund_blende.bind("W3_KAM3_TUER", 0.6)],
-		["W3_KAM3_NAR_0150", _bernd_schwebt_davon]
+		["W3_KAM3_NAR_0150", _bernd_schwebt_davon],
+		# R6-FA-13: die Zelle wird mit dem Erzählsatz matt und frostig, nicht erst nach dem Gespräch
+		["W3_KERN_NAR_0440", _zelle_kuehlt]
 	]:
 		var k := zeilen.find(paar[0])
 		if k >= 0:
@@ -2163,6 +2172,17 @@ func option_orakel_oma_0150() -> bool:
 	return false
 
 
+## R6-FA-12: Das Sparschwein zerbricht zur zweiten Blase von W3_KUCH_NAR_0200 („Scherben …“), nicht
+## erst nach dem Gespräch. Der Schalter blendet die Küche auf das Scherben-Bild über (wie R4).
+func _sparschwein_faellt(blase: String) -> void:
+	if blase != "W3_KUCH_NAR_0200_2":
+		return
+	if Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
+		Spiel.zeile_gesagt.disconnect(_sparschwein_faellt)
+	CQEffekte.wackeln(1.0, 0.3)
+	Zustand.setze("W3_SPARSCHWEIN_ZERBROCHEN")
+
+
 func ansehen_kochbuch(obj, _x) -> bool:
 	if obj is Object:
 		await obj.ansehen()
@@ -2175,16 +2195,54 @@ func ansehen_kochbuch(obj, _x) -> bool:
 ## Bild (Review 20.11., W3-R07-02). Die Blase kommt über die
 ## Objektstimme der Uhr (wie Brunnen und Spiegel in Welt 1), mit eigener kleiner Stimme (KUC).
 func benutzen_kuckucksuhr(obj, _x) -> bool:
+	var vogel := _kuckuck_raus()
 	await _sag("W3_KUCH_NAR_0610")
 	const RUF := "W3_KUCH_KUC_0615"
 	Spiel.protokoll.append(RUF)
 	Spiel.zeile_gesagt.emit(RUF)
 	if not Spiel.testmodus and obj is PopochiuClickable:
 		await Spiel._objekt_sagt("KUC", obj, RUF)
+	_kuckuck_rein(vogel)
 	await _sag("W3_KUCH_MAX_0620")
 	if Zustand.ist("W3_PIXEL_AUF_LEITUNG"):
 		await _sag("W3_KUCH_PIX_0630")
 	return true
+
+
+## R6-FA-14: Der Kuckuck (PixelLab, 24.12.) schnellt aus dem Türchen der Uhr (Loch bei 210/114 im
+## Küchenbild), nickt beim Ruf und fährt danach wieder hinein.
+const KUCKUCK_LOCH := Vector2(211, 114)
+
+
+func _kuckuck_raus() -> Sprite2D:
+	var raum := R.current
+	if Spiel.testmodus or not is_instance_valid(raum) or _raum_id() != "kueche_orakel":
+		return null
+	var v := Sprite2D.new()
+	v.texture = preload("res://grafik/ambiente/w3_kuckuck.png")
+	v.offset = Vector2(4, -2)  # dreht um den Ansatz am Türchen (Körper rechts, Kopf links)
+	v.position = KUCKUCK_LOCH
+	v.scale = Vector2(0.1, 0.1)
+	v.z_index = 1
+	raum.add_child(v)
+	var t := v.create_tween()
+	t.tween_interval(0.3)
+	t.tween_property(v, "scale", Vector2(1.15, 1.15), 0.12)
+	t.parallel().tween_property(v, "position:x", KUCKUCK_LOCH.x - 7.0, 0.12)
+	t.tween_property(v, "scale", Vector2.ONE, 0.08)
+	for k in 6:
+		t.tween_property(v, "rotation_degrees", -12.0 if k % 2 == 0 else 0.0, 0.18)
+	return v
+
+
+func _kuckuck_rein(v: Sprite2D) -> void:
+	if not is_instance_valid(v):
+		return
+	var t := v.create_tween()
+	t.tween_property(v, "rotation_degrees", 0.0, 0.05)
+	t.tween_property(v, "position:x", KUCKUCK_LOCH.x, 0.15)
+	t.parallel().tween_property(v, "scale", Vector2(0.1, 0.1), 0.15)
+	t.tween_callback(v.queue_free)
 
 
 func gegenstand_orakel_oma(_obj, iid) -> bool:
@@ -2445,6 +2503,8 @@ func antworten_kalle_0400() -> Variant:
 ## Pixels Radio-Kommentar zum Welttag der vergessenen Geburtstage (0250) nur, wenn Kalle ihn schon auf
 ## die Leitung gelegt hat; die Oma ist auch beim ersten Simulationsbesuch erreichbar (Lektorat 07.12.).
 func antworten_orakel_oma_0150() -> Variant:
+	if not Zustand.geloest("R4") and not Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
+		Spiel.zeile_gesagt.connect(_sparschwein_faellt)
 	if Zustand.ist("W3_PIXEL_AUF_LEITUNG"):
 		return null
 	for o in Bauplan.dialog("OrakelOma").get("optionen", []):

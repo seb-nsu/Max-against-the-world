@@ -137,13 +137,35 @@ func licht_anwenden() -> void:
 		amb.modulate = Color(l.r, l.g, l.b, amb.modulate.a)
 
 
+## Bildfolgen und Ausschnitte im Hintergrund stehen (einfrieren)
+var _effekte_halten := false
+
+
+## Alles hält an (Fernbedienung „Pause“ im Studio, R6-FA-15): Bildfolgen und Ausschnitte im
+## Hintergrund und die Animationen aller Figuren außer den genannten (script_name).
+func einfrieren(an: bool, ausser: Array = []) -> void:
+	_effekte_halten = an
+	if not has_node("Characters"):
+		return
+	for c in get_node("Characters").get_children():
+		if String(c.get("script_name")) in ausser:
+			continue
+		var ap := c.get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if ap == null:
+			continue
+		if an and ap.is_playing():
+			ap.pause()
+		elif not an and not ap.is_playing() and ap.assigned_animation != "":
+			ap.play()
+
+
 func _process(_delta: float) -> void:
 	# Auch Figuren, die ohne Laufen versetzt werden (Marker, Szenen), bekommen ihre Größe
 	if tiefe_aktiv():
 		tiefe_anwenden()
 	if (bauplan().has("licht") or bauplan().has("licht_nach")) and not Engine.is_editor_hint():
 		licht_anwenden()
-	if not _effekte.is_empty():
+	if not _effekte.is_empty() and not _effekte_halten:
 		_effekte_bewegen(_delta)
 	if not _ebenen.is_empty():
 		_ebenen_bewegen()

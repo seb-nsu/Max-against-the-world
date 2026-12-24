@@ -46,6 +46,8 @@ var texte := {}
 var _arena: Control
 var _knoepfe := {}
 var _cicero_x := LINIE_X
+## Höhe über dem Boden beim Abgang über die Mauer (R6-FA-11)
+var _cicero_hoch := 0.0
 ## Linie (1 bis 5, 6 = Mauer) → Stärke des goldenen Leuchtens (1 bis 0)
 var _gold := {}
 ## Stand der Sonne im Zeitraffer (0 bis 1), -1 = normaler Tag
@@ -123,7 +125,37 @@ func treffer() -> void:
 	_gold[ringen.linie] = 1.0
 	_jubel = 1.0
 	_knoepfe_setzen()
-	await _cicero_nach(_x_der_linie(ringen.linie), 0.45)
+	# Der letzte Treffer drückt ihn nur an die Mauer; hinüber geht es mit abgang() zum Erzählsatz
+	var ziel := MAUER_X - 16.0 if ringen.gewonnen() else _x_der_linie(ringen.linie)
+	await _cicero_nach(ziel, 0.45)
+
+
+## Ciceros Abgang (W2_RING_NAR_0230): mit dem Rücken an der Mauer, dann auf der Mauer, dann dahinter.
+func abgang() -> void:
+	if Spiel.testmodus:
+		_cicero_x = _x_der_linie(ringen.linie)
+		return
+	await get_tree().create_timer(0.6).timeout
+	var t := create_tween()
+	t.tween_property(self, "_cicero_x", MAUER_X, 0.45)
+	(
+		t
+		. parallel()
+		. tween_property(self, "_cicero_hoch", 22.0, 0.45)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_OUT)
+	)
+	t.tween_interval(0.5)
+	t.tween_property(self, "_cicero_x", MAUER_X + 34.0, 0.4)
+	(
+		t
+		. parallel()
+		. tween_property(self, "_cicero_hoch", 0.0, 0.4)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
+	await t.finished
+	blasen_setzen()
 
 
 ## Fehlversuch: Ciceros dreistündige Rede im Zeitraffer. Die Sonne wandert, alle schlafen ein.
@@ -276,5 +308,12 @@ func _zeichnen() -> void:
 	var cic := "rede" if kippt == 0.0 else "idle"
 	schatten(a, Vector2(_cicero_x, BODEN), 48.0)
 	figur_bild(
-		a, Vector2(_cicero_x, BODEN), "cicero", cic, takt("cicero", cic), 200.0 * MASS, true, kippt
+		a,
+		Vector2(_cicero_x, BODEN - _cicero_hoch),
+		"cicero",
+		cic,
+		takt("cicero", cic),
+		200.0 * MASS,
+		true,
+		kippt
 	)
