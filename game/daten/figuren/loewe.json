@@ -150,7 +150,7 @@
   "krone_drehen": {
    "von": 28,
    "bilder": 8,
-   "ms": 60,
+   "ms": 90,
    "schleife": false,
    "folge": [
     0,

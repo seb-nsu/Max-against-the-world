@@ -1267,3 +1267,10 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Kopfbedeckung aus dem Kopf der Grundfigur ableiten.** Der Pilzhut war aufgemalt. Jetzt: normaler Max, Haare oben weg, Hut je Bild am Kopf ausgerichtet, für Seite, vorn und hinten.
 - **Gegenstand im Raum bestimmt die Hand.** Gerds Hand am Glücksrad lässt sich nur in der Raumaufnahme beurteilen; Rad und Zug brauchen denselben Zeitpunkt (`RAD_ZUG_VERZUG`).
 - **`game/.godot` nie per Hardlink in einen zweiten Arbeitsordner legen.** Der Import schreibt an Ort und Stelle und verdirbt den Zwischenspeicher beider Ordner. Lieber neu importieren.
+
+## 57. Fünfte Nacharbeit: Blickrichtung und Gegenstände (25. Dezember 2026)
+
+- **Alle Figurenblätter schauen nach rechts.** Dr. Werbepause war nach links gezeichnet: Er sah von Max weg und rannte rückwärts aus dem Bild. Auf der Übersichtsseite fällt so etwas nicht auf, nur im Raum. Nach neuen Blättern einmal alle Standbilder nebeneinander ansehen.
+- **Ein Gesicht ändern heißt: in jeder Bewegung ändern.** Die neue Nase des Sitcom-Vaters steht in allen Zellen, auch im Sprung und auf der Kiste; die Lage kommt aus dem Vergleich von Auge und Ohr mit dem Grundbild.
+- **Getragene Gegenstände vom Inventarbild ableiten** (Farbe, Rand, Merkmal wie der Kaffeering), nicht neu erfinden lassen.
+- **Erstarren wirkt mitten im Schritt.** Eine angehaltene Pose mit gehobenem Bein und wandernden Augen liest sich sofort, hochgezogene Schultern nicht.
