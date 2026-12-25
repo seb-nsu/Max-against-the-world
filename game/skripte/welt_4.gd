@@ -313,6 +313,8 @@ const PANEL_FELD := preload("res://oberflaeche/minispiel_panels.gd")
 var _tanz_fehler := 0
 ## Verwandlungen von Käse und Banane beim Betreten, gesagt nach dem Übergang (R5-W4-12)
 var _genre_zeilen := []
+## Sturz in den Bottich oder Albtraum, solange das Bild steht (W4-215)
+var _bildszene: CQW4Szenen = null
 #endregion
 
 
@@ -2980,7 +2982,9 @@ func _einzelbilder() -> void:
 	await _szene(
 		[
 			"W4_FABR_MAX_0260",
+			func(): _bildszene = CQW4Szenen.sturz_an(),
 			"W4_FABR_NAR_0270",
+			func(): await CQW4Szenen.sturz_aus(_bildszene),
 			_max_pose.bind(EINZELBILD_POSE[2]),
 			"W4_FABR_MAX_0280",
 			_max_pose.bind(""),
@@ -2997,6 +3001,8 @@ func _einzelbilder() -> void:
 	Zustand.loese("R10c")
 	Zustand.loese("R10")
 	_bildvarianten(_raum_id())  # jetzt Käsemann
+	if is_instance_valid(_bildszene):
+		_bildszene.queue_free()  # ab hier zeigt der Hintergrund selbst den offenen Bottich
 
 
 #endregion
@@ -3302,9 +3308,12 @@ func _angebot() -> void:
 				await _szene(
 					[
 						"W4_STUD_MAX_0070",
+						func(): _bildszene = await CQW4Szenen.albtraum_an(),
 						"W4_STUD_NAR_0100",
 						"W4_STUD_MAX_0110",
+						func(): await CQW4Szenen.albtraum_pixel(_bildszene),
 						"W4_STUD_PIX_0120",
+						func(): CQW4Szenen.albtraum_aus(_bildszene),
 						"W4_STUD_NAR_0130",
 						"W4_STUD_ZAP_0140"
 					]

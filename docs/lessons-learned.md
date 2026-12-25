@@ -1245,3 +1245,9 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Wer hinter einem Tisch steht, braucht auch die Gegenstände auf dem Tisch im Vordergrund**, nicht nur die Tischfront.
 - **Ein Wurf beginnt in der Hand.** Den Startpunkt am Bild messen, in dem die Hand sich öffnet, und die Figur vorher neben das Ziel stellen.
 - **`--cq-bauen` hat im Friedhof den Laufbereich aus der Szene gelöscht.** Nach dem Bau `git diff game/game/rooms` ansehen.
+## 54. Bildszenen statt Erzählsatz (24. Dezember 2026, Review R6-W4-215)
+
+- Sturz in den Bottich und Albtraum: Schlüsselbild mit PixelLab `edit_image_pro_flash` aus dem vorhandenen Bild ändern, dann `animate_image_pixminimax` zwischen erstem und letztem Bild. Bis 256 × 256 klappt das auch mit einem Ausschnitt des Raums.
+- Solange eine Bildszene Max und Pixel selbst zeichnet, die echten Figuren ganz ausblenden (`visible`), sonst stehen sie doppelt da. Ein Raumbild als Kulisse gehört auf z −1, sonst verdeckt es die Nebenfiguren.
+- Die Erzählzeile steht oben bei y = 52. Spielt die Szene dort, `Spiel.erzaehl_y` für ihre Dauer umsetzen.
+- Bilder derselben Figur aus verschiedenen Gesten haben verschiedene Fußhöhen in der Zelle: vor dem Einbau die Unterkanten messen.
