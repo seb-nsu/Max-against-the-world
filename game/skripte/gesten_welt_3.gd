@@ -45,7 +45,7 @@ const ZEILE := {
 	"W3_KUCH_ORA_0010": ["ORA", "ofen", "mit"],  # Backblech in den Ofenhandschuhen
 	"W3_KUCH_ORA_0050": ["ORA", "zum_regal", "mit"],
 	"W3_KUCH_ORA_0160": ["ORA", "stirn", "halten_mit", 2.0],  # lange Pause, Handschuh an der Stirn
-	"W3_KUCH_ORA_0170": ["ORA", "sparschwein", "vor"],  # seufzt, reicht das Sparschwein
+	"W3_KUCH_ORA_0170": ["ORA", "zum_regal", "vor"],  # seufzt, zeigt zum Sparschwein im Regal (Max holt es selbst)
 	# W3_KUCH_NAR_0200 (Max nimmt das Sparschwein und schüttelt es): in welt_3.gd, _sparschwein_schuetteln
 	"W3_KUCH_ORA_0220": ["ORA", "kehren", "mit"],
 	# Büroturm (Rätsel 6)

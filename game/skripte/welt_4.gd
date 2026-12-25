@@ -1814,7 +1814,7 @@ func _gerd_ans_rad(hin: bool) -> void:
 ## (tools/nacharbeit/gluecksrad_scheibe.py); die Scheibe dreht drei volle Runden und läuft aus, steht danach
 ## also genau wie im Hintergrund und verschwindet wieder.
 const RAD_MITTE := Vector2(172.5, 196.0)
-const RAD_ZUG_VERZUG := 0.75  # rad_drehen: die Faust zieht ab Bild 5 (Folge 0,1,2,3,3,4 … zu 120 ms) herunter
+const RAD_ZUG_VERZUG := 1.0  # rad_drehen: die Faust zieht ab Bild 7 (zehnter Takt zu 110 ms) herunter
 const RAD_DAUER := 3.6
 
 

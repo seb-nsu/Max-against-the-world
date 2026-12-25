@@ -17,7 +17,7 @@
    "schleife": true
   },
   "kopf_einziehen": {
-   "von": 31,
+   "von": 24,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -50,17 +50,16 @@
    ]
   },
   "laufen": {
-   "von": 15,
+   "von": 8,
    "bilder": 8,
    "ms": 110,
    "schleife": true
   },
   "rennen": {
-   "von": 23,
+   "von": 16,
    "bilder": 8,
    "ms": 100,
    "schleife": true
   }
- },
- "spalten": 31
+ }
 }

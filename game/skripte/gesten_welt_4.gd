@@ -168,7 +168,7 @@ const WARTEN := {
 	],
 	# 9.12. (Prüfung der Werkzeuge): Figuren, die bisher nur ihre Ruhe-Schleife hatten. Nur Gesten,
 	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
-	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
+	# passende Bewegung im Bogen (hinlegen und davonschweben enden anders, der Seitschritt gehört zum Aufzug).
 	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
 	# Fable-Review R6-AN-103: drehbuch_suchen nicht als Warte-Geste (das Heft klemmt im Stand schon unter dem Arm)
 	"erzaehler": [{gesten = ["fluestern"], raum = "savanne", abstand = [20.0, 40.0]}],

@@ -8,16 +8,10 @@
    "von": 0,
    "bilder": 4,
    "ms": 310,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3
-   ]
+   "schleife": true
   },
   "talk": {
-   "von": 32,
+   "von": 20,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,14 +39,14 @@
    ]
   },
   "walk": {
-   "von": 46,
-   "bilder": 12,
-   "ms": 78,
+   "von": 34,
+   "bilder": 16,
+   "ms": 70,
    "schleife": true,
-   "schritt_px": 84
+   "schritt_px": 134
   },
   "abstauben": {
-   "von": 38,
+   "von": 26,
    "bilder": 5,
    "ms": 140,
    "schleife": false,
@@ -76,7 +70,7 @@
    ]
   },
   "decke_ansehen": {
-   "von": 18,
+   "von": 8,
    "bilder": 2,
    "ms": 130,
    "schleife": false,
@@ -93,7 +87,7 @@
    ]
   },
   "kuchenteller": {
-   "von": 43,
+   "von": 31,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -119,7 +113,7 @@
    ]
   },
   "massband": {
-   "von": 22,
+   "von": 10,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -136,7 +130,7 @@
    ]
   },
   "zauberstab_einsetzen": {
-   "von": 24,
+   "von": 12,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -162,7 +156,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 28,
+   "von": 16,
    "bilder": 4,
    "ms": 310,
    "schleife": true
@@ -173,6 +167,5 @@
    "ms": 126,
    "schleife": true
   }
- },
- "spalten": 38
+ }
 }

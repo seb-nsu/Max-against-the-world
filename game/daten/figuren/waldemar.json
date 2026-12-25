@@ -18,13 +18,13 @@
   },
   "walk": {
    "von": 8,
-   "bilder": 12,
-   "ms": 67,
+   "bilder": 16,
+   "ms": 64,
    "schleife": true,
-   "schritt_px": 144
+   "schritt_px": 180
   },
   "talk": {
-   "von": 30,
+   "von": 34,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -52,7 +52,7 @@
    ]
   },
   "regelbuch": {
-   "von": 36,
+   "von": 40,
    "bilder": 12,
    "ms": 150,
    "schleife": true,
@@ -84,7 +84,7 @@
    ]
   },
   "musical": {
-   "von": 48,
+   "von": 52,
    "bilder": 7,
    "ms": 130,
    "schleife": true,
@@ -104,7 +104,7 @@
    ]
   },
   "fussbad": {
-   "von": 55,
+   "von": 59,
    "bilder": 20,
    "ms": 120,
    "schleife": false,
@@ -145,13 +145,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 26,
+   "von": 30,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 20,
+   "von": 24,
    "bilder": 6,
    "ms": 110,
    "schleife": true,

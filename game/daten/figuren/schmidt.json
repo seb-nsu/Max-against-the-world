@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 38,
+   "von": 25,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -64,7 +64,7 @@
    ]
   },
   "brille_ab": {
-   "von": 44,
+   "von": 31,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -94,37 +94,49 @@
    ]
   },
   "fliege": {
-   "von": 13,
-   "bilder": 3,
+   "von": 8,
+   "bilder": 9,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
-    0,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    7,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
     2,
     1,
-    1,
-    0,
     0,
     0
    ]
   },
   "walk": {
-   "von": 50,
+   "von": 37,
    "bilder": 17,
    "ms": 100,
    "schleife": true,
    "schritt_px": 119
   },
   "hausschuh": {
-   "von": 67,
+   "von": 54,
    "bilder": 22,
    "ms": 100,
    "schleife": false,
@@ -155,7 +167,7 @@
    ]
   },
   "kopierer": {
-   "von": 89,
+   "von": 76,
    "bilder": 21,
    "ms": 75,
    "schleife": false,
@@ -187,7 +199,7 @@
    ]
   },
   "rede_geste": {
-   "von": 30,
+   "von": 17,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -225,7 +237,7 @@
    ]
   },
   "stumm": {
-   "von": 33,
+   "von": 20,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -251,7 +263,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 36,
+   "von": 23,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -263,5 +275,5 @@
    "schleife": true
   }
  },
- "spalten": 44
+ "spalten": 96
 }

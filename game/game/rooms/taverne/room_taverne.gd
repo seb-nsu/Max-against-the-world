@@ -121,10 +121,10 @@ func r1a_loesen() -> void:
 
 
 ## Pixel umgarnt Minka (W1-B04, 0950 „Umgarnen-Animation beginnt“). Minka ist in Pixels Bildern
-## mitgemalt (rechts neben ihm, 7 Pixel rechts der Bildmitte): Pixel geht so neben Minka, dass die
+## mitgemalt (rechts neben ihm, 40 Pixel rechts der Bildmitte): Pixel geht so neben Minka, dass die
 ## gemalte Minka auf der echten steht, und die echte Minka ist für die Dauer der Bewegung weg
 ## (Entscheidung 7, gesten-regie-entscheidungen.md).
-const MINKA_IM_BILD := 7.0
+const MINKA_IM_BILD := 40.0
 
 
 func _pixel_umgarnt_minka() -> void:
@@ -141,8 +141,7 @@ func _pixel_umgarnt_minka() -> void:
 	C.Minka.visible = false
 	await C.Pixel.geste("minka_umgarnen")
 	C.Minka.visible = true
-	# R5-AN-55: Danach sitzt Pixel neben Minka, nicht auf ihr, und schaut sie an
-	await C.Pixel.laufen_zu(Vector2(m.x - 46.0 * absf(C.Pixel.scale.x), m.y + 2.0), 50.0)
+	# R5-AN-55: Die Bewegung endet neben Minka, dort setzt Pixel sich und schaut sie an
 	C.Pixel.schauen_zu(m.x)
 
 

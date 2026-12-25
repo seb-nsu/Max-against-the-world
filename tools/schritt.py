@@ -44,8 +44,7 @@ FEST = {
     ("sitcom_vater", "walk_leer"): (100, "wie walk (Vater ohne Huhn, gleiche Skelette)"),
     ("dr_werbepause", "rennen"): (300, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                        "Rennzyklus mit Flugphase, Standfuß ~25 px je Bild; das Blatt schaut nach links"),
-    ("zeldina_finale", "walk"): (84, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
-                                     "Rocksaum verdeckt die Sohlen, Band-Messung 56"),
+    ("zeldina_finale", "walk"): (134, "PixelLab-Gang 25.12.2026, dritte Runde: 16 Bilder, Schuhe wandern rund 8,4 px je Bild"),
     ("maklerin", "walk"): (68, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                "Band-Messung 84"),
     ("moderwort", "walk"): (112, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
@@ -54,8 +53,7 @@ FEST = {
                               "Band-Messung 96 (Rocksaum)"),
     ("stabmacher", "walk"): (84, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                   "Band-Messung 96"),
-    ("waldemar", "walk"): (144, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
-                                "breite Füße überlappen, Band-Messung 120"),
+    ("waldemar", "walk"): (180, "PixelLab-Gang 25.12.2026, dritte Runde: 16 Bilder, Standfuß 11 bis 12 px je Bild"),
     ("zeldina", "walk"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
                                "Rocksaum verdeckt die Stiefel, Band-Messung 96"),
     ("hermes", "joggen"): (132, "P6 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen (Knöchel im Skelett und Farbvergleich am Fuß); "
@@ -75,7 +73,7 @@ FEST = {
     ("leonidas", "walk"): (85, "Beine im Schnitt des Stands (24.12.2026, tools/lauf_rig/leonidas_beine.py): der "
                                "Standfuß wandert je Zyklus 85 px"),
     ("leonidas", "rueckwaerts"): (85, "sein Gang in umgekehrter Bildfolge: gleiche Schrittweite wie walk"),
-    ("schwarze_katze", "walk"): (38, "Messung greift nicht (dunkle Pfoten); Wert aus belege/an-a/gaenge.csv"),
+    ("schwarze_katze", "walk"): (27, "PixelLab-Gang 25.12.2026, dritte Runde: 12 Bilder, Pfoten 2 bis 2,5 px je Bild"),
     ("goblin_2", "walk"): (48, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß in "
                                "den untersten 2 Zeilen 4 px je Bild, Band-Messung 60 (Hosenbeine im Band)"),
     ("kommissar", "walk"): (90, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
@@ -110,13 +108,15 @@ FEST = {
     ("max_kaesemann", "gehen_vorn"): (58, "wie Max"),
     ("max_kaesemann", "gehen_hinten"): (58, "wie Max"),
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
-    ("max_pilz", "gehen_hinten"): (72, "wie Max"),
+    ("max_pilz", "gehen_hinten"): (58, "wie Max"),
     ("xxl_ziege", "walk"): (125, "PixelLab-Gang 25.12.2026, 12 Bilder: Hufe von Hand nachgemessen, Band-Messung 60"),
     ("xxl_ziege", "gehen"): (125, "wie walk (25.12.2026)"),
     ("schmiede_ziege", "gehen"): (66, "PixelLab-Gang 25.12.2026, 8 Bilder: Hufe wandern rund 8 px je Bild"),
     ("cicero", "walk"): (92, "PixelLab-Gang 25.12.2026: läuft nach links, Standfuß 7 bis 8 px je Bild"),
     ("tourist", "walk"): (75, "PixelLab-Gang 25.12.2026: ein Doppelschritt aus dem Stand, Standfuß nachgemessen"),
     ("touristin", "walk"): (60, "PixelLab-Gang 25.12.2026: ein Schritt aus dem Stand, Standfuß nachgemessen"),
+    ("toadi", "walk"): (58, "PixelLab-Gang 25.12.2026, dritte Runde: 16 Bilder, Schuhe 3,5 bis 4 px je Bild"),
+    ("pixel", "walk"): (42, "PixelLab-Gang 25.12.2026, dritte Runde: 12 Bilder, Pfoten 3,5 px je Bild"),
 }
 GRENZE = 0.15
 

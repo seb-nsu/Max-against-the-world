@@ -1259,3 +1259,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Hineingehen mit Maske:** Tonne, Bottich und Kellertür zeigen die Figur als Kopie in einem `Polygon2D` mit `clip_children`. So verdeckt der Rand die Figur, statt dass sie davor oder dahinter springt.
 - **Hingestelltes bleibt stehen.** Liegt der Gegenstand nur im Gestenbild, ist er mit dem nächsten Bild weg. Ab dem Bild des Loslassens ein eigenes Ding zeigen.
 - **Leere Hände brauchen einen eigenen Gang.** Humbert trug den Krug im Gang; PixelLab macht aus einem Standbild mit gleichem ersten und letzten Bild (`animate_image_pixminimax`, 8 Bilder, 1 Gen.) eine saubere Schleife.
+
+## 56. Dritte Nacharbeit: Gänge am Stück und Paare im Bild (25. Dezember 2026)
+
+- **Gang aus der ganzen Figur statt aus Teilen.** `animate_image_pixminimax` mit demselben Bild als Anfang und Ende gibt einen geschlossenen Gang, bei dem Hose, Schuhe und Unterrock in jedem Bild gleich bleiben. Danach Schrittlänge messen (`tools/schritt.py`), sonst rutschen die Füße.
+- **Zwei Figuren in einer Zelle: die zweite aus ihrem eigenen Bogen einsetzen.** Minka war beim Umgarnen größer als sonst und sprang beim Wechsel. Startbild deshalb aus beiden Stand-Sprites im Maßstab des Raums zusammensetzen und danach animieren.
+- **Kopfbedeckung aus dem Kopf der Grundfigur ableiten.** Der Pilzhut war aufgemalt. Jetzt: normaler Max, Haare oben weg, Hut je Bild am Kopf ausgerichtet, für Seite, vorn und hinten.
+- **Gegenstand im Raum bestimmt die Hand.** Gerds Hand am Glücksrad lässt sich nur in der Raumaufnahme beurteilen; Rad und Zug brauchen denselben Zeitpunkt (`RAD_ZUG_VERZUG`).
+- **`game/.godot` nie per Hardlink in einen zweiten Arbeitsordner legen.** Der Import schreibt an Ort und Stelle und verdirbt den Zwischenspeicher beider Ordner. Lieber neu importieren.

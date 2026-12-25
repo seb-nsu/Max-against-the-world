@@ -41,7 +41,7 @@
    "schleife": true
   },
   "keuchen": {
-   "von": 48,
+   "von": 54,
    "bilder": 4,
    "ms": 180,
    "schleife": true
@@ -76,10 +76,10 @@
   },
   "walk": {
    "von": 38,
-   "bilder": 10,
-   "ms": 60,
+   "bilder": 16,
+   "ms": 40,
    "schleife": true,
-   "schritt_px": 100
+   "schritt_px": 58
   },
   "ruhe_gemalt": {
    "von": 28,

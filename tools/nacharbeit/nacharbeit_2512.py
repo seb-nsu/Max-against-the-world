@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Zweite Nacharbeit vom 25.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
+"""Zweite und dritte Nacharbeit vom 25.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
 und das Tempo aller Gesten (sie waren oft kürzer als eine Sekunde, der gesprochene Satz dauert 4 bis 15).
 
-In quellen/nacharbeit_2512/ liegen je geänderter Bewegung ein Streifen <figur>__<bewegung>.png und in angaben.json
+In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/ (dritte Runde) liegen je geänderter Bewegung ein Streifen <figur>__<bewegung>.png und in angaben.json
 die Werte dazu. Einträge ohne „zellen“ behalten ihre Bilder und ändern nur Tempo oder Bildfolge. Das Skript liest den
 Arbeitsstand und ist wiederholbar, auch nach einem Merge von main.
 
@@ -18,17 +18,17 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 import nacharbeit_2412 as N  # noqa: E402
 
-Q = Path(__file__).parent / "quellen/nacharbeit_2512"
+RUNDEN = [Path(__file__).parent / "quellen" / q for q in ("nacharbeit_2512", "nacharbeit_2512_3")]
 
 
-def streifen(fig: str, name: str, n: int) -> list:
-    s = np.asarray(Image.open(Q / f"{fig}__{name}.png").convert("RGBA"))
+def streifen(quelle: Path, fig: str, name: str, n: int) -> list:
+    s = np.asarray(Image.open(quelle / f"{fig}__{name}.png").convert("RGBA"))
     assert s.shape[1] % n == 0, (fig, name, s.shape, n)
     b = s.shape[1] // n
     return [s[:, i * b : (i + 1) * b] for i in range(n)]
 
 
-def einbauen(fig: str, tabelle: dict) -> None:
+def einbauen(quelle: Path, fig: str, tabelle: dict) -> None:
     pfad = N.R / f"game/daten/figuren/{fig}.json"
     d = json.loads(pfad.read_text(encoding="utf-8"))
     neu = {}
@@ -40,7 +40,7 @@ def einbauen(fig: str, tabelle: dict) -> None:
             del werte["folge"]
         assert max(werte.get("folge", [0])) < n, (fig, name, werte, n)
         if "zellen" in angaben:
-            neu[name] = (streifen(fig, name, n), werte)
+            neu[name] = (streifen(quelle, fig, name, n), werte)
         else:
             alt = d["animationen"][name]
             d["animationen"][name] = {"von": alt["von"], "bilder": n, **werte}
@@ -66,11 +66,15 @@ def mundbilder(figuren: list) -> None:
 
 
 def main() -> None:
-    angaben = json.loads((Q / "angaben.json").read_text(encoding="utf-8"))
-    figuren = sys.argv[1:] or list(angaben)
-    for fig in figuren:
-        einbauen(fig, angaben[fig])
-    mundbilder([f for f in figuren if "talk" in angaben[f]])
+    geredet = set()
+    for quelle in RUNDEN:
+        angaben = json.loads((quelle / "angaben.json").read_text(encoding="utf-8"))
+        for fig in sys.argv[1:] or list(angaben):
+            if fig in angaben:
+                einbauen(quelle, fig, angaben[fig])
+                if "talk" in angaben[fig]:
+                    geredet.add(fig)
+    mundbilder(sorted(geredet))
 
 
 if __name__ == "__main__":

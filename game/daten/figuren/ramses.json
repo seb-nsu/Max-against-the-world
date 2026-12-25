@@ -17,7 +17,7 @@
    "schleife": true
   },
   "kopftuch": {
-   "von": 49,
+   "von": 37,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -50,7 +50,7 @@
    ]
   },
   "talk": {
-   "von": 28,
+   "von": 24,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -78,7 +78,7 @@
    ]
   },
   "unentschlossen": {
-   "von": 12,
+   "von": 10,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -129,7 +129,7 @@
    ]
   },
   "zepter_tauschen": {
-   "von": 17,
+   "von": 15,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -172,7 +172,7 @@
    ]
   },
   "zepter_wiegen": {
-   "von": 42,
+   "von": 30,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -209,13 +209,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 24,
+   "von": 20,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 10,
+   "von": 8,
    "bilder": 2,
    "ms": 150,
    "schleife": true,
@@ -232,6 +232,5 @@
     1
    ]
   }
- },
- "spalten": 34
+ }
 }

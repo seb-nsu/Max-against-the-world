@@ -2931,22 +2931,45 @@ func _sandalen_fliegen() -> void:
 	):
 		return
 	var tex: Texture2D = load(pfad)
-	var fuss: Vector2 = C.Max.position + Vector2(0, -4)
-	for ziel in [fuss + Vector2(700, -260), fuss + Vector2(-60, -420)]:
-		var sp := Sprite2D.new()
-		sp.texture = tex
-		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.scale = Vector2.ONE * clampf(26.0 / maxf(tex.get_width(), 1.0), 0.2, 1.0)
-		sp.z_index = 60
-		sp.position = fuss
-		R.current.add_child(sp)
-		var dauer := 1.4 if ziel.x > fuss.x else 1.1
-		var t := sp.create_tween().set_parallel()
-		t.tween_property(sp, "position", ziel, dauer).set_trans(Tween.TRANS_QUAD).set_ease(
-			Tween.EASE_OUT
-		)
-		t.tween_property(sp, "rotation", TAU * 3.0 * signf(ziel.x - fuss.x + 0.1), dauer)
-		t.chain().tween_callback(sp.queue_free)
+	var fuss: Vector2 = C.Max.position + Vector2(-6, -6)
+	# Sebastian 25.12.2026: „das sieht man nicht richtig … langsamer und deutlicher“. Beide steigen erst flatternd
+	# neben Max auf, bleiben kurz in der Luft stehen und fliegen dann davon.
+	# Je Sandale: Halt in der Luft, Ziel (Agora rechts, Sonne links oben), Wartezeit davor, Blick
+	var wege := [
+		[Vector2(56, -112), Vector2(260, -330), 0.0, -1.0],
+		[Vector2(-66, -132), Vector2(-330, -400), 0.35, 1.0]
+	]
+	for w: Array in wege:
+		_sandale_fliegt(tex, fuss, w)
+	# Der Erzähler setzt ein, wenn beide in der Luft stehen
+	await get_tree().create_timer(1.6).timeout
+
+
+func _sandale_fliegt(tex: Texture2D, fuss: Vector2, weg: Array) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.scale = Vector2(weg[3], 1.0)  # im Bild zeigt die Spitze nach links
+	sp.z_index = 60
+	sp.position = fuss
+	R.current.add_child(sp)
+	var halt: Vector2 = fuss + weg[0]
+	var ziel: Vector2 = fuss + weg[1]
+	var steigen := func(k: float) -> void:
+		sp.position = fuss.lerp(halt, k) + Vector2(sin(k * TAU * 1.5) * 9.0, 0.0)
+		sp.rotation = sin(k * TAU * 3.0) * 0.22
+	var schweben := func(k: float) -> void:
+		sp.position = halt + Vector2(0.0, sin(k * TAU * 2.0) * 5.0)
+		sp.rotation = sin(k * TAU * 4.0) * 0.16
+	var davon := func(k: float) -> void:
+		sp.position = halt.lerp(ziel, k * k) + Vector2(0.0, sin(k * TAU * 3.0) * 6.0)
+		sp.rotation = lerpf(0.0, 0.35 * weg[3], k) + sin(k * TAU * 5.0) * 0.14
+	var t := sp.create_tween()
+	t.tween_interval(maxf(weg[2], 0.01))
+	t.tween_method(steigen, 0.0, 1.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_method(schweben, 0.0, 1.0, 1.0)
+	t.tween_method(davon, 0.0, 1.0, 2.0)
+	t.tween_callback(sp.queue_free)
 
 
 func _wurf_fliegt(bild: String) -> void:
