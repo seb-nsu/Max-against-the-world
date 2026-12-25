@@ -20,7 +20,14 @@ const PIXEL_AUFRECHT := 21.0  # diese beiden Bilder liegen in der Zelle höher
 const OFFEN_BILD := "res://grafik/hintergruende/w4_bg_fondue_fabrik_offen_v01.png"
 const KAESE_BILD := "res://grafik/gegenstaende/fondue_kaese_wunderkaese.png"
 const ERZAEHL_UNTEN := 300  # der Sturz spielt oben im Bild, wo sonst die Erzählzeile steht
-## Hier steigen Max und Pixel danach aus dem Bottich
+## Vorderer Rand des offenen Bottichs: Was darunter liegt, steckt noch im Käse
+const RAND_Y := 184.0
+const RAND_BREIT := 38.0
+## Knie hoch über den Rand (Pose zu Einzelbild drei)
+const HERAUS_POSE := "res://grafik/figuren/max_posen/fabrik_4.png"
+## So groß ist eine Figur am Bottich, gemessen am Platz vorn
+const FERN := 0.72
+## Hierhin springen Max und Pixel danach aus dem Bottich
 const DANACH_MAX := Vector2(196, 318)
 const DANACH_PIXEL := Vector2(118, 330)
 
@@ -30,7 +37,8 @@ const ALB_TV := Vector2(454, 152)
 const ALB_BILDER := 22
 const ALB_TAKT := 0.34
 const ALB_MAX_PLATZ := Vector2(206, 316)  # für die Sprechblase über dem Sitzenden
-const ALB_PIXEL_PLATZ := Vector2(298, 325)  # der Stoff im Maul reicht bis ans Polster
+const ALB_PIXEL_PLATZ := Vector2(308, 318)  # der Stoff im Maul reicht bis ans Polster
+const ALB_PIXEL_VON := Vector2(470, 330)  # hier läuft er ins Bild
 const ALB_NACHT := Color(0.74, 0.63, 0.78)  # Pixel im Licht des Albtraums
 
 var _fertig := false
@@ -126,10 +134,73 @@ static func sturz_aus(n: CQW4Szenen) -> void:
 	for f in [C.Max, pixel]:
 		if f is CQFigur and is_instance_valid(f):
 			f.schauen_zu(f.position.x + 50.0)
+	if is_instance_valid(n) and not CQFigur.gesten_aus():
+		await n._heraus(C.Max, DANACH_MAX, 0.62, HERAUS_POSE)
+	if is_instance_valid(n) and not CQFigur.gesten_aus():
+		await n._heraus(pixel, DANACH_PIXEL, 0.8)
 	if is_instance_valid(n):
 		n._sichtbar(C.Max, true)
 		n._sichtbar(pixel, true)
 		n._nur_kulisse()
+
+
+## Eine Figur taucht aus dem Käse auf und springt über den Rand nach vorn an ihren Platz. hoch: Anteil der Höhe,
+## der zuerst über den Rand kommt; pose: eigenes Bild für den Sprung.
+func _heraus(figur, ziel: Vector2, hoch: float, pose := "") -> void:
+	var vorlage: Sprite2D = null
+	if figur is CQFigur and figur.is_inside_tree():
+		vorlage = figur.get_node_or_null("Sprite2D") as Sprite2D
+	if vorlage == null:
+		return
+	# Sichtbar ist nur, was über dem vorderen Rand liegt
+	var maske := Polygon2D.new()
+	var rand := PackedVector2Array([Vector2(640, 0), Vector2(0, 0), Vector2(0, RAND_Y - 6.0)])
+	for i in 9:
+		var w := PI * i / 8.0
+		rand.append(Vector2(BOTTICH_MITTE - cos(w) * RAND_BREIT, RAND_Y - 6.0 + sin(w) * 8.0))
+	rand.append(Vector2(640, RAND_Y - 6.0))
+	maske.polygon = rand
+	maske.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	add_child(maske)
+	var bild := vorlage.duplicate() as Sprite2D
+	var gross: float = absf(figur.scale.x)
+	bild.frame = figur.sheet_bild("idle", 0)
+	bild.flip_h = true  # der Platz liegt links vom Bottich
+	bild.scale = Vector2.ONE * gross * FERN
+	maske.add_child(bild)
+	var hoehe := (200.0 if pose != "" else 108.0) * gross * FERN
+	var tief := RAND_Y + hoehe
+	var oben := RAND_Y + hoehe * (1.0 - hoch)
+	if not await _verlauf(
+		0.45,
+		func(k: float): bild.position = Vector2(BOTTICH_MITTE, lerpf(tief, oben, ease(k, 0.5)))
+	):
+		return
+	if not await _warte(0.3):
+		return
+	bild.reparent(self)
+	maske.queue_free()
+	if pose != "":
+		var tex := load(pose) as Texture2D
+		bild.texture = tex
+		bild.hframes = 1
+		bild.vframes = 1
+		bild.frame = 0
+	elif figur.hat_animation("springen"):
+		bild.frame = figur.sheet_bild("springen", 9)
+	if not await _verlauf(
+		0.55,
+		func(k: float):
+			bild.scale = Vector2.ONE * gross * lerpf(FERN, 1.0, k)
+			bild.position.x = lerpf(BOTTICH_MITTE, ziel.x, k)
+			bild.position.y = CQFigur.bogen_y(oben, ziel.y, 172.0, k)
+	):
+		return
+	bild.queue_free()
+	figur.z_index = z_index + 1
+	_sichtbar(figur, true)
+	await figur.strecken(Vector2(1.1, 0.88), 0.18)
+	figur.z_index = 0
 
 
 ## Nach dem Sturz bleibt nur der offene Bottich mit dem Suchscheinwerfer, hinter allen Figuren.
@@ -183,7 +254,10 @@ func _sturz_ablauf(kaese: Sprite2D, kater: Sprite2D) -> void:
 		if not await _warte(0.12):
 			return
 	kater.frame = 2
-	# Max kippt nach hinten vom Steg, kopfüber in den Bottich
+	# Max kippt nach hinten vom Steg, kopfüber in den Bottich; der Mann am Hebel fährt zusammen
+	var bob = C.get_character("Fabrikarbeiter")
+	if bob is CQFigur and bob.is_inside_tree() and bob.hat_animation("erschrocken"):
+		bob.geste("erschrocken", false)
 	if not await _verlauf(
 		0.75,
 		func(k: float):
@@ -315,10 +389,11 @@ static func albtraum_pixel(n: CQW4Szenen) -> void:
 	var pixel = C.get_character("Pixel")
 	if not is_instance_valid(n) or not (pixel is CQFigur) or not pixel.is_inside_tree():
 		return
-	n._merken(pixel, "pixel", n.position + ALB_PIXEL_PLATZ)
+	n._merken(pixel, "pixel", n.position + ALB_PIXEL_VON)
 	pixel.z_index = n.z_index + 1
 	pixel.modulate = ALB_NACHT
 	pixel.schauen_zu(pixel.position.x - 50.0)
+	await pixel.laufen_zu(n.position + ALB_PIXEL_PLATZ, 150.0)
 
 
 ## „Schnitt.“: harter Schnitt zurück ins Studio, alle stehen wieder an ihrem Platz.

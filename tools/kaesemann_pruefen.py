@@ -28,6 +28,8 @@ import kaesemann as K  # noqa: E402
 # mit dem normalen Max; ein Vergleich Bild für Bild passt darum nicht mehr.
 # diskus und hinsetzen (24.12.2026, PR 181) macht der Käsemann im Spiel nie; Sebastian: nur nachziehen, was vorkommt.
 NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen")
+# Von hinten liegt das Band der Maske mit seinem Knoten im Haar (25.12.2026)
+RUECKEN = ("gehen_hinten",)
 MASKE = [K.GELB, K.GELB_D, K.GELB_K]
 
 
@@ -40,13 +42,15 @@ def pruefen(blatt):
     km = np.asarray(Image.open(blatt).convert("RGBA"))
     # Bildpaare je Animation: Max-Bild i und Käsemann-Bild i derselben Bewegung (die Zellen müssen nicht gleich
     # liegen, seit Max-Bewegungen Zwischenbilder bekommen und dafür umziehen, Stufe C 13.12.)
-    paare = set()
+    paare, ruecken = set(), set()
     for name, ak in dk["animationen"].items():
         am = d["animationen"].get(name)
         if am is None or name in NUR_MAX:
             continue
         for i in range(min(int(am["bilder"]), int(ak["bilder"]))):
             paare.add((int(am["von"]) + i, int(ak["von"]) + i))
+            if name in RUECKEN:
+                ruecken.add(int(ak["von"]) + i)
     gesamt = len(paare)
     fehler, mit = [], 0
     for nm, n in sorted(paare, key=lambda p: p[1]):
@@ -85,7 +89,7 @@ def pruefen(blatt):
             fehler.append(f"Bild {n}: Maskenmitte y{my:.0f} x{mxx:.0f} nicht in der oberen Kopfhälfte "
                           f"(Kopf y{oben}-{kinn} x{links}-{rechts})")
         haar = int(kopf[feld].sum())
-        if haar > 0.65 * feld.sum():
+        if n not in ruecken and haar > 0.65 * feld.sum():
             fehler.append(f"Bild {n}: Maskenfeld liegt im Haar ({haar}/{int(feld.sum())})")
     return fehler, mit, gesamt
 

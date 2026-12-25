@@ -1,7 +1,7 @@
 {
  "bild": [
-  146,
-  117
+  200,
+  120
  ],
  "animationen": {
   "idle": {
@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 25,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,14 +45,14 @@
    ]
   },
   "walk": {
-   "von": 31,
+   "von": 18,
    "bilder": 15,
-   "ms": 110,
+   "ms": 70,
    "schleife": true,
    "schritt_px": 85
   },
   "lachen": {
-   "von": 46,
+   "von": 33,
    "bilder": 21,
    "ms": 80,
    "schleife": false,
@@ -117,7 +117,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 21,
+   "von": 8,
    "bilder": 4,
    "ms": 339,
    "schleife": true
@@ -129,7 +129,7 @@
    "schleife": true
   },
   "lachen_sitzt": {
-   "von": 67,
+   "von": 54,
    "bilder": 21,
    "ms": 80,
    "schleife": false,
@@ -225,59 +225,53 @@
    ]
   },
   "lachen_umfallen": {
-   "von": 88,
-   "bilder": 21,
-   "ms": 80,
+   "von": 75,
+   "bilder": 8,
+   "ms": 90,
    "schleife": false,
    "folge": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    2,
     3,
     4,
+    5,
     6,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20
+    7
    ]
   },
   "lachen_liegt": {
-   "von": 109,
-   "bilder": 12,
-   "ms": 80,
+   "von": 83,
+   "bilder": 8,
+   "ms": 90,
    "schleife": true
   },
   "lachen_auf": {
-   "von": 121,
-   "bilder": 21,
-   "ms": 80,
+   "von": 91,
+   "bilder": 6,
+   "ms": 110,
    "schleife": false,
    "folge": [
-    18,
-    17,
-    16,
-    15,
-    14,
-    12,
-    10,
-    9,
-    8,
-    7,
-    4,
-    3,
-    2,
+    0,
+    0,
     1,
-    0
+    2,
+    3,
+    4,
+    4,
+    5
    ]
+  },
+  "aufstehen": {
+   "von": 97,
+   "bilder": 7,
+   "ms": 110,
+   "schleife": false
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 31
+ "spalten": 81
 }

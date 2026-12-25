@@ -763,7 +763,7 @@ const ZOMBIE_KOPIEN := [
 ## „Einer verbeugt sich dabei“ (W4_FRIE_MAX_0090): verbeugen macht nur die Figur
 const ZOMBIE_FOLGT := ["idle", "talk", "ins_grab", "aufstehen", "umfallen"]
 ## Mitte des Haufens (Layout „zombie_haufen“): dorthin purzeln sie beim Umfallen
-const ZOMBIE_HAUFEN_X := 412.0
+const ZOMBIE_HAUFEN_X := 350.0
 const WACHE_KOPIE := [{pos = Vector2(900, 306), spiegeln = true, versatz = 2}]
 
 
@@ -2270,7 +2270,7 @@ const KRONE_ROLLZEIT := 1.9
 const HYAENE_KIPPT_NACH := 7.2
 
 ## Bild von lachen_umfallen (gezählt ab dem kleinsten Bild der Folge), in dem sie auf den Rücken fällt
-const HYAENE_AUF_RUECKEN := 15
+const HYAENE_AUF_RUECKEN := 7
 
 var _krone: Node2D = null
 var _krone_rollt_noch := false
@@ -2489,7 +2489,9 @@ func _hyaene_abgang() -> void:
 	if k is CQFigur and k.is_inside_tree() and k.visible:
 		k_platz = k.position
 		await k.laufen_zu(Vector2(h.position.x + 50.0, h.position.y), 90.0)
-	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 70.0)
+	if h.hat_animation("aufstehen"):
+		await h.geste("aufstehen")
+	await h.laufen_zu(Vector2(h.position.x - 30.0, 357.0), 75.0)
 	await h.laufen_zu(Vector2(-100, 357.0), 80.0)
 	Spiel.figur_hier("Hyaene", false)
 	if k_platz != Vector2.ZERO:
@@ -2984,12 +2986,10 @@ func _einzelbilder() -> void:
 			"W4_FABR_MAX_0260",
 			func(): _bildszene = CQW4Szenen.sturz_an(),
 			"W4_FABR_NAR_0270",
+			_variante.bind("Max", "max_kaesemann"),  # Käsemann steigt aus dem Bottich
 			func(): await CQW4Szenen.sturz_aus(_bildszene),
-			_max_pose.bind(EINZELBILD_POSE[2]),
 			"W4_FABR_MAX_0280",
-			_max_pose.bind(""),
 			"W4_FABR_PIX_0290",
-			_variante.bind("Max", "max_kaesemann"),  # Käsemann ab hier (Geste bei 0340)
 			"W4_FABR_WIL_0300",
 			"W4_FABR_MAX_0310",
 			"W4_FABR_SIE_0320",
@@ -3390,8 +3390,9 @@ func _studio_pause(an: bool) -> void:
 		return
 	raum.einfrieren(an, ["Zappmann"])
 	var z = C.get_character("Zappmann")
-	if an and z is CQFigur and z.hat_animation("starren"):
-		z.geste_halten("starren", 30.0, false)
+	# Er steht mitten im Studio; „starren“ ist die Fassung auf dem Sofa
+	if an and z is CQFigur and z.hat_animation("starren_steht"):
+		z.geste_halten("starren_steht", 30.0, false)
 	elif not an and z is CQFigur:
 		z.geste_ende()
 

@@ -263,15 +263,19 @@
      "id": "herr_vier",
      "script_name": "HerrVier",
      "pos": [
-      208,
-      284
+      234,
+      268
+     ],
+     "gehe": [
+      318,
+      326
      ]
     },
     {
      "id": "weinender_mann",
      "script_name": "WeinenderMann",
      "pos": [
-      262,
+      106,
       302
      ]
     },

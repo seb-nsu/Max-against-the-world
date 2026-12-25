@@ -26,7 +26,7 @@
   "nase_putzen": {
    "von": 50,
    "bilder": 8,
-   "ms": 120,
+   "ms": 150,
    "schleife": true
   },
   "niesen": {

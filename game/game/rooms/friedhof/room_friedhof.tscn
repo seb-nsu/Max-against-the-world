@@ -95,7 +95,7 @@ interaction_polygon = PackedVector2Array(-85, -60, 85, -60, 85, 60, -85, 60)
 position = Vector2(322.5, 170)
 description = "UI_RAUM_SPUKHAUS_KELLER"
 baseline = 50
-walk_to_point = Vector2(-2.5, 106)
+walk_to_point = Vector2(-77.5, 110)
 cursor = 9
 interaction_polygon = PackedVector2Array(-57.5, -50, 57.5, -50, 57.5, 50, -57.5, 50)
 
@@ -107,7 +107,7 @@ interaction_polygon = PackedVector2Array(-57.5, -50, 57.5, -50, 57.5, 50, -57.5,
 position = Vector2(320, 330)
 
 [node name="VonSpukhausKeller" parent="Markers" unique_id=1787106736 instance=ExtResource("16_ymkry")]
-position = Vector2(320, 276)
+position = Vector2(226, 282)
 
 [node name="VonGluecksrad" parent="Markers" unique_id=842589171 instance=ExtResource("17_dr2hp")]
 position = Vector2(320, 330)

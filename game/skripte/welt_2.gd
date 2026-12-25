@@ -253,17 +253,27 @@ const ERSTES_BETRETEN := {
 	"grabhuegel": ["W2_GRAB_MAX_0100"],
 }
 
+## Tonne auf der Agora, vom Fuß des Philosophen gemessen: Platz davor, untere Kante der Öffnung, hinten drin
+const TONNE_DAVOR := Vector2(112, 10)
+const TONNE_RAND := Vector2(46, -7)
+const TONNE_TIEF := -52.0
 var _pixel_vor_tonne := Vector2.ZERO
 
 
+## Von vorn rechts in die Öffnung springen und nach hinten in die Tonne gehen (Sebastian 25.12.2026: vorher
+## tauchte Pixel seitlich hinter der Tonne auf und ab)
 func _pixel_tonne_rein() -> void:
 	var px = C.get_character("Pixel")
 	var ph = C.get_character("Philosoph")
 	if CQFigur.gesten_aus() or not px is CQFigur or not is_instance_valid(ph):
 		return
-	_pixel_vor_tonne = px.position
-	await px.springen_zu(ph.position + Vector2(0, -6), 40.0, 0.45)
+	_pixel_vor_tonne = ph.position + TONNE_DAVOR
+	await px.laufen_zu(_pixel_vor_tonne, 110.0)
+	px.z_index = 1  # vor der Tonne, nicht hinter ihrem Rand
+	await px.springen_zu(ph.position + TONNE_RAND, 26.0, 0.4)
+	px.z_index = 0
 	px.visible = false
+	await _pixel_in_der_tonne(px, ph, TONNE_RAND.x, TONNE_TIEF)
 	# Tonne (mit dem Philosophen) wackelt, solange es drinnen rumort
 	var bild := ph.get_node_or_null("Sprite2D") as Node2D
 	if bild:
@@ -276,11 +286,56 @@ func _pixel_tonne_rein() -> void:
 
 func _pixel_tonne_raus() -> void:
 	var px = C.get_character("Pixel")
+	var ph = C.get_character("Philosoph")
 	if CQFigur.gesten_aus() or not px is CQFigur or _pixel_vor_tonne == Vector2.ZERO:
 		return
+	if is_instance_valid(ph):
+		await _pixel_in_der_tonne(px, ph, TONNE_TIEF, TONNE_RAND.x)
+		px.hinstellen(ph.position + TONNE_RAND)
 	px.visible = true
-	await px.springen_zu(_pixel_vor_tonne, 40.0, 0.45)
+	px.z_index = 1
+	await px.springen_zu(_pixel_vor_tonne, 26.0, 0.4)
+	px.z_index = 0
 	_pixel_vor_tonne = Vector2.ZERO
+
+
+## Pixel geht in der Öffnung von x0 nach x1 (vom Fuß der Tonne gemessen). Der linke Tonnenrand verdeckt ihn:
+## Eine Maske zeigt nur die Öffnung und alles rechts davon.
+func _pixel_in_der_tonne(px: CQFigur, ph: Node2D, x0: float, x1: float) -> void:
+	var sp := px.get_node_or_null("Sprite2D") as Sprite2D
+	if not sp or PopochiuUtils.e.cutscene_skipped:
+		return
+	var maske := Polygon2D.new()
+	var rand := PackedVector2Array()
+	for i in 13:  # linker Bogen der Öffnung, von oben nach unten
+		var w := PI * (0.5 + i / 12.0)
+		rand.append(Vector2(26.0 + 31.0 * cos(w), -61.0 - 55.0 * sin(w)))
+	rand.append_array([Vector2(26, 40), Vector2(240, 40), Vector2(240, -200), Vector2(26, -200)])
+	maske.polygon = rand
+	maske.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	maske.position = ph.position + Vector2(0, 1)  # vor dem Philosophen einsortiert
+	var kopie := Sprite2D.new()
+	kopie.texture = sp.texture
+	kopie.hframes = sp.hframes
+	kopie.vframes = sp.vframes
+	kopie.centered = sp.centered
+	kopie.offset = sp.offset
+	kopie.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	kopie.scale = px.scale.abs()
+	kopie.flip_h = x1 < x0
+	maske.add_child(kopie)
+	R.current.get_node("Props").add_child(maske)
+	var t := maske.create_tween()
+	t.tween_method(
+		func(x: float):
+			kopie.position = Vector2(roundf(x), TONNE_RAND.y - 1.0)
+			kopie.frame = px.sheet_bild("walk", int(absf(x - x0) / 4.0) % 8),
+		x0,
+		x1,
+		absf(x1 - x0) / 75.0
+	)
+	await t.finished
+	maske.queue_free()
 
 
 #endregion
@@ -1331,6 +1386,8 @@ func _hofkater_zieht_ab() -> void:
 		if R.current.has_marker("VonNilDelta")
 		else kater.position + Vector2(-320, 0)
 	)
+	if kater.hat_animation("aufstehen"):
+		await kater.geste("aufstehen")
 	await kater.laufen_zu(tuer, 55.0)
 	await kater.ausblenden_und_weg()
 
@@ -2272,6 +2329,10 @@ func benutzen_inventar_sandale(_obj, _x) -> bool:
 
 ## R6-FA-09: „Die Menge drängt heran“: die Touristen machen zwei Schritte auf Max zu (ohne Gang im
 ## Blatt als zwei kleine Hüpfer).
+## Schrittweite im Blatt (schritt_px der Gänge)
+const MENGE_SCHRITT := {"Tourist": 75.0, "Touristin": 60.0}
+
+
 func _menge_draengt() -> void:
 	if Spiel.testmodus or CQFigur.gesten_aus():
 		return
@@ -2280,17 +2341,9 @@ func _menge_draengt() -> void:
 		var f = C.get_character(n)
 		if not is_instance_valid(f) or not is_instance_valid(mx) or not f.visible:
 			continue
-		var bild := f.get_node_or_null("Sprite2D") as Node2D
-		var schritt := 14.0 * signf(mx.position.x - f.position.x)
-		var t := f.create_tween()
-		for k in 2:
-			t.tween_property(f, "position:x", f.position.x + schritt * (k + 1), 0.28)
-			if bild:
-				t.parallel().tween_property(bild, "position:y", bild.position.y - 3.0, 0.14)
-				t.parallel().tween_property(bild, "position:y", bild.position.y, 0.14).set_delay(
-					0.14
-				)
-			t.tween_interval(0.08)
+		# Ein Doppelschritt auf Max zu: Der Gang beginnt und endet im Stand
+		var weite := float(MENGE_SCHRITT[n]) * absf(f.scale.x)
+		f.laufen_zu(f.position + Vector2(weite * signf(mx.position.x - f.position.x), 0), weite)
 
 
 func benutzen_inventar_feigensetzling(_obj, _x) -> bool:

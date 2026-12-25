@@ -121,25 +121,27 @@
   },
   "benutzen": {
    "von": 66,
-   "bilder": 5,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
+    6,
     1,
+    1,
+    2,
     2,
     3,
     4,
-    4,
-    4,
     3,
-    2,
-    1,
+    4,
+    5,
+    6,
     0
    ]
   },
   "zeigen": {
-   "von": 71,
+   "von": 73,
    "bilder": 4,
    "ms": 80,
    "schleife": false,
@@ -172,7 +174,7 @@
    ]
   },
   "schulterzucken": {
-   "von": 75,
+   "von": 77,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -191,7 +193,7 @@
    ]
   },
   "kopf_kratzen": {
-   "von": 80,
+   "von": 82,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -216,7 +218,7 @@
    ]
   },
   "gaehnen": {
-   "von": 87,
+   "von": 89,
    "bilder": 7,
    "ms": 130,
    "schleife": false,
@@ -236,23 +238,6 @@
    ]
   },
   "fernbedienung_druecken": {
-   "von": 94,
-   "bilder": 2,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
-  "suchlauf": {
    "von": 96,
    "bilder": 2,
    "ms": 120,
@@ -269,14 +254,31 @@
     0
    ]
   },
-  "lichtroehre_schwingen": {
+  "suchlauf": {
    "von": 98,
+   "bilder": 2,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "lichtroehre_schwingen": {
+   "von": 100,
    "bilder": 30,
    "ms": 90,
    "schleife": false
   },
   "erstarren": {
-   "von": 128,
+   "von": 130,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -304,7 +306,7 @@
    ]
   },
   "heldenpose": {
-   "von": 130,
+   "von": 132,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -316,18 +318,45 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     0,
     0
    ]
   },
   "erklaeren": {
-   "von": 132,
+   "von": 134,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     1,
     1,
     1,
@@ -343,7 +372,7 @@
    ]
   },
   "werfen": {
-   "von": 135,
+   "von": 137,
    "bilder": 19,
    "ms": 90,
    "schleife": false,
@@ -375,7 +404,7 @@
    ]
   },
   "maske_ab": {
-   "von": 154,
+   "von": 156,
    "bilder": 5,
    "ms": 130,
    "schleife": false,

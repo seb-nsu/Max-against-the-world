@@ -1472,7 +1472,12 @@ func _bedingte_anpassen() -> void:
 func _hg_ueberblenden(bg: Node2D) -> void:
 	var alt := Sprite2D.new()
 	alt.texture = bg.texture
-	alt.position = bg.position
+	# Genau über das neue Bild: Der Prop zeichnet es mit seinem eigenen Sprite, der Mitte und Versatz festlegt
+	var vorlage := bg.get_node_or_null("Sprite2D") as Sprite2D
+	alt.position = bg.position + (vorlage.position if vorlage else Vector2.ZERO)
+	if vorlage:
+		alt.centered = vorlage.centered
+		alt.offset = vorlage.offset
 	alt.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	alt.z_index = bg.z_index
 	var props := get_node("Props")

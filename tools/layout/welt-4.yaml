@@ -211,10 +211,10 @@ friedhof:
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [509, 250], fps: 5, start: 0.1}   # W4-B25: Hand winkt
     - {art: bild, bild: 'res://grafik/ambiente/w4_haende_winken.png', bilder: 4, pos: [546, 283], fps: 5, start: 0.25}   # W4-B25: Hand winkt
   vordergrund:
-    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [412, 268], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“, auf der Tanzfläche rechts vor dem Tor (tools/nacharbeit/raeume_2412.py)
+    zombie_haufen: {bild: 'res://grafik/ambiente/w4_zombie_haufen.png', pos: [350, 268], nach: W4_ZOMBIES_LIEGEN}   # R6-W4-109: „liegen übereinander wie ein Haufen Wäsche“, dort, wo sie getanzt haben (tools/nacharbeit/raeume_2412.py)
   marker:
     start: [320, 330]
-    von_spukhaus_keller: [320, 276]
+    von_spukhaus_keller: [226, 282]
     von_gluecksrad: [320, 330]
     von_sitcom_kueche: [320, 330]
     von_savanne: [320, 330]
@@ -232,7 +232,7 @@ friedhof:
     nebel: {rect: [0, 320, 100, 40], gehe: [60, 330]}
     scheinwerfer: {rect: [450, 0, 170, 120], gehe: [500, 300]}
   ausgaenge:
-    spukhaus_keller: {rect: [265, 120, 115, 100], gehe: [320, 276]}
+    spukhaus_keller: {rect: [265, 120, 115, 100], gehe: [245, 280]}
 spukhaus_keller:
   ohne: [bananenschale_im_keller]   # Zeilen am Inventar (R6-W4-225)
   alias: {sitcom_vater_im_keller: sitcom_vater, roehrenfernseher_mit_rauschen: roehrenfernseher, kassetten_sammlung: kassetten, geruempel_unter_laken: geruempel, auf_die_verkettete_tuer: verkettete_tuer, sitcom_tuer_im_keller: ausgang_spukhaus_halle, grabplatte_im_boden: ausgang_friedhof}

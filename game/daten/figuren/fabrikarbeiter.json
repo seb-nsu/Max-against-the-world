@@ -87,8 +87,52 @@
     5,
     4
    ]
+  },
+  "erschrocken": {
+   "von": 41,
+   "bilder": 5,
+   "ms": 90,
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (fabrikarbeiter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 11
+ "quelle": "tools/grafik_w4/gesten_w4.py (fabrikarbeiter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

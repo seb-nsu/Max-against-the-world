@@ -90,9 +90,9 @@
   "gehen": {
    "von": 46,
    "bilder": 8,
-   "ms": 110,
+   "ms": 90,
    "schleife": true,
-   "schritt_px": 16
+   "schritt_px": 66
   }
  }
 }

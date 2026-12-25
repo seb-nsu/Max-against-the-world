@@ -1,6 +1,6 @@
 {
  "bild": [
-  90,
+  118,
   110
  ],
  "animationen": {
@@ -19,7 +19,7 @@
   "auf_max_zeigen": {
    "von": 8,
    "bilder": 6,
-   "ms": 140,
+   "ms": 150,
    "schleife": false,
    "folge": [
     0,

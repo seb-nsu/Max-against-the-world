@@ -1,6 +1,6 @@
 {
  "bild": [
-  194,
+  274,
   148
  ],
  "animationen": {
@@ -11,32 +11,55 @@
    "schleife": true
   },
   "walk": {
-   "von": 28,
-   "bilder": 12,
-   "ms": 45,
+   "von": 33,
+   "bilder": 9,
+   "ms": 80,
    "schleife": true,
-   "schritt_px": 62
+   "schritt_px": 53
   },
   "ring_werfen": {
    "von": 12,
-   "bilder": 6,
-   "ms": 130,
+   "bilder": 11,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
     1,
+    1,
+    2,
+    2,
     2,
     3,
     4,
     5,
-    5,
-    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
     0
    ]
   },
   "ringschachtel": {
-   "von": 40,
+   "von": 42,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -84,7 +107,7 @@
    ]
   },
   "talk": {
-   "von": 22,
+   "von": 27,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -112,7 +135,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 18,
+   "von": 23,
    "bilder": 4,
    "ms": 320,
    "schleife": true

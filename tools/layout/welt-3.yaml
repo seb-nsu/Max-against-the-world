@@ -48,12 +48,14 @@ unterstadt_strasse:
     von_laboreingang: [1160, 316]
     von_widerstandsbasis: [652, 296]
   figuren:
-    herr_vier: [208, 284]            # am Topf, nicht hinter dem weinenden Mann (GD-W3-03); hinter dem Tresen (Tresen samt Hockern als Vordergrund, baseline 299)
-    weinender_mann: [262, 302]       # auf dem rechten Hocker vor seiner Suppe
+    herr_vier: [234, 268]            # rechts vom Topf, ganz zu sehen (Sebastian 25.12.); hinter dem Tresen (Tresen samt Hockern als Vordergrund, baseline 299)
+    weinender_mann: [106, 302]       # auf dem linken Hocker, verdeckt Herrn Vier nicht mehr
     strassenmusiker_w3: [760, 292]   # Rohbau: freier Platz vor dem Pizza-Laden
     frau_regenschirm: [880, 338]     # vorn auf der Straße, nicht vor der Luke (W3-14)
     deckert: [822, 290]              # unter dem Vordach (trockener Streifen)
     morphaeus: [1018, 296]           # rechts neben der Gassenmündung zur Apothekengasse
+  gespraech:                         # rechts vom Tresenplatz, die Schale bleibt zu sehen
+    herr_vier: [318, 326]
   vordergrund:
     tresen: {bild: res://grafik/props/w3_tresen_nudelbude_v02.png, rect: [72, 176, 251, 123], baseline: 299}
   hotspots:

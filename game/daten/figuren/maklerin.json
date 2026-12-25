@@ -19,7 +19,7 @@
   "walk": {
    "von": 4,
    "bilder": 12,
-   "ms": 51,
+   "ms": 63,
    "schleife": true,
    "schritt_px": 68
   },
@@ -112,7 +112,7 @@
   "notieren_reden": {
    "von": 38,
    "bilder": 10,
-   "ms": 140,
+   "ms": 150,
    "schleife": true,
    "folge": [
     0,

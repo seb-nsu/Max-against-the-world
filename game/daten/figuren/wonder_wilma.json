@@ -47,7 +47,7 @@
   "seil_schwingen": {
    "von": 8,
    "bilder": 5,
-   "ms": 90,
+   "ms": 115,
    "schleife": false,
    "folge": [
     0,
@@ -109,7 +109,7 @@
   "zeigen": {
    "von": 68,
    "bilder": 6,
-   "ms": 120,
+   "ms": 150,
    "schleife": false,
    "folge": [
     0,

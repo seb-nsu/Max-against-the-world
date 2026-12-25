@@ -82,14 +82,12 @@ FEST = {
                          "Band-Messung 72 (Mantelsaum und Schuhe überlappen)"),
     ("faehrmann", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett (S=44), Standfuß "
                          "nachgemessen; Band-Messung versagt (der Stab steht im Bodenband)"),
-    ("gollo", "walk"): (62, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
-                     "Band-Messung 12 (Kutte schleift am Boden)"),
+    ("gollo", "walk"): (53, "PixelLab-Gang 25.12.2026: Schleife ist ein Schritt, Abstand der Schuhe beim Auftreten 53 px"),
     ("alwin", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
                          "6 px je Bild in 10 von 12 Wechseln, Band-Messung 84"),
     ("grimmzahn", "walk"): (60, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
                          "im Mittel 5 px je Bild (wie Band-Messung)"),
-    ("minka", "walk"): (24, "PixelLab-Gang 24.12.2026 (8 Bilder à 50 ms): die Pfoten am Boden wandern 3 px je Bild "
-                       "(vorher 12 beim Code-Gang)"),
+    ("minka", "walk"): (52, "PixelLab-Gang 25.12.2026, 8 Bilder à 75 ms: Pfoten am Boden, von Hand nachgemessen"),
     ("hyaene", "walk"): (85, "Gang aus Sebastians Gemini-GIF (20.12.2026, Nr 1243): 15 Bilder, die Pfoten am Boden "
                          "wandern 4 bis 8 px je Bild (Summe 85)"),
     # CX-2 (5.12.): Weg nach vorn/hinten, die Pfoten wandern im Bild nicht seitlich, Messung 0. Gewählt so, dass die
@@ -113,9 +111,12 @@ FEST = {
     ("max_kaesemann", "gehen_hinten"): (58, "wie Max"),
     ("max_pilz", "gehen_vorn"): (58, "wie Max (Prüffund Nr 908, 12.12.2026: neuer Vorwärtsgang, Band-Messung 8)"),
     ("max_pilz", "gehen_hinten"): (72, "wie Max"),
-    ("xxl_ziege", "walk"): (105, "Beine dunkel und kurz, Band-Messung greift nicht; Wert aus belege/an-a/gaenge.csv"),
-    ("xxl_ziege", "gehen"): (80, "Teile-Rig 22.12.2026: Huf 64 px unter dem Drehpunkt, ±18° → 2·64·sin 18° ≈ 40 px "
-                                 "je Stützphase, Band-Messung ergab 16"),
+    ("xxl_ziege", "walk"): (125, "PixelLab-Gang 25.12.2026, 12 Bilder: Hufe von Hand nachgemessen, Band-Messung 60"),
+    ("xxl_ziege", "gehen"): (125, "wie walk (25.12.2026)"),
+    ("schmiede_ziege", "gehen"): (66, "PixelLab-Gang 25.12.2026, 8 Bilder: Hufe wandern rund 8 px je Bild"),
+    ("cicero", "walk"): (92, "PixelLab-Gang 25.12.2026: läuft nach links, Standfuß 7 bis 8 px je Bild"),
+    ("tourist", "walk"): (75, "PixelLab-Gang 25.12.2026: ein Doppelschritt aus dem Stand, Standfuß nachgemessen"),
+    ("touristin", "walk"): (60, "PixelLab-Gang 25.12.2026: ein Schritt aus dem Stand, Standfuß nachgemessen"),
 }
 GRENZE = 0.15
 

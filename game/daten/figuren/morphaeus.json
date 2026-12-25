@@ -47,7 +47,7 @@
   "nicken": {
    "von": 56,
    "bilder": 5,
-   "ms": 130,
+   "ms": 150,
    "schleife": false,
    "folge": [
     0,
@@ -64,7 +64,7 @@
   "brille_hochschieben": {
    "von": 61,
    "bilder": 9,
-   "ms": 120,
+   "ms": 140,
    "schleife": false,
    "folge": [
     0,

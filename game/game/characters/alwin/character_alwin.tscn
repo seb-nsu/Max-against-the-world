@@ -5,7 +5,7 @@
 
 [node name="CharacterAlwin" type="Area2D" unique_id=1939362324]
 script = ExtResource("1_aar42")
-walk_speed = 180.0
+walk_speed = 120.0
 dialog_pos = Vector2(0, -213)
 script_name = "Alwin"
 description = "UI_OBJ_ALWIN"

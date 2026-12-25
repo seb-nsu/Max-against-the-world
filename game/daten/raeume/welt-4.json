@@ -2319,8 +2319,8 @@
      330
     ],
     "von_spukhaus_keller": [
-     320,
-     276
+     226,
+     282
     ],
     "von_gluecksrad": [
      320,
@@ -2353,7 +2353,7 @@
     "zombie_haufen": {
      "bild": "res://grafik/ambiente/w4_zombie_haufen.png",
      "pos": [
-      412,
+      350,
       268
      ],
      "nach": "W4_ZOMBIES_LIEGEN"
@@ -2720,8 +2720,8 @@
       100
      ],
      "gehe": [
-      320,
-      276
+      245,
+      280
      ],
      "erreichbar_ab": "R5",
      "ansehen": [

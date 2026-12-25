@@ -17,7 +17,7 @@
    "schleife": true
   },
   "abwehren": {
-   "von": 32,
+   "von": 25,
    "bilder": 13,
    "ms": 120,
    "schleife": false,
@@ -69,7 +69,7 @@
    ]
   },
   "talk": {
-   "von": 23,
+   "von": 19,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -97,7 +97,7 @@
    ]
   },
   "schild_richten": {
-   "von": 46,
+   "von": 38,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -166,7 +166,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 19,
+   "von": 15,
    "bilder": 4,
    "ms": 320,
    "schleife": true
@@ -189,6 +189,5 @@
     1
    ]
   }
- },
- "spalten": 29
+ }
 }

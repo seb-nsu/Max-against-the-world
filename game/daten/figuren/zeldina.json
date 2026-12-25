@@ -97,8 +97,30 @@
   "reden_pose": {
    "von": 48,
    "bilder": 8,
-   "ms": 110,
-   "schleife": true
+   "ms": 120,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    6,
+    7,
+    0,
+    0
+   ]
   },
   "kiste_schwert": {
    "von": 56,

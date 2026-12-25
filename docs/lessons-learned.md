@@ -1251,3 +1251,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - Solange eine Bildszene Max und Pixel selbst zeichnet, die echten Figuren ganz ausblenden (`visible`), sonst stehen sie doppelt da. Ein Raumbild als Kulisse gehört auf z −1, sonst verdeckt es die Nebenfiguren.
 - Die Erzählzeile steht oben bei y = 52. Spielt die Szene dort, `Spiel.erzaehl_y` für ihre Dauer umsetzen.
 - Bilder derselben Figur aus verschiedenen Gesten haben verschiedene Fußhöhen in der Zelle: vor dem Einbau die Unterkanten messen.
+
+## 55. Zweite Nacharbeit: Tempo, Übergänge und Verdecktes (25. Dezember 2026)
+
+- **Tempo am Satz messen, nicht am Bild.** Viele Gesten dauerten unter einer Sekunde, der Satz dazu 4 bis 15. Ziel: etwa 45 % der Satzlänge, 2,2 bis 3,6 s, gehalten wird die Schlüsselpose (`folge`), schnelle Bewegungen wie Wurf und Sprung bleiben schnell. Redebewegungen brauchen eine unregelmäßige `folge`, sonst nicken sie im Takt.
+- **Jede Geste im Raum ansehen, nicht nur auf der Seite.** Herr Viers Schale war von Topf, Gast und Kasten ganz verdeckt, Humberts Krug schwebte vor dem Fonduetopf.
+- **Hineingehen mit Maske:** Tonne, Bottich und Kellertür zeigen die Figur als Kopie in einem `Polygon2D` mit `clip_children`. So verdeckt der Rand die Figur, statt dass sie davor oder dahinter springt.
+- **Hingestelltes bleibt stehen.** Liegt der Gegenstand nur im Gestenbild, ist er mit dem nächsten Bild weg. Ab dem Bild des Loslassens ein eigenes Ding zeigen.
+- **Leere Hände brauchen einen eigenen Gang.** Humbert trug den Krug im Gang; PixelLab macht aus einem Standbild mit gleichem ersten und letzten Bild (`animate_image_pixminimax`, 8 Bilder, 1 Gen.) eine saubere Schleife.

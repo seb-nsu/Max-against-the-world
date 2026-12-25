@@ -1,6 +1,6 @@
 {
  "bild": [
-  148,
+  170,
   191
  ],
  "animationen": {
@@ -50,7 +50,7 @@
    ]
   },
   "brille_putzen": {
-   "von": 30,
+   "von": 27,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -117,7 +117,7 @@
    ]
   },
   "faecheln_mustern": {
-   "von": 39,
+   "von": 36,
    "bilder": 18,
    "ms": 120,
    "schleife": false,
@@ -166,7 +166,7 @@
    ]
   },
   "talk": {
-   "von": 24,
+   "von": 21,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -194,13 +194,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 17,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 17,
+   "von": 14,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -214,7 +214,13 @@
     2,
     1
    ]
+  },
+  "walk": {
+   "von": 54,
+   "bilder": 12,
+   "ms": 80,
+   "schleife": true,
+   "schritt_px": 60
   }
- },
- "spalten": 30
+ }
 }
