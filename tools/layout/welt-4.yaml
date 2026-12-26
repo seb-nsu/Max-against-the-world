@@ -21,7 +21,7 @@ testbild:
     - {art: ausschnitt, rect: [0, 0, 64, 240], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand links
     - {art: ausschnitt, rect: [534, 0, 106, 250], bewegung: stoerung, pause: [0.5, 2.5], dauer: 0.5}   # Rauschwand rechts
   hintergrund_nach:
-    R1: res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png
+    R1|W4_BALKEN_SORTIERT: res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png   # gleich nach dem Minispiel
   skala: 0.9
   tiefe: 0.8
   laufbereich: [[100, 252], [540, 252], [636, 300], [636, 356], [4, 356], [4, 300]]

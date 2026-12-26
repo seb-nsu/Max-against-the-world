@@ -312,6 +312,8 @@ func sagen(kuerzel: String, zeile: String, freier_text := false) -> void:
 	for b in liste:
 		if ist_zuruf and _zuruf_abbruch:
 			break  # R5-P-08: Zuruf per Klick beendet, die zweite Hälfte entfällt
+		if b != zeile:  # Geste zur Folgeblase („…_0160_2“), Prüfung der Animationen 26.12.
+			await CQGestenEinsatz.zeile(b)
 		protokoll.append(b)
 		if kuerzel != "NAR":
 			verlauf.append({k = kuerzel, z = b})

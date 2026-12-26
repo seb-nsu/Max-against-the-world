@@ -40,19 +40,19 @@
    ]
   },
   "fliehen": {
-   "von": 19,
+   "von": 16,
    "bilder": 13,
    "ms": 90,
    "schleife": false
   },
   "flucht": {
-   "von": 13,
+   "von": 10,
    "bilder": 2,
    "ms": 90,
    "schleife": true
   },
   "schweben": {
-   "von": 15,
+   "von": 12,
    "bilder": 4,
    "ms": 140,
    "schleife": true,
@@ -72,6 +72,5 @@
    ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (geist) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 19
+ "quelle": "tools/grafik_w4/gesten_w4.py (geist) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

@@ -8,13 +8,7 @@
    "von": 0,
    "bilder": 4,
    "ms": 358,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3
-   ]
+   "schleife": true
   },
   "talk": {
    "von": 4,
@@ -108,7 +102,7 @@
   },
   "laecheln_einfrieren": {
    "von": 29,
-   "bilder": 3,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -137,7 +131,7 @@
    ]
   },
   "eigenwerbung": {
-   "von": 32,
+   "von": 33,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -174,7 +168,7 @@
    ]
   },
   "praesentieren": {
-   "von": 36,
+   "von": 37,
    "bilder": 9,
    "ms": 150,
    "schleife": false,
@@ -193,26 +187,26 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 45,
+   "von": 46,
    "bilder": 4,
    "ms": 358,
    "schleife": true
   },
   "reden_pose": {
-   "von": 49,
+   "von": 50,
    "bilder": 4,
    "ms": 132,
    "schleife": true
   },
   "walk": {
-   "von": 53,
+   "von": 54,
    "bilder": 12,
    "ms": 70,
    "schleife": true,
    "schritt_px": 108
   },
   "winken": {
-   "von": 65,
+   "von": 66,
    "bilder": 12,
    "ms": 130,
    "schleife": false,
@@ -233,7 +227,7 @@
    ]
   },
   "blister": {
-   "von": 77,
+   "von": 78,
    "bilder": 5,
    "ms": 100,
    "schleife": false,
@@ -267,8 +261,8 @@
    ]
   },
   "reden_arme": {
-   "von": 82,
-   "bilder": 5,
+   "von": 83,
+   "bilder": 10,
    "ms": 100,
    "schleife": false,
    "folge": [
@@ -277,10 +271,20 @@
     2,
     3,
     4,
-    4,
-    4,
-    4,
-    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    7,
+    6,
+    5,
     4,
     3,
     2,

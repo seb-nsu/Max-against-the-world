@@ -114,7 +114,7 @@
     }
    ],
    "hintergrund_nach": {
-    "R1": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
+    "R1|W4_BALKEN_SORTIERT": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
    },
    "figuren": [
     {

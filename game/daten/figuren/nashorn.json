@@ -8,13 +8,7 @@
    "von": 0,
    "bilder": 4,
    "ms": 339,
-   "schleife": true,
-   "folge": [
-    0,
-    1,
-    2,
-    3
-   ]
+   "schleife": true
   },
   "talk": {
    "von": 4,

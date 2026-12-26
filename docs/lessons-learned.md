@@ -1282,3 +1282,12 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Reden sichtbar machen heißt: den Kiefer bewegen, nicht nur Pixel im Mund tauschen.** Kinn oder Bart 2 und 4 Bildpunkte nach unten schieben, Lücke dunkel füllen. Eine Maschine ohne Mund (Mutti) bekommt ein Bauteil, das aufklappt.
 - **Hocken und Aufstehen mit Gegenstand:** Beim Freistellen bleiben Reste zwischen Beinen und Gegenstand stehen. Diese Zone bei jeder Hocke fünffach vergrößert ansehen.
 - **Dieselbe Pose in zwei Bewegungen** (hier Ofentür `start` und `halten`) muss aus demselben Bild kommen, sonst springen Farbe und Linien beim Wechsel.
+
+## 59. Siebte Nacharbeit: Gegenprüfung mit 187 Funden (26. Dezember 2026)
+
+- **Erst handeln, dann reden.** Mehrere Bewegungen waren für sich gut, liefen aber vor oder nach dem Satz, zu dem sie gehören (Münze, Teig, Kekse, Bananenschale). Geste und Text zusammen im Raum ansehen, nicht nur auf dem Kontaktbogen.
+- **Gesten mit dem Zeitpunkt „mit“ überschreiben eine gehaltene Pose.** Max richtete sich in der Zeitlupe auf, bevor er „Ich komm nicht mehr hoch“ sagte. Bei gehaltenen Posen keine zweite Geste auf dieselbe Zeile legen; Aufrichten gehört hinter den Satz.
+- **Figuren nur mit `hinstellen()` versetzen.** Ein bloßes `position =` setzt Popochiu im nächsten Schritt zurück; die Zombies sprangen dadurch an ihren alten Platz.
+- **Schalter vor dem Satz setzen, der ihn beschreibt.** Die Testbild-Balken waren erst nach dem Kommentar sortiert.
+- **Gleicher Fehler, anderes Blatt.** Max und Käsemann, Hausmeister und Modell 08/15 teilen sich Bewegungen. Wird eine Fassung korrigiert, die Geschwister im selben Zug prüfen.
+- **Kleine Farbreste in Gesicht und Brille** sieht man erst ab dreifacher Vergrößerung: Gläser und Mund jeder Zelle gegen das Stand-Sprite halten.

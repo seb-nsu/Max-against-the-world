@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Zweite bis sechste Nacharbeit vom 25. und 26.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
+"""Zweite bis siebte Nacharbeit vom 25. und 26.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
 und das Tempo aller Gesten (sie waren oft kürzer als eine Sekunde, der gesprochene Satz dauert 4 bis 15).
 
-In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/, _5/ und _6/ (dritte bis sechste Runde) liegen
+In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/ bis _7/ (dritte bis siebte Runde;
+die siebte sind die Funde aus der Gegenprüfung der abgenommenen Bewegungen) liegen
 je geänderter Bewegung ein Streifen <figur>__<bewegung>.png und in angaben.json
 die Werte dazu. Einträge ohne „zellen“ behalten ihre Bilder und ändern nur Tempo oder Bildfolge. Das Skript liest den
 Arbeitsstand und ist wiederholbar, auch nach einem Merge von main.
@@ -27,6 +28,7 @@ RUNDEN = [
         "nacharbeit_2512_4",
         "nacharbeit_2512_5",
         "nacharbeit_2512_6",
+        "nacharbeit_2512_7",
     )
 ]
 
@@ -44,7 +46,7 @@ def einbauen(quelle: Path, fig: str, tabelle: dict) -> None:
     neu = {}
     for name, angaben in tabelle.items():
         werte = {k: v for k, v in d["animationen"].get(name, {}).items() if k not in ("von", "bilder")}
-        werte.update({k: v for k, v in angaben.items() if k != "zellen"})
+        werte.update({k: v for k, v in angaben.items() if k not in ("zellen", "neu")})
         n = angaben.get("zellen", d["animationen"].get(name, {}).get("bilder"))
         if werte.get("folge") == list(range(n)):
             del werte["folge"]

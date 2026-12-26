@@ -34,10 +34,10 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 
 ## Münze rein, ein Wunsch. Falsche Wünsche: Münze zurück (0780, 0830), richtig: Zauberbohne.
 func wuenschen() -> void:
+	await _muenze_werfen()  # erst der Wurf, dann „Pling“ und „Gold erkannt“
 	await Spiel.sagen("MAX", "W1_DORF_MAX_0720")
 	await Spiel.sagen("BRU", "W1_DORF_BRU_0730")
 	var wahl := await Spiel.auswahl(WUENSCHE)
-	await _muenze_werfen()
 	match wahl:
 		0:
 			await (

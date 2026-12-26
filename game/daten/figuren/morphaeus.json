@@ -195,22 +195,7 @@
     4,
     5,
     6,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2,
-    1,
-    0,
-    0
+    7
    ]
   },
   "leere_hand": {
@@ -339,6 +324,55 @@
    "bilder": 4,
    "ms": 140,
    "schleife": true
+  },
+  "kekse_halten": {
+   "von": 114,
+   "bilder": 1,
+   "ms": 300,
+   "schleife": true
+  },
+  "kekse_reden": {
+   "von": 115,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "kekse_weg": {
+   "von": 121,
+   "bilder": 5,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    4,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
   }
  },
  "spalten": 49

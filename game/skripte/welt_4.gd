@@ -942,6 +942,8 @@ func _bildvarianten(rid: String) -> void:
 	_variante("Loewe", "loewe_krone" if _g("R4") else "")
 	if rid == "savanne" and _g("R4"):
 		_loewe_auf_felsen()
+	if rid == "savanne":
+		_erzaehler_heft(not _hat("drehbuch"))
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
 	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
@@ -1693,6 +1695,8 @@ func pixel_balken(_obj, _x) -> bool:
 	Spiel.minispiel_schliessen()
 	if ergebnis != "fertig":
 		return true
+	# Die Balken im Raum stehen sofort so, wie Pixel sie sortiert hat (hintergrund_nach im Layout)
+	Zustand.setze("W4_BALKEN_SORTIERT")
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
@@ -2184,12 +2188,69 @@ func benutzen_drehbuch(obj, _x) -> bool:
 	if not Spiel.ist_pixel():
 		await _sag("W4_SAV_ERZ_0330")
 		return true
-	await _szene(["W4_VERH_PIX_0200", "W4_VERH_ERZ_0210", "W4_VERH_PIX_0220", "W4_VERH_MAX_0230"])
+	await _szene(
+		[
+			"W4_VERH_PIX_0200",
+			_drehbuch_stibitzen.bind(obj),
+			"W4_VERH_ERZ_0210",
+			_drehbuch_ablegen,
+			"W4_VERH_PIX_0220",
+			"W4_VERH_MAX_0230"
+		]
+	)
 	if obj is PopochiuProp:
 		obj.hide()
+	if is_instance_valid(_heft_liegt):
+		_heft_liegt.queue_free()
 	await _geben("drehbuch")
+	_erzaehler_heft(false)
 	Zustand.loese("R4c")
 	return true
+
+
+## Zu „Die Katze nähert sich dem Skript“ schleicht Pixel los und nimmt das Heft ins Maul; ab da liegt es nicht
+## mehr beim Erzähler. Der sucht es erst am Ende seines Satzes („Der Erzähler ist … Moment.“, gesten_welt_4.gd).
+const HEFT_IM_MAUL := 1.4  # Sekunden bis zu dem Bild, in dem er zubeißt
+
+
+func _drehbuch_stibitzen(obj) -> void:
+	var p = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not p is CQFigur or not p.is_inside_tree():
+		return
+	p.geste("drehbuch_stibitzen", false, CQFigur.GESTE_HALTEN)
+	await p.get_tree().create_timer(HEFT_IM_MAUL).timeout
+	if is_instance_valid(obj) and obj is PopochiuProp:
+		obj.hide()
+	_erzaehler_heft(false)
+
+
+## Er legt das Heft vor sich ab und liest daraus vor.
+func _drehbuch_ablegen() -> void:
+	var p = C.get_character("Pixel")
+	if CQFigur.gesten_aus() or not p is CQFigur or not p.is_inside_tree():
+		return
+	p.geste_ende()
+	var heft := Sprite2D.new()
+	heft.texture = load("res://grafik/props/drehbuch.png")
+	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.position = (
+		(p.position + Vector2(-42.0 if (p.get_node("Sprite2D") as Sprite2D).flip_h else 42.0, -6.0))
+		. round()
+	)
+	heft.z_index = p.z_index
+	R.current.add_child(heft)
+	_heft_liegt = heft
+
+
+var _heft_liegt: Sprite2D
+
+
+## Der Erzähler hat das Heft unter dem Arm, solange Pixel oder Max es nicht haben.
+func _erzaehler_heft(da: bool) -> void:
+	var e = C.get_character("Erzaehler")
+	if e is CQFigur and e.hat_animation("stand_ohne_heft"):
+		e.idle_animation = "idle" if da else "stand_ohne_heft"
+		e.talk_animation = "talk" if da else "talk_ohne_heft"
 
 
 func pixel_drehbuch(obj, x) -> bool:
@@ -2521,13 +2582,40 @@ func pixel_felsenthron(_obj, _x) -> bool:
 
 #endregion
 
-
 #region R5 Friedhof und R6 Keller ##################################################################
+## „Sie schieben mich zurück. Im Takt.“ Max weicht in drei Schüben rückwärts, der Blick bleibt bei den Zombies.
+const SCHUB := Vector2(-26, 4)
+const SCHUEBE := 3
+const SCHUB_DAUER := 0.42
+
+
+func _zombies_schieben() -> void:
+	var m = C.get_character("Max")
+	if not m is CQFigur or not m.is_inside_tree() or CQFigur.gesten_aus():
+		return
+	var ap: AnimationPlayer = m.get_node("AnimationPlayer")
+	for i in SCHUEBE:
+		if m.position.x + SCHUB.x < 40.0:
+			break
+		ap.play_backwards("walk")
+		var t: Tween = m.create_tween()
+		# hinstellen() statt position: Popochiu setzt eine bloße position beim nächsten Bild zurück
+		t.tween_method(
+			func(p: Vector2) -> void: m.hinstellen(p.round()),
+			m.position,
+			(m.position + SCHUB).round(),
+			SCHUB_DAUER
+		)
+		await t.finished
+		m._zur_ruhe()
+		await m.get_tree().create_timer(0.16).timeout
+
+
 func _tanzflaeche() -> bool:
 	if _g("R5"):
 		return false
 	if not Zustand.ist("W4_ZOMBIES_START"):
-		await _szene(["W4_FRIE_ZOM_0080", "W4_FRIE_MAX_0090"])
+		await _szene(["W4_FRIE_ZOM_0080", _zombies_schieben, "W4_FRIE_MAX_0090"])
 		return true
 	# Optionen, Barrierefreiheit: „Rhythmus-Minispiel überspringen“. Flimmer macht sein Angebot sofort
 	# und Max nimmt an, wie nach zwei Fehlversuchen (Steam: „Playable without Quick Time Events“).
@@ -3646,6 +3734,7 @@ func gegenstand_erzaehler(_obj, iid) -> bool:
 		return false
 	await _sag("W4_VERH_ERZ_0240")
 	await _abgeben("drehbuch")
+	_erzaehler_heft(true)
 	return true
 
 

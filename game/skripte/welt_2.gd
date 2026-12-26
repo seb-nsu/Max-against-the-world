@@ -1495,8 +1495,8 @@ func gegenstand_formularberg(_obj, iid) -> bool:
 			"gefunden",
 			[
 				"W2_BUER_MAX_0410",
-				_formularberg_staub,  # R6-FA-07: Staub über dem Berg, Beamter 1 nickt ein
-				"W2_BUER_NAR_0420",
+				_beamter_schlaeft,
+				"W2_BUER_NAR_0420",  # zur zweiten Blase fliegen die Rollen (_formularberg_wirbel)
 				"W2_BUER_MAX_0430",
 				"W2_BUER_PIX_0440"
 			]
@@ -1505,7 +1505,58 @@ func gegenstand_formularberg(_obj, iid) -> bool:
 	return false
 
 
-## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg, der Beamte döst ein.
+## Beamter 1 nickt ein, bevor die Socke wirbelt; „wacht kurz auf und schläft wieder ein“ steht in
+## gesten_welt_2.gd an der zweiten Blase.
+func _beamter_schlaeft() -> void:
+	var b = C.get_character("Beamter1")
+	if b is CQFigur and b.hat_animation("einnicken") and not CQFigur.gesten_aus():
+		b.geste("einnicken", false, CQFigur.GESTE_HALTEN)
+	if not Spiel.zeile_gesagt.is_connected(_formularberg_wirbel):
+		Spiel.zeile_gesagt.connect(_formularberg_wirbel)
+
+
+func _formularberg_wirbel(blase: String) -> void:
+	if blase != "W2_BUER_NAR_0420_2":
+		return
+	Spiel.zeile_gesagt.disconnect(_formularberg_wirbel)
+	_formularberg_staub()
+	_rollen_fliegen()
+
+
+## „Rollen fliegen“: Schriftrollen springen im Bogen aus dem Berg und bleiben kurz liegen.
+func _rollen_fliegen() -> void:
+	var tex := load("res://grafik/gegenstaende/schriftrolle.png") as Texture2D
+	if CQFigur.gesten_aus() or tex == null or not is_instance_valid(R.current):
+		return
+	var gross := 0.7
+	# Start über dem Berg, Landung am Boden davor, Verzögerung
+	for r in [
+		[Vector2(560, 150), Vector2(438, 312), 0.0],
+		[Vector2(585, 160), Vector2(620, 330), 0.25],
+		[Vector2(545, 165), Vector2(486, 334), 0.5],
+		[Vector2(600, 155), Vector2(545, 322), 0.8]
+	]:
+		var sp := Sprite2D.new()
+		sp.texture = tex
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.scale = Vector2.ONE * gross
+		sp.z_index = 40
+		sp.visible = false
+		sp.position = r[0]
+		R.current.add_child(sp)
+		var flug := func(k: float) -> void:
+			sp.visible = true
+			sp.position = (r[0].lerp(r[1], k) + Vector2(0, -240.0 * k * (1.0 - k))).round()
+			sp.rotation = snappedf(k * TAU * 1.5, PI / 4.0)
+		var t := sp.create_tween()
+		t.tween_interval(r[2])
+		t.tween_method(flug, 0.0, 1.0, 0.9)
+		t.tween_interval(6.0)
+		t.tween_property(sp, "modulate:a", 0.0, 0.4)
+		t.tween_callback(sp.queue_free)
+
+
+## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg.
 func _formularberg_staub() -> void:
 	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
 		return
@@ -1516,9 +1567,6 @@ func _formularberg_staub() -> void:
 			if is_instance_valid(R.current):
 				CQEffekte.bildfolge(R.current, pfad, 5, Vector2(605, 225), 6.0, 50, 0.25, 2.0)
 	)
-	var b = C.get_character("Beamter1")
-	if b is CQFigur and b.hat_animation("eindoesen"):
-		b.geste("eindoesen", false)
 
 
 func _rundschreiben(art: String, zeilen: Array) -> void:

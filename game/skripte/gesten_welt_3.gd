@@ -31,7 +31,6 @@ const ZEILE := {
 	"W3_TEST_MAX_0320": ["MAX", "stempel_ansehen", "vor"],
 	"W3_TEST_DEC_0330": ["DEC", "seitschritt", "mit"],  # tritt zur Seite
 	# Apothekengasse (Rätsel 3)
-	"W3_APO_MOR_0420": ["MOR", "kekse_reichen", "vor"],
 	"W3_APO_MOR_0440": ["MOR", "schulterzucken", "mit"],
 	"W3_APO_MAX_0570": ["MAX", "pastille", "vor"],  # sieht auf die blaue Pastille, greift zur roten
 	"W3_APO_MAX_0600": ["MAX", "schlucken", "vor"],
@@ -52,7 +51,6 @@ const ZEILE := {
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	"W3_TURM_KLO_0070": ["KLO", "werfen", "vor"],  # Locher in Zeitlupe
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
-	"W3_TURM_MAX_0090": ["MAX", "hexenschuss", "mit"],  # hält sich den Rücken
 	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],  # alle heben ein Bein mit Hausschuh
 	"W3_TURM_MAX_0380": ["MAX", "hochhalten", "mit"],  # hebt die Tasse
 	"W3_TURM_SCH_0430": ["SCH", "brille_ab", "vor"],

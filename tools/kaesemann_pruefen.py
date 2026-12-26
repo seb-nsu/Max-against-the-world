@@ -27,7 +27,9 @@ import kaesemann as K  # noqa: E402
 # Neue Max-Bilder seit P22 (22.12.2026). Der Käsemann behält seine alten Bilder, gespielt werden sie nur in Welt 1 bis 3
 # mit dem normalen Max; ein Vergleich Bild für Bild passt darum nicht mehr.
 # diskus und hinsetzen (24.12.2026, PR 181) macht der Käsemann im Spiel nie; Sebastian: nur nachziehen, was vorkommt.
-NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen")
+# lichtroehre_schwingen (26.12.2026): der Käsemann hat seit der siebten Nacharbeit eigene Bilder (18 statt der von Max),
+# Maske in jedem Bild vergrößert angesehen.
+NUR_MAX = ("tasche", "sneaker", "wenden", "diskus", "hinsetzen", "lichtroehre_schwingen")
 # Von hinten liegt das Band der Maske mit seinem Knoten im Haar (25.12.2026)
 RUECKEN = ("gehen_hinten",)
 MASKE = [K.GELB, K.GELB_D, K.GELB_K]

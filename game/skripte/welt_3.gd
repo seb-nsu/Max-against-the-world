@@ -972,8 +972,8 @@ func nach_uebergang_buero_50(_raum, _x) -> bool:
 				"W3_TURM_KLO_0070",
 				_zeitlupe_beugen,
 				"W3_TURM_NAR_0080",
-				_zeitlupe_aufrichten,
 				"W3_TURM_MAX_0090",
+				_zeitlupe_aufrichten,
 				"W3_TURM_MAX_0100"
 			]
 		)
@@ -1371,22 +1371,39 @@ func _automat() -> bool:
 			_faecher_weg()
 			await _geben("rote_pastille")
 			await _geben("blaue_pastille")
-			await _szene(["W3_APO_MAX_0410", "W3_APO_MOR_0420"])
+			await _szene(
+				["W3_APO_MAX_0410", _kekse_reichen, "W3_APO_MOR_0420", _kekse_reichen.bind(false)]
+			)
 			await _geben("omas_kekse")
 			await _szene(["W3_APO_MAX_0430", "W3_APO_MOR_0440", "W3_APO_PIX_0450"])
 	return true
+
+
+## „Nimm die hier.“ Morphaeus holt erst die Tüte hervor und hält sie Max hin, solange er davon redet;
+## danach ist sie weg und er greift wieder zum Schild (an = false).
+func _kekse_reichen(an := true) -> void:
+	var m = C.get_character("Morphaeus")
+	if not m is CQFigur or not m.is_inside_tree() or not m.hat_animation("kekse_reden"):
+		return
+	if an:
+		await m.geste("kekse_reichen", true, "kekse_halten")
+		m.talk_animation = "kekse_reden"
+	else:
+		m.talk_animation = "talk"
+		m.idle_animation = "idle"
+		m.geste("kekse_weg", false)
 
 
 func _pastillen_hinweis() -> void:
 	await _sag("W3_APO_PIX_0920")
 
 
-## R5-AN-72: Max biegt sich zurück (Bild 0 bis 4 von „zeitlupe“) und bleibt so hängen, solange der
-## Erzähler die Zeitlupe beschreibt; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
-## im Kreuz auf (Bild 5 bis 9).
+## R5-AN-72: Max biegt sich zurück (Bild 0 bis 5 von „zeitlupe“) und bleibt so hängen, solange der
+## Erzähler die Zeitlupe beschreibt; erst nach „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
+## im Kreuz auf (Bild 6 bis 10).
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 5)
 	_locher_fliegt()  # läuft nebenher, während der Erzähler die Zeitlupe beschreibt
 
 
@@ -1471,7 +1488,7 @@ func _konfetti(raum: Node2D, pos: Vector2, s: float) -> void:
 
 func _zeitlupe_aufrichten() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, "", 5)
+		(C.Max as CQFigur).geste("zeitlupe", false, "", 6)
 
 
 ## Der Weg am Automaten vorbei (Layout apothekengasse: Automat bei x 572 bis 708).
