@@ -55,7 +55,6 @@ const BILDER := {
 	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: Sternchen nach dem Amboss
 	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: wackelt, Sternchen
 	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],  # W4-B35: grüne Schwaden
-	"W4_FABR_NAR_0270": ["w4_deckel", 6, Vector2(261, 148), 7.0],  # W4-B32: SPLASH im Bottich
 	"W4_FABR_MAX_0280": ["w4_kaese_platsch", 6, Vector2(268, 125), 10.0],  # W4-B33: Käse-Platsch, Max steigt heraus
 	"W4_STUD_NAR_0280": ["w4_stumm", 4, Vector2(320, 80), 5.0],  # W4-B44: Stille
 	"W4_STUD_NAR_0330": ["w4_quote", 6, Vector2(532, 238), 2.5],  # W4-B39: die Quote fällt

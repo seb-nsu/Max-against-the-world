@@ -14,6 +14,12 @@ extends RefCounted
 ##                         Geste kommt, die Figur losläuft oder die Szene endet (Max sitzt auf dem Hebel)
 ##             halten      Schleife so viele Sekunden (4. Eintrag, Standard 2) abwarten, dann der Satz
 ##             halten_mit  Schleife so viele Sekunden, gleichzeitig mit dem Satz
+##             bleibt_mit  wie bleibt, aber gleichzeitig mit dem Satz (Teig im Gesicht)
+##             teil        nur Bild a bis b (4. und 5. Eintrag) abwarten und auf b stehen bleiben
+##             teil_mit    wie teil, gleichzeitig mit dem Satz
+##             am_ende     beginnt so viele Sekunden (4. Eintrag) vor dem Ende der Aufnahme (Moderwort
+##                         niest erst auf „HAAATSCHIIII“); ohne Stimme gleich mit dem Satz
+##           Die Zeilen-ID kann auch eine Folgeblase sein („W4_WERB_NAR_0160_2“).
 ##   RUHE    Figur-ID → Liste von {geste, Bedingungen}: Ruhe-Schleife statt idle (CQRaum wendet sie
 ##           in _zustand_anwenden() an). Die erste passende gilt.
 ##   WARTEN  Figur-ID → Liste von {gesten, abstand: [min, max] Sekunden, Bedingungen}: zufällige
@@ -675,6 +681,31 @@ static func zeile(id: String) -> void:
 			await c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0)
 		"halten_mit":
 			c.geste_halten(e[1], float(e[3]) if e.size() > 3 else 2.0, false)
+		"bleibt_mit":
+			c.geste(e[1], false, CQFigur.GESTE_HALTEN)
+		"teil":
+			await c.geste(e[1], true, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
+		"teil_mit":
+			c.geste(e[1], false, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
+		"am_ende":
+			_am_ende(c, e[1], id, float(e[3]))
+
+
+## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.
+static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float) -> void:
+	if not Klang.hat_stimme(id):
+		c.geste(anim, false)
+		return
+	var lief := false
+	while is_instance_valid(c) and c.is_inside_tree() and not CQFigur.gesten_aus():
+		await Klang.get_tree().process_frame
+		var rest := Klang.stimme_rest(id)
+		if rest <= vorlauf:
+			c.geste(anim, false)
+			return
+		if lief and is_inf(rest):
+			return  # weitergeklickt
+		lief = not is_inf(rest)
 
 
 ## Geste der zweiten Figur einer Zeile, ohne zu warten.

@@ -17,14 +17,14 @@
    "schleife": true
   },
   "walk": {
-   "von": 39,
+   "von": 18,
    "bilder": 12,
    "ms": 44,
    "schleife": true,
    "schritt_px": 48
   },
   "gaehnen": {
-   "von": 51,
+   "von": 30,
    "bilder": 9,
    "ms": 100,
    "schleife": true,
@@ -61,7 +61,7 @@
    ]
   },
   "talk": {
-   "von": 28,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -89,32 +89,16 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 24,
+   "von": 8,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 34,
-   "bilder": 5,
+   "von": 39,
+   "bilder": 8,
    "ms": 130,
-   "schleife": true,
-   "folge": [
-    0,
-    0,
-    0,
-    1,
-    1,
-    4,
-    2,
-    2,
-    2,
-    2,
-    4,
-    3,
-    3
-   ]
+   "schleife": true
   }
- },
- "spalten": 34
+ }
 }

@@ -17,20 +17,20 @@
    "schleife": true
   },
   "joggen": {
-   "von": 36,
+   "von": 33,
    "bilder": 12,
    "ms": 88,
    "schleife": true,
    "schritt_px": 132
   },
   "joggen_posen": {
-   "von": 16,
-   "bilder": 4,
-   "ms": 130,
+   "von": 8,
+   "bilder": 12,
+   "ms": 55,
    "schleife": true
   },
   "talk": {
-   "von": 30,
+   "von": 27,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -58,7 +58,7 @@
    ]
   },
   "tasche": {
-   "von": 48,
+   "von": 45,
    "bilder": 15,
    "ms": 90,
    "schleife": false,
@@ -98,7 +98,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 26,
+   "von": 23,
    "bilder": 4,
    "ms": 320,
    "schleife": true
@@ -120,19 +120,10 @@
    ]
   },
   "reden_pose_ein": {
-   "von": 23,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    1,
-    2
-   ]
+   "von": 60,
+   "bilder": 5,
+   "ms": 130,
+   "schleife": false
   }
- },
- "spalten": 36
+ }
 }

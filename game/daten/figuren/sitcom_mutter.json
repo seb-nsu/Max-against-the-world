@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 20,
+   "von": 14,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -62,7 +62,7 @@
    ]
   },
   "augen_verdrehen": {
-   "von": 26,
+   "von": 20,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -77,6 +77,9 @@
     4,
     4,
     4,
+    4,
+    4,
+    4,
     3,
     2,
     1,
@@ -85,7 +88,7 @@
    ]
   },
   "lachen": {
-   "von": 32,
+   "von": 25,
    "bilder": 7,
    "ms": 110,
    "schleife": false,
@@ -103,6 +106,12 @@
     6,
     6,
     6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
     5,
     4,
     3,
@@ -114,7 +123,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 16,
+   "von": 10,
    "bilder": 4,
    "ms": 310,
    "schleife": true
@@ -126,6 +135,5 @@
    "schleife": true
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (sitcom_mutter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 26
+ "quelle": "tools/grafik_w4/gesten_w4.py (sitcom_mutter) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

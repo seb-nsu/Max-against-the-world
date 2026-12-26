@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 18,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "fluestern": {
-   "von": 52,
+   "von": 46,
    "bilder": 5,
    "ms": 130,
    "schleife": false,
@@ -65,7 +65,7 @@
    ]
   },
   "drehbuch_suchen": {
-   "von": 24,
+   "von": 18,
    "bilder": 20,
    "ms": 100,
    "schleife": false,
@@ -91,17 +91,31 @@
     19,
     19,
     19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
     19
    ]
   },
   "drehbuch_zurueck": {
-   "von": 44,
+   "von": 38,
    "bilder": 8,
-   "ms": 130,
+   "ms": 150,
    "schleife": false
   },
   "ruhe_gemalt": {
-   "von": 14,
+   "von": 8,
    "bilder": 4,
    "ms": 272,
    "schleife": true
@@ -111,8 +125,47 @@
    "bilder": 4,
    "ms": 126,
    "schleife": true
+  },
+  "stand_ohne_heft": {
+   "von": 51,
+   "bilder": 4,
+   "ms": 272,
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  "talk_ohne_heft": {
+   "von": 55,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
   }
  },
- "quelle": "tools/grafik_w4/gesten_w4.py (erzaehler) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 24
+ "quelle": "tools/grafik_w4/gesten_w4.py (erzaehler) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt"
 }

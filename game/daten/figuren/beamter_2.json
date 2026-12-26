@@ -17,9 +17,9 @@
    "schleife": true
   },
   "brille_putzen": {
-   "von": 55,
-   "bilder": 8,
-   "ms": 120,
+   "von": 44,
+   "bilder": 15,
+   "ms": 100,
    "schleife": false,
    "folge": [
     0,
@@ -29,7 +29,15 @@
     3,
     4,
     5,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
     6,
+    7,
     7,
     1,
     1,
@@ -43,8 +51,19 @@
     1,
     1,
     1,
+    1,
+    1,
+    7,
     7,
     6,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
     5,
     4,
     3,
@@ -54,7 +73,7 @@
    ]
   },
   "haare_richten": {
-   "von": 63,
+   "von": 59,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -76,6 +95,12 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     6,
     5,
     4,
@@ -86,7 +111,7 @@
    ]
   },
   "talk": {
-   "von": 26,
+   "von": 15,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -114,7 +139,7 @@
    ]
   },
   "stempel_anhauchen": {
-   "von": 14,
+   "von": 8,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -153,7 +178,7 @@
    ]
   },
   "stempeln": {
-   "von": 32,
+   "von": 21,
    "bilder": 23,
    "ms": 70,
    "schleife": false,
@@ -193,29 +218,32 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 22,
+   "von": 11,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 12,
-   "bilder": 2,
-   "ms": 150,
+   "von": 66,
+   "bilder": 8,
+   "ms": 130,
    "schleife": true,
    "folge": [
     0,
-    0,
-    0,
-    0,
-    0,
     1,
-    1,
-    1,
-    1,
-    1
+    2,
+    3,
+    4,
+    5,
+    6,
+    5,
+    4,
+    3,
+    4,
+    5,
+    6,
+    7
    ]
   }
- },
- "spalten": 32
+ }
 }

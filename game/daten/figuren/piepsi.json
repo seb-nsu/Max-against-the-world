@@ -6,12 +6,29 @@
  "animationen": {
   "idle": {
    "von": 0,
-   "bilder": 1,
-   "ms": 320,
-   "schleife": true
+   "bilder": 8,
+   "ms": 170,
+   "schleife": true,
+   "folge": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   },
   "drucken": {
-   "von": 1,
+   "von": 8,
    "bilder": 4,
    "ms": 140,
    "schleife": false,
@@ -25,7 +42,7 @@
    ]
   },
   "fahren": {
-   "von": 5,
+   "von": 12,
    "bilder": 3,
    "ms": 110,
    "schleife": true,
@@ -37,7 +54,7 @@
    ]
   },
   "hochfahren": {
-   "von": 8,
+   "von": 15,
    "bilder": 4,
    "ms": 140,
    "schleife": false,
@@ -53,7 +70,7 @@
    ]
   },
   "piepen": {
-   "von": 12,
+   "von": 19,
    "bilder": 2,
    "ms": 160,
    "schleife": true,

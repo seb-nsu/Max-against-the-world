@@ -5,7 +5,7 @@
 
 [node name="CharacterHyaene" type="Area2D" unique_id=1076889052]
 script = ExtResource("1_qmayo")
-walk_speed = 120.0
+walk_speed = 85.0
 dialog_pos = Vector2(0, -119)
 script_name = "Hyaene"
 description = "UI_OBJ_HYAENE"

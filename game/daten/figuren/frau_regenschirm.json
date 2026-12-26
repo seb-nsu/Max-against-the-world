@@ -1,6 +1,6 @@
 {
  "bild": [
-  189,
+  191,
   241
  ],
  "animationen": {
@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 13,
+   "von": 8,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "schimpfen": {
-   "von": 19,
+   "von": 14,
    "bilder": 35,
    "ms": 100,
    "schleife": true,
@@ -83,7 +83,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 11,
+   "von": 6,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -94,6 +94,5 @@
    "ms": 150,
    "schleife": true
   }
- },
- "spalten": 19
+ }
 }

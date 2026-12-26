@@ -3101,7 +3101,7 @@
     640,
     360
    ],
-   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v02.png",
+   "hintergrund": "res://grafik/hintergruende/w2_bg_startbuero_v03.png",
    "farbe": "#a89a7c",
    "laufbereich": [
     [
@@ -3158,22 +3158,22 @@
    },
    "vordergrund": {
     "schalter_links": {
-     "bild": "res://grafik/props/schalter_links_vorn.png",
+     "bild": "res://grafik/props/schalter_links_tisch.png",
      "rect": [
       200,
-      156,
+      100,
       108,
-      62
+      118
      ],
      "baseline": 216
     },
     "schalter_rechts": {
-     "bild": "res://grafik/props/schalter_rechts_vorn.png",
+     "bild": "res://grafik/props/schalter_rechts_tisch.png",
      "rect": [
       340,
-      156,
+      126,
       102,
-      63
+      92
      ],
      "baseline": 216
     }
@@ -3215,7 +3215,7 @@
      "id": "beamter_1",
      "script_name": "Beamter1",
      "pos": [
-      255,
+      266,
       213
      ]
     },

@@ -23,7 +23,6 @@ const ZEILE := {
 	"W4_KAPI_MAX_0010": ["MAX", "haende_ansehen", "mit"],  # betrachtet seine Hände
 	# Pixel (Bögen W4-P05a, W4-P05b; Farben an das Grundblatt angeglichen, pixel_farben_nach.py)
 	"W4_KAPI_PIX_0030": ["PIX", "kerzengerade", "mit"],  # sitzt kerzengerade und zählt auf
-	"W4_VERH_PIX_0200": ["PIX", "drehbuch_stibitzen", "mit"],  # nimmt das Drehbuch ins Maul
 	"W4_STUD_PIX_0120": ["PIX", "hoodie_ziehen", "mit"],  # zieht Max am Hoodie aus dem Sofa
 	"W4_FABR_PIX_0350": ["PIX", "heldenpose", "mit"],  # macht die Heldenpose nach
 	# Friedhof: ein Zombie verbeugt sich beim Zurückschieben (tools/nacharbeit/zombie_verbeugen.py, 6.12.)
@@ -59,7 +58,7 @@ const ZEILE := {
 	"W4_SAV_KOM_0050": ["KOM", "seufzen", "mit"],  # seufzt, kaut auf der Zigarre
 	"W4_SAV_ERZ_0460": ["ERZ", "fluestern", "statt_talk"],
 	"W4_VERH_KOM_0020": ["KOM", "notieren", "mit"],  # ins Notizbuch
-	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "mit"],  # Pixel stibitzt das Drehbuch
+	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "am_ende", 3.0],  # „… Moment.“ Er greift ins Leere
 	"W4_VERH_ERZ_0240": ["ERZ", "drehbuch_zurueck", "mit"],
 	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],  # klappt das Notizbuch zu
 	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
@@ -104,10 +103,12 @@ const ZEILE := {
 	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],
 	"W4_WERB_WER_0060": ["WER", "handy_nehmen", "mit"],  # nimmt Max' Handy, gibt es zurück
 	"W4_WERB_WER_0120": ["WER", "sprung", "vor"],  # springt vom Podest
-	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "vor"],  # Bananenschale
+	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "teil", 0, 0],  # die Schale liegt
+	"W4_WERB_NAR_0160_2": ["WER", "ausrutschen", "teil_mit", 1, 29],  # tritt drauf, rutscht aus
+	"W4_WERB_NAR_0160_3": ["WER", "aufrappeln", "mit"],  # steht wieder
 	"W4_WERB_WER_0170": ["WER", "aufkleber_polieren", "mit"],  # grinst, unverletzt im Angebot
 	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],  # hält sich die Nase, rennt weg
-	"W4_WERB_NAR_0230": ["WER", "amboss", "vor"],  # Amboss knapp daneben, blinzelt
+	"W4_WERB_NAR_0230_2": ["WER", "amboss", "mit"],  # der Amboss liegt daneben (effekte.gd), er blinzelt
 	# Empfang (Rätsel 12)
 	"W4_EMPF_SIC_0180": ["SIC", "seitschritt", "mit"],  # beide treten vor den Aufzug
 	# Zappmanns Studio (Finale). Ab dem Archivband sitzt er auf dem Sofa (welt_4.gd, _zappmann_sitzt:
@@ -168,7 +169,7 @@ const WARTEN := {
 	],
 	# 9.12. (Prüfung der Werkzeuge): Figuren, die bisher nur ihre Ruhe-Schleife hatten. Nur Gesten,
 	# die wieder im Standbild enden. Gepard, Fledermann, Sicherheitsmann und Bernd haben keine
-	# passende Bewegung im Bogen (hinlegen, seitschritt und davonschweben enden in einer anderen Pose).
+	# passende Bewegung im Bogen (hinlegen und davonschweben enden anders, der Seitschritt gehört zum Aufzug).
 	"hyaene": [{gesten = ["lachen"], raum = "savanne", abstand = [20.0, 40.0]}],
 	# Fable-Review R6-AN-103: drehbuch_suchen nicht als Warte-Geste (das Heft klemmt im Stand schon unter dem Arm)
 	"erzaehler": [{gesten = ["fluestern"], raum = "savanne", abstand = [20.0, 40.0]}],

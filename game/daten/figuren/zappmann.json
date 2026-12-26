@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 41,
+   "von": 17,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,9 +45,9 @@
    ]
   },
   "arme_ausbreiten": {
-   "von": 209,
+   "von": 130,
    "bilder": 7,
-   "ms": 120,
+   "ms": 150,
    "schleife": false,
    "folge": [
     2,
@@ -64,7 +64,7 @@
    ]
   },
   "sofa_klopfen": {
-   "von": 101,
+   "von": 23,
    "bilder": 20,
    "ms": 100,
    "schleife": false,
@@ -92,7 +92,7 @@
    ]
   },
   "publikum": {
-   "von": 216,
+   "von": 137,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -104,15 +104,31 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     2,
     0,
     0
    ]
   },
   "monitorwand": {
-   "von": 219,
+   "von": 140,
    "bilder": 4,
-   "ms": 120,
+   "ms": 150,
    "schleife": false,
    "folge": [
     0,
@@ -129,13 +145,27 @@
    ]
   },
   "hinsetzen": {
-   "von": 154,
+   "von": 76,
    "bilder": 16,
    "ms": 110,
-   "schleife": false
+   "schleife": false,
+   "folge": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
   },
   "starren": {
-   "von": 121,
+   "von": 43,
    "bilder": 33,
    "ms": 90,
    "schleife": false,
@@ -173,7 +203,7 @@
    ]
   },
   "halb_aufstehen": {
-   "von": 170,
+   "von": 92,
    "bilder": 23,
    "ms": 70,
    "schleife": false,
@@ -215,12 +245,13 @@
    ]
   },
   "gesicht_haende": {
-   "von": 193,
-   "bilder": 16,
+   "von": 115,
+   "bilder": 15,
    "ms": 90,
    "schleife": false,
    "folge": [
     0,
+    1,
     2,
     3,
     4,
@@ -234,21 +265,18 @@
     12,
     13,
     14,
-    15,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
    ]
   },
   "fernbedienung": {
-   "von": 29,
+   "von": 8,
    "bilder": 3,
    "ms": 130,
    "schleife": false,
@@ -266,11 +294,17 @@
     2,
     2,
     2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     2
    ]
   },
   "aufstehen": {
-   "von": 66,
+   "von": 150,
    "bilder": 35,
    "ms": 100,
    "schleife": false,
@@ -300,7 +334,6 @@
     25,
     26,
     27,
-    28,
     29,
     30,
     31,
@@ -311,7 +344,7 @@
    ]
   },
   "sitzen": {
-   "von": 35,
+   "von": 11,
    "bilder": 2,
    "ms": 200,
    "schleife": true,
@@ -320,7 +353,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 37,
+   "von": 13,
    "bilder": 4,
    "ms": 282,
    "schleife": true
@@ -332,7 +365,7 @@
    "schleife": true
   },
   "sitzen_reden": {
-   "von": 223,
+   "von": 144,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -358,8 +391,102 @@
     2,
     1
    ]
+  },
+  "starren_steht": {
+   "von": 185,
+   "bilder": 6,
+   "ms": 100,
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5,
+    5,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (zappmann) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",
- "spalten": 51
+ "spalten": 78
 }

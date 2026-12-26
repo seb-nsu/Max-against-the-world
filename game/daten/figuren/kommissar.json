@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 37,
+   "von": 15,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,24 +45,24 @@
    ]
   },
   "reden_finger": {
-   "von": 8,
-   "bilder": 2,
+   "von": 91,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
-    0,
     1,
-    1,
-    1,
-    1,
-    1,
-    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
     0
    ]
   },
   "seufzen": {
-   "von": 60,
+   "von": 45,
    "bilder": 7,
    "ms": 140,
    "schleife": false,
@@ -79,6 +79,12 @@
     2,
     2,
     2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     1,
     1,
     6,
@@ -90,7 +96,7 @@
    ]
   },
   "umsehen": {
-   "von": 81,
+   "von": 66,
    "bilder": 10,
    "ms": 100,
    "schleife": false,
@@ -128,29 +134,50 @@
    ]
   },
   "notieren": {
-   "von": 43,
-   "bilder": 5,
-   "ms": 150,
+   "von": 21,
+   "bilder": 12,
+   "ms": 130,
    "schleife": false,
    "folge": [
+    0,
+    0,
+    1,
     2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    4,
+    3,
     2,
-    3,
-    3,
-    4,
-    3,
-    4,
-    3,
-    4,
-    3,
-    4,
-    3,
-    2,
-    2
+    1,
+    0,
+    0
    ]
   },
   "notizbuch_zu": {
-   "von": 17,
+   "von": 8,
    "bilder": 3,
    "ms": 150,
    "schleife": false,
@@ -160,11 +187,18 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     1
    ]
   },
   "taste_geben": {
-   "von": 67,
+   "von": 52,
    "bilder": 14,
    "ms": 120,
    "schleife": false,
@@ -191,37 +225,20 @@
    ]
   },
   "abfuehren": {
-   "von": 91,
+   "von": 76,
    "bilder": 15,
    "ms": 85,
-   "schleife": false,
-   "folge": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
-   ]
+   "schleife": false
   },
   "walk": {
-   "von": 48,
+   "von": 33,
    "bilder": 12,
    "ms": 62,
    "schleife": true,
    "schritt_px": 90
   },
   "ruhe_gemalt": {
-   "von": 33,
+   "von": 11,
    "bilder": 4,
    "ms": 358,
    "schleife": true
@@ -233,5 +250,5 @@
    "schleife": true
   }
  },
- "spalten": 43
+ "spalten": 73
 }

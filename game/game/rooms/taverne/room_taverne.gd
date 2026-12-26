@@ -21,6 +21,8 @@ func _zustand_anwenden() -> void:
 	super()
 	Spiel.figur_hier("Minka", not Zustand.geloest("R1a"))
 	Spiel.figur_hier("Humbert", not humbert_im_keller())
+	if humbert_im_keller():
+		_krug_zeigen(true)
 	# Berta flieht vor Max' Lautenspiel auf den Dachbalken (TAV 1590) und bleibt dort
 	if Zustand.ist("W1_BERTA_WEG") and has_character("Huhn") and has_marker("HuhnBalken"):
 		Spiel.hinstellen(C.Huhn, get_marker_position("HuhnBalken"))
@@ -119,10 +121,10 @@ func r1a_loesen() -> void:
 
 
 ## Pixel umgarnt Minka (W1-B04, 0950 „Umgarnen-Animation beginnt“). Minka ist in Pixels Bildern
-## mitgemalt (rechts neben ihm, 7 Pixel rechts der Bildmitte): Pixel geht so neben Minka, dass die
+## mitgemalt (rechts neben ihm, 40 Pixel rechts der Bildmitte): Pixel geht so neben Minka, dass die
 ## gemalte Minka auf der echten steht, und die echte Minka ist für die Dauer der Bewegung weg
 ## (Entscheidung 7, gesten-regie-entscheidungen.md).
-const MINKA_IM_BILD := 7.0
+const MINKA_IM_BILD := 40.0
 
 
 func _pixel_umgarnt_minka() -> void:
@@ -139,8 +141,7 @@ func _pixel_umgarnt_minka() -> void:
 	C.Minka.visible = false
 	await C.Pixel.geste("minka_umgarnen")
 	C.Minka.visible = true
-	# R5-AN-55: Danach sitzt Pixel neben Minka, nicht auf ihr, und schaut sie an
-	await C.Pixel.laufen_zu(Vector2(m.x - 46.0 * absf(C.Pixel.scale.x), m.y + 2.0), 50.0)
+	# R5-AN-55: Die Bewegung endet neben Minka, dort setzt Pixel sich und schaut sie an
 	C.Pixel.schauen_zu(m.x)
 
 
@@ -151,7 +152,7 @@ func _minka_geht_hinaus() -> void:
 	var tuer := get_marker_position("VonDorfplatz")
 	# Minka sitzt vor dem Tresen auf dem Boden: erst schräg in den Raum, dann zur Tür
 	await C.Minka.laufen_zu(Vector2(C.Minka.position.x + 120.0, 300.0), 80.0)
-	await C.Minka.laufen_zu(tuer, 110.0)
+	await C.Minka.laufen_zu(tuer, 85.0)  # Beine laufen bis 87 px/s mit (PixelLab-Gang)
 	await C.Minka.ausblenden_und_weg()
 
 
@@ -159,11 +160,9 @@ func _minka_geht_hinaus() -> void:
 func r1b_loesen() -> void:
 	var minka_da := has_character("Minka")
 	await Spiel.sagen("HUM", "W1_TAV_HUM_0600")
-	# Humbert geht wirklich zur Kellertür hinter dem Tresen (Review Fund 18)
+	# Krug auf den Tresen, dann zur Kellertür dahinter, Riegel auf, hinein (Sebastian, 25. Dezember 2026)
 	if has_character("Humbert"):
-		# 100 px/s passt zu seinem Schritt (AP-03, R5-AN-09; vorher 60, Beine doppelt so schnell wie der Weg)
-		await C.Humbert.laufen_zu(get_marker_position("Keller") + Vector2(0, 40), 100.0)
-		await C.Humbert.geste_und_weg("keller")  # W1-B05: geht durch die Kellertür; weg mit dem letzten Bild
+		await _humbert_in_den_keller()
 	Zustand.loese("R1b")
 	_zustand_anwenden()
 	if minka_da:
@@ -233,7 +232,185 @@ func r1c_loesen(mit_frage := true) -> void:
 
 ## Gollo wirft den Ring im Bogen in den Fondue-Topf; dort zischt eine kleine Dampfwolke
 ## (Review Fund 18; vorher geschah an dieser Stelle nichts).
-## R5-AN-56 (b): Humbert kommt aus dem Keller, die Geste „keller“ rückwärts, statt einfach dazustehen.
+## Humbert und der Keller (W1-B05, Sebastian 25. Dezember 2026): Er steht hinter dem Tresen, stellt den
+## Krug an der freien Stelle ab, greift den Riegel und verschwindet durch die Tür nach unten.
+const KRUG_STAND := Vector2(166, 244)  # Humberts Füße beim Abstellen, Blick nach links
+const TUER_STAND := Vector2(158, 209)  # hier liegt seine Faust auf dem Riegel
+const TUER_ECKE := Vector2(141, 95)
+const TUER_MITTE := 171.0
+const DUCKEN := 50.0  # so weit bückt er sich, bis der Kopf unter den Türsturz passt
+const HOME_HUMBERT := Vector2(150, 232)
+
+var _krug: Sprite2D
+var _tuerblatt: Sprite2D
+
+
+func _ding(bild: String, stelle: Vector2, tiefe: float) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load("res://grafik/props/%s.png" % bild)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.centered = false
+	s.position = Vector2(stelle.x, tiefe)
+	s.offset = Vector2(0, stelle.y - tiefe)
+	$Props.add_child(s)
+	return s
+
+
+## Der Krug auf dem Tresen, solange Humbert unten ist
+func _krug_zeigen(ja: bool) -> void:
+	if is_instance_valid(_krug):
+		_krug.visible = ja
+		return
+	if not ja:
+		return
+	_krug = _ding("w1_krug", Vector2.ZERO, 246.0)
+	var k := absf(C.Humbert.scale.x)
+	_krug.flip_h = true
+	_krug.modulate = aktuelles_licht()
+	_krug.scale = Vector2(k, k)
+	_krug.position = Vector2(KRUG_STAND.x - 41.0 * k, 246.0)
+	_krug.offset = Vector2(0, (KRUG_STAND.y - 246.0) / k - 71.0 - 27.0)
+
+
+## Hand und Krug liegen beim Abstellen vor der Tresenkante, der Rest von Humbert bleibt dahinter.
+func _krug_in_der_hand(sp: Sprite2D) -> Sprite2D:
+	var hand := Sprite2D.new()
+	hand.texture = sp.texture
+	hand.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hand.region_enabled = true
+	hand.modulate = aktuelles_licht()
+	hand.flip_h = true
+	hand.centered = false
+	var k := absf(C.Humbert.scale.x)
+	hand.scale = Vector2(k, k)
+	hand.position = Vector2(KRUG_STAND.x, 246.0)
+	hand.offset = Vector2(109.0 - 157.0, (KRUG_STAND.y - 246.0) / k - 206.0)
+	$Props.add_child(hand)
+	var letztes: int = C.Humbert.sheet_bild("keller", 5)
+	var folgen := func():
+		hand.region_rect = Rect2(sp.frame * 218 + 130, 0, 27, 136)
+		hand.visible = sp.frame != letztes
+		_krug_zeigen(sp.frame == letztes)
+	sp.frame_changed.connect(folgen)
+	hand.tree_exiting.connect(func(): sp.frame_changed.disconnect(folgen))
+	folgen.call()
+	return hand
+
+
+func _krug_bewegen(aufnehmen: bool) -> void:
+	var hum := C.Humbert as CQFigur
+	hum.schauen_zu(0.0)
+	var ap := hum.get_node("AnimationPlayer") as AnimationPlayer
+	var hand: Sprite2D
+	if aufnehmen:
+		hum.geste_laeuft = true
+		ap.play("keller", -1, -1.0, true)
+		ap.advance(0.0)
+		hand = _krug_in_der_hand(hum.get_node("Sprite2D"))
+		await ap.animation_finished
+		hum.geste_laeuft = false
+	else:
+		hand = _krug_in_der_hand(hum.get_node("Sprite2D"))
+		await hum.geste("keller", true, CQFigur.GESTE_HALTEN)
+		await get_tree().create_timer(0.15).timeout
+		hum.geste_ende()
+	hand.queue_free()
+	_krug_zeigen(not aufnehmen)
+
+
+## 0 = zu, 1 = offen: Das Blatt schwenkt an den linken Scharnieren nach vorn und wird dabei schmal.
+func _tuer_stellen(auf: float) -> void:
+	_tuerblatt.scale.x = roundf(lerpf(59.0, 8.0, auf)) / 59.0
+	_tuerblatt.modulate = Color.WHITE.lerp(Color(0.6, 0.55, 0.6), auf)
+
+
+func _tuer_bewegen(von: float, bis: float, dauer: float) -> void:
+	var t := create_tween()
+	t.tween_method(_tuer_stellen, von, bis, dauer)
+	await t.finished
+
+
+## Eine Kopie von Humbert, die sich bückt und durch die Öffnung hinabsteigt (oder rückwärts herauf).
+func _humbert_durch_die_tuer(hinein: bool) -> void:
+	var hum := C.Humbert as CQFigur
+	var sp := hum.get_node("Sprite2D") as Sprite2D
+	var maske := Polygon2D.new()
+	var e := TUER_ECKE - Vector2(0, 157)
+	maske.polygon = PackedVector2Array(
+		[
+			e,
+			e + Vector2(59, 0),
+			e + Vector2(59, 39),
+			e + Vector2(55, 39),
+			e + Vector2(55, 61),
+			e + Vector2(0, 61)
+		]
+	)
+	maske.position = Vector2(0, 157)
+	maske.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	var kopie := Sprite2D.new()
+	kopie.texture = sp.texture
+	kopie.hframes = sp.hframes
+	kopie.vframes = sp.vframes
+	kopie.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	kopie.scale = hum.scale.abs()
+	kopie.frame = hum.sheet_bild("gehen_leer", 0)
+	kopie.centered = sp.centered
+	var licht := aktuelles_licht()
+	hum.visible = false
+	$Props.add_child(maske)
+	$Props.add_child(kopie)
+	var stelle := func(k: float):
+		# k 0..1 bücken (vor der Wand), 1..2 hinabsteigen (hinter der Öffnung)
+		var drin := k > 1.0
+		var eltern: Node = maske if drin else $Props
+		if kopie.get_parent() != eltern:
+			kopie.reparent(eltern, false)
+		var tief := DUCKEN * minf(k, 1.0) + 62.0 * maxf(k - 1.0, 0.0)
+		var x := lerpf(TUER_STAND.x, TUER_MITTE, minf(k, 1.0))
+		kopie.frame = hum.sheet_bild("gehen_leer", int(k * 6.0) % 8)
+		kopie.position = Vector2(roundf(x), 0.0 if drin else TUER_STAND.y)
+		if drin:
+			kopie.position.y = TUER_STAND.y - 157.0
+		kopie.offset = sp.offset + Vector2(0, roundf(tief / kopie.scale.y))
+		kopie.modulate = licht.lerp(Color(0.25, 0.18, 0.22), clampf((k - 0.8) * 1.2, 0.0, 1.0))
+	stelle.call(0.0 if hinein else 2.0)
+	var t := create_tween()
+	t.tween_method(stelle, 0.0 if hinein else 2.0, 2.0 if hinein else 0.0, 1.5)
+	await t.finished
+	maske.queue_free()
+	kopie.queue_free()
+	hum.visible = not hinein
+
+
+func _humbert_in_den_keller() -> void:
+	var hum := C.Humbert as CQFigur
+	if (
+		Spiel.testmodus
+		or E.cutscene_skipped
+		or CQFigur.gesten_aus()
+		or not hum.hat_animation("tuer_griff")
+	):
+		Spiel.figur_hier("Humbert", false)
+		return
+	await hum.laufen_zu(KRUG_STAND, 90.0)
+	await _krug_bewegen(false)
+	await hum.laufen_zu(TUER_STAND, 60.0, "gehen_leer")
+	hum.schauen_zu(400.0)
+	var offen := _ding("w1_kellertuer_offen", TUER_ECKE, 155.0)
+	_tuerblatt = _ding("w1_kellertuer_blatt", TUER_ECKE, 156.0)
+	await hum.geste("tuer_griff", true, CQFigur.GESTE_HALTEN)
+	await _tuer_bewegen(0.0, 1.0, 0.5)
+	hum.geste_ende()
+	await _humbert_durch_die_tuer(true)
+	await _tuer_bewegen(1.0, 0.0, 0.35)
+	offen.queue_free()
+	_tuerblatt.queue_free()
+	Spiel.figur_hier("Humbert", false)
+	hum.visible = true  # aus dem Raum genommen; beim nächsten Auftritt wieder sichtbar
+
+
+## Zurück mit dem Fondue: Tür auf, herauf, Tür zu, Krug nehmen, an seinen Platz.
 func _humbert_kommt_hoch() -> void:
 	if (
 		Spiel.testmodus
@@ -241,15 +418,28 @@ func _humbert_kommt_hoch() -> void:
 		or not has_character("Humbert")
 		or CQFigur.gesten_aus()
 	):
+		_krug_zeigen(false)
 		return
-	var ap := C.Humbert.get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if ap == null or not ap.has_animation("keller"):
+	var hum := C.Humbert as CQFigur
+	if not hum.hat_animation("tuer_griff"):
 		return
-	C.Humbert.geste_laeuft = true
-	ap.play_backwards("keller")
-	await ap.animation_finished
-	C.Humbert.geste_laeuft = false
-	C.Humbert._play_idle()
+	hum.visible = false
+	hum.position = TUER_STAND
+	_krug_zeigen(true)
+	var offen := _ding("w1_kellertuer_offen", TUER_ECKE, 155.0)
+	_tuerblatt = _ding("w1_kellertuer_blatt", TUER_ECKE, 156.0)
+	await _tuer_bewegen(0.0, 1.0, 0.4)
+	hum.schauen_zu(400.0)
+	await _humbert_durch_die_tuer(false)
+	await hum.geste("tuer_griff", true, CQFigur.GESTE_HALTEN)
+	await _tuer_bewegen(1.0, 0.0, 0.4)
+	hum.geste_ende()
+	offen.queue_free()
+	_tuerblatt.queue_free()
+	await hum.laufen_zu(KRUG_STAND, 60.0, "gehen_leer")
+	await _krug_bewegen(true)
+	await hum.laufen_zu(HOME_HUMBERT, 90.0)
+	hum.schauen_zu(400.0)
 
 
 ## R5-AN-56: Für den Ringwurf steht Max rechts neben Gollo, nicht zwischen Kamera und Topf.

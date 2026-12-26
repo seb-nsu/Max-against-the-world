@@ -18,7 +18,8 @@ const ZEILE := {
 	"FI_RIEG_PIX_0270": ["PIX", "entsetzt", "mit"],
 	"FI_RAET_NAR_0030": ["ZEL", "zauberstab_einsetzen", "mit"],  # rammt den Stab in den Riegel, Funken (PF-B06)
 	"FI_RAET_OPA_0080": ["OPA", "suchen", "mit"],  # sucht am Boden nach der Zündkapsel
-	"FI_RAET_NAR_0350": ["MAX", "teig_gesicht", "halten_mit", 2.5],  # Teig im Gesicht
+	"FI_RAET_NAR_0350": ["MAX", "teig_gesicht", "bleibt_mit"],  # Teig im Gesicht
+	"FI_RAET_MAX_0360": ["MAX", "teig_weg", "vor"],  # rutscht ihm vom Gesicht
 	# Auflösung (Abschnitt 8)
 	"FI_AUFL_OPA_0100": ["OPA", "klein", "mit"],  # ganz klein, Goggles rutschen
 	"FI_AUFL_OPA_0330": ["OPA", "klein", "mit"],  # „Ich habe ihn vergessen.“

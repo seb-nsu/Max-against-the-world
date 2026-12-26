@@ -12,19 +12,41 @@
   },
   "talk": {
    "von": 4,
-   "bilder": 4,
-   "ms": 150,
-   "schleife": true
-  },
-  "walk": {
-   "von": 8,
-   "bilder": 12,
+   "bilder": 6,
    "ms": 110,
    "schleife": true,
-   "schritt_px": 105
+   "folge": [
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  "walk": {
+   "von": 10,
+   "bilder": 12,
+   "ms": 95,
+   "schleife": true,
+   "schritt_px": 125
   },
   "kauen": {
-   "von": 20,
+   "von": 22,
    "bilder": 2,
    "ms": 220,
    "schleife": true,
@@ -40,12 +62,11 @@
    ]
   },
   "gehen": {
-   "von": 22,
-   "bilder": 16,
-   "ms": 60,
+   "von": 24,
+   "bilder": 12,
+   "ms": 95,
    "schleife": true,
-   "schritt_px": 80
+   "schritt_px": 125
   }
- },
- "spalten": 38
+ }
 }

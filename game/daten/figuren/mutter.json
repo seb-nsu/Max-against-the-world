@@ -1,6 +1,6 @@
 {
  "bild": [
-  122,
+  183,
   198
  ],
  "animationen": {
@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 31,
+   "von": 21,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,14 +45,14 @@
    ]
   },
   "walk": {
-   "von": 37,
-   "bilder": 12,
-   "ms": 75,
+   "von": 27,
+   "bilder": 10,
+   "ms": 90,
    "schleife": true,
    "schritt_px": 108
   },
   "erschrocken": {
-   "von": 49,
+   "von": 37,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -74,7 +74,7 @@
    ]
   },
   "durchatmen": {
-   "von": 18,
+   "von": 8,
    "bilder": 2,
    "ms": 140,
    "schleife": false,
@@ -85,12 +85,25 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     0,
     0
    ]
   },
   "zettel_hinhalten": {
-   "von": 20,
+   "von": 10,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -102,12 +115,26 @@
     1,
     1,
     1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     0,
     0
    ]
   },
   "liste_lesen": {
-   "von": 22,
+   "von": 12,
    "bilder": 5,
    "ms": 130,
    "schleife": false,
@@ -127,6 +154,12 @@
     3,
     3,
     3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
     4,
     4,
     4,
@@ -137,7 +170,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 27,
+   "von": 17,
    "bilder": 4,
    "ms": 330,
    "schleife": true
@@ -148,6 +181,5 @@
    "ms": 137,
    "schleife": true
   }
- },
- "spalten": 37
+ }
 }

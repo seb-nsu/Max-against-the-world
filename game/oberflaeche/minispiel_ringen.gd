@@ -22,6 +22,10 @@ const FIGUR_GROESSE := Vector2(28, 58)
 ## Maßstab der gemalten Figuren (Bogenhöhe 200 -> 64 Pixel)
 ## Maßstab der Figuren: etwas kleiner als im Raum, damit Zelt und Grube dazu passen (Sebastian 12.12.)
 const MASS := 0.64
+## Steinrand am Ende der Grube: so hoch steht Cicero beim Hinübersteigen
+const MAUER_HOCH := 9.0
+## Weg je Bild in Ciceros Gang (92 px Schrittweite, 12 Bilder)
+const CICERO_SCHRITT := 92.0 * MASS / 12.0
 const GOLD := Color("fee761")
 const HIMMEL := Color("9fd3e8")
 const SAND := Color("d6b46a")
@@ -48,6 +52,8 @@ var _knoepfe := {}
 var _cicero_x := LINIE_X
 ## Höhe über dem Boden beim Abgang über die Mauer (R6-FA-11)
 var _cicero_hoch := 0.0
+## Startpunkt des laufenden Gangs; NAN, solange er steht
+var _cicero_von := NAN
 ## Linie (1 bis 5, 6 = Mauer) → Stärke des goldenen Leuchtens (1 bis 0)
 var _gold := {}
 ## Stand der Sonne im Zeitraffer (0 bis 1), -1 = normaler Tag
@@ -136,26 +142,12 @@ func abgang() -> void:
 		_cicero_x = _x_der_linie(ringen.linie)
 		return
 	await get_tree().create_timer(0.6).timeout
-	var t := create_tween()
-	t.tween_property(self, "_cicero_x", MAUER_X, 0.45)
-	(
-		t
-		. parallel()
-		. tween_property(self, "_cicero_hoch", 22.0, 0.45)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_OUT)
-	)
-	t.tween_interval(0.5)
-	t.tween_property(self, "_cicero_x", MAUER_X + 34.0, 0.4)
-	(
-		t
-		. parallel()
-		. tween_property(self, "_cicero_hoch", 0.0, 0.4)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_IN)
-	)
-	await t.finished
-	blasen_setzen()
+	# Rückwärts Schritt für Schritt: bis an den Steinrand, hinauf, kurz oben stehen, dahinter wieder hinunter
+	await _cicero_nach(MAUER_X - 10.0, 0.3)
+	await get_tree().create_timer(0.35).timeout
+	await _cicero_nach(MAUER_X + 2.0, 0.4, MAUER_HOCH)
+	await get_tree().create_timer(0.7).timeout
+	await _cicero_nach(MAUER_X + 34.0, 0.65, 0.0)
 
 
 ## Fehlversuch: Ciceros dreistündige Rede im Zeitraffer. Die Sonne wandert, alle schlafen ein.
@@ -176,15 +168,18 @@ func zurueck() -> void:
 	await _cicero_nach(_x_der_linie(ringen.linie), 0.6)
 
 
-func _cicero_nach(x: float, dauer: float) -> void:
+## Cicero geht zu x (und auf die Höhe hoch): nach rechts rückwärts, den Blick auf Max, nach links vorwärts
+func _cicero_nach(x: float, dauer: float, hoch := 0.0) -> void:
 	if Spiel.testmodus:
 		_cicero_x = x
+		_cicero_hoch = hoch
 	else:
-		var t := create_tween()
-		t.tween_property(self, "_cicero_x", x, dauer).set_trans(Tween.TRANS_BACK).set_ease(
-			Tween.EASE_OUT
-		)
+		_cicero_von = _cicero_x
+		var t := create_tween().set_parallel()
+		t.tween_property(self, "_cicero_x", x, dauer).set_trans(Tween.TRANS_SINE)
+		t.tween_property(self, "_cicero_hoch", hoch, dauer).set_trans(Tween.TRANS_SINE)
 		await t.finished
+		_cicero_von = NAN
 	blasen_setzen()
 
 
@@ -302,18 +297,10 @@ func _zeichnen() -> void:
 		)
 	schatten(a, Vector2(MAX_X, BODEN), 48.0)
 	figur_bild(a, Vector2(MAX_X, BODEN), "max", "idle", takt("max", "idle"), 200.0 * MASS)
-	var kippt := 0.0
-	if absf(_cicero_x - _x_der_linie(ringen.linie)) > 1.0:
-		kippt = 0.25 * signf(_x_der_linie(ringen.linie) - _cicero_x)  # stolpert in Laufrichtung
-	var cic := "rede" if kippt == 0.0 else "idle"
-	schatten(a, Vector2(_cicero_x, BODEN), 48.0)
-	figur_bild(
-		a,
-		Vector2(_cicero_x, BODEN - _cicero_hoch),
-		"cicero",
-		cic,
-		takt("cicero", cic),
-		200.0 * MASS,
-		true,
-		kippt
-	)
+	var cic := "rede"
+	var nr := takt("cicero", cic)
+	if not is_nan(_cicero_von):
+		cic = "walk"
+		nr = roundi((_cicero_von - _cicero_x) / CICERO_SCHRITT)
+	schatten(a, Vector2(_cicero_x, BODEN - _cicero_hoch), 48.0)
+	figur_bild(a, Vector2(_cicero_x, BODEN - _cicero_hoch), "cicero", cic, nr, 200.0 * MASS)

@@ -972,8 +972,8 @@ func nach_uebergang_buero_50(_raum, _x) -> bool:
 				"W3_TURM_KLO_0070",
 				_zeitlupe_beugen,
 				"W3_TURM_NAR_0080",
-				_zeitlupe_aufrichten,
 				"W3_TURM_MAX_0090",
+				_zeitlupe_aufrichten,
 				"W3_TURM_MAX_0100"
 			]
 		)
@@ -1226,12 +1226,41 @@ func bestellen() -> void:
 			"W3_NUD_MOR_0350",
 			"W3_NUD_MAX_0360",
 			"W3_NUD_MOR_0370",
+			_schale_kommt,
 			"W3_NUD_VIE_0380",
 			"W3_NUD_PIX_0390"
 		]
 	)
 	Zustand.loese("R2")
 	_figuren_anwenden(R.current)
+
+
+## Die Schale aus „schale_hinstellen“ bleibt auf dem Tresen stehen, wenn Herr Vier sie loslässt (sie war mit dem
+## nächsten Bild wieder weg, Sebastian 25.12.2026). Sie steht dort, bis der Raum wechselt.
+func _schale_kommt() -> void:
+	var vier := C.get_character("HerrVier") as CQFigur
+	if CQFigur.gesten_aus() or not is_instance_valid(vier) or not vier.is_inside_tree():
+		return
+	var props: Node = R.current.get_node("Props")
+	if props.has_node("Schale"):
+		props.get_node("Schale").free()
+	var sp := vier.get_node("Sprite2D") as Sprite2D
+	var schale := Sprite2D.new()
+	schale.name = "Schale"
+	schale.texture = load("res://grafik/props/w3_schale.png")
+	schale.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	schale.scale = vier.scale.abs()
+	schale.modulate = R.current.aktuelles_licht()
+	schale.position = Vector2(roundf(vier.position.x + 38.0 * schale.scale.x), 300.0)  # vor dem Tresen (299)
+	schale.offset = Vector2(0, (218.0 - 300.0) / schale.scale.y - 7.5)
+	schale.visible = false
+	props.add_child(schale)
+	var losgelassen := vier.sheet_bild("schale_hinstellen", 6)
+	sp.frame_changed.connect(
+		func():
+			if is_instance_valid(schale) and sp.frame == losgelassen:
+				schale.visible = true
+	)
 
 
 ## Bestellen geht auch ohne den Umweg über das Gespräch, sobald Morphäus' Hinweis da ist.
@@ -1342,22 +1371,39 @@ func _automat() -> bool:
 			_faecher_weg()
 			await _geben("rote_pastille")
 			await _geben("blaue_pastille")
-			await _szene(["W3_APO_MAX_0410", "W3_APO_MOR_0420"])
+			await _szene(
+				["W3_APO_MAX_0410", _kekse_reichen, "W3_APO_MOR_0420", _kekse_reichen.bind(false)]
+			)
 			await _geben("omas_kekse")
 			await _szene(["W3_APO_MAX_0430", "W3_APO_MOR_0440", "W3_APO_PIX_0450"])
 	return true
+
+
+## „Nimm die hier.“ Morphaeus holt erst die Tüte hervor und hält sie Max hin, solange er davon redet;
+## danach ist sie weg und er greift wieder zum Schild (an = false).
+func _kekse_reichen(an := true) -> void:
+	var m = C.get_character("Morphaeus")
+	if not m is CQFigur or not m.is_inside_tree() or not m.hat_animation("kekse_reden"):
+		return
+	if an:
+		await m.geste("kekse_reichen", true, "kekse_halten")
+		m.talk_animation = "kekse_reden"
+	else:
+		m.talk_animation = "talk"
+		m.idle_animation = "idle"
+		m.geste("kekse_weg", false)
 
 
 func _pastillen_hinweis() -> void:
 	await _sag("W3_APO_PIX_0920")
 
 
-## R5-AN-72: Max biegt sich zurück (Bild 0 bis 4 von „zeitlupe“) und bleibt so hängen, solange der
-## Erzähler die Zeitlupe beschreibt; erst zu „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
-## im Kreuz auf (Bild 5 bis 9).
+## R5-AN-72: Max biegt sich zurück (Bild 0 bis 5 von „zeitlupe“) und bleibt so hängen, solange der
+## Erzähler die Zeitlupe beschreibt; erst nach „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
+## im Kreuz auf (Bild 6 bis 10).
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 4)
+		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 5)
 	_locher_fliegt()  # läuft nebenher, während der Erzähler die Zeitlupe beschreibt
 
 
@@ -1442,7 +1488,7 @@ func _konfetti(raum: Node2D, pos: Vector2, s: float) -> void:
 
 func _zeitlupe_aufrichten() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
-		(C.Max as CQFigur).geste("zeitlupe", false, "", 5)
+		(C.Max as CQFigur).geste("zeitlupe", false, "", 6)
 
 
 ## Der Weg am Automaten vorbei (Layout apothekengasse: Automat bei x 572 bis 708).
@@ -2175,12 +2221,81 @@ func option_orakel_oma_0150() -> bool:
 ## R6-FA-12: Das Sparschwein zerbricht zur zweiten Blase von W3_KUCH_NAR_0200 („Scherben …“), nicht
 ## erst nach dem Gespräch. Der Schalter blendet die Küche auf das Scherben-Bild über (wie R4).
 func _sparschwein_faellt(blase: String) -> void:
+	if blase == "W3_KUCH_NAR_0200" or blase == "W3_KUCH_NAR_0200_1":
+		_sparschwein_schuetteln()
 	if blase != "W3_KUCH_NAR_0200_2":
 		return
 	if Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
 		Spiel.zeile_gesagt.disconnect(_sparschwein_faellt)
+	var mx = C.get_character("Max")
+	if _schwein_in_hand and mx is CQFigur and not E.cutscene_skipped:
+		# Es rutscht ihm aus den Händen; die Scherben liegen da, wenn es unten ankommt
+		mx.geste("sparschwein_faellt", false)
+		await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein_faellt", 5)).timeout
+	_schwein_in_hand = false
 	CQEffekte.wackeln(1.0, 0.3)
 	Zustand.setze("W3_SPARSCHWEIN_ZERBROCHEN")
+	if is_instance_valid(_regal_leer):
+		var t := _regal_leer.create_tween()
+		t.tween_interval(1.0)
+		t.tween_callback(_regal_leer.queue_free)
+
+
+## Max holt das Sparschwein vom Regal und schüttelt es (Sebastian 25.12.2026: vorher blieb es oben stehen). Das
+## Regal ist gemalt: Ein Ausschnitt aus dem Scherben-Bild räumt es leer, das Schwein kippt Max in die Hände.
+const SCHWEIN_REGAL := Rect2(375, 105, 46, 39)
+const SCHWEIN_MITTE := Vector2(397, 128)
+## Mitte des Schweins über Max' Kopf (Bild 3 von „sparschwein“), vom Fußpunkt aus im Maß des Blatts
+const SCHWEIN_HAND := Vector2(23, -185)
+var _schwein_in_hand := false
+var _regal_leer: Sprite2D = null
+
+
+func _sparschwein_schuetteln() -> void:
+	var mx = C.get_character("Max")
+	if CQFigur.gesten_aus() or not mx is CQFigur or not mx.hat_animation("sparschwein"):
+		return
+	if E.cutscene_skipped or _raum_id() != "kueche_orakel":
+		return
+	var platz := Vector2(SCHWEIN_MITTE.x - SCHWEIN_HAND.x * absf(mx.scale.x), mx.position.y)
+	if mx.position.distance_to(platz) > 4.0:
+		await mx.laufen_zu(platz, 130.0)
+	if not Spiel.zeile_gesagt.is_connected(_sparschwein_faellt) or E.cutscene_skipped:
+		return  # weggeklickt: Die Scherben liegen schon da
+	mx.schauen_zu(mx.position.x + 100.0)
+	mx.geste("sparschwein", false, CQFigur.GESTE_HALTEN)
+	_schwein_in_hand = true
+	var fall := 0.16
+	await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein", 3) - fall).timeout
+	if not _schwein_in_hand or not is_instance_valid(R.current):
+		return
+	var props := R.current.get_node("Props")
+	_regal_leer = Sprite2D.new()
+	var leer := AtlasTexture.new()
+	leer.atlas = preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png")
+	leer.region = SCHWEIN_REGAL
+	_regal_leer.texture = leer
+	_regal_leer.centered = false
+	# Unterhalb der Bildmitte verankert, damit es beim Überblenden über dem alten Bild liegt (nach y sortiert)
+	_regal_leer.position = Vector2(SCHWEIN_REGAL.position.x, 181.0)
+	_regal_leer.offset.y = SCHWEIN_REGAL.position.y - 181.0
+	_regal_leer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	props.add_child(_regal_leer)
+	props.move_child(_regal_leer, props.get_node("Background").get_index() + 1)
+	_regal_leer.z_index = (props.get_node("Background") as Node2D).z_index
+	var schwein := Sprite2D.new()
+	schwein.texture = preload("res://grafik/ambiente/w3_sparschwein.png")
+	schwein.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	schwein.position = SCHWEIN_MITTE
+	R.current.add_child(schwein)
+	var t := schwein.create_tween().set_parallel()
+	var hand: Vector2 = mx.position + SCHWEIN_HAND * absf(mx.scale.x)
+	t.tween_property(schwein, "position", hand, fall).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_IN
+	)
+	t.tween_property(schwein, "scale:x", -1.0, fall)  # dreht sich im Fallen zu ihm um
+	await t.finished
+	schwein.queue_free()
 
 
 func ansehen_kochbuch(obj, _x) -> bool:
@@ -2609,6 +2724,7 @@ func gegenstand_herr_vier(_obj, iid) -> bool:
 			"W3_SUPP_PIX_0070",
 			"W3_SUPP_VIE_0080",
 			"W3_SUPP_PIX_0090",
+			_schale_kommt,
 			"W3_SUPP_VIE_0100",
 			"W3_SUPP_MAX_0110",
 			"W3_SUPP_WEI_0120",

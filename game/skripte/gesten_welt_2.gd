@@ -55,7 +55,8 @@ const ZEILE := {
 	"W2_DISK_TIR_0130": ["TIR", "umsehen", "vor"],  # R7, räuspert sich
 	"W2_DISK_TIR_0280": ["TIR", "tafel_glaetten", "mit"],  # „Ich brauchte eine Unterlage“
 	# Startbüro: der Stempel geht an Beamter 2 (Entscheidung 11)
-	"W2_BUER_BE1_0470": ["BE1", "eindoesen", "vor"],  # schreckt hoch
+	"W2_BUER_NAR_0420_2": ["BE1", "kurz_wach", "bleibt_mit"],  # wacht kurz auf, schläft wieder ein
+	"W2_BUER_BE1_0470": ["BE1", "aufschrecken", "vor"],  # schreckt hoch
 	"W2_BUER_BE1_0550": ["BE2", "stempeln", "vor"],
 	"W2_BUER_BE2_0240": ["BE2", "brille_putzen", "vor"],
 	"W2_BUER_BE2_0510": ["BE2", "stempeln", "vor"],  # R3, gibt den Startpass

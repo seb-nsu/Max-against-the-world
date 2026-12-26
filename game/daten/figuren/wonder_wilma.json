@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 24,
+   "von": 17,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -47,7 +47,7 @@
   "seil_schwingen": {
    "von": 8,
    "bilder": 5,
-   "ms": 90,
+   "ms": 115,
    "schleife": false,
    "folge": [
     0,
@@ -69,8 +69,8 @@
    ]
   },
   "seil_werfen": {
-   "von": 44,
-   "bilder": 24,
+   "von": 33,
+   "bilder": 33,
    "ms": 80,
    "schleife": false,
    "folge": [
@@ -103,13 +103,22 @@
     21,
     22,
     23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
     0
    ]
   },
   "zeigen": {
-   "von": 68,
+   "von": 66,
    "bilder": 6,
-   "ms": 120,
+   "ms": 150,
    "schleife": false,
    "folge": [
     0,
@@ -129,11 +138,11 @@
    ]
   },
   "joggen": {
-   "von": 34,
+   "von": 23,
    "bilder": 10,
    "ms": 80,
    "schleife": false,
-   "schritt_px": 220,
+   "schritt_px": 242,
    "folge": [
     0,
     1,
@@ -154,11 +163,13 @@
     6,
     7,
     8,
-    9
+    9,
+    0,
+    1
    ]
   },
   "ruhe_gemalt": {
-   "von": 20,
+   "von": 13,
    "bilder": 4,
    "ms": 368,
    "schleife": true
@@ -171,5 +182,5 @@
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (wonder_wilma) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt; Lasso: tools/nacharbeit/wilma_lasso.py",
- "spalten": 30
+ "spalten": 43
 }

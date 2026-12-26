@@ -114,7 +114,7 @@
     }
    ],
    "hintergrund_nach": {
-    "R1": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
+    "R1|W4_BALKEN_SORTIERT": "res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png"
    },
    "figuren": [
     {
@@ -1095,7 +1095,7 @@
      "script_name": "SitcomVater",
      "pos": [
       700,
-      300
+      306
      ]
     },
     {
@@ -1110,8 +1110,8 @@
      "id": "sitcom_sohn",
      "script_name": "SitcomSohn",
      "pos": [
-      1000,
-      304
+      1005,
+      314
      ]
     },
     {
@@ -2319,8 +2319,8 @@
      330
     ],
     "von_spukhaus_keller": [
-     320,
-     276
+     226,
+     282
     ],
     "von_gluecksrad": [
      320,
@@ -2353,8 +2353,8 @@
     "zombie_haufen": {
      "bild": "res://grafik/ambiente/w4_zombie_haufen.png",
      "pos": [
-      528,
-      303
+      350,
+      268
      ],
      "nach": "W4_ZOMBIES_LIEGEN"
     }
@@ -2368,7 +2368,8 @@
       322,
       273
      ],
-     "fps": 3
+     "fps": 3,
+     "baseline": 228
     },
     {
      "art": "bild",
@@ -2445,8 +2446,8 @@
      "id": "zombie",
      "script_name": "Zombie",
      "pos": [
-      480,
-      300
+      406,
+      264
      ]
     }
    ],
@@ -2456,14 +2457,14 @@
      "script_name": "Zombies",
      "name_key": "UI_OBJ_ZOMBIES",
      "rect": [
-      440,
-      195,
-      180,
-      95
+      381,
+      150,
+      110,
+      118
      ],
      "gehe": [
-      500,
-      310
+      285,
+      292
      ],
      "ansehen": [
       {
@@ -2490,7 +2491,7 @@
      "rect": [
       213,
       232,
-      222,
+      168,
       38
      ],
      "gehe": [
@@ -2719,8 +2720,8 @@
       100
      ],
      "gehe": [
-      320,
-      276
+      245,
+      280
      ],
      "erreichbar_ab": "R5",
      "ansehen": [

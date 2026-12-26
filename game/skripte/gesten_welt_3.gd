@@ -31,7 +31,6 @@ const ZEILE := {
 	"W3_TEST_MAX_0320": ["MAX", "stempel_ansehen", "vor"],
 	"W3_TEST_DEC_0330": ["DEC", "seitschritt", "mit"],  # tritt zur Seite
 	# Apothekengasse (Rätsel 3)
-	"W3_APO_MOR_0420": ["MOR", "kekse_reichen", "vor"],
 	"W3_APO_MOR_0440": ["MOR", "schulterzucken", "mit"],
 	"W3_APO_MAX_0570": ["MAX", "pastille", "vor"],  # sieht auf die blaue Pastille, greift zur roten
 	"W3_APO_MAX_0600": ["MAX", "schlucken", "vor"],
@@ -45,14 +44,13 @@ const ZEILE := {
 	"W3_KUCH_ORA_0010": ["ORA", "ofen", "mit"],  # Backblech in den Ofenhandschuhen
 	"W3_KUCH_ORA_0050": ["ORA", "zum_regal", "mit"],
 	"W3_KUCH_ORA_0160": ["ORA", "stirn", "halten_mit", 2.0],  # lange Pause, Handschuh an der Stirn
-	"W3_KUCH_ORA_0170": ["ORA", "sparschwein", "vor"],  # seufzt, reicht das Sparschwein
-	"W3_KUCH_NAR_0200": ["MAX", "benutzen", "mit"],  # R6-FA-12: schüttelt das Sparschwein
+	"W3_KUCH_ORA_0170": ["ORA", "zum_regal", "vor"],  # seufzt, zeigt zum Sparschwein im Regal (Max holt es selbst)
+	# W3_KUCH_NAR_0200 (Max nimmt das Sparschwein und schüttelt es): in welt_3.gd, _sparschwein_schuetteln
 	"W3_KUCH_ORA_0220": ["ORA", "kehren", "mit"],
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	"W3_TURM_KLO_0070": ["KLO", "werfen", "vor"],  # Locher in Zeitlupe
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
-	"W3_TURM_MAX_0090": ["MAX", "hexenschuss", "mit"],  # hält sich den Rücken
 	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],  # alle heben ein Bein mit Hausschuh
 	"W3_TURM_MAX_0380": ["MAX", "hochhalten", "mit"],  # hebt die Tasse
 	"W3_TURM_SCH_0430": ["SCH", "brille_ab", "vor"],

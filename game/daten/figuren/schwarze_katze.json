@@ -12,10 +12,10 @@
   },
   "walk": {
    "von": 1,
-   "bilder": 8,
-   "ms": 110,
+   "bilder": 12,
+   "ms": 55,
    "schleife": true,
-   "schritt_px": 38
+   "schritt_px": 27
   }
  }
 }

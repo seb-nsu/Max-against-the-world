@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 29,
+   "von": 18,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -59,35 +59,40 @@
    ]
   },
   "lesen": {
-   "von": 51,
-   "bilder": 6,
+   "von": 47,
+   "bilder": 28,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
-    0,
-    3,
-    4,
-    5,
-    1,
     1,
     2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    5,
-    4,
-    3,
-    0,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
     0
    ]
   },
   "rede_geste": {
-   "von": 14,
+   "von": 11,
    "bilder": 2,
    "ms": 120,
    "schleife": false,
@@ -104,40 +109,34 @@
    ]
   },
   "verbeugen": {
-   "von": 57,
-   "bilder": 10,
-   "ms": 120,
+   "von": 75,
+   "bilder": 16,
+   "ms": 110,
    "schleife": false,
    "folge": [
     0,
     0,
-    0,
+    1,
+    2,
     3,
     4,
     5,
     6,
-    1,
-    1,
     7,
     8,
     9,
-    2,
-    2,
-    9,
-    8,
-    7,
-    1,
-    1,
-    6,
-    5,
-    4,
-    3,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
     0,
     0
    ]
   },
   "warten": {
-   "von": 19,
+   "von": 13,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -179,13 +178,11 @@
    ]
   },
   "wischen": {
-   "von": 35,
-   "bilder": 16,
-   "ms": 100,
+   "von": 24,
+   "bilder": 23,
+   "ms": 110,
    "schleife": true,
    "folge": [
-    0,
-    1,
     2,
     3,
     4,
@@ -200,16 +197,14 @@
     13,
     14,
     15,
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
+    16,
+    17,
+    18,
+    19
    ]
   },
   "walk": {
-   "von": 67,
+   "von": 91,
    "bilder": 8,
    "ms": 115,
    "schleife": true,
@@ -234,7 +229,7 @@
    "schritt_px": 138
   },
   "ruhe_gemalt": {
-   "von": 27,
+   "von": 16,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -246,5 +241,5 @@
    "schleife": true
   }
  },
- "spalten": 35
+ "spalten": 55
 }

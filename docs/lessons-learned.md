@@ -1227,3 +1227,67 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Zwei Funde, die sich im Raum ähneln, mit einer Probe je Fund prüfen** (`funde/…txt`, Stand holen, klicken, Foto). Das volle Durchspiel war grün, obwohl das zweite Tor im Rauschen noch fehlte.
 - **Kostümvarianten nur mit den Bewegungen bauen, die im Kostüm laufen können.** Der Käsemann war eine Kopie aller 80 Bewegungen von Max, 20 davon kommen vor. Jede Änderung an Max musste umsonst nachgezogen werden. Ermitteln: Räume und Schalter der Variante, dann die Gesten-Tabellen und `max_geste`, zuletzt ein Probelauf, der fehlende Bewegungen meldet.
 - **Klickwege nach Minispielen mit `bis` auf das Ergebnis warten lassen, nicht mit `warte 2`.** Ciceros neuer Abgang (R6-FA-11) machte das Ringen etwas länger, und der Klicktest Welt 2 brach im Hauptstand ab, obwohl das Spiel in Ordnung war. Jetzt wartet er, bis der Paraden-Plan in der Reisetasche liegt.
+
+
+## 53. Gesten mit PixelLab: Prüfen und Nachzeichnen (24. Dezember 2026)
+
+- **Kontaktbogen reicht nicht.** Geteilter Kopf (Waldemar), schwebendes Buch und dritter Arm (Klon) waren im kleinen Bogen nicht zu sehen. Jedes Bild mindestens dreifach vergrößert ansehen und je Bild fragen: Ist der Kopf ganz? Wie viele Arme und Hände? Welche Hand hält den Gegenstand, und ist es dieselbe wie im Bild davor? Ist der Gegenstand derselbe wie im Stand?
+- **Ausschnitt nie durch den Kopf legen.** Animiert wird höchstens 256 x 256. Bei größeren Figuren muss der ganze bewegte Kopf im Ausschnitt liegen, sonst bleibt die obere Hälfte stehen.
+- **Schlüsselpose mit kleiner Maske.** Erst mit `inpaint_image_pro_flash` nur Arm und Gegenstand in die Endpose setzen, dann mit `animate_image_pixminimax` Stand → Schlüsselpose. Ohne Schlüsselpose kamen drei Hände oder Gegenstände aus dem Nichts.
+- **Gegenstand im Stand zuerst.** Humberts Krug war schon im Stand falsch gezeichnet; jede Geste übernahm oder änderte ihn. Erst den Stand richten (`stufe_b_feinheiten.py`), dann Gesten daraus erzeugen.
+- **Palette mit Farbton-Gewicht angleichen.** Reiner RGB-Abstand macht aus grauen Rändern grüne oder braune Punkte.
+
+## 54. Nacharbeit nach den Urteilen auf der Übersichtsseite (24. Dezember 2026)
+
+- **Neue Zellen an die Stelle der alten setzen** (`tools/nacharbeit/nacharbeit_2412.py`), nicht hinten anhängen: Das Blatt wächst sonst mit jeder Runde. Danach die Zellnummern in `game/daten/mund/figuren.json` (`stufen`, `zu`) mitschieben.
+- **Gemeinsame Merkmale zuerst am Stand festlegen.** Mutters Schuhe waren je Geste anders; geholfen hat ein Paar Schuhe für alle Bewegungen. Bei Max gelten Saum, Hosenlänge und Sohle des Stands.
+- **Gruppen tanzen im Gleichschritt, in eine Richtung und auf der Fläche.** Gespiegelte Kopien daneben wirkten wie Einzelne. Der Haufen danach entsteht aus den Bildern des Umfallens, dann passt er in Größe und Farbe.
+- **Wer hinter einem Tisch steht, braucht auch die Gegenstände auf dem Tisch im Vordergrund**, nicht nur die Tischfront.
+- **Ein Wurf beginnt in der Hand.** Den Startpunkt am Bild messen, in dem die Hand sich öffnet, und die Figur vorher neben das Ziel stellen.
+- **`--cq-bauen` hat im Friedhof den Laufbereich aus der Szene gelöscht.** Nach dem Bau `git diff game/game/rooms` ansehen.
+## 54. Bildszenen statt Erzählsatz (24. Dezember 2026, Review R6-W4-215)
+
+- Sturz in den Bottich und Albtraum: Schlüsselbild mit PixelLab `edit_image_pro_flash` aus dem vorhandenen Bild ändern, dann `animate_image_pixminimax` zwischen erstem und letztem Bild. Bis 256 × 256 klappt das auch mit einem Ausschnitt des Raums.
+- Solange eine Bildszene Max und Pixel selbst zeichnet, die echten Figuren ganz ausblenden (`visible`), sonst stehen sie doppelt da. Ein Raumbild als Kulisse gehört auf z −1, sonst verdeckt es die Nebenfiguren.
+- Die Erzählzeile steht oben bei y = 52. Spielt die Szene dort, `Spiel.erzaehl_y` für ihre Dauer umsetzen.
+- Bilder derselben Figur aus verschiedenen Gesten haben verschiedene Fußhöhen in der Zelle: vor dem Einbau die Unterkanten messen.
+
+## 55. Zweite Nacharbeit: Tempo, Übergänge und Verdecktes (25. Dezember 2026)
+
+- **Tempo am Satz messen, nicht am Bild.** Viele Gesten dauerten unter einer Sekunde, der Satz dazu 4 bis 15. Ziel: etwa 45 % der Satzlänge, 2,2 bis 3,6 s, gehalten wird die Schlüsselpose (`folge`), schnelle Bewegungen wie Wurf und Sprung bleiben schnell. Redebewegungen brauchen eine unregelmäßige `folge`, sonst nicken sie im Takt.
+- **Jede Geste im Raum ansehen, nicht nur auf der Seite.** Herr Viers Schale war von Topf, Gast und Kasten ganz verdeckt, Humberts Krug schwebte vor dem Fonduetopf.
+- **Hineingehen mit Maske:** Tonne, Bottich und Kellertür zeigen die Figur als Kopie in einem `Polygon2D` mit `clip_children`. So verdeckt der Rand die Figur, statt dass sie davor oder dahinter springt.
+- **Hingestelltes bleibt stehen.** Liegt der Gegenstand nur im Gestenbild, ist er mit dem nächsten Bild weg. Ab dem Bild des Loslassens ein eigenes Ding zeigen.
+- **Leere Hände brauchen einen eigenen Gang.** Humbert trug den Krug im Gang; PixelLab macht aus einem Standbild mit gleichem ersten und letzten Bild (`animate_image_pixminimax`, 8 Bilder, 1 Gen.) eine saubere Schleife.
+
+## 56. Dritte Nacharbeit: Gänge am Stück und Paare im Bild (25. Dezember 2026)
+
+- **Gang aus der ganzen Figur statt aus Teilen.** `animate_image_pixminimax` mit demselben Bild als Anfang und Ende gibt einen geschlossenen Gang, bei dem Hose, Schuhe und Unterrock in jedem Bild gleich bleiben. Danach Schrittlänge messen (`tools/schritt.py`), sonst rutschen die Füße.
+- **Zwei Figuren in einer Zelle: die zweite aus ihrem eigenen Bogen einsetzen.** Minka war beim Umgarnen größer als sonst und sprang beim Wechsel. Startbild deshalb aus beiden Stand-Sprites im Maßstab des Raums zusammensetzen und danach animieren.
+- **Kopfbedeckung aus dem Kopf der Grundfigur ableiten.** Der Pilzhut war aufgemalt. Jetzt: normaler Max, Haare oben weg, Hut je Bild am Kopf ausgerichtet, für Seite, vorn und hinten.
+- **Gegenstand im Raum bestimmt die Hand.** Gerds Hand am Glücksrad lässt sich nur in der Raumaufnahme beurteilen; Rad und Zug brauchen denselben Zeitpunkt (`RAD_ZUG_VERZUG`).
+- **`game/.godot` nie per Hardlink in einen zweiten Arbeitsordner legen.** Der Import schreibt an Ort und Stelle und verdirbt den Zwischenspeicher beider Ordner. Lieber neu importieren.
+
+## 57. Fünfte Nacharbeit: Blickrichtung und Gegenstände (25. Dezember 2026)
+
+- **Alle Figurenblätter schauen nach rechts.** Dr. Werbepause war nach links gezeichnet: Er sah von Max weg und rannte rückwärts aus dem Bild. Auf der Übersichtsseite fällt so etwas nicht auf, nur im Raum. Nach neuen Blättern einmal alle Standbilder nebeneinander ansehen.
+- **Ein Gesicht ändern heißt: in jeder Bewegung ändern.** Die neue Nase des Sitcom-Vaters steht in allen Zellen, auch im Sprung und auf der Kiste; die Lage kommt aus dem Vergleich von Auge und Ohr mit dem Grundbild.
+- **Getragene Gegenstände vom Inventarbild ableiten** (Farbe, Rand, Merkmal wie der Kaffeering), nicht neu erfinden lassen.
+- **Erstarren wirkt mitten im Schritt.** Eine angehaltene Pose mit gehobenem Bein und wandernden Augen liest sich sofort, hochgezogene Schultern nicht.
+
+## 58. Sechste Nacharbeit: Größe halten, Mund und Reste (26. Dezember 2026)
+
+- **Anfang und Ende dasselbe Stand-Sprite hält die Größe.** Archimedes, Fährmann und 08/15 wurden in alten Gesten größer oder kleiner. Mit demselben Bild als erstem und letztem (`animate_image_pixminimax`) bleibt die Figur gleich groß; danach je Bild den vorderen Fuß auf dieselbe Stelle schieben. Im Prompt sagen, was still bleibt („still hunched, never straightens up“).
+- **Gang neu:** erst ein Schrittbild aus dem Stand-Sprite ändern lassen, Oberkörper aus dem Stand behalten, dann 12 Bilder mit diesem Bild als Anfang und Ende. Schrittlänge neu messen.
+- **Reden sichtbar machen heißt: den Kiefer bewegen, nicht nur Pixel im Mund tauschen.** Kinn oder Bart 2 und 4 Bildpunkte nach unten schieben, Lücke dunkel füllen. Eine Maschine ohne Mund (Mutti) bekommt ein Bauteil, das aufklappt.
+- **Hocken und Aufstehen mit Gegenstand:** Beim Freistellen bleiben Reste zwischen Beinen und Gegenstand stehen. Diese Zone bei jeder Hocke fünffach vergrößert ansehen.
+- **Dieselbe Pose in zwei Bewegungen** (hier Ofentür `start` und `halten`) muss aus demselben Bild kommen, sonst springen Farbe und Linien beim Wechsel.
+
+## 59. Siebte Nacharbeit: Gegenprüfung mit 187 Funden (26. Dezember 2026)
+
+- **Erst handeln, dann reden.** Mehrere Bewegungen waren für sich gut, liefen aber vor oder nach dem Satz, zu dem sie gehören (Münze, Teig, Kekse, Bananenschale). Geste und Text zusammen im Raum ansehen, nicht nur auf dem Kontaktbogen.
+- **Gesten mit dem Zeitpunkt „mit“ überschreiben eine gehaltene Pose.** Max richtete sich in der Zeitlupe auf, bevor er „Ich komm nicht mehr hoch“ sagte. Bei gehaltenen Posen keine zweite Geste auf dieselbe Zeile legen; Aufrichten gehört hinter den Satz.
+- **Figuren nur mit `hinstellen()` versetzen.** Ein bloßes `position =` setzt Popochiu im nächsten Schritt zurück; die Zombies sprangen dadurch an ihren alten Platz.
+- **Schalter vor dem Satz setzen, der ihn beschreibt.** Die Testbild-Balken waren erst nach dem Kommentar sortiert.
+- **Gleicher Fehler, anderes Blatt.** Max und Käsemann, Hausmeister und Modell 08/15 teilen sich Bewegungen. Wird eine Fassung korrigiert, die Geschwister im selben Zug prüfen.
+- **Kleine Farbreste in Gesicht und Brille** sieht man erst ab dreifacher Vergrößerung: Gläser und Mund jeder Zelle gegen das Stand-Sprite halten.
