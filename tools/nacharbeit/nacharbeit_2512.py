@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Zweite bis fünfte Nacharbeit vom 25.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
+"""Zweite bis sechste Nacharbeit vom 25. und 26.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
 und das Tempo aller Gesten (sie waren oft kürzer als eine Sekunde, der gesprochene Satz dauert 4 bis 15).
 
-In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/ und _5/ (dritte bis fünfte Runde) liegen
+In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/, _5/ und _6/ (dritte bis sechste Runde) liegen
 je geänderter Bewegung ein Streifen <figur>__<bewegung>.png und in angaben.json
 die Werte dazu. Einträge ohne „zellen“ behalten ihre Bilder und ändern nur Tempo oder Bildfolge. Das Skript liest den
 Arbeitsstand und ist wiederholbar, auch nach einem Merge von main.
@@ -21,7 +21,13 @@ import nacharbeit_2412 as N  # noqa: E402
 
 RUNDEN = [
     Path(__file__).parent / "quellen" / q
-    for q in ("nacharbeit_2512", "nacharbeit_2512_3", "nacharbeit_2512_4", "nacharbeit_2512_5")
+    for q in (
+        "nacharbeit_2512",
+        "nacharbeit_2512_3",
+        "nacharbeit_2512_4",
+        "nacharbeit_2512_5",
+        "nacharbeit_2512_6",
+    )
 ]
 
 

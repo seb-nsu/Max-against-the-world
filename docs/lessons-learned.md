@@ -1274,3 +1274,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Ein Gesicht ändern heißt: in jeder Bewegung ändern.** Die neue Nase des Sitcom-Vaters steht in allen Zellen, auch im Sprung und auf der Kiste; die Lage kommt aus dem Vergleich von Auge und Ohr mit dem Grundbild.
 - **Getragene Gegenstände vom Inventarbild ableiten** (Farbe, Rand, Merkmal wie der Kaffeering), nicht neu erfinden lassen.
 - **Erstarren wirkt mitten im Schritt.** Eine angehaltene Pose mit gehobenem Bein und wandernden Augen liest sich sofort, hochgezogene Schultern nicht.
+
+## 58. Sechste Nacharbeit: Größe halten, Mund und Reste (26. Dezember 2026)
+
+- **Anfang und Ende dasselbe Stand-Sprite hält die Größe.** Archimedes, Fährmann und 08/15 wurden in alten Gesten größer oder kleiner. Mit demselben Bild als erstem und letztem (`animate_image_pixminimax`) bleibt die Figur gleich groß; danach je Bild den vorderen Fuß auf dieselbe Stelle schieben. Im Prompt sagen, was still bleibt („still hunched, never straightens up“).
+- **Gang neu:** erst ein Schrittbild aus dem Stand-Sprite ändern lassen, Oberkörper aus dem Stand behalten, dann 12 Bilder mit diesem Bild als Anfang und Ende. Schrittlänge neu messen.
+- **Reden sichtbar machen heißt: den Kiefer bewegen, nicht nur Pixel im Mund tauschen.** Kinn oder Bart 2 und 4 Bildpunkte nach unten schieben, Lücke dunkel füllen. Eine Maschine ohne Mund (Mutti) bekommt ein Bauteil, das aufklappt.
+- **Hocken und Aufstehen mit Gegenstand:** Beim Freistellen bleiben Reste zwischen Beinen und Gegenstand stehen. Diese Zone bei jeder Hocke fünffach vergrößert ansehen.
+- **Dieselbe Pose in zwei Bewegungen** (hier Ofentür `start` und `halten`) muss aus demselben Bild kommen, sonst springen Farbe und Linien beim Wechsel.
