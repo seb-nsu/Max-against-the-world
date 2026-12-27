@@ -523,7 +523,10 @@ func nach_uebergang_dachboden(_raum, _x) -> bool:
 	Zustand.setze("FI_HEIMKEHR")
 	if _hat("omas_kekse"):
 		Zustand.setze("FI_R02_GELOEST")  # Kekse für Welt 4 eingepackt: der Bonus-Gag ist schon sicher
-	await _szene(HEIMKEHR)
+	var schritte := []
+	for z in HEIMKEHR:
+		schritte.append_array(_opa_ei_szene() if z == "FI_DACH_NAR_0080" else [z])
+	await _szene(schritte)
 	if _hat("goldene_fernbedienung"):
 		Zustand.setze("FI_UEBERGABE_OFFEN")  # Opa hält die Hand auf, der Spieler gibt sie ihm
 		Spielstand.autospeichern()
@@ -585,6 +588,95 @@ func _riegel_zu() -> void:
 func _fernbedienung_abgeben() -> void:
 	await _abgeben("goldene_fernbedienung")
 	Zustand.setze_wert("FI_FERNBEDIENUNG", "grau_ohne_zelle")
+
+
+## „Opa nimmt das Ei aus dem Karton und legt es feierlich in die linke Fassung. Dann den Mehlsack in die
+## rechte.“ (FI_DACH_NAR_0080): Er holt das Ei vor dem Satz und trägt es während des Satzes zur Maschine
+## (Fund B11, 27.12.2026). Vorher hob er es rechts vor der Maschine vom leeren Boden auf.
+const OPA_AM_KARTON := Vector2(212, 312)
+const OPA_AN_MASCHINE := Vector2(380, 292)
+const OPA_DANEBEN := Vector2(434, 300)
+const FASSUNG_LINKS := Vector2(347, 162)
+const FASSUNG_RECHTS := Vector2(386, 163)
+var _opa_platz := Vector2.INF
+var _fassungen := []
+
+
+func _opa_ei_szene() -> Array:
+	return [_opa_holt_ei, "FI_DACH_NAR_0080", _opa_ei_fertig]
+
+
+func _opa_holt_ei() -> void:
+	var opa = C.get_character("Opa")
+	if not opa is CQFigur or not opa.is_inside_tree() or not opa.hat_animation("ei_gehen"):
+		return
+	_opa_platz = opa.position
+	if CQFigur.gesten_aus():
+		return
+	await opa.laufen_zu(OPA_AM_KARTON, 130.0)
+	opa.schauen_zu(OPA_AM_KARTON.x - 100.0)
+	await opa.geste("ei_einsetzen", true, CQFigur.GESTE_HALTEN)
+	_opa_traegt_ei(opa)  # läuft während des Satzes weiter
+	Spiel.zeile_gesagt.connect(_mehlsack_dazu)
+
+
+func _opa_traegt_ei(opa: CQFigur) -> void:
+	opa.geste_ende()
+	await opa.laufen_zu(OPA_AN_MASCHINE, 85.0, "ei_gehen")
+	if CQFigur.gesten_aus() or not is_instance_valid(opa) or not opa.is_inside_tree():
+		return
+	opa.schauen_zu(FASSUNG_LINKS.x - 40.0)
+	opa.geste("ei_heben", false)
+	# Mit dem ersten leeren Bild (Schritt 7 von 13) liegt das Ei in der Fassung
+	await Spiel.get_tree().create_timer(7 * 0.17).timeout
+	if is_instance_valid(opa) and opa.is_inside_tree() and _opa_platz != Vector2.INF:
+		_in_fassung("res://grafik/props/f_drachenei_klein.png", FASSUNG_LINKS)
+
+
+func _mehlsack_dazu(blase: String) -> void:
+	if blase != "FI_DACH_NAR_0080_2":
+		return
+	Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
+	# Er tritt zur Seite, damit beide Fassungen zu sehen sind
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and not CQFigur.gesten_aus():
+		await opa.laufen_zu(OPA_DANEBEN, 90.0, "walk", true)
+	if _opa_platz != Vector2.INF:
+		_in_fassung("res://grafik/props/f_mehlsack_klein.png", FASSUNG_RECHTS)
+
+
+func _in_fassung(pfad: String, wo: Vector2) -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var sp := Sprite2D.new()
+	sp.texture = load(pfad)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = wo + Vector2(0, -10)
+	R.current.add_child(sp)
+	_fassungen.append(sp)
+	var t := sp.create_tween()
+	t.tween_property(sp, "position", wo, 0.25).set_ease(Tween.EASE_IN)
+
+
+## „Die Maschine schluckt beides mit einem Klack“: Ei und Sack rutschen in die Fassungen, Opa geht zurück.
+func _opa_ei_fertig() -> void:
+	if Spiel.zeile_gesagt.is_connected(_mehlsack_dazu):
+		Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
+	var opa = C.get_character("Opa")
+	var platz := _opa_platz
+	_opa_platz = Vector2.INF
+	for sp in _fassungen:
+		if is_instance_valid(sp):
+			var t: Tween = sp.create_tween()
+			t.tween_property(sp, "scale", Vector2(0.6, 0.0), 0.18)
+			t.tween_callback(sp.queue_free)
+	_fassungen.clear()
+	if platz == Vector2.INF or not opa is CQFigur or not opa.is_inside_tree():
+		return
+	opa.geste_ende()
+	await opa.laufen_zu(platz, 130.0)
+	opa.hinstellen(platz)
+	opa.schauen_zu(C.Max.position.x)
 
 
 func _opa_ruft() -> void:
@@ -1222,6 +1314,7 @@ func _kuchen_offen() -> bool:
 func _kuchen_szene() -> void:
 	await _szene(
 		[
+			_oma_schneidet,
 			Spiel.z_rest("NAR", "FI_WOHN_NAR_0010"),
 			_kuchen_anschneiden,
 			"FI_WOHN_OMA_0020",
@@ -1234,9 +1327,30 @@ func _kuchen_szene() -> void:
 	Zustand.setze("FI_KUCHEN_AN")  # falls übersprungen
 
 
+## Oma dreht sich zum Couchtisch und schneidet zum Satz „Oma schneidet an“ (Fund B9: vorher schnitt sie mit dem
+## Rücken zum Kuchen vor Max in die Luft, und schon bei der Ankunft).
+const OMA_AM_KUCHEN := 5.0  # hier liegt das Messer über dem Kuchen, und er bleibt zu sehen
+
+
+func _oma_schneidet() -> void:
+	var oma = C.get_character("Oma")
+	if CQFigur.gesten_aus() or not oma is CQFigur or not oma.is_inside_tree():
+		return
+	await oma.laufen_zu(oma.position + Vector2(OMA_AM_KUCHEN, 0), 90.0)
+	oma.schauen_zu(oma.position.x + 100.0)
+	oma.geste("kuchen_schneiden", false)
+
+
 ## Oma schneidet an (FI_WOHN_NAR_0010): Kerzen aus, angeschnittener Kuchen (Effekte im Layout des Wohnzimmers)
 func _kuchen_anschneiden() -> void:
 	Zustand.setze("FI_KUCHEN_AN")
+	var oma = C.get_character("Oma")
+	if CQFigur.gesten_aus() or not oma is CQFigur or not oma.is_inside_tree():
+		return
+	while oma.geste_laeuft and not E.cutscene_skipped:
+		await Spiel.get_tree().process_frame
+	await oma.laufen_zu(WOHN_PLAETZE.Oma, 90.0, "walk", true)
+	oma.schauen_zu(C.Max.position.x)
 
 
 func benutzen_oma(_obj, _x) -> bool:
@@ -1453,6 +1567,7 @@ func _max_zur_tuer() -> void:
 
 func nach_uebergang_supermarkt(_raum, _x) -> bool:
 	_max_aufrecht()  # gilt bei jedem Betreten, auch nach dem Laden
+	_ladentuer_zu()
 	if Zustand.ist("FI_SUPERMARKT"):
 		return false
 	Zustand.setze("FI_SUPERMARKT")
@@ -1515,12 +1630,61 @@ func _max_geht_hinein() -> void:
 	var m := C.Max as CQFigur
 	if Spiel.testmodus or E.cutscene_skipped or not is_instance_valid(m) or not m.is_inside_tree():
 		return
-	await m.laufen_zu(LADENTUER, 45.0)
+	await _ladentuer_auf()
 	if not is_instance_valid(m) or not m.is_inside_tree():
 		return
-	var tw := m.create_tween()
-	tw.tween_property(m, "modulate:a", 0.0, 1.0)
-	await m.laufen_zu(LADENTUER - Vector2(0, 14), 14.0)
+	# In einem Zug bis hinter die Schwelle: Nach jedem Weg dreht sich die Figur sonst kurz zur Seite (Fund B56)
+	m.laufen_zu(LADENTUER - Vector2(0, 26), 45.0)
+	while is_instance_valid(m) and m.is_inside_tree() and m.position.y > LADENTUER.y - 6.0:
+		await Spiel.get_tree().process_frame
+		if E.cutscene_skipped:
+			return
+	if is_instance_valid(m):
+		var tw := m.create_tween()
+		tw.tween_property(m, "modulate:a", 0.0, 0.4)
+
+
+## Zwei Flügel vor dem offenen Eingang des Raumbilds; sie gleiten zum Satz „Die Tür gleitet auf“ zur Seite (Fund B69).
+const TUER_ECKE := Vector2(279, 131)
+const TUER_MASS := Vector2(42, 126)
+var _tuerfluegel := []
+
+
+func _ladentuer_zu() -> void:
+	if not is_instance_valid(R.current) or not _tuerfluegel.filter(is_instance_valid).is_empty():
+		return
+	_tuerfluegel.clear()
+	var props := R.current.get_node("Props")
+	for i in 2:
+		var sp := Sprite2D.new()
+		sp.texture = preload("res://grafik/props/w0_supermarkt_tuer.png")
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.centered = false
+		sp.region_enabled = true
+		props.add_child(sp)
+		props.move_child(sp, props.get_node("Background").get_index() + 1)
+		_tuerfluegel.append(sp)
+	_ladentuer_stellen(0.0)
+
+
+func _ladentuer_stellen(auf: float) -> void:
+	var weg := roundf(TUER_MASS.x * auf)
+	for i in _tuerfluegel.size():
+		var sp: Sprite2D = _tuerfluegel[i]
+		if not is_instance_valid(sp):
+			continue
+		sp.region_rect = Rect2(weg if i == 0 else TUER_MASS.x, 0, TUER_MASS.x - weg, TUER_MASS.y)
+		# Nach y sortiert: gleich hinter dem Hintergrund, vor allen Figuren im Raum
+		sp.position = Vector2(TUER_ECKE.x + (0.0 if i == 0 else TUER_MASS.x + weg), 190.0)
+		sp.offset = Vector2(0, TUER_ECKE.y - 190.0)
+
+
+func _ladentuer_auf() -> void:
+	if _tuerfluegel.filter(is_instance_valid).is_empty():
+		return
+	var t := R.current.create_tween()
+	t.tween_method(_ladentuer_stellen, 0.0, 1.0, 0.9)
+	await t.finished
 
 
 ## Ein Foto über das vorige blenden. Die Unterschrift ist Text aus texte.csv und steht im weißen Rand (R6-FI-10).

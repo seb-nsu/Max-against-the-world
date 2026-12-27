@@ -69,7 +69,6 @@ gluecksrad:
   tiefe: 0.95
   laufbereich: [[20, 276], [620, 276], [630, 304], [10, 304]]
   effekte:
-    - {art: ausschnitt, rect: [100, 124, 145, 145], mitte: [172, 196], radius: 59, bewegung: drehen, tempo: 0.6, spricht: GER}   # W4-B16: Rad dreht, solange Gerd redet
     - {art: ausschnitt, rect: [430, 258, 127, 49], bewegung: glanz, tempo: 0.22, breite: 9, schwelle: 0.5}   # W4-B17: Glanz läuft um das Podest, als drehe es sich
     - {art: ausschnitt, rect: [105, 8, 430, 84], bewegung: glanz, tempo: 0.5, breite: 30, schwelle: 0.9, dunkel: 1.0}   # 9.12.: Lauflicht: Birnen glimmen bernsteinfarben, das Band schaltet sie weiß an
   wechsel: [sitcom_kueche, savanne, friedhof, kapitolis, werbespot_set, empfang]
@@ -179,7 +178,7 @@ savanne:
     flamingos: [320, 306]       # R6-AN-104: 30 px nach rechts, nicht mehr halb hinter der Hyäne
   hotspots:
     felsenthron: {rect: [430, 95, 180, 205], gehe: [460, 320]}
-    mikrofonangel: {rect: [525, 0, 115, 80], gehe: [580, 320]}
+    mikrofonangel: {rect: [610, 0, 125, 82], gehe: [660, 320]}
     absperrband: {rect: [640, 170, 85, 110], gehe: [690, 320]}
     wasserloch: {rect: [150, 275, 250, 45], gehe: [270, 330]}
     sonnenplatz_am_felsen: {rect: [20, 195, 185, 110], gehe: [110, 320]}
@@ -345,8 +344,8 @@ fondue_fabrik:
   tiefe: 0.85
   laufbereich: [[50, 250], [600, 250], [636, 290], [636, 356], [4, 356], [4, 290]]
   effekte:
-    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [115, 169], fps: 4}   # W4-B30: Käse blubbert im linken Bottich
-    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 4, pos: [187, 169], fps: 3}   # W4-B30: und im zweiten
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 8, pos: [140, 160], fps: 5}   # W4-B30: Käse blubbert im linken Bottich
+    - {art: bild, bild: 'res://grafik/ambiente/w4_kaese_blubbert.png', bilder: 8, pos: [203, 160], fps: 4}   # W4-B30: und im zweiten
     - {art: bild, bild: 'res://grafik/ambiente/w4_laufband.png', bilder: 8, pos: [420, 243], fps: 8, start: 0}   # W4-B31: Vorderkante des Laufbands läuft (tools/nacharbeit/laufband.py)
   marker:
     start: [180, 330]   # Prüffund 37: links vor den Bottichen
@@ -396,7 +395,9 @@ werbespot_set:
     super_siegfried: [860, 330]
     fledermann: [920, 330]
     wonder_wilma: [980, 330]
-    dr_werbepause: [760, 310]
+    dr_werbepause: [704, 288]   # auf dem Podest (W4_WERB_WER_0010, NAR_0160)
+  gespraech:
+    dr_werbepause: [586, 332]   # Max unten links vor dem Podest, Sessel und Werbepause frei
   hotspots:
     werbepause: {rect: [572, 125, 138, 130], gehe: [640, 320]}
     comic_panels: {rect: [740, 320, 230, 25], gehe: [850, 330]}

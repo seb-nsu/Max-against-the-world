@@ -92,6 +92,11 @@
     0,
     1,
     2,
+    3,
+    4,
+    5,
+    6,
+    7,
     8,
     9,
     10,
@@ -176,13 +181,16 @@
   },
   "warten": {
    "von": 89,
-   "bilder": 3,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    3,
+    4,
+    5,
     1,
     1,
     2,
@@ -206,18 +214,18 @@
     2,
     2,
     2,
-    2,
-    2,
-    2,
     1,
     1,
+    5,
+    4,
+    3,
     0,
     0,
     0
    ]
   },
   "wischen": {
-   "von": 92,
+   "von": 95,
    "bilder": 23,
    "ms": 110,
    "schleife": true,
@@ -239,11 +247,12 @@
     16,
     17,
     18,
-    19
+    19,
+    1
    ]
   },
   "walk": {
-   "von": 115,
+   "von": 118,
    "bilder": 2,
    "ms": 110,
    "schleife": true,
@@ -257,7 +266,7 @@
    ]
   },
   "ofentuer_halten": {
-   "von": 117,
+   "von": 120,
    "bilder": 14,
    "ms": 140,
    "schleife": true,
@@ -297,25 +306,25 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 131,
+   "von": 134,
    "bilder": 2,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 133,
+   "von": 136,
    "bilder": 4,
    "ms": 140,
    "schleife": true
   },
   "ofentuer_start": {
-   "von": 137,
+   "von": 140,
    "bilder": 9,
    "ms": 160,
    "schleife": false
   },
   "spuelen": {
-   "von": 146,
+   "von": 149,
    "bilder": 8,
    "ms": 130,
    "schleife": true

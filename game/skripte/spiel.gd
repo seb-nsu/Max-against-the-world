@@ -1881,7 +1881,8 @@ func bedingung_text_ok(text: String) -> bool:
 
 ## Einmaliger Effekt: Bildfolge aus grafik/ambiente/<name>.png (Bilder nebeneinander) mittig über einem Punkt des
 ## aktuellen Raums, danach wieder weg (Finale: Sog, Aus dem Bildschirm, Ofenfenster). Im Testmodus nichts.
-func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> void:
+## bleiben: Sekunden, die das letzte Bild noch liegen bleibt (der Amboss)
+func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0, bleiben := 0.0) -> void:
 	if (
 		testmodus
 		or not is_instance_valid(R.current)
@@ -1900,6 +1901,11 @@ func effekt_einmal(name: String, bilder: int, mitte: Vector2, fps := 10.0) -> vo
 			return
 		sp.frame = i
 		await get_tree().create_timer(1.0 / fps).timeout
+	if bleiben > 0.0 and is_instance_valid(sp):
+		sp.z_index = 0
+		var t := sp.create_tween()
+		t.tween_property(sp, "modulate:a", 0.0, 0.4).set_delay(bleiben)
+		await t.finished
 	if is_instance_valid(sp):
 		sp.queue_free()
 

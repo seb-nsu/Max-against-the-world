@@ -247,7 +247,16 @@
    "von": 83,
    "bilder": 8,
    "ms": 90,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   },
   "lachen_auf": {
    "von": 91,
@@ -269,7 +278,16 @@
    "von": 97,
    "bilder": 7,
    "ms": 110,
-   "schleife": false
+   "schleife": false,
+   "folge": [
+    0,
+    1,
+    2,
+    2,
+    4,
+    5,
+    6
+   ]
   }
  },
  "quelle": "tools/grafik_w4/gesten_w4.py (hyaene) auf dem Blatt aus tools/grafik_w4/reden_ruhe.py, Folgen in tools/grafik_w4/gesten_folgen.txt",

@@ -129,17 +129,17 @@ def lesen(fig: str):
     return d, zelle
 
 
-def bauen(fig: str, neu: dict) -> None:
-    """neu: Bewegung → (Zellen, Angaben)"""
+def bauen(fig: str, neu: dict, rest: bool = False) -> None:
+    """neu: Bewegung → (Zellen, Angaben); rest: übrige Bilder aus dem Streifen REST (nur die erste Nacharbeit)"""
     d, zelle = lesen(fig)
     anims = d["animationen"]
     alt = sorted({a["von"] + i for n, a in anims.items() if n not in neu for i in range(a["bilder"])})
     bilder = [zelle(k) for k in alt]
-    if fig in REST:
-        # Schon eingebaut, wenn die Zellen so breit wie der Streifen sind
-        rest = np.asarray(Image.open(Q / f"{REST[fig]}.png").convert("RGBA"))
-        b = rest.shape[1] // len(alt)
-        bilder = [rest[:, i * b : (i + 1) * b] for i in range(len(alt))]
+    if rest and fig in REST:
+        s = np.asarray(Image.open(Q / f"{REST[fig]}.png").convert("RGBA"))
+        assert s.shape[1] % len(alt) == 0, (fig, s.shape, len(alt))
+        b = s.shape[1] // len(alt)
+        bilder = [s[:, i * b : (i + 1) * b] for i in range(len(alt))]
     # Neue Zellen kommen an die Stelle der alten Bewegung (Bild 0 bleibt der Stand), ganz neue ans Ende
     stelle = {name: anims[name]["von"] if name in anims else 10**9 for name in neu}
     folge = [(k, 1, ("alt", k, z)) for k, z in zip(alt, bilder)]
@@ -222,7 +222,7 @@ AUGE: dict = {}
 
 def main() -> None:
     for fig in sys.argv[1:] or TEILE:
-        bauen(fig, {n: (streifen(fig, n, t[0]), angaben(t)) for n, t in TEILE[fig].items()})
+        bauen(fig, {n: (streifen(fig, n, t[0]), angaben(t)) for n, t in TEILE[fig].items()}, rest=True)
         if fig == "max":
             kaesemann()
 

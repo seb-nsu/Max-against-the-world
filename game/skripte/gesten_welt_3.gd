@@ -27,7 +27,7 @@ const ZEILE := {
 	"W3_TEST_DEC_0100": ["DEC", "notieren", "mit"],  # Notizblock raus
 	"W3_TEST_DEC_0140": ["DEC", "notieren", "mit"],
 	"W3_TEST_DEC_0210": ["DEC", "notieren", "mit"],
-	"W3_TEST_DEC_0310": ["DEC", "stempeln", "vor"],  # Stempel auf Max' Handrücken
+	"W3_TEST_DEC_0310": ["DEC", "stempeln", "am_ende", 1.2],  # „Hand her.“, dann der Stempel
 	"W3_TEST_MAX_0320": ["MAX", "stempel_ansehen", "vor"],
 	"W3_TEST_DEC_0330": ["DEC", "seitschritt", "mit"],  # tritt zur Seite
 	# Apothekengasse (Rätsel 3)
@@ -49,7 +49,6 @@ const ZEILE := {
 	"W3_KUCH_ORA_0220": ["ORA", "kehren", "mit"],
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
-	"W3_TURM_KLO_0070": ["KLO", "werfen", "vor"],  # Locher in Zeitlupe
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
 	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],  # alle heben ein Bein mit Hausschuh
 	"W3_TURM_MAX_0380": ["MAX", "hochhalten", "mit"],  # hebt die Tasse

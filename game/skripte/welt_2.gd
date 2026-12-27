@@ -823,6 +823,10 @@ func _sneaker() -> void:
 		C.Max.geste("sneaker", false, CQFigur.GESTE_HALTEN)
 
 
+## Fußpunkt der Katze auf Max' Kopf in „aufrappeln“, von seinem Fußpunkt aus (Blattpixel, Blick nach rechts)
+const PIXEL_AUF_KOPF := Vector2(46, -146)
+
+
 func _von_max_kopf() -> void:
 	if not _gelandet:
 		return
@@ -831,10 +835,24 @@ func _von_max_kopf() -> void:
 	C.Max.geste_ende()
 	if not E.cutscene_skipped:
 		await C.Max.geste("aufrappeln")
-	if is_instance_valid(p):
+	if not is_instance_valid(p):
+		return
+	if E.cutscene_skipped or not p is CQFigur or not p.hat_animation("springen"):
 		p.visible = true
-		if not E.cutscene_skipped and p is CQFigur and p.hat_animation("springen"):
-			await p.geste("springen")
+		return
+	# Die Katze springt vom Kopf auf ihren Platz, Max steht währenddessen auf (Fund B1, 27.12.2026)
+	var boden: Vector2 = p.position
+	var links: bool = (C.Max.get_node("Sprite2D") as Sprite2D).flip_h
+	var auf := PIXEL_AUF_KOPF * Vector2(-1.0 if links else 1.0, 1.0)
+	var kopf: Vector2 = C.Max.position + auf * C.Max.scale.y
+	p.hinstellen(kopf)
+	p.visible = true
+	if C.Max.hat_animation("aufrappeln_steh"):
+		C.Max.geste("aufrappeln_steh", false)
+	await p.springen_zu(boden, 40.0)
+	p.hinstellen(boden)
+	while C.Max.geste_laeuft:
+		await get_tree().process_frame
 
 
 ## Kaugummi-Sonne (W2-P62, W2-B38): Max kaut, die Blase wächst vor seinem Gesicht; dann löst sie sich, steigt
@@ -1369,8 +1387,8 @@ func _duell_pruefen() -> void:
 		await _audienz()
 
 
-## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Die
-## Geste „abziehen“ (aufstehen, Schwanz hoch) spielt schon vor 0290 (gesten_welt_2.gd).
+## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Den
+## Satz sagt er noch im Sitzen, danach steht er einmal auf (Fund B29, 27.12.2026).
 func _hofkater_zieht_ab() -> void:
 	if (
 		CQFigur.gesten_aus()
@@ -1516,6 +1534,8 @@ func _beamter_schlaeft() -> void:
 
 
 func _formularberg_wirbel(blase: String) -> void:
+	if blase == "W2_BUER_NAR_0420":
+		_socke_wirbelt()
 	if blase != "W2_BUER_NAR_0420_2":
 		return
 	Spiel.zeile_gesagt.disconnect(_formularberg_wirbel)
@@ -1523,37 +1543,92 @@ func _formularberg_wirbel(blase: String) -> void:
 	_rollen_fliegen()
 
 
-## „Rollen fliegen“: Schriftrollen springen im Bogen aus dem Berg und bleiben kurz liegen.
-func _rollen_fliegen() -> void:
-	var tex := load("res://grafik/gegenstaende/schriftrolle.png") as Texture2D
-	if CQFigur.gesten_aus() or tex == null or not is_instance_valid(R.current):
+const BERG := Vector2(588, 168)  # Mitte des Formularbergs
+
+
+## „Die Socke wirbelt durch den Berg“: Sie fliegt aus Max' Hand hinein, dreht ihre Runden und kommt zurück.
+func _socke_wirbelt() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
 		return
-	var gross := 0.7
-	# Start über dem Berg, Landung am Boden davor, Verzögerung
+	var sp := Sprite2D.new()
+	sp.texture = load("res://grafik/gegenstaende/socke.png")
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.scale = Vector2(0.8, 0.8)
+	sp.z_index = 40
+	R.current.add_child(sp)
+	var hand: Vector2 = C.Max.position + Vector2(20.0 * signf(BERG.x - C.Max.position.x), -78)
+	var runde := func(k: float) -> Vector2:
+		return (
+			BERG
+			+ Vector2(cos(k * TAU * 3.0 + PI) * 44.0, sin(k * TAU * 3.0) * 30.0 + 56.0 - 110.0 * k)
+		)
+	var flug := func(t: float) -> void:
+		var ort: Vector2 = runde.call(clampf((t - 0.12) / 0.74, 0.0, 1.0))
+		if t < 0.12:
+			ort = hand.lerp(ort, t / 0.12)
+		elif t > 0.86:
+			ort = ort.lerp(hand, (t - 0.86) / 0.14)
+		sp.position = ort.round()
+		sp.rotation = snappedf(t * TAU * 7.0, PI / 4.0)
+	var tw := sp.create_tween()
+	tw.tween_method(flug, 0.0, 1.0, 3.4)
+	tw.tween_callback(sp.queue_free)
+	for i in 4:
+		(
+			tw
+			. parallel()
+			. tween_callback(_berg_staub.bind(Vector2(560 + 24 * (i % 3), 210 - 30 * i)))
+			. set_delay(0.6 + 0.6 * i)
+		)
+
+
+func _berg_staub(ort: Vector2) -> void:
+	if is_instance_valid(R.current) and not CQFigur.gesten_aus():
+		CQEffekte.bildfolge(
+			R.current, "res://grafik/ambiente/effekt_staubwolke.png", 5, ort, 8.0, 39, 0.2, 1.0
+		)
+
+
+## „Rollen fliegen“: lose Formulare und Rollen springen im Bogen aus dem Berg und bleiben an seinem Fuß liegen.
+## Blatt props/w2_formulare_lose.png (tools/nacharbeit/raeume_2712.py): vier Flugbilder, eins am Boden, die Rolle.
+func _rollen_fliegen() -> void:
+	if CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	# Start am Berg, Landung am Boden, Verzögerung, Rolle
 	for r in [
-		[Vector2(560, 150), Vector2(438, 312), 0.0],
-		[Vector2(585, 160), Vector2(620, 330), 0.25],
-		[Vector2(545, 165), Vector2(486, 334), 0.5],
-		[Vector2(600, 155), Vector2(545, 322), 0.8]
+		[Vector2(560, 150), Vector2(452, 286), 0.0, false],
+		[Vector2(600, 130), Vector2(622, 292), 0.15, false],
+		[Vector2(570, 170), Vector2(478, 306), 0.3, true],
+		[Vector2(585, 120), Vector2(498, 280), 0.45, false],
+		[Vector2(610, 160), Vector2(590, 304), 0.6, true],
+		[Vector2(575, 140), Vector2(430, 300), 0.8, false],
+		[Vector2(595, 150), Vector2(562, 318), 1.0, false]
 	]:
 		var sp := Sprite2D.new()
-		sp.texture = tex
+		sp.texture = load("res://grafik/props/w2_formulare_lose.png")
+		sp.hframes = 6
+		sp.frame = 5 if r[3] else 0
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.scale = Vector2.ONE * gross
 		sp.z_index = 40
 		sp.visible = false
 		sp.position = r[0]
 		R.current.add_child(sp)
 		var flug := func(k: float) -> void:
 			sp.visible = true
-			sp.position = (r[0].lerp(r[1], k) + Vector2(0, -240.0 * k * (1.0 - k))).round()
-			sp.rotation = snappedf(k * TAU * 1.5, PI / 4.0)
+			sp.position = (r[0].lerp(r[1], k) + Vector2(0, -260.0 * k * (1.0 - k))).round()
+			if r[3]:
+				sp.rotation = snappedf(k * TAU * 1.5, PI / 4.0)
+			else:
+				sp.frame = int(k * 11.0) % 4
 		var t := sp.create_tween()
 		t.tween_interval(r[2])
-		t.tween_method(flug, 0.0, 1.0, 0.9)
-		t.tween_interval(6.0)
-		t.tween_property(sp, "modulate:a", 0.0, 0.4)
-		t.tween_callback(sp.queue_free)
+		t.tween_method(flug, 0.0, 1.0, 1.1)
+		t.tween_callback(
+			func():
+				sp.z_index = 0
+				sp.rotation = 0.0
+				sp.frame = 5 if r[3] else 4
+		)
 
 
 ## Die Socke wirbelt durch den Formularberg: zwei Staubwolken über dem Berg.
@@ -1996,6 +2071,7 @@ func _tag_1() -> void:
 		]
 	else:
 		lauf += [
+			_barfuss_im_sand,
 			_sandalen_fliegen,  # R6-FA-06: eine Richtung Agora, eine Richtung Sonne
 			z.call("W2_TAG1_NAR_0100"),
 			z.call("W2_TAG1_MAX_0110"),
@@ -2391,7 +2467,10 @@ func _menge_draengt() -> void:
 			continue
 		# Ein Doppelschritt auf Max zu: Der Gang beginnt und endet im Stand
 		var weite := float(MENGE_SCHRITT[n]) * absf(f.scale.x)
-		f.laufen_zu(f.position + Vector2(weite * signf(mx.position.x - f.position.x), 0), weite)
+		var abstand := absf(mx.position.x - f.position.x)
+		# Beide gleich weit, sonst schiebt sich einer vor den anderen
+		var weg := minf(120.0 * absf(f.scale.x), maxf(weite, abstand - 60.0))
+		f.laufen_zu(f.position + Vector2(weg * signf(mx.position.x - f.position.x), 0), weite)
 
 
 func benutzen_inventar_feigensetzling(_obj, _x) -> bool:
@@ -2967,6 +3046,12 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 	return schritte
 
 
+## Barfuß schon zum Erzählsatz „Max steht barfuß im heißen Sand“ (Fund B31)
+func _barfuss_im_sand() -> void:
+	if C.Max is CQFigur and C.Max.hat_animation("heisser_sand"):
+		C.Max.geste("heisser_sand", false, CQFigur.GESTE_HALTEN, 0, 0)
+
+
 ## Ungeölte Sandalen reißen am Start: beide heben von Max' Füßen ab, eine nach rechts Richtung
 ## Agora aus dem Bild, eine steil nach oben Richtung Sonne (R6-FA-06). Läuft neben dem Satz her.
 func _sandalen_fliegen() -> void:
@@ -3094,7 +3179,9 @@ func _rede_ringen() -> bool:
 	var sieg := ["W2_RING_CIC_0240"]
 	if ringen.gewonnen():
 		feld.abgang()
+		Spiel.erzaehl_y = 4  # sonst liegt der Satz über Ciceros Gesicht (Fund B62)
 		await _sag("W2_RING_NAR_0230")
+		Spiel.erzaehl_y = Spiel.ERZAEHL_OBEN
 	else:
 		sieg.push_front("W2_RING_NAR_0230")
 	Spiel.minispiel_schliessen()

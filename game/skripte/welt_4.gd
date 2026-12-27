@@ -780,6 +780,14 @@ func _kopien_anwenden(raum: CQRaum) -> void:
 			CQFigurKopien.setzen(raum, wache, WACHE_KOPIE, ["idle", "seitschritt"])
 
 
+## Staub über dem Wechsel von den liegenden Zombies zum Haufen (Fund B70)
+func _haufen_staub() -> void:
+	const STAUB := "res://grafik/ambiente/effekt_staubwolke.png"
+	for x in [300.0, 350.0, 400.0]:
+		CQEffekte.bildfolge(R.current, STAUB, 5, Vector2(x, 292), 7.0, 60, 0.2, 3.2)
+	await Spiel.get_tree().create_timer(0.25).timeout
+
+
 ## Die Zombies fallen übereinander (gewonnener Tanz oder Flimmers Standby): alle kippen um und purzeln dabei
 ## aufeinander zu, dann liegt der Haufen. gleich: ohne Bewegung, wenn das Tanzfeld das Umfallen schon gezeigt hat.
 func _zombies_fallen(gleich := false) -> void:
@@ -805,6 +813,7 @@ func _zombies_fallen(gleich := false) -> void:
 			t.tween_property(k, "position:x", ziel, 0.45).set_delay(0.35)
 		Klang.geraeusch("zombie")
 		await zombie.geste("umfallen", true, CQFigur.GESTE_HALTEN)
+		await _haufen_staub()
 	Zustand.setze("W4_ZOMBIES_LIEGEN")
 	if is_instance_valid(R.current) and R.current.raum_id() == "friedhof":
 		_figuren_anwenden(R.current)
@@ -934,7 +943,8 @@ func ansehen_inventar_bananenschale(_obj, _x) -> bool:
 
 
 ## Figuren mit zweitem Bild (tools/grafik_w4/figuren_stand.py): Fledermann hängt in Kapitolis am Laternenarm,
-## der Vater sitzt im Spukhaus-Keller auf der Kiste, Löwe mit Krone nach dem Savannen-Fall, Gepard liegt nach dem Sprint.
+## der Vater sitzt im Spukhaus-Keller auf der Kiste, Löwe mit Krone nach dem Savannen-Fall, Gepard liegt nach
+## dem Sprint.
 func _bildvarianten(rid: String) -> void:
 	_variante("Fledermann", "fledermann_kopfueber" if rid == "kapitolis" else "")
 	_variante("SitcomVater", "sitcom_vater_kiste" if rid == "spukhaus_keller" else "")
@@ -1590,7 +1600,15 @@ func _taste(t: String, oid: String) -> bool:
 				and oid in ["", "autoplay_countdown", "dr_werbepause"]
 				and not _g("R11b")
 			):
-				await _szene(["W4_WERB_NAR_0100", "W4_WERB_MAX_0110", "W4_WERB_WER_0120"])
+				await _szene(
+					[
+						"W4_WERB_NAR_0100",
+						"W4_WERB_MAX_0110",
+						_werbepause_springt,
+						"W4_WERB_WER_0120",
+						_werbepause_aufs_podest
+					]
+				)
 				Zustand.loese("R11b")
 				return true
 		"taste_untertitel":
@@ -1782,11 +1800,11 @@ func _bonus_pause() -> void:
 
 ## Gerd geht vor „dreht das Rad an“ (Geste rad_drehen) ans Glücksrad und danach zurück ans Pult (Raumprüfung
 ## 24.12.2026: vom Pult aus griff die Faust 140 px neben dem Rad ins Leere; Sebastian: „ja lasse ihn ans rad gehen“).
-## Weg (am Hintergrund geprüft, Schritt etwa 33 px vor und 43 px hinter der Hüfte): Gerd steht vor dem Pult
-## (Unterkante 300, x 340–403). Er tritt erst vor die Pultkante (Fuß 303) und geht dann vorn auf dem Boden nach links
-## ans Rad. Die Kiste steht seit 24.12. hinten an der Wand (x 219–289, Unterkante 284,
+## Weg: Gerd steht hinter dem Pult (Vordergrund ab Fuß 299, x 328–416), kommt links dahinter hervor und tritt erst
+## dort nach vorn (Fund B72, 27.12.2026: vorher sprang er durchs Pult nach vorn). Die Kiste steht seit 24.12.
+## hinten an der Wand (x 219–289, Unterkante 284,
 ## tools/nacharbeit/gluecksrad_kiste.py), der Radfuß endet bei x 212. Zurück denselben Weg.
-const GERD_WEG := [Vector2(366, 303), Vector2(270, 302)]
+const GERD_WEG := [Vector2(300, 298), Vector2(270, 302)]
 var _gerd_pult := Vector2.ZERO
 var _gerd_blick_links := true
 
@@ -3101,7 +3119,15 @@ func gegenstand_dr_werbepause(_obj, iid) -> bool:
 	match iid:
 		"bananenschale":
 			if _zustand_gegenstand("bananenschale") != "Stinkbombe":
-				await _szene(["W4_WERB_NAR_0160", "W4_WERB_WER_0170", "W4_WERB_MAX_0180"])
+				await _szene(
+					[
+						_werbepause_vom_podest,
+						"W4_WERB_NAR_0160",
+						_werbepause_aufs_podest,
+						"W4_WERB_WER_0170",
+						"W4_WERB_MAX_0180"
+					]
+				)
 				return true
 			if not _g("R10"):
 				await _sag("W4_WERB_MAX_0490")
@@ -3174,12 +3200,93 @@ func _wurf_abschliessen() -> void:
 		await E.get_tree().process_frame
 
 
+## Werbepause steht auf dem Podest. Zum Ausrutschen läuft er auf den freien Boden rechts davon, damit er und die
+## Schale nicht über Podest und Max liegen; danach steht er wieder oben (Sebastian 27.12.2026).
+const PODEST := Vector2(704, 288)
+const RUTSCHPLATZ := Vector2(796, 306)
+
+
+func _werbepause() -> CQFigur:
+	var w = C.get_character("DrWerbepause")
+	if CQFigur.gesten_aus() or not w is CQFigur or not w.is_inside_tree():
+		return null
+	return w
+
+
+func _werbepause_vom_podest() -> void:
+	var w := _werbepause()
+	if w == null:
+		return
+	await w.laufen_zu(RUTSCHPLATZ, 230.0, "rennen")
+	if not is_instance_valid(w) or CQFigur.gesten_aus():
+		return
+	w.schauen_zu(w.position.x + 100.0)
+	C.Max.schauen_zu(w.position.x)
+	if not Spiel.zeile_gesagt.is_connected(_werbepause_rappelt):
+		Spiel.zeile_gesagt.connect(_werbepause_rappelt)
+
+
+## Zur dritten Blase („Dann steht er wieder auf dem Podest“): aufrappeln, dann zurück.
+func _werbepause_rappelt(blase: String) -> void:
+	if blase != "W4_WERB_NAR_0160_3":
+		return
+	Spiel.zeile_gesagt.disconnect(_werbepause_rappelt)
+	var w := _werbepause()
+	if w == null:
+		return
+	await w.geste("aufrappeln")
+	if is_instance_valid(w) and not CQFigur.gesten_aus():
+		await w.laufen_zu(PODEST, 260.0, "rennen")
+
+
+func _werbepause_aufs_podest() -> void:
+	if Spiel.zeile_gesagt.is_connected(_werbepause_rappelt):
+		Spiel.zeile_gesagt.disconnect(_werbepause_rappelt)
+	var w = C.get_character("DrWerbepause")
+	if not w is CQFigur or not w.is_inside_tree():
+		return
+	while (
+		is_instance_valid(w) and (w.geste_laeuft or (w._lauf_tween and w._lauf_tween.is_running()))
+	):
+		await Spiel.get_tree().process_frame
+		if CQFigur.gesten_aus():
+			break
+	if not is_instance_valid(w):
+		return
+	if w.position.distance_to(PODEST) > 2.0:
+		await w.laufen_zu(PODEST, 260.0, "rennen")
+	if is_instance_valid(w):
+		w.hinstellen(PODEST)
+		w.schauen_zu(C.Max.position.x)
+
+
+## „springt vom Podest“ (W4_WERB_WER_0120): Während der Flugbilder geht es nach vorn auf den Boden.
+func _werbepause_springt() -> void:
+	var w := _werbepause()
+	if w == null or not w.hat_animation("sprung"):
+		return
+	var seite := -1.0 if C.Max.position.x < w.position.x else 1.0
+	w.schauen_zu(w.position.x + seite * 100.0)
+	var ziel := Vector2(PODEST.x + (66.0 if seite > 0.0 else 40.0), 312.0)
+	var t := w.create_tween()
+	t.tween_interval(0.8)
+	t.tween_method(
+		func(pos: Vector2):
+			w.position = pos
+			w.sync_buffered_position(),
+		w.position,
+		ziel,
+		0.9
+	)
+	await w.geste("sprung")
+
+
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.
 func _werbepause_flucht() -> void:
 	var w = C.get_character("DrWerbepause")
 	if not w is CQFigur or not w.is_inside_tree():
 		return
-	await w.laufen_zu(Vector2(1400, w.position.y), 330.0, "rennen")
+	await w.laufen_zu(Vector2(1400, 308), 330.0, "rennen")
 	Spiel.figur_hier("DrWerbepause", false)
 
 

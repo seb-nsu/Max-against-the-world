@@ -7,7 +7,6 @@ extends RefCounted
 const ZEILE := {
 	# Heimkehr und Maschine (Abschnitt 4)
 	"FI_DACH_OPA_0070": ["MAX", "goldene_fernbedienung", "mit"],  # Max hält die goldene Fernbedienung
-	"FI_DACH_NAR_0080": ["OPA", "ei_einsetzen", "vor"],  # legt das Ei feierlich in die Fassung
 	"FI_DACH_NAR_0110": ["OPA", "batterie_einlegen", "mit"],  # schiebt die Zelle in die Fernbedienung
 	"FI_DACH_OPA_0120": ["OPA", "zuendkapsel_hoch", "mit"],  # hält sie hoch wie ein Schwert
 	"FI_DACH_NAR_0190": ["OPA", "fernbedienung_zielen", "mit"],  # richtet die Zündkapsel auf den Empfänger
@@ -31,7 +30,6 @@ const ZEILE := {
 	"FI_AUFL_OMA_0550": ["OMA", "zeigefinger", "mit"],  # „Alle kommen runter.“
 	"FI_AUFL_OMA_0555": ["OMA", "zeigefinger", "mit"],  # dasselbe ohne Modell 08/15
 	# Wohnzimmer (Abschnitt 9)
-	"FI_WOHN_NAR_0010": ["OMA", "kuchen_schneiden", "mit"],  # Oma schneidet an
 	"FI_WOHN_OMA_0020": ["OMA", "gabel", "mit"],  # probiert
 	"FI_WOHN_OMA_0040": ["OMA", "arme_verschraenken", "mit"],  # „Kuchen ohne Milch? Konrad.“
 	"FI_WOHN_OMA_0360": ["OMA", "zeigefinger", "mit"],  # „Du nicht, Konrad.“

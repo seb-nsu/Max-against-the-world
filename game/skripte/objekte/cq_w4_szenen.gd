@@ -14,7 +14,7 @@ const BOTTICH_ORT := Vector2(208, 30)
 const BOTTICH_MITTE := 270.0
 const STEG_Y := 114.0
 const MAX_ORT := Vector2(237, -11)
-const MAX_TIEFE := 130.0  # so weit ist Max im letzten Flugbild gefallen, danach taucht er ein
+const MAX_TIEFE := 143.0  # so weit ist Max im letzten Flugbild gefallen, danach taucht er ein
 const PIXEL_START := Vector2(345, STEG_Y)
 const PIXEL_AUFRECHT := 21.0  # diese beiden Bilder liegen in der Zelle höher
 const OFFEN_BILD := "res://grafik/hintergruende/w4_bg_fondue_fabrik_offen_v01.png"
@@ -277,7 +277,7 @@ func _sturz_ablauf(kaese: Sprite2D, kater: Sprite2D) -> void:
 	# Pixel springt hinterher
 	kater.position.y -= PIXEL_AUFRECHT
 	var von := kater.position
-	var nach := Vector2(BOTTICH_MITTE - 40, 176)
+	var nach := Vector2(BOTTICH_MITTE - 40, 189)
 	if not await _verlauf(
 		0.55,
 		func(k: float):
@@ -294,7 +294,7 @@ func _sturz_ablauf(kaese: Sprite2D, kater: Sprite2D) -> void:
 
 func _kaese_faellt(kaese: Sprite2D) -> void:
 	var von := Vector2(300, 58)
-	var nach := Vector2(BOTTICH_MITTE - 12, 146)
+	var nach := Vector2(BOTTICH_MITTE - 12, 159)
 	if not await _verlauf(
 		0.36,
 		func(k: float):
@@ -306,7 +306,7 @@ func _kaese_faellt(kaese: Sprite2D) -> void:
 		return
 	_hinten.frame = 5
 	_vorn.visible = true
-	await _verlauf(0.12, func(k: float): kaese.position.y = lerpf(nach.y, 182.0, k))
+	await _verlauf(0.12, func(k: float): kaese.position.y = lerpf(nach.y, 195.0, k))
 	if is_instance_valid(kaese):
 		kaese.visible = false
 

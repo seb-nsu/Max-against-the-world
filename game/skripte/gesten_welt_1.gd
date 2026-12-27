@@ -27,7 +27,7 @@ const ZEILE := {
 	# Troll-Brücke
 	"W1_BRUE_WAL_0220": ["WAL", "regelbuch", "vor"],  # tippt aufs Regelbuch
 	"W1_BRUE_WAL_0460": ["WAL", "regelbuch", "vor"],  # blättert im Regelbuch
-	"W1_BRUE_WAL_0960": ["WAL", "fussbad", "halten", 3.2],  # R4c, setzt sich ins Fußbad (Entscheidung 4)
+	"W1_BRUE_WAL_0960": ["WAL", "fussbad", "mit"],  # R4c, setzt sich zum Satz ins Fußbad (Entscheidung 4)
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Zauberwald: Waldemars Musical-Nummer
 	"W1_WALD_WAL_0490": ["WAL", "musical", "statt_talk"],
@@ -37,7 +37,6 @@ const ZEILE := {
 	"W1_LUFT_NAR_0510": ["PIX", "entsetzt", "halten_mit", 2.5],  # Mund auf, nichts kommt (R6-FA-03)
 	# Smaugis Abstellkammern, R12
 	"W1_SMAU_SMA_0380": ["SMA", "schniefen", "statt_talk"],
-	"W1_SMAU_SMA_0510": ["SMA", "kram_hergeben", "vor"],  # die Teekanne; nicht bei Schwertern, Fackeln, Leuchter
 	"W1_SMAU_SMA_0540": ["SMA", "schniefen", "statt_talk"],
 	"W1_SMAU_SMA_0610": ["SMA", "schniefen", "statt_talk"],
 	# Thronsaal: Zaubern und Niesen nur bis zum Niesen (Entscheidung 5)

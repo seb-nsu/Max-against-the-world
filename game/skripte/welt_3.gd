@@ -970,6 +970,7 @@ func nach_uebergang_buero_50(_raum, _x) -> bool:
 				"W3_TURM_KLO_0050",
 				"W3_TURM_MAX_0060",
 				"W3_TURM_KLO_0070",
+				_klon_wirft,
 				_zeitlupe_beugen,
 				"W3_TURM_NAR_0080",
 				"W3_TURM_MAX_0090",
@@ -1401,6 +1402,24 @@ func _pastillen_hinweis() -> void:
 ## R5-AN-72: Max biegt sich zurück (Bild 0 bis 5 von „zeitlupe“) und bleibt so hängen, solange der
 ## Erzähler die Zeitlupe beschreibt; erst nach „Ich komm nicht mehr hoch“ richtet er sich mit der Hand
 ## im Kreuz auf (Bild 6 bis 10).
+## Der Klon holt erst aus, wenn er an seinem Platz steht; der Locher verlässt die Hand, wenn Max sich biegt
+## (Funde B43 und B44, 27.12.2026).
+const WURF_LOS := 16  # Schritt der Folge „werfen“, ab dem die Hand leer ist
+
+
+func _klon_wirft() -> void:
+	var k = C.get_character("Klon")
+	if CQFigur.gesten_aus() or not k is CQFigur or not k.is_inside_tree():
+		return
+	while is_instance_valid(k) and k._lauf_tween and k._lauf_tween.is_running():
+		await Spiel.get_tree().process_frame
+		if CQFigur.gesten_aus():
+			return
+	if k.hat_animation("werfen"):
+		k.geste("werfen", false)
+		await E.wait(WURF_LOS * 0.11)
+
+
 func _zeitlupe_beugen() -> void:
 	if is_instance_valid(C.Max) and C.Max is CQFigur:
 		(C.Max as CQFigur).geste("zeitlupe", false, CQFigur.GESTE_HALTEN, 0, 5)
@@ -2233,6 +2252,7 @@ func _sparschwein_faellt(blase: String) -> void:
 		mx.geste("sparschwein_faellt", false)
 		await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein_faellt", 5)).timeout
 	_schwein_in_hand = false
+	_scherben_sofort()
 	CQEffekte.wackeln(1.0, 0.3)
 	Zustand.setze("W3_SPARSCHWEIN_ZERBROCHEN")
 	if is_instance_valid(_regal_leer):
@@ -2247,8 +2267,31 @@ const SCHWEIN_REGAL := Rect2(375, 105, 46, 39)
 const SCHWEIN_MITTE := Vector2(397, 128)
 ## Mitte des Schweins über Max' Kopf (Bild 3 von „sparschwein“), vom Fußpunkt aus im Maß des Blatts
 const SCHWEIN_HAND := Vector2(23, -185)
+const KUECHE_SCHERBEN := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png")
+const SCHERBEN := Rect2(370, 326, 82, 32)
 var _schwein_in_hand := false
 var _regal_leer: Sprite2D = null
+
+
+## Die Scherben liegen im selben Augenblick da, das Raumbild blendet erst danach über
+func _scherben_sofort() -> void:
+	if CQFigur.gesten_aus() or _raum_id() != "kueche_orakel":
+		return
+	var props := R.current.get_node("Props")
+	var sp := Sprite2D.new()
+	sp.texture = KUECHE_SCHERBEN
+	sp.region_enabled = true
+	sp.region_rect = SCHERBEN
+	sp.centered = false
+	sp.position = Vector2(SCHERBEN.position.x, 181.0)
+	sp.offset.y = SCHERBEN.position.y - 181.0
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	props.add_child(sp)
+	props.move_child(sp, props.get_node("Background").get_index() + 1)
+	sp.z_index = (props.get_node("Background") as Node2D).z_index
+	var t := sp.create_tween()
+	t.tween_interval(1.5)
+	t.tween_callback(sp.queue_free)
 
 
 func _sparschwein_schuetteln() -> void:
@@ -2272,7 +2315,7 @@ func _sparschwein_schuetteln() -> void:
 	var props := R.current.get_node("Props")
 	_regal_leer = Sprite2D.new()
 	var leer := AtlasTexture.new()
-	leer.atlas = preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png")
+	leer.atlas = KUECHE_SCHERBEN
 	leer.region = SCHWEIN_REGAL
 	_regal_leer.texture = leer
 	_regal_leer.centered = false

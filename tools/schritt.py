@@ -78,8 +78,8 @@ FEST = {
                                "den untersten 2 Zeilen 4 px je Bild, Band-Messung 60 (Hosenbeine im Band)"),
     ("kommissar", "walk"): (90, "P5 21.12.2026: PixelLab-Gang, 12 Bilder, Standfuß nachgemessen; "
                          "Band-Messung 72 (Mantelsaum und Schuhe überlappen)"),
-    ("faehrmann", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett (S=44), Standfuß "
-                         "nachgemessen; Band-Messung versagt (der Stab steht im Bodenband)"),
+    ("faehrmann", "walk"): (138, "27.12.2026: Standfuß im Blatt nachgemessen, 11,5 px je Bild über 12 Bilder (vorher 72, die Füße "
+                         "rutschten); Band-Messung versagt (der Stab steht im Bodenband)"),
     ("gollo", "walk"): (53, "PixelLab-Gang 25.12.2026: Schleife ist ein Schritt, Abstand der Schuhe beim Auftreten 53 px"),
     ("alwin", "walk"): (72, "P5 23.12.2026: PixelLab-Gang aus gleichmäßigem Skelett, 12 Bilder; Standfuß "
                          "6 px je Bild in 10 von 12 Wechseln, Band-Messung 84"),

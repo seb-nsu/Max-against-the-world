@@ -102,10 +102,9 @@ const ZEILE := {
 	"W4_WERB_SIE_0340": ["SIE", "gaehnen", "mit"],
 	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],
 	"W4_WERB_WER_0060": ["WER", "handy_nehmen", "mit"],  # nimmt Max' Handy, gibt es zurück
-	"W4_WERB_WER_0120": ["WER", "sprung", "vor"],  # springt vom Podest
+	# W4_WERB_WER_0120 (springt vom Podest) und das Aufrappeln nach 0160: welt_4.gd, _werbepause_…
 	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "teil", 0, 0],  # die Schale liegt
 	"W4_WERB_NAR_0160_2": ["WER", "ausrutschen", "teil_mit", 1, 29],  # tritt drauf, rutscht aus
-	"W4_WERB_NAR_0160_3": ["WER", "aufrappeln", "mit"],  # steht wieder
 	"W4_WERB_WER_0170": ["WER", "aufkleber_polieren", "mit"],  # grinst, unverletzt im Angebot
 	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],  # hält sich die Nase, rennt weg
 	"W4_WERB_NAR_0230_2": ["WER", "amboss", "mit"],  # der Amboss liegt daneben (effekte.gd), er blinzelt
@@ -118,9 +117,9 @@ const ZEILE := {
 	"W4_STUD_ZAP_0180": ["ZAP", "publikum", "mit"],  # redet ins Publikum
 	"W4_STUD_ZAP_0210": ["ZAP", "monitorwand", "mit"],  # zeigt auf die Monitorwand
 	"W4_STUD_ZAP_0240": ["ZAP", "starren", "mit"],  # starrt auf das Bild
-	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "vor"],  # sitzt und sagt nichts
+	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "mit"],  # sitzt und sagt nichts
 	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "mit"],  # steht halb auf
-	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "vor"],  # Aufgeben
+	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "mit"],  # Aufgeben
 	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],  # hält Max die Goldene hin
 }
 

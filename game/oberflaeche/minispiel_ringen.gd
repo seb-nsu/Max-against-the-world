@@ -303,4 +303,4 @@ func _zeichnen() -> void:
 		cic = "walk"
 		nr = roundi((_cicero_von - _cicero_x) / CICERO_SCHRITT)
 	schatten(a, Vector2(_cicero_x, BODEN - _cicero_hoch), 48.0)
-	figur_bild(a, Vector2(_cicero_x, BODEN - _cicero_hoch), "cicero", cic, nr, 200.0 * MASS)
+	figur_bild(a, Vector2(_cicero_x, BODEN - _cicero_hoch), "cicero", cic, nr, 200.0 * MASS, true)

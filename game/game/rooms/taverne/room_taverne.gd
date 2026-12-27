@@ -235,10 +235,10 @@ func r1c_loesen(mit_frage := true) -> void:
 ## Humbert und der Keller (W1-B05, Sebastian 25. Dezember 2026): Er steht hinter dem Tresen, stellt den
 ## Krug an der freien Stelle ab, greift den Riegel und verschwindet durch die Tür nach unten.
 const KRUG_STAND := Vector2(166, 244)  # Humberts Füße beim Abstellen, Blick nach links
-const TUER_STAND := Vector2(158, 209)  # hier liegt seine Faust auf dem Riegel
+const TUER_STAND := Vector2(133, 217)  # hier liegt seine Faust auf dem Riegel
 const TUER_ECKE := Vector2(141, 95)
 const TUER_MITTE := 171.0
-const DUCKEN := 50.0  # so weit bückt er sich, bis der Kopf unter den Türsturz passt
+const DUCKEN := 42.0  # so weit bückt er sich, bis der Kopf unter den Türsturz passt
 const HOME_HUMBERT := Vector2(150, 232)
 
 var _krug: Sprite2D
@@ -268,7 +268,7 @@ func _krug_zeigen(ja: bool) -> void:
 	_krug.flip_h = true
 	_krug.modulate = aktuelles_licht()
 	_krug.scale = Vector2(k, k)
-	_krug.position = Vector2(KRUG_STAND.x - 41.0 * k, 246.0)
+	_krug.position = Vector2(KRUG_STAND.x - 50.0 * k, 246.0)
 	_krug.offset = Vector2(0, (KRUG_STAND.y - 246.0) / k - 71.0 - 27.0)
 
 
@@ -376,7 +376,7 @@ func _humbert_durch_die_tuer(hinein: bool) -> void:
 		kopie.modulate = licht.lerp(Color(0.25, 0.18, 0.22), clampf((k - 0.8) * 1.2, 0.0, 1.0))
 	stelle.call(0.0 if hinein else 2.0)
 	var t := create_tween()
-	t.tween_method(stelle, 0.0 if hinein else 2.0, 2.0 if hinein else 0.0, 1.5)
+	t.tween_method(stelle, 0.0 if hinein else 2.0, 2.0 if hinein else 0.0, 2.2)
 	await t.finished
 	maske.queue_free()
 	kopie.queue_free()

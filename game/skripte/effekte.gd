@@ -50,8 +50,8 @@ const BILDER := {
 	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],  # W4-B19: Lachkonserve über dem Prop
 	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],  # W4-B20: die Keksdose zerspringt
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],  # W4-B28: die Ketten fallen
-	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0],  # W4-B29: Amboss auf Pixel
-	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 34, -75], 10.0],  # W4-B29: neben Werbepause
+	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0, 0.0],  # W4-B29: Amboss auf Pixel
+	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 58, -48], 10.0, 11.0],  # W4-B29: fällt daneben, bleibt liegen
 	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: Sternchen nach dem Amboss
 	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: wackelt, Sternchen
 	"W4_WERB_NAR_0200": ["w4_stinkwolke", 6, ["WER", 0, -60], 6.0],  # W4-B35: grüne Schwaden
@@ -95,7 +95,7 @@ static func zeilen_bild(zeile: String) -> void:
 		if not is_instance_valid(c) or not c.is_inside_tree():
 			return
 		ort = c.position + Vector2(ort[1], ort[2])
-	Spiel.effekt_einmal(e[0], e[1], ort, e[3])
+	Spiel.effekt_einmal(e[0], e[1], ort, e[3], e[4] if e.size() > 4 else 0.0)
 
 
 ## Wackeln zu einer Skriptzeile (Spiel.sagen ruft das zu Beginn jeder Zeile).

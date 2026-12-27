@@ -217,8 +217,8 @@
   },
   "walk": {
    "von": 54,
-   "bilder": 12,
-   "ms": 80,
+   "bilder": 11,
+   "ms": 55,
    "schleife": true,
    "schritt_px": 60
   }

@@ -515,7 +515,12 @@ func laufen_zu(ziel: Vector2, tempo := 70.0, anim := "walk", rueckwaerts := fals
 		schauen_zu(ziel.x)
 	var t := create_tween()
 	_lauf_tween = t
-	t.tween_property(self, "position", ziel, maxf(0.2, position.distance_to(ziel) / tempo))
+	# Die gemerkte Position mitführen: Popochiu nimmt sie bei jedem Bildwechsel für die Größe, sonst
+	# springt die Figur beim Laufen in die Tiefe auf die Anfangsgröße zurück (Funde A6 und A7, 27.12.2026).
+	var schritt := func(pos: Vector2) -> void:
+		position = pos
+		sync_buffered_position()
+	t.tween_method(schritt, position, ziel, maxf(0.2, position.distance_to(ziel) / tempo))
 	await t.finished
 	if _lauf_tween == t:
 		_lauf_tween = null

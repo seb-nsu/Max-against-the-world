@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Zweite bis siebte Nacharbeit vom 25. und 26.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
+"""Zweite bis achte Nacharbeit vom 25. bis 27.12.2026: Sebastians neue Urteile auf der Übersichtsseite („Passt nicht“ und „beheben“)
 und das Tempo aller Gesten (sie waren oft kürzer als eine Sekunde, der gesprochene Satz dauert 4 bis 15).
 
-In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/ bis _7/ (dritte bis siebte Runde;
-die siebte sind die Funde aus der Gegenprüfung der abgenommenen Bewegungen) liegen
+In quellen/nacharbeit_2512/ (zweite Runde) und quellen/nacharbeit_2512_3/, _4/ bis _8/ (dritte bis achte Runde;
+die siebte und achte sind die Funde aus den beiden Gegenprüfungen) liegen
 je geänderter Bewegung ein Streifen <figur>__<bewegung>.png und in angaben.json
 die Werte dazu. Einträge ohne „zellen“ behalten ihre Bilder und ändern nur Tempo oder Bildfolge. Das Skript liest den
 Arbeitsstand und ist wiederholbar, auch nach einem Merge von main.
@@ -29,6 +29,7 @@ RUNDEN = [
         "nacharbeit_2512_5",
         "nacharbeit_2512_6",
         "nacharbeit_2512_7",
+        "nacharbeit_2512_8",
     )
 ]
 

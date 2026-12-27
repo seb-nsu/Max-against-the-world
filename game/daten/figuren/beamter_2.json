@@ -18,7 +18,7 @@
   },
   "brille_putzen": {
    "von": 44,
-   "bilder": 15,
+   "bilder": 16,
    "ms": 100,
    "schleife": false,
    "folge": [
@@ -41,16 +41,16 @@
     7,
     1,
     1,
+    15,
+    15,
     1,
     1,
+    15,
+    15,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    15,
+    15,
     1,
     1,
     7,
@@ -73,7 +73,7 @@
    ]
   },
   "haare_richten": {
-   "von": 59,
+   "von": 60,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -224,7 +224,7 @@
    "schleife": true
   },
   "reden_pose": {
-   "von": 66,
+   "von": 67,
    "bilder": 8,
    "ms": 130,
    "schleife": true,

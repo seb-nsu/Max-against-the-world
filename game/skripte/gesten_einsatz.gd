@@ -114,9 +114,9 @@ const ZEILE := {
 	"W2_DUEL_PIX_0080": ["PIX", "fauchen", "vor"],
 	"W1_BRUE_PIX_0410": ["PIX", "fauchen", "vor"],
 	# Gebaut, aber bisher nie aufgerufen (Review 17.11., W1-06, W1-19)
-	"W1_TURM_PIX_0200": ["PIX", "haare", "vor"],  # Haarspur auf die Kreuzung
-	"W1_TURM_PIX_0210": ["PIX", "haare", "vor"],
-	"W1_TURM_PIX_0220": ["PIX", "haare", "vor"],
+	"W1_TURM_PIX_0200": ["PIX", "haare", "mit"],  # Haarspur auf die Kreuzung
+	"W1_TURM_PIX_0210": ["PIX", "haare", "mit"],
+	"W1_TURM_PIX_0220": ["PIX", "haare", "mit"],
 	# Zwischenspiele: Erzählsätze mit Bewegung (Fable-Review R6-FA-19, R6-FA-20)
 	"ZS2_DACH_NAR_0090": ["PIX", "niesen", "mit"],  # Staubwolke, Pixel niest
 	"ZS3_DACH_NAR_0170": ["OPA", "panik", "mit"],  # Opa verschluckt sich

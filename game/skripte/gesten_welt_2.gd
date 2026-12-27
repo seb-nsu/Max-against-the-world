@@ -20,8 +20,7 @@ const ZEILE := {
 	"W2_FINA_NAR_0170": ["MAX", "diskus", "vor"],
 	"W2_FINA_NAR_0180": ["MAX", "diskus", "vor"],
 	# Nil-Delta und Fähre
-	"W2_NIL_FAE_0490": ["FAE", "muenze", "vor"],  # prüft die Dose
-	"W2_NIL_MAX_0470": ["FAE", "muenze", "vor"],  # Kaugummi als Fahrgeld
+	"W2_NIL_FAE_0490": ["FAE", "bart_kratzen", "mit"],  # sieht sich die Dose an, keine Münze da
 	"W2_FAHR_FAE_0030": ["FAE", "staken", "vor"],  # jede Abfahrt
 	"W2_NIL_HER_0910": ["HER", "tasche", "vor"],  # kramt im Beutel
 	# Thronsaal
@@ -32,7 +31,6 @@ const ZEILE := {
 	"W2_HIER_SCH_0260": ["SCH", "schreiben", "vor"],  # R2a, „Ich trag's rein“
 	"W2_NIL_NAR_0110": ["SOB", "kopf_heben", "mit"],  # R6-FA-10: hebt den Kopf, sieht Pixel, senkt ihn
 	"W2_DUEL_SOB_0200": ["SOB", "hut_zurechtruecken", "mit"],  # glückliches Schnauben (an Land)
-	"W2_DUEL_HOF_0290": ["HOF", "abziehen", "vor"],  # R2b, steht auf, Schwanz hoch
 	# Palastküche
 	"W2_KUCH_NEB_0280": ["NEB", "probieren", "vor"],  # nimmt, kaut, kaut, kaut
 	"W2_KUCH_NEB_0410": ["NEB", "probieren", "vor"],  # R4, kostet den Fladen
@@ -50,7 +48,6 @@ const ZEILE := {
 	"W2_AGOR_MAX_0450": ["PHI", "laterne_spaehen", "mit"],
 	"W2_AGOR_TOU_0140": ["TOI", "faecheln_mustern", "mit"],  # ihr Mann liest vor
 	"W2_SAND_BRI_0060": ["BRI", "abwehren", "mit"],  # „Ich bin nicht der Messias“
-	"W2_SAND_NAR_0250": ["MAX", "aufheben", "mit"],  # R6-FA-09: nimmt Krug, Hut und Oliven entgegen
 	"W2_SAND_BRI_0230": ["BRI", "schild_richten", "vor"],  # hängt Max das Schild um
 	"W2_DISK_TIR_0130": ["TIR", "umsehen", "vor"],  # R7, räuspert sich
 	"W2_DISK_TIR_0280": ["TIR", "tafel_glaetten", "mit"],  # „Ich brauchte eine Unterlage“

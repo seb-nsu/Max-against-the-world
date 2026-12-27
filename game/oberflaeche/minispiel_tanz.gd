@@ -43,7 +43,9 @@ const FRIEDHOF := preload("res://grafik/hintergruende/w4_bg_friedhof_v01.png")
 const MASS := 0.68
 ## Der Haufen am Ende, an derselben Stelle wie danach im Raum (Layout Friedhof, zombie_haufen)
 const HAUFEN := preload("res://grafik/ambiente/w4_zombie_haufen.png")
-const HAUFEN_PLATZ := Vector2(412, 268)
+const STAUB := preload("res://grafik/ambiente/effekt_staubwolke.png")
+const STAUB_BILDER := 5
+const HAUFEN_PLATZ := Vector2(350, 268)
 
 var tanz: CQZombieTanz
 
@@ -59,6 +61,8 @@ var _schlag := -99
 var _schritt_blitz := 0.0
 var _schritt_gut := false
 var _haufen := 0.0
+## Ablauf der Staubwolke über dem Haufen: 0 bis 1
+var _staub := 0.0
 ## „Ohne Rhythmus spielen“ gedrückt (Prüffund 395): dieselbe Wirkung wie die Option
 ## „Rhythmus-Minispiel überspringen“, direkt an der Tanzfläche angeboten
 var ohne_rhythmus := false
@@ -132,6 +136,8 @@ func runde() -> bool:
 		if not Spiel.testmodus:
 			var t := create_tween()
 			t.tween_property(self, "_haufen", 1.0, 0.8)
+			# Staub über dem Wechsel zum Haufen (Fund B70)
+			create_tween().tween_property(self, "_staub", 1.0, 0.75).from(0.0).set_delay(0.55)
 			await t.finished
 		_haufen = 1.0
 	return gewonnen
@@ -293,6 +299,16 @@ func _bild_zeichnen() -> void:
 			false,
 			dreh
 		)
+	if _staub > 0.0 and _staub < 1.0:
+		var bild := int(_staub * STAUB_BILDER)
+		var zelle := Vector2(STAUB.get_width() / float(STAUB_BILDER), STAUB.get_height())
+		var gross := zelle * 2.6
+		for dx in [-50.0, 0.0, 50.0]:
+			b.draw_texture_rect_region(
+				STAUB,
+				Rect2(HAUFEN_PLATZ + Vector2(dx, -22.0) - gross / 2.0, gross),
+				Rect2(Vector2(bild * zelle.x, 0), zelle)
+			)
 	# Max am Rand der Tanzfläche: springt bei jedem eigenen Schritt
 	schatten(b, MAX_PLATZ, 50.0)
 	figur_bild(

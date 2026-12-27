@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 29,
+   "von": 30,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -72,7 +72,7 @@
    ]
   },
   "glueckskeks": {
-   "von": 54,
+   "von": 55,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -96,7 +96,7 @@
    ]
   },
   "haende_zeigen": {
-   "von": 35,
+   "von": 36,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -159,7 +159,7 @@
   },
   "kochen_strahlend": {
    "von": 14,
-   "bilder": 3,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -170,25 +170,28 @@
     1,
     2,
     2,
+    3,
+    3,
     2,
     2,
+    3,
+    3,
     2,
     2,
+    3,
+    3,
     2,
     2,
-    2,
-    2,
-    2,
+    3,
+    3,
     1,
     1,
-    0,
-    0,
     0,
     0
    ]
   },
   "kochen_weinend": {
-   "von": 17,
+   "von": 18,
    "bilder": 7,
    "ms": 140,
    "schleife": false,
@@ -221,7 +224,7 @@
    ]
   },
   "schale_hinstellen": {
-   "von": 45,
+   "von": 46,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -249,7 +252,7 @@
    ]
   },
   "vier_finger": {
-   "von": 24,
+   "von": 25,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -284,7 +287,7 @@
    ]
   },
   "zettel_lesen": {
-   "von": 40,
+   "von": 41,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -308,7 +311,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 27,
+   "von": 28,
    "bilder": 2,
    "ms": 320,
    "schleife": true

@@ -1291,3 +1291,13 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Schalter vor dem Satz setzen, der ihn beschreibt.** Die Testbild-Balken waren erst nach dem Kommentar sortiert.
 - **Gleicher Fehler, anderes Blatt.** Max und Käsemann, Hausmeister und Modell 08/15 teilen sich Bewegungen. Wird eine Fassung korrigiert, die Geschwister im selben Zug prüfen.
 - **Kleine Farbreste in Gesicht und Brille** sieht man erst ab dreifacher Vergrößerung: Gläser und Mund jeder Zelle gegen das Stand-Sprite halten.
+
+## 60. Achte Nacharbeit: zweite Gegenprüfung mit 306 Funden (27. Dezember 2026)
+
+- **Szenenfilme nur über den echten Spielweg aufnehmen.** Drei Filme zeigten einen Zustand, den es im Spiel nicht gibt (Moderworts Stab ohne Zeldina, Hofkater im falschen Raum, Deckert nicht da). Raum, Figuren und Schalter setzen, die Funktion aus dem Spiel aufrufen und die Aufnahme danach wirklich öffnen: „lief ohne Fehler“ sagt nichts über den Inhalt.
+- **Zellraster nach jedem neuen Blatt prüfen.** Bei der Mutter war die Zelle breiter als im Datenblatt; jede Bewegung zeigte Stücke vom Nachbarbild. Auch bei Effektbögen zählt der Abstand der Zeichnungen, nicht nur die Zellbreite. Prüfung: `tools/nacharbeit/blattraster.py`.
+- **Schrittweite im Blatt messen, nicht schätzen.** Der Fährmann rutschte, weil 72 statt 138 Bildpunkte je Durchlauf eingetragen waren (`FEST` in `tools/schritt.py`).
+- **Raumeffekte fehlen im Testmodus.** Rauch, Blubbern und Lampen vor der Aufnahme außerhalb des Testmodus einschalten.
+- **Beide Beine wechseln:** Wirkt ein Gang wie Hinken, die zweite Hälfte aus der ersten ableiten und die Farben von vorderem und hinterem Bein tauschen.
+- **Eine Reparatur per Skript kann neue Fehler malen.** Die erste Fassung des Speerschafts lief quer über die Hose. Jede geänderte Zelle mindestens dreifach vergrößert ansehen, auch nach dem Entfernen von Farbresten (fliegende Haare und Tropfen sind keine Reste).
+- **Bricht Godot in der Cloud beim Zeichnen ab,** hilft `GALLIUM_OVERRIDE_CPU_CAPS=avx`.

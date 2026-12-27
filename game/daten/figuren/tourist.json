@@ -139,8 +139,8 @@
   },
   "walk": {
    "von": 36,
-   "bilder": 12,
-   "ms": 80,
+   "bilder": 11,
+   "ms": 55,
    "schleife": true,
    "schritt_px": 75
   }
