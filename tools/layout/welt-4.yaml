@@ -395,7 +395,7 @@ werbespot_set:
     super_siegfried: [860, 330]
     fledermann: [920, 330]
     wonder_wilma: [980, 330]
-    dr_werbepause: [704, 288]   # auf dem Podest (W4_WERB_WER_0010, NAR_0160)
+    dr_werbepause: [693, 271]   # auf dem Podest (W4_WERB_WER_0010, NAR_0160)
   gespraech:
     dr_werbepause: [586, 332]   # Max unten links vor dem Podest, Sessel und Werbepause frei
   hotspots:

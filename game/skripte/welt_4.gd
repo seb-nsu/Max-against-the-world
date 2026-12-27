@@ -3202,7 +3202,7 @@ func _wurf_abschliessen() -> void:
 
 ## Werbepause steht auf dem Podest. Zum Ausrutschen läuft er auf den freien Boden rechts davon, damit er und die
 ## Schale nicht über Podest und Max liegen; danach steht er wieder oben (Sebastian 27.12.2026).
-const PODEST := Vector2(704, 288)
+const PODEST := Vector2(693, 271)
 const RUTSCHPLATZ := Vector2(796, 306)
 
 
