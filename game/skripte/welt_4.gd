@@ -3983,6 +3983,49 @@ func _archivband_bild(an: bool) -> void:
 	Spiel.get_tree().root.add_child(_archiv)
 
 
+## Die Übergabe (Runde 9, B73): Max stellt sich so vor das Sofa, dass die Hände sich treffen, und nimmt Zappmann
+## die Goldene zum zweiten Satzteil ab („Sie gehört einem alten Mann“).
+func _max_zur_goldenen() -> void:
+	var mx := C.get_character("Max") as CQFigur
+	var z := C.get_character("Zappmann") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or z == null or not mx.is_inside_tree():
+		return
+	# Auf der Seite bleiben, auf der er steht: Dreht Zappmann sich im Sitzen um, springt er
+	var seite := -1.0 if mx.position.x < z.position.x else 1.0
+	var platz := Vector2(z.position.x + seite * ZAPP_HAND * absf(z.scale.x), ZAPP_GESPRAECH.y)
+	platz.x += seite * MAX_HAND * (R.current as CQRaum).skala_bei(platz.y)
+	var px := C.get_character("Pixel") as CQFigur
+	if px != null and px.is_inside_tree() and absf(px.position.x - platz.x) < 50.0:
+		px.laufen_zu(Vector2(platz.x + seite * 62.0, px.position.y), 110.0)
+	await mx.laufen_zu(platz, 110.0)
+	if px != null and px.is_inside_tree():
+		px.schauen_zu(z.position.x)
+	mx.schauen_zu(z.position.x)
+	z.schauen_zu(mx.position.x)
+	if not Spiel.zeile_gesagt.is_connected(_goldene_nehmen):
+		Spiel.zeile_gesagt.connect(_goldene_nehmen)
+
+
+const ZAPP_HAND := -4.0  # Fernbedienung in „fernbedienung“, vom Fußpunkt aus im Maß des Blatts
+const MAX_HAND := 47.0  # Fingerspitze in „goldene_nehmen“
+
+
+func _goldene_nehmen(blase: String) -> void:
+	if blase in ["W4_STUD_ZAP_0390", "W4_STUD_ZAP_0390_1"]:
+		return
+	Spiel.zeile_gesagt.disconnect(_goldene_nehmen)
+	var mx := C.get_character("Max") as CQFigur
+	var z := C.get_character("Zappmann") as CQFigur
+	if CQFigur.gesten_aus() or E.cutscene_skipped or mx == null or z == null:
+		return
+	if blase != "W4_STUD_ZAP_0390_2" or not mx.hat_animation("goldene_nehmen"):
+		return
+	mx.geste("goldene_nehmen", false)
+	await Spiel.get_tree().create_timer(mx.bild_zeit("goldene_nehmen", 5)).timeout
+	if is_instance_valid(z) and z.geste_laeuft:
+		z.geste_ende()
+
+
 func _sieg() -> void:
 	var zeilen := [
 		"W4_STUD_ZAP_0340",
@@ -3990,6 +4033,7 @@ func _sieg() -> void:
 		"W4_STUD_NAR_0360",
 		"W4_STUD_ZAP_0370",
 		"W4_STUD_MAX_0380",
+		_max_zur_goldenen,
 		"W4_STUD_ZAP_0390",
 		"W4_STUD_MAX_0400",
 		_geben.bind("goldene_fernbedienung"),

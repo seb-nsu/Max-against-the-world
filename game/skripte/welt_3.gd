@@ -2244,6 +2244,7 @@ func sichtbar_orakel_oma_0130() -> Variant:
 func option_orakel_oma_0150() -> bool:
 	if Zustand.geloest("R4"):
 		return false
+	await _zettelchen_nehmen()
 	await _geben("rezeptkarte")
 	_loese("R4", ["W3_REGEL_2"])
 	return false
@@ -2258,6 +2259,14 @@ func _sparschwein_faellt(blase: String) -> void:
 		return
 	if Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
 		Spiel.zeile_gesagt.disconnect(_sparschwein_faellt)
+	if not _schwein_gefallen:
+		await _schwein_rutscht()
+
+
+## Es rutscht noch im Satz „Dann rutscht es ihm aus der Hand“ (Runde 9, C148), beim Weiterklicken spätestens
+## zu „Scherben“.
+func _schwein_rutscht() -> void:
+	_schwein_gefallen = true
 	var mx = C.get_character("Max")
 	if _schwein_in_hand and mx is CQFigur and not E.cutscene_skipped:
 		# Es rutscht ihm aus den Händen; die Scherben liegen da, wenn es unten ankommt
@@ -2265,6 +2274,7 @@ func _sparschwein_faellt(blase: String) -> void:
 		await Spiel.get_tree().create_timer(mx.bild_zeit("sparschwein_faellt", 5)).timeout
 	_schwein_in_hand = false
 	_scherben_sofort()
+	_zettelchen_hin()
 	CQEffekte.wackeln(1.0, 0.3)
 	Zustand.setze("W3_SPARSCHWEIN_ZERBROCHEN")
 	if is_instance_valid(_regal_leer):
@@ -2282,6 +2292,8 @@ const SCHWEIN_HAND := Vector2(23, -185)
 const KUECHE_SCHERBEN := preload("res://grafik/hintergruende/w3_bg_kueche_orakel_scherben_v02.png")
 const SCHERBEN := Rect2(370, 326, 82, 32)
 var _schwein_in_hand := false
+var _schwein_gefallen := false
+var _zettelchen: Sprite2D = null
 var _regal_leer: Sprite2D = null
 
 
@@ -2306,12 +2318,42 @@ func _scherben_sofort() -> void:
 	t.tween_callback(sp.queue_free)
 
 
+## Das gerollte Zettelchen liegt zwischen den Scherben, bis Max es aufhebt (Runde 9, B70)
+func _zettelchen_hin() -> void:
+	if CQFigur.gesten_aus() or _raum_id() != "kueche_orakel":
+		return
+	var props := R.current.get_node("Props")
+	_zettelchen = Sprite2D.new()
+	_zettelchen.texture = preload("res://grafik/props/w3_zettelchen.png")
+	_zettelchen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_zettelchen.position = Vector2(431, 181)
+	_zettelchen.offset.y = 344.0 - 181.0
+	_zettelchen.z_index = (props.get_node("Background") as Node2D).z_index
+	props.add_child(_zettelchen)
+
+
+func _zettelchen_nehmen() -> void:
+	var mx = C.get_character("Max")
+	if not is_instance_valid(_zettelchen):
+		return
+	if mx is CQFigur and mx.hat_animation("aufheben") and not CQFigur.gesten_aus():
+		mx.schauen_zu(mx.position.x + 100.0)
+		mx.geste("aufheben", false)
+		await Spiel.get_tree().create_timer(mx.bild_zeit("aufheben", 4)).timeout
+	if is_instance_valid(_zettelchen):
+		_zettelchen.queue_free()
+
+
 func _sparschwein_schuetteln() -> void:
 	var mx = C.get_character("Max")
 	if CQFigur.gesten_aus() or not mx is CQFigur or not mx.hat_animation("sparschwein"):
 		return
 	if E.cutscene_skipped or _raum_id() != "kueche_orakel":
 		return
+	# Pixel sitzt sonst genau da, wo gleich die Scherben liegen
+	var kater := C.get_character("Pixel") as CQFigur
+	if kater and kater.visible and absf(kater.position.x - 425.0) < 75.0:
+		kater.laufen_zu(Vector2(505, 336), 110.0)
 	var platz := Vector2(SCHWEIN_MITTE.x - SCHWEIN_HAND.x * absf(mx.scale.x), mx.position.y)
 	if mx.position.distance_to(platz) > 4.0:
 		await mx.laufen_zu(platz, 130.0)
@@ -2351,6 +2393,10 @@ func _sparschwein_schuetteln() -> void:
 	t.tween_property(schwein, "scale:x", -1.0, fall)  # dreht sich im Fallen zu ihm um
 	await t.finished
 	schwein.queue_free()
+	var rest: float = mx.get_node("AnimationPlayer").get_animation("sparschwein").length
+	await Spiel.get_tree().create_timer(rest - mx.bild_zeit("sparschwein", 3)).timeout
+	if _schwein_in_hand and not _schwein_gefallen and _raum_id() == "kueche_orakel":
+		await _schwein_rutscht()
 
 
 func ansehen_kochbuch(obj, _x) -> bool:
@@ -2674,6 +2720,7 @@ func antworten_kalle_0400() -> Variant:
 ## die Leitung gelegt hat; die Oma ist auch beim ersten Simulationsbesuch erreichbar (Lektorat 07.12.).
 func antworten_orakel_oma_0150() -> Variant:
 	if not Zustand.geloest("R4") and not Spiel.zeile_gesagt.is_connected(_sparschwein_faellt):
+		_schwein_gefallen = false
 		Spiel.zeile_gesagt.connect(_sparschwein_faellt)
 	if Zustand.ist("W3_PIXEL_AUF_LEITUNG"):
 		return null

@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 16,
+   "von": 19,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "arme_ausbreiten": {
-   "von": 129,
+   "von": 132,
    "bilder": 7,
    "ms": 150,
    "schleife": false,
@@ -69,7 +69,7 @@
    ]
   },
   "sofa_klopfen": {
-   "von": 22,
+   "von": 25,
    "bilder": 20,
    "ms": 100,
    "schleife": false,
@@ -97,7 +97,7 @@
    ]
   },
   "publikum": {
-   "von": 136,
+   "von": 139,
    "bilder": 4,
    "ms": 120,
    "schleife": false,
@@ -131,7 +131,7 @@
    ]
   },
   "monitorwand": {
-   "von": 140,
+   "von": 143,
    "bilder": 4,
    "ms": 150,
    "schleife": false,
@@ -157,7 +157,7 @@
    ]
   },
   "hinsetzen": {
-   "von": 75,
+   "von": 78,
    "bilder": 16,
    "ms": 110,
    "schleife": false,
@@ -177,7 +177,7 @@
    ]
   },
   "starren": {
-   "von": 42,
+   "von": 45,
    "bilder": 33,
    "ms": 90,
    "schleife": false,
@@ -215,7 +215,7 @@
    ]
   },
   "halb_aufstehen": {
-   "von": 91,
+   "von": 94,
    "bilder": 23,
    "ms": 70,
    "schleife": false,
@@ -257,7 +257,7 @@
    ]
   },
   "gesicht_haende": {
-   "von": 114,
+   "von": 117,
    "bilder": 15,
    "ms": 90,
    "schleife": false,
@@ -289,47 +289,68 @@
   },
   "fernbedienung": {
    "von": 8,
-   "bilder": 2,
+   "bilder": 5,
    "ms": 130,
    "schleife": false,
    "folge": [
     0,
-    0,
-    0,
+    1,
+    2,
+    3,
+    1,
+    4,
+    2,
+    3,
+    3,
+    1,
+    2,
+    4,
+    3,
     1,
     1,
+    2,
+    3,
+    2,
+    4,
+    1,
+    3,
+    2,
     1,
     1,
+    2,
+    3,
+    1,
+    4,
+    2,
+    3,
+    3,
+    1,
+    2,
+    4,
+    3,
     1,
     1,
+    2,
+    3,
+    2,
+    4,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    3,
+    2,
     1,
     1
    ]
   },
   "aufstehen": {
-   "von": 150,
+   "von": 153,
    "bilder": 35,
    "ms": 100,
    "schleife": false,
    "folge": [
-    1,
-    1,
-    5,
-    6,
-    7,
-    8,
-    9,
+    10,
     10,
     11,
+    12,
     12,
     13,
     14,
@@ -356,7 +377,7 @@
    ]
   },
   "sitzen": {
-   "von": 10,
+   "von": 13,
    "bilder": 2,
    "ms": 200,
    "schleife": true,
@@ -365,7 +386,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 12,
+   "von": 15,
    "bilder": 4,
    "ms": 282,
    "schleife": true
@@ -377,7 +398,7 @@
    "schleife": true
   },
   "sitzen_reden": {
-   "von": 144,
+   "von": 147,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -405,7 +426,7 @@
    ]
   },
   "starren_steht": {
-   "von": 185,
+   "von": 188,
    "bilder": 6,
    "ms": 100,
    "schleife": true,

@@ -120,7 +120,7 @@ const ZEILE := {
 	"W4_STUD_NAR_0280": ["ZAP", "gesicht_haende", "mit"],  # sitzt und sagt nichts
 	"W4_STUD_ZAP_0340": ["ZAP", "halb_aufstehen", "mit"],  # steht halb auf
 	"W4_STUD_NAR_0360": ["ZAP", "gesicht_haende", "mit"],  # Aufgeben
-	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],  # hält Max die Goldene hin
+	"W4_STUD_ZAP_0390": ["ZAP", "fernbedienung", "mit"],  # hält sie hin, bis Max sie nimmt (_goldene_nehmen)
 }
 
 const RUHE := {

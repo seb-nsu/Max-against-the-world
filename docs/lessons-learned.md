@@ -1326,3 +1326,5 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Der Klick auf eine Figur geht über `on_click()` und `_klick()`.** Nur dort greifen die Regeln `benutzen_<figur>`. Eine Probe über `_on_click()` direkt zeigt sie nicht und täuscht einen Fehler vor.
 - **Eine zu frühe Geste auf das Satzende legen.** Zeigt jemand auf ein bestimmtes Wort, passt die Art `am_ende` mit Sekunden vor dem Ende besser als ein fester Vorlauf, weil sie auch auf Englisch stimmt.
 - **Übergabe zwischen den Händen braucht ein eigenes Bild.** Tauschen Hammer und Meißel von einem Bild zum nächsten die Hände, sieht man das sofort, auch in kleiner Größe.
+- **Sitzende Figuren nicht umdrehen lassen.** Zappmann sitzt nicht in der Mitte seines Bildes. Dreht er sich zu Max, springt er auf dem Sofa zur Seite. Wer etwas übergeben bekommt, stellt sich deshalb auf die Seite, zu der die Figur schon schaut.
+- **Unbewegliche Requisiten in zwei Teile schneiden.** Der Wurfhebel ist jetzt Gestell und Balken. Der Balken dreht sich um die Achse, und in Ruhe sieht es genau aus wie das alte Bild.

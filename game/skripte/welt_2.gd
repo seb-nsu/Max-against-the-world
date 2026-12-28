@@ -993,6 +993,9 @@ func pixel_sobek(_obj, _x) -> bool:
 	if not Zustand.geloest("R1"):
 		await _sag("W2_NIL_PIX_0390")
 	elif not Zustand.geloest("R2b") and not Zustand.ist("W2_SOBEK_FOLGT"):
+		# Am Anlaufpunkt verdeckt ihn der Fährmann (Runde 9, C149)
+		if C.Pixel is CQFigur and not CQFigur.gesten_aus() and C.Pixel.position.x < 372.0:
+			await C.Pixel.laufen_zu(Vector2(376, C.Pixel.position.y), 110.0)
 		await _sag("W2_INV_PIX_0080")
 		# R5-W2-09 (Sebastian, 03.12.2026): Pixel ruft Sobek, und man sieht ihn aus dem Wasser kriechen.
 		await _sag("W2_INV_PIX_0085")
@@ -2007,9 +2010,8 @@ func _katapult_flug(nr: int) -> void:
 	var start := mx.position
 	var ziel: Vector2 = FLUG_ZIEL[nr - 1]
 	var hoehe: float = FLUG_HOEHE[nr - 1]
-	Klang.geraeusch("hebel")
+	await Wurfhebel.schnellt(mx)
 	mx.geste("katapult", false)
-	await get_tree().create_timer(mx.bild_zeit("katapult", 2)).timeout  # erst nach dem Absprungbild fliegt er
 	var t := mx.create_tween()
 	(
 		t
