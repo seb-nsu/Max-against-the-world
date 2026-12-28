@@ -778,7 +778,7 @@ func gesten_loesen() -> void:
 	if not is_instance_valid(R.current):
 		return
 	for c in R.current.get_characters():
-		if c is CQFigur and c.geste_gehalten:
+		if c is CQFigur and c.geste_gehalten and not c.geste_ueber_szene:
 			c.geste_ende()
 
 

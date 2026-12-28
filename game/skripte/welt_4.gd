@@ -954,6 +954,10 @@ func _bildvarianten(rid: String) -> void:
 		_loewe_auf_felsen()
 	if rid == "savanne":
 		_erzaehler_heft(not _hat("drehbuch"))
+		# Der Text des Geiers steht unter ihm am Stamm, sonst verdeckt er Kopf und Hände (Runde 9, B64)
+		var geier := C.get_character("Geier")
+		if is_instance_valid(geier):
+			geier.dialog_pos_offset = Vector2(0, 110) / geier.scale.abs()
 	_variante("Gepard", "gepard_liegt" if Zustand.ist("W4_GEPARD_LIEGT") or _g("R4b") else "")
 	# Käsemann: Max mit Käsemaske und Umhang (tools/grafik_w4/kaesemann.py), nur im Comic-Kanal ab R10,
 	# bis er ihn zum ersten Mal verlässt (W4_KAESEMANN_ABGELEGT in _sender_wechseln)
@@ -1786,8 +1790,10 @@ func pixel_balken(_obj, _x) -> bool:
 	Spiel.minispiel_schliessen()
 	if ergebnis != "fertig":
 		return true
-	# Die Balken im Raum stehen sofort so, wie Pixel sie sortiert hat (hintergrund_nach im Layout)
+	# Die Balken im Raum stehen sofort so, wie Pixel sie sortiert hat (hintergrund_nach im Layout), sie hängen
+	# aber noch verschieden tief. Zum Satz „Die Balken rasten ein“ schnappen sie hoch (Runde 9, C137).
 	Zustand.setze("W4_BALKEN_SORTIERT")
+	_balken_lose()
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
@@ -2301,6 +2307,7 @@ func benutzen_drehbuch(obj, _x) -> bool:
 
 ## Zu „Die Katze nähert sich dem Skript“ schleicht Pixel los und nimmt das Heft ins Maul; ab da liegt es nicht
 ## mehr beim Erzähler. Der sucht es erst am Ende seines Satzes („Der Erzähler ist … Moment.“, gesten_welt_4.gd).
+const HEFT_BILD := "res://grafik/props/drehbuch_heft.png"
 const HEFT_IM_MAUL := 1.4  # Sekunden bis zu dem Bild, in dem er zubeißt
 
 
@@ -2309,10 +2316,37 @@ func _drehbuch_stibitzen(obj) -> void:
 	if CQFigur.gesten_aus() or not p is CQFigur or not p.is_inside_tree():
 		return
 	p.geste("drehbuch_stibitzen", false, CQFigur.GESTE_HALTEN)
-	await p.get_tree().create_timer(HEFT_IM_MAUL).timeout
+	await p.get_tree().create_timer(HEFT_IM_MAUL - 0.6).timeout
 	if is_instance_valid(obj) and obj is PopochiuProp:
 		obj.hide()
+	var heft := _heft_rutscht(p)
 	_erzaehler_heft(false)
+	await p.get_tree().create_timer(0.6).timeout
+	if is_instance_valid(heft):
+		heft.queue_free()
+
+
+## Das Heft rutscht dem Erzähler unter dem Arm heraus und landet flach vor Pixels Nase (Runde 9, C134)
+func _heft_rutscht(p: CQFigur) -> Sprite2D:
+	var e := C.get_character("Erzaehler") as CQFigur
+	if e == null or not e.is_inside_tree():
+		return null
+	var heft := Sprite2D.new()
+	heft.texture = load(HEFT_BILD)
+	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.scale = e.scale.abs()
+	heft.z_index = 1
+	heft.position = e.position + Vector2(1.0, -62.0) * e.scale.abs()
+	R.current.add_child(heft)
+	var links := (p.get_node("Sprite2D") as Sprite2D).flip_h
+	var ziel := p.position + Vector2(-44.0 if links else 44.0, -5.0) * p.scale.abs()
+	var t := heft.create_tween().set_parallel()
+	t.tween_property(heft, "position:x", ziel.x, 0.38)
+	t.tween_property(heft, "position:y", ziel.y, 0.38).set_ease(Tween.EASE_IN).set_trans(
+		Tween.TRANS_QUAD
+	)
+	t.tween_property(heft, "scale", heft.scale * Vector2(0.9, 0.4), 0.12).set_delay(0.26)
+	return heft
 
 
 ## Er legt das Heft vor sich ab und liest daraus vor.
@@ -2322,8 +2356,9 @@ func _drehbuch_ablegen() -> void:
 		return
 	p.geste_ende()
 	var heft := Sprite2D.new()
-	heft.texture = load("res://grafik/props/drehbuch.png")
+	heft.texture = load(HEFT_BILD)
 	heft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	heft.scale = p.scale.abs() * Vector2(0.9, 0.4)
 	heft.position = (
 		(p.position + Vector2(-42.0 if (p.get_node("Sprite2D") as Sprite2D).flip_h else 42.0, -6.0))
 		. round()
@@ -2342,6 +2377,12 @@ func _erzaehler_heft(da: bool) -> void:
 	if e is CQFigur and e.hat_animation("stand_ohne_heft"):
 		e.idle_animation = "idle" if da else "stand_ohne_heft"
 		e.talk_animation = "talk" if da else "talk_ohne_heft"
+
+
+func _erzaehler_heft_gleich() -> void:
+	if not CQFigur.gesten_aus():
+		await Spiel.get_tree().create_timer(0.8).timeout
+		_erzaehler_heft(true)
 
 
 func pixel_drehbuch(obj, x) -> bool:
@@ -2685,10 +2726,16 @@ func _zombies_schieben() -> void:
 	if not m is CQFigur or not m.is_inside_tree() or CQFigur.gesten_aus():
 		return
 	var ap: AnimationPlayer = m.get_node("AnimationPlayer")
+	var kopien := R.current.get_node_or_null("Props/Kopien_Zombie") as CQFigurKopien
+	var platz := Vector2.ZERO
+	if kopien and kopien.bild(SCHIEBER):
+		platz = kopien.knoten()[SCHIEBER].position
+		await _schieber_geht(kopien, m.position + SCHIEBER_ABSTAND, true)
 	for i in SCHUEBE:
 		if m.position.x + SCHUB.x < 40.0:
 			break
 		ap.play_backwards("walk")
+		_schieber_schiebt(kopien, m.position + SCHIEBER_ABSTAND + SCHUB)
 		var t: Tween = m.create_tween()
 		# hinstellen() statt position: Popochiu setzt eine bloße position beim nächsten Bild zurück
 		t.tween_method(
@@ -2700,6 +2747,57 @@ func _zombies_schieben() -> void:
 		await t.finished
 		m._zur_ruhe()
 		await m.get_tree().create_timer(0.16).timeout
+	if platz != Vector2.ZERO:
+		_schieber_zurueck(kopien, platz)  # nicht abwarten: Er reiht sich ein, während Max redet
+
+
+## Der vordere Zombie tritt aus der Reihe, legt Max die Hand auf und geht bei jedem Schub mit (Runde 9, B69).
+const SCHIEBER := 4  # Nummer der Kopie (ZOMBIE_KOPIEN), vorn in der Mitte
+const SCHIEBER_ABSTAND := Vector2(57, -4)
+const SCHIEBER_MITTE := 42.0  # so weit links von der Bildmitte steht er in den Bildern von „aufstehen“
+
+
+func _schieber_geht(kopien: CQFigurKopien, ziel: Vector2, links: bool) -> void:
+	kopien.ausgenommen = SCHIEBER
+	var k := kopien.knoten()[SCHIEBER]
+	var b := kopien.bild(SCHIEBER)
+	b.flip_h = links
+	var ruhe := (kopien.figur.get_node("Sprite2D") as Sprite2D).offset
+	b.offset = ruhe + Vector2(-SCHIEBER_MITTE if links else SCHIEBER_MITTE, 0)
+	var raum := R.current as CQRaum
+	var von := k.position
+	var dauer := von.distance_to(ziel) / 95.0
+	var t := k.create_tween()
+	t.tween_method(
+		func(w: float) -> void:
+			if not is_instance_valid(k) or not is_instance_valid(b):
+				return
+			k.position = von.lerp(ziel, w).round()
+			k.scale = Vector2.ONE * raum.skala_bei(k.position.y)
+			b.frame = kopien.figur.sheet_bild("aufstehen", 20 + int(w * dauer / 0.12) % 8),
+		0.0,
+		1.0,
+		dauer
+	)
+	await t.finished
+
+
+func _schieber_schiebt(kopien: CQFigurKopien, ziel: Vector2) -> void:
+	if not is_instance_valid(kopien) or kopien.ausgenommen != SCHIEBER:
+		return
+	var k := kopien.knoten()[SCHIEBER]
+	kopien.bild(SCHIEBER).frame = kopien.figur.sheet_bild("aufstehen", 19)
+	k.create_tween().tween_property(k, "position", ziel.round(), SCHUB_DAUER)
+
+
+func _schieber_zurueck(kopien: CQFigurKopien, platz: Vector2) -> void:
+	await Spiel.get_tree().create_timer(0.35).timeout
+	if not is_instance_valid(kopien):
+		return
+	await _schieber_geht(kopien, platz, false)
+	if is_instance_valid(kopien):
+		kopien.bild(SCHIEBER).offset = (kopien.figur.get_node("Sprite2D") as Sprite2D).offset
+		kopien.ausgenommen = -1
 
 
 func _tanzflaeche() -> bool:
@@ -3658,6 +3756,51 @@ func _testbild_glitzern_warten() -> void:
 			return
 
 
+const BALKEN_X := [109, 171, 233, 295, 356, 416, 478]
+const BALKEN_BREIT := 54
+const BALKEN_UNTEN := 250
+const BALKEN_TIEFER := [9, 4, 12, 6, 10, 3, 8]
+
+
+func _balken_lose() -> void:
+	if Spiel.testmodus or CQFigur.gesten_aus() or not is_instance_valid(R.current):
+		return
+	var props := R.current.get_node_or_null("Props")
+	if props == null:
+		return
+	var halter := Node2D.new()
+	var bild: Texture2D = load("res://grafik/hintergruende/w4_bg_testbild_geordnet_v01.png")
+	for i in BALKEN_X.size():
+		var b := Sprite2D.new()
+		b.centered = false
+		b.texture = bild
+		b.region_enabled = true
+		b.region_rect = Rect2(BALKEN_X[i], 0, BALKEN_BREIT, BALKEN_UNTEN)
+		b.position = Vector2(BALKEN_X[i], BALKEN_TIEFER[i])
+		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		halter.add_child(b)
+	props.add_child(halter)
+	props.move_child(halter, 0)
+	halter.modulate.a = 0.0
+	halter.create_tween().tween_property(halter, "modulate:a", 1.0, 0.5)  # wie der neue Hintergrund
+	while not E.cutscene_skipped:
+		var zeile: String = await Spiel.zeile_gesagt
+		if not is_instance_valid(halter):
+			return
+		if zeile != "W4_TEST_PIX_0310":
+			break
+	if not is_instance_valid(halter):
+		return
+	var t := halter.create_tween()
+	for b: Node2D in halter.get_children():
+		t.tween_property(b, "position:y", 0.0, 0.13).set_trans(Tween.TRANS_BACK).set_ease(
+			Tween.EASE_OUT
+		)
+	await t.finished
+	if is_instance_valid(halter):
+		halter.queue_free()
+
+
 func _testbild_glitzern() -> void:
 	var raum := R.current
 	if not is_instance_valid(raum) or not raum.has_node("Props") or CQFigur.gesten_aus():
@@ -3966,6 +4109,7 @@ func ansehen_inventar_drehbuch(_obj, _x) -> bool:
 func gegenstand_erzaehler(_obj, iid) -> bool:
 	if iid != "drehbuch":
 		return false
+	_erzaehler_heft_gleich()  # nicht abwarten: Er hebt es zu seinem Satz auf und hat es danach unter dem Arm
 	await _sag("W4_VERH_ERZ_0240")
 	await _abgeben("drehbuch")
 	_erzaehler_heft(true)

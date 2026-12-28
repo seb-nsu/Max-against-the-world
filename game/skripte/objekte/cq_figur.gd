@@ -796,10 +796,17 @@ func _gegenstand_benutzt(item: PopochiuInventoryItem) -> void:
 func _on_click() -> void:
 	if C.player == self:
 		return
+	# Figuren ohne Gespräch haben eigene Benutzen-Zeilen (Weinender Mann, Straßenmusiker, Piepsi; Runde 9, B60)
+	var gespraech := not Bauplan.dialog(script_name).is_empty()
+	if (
+		not gespraech
+		and await Spiel.benutzen(bauplan().get("benutzen", []), "Figur/" + script_name)
+	):
+		return
 	if bauplan().get("tier", false):
 		await Spiel.wechsel_regel("max_tier")
 		return
-	if not Bauplan.dialog(script_name).is_empty():
+	if gespraech:
 		await reden()
 		return
 	await Spiel.ersatz()
@@ -889,6 +896,8 @@ const GESTE_HALTEN := "<halten>"
 var geste_laeuft := false
 ## Auf dem letzten Bild gehalten (GESTE_HALTEN); Spiel.szene() löst das am Ende der Szene
 var geste_gehalten := false
+## Ausnahme davon: gehalten bis zur Blende nach der Szene (Morphäus mit Pixel im Arm)
+var geste_ueber_szene := false
 var _geste_nr := 0
 var _geste_unterbrechbar := false
 var _rede_ersatz := ""

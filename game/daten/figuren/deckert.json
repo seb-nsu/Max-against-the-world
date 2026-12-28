@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 25,
+   "von": 27,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -52,7 +52,7 @@
    "schritt_px": 64
   },
   "notieren": {
-   "von": 31,
+   "von": 33,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -87,7 +87,7 @@
   },
   "rede_geste": {
    "von": 14,
-   "bilder": 5,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -95,7 +95,8 @@
     0,
     0,
     1,
-    1,
+    5,
+    6,
     3,
     3,
     4,
@@ -114,8 +115,8 @@
     3,
     4,
     4,
-    3,
-    1,
+    6,
+    5,
     1,
     0,
     0,
@@ -124,7 +125,7 @@
    ]
   },
   "regen_zaehlen": {
-   "von": 19,
+   "von": 21,
    "bilder": 4,
    "ms": 160,
    "schleife": true,
@@ -158,13 +159,13 @@
    ]
   },
   "seitschritt": {
-   "von": 41,
+   "von": 43,
    "bilder": 12,
    "ms": 140,
    "schleife": false
   },
   "stempeln": {
-   "von": 53,
+   "von": 55,
    "bilder": 17,
    "ms": 90,
    "schleife": false,
@@ -212,7 +213,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 23,
+   "von": 25,
    "bilder": 2,
    "ms": 320,
    "schleife": true

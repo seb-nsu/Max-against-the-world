@@ -555,6 +555,7 @@ weitere_schalter:
   - W3_TABELLE_BEKANNT         # Spieler weiß von Kalles verlorener Morse-Tabelle (Terminal 0100 oder Kalle 0410); Pfote R13 Stufe 1 (R5-W3-10)
   - W3_TELEFONBUCH_GELESEN    # Max hat die Konner-Seite im Telefonbuch gesehen (0070); Benutzen zeigt sie sonst vorher (R5-W3-23)
   - W3_KAM3_HUHN               # Bernd davongeschwebt, Huhn liegt am Boden von Kammer 3 (R5-AN-71)
+  - W3_MORPHAEUS_GASSE         # Morphäus hat Max in der Apothekengasse einmal mit seiner eigenen Zeile begrüßt (Runde 9, B60)
   - W3_KAM3_TUER               # Tür von Kammer 3 offen (R5-AN-71)
   - W3_LASER_MATT              # Laser in Kammer 2 matt (R5-AN-71)
   - W3_KAFFEE                  # Tasse gekippt, Kaffee am Boden (ab PIEP_NAR_0030, R5-W3-24; Hintergrund wie nach R13)

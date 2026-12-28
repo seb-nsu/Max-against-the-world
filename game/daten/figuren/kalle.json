@@ -46,7 +46,7 @@
   },
   "entsetzt": {
    "von": 8,
-   "bilder": 21,
+   "bilder": 22,
    "ms": 80,
    "schleife": false,
    "folge": [
@@ -86,8 +86,8 @@
     18,
     14,
     4,
-    3,
-    3,
+    21,
+    21,
     2,
     1,
     1,
@@ -99,7 +99,7 @@
    ]
   },
   "fluestern": {
-   "von": 29,
+   "von": 30,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -132,7 +132,7 @@
    ]
   },
   "jubel": {
-   "von": 39,
+   "von": 40,
    "bilder": 13,
    "ms": 90,
    "schleife": false,
@@ -176,7 +176,7 @@
    ]
   },
   "lachen": {
-   "von": 52,
+   "von": 53,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -205,7 +205,7 @@
    ]
   },
   "tabelle": {
-   "von": 60,
+   "von": 61,
    "bilder": 18,
    "ms": 90,
    "schleife": false,
@@ -266,7 +266,7 @@
    ]
   },
   "tippen": {
-   "von": 78,
+   "von": 79,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -319,7 +319,7 @@
    ]
   },
   "zeigen": {
-   "von": 88,
+   "von": 89,
    "bilder": 8,
    "ms": 90,
    "schleife": false,
@@ -363,19 +363,19 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 96,
+   "von": 97,
    "bilder": 2,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 98,
+   "von": 99,
    "bilder": 4,
    "ms": 140,
    "schleife": true
   },
   "kabel": {
-   "von": 102,
+   "von": 103,
    "bilder": 11,
    "ms": 110,
    "schleife": false,

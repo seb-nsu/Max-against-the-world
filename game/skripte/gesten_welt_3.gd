@@ -50,7 +50,7 @@ const ZEILE := {
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
-	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],  # alle heben ein Bein mit Hausschuh
+	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "am_ende", 1.9],  # zu „Hausschuhen“ heben alle ein Bein
 	"W3_TURM_MAX_0380": ["MAX", "hochhalten_sprechen", "mit"],  # hebt die Tasse
 	"W3_TURM_SCH_0430": ["SCH", "brille_ab", "vor"],
 	"W3_TURM_SCH_0450": ["SCH", "akte", "mit"],  # hält Max die Akte hin

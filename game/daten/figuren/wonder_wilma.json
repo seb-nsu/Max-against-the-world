@@ -11,7 +11,7 @@
    "schleife": true
   },
   "talk": {
-   "von": 17,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -39,7 +39,7 @@
    ]
   },
   "seil_werfen": {
-   "von": 33,
+   "von": 28,
    "bilder": 33,
    "ms": 80,
    "schleife": false,
@@ -86,7 +86,7 @@
    ]
   },
   "zeigen": {
-   "von": 66,
+   "von": 61,
    "bilder": 6,
    "ms": 150,
    "schleife": false,
@@ -108,7 +108,7 @@
    ]
   },
   "joggen": {
-   "von": 23,
+   "von": 18,
    "bilder": 10,
    "ms": 80,
    "schleife": false,
@@ -139,7 +139,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 13,
+   "von": 8,
    "bilder": 4,
    "ms": 368,
    "schleife": true
@@ -151,7 +151,7 @@
    "schleife": true
   },
   "seil_schwingen": {
-   "von": 33,
+   "von": 28,
    "bilder": 33,
    "ms": 90,
    "schleife": false,

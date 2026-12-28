@@ -1636,6 +1636,10 @@ func benutzen_inventar_blaue_pastille(_obj, _x) -> bool:
 func benutzen_inventar_rote_pastille(_obj, _x) -> bool:
 	# R5-AN-64: Morphäus geht zu Pixel, fängt ihn dort (kater_halten, endet mit dem Kater im Arm) und
 	# hält ihn bis zur Blende.
+	# Er hält ihn auch nach dem letzten Satz, bis das Bild schwarz ist (Runde 9, B67)
+	var mor := C.get_character("Morphaeus") as CQFigur
+	if is_instance_valid(mor):
+		mor.geste_ueber_szene = true
 	await _szene(
 		[
 			"W3_APO_MAX_0580",
@@ -1652,6 +1656,8 @@ func benutzen_inventar_rote_pastille(_obj, _x) -> bool:
 	await _abgeben("blaue_pastille")
 	Zustand.loese("R3b")
 	await _einschlafen("stadtstrasse")
+	if is_instance_valid(mor):
+		mor.geste_ueber_szene = false
 	_pixel_wieder_frei()
 	return true
 
@@ -3059,11 +3065,26 @@ func benutzen_schmidt(_obj, _x) -> bool:
 
 
 ## Die Tür vor dem Büroturm: zu, solange Schmidt redet; danach redet sie.
+## In Kammer 3 hängt ihre Zeile davon ab, was schon getauscht ist („vor den Tauschen“, „nach beiden Tauschen“).
 func benutzen_tuer(_obj, _x) -> bool:
+	if _raum_id() == "testkammer_3":
+		var fertig: Array = _tausch.get("geloest", [])
+		if Zustand.geloest("R9d"):
+			await _sag("W3_KAM3_TUR_0170")
+		else:
+			await _sag("W3_KAM3_MAX_0055" if "tuer" in fertig else "W3_KAM3_MAX_0060")
+		return true
 	if _raum_id() != "stadtstrasse":
 		return false
 	await _sag("W3_TUER_TUR_0240" if Zustand.geloest("R5") else "W3_TUER_MAX_0140")
 	return true
+
+
+## In der Apothekengasse begrüßt er Max einmal mit seiner eigenen Zeile, dann öffnet sich das Gespräch (B60).
+func benutzen_morphaeus(_obj, _x) -> bool:
+	if _raum_id() == "apothekengasse" and _einmal("W3_MORPHAEUS_GASSE"):
+		await _sag("W3_APO_MOR_0300")
+	return false
 
 
 func benutzen_rebell(_obj, _x) -> bool:

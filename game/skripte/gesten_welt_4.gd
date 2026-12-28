@@ -59,6 +59,7 @@ const ZEILE := {
 	"W4_SAV_ERZ_0460": ["ERZ", "fluestern", "statt_talk"],
 	"W4_VERH_KOM_0020": ["KOM", "notieren", "mit"],  # ins Notizbuch
 	"W4_VERH_ERZ_0210": ["ERZ", "drehbuch_suchen", "am_ende", 3.0],  # „… Moment.“ Er greift ins Leere
+	"W4_VERH_PIX_0220": ["PIX", "drehbuch_lesen", "statt_talk"],  # liest „Seite 14“ aus dem Heft vor
 	"W4_VERH_ERZ_0240": ["ERZ", "drehbuch_zurueck", "mit"],
 	"W4_VERH_KOM_0390": ["KOM", "notizbuch_zu", "vor"],  # klappt das Notizbuch zu
 	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
@@ -96,7 +97,7 @@ const ZEILE := {
 	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],
 	"W4_KAPI_SIE_0240": ["SIE", "zurueckschweben", "mit"],  # schwebt einen Meter zurück
 	"W4_KAPI_WIL_0410": ["WIL", "seil_werfen", "vor"],
-	"W4_FABR_WIL_0300": ["WIL", "zeigen", "mit"],  # zeigt auf die Sprechblase über Max
+	"W4_FABR_WIL_0300": ["WIL", "zeigen", "am_ende", 2.3],  # zeigt auf die Sprechblase über Max
 	"W4_FABR_SIE_0320": ["SIE", "salutieren", "mit"],  # salutiert, gähnt
 	"W4_WERB_SIE_0340": ["SIE", "gaehnen", "mit"],
 	"W4_WERB_WER_0010": ["WER", "megafon", "mit"],

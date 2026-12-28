@@ -1319,3 +1319,10 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Ursache und Wirkung zusammen zeigen.** Pixels Pfotenhieb und die fallende Tasse lagen zwei Sätze auseinander. Beides gehört in dieselbe Funktion.
 - **Kleidung zwischen Bewegungen vergleichen.** Max flog barfuß vom Hebel, saß darauf aber mit Schuhen. Das sieht man nur in der Aufnahme im Raum, nicht im Blatt.
 - **Auszüge statt Budget erhöhen.** `welt_2.gd` war über 3.500 Zeilen; alles, was fliegt, liegt jetzt in `objekte/cq_w2_fluege.gd`.
+
+### Dritter Teil: 58 Funde von Astra
+
+- **Ein Bild aus einer Menge lösen statt eine neue Figur zu bauen.** Der Zombie, der Max schiebt, ist eine der sechs Kopien (`CQFigurKopien.ausgenommen`). Er verlässt seinen Platz, und der Tanz der anderen läuft weiter.
+- **Der Klick auf eine Figur geht über `on_click()` und `_klick()`.** Nur dort greifen die Regeln `benutzen_<figur>`. Eine Probe über `_on_click()` direkt zeigt sie nicht und täuscht einen Fehler vor.
+- **Eine zu frühe Geste auf das Satzende legen.** Zeigt jemand auf ein bestimmtes Wort, passt die Art `am_ende` mit Sekunden vor dem Ende besser als ein fester Vorlauf, weil sie auch auf Englisch stimmt.
+- **Übergabe zwischen den Händen braucht ein eigenes Bild.** Tauschen Hammer und Meißel von einem Bild zum nächsten die Hände, sieht man das sofort, auch in kleiner Größe.

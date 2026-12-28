@@ -17,6 +17,8 @@ var figur: CQFigur = null
 var _kopien: Array[Sprite2D] = []
 var _plaetze: Array = []
 var _folgt: Array = []
+## Diese Kopie macht gerade etwas Eigenes (Zombie, der Max schiebt) und folgt der Figur so lange nicht
+var ausgenommen := -1
 
 
 static func setzen(raum: CQRaum, fig: CQFigur, plaetze: Array, folgt: Array = []) -> CQFigurKopien:
@@ -76,6 +78,11 @@ func knoten() -> Array[Node2D]:
 	return liste
 
 
+## Das Bild einer Kopie (für Bewegungen, die nur sie macht, siehe ausgenommen).
+func bild(nr: int) -> Sprite2D:
+	return _kopien[nr] if nr >= 0 and nr < _kopien.size() else null
+
+
 func _process(_delta: float) -> void:
 	_folgen()
 
@@ -102,7 +109,7 @@ func _folgen() -> void:
 		ruhe_bild = int(Time.get_ticks_msec() / 1000.0 / takt)
 	for i in _kopien.size():
 		var b := _kopien[i]
-		if not is_instance_valid(b):
+		if not is_instance_valid(b) or i == ausgenommen:
 			continue
 		var p: Dictionary = _plaetze[i]
 		var knoten := b.get_meta("knoten") as Node2D

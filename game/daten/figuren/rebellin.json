@@ -46,7 +46,7 @@
   },
   "essen": {
    "von": 14,
-   "bilder": 21,
+   "bilder": 22,
    "ms": 105,
    "schleife": true,
    "folge": [
@@ -62,6 +62,7 @@
     9,
     10,
     11,
+    21,
     12,
     13,
     14,
@@ -88,7 +89,7 @@
    ]
   },
   "karton": {
-   "von": 35,
+   "von": 36,
    "bilder": 7,
    "ms": 110,
    "schleife": false,

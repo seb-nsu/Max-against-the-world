@@ -68,7 +68,7 @@ nil_delta:
   vordergrund:
     faehre: {bild: res://grafik/props/krokodil_faehre.png, pos: [75, 222], skala: 0.85, schatten: false}   # Krokodil-Fähre im Wasser hinter dem Steg (Seile abgeschnitten, sonst über der Tafel)
     bauplan: {bild: res://grafik/props/bauplan_pyramide.png, pos: [980, 247], schatten: false}
-    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 264}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
+    steinblock: {bild: res://grafik/props/steinblock_steinmetz.png, rect: [684, 162, 58, 104], baseline: 270}   # Stein, an dem der Steinmetz meißelt (Review 21.11., R5-W2-03)
   alias:
     papyrus_aus_dem_schilf: papyrusblatt
     weizenfeld: weizenfeld_mit_handabdruck
@@ -97,7 +97,7 @@ thronsaal_ramses:
     # Zweiter, gelber Fächerwedler links neben Ramses (Sebastian 3.12., R5-AN-14): Kulisse ohne Text, der blaue
     # bleibt rechts. Fächelt Ramses zu (Prüffund 1014, 12.12.): faecheln des blauen Wedlers, Kopftuch gelb
     # (tools/nacharbeit/prueffunde_animation.py nr_1014), Fußpunkt wie zuvor
-    - {art: bild, bild: res://grafik/ambiente/faecherwedler_gelb_faecheln.png, bilder: 8, fps: 9, pos: [842, 284], skala: 0.87, figur: true}
+    - {art: bild, bild: res://grafik/ambiente/faecherwedler_gelb_faecheln.png, bilder: 8, fps: 9, pos: [817, 284], skala: 0.87, figur: true}
   hintergrund: res://grafik/hintergruende/w2_bg_thronsaal_ramses_v01.png
   tiefe: 0.85
   laufbereich: [[8, 292], [1272, 292], [1272, 356], [8, 356]]
