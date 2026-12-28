@@ -154,21 +154,21 @@
   },
   "einnicken": {
    "von": 64,
-   "bilder": 3,
+   "bilder": 4,
    "ms": 140,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
-    0,
-    2,
+    3,
+    3,
     2,
     2
    ]
   },
   "kurz_wach": {
-   "von": 67,
+   "von": 68,
    "bilder": 10,
    "ms": 120,
    "schleife": false,

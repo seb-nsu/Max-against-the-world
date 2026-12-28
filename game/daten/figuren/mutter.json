@@ -180,6 +180,27 @@
    "bilder": 4,
    "ms": 137,
    "schleife": true
+  },
+  "zettel_nehmen": {
+   "von": 12,
+   "bilder": 5,
+   "ms": 130,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
   }
  }
 }

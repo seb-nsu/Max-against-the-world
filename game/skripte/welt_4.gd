@@ -1232,7 +1232,80 @@ func nach_uebergang_spukhaus_halle(_raum, _x) -> bool:
 
 
 func nach_uebergang_kapitolis(_raum, _x) -> bool:
-	return await _erstes_betreten("kapitolis")
+	if "kapitolis" in _liste("W4_BETRETEN"):
+		return false
+	_amboss_holen()
+	var fertig := await _erstes_betreten("kapitolis")
+	_amboss_da()  # falls übersprungen
+	return fertig
+
+
+## Der Amboss liegt erst in seinem Krater, wenn er vom Himmel gefallen ist (Runde 9, B55: Vorher steckte er schon
+## beim Betreten im Boden, und zum Satz fiel ein zweiter, kleinerer).
+const AMBOSS_FLUG := preload("res://grafik/props/amboss_faellt.png")
+const AMBOSS_FALL := 0.38
+
+
+func _amboss_holen() -> void:
+	var prop := R.current.get_prop("Amboss") if is_instance_valid(R.current) else null
+	if CQFigur.gesten_aus() or not is_instance_valid(prop):
+		return
+	prop.visible = false
+	Spiel.zeile_gesagt.connect(_amboss_faellt)
+
+
+func _amboss_da() -> void:
+	if Spiel.zeile_gesagt.is_connected(_amboss_faellt):
+		Spiel.zeile_gesagt.disconnect(_amboss_faellt)
+	var prop := R.current.get_prop("Amboss") if is_instance_valid(R.current) else null
+	if is_instance_valid(prop):
+		prop.visible = true
+
+
+func _amboss_faellt(zeile: String) -> void:
+	if zeile != "W4_KAPI_NAR_0050":
+		return
+	Spiel.zeile_gesagt.disconnect(_amboss_faellt)
+	var pix := C.get_character("Pixel") as CQFigur
+	var prop := R.current.get_prop("Amboss")
+	if pix == null or not pix.is_inside_tree() or not is_instance_valid(prop):
+		_amboss_da()
+		return
+	var raum := R.current
+	var sp := Sprite2D.new()
+	sp.texture = AMBOSS_FLUG
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 60
+	var kopf := pix.position + Vector2(0, -58)
+	sp.position = Vector2(kopf.x, -50.0)
+	raum.add_child(sp)
+	var t := sp.create_tween()
+	t.tween_property(sp, "position", kopf, AMBOSS_FALL).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_IN
+	)
+	await t.finished
+	if not is_instance_valid(raum) or raum != R.current:
+		return
+	CQEffekte.wackeln(2.0, 0.4)
+	pix.strecken(Vector2(1.35, 0.45), 0.5)
+	pix.geste("benommen", false)
+	Spiel.effekt_einmal("w4_sternchen", 16, pix.position + Vector2(-4, -78), 6.0)
+	# Er prallt ab und schlägt daneben seinen Krater
+	var von := sp.position
+	var nach := prop.position
+	var ab := sp.create_tween()
+	ab.tween_method(
+		func(k: float): sp.position = von.lerp(nach, k) + Vector2(0, -56.0 * 4.0 * k * (1.0 - k)),
+		0.0,
+		1.0,
+		0.5
+	)
+	await ab.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
+	if is_instance_valid(raum) and raum == R.current:
+		prop.visible = true
+		CQEffekte.wackeln(1.5, 0.3)
 
 
 func nach_uebergang_fondue_fabrik(_raum, _x) -> bool:
@@ -1718,7 +1791,7 @@ func pixel_balken(_obj, _x) -> bool:
 	await _szene(
 		[
 			"W4_TEST_PIX_0310",
-			_testbild_glitzern,
+			_testbild_glitzern_gleich,
 			"W4_TEST_NAR_0320",
 			"W4_TEST_FLI_0330",
 			"W4_TEST_MAX_0340",
@@ -3018,10 +3091,43 @@ func benutzen_inventar_sonnenbrille(_obj, _x) -> bool:
 
 #region R10 Käsemann ###############################################################################
 func option_fledermann_0340() -> bool:
+	await _laken_fliegt()
 	Zustand.setze("W4_LAKEN_GEWORFEN")
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
 	return false
+
+
+## Der Fledermann lässt das Laken dorthin segeln, wo es danach liegt (Runde 9, B20: Vorher hing es in der Luft und
+## war dann weg).
+const LAKEN_FLUG := preload("res://grafik/props/laken_fliegt.png")
+
+
+func _laken_fliegt() -> void:
+	var fle := C.get_character("Fledermann") as CQFigur
+	var prop := R.current.get_prop("Bettlaken") if is_instance_valid(R.current) else null
+	if CQFigur.gesten_aus() or fle == null or not fle.is_inside_tree() or prop == null:
+		return
+	fle.geste("laken_werfen", false)
+	await fle.get_tree().create_timer(fle.bild_zeit("laken_werfen", 2)).timeout
+	var sp := Sprite2D.new()
+	sp.texture = LAKEN_FLUG
+	sp.hframes = 2
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.z_index = 60
+	R.current.add_child(sp)
+	var bild := fle.get_node("Sprite2D") as Sprite2D
+	var von := fle.position + Vector2(48.0 if bild.flip_h else -48.0, -30.0)
+	var nach := prop.position + Vector2(0, -10)
+	var segeln := func(k: float) -> void:
+		sp.position = von.lerp(nach, k) + Vector2(sin(k * TAU * 1.25) * 26.0 * (1.0 - k), 0.0)
+		sp.rotation = sin(k * TAU * 1.25 + 0.6) * 0.3 * (1.0 - k)
+		sp.frame = int(k * 8.0) % 2
+	segeln.call(0.0)
+	var t := sp.create_tween()
+	t.tween_method(segeln, 0.0, 1.0, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await t.finished
+	sp.queue_free()
 
 
 func kombi_bettlaken_pixel() -> bool:
@@ -3537,6 +3643,21 @@ func _angebot() -> void:
 
 ## R6-FA-17: „Die Balken rasten ein.“ Eine Sekunde lang glitzert das ganze Bild (Lichtpunkte wie
 ## der Effekt „glitzern“, nur bildfüllend und dichter). Läuft neben dem Satz her.
+## Das Glitzerlicht kommt erst mit seinem Satz („Glitzerlicht fällt durchs Bild“), der zweiten Blase (Runde 9, C61)
+func _testbild_glitzern_gleich() -> void:
+	_testbild_glitzern_warten()  # nicht abwarten, die Szene läuft weiter
+
+
+func _testbild_glitzern_warten() -> void:
+	while not Spiel.testmodus and not E.cutscene_skipped:
+		var zeile: String = await Spiel.zeile_gesagt
+		if zeile == "W4_TEST_NAR_0320_2":
+			_testbild_glitzern()
+			return
+		if not zeile.begins_with("W4_TEST_NAR_0320"):
+			return
+
+
 func _testbild_glitzern() -> void:
 	var raum := R.current
 	if not is_instance_valid(raum) or not raum.has_node("Props") or CQFigur.gesten_aus():

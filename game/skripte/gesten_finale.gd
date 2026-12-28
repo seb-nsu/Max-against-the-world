@@ -7,7 +7,7 @@ extends RefCounted
 const ZEILE := {
 	# Heimkehr und Maschine (Abschnitt 4)
 	"FI_DACH_OPA_0070": ["MAX", "goldene_fernbedienung", "mit"],  # Max hält die goldene Fernbedienung
-	"FI_DACH_NAR_0110": ["OPA", "batterie_einlegen", "mit"],  # schiebt die Zelle in die Fernbedienung
+	"FI_DACH_NAR_0110_2": ["OPA", "batterie_einlegen", "mit"],  # schiebt die Zelle in die Fernbedienung
 	"FI_DACH_OPA_0120": ["OPA", "zuendkapsel_hoch", "mit"],  # hält sie hoch wie ein Schwert
 	"FI_DACH_NAR_0190": ["OPA", "fernbedienung_zielen", "mit"],  # richtet die Zündkapsel auf den Empfänger
 	# Zeldina kommt (Abschnitt 6; Blatt zeldina_finale)
@@ -39,10 +39,9 @@ const ZEILE := {
 	"FI_WOHN_MUT_0240": ["MUT", "durchatmen", "mit"],  # „Ich frage nicht.“
 	"FI_WOHN_MUT_0260": ["MUT", "zettel_hinhalten", "mit"],  # „Papa, das ist deine Einkaufsliste.“
 	"FI_WOHN_MUT_0270": ["MUT", "liste_lesen", "mit"],  # liest vor (PF-B05)
-	"FI_WOHN_NAR_0280": ["OPA", "zettel_reichen", "halten_mit", 3.0],  # hält das WLAN-Passwort hin
-	"FI_WOHN_OPA_0340": ["OPA", "zettel_reichen", "mit"],  # hält den Zettel noch in der Luft
+	"FI_WOHN_NAR_0250": ["MUT", "zettel_nehmen", "bleibt_mit"],  # hebt die Einkaufsliste vom Couchtisch auf
+	"FI_WOHN_NAR_0280_2": ["OPA", "zettel_zeigen", "dann", "zettel_halten"],  # hält das WLAN-Passwort hin, bis Max ablehnt
 	"FI_WOHN_NAR_0300": ["MAX", "kopf_schuetteln", "mit"],  # nimmt ihn nicht
-	"FI_WOHN_OPA_0290": ["OPA", "mehl_lachen", "mit"],
 }
 
 const RUHE := {}

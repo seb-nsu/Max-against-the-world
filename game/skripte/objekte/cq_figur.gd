@@ -957,6 +957,9 @@ func warte_folge(folge: Array) -> void:
 
 ## Statt talk spielt beim nächsten Satz dieser Figur diese Bewegung (Opa „panik“).
 func rede_geste(anim: String) -> void:
+	# barfuß in Olympia: Die Handbewegungen sind mit Schuhen gezeichnet (Runde 9, B37)
+	if String(idle_animation) == "stand_barfuss":
+		anim = ""
 	_rede_ersatz = anim
 
 

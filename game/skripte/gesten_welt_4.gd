@@ -64,7 +64,7 @@ const ZEILE := {
 	"W4_VERH_HYA_0400": ["KOM", "abfuehren", "mit"],  # die Hyäne wird abgeführt
 	"W4_VERH_KOM_0410": ["KOM", "taste_geben", "vor"],  # gibt die Taste Rückspulen
 	# Tiere der Savanne (Bögen W4-T01 bis T06)
-	"W4_SAV_LOE_0060": ["LOE", "schnauben", "mit"],  # GRRROAAAR, schmollt (vor der Krone)
+	"W4_SAV_LOE_0060": ["LOE", "bruellen", "mit"],  # GRRROAAAR
 	"W4_SAV_LOE_0130": ["LOE", "augen_rollen", "mit"],
 	"W4_VERH_FLA_0180": ["FLA", "tuscheln", "mit"],  # der vordere tuschelt, dann „oh!“
 	"W4_VERH_GEI_0290": ["GEI", "eincremen", "mit"],  # frisch eingecremte Glatze
@@ -95,7 +95,6 @@ const ZEILE := {
 	"W4_KAPI_FLE_0100": ["FLE", "reden_finger", "mit"],  # kopfüber an der Laterne
 	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],
 	"W4_KAPI_SIE_0240": ["SIE", "zurueckschweben", "mit"],  # schwebt einen Meter zurück
-	"W4_KAPI_FLE_0350": ["FLE", "laken_werfen", "mit"],
 	"W4_KAPI_WIL_0410": ["WIL", "seil_werfen", "vor"],
 	"W4_FABR_WIL_0300": ["WIL", "zeigen", "mit"],  # zeigt auf die Sprechblase über Max
 	"W4_FABR_SIE_0320": ["SIE", "salutieren", "mit"],  # salutiert, gähnt

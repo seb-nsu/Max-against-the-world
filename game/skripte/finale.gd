@@ -49,6 +49,8 @@ const MAX_MUTTER := Vector2(496, 324)  # hinter ihm kommt die Mutter herein
 ## Pixel liegt auf dem Schrank links (PF-F15, Bewegung auf_schrank: Fußpunkt ist die Schwanzspitze,
 ## die Schrankkante liegt 23 Pixel darüber) und fällt bei FI_WOHN_NAR_0320 vor das Sofa
 const PIXEL_SCHRANK := Vector2(34, 108)
+const PIXEL_VOR_SOFA := Vector2(206, 316)
+const PIXEL_SOFA := Vector2(150, 246)
 const PIXEL_TEPPICH := Vector2(150, 338)
 const HEIMKEHR := [
 	"FI_DACH_NAR_0010",
@@ -72,6 +74,7 @@ const HEIMKEHR_NACH := [
 	"FI_DACH_OPA_0140",
 	"FI_DACH_MAX_0150",
 	"FI_DACH_PIX_0160",
+	"@maschine",
 	"FI_DACH_NAR_0190",
 	"FI_DACH_OPA_0200",
 	"FI_DACH_NAR_0210",
@@ -570,12 +573,28 @@ func _heimkehr_nach() -> void:
 	Zustand.setze("FI_UEBERGABE_OFFEN", false)
 	var schritte := []
 	for z in HEIMKEHR_NACH:
-		schritte.append({"@fernbedienung": _fernbedienung_abgeben, "@riegel": _riegel_zu}.get(z, z))
+		schritte.append(
+			(
+				{
+					"@fernbedienung": _fernbedienung_abgeben,
+					"@maschine": _opa_zur_maschine,
+					"@riegel": _riegel_zu
+				}
+				. get(z, z)
+			)
+		)
 	await _szene(schritte)
 	await _fernbedienung_abgeben()  # falls übersprungen
 	_riegel_zu()
 	await _opa_ruft()
 	Spielstand.autospeichern()
+
+
+## Opa zielt auf den Empfänger der Maschine, nicht auf Max (Runde 9, B48)
+func _opa_zur_maschine() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree():
+		opa.schauen_zu((FASSUNG_LINKS.x + FASSUNG_RECHTS.x) / 2.0)
 
 
 ## „Ein eiserner Riegel fährt über die Bodenluke“ (FI_DACH_NAR_0240): Bis dahin verdeckt ihn das Deckbild
@@ -1484,7 +1503,7 @@ func _mutter_kommt() -> void:
 	var herein := _raum_id() == "wohnzimmer"
 	if herein:
 		await _aufstellen(C.Max, MAX_MUTTER)
-		_pixel_auf_schrank()
+		await _pixel_auf_schrank()
 		Spiel.figur_hier("Mutter", true, MUTTER_TUER)  # kommt durch die Tür rechts herein (FI_WOHN_NAR_0220)
 	if is_instance_valid(R.current):
 		_figuren_anwenden(R.current)
@@ -1492,15 +1511,22 @@ func _mutter_kommt() -> void:
 		var m = C.get_character("Mutter")
 		if m is CQFigur and m.is_inside_tree():
 			await m.laufen_zu(MUTTER_PLATZ, 85.0)
+			# Sie redet mit Oma und Opa, nicht mit Max hinter ihr; und Max sieht ihr nach, statt zur Tür (Runde 9)
+			m.blick_fest = "links"
+			m.schauen_zu(MUTTER_PLATZ.x - 100.0)
+			if C.Max is CQFigur:
+				C.Max.schauen_zu(MUTTER_PLATZ.x)
 	# Ohne Modell 08/15 sieht die Mutter ungespültes Geschirr statt des Roboters (Codex-Tiefenreview 05.12.)
 	var z := [
 		"FI_WOHN_NAR_0220" if Zustand.ist("W3_FREUND_0815") else "FI_WOHN_NAR_0225",
 		"FI_WOHN_MUT_0230",
 		"FI_WOHN_MUT_0240",
+		_mutter_zum_tisch,
 		"FI_WOHN_NAR_0250",
 		"FI_WOHN_MUT_0260",
 		"FI_WOHN_MUT_0270",
 		"FI_WOHN_NAR_0280",
+		_opa_redet_mit_zettel,
 		"FI_WOHN_OPA_0290",
 		_max_aufrecht,
 		"FI_WOHN_NAR_0300",
@@ -1509,6 +1535,7 @@ func _mutter_kommt() -> void:
 		"FI_WOHN_NAR_0320",
 		"FI_WOHN_PIX_0330",
 		"FI_WOHN_OPA_0340",
+		_opa_steckt_zettel_ein,
 		"FI_WOHN_MAX_0350",
 		"FI_WOHN_OMA_0360",
 		"FI_WOHN_ZEL_0370",
@@ -1519,8 +1546,42 @@ func _mutter_kommt() -> void:
 	z.append_array(["FI_WOHN_MAX_0400", "FI_WOHN_PIX_0410"])
 	await _szene(z)
 	_pixel_faellt()  # falls die Szene übersprungen wurde
+	_opa_steckt_zettel_ein()
+	var mutter = C.get_character("Mutter")
+	if mutter is CQFigur:
+		mutter.blick_fest = ""
 	await _abspann_szene()
 	_mutter_laeuft = false
+
+
+## Der Zettel liegt auf dem Couchtisch: Die Mutter geht hin (Runde 9, B54)
+const MUTTER_TISCH := Vector2(394, 304)
+
+
+func _mutter_zum_tisch() -> void:
+	var m = C.get_character("Mutter")
+	if m is CQFigur and m.is_inside_tree() and _raum_id() == "wohnzimmer":
+		await m.laufen_zu(MUTTER_TISCH, 60.0)
+		m.schauen_zu(MUTTER_TISCH.x - 100.0)
+
+
+## Opa hält Max den Zettel hin (zettel_zeigen, dann zettel_halten als Ruhe) und redet auch so, bis er ihn nach
+## „Du hast es ja gar nicht genommen“ wieder einsteckt (Runde 9, B49).
+func _opa_redet_mit_zettel() -> void:
+	var opa = C.get_character("Opa")
+	if opa is CQFigur and opa.is_inside_tree() and opa.hat_animation("zettel_reden"):
+		opa.idle_animation = "zettel_halten"
+		opa.talk_animation = "zettel_reden"
+
+
+func _opa_steckt_zettel_ein() -> void:
+	var opa = C.get_character("Opa")
+	if not opa is CQFigur or opa.talk_animation != "zettel_reden":
+		return
+	opa.talk_animation = "talk"
+	opa.idle_animation = "idle"
+	if opa.is_inside_tree():
+		opa.geste("zettel_weg", false)
 
 
 ## „Einen Kater auf dem Schrank“ (FI_WOHN_NAR_0220): Pixel liegt oben, Pfote und Schwanz hängen herunter.
@@ -1529,6 +1590,11 @@ func _pixel_auf_schrank() -> void:
 	if not (p is CQFigur and p.is_inside_tree() and p.hat_animation("auf_schrank")):
 		return
 	p.geste_ende()
+	# Er springt übers Sofa hinauf, statt im nächsten Bild oben zu sitzen (Runde 9, B53)
+	if not CQFigur.gesten_aus() and p.visible and p.position.distance_to(PIXEL_SCHRANK) > 60.0:
+		await p.laufen_zu(PIXEL_VOR_SOFA, 150.0)
+		await p.springen_zu(PIXEL_SOFA, 30.0, 0.5)
+		await p.springen_zu(PIXEL_SCHRANK, 36.0, 0.55)
 	Spiel.hinstellen(p, PIXEL_SCHRANK)
 	p.schauen_zu(PIXEL_SCHRANK.x + 100.0)
 	p.geste("auf_schrank", false, CQFigur.GESTE_HALTEN)

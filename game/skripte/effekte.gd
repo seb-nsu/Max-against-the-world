@@ -31,7 +31,6 @@ const SYMBOLE := {
 ## Wackeln, das an einer Skriptzeile hängt: Zeilen-ID → [Stärke, Dauer in Sekunden]. Es beginnt
 ## mit der Zeile. tools/audio_liste.py prüft die IDs gegen das Skript.
 const WACKELN := {
-	"W4_KAPI_NAR_0050": [2.0, 0.4],  # der Amboss trifft Pixel
 	"W4_WERB_NAR_0230": [2.0, 0.4],  # der Amboss schlägt neben Werbepause ein
 	"W4_FABR_NAR_0190": [1.5, 0.3],  # Max kracht auf den Deckel
 	"W4_ARCH_MAX_0060": [1.0, 0.6],  # die Wände der Müllpresse rücken vor
@@ -50,7 +49,6 @@ const BILDER := {
 	"W4_SIT_MAX_0030": ["w4_lachkonserve_wackelt", 6, Vector2(60, 274), 8.0],  # W4-B19: Lachkonserve über dem Prop
 	"W4_SIT_NAR_0580": ["w4_keksdose", 4, ["VAT", 24, -43], 6.0],  # W4-B20: die Keksdose zerspringt
 	"W4_KELL_NAR_0270": ["w4_ketten", 6, Vector2(62, 115), 7.0],  # W4-B28: die Ketten fallen
-	"W4_KAPI_NAR_0050": ["w4_amboss", 7, ["PIX", 0, -75], 10.0, 0.0],  # W4-B29: Amboss auf Pixel
 	"W4_WERB_NAR_0230": ["w4_amboss", 7, ["WER", 58, -48], 10.0, 11.0],  # W4-B29: fällt daneben, bleibt liegen
 	"W4_KAPI_MAX_0060": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: Sternchen nach dem Amboss
 	"W4_KAPI_PIX_0070": ["w4_sternchen", 16, ["PIX", -4, -78], 6.0],  # W4-B15: wackelt, Sternchen

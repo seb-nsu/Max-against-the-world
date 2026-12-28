@@ -338,16 +338,16 @@ func _durchlauf(einst) -> void:
 			fremd.append(z)
 	_pruefe(fremd.is_empty(), "Jede Zeile der Wackel-Tabelle steht im Skript %s" % [fremd])
 	F.gewackelt.clear()
-	await S.sagen("NAR", "W4_KAPI_NAR_0050")
+	await S.sagen("NAR", "W4_WERB_NAR_0230")
 	_pruefe(
-		F.gewackelt == ["W4_KAPI_NAR_0050"] and E.camera.is_shaking,
+		F.gewackelt == ["W4_WERB_NAR_0230"] and E.camera.is_shaking,
 		"Der Amboss fällt: Das Bild wackelt"
 	)
 	await S.sagen("MAX", ZEILE)
 	_pruefe(F.gewackelt.size() == 1, "Eine Zeile ohne Eintrag wackelt nicht")
 	await _warte_bis(func(): return not E.camera.is_shaking, 3.0)
 	einst.setze("wackeln_aus", true)
-	await S.sagen("NAR", "W4_KAPI_NAR_0050")
+	await S.sagen("NAR", "W4_WERB_NAR_0230")
 	_pruefe(
 		F.gewackelt.size() == 1 and not E.camera.is_shaking,
 		"Bildschirmwackeln aus: Das Bild bleibt ruhig"

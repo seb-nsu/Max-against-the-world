@@ -82,11 +82,10 @@ const ZEILE := {
 	"P0_WOHN_MAX_1220": ["MAX", "gaehnen", "vor"],  # „Ohne WLAN vergeht die Zeit langsamer“
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],  # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],  # Drehknopf auf Kanal 3
-	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],  # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
+	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vorlauf", 0.9],  # geht in die Hocke, Dose unter Pixels Nase (B9)
 	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "mit"],  # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],  # fällt ihm erst jetzt ein
-	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],  # „Letzter … aber im Ziel“
 	"W2_DISK_MAX_0210": ["MAX", "zeigen_kurz", "mit"],  # „Du warst es.“
 	"W2_DISK_MAX_0230": ["MAX", "zeigen_kurz", "mit"],
 	"W2_DISK_MAX_0250": ["MAX", "zeigen_kurz", "mit"],
@@ -96,7 +95,6 @@ const ZEILE := {
 	"FI_AUFL_MAX_0320": ["MAX", "zeigen", "vor"],
 	"W2_TRAI_MAX_0040": ["MAX", "hinsetzen", "bleibt"],  # setzt sich auf den Hebel
 	"W2_TRAI_MAX_0130": ["MAX", "hinsetzen", "bleibt"],
-	"W2_TRAI_MAX_0110": ["MAX", "vom_boden_aufstehen", "vor"],  # „steht von selbst auf“
 	"W2_KRON_MAX_0040": ["MAX", "benutzen", "vor"],  # Waage und Wanne
 	"W2_KRON_MAX_0050": ["MAX", "benutzen", "vor"],
 	"W2_KRON_MAX_0070": ["MAX", "benutzen", "vor"],
@@ -693,6 +691,10 @@ static func zeile(id: String) -> void:
 			_am_ende(c, e[1], id, float(e[3]))
 		"vorlauf":
 			await _vorlauf(c, e[1], float(e[3]))
+		"nach":
+			_nach(c, e[1], float(e[3]))
+		"dann":
+			c.geste(e[1], false, e[3])
 
 
 ## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.
@@ -710,6 +712,15 @@ static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float) -> vo
 		if lief and is_inf(rest):
 			return  # weitergeklickt
 		lief = not is_inf(rest)
+
+
+## Geste erst einige Sekunden nach dem Satzanfang (Erzählzeilen haben keine Aufnahme, darum kein am_ende).
+static func _nach(c: CQFigur, anim: String, sekunden: float) -> void:
+	var stand := Spiel.protokoll.size()
+	await Klang.get_tree().create_timer(sekunden).timeout
+	# höchstens diese eine Blase dazu: weggeklickt heißt auch keine verspätete Geste
+	if is_instance_valid(c) and c.is_inside_tree() and Spiel.protokoll.size() <= stand + 1:
+		c.geste(anim, false)
 
 
 ## Beginnt die Geste und wartet nur den Anfang ab; der Rest läuft neben dem Satz her.

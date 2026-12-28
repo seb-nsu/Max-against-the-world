@@ -35,8 +35,8 @@ const ZEILE := {
 	"W3_APO_MAX_0570": ["MAX", "pastille", "vor"],  # sieht auf die blaue Pastille, greift zur roten
 	"W3_APO_MAX_0600": ["MAX", "schlucken", "vor"],
 	# W3_APO_MOR_0610 (fängt Pixel auf): in welt_3.gd mit kater_halten bei Pixel (R5-AN-64)
-	"W3_SOFA_PIX_0520": ["PIX", "ohrfeige", "vor"],  # Pixel springt ins Traumbild, erste Ohrfeige (W3-07)
-	"W3_SOFA_PIX_0540": ["PIX", "ohrfeige", "vor"],  # zweite Ohrfeige
+	"W3_SOFA_PIX_0520": ["PIX", "ohrfeige", "mit"],  # Pixel springt ins Traumbild, erste Ohrfeige (W3-07)
+	"W3_SOFA_PIX_0540": ["PIX", "ohrfeige", "am_ende", 1.0],  # zweite Ohrfeige
 	# Tür und Schmidt (Rätsel 5)
 	"W3_TUER_MAX_0150": ["MAX", "code_sicht", "mit"],  # Code-Sicht einschalten
 	"W3_TUER_SCH_0220": ["SCH", "stumm", "mit"],  # zeigt auf seinen Hals
@@ -46,7 +46,7 @@ const ZEILE := {
 	"W3_KUCH_ORA_0160": ["ORA", "stirn", "halten_mit", 2.0],  # lange Pause, Handschuh an der Stirn
 	"W3_KUCH_ORA_0170": ["ORA", "zum_regal", "vor"],  # seufzt, zeigt zum Sparschwein im Regal (Max holt es selbst)
 	# W3_KUCH_NAR_0200 (Max nimmt das Sparschwein und schüttelt es): in welt_3.gd, _sparschwein_schuetteln
-	"W3_KUCH_ORA_0220": ["ORA", "kehren", "mit"],
+	"W3_KUCH_ORA_0220": ["ORA", "haende_falten", "mit"],  # „Schicksal“; die Scherben liegen neben Max, nicht bei ihr
 	# Büroturm (Rätsel 6)
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
@@ -65,7 +65,7 @@ const ZEILE := {
 	"W3_TERM_PIX_0250": ["PIX", "kabel", "mit"],
 	"W3_TERM_PIX_0300": ["PIX", "kabel", "mit"],
 	"W3_BAS_KAL_0040": ["KAL", "fluestern", "statt_talk"],  # Schraubenzieher im Mund
-	"W3_BAS_MAX_0060": ["MAX", "tasche", "mit"],
+	"W3_BAS_NAR_0070": ["MAX", "tasche", "mit"],
 	"W3_BAS_KAL_0110": ["KAL", "lachen", "mit"],
 	"W3_BAS_KAL_0150": ["KAL", "zeigen", "mit"],  # zeigt aufs Terminal
 	"W3_BAS_KAL_0160": ["KAL", "kabel", "mit"],  # Kabel an Pixels Halsband
@@ -80,7 +80,6 @@ const ZEILE := {
 	"W3_PIEP_KAL_0190": ["KAL", "tabelle", "mit"],  # sortiert dreimal um
 	"W3_PIEP_KAL_0210": ["KAL", "fluestern", "statt_talk"],
 	"W3_ENDE_KAL_0030": ["KAL", "jubel", "mit"],  # am Terminal, aufgeregt
-	"W3_ENDE_MAX_0120": ["MAX", "hochhalten_sprechen", "mit"],  # Zelle fest in der Hand
 	# Laboreingang (Rätsel 8)
 	"W3_EING_HAU_0010": ["HAU", "verbeugen", "vor"],
 	"W3_EING_MAX_0020": ["MAX", "zeigen_sprechen", "mit"],  # zeigt auf die Panzertür
@@ -97,7 +96,7 @@ const ZEILE := {
 	"W3_SUPP_WEI_0120": ["WEI", "weinen", "mit"],  # weint lauter
 	"W3_SUPP_VIE_0130": ["VIE", "karte_reichen", "mit"],
 	# Testkammern und Kern
-	"W3_KAM1_NAR_0090": ["MAX", "portalgeraet", "vor"],  # Max drückt ab, dann öffnet sich das Portal
+	"W3_KAM1_NAR_0090": ["MAX", "portalgeraet", "mit"],  # Max drückt ab, dann öffnet sich das Portal
 	"W3_KAM1_NAR_0460": ["BER", "davonschweben", "vor"],  # dreht sich weg, schwebt beleidigt zur Decke (W3-R09-02)
 	# Herunterfahren zur Erzählzeile und auf dem letzten Bild halten, danach „mutti_aus“ (welt_3.gd, W3-R12-01)
 	"W3_KERN_NAR_0210": ["MUT", "herunterfahren", "bleibt"],
@@ -109,8 +108,6 @@ const ZEILE := {
 	"W3_TURM_SCH_0010": ["SCH", "rede_geste", "mit"],
 	"W3_KUCH_ORA_0030": ["ORA", "rede_geste", "mit"],
 	"W3_KUCH_ORA_0120": ["ORA", "rede_geste", "mit"],
-	"W3_EING_HAU_0030": ["HAU", "rede_geste", "mit"],
-	"W3_EING_HAU_0080": ["HAU", "rede_geste", "mit"],
 	"W3_PIEP_OPA_0120": ["OPA", "flehen", "halten_mit", 3.0],  # Hologramm, kniend
 }
 

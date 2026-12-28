@@ -177,7 +177,7 @@
   },
   "lachen": {
    "von": 52,
-   "bilder": 6,
+   "bilder": 8,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -186,16 +186,17 @@
     4,
     5,
     1,
-    1,
+    7,
     2,
-    1,
+    6,
     2,
+    6,
     1,
+    7,
     2,
-    1,
+    6,
     2,
-    1,
-    2,
+    6,
     1,
     5,
     4,
@@ -204,7 +205,7 @@
    ]
   },
   "tabelle": {
-   "von": 58,
+   "von": 60,
    "bilder": 18,
    "ms": 90,
    "schleife": false,
@@ -265,7 +266,7 @@
    ]
   },
   "tippen": {
-   "von": 76,
+   "von": 78,
    "bilder": 10,
    "ms": 120,
    "schleife": false,
@@ -318,7 +319,7 @@
    ]
   },
   "zeigen": {
-   "von": 86,
+   "von": 88,
    "bilder": 8,
    "ms": 90,
    "schleife": false,
@@ -362,19 +363,19 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 94,
+   "von": 96,
    "bilder": 2,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 96,
+   "von": 98,
    "bilder": 4,
    "ms": 140,
    "schleife": true
   },
   "kabel": {
-   "von": 100,
+   "von": 102,
    "bilder": 11,
    "ms": 110,
    "schleife": false,

@@ -17,7 +17,7 @@
    ]
   },
   "talk": {
-   "von": 13,
+   "von": 12,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -45,7 +45,7 @@
    ]
   },
   "haende_falten": {
-   "von": 26,
+   "von": 25,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -91,7 +91,7 @@
    ]
   },
   "kehren": {
-   "von": 32,
+   "von": 31,
    "bilder": 51,
    "ms": 90,
    "schleife": false,
@@ -159,43 +159,7 @@
   },
   "ofen": {
    "von": 6,
-   "bilder": 3,
-   "ms": 120,
-   "schleife": false,
-   "folge": [
-    0,
-    0,
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    1,
-    1,
-    0,
-    0
-   ]
-  },
-  "rede_geste": {
-   "von": 9,
-   "bilder": 2,
+   "bilder": 4,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -204,20 +168,20 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     1,
     1,
     1,
@@ -226,7 +190,7 @@
    ]
   },
   "sparschwein": {
-   "von": 19,
+   "von": 18,
    "bilder": 7,
    "ms": 120,
    "schleife": false,
@@ -255,7 +219,7 @@
    ]
   },
   "stirn": {
-   "von": 83,
+   "von": 82,
    "bilder": 5,
    "ms": 120,
    "schleife": false,
@@ -276,8 +240,8 @@
    ]
   },
   "zum_regal": {
-   "von": 88,
-   "bilder": 5,
+   "von": 87,
+   "bilder": 6,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -312,7 +276,7 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 11,
+   "von": 10,
    "bilder": 2,
    "ms": 320,
    "schleife": true
@@ -322,6 +286,36 @@
    "bilder": 4,
    "ms": 140,
    "schleife": true
+  },
+  "rede_geste": {
+   "von": 12,
+   "bilder": 6,
+   "ms": 110,
+   "schleife": false,
+   "folge": [
+    0,
+    2,
+    1,
+    0,
+    4,
+    5,
+    5,
+    4,
+    3,
+    1,
+    2,
+    2,
+    0,
+    4,
+    3,
+    5,
+    4,
+    0,
+    1,
+    2,
+    1,
+    0
+   ]
   }
  }
 }

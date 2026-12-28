@@ -260,7 +260,7 @@ func _pixel_aufwecken(wach: bool) -> void:
 
 ## P1, P0_DACH_NAR_0290: Pixel wacht mit der Bewegung „aufwachen“ auf und steht danach auf allen
 ## vieren („stehen“). Ohne die Bewegung (oder übersprungen) wie bisher überblendet.
-func _pixel_wacht_auf() -> void:
+func _pixel_wacht_auf(warten := true) -> void:
 	if _pixel_wach:
 		return
 	_pixel_wach = true
@@ -270,7 +270,7 @@ func _pixel_wacht_auf() -> void:
 		and C.Pixel.hat_animation("aufwachen")
 		and not CQFigur.gesten_aus()
 	):
-		await C.Pixel.geste("aufwachen", true, "stehen")
+		await C.Pixel.geste("aufwachen", warten, "stehen")
 		return
 	_pixel_ruhe()
 
@@ -445,7 +445,7 @@ func p1_wecken() -> void:
 		Spiel
 		. szene(
 			[
-				_pixel_wacht_auf,  # Pixel wacht auf und steht
+				_pixel_wacht_auf.bind(false),  # wacht auf, während der Erzähler es beschreibt (Runde 9, B56)
 				Spiel.z("NAR", "P0_DACH_NAR_0290"),
 				Spiel.z("OPA", "P0_DACH_OPA_0300"),
 				Spiel.z("PIX", "P0_DACH_PIX_0310"),
@@ -474,7 +474,7 @@ func p1_loesen() -> void:
 		Zustand.setze("P0_PIXEL_GEWECKT")
 		schritte = [
 			Spiel.z("MAX", "P0_DACH_MAX_0285"),
-			_pixel_wacht_auf,
+			_pixel_wacht_auf.bind(false),
 			Spiel.z("NAR", "P0_DACH_NAR_0290"),
 			Spiel.z("OPA", "P0_DACH_OPA_0300"),
 			Spiel.z("PIX", "P0_DACH_PIX_0310"),

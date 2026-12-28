@@ -48,7 +48,7 @@ REDEGESTEN = {
     "faehrmann": ["bart_kratzen"],
     "hermes": ["reden_pose", "tasche"],
     "hieron": ["bart_streichen", "ungeduld", "finger_trommeln"],
-    "leonidas": ["bruellen", "pfeife_drehen"],
+    "leonidas": ["bruellen_satz", "pfeife_drehen"],
     "maklerin": ["notieren_reden"],  # notieren mit Mundbewegung (Stufe C, Sebastian 13.12.)
     "moderwort": ["zaubern", "nase_putzen"],
     "nebet": ["reden_pose", "abschmecken"],
@@ -63,7 +63,8 @@ REDEGESTEN = {
     "zeldina": ["reden_pose"],
     "strassenmusiker": ["reden_pose"],
 }
-ART = {"reden_pose": "statt_talk", "schniefen": "statt_talk"}  # sonst "mit"
+ART = {"reden_pose": "statt_talk", "schniefen": "statt_talk", "bruellen_satz": "statt_talk"}  # sonst "mit"
+AM_ENDE = {"abschmecken": 0.3}  # nach dem Satz: mit dem Löffel im Mund redet sie nicht (Runde 9, B13)
 SEKUNDEN = {"haende_ringen": 2.4}  # Schleifen, die so lange mit dem Satz laufen (halten_mit)
 FEST = {"W1_TAV_HUM_1530": "reden_pose"}  # Warnruf, da poliert er nicht (Tempo-Prüfung C31)
 ANFANG, ENDE = "\t# <reden_pose>", "\t# </reden_pose>"
@@ -126,7 +127,7 @@ def block(gewaehlt):
     zeilen = [ANFANG + " Redegesten aus tools/reden_gesten.py (AP-02), nicht von Hand ändern"]
     for k, kz, g, t in gewaehlt:
         kurz = t if len(t) <= 40 else t[:39] + "…"
-        art = f'"halten_mit", {SEKUNDEN[g]}' if g in SEKUNDEN else f'"{ART.get(g, "mit")}"'
+        art = f'"halten_mit", {SEKUNDEN[g]}' if g in SEKUNDEN else f'"am_ende", {AM_ENDE[g]}' if g in AM_ENDE else f'"{ART.get(g, "mit")}"'
         zeilen.append(f'\t"{k}": ["{kz}", "{g}", {art}],  # {kurz}')
     zeilen.append(ENDE)
     return "\n".join(zeilen)

@@ -39,7 +39,7 @@
    ]
   },
   "reden_finger": {
-   "von": 91,
+   "von": 92,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -57,7 +57,7 @@
   },
   "seufzen": {
    "von": 45,
-   "bilder": 7,
+   "bilder": 8,
    "ms": 140,
    "schleife": false,
    "folge": [
@@ -71,11 +71,11 @@
     1,
     2,
     2,
-    2,
-    2,
-    2,
-    2,
-    2,
+    7,
+    7,
+    7,
+    7,
+    7,
     2,
     2,
     2,
@@ -90,7 +90,7 @@
    ]
   },
   "umsehen": {
-   "von": 66,
+   "von": 67,
    "bilder": 10,
    "ms": 100,
    "schleife": false,
@@ -185,7 +185,7 @@
    ]
   },
   "taste_geben": {
-   "von": 52,
+   "von": 53,
    "bilder": 14,
    "ms": 120,
    "schleife": false,
@@ -212,7 +212,7 @@
    ]
   },
   "abfuehren": {
-   "von": 76,
+   "von": 77,
    "bilder": 15,
    "ms": 85,
    "schleife": false

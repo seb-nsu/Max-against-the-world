@@ -9,15 +9,23 @@ func _show_dialogue(chr: PopochiuCharacter, msg := "") -> void:
 
 
 ## Oben stehen die Porträts von Max und Pixel: Eine Blase beginnt nie höher als OBEN_MIN, sonst
-## sind die ersten Wörter verdeckt (Review Prolog und Welt 1, Fund 10).
+## sind die ersten Wörter verdeckt (Review Prolog und Welt 1, Fund 10). Das gilt nur, wo wirklich etwas
+## steht: links die Porträts, rechts die Pfote. In der Mitte darf der Text höher, sonst liegt er
+## bei weit oben stehenden Figuren auf dem Gesicht (Runde 9, B41).
 const OBEN_MIN := 48.0
+const OBEN_FREI := 4.0
+const PORTRAETS_BIS := 110.0
+const PFOTE_AB := 590.0
 
 
 func _modify_size(msg: String, target_position: Vector2) -> void:
 	await super(msg, target_position)
-	if rich_text_label.position.y < OBEN_MIN:
+	var links := rich_text_label.position.x
+	var frei := links >= PORTRAETS_BIS and links + rich_text_label.size.x <= PFOTE_AB
+	var oben := OBEN_FREI if frei else OBEN_MIN
+	if rich_text_label.position.y < oben:
 		rich_text_label.position.y = minf(
-			OBEN_MIN, maxf(limit_margin, _y_limit - limit_margin - rich_text_label.size.y)
+			oben, maxf(limit_margin, _y_limit - limit_margin - rich_text_label.size.y)
 		)
 	hintergrund_anwenden()
 

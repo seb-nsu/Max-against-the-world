@@ -7,7 +7,7 @@
 script = ExtResource("1_w0ns3")
 text_color = Color(0.37254903, 0.827451, 0.78431374, 1)
 walk_speed = 110.0
-dialog_pos = Vector2(0, -44)
+dialog_pos = Vector2(0, -64)
 script_name = "Pixel"
 description = "UI_OBJ_PIXEL"
 cursor = 8

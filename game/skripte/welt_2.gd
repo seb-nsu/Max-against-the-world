@@ -1001,9 +1001,14 @@ func pixel_sobek(_obj, _x) -> bool:
 		Zustand.setze("W2_SOBEK_FOLGT")
 		Spiel.regel_wert("zustand_anwenden", R.current)
 		if vorher != Vector2.INF and is_instance_valid(sobek) and not Spiel.testmodus:
-			var ziel: Vector2 = sobek.position  # Platz hinter Pixel aus zustand_anwenden
+			# Platz neben Pixel wie in zustand_anwenden. sobek.position taugt nicht als Ziel: Dort steht er schon auf
+			# dem zurückgesetzten Anlaufpunkt und kröche dann genau über Pixel (Runde 9, A1)
+			var seite := -150.0 if C.Pixel.position.x - 150.0 >= 60.0 else 150.0
+			var ziel := _sobek_platz(R.current, seite)
 			Spiel.hinstellen(sobek, vorher)
 			await sobek.laufen_zu(ziel, 45.0, "kriechen")
+			if C.Pixel is CQFigur:  # „Hinter mir.“
+				C.Pixel.schauen_zu(2.0 * C.Pixel.position.x - ziel.x)
 	else:
 		await _sag("W2_INV_PIX_0080")
 	return true
@@ -1378,6 +1383,7 @@ func _duell_pruefen() -> void:
 		and Zustand.ist("W2_DUELL_WUNDER")
 	):
 		return
+	_hofstaat_verneigt_sich()  # neben dem Satz
 	await _szene(["W2_DUEL_NAR_0280", "W2_DUEL_HOF_0290"])
 	_hofkater_zieht_ab()  # nicht abwarten: Pixel kommentiert, während der Kater geht (0300)
 	await _szene(["W2_DUEL_PIX_0300", "W2_DUEL_MAX_0310", "W2_DUEL_PIX_0320"])
@@ -1385,6 +1391,17 @@ func _duell_pruefen() -> void:
 	Spiel.figur_hier("Hofkater", false)
 	if Zustand.geloest("R2a"):
 		await _audienz()
+
+
+## W2_DUEL_NAR_0280: Sobek verbeugt sich laut Gestentabelle, Schreiber und Fächerwedler senken den Kopf (Runde 9, B36)
+func _hofstaat_verneigt_sich() -> void:
+	if CQFigur.gesten_aus():
+		return
+	for k: String in ["Schreiber", "Faecherwedler"]:
+		if is_instance_valid(R.current) and R.current.has_character(k):
+			var f := C.get_character(k) as CQFigur
+			if f and f.hat_animation("verneigen"):
+				f.geste("verneigen", false)
 
 
 ## R2b: der Hofkater zieht beleidigt ab (W2-B02, Bewegung „weggehen“) zur Tür zum Nil-Delta. Den
@@ -1881,7 +1898,7 @@ func _heureka() -> void:
 	if arc != null and arc.has_method("grafik_laden"):
 		var start: Vector2 = arc.position
 		arc.grafik_laden("archimedes_handtuch")
-		await arc.geste("heureka_posen")
+		arc.geste("heureka_posen", false)  # Sprung und Ruf zusammen (Runde 9, B31)
 		await _szene(["W2_KRON_ARC_0130"])
 		await _figur_laeuft(
 			"Archimedes", start, Vector2(_raum_breite() + 80, start.y), 300.0, "heureka"
@@ -1911,21 +1928,24 @@ func _heureka() -> void:
 			"W2_TRAI_ARC_0030",
 			_zum_hebel,
 			"W2_TRAI_MAX_0040",
-			_katapult_flug.bind(1),
+			_katapult_los.bind(1),
 			"W2_TRAI_NAR_0050",
 			"W2_TRAI_PIX_0060",
 			"W2_TRAI_ARC_0070",
 			"W2_TRAI_MAX_0080",
+			_aus_dem_sand,
 			_zum_hebel,
-			_katapult_flug.bind(2),
+			_katapult_los.bind(2),
 			"W2_TRAI_NAR_0090",
+			_katapult_zu_ende,
 			"W2_TRAI_ARC_0100",
+			_aus_dem_sand,  # „Noch mal.“: steht von selbst auf
 			"W2_TRAI_MAX_0110",
 			"W2_TRAI_PIX_0120",
+			_zum_hebel,
 			"W2_TRAI_MAX_0130",
 			"W2_TRAI_PIX_0140",
-			_zum_hebel,
-			_katapult_flug.bind(3),
+			_katapult_los.bind(3),
 			"W2_TRAI_NAR_0150",
 			"W2_TRAI_ARC_0160",
 			"W2_TRAI_MAX_0170",
@@ -1935,6 +1955,7 @@ func _heureka() -> void:
 
 
 ## Platz auf dem Wurfhebel (Layout: Hebel bei x 440, Laufziel 445/290)
+const HEBEL_PIXEL := Vector2(372, 344)
 const HEBEL_SITZ := Vector2(457, 296)  # Max sitzt auf dem Drehklotz (Sitz liegt 37 px links der Füße)
 ## Landeplätze der drei Würfe: kurz (zwei Meter), weiter Bogen, sauber
 const FLUG_ZIEL := [Vector2(495, 346), Vector2(540, 350), Vector2(528, 348)]  # vorn, vor Pixel
@@ -1945,13 +1966,40 @@ func _zum_hebel() -> void:
 	var mx := C.get_character("Max") as CQFigur
 	if CQFigur.gesten_aus() or mx == null or not mx.is_inside_tree():
 		return
+	# Pixel räumt die Landebahn, sonst liegt Max halb auf ihm (Runde 9)
+	var kater := C.get_character("Pixel") as CQFigur
+	if kater and kater.visible and kater.position.x > HEBEL_PIXEL.x + 12.0:
+		kater.laufen_zu(HEBEL_PIXEL, 90.0)
 	if mx.position.distance_to(HEBEL_SITZ) > 6.0:
 		await mx.laufen_zu(HEBEL_SITZ, 110.0)
 	mx.schauen_zu(HEBEL_SITZ.x + 100.0)
 
 
-## Ein Wurf: Max fliegt mit der Katapult-Geste im Bogen vom Hebel zum Landeplatz. Wurf 1 endet mit dem
-## Gesicht im Sand (fallen), Wurf 2 fast auf den Füßen (wackeln), Wurf 3 steht.
+var _katapult_fliegt := false
+
+
+## Der Wurf läuft neben dem Erzählsatz her (Runde 9, B32: Vorher lag Max schon wieder auf den Füßen,
+## bevor „Der Hebel schnellt hoch“ zu hören war).
+func _katapult_los(nr: int) -> void:
+	_katapult_fliegt = true
+	_katapult_nebenher(nr)  # ohne await: Die Szene spricht sofort weiter
+
+
+func _katapult_nebenher(nr: int) -> void:
+	if not CQFigur.gesten_aus():
+		await get_tree().create_timer(0.35).timeout  # „Der Hebel …“ ist zu hören, dann schnellt er
+	await _katapult_flug(nr)
+	_katapult_fliegt = false
+
+
+func _katapult_zu_ende() -> void:
+	while _katapult_fliegt and not CQFigur.gesten_aus():
+		await get_tree().process_frame
+
+
+## Ein Wurf: Max fliegt mit der Katapult-Geste im Bogen vom Hebel zum Landeplatz. Wurf 1 endet im Sand,
+## Wurf 2 fast auf den Füßen (wackeln, dann doch im Sand), Wurf 3 steht. Nach 1 und 2 bleibt er liegen, bis
+## _aus_dem_sand() kommt („weil ich eh schon im Sand liege“).
 func _katapult_flug(nr: int) -> void:
 	var mx := C.get_character("Max") as CQFigur
 	if CQFigur.gesten_aus() or mx == null or not mx.is_inside_tree():
@@ -1961,6 +2009,7 @@ func _katapult_flug(nr: int) -> void:
 	var hoehe: float = FLUG_HOEHE[nr - 1]
 	Klang.geraeusch("hebel")
 	mx.geste("katapult", false)
+	await get_tree().create_timer(mx.bild_zeit("katapult", 2)).timeout  # erst nach dem Absprungbild fliegt er
 	var t := mx.create_tween()
 	(
 		t
@@ -1979,32 +2028,35 @@ func _katapult_flug(nr: int) -> void:
 	await t.finished
 	match nr:
 		1:
-			# Vollprüfung 24.12.: nicht aus dem Liegen direkt in den Stand springen, sondern aufstehen
 			await mx.geste("fallen", true, CQFigur.GESTE_HALTEN)
-			if mx.hat_animation("vom_boden_aufstehen"):
-				# Liegepose und Anfang des Aufstehens liegen im Blatt versetzt: verschoben beginnen und
-				# beim Aufstehen auf den Fußpunkt zurückgleiten (wie Dorfplatz, _max_steht_auf)
-				var bild := mx.get_node("Sprite2D") as Sprite2D
-				bild.position.x = -mx.bild_versatz(
-					mx.letztes_bild("fallen"), mx.sheet_bild("vom_boden_aufstehen", 0)
-				)
-				var dauer: float = (
-					mx.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length
-				)
-				(
-					mx
-					. create_tween()
-					. tween_property(bild, "position:x", 0.0, maxf(0.2, dauer))
-					. set_trans(Tween.TRANS_SINE)
-				)
-				await mx.geste("vom_boden_aufstehen")
-				bild.position.x = 0.0
-			else:
-				mx.geste_ende()
 		2:
-			await mx.geste("wackeln")
+			await mx.geste("wackeln", true, CQFigur.GESTE_HALTEN)  # ohne Standbild vor dem Fallen
+			await mx.geste("fallen", true, CQFigur.GESTE_HALTEN)
 		_:
 			mx.geste_ende()  # Prüffund 809: nicht in der Flugpose stehen bleiben, die Folge endet am Scheitel
+
+
+## Vollprüfung 24.12.: nicht aus dem Liegen direkt in den Stand springen, sondern aufstehen. Liegepose und
+## Anfang des Aufstehens liegen im Blatt versetzt: verschoben beginnen und beim Aufstehen auf den Fußpunkt
+## zurückgleiten (wie Dorfplatz, _max_steht_auf).
+func _aus_dem_sand() -> void:
+	await _katapult_zu_ende()
+	var mx := C.get_character("Max") as CQFigur
+	if CQFigur.gesten_aus() or mx == null or not mx.is_inside_tree() or not mx.geste_gehalten:
+		return
+	if not mx.hat_animation("vom_boden_aufstehen"):
+		mx.geste_ende()
+		return
+	var bild := mx.get_node("Sprite2D") as Sprite2D
+	bild.position.x = -mx.bild_versatz(
+		mx.letztes_bild("fallen"), mx.sheet_bild("vom_boden_aufstehen", 0)
+	)
+	var dauer: float = mx.get_node("AnimationPlayer").get_animation("vom_boden_aufstehen").length
+	mx.create_tween().tween_property(bild, "position:x", 0.0, maxf(0.2, dauer)).set_trans(
+		Tween.TRANS_SINE
+	)
+	await mx.geste("vom_boden_aufstehen")
+	bild.position.x = 0.0
 
 
 #endregion
@@ -2062,7 +2114,7 @@ func _tag_1() -> void:
 	if geoelt:
 		lauf += [
 			z.call("W2_TAG1_MAX_0050"),
-			_bahn_los.bind("walk", 160.0),
+			_bahn_los.bind("walk"),
 			z.call("W2_TAG1_NAR_0060"),
 			z.call("W2_TAG1_PIX_0070"),
 			_bahn_ende,
@@ -2072,10 +2124,10 @@ func _tag_1() -> void:
 	else:
 		lauf += [
 			_barfuss_im_sand,
-			_sandalen_fliegen,  # R6-FA-06: eine Richtung Agora, eine Richtung Sonne
+			CQW2Fluege.sandalen,  # R6-FA-06: eine Richtung Agora, eine Richtung Sonne
 			z.call("W2_TAG1_NAR_0100"),
 			z.call("W2_TAG1_MAX_0110"),
-			_bahn_los.bind("barfuss", 150.0),
+			_bahn_los.bind("barfuss"),
 			z.call("W2_TAG1_NAR_0060"),
 			_bahn_ende,
 			z.call("W2_TAG1_PIX_0120"),
@@ -2088,7 +2140,12 @@ func _tag_1() -> void:
 		z.call("W2_TAG1_PIX_0170"),
 		z.call("W2_HEBL_ARC_0010")
 	]
+	if geoelt:
+		Spiel.zeile_gesagt.connect(_riemen_reissen)
 	await Spiel.szene(lauf)
+	if geoelt:
+		Spiel.zeile_gesagt.disconnect(_riemen_reissen)
+	_barfuss(false)
 	_leonidas_zurueck()  # falls übersprungen
 	await _abgeben("sandalen")
 	Zustand.setze("W2_LAUF_GEOELT", geoelt)
@@ -2132,7 +2189,16 @@ func _leonidas_zurueck() -> void:
 
 ## Max und die Schildkröte laufen gleichzeitig die Bahn entlang nach links (Kamera folgt Max); die
 ## Erzählzeile läuft dabei. _bahn_ende wartet, bis beide angekommen sind, und holt Leonidas zurück.
-func _bahn_los(gang: String, tempo: float) -> void:
+## Runde 9 (Tempo): Der Lauf war nach 3,5 Sekunden vorbei, der Erzähler brauchte 9. Jetzt laufen beide zuerst
+## nebeneinander, und erst zu „Die Schildkröte überholt ihn. Kurz. Dann er sie. Dann sie ihn.“ passiert das auch.
+const BAHN_LAENGE := 580.0
+const BAHN_TEMPO := 84.0
+## Vorsprung der Schildkröte vor Max in Pixeln: am Start, beim Nebeneinander, danach beim Überholen
+const BAHN_NEBEN := -34.0
+const BAHN_WECHSEL: Array[float] = [46.0, -40.0, 58.0]
+
+
+func _bahn_los(gang: String) -> void:
 	if not is_instance_valid(R.current):
 		return
 	var kroete: CQFigur = (
@@ -2142,25 +2208,77 @@ func _bahn_los(gang: String, tempo: float) -> void:
 	if not is_instance_valid(C.Max):
 		return
 	var p: Vector2 = C.Max.position
-	var ziel := Vector2(maxf(120.0, p.x - 520.0), p.y)
+	var ziel := Vector2(maxf(120.0, p.x - BAHN_LAENGE), p.y)
 	_bahn_laeuft += 1
-	_laeuft_und_fertig(C.Max, ziel, tempo, gang)
+	_laeuft_und_fertig(C.Max, ziel, BAHN_TEMPO, gang)
 	if kroete:
-		# kommt zur selben Zeit an wie Max (sie überholt ihn, er sie, sie ihn)
-		var k_ziel := Vector2(ziel.x + 50.0, kroete.position.y)
-		var dauer := maxf(0.5, p.distance_to(ziel) / tempo)
 		_bahn_laeuft += 1
-		_laeuft_und_fertig(
-			kroete,
-			k_ziel,
-			clampf(kroete.position.distance_to(k_ziel) / dauer, 60.0, 420.0),
-			"rennen"
-		)
+		_kroete_laeuft(kroete, ziel)
 
 
 func _laeuft_und_fertig(f: CQFigur, ziel: Vector2, tempo: float, gang: String) -> void:
 	await f.laufen_zu(ziel, tempo, gang)
 	_bahn_laeuft -= 1
+
+
+## Die Schildkröte läuft mit Abstand zu Max mit und wechselt dreimal die Führung; am Ende liegt sie vorn
+## („Letzter, hinter der Schildkröte“, Runde 9, B38).
+func _kroete_laeuft(kroete: CQFigur, max_ziel: Vector2) -> void:
+	var ende := Vector2(max_ziel.x - BAHN_WECHSEL[2], kroete.position.y)
+	if CQFigur.gesten_aus() or not kroete.is_inside_tree() or not kroete.hat_animation("rennen"):
+		Spiel.hinstellen(kroete, ende)
+		_bahn_laeuft -= 1
+		return
+	kroete.geste_halten("rennen", 60.0, false)
+	kroete.schauen_zu(ende.x)
+	var vor: float = C.Max.position.x - kroete.position.x
+	var von := vor
+	var nach := BAHN_NEBEN
+	var dauer := 2.4
+	var zeit := 0.0
+	var wechsel := -1
+	while is_instance_valid(kroete) and is_instance_valid(C.Max) and not E.cutscene_skipped:
+		await get_tree().process_frame
+		var rest: float = C.Max.position.x - max_ziel.x
+		if wechsel < 0 and ("W2_TAG1_NAR_0060_2" in Spiel.protokoll.slice(-1) or rest < 200.0):
+			wechsel = 0
+			dauer = maxf(0.6, rest / BAHN_TEMPO / 3.0)
+			von = vor
+			nach = BAHN_WECHSEL[0]
+			zeit = 0.0
+		zeit += Spiel.get_process_delta_time()
+		vor = lerpf(von, nach, smoothstep(0.0, 1.0, minf(1.0, zeit / dauer)))
+		if wechsel >= 0 and zeit >= dauer:
+			wechsel += 1
+			if wechsel >= BAHN_WECHSEL.size():
+				break
+			von = vor
+			nach = BAHN_WECHSEL[wechsel]
+			zeit = 0.0
+		kroete.position.x = C.Max.position.x - vor
+		kroete.sync_buffered_position()
+	if is_instance_valid(kroete):
+		kroete.geste_ende()
+		Spiel.hinstellen(kroete, ende)
+	_bahn_laeuft -= 1
+
+
+## Ohne Sandalen bleibt Max bis zum Ende von Tag 1 barfuß (Runde 9, B37)
+func _barfuss(an := true) -> void:
+	var m := C.Max as CQFigur
+	if not is_instance_valid(m) or not m.hat_animation("stand_barfuss"):
+		return
+	m.idle_animation = "stand_barfuss" if an else "idle"
+	m.talk_animation = "talk_barfuss" if an else "talk"
+	if m.is_inside_tree() and not m.geste_laeuft and not m.is_moving and not m.is_talking:
+		m._play_idle()
+
+
+## Mit geölten Riemen reißen die Sandalen erst im Ziel (Folgeblase W2_TAG1_NAR_0080_2)
+func _riemen_reissen(zeile: String) -> void:
+	if zeile == "W2_TAG1_NAR_0080_2":
+		_barfuss()
+		CQW2Fluege.sandalen()
 
 
 func _bahn_ende() -> void:
@@ -2912,8 +3030,10 @@ func gegenstand_sockel(_obj, iid) -> bool:
 
 #endregion
 
-
 #region Finaltag (R13): Speer, Diskus, Rede-Ringen ##################################################
+const WURFPLATZ := Vector2(690, 320)
+
+
 ## R5-AN-68: Speer und Diskus fliegen nicht in Leonidas. Steht er näher als 150 Pixel an Max, tritt
 ## er zurück, und Max wirft von ihm weg.
 func _wurfbahn_frei() -> void:
@@ -2924,6 +3044,13 @@ func _wurfbahn_frei() -> void:
 	):
 		return
 	var leo: PopochiuCharacter = C.get_character("Leonidas")
+	# Vom Eingang ganz rechts flögen Speer und Diskus sofort aus dem Bild (Runde 9): Max geht an Leonidas
+	# vorbei und wirft über den Platz, Richtung Kampfrichterzelt
+	if C.player.global_position.x > leo.global_position.x and leo.global_position.x > 700.0:
+		if Spiel.testmodus or not (C.player is CQFigur):
+			Spiel.hinstellen(C.player, WURFPLATZ)
+		else:
+			await C.player.laufen_zu(WURFPLATZ, C.player.walk_speed)
 	var dx := leo.global_position.x - C.player.global_position.x
 	if absf(dx) < 150.0:
 		var ziel := Vector2(
@@ -3040,7 +3167,7 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 	var schritte := []
 	for z: String in zeilen:
 		if z.begins_with("@"):
-			schritte.append(_wurf_fliegt.bind(z.substr(1)))
+			schritte.append(CQW2Fluege.wurf.bind(z.substr(1)))
 		else:
 			schritte.append(Spiel.z(z.split("_")[2], z))
 	return schritte
@@ -3048,102 +3175,9 @@ func _mit_wuerfen(zeilen: Array) -> Array:
 
 ## Barfuß schon zum Erzählsatz „Max steht barfuß im heißen Sand“ (Fund B31)
 func _barfuss_im_sand() -> void:
+	_barfuss()
 	if C.Max is CQFigur and C.Max.hat_animation("heisser_sand"):
 		C.Max.geste("heisser_sand", false, CQFigur.GESTE_HALTEN, 0, 0)
-
-
-## Ungeölte Sandalen reißen am Start: beide heben von Max' Füßen ab, eine nach rechts Richtung
-## Agora aus dem Bild, eine steil nach oben Richtung Sonne (R6-FA-06). Läuft neben dem Satz her.
-func _sandalen_fliegen() -> void:
-	var pfad := "res://grafik/gegenstaende/sandale.png"
-	if (
-		CQFigur.gesten_aus()
-		or not ResourceLoader.exists(pfad)
-		or not is_instance_valid(C.Max)
-		or not is_instance_valid(R.current)
-	):
-		return
-	var tex: Texture2D = load(pfad)
-	var fuss: Vector2 = C.Max.position + Vector2(-6, -6)
-	# Sebastian 25.12.2026: „das sieht man nicht richtig … langsamer und deutlicher“. Beide steigen erst flatternd
-	# neben Max auf, bleiben kurz in der Luft stehen und fliegen dann davon.
-	# Je Sandale: Halt in der Luft, Ziel (Agora rechts, Sonne links oben), Wartezeit davor, Blick
-	var wege := [
-		[Vector2(56, -112), Vector2(260, -330), 0.0, -1.0],
-		[Vector2(-66, -132), Vector2(-330, -400), 0.35, 1.0]
-	]
-	for w: Array in wege:
-		_sandale_fliegt(tex, fuss, w)
-	# Der Erzähler setzt ein, wenn beide in der Luft stehen
-	await get_tree().create_timer(1.6).timeout
-
-
-func _sandale_fliegt(tex: Texture2D, fuss: Vector2, weg: Array) -> void:
-	var sp := Sprite2D.new()
-	sp.texture = tex
-	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.scale = Vector2(weg[3], 1.0)  # im Bild zeigt die Spitze nach links
-	sp.z_index = 60
-	sp.position = fuss
-	R.current.add_child(sp)
-	var halt: Vector2 = fuss + weg[0]
-	var ziel: Vector2 = fuss + weg[1]
-	var steigen := func(k: float) -> void:
-		sp.position = fuss.lerp(halt, k) + Vector2(sin(k * TAU * 1.5) * 9.0, 0.0)
-		sp.rotation = sin(k * TAU * 3.0) * 0.22
-	var schweben := func(k: float) -> void:
-		sp.position = halt + Vector2(0.0, sin(k * TAU * 2.0) * 5.0)
-		sp.rotation = sin(k * TAU * 4.0) * 0.16
-	var davon := func(k: float) -> void:
-		sp.position = halt.lerp(ziel, k * k) + Vector2(0.0, sin(k * TAU * 3.0) * 6.0)
-		sp.rotation = lerpf(0.0, 0.35 * weg[3], k) + sin(k * TAU * 5.0) * 0.14
-	var t := sp.create_tween()
-	t.tween_interval(maxf(weg[2], 0.01))
-	t.tween_method(steigen, 0.0, 1.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.tween_method(schweben, 0.0, 1.0, 1.0)
-	t.tween_method(davon, 0.0, 1.0, 2.0)
-	t.tween_callback(sp.queue_free)
-
-
-func _wurf_fliegt(bild: String) -> void:
-	var pfad := "res://grafik/gegenstaende/%s.png" % bild
-	if (
-		Spiel.testmodus
-		or E.cutscene_skipped
-		or not ResourceLoader.exists(pfad)
-		or not is_instance_valid(C.Max)
-		or not is_instance_valid(R.current)
-	):
-		return
-	_flug(load(pfad), C.Max)
-
-
-func _flug(tex: Texture2D, werfer: Node2D) -> void:
-	await get_tree().create_timer(0.75).timeout  # bis zum Abwurf in der Geste (Bild 8 von 11 bis 12)
-	if not is_instance_valid(werfer) or not is_instance_valid(R.current):
-		return
-	var sp := Sprite2D.new()
-	sp.texture = tex
-	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.scale = Vector2.ONE * clampf(28.0 / maxf(tex.get_width(), 1.0), 0.2, 1.0)
-	sp.z_index = 60
-	var spr := werfer.get_node_or_null("Sprite2D") as Sprite2D
-	var richtung := -1.0 if (spr and spr.flip_h) else 1.0
-	var start: Vector2 = werfer.position + Vector2(18.0 * richtung, -70.0)
-	sp.position = start
-	R.current.add_child(sp)
-	var ziel := start + Vector2(420.0 * richtung, -40.0)
-	var t := sp.create_tween().set_parallel()
-	t.tween_method(
-		func(k: float): sp.position = start.lerp(ziel, k) + Vector2(0, -90.0 * sin(PI * k)),
-		0.0,
-		1.0,
-		1.3
-	)
-	t.tween_property(sp, "rotation", TAU * 2.0 * richtung, 1.3)
-	t.tween_property(sp, "scale", sp.scale * 0.5, 1.3)
-	await t.finished
-	sp.queue_free()
 
 
 ## Rede-Ringen (Regeln: skripte/minispiele/rede_ringen.gd, Spielfläche:

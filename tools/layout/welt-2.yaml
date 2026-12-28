@@ -114,6 +114,8 @@ thronsaal_ramses:
     faecherwedler: [1112, 300]     # rechts hinter dem Thron, nicht vor dem Goldteller
   blick:
     faecherwedler: links           # fächelt Ramses zu, auch wenn Max rechts steht
+  gespraech:
+    faecherwedler: [952, 312]      # außer Reichweite des Fächers (Runde 9, A5)
   vordergrund:
     sarkophag: {bild: res://grafik/props/sarkophag.png, pos: [127, 282], skala: 1.25}
     mumienkatze: {bild: res://grafik/props/mumienkatze.png, pos: [232, 176], schatten: false}   # in der Wandnische
@@ -277,6 +279,9 @@ agora:
     touristin: links
     brian: rechts
     strassenmusiker: rechts
+    philosoph: rechts              # die Öffnung der Tonne; sonst dreht sich beim Reden das ganze Fass (Runde 9, A4)
+  gespraech:
+    philosoph: [668, 312]          # vor der Öffnung
   vordergrund:
     heuhaufen: {bild: res://grafik/props/heuhaufen.png, pos: [900, 282], skala: 1.3}   # am Fuß der Adlersäule
     muenzhut: {bild: res://grafik/props/muenzhut.png, pos: [227, 306], schatten: false}   # Hut des Straßenmusikers

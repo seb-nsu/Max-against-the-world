@@ -33,7 +33,7 @@
    "schleife": true
   },
   "walk": {
-   "von": 153,
+   "von": 155,
    "bilder": 15,
    "ms": 71,
    "schleife": true,
@@ -53,7 +53,7 @@
    "schleife": true
   },
   "kopf_kratzen": {
-   "von": 181,
+   "von": 183,
    "bilder": 11,
    "ms": 90,
    "schleife": false,
@@ -91,7 +91,7 @@
    ]
   },
   "panik": {
-   "von": 192,
+   "von": 194,
    "bilder": 8,
    "ms": 90,
    "schleife": true
@@ -244,12 +244,6 @@
     12,
     12,
     12,
-    12,
-    11,
-    10,
-    9,
-    8,
-    7,
     6,
     5,
     4,
@@ -259,7 +253,7 @@
    ]
   },
   "fernbedienung_zielen": {
-   "von": 168,
+   "von": 170,
    "bilder": 13,
    "ms": 85,
    "schleife": false,
@@ -299,7 +293,7 @@
    ]
   },
   "suchen": {
-   "von": 132,
+   "von": 134,
    "bilder": 21,
    "ms": 90,
    "schleife": false,
@@ -387,7 +381,7 @@
   },
   "zettel_reichen": {
    "von": 125,
-   "bilder": 7,
+   "bilder": 9,
    "ms": 120,
    "schleife": false,
    "folge": [
@@ -535,13 +529,13 @@
    "schleife": true
   },
   "panik_ein": {
-   "von": 200,
+   "von": 202,
    "bilder": 5,
    "ms": 70,
    "schleife": false
   },
   "panik_aus": {
-   "von": 205,
+   "von": 207,
    "bilder": 5,
    "ms": 70,
    "schleife": false,
@@ -554,14 +548,14 @@
    ]
   },
   "ei_gehen": {
-   "von": 210,
+   "von": 212,
    "bilder": 8,
    "ms": 95,
    "schleife": true,
    "schritt_px": 96
   },
   "ei_heben": {
-   "von": 218,
+   "von": 220,
    "bilder": 6,
    "ms": 170,
    "folge": [
@@ -582,7 +576,7 @@
    "schleife": false
   },
   "mehlsack_heben": {
-   "von": 224,
+   "von": 226,
    "bilder": 13,
    "ms": 120,
    "schleife": false,
@@ -606,6 +600,67 @@
     10,
     11,
     12
+   ]
+  },
+  "zettel_zeigen": {
+   "von": 125,
+   "bilder": 9,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    1,
+    6,
+    6,
+    5,
+    4
+   ]
+  },
+  "zettel_halten": {
+   "von": 125,
+   "bilder": 9,
+   "ms": 200,
+   "schleife": true,
+   "folge": [
+    4
+   ]
+  },
+  "zettel_reden": {
+   "von": 125,
+   "bilder": 9,
+   "ms": 110,
+   "schleife": true,
+   "folge": [
+    4,
+    8,
+    7,
+    8,
+    4,
+    7,
+    7,
+    8,
+    4,
+    8,
+    8,
+    7
+   ]
+  },
+  "zettel_weg": {
+   "von": 125,
+   "bilder": 9,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    5,
+    6,
+    1,
+    2,
+    0
    ]
   }
  },

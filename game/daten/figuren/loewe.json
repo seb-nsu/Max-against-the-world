@@ -17,14 +17,14 @@
    ]
   },
   "talk": {
-   "von": 111,
+   "von": 113,
    "bilder": 6,
    "ms": 130,
    "schleife": true
   },
   "schnauben": {
    "von": 4,
-   "bilder": 2,
+   "bilder": 4,
    "ms": 130,
    "schleife": false,
    "folge": [
@@ -34,15 +34,16 @@
     1,
     1,
     1,
-    1,
-    0,
-    0,
+    2,
+    2,
+    3,
+    3,
     0,
     0
    ]
   },
   "augen_rollen": {
-   "von": 6,
+   "von": 8,
    "bilder": 4,
    "ms": 140,
    "schleife": false,
@@ -66,7 +67,7 @@
    ]
   },
   "krone_aufstehen": {
-   "von": 10,
+   "von": 12,
    "bilder": 11,
    "ms": 60,
    "schleife": false,
@@ -96,7 +97,7 @@
    ]
   },
   "krone_steht": {
-   "von": 21,
+   "von": 23,
    "bilder": 1,
    "ms": 60,
    "schleife": true,
@@ -105,7 +106,7 @@
    ]
   },
   "bruellen": {
-   "von": 22,
+   "von": 24,
    "bilder": 6,
    "ms": 75,
    "schleife": false,
@@ -142,7 +143,7 @@
    ]
   },
   "krone_drehen": {
-   "von": 28,
+   "von": 30,
    "bilder": 8,
    "ms": 90,
    "schleife": false,
@@ -166,14 +167,14 @@
    ]
   },
   "krone_gehen": {
-   "von": 36,
+   "von": 38,
    "bilder": 16,
    "ms": 80,
    "schleife": false,
    "schritt_px": 64
   },
   "krone_wenden": {
-   "von": 52,
+   "von": 54,
    "bilder": 8,
    "ms": 60,
    "schleife": false,
@@ -198,7 +199,7 @@
    ]
   },
   "krone_nehmen": {
-   "von": 60,
+   "von": 62,
    "bilder": 13,
    "ms": 60,
    "schleife": false,
@@ -241,7 +242,7 @@
    ]
   },
   "krone_sprung": {
-   "von": 73,
+   "von": 75,
    "bilder": 16,
    "ms": 60,
    "schleife": false,
@@ -290,7 +291,7 @@
    ]
   },
   "krone_aufsetzen": {
-   "von": 89,
+   "von": 91,
    "bilder": 22,
    "ms": 60,
    "schleife": false,

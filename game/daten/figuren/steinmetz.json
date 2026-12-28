@@ -17,7 +17,7 @@
    "schleife": true
   },
   "meisseln": {
-   "von": 27,
+   "von": 21,
    "bilder": 17,
    "ms": 80,
    "schleife": true,
@@ -44,7 +44,7 @@
    ]
   },
   "talk": {
-   "von": 21,
+   "von": 15,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -72,7 +72,7 @@
    ]
   },
   "staub_pusten": {
-   "von": 44,
+   "von": 38,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -101,7 +101,7 @@
    ]
   },
   "stirn_wischen": {
-   "von": 52,
+   "von": 46,
    "bilder": 6,
    "ms": 120,
    "schleife": false,
@@ -132,13 +132,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 17,
+   "von": 11,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 10,
+   "von": 8,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -153,6 +153,5 @@
     1
    ]
   }
- },
- "spalten": 27
+ }
 }

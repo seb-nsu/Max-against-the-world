@@ -1681,13 +1681,16 @@ func _morphaeus_faengt_pixel() -> void:
 	await mor.laufen_zu(ziel, 80.0)
 	mor.schauen_zu(pix.position.x)
 	mor.geste("kater_halten", false, CQFigur.GESTE_HALTEN)
-	# PixelLab-Fassung (22.12.2026): Pixel ist ab dem ersten Bild in der Animation (am Boden, 110 px vor Morphäus),
-	# die echte Figur verschwindet sofort; der Text danach wartet, bis er Pixel gefangen hat (Bild 20 bei 100 ms)
+	# Pixel ist ab Bild 16 in der Animation (am Boden, 110 px vor Morphäus); so lange sitzt die echte Figur da und
+	# sieht zu ihm hin (Runde 9, B30). Der Text danach wartet, bis er Pixel gefangen hat (Bild 20 bei 100 ms)
+	var griff := mor.bild_zeit("kater_halten", 16)
+	pix.schauen_zu(mor.position.x)
+	await Spiel.get_tree().create_timer(griff).timeout
 	if is_instance_valid(pix):
 		pix.visible = false
 		Spiel.hinstellen(pix, mor.position + Vector2(0, 2))  # Pixels Sätze kommen aus Morphäus' Armen
 		_pixel_gefangen = true
-	await Spiel.get_tree().create_timer(2.1).timeout
+	await Spiel.get_tree().create_timer(maxf(0.1, 2.1 - griff)).timeout
 
 
 func _pixel_wieder_frei() -> void:
@@ -3552,7 +3555,9 @@ func _rollen(h: CQFigur) -> void:
 	_hausmeister_rollt = false
 
 
-const TASSE_GEHE := Vector2(1068, 330)
+## Rechts neben dem Tisch: Von hier reicht Pixels Pfote bis zur Tasse; vorn vor dem Tisch blieb sie unter der
+## Platte (Runde 9, B52)
+const TASSE_GEHE := Vector2(1106, 302)
 
 
 func _pixel_an_den_tisch() -> void:
@@ -3565,14 +3570,18 @@ func _pixel_an_den_tisch() -> void:
 	):
 		return
 	await pix.laufen_zu(TASSE_GEHE, 120.0)
-	pix.schauen_zu(TASSE_GEHE.x + 20.0)
+	pix.schauen_zu(TASSE_GEHE.x - 20.0)
 
 
 ## Schalter W3_KAFFEE wechselt den Hintergrund auf „Kaffee am Boden“ (Layout hintergrund_nach); das
 ## alte Bild blendet darüber aus, statt hart zu springen.
 func _kaffee_kippt() -> void:
-	var raum := R.current
-	_hintergrund_blende("W3_KAFFEE")
+	# Runde 9 (B52): Die Tasse kippte ohne Pixels Zutun. Jetzt schlägt er in dem Moment zu, in dem sie fällt.
+	var pix := C.get_character("Pixel") as CQFigur
+	if not CQFigur.gesten_aus() and pix and pix.is_inside_tree() and pix.hat_animation("tasse"):
+		pix.geste("tasse", false)
+		await E.wait(pix.bild_zeit("tasse", 11))
+	_hintergrund_blende("W3_KAFFEE", 0.4)
 
 
 ## Setzt einen Schalter, der über „hintergrund_nach“ das Raumbild wechselt, und blendet das alte Bild

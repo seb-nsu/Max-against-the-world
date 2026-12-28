@@ -45,7 +45,7 @@
    ]
   },
   "megafon": {
-   "von": 108,
+   "von": 109,
    "bilder": 7,
    "ms": 150,
    "schleife": false,
@@ -72,23 +72,28 @@
   },
   "handy_nehmen": {
    "von": 83,
-   "bilder": 9,
+   "bilder": 10,
    "ms": 110,
    "schleife": false,
    "folge": [
     0,
     1,
     2,
-    3,
-    4,
-    5,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    6,
     6,
     7,
-    8,
-    8,
-    8,
-    8,
-    8,
     8,
     8,
     8,
@@ -144,7 +149,7 @@
    "schleife": false
   },
   "aufkleber_polieren": {
-   "von": 115,
+   "von": 116,
    "bilder": 24,
    "ms": 120,
    "schleife": false,
@@ -241,7 +246,7 @@
    ]
   },
   "gestank_flucht": {
-   "von": 92,
+   "von": 93,
    "bilder": 16,
    "ms": 120,
    "schleife": false,
@@ -281,7 +286,7 @@
    ]
   },
   "amboss": {
-   "von": 139,
+   "von": 140,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -329,7 +334,7 @@
    "schleife": true
   },
   "aufrappeln": {
-   "von": 142,
+   "von": 143,
    "bilder": 12,
    "ms": 110,
    "schleife": false,
@@ -353,7 +358,7 @@
    ]
   },
   "aufkleber_kurz": {
-   "von": 115,
+   "von": 116,
    "bilder": 24,
    "ms": 120,
    "schleife": false,

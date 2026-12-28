@@ -1310,3 +1310,12 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Vor „alles eingebaut“ die Fundliste gegen den Stand abgleichen.** Fünf von 85 Punkten hatte der Erzeuger wieder zurückgesetzt; gefunden hat es erst ein Abgleich jeder Zeilen-ID mit den Tabellen.
 - **Lange Gesten brauchen einen bewegten Mund.** Ist die Geste so lang wie der Satz, den Mund aus `talk` in die gehaltenen Bilder setzen (Kopf suchen, nur die Mundpunkte einsetzen) und alle zwei Takte wechseln. Läuft dieselbe Geste auch stumm, eine zweite Fassung anlegen (`zeigen_sprechen`).
 - **Laufwege begründen.** „Warum rennt er dahin?“ war eine berechtigte Frage: Wer ausrutscht, tritt auf eine Schale, die auf seinem Weg liegt.
+
+### Zweiter Teil: 163 Funde zu Welt 2, Welt 3 und Tempo
+
+- **Nichts blockieren, was neben dem Satz laufen soll.** `_szene` wartet auf jede Funktion in der Liste. Flug, Lauf und Fallen darum aus einer Funktion starten, die selbst nicht wartet, und mit einer zweiten (`_katapult_zu_ende`) vor dem nächsten Schritt einsammeln.
+- **Gegenstände lösen sich im Bild der Bewegung, nicht nach einer Wartezeit.** Speer und Diskus hängen am Start der Wurfanimation und an `bild_zeit()`. So stimmt es auch beim zweiten und dritten Wurf. Vorher prüfen, ob es bis zum Bildrand überhaupt Platz zum Fliegen gibt.
+- **Eine Figur schaut beim Reden immer zu Max.** Redet sie mit jemand anderem, für die Szene `blick_fest` setzen und danach leeren.
+- **Ursache und Wirkung zusammen zeigen.** Pixels Pfotenhieb und die fallende Tasse lagen zwei Sätze auseinander. Beides gehört in dieselbe Funktion.
+- **Kleidung zwischen Bewegungen vergleichen.** Max flog barfuß vom Hebel, saß darauf aber mit Schuhen. Das sieht man nur in der Aufnahme im Raum, nicht im Blatt.
+- **Auszüge statt Budget erhöhen.** `welt_2.gd` war über 3.500 Zeilen; alles, was fliegt, liegt jetzt in `objekte/cq_w2_fluege.gd`.
