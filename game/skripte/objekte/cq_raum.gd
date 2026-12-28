@@ -112,11 +112,12 @@ func tiefe_anwenden() -> void:
 		chr.update_scale()
 		# Die Raum-„skala“ verkleinert die Figuren, soll sie aber nicht verlangsamen: Popochiu
 		# multipliziert das Tempo mit der Größe, auf dem Dorfplatz lief Max deshalb hinten 43 und
-		# vorn 108 px/s (Review 17.11., X-03). Ausgleich um 1/skala, die Beine laufen im selben
-		# Maß schneller (CQFigur._gang_tempo), die Tiefe hinten bleibt spürbar.
+		# vorn 108 px/s (Review 17.11., X-03). Ausgleich um 1/Wurzel(skala), die Beine laufen im selben
+		# Maß schneller (CQFigur._gang_tempo), die Tiefe hinten bleibt spürbar. Mit vollem Ausgleich
+		# liefen sie 40 % schneller als sonst (Tempo-Prüfung 28.12.2026).
 		if vorn < 1.0 and chr.walk_speed > 0.0:
-			chr.walk_speed_override = chr.walk_speed / vorn
-			chr.set_meta("gang_tempo", 1.0 / vorn)
+			chr.walk_speed_override = chr.walk_speed / sqrt(vorn)
+			chr.set_meta("gang_tempo", 1.0 / sqrt(vorn))
 		elif chr.has_meta("gang_tempo"):
 			chr.remove_meta("gang_tempo")
 			chr.walk_speed_override = 0.0

@@ -806,6 +806,7 @@ func _wecker_warten() -> void:
 ## Die schwarze Katze der Simulation läuft immer gleich über die Bordsteinkante, von rechts nach
 ## links, alle 20 Sekunden (Déjà-vu, W3_SIM_MAX_0040; Platzierung W3-R06_platzierung.json)
 const KATZE_WEG := [1300.0, -60.0, 306.0]  # von x, nach x, Fußlinie
+const KATZE_TEMPO := 45.0  # px/s, gemütlich
 var _katze_laeuft := false
 
 
@@ -824,9 +825,11 @@ func _katze_schleife() -> void:
 		# Beine im Takt des Wegs wie bei laufen_zu (Animationsprüfung 10.12.2026: vorher rutschten die
 		# Pfoten, weil das Tempo am Beinfaktor vorbei lief)
 		if k is CQFigur:
-			(k as CQFigur)._gang_tempo((k as CQFigur)._bein_faktor("walk", 55.0))
+			(k as CQFigur)._gang_tempo((k as CQFigur)._bein_faktor("walk", KATZE_TEMPO))
 		var tw := k.create_tween()
-		tw.tween_property(k, "position:x", KATZE_WEG[1], (KATZE_WEG[0] - KATZE_WEG[1]) / 55.0)
+		tw.tween_property(
+			k, "position:x", KATZE_WEG[1], (KATZE_WEG[0] - KATZE_WEG[1]) / KATZE_TEMPO
+		)
 		await tw.finished
 		if not is_instance_valid(k):
 			break
@@ -1467,7 +1470,7 @@ func _locher_fliegt() -> void:
 	locher.z_index = 40
 	locher.position = start
 	raum.add_child(locher)
-	var dauer := 3.2  # Zeitlupe
+	var dauer := 8.0  # Zeitlupe: noch unterwegs, wenn der Erzähler von der Konfettispur spricht
 	var t := raum.create_tween()
 	t.tween_method(
 		func(k: float):

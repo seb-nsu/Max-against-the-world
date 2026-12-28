@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 336,
+   "ms": 672,
    "schleife": true,
    "folge": [
     2,

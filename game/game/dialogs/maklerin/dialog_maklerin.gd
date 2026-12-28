@@ -84,7 +84,7 @@ func _toadi_kommt() -> void:
 		if Spiel.figur_im_weg(p, [t]) == null:
 			ziel = p
 			break
-	await t.laufen_zu(ziel, 150.0)
+	await t.laufen_zu(ziel, 120.0)
 	t.schauen_zu(mx.x)
 	if t.hat_animation("keuchen"):
 		await t.geste("keuchen")

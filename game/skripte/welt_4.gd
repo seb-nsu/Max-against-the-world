@@ -3203,7 +3203,7 @@ func _wurf_abschliessen() -> void:
 ## Werbepause steht auf dem Podest. Zum Ausrutschen läuft er auf den freien Boden rechts davon, damit er und die
 ## Schale nicht über Podest und Max liegen; danach steht er wieder oben (Sebastian 27.12.2026).
 const PODEST := Vector2(693, 271)
-const RUTSCHPLATZ := Vector2(796, 306)
+const RUTSCHPLATZ := Vector2(790, 306)
 
 
 func _werbepause() -> CQFigur:
@@ -3217,10 +3217,12 @@ func _werbepause_vom_podest() -> void:
 	var w := _werbepause()
 	if w == null:
 		return
-	await w.laufen_zu(RUTSCHPLATZ, 230.0, "rennen")
+	# Er springt schwungvoll herunter, die Schale liegt einen Schritt vor ihm. Vorher rannte er grundlos auf sie zu
+	# (Sebastian, 28.12.2026)
+	w.schauen_zu(w.position.x + 100.0)
+	await _werbepause_huepft(w, RUTSCHPLATZ, "sprung_kurz", 0.4, 0.6)
 	if not is_instance_valid(w) or CQFigur.gesten_aus():
 		return
-	w.schauen_zu(w.position.x + 100.0)
 	C.Max.schauen_zu(w.position.x)
 	if not Spiel.zeile_gesagt.is_connected(_werbepause_rappelt):
 		Spiel.zeile_gesagt.connect(_werbepause_rappelt)
@@ -3268,17 +3270,21 @@ func _werbepause_springt() -> void:
 	var seite := -1.0 if C.Max.position.x < w.position.x else 1.0
 	w.schauen_zu(w.position.x + seite * 100.0)
 	var ziel := Vector2(PODEST.x + (66.0 if seite > 0.0 else 40.0), 312.0)
+	await _werbepause_huepft(w, ziel, "sprung", 0.8, 0.9)
+
+
+func _werbepause_huepft(w: CQFigur, ziel: Vector2, geste: String, ab: float, flug: float) -> void:
 	var t := w.create_tween()
-	t.tween_interval(0.8)
+	t.tween_interval(ab)
 	t.tween_method(
 		func(pos: Vector2):
 			w.position = pos
 			w.sync_buffered_position(),
 		w.position,
 		ziel,
-		0.9
+		flug
 	)
-	await w.geste("sprung")
+	await w.geste(geste)
 
 
 ## Werbepause rennt nach rechts aus dem Bild (WERB_NAR_0200, PC-Liste Zeile 20): Renn-Gang aus dem Lauf-Rig.

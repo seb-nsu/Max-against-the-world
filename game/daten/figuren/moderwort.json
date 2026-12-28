@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {
@@ -27,7 +27,25 @@
    "von": 50,
    "bilder": 8,
    "ms": 150,
-   "schleife": true
+   "schleife": true,
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    5,
+    4,
+    3,
+    4,
+    5,
+    6,
+    5,
+    7,
+    0
+   ]
   },
   "niesen": {
    "von": 58,

@@ -211,7 +211,16 @@ func _nur_kulisse() -> void:
 	z_index = -1
 
 
+var _leuchten_dran := false
+
+
+func _leuchten_ruf(blase: String) -> void:
+	if blase == "W4_FABR_NAR_0270_2":
+		_leuchten_dran = true
+
+
 func _sturz() -> void:
+	Spiel.zeile_gesagt.connect(_leuchten_ruf)
 	var pixel = C.get_character("Pixel")
 	var mat: Material = null
 	if C.Max is CQFigur and C.Max.get_node_or_null("Sprite2D"):
@@ -289,6 +298,10 @@ func _sturz_ablauf(kaese: Sprite2D, kater: Sprite2D) -> void:
 	kater.visible = false
 	if not await _platsch([2, 4]):
 		return
+	# Das Leuchten kommt mit „SPLASH. Grüngelbes Leuchten.“, nicht davor
+	while not _leuchten_dran:
+		if not await _warte(0.05):
+			return
 	await _leuchtet()
 
 
@@ -345,7 +358,7 @@ func _leuchtet() -> void:
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_leuchten.material = mat
 	add_child(_leuchten)
-	await _verlauf(1.3, func(k: float): _leuchten.modulate.a = absf(sin(k * PI * 2.0)) * 0.9)
+	await _verlauf(2.6, func(k: float): _leuchten.modulate.a = absf(sin(k * PI * 2.0)) * 0.9)
 
 
 #endregion

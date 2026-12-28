@@ -1301,3 +1301,12 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Beide Beine wechseln:** Wirkt ein Gang wie Hinken, die zweite Hälfte aus der ersten ableiten und die Farben von vorderem und hinterem Bein tauschen.
 - **Eine Reparatur per Skript kann neue Fehler malen.** Die erste Fassung des Speerschafts lief quer über die Hose. Jede geänderte Zelle mindestens dreifach vergrößert ansehen, auch nach dem Entfernen von Farbresten (fliegende Haare und Tropfen sind keine Reste).
 - **Bricht Godot in der Cloud beim Zeichnen ab,** hilft `GALLIUM_OVERRIDE_CPU_CAPS=avx`.
+
+## 61. Neunte Nacharbeit: Tempo aller 802 Animationen (28. Dezember 2026)
+
+- **Geste zum Satz, nicht davor.** Die meisten Tempo-Funde waren keine zu schnellen Bilder, sondern stumme Gesten vor dem Satz („vor“). Erst den Zeitpunkt prüfen (mit, am_ende, vorlauf, halten_mit), dann die Länge.
+- **Ruhe-Atmen über 2,5 Sekunden je Atemzug.** Mit 320 ms je Bild wirkten 97 Figuren, als wären sie gerannt; jetzt rund 740 ms. Figuren, deren `idle` sich selbst hebt, bekommen kein zweites Heben aus `stand_masse.py`.
+- **Redegesten in Welt 1 und 2 kommen aus `tools/reden_gesten.py`.** Änderungen von Hand im Block `<reden_pose>` überschreibt der nächste Lauf mit `--erzeugen`. Ausnahmen gehören dort in `FEST`, `SEKUNDEN` oder `ART`.
+- **Vor „alles eingebaut“ die Fundliste gegen den Stand abgleichen.** Fünf von 85 Punkten hatte der Erzeuger wieder zurückgesetzt; gefunden hat es erst ein Abgleich jeder Zeilen-ID mit den Tabellen.
+- **Lange Gesten brauchen einen bewegten Mund.** Ist die Geste so lang wie der Satz, den Mund aus `talk` in die gehaltenen Bilder setzen (Kopf suchen, nur die Mundpunkte einsetzen) und alle zwei Takte wechseln. Läuft dieselbe Geste auch stumm, eine zweite Fassung anlegen (`zeigen_sprechen`).
+- **Laufwege begründen.** „Warum rennt er dahin?“ war eine berechtigte Frage: Wer ausrutscht, tritt auf eine Schale, die auf seinem Weg liegt.

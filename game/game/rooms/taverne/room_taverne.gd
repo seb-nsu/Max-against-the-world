@@ -234,7 +234,9 @@ func r1c_loesen(mit_frage := true) -> void:
 ## (Review Fund 18; vorher geschah an dieser Stelle nichts).
 ## Humbert und der Keller (W1-B05, Sebastian 25. Dezember 2026): Er steht hinter dem Tresen, stellt den
 ## Krug an der freien Stelle ab, greift den Riegel und verschwindet durch die Tür nach unten.
-const KRUG_STAND := Vector2(166, 244)  # Humberts Füße beim Abstellen, Blick nach links
+## Humberts Füße beim Abstellen, Blick nach rechts: Der Krug steht dann mitten auf der Platte zwischen dem Holzkrug
+## und dem Topf (vorher links an der Hinterkante, er schwebte vor dem Dunkel darunter; Sebastian, 28. Dezember 2026)
+const KRUG_STAND := Vector2(162, 244)
 const TUER_STAND := Vector2(133, 217)  # hier liegt seine Faust auf dem Riegel
 const TUER_ECKE := Vector2(141, 95)
 const TUER_MITTE := 171.0
@@ -265,10 +267,9 @@ func _krug_zeigen(ja: bool) -> void:
 		return
 	_krug = _ding("w1_krug", Vector2.ZERO, 246.0)
 	var k := absf(C.Humbert.scale.x)
-	_krug.flip_h = true
 	_krug.modulate = aktuelles_licht()
 	_krug.scale = Vector2(k, k)
-	_krug.position = Vector2(KRUG_STAND.x - 50.0 * k, 246.0)
+	_krug.position = Vector2(KRUG_STAND.x + (50.0 - _krug.texture.get_width()) * k, 246.0)
 	_krug.offset = Vector2(0, (KRUG_STAND.y - 246.0) / k - 71.0 - 27.0)
 
 
@@ -279,12 +280,11 @@ func _krug_in_der_hand(sp: Sprite2D) -> Sprite2D:
 	hand.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hand.region_enabled = true
 	hand.modulate = aktuelles_licht()
-	hand.flip_h = true
 	hand.centered = false
 	var k := absf(C.Humbert.scale.x)
 	hand.scale = Vector2(k, k)
 	hand.position = Vector2(KRUG_STAND.x, 246.0)
-	hand.offset = Vector2(109.0 - 157.0, (KRUG_STAND.y - 246.0) / k - 206.0)
+	hand.offset = Vector2(130.0 - 109.0, (KRUG_STAND.y - 246.0) / k - 206.0)
 	$Props.add_child(hand)
 	var letztes: int = C.Humbert.sheet_bild("keller", 5)
 	var folgen := func():
@@ -299,7 +299,7 @@ func _krug_in_der_hand(sp: Sprite2D) -> Sprite2D:
 
 func _krug_bewegen(aufnehmen: bool) -> void:
 	var hum := C.Humbert as CQFigur
-	hum.schauen_zu(0.0)
+	hum.schauen_zu(400.0)
 	var ap := hum.get_node("AnimationPlayer") as AnimationPlayer
 	var hand: Sprite2D
 	if aufnehmen:
@@ -342,8 +342,8 @@ func _humbert_durch_die_tuer(hinein: bool) -> void:
 			e + Vector2(59, 0),
 			e + Vector2(59, 39),
 			e + Vector2(55, 39),
-			e + Vector2(55, 61),
-			e + Vector2(0, 61)
+			e + Vector2(55, 93),
+			e + Vector2(0, 93)
 		]
 	)
 	maske.position = Vector2(0, 157)
@@ -366,7 +366,7 @@ func _humbert_durch_die_tuer(hinein: bool) -> void:
 		var eltern: Node = maske if drin else $Props
 		if kopie.get_parent() != eltern:
 			kopie.reparent(eltern, false)
-		var tief := DUCKEN * minf(k, 1.0) + 62.0 * maxf(k - 1.0, 0.0)
+		var tief := DUCKEN * minf(k, 1.0) + 95.0 * maxf(k - 1.0, 0.0)
 		var x := lerpf(TUER_STAND.x, TUER_MITTE, minf(k, 1.0))
 		kopie.frame = hum.sheet_bild("gehen_leer", int(k * 6.0) % 8)
 		kopie.position = Vector2(roundf(x), 0.0 if drin else TUER_STAND.y)
@@ -376,7 +376,7 @@ func _humbert_durch_die_tuer(hinein: bool) -> void:
 		kopie.modulate = licht.lerp(Color(0.25, 0.18, 0.22), clampf((k - 0.8) * 1.2, 0.0, 1.0))
 	stelle.call(0.0 if hinein else 2.0)
 	var t := create_tween()
-	t.tween_method(stelle, 0.0 if hinein else 2.0, 2.0 if hinein else 0.0, 2.2)
+	t.tween_method(stelle, 0.0 if hinein else 2.0, 2.0 if hinein else 0.0, 2.6)
 	await t.finished
 	maske.queue_free()
 	kopie.queue_free()

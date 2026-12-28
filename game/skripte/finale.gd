@@ -593,13 +593,30 @@ func _fernbedienung_abgeben() -> void:
 ## „Opa nimmt das Ei aus dem Karton und legt es feierlich in die linke Fassung. Dann den Mehlsack in die
 ## rechte.“ (FI_DACH_NAR_0080): Er holt das Ei vor dem Satz und trägt es während des Satzes zur Maschine
 ## (Fund B11, 27.12.2026). Vorher hob er es rechts vor der Maschine vom leeren Boden auf.
-const OPA_AM_KARTON := Vector2(212, 312)
+const OPA_AM_KARTON := Vector2(168, 308)
 const OPA_AN_MASCHINE := Vector2(380, 292)
 const OPA_DANEBEN := Vector2(434, 300)
+const SACK_AM_BODEN := Vector2(389, 300)  # hier greift er in „mehlsack_heben“ hin
+## Vorderwand des Kartons im Raumbild: Sie liegt beim Griff vor Hand und Ei, so kommt das Ei aus dem Karton
+const KARTON_VORN := [
+	Vector2(56, 303),
+	Vector2(66, 300),
+	Vector2(80, 303),
+	Vector2(112, 306),
+	Vector2(126, 298),
+	Vector2(143, 291),
+	Vector2(157, 299),
+	Vector2(145, 311),
+	Vector2(145, 360),
+	Vector2(56, 360)
+]
 const FASSUNG_LINKS := Vector2(347, 162)
 const FASSUNG_RECHTS := Vector2(386, 163)
 var _opa_platz := Vector2.INF
 var _fassungen := []
+var _opa_sack: Sprite2D
+var _opa_karton: Polygon2D
+var _sack_fertig := true
 
 
 func _opa_ei_szene() -> Array:
@@ -613,11 +630,47 @@ func _opa_holt_ei() -> void:
 	_opa_platz = opa.position
 	if CQFigur.gesten_aus():
 		return
-	await opa.laufen_zu(OPA_AM_KARTON, 130.0)
+	_sack_bereitstellen(opa)
+	_karton_davor()
+	await opa.laufen_zu(OPA_AM_KARTON, 85.0)
 	opa.schauen_zu(OPA_AM_KARTON.x - 100.0)
 	await opa.geste("ei_einsetzen", true, CQFigur.GESTE_HALTEN)
 	_opa_traegt_ei(opa)  # läuft während des Satzes weiter
 	Spiel.zeile_gesagt.connect(_mehlsack_dazu)
+
+
+## Der Mehlsack steht neben der Maschine bereit; er erscheint, während Opa gerade davor vorbeigeht.
+func _sack_bereitstellen(opa: CQFigur) -> void:
+	while (
+		is_instance_valid(opa) and opa.is_inside_tree() and opa.position.x > SACK_AM_BODEN.x + 6.0
+	):
+		await Spiel.get_tree().process_frame
+		if CQFigur.gesten_aus() or _opa_platz == Vector2.INF:
+			return
+	if not is_instance_valid(R.current) or not is_instance_valid(opa):
+		return
+	_opa_sack = Sprite2D.new()
+	_opa_sack.texture = load("res://grafik/props/f_mehlsack_boden.png")
+	_opa_sack.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_opa_sack.scale = Vector2.ONE * absf(opa.scale.x)
+	_opa_sack.offset = Vector2(0, -20)
+	_opa_sack.position = SACK_AM_BODEN + Vector2(0, -1)
+	(R.current.get_node_or_null("Props") as Node).add_child(_opa_sack)
+
+
+func _karton_davor() -> void:
+	var grund = R.current.get_prop("Background")
+	if not is_instance_valid(grund) or grund.texture == null:
+		return
+	_opa_karton = Polygon2D.new()
+	_opa_karton.texture = grund.texture
+	_opa_karton.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_opa_karton.modulate = grund.modulate
+	var ecken := PackedVector2Array(KARTON_VORN)
+	_opa_karton.polygon = Transform2D(0.0, Vector2(0, -OPA_AM_KARTON.y - 4.0)) * ecken
+	_opa_karton.uv = ecken
+	_opa_karton.position = Vector2(0, OPA_AM_KARTON.y + 4.0)
+	(R.current.get_node("Props") as Node).add_child(_opa_karton)
 
 
 func _opa_traegt_ei(opa: CQFigur) -> void:
@@ -637,12 +690,30 @@ func _mehlsack_dazu(blase: String) -> void:
 	if blase != "FI_DACH_NAR_0080_2":
 		return
 	Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
-	# Er tritt zur Seite, damit beide Fassungen zu sehen sind
+	# Er tritt zur Seite, damit beide Fassungen zu sehen sind, hebt den Sack vom Boden und schiebt ihn hinein. Vorher
+	# erschien nur ein brauner Sack auf der braunen Maschine (Sebastian, 28.12.2026).
 	var opa = C.get_character("Opa")
 	if opa is CQFigur and opa.is_inside_tree() and not CQFigur.gesten_aus():
+		_sack_fertig = false
+		opa.geste_ende()
 		await opa.laufen_zu(OPA_DANEBEN, 90.0, "walk", true)
+		if _opa_platz != Vector2.INF and not CQFigur.gesten_aus():
+			opa.schauen_zu(FASSUNG_RECHTS.x - 40.0)
+			opa.geste("mehlsack_heben", false)
+			await Spiel.get_tree().create_timer(2 * 0.12).timeout
+			_sack_weg()
+			await Spiel.get_tree().create_timer(13 * 0.12).timeout
+	_sack_weg()
 	if _opa_platz != Vector2.INF:
 		_in_fassung("res://grafik/props/f_mehlsack_klein.png", FASSUNG_RECHTS)
+		if not CQFigur.gesten_aus():
+			await Spiel.get_tree().create_timer(0.7).timeout
+	_sack_fertig = true
+
+
+func _sack_weg() -> void:
+	if is_instance_valid(_opa_sack):
+		_opa_sack.queue_free()
 
 
 func _in_fassung(pfad: String, wo: Vector2) -> void:
@@ -662,6 +733,12 @@ func _in_fassung(pfad: String, wo: Vector2) -> void:
 func _opa_ei_fertig() -> void:
 	if Spiel.zeile_gesagt.is_connected(_mehlsack_dazu):
 		Spiel.zeile_gesagt.disconnect(_mehlsack_dazu)
+	while not _sack_fertig and not CQFigur.gesten_aus():
+		await Spiel.get_tree().process_frame
+	_sack_fertig = true
+	_sack_weg()
+	if is_instance_valid(_opa_karton):
+		_opa_karton.queue_free()
 	var opa = C.get_character("Opa")
 	var platz := _opa_platz
 	_opa_platz = Vector2.INF
@@ -674,7 +751,7 @@ func _opa_ei_fertig() -> void:
 	if platz == Vector2.INF or not opa is CQFigur or not opa.is_inside_tree():
 		return
 	opa.geste_ende()
-	await opa.laufen_zu(platz, 130.0)
+	await opa.laufen_zu(platz, 85.0)
 	opa.hinstellen(platz)
 	opa.schauen_zu(C.Max.position.x)
 
@@ -836,7 +913,10 @@ func _aufstellen(c: PopochiuCharacter, platz: Vector2) -> void:
 	if Spiel.testmodus or E.cutscene_skipped:
 		Spiel.hinstellen(c, platz)
 	else:
-		await c.laufen_zu(platz, 110.0)
+		# höchstens so schnell, wie die Beine tragen (Opa rutschte mit 110 px/s)
+		var natuerlich: float = c.gang_tempo_natuerlich()
+		var tempo := 110.0 if natuerlich <= 0.0 else minf(110.0, natuerlich * CQFigur.BEINE_MAX)
+		await c.laufen_zu(platz, tempo)
 
 
 func _kommt(schalter: String) -> void:

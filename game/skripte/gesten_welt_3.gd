@@ -38,7 +38,7 @@ const ZEILE := {
 	"W3_SOFA_PIX_0520": ["PIX", "ohrfeige", "vor"],  # Pixel springt ins Traumbild, erste Ohrfeige (W3-07)
 	"W3_SOFA_PIX_0540": ["PIX", "ohrfeige", "vor"],  # zweite Ohrfeige
 	# Tür und Schmidt (Rätsel 5)
-	"W3_TUER_MAX_0150": ["MAX", "code_sicht", "vor"],  # Code-Sicht einschalten
+	"W3_TUER_MAX_0150": ["MAX", "code_sicht", "mit"],  # Code-Sicht einschalten
 	"W3_TUER_SCH_0220": ["SCH", "stumm", "mit"],  # zeigt auf seinen Hals
 	# Küche der Orakel-Oma (Rätsel 4)
 	"W3_KUCH_ORA_0010": ["ORA", "ofen", "mit"],  # Backblech in den Ofenhandschuhen
@@ -51,42 +51,42 @@ const ZEILE := {
 	"W3_TURM_SCH_0030": ["SCH", "kopierer", "vor"],
 	# W3_TURM_NAR_0080 (Zeitlupe): in welt_3.gd, Pose wird gehalten (R5-AN-72)
 	"W3_TURM_SCH_0110": ["SCH", "hausschuh", "mit"],  # alle heben ein Bein mit Hausschuh
-	"W3_TURM_MAX_0380": ["MAX", "hochhalten", "mit"],  # hebt die Tasse
+	"W3_TURM_MAX_0380": ["MAX", "hochhalten_sprechen", "mit"],  # hebt die Tasse
 	"W3_TURM_SCH_0430": ["SCH", "brille_ab", "vor"],
 	"W3_TURM_SCH_0450": ["SCH", "akte", "mit"],  # hält Max die Akte hin
 	# Basis und Terminal (Rätsel 7, 13)
 	"W3_TERM_MAX_0080": ["MAX", "tippen", "mit"],
 	"W3_TERM_MAX_0120": ["MAX", "tippen", "mit"],
 	"W3_TERM_MAX_0150": ["MAX", "tippen", "mit"],
-	"W3_TERM_PIX_0130": ["PIX", "morse", "vor"],  # Miau-Morse am Terminal der Basis
+	"W3_TERM_PIX_0130": ["PIX", "morse", "mit"],  # Miau-Morse am Terminal der Basis
 	"W3_TERM_PIX_0220": ["PIX", "kabel", "mit"],
 	"W3_TERM_PIX_0230": ["PIX", "kabel", "mit"],
 	"W3_TERM_PIX_0240": ["PIX", "kabel", "mit"],
 	"W3_TERM_PIX_0250": ["PIX", "kabel", "mit"],
 	"W3_TERM_PIX_0300": ["PIX", "kabel", "mit"],
 	"W3_BAS_KAL_0040": ["KAL", "fluestern", "statt_talk"],  # Schraubenzieher im Mund
-	"W3_BAS_MAX_0060": ["MAX", "tasche", "vor"],
+	"W3_BAS_MAX_0060": ["MAX", "tasche", "mit"],
 	"W3_BAS_KAL_0110": ["KAL", "lachen", "mit"],
 	"W3_BAS_KAL_0150": ["KAL", "zeigen", "mit"],  # zeigt aufs Terminal
-	"W3_BAS_KAL_0160": ["KAL", "kabel", "vor"],  # Kabel an Pixels Halsband
+	"W3_BAS_KAL_0160": ["KAL", "kabel", "mit"],  # Kabel an Pixels Halsband
 	"W3_BAS_REB_0180": ["REB", "karton", "mit"],
-	"W3_PIEP_PIX_0010": ["PIX", "tasse", "vor"],  # Tasse vom Tisch schieben
+	"W3_PIEP_PIX_0010": ["PIX", "tasse", "mit"],  # Tasse vom Tisch schieben
 	"W3_PIEP_KAL_0040": ["KAL", "entsetzt", "mit"],  # starrt auf die Pfütze
-	"W3_PIEP_NAR_0050": ["PIE", "hochfahren", "vor"],
-	"W3_PIEP_PIE_0060": ["PIE", "piepen", "mit"],
+	"W3_PIEP_NAR_0050": ["PIE", "hochfahren", "mit"],
+	"W3_PIEP_PIE_0060": ["PIE", "piepen", "statt_talk"],
 	"W3_PIEP_PIE_0100": ["PIE", "piepen", "statt_talk"],  # Piepsi hat keinen Mund: Piepen ist sein Reden (R5-AN-17)
 	"W3_PIEP_PIE_0170": ["PIE", "drucken", "vor"],
 	"W3_PIEP_PIE_0240": ["PIE", "piepen", "statt_talk"],
-	"W3_PIEP_KAL_0190": ["KAL", "tabelle", "vor"],  # sortiert dreimal um
+	"W3_PIEP_KAL_0190": ["KAL", "tabelle", "mit"],  # sortiert dreimal um
 	"W3_PIEP_KAL_0210": ["KAL", "fluestern", "statt_talk"],
 	"W3_ENDE_KAL_0030": ["KAL", "jubel", "mit"],  # am Terminal, aufgeregt
-	"W3_ENDE_MAX_0120": ["MAX", "hochhalten", "mit"],  # Zelle fest in der Hand
+	"W3_ENDE_MAX_0120": ["MAX", "hochhalten_sprechen", "mit"],  # Zelle fest in der Hand
 	# Laboreingang (Rätsel 8)
 	"W3_EING_HAU_0010": ["HAU", "verbeugen", "vor"],
-	"W3_EING_MAX_0020": ["MAX", "zeigen", "mit"],  # zeigt auf die Panzertür
+	"W3_EING_MAX_0020": ["MAX", "zeigen_sprechen", "mit"],  # zeigt auf die Panzertür
 	"W3_EING_HAU_0150": ["HAU", "wischen", "mit"],
-	"W3_EING_MAX_0160": ["MAX", "gedankentrick", "vor"],
-	"W3_EING_HAU_0200": ["HAU", "lesen", "vor"],  # nimmt die Seite mit beiden Händen
+	"W3_EING_MAX_0160": ["MAX", "gedankentrick", "mit"],
+	"W3_EING_HAU_0200": ["HAU", "lesen", "mit"],  # nimmt die Seite mit beiden Händen
 	"W3_EING_MAX_0240": ["HAU", "arm_drehen", "vor"],  # geölt: der Arm dreht wieder
 	# Suppe (Rätsel 12)
 	"W3_SUPP_VIE_0020": ["VIE", "glueckskeks", "vor"],  # bricht ihn auf
@@ -95,7 +95,7 @@ const ZEILE := {
 	"W3_SUPP_VIE_0100": ["VIE", "schale_hinstellen", "vor"],
 	"W3_SUPP_MAX_0110": ["MAX", "nudeln", "vor"],  # isst
 	"W3_SUPP_WEI_0120": ["WEI", "weinen", "mit"],  # weint lauter
-	"W3_SUPP_VIE_0130": ["VIE", "karte_reichen", "vor"],
+	"W3_SUPP_VIE_0130": ["VIE", "karte_reichen", "mit"],
 	# Testkammern und Kern
 	"W3_KAM1_NAR_0090": ["MAX", "portalgeraet", "vor"],  # Max drückt ab, dann öffnet sich das Portal
 	"W3_KAM1_NAR_0460": ["BER", "davonschweben", "vor"],  # dreht sich weg, schwebt beleidigt zur Decke (W3-R09-02)
@@ -146,5 +146,13 @@ const WARTEN := {
 	# Schmidt rückt die Fliege; Piepsi fährt nach R13 kleine Freudenkreise (W3_PIEP_MAX_0235), AP-05
 	"schmidt": [{gesten = ["fliege"], raum = "stadtstrasse", abstand = [20.0, 40.0]}],
 	"piepsi":
-	[{gesten = ["fahren"], raum = "widerstandsbasis", nach = "R13", abstand = [15.0, 30.0]}],
+	[
+		{
+			gesten = ["fahren"],
+			raum = "widerstandsbasis",
+			nach = "R13",
+			abstand = [15.0, 30.0],
+			halten = [1.3, 1.3]
+		}
+	],
 }

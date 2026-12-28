@@ -19,18 +19,18 @@ const ZEILE := {
 	"W4_GLUE_MAX_0540": ["MAX", "lichtroehre_heben", "mit"],  # summt, außerhalb des Comic-Kanals
 	"W4_SAV_MAX_0440": ["MAX", "lichtroehre_heben", "mit"],  # leuchtet nur ein bisschen
 	"W4_FRIE_MAX_0380": ["MAX", "lichtroehre_heben", "mit"],  # leuchtet im Nebel
-	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "vor"],  # WRRUMM im Comic-Kanal
+	"W4_KAPI_MAX_0590": ["MAX", "lichtroehre_schwingen", "mit"],  # WRRUMM im Comic-Kanal
 	"W4_KAPI_MAX_0010": ["MAX", "haende_ansehen", "mit"],  # betrachtet seine Hände
 	# Pixel (Bögen W4-P05a, W4-P05b; Farben an das Grundblatt angeglichen, pixel_farben_nach.py)
 	"W4_KAPI_PIX_0030": ["PIX", "kerzengerade", "mit"],  # sitzt kerzengerade und zählt auf
 	"W4_STUD_PIX_0120": ["PIX", "hoodie_ziehen", "mit"],  # zieht Max am Hoodie aus dem Sofa
 	"W4_FABR_PIX_0350": ["PIX", "heldenpose", "mit"],  # macht die Heldenpose nach
 	# Friedhof: ein Zombie verbeugt sich beim Zurückschieben (tools/nacharbeit/zombie_verbeugen.py, 6.12.)
-	"W4_FRIE_MAX_0090": ["ZOM", "verbeugen", "mit"],  # „Einer verbeugt sich dabei.“
+	"W4_FRIE_MAX_0090": ["ZOM", "verbeugen", "am_ende", 1.8],  # „Einer verbeugt sich dabei.“
 	# Glücksrad (Rätsel 1, Bonusrunde)
 	"W4_GLUE_GER_0010": ["GER", "reden_arme", "mit"],  # Mikro vor Max' Gesicht
 	"W4_GLUE_GER_0030": ["GER", "preisschild", "mit"],  # Preisschild am Ärmel baumelt
-	"W4_GLUE_GER_0050": ["GER", "rad_drehen", "vor"],  # dreht das Rad an
+	"W4_GLUE_GER_0050": ["GER", "rad_drehen", "am_ende", 1.3],  # dreht das Rad an
 	"W4_GLUE_GER_0180": ["GER", "praesentieren", "mit"],  # Preis-Podest dreht sich
 	"W4_GLUE_GER_0220": ["GER", "blister", "mit"],  # hält die Blisterpackung ins Licht
 	"W4_GLUE_GER_0270": ["GER", "winken", "mit"],
@@ -87,7 +87,7 @@ const ZEILE := {
 	"W4_KELL_GST_0290": ["GST", "fliehen", "mit"],  # fliehen in Panik
 	"W4_HALL_AGE_0330": ["AGE", "geraet", "mit"],  # richtet das Gerät auf Max
 	"W4_HALL_AGE_0430": ["AGE", "lesen", "mit"],  # liest, Taschenlampe zittert
-	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "vor"],  # gibt die Taste Untertitel
+	"W4_HALL_AGE_0450": ["AGE", "taste_geben", "mit"],  # gibt die Taste Untertitel
 	"W4_HALL_AGE_0470": ["AGE", "brille", "mit"],  # Sonnenbrille erkannt
 	# Kapitolis, Fondue-Fabrik, Werbespot (Rätsel 10, 11)
 	"W4_KAPI_PIX_0070": ["PIX", "benommen", "mit"],  # nach dem Amboss, Sternchen kreisen (W4-B15)
@@ -95,7 +95,7 @@ const ZEILE := {
 	"W4_KAPI_FLE_0100": ["FLE", "reden_finger", "mit"],  # kopfüber an der Laterne
 	"W4_KAPI_WIL_0110": ["WIL", "seil_schwingen", "mit"],
 	"W4_KAPI_SIE_0240": ["SIE", "zurueckschweben", "mit"],  # schwebt einen Meter zurück
-	"W4_KAPI_FLE_0350": ["FLE", "laken_werfen", "vor"],
+	"W4_KAPI_FLE_0350": ["FLE", "laken_werfen", "mit"],
 	"W4_KAPI_WIL_0410": ["WIL", "seil_werfen", "vor"],
 	"W4_FABR_WIL_0300": ["WIL", "zeigen", "mit"],  # zeigt auf die Sprechblase über Max
 	"W4_FABR_SIE_0320": ["SIE", "salutieren", "mit"],  # salutiert, gähnt
@@ -105,7 +105,7 @@ const ZEILE := {
 	# W4_WERB_WER_0120 (springt vom Podest) und das Aufrappeln nach 0160: welt_4.gd, _werbepause_…
 	"W4_WERB_NAR_0160": ["WER", "ausrutschen", "teil", 0, 0],  # die Schale liegt
 	"W4_WERB_NAR_0160_2": ["WER", "ausrutschen", "teil_mit", 1, 29],  # tritt drauf, rutscht aus
-	"W4_WERB_WER_0170": ["WER", "aufkleber_polieren", "mit"],  # grinst, unverletzt im Angebot
+	"W4_WERB_WER_0170": ["WER", "aufkleber_kurz", "mit"],  # grinst, unverletzt im Angebot
 	"W4_WERB_NAR_0200": ["WER", "gestank_flucht", "vor"],  # hält sich die Nase, rennt weg
 	"W4_WERB_NAR_0230_2": ["WER", "amboss", "mit"],  # der Amboss liegt daneben (effekte.gd), er blinzelt
 	# Empfang (Rätsel 12)

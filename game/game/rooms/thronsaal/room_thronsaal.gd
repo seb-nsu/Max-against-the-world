@@ -287,7 +287,7 @@ func _toadi_stuermt_herein() -> void:
 	if not has_character("Toadi"):
 		return
 	var t := C.get_character("Toadi") as CQFigur
-	await t.laufen_zu(TOADI_HIER, 150.0)
+	await t.laufen_zu(TOADI_HIER, 130.0)
 	t.schauen_zu(TOADI_HIER.x + 100.0)
 	if t.hat_animation("keuchen"):
 		await t.geste("keuchen")

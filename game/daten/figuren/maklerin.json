@@ -7,7 +7,7 @@
   "idle": {
    "von": 16,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {

@@ -2062,7 +2062,7 @@ func _tag_1() -> void:
 	if geoelt:
 		lauf += [
 			z.call("W2_TAG1_MAX_0050"),
-			_bahn_los.bind("walk", 190.0),
+			_bahn_los.bind("walk", 160.0),
 			z.call("W2_TAG1_NAR_0060"),
 			z.call("W2_TAG1_PIX_0070"),
 			_bahn_ende,

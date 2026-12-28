@@ -7,7 +7,7 @@
   "idle": {
    "von": 18,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {
@@ -43,7 +43,7 @@
   },
   "polieren": {
    "von": 26,
-   "bilder": 16,
+   "bilder": 23,
    "ms": 130,
    "schleife": true,
    "folge": [
@@ -51,26 +51,26 @@
     1,
     2,
     3,
-    4,
-    5,
+    16,
+    17,
     6,
-    7,
-    8,
+    18,
+    19,
     9,
+    21,
+    22,
     10,
-    11,
-    10,
+    20,
+    19,
     9,
-    8,
-    9,
+    21,
+    22,
     10,
-    11,
-    10,
+    20,
+    19,
     9,
-    8,
-    9,
-    10,
-    11,
+    21,
+    22,
     12,
     13,
     14,
@@ -78,7 +78,7 @@
    ]
   },
   "talk": {
-   "von": 42,
+   "von": 49,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -106,13 +106,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 48,
+   "von": 55,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 52,
+   "von": 59,
    "bilder": 8,
    "ms": 120,
    "schleife": true,
@@ -138,14 +138,14 @@
    ]
   },
   "gehen_leer": {
-   "von": 60,
+   "von": 67,
    "bilder": 8,
    "ms": 90,
    "schleife": true,
    "schritt_px": 72
   },
   "tuer_griff": {
-   "von": 68,
+   "von": 75,
    "bilder": 3,
    "ms": 120,
    "schleife": false,
@@ -157,5 +157,6 @@
     2
    ]
   }
- }
+ },
+ "spalten": 75
 }

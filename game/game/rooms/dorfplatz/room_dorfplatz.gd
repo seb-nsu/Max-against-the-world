@@ -169,7 +169,8 @@ func _toadi_rennt_herbei() -> void:
 	if C.Max.has_method("schauen_zu"):
 		C.Max.schauen_zu(C.Max.global_position.x - 50.0)
 	C.Toadi.schauen_zu(_toadi_ziel.x)
-	# Toadi rennt wirklich (Review Fund 8b): Gehzyklus doppelt so schnell, auch während er ruft
+	# Toadi rennt wirklich (Review Fund 8b): Gehzyklus gut doppelt so schnell, auch während er
+	# ruft; 2,4 s für den Weg, sonst rutschen die kurzen Beine (Tempo-Prüfung 28.12.2026)
 	var ap := C.Toadi.get_node("AnimationPlayer") as AnimationPlayer
 	var t := create_tween()
 	t.tween_method(
@@ -177,10 +178,10 @@ func _toadi_rennt_herbei() -> void:
 			Spiel.hinstellen(C.Toadi, _toadi_start.lerp(_toadi_ziel, k))
 			if ap.current_animation != "walk" and ap.has_animation("walk"):
 				ap.play("walk")
-			ap.speed_scale = 2.0,
+			ap.speed_scale = 2.4,
 		0.0,
 		1.0,
-		1.3
+		2.4
 	)
 	t.finished.connect(
 		func():
@@ -346,7 +347,8 @@ func _lieferung_los() -> void:
 
 
 func _hin_und_fertig(f: PopochiuCharacter, ziel: Vector2) -> void:
-	await (f as CQFigur).laufen_zu(ziel, 95.0)
+	# Rotkäppchen rollt den Karren gemütlich heran, statt zu trippeln
+	await (f as CQFigur).laufen_zu(ziel, 75.0 if f.script_name == "Rotkaeppchen" else 95.0)
 	_lieferung_laeuft -= 1
 
 
@@ -379,8 +381,8 @@ func _lieferung(an: bool) -> void:
 			Spiel.figur_hier("Rotkaeppchen", false)
 		else:
 			# R5-AN-75 (c): vor der Ziege (y größer) zurück auf den Waldweg, nicht hinter ihr durch
-			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 110.0)
-			await C.Rotkaeppchen.laufen_zu(rechts, 110.0)
+			await C.Rotkaeppchen.laufen_zu(Vector2(pos.x + 70.0, pos.y + 16.0), 85.0)
+			await C.Rotkaeppchen.laufen_zu(rechts, 85.0)
 			Spiel.figur_hier("Rotkaeppchen", false)
 	# R5-AN-75 (d): Die Ziege geht zu ihrem Platz neben Max, statt beim Zustand-Anwenden zu springen
 	if has_character("XxlZiege") and not Spiel.testmodus and not E.cutscene_skipped:

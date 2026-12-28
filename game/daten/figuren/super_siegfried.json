@@ -96,21 +96,21 @@
   },
   "zurueckschweben": {
    "von": 41,
-   "bilder": 12,
+   "bilder": 16,
    "ms": 130,
    "schleife": false,
    "folge": [
     0,
     1,
-    2,
+    12,
     3,
-    4,
-    5,
+    13,
+    14,
     6,
     7,
     8,
     9,
-    10,
+    15,
     11,
     0
    ]

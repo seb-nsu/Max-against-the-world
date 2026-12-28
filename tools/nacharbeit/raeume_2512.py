@@ -96,6 +96,6 @@ def nudelbude() -> None:
 
 if __name__ == "__main__":
     nudelbude()
-    kellertuer()
+    # kellertuer() entfällt: Türblatt und Abgang schreibt seit 28.12.2026 raeume_2812.py (Tür bis hinter den Tresen)
     for name in ("w4_bg_spukhaus_keller_v01", "w4_bg_spukhaus_keller_sitcomtuer_v01"):
         laken(B / f"{name}.png")

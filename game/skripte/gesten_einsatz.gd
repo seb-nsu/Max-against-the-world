@@ -19,6 +19,8 @@ extends RefCounted
 ##             teil_mit    wie teil, gleichzeitig mit dem Satz
 ##             am_ende     beginnt so viele Sekunden (4. Eintrag) vor dem Ende der Aufnahme (Moderwort
 ##                         niest erst auf „HAAATSCHIIII“); ohne Stimme gleich mit dem Satz
+##             vorlauf     beginnt so viele Sekunden (4. Eintrag) vor dem Satz und läuft in ihm weiter
+##                         (Max gießt schon, wenn er „Gießen.“ sagt)
 ##           Die Zeilen-ID kann auch eine Folgeblase sein („W4_WERB_NAR_0160_2“).
 ##   RUHE    Figur-ID → Liste von {geste, Bedingungen}: Ruhe-Schleife statt idle (CQRaum wendet sie
 ##           in _zustand_anwenden() an). Die erste passende gilt.
@@ -66,7 +68,7 @@ const ZEILE := {
 	"P0_DACH_OPA_0070": ["OPA", "erklaeren", "statt_talk"],  # zählt an den Fingern
 	"P0_DACH_OPA_0080": ["OPA", "erklaeren", "statt_talk"],  # zählt weiter
 	"P0_DACH_OPA_0110": ["OPA", "reden_pose", "statt_talk"],  # Ehrenwort
-	"P0_DACH_OPA_0130": ["OPA", "dirigieren", "vor"],  # „Erst die vier Dinge“, Zeigefinger
+	"P0_DACH_OPA_0130": ["OPA", "dirigieren", "mit"],  # „Erst die vier Dinge“, Zeigefinger
 	"ZS1_DACH_OPA_0100": ["OPA", "erklaeren", "statt_talk"],  # „Für Spezialzwecke“
 	"P0_DACH_OPA_0690": ["OPA", "panik", "statt_talk"],  # „Halt! Erst die Tasche!“
 	"P0_DACH_OPA_1676": ["OPA", "panik", "statt_talk"],  # „Nicht den Hebel!“
@@ -81,14 +83,14 @@ const ZEILE := {
 	"P0_DACH_MAX_0480": ["MAX", "benutzen", "vor"],  # Antenne auf den Zapp-O-Mat
 	"P0_DACH_MAX_0670": ["MAX", "benutzen", "vor"],  # Drehknopf auf Kanal 3
 	"P0_DACH_MAX_0285": ["MAX", "hinknien_dose", "vor"],  # geht in die Hocke, Dose unter Pixels Nase (R5-P-28, B9)
-	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "vor"],  # geht in die Hocke, Teetasse vor Pixel (B9)
+	"P0_DACH_MAX_0367": ["MAX", "hinknien_tasse", "mit"],  # geht in die Hocke, Teetasse vor Pixel (B9)
 	# Max über alle Welten
 	"W1_LUFT_MAX_0570": ["MAX", "kopf_kratzen", "vor"],  # fällt ihm erst jetzt ein
 	"W2_TAG1_MAX_0130": ["MAX", "schulterzucken", "mit"],  # „Letzter … aber im Ziel“
-	"W2_DISK_MAX_0210": ["MAX", "zeigen", "vor"],  # „Du warst es.“
-	"W2_DISK_MAX_0230": ["MAX", "zeigen", "vor"],
-	"W2_DISK_MAX_0250": ["MAX", "zeigen", "vor"],
-	"W2_DISK_MAX_0270": ["MAX", "zeigen", "vor"],
+	"W2_DISK_MAX_0210": ["MAX", "zeigen_kurz", "mit"],  # „Du warst es.“
+	"W2_DISK_MAX_0230": ["MAX", "zeigen_kurz", "mit"],
+	"W2_DISK_MAX_0250": ["MAX", "zeigen_kurz", "mit"],
+	"W2_DISK_MAX_0270": ["MAX", "zeigen_kurz", "mit"],
 	"W2_NIL_MAX_0400": ["MAX", "zeigen", "vor"],  # „Dann nimm halt Pixel als Fahrkarte“
 	"FI_DACH_MAX_0050": ["MAX", "zeigen", "vor"],
 	"FI_AUFL_MAX_0320": ["MAX", "zeigen", "vor"],
@@ -689,6 +691,8 @@ static func zeile(id: String) -> void:
 			c.geste(e[1], false, CQFigur.GESTE_HALTEN, int(e[3]), int(e[4]))
 		"am_ende":
 			_am_ende(c, e[1], id, float(e[3]))
+		"vorlauf":
+			await _vorlauf(c, e[1], float(e[3]))
 
 
 ## Geste auf ein Wort am Satzende: wartet neben dem Satz her, bis die Aufnahme nur noch vorlauf Sekunden hat.
@@ -706,6 +710,15 @@ static func _am_ende(c: CQFigur, anim: String, id: String, vorlauf: float) -> vo
 		if lief and is_inf(rest):
 			return  # weitergeklickt
 		lief = not is_inf(rest)
+
+
+## Beginnt die Geste und wartet nur den Anfang ab; der Rest läuft neben dem Satz her.
+static func _vorlauf(c: CQFigur, anim: String, sekunden: float) -> void:
+	c.geste(anim, false)
+	var zeit := 0.0
+	while zeit < sekunden and is_instance_valid(c) and c.geste_laeuft and not CQFigur.gesten_aus():
+		await Klang.get_tree().process_frame
+		zeit += Klang.get_process_delta_time()
 
 
 ## Geste der zweiten Figur einer Zeile, ohne zu warten.

@@ -7,7 +7,7 @@
   "idle": {
    "von": 0,
    "bilder": 4,
-   "ms": 320,
+   "ms": 740,
    "schleife": true
   },
   "talk_alt": {
@@ -622,6 +622,30 @@
    "ms": 80,
    "schleife": true,
    "schritt_px": 92
+  },
+  "raeuspern_kurz": {
+   "von": 102,
+   "bilder": 7,
+   "ms": 120,
+   "schleife": false,
+   "folge": [
+    0,
+    0,
+    3,
+    4,
+    5,
+    6,
+    1,
+    1,
+    1,
+    1,
+    6,
+    5,
+    4,
+    3,
+    0,
+    0
+   ]
   }
  },
  "spalten": 96
