@@ -114,7 +114,7 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - GameDiscoverCo zu Wunschlisten-Quoten (über GameDev Reports): https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam. Mittelwert erste Woche, Preis-Effekt über 10 $; Zahlen in `steam-seite.md` (Markt).
 
 **Entwicklerwerkzeuge** (04.12.2026, Einsatz in `entwicklerwerkzeuge.md`)
-- gdtoolkit 4.5.0 (MIT): https://github.com/Scony/godot-gdscript-toolkit. `gdlint` mit eigener `gdlintrc` und Grundlinie, `gdformat` nur als Bericht.
+- gdtoolkit 4.8.0 (MIT): https://github.com/Scony/godot-gdscript-toolkit. `gdlint` mit eigener `gdlintrc` und Grundlinie, `gdformat` nur als Bericht.
 - GdUnit4 6.2.3 (MIT): https://github.com/godot-gdunit-labs/gdUnit4. Einheitstests, Godot 4.5 bis 4.7; kopflos nur mit `--ignoreHeadlessMode`.
 - Aseprite Wizard 9.8.0 (MIT): https://github.com/viniciusgerevini/godot-aseprite-wizard. `.aseprite`-Import für Effekte und Objekte.
 - aseprite-mcp (MIT): https://github.com/diivi/aseprite-mcp und godot-ai (MIT, ab Godot 4.7): https://github.com/hi-godot/godot-ai. Nur am PC, noch nicht installiert.
