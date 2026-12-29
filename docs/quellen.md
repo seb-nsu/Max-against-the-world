@@ -123,6 +123,12 @@ Unsere Einschätzung: nicht alles installieren. Brauchbar als zusätzliche Prüf
 - cayden970207/nb3-pixel-craft, Commit `1da0fe1`, Code MIT (Figuren CC0, Spielbilder des Autors ausgenommen): https://github.com/cayden970207/nb3-pixel-craft. Aus `tools/build_quad_mannequins.py` die Idee des Viertakt-Gangs (Beine je eine Viertelperiode versetzt, Pfote in der Standphase gleichmäßig nach hinten, Körper wippt zweimal je Zyklus) und des Trabs mit diagonalen Paaren; neu geschrieben in `tools/nacharbeit/katzen_gang_probe.py`, nichts ausgeführt.
 - cranebeaker/coop-anything, Commit `0d47b39`, MIT: https://github.com/cranebeaker/coop-anything. Aus `tools/mutants` die Tabelle Mutant → Test mit Lauf ohne Mutant vorab; neu geschrieben in `tools/mutanten.py`, ohne Schalter im ausgelieferten Code.
 
+**Animationsprüfung** (29.12.2026, Messung in `entwicklerwerkzeuge.md`)
+- sprite-check 0.1.1 (MIT): https://github.com/zengzizhao/sprite-check und spriteproof 0.1.0 (MIT): https://github.com/cacawaca/spriteproof. Unverändert in `tools/fremd/`, Aufruf über `tools/sprite_pruefung.py`.
+- Pixelmatch (ISC): https://github.com/mapbox/pixelmatch. Nur die Idee, geänderte Pixel rot zu zeigen; in Python für den Prüfbogen neu geschrieben.
+- Vision Language Models are Biased: https://vlmsarebiased.github.io/. Bildmodelle zählen veränderte Gliedmaßen schlecht, deshalb kein automatisches Urteil eines Modells.
+
 **Geprüft und verworfen**
+- deepghs/anime_hand_detection (OpenRAIL): https://huggingface.co/deepghs/anime_hand_detection. Findet bei unseren Figuren zu viele Hände nicht.
 - Synfig Studio: bringt gegenüber dem eigenen Teile-Rig nichts und erzeugt Zwischenfarben außerhalb der Palette.
 - NVIDIA Audio2Face: für 3D-Gesichter, läuft nicht auf der Radeon im PC; für einen Mund von 2 bis 3 Pixeln reicht eine Lautstärke-Kurve.
