@@ -90,8 +90,24 @@ Fehlern der Stufe A oder B, 27 ohne Befund.
 | Hand-Erkenner deepghs/anime_hand_detection | | | verworfen: Bei acht Proben fehlten Hände in Handschuhen, grüne und erhobene Hände |
 
 Die Zahlen wurden vor dem Weglassen des unteren Zellrands gemessen (Füße stehen dort bei Max mit Absicht). Falsche Hände, ein
-dritter Arm und schwebende Gegenstände erkennt keine Prüfung. Dafür den Prüfbogen Bild für Bild ansehen und je Bild fragen: Wie
-viele Hände? Wer hält den Gegenstand? Ist der Kopf ganz? Ist die Kleidung wie im Stand? Ist Rotes am ruhigen Körper?
+dritter Arm und schwebende Gegenstände erkennt keine Prüfung.
+
+**SpriteQA** (Paket von Sebastian, 29.12.): Der Prüfkern braucht je Figur eigene Farben oder Masken für linke und rechte Hand.
+Unsere Hände haben dieselben Farben wie das Gesicht (bei 76 von 87 Figuren mit Hautton zu über 95 %), und getrennte Ebenen gibt es
+nicht. Ohne Marker meldeten seine Pixel- und Farbregeln 3 von 63 Bewegungen mit Fehler. Der Prüfkern ist deshalb nicht übernommen. Die
+Regel „jeden Arm einzeln durch alle Bilder verfolgen“ aus dem Prüfauftrag ist übernommen: Sie fand beim ersten Versuch an sechs Redegesten den Fächer der
+Touristin, der ohne Übergabe die Hand wechselt, und den herabhängenden Arm des Schmieds, der in einem Bild fehlt.
+
+### Prüfablauf für jede neue oder geänderte Bewegung
+
+1. Prüfbogen erzeugen (`tools/sprite_pruefung.py --figur … --animation … --bogen …`) und jedes Bild mindestens dreifach vergrößert ansehen.
+2. Den vorderen (nahen) und den hinteren (fernen) Arm getrennt durch alle Bilder verfolgen, von der Schulter bis zur Hand. Je Bild notieren:
+   sichtbar, verdeckt (wovon?) oder fehlt. Hing ein Arm eben noch da und ist nicht verdeckt, ist das ein Fehler.
+3. Je Gegenstand notieren, welche Hand ihn hält: vordere, hintere, beide, keine. Ein Wechsel ist nur mit einem sichtbaren Bild der
+   Übergabe richtig. Dass etwas die Bildmitte kreuzt, ist kein Wechsel.
+4. In der Reihenfolge prüfen, in der das Spiel die Bilder zeigt (`folge`): auch Stand → erstes Bild, letztes Bild → Stand und bei Schleifen die Naht.
+5. Kopf ganz, Kleidung und Zeichenstil wie im Stand? Rotes am ruhigen Körper im Bogen heißt: Dort wurde neu gezeichnet.
+6. Ergebnis trennen in Fehler, Verdacht (mit der harmlosen Erklärung) und nicht erkennbar. Zu jedem Fund das Bild davor, das Bild selbst und das Bild danach zeigen.
 
 ## Aseprite Wizard am PC einstellen
 
