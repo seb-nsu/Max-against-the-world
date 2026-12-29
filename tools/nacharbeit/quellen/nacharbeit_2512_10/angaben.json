@@ -1,0 +1,346 @@
+{
+ "leonidas": {
+  "idle": {
+   "zellen": 4
+  },
+  "bruellen": {
+   "zellen": 12
+  },
+  "dehnen": {
+   "zellen": 8,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "ms": 120
+  },
+  "pfeife_drehen": {
+   "zellen": 9,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "talk": {
+   "zellen": 6
+  },
+  "reden_pose": {
+   "zellen": 2
+  },
+  "walk": {
+   "zellen": 8
+  },
+  "rueckwaerts": {
+   "zellen": 8
+  },
+  "bruellen_kurz": {
+   "wie": "bruellen",
+   "folge": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "bruellen_satz": {
+   "wie": "bruellen",
+   "folge": [
+    2,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    3,
+    3,
+    4
+   ],
+   "ms": 120,
+   "schleife": true
+  }
+ },
+ "steinmetz": {
+  "idle": {
+   "zellen": 4
+  },
+  "meisseln": {
+   "zellen": 17
+  },
+  "talk": {
+   "zellen": 6
+  },
+  "staub_pusten": {
+   "zellen": 9
+  },
+  "stirn_wischen": {
+   "zellen": 6
+  }
+ },
+ "hausmeister": {
+  "talk": {
+   "zellen": 6
+  }
+ },
+ "cicero": {
+  "idle": {
+   "zellen": 4
+  },
+  "armreif": {
+   "zellen": 9
+  },
+  "raeuspern": {
+   "zellen": 8
+  },
+  "rede": {
+   "zellen": 5
+  },
+  "talk": {
+   "zellen": 6
+  },
+  "toga_zupfen": {
+   "zellen": 15
+  },
+  "reden_pose": {
+   "zellen": 8
+  },
+  "redegesten": {
+   "zellen": 3
+  },
+  "walk": {
+   "zellen": 12
+  },
+  "raeuspern_kurz": {
+   "wie": "raeuspern",
+   "folge": [
+    0,
+    0,
+    3,
+    4,
+    5,
+    6,
+    1,
+    1,
+    1,
+    1,
+    6,
+    5,
+    4,
+    3,
+    0,
+    0
+   ]
+  }
+ },
+ "max": {
+  "kopf_schuetteln": {
+   "zellen": 5
+  },
+  "hexenschuss": {
+   "zellen": 3
+  },
+  "zeitlupe": {
+   "zellen": 11
+  }
+ },
+ "tiro": {
+  "umsehen": {
+   "zellen": 6
+  }
+ },
+ "morphaeus": {
+  "brille_hochschieben": {
+   "zellen": 13,
+   "folge": [
+    0,
+    0,
+    3,
+    4,
+    5,
+    6,
+    1,
+    7,
+    8,
+    2,
+    2,
+    9,
+    10,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    11,
+    10,
+    9,
+    2,
+    2,
+    8,
+    7,
+    1,
+    6,
+    5,
+    4,
+    3,
+    0,
+    0
+   ],
+   "ms": 120
+  }
+ },
+ "touristin": {
+  "amphore": {
+   "zellen": 7,
+   "folge": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "ms": 120
+  }
+ },
+ "orakel_oma": {
+  "haende_falten": {
+   "zellen": 9,
+   "folge": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    6,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "ms": 120
+  }
+ }
+}

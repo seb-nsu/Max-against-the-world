@@ -18,39 +18,42 @@
   },
   "amphore": {
    "von": 8,
-   "bilder": 6,
+   "bilder": 7,
    "ms": 120,
    "schleife": false,
    "folge": [
     0,
     0,
     0,
+    1,
     2,
     3,
     4,
     5,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
     5,
     4,
     3,
     2,
+    1,
     0,
     0
    ]
   },
   "brille_putzen": {
-   "von": 27,
+   "von": 28,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -117,7 +120,7 @@
    ]
   },
   "faecheln_mustern": {
-   "von": 36,
+   "von": 37,
    "bilder": 18,
    "ms": 120,
    "schleife": false,
@@ -160,7 +163,7 @@
    ]
   },
   "talk": {
-   "von": 21,
+   "von": 22,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -188,13 +191,13 @@
    ]
   },
   "ruhe_gemalt": {
-   "von": 17,
+   "von": 18,
    "bilder": 4,
    "ms": 320,
    "schleife": true
   },
   "reden_pose": {
-   "von": 14,
+   "von": 15,
    "bilder": 3,
    "ms": 150,
    "schleife": true,
@@ -210,7 +213,7 @@
    ]
   },
   "walk": {
-   "von": 54,
+   "von": 55,
    "bilder": 11,
    "ms": 55,
    "schleife": true,

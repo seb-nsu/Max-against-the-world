@@ -1336,3 +1336,11 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Beim Trab `schritt_px` messen, nicht rechnen.** Der gerechnete Wert lag in der Probe um ein Fünftel über dem gemessenen (gedrehte Pfoten verschieben die unterste Pixelreihe).
 - **Ein Test schützt eine Regel erst, wenn er bei kaputtem Code anschlägt.** `tools/mutanten.py` zeigte, dass die Grenzen des Beinfaktors ungeprüft waren, obwohl alle Tests grün waren.
 - **Nach einem Wechsel des Zweigs vor den Godot-Tests importieren.** Mit veraltetem Klassen-Cache meldete `godot_tests.py --nur einheit` „Identifier CQDemo not declared“, obwohl der Code stimmte. `godot --headless --path game --import` behebt es.
+
+## 63. Zehnte Nacharbeit: Sebastians Urteile zu Tempo, Welt 2 und Welt 3 (29. Dezember 2026)
+
+- **Der Ruhemund muss zu sein.** Bei Leonidas und dem Steinmetz stand der Mund schon im Stand offen, beim Reden bewegten sich nur Zahnpunkte. Vor dem Mundbild für `talk` immer zuerst das Stand-Bild ansehen: geschlossen, halb, offen muss man auch in Spielgröße unterscheiden.
+- **Ein Gegenstand, der die Hände verlässt, braucht einen Ablageort.** Das Blech der Orakel-Oma verschwand hinter ihrem Rücken. Jetzt stellt sie es sichtbar auf den Herd und nimmt es wieder. Der Ort muss zu dem Platz im Raum passen, an dem die Figur bei der Szene steht.
+- **Farben je Körperteil über alle Bilder vergleichen.** Erzeugte Zwischenbilder füllen Hände, Schuhspitzen, Haar und Hosenumschlag gern mit der Pulloverfarbe. Beim Durchlauf sieht man das als Farbwechsel.
+- **Vor dem Neuzeichnen prüfen, ob die Bewegung noch läuft** (`tools/grafik_fundstellen.py`). `orakel_oma/kehren` und `max/hexenschuss` kommen im Spiel nicht mehr vor. Den Fehler dann in den Bewegungen suchen, die stattdessen laufen (hier das Ende von `zeitlupe`).
+- **Abgeleitete Schleifen vor dem Umbau entfernen.** `rede_hintergrund` hielt bei Cicero alte Zellen fest, das Blatt wuchs von 206 auf 252 Zellen. Erst entfernen, bauen, dann `tools/hintergrund_rede.py`: 78 Zellen.

@@ -63,11 +63,10 @@
   },
   "brille_hochschieben": {
    "von": 38,
-   "bilder": 9,
-   "ms": 140,
+   "bilder": 13,
+   "ms": 120,
    "schleife": false,
    "folge": [
-    0,
     0,
     0,
     3,
@@ -75,15 +74,29 @@
     5,
     6,
     1,
-    1,
     7,
     8,
     2,
     2,
+    9,
+    10,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    11,
+    10,
+    9,
+    2,
     2,
     8,
     7,
-    1,
     1,
     6,
     5,
@@ -126,7 +139,7 @@
    "schritt_px": 144
   },
   "haende_falten": {
-   "von": 47,
+   "von": 51,
    "bilder": 8,
    "ms": 120,
    "schleife": false,
@@ -176,7 +189,7 @@
    ]
   },
   "kater_halten": {
-   "von": 64,
+   "von": 68,
    "bilder": 28,
    "ms": 100,
    "schleife": false,
@@ -211,7 +224,7 @@
    ]
   },
   "kekse_reichen": {
-   "von": 92,
+   "von": 96,
    "bilder": 8,
    "ms": 100,
    "schleife": false,
@@ -228,7 +241,7 @@
    ]
   },
   "leere_hand": {
-   "von": 100,
+   "von": 104,
    "bilder": 5,
    "ms": 110,
    "schleife": false,
@@ -254,7 +267,7 @@
    ]
   },
   "schild_umdrehen": {
-   "von": 105,
+   "von": 109,
    "bilder": 9,
    "ms": 100,
    "schleife": false,
@@ -312,7 +325,7 @@
    ]
   },
   "schulterzucken": {
-   "von": 55,
+   "von": 59,
    "bilder": 9,
    "ms": 120,
    "schleife": false,
@@ -355,13 +368,13 @@
    "schleife": true
   },
   "kekse_halten": {
-   "von": 114,
+   "von": 118,
    "bilder": 1,
    "ms": 300,
    "schleife": true
   },
   "kekse_reden": {
-   "von": 115,
+   "von": 119,
    "bilder": 6,
    "ms": 110,
    "schleife": true,
@@ -389,7 +402,7 @@
    ]
   },
   "kekse_weg": {
-   "von": 121,
+   "von": 125,
    "bilder": 5,
    "ms": 110,
    "schleife": false,
