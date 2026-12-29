@@ -1,0 +1,26 @@
+# Dependabot: einmal im Monat, je Ökosystem ein gebündelter PR (wenige PRs).
+# Godot, Popochiu und GdUnit4 liegen als Kopie im Repo (game/addons/) und werden hier nicht erfasst.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
+
+  # Python-Pakete der Prüfskripte. Dependabot liest requirements.txt; die verweist auf
+  # anforderungen-entwicklung.txt (Annahme: Dependabot folgt dem -r-Verweis). Vorschläge
+  # gibt es nur für fest gepinnte Pakete (heute gdtoolkit).
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Werkzeuge"

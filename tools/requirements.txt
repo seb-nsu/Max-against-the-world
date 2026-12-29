@@ -1,0 +1,3 @@
+# Nur für Dependabot (.github/dependabot.yml), das diesen Dateinamen erwartet. Gepflegt wird
+# anforderungen-entwicklung.txt.
+-r anforderungen-entwicklung.txt
