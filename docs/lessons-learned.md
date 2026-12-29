@@ -1366,3 +1366,15 @@ Sebastian fragte, was von Story und Charakter her besser ist. Die Zeilen davor (
 - **Texte danach mitlesen.** Max sagt später „Sie hat sie noch nicht weggefegt“ und „Eine Scherbe sieht aus wie ein Herz. Die lässt sie bestimmt liegen“. Darum bleibt ein Häufchen, und eine Scherbe ist jetzt wirklich ein Herz.
 - **Lichteffekte vor den Figuren fallen erst auf, wenn jemand vorbeigeht.** `flackern` kennt jetzt `z: 0` (hinter den Figuren).
 - **Regie über mehrere Zeilen** steht in einer eigenen Klasse (`cq_w3_kehren.gd`), die Gestentabelle ruft sie mit der Art `regel`. Dreimal prüfen: normal, schnell geklickt, übersprungen.
+
+## 66. Alle Bewegungen noch einmal geprüft (29. Dezember 2026)
+
+Alle 1.034 Bewegungen einzeln und vergrößert angesehen, dazu `tools/sprite_pruefung.py`. Auffällige Fehler an 35 Figuren sind behoben, ohne neue Bilder zu erzeugen.
+
+- **Die automatischen Prüfungen finden wenig von dem, was auffällt.** Von den reparierten Fehlern hatten sie nur Opas abgeschnittene Haare gemeldet. Dritte Hände, wechselnde Farben und verschwindende Teile findet nur, wer jeden Arm und jeden Gegenstand durch alle Bilder verfolgt.
+- **Der Ersatz liegt meistens schon im Blatt.** Kopf, Haar, Hand oder Gegenstand aus dem Stand oder dem besten Nachbarbild nehmen und an dieselbe Stelle setzen. Nur ganze Teile mit ihrer Kontur übernehmen, sonst bleibt ein Saum.
+- **Gegenstände am Boden dürfen nicht ruckeln.** Waldemars Bottich sprang um 1 bis 3 Pixel, weil jedes Bild ihn neu gemalt hatte. Vorderseite aus einem Bild nehmen und in alle einsetzen.
+- **Das Gesicht in Spielgröße ansehen.** Der Fabrikarbeiter bekam beim Ziehen scheinbar einen Schnurrbart: Es war die dunkle Mundhöhle über den Zähnen. Vergrößert sah das richtig aus, im Raum nicht.
+- **Durchsichtige Löcher auf bunten Hintergründen prüfen.** Vor Grau sieht man sie nicht, vor der roten Fabrikwand flackern sie.
+- **Schlechte Bilder lieber überspringen.** Der Ausholbogen des Goblins mit der Spitzhacke war in fünf Bildern verzerrt; mit den sauberen Bildern sind es jetzt zwei Schläge hintereinander (`folge`).
+- **Reparieren an Ort und Stelle.** `tools/nacharbeit/pruefung_2912.py` setzt nur geänderte Zellen ein und vergleicht vorher die Prüfsumme. Zellnummern, Mundbilder und geteilte Zellen bleiben gültig, und was inzwischen jemand anderes geändert hat, bleibt stehen und wird genannt.
