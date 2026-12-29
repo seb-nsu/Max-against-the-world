@@ -40,7 +40,9 @@ func test_faktor_bleibt_in_den_grenzen() -> void:
 
 func test_treppe_darf_schneller_treten() -> void:
 	var f := _figur(34.0, 0.5, "treppe_hoch")
-	assert_float(f._bein_faktor("treppe_hoch", 10000.0)).is_equal_approx(CQFigur.BEINE_MAX_TREPPE, 0.001)
+	assert_float(f._bein_faktor("treppe_hoch", 10000.0)).is_equal_approx(
+		CQFigur.BEINE_MAX_TREPPE, 0.001
+	)
 
 
 func test_ohne_schrittweite_gilt_das_gespeicherte_tempo() -> void:
