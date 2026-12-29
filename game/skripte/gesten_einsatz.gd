@@ -8,6 +8,7 @@ extends RefCounted
 ##           Klang.zeilen_klang() auf. Arten:
 ##             vor         Geste abwarten, dann die Sprechblase
 ##             vor_frei    wie vor, aber nicht, solange die Figur eine Pose hält (geste_gehalten)
+##             vor_rede    erst die Geste, dann ist der 4. Eintrag die Redebewegung des Satzes
 ##             mit         Geste und Sprechblase gleichzeitig
 ##             statt_talk  die Bewegung ist die Redebewegung dieses Satzes (CQFigur.rede_geste)
 ##             bleibt      Geste abwarten und auf dem letzten Bild stehen bleiben, bis die nächste
@@ -640,7 +641,10 @@ static func hat_zeile(id: String) -> bool:
 
 ## Zweite Figur, die zur selben Zeile gleichzeitig eine Geste spielt (Art immer „mit“ oder
 ## „halten_mit“), etwa Pixels entsetztes Gesicht neben Omas Hundekuchen (R6-FA-22).
-const ZEILE_DAZU := {"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5]}
+const ZEILE_DAZU := {
+	"FI_AUFL_NAR_0520": ["PIX", "entsetzt", "halten_mit", 2.5],
+	"W2_NIL_PIX_0500": ["FAE", "dose_halten", "halten_mit", 0.45],  # bis Max nach der Dose greift
+}
 
 ## Geste nur mit diesem Gegenstand im Inventar (Zeile → Gegenstand-ID)
 const NUR_MIT := {"W3_ANK_MAX_0100": "handy"}
@@ -671,6 +675,9 @@ static func zeile(id: String) -> void:
 		"vor_frei":  # wie „vor“, aber nicht, solange die Figur eine Pose hält (Max sitzt noch in der Pfütze)
 			if not c.geste_gehalten:
 				await c.geste(e[1])
+		"vor_rede":  # erst die Geste, dann redet sie in der Bewegung e[3] (Fährmann mit der Dose)
+			await c.geste(e[1])
+			c.rede_geste(e[3])
 		"mit":
 			c.geste(e[1], false)
 		"statt_talk":

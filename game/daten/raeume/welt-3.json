@@ -365,7 +365,7 @@
       201
      ],
      "gehe": [
-      500,
+      486,
       306
      ],
      "ansehen": [
@@ -422,6 +422,7 @@
        "figur": "PIX"
       }
      ],
+     "blick": "rechts",
      "benutzen": [
       {
        "zeile": "W3_STR_MAX_0040",

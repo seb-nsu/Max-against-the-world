@@ -4222,12 +4222,59 @@ func benutzen_telefonzelle(_obj, _x) -> bool:
 	return true
 
 
+var _gabel: Sprite2D = null
+
+
+## Max nimmt den Hörer ab und behält ihn am Ohr, solange die Milch wirbt; danach legt er auf (Runde 11).
+func _hoerer(ab: bool) -> void:
+	var m = Spiel.figur("MAX")
+	if not m is CQFigur or not m.is_inside_tree():
+		return
+	if ab:
+		m.schauen_zu(m.global_position.x + 20.0)  # der Apparat hängt rechts in der Zelle
+		_gabel_leer()
+		await m.geste("hoerer_ab")
+		m.geste_halten("hoerer", 60.0, false)
+	else:
+		m.geste_ende()
+		m.geste("hoerer_auf", false)
+		await Spiel.get_tree().create_timer(0.44).timeout  # die Hand lässt los, der Hörer hängt wieder
+		if is_instance_valid(_gabel):
+			_gabel.queue_free()
+		await Spiel.get_tree().create_timer(0.22).timeout
+
+
+## Solange Max den Hörer hat, hängt keiner am Apparat
+func _gabel_leer() -> void:
+	if CQFigur.gesten_aus() or _raum_id() != "unterstadt_strasse":
+		return
+	var props := R.current.get_node("Props")
+	_gabel = Sprite2D.new()
+	_gabel.texture = load("res://grafik/props/w3_telefon_ohne_hoerer.png")
+	_gabel.centered = false
+	_gabel.position = Vector2(505, 181)
+	_gabel.offset.y = 150.0 - 181.0
+	_gabel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	props.add_child(_gabel)
+	props.move_child(_gabel, props.get_node("Background").get_index() + 1)
+	_gabel.z_index = (props.get_node("Background") as Node2D).z_index
+	var warten := Spiel.get_tree().create_timer(0.33)  # bis die Hand am Hörer ist
+	_gabel.visible = false
+	warten.timeout.connect(
+		func():
+			if is_instance_valid(_gabel):
+				_gabel.visible = true
+	)
+
+
 func _abschluss_strasse() -> void:
 	await _szene(
 		[
 			"W3_ENDE_MAX_0100",
 			"W3_ENDE_PIX_0110",
+			_hoerer.bind(true),
 			"W3_ENDE_MAX_0120",
+			_hoerer.bind(false),
 			"W3_ENDE_PIX_0130",
 			"W3_ENDE_DEC_0140"
 		]

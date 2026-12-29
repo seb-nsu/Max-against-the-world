@@ -61,7 +61,7 @@ unterstadt_strasse:
   hotspots:
     nudelbude: {rect: [40, 86, 290, 210], gehe: [200, 320]}   # vor den Hockern, nicht im weinenden Mann (W3-14)
     himmel_mit_fliegenden_autos: {rect: [386, 24, 206, 66], gehe: [560, 310]}
-    telefonzelle: {rect: [450, 92, 100, 201], gehe: [500, 306]}
+    telefonzelle: {rect: [450, 92, 100, 201], gehe: [486, 306], blick: rechts}   # vor dem Apparat, die Hand reicht zum Hörer
     telefonbuch_in_der_zelle: {rect: [466, 170, 34, 32], gehe: [500, 306]}
     neon_pizza_plakat: {rect: [755, 24, 145, 62], gehe: [776, 304]}   # neben Deckert (822), nicht in ihm (W3-14)
     vordach: {rect: [740, 98, 165, 52], gehe: [776, 304]}

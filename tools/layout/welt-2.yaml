@@ -492,8 +492,8 @@ grabhuegel:
   marker:
     start: [50, 300]
     von_hafen_syrakus: [50, 300]
-    archimedes: [520, 290]
-    cicero: [400, 290]
+    archimedes: [530, 290]
+    cicero: [420, 290]
   alias:
     leerer_sockel: sockel
     zikaden_oder_zuruf_grabhuegel: zikaden

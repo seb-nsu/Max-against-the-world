@@ -1344,3 +1344,14 @@ Max barfuss, aufheben, zeigen, schulterzucken, Hexenschuss-Gang (GIF-Bewegung au
 - **Farben je Körperteil über alle Bilder vergleichen.** Erzeugte Zwischenbilder füllen Hände, Schuhspitzen, Haar und Hosenumschlag gern mit der Pulloverfarbe. Beim Durchlauf sieht man das als Farbwechsel.
 - **Vor dem Neuzeichnen prüfen, ob die Bewegung noch läuft** (`tools/grafik_fundstellen.py`). `orakel_oma/kehren` und `max/hexenschuss` kommen im Spiel nicht mehr vor. Den Fehler dann in den Bewegungen suchen, die stattdessen laufen (hier das Ende von `zeitlupe`).
 - **Abgeleitete Schleifen vor dem Umbau entfernen.** `rede_hintergrund` hielt bei Cicero alte Zellen fest, das Blatt wuchs von 206 auf 252 Zellen. Erst entfernen, bauen, dann `tools/hintergrund_rede.py`: 78 Zellen.
+
+## 64. Elfte Nacharbeit: keine zweite Wahl (29. Dezember 2026)
+
+Sebastian: „Wichtig ist, dass die neuen Animationen zur Szene passen und nicht nur nach 2. Wahl aussehen.“
+
+- **Die Geste kommt aus dem Satz, nicht aus dem Vorrat.** Erst den Satz lesen (Was hat die Figur in der Hand? Warnt sie, zeigt sie, prahlt sie?), dann die Bewegung suchen oder bauen. `tools/reden_gesten.py` verteilt der Reihe nach; für Warnungen, Ausrufe und Zeigesätze gehört ein Eintrag in `FEST`.
+- **Eine gute Bewegung mit falschem Gegenstand umbauen statt streichen.** Der Fährmann hatte nie eine Goldmünze, aber eine leere Dose. In denselben 20 Bildern ist jetzt die Dose zu sehen.
+- **Gegenstand beim Satz in der Hand lassen.** Neue Art `vor_rede` in den Gestentabellen: erst die Geste, dann eine Redebewegung mit dem Gegenstand (`dose_reden`), bis Max ihn zurücknimmt.
+- **Lange Sätze haben mehrere Teile.** Die Bewegung an der Tonspur ausrichten (`ffmpeg silencedetect`): Cicero zeigt 7 s, dann „Ich!“ mit der Hand auf der Brust. Als `statt_talk`, damit sie mit dem Satz endet.
+- **Was Max nimmt, muss im Raum fehlen.** Solange er telefoniert, hängt kein Hörer am Apparat (`w3_telefon_ohne_hoerer.png`).
+- **Bevor eine Bewegung herausgenommen oder ausgetauscht wird: Sebastian fragen.**
