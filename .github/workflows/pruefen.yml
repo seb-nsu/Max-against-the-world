@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Nur lesen: die Jobs prüfen und laden Artefakte hoch, sie schreiben nichts ins Repo.
+permissions:
+  contents: read
+
 # Ein neuer Push bricht den laufenden Lauf desselben Zweigs ab (spart Actions-Minuten)
 concurrency:
   group: pruefen-${{ github.head_ref || github.ref }}
@@ -19,7 +23,7 @@ jobs:
     outputs:
       spiel: ${{ steps.pfade.outputs.spiel }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
       - id: pfade
@@ -37,8 +41,8 @@ jobs:
   dokumente:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
@@ -61,10 +65,10 @@ jobs:
     env:
       GODOT_VERSION: "4.7.2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Godot aus dem Cache (WF-17)
         id: godot_cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: godot
           key: godot-${{ env.GODOT_VERSION }}
@@ -100,10 +104,10 @@ jobs:
     env:
       GODOT_VERSION: "4.7.2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Godot aus dem Cache (WF-17)
         id: godot_cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: godot
           key: godot-${{ env.GODOT_VERSION }}
@@ -123,7 +127,7 @@ jobs:
             --resolution 640x360 -s res://tests/bildschirm_vergleich.gd -- "$PWD/bildschirm"
       - name: Abweichungen und Übersicht hochladen
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bildschirm
           path: bildschirm/
